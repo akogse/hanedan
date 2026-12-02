@@ -8014,7 +8014,7 @@ class ms extends Phaser.Scene {
       let i = a === t,
         r = a < t;
       this.layer.add(
-        this.add.circle(T / 2 + (a - 1) * 34, 182, i ? 7 : 5, i || r ? X.gold : 3818848).setStrokeStyle(1.5, 0, 0.6),
+        this.add.circle(T / 2 + (a - 1) * 34, 186, i ? 7 : 5, i || r ? X.gold : 3818848).setStrokeStyle(1.5, 0, 0.6),
       );
     }
   }
@@ -8022,18 +8022,18 @@ class ms extends Phaser.Scene {
     this.clear(m("intro.chooseIdentity"), 0);
     let e = [],
       t = null,
-      s = Xt(this, T / 2, w - 92, 380, 92, m("common.continue"), () => {
+      s = Xt(this, T / 2, w - 66, 380, 92, m("common.continue"), () => {
         if (!t) return;
         ((P().identity = t), j(), this.stepName());
       });
     s.setAlpha(0).disableInteractive();
     let a = M("kimlik_kart_cercevesi"),
-      i = a ? 452 : 470,
-      r = a ? Math.round(635.7243319268636) : 640,
+      i = a ? 500 : 470,
+      r = a ? Math.round(500 * 1024 / 728) : 640,
       n = (o) => o.getData("glow");
     (Ja.forEach((o, l) => {
-      let d = T / 2 + (l - 1) * (i + 80),
-        h = a ? 548 : 560,
+      let d = T / 2 + (l - 1) * (i + 70),
+        h = a ? 608 : 560,
         u = this.add.container(d, h),
         f = "kimlik_" + o;
       if (a) {
@@ -8059,47 +8059,60 @@ class ms extends Phaser.Scene {
             R = Math.max(g / v.width, p / v.height);
           (v.setScale(R).setCrop((v.width - g / R) / 2, (v.height - p / R) / 2, g / R, p / R), u.add(v));
         } else (u.add(this.add.rectangle(0, y, g, p, pa[o])), u.add(C(this, 0, y - 60, ga[o], 2.8)));
-        let k = this.add.graphics();
-        for (let v = 0; v < 24; v++)
-          (k.fillStyle(329485, (v / 24) * 0.92), k.fillRect(-g / 2, r * 0.24 - 200 + v * 8.4, g, 9));
-        (k.fillStyle(329485, 0.92),
-          k.fillRect(-g / 2, r * 0.24, g, y + p / 2 - r * 0.24),
-          u.add(k),
+        if (!this.textures.exists("kimlik_karartma")) {
+          let cv = this.textures.createCanvas("kimlik_karartma", 4, 256),
+            cx = cv.getContext(),
+            gr = cx.createLinearGradient(0, 0, 0, 256);
+          for (let q = 0; q <= 10; q++) gr.addColorStop(q / 10, "rgba(5,7,13," + (0.9 * Math.pow(q / 10, 1.4)).toFixed(3) + ")");
+          ((cx.fillStyle = gr), cx.fillRect(0, 0, 4, 256), cv.refresh());
+        }
+        let k0 = -r * 0.2,
+          k1 = -r * 0.01,
+          k = this.add.container(0, 0, [
+            this.add.image(0, k0, "kimlik_karartma").setOrigin(0.5, 0).setDisplaySize(g, k1 - k0),
+            this.add.rectangle(0, k1, g, y + p / 2 - k1, 329485, 0.92).setOrigin(0.5, 0),
+          ]);
+        (u.add(k),
           u.add(
             this.add
               .text(0, r * 0.215, m("identity." + o + ".desc"), {
-                ...z(23, "#e6e9f2", "700"),
+                ...z(30, "#f2f4fa", "700"),
                 align: "center",
-                wordWrap: { width: g - 76, useAdvancedWrap: !0 },
-                lineSpacing: 4,
+                wordWrap: { width: g - 44, useAdvancedWrap: !0 },
+                lineSpacing: 2,
+                stroke: "#05070d",
+                strokeThickness: 5,
               })
               .setOrigin(0.5, 1)
-              .setShadow(0, 2, "#000", 6, !1, !0),
+              .setShadow(0, 2, "#000", 8, !0, !0),
           ),
           u.add(this.add.image(0, 0, "kimlik_kart_cercevesi").setDisplaySize(i, r)),
           u.add(
             this.add
-              .text(0, r * 0.284, G(m("identity." + o)), {
+              .text(0, r * 0.257, G(m("identity." + o)), {
                 fontFamily: D,
                 fontStyle: "900",
                 fontSize: "28px",
-                color: "#2a1604",
+                color: "#241302",
+                padding: { top: 6, bottom: 2 },
               })
               .setOrigin(0.5)
-              .setLetterSpacing(1)
-              .setShadow(0, 1, "#fff2c4", 1, !1, !0),
+              .setLetterSpacing(1.5)
+              .setShadow(0, 1, "#fff6d0", 2, !1, !0),
           ),
           ((v) => v.setScale(Math.min(1, (i * 0.5) / v.width)))(u.list[u.list.length - 1]),
           u.add(
             this.add
-              .text(0, -r * 0.5 - 16, G(m("identity." + o + ".tag")), {
+              .text(0, -r * 0.5 - 20, G(m("identity." + o + ".tag")), {
                 fontFamily: D,
                 fontStyle: "700",
-                fontSize: "22px",
+                fontSize: "28px",
                 color: "#f4dc90",
+                stroke: "#05070d",
+                strokeThickness: 4,
               })
               .setOrigin(0.5)
-              .setLetterSpacing(10)
+              .setLetterSpacing(9)
               .setShadow(0, 2, "#000", 8, !1, !0),
           ));
       } else {
@@ -8135,7 +8148,7 @@ class ms extends Phaser.Scene {
               let p = g === l;
               this.tweens.add({
                 targets: _,
-                scale: p ? 1.04 : 0.94,
+                scale: p ? 1.03 : 0.94,
                 alpha: p ? 1 : 0.55,
                 duration: 260,
                 ease: "Back.Out",
@@ -8165,7 +8178,7 @@ class ms extends Phaser.Scene {
       this.layer.add(
         this.add
           .text(T / 2, 650, m("intro.kingdomNote"), {
-            ...z(28, "#d9dfee", "700"),
+            ...z(32, "#e4e8f2", "700"),
             align: "center",
             wordWrap: { width: 720, useAdvancedWrap: !0 },
           })
@@ -8204,7 +8217,7 @@ class ms extends Phaser.Scene {
     let TAM = vt.map((h) => "kh_tam_" + h).filter((k) => zt[k]);
     if (TAM.some((k) => !this.textures.exists(k))) return void sayfaIste(this, TAM, () => this.stepHero());
     (this.clear(m("intro.chooseHero"), 2),
-      this.layer.add(this.add.text(T / 2, 222, m("intro.heroNote"), z(26, X.muted, "700")).setOrigin(0.5)));
+      this.layer.add(this.add.text(T / 2, 222, m("intro.heroNote"), z(30, "#b9c2d6", "700")).setOrigin(0.5)));
     let e = [],
       t = null,
       s = Xt(this, T / 2, w - 82, 420, 92, m("intro.toBattle"), () => {
@@ -8217,11 +8230,11 @@ class ms extends Phaser.Scene {
           ));
       });
     s.setAlpha(0).disableInteractive();
-    let a = 400,
-      i = 650;
+    let a = 420,
+      i = 660;
     (vt.forEach((r, n) => {
       let o = he[r],
-        l = T / 2 + (n - 1.5) * (a + 36),
+        l = T / 2 + (n - 1.5) * (a + 30),
         d = this.add.container(l, 590),
         h = jt(this, a, i, !0);
       if (
@@ -8243,39 +8256,40 @@ class ms extends Phaser.Scene {
           .text(0, -50, m(o.nameKey), {
             fontFamily: D,
             fontStyle: "700",
-            fontSize: "28px",
+            fontSize: "34px",
             color: X.cream,
           })
           .setOrigin(0.5, 0)
           .setShadow(0, 2, "#000", 4, !1, !0),
       ),
-        ((v) => v.setScale(Math.min(1, (a - 80) / v.width)))(d.list[d.list.length - 1]),
+        ((v) => v.setScale(Math.min(1, (a - 70) / v.width)))(d.list[d.list.length - 1]),
         d.add(
           this.add
-            .text(0, 6, G(m(o.titleKey) + " · " + m(o.roleKey)), {
+            .text(0, 2, G(m(o.titleKey) + " · " + m(o.roleKey)), {
               fontFamily: D,
               fontStyle: "700",
-              fontSize: "17px",
-              color: "#d8b45a",
+              fontSize: "22px",
+              color: "#e2c06a",
             })
             .setOrigin(0.5, 0)
-            .setLetterSpacing(2),
+            .setLetterSpacing(1.5),
         ),
-        d.add(cs(this, 0, 46, 220)),
+        ((v) => v.setScale(Math.min(1, (a - 60) / v.width)))(d.list[d.list.length - 1]),
+        d.add(cs(this, 0, 44, 220)),
         d.add(
-          this.add.text(0, 66, m(o.passiveKey), {
-            ...z(22, "#e6e9f2", "800"),
+          this.add.text(0, 62, m(o.passiveKey), {
+            ...z(27, "#eef1f8", "800"),
             align: "center",
-            wordWrap: { width: a - 120, useAdvancedWrap: !0 },
+            wordWrap: { width: a - 84, useAdvancedWrap: !0 },
             lineSpacing: 4,
           }).setOrigin(0.5, 0),
         ),
         o.spells.slice(0, 1).forEach((sp, si) =>
           d.add(
-            this.add.text(0, 160 + si * 92, "✦ " + m(sp.nameKey) + "\n" + m(sp.descKey), {
-              ...z(19, X.muted, "700"),
+            this.add.text(0, 182 + si * 92, "✦ " + m(sp.nameKey) + "\n" + m(sp.descKey), {
+              ...z(24, "#c4cbdc", "700"),
               align: "center",
-              wordWrap: { width: a - 120, useAdvancedWrap: !0 },
+              wordWrap: { width: a - 84, useAdvancedWrap: !0 },
               lineSpacing: 3,
             }).setOrigin(0.5, 0),
           ),
