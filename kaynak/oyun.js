@@ -2665,6 +2665,7 @@ var $t = {
   "map.waves": "{n} dalga",
   "map.best": "En iyi",
   "map.newTowers": "Yeni kule",
+  "map.newHere": "Bu bölümde yeni",
   "map.newEnemies": "Yeni düşman",
   "map.recommendedPower": "Önerilen güç",
   "map.yourPower": "Senin gücün",
@@ -3042,7 +3043,7 @@ var $t = {
   "daily.today": "Bugünün kuralı",
   "daily.done": "Bugün kazanıldı ✓",
   "daily.locked": "İlk bölümü geçince açılır",
-  "daily.reward": "Ödül: Günlük rozeti, hazine ve elmas (ilk 10 zafer +1 Taç Puanı)",
+  "daily.reward": "Günlük Meydan Okuma ödülü: rozet, hazine ve elmas",
   "daily.streak": "Seri: {n} gün",
   "daily.k.kitlik": "Altın Kıtlığı",
   "daily.k.kitlik.d": "%40 daha az altınla başlarsın.",
@@ -3370,6 +3371,7 @@ var Ls = {
   "map.waves": "{n} waves",
   "map.best": "Best",
   "map.newTowers": "New tower",
+  "map.newHere": "New in this stage",
   "map.newEnemies": "New enemy",
   "map.recommendedPower": "Recommended power",
   "map.yourPower": "Your power",
@@ -3748,7 +3750,7 @@ var Ls = {
   "daily.today": "Today's rule",
   "daily.done": "Won today ✓",
   "daily.locked": "Unlocks after the first stage",
-  "daily.reward": "Reward: Daily badge, treasure and diamonds (first 10 wins +1 Crown Point)",
+  "daily.reward": "Daily Challenge reward: badge, treasure and diamonds",
   "daily.streak": "Streak: {n} days",
   "daily.k.kitlik": "Gold Famine",
   "daily.k.kitlik.d": "You start with 40% less gold.",
@@ -4380,8 +4382,7 @@ class Ze extends Phaser.Scene {
       return;
     }
     let e = this.add.video(0, 0);
-    (e.loadURL(_e.giris, !1),
-      this.stage.add(e),
+    (this.stage.add(e),
       (this.intro = e),
       e.on("created", () => this.fit(e)),
       e.once("complete", () => this.toWaiting()),
@@ -4405,7 +4406,10 @@ class Ze extends Phaser.Scene {
       e.on("unlocked", () => t.destroy()),
       e.setMute(!0),
       this.input.once("pointerdown", () => !this.leaving && e.isPlaying() && e.setMute(!1)),
-      e.play(!1),
+      videoAdres(videoSec(_e.giris)).then((u) => {
+        if (!e.scene || this.leaving || this.waiting) return;
+        (e.loadURL(u, !1), e.setMute(!0), e.play(!1));
+      }),
       this.stage.add(this.softEdges()));
     let s = this.add
       .text(T - Be - 48, 52, m("opening.skip") + "  ›", {
@@ -4546,7 +4550,7 @@ class Ze extends Phaser.Scene {
     }
     // tam ekran: logonun durduğu yerden (küçülmüş katmanın ölçeğiyle) başlar, ekranı tamamen kaplayana kadar açılır
     let t = this.add.video(T / 2, w / 2).setVisible(!1).setDepth(50);
-    ((this.burst = t), t.loadURL(e, !1));
+    ((this.burst = t), t.loadURL(videoBlob[e] ?? e, !1));
     let s = () => {
         let vw = t.width || 1920,
           vh = t.height || 1080,
@@ -7064,6 +7068,28 @@ function da(e) {
 function ha(e) {
   return Rt[e] ?? null;
 }
+// Videolar: telefon videoyu parça parça (range) istediği için servis çalışanı onları saklayamıyordu; her açılışta yeniden inebiliyordu.
+// Video bir kez bütün olarak indirilir (servis çalışanı kalıcı önbelleğe yazar), sonraki açılışlarda telefondan blob olarak oynar.
+var videoBlob = {},
+  videoSoz = {};
+function videoSec(e) {
+  if (!Array.isArray(e)) return e;
+  let t = document.createElement("video");
+  for (let s of e) if (t.canPlayType(s.includes(".webm") ? 'video/webm; codecs="vp9,opus"' : 'video/mp4; codecs="avc1.640028,mp4a.40.2"')) return s;
+  return e[0];
+}
+function videoHazirla(u) {
+  if (!u || typeof fetch != "function") return Promise.resolve(u);
+  if (videoBlob[u]) return Promise.resolve(videoBlob[u]);
+  return (videoSoz[u] ??= fetch(u)
+    .then((r) => (r.ok ? r.blob() : null))
+    .then((b) => (b && b.size > 1e4 ? (videoBlob[u] = URL.createObjectURL(b)) : u))
+    .catch(() => u));
+}
+// en çok `sn` milisaniye bekler; yetişmezse video akıştan oynar (ilk açılış), indirme arkada sürer
+function videoAdres(u, sn = 2500) {
+  return Promise.race([videoHazirla(u), new Promise((r) => setTimeout(() => r(videoBlob[u] ?? u), sn))]);
+}
 function Q(e) {
   return e in et && (!ke || (ke.textures.exists(e) && ke.textures.get(e).frameTotal > 2));
 }
@@ -7200,6 +7226,9 @@ class ls extends Phaser.Scene {
   }
   async create() {
     (ua(this), Ys(this.game));
+    try {
+      (videoHazirla(videoSec(_e.giris)), videoHazirla(videoSec(_e.gecis)));
+    } catch {}
     let e = Us();
     (it(e.lang),
       await Ua(),
@@ -7691,10 +7720,11 @@ function $a(e, t, s, a, i, r) {
       .setShadow(0, 3, "#000000", 6, !1, !0);
     if (M("baslik_seridi")) {
       let d = e.add.image(0, -i / 2 - 10, "baslik_seridi"),
-        h = Math.min(a + 40, Math.max(l.width / 0.56, 520));
+        h = Math.min(a + 40, Math.max(l.width / 0.5, 520));
       (d.setDisplaySize(h, (h * d.height) / d.width), l.setY(-i / 2 + 2), n.add(d));
       // şeridin düz orta kısmı ~%56; uzun başlık sığmazsa küçülür
-      if (l.width > h * 0.56) l.setScale((h * 0.56) / l.width);
+      // şeridin iki yanındaki mavi taşlara binmesin: yazı şeridin ortadaki %50'sini geçmez
+      if (l.width > h * 0.5) l.setScale((h * 0.5) / l.width);
     }
     n.add(l);
   }
@@ -11039,7 +11069,7 @@ class _s extends Phaser.Scene {
       let PW = 1560,
         PH = 790,
         t = this.add.container(T / 2, w / 2 + 14),
-        pan = pe(this, 0, 0, PW, PH, e.gunluk ? m("daily.title") + " · " + m(e.nameKey) : m(e.nameKey));
+        pan = pe(this, 0, 0, PW, PH, m(e.nameKey));
       t.add(pan);
       t.add(this.add.zone(0, 0, PW, PH).setInteractive());
       let ALTIN = "#e8c87a",
@@ -11051,11 +11081,11 @@ class _s extends Phaser.Scene {
         },
         baslik = (x, y, metin, gen, ortala) => {
           // altın uçlu lacivert kurdele üstünde başlık; kurdele yoksa ince çizgi
-          let k = this.add.text(0, y, G(metin), { fontFamily: D, fontStyle: "700", fontSize: "20px", color: ALTIN }).setOrigin(0.5, 0.5).setLetterSpacing(3).setShadow(0, 2, "#000", 4, !1, !0);
+          let k = this.add.text(0, y, G(metin), { fontFamily: D, fontStyle: "700", fontSize: "26px", color: "#f4dc90", stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5, 0.5).setLetterSpacing(3).setShadow(0, 2, "#000", 4, !1, !0);
           if (M("brf_baslik_kurdelesi")) {
             let kw = gen > 0 ? gen : Math.max(250, k.width / 0.64),
               cx = ortala ? x : x + kw / 2,
-              im = this.add.image(cx, y, "brf_baslik_kurdelesi").setDisplaySize(kw, gen > 0 ? 46 : Math.max(40, kw / 6));
+              im = this.add.image(cx, y, "brf_baslik_kurdelesi").setDisplaySize(kw, Math.max(52, kw / 6));
             if (gen > 0 && k.width > kw * 0.74) k.setLetterSpacing(1);
             if (gen > 0 && k.width > kw * 0.8) k.setScale((kw * 0.8) / k.width);
             // yan yana iki kurdelede yazı boyu ve yükseklik eşit olsun
@@ -11162,11 +11192,11 @@ class _s extends Phaser.Scene {
           });
           // seçili zorluğun açıklaması parşömenin altında
           if (this.secMod !== "normal")
-            mk.add(this.add.text(LX, PY + PWd * 0.125 + 6, m("mode." + this.secMod + ".d"), { ...z(20, "#ff9a7a", "800"), align: "center" }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0));
+            mk.add(sigdir(this.add.text(LX, PY + PWd * 0.125 + 6, m("mode." + this.secMod + ".d"), { ...z(22, "#ff9a7a", "800"), align: "center" }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0), PWd));
         };
         if (e.gunluk) {
           this.secMod = "normal";
-          mk.add(this.add.text(LX, PY + PWd * 0.125 + 6, m("daily.reward"), { ...z(19, "#ffcf7a", "800"), align: "center", wordWrap: { width: PWd } }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0));
+          mk.add(sigdir(this.add.text(LX, PY + PWd * 0.125 + 6, m("daily.reward"), { ...z(22, "#ffcf7a", "800"), align: "center" }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0), PWd));
           if (M("rozet_gunluk")) {
             let rg = wt(C(this, LX + GW / 2 - 60, GY - GH / 2 + 56, "rozet_gunluk", 1), 84);
             (mk.add(rg), this.tweens.add({ targets: rg, angle: { from: -6, to: 6 }, yoyo: !0, repeat: -1, duration: 1400, ease: "Sine.InOut" }));
@@ -11209,10 +11239,11 @@ class _s extends Phaser.Scene {
           dx = RX + tk * ADIM;
         // grup başlıkları kendi madalyonlarının üstünde ortalanır (sağdaki çarpıya taşmasın)
         // kurdele grup genişliğini aşmasın (tek kule + tek düşmanda iki başlık üst üste biniyordu)
-        let kisa = (g) => (tk && dk ? Math.max(170, g * ADIM - 14) : 0);
+        // kule ve düşman birlikte yeniyse iki küçük kurdele yerine tek başlık (iki dar kurdelede yazı okunmuyordu)
         ((this._brfOlcek = 1), (this._brfYazi = []));
-        if (tk) baslik(RX + (tk * ADIM) / 2, HY, m("map.newTowers"), kisa(tk), !0);
-        if (dk) baslik(dx + (dk * ADIM) / 2, HY, m("map.newEnemies"), kisa(dk), !0);
+        if (tk && dk) baslik(RX + (yeni.length * ADIM) / 2, HY, m("map.newHere"), 0, !0);
+        else if (tk) baslik(RX + (tk * ADIM) / 2, HY, m("map.newTowers"), 0, !0);
+        else baslik(dx + (dk * ADIM) / 2, HY, m("map.newEnemies"), 0, !0);
         e.newTowers.forEach((u, f) => madalyon(RX + 92 + f * ADIM, HY + 116, ii[u] ?? "ikon_kilit", m(oe[u].nameKey), !1));
         e.newEnemies.forEach((u, f) => madalyon(dx + 92 + f * ADIM, HY + 116, Yt(Te[u].art), m(Te[u].nameKey), !0));
       }
@@ -14239,8 +14270,7 @@ class Rs extends Phaser.Scene {
         g.on("created", () => g.setDisplaySize(re, ue).setVisible(!0)),
         g.on("error", () => g.destroy()),
         g.on("unsupported", () => g.destroy()),
-        g.loadURL(r.video, !0),
-        g.play(!0));
+        videoAdres(videoSec(r.video), 8000).then((u) => g.scene && (g.loadURL(u, !0), g.play(!0))));
     }
     if (!s && e.river) {
       let g = this.add.graphics().setDepth(-895);
