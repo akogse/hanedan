@@ -4636,9 +4636,20 @@ class Ze extends Phaser.Scene {
         let vw = t.width || 1920,
           vh = t.height || 1080,
           k0 = (this.stage.scale || 1) * (w / vh),
-          k1 = Math.max(T / vw, w / vh) * 1.02;
+          // ekran yüksekliğine sığar (logo kesilmez); yanlarda kalan video kenarı yumuşak karartmayla kaybolur
+          k1 = w / vh,
+          dw = vw * k1;
         (t.setSize(vw, vh), t.setScale(k0).setPosition(T / 2 + (this.stage.x - T / 2), this.stage.y), t.setVisible(!0), this.stage.setVisible(!1));
         this.tweens.add({ targets: t, scale: k1, x: T / 2, y: w / 2, duration: 650, ease: "Cubic.Out" });
+        if (dw < T + 4) {
+          let kn = this.add.graphics().setDepth(51),
+            KG = 220,
+            sol = T / 2 - dw / 2,
+            sag = T / 2 + dw / 2;
+          (kn.fillStyle(0, 1), kn.fillRect(-20, -20, sol + 20 + 2, w + 40), kn.fillRect(sag - 2, -20, T - sag + 22, w + 40));
+          (kn.fillGradientStyle(0, 0, 0, 0, 1, 0, 1, 0), kn.fillRect(sol, -20, KG, w + 40));
+          (kn.fillGradientStyle(0, 0, 0, 0, 0, 1, 0, 1), kn.fillRect(sag - KG, -20, KG, w + 40));
+        }
       },
       a = this.time.addEvent({
         delay: 16,
@@ -7702,7 +7713,7 @@ function rehber(e, adimlar, bitti, x0 = -Ke, x1 = T + Ke) {
       // konuşma kutusu: hedefin karşı yarısında
       kutu.removeAll(!0);
       let KW = Math.min(1180, x1 - x0 - 80),
-        KH = 236,
+        KH = 250,
         ky = h && h.y > w * 0.5 ? 70 + KH / 2 + 60 : w - KH / 2 - 170,
         kx = (x0 + x1) / 2;
       if (h && h.y > w * 0.5 && h.y - h.h / 2 < ky + KH / 2 + 30) ky = Math.max(KH / 2 + 30, h.y - h.h / 2 - KH / 2 - 60);
@@ -7720,19 +7731,19 @@ function rehber(e, adimlar, bitti, x0 = -Ke, x1 = T + Ke) {
       let tx = px + 130,
         ad = e.add.text(tx, -KH / 2 + 34, G(hk ? m(hk.nameKey) : a.kim), { fontFamily: D, fontStyle: "700", fontSize: "28px", color: "#f4dc90" }).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0);
       kutu.add(ad);
-      if (hk) kutu.add(e.add.text(tx + ad.width + 18, -KH / 2 + 40, m(hk.titleKey), z(22, "#b9b3a2", "700")));
+      if (hk) kutu.add(e.add.text(tx + ad.width + 18, -KH / 2 + 40, m(hk.titleKey), z(24, "#c9c2ae", "700")));
       tam = a.metin;
-      yazi = e.add.text(tx, -KH / 2 + 82, "", { ...z(28, "#f1e7cd", "700"), wordWrap: { width: KW / 2 - tx - 40, useAdvancedWrap: !0 }, lineSpacing: 6 });
+      yazi = e.add.text(tx, -KH / 2 + 80, "", { ...z(31, "#f4ecd6", "700"), wordWrap: { width: KW / 2 - tx - 40, useAdvancedWrap: !0 }, lineSpacing: 6 });
       kutu.add(yazi);
       let n = 0;
       akis = e.time.addEvent({ delay: 18, repeat: tam.length - 1, callback: () => yazi.setText(tam.slice(0, ++n)) });
-      let ip = e.add.text(KW / 2 - 34, KH / 2 - 26, (i + 1 < adimlar.length ? m("rh.devam") : m("common.ok") || "Tamam") + "  ›", z(20, "#e8c87a", "800")).setOrigin(1, 0.5);
+      let ip = e.add.text(KW / 2 - 34, KH / 2 - 26, (i + 1 < adimlar.length ? m("rh.devam") : m("common.ok") || "Tamam") + "  ›", z(26, "#f4dc90", "800")).setOrigin(1, 0.5);
       (kutu.add(ip), e.tweens.add({ targets: ip, alpha: 0.35, duration: 650, yoyo: !0, repeat: -1 }));
       if (adimlar.length > 1)
         for (let k = 0; k < adimlar.length; k++) kutu.add(e.add.circle(tx + k * 22, KH / 2 - 26, 6, k === i ? 16047248 : 5263440));
       (kutu.setAlpha(0).setScale(0.96), e.tweens.add({ targets: kutu, alpha: 1, scale: 1, duration: 220, ease: "Back.Out" }));
     };
-  let gec = e.add.text(x1 - Be - 40, 168, m("rh.gec") + "  ✕", z(24, "#cfc6ae", "800")).setOrigin(1, 0).setShadow(0, 2, "#000", 4, !1, !0).setInteractive({ useHandCursor: !0 });
+  let gec = e.add.text(x0 + Ke + Be + 40, 132, m("rh.gec") + "  ✕", z(28, "#e2dac6", "800")).setOrigin(0, 0).setShadow(0, 2, "#000", 4, !1, !0).setInteractive({ useHandCursor: !0 });
   (gec.on("pointerup", (q, a, b, ev) => (ev?.stopPropagation?.(), bitir())), kok.add(gec));
   (girdi.on("pointerup", () => ileri()), kok.setAlpha(0), e.tweens.add({ targets: kok, alpha: 1, duration: 300 }), ileri());
   return kok;
@@ -10216,7 +10227,8 @@ class _s extends Phaser.Scene {
     });
   }
   maxScroll() {
-    return Math.max(0, ys - at);
+    // sağ sütundaki madalyonlar (haberci, günlük, sonsuz) haritanın son düğümlerini örtmesin: harita kenarının ötesine 300 birim kayar
+    return Math.max(0, ys + 300 - at);
   }
   setScroll(e) {
     ((this.scroll = Phaser.Math.Clamp(e, 0, this.maxScroll())), (this.world.x = -this.scroll - Ke));
@@ -10299,16 +10311,21 @@ class _s extends Phaser.Scene {
     }
     for (let n of ce) this.stageNode(n);
     if (!t) this.fogEra(1);
+    // haritanın sağ ucu: sisli karanlığa kararır (3. çağ henüz yok)
+    let kz = this.add.graphics();
+    (kz.fillGradientStyle(527380, 527380, 527380, 527380, 0, 0.97, 0, 0.97), kz.fillRect(ys - 260, 0, 270, w), kz.fillStyle(527380, 0.97), kz.fillRect(ys + 9, 0, 340, w), e.add(kz));
     let r = this.add
-      .text(ys - 150, 170, G(m("era.3") + " · " + m("common.comingSoon")), {
+      .text(ys - 280, 170, G(m("era.3") + " · " + m("common.comingSoon")), {
         fontFamily: D,
         fontStyle: "700",
-        fontSize: "20px",
+        fontSize: "26px",
         color: "#e8dcc0",
+        stroke: "#05070d",
+        strokeThickness: 5,
       })
       .setOrigin(1, 0.5)
       .setLetterSpacing(3)
-      .setAlpha(0.7);
+      .setAlpha(0.85);
     e.add(r);
   }
   inkPanel(e) {
@@ -16829,30 +16846,35 @@ class Os extends Phaser.Scene {
             h = s % 2 === 0,
             u = h ? 300 : O - 300;
           if (M("konusma_kutusu")) {
-            let g = (O - 1500) / 2,
-              p = w - 290,
-              y = h ? g + 220.5 : g + 1500 - 220.5,
-              k = p - 212.40234375 + 198.80859375;
-            if (l || M("kahraman_" + o.speaker + "_portre")) a.add(Ae(this, y, k, 128, "kahraman_" + o.speaker + "_portre", he[o.speaker]?.color ?? 9075298));
+            // hikâye kutusu telefonda okunur boyda: kutu %12 büyük, yazı 36
+            let K = Math.min(1.12, (O - 40) / 1500),
+              BW = 1500 * K,
+              BH = 424.8046875 * K,
+              g = (O - BW) / 2,
+              p = w - 74 - BH / 2,
+              y = h ? g + 220.5 * K : g + BW - 220.5 * K,
+              k = p - 13.6 * K;
+            if (l || M("kahraman_" + o.speaker + "_portre")) a.add(Ae(this, y, k, 128 * K, "kahraman_" + o.speaker + "_portre", he[o.speaker]?.color ?? 9075298));
             else
-              (a.add(this.add.circle(y, k, 132, 858168)),
+              (a.add(this.add.circle(y, k, 132 * K, 858168)),
                 a.add(this.add.text(y, k, "?", ge(110, "#f4dc90")).setOrigin(0.5)));
             a.add(
               this.add
                 .image(O / 2, p, "konusma_kutusu")
-                .setDisplaySize(1500, 424.8046875)
+                .setDisplaySize(BW, BH)
                 .setFlipX(!h),
             );
             // çevrilmiş kutuda sol üst kıvrım ismin ilk harfini örtüyordu
-            let v = h ? g + 434.99999999999994 : g + 150,
-              R = 920;
+            let v = h ? g + 435 * K : g + 150 * K,
+              R = 920 * K;
             (a.add(
               this.add
-                .text(v, p - 212.40234375 + 106.201171875, d, ge(34, "#f4dc90"))
+                .text(v, p - 112 * K, d, ge(38, "#f4dc90"))
                 .setShadow(0, 2, "#000", 6, !1, !0),
             ),
-              a.add(ne(this, v, p - 212.40234375 + 161.42578125, m(o.key, hk()), R, 32, "#eef0f6")),
-              a.add(this.add.text(v + R, p + 212.40234375 - 106.201171875, "▶", z(28, "#f4dc90")).setOrigin(1, 0.5)));
+              a.add(ne(this, v, p - 56 * K, m(o.key, hk()), R, 36, "#f2f3f8")),
+              a.add(this.add.text(v + R, p + 92 * K, "▶", z(30, "#f4dc90")).setOrigin(1, 0.5)));
+            a.add(this.add.text(v + R / 2, p + 92 * K, `${s + 1} / ${e.length}`, Z(24, "#c9c2ae", 4)).setOrigin(0.5));
           } else {
             if (l || M("kahraman_" + o.speaker + "_portre")) a.add(Ae(this, u, w - 300, 140, "kahraman_" + o.speaker + "_portre", he[o.speaker]?.color ?? 9075298));
             else
@@ -16870,7 +16892,7 @@ class Os extends Phaser.Scene {
               a.add(this.add.text(f + 40, w - 390, d, ge(36, "#f4dc90"))),
               a.add(ne(this, f + 40, w - 336, m(o.key, hk()), _ - 80, 36)));
           }
-          a.add(this.add.text(O / 2, w - 120, `${s + 1} / ${e.length}`, Z(26)).setOrigin(0.5));
+          if (!M("konusma_kutusu")) a.add(this.add.text(O / 2, w - 120, `${s + 1} / ${e.length}`, Z(26)).setOrigin(0.5));
         };
       i();
       let r = this.add.zone(0, 0, O, w).setOrigin(0).setInteractive();
@@ -17659,7 +17681,7 @@ function reklamIzle(e, yer) {
       perde = e.add.rectangle(0, 0, W * 3, H * 3, 0, 0.82).setOrigin(0.5).setPosition(W / 2, H / 2).setInteractive();
     kap.add(perde);
     let p = e.add.container(W / 2, H / 2);
-    (kap.add(p), p.add(pe(e, 0, 0, 760, 420, m("reklam.geliyor"))));
+    (kap.add(p), p.add(pe(e, 0, 0, 760, 480, m("reklam.geliyor"))));
     if (M("ikon_hazine")) p.add(wt(C(e, 0, -40, "ikon_hazine", 1), 96));
     p.add(e.add.text(0, 40, m("reklam.demo"), { ...z(24, "#e9e1cc", "700"), align: "center", wordWrap: { width: 620 } }).setOrigin(0.5));
     let sayac = e.add.text(0, 92, String(REKLAM.demoSaniye), { fontFamily: DD, fontStyle: "900", fontSize: "48px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0.5);
@@ -17669,7 +17691,7 @@ function reklamIzle(e, yer) {
         if (bitti) return;
         ((bitti = !0), clearInterval(zm), kap.destroy(), ok && reklamSay(), coz(ok));
       };
-    let vz = F(e, 0, 168, 260, 76, m("reklam.vazgec"), () => kapat(!1), "stone");
+    let vz = F(e, 0, 160, 260, 80, m("reklam.vazgec"), () => kapat(!1), "stone");
     p.add(vz);
     // gerçek saatle sayar: sonuç ekranında sahne saati duraklatılmış olabilir
     let kalan = REKLAM.demoSaniye,
@@ -17679,7 +17701,7 @@ function reklamIzle(e, yer) {
         sayac.setText(String(Math.max(0, kalan)));
         if (kalan <= 0) {
           (clearInterval(zm), sayac.setVisible(!1), vz.destroy());
-          let al = F(e, 0, 140, 320, 90, m("reklam.al"), () => kapat(!0), "gold");
+          let al = F(e, 0, 150, 320, 90, m("reklam.al"), () => kapat(!0), "gold");
           (p.add(al), al.setScale(0), e.tweens.add({ targets: al, scale: 1, duration: 260, ease: "Back.Out" }), V("upgrade", { volume: 0.6 }));
         }
       }, 1000);
