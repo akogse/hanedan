@@ -2882,6 +2882,15 @@ var $t = {
   "end.retry": "Tekrar dene",
   "end.map": "Haritaya dön",
   "end.next": "Sonraki bölüm",
+  "reklam.katla": "Ganimet ×{n}",
+  "reklam.dinle": "Haberciyi dinle",
+  "reklam.ilk": "Habercinin ilk hediyesi",
+  "reklam.aldric": "Bir haberci geldi, {hitap}. Başkentten. Dinlerseniz Kral ganimetimizi katlar.",
+  "reklam.geliyor": "Haberci geliyor…",
+  "reklam.demo": "Demo: burada gerçek bir reklam oynar.",
+  "reklam.al": "Ödülü al",
+  "reklam.vazgec": "Vazgeç",
+  "reklam.katlandi": "Ganimet katlandı",
   "end.tip": "İpucu: Kuleleri yükseltmek, yeni kule kurmaktan çoğu zaman daha verimlidir. Kışlayı kavşaklara kur.",
   "end.heroXp": "{hero} +{n} deneyim",
   "end.xpWord": "deneyim",
@@ -3566,6 +3575,15 @@ var Ls = {
   "end.retry": "Try again",
   "end.map": "Back to map",
   "end.next": "Next stage",
+  "reklam.katla": "Spoils ×{n}",
+  "reklam.dinle": "Hear the herald",
+  "reklam.ilk": "The herald's first gift",
+  "reklam.aldric": "A herald has come, {hitap}. From the capital. Hear him out and the King multiplies our spoils.",
+  "reklam.geliyor": "The herald approaches…",
+  "reklam.demo": "Demo: a real ad plays here.",
+  "reklam.al": "Claim reward",
+  "reklam.vazgec": "Cancel",
+  "reklam.katlandi": "Spoils multiplied",
   "end.tip": "Tip: upgrading towers often beats building new ones. Put barracks at road bends.",
   "end.heroXp": "{hero} +{n} XP",
   "end.xpWord": "XP",
@@ -17030,6 +17048,8 @@ class Os extends Phaser.Scene {
       (ai >= 0 ? o.addAt(isk, ai) : o.add(isk), this.tweens.add({ targets: isk, alpha: 0.85, duration: 600 }), this.tweens.add({ targets: isk, angle: 360, duration: 26000, repeat: -1 }));
     }
     let KUC = (m2) => this.add.text(0, 0, G(m2), { fontFamily: D, fontStyle: "700", fontSize: "21px", color: "#e8c87a" }).setOrigin(0.5).setLetterSpacing(3).setShadow(0, 2, "#000", 4, !1, !0);
+    let hzToplam = 0,
+      hzYazi = null;
     if (e.victory) {
       let YB = M("z_yildiz") && M("z_yildiz_yuva"),
         SY = d ? -150 : -230;
@@ -17076,6 +17096,7 @@ class Os extends Phaser.Scene {
         if (es) es.treasure += g.treasure;
         else bir.push({ ...g });
       }
+      hzToplam = bir.find((x) => x.treasure)?.treasure ?? 0;
       let CX = -270,
         CY = d ? 128 : 60,
         bs = KUC(this.b.gunluk ? m("daily.title") : n.length ? m("end.rewards") : m("end.replayReward"));
@@ -17095,7 +17116,8 @@ class Os extends Phaser.Scene {
           (wt(ic, 62), kart.add(ic));
           let sayi = (yz.match(/\d+/) || [""])[0],
             ad = yz.replace(/\d+\s*/, "");
-          kart.add(this.add.text(0, kh * 0.33, sayi || "★", { fontFamily: D, fontStyle: "700", fontSize: "24px", color: "#f4dc90" }).setOrigin(0.5));
+          let sy0 = this.add.text(0, kh * 0.33, sayi || "★", { fontFamily: D, fontStyle: "700", fontSize: "24px", color: "#f4dc90" }).setOrigin(0.5);
+          (kart.add(sy0), g.treasure && (hzYazi = sy0));
           kart.add(this.add.text(0, kh * 0.5 + 12, ad, { ...z(NK > 3 ? 16 : 19, "#e9e1cc", "800"), align: "center", wordWrap: { width: KA - 14, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
         } else (kart.add(C(this, 0, -20, ik, 0.75)), kart.add(this.add.text(0, 30, yz, z(22)).setOrigin(0.5)));
         (kart.setScale(0, 1), o.add(kart));
@@ -17183,14 +17205,175 @@ class Os extends Phaser.Scene {
     let h = ce.find((f) => f.id === e.stageId + 1),
       u = e.victory && h?.playable,
       BYB = PY0 + PH0 / 2 - 70;
-    (o.add(F(this, u ? -380 : -180, BYB, 280, 96, m("end.retry"), () => this.restart(), "stone")),
-      o.add(F(this, u ? -80 : 180, BYB, 280, 96, m("end.map"), () => this.b.scene.start("Map"), "stone")));
+    let hb = e.victory && hzToplam > 0;
+    if (hb) {
+      (o.add(F(this, u ? -440 : -330, BYB, 210, 96, m("end.retry"), () => this.restart(), "stone")),
+        o.add(F(this, u ? -215 : -100, BYB, 210, 96, m("end.map"), () => this.b.scene.start("Map"), "stone")));
+      ganimetHabercisi(this, o, u ? 50 : 200, BYB, e, hzToplam, hzYazi, ok);
+    } else
+      (o.add(F(this, u ? -380 : -180, BYB, 280, 96, m("end.retry"), () => this.restart(), "stone")),
+        o.add(F(this, u ? -80 : 180, BYB, 280, 96, m("end.map"), () => this.b.scene.start("Map"), "stone")));
     if (u) {
-      let sd = savasDugmesi(this, 300, BYB - 6, 400, m("end.next"), () => this.b.scene.start("Battle", { stageId: h.id }));
+      let sd = savasDugmesi(this, hb ? 360 : 300, BYB - 6, hb ? 340 : 400, m("end.next"), () => this.b.scene.start("Battle", { stageId: h.id }));
       (o.add(sd), this.tweens.add({ targets: sd, scale: 1.035, duration: 900, yoyo: !0, repeat: -1, ease: "Sine.InOut", delay: 2200 }));
     }
     (o.setScale(0.7), this.tweens.add({ targets: o, scale: 1, duration: 260, ease: "Back.Out" }));
   }
+}
+// ---- Reklam ve elmas ekonomisi ayarları: tek yerde; yayından sonra gerçek veriyle ayarlanır ----
+var REKLAM = {
+  gecisIlkBolum: 3, // bu bölüm geçilmeden geçiş reklamı yok
+  gecisSavasAraligi: 3,
+  gecisDakika: 4,
+  sandikMin: 20,
+  sandikMax: 40,
+  gunIlkCift: 3,
+  buyukSandikHer: 10,
+  buyukSandik: 150,
+  yorgunEsik: 20,
+  yorgunMin: 10,
+  yorgunMax: 20,
+  ganimetKat: 2,
+  ilkKatlamaKat: 3,
+  demoSaniye: 5,
+};
+function reklamKayit() {
+  let r = (P().reklam ??= {}),
+    bugun = gunTarih();
+  if (r.gun !== bugun) ((r.gun = bugun), (r.gunSayi = 0));
+  return r;
+}
+function reklamSay() {
+  let r = reklamKayit();
+  ((r.toplam = (r.toplam ?? 0) + 1), (r.gunSayi = (r.gunSayi ?? 0) + 1), j());
+}
+// Zafer ekranı: haberciyi dinle -> ganimet katlanır (ilk seferde x3). 1. bölümde Aldric öğretir.
+function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
+  let r = reklamKayit(),
+    ilk = !r.ilkKatlama,
+    kat = ilk ? REKLAM.ilkKatlamaKat : REKLAM.ganimetKat,
+    mesgul = !1;
+  let ust = sc.add.text(x + 70, y - 66, "\u25B6  " + G(ilk ? m("reklam.ilk") : m("reklam.dinle")), { fontFamily: D, fontStyle: "700", fontSize: "18px", color: "#9fd0ff" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0);
+  let d = F(
+    sc,
+    x,
+    y,
+    270,
+    96,
+    m("reklam.katla", { n: kat }),
+    async () => {
+      if (mesgul) return;
+      mesgul = !0;
+      let ok = await reklamIzle(sc, "ganimet");
+      if (!ok) return void (mesgul = !1);
+      let t = P(),
+        ek = hz * (kat - 1);
+      ((t.treasure += ek), (r.ilkKatlama = !0), j());
+      (V("altin", { volume: 0.95 }), sc.cameras.main.shake(120, 0.003));
+      if (yazi) {
+        let s0 = { v: hz },
+          sc0 = yazi.scale;
+        (sc.tweens.add({ targets: s0, v: hz * kat, duration: 1100, ease: "Cubic.Out", onUpdate: () => yazi.setText(String(Math.round(s0.v))) }),
+          sc.tweens.add({ targets: yazi, scale: sc0 * 1.5, duration: 260, yoyo: !0, repeat: 2 }));
+      }
+      (sc.tweens.killTweensOf(d), d.destroy(), ust.destroy());
+      if (bal) (sc.tweens.killTweensOf(bal), sc.tweens.add({ targets: bal, alpha: 0, duration: 300, onComplete: () => bal.destroy() }));
+      // düğmenin yerinde sade bir onay, üstünde kazanç
+      let onay = sc.add.text(x, y, "\u2713  " + G(m("reklam.katla", { n: kat })), { fontFamily: D, fontStyle: "700", fontSize: "24px", color: "#9fd0ff" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0),
+        not = sc.add.text(x, y - 66, "+" + ek + "  " + G(m("reklam.katlandi")), { fontFamily: DD, fontStyle: "900", fontSize: "24px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 5 }).setOrigin(0.5).setScale(0);
+      (o.add([onay, not]), sc.tweens.add({ targets: not, scale: 1, duration: 360, ease: "Back.Out" }));
+      sc.tweens.add({ targets: not, y: y - 120, alpha: 0, delay: 1700, duration: 900, ease: "Cubic.In", onComplete: () => not.destroy() });
+      if (M("ikon_hazine"))
+        for (let k = 0; k < 14; k++) {
+          let c = C(sc, x + (Math.random() - 0.5) * 60, y - 20, "ikon_hazine", 1);
+          (wt(c, 34), o.add(c));
+          sc.tweens.add({ targets: c, x: c.x + (Math.random() - 0.5) * 420, y: c.y - 120 - Math.random() * 200, alpha: 0, angle: (Math.random() - 0.5) * 360, duration: 900 + Math.random() * 500, ease: "Cubic.Out", onComplete: () => c.destroy() });
+        }
+    },
+    "blue",
+    { icon: "ikon_hazine", size: 30 },
+  );
+  (o.add([ust, d]), sc.tweens.add({ targets: d, scale: 1.05, duration: 800, yoyo: !0, repeat: -1, ease: "Sine.InOut", delay: 2400 }));
+  // 1. bölüm: Aldric haberciyi tanıtır (yalnız ilk kez, oyuncuyu zorlamadan).
+  // Geniş ekranda soldaki tam boy kahramanın konuşma balonu olur; bilgileri örtmez.
+  let bal = null;
+  if (ilk && e.stageId === 1 && !sc.b?.gunluk) {
+    let yan = O / 2 - 560 * ok,
+      genis = sc.genisSonuc && yan >= 150,
+      BW = genis ? 470 : 560,
+      metin = sc.add.text(0, 0, m("reklam.aldric", hk()), { ...z(21, "#efe6cf", "700"), wordWrap: { width: BW - (genis ? 44 : 130), useAdvancedWrap: !0 }, lineSpacing: 3 }).setOrigin(genis ? 0.5 : 0, 0.5),
+      BH = Math.max(96, metin.height + 40),
+      bx,
+      by,
+      ux,
+      uy;
+    if (genis) {
+      let H = Math.min(w * 0.86, (yan + 120) * 1.65),
+        fx = O / 2 - 560 * ok - yan * 0.42,
+        ust0 = w + 10 - H;
+      ((bx = Math.max(BW / 2 + 16, fx + BW * 0.32)), (by = Math.max(BH / 2 + 14, ust0 + H * 0.02 - BH / 2 - 10)), (ux = fx + 30 - bx), (uy = ust0 + H * 0.06 - by));
+      bal = sc.add.container(bx, by).setDepth(3).setAlpha(0);
+    } else {
+      ((bx = Math.min(x, 140)), (by = y - 196), (ux = x - bx), (uy = BH / 2 + 26));
+      bal = sc.add.container(bx, by).setAlpha(0);
+      o.add(bal);
+    }
+    let kut = sc.add.graphics();
+    (kut.fillStyle(1182985, 0.95), kut.fillRoundedRect(-BW / 2, -BH / 2, BW, BH, 14), kut.lineStyle(2, 13081150, 1), kut.strokeRoundedRect(-BW / 2, -BH / 2, BW, BH, 14));
+    // kuyruk balonun kenarından konuşana doğru
+    let kx = Math.max(-BW / 2 + 30, Math.min(BW / 2 - 30, ux * 0.35)),
+      ky = uy > 0 ? BH / 2 - 2 : -BH / 2 + 2,
+      ux2 = Math.max(-BW / 2, Math.min(BW / 2, ux * 0.6)),
+      uy2 = uy > 0 ? Math.min(uy, BH / 2 + 34) : Math.max(uy, -BH / 2 - 34);
+    (kut.fillStyle(1182985, 0.95), kut.fillTriangle(kx - 16, ky, kx + 16, ky, ux2, uy2), kut.lineStyle(2, 13081150, 1), kut.lineBetween(kx - 16, ky, ux2, uy2), kut.lineBetween(kx + 16, ky, ux2, uy2));
+    bal.add(kut);
+    if (genis) bal.add(metin.setPosition(0, 0));
+    else (bal.add(Ae(sc, -BW / 2 + 58, 0, 42, "kahraman_aldric_portre", he.aldric.color)), bal.add(metin.setPosition(-BW / 2 + 112, 0)));
+    sc.tweens.add({ targets: bal, alpha: 1, y: by - 8, delay: 1600, duration: 420, ease: "Cubic.Out" });
+    if (!genis) sc.tweens.add({ targets: bal, alpha: 0, delay: 9000, duration: 600 });
+  }
+  return d;
+}
+// Ödüllü reklam: uygulamada yerel köprü (AdMob) varsa gerçek reklam; web demosunda 5 sn'lik haberci ekranı.
+// Sonuç: izlendi -> true, vazgeçildi/başarısız -> false.
+function reklamIzle(e, yer) {
+  if (window.HanedanReklam?.odullu)
+    return Promise.resolve(window.HanedanReklam.odullu(yer))
+      .then((ok) => (ok && reklamSay(), !!ok))
+      .catch(() => !1);
+  return new Promise((coz) => {
+    let W = O,
+      H = w,
+      kap = e.add.container(0, 0).setDepth(200),
+      perde = e.add.rectangle(0, 0, W * 3, H * 3, 0, 0.82).setOrigin(0.5).setPosition(W / 2, H / 2).setInteractive();
+    kap.add(perde);
+    let p = e.add.container(W / 2, H / 2);
+    (kap.add(p), p.add(pe(e, 0, 0, 760, 420, m("reklam.geliyor"))));
+    if (M("ikon_hazine")) p.add(wt(C(e, 0, -40, "ikon_hazine", 1), 96));
+    p.add(e.add.text(0, 40, m("reklam.demo"), { ...z(24, "#e9e1cc", "700"), align: "center", wordWrap: { width: 620 } }).setOrigin(0.5));
+    let sayac = e.add.text(0, 92, String(REKLAM.demoSaniye), { fontFamily: DD, fontStyle: "900", fontSize: "48px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0.5);
+    p.add(sayac);
+    let bitti = !1,
+      kapat = (ok) => {
+        if (bitti) return;
+        ((bitti = !0), clearInterval(zm), kap.destroy(), ok && reklamSay(), coz(ok));
+      };
+    let vz = F(e, 0, 168, 260, 76, m("reklam.vazgec"), () => kapat(!1), "stone");
+    p.add(vz);
+    // gerçek saatle sayar: sonuç ekranında sahne saati duraklatılmış olabilir
+    let kalan = REKLAM.demoSaniye,
+      zm = setInterval(() => {
+        if (bitti || !kap.active) return clearInterval(zm);
+        kalan--;
+        sayac.setText(String(Math.max(0, kalan)));
+        if (kalan <= 0) {
+          (clearInterval(zm), sayac.setVisible(!1), vz.destroy());
+          let al = F(e, 0, 140, 320, 90, m("reklam.al"), () => kapat(!0), "gold");
+          (p.add(al), al.setScale(0), e.tweens.add({ targets: al, scale: 1, duration: 260, ease: "Back.Out" }), V("upgrade", { volume: 0.6 }));
+        }
+      }, 1000);
+    (p.setScale(0.8), e.tweens.add({ targets: p, scale: 1, duration: 240, ease: "Back.Out" }));
+  });
 }
 function yi(e) {
   if (e.emanet) return ["emanet_" + e.emanet, m("relic." + e.emanet)];
