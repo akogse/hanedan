@@ -2883,6 +2883,12 @@ var $t = {
   "end.map": "Haritaya dön",
   "end.next": "Sonraki bölüm",
   "reklam.katla": "Ganimet ×{n}",
+  "sandik.ad": "Haberci Sandığı",
+  "sandik.cift": "Bugün çift · {n} kaldı",
+  "sandik.buyuk": "Büyük sandığa {n}",
+  "sandik.kilit": "İlk zaferden sonra açılır",
+  "sandik.kazanc": "+{n} elmas",
+  "sandik.buyukAcildi": "Büyük sandık!",
   "reklam.dinle": "Haberciyi dinle",
   "reklam.ilk": "Habercinin ilk hediyesi",
   "reklam.aldric": "Bir haberci geldi, {hitap}. Başkentten. Dinlerseniz Kral ganimetimizi katlar.",
@@ -2895,7 +2901,11 @@ var $t = {
   "end.heroXp": "{hero} +{n} deneyim",
   "end.xpWord": "deneyim",
   "sans.baslik": "Surlar yıkılıyor!",
-  "sans.metin": "Bana on elmas ver, {hitap}. Surları bir kez daha ayağa kaldırırım. Ama bu savaşta bir kez yapabilirim.",
+  "sans.metin": "Surları bir kez daha ayağa kaldırabilirim, {hitap}. Elmasla tamamen, bir haberciyle yarı yarıya. Ama bu savaşta yalnız bir kez.",
+  "sans.haberci": "Haberci",
+  "sans.yari": "Reklamla · yarı can",
+  "sans.tam": "Tam can",
+  "sans.yetersiz": "Elmasın yetmiyor ({n})",
   "sans.onar": "Onar",
   "sans.vazgec": "Vazgeç",
   "egit.dugme": "Eğit",
@@ -2995,7 +3005,7 @@ var $t = {
   "hitap.exiledHeir": "Lordum",
   "rh.devam": "Devam için dokun",
   "rh.hz.0": "Krallık Hazinesi dolmaya başladı, {hitap}. Hazineyle bizi eğitebilirsiniz: Kahraman salonunda kartımızdaki Eğit düğmesi, kırk altına elli deneyim.",
-  "rh.el.0": "Elmaslarını harcama, {hitap}. Kale düşerken on elmasla surları bir kez daha ayağa kaldırırım. Her savaşta bir kez.",
+  "rh.el.0": "Elmaslarını harcama, {hitap}. Kale düşerken elmasla surları bir kez daha ayağa kaldırırım. Her savaşta bir kez.",
   "rh.gec": "Rehberi geç",
   "rh.ilk.0": "{hitap}, {k} krallığının haritası önünüzde. Her mühür bir savaş alanı; düşman sınırdan başkente doğru onları birer birer yakıyor.",
   "rh.ilk.1": "İlk ateş Sınır Karakolu'nda yandı. Mühre dokunun: gelen düşmanları görür, yanınıza alacağınız kahramanı seçer ve savaşa çıkarsınız.",
@@ -3576,6 +3586,12 @@ var Ls = {
   "end.map": "Back to map",
   "end.next": "Next stage",
   "reklam.katla": "Spoils ×{n}",
+  "sandik.ad": "Herald's Chest",
+  "sandik.cift": "Double today · {n} left",
+  "sandik.buyuk": "{n} to the great chest",
+  "sandik.kilit": "Unlocks after the first victory",
+  "sandik.kazanc": "+{n} diamonds",
+  "sandik.buyukAcildi": "Great chest!",
   "reklam.dinle": "Hear the herald",
   "reklam.ilk": "The herald's first gift",
   "reklam.aldric": "A herald has come, {hitap}. From the capital. Hear him out and the King multiplies our spoils.",
@@ -3588,7 +3604,11 @@ var Ls = {
   "end.heroXp": "{hero} +{n} XP",
   "end.xpWord": "XP",
   "sans.baslik": "The walls are falling!",
-  "sans.metin": "Give me ten diamonds, {hitap}, and I will raise these walls once more. But only once in this battle.",
+  "sans.metin": "I can raise these walls once more, {hitap}. Fully with diamonds, halfway with a herald. But only once in this battle.",
+  "sans.haberci": "Herald",
+  "sans.yari": "Watch an ad · half walls",
+  "sans.tam": "Full walls",
+  "sans.yetersiz": "Not enough diamonds ({n})",
   "sans.onar": "Repair",
   "sans.vazgec": "Give up",
   "egit.dugme": "Train",
@@ -3688,7 +3708,7 @@ var Ls = {
   "hitap.exiledHeir": "My lord",
   "rh.devam": "Tap to continue",
   "rh.hz.0": "The Royal Treasury is filling up, {hitap}. You can use it to train us: the Train button on our cards in the Hero hall, forty for fifty XP.",
-  "rh.el.0": "Don't squander your diamonds, {hitap}. When the castle falls, ten diamonds let me raise the walls once more. Once per battle.",
+  "rh.el.0": "Don't squander your diamonds, {hitap}. When the castle falls, diamonds let me raise the walls once more. Once per battle.",
   "rh.gec": "Skip guide",
   "rh.ilk.0": "{hitap}, the map of {k} lies before you. Every seal is a battlefield, and the enemy is burning them one by one, from the border to the capital.",
   "rh.ilk.1": "The first fire was lit at the Border Outpost. Tap its seal: you will see who is coming, choose the hero at your side and march to battle.",
@@ -4220,6 +4240,7 @@ function Dt() {
     bestStars: {},
     treasure: 0,
     diamonds: 0,
+    elmasOlcek: 20,
     mastery: 0,
     heroShards: 0,
     banners: 0,
@@ -4235,9 +4256,12 @@ var xe = Dt();
 function Us() {
   try {
     let e = localStorage.getItem("hanedan-kusatmasi-save-v1");
-    if (e) xe = { ...Dt(), ...JSON.parse(e) };
+    let ham = e ? JSON.parse(e) : null;
+    if (ham) xe = { ...Dt(), ...ham };
     if (xe.mastery || xe.heroShards || xe.banners)
       ((xe.treasure = (xe.treasure ?? 0) + (xe.mastery ?? 0) * 25), (xe.diamonds = (xe.diamonds ?? 0) + ((xe.heroShards ?? 0) + (xe.banners ?? 0)) * 5), (xe.mastery = xe.heroShards = xe.banners = 0));
+    // elmas ölçeği: eski kayıttaki elmas 20 kat (yeni fiyatlarla aynı değer)
+    if (ham && !ham.elmasOlcek) ((xe.diamonds = (xe.diamonds ?? 0) * 20), (xe.elmasOlcek = 20));
   } catch {
     xe = Dt();
   }
@@ -9897,6 +9921,7 @@ class _s extends Phaser.Scene {
       this.drawBottomBar(),
       this.drawSonsuz(),
       this.drawGunluk(),
+      this.drawSandik(),
       this.drawResume(),
       this.setupScroll(),
       this.revealNewStage());
@@ -10646,7 +10671,7 @@ class _s extends Phaser.Scene {
         ]));
     if (!sira && !r.hz && r.z2 && (t.treasure ?? 0) >= 40)
       ((anahtar = "hz"), (sira = [{ kim: "aldric", metin: m("rh.hz.0", hk()), hedef: () => this.ustPlaka?.[0] ?? null }, { kim: "aldric", metin: m("rh.z2.1"), hedef: alt(0) }]));
-    else if (!sira && !r.el && (t.diamonds ?? 0) >= 10) ((anahtar = "el"), (sira = [{ kim: "thorgar", metin: m("rh.el.0", hk()), hedef: () => this.ustPlaka?.[1] ?? null }]));
+    else if (!sira && !r.el && (t.diamonds ?? 0) >= ELMAS.ikinciSans) ((anahtar = "el"), (sira = [{ kim: "thorgar", metin: m("rh.el.0", hk()), hedef: () => this.ustPlaka?.[1] ?? null }]));
     if (!sira) return;
     ((this.rehberAcik = !0),
       rehber(this, sira, () => {
@@ -10700,6 +10725,94 @@ class _s extends Phaser.Scene {
           .setOrigin(0.5)
           .setDepth(61));
     });
+  }
+  // Haberci sandığı: ödüllü reklam karşılığı elmas (REKLAM ayarları). Sınır yok; büyük sandık her 10.'da.
+  drawSandik() {
+    let acik = (P().bestStars?.[1] ?? 0) > 0,
+      x = T - Be - 140,
+      y = w - 822,
+      c = this.add.container(x, y).setDepth(61);
+    this.sandikC = c;
+    if (acik && M("z_isik")) {
+      let isk = this.add.image(0, 0, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.6).setTint(10479871);
+      (isk.setScale(210 / isk.width), c.add(isk), this.tweens.add({ targets: isk, angle: 360, duration: 15000, repeat: -1 }));
+    }
+    let g = this.add.graphics();
+    (g.fillStyle(0, 0.55), g.fillCircle(0, 4, 62), g.fillStyle(acik ? 1712194 : 1315860, 1), g.fillCircle(0, 0, 58), c.add(g));
+    if (M("ikon_hazine")) {
+      let r = wt(C(this, 0, -2, "ikon_hazine", 1), 78);
+      (acik || r.setTint(5263440), c.add(r));
+    }
+    if (M("brf_madalyon_kule")) {
+      let fr = this.add.image(0, 0, "brf_madalyon_kule");
+      (fr.setScale(126 / 0.72 / fr.width), fr.setY(-(0.538 - 0.5) * fr.displayHeight), acik || fr.setTint(8421504), c.add(fr));
+    }
+    let ad = this.add.text(0, 92, G(m("sandik.ad")), { fontFamily: D, fontStyle: "700", fontSize: "19px", color: acik ? "#bfe0ff" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
+      alt = this.add.text(0, 116, "", z(17, "#9fd0ff", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0),
+      yaz = () => {
+        let r = reklamKayit(),
+          gn = r.gunSandik ?? 0;
+        alt.setText(!acik ? m("sandik.kilit") : gn < REKLAM.gunIlkCift ? m("sandik.cift", { n: REKLAM.gunIlkCift - gn }) : m("sandik.buyuk", { n: REKLAM.buyukSandikHer - ((r.sandikToplam ?? 0) % REKLAM.buyukSandikHer) }));
+        let sig = Math.min(240, 2 * (Be + 140) - 28);
+        for (let q of [ad, alt]) q.setScale(q.width > sig ? sig / q.width : 1);
+      };
+    (yaz(), c.add([ad, alt]));
+    if (acik) this.tweens.add({ targets: c, scale: 1.04, duration: 1200, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
+    let mesgul = !1,
+      zn = this.add.zone(0, 30, 160, 200).setInteractive({ useHandCursor: !0 });
+    (zn.on("pointerup", async () => {
+      if (this.modal.length || this.drag?.moved || mesgul) return;
+      if (!acik) return this.toast(m("sandik.kilit"));
+      (V("ui_tik"), (mesgul = !0));
+      let ok = await reklamIzle(this, "sandik");
+      mesgul = !1;
+      if (!ok) return;
+      let r = reklamKayit(),
+        n = (r.sandikToplam = (r.sandikToplam ?? 0) + 1),
+        gn = (r.gunSandik = (r.gunSandik ?? 0) + 1),
+        buyuk = n % REKLAM.buyukSandikHer === 0,
+        rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)),
+        el = buyuk ? REKLAM.buyukSandik : gn > REKLAM.yorgunEsik ? rnd(REKLAM.yorgunMin, REKLAM.yorgunMax) : rnd(REKLAM.sandikMin, REKLAM.sandikMax);
+      if (!buyuk && gn <= REKLAM.gunIlkCift) el *= 2;
+      let t = P();
+      ((t.diamonds = (t.diamonds ?? 0) + el), j(), yaz());
+      this.sandikOdul(el, buyuk);
+    }),
+      c.add(zn));
+  }
+  sandikOdul(el, buyuk) {
+    // elmaslar sandıktan üst plakaya uçar, plakadaki sayı tırmanır
+    let c = this.sandikC,
+      hp = this.ustPlaka?.[1],
+      yazi = hp && this.children.list.find((o) => o.type === "Text" && Math.abs(o.x - (hp.x - hp.w / 2 + hp.w * 0.61)) < 4 && Math.abs(o.y - 71) < 4),
+      t = P(),
+      bas = t.diamonds - el;
+    (V(buyuk ? "upgrade" : "altin", { volume: 0.9 }), buyuk && this.cameras.main.shake(180, 0.005));
+    let not = this.add.text(c.x, c.y - 90, (buyuk ? G(m("sandik.buyukAcildi")) + "  " : "") + m("sandik.kazanc", { n: el }), { fontFamily: DD, fontStyle: "900", fontSize: buyuk ? "40px" : "34px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(1, 0.5).setDepth(70).setScale(0);
+    (this.tweens.add({ targets: not, scale: 1, duration: 320, ease: "Back.Out" }), this.tweens.add({ targets: not, y: not.y - 60, alpha: 0, delay: 1800, duration: 700, onComplete: () => not.destroy() }));
+    let adet = Math.min(18, 6 + Math.round(el / 10));
+    for (let k = 0; k < adet; k++) {
+      let e = C(this, c.x + (Math.random() - 0.5) * 50, c.y - 10, "ikon_elmas", 1).setDepth(69);
+      wt(e, 34);
+      let hx = hp ? hp.x - hp.w / 2 + hp.w * 0.24 : c.x,
+        hy = hp ? hp.y : 60;
+      this.tweens.add({
+        targets: e,
+        x: { value: hx, ease: "Cubic.In" },
+        y: { value: hy, ease: "Back.In" },
+        angle: (Math.random() - 0.5) * 300,
+        delay: 150 + k * 55,
+        duration: 650 + Math.random() * 200,
+        onComplete: () => {
+          e.destroy();
+          if (yazi) {
+            let v = Math.round(bas + (el * (k + 1)) / adet);
+            (yazi.setText(String(v)), this.tweens.add({ targets: yazi, scale: 1.18, duration: 70, yoyo: !0 }));
+          }
+          if (k % 3 === 0) V("ui_tik", { volume: 0.35 });
+        },
+      });
+    }
   }
   drawGunluk() {
     let acik = gunlukAcik(),
@@ -15607,13 +15720,15 @@ class Rs extends Phaser.Scene {
   finish(e) {
     if (this.ended) return;
     // İkinci Şans: kale düşerken 10 elmasla surlar bir kez daha ayağa kalkar (Demir zorluğunda ve Sonsuz'da yok)
-    if (!e && !this.ikinciSans && !this.stage.sonsuz && this.mod !== "demir" && (P().diamonds ?? 0) >= 10) {
+    // elmasla tam can, haberciyle (ödüllü reklam) yarı can; savaş başına bir kez
+    if (!e && !this.ikinciSans && !this.stage.sonsuz && this.mod !== "demir" && !this.gunluk) {
       ((this.ikinciSans = !0), (this.paused = !0), this.closeMenu());
       return void this.scene.get("Hud").ikinciSansSor((kabul) => {
         this.paused = !1;
         if (!kabul) return this.finish(!1);
         let t = P();
-        ((t.diamonds -= 10), j(), (this.castleHp = Math.max(5, Math.round(this.castleMax * 0.3))), this.updateCastleDamage(), this.events.emit("castleHit", this.castleHp));
+        if (kabul === "elmas") ((t.diamonds -= ELMAS.ikinciSans), j());
+        ((this.castleHp = kabul === "elmas" ? this.castleMax : Math.max(5, Math.round(this.castleMax * ELMAS.ikinciSansReklamCan))), this.updateCastleDamage(), this.events.emit("castleHit", this.castleHp));
         (this.fx.ring(this.castle.x, this.castle.y, 260, 16766080, 700, 12), this.fx.flash(this.castle.x, this.castle.y - 80, 16770720, 320, 600), this.cameras.main.shake(260, 0.006), V("muhur"));
       });
     }
@@ -15827,9 +15942,9 @@ function fi(e, t) {
     case 3:
       return { treasure: Math.round(s * 1.2) };
     case 4:
-      return { diamonds: 5 };
+      return { diamonds: ELMAS.yildiz4 };
     case 5:
-      return { diamonds: 10 };
+      return { diamonds: ELMAS.yildiz5 };
     default:
       return {};
   }
@@ -16652,14 +16767,36 @@ class Os extends Phaser.Scene {
         if (bitti) return;
         ((bitti = !0), sayac.remove(), V("ui_tik"), this.tweens.add({ targets: kok, alpha: 0, duration: 220, onComplete: () => kok.destroy() }), cb(k));
       };
-    let b1 = F(this, 40, KH / 2 - 72, 330, 92, m("sans.onar") + "  ·  10", () => sec(!0), "red", { icon: "ikon_elmas", size: 30 }),
-      b2 = F(this, KW / 2 - 140, KH / 2 - 72, 210, 80, m("sans.vazgec"), () => sec(!1), "stone", { size: 26 });
-    c.add([b1, b2]);
-    this.tweens.add({ targets: b1, scale: 1.05, duration: 500, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
+    let yeter = (P().diamonds ?? 0) >= ELMAS.ikinciSans,
+      izliyor = !1,
+      by = KH / 2 - 104,
+      bR = F(
+        this,
+        -110,
+        by,
+        300,
+        92,
+        m("sans.haberci"),
+        async () => {
+          if (izliyor || bitti) return;
+          ((izliyor = !0), (sayac.paused = !0));
+          let ok = await reklamIzle(this, "ikinciSans");
+          izliyor = !1;
+          ok ? sec("reklam") : (sayac.paused = !1);
+        },
+        "blue",
+        { icon: "ikon_kalkan", size: 26 },
+      ),
+      b1 = F(this, 210, by, 300, 92, m("sans.onar") + "  ·  " + ELMAS.ikinciSans, () => yeter && sec("elmas"), "red", { icon: "ikon_elmas", size: 28 }),
+      b2 = F(this, KW / 2 - 100, by, 170, 80, m("sans.vazgec"), () => sec(!1), "stone", { size: 24 });
+    (yeter || b1.setEnabled(!1), c.add([bR, b1, b2]));
+    this.tweens.add({ targets: yeter ? b1 : bR, scale: 1.05, duration: 500, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
+    c.add(this.add.text(-110, by + 52, m("sans.yari"), z(18, "#9fd0ff", "800")).setOrigin(0.5));
+    c.add(this.add.text(210, by + 52, yeter ? m("sans.tam") : m("sans.yetersiz", { n: P().diamonds ?? 0 }), z(18, yeter ? "#f4dc90" : "#c98a7a", "800")).setOrigin(0.5));
     let kalan = 10,
-      sy = this.add.text(-200, KH / 2 - 72, "10", { fontFamily: DD, fontStyle: "900", fontSize: "44px", color: "#f4dc90" }).setOrigin(0.5);
+      sy = this.add.text(KW / 2 - 60, -KH / 2 + 60, "10", { fontFamily: DD, fontStyle: "900", fontSize: "44px", color: "#f4dc90" }).setOrigin(0.5);
     c.add(sy);
-    let sayac = this.time.addEvent({ delay: 1000, repeat: 9, callback: () => (sy.setText(String(--kalan)), kalan <= 0 && sec(!1)) });
+    let sayac = this.time.addEvent({ delay: 1000, repeat: 9, callback: () => (sy.setText(String(--kalan)), kalan <= 0 && !izliyor && sec(!1)) });
     (c.setScale(0.9).setAlpha(0), this.tweens.add({ targets: c, scale: 1, alpha: 1, duration: 260, ease: "Back.Out" }), V("boss", { volume: 0.5 }));
   }
   messageCard(e, t) {
@@ -16973,6 +17110,7 @@ class Os extends Phaser.Scene {
       if (f.special === "banner") t.banners++;
     }
     let yeniEmanet = null;
+    if (e.victory && !i && this.b.stage.bossName && !this.b.gunluk) ((t.diamonds += ELMAS.bossIlk), r.push({ diamonds: ELMAS.bossIlk }));
     if (e.victory) {
       // emanet: bölümün ilk zaferinde düşer, boş yuva varsa takılır
       let em = Object.keys(EMANET).find((k) => EMANET[k] === e.stageId);
@@ -16990,7 +17128,7 @@ class Os extends Phaser.Scene {
       if (this.b.gunluk && t.gunlukSon !== gunTarih()) {
         let dun = gunTarih(new Date(Date.now() - 864e5));
         ((t.gunlukSeri = t.gunlukSon === dun ? (t.gunlukSeri ?? 0) + 1 : 1), (t.gunlukSon = gunTarih()), istat("gunluk"));
-        ((t.treasure += 40), (t.diamonds += 5), r.unshift({ rozet: "gunluk" }, { treasure: 40 }, { diamonds: 5 }));
+        ((t.treasure += 40), (t.diamonds += ELMAS.gunluk), r.unshift({ rozet: "gunluk" }, { treasure: 40 }, { diamonds: ELMAS.gunluk }));
       }
     }
     let basarimEk = { zafer: e.victory, can: this.b.castleHp, canMax: this.b.castleMax, hizli: this.b.hizliKaldi },
@@ -17221,6 +17359,15 @@ class Os extends Phaser.Scene {
   }
 }
 // ---- Reklam ve elmas ekonomisi ayarları: tek yerde; yayından sonra gerçek veriyle ayarlanır ----
+// Elmas ölçeği 20 kat büyütüldü (2026-12): eski kayıtlar yüklenirken çevrilir.
+var ELMAS = {
+  ikinciSans: 200,
+  ikinciSansReklamCan: 0.5,
+  yildiz4: 40,
+  yildiz5: 100,
+  gunluk: 50,
+  bossIlk: 100,
+};
 var REKLAM = {
   gecisIlkBolum: 3, // bu bölüm geçilmeden geçiş reklamı yok
   gecisSavasAraligi: 3,
@@ -17240,7 +17387,7 @@ var REKLAM = {
 function reklamKayit() {
   let r = (P().reklam ??= {}),
     bugun = gunTarih();
-  if (r.gun !== bugun) ((r.gun = bugun), (r.gunSayi = 0));
+  if (r.gun !== bugun) ((r.gun = bugun), (r.gunSayi = 0), (r.gunSandik = 0));
   return r;
 }
 function reklamSay() {
@@ -17344,7 +17491,7 @@ function reklamIzle(e, yer) {
   return new Promise((coz) => {
     let W = O,
       H = w,
-      kap = e.add.container(0, 0).setDepth(200),
+      kap = e.add.container(0, 0).setDepth(5000),
       perde = e.add.rectangle(0, 0, W * 3, H * 3, 0, 0.82).setOrigin(0.5).setPosition(W / 2, H / 2).setInteractive();
     kap.add(perde);
     let p = e.add.container(W / 2, H / 2);
