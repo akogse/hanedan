@@ -3145,6 +3145,80 @@ var $t = {
   "taktik.zirh": "Zırh okları yutuyor. Balista ve büyü kuleleri zırhı deler.",
   "taktik.buyu": "Büyü onlara zor işliyor. Askerler ve balista daha iyi iş görür.",
   "taktik.hizli": "Hızlılar kulelerin önünden kayıp gidiyor. Ayaz Kulesi ile yavaşlat, yolun başında yakala.",
+  "gel.dugme": "Geliştir",
+  "gel.guc": "Güç %{n}",
+  "gel.puanGeldi": "yeni yetenek puanı",
+  "gel.yildiz": "Yıldız · {n}",
+  "gel.yildizOldu": "{n} yıldız!",
+  "gel.y3": "büyüler güçlendi",
+  "gel.y5": "üstün büyü açıldı",
+  "gel.yildizTam": "★ 5 yıldız",
+  "gel.yAlt": "Her yıldız can ve gücü %8 artırır. 3★ büyüleri güçlendirir, 5★ üstün büyüyü açar.",
+  "gel.y3d": "3★: büyüler %25 güçlü. 5★'da üstün büyü açılır.",
+  "gel.y5d": "5★: üstün büyü açık. Büyü çubuğundaki büyü yeni biçiminde.",
+  "gel.agac": "Yetenek Ağacı",
+  "gel.puan": "Puan: {n}",
+  "gel.dal.saldiri": "Saldırı",
+  "gel.dal.savunma": "Savunma",
+  "gel.dal.buyu": "Büyü",
+  "gel.dalD.saldiri": "Her basamak +%8 güç",
+  "gel.dalD.savunma": "Her basamak +%10 can",
+  "gel.dalD.buyu": "Her basamak −%6 bekleme",
+  "gel.sifirla": "Sıfırla · {n}",
+  "gel.runler": "Rünler",
+  "gel.yuvaY3": "3★'da açılır",
+  "gel.yuvaY5": "5★'da açılır",
+  "run.ates": "Ateş",
+  "run.simsek": "Şimşek",
+  "run.ayaz": "Ayaz",
+  "run.zehir": "Zehir",
+  "run.kalkan": "Kalkan",
+  "run.altin": "Altın",
+  "run.ates.d": "hasar +%{p}",
+  "run.simsek.d": "hız +%{p}",
+  "run.ayaz.d": "menzil +%{p}",
+  "run.zehir.d": "%{p} çift vuruş",
+  "run.kalkan.d": "can +%{p}",
+  "run.altin.d": "altın +%{p}",
+  "run.bos": "Boş yuva: rün takmak için dokun",
+  "run.birles": "Birleştir",
+  "run.yok": "Elinde rün yok. Zaferlerden ve boss bölümlerinden düşer.",
+  "run.sec": "Rün seç",
+  "run.envanter": "Rün Kesesi ({n})",
+  "run.ipucu": "Aynı tür ve seviyeden üç rün birleşip bir üst seviyeye çıkar. Takılı rüne dokununca keseye döner.",
+  "run.bosEnv": "Kese boş. Rünler zaferlerden düşer; boss bölümünün ilk zaferi kesin rün verir.",
+  "run.kuleler": "Kule Yuvaları",
+  "run.birlesti": "{ad} rünü {s}. seviyeye çıktı!",
+  "reward.run": "{ad} Rünü {s}",
+  "usta.bronz": "Bronz",
+  "usta.gumus": "Gümüş",
+  "usta.altin": "Altın",
+  "usta.efsane": "Efsane",
+  "usta.atladi": "{k} ustalığı: {d}!",
+  "usta.alt": "Kuleler öldürdükçe ustalaşır: her kademe o kule türüne hasar katar, Altın ve Efsane birer rün yuvası açar.",
+  "usta.satir": "{n} düşman · hasar +%{p}",
+  "usta.sonraki": "Sonraki: {n}",
+  "usta.yuva3": "Altın ustalıkta",
+  "usta.yuva4": "Efsane ustalıkta",
+  "glory.runes": "Rünler",
+  "glory.mastery": "Ustalık",
+  "guc.kisa": "Güç {n}",
+  "guc.baslik": "Krallık Gücü",
+  "guc.krallik": "Toplam güç",
+  "guc.k.kahraman": "Kahramanlar (seviye, yıldız)",
+  "guc.k.yetenek": "Yetenek ağaçları",
+  "guc.k.run": "Takılı rünler",
+  "guc.k.emanet": "Emanetler",
+  "guc.k.usta": "Kule ustalığı",
+  "guc.k.tac": "Taç Puanı",
+  "guc.siralama": "Haftalık Sıralama",
+  "guc.demo": "Demo: örnek sıralama",
+  "guc.hedef": "{ad} senden önde: {n} güç daha.",
+  "guc.odul": "Haftanın ilk %10'u 600, birincisi 2.000 elmas alır (mağaza sürümünde).",
+  "ust.aldric": "Sur Halkası!",
+  "ust.sarya": "Ok Yağmuru!",
+  "ust.thorgar": "Dağ Çekici!",
+  "ust.velmora": "Element Kıyameti!",
   "mektup.dokun": "Dokun!",
   "mektup.kacti": "Mektup küle döndü",
   "mektup.bulundu": "Kızıl mühürlü mektup bulundu ({n}/{t})",
@@ -4113,6 +4187,80 @@ var Ls = {
   "taktik.zirh": "Armor swallows arrows. Ballistas and magic towers pierce it.",
   "taktik.buyu": "Magic barely touches them. Soldiers and ballistas do better work.",
   "taktik.hizli": "The fast ones slip past your towers. Slow them with the Frost Tower and catch them early.",
+  "gel.dugme": "Develop",
+  "gel.guc": "Power {n}%",
+  "gel.puanGeldi": "new skill point",
+  "gel.yildiz": "Star · {n}",
+  "gel.yildizOldu": "{n} stars!",
+  "gel.y3": "spells empowered",
+  "gel.y5": "ultimate spell unlocked",
+  "gel.yildizTam": "★ 5 stars",
+  "gel.yAlt": "Each star raises life and power by 8%. 3★ empowers spells, 5★ unlocks the ultimate spell.",
+  "gel.y3d": "3★: spells 25% stronger. 5★ unlocks the ultimate spell.",
+  "gel.y5d": "5★: ultimate unlocked. That spell takes its new form in battle.",
+  "gel.agac": "Skill Tree",
+  "gel.puan": "Points: {n}",
+  "gel.dal.saldiri": "Attack",
+  "gel.dal.savunma": "Defense",
+  "gel.dal.buyu": "Magic",
+  "gel.dalD.saldiri": "Each step +8% power",
+  "gel.dalD.savunma": "Each step +10% life",
+  "gel.dalD.buyu": "Each step −6% cooldown",
+  "gel.sifirla": "Reset · {n}",
+  "gel.runler": "Runes",
+  "gel.yuvaY3": "Opens at 3★",
+  "gel.yuvaY5": "Opens at 5★",
+  "run.ates": "Fire",
+  "run.simsek": "Lightning",
+  "run.ayaz": "Frost",
+  "run.zehir": "Venom",
+  "run.kalkan": "Shield",
+  "run.altin": "Gold",
+  "run.ates.d": "damage +{p}%",
+  "run.simsek.d": "speed +{p}%",
+  "run.ayaz.d": "range +{p}%",
+  "run.zehir.d": "{p}% double hit",
+  "run.kalkan.d": "life +{p}%",
+  "run.altin.d": "gold +{p}%",
+  "run.bos": "Empty slot: tap to set a rune",
+  "run.birles": "Merge",
+  "run.yok": "You have no runes. They drop from victories and boss stages.",
+  "run.sec": "Choose a rune",
+  "run.envanter": "Rune Pouch ({n})",
+  "run.ipucu": "Three runes of the same type and level merge into the next level. Tap a socketed rune to return it to the pouch.",
+  "run.bosEnv": "The pouch is empty. Runes drop from victories; a boss stage's first victory always gives one.",
+  "run.kuleler": "Tower Slots",
+  "run.birlesti": "{ad} rune reached level {s}!",
+  "reward.run": "{ad} Rune {s}",
+  "usta.bronz": "Bronze",
+  "usta.gumus": "Silver",
+  "usta.altin": "Gold",
+  "usta.efsane": "Legend",
+  "usta.atladi": "{k} mastery: {d}!",
+  "usta.alt": "Towers master their craft by slaying: each tier adds damage to that tower type, and Gold and Legend each open a rune slot.",
+  "usta.satir": "{n} foes · damage +{p}%",
+  "usta.sonraki": "Next: {n}",
+  "usta.yuva3": "At Gold mastery",
+  "usta.yuva4": "At Legend mastery",
+  "glory.runes": "Runes",
+  "glory.mastery": "Mastery",
+  "guc.kisa": "Power {n}",
+  "guc.baslik": "Kingdom Power",
+  "guc.krallik": "Total power",
+  "guc.k.kahraman": "Heroes (level, stars)",
+  "guc.k.yetenek": "Skill trees",
+  "guc.k.run": "Socketed runes",
+  "guc.k.emanet": "Relics",
+  "guc.k.usta": "Tower mastery",
+  "guc.k.tac": "Crown Points",
+  "guc.siralama": "Weekly Ranking",
+  "guc.demo": "Demo: sample ranking",
+  "guc.hedef": "{ad} is ahead of you: {n} more power.",
+  "guc.odul": "The weekly top 10% earn 600 diamonds, first place 2,000 (in the store version).",
+  "ust.aldric": "Ring of Ramparts!",
+  "ust.sarya": "Rain of Arrows!",
+  "ust.thorgar": "Mountain Hammer!",
+  "ust.velmora": "Elemental Doom!",
   "mektup.dokun": "Tap!",
   "mektup.kacti": "The letter burned to ash",
   "mektup.bulundu": "Red-sealed letter found ({n}/{t})",
@@ -10569,7 +10717,7 @@ function emanetKademe(k) {
 }
 // takılı değilse 0; takılıysa kademe katsayısı
 function emanetGuc(k) {
-  return emanetEtkin(k) ? KADEME_KAT[emanetKademe(k)] : 0;
+  return !esitSart() && emanetEtkin(k) ? KADEME_KAT[emanetKademe(k)] : 0;
 }
 // yüzde (kemik taçta can) değeri: kademeye göre
 function emanetDeger(k, kd = emanetKademe(k)) {
@@ -10686,6 +10834,112 @@ function tacHarcanan() {
     e += (s * (s + 1)) / 2;
   }
   return e;
+}
+// ---- Güç sistemleri: kahraman yıldızı, yetenek ağacı, rünler, kule ustalığı, Krallık Gücü ----
+// Günlük Meydan Okuma eşit şartlıdır: orada rün, ustalık, yıldız, yetenek ve emanet devre dışı
+function esitSart() {
+  let b = ke?.scene?.isActive("Battle") ? ke.scene.getScene("Battle") : null;
+  return !!b?.gunluk;
+}
+var YILDIZ_BEDEL = [0, 800, 2000, 4500, 9000],
+  // 5★'da hangi büyü üstün biçimine dönüşür (Aldric: Kalkan Duvarı → Sur Halkası ...)
+  ULT_IDX = { aldric: 1, sarya: 1, thorgar: 0, velmora: 1 };
+function buyuIkon(h, idx, id) {
+  return idx === ULT_IDX[h] && heroYildiz(h) >= 5 && !esitSart() && M("buyu_ust_" + h) ? "buyu_ust_" + h : Ra[id];
+}
+function heroYildiz(h) {
+  return P().heroYildiz?.[h] ?? 1;
+}
+var DALLAR = ["saldiri", "savunma", "buyu"];
+function heroAgac(h) {
+  return P().agac?.[h] ?? { saldiri: 0, savunma: 0, buyu: 0 };
+}
+function agacPuan(h) {
+  let a = heroAgac(h);
+  return Math.max(0, Ne(P().heroXp?.[h] ?? 0) - 1) - a.saldiri - a.savunma - a.buyu;
+}
+// dal düğümleri: 4 basamak; 4. basamak çift sayılır
+function dalDeger(n) {
+  return n >= 4 ? n + 1 : n;
+}
+function heroCarpan(h) {
+  if (esitSart()) return { guc: 1, can: 1, bekleme: 1, yaricap: 1, kritik: 0 };
+  let y = heroYildiz(h),
+    a = heroAgac(h);
+  return {
+    guc: (1 + 0.08 * (y - 1)) * (1 + 0.08 * dalDeger(a.saldiri)) * (1 + 0.02 * runBonus("h:" + h, "ates")),
+    can: (1 + 0.08 * (y - 1)) * (1 + 0.1 * dalDeger(a.savunma)) * (1 + 0.03 * runBonus("h:" + h, "kalkan")),
+    bekleme: (1 - 0.06 * dalDeger(a.buyu)) * (1 - 0.015 * runBonus("h:" + h, "simsek")),
+    yaricap: 1 + 0.012 * runBonus("h:" + h, "ayaz"),
+    kritik: 0.015 * runBonus("h:" + h, "zehir"),
+    buyuGuc: y >= 3 ? 1.25 : 1,
+  };
+}
+// rünler: envanterde {t, s}; takılı olanlar runTak[hedef] = [{t,s}|null,...]; hedef "archer" gibi kule ya da "h:aldric"
+var RUN_TUR = ["ates", "simsek", "ayaz", "zehir", "kalkan", "altin"],
+  RUN_ETKI = { ates: 2, simsek: 1.5, ayaz: 1.2, zehir: 1.5, kalkan: 3, altin: 1.5 },
+  RUN_RENK = { ates: 16733986, simsek: 12088319, ayaz: 8442111, zehir: 9502608, kalkan: 12632256, altin: 16766080 },
+  RUN_IKON = { ates: "ikon_ates", simsek: "ikon_firtina", ayaz: "ikon_buz", zehir: "ikon_zehir", kalkan: "ikon_kalkan", altin: "ikon_altin" };
+function runYuvaSay(hedef) {
+  if (hedef.startsWith("h:")) {
+    let y = heroYildiz(hedef.slice(2));
+    return y >= 5 ? 3 : y >= 3 ? 2 : 1;
+  }
+  let u = ustaKademe(hedef);
+  return 1 + (u >= 3 ? 1 : 0) + (u >= 4 ? 1 : 0);
+}
+function runBonus(hedef, t) {
+  if (esitSart()) return 0;
+  return (P().runTak?.[hedef] ?? []).reduce((a, q) => a + (q && q.t === t ? q.s : 0), 0);
+}
+function runAltinK() {
+  if (esitSart()) return 1;
+  let n = 0;
+  for (let k in P().runTak ?? {}) n += runBonus(k, "altin");
+  return 1 + Math.min(30, n * RUN_ETKI.altin) / 100;
+}
+function runGorsel(t, s) {
+  // rün görseli geldiyse kademesine göre (1–3, 4–7, 8–10); yoksa element simgesi
+  let k = "run_" + t + "_" + (s >= 8 ? 3 : s >= 4 ? 2 : 1);
+  return M(k) ? k : RUN_IKON[t];
+}
+// birleştirme: aynı tür ve seviyeden üç rün → bir üst seviye; 5. seviyeden sonrası elmas ister
+function runBirlesBedel(s) {
+  return s >= 4 ? 25 * s : 0;
+}
+// kule ustalığı: o kule türünün öldürdüğü düşman sayısı
+var USTA_ESIK = [100, 500, 2000, 6000],
+  USTA_CARP = [1, 1.03, 1.06, 1.1, 1.15],
+  USTA_AD = ["", "bronz", "gumus", "altin", "efsane"];
+function ustaKademe(id) {
+  let n = P().ustalik?.[id] ?? 0;
+  return USTA_ESIK.filter((e) => n >= e).length;
+}
+function kuleEk(id) {
+  if (esitSart()) return 1;
+  return USTA_CARP[ustaKademe(id)] * (1 + (RUN_ETKI.ates * runBonus(id, "ates")) / 100);
+}
+// Krallık Gücü: oyuncunun bütün yükseltmeleri tek sayıda
+function enUzakBolum() {
+  let n = 0;
+  for (let k in P().bestStars) if (+k < 99 && P().bestStars[k] > 0) n = Math.max(n, +k);
+  return n;
+}
+function kralGucu() {
+  let t = P(),
+    g = 0,
+    d = {};
+  d.kahraman = vt.reduce((a, h) => a + Ne(t.heroXp?.[h] ?? 0) * 120 + (heroYildiz(h) - 1) * 900, 0);
+  d.yetenek = vt.reduce((a, h) => {
+    let q = heroAgac(h);
+    return a + (q.saldiri + q.savunma + q.buyu) * 80;
+  }, 0);
+  d.run = Object.values(t.runTak ?? {}).reduce((a, l) => a + l.reduce((b, q) => b + (q ? q.s * q.s * 25 : 0), 0), 0);
+  d.emanet = (t.emanetler ?? []).reduce((a, k) => a + 400 * (1 + emanetKademe(k)), 0);
+  d.usta = Object.keys(oe).reduce((a, k) => a + ustaKademe(k) * 350, 0);
+  d.tac = tacPuan() * 30;
+  for (let k in d) g += d[k];
+  return { toplam: g, d };
 }
 function tacKule(e) {
   for (let t in TAC) if (TAC[t].kule === e) return 1 + (tac(t) * TAC[t].adim) / 100;
@@ -11739,10 +11993,23 @@ class _s extends Phaser.Scene {
         .setOrigin(0, 0.5)
         .setLetterSpacing(3)
         .setDepth(61),
-      this.add
-        .text(kx - kp / 2 + kp * 0.4, 132, "", z(24, "#d9dfee", "800"))
-        .setShadow(0, 2, "#000", 6, !1, !0)
-        .setDepth(61));
+      0);
+    // Krallık Gücü: krallık plakasının altında; yükseldiyse sayaç tırmanır. Dokununca güç ve sıralama penceresi
+    {
+      let g = kralGucu().toplam,
+        once = e.sonGuc ?? g,
+        gx = kx - kp / 2 + kp * 0.24,
+        ik = M("guc_amblemi") ? "guc_amblemi" : "ikon_kilic";
+      wt(C(this, gx, 142, ik, 1), 52).setDepth(61);
+      let gy = this.add.text(gx + 36, 142, m("guc.kisa", { n: once.toLocaleString(Ue()) }), { ...z(30, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0, 0.5).setDepth(61);
+      if (g > once) {
+        let o = { v: once };
+        this.tweens.add({ targets: o, v: g, delay: 900, duration: 1400, ease: "Cubic.Out", onUpdate: () => gy.setText(m("guc.kisa", { n: Math.round(o.v).toLocaleString(Ue()) })), onComplete: () => (V("muhur", { volume: 0.5 }), this.tweens.add({ targets: gy, scale: 1.12, yoyo: !0, duration: 160 })) });
+      }
+      e.sonGuc !== g && ((e.sonGuc = g), j());
+      let zn = this.add.zone(gx + 120, 140, 300, 56).setInteractive({ useHandCursor: !0 }).setDepth(62);
+      zn.on("pointerup", () => (V("ui_tik"), this.gucPanel()));
+    }
     let r = [
         ["ikon_hazine", String(e.treasure ?? 0), 0.7],
         ["ikon_elmas", String(e.diamonds ?? 0), 0.62],
@@ -12567,23 +12834,216 @@ class _s extends Phaser.Scene {
                   .setWordWrapWidth(iw - 50),
               );
             });
-            // Krallık Hazinesi ile eğitim: 40 hazine → 50 deneyim
-            let EG = 40,
-              secZ = this.add.zone(0, -KH * 0.1, KW, KH * 0.8).setInteractive({ useHandCursor: !0 });
+            let secZ = this.add.zone(0, -KH * 0.1, KW, KH * 0.8).setInteractive({ useHandCursor: !0 });
             (secZ.on("pointerup", () => P().hero !== s && (V("ui_tik"), (P().hero = s), j(), t())), k.addAt(secZ, 0));
-            let eg = F(this, 0, KH / 2 - 60, iw + 10, 74, m("egit.dugme") + " · " + EG, () => {
-                let sv = P();
-                if ((sv.treasure ?? 0) < EG) return void (V("ui_tik"), this.toast(m("egit.yok") + " (" + (sv.treasure ?? 0) + ")"));
-                let lv0 = Ne(sv.heroXp[s] ?? 0);
-                ((sv.treasure -= EG), (sv.heroXp[s] = (sv.heroXp[s] ?? 0) + 50), j(), V("upgrade", { volume: 0.7 }));
-                let lv1 = Ne(sv.heroXp[s]);
-                (this.toast(m("egit.oldu", { n: 50 }) + (lv1 > lv0 ? "  ·  " + m("hero.level", { n: lv1 }) : "") + "  ·  " + m("map.treasure") + " " + sv.treasure), t());
-              }, "stone", { icon: "ikon_hazine", size: 26 });
-            k.add(eg);
+            // yıldızlar: kartın üst kemerinde, ad şeridinin üstünde
+            {
+              let y = heroYildiz(s);
+              for (let q = 0; q < 5; q++) {
+                let st = C(this, (q - 2) * 40, ay0 + ah - 26, q < y ? "ikon_yildiz" : "ikon_yildiz_bos", 1);
+                (wt(st, 40), q >= y && st.setAlpha(0.6), k.add(st));
+              }
+              let pk = agacPuan(s);
+              if (pk > 0) (k.add(this.add.circle(-KW / 2 + 42, -KH / 2 + 120, 26, 1712922).setStrokeStyle(3, 10479754)), k.add(this.add.text(-KW / 2 + 42, -KH / 2 + 120, "+" + pk, { ...z(28, "#c8ffb0", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5)));
+            }
+            k.add(F(this, 0, KH / 2 - 60, iw + 10, 74, m("gel.dugme"), () => this.heroDetay(s), "stone", { size: 28 }));
             if (!n) k.setScale(0.96);
           }));
       };
       return (t(), e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
+    });
+  }
+  // Krallık Gücü: kaynaklara göre döküm ve örnek sıralama (demo: gerçek sıralama mağaza sürümünde Game Center / Google Play ile gelir)
+  gucPanel() {
+    this.openModal(() => {
+      let PW = 1600,
+        PH = 800,
+        e = this.add.container(T / 2, w / 2 + 10),
+        kg = kralGucu(),
+        LX = -PW / 2 + 90;
+      (e.add(pe(this, 0, 0, PW, PH, m("guc.baslik"))), e.add(this.add.zone(0, 0, PW, PH).setInteractive()));
+      let ik = M("guc_amblemi") ? "guc_amblemi" : "ikon_kilic";
+      e.add(wt(C(this, LX + 70, -PH / 2 + 200, ik, 1), 110));
+      e.add(this.add.text(LX + 150, -PH / 2 + 180, kg.toplam.toLocaleString(Ue()), { fontFamily: DD, fontStyle: "900", fontSize: "60px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0, 0.5));
+      e.add(this.add.text(LX + 152, -PH / 2 + 232, G(m("guc.krallik")), { fontFamily: D, fontStyle: "700", fontSize: "22px", color: "#c9a24a" }).setOrigin(0, 0.5).setLetterSpacing(2));
+      ["kahraman", "yetenek", "run", "emanet", "usta", "tac"].forEach((k, i) => {
+        let y = -PH / 2 + 320 + i * 64;
+        e.add(this.add.text(LX, y, m("guc.k." + k), z(26, "#e9e1cc", "800")).setOrigin(0, 0.5));
+        e.add(this.add.text(LX + 600, y, kg.d[k].toLocaleString(Ue()), z(26, "#f4dc90", "900")).setOrigin(1, 0.5));
+        let g = this.add.graphics();
+        (g.lineStyle(1, 14200904, 0.25), g.lineBetween(LX, y + 30, LX + 600, y + 30), e.add(g));
+      });
+      // örnek sıralama: oyuncunun çevresinde sabit (her gün aynı) örnek rakipler
+      let RX = 80,
+        AD = ["Mert", "Elif", "Kaan", "Zeynep", "Deniz", "Arda", "Selin", "Emre", "Defne", "Baran", "Ece", "Can", "Ada", "Kerem"],
+        tohum = [...gunTarih()].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7),
+        rnd = () => ((tohum = (tohum * 1103515245 + 12345) >>> 0) / 4294967296),
+        sira = Math.max(4, 260 - Math.floor(kg.toplam / 180)),
+        satir = [];
+      for (let q = -3; q <= 3; q++) {
+        if (q === 0) satir.push({ ad: P().kingdom || m("intro.kingdomDefault"), g: kg.toplam, ben: !0, s: sira });
+        else satir.push({ ad: AD.splice(Math.floor(rnd() * AD.length), 1)[0], g: Math.max(100, Math.round(kg.toplam - q * (120 + rnd() * 260))), s: sira + q });
+      }
+      e.add(this.add.text(RX, -PH / 2 + 150, G(m("guc.siralama")), { fontFamily: D, fontStyle: "700", fontSize: "24px", color: "#c9a24a" }).setLetterSpacing(3));
+      e.add(this.add.text(RX, -PH / 2 + 196, m("guc.demo"), { ...z(22, "#ff9a7a", "900") }).setOrigin(0, 0.5));
+      satir.forEach((q, i) => {
+        let y = -PH / 2 + 258 + i * 60,
+          g = this.add.graphics();
+        if (q.ben) (g.fillStyle(3812898, 0.9), g.fillRoundedRect(RX - 10, y - 28, 620, 56, 10), g.lineStyle(3, 16766080, 1), g.strokeRoundedRect(RX - 10, y - 28, 620, 56, 10));
+        e.add(g);
+        e.add(this.add.text(RX + 20, y, String(q.s), z(26, q.ben ? "#ffe6a0" : "#c9c2ae", "900")).setOrigin(0, 0.5));
+        e.add(sigdir(this.add.text(RX + 110, y, q.ad, z(26, q.ben ? "#ffe6a0" : "#e9e1cc", "900")).setOrigin(0, 0.5), 300));
+        e.add(this.add.text(RX + 590, y, q.g.toLocaleString(Ue()), z(26, q.ben ? "#ffe6a0" : "#f4dc90", "900")).setOrigin(1, 0.5));
+      });
+      let ust = satir[2];
+      e.add(sigdir(this.add.text(RX + 300, PH / 2 - 150, m("guc.hedef", { n: Math.max(1, ust.g - kg.toplam + 1).toLocaleString(Ue()), ad: ust.ad }), { ...z(24, "#9fd0ff", "900"), align: "center" }).setOrigin(0.5), 640));
+      e.add(this.add.text(RX + 300, PH / 2 - 118, m("guc.odul"), { ...z(22, "#b9b29e", "800"), align: "center", wordWrap: { width: 640, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
+      return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
+    });
+  }
+  // Kahraman geliştirme: yıldız (elmas), yetenek ağacı (seviye puanı), rün yuvaları, eğitim (hazine)
+  heroDetay(h) {
+    this.openModal(() => {
+      let PW = 1720,
+        PH = 820,
+        e = this.add.container(T / 2, w / 2 + 10),
+        i = he[h];
+      (e.add(pe(this, 0, 0, PW, PH, m(i.nameKey).replace(/^(Sir|Sör) /, ""))), e.add(this.add.zone(0, 0, PW, PH).setInteractive()));
+      let ic = this.add.container(0, 0);
+      e.add(ic);
+      let BAS = (x, y, t2) => ic.add(this.add.text(x, y, G(t2), { fontFamily: D, fontStyle: "700", fontSize: "24px", color: "#c9a24a" }).setOrigin(0, 0.5).setLetterSpacing(3)),
+        ciz = () => {
+          ic.removeAll(!0);
+          let sv = P(),
+            y = heroYildiz(h),
+            lv = Ne(sv.heroXp[h] ?? 0),
+            LX = -PW / 2 + 70;
+          // sol: portre, seviye, eğitim
+          ic.add(Ae(this, LX + 150, -PH / 2 + 240, 112, "kahraman_" + h + "_portre", i.color));
+          if (M("kahraman_yildiz_cercevesi")) ic.add(wt(C(this, LX + 150, -PH / 2 + 240, "kahraman_yildiz_cercevesi", 1), 320));
+          for (let q = 0; q < 5; q++) {
+            let a = (2 - q) * 0.34 + Math.PI / 2,
+              st = C(this, LX + 150 + Math.cos(a) * 142, -PH / 2 + 240 + Math.sin(a) * 142, q < y ? "ikon_yildiz" : "ikon_yildiz_bos", 1);
+            (wt(st, 46), q >= y && st.setAlpha(0.5), ic.add(st));
+          }
+          ic.add(this.add.text(LX + 150, -PH / 2 + 420, m("hero.level", { n: lv }), z(28, "#f4dc90", "900")).setOrigin(0.5));
+          ic.add(this.add.text(LX + 150, -PH / 2 + 458, m("gel.guc", { n: Math.round(heroCarpan(h).guc * 100) }), z(24, "#e9e1cc", "800")).setOrigin(0.5));
+          let EG = 40;
+          ic.add(F(this, LX + 150, -PH / 2 + 532, 320, 80, m("egit.dugme") + " · " + EG, () => {
+            if ((sv.treasure ?? 0) < EG) return void (V("ui_tik"), this.toast(m("egit.yok") + " (" + (sv.treasure ?? 0) + ")"));
+            let lv0 = Ne(sv.heroXp[h] ?? 0);
+            ((sv.treasure -= EG), (sv.heroXp[h] = (sv.heroXp[h] ?? 0) + 50), j(), V("upgrade", { volume: 0.7 }));
+            let lv1 = Ne(sv.heroXp[h]);
+            (this.toast(m("egit.oldu", { n: 50 }) + (lv1 > lv0 ? "  ·  " + m("hero.level", { n: lv1 }) + "  ·  " + m("gel.puanGeldi") : "")), this.plakaYenile(), ciz());
+          }, "stone", { icon: "ikon_hazine", size: 26 }));
+          // yıldız yükseltme
+          if (y < 5) {
+            let bd = YILDIZ_BEDEL[y];
+            ic.add(F(this, LX + 150, -PH / 2 + 622, 340, 80, m("gel.yildiz", { n: bd.toLocaleString(Ue()) }), () => {
+              if ((sv.diamonds ?? 0) < bd) return void (V("ui_tik"), this.toast(m("emanet.elmasYok", { n: bd - (sv.diamonds ?? 0) })));
+              (((sv.heroYildiz ??= {})[h] = y + 1), (sv.diamonds -= bd), j(), V("muhur"), this.toast(m("gel.yildizOldu", { n: y + 1 }) + (y + 1 === 3 ? " · " + m("gel.y3") : y + 1 === 5 ? " · " + m("gel.y5") : "")), this.plakaYenile(), ciz());
+            }, "stone", { icon: "ikon_elmas", size: 28 }));
+          } else ic.add(this.add.text(LX + 150, -PH / 2 + 622, m("gel.yildizTam"), z(26, "#9fe08a", "900")).setOrigin(0.5));
+          ic.add(this.add.text(LX + 150, -PH / 2 + 672, m(y >= 5 ? "gel.y5d" : y >= 3 ? "gel.y3d" : "gel.yAlt"), { ...z(22, "#c9c2ae", "800"), align: "center", wordWrap: { width: 330, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
+          // orta: yetenek ağacı (3 dal × 4 basamak)
+          let AX = -PW / 2 + 470,
+            ag = heroAgac(h),
+            pk = agacPuan(h);
+          BAS(AX, -PH / 2 + 150, m("gel.agac"));
+          ic.add(this.add.text(AX + 620, -PH / 2 + 150, m("gel.puan", { n: pk }), z(26, pk > 0 ? "#9fe08a" : "#c9c2ae", "900")).setOrigin(1, 0.5));
+          DALLAR.forEach((d, di) => {
+            let cx = AX + 100 + di * 215,
+              ik = "yetenek_" + h + "_" + d,
+              ika = M(ik) ? ik : { saldiri: "ikon_kilic", savunma: "ikon_kalkan", buyu: "ikon_buyu" }[d];
+            ic.add(wt(C(this, cx, -PH / 2 + 240, ika, 1), 86));
+            ic.add(this.add.text(cx, -PH / 2 + 300, m("gel.dal." + d), z(26, "#f4dc90", "900")).setOrigin(0.5));
+            ic.add(this.add.text(cx, -PH / 2 + 316, m("gel.dalD." + d), { ...z(22, "#c9c2ae", "800"), align: "center", wordWrap: { width: 200, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
+            for (let n = 0; n < 4; n++) {
+              let yy = -PH / 2 + 436 + n * 76,
+                al = ag[d] > n,
+                sira = ag[d] === n,
+                g = this.add.graphics();
+              if (n > 0) (g.lineStyle(5, al ? 14200904 : 4210752, 1), g.lineBetween(cx, yy - 76 + 32, cx, yy - 32));
+              (g.fillStyle(al ? 3812898 : 1315860, 1), g.fillCircle(cx, yy, 32), g.lineStyle(sira && pk > 0 ? 5 : 3, al ? 16766080 : sira && pk > 0 ? 10479871 : 6971992, 1), g.strokeCircle(cx, yy, 32), ic.add(g));
+              ic.add(this.add.text(cx, yy, n === 3 ? "★" : "+" + (n + 1), { ...z(26, al ? "#ffe6a0" : "#8d8676", "900") }).setOrigin(0.5));
+              if (sira && pk > 0) {
+                let zn = this.add.zone(cx, yy, 90, 90).setInteractive({ useHandCursor: !0 });
+                (zn.on("pointerup", () => {
+                  (((sv.agac ??= {})[h] = { ...ag, [d]: ag[d] + 1 }), j(), V("upgrade", { volume: 0.7 }), ciz());
+                }),
+                  ic.add(zn));
+              }
+            }
+          });
+          if (ag.saldiri + ag.savunma + ag.buyu > 0)
+            ic.add(F(this, AX + 315, PH / 2 - 70, 330, 76, m("gel.sifirla", { n: 100 }), () => {
+              if ((sv.diamonds ?? 0) < 100) return void this.toast(m("emanet.elmasYok", { n: 100 - (sv.diamonds ?? 0) }));
+              ((sv.diamonds -= 100), (sv.agac ??= {})[h] = { saldiri: 0, savunma: 0, buyu: 0 }, j(), this.plakaYenile(), ciz());
+            }, "stone", { icon: "ikon_elmas", size: 24 }));
+          // sağ: rün yuvaları
+          let RX = PW / 2 - 480;
+          BAS(RX, -PH / 2 + 150, m("gel.runler"));
+          this.runYuvalari(ic, "h:" + h, RX + 40, -PH / 2 + 250, ciz, !0);
+        };
+      return (ciz(), e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.heroPanel())), [e]);
+    });
+  }
+  // bir hedefin (kule türü ya da kahraman) rün yuvaları: dokununca envanterden rün seçilir; dolu yuvaya dokununca çıkar
+  runYuvalari(ic, hedef, x0, y0, ciz, dikey, kucuk) {
+    let sv = P(),
+      tak = ((sv.runTak ??= {})[hedef] ??= []),
+      n = runYuvaSay(hedef),
+      YR = dikey ? 56 : kucuk ? 36 : 46,
+      IK = dikey ? 76 : kucuk ? 54 : 62;
+    for (let q = 0; q < 3; q++) {
+      let x = dikey ? x0 + 70 : x0 + q * (kucuk ? 88 : 116),
+        y = dikey ? y0 + q * 150 : y0,
+        acik = q < n,
+        r0 = tak[q];
+      if (M("run_yuvasi")) ic.add(wt(C(this, x, y, "run_yuvasi", 1), YR * 2.3).setAlpha(acik ? 1 : 0.35));
+      else {
+        let g = this.add.graphics();
+        (g.fillStyle(acik ? 1315860 : 657930, 1), g.fillCircle(x, y, YR), g.lineStyle(4, acik ? 14200904 : 4210752, 1), g.strokeCircle(x, y, YR), ic.add(g));
+      }
+      if (!acik) {
+        ic.add(wt(C(this, x, y, "ikon_kilit", 1), YR * 0.75));
+        if (dikey) ic.add(this.add.text(x + 80, y, m(hedef.startsWith("h:") ? (q === 1 ? "gel.yuvaY3" : "gel.yuvaY5") : q === 1 ? "usta.yuva3" : "usta.yuva4"), { ...z(22, "#8d8676", "800"), wordWrap: { width: 250, useAdvancedWrap: !0 } }).setOrigin(0, 0.5));
+        continue;
+      }
+      if (r0) {
+        ic.add(wt(C(this, x, y, runGorsel(r0.t, r0.s), 1), IK));
+        ic.add(this.add.text(x + YR * 0.72, y + YR * 0.62, String(r0.s), { ...z(24, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5));
+        if (dikey) ic.add(this.add.text(x + 80, y, m("run." + r0.t) + "\n" + m("run." + r0.t + ".d", { p: +(RUN_ETKI[r0.t] * r0.s).toFixed(1) }), { ...z(24, "#e9e1cc", "800"), lineSpacing: 2 }).setOrigin(0, 0.5));
+      } else if (dikey) ic.add(this.add.text(x + 80, y, m("run.bos"), { ...z(22, "#8d8676", "800"), wordWrap: { width: 250, useAdvancedWrap: !0 } }).setOrigin(0, 0.5));
+      let zn = this.add.zone(x, y, YR * 2 + 10, YR * 2 + 10).setInteractive({ useHandCursor: !0 });
+      (zn.on("pointerup", () => {
+        V("ui_tik");
+        if (r0) return void ((tak[q] = null), (sv.runler ??= []).push(r0), j(), ciz());
+        this.runSec((secilen) => (((tak[q] = secilen), j(), ciz())));
+      }),
+        ic.add(zn));
+    }
+  }
+  // envanterden rün seç: küçük pencere, rünler türe ve seviyeye göre dizili
+  runSec(cb) {
+    let liste = [...(P().runler ?? [])].map((q, i) => ({ ...q, i })).sort((a, b) => b.s - a.s || RUN_TUR.indexOf(a.t) - RUN_TUR.indexOf(b.t));
+    if (!liste.length) return void this.toast(m("run.yok"));
+    let kap = this.add.container(T / 2, w / 2 + 10).setDepth(200),
+      bg = Tt(this, 0.5, () => kap.destroy());
+    (bg.setDepth(199), kap.add(pe(this, 0, 0, 1100, 560, m("run.sec"))), kap.add(this.add.zone(0, 0, 1100, 560).setInteractive()));
+    kap.once("destroy", () => bg.destroy());
+    liste.slice(0, 16).forEach((q, k) => {
+      let x = -405 + (k % 8) * 116,
+        y = -80 + Math.floor(k / 8) * 150;
+      kap.add(wt(C(this, x, y, runGorsel(q.t, q.s), 1), 84));
+      kap.add(this.add.text(x + 34, y + 30, String(q.s), { ...z(24, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5));
+      kap.add(sigdir(this.add.text(x, y + 66, m("run." + q.t), z(22, "#e9e1cc", "800")).setOrigin(0.5), 110));
+      let zn = this.add.zone(x, y + 10, 110, 140).setInteractive({ useHandCursor: !0 });
+      (zn.on("pointerup", () => {
+        let r0 = P().runler.splice(q.i, 1)[0];
+        (V("muhur"), kap.destroy(), cb(r0));
+      }),
+        kap.add(zn));
     });
   }
   sanSalonu(sekme = "emanet") {
@@ -12597,9 +13057,11 @@ class _s extends Phaser.Scene {
       e.add(ic);
       let sekmeler = [
         ["emanet", m("glory.relics")],
+        ["run", m("glory.runes")],
+        ["usta", m("glory.mastery")],
         ["basarim", m("glory.feats")],
       ].map(([k, ad], i) => {
-        let b = F(this, (i - 0.5) * 330, -PH / 2 + 78, 300, 80, ad, () => ciz(k), k === sekme ? "gold" : "stone", { size: 26 });
+        let b = F(this, (i - 1.5) * 330, -PH / 2 + 78, 300, 80, ad, () => ciz(k), k === sekme ? "gold" : "stone", { size: 26 });
         return (e.add(b), [k, b]);
       });
       let bilgi = null,
@@ -12608,6 +13070,8 @@ class _s extends Phaser.Scene {
           ic.removeAll(!0);
           sekmeler.forEach(([kk, b]) => b.setAlpha(kk === k ? 1 : 0.7).setScale(kk === k ? 1.04 : 0.96));
           if (k === "emanet") emanetCiz();
+          else if (k === "run") runCiz();
+          else if (k === "usta") ustaCiz();
           else basarimCiz();
         },
         madalyon = (x, y, r, anahtar, acik, kizil) => {
@@ -12726,6 +13190,72 @@ class _s extends Phaser.Scene {
               (j(), V(t.includes(k) ? "muhur" : "ui_tik"), (bilgi = k), ciz("emanet"));
             }),
               ic.add(zn));
+          });
+        },
+        // rünler: solda envanter (birleştirme), sağda kule türlerinin yuvaları
+        runCiz = () => {
+          let sv = P(),
+            env = sv.runler ?? [],
+            LX = -PW / 2 + 90;
+          ic.add(this.add.text(LX, -PH / 2 + 150, G(m("run.envanter", { n: env.length })), { fontFamily: D, fontStyle: "700", fontSize: "24px", color: "#c9a24a" }).setLetterSpacing(3));
+          ic.add(this.add.text(LX, -PH / 2 + 190, m("run.ipucu"), { ...z(22, "#c9c2ae", "800"), wordWrap: { width: 680, useAdvancedWrap: !0 } }));
+          // aynı tür ve seviyeden gruplar
+          let grup = {};
+          for (let q of env) (grup[q.t + ":" + q.s] ??= { t: q.t, s: q.s, n: 0 }).n++;
+          let gl = Object.values(grup).sort((a, b) => b.s - a.s || RUN_TUR.indexOf(a.t) - RUN_TUR.indexOf(b.t));
+          if (!gl.length) ic.add(sigdir(this.add.text(LX, -PH / 2 + 260, m("run.bosEnv"), z(24, "#8d8676", "800")), 640));
+          gl.slice(0, 8).forEach((g, k) => {
+            let x = LX + 80 + (k % 4) * 172,
+              y = -PH / 2 + 330 + Math.floor(k / 4) * 220;
+            ic.add(wt(C(this, x, y, runGorsel(g.t, g.s), 1), 92));
+            ic.add(this.add.text(x + 40, y + 34, String(g.s), { ...z(28, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5));
+            ic.add(this.add.text(x - 42, y - 38, "×" + g.n, { ...z(26, "#e9e1cc", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5));
+            ic.add(sigdir(this.add.text(x, y + 66, m("run." + g.t), z(24, "#e9e1cc", "800")).setOrigin(0.5), 130));
+            if (g.n >= 3 && g.s < 10) {
+              let bd = runBirlesBedel(g.s),
+                b = F(this, x, y + 118, 166, 70, bd ? "⬆ " + bd : m("run.birles"), () => {
+                  if ((sv.diamonds ?? 0) < bd) return void this.toast(m("emanet.elmasYok", { n: bd - (sv.diamonds ?? 0) }));
+                  let say = 0;
+                  sv.runler = sv.runler.filter((q) => (q.t === g.t && q.s === g.s && say < 3 ? (say++, !1) : !0));
+                  (sv.runler.push({ t: g.t, s: g.s + 1 }), (sv.diamonds -= bd), j(), V("muhur"), this.toast(m("run.birlesti", { ad: m("run." + g.t), s: g.s + 1 })), this.plakaYenile(), ciz("run"));
+                }, "stone", { size: 26, icon: bd ? "ikon_elmas" : void 0 });
+              ic.add(b);
+            }
+          });
+          // kule yuvaları: açık kule türleri, her satırda kule simgesi ve 1–3 yuva
+          let RX = 40,
+            kl = Object.keys(oe).filter((k) => oe[k].implemented && k !== "mine" && (oe[k].unlockStage ?? 1) <= enUzakBolum() + 1);
+          ic.add(this.add.text(RX, -PH / 2 + 150, G(m("run.kuleler")), { fontFamily: D, fontStyle: "700", fontSize: "24px", color: "#c9a24a" }).setLetterSpacing(3));
+          kl.forEach((k, q) => {
+            let x = RX + (q % 2) * 410,
+              y = -PH / 2 + 240 + Math.floor(q / 2) * 112;
+            ic.add(wt(C(this, x + 40, y, ii[k], 1), 76));
+            ic.add(sigdir(this.add.text(x + 86, y - 30, m(oe[k].nameKey), z(22, "#f4dc90", "900")).setOrigin(0, 0.5), 300));
+            this.runYuvalari(ic, k, x + 130, y + 22, () => ciz("run"), !1, !0);
+          });
+        },
+        // kule ustalığı: her kule türü için öldürme sayısı ve kademe
+        ustaCiz = () => {
+          let kl = Object.keys(oe).filter((k) => oe[k].implemented && k !== "mine"),
+            sv = P();
+          ic.add(sigdir(this.add.text(0, -PH / 2 + 150, m("usta.alt"), z(24, "#c9c2ae", "800")).setOrigin(0.5), PW - 200));
+          kl.forEach((k, q) => {
+            let x = -PW / 2 + 130 + (q % 3) * 520,
+              y = -PH / 2 + 250 + Math.floor(q / 3) * 140,
+              n = sv.ustalik?.[k] ?? 0,
+              kd = ustaKademe(k),
+              son = USTA_ESIK[kd] ?? null,
+              onc = kd ? USTA_ESIK[kd - 1] : 0;
+            ic.add(wt(C(this, x, y, ii[k], 1), 92));
+            let ak = "usta_" + USTA_AD[kd];
+            if (kd && M(ak)) ic.add(wt(C(this, x + 42, y + 34, ak, 1), 52));
+            ic.add(sigdir(this.add.text(x + 66, y - 40, m(oe[k].nameKey), z(24, "#f4dc90", "900")).setOrigin(0, 0.5), 380));
+            ic.add(sigdir(this.add.text(x + 66, y - 4, (kd ? m("usta." + USTA_AD[kd]) + " · " : "") + m("usta.satir", { n: n.toLocaleString(Ue()), p: Math.round((USTA_CARP[kd] - 1) * 100) }), z(22, kd >= 4 ? "#c9a0ff" : "#e9e1cc", "800")).setOrigin(0, 0.5), 380));
+            let g = this.add.graphics(),
+              BW = 360,
+              oran = son ? (n - onc) / (son - onc) : 1;
+            (g.fillStyle(0, 0.6), g.fillRoundedRect(x + 66, y + 24, BW, 18, 9), g.fillStyle(kd >= 4 ? 10510591 : 14200904, 1), g.fillRoundedRect(x + 66, y + 24, Math.max(18, BW * Math.min(1, oran)), 18, 9), ic.add(g));
+            if (son) ic.add(this.add.text(x + 66 + BW, y + 56, m("usta.sonraki", { n: son.toLocaleString(Ue()) }), z(22, "#b9b29e", "800")).setOrigin(1, 0.5));
           });
         },
         basarimCiz = () => {
@@ -13928,7 +14458,7 @@ class Ss {
     // gece: menzil %10 kısa; yakınında (300) Ateş kulesi varsa aydınlanır, menzil geri gelir
     let hv = 1;
     if (this.s.stage?.hava === "gece" && this.def.id !== "fire" && !this.s.towers.some((t) => t && t.def.id === "fire" && Math.hypot(t.x - this.x, (t.y - this.y) * 1.15) <= 300)) hv = 0.9;
-    return this.lv.range * (this.s.menzilCarpani ?? 1) * hv;
+    return this.lv.range * (this.s.menzilCarpani ?? 1) * hv * (1 + (RUN_ETKI.ayaz * runBonus(this.def.id, "ayaz")) / 100);
   }
   applyArt() {
     if (this.ezme) (this.ezme.stop(), (this.ezme = null));
@@ -14046,7 +14576,7 @@ class Ss {
   }
   soldierHp() {
     let e = this.lv.soldiers.hp;
-    return Math.round(e * (this.s.heroId === "aldric" ? 1 + St.aldricSoldierHp : 1) * tacKule("barracks"));
+    return Math.round(e * (this.s.heroId === "aldric" ? 1 + St.aldricSoldierHp : 1) * tacKule("barracks") * (1 + (RUN_ETKI.kalkan * runBonus("barracks", "kalkan")) / 100));
   }
   spawnSoldiers() {
     let e = this.lv.soldiers;
@@ -14163,7 +14693,7 @@ class Ss {
       return;
     let t = this.pickTarget();
     if (!t) return;
-    this.cd = this.lv.rate;
+    this.cd = this.lv.rate / (1 + (RUN_ETKI.simsek * runBonus(this.def.id, "simsek")) / 100);
     let s = this.attacking ? 0 : this.playAttack(t);
     if (s > 0) this.pending = { t: s, target: t };
     else this.fire(t);
@@ -14174,6 +14704,10 @@ class Ss {
     return t * t + s * s <= this.lv.range * this.lv.range;
   }
   runeMul() {
+    let kr = !esitSart() && Math.random() < (RUN_ETKI.zehir * runBonus(this.def.id, "zehir")) / 100 ? 2 : 1;
+    return this.runeMul0() * kuleEk(this.def.id) * kr;
+  }
+  runeMul0() {
     let hv = this.s.stage?.hava,
       e = (this.def.id === "fire" && (hv === "kis" || hv === "firtina") ? 0.9 : this.def.id === "storm" && hv === "firtina" ? 1.15 : 1) * tacKule(this.def.id) * (this.def.id === "fire" ? 1 + 0.2 * emanetGuc("ejder_kalbi") : 1) * (this.orsT > 0 ? 1.3 : 1) * (this.ocakT > 0 ? 1.4 : 1) * (this.s.mabet && this.s.mabet === { fire: "fire", frost: "ice", storm: "lightning", alchemist: "poison" }[this.def.id] ? 1.3 : 1);
     for (let t of this.s.towers)
@@ -14659,8 +15193,9 @@ class Ms {
     this.level = s;
     ((this.x = this.guardX = a),
       (this.y = this.guardY = i),
-      (this.power = (1 + (s - 1) * 0.06) * (1 + tac("kahraman") * 0.06)),
-      (this.maxHp = Math.round(t.hp * this.power)),
+      (this.carp = heroCarpan(t.id)),
+      (this.power = (1 + (s - 1) * 0.06) * (1 + tac("kahraman") * 0.06) * this.carp.guc),
+      (this.maxHp = Math.round(t.hp * (this.power / this.carp.guc) * this.carp.can)),
       (this.hp = this.maxHp),
       (this.view = e.add.container(a, i)),
       (this.ring = e.add.ellipse(0, 2, 90, 30).setStrokeStyle(5, 15255674, 1).setVisible(!1)),
@@ -14882,7 +15417,7 @@ class Ms {
   }
   attack(e) {
     Ie("ses_kahraman_" + this.def.id + "_saldiri", null, { volume: 0.55, minGapMs: 200, maxLive: 1 });
-    let t = mt(this.def.damage) * this.power * (1 + 0.25 * emanetGuc("garrik_baltasi")),
+    let t = mt(this.def.damage) * this.power * (1 + 0.25 * emanetGuc("garrik_baltasi")) * (Math.random() < (this.carp?.kritik ?? 0) ? 2 : 1),
       s = this.def.id;
     if (s === "sarya") {
       let a = Math.random() < 0.25;
@@ -16593,7 +17128,7 @@ class Rs extends Phaser.Scene {
     if (e.def.split && !e.reached)
       for (let a = 0; a < e.def.split.count; a++)
         this.spawnEnemy(e.def.split.into, e.pathIndex, null, this.waves.index, Math.max(0, e.dist - 10 - a * 34), e);
-    let t = e.def.gold * (e.elite ? 2 : 1);
+    let t = Math.round(e.def.gold * (e.elite ? 2 : 1) * runAltinK());
     (istat("dusman"), istat("altin", t), this.basarimSay(), this.zincirSay(), this.kulePayi(e));
     if (
       ((this.gold += t),
@@ -16639,7 +17174,7 @@ class Rs extends Phaser.Scene {
       let d = Math.hypot(k.x - e.x, k.y - e.y);
       if (d <= (k.range ?? 0) + 40 && d < d0) ((d0 = d), (en = k));
     }
-    if (en) en.oldurme = (en.oldurme ?? 0) + 1;
+    if (en) ((en.oldurme = (en.oldurme ?? 0) + 1), ((this.ustaYeni ??= {})[en.def.id] = (this.ustaYeni[en.def.id] ?? 0) + 1));
   }
   // son düşman ağır çekimde düşer, kamera hafifçe yaklaşır
   sonDarbe(e) {
@@ -16987,10 +17522,13 @@ class Rs extends Phaser.Scene {
   }
   castSpell(e, t, s) {
     let a = this.hero,
-      i = a.def.spells[e];
-    a.spellCd[e] = i.cooldown * (1 - tac("buyu") * 0.06) * (1 - 0.2 * emanetGuc("iskar_asasi"));
+      ust = e === ULT_IDX[a.def.id] && !esitSart() && heroYildiz(a.def.id) >= 5,
+      i = { ...a.def.spells[e] };
+    if (i.radius) i.radius *= (a.carp?.yaricap ?? 1) * (ust ? 1.6 : 1);
+    a.spellCd[e] = i.cooldown * (1 - tac("buyu") * 0.06) * (1 - 0.2 * emanetGuc("iskar_asasi")) * (a.carp?.bekleme ?? 1);
+    if (ust) (this.fx.ring(t, s, (i.radius ?? 120) * 1.1, 16766080, 700, 12), this.fx.flash(t, s - 60, 16770720, 300, 600), this.events.emit("toast", m("ust." + a.def.id)));
     Ie("ses_kahraman_" + a.def.id + "_buyu" + (Jt === "en" ? "_en" : ""), null, { volume: 0.95, minGapMs: 1500, maxLive: 1, detune: 0 });
-    let r = a.power;
+    let r = a.power * (a.carp?.buyuGuc ?? 1) * (ust ? 1.6 : 1);
     if (this.mey?.t === "buyusuz") this.meydanBoz();
     switch ((this.events.emit("spellCast", e), i.id)) {
       case "royalGuard": {
@@ -17389,6 +17927,16 @@ class Rs extends Phaser.Scene {
     for (let i of this.seenThisStage) if (!s.seenEnemies.includes(i)) s.seenEnemies.push(i);
     j();
     let a = { victory: e, stars: t, hpPct: Math.round((this.castleHp / this.castleMax) * 100), stageId: this.stage.id };
+    // kule ustalığı: bu savaşta kulelerin öldürdükleri eklenir; kademe atlayan kule duyurulur
+    {
+      let us = (s.ustalik ??= {});
+      a.ustaAtladi = [];
+      for (let k in this.ustaYeni ?? {}) {
+        let k0 = ustaKademe(k);
+        us[k] = (us[k] ?? 0) + this.ustaYeni[k];
+        if (ustaKademe(k) > k0) a.ustaAtladi.push(k);
+      }
+    }
     if (!this.stage.sonsuz) {
       let kh = this.towers.filter((k) => k && k.oldurme).sort((x, y) => y.oldurme - x.oldurme)[0],
         sure = (this.time.now - (this.ilkDalgaT ?? this.time.now)) / 1000,
@@ -17642,7 +18190,7 @@ class Os extends Phaser.Scene {
           (h.add(this.add.circle(0, 0, 60, u ? 858168 : 1842984)),
             h.add(this.add.image(0, 0, "hud_buyu_cercevesi").setDisplaySize(158, 159)));
         else (h.add(this.add.circle(0, 0, 60, 1840142)), h.add(this.add.circle(0, 0, 54, u ? 4864556 : 3814188)));
-        let f = C(this, 0, 0, u ? Ra[n.id] : "ikon_kilit", 1).setOrigin(0.5);
+        let f = C(this, 0, 0, u ? buyuIkon(this.b.hero.def.id, this.b.hero.def.spells.indexOf(n), n.id) : "ikon_kilit", 1).setOrigin(0.5);
         wt(f, u ? 100 : 64);
         h.add(f);
         let _ = this.add.graphics();
@@ -17785,7 +18333,7 @@ class Os extends Phaser.Scene {
         n.cd.clear();
         let l = s.spellCd[o];
         if (n.unlocked && l > 0) {
-          let d = l / (s.def.spells[o].cooldown * (1 - tac("buyu") * 0.06) * (1 - 0.2 * emanetGuc("iskar_asasi")));
+          let d = l / (s.def.spells[o].cooldown * (1 - tac("buyu") * 0.06) * (1 - 0.2 * emanetGuc("iskar_asasi")) * (s.carp?.bekleme ?? 1));
           (n.cd.fillStyle(0, 0.6),
             n.cd.slice(0, 0, 54, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * d, !1),
             n.cd.fillPath(),
@@ -18760,6 +19308,15 @@ class Os extends Phaser.Scene {
       if (f.special === "banner") t.banners++;
     }
     let yeniEmanet = null;
+    // rün: zaferde %40 ihtimalle 1. seviye; boss bölümünün ilk zaferinde kesin 2. seviye (günlük ve sonsuzda yok)
+    if (e.victory && !this.b.gunluk && !this.b.stage.sonsuz) {
+      let bossIlk = this.b.stage.bossName && !i;
+      if (bossIlk || Math.random() < 0.4) {
+        let q = { t: RUN_TUR[Math.floor(Math.random() * RUN_TUR.length)], s: bossIlk ? 2 : 1 };
+        ((t.runler ??= []).push(q), r.push({ run: q }));
+      }
+    }
+    for (let k of e.ustaAtladi ?? []) this.time.delayedCall(2600, () => this.toast(m("usta.atladi", { k: m(oe[k].nameKey), d: m("usta." + USTA_AD[ustaKademe(k)]) })));
     if (e.victory && !i && this.b.stage.bossName && !this.b.gunluk) ((t.diamonds += ELMAS.bossIlk), r.push({ diamonds: ELMAS.bossIlk }));
     if (e.victory) {
       // emanet: bölümün ilk zaferinde düşer, boş yuva varsa takılır
@@ -19255,6 +19812,7 @@ function reklamIzle(e, yer) {
   });
 }
 function yi(e) {
+  if (e.run) return [runGorsel(e.run.t, e.run.s), m("reward.run", { ad: m("run." + e.run.t), s: e.run.s })];
   if (e.emanet) return ["emanet_" + e.emanet, m("relic." + e.emanet)];
   if (e.rozet) return ["rozet_" + e.rozet, m("mode.badge", { m: m("mode." + e.rozet) })];
   if (e.treasure) return ["ikon_hazine", m("reward.treasure", { n: e.treasure })];
