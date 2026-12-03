@@ -19791,7 +19791,7 @@ class Os extends Phaser.Scene {
       this.raporPanel(O / 2 + 560 * k + 10 + (gen * sc) / 2, w / 2 + 20, gen, ra).setScale(sc);
     } else if (M(sk)) {
       let sn = this.add.image(O / 2 + 560 * k + yan * 0.5, 16, sk).setOrigin(0.5, 0.02).setDepth(1.5).setFlipX(!0);
-      (sn.setScale(Math.min(w * 0.78, yan * 1.9, sn.height * 1.7) / sn.height), sn.setAlpha(0), this.tweens.add({ targets: sn, alpha: 1, duration: 700, delay: 300 }));
+      (sn.setScale(Math.min(Math.min(w * 0.78, yan * 1.9, sn.height * 1.7) / sn.height, (2 * (O + Be - sn.x) - 24) / sn.width)), sn.setAlpha(0), this.tweens.add({ targets: sn, alpha: 1, duration: 700, delay: 300 }));
       this.tweens.add({ targets: sn, angle: { from: -1.5, to: 1.5 }, duration: zafer ? 2200 : 4000, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
     }
     return !0;
