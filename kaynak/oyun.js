@@ -14659,10 +14659,27 @@ class Me {
       (this.sy = a),
       (this.tx = r?.x ?? i?.x ?? s),
       (this.ty = r?.y ?? i?.y ?? a));
+    // kule seviyesi saldırıda görünür: 2. seviye iri mermi ve ışık izi, 3. seviye parlayan çekirdek ve vuruşta ışık halkası
+    this.lv = e.atesSeviye ?? 1;
+    this.renk = { arrow: 16770720, bolt: 16765562, fireball: 16747066, ice: 10477823, magic: 13213951, potion: 10215530 }[t] ?? 16770720;
+    if (this.lv >= 2) {
+      this.sprite.setScale(this.sprite.scaleX * (1 + (this.lv - 1) * 0.2), this.sprite.scaleY * (1 + (this.lv - 1) * 0.2));
+      if (this.lv >= 3) {
+        this.hale = e.add.image(s, a, "parcacik").setBlendMode(Phaser.BlendModes.ADD).setTint(this.renk).setDepth(2999).setScale(2.2).setAlpha(0.85);
+        e.tweens.add({ targets: this.hale, scale: 1.6, yoyo: !0, repeat: -1, duration: 160 });
+      }
+    }
+  }
+  iz() {
+    if (this.lv < 2 || Math.random() > (this.lv >= 3 ? 0.9 : 0.55)) return;
+    let t = this.sprite,
+      h = this.s.add.image(t.x, t.y, "parcacik").setBlendMode(Phaser.BlendModes.ADD).setTint(this.renk).setDepth(2998).setScale(this.lv >= 3 ? 1.1 : 0.7).setAlpha(0.8);
+    this.s.tweens.add({ targets: h, alpha: 0, scale: 0.15, duration: this.lv >= 3 ? 340 : 240, onComplete: () => h.destroy() });
   }
   update(e) {
     if (this.done) return;
     let t = this.sprite;
+    (this.iz(), this.hale?.setPosition(t.x, t.y));
     if (this.kind === "fireball") {
       this.t += e / this.flight;
       let n = Math.min(1, this.t),
@@ -14687,10 +14704,16 @@ class Me {
     else ((t.x += (s / i) * r), (t.y += (a / i) * r));
   }
   finish(e, t, s) {
-    ((this.done = !0), this.sprite.destroy(), this.onHit(e, t, s));
+    ((this.done = !0), this.sprite.destroy(), this.hale?.destroy(), this.onHit(e, t, s));
+    if (this.lv >= 3) {
+      let r = this.s.add.ellipse(e, t, 30, 14).setStrokeStyle(4, this.renk, 0.95).setBlendMode(Phaser.BlendModes.ADD).setDepth(3001);
+      this.s.tweens.add({ targets: r, scaleX: 3.2, scaleY: 3.2, alpha: 0, duration: 320, ease: "Cubic.Out", onComplete: () => r.destroy() });
+      let f = this.s.add.image(e, t - 10, "parcacik").setBlendMode(Phaser.BlendModes.ADD).setTint(this.renk).setDepth(3001).setScale(1);
+      this.s.tweens.add({ targets: f, scale: 3.4, alpha: 0, duration: 260, onComplete: () => f.destroy() });
+    }
   }
   destroy() {
-    this.sprite.destroy();
+    (this.sprite.destroy(), this.hale?.destroy());
   }
 }
 var li = 0.45,
@@ -15067,6 +15090,9 @@ class Ss {
       s = this.x,
       a = this.y - 120 - this.level * 14,
       i = mt(t.damage) * this.s.damageBuff * this.runeMul();
+    // dal (4. kademe) dahil seviye mermiye aktarılır: atış sırasında sahneye yazılır, mermi okur
+    this.s.atesSeviye = this.branch ? 3 : this.level;
+    this.s.time.delayedCall(0, () => (this.s.atesSeviye = 1));
     if (this.branch && this.dalAtes(e, t, s, a, i)) return;
     if (this.def.id === "archer") {
       let r = (t.critChance ?? 0) + (this.s.heroId === "sarya" ? 0.05 : 0),
