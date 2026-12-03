@@ -2974,6 +2974,13 @@ var $t = {
   "hero.thorgar": "Thorgar Anvilfist",
   "hero.thorgar.title": "Dağ Demircisi",
   "hero.thorgar.passive": "Komutan: kuleler %8 daha hızlı atar.",
+  "kat.kilit": "{n}. bölümde katılır",
+  "kat.ust": "Saflarına katıldı",
+  "kat.dugme": "Hoş geldin",
+  "kat.aldric": "Kuzey kapısında bir yemin yankılandı. Sir Aldric kılıcını ayaklarının dibine bıraktı: “Taç ayakta durdukça kalkanım da yere düşmez.”",
+  "kat.sarya": "Orman kıyısından bir kuzgun süzüldü, ardından okçusu geldi. Sarya kirişi kulağına çekti: “Gölgede saklananı ben görürüm. Gerisini sen yönet.”",
+  "kat.velmora": "Bir gece eski rün taşları kendiliğinden parladı. Velmora sisin içinden yürüyüp geldi: “Bu kuşatmanın sonunu yıldızlarda okudum. Yazılanı değiştirmeye geldim.”",
+  "kat.thorgar": "Dağdan inen örs sesleri kale kapısında kesildi. Thorgar çekicini omzuna aldı: “Duvarlarını ben dövmedim, ama düşmanını ben döverim.”",
   "hero.role.tank": "Tank",
   "hero.role.ranged": "Uzak mesafe",
   "hero.role.magic": "Büyü",
@@ -4058,6 +4065,13 @@ var Ls = {
   "hero.thorgar": "Thorgar Anvilfist",
   "hero.thorgar.title": "Mountain Smith",
   "hero.thorgar.passive": "Commander: towers fire 8% faster.",
+  "kat.kilit": "Joins at stage {n}",
+  "kat.ust": "Joins your banner",
+  "kat.dugme": "Welcome",
+  "kat.aldric": "An oath rang out at the northern gate. Sir Aldric laid his sword at your feet: “While the crown stands, my shield does not fall.”",
+  "kat.sarya": "A raven glided down from the forest edge, its archer close behind. Sarya drew the string to her ear: “I see what hides in shadow. You lead the rest.”",
+  "kat.velmora": "One night the old rune stones lit up on their own. Velmora walked out of the mist: “I read the end of this siege in the stars. I came to rewrite it.”",
+  "kat.thorgar": "The anvil-beats coming down the mountain stopped at the castle gate. Thorgar shouldered his hammer: “I didn't forge your walls, but I'll hammer your foes.”",
   "hero.role.tank": "Tank",
   "hero.role.ranged": "Ranged",
   "hero.role.magic": "Magic",
@@ -5439,6 +5453,8 @@ function Us() {
       ((xe.bestStars = yeni), (xe.rozetler = rz), (xe.snapshot = null), (xe.mapSeen = ilk[xe.mapSeen] ?? xe.mapSeen), (xe.yeniVaka = 0));
     }
     xe.sefer = 2;
+    // hikâyeli katılımdan önceki kayıtlar: seçili kahraman ilk kahraman sayılır, deneyim kazanmış olanlar açık kalır
+    if (ham && !xe.ilkKahraman) ((xe.ilkKahraman = xe.hero), (xe.eskiAcik = Object.keys(xe.heroXp ?? {}).filter((h) => (xe.heroXp[h] ?? 0) > 0)), (xe.katilan = ["aldric", "sarya", "velmora", "thorgar"].filter((h) => h === xe.hero || xe.eskiAcik.includes(h))));
   } catch {
     xe = Dt();
   }
@@ -8569,6 +8585,20 @@ const DUGME_RENK = {
   red: [0x7a1d1d, 0x4a1010],
 };
 // genel düğme: köşeleri pahlı levha, ince eskitilmiş altın çerçeve, Crimson Text SemiBold parşömen yazı (taç ve yan süs yok)
+// kahramanlar hikâyeyle katılır: oyuncunun ilk seçtiği baştan yanındadır, diğerleri vt sırasıyla 4, 9 ve 14. bölümde saflara girer
+const KATILIM = [4, 9, 14];
+function kahramanSirasi() {
+  let ilk = P().ilkKahraman ?? P().hero;
+  return [ilk, ...vt.filter((h) => h !== ilk)];
+}
+function kahramanKatilim(id) {
+  let i = kahramanSirasi().indexOf(id);
+  return i <= 0 ? 1 : KATILIM[i - 1];
+}
+function kahramanAcik(id) {
+  let b = kahramanKatilim(id);
+  return b <= 1 || (P().bestStars[b - 1] ?? 0) > 0 || (P().eskiAcik ?? []).includes(id);
+}
 function F(e, t, s, a, i, r, n, o = "gold", l = {}) {
   let d = e.add.container(t, s),
     h = e.add.graphics(),
@@ -9304,6 +9334,8 @@ class ms extends Phaser.Scene {
       s = Xt(this, T / 2, w - 82, 420, 92, m("intro.toBattle"), () => {
         if (!t) return;
         ((P().hero = t),
+          (P().ilkKahraman = t),
+          (P().katilan = [t]),
           j(),
           this.cameras.main.fadeOut(400, 0, 0, 0),
           this.time.delayedCall(420, () =>
@@ -11498,6 +11530,56 @@ class _s extends Phaser.Scene {
       let t = P().yeniVaka;
       ((P().yeniVaka = 0), j(), this.time.delayedCall(900, () => this.vakayiname(t, !0)));
     }
+    this.time.delayedCall(this.yeniAcildi ? 4700 : 1600, () => this.katilimKontrol());
+  }
+  // hikâyeli katılım: yeni katılan kahraman haritada tam boy portre ve kendi sözüyle karşılanır (her kahraman bir kez)
+  katilimKontrol() {
+    if (!this.scene.isActive()) return;
+    let yeni = vt.filter((h) => kahramanAcik(h) && !(P().katilan ?? []).includes(h));
+    if (!yeni.length) return;
+    if (this.modal?.length || this.rehberAcik) return void this.time.delayedCall(1500, () => this.katilimKontrol());
+    let h = yeni[0],
+      key = "kh_tam_" + h,
+      def = he[h];
+    if (zt[key] && !this.textures.exists(key)) return void sayfaIste(this, [key], () => this.katilimKontrol());
+    ((P().katilan ??= []).push(h), j(), V("muhur"));
+    this.openModal(() => {
+      let PW = 1400,
+        PH = 760,
+        t = this.add.container(T / 2, w / 2 + 14),
+        RX = -PW / 2 + 600,
+        RW = PW / 2 - 90 - RX;
+      (t.add(pe(this, 0, 0, PW, PH, m("kat.ust"))), t.add(this.add.zone(0, 0, PW, PH).setInteractive()));
+      // sol: kahraman, arkasında altın hale
+      let hx = -PW / 2 + 320;
+      if (M("parcacik")) {
+        let hl = this.add.image(hx, -20, "parcacik").setTint(16766080).setBlendMode(Phaser.BlendModes.ADD).setScale(9).setAlpha(0.35);
+        (t.add(hl), this.tweens.add({ targets: hl, alpha: 0.6, scale: 10, duration: 1600, yoyo: !0, repeat: -1, ease: "Sine.InOut" }));
+      }
+      if (M(key)) {
+        let im = this.add.image(hx, PH / 2 - 44, key).setOrigin(0.5, 1);
+        (im.setScale(Math.min((PH - 140) / im.height, 500 / im.width)), t.add(im));
+        let s0 = im.scale;
+        (im.setScale(s0 * 0.94).setAlpha(0), this.tweens.add({ targets: im, scale: s0, alpha: 1, duration: 700, ease: "Cubic.Out" }));
+      } else t.add(Ae(this, hx, -20, 150, "kahraman_" + h + "_portre", def.color));
+      // sağ: ad, unvan, sözü, komutan etkisi
+      let y = -PH / 2 + 130;
+      t.add(sigdir(this.add.text(RX, y, m(def.nameKey), { fontFamily: D, fontStyle: "700", fontSize: "50px", color: "#f4dc90" }).setShadow(0, 3, "#000", 6, !1, !0), RW));
+      t.add(sigdir(this.add.text(RX, y + 66, m(def.nameKey + ".title"), { ...z(30, "#d6b25e", "800"), fontStyle: "italic 800" }), RW));
+      if (M("brf_susleme_ayirici")) {
+        let ay = this.add.image(RX + RW / 2, y + 128, "brf_susleme_ayirici");
+        (ay.setScale(RW / ay.width), t.add(ay));
+      }
+      t.add(kutu(this.add.text(RX, y + 162, m("kat." + h), { ...z(34, "#efe6d0", "700"), fontStyle: "italic 700", lineSpacing: 6, wordWrap: { width: RW, useAdvancedWrap: !0 } }), RW, 250, 26));
+      let ps = m(def.passiveKey);
+      t.add(kutu(this.add.text(RX, y + 430, ps, { ...z(26, "#9fd0ff", "800"), wordWrap: { width: RW, useAdvancedWrap: !0 } }), RW, 80, 22));
+      t.add(
+        F(this, RX + RW / 2, PH / 2 - 86, 380, 90, m("kat.dugme"), () => {
+          (this.closeModal(), this.time.delayedCall(500, () => this.katilimKontrol()));
+        }, "gold", { size: 32 }),
+      );
+      return (t.setScale(0.9), this.tweens.add({ targets: t, scale: 1, duration: 260, ease: "Back.Out" }), [t]);
+    });
   }
   vakayiname(e, t = !1) {
     // vakayiname tabloları haritanın ilk ziyaretine aittir (vaka_NN: harita numarası)
@@ -13113,8 +13195,9 @@ class _s extends Phaser.Scene {
               (hl.fillStyle(15255674, 0.18), hl.fillCircle(g, py, 80), d.add(hl));
               this.tweens.add({ targets: hl, alpha: 0.5, duration: 1100, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
             }
-            let y = Ae(this, g, py, r, "kahraman_" + u + "_portre", _ ? 15255674 : 5260872);
-            if (!_) y.setAlpha(0.6);
+            let kil = !kahramanAcik(u),
+              y = Ae(this, g, py, r, "kahraman_" + u + "_portre", _ ? 15255674 : 5260872);
+            if (!_) y.setAlpha(kil ? 0.35 : 0.6);
             d.add(y);
             let fk = _ ? "brf_kahraman_yuva_secili" : "brf_kahraman_yuva";
             if (M(fk)) {
@@ -13133,8 +13216,14 @@ class _s extends Phaser.Scene {
               (rz.fillStyle(527380, 1), rz.fillCircle(bx, by, 19), rz.lineStyle(2.5, 14200904, 1), rz.strokeCircle(bx, by, 19), d.add(rz));
             }
             d.add(this.add.text(bx, by - 2, String(k), { ...z(k > 9 ? 19 : 22, "#f4dc90", "900") }).setOrigin(0.5).setAlpha(_ ? 1 : 0.8));
+            if (kil) {
+              // henüz katılmadı: kilit ve katılacağı bölüm
+              if (M("ikon_kilit")) d.add(wt(C(this, g, py, "ikon_kilit", 1), 44));
+              d.add(sigdir(this.add.text(g, py + r + 22, m("kat.kilit", { n: kahramanKatilim(u) }), z(21, "#c9b98f", "800")).setOrigin(0.5, 0), 146));
+            }
             let v = this.add.zone(g, py, 140, 140).setInteractive({ useHandCursor: !0 });
             (v.on("pointerup", () => {
+              if (kil) return (V("ui_tik"), this.toast(m("kat.kilit", { n: kahramanKatilim(u) })));
               P().hero !== u && V("ui_tik");
               ((P().hero = u), j(), h());
             }),
@@ -13351,7 +13440,8 @@ class _s extends Phaser.Scene {
               if (!acik) k.add(wt(C(this, bx, SY, "ikon_kilit", 1), 26));
             });
             let secZ = this.add.zone(0, -KH * 0.1, KW, KH * 0.8).setInteractive({ useHandCursor: !0 });
-            (secZ.on("pointerup", () => P().hero !== s && (V("ui_tik"), (P().hero = s), j(), t())), k.addAt(secZ, 0));
+            let kil = !kahramanAcik(s);
+            (secZ.on("pointerup", () => (kil ? (V("ui_tik"), this.toast(m("kat.kilit", { n: kahramanKatilim(s) }))) : P().hero !== s && (V("ui_tik"), (P().hero = s), j(), t()))), k.addAt(secZ, 0));
             // yıldızlar: kartın üst kemerinde, ad şeridinin üstünde
             {
               let y = heroYildiz(s);
@@ -13362,7 +13452,14 @@ class _s extends Phaser.Scene {
               let pk = agacPuan(s);
               if (pk > 0) (k.add(this.add.circle(-KW / 2 + 42, -KH / 2 + 120, 26, 1320026).setStrokeStyle(3, 14200904)), k.add(this.add.text(-KW / 2 + 42, -KH / 2 + 120, "+" + pk, { ...z(28, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5)));
             }
-            k.add(F(this, 0, KH / 2 - 60, iw + 10, 74, m("gel.dugme"), () => this.heroDetay(s), "stone", { size: 28 }));
+            if (kil) {
+              // henüz saflara katılmadı: kemer kararır, ortada kilit; düğme yerine katılacağı bölüm
+              let kp = this.add.graphics();
+              (kp.fillStyle(526344, 0.62), kp.fillRect(ax0, ay0, aw, ah), k.add(kp));
+              if (M("ikon_kilit")) k.add(wt(C(this, 0, ay0 + ah * 0.45, "ikon_kilit", 1), 84));
+              let kt = this.add.text(0, ay0 + ah * 0.45 + 74, m("kat.kilit", { n: kahramanKatilim(s) }), { ...z(26, "#e8d6a6", "800"), fontStyle: "italic 800", stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5);
+              k.add(sigdir(kt, aw - 24));
+            } else k.add(F(this, 0, KH / 2 - 60, iw + 10, 74, m("gel.dugme"), () => this.heroDetay(s), "stone", { size: 28 }));
             if (!n) k.setScale(0.96);
           }));
       };
