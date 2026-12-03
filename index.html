@@ -3011,6 +3011,23 @@ var $t = {
   "end.next": "Sonraki bölüm",
   "reklam.katla": "Ganimet ×{n}",
   "sandik.ad": "Haberci Sandığı",
+  "mektup.dokun": "Dokun!",
+  "mektup.kacti": "Mektup küle döndü",
+  "mektup.bulundu": "Kızıl mühürlü mektup bulundu ({n}/{t})",
+  "mektup.hepsi": "Son mektup da bulundu. Kızıl Ay yükseliyor.",
+  "mektup.baslik": "Kızıl Mühürlü Mektup",
+  "mektup.sira": "Mektup {n} / {t}",
+  "mektup.kilitli": "Bu mektup henüz bulunmadı.\n\nBölüm {n} sırasında yolun kenarında kızıl bir mühür parlayacak. Küle dönmeden dokun.",
+  "mektup.1": "Taç taşıyan,\n\nBu mektup eline ulaştıysa ölülerim yolumu hâlâ biliyor demektir. Okumaya devam et. Her mektup bir kapı, her kapı bana bir adım.",
+  "mektup.2": "Seni senden önceki tacın ağırlığından tanıdım. Hepiniz aynı yerden eğilirsiniz: boynunuzdan.\n\nO demiri her sabah başına koyarken bir an durursun. O an benimdir.",
+  "mektup.3": "Atan beni yendiği gece gök kızıla döndü. Halk zafer işareti sandı, şarkılar yaktı.\n\nOysa o gece ben ilk kez nefes aldım.",
+  "mektup.4": "Mezarıma taş, senin başına demir koydular. İkisi de aynı kayadan kesildi.\n\nTaşıdığın şey bir kalkan değil, taç taşıyan. Benim kapımın anahtarı.",
+  "mektup.5": "Iskar beni uyandırdığını sanıyor. Ne tatlı.\n\nHiçbir öğrenci hocasından önce gelmez. Onu ben çağırdım; o yalnızca duyduğunu sandı.",
+  "mektup.6": "Ölüler yorulmaz derler. Yalan.\n\nBiz yalnızca bekleriz. Bekleyiş yüz yıl sürer; ama yüz yıl, bir kızıl ay kadar kısadır.",
+  "mektup.7": "Kuzeyde, buzun altında bir kapı daha var. Atan onu hiç bulamadı.\n\nSen bulacaksın. Çünkü yolu ben göstereceğim.",
+  "mektup.8": "Sana sadık olanları say, taç taşıyan. Sonra yarısını sil.\n\nBen de bir zamanlar senin gibi saydım. Kalanlar beni bu mezara koydu.",
+  "mektup.9": "Kızıl ay her yüz yılda bir doğar. O gece mühür kıl kadar incedir.\n\nHesapladım. Senin çağına denk geliyor.",
+  "mektup.10": "Son mektup.\n\nKızıl ay doğduğunda kalenin en eski kulesine çık. Orada seni bekleyen ben değilim.\n\nBenden de eski olan.",
   "ezeli.dogdu": "{tur} kalenden {n} can alıp kaçtı. Artık bir adı var: {ad}.",
   "ezeli.dustu": "{ad} düştü. Hesap kapandı.",
   "ezeli.not": "{ad} geri döndü. Geçen sefer kalenden {n} can almıştı.",
@@ -3832,6 +3849,23 @@ var Ls = {
   "end.next": "Next stage",
   "reklam.katla": "Spoils ×{n}",
   "sandik.ad": "Herald's Chest",
+  "mektup.dokun": "Tap!",
+  "mektup.kacti": "The letter burned to ash",
+  "mektup.bulundu": "Red-sealed letter found ({n}/{t})",
+  "mektup.hepsi": "The last letter is found. The Red Moon is rising.",
+  "mektup.baslik": "Red-Sealed Letter",
+  "mektup.sira": "Letter {n} / {t}",
+  "mektup.kilitli": "This letter has not been found yet.\n\nDuring Stage {n}, a red seal will glow beside the road. Tap it before it turns to ash.",
+  "mektup.1": "Crown-bearer,\n\nIf this letter has reached you, my dead still know my roads. Keep reading. Every letter is a door, and every door is one step closer to me.",
+  "mektup.2": "I knew you by the weight of the crown before you. You all bow at the same place: the neck.\n\nEach morning, as you set that iron on your head, you pause for a heartbeat. That heartbeat is mine.",
+  "mektup.3": "The night your ancestor defeated me, the sky turned red. The people called it a sign of victory and sang.\n\nThat night I drew my first breath.",
+  "mektup.4": "They put stone on my grave and iron on your head. Both were cut from the same rock.\n\nWhat you carry is no shield, crown-bearer. It is the key to my door.",
+  "mektup.5": "Iskar thinks he woke me. How sweet.\n\nNo student comes before his master. I called him; he only believed he heard.",
+  "mektup.6": "They say the dead never tire. A lie.\n\nWe only wait. The waiting lasts a hundred years, but a hundred years is as short as one red moon.",
+  "mektup.7": "In the north, beneath the ice, there is another door. Your ancestor never found it.\n\nYou will. Because I will show you the way.",
+  "mektup.8": "Count those loyal to you, crown-bearer. Then strike out half.\n\nI once counted as you do. Those who remained put me in this grave.",
+  "mektup.9": "The red moon rises once every hundred years. On that night the seal is thin as a hair.\n\nI have counted the years. It falls in your time.",
+  "mektup.10": "The last letter.\n\nWhen the red moon rises, climb the oldest tower of your castle. What waits for you there is not me.\n\nIt is older than me.",
   "ezeli.dogdu": "{tur} took {n} lives from your castle and got away. Now it has a name: {ad}.",
   "ezeli.dustu": "{ad} has fallen. The debt is paid.",
   "ezeli.not": "{ad} is back. Last time it took {n} lives from your castle.",
@@ -9733,22 +9767,11 @@ function seferTur(id) {
   let s = SEFER[id];
   return s.h ? "tanitim" : s.s ? "secim" : s.d ? "dusen" : id % 16 === 0 ? "gerial" : "savunma";
 }
-// dönüş ziyaretinin dünya haritasındaki yeri: haritanın düğümünün yanında, komşulardan en uzak boş nokta
-function donusYeri(h, id) {
-  let a = HTEMEL[h].mapPos,
-    tum = Object.keys(SEFER)
-      .filter((k) => SEFER[k].h)
-      .map((k) => HTEMEL[SEFER[k].h].mapPos),
-    en = null;
-  for (let i = 0; i < 16; i++) {
-    let aci = (i / 16) * Math.PI * 2,
-      x = a.x + Math.cos(aci) * 150,
-      y = a.y + Math.sin(aci) * 128;
-    if (y < 190 || y > 860) continue;
-    let d = Math.min(...tum.filter((q) => q !== a).map((q) => Math.hypot(q.x - x, (q.y - y) * 1.2)));
-    if (!en || d > en[0]) en = [d, x, y];
-  }
-  return b(en[1], en[2]);
+// dönüş ziyaretinin dünya haritasındaki yeri: her haritanın tek bir dönüş düğümü var (seçim, düşen ya da sabit);
+// yerler tüm düğümlerin madalyon + yıldız tepsisi alanları çakışmayacak biçimde hesaplandı (araclar: düğüm yerleşimi)
+var DONUS_YER = { 1: [457, 751], 2: [355, 537], 3: [932, 717], 4: [839, 513], 5: [648, 312], 6: [1192, 447], 7: [1512, 370], 8: [1765, 588], 9: [2091, 765], 10: [2028, 513], 11: [2595, 700], 12: [2486, 498], 13: [2316, 301], 14: [2886, 452], 15: [3226, 365], 16: [3190, 638] };
+function donusYeri(h) {
+  return b(DONUS_YER[h][0], DONUS_YER[h][1]);
 }
 function seferBolum(id) {
   let s = SEFER[id],
@@ -9763,13 +9786,8 @@ function seferBolum(id) {
   for (let w of dv.waves) for (let g of w.groups) if (g.boss) son = g.enemy;
   let pos = t.mapPos;
   if (donus) {
-    if (secimsiz) {
-      // karşı saldırı seçilmeden: iki yerin ortasında
-      let k = s.s ?? SEFER[s.d].s,
-        p1 = HTEMEL[k[0]].mapPos,
-        p2 = HTEMEL[k[1]].mapPos;
-      pos = b((p1.x + p2.x) / 2 + (s.d ? 70 : -70), (p1.y + p2.y) / 2 + (s.d ? 95 : -95));
-    } else pos = donusYeri(hid, id);
+    // seçilmeden: karşı saldırı ilk seçeneğin, düşecek yer ikincinin dönüş yerinde bekler
+    pos = secimsiz ? donusYeri(s.s ? s.s[0] : SEFER[s.d].s[1]) : donusYeri(hid);
   }
   return {
     ...t,
@@ -9829,6 +9847,11 @@ function yerBonus(era) {
 }
 function bonusYazi(b) {
   return [b.can ? m("bonus.can", { n: b.can }) : null, b.altin ? m("bonus.altin", { n: b.altin }) : null].filter(Boolean).join(" · ");
+}
+// Kızıl mühürlü mektuplar: bu bölümlerde rastgele bir dalgada yolda 10 sn belirir; dokununca vakayinameye geçer
+var MEKTUP_BOLUM = [2, 5, 8, 11, 14, 17, 20, 23, 26, 29];
+function mektupVar(i) {
+  return (P().mektup ?? []).includes(i);
 }
 // Ezeli düşman: bir bölümde kaleye en çok zarar veren düşman ad alır, 2-3 bölüm sonra şampiyon olarak döner
 var EZELI_AD = { tr: ["Kanlıdiş", "Kara Toynak", "Yaralı Pençe", "Kızıl Göz", "Kemikkıran", "Tek Kulak", "Gece Uluyan", "Demir Çene"], en: ["Bloodfang", "Black Hoof", "Scarred Claw", "Red Eye", "Bonebreaker", "One-Ear", "Night Howler", "Iron Jaw"] };
@@ -10578,7 +10601,11 @@ class _s extends Phaser.Scene {
       this.revealNewStage());
     this.time.delayedCall(this.yeniAcildi ? 4200 : 1200, () => this.rehberKontrol());
     if (e?.secimAc) this.time.delayedCall(350, () => this.stagePanel(ce.find((q) => q.id === e.secimAc)));
-    if (P().yeniVaka) {
+    // yeni mektup önce okunur (savaşta toplanan); yeni bölüm tablosu sayfa çevrilerek görülür
+    if (P().yeniMektup) {
+      let t = "m" + (P().yeniMektup - 1);
+      ((P().yeniMektup = 0), (P().yeniVaka = 0), j(), this.time.delayedCall(900, () => this.vakayiname(t, !0)));
+    } else if (P().yeniVaka) {
       let t = P().yeniVaka;
       ((P().yeniVaka = 0), j(), this.time.delayedCall(900, () => this.vakayiname(t, !0)));
     }
@@ -10589,10 +10616,12 @@ class _s extends Phaser.Scene {
       K = ["vakayiname_cerceve", ...ce.map((x) => vk(x.id)).filter((x) => zt[x])];
     if (K.some((x) => !this.textures.exists(x))) return void (this.toast(m("common.loading")), sayfaIste(this, K, () => this.vakayiname(e, t)));
     this.agirYeni = K;
+    // sayfalar: bölüm tabloları, ardından (ilk mektup bulunduysa) on kızıl mühürlü mektup; mektup sayfası "m3" gibi anılır
     let s = ce.filter((d) => M(vk(d.id))).map((d) => d.id),
       a = (d) => (P().bestStars[d] ?? 0) > 0,
-      i = e ?? s.filter(a).pop() ?? 1,
-      r = s.indexOf(i) < 0 ? 0 : s.indexOf(i);
+      i = e ?? s.filter(a).pop() ?? 1;
+    if ((P().mektup ?? []).length) s = [...s, ...MEKTUP_BOLUM.map((_, q) => "m" + q)];
+    let r = s.indexOf(i) < 0 ? 0 : s.indexOf(i);
     this.openModal(() => {
       let d = this.add.container(T / 2, w / 2),
         h = Math.min(w / 1080, T / 1920),
@@ -10603,6 +10632,7 @@ class _s extends Phaser.Scene {
       d.add(_);
       let g = () => {
         _.removeAll(!0);
+        if (typeof s[r] === "string") return mektupSayfa(+s[r].slice(1));
         let x = s[r],
           y = a(x),
           [k, A] = f(0.295, 0.33),
@@ -10649,6 +10679,28 @@ class _s extends Phaser.Scene {
           let L = this.add.text(...f(0.295, 0.06), m("vaka.yeni"), { ...U, fontSize: Math.round(30 * h) + "px", color: "#fff1c8", backgroundColor: "#7a1f14", padding: { x: 22, y: 8 } }).setOrigin(0.5);
           _.add(L);
         }
+      };
+      // mektup sayfası: solda mühürlü zarf, sağda el yazısı mektup
+      let mektupSayfa = (q) => {
+        let var_ = mektupVar(q),
+          U = { fontFamily: D, fontStyle: "900", color: "#4a2a10" },
+          [k, A] = f(0.295, 0.32),
+          im = C(this, k, A, "kizil_muhur_mektup", 1);
+        (im.setScale((1920 * h * 0.24) / im.width), !var_ && im.setTint(5263440).setAlpha(0.55), _.add(im));
+        let [S, R] = f(0.295, 0.575);
+        (_.add(sigdir(this.add.text(S, R, m("mektup.sira", { n: q + 1, t: MEKTUP_BOLUM.length }), { ...U, fontSize: Math.round(30 * h) + "px", color: "#6a4520" }).setOrigin(0.5), 1920 * h * 0.34)),
+          _.add(sigdir(this.add.text(S, R + 58 * h, var_ ? m("mektup.baslik") : "? ? ?", { ...U, fontFamily: DD, fontSize: Math.round(52 * h) + "px", color: var_ ? "#7a1a12" : "#4a2a10" }).setOrigin(0.5), 1920 * h * 0.36)));
+        let [O2, W2] = f(0.705, 0.12),
+          SW = 1920 * h * 0.3,
+          SH = 1080 * h * 0.66,
+          mt = null;
+        for (let fs of [44, 40, 37, 34]) {
+          mt?.destroy();
+          mt = this.add.text(O2, W2, var_ ? m("mektup." + (q + 1)) : m("mektup.kilitli", { n: MEKTUP_BOLUM[q] }), { fontFamily: Gs, fontStyle: var_ ? "italic 700" : "700", fontSize: Math.round(fs * h) + "px", color: var_ ? "#4a120c" : "#3a2614", lineSpacing: 10 * h, wordWrap: { width: SW, useAdvancedWrap: !0 } }).setOrigin(0.5, 0);
+          if (mt.height <= SH) break;
+        }
+        (_.add(mt), _.add(this.add.text(...f(0.705, 0.86), r + 1 + " / " + s.length, { ...U, fontSize: Math.round(30 * h) + "px", color: "#5a3818" }).setOrigin(0.5)));
+        if (t && s[r] === e) _.add(this.add.text(...f(0.295, 0.06), m("vaka.yeni"), { ...U, fontSize: Math.round(30 * h) + "px", color: "#fff1c8", backgroundColor: "#7a1f14", padding: { x: 22, y: 8 } }).setOrigin(0.5));
       };
       let p = (x) => {
         let y = r + x;
@@ -10999,6 +11051,9 @@ class _s extends Phaser.Scene {
       r = s && !i,
       n = this.add.container(e.mapPos.x, e.mapPos.y);
     (t.add(n), this.nodes.set(e.id, n));
+    // dönüş ziyaretleri (seçim, düşen, sabit) haritanın asıl düğümünün yanında daha küçük madalyonla durur
+    n.taban = e.tur === "tanitim" ? 1 : 0.82;
+    n.setScale(n.taban);
     let o = this.add.graphics();
     (o.fillStyle(0, 0.3),
       o.fillEllipse(5, 12, 104, 70),
@@ -11067,8 +11122,11 @@ class _s extends Phaser.Scene {
           L = SK / 2 - 30,
           // şerit görselinin gerçek boyu: üstte tacın (-84) üstünde, altta yıldız tepsisinin (106) altında kalır
           Lh = r && M("ui_bolum_seridi") ? (SK * 153) / 900 : H,
-          yu = r && M("ui_bolum_seridi") ? -88 - H / 2 + Lh * 0.1 - Lh / 2 : -88 - H,
-          ya = r && M("ui_bolum_seridi") ? 112 - H / 2 + Lh * 0.1 + Lh / 2 : 112,
+          // şerit dünya biriminde ölçülür (küçük dönüş düğümünde madalyon sınırları ölçekle daralır)
+          NU = -88 * n.taban,
+          NA = 112 * n.taban,
+          yu = r && M("ui_bolum_seridi") ? NU - H / 2 + Lh * 0.1 - Lh / 2 : NU - H,
+          ya = r && M("ui_bolum_seridi") ? NA - H / 2 + Lh * 0.1 + Lh / 2 : NA,
           q = (y, ox) => {
             let c = 0,
               ty = e.mapPos.y + y;
@@ -11106,6 +11164,9 @@ class _s extends Phaser.Scene {
       f = Math.max(150, u.width + 48),
       _ = this.add.graphics();
     if (!r) (u.setVisible(!1), _.setVisible(!1));
+    // şerit düğümün ölçeğinden bağımsız: yazı her düğümde aynı boyda
+    let rb = this.add.container(0, 0).setScale(1 / n.taban);
+    n.add(rb);
     if (
       (_.fillStyle(0, 0.45),
       _.fillRoundedRect(-f / 2 + 3, g + 5, f, H, 8),
@@ -11130,10 +11191,10 @@ class _s extends Phaser.Scene {
           let K = Math.max(330, u.width / 0.58),
             L = (K * 153) / 900,
             Y = g + H / 2 - L * 0.1;
-          (n.add(this.add.image(SX, Y, "ui_bolum_seridi").setDisplaySize(K, L)), u.setY(Y + L * 0.1));
+          (rb.add(this.add.image(SX, Y, "ui_bolum_seridi").setDisplaySize(K, L)), u.setY(Y + L * 0.1));
         })(),
       _.setX(SX),
-      n.add([_, u]),
+      rb.add([_, u]),
       !s)
     )
       n.setAlpha(e.playable ? 0.7 : 0.45).setScale(0.8);
@@ -11314,7 +11375,7 @@ class _s extends Phaser.Scene {
           },
         }),
         this.time.delayedCall(70 * n.length + 150, () => {
-          (this.tweens.add({ targets: r, scale: 1, duration: 420, ease: "Back.Out" }), V("muhur"));
+          (this.tweens.add({ targets: r, scale: r.taban ?? 1, duration: 420, ease: "Back.Out" }), V("muhur"));
           let d = this.add.particles(a.mapPos.x, a.mapPos.y + 20, "parcacik", {
             speed: { min: 60, max: 180 },
             angle: { min: 180, max: 360 },
@@ -15212,6 +15273,10 @@ class Rs extends Phaser.Scene {
     let tk = t ? [] : this.init0.takviye ?? [],
       yb = e.sonsuz || this.init0.gunluk ? { can: 0, altin: 0 } : yerBonus(e.era);
     this.yerBonus = yb;
+    // kızıl mühürlü mektup bu bölümde hangi dalgada belirecek
+    let mi = MEKTUP_BOLUM.indexOf(e.id);
+    this.mektupI = mi >= 0 && !e.sonsuz && !this.gunluk && !mektupVar(mi) ? mi : -1;
+    this.mektupDalga = this.mektupI >= 0 ? Phaser.Math.Between(0, Math.max(0, e.waves.length - 2)) : -1;
     ((this.takviye = tk), (this.bomba = tk.includes("bomba") ? 1 : 0));
     let gk = this.gunluk,
       kaleCan = this.mod === "demir" ? 1 : (gk === "cam" ? 5 : e.castleHp + tac("kale") + Math.round(3 * emanetGuc("kemik_tac"))) + (tk.includes("sur") ? TAKVIYE.sur.can : 0) + (this.mod === "demir" ? 0 : yb.can),
@@ -15764,6 +15829,7 @@ class Rs extends Phaser.Scene {
   }
   tap(e, t) {
     if (this.ended || this.hud.modalOpen) return;
+    if (this.mektup && !this.mektup.alindi && Math.hypot(e - this.mektup.x, t - this.mektup.y) < 125) return void this.mektupAl();
     if (this.menu) {
       if (this.menu.tap(e, t)) return;
       if ((this.closeMenu(), this.hitTower(e, t) === -1 && this.hitSpot(e, t) === -1)) return;
@@ -16754,6 +16820,7 @@ class Rs extends Phaser.Scene {
     if (t >= this.waves.total) return;
     (this.saveSnapshot(t), this.waves.start(t), this.events.emit("waveStarted", t), this.sfx("wave"));
     // ezeli düşman bölümün ortasındaki dalgada çıkar
+    if (t === this.mektupDalga && !this.mektupCikti) ((this.mektupCikti = !0), this.time.delayedCall(Phaser.Math.Between(3000, 7000), () => this.mektupGoster()));
     let ez = !this.stage.sonsuz && !this.gunluk && ezeliBurada(this.stage.id);
     if (ez && t === Math.floor(this.waves.total / 2) && !this.ezeliCikti) {
       this.ezeliCikti = !0;
@@ -16782,6 +16849,56 @@ class Rs extends Phaser.Scene {
   }
   addProjectile(e) {
     this.projectiles.push(e);
+  }
+  // yolun kenarında kızıl mühürlü mektup: 10 sn içinde dokunulmazsa kaybolur
+  mektupGoster() {
+    if (this.ended || this.mektupI < 0 || mektupVar(this.mektupI)) return;
+    let p = this.paths[0],
+      q = p.at(p.length * Phaser.Math.FloatBetween(0.3, 0.62)),
+      l = Math.hypot(q.dx, q.dy) || 1,
+      x = Phaser.Math.Clamp(q.x - (q.dy / l) * 70, 110, re - 110),
+      y = Phaser.Math.Clamp(q.y + (q.dx / l) * 70, 140, ue - 110),
+      k = this.add.container(x, y).setDepth(9000),
+      SURE = 10000;
+    if (M("z_isik")) {
+      let g = this.add.image(0, 0, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setTint(16729156).setAlpha(1);
+      (g.setScale(360 / g.width), k.add(g), this.tweens.add({ targets: g, alpha: 0.55, scale: g.scale * 0.85, yoyo: !0, repeat: -1, duration: 600 }));
+    }
+    k.add(this.add.ellipse(0, 70, 150, 34, 0, 0.45));
+    let im = wt(C(this, 0, 0, "kizil_muhur_mektup", 1), 160);
+    k.add(im);
+    let hl = this.add.graphics();
+    k.add(hl);
+    let ip = this.add.text(0, -134, m("mektup.dokun"), { ...z(40, "#ffe1c8", "900"), stroke: "#2a0606", strokeThickness: 8 }).setOrigin(0.5);
+    k.add(ip);
+    (k.setScale(0), this.tweens.add({ targets: k, scale: 1, duration: 380, ease: "Back.Out" }), this.tweens.add({ targets: [im, ip], y: "-=12", yoyo: !0, repeat: -1, duration: 700, ease: "Sine.InOut" }));
+    this.mektup = { x, y, k, alindi: !1 };
+    this.sfx("muhur");
+    // geri sayım halkası
+    let o = { v: 1 };
+    this.mektup.tw = this.tweens.add({
+      targets: o,
+      v: 0,
+      duration: SURE,
+      onUpdate: () => (hl.clear(), hl.lineStyle(5, 0, 0.6), hl.strokeCircle(0, 0, 104), hl.lineStyle(8, 16729156, 1), hl.beginPath(), hl.arc(0, 0, 104, -Math.PI / 2, -Math.PI / 2 + o.v * Math.PI * 2), hl.strokePath()),
+      onComplete: () => {
+        if (!this.mektup || this.mektup.alindi) return;
+        let mk = this.mektup;
+        ((this.mektup = null), this.tweens.add({ targets: mk.k, alpha: 0, scale: 0.6, duration: 450, onComplete: () => mk.k.destroy() }), this.fx.floatText(x, y - 60, m("mektup.kacti"), "#ffb0a0", 26));
+      },
+    });
+  }
+  mektupAl() {
+    let mk = this.mektup,
+      t = P();
+    if (!mk || mk.alindi) return;
+    ((mk.alindi = !0), mk.tw?.stop(), (t.mektup ??= []).push(this.mektupI), (t.yeniMektup = this.mektupI + 1), j(), this.sfx("muhur"));
+    let n = t.mektup.length,
+      c = this.cameras.main;
+    this.fx.ring(mk.x, mk.y, 150, 16729156, 500, 8);
+    this.tweens.add({ targets: mk.k, x: c.worldView.centerX, y: c.worldView.y + 120 / c.zoom, scale: 0.5, alpha: 0, duration: 650, ease: "Cubic.In", onComplete: () => mk.k.destroy() });
+    (this.events.emit("toast", m(n >= MEKTUP_BOLUM.length ? "mektup.hepsi" : "mektup.bulundu", { n, t: MEKTUP_BOLUM.length })), istat("mektup"));
+    this.mektup = null;
   }
   sfx(e) {
     V(e, ["arrow", "fire", "ice"].includes(e) ? { minGapMs: 80, maxLive: 3, volume: 0.85 } : {});
