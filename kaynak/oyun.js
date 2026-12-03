@@ -12891,15 +12891,15 @@ class _s extends Phaser.Scene {
     let sec = SEFER[e.id].s;
     this.openModal(() => {
       let PW = 1500,
-        PH = 800,
-        t = this.add.container(T / 2, w / 2 + 14);
+        PH = 880,
+        t = this.add.container(T / 2, w / 2 + 30);
       (t.add(pe(this, 0, 0, PW, PH, m("secim.baslik"))), t.add(this.add.zone(0, 0, PW, PH).setInteractive()));
       t.add(this.add.text(0, -PH / 2 + 116, m("secim.soru"), { ...z(30, "#f2ead6", "800"), align: "center" }).setOrigin(0.5));
       let KW = 300,
         KH = (KW * 768) / 576;
       sec.forEach((h, i) => {
         let x = (i ? 1 : -1) * 290,
-          y = -46,
+          y = -50,
           c = this.add.container(x, y),
           kk = DONUS.includes(h) ? "harita_stage" + h + "_donus_kucuk" : "harita_stage" + h + "_" + HAVA[h] + "_kucuk",
           wx0 = -KW / 2 + KW * 0.094,
@@ -12918,18 +12918,18 @@ class _s extends Phaser.Scene {
         if (M(mk)) c.add(wt(C(this, wx1 - 46, wy0 + 50, mk, 1), 84));
         {
           // kartın şeridi dar: orada hava yazar; yer adı kartın altında tam boy
-          c.add(this.add.text(0, KH * 0.5 - KH * 0.13, G(m("hava." + HAVA[h])), { fontFamily: D, fontStyle: "700", fontSize: "30px", color: "#cfe2ff" }).setOrigin(0.5).setLetterSpacing(3));
-          c.add(sigdir(this.add.text(0, KH / 2 + 30, m((DONUS.includes(h) ? "donus." : "stage.") + h), { fontFamily: D, fontStyle: "700", fontSize: "30px", color: "#f4dc90", stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5), 470));
+          c.add(this.add.text(0, KH * 0.333, G(m("hava." + HAVA[h])), { fontFamily: D, fontStyle: "700", fontSize: "28px", color: "#cfe2ff" }).setOrigin(0.5).setLetterSpacing(3));
+          c.add(sigdir(this.add.text(0, KH / 2 + 32, m((DONUS.includes(h) ? "donus." : "stage.") + h), { fontFamily: D, fontStyle: "700", fontSize: "30px", color: "#f4dc90", stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5), 470));
         }
-        c.add(this.add.text(0, KH / 2 + 72, m("secim.bonus", { b: bonusYazi(YER_BONUS[h]) }), { ...z(24, "#f2d98a", "800"), align: "center" }).setOrigin(0.5));
+        c.add(this.add.text(0, KH / 2 + 74, m("secim.bonus", { b: bonusYazi(YER_BONUS[h]) }), { ...z(24, "#f2d98a", "800"), align: "center" }).setOrigin(0.5));
         c.add(
-          F(this, 0, KH / 2 + 124, 260, 80, m("secim.savun"), () => {
+          F(this, 0, KH / 2 + 146, 260, 80, m("secim.savun"), () => {
             ((P().secim ??= {})[e.id] = h), j(), V("muhur"), seferKur(), this.closeModal();
             this.time.delayedCall(60, () => this.scene.restart({ secimAc: e.id }));
           }, "gold", { size: 30 }),
         );
       });
-      t.add(this.add.text(0, PH / 2 - 40, m("secim.dusen"), { ...z(24, "#ff9a7a", "800"), align: "center" }).setOrigin(0.5));
+      t.add(this.add.text(0, PH / 2 - 66, m("secim.dusen"), { ...z(24, "#ff9a7a", "800"), align: "center" }).setOrigin(0.5));
       return (t.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), t.setScale(0.9), this.tweens.add({ targets: t, scale: 1, duration: 200, ease: "Back.Out" }), [t]);
     });
   }
@@ -17035,13 +17035,17 @@ class Rs extends Phaser.Scene {
     this.time.addEvent({ delay: 9000, loop: !0, callback: yol });
   }
   simsekCak() {
-    // fırtına: 7-14 saniyede bir şimşek çakar
+    // fırtına: ara sıra (25-45 sn) uzakta tek, yumuşak bir çakım; ışıktan bir an sonra gök gürültüsü gelir
+    // (gök gürültüsü sesi yoksa çakım hiç olmaz: sessiz parlama anlamsız duruyordu)
     let cak = () => {
       if (this.ended || !this.scene.isActive()) return;
-      (this.cameras.main.flash(120, 210, 220, 255, !0), this.time.delayedCall(170, () => this.cameras.main.flash(90, 180, 195, 255, !0)), V("simsek", { volume: 0.25 }));
-      this.time.delayedCall(7000 + Math.random() * 7000, cak);
+      if (this.cache.audio.exists("gok_gurultusu")) {
+        this.cameras.main.flash(160, 150, 165, 210, !0);
+        this.time.delayedCall(500 + Math.random() * 900, () => !this.ended && V("gok_gurultusu", { volume: 0.55 }));
+      }
+      this.time.delayedCall(25000 + Math.random() * 20000, cak);
     };
-    this.time.delayedCall(5000 + Math.random() * 4000, cak);
+    this.time.delayedCall(9000 + Math.random() * 6000, cak);
   }
   // ara çözüm (yeni haritalar gelene dek): dönüş ziyaretinde havanın üstüne savaşın izi biner, aynı yer ikinci kez başka görünür
   // düşmüş yer kavrulur (is, için için yanan kor, kül, duman); geri alma ve savunmada sis çöker; karşı saldırı yalnız havasıyla kalır
