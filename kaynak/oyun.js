@@ -11312,7 +11312,7 @@ class _s extends Phaser.Scene {
         if (typeof s[r] === "string") return mektupSayfa(+s[r].slice(1));
         let x = s[r],
           y = a(x),
-          [k, A] = f(0.295, 0.33),
+          [k, A] = f(0.295, 0.37),
           v = 1920 * h * 0.33,
           E = vakaKey(x);
         if (y) {
@@ -11324,7 +11324,7 @@ class _s extends Phaser.Scene {
           let L = this.add.graphics();
           (L.fillStyle(5913896, 0.35), L.fillRect(k - v / 2, A - v * 0.28, v, v * 0.5625), _.add(L), _.add(C(this, k, A, "ikon_kilit", 1.6).setAlpha(0.5)));
         }
-        let [S, R] = f(0.295, 0.575),
+        let [S, R] = f(0.295, 0.62),
           N = ce.find((L) => L.id === x),
           U = { fontFamily: D, fontStyle: "900", color: "#4a2a10" };
         (_.add(sigdir(this.add.text(S, R, m("vaka.cag", { c: m("era." + (N?.era ?? 1)), n: x }), { ...U, fontSize: Math.round(30 * h) + "px", color: "#6a4520" }).setOrigin(0.5), 1920 * h * 0.34)),
@@ -11350,10 +11350,12 @@ class _s extends Phaser.Scene {
           }).setOrigin(0.5, 0);
           if (mt.height <= SH) break;
         }
+        // metin sayfanın yazı alanında dikeyde ortalı (kısa metin sayfanın tepesinde kalıyordu)
+        mt.setY(f(0, 0.47)[1] - mt.height / 2);
         (_.add(mt),
           _.add(this.add.text(...f(0.705, 0.86), r + 1 + " / " + s.length, { ...U, fontSize: Math.round(30 * h) + "px", color: "#5a3818" }).setOrigin(0.5)));
         if (t && x === e) {
-          let L = this.add.text(...f(0.295, 0.06), m("vaka.yeni"), { ...U, fontSize: Math.round(30 * h) + "px", color: "#fff1c8", backgroundColor: "#7a1f14", padding: { x: 22, y: 8 } }).setOrigin(0.5);
+          let L = this.add.text(...f(0.295, 0.1), m("vaka.yeni"), { ...U, fontSize: Math.round(30 * h) + "px", color: "#fff1c8", backgroundColor: "#7a1f14", padding: { x: 22, y: 8 } }).setOrigin(0.5);
           _.add(L);
         }
       };
@@ -11361,10 +11363,10 @@ class _s extends Phaser.Scene {
       let mektupSayfa = (q) => {
         let var_ = mektupVar(q),
           U = { fontFamily: D, fontStyle: "900", color: "#4a2a10" },
-          [k, A] = f(0.295, 0.32),
+          [k, A] = f(0.295, 0.39),
           im = C(this, k, A, "kizil_muhur_mektup", 1);
         (im.setScale((1920 * h * 0.24) / im.width), !var_ && im.setTint(5263440).setAlpha(0.55), _.add(im));
-        let [S, R] = f(0.295, 0.575);
+        let [S, R] = f(0.295, 0.65);
         (_.add(sigdir(this.add.text(S, R, m("mektup.sira", { n: q + 1, t: MEKTUP_BOLUM.length }), { ...U, fontSize: Math.round(30 * h) + "px", color: "#6a4520" }).setOrigin(0.5), 1920 * h * 0.34)),
           _.add(sigdir(this.add.text(S, R + 58 * h, var_ ? m("mektup.baslik") : "? ? ?", { ...U, fontFamily: DD, fontSize: Math.round(52 * h) + "px", color: var_ ? "#7a1a12" : "#4a2a10" }).setOrigin(0.5), 1920 * h * 0.36)));
         let [O2, W2] = f(0.705, 0.12),
@@ -11376,23 +11378,60 @@ class _s extends Phaser.Scene {
           mt = this.add.text(O2, W2, var_ ? m("mektup." + (q + 1)) : m("mektup.kilitli", { n: MEKTUP_BOLUM[q] }), { fontFamily: Gs, fontStyle: var_ ? "italic 700" : "700", fontSize: Math.round(fs * h) + "px", color: var_ ? "#4a120c" : "#3a2614", lineSpacing: 10 * h, wordWrap: { width: SW, useAdvancedWrap: !0 } }).setOrigin(0.5, 0);
           if (mt.height <= SH) break;
         }
+        mt.setY(f(0, 0.45)[1] - mt.height / 2);
+        // mektubun altında imza yerine küçük kızıl mühür izi
+        if (var_) {
+          let ml = this.add.graphics(),
+            yy = mt.y + mt.height + 34 * h;
+          (ml.lineStyle(2 * h, 7951654, 0.7), ml.lineBetween(O2 - 120 * h, yy, O2 + 120 * h, yy), ml.fillStyle(9050129, 0.9), ml.fillCircle(O2, yy, 12 * h), _.add(ml));
+        }
         (_.add(mt), _.add(this.add.text(...f(0.705, 0.86), r + 1 + " / " + s.length, { ...U, fontSize: Math.round(30 * h) + "px", color: "#5a3818" }).setOrigin(0.5)));
-        if (t && s[r] === e) _.add(this.add.text(...f(0.295, 0.06), m("vaka.yeni"), { ...U, fontSize: Math.round(30 * h) + "px", color: "#fff1c8", backgroundColor: "#7a1f14", padding: { x: 22, y: 8 } }).setOrigin(0.5));
+        if (t && s[r] === e) _.add(this.add.text(...f(0.295, 0.1), m("vaka.yeni"), { ...U, fontSize: Math.round(28 * h) + "px", color: "#fff1c8", backgroundColor: "#7a1f14", padding: { x: 22, y: 8 } }).setOrigin(0.5));
       };
-      let p = (x) => {
-        let y = r + x;
-        if (y < 0 || y >= s.length) return;
-        (V("ui_tik"),
-          this.tweens.add({
-            targets: _,
-            alpha: 0,
-            x: -x * 40,
-            duration: 120,
-            onComplete: () => {
-              ((r = y), g(), (_.x = x * 40), this.tweens.add({ targets: _, alpha: 1, x: 0, duration: 160 }));
+      let cevriliyor = !1,
+        p = (x) => {
+          let y = r + x;
+          if (y < 0 || y >= s.length || cevriliyor) return;
+          cevriliyor = !0;
+          V("ui_tik");
+          let [sx, sy] = f(0.5, 0.5),
+            PWp = 1920 * h * 0.405,
+            PHp = 1080 * h * 0.8,
+            sayfa = (yon) => {
+              // yon 1: sağ sayfa, -1: sol sayfa; sırttan dışa doğru: sırtta koyu, kenarda açık parşömen
+              let c = this.add.container(sx, sy),
+                g2 = this.add.graphics(),
+                x0 = yon > 0 ? 0 : -PWp;
+              (g2.fillGradientStyle(yon > 0 ? 0x8a6a3a : 0xe9d6a8, yon > 0 ? 0xe9d6a8 : 0x8a6a3a, yon > 0 ? 0x8a6a3a : 0xe9d6a8, yon > 0 ? 0xe9d6a8 : 0x8a6a3a, 1), g2.fillRect(x0, -PHp / 2, PWp, PHp));
+              (g2.lineStyle(2, 0x6a4a22, 0.6), g2.strokeRect(x0, -PHp / 2, PWp, PHp));
+              c.add(g2);
+              d.add(c);
+              return c;
             },
-          }));
-      };
+            ilk = sayfa(x > 0 ? 1 : -1),
+            golge = this.add.rectangle(sx, sy, PWp * 2, PHp, 0, 0).setOrigin(0.5);
+          d.add(golge);
+          this.tweens.add({ targets: golge, fillAlpha: 0.25, yoyo: !0, duration: 230 });
+          (ilk.setAlpha(0.35), this.tweens.add({ targets: ilk, alpha: 1, duration: 90 }));
+          this.tweens.add({
+            targets: ilk,
+            scaleX: 0,
+            duration: 230,
+            ease: "Sine.In",
+            onComplete: () => {
+              (ilk.destroy(), (r = y), g());
+              let ikinci = sayfa(x > 0 ? -1 : 1);
+              ikinci.scaleX = 0;
+              this.tweens.add({
+                targets: ikinci,
+                scaleX: 1,
+                duration: 230,
+                ease: "Sine.Out",
+                onComplete: () => this.tweens.add({ targets: ikinci, alpha: 0, duration: 140, onComplete: () => (ikinci.destroy(), golge.destroy(), (cevriliyor = !1)) }),
+              });
+            },
+          });
+        };
       g();
       let [b1, b2] = f(0.06, 0.5),
         [c1] = f(0.94, 0.5);
