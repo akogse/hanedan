@@ -3482,8 +3482,8 @@ var $t = {
   "reklam.dinle": "Haberciyi dinle",
   "reklam.ilk": "Habercinin ilk hediyesi",
   "reklam.aldric": "Bir haberci geldi, {hitap}. Başkentten. Dinlerseniz Kral ganimetimizi katlar.",
-  "reklam.geliyor": "Haberci geliyor…",
-  "reklam.demo": "Demo: burada gerçek bir reklam oynar.",
+  "reklam.geliyor": "Habercinin Hediyesi",
+  "reklam.demo": "Haberci kısa bir haber getirdi. Sonuna kadar dinlersen ödülün senin.\n(Demo: burada gerçek bir reklam oynar.)",
   "reklam.al": "Ödülü al",
   "reklam.vazgec": "Vazgeç",
   "reklam.katlandi": "Ganimet katlandı",
@@ -4590,8 +4590,8 @@ var Ls = {
   "reklam.dinle": "Hear the herald",
   "reklam.ilk": "The herald's first gift",
   "reklam.aldric": "A herald has come, {hitap}. From the capital. Hear him out and the King multiplies our spoils.",
-  "reklam.geliyor": "The herald approaches…",
-  "reklam.demo": "Demo: a real ad plays here.",
+  "reklam.geliyor": "The Herald's Gift",
+  "reklam.demo": "The herald brings a short message. Hear it out and the reward is yours.\n(Demo: a real ad plays here.)",
   "reklam.al": "Claim reward",
   "reklam.vazgec": "Cancel",
   "reklam.katlandi": "Spoils multiplied",
@@ -8857,11 +8857,11 @@ function $a(e, t, s, a, i, r) {
       .setShadow(0, 3, "#000000", 6, !1, !0);
     if (M("baslik_seridi")) {
       let d = e.add.image(0, -i / 2 - 10, "baslik_seridi"),
-        h = Math.min(a + 40, Math.max(l.width / 0.5, 520));
-      (d.setDisplaySize(h, (h * d.height) / d.width), l.setY(-i / 2 + 2), n.add(d));
-      // şeridin düz orta kısmı ~%56; uzun başlık sığmazsa küçülür
-      // şeridin iki yanındaki mavi taşlara binmesin: yazı şeridin ortadaki %50'sini geçmez
-      if (l.width > h * 0.5) l.setScale((h * 0.5) / l.width);
+        h = Math.min(a + 40, Math.max(l.width / 0.46, 520));
+      // yazı şeridin mavi kadife bandının tam ortasına oturur (bant resmin %45–%78 yüksekliğinde; merkez %61)
+      (d.setDisplaySize(h, (h * d.height) / d.width), l.setY(d.y + (0.613 - 0.5) * d.displayHeight + 1), n.add(d));
+      // düz bant şeridin ~%60'ı; iki yandaki taç direklerine nefes payı kalsın: yazı en çok %46
+      if (l.width > h * 0.46) l.setScale((h * 0.46) / l.width);
     }
     n.add(l);
   }
@@ -12533,14 +12533,19 @@ class _s extends Phaser.Scene {
         once = e.sonGuc ?? g,
         gx = kx - kp / 2 + kp * 0.24,
         ik = M("guc_amblemi") ? "guc_amblemi" : "ikon_kilic";
-      wt(C(this, gx, 142, ik, 1), 52).setDepth(61);
-      let gy = this.add.text(gx + 36, 142, m("guc.kisa", { n: once.toLocaleString(Ue()) }), { ...z(30, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0, 0.5).setDepth(61);
+      // güç haritanın üstünde boşta durmasın: koyu, altın kenarlı küçük levha; genişliği yazıya göre biçilir
+      let gy = this.add.text(gx + 40, 146, m("guc.kisa", { n: Math.max(once, g).toLocaleString(Ue()) }), { ...z(30, "#ffe6a0", "900") }).setOrigin(0, 0.5).setDepth(61.2),
+        lw = gy.width + 98,
+        lv = this.add.graphics().setDepth(60.8);
+      (lv.fillStyle(0, 0.45), lv.fillRoundedRect(gx - 38, 146 - 25, lw, 54, 27), lv.fillStyle(724529, 0.94), lv.fillRoundedRect(gx - 40, 146 - 28, lw, 54, 27), lv.lineStyle(2.5, 13081150, 1), lv.strokeRoundedRect(gx - 40, 146 - 28, lw, 54, 27));
+      gy.setText(m("guc.kisa", { n: once.toLocaleString(Ue()) }));
+      wt(C(this, gx, 146, ik, 1), 46).setDepth(61.1);
       if (g > once) {
         let o = { v: once };
         this.tweens.add({ targets: o, v: g, delay: 900, duration: 1400, ease: "Cubic.Out", onUpdate: () => gy.setText(m("guc.kisa", { n: Math.round(o.v).toLocaleString(Ue()) })), onComplete: () => (V("muhur", { volume: 0.5 }), this.tweens.add({ targets: gy, scale: 1.12, yoyo: !0, duration: 160 })) });
       }
       e.sonGuc !== g && ((e.sonGuc = g), j());
-      let zn = this.add.zone(gx + 120, 140, 300, 56).setInteractive({ useHandCursor: !0 }).setDepth(62);
+      let zn = this.add.zone(gx - 40 + lw / 2, 146, lw, 60).setInteractive({ useHandCursor: !0 }).setDepth(62);
       zn.on("pointerup", () => (V("ui_tik"), this.gucPanel()));
     }
     let r = [
@@ -12548,8 +12553,8 @@ class _s extends Phaser.Scene {
         ["ikon_elmas", String(e.diamonds ?? 0), 0.62],
         ["ikon_yildiz_hud", String(bt()), 0.62],
       ],
-      n = 330,
-      o = 18;
+      n = 392,
+      o = 14;
     this.ustPlaka = [];
     r.forEach(([l, d, h], u) => {
       let f = s - (r.length - u) * (n + o) + o + n / 2;
@@ -12561,9 +12566,15 @@ class _s extends Phaser.Scene {
       let g = C(this, f - n / 2 + n * 0.24, 72, l, 1).setOrigin(0.5).setDepth(61);
       (g.setScale((g.scaleX * (68 * h) / 0.62) / Math.max(g.displayWidth, g.displayHeight)),
         (this.plakaYazi ??= [])[u] = altinRakam(this.add
-          .text(f - n / 2 + n * 0.61, 71, d, Z(42, "#f4dc90"))
+          .text(f - n / 2 + n * (l === "ikon_elmas" ? 0.585 : 0.6), 72, d, Z(36, "#f4dc90"))
           .setOrigin(0.5)
           .setDepth(61), l === "ikon_hazine" ? "#f2c45a" : l === "ikon_elmas" ? "#9fd0ff" : "#f0d9a8"));
+      // rakam plakanın koyu alanından taşmaz (elmasta sağdaki + mührüne de yer kalır)
+      {
+        let tx = this.plakaYazi[u],
+          sig = () => (tx.setScale(1), tx.width > n * (l === "ikon_elmas" ? 0.36 : 0.42) && tx.setScale((n * (l === "ikon_elmas" ? 0.36 : 0.42)) / tx.width));
+        (sig(), (tx._sig = sig));
+      }
       if (l === "ikon_elmas") {
         // elmas plakası: sağ ucunda "+" mührü, dokununca Kraliyet Hazinedarı açılır
         let px = f + n / 2 - 30,
@@ -12578,7 +12589,7 @@ class _s extends Phaser.Scene {
   plakaYenile() {
     let t = P(),
       d = [t.treasure ?? 0, t.diamonds ?? 0, bt()];
-    (this.plakaYazi ?? []).forEach((x, i) => x?.scene && x.setText(String(d[i])));
+    (this.plakaYazi ?? []).forEach((x, i) => x?.scene && (x.setText(String(d[i])), x._sig?.()));
   }
   // Haberci sandığı: ödüllü reklam karşılığı elmas (REKLAM ayarları). Sınır yok; büyük sandık her 10.'da.
   drawSandik() {
@@ -20725,20 +20736,22 @@ function reklamIzle(e, yer) {
       perde = e.add.rectangle(0, 0, W * 3, H * 3, 0, 0.82).setOrigin(0.5).setPosition(W / 2, H / 2).setInteractive();
     kap.add(perde);
     let p = e.add.container(W / 2, H / 2);
-    (kap.add(p), p.add(pe(e, 0, 0, 760, 480, m("reklam.geliyor"))));
+    (kap.add(p), p.add(pe(e, 0, 0, 760, 530, m("reklam.geliyor"))));
+    // dikey düzen: mühürlü mektup, açıklama, geri sayım, düğme; aralar eşit
     {
       let rk = M("haberci_mektup") ? "haberci_mektup" : "ikon_hazine";
-      M(rk) && p.add(wt(C(e, 0, -56, rk, 1), rk === "haberci_mektup" ? 150 : 96));
+      M(rk) && p.add(wt(C(e, 0, -112, rk, 1), rk === "haberci_mektup" ? 130 : 90));
     }
-    p.add(e.add.text(0, 40, m("reklam.demo"), { ...z(24, "#e9e1cc", "700"), align: "center", wordWrap: { width: 620 } }).setOrigin(0.5));
-    let sayac = e.add.text(0, 92, String(REKLAM.demoSaniye), { fontFamily: DD, fontStyle: "900", fontSize: "48px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0.5);
+    let ac = e.add.text(0, -30, m("reklam.demo"), { ...z(26, "#e9e1cc", "700"), align: "center", lineSpacing: 4, wordWrap: { width: 600, useAdvancedWrap: !0 } }).setOrigin(0.5, 0);
+    p.add(ac);
+    let sayac = e.add.text(0, ac.y + ac.height + 34, String(REKLAM.demoSaniye), { fontFamily: DD, fontStyle: "900", fontSize: "44px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0.5);
     p.add(sayac);
     let bitti = !1,
       kapat = (ok) => {
         if (bitti) return;
         ((bitti = !0), clearInterval(zm), kap.destroy(), ok && reklamSay(), coz(ok));
       };
-    let vz = F(e, 0, 160, 260, 80, m("reklam.vazgec"), () => kapat(!1), "stone");
+    let vz = F(e, 0, 200, 260, 80, m("reklam.vazgec"), () => kapat(!1), "stone");
     p.add(vz);
     // gerçek saatle sayar: sonuç ekranında sahne saati duraklatılmış olabilir
     let kalan = REKLAM.demoSaniye,
@@ -20748,7 +20761,7 @@ function reklamIzle(e, yer) {
         sayac.setText(String(Math.max(0, kalan)));
         if (kalan <= 0) {
           (clearInterval(zm), sayac.setVisible(!1), vz.destroy());
-          let al = F(e, 0, 150, 320, 90, m("reklam.al"), () => kapat(!0), "gold");
+          let al = F(e, 0, 196, 320, 90, m("reklam.al"), () => kapat(!0), "gold");
           (p.add(al), al.setScale(0), e.tweens.add({ targets: al, scale: 1, duration: 260, ease: "Back.Out" }), V("upgrade", { volume: 0.6 }));
         }
       }, 1000);
