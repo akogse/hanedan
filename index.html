@@ -11435,6 +11435,58 @@ function cag2Acik() {
   return !1;
 }
 // vakayiname: ilk ziyaret kendi tablosu ve metniyle; dönüş ziyareti dönüş tablosu ve zafer sonrası konuşmasıyla anılır
+// vakayiname tablosu kitaba basılmış eski bir gravür gibi işlenir: sepya ve solgun mürekkep, kenarları yıpranmış,
+// kitabın hafif perspektifine uyar (sayfa üstte biraz dar). Sonuç ayrı doku olarak saklanır.
+function vakaEski(sc, key) {
+  let yeni = key + "_eski";
+  if (sc.textures.exists(yeni)) return yeni;
+  let src = sc.textures.get(key).getSourceImage(),
+    W = 800,
+    H = 450,
+    cv = document.createElement("canvas");
+  ((cv.width = W), (cv.height = H));
+  let x = cv.getContext("2d"),
+    tmp = document.createElement("canvas");
+  ((tmp.width = W), (tmp.height = H));
+  let t = tmp.getContext("2d");
+  // renk: sıcak sepya, düşük doygunluk, hafif soluk
+  t.filter = "sepia(0.55) saturate(0.75) contrast(0.92) brightness(0.97)";
+  t.drawImage(src, 0, 0, W, H);
+  t.filter = "none";
+  (t.globalCompositeOperation = "multiply"), (t.fillStyle = "#e6cf9e"), t.fillRect(0, 0, W, H);
+  t.globalCompositeOperation = "source-over";
+  // perspektif: her satır tepeden tabana %96'dan %100 genişliğe açılır
+  for (let y = 0; y < H; y++) {
+    let k = 0.96 + 0.04 * (y / (H - 1)),
+      w2 = W * k;
+    x.drawImage(tmp, 0, y, W, 1, (W - w2) / 2, y, w2, 1);
+  }
+  // yıpranmış kenar: düzensiz, yumuşak kenar maskesi (kâğıda karışır)
+  x.globalCompositeOperation = "destination-in";
+  let m2 = document.createElement("canvas");
+  ((m2.width = W), (m2.height = H));
+  let mc = m2.getContext("2d");
+  mc.fillStyle = "#000";
+  mc.beginPath();
+  let pay = 10,
+    nokta = [],
+    tohum = [...key].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7),
+    rnd = () => ((tohum = (tohum * 9301 + 49297) % 233280), tohum / 233280);
+  for (let i = 0; i <= 40; i++) nokta.push([pay + ((W - 2 * pay) * i) / 40, pay + rnd() * 6]);
+  for (let i = 0; i <= 22; i++) nokta.push([W - pay - rnd() * 6, pay + ((H - 2 * pay) * i) / 22]);
+  for (let i = 40; i >= 0; i--) nokta.push([pay + ((W - 2 * pay) * i) / 40, H - pay - rnd() * 6]);
+  for (let i = 22; i >= 0; i--) nokta.push([pay + rnd() * 6, pay + ((H - 2 * pay) * i) / 22]);
+  nokta.forEach(([a, b], i) => (i ? mc.lineTo(a, b) : mc.moveTo(a, b)));
+  (mc.closePath(), (mc.filter = "blur(3px)"), mc.fill());
+  x.drawImage(m2, 0, 0);
+  x.globalCompositeOperation = "source-over";
+  // içe doğru kararan köşeler (eski baskı)
+  let g = x.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, W * 0.62);
+  (g.addColorStop(0, "rgba(60,35,10,0)"), g.addColorStop(1, "rgba(60,35,10,0.45)"));
+  ((x.globalCompositeOperation = "source-atop"), (x.fillStyle = g), x.fillRect(0, 0, W, H));
+  sc.textures.addCanvas(yeni, cv);
+  return yeni;
+}
 function vakaKey(id) {
   if (SEFER[id]?.h) return "vaka_" + String(SEFER[id].h).padStart(2, "0");
   let b2 = ce.find((q) => q.id === id);
@@ -11683,6 +11735,8 @@ class _s extends Phaser.Scene {
       let d = this.add.container(T / 2, w / 2),
         h = Math.min(w / 1080, T / 1920),
         u = this.add.image(0, 0, "vakayiname_cerceve").setScale(h);
+      // kitap ekranı kaplayan bir sahnedir: pencere sığdırma onu küçültmez (sayfa çevrilirken küçülüyordu)
+      d.tamEkran = !0;
       d.add([u, this.add.zone(0, 0, 1920 * h, 1080 * h).setInteractive()]);
       let f = (x, y) => [(-0.5 + x) * 1920 * h, (-0.5 + y) * 1080 * h],
         _ = this.add.container(0, 0);
@@ -11696,10 +11750,15 @@ class _s extends Phaser.Scene {
           v = 1920 * h * 0.33,
           E = vakaKey(x);
         if (y) {
-          let L = this.add.image(k, A, E);
+          // eski gravür: sepya, yıpranmış kenar, sayfanın perspektifi; kâğıdın dokusu altından hafifçe görünür
+          let L = this.add.image(k, A, vakaEski(this, E)).setAlpha(0.95);
           (L.setScale(v / L.width), _.add(L));
-          let B = this.add.graphics();
-          (B.lineStyle(5, 3809296, 0.9), B.strokeRect(k - v / 2, A - (L.height * L.scaleY) / 2, v, L.height * L.scaleY), _.add(B));
+          let B = this.add.graphics(),
+            lh = L.height * L.scaleY;
+          // ince mürekkep çerçeve, resmin dışında (perspektifle: tepe biraz dar)
+          (B.lineStyle(2.5 * h, 4864272, 0.7),
+            B.strokePoints([{ x: k - (v / 2) * 0.96 - 8 * h, y: A - lh / 2 - 8 * h }, { x: k + (v / 2) * 0.96 + 8 * h, y: A - lh / 2 - 8 * h }, { x: k + v / 2 + 8 * h, y: A + lh / 2 + 8 * h }, { x: k - v / 2 - 8 * h, y: A + lh / 2 + 8 * h }], !0),
+            _.addAt(B, _.length - 1));
         } else {
           let L = this.add.graphics();
           (L.fillStyle(5913896, 0.35), L.fillRect(k - v / 2, A - v * 0.28, v, v * 0.5625), _.add(L), _.add(C(this, k, A, "ikon_kilit", 1.6).setAlpha(0.5)));
@@ -11713,12 +11772,12 @@ class _s extends Phaser.Scene {
           let L = this.add.graphics();
           (L.lineStyle(3 * h, 7951654, 0.8), L.lineBetween(S - 220 * h, R + 112 * h, S - 24 * h, R + 112 * h), L.lineBetween(S + 24 * h, R + 112 * h, S + 220 * h, R + 112 * h), L.fillStyle(7951654, 0.9), L.fillTriangle(S, R + 100 * h, S + 12 * h, R + 112 * h, S, R + 124 * h), L.fillTriangle(S, R + 100 * h, S - 12 * h, R + 112 * h, S, R + 124 * h), _.add(L));
         }
-        // sağ sayfa: metin sayfanın ortasında, kenarlardan içeride; kısa metinde büyük yazı (sayfaya sığana kadar)
+        // sağ sayfa: metin sayfanın ortasında, kenarlardan içeride; yazı her sayfada aynı boyda (kitap boyunca ahenk), yalnız sığmayan sayfada bir tık küçülür
         let [O2, W2] = f(0.705, 0.12),
           SW = 1920 * h * 0.3,
           SH = 1080 * h * 0.66,
           mt = null;
-        for (let fs of [44, 40, 37, 34]) {
+        for (let fs of [37, 35, 33]) {
           mt?.destroy();
           mt = this.add.text(O2, W2, y ? vakaMetin(x) : m("vaka.kilitli", { n: x }), {
             fontFamily: Gs,
@@ -11753,7 +11812,7 @@ class _s extends Phaser.Scene {
           SW = 1920 * h * 0.3,
           SH = 1080 * h * 0.66,
           mt = null;
-        for (let fs of [44, 40, 37, 34]) {
+        for (let fs of [37, 35, 33]) {
           mt?.destroy();
           mt = this.add.text(O2, W2, var_ ? m("mektup." + (q + 1)) : m("mektup.kilitli", { n: MEKTUP_BOLUM[q] }), { fontFamily: Gs, fontStyle: var_ ? "italic 700" : "700", fontSize: Math.round(fs * h) + "px", color: var_ ? "#4a120c" : "#3a2614", lineSpacing: 10 * h, wordWrap: { width: SW, useAdvancedWrap: !0 } }).setOrigin(0.5, 0);
           if (mt.height <= SH) break;
@@ -12946,6 +13005,7 @@ class _s extends Phaser.Scene {
     if (!par.length) return;
     // tam ekran sahne (Taç Ağacı, vakayiname kitabı gibi) küçültülmez
     let tam = par.some((o) => {
+      if (o.tamEkran) return !0;
       let b = o.getBounds();
       return b.width >= T * 0.95 && b.height >= w * 0.9;
     });
