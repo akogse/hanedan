@@ -3070,6 +3070,7 @@ var $t = {
   "spell.unlockAt": "{n}. bölümde açılır",
   "hero.choose": "Seç",
   "spell.choosePoint": "Büyünün düşeceği yere dokun",
+  "spell.kahramanYok": "Kahraman düştü: büyüler o geri dönünce kullanılabilir",
   "hud.wave": "Dalga {n}/{m}",
   "hud.startWave": "Dalgayı başlat",
   "hud.nextWave": "Sonraki dalga",
@@ -4153,6 +4154,7 @@ var Ls = {
   "spell.unlockAt": "Unlocks at stage {n}",
   "hero.choose": "Choose",
   "spell.choosePoint": "Tap where the spell should land",
+  "spell.kahramanYok": "Your hero has fallen: spells return when they do",
   "hud.wave": "Wave {n}/{m}",
   "hud.startWave": "Start wave",
   "hud.nextWave": "Next wave",
@@ -17172,7 +17174,7 @@ class Rs extends Phaser.Scene {
       if ((this.closeMenu(), this.hitTower(e, t) === -1 && this.hitSpot(e, t) === -1)) return;
     }
     if (this.state === "spell") {
-      (this.castSpell(this.spellIndex, e, t), this.setState("idle"));
+      (this.hero.alive ? this.castSpell(this.spellIndex, e, t) : this.events.emit("toast", m("spell.kahramanYok")), this.setState("idle"));
       return;
     }
     if (this.state === "idle" && this.hitTower(e, t) < 0 && this.mekanikDokun(e, t)) return;
@@ -18011,6 +18013,8 @@ class Rs extends Phaser.Scene {
     return Math.max(this.stage.id, s + 1) >= t.unlockStage;
   }
   beginSpell(e) {
+    // kahraman düşmüşken büyü yapılamaz (büyüleri kahraman yapar)
+    if (!this.hero.alive) return void this.events.emit("toast", m("spell.kahramanYok"));
     if (!this.spellUnlocked(e) || this.hero.spellCd[e] > 0) return;
     (this.closeMenu(),
       (this.spellIndex = e),
@@ -18018,6 +18022,7 @@ class Rs extends Phaser.Scene {
       this.events.emit("toast", m("spell.choosePoint")));
   }
   castSpell(e, t, s) {
+    if (!this.hero.alive) return;
     let a = this.hero,
       ust = e === ULT_IDX[a.def.id] && !esitSart() && heroYildiz(a.def.id) >= 5,
       i = { ...a.def.spells[e] };
@@ -18842,7 +18847,9 @@ class Os extends Phaser.Scene {
     if (
       (this.heroDead.setVisible(!s.alive).setText(m("hero.respawn", { n: Math.ceil(s.respawnT) })),
       this.heroPortrait.setAlpha(s.alive ? 1 : 0.45),
+      !s.alive && e.state === "spell" && e.setState("idle"),
       this.spellBtns.forEach((n, o) => {
+        n.c.setAlpha(s.alive ? 1 : 0.45);
         n.cd.clear();
         let l = s.spellCd[o];
         if (n.unlocked && l > 0) {
