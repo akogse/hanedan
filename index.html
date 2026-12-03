@@ -7917,18 +7917,18 @@ var xt = {
   dusman_runlu_muhafiz: { h: 175, ox: 0.5, oy: 0.97 },
   boss_iskar: { h: 190, ox: 0.5, oy: 0.97 },
   boss_kemik_krali: { h: 240, ox: 0.5, oy: 0.97 },
-  kahraman_aldric: { h: 150, ox: 0.52, oy: 0.97 },
+  kahraman_aldric: { h: 178, ox: 0.52, oy: 0.97 },
   kahraman_aldric_portre: { h: 160, ox: 0.5, oy: 0.5, focus: { x: 0.5, y: 0.4, span: 0.6 } },
   kahraman_garrik_portre: { h: 160, ox: 0.5, oy: 0.5, focus: { x: 0.5, y: 0.36, span: 0.6 } },
   kahraman_varhol_portre: { h: 160, ox: 0.5, oy: 0.5, focus: { x: 0.5, y: 0.36, span: 0.6 } },
   kahraman_iskar_portre: { h: 160, ox: 0.5, oy: 0.5, focus: { x: 0.5, y: 0.36, span: 0.6 } },
   kahraman_kemikKral_portre: { h: 160, ox: 0.5, oy: 0.5, focus: { x: 0.5, y: 0.36, span: 0.6 } },
   kahraman_villager_portre: { h: 160, ox: 0.5, oy: 0.5, focus: { x: 0.45, y: 0.4, span: 0.62 } },
-  kahraman_sarya: { h: 148, ox: 0.5, oy: 0.97 },
+  kahraman_sarya: { h: 176, ox: 0.5, oy: 0.97 },
   kahraman_sarya_portre: { h: 160, ox: 0.5, oy: 0.5, focus: { x: 0.56, y: 0.36, span: 0.62 } },
-  kahraman_velmora: { h: 152, ox: 0.5, oy: 0.97 },
+  kahraman_velmora: { h: 180, ox: 0.5, oy: 0.97 },
   kahraman_velmora_portre: { h: 160, ox: 0.5, oy: 0.5, focus: { x: 0.54, y: 0.36, span: 0.6 } },
-  kahraman_thorgar: { h: 132, ox: 0.5, oy: 0.97 },
+  kahraman_thorgar: { h: 158, ox: 0.5, oy: 0.97 },
   kahraman_thorgar_portre: { h: 160, ox: 0.5, oy: 0.5, focus: { x: 0.5, y: 0.38, span: 0.66 } },
   asker: { h: 112, ox: 0.5, oy: 0.97 },
   sovalye: { h: 124, ox: 0.5, oy: 0.97 },
@@ -15610,7 +15610,7 @@ class Ms {
     }),
       this.view.add([r, n]),
       this.view.add(e.add.ellipse(0, 2, 70, 20, 0, 0.3)),
-      (this.marker = e.add.container(0, -205)));
+      (this.marker = e.add.container(0, -238)));
     let o = e.add.graphics();
     if (M("ikon_tac")) this.marker.add(wt(C(e, 0, -2, "ikon_tac", 1), 46));
     else (o.fillStyle(1840142, 0.9),
@@ -15641,12 +15641,15 @@ class Ms {
       o.fillCircle(-7, 6, 1.8),
       o.fillCircle(7, 6, 1.8),
       this.marker.add(o),
-      e.tweens.add({ targets: this.marker, y: -215, yoyo: !0, repeat: -1, duration: 900, ease: "Sine.InOut" }));
+      e.tweens.add({ targets: this.marker, y: -248, yoyo: !0, repeat: -1, duration: 900, ease: "Sine.InOut" }));
     let l = "kahraman_" + t.id + "_yuru";
     if (Q(l)) {
       if (((this.walkAnim = l), (this.img = Ft(e, l, "kahraman_" + t.id, Ts)), Q("kahraman_" + t.id + "_saldiri")))
         this.atkAnim = "kahraman_" + t.id + "_saldiri";
     } else this.img = de(e.add.image(0, 0, "kahraman_" + t.id), "kahraman_" + t.id, Ts);
+    // kahraman öne çıksın: arkasında sıcak altın bir ışık (kahraman sancağı rengi), yerde daha geniş ve koyu gölge
+    let isik = M("z_isik") ? e.add.image(0, -80, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.28).setTint(16766080) : null;
+    if (isik) (isik.setScale(230 / isik.width), e.tweens.add({ targets: isik, angle: 360, duration: 16000, repeat: -1 }), e.tweens.add({ targets: isik, alpha: 0.16, yoyo: !0, repeat: -1, duration: 1400, ease: "Sine.InOut" }), this.view.addAt(isik, 0));
     ((this.bs = Math.abs(this.img.scaleX)), this.view.add(this.img), this.view.add(this.marker));
   }
   play(e, t, s) {
@@ -18316,7 +18319,7 @@ class Rs extends Phaser.Scene {
     for (let s of this.allFighters()) {
       let a = s === this.hero;
       if (!a && s.hp >= s.maxHp) continue;
-      t(s.x, s.y - (a ? 178 : 96), a ? 84 : 40, s.hp / s.maxHp, a ? 15253600 : 6986312);
+      t(s.x, s.y - (a ? 206 : 96), a ? 84 : 40, s.hp / s.maxHp, a ? 15253600 : 6986312);
     }
   }
   finish(e) {
