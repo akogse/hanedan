@@ -2595,6 +2595,18 @@ function yuzdeYaz(n) {
 function saniyeK() {
   return Jt === "en" ? "s" : "sn";
 }
+// sayaç rakamları: dökme altın (üstte açık krem, ortada altın, altta bronz), koyu kahve kenar ve gölge.
+// renk verilirse aynı yapı o rengin tonlarıyla kurulur (hasar sayıları için)
+function altinRakam(t, renk) {
+  let c = Phaser.Display.Color,
+    ana = c.HexStringToColor(renk || "#f2c45a"),
+    ac = ana.clone().lighten(32),
+    ko = ana.clone().darken(28),
+    h = Math.max(8, t.height || parseFloat(t.style.fontSize) * 1.3),
+    g = t.context.createLinearGradient(0, 0, 0, h);
+  (g.addColorStop(0, ac.rgba), g.addColorStop(0.45, ana.rgba), g.addColorStop(1, ko.rgba));
+  return t.setFill(g).setStroke("#2a1606", 5).setShadow(0, 3, "#000000", 4, !0, !0);
+}
 function kutu(t, W, H, min = 20) {
   // not: setFontSize okunurluk tabanından geçer (36 altı büyütülür), bu yüzden istenen boy düşürülür, gerçek boy ölçülür
   let fs = parseFloat(t.style.fontSize),
@@ -12230,10 +12242,10 @@ class _s extends Phaser.Scene {
       }
       let g = C(this, f - n / 2 + n * 0.24, 72, l, 1).setOrigin(0.5).setDepth(61);
       (g.setScale((g.scaleX * (68 * h) / 0.62) / Math.max(g.displayWidth, g.displayHeight)),
-        (this.plakaYazi ??= [])[u] = this.add
-          .text(f - n / 2 + n * 0.61, 71, d, Z(38, l === "ikon_hazine" ? "#f4dc90" : "#fff6e0"))
+        (this.plakaYazi ??= [])[u] = altinRakam(this.add
+          .text(f - n / 2 + n * 0.61, 71, d, Z(42, "#f4dc90"))
           .setOrigin(0.5)
-          .setDepth(61));
+          .setDepth(61), l === "ikon_hazine" ? "#f2c45a" : l === "ikon_elmas" ? "#9fd0ff" : "#f0d9a8"));
       if (l === "ikon_elmas") {
         // elmas plakası: sağ ucunda "+" mührü, dokununca Kraliyet Hazinedarı açılır
         let px = f + n / 2 - 30,
@@ -15792,9 +15804,10 @@ class Ps {
     if (s <= 0) return;
     let i = this.text();
     (i.setText(String(s)),
-      i.setFontSize(a ? 48 : 36),
-      i.setColor(a ? "#d8352a" : "#f4ead2"),
-      i.setStroke("#140f0b", a ? 7 : 6),
+      i.setFontSize(a ? 54 : 40),
+      // normal vuruş fildişi-altın, kritik kızıl-turuncu; ikisi de dökme yazı, koyu kenar ve gölgeli
+      altinRakam(i, a ? "#ff5a2e" : "#f3dca0"),
+      i.setStroke("#140b06", a ? 7 : 6),
       i.setPosition(e + (Math.random() - 0.5) * 30, t),
       i
         .setDepth(5000)
@@ -15812,7 +15825,8 @@ class Ps {
   }
   floatText(e, t, s, a = "#e8c87a", i = 34) {
     let r = this.text();
-    (r.setText(s).setFontSize(i).setColor(a).setStroke("#2a1d14", 7),
+    // hasar ve ödül sayıları: rengin tonlarıyla dökme yazı, koyu kenar ve gölge (düz renk yazı sade kalıyordu)
+    (r.setText(s).setFontSize(Math.round(i * 1.12)), altinRakam(r, a).setStroke("#1e1208", 6),
       r.setPosition(e, t).setDepth(5000).setAlpha(1).setScale(1),
       this.s.tweens.add({
         targets: r,
@@ -18420,11 +18434,9 @@ class Os extends Phaser.Scene {
           t - 190 + 380 * 0.61
         );
       };
-      ((this.hpText = this.add
-        .text(e(205, M("ikon_can") ? "ikon_can" : "ikon_kalp", 0.62), 70, "", Z(42))
-        .setOrigin(0.5)),
-        (this.goldText = this.add.text(e(600, "ikon_altin", 0.62), 70, "", Z(42, "#f4dc90")).setOrigin(0.5)),
-        (this.waveText = this.add.text(e(995, "ikon_dalga", 0.55), 70, "", Z(42)).setOrigin(0.5)),
+      ((this.hpText = altinRakam(this.add.text(e(205, M("ikon_can") ? "ikon_can" : "ikon_kalp", 0.62), 70, "0", Z(46)).setOrigin(0.5), "#f0d9a8")),
+        (this.goldText = altinRakam(this.add.text(e(600, "ikon_altin", 0.62), 70, "0", Z(46, "#f4dc90")).setOrigin(0.5))),
+        (this.waveText = altinRakam(this.add.text(e(995, "ikon_dalga", 0.55), 70, "0", Z(46)).setOrigin(0.5), "#f0d9a8")),
         (this.plakaMax = 380 * 0.44));
     } else {
       let e = this.add.graphics();
