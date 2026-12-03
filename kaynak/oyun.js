@@ -14872,6 +14872,11 @@ class Ss {
       this.sprite.off("animationcomplete"),
       this.applyArt(),
       this.s.fx.levelUp(this.x, this.y + 22, this.level),
+      ((sp) => {
+        let sx = sp.scaleX,
+          sy = sp.scaleY;
+        (sp.setTintFill(16773808), this.s.time.delayedCall(90, () => sp.active && sp.clearTint()), sp.setScale(sx * 0.82, sy * 1.12), this.s.tweens.add({ targets: sp, scaleX: sx, scaleY: sy, duration: 420, ease: "Back.Out" }));
+      })(this.sprite),
       this.def.id === "barracks")
     ) {
       let e = this.lv.soldiers;
@@ -16033,52 +16038,60 @@ class Ps {
   buildImpact(e, t) {
     (this.dust(e, t + 10, !0), this.s.cameras.main.shake(140, 0.004), this.s.sfx("build"));
   }
+  // kule yükseltme: yerde altın mühür halkası açılır, gövdeden ışık sütunu yükselir, kıvılcımlar sarmal çıkar,
+  // seviye yıldızları damgalanır. Seviye arttıkça gösteri büyür (3. seviyede şok dalgası ve hafif sarsıntı)
   levelUp(e, t, s, yazi) {
-    let a = this.s.add
-      .rectangle(e, t - 200, 90, 420, 16773808, 0.55)
-      .setDepth(t + 2)
-      .setBlendMode(Phaser.BlendModes.ADD);
-    ((a.scaleX = 0.1),
-      this.s.tweens.add({ targets: a, scaleX: 1, duration: 160, yoyo: !0, hold: 260, onComplete: () => a.destroy() }));
-    for (let r = 0; r < 16; r++) {
-      let n = this.s.add
-        .image(e + (Math.random() - 0.5) * 100, t - Math.random() * 40, "kivilcim")
-        .setTint(15255674)
-        .setDepth(t + 3)
-        .setBlendMode(Phaser.BlendModes.ADD);
-      this.s.tweens.add({
-        targets: n,
-        y: n.y - 160 - Math.random() * 120,
-        alpha: 0,
-        duration: 800 + Math.random() * 500,
-        delay: Math.random() * 200,
+    let S = this.s,
+      k = Math.min(1.5, 0.9 + (s - 1) * 0.25),
+      D0 = t + 2;
+    if (M("sv_secim")) {
+      let hl = S.add.image(e, t + 6, "sv_secim").setDepth(t - 1).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.95);
+      (hl.setScale(0.25 * k, 0.09 * k), S.tweens.add({ targets: hl, scaleX: 1.2 * k, scaleY: 0.42 * k, duration: 520, ease: "Cubic.Out" }), S.tweens.add({ targets: hl, alpha: 0, delay: 520, duration: 520, onComplete: () => hl.destroy() }));
+    }
+    if (M("efekt_isik_huzmesi")) {
+      let sut = S.add.image(e, t + 10, "efekt_isik_huzmesi").setOrigin(0.5, 1).setDepth(D0).setBlendMode(Phaser.BlendModes.ADD).setTint(16770720);
+      (sut.setScale(1.3 * k, 0.05), S.tweens.add({ targets: sut, scaleY: 1.05 * k, duration: 260, ease: "Cubic.Out" }), S.tweens.add({ targets: sut, alpha: 0, scaleX: 0.3, delay: 520, duration: 520, onComplete: () => sut.destroy() }));
+    }
+    if (M("z_isik")) {
+      let fl = S.add.image(e, t - 120, "z_isik").setDepth(D0 + 1).setBlendMode(Phaser.BlendModes.ADD);
+      (fl.setScale(0.15), S.tweens.add({ targets: fl, scale: 1.05 * k, alpha: 0, angle: 60, duration: 760, ease: "Cubic.Out", onComplete: () => fl.destroy() }));
+    }
+    // sarmal kıvılcımlar
+    let N = Math.round(14 * k);
+    for (let r = 0; r < N; r++) {
+      let a0 = (r / N) * Math.PI * 2,
+        n = S.add.image(e + Math.cos(a0) * 50, t - 10, "kivilcim").setTint(r % 3 ? 16766080 : 16777164).setDepth(D0 + 2).setBlendMode(Phaser.BlendModes.ADD).setScale(0.9);
+      let o = { a: a0, y: 0 };
+      S.tweens.add({
+        targets: o,
+        a: a0 + Math.PI * 1.6,
+        y: 220 + Math.random() * 80,
+        duration: 900 + Math.random() * 300,
+        delay: Math.random() * 120,
+        ease: "Sine.Out",
+        onUpdate: (tw) => {
+          let p = tw.progress,
+            rr = 50 * (1 - p * 0.6);
+          n.setPosition(e + Math.cos(o.a) * rr, t - 10 - o.y).setAlpha(1 - p);
+        },
         onComplete: () => n.destroy(),
       });
     }
-    let i = this.s.add
-      .text(e, t - 230, yazi ?? m("hud.levelUp", { n: s }), {
-        fontFamily: D,
-        fontStyle: "700",
-        fontSize: "34px",
-        color: "#f0d48a",
-        stroke: "#140f0b",
-        strokeThickness: 6,
-      })
-      .setOrigin(0.5)
-      .setDepth(5000)
-      .setScale(this.uiScale)
-      .setAlpha(0)
-      .setLetterSpacing(4);
-    (this.s.tweens.add({ targets: i, alpha: 1, duration: 240 }),
-      this.s.tweens.add({
-        targets: i,
-        y: i.y - 40,
-        alpha: 0,
-        delay: 800,
-        duration: 500,
-        onComplete: () => i.destroy(),
-      }),
-      this.s.sfx("upgrade"));
+    if (s >= 3) {
+      let dl = S.add.ellipse(e, t + 8, 60, 22).setStrokeStyle(6, 16766080, 0.9).setDepth(t - 1).setBlendMode(Phaser.BlendModes.ADD);
+      (S.tweens.add({ targets: dl, scaleX: 5, scaleY: 5, alpha: 0, duration: 650, ease: "Cubic.Out", onComplete: () => dl.destroy() }), S.cameras.main.shake(160, 0.0025));
+    }
+    // yazı ve seviye yıldızları
+    let i = altinRakam(S.add.text(e, t - 250, yazi ?? m("hud.levelUp", { n: s }), { fontFamily: D, fontStyle: "700", fontSize: "40px", color: "#f2c45a" }).setOrigin(0.5).setDepth(5000).setScale(this.uiScale * 0.6).setAlpha(0));
+    (S.tweens.add({ targets: i, alpha: 1, scale: this.uiScale, duration: 260, ease: "Back.Out" }),
+      S.tweens.add({ targets: i, y: i.y - 36, alpha: 0, delay: 950, duration: 500, onComplete: () => i.destroy() }));
+    if (!yazi && M("ikon_yildiz_hud"))
+      for (let r = 0; r < Math.min(3, s); r++) {
+        let y0 = wt(C(S, e + (r - (Math.min(3, s) - 1) / 2) * 34 * this.uiScale, t - 206, "ikon_yildiz_hud", 1), 30 * this.uiScale).setDepth(5000);
+        let sk = y0.scale;
+        (y0.setScale(sk * 2.4).setAlpha(0), S.tweens.add({ targets: y0, scale: sk, alpha: 1, delay: 180 + r * 120, duration: 220, ease: "Back.Out" }), S.tweens.add({ targets: y0, alpha: 0, y: y0.y - 30, delay: 1100, duration: 450, onComplete: () => y0.destroy() }));
+      }
+    S.sfx("upgrade");
   }
   coin(e, t, s) {
     this.floatText(e, t - 40, "+" + s, "#ffd54a", 30);
