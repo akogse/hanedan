@@ -5496,24 +5496,10 @@ class Ze extends Phaser.Scene {
     for (let o = 0; o < 8; o++)
       (i.fillStyle(14196800, 0.05),
         i.fillRoundedRect(-t / 2 - o * 9, -s / 2 - o * 7, t + o * 18, s + o * 14, 26 + o * 4));
-    let r = this.add.graphics();
-    (r.fillStyle(858168, 1),
-      r.fillRoundedRect(-t / 2, -s / 2, t, s, 18),
-      r.fillGradientStyle(2771598, 2771598, 858168, 858168, 0.9, 0.9, 0, 0),
-      r.fillRoundedRect(-t / 2 + 4, -s / 2 + 4, t - 8, s * 0.55, 14),
-      r.lineStyle(4, 14200904, 1),
-      r.strokeRoundedRect(-t / 2, -s / 2, t, s, 18),
-      r.lineStyle(1.5, 16047248, 0.6),
-      r.strokeRoundedRect(-t / 2 + 8, -s / 2 + 8, t - 16, s - 16, 12),
-      r.fillStyle(14200904, 1));
-    for (let o of [-1, 1])
-      (r.fillTriangle(o * (t / 2 + 10), 0, o * (t / 2 + 30), -10, o * (t / 2 + 30), 10),
-        r.fillTriangle(o * (t / 2 + 30), -10, o * (t / 2 + 30), 10, o * (t / 2 + 50), 0));
-    let n = this.add
-      .text(0, 2, G(m("opening.start")), { fontFamily: D, fontStyle: "900", fontSize: "46px", color: "#f4dc90" })
-      .setOrigin(0.5)
-      .setLetterSpacing(14)
-      .setShadow(0, 3, "#000000", 8, !1, !0);
+    // menülerle aynı levha: pahlı ince altın çerçeve, safir zemin, Crimson Text yazı (dokunmayı dış kap alır)
+    let r = F(this, 0, 0, t, s, m("opening.start"), () => {}, "gold", { size: 44 });
+    r.zone.disableInteractive();
+    let n = this.add.zone(0, 0, 1, 1);
     (a.add([i, r, n]),
       a.setSize(t + 100, s + 40).setInteractive({ useHandCursor: !0 }),
       this.tweens.add({ targets: a, alpha: 1, delay: 500, duration: 700 }),
@@ -8867,49 +8853,11 @@ function cs(e, t, s, a) {
     i
   );
 }
+// giriş akışı düğmesi: genel düğme levhası (F); dokunma dış kapta, çağıran gizleyip açabilsin diye
 function Xt(e, t, s, a, i, r, n, o = 34) {
-  let l = e.add.container(t, s);
-  if (e.textures.exists("dugme_ana")) {
-    let u = e.add.image(0, 0, "dugme_ana"),
-      f = a * 1.08;
-    (u.setDisplaySize(f, (f * u.height) / u.width), (u.y = -0.01 * u.displayHeight));
-    let _ = 0.62 * u.displayHeight,
-      g = 0.62 * f,
-      p = e.add
-        .text(0, 1, G(r), { fontFamily: D, fontStyle: "900", fontSize: o + "px", color: X.goldText })
-        .setOrigin(0.5)
-        .setLetterSpacing(Math.round(o * 0.18))
-        .setShadow(0, 3, "#000000", 6, !1, !0);
-    return (
-      p.setScale(Math.min(1, (g * 0.92) / p.width, (_ * 0.75) / p.height)),
-      l.add([u, p]),
-      l.setSize(a + 20, i + 20).setInteractive({ useHandCursor: !0 }),
-      l.on("pointerdown", () => l.setScale(0.95)),
-      l.on("pointerout", () => l.setScale(1)),
-      l.on("pointerup", () => {
-        (l.setScale(1), V("click"), We("light"), n());
-      }),
-      l
-    );
-  }
-  let d = e.add.graphics();
-  (d.fillStyle(0, 0.5),
-    d.fillRoundedRect(-a / 2 + 4, -i / 2 + 7, a, i, 14),
-    d.fillStyle(X.navy, 1),
-    d.fillRoundedRect(-a / 2, -i / 2, a, i, 14),
-    d.fillGradientStyle(2771598, 2771598, X.navy, X.navy, 0.9, 0.9, 0, 0),
-    d.fillRoundedRect(-a / 2 + 4, -i / 2 + 4, a - 8, i * 0.55, 10),
-    d.lineStyle(3, X.gold, 1),
-    d.strokeRoundedRect(-a / 2, -i / 2, a, i, 14),
-    d.lineStyle(1.2, X.goldLight, 0.55),
-    d.strokeRoundedRect(-a / 2 + 6, -i / 2 + 6, a - 12, i - 12, 9));
-  let h = e.add
-    .text(0, 1, G(r), { fontFamily: D, fontStyle: "900", fontSize: o + "px", color: X.goldText })
-    .setOrigin(0.5)
-    .setLetterSpacing(Math.round(o * 0.18))
-    .setShadow(0, 3, "#000000", 6, !1, !0);
+  let l = F(e, t, s, a, i, r, () => {}, "gold", { size: o });
+  l.zone.disableInteractive();
   return (
-    l.add([d, h]),
     l.setSize(a + 20, i + 20).setInteractive({ useHandCursor: !0 }),
     l.on("pointerdown", () => l.setScale(0.95)),
     l.on("pointerout", () => l.setScale(1)),
