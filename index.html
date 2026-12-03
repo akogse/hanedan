@@ -2788,6 +2788,15 @@ var $t = {
   "common.skip": "Atla",
   "opening.skip": "Geç",
   "opening.start": "Başla",
+  "donus.1": "Gözcü Tepesi Harabesi",
+  "donus.2": "Taşkın Çayırı",
+  "donus.3": "Donmuş Geçit",
+  "donus.4": "Yıkık Su Kemeri",
+  "donus.5": "Şimşek Sırtı",
+  "donus.6": "Buzlu Sazlık",
+  "donus.8": "Kızıl Pençe Limanı",
+  "donus.13": "Demirciler Kasabası",
+  "donus.16": "Kemik Ormanı",
   "opening.tap": "BAŞLAMAK İÇİN DOKUN",
   "common.close": "Kapat",
   "common.back": "Geri",
@@ -3878,6 +3887,15 @@ var Ls = {
   "common.continue": "Continue",
   "common.skip": "Skip",
   "opening.start": "Start",
+  "donus.1": "Watch Hill Ruins",
+  "donus.2": "Flooded Meadow",
+  "donus.3": "Frozen Pass",
+  "donus.4": "Broken Aqueduct",
+  "donus.5": "Thunder Ridge",
+  "donus.6": "Frozen Reeds",
+  "donus.8": "Redclaw Harbour",
+  "donus.13": "Smiths' Town",
+  "donus.16": "Bone Forest",
   "opening.skip": "Skip",
   "opening.tap": "TAP TO BEGIN",
   "common.close": "Close",
@@ -5654,33 +5672,28 @@ class Ze extends Phaser.Scene {
     }
     (this.tweens.add({ targets: this.stage, scale: 0.8, y: w / 2 - 90, duration: 900, ease: "Sine.InOut" }),
       this.embers());
-    let t = 380,
+    let t = 470,
       s = 92,
       a = this.add.container(T / 2, w - 128).setAlpha(0),
       i = this.add.graphics().setBlendMode(Phaser.BlendModes.ADD);
     for (let o = 0; o < 8; o++)
       (i.fillStyle(14196800, 0.05),
         i.fillRoundedRect(-t / 2 - o * 9, -s / 2 - o * 7, t + o * 18, s + o * 14, 26 + o * 4));
-    // açılışın eski süslü levhası: safir zemin, üst parlama, kalın altın çerçeve + iç ince çizgi, iki yanda altın ok uçları
-    let r = this.add.graphics();
-    (r.fillStyle(858168, 1),
-      r.fillRoundedRect(-t / 2, -s / 2, t, s, 18));
-    // üst parlama: yatay şeritlerle yumuşak geçiş (degrade üçgen köşegen iz bırakıyordu)
-    for (let k = 0, n = 14, hh = s * 0.55 - 4; k < n; k++)
-      (r.fillStyle(2771598, 0.9 * (1 - k / n)), k === 0 ? r.fillRoundedRect(-t / 2 + 4, -s / 2 + 4, t - 8, hh / n + 14, { tl: 14, tr: 14, bl: 0, br: 0 }) : r.fillRect(-t / 2 + 4, -s / 2 + 4 + (k * hh) / n, t - 8, hh / n + 0.5));
-    (r.lineStyle(4, 14200904, 1),
-      r.strokeRoundedRect(-t / 2, -s / 2, t, s, 18),
-      r.lineStyle(1.5, 16047248, 0.6),
-      r.strokeRoundedRect(-t / 2 + 8, -s / 2 + 8, t - 16, s - 16, 12),
-      r.fillStyle(14200904, 1));
-    for (let o of [-1, 1])
-      (r.fillTriangle(o * (t / 2 + 10), 0, o * (t / 2 + 30), -10, o * (t / 2 + 30), 10),
-        r.fillTriangle(o * (t / 2 + 30), -10, o * (t / 2 + 30), 10, o * (t / 2 + 50), 0));
-    // harf aralığı genel olarak kapalı; geniş aralığı harfler arasına ince boşlukla veriyoruz
-    let n = this.add
-      .text(0, 2, [...G(m("opening.start"))].join("\u2009\u2009"), { fontFamily: D, fontStyle: "700", fontSize: "46px", color: "#f4dc90" })
-      .setOrigin(0.5)
-      .setShadow(0, 3, "#000000", 8, !1, !0);
+    // açılışın tasarım düğmesi: zambaklı, safir taşlı altın levha (dugme_ana); yazı levhanın iç alanında ortada, geniş aralıklı büyük harf
+    let r, n;
+    if (M("dugme_ana")) {
+      r = this.add.image(0, 0, "dugme_ana");
+      r.setScale(560 / r.width);
+      let ic = r.displayHeight * (0.51 - 0.5);
+      n = this.add
+        .text(0, ic, [...G(m("opening.start"))].join("\u2009"), { fontFamily: D, fontStyle: "700", fontSize: "48px", color: "#f8e6a8" })
+        .setOrigin(0.5)
+        .setShadow(0, 3, "#000000", 8, !1, !0);
+      if (n.width > 560 * 0.56) n.setScale((560 * 0.56) / n.width);
+    } else {
+      r = F(this, 0, 0, t, s, m("opening.start"), () => {}, "gold", { size: 44 });
+      (r.zone.disableInteractive(), (n = this.add.zone(0, 0, 1, 1)));
+    }
     (a.add([i, r, n]),
       a.setSize(t + 100, s + 40).setInteractive({ useHandCursor: !0 }),
       this.tweens.add({ targets: a, alpha: 1, delay: 500, duration: 700 }),
@@ -10585,7 +10598,7 @@ function seferBolum(id) {
     hava: donus ? HAVA[hid] : null,
     tur,
     secimsiz,
-    nameKey: "stage." + hid,
+    nameKey: donus && [1, 2, 3, 4, 5, 6, 8, 13, 16].includes(hid) ? "donus." + hid : "stage." + hid,
     eventKey: donus ? "sefer." + tur + ".event" : $t["olay." + id] || Ka[Jt]?.["olay." + id] ? "olay." + id : "stage." + hid + ".event",
     get eventP() {
       return { yer: m("stage." + this.harita) };
@@ -10600,14 +10613,22 @@ function seferBolum(id) {
     playable: !0,
   };
 }
+// dönüş haritaları: dönüş ziyareti artık aynı yerin başka havası değil, yakınındaki yeni bir yer (yol ve yuvalar aynı düzende)
+const DONUS = [1, 2, 3, 4, 5, 6, 8, 13, 16];
+for (let h of DONUS) ((zt["harita_stage" + h + "_donus"] = "assets/harita_stage" + h + "_donus.webp"), (zt["harita_stage" + h + "_donus_kucuk"] = "assets/harita_stage" + h + "_donus_kucuk.webp"));
+function donusSahnesi(e) {
+  return !!e?.hava && !e.kizilay && DONUS.includes(e.harita ?? e.id);
+}
 function haritaTam(e) {
   if (e.kizilay && zt.harita_kizilay_tam) return "harita_kizilay_tam";
   let h = e.harita ?? e.id;
+  if (donusSahnesi(e)) return "harita_stage" + h + "_donus";
   return e.hava && zt["harita_stage" + h + "_" + e.hava] ? "harita_stage" + h + "_" + e.hava : "harita_stage" + h + "_tam";
 }
 function haritaKucuk(e) {
   if (e.kizilay && zt.harita_kizilay_kucuk) return "harita_kizilay_kucuk";
   let h = e.harita ?? e.id;
+  if (donusSahnesi(e)) return "harita_stage" + h + "_donus_kucuk";
   return e.hava && zt["harita_stage" + h + "_" + e.hava + "_kucuk"] ? "harita_stage" + h + "_" + e.hava + "_kucuk" : "harita_stage" + h + "_kucuk";
 }
 // hava sürümü görselleri: zt'ye eklenir (dosya adları harita_stageN_hava.webp)
@@ -12940,7 +12961,7 @@ class _s extends Phaser.Scene {
         let x = (i ? 1 : -1) * 290,
           y = -46,
           c = this.add.container(x, y),
-          kk = "harita_stage" + h + "_" + HAVA[h] + "_kucuk",
+          kk = DONUS.includes(h) ? "harita_stage" + h + "_donus_kucuk" : "harita_stage" + h + "_" + HAVA[h] + "_kucuk",
           wx0 = -KW / 2 + KW * 0.094,
           wx1 = -KW / 2 + KW * 0.908,
           wy0 = -KH / 2 + KH * 0.138,
@@ -12958,7 +12979,7 @@ class _s extends Phaser.Scene {
         {
           // kartın şeridi dar: orada hava yazar; yer adı kartın altında tam boy
           c.add(this.add.text(0, KH * 0.5 - KH * 0.13, G(m("hava." + HAVA[h])), { fontFamily: D, fontStyle: "700", fontSize: "30px", color: "#cfe2ff" }).setOrigin(0.5).setLetterSpacing(3));
-          c.add(sigdir(this.add.text(0, KH / 2 + 30, m("stage." + h), { fontFamily: D, fontStyle: "700", fontSize: "30px", color: "#f4dc90", stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5), 470));
+          c.add(sigdir(this.add.text(0, KH / 2 + 30, m((DONUS.includes(h) ? "donus." : "stage.") + h), { fontFamily: D, fontStyle: "700", fontSize: "30px", color: "#f4dc90", stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5), 470));
         }
         c.add(this.add.text(0, KH / 2 + 72, m("secim.bonus", { b: bonusYazi(YER_BONUS[h]) }), { ...z(24, "#f2d98a", "800"), align: "center" }).setOrigin(0.5));
         c.add(
@@ -17084,7 +17105,7 @@ class Rs extends Phaser.Scene {
   // düşmüş yer kavrulur (is, için için yanan kor, kül, duman); geri alma ve savunmada sis çöker; karşı saldırı yalnız havasıyla kalır
   savasIzi() {
     let st = this.stage;
-    if (!st.hava || st.kizilay) return;
+    if (!st.hava || st.kizilay || donusSahnesi(st)) return;
     let iz = st.tur === "dusen" ? "yanik" : st.tur === "savunma" || st.tur === "gerial" ? "sis" : null;
     if (!iz) return;
     let ef = (k) => (M("efekt_" + k) ? "efekt_" + k : k === "kivilcim" ? "kivilcim" : null);
@@ -19735,7 +19756,32 @@ class Os extends Phaser.Scene {
       for (let r of s.slice(1)) if (r.setDepth && r.depth < 401) r.setDepth(401);
     });
   }
-  dialogue(e) {
+  dialogue(e0) {
+    // uzun söz cümle sınırından sayfalara bölünür: her sayfa en çok iki satır, yazı hep aynı boyda kalır (küçültme yok)
+    let e = [];
+    {
+      let S = Math.min(1.64, (O - 40) / 1024),
+        WMAX = Math.min(1040, O - 60 - 474 * S - 60 + 30 * S),
+        olc = this.add.text(0, 0, "", { ...z(36, "#fff", "700"), wordWrap: { width: WMAX, useAdvancedWrap: !0 }, lineSpacing: 6 }),
+        tek = (str) => (olc.setText(str), olc.height),
+        iki = (olc.setText("A\nA"), olc.height);
+      for (let o of e0) {
+        let metin = m(o.key, { ...hk(), ...(this.b?.stage?.eventP ?? {}) });
+        if (tek(metin) <= iki + 2) {
+          e.push({ ...o, metin });
+          continue;
+        }
+        let cum = metin.match(/[^.!?…]+[.!?…]+["”’)]*\s*|[^.!?…]+$/g) ?? [metin],
+          parca = "";
+        for (let c of cum) {
+          let aday = parca + c;
+          if (parca && tek(aday.trim()) > iki + 2) (e.push({ ...o, metin: parca.trim() }), (parca = c));
+          else parca = aday;
+        }
+        if (parca.trim()) e.push({ ...o, metin: parca.trim() });
+      }
+      olc.destroy();
+    }
     return this.modal((t) => {
       let s = 0,
         a = this.add.container(0, 0),
@@ -19747,39 +19793,70 @@ class Os extends Phaser.Scene {
             h = s % 2 === 0,
             u = h ? 300 : O - 300;
           if (M("konusma_kutusu")) {
-            // hikâye kutusu telefonda okunur boyda: kutu %12 büyük, yazı 36
-            let K = Math.min(1.12, (O - 40) / 1500),
-              BW = 1500 * K,
-              BH = 424.8046875 * K,
-              g = (O - BW) / 2,
+            // ahenk: kutu yazıya göre biçilir. Metnin boyu satır sayısını, satır sayısı sütun genişliğini, o da kutunun boyunu belirler;
+            // kısa söz dar bir kutuda, uzun söz geniş kutuda durur. Kutu üç parçadır (portre halkası | uzayan şerit | kıvrımlı uç),
+            // süsler hiç gerilmez, yalnız ortadaki şerit uzar. Bütün grup ekranda ortalanır, yazı bloğu şeridin içinde iki eksende ortalanır.
+            let tx = this.textures.get("konusma_kutusu"),
+              src = tx.getSourceImage(),
+              f = src.width / 1024;
+            if (!tx.has("ks_sol")) (tx.add("ks_sol", 0, 0, 0, 330 * f, src.height), tx.add("ks_orta", 0, 330 * f, 0, 550 * f, src.height), tx.add("ks_sag", 0, 880 * f, 0, 144 * f, src.height));
+            let S = Math.min(1.64, (O - 40) / 1024),
+              BH = 290 * S,
               p = w - 74 - BH / 2,
-              y = h ? g + 220.5 * K : g + BW - 220.5 * K,
-              k = p - 13.6 * K;
-            if (l || M("kahraman_" + o.speaker + "_portre")) a.add(Ae(this, y, k, 128 * K, "kahraman_" + o.speaker + "_portre", he[o.speaker]?.color ?? 9075298));
-            else
-              (a.add(this.add.circle(y, k, 132 * K, 858168)),
-                a.add(this.add.text(y, k, "?", ge(110, "#f4dc90")).setOrigin(0.5)));
-            a.add(
-              this.add
-                .image(O / 2, p, "konusma_kutusu")
-                .setDisplaySize(BW, BH)
-                .setFlipX(!h),
-            );
-            // çevrilmiş kutuda sol üst kıvrım ismin ilk harfini örtüyordu
-            let v = h ? g + 435 * K : g + 150 * K,
-              R = 920 * K;
-            // ad ve metin bir blok: kutunun iç alanında (sayfa numarasının üstü) dikeyde ortalanır
-            let adT = this.add.text(v, 0, d, ge(38, "#f4dc90")).setShadow(0, 2, "#000", 6, !1, !0),
-              mt = kutu(ne(this, v, 0, m(o.key, { ...hk(), ...(this.b?.stage?.eventP ?? {}) }), R, 36, "#f2f3f8"), R, 132 * K, 28),
-              ic0 = p - 132 * K,
-              ic1 = p + 68 * K,
+              ust = p - BH / 2,
+              FS = 36,
+              metin = o.metin,
+              adT = this.add.text(0, 0, d, ge(38, "#f4dc90")).setShadow(0, 2, "#000", 6, !1, !0),
+              ic0 = ust + 80 * S + 8,
+              ic1 = ust + 212 * S - 8,
+              sayH = 30,
+              yaziH = ic1 - sayH - ic0 - adT.height - 6,
+              // tek satır ölçüsü ve satır yüksekliği
+              olcu = this.add.text(0, 0, metin, z(FS, "#fff", "700")),
+              tekW = olcu.width,
+              satH = olcu.height + 6,
+              Lmax = Math.max(1, Math.floor((yaziH + 6) / satH)),
+              WMAX = Math.min(1040, O - 60 - 474 * S - 60 + 30 * S),
+              W = WMAX;
+            olcu.destroy();
+            // en az satırla en derli toplu sütun: tek satır sığıyorsa tek satır, değilse satırları eşit doluluğa yakın böl
+            for (let n = 1; n <= Lmax + 1; n++) {
+              let aday = Math.ceil((tekW / n) * 1.1);
+              if (aday <= WMAX) {
+                W = aday;
+                break;
+              }
+            }
+            W = Math.min(WMAX, Math.max(W, adT.width, 380));
+            let mt = ne(this, 0, 0, metin, W, FS, "#f2f3f8");
+            // bölme sözcük kırılımıyla taşarsa sütunu biraz aç
+            for (let k = 0; k < 6 && mt.height > Lmax * satH && W < WMAX; k++) ((W = Math.min(WMAX, W * 1.08)), mt.setWordWrapWidth(W, !0));
+            if (mt.height > yaziH) kutu(mt, W, yaziH, 28);
+            let gercekW = Math.max(mt.displayWidth, adT.width),
+              ortaW = Math.max(240 * S, gercekW + 60 - 30 * S),
+              TW = 330 * S + ortaW + 144 * S,
+              x0 = (O - TW) / 2,
+              // yazı aralığı soldan yazıldı; sağ portreli kutuda ayna alınır
+              aI0 = x0 + 320 * S + 30,
+              aI1 = x0 + 330 * S + ortaW + 20 * S - 30;
+            if (!h) [aI0, aI1] = [x0 + TW - aI1 + x0, x0 + TW - aI0 + x0];
+            let kap = this.add.container(0, 0);
+            (kap.add(this.add.image(x0, p, "konusma_kutusu", "ks_sol").setOrigin(0, 0.5).setScale(S)),
+              kap.add(this.add.image(x0 + 330 * S, p, "konusma_kutusu", "ks_orta").setOrigin(0, 0.5).setDisplaySize(ortaW + 1, BH)),
+              kap.add(this.add.image(x0 + 330 * S + ortaW, p, "konusma_kutusu", "ks_sag").setOrigin(0, 0.5).setScale(S)));
+            if (!h) (kap.setScale(-1, 1), kap.setX(2 * x0 + TW));
+            let y = h ? x0 + 150 * S : x0 + TW - 150 * S,
+              k = ust + 145 * S;
+            if (l || M("kahraman_" + o.speaker + "_portre")) a.add(Ae(this, y, k, 87 * S, "kahraman_" + o.speaker + "_portre", he[o.speaker]?.color ?? 9075298));
+            else (a.add(this.add.circle(y, k, 90 * S, 858168)), a.add(this.add.text(y, k, "?", ge(110, "#f4dc90")).setOrigin(0.5)));
+            a.add(kap);
+            // blok: ad + metin, sütun şeridin içinde yatayda ortada, dikeyde sayfa satırının üstünde ortada
+            let bx = (aI0 + aI1) / 2 - gercekW / 2,
               bh = adT.height + 6 + mt.displayHeight,
-              by = (ic0 + ic1) / 2 - bh / 2;
-            (adT.setY(by), mt.setY(by + adT.height + 6));
-            (a.add(adT),
-              a.add(mt),
-              a.add(this.add.text(v + R, p + 92 * K, "▶", z(30, "#f4dc90")).setOrigin(1, 0.5)));
-            a.add(this.add.text(v + R / 2, p + 92 * K, `${s + 1} / ${e.length}`, Z(24, "#c9c2ae", 4)).setOrigin(0.5));
+              by = (ic0 + ic1 - sayH) / 2 - bh / 2;
+            (adT.setPosition(bx, by), mt.setPosition(bx, by + adT.height + 6), a.add(adT), a.add(mt));
+            a.add(this.add.text((aI0 + aI1) / 2, ic1 - sayH / 2 + 4, `${s + 1} / ${e.length}`, Z(24, "#c9c2ae", 4)).setOrigin(0.5));
+            a.add(this.add.text(aI1 + 6, ic1 - sayH / 2 + 4, "▶", z(28, "#f4dc90")).setOrigin(1, 0.5));
           } else {
             if (l || M("kahraman_" + o.speaker + "_portre")) a.add(Ae(this, u, w - 300, 140, "kahraman_" + o.speaker + "_portre", he[o.speaker]?.color ?? 9075298));
             else
@@ -19795,7 +19872,7 @@ class Os extends Phaser.Scene {
               g.strokeRoundedRect(f, w - 414, _, 238, 24),
               a.add(g),
               a.add(this.add.text(f + 40, w - 390, d, ge(36, "#f4dc90"))),
-              a.add(ne(this, f + 40, w - 336, m(o.key, hk()), _ - 80, 36)));
+              a.add(ne(this, f + 40, w - 336, o.metin, _ - 80, 36)));
           }
           if (!M("konusma_kutusu")) a.add(this.add.text(O / 2, w - 120, `${s + 1} / ${e.length}`, Z(26)).setOrigin(0.5));
         };
