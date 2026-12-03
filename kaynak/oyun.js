@@ -2709,6 +2709,13 @@ var $t = {
   "donus.4": "Yıkık Su Kemeri",
   "donus.5": "Şimşek Sırtı",
   "donus.6": "Buzlu Sazlık",
+  "donus.7": "Kervan Mezarlığı",
+  "donus.9": "Lav Yarığı",
+  "donus.10": "Devlerin Vadisi",
+  "donus.11": "Çanlı Manastır",
+  "donus.12": "Kuşatma Hendekleri",
+  "donus.14": "Kristal Uçurumlar",
+  "donus.15": "Kraliyet Bahçeleri",
   "donus.8": "Kızıl Pençe Limanı",
   "donus.13": "Demirciler Kasabası",
   "donus.16": "Kemik Ormanı",
@@ -3808,6 +3815,13 @@ var Ls = {
   "donus.4": "Broken Aqueduct",
   "donus.5": "Thunder Ridge",
   "donus.6": "Frozen Reeds",
+  "donus.7": "Caravan Graveyard",
+  "donus.9": "Lava Rift",
+  "donus.10": "Valley of Giants",
+  "donus.11": "Bell Monastery",
+  "donus.12": "Siege Trenches",
+  "donus.14": "Crystal Cliffs",
+  "donus.15": "Royal Gardens",
   "donus.8": "Redclaw Harbour",
   "donus.13": "Smiths' Town",
   "donus.16": "Bone Forest",
@@ -10513,7 +10527,7 @@ function seferBolum(id) {
     hava: donus ? HAVA[hid] : null,
     tur,
     secimsiz,
-    nameKey: donus && [1, 2, 3, 4, 5, 6, 8, 13, 16].includes(hid) ? "donus." + hid : "stage." + hid,
+    nameKey: donus ? "donus." + hid : "stage." + hid,
     eventKey: donus ? "sefer." + tur + ".event" : $t["olay." + id] || Ka[Jt]?.["olay." + id] ? "olay." + id : "stage." + hid + ".event",
     get eventP() {
       return { yer: m("stage." + this.harita) };
@@ -10529,7 +10543,7 @@ function seferBolum(id) {
   };
 }
 // dönüş haritaları: dönüş ziyareti artık aynı yerin başka havası değil, yakınındaki yeni bir yer (yol ve yuvalar aynı düzende)
-const DONUS = [1, 2, 3, 4, 5, 6, 8, 13, 16];
+const DONUS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
 for (let h of DONUS) ((zt["harita_stage" + h + "_donus"] = "assets/harita_stage" + h + "_donus.webp"), (zt["harita_stage" + h + "_donus_kucuk"] = "assets/harita_stage" + h + "_donus_kucuk.webp"));
 function donusSahnesi(e) {
   return !!e?.hava && !e.kizilay && DONUS.includes(e.harita ?? e.id);
@@ -17234,6 +17248,8 @@ class Rs extends Phaser.Scene {
       ["poison", 564, 996, 9502608],
       ["lightning", 1656, 984, 12088319],
     ];
+    // Kristal Uçurumlar (dönüş): resimde zehir yeşili kristaller sağ altta, şimşek sarısı sol altta; mabetler kristallerin üstüne oturur
+    if (donusSahnesi(this.stage) && (this.stage.harita ?? this.stage.id) === 14) ((e[2] = ["poison", 1656, 984, 9502608]), (e[3] = ["lightning", 564, 996, 16769126]));
     this.mabetler = e.map(([t, s, a, i]) => {
       let r = this.add.ellipse(s, a + 40, 270, 125).setStrokeStyle(11, i, 1).setDepth(a + 5),
         n = this.add.image(s, a + 40, "parcacik").setTint(i).setBlendMode(Phaser.BlendModes.ADD).setDepth(a + 4).setScale(9, 4.5).setAlpha(0.35),
