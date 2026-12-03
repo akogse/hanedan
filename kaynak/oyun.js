@@ -5576,10 +5576,26 @@ class Ze extends Phaser.Scene {
     for (let o = 0; o < 8; o++)
       (i.fillStyle(14196800, 0.05),
         i.fillRoundedRect(-t / 2 - o * 9, -s / 2 - o * 7, t + o * 18, s + o * 14, 26 + o * 4));
-    // menülerle aynı levha: pahlı ince altın çerçeve, safir zemin, Crimson Text yazı (dokunmayı dış kap alır)
-    let r = F(this, 0, 0, t, s, m("opening.start"), () => {}, "gold", { size: 44 });
-    r.zone.disableInteractive();
-    let n = this.add.zone(0, 0, 1, 1);
+    // açılışın eski süslü levhası: safir zemin, üst parlama, kalın altın çerçeve + iç ince çizgi, iki yanda altın ok uçları
+    let r = this.add.graphics();
+    (r.fillStyle(858168, 1),
+      r.fillRoundedRect(-t / 2, -s / 2, t, s, 18));
+    // üst parlama: yatay şeritlerle yumuşak geçiş (degrade üçgen köşegen iz bırakıyordu)
+    for (let k = 0, n = 14, hh = s * 0.55 - 4; k < n; k++)
+      (r.fillStyle(2771598, 0.9 * (1 - k / n)), k === 0 ? r.fillRoundedRect(-t / 2 + 4, -s / 2 + 4, t - 8, hh / n + 14, { tl: 14, tr: 14, bl: 0, br: 0 }) : r.fillRect(-t / 2 + 4, -s / 2 + 4 + (k * hh) / n, t - 8, hh / n + 0.5));
+    (r.lineStyle(4, 14200904, 1),
+      r.strokeRoundedRect(-t / 2, -s / 2, t, s, 18),
+      r.lineStyle(1.5, 16047248, 0.6),
+      r.strokeRoundedRect(-t / 2 + 8, -s / 2 + 8, t - 16, s - 16, 12),
+      r.fillStyle(14200904, 1));
+    for (let o of [-1, 1])
+      (r.fillTriangle(o * (t / 2 + 10), 0, o * (t / 2 + 30), -10, o * (t / 2 + 30), 10),
+        r.fillTriangle(o * (t / 2 + 30), -10, o * (t / 2 + 30), 10, o * (t / 2 + 50), 0));
+    // harf aralığı genel olarak kapalı; geniş aralığı harfler arasına ince boşlukla veriyoruz
+    let n = this.add
+      .text(0, 2, [...G(m("opening.start"))].join("\u2009\u2009"), { fontFamily: D, fontStyle: "700", fontSize: "46px", color: "#f4dc90" })
+      .setOrigin(0.5)
+      .setShadow(0, 3, "#000000", 8, !1, !0);
     (a.add([i, r, n]),
       a.setSize(t + 100, s + 40).setInteractive({ useHandCursor: !0 }),
       this.tweens.add({ targets: a, alpha: 1, delay: 500, duration: 700 }),
