@@ -3780,7 +3780,7 @@ var $t = {
   "enemy.necromancer": "Ölü Büyücü",
   "enemy.necromancer.desc": "Durmadan yeni iskeletler kaldırır. Önce onu indir.",
   "enemy.iceTroll": "Buz Trolü",
-  "enemy.iceTroll.desc": "Yaraları kendiliğinden kapanır. Buzdan etkilenmez.",
+  "enemy.iceTroll.desc": "Yaraları kendiliğinden kapanır; ateş ya da yakın dövüş bunu durdurur. Buzdan etkilenmez.",
   "enemy.runeGuard": "Rünlü Muhafız",
   "enemy.runeGuard.desc": "Büyüye çok dayanıklı; rün kalkanıyla yakınındakileri korur.",
   "enemy.varholKnight": "Varhol Şövalyesi",
@@ -4864,7 +4864,7 @@ var Ls = {
   "enemy.necromancer": "Necromancer",
   "enemy.necromancer.desc": "Keeps raising skeletons. Kill it first.",
   "enemy.iceTroll": "Ice Troll",
-  "enemy.iceTroll.desc": "Its wounds close on their own. Immune to ice.",
+  "enemy.iceTroll.desc": "Its wounds close on their own unless it burns or is locked in melee. Immune to ice.",
   "enemy.runeGuard": "Rune Guard",
   "enemy.runeGuard.desc": "Highly magic-resistant; its runes shield nearby allies.",
   "enemy.varholKnight": "Varhol Knight",
@@ -12582,10 +12582,48 @@ class _s extends Phaser.Scene {
     this.closeModal();
     let t = Tt(this, 0.55, () => this.closeModal());
     ((this.modal = [t, ...e()]), this.modal.forEach((s, a) => s.setDepth?.(100 + a)));
+    this.pencereSigdir();
+    // pencere açıkken alt menü ve sağ sütun gizlenir (pencereyle yarışmasın, çerçeveler üst üste binmesin); üst çubuk kalır
+    this.gizliArayuz = this.children.list.filter((o) => o.depth >= 55 && o.depth < 100 && o.visible && o.alpha > 0.05 && !this.modal.includes(o) && o.getBounds && o.getBounds().y > 180);
+    for (let o of this.gizliArayuz) o.setVisible(!1);
+  }
+  // pencere (başlık şeridinin tacı dahil) üst çubuğun altında boşluk bırakarak ekrana sığar; gerekirse orantılı küçülür
+  pencereSigdir() {
+    let par = this.modal.slice(1).filter((o) => o.getBounds && o.visible !== !1);
+    if (!par.length) return;
+    let tam = par.some((o) => {
+      let b = o.getBounds();
+      return o.type === "Image" && b.width >= T * 0.9 && b.height >= w * 0.9;
+    });
+    if (tam) return;
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (let o of par) {
+      let b = o.getBounds();
+      if (b.width >= T * 0.9 && b.height >= w * 0.9) continue;
+      ((x0 = Math.min(x0, b.x)), (y0 = Math.min(y0, b.y)), (x1 = Math.max(x1, b.right)), (y1 = Math.max(y1, b.bottom)));
+    }
+    if (x1 <= x0) return;
+    let UST = 172,
+      ALT = w - 16,
+      SOL = Ke + 16,
+      SAG = T - Ke - 16;
+    if (y0 >= UST && y1 <= ALT && x0 >= SOL && x1 <= SAG) return;
+    let k = Math.min(1, (ALT - UST) / (y1 - y0), (SAG - SOL) / (x1 - x0)),
+      cx = (x0 + x1) / 2,
+      cy = (y0 + y1) / 2,
+      hx = T / 2,
+      hy = (UST + ALT) / 2;
+    for (let o of par) {
+      let b = o.getBounds();
+      if (b.width >= T * 0.9 && b.height >= w * 0.9) continue;
+      (o.setScale?.(o.scaleX * k, o.scaleY * k), o.setPosition?.(hx + (o.x - cx) * k, hy + (o.y - cy) * k));
+    }
   }
   closeModal() {
     for (let e of this.modal) e.destroy();
     this.modal = [];
+    for (let o of this.gizliArayuz ?? []) o.active && o.setVisible(!0);
+    this.gizliArayuz = [];
     // açılan pencerenin ağır görselleri yalnız o pencere kapanınca bırakılır
     if (this.agirAcik) sayfaBirak(this, this.agirAcik);
     ((this.agirAcik = this.agirYeni ?? null), (this.agirYeni = null));
@@ -14300,8 +14338,9 @@ class ws {
     if (t.burnT > 0) this.scene.combat.tickDamage(this, t.burnDps * e, "fire");
     if (t.poisonT > 0) this.scene.combat.tickDamage(this, t.poisonDps * e, "poison");
     if (!this.alive) return;
-    if (this.elite === "regen" && this.hp < this.maxHp) this.hp = Math.min(this.maxHp, this.hp + this.maxHp * 0.02 * e);
-    if (this.def.regen && this.hp < this.maxHp && t.burnT <= 0) this.hp = Math.min(this.maxHp, this.hp + this.maxHp * this.def.regen * e);
+    // yakın dövüşte (askerle kilitliyken) yenilenme durur: asker-trol kilitlenmesi sonsuza dek sürmesin
+    if (this.elite === "regen" && this.hp < this.maxHp && !this.blockedBy) this.hp = Math.min(this.maxHp, this.hp + this.maxHp * 0.02 * e);
+    if (this.def.regen && this.hp < this.maxHp && t.burnT <= 0 && !this.blockedBy) this.hp = Math.min(this.maxHp, this.hp + this.maxHp * this.def.regen * e);
     if (this.def.boss?.phases) {
       let l = this.def.boss.phases[this.faz ?? 0];
       if (l !== void 0 && this.hp / this.maxHp < l) ((this.faz = (this.faz ?? 0) + 1), this.scene.bossFaz(this));

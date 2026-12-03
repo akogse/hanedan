@@ -26,7 +26,8 @@ window.susDenetle = function (keys, secenek = {}) {
     // ekran koordinatı (oyun birimi): kamera görüş alanı + yakınlaştırma
     const ekran = (x, y) => ({ x: cam.x + (x - cam.worldView.x) * cam.zoom, y: cam.y + (y - cam.worldView.y) * cam.zoom });
     const gorseller = [];
-    let karartma = null;
+    let karartma = null,
+      ortu = -1e9;
     const gez = (o, kok, gorunur = true) => {
       if (!o || !o.visible || (o.alpha ?? 1) < 0.25) return;
       if (o.type === "Rectangle" && o.width >= 3000 && (o.fillAlpha ?? 0) >= 0.3 && !o.parentContainer) karartma = karartma && karartma.depth >= o.depth ? karartma : o;
@@ -35,17 +36,23 @@ window.susDenetle = function (keys, secenek = {}) {
         const w0 = o.displayWidth * Math.abs(m.scaleX / (o.scaleX || 1)), h0 = o.displayHeight * Math.abs(m.scaleY / (o.scaleY || 1));
         const sol = m.tx - w0 * o.originX, ust = m.ty - h0 * o.originY;
         const p = ekran(sol, ust), z = cam.zoom;
+        // harita dünyası (kamerayla kayan kök) arayüz değildir
+        if (!pencereAcik && sc.scene.key === "Map" && !(kok.depth >= 50)) return;
         const r = { o, kok, key: o.texture.key, x: p.x, y: p.y, w: w0 * z, h: h0 * z, flipX: o.flipX, aci: Math.abs(m.rotation) > 0.02 };
-        // tam ekran zeminler ve harita dünyası dışarıda
+        // tam ekran zeminler ve harita dünyası dışarıda; opak tam ekran görsel altındakileri örter
+        if (r.w >= W * 0.9 && r.h >= H * 0.9 && (o.alpha ?? 1) > 0.9) ortu = Math.max(ortu, kok.depth ?? 0);
         if (r.w < W * 0.7 && r.h < H * 0.7 && r.w > 6 && r.h > 6) gorseller.push(r);
       }
       if (o.list) for (const c of o.list) gez(c, kok);
     };
-    const kokler = Array.isArray(sc.modal) && sc.modal.length ? sc.modal : sc.children.list;
+    // pencere açıkken: pencere + üst çubuk gibi sabit arayüz (derinlik ≥ 50) birlikte denetlenir (taç sayaçlara değmesin)
+    const pencereAcik = Array.isArray(sc.modal) && sc.modal.length;
+    const kokler = pencereAcik ? [...sc.modal, ...sc.children.list.filter((o) => !sc.modal.includes(o) && o.depth >= 50 && o.depth < 300)] : sc.children.list;
     for (const o of kokler) {
       if (secenek.dunyaHaric && sc.scene.key === "Battle") continue;
       gez(o, o);
     }
+    for (let i = gorseller.length - 1; i >= 0; i--) if ((gorseller[i].kok.depth ?? 0) < ortu) gorseller.splice(i, 1);
     const opak = (r, x, y) => {
       const A = alfa(r.o);
       if (!A) return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
