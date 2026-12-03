@@ -2157,6 +2157,16 @@ var zt = {
     ses_kahraman_velmora_saldiri: "ses/ses_kahraman_velmora_saldiri.mp3",
     simsek: "ses/simsek.mp3",
     gok_gurultusu: "ses/gok_gurultusu.mp3",
+    kale_darbe: "ses/kale_darbe.mp3",
+    mektup_belir: "ses/mektup_belir.mp3",
+    sayfa_cevir: "ses/sayfa_cevir.mp3",
+    kahraman_katilim: "ses/kahraman_katilim.mp3",
+    rekor: "ses/rekor.mp3",
+    perde_acilis: "ses/perde_acilis.mp3",
+    odul_kart: "ses/odul_kart.mp3",
+    ortam_firtina: "ses/ortam_firtina.mp3",
+    ortam_gece: "ses/ortam_gece.mp3",
+    ortam_kis: "ses/ortam_kis.mp3",
     spell_anvilStrike: "ses/spell_anvilStrike.mp3",
     spell_elementStorm: "ses/spell_elementStorm.mp3",
     spell_forgeFire: "ses/spell_forgeFire.mp3",
@@ -5249,7 +5259,12 @@ function sesDegistir(e) {
   if (e === "music") {
     Ee.music = Ee.music > 0 ? 0 : 0.6;
     for (let t of [...Object.values(Le), ...(nt ? [nt] : [])]) if (t) t.setVolume(Ee.music);
-  } else Ee.sfx = Ee.sfx > 0 ? 0 : 0.8;
+  } else {
+    Ee.sfx = Ee.sfx > 0 ? 0 : 0.8;
+    // savaştaki hava ortamı ses ayarını izler
+    let os = ke?.scene.isActive("Battle") ? ke.scene.getScene("Battle").ortamSes : null;
+    if (os?.isPlaying !== void 0) Ee.sfx > 0 ? (os.isPlaying || os.play(), os.setVolume(Ee.sfx * 0.45)) : os.setVolume(0);
+  }
   sesKaydet();
 }
 function Ys(e) {
@@ -11528,7 +11543,7 @@ class _s extends Phaser.Scene {
       key = "kh_tam_" + h,
       def = he[h];
     if (zt[key] && !this.textures.exists(key)) return void sayfaIste(this, [key], () => this.katilimKontrol());
-    ((P().katilan ??= []).push(h), j(), V("muhur"));
+    ((P().katilan ??= []).push(h), j(), Ie("kahraman_katilim", "muhur", { volume: 0.9 }));
     this.openModal(() => {
       let PW = 1400,
         PH = 760,
@@ -11673,7 +11688,7 @@ class _s extends Phaser.Scene {
           let y = r + x;
           if (y < 0 || y >= s.length || cevriliyor) return;
           cevriliyor = !0;
-          V("ui_tik");
+          Ie("sayfa_cevir", "ui_tik", { volume: 0.9 });
           let [sx, sy] = f(0.5, 0.5),
             PWp = 1920 * h * 0.405,
             PHp = 1080 * h * 0.8,
@@ -16811,6 +16826,16 @@ class Rs extends Phaser.Scene {
       (pt = null),
       Ns("muzik_stage" + e.id), (this.paths = e.paths.map((r) => new ks(r))));
     this.time.delayedCall(400, () => Ie("bolum_baslangic", "wave", { volume: 0.8 }));
+    // hava ortamı: fırtınada yağmur ve rüzgâr, gecede cırcır ve baykuş, kışta uğuldayan rüzgâr; müziğin altında, kısık
+    {
+      let ok = { firtina: "ortam_firtina", gece: "ortam_gece", kis: "ortam_kis" }[e.kizilay ? "" : e.hava];
+      if (ok && this.cache.audio.exists(ok) && !Ee.muted) {
+        let os = this.sound.add(ok, { loop: !0, volume: 0 });
+        (os.play(), this.tweens.add({ targets: os, volume: Ee.sfx * 0.45, duration: 2500 }));
+        this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => (os.stop(), os.destroy()));
+        this.ortamSes = os;
+      }
+    }
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       let r = [...(this.yuklenen ?? []), ...(this.kuleYuk ?? []), ...Object.keys(et).filter((k) => k.startsWith("kule_"))];
       this.time.delayedCall ? sayfaBirak(this, r) : 0;
@@ -18006,6 +18031,7 @@ class Rs extends Phaser.Scene {
   kaleDarbe(e) {
     let t = this.kapi(e.pathIndex),
       s = e.boss ? 2.2 : 1;
+    V("kale_darbe", { volume: e.boss ? 1 : 0.75, minGapMs: 220 });
     this.cameras.main.shake(e.boss ? 420 : 200, 0.0035 * s);
     let a = this.add.image(t.x, t.y - 40, "parcacik").setTint(16733986).setDepth(t.y + 70).setBlendMode(Phaser.BlendModes.ADD);
     (a.setScale(3), this.tweens.add({ targets: a, scale: 9 * s, alpha: 0, duration: 380, onComplete: () => a.destroy() }));
@@ -20438,7 +20464,7 @@ class Os extends Phaser.Scene {
           kart.add(sigdir(this.add.text(0, kh * 0.5 + 10, ad, { ...z(22, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5, 0), KA - 8));
         } else (kart.add(C(this, 0, -20, ik, 0.75)), kart.add(this.add.text(0, 30, yz, z(22)).setOrigin(0.5)));
         (kart.setScale(0, 1), o.add(kart));
-        this.tweens.add({ targets: kart, scaleX: 1, delay: 1500 + k * 220, duration: 320, ease: "Back.Out" });
+        this.tweens.add({ targets: kart, scaleX: 1, delay: 1500 + k * 220, duration: 320, ease: "Back.Out", onStart: () => V("odul_kart", { volume: 0.7, minGapMs: 120 }) });
       });
       // --- sağ: kahraman ve deneyim çubuğu ---
       let HX = 250,
