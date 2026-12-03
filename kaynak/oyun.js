@@ -2728,7 +2728,7 @@ var $t = {
   "identity.youngRuler.tag": "İntikam",
   "intro.toBattle": "Savaşa Başla",
   "intro.chooseHero": "Konseyden bir kahraman seç",
-  "intro.heroNote": "Kahramanını her bölümden önce değiştirebilirsin.",
+  "intro.heroNote": "İlk yoldaşını seç. Diğerleri sefer boyunca saflarına katılacak.",
   "map.treasure": "Krallık Hazinesi",
   "map.diamonds": "Elmas",
   "map.sovereignty": "Hükümdarlık Puanı",
@@ -3819,7 +3819,7 @@ var Ls = {
   "identity.youngRuler.tag": "Avenged",
   "intro.toBattle": "To Battle",
   "intro.chooseHero": "Choose a hero from the council",
-  "intro.heroNote": "You can switch heroes before every stage.",
+  "intro.heroNote": "Choose your first companion. The others will join you along the campaign.",
   "map.treasure": "Royal Treasury",
   "map.diamonds": "Diamonds",
   "map.sovereignty": "Sovereignty Points",
@@ -16960,6 +16960,37 @@ class Rs extends Phaser.Scene {
     };
     this.time.delayedCall(5000 + Math.random() * 4000, cak);
   }
+  // ara çözüm (yeni haritalar gelene dek): dönüş ziyaretinde havanın üstüne savaşın izi biner, aynı yer ikinci kez başka görünür
+  // düşmüş yer kavrulur (is, için için yanan kor, kül, duman); geri alma ve savunmada sis çöker; karşı saldırı yalnız havasıyla kalır
+  savasIzi() {
+    let st = this.stage;
+    if (!st.hava || st.kizilay) return;
+    let iz = st.tur === "dusen" ? "yanik" : st.tur === "savunma" || st.tur === "gerial" ? "sis" : null;
+    if (!iz) return;
+    let ef = (k) => (M("efekt_" + k) ? "efekt_" + k : k === "kivilcim" ? "kivilcim" : null);
+    if (iz === "yanik") {
+      this.add.rectangle(0, 0, re, ue, 3808268, 0.5).setOrigin(0).setDepth(-990).setBlendMode(Phaser.BlendModes.MULTIPLY);
+      // yer yer sönmemiş korlar: küçük kümeler hâlinde, zemine yapışık; dış hale kızıl, çekirdek sarı
+      let bos = (x, y) => st.buildSpots.every((o) => Math.hypot(o.x - x, o.y - y) > 170);
+      for (let k = 0, den = 0; k < 7 && den < 200; den++) {
+        let cx = 160 + Math.random() * (re - 320),
+          cy = 160 + Math.random() * (ue - 320);
+        if (!bos(cx, cy)) continue;
+        k++;
+        for (let q = 0; q < 4; q++) {
+          let x = cx + (Math.random() - 0.5) * 90,
+            y = cy + (Math.random() - 0.5) * 50,
+            hale = this.add.image(x, y, "parcacik").setTint(14692390).setBlendMode(Phaser.BlendModes.ADD).setDepth(-980).setScale(1.3 + Math.random()).setAlpha(0.3),
+            oz = this.add.image(x, y, "parcacik").setTint(16768384).setBlendMode(Phaser.BlendModes.ADD).setDepth(-979).setScale(0.35 + Math.random() * 0.25).setAlpha(0.7);
+          this.tweens.add({ targets: [hale, oz], alpha: "*=0.45", yoyo: !0, repeat: -1, duration: 500 + Math.random() * 900, delay: Math.random() * 900, ease: "Sine.InOut" });
+        }
+      }
+      for (let [k, a, i, r] of [["kul_tanesi", 30, "fall", 9211020], ["kivilcim", 16, "rise", 16740390], ["duman_bulutu", 6, "smoke", 3355443]]) this.ortamKatman(ef(k), a, i, r);
+    } else {
+      this.add.rectangle(0, 0, re, ue, 1845312, 0.2).setOrigin(0).setDepth(-990).setBlendMode(Phaser.BlendModes.MULTIPLY);
+      this.ortamKatman(ef("sis_seridi"), 6, "fog", 13161702);
+    }
+  }
   ortamKur() {
     this.bulutGolgesi();
     let e = this.stage.harita ?? this.stage.id,
@@ -16986,6 +17017,7 @@ class Rs extends Phaser.Scene {
     if (hv) t = hv;
     if (t) for (let [s, a, i, r] of t) this.ortamKatman(M("efekt_" + s) ? "efekt_" + s : s === "kivilcim" ? "kivilcim" : null, a, i, r);
     if (this.stage.hava === "firtina") this.simsekCak();
+    this.savasIzi();
     let s = {
       9: [[816, 210], [1692, 300], [444, 984], [1920, 1104]],
       13: [[750, 910], [1054, 874], [920, 900], [350, 80]],
