@@ -5076,6 +5076,17 @@ function rakamOlcu(ctx, g) {
     alt = y ? y[1] : m[6];
   return { m, hD, alt, gw: m[4] * hD * k, gh: m[5] * hD * k, adv: m[4] * hD * k * 0.9 + fs * RAKAM_ARA };
 }
+var RAKAM_KONTUR = !0,
+  rakamSil = {};
+function rakamSiluet(renk) {
+  if (!rakamImg || typeof renk !== "string") return null;
+  if (rakamSil[renk]) return rakamSil[renk];
+  let cv = document.createElement("canvas");
+  ((cv.width = rakamImg.width), (cv.height = rakamImg.height));
+  let x = cv.getContext("2d");
+  (x.drawImage(rakamImg, 0, 0), (x.globalCompositeOperation = "source-in"), (x.fillStyle = renk), x.fillRect(0, 0, cv.width, cv.height));
+  return (rakamSil[renk] = cv);
+}
 function rakamTuval(ctx, yaziNesnesi) {
   if (ctx._rakam) return;
   ctx._rakam = !0;
@@ -5098,6 +5109,14 @@ function rakamTuval(ctx, yaziNesnesi) {
         continue;
       }
       let o = rakamOlcu(ctx, p.g);
+      // konturlu yazıda (hasar sayıları gibi) rakamın altına yazının kendi kontur renginde ince bir siluet
+      if (kontur && RAKAM_KONTUR && ctx.lineWidth > 0) {
+        let sil = rakamSiluet(ctx.strokeStyle),
+          r = Math.max(1, ctx.lineWidth * 0.32),
+          gx = cx + (o.adv - o.gw) / 2,
+          gy = y + o.alt * o.hD - o.gh;
+        if (sil) for (let a = 0; a < 8; a++) ctx.drawImage(sil, o.m[0], o.m[1], o.m[2], o.m[3], gx + Math.cos((a * Math.PI) / 4) * r, gy + Math.sin((a * Math.PI) / 4) * r, o.gw, o.gh);
+      }
       if (!kontur && kay) ctx.drawImage(kay, o.m[0], o.m[1], o.m[2], o.m[3], cx + (o.adv - o.gw) / 2, y + o.alt * o.hD - o.gh, o.gw, o.gh);
       cx += o.adv;
     }
