@@ -2598,6 +2598,7 @@ function saniyeK() {
 // sayaç rakamları: dökme altın (üstte açık krem, ortada altın, altta bronz), koyu kahve kenar ve gölge.
 // renk verilirse aynı yapı o rengin tonlarıyla kurulur (hasar sayıları için)
 function altinRakam(t, renk) {
+  t._rakamRenk = renk || "#f2c45a";
   let c = Phaser.Display.Color,
     ana = c.HexStringToColor(renk || "#f2c45a"),
     ac = ana.clone().lighten(32),
@@ -4890,6 +4891,121 @@ function G(e) {
   for (let a of YABANCI_AD) t = t.split(a.toLocaleUpperCase("tr-TR")).join(a.toUpperCase());
   return t;
 }
+// ===== Hanedan rakamları: oyuncunun gördüğü her rakam derin kabartmalı altın rakam setinden çizilir =====
+// Atlas: assets/rakamlar_altin.webp (her karakter kendi görünür sınırından, kenar ve gölgesi dahil kırpıldı).
+// Ölçüler rakam yüksekliği birimindedir: [atlasX, atlasY, atlasW, atlasH, genişlik, yükseklik, tabanAltı]
+// Uygulama: metin nesnesinin kendi tuvalinde, yazı tipiyle aynı satırda; yazı (ve erişilebilir metin) değişmez,
+// yalnız rakam ve rakama bağlı işaretler (/ % + − × : . ,) çizimde altın kabartmayla değiştirilir.
+// işaretlerin dizgi yeri: [ölçek, alt kenarın taban çizgisine uzaklığı (rakam boyu cinsinden; eksi = yukarı)]
+// % ve / rakam boyuna yakın tabanda; + × − rakam ortasında; : tabanda; , tabanın altına iner
+const RAKAM_YER = { "%": [1.26, 0], "/": [1.42, 0.05], "+": [1, -0.13], "×": [1, -0.13], "−": [1, -0.32], ":": [1, 0], ".": [1, 0], ",": [1, 0.12] };
+const RAKAM = {"0": [4, 4, 149, 176, 0.8278, 0.9778, 0.0078], "1": [157, 4, 110, 179, 0.6111, 0.9944, 0.0], "2": [271, 4, 146, 180, 0.8111, 1.0, -0.0062], "3": [421, 4, 141, 183, 0.7833, 1.0167, 0.0125], "4": [566, 4, 154, 179, 0.8556, 0.9944, -0.0125], "5": [724, 4, 146, 180, 0.8111, 1.0, 0.0], "6": [874, 4, 145, 182, 0.8056, 1.0111, 0.0078], "7": [1023, 4, 147, 178, 0.8167, 0.9889, -0.0109], "8": [1174, 4, 143, 181, 0.7944, 1.0056, 0.0047], "9": [1321, 4, 146, 180, 0.8111, 1.0, 0.0], "/": [1471, 4, 96, 131, 0.5333, 0.7278, 0.0968], "%": [1571, 4, 134, 123, 0.7444, 0.6833, 0.0718], "+": [1709, 4, 108, 107, 0.6, 0.5944, 0.0203], "−": [1821, 4, 100, 38, 0.5556, 0.2111, -0.1811], "×": [1925, 4, 109, 106, 0.6056, 0.5889, 0.0094], ":": [2038, 4, 49, 106, 0.2722, 0.5889, 0.0062], ".": [2091, 4, 53, 51, 0.2944, 0.2833, 0.0], ",": [2148, 4, 58, 74, 0.3222, 0.4111, 0.0859]},
+  RAKAM_BOY = 0.68, // rakam yüksekliği / yazı boyu (Crimson Text rakam yüksekliğine eş)
+  RAKAM_ARA = 0.03; // rakamlar arası pay (yazı boyu oranı)
+var rakamImg = null,
+  rakamRenkli = {};
+function rakamYukle() {
+  return new Promise((ok) => {
+    let im = new Image();
+    im.onload = () => ((rakamImg = im), ok());
+    im.onerror = () => ok();
+    im.src = "assets/rakamlar_altin.webp";
+  });
+}
+// renk anlamı korunur: altın, krem, beyaz ve kahve tonlar altın kalır; kızıl (kritik), yeşil (iyileşme), mavi (elmas,
+// deneyim) ve mor yazılarda kabartma o renge boyanır
+function rakamKaynak(renk) {
+  if (!rakamImg) return null;
+  if (!renk || typeof renk !== "string") return rakamImg;
+  let c = Phaser.Display.Color.ValueToColor(renk);
+  if (!c) return rakamImg;
+  let h = c.h * 360,
+    sat = c.s,
+    l = c.v;
+  if (sat < 0.28 || (h >= 20 && h <= 66) || l < 0.3) return rakamImg;
+  let k = renk.toLowerCase();
+  if (rakamRenkli[k]) return rakamRenkli[k];
+  let cv = document.createElement("canvas");
+  ((cv.width = rakamImg.width), (cv.height = rakamImg.height));
+  let x = cv.getContext("2d");
+  x.drawImage(rakamImg, 0, 0);
+  // renk kipi: altının ışık-gölge (parlaklık) değerleri korunur, ton ve doygunluk anlam rengine geçer
+  x.globalCompositeOperation = "color";
+  ((x.fillStyle = renk), x.fillRect(0, 0, cv.width, cv.height));
+  x.globalCompositeOperation = "destination-in";
+  x.drawImage(rakamImg, 0, 0);
+  return (rakamRenkli[k] = cv);
+}
+// satırı parçalara ayırır: rakamlar ve rakama bağlı işaretler altın, geri kalan yazı tipi
+function rakamParca(str) {
+  let out = [],
+    yazi = "",
+    d = (c) => c >= "0" && c <= "9",
+    harf = (c) => !!c && /[A-Za-zÇĞİÖŞÜçğıöşü]/.test(c),
+    onceki = (i) => {
+      for (let j = i - 1; j >= 0; j--) if (str[j] !== " ") return str[j];
+      return "";
+    },
+    sonraki = (i) => {
+      for (let j = i + 1; j < str.length; j++) if (str[j] !== " ") return str[j];
+      return "";
+    };
+  for (let i = 0; i < str.length; i++) {
+    let c = str[i],
+      g = null;
+    if (d(c)) g = c;
+    else if ((c === "." || c === "," || c === ":") && d(str[i - 1]) && d(str[i + 1])) g = c;
+    else if (c === "/" && d(onceki(i)) && d(sonraki(i))) g = "/";
+    else if (c === "%" && (d(str[i + 1]) || d(str[i - 1]))) g = "%";
+    else if ((c === "+" || c === "-" || c === "−") && d(str[i + 1]) && !harf(str[i - 1]) && !d(str[i - 1])) g = c === "+" ? "+" : "−";
+    else if (c === "×" && (d(str[i + 1]) || d(str[i - 1]))) g = "×";
+    if (g) (yazi && out.push(yazi), (yazi = ""), out.push({ g }));
+    else yazi += c;
+  }
+  if (yazi) out.push(yazi);
+  return out;
+}
+function rakamVar(str) {
+  return rakamImg && /[0-9]/.test(str);
+}
+function rakamOlcu(ctx, g) {
+  let fs = parseFloat((/(\d+(?:\.\d+)?)px/.exec(ctx.font) || [0, 30])[1]),
+    hD = fs * RAKAM_BOY,
+    m = RAKAM[g],
+    y = RAKAM_YER[g],
+    k = y ? y[0] : 1,
+    alt = y ? y[1] : m[6];
+  return { m, hD, alt, gw: m[4] * hD * k, gh: m[5] * hD * k, adv: m[4] * hD * k * 0.9 + fs * RAKAM_ARA };
+}
+function rakamTuval(ctx, yaziNesnesi) {
+  if (ctx._rakam) return;
+  ctx._rakam = !0;
+  let olc = ctx.measureText.bind(ctx),
+    dol = ctx.fillText.bind(ctx),
+    kon = ctx.strokeText.bind(ctx);
+  ctx.measureText = (str) => {
+    if (!rakamVar(str)) return olc(str);
+    let w = 0;
+    for (let p of rakamParca(str)) w += typeof p === "string" ? olc(p).width : rakamOlcu(ctx, p.g).adv;
+    return { width: w };
+  };
+  let ciz = (str, x, y, kontur) => {
+    if (!rakamVar(str)) return kontur ? kon(str, x, y) : dol(str, x, y);
+    let cx = x,
+      kay = kontur ? null : rakamKaynak(ctx._rakamRenk);
+    for (let p of rakamParca(str)) {
+      if (typeof p === "string") {
+        (kontur ? kon(p, cx, y) : dol(p, cx, y), (cx += olc(p).width));
+        continue;
+      }
+      let o = rakamOlcu(ctx, p.g);
+      if (!kontur && kay) ctx.drawImage(kay, o.m[0], o.m[1], o.m[2], o.m[3], cx + (o.adv - o.gw) / 2, y + o.alt * o.hD - o.gh, o.gw, o.gh);
+      cx += o.adv;
+    }
+  };
+  ctx.fillText = (str, x, y) => ciz(str, x, y, !1);
+  ctx.strokeText = (str, x, y) => ciz(str, x, y, !0);
+}
 // metin güvenliği: yok edilmiş metne yazılmaz; harf aralığı ve dikey pay ayarı (aşağıda)
 (function () {
   let T0 = Phaser.GameObjects.Text.prototype,
@@ -4897,6 +5013,8 @@ function G(e) {
   let ut = T0.updateText;
   T0.updateText = function () {
     if (!this.canvas || !this.scene || !this.frame?.source) return this;
+    // altın rakamlar: tuval bir kez sarılır; rakam rengi (kritik, iyileşme vb.) nesnenin yazı renginden okunur
+    if (this.context && rakamImg) (rakamTuval(this.context), (this.context._rakamRenk = this._rakamRenk ?? this.style.color));
     // Crimson Text bitişik harf aralığı (kerning) kullanır: Phaser harf aralığı verilince harfleri tek tek, aralıksız
     // genişlikle çizip son harfleri kırpıyordu ("SANDIĞI" → "SANDIĞ"). Harf aralığı kapalı; İ noktası ve Ş çengeli
     // kesilmesin diye üst ve altta küçük pay
@@ -8172,14 +8290,15 @@ class ls extends Phaser.Scene {
   }
 }
 async function Ua() {
+  let rk = rakamYukle();
   let e = document.fonts;
-  if (!e) return;
+  if (!e) return void (await rk);
   let t = [
     "400 30px 'Crimson Text'",
     "700 30px 'Crimson Text'",
     "600 30px 'Crimson Text'",
   ].map((s) => e.load(s, "ĞğŞşİıÇçÖöÜü").catch(() => null));
-  await Promise.race([Promise.all(t), new Promise((s) => setTimeout(s, 2500))]);
+  await Promise.race([Promise.all([...t, rk]), new Promise((s) => setTimeout(s, 2500))]);
 }
 var he = {
     aldric: {
