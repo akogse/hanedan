@@ -11691,6 +11691,8 @@ class _s extends Phaser.Scene {
       this.input.on("wheel", (e, t, s, a) => this.setScroll(this.scroll + (Math.abs(s) > Math.abs(a) ? s : a))));
   }
   update(e, t) {
+    // pencere içeriği sonradan çizilebilir (sekme, geç yüklenen görsel): birkaç karede bir yeniden sığdırılır
+    if (this.modal?.length && ((this._sigS = (this._sigS ?? 0) + 1) % 6 === 0)) this.pencereSigdir();
     if (this.drag.on || Math.abs(this.vel) < 0.05) return;
     (this.setScroll(this.scroll + this.vel * (t / 16)), (this.vel *= Math.pow(0.92, t / 16)));
   }
@@ -12669,7 +12671,7 @@ class _s extends Phaser.Scene {
     ((this.modal = [t, ...e()]), this.modal.forEach((s, a) => s.setDepth?.(100 + a)));
     this.pencereSigdir();
     // pencere açıkken alt menü ve sağ sütun gizlenir (pencereyle yarışmasın, çerçeveler üst üste binmesin); üst çubuk kalır
-    this.gizliArayuz = this.children.list.filter((o) => o.depth >= 55 && o.depth < 100 && o.visible && o.alpha > 0.05 && !this.modal.includes(o) && o.getBounds && o.getBounds().y > 180);
+    this.gizliArayuz = this.children.list.filter((o) => o.depth >= 30 && o.depth < 100 && o.visible && o.alpha > 0.05 && !this.modal.includes(o) && o.getBounds && o.getBounds().bottom > 200);
     for (let o of this.gizliArayuz) o.setVisible(!1);
   }
   // pencere (başlık şeridinin tacı dahil) üst çubuğun altında boşluk bırakarak ekrana sığar; gerekirse orantılı küçülür
@@ -12684,7 +12686,7 @@ class _s extends Phaser.Scene {
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     for (let o of par) {
       let b = o.getBounds();
-      if (b.width >= T * 0.9 && b.height >= w * 0.9) continue;
+      if (o.type !== "Container" && b.width >= T * 0.9 && b.height >= w * 0.9) continue;
       ((x0 = Math.min(x0, b.x)), (y0 = Math.min(y0, b.y)), (x1 = Math.max(x1, b.right)), (y1 = Math.max(y1, b.bottom)));
     }
     if (x1 <= x0) return;
@@ -12700,7 +12702,7 @@ class _s extends Phaser.Scene {
       hy = (UST + ALT) / 2;
     for (let o of par) {
       let b = o.getBounds();
-      if (b.width >= T * 0.9 && b.height >= w * 0.9) continue;
+      if (o.type !== "Container" && b.width >= T * 0.9 && b.height >= w * 0.9) continue;
       (o.setScale?.(o.scaleX * k, o.scaleY * k), o.setPosition?.(hx + (o.x - cx) * k, hy + (o.y - cy) * k));
     }
   }
