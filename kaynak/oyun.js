@@ -2156,6 +2156,7 @@ var zt = {
     ses_kahraman_velmora_olum: "ses/ses_kahraman_velmora_olum.mp3",
     ses_kahraman_velmora_saldiri: "ses/ses_kahraman_velmora_saldiri.mp3",
     simsek: "ses/simsek.mp3",
+    gok_gurultusu: "ses/gok_gurultusu.mp3",
     spell_anvilStrike: "ses/spell_anvilStrike.mp3",
     spell_elementStorm: "ses/spell_elementStorm.mp3",
     spell_forgeFire: "ses/spell_forgeFire.mp3",
