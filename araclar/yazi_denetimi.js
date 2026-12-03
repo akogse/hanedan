@@ -15,7 +15,7 @@ window.denetle = function (keys) {
       }
       if (o.list) for (const c of o.list) gez(c);
     };
-    const kok = sc.modal && sc.modal.length ? sc.modal : sc.children.list.filter(o => !(sc.world && o === sc.world));
+    const kok = Array.isArray(sc.modal) && sc.modal.length ? sc.modal : sc.children.list.filter(o => !(sc.world && o === sc.world));
     for (const o of kok) gez(o);
     const W = g.scale.gameSize.width, H = g.scale.gameSize.height;
     for (const a of yazilar) {

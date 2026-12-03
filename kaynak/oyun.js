@@ -18987,9 +18987,9 @@ class Os extends Phaser.Scene {
         i = e.worldToScreen(a.x, a.y - 30),
         r = Ot(i.x, i.y);
       let gx = Phaser.Math.Clamp(r.x, 70, O - 70),
-        gy = Phaser.Math.Clamp(r.y, 160, w - 220);
-      // köşelerdeki arayüzün (sol alt kahraman ve büyüler, sağ alt dalga düğmesi) üstüne binmesin
-      if ((gx < 560 || gx > O - 560) && gy > w - 340) gy = w - 340;
+        gy = Phaser.Math.Clamp(r.y, 196, w - 220);
+      // köşelerdeki arayüzün (sol alt kahraman ve büyüler, sağ alt dalga düğmesi) üstüne binmesin; sayı yazısı dahil arada boşluk kalır
+      if ((gx < 620 || gx > O - 600) && gy > w - 390) gy = w - 390;
       (s.c.setPosition(gx, gy), s.ring.clear());
       let n = e.waves.countdown;
       if (n > 0) {
