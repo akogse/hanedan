@@ -2799,7 +2799,6 @@ function sutunEtiket(ad, alt, y0, sig) {
   alt.setOrigin(0.5, 0).setY(y0 + ad.displayHeight + 2);
   alt.setScale(alt.width > sig ? sig / alt.width : 1);
 }
-// "alındı / tamam" mührü: lacivert zemin, altın halka ve altın işaret (yeşil onay işaretinin yerine)
 // asalet unvanları: güç eşikleri; her yeni unvan bir kez UNVAN_ELMAS elmas verir
 const UNVAN = [0, 2000, 4000, 7000, 10000, 14000, 19000, 25000, 32000, 40000],
   UNVAN_ELMAS = 150;
@@ -2808,6 +2807,7 @@ function unvanNo(g) {
   while (i + 1 < UNVAN.length && g >= UNVAN[i + 1]) i++;
   return i;
 }
+// "alındı / tamam" mührü: lacivert zemin, altın halka ve altın işaret (yeşil onay işaretinin yerine)
 function muhur(sc, x, y, r = 30) {
   let c = sc.add.container(x, y),
     g = sc.add.graphics();
@@ -19345,10 +19345,10 @@ class Os extends Phaser.Scene {
               R = 920 * K;
             (a.add(
               this.add
-                .text(v, p - 112 * K, d, ge(38, "#f4dc90"))
+                .text(v, p - 100 * K, d, ge(36, "#f4dc90"))
                 .setShadow(0, 2, "#000", 6, !1, !0),
             ),
-              a.add(ne(this, v, p - 56 * K, m(o.key, { ...hk(), ...(this.b?.stage?.eventP ?? {}) }), R, 36, "#f2f3f8")),
+              a.add(kutu(ne(this, v, p - 50 * K, m(o.key, { ...hk(), ...(this.b?.stage?.eventP ?? {}) }), R, 36, "#f2f3f8"), R, 126 * K, 28)),
               a.add(this.add.text(v + R, p + 92 * K, "▶", z(30, "#f4dc90")).setOrigin(1, 0.5)));
             a.add(this.add.text(v + R / 2, p + 92 * K, `${s + 1} / ${e.length}`, Z(24, "#c9c2ae", 4)).setOrigin(0.5));
           } else {
