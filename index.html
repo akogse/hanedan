@@ -307,6 +307,11 @@
     haberci_mektup: "assets/haberci_mektup.webp?v=d339d23e",
     buyuk_sandik: "assets/buyuk_sandik.webp?v=7aba1620",
     paket_karti: "assets/paket_karti.webp?v=a8900840",
+    karsi_saldiri_karti: "assets/karsi_saldiri_karti.webp?v=bfd578d6",
+    dusmus_yer_bayragi: "assets/dusmus_yer_bayragi.webp?v=5f3f774d",
+    donus_muhru_ay: "assets/donus_muhru_ay.webp?v=0cf69ad8",
+    donus_muhru_kar: "assets/donus_muhru_kar.webp?v=40518911",
+    donus_muhru_simsek: "assets/donus_muhru_simsek.webp?v=ba8ebc71",
     takviye_hazine_sandigi: "assets/takviye_hazine_sandigi.webp?v=d39906d2",
     takviye_sur_taslari: "assets/takviye_sur_taslari.webp?v=d904ebfe",
     takviye_kraliyet_bombasi: "assets/takviye_kraliyet_bombasi.webp?v=14a41270",
@@ -3005,6 +3010,63 @@ var $t = {
   "end.next": "Sonraki bölüm",
   "reklam.katla": "Ganimet ×{n}",
   "sandik.ad": "Haberci Sandığı",
+  "sefer.secim.event": "Düşman iki yere birden saldırıyor. Yalnız birini savunabilirsin: {yer} senin.",
+  "sefer.dusen.event": "Savunmadığın {yer} düştü. Komutanları içeride; yeri geri al.",
+  "sefer.savunma.event": "{yer} yeniden kuşatıldı. Bu kez iki yoldan birden geliyorlar.",
+  "sefer.gerial.event": "{yer} son kez kana bulanacak. Kim kazanırsa kuzey onundur.",
+  "hava.gece": "Gece",
+  "hava.kis": "Kış",
+  "hava.firtina": "Fırtına",
+  "hava.gece.d": "Gece: kule menzili %10 kısa; Ateş kulesi yanındakileri aydınlatır.",
+  "hava.kis.d": "Kış: düşmanlar %10 yavaş, Ayaz daha uzun sürer, Ateş %10 zayıf.",
+  "hava.firtina.d": "Fırtına: düşmanlar ıslak gelir, Fırtına kulesi %15 güçlü, Ateş %10 zayıf.",
+  "uyari.zirhli": "Zırhlı yürüyüş",
+  "uyari.zirhli.d": "Kalkanlılar ve zırhlılar birlikte geliyor. Balista ve büyü gerekecek.",
+  "uyari.kuzgun": "Kuzgun sürüsü",
+  "uyari.kuzgun.d": "Gökyüzü kararıyor. Kartal ve okçular hazır olsun.",
+  "uyari.gargoyle": "Hava saldırısı",
+  "uyari.gargoyle.d": "Taş kanatlar surların üstüne iniyor.",
+  "uyari.hayalet": "Hayalet sürüsü",
+  "uyari.hayalet.d": "Kılıç onları kesmez; askerler durduramaz. Büyüye güven.",
+  "uyari.pusu": "Pusu",
+  "uyari.pusu.d": "Bir bölük öbür yoldan dolanıyor!",
+  "uyari.akin": "Büyük akın",
+  "uyari.akin.d": "İki yoldan birden saldırıyorlar.",
+  "uyari.olu": "Ölüler kalkıyor",
+  "uyari.olu.d": "Kuzeyde düşen eski düşmanların, Varhol'un sancağıyla yürüyor.",
+  "enemy.varholKomutani": "Varhol Komutanı",
+  "enemy.varholKomutani.desc": "Yanındaki askerlere kalkan verir. Önce onu düşür.",
+  "enemy.buzTroluReisi": "Buz Trolü Reisi",
+  "enemy.buzTroluReisi.desc": "Yere vurur; yakınındaki kuleler donar. Ateş kuleleri donmaz.",
+  "enemy.kemikDevAta": "Kemik Dev Ata",
+  "enemy.kemikDevAta.desc": "Canı azaldıkça kemiklerinden iskeletler döker.",
+  "hud.donuk": "Dondu!",
+  "kacis.genel": "Bu iş bitmedi!",
+  "kacis.goblinChief": "Bu iş bitmedi, {hitap}!",
+  "kacis.alphaWolf": "Uluma ormanda yankılanıyor… Kurt kaçtı.",
+  "kacis.banditCaptain": "Yüzbaşı'nın borcu sende kaldı!",
+  "kacis.garrik": "Varhol'da görüşürüz!",
+  "kacis.iskar": "Kemik Kral beni bekliyor…",
+  "kacis.kemikKral": "Tahtımda seni bekleyeceğim.",
+  "kin.fire": "Ateşinizi unutmadım.",
+  "kin.ice": "Buzunuz artık beni durduramaz.",
+  "kin.lightning": "Şimşeğiniz bu kez beni bulamayacak.",
+  "kin.poison": "Zehriniz kanımı artık yakmıyor.",
+  "kin.physical": "Oklarınızın izi hâlâ derimde. Bu kez kalkanım var.",
+  "kin.magic": "Büyünüzü tanıyorum artık.",
+  "kin.baslik": "Kin",
+  "kin.not": "{ad} geri döndü: geçen sefer onu en çok yaralayan saldırıya %40 dayanıklı.",
+  "secim.baslik": "Karşı Saldırı",
+  "secim.soru": "Düşman ikisine birden saldırıyor. Hangisini savunacaksın?",
+  "secim.savun": "Savun",
+  "secim.dusen": "Öteki düşer: perdenin komutanı oraya yerleşir.",
+  "secim.bonus": "Kurtarılırsa: {b}",
+  "secim.degistir": "Seçimi değiştir",
+  "bonus.can": "+{n} kale canı",
+  "bonus.altin": "+{n} başlangıç altını",
+  "bonus.baslik": "Krallık bonusları",
+  "bonus.kapali": "{yer} düştü: bonusu kapalı",
+  "map.donus": "Dönüş",
   "tk.baslik": "Takviyeler",
   "tk.sandik": "Hazine Sandığı",
   "tk.sandik.d": "Savaşa 150 fazla altınla başla.",
@@ -3765,6 +3827,63 @@ var Ls = {
   "end.next": "Next stage",
   "reklam.katla": "Spoils ×{n}",
   "sandik.ad": "Herald's Chest",
+  "sefer.secim.event": "The enemy strikes two places at once. You can hold only one: {yer} is yours.",
+  "sefer.dusen.event": "{yer}, the place you left, has fallen. Their commander is inside; take it back.",
+  "sefer.savunma.event": "{yer} is besieged again. This time they come down both roads.",
+  "sefer.gerial.event": "{yer} will run red one last time. Whoever wins holds the north.",
+  "hava.gece": "Night",
+  "hava.kis": "Winter",
+  "hava.firtina": "Storm",
+  "hava.gece.d": "Night: tower range 10% shorter; a Fire tower lights up its neighbours.",
+  "hava.kis.d": "Winter: enemies 10% slower, Frost lasts longer, Fire 10% weaker.",
+  "hava.firtina.d": "Storm: enemies arrive wet, Storm tower 15% stronger, Fire 10% weaker.",
+  "uyari.zirhli": "Armoured march",
+  "uyari.zirhli.d": "Shields and plate together. You will need ballistae and magic.",
+  "uyari.kuzgun": "Raven swarm",
+  "uyari.kuzgun.d": "The sky darkens. Eagles and archers, ready.",
+  "uyari.gargoyle": "Air raid",
+  "uyari.gargoyle.d": "Stone wings are coming down on the walls.",
+  "uyari.hayalet": "Ghost swarm",
+  "uyari.hayalet.d": "Swords don't cut them; soldiers can't hold them. Trust magic.",
+  "uyari.pusu": "Ambush",
+  "uyari.pusu.d": "A company is circling round by the other road!",
+  "uyari.akin": "Great assault",
+  "uyari.akin.d": "They are attacking down both roads at once.",
+  "uyari.olu": "The dead rise",
+  "uyari.olu.d": "Old enemies who fell in the north now march under Varhol's banner.",
+  "enemy.varholKomutani": "Varhol Commander",
+  "enemy.varholKomutani.desc": "Shields the soldiers around him. Bring him down first.",
+  "enemy.buzTroluReisi": "Ice Troll Chieftain",
+  "enemy.buzTroluReisi.desc": "Slams the ground and freezes nearby towers. Fire towers don't freeze.",
+  "enemy.kemikDevAta": "Bone Giant Elder",
+  "enemy.kemikDevAta.desc": "Sheds skeletons from its bones as it weakens.",
+  "hud.donuk": "Frozen!",
+  "kacis.genel": "This isn't over!",
+  "kacis.goblinChief": "This isn't over, {hitap}!",
+  "kacis.alphaWolf": "A howl echoes in the forest… the wolf got away.",
+  "kacis.banditCaptain": "You still owe the Captain!",
+  "kacis.garrik": "See you in Varhol!",
+  "kacis.iskar": "The Bone King awaits me…",
+  "kacis.kemikKral": "I will wait for you on my throne.",
+  "kin.fire": "I haven't forgotten your fire.",
+  "kin.ice": "Your ice can't hold me any more.",
+  "kin.lightning": "Your lightning won't find me this time.",
+  "kin.poison": "Your poison no longer burns my blood.",
+  "kin.physical": "Your arrows still mark my hide. This time I brought a shield.",
+  "kin.magic": "I know your magic now.",
+  "kin.baslik": "Grudge",
+  "kin.not": "{ad} is back: 40% resistant to whatever hurt it most last time.",
+  "secim.baslik": "Counter-attack",
+  "secim.soru": "The enemy strikes both at once. Which one will you defend?",
+  "secim.savun": "Defend",
+  "secim.dusen": "The other falls: the act's commander moves in there.",
+  "secim.bonus": "If held: {b}",
+  "secim.degistir": "Change choice",
+  "bonus.can": "+{n} castle lives",
+  "bonus.altin": "+{n} starting gold",
+  "bonus.baslik": "Kingdom bonuses",
+  "bonus.kapali": "{yer} has fallen: its bonus is off",
+  "map.donus": "Return",
   "tk.baslik": "Boosts",
   "tk.sandik": "Treasure Chest",
   "tk.sandik.d": "Start the battle with 150 extra gold.",
@@ -4502,6 +4621,16 @@ function Us() {
       ((xe.treasure = (xe.treasure ?? 0) + (xe.mastery ?? 0) * 25), (xe.diamonds = (xe.diamonds ?? 0) + ((xe.heroShards ?? 0) + (xe.banners ?? 0)) * 5), (xe.mastery = xe.heroShards = xe.banners = 0));
     // elmas ölçeği: eski kayıttaki elmas 20 kat (yeni fiyatlarla aynı değer)
     if (ham && !ham.elmasOlcek) ((xe.diamonds = (xe.diamonds ?? 0) * 20), (xe.elmasOlcek = 20));
+    // Yaşayan Sefer (32 bölüm): eski bölüm n, haritasının ilk ziyaretine taşınır; yarım savaş kaydı atılır
+    if (ham && !ham.sefer) {
+      let ilk = { 1: 1, 2: 2, 3: 5, 4: 6, 5: 9, 6: 10, 7: 13, 8: 14, 9: 17, 10: 18, 11: 21, 12: 22, 13: 25, 14: 26, 15: 29, 16: 30 },
+        yeni = {},
+        rz = {};
+      for (let k in xe.bestStars ?? {}) ilk[k] ? (yeni[ilk[k]] = xe.bestStars[k]) : +k === 99 && (yeni[99] = xe.bestStars[k]);
+      for (let k in xe.rozetler ?? {}) ilk[k] && (rz[ilk[k]] = xe.rozetler[k]);
+      ((xe.bestStars = yeni), (xe.rozetler = rz), (xe.snapshot = null), (xe.mapSeen = ilk[xe.mapSeen] ?? xe.mapSeen), (xe.yeniVaka = 0));
+    }
+    xe.sefer = 2;
   } catch {
     xe = Dt();
   }
@@ -4517,14 +4646,16 @@ function P() {
 }
 function Zs() {
   let e = xe.lang;
-  ((xe = Dt()), (xe.lang = e), j());
+  ((xe = Dt()), (xe.lang = e), (xe.sefer = 2), j(), seferKur());
 }
 function bt() {
   return Object.values(xe.bestStars).reduce((e, t) => e + t, 0);
 }
 function At(e) {
   if (e === 1) return !0;
-  return (xe.bestStars[e - 1] ?? 0) > 0;
+  if ((xe.bestStars[e - 1] ?? 0) > 0) return !0;
+  for (let k in xe.bestStars) if (+k >= e && +k < 99 && xe.bestStars[k] > 0) return !0;
+  return !1;
 }
 class Ze extends Phaser.Scene {
   stage;
@@ -7221,7 +7352,7 @@ var EFX = {
   efx_ates: { url: "assets/efx_ates.webp?v=63c6409c", frameWidth: 300, frameHeight: 169, frames: 12, ax: 0.63, ay: 0.25, sure: 480 },
   efx_tipi: { url: "assets/efx_tipi.webp?v=47a6c6b5", frameWidth: 360, frameHeight: 202, frames: 16, ax: 0.5, ay: 0.6, sure: 900 },
 };
-var AGIR = /^harita_stage\d+_(tam|arka)$|^vaka_\d+$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$/;
+var AGIR = /^harita_stage\d+_(tam|arka|gece|kis|firtina)$|^vaka_\d+$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$/;
 for (let k in EFX) et[k] = { url: EFX[k].url, frameWidth: EFX[k].frameWidth, frameHeight: EFX[k].frameHeight, frames: EFX[k].frames, originX: EFX[k].ax, originY: EFX[k].ay, bodyHeight: EFX[k].frameHeight };
 function sayfaIste(e, t, s) {
   // e: sahne, t: anahtar listesi (et ya da zt), s: hepsi gelince çağrılır
@@ -7270,7 +7401,7 @@ function bolumSayfalari(e, t) {
     if (n) i.push(...Object.keys(et).filter((o) => o.startsWith(n + "_")));
   }
   i.push(...Object.keys(et).filter((r) => r.startsWith("kahraman_" + t + "_")));
-  for (let r of ["harita_stage" + e.id + "_tam", "harita_stage" + e.id + "_arka"]) if (zt[r]) i.push(r);
+  for (let r of [haritaTam(e), "harita_stage" + (e.harita ?? e.id) + "_arka"]) if (zt[r]) i.push(r);
   return [...new Set(i)];
 }
 function da(e) {
@@ -7442,7 +7573,7 @@ class ls extends Phaser.Scene {
       (videoHazirla(videoSec(_e.giris)), videoHazirla(videoSec(_e.gecis)));
     } catch {}
     let e = Us();
-    (it(e.lang),
+    (seferKur(), it(e.lang),
       await Ua(),
       this.cameras.main.fadeOut(250, 11, 9, 7),
       this.time.delayedCall(260, () => this.scene.start(Ze.available() ? "Opening" : Ze.menuScene(), { fade: !0 })));
@@ -7487,7 +7618,7 @@ var he = {
           descKey: "spell.royalGuard.desc",
           cooldown: 40,
           radius: 90,
-          unlockStage: 3,
+          unlockStage: 5,
         },
         {
           id: "shieldWall",
@@ -7495,7 +7626,7 @@ var he = {
           descKey: "spell.shieldWall.desc",
           cooldown: 50,
           radius: 80,
-          unlockStage: 6,
+          unlockStage: 11,
         },
       ],
     },
@@ -7522,7 +7653,7 @@ var he = {
           descKey: "spell.ravenSwarm.desc",
           cooldown: 35,
           radius: 140,
-          unlockStage: 3,
+          unlockStage: 5,
         },
         {
           id: "huntersMark",
@@ -7530,7 +7661,7 @@ var he = {
           descKey: "spell.huntersMark.desc",
           cooldown: 45,
           radius: 60,
-          unlockStage: 6,
+          unlockStage: 11,
         },
       ],
     },
@@ -7557,7 +7688,7 @@ var he = {
           descKey: "spell.meteor.desc",
           cooldown: 40,
           radius: 125,
-          unlockStage: 3,
+          unlockStage: 5,
         },
         {
           id: "elementStorm",
@@ -7565,7 +7696,7 @@ var he = {
           descKey: "spell.elementStorm.desc",
           cooldown: 55,
           radius: 150,
-          unlockStage: 6,
+          unlockStage: 11,
         },
       ],
     },
@@ -7592,7 +7723,7 @@ var he = {
           descKey: "spell.anvilStrike.desc",
           cooldown: 38,
           radius: 150,
-          unlockStage: 3,
+          unlockStage: 5,
         },
         {
           id: "forgeFire",
@@ -7600,7 +7731,7 @@ var he = {
           descKey: "spell.forgeFire.desc",
           cooldown: 50,
           radius: 220,
-          unlockStage: 6,
+          unlockStage: 11,
         },
       ],
     },
@@ -9531,14 +9662,178 @@ function bolumBul(id) {
 function sonsuzAcik() {
   return (P().bestStars[8] ?? 0) > 0;
 }
-var ce = [Qa, ei, ti, BOLUM_4, BOLUM_5, BOLUM_6, BOLUM_7, BOLUM_8, BOLUM_9, BOLUM_10, BOLUM_11, BOLUM_12, BOLUM_13, BOLUM_14, BOLUM_15, BOLUM_16];
+// SEFER-DALGA-BAS (araclar/sefer_dalga.py üretir, elle düzenleme)
+var SEFER_DALGA = {"1":{"gold":260,"waves":[{"groups":[{"enemy":"goblin","count":6,"interval":0.9,"delay":0}],"hpK":1.0},{"groups":[{"enemy":"goblin","count":6,"interval":0.9,"delay":0}],"hpK":1.05},{"groups":[{"enemy":"goblin","count":9,"interval":0.77,"delay":0}],"hpK":1.1}]},"2":{"gold":280,"waves":[{"groups":[{"enemy":"wolf","count":8,"interval":0.55,"delay":0}],"hpK":1.0},{"groups":[{"enemy":"goblin","count":5,"interval":0.9,"delay":0},{"enemy":"wolf","count":5,"interval":0.55,"delay":4.5}],"hpK":1.05},{"groups":[{"enemy":"wolf","count":10,"interval":0.47,"delay":0},{"enemy":"goblin","count":6,"interval":0.77,"delay":5.0}],"hpK":1.1}]},"3":{"gold":300,"waves":[{"groups":[{"enemy":"wolf","count":10,"interval":0.55,"delay":0}],"hpK":1.0},{"groups":[{"enemy":"goblin","count":11,"interval":0.9,"delay":0}],"hpK":1.042},{"groups":[{"enemy":"goblin","count":16,"interval":0.77,"delay":0}],"hpK":1.083},{"groups":[{"enemy":"goblin","count":22,"interval":0.77,"delay":0}],"hpK":1.125}]},"4":{"gold":320,"waves":[{"groups":[{"enemy":"wolf","count":19,"interval":0.55,"delay":0}],"hpK":1.0},{"groups":[{"enemy":"wolf","count":24,"interval":0.55,"delay":0}],"hpK":1.037},{"groups":[{"enemy":"goblin","count":13,"interval":0.9,"delay":0},{"enemy":"wolf","count":15,"interval":0.55,"delay":8.4}],"hpK":1.075},{"groups":[{"enemy":"goblin","count":31,"interval":0.77,"delay":0,"elite":5}],"hpK":1.113},{"groups":[{"enemy":"goblin","count":21,"interval":0.77,"delay":0,"elite":3},{"enemy":"goblinChief","count":1,"interval":1,"delay":13.4,"boss":"kacar"}],"hpK":1.15}]},"5":{"gold":330,"waves":[{"groups":[{"enemy":"shieldBandit","count":7,"interval":1.6,"delay":0}],"hpK":1.0},{"groups":[{"enemy":"shieldBandit","count":5,"interval":1.6,"delay":0},{"enemy":"wolf","count":16,"interval":0.55,"delay":6.4}],"hpK":1.037},{"groups":[{"enemy":"shieldBandit","count":6,"interval":1.6,"delay":0},{"enemy":"wolf","count":17,"interval":0.55,"delay":7.3,"hp":1.24}],"hpK":1.075},{"groups":[{"enemy":"shieldBandit","count":15,"interval":1.36,"delay":0,"elite":2}],"hpK":1.113},{"groups":[{"enemy":"shieldBandit","count":10,"interval":1.36,"delay":0,"elite":2},{"enemy":"wolf","count":17,"interval":0.47,"delay":10.8,"hp":1.94,"elite":3}],"hpK":1.15}]},"6":{"gold":380,"waves":[{"groups":[{"enemy":"armoredBandit","count":5,"interval":2.2,"delay":0}],"hpK":1.0},{"groups":[{"enemy":"armoredBandit","count":3,"interval":2.2,"delay":0},{"enemy":"goblin","count":16,"interval":0.9,"delay":5.6}],"hpK":1.035},{"groups":[{"enemy":"wolf","count":17,"interval":0.55,"delay":0,"hp":1.94},{"enemy":"armoredBandit","count":3,"interval":2.2,"delay":7.1}],"hpK":1.07},{"groups":[{"enemy":"armoredBandit","count":5,"interval":2.2,"delay":0,"elite":1},{"enemy":"goblin","count":17,"interval":0.9,"delay":8.1,"hp":1.47,"elite":3}],"hpK":1.105},{"groups":[{"enemy":"armoredBandit","count":6,"interval":1.87,"delay":0,"elite":1},{"enemy":"shieldBandit","count":10,"interval":1.36,"delay":9.3,"elite":2}],"hpK":1.14},{"groups":[{"enemy":"shieldBandit","count":27,"interval":1.36,"delay":0,"elite":4}],"hpK":1.175}]},"7":{"gold":440,"waves":[{"groups":[{"enemy":"goblin","count":34,"interval":0.9,"delay":0,"hp":1.06}],"hpK":1.0},{"groups":[{"enemy":"shieldBandit","count":15,"interval":1.6,"delay":0}],"hpK":1.035},{"groups":[{"enemy":"armoredBandit","count":5,"interval":2.2,"delay":0},{"enemy":"wolf","count":17,"interval":0.55,"delay":8.1,"hp":1.94}],"hpK":1.07},{"groups":[{"enemy":"armoredBandit","count":6,"interval":2.2,"delay":0,"elite":1},{"enemy":"shieldBandit","count":10,"interval":1.6,"delay":9.3,"elite":2}],"hpK":1.105,"uyari":"zirhli"},{"groups":[{"enemy":"armoredBandit","count":7,"interval":1.87,"delay":0,"elite":1},{"enemy":"goblin","count":11,"interval":0.77,"delay":10.5,"hp":1.73,"elite":2},{"enemy":"shieldBandit","count":6,"interval":1.36,"delay":17.9,"elite":1}],"hpK":1.14},{"groups":[{"enemy":"shieldBandit","count":11,"interval":1.36,"delay":0,"hp":1.64,"elite":2},{"enemy":"armoredBandit","count":3,"interval":1.87,"delay":11.7,"elite":1},{"enemy":"wolf","count":11,"interval":0.47,"delay":17.3,"hp":2.64,"elite":2}],"hpK":1.175}]},"8":{"gold":470,"waves":[{"groups":[{"enemy":"armoredBandit","count":7,"interval":2.2,"delay":0}],"hpK":1.0},{"groups":[{"enemy":"armoredBandit","count":9,"interval":2.2,"delay":0}],"hpK":1.033},{"groups":[{"enemy":"goblin","count":34,"interval":0.9,"delay":0,"hp":1.88}],"hpK":1.067},{"groups":[{"enemy":"armoredBandit","count":4,"interval":2.2,"delay":0},{"enemy":"goblin","count":17,"interval":0.9,"delay":6.8,"hp":1.12},{"enemy":"goblinChief","count":1,"interval":1,"delay":18.3,"boss":"kinli"}],"hpK":1.1},{"groups":[{"enemy":"armoredBandit","count":6,"interval":1.87,"delay":0,"elite":1},{"enemy":"shieldBandit","count":5,"interval":1.36,"delay":9.3,"elite":1},{"enemy":"wolf","count":11,"interval":0.47,"delay":15.7,"hp":1.73,"elite":2}],"hpK":1.133},{"groups":[{"enemy":"armoredBandit","count":9,"interval":1.87,"delay":0,"elite":1},{"enemy":"goblin","count":11,"interval":0.77,"delay":12.9,"hp":2.18,"elite":2},{"enemy":"wolf","count":11,"interval":0.47,"delay":20.3,"hp":2.91,"elite":2}],"hpK":1.167},{"groups":[{"enemy":"armoredBandit","count":6,"interval":1.87,"delay":0,"elite":1},{"enemy":"wolf","count":17,"interval":0.47,"delay":9.3,"hp":2.35,"elite":3},{"enemy":"alphaWolf","count":1,"interval":1,"delay":17.4,"boss":"kacar"}],"hpK":1.2,"uyari":"boss2"}]},"9":{"gold":470,"waves":[{"groups":[{"enemy":"raven","count":34,"interval":0.8,"delay":0,"hp":1.32}],"hpK":1.0},{"groups":[{"enemy":"raven","count":17,"interval":0.8,"delay":0,"hp":1.65},{"enemy":"shieldBandit","count":9,"interval":1.6,"delay":9.5}],"hpK":1.033},{"groups":[{"enemy":"shieldBandit","count":11,"interval":1.6,"delay":0,"hp":1.27},{"enemy":"goblin","count":11,"interval":0.9,"delay":11.7,"hp":1.55},{"enemy":"raven","count":11,"interval":0.8,"delay":19.1,"hp":1.27}],"hpK":1.067},{"groups":[{"enemy":"armoredBandit","count":8,"interval":2.2,"delay":0},{"enemy":"raven","count":17,"interval":0.8,"delay":11.7,"hp":1.94}],"hpK":1.1},{"groups":[{"enemy":"armoredBandit","count":9,"interval":1.87,"delay":0,"elite":1},{"enemy":"shieldBandit","count":16,"interval":1.36,"delay":12.9,"elite":2}],"hpK":1.133},{"groups":[{"enemy":"shieldBandit","count":17,"interval":1.36,"delay":0,"hp":1.35,"elite":3},{"enemy":"armoredBandit","count":9,"interval":1.87,"delay":17.0,"elite":1}],"hpK":1.167},{"groups":[{"enemy":"armoredBandit","count":12,"interval":1.87,"delay":0,"elite":2},{"enemy":"wolf","count":17,"interval":0.47,"delay":16.5,"hp":4.88,"elite":3}],"hpK":1.2}]},"10":{"gold":500,"waves":[{"groups":[{"enemy":"goblinShaman","count":28,"interval":1.8,"delay":0}],"hpK":1.0},{"groups":[{"enemy":"goblinShaman","count":17,"interval":1.8,"delay":0},{"enemy":"armoredBandit","count":5,"interval":2.2,"delay":18.8}],"hpK":1.032},{"groups":[{"enemy":"wolf","count":17,"interval":0.55,"delay":0,"hp":3.47},{"enemy":"armoredBandit","count":6,"interval":2.2,"delay":7.1}],"hpK":1.064},{"groups":[{"enemy":"shieldBandit","count":17,"interval":1.6,"delay":0,"hp":1.06},{"enemy":"wolf","count":17,"interval":0.55,"delay":17.0,"hp":3.35}],"hpK":1.096},{"groups":[{"enemy":"armoredBandit","count":10,"interval":2.2,"delay":0,"elite":2},{"enemy":"goblinShaman","count":11,"interval":1.8,"delay":14.1,"elite":2},{"enemy":"shieldBandit","count":8,"interval":1.6,"delay":27.0,"elite":1}],"hpK":1.129},{"groups":[{"enemy":"armoredBandit","count":8,"interval":1.87,"delay":0,"hp":1.38,"elite":1},{"enemy":"raven","count":8,"interval":0.68,"delay":11.7,"hp":2.0},{"enemy":"shieldBandit","count":6,"interval":1.36,"delay":17.2,"elite":1},{"enemy":"goblinShaman","count":8,"interval":1.53,"delay":24.5,"hp":1.12,"elite":1}],"hpK":1.161},{"groups":[{"enemy":"shieldBandit","count":11,"interval":1.36,"delay":0,"hp":2.36,"elite":2},{"enemy":"raven","count":11,"interval":0.68,"delay":11.7,"hp":2.45},{"enemy":"goblin","count":11,"interval":0.77,"delay":18.5,"hp":2.91,"elite":2}],"hpK":1.193},{"groups":[{"enemy":"goblinShaman","count":11,"interval":1.53,"delay":0,"hp":3.64,"elite":2},{"enemy":"wolf","count":11,"interval":0.47,"delay":12.9,"hp":4.27,"elite":2},{"enemy":"armoredBandit","count":6,"interval":1.87,"delay":18.2,"elite":1}],"hpK":1.225}]},"11":{"gold":560,"waves":[{"groups":[{"enemy":"armoredBandit","count":10,"interval":2.2,"delay":0}],"hpK":1.0},{"groups":[{"enemy":"goblin","count":17,"interval":0.9,"delay":0,"hp":2.29},{"enemy":"wolf","count":17,"interval":0.55,"delay":10.4,"hp":2.53}],"hpK":1.032},{"groups":[{"enemy":"armoredBandit","count":7,"interval":2.2,"delay":0},{"enemy":"raven","count":17,"interval":0.8,"delay":10.5,"hp":1.88}],"hpK":1.064},{"groups":[{"enemy":"armoredBandit","count":9,"interval":2.2,"delay":0},{"enemy":"raven","count":17,"interval":0.8,"delay":12.9,"hp":2.18}],"hpK":1.096},{"groups":[{"enemy":"raven","count":34,"interval":0.8,"delay":0,"hp":2.79}],"hpK":1.129,"uyari":"kuzgun"},{"groups":[{"enemy":"shieldBandit","count":11,"interval":1.36,"delay":0,"hp":2.18,"elite":2},{"enemy":"goblinShaman","count":11,"interval":1.53,"delay":11.7,"hp":1.18,"elite":2},{"enemy":"armoredBandit","count":5,"interval":1.87,"delay":24.6,"elite":1}],"hpK":1.161,"pusu":1},{"groups":[{"enemy":"shieldBandit","count":17,"interval":1.36,"delay":0,"hp":1.59,"elite":3},{"enemy":"goblinShaman","count":17,"interval":1.53,"delay":17.0,"hp":1.76,"elite":3}],"hpK":1.193},{"groups":[{"enemy":"goblinShaman","count":11,"interval":1.53,"delay":0,"hp":3.73,"elite":2},{"enemy":"armoredBandit","count":6,"interval":1.87,"delay":12.9,"elite":1},{"enemy":"wolf","count":11,"interval":0.47,"delay":22.2,"hp":4.45,"elite":2}],"hpK":1.225}]},"12":{"gold":610,"waves":[{"groups":[{"enemy":"goblin","count":34,"interval":0.9,"delay":0,"hp":2.03}],"hpK":1.0},{"groups":[{"enemy":"goblinShaman","count":17,"interval":1.8,"delay":0,"hp":1.12},{"enemy":"raven","count":17,"interval":0.8,"delay":18.8,"hp":1.71}],"hpK":1.031},{"groups":[{"enemy":"armoredBandit","count":8,"interval":2.2,"delay":0},{"enemy":"shieldBandit","count":13,"interval":1.6,"delay":11.7}],"hpK":1.062},{"groups":[{"enemy":"goblinShaman","count":17,"interval":1.8,"delay":0,"hp":1.47},{"enemy":"wolf","count":17,"interval":0.55,"delay":18.8,"hp":3.47}],"hpK":1.094},{"groups":[{"enemy":"armoredBandit","count":5,"interval":2.2,"delay":0},{"enemy":"goblin","count":11,"interval":0.9,"delay":8.1,"hp":1.27},{"enemy":"shieldBandit","count":5,"interval":1.6,"delay":15.5},{"enemy":"alphaWolf","count":1,"interval":1,"delay":22.9,"boss":"kinli"}],"hpK":1.125},{"groups":[{"enemy":"armoredBandit","count":8,"interval":1.87,"delay":0,"elite":1},{"enemy":"raven","count":11,"interval":0.68,"delay":11.7,"hp":1.55},{"enemy":"wolf","count":11,"interval":0.47,"delay":18.5,"hp":2.45,"elite":2}],"hpK":1.156},{"groups":[{"enemy":"armoredBandit","count":12,"interval":1.87,"delay":0,"elite":2},{"enemy":"shieldBandit","count":17,"interval":1.36,"delay":16.5,"hp":1.29,"elite":3}],"hpK":1.188},{"groups":[{"enemy":"armoredBandit","count":14,"interval":1.87,"delay":0,"elite":2},{"enemy":"shieldBandit","count":17,"interval":1.36,"delay":18.9,"hp":1.41,"elite":3}],"hpK":1.219},{"groups":[{"enemy":"goblinShaman","count":17,"interval":1.53,"delay":0,"hp":1.41,"elite":3},{"enemy":"goblin","count":17,"interval":0.77,"delay":18.8,"hp":2.53,"elite":3},{"enemy":"banditCaptain","count":1,"interval":1,"delay":30.2,"boss":"kacar"}],"hpK":1.25,"uyari":"boss2"}]},"13":{"gold":620,"waves":[{"groups":[{"enemy":"swampSlime","count":11,"interval":2.4,"delay":0}],"hpK":1.0},{"groups":[{"enemy":"swampSlime","count":6,"interval":2.4,"delay":0},{"enemy":"goblinShaman","count":16,"interval":1.8,"delay":9.9}],"hpK":1.031},{"groups":[{"enemy":"swampSlime","count":7,"interval":2.4,"delay":0},{"enemy":"shieldBandit","count":13,"interval":1.6,"delay":11.2}],"hpK":1.062},{"groups":[{"enemy":"swampSlime","count":8,"interval":2.4,"delay":0},{"enemy":"armoredBandit","count":7,"interval":2.2,"delay":12.6}],"hpK":1.094},{"groups":[{"enemy":"armoredBandit","count":8,"interval":2.2,"delay":0,"hp":1.25},{"enemy":"wolf","count":8,"interval":0.55,"delay":11.7,"hp":2.88},{"enemy":"raven","count":8,"interval":0.8,"delay":16.1,"hp":1.75},{"enemy":"swampSlime","count":3,"interval":2.4,"delay":21.6}],"hpK":1.125},{"groups":[{"enemy":"swampSlime","count":11,"interval":2.04,"delay":0,"elite":2},{"enemy":"wolf","count":11,"interval":0.47,"delay":16.5,"hp":3.45,"elite":2},{"enemy":"armoredBandit","count":5,"interval":1.87,"delay":21.8,"elite":1}],"hpK":1.156},{"groups":[{"enemy":"armoredBandit","count":13,"interval":1.87,"delay":0,"elite":2},{"enemy":"raven","count":17,"interval":0.68,"delay":17.7,"hp":3.18}],"hpK":1.188},{"groups":[{"enemy":"shieldBandit","count":11,"interval":1.36,"delay":0,"hp":2.73,"elite":2},{"enemy":"armoredBandit","count":6,"interval":1.87,"delay":11.7,"elite":1},{"enemy":"swampSlime","count":5,"interval":2.04,"delay":20.9,"elite":1}],"hpK":1.219},{"groups":[{"enemy":"shieldBandit","count":11,"interval":1.36,"delay":0,"hp":2.91,"elite":2},{"enemy":"armoredBandit","count":6,"interval":1.87,"delay":11.7,"elite":1},{"enemy":"swampSlime","count":6,"interval":2.04,"delay":20.9,"elite":1}],"hpK":1.25}]},"14":{"gold":640,"waves":[{"groups":[{"enemy":"swampSlime","count":11,"interval":2.4,"delay":0}],"hpK":1.0},{"groups":[{"enemy":"armoredBandit","count":7,"interval":2.2,"delay":0},{"enemy":"wolf","count":17,"interval":0.55,"delay":10.5,"hp":2.82}],"hpK":1.031},{"groups":[{"enemy":"shieldBandit","count":17,"interval":1.6,"delay":0},{"enemy":"raven","count":17,"interval":0.8,"delay":17.0,"hp":2.0}],"hpK":1.061},{"groups":[{"enemy":"raven","count":17,"interval":0.8,"delay":0,"hp":2.71},{"enemy":"shieldBandit","count":15,"interval":1.6,"delay":9.5}],"hpK":1.092},{"groups":[{"enemy":"shieldBandit","count":17,"interval":1.6,"delay":0,"hp":1.24},{"enemy":"swampSlime","count":8,"interval":2.4,"delay":17.0}],"hpK":1.122},{"groups":[{"enemy":"goblinShaman","count":17,"interval":1.8,"delay":0,"hp":1.88,"elite":3},{"enemy":"swampSlime","count":9,"interval":2.4,"delay":18.8,"elite":1}],"hpK":1.153},{"groups":[{"enemy":"armoredBandit","count":11,"interval":1.87,"delay":0,"hp":1.09,"elite":2},{"enemy":"wolf","count":11,"interval":0.47,"delay":15.3,"hp":3.82,"elite":2},{"enemy":"goblinShaman","count":11,"interval":1.53,"delay":20.6,"hp":1.27,"elite":2}],"hpK":1.183},{"groups":[{"enemy":"shieldBandit","count":11,"interval":1.36,"delay":0,"hp":2.64,"elite":2},{"enemy":"raven","count":11,"interval":0.68,"delay":11.7,"hp":2.64},{"enemy":"armoredBandit","count":6,"interval":1.87,"delay":18.5,"elite":1}],"hpK":1.214},{"groups":[{"enemy":"shieldBandit","count":11,"interval":1.36,"delay":0,"hp":2.82,"elite":2},{"enemy":"goblin","count":11,"interval":0.77,"delay":11.7,"hp":3.45,"elite":2},{"enemy":"wolf","count":11,"interval":0.47,"delay":19.1,"hp":4.55,"elite":2}],"hpK":1.244},{"groups":[{"enemy":"goblinShaman","count":11,"interval":1.53,"delay":0,"hp":4.18,"elite":2},{"enemy":"shieldBandit","count":11,"interval":1.36,"delay":12.9,"hp":1.27,"elite":2},{"enemy":"swampSlime","count":6,"interval":2.04,"delay":24.6,"elite":1}],"hpK":1.275}]},"15":{"gold":660,"waves":[{"groups":[{"enemy":"wolf","count":34,"interval":0.55,"delay":0,"hp":3.0}],"hpK":1.0},{"groups":[{"enemy":"goblinShaman","count":17,"interval":1.8,"delay":0,"hp":1.24},{"enemy":"goblin","count":17,"interval":0.9,"delay":18.8,"hp":2.18}],"hpK":1.031},{"groups":[{"enemy":"swampSlime","count":8,"interval":2.4,"delay":0},{"enemy":"goblin","count":17,"interval":0.9,"delay":12.6,"hp":2.47}],"hpK":1.061},{"groups":[{"enemy":"goblinShaman","count":34,"interval":1.8,"delay":0,"hp":1.41}],"hpK":1.092},{"groups":[{"enemy":"armoredBandit","count":10,"interval":2.2,"delay":0},{"enemy":"wolf","count":17,"interval":0.55,"delay":14.1,"hp":4.12}],"hpK":1.122},{"groups":[{"enemy":"shieldBandit","count":11,"interval":1.6,"delay":0,"hp":2.18,"elite":2},{"enemy":"goblinShaman","count":11,"interval":1.8,"delay":11.7,"hp":1.18,"elite":2},{"enemy":"armoredBandit","count":5,"interval":2.2,"delay":24.6,"elite":1}],"hpK":1.153},{"groups":[{"enemy":"goblinShaman","count":17,"interval":1.53,"delay":0,"hp":2.12,"elite":3},{"enemy":"goblin","count":17,"interval":0.77,"delay":18.8,"hp":3.82,"elite":3}],"hpK":1.183,"uyari":"akin","akin":1},{"groups":[{"enemy":"goblinShaman","count":17,"interval":1.53,"delay":0,"hp":2.35,"elite":3},{"enemy":"shieldBandit","count":17,"interval":1.36,"delay":18.8,"hp":1.41,"elite":3}],"hpK":1.214,"akin":1},{"groups":[{"enemy":"armoredBandit","count":15,"interval":1.87,"delay":0,"elite":2},{"enemy":"raven","count":17,"interval":0.68,"delay":20.2,"hp":3.88}],"hpK":1.244,"akin":1},{"groups":[{"enemy":"goblinShaman","count":17,"interval":1.53,"delay":0,"hp":2.76,"elite":3},{"enemy":"goblin","count":17,"interval":0.77,"delay":18.8,"hp":4.94,"elite":3}],"hpK":1.275,"uyari":"akin","akin":1}]},"16":{"gold":680,"waves":[{"groups":[{"enemy":"swampSlime","count":13,"interval":2.4,"delay":0}],"hpK":1.0},{"groups":[{"enemy":"swampSlime","count":7,"interval":2.4,"delay":0},{"enemy":"armoredBandit","count":6,"interval":2.2,"delay":11.2}],"hpK":1.03},{"groups":[{"enemy":"shieldBandit","count":17,"interval":1.6,"delay":0,"hp":1.06},{"enemy":"goblinShaman","count":17,"interval":1.8,"delay":17.0,"hp":1.18}],"hpK":1.06},{"groups":[{"enemy":"wolf","count":17,"interval":0.55,"delay":0,"hp":4.65},{"enemy":"goblinShaman","count":17,"interval":1.8,"delay":7.1,"hp":1.29}],"hpK":1.09},{"groups":[{"enemy":"goblinShaman","count":17,"interval":1.8,"delay":0,"hp":1.76},{"enemy":"raven","count":17,"interval":0.8,"delay":18.8,"hp":2.65}],"hpK":1.12},{"groups":[{"enemy":"shieldBandit","count":11,"interval":1.6,"delay":0,"hp":1.27},{"enemy":"raven","count":11,"interval":0.8,"delay":11.7,"hp":1.27},{"enemy":"wolf","count":11,"interval":0.55,"delay":18.5,"hp":2.0},{"enemy":"banditCaptain","count":1,"interval":1,"delay":24.8,"boss":"kinli"}],"hpK":1.15},{"groups":[{"enemy":"armoredBandit","count":9,"interval":2.2,"delay":0,"elite":1},{"enemy":"wolf","count":11,"interval":0.55,"delay":12.9,"hp":2.82,"elite":2},{"enemy":"goblinShaman","count":10,"interval":1.8,"delay":18.2,"elite":2}],"hpK":1.18},{"groups":[{"enemy":"goblinShaman","count":11,"interval":1.53,"delay":0,"hp":3.64,"elite":2},{"enemy":"goblin","count":11,"interval":0.77,"delay":12.9,"hp":3.27,"elite":2},{"enemy":"wolf","count":11,"interval":0.47,"delay":20.3,"hp":4.36,"elite":2}],"hpK":1.21},{"groups":[{"enemy":"goblinShaman","count":17,"interval":1.53,"delay":0,"hp":2.53,"elite":3},{"enemy":"raven","count":17,"interval":0.68,"delay":18.8,"hp":3.82}],"hpK":1.24},{"groups":[{"enemy":"goblinShaman","count":17,"interval":1.53,"delay":0,"hp":2.76,"elite":3},{"enemy":"goblin","count":17,"interval":0.77,"delay":18.8,"hp":4.94,"elite":3}],"hpK":1.27},{"groups":[{"enemy":"goblinShaman","count":11,"interval":1.53,"delay":0,"hp":2.55,"elite":2},{"enemy":"shieldBandit","count":8,"interval":1.36,"delay":12.9,"elite":1},{"enemy":"swampSlime","count":4,"interval":2.04,"delay":21.9,"elite":1},{"enemy":"garrik","count":1,"interval":1,"delay":30.2,"boss":"kacar"}],"hpK":1.3,"uyari":"boss2"}]},"17":{"gold":720,"waves":[{"groups":[{"enemy":"skeleton","count":34,"interval":0.8,"delay":0,"hp":1.5}],"hpK":1.0},{"groups":[{"enemy":"skeleton","count":34,"interval":0.8,"delay":0,"hp":1.62}],"hpK":1.035},{"groups":[{"enemy":"skeleton","count":17,"interval":0.8,"delay":0,"hp":2.06},{"enemy":"wolf","count":17,"interval":0.55,"delay":9.5,"hp":3.76,"olu":1}],"hpK":1.07},{"groups":[{"enemy":"skeleton","count":34,"interval":0.8,"delay":0,"hp":2.12}],"hpK":1.105},{"groups":[{"enemy":"skeleton","count":17,"interval":0.8,"delay":0,"hp":2.65},{"enemy":"goblin","count":17,"interval":0.9,"delay":9.5,"hp":3.65,"olu":1}],"hpK":1.14},{"groups":[{"enemy":"skeleton","count":34,"interval":0.68,"delay":0,"hp":2.71,"elite":5}],"hpK":1.175},{"groups":[{"enemy":"skeleton","count":34,"interval":0.68,"delay":0,"hp":3.03,"elite":5}],"hpK":1.21},{"groups":[{"enemy":"skeleton","count":17,"interval":0.68,"delay":0,"hp":3.65,"elite":3},{"enemy":"armoredBandit","count":14,"interval":1.87,"delay":9.5,"olu":1,"elite":2}],"hpK":1.245},{"groups":[{"enemy":"skeleton","count":34,"interval":0.68,"delay":0,"hp":3.65,"elite":5}],"hpK":1.28}]},"18":{"gold":790,"waves":[{"groups":[{"enemy":"fireImp","count":34,"interval":0.6,"delay":0,"hp":2.29}],"hpK":1.0},{"groups":[{"enemy":"fireImp","count":11,"interval":0.6,"delay":0,"hp":4.27},{"enemy":"skeleton","count":11,"interval":0.8,"delay":5.6,"hp":1.18},{"enemy":"goblin","count":11,"interval":0.9,"delay":12.5,"hp":2.09,"olu":1}],"hpK":1.035},{"groups":[{"enemy":"fireImp","count":11,"interval":0.6,"delay":0,"hp":4.82},{"enemy":"skeleton","count":11,"interval":0.8,"delay":5.6,"hp":1.36},{"enemy":"armoredBandit","count":4,"interval":2.2,"delay":12.5,"olu":1}],"hpK":1.07},{"groups":[{"enemy":"fireImp","count":34,"interval":0.6,"delay":0,"hp":3.24}],"hpK":1.105},{"groups":[{"enemy":"skeleton","count":17,"interval":0.8,"delay":0,"hp":2.82},{"enemy":"fireImp","count":17,"interval":0.6,"delay":9.5,"hp":3.29}],"hpK":1.14},{"groups":[{"enemy":"fireImp","count":11,"interval":0.51,"delay":0,"hp":7.0,"elite":2},{"enemy":"skeleton","count":11,"interval":0.68,"delay":5.6,"hp":2.0,"elite":2},{"enemy":"wolf","count":11,"interval":0.47,"delay":12.5,"hp":4.55,"olu":1,"elite":2}],"hpK":1.175},{"groups":[{"enemy":"skeleton","count":17,"interval":0.68,"delay":0,"hp":3.59,"elite":3},{"enemy":"fireImp","count":17,"interval":0.51,"delay":9.5,"hp":4.12,"elite":3}],"hpK":1.21},{"groups":[{"enemy":"fireImp","count":11,"interval":0.51,"delay":0,"hp":8.64,"elite":2},{"enemy":"skeleton","count":11,"interval":0.68,"delay":5.6,"hp":2.45,"elite":2},{"enemy":"shieldBandit","count":11,"interval":1.36,"delay":12.5,"hp":1.45,"olu":1,"elite":2}],"hpK":1.245},{"groups":[{"enemy":"skeleton","count":17,"interval":0.68,"delay":0,"hp":4.29,"elite":3},{"enemy":"fireImp","count":17,"interval":0.51,"delay":9.5,"hp":5.0,"elite":3}],"hpK":1.28}]},"19":{"gold":870,"waves":[{"groups":[{"enemy":"fireImp","count":34,"interval":0.6,"delay":0,"hp":2.56}],"hpK":1.0},{"groups":[{"enemy":"wolf","count":17,"interval":0.55,"delay":0,"hp":4.82,"olu":1},{"enemy":"fireImp","count":17,"interval":0.6,"delay":7.1,"hp":2.47,"olu":1}],"hpK":1.034},{"groups":[{"enemy":"armoredBandit","count":11,"interval":2.2,"delay":0,"olu":1},{"enemy":"skeleton","count":17,"interval":0.8,"delay":15.3,"hp":1.94,"olu":1}],"hpK":1.068},{"groups":[{"enemy":"armoredBandit","count":12,"interval":2.2,"delay":0,"olu":1},{"enemy":"skeleton","count":17,"interval":0.8,"delay":16.5,"hp":2.18,"olu":1}],"hpK":1.102},{"groups":[{"enemy":"armoredBandit","count":14,"interval":2.2,"delay":0,"olu":1},{"enemy":"fireImp","count":17,"interval":0.6,"delay":18.9,"hp":3.47,"olu":1}],"hpK":1.136},{"groups":[{"enemy":"shieldBandit","count":17,"interval":1.6,"delay":0,"hp":1.94,"olu":1,"elite":3},{"enemy":"fireImp","count":17,"interval":0.6,"delay":17.0,"hp":3.88,"olu":1,"elite":3}],"hpK":1.169},{"groups":[{"enemy":"wolf","count":17,"interval":0.47,"delay":0,"hp":8.29,"olu":1,"elite":3},{"enemy":"fireImp","count":17,"interval":0.51,"delay":7.1,"hp":4.29,"olu":1,"elite":3}],"hpK":1.203,"uyari":"olu"},{"groups":[{"enemy":"shieldBandit","count":17,"interval":1.36,"delay":0,"hp":2.29,"olu":1,"elite":3},{"enemy":"fireImp","count":17,"interval":0.51,"delay":17.0,"hp":4.71,"olu":1,"elite":3}],"hpK":1.237},{"groups":[{"enemy":"shieldBandit","count":17,"interval":1.36,"delay":0,"hp":2.53,"olu":1,"elite":3},{"enemy":"fireImp","count":17,"interval":0.51,"delay":17.0,"hp":5.12,"olu":1,"elite":3}],"hpK":1.271},{"groups":[{"enemy":"shieldBandit","count":17,"interval":1.36,"delay":0,"hp":2.71,"olu":1,"elite":3},{"enemy":"fireImp","count":17,"interval":0.51,"delay":17.0,"hp":5.53,"olu":1,"elite":3}],"hpK":1.305}]},"20":{"gold":850,"waves":[{"groups":[{"enemy":"skeleton","count":34,"interval":0.8,"delay":0,"hp":1.85}],"hpK":1.0},{"groups":[{"enemy":"fireImp","count":34,"interval":0.6,"delay":0,"hp":2.85}],"hpK":1.034},{"groups":[{"enemy":"fireImp","count":34,"interval":0.6,"delay":0,"hp":3.18}],"hpK":1.068},{"groups":[{"enemy":"fireImp","count":34,"interval":0.6,"delay":0,"hp":3.56}],"hpK":1.102},{"groups":[{"enemy":"fireImp","count":17,"interval":0.6,"delay":0,"hp":2.41},{"enemy":"skeleton","count":17,"interval":0.8,"delay":7.6,"hp":1.41},{"enemy":"garrik","count":1,"interval":1,"delay":18.1,"boss":"kinli"}],"hpK":1.136},{"groups":[{"enemy":"skeleton","count":17,"interval":0.8,"delay":0,"hp":2.41,"elite":3},{"enemy":"fireImp","count":17,"interval":0.6,"delay":9.5,"hp":2.82,"elite":3}],"hpK":1.169},{"groups":[{"enemy":"fireImp","count":17,"interval":0.51,"delay":0,"hp":5.41,"elite":3},{"enemy":"skeleton","count":17,"interval":0.68,"delay":7.6,"hp":3.12,"elite":3}],"hpK":1.203},{"groups":[{"enemy":"fireImp","count":17,"interval":0.51,"delay":0,"hp":5.94,"elite":3},{"enemy":"skeleton","count":17,"interval":0.68,"delay":7.6,"hp":3.41,"elite":3}],"hpK":1.237},{"groups":[{"enemy":"skeleton","count":11,"interval":0.68,"delay":0,"hp":7.0,"elite":2},{"enemy":"fireImp","count":11,"interval":0.51,"delay":6.8,"hp":4.09,"elite":2},{"enemy":"wolf","count":11,"interval":0.47,"delay":12.5,"hp":6.45,"olu":1,"elite":2}],"hpK":1.271},{"groups":[{"enemy":"skeleton","count":17,"interval":0.68,"delay":0,"hp":2.71,"elite":3},{"enemy":"shieldBandit","count":17,"interval":1.36,"delay":9.5,"hp":1.29,"olu":1,"elite":3},{"enemy":"iskar","count":1,"interval":1,"delay":27.4,"boss":"kacar"}],"hpK":1.305,"uyari":"boss2"}]},"21":{"gold":810,"waves":[{"groups":[{"enemy":"gargoyle","count":23,"interval":1.6,"delay":0}],"hpK":1.0},{"groups":[{"enemy":"gargoyle","count":13,"interval":1.6,"delay":0},{"enemy":"fireImp","count":17,"interval":0.6,"delay":13.4,"hp":2.65}],"hpK":1.034},{"groups":[{"enemy":"gargoyle","count":11,"interval":1.6,"delay":0,"hp":1.36},{"enemy":"skeleton","count":11,"interval":0.8,"delay":11.7,"hp":1.64},{"enemy":"goblin","count":11,"interval":0.9,"delay":18.5,"hp":2.73,"olu":1}],"hpK":1.068},{"groups":[{"enemy":"fireImp","count":11,"interval":0.6,"delay":0,"hp":6.27},{"enemy":"skeleton","count":11,"interval":0.8,"delay":5.6,"hp":1.82},{"enemy":"wolf","count":11,"interval":0.55,"delay":12.5,"hp":4.0,"olu":1}],"hpK":1.102},{"groups":[{"enemy":"gargoyle","count":34,"interval":1.6,"delay":0}],"hpK":1.136},{"groups":[{"enemy":"gargoyle","count":17,"interval":1.6,"delay":0,"hp":1.24},{"enemy":"fireImp","count":17,"interval":0.6,"delay":17.0,"hp":4.12,"elite":3}],"hpK":1.169},{"groups":[{"enemy":"gargoyle","count":11,"interval":1.36,"delay":0,"hp":2.09},{"enemy":"fireImp","count":11,"interval":0.51,"delay":11.7,"hp":3.55,"elite":2},{"enemy":"goblin","count":11,"interval":0.77,"delay":17.3,"hp":4.18,"olu":1,"elite":2}],"hpK":1.203},{"groups":[{"enemy":"gargoyle","count":11,"interval":1.36,"delay":0,"hp":2.27},{"enemy":"fireImp","count":11,"interval":0.51,"delay":11.7,"hp":3.82,"elite":2},{"enemy":"wolf","count":11,"interval":0.47,"delay":17.3,"hp":6.09,"olu":1,"elite":2}],"hpK":1.237},{"groups":[{"enemy":"gargoyle","count":17,"interval":1.36,"delay":0,"hp":1.65},{"enemy":"skeleton","count":17,"interval":0.68,"delay":17.0,"hp":3.82,"elite":3}],"hpK":1.271},{"groups":[{"enemy":"gargoyle","count":34,"interval":1.36,"delay":0,"hp":1.62}],"hpK":1.305}]},"22":{"gold":850,"waves":[{"groups":[{"enemy":"varholKnight","count":8,"interval":2.6,"delay":0}],"hpK":1.0},{"groups":[{"enemy":"varholKnight","count":5,"interval":2.6,"delay":0},{"enemy":"skeleton","count":11,"interval":0.8,"delay":9.2,"hp":1.55},{"enemy":"shieldBandit","count":10,"interval":1.6,"delay":16.0,"olu":1}],"hpK":1.033},{"groups":[{"enemy":"varholKnight","count":5,"interval":2.6,"delay":0},{"enemy":"fireImp","count":11,"interval":0.6,"delay":9.2,"hp":2.45},{"enemy":"shieldBandit","count":11,"interval":1.6,"delay":14.8,"olu":1}],"hpK":1.066},{"groups":[{"enemy":"varholKnight","count":6,"interval":2.6,"delay":0},{"enemy":"skeleton","count":11,"interval":0.8,"delay":10.6,"hp":1.91},{"enemy":"goblin","count":11,"interval":0.9,"delay":17.4,"hp":3.27,"olu":1}],"hpK":1.099},{"groups":[{"enemy":"gargoyle","count":17,"interval":1.6,"delay":0,"hp":1.18},{"enemy":"varholKnight","count":5,"interval":2.6,"delay":17.0}],"hpK":1.132},{"groups":[{"enemy":"varholKnight","count":7,"interval":2.6,"delay":0},{"enemy":"fireImp","count":11,"interval":0.6,"delay":12.0,"hp":3.36},{"enemy":"armoredBandit","count":7,"interval":2.2,"delay":17.6,"olu":1}],"hpK":1.165},{"groups":[{"enemy":"gargoyle","count":17,"interval":1.6,"delay":0,"hp":1.41},{"enemy":"fireImp","count":17,"interval":0.6,"delay":17.0,"hp":4.71,"elite":3}],"hpK":1.198},{"groups":[{"enemy":"gargoyle","count":17,"interval":1.36,"delay":0,"hp":1.53},{"enemy":"fireImp","count":17,"interval":0.51,"delay":17.0,"hp":5.12,"elite":3}],"hpK":1.231},{"groups":[{"enemy":"gargoyle","count":11,"interval":1.36,"delay":0,"hp":2.55},{"enemy":"fireImp","count":11,"interval":0.51,"delay":11.7,"hp":4.27,"elite":2},{"enemy":"armoredBandit","count":9,"interval":1.87,"delay":17.3,"olu":1,"elite":1}],"hpK":1.264},{"groups":[{"enemy":"gargoyle","count":11,"interval":1.36,"delay":0,"hp":2.82},{"enemy":"skeleton","count":11,"interval":0.68,"delay":11.7,"hp":3.27,"elite":2},{"enemy":"varholKnight","count":4,"interval":2.21,"delay":18.5,"elite":1}],"hpK":1.297},{"groups":[{"enemy":"gargoyle","count":11,"interval":1.36,"delay":0,"hp":3.0},{"enemy":"skeleton","count":11,"interval":0.68,"delay":11.7,"hp":3.45,"elite":2},{"enemy":"fireImp","count":11,"interval":0.51,"delay":18.5,"hp":5.0,"elite":2}],"hpK":1.33}]},"23":{"gold":930,"waves":[{"groups":[{"enemy":"gargoyle","count":27,"interval":1.6,"delay":0}],"hpK":1.0},{"groups":[{"enemy":"varholKnight","count":5,"interval":2.6,"delay":0},{"enemy":"wolf","count":17,"interval":0.55,"delay":9.2,"hp":4.94,"olu":1}],"hpK":1.033},{"groups":[{"enemy":"fireImp","count":11,"interval":0.6,"delay":0,"hp":6.45},{"enemy":"gargoyle","count":7,"interval":1.6,"delay":5.6},{"enemy":"wolf","count":11,"interval":0.55,"delay":13.8,"hp":4.18,"olu":1}],"hpK":1.066},{"groups":[{"enemy":"fireImp","count":17,"interval":0.6,"delay":0,"hp":4.65},{"enemy":"armoredBandit","count":12,"interval":2.2,"delay":7.6,"olu":1}],"hpK":1.099},{"groups":[{"enemy":"fireImp","count":17,"interval":0.6,"delay":0,"hp":5.12},{"enemy":"skeleton","count":17,"interval":0.8,"delay":7.6,"hp":2.94}],"hpK":1.132},{"groups":[{"enemy":"gargoyle","count":17,"interval":1.6,"delay":0,"hp":1.41},{"enemy":"shieldBandit","count":17,"interval":1.6,"delay":17.0,"hp":1.88,"olu":1}],"hpK":1.165},{"groups":[{"enemy":"gargoyle","count":17,"interval":1.6,"delay":0,"hp":1.53},{"enemy":"wolf","count":17,"interval":0.55,"delay":17.0,"hp":8.0,"olu":1,"elite":3}],"hpK":1.198,"uyari":"gargoyle"},{"groups":[{"enemy":"varholKnight","count":9,"interval":2.21,"delay":0,"elite":1},{"enemy":"fireImp","count":11,"interval":0.51,"delay":14.9,"hp":4.27,"elite":2},{"enemy":"skeleton","count":11,"interval":0.68,"delay":20.5,"hp":3.0,"elite":2}],"hpK":1.231},{"groups":[{"enemy":"varholKnight","count":9,"interval":2.21,"delay":0,"elite":1},{"enemy":"gargoyle","count":11,"interval":1.36,"delay":14.9,"hp":1.09},{"enemy":"fireImp","count":11,"interval":0.51,"delay":26.6,"hp":4.64,"elite":2}],"hpK":1.264},{"groups":[{"enemy":"varholKnight","count":10,"interval":2.21,"delay":0,"elite":2},{"enemy":"gargoyle","count":17,"interval":1.36,"delay":16.3,"hp":1.59}],"hpK":1.297},{"groups":[{"enemy":"varholKnight","count":11,"interval":2.21,"delay":0,"elite":2},{"enemy":"gargoyle","count":11,"interval":1.36,"delay":17.7,"hp":1.27},{"enemy":"skeleton","count":11,"interval":0.68,"delay":29.4,"hp":3.73,"elite":2}],"hpK":1.33}]},"24":{"gold":960,"waves":[{"groups":[{"enemy":"fireImp","count":34,"interval":0.6,"delay":0,"hp":3.68}],"hpK":1.0},{"groups":[{"enemy":"fireImp","count":11,"interval":0.6,"delay":0,"hp":6.55},{"enemy":"skeleton","count":11,"interval":0.8,"delay":5.6,"hp":1.91},{"enemy":"armoredBandit","count":6,"interval":2.2,"delay":12.5,"olu":1}],"hpK":1.032},{"groups":[{"enemy":"gargoyle","count":11,"interval":1.6,"delay":0,"hp":1.73},{"enemy":"fireImp","count":11,"interval":0.6,"delay":11.7,"hp":2.91},{"enemy":"goblin","count":11,"interval":0.9,"delay":17.3,"hp":3.45,"olu":1}],"hpK":1.065},{"groups":[{"enemy":"skeleton","count":17,"interval":0.8,"delay":0,"hp":3.53},{"enemy":"shieldBandit","count":17,"interval":1.6,"delay":9.5,"hp":1.65,"olu":1}],"hpK":1.097},{"groups":[{"enemy":"fireImp","count":11,"interval":0.6,"delay":0,"hp":8.55},{"enemy":"gargoyle","count":9,"interval":1.6,"delay":5.6},{"enemy":"wolf","count":11,"interval":0.55,"delay":15.6,"hp":5.55,"olu":1}],"hpK":1.129},{"groups":[{"enemy":"gargoyle","count":11,"interval":1.6,"delay":0,"hp":1.27},{"enemy":"varholKnight","count":2,"interval":2.6,"delay":11.7},{"enemy":"goblin","count":11,"interval":0.9,"delay":16.5,"hp":2.55,"olu":1},{"enemy":"varholKomutani","count":1,"interval":1,"delay":25.0,"boss":"sampiyon"}],"hpK":1.161},{"groups":[{"enemy":"gargoyle","count":17,"interval":1.6,"delay":0,"hp":1.12},{"enemy":"fireImp","count":17,"interval":0.6,"delay":17.0,"hp":3.76}],"hpK":1.194},{"groups":[{"enemy":"gargoyle","count":17,"interval":1.36,"delay":0,"hp":1.76},{"enemy":"skeleton","count":17,"interval":0.68,"delay":17.0,"hp":4.12,"elite":3}],"hpK":1.226},{"groups":[{"enemy":"varholKnight","count":10,"interval":2.21,"delay":0,"elite":2},{"enemy":"fireImp","count":17,"interval":0.51,"delay":16.3,"hp":6.29,"elite":3}],"hpK":1.258},{"groups":[{"enemy":"varholKnight","count":11,"interval":2.21,"delay":0,"elite":2},{"enemy":"gargoyle","count":17,"interval":1.36,"delay":17.7,"hp":1.65}],"hpK":1.29},{"groups":[{"enemy":"gargoyle","count":17,"interval":1.36,"delay":0,"hp":2.18},{"enemy":"varholKnight","count":9,"interval":2.21,"delay":17.0,"elite":1}],"hpK":1.323},{"groups":[{"enemy":"gargoyle","count":11,"interval":1.36,"delay":0,"hp":1.91},{"enemy":"skeleton","count":11,"interval":0.68,"delay":11.7,"hp":2.27,"elite":2},{"enemy":"varholKnight","count":3,"interval":2.21,"delay":18.5,"elite":1},{"enemy":"iskar","count":1,"interval":1,"delay":25.8,"boss":"kinli"}],"hpK":1.355}]},"25":{"gold":960,"waves":[{"groups":[{"enemy":"ghost","count":34,"interval":0.9,"delay":0,"hp":2.18}],"hpK":1.0},{"groups":[{"enemy":"necromancer","count":17,"interval":2.2,"delay":0,"hp":1.53},{"enemy":"fireImp","count":17,"interval":0.6,"delay":22.6,"hp":3.76}],"hpK":1.032},{"groups":[{"enemy":"ghost","count":17,"interval":0.9,"delay":0,"hp":2.71},{"enemy":"fireImp","count":17,"interval":0.6,"delay":10.4,"hp":4.12}],"hpK":1.065},{"groups":[{"enemy":"necromancer","count":17,"interval":2.2,"delay":0,"hp":1.82},{"enemy":"gargoyle","count":17,"interval":1.6,"delay":22.6,"hp":1.12}],"hpK":1.097},{"groups":[{"enemy":"necromancer","count":11,"interval":2.2,"delay":0,"hp":3.09},{"enemy":"varholKnight","count":3,"interval":2.6,"delay":15.3},{"enemy":"armoredBandit","count":8,"interval":2.2,"delay":21.6,"olu":1}],"hpK":1.129},{"groups":[{"enemy":"necromancer","count":11,"interval":2.2,"delay":0,"hp":3.36},{"enemy":"skeleton","count":11,"interval":0.8,"delay":15.3,"hp":2.91},{"enemy":"shieldBandit","count":11,"interval":1.6,"delay":22.2,"hp":1.73,"olu":1}],"hpK":1.161},{"groups":[{"enemy":"varholKnight","count":9,"interval":2.6,"delay":0},{"enemy":"ghost","count":11,"interval":0.9,"delay":14.9,"hp":2.45},{"enemy":"necromancer","count":11,"interval":2.2,"delay":22.3,"hp":1.45}],"hpK":1.194},{"groups":[{"enemy":"gargoyle","count":11,"interval":1.36,"delay":0,"hp":2.91},{"enemy":"fireImp","count":11,"interval":0.51,"delay":11.7,"hp":4.91,"elite":2},{"enemy":"necromancer","count":11,"interval":1.87,"delay":17.3,"hp":1.64,"elite":2}],"hpK":1.226},{"groups":[{"enemy":"necromancer","count":11,"interval":1.87,"delay":0,"hp":4.27,"elite":2},{"enemy":"fireImp","count":11,"interval":0.51,"delay":15.3,"hp":5.27,"elite":2},{"enemy":"goblin","count":11,"interval":0.77,"delay":20.9,"hp":6.27,"olu":1,"elite":2}],"hpK":1.258},{"groups":[{"enemy":"necromancer","count":11,"interval":1.87,"delay":0,"hp":4.55,"elite":2},{"enemy":"skeleton","count":11,"interval":0.68,"delay":15.3,"hp":4.0,"elite":2},{"enemy":"armoredBandit","count":11,"interval":1.87,"delay":22.2,"hp":1.09,"olu":1,"elite":2}],"hpK":1.29},{"groups":[{"enemy":"varholKnight","count":8,"interval":2.21,"delay":0,"hp":1.5,"elite":1},{"enemy":"ghost","count":8,"interval":0.77,"delay":13.4,"hp":3.0,"elite":1},{"enemy":"gargoyle","count":8,"interval":1.36,"delay":19.4,"hp":1.38},{"enemy":"necromancer","count":8,"interval":1.87,"delay":28.4,"hp":1.88,"elite":1}],"hpK":1.323},{"groups":[{"enemy":"necromancer","count":11,"interval":1.87,"delay":0,"hp":5.18,"elite":2},{"enemy":"ghost","count":11,"interval":0.77,"delay":15.3,"hp":3.45,"elite":2},{"enemy":"goblin","count":11,"interval":0.77,"delay":22.8,"hp":7.64,"olu":1,"elite":2}],"hpK":1.355}]},"26":{"gold":1020,"waves":[{"groups":[{"enemy":"runeGuard","count":21,"interval":2.2,"delay":0}],"hpK":1.0},{"groups":[{"enemy":"iceTroll","count":7,"interval":3.0,"delay":0},{"enemy":"necromancer","count":17,"interval":2.2,"delay":13.6,"hp":1.35}],"hpK":1.032},{"groups":[{"enemy":"runeGuard","count":13,"interval":2.2,"delay":0},{"enemy":"gargoyle","count":17,"interval":1.6,"delay":17.7,"hp":1.12}],"hpK":1.063},{"groups":[{"enemy":"iceTroll","count":8,"interval":3.0,"delay":0},{"enemy":"skeleton","count":11,"interval":0.8,"delay":15.2,"hp":2.64},{"enemy":"armoredBandit","count":8,"interval":2.2,"delay":22.0,"olu":1}],"hpK":1.095},{"groups":[{"enemy":"fireImp","count":11,"interval":0.6,"delay":0,"hp":10.0},{"enemy":"varholKnight","count":3,"interval":2.6,"delay":5.6},{"enemy":"iceTroll","count":3,"interval":3.0,"delay":11.9}],"hpK":1.127},{"groups":[{"enemy":"iceTroll","count":17,"interval":3.0,"delay":0}],"hpK":1.158},{"groups":[{"enemy":"runeGuard","count":11,"interval":2.2,"delay":0,"hp":1.64},{"enemy":"iceTroll","count":4,"interval":3.0,"delay":15.3},{"enemy":"gargoyle","count":11,"interval":1.6,"delay":23.9,"hp":1.18}],"hpK":1.19},{"groups":[{"enemy":"iceTroll","count":11,"interval":3.0,"delay":0,"elite":2},{"enemy":"gargoyle","count":11,"interval":1.6,"delay":20.2,"hp":1.27},{"enemy":"runeGuard","count":8,"interval":2.2,"delay":31.8,"elite":1}],"hpK":1.222},{"groups":[{"enemy":"gargoyle","count":11,"interval":1.36,"delay":0,"hp":3.36},{"enemy":"iceTroll","count":5,"interval":2.55,"delay":11.7,"elite":1},{"enemy":"fireImp","count":11,"interval":0.51,"delay":21.9,"hp":5.55,"elite":2}],"hpK":1.253},{"groups":[{"enemy":"iceTroll","count":11,"interval":2.55,"delay":0,"hp":1.09,"elite":2},{"enemy":"ghost","count":11,"interval":0.77,"delay":20.2,"hp":3.18,"elite":2},{"enemy":"shieldBandit","count":11,"interval":1.36,"delay":27.6,"hp":2.36,"olu":1,"elite":2}],"hpK":1.285},{"groups":[{"enemy":"runeGuard","count":8,"interval":1.87,"delay":0,"hp":2.88,"elite":1},{"enemy":"ghost","count":8,"interval":0.77,"delay":11.7,"hp":3.12,"elite":1},{"enemy":"fireImp","count":8,"interval":0.51,"delay":17.6,"hp":5.75,"elite":1},{"enemy":"iceTroll","count":4,"interval":2.55,"delay":22.3,"elite":1}],"hpK":1.317},{"groups":[{"enemy":"runeGuard","count":8,"interval":1.87,"delay":0,"hp":3.12,"elite":1},{"enemy":"necromancer","count":8,"interval":1.87,"delay":11.7,"hp":2.0,"elite":1},{"enemy":"fireImp","count":8,"interval":0.51,"delay":23.4,"hp":6.12,"elite":1},{"enemy":"iceTroll","count":4,"interval":2.55,"delay":28.0,"elite":1}],"hpK":1.348},{"groups":[{"enemy":"necromancer","count":11,"interval":1.87,"delay":0,"hp":5.64,"elite":2},{"enemy":"iceTroll","count":6,"interval":2.55,"delay":15.3,"elite":1},{"enemy":"armoredBandit","count":11,"interval":1.87,"delay":27.2,"hp":1.36,"olu":1,"elite":2}],"hpK":1.38}]},"27":{"gold":1150,"waves":[{"groups":[{"enemy":"fireImp","count":34,"interval":0.6,"delay":0,"hp":4.74}],"hpK":1.0},{"groups":[{"enemy":"iceTroll","count":7,"interval":3.0,"delay":0},{"enemy":"gargoyle","count":17,"interval":1.6,"delay":13.6,"hp":1.12}],"hpK":1.032},{"groups":[{"enemy":"fireImp","count":17,"interval":0.6,"delay":0,"hp":5.82},{"enemy":"wolf","count":17,"interval":0.55,"delay":7.6,"hp":7.53,"olu":1}],"hpK":1.063},{"groups":[{"enemy":"ghost","count":17,"interval":0.9,"delay":0,"hp":3.41},{"enemy":"varholKnight","count":7,"interval":2.6,"delay":10.4}],"hpK":1.095},{"groups":[{"enemy":"fireImp","count":17,"interval":0.6,"delay":0,"hp":6.88},{"enemy":"skeleton","count":17,"interval":0.8,"delay":7.6,"hp":3.94}],"hpK":1.127},{"groups":[{"enemy":"iceTroll","count":10,"interval":3.0,"delay":0},{"enemy":"runeGuard","count":14,"interval":2.2,"delay":18.5}],"hpK":1.158},{"groups":[{"enemy":"varholKnight","count":10,"interval":2.6,"delay":0},{"enemy":"fireImp","count":11,"interval":0.6,"delay":16.3,"hp":5.09},{"enemy":"runeGuard","count":8,"interval":2.2,"delay":21.9}],"hpK":1.19},{"groups":[{"enemy":"gargoyle","count":11,"interval":1.6,"delay":0,"hp":3.27},{"enemy":"runeGuard","count":8,"interval":2.2,"delay":11.7,"elite":1},{"enemy":"iceTroll","count":5,"interval":3.0,"delay":23.4,"elite":1}],"hpK":1.222},{"groups":[{"enemy":"ghost","count":34,"interval":0.77,"delay":0,"hp":4.59,"elite":5}],"hpK":1.253,"uyari":"hayalet"},{"groups":[{"enemy":"varholKnight","count":11,"interval":2.21,"delay":0,"hp":1.18,"elite":2},{"enemy":"ghost","count":11,"interval":0.77,"delay":17.7,"hp":3.36,"elite":2},{"enemy":"iceTroll","count":5,"interval":2.55,"delay":25.2,"elite":1}],"hpK":1.285,"pusu":1},{"groups":[{"enemy":"iceTroll","count":11,"interval":2.55,"delay":0,"hp":1.27,"elite":2},{"enemy":"varholKnight","count":6,"interval":2.21,"delay":20.2,"elite":1},{"enemy":"skeleton","count":11,"interval":0.68,"delay":30.7,"hp":4.73,"elite":2}],"hpK":1.317},{"groups":[{"enemy":"necromancer","count":11,"interval":1.87,"delay":0,"hp":5.64,"elite":2},{"enemy":"skeleton","count":11,"interval":0.68,"delay":15.3,"hp":5.0,"elite":2},{"enemy":"wolf","count":11,"interval":0.47,"delay":22.2,"hp":11.18,"olu":1,"elite":2}],"hpK":1.348},{"groups":[{"enemy":"iceTroll","count":15,"interval":2.55,"delay":0,"elite":2},{"enemy":"skeleton","count":17,"interval":0.68,"delay":26.8,"hp":6.76,"elite":3}],"hpK":1.38}]},"28":{"gold":1230,"waves":[{"groups":[{"enemy":"fireImp","count":34,"interval":0.6,"delay":0,"hp":5.18}],"hpK":1.0},{"groups":[{"enemy":"skeleton","count":11,"interval":0.8,"delay":0,"hp":6.36},{"enemy":"varholKnight","count":3,"interval":2.6,"delay":6.8},{"enemy":"wolf","count":11,"interval":0.55,"delay":13.1,"hp":5.91,"olu":1}],"hpK":1.031},{"groups":[{"enemy":"runeGuard","count":15,"interval":2.2,"delay":0},{"enemy":"armoredBandit","count":17,"interval":2.2,"delay":20.2,"olu":1}],"hpK":1.062},{"groups":[{"enemy":"skeleton","count":11,"interval":0.8,"delay":0,"hp":7.36},{"enemy":"iceTroll","count":4,"interval":3.0,"delay":6.8},{"enemy":"armoredBandit","count":9,"interval":2.2,"delay":15.4,"olu":1}],"hpK":1.093},{"groups":[{"enemy":"fireImp","count":17,"interval":0.6,"delay":0,"hp":7.24},{"enemy":"iceTroll","count":8,"interval":3.0,"delay":7.6}],"hpK":1.125},{"groups":[{"enemy":"varholKnight","count":10,"interval":2.6,"delay":0},{"enemy":"iceTroll","count":8,"interval":3.0,"delay":16.3}],"hpK":1.156},{"groups":[{"enemy":"varholKnight","count":6,"interval":2.6,"delay":0},{"enemy":"runeGuard","count":9,"interval":2.2,"delay":10.6},{"enemy":"buzTroluReisi","count":1,"interval":1,"delay":24.5,"boss":"sampiyon"}],"hpK":1.187},{"groups":[{"enemy":"necromancer","count":17,"interval":2.2,"delay":0,"hp":2.06},{"enemy":"ghost","count":17,"interval":0.9,"delay":22.6,"hp":2.76}],"hpK":1.218},{"groups":[{"enemy":"necromancer","count":17,"interval":1.87,"delay":0,"hp":3.12,"elite":3},{"enemy":"varholKnight","count":10,"interval":2.21,"delay":22.6,"elite":2}],"hpK":1.249},{"groups":[{"enemy":"gargoyle","count":11,"interval":1.36,"delay":0,"hp":3.91},{"enemy":"fireImp","count":11,"interval":0.51,"delay":11.7,"hp":6.45,"elite":2},{"enemy":"necromancer","count":11,"interval":1.87,"delay":17.3,"hp":2.09,"elite":2}],"hpK":1.28},{"groups":[{"enemy":"iceTroll","count":11,"interval":2.55,"delay":0,"hp":1.27,"elite":2},{"enemy":"varholKnight","count":6,"interval":2.21,"delay":20.2,"elite":1},{"enemy":"goblin","count":11,"interval":0.77,"delay":30.7,"hp":8.09,"olu":1,"elite":2}],"hpK":1.312},{"groups":[{"enemy":"gargoyle","count":11,"interval":1.36,"delay":0,"hp":4.36},{"enemy":"ghost","count":11,"interval":0.77,"delay":11.7,"hp":3.91,"elite":2},{"enemy":"skeleton","count":11,"interval":0.68,"delay":19.1,"hp":5.09,"elite":2}],"hpK":1.343},{"groups":[{"enemy":"runeGuard","count":11,"interval":1.87,"delay":0,"hp":2.55,"elite":2},{"enemy":"iceTroll","count":6,"interval":2.55,"delay":15.3,"elite":1},{"enemy":"shieldBandit","count":11,"interval":1.36,"delay":27.2,"hp":3.09,"olu":1,"elite":2}],"hpK":1.374},{"groups":[{"enemy":"runeGuard","count":11,"interval":1.87,"delay":0,"hp":1.45,"elite":2},{"enemy":"iceTroll","count":4,"interval":2.55,"delay":15.3,"elite":1},{"enemy":"gargoyle","count":11,"interval":1.36,"delay":23.9,"hp":1.09},{"enemy":"kemikKral","count":1,"interval":1,"delay":36.6,"boss":"cekilir"}],"hpK":1.405,"uyari":"boss2"}]},"29":{"gold":1170,"waves":[{"groups":[{"enemy":"ram","count":8,"interval":4.0,"delay":0}],"hpK":1.0},{"groups":[{"enemy":"ram","count":4,"interval":4.0,"delay":0},{"enemy":"ghost","count":11,"interval":0.9,"delay":10.8,"hp":2.09},{"enemy":"goblin","count":11,"interval":0.9,"delay":18.2,"hp":4.64,"olu":1}],"hpK":1.031},{"groups":[{"enemy":"ram","count":5,"interval":4.0,"delay":0},{"enemy":"fireImp","count":11,"interval":0.6,"delay":13.0,"hp":4.18},{"enemy":"armoredBandit","count":9,"interval":2.2,"delay":18.6,"olu":1}],"hpK":1.062},{"groups":[{"enemy":"ram","count":5,"interval":4.0,"delay":0},{"enemy":"varholKnight","count":4,"interval":2.6,"delay":13.0},{"enemy":"goblin","count":11,"interval":0.9,"delay":20.7,"hp":5.27,"olu":1}],"hpK":1.093},{"groups":[{"enemy":"skeleton","count":11,"interval":0.8,"delay":0,"hp":8.27},{"enemy":"ram","count":2,"interval":4.0,"delay":6.8},{"enemy":"armoredBandit","count":10,"interval":2.2,"delay":13.2,"olu":1}],"hpK":1.125},{"groups":[{"enemy":"varholKnight","count":11,"interval":2.6,"delay":0},{"enemy":"gargoyle","count":11,"interval":1.6,"delay":17.7,"hp":1.27},{"enemy":"wolf","count":11,"interval":0.55,"delay":29.4,"hp":8.18,"olu":1}],"hpK":1.156},{"groups":[{"enemy":"gargoyle","count":11,"interval":1.6,"delay":0,"hp":3.36},{"enemy":"varholKnight","count":5,"interval":2.6,"delay":11.7},{"enemy":"ram","count":2,"interval":4.0,"delay":20.8}],"hpK":1.187},{"groups":[{"enemy":"varholKnight","count":8,"interval":2.6,"delay":0,"hp":1.5},{"enemy":"skeleton","count":8,"interval":0.8,"delay":13.4,"hp":3.88},{"enemy":"necromancer","count":8,"interval":2.2,"delay":19.0,"hp":1.75},{"enemy":"ram","count":2,"interval":4.0,"delay":30.6}],"hpK":1.218},{"groups":[{"enemy":"necromancer","count":8,"interval":1.87,"delay":0,"hp":7.0,"elite":1},{"enemy":"skeleton","count":8,"interval":0.68,"delay":11.7,"hp":4.12,"elite":1},{"enemy":"ghost","count":8,"interval":0.77,"delay":17.2,"hp":3.12,"elite":1},{"enemy":"ram","count":2,"interval":3.4,"delay":23.2,"elite":1}],"hpK":1.249},{"groups":[{"enemy":"ram","count":7,"interval":3.4,"delay":0,"elite":1},{"enemy":"runeGuard","count":10,"interval":1.87,"delay":17.4,"elite":2},{"enemy":"iceTroll","count":6,"interval":2.55,"delay":31.5,"elite":1}],"hpK":1.28},{"groups":[{"enemy":"gargoyle","count":11,"interval":1.36,"delay":0,"hp":4.27},{"enemy":"ram","count":3,"interval":3.4,"delay":11.7,"elite":1},{"enemy":"runeGuard","count":11,"interval":1.87,"delay":20.3,"elite":2}],"hpK":1.312},{"groups":[{"enemy":"runeGuard","count":8,"interval":1.87,"delay":0,"hp":3.5,"elite":1},{"enemy":"fireImp","count":8,"interval":0.51,"delay":11.7,"hp":6.88,"elite":1},{"enemy":"necromancer","count":8,"interval":1.87,"delay":16.3,"hp":2.25,"elite":1},{"enemy":"ram","count":2,"interval":3.4,"delay":28.0,"elite":1}],"hpK":1.343},{"groups":[{"enemy":"gargoyle","count":17,"interval":1.36,"delay":0,"hp":3.12},{"enemy":"iceTroll","count":13,"interval":2.55,"delay":17.0,"elite":2}],"hpK":1.374},{"groups":[{"enemy":"iceTroll","count":17,"interval":2.55,"delay":0,"elite":3},{"enemy":"ram","count":8,"interval":3.4,"delay":30.1,"elite":1}],"hpK":1.405}]},"30":{"gold":1130,"waves":[{"groups":[{"enemy":"boneGiant","count":7,"interval":4.5,"delay":0}],"hpK":1.0},{"groups":[{"enemy":"boneGiant","count":4,"interval":4.5,"delay":0},{"enemy":"runeGuard","count":13,"interval":2.2,"delay":11.9}],"hpK":1.031},{"groups":[{"enemy":"boneGiant","count":4,"interval":4.5,"delay":0},{"enemy":"iceTroll","count":4,"interval":3.0,"delay":11.9},{"enemy":"goblin","count":11,"interval":0.9,"delay":20.5,"hp":5.27,"olu":1}],"hpK":1.061},{"groups":[{"enemy":"boneGiant","count":4,"interval":4.5,"delay":0},{"enemy":"gargoyle","count":11,"interval":1.6,"delay":11.9,"hp":1.18},{"enemy":"shieldBandit","count":11,"interval":1.6,"delay":23.6,"hp":1.91,"olu":1}],"hpK":1.092},{"groups":[{"enemy":"boneGiant","count":4,"interval":4.5,"delay":0},{"enemy":"gargoyle","count":17,"interval":1.6,"delay":11.9,"hp":1.59}],"hpK":1.123},{"groups":[{"enemy":"iceTroll","count":11,"interval":3.0,"delay":0},{"enemy":"gargoyle","count":17,"interval":1.6,"delay":20.2,"hp":1.71}],"hpK":1.154},{"groups":[{"enemy":"boneGiant","count":5,"interval":4.5,"delay":0},{"enemy":"ram","count":5,"interval":4.0,"delay":14.4}],"hpK":1.184},{"groups":[{"enemy":"gargoyle","count":11,"interval":1.6,"delay":0,"hp":3.73},{"enemy":"boneGiant","count":2,"interval":4.5,"delay":11.7},{"enemy":"necromancer","count":11,"interval":2.2,"delay":18.6,"hp":2.0}],"hpK":1.215},{"groups":[{"enemy":"ram","count":7,"interval":4.0,"delay":0,"elite":1},{"enemy":"skeleton","count":11,"interval":0.8,"delay":17.4,"hp":4.64,"elite":2},{"enemy":"necromancer","count":11,"interval":2.2,"delay":24.2,"hp":2.18,"elite":2}],"hpK":1.246},{"groups":[{"enemy":"varholKnight","count":8,"interval":2.21,"delay":0,"hp":1.75,"elite":1},{"enemy":"fireImp","count":8,"interval":0.51,"delay":13.4,"hp":6.38,"elite":1},{"enemy":"ghost","count":8,"interval":0.77,"delay":18.1,"hp":3.5,"elite":1},{"enemy":"boneGiant","count":2,"interval":3.82,"delay":24.0,"elite":1}],"hpK":1.276},{"groups":[{"enemy":"runeGuard","count":8,"interval":1.87,"delay":0,"hp":3.38,"elite":1},{"enemy":"ram","count":2,"interval":3.4,"delay":11.7,"elite":1},{"enemy":"necromancer","count":8,"interval":1.87,"delay":18.1,"hp":2.25,"elite":1},{"enemy":"boneGiant","count":2,"interval":3.82,"delay":29.8,"elite":1}],"hpK":1.307},{"groups":[{"enemy":"ram","count":8,"interval":3.4,"delay":0,"elite":1},{"enemy":"gargoyle","count":8,"interval":1.36,"delay":19.6,"hp":1.75},{"enemy":"necromancer","count":8,"interval":1.87,"delay":28.6,"hp":2.38,"elite":1},{"enemy":"boneGiant","count":2,"interval":3.82,"delay":40.3,"elite":1}],"hpK":1.338},{"groups":[{"enemy":"boneGiant","count":7,"interval":3.82,"delay":0,"elite":1},{"enemy":"gargoyle","count":11,"interval":1.36,"delay":19.3,"hp":2.0},{"enemy":"ram","count":4,"interval":3.4,"delay":31.0,"elite":1}],"hpK":1.369},{"groups":[{"enemy":"ram","count":9,"interval":3.4,"delay":0,"elite":1},{"enemy":"boneGiant","count":3,"interval":3.82,"delay":21.8,"elite":1},{"enemy":"gargoyle","count":11,"interval":1.36,"delay":31.2,"hp":2.09}],"hpK":1.399},{"groups":[{"enemy":"iceTroll","count":8,"interval":2.55,"delay":0,"hp":2.25,"elite":1},{"enemy":"fireImp","count":8,"interval":0.51,"delay":15.2,"hp":8.12,"elite":1},{"enemy":"skeleton","count":8,"interval":0.68,"delay":19.8,"hp":5.75,"elite":1},{"enemy":"boneGiant","count":2,"interval":3.82,"delay":25.4,"elite":1}],"hpK":1.43}]},"31":{"gold":1160,"waves":[{"groups":[{"enemy":"runeGuard","count":30,"interval":2.2,"delay":0}],"hpK":1.0},{"groups":[{"enemy":"varholKnight","count":9,"interval":2.6,"delay":0},{"enemy":"necromancer","count":11,"interval":2.2,"delay":14.9,"hp":1.45},{"enemy":"wolf","count":11,"interval":0.55,"delay":30.2,"hp":7.09,"olu":1}],"hpK":1.031},{"groups":[{"enemy":"ram","count":5,"interval":4.0,"delay":0},{"enemy":"skeleton","count":17,"interval":0.8,"delay":13.0,"hp":4.29}],"hpK":1.061},{"groups":[{"enemy":"varholKnight","count":19,"interval":2.6,"delay":0}],"hpK":1.092},{"groups":[{"enemy":"ghost","count":17,"interval":0.9,"delay":0,"hp":4.65},{"enemy":"boneGiant","count":4,"interval":4.5,"delay":10.4}],"hpK":1.123},{"groups":[{"enemy":"iceTroll","count":22,"interval":3.0,"delay":0}],"hpK":1.154},{"groups":[{"enemy":"ram","count":12,"interval":4.0,"delay":0}],"hpK":1.184},{"groups":[{"enemy":"gargoyle","count":11,"interval":1.6,"delay":0,"hp":4.0},{"enemy":"iceTroll","count":6,"interval":3.0,"delay":11.7},{"enemy":"armoredBandit","count":11,"interval":2.2,"delay":23.6,"hp":1.27,"olu":1}],"hpK":1.215},{"groups":[{"enemy":"ram","count":8,"interval":4.0,"delay":0,"elite":1},{"enemy":"gargoyle","count":17,"interval":1.6,"delay":19.6,"hp":2.24}],"hpK":1.246},{"groups":[{"enemy":"gargoyle","count":11,"interval":1.36,"delay":0,"hp":4.45},{"enemy":"fireImp","count":11,"interval":0.51,"delay":11.7,"hp":7.45,"elite":2},{"enemy":"iceTroll","count":6,"interval":2.55,"delay":17.3,"elite":1}],"hpK":1.276,"uyari":"akin","akin":1},{"groups":[{"enemy":"gargoyle","count":17,"interval":1.36,"delay":0,"hp":3.06},{"enemy":"necromancer","count":17,"interval":1.87,"delay":17.0,"hp":3.35,"elite":3}],"hpK":1.307,"akin":1},{"groups":[{"enemy":"boneGiant","count":7,"interval":3.82,"delay":0,"elite":1},{"enemy":"gargoyle","count":11,"interval":1.36,"delay":19.3,"hp":2.0},{"enemy":"iceTroll","count":7,"interval":2.55,"delay":31.0,"elite":1}],"hpK":1.338,"akin":1},{"groups":[{"enemy":"necromancer","count":11,"interval":1.87,"delay":0,"hp":7.0,"elite":2},{"enemy":"gargoyle","count":11,"interval":1.36,"delay":15.3,"hp":2.09},{"enemy":"varholKnight","count":7,"interval":2.21,"delay":27.0,"elite":1}],"hpK":1.369,"akin":1},{"groups":[{"enemy":"ram","count":10,"interval":3.4,"delay":0,"elite":2},{"enemy":"skeleton","count":11,"interval":0.68,"delay":24.0,"hp":6.45,"elite":2},{"enemy":"necromancer","count":11,"interval":1.87,"delay":30.8,"hp":3.0,"elite":2}],"hpK":1.399,"akin":1},{"groups":[{"enemy":"varholKnight","count":11,"interval":2.21,"delay":0,"hp":1.82,"elite":2},{"enemy":"ghost","count":11,"interval":0.77,"delay":17.7,"hp":5.18,"elite":2},{"enemy":"iceTroll","count":8,"interval":2.55,"delay":25.2,"elite":1}],"hpK":1.43,"uyari":"akin","akin":1}]},"32":{"gold":1200,"waves":[{"groups":[{"enemy":"fireImp","count":34,"interval":0.6,"delay":0,"hp":6.94}],"hpK":1.0},{"groups":[{"enemy":"skeleton","count":17,"interval":0.8,"delay":0,"hp":5.47},{"enemy":"ram","count":4,"interval":4.0,"delay":9.5}],"hpK":1.03},{"groups":[{"enemy":"runeGuard","count":17,"interval":2.2,"delay":0,"hp":1.12},{"enemy":"varholKnight","count":9,"interval":2.6,"delay":22.6}],"hpK":1.061},{"groups":[{"enemy":"ram","count":6,"interval":4.0,"delay":0},{"enemy":"skeleton","count":11,"interval":0.8,"delay":15.2,"hp":3.82},{"enemy":"goblin","count":11,"interval":0.9,"delay":22.0,"hp":6.55,"olu":1}],"hpK":1.091},{"groups":[{"enemy":"ghost","count":17,"interval":0.9,"delay":0,"hp":5.0},{"enemy":"iceTroll","count":10,"interval":3.0,"delay":10.4}],"hpK":1.121},{"groups":[{"enemy":"gargoyle","count":17,"interval":1.6,"delay":0,"hp":2.41},{"enemy":"varholKnight","count":10,"interval":2.6,"delay":17.0}],"hpK":1.152},{"groups":[{"enemy":"iceTroll","count":11,"interval":3.0,"delay":0,"hp":1.27},{"enemy":"varholKnight","count":6,"interval":2.6,"delay":20.2},{"enemy":"goblin","count":11,"interval":0.9,"delay":30.7,"hp":7.82,"olu":1}],"hpK":1.182},{"groups":[{"enemy":"gargoyle","count":34,"interval":1.6,"delay":0,"hp":1.35},{"enemy":"kemikDevAta","count":1,"interval":1,"delay":32.9,"boss":"sampiyon"}],"hpK":1.212},{"groups":[{"enemy":"boneGiant","count":5,"interval":4.5,"delay":0},{"enemy":"runeGuard","count":8,"interval":2.2,"delay":14.4},{"enemy":"skeleton","count":11,"interval":0.8,"delay":26.1,"hp":3.64}],"hpK":1.243},{"groups":[{"enemy":"gargoyle","count":17,"interval":1.6,"delay":0,"hp":3.06},{"enemy":"boneGiant","count":6,"interval":4.5,"delay":17.0,"elite":1}],"hpK":1.273},{"groups":[{"enemy":"runeGuard","count":11,"interval":1.87,"delay":0,"hp":2.82,"elite":2},{"enemy":"boneGiant","count":3,"interval":3.82,"delay":15.3,"elite":1},{"enemy":"ghost","count":11,"interval":0.77,"delay":24.7,"hp":4.45,"elite":2}],"hpK":1.303},{"groups":[{"enemy":"boneGiant","count":8,"interval":3.82,"delay":0,"elite":1},{"enemy":"ghost","count":11,"interval":0.77,"delay":21.8,"hp":4.73,"elite":2},{"enemy":"iceTroll","count":7,"interval":2.55,"delay":29.2,"elite":1}],"hpK":1.334},{"groups":[{"enemy":"ram","count":10,"interval":3.4,"delay":0,"elite":2},{"enemy":"ghost","count":11,"interval":0.77,"delay":24.0,"hp":4.91,"elite":2},{"enemy":"boneGiant","count":3,"interval":3.82,"delay":31.4,"elite":1}],"hpK":1.364},{"groups":[{"enemy":"necromancer","count":11,"interval":1.87,"delay":0,"hp":7.64,"elite":2},{"enemy":"runeGuard","count":11,"interval":1.87,"delay":15.3,"hp":1.27,"elite":2},{"enemy":"wolf","count":11,"interval":0.47,"delay":30.6,"hp":15.09,"olu":1,"elite":2}],"hpK":1.394},{"groups":[{"enemy":"boneGiant","count":9,"interval":3.82,"delay":0,"elite":1},{"enemy":"ram","count":4,"interval":3.4,"delay":24.3,"elite":1},{"enemy":"necromancer","count":11,"interval":1.87,"delay":35.1,"hp":3.27,"elite":2}],"hpK":1.425},{"groups":[{"enemy":"necromancer","count":11,"interval":1.87,"delay":0,"hp":4.55,"elite":2},{"enemy":"boneGiant","count":2,"interval":3.82,"delay":15.3,"elite":1},{"enemy":"iceTroll","count":5,"interval":2.55,"delay":22.3,"elite":1},{"enemy":"kemikKral","count":1,"interval":1,"delay":33.5,"boss":"kinli"}],"hpK":1.455}]}};
+// SEFER-DALGA-SON
+// ---- Yaşayan Sefer: 32 bölüm, 16 haritanın her biri iki kez (ilk ziyaret gündüz, dönüş gece / kış / fırtına) ----
+// Karşı saldırıda (seçim) oyuncu iki yerden birini savunur; savunmadığı yer düşer ve perdenin boss bölümü orada geçer.
+var aktifHava = null;
+var HTEMEL = [null, Qa, ei, ti, BOLUM_4, BOLUM_5, BOLUM_6, BOLUM_7, BOLUM_8, BOLUM_9, BOLUM_10, BOLUM_11, BOLUM_12, BOLUM_13, BOLUM_14, BOLUM_15, BOLUM_16],
+  HAVA = { 1: "gece", 2: "firtina", 3: "kis", 4: "gece", 5: "firtina", 6: "kis", 7: "gece", 8: "firtina", 9: "gece", 10: "kis", 11: "firtina", 12: "kis", 13: "gece", 14: "firtina", 15: "gece", 16: "firtina" },
+  SEFER = {
+    1: { h: 1, yd: ["goblin"], yk: ["archer", "barracks"], tut: "basics" },
+    2: { h: 2, yd: ["wolf"], yk: ["fire"], tut: "burn" },
+    3: { s: [1, 2], yk: ["frost"], tut: "combo" },
+    4: { d: 3 },
+    5: { h: 3, yd: ["shieldBandit"], yk: ["ballista"] },
+    6: { h: 4, yd: ["armoredBandit"], yk: ["mine"] },
+    7: { s: [3, 4], yk: ["storm"] },
+    8: { d: 7 },
+    9: { h: 5, yd: ["raven"], yk: ["eagle"], tut: "flying" },
+    10: { h: 6, yd: ["goblinShaman"], yk: ["alchemist"] },
+    11: { s: [5, 6] },
+    12: { d: 11 },
+    13: { h: 7, yd: ["swampSlime"], yk: ["rune"] },
+    14: { h: 8 },
+    15: { v: 7 },
+    16: { v: 8 },
+    17: { h: 9, yd: ["skeleton"] },
+    18: { h: 10, yd: ["fireImp"] },
+    19: { s: [9, 10] },
+    20: { d: 19 },
+    21: { h: 11, yd: ["gargoyle"] },
+    22: { h: 12, yd: ["varholKnight"] },
+    23: { s: [11, 12] },
+    24: { d: 23 },
+    25: { h: 13, yd: ["ghost", "necromancer"] },
+    26: { h: 14, yd: ["runeGuard", "iceTroll"] },
+    27: { s: [13, 14] },
+    28: { d: 27 },
+    29: { h: 15, yd: ["ram"] },
+    30: { h: 16, yd: ["boneGiant"] },
+    31: { v: 15 },
+    32: { v: 16 },
+  },
+  ce = [];
+// seçim yapılmadıysa null
+function seferHarita(id) {
+  let s = SEFER[id];
+  if (!s) return null;
+  if (s.h) return s.h;
+  if (s.v) return s.v;
+  let sec = P().secim ?? {};
+  if (s.s) return sec[id] ?? null;
+  return sec[s.d] ? SEFER[s.d].s.find((x) => x !== sec[s.d]) : null;
+}
+// haritanın ilk ziyaret bölümü
+function ilkZiyaret(h) {
+  for (let k in SEFER) if (SEFER[k].h === h) return +k;
+  return null;
+}
+function seferTur(id) {
+  let s = SEFER[id];
+  return s.h ? "tanitim" : s.s ? "secim" : s.d ? "dusen" : id % 16 === 0 ? "gerial" : "savunma";
+}
+// dönüş ziyaretinin dünya haritasındaki yeri: haritanın düğümünün yanında, komşulardan en uzak boş nokta
+function donusYeri(h, id) {
+  let a = HTEMEL[h].mapPos,
+    tum = Object.keys(SEFER)
+      .filter((k) => SEFER[k].h)
+      .map((k) => HTEMEL[SEFER[k].h].mapPos),
+    en = null;
+  for (let i = 0; i < 16; i++) {
+    let aci = (i / 16) * Math.PI * 2,
+      x = a.x + Math.cos(aci) * 150,
+      y = a.y + Math.sin(aci) * 128;
+    if (y < 190 || y > 860) continue;
+    let d = Math.min(...tum.filter((q) => q !== a).map((q) => Math.hypot(q.x - x, (q.y - y) * 1.2)));
+    if (!en || d > en[0]) en = [d, x, y];
+  }
+  return b(en[1], en[2]);
+}
+function seferBolum(id) {
+  let s = SEFER[id],
+    tur = seferTur(id),
+    hid = seferHarita(id),
+    secimsiz = !hid;
+  if (!hid) hid = s.s ? s.s[0] : SEFER[s.d].s[1];
+  let t = HTEMEL[hid],
+    dv = SEFER_DALGA[id],
+    donus = !s.h,
+    son = null;
+  for (let w of dv.waves) for (let g of w.groups) if (g.boss) son = g.enemy;
+  let pos = t.mapPos;
+  if (donus) {
+    if (secimsiz) {
+      // karşı saldırı seçilmeden: iki yerin ortasında
+      let k = s.s ?? SEFER[s.d].s,
+        p1 = HTEMEL[k[0]].mapPos,
+        p2 = HTEMEL[k[1]].mapPos;
+      pos = b((p1.x + p2.x) / 2 + (s.d ? 70 : -70), (p1.y + p2.y) / 2 + (s.d ? 95 : -95));
+    } else pos = donusYeri(hid, id);
+  }
+  return {
+    ...t,
+    id,
+    era: id <= 16 ? 1 : 2,
+    harita: hid,
+    hava: donus ? HAVA[hid] : null,
+    tur,
+    secimsiz,
+    nameKey: "stage." + hid,
+    eventKey: donus ? "sefer." + tur + ".event" : "stage." + hid + ".event",
+    get eventP() {
+      return { yer: m("stage." + this.harita) };
+    },
+    startGold: dv.gold,
+    waves: dv.waves,
+    newTowers: s.yk ?? [],
+    newEnemies: s.yd ?? [],
+    tutorial: s.tut ?? null,
+    bossName: son,
+    mapPos: pos,
+    playable: !0,
+  };
+}
+function haritaTam(e) {
+  let h = e.harita ?? e.id;
+  return e.hava && zt["harita_stage" + h + "_" + e.hava] ? "harita_stage" + h + "_" + e.hava : "harita_stage" + h + "_tam";
+}
+function haritaKucuk(e) {
+  let h = e.harita ?? e.id;
+  return e.hava && zt["harita_stage" + h + "_" + e.hava + "_kucuk"] ? "harita_stage" + h + "_" + e.hava + "_kucuk" : "harita_stage" + h + "_kucuk";
+}
+// hava sürümü görselleri: zt'ye eklenir (dosya adları harita_stageN_hava.webp)
+for (let h = 1; h <= 16; h++) ((zt["harita_stage" + h + "_" + HAVA[h]] = "assets/harita_stage" + h + "_" + HAVA[h] + ".webp"), (zt["harita_stage" + h + "_" + HAVA[h] + "_kucuk"] = "assets/harita_stage" + h + "_" + HAVA[h] + "_kucuk.webp"));
+// şampiyonlar: var olan düşmanın büyük, adlı, auralı hâli; animasyonları düşmanın kendisininki
+function sampiyonlariKur() {
+  if (Te.varholKomutani) return;
+  let sp = (id, k, hp, hz, ab, aura) => (Te[id] = { ...Te[k], id, nameKey: "enemy." + id, descKey: "enemy." + id + ".desc", hp, gold: Te[k].gold * 5, xp: 60, castleDamage: 8, scale: 1.2, size: Te[k].size * 1.5, split: null, boss: { ability: ab, cooldown: 9 }, sampiyon: { aura }, speed: Te[k].speed * hz });
+  (sp("varholKomutani", "varholKnight", 1600, 0.9, "kalkanAura", 13382451), sp("buzTroluReisi", "iceTroll", 1900, 0.95, "buzVurus", 10479871), sp("kemikDevAta", "boneGiant", 3000, 0.9, "kemikDok", 9055202));
+  Te.kemikDevAta.boss.cooldown = 99;
+}
+// kurtarılan yerin krallığa bonusu (yalnız o çağın yerleri); düşen yerinki geri alınana kadar kapalı
+var YER_BONUS = { 1: { can: 1 }, 2: { altin: 20 }, 3: { altin: 20 }, 4: { can: 1 }, 5: { altin: 25 }, 6: { can: 1 }, 7: { altin: 30 }, 8: { can: 2 }, 9: { altin: 40 }, 10: { can: 2 }, 11: { altin: 40 }, 12: { can: 2 }, 13: { altin: 50 }, 14: { can: 2 }, 15: { altin: 60 }, 16: { can: 3 } };
+function yerDustu(h) {
+  // h, bir karşı saldırıda savunulmayan yerse ve o perdenin boss bölümü kazanılmadıysa düşmüştür
+  for (let k in SEFER) if (SEFER[k].d && seferHarita(+k) === h && !((P().bestStars[k] ?? 0) > 0)) return !0;
+  return !1;
+}
+function yerBonus(era) {
+  let t = { can: 0, altin: 0 };
+  for (let h = era === 2 ? 9 : 1; h <= (era === 2 ? 16 : 8); h++) {
+    let ilk = ilkZiyaret(h);
+    if (!((P().bestStars[ilk] ?? 0) > 0) || yerDustu(h)) continue;
+    ((t.can += YER_BONUS[h].can ?? 0), (t.altin += YER_BONUS[h].altin ?? 0));
+  }
+  return t;
+}
+function bonusYazi(b) {
+  return [b.can ? m("bonus.can", { n: b.can }) : null, b.altin ? m("bonus.altin", { n: b.altin }) : null].filter(Boolean).join(" · ");
+}
+function seferKur() {
+  sampiyonlariKur();
+  ce.length = 0;
+  for (let id = 1; id <= 32; id++) ce.push(seferBolum(id));
+}
+
 function ya(e) {
   return e <= 2 ? 3 : e;
 }
 var Nt = [
-  { id: 1, nameKey: "era.1", stages: [1, 8], starsRequired: 0 },
-  { id: 2, nameKey: "era.2", stages: [9, 16], starsRequired: 24 },
-  { id: 3, nameKey: "era.3", stages: [17, 24], starsRequired: 999, comingSoon: !0 },
+  { id: 1, nameKey: "era.1", stages: [1, 16], starsRequired: 0 },
+  { id: 2, nameKey: "era.2", stages: [17, 32], starsRequired: 40 },
+  { id: 3, nameKey: "era.3", stages: [33, 48], starsRequired: 999, comingSoon: !0 },
 ];
 function ba(e, t) {
   if (e <= 0) return 0;
@@ -9884,7 +10179,7 @@ var oe = {
     ],
   },
   ballista: {
-    ...ct("ballista", 4, "ground", "mostArmored", "none", "physical", ["piercingSpear", "hook"]),
+    ...ct("ballista", 5, "ground", "mostArmored", "none", "physical", ["piercingSpear", "hook"]),
     implemented: !0,
     levels: [
       { cost: 120, damage: [57, 78], rate: 3.36, range: 330, pierce: 0.5 },
@@ -9893,7 +10188,7 @@ var oe = {
     ],
   },
   mine: {
-    ...ct("mine", 4, "none", "none", "none", "physical", ["mint", "treasureGuard"]),
+    ...ct("mine", 6, "none", "none", "none", "physical", ["mint", "treasureGuard"]),
     implemented: !0,
     levels: [
       { cost: 100, damage: [0, 0], rate: 8, range: 0, income: 12, interval: 8 },
@@ -9902,7 +10197,7 @@ var oe = {
     ],
   },
   storm: {
-    ...ct("storm", 5, "both", "densest", "lightning", "magic", ["chainLightning", "thunder"]),
+    ...ct("storm", 7, "both", "densest", "lightning", "magic", ["chainLightning", "thunder"]),
     implemented: !0,
     levels: [
       { cost: 130, damage: [24, 33], rate: 3.08, range: 290, chains: 3, bounce: 160 },
@@ -9911,7 +10206,7 @@ var oe = {
     ],
   },
   eagle: {
-    ...ct("eagle", 6, "air", "first", "none", "physical", ["griffinRiders", "eagleFlock"]),
+    ...ct("eagle", 9, "air", "first", "none", "physical", ["griffinRiders", "eagleFlock"]),
     implemented: !0,
     levels: [
       { cost: 100, damage: [39, 54], rate: 1.82, range: 380 },
@@ -9920,7 +10215,7 @@ var oe = {
     ],
   },
   alchemist: {
-    ...ct("alchemist", 7, "ground", "unpoisoned", "poison", "magic", ["plague", "acid"]),
+    ...ct("alchemist", 10, "ground", "unpoisoned", "poison", "magic", ["plague", "acid"]),
     implemented: !0,
     levels: [
       { cost: 110, damage: [12, 18], rate: 2.38, range: 280, splash: 70, poisonDps: 7, poisonTime: 4, armorBreak: 3 },
@@ -9929,7 +10224,7 @@ var oe = {
     ],
   },
   rune: {
-    ...ct("rune", 8, "none", "none", "none", "magic", ["warRune", "quakeRune"]),
+    ...ct("rune", 13, "none", "none", "none", "magic", ["warRune", "quakeRune"]),
     implemented: !0,
     levels: [
       { cost: 120, damage: [0, 0], rate: 3, range: 260, buff: 0.15 },
@@ -9957,7 +10252,7 @@ function ct(e, t, s, a, i, r, n) {
     ],
   };
 }
-var ka = 5,
+var ka = 14,
   gs = 0.6;
 // Taç Ağacı: her düğüm 3 seviye, seviye n'in bedeli n yıldız
 var TAC = {
@@ -9976,7 +10271,7 @@ var TAC = {
   ekonomi: { adim: 30 },
 };
 // ===== EMANETLER, BAŞARIMLAR, ZORLUK ROZETLERİ =====
-var EMANET = { kurt_disi: 2, haydut_muhru: 3, kuzgun_tuyu: 5, ejder_kalbi: 7, garrik_baltasi: 8, iskar_asasi: 11, buz_taci: 12, kemik_tac: 16 };
+var EMANET = { kuzgun_tuyu: 9, kurt_disi: 12, ejder_kalbi: 13, haydut_muhru: 16, garrik_baltasi: 20, iskar_asasi: 24, buz_taci: 28, kemik_tac: 32 };
 function emanetVar(k) {
   return (P().emanetler ?? []).includes(k);
 }
@@ -10256,16 +10551,19 @@ class _s extends Phaser.Scene {
       this.setupScroll(),
       this.revealNewStage());
     this.time.delayedCall(this.yeniAcildi ? 4200 : 1200, () => this.rehberKontrol());
+    if (e?.secimAc) this.time.delayedCall(350, () => this.stagePanel(ce.find((q) => q.id === e.secimAc)));
     if (P().yeniVaka) {
       let t = P().yeniVaka;
       ((P().yeniVaka = 0), j(), this.time.delayedCall(900, () => this.vakayiname(t, !0)));
     }
   }
   vakayiname(e, t = !1) {
-    let K = ["vakayiname_cerceve", ...ce.map((x) => "vaka_" + String(x.id).padStart(2, "0")).filter((x) => zt[x])];
+    // vakayiname tabloları haritanın ilk ziyaretine aittir (vaka_NN: harita numarası)
+    let vk = (id) => (SEFER[id]?.h ? "vaka_" + String(SEFER[id].h).padStart(2, "0") : "-"),
+      K = ["vakayiname_cerceve", ...ce.map((x) => vk(x.id)).filter((x) => zt[x])];
     if (K.some((x) => !this.textures.exists(x))) return void (this.toast(m("common.loading")), sayfaIste(this, K, () => this.vakayiname(e, t)));
     this.agirYeni = K;
-    let s = ce.filter((d) => M("vaka_" + String(d.id).padStart(2, "0"))).map((d) => d.id),
+    let s = ce.filter((d) => M(vk(d.id))).map((d) => d.id),
       a = (d) => (P().bestStars[d] ?? 0) > 0,
       i = e ?? s.filter(a).pop() ?? 1,
       r = s.indexOf(i) < 0 ? 0 : s.indexOf(i);
@@ -10283,7 +10581,7 @@ class _s extends Phaser.Scene {
           y = a(x),
           [k, A] = f(0.295, 0.33),
           v = 1920 * h * 0.33,
-          E = String(x).padStart(2, "0");
+          E = String(SEFER[x].h).padStart(2, "0");
         if (y) {
           let L = this.add.image(k, A, "vaka_" + E);
           (L.setScale(v / L.width), _.add(L));
@@ -10297,7 +10595,7 @@ class _s extends Phaser.Scene {
           N = ce.find((L) => L.id === x),
           U = { fontFamily: D, fontStyle: "900", color: "#4a2a10" };
         (_.add(sigdir(this.add.text(S, R, m("vaka.cag", { c: m("era." + (N?.era ?? 1)), n: x }), { ...U, fontSize: Math.round(30 * h) + "px", color: "#6a4520" }).setOrigin(0.5), 1920 * h * 0.34)),
-          _.add(sigdir(this.add.text(S, R + 58 * h, y ? m("vaka." + x) : "? ? ?", { ...U, fontFamily: DD, fontSize: Math.round(52 * h) + "px" }).setOrigin(0.5), 1920 * h * 0.36)));
+          _.add(sigdir(this.add.text(S, R + 58 * h, y ? m("vaka." + SEFER[x].h) : "? ? ?", { ...U, fontFamily: DD, fontSize: Math.round(52 * h) + "px" }).setOrigin(0.5), 1920 * h * 0.36)));
         {
           let L = this.add.graphics();
           (L.lineStyle(3 * h, 7951654, 0.8), L.lineBetween(S - 220 * h, R + 112 * h, S - 24 * h, R + 112 * h), L.lineBetween(S + 24 * h, R + 112 * h, S + 220 * h, R + 112 * h), L.fillStyle(7951654, 0.9), L.fillTriangle(S, R + 100 * h, S + 12 * h, R + 112 * h, S, R + 124 * h), L.fillTriangle(S, R + 100 * h, S - 12 * h, R + 112 * h, S, R + 124 * h), _.add(L));
@@ -10309,7 +10607,7 @@ class _s extends Phaser.Scene {
           mt = null;
         for (let fs of [44, 40, 37, 34]) {
           mt?.destroy();
-          mt = this.add.text(O2, W2, y ? m("vaka." + x + ".metin", hk()) : m("vaka.kilitli", { n: x }), {
+          mt = this.add.text(O2, W2, y ? m("vaka." + SEFER[x].h + ".metin", hk()) : m("vaka.kilitli", { n: x }), {
             fontFamily: Gs,
             fontStyle: "700",
             fontSize: Math.round(fs * h) + "px",
@@ -10694,7 +10992,7 @@ class _s extends Phaser.Scene {
       let k = (y / 8) * Math.PI * 2 + 0.2;
       o.fillCircle(Math.cos(k) * 44, Math.sin(k) * 44, 2.6);
     }
-    let d = !s ? "stage_madalyonu_kilitli" : e.id % 8 === 0 ? "stage_madalyonu_boss" : "stage_madalyonu";
+    let d = !s ? "stage_madalyonu_kilitli" : e.bossName ? "stage_madalyonu_boss" : "stage_madalyonu";
     if (M(d)) {
       (o.clear(), o.fillStyle(0, 0.3), o.fillEllipse(6, 58, 110, 34), n.add(o));
       let y = this.add.image(0, -6, d);
@@ -10730,7 +11028,7 @@ class _s extends Phaser.Scene {
       );
     else n.add(de(this.add.image(0, 0, "ikon_kilit"), "ikon_kilit", 0.8).setAlpha(0.85));
     // bölüm adı şeridi: her düğümde aynı kural; üst çubuğa çarpacak düğümlerde yıldızların altına
-    let h = G(m(e.nameKey)),
+    let h = G(e.secimsiz ? m("secim.baslik") : m(e.nameKey)),
       H = 46,
       olc = (() => {
         let t0 = this.add.text(0, 0, h, { fontFamily: D, fontStyle: "700", fontSize: "22px" }).setLetterSpacing(2),
@@ -10896,13 +11194,22 @@ class _s extends Phaser.Scene {
         n.add(R),
         this.tweens.add({ targets: R, y: 34, yoyo: !0, repeat: -1, duration: 1400, ease: "Sine.InOut" }));
     }
+    // dönüş ziyareti: havanın rozeti (ay, kar, şimşek); karşı saldırı seçilmediyse kılıç rozeti yok, soru işareti
+    let hr = { gece: "donus_muhru_ay", kis: "donus_muhru_kar", firtina: "donus_muhru_simsek" }[e.hava];
+    if (hr && M(hr) && !e.secimsiz) n.add(wt(C(this, 50, -58, hr, 1), 58).setAlpha(s || i ? 1 : 0.7));
+    else if (e.secimsiz && e.tur === "secim") n.add(this.add.text(50, -58, "?", { fontFamily: DD, fontStyle: "900", fontSize: "44px", color: "#ffd9a0", stroke: "#1a0604", strokeThickness: 7 }).setOrigin(0.5));
+    // düşen yer: ilk ziyaret düğümünün yanında yırtık sancak (geri alınana kadar)
+    if (e.tur === "tanitim" && yerDustu(e.harita) && M("dusmus_yer_bayragi")) {
+      let bg = wt(C(this, -62, -40, "dusmus_yer_bayragi", 1), 96).setOrigin(0.5, 0.9);
+      (n.add(bg), this.tweens.add({ targets: bg, angle: { from: -4, to: 4 }, yoyo: !0, repeat: -1, duration: 1800, ease: "Sine.InOut" }));
+    }
     let p = this.add.zone(0, -10, 150, 180).setInteractive({ useHandCursor: !0 });
     (p.on("pointerup", () => {
       if (this.modal.length || this.drag.moved) return;
       if ((V("ui_tik"), !e.playable))
         this.phase2Popup(
           m(e.nameKey),
-          m(e.eventKey) +
+          m(e.eventKey, e.eventP) +
             `
 
 ` +
@@ -11370,7 +11677,52 @@ class _s extends Phaser.Scene {
     let t = (this.toastC = bildirim(this, T / 2, w - 196, e).setDepth(90));
     this.tweens.add({ targets: t, alpha: 0, delay: 2200, duration: 400, onComplete: () => t.destroy() });
   }
+  secimPanel(e) {
+    // Karşı saldırı: iki yerden birini savun; öteki düşer ve perdenin boss bölümü orada geçer
+    let sec = SEFER[e.id].s;
+    this.openModal(() => {
+      let PW = 1500,
+        PH = 800,
+        t = this.add.container(T / 2, w / 2 + 14);
+      (t.add(pe(this, 0, 0, PW, PH, m("secim.baslik"))), t.add(this.add.zone(0, 0, PW, PH).setInteractive()));
+      t.add(this.add.text(0, -PH / 2 + 128, m("secim.soru"), { ...z(30, "#f2ead6", "800"), align: "center" }).setOrigin(0.5));
+      let KW = 400,
+        KH = (KW * 768) / 576;
+      sec.forEach((h, i) => {
+        let x = (i ? 1 : -1) * 290,
+          y = 30,
+          c = this.add.container(x, y),
+          kk = "harita_stage" + h + "_" + HAVA[h] + "_kucuk",
+          wx0 = -KW / 2 + KW * 0.094,
+          wx1 = -KW / 2 + KW * 0.908,
+          wy0 = -KH / 2 + KH * 0.138,
+          wy1 = -KH / 2 + KH * 0.699;
+        t.add(c);
+        if (M(kk)) {
+          let im = this.add.image((wx0 + wx1) / 2, (wy0 + wy1) / 2, kk);
+          im.setScale(Math.max((wx1 - wx0) / im.width, (wy1 - wy0) / im.height)).setCrop((im.width - (wx1 - wx0) / im.scale) / 2, (im.height - (wy1 - wy0) / im.scale) / 2, (wx1 - wx0) / im.scale, (wy1 - wy0) / im.scale);
+          c.add(im);
+        }
+        // hava rozeti
+        let mk = { gece: "donus_muhru_ay", kis: "donus_muhru_kar", firtina: "donus_muhru_simsek" }[HAVA[h]];
+        if (M("karsi_saldiri_karti")) c.add(this.add.image(0, 0, "karsi_saldiri_karti").setDisplaySize(KW, KH));
+        if (M(mk)) c.add(wt(C(this, wx1 - 46, wy0 + 50, mk, 1), 84));
+        c.add(sigdir(this.add.text(0, KH * 0.5 - KH * 0.115, G(m("stage." + h)), { fontFamily: D, fontStyle: "700", fontSize: "30px", color: "#f4dc90" }).setOrigin(0.5).setLetterSpacing(1), KW * 0.74));
+        c.add(this.add.text(0, wy1 - 40, m("hava." + HAVA[h]), { ...z(24, "#cfe2ff", "800"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5));
+        c.add(this.add.text(0, KH / 2 + 30, m("secim.bonus", { b: bonusYazi(YER_BONUS[h]) }), { ...z(24, "#9fe08a", "800"), align: "center" }).setOrigin(0.5));
+        c.add(
+          F(this, 0, KH / 2 + 96, 260, 84, m("secim.savun"), () => {
+            ((P().secim ??= {})[e.id] = h), j(), V("muhur"), seferKur(), this.closeModal();
+            this.time.delayedCall(60, () => this.scene.restart({ secimAc: e.id }));
+          }, "gold", { size: 30 }),
+        );
+      });
+      t.add(this.add.text(0, PH / 2 - 44, m("secim.dusen"), { ...z(24, "#ff9a7a", "800"), align: "center" }).setOrigin(0.5));
+      return (t.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), t.setScale(0.9), this.tweens.add({ targets: t, scale: 1, duration: 200, ease: "Back.Out" }), [t]);
+    });
+  }
   stagePanel(e) {
+    if (e.tur === "secim" && e.secimsiz) return this.secimPanel(e);
     this.openModal(() => {
       // Brifing penceresi (görsel paketi 6): kadife zemin, altın çerçeveli harita, mühürlü parşömen,
       // defneli madalyonlar, kahraman yuvaları ve kılıçlı savaş düğmesi. Yazılar kodla basılır.
@@ -11409,7 +11761,7 @@ class _s extends Phaser.Scene {
         GW = 640,
         GH = Math.round((GW * 9) / 16),
         GY = -PH / 2 + 110 + GH / 2,
-        hk = "harita_stage" + e.id + "_kucuk";
+        hk = haritaKucuk(e);
       let arka = this.add.graphics();
       (arka.fillStyle(0, 0.6), arka.fillRect(LX - GW / 2, GY - GH / 2, GW, GH), t.add(arka));
       if (M(hk)) {
@@ -11459,7 +11811,7 @@ class _s extends Phaser.Scene {
         b1 = GY + GH / 2 - 24;
       (bnt.fillGradientStyle(0, 0, 0, 0, 0, 0, 0.82, 0.82), bnt.fillRect(LX - GW / 2, b0 - 40, GW, 40), bnt.fillStyle(0, 0.82), bnt.fillRect(LX - GW / 2, b0, GW, GH / 2 - (b0 - GY)), t.add(bnt));
       let oy = this.add
-        .text(LX, (b0 + b1) / 2, e.gunluk ? m("daily.k." + e.gunluk) + ": " + m("daily.k." + e.gunluk + ".d") : m(e.eventKey), { ...z(26, "#f2ead6", "800"), align: "center", wordWrap: { width: GW - 70, useAdvancedWrap: !0 }, lineSpacing: 2, stroke: "#05070d", strokeThickness: 4 })
+        .text(LX, (b0 + b1) / 2, e.gunluk ? m("daily.k." + e.gunluk) + ": " + m("daily.k." + e.gunluk + ".d") : m(e.eventKey, e.eventP), { ...z(26, "#f2ead6", "800"), align: "center", wordWrap: { width: GW - 70, useAdvancedWrap: !0 }, lineSpacing: 2, stroke: "#05070d", strokeThickness: 4 })
         .setOrigin(0.5);
       if (oy.height > b1 - b0) oy.setScale((b1 - b0) / oy.height);
       t.add(oy);
@@ -12519,7 +12871,7 @@ class xs {
     return Math.min(e ? 0.5 : 0.6, t);
   }
   addSlow(e, t, s) {
-    s *= 1 + 0.3 * emanetGuc("buz_taci");
+    s *= (1 + 0.3 * emanetGuc("buz_taci")) * (aktifHava === "kis" ? 1.25 : 1);
     let a = this.slows.get(e);
     if (!a || a.amount <= t) this.slows.set(e, { amount: t, t: Math.max(s, a?.t ?? 0) });
     else a.t = Math.max(a.t, s);
@@ -12846,6 +13198,9 @@ class vs {
     if (e.status.wet && s.element === "lightning") a *= 1.2;
     if (e.status.markT > 0) a *= 1.5; // Avcı İşareti
     if (e.flying) a *= 1 + 0.2 * emanetGuc("kuzgun_tuyu");
+    let kk = s.element !== "none" ? s.element : s.kind;
+    if (e.kin && kk === e.kin) a *= 0.6;
+    if (e.def.boss) (e.kinH ??= {})[kk] = (e.kinH[kk] ?? 0) + a;
     if (
       ((a = Math.max(a > 0 ? 1 : 0, Math.round(a))),
       this.apply(e, a, s.element),
@@ -12868,6 +13223,15 @@ class vs {
     }
     if (((e.hp -= t), !a)) e.hitFlash = 0.17;
     let i = P().elementUsage;
+    if (e.durum === "cekilir" && e.alive && e.hp <= e.maxHp * 0.5) e.hp = 0;
+    if (e.def.boss?.ability === "kemikDok" && e.alive) {
+      let dk = Math.floor((1 - Math.max(0, e.hp) / e.maxHp) * 4);
+      if (dk > (e.dokum ?? 0) && dk < 4) {
+        e.dokum = dk;
+        for (let k = 0; k < 4; k++) this.s.spawnEnemy("skeleton", e.pathIndex, null, this.s.waves.index, Math.max(0, e.dist - 30 - k * 26), e);
+        (this.s.fx.ring(e.x, e.y, 170, 9055202, 600, 10), this.s.fx.floatText(e.x, e.y - 200, "!", "#e2b8ff", 60));
+      }
+    }
     if (((i[s] = (i[s] ?? 0) + t), e.hp <= 0 && e.alive)) ((e.hp = 0), (e.alive = !1), this.s.enemyKilled(e));
   }
   meltActive(e) {
@@ -13159,7 +13523,10 @@ class Ss {
     }
   }
   get range() {
-    return this.lv.range * (this.s.menzilCarpani ?? 1);
+    // gece: menzil %10 kısa; yakınında (300) Ateş kulesi varsa aydınlanır, menzil geri gelir
+    let hv = 1;
+    if (this.s.stage?.hava === "gece" && this.def.id !== "fire" && !this.s.towers.some((t) => t && t.def.id === "fire" && Math.hypot(t.x - this.x, (t.y - this.y) * 1.15) <= 300)) hv = 0.9;
+    return this.lv.range * (this.s.menzilCarpani ?? 1) * hv;
   }
   applyArt() {
     if (this.ezme) (this.ezme.stop(), (this.ezme = null));
@@ -13405,9 +13772,10 @@ class Ss {
     return t * t + s * s <= this.lv.range * this.lv.range;
   }
   runeMul() {
-    let e = tacKule(this.def.id) * (this.def.id === "fire" ? 1 + 0.2 * emanetGuc("ejder_kalbi") : 1) * (this.orsT > 0 ? 1.3 : 1) * (this.ocakT > 0 ? 1.4 : 1) * (this.s.mabet && this.s.mabet === { fire: "fire", frost: "ice", storm: "lightning", alchemist: "poison" }[this.def.id] ? 1.3 : 1);
+    let hv = this.s.stage?.hava,
+      e = (this.def.id === "fire" && (hv === "kis" || hv === "firtina") ? 0.9 : this.def.id === "storm" && hv === "firtina" ? 1.15 : 1) * tacKule(this.def.id) * (this.def.id === "fire" ? 1 + 0.2 * emanetGuc("ejder_kalbi") : 1) * (this.orsT > 0 ? 1.3 : 1) * (this.ocakT > 0 ? 1.4 : 1) * (this.s.mabet && this.s.mabet === { fire: "fire", frost: "ice", storm: "lightning", alchemist: "poison" }[this.def.id] ? 1.3 : 1);
     for (let t of this.s.towers)
-      if (t && t !== this && t.def.id === "rune" && t.silencedT <= 0 && t.empowers(this)) e = Math.max(e, tacKule(this.def.id) * (1 + t.lv.buff * (1 + tac("run") * 0.1)));
+      if (t && t !== this && t.def.id === "rune" && t.silencedT <= 0 && t.empowers(this)) e = Math.max(e, tacKule(this.def.id) * (1 + t.lv.buff * (1 + tac("run") * 0.1)) * (hv === "firtina" && this.def.id === "storm" ? 1.15 : (hv === "kis" || hv === "firtina") && this.def.id === "fire" ? 0.9 : 1));
     return e;
   }
   inRange(e) {
@@ -14502,12 +14870,18 @@ class zs {
     ((this.index = e), (this.running = !0), (this.countdown = -1), (this.t = 0));
     let t = Math.max(1, this.stage.paths.length),
       s = 0,
-      a = [];
-    for (let i of this.stage.waves[e].groups)
+      a = [],
+      dw = this.stage.waves[e],
+      // pusu / akın bölümlerinde öbür dalgalar ana yoldan gelir; pusu dalgasının son grubu öbür yoldan, akın dalgası iki yoldan birden
+      ozel = t > 1 && this.stage.waves.some((q) => q.pusu || q.akin);
+    if (dw.pusu && t < 2) dw = { ...dw, pusu: 0 };
+    for (let i of dw.groups) {
+      let gp = ozel && !dw.akin ? (dw.pusu && i === dw.groups[dw.groups.length - 1] && !i.boss ? t - 1 : 0) : null;
       for (let r = 0; r < i.count; r++) {
         let n = i.elite && r < i.elite ? fs[Math.floor(Math.random() * fs.length)] : null;
-        a.push({ t: i.delay + r * i.interval, enemy: i.enemy, path: i.path ?? s++ % t, elite: n });
+        a.push({ t: i.delay + r * i.interval, enemy: i.enemy, path: i.path ?? gp ?? s++ % t, elite: n, ek: i.hp || i.olu || i.boss ? i : null });
       }
+    }
     (a.sort((i, r) => i.t - r.t), (this.queue = a));
   }
   update(e) {
@@ -14750,7 +15124,7 @@ class Rs extends Phaser.Scene {
       k = SH / 1080,
       ogeler = [],
       ek = (x) => (ogeler.push(x), x),
-      hk = "harita_stage" + e.id + "_kucuk";
+      hk = haritaKucuk(e);
     this.cameras.main.setBackgroundColor("#05070c");
     if (this.textures.exists(hk)) {
       let bg = ek(this.add.image(SW / 2, SH / 2, hk));
@@ -14764,7 +15138,7 @@ class Rs extends Phaser.Scene {
     let ad = ek(this.add.text(SW / 2, cy - 4 * k, G(m(e.nameKey)), { fontFamily: DD, fontStyle: "900", fontSize: Math.round(56 * k) + "px", color: "#f4dc90", stroke: "#1a1206", strokeThickness: 6 * k }).setOrigin(0.5).setLetterSpacing(4 * k).setShadow(0, 4 * k, "#000", 10 * k, !0, !0));
     if (ad.width > 760 * k) ad.setScale((760 * k) / ad.width);
     if (this.textures.exists("brf_susleme_ayirici")) ek(this.add.image(SW / 2, cy + 80 * k, "brf_susleme_ayirici").setDisplaySize(600 * k, 38 * k));
-    let ol = ek(this.add.text(SW / 2, cy + 128 * k, m(e.eventKey), { ...z(Math.round(26 * k), "#d9d0b8", "700"), align: "center", wordWrap: { width: 1000 * k, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
+    let ol = ek(this.add.text(SW / 2, cy + 128 * k, m(e.eventKey, e.eventP), { ...z(Math.round(26 * k), "#d9d0b8", "700"), align: "center", wordWrap: { width: 1000 * k, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
     ol.setAlpha(0.9);
     let BW = 620 * k,
       BY = SH - 150 * k,
@@ -14798,18 +15172,21 @@ class Rs extends Phaser.Scene {
     this.mod = t?.mod ?? this.init0.mod ?? "normal";
     this.gunluk = t?.gunluk ?? this.init0.gunluk ?? null;
     this.hizliKaldi = !0;
-    let tk = t ? [] : this.init0.takviye ?? [];
+    let tk = t ? [] : this.init0.takviye ?? [],
+      yb = e.sonsuz || this.init0.gunluk ? { can: 0, altin: 0 } : yerBonus(e.era);
+    this.yerBonus = yb;
     ((this.takviye = tk), (this.bomba = tk.includes("bomba") ? 1 : 0));
     let gk = this.gunluk,
-      kaleCan = this.mod === "demir" ? 1 : (gk === "cam" ? 5 : e.castleHp + tac("kale") + Math.round(3 * emanetGuc("kemik_tac"))) + (tk.includes("sur") ? TAKVIYE.sur.can : 0),
+      kaleCan = this.mod === "demir" ? 1 : (gk === "cam" ? 5 : e.castleHp + tac("kale") + Math.round(3 * emanetGuc("kemik_tac"))) + (tk.includes("sur") ? TAKVIYE.sur.can : 0) + (this.mod === "demir" ? 0 : yb.can),
       altinK = gk === "kitlik" ? 0.6 : gk === "devler" ? 1.5 : 1;
-    ((this.gold = t?.gold ?? Math.round((e.startGold + tac("ekonomi") * 30) * (1 + 0.2 * emanetGuc("haydut_muhru")) * altinK) + (tk.includes("sandik") ? TAKVIYE.sandik.altin : 0)),
+    ((this.gold = t?.gold ?? Math.round((e.startGold + tac("ekonomi") * 30) * (1 + 0.2 * emanetGuc("haydut_muhru")) * altinK) + (tk.includes("sandik") ? TAKVIYE.sandik.altin : 0) + yb.altin),
       (this.castleMax = kaleCan),
       (this.castleHp = t?.castleHp ?? kaleCan),
       (this.speed = P().speed ?? 1),
       (this.combat = new vs(this)),
       (this.fx = new Ps(this)),
-      (this.waves = new zs(e, (r, n) => this.spawnEnemy(r.enemy, r.path, r.elite, n))),
+      (aktifHava = e.hava ?? null),
+      (this.waves = new zs(e, (r, n) => this.spawnEnemy(r.enemy, r.path, r.elite, n, 0, null, r.ek))),
       this.cameras.main.setBounds(0, 0, re, ue),
       this.cameras.main.setBackgroundColor(c.grassDark),
       this.drawMap(),
@@ -14842,17 +15219,18 @@ class Rs extends Phaser.Scene {
   }
   drawMap() {
     let e = this.stage,
-      t = "harita_stage" + e.id + "_tam",
+      t = haritaTam(e),
       s = M(t),
-      a = s ? t : "harita_stage" + e.id + "_arka",
+      a = s ? t : "harita_stage" + (e.harita ?? e.id) + "_arka",
       i = M(a);
     if (i) this.add.image(0, 0, a).setOrigin(0).setDisplaySize(re, ue).setDepth(-1000);
     else this.add.tileSprite(0, 0, re, ue, "harita_zemin_cim").setOrigin(0).setDepth(-1000);
-    let r = s ? ha("harita_stage" + e.id + "_canli") : null;
+    // canlı (videolu) harita yalnız gündüz ilk ziyarette; havalı dönüşte ressam sürümü durağan
+    let r = s && !e.hava ? ha("harita_stage" + (e.harita ?? e.id) + "_canli") : null;
     if (r) {
       let g = this.add.video(0, 0).setOrigin(0).setDepth(-999).setVisible(!1),
         p = this.make
-          .image({ x: 0, y: 0, key: "harita_stage" + e.id + "_canli_maske", add: !1 })
+          .image({ x: 0, y: 0, key: "harita_stage" + (e.harita ?? e.id) + "_canli_maske", add: !1 })
           .setOrigin(0)
           .setDisplaySize(re, ue);
       (g.setMask(p.createBitmapMask()),
@@ -14986,7 +15364,7 @@ class Rs extends Phaser.Scene {
       }
       cv.refresh();
     }
-    let karanlik = [11, 16].includes(this.stage.id) ? 0.3 : 0.55,
+    let karanlik = [11, 16].includes(this.stage.harita ?? this.stage.id) || this.stage.hava ? 0.3 : 0.55,
       yol = () => {
         let b = this.add.image(-700, Math.random() * ue, "bulut_golge").setDepth(4390).setAlpha(0);
         (b.setScale(1.3 + Math.random() * 0.9, 0.9 + Math.random() * 0.5), b.setAngle(Math.random() * 30 - 15));
@@ -15003,9 +15381,18 @@ class Rs extends Phaser.Scene {
     }
     this.time.addEvent({ delay: 9000, loop: !0, callback: yol });
   }
+  simsekCak() {
+    // fırtına: 7-14 saniyede bir şimşek çakar
+    let cak = () => {
+      if (this.ended || !this.scene.isActive()) return;
+      (this.cameras.main.flash(120, 210, 220, 255, !0), this.time.delayedCall(170, () => this.cameras.main.flash(90, 180, 195, 255, !0)), V("simsek", { volume: 0.25 }));
+      this.time.delayedCall(7000 + Math.random() * 7000, cak);
+    };
+    this.time.delayedCall(5000 + Math.random() * 4000, cak);
+  }
   ortamKur() {
     this.bulutGolgesi();
-    let e = this.stage.id,
+    let e = this.stage.harita ?? this.stage.id,
       t = {
         1: [["yaprak_yesil", 7, "drift", 10479952], ["ates_bocegi", 10, "float", 15400800]],
         2: [["kivilcim", 22, "rise", 16747050], ["duman_bulutu", 5, "smoke", 5592405]],
@@ -15024,7 +15411,11 @@ class Rs extends Phaser.Scene {
         15: [["isik_huzmesi", 4, "ray", 16768160], ["yaprak_sonbahar", 10, "drift", 14250530]],
         16: [["mor_ruh", 14, "wisp", 12088319], ["sis_seridi", 4, "fog", 9064593]],
       }[e];
+    // havalı dönüş: haritanın kendi ortamı yerine havanın parçacıkları
+    let hv = { gece: [["ates_bocegi", 18, "float", 15400800], ["hayalet_isigi", 6, "wisp", 10479871]], kis: [["kar_tanesi", 60, "fall", 15660543], ["sis_seridi", 3, "fog", 14540253]], firtina: [["yagmur_damlasi", 110, "rain", 12636927], ["sis_seridi", 2, "fog", 11184810]] }[this.stage.hava];
+    if (hv) t = hv;
     if (t) for (let [s, a, i, r] of t) this.ortamKatman(M("efekt_" + s) ? "efekt_" + s : s === "kivilcim" ? "kivilcim" : null, a, i, r);
+    if (this.stage.hava === "firtina") this.simsekCak();
     let s = {
       9: [[816, 210], [1692, 300], [444, 984], [1920, 1104]],
       13: [[750, 910], [1054, 874], [920, 900], [350, 80]],
@@ -15493,7 +15884,7 @@ class Rs extends Phaser.Scene {
         });
       });
     // füzyon: yakındaki farklı elementli 3. seviye kuleyle birleş (II. Çağ ve Sonsuz Kuşatma)
-    if (s.level === 3 && !s.branch && this.stage.id >= 9) {
+    if (s.level === 3 && !s.branch && this.stage.id >= 17) {
       let acilar = [0, 45, 135],
         n = 0;
       this.towers.forEach((p, pi) => {
@@ -15752,13 +16143,21 @@ class Rs extends Phaser.Scene {
       this.sfx("sell"),
       this.kuleTemizle());
   }
-  spawnEnemy(e, t, s, a, i = 0, r) {
+  spawnEnemy(e, t, s, a, i = 0, r, ek) {
     let n = Te[e],
-      o = this.stage.sonsuz ? { hp: (1 + 0.09 * a) * 1.03 ** a, speed: 1 + 0.008 * Math.min(a, 40) } : _a(this.stage.id, a + 1),
+      dw = this.stage.waves?.[a],
+      o = this.stage.sonsuz ? { hp: (1 + 0.09 * a) * 1.03 ** a, speed: 1 + 0.008 * Math.min(a, 40) } : dw?.hpK ? { hp: dw.hpK * (ek?.hp ?? 1) * (ek?.boss === "kinli" ? 1.2 : 1), speed: (1 + 0.012 * a) * (this.stage.hava === "kis" ? 0.9 : 1) } : _a(this.stage.id, a + 1),
       l = this.paths[t % this.paths.length],
       zm = { kahramanca: [1.5, 1.1], demir: [1.25, 1] }[this.mod] ?? { akin: [1, 1.3], devler: [1.5, 1] }[this.gunluk] ?? [1, 1],
       d = new ws(this, n, l, t, o.hp * zm[0], o.speed * zm[1], s ?? (this.gunluk === "elit" && !n.boss && (this.elitSay = (this.elitSay ?? 0) + 1) % 5 === 0 ? fs[Math.floor(Math.random() * fs.length)] : s), i);
     if (n.boss) muzikDurum("boss");
+    if (ek?.boss) ((d.durum = ek.boss), ek.boss === "kinli" && (d.kin = P().kin?.[e] ?? null));
+    if (ek?.olu) this.oluYap(d);
+    if (n.sampiyon && M("z_isik")) {
+      let au = this.add.image(0, -20, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setTint(n.sampiyon.aura).setAlpha(0.55);
+      (au.setScale(230 / au.width), d.view.addAt(au, 0), this.tweens.add({ targets: au, alpha: 0.25, scale: au.scale * 1.15, yoyo: !0, repeat: -1, duration: 900 }));
+    }
+    if (this.stage.hava === "firtina") d.status.wetT = 6;
     if (r) d.view.setAlpha(0);
     if ((this.enemies.push(d), r)) this.tweens.add({ targets: d.view, alpha: 1, duration: 300 });
     if (n.boss) this.events.emit("bossIncoming", d);
@@ -15797,6 +16196,7 @@ class Rs extends Phaser.Scene {
       for (let a of this.allFighters()) if (Math.hypot(a.x - e.x, a.y - e.y) < 90) a.takeHit(30);
     }
     if (e.blockedBy && e.blockedBy.engaged === e) e.blockedBy.engaged = null;
+    if (e.durum === "kacar" || e.durum === "cekilir") return this.bossKacar(e);
     if (((e.blockedBy = null), e.boss)) (this.fx.explosion(e.x, e.y, 160), this.cameras.main.shake(300, 0.008));
     else this.fx.burst(e.x, e.y - 30, "parcacik", 6, 16773840, 50, 380, 0.9);
     let s = e.view;
@@ -15810,6 +16210,23 @@ class Rs extends Phaser.Scene {
         onComplete: () => e.destroy(),
       });
     Ie("ses_" + e.def.art + "_olum", "death", { volume: e.boss ? 0.9 : 0.6, minGapMs: 90, maxLive: 3 });
+  }
+  bossKacar(e) {
+    // yaralı boss ölmez: geri çekilir, yolun başına doğru kaybolur; kin için en çok yediği hasar türü kaydedilir
+    e.blockedBy = null;
+    let en = Object.entries(e.kinH ?? {}).sort((a, b) => b[1] - a[1])[0];
+    if (en) (((P().kin ??= {})[e.def.id] = en[0]), j());
+    let v = e.view,
+      yz = m("kacis." + e.def.id) !== "kacis." + e.def.id ? m("kacis." + e.def.id, hk()) : m("kacis.genel");
+    (this.fx.dust(e.x, e.y), this.cameras.main.shake(220, 0.005), V("boss_uyari", { volume: 0.5 }));
+    this.fx.floatText(e.x, e.y - 170 * (e.scale ?? 1), yz, "#ffb38a", 32);
+    e.body?.setTint?.(11184810);
+    this.tweens.add({ targets: v, x: v.x - 160, y: v.y - 20, alpha: 0, duration: 1600, ease: "Sine.In", onComplete: () => e.destroy() });
+  }
+  oluYap(d) {
+    // 2. çağ: ölülerden kalkan 1. çağ düşmanı: soluk yeşil, zehre bağışık, %30 fazla can
+    ((d.def = { ...d.def, immune: [...(d.def.immune ?? []), "poison"] }), (d.maxHp = Math.round(d.maxHp * 1.3)), (d.hp = d.maxHp), (d.olu = !0));
+    ((d.baseTint = 11523976), d.body?.setTint?.(11523976));
   }
   enemyReachedCastle(e) {
     if (
@@ -16013,6 +16430,19 @@ class Rs extends Phaser.Scene {
   }
   bossAbility(e) {
     let t = e.def.boss.ability;
+    if (t === "kalkanAura") {
+      // Varhol Komutanı: yakınındakilere 5 sn kalkan
+      (this.fx.ring(e.x, e.y, 280, 13382451, 650, 10), this.fx.floatText(e.x, e.y - 190, m("hud.rallied"), "#ff9a7a", 34));
+      for (let s of this.enemiesNear(e.x, e.y, 280)) s !== e && (s.shieldHp = Math.max(s.shieldHp, 60));
+      return;
+    }
+    if (t === "buzVurus") {
+      // Buz Trolü Reisi: yere vurur, yakınındaki kuleler 3 sn donar (Ateş kuleleri donmaz)
+      (this.cameras.main.shake(260, 0.006), this.fx.ring(e.x, e.y, 300, 10479871, 700, 14));
+      for (let i of this.towers)
+        if (i && i.def.id !== "fire" && Math.hypot(i.x - e.x, (i.y - e.y) * 1.15) <= 300) (i.silence(3), i.sprite?.setTint?.(11590143), this.time.delayedCall(3000, () => i.sprite?.clearTint?.()), this.fx.floatText(i.x, i.y - 200, m("hud.donuk"), "#bfe6ff", 30));
+      return;
+    }
     if (t === "raise" || t === "boneKing") {
       let s = (e.yetenekSira = (e.yetenekSira ?? 0) + 1);
       if (s % 2) {
@@ -16439,6 +16869,11 @@ class Rs extends Phaser.Scene {
     return Math.round(this.xpEarned * (e ? 1 : 0.5) + (e ? 30 : 0));
   }
 }
+// hikâye: yeni sefer sahneleri (HY) önce; yoksa haritanın ilk ziyaretindeki eski sahne
+var HY = {};
+function hikaye(id) {
+  return HY[id] ?? (SEFER[id]?.h ? Hs[SEFER[id].h] : null);
+}
 var Hs = {
   1: {
     pre: [
@@ -16627,7 +17062,7 @@ var Hs = {
   },
 };
 function fi(e, t) {
-  let s = 20 + t * 5;
+  let s = 20 + Math.round(t * 2.5);
   switch (e) {
     case 1:
       return { treasure: s };
@@ -16644,7 +17079,7 @@ function fi(e, t) {
   }
 }
 function gi(e) {
-  return { treasure: 6 + e * 2 };
+  return { treasure: 6 + e };
 }
 function za(e, t, s) {
   let a = [],
@@ -16903,6 +17338,7 @@ class Os extends Phaser.Scene {
     (t("toast", (s) => this.toast(s)),
       t("bossIncoming", (s) => this.showBoss(s)),
       t("newEnemy", (s) => this.newEnemyCard(s)),
+      t("waveStarted", (s) => this.dalgaUyari(s)),
       t("towerInfo", (s) => this.towerInfo(s)),
       t("castleHit", () => this.kaleFlas()),
       t("towerPreview", (s) => this.showStrip(s, 0, 1)),
@@ -17001,6 +17437,21 @@ class Os extends Phaser.Scene {
     (
       this.tweens.add({ targets: t, alpha: 0, delay: 2600, duration: 400, onComplete: () => t.destroy() }),
       (this.toastC = t));
+  }
+  dalgaUyari(i) {
+    // özel dalga: ekranın ortasından geçen kızıl şerit (zırhlı yürüyüş, sürü, pusu, akın, ölüler)
+    let dw = this.b.stage.waves?.[i];
+    if (!dw) return;
+    let k = dw.uyari ?? (dw.pusu && this.b.paths.length > 1 ? "pusu" : null);
+    if (!k || k === "boss2") return;
+    this.duyuru(() => {
+      let c = this.add.container(O / 2, w * 0.36).setDepth(70).setAlpha(0),
+        g = this.add.graphics();
+      (g.fillGradientStyle(4980736, 4980736, 4980736, 4980736, 0, 0.85, 0.85, 0), g.fillRect(-O / 2, -58, O / 2, 116), g.fillGradientStyle(4980736, 4980736, 4980736, 4980736, 0.85, 0, 0, 0.85), g.fillRect(0, -58, O / 2, 116), c.add(g));
+      c.add(this.add.text(0, -18, G(m("uyari." + k)), { fontFamily: DD, fontStyle: "900", fontSize: "46px", color: "#ffd9b0", stroke: "#1a0604", strokeThickness: 7 }).setOrigin(0.5).setLetterSpacing(4));
+      c.add(this.add.text(0, 30, m("uyari." + k + ".d"), { ...z(26, "#f2e6d2", "800"), stroke: "#1a0604", strokeThickness: 5 }).setOrigin(0.5));
+      (V("boss_uyari", { volume: 0.5 }), this.tweens.add({ targets: c, alpha: 1, duration: 260 }), this.tweens.add({ targets: c, alpha: 0, delay: 2600, duration: 500, onComplete: () => c.destroy() }));
+    }, 3200);
   }
   duyuru(e, t) {
     ((this.duyuruQ = this.duyuruQ ?? []), this.duyuruQ.push([e, t]), this.duyuruSur());
@@ -17321,13 +17772,13 @@ class Os extends Phaser.Scene {
     let e = this.b,
       t = P();
     if (!e.init0Resume()) {
-      let s = Hs[e.stage.id];
+      let s = hikaye(e.stage.id);
       if (s) await this.dialogue(s.pre);
       for (let a of e.stage.newTowers)
         if (!t.seenTowers.includes(a)) (await this.towerCard(a), t.seenTowers.push(a), j());
       if (e.stage.id >= ka && !t.tutorialDone.branch)
         (await this.messageCard(m("tut.branch"), "kule_gozcu_dal_keskin"), (t.tutorialDone.branch = !0), j());
-      if (e.stage.id >= 9 && !t.tutorialDone.fusion && M("kule_fuzyon_buhar_1"))
+      if (e.stage.id >= 17 && !t.tutorialDone.fusion && M("kule_fuzyon_buhar_1"))
         (await this.messageCard(m("tut.fusion"), "kule_fuzyon_buhar_1"), (t.tutorialDone.fusion = !0), j());
       if (e.stage.mineSpots.length && !t.tutorialDone.mine)
         (await this.messageCard(m("tut.mine"), "kule_maden_1"), (t.tutorialDone.mine = !0), j());
@@ -17846,7 +18297,7 @@ class Os extends Phaser.Scene {
       i = t.bestStars[e.stageId] ?? 0,
       { rewards: r, newStars: n } = e.victory ? za(e.stageId, i, e.stars) : { rewards: [], newStars: [] };
     if (((t.heroXp[s] = (t.heroXp[s] ?? 0) + a), e.victory)) t.bestStars[e.stageId] = Math.max(i, e.stars);
-    if (e.victory && !i && M("vaka_" + String(e.stageId).padStart(2, "0"))) t.yeniVaka = e.stageId;
+    if (e.victory && !i && SEFER[e.stageId]?.h && M("vaka_" + String(SEFER[e.stageId].h).padStart(2, "0"))) t.yeniVaka = e.stageId;
     for (let f of r) {
       if (
         ((t.treasure += f.treasure ?? 0),
@@ -17884,7 +18335,7 @@ class Os extends Phaser.Scene {
     if (yeniEmanet) this.time.delayedCall(2300, () => this.emanetToreni(yeniEmanet, basarimSonra));
     else this.time.delayedCall(2200, basarimSonra);
     if ((j(), e.victory)) {
-      let f = Hs[e.stageId];
+      let f = hikaye(e.stageId);
       if (f && f.post.length) await this.dialogue(f.post);
     }
     ((this.modalOpen = !0), V(e.victory ? "zafer" : "yenilgi", { volume: 0.85 }), Tt(this, 0.62), this.sonucZemin(e.victory));
