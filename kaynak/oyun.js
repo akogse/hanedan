@@ -222,6 +222,10 @@ var zt = {
     haberci_mektup: "assets/haberci_mektup.webp",
     buyuk_sandik: "assets/buyuk_sandik.webp",
     paket_karti: "assets/paket_karti.webp",
+    emanet_cerceve_bronz: "assets/emanet_cerceve_bronz.webp",
+    emanet_cerceve_gumus: "assets/emanet_cerceve_gumus.webp",
+    emanet_cerceve_altin: "assets/emanet_cerceve_altin.webp",
+    emanet_yuva_kilitli: "assets/emanet_yuva_kilitli.webp",
     paket_karti_populer: "assets/paket_karti_populer.webp",
     reklamsiz_sancak: "assets/reklamsiz_sancak.webp",
     hazinedar_portre: "assets/hazinedar_portre.webp",
@@ -2913,6 +2917,17 @@ var $t = {
   "end.next": "Sonraki bölüm",
   "reklam.katla": "Ganimet ×{n}",
   "sandik.ad": "Haberci Sandığı",
+  "emanet.kd.sade": "Sade",
+  "emanet.kd.bronz": "Bronz",
+  "emanet.kd.gumus": "Gümüş",
+  "emanet.kd.altin": "Altın",
+  "emanet.sonraki": "Sonraki ({k}): {d}",
+  "emanet.guclendir": "Güçlendir",
+  "emanet.enUst": "En yüksek kademe",
+  "emanet.yuva2": "8. bölümde açılır",
+  "emanet.yuva3Ac": "{n} elmas",
+  "emanet.elmasYok": "{n} elmas eksik",
+  "emanet.hazineYok": "{n} hazine eksik",
   "reklam.gecisBaslik": "Kısa bir ara",
   "reklam.gecisDemo": "Demo: burada bölüm arası reklamı oynar. Reklamsız Krallık ile kalkar.",
   "reklam.gecisSayac": "{n} saniye sonra geçebilirsin",
@@ -3146,7 +3161,7 @@ var $t = {
   "glory.slots": "Takılı emanetler",
   "glory.slotEmpty": "Boş yuva",
   "glory.slot2": "2. yuva 8. bölümden sonra açılır",
-  "glory.tapRelic": "Bir emanete dokun: takar ya da çıkarır.",
+  "glory.tapRelic": "Bir emanete dokun: bilgisini gör. Tekrar dokun: tak ya da çıkar.",
   "glory.lockedRelic": "Bölüm {n} zaferinde",
   "ayar.acik": "Açık",
   "ayar.kapali": "Kapalı",
@@ -3159,21 +3174,21 @@ var $t = {
   "feat.won": "Başarım Kazanıldı",
   "feat.crown": "+1 Taç Puanı",
   "relic.kurt_disi": "Ulu Kurt'un Dişi",
-  "relic.kurt_disi.d": "Kışla askerleri %20 daha hızlı vurur.",
+  "relic.kurt_disi.d": "Kışla askerleri %{p} daha hızlı vurur.",
   "relic.haydut_muhru": "Yüzbaşının Mührü",
-  "relic.haydut_muhru.d": "Bölüme %20 daha fazla altınla başlarsın.",
+  "relic.haydut_muhru.d": "Bölüme %{p} daha fazla altınla başlarsın.",
   "relic.kuzgun_tuyu": "Kuzgun Tüyü",
-  "relic.kuzgun_tuyu.d": "Uçan düşmanlar %20 daha fazla hasar alır.",
+  "relic.kuzgun_tuyu.d": "Uçan düşmanlar %{p} daha fazla hasar alır.",
   "relic.ejder_kalbi": "Ejder Kalbi",
-  "relic.ejder_kalbi.d": "Ejder Ocağı %20 daha fazla hasar verir.",
+  "relic.ejder_kalbi.d": "Ejder Ocağı %{p} daha fazla hasar verir.",
   "relic.garrik_baltasi": "Garrik'in Baltası",
-  "relic.garrik_baltasi.d": "Kahramanın %25 daha fazla hasar verir.",
+  "relic.garrik_baltasi.d": "Kahramanın %{p} daha fazla hasar verir.",
   "relic.iskar_asasi": "Iskar'ın Asası",
-  "relic.iskar_asasi.d": "Kahraman büyüleri %20 daha çabuk dolar.",
+  "relic.iskar_asasi.d": "Kahraman büyüleri %{p} daha çabuk dolar.",
   "relic.buz_taci": "Buz Tacı",
-  "relic.buz_taci.d": "Yavaşlatma etkileri %30 daha uzun sürer.",
+  "relic.buz_taci.d": "Yavaşlatma etkileri %{p} daha uzun sürer.",
   "relic.kemik_tac": "Kemik Taç",
-  "relic.kemik_tac.d": "Kalenin 3 fazla canı olur.",
+  "relic.kemik_tac.d": "Kalenin {p} fazla canı olur.",
   "feat.ilk_zafer": "İlk Zafer",
   "feat.ilk_zafer.d": "İlk bölümü kazan.",
   "feat.kusursuz": "Kusursuz Savunma",
@@ -3647,6 +3662,17 @@ var Ls = {
   "end.next": "Next stage",
   "reklam.katla": "Spoils ×{n}",
   "sandik.ad": "Herald's Chest",
+  "emanet.kd.sade": "Plain",
+  "emanet.kd.bronz": "Bronze",
+  "emanet.kd.gumus": "Silver",
+  "emanet.kd.altin": "Gold",
+  "emanet.sonraki": "Next ({k}): {d}",
+  "emanet.guclendir": "Upgrade",
+  "emanet.enUst": "Highest tier",
+  "emanet.yuva2": "Opens at stage 8",
+  "emanet.yuva3Ac": "{n} diamonds",
+  "emanet.elmasYok": "{n} diamonds short",
+  "emanet.hazineYok": "{n} treasure short",
   "reklam.gecisBaslik": "A short break",
   "reklam.gecisDemo": "Demo: an ad between stages plays here. Ad-Free Kingdom removes it.",
   "reklam.gecisSayac": "You can continue in {n} seconds",
@@ -3880,7 +3906,7 @@ var Ls = {
   "glory.slots": "Equipped relics",
   "glory.slotEmpty": "Empty slot",
   "glory.slot2": "Slot 2 opens after stage 8",
-  "glory.tapRelic": "Tap a relic to equip or remove it.",
+  "glory.tapRelic": "Tap a relic to see it. Tap again to equip or remove it.",
   "glory.lockedRelic": "Win stage {n}",
   "ayar.acik": "On",
   "ayar.kapali": "Off",
@@ -3893,21 +3919,21 @@ var Ls = {
   "feat.won": "Feat Earned",
   "feat.crown": "+1 Crown Point",
   "relic.kurt_disi": "Fang of the Great Wolf",
-  "relic.kurt_disi.d": "Barracks soldiers strike 20% faster.",
+  "relic.kurt_disi.d": "Barracks soldiers strike {p}% faster.",
   "relic.haydut_muhru": "Captain's Signet",
-  "relic.haydut_muhru.d": "Start each stage with 20% more gold.",
+  "relic.haydut_muhru.d": "Start each stage with {p}% more gold.",
   "relic.kuzgun_tuyu": "Raven Feather",
-  "relic.kuzgun_tuyu.d": "Flying enemies take 20% more damage.",
+  "relic.kuzgun_tuyu.d": "Flying enemies take {p}% more damage.",
   "relic.ejder_kalbi": "Dragon Heart",
-  "relic.ejder_kalbi.d": "Dragon's Forge deals 20% more damage.",
+  "relic.ejder_kalbi.d": "Dragon's Forge deals {p}% more damage.",
   "relic.garrik_baltasi": "Garrik's Axe",
-  "relic.garrik_baltasi.d": "Your hero deals 25% more damage.",
+  "relic.garrik_baltasi.d": "Your hero deals {p}% more damage.",
   "relic.iskar_asasi": "Iskar's Staff",
-  "relic.iskar_asasi.d": "Hero spells recharge 20% faster.",
+  "relic.iskar_asasi.d": "Hero spells recharge {p}% faster.",
   "relic.buz_taci": "Crown of Ice",
-  "relic.buz_taci.d": "Slowing effects last 30% longer.",
+  "relic.buz_taci.d": "Slowing effects last {p}% longer.",
   "relic.kemik_tac": "Bone Crown",
-  "relic.kemik_tac.d": "The castle has 3 extra lives.",
+  "relic.kemik_tac.d": "The castle has {p} extra lives.",
   "feat.ilk_zafer": "First Victory",
   "feat.ilk_zafer.d": "Win the first stage.",
   "feat.kusursuz": "Flawless Defense",
@@ -9840,7 +9866,24 @@ function emanetEtkin(k) {
   return (P().emanetTakili ?? []).includes(k);
 }
 function emanetYuva() {
-  return (P().bestStars[8] ?? 0) > 0 ? 2 : 1;
+  return ((P().bestStars[8] ?? 0) > 0 ? 2 : 1) + (P().yuva3 ? 1 : 0);
+}
+// Emanet kademeleri: sade, bronz (hazine), gümüş ve altın (elmas). Etki bu katsayıyla büyür.
+var EMANET_DEGER = { kurt_disi: 20, haydut_muhru: 20, kuzgun_tuyu: 20, ejder_kalbi: 20, garrik_baltasi: 25, iskar_asasi: 20, buz_taci: 30, kemik_tac: 3 },
+  KADEME_KAT = [1, 1.25, 1.5, 2],
+  KADEME_BEDEL = [{ treasure: 400 }, { diamonds: 600 }, { diamonds: 1500 }],
+  KADEME_AD = ["sade", "bronz", "gumus", "altin"],
+  YUVA3_BEDEL = 800;
+function emanetKademe(k) {
+  return P().emanetKademe?.[k] ?? 0;
+}
+// takılı değilse 0; takılıysa kademe katsayısı
+function emanetGuc(k) {
+  return emanetEtkin(k) ? KADEME_KAT[emanetKademe(k)] : 0;
+}
+// yüzde (kemik taçta can) değeri: kademeye göre
+function emanetDeger(k, kd = emanetKademe(k)) {
+  return Math.round(EMANET_DEGER[k] * KADEME_KAT[kd]);
 }
 function istat(k, n = 1) {
   let t = (P().istat ??= {});
@@ -10913,7 +10956,7 @@ class _s extends Phaser.Scene {
       }
       let g = C(this, f - n / 2 + n * 0.24, 72, l, 1).setOrigin(0.5).setDepth(61);
       (g.setScale((g.scaleX * (68 * h) / 0.62) / Math.max(g.displayWidth, g.displayHeight)),
-        this.add
+        (this.plakaYazi ??= [])[u] = this.add
           .text(f - n / 2 + n * 0.61, 71, d, Z(38, l === "ikon_hazine" ? "#f4dc90" : "#fff6e0"))
           .setOrigin(0.5)
           .setDepth(61));
@@ -10927,6 +10970,11 @@ class _s extends Phaser.Scene {
         zn.on("pointerup", () => !this.modal.length && !this.drag?.moved && (V("ui_tik"), this.magaza()));
       }
     });
+  }
+  plakaYenile() {
+    let t = P(),
+      d = [t.treasure ?? 0, t.diamonds ?? 0, bt()];
+    (this.plakaYazi ?? []).forEach((x, i) => x?.scene && x.setText(String(d[i])));
   }
   // Haberci sandığı: ödüllü reklam karşılığı elmas (REKLAM ayarları). Sınır yok; büyük sandık her 10.'da.
   drawSandik() {
@@ -11615,29 +11663,71 @@ class _s extends Phaser.Scene {
           return im;
         },
         emanetCiz = () => {
-          // üstte yuvalar
+          // üstte üç yuva (2. yuva 8. bölümde, 3. yuva elmasla açılır)
           let yuva = emanetYuva(),
-            tak = P().emanetTakili ?? [];
-          ic.add(this.add.text(-PW / 2 + 110, -PH / 2 + 160, G(m("glory.slots")), { fontFamily: D, fontStyle: "700", fontSize: "22px", color: "#c9a24a" }).setLetterSpacing(3));
-          for (let i = 0; i < 2; i++) {
-            let x = -PW / 2 + 200 + i * 200,
-              y = -PH / 2 + 290,
-              k = tak[i];
+            tak = P().emanetTakili ?? [],
+            iki = (P().bestStars[8] ?? 0) > 0;
+          ic.add(this.add.text(-PW / 2 + 110, -PH / 2 + 160, G(m("glory.slots")), { fontFamily: D, fontStyle: "700", fontSize: "24px", color: "#c9a24a" }).setLetterSpacing(3));
+          for (let i = 0; i < 3; i++) {
+            let x = -PW / 2 + 180 + i * 165,
+              y = -PH / 2 + 272,
+              k = tak[i],
+              acik = i === 0 || (i === 1 && iki) || (i === 2 && P().yuva3);
             if (k) {
               if (M("z_isik")) {
-                let isk = this.add.image(x, y, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.55);
-                (isk.setScale(230 / isk.width), ic.add(isk), this.tweens.add({ targets: isk, angle: 360, duration: 20000, repeat: -1 }));
+                let isk = this.add.image(x, y, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.5);
+                (isk.setScale(190 / isk.width), ic.add(isk), this.tweens.add({ targets: isk, angle: 360, duration: 20000, repeat: -1 }));
               }
-              madalyon(x, y, 66, "emanet_" + k, !0);
-              ic.add(this.add.text(x, y + 92, m("relic." + k), { ...z(20, "#f4dc90", "800"), align: "center", wordWrap: { width: 190 } }).setOrigin(0.5, 0));
-            } else {
+              madalyon(x, y, 54, "emanet_" + k, !0);
+              ic.add(sigdir(this.add.text(x, y + 76, m("relic." + k), { ...z(22, "#f4dc90", "800"), align: "center" }).setOrigin(0.5, 0), 158));
+            } else if (acik) {
               let g = this.add.graphics();
-              (g.lineStyle(3, 14200904, i < yuva ? 0.6 : 0.25), g.strokeCircle(x, y, 66), g.fillStyle(0, 0.35), g.fillCircle(x, y, 64), ic.add(g));
-              ic.add(this.add.text(x, y, i < yuva ? "+" : "🔒", { fontFamily: D, fontSize: i < yuva ? "60px" : "40px", color: "#c9a24a" }).setOrigin(0.5).setAlpha(0.7));
-              ic.add(this.add.text(x, y + 92, i < yuva ? m("glory.slotEmpty") : m("glory.slot2"), { ...z(18, "#b9b29e", "700"), align: "center", wordWrap: { width: 190 } }).setOrigin(0.5, 0));
+              (g.lineStyle(3, 14200904, 0.6), g.strokeCircle(x, y, 54), g.fillStyle(0, 0.35), g.fillCircle(x, y, 52), ic.add(g));
+              ic.add(this.add.text(x, y - 4, "+", { fontFamily: D, fontSize: "56px", color: "#c9a24a" }).setOrigin(0.5).setAlpha(0.7));
+              ic.add(this.add.text(x, y + 76, m("glory.slotEmpty"), { ...z(22, "#b9b29e", "700"), align: "center" }).setOrigin(0.5, 0));
+            } else {
+              if (M("emanet_yuva_kilitli")) ic.add(wt(C(this, x, y, "emanet_yuva_kilitli", 1), 112).setAlpha(0.85));
+              let yz = i === 1 ? m("emanet.yuva2") : m("emanet.yuva3Ac", { n: YUVA3_BEDEL });
+              ic.add(sigdir(this.add.text(x, y + 76, yz, { ...z(22, i === 2 ? "#9fd0ff" : "#b9b29e", "800"), align: "center" }).setOrigin(0.5, 0), 160));
+              if (i === 2) {
+                let zn = this.add.zone(x, y + 20, 160, 190).setInteractive({ useHandCursor: !0 });
+                (zn.on("pointerup", () => {
+                  let t = P();
+                  if ((t.diamonds ?? 0) < YUVA3_BEDEL) return void (V("ui_tik"), this.toast(m("emanet.elmasYok", { n: YUVA3_BEDEL - (t.diamonds ?? 0) })));
+                  ((t.diamonds -= YUVA3_BEDEL), (t.yuva3 = !0), j(), V("muhur"), this.plakaYenile?.(), ciz("emanet"));
+                }),
+                  ic.add(zn));
+              }
             }
           }
-          ic.add(this.add.text(-PW / 2 + 110, PH / 2 - 120, m("glory.tapRelic"), { ...z(22, "#b9b29e", "700"), wordWrap: { width: 420 } }));
+          // seçili emanet: kademe, etki, sonraki kademe ve güçlendirme
+          let bk = bilgi ?? tak[0] ?? Object.keys(EMANET).find((q) => emanetVar(q)),
+            BY = -PH / 2 + 430,
+            BX = -PW / 2 + 110,
+            BW = 500;
+          if (bk) {
+            let kd = emanetKademe(bk),
+              g = this.add.graphics();
+            (g.fillStyle(0, 0.35), g.fillRoundedRect(BX - 14, BY - 16, BW + 28, PH / 2 - 60 - BY + 16, 14), g.lineStyle(2, 14200904, 0.6), g.strokeRoundedRect(BX - 14, BY - 16, BW + 28, PH / 2 - 60 - BY + 16, 14), ic.add(g));
+            ic.add(sigdir(this.add.text(BX, BY, m("relic." + bk), { fontFamily: D, fontStyle: "700", fontSize: "30px", color: "#f4dc90" }), BW - 160));
+            ic.add(this.add.text(BX + BW, BY + 6, G(m("emanet.kd." + KADEME_AD[kd])), { fontFamily: D, fontStyle: "900", fontSize: "22px", color: ["#c9c2ae", "#e0a060", "#d8e0ea", "#ffd560"][kd] }).setOrigin(1, 0).setLetterSpacing(2));
+            ic.add(this.add.text(BX, BY + 46, m("relic." + bk + ".d", { p: emanetDeger(bk) }), { ...z(25, "#efe7d2", "800"), wordWrap: { width: BW, useAdvancedWrap: !0 } }));
+            if (kd < 3) {
+              ic.add(this.add.text(BX, BY + 118, m("emanet.sonraki", { k: m("emanet.kd." + KADEME_AD[kd + 1]), d: m("relic." + bk + ".d", { p: emanetDeger(bk, kd + 1) }) }), { ...z(22, "#9fd0ff", "700"), wordWrap: { width: BW, useAdvancedWrap: !0 } }));
+              let bd = KADEME_BEDEL[kd],
+                hz = !!bd.treasure,
+                n = bd.treasure ?? bd.diamonds;
+              ic.add(
+                F(this, BX + BW / 2, PH / 2 - 118, 380, 88, m("emanet.guclendir") + " · " + n.toLocaleString(Ue()), () => {
+                  let t = P();
+                  if (!emanetVar(bk)) return;
+                  let var_ = hz ? t.treasure ?? 0 : t.diamonds ?? 0;
+                  if (var_ < n) return void (V("ui_tik"), this.toast(hz ? m("emanet.hazineYok", { n: n - var_ }) : m("emanet.elmasYok", { n: n - var_ })));
+                  (hz ? (t.treasure -= n) : (t.diamonds -= n), ((t.emanetKademe ??= {})[bk] = kd + 1), j(), V("upgrade", { volume: 0.9 }), this.plakaYenile?.(), (bilgi = bk), ciz("emanet"));
+                }, hz ? "gold" : "blue", { icon: hz ? "ikon_hazine" : "ikon_elmas", size: 28 }),
+              );
+            } else ic.add(this.add.text(BX + BW / 2, PH / 2 - 118, "✦ " + m("emanet.enUst"), z(26, "#ffd560", "800")).setOrigin(0.5));
+          } else ic.add(this.add.text(BX, BY, m("glory.tapRelic"), { ...z(24, "#b9b29e", "700"), wordWrap: { width: BW } }));
           // sağda koleksiyon: 4×2 kart
           Object.keys(EMANET).forEach((k, i) => {
             let x = -40 + (i % 4) * 228,
@@ -11654,11 +11744,19 @@ class _s extends Phaser.Scene {
             }
             let im = this.add.image(x, y + 30 - 42, "emanet_" + k);
             (im.setScale(86 / Math.max(im.width, im.height)), !var_ && im.setTint(526344).setAlpha(0.9), ic.add(im));
+            if (var_ && k === (bilgi ?? tak[0])) {
+              let sv = this.add.graphics();
+              (sv.lineStyle(4, 10479871, 0.9), sv.strokeRoundedRect(x - 82, y + 30 - 112, 164, 224, 14), ic.add(sv));
+            }
+            let kd = emanetKademe(k);
+            if (var_ && kd > 0 && M("emanet_cerceve_" + KADEME_AD[kd])) ic.add(wt(C(this, x, y + 30 - 42, "emanet_cerceve_" + KADEME_AD[kd], 1), 132));
             ic.add(this.add.text(x, y + 30 + 64, var_ ? (takili ? "✦" : "") : "?", { fontFamily: D, fontStyle: "700", fontSize: "24px", color: "#f4dc90" }).setOrigin(0.5));
             ic.add(sigdir(this.add.text(x, y + 140, var_ ? m("relic." + k) : m("glory.lockedRelic", { n: EMANET[k] }), { ...z(24, var_ ? "#f4dc90" : "#a39b8a", "800"), align: "center" }).setOrigin(0.5, 0), 214));
             let zn = this.add.zone(x, y + 60, 200, 300).setInteractive({ useHandCursor: !0 });
             (zn.on("pointerup", () => {
               if (!var_) return;
+              // ilk dokunuş seçer (bilgi ve güçlendirme), seçiliyken dokunmak takar ya da çıkarır
+              if (bilgi !== k && !(bilgi == null && (P().emanetTakili ?? [])[0] === k)) return void (V("ui_tik"), (bilgi = k), ciz("emanet"));
               let t = (P().emanetTakili ??= []);
               if (t.includes(k)) t.splice(t.indexOf(k), 1);
               else {
@@ -11669,9 +11767,6 @@ class _s extends Phaser.Scene {
             }),
               ic.add(zn));
           });
-          let bk = bilgi ?? tak[0];
-          if (bk)
-            ic.add(this.add.text(-PW / 2 + 110, PH / 2 - 190, m("relic." + bk) + ": " + m("relic." + bk + ".d"), { ...z(22, "#e9e1cc", "800"), wordWrap: { width: 470 } }));
         },
         basarimCiz = () => {
           let say = BASARIM.filter(([k]) => basarimVar(k)).length;
@@ -12218,7 +12313,7 @@ class xs {
     return Math.min(e ? 0.5 : 0.6, t);
   }
   addSlow(e, t, s) {
-    if (emanetEtkin("buz_taci")) s *= 1.3;
+    s *= 1 + 0.3 * emanetGuc("buz_taci");
     let a = this.slows.get(e);
     if (!a || a.amount <= t) this.slows.set(e, { amount: t, t: Math.max(s, a?.t ?? 0) });
     else a.t = Math.max(a.t, s);
@@ -12544,7 +12639,7 @@ class vs {
     if (!s.ignoreShieldAura) a *= this.shieldAuraFactor(e);
     if (e.status.wet && s.element === "lightning") a *= 1.2;
     if (e.status.markT > 0) a *= 1.5; // Avcı İşareti
-    if (e.flying && emanetEtkin("kuzgun_tuyu")) a *= 1.2;
+    if (e.flying) a *= 1 + 0.2 * emanetGuc("kuzgun_tuyu");
     if (
       ((a = Math.max(a > 0 ? 1 : 0, Math.round(a))),
       this.apply(e, a, s.element),
@@ -12721,7 +12816,7 @@ class Mt {
     } else this.img.y = 0;
     if (this.engaged && r < 40) {
       if (((this.img.scaleX = (this.engaged.x >= this.x ? 1 : -1) * this.bs), (this.attackCd -= e), this.attackCd <= 0))
-        ((this.attackCd = (this.rate ?? 1) * (emanetEtkin("kurt_disi") ? 0.8 : 1)),
+        ((this.attackCd = (this.rate ?? 1) * (1 - 0.2 * emanetGuc("kurt_disi"))),
           this.s.combat.hit(this.engaged, mt(this.damage), { kind: "physical", element: "none", ignoreShieldAura: !0 }),
           this.s.tweens.add({ targets: this.img, angle: 14 * Math.sign(this.img.scaleX), yoyo: !0, duration: 110 }));
     }
@@ -13104,7 +13199,7 @@ class Ss {
     return t * t + s * s <= this.lv.range * this.lv.range;
   }
   runeMul() {
-    let e = tacKule(this.def.id) * (this.def.id === "fire" && emanetEtkin("ejder_kalbi") ? 1.2 : 1) * (this.orsT > 0 ? 1.3 : 1) * (this.ocakT > 0 ? 1.4 : 1) * (this.s.mabet && this.s.mabet === { fire: "fire", frost: "ice", storm: "lightning", alchemist: "poison" }[this.def.id] ? 1.3 : 1);
+    let e = tacKule(this.def.id) * (this.def.id === "fire" ? 1 + 0.2 * emanetGuc("ejder_kalbi") : 1) * (this.orsT > 0 ? 1.3 : 1) * (this.ocakT > 0 ? 1.4 : 1) * (this.s.mabet && this.s.mabet === { fire: "fire", frost: "ice", storm: "lightning", alchemist: "poison" }[this.def.id] ? 1.3 : 1);
     for (let t of this.s.towers)
       if (t && t !== this && t.def.id === "rune" && t.silencedT <= 0 && t.empowers(this)) e = Math.max(e, tacKule(this.def.id) * (1 + t.lv.buff * (1 + tac("run") * 0.1)));
     return e;
@@ -13811,7 +13906,7 @@ class Ms {
   }
   attack(e) {
     Ie("ses_kahraman_" + this.def.id + "_saldiri", null, { volume: 0.55, minGapMs: 200, maxLive: 1 });
-    let t = mt(this.def.damage) * this.power * (emanetEtkin("garrik_baltasi") ? 1.25 : 1),
+    let t = mt(this.def.damage) * this.power * (1 + 0.25 * emanetGuc("garrik_baltasi")),
       s = this.def.id;
     if (s === "sarya") {
       let a = Math.random() < 0.25;
@@ -14498,9 +14593,9 @@ class Rs extends Phaser.Scene {
     this.gunluk = t?.gunluk ?? this.init0.gunluk ?? null;
     this.hizliKaldi = !0;
     let gk = this.gunluk,
-      kaleCan = this.mod === "demir" ? 1 : gk === "cam" ? 5 : e.castleHp + tac("kale") + (emanetEtkin("kemik_tac") ? 3 : 0),
+      kaleCan = this.mod === "demir" ? 1 : gk === "cam" ? 5 : e.castleHp + tac("kale") + Math.round(3 * emanetGuc("kemik_tac")),
       altinK = gk === "kitlik" ? 0.6 : gk === "devler" ? 1.5 : 1;
-    ((this.gold = t?.gold ?? Math.round((e.startGold + tac("ekonomi") * 30) * (emanetEtkin("haydut_muhru") ? 1.2 : 1) * altinK)),
+    ((this.gold = t?.gold ?? Math.round((e.startGold + tac("ekonomi") * 30) * (1 + 0.2 * emanetGuc("haydut_muhru")) * altinK)),
       (this.castleMax = kaleCan),
       (this.castleHp = t?.castleHp ?? kaleCan),
       (this.speed = P().speed ?? 1),
@@ -15790,7 +15885,7 @@ class Rs extends Phaser.Scene {
   castSpell(e, t, s) {
     let a = this.hero,
       i = a.def.spells[e];
-    a.spellCd[e] = i.cooldown * (1 - tac("buyu") * 0.06) * (emanetEtkin("iskar_asasi") ? 0.8 : 1);
+    a.spellCd[e] = i.cooldown * (1 - tac("buyu") * 0.06) * (1 - 0.2 * emanetGuc("iskar_asasi"));
     Ie("ses_kahraman_" + a.def.id + "_buyu" + (Jt === "en" ? "_en" : ""), null, { volume: 0.95, minGapMs: 1500, maxLive: 1, detune: 0 });
     let r = a.power;
     switch ((this.events.emit("spellCast", e), i.id)) {
@@ -16630,7 +16725,7 @@ class Os extends Phaser.Scene {
         n.cd.clear();
         let l = s.spellCd[o];
         if (n.unlocked && l > 0) {
-          let d = l / (s.def.spells[o].cooldown * (1 - tac("buyu") * 0.06) * (emanetEtkin("iskar_asasi") ? 0.8 : 1));
+          let d = l / (s.def.spells[o].cooldown * (1 - tac("buyu") * 0.06) * (1 - 0.2 * emanetGuc("iskar_asasi")));
           (n.cd.fillStyle(0, 0.6),
             n.cd.slice(0, 0, 54, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * d, !1),
             n.cd.fillPath(),
@@ -17414,7 +17509,7 @@ class Os extends Phaser.Scene {
     }
     let bas = this.add.text(0, -330, G(m("relic.found")), { fontFamily: DD, fontStyle: "900", fontSize: "50px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 7 }).setOrigin(0.5).setLetterSpacing(6).setShadow(0, 4, "#000", 10, !1, !0).setAlpha(0),
       ad = this.add.text(0, 150, m("relic." + k), { fontFamily: D, fontStyle: "700", fontSize: "40px", color: "#f4dc90" }).setOrigin(0.5).setShadow(0, 3, "#000", 6, !1, !0).setAlpha(0),
-      ac = this.add.text(0, 202, m("relic." + k + ".d"), { ...z(28, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5).setAlpha(0),
+      ac = this.add.text(0, 202, m("relic." + k + ".d", { p: emanetDeger(k) }), { ...z(28, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5).setAlpha(0),
       takili = emanetEtkin(k),
       not = this.add.text(0, 246, takili ? "✦ " + m("glory.equipped") : m("relic.full"), z(22, takili ? "#9fe08a" : "#c9b98f", "800")).setOrigin(0.5).setAlpha(0);
     c.add([bas, ad, ac, not]);
