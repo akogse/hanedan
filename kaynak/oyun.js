@@ -3527,7 +3527,7 @@ var Ls = {
   "spell.shieldWall": "Shield Wall",
   "spell.shieldWall.desc": "Blocks the road for a short time.",
   "spell.ravenSwarm": "Raven Swarm",
-  "spell.ravenSwarm.desc": "Damages enemies in an area and blinds them briefly.",
+  "spell.ravenSwarm.desc": "Area damage and a brief blind.",
   "spell.huntersMark": "Hunter’s Mark",
   "spell.huntersMark.desc": "The marked enemy takes extra damage from every tower.",
   "spell.meteor": "Meteor",
@@ -4418,7 +4418,7 @@ class Ze extends Phaser.Scene {
       .text(T - Be - 48, 52, m("opening.skip") + "  ›", {
         fontFamily: D,
         fontStyle: "700",
-        fontSize: "28px",
+        fontSize: "34px",
         color: "#e8dcc0",
       })
       .setOrigin(1, 0.5)
@@ -8024,7 +8024,7 @@ class ms extends Phaser.Scene {
       n = (o) => o.getData("glow");
     (Ja.forEach((o, l) => {
       let d = T / 2 + (l - 1) * (i + 70),
-        h = a ? 608 : 560,
+        h = a ? 590 : 560,
         u = this.add.container(d, h),
         f = "kimlik_" + o;
       if (a) {
@@ -8091,7 +8091,7 @@ class ms extends Phaser.Scene {
               .setLetterSpacing(1.5)
               .setShadow(0, 1, "#fff6d0", 2, !1, !0),
           ),
-          ((v) => v.setScale(Math.min(1, (i * 0.5) / v.width)))(u.list[u.list.length - 1]),
+          ((v) => v.setScale(Math.min(1, (i * 0.44) / v.width)))(u.list[u.list.length - 1]),
           u.add(
             this.add
               .text(0, -r * 0.5 - 20, G(m("identity." + o + ".tag")), {
@@ -8256,16 +8256,18 @@ class ms extends Phaser.Scene {
         ((v) => v.setScale(Math.min(1, (a - 70) / v.width)))(d.list[d.list.length - 1]),
         d.add(
           this.add
-            .text(0, 2, G(m(o.titleKey) + " · " + m(o.roleKey)), {
+            .text(0, 0, G(m(o.titleKey)), {
               fontFamily: D,
               fontStyle: "700",
-              fontSize: "22px",
+              fontSize: "24px",
               color: "#e2c06a",
             })
             .setOrigin(0.5, 0)
             .setLetterSpacing(1.5),
         ),
         ((v) => v.setScale(Math.min(1, (a - 60) / v.width)))(d.list[d.list.length - 1]),
+        // rol: kartın sağ üst köşesinde simge (unvanla aynı satıra sığmıyordu)
+        ((rk) => rk && M(rk) && d.add(wt(C(this, a / 2 - 52, -i / 2 + 62, rk, 1), 58)))({ "hero.role.tank": "kh_rol_tank", "hero.role.ranged": "kh_rol_menzil", "hero.role.magic": "kh_rol_buyu", "hero.role.support": "kh_rol_destek" }[o.roleKey]),
         d.add(cs(this, 0, 44, 220)),
         d.add(
           this.add.text(0, 62, m(o.passiveKey), {
@@ -8277,12 +8279,12 @@ class ms extends Phaser.Scene {
         ),
         o.spells.slice(0, 1).forEach((sp, si) =>
           d.add(
-            this.add.text(0, 182 + si * 92, "✦ " + m(sp.nameKey) + "\n" + m(sp.descKey), {
+            ((t) => (t.y + t.height > i / 2 - 34 && t.setScale(Math.max(0.78, (i / 2 - 34 - t.y) / t.height)), t))(this.add.text(0, Math.max(182, d.list.find((q) => q.type === "Text" && q.y === 62).y + d.list.find((q) => q.type === "Text" && q.y === 62).height + 18) + si * 92, "✦ " + m(sp.nameKey) + "\n" + m(sp.descKey), {
               ...z(24, "#c4cbdc", "700"),
               align: "center",
               wordWrap: { width: a - 84, useAdvancedWrap: !0 },
               lineSpacing: 3,
-            }).setOrigin(0.5, 0),
+            }).setOrigin(0.5, 0)),
           ),
         ),
         d.setSize(a, i).setInteractive({ useHandCursor: !0 }),
@@ -13656,7 +13658,7 @@ class Ps {
     if (s <= 0) return;
     let i = this.text();
     (i.setText(String(s)),
-      i.setFontSize(a ? 44 : 28),
+      i.setFontSize(a ? 48 : 36),
       i.setColor(a ? "#d8352a" : "#f4ead2"),
       i.setStroke("#140f0b", a ? 7 : 6),
       i.setPosition(e + (Math.random() - 0.5) * 30, t),
@@ -13701,7 +13703,7 @@ class Ps {
     if (M(rk)) {
       let rc = this.s.add.container(e, t - 150).setDepth(5200),
         ri = this.s.add.image(0, 0, rk).setDisplaySize(96, 96),
-        rt = this.s.add.text(0, 58, G(m("combo." + s)), { fontFamily: D, fontStyle: "700", fontSize: "24px", color: ci[s], stroke: "#120c06", strokeThickness: 6 }).setOrigin(0.5).setLetterSpacing(2);
+        rt = this.s.add.text(0, 58, G(m("combo." + s)), { fontFamily: D, fontStyle: "700", fontSize: "34px", color: ci[s], stroke: "#120c06", strokeThickness: 6 }).setOrigin(0.5).setLetterSpacing(2);
       (rc.add([ri, rt]), rc.setScale(0.3).setAlpha(0));
       (this.s.tweens.add({ targets: rc, scale: 1, alpha: 1, duration: 220, ease: "Back.Out" }),
         this.s.tweens.add({ targets: rc, y: rc.y - 40, alpha: 0, delay: 800, duration: 420, ease: "Cubic.In", onComplete: () => rc.destroy() }));
@@ -14635,7 +14637,7 @@ class Rs extends Phaser.Scene {
     let [e, t] = [914, 1030],
       s = this.add.ellipse(e, t + 10, 190, 90).setStrokeStyle(6, 16762960, 1).setDepth(t + 3);
     this.ors = { x: e, y: t, cd: 0, halka: s };
-    let a = this.add.text(e, t + 76, m("mech.anvilHint"), { ...z(26, "#ffe6a0", "800"), stroke: "#2a1a06", strokeThickness: 6 }).setOrigin(0.5).setDepth(t + 4);
+    let a = this.add.text(e, t + 76, m("mech.anvilHint"), { ...z(42, "#ffe6a0", "900"), stroke: "#2a1a06", strokeThickness: 8 }).setOrigin(0.5).setDepth(t + 4);
     this.time.delayedCall(12000, () => this.tweens.add({ targets: a, alpha: 0, duration: 800, onComplete: () => a.destroy() }));
   }
   mabetKur() {
@@ -14655,7 +14657,7 @@ class Rs extends Phaser.Scene {
         { el: t, x: s, y: a, renk: i, halka: r, isik: n, ikon: o }
       );
     });
-    let t = this.add.text(1098, 560, m("mech.shrineHint"), { ...z(30, "#ffe6a0", "800"), stroke: "#2a1a06", strokeThickness: 6 }).setOrigin(0.5).setDepth(3000);
+    let t = this.add.text(1098, 560, m("mech.shrineHint"), { ...z(46, "#ffe6a0", "900"), stroke: "#2a1a06", strokeThickness: 8 }).setOrigin(0.5).setDepth(3000);
     this.mabetYazi = t;
   }
   mekanikDokun(e, t) {
