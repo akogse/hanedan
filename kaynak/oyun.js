@@ -19830,10 +19830,11 @@ class Os extends Phaser.Scene {
       f.setScale(500 / f.width);
       let g = f.height * f.scaleY,
         p = this.add
-          .text(0, -392 + g * 0.305, G(e.victory ? m("end.victory") : m("end.defeat")), {
+          // yazı şeridin düz orta kısmının dikey merkezinde (görselde %76.5)
+          .text(0, -392 + g * 0.262, G(e.victory ? m("end.victory") : m("end.defeat")), {
             fontFamily: DD,
-            fontStyle: "900",
-            fontSize: "34px",
+            fontStyle: "700",
+            fontSize: "40px",
             color: "#ffe6a0",
             stroke: "#1a1206",
             strokeThickness: 6,
@@ -19867,7 +19868,7 @@ class Os extends Phaser.Scene {
       hzYazi = null;
     if (e.victory) {
       let YB = M("z_yildiz") && M("z_yildiz_yuva"),
-        SY = d ? -150 : -230;
+        SY = d ? -168 : -240;
       for (let g = 0; g < 5; g++) {
         let p = (g - 2) * 128,
           y = SY + Math.abs(g - 2) * 12;
@@ -19924,9 +19925,9 @@ class Os extends Phaser.Scene {
       }
       hzToplam = bir.find((x) => x.treasure)?.treasure ?? 0;
       let CX = -270,
-        CY = d ? 128 : 60,
+        CY = d ? 100 : 36,
         bs = KUC(this.b.gunluk ? m("daily.title") : n.length ? m("end.rewards") : m("end.replayReward"));
-      (bs.setPosition(CX, CY - 110), o.add(bs), bir.length || bs.setVisible(!1));
+      (bs.setPosition(CX, CY - 106), o.add(bs), bir.length || bs.setVisible(!1));
       let NK = Math.min(bir.length, 4),
         KA = NK > 3 ? 138 : 168;
       bir.slice(0, NK).forEach((g, k) => {
@@ -19935,7 +19936,7 @@ class Os extends Phaser.Scene {
           kart = this.add.container(x, CY);
         if (M("z_odul_karti")) {
           let ki = this.add.image(0, 0, "z_odul_karti");
-          ki.setScale((NK > 3 ? 126 : 150) / ki.width);
+          ki.setScale((NK > 3 ? 120 : 136) / ki.width);
           let kh = ki.displayHeight;
           kart.add(ki);
           let ic = C(this, 0, (0.398 - 0.5) * kh, ik, 1);
@@ -20155,7 +20156,7 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
     ilk = !r.ilkKatlama,
     kat = ilk ? REKLAM.ilkKatlamaKat : REKLAM.ganimetKat,
     mesgul = !1;
-  let ust = sc.add.text(Math.min(x + 175, 330), y - 66, "\u25B6  " + G(ilk ? m("reklam.ilk") : m("reklam.dinle")), { fontFamily: D, fontStyle: "700", fontSize: "18px", color: "#9fd0ff" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0);
+  let ust = sc.add.text(x, y - 58, "\u25B6  " + G(ilk ? m("reklam.ilk") : m("reklam.dinle")), { fontFamily: D, fontStyle: "700", fontSize: "22px", color: "#9fd0ff" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0);
   let d = F(
     sc,
     x,
