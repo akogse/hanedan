@@ -3389,7 +3389,8 @@ var $t = {
   "run.kalkan.d": "can +%{p}",
   "run.altin.d": "altın +%{p}",
   "run.bos": "Boş yuva: rün takmak için dokun",
-  "run.birles": "Birleş",
+  "run.birles": "Birleştir",
+  "run.adet": "Kesede {n}",
   "run.yok": "Elinde rün yok. Zaferlerden ve boss bölümlerinden düşer.",
   "run.sec": "Rün seç",
   "run.envanter": "Rün Kesesi ({n})",
@@ -4469,6 +4470,7 @@ var Ls = {
   "run.altin.d": "gold +{p}%",
   "run.bos": "Empty slot: tap to set a rune",
   "run.birles": "Merge",
+  "run.adet": "{n} in pouch",
   "run.yok": "You have no runes. They drop from victories and boss stages.",
   "run.sec": "Choose a rune",
   "run.envanter": "Rune Pouch ({n})",
@@ -11211,6 +11213,7 @@ function runAltinK() {
   for (let k in P().runTak ?? {}) n += runBonus(k, "altin");
   return 1 + Math.min(30, n * RUN_ETKI.altin) / 100;
 }
+const ROMA = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 function runGorsel(t, s) {
   // rün görseli geldiyse kademesine göre (1–3, 4–7, 8–10); yoksa element simgesi
   let k = "run_" + t + "_" + (s >= 8 ? 3 : s >= 4 ? 2 : 1);
@@ -13575,21 +13578,26 @@ class _s extends Phaser.Scene {
           for (let q of env) (grup[q.t + ":" + q.s] ??= { t: q.t, s: q.s, n: 0 }).n++;
           let gl = Object.values(grup).sort((a, b) => b.s - a.s || RUN_TUR.indexOf(a.t) - RUN_TUR.indexOf(b.t));
           if (!gl.length) ic.add(sigdir(this.add.text(LX, -PH / 2 + 260, m("run.bosEnv"), z(24, "#8d8676", "800")), 640));
-          gl.slice(0, 8).forEach((g, k) => {
-            let x = LX + 80 + (k % 4) * 172,
-              y = -PH / 2 + 330 + Math.floor(k / 4) * 220;
-            ic.add(wt(C(this, x, y, runGorsel(g.t, g.s), 1), 92));
-            ic.add(this.add.text(x + 40, y + 34, String(g.s), { ...z(28, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5));
-            ic.add(this.add.text(x - 42, y - 38, "×" + g.n, { ...z(26, "#e9e1cc", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5));
-            ic.add(sigdir(this.add.text(x, y + 66, m("run." + g.t), z(24, "#e9e1cc", "800")).setOrigin(0.5), 130));
+          // her grup bir satır: rün, adı ve seviyesi, adedi; üç ve fazlasında sağda birleştirme düğmesi
+          // altı gruba kadar tek geniş sütun; fazlasında iki sütun (düğme yalnız simge ve bedel)
+          let iki = gl.length > 6,
+            SW = iki ? 372 : 762;
+          gl.slice(0, 12).forEach((g, k) => {
+            let x = LX - 10 + (iki ? (k % 2) * 390 : 0),
+              y = -PH / 2 + 326 + (iki ? Math.floor(k / 2) : k) * 84,
+              zem = this.add.graphics();
+            (zem.fillStyle(0, 0.32), zem.fillRoundedRect(x, y - 36, SW, 72, 12), zem.lineStyle(1.5, 14200904, 0.35), zem.strokeRoundedRect(x, y - 36, SW, 72, 12), ic.add(zem));
+            ic.add(wt(C(this, x + 40, y, runGorsel(g.t, g.s), 1), 88));
+            ic.add(sigdir(this.add.text(x + 82, y - 14, m("run." + g.t) + " " + ROMA[g.s], z(26, "#f4dc90", "900")).setOrigin(0, 0.5), iki && g.n >= 3 ? 150 : SW - 300));
+            ic.add(this.add.text(x + 82, y + 18, m("run.adet", { n: g.n }), z(22, "#c9c2ae", "800")).setOrigin(0, 0.5));
             if (g.n >= 3 && g.s < 10) {
               let bd = runBirlesBedel(g.s),
-                b = F(this, x, y + 118, 168, 74, bd ? "⬆ " + bd : "⬆ " + m("run.birles"), () => {
+                b = F(this, iki ? x + 298 : x + SW - 130, y, iki ? 136 : 230, iki ? 62 : 70, bd ? (iki ? "" : m("run.birles") + " ") + bd : iki ? "⬆" : m("run.birles"), () => {
                   if ((sv.diamonds ?? 0) < bd) return void this.toast(m("emanet.elmasYok", { n: bd - (sv.diamonds ?? 0) }));
                   let say = 0;
                   sv.runler = sv.runler.filter((q) => (q.t === g.t && q.s === g.s && say < 3 ? (say++, !1) : !0));
                   (sv.runler.push({ t: g.t, s: g.s + 1 }), (sv.diamonds -= bd), j(), V("muhur"), this.toast(m("run.birlesti", { ad: m("run." + g.t), s: g.s + 1 })), this.plakaYenile(), ciz("run"));
-                }, "stone", { size: 26, icon: bd ? "ikon_elmas" : void 0 });
+                }, "gold", { size: iki ? 26 : 28, icon: bd ? "ikon_elmas" : void 0 });
               ic.add(b);
             }
           });
