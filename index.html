@@ -3187,6 +3187,49 @@ var $t = {
   "olay.14": "Redclaw'un kalesi. Garrik ortada yok.",
   "olay.30": "Kemik Taht'ın kapısı. Kemik devler yolu tutuyor.",
   // HIKAYE-TR-SON
+  "takvim.baslik": "Giriş Ödülü",
+  "takvim.alt": "Her gün krallığına uğra, ödül büyüsün. Yedinci gün hazine dolu.",
+  "takvim.gun": "{n}. Gün",
+  "takvim.al": "Al",
+  "takvim.katla": "▶ İkiye katla",
+  "takvim.alindi": "Giriş ödülü: {o}",
+  "tk.stok": "Elde {n}",
+  "mey.kule": "En fazla {n} kule kur",
+  "mey.hasarsiz": "Kale hiç can kaybetmesin",
+  "mey.yasak": "{kule} kurma",
+  "mey.buyusuz": "Hiç büyü kullanma",
+  "mey.tur": "En fazla {n} kule türü kullan",
+  "mey.satir": "⚔ {d} · +{o} hazine, +1 Taç Puanı",
+  "mey.tamam": "✓ Meydan okuma tamam: {d}",
+  "mey.kilit": "⚔ 3 yıldızla meydan okuma açılır.",
+  "mey.basla": "Meydan okuma: {d}",
+  "mey.bozuldu": "Meydan okuma bozuldu. Zafer yine de senin olabilir.",
+  "mey.basari": "Meydan okuma başarıldı! +{o} hazine, +1 Taç Puanı",
+  "zincir.5": "Seri!",
+  "zincir.10": "Kıyım!",
+  "zincir.20": "Katliam!",
+  "zincir.alt": "{n} düşman üst üste · +{a} altın",
+  "rapor.baslik": "Savaş Raporu",
+  "rapor.puan": "Savaş Puanı",
+  "rapor.rekor": "Yeni rekor!",
+  "rapor.onceki": "Rekor: {n}",
+  "rapor.ilk": "İlk puanın",
+  "rapor.kahraman": "Savaşın kahramanı",
+  "rapor.dusman": "{n} düşman",
+  "rapor.zincir": "En uzun zincir",
+  "rapor.zor": "En zor an",
+  "rapor.zorD": "Dalga {d} · kale %{y}",
+  "rapor.yarasiz": "Kale hiç yara almadı",
+  "end.yildizFark": "{n}. yıldıza {c} can",
+  "end.kalan": "Zafere {n} düşman kalmıştı.",
+  "end.sonDalga": "Son dalgadaydın! Zafere {n} düşman kalmıştı.",
+  "taktik.genel": "Kuleleri yükselt ve yolun kıvrımlarına yığ; düşman orada en uzun kalır.",
+  "taktik.boss": "Komutan kaleye ulaştı. Büyüyü onun gelişine sakla, son kıvrımdaki kuleleri yükselt.",
+  "taktik.ucan": "Uçanlar askerlerin üstünden geçer. Gökyüzünü okçular ve kartallar tutar.",
+  "taktik.durmaz": "Askerler onları durduramaz. Kuleleri kapıya giden son yola yığ.",
+  "taktik.zirh": "Zırh okları yutuyor. Balista ve büyü kuleleri zırhı deler.",
+  "taktik.buyu": "Büyü onlara zor işliyor. Askerler ve balista daha iyi iş görür.",
+  "taktik.hizli": "Hızlılar kulelerin önünden kayıp gidiyor. Ayaz Kulesi ile yavaşlat, yolun başında yakala.",
   "mektup.dokun": "Dokun!",
   "mektup.kacti": "Mektup küle döndü",
   "mektup.bulundu": "Kızıl mühürlü mektup bulundu ({n}/{t})",
@@ -3206,9 +3249,9 @@ var $t = {
   "mektup.10": "Son mektup.\n\nKızıl ay doğduğunda kalenin en eski kulesine çık. Orada seni bekleyen ben değilim.\n\nBenden de eski olan.",
   "ezeli.dogdu": "{tur} kalenden {n} can alıp kaçtı. Artık bir adı var: {ad}.",
   "ezeli.dustu": "{ad} düştü. Hesap kapandı.",
-  "ezeli.not": "{ad} geri döndü. Geçen sefer kalenden {n} can almıştı.",
+  "ezeli.not": "{ad} geri döndü: geçen sefer {n} can aldı.",
   "sefer.secim.event": "Düşman iki yere birden saldırıyor. Yalnız birini savunabilirsin: {yer} senin.",
-  "sefer.dusen.event": "Savunmadığın {yer} düştü. Komutanları içeride; yeri geri al.",
+  "sefer.dusen.event": "{yer} düştü. Komutanı içeride: yeri geri al.",
   "sefer.savunma.event": "{yer} yeniden kuşatıldı. Bu kez iki yoldan birden geliyorlar.",
   "sefer.gerial.event": "{yer} son kez kana bulanacak. Bu savaş bir çağı kapatacak.",
   "hava.gece": "Gece",
@@ -3342,95 +3385,6 @@ var $t = {
   "egit.dugme": "Eğit",
   "egit.yok": "Yetersiz hazine",
   "egit.oldu": "+{n} deneyim",
-  "dlg.1.pre.0": "{hitap}, sınır karakolundan duman yükseliyor. Goblinler ormandan taştı. Konsey toplandı; emrinizi bekliyoruz.",
-  "dlg.1.pre.1": "Kuzgunlarım saydı: otuz meşale, belki fazlası. Goblin bu kadar düzenli yürümez. Biri onları sürüyor.",
-  "dlg.1.pre.2": "Taşı ben dizerim, ateşi sen yakarsın. Kuleleri yolun kıvrımlarına kur; düşman orada oyalanır.",
-  "dlg.1.pre.3": "Rünler huzursuz. Bu sıradan bir baskın değil... ama önce karakolu kurtaralım.",
-  "dlg.1.post.0": "Goblin şefinin boynunda bir kuzgun tüyü vardı. O kuzgun benim kuzgunlarımdan değil.",
-  "dlg.1.post.1": "Bu bir öncü birlikti, {hitap}. Asıl ordu daha gelmedi.",
-  "dlg.2.pre.0": "Değirmeni yaktılar! Kurtlar köyün içinde, çocuklar hâlâ ambarda!",
-  "dlg.2.pre.1": "Benim köyüm de böyle yandı. O gece kimse gelmedi. Bu sefer biz geldik.",
-  "dlg.2.pre.2": "Kurt hızlıdır ama ateşten korkar. Ejder Ocağı'mı yolun ağzına kur; yanan sürü dağılır.",
-  "dlg.2.post.0": "Hepimiz kaleye vardık. Sağ olun, {hitap}.",
-  "dlg.2.post.1": "Kurtlar köye kendiliğinden inmez. Biri onları buraya sürdü, tıpkı goblinleri sürdüğü gibi.",
-  "dlg.3.pre.0": "Akınlar hep aynı saatte, aynı yoldan geliyor. Başıboş çeteler böyle saat tutmaz.",
-  "dlg.3.pre.1": "Geçidi tutarsak kuzeyin yarısını korumuş oluruz. Kimin oynadığını sonra buluruz.",
-  "dlg.3.pre.2": "Geçitte eski buz rünleri uyuyor. Ayaz Kulesi'ni ateşin yanına kur: buz yavaşlatır, ateş yakar.",
-  "dlg.3.post.0": "Haydut yüzbaşısı ölürken fısıldadı: 'Tacı düşürün.' Hangi tacı?",
-  "dlg.3.post.1": "Silahları da iyi dövülmüş. Bu çeliği haydut değil, bir lordun demircisi döver.",
-  "dlg.4.pre.0": "Taş Köprü nehrin tek geçidi. Burası düşerse kuzey yolu düşmana açılır.",
-  "dlg.4.pre.1": "Köprüye bakan eski bir balista buldum. Zırhlı heriflerin göğüslüğünü delip geçer.",
-  "dlg.4.pre.2": "İki yakada eski maden ağızları var. Kazdırırsan savaş sürerken hazineye altın akar.",
-  "dlg.4.post.0": "Şu kalkanın arkasına bak. Bir arma vardı, biri kazıyıp silmiş. Ama kazınan yerde bir pençe izi kalmış.",
-  "dlg.4.post.1": "Pençe... Hayır. O arma yıllar önce kırıldı. Sahibi de onunla birlikte sürgüne gitti.",
-  "dlg.5.pre.0": "Bu tepede eski bir fırtına kulesi uyuyor. Uyandırırsam şimşek bir düşmandan ötekine sıçrar.",
-  "dlg.5.pre.1": "Gökyüzü kararıyor. Kuzgunlar geliyor, sürüyle. Askerler uçanları durduramaz; kuleleri ona göre kur.",
-  "dlg.5.post.0": "Bu kuzgunların gözlerinde rün var. Birileri onların gözünden bakıyor. Bu büyüyü... tanıyorum.",
-  "dlg.5.post.1": "Tanıyor musun? Kimden?",
-  "dlg.5.post.2": "Sonra. İzleri bataklığa gidiyor. Önce oraya.",
-  "dlg.6.pre.0": "Sis o kadar koyu ki kendi okumu göremiyorum. Şamanlar yaralılarını büyüyle ayağa kaldırıyor; önce onları indir.",
-  "dlg.6.pre.1": "Dağdaki kartalları çağırdım. Gökten gelen her şeyi pençeleriyle indirirler.",
-  "dlg.6.pre.2": "Çamurdan bir şeyler kıpırdıyor. Kestiğinde ikiye bölünüyor. Bunlar ateşi hiç sevmez.",
-  "dlg.6.post.0": "Şamanın çantasında mühürlü bir mektup vardı. Bu sefer mühür kazınmamış: kırmızı bir pençe.",
-  "dlg.6.post.1": "Redclaw. Garrik Redclaw. Kuzeyin eski lordu... ve bir zamanlar canımı kurtaran adam.",
-  "dlg.6.post.2": "Mektupta tek satır var: 'Kapıyı aç. Gerisini taç halleder.'",
-  "dlg.7.pre.0": "Aldric! Hâlâ o tacın gölgesinde mi yaşıyorsun? Bir gün seni de sürgüne yollayacaklar.",
-  "dlg.7.pre.1": "Seni sürgüne yollayan taç değildi, Garrik. Kendi ihanetindi.",
-  "dlg.7.pre.2": "Simyacı Kulesi'ni kurdum. İksiri zırhı yumuşatır; zehirli düşmana ateş değerse patlar.",
-  "dlg.7.post.0": "Kamp düştü ama Garrik yok. Adamları kalesine çekildi.",
-  "dlg.7.post.1": "O zaman kalesine gideceğiz. Bu hesap orada kapanacak.",
-  "dlg.8.pre.0": "Kaleme hoş geldin, eski dostum. Bu sefer seni kurtarmaya kimse gelmeyecek.",
-  "dlg.8.pre.1": "Eski rün taşlarını uyandırdım. Yanlarına kurduğun kuleler daha sert vurur.",
-  "dlg.8.pre.2": "Garrik bağırınca adamları kalkanlanıp koşar. O an elindeki her şeyi ona yönelt.",
-  "dlg.8.post.0": "Ben... sadece kapıyı açtım, Aldric. Asıl gelen Varhol'dan. Tacına iyi bak...",
-  "dlg.8.post.1": "Varhol. Ölülerin yürüdüğü yer. Hep masal sanmıştım.",
-  "dlg.8.post.2": "Masal değil. Ve bundan sonrası, sandığınızdan çok daha eski bir hikâye.",
-  "dlg.9.pre.0": "Kül yağıyor ama ortada yangın yok. Bu kül sınırın ötesinden, Varhol'dan geliyor.",
-  "dlg.9.pre.1": "Kemiğe ateş iyi gelir. Yanarak düşen iskelet bir daha kalkmaz; ocakları yolun başına diz.",
-  "dlg.9.pre.2": "Demek ölüler gerçekten yürüyor. Bu toprağa bir kez gömüldüler; bir kez daha gömülecekler.",
-  "dlg.9.post.0": "Bu iskeletleri kaldıran el çok usta. Bu kadar ustasını... ancak ben yetiştirdim.",
-  "dlg.9.post.1": "Kuzgunlarım eski mabette bir şey gördü. Heykeller kıpırdıyor.",
-  "dlg.10.pre.0": "Mabedin heykelleri kaidelerinde değil. Gökyüzündeler.",
-  "dlg.10.pre.1": "Taş Bekçiler. Taş zırha ok zor işler; balistayla, büyüyle vur.",
-  "dlg.10.pre.2": "Rünlü muhafızlar da var. Büyü üstlerinden kayar; onları askerle, demirle karşıla.",
-  "dlg.10.post.0": "Kaidelerin hepsinde aynı mühür var: mor bir kafatası.",
-  "dlg.10.post.1": "Iskar'ın mührü. Benim öğrencimdi. Ölüleri dinlemeyi ona ben öğrettim... sürgüne de ben gönderttim.",
-  "dlg.10.post.2": "Bunu bize daha önce söylemeliydin, Velmora.",
-  "dlg.11.pre.0": "Hocam. Yıllar sonra yine aynı derslikteyiz. Bu sefer dersi ben veriyorum.",
-  "dlg.11.pre.1": "Hayaletlere kılıç işlemez, {hitap}. Ateş, buz, şimşek; elinde büyü ne varsa kullan.",
-  "dlg.11.pre.2": "Ölü büyücüleri önce indir. Her biri mezardan yeni iskelet kaldırıyor.",
-  "dlg.11.post.0": "Hâlâ anlamadınız mı? Kemik Kral'ın mezarının mührü bir taş değil. Sizin tacınız, {hitap}.",
-  "dlg.11.post.1": "Taç düşerse mühür kırılır. Kuzey Kalesi'nden başlayacağım.",
-  "dlg.11.post.2": "Kuzey Kalesi... Benim evim.",
-  "dlg.12.pre.0": "Kaleniz düştü bile. Kapıdan kim çıkarsa onu da Kemik Kral'a götüreceğim.",
-  "dlg.12.pre.1": "Kale düşüyor! Kadınlar, çocuklar hâlâ içeride!",
-  "dlg.12.pre.2": "Bu duvarları dedem dikti. Kaleyi kurtaramayız ama halkı kurtarabiliriz. Son kişi çıkana kadar yolu tutun!",
-  "dlg.12.pre.3": "Buz trolüne buz işlemez, yarası da kendiliğinden kapanır. Ateşle, durmadan yak.",
-  "dlg.12.post.0": "Hepimiz çıktık. Size can borçluyuz.",
-  "dlg.12.post.1": "Sancağımızı indirdim ama yere düşürmedim. Geri döneceğiz. Thorgar, bize kalkan lazım.",
-  "dlg.13.pre.0": "Ocağımı vadiye kurdum. Kalkanlar bitene kadar burayı tutun. Örsüme dokun: her darbem yakındaki kuleleri güçlendirir.",
-  "dlg.13.pre.1": "Koçbaşları geliyor! Askerler onları durduramaz, kapıya kadar yürürler. Kulelerle yere serin.",
-  "dlg.13.post.0": "Kalkanlar hazır. Ama söylemem gereken bir şey var: tacınızın demirini tanıyorum. Onu benim atalarım dövdü.",
-  "dlg.13.post.1": "Kemik Kral'ı yenen ilk hükümdar, mezarın mühür taşını eritip taca döktürdü. Taç taşındıkça mühür tutar.",
-  "dlg.13.post.2": "O hâlde mühre güç vermenin bir yolu var. Kuzeyde dört elementin uyuduğu bir mabet.",
-  "dlg.14.pre.0": "Dört tapınak, dört güç. Ama yalnızca birini uyandırabilirim. Seçim senin, {hitap}.",
-  "dlg.14.pre.1": "Bir tapınağa dokun: o elementin kuleleri bu savaş boyunca daha sert vurur.",
-  "dlg.14.pre.2": "Üç yoldan geliyorlar. İblisler ateşe, troller buza aldırmaz; iyi seç.",
-  "dlg.14.post.0": "Mabet gücünü verdi. Tacın üstündeki mühür artık daha sıkı.",
-  "dlg.14.post.1": "Şafakta Kuzey Kalesi'ne yürüyoruz.",
-  "dlg.15.pre.0": "Bu surları bir kez aldım. Bir kez daha alırım; ölüler yorulmaz.",
-  "dlg.15.pre.1": "Yaşayanlar da vazgeçmez. Burçlarda ölü sancakları dalgalanıyor; bugün inecekler.",
-  "dlg.15.pre.2": "Kemik devleri yıkılınca içlerinden iskeletler dökülüyor. Kuleleri arka arkaya kur.",
-  "dlg.15.pre.3": "Yeni kalkanlar askerlerin sırtında. Bu sefer geri adım yok.",
-  "dlg.15.post.0": "Sancağımız yeniden burçlarda. Dedemin duvarları ayakta.",
-  "dlg.15.post.1": "Iskar Kemik Taht'a kaçtı. Efendisini tam uyandırmadan yetişmeliyiz.",
-  "dlg.16.pre.0": "Yüzyıllardır uyuyordum. Atanız beni yendi ve krallığını mezarımın üstüne kurdu. Şimdi borç ödenecek.",
-  "dlg.16.pre.1": "Tacı ayağıma kadar getirdiğiniz için teşekkürler. Ben de onu almaya gelecektim.",
-  "dlg.16.pre.2": "{k} için, halkımız için! Herkes yerine!",
-  "dlg.16.pre.3": "Canı azaldıkça yeni güçler çağıracak. Büyülerini hazır tut.",
-  "dlg.16.post.0": "Kemik Kral düştü. Ölüler yeniden toprağa döndü. Mühür tutuyor.",
-  "dlg.16.post.1": "Ama Iskar'ın asası ortada yok. Iskar'ın kendisi de.",
-  "dlg.16.post.2": "O hâlde hikâye bitmedi. Yalnızca bir çağ kapandı.",
   "hitap.commander": "Komutanım",
   "hitap.youngRuler": "Majesteleri",
   "hitap.exiledHeir": "Lordum",
@@ -4201,6 +4155,49 @@ var Ls = {
   "olay.14": "Redclaw's castle. Garrik is nowhere to be seen.",
   "olay.30": "The gate of the Bone Throne. Bone giants hold the road.",
   // HIKAYE-EN-SON
+  "takvim.baslik": "Daily Reward",
+  "takvim.alt": "Visit your kingdom every day and the reward grows. Day seven brings a treasure.",
+  "takvim.gun": "Day {n}",
+  "takvim.al": "Claim",
+  "takvim.katla": "▶ Double it",
+  "takvim.alindi": "Daily reward: {o}",
+  "tk.stok": "Owned {n}",
+  "mey.kule": "Build at most {n} towers",
+  "mey.hasarsiz": "Lose no castle lives",
+  "mey.yasak": "Don't build {kule}",
+  "mey.buyusuz": "Cast no spells",
+  "mey.tur": "Use at most {n} tower types",
+  "mey.satir": "⚔ {d} · +{o} treasure, +1 Crown Point",
+  "mey.tamam": "✓ Challenge complete: {d}",
+  "mey.kilit": "⚔ 3 stars unlock this stage's challenge.",
+  "mey.basla": "Challenge: {d}",
+  "mey.bozuldu": "Challenge broken. Victory can still be yours.",
+  "mey.basari": "Challenge complete! +{o} treasure, +1 Crown Point",
+  "zincir.5": "Streak!",
+  "zincir.10": "Carnage!",
+  "zincir.20": "Massacre!",
+  "zincir.alt": "{n} foes in a row · +{a} gold",
+  "rapor.baslik": "Battle Report",
+  "rapor.puan": "Battle Score",
+  "rapor.rekor": "New record!",
+  "rapor.onceki": "Record: {n}",
+  "rapor.ilk": "Your first score",
+  "rapor.kahraman": "Hero of the battle",
+  "rapor.dusman": "{n} foes",
+  "rapor.zincir": "Longest streak",
+  "rapor.zor": "Closest call",
+  "rapor.zorD": "Wave {d} · castle {y}%",
+  "rapor.yarasiz": "The castle took no wounds",
+  "end.yildizFark": "{c} more lives for star {n}",
+  "end.kalan": "Only {n} foes stood between you and victory.",
+  "end.sonDalga": "You reached the last wave! Only {n} foes were left.",
+  "taktik.genel": "Upgrade your towers and stack them at the bends of the road; that's where the enemy lingers longest.",
+  "taktik.boss": "The commander reached the castle. Save your spell for his arrival and upgrade the towers at the last bend.",
+  "taktik.ucan": "Flyers pass over soldiers. Archers and eagles hold the sky.",
+  "taktik.durmaz": "Soldiers can't stop them. Stack towers along the last road to the gate.",
+  "taktik.zirh": "Armor swallows arrows. Ballistas and magic towers pierce it.",
+  "taktik.buyu": "Magic barely touches them. Soldiers and ballistas do better work.",
+  "taktik.hizli": "The fast ones slip past your towers. Slow them with the Frost Tower and catch them early.",
   "mektup.dokun": "Tap!",
   "mektup.kacti": "The letter burned to ash",
   "mektup.bulundu": "Red-sealed letter found ({n}/{t})",
@@ -4220,9 +4217,9 @@ var Ls = {
   "mektup.10": "The last letter.\n\nWhen the red moon rises, climb the oldest tower of your castle. What waits for you there is not me.\n\nIt is older than me.",
   "ezeli.dogdu": "{tur} took {n} lives from your castle and got away. Now it has a name: {ad}.",
   "ezeli.dustu": "{ad} has fallen. The debt is paid.",
-  "ezeli.not": "{ad} is back. Last time it took {n} lives from your castle.",
+  "ezeli.not": "{ad} is back: it took {n} lives last time.",
   "sefer.secim.event": "The enemy strikes two places at once. You can hold only one: {yer} is yours.",
-  "sefer.dusen.event": "{yer}, the place you left, has fallen. Their commander is inside; take it back.",
+  "sefer.dusen.event": "{yer} has fallen. Its commander is inside: take it back.",
   "sefer.savunma.event": "{yer} is besieged again. This time they come down both roads.",
   "sefer.gerial.event": "{yer} will run red one last time. This battle will end an age.",
   "hava.gece": "Night",
@@ -4356,95 +4353,6 @@ var Ls = {
   "egit.dugme": "Train",
   "egit.yok": "Not enough treasury",
   "egit.oldu": "+{n} XP",
-  "dlg.1.pre.0": "{hitap}, smoke is rising from the border outpost. Goblins have poured out of the forest. The council is gathered; we await your command.",
-  "dlg.1.pre.1": "My ravens counted thirty torches, maybe more. Goblins never march this orderly. Someone is driving them.",
-  "dlg.1.pre.2": "I'll lay the stone, you light the fire. Build towers at the bends of the road; the enemy lingers there.",
-  "dlg.1.pre.3": "The runes are restless. This is no ordinary raid... but first, let us save the outpost.",
-  "dlg.1.post.0": "The goblin chief wore a raven feather around his neck. That raven is not one of mine.",
-  "dlg.1.post.1": "That was a vanguard, {hitap}. The real army has not come yet.",
-  "dlg.2.pre.0": "They burned the mill! Wolves are in the village, and the children are still in the barn!",
-  "dlg.2.pre.1": "My village burned just like this. No one came that night. This time, we came.",
-  "dlg.2.pre.2": "Wolves are fast, but they fear fire. Set my Dragon Forge at the mouth of the road; a burning pack scatters.",
-  "dlg.2.post.0": "We all made it to the castle. Thank you, {hitap}.",
-  "dlg.2.post.1": "Wolves don't come down to a village on their own. Someone drove them here, just as they drove the goblins.",
-  "dlg.3.pre.0": "The raids always come at the same hour, down the same road. Stray gangs don't keep time like that.",
-  "dlg.3.pre.1": "Hold the pass and we protect half the north. We'll find out who is playing us later.",
-  "dlg.3.pre.2": "Old frost runes sleep in this pass. Put the Frost Tower beside the fire: ice slows, fire burns.",
-  "dlg.3.post.0": "The bandit captain whispered as he died: 'Bring down the crown.' Which crown?",
-  "dlg.3.post.1": "Their weapons are well forged, too. Bandits don't make steel like this; a lord's smith does.",
-  "dlg.4.pre.0": "The Stone Bridge is the river's only crossing. If it falls, the north road lies open.",
-  "dlg.4.pre.1": "I found an old ballista overlooking the bridge. It punches straight through armored chests.",
-  "dlg.4.pre.2": "There are old mine shafts on both banks. Dig them and gold flows into the treasury while the battle rages.",
-  "dlg.4.post.0": "Look at the back of this shield. There was a crest; someone scraped it off. But the scraping left the mark of a claw.",
-  "dlg.4.post.1": "A claw... No. That crest was broken years ago, and its owner went into exile with it.",
-  "dlg.5.pre.0": "An old storm tower sleeps on this hill. If I wake it, lightning will leap from one enemy to the next.",
-  "dlg.5.pre.1": "The sky is darkening. Ravens are coming, in flocks. Soldiers can't stop fliers; build your towers for it.",
-  "dlg.5.post.0": "There are runes in these ravens' eyes. Someone is looking through them. I... know this spell.",
-  "dlg.5.post.1": "You know it? From whom?",
-  "dlg.5.post.2": "Later. Their trail leads to the swamp. That comes first.",
-  "dlg.6.pre.0": "The fog is so thick I can't see my own arrow. The shamans are healing their wounded with magic; take them down first.",
-  "dlg.6.pre.1": "I have called the eagles of the mountain. They tear down anything that comes from the sky.",
-  "dlg.6.pre.2": "Something is stirring in the mud. Cut it and it splits in two. These things hate fire.",
-  "dlg.6.post.0": "The shaman carried a sealed letter. This time the seal was not scraped: a red claw.",
-  "dlg.6.post.1": "Redclaw. Garrik Redclaw. The old lord of the north... and the man who once saved my life.",
-  "dlg.6.post.2": "The letter holds a single line: 'Open the gate. The crown will do the rest.'",
-  "dlg.7.pre.0": "Aldric! Still living in the shadow of that crown? One day they will exile you too.",
-  "dlg.7.pre.1": "It was not the crown that exiled you, Garrik. It was your own betrayal.",
-  "dlg.7.pre.2": "I've built the Alchemist Tower. Its brew softens armor, and a poisoned foe explodes when fire touches it.",
-  "dlg.7.post.0": "The camp has fallen, but Garrik isn't here. His men have pulled back to his castle.",
-  "dlg.7.post.1": "Then we go to his castle. This debt will be settled there.",
-  "dlg.8.pre.0": "Welcome to my castle, old friend. This time no one is coming to save you.",
-  "dlg.8.pre.1": "I have woken the old rune stones. Towers you build beside them strike harder.",
-  "dlg.8.pre.2": "When Garrik roars, his men raise shields and charge. In that moment, turn everything you have on him.",
-  "dlg.8.post.0": "I... only opened the gate, Aldric. The real enemy comes from Varhol. Guard your crown...",
-  "dlg.8.post.1": "Varhol. The land where the dead walk. I always thought it was a tale.",
-  "dlg.8.post.2": "It is no tale. And what comes next is a far older story than you think.",
-  "dlg.9.pre.0": "Ash is falling, but nothing is burning. This ash comes from across the border, from Varhol.",
-  "dlg.9.pre.1": "Fire is good for bones. A skeleton that falls burning never rises again; line the road with forges.",
-  "dlg.9.pre.2": "So the dead truly walk. They were buried in this soil once; they will be buried again.",
-  "dlg.9.post.0": "The hand that raised these skeletons is a master's. A master this skilled... only I could have trained.",
-  "dlg.9.post.1": "My ravens saw something at the old temple. The statues are moving.",
-  "dlg.10.pre.0": "The temple's statues are not on their pedestals. They're in the sky.",
-  "dlg.10.pre.1": "Stone Wardens. Arrows barely scratch stone; hit them with ballistas and magic.",
-  "dlg.10.pre.2": "There are rune guards too. Magic slides off them; meet them with soldiers and steel.",
-  "dlg.10.post.0": "Every pedestal bears the same seal: a purple skull.",
-  "dlg.10.post.1": "Iskar's seal. He was my apprentice. I taught him to listen to the dead... and I had him exiled.",
-  "dlg.10.post.2": "You should have told us sooner, Velmora.",
-  "dlg.11.pre.0": "Master. Years later, we share a classroom again. This time, I teach.",
-  "dlg.11.pre.1": "Swords pass through ghosts, {hitap}. Fire, frost, lightning; use every spell you have.",
-  "dlg.11.pre.2": "Take down the dead sorcerers first. Each one raises new skeletons from the graves.",
-  "dlg.11.post.0": "Do you still not see? The seal on the Bone King's tomb is not a stone. It is your crown, {hitap}.",
-  "dlg.11.post.1": "When the crown falls, the seal breaks. I will begin with the North Keep.",
-  "dlg.11.post.2": "The North Keep... My home.",
-  "dlg.12.pre.0": "Your keep has already fallen. Whoever leaves through that gate, I will bring to the Bone King.",
-  "dlg.12.pre.1": "The keep is falling! Women and children are still inside!",
-  "dlg.12.pre.2": "My grandfather raised these walls. We cannot save the keep, but we can save the people. Hold the road until the last one is out!",
-  "dlg.12.pre.3": "Frost won't touch an ice troll, and its wounds close by themselves. Burn it, and never stop.",
-  "dlg.12.post.0": "We are all out. We owe you our lives.",
-  "dlg.12.post.1": "I lowered our banner, but I did not let it fall. We will return. Thorgar, we need shields.",
-  "dlg.13.pre.0": "I've set my forge in the valley. Hold here until the shields are done. Tap my anvil: every strike strengthens nearby towers.",
-  "dlg.13.pre.1": "Battering rams! Soldiers can't stop them; they'll march right to the gate. Bring them down with towers.",
-  "dlg.13.post.0": "The shields are ready. But there is something I must tell you: I know the iron of your crown. My ancestors forged it.",
-  "dlg.13.post.1": "The first ruler who defeated the Bone King melted the tomb's seal stone and had it cast into the crown. As long as the crown is worn, the seal holds.",
-  "dlg.13.post.2": "Then there is a way to strengthen the seal. A temple in the north, where the four elements sleep.",
-  "dlg.14.pre.0": "Four shrines, four powers. But I can wake only one. The choice is yours, {hitap}.",
-  "dlg.14.pre.1": "Tap a shrine: towers of that element strike harder for this whole battle.",
-  "dlg.14.pre.2": "They come down three roads. Demons shrug off fire, trolls shrug off frost; choose well.",
-  "dlg.14.post.0": "The temple gave us its power. The seal upon the crown is tighter now.",
-  "dlg.14.post.1": "At dawn, we march on the North Keep.",
-  "dlg.15.pre.0": "I took these walls once. I will take them again; the dead never tire.",
-  "dlg.15.pre.1": "Nor do the living give up. Dead banners fly from the battlements; today they come down.",
-  "dlg.15.pre.2": "When the bone giants fall, skeletons spill out of them. Build your towers one after another.",
-  "dlg.15.pre.3": "The new shields are on the soldiers' backs. No step back this time.",
-  "dlg.15.post.0": "Our banner flies from the battlements again. My grandfather's walls still stand.",
-  "dlg.15.post.1": "Iskar fled to the Bone Throne. We must reach him before his master fully wakes.",
-  "dlg.16.pre.0": "I have slept for centuries. Your ancestor defeated me and built a kingdom on my grave. Now the debt comes due.",
-  "dlg.16.pre.1": "Thank you for bringing the crown to my feet. I was coming for it anyway.",
-  "dlg.16.pre.2": "For {k}, for our people! Everyone to your posts!",
-  "dlg.16.pre.3": "As his strength fades he will call new powers. Keep your spells ready.",
-  "dlg.16.post.0": "The Bone King has fallen. The dead have returned to the earth. The seal holds.",
-  "dlg.16.post.1": "But Iskar's staff is gone. And so is Iskar.",
-  "dlg.16.post.2": "Then the story is not over. Only an age has ended.",
   "hitap.commander": "Commander",
   "hitap.youngRuler": "Your Majesty",
   "hitap.exiledHeir": "My lord",
@@ -10064,7 +9972,7 @@ function cag1Bitti() {
 }
 // sis: oyuncu bu düşmanla hiç karşılaştı mı (eski kayıtta: yıldızlı bir bölümün dalgalarında var mı)
 function gorulduMu(id) {
-  if (P().gorulen?.[id]) return !0;
+  if (P().gorulen?.[id] || P().seenEnemies?.includes(id)) return !0;
   return ce.some((b) => (P().bestStars[b.id] ?? 0) > 0 && b.waves.some((q) => q.groups.some((g) => g.enemy === id)));
 }
 function sonsuzAcik() {
@@ -10701,6 +10609,40 @@ var EMANET_DEGER = { kurt_disi: 20, haydut_muhru: 20, kuzgun_tuyu: 20, ejder_kal
   KADEME_BEDEL = [{ treasure: 400 }, { diamonds: 600 }, { diamonds: 1500 }],
   KADEME_AD = ["sade", "bronz", "gumus", "altin"],
   YUVA3_BEDEL = 800;
+// Bölüm meydan okumaları: 3 yıldızdan sonra açılan tek şart; başarılana hazine ve 1 Taç Puanı (bir kez)
+var MEYDAN = {
+  1: { t: "kule", n: 4 }, 2: { t: "hasarsiz" }, 3: { t: "yasak", k: "archer" }, 4: { t: "tur", n: 2 },
+  5: { t: "kule", n: 6 }, 6: { t: "yasak", k: "barracks" }, 7: { t: "buyusuz" }, 8: { t: "hasarsiz" },
+  9: { t: "tur", n: 3 }, 10: { t: "kule", n: 7 }, 11: { t: "yasak", k: "fire" }, 12: { t: "buyusuz" },
+  13: { t: "hasarsiz" }, 14: { t: "tur", n: 3 }, 15: { t: "yasak", k: "frost" }, 16: { t: "kule", n: 9 },
+  17: { t: "yasak", k: "fire" }, 18: { t: "buyusuz" }, 19: { t: "hasarsiz" }, 20: { t: "tur", n: 3 },
+  21: { t: "yasak", k: "storm" }, 22: { t: "kule", n: 9 }, 23: { t: "yasak", k: "barracks" }, 24: { t: "buyusuz" },
+  25: { t: "hasarsiz" }, 26: { t: "tur", n: 3 }, 27: { t: "yasak", k: "alchemist" }, 28: { t: "kule", n: 10 },
+  29: { t: "yasak", k: "ballista" }, 30: { t: "buyusuz" }, 31: { t: "hasarsiz" }, 32: { t: "tur", n: 4 },
+};
+function meydanOdul(id) {
+  return 60 + id * 8;
+}
+function meydanYazi(id) {
+  let q = MEYDAN[id];
+  return m("mey." + q.t, { n: q.n, kule: q.k ? m(oe[q.k].nameKey) : "" });
+}
+// bu savaşta meydan okuma geçerli mi (3 yıldız, normal sefer bölümü, daha önce başarılmamış)
+function meydanAcik(e, gunluk) {
+  return !!MEYDAN[e.id] && !e.sonsuz && !gunluk && (P().bestStars[e.id] ?? 0) >= 3 && !P().meydan?.[e.id];
+}
+// 7 günlük giriş takvimi: her yeni günde sıradaki ödül; 7. gün 300 elmas. Gün kaçırılınca sıra bozulmaz, kaldığı yerden sürer.
+var TAKVIM = [{ treasure: 200 }, { tk: "sandik" }, { diamonds: 40 }, { tk: "sur" }, { treasure: 400 }, { tk: "bomba" }, { diamonds: 300 }];
+function takvimHazir() {
+  let t = P();
+  return (t.bestStars[1] ?? 0) > 0 && t.takvim?.son !== gunTarih();
+}
+function takvimIkon(o) {
+  return o.tk ? TAKVIYE[o.tk].ikon : o.diamonds ? "ikon_elmas" : "ikon_hazine";
+}
+function takvimYazi(o, k = 1) {
+  return o.tk ? m("tk." + o.tk) + (k > 1 ? " ×" + k : "") : ((o.diamonds ?? o.treasure) * k).toLocaleString(Ue());
+}
 // Savaş takviyeleri: brifingde seçilir, Savaşa Başla'da ödenir. Her savaşta biri haberciyle bedava.
 var TAKVIYE = {
   sandik: { ikon: "takviye_hazine_sandigi", bedel: { treasure: 120 }, altin: 150 },
@@ -10748,7 +10690,7 @@ function rozetSayisi() {
   return n;
 }
 function tacPuan() {
-  return bt() + (P().basarimlar ?? []).length + rozetSayisi() + Math.min(10, ist("gunluk"));
+  return bt() + Object.keys(P().meydan ?? {}).length + (P().basarimlar ?? []).length + rozetSayisi() + Math.min(10, ist("gunluk"));
 }
 // yeni kazanılan başarımları kaydeder ve duyurur
 function basarimKontrol(sahne, ek) {
@@ -11755,6 +11697,57 @@ class _s extends Phaser.Scene {
         }));
     });
   }
+  takvimAc() {
+    if (this.modal.length || !takvimHazir()) return;
+    let t = P(),
+      tk = (t.takvim ??= { gun: 0, son: null }),
+      bugun = tk.gun % 7,
+      PW = 1560,
+      PH = 640,
+      alindi = !1,
+      kap = this.add.container(T / 2, w / 2 + 20),
+      al = async (kat) => {
+        if (alindi) return;
+        if (kat && !(await reklamIzle(this, "takvim"))) return;
+        alindi = !0;
+        let o = TAKVIM[bugun],
+          k = kat ? 2 : 1;
+        if (o.tk) ((t.tkStok ??= {})[o.tk] = (t.tkStok[o.tk] ?? 0) + k);
+        else if (o.diamonds) t.diamonds = (t.diamonds ?? 0) + o.diamonds * k;
+        else t.treasure = (t.treasure ?? 0) + o.treasure * k;
+        ((tk.gun += 1), (tk.son = gunTarih()), j(), V("muhur"), istat("takvim"));
+        (this.closeModal(), this.toast(m("takvim.alindi", { o: takvimYazi(o, k) })), this.plakaYenile?.());
+      };
+    kap.add(pe(this, 0, 0, PW, PH, m("takvim.baslik")));
+    kap.add(this.add.zone(0, 0, PW, PH).setInteractive());
+    kap.add(this.add.text(0, -PH / 2 + 118, m("takvim.alt"), { ...z(26, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5));
+    let KW = 180,
+      KH = 250,
+      ARA = 22,
+      x0 = -((KW + ARA) * 7 - ARA) / 2 + KW / 2;
+    TAKVIM.forEach((o, i) => {
+      let x = x0 + i * (KW + ARA),
+        y = -10,
+        gecti = i < bugun,
+        bu = i === bugun,
+        son = i === 6,
+        g = this.add.graphics();
+      if (bu && M("z_isik")) kap.add(this.add.image(x, y, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.55).setScale(330 / this.textures.get("z_isik").getSourceImage().width));
+      (g.fillStyle(0, 0.5), g.fillRoundedRect(x - KW / 2 + 4, y - KH / 2 + 6, KW, KH, 16), g.fillStyle(bu ? 3812898 : son ? 2104634 : 1315860, 1), g.fillRoundedRect(x - KW / 2, y - KH / 2, KW, KH, 16));
+      (g.lineStyle(bu ? 6 : 3, bu ? 16766080 : son ? 10479871 : 9069604, 1), g.strokeRoundedRect(x - KW / 2, y - KH / 2, KW, KH, 16), kap.add(g));
+      kap.add(this.add.text(x, y - KH / 2 + 30, m("takvim.gun", { n: i + 1 }), { ...z(26, bu ? "#ffe6a0" : "#c9c2ae", "900") }).setOrigin(0.5));
+      let ik = takvimIkon(o);
+      M(ik) && kap.add(wt(C(this, x, y - 8, ik, 1), o.tk ? 100 : son ? 108 : 88).setAlpha(gecti ? 0.4 : 1));
+      // takviye adı iki satıra sarılır (küçültülmez); miktarlar tek satır
+      kap.add(this.add.text(x, y + KH / 2 - 40, takvimYazi(o), { ...z(o.tk ? 24 : 30, o.diamonds ? "#9fd0ff" : "#f4dc90", "900"), stroke: "#05070d", strokeThickness: 4, align: "center", lineSpacing: -4, wordWrap: { width: KW - 18, useAdvancedWrap: !0 } }).setOrigin(0.5).setAlpha(gecti ? 0.5 : 1));
+      if (gecti) kap.add(this.add.text(x, y - 8, "✓", { fontFamily: D, fontStyle: "900", fontSize: "84px", color: "#9fe08a", stroke: "#05070d", strokeThickness: 8 }).setOrigin(0.5));
+    });
+    kap.add(F(this, -200, PH / 2 - 90, 340, 96, m("takvim.al"), () => al(!1), "gold", { size: 34 }));
+    kap.add(F(this, 200, PH / 2 - 90, 380, 96, m("takvim.katla"), () => al(!0), "stone", { size: 30 }));
+    ((kap.alpha = 0), this.tweens.add({ targets: kap, alpha: 1, duration: 260 }));
+    let bg = Tt(this, 0.6, () => al(!1));
+    ((this.modal = [bg, kap]), this.modal.forEach((q, a) => q.setDepth(100 + a)));
+  }
   rehberKontrol() {
     if (!this.scene.isActive()) return;
     // açık pencere (vakayiname, brifing...) kapanana kadar bekle
@@ -11804,7 +11797,7 @@ class _s extends Phaser.Scene {
     if (!sira && !r.hz && r.z2 && (t.treasure ?? 0) >= 40)
       ((anahtar = "hz"), (sira = [{ kim: "aldric", metin: m("rh.hz.0", hk()), hedef: () => this.ustPlaka?.[0] ?? null }, { kim: "aldric", metin: m("rh.z2.1"), hedef: alt(0) }]));
     else if (!sira && !r.el && (t.diamonds ?? 0) >= ELMAS.ikinciSans) ((anahtar = "el"), (sira = [{ kim: "thorgar", metin: m("rh.el.0", hk()), hedef: () => this.ustPlaka?.[1] ?? null }]));
-    if (!sira) return;
+    if (!sira) return void (takvimHazir() && this.takvimAc());
     ((this.rehberAcik = !0),
       rehber(this, sira, () => {
         ((this.rehberAcik = !1), (r[anahtar] = !0), j());
@@ -12264,9 +12257,19 @@ class _s extends Phaser.Scene {
       if (e.hava) satir.push(this.add.text(LX, 0, m("hava." + e.hava + ".d"), { ...z(22, "#bfe0ff", "800"), align: "center", wordWrap: { width: GW - 90, useAdvancedWrap: !0 }, stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5, 0));
       let ezB = !e.gunluk && !e.sonsuz && ezeliBurada(e.id);
       if (ezB) satir.push(this.add.text(LX, 0, m("ezeli.not", { ad: ezeliAd(ezB), n: ezB.hasar }), { ...z(22, "#ff9a7a", "800"), align: "center", wordWrap: { width: GW - 90, useAdvancedWrap: !0 }, stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5, 0));
+      if (ezB) satir[satir.length - 1].ezS = !0;
+      if (MEYDAN[e.id] && !e.sonsuz && !e.gunluk && a > 0) {
+        let tm = P().meydan?.[e.id],
+          yz = a < 3 ? m("mey.kilit") : m(tm ? "mey.tamam" : "mey.satir", { d: meydanYazi(e.id), o: meydanOdul(e.id) });
+        let ms = this.add.text(LX, 0, yz, { ...z(22, tm ? "#9fe08a" : a < 3 ? "#b9b29e" : "#ffd27a", "800"), align: "center", wordWrap: { width: GW - 90, useAdvancedWrap: !0 }, stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5, 0);
+        ((ms.meyS = !0), satir.push(ms));
+      }
       if (kinG) satir.push(this.add.text(LX, 0, "“" + m("kin." + P().kin[kinG.enemy]) + "” · " + m(Te[kinG.enemy].nameKey), { ...z(22, "#ff9a7a", "800"), fontStyle: "italic 800", align: "center", wordWrap: { width: GW - 90, useAdvancedWrap: !0 }, stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5, 0));
       let alt = GY + GH / 2 - 22,
-        yk = alt;
+        yk = alt,
+        // üstteki dalga yazısı ve zorluk madalyonlarına değmesin: sığmazsa önce meydan, sonra ezeli satırı düşer
+        sigar = () => satir.reduce((a, q) => a + q.height + 2, 0) <= GH - 150;
+      for (let q of [...satir].filter((q) => q.meyS || q.ezS)) if (!sigar()) (q.destroy(), satir.splice(satir.indexOf(q), 1));
       for (let q of [...satir].reverse()) ((yk -= q.height + 2), q.setY(yk));
       let b0 = yk - 8,
         bnt = this.add.graphics();
@@ -12489,9 +12492,10 @@ class _s extends Phaser.Scene {
             if (sec && M("z_isik")) tkC.addAt(this.add.image(x, y, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.5).setScale(140 / this.textures.get("z_isik").getSourceImage().width), 0);
             if (M(d.ikon)) tkC.add(wt(C(this, x, y, d.ikon, 1), 74).setAlpha(yasak ? 0.35 : 1));
             if (sec) tkC.add(this.add.text(x + 32, y - 32, "✓", { fontFamily: D, fontStyle: "900", fontSize: "24px", color: "#9fe08a", stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5));
-            let yz = bd === k ? m("tk.bedava") : bedelYaz(d.bedel).toLocaleString(Ue());
-            M(d.bedel.treasure ? "ikon_hazine" : "ikon_elmas") && bd !== k && tkC.add(wt(C(this, x - 34, y + 60, d.bedel.treasure ? "ikon_hazine" : "ikon_elmas", 1), 28));
-            tkC.add(this.add.text(x + (bd === k ? 0 : 10), y + 60, yz, { ...z(22, bd === k ? "#9fe08a" : d.bedel.treasure ? "#f4dc90" : "#9fd0ff", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5));
+            let st = P().tkStok?.[k] ?? 0,
+              yz = bd === k ? m("tk.bedava") : st > 0 ? m("tk.stok", { n: st }) : bedelYaz(d.bedel).toLocaleString(Ue());
+            M(d.bedel.treasure ? "ikon_hazine" : "ikon_elmas") && bd !== k && !(st > 0) && tkC.add(wt(C(this, x - 34, y + 60, d.bedel.treasure ? "ikon_hazine" : "ikon_elmas", 1), 28));
+            tkC.add(this.add.text(x + (bd === k || st > 0 ? 0 : 10), y + 60, yz, { ...z(22, bd === k || st > 0 ? "#9fe08a" : d.bedel.treasure ? "#f4dc90" : "#9fd0ff", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5));
             let zn = this.add.zone(x, y + 10, 140, 130).setInteractive({ useHandCursor: !0 });
             (zn.on("pointerup", () => {
               if (yasak) return this.toast(m("tk.demirYok"));
@@ -12515,14 +12519,17 @@ class _s extends Phaser.Scene {
             tkC.add(hz));
         },
         tkOde = () => {
-          // seçilen takviyelerin bedeli; yetmezse savaş başlamaz
+          // seçilen takviyelerin bedeli; önce stok (giriş takviminden), yetmezse savaş başlamaz
           let bd = bedavaHangi(),
+            sv = P(),
+            stok = (sv.tkStok ??= {}),
+            stoktan = [],
             hz = 0,
             el = 0;
-          for (let k of tkSec) if (k !== bd) ((hz += TAKVIYE[k].bedel.treasure ?? 0), (el += TAKVIYE[k].bedel.diamonds ?? 0));
-          let sv = P();
+          for (let k of tkSec) if (k !== bd) (stok[k] ?? 0) > 0 ? stoktan.push(k) : ((hz += TAKVIYE[k].bedel.treasure ?? 0), (el += TAKVIYE[k].bedel.diamonds ?? 0));
           if ((sv.treasure ?? 0) < hz) return (this.toast(m("emanet.hazineYok", { n: hz - (sv.treasure ?? 0) })), null);
           if ((sv.diamonds ?? 0) < el) return (this.toast(m("emanet.elmasYok", { n: el - (sv.diamonds ?? 0) })), null);
+          for (let k of stoktan) stok[k]--;
           ((sv.treasure -= hz), (sv.diamonds -= el), tkSec.length && istat("takviye", tkSec.length), j());
           return [...tkSec];
         },
@@ -15658,6 +15665,7 @@ class Rs extends Phaser.Scene {
     // kızıl mühürlü mektup bu bölümde hangi dalgada belirecek
     let mi = MEKTUP_BOLUM.indexOf(e.id);
     this.mektupI = mi >= 0 && !e.sonsuz && !this.gunluk && !mektupVar(mi) ? mi : -1;
+    this.mey = meydanAcik(e, this.gunluk) ? MEYDAN[e.id] : null;
     this.mektupDalga = this.mektupI >= 0 ? Phaser.Math.Between(0, Math.max(0, e.waves.length - 2)) : -1;
     ((this.takviye = tk), (this.bomba = tk.includes("bomba") ? 1 : 0));
     let gk = this.gunluk,
@@ -16586,7 +16594,7 @@ class Rs extends Phaser.Scene {
     if (this.gold < s || this.towers[e]) return;
     this.gold -= s;
     let a = this.placeTower(e, t, 1, void 0, !0);
-    (istat("kule"), this.basarimSay());
+    (istat("kule"), this.basarimSay(), this.meydanKontrol(t));
     this.events.emit("towerBuilt", a);
   }
   placeTower(e, t, s, a, i, b) {
@@ -16671,7 +16679,7 @@ class Rs extends Phaser.Scene {
       for (let a = 0; a < e.def.split.count; a++)
         this.spawnEnemy(e.def.split.into, e.pathIndex, null, this.waves.index, Math.max(0, e.dist - 10 - a * 34), e);
     let t = e.def.gold * (e.elite ? 2 : 1);
-    (istat("dusman"), istat("altin", t), this.basarimSay());
+    (istat("dusman"), istat("altin", t), this.basarimSay(), this.zincirSay(), this.kulePayi(e));
     if (
       ((this.gold += t),
       this.kills++,
@@ -16685,7 +16693,8 @@ class Rs extends Phaser.Scene {
     if (e.blockedBy && e.blockedBy.engaged === e) e.blockedBy.engaged = null;
     if (e.durum === "kacar" || e.durum === "cekilir") return this.bossKacar(e);
     if (e.def.ezeli) ((P().ezeli.bitti = !0), j(), this.events.emit("toast", m("ezeli.dustu", { ad: ezeliAd(P().ezeli) })), istat("ezeli"));
-    if (((e.blockedBy = null), e.boss)) (this.fx.explosion(e.x, e.y, 160), this.cameras.main.shake(300, 0.008));
+    if (((e.blockedBy = null), e.boss)) (this.fx.explosion(e.x, e.y, 160), this.cameras.main.shake(300, 0.008), this.fx.flash?.(e.x, e.y - 60, 16770720, 420, 700));
+    if (this.waves.isLast && !this.waves.spawning && !this.enemies.some((q) => q !== e && q.alive)) this.sonDarbe(e);
     else this.fx.burst(e.x, e.y - 30, "parcacik", 6, 16773840, 50, 380, 0.9);
     let s = e.view;
     if (!e.playDeath())
@@ -16698,6 +16707,43 @@ class Rs extends Phaser.Scene {
         onComplete: () => e.destroy(),
       });
     Ie("ses_" + e.def.art + "_olum", "death", { volume: e.boss ? 0.9 : 0.6, minGapMs: 90, maxLive: 3 });
+  }
+  // kıyım zinciri: aralarında 1,5 saniyeden az olan öldürmeler zincir kurar; 5, 10, 20'de unvan ve altın
+  zincirSay() {
+    let n = this.time.now;
+    ((this.zincir = n - (this.zSon ?? -1e9) < 1500 ? (this.zincir ?? 0) + 1 : 1), (this.zSon = n), (this.zMax = Math.max(this.zMax ?? 0, this.zincir)));
+    let u = { 5: 10, 10: 25, 20: 60 }[this.zincir];
+    if (u) ((this.gold += u), this.events.emit("zincir", { n: this.zincir, altin: u }), V("kombo_" + this.zincir, { volume: 0.9 }), istat("zincir"));
+  }
+  // savaş raporu için öldürme, menzilinde olan en yakın kuleye yazılır (asker ve büyüler kendi kulesine yakın döner)
+  kulePayi(e) {
+    let en = null,
+      d0 = 1 / 0;
+    for (let k of this.towers) {
+      if (!k || k.def.id === "mine") continue;
+      let d = Math.hypot(k.x - e.x, k.y - e.y);
+      if (d <= (k.range ?? 0) + 40 && d < d0) ((d0 = d), (en = k));
+    }
+    if (en) en.oldurme = (en.oldurme ?? 0) + 1;
+  }
+  // son düşman ağır çekimde düşer, kamera hafifçe yaklaşır
+  sonDarbe(e) {
+    if (this.sonDarbeV || this.castleHp <= 0) return;
+    this.sonDarbeV = !0;
+    let c = this.cameras.main,
+      z0 = c.zoom,
+      t0 = this.tweens.timeScale;
+    ((this.tweens.timeScale = 0.3), c.zoomTo(z0 * 1.07, 500, "Sine.Out"), c.pan(e.x, e.y - 40, 500, "Sine.Out"));
+    setTimeout(() => {
+      if (!this.scene.isActive()) return;
+      ((this.tweens.timeScale = t0), c.zoomTo(z0, 400, "Sine.InOut"));
+    }, 1100);
+  }
+  // kalan düşman (yenilgide "zafere N düşman kalmıştı")
+  kalanDusman() {
+    let n = this.enemies.filter((q) => q.alive).length + (this.waves.queue?.length ?? 0);
+    for (let i = Math.max(0, this.waves.index + 1); i < (this.stage.waves?.length ?? 0); i++) for (let g of this.stage.waves[i].groups) n += g.count;
+    return n;
   }
   bossKacar(e) {
     // yaralı boss ölmez: geri çekilir, yolun başına doğru kaybolur; kin için en çok yediği hasar türü kaydedilir
@@ -16716,8 +16762,21 @@ class Rs extends Phaser.Scene {
     ((d.def = { ...d.def, immune: [...(d.def.immune ?? []), "poison"] }), (d.maxHp = Math.round(d.maxHp * 1.3)), (d.hp = d.maxHp), (d.olu = !0));
     ((d.baseTint = 11523976), d.body?.setTint?.(11523976));
   }
+  // meydan okuma: kurulan kuleye göre şart bozuldu mu
+  meydanKontrol(k) {
+    let q = this.mey;
+    if (!q || this.meyBozuk) return;
+    let kl = this.towers.filter(Boolean);
+    if ((q.t === "kule" && kl.length > q.n) || (q.t === "yasak" && k === q.k) || (q.t === "tur" && new Set(kl.map((x) => x.def.id)).size > q.n)) this.meydanBoz();
+  }
+  meydanBoz() {
+    if (!this.mey || this.meyBozuk) return;
+    ((this.meyBozuk = !0), this.events.emit("toast", m("mey.bozuldu")));
+  }
   enemyReachedCastle(e) {
+    if (this.mey?.t === "hasarsiz") this.meydanBoz();
     if (!e.def.boss && !e.def.ezeli) (this.ezeliH ??= {})[e.def.id] = (this.ezeliH[e.def.id] ?? 0) + e.def.castleDamage;
+    (this.kaleH ??= {})[e.def.id] = (this.kaleH[e.def.id] ?? 0) + e.def.castleDamage;
     if (e.def.ezeli) ((P().ezeli.kacti = (P().ezeli.kacti ?? 0) + 1), j());
     if (
       ((this.castleHp = Math.max(0, this.castleHp - e.def.castleDamage)),
@@ -16727,6 +16786,7 @@ class Rs extends Phaser.Scene {
       this.fx.dust(e.x, e.y),
       this.kaleDarbe(e),
       this.events.emit("castleHit", this.castleHp),
+      this.castleHp < (this.enAz?.can ?? 1 / 0) && (this.enAz = { can: this.castleHp, dalga: this.waves.index + 1 }),
       e.destroy(),
       this.updateCastleDamage(),
       this.castleHp <= 0)
@@ -17016,6 +17076,7 @@ class Rs extends Phaser.Scene {
     a.spellCd[e] = i.cooldown * (1 - tac("buyu") * 0.06) * (1 - 0.2 * emanetGuc("iskar_asasi"));
     Ie("ses_kahraman_" + a.def.id + "_buyu" + (Jt === "en" ? "_en" : ""), null, { volume: 0.95, minGapMs: 1500, maxLive: 1, detune: 0 });
     let r = a.power;
+    if (this.mey?.t === "buyusuz") this.meydanBoz();
     switch ((this.events.emit("spellCast", e), i.id)) {
       case "royalGuard": {
         let n = null;
@@ -17204,6 +17265,8 @@ class Rs extends Phaser.Scene {
     if (t >= this.waves.total) return;
     (this.saveSnapshot(t), this.waves.start(t), this.events.emit("waveStarted", t), this.sfx("wave"));
     // ezeli düşman bölümün ortasındaki dalgada çıkar
+    if (t === 0 && this.ilkDalgaT == null) this.ilkDalgaT = this.time.now;
+    if (t === 0 && this.mey && !this.meyDuyuru) ((this.meyDuyuru = !0), this.events.emit("toast", m("mey.basla", { d: meydanYazi(this.stage.id) })));
     if (t === this.mektupDalga && !this.mektupCikti) ((this.mektupCikti = !0), this.time.delayedCall(Phaser.Math.Between(3000, 7000), () => this.mektupGoster()));
     let ez = !this.stage.sonsuz && !this.gunluk && ezeliBurada(this.stage.id);
     if (ez && t === Math.floor(this.waves.total / 2) && !this.ezeliCikti) {
@@ -17337,7 +17400,7 @@ class Rs extends Phaser.Scene {
     // ilk dalga da kendiliğinden gelir: oyuncu basmazsa geri sayım biter, dalga başlar (ilk bölümlerde daha uzun süre)
     if (a.index < 0 && !a.running && !this.ilkSayac && !this.ended) ((this.ilkSayac = !0), (a.countdown = a.cdMax = this.stage.id <= 2 ? 45 : 30));
     if (a.finished(this.enemies.length))
-      if (((a.running = !1), a.isLast)) this.time.delayedCall(900, () => this.finish(!0));
+      if (((a.running = !1), a.isLast)) this.time.delayedCall(this.sonDarbeV ? 1700 : 900, () => this.finish(!0));
       else (this.events.emit("waveCleared", a.index), muzikDurum("kesif"));
     if (a.countdown > 0) {
       if (!this.enemies.length && a.index >= 0) a.countdown = Math.min(a.countdown, Pa);
@@ -17411,6 +17474,23 @@ class Rs extends Phaser.Scene {
     for (let i of this.seenThisStage) if (!s.seenEnemies.includes(i)) s.seenEnemies.push(i);
     j();
     let a = { victory: e, stars: t, hpPct: Math.round((this.castleHp / this.castleMax) * 100), stageId: this.stage.id };
+    if (!this.stage.sonsuz) {
+      let kh = this.towers.filter((k) => k && k.oldurme).sort((x, y) => y.oldurme - x.oldurme)[0],
+        sure = (this.time.now - (this.ilkDalgaT ?? this.time.now)) / 1000,
+        puan = Math.round(this.kills * 10 + (this.zMax ?? 0) * 25 + (this.castleHp / this.castleMax) * 1000 + Math.max(0, 900 - sure) + Math.min(this.gold, 2000) * 0.5) * (e ? 1 : 0),
+        rk = (s.rekor ??= {}),
+        once = rk[this.stage.id] ?? 0;
+      if (e && puan > once && !this.gunluk) ((rk[this.stage.id] = puan), j());
+      a.rapor = { puan, once, yeni: e && puan > once && once > 0, kule: kh ? { id: kh.def.id, n: kh.oldurme } : null, zMax: this.zMax ?? 0, enAz: this.enAz ? { dalga: this.enAz.dalga, yuzde: Math.round((this.enAz.can / this.castleMax) * 100) } : null };
+      if (!e) {
+        let tk = Object.entries(this.kaleH ?? {}).sort((x, y) => y[1] - x[1])[0];
+        ((a.rapor.kalan = this.kalanDusman()), (a.rapor.sonDalga = this.waves.isLast), (a.rapor.tehdit = tk ? tk[0] : null));
+      }
+    }
+    if (e && this.mey && !this.meyBozuk && !(this.mey.t === "hasarsiz" && this.castleHp < this.castleMax)) {
+      let o = meydanOdul(this.stage.id);
+      (((s.meydan ??= {})[this.stage.id] = 1), (s.treasure = (s.treasure ?? 0) + o), j(), (a.meydan = o), istat("meydan"));
+    }
     this.events.emit("end", a);
   }
   heroXpReward(e) {
@@ -17453,196 +17533,9 @@ var HY = {
   32: { pre: [{ speaker: "kemikKral", key: "hy.32.pre.0" }, { speaker: "velmora", key: "hy.32.pre.1" }, { speaker: "aldric", key: "hy.32.pre.2" }], post: [{ speaker: "aldric", key: "hy.32.post.0" }, { speaker: "sarya", key: "hy.32.post.1" }, { speaker: "velmora", key: "hy.32.post.2" }] },
 };
 function hikaye(id) {
-  // 32 bölümün hepsinin konuşması HY'de (araclar/hikaye32.py); Hs eski 16 bölümlük düzen, artık kullanılmıyor
+  // 32 bölümün hepsinin konuşması HY'de (araclar/hikaye32.py üretir)
   return HY[id] ?? null;
 }
-var Hs = {
-  1: {
-    pre: [
-      { speaker: "aldric", key: "dlg.1.pre.0" },
-      { speaker: "sarya", key: "dlg.1.pre.1" },
-      { speaker: "thorgar", key: "dlg.1.pre.2" },
-      { speaker: "velmora", key: "dlg.1.pre.3" },
-    ],
-    post: [
-      { speaker: "sarya", key: "dlg.1.post.0" },
-      { speaker: "aldric", key: "dlg.1.post.1" },
-    ],
-  },
-  2: {
-    pre: [
-      { speaker: "villager", key: "dlg.2.pre.0" },
-      { speaker: "sarya", key: "dlg.2.pre.1" },
-      { speaker: "thorgar", key: "dlg.2.pre.2" },
-    ],
-    post: [
-      { speaker: "villager", key: "dlg.2.post.0" },
-      { speaker: "aldric", key: "dlg.2.post.1" },
-    ],
-  },
-  3: {
-    pre: [
-      { speaker: "sarya", key: "dlg.3.pre.0" },
-      { speaker: "aldric", key: "dlg.3.pre.1" },
-      { speaker: "velmora", key: "dlg.3.pre.2" },
-    ],
-    post: [
-      { speaker: "sarya", key: "dlg.3.post.0" },
-      { speaker: "thorgar", key: "dlg.3.post.1" },
-    ],
-  },
-  4: {
-    pre: [
-      { speaker: "aldric", key: "dlg.4.pre.0" },
-      { speaker: "thorgar", key: "dlg.4.pre.1" },
-      { speaker: "sarya", key: "dlg.4.pre.2" },
-    ],
-    post: [
-      { speaker: "thorgar", key: "dlg.4.post.0" },
-      { speaker: "aldric", key: "dlg.4.post.1" },
-    ],
-  },
-  5: {
-    pre: [
-      { speaker: "velmora", key: "dlg.5.pre.0" },
-      { speaker: "sarya", key: "dlg.5.pre.1" },
-    ],
-    post: [
-      { speaker: "velmora", key: "dlg.5.post.0" },
-      { speaker: "sarya", key: "dlg.5.post.1" },
-      { speaker: "velmora", key: "dlg.5.post.2" },
-    ],
-  },
-  6: {
-    pre: [
-      { speaker: "sarya", key: "dlg.6.pre.0" },
-      { speaker: "velmora", key: "dlg.6.pre.1" },
-      { speaker: "thorgar", key: "dlg.6.pre.2" },
-    ],
-    post: [
-      { speaker: "sarya", key: "dlg.6.post.0" },
-      { speaker: "aldric", key: "dlg.6.post.1" },
-      { speaker: "velmora", key: "dlg.6.post.2" },
-    ],
-  },
-  7: {
-    pre: [
-      { speaker: "garrik", key: "dlg.7.pre.0" },
-      { speaker: "aldric", key: "dlg.7.pre.1" },
-      { speaker: "thorgar", key: "dlg.7.pre.2" },
-    ],
-    post: [
-      { speaker: "sarya", key: "dlg.7.post.0" },
-      { speaker: "aldric", key: "dlg.7.post.1" },
-    ],
-  },
-  8: {
-    pre: [
-      { speaker: "garrik", key: "dlg.8.pre.0" },
-      { speaker: "velmora", key: "dlg.8.pre.1" },
-      { speaker: "sarya", key: "dlg.8.pre.2" },
-    ],
-    post: [
-      { speaker: "garrik", key: "dlg.8.post.0" },
-      { speaker: "aldric", key: "dlg.8.post.1" },
-      { speaker: "velmora", key: "dlg.8.post.2" },
-    ],
-  },
-  9: {
-    pre: [
-      { speaker: "sarya", key: "dlg.9.pre.0" },
-      { speaker: "thorgar", key: "dlg.9.pre.1" },
-      { speaker: "aldric", key: "dlg.9.pre.2" },
-    ],
-    post: [
-      { speaker: "velmora", key: "dlg.9.post.0" },
-      { speaker: "sarya", key: "dlg.9.post.1" },
-    ],
-  },
-  10: {
-    pre: [
-      { speaker: "sarya", key: "dlg.10.pre.0" },
-      { speaker: "velmora", key: "dlg.10.pre.1" },
-      { speaker: "thorgar", key: "dlg.10.pre.2" },
-    ],
-    post: [
-      { speaker: "aldric", key: "dlg.10.post.0" },
-      { speaker: "velmora", key: "dlg.10.post.1" },
-      { speaker: "aldric", key: "dlg.10.post.2" },
-    ],
-  },
-  11: {
-    pre: [
-      { speaker: "iskar", key: "dlg.11.pre.0" },
-      { speaker: "velmora", key: "dlg.11.pre.1" },
-      { speaker: "sarya", key: "dlg.11.pre.2" },
-    ],
-    post: [
-      { speaker: "iskar", key: "dlg.11.post.0" },
-      { speaker: "iskar", key: "dlg.11.post.1" },
-      { speaker: "aldric", key: "dlg.11.post.2" },
-    ],
-  },
-  12: {
-    pre: [
-      { speaker: "varhol", key: "dlg.12.pre.0" },
-      { speaker: "villager", key: "dlg.12.pre.1" },
-      { speaker: "aldric", key: "dlg.12.pre.2" },
-      { speaker: "thorgar", key: "dlg.12.pre.3" },
-    ],
-    post: [
-      { speaker: "villager", key: "dlg.12.post.0" },
-      { speaker: "aldric", key: "dlg.12.post.1" },
-    ],
-  },
-  13: {
-    pre: [
-      { speaker: "thorgar", key: "dlg.13.pre.0" },
-      { speaker: "sarya", key: "dlg.13.pre.1" },
-    ],
-    post: [
-      { speaker: "thorgar", key: "dlg.13.post.0" },
-      { speaker: "thorgar", key: "dlg.13.post.1" },
-      { speaker: "velmora", key: "dlg.13.post.2" },
-    ],
-  },
-  14: {
-    pre: [
-      { speaker: "velmora", key: "dlg.14.pre.0" },
-      { speaker: "velmora", key: "dlg.14.pre.1" },
-      { speaker: "sarya", key: "dlg.14.pre.2" },
-    ],
-    post: [
-      { speaker: "velmora", key: "dlg.14.post.0" },
-      { speaker: "aldric", key: "dlg.14.post.1" },
-    ],
-  },
-  15: {
-    pre: [
-      { speaker: "varhol", key: "dlg.15.pre.0" },
-      { speaker: "aldric", key: "dlg.15.pre.1" },
-      { speaker: "sarya", key: "dlg.15.pre.2" },
-      { speaker: "thorgar", key: "dlg.15.pre.3" },
-    ],
-    post: [
-      { speaker: "aldric", key: "dlg.15.post.0" },
-      { speaker: "velmora", key: "dlg.15.post.1" },
-    ],
-  },
-  16: {
-    pre: [
-      { speaker: "kemikKral", key: "dlg.16.pre.0" },
-      { speaker: "iskar", key: "dlg.16.pre.1" },
-      { speaker: "aldric", key: "dlg.16.pre.2" },
-      { speaker: "velmora", key: "dlg.16.pre.3" },
-    ],
-    post: [
-      { speaker: "aldric", key: "dlg.16.post.0" },
-      { speaker: "sarya", key: "dlg.16.post.1" },
-      { speaker: "velmora", key: "dlg.16.post.2" },
-    ],
-  },
-};
 function fi(e, t) {
   let s = 20 + Math.round(t * 2.5);
   switch (e) {
@@ -17921,6 +17814,7 @@ class Os extends Phaser.Scene {
       t("bossIncoming", (s) => this.showBoss(s)),
       t("newEnemy", (s) => this.newEnemyCard(s)),
       t("waveStarted", (s) => this.dalgaUyari(s)),
+      t("zincir", (s) => this.zincirGoster(s)),
       t("towerInfo", (s) => this.towerInfo(s)),
       t("castleHit", () => this.kaleFlas()),
       t("towerPreview", (s) => this.showStrip(s, 0, 1)),
@@ -18019,6 +17913,52 @@ class Os extends Phaser.Scene {
     (
       this.tweens.add({ targets: t, alpha: 0, delay: 2600, duration: 400, onComplete: () => t.destroy() }),
       (this.toastC = t));
+  }
+  zincirGoster(d) {
+    this.zincirC?.destroy();
+    let c = (this.zincirC = this.add.container(O / 2, w * 0.24).setDepth(66)),
+      renk = { 5: "#ffe6a0", 10: "#ffb070", 20: "#ff7a5a" }[d.n] ?? "#ffe6a0";
+    if (M("z_isik")) {
+      let g = this.add.image(0, 0, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.5);
+      (g.setScale(420 / g.width), c.add(g));
+    }
+    (c.add(this.add.text(0, -10, G(m("zincir." + d.n)), { fontFamily: DD, fontStyle: "900", fontSize: "64px", color: renk, stroke: "#1a0a04", strokeThickness: 9 }).setOrigin(0.5).setShadow(0, 4, "#000", 10, !1, !0)),
+      c.add(this.add.text(0, 50, m("zincir.alt", { n: d.n, a: d.altin }), { ...z(28, "#f4dc90", "900"), stroke: "#1a0a04", strokeThickness: 6 }).setOrigin(0.5)));
+    (c.setScale(0.4), this.tweens.add({ targets: c, scale: 1, duration: 260, ease: "Back.Out" }), this.tweens.add({ targets: c, alpha: 0, y: c.y - 30, delay: 1300, duration: 450, onComplete: () => c.destroy() }));
+  }
+  // savaş raporu: geniş ekranda sağdaki sancağın yerinde; puan, rekor, savaşın kahramanı, en uzun zincir, en zor an
+  raporPanel(x, y, gen, ra) {
+    let c = this.add.container(x, y).setDepth(1.6),
+      H = 640;
+    c.add(pe(this, 0, 0, gen, H, m("rapor.baslik")));
+    let KUC = (t2, yy) => c.add(this.add.text(0, yy, G(t2), { fontFamily: D, fontStyle: "700", fontSize: "22px", color: "#e8c87a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0)),
+      Y = -H / 2 + 120;
+    KUC(m("rapor.puan"), Y);
+    let pz = this.add.text(0, Y + 52, "0", { fontFamily: DD, fontStyle: "900", fontSize: "56px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0.5);
+    c.add(pz);
+    let o2 = { v: 0 };
+    this.tweens.add({ targets: o2, v: ra.puan, duration: 1200, delay: 600, ease: "Cubic.Out", onUpdate: () => pz.setText(Math.round(o2.v).toLocaleString(Ue())) });
+    let ry = this.add.text(0, Y + 104, ra.yeni ? m("rapor.rekor") : ra.once ? m("rapor.onceki", { n: ra.once.toLocaleString(Ue()) }) : m("rapor.ilk"), { ...z(26, ra.yeni ? "#9fe08a" : "#c9c2ae", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5);
+    c.add(ry);
+    if (ra.yeni) (ry.setAlpha(0), this.tweens.add({ targets: ry, alpha: 1, delay: 1850, duration: 200, onStart: () => V("muhur") }), this.tweens.add({ targets: ry, scale: 1.08, yoyo: !0, repeat: -1, delay: 2100, duration: 600 }));
+    let g = this.add.graphics();
+    (g.lineStyle(2, 14200904, 0.6), g.lineBetween(-gen / 2 + 50, Y + 140, gen / 2 - 50, Y + 140), c.add(g));
+    Y += 178;
+    KUC(m("rapor.kahraman"), Y);
+    if (ra.kule) {
+      let ik = ii[ra.kule.id];
+      M(ik) && c.add(wt(C(this, -gen / 2 + 92, Y + 62, ik, 1), 84));
+      (c.add(sigdir(this.add.text(-gen / 2 + 150, Y + 46, m(oe[ra.kule.id].nameKey), { ...z(26, "#f2ead6", "900") }).setOrigin(0, 0.5), gen - 190)),
+        c.add(this.add.text(-gen / 2 + 150, Y + 82, m("rapor.dusman", { n: ra.kule.n }), z(24, "#f4dc90", "800")).setOrigin(0, 0.5)));
+    } else c.add(this.add.text(0, Y + 60, "—", z(26, "#c9c2ae", "800")).setOrigin(0.5));
+    Y += 136;
+    KUC(m("rapor.zincir"), Y);
+    c.add(this.add.text(0, Y + 40, "×" + ra.zMax, { fontFamily: DD, fontStyle: "900", fontSize: "40px", color: "#ffb070", stroke: "#1a0a04", strokeThickness: 5 }).setOrigin(0.5));
+    Y += 98;
+    KUC(m("rapor.zor"), Y);
+    c.add(sigdir(this.add.text(0, Y + 38, ra.enAz ? m("rapor.zorD", { d: ra.enAz.dalga, y: ra.enAz.yuzde }) : m("rapor.yarasiz"), z(26, ra.enAz ? "#ff9a7a" : "#9fe08a", "900")).setOrigin(0.5), gen - 60));
+    (c.setAlpha(0), this.tweens.add({ targets: c, alpha: 1, duration: 600, delay: 300 }));
+    return c;
   }
   dalgaUyari(i) {
     // özel dalga: ekranın ortasından geçen kızıl şerit (zırhlı yürüyüş, sürü, pusu, akın, ölüler)
@@ -18801,8 +18741,13 @@ class Os extends Phaser.Scene {
         if (zafer) this.tweens.add({ targets: im, scaleY: im.scaleY * 1.008, duration: 1800, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
       };
     this.textures.exists(kh) ? koy() : sayfaIste(this, [kh], koy);
-    let sk = zafer ? "z_zafer_sancagi" : "z_yenilgi_sancagi";
-    if (M(sk)) {
+    let sk = zafer ? "z_zafer_sancagi" : "z_yenilgi_sancagi",
+      ra = this.sonRapor;
+    if (zafer && ra) {
+      let gen = Math.min(470, yan * 1.75 - 20),
+        sc = Math.min(1, (w - 40) / 640);
+      this.raporPanel(O / 2 + 560 * k + 10 + (gen * sc) / 2, w / 2 + 20, gen, ra).setScale(sc);
+    } else if (M(sk)) {
       let sn = this.add.image(O / 2 + 560 * k + yan * 0.5, -10, sk).setOrigin(0.5, 0.02).setDepth(1.5).setFlipX(!0);
       (sn.setScale(Math.min(w * 0.78, yan * 1.9, sn.height * 1.7) / sn.height), sn.setAlpha(0), this.tweens.add({ targets: sn, alpha: 1, duration: 700, delay: 300 }));
       this.tweens.add({ targets: sn, angle: { from: -1.5, to: 1.5 }, duration: zafer ? 2200 : 4000, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
@@ -18879,6 +18824,7 @@ class Os extends Phaser.Scene {
       i = t.bestStars[e.stageId] ?? 0,
       { rewards: r, newStars: n } = e.victory ? za(e.stageId, i, e.stars) : { rewards: [], newStars: [] };
     if (((t.heroXp[s] = (t.heroXp[s] ?? 0) + a), e.victory)) t.bestStars[e.stageId] = Math.max(i, e.stars);
+    if (e.meydan) this.time.delayedCall(1800, () => this.toast(m("mey.basari", { o: e.meydan })));
     if (e.victory && !i && SEFER[e.stageId]?.h && M("vaka_" + String(SEFER[e.stageId].h).padStart(2, "0"))) t.yeniVaka = e.stageId;
     // ezeli düşman doğar: 6. bölümden sonra, kaleye en az 3 can aldıran ve kaçan düşman ad alır
     if (e.victory && e.stageId >= 6 && e.stageId < 99 && !this.b.gunluk && (!t.ezeli || t.ezeli.bitti) && this.b.ezeliH) {
@@ -18935,6 +18881,7 @@ class Os extends Phaser.Scene {
     let kisa = e.victory ? 0 : 130;
     // sonuç bir pencere değil, bir sahne: içerik ekran yüksekliğini doldurur
     let ok = Math.min(1.12, (w - 20) / 1010, (O - 40) / 1520);
+    this.sonRapor = e.rapor ?? null;
     (o.setScale(ok), o.setY(w / 2 + 62 * ok), (this.genisSonuc = this.sonucKahraman(ok, e.victory)));
     if ((o.add(pe(this, 0, 40 - kisa / 2, 1100, 720 - kisa, d ? void 0 : e.victory ? m("end.victory") : m("end.defeat"))), d)) {
       let f = this.add.image(0, -392, l),
@@ -19016,7 +18963,15 @@ class Os extends Phaser.Scene {
         let R = this.add.text(0, SY + 82, G(n.length > 1 ? m("end.newStars", { n: n.length }) : m("end.newStar")), Z(24, "#ffe6a0", 5)).setOrigin(0.5).setLetterSpacing(2).setAlpha(0);
         (o.add(R), this.tweens.add({ targets: R, alpha: 1, delay: 700 + e.stars * 300, duration: 300 }));
       }
-      o.add(this.add.text(0, SY + 124, m("end.castleLeft", { n: e.hpPct }), z(24, "#cfc6ae", "700")).setOrigin(0.5));
+      {
+        // eksik yıldızın gerçek farkı: kaç can daha kalsaydı bir yıldız daha gelirdi
+        let cm = this.b.castleMax,
+          ch = this.b.castleHp,
+          gerek = null;
+        if (e.stars < 5) for (let h = ch + 1; h <= cm; h++) if (ba(h, cm) > e.stars) { gerek = h - ch; break; }
+        let sat = m("end.castleLeft", { n: e.hpPct }) + (gerek ? " · " + m("end.yildizFark", { n: e.stars + 1, c: gerek }) : "") + (!this.genisSonuc && e.rapor?.puan ? " · " + m("rapor.puan") + " " + e.rapor.puan.toLocaleString(Ue()) : "");
+        o.add(sigdir(this.add.text(0, SY + 124, sat, z(24, "#cfc6ae", "700")).setOrigin(0.5), 1000));
+      }
       // --- sol: ödül kartları ---
       let bir = [];
       for (let g of r) {
@@ -19064,7 +19019,7 @@ class Os extends Phaser.Scene {
         let fr = this.add.image(HX - 150, 0, "brf_kahraman_yuva_secili");
         (fr.setScale(120 / 0.645 / fr.width), fr.setY(HY0 - (0.521 - 0.5) * fr.displayHeight), o.add(fr));
       }
-      o.add(sigdir(this.add.text(HX - 38, HY0 - 30, m(he[s].nameKey).replace(/^(Sir|Sör) /, ""), { fontFamily: D, fontStyle: "700", fontSize: "28px", color: "#f4dc90" }).setOrigin(0, 0.5).setShadow(0, 2, "#000", 4, !1, !0), HX + 5 + 235 - (HX - 38) - 130));
+      o.add(sigdir(this.add.text(HX - 38, HY0 - 30, m(he[s].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0], { fontFamily: D, fontStyle: "700", fontSize: "28px", color: "#f4dc90" }).setOrigin(0, 0.5).setShadow(0, 2, "#000", 4, !1, !0), HX + 5 + 235 - (HX - 38) - 130));
       let xpY = this.add.text(HX - 38, HY0 + 12, "+" + a + " " + G(m("end.xpWord")), z(24, "#9fd0ff", "900")).setOrigin(0, 0.5);
       o.add(xpY);
       let BW = 470,
@@ -19109,11 +19064,19 @@ class Os extends Phaser.Scene {
           this.tweens.add({ targets: yp, y: w + 80, x: yp.x + (Math.random() - 0.5) * 260, angle: yp.angle + (Math.random() < 0.5 ? -1 : 1) * (240 + Math.random() * 300), delay: 300 + Math.random() * 2600, duration: 3200 + Math.random() * 2200, ease: "Sine.In", onComplete: () => yp.destroy() });
         }
     } else {
-      o.add(this.add.text(0, d ? -150 : -190, m("end.castleLeft", { n: 0 }), z(32, "#e9e1cc")).setOrigin(0.5));
+      {
+        let ra = e.rapor,
+          yz = ra && ra.kalan > 0 ? m(ra.sonDalga ? "end.sonDalga" : "end.kalan", { n: ra.kalan }) : m("end.castleLeft", { n: 0 });
+        o.add(sigdir(this.add.text(0, d ? -150 : -190, yz, { ...z(32, ra?.sonDalga ? "#ffd27a" : "#e9e1cc", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5), 1000));
+      }
       // ipucu mühürlü parşömende
       let PY = d ? -10 : -60;
       if (M("brf_parsomen_tomari")) o.add(wt(C(this, 0, PY, "brf_parsomen_tomari", 1), 880));
-      let ip = this.add.text(-18, PY, m("end.tip"), { ...z(27, M("brf_parsomen_tomari") ? "#3b2412" : "#e9e1cc", "800"), align: "center", wordWrap: { width: 640, useAdvancedWrap: !0 }, lineSpacing: 4 }).setOrigin(0.5);
+      // ipucu: kaleye en çok can aldıran düşmana göre kahramanın tek cümlelik taktiği
+      let tt = e.rapor?.tehdit && Te[e.rapor.tehdit],
+        tk = !tt ? "genel" : tt.boss ? "boss" : tt.flying ? "ucan" : tt.unblockable ? "durmaz" : (tt.armor ?? 0) >= 0.4 ? "zirh" : (tt.magicResist ?? 0) >= 0.4 ? "buyu" : (tt.speed ?? 0) >= 80 ? "hizli" : "genel",
+        tipYz = m(he[s].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0] + ": “" + m("taktik." + tk) + "”";
+      let ip = this.add.text(-18, PY, tipYz, { ...z(27, M("brf_parsomen_tomari") ? "#3b2412" : "#e9e1cc", "800"), align: "center", wordWrap: { width: 640, useAdvancedWrap: !0 }, lineSpacing: 4 }).setOrigin(0.5);
       if (ip.height > 150) ip.setScale(150 / ip.height);
       o.add(ip);
       if (a > 0)
