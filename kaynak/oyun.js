@@ -222,6 +222,9 @@ var zt = {
     haberci_mektup: "assets/haberci_mektup.webp",
     buyuk_sandik: "assets/buyuk_sandik.webp",
     paket_karti: "assets/paket_karti.webp",
+    takviye_hazine_sandigi: "assets/takviye_hazine_sandigi.webp",
+    takviye_sur_taslari: "assets/takviye_sur_taslari.webp",
+    takviye_kraliyet_bombasi: "assets/takviye_kraliyet_bombasi.webp",
     emanet_cerceve_bronz: "assets/emanet_cerceve_bronz.webp",
     emanet_cerceve_gumus: "assets/emanet_cerceve_gumus.webp",
     emanet_cerceve_altin: "assets/emanet_cerceve_altin.webp",
@@ -2917,6 +2920,19 @@ var $t = {
   "end.next": "Sonraki bölüm",
   "reklam.katla": "Ganimet ×{n}",
   "sandik.ad": "Haberci Sandığı",
+  "tk.baslik": "Takviyeler",
+  "tk.sandik": "Hazine Sandığı",
+  "tk.sandik.d": "Savaşa 150 fazla altınla başla.",
+  "tk.sur": "Sur Taşları",
+  "tk.sur.d": "Kalenin 5 fazla canı olur.",
+  "tk.bomba": "Kraliyet Bombası",
+  "tk.bomba.d": "Savaşta bir kez: sahadaki bütün düşmanlara ağır hasar.",
+  "tk.bedava": "Bedava",
+  "tk.bedavaHazir": "Bir takviye bedava: seçtiğin en değerlisi",
+  "tk.bedavaSec": "Haberci geldi: bir takviye seç, bedava",
+  "tk.demirYok": "Demir zorlukta kale canı artırılamaz",
+  "tk.bombaBos": "Sahada düşman yok",
+  "tk.bombaPatladi": "Kraliyet Bombası!",
   "emanet.kd.sade": "Sade",
   "emanet.kd.bronz": "Bronz",
   "emanet.kd.gumus": "Gümüş",
@@ -3165,14 +3181,15 @@ var $t = {
   "glory.lockedRelic": "Bölüm {n} zaferinde",
   "ayar.acik": "Açık",
   "ayar.kapali": "Kapalı",
-  "glory.featCount": "Kazanılan {a}/{b} · +{a} Taç Puanı",
+  "glory.featCount": "Kazanılan {a}/{b} · her biri +1 Taç Puanı ve 100 elmas",
   "glory.equipped": "Takılı",
   "relic.found": "Emanet Bulundu",
   "relic.ok": "Yuvaya tak",
   "relic.later": "Sonra",
   "relic.full": "Yuvalar dolu; Şan Salonu'ndan değiştirebilirsin.",
   "feat.won": "Başarım Kazanıldı",
-  "feat.crown": "+1 Taç Puanı",
+  "feat.odulTac": "+1 Taç",
+  "feat.odulElmas": "+{n}",
   "relic.kurt_disi": "Ulu Kurt'un Dişi",
   "relic.kurt_disi.d": "Kışla askerleri %{p} daha hızlı vurur.",
   "relic.haydut_muhru": "Yüzbaşının Mührü",
@@ -3295,7 +3312,8 @@ var $t = {
   "tac.aciklama": "Bölümlerden kazandığın her yıldız bir Taç Puanı'dır. Puanlar istediğin zaman geri alınıp yeniden dağıtılabilir.",
   "tac.yukselt": "Yükselt · {n}",
   "tac.maks": "En üst seviye",
-  "tac.sifirla": "Puanları Geri Al",
+  "tac.sifirla": "Geri Al",
+  "tac.ilkBedava": "İlki bedava",
   "tac.yetersiz": "Yeterli Taç Puanı yok. Bölümlerden daha çok yıldız topla.",
   "tac.sec": "Bir dala dokun",
   "tac.seviye": "Seviye {n}/3",
@@ -3662,6 +3680,19 @@ var Ls = {
   "end.next": "Next stage",
   "reklam.katla": "Spoils ×{n}",
   "sandik.ad": "Herald's Chest",
+  "tk.baslik": "Boosts",
+  "tk.sandik": "Treasure Chest",
+  "tk.sandik.d": "Start the battle with 150 extra gold.",
+  "tk.sur": "Wall Stones",
+  "tk.sur.d": "The castle gets 5 extra lives.",
+  "tk.bomba": "Royal Bomb",
+  "tk.bomba.d": "Once per battle: heavy damage to every enemy on the field.",
+  "tk.bedava": "Free",
+  "tk.bedavaHazir": "One boost is free: the most valuable one you pick",
+  "tk.bedavaSec": "The herald has come: pick a boost, it's free",
+  "tk.demirYok": "Castle lives can't be raised on Iron difficulty",
+  "tk.bombaBos": "No enemies on the field",
+  "tk.bombaPatladi": "Royal Bomb!",
   "emanet.kd.sade": "Plain",
   "emanet.kd.bronz": "Bronze",
   "emanet.kd.gumus": "Silver",
@@ -3910,14 +3941,15 @@ var Ls = {
   "glory.lockedRelic": "Win stage {n}",
   "ayar.acik": "On",
   "ayar.kapali": "Off",
-  "glory.featCount": "Earned {a}/{b} · +{a} Crown Points",
+  "glory.featCount": "Earned {a}/{b} · each gives +1 Crown Point and 100 diamonds",
   "glory.equipped": "Equipped",
   "relic.found": "Relic Found",
   "relic.ok": "Equip",
   "relic.later": "Later",
   "relic.full": "Slots are full; change them in the Hall of Glory.",
   "feat.won": "Feat Earned",
-  "feat.crown": "+1 Crown Point",
+  "feat.odulTac": "+1 Crown",
+  "feat.odulElmas": "+{n}",
   "relic.kurt_disi": "Fang of the Great Wolf",
   "relic.kurt_disi.d": "Barracks soldiers strike {p}% faster.",
   "relic.haydut_muhru": "Captain's Signet",
@@ -4040,7 +4072,8 @@ var Ls = {
   "tac.aciklama": "Every star you earn is a Crown Point. You can take your points back and spend them again at any time.",
   "tac.yukselt": "Upgrade · {n}",
   "tac.maks": "Maxed",
-  "tac.sifirla": "Refund Points",
+  "tac.sifirla": "Refund",
+  "tac.ilkBedava": "First is free",
   "tac.yetersiz": "Not enough Crown Points. Earn more stars in stages.",
   "tac.sec": "Tap a branch",
   "tac.seviye": "Rank {n}/3",
@@ -9874,6 +9907,12 @@ var EMANET_DEGER = { kurt_disi: 20, haydut_muhru: 20, kuzgun_tuyu: 20, ejder_kal
   KADEME_BEDEL = [{ treasure: 400 }, { diamonds: 600 }, { diamonds: 1500 }],
   KADEME_AD = ["sade", "bronz", "gumus", "altin"],
   YUVA3_BEDEL = 800;
+// Savaş takviyeleri: brifingde seçilir, Savaşa Başla'da ödenir. Her savaşta biri haberciyle bedava.
+var TAKVIYE = {
+  sandik: { ikon: "takviye_hazine_sandigi", bedel: { treasure: 120 }, altin: 150 },
+  sur: { ikon: "takviye_sur_taslari", bedel: { treasure: 150 }, can: 5 },
+  bomba: { ikon: "takviye_kraliyet_bombasi", bedel: { diamonds: 60 } },
+};
 function emanetKademe(k) {
   return P().emanetKademe?.[k] ?? 0;
 }
@@ -9921,8 +9960,9 @@ function tacPuan() {
 function basarimKontrol(sahne, ek) {
   let t = P(),
     yeni = [];
-  for (let [k, f] of BASARIM) if (!basarimVar(k) && f(ek)) ((t.basarimlar ??= []).push(k), yeni.push(k));
-  if (yeni.length) (j(), yeni.forEach((k) => basarimDuyur(sahne, k)));
+  // her başarım: +1 Taç Puanı ve 100 elmas
+  for (let [k, f] of BASARIM) if (!basarimVar(k) && f(ek)) ((t.basarimlar ??= []).push(k), yeni.push(k), (t.diamonds = (t.diamonds ?? 0) + ELMAS.basarim));
+  if (yeni.length) (j(), sahne?.plakaYenile?.(), yeni.forEach((k) => basarimDuyur(sahne, k)));
   return yeni;
 }
 var duyuruSira = [];
@@ -9957,9 +9997,13 @@ function basarimGoster() {
   (c.add(e.add.text(-W / 2 + 180, -46, G(m("feat.won")), { fontFamily: D, fontStyle: "700", fontSize: "20px", color: "#c9a24a" }).setLetterSpacing(4)),
     c.add(sigdir(e.add.text(-W / 2 + 180, -20, m("feat." + k), { fontFamily: DD, fontStyle: "900", fontSize: "36px", color: "#f4dc90" }).setShadow(0, 3, "#000", 6, !1, !0), W - 380)),
     c.add(e.add.text(-W / 2 + 180, 26, m("feat." + k + ".d"), { ...z(22, "#e9e1cc", "700"), wordWrap: { width: 500 } })));
-  let tp = e.add.container(W / 2 - 96, 0);
-  if (M("ikon_tac")) tp.add(wt(C(e, 0, -16, "ikon_tac", 1), 54));
-  (tp.add(sigdir(e.add.text(0, 34, m("feat.crown"), { fontFamily: D, fontStyle: "700", fontSize: "17px", color: "#f4dc90", align: "center" }).setOrigin(0.5), 170)), c.add(tp));
+  // ödül: iki satır, simgeli (taç puanı ve elmas)
+  let tp = e.add.container(W / 2 - 130, 0);
+  [["ikon_tac", m("feat.odulTac"), "#f4dc90"], ["ikon_elmas", m("feat.odulElmas", { n: ELMAS.basarim }), "#9fd0ff"]].forEach(([ik2, yz, rk], i) => {
+    let yy = -24 + i * 48;
+    (M(ik2) && tp.add(wt(C(e, -60, yy, ik2, 1), 40)), tp.add(e.add.text(-34, yy, yz, { fontFamily: D, fontStyle: "700", fontSize: "26px", color: rk }).setOrigin(0, 0.5)));
+  });
+  c.add(tp);
   // altın parıltı süpürmesi
   let sp = e.add.rectangle(-W / 2, 0, 90, H - 20, 16771530, 0.22).setBlendMode(Phaser.BlendModes.ADD).setAngle(14);
   c.add(sp);
@@ -10286,7 +10330,15 @@ class _s extends Phaser.Scene {
           n.add(h);
         } else n.add(this.add.text(CX, w - 112, m("tac.sec"), Z(34, "#e9dcc0", 5)).setOrigin(0.5));
         if (tacHarcanan() > 0)
-          n.add(F(this, V.x + Be + 220, 100, 360, 84, m("tac.sifirla"), () => ((P().tac = {}), j(), d()), "stone", { size: 26 }));
+          n.add(
+            F(this, V.x + Be + 220, 100, 380, 84, P().tacSifir ? m("tac.sifirla") + " · " + ELMAS.tacSifir : m("tac.sifirla") + " · " + m("tac.ilkBedava"), () => {
+              // ilk geri alma bedava, sonrakiler elmasla
+              let t = P(),
+                bd = t.tacSifir ? ELMAS.tacSifir : 0;
+              if ((t.diamonds ?? 0) < bd) return void (V("ui_tik"), this.toast(m("emanet.elmasYok", { n: bd - (t.diamonds ?? 0) })));
+              ((t.diamonds -= bd), (t.tacSifir = (t.tacSifir ?? 0) + 1), (t.tac = {}), j(), V("upgrade", { volume: 0.6 }), this.plakaYenile?.(), d());
+            }, "stone", { icon: P().tacSifir ? "ikon_elmas" : null, size: 26 }),
+          );
         n.add(yd(this, V.right - Be - 110, 104, 50, "✕", () => this.closeModal()));
       };
       return (d(), (e.alpha = 0), this.tweens.add({ targets: e, alpha: 1, duration: 220 }), [e]);
@@ -11314,14 +11366,17 @@ class _s extends Phaser.Scene {
         for (let k = 0; k < a; k++)
           t.add(wt(C(this, LX + (0.228 + k * 0.1357 - 0.5) * YW, YY + (0.487 - 0.5) * YH, M("ikon_yildiz_hud") ? "ikon_yildiz_hud" : "ikon_yildiz", 1), YW * 0.122));
       }
-      // olay metni mühürlü parşömende, koyu mürekkep
+      // olay metni harita önizlemesinin altında karartma bandında (parşömenin yeri takviyelere kaldı)
       let PY = YY + YH / 2 + 92,
-        PWd = 660;
-      if (M("brf_parsomen_tomari")) t.add(resim("brf_parsomen_tomari", LX, PY, PWd));
+        PWd = 660,
+        bnt = this.add.graphics(),
+        b0 = GY + GH / 2 - 104,
+        b1 = GY + GH / 2 - 24;
+      (bnt.fillGradientStyle(0, 0, 0, 0, 0, 0, 0.82, 0.82), bnt.fillRect(LX - GW / 2, b0 - 40, GW, 40), bnt.fillStyle(0, 0.82), bnt.fillRect(LX - GW / 2, b0, GW, GH / 2 - (b0 - GY)), t.add(bnt));
       let oy = this.add
-        .text(LX - PWd * 0.03, PY, e.gunluk ? m("daily.k." + e.gunluk) + ": " + m("daily.k." + e.gunluk + ".d") : m(e.eventKey), { ...z(27, M("brf_parsomen_tomari") ? "#3b2412" : KREM, "800"), align: "center", wordWrap: { width: PWd * 0.78, useAdvancedWrap: !0 }, lineSpacing: 4 })
+        .text(LX, (b0 + b1) / 2, e.gunluk ? m("daily.k." + e.gunluk) + ": " + m("daily.k." + e.gunluk + ".d") : m(e.eventKey), { ...z(26, "#f2ead6", "800"), align: "center", wordWrap: { width: GW - 70, useAdvancedWrap: !0 }, lineSpacing: 2, stroke: "#05070d", strokeThickness: 4 })
         .setOrigin(0.5);
-      if (oy.height > PWd * 0.25 * 0.7) oy.setScale((PWd * 0.25 * 0.7) / oy.height);
+      if (oy.height > b1 - b0) oy.setScale((b1 - b0) / oy.height);
       t.add(oy);
       // zorluk seçimi: harita önizlemesinin sağ üstünde üç madalyon (Normal / Kahramanca / Demir)
       {
@@ -11357,17 +11412,17 @@ class _s extends Phaser.Scene {
             let zn = this.add.zone(x, y + 10, 80, 96).setInteractive({ useHandCursor: !0 });
             (zn.on("pointerup", () => {
               if (kilit) return this.toast(m("mode.locked"));
-              ((this.secMod = md), V("ui_tik"), modCiz());
+              ((this.secMod = md), V("ui_tik"), modCiz(), md === "demir" && this.tkSec?.includes("sur") && this.tkSec.splice(this.tkSec.indexOf("sur"), 1), this.tkYenile?.());
             }),
               mk.add(zn));
           });
           // seçili zorluğun açıklaması parşömenin altında
           if (this.secMod !== "normal")
-            mk.add(sigdir(this.add.text(LX, PY + PWd * 0.125 + 6, m("mode." + this.secMod + ".d"), { ...z(22, "#ff9a7a", "800"), align: "center" }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0), PWd));
+            mk.add(sigdir(this.add.text(LX + GW / 2 - 26, GY - GH / 2 + 136, m("mode." + this.secMod + ".d"), { ...z(22, "#ff9a7a", "800"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(1, 0), GW - 60));
         };
         if (e.gunluk) {
           this.secMod = "normal";
-          mk.add(sigdir(this.add.text(LX, PY + PWd * 0.125 + 6, m("daily.reward"), { ...z(22, "#ffcf7a", "800"), align: "center" }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0), PWd));
+          mk.add(sigdir(this.add.text(LX, b0 - 34, m("daily.reward"), { ...z(22, "#ffcf7a", "800"), align: "center", stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5), GW - 60));
           if (M("rozet_gunluk")) {
             let rg = wt(C(this, LX + GW / 2 - 60, GY - GH / 2 + 56, "rozet_gunluk", 1), 84);
             (mk.add(rg), this.tweens.add({ targets: rg, angle: { from: -6, to: 6 }, yoyo: !0, repeat: -1, duration: 1400, ease: "Sine.InOut" }));
@@ -11495,6 +11550,72 @@ class _s extends Phaser.Scene {
       let BX = RX + RW - 210,
         BY = PH / 2 - 90,
         sb;
+      // takviyeler: düğmenin solunda üç madalyon + haberci (biri bedava). Seçilenler Savaşa Başla'da ödenir.
+      let TY = PH / 2 - 134,
+        tkSec = (this.tkSec = []),
+        tkBedava = !1,
+        tkC = this.add.container(0, 0);
+      t.add(tkC);
+      let bedelYaz = (b) => (b.treasure ? b.treasure : b.diamonds),
+        bedavaHangi = () => (tkBedava && tkSec.length ? tkSec.reduce((a, k) => ((TAKVIYE[k].bedel.diamonds ?? 0) * 4 + (TAKVIYE[k].bedel.treasure ?? 0) > (TAKVIYE[a].bedel.diamonds ?? 0) * 4 + (TAKVIYE[a].bedel.treasure ?? 0) ? k : a)) : null),
+        tkCiz = () => {
+          tkC.removeAll(!0);
+          let bd = bedavaHangi();
+          ["sandik", "sur", "bomba"].forEach((k, i) => {
+            let x = LX - GW / 2 + 80 + i * 160,
+              y = TY,
+              d = TAKVIYE[k],
+              sec = tkSec.includes(k),
+              yasak = k === "sur" && this.secMod === "demir",
+              g = this.add.graphics();
+            (g.fillStyle(0, 0.5), g.fillCircle(x, y + 4, 44), g.fillStyle(sec ? 3812898 : 1315860, 1), g.fillCircle(x, y, 42), g.lineStyle(sec ? 5 : 3, sec ? 16766080 : 9069604, 1), g.strokeCircle(x, y, 42), tkC.add(g));
+            if (sec && M("z_isik")) tkC.addAt(this.add.image(x, y, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.5).setScale(140 / this.textures.get("z_isik").getSourceImage().width), 0);
+            if (M(d.ikon)) tkC.add(wt(C(this, x, y, d.ikon, 1), 74).setAlpha(yasak ? 0.35 : 1));
+            if (sec) tkC.add(this.add.text(x + 32, y - 32, "✓", { fontFamily: D, fontStyle: "900", fontSize: "24px", color: "#9fe08a", stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5));
+            let yz = bd === k ? m("tk.bedava") : bedelYaz(d.bedel).toLocaleString(Ue());
+            M(d.bedel.treasure ? "ikon_hazine" : "ikon_elmas") && bd !== k && tkC.add(wt(C(this, x - 34, y + 60, d.bedel.treasure ? "ikon_hazine" : "ikon_elmas", 1), 28));
+            tkC.add(this.add.text(x + (bd === k ? 0 : 10), y + 60, yz, { ...z(22, bd === k ? "#9fe08a" : d.bedel.treasure ? "#f4dc90" : "#9fd0ff", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5));
+            let zn = this.add.zone(x, y + 10, 140, 130).setInteractive({ useHandCursor: !0 });
+            (zn.on("pointerup", () => {
+              if (yasak) return this.toast(m("tk.demirYok"));
+              (V("ui_tik"), sec ? tkSec.splice(tkSec.indexOf(k), 1) : (tkSec.push(k), this.toast(m("tk." + k) + ": " + m("tk." + k + ".d"))), tkCiz());
+            }),
+              tkC.add(zn));
+          });
+          // haberci: bir takviye bedava
+          let hx = LX - GW / 2 + 80 + 3 * 160,
+            hy = TY,
+            hg = this.add.graphics();
+          (hg.fillStyle(0, 0.5), hg.fillCircle(hx, hy + 4, 44), hg.fillStyle(tkBedava ? 2132816 : 1714520, 1), hg.fillCircle(hx, hy, 42), hg.lineStyle(3, 10479871, 1), hg.strokeCircle(hx, hy, 42), tkC.add(hg));
+          M("haberci_mektup") && !tkBedava ? tkC.add(wt(C(this, hx, hy, "haberci_mektup", 1), 66)) : tkC.add(this.add.text(hx + 2, hy, tkBedava ? "✓" : "▶", { fontFamily: D, fontStyle: "900", fontSize: "36px", color: tkBedava ? "#9fe08a" : "#bfe0ff" }).setOrigin(0.5));
+          tkC.add(this.add.text(hx, hy + 60, m("tk.bedava"), { ...z(22, "#9fd0ff", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5));
+          let hz = this.add.zone(hx, hy + 10, 140, 130).setInteractive({ useHandCursor: !0 });
+          (hz.on("pointerup", async () => {
+            if (tkBedava) return this.toast(m("tk.bedavaHazir"));
+            V("ui_tik");
+            if (await reklamIzle(this, "takviye")) ((tkBedava = !0), tkSec.length || this.toast(m("tk.bedavaSec")), tkCiz());
+          }),
+            tkC.add(hz));
+        },
+        tkOde = () => {
+          // seçilen takviyelerin bedeli; yetmezse savaş başlamaz
+          let bd = bedavaHangi(),
+            hz = 0,
+            el = 0;
+          for (let k of tkSec) if (k !== bd) ((hz += TAKVIYE[k].bedel.treasure ?? 0), (el += TAKVIYE[k].bedel.diamonds ?? 0));
+          let sv = P();
+          if ((sv.treasure ?? 0) < hz) return (this.toast(m("emanet.hazineYok", { n: hz - (sv.treasure ?? 0) })), null);
+          if ((sv.diamonds ?? 0) < el) return (this.toast(m("emanet.elmasYok", { n: el - (sv.diamonds ?? 0) })), null);
+          ((sv.treasure -= hz), (sv.diamonds -= el), tkSec.length && istat("takviye", tkSec.length), j());
+          return [...tkSec];
+        },
+        basla = () => {
+          let tk = tkOde();
+          if (!tk) return !1;
+          (V("click", { volume: 0.7 }), this.scene.start("Battle", { stageId: e.id, mod: this.secMod ?? "normal", gunluk: e.gunluk ?? null, takviye: tk }));
+          return !0;
+        };
+      ((this.tkYenile = tkCiz), e.sonsuz || (baslik(LX, TY - 88, m("tk.baslik"), 0, !0), tkCiz()));
       if (M("brf_dugme_savas")) {
         sb = this.add.container(BX, BY);
         let bim = this.add.image(0, 0, "brf_dugme_savas");
@@ -11505,9 +11626,9 @@ class _s extends Phaser.Scene {
         let bz = this.add.zone(0, by0, 440 * 0.8, bim.displayHeight * 0.55).setInteractive({ useHandCursor: !0 });
         (bz.on("pointerdown", () => bim.setTint(14737632)),
           bz.on("pointerout", () => bim.clearTint()),
-          bz.on("pointerup", () => (bim.clearTint(), V("click", { volume: 0.7 }), this.scene.start("Battle", { stageId: e.id, mod: this.secMod ?? "normal", gunluk: e.gunluk ?? null }))));
+          bz.on("pointerup", () => (bim.clearTint(), basla())));
         sb.add([bim, yz, bz]);
-      } else sb = F(this, BX, BY, 400, 110, m("map.play"), () => this.scene.start("Battle", { stageId: e.id, mod: this.secMod ?? "normal", gunluk: e.gunluk ?? null }), "red", { icon: "ikon_kilic", size: 38 });
+      } else sb = F(this, BX, BY, 400, 110, m("map.play"), () => basla(), "red", { icon: "ikon_kilic", size: 38 });
       this.tweens.add({ targets: sb, scale: 1.035, duration: 900, yoyo: !0, repeat: -1, ease: "Sine.InOut", delay: 400 });
       t.once("destroy", () => this.time.delayedCall(0, () => this.tweens.getTweens().forEach((tw) => tw.targets.some((x) => !x.scene) && tw.remove())));
       return (
@@ -14592,10 +14713,12 @@ class Rs extends Phaser.Scene {
     this.mod = t?.mod ?? this.init0.mod ?? "normal";
     this.gunluk = t?.gunluk ?? this.init0.gunluk ?? null;
     this.hizliKaldi = !0;
+    let tk = t ? [] : this.init0.takviye ?? [];
+    ((this.takviye = tk), (this.bomba = tk.includes("bomba") ? 1 : 0));
     let gk = this.gunluk,
-      kaleCan = this.mod === "demir" ? 1 : gk === "cam" ? 5 : e.castleHp + tac("kale") + Math.round(3 * emanetGuc("kemik_tac")),
+      kaleCan = this.mod === "demir" ? 1 : (gk === "cam" ? 5 : e.castleHp + tac("kale") + Math.round(3 * emanetGuc("kemik_tac"))) + (tk.includes("sur") ? TAKVIYE.sur.can : 0),
       altinK = gk === "kitlik" ? 0.6 : gk === "devler" ? 1.5 : 1;
-    ((this.gold = t?.gold ?? Math.round((e.startGold + tac("ekonomi") * 30) * (1 + 0.2 * emanetGuc("haydut_muhru")) * altinK)),
+    ((this.gold = t?.gold ?? Math.round((e.startGold + tac("ekonomi") * 30) * (1 + 0.2 * emanetGuc("haydut_muhru")) * altinK) + (tk.includes("sandik") ? TAKVIYE.sandik.altin : 0)),
       (this.castleMax = kaleCan),
       (this.castleHp = t?.castleHp ?? kaleCan),
       (this.speed = P().speed ?? 1),
@@ -16629,6 +16752,31 @@ class Os extends Phaser.Scene {
           }),
           this.spellBtns.push({ c: h, cd: _, unlocked: u, label: g }));
       }));
+    if (this.b.bomba) this.bombaDugmesi(300 + e.def.spells.length * 158);
+  }
+  bombaDugmesi(x) {
+    // Kraliyet Bombası: bir kez; sahadaki tüm düşmanlara büyük hasar (komutanlara az)
+    let y = w - 100,
+      h = this.add.container(x, y);
+    (h.add(this.add.circle(0, 0, 60, 4204560)), M("hud_buyu_cercevesi") && h.add(this.add.image(0, 0, "hud_buyu_cercevesi").setDisplaySize(158, 159)));
+    M("takviye_kraliyet_bombasi") && h.add(wt(C(this, 0, -4, "takviye_kraliyet_bombasi", 1), 92));
+    let isk = this.add.circle(0, 0, 66, 16756832, 0.25).setBlendMode(Phaser.BlendModes.ADD);
+    (h.addAt(isk, 0), this.tweens.add({ targets: isk, alpha: 0.05, yoyo: !0, repeat: -1, duration: 900 }));
+    let z0 = this.add.zone(0, 0, 150, 150).setInteractive({ useHandCursor: !0 });
+    (h.add(z0),
+      z0.on("pointerup", () => {
+        let b = this.b;
+        if (!b.bomba) return;
+        if (!b.enemies.some((q) => q.alive)) return this.toast(m("tk.bombaBos"));
+        b.bomba = 0;
+        for (let q of b.enemies)
+          if (q.alive) {
+            b.combat.hit(q, q.maxHp * (q.def.boss ? 0.15 : 0.6) + 40, { kind: "magic", element: "none", ignoreShieldAura: !0 });
+            b.fx.explosion?.(q.x, q.y, 120);
+          }
+        (b.cameras.main.shake(420, 0.012), b.cameras.main.flash(260, 255, 220, 150), V("upgrade", { volume: 1 }), this.toast(m("tk.bombaPatladi")));
+        this.tweens.add({ targets: h, scale: 0, alpha: 0, duration: 350, ease: "Back.In", onComplete: () => h.destroy() });
+      }));
   }
   buildWaveButton() {
     ((this.wavePreview = this.add.container(O - 262, w - 200)),
@@ -17902,6 +18050,8 @@ function muhurAktif() {
   return muhurKalan() > 0;
 }
 var ELMAS = {
+  basarim: 100,
+  tacSifir: 200,
   ikinciSans: 200,
   ikinciSansReklamCan: 0.5,
   yildiz4: 40,
