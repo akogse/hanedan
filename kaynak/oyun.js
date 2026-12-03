@@ -19658,7 +19658,9 @@ class Os extends Phaser.Scene {
       let isk = this.add.image(0, -70, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(rekor ? 0.95 : 0.45);
       (isk.setScale((rekor ? 560 : 420) / isk.width), o.add(isk), this.tweens.add({ targets: isk, angle: 360, duration: 26000, repeat: -1 }));
     }
-    if (M("rozet_sonsuz")) o.add(wt(C(this, 0, -205, "rozet_sonsuz", 1), 120));
+    // geniş ekranda yanlar boş kalmasın: solda kahraman, sağda sancak
+    this.sonRapor = null;
+    this.sonucKahraman(520 / 560, rekor);
     let sayi = this.add.text(0, -70, "0", { fontFamily: DD, fontStyle: "900", fontSize: "120px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 10 }).setOrigin(0.5).setShadow(0, 6, "#000", 14, !1, !0);
     o.add(sayi);
     let sy = { v: 0 };
