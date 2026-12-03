@@ -306,6 +306,12 @@
     haberci_sandigi: "assets/haberci_sandigi.webp?v=42042fd9",
     haberci_mektup: "assets/haberci_mektup.webp?v=d339d23e",
     buyuk_sandik: "assets/buyuk_sandik.webp?v=7aba1620",
+    paket_karti: "assets/paket_karti.webp?v=a8900840",
+    paket_karti_populer: "assets/paket_karti_populer.webp?v=1aca15ce",
+    reklamsiz_sancak: "assets/reklamsiz_sancak.webp?v=69b9e48e",
+    hazinedar_portre: "assets/hazinedar_portre.webp?v=7ab2d70c",
+    baslangic_paketi_afisi: "assets/baslangic_paketi_afisi.webp?v=ee7f1156",
+    kizil_muhur_mektup: "assets/kizil_muhur_mektup.webp?v=4d30b81c",
     ikon_hiz: "assets/ikon_hiz.webp?v=e359d806",
     ikon_kalkan: "assets/ikon_kalkan.webp?v=55a15741",
     ikon_kilic: "assets/ikon_kilic.webp?v=77d5be60",
@@ -2992,6 +2998,29 @@ var $t = {
   "end.next": "Sonraki bölüm",
   "reklam.katla": "Ganimet ×{n}",
   "sandik.ad": "Haberci Sandığı",
+  "mg.baslik": "Kraliyet Hazinedarı",
+  "mg.hazinedar": "Hazinedar Corvin",
+  "mg.soz": "Hazine kılıçtan önce düşer, {hitap}. Doğru yerde harcanan her elmas bir surdur.",
+  "mg.sekHazine": "Hazine",
+  "mg.sekAyricalik": "Ayrıcalıklar",
+  "mg.baslangic": "Başlangıç Paketi",
+  "mg.baslangicIc": "1.500 elmas ve 1.000 hazine. Erken güçlenmenin en kısa yolu.",
+  "mg.birKez": "Tek seferlik teklif",
+  "mg.baslangicAlindi": "Başlangıç Paketi alındı. Hazinedar sana minnettar.",
+  "mg.populer": "En çok seçilen",
+  "mg.paket": "Elmas paketi",
+  "mg.reklamsiz": "Reklamsız Krallık",
+  "mg.reklamsizIc": "Bölüm aralarındaki reklamlar kalkar. Ödüllü haberciler istersen yine gelir. Hemen 1.000 elmas.",
+  "mg.muhur": "Aylık Mühür",
+  "mg.muhurIc": "Hemen 300 elmas, sonra 30 gün boyunca her gün 150 elmas. Toplam 4.800 elmas.",
+  "mg.muhurKalan": "Mühür etkin · {n} gün kaldı",
+  "mg.muhurGunluk": "Aylık Mühür: +{n} elmas",
+  "mg.alindi": "Etkin",
+  "mg.onay": "Satın alma",
+  "mg.demoOnay": "Demo sürümü: gerçek ödeme alınmaz. Mağaza sürümünde burada App Store ya da Google Play ödeme ekranı açılır.",
+  "mg.al": "Satın al",
+  "mg.hata": "Satın alma tamamlanamadı",
+  "mg.demo": "Demo: fiyatlar örnektir, ödeme alınmaz",
   "sandik.cift": "Bugün çift · {n} kaldı",
   "sandik.buyuk": "Büyük sandığa {n}",
   "sandik.kilit": "İlk zaferden sonra açılır",
@@ -3699,6 +3728,29 @@ var Ls = {
   "end.next": "Next stage",
   "reklam.katla": "Spoils ×{n}",
   "sandik.ad": "Herald's Chest",
+  "mg.baslik": "Royal Treasurer",
+  "mg.hazinedar": "Treasurer Corvin",
+  "mg.soz": "Treasuries fall before swords do, {hitap}. Every diamond spent well is another wall.",
+  "mg.sekHazine": "Treasury",
+  "mg.sekAyricalik": "Privileges",
+  "mg.baslangic": "Starter Pack",
+  "mg.baslangicIc": "1,500 diamonds and 1,000 treasure. The fastest way to grow strong early.",
+  "mg.birKez": "One-time offer",
+  "mg.baslangicAlindi": "Starter Pack claimed. The Treasurer is grateful.",
+  "mg.populer": "Most chosen",
+  "mg.paket": "Diamond pack",
+  "mg.reklamsiz": "Ad-Free Kingdom",
+  "mg.reklamsizIc": "No more ads between stages. Reward heralds still come if you want them. 1,000 diamonds now.",
+  "mg.muhur": "Monthly Seal",
+  "mg.muhurIc": "300 diamonds now, then 150 every day for 30 days. 4,800 diamonds in total.",
+  "mg.muhurKalan": "Seal active · {n} days left",
+  "mg.muhurGunluk": "Monthly Seal: +{n} diamonds",
+  "mg.alindi": "Active",
+  "mg.onay": "Purchase",
+  "mg.demoOnay": "Demo version: no real payment is taken. In the store version the App Store or Google Play payment sheet opens here.",
+  "mg.al": "Buy",
+  "mg.hata": "The purchase could not be completed",
+  "mg.demo": "Demo: sample prices, no payment taken",
   "sandik.cift": "Double today · {n} left",
   "sandik.buyuk": "{n} to the great chest",
   "sandik.kilit": "Unlocks after the first victory",
@@ -7102,7 +7154,7 @@ var EFX = {
   efx_ates: { url: "assets/efx_ates.webp?v=63c6409c", frameWidth: 300, frameHeight: 169, frames: 12, ax: 0.63, ay: 0.25, sure: 480 },
   efx_tipi: { url: "assets/efx_tipi.webp?v=47a6c6b5", frameWidth: 360, frameHeight: 202, frames: 16, ax: 0.5, ay: 0.6, sure: 900 },
 };
-var AGIR = /^harita_stage\d+_(tam|arka)$|^vaka_\d+$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$/;
+var AGIR = /^harita_stage\d+_(tam|arka)$|^vaka_\d+$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$/;
 for (let k in EFX) et[k] = { url: EFX[k].url, frameWidth: EFX[k].frameWidth, frameHeight: EFX[k].frameHeight, frames: EFX[k].frames, originX: EFX[k].ax, originY: EFX[k].ay, bodyHeight: EFX[k].frameHeight };
 function sayfaIste(e, t, s) {
   // e: sahne, t: anahtar listesi (et ya da zt), s: hepsi gelince çağrılır
@@ -10104,6 +10156,7 @@ class _s extends Phaser.Scene {
       this.drawSonsuz(),
       this.drawGunluk(),
       this.drawSandik(),
+      this.muhurKontrol(),
       this.drawResume(),
       this.setupScroll(),
       this.revealNewStage());
@@ -10941,6 +10994,15 @@ class _s extends Phaser.Scene {
           .text(f - n / 2 + n * 0.61, 71, d, Z(38, l === "ikon_hazine" ? "#f4dc90" : "#fff6e0"))
           .setOrigin(0.5)
           .setDepth(61));
+      if (l === "ikon_elmas") {
+        // elmas plakası: sağ ucunda "+" mührü, dokununca Kraliyet Hazinedarı açılır
+        let px = f + n / 2 - 30,
+          ar = this.add.graphics().setDepth(61.5);
+        (ar.fillStyle(0, 0.5), ar.fillCircle(px + 2, 74, 22), ar.fillStyle(2132816, 1), ar.fillCircle(px, 72, 21), ar.lineStyle(3, 14200904, 1), ar.strokeCircle(px, 72, 21));
+        this.add.text(px, 70, "+", { fontFamily: D, fontStyle: "900", fontSize: "34px", color: "#f4dc90" }).setOrigin(0.5).setDepth(61.6);
+        let zn = this.add.zone(f, 72, n, 92).setInteractive({ useHandCursor: !0 }).setDepth(62);
+        zn.on("pointerup", () => !this.modal.length && !this.drag?.moved && (V("ui_tik"), this.magaza()));
+      }
     });
   }
   // Haberci sandığı: ödüllü reklam karşılığı elmas (REKLAM ayarları). Sınır yok; büyük sandık her 10.'da.
@@ -11000,13 +11062,14 @@ class _s extends Phaser.Scene {
     }),
       c.add(zn));
   }
-  sandikOdul(el, buyuk) {
-    // elmaslar sandıktan üst plakaya uçar, plakadaki sayı tırmanır
-    let c = this.sandikC,
-      hp = this.ustPlaka?.[1],
+  sandikOdul(el, buyuk, kaynak) {
+    // elmaslar (ya da hazine) kaynaktan üst plakaya uçar, plakadaki sayı tırmanır; kaynak verilmezse haberci sandığı
+    let c = kaynak ?? this.sandikC,
+      hzn = kaynak?.hazine,
+      hp = this.ustPlaka?.[hzn ? 0 : 1],
       yazi = hp && this.children.list.find((o) => o.type === "Text" && Math.abs(o.x - (hp.x - hp.w / 2 + hp.w * 0.61)) < 4 && Math.abs(o.y - 71) < 4),
       t = P(),
-      bas = t.diamonds - el;
+      bas = (hzn ? t.treasure : t.diamonds) - el;
     (V(buyuk ? "upgrade" : "altin", { volume: 0.9 }), buyuk && this.cameras.main.shake(180, 0.005));
     if (buyuk && M("buyuk_sandik")) {
       // her 10. sandık: büyük sandık ekranın ortasında açılır
@@ -11018,11 +11081,11 @@ class _s extends Phaser.Scene {
         this.tweens.add({ targets: bs, scale: s0, duration: 420, ease: "Back.Out" }),
         this.tweens.add({ targets: bs, alpha: 0, y: bs.y - 40, delay: 1700, duration: 500, onComplete: () => bs.destroy() }));
     }
-    let not = this.add.text(buyuk ? T / 2 : c.x, buyuk ? w / 2 + 170 : c.y - 90, (buyuk ? G(m("sandik.buyukAcildi")) + "  " : "") + m("sandik.kazanc", { n: el }), { fontFamily: DD, fontStyle: "900", fontSize: buyuk ? "40px" : "34px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(buyuk ? 0.5 : 1, 0.5).setDepth(70).setScale(0);
+    let not = this.add.text(buyuk ? T / 2 : c.x, buyuk ? w / 2 + 170 : c.y - 90, (buyuk ? G(m("sandik.buyukAcildi")) + "  " : "") + (hzn ? "+" + m("reward.treasure", { n: el }) : m("sandik.kazanc", { n: el })), { fontFamily: DD, fontStyle: "900", fontSize: buyuk ? "40px" : "34px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(buyuk ? 0.5 : kaynak ? 0.5 : 1, 0.5).setDepth(kaynak ? 401 : 70).setScale(0);
     (this.tweens.add({ targets: not, scale: 1, duration: 320, ease: "Back.Out" }), this.tweens.add({ targets: not, y: not.y - 60, alpha: 0, delay: 1800, duration: 700, onComplete: () => not.destroy() }));
     let adet = Math.min(18, 6 + Math.round(el / 10));
     for (let k = 0; k < adet; k++) {
-      let e = C(this, c.x + (Math.random() - 0.5) * 50, c.y - 10, "ikon_elmas", 1).setDepth(69);
+      let e = C(this, c.x + (Math.random() - 0.5) * 50, c.y - 10, hzn ? "ikon_hazine" : "ikon_elmas", 1).setDepth(kaynak ? 400 : 69);
       wt(e, 34);
       let hx = hp ? hp.x - hp.w / 2 + hp.w * 0.24 : c.x,
         hy = hp ? hp.y : 60;
@@ -11724,6 +11787,165 @@ class _s extends Phaser.Scene {
         };
       return (ciz(sekme), e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), e.setScale(0.9), this.tweens.add({ targets: e, scale: 1, duration: 200, ease: "Back.Out" }), [e]);
     });
+  }
+  // ---- Kraliyet Hazinedarı (mağaza) ----
+  // Demo: ödeme alınmaz, onaylanınca ödül verilir. Mağaza sürümünde window.HanedanOdeme.satinAl(id) → Promise<bool> (StoreKit / Play Billing).
+  magaza(sekme = "hazine") {
+    let AG = ["hazinedar_portre", "baslangic_paketi_afisi"].filter((k) => zt[k]);
+    if (AG.some((k) => !this.textures.exists(k))) return void (this.toast(m("common.loading")), sayfaIste(this, AG, () => this.magaza(sekme)));
+    this.agirYeni = AG;
+    this.openModal(() => {
+      let PW = 1760,
+        PH = 840,
+        e = this.add.container(T / 2, w / 2 + 14),
+        kay = P().magaza ?? {};
+      (e.add(pe(this, 0, 0, PW, PH, m("mg.baslik"))), e.add(this.add.zone(0, 0, PW, PH).setInteractive()));
+      // sol: hazinedar
+      let LX = -PW / 2 + 250,
+        LW = 380;
+      if (M("hazinedar_portre")) {
+        let hp = this.add.image(LX, -PH / 2 + 300, "hazinedar_portre");
+        hp.setScale(LW / hp.width);
+        let mk = this.make.graphics({}, !1),
+          sync = () => {
+            let mx = e.getWorldTransformMatrix();
+            (mk.clear(), mk.fillStyle(16777215), mk.fillRoundedRect(mx.tx + (LX - LW / 2) * mx.scaleX, mx.ty + (-PH / 2 + 300 - 190) * mx.scaleY, LW * mx.scaleX, 380 * mx.scaleY, 18 * mx.scaleX));
+          };
+        (sync(), this.events.on("postupdate", sync), hp.on("destroy", () => this.events.off("postupdate", sync)), hp.setMask(mk.createGeometryMask()), e.add(hp));
+        let cer = this.add.graphics();
+        (cer.lineStyle(4, 14200904, 1), cer.strokeRoundedRect(LX - LW / 2, -PH / 2 + 110, LW, 380, 18), e.add(cer));
+      }
+      e.add(this.add.text(LX, -PH / 2 + 520, G(m("mg.hazinedar")), { fontFamily: D, fontStyle: "700", fontSize: "26px", color: "#f4dc90" }).setOrigin(0.5).setLetterSpacing(2));
+      e.add(this.add.text(LX, -PH / 2 + 560, m("mg.soz", hk()), { ...z(24, "#e2dac6", "700"), fontStyle: "italic 700", align: "center", wordWrap: { width: LW, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0));
+      // sekmeler
+      let RX = -PW / 2 + 480,
+        RW = PW - 520,
+        ic = this.add.container(0, 0);
+      e.add(ic);
+      let sek = [
+        ["hazine", m("mg.sekHazine")],
+        ["ayricalik", m("mg.sekAyricalik")],
+      ];
+      sek.forEach(([k, ad], i) => {
+        let b = F(this, RX + RW / 2 - 170 + i * 340, -PH / 2 + 112, 320, 76, ad, () => k !== sekme && (V("ui_tik"), this.closeModal(), this.magaza(k)), k === sekme ? "blue" : "stone", { size: 28 });
+        e.add(b);
+      });
+      let fiyat = (k) => MAGAZA[k].fiyat[Ue() === "tr" ? "tr" : "en"];
+      if (sekme === "hazine") {
+        // başlangıç paketi afişi (bir kez)
+        let AY = -PH / 2 + 262,
+          AH = 210;
+        if (!kay.baslangic) {
+          if (M("baslangic_paketi_afisi")) {
+            let af = this.add.image(RX + RW / 2, AY, "baslangic_paketi_afisi");
+            af.setScale(RW / af.width).setCrop(0, af.height * 0.18, af.width, (AH / (RW / af.width)));
+            af.setY(AY - AH / 2 - af.height * 0.18 * af.scaleY + af.displayHeight / 2);
+            e.add(af);
+          }
+          let cer = this.add.graphics();
+          (cer.lineStyle(4, 14200904, 1), cer.strokeRoundedRect(RX, AY - AH / 2, RW, AH, 14), e.add(cer));
+          let tx = RX + RW * 0.5;
+          e.add(this.add.text(tx, AY - 64, G(m("mg.baslangic")), { fontFamily: DD, fontStyle: "900", fontSize: "40px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0, 0.5).setLetterSpacing(2));
+          e.add(this.add.text(tx, AY - 4, m("mg.baslangicIc"), { ...z(26, "#efe7d2", "800"), wordWrap: { width: RW * 0.47, useAdvancedWrap: !0 } }).setOrigin(0, 0.5));
+          e.add(this.add.text(tx, AY + 66, m("mg.birKez"), z(22, "#ff9a7a", "800")).setOrigin(0, 0.5));
+          e.add(F(this, RX + RW - 150, AY + 60, 240, 80, fiyat("baslangic"), () => this.satinAl("baslangic", RX + RW - 150, AY + 60, e), "gold", { size: 30 }));
+        } else {
+          e.add(this.add.text(RX + RW / 2, AY, m("mg.baslangicAlindi"), { ...z(26, "#9fe08a", "800"), align: "center" }).setOrigin(0.5));
+        }
+        // dört elmas paketi
+        let KW = 218,
+          KH = KW * (768 / 576),
+          adim = (RW - KW) / 3,
+          KY = AY + AH / 2 + 50 + KH / 2;
+        ["p1", "p2", "p3", "p4"].forEach((k, i) => {
+          let d = MAGAZA[k],
+            x = RX + KW / 2 + i * adim,
+            pop = k === "p2",
+            kk = pop && M("paket_karti_populer") ? "paket_karti_populer" : "paket_karti";
+          if (M(kk)) e.add(this.add.image(x, KY, kk).setDisplaySize(KW, KH));
+          // elmas yığını halkanın içinde: paket büyüdükçe yığın büyür (arkadakiler önce çizilir)
+          let YIG = [
+              [[0, 0, 104]],
+              [[0, -16, 84], [-28, 14, 80], [28, 14, 80]],
+              [[-18, -24, 74], [18, -24, 74], [-36, 12, 74], [36, 12, 74], [0, 18, 80]],
+              [[0, -40, 70], [-24, -12, 70], [24, -12, 70], [-42, 20, 70], [42, 20, 70], [-14, 24, 74], [14, 24, 74]],
+            ][i],
+            hx = x,
+            hy = KY - KH * 0.135;
+          if (i === 3 && M("z_isik")) e.add(this.add.image(hx, hy, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.45).setTint(10479871).setScale(200 / this.textures.get("z_isik").getSourceImage().width));
+          for (let [dx, dy, bo] of YIG) e.add(wt(C(this, hx + dx, hy + dy, "ikon_elmas", 1), bo));
+          // miktar kartın alt plakasında
+          e.add(this.add.text(x, KY + KH * 0.315, d.elmas.toLocaleString(Ue()), { fontFamily: DD, fontStyle: "900", fontSize: "38px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0.5));
+          if (d.bonus) e.add(this.add.text(x - KW / 2 + 10, KY - KH / 2 + 26, "+%" + d.bonus, { fontFamily: D, fontStyle: "900", fontSize: "24px", color: "#ffffff", backgroundColor: "#a3261c", padding: { x: 10, y: 4 } }).setOrigin(0, 0.5));
+          if (pop) e.add(this.add.text(x, KY - KH / 2 - 22, G(m("mg.populer")), { fontFamily: D, fontStyle: "900", fontSize: "22px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 5 }).setOrigin(0.5).setLetterSpacing(2));
+          e.add(F(this, x, KY + KH / 2 + 16, 200, 72, fiyat(k), () => this.satinAl(k, x, KY, e), pop ? "gold" : "blue", { size: 28 }));
+        });
+      } else {
+        // ayrıcalıklar: Reklamsız Krallık ve Aylık Mühür
+        let CW = (RW - 40) / 2,
+          CH = PH - 260,
+          CY = -PH / 2 + 180 + CH / 2;
+        [
+          ["reklamsiz", "reklamsiz_sancak"],
+          ["muhur", "kizil_muhur_mektup"],
+        ].forEach(([k, gk], i) => {
+          let cx = RX + CW / 2 + i * (CW + 40),
+            g = this.add.graphics(),
+            alindi = k === "reklamsiz" ? kay.reklamsiz : muhurAktif();
+          (g.fillStyle(0, 0.4), g.fillRoundedRect(cx - CW / 2, CY - CH / 2, CW, CH, 16), g.lineStyle(3, 14200904, 0.9), g.strokeRoundedRect(cx - CW / 2, CY - CH / 2, CW, CH, 16), e.add(g));
+          // başlık kartın üstünde ortalı, iki kartta aynı boy; görsel solda, açıklama sağda
+          e.add(this.add.text(cx, CY - CH / 2 + 58, G(m("mg." + k)), { fontFamily: DD, fontStyle: "900", fontSize: "34px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 5 }).setOrigin(0.5).setLetterSpacing(1));
+          if (M(gk)) e.add(wt(C(this, cx - CW / 2 + 130, CY + 10, gk, 1), k === "reklamsiz" ? 320 : 230));
+          let tx = cx - CW / 2 + 260,
+            tw = CW - 290;
+          e.add(this.add.text(tx, CY - CH / 2 + 120, m("mg." + k + "Ic"), { ...z(25, "#e9e1cc", "700"), wordWrap: { width: tw, useAdvancedWrap: !0 }, lineSpacing: 6 }).setOrigin(0, 0));
+          if (alindi) {
+            let yz = k === "muhur" ? m("mg.muhurKalan", { n: muhurKalan() }) : m("mg.alindi");
+            e.add(this.add.text(cx, CY + CH / 2 - 60, "✦ " + yz, z(26, "#9fe08a", "800")).setOrigin(0.5));
+          } else e.add(F(this, cx, CY + CH / 2 - 64, 300, 86, fiyat(k), () => this.satinAl(k, cx, CY, e), "gold", { size: 30 }));
+        });
+      }
+      e.add(this.add.text(LX, PH / 2 - 70, m("mg.demo"), { ...z(20, "#9aa3b8", "700"), align: "center", wordWrap: { width: LW } }).setOrigin(0.5));
+      return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), e.setScale(0.9), this.tweens.add({ targets: e, scale: 1, duration: 200, ease: "Back.Out" }), [e]);
+    });
+  }
+  satinAl(k, x, y, kap) {
+    let d = MAGAZA[k],
+      ver = () => {
+        let t = P(),
+          kay = (t.magaza ??= {});
+        ((kay.alim ??= []).push({ k, t: Date.now() }), (t.diamonds += d.elmas ?? 0), (t.treasure += d.hazine ?? 0));
+        if (k === "baslangic") kay.baslangic = !0;
+        if (k === "reklamsiz") kay.reklamsiz = !0;
+        if (k === "muhur") ((kay.muhurBas = gunTarih()), (kay.muhurSon = gunTarih()));
+        j();
+        let wx = kap.x + x * kap.scaleX,
+          wy = kap.y + y * kap.scaleY,
+          sek = k === "reklamsiz" || k === "muhur" ? "ayricalik" : "hazine";
+        // mağaza görselleri bırakılmadan kapanır; ödül plakaya uçtuktan sonra aynı sekme yeniden açılır
+        (V("upgrade", { volume: 0.8 }), (this.agirAcik = null), this.closeModal());
+        d.elmas && this.sandikOdul(d.elmas, !1, { x: wx, y: wy });
+        d.hazine && this.time.delayedCall(500, () => this.sandikOdul(d.hazine, !1, { x: wx, y: wy + 60, hazine: !0 }));
+        this.time.delayedCall(1700, () => this.magaza(sek));
+      };
+    if (window.HanedanOdeme?.satinAl) return void window.HanedanOdeme.satinAl(k).then((ok) => ok && ver()).catch(() => this.toast(m("mg.hata")));
+    // demo onayı
+    let kok = this.add.container(0, 0).setDepth(300),
+      perde = Tt(this, 0.6);
+    kok.add(perde);
+    let c = this.add.container(T / 2, w / 2);
+    (kok.add(c), c.add(pe(this, 0, 0, 900, 440, m("mg.onay"))), c.add(this.add.zone(0, 0, 900, 440).setInteractive()));
+    c.add(this.add.text(0, -70, (MAGAZA[k].ad ? m("sandik.kazanc", { n: MAGAZA[k].elmas.toLocaleString(Ue()) }).replace("+", "") : m("mg." + k)) + " · " + MAGAZA[k].fiyat[Ue() === "tr" ? "tr" : "en"], { fontFamily: D, fontStyle: "700", fontSize: "32px", color: "#f4dc90" }).setOrigin(0.5));
+    c.add(this.add.text(0, 6, m("mg.demoOnay"), { ...z(24, "#e2dac6", "700"), align: "center", wordWrap: { width: 760, useAdvancedWrap: !0 } }).setOrigin(0.5));
+    c.add(F(this, -170, 130, 300, 88, m("mg.al"), () => (kok.destroy(), ver()), "gold", { size: 28 }));
+    c.add(F(this, 170, 130, 260, 88, m("reklam.vazgec"), () => (V("ui_tik"), kok.destroy()), "stone", { size: 28 }));
+  }
+  muhurKontrol() {
+    // Aylık Mühür: 30 gün boyunca her gün haritaya ilk girişte 150 elmas
+    let kay = P().magaza;
+    if (!muhurAktif() || kay.muhurSon === gunTarih()) return;
+    ((kay.muhurSon = gunTarih()), (P().diamonds += MAGAZA.muhur.gunluk), j());
+    this.time.delayedCall(900, () => (this.toast(m("mg.muhurGunluk", { n: MAGAZA.muhur.gunluk })), this.sandikOdul(MAGAZA.muhur.gunluk, !1, { x: T / 2, y: w / 2 })));
   }
   phase2Popup(e, t) {
     this.openModal(() => {
@@ -17638,6 +17860,27 @@ class Os extends Phaser.Scene {
 }
 // ---- Reklam ve elmas ekonomisi ayarları: tek yerde; yayından sonra gerçek veriyle ayarlanır ----
 // Elmas ölçeği 20 kat büyütüldü (2026-12): eski kayıtlar yüklenirken çevrilir.
+// ---- Mağaza tanımları: fiyatlar mağaza sürümünde App Store / Google Play'den yerel para birimiyle gelir ----
+var MAGAZA = {
+  baslangic: { elmas: 1500, hazine: 1000, fiyat: { tr: "₺99,99", en: "$2.99" } },
+  p1: { ad: "paket", elmas: 600, fiyat: { tr: "₺149,99", en: "$4.99" } },
+  p2: { ad: "paket", elmas: 1400, bonus: 17, fiyat: { tr: "₺299,99", en: "$9.99" } },
+  p3: { ad: "paket", elmas: 3200, bonus: 33, fiyat: { tr: "₺599,99", en: "$19.99" } },
+  p4: { ad: "paket", elmas: 7000, bonus: 46, fiyat: { tr: "₺1.199,99", en: "$39.99" } },
+  reklamsiz: { elmas: 1000, fiyat: { tr: "₺199,99", en: "$6.99" } },
+  muhur: { elmas: 300, gunluk: 150, gun: 30, fiyat: { tr: "₺149,99", en: "$4.99" } },
+};
+function gunFarki(a, b) {
+  return Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 864e5);
+}
+function muhurKalan() {
+  let k = P().magaza;
+  if (!k?.muhurBas) return 0;
+  return Math.max(0, MAGAZA.muhur.gun - gunFarki(k.muhurBas, gunTarih()));
+}
+function muhurAktif() {
+  return muhurKalan() > 0;
+}
 var ELMAS = {
   ikinciSans: 200,
   ikinciSansReklamCan: 0.5,
