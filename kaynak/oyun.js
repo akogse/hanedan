@@ -2864,7 +2864,7 @@ var $t = {
   "hud.soldiers": "Askerler",
   "hud.sellFor": "{n} altın",
   "hud.silenced": "SUSTURULDU",
-  "hud.bossIncoming": "Bir komutan yaklaşıyor",
+  "hud.bossIncoming": "Komutan geliyor",
   "hud.rallyHint": "İşaretli alanda yolun bir noktasına dokun",
   "hud.newTower": "Yeni kule",
   "hud.newEnemy": "Yeni düşman",
@@ -3570,7 +3570,7 @@ var Ls = {
   "hud.soldiers": "Soldiers",
   "hud.sellFor": "{n} gold",
   "hud.silenced": "SILENCED",
-  "hud.bossIncoming": "A warlord approaches",
+  "hud.bossIncoming": "Warlord incoming",
   "hud.rallyHint": "Tap a point on the road inside the marked area",
   "hud.newTower": "New tower",
   "hud.newEnemy": "New enemy",
@@ -11598,24 +11598,35 @@ class _s extends Phaser.Scene {
         basarimCiz = () => {
           let say = BASARIM.filter(([k]) => basarimVar(k)).length;
           ic.add(this.add.text(0, -PH / 2 + 150, m("glory.featCount", { a: say, b: BASARIM.length }), { fontFamily: D, fontStyle: "700", fontSize: "24px", color: "#c9a24a" }).setOrigin(0.5).setLetterSpacing(2));
+          // 4×3 yatay kart: solda madalyon, sağda başlık, açıklama ve ilerleme (dar sütunlarda yazılar çubuklara biniyordu)
           BASARIM.forEach(([k, f, ilerle], i) => {
-            let x = -PW / 2 + 170 + (i % 6) * 276,
-              y = -PH / 2 + 250 + Math.floor(i / 6) * 300,
+            let CW = 522,
+              RH = 140,
+              cx = -PW / 2 + 82 + CW / 2 + (i % 3) * CW,
+              cy = -PH / 2 + 190 + RH / 2 + Math.floor(i / 3) * RH,
+              x = cx - CW / 2 + 70,
+              tx = cx - CW / 2 + 128,
+              TW = CW - 150,
               acik = basarimVar(k);
+            let zg = this.add.graphics();
+            (zg.fillStyle(0, acik ? 0.28 : 0.4), zg.fillRoundedRect(cx - CW / 2 + 8, cy - RH / 2 + 8, CW - 16, RH - 16, 14), zg.lineStyle(2, acik ? 14200904 : 4737096, acik ? 0.8 : 0.6), zg.strokeRoundedRect(cx - CW / 2 + 8, cy - RH / 2 + 8, CW - 16, RH - 16, 14), ic.add(zg));
             if (acik && M("z_isik")) {
-              let isk = this.add.image(x, y, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.35);
-              (isk.setScale(190 / isk.width), ic.add(isk));
+              let isk = this.add.image(x, cy, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.35);
+              (isk.setScale(130 / isk.width), ic.add(isk));
             }
-            madalyon(x, y, 54, "basarim_" + k, acik);
-            ic.add(this.add.text(x, y + 76, m("feat." + k), { fontFamily: D, fontStyle: "700", fontSize: "20px", color: acik ? "#f4dc90" : "#9c958a", align: "center" }).setOrigin(0.5, 0));
-            ic.add(this.add.text(x, y + 102, m("feat." + k + ".d"), { ...z(16, acik ? "#d9d0b8" : "#8d8676", "700"), align: "center", wordWrap: { width: 240 } }).setOrigin(0.5, 0));
-            if (!acik && ilerle) {
+            madalyon(x, cy, 38, "basarim_" + k, acik);
+            let bt0 = sigdir(this.add.text(tx, cy - 58, m("feat." + k), { fontFamily: D, fontStyle: "700", fontSize: "26px", color: acik ? "#f4dc90" : "#c9c2ae" }).setOrigin(0, 0), TW),
+              ac = this.add.text(tx, cy - 24, m("feat." + k + ".d"), { ...z(22, acik ? "#e2dac6" : "#b0a894", "700"), wordWrap: { width: TW, useAdvancedWrap: !0 }, lineSpacing: 0 }).setOrigin(0, 0);
+            if (ac.height > 62) ac.setScale(62 / ac.height);
+            ic.add([bt0, ac]);
+            if (acik) ic.add(this.add.text(tx, cy + 50, "✦ " + m("feat.won"), z(22, "#9fe08a", "800")).setOrigin(0, 0.5));
+            else if (ilerle) {
               let [a, b] = ilerle(),
-                bw = 150,
+                sayi = this.add.text(tx + TW, cy + 50, Math.min(a, b).toLocaleString(Ue()) + " / " + b.toLocaleString(Ue()), z(22, "#c9c2ae", "800")).setOrigin(1, 0.5),
+                bw = TW - sayi.width - 14,
                 g = this.add.graphics(),
-                by = y + 150;
-              (g.fillStyle(0, 0.6), g.fillRoundedRect(x - bw / 2, by, bw, 10, 5), g.fillStyle(14200904, 1), g.fillRoundedRect(x - bw / 2, by, Math.max(10, bw * Math.min(1, a / b)), 10, 5), ic.add(g));
-              ic.add(this.add.text(x, by + 16, Math.min(a, b).toLocaleString(Ue()) + " / " + b.toLocaleString(Ue()), z(15, "#9c958a", "800")).setOrigin(0.5, 0));
+                by = cy + 44;
+              (g.fillStyle(0, 0.6), g.fillRoundedRect(tx, by, bw, 12, 6), g.fillStyle(14200904, 1), a > 0 && g.fillRoundedRect(tx, by, Math.max(12, bw * Math.min(1, a / b)), 12, 6), ic.add([g, sayi]));
             }
           });
         };
@@ -16456,7 +16467,7 @@ class Os extends Phaser.Scene {
             .setShadow(0, 2, "#000", 6, !1, !0),
         ));
       let sol = t.list[t.list.length - 1];
-      sol.setScale(Math.min(1, (r * 0.24) / sol.width));
+      sol.setScale(Math.min(1, (r * 0.2) / sol.width));
       let l = this.add
         .text(O / 2 + r * 0.29, 2, m(e.def.nameKey).toUpperCase(), {
           fontFamily: D,
@@ -16467,7 +16478,7 @@ class Os extends Phaser.Scene {
         .setOrigin(0.5)
         .setLetterSpacing(3)
         .setShadow(0, 3, "#000", 8, !1, !0);
-      (l.setScale(Math.min(1, (r * 0.24) / l.width)), t.add(l));
+      (l.setScale(Math.min(1, (r * 0.2) / l.width)), t.add(l));
     } else {
       let i = this.add.graphics();
       (i.fillStyle(660528, 0.85),
@@ -16554,12 +16565,16 @@ class Os extends Phaser.Scene {
     let r = wt(C(this, a, BK ? (0.48 - 0.5) * H : 0, Ha(e), 1), BK ? H * 0.58 : 136);
     (r.setY(r.y + (r.originY - 0.5) * r.displayHeight), s.add(r));
     let n = BK ? (0.31 - 0.5) * W : a + 118,
-      o = W / 2 - n - 40,
+      o = W / 2 - n - (BK ? 100 : 40),
       l = this.add.text(n, 0, G(m("hud.newEnemy")), { ...z(21, "#ff9a7a", "900"), letterSpacing: 3 }),
       d = this.add.text(n, 0, m(t.nameKey), ge(38)),
       h = this.add.text(n, 0, m(t.descKey), { ...z(25, "#ece2c8", "600"), wordWrap: { width: o, useAdvancedWrap: !0 }, lineSpacing: 4 });
     d.setScale(Math.min(1, o / d.width));
-    let u = l.height + d.height * d.scaleY + h.height + 10,
+    // açıklama kartın iç yüksekliğine sığar
+    let iy = H * 0.7,
+      kalan = iy - l.height - d.height * d.scaleY - 10;
+    if (h.height > kalan) h.setScale(Math.max(0.72, kalan / h.height));
+    let u = l.height + d.height * d.scaleY + h.height * h.scaleY + 10,
       f = -u / 2;
     (l.setY(f), d.setY(f + l.height + 2), h.setY(f + l.height + d.height * d.scaleY + 10));
     (s.add([l, d, h]),
@@ -16891,15 +16906,16 @@ class Os extends Phaser.Scene {
     let t = oe[e];
     return this.modal((s) => {
       let a = this.add.container(O / 2, w / 2);
-      (a.add(pe(this, 0, 0, 1000, 600, m("hud.newTower"))),
-        a.add(C(this, -300, 140, pi[e] ?? "ikon_kilit", 1.15)),
-        a.add(this.add.text(-90, -220, m(t.nameKey), ge(48))),
-        a.add(ne(this, -90, -150, m(t.roleKey), 520, 32)),
-        a.add(this.add.text(-90, -80, G(m("hud.target")), z(22, I.muted, "900"))),
-        a.add(this.add.text(-90, -50, m("target." + t.target), z(32))),
-        a.add(this.add.text(-90, 10, G(m("hud.priority")), z(22, I.muted, "900"))),
-        a.add(ne(this, -90, 40, m("priority." + t.priority), 520, 32)));
-      let i = F(this, 220, 210, 300, 96, m("common.continue"), () => s(), "gold");
+      // kule solda büyük ve dikeyde ortalı; sağda ad, rol, hedef ve öncelik
+      (a.add(pe(this, 0, 0, 1040, 620, m("hud.newTower"))),
+        ((ku) => (a.add(this.add.ellipse(-300, ku.y + ku.displayHeight * (1 - ku.originY) - 14, 240, 50, 0, 0.4)), a.add(ku)))(wt(C(this, -300, 10, pi[e] ?? "ikon_kilit", 1), 290)),
+        a.add(sigdir(this.add.text(-110, -214, m(t.nameKey), ge(52)), 580)),
+        a.add(ne(this, -110, -146, m(t.roleKey), 580, 34)),
+        a.add(this.add.text(-110, -76, G(m("hud.target")), z(24, "#b9c2d6", "900")).setLetterSpacing(2)),
+        a.add(this.add.text(-110, -44, m("target." + t.target), z(34))),
+        a.add(this.add.text(-110, 18, G(m("hud.priority")), z(24, "#b9c2d6", "900")).setLetterSpacing(2)),
+        a.add(ne(this, -110, 50, m("priority." + t.priority), 580, 34)));
+      let i = F(this, 250, 222, 300, 96, m("common.continue"), () => s(), "gold");
       return (
         a.add(i),
         a.setScale(0.8),
