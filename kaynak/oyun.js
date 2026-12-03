@@ -2607,6 +2607,14 @@ function altinRakam(t, renk) {
   (g.addColorStop(0, ac.rgba), g.addColorStop(0.45, ana.rgba), g.addColorStop(1, ko.rgba));
   return t.setFill(g).setStroke("#2a1606", 5).setShadow(0, 3, "#000000", 4, !0, !0);
 }
+// efekt renkleri resmin sıcak, mumlu ışığına çekilir (doygun neon tonlar boyalı sahneden kopuyordu)
+function sicakRenk(c, k = 0.22) {
+  let r = (c >> 16) & 255,
+    g = (c >> 8) & 255,
+    b = c & 255,
+    m0 = (x, y) => Math.round(x + (y - x) * k);
+  return (m0(r, 255) << 16) | (m0(g, 222) << 8) | m0(b, 160);
+}
 function kutu(t, W, H, min = 20) {
   // not: setFontSize okunurluk tabanından geçer (36 altı büyütülür), bu yüzden istenen boy düşürülür, gerçek boy ölçülür
   let fs = parseFloat(t.style.fontSize),
@@ -15972,7 +15980,7 @@ class Ps {
   flash(e, t, s, a = 120, i = 260) {
     let r = this.s.add
       .image(e, t, "parcacik")
-      .setTint(s)
+      .setTint(sicakRenk(s))
       .setBlendMode(Phaser.BlendModes.ADD)
       .setDepth(4100)
       .setScale(a / 16)
@@ -16024,22 +16032,24 @@ class Ps {
   hitSpark(e, t) {
     (this.burst(e, t, "kivilcim", 4, 16773312, 28, 220, 0.7), this.flash(e, t, 16773312, 34, 140));
   }
+  // halka: tek sert çizgi yerine yumuşak ışık (geniş soluk + ince parlak iz, ışık karışımı); renk sahnenin sıcak ışığına çekilir
   ring(e, t, s, a, i = 500, r = 8) {
-    let n = this.s.add
-      .circle(e, t, s * 0.3)
-      .setStrokeStyle(r, a, 1)
-      .setDepth(4000);
-    (n.setScale(1, 0.55),
-      this.s.tweens.add({
-        targets: n,
-        radius: s,
-        alpha: 0,
-        duration: i,
-        ease: "Cubic.Out",
-        onComplete: () => n.destroy(),
-      }));
+    let c = sicakRenk(a),
+      dis = this.s.add.circle(e, t, s * 0.3).setStrokeStyle(r * 2.4, c, 0.28).setBlendMode(Phaser.BlendModes.ADD).setDepth(4000),
+      ic = this.s.add.circle(e, t, s * 0.3).setStrokeStyle(Math.max(2, r * 0.55), sicakRenk(c, 0.35), 0.95).setBlendMode(Phaser.BlendModes.ADD).setDepth(4000);
+    for (let n of [dis, ic])
+      (n.setScale(1, 0.55),
+        this.s.tweens.add({
+          targets: n,
+          radius: s,
+          alpha: 0,
+          duration: i,
+          ease: "Cubic.Out",
+          onComplete: () => n.destroy(),
+        }));
   }
   burst(e, t, s, a, i, r = 80, n = 600, o = 1, l = 4000) {
+    i = sicakRenk(i, 0.15);
     for (let d = 0; d < a; d++) {
       let h = this.s.add
           .image(e, t, s)
