@@ -17127,7 +17127,7 @@ class Os extends Phaser.Scene {
     let perde = this.add.rectangle(-4000, -4000, 2e4, 2e4, 263172, 0).setOrigin(0).setDepth(28),
       c = this.add.container(O / 2, w / 2 - 20).setDepth(30),
       kalkan = this.add.zone(O / 2, w / 2, O * 2, w * 2).setInteractive().setDepth(29);
-    this.tweens.add({ targets: perde, fillAlpha: 0.78, duration: 500 });
+    this.tweens.add({ targets: perde, fillAlpha: 0.93, duration: 500 });
     let isikB = M("z_isik") ? this.add.image(0, -40, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0) : null,
       isikK = M("z_isik") ? this.add.image(0, -40, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0).setTint(10530559) : null;
     if (isikB) {
@@ -17440,7 +17440,7 @@ class Os extends Phaser.Scene {
         let fr = this.add.image(HX - 150, 0, "brf_kahraman_yuva_secili");
         (fr.setScale(120 / 0.645 / fr.width), fr.setY(HY0 - (0.521 - 0.5) * fr.displayHeight), o.add(fr));
       }
-      o.add(sigdir(this.add.text(HX - 38, HY0 - 30, m(he[s].nameKey).replace(/^(Sir|Sör) /, ""), { fontFamily: D, fontStyle: "700", fontSize: "28px", color: "#f4dc90" }).setOrigin(0, 0.5).setShadow(0, 2, "#000", 4, !1, !0), 520 - (HX - 38)));
+      o.add(sigdir(this.add.text(HX - 38, HY0 - 30, m(he[s].nameKey).replace(/^(Sir|Sör) /, ""), { fontFamily: D, fontStyle: "700", fontSize: "28px", color: "#f4dc90" }).setOrigin(0, 0.5).setShadow(0, 2, "#000", 4, !1, !0), HX + 5 + 235 - (HX - 38) - 130));
       let xpY = this.add.text(HX - 38, HY0 + 12, "+" + a + " " + G(m("end.xpWord")), z(24, "#9fd0ff", "900")).setOrigin(0, 0.5);
       o.add(xpY);
       let BW = 470,
@@ -17475,7 +17475,7 @@ class Os extends Phaser.Scene {
             },
           }));
         // seviye atlanınca çubuğun üstünde "Seviye n!" çıkar; aynı bilgi altta ikinci kez yazılmaz
-        if (lv1 <= lv0) o.add(this.add.text(BX + BW / 2, BY + 42, G(m("hero.levelShort", { n: lv1 })), z(22, "#c9c2ae", "900")).setOrigin(1, 0.5));
+        if (lv1 <= lv0) o.add(this.add.text(BX + BW / 2, HY0 - 30, G(m("hero.levelShort", { n: lv1 })), z(24, "#c9c2ae", "900")).setOrigin(1, 0.5));
       }
       // ekrana yağan altın yapraklar
       if (M("z_altin_yaprak"))
