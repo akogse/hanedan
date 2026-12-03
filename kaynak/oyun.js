@@ -11507,20 +11507,24 @@ class _s extends Phaser.Scene {
       (s.fillGradientStyle(0, 0, 0, 0, 0.9, 0.9, 0, 0), s.fillRect(VW.x, 0, VW.width, 230), s.fillGradientStyle(0, 0, 0, 0, 0, 0, 0.85, 0.85), s.fillRect(VW.x, w - 260, VW.width, 260), e.add(s));
       let a = Object.keys(TAC),
         i = [];
-      for (let o = 0; o < 9; o++) {
-        let l = o / 8;
-        i.push([0.12 + l * 0.76, 0.36 - 0.15 * Math.sin(Math.PI * l)]);
+      // iki sıra: üstte 7, altta 6 dal; sıralar arası ad şeritlerine yer kalır, hafif kemer ağacın tacını izler
+      for (let o = 0; o < 7; o++) {
+        let l = o / 6;
+        i.push([0.1 + l * 0.8, 0.3 - 0.035 * Math.sin(Math.PI * l)]);
       }
-      i.push([0.24, 0.6], [0.5, 0.42], [0.76, 0.6], [0.5, 0.62]);
+      for (let o = 0; o < 6; o++) {
+        let l = o / 5;
+        i.push([0.17 + l * 0.66, 0.6 + 0.02 * Math.sin(Math.PI * l)]);
+      }
       let r = null,
         n = this.add.container(0, 0);
       e.add(n);
       let d = () => {
         n.removeAll(!0);
         let o = tacPuan() - tacHarcanan();
-        (n.add(this.add.text(CX, 92, m("tac.puan", { n: o }), { ...Z(46, "#ffe39a", 7) }).setOrigin(0.5)),
+        (n.add(this.add.text(CX, 92, m("tac.puan", { n: o }), { ...Z(58, "#ffe39a", 7) }).setOrigin(0.5)),
           M("ui_ipucu_seridi") && n.add(this.add.image(CX, 130, "ui_ipucu_seridi").setDisplaySize(620, 27)));
-        n.add(this.add.text(CX, 146, m("tac.aciklama"), { ...z(25, "#f1e6cc", "700"), align: "center", wordWrap: { width: T * 0.62 }, stroke: "#120c06", strokeThickness: 5 }).setOrigin(0.5, 0));
+        n.add(this.add.text(CX, 146, m("tac.aciklama"), { ...z(36, "#f1e6cc", "700"), align: "center", wordWrap: { width: VW.width * 0.7 }, stroke: "#120c06", strokeThickness: 5 }).setOrigin(0.5, 0));
         a.forEach((l, h) => {
           let [u, f] = i[h],
             _ = VW.x + VW.width * u,
@@ -11531,8 +11535,12 @@ class _s extends Phaser.Scene {
           y.add(k);
           let A = wt(C(this, 0, 0, "tac_" + l, 1), 128);
           (p || A.setTint(9474192), y.add(A));
-          for (let v = 0; v < 3; v++) y.add(this.add.circle(-26 + v * 26, 88, 9, v < p ? 16766032 : 2236962).setStrokeStyle(2, 14200904, 1));
-          let v = this.add.text(0, 118, m("tac." + l), { ...z(22, "#f4e6c4", "800"), backgroundColor: "#1a120ccc", padding: { x: 10, y: 4 } }).setOrigin(0.5);
+          for (let v = 0; v < 3; v++) y.add(this.add.circle(-26 + v * 26, 82, 9, v < p ? 16766032 : 2236962).setStrokeStyle(2, 14200904, 1));
+          // ad iki satıra sarılır (komşu dalın adına binmesin), arkasında koyu yuvarlatılmış şerit
+          let v = this.add.text(0, 100, m("tac." + l), { ...z(38, "#f4e6c4", "800"), align: "center", lineSpacing: -6, wordWrap: { width: VW.width * 0.115 } }).setOrigin(0.5, 0);
+          if (v.width > VW.width * 0.122) v.setScale((VW.width * 0.122) / v.width);
+          let vz = this.add.graphics();
+          (vz.fillStyle(1708556, 0.8), vz.fillRoundedRect(-v.displayWidth / 2 - 10, 96, v.displayWidth + 20, v.displayHeight + 8, 10), y.add(vz));
           y.add(v);
           let E = this.add.zone(0, 30, 170, 230).setInteractive({ useHandCursor: !0 });
           (E.on("pointerup", () => ((r = l), V("ui_tik"), d())), y.add(E), n.add(y));
@@ -11547,10 +11555,10 @@ class _s extends Phaser.Scene {
             h.add(ne(this, -480, -8, m("tac." + r + ".desc", { x: TAC[r].adim * Math.max(1, l + (l < 3 ? 1 : 0)) }), 640, 26, "#ece2c8")));
           if (l < 3)
             h.add(
-              F(this, 440, 0, 330, 104, m("tac.yukselt", { n: l + 1 + " ★" }), () => {
+              F(this, 420, 0, 400, 108, m("tac.yukselt", { n: l + 1 + " ★" }), () => {
                 if (tacPuan() - tacHarcanan() < l + 1) return this.toast(m("tac.yetersiz"));
                 ((P().tac = { ...(P().tac ?? {}), [r]: l + 1 }), j(), V("altin"), d());
-              }, "gold", { size: 30 }),
+              }, "gold", { size: 34 }),
             );
           else h.add(this.add.text(440, 0, m("tac.maks"), z(32, "#f2d98a", "900")).setOrigin(0.5));
           n.add(h);
@@ -12593,9 +12601,10 @@ class _s extends Phaser.Scene {
   pencereSigdir() {
     let par = this.modal.slice(1).filter((o) => o.getBounds && o.visible !== !1);
     if (!par.length) return;
+    // tam ekran sahne (Taç Ağacı, vakayiname kitabı gibi) küçültülmez
     let tam = par.some((o) => {
       let b = o.getBounds();
-      return o.type === "Image" && b.width >= T * 0.9 && b.height >= w * 0.9;
+      return b.width >= T * 0.95 && b.height >= w * 0.9;
     });
     if (tam) return;
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
