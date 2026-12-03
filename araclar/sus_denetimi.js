@@ -41,7 +41,8 @@ window.susDenetle = function (keys, secenek = {}) {
         const r = { o, kok, key: o.texture.key, x: p.x, y: p.y, w: w0 * z, h: h0 * z, flipX: o.flipX, aci: Math.abs(m.rotation) > 0.02 };
         // tam ekran zeminler ve harita dünyası dışarıda; opak tam ekran görsel altındakileri örter
         if (r.w >= W * 0.9 && r.h >= H * 0.9 && (o.alpha ?? 1) > 0.9) ortu = Math.max(ortu, kok.depth ?? 0);
-        if (r.w < W * 0.7 && r.h < H * 0.7 && r.w > 6 && r.h > 6) gorseller.push(r);
+        // kıvılcım, yaprak gibi parçacık efektleri denetim dışı
+        if (r.w < W * 0.7 && r.h < H * 0.7 && r.w > 6 && r.h > 6 && !/parcacik|yaprak|kivilcim|isik/.test(r.key)) gorseller.push(r);
       }
       if (o.list) for (const c of o.list) gez(c, kok);
     };

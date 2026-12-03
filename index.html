@@ -18869,7 +18869,8 @@ class Os extends Phaser.Scene {
   }
   zincirGoster(d) {
     this.zincirC?.destroy();
-    let c = (this.zincirC = this.add.container(O / 2, w * 0.24).setDepth(66)),
+    // üstte yeni düşman kartı varsa zincir yazısı ekranın ortasına iner (üst üste binmesin)
+    let c = (this.zincirC = this.add.container(O / 2, this.dusKart?.active ? w * 0.54 : w * 0.24).setDepth(66)),
       renk = { 5: "#ffe6a0", 10: "#ffb070", 20: "#ff7a5a" }[d.n] ?? "#ffe6a0";
     if (M("z_isik")) {
       let g = this.add.image(0, 0, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.5);
@@ -19038,7 +19039,7 @@ class Os extends Phaser.Scene {
     let t = Te[e];
     if (t.boss) return;
     if (!this.duyuruIc) return void this.duyuru(() => ((this.duyuruIc = !0), this.newEnemyCard(e), (this.duyuruIc = !1)), 4900);
-    let s = this.add.container(O / 2, -170),
+    let s = (this.dusKart = this.add.container(O / 2, -170)),
       BK = M("ui_bilgi_karti"),
       W = BK ? 1080 : 960,
       H = BK ? (W * 270) / 1200 : 240;
@@ -19784,7 +19785,7 @@ class Os extends Phaser.Scene {
         sc = Math.min(1, (w - 40) / 640);
       this.raporPanel(O / 2 + 560 * k + 10 + (gen * sc) / 2, w / 2 + 20, gen, ra).setScale(sc);
     } else if (M(sk)) {
-      let sn = this.add.image(O / 2 + 560 * k + yan * 0.5, -10, sk).setOrigin(0.5, 0.02).setDepth(1.5).setFlipX(!0);
+      let sn = this.add.image(O / 2 + 560 * k + yan * 0.5, 16, sk).setOrigin(0.5, 0.02).setDepth(1.5).setFlipX(!0);
       (sn.setScale(Math.min(w * 0.78, yan * 1.9, sn.height * 1.7) / sn.height), sn.setAlpha(0), this.tweens.add({ targets: sn, alpha: 1, duration: 700, delay: 300 }));
       this.tweens.add({ targets: sn, angle: { from: -1.5, to: 1.5 }, duration: zafer ? 2200 : 4000, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
     }
