@@ -5020,6 +5020,8 @@ function katmanYukle(s) {
     if (Et === s) yt(i, Ee.music * (muzikNefesAlt ? 0.4 : 1), 1500);
   });
 }
+var muzikHava = null,
+  muzikSampiyon = !1;
 function Ns(e) {
   if (!ke || pt === e) return;
   (Xs(), (pt = e), (Et = "kesif"), (muzikNefesT = 0), (muzikNefesAlt = !1), (muzikKatman = {}));
@@ -5031,6 +5033,10 @@ function Ns(e) {
     }
     if (a in tt) muzikKatman[s] = a;
   }
+  let mh = muzikHava;
+  if (mh && "muzik_" + mh in tt) muzikKatman.savas = "muzik_" + mh;
+  if (muzikSampiyon && "muzik_sampiyon" in tt) muzikKatman.boss = "muzik_sampiyon";
+  if (mh === "kizilay" && "muzik_kizilay" in tt) muzikKatman.boss = "muzik_kizilay";
   // keşif hemen, savaş ardından; boss katmanı ancak boss gelince yüklenir (bellek)
   (katmanYukle("kesif"), katmanYukle("savas"));
 }
@@ -16265,7 +16271,10 @@ class Rs extends Phaser.Scene {
   create() {
     let e = (this.stage = this.init0.stageId === 99 && this.sonsuzHazir ? this.sonsuzHazir : bolumBul(this.init0.stageId));
     this.sonsuzHazir = null;
-    (Ns("muzik_stage" + e.id), (this.paths = e.paths.map((r) => new ks(r))));
+    ((muzikHava = e.kizilay ? "kizilay" : e.hava ?? null),
+      (muzikSampiyon = !!e.waves?.some((q) => q.groups.some((g) => g.boss === "kinli" || g.boss === "sampiyon"))),
+      (pt = null),
+      Ns("muzik_stage" + e.id), (this.paths = e.paths.map((r) => new ks(r))));
     this.time.delayedCall(400, () => Ie("bolum_baslangic", "wave", { volume: 0.8 }));
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       let r = [...(this.yuklenen ?? []), ...(this.kuleYuk ?? []), ...Object.keys(et).filter((k) => k.startsWith("kule_"))];
@@ -17331,7 +17340,7 @@ class Rs extends Phaser.Scene {
     let n = this.time.now;
     ((this.zincir = n - (this.zSon ?? -1e9) < 1500 ? (this.zincir ?? 0) + 1 : 1), (this.zSon = n), (this.zMax = Math.max(this.zMax ?? 0, this.zincir)));
     let u = { 5: 10, 10: 25, 20: 60 }[this.zincir];
-    if (u) ((this.gold += u), this.events.emit("zincir", { n: this.zincir, altin: u }), V("kombo_" + this.zincir, { volume: 0.9 }), istat("zincir"));
+    if (u) ((this.gold += u), this.events.emit("zincir", { n: this.zincir, altin: u }), Ie("kombo_" + this.zincir, "altin", { volume: 0.9 }), istat("zincir"));
   }
   // savaş raporu için öldürme, menzilinde olan en yakın kuleye yazılır (asker ve büyüler kendi kulesine yakın döner)
   kulePayi(e) {
@@ -17941,7 +17950,7 @@ class Rs extends Phaser.Scene {
     k.add(ip);
     (k.setScale(0), this.tweens.add({ targets: k, scale: 1, duration: 380, ease: "Back.Out" }), this.tweens.add({ targets: [im, ip], y: "-=12", yoyo: !0, repeat: -1, duration: 700, ease: "Sine.InOut" }));
     this.mektup = { x, y, k, alindi: !1 };
-    this.sfx("muhur");
+    Ie("mektup_belir", "muhur", { volume: 0.9 });
     // geri sayım halkası
     let o = { v: 1 };
     this.mektup.tw = this.tweens.add({
@@ -18576,7 +18585,7 @@ class Os extends Phaser.Scene {
       let md = wt(C(this, gen / 2 - 70, Y + 40, "madalya_rekor", 1), 84);
       (c.add(md), md.setAlpha(0), this.tweens.add({ targets: md, alpha: 1, delay: 1850, duration: 300 }));
     }
-    if (ra.yeni) (ry.setAlpha(0), this.tweens.add({ targets: ry, alpha: 1, delay: 1850, duration: 200, onStart: () => V("muhur") }), this.tweens.add({ targets: ry, scale: 1.08, yoyo: !0, repeat: -1, delay: 2100, duration: 600 }));
+    if (ra.yeni) (ry.setAlpha(0), this.tweens.add({ targets: ry, alpha: 1, delay: 1850, duration: 200, onStart: () => Ie("rekor", "muhur") }), this.tweens.add({ targets: ry, scale: 1.08, yoyo: !0, repeat: -1, delay: 2100, duration: 600 }));
     let g = this.add.graphics();
     (g.lineStyle(2, 14200904, 0.6), g.lineBetween(-gen / 2 + 50, Y + 140, gen / 2 - 50, Y + 140), c.add(g));
     Y += 178;
@@ -18994,7 +19003,7 @@ class Os extends Phaser.Scene {
             t3 = this.add.text(Be + 80, w - 140, yer, { ...z(32, "#e9e1cc", "800") }).setShadow(0, 2, "#000", 6, !1, !0);
           c.add([t1, t2, t3]);
           [t1, t2, t3].forEach((q, i) => (q.setAlpha(0), this.tweens.add({ targets: q, alpha: 1, x: q.x + 0, delay: 500 + i * 350, duration: 600 })));
-          (c.setAlpha(0), this.tweens.add({ targets: c, alpha: 1, duration: 600 }), V("muhur", { volume: 0.6 }));
+          (c.setAlpha(0), this.tweens.add({ targets: c, alpha: 1, duration: 600 }), Ie("perde_acilis", "muhur", { volume: 0.8 }));
           let bitti = !1,
             kapat = () => {
               if (bitti) return;

@@ -1,0 +1,699 @@
+HANEDAN KUŞATMASI · MÜZİK VE SES PROMPTLARI
+============================================================
+
+Toplam 113 dosya. Hepsi ElevenLabs STARTER (ticari lisans) ile üretilecek.
+Müzik: ElevenLabs Music, 2 dakika, enstrümantal. Ses: ElevenLabs Sound Effects, Süre alanına yazılanı gir, Prompt Influence yüksek (0.7).
+Her blokta: dosya adı, süre, oyunda nerede çaldığı ve tek prompt. Promptu --- çizgileri arasından kopyala.
+Dosyaları bu adlarla mp3 olarak gönder; döngü hizalamasını ve ses seviyesini ben yaparım.
+
+A · YENİ MÜZİK (5)    B · YENİ SESLER (6)    C · YENİDEN ÜRETİLECEK SESLER (ücretsiz plandan kalan)
+
+############################################################
+A · YENİ MÜZİK
+############################################################
+
+[1] muzik_gece.mp3   (MÜZİK · 2:00 (döngü))
+Nerede: Gece haritasında geçen dönüş savaşları (savaş katmanı; keşif arasında kısılır).
+---
+Dark fantasy orchestral battle music for a night siege, 2 minutes, seamless loop. Low pulsing taiko and timpani ostinato at 110 BPM, muted French horns, tense low strings in D minor, distant male choir humming, high celesta glints like moonlight, a lonely solo cello melody over steady war drums. Brooding, cold, moonlit tension rather than triumph. No vocals with words, no fade-out, keep the same energy from start to end so it loops cleanly.
+---
+
+[2] muzik_kis.mp3   (MÜZİK · 2:00 (döngü))
+Nerede: Kış haritasında geçen dönüş savaşları.
+---
+Dark fantasy orchestral battle music for a siege in a blizzard, 2 minutes, seamless loop. Driving 112 BPM low strings in E minor, icy high violin tremolo, crystalline glockenspiel and bowed metal textures, war horns cutting through like wind, heavy frame drums, wordless female choir. Freezing, harsh, relentless. No vocals with words, no fade-out, constant energy so it loops cleanly.
+---
+
+[3] muzik_firtina.mp3   (MÜZİK · 2:00 (döngü))
+Nerede: Fırtına haritasında geçen dönüş savaşları.
+---
+Dark fantasy orchestral battle music for a siege in a violent thunderstorm, 2 minutes, seamless loop. Fast 124 BPM aggressive string ostinato in C minor, crashing timpani and thunder-like bass drum hits, brass stabs, tremolo strings like rain, epic male choir shouting wordless syllables. Chaotic, powerful, electric. No vocals with words, no fade-out, constant intensity so it loops cleanly.
+---
+
+[4] muzik_sampiyon.mp3   (MÜZİK · 2:00 (döngü))
+Nerede: Geri dönen intikamcı boss (kinli) ve şampiyon komutanların geldiği dalgalar (boss katmanı).
+---
+Dark fantasy boss battle theme for a vengeful returning warlord, 2 minutes, seamless loop. Heavy 100 BPM war drums, menacing low brass motif of four notes repeated and growing, distorted cello, dissonant choir in Latin-sounding syllables, anvil hits on the downbeat. Threatening, personal, revenge. No intelligible words, no fade-out, constant intensity so it loops cleanly.
+---
+
+[5] muzik_kizilay.mp3   (MÜZİK · 2:00 (döngü))
+Nerede: Gizli Kızıl Ay bölümünün boss katmanı (Kızıl Ay Habercisi).
+---
+Dark fantasy final secret boss music under a blood-red moon, 2 minutes, seamless loop. Slow massive 80 BPM pulse, deep pipe organ, haunting solo female voice singing wordless sorrowful lament, giant cathedral choir, sub-bass booms, ritual bells, rising string clusters. Ancient, eerie, apocalyptic and sacred at once. No intelligible words, no fade-out, constant energy so it loops cleanly.
+---
+
+############################################################
+B · YENİ SESLER
+############################################################
+
+[6] kombo_5.mp3   (SFX · 1.5 sn)
+Nerede: Kıyım zinciri 5 öldürmede (ekranda 'Seri!').
+---
+Short heroic war-horn blast with a single heavy drum hit and a bright metallic shing, triumphant mini fanfare. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[7] kombo_10.mp3   (SFX · 2 sn)
+Nerede: Kıyım zinciri 10 öldürmede ('Kıyım!').
+---
+Bigger triumphant stinger: two rising war-horn blasts, double heavy drum hits, clashing swords and a short roar of an army cheering. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[8] kombo_20.mp3   (SFX · 2.5 sn)
+Nerede: Kıyım zinciri 20 öldürmede ('Katliam!').
+---
+Massive epic stinger: full brass fanfare rising, thunderous timpani roll ending in a huge hit, choir shout 'HA!' with no words, metallic impact and crowd roar. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[9] rekor.mp3   (SFX · 2 sn)
+Nerede: Savaş Raporu'nda 'Yeni rekor!' damgası.
+---
+A heavy wax seal stamp thump followed by a sparkling golden chime cascade and a short triumphant horn note, celebratory and royal. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[10] mektup_belir.mp3   (SFX · 2 sn)
+Nerede: Kızıl mühürlü mektup yol kenarında belirdiğinde.
+---
+Eerie magical appearance: a low ominous whoosh, crackling red fire ignition, a faint distant whisper-like breath, and a soft pulsing heartbeat thump. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[11] perde_acilis.mp3   (SFX · 3 sn)
+Nerede: Yeni perdenin tam ekran açılış tablosu.
+---
+Cinematic chapter opening: deep boom, a slow swell of low strings and a single long war horn call fading out, sense of a new chapter beginning. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+############################################################
+C · YENİDEN ÜRETİLECEK SESLER (ücretsiz plandan; aynı adla değiştirilecek)
+############################################################
+
+[12] bolum_baslangic.mp3   (SFX · 3 sn)
+Nerede: Savaş başlarken.
+---
+War horn call from castle walls followed by a short drum roll and the clank of soldiers raising shields, battle about to begin. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[13] wave.mp3   (SFX · 2 sn)
+Nerede: Her dalga başlangıcı.
+---
+Two short distant war horn blasts with a deep drum hit, enemy wave approaching. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[14] boss_uyari.mp3   (SFX · 3 sn)
+Nerede: Boss geliyor uyarısı, kaçan boss.
+---
+Ominous deep horn bellow, heavy footsteps shaking the ground, low growl, a dark rising brass swell, a giant enemy is coming. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[15] zafer.mp3   (SFX · 4 sn)
+Nerede: Zafer ekranı.
+---
+Triumphant short orchestral victory fanfare: bright trumpets, timpani, cymbal crash and a joyous choir chord, medieval royal celebration. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[16] yenilgi.mp3   (SFX · 4 sn)
+Nerede: Yenilgi ekranı.
+---
+Sad defeat stinger: a falling low brass phrase, a single tolling bell, slow fading strings, sense of loss and fallen walls. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[17] yildiz.mp3   (SFX · 1 sn)
+Nerede: Zafer ekranında yıldızlar yuvasına oturduğunda (perdeler koddan türetilir).
+---
+Single bright magical star chime with a soft golden sparkle and a small soft thud as it lands. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[18] arrow.mp3   (SFX · 0.7 sn)
+Nerede: Gözcü Kulesi ok atışı.
+---
+Longbow release: string twang and a sharp arrow whoosh flying away. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[19] arrow_2.mp3   (SFX · 0.7 sn)
+Nerede: Gözcü Kulesi ok atışı (çeşit 2).
+---
+Crossbow-like bow shot: tight string snap and fast arrow hiss, slightly higher pitch. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[20] fire.mp3   (SFX · 1 sn)
+Nerede: Ejder Ocağı ateş topu.
+---
+A fireball launched: whoosh of flame followed by a small fiery impact crackle. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[21] fire_2.mp3   (SFX · 1 sn)
+Nerede: Ejder Ocağı ateş topu (çeşit 2).
+---
+Burst of dragon fire: roaring flame puff and sizzling ember crackle. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[22] ice.mp3   (SFX · 1 sn)
+Nerede: Ayaz Kulesi buz atışı.
+---
+Ice shard shot: crystalline whoosh and a frosty crackling freeze on impact. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[23] ice_2.mp3   (SFX · 1 sn)
+Nerede: Ayaz Kulesi buz atışı (çeşit 2).
+---
+Frost blast: cold hissing wind and tinkling ice crystals cracking. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[24] iksir.mp3   (SFX · 1 sn)
+Nerede: Simyacı Kulesi iksir şişesi.
+---
+A glass potion flask thrown and shattering, followed by a bubbling acid hiss. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[25] simsek.mp3   (SFX · 1 sn)
+Nerede: Fırtına Kulesi şimşeği.
+---
+Sharp electric lightning zap with a crackling arc jumping between targets and a small thunder snap. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[26] balista.mp3   (SFX · 1 sn)
+Nerede: Kuşatma Balistası atışı.
+---
+Heavy siege ballista firing: big wooden creak, rope snap and a thick bolt whooshing, followed by a deep impact thunk. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[27] kartal.mp3   (SFX · 1 sn)
+Nerede: Kartal Yuvası kartal saldırısı.
+---
+An eagle's piercing screech and a fast wing flap dive ending in a talon strike. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[28] maden.mp3   (SFX · 1 sn)
+Nerede: Krallık Madeni altın üretince.
+---
+Pickaxe striking rock twice and gold coins clinking into a pile. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[29] dal_okyagmuru.mp3   (SFX · 1.5 sn)
+Nerede: Gözcü dalı Ok Yağmuru.
+---
+Volley of many arrows released at once: chorus of bowstrings and a rushing rain of arrows thudding into ground. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[30] dal_alev.mp3   (SFX · 1.5 sn)
+Nerede: Ejder Ocağı dalı Alev Nefesi.
+---
+Continuous dragon fire breath: roaring stream of flame with crackling heat. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[31] dal_buzmuhur.mp3   (SFX · 1.5 sn)
+Nerede: Ayaz dalı Buz Mührü.
+---
+A magical ice seal slamming down: deep frozen boom and a spreading crackle of ice locking enemies. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[32] dal_tipi.mp3   (SFX · 1.5 sn)
+Nerede: Ayaz dalı Tipi.
+---
+Sudden blizzard gust: howling icy wind and swirling snow hiss. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[33] dal_mizrak.mp3   (SFX · 1.5 sn)
+Nerede: Balista dalı Delici Mızrak.
+---
+Massive lance bolt fired with a heavy twang, piercing through several armored targets with metallic crunches. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[34] dal_kanca.mp3   (SFX · 1.5 sn)
+Nerede: Balista dalı Kanca.
+---
+Grappling hook launched on a chain: rattling chain whoosh, metal hook catching and a heavy yank. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[35] dal_gok.mp3   (SFX · 1.5 sn)
+Nerede: Fırtına dalı Gök Gürültüsü.
+---
+Huge thunderclap with a lightning strike from the sky and rumbling aftershock. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[36] dal_kartal_suru.mp3   (SFX · 1.5 sn)
+Nerede: Kartal dalı Kartal Sürüsü.
+---
+A flock of eagles: many screeches and a storm of wing flaps diving together. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[37] combo_buhar.mp3   (SFX · 1.2 sn)
+Nerede: Element kombosu: buhar (ateş + buz).
+---
+Fire meeting ice: loud steam hiss burst with a sizzle and a puff of vapor. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[38] combo_patlama.mp3   (SFX · 1.2 sn)
+Nerede: Element kombosu: patlama (zehir + ateş).
+---
+Poison igniting: a toxic gas bubble catching fire and exploding with a boom and sizzling acid. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[39] combo_asiriyuk.mp3   (SFX · 1.2 sn)
+Nerede: Element kombosu: aşırı yük (ıslak + şimşek).
+---
+Electric overload on wet targets: buzzing high-voltage surge and splashing water crackle. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[40] combo_erime.mp3   (SFX · 1.2 sn)
+Nerede: Element kombosu: zırh erimesi.
+---
+Metal armor melting: hissing acid on steel and a dripping molten sizzle. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[41] combo_parcalanma.mp3   (SFX · 1.2 sn)
+Nerede: Element kombosu: donmuş düşman parçalanır.
+---
+Frozen body shattering: a hard crack and ice pieces breaking and scattering. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[42] death.mp3   (SFX · 0.8 sn)
+Nerede: Genel düşman ölümü (kendi sesi olmayanlar).
+---
+Creature defeat: short pained grunt and a body collapsing onto dirt. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[43] death_2.mp3   (SFX · 0.8 sn)
+Nerede: Genel düşman ölümü (çeşit 2).
+---
+Short monster cry cut off and the dull thud of a fall. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[44] death_3.mp3   (SFX · 0.8 sn)
+Nerede: Genel düşman ölümü (çeşit 3).
+---
+A gasp and armor clattering to the ground. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[45] spell_royalGuard.mp3   (SFX · 2 sn)
+Nerede: Aldric büyüsü Kral Muhafızları.
+---
+Two armored knights landing from the sky: heavy metal boots slamming down, shields clanking, a short heroic horn. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[46] spell_shieldWall.mp3   (SFX · 2 sn)
+Nerede: Aldric büyüsü Kalkan Duvarı.
+---
+A wall of shields slamming into the ground together with a booming metal clang and a golden magical hum. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[47] spell_ravenSwarm.mp3   (SFX · 2 sn)
+Nerede: Sarya büyüsü Kuzgun Sürüsü.
+---
+A dark swarm of ravens: dozens of caws and frantic wing flaps sweeping past. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[48] spell_huntersMark.mp3   (SFX · 1.5 sn)
+Nerede: Sarya büyüsü Avcı İşareti.
+---
+A magical target mark: sharp arcane ping, a bowstring stretch creak and a glowing hum. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[49] spell_meteor.mp3   (SFX · 2.5 sn)
+Nerede: Velmora büyüsü Meteor.
+---
+A flaming meteor falling from the sky with a rising whistle and roar, then a huge fiery explosion impact. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[50] spell_elementStorm.mp3   (SFX · 2.5 sn)
+Nerede: Velmora büyüsü Element Fırtınası.
+---
+Swirling elemental storm: fire whoosh, ice crackle, lightning zaps and poison hiss spinning together in a vortex. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[51] spell_anvilStrike.mp3   (SFX · 2 sn)
+Nerede: Thorgar büyüsü Örs Darbesi.
+---
+A giant hammer striking an anvil: massive ringing metal clang with sparks and a ground-shaking boom. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[52] spell_forgeFire.mp3   (SFX · 2 sn)
+Nerede: Thorgar büyüsü Demirci Ateşi.
+---
+A forge furnace roaring to life: bellows pumping and a big flame burst with crackling embers. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[53] ses_dusman_goblin_olum.mp3   (SFX · 1 sn)
+Nerede: Goblin Piyade ölümü.
+---
+High-pitched goblin death shriek and a light body falling. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[54] ses_dusman_goblin_saman_olum.mp3   (SFX · 1 sn)
+Nerede: Goblin Şaman ölümü.
+---
+Goblin shaman dying with a choking cry and a staff clattering, a fading magic puff. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[55] ses_dusman_kurt_olum.mp3   (SFX · 1 sn)
+Nerede: Kurt ölümü.
+---
+A wolf's pained yelp and whimper as it collapses. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[56] ses_dusman_kuzgun_olum.mp3   (SFX · 1 sn)
+Nerede: Kara Kuzgun ölümü.
+---
+A raven's last croak and feathers fluttering down. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[57] ses_dusman_bataklik_balcigi_olum.mp3   (SFX · 1 sn)
+Nerede: Bataklık Balçığı ölümü.
+---
+A wet squelching splat as a slime bursts and splashes. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[58] ses_dusman_haydut_kalkan_olum.mp3   (SFX · 1 sn)
+Nerede: Kalkanlı Haydut ölümü.
+---
+A bandit grunting in pain and a wooden shield falling. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[59] ses_dusman_haydut_zirhli_olum.mp3   (SFX · 1 sn)
+Nerede: Zırhlı Haydut ölümü.
+---
+An armored man's deep groan and heavy armor crashing to the ground. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[60] ses_dusman_iskelet_olum.mp3   (SFX · 1 sn)
+Nerede: İskelet Asker ölümü.
+---
+Bones rattling and collapsing into a pile. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[61] ses_dusman_hayalet_olum.mp3   (SFX · 1 sn)
+Nerede: Hayalet ölümü.
+---
+A ghostly wail fading into a hollow whisper. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[62] ses_dusman_olu_buyucu_olum.mp3   (SFX · 1 sn)
+Nerede: Ölü Büyücü ölümü.
+---
+A necromancer's raspy dying hiss and dark magic dissipating. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[63] ses_dusman_kemik_dev_olum.mp3   (SFX · 1 sn)
+Nerede: Kemik Dev ölümü.
+---
+A huge bone structure cracking and crashing down with a deep rumble. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[64] ses_dusman_buz_trolu_olum.mp3   (SFX · 1 sn)
+Nerede: Buz Trolü ölümü.
+---
+A troll's deep dying roar and ice cracking as it falls. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[65] ses_dusman_kos_olum.mp3   (SFX · 1 sn)
+Nerede: Koçbaşı ölümü.
+---
+A battering ram's wood splintering and wheels breaking. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[66] ses_dusman_gargoyle_olum.mp3   (SFX · 1 sn)
+Nerede: Gargoyle ölümü.
+---
+Stone cracking and a gargoyle crumbling into rubble. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[67] ses_dusman_ates_iblisi_olum.mp3   (SFX · 1 sn)
+Nerede: Ateş İblisi ölümü.
+---
+A small imp's screech as its flame snuffs out with a hiss. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[68] ses_dusman_runlu_muhafiz_olum.mp3   (SFX · 1 sn)
+Nerede: Rünlü Muhafız ölümü.
+---
+Magical runes fizzing out and heavy stone collapsing. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[69] ses_dusman_varhol_sovalyesi_olum.mp3   (SFX · 1 sn)
+Nerede: Varhol Şövalyesi ölümü.
+---
+An undead knight's hollow groan and black armor clanging down. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[70] ses_dusman_goblin_saldiri.mp3   (SFX · 0.8 sn)
+Nerede: Goblin Piyade saldırısı (askere ya da kaleye vururken).
+---
+A goblin spear jab with a nasty little battle grunt. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[71] ses_dusman_goblin_saman_saldiri.mp3   (SFX · 0.8 sn)
+Nerede: Goblin Şaman saldırısı (askere ya da kaleye vururken).
+---
+A goblin shaman casting a short green dark-magic bolt with a chant-like hiss. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[72] ses_dusman_kurt_saldiri.mp3   (SFX · 0.8 sn)
+Nerede: Kurt saldırısı (askere ya da kaleye vururken).
+---
+A wolf's snarling bite and snapping jaws. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[73] ses_dusman_kuzgun_saldiri.mp3   (SFX · 0.8 sn)
+Nerede: Kara Kuzgun saldırısı (askere ya da kaleye vururken).
+---
+A raven's sharp caw and beak peck with wing flutter. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[74] ses_dusman_bataklik_balcigi_saldiri.mp3   (SFX · 0.8 sn)
+Nerede: Bataklık Balçığı saldırısı (askere ya da kaleye vururken).
+---
+A slime lunging with a wet slap. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[75] ses_dusman_haydut_kalkan_saldiri.mp3   (SFX · 0.8 sn)
+Nerede: Kalkanlı Haydut saldırısı (askere ya da kaleye vururken).
+---
+A wooden club smack against a shield. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[76] ses_dusman_haydut_zirhli_saldiri.mp3   (SFX · 0.8 sn)
+Nerede: Zırhlı Haydut saldırısı (askere ya da kaleye vururken).
+---
+A heavy axe chop with an armored grunt. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[77] ses_dusman_iskelet_saldiri.mp3   (SFX · 0.8 sn)
+Nerede: İskelet Asker saldırısı (askere ya da kaleye vururken).
+---
+A rusty sword slash with bones clattering. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[78] ses_dusman_hayalet_saldiri.mp3   (SFX · 0.8 sn)
+Nerede: Hayalet saldırısı (askere ya da kaleye vururken).
+---
+A ghostly cold swipe with an eerie whisper. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[79] ses_dusman_olu_buyucu_saldiri.mp3   (SFX · 0.8 sn)
+Nerede: Ölü Büyücü saldırısı (askere ya da kaleye vururken).
+---
+A necromancer summoning with a dark raspy incantation hiss and bone rattle. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[80] ses_dusman_kemik_dev_saldiri.mp3   (SFX · 0.8 sn)
+Nerede: Kemik Dev saldırısı (askere ya da kaleye vururken).
+---
+A giant bone fist slamming the ground. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[81] ses_dusman_buz_trolu_saldiri.mp3   (SFX · 0.8 sn)
+Nerede: Buz Trolü saldırısı (askere ya da kaleye vururken).
+---
+A troll club smash with a frosty grunt. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[82] ses_dusman_kos_saldiri.mp3   (SFX · 0.8 sn)
+Nerede: Koçbaşı saldırısı (askere ya da kaleye vururken).
+---
+A battering ram slamming into a wooden gate with a deep boom. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[83] ses_dusman_gargoyle_saldiri.mp3   (SFX · 0.8 sn)
+Nerede: Gargoyle saldırısı (askere ya da kaleye vururken).
+---
+Stone claws scraping and a stony screech. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[84] ses_dusman_ates_iblisi_saldiri.mp3   (SFX · 0.8 sn)
+Nerede: Ateş İblisi saldırısı (askere ya da kaleye vururken).
+---
+An imp spitting a small fire flick with a giggle-like hiss. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[85] ses_dusman_runlu_muhafiz_saldiri.mp3   (SFX · 0.8 sn)
+Nerede: Rünlü Muhafız saldırısı (askere ya da kaleye vururken).
+---
+A stone guardian striking with a glowing rune hum. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[86] ses_dusman_varhol_sovalyesi_saldiri.mp3   (SFX · 0.8 sn)
+Nerede: Varhol Şövalyesi saldırısı (askere ya da kaleye vururken).
+---
+A heavy black sword cleave with clanking undead armor. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[87] ses_boss_goblin_sefi_saldiri.mp3   (SFX · 1.2 sn)
+Nerede: Boss: Goblin Şefi saldırısı.
+---
+A heavy spiked club smash with a wicked goblin warchief battle cry. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[88] ses_boss_goblin_sefi_yetenek.mp3   (SFX · 2 sn)
+Nerede: Boss: Goblin Şefi yeteneği (çağırma / kükreme).
+---
+The goblin chief rallying his horde: a harsh shout, a war drum hit and goblins cheering. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[89] ses_boss_goblin_sefi_olum.mp3   (SFX · 2 sn)
+Nerede: Boss: Goblin Şefi ölümü.
+---
+The goblin chief's long dying howl and his heavy body crashing down. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[90] ses_boss_ulu_kurt_saldiri.mp3   (SFX · 1.2 sn)
+Nerede: Boss: Ulu Kurt saldırısı.
+---
+A giant dire wolf's crushing bite with a deep snarl. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[91] ses_boss_ulu_kurt_yetenek.mp3   (SFX · 2 sn)
+Nerede: Boss: Ulu Kurt yeteneği (çağırma / kükreme).
+---
+The great wolf's long spine-chilling howl calling the pack. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[92] ses_boss_ulu_kurt_olum.mp3   (SFX · 2 sn)
+Nerede: Boss: Ulu Kurt ölümü.
+---
+The great wolf's agonized final howl fading into a whimper. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[93] ses_boss_haydut_yuzbasi_saldiri.mp3   (SFX · 1.2 sn)
+Nerede: Boss: Haydut Yüzbaşısı saldırısı.
+---
+A bandit captain's sword slash with an arrogant shout. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[94] ses_boss_haydut_yuzbasi_yetenek.mp3   (SFX · 2 sn)
+Nerede: Boss: Haydut Yüzbaşısı yeteneği (çağırma / kükreme).
+---
+The bandit captain whistling sharply and his men answering with a roar. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[95] ses_boss_haydut_yuzbasi_olum.mp3   (SFX · 2 sn)
+Nerede: Boss: Haydut Yüzbaşısı ölümü.
+---
+The bandit captain's choked dying groan and his sword clattering. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[96] ses_boss_garrik_saldiri.mp3   (SFX · 1.2 sn)
+Nerede: Boss: Garrik Redclaw saldırısı.
+---
+A massive two-handed axe cleave with a warlord's roar. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[97] ses_boss_garrik_yetenek.mp3   (SFX · 2 sn)
+Nerede: Boss: Garrik Redclaw yeteneği (çağırma / kükreme).
+---
+Garrik raising his axe: a commanding war bellow and soldiers' shields slamming in response. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[98] ses_boss_garrik_olum.mp3   (SFX · 2 sn)
+Nerede: Boss: Garrik Redclaw ölümü.
+---
+A proud warlord's final defiant roar breaking into a groan, heavy armor crashing. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[99] ses_boss_iskar_saldiri.mp3   (SFX · 1.2 sn)
+Nerede: Boss: Iskar saldırısı.
+---
+A dark necromancer's bolt of violet death magic with a cruel hiss. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[100] ses_boss_iskar_yetenek.mp3   (SFX · 2 sn)
+Nerede: Boss: Iskar yeteneği (çağırma / kükreme).
+---
+Iskar raising the dead: a sinister incantation, the earth cracking and skeletons rising with bone rattles. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[101] ses_boss_iskar_olum.mp3   (SFX · 2 sn)
+Nerede: Boss: Iskar ölümü.
+---
+The necromancer's dying scream dissolving into echoing whispers and shattering dark magic. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[102] ses_boss_kemik_krali_saldiri.mp3   (SFX · 1.2 sn)
+Nerede: Boss: Kemik Kral saldırısı.
+---
+The Bone King's enormous bone sword striking with a deep hollow rumble. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[103] ses_boss_kemik_krali_yetenek.mp3   (SFX · 2 sn)
+Nerede: Boss: Kemik Kral yeteneği (çağırma / kükreme).
+---
+The Bone King's terrifying deep roar summoning undead, the ground shaking. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[104] ses_boss_kemik_krali_olum.mp3   (SFX · 2 sn)
+Nerede: Boss: Kemik Kral ölümü.
+---
+The Bone King collapsing: a monstrous dying roar, a mountain of bones crumbling and a final echo. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[105] ses_kahraman_velmora_saldiri.mp3   (SFX · 1 sn)
+Nerede: Velmora saldırısı.
+---
+A sorceress casting a short violet arcane bolt with a crackle of magic. No words. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[106] ses_kahraman_velmora_olum.mp3   (SFX · 1 sn)
+Nerede: Velmora düştüğünde.
+---
+A woman's pained gasp and a staff falling, magic fading out. No words. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[107] ses_kahraman_sarya_saldiri.mp3   (SFX · 1 sn)
+Nerede: Sarya ok saldırısı.
+---
+A ranger drawing and releasing a longbow quickly with a sharp arrow whoosh. No words. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[108] ses_kahraman_sarya_olum.mp3   (SFX · 1 sn)
+Nerede: Sarya düştüğünde.
+---
+A young woman's pained cry and a bow falling onto grass. No words. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[109] ses_kahraman_aldric_saldiri.mp3   (SFX · 1 sn)
+Nerede: Aldric kılıç saldırısı.
+---
+A knight's longsword slash with a heavy armored swing and metal clang. No words. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[110] ses_kahraman_aldric_yetenek.mp3   (SFX · 1 sn)
+Nerede: Aldric pasif yetenek / emir.
+---
+A knight raising his shield with a commanding grunt and a golden magical shimmer. No words. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[111] ses_kahraman_aldric_olum.mp3   (SFX · 1 sn)
+Nerede: Aldric düştüğünde.
+---
+A knight's deep pained groan and plate armor crashing to the ground. No words. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[112] ses_kahraman_thorgar_saldiri.mp3   (SFX · 1 sn)
+Nerede: Thorgar çekiç saldırısı.
+---
+A dwarf's war hammer smash with a hearty battle grunt. No words. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+[113] ses_kahraman_thorgar_olum.mp3   (SFX · 1 sn)
+Nerede: Thorgar düştüğünde.
+---
+A stout dwarf's heavy groan and a war hammer thudding to the ground. No words. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
