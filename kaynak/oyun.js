@@ -2715,6 +2715,14 @@ function sutunEtiket(ad, alt, y0, sig) {
   alt.setScale(alt.width > sig ? sig / alt.width : 1);
 }
 // "alındı / tamam" mührü: lacivert zemin, altın halka ve altın işaret (yeşil onay işaretinin yerine)
+// asalet unvanları: güç eşikleri; her yeni unvan bir kez UNVAN_ELMAS elmas verir
+const UNVAN = [0, 2000, 4000, 7000, 10000, 14000, 19000, 25000, 32000, 40000],
+  UNVAN_ELMAS = 150;
+function unvanNo(g) {
+  let i = 0;
+  while (i + 1 < UNVAN.length && g >= UNVAN[i + 1]) i++;
+  return i;
+}
 function muhur(sc, x, y, r = 30) {
   let c = sc.add.container(x, y),
     g = sc.add.graphics();
@@ -3326,10 +3334,20 @@ var $t = {
   "guc.k.emanet": "Emanetler",
   "guc.k.usta": "Kule ustalığı",
   "guc.k.tac": "Taç Puanı",
-  "guc.siralama": "Haftalık Sıralama",
-  "guc.demo": "Demo: örnek sıralama",
-  "guc.hedef": "{ad} senden önde: {n} güç daha.",
-  "guc.odul": "Haftanın ilk %10'u 600, birincisi 2.000 elmas alır (mağaza sürümünde).",
+  "unvan.baslik": "Asalet Unvanları",
+  "unvan.0": "Şövalye",
+  "unvan.1": "Lord",
+  "unvan.2": "Baron",
+  "unvan.3": "Vikont",
+  "unvan.4": "Kont",
+  "unvan.5": "Markiz",
+  "unvan.6": "Dük",
+  "unvan.7": "Büyük Dük",
+  "unvan.8": "Prens",
+  "unvan.9": "Hükümdar",
+  "unvan.hedef": "{u} unvanına {n} güç kaldı · ödül {e} elmas",
+  "unvan.zirve": "En yüce unvana ulaştın: Hükümdar.",
+  "unvan.odul": "Yeni unvan: {u}! +{n} elmas",
   "ust.aldric": "Sur Halkası!",
   "ust.sarya": "Ok Yağmuru!",
   "ust.thorgar": "Dağ Çekici!",
@@ -4395,10 +4413,20 @@ var Ls = {
   "guc.k.emanet": "Relics",
   "guc.k.usta": "Tower mastery",
   "guc.k.tac": "Crown Points",
-  "guc.siralama": "Weekly Ranking",
-  "guc.demo": "Demo: sample ranking",
-  "guc.hedef": "{ad} is ahead of you: {n} more power.",
-  "guc.odul": "The weekly top 10% earn 600 diamonds, first place 2,000 (in the store version).",
+  "unvan.baslik": "Titles of Nobility",
+  "unvan.0": "Knight",
+  "unvan.1": "Lord",
+  "unvan.2": "Baron",
+  "unvan.3": "Viscount",
+  "unvan.4": "Count",
+  "unvan.5": "Marquess",
+  "unvan.6": "Duke",
+  "unvan.7": "Grand Duke",
+  "unvan.8": "Prince",
+  "unvan.9": "Sovereign",
+  "unvan.hedef": "{n} power to {u} · reward {e} diamonds",
+  "unvan.zirve": "You hold the highest title: Sovereign.",
+  "unvan.odul": "New title: {u}! +{n} diamonds",
   "ust.aldric": "Ring of Ramparts!",
   "ust.sarya": "Rain of Arrows!",
   "ust.thorgar": "Mountain Hammer!",
@@ -5005,10 +5033,10 @@ function sesAnahtari(e, x, y, tur) {
   let ciz = (anim) => {
     let on = Ee[tur] > 0,
       tx = (on ? 1 : -1) * YW * 0.27;
-    ic.setFillStyle(on ? 2969664 : 1315860, 1);
+    ic.setFillStyle(on ? 2047354 : 1315860, 1);
     anim ? e.tweens.add({ targets: top, x: tx, duration: 160, ease: "Cubic.Out" }) : top.setX(tx);
     top.setTint(on ? 16777215 : 9474192);
-    dr.setText(m(on ? "ayar.acik" : "ayar.kapali")).setColor(on ? "#bfe6a8" : "#9c958a");
+    dr.setText(m(on ? "ayar.acik" : "ayar.kapali")).setColor(on ? "#f2d98a" : "#9c958a");
   };
   let z0 = e.add.zone(0, 0, YW + 30, YH + 30).setInteractive({ useHandCursor: !0 });
   z0.on("pointerup", () => (sesDegistir(tur), V("ui_tik"), ciz(!0)));
@@ -11486,7 +11514,7 @@ class _s extends Phaser.Scene {
                 ((P().tac = { ...(P().tac ?? {}), [r]: l + 1 }), j(), V("altin"), d());
               }, "gold", { size: 30 }),
             );
-          else h.add(this.add.text(440, 0, m("tac.maks"), z(32, "#a8d070", "900")).setOrigin(0.5));
+          else h.add(this.add.text(440, 0, m("tac.maks"), z(32, "#f2d98a", "900")).setOrigin(0.5));
           n.add(h);
         } else n.add(this.add.text(CX, w - 112, m("tac.sec"), Z(34, "#e9dcc0", 5)).setOrigin(0.5));
         if (tacHarcanan() > 0)
@@ -12262,7 +12290,7 @@ class _s extends Phaser.Scene {
         // elmas plakası: sağ ucunda "+" mührü, dokununca Kraliyet Hazinedarı açılır
         let px = f + n / 2 - 30,
           ar = this.add.graphics().setDepth(61.5);
-        (ar.fillStyle(0, 0.5), ar.fillCircle(px + 2, 74, 22), ar.fillStyle(2132816, 1), ar.fillCircle(px, 72, 21), ar.lineStyle(3, 14200904, 1), ar.strokeCircle(px, 72, 21));
+        (ar.fillStyle(0, 0.5), ar.fillCircle(px + 2, 74, 22), ar.fillStyle(1916815, 1), ar.fillCircle(px, 72, 21), ar.fillStyle(3891676, 0.55), ar.fillCircle(px, 66, 13), ar.lineStyle(3, 14200904, 1), ar.strokeCircle(px, 72, 21));
         this.add.text(px, 70, "+", { fontFamily: D, fontStyle: "900", fontSize: "34px", color: "#f4dc90" }).setOrigin(0.5).setDepth(61.6);
         let zn = this.add.zone(f, 72, n, 92).setInteractive({ useHandCursor: !0 }).setDepth(62);
         zn.on("pointerup", () => !this.modal.length && !this.drag?.moved && (V("ui_tik"), this.magaza()));
@@ -12766,7 +12794,7 @@ class _s extends Phaser.Scene {
             let h2 = this.add.graphics();
             (h2.lineStyle(4, kizil ? 12088115 : 14200904, 1), h2.strokeCircle(x, y, R), t.add(h2));
           }
-          t.add(kutu(this.add.text(x, y + 84, ad, { ...z(24, KREM, "800"), align: "center", lineSpacing: -5 }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0), 166, 64, 21));
+          t.add(kutu(this.add.text(x, y + 72, ad, { ...z(24, KREM, "800"), align: "center", lineSpacing: -6 }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0), 166, 56, 21));
         },
         ezM = !e.gunluk && !e.sonsuz && ezeliBurada(e.id),
         bosslar = [...new Set([...e.waves.flatMap((q) => q.groups.filter((g) => g.boss).map((g) => g.enemy)), ...(ezM ? ["ezeli:" + ezM.tur] : [])])],
@@ -13078,7 +13106,7 @@ class _s extends Phaser.Scene {
                 (wt(st, 40), q >= y && st.setAlpha(0.6), k.add(st));
               }
               let pk = agacPuan(s);
-              if (pk > 0) (k.add(this.add.circle(-KW / 2 + 42, -KH / 2 + 120, 26, 1712922).setStrokeStyle(3, 10479754)), k.add(this.add.text(-KW / 2 + 42, -KH / 2 + 120, "+" + pk, { ...z(28, "#c8ffb0", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5)));
+              if (pk > 0) (k.add(this.add.circle(-KW / 2 + 42, -KH / 2 + 120, 26, 1320026).setStrokeStyle(3, 14200904)), k.add(this.add.text(-KW / 2 + 42, -KH / 2 + 120, "+" + pk, { ...z(28, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5)));
             }
             k.add(F(this, 0, KH / 2 - 60, iw + 10, 74, m("gel.dugme"), () => this.heroDetay(s), "stone", { size: 28 }));
             if (!n) k.setScale(0.96);
@@ -13087,7 +13115,7 @@ class _s extends Phaser.Scene {
       return (t(), e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
     });
   }
-  // Krallık Gücü: kaynaklara göre döküm ve örnek sıralama (demo: gerçek sıralama mağaza sürümünde Game Center / Google Play ile gelir)
+  // Krallık Gücü: kaynaklara göre döküm ve asalet unvanları (güç eşikleri)
   gucPanel() {
     this.openModal(() => {
       let PW = 1600,
@@ -13107,31 +13135,32 @@ class _s extends Phaser.Scene {
         let g = this.add.graphics();
         (g.lineStyle(1, 14200904, 0.25), g.lineBetween(LX, y + 30, LX + 600, y + 30), e.add(g));
       });
-      // örnek sıralama: oyuncunun çevresinde sabit (her gün aynı) örnek rakipler
+      // asalet unvanları: güç eşiklerine bağlı gerçek ilerleme; her yeni unvan bir kez elmas getirir
       let RX = 80,
-        AD = ["Mert", "Elif", "Kaan", "Zeynep", "Deniz", "Arda", "Selin", "Emre", "Defne", "Baran", "Ece", "Can", "Ada", "Kerem"],
-        tohum = [...gunTarih()].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7),
-        rnd = () => ((tohum = (tohum * 1103515245 + 12345) >>> 0) / 4294967296),
-        sira = Math.max(4, 260 - Math.floor(kg.toplam / 180)),
-        satir = [];
-      for (let q = -3; q <= 3; q++) {
-        if (q === 0) satir.push({ ad: P().kingdom || m("intro.kingdomDefault"), g: kg.toplam, ben: !0, s: sira });
-        else satir.push({ ad: AD.splice(Math.floor(rnd() * AD.length), 1)[0], g: Math.max(100, Math.round(kg.toplam - q * (120 + rnd() * 260))), s: sira + q });
+        ui = unvanNo(kg.toplam),
+        sv = P();
+      if (ui > (sv.unvanOdul ?? 0)) {
+        let kaz = (ui - (sv.unvanOdul ?? 0)) * UNVAN_ELMAS;
+        ((sv.unvanOdul = ui), (sv.diamonds += kaz), j(), this.time.delayedCall(500, () => this.toast(m("unvan.odul", { u: m("unvan." + ui), n: kaz }))), this.plakaYenile?.());
       }
-      e.add(this.add.text(RX, -PH / 2 + 150, G(m("guc.siralama")), { fontFamily: D, fontStyle: "700", fontSize: "24px", color: "#c9a24a" }).setLetterSpacing(3));
-      e.add(this.add.text(RX, -PH / 2 + 196, m("guc.demo"), { ...z(22, "#ff9a7a", "900") }).setOrigin(0, 0.5));
-      satir.forEach((q, i) => {
-        let y = -PH / 2 + 258 + i * 60,
+      e.add(this.add.text(RX, -PH / 2 + 150, G(m("unvan.baslik")), { fontFamily: D, fontStyle: "700", fontSize: "24px", color: "#c9a24a" }).setLetterSpacing(3));
+      let bas = Math.max(0, Math.min(UNVAN.length - 7, ui - 3));
+      UNVAN.slice(bas, bas + 7).forEach((esik, i) => {
+        let k = bas + i,
+          y = -PH / 2 + 232 + i * 62,
+          ben = k === ui,
+          gecti = k < ui,
           g = this.add.graphics();
-        if (q.ben) (g.fillStyle(3812898, 0.9), g.fillRoundedRect(RX - 10, y - 28, 620, 56, 10), g.lineStyle(3, 16766080, 1), g.strokeRoundedRect(RX - 10, y - 28, 620, 56, 10));
+        if (ben) (g.fillStyle(3812898, 0.9), g.fillRoundedRect(RX - 10, y - 28, 620, 56, 10), g.lineStyle(3, 16766080, 1), g.strokeRoundedRect(RX - 10, y - 28, 620, 56, 10));
+        else (g.lineStyle(1, 14200904, 0.22), g.lineBetween(RX, y + 30, RX + 600, y + 30));
         e.add(g);
-        e.add(this.add.text(RX + 20, y, String(q.s), z(26, q.ben ? "#ffe6a0" : "#c9c2ae", "900")).setOrigin(0, 0.5));
-        e.add(sigdir(this.add.text(RX + 110, y, q.ad, z(26, q.ben ? "#ffe6a0" : "#e9e1cc", "900")).setOrigin(0, 0.5), 300));
-        e.add(this.add.text(RX + 590, y, q.g.toLocaleString(Ue()), z(26, q.ben ? "#ffe6a0" : "#f4dc90", "900")).setOrigin(1, 0.5));
+        if (gecti || ben) e.add(muhur(this, RX + 28, y, 17));
+        else e.add(this.add.circle(RX + 28, y, 15).setStrokeStyle(2, 9074280, 0.8));
+        e.add(sigdir(this.add.text(RX + 70, y, m("unvan." + k), z(27, ben ? "#ffe6a0" : gecti ? "#e9e1cc" : "#8d8676", "900")).setOrigin(0, 0.5), 330));
+        e.add(this.add.text(RX + 590, y, esik.toLocaleString(Ue()), z(26, ben ? "#ffe6a0" : gecti ? "#c9c2ae" : "#8d8676", "900")).setOrigin(1, 0.5));
       });
-      let ust = satir[2];
-      e.add(sigdir(this.add.text(RX + 300, PH / 2 - 150, m("guc.hedef", { n: Math.max(1, ust.g - kg.toplam + 1).toLocaleString(Ue()), ad: ust.ad }), { ...z(24, "#9fd0ff", "900"), align: "center" }).setOrigin(0.5), 640));
-      e.add(this.add.text(RX + 300, PH / 2 - 118, m("guc.odul"), { ...z(22, "#b9b29e", "800"), align: "center", wordWrap: { width: 640, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
+      let son = UNVAN[ui + 1];
+      e.add(sigdir(this.add.text(RX + 300, PH / 2 - 112, son ? m("unvan.hedef", { u: m("unvan." + (ui + 1)), n: (son - kg.toplam).toLocaleString(Ue()), e: UNVAN_ELMAS }) : m("unvan.zirve"), { ...z(25, "#f2d98a", "900"), align: "center" }).setOrigin(0.5), 640));
       return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
     });
   }
