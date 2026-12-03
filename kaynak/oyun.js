@@ -4047,8 +4047,13 @@ function m(e, t) {
   if (t) for (let i in t) a = a.split("{" + i + "}").join(String(t[i]));
   return a;
 }
+// Türkçe büyük harfte yabancı özel isimler noktasız I ile yazılır (ALDRİC değil ALDRIC)
+var YABANCI_AD = ["Sir", "Aldric", "Ironshield", "Anvilfist", "Garrik", "Iskar", "Ravenseye"];
 function G(e) {
-  return e.toLocaleUpperCase(Ue() === "tr" ? "tr-TR" : "en-US");
+  if (Ue() !== "tr") return e.toLocaleUpperCase("en-US");
+  let t = e.toLocaleUpperCase("tr-TR");
+  for (let a of YABANCI_AD) t = t.split(a.toLocaleUpperCase("tr-TR")).join(a.toUpperCase());
+  return t;
 }
 var ke = null,
   Ee = { music: 0.6, sfx: 0.8, muted: !1 },
@@ -16471,7 +16476,7 @@ class Os extends Phaser.Scene {
       let sol = t.list[t.list.length - 1];
       sol.setScale(Math.min(1, (r * 0.2) / sol.width));
       let l = this.add
-        .text(O / 2 + r * 0.29, 2, m(e.def.nameKey).toUpperCase(), {
+        .text(O / 2 + r * 0.29, 2, G(m(e.def.nameKey)), {
           fontFamily: D,
           fontStyle: "900",
           fontSize: "40px",
@@ -17029,8 +17034,9 @@ class Os extends Phaser.Scene {
     if ((e.box?.destroy(), e.marker?.destroy(), (e.marker = null), e.i++, e.i >= e.steps.length)) return this.endTut();
     let t = e.steps[e.i],
       s = this.add.container(O / 2, w - 230),
-      a = ne(this, -300, -50, t.text, 560, 28),
-      i = Math.max(170, a.height + 86),
+      // metin portre çerçevesinden boşlukla başlar ve Atla düğmesine kadar uzanır
+      a = ne(this, -284, -50, t.text, 540, 30),
+      i = Math.max(176, a.height + 92),
       r = this.add.graphics();
     if (M("panel_kucuk")) (r.fillStyle(0, 0.5), r.fillRoundedRect(-466, -i / 2 + 8, 940, i, 20), s.add([r, us(this, 952, i + 12)]));
     else (r.fillStyle(0, 0.5), r.fillRoundedRect(-466, -i / 2 + 8, 940, i, 20), r.fillStyle(660528, 0.97), r.fillRoundedRect(-470, -i / 2, 940, i, 20), r.lineStyle(4, 14200904, 1), r.strokeRoundedRect(-470, -i / 2, 940, i, 20), s.add(r));
@@ -17038,8 +17044,8 @@ class Os extends Phaser.Scene {
     // konuşan: Sir Aldric (krallığın kalkanı, oyuncunun sağ kolu)
     (s.add(Ae(this, -385, 0, 58, "kahraman_aldric_portre", he.aldric.color ?? 9075298)),
       M("brf_kahraman_yuva_secili") && s.add(this.add.image(-385, 0, "brf_kahraman_yuva_secili").setScale((58 * 2) / 0.6 / this.textures.get("brf_kahraman_yuva_secili").getSourceImage().width)),
-      s.add(this.add.text(-300, -a.height / 2 - 18, G(m(he.aldric.nameKey)), { fontFamily: D, fontStyle: "700", fontSize: "24px", color: "#f4dc90" }).setOrigin(0, 0.5).setLetterSpacing(2)));
-    let n = F(this, 365, 0, 160, 68, m("common.skip"), () => this.endTut(), "stone", { size: 26 });
+      s.add(this.add.text(-284, -a.height / 2 - 18, G(m(he.aldric.nameKey)), { fontFamily: D, fontStyle: "700", fontSize: "26px", color: "#f4dc90" }).setOrigin(0, 0.5).setLetterSpacing(2)));
+    let n = F(this, 368, 0, 170, 72, m("common.skip"), () => this.endTut(), "stone", { size: 28 });
     if ((s.add(n), s.setAlpha(0), this.tweens.add({ targets: s, alpha: 1, duration: 200 }), (e.box = s), t.auto))
       this.time.delayedCall(t.auto * 1000, () => this.tut && this.tut.steps[this.tut.i] === t && this.nextTut());
     if (t.waitFor === "waveStarted") {
