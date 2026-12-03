@@ -2791,6 +2791,14 @@ function kutu(t, W, H, min = 20) {
   return t;
 }
 // harita sağ sütunu: madalyon başlığı gerekirse iki satıra sarılır, alt yazı başlığın hemen altına oturur (küçültme yerine)
+// harita sağ sütunu: üç madalyon üst çubuk ile alt menü arasına eşit aralıkla yerleşir (etiketler alttaki madalyona değmez)
+const SUTUN_K = 0.86;
+function sutunY(i) {
+  let ust = 168,
+    alt = w - 132,
+    h = (alt - ust) / 3;
+  return ust + h * i + 104 * SUTUN_K;
+}
 function sutunEtiket(ad, alt, y0, sig) {
   // tek satır: harf aralığı daraltılır, yine sığmazsa ölçeklenir (sütun dar, iki satır madalyona taşıyordu)
   ad.setOrigin(0.5, 0).setY(y0);
@@ -12439,8 +12447,8 @@ class _s extends Phaser.Scene {
   drawSandik() {
     let acik = (P().bestStars?.[1] ?? 0) > 0,
       x = T - Be - 140,
-      y = w - 822,
-      c = this.add.container(x, y).setDepth(61);
+      y = sutunY(0),
+      c = this.add.container(x, y).setDepth(61).setScale(SUTUN_K);
     this.sandikC = c;
     if (acik && M("z_isik")) {
       let isk = this.add.image(0, 0, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.6).setTint(10479871);
@@ -12459,13 +12467,13 @@ class _s extends Phaser.Scene {
       let fr = this.add.image(0, 0, "brf_madalyon_kule");
       (fr.setScale(126 / 0.72 / fr.width), fr.setY(-(0.538 - 0.5) * fr.displayHeight), acik || fr.setTint(8421504), c.add(fr));
     }
-    let ad = this.add.text(0, 92, G(m("sandik.ad")), { fontFamily: D, fontStyle: "700", fontSize: "19px", color: acik ? "#bfe0ff" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
-      alt = this.add.text(0, 116, "", z(17, "#9fd0ff", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0),
+    let ad = this.add.text(0, 92, G(m("sandik.ad")), { fontFamily: D, fontStyle: "700", fontSize: "26px", color: acik ? "#bfe0ff" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
+      alt = this.add.text(0, 116, "", z(24, "#9fd0ff", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0),
       yaz = () => {
         let r = reklamKayit(),
           gn = r.gunSandik ?? 0;
         alt.setText(!acik ? m("sandik.kilit") : gn < REKLAM.gunIlkCift ? m("sandik.cift", { n: REKLAM.gunIlkCift - gn }) : m("sandik.buyuk", { n: REKLAM.buyukSandikHer - ((r.sandikToplam ?? 0) % REKLAM.buyukSandikHer) }));
-        sutunEtiket(ad, alt, 76, Math.min(250, 2 * (Be + 140) - 20));
+        sutunEtiket(ad, alt, 76, Math.min(290, (2 * (Be + 140) - 20) / SUTUN_K));
       };
     (yaz(), c.add([ad, alt]));
     if (acik) this.tweens.add({ targets: c, scale: 1.04, duration: 1200, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
@@ -12541,8 +12549,8 @@ class _s extends Phaser.Scene {
       bitti = gunlukBitti(),
       g0 = gunluk(),
       x = T - Be - 140,
-      y = w - 590,
-      c = this.add.container(x, y).setDepth(61);
+      y = sutunY(1),
+      c = this.add.container(x, y).setDepth(61).setScale(SUTUN_K);
     if (acik && !bitti && M("z_isik")) {
       let isk = this.add.image(0, 0, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.75).setTint(16760960);
       (isk.setScale(240 / isk.width), c.add(isk), this.tweens.add({ targets: isk, angle: -360, duration: 14000, repeat: -1 }));
@@ -12558,9 +12566,9 @@ class _s extends Phaser.Scene {
       (fr.setScale(142 / 0.72 / fr.width), fr.setY(-(0.538 - 0.5) * fr.displayHeight), acik || fr.setTint(8421504), c.add(fr));
     }
     if (bitti) c.add(muhur(this, 44, 42, 22));
-    let ad = this.add.text(0, 118, G(m("daily.kisa")), { fontFamily: D, fontStyle: "700", fontSize: "24px", color: acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
-      alt = this.add.text(0, 144, !acik ? m("daily.locked") : bitti ? m("daily.done") : m("daily.k." + g0.kural), z(18, bitti ? "#f2d98a" : acik ? "#ffcf7a" : "#8d8676", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0);
-    sutunEtiket(ad, alt, 100, Math.min(250, 2 * (Be + 140) - 20));
+    let ad = this.add.text(0, 118, G(m("daily.kisa")), { fontFamily: D, fontStyle: "700", fontSize: "26px", color: acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
+      alt = this.add.text(0, 144, !acik ? m("daily.locked") : bitti ? m("daily.done") : m("daily.k." + g0.kural), z(24, bitti ? "#f2d98a" : acik ? "#ffcf7a" : "#8d8676", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0);
+    sutunEtiket(ad, alt, 100, Math.min(290, (2 * (Be + 140) - 20) / SUTUN_K));
     c.add([ad, alt]);
     if (acik && !bitti) this.tweens.add({ targets: c, scale: 1.04, duration: 1100, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
     let zn = this.add.zone(0, 42, 180, 240).setInteractive({ useHandCursor: !0 });
@@ -12576,8 +12584,8 @@ class _s extends Phaser.Scene {
   drawSonsuz() {
     let acik = sonsuzAcik(),
       x = T - Be - 140,
-      y = w - 318,
-      c = this.add.container(x, y).setDepth(61);
+      y = sutunY(2),
+      c = this.add.container(x, y).setDepth(61).setScale(SUTUN_K);
     if (acik && M("z_isik")) {
       let isk = this.add.image(0, 0, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.75);
       (isk.setScale(250 / isk.width), c.add(isk), this.tweens.add({ targets: isk, angle: 360, duration: 16000, repeat: -1 }));
@@ -12592,9 +12600,9 @@ class _s extends Phaser.Scene {
       let fr = this.add.image(0, 0, "brf_madalyon_kule");
       (fr.setScale(150 / 0.72 / fr.width), fr.setY(-(0.538 - 0.5) * fr.displayHeight), acik || fr.setTint(8421504), c.add(fr));
     }
-    let ad = this.add.text(0, 118, G(m("map.endless")), { fontFamily: D, fontStyle: "700", fontSize: "22px", color: acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
-      alt = this.add.text(0, 146, acik ? m("map.endlessRecord", { n: P().sonsuzRekor ?? 0 }) : m("map.endlessLocked"), z(18, acik ? "#cfc6ae" : "#8d8676", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0);
-    sutunEtiket(ad, alt, 100, Math.min(250, 2 * (Be + 140) - 20));
+    let ad = this.add.text(0, 118, G(m("map.endless")), { fontFamily: D, fontStyle: "700", fontSize: "26px", color: acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
+      alt = this.add.text(0, 146, acik ? m("map.endlessRecord", { n: P().sonsuzRekor ?? 0 }) : m("map.endlessLocked"), z(24, acik ? "#cfc6ae" : "#8d8676", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0);
+    sutunEtiket(ad, alt, 100, Math.min(290, (2 * (Be + 140) - 20) / SUTUN_K));
     c.add([ad, alt]);
     if (acik) this.tweens.add({ targets: c, scale: 1.04, duration: 1300, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
     let zn = this.add.zone(0, 42, 180, 240).setInteractive({ useHandCursor: !0 });
@@ -12625,7 +12633,8 @@ class _s extends Phaser.Scene {
       this.altDugme.push({ x: h, y: w - 72, w: s[d], h: 104 });
       ((r += s[d] + a),
         F(this, h, w - 72, s[d], 104, o, () => !this.modal.length && l(), "stone", {
-          icon: n,
+          // uzun adda simge kalkar, yazı küçülmeden sığar
+          icon: o.length > 11 ? void 0 : n,
           size: 30,
         }).setDepth(61));
     });

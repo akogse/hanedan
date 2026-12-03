@@ -26,7 +26,7 @@ async def main():
      ("kulebilgi","(()=>{const h="+H+";h.hideStrip&&h.hideStrip();const b="+B+";b.placeTower(0,'archer',3,void 0,!0);h.towerInfo(b.towers[0]);return 1})()",1200),
      ("dalga","(()=>{const h="+H+";h.closeInfo();const b="+B+";b.startNextWave();return 1})()",3000),
      ("zincir","(()=>{const h="+H+";h.zincirGoster({n:10,altin:25});return 1})()",400),
-     ("boss","(()=>{const h="+H+";h.showBoss(Te.iskar);return 1})()",1800),
+     ("boss","(()=>{const h="+H+";h.showBoss({def:Te.iskar,hp:100,maxHp:100,alive:true});return 1})()",1800),
      ("duraklat","(()=>{const h="+H+";h.openPause();return 1})()",1200),
      ("ikinci","(()=>{const h="+H+";h.modalKapat&&h.modalKapat();h.modalOpen=!1;h.pauseC&&h.pauseC.destroy();h.children.list.filter(o=>o.depth>=50&&o.type==='Container').forEach(o=>o.destroy());const b="+B+";b.paused=!1;h.ikinciSansSor(()=>{});return 1})()",1500),
      ("zafer","(()=>{const g=window.__g;window.__g.scene.getScene('Hud').children.list.filter(o=>o.depth>=50).forEach(o=>o.destroy());const b="+B+";const h="+H+";b.ended=true;h.endSequence({victory:true,stars:3,hpPct:66,stageId:20,rapor:{puan:9120,once:8000,yeni:true,kule:{id:'archer',n:42},zMax:17,enAz:{dalga:5,yuzde:66}},meydan:220});return 1})()",14000),
@@ -36,10 +36,11 @@ async def main():
         try: await pg.evaluate("()=>{"+js+"}")
         except Exception as e: print(ad,"HATA",str(e)[:200])
       if ad=="hud2":
-        for _ in range(8): await pg.mouse.click(872,78); await pg.wait_for_timeout(400)
+        for _ in range(8): await pg.mouse.click(int(os.environ.get("VW","932"))-60,78); await pg.wait_for_timeout(400)
         await pg.wait_for_timeout(1500)
       if ad=="yenilgi":
-        for _ in range(8): await pg.mouse.click(872,78); await pg.wait_for_timeout(400)
+        for _ in range(8): await pg.mouse.click(int(os.environ.get("VW","932"))-60,78); await pg.wait_for_timeout(400)
+        for _ in range(8): await pg.mouse.click(300,300); await pg.wait_for_timeout(300)
         await pg.evaluate("()=>{const b="+B+";const h="+H+";b.ended=true;h.endSequence({victory:false,stars:0,hpPct:0,stageId:12,rapor:{puan:0,kalan:12,sonDalga:true,tehdit:'armoredBandit'}});}")
         await pg.wait_for_timeout(9000)
       await pg.wait_for_timeout(bek)

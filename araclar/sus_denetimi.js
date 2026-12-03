@@ -89,6 +89,27 @@ window.susDenetle = function (keys, secenek = {}) {
         if (bin > 6) out.push(`[${sc.scene.key}] BINIYOR ${a.key} × ${b.key} ~${bin * 9}px²`);
         else if (yakin > 3) out.push(`[${sc.scene.key}] DEGIYOR ${a.key} × ${b.key} (boşluk < ${BOSLUK}px)`);
       }
+    // 2b) yazı başka bir öğenin simgesinin/madalyonunun altında ya da üstünde (farklı kap): ad, komşu düğüme biniyor
+    const yazilar = [];
+    const yg = (o) => {
+      if (!o || !o.visible || (o.alpha ?? 1) < 0.25) return;
+      if (o.type === "Text" && o.text && o.text.trim() && o.text !== "✓") {
+        const b = o.getBounds(), p = ekran(b.x, b.y);
+        yazilar.push({ o, t: o.text.replace(/\n/g, " ").slice(0, 30), x: p.x, y: p.y, w: b.width * cam.zoom, h: b.height * cam.zoom });
+      }
+      if (o.list) for (const c of o.list) yg(c);
+    };
+    for (const o of kokler) if (!(sc.scene.key === "Map" && !pencereAcik && !(o.depth >= 50)) && (o.depth ?? 0) >= ortu) yg(o);
+    const kucukler = gorseller.filter((r) => !r.o.mask && r.w <= 260 && r.h <= 260 && r.w >= 40 && !/parcacik|isik|golge|yildiz|sikke|ikon_hazine|ikon_elmas/.test(r.key));
+    for (const t of yazilar)
+      for (const r of kucukler) {
+        if (r.o.parentContainer === t.o.parentContainer) continue;
+        const ix = Math.min(t.x + t.w, r.x + r.w) - Math.max(t.x, r.x), iy = Math.min(t.y + t.h, r.y + r.h) - Math.max(t.y, r.y);
+        if (ix <= 4 || iy <= 4) continue;
+        let n = 0, top = 0;
+        for (let x = Math.max(t.x, r.x); x < Math.min(t.x + t.w, r.x + r.w); x += 3) for (let y = Math.max(t.y, r.y); y < Math.min(t.y + t.h, r.y + r.h); y += 3) (top++, opak(r, x, y) && n++);
+        if (n * 9 > t.w * t.h * 0.12) out.push(`[${sc.scene.key}] YAZI-GORSEL "${t.t}" × ${r.key}`);
+      }
     // 3) karartmanın üstünde kalan pencere dışı öğeler
     if (karartma && secenek.pencere) {
       const ust = sc.children.list.filter((o) => o !== karartma && o.visible && (o.alpha ?? 1) > 0.25 && (o.depth > karartma.depth || (o.depth === karartma.depth && sc.children.list.indexOf(o) > sc.children.list.indexOf(karartma))));

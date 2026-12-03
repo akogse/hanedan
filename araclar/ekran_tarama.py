@@ -26,7 +26,7 @@ async def main():
      ("kahraman",M+".heroPanel()",3500),("kahdetay",M+".heroDetay('aldric')",2000),
      ("emanet",M+".sanSalonu('emanet')",2000),("run",M+".sanSalonu('run')",2000),("usta",M+".sanSalonu('usta')",2000),("basarim",M+".sanSalonu('basarim')",2000),
      ("magaza",M+".magaza()",2500),("magaza2",M+".magaza('elmas')",2000),("ayarlar",M+".settings()",1500),("tac",M+".tacAgaci()",2500),
-     ("vaka",M+".vakayiname(1)",3500),("vakadonus",M+".vakayiname(4)",2500),("mektup",M+".vakayiname('m1')",2500),("guc",M+".gucPanel()",2000),("tacdal",M+".tacAgaci()",2500,(290,125)),("tacdal2",M+".tacAgaci()",2500,(760,165))]
+     ("vaka",M+".vakayiname(1)",3500),("vakadonus",M+".vakayiname(4)",2500),("mektup",M+".vakayiname('m1')",2500),("guc",M+".gucPanel()",2000),("tacdal",M+".tacAgaci()",2500,(int(os.environ.get("VW","932"))*0.1,140)),("tacdal2",M+".tacAgaci()",2500,(760,165))]
     for ad,js,bek,*tik in ekr:
       if only and ad not in only and ad!="harita": continue
       try:
