@@ -3404,9 +3404,13 @@ var $t = {
   "usta.altin": "Altın Ustalık",
   "usta.efsane": "Efsane Ustalık",
   "usta.atladi": "{k}: {d}!",
-  "usta.alt": "Kuleler öldürdükçe ustalaşır: her kademe o kule türüne hasar katar, Altın ve Efsane birer rün yuvası açar.",
+  "usta.alt": "Kuleler öldürdükçe ustalaşır: her kademe hasar katar, Altın ve Efsane kademeleri birer rün yuvası açar.",
   "usta.satir": "{n} düşman · hasar +%{p}",
   "usta.sonraki": "Sonraki: {n}",
+  "usta.hasar": "hasar +%{p}",
+  "usta.yok": "Henüz kademe yok",
+  "usta.ilerle": "{a} / {b} düşman",
+  "usta.tavan": "{a} düşman · en üst kademe",
   "usta.yuva3": "Altın ustalıkta",
   "usta.yuva4": "Efsane ustalıkta",
   "glory.runes": "Rünler",
@@ -4484,9 +4488,13 @@ var Ls = {
   "usta.altin": "Gold Mastery",
   "usta.efsane": "Legend Mastery",
   "usta.atladi": "{k}: {d}!",
-  "usta.alt": "Towers master their craft by slaying: each tier adds damage to that tower type, and Gold and Legend each open a rune slot.",
+  "usta.alt": "Towers grow masterful with every kill: each tier adds damage, and Gold and Legend tiers each open a rune slot.",
   "usta.satir": "{n} foes · damage +{p}%",
   "usta.sonraki": "Next: {n}",
+  "usta.hasar": "damage +{p}%",
+  "usta.yok": "No rank yet",
+  "usta.ilerle": "{a} / {b} foes",
+  "usta.tavan": "{a} foes · top rank",
   "usta.yuva3": "At Gold mastery",
   "usta.yuva4": "At Legend mastery",
   "glory.runes": "Runes",
@@ -13617,24 +13625,27 @@ class _s extends Phaser.Scene {
         ustaCiz = () => {
           let kl = Object.keys(oe).filter((k) => oe[k].implemented && k !== "mine"),
             sv = P();
-          ic.add(sigdir(this.add.text(0, -PH / 2 + 150, m("usta.alt"), z(24, "#c9c2ae", "800")).setOrigin(0.5), PW - 200));
+          ic.add(kutu(this.add.text(0, -PH / 2 + 136, m("usta.alt"), { ...z(24, "#c9c2ae", "800"), align: "center" }).setOrigin(0.5, 0), PW - 260, 64, 21));
+          // her kule: simge (kademe rozeti köşesinde), ad, kademe ve hasar, altında ilerleme çubuğu ve sayı
           kl.forEach((k, q) => {
-            let x = -PW / 2 + 130 + (q % 3) * 520,
-              y = -PH / 2 + 250 + Math.floor(q / 3) * 140,
+            let x = -PW / 2 + 140 + (q % 3) * 520,
+              y = -PH / 2 + 300 + Math.floor(q / 3) * 176,
               n = sv.ustalik?.[k] ?? 0,
               kd = ustaKademe(k),
               son = USTA_ESIK[kd] ?? null,
               onc = kd ? USTA_ESIK[kd - 1] : 0;
-            ic.add(wt(C(this, x, y, ii[k], 1), 92));
+            ic.add(wt(C(this, x, y, ii[k], 1), 100));
             let ak = "usta_" + USTA_AD[kd];
-            if (kd && M(ak)) ic.add(wt(C(this, x + 42, y + 34, ak, 1), 52));
-            ic.add(sigdir(this.add.text(x + 66, y - 40, m(oe[k].nameKey), z(24, "#f4dc90", "900")).setOrigin(0, 0.5), 380));
-            ic.add(sigdir(this.add.text(x + 66, y - 4, (kd ? m("usta." + USTA_AD[kd]) + " · " : "") + m("usta.satir", { n: n.toLocaleString(Ue()), p: Math.round((USTA_CARP[kd] - 1) * 100) }), z(22, kd >= 4 ? "#c9a0ff" : "#e9e1cc", "800")).setOrigin(0, 0.5), 380));
+            if (kd && M(ak)) ic.add(wt(C(this, x - 38, y + 40, ak, 1), 54));
+            ic.add(sigdir(this.add.text(x + 70, y - 42, m(oe[k].nameKey), z(26, "#f4dc90", "900")).setOrigin(0, 0.5), 370));
+            ic.add(sigdir(this.add.text(x + 70, y - 8, kd ? m("usta." + USTA_AD[kd]) + " · " + m("usta.hasar", { p: Math.round((USTA_CARP[kd] - 1) * 100) }) : m("usta.yok"), z(23, kd >= 4 ? "#c9a0ff" : kd ? "#e9e1cc" : "#8d8676", "800")).setOrigin(0, 0.5), 370));
             let g = this.add.graphics(),
-              BW = 360,
+              BW = 370,
               oran = son ? (n - onc) / (son - onc) : 1;
-            (g.fillStyle(0, 0.6), g.fillRoundedRect(x + 66, y + 24, BW, 18, 9), g.fillStyle(kd >= 4 ? 10510591 : 14200904, 1), g.fillRoundedRect(x + 66, y + 24, Math.max(18, BW * Math.min(1, oran)), 18, 9), ic.add(g));
-            if (son) ic.add(this.add.text(x + 66 + BW, y + 56, m("usta.sonraki", { n: son.toLocaleString(Ue()) }), z(22, "#b9b29e", "800")).setOrigin(1, 0.5));
+            (g.fillStyle(0, 0.6), g.fillRoundedRect(x + 70, y + 20, BW, 18, 9), g.lineStyle(1.5, 14200904, 0.5), g.strokeRoundedRect(x + 70, y + 20, BW, 18, 9));
+            if (oran > 0) (g.fillStyle(kd >= 4 ? 10510591 : 14200904, 1), g.fillRoundedRect(x + 70, y + 20, Math.max(18, BW * Math.min(1, oran)), 18, 9));
+            ic.add(g);
+            ic.add(this.add.text(x + 70 + BW, y + 58, son ? m("usta.ilerle", { a: n.toLocaleString(Ue()), b: son.toLocaleString(Ue()) }) : m("usta.tavan", { a: n.toLocaleString(Ue()) }), z(22, "#b9b29e", "800")).setOrigin(1, 0.5));
           });
         },
         basarimCiz = () => {
