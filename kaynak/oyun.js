@@ -17576,13 +17576,18 @@ class Rs extends Phaser.Scene {
   sonDarbe(e) {
     if (this.sonDarbeV || this.castleHp <= 0) return;
     this.sonDarbeV = !0;
+    // kamera efektleri ease adını metin olarak tanımıyor ("this.ease is not a function" hatası): fonksiyon verilir
     let c = this.cameras.main,
       z0 = c.zoom,
-      t0 = this.tweens.timeScale;
-    ((this.tweens.timeScale = 0.3), c.zoomTo(z0 * 1.07, 500, "Sine.Out"), c.pan(e.x, e.y - 40, 500, "Sine.Out"));
+      mx = c.midPoint.x,
+      my = c.midPoint.y,
+      t0 = this.tweens.timeScale,
+      E = Phaser.Math.Easing.Sine;
+    ((this.tweens.timeScale = 0.3), c.zoomTo(z0 * 1.07, 500, E.Out), c.pan(e.x, e.y - 40, 500, E.Out));
     setTimeout(() => {
       if (!this.scene.isActive()) return;
-      ((this.tweens.timeScale = t0), c.zoomTo(z0, 400, "Sine.InOut"));
+      // geri yaklaşırken kamera da eski merkezine döner (sonuç ekranının arkasında harita kaymış kalmasın)
+      ((this.tweens.timeScale = t0), c.zoomTo(z0, 400, E.InOut, !0), c.pan(mx, my, 400, E.InOut, !0));
     }, 1100);
   }
   // kalan düşman (yenilgide "zafere N düşman kalmıştı")
@@ -18832,9 +18837,9 @@ class Os extends Phaser.Scene {
     KUC(m("rapor.kahraman"), Y);
     if (ra.kule) {
       let ik = ii[ra.kule.id];
-      M(ik) && c.add(wt(C(this, -gen / 2 + 92, Y + 62, ik, 1), 84));
-      (c.add(sigdir(this.add.text(-gen / 2 + 150, Y + 46, m(oe[ra.kule.id].nameKey), { ...z(26, "#f2ead6", "900") }).setOrigin(0, 0.5), gen - 190)),
-        c.add(this.add.text(-gen / 2 + 150, Y + 82, m("rapor.dusman", { n: ra.kule.n }), z(24, "#f4dc90", "800")).setOrigin(0, 0.5)));
+      M(ik) && c.add(wt(C(this, -gen / 2 + 92, Y + 70, ik, 1), 72));
+      (c.add(sigdir(this.add.text(-gen / 2 + 150, Y + 50, m(oe[ra.kule.id].nameKey), { ...z(26, "#f2ead6", "900") }).setOrigin(0, 0.5), gen - 190)),
+        c.add(this.add.text(-gen / 2 + 150, Y + 86, m("rapor.dusman", { n: ra.kule.n }), z(24, "#f4dc90", "800")).setOrigin(0, 0.5)));
     } else c.add(this.add.text(0, Y + 60, "—", z(26, "#c9c2ae", "800")).setOrigin(0.5));
     Y += 136;
     KUC(m("rapor.zincir"), Y);
@@ -19712,11 +19717,12 @@ class Os extends Phaser.Scene {
     this.textures.exists(kh) ? koy() : sayfaIste(this, [kh], koy);
     let sk = zafer ? "z_zafer_sancagi" : "z_yenilgi_sancagi",
       ra = this.sonRapor;
-    if (zafer && ra) {
-      let gen = Math.min(470, yan * 1.75 - 20),
-        sc = Math.min(1, (w - 40) / 640);
-      this.raporPanel(O / 2 + 560 * k + 10 + (gen * sc) / 2, w / 2 + 20, gen, ra).setScale(sc);
-    } else if (M(sk)) {
+    // rapor paneli çerçevesiyle birlikte sağdaki boşluğa sığmalı (16:9'da sağdan kesiliyordu); sığmıyorsa puan ortadaki satırda gösterilir
+    let sc = Math.min(1, (w - 40) / 640),
+      gen = Math.min(470, (yan - 46) / sc);
+    if (zafer && ra && gen >= 340) this.raporPanel(O / 2 + 560 * k + 14 + (gen * sc) / 2, w / 2 + 20, gen, ra).setScale(sc);
+    else if (zafer && ra) return !1;
+    else if (M(sk)) {
       let sn = this.add.image(O / 2 + 560 * k + yan * 0.5, 16, sk).setOrigin(0.5, 0.02).setDepth(1.5).setFlipX(!0);
       (sn.setScale(Math.min(Math.min(w * 0.78, yan * 1.9, sn.height * 1.7) / sn.height, (2 * (O + Be - sn.x) - 24) / sn.width)), sn.setAlpha(0), this.tweens.add({ targets: sn, alpha: 1, duration: 700, delay: 300 }));
       this.tweens.add({ targets: sn, angle: { from: -1.5, to: 1.5 }, duration: zafer ? 2200 : 4000, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
@@ -19778,7 +19784,7 @@ class Os extends Phaser.Scene {
       if (eski > 0) o.add(this.add.text(0, 110, m("end.rekorEski", { n: eski }), z(22, "#b9b29e", "800")).setOrigin(0.5));
     } else o.add(this.add.text(0, 70, m("end.rekor", { n: eski }), z(26, "#e9e1cc", "800")).setOrigin(0.5));
     o.add(this.add.text(0, 150, m("end.olduruldu", { n: this.b.kills }) + "   ·   " + m("end.heroXp", { hero: m(he[s].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0], n: xp }), z(22, "#9fd0ff", "800")).setOrigin(0.5));
-    (o.add(F(this, -170, 272, 300, 96, m("end.retry"), () => this.restart(), "stone")), o.add(F(this, 170, 272, 300, 96, m("end.map"), () => this.b.scene.start("Map"), "stone")));
+    (o.add(F(this, -170, 272, 300, 76, m("end.retry"), () => this.restart(), "stone")), o.add(F(this, 170, 272, 300, 76, m("end.map"), () => this.b.scene.start("Map"), "stone")));
     (o.setScale(0.7), this.tweens.add({ targets: o, scale: 1, duration: 260, ease: "Back.Out" }));
     this.time.delayedCall(2600, () => basarimKontrol(this, {}));
   }
@@ -19971,7 +19977,7 @@ class Os extends Phaser.Scene {
       let CX = -270,
         CY = d ? 128 : 60,
         bs = KUC(this.b.gunluk ? m("daily.title") : n.length ? m("end.rewards") : m("end.replayReward"));
-      (bs.setPosition(CX, CY - 122), o.add(bs));
+      (bs.setPosition(CX, CY - 110), o.add(bs), bir.length || bs.setVisible(!1));
       let NK = Math.min(bir.length, 4),
         KA = NK > 3 ? 138 : 168;
       bir.slice(0, NK).forEach((g, k) => {
@@ -20088,12 +20094,12 @@ class Os extends Phaser.Scene {
     let hb = e.victory && hzToplam > 0,
       git = (fn) => () => (e.victory ? gecisReklami(this, fn) : fn());
     if (hb) {
-      (o.add(F(this, u ? -432 : -330, BYB, 180, 96, m("end.retry"), git(() => this.restart()), "stone")),
-        o.add(F(this, u ? -237 : -100, BYB, 180, 96, m("end.map"), git(() => this.b.scene.start("Map")), "stone")));
+      (o.add(F(this, u ? -432 : -330, BYB, 180, 74, m("end.retry"), git(() => this.restart()), "stone")),
+        o.add(F(this, u ? -237 : -100, BYB, 180, 74, m("end.map"), git(() => this.b.scene.start("Map")), "stone")));
       ganimetHabercisi(this, o, u ? 25 : 200, BYB, e, hzToplam, hzYazi, ok);
     } else
-      (o.add(F(this, u ? -380 : -180, BYB, 280, 96, m("end.retry"), git(() => this.restart()), "stone")),
-        o.add(F(this, u ? -80 : 180, BYB, 280, 96, m("end.map"), git(() => this.b.scene.start("Map")), "stone")));
+      (o.add(F(this, u ? -380 : -180, BYB, 280, 74, m("end.retry"), git(() => this.restart()), "stone")),
+        o.add(F(this, u ? -80 : 180, BYB, 280, 74, m("end.map"), git(() => this.b.scene.start("Map")), "stone")));
     if (u) {
       let sd = savasDugmesi(this, hb ? 368 : 300, BYB - 6, hb ? 360 : 400, m("end.next"), git(() => this.b.scene.start("Battle", { stageId: h.id })));
       (o.add(sd), this.tweens.add({ targets: sd, scale: 1.035, duration: 900, yoyo: !0, repeat: -1, ease: "Sine.InOut", delay: 2200 }));
@@ -20206,7 +20212,7 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
     x,
     y,
     280,
-    96,
+    74,
     m("reklam.katla", { n: kat }),
     async () => {
       if (mesgul) return;
