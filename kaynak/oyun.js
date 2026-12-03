@@ -2419,39 +2419,9 @@ var KUCUK = {
 };
 var KUCUKG = {
   asker: ["assets/k/asker.webp", 439, 780],
-  basarim_bin_dusman: ["assets/k/basarim_bin_dusman.webp", 256, 213],
-  basarim_boss_avcisi: ["assets/k/basarim_boss_avcisi.webp", 256, 256],
-  basarim_dal_ustasi: ["assets/k/basarim_dal_ustasi.webp", 256, 255],
-  basarim_hayatta_kal: ["assets/k/basarim_hayatta_kal.webp", 256, 249],
-  basarim_hizli: ["assets/k/basarim_hizli.webp", 256, 256],
-  basarim_ilk_zafer: ["assets/k/basarim_ilk_zafer.webp", 256, 255],
-  basarim_kahraman: ["assets/k/basarim_kahraman.webp", 256, 256],
-  basarim_kombo: ["assets/k/basarim_kombo.webp", 255, 256],
-  basarim_kusursuz: ["assets/k/basarim_kusursuz.webp", 215, 256],
-  basarim_tam_yildiz: ["assets/k/basarim_tam_yildiz.webp", 256, 255],
-  basarim_yuz_kule: ["assets/k/basarim_yuz_kule.webp", 256, 256],
-  basarim_zengin: ["assets/k/basarim_zengin.webp", 256, 251],
   boss_kemik_krali: ["assets/k/boss_kemik_krali.webp", 780, 671],
   boss_seridi: ["assets/k/boss_seridi.webp", 1036, 317],
-  brf_baslik_kurdelesi: ["assets/k/brf_baslik_kurdelesi.webp", 900, 150],
-  brf_brifing_harita_cercevesi: ["assets/k/brf_brifing_harita_cercevesi.webp", 1400, 858],
-  brf_dugme_savas: ["assets/k/brf_dugme_savas.webp", 1000, 300],
-  brf_kahraman_yuva: ["assets/k/brf_kahraman_yuva.webp", 400, 400],
-  brf_madalyon_dusman: ["assets/k/brf_madalyon_dusman.webp", 396, 400],
-  brf_seviye_rozeti: ["assets/k/brf_seviye_rozeti.webp", 109, 128],
-  brf_susleme_ayirici: ["assets/k/brf_susleme_ayirici.webp", 1400, 88],
-  buyu_anvilStrike: ["assets/k/buyu_anvilStrike.webp", 256, 256],
-  buyu_elementStorm: ["assets/k/buyu_elementStorm.webp", 256, 256],
-  buyu_forgeFire: ["assets/k/buyu_forgeFire.webp", 256, 256],
-  buyu_huntersMark: ["assets/k/buyu_huntersMark.webp", 256, 256],
-  buyu_meteor: ["assets/k/buyu_meteor.webp", 256, 256],
-  buyu_ravenSwarm: ["assets/k/buyu_ravenSwarm.webp", 256, 256],
-  buyu_royalGuard: ["assets/k/buyu_royalGuard.webp", 256, 256],
-  buyu_shieldWall: ["assets/k/buyu_shieldWall.webp", 256, 256],
-  dugme_ana: ["assets/k/dugme_ana.webp", 1024, 248],
-  dugme_ikincil: ["assets/k/dugme_ikincil.webp", 1024, 301],
   dugme_kapat: ["assets/k/dugme_kapat.webp", 1017, 1024],
-  dugme_tehlike: ["assets/k/dugme_tehlike.webp", 1024, 295],
   dugme_yuvarlak: ["assets/k/dugme_yuvarlak.webp", 998, 1024],
   dusman_goblin: ["assets/k/dusman_goblin.webp", 524, 426],
   dusman_hayalet: ["assets/k/dusman_hayalet.webp", 524, 505],
@@ -2459,7 +2429,6 @@ var KUCUKG = {
   dusman_iskelet: ["assets/k/dusman_iskelet.webp", 505, 524],
   dusman_kuzgun: ["assets/k/dusman_kuzgun.webp", 524, 289],
   dusman_varhol_sovalyesi: ["assets/k/dusman_varhol_sovalyesi.webp", 445, 524],
-  efekt_alev_dili: ["assets/k/efekt_alev_dili.webp", 128, 157],
   emanet_buz_taci: ["assets/k/emanet_buz_taci.webp", 256, 205],
   emanet_ejder_kalbi: ["assets/k/emanet_ejder_kalbi.webp", 228, 256],
   emanet_garrik_baltasi: ["assets/k/emanet_garrik_baltasi.webp", 165, 256],
@@ -2469,87 +2438,25 @@ var KUCUKG = {
   emanet_kurt_disi: ["assets/k/emanet_kurt_disi.webp", 255, 256],
   emanet_kuzgun_tuyu: ["assets/k/emanet_kuzgun_tuyu.webp", 215, 256],
   harita_bayragi: ["assets/k/harita_bayragi.webp", 441, 1024],
-  harita_cag2: ["assets/k/harita_cag2.webp", 3840, 2160],
   hud_buyu_cercevesi: ["assets/k/hud_buyu_cercevesi.webp", 1017, 1024],
   hud_kahraman_cercevesi: ["assets/k/hud_kahraman_cercevesi.webp", 1024, 1009],
-  ikon_altin: ["assets/k/ikon_altin.webp", 256, 231],
-  ikon_bilgi: ["assets/k/ikon_bilgi.webp", 254, 256],
-  ikon_can: ["assets/k/ikon_can.webp", 248, 256],
-  ikon_dalga: ["assets/k/ikon_dalga.webp", 251, 256],
-  ikon_disli: ["assets/k/ikon_disli.webp", 256, 248],
-  ikon_duraklat: ["assets/k/ikon_duraklat.webp", 173, 256],
-  ikon_elmas: ["assets/k/ikon_elmas.webp", 253, 256],
-  ikon_hazine: ["assets/k/ikon_hazine.webp", 256, 244],
-  ikon_hiz: ["assets/k/ikon_hiz.webp", 256, 233],
-  ikon_kalkan: ["assets/k/ikon_kalkan.webp", 198, 256],
-  ikon_kilic: ["assets/k/ikon_kilic.webp", 143, 256],
-  ikon_kitap: ["assets/k/ikon_kitap.webp", 232, 256],
-  ikon_sat: ["assets/k/ikon_sat.webp", 239, 256],
-  ikon_tac: ["assets/k/ikon_tac.webp", 256, 226],
-  ikon_yildiz_hud: ["assets/k/ikon_yildiz_hud.webp", 256, 256],
   ipucu_balonu: ["assets/k/ipucu_balonu.webp", 1024, 235],
-  kahraman_aldric: ["assets/k/kahraman_aldric.webp", 811, 1036],
-  kahraman_sarya: ["assets/k/kahraman_sarya.webp", 676, 1036],
-  kahraman_sarya_portre: ["assets/k/kahraman_sarya_portre.webp", 512, 498],
-  kahraman_thorgar: ["assets/k/kahraman_thorgar.webp", 769, 1036],
-  kahraman_thorgar_portre: ["assets/k/kahraman_thorgar_portre.webp", 512, 489],
-  kahraman_velmora: ["assets/k/kahraman_velmora.webp", 717, 1036],
-  kahraman_velmora_portre: ["assets/k/kahraman_velmora_portre.webp", 512, 502],
   kare_yuva: ["assets/k/kare_yuva.webp", 1024, 958],
   kh_anahtar_topuz: ["assets/k/kh_anahtar_topuz.webp", 119, 128],
-  kh_anahtar_yatak: ["assets/k/kh_anahtar_yatak.webp", 400, 169],
-  kh_rol_buyu: ["assets/k/kh_rol_buyu.webp", 127, 128],
-  kh_rol_destek: ["assets/k/kh_rol_destek.webp", 127, 128],
-  kh_rol_menzil: ["assets/k/kh_rol_menzil.webp", 127, 128],
-  kh_rol_tank: ["assets/k/kh_rol_tank.webp", 127, 128],
   kimlik_commander: ["assets/k/kimlik_commander.webp", 1086, 1448],
   kimlik_exiledHeir: ["assets/k/kimlik_exiledHeir.webp", 1086, 1448],
   kimlik_youngRuler: ["assets/k/kimlik_youngRuler.webp", 1086, 1448],
-  kule_ayaz_3: ["assets/k/kule_ayaz_3.webp", 601, 768],
-  kule_balista_3: ["assets/k/kule_balista_3.webp", 768, 546],
-  kule_ejder_3: ["assets/k/kule_ejder_3.webp", 621, 768],
-  kule_firtina_1: ["assets/k/kule_firtina_1.webp", 425, 768],
-  kule_gozcu_3: ["assets/k/kule_gozcu_3.webp", 481, 768],
-  kule_gozcu_dal_keskin: ["assets/k/kule_gozcu_dal_keskin.webp", 459, 768],
-  kule_gozcu_dal_okyagmuru: ["assets/k/kule_gozcu_dal_okyagmuru.webp", 689, 768],
-  kule_halka_menusu: ["assets/k/kule_halka_menusu.webp", 1024, 1017],
-  kule_kartal_3: ["assets/k/kule_kartal_3.webp", 505, 768],
-  kule_kisla_3: ["assets/k/kule_kisla_3.webp", 768, 702],
-  kule_maden_3: ["assets/k/kule_maden_3.webp", 768, 646],
-  kule_menzil_halkasi: ["assets/k/kule_menzil_halkasi.webp", 1024, 255],
-  kule_run_3: ["assets/k/kule_run_3.webp", 551, 768],
   madalyon_cerceve: ["assets/k/madalyon_cerceve.webp", 1010, 1024],
   panel_buyuk: ["assets/k/panel_buyuk.webp", 1024, 674],
   rozet_demir: ["assets/k/rozet_demir.webp", 202, 256],
-  rozet_gunluk: ["assets/k/rozet_gunluk.webp", 256, 256],
   rozet_kahramanca: ["assets/k/rozet_kahramanca.webp", 204, 256],
-  rozet_sonsuz: ["assets/k/rozet_sonsuz.webp", 255, 256],
   sandik_odulu: ["assets/k/sandik_odulu.webp", 1007, 1024],
   stage_madalyonu: ["assets/k/stage_madalyonu.webp", 895, 1024],
   stage_madalyonu_boss: ["assets/k/stage_madalyonu_boss.webp", 963, 1024],
   stage_madalyonu_kilitli: ["assets/k/stage_madalyonu_kilitli.webp", 898, 1024],
   sv_boss_cerceve: ["assets/k/sv_boss_cerceve.webp", 1100, 138],
-  tac_ates: ["assets/k/tac_ates.webp", 256, 256],
-  tac_balista: ["assets/k/tac_balista.webp", 256, 256],
-  tac_buyu: ["assets/k/tac_buyu.webp", 256, 256],
-  tac_buz: ["assets/k/tac_buz.webp", 256, 256],
-  tac_ekonomi: ["assets/k/tac_ekonomi.webp", 256, 256],
-  tac_firtina: ["assets/k/tac_firtina.webp", 256, 256],
-  tac_kahraman: ["assets/k/tac_kahraman.webp", 256, 256],
-  tac_kale: ["assets/k/tac_kale.webp", 256, 256],
-  tac_kartal: ["assets/k/tac_kartal.webp", 256, 256],
-  tac_kisla: ["assets/k/tac_kisla.webp", 256, 256],
-  tac_okcu: ["assets/k/tac_okcu.webp", 256, 256],
-  tac_run: ["assets/k/tac_run.webp", 256, 256],
-  tac_simya: ["assets/k/tac_simya.webp", 256, 256],
-  ui_dugme_yuvarlak: ["assets/k/ui_dugme_yuvarlak.webp", 256, 252],
-  vaka_03: ["assets/k/vaka_03.webp", 1600, 900],
-  yenilgi_afisi: ["assets/k/yenilgi_afisi.webp", 1024, 762],
   yildiz_uclu: ["assets/k/yildiz_uclu.webp", 1024, 319],
   z_fiyat_plakasi: ["assets/k/z_fiyat_plakasi.webp", 260, 87],
-  z_insa_halkasi: ["assets/k/z_insa_halkasi.webp", 700, 700],
-  z_isik: ["assets/k/z_isik.webp", 512, 512],
-  z_secenek_yuvasi: ["assets/k/z_secenek_yuvasi.webp", 300, 300],
   z_xp_cerceve: ["assets/k/z_xp_cerceve.webp", 1100, 138],
   zafer_afisi: ["assets/k/zafer_afisi.webp", 1024, 832]
 };
@@ -8433,7 +8340,8 @@ function basHarf(t) {
 const DUGME_RENK = {
   gold: [0x173a86, 0x0e2457],
   blue: [0x173a86, 0x0e2457],
-  stone: [0x24252b, 0x17181c],
+  // ikincil: koyu lacivert (gri, kapalı düğme gibi okunuyordu); birincil safirden daha koyu
+  stone: [0x1d2a4f, 0x0f1630],
   red: [0x7a1d1d, 0x4a1010],
 };
 // genel düğme: köşeleri pahlı levha, ince eskitilmiş altın çerçeve, Crimson Text SemiBold parşömen yazı (taç ve yan süs yok)
@@ -13106,7 +13014,7 @@ class _s extends Phaser.Scene {
       let ROL = { "hero.role.tank": "kh_rol_tank", "hero.role.ranged": "kh_rol_menzil", "hero.role.magic": "kh_rol_buyu", "hero.role.support": "kh_rol_destek" },
         KW = 372,
         KH = KW * (900 / 399),
-        olcek = Math.min(1, (PH - 40) / KH);
+        olcek = Math.min(1, (PH - 110) / KH);
       ((KW *= olcek), (KH *= olcek));
       let kartlar = this.add.container(0, 8);
       e.add(kartlar);
@@ -13120,7 +13028,7 @@ class _s extends Phaser.Scene {
               k = this.add.container(r, 0);
             kartlar.add(k);
             if (n && M("kh_kart_isik")) {
-              let isk = this.add.image(0, 0, "kh_kart_isik").setBlendMode(Phaser.BlendModes.ADD).setDisplaySize(KW * 1.22, KH * 1.1);
+              let isk = this.add.image(0, 0, "kh_kart_isik").setBlendMode(Phaser.BlendModes.ADD).setDisplaySize(KW * 1.16, KH * 1.07);
               (k.add(isk), this.tweens.add({ targets: isk, alpha: { from: 0.55, to: 1 }, duration: 1300, yoyo: !0, repeat: -1, ease: "Sine.InOut" }));
             }
             // kemerin içi: koyu kadife + kahraman
@@ -14886,12 +14794,14 @@ class Ss {
   }
   attackKey(e) {
     let t = this.artKey() + "_saldiri";
+    this.atkFlip = !1;
     if (e) {
       let s = e.x < this.x - 12 ? "_sol" : "_sag",
         a = s === "_sol" ? "_sag" : "_sol";
       if (Q(t + s)) return t + s;
       if (Q(t)) return t;
-      if (Q(t + a)) return t + a;
+      // yalnız öbür yönün sayfası varsa aynalanır: kule hedefin olduğu yöne döner (arbalet ters yöne ateş ediyordu)
+      if (Q(t + a)) return ((this.atkFlip = !0), t + a);
       return null;
     }
     return Q(t) ? t : null;
@@ -14916,8 +14826,9 @@ class Ss {
       (this.sprite.anims.timeScale = s.speed * OYUN_TEMPO),
       (this.attacking = !0),
       this.sprite.off("animationcomplete"),
+      this.sprite.setFlipX(!!this.atkFlip),
       this.sprite.once("animationcomplete", () => {
-        ((this.attacking = !1), this.applyArt());
+        ((this.attacking = !1), this.sprite.setFlipX(!1), this.applyArt());
       }),
       this.sprite.play(r),
       i * (et[t].hit ?? li)
@@ -18950,8 +18861,13 @@ class Os extends Phaser.Scene {
         dol = this.add.tileSprite(x0, yc, iw, ih, "sv_boss_dolgu").setOrigin(0, 0.5);
       dol.tileScaleY = ih / 32;
       s.add([zemin, iz, dol, fr]);
-      let ad = this.add.text(0, -6, m(e.def.nameKey), { fontFamily: D, fontStyle: "700", fontSize: "28px", color: "#f4dc90" }).setOrigin(0.5).setLetterSpacing(3).setShadow(0, 2, "#000", 6, !1, !0);
-      s.add(ad);
+      // ad koyu bir levha üstünde: açık ya da karışık haritada da okunur
+      let ad = this.add.text(0, -14, m(e.def.nameKey), { fontFamily: D, fontStyle: "700", fontSize: "34px", color: "#ffe6a0", stroke: "#120a04", strokeThickness: 4 }).setOrigin(0.5).setShadow(0, 2, "#000", 6, !1, !0),
+        lv = this.add.graphics(),
+        LW = ad.width + 56,
+        LH = 46;
+      (lv.fillStyle(0x0b0f1c, 0.88), lv.fillRoundedRect(-LW / 2, -14 - LH / 2, LW, LH, 12), lv.lineStyle(2, 0xa8853c, 1), lv.strokeRoundedRect(-LW / 2, -14 - LH / 2, LW, LH, 12));
+      s.add([lv, ad]);
       (this.bossYeni = { dol, iz, iw }), (this.bossBarX = [0, 0]), (this.bossBar = s), (this.bossFill = this.add.graphics());
       return;
     }
@@ -19381,12 +19297,16 @@ class Os extends Phaser.Scene {
             // çevrilmiş kutuda sol üst kıvrım ismin ilk harfini örtüyordu
             let v = h ? g + 435 * K : g + 150 * K,
               R = 920 * K;
-            (a.add(
-              this.add
-                .text(v, p - 100 * K, d, ge(36, "#f4dc90"))
-                .setShadow(0, 2, "#000", 6, !1, !0),
-            ),
-              a.add(kutu(ne(this, v, p - 50 * K, m(o.key, { ...hk(), ...(this.b?.stage?.eventP ?? {}) }), R, 36, "#f2f3f8"), R, 126 * K, 28)),
+            // ad ve metin bir blok: kutunun iç alanında (sayfa numarasının üstü) dikeyde ortalanır
+            let adT = this.add.text(v, 0, d, ge(38, "#f4dc90")).setShadow(0, 2, "#000", 6, !1, !0),
+              mt = kutu(ne(this, v, 0, m(o.key, { ...hk(), ...(this.b?.stage?.eventP ?? {}) }), R, 36, "#f2f3f8"), R, 132 * K, 28),
+              ic0 = p - 132 * K,
+              ic1 = p + 68 * K,
+              bh = adT.height + 6 + mt.displayHeight,
+              by = (ic0 + ic1) / 2 - bh / 2;
+            (adT.setY(by), mt.setY(by + adT.height + 6));
+            (a.add(adT),
+              a.add(mt),
               a.add(this.add.text(v + R, p + 92 * K, "▶", z(30, "#f4dc90")).setOrigin(1, 0.5)));
             a.add(this.add.text(v + R / 2, p + 92 * K, `${s + 1} / ${e.length}`, Z(24, "#c9c2ae", 4)).setOrigin(0.5));
           } else {
@@ -19421,23 +19341,41 @@ class Os extends Phaser.Scene {
   towerCard(e) {
     let t = oe[e];
     return this.modal((s) => {
-      let a = this.add.container(O / 2, w / 2);
-      // kule solda büyük ve dikeyde ortalı; sağda ad, rol, hedef ve öncelik
-      (a.add(pe(this, 0, 0, 1040, 620, m("hud.newTower"))),
-        ((ku) => (a.add(this.add.ellipse(-300, ku.y + ku.displayHeight * (1 - ku.originY) - 14, 240, 50, 0, 0.4)), a.add(ku)))(wt(C(this, -300, 10, pi[e] ?? "ikon_kilit", 1), 290)),
-        a.add(sigdir(this.add.text(-110, -214, m(t.nameKey), ge(52)), 580)),
-        a.add(ne(this, -110, -146, m(t.roleKey), 580, 34)),
-        a.add(this.add.text(-110, -76, G(m("hud.target")), z(24, "#b9c2d6", "900")).setLetterSpacing(2)),
-        a.add(this.add.text(-110, -44, m("target." + t.target), z(34))),
-        a.add(this.add.text(-110, 18, G(m("hud.priority")), z(24, "#b9c2d6", "900")).setLetterSpacing(2)),
-        a.add(ne(this, -110, 50, m("priority." + t.priority), 580, 34)));
-      let i = F(this, 250, 222, 300, 96, m("common.continue"), () => s(), "gold");
-      return (
-        a.add(i),
-        a.setScale(0.8),
-        this.tweens.add({ targets: a, scale: 1, duration: 200, ease: "Back.Out" }),
-        [a]
-      );
+      // düzen: çerçevenin içinde iki eşit sütun; solda kule, sağda bilgi bloğu dikeyde ortalı; düğme altta ortada
+      let PW = 1040,
+        PH = 600,
+        a = this.add.container(O / 2, w / 2),
+        ust = -PH / 2 + 70,
+        alt = PH / 2 - 130,
+        orta = (ust + alt) / 2;
+      a.add(pe(this, 0, 0, PW, PH, m("hud.newTower")));
+      let KX = -PW / 4 + 10,
+        ku = wt(C(this, KX, orta, pi[e] ?? "ikon_kilit", 1), 270);
+      ku.setY(orta + (ku.originY - 0.5) * ku.displayHeight);
+      a.add(this.add.ellipse(KX, orta + ku.displayHeight / 2 - 16, 230, 46, 0, 0.4));
+      a.add(ku);
+      let TX = 0,
+        TW = PW / 2 - 70,
+        blok = [];
+      blok.push([sigdir(this.add.text(TX, 0, m(t.nameKey), ge(50, "#f4dc90")), TW), 4]);
+      blok.push([kutu(this.add.text(TX, 0, m(t.roleKey), { ...z(28, "#e9e1cc", "700") }), TW, 76, 22), 22]);
+      blok.push(["cizgi", 22]);
+      blok.push([this.add.text(TX, 0, m("hud.target"), z(24, "#c9a24a", "700")), 2]);
+      blok.push([this.add.text(TX, 0, m("target." + t.target), z(30, "#f2ead6", "800")), 16]);
+      blok.push([this.add.text(TX, 0, m("hud.priority"), z(24, "#c9a24a", "700")), 2]);
+      blok.push([kutu(this.add.text(TX, 0, m("priority." + t.priority), z(30, "#f2ead6", "800")), TW, 80, 22), 0]);
+      let H = blok.reduce((h, [o, b]) => h + (o === "cizgi" ? 2 : o.displayHeight) + b, 0),
+        y = orta - H / 2;
+      for (let [o, b] of blok) {
+        if (o === "cizgi") {
+          let g = this.add.graphics();
+          (g.lineStyle(1.5, 0xa8853c, 0.5), g.lineBetween(TX, y, TX + TW * 0.8, y), a.add(g), (y += 2 + b));
+          continue;
+        }
+        (o.setOrigin(0, 0).setY(y), a.add(o), (y += o.displayHeight + b));
+      }
+      let i = F(this, 0, PH / 2 - 70, 300, 80, m("common.continue"), () => s(), "gold");
+      return (a.add(i), a.setScale(0.8), this.tweens.add({ targets: a, scale: 1, duration: 200, ease: "Back.Out" }), [a]);
     });
   }
   ikinciSansSor(cb) {
@@ -19507,19 +19445,18 @@ class Os extends Phaser.Scene {
   }
   messageCard(e, t) {
     return this.modal((s) => {
-      let a = this.add.container(O / 2, w / 2);
-      return (
-        a.add(pe(this, 0, 0, 1080, 500)),
-        (() => {
-          // resim sol bölmenin ortasına sığdırılır, metin sağda dikey ortalanır
-          let i = wt(C(this, -340, -20, t, 1), t.startsWith("buyu_") ? 200 : 290);
-          (i.setY(-20 + (i.originY - 0.5) * i.displayHeight), a.add(i));
-          let r = ne(this, -170, 0, e, 640, 31);
-          (r.setY(-60 - r.height / 2), a.add(r));
-        })(),
-        a.add(F(this, 200, 170, 300, 96, m("common.ok"), () => s(), "gold")),
-        [a]
-      );
+      // iki eşit sütun: solda resim, sağda metin; ikisi de içerik alanında dikey ortalı, düğme altta ortada
+      let PW = 1080,
+        PH = 500,
+        a = this.add.container(O / 2, w / 2),
+        orta = -PH / 2 + 40 + (PH - 40 - 130) / 2;
+      a.add(pe(this, 0, 0, PW, PH));
+      let i = wt(C(this, -PW / 4 + 20, orta, t, 1), t.startsWith("buyu_") ? 200 : 260);
+      (i.setY(orta + (i.originY - 0.5) * i.displayHeight), a.add(i));
+      let r = kutu(this.add.text(0, 0, e, { ...z(30, "#f1e7cd", "700"), lineSpacing: 4, wordWrap: { width: PW / 2 - 60, useAdvancedWrap: !0 } }).setOrigin(0, 0.5), PW / 2 - 60, PH - 190, 22);
+      (r.setY(orta), a.add(r));
+      a.add(F(this, 0, PH / 2 - 66, 280, 78, m("common.ok"), () => s(), "gold"));
+      return [a];
     });
   }
   startBasicsTutorial() {
