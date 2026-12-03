@@ -2991,9 +2991,9 @@ var $t = {
   "hud.nextWave": "Sonraki dalga",
   "hud.nextIn": "{n} sn",
   "hud.paused": "Duraklatıldı",
-  "hud.resume": "Devam et",
-  "hud.restart": "Yeniden başla",
-  "hud.quit": "Haritaya dön",
+  "hud.resume": "Devam Et",
+  "hud.restart": "Yeniden Başla",
+  "hud.quit": "Haritaya Dön",
   "hud.language": "Dil: Türkçe",
   "hud.build": "İnşa et",
   "hud.upgrade": "Yükselt",
@@ -4077,7 +4077,7 @@ var Ls = {
   "hud.paused": "Paused",
   "hud.resume": "Resume",
   "hud.restart": "Restart",
-  "hud.quit": "Back to map",
+  "hud.quit": "Back to Map",
   "hud.language": "Language: English",
   "hud.build": "Build",
   "hud.upgrade": "Upgrade",
@@ -5035,39 +5035,95 @@ function sesEtiket(e) {
   return m(e === "music" ? "settings.music" : "settings.sfx") + ": " + m(Ee[e] > 0 ? "settings.on" : "settings.off");
 }
 // altın aç-kapa anahtarı + etiket (Ayarlar ve Duraklat)
-function sesAnahtari(e, x, y, tur) {
-  if (!M("kh_anahtar_yatak") || !M("kh_anahtar_topuz")) {
-    let b = F(e, x, y, 240, 96, sesEtiket(tur), () => (sesDegistir(tur), b.setLabel(sesEtiket(tur))), "blue", { size: 26 });
-    return b;
-  }
-  // durum hem konumla (tutamak sağda = açık) hem yazıyla (yuvanın boş yanında AÇIK / KAPALI) okunur
+// menü tasarım belirteçleri: eski kitap baskısı yazı, sıcak parşömen metin; parlak altın yalnız başlık ve metal çerçevede.
+// diğer menüler de bu değerleri kullanabilir
+const MENU = {
+  yazi: "'Crimson Text', Georgia, serif",
+  dugmeAgirlik: "600",
+  metinAgirlik: "400",
+  dugmePunto: 38,
+  ayarPunto: 30,
+  durumPunto: 25,
+  parsomen: "#f1e0b8",
+  durumAcik: "#cdbf9f",
+  durumKapali: "#8a8272",
+  baslikAltin: "#d9b25a",
+  cerceve: 0xa8853c,
+  cerceveIc: 0x5a4520,
+  safir: 0x173a86,
+  safirAlt: 0x0e2457,
+  komur: 0x24252b,
+  komurAlt: 0x17181c,
+  dugmeG: 440,
+  dugmeY: 88,
+  dugmeArasi: 26,
+};
+// menü düğmesi: düz zemin, ince eskitilmiş altın çerçeve; yazı kullanılabilir iç alana (çerçeve içi) göre ortalanır
+function menuDugme(e, x, y, yazi, cb, birincil, W = MENU.dugmeG, H = MENU.dugmeY) {
   let c = e.add.container(x, y),
-    YW = 250,
-    yat = e.add.image(0, 0, "kh_anahtar_yatak");
-  yat.setScale(YW / yat.width);
-  let YH = yat.displayHeight,
-    ic = e.add.rectangle(0, 0, YW * 0.8, YH * 0.48, 0).setOrigin(0.5),
-    golge = e.add.circle(0, 3, YH * 0.34, 0, 0.6),
-    hale = e.add.circle(0, 0, YH * 0.4, 16766080, 0.22).setBlendMode(Phaser.BlendModes.ADD),
-    top = e.add.image(0, 0, "kh_anahtar_topuz"),
-    et = e.add.text(0, -YH / 2 - 26, G(m(tur === "music" ? "settings.music" : "settings.sfx")), { fontFamily: D, fontStyle: "700", fontSize: "26px", color: "#e8c87a" }).setOrigin(0.5).setLetterSpacing(2),
-    dr = e.add.text(0, 0, "", { fontFamily: D, fontStyle: "700", fontSize: "24px", color: "#fff" }).setOrigin(0.5).setLetterSpacing(1);
-  top.setScale((YH * 0.6) / top.height);
-  if (et.width > 280) et.setScale(280 / et.width);
+    g = e.add.graphics(),
+    // köşeleri pahlı (kesik) levha: dış altın kenar, ince koyu ayırıcı, iç altın çizgi
+    pah = (w, h, k) => [
+      { x: -w / 2 + k, y: -h / 2 }, { x: w / 2 - k, y: -h / 2 }, { x: w / 2, y: -h / 2 + k }, { x: w / 2, y: h / 2 - k },
+      { x: w / 2 - k, y: h / 2 }, { x: -w / 2 + k, y: h / 2 }, { x: -w / 2, y: h / 2 - k }, { x: -w / 2, y: -h / 2 + k },
+    ],
+    ciz = (bas) => {
+      g.clear();
+      g.fillStyle(0, 0.5);
+      g.fillPoints(pah(W, H, 16).map((p) => ({ x: p.x + 2, y: p.y + 6 })), !0);
+      // dış altın kenar: üstü açık, altı koyu (eskitilmiş metal)
+      (g.fillGradientStyle(0xe2bf6a, 0xe2bf6a, 0x8a6a2c, 0x8a6a2c, 1), g.fillPoints(pah(W, H, 16), !0));
+      (g.fillStyle(0x1a140a, 1), g.fillPoints(pah(W - 7, H - 7, 14), !0));
+      let ust = birincil ? MENU.safir : MENU.komur,
+        alt = birincil ? MENU.safirAlt : MENU.komurAlt;
+      (g.fillGradientStyle(bas ? alt : ust, bas ? alt : ust, alt, alt, 1), g.fillPoints(pah(W - 11, H - 11, 12), !0));
+      // üst yarıda hafif ışık, iç altın çizgi
+      (g.fillStyle(0xffffff, birincil ? 0.07 : 0.04), g.fillRect(-W / 2 + 18, -H / 2 + 7, W - 36, H * 0.3));
+      (g.lineStyle(1.5, MENU.cerceve, 0.85), g.strokePoints(pah(W - 20, H - 20, 9), !0, !0));
+    };
+  ciz(!1);
+  let t = e.add.text(0, 0, yazi, { fontFamily: MENU.yazi, fontStyle: MENU.dugmeAgirlik, fontSize: MENU.dugmePunto + "px", color: MENU.parsomen }).setOrigin(0.5);
+  // alt uzantılı harfler (ş, ç, ğ) çerçeveye yaklaşmasın: yazı büyük harf gövdesine göre ortalanır
+  let mt = t.getTextMetrics?.();
+  if (mt) t.setY((mt.descent - mt.ascent * 0.06) / 2 - 1);
+  if (t.width > W - 60) t.setScale((W - 60) / t.width);
+  let z0 = e.add.zone(0, 0, W, H + MENU.dugmeArasi - 4).setInteractive({ useHandCursor: !0 });
+  (z0.on("pointerdown", () => (ciz(!0), e.tweens.add({ targets: c, scale: 0.97, duration: 60 }))),
+    z0.on("pointerout", () => (ciz(!1), e.tweens.add({ targets: c, scale: 1, duration: 80 }))),
+    z0.on("pointerup", () => (ciz(!1), e.tweens.add({ targets: c, scale: 1, duration: 80 }), V("click", { volume: 0.7 }), cb())));
+  c.yazi = t;
+  return (c.add([g, t, z0]), c);
+}
+// ses anahtarı: ayar adı üstte, anahtar ortada, durum (Açık / Kapalı) altta daha küçük ve mat.
+// durum hem konumdan (topuz sağda = açık, safir yuva) hem yazıdan okunur
+function sesAnahtari(e, x, y, tur) {
+  let c = e.add.container(x, y),
+    gorsel = M("kh_anahtar_yatak") && M("kh_anahtar_topuz"),
+    TW = 170,
+    TH = 58,
+    et = e.add.text(0, -TH / 2 - 32, m(tur === "music" ? "settings.music" : "settings.sfx"), { fontFamily: MENU.yazi, fontStyle: MENU.metinAgirlik, fontSize: MENU.ayarPunto + "px", color: MENU.parsomen }).setOrigin(0.5),
+    yol = e.add.graphics(),
+    yat = gorsel ? e.add.image(0, 0, "kh_anahtar_yatak") : null,
+    golge = e.add.circle(0, 4, TH * 0.36, 0, 0.55),
+    top = gorsel ? e.add.image(0, 0, "kh_anahtar_topuz") : e.add.circle(0, 0, TH / 2 - 8, 0xefe3c6),
+    dr = e.add.text(0, TH / 2 + 28, "", { fontFamily: MENU.yazi, fontStyle: MENU.metinAgirlik, fontSize: MENU.durumPunto + "px", color: MENU.durumAcik }).setOrigin(0.5);
+  if (yat) (yat.setScale(TW / yat.width), (TH = yat.displayHeight));
+  if (gorsel) top.setScale((TH * 0.72) / top.height);
+  if (et.width > 300) et.setScale(300 / et.width);
   let ciz = (anim) => {
     let on = Ee[tur] > 0,
-      tx = (on ? 1 : -1) * YW * 0.27;
-    ic.setFillStyle(on ? 2047354 : 1315860, 1);
-    (anim ? e.tweens.add({ targets: [top, golge, hale], x: tx, duration: 160, ease: "Cubic.Out" }) : [top, golge, hale].forEach((o) => o.setX(tx)));
-    // açıkken parlak tutamak ve altın hale; kapalıyken soluk, gri ve halesiz
-    (top.setTint(on ? 16777215 : 6316128), hale.setVisible(on));
-    dr.setText(G(m(on ? "ayar.acik" : "ayar.kapali"))).setColor(on ? "#ffe6a0" : "#8d8676").setX(-tx * 0.6);
-    if (dr.width > YW * 0.36) dr.setScale((YW * 0.36) / dr.width);
-    else dr.setScale(1);
+      tx = (on ? 1 : -1) * TW * 0.27;
+    yol.clear();
+    // iç yol: açıkken koyu orman yeşili, kapalıyken kömür; tutamak her iki durumda da yoldan ayrı okunur
+    (yol.fillStyle(on ? 0x2e5a35 : 0x1c1d21, 1), yol.fillRoundedRect(-TW * 0.4, -TH * 0.26, TW * 0.8, TH * 0.52, TH * 0.2));
+    if (!yat) (yol.lineStyle(2.5, MENU.cerceve, 1), yol.strokeRoundedRect(-TW / 2, -TH / 2, TW, TH, TH / 2));
+    (anim ? e.tweens.add({ targets: [top, golge], x: tx, duration: 150, ease: "Cubic.Out" }) : [top, golge].forEach((o) => o.setX(tx)));
+    gorsel ? top.setTint(on ? 0xffffff : 0x7a7670) : top.setFillStyle(on ? 0xefe3c6 : 0x6c6a66);
+    dr.setText(m(on ? "ayar.acik" : "ayar.kapali")).setColor(on ? MENU.durumAcik : MENU.durumKapali);
   };
-  let z0 = e.add.zone(0, 0, YW + 30, YH + 60).setInteractive({ useHandCursor: !0 });
+  let z0 = e.add.zone(0, 0, Math.max(TW + 50, 230), TH + 120).setInteractive({ useHandCursor: !0 });
   z0.on("pointerup", () => (sesDegistir(tur), V("ui_tik"), ciz(!0)));
-  (c.add([ic, yat, dr, golge, hale, top, et, z0]), ciz(!1));
+  (c.add([et, yol, ...(yat ? [yat] : []), golge, top, dr, z0]), ciz(!1));
   return c;
 }
 function sesDegistir(e) {
@@ -8206,6 +8262,8 @@ async function Ua() {
     "900 30px 'Alegreya'",
     "700 30px 'Alegreya'",
     "500 30px 'Alegreya'",
+    "400 30px 'Crimson Text'",
+    "600 30px 'Crimson Text'",
   ].map((s) => e.load(s, "ĞğŞşİıÇçÖöÜü").catch(() => null));
   await Promise.race([Promise.all(t), new Promise((s) => setTimeout(s, 2500))]);
 }
@@ -8458,26 +8516,6 @@ function F(e, t, s, a, i, r, n, o = "gold", l = {}) {
     }),
     d
   );
-}
-// sade ikincil düğme: lacivert zemin, ince altın çerçeve, taç süsü yok (birincil düğmeyle yarışmaz)
-function sadeDugme(e, x, y, W, H, yazi, cb) {
-  let c = e.add.container(x, y),
-    g = e.add.graphics(),
-    ciz = (bas) => {
-      g.clear();
-      (g.fillStyle(0, 0.5), g.fillRoundedRect(-W / 2 + 3, -H / 2 + 5, W, H, 16));
-      (g.fillStyle(bas ? 1715780 : 1123123, 1), g.fillRoundedRect(-W / 2, -H / 2, W, H, 16));
-      (g.lineStyle(3, 14200904, 1), g.strokeRoundedRect(-W / 2, -H / 2, W, H, 16));
-      (g.lineStyle(1, 16771530, 0.35), g.strokeRoundedRect(-W / 2 + 6, -H / 2 + 6, W - 12, H - 12, 11));
-    };
-  ciz(!1);
-  let t = e.add.text(0, 0, G(yazi), { fontFamily: D, fontStyle: "700", fontSize: "32px", color: "#e9dcc0" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0);
-  if (t.width > W - 50) t.setScale((W - 50) / t.width);
-  let z0 = e.add.zone(0, 0, W, H + 10).setInteractive({ useHandCursor: !0 });
-  (z0.on("pointerdown", () => (ciz(!0), e.tweens.add({ targets: c, scale: 0.97, duration: 60 }))),
-    z0.on("pointerout", () => (ciz(!1), e.tweens.add({ targets: c, scale: 1, duration: 80 }))),
-    z0.on("pointerup", () => (ciz(!1), e.tweens.add({ targets: c, scale: 1, duration: 80 }), V("click", { volume: 0.7 }), cb())));
-  return (c.add([g, t, z0]), c);
 }
 function pe(e, t, s, a, i, r) {
   if (M("panel_kucuk")) return $a(e, t, s, a, i, r);
@@ -19339,7 +19377,7 @@ class Os extends Phaser.Scene {
       // karartma savaş arayüzünün üstünde, pencerenin altında: Hud'da tek katman (sayaçlar, portre, düğmeler dahil);
       // Hud kamerası güvenli alanla sınırlı olduğundan yalnızca dışarıda kalan kenar şeritleri savaş sahnesinde karartılır
       let s = [],
-        KR = 0.62,
+        KR = 0.72,
         perde = this.b.add.container(0, 0).setDepth(1e7),
         cam = this.b.cameras.main,
         SW = this.b.scale.width,
@@ -19637,21 +19675,27 @@ class Os extends Phaser.Scene {
     if (this.modalOpen || this.b.ended) return;
     (this.b.closeMenu(),
       this.modal((e) => {
-        // panel, başlık şeridinin tacı dahil üst sayaçların altında boşluk bırakacak yükseklikte durur
-        let PW = 740,
-          PH = 720,
+        // panel: başlık şeridinin tacı dahil üstteki sayaçların altında boşluk bırakır
+        let B = MENU,
+          PW = 640,
+          PH = 690,
           ust = 262,
-          cy = Math.min(w - 24 - PH / 2, ust + PH / 2),
-          t = this.add.container(O / 2, cy);
-        t.add(pe(this, 0, 0, PW, PH, m("hud.paused")));
+          cy = Math.min(w - 30 - PH / 2, ust + PH / 2),
+          t = this.add.container(O / 2, cy),
+          pn = pe(this, 0, 0, PW, PH, m("hud.paused"));
+        // başlık: antik altın, harf aralığı bir tık dar
+        pn.list.forEach((o) => o.type === "Text" && o.setColor(B.baslikAltin).setLetterSpacing(2.5));
+        t.add(pn);
         t.add(this.add.zone(0, 0, PW, PH).setInteractive());
-        // birincil eylem: mavi dolgulu büyük düğme; ikinciller sade çerçeveli (taçsız), aralıklar süslerin dış kenarına göre
-        t.add(F(this, 0, -PH / 2 + 150, 480, 104, m("hud.resume"), () => e(), "gold", { size: 38 }));
-        t.add(sadeDugme(this, 0, -PH / 2 + 290, 420, 82, m("hud.restart"), () => (e(), this.restart())));
-        t.add(sadeDugme(this, 0, -PH / 2 + 404, 420, 82, m("hud.quit"), () => (e(), this.b.scene.start("Map"))));
-        let g = this.add.graphics();
-        (g.lineStyle(1.5, 14200904, 0.35), g.lineBetween(-PW / 2 + 110, -PH / 2 + 476, PW / 2 - 110, -PH / 2 + 476), t.add(g));
-        t.add([sesAnahtari(this, -165, PH / 2 - 128, "music"), sesAnahtari(this, 165, PH / 2 - 128, "sfx")]);
+        let y0 = -PH / 2 + 124,
+          adim = B.dugmeY + B.dugmeArasi;
+        t.add(menuDugme(this, 0, y0, m("hud.resume"), () => e(), !0));
+        t.add(menuDugme(this, 0, y0 + adim, m("hud.restart"), () => (e(), this.restart())));
+        t.add(menuDugme(this, 0, y0 + adim * 2, m("hud.quit"), () => (e(), this.b.scene.start("Map"))));
+        let ay = y0 + adim * 2 + B.dugmeY / 2 + 34,
+          g = this.add.graphics();
+        (g.lineStyle(1.5, B.cerceve, 0.45), g.lineBetween(-PW / 2 + 120, ay, PW / 2 - 120, ay), t.add(g));
+        t.add([sesAnahtari(this, -150, ay + 104, "music"), sesAnahtari(this, 150, ay + 104, "sfx")]);
         return [t];
       }));
   }
