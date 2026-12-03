@@ -3238,9 +3238,9 @@ var $t = {
   "gel.y3": "büyüler güçlendi",
   "gel.y5": "üstün büyü açıldı",
   "gel.yildizTam": "★ 5 yıldız",
-  "gel.yAlt": "Her yıldız can ve gücü %8 artırır. 3★ büyüleri güçlendirir, 5★ üstün büyüyü açar.",
-  "gel.y3d": "3★: büyüler %25 güçlü. 5★'da üstün büyü açılır.",
-  "gel.y5d": "5★: üstün büyü açık. Büyü çubuğundaki büyü yeni biçiminde.",
+  "gel.yAlt": "Her yıldız: can ve güç +%8. 3★ büyüler güçlenir, 5★ üstün büyü.",
+  "gel.y3d": "3★: büyüler +%25. 5★: üstün büyü.",
+  "gel.y5d": "5★: üstün büyü açık.",
   "gel.agac": "Yetenek Ağacı",
   "gel.puan": "Puan: {n}",
   "gel.dal.saldiri": "Saldırı",
@@ -3304,6 +3304,16 @@ var $t = {
   "ust.sarya": "Ok Yağmuru!",
   "ust.thorgar": "Dağ Çekici!",
   "ust.velmora": "Element Kıyameti!",
+  "hy.199.pre.0": "Mektuplardaki ay bu. Kızıl. Ve kalenin en eski kulesi bu gece kendi kendine yanıyor.",
+  "hy.199.pre.1": "Taç taşıyan. Kemik Kral kapıyı bekleyen bir köpekti yalnızca. Ben kapının kendisiyim.",
+  "hy.199.pre.2": "Kim olursan ol, bu kale dedemin. Ay batana kadar dayanacağız.",
+  "hy.199.post.0": "Bu gece değil... Ama ay yine doğacak. Yüz yıl, bir göz kırpımı.",
+  "hy.199.post.1": "Gitti. Ama mektupları yazan o değildi; o yalnızca bir haberciydi.",
+  "hy.199.post.2": "Kuzeyde, buzun altında... o kapı hâlâ aralık.",
+  "kizilay.ad": "Kızıl Ay",
+  "kizilay.olay": "Yüz yılda bir doğan kızıl ay. Mektupların sözü bu gece tutuluyor.",
+  "enemy.kizilHaberci": "Kızıl Ay Habercisi",
+  "speaker.kizilHaberci": "Kızıl Ay Habercisi",
   "mektup.dokun": "Dokun!",
   "mektup.kacti": "Mektup küle döndü",
   "mektup.bulundu": "Kızıl mühürlü mektup bulundu ({n}/{t})",
@@ -4280,9 +4290,9 @@ var Ls = {
   "gel.y3": "spells empowered",
   "gel.y5": "ultimate spell unlocked",
   "gel.yildizTam": "★ 5 stars",
-  "gel.yAlt": "Each star raises life and power by 8%. 3★ empowers spells, 5★ unlocks the ultimate spell.",
-  "gel.y3d": "3★: spells 25% stronger. 5★ unlocks the ultimate spell.",
-  "gel.y5d": "5★: ultimate unlocked. That spell takes its new form in battle.",
+  "gel.yAlt": "Each star: +8% life and power. 3★ stronger spells, 5★ ultimate.",
+  "gel.y3d": "3★: spells +25%. 5★: ultimate spell.",
+  "gel.y5d": "5★: ultimate spell unlocked.",
   "gel.agac": "Skill Tree",
   "gel.puan": "Points: {n}",
   "gel.dal.saldiri": "Attack",
@@ -4346,6 +4356,16 @@ var Ls = {
   "ust.sarya": "Rain of Arrows!",
   "ust.thorgar": "Mountain Hammer!",
   "ust.velmora": "Elemental Doom!",
+  "hy.199.pre.0": "This is the moon from the letters. Red. And tonight the castle's oldest tower is burning by itself.",
+  "hy.199.pre.1": "Crown-bearer. The Bone King was only a dog guarding the door. I am the door itself.",
+  "hy.199.pre.2": "Whoever you are, this castle is my grandfather's. We will hold until the moon sets.",
+  "hy.199.post.0": "Not tonight... But the moon will rise again. A hundred years is the blink of an eye.",
+  "hy.199.post.1": "It is gone. But it did not write the letters; it was only a herald.",
+  "hy.199.post.2": "In the north, beneath the ice... that door is still ajar.",
+  "kizilay.ad": "The Red Moon",
+  "kizilay.olay": "The red moon that rises once a century. Tonight the letters keep their promise.",
+  "enemy.kizilHaberci": "Herald of the Red Moon",
+  "speaker.kizilHaberci": "Herald of the Red Moon",
   "mektup.dokun": "Tap!",
   "mektup.kacti": "The letter burned to ash",
   "mektup.bulundu": "Red-sealed letter found ({n}/{t})",
@@ -5106,6 +5126,7 @@ function bt() {
 }
 function At(e) {
   if (e === 1) return !0;
+  if (e === KIZILAY_ID) return kizilAyAcik();
   if ((xe.bestStars[e - 1] ?? 0) > 0) return !0;
   for (let k in xe.bestStars) if (+k >= e && +k < 99 && xe.bestStars[k] > 0) return !0;
   return !1;
@@ -10108,8 +10129,23 @@ function gunlukAcik() {
 function gunlukBitti() {
   return P().gunlukSon === gunTarih();
 }
+// Kızıl Ay: on kızıl mühürlü mektubun hepsini bulana açılan gizli bölüm (Sınır Karakolu, kızıl ay gecesi)
+var KIZILAY_ID = 199;
+function kizilAyAcik() {
+  return (P().mektup ?? []).length >= MEKTUP_BOLUM.length;
+}
+function kizilAyBolum() {
+  if (!Te.kizilHaberci) Te.kizilHaberci = { ...Te.kemikKral, id: "kizilHaberci", nameKey: "enemy.kizilHaberci", hp: Math.round(Te.kemikKral.hp * 1.5), gold: Te.kemikKral.gold * 2, sampiyon: { aura: 16719904 } };
+  let dw = JSON.parse(JSON.stringify(SEFER_DALGA["32"].waves));
+  for (let w2 of dw) {
+    w2.hpK = +(w2.hpK * 1.1).toFixed(3);
+    for (let g of w2.groups) if (g.enemy === "kemikKral") ((g.enemy = "kizilHaberci"), (g.boss = "son"));
+  }
+  return { ...HTEMEL[1], id: KIZILAY_ID, era: 1, harita: 1, hava: "gece", kizilay: !0, tur: "tanitim", secimsiz: !1, nameKey: "kizilay.ad", eventKey: "kizilay.olay", get eventP() { return {}; }, startGold: SEFER_DALGA["32"].gold, waves: dw, newTowers: [], newEnemies: [], tutorial: null, bossName: "kizilHaberci", mapPos: b(180, 520), playable: !0, mechanic: null };
+}
 function bolumBul(id) {
   if (id === 99) return ((SONSUZ.waves = sonsuzDalgalar()), SONSUZ);
+  if (id === KIZILAY_ID) return kizilAyBolum();
   return ce.find((r) => r.id === id);
 }
 // 1. çağın sonu (16. bölüm, Garrik'in kaçışı) Sonsuz Kuşatmayı ve 2. emanet yuvasını açar
@@ -10234,10 +10270,12 @@ function seferBolum(id) {
   };
 }
 function haritaTam(e) {
+  if (e.kizilay && zt.harita_kizilay_tam) return "harita_kizilay_tam";
   let h = e.harita ?? e.id;
   return e.hava && zt["harita_stage" + h + "_" + e.hava] ? "harita_stage" + h + "_" + e.hava : "harita_stage" + h + "_tam";
 }
 function haritaKucuk(e) {
+  if (e.kizilay && zt.harita_kizilay_kucuk) return "harita_kizilay_kucuk";
   let h = e.harita ?? e.id;
   return e.hava && zt["harita_stage" + h + "_" + e.hava + "_kucuk"] ? "harita_stage" + h + "_" + e.hava + "_kucuk" : "harita_stage" + h + "_kucuk";
 }
@@ -11450,6 +11488,7 @@ class _s extends Phaser.Scene {
       }
     }
     for (let n of ce) this.stageNode(n);
+    if (kizilAyAcik()) this.stageNode(kizilAyBolum());
     if (!t) this.fogEra(1);
     // haritanın sağ ucu: sisli karanlığa kararır (3. çağ henüz yok)
     let kz = this.add.graphics();
@@ -11646,7 +11685,7 @@ class _s extends Phaser.Scene {
       // iç disk merkezleri görsellerden piksel ölçümüyle (araclar: disk rengi bileşeni), rakamın görsel merkezi kutudan ~1.7 yukarıda
       let y = { stage_madalyonu: [0.3, -6.6, 68], stage_madalyonu_boss: [0.4, -1.5, 70], stage_madalyonu_kilitli: [0.6, -9.3, 64] }[d],
         k = this.add
-          .text(y[0], y[1], String(e.id), {
+          .text(y[0], y[1], (e.kizilay ? "☾" : String(e.id)), {
             fontFamily: D,
             fontStyle: "900",
             fontSize: "44px",
@@ -11665,7 +11704,7 @@ class _s extends Phaser.Scene {
     else if (s || i)
       n.add(
         this.add
-          .text(0, 1, String(e.id), { fontFamily: D, fontStyle: "700", fontSize: "36px", color: "#f1e3c2" })
+          .text(0, 1, (e.kizilay ? "☾" : String(e.id)), { fontFamily: D, fontStyle: "700", fontSize: "36px", color: "#f1e3c2" })
           .setOrigin(0.5),
       );
     else n.add(de(this.add.image(0, 0, "ikon_kilit"), "ikon_kilit", 0.8).setAlpha(0.85));
@@ -16197,6 +16236,8 @@ class Rs extends Phaser.Scene {
     let tk = t ? [] : this.init0.takviye ?? [],
       yb = e.sonsuz || this.init0.gunluk ? { can: 0, altin: 0 } : yerBonus(e.era);
     this.yerBonus = yb;
+    // Kızıl Ay: kendi haritası gelene kadar gece haritası kızıla boyanır
+    if (e.kizilay && !zt.harita_kizilay_tam) this.add.rectangle(re / 2, ue / 2, re, ue, 9441298, 0.38).setDepth(-990);
     // kızıl mühürlü mektup bu bölümde hangi dalgada belirecek
     let mi = MEKTUP_BOLUM.indexOf(e.id);
     this.mektupI = mi >= 0 && !e.sonsuz && !this.gunluk && !mektupVar(mi) ? mi : -1;
@@ -18047,6 +18088,7 @@ class Rs extends Phaser.Scene {
 }
 // hikâye: yeni sefer sahneleri (HY) önce; yoksa haritanın ilk ziyaretindeki eski sahne
 var HY = {
+  199: { pre: [{ speaker: "velmora", key: "hy.199.pre.0" }, { speaker: "kizilHaberci", key: "hy.199.pre.1" }, { speaker: "aldric", key: "hy.199.pre.2" }], post: [{ speaker: "kizilHaberci", key: "hy.199.post.0" }, { speaker: "velmora", key: "hy.199.post.1" }, { speaker: "sarya", key: "hy.199.post.2" }] },
   1: { pre: [{ speaker: "aldric", key: "hy.1.pre.0" }, { speaker: "sarya", key: "hy.1.pre.1" }, { speaker: "thorgar", key: "hy.1.pre.2" }, { speaker: "velmora", key: "hy.1.pre.3" }], post: [{ speaker: "sarya", key: "hy.1.post.0" }, { speaker: "aldric", key: "hy.1.post.1" }] },
   2: { pre: [{ speaker: "villager", key: "hy.2.pre.0" }, { speaker: "sarya", key: "hy.2.pre.1" }, { speaker: "thorgar", key: "hy.2.pre.2" }], post: [{ speaker: "villager", key: "hy.2.post.0" }, { speaker: "aldric", key: "hy.2.post.1" }] },
   3: { pre: [{ speaker: "sarya", key: "hy.3.pre.0" }, { speaker: "aldric", key: "hy.3.pre.1" }, { speaker: "velmora", key: "hy.3.pre.2" }], post: [{ speaker: "thorgar", key: "hy.3.post.0" }, { speaker: "sarya", key: "hy.3.post.1" }] },
@@ -18813,8 +18855,8 @@ class Os extends Phaser.Scene {
   towerInfo(e) {
     this.closeInfo();
     let t = e.lv,
-      s = this.add.container(O - 330, 470);
-    (s.add(pe(this, 0, 0, 560, 560, m(e.def.nameKey))), s.add(C(this, -170, -40, e.artKey(), 0.62)));
+      s = this.add.container(O - 330, 480);
+    (s.add(pe(this, 0, 0, 560, 620, m(e.def.nameKey))), s.add(C(this, -170, -60, e.artKey(), 0.62)));
     let a = [
       e.branch ? [m("branch." + e.branch), m("branch." + e.branch + ".desc")] : [m("hud.level", { n: e.level }), m(e.def.roleKey)],
       [m("hud.target"), m("target." + e.def.target)],
@@ -18827,12 +18869,26 @@ class Os extends Phaser.Scene {
     else
       (a.push([m("hud.damage"), `${t.damage[0]}–${t.damage[1]}`]), a.push([m("hud.rate"), t.rate.toFixed(2) + " sn"]));
     if (!t.income) a.push([m("hud.range"), String(t.range)]);
-    let i = -190;
+    let i = -214;
     for (let [n, o] of a)
       (s.add(this.add.text(-60, i, n, z(22, I.muted, "900"))),
         s.add(ne(this, -60, i + 26, o, 300, 26)),
         (i += n === m("hud.priority") ? 100 : 74));
-    let r = this.add.zone(0, 0, 560, 560).setInteractive();
+    // ustalık kademesi ve takılı rünler (Günlük Meydan Okuma'da devre dışı)
+    if (!esitSart()) {
+      let kd = ustaKademe(e.def.id);
+      if (kd) {
+        let ak = "usta_" + USTA_AD[kd];
+        M(ak) && s.add(wt(C(this, -170, 128, ak, 1), 56));
+        s.add(sigdir(this.add.text(-170, 172, m("usta." + USTA_AD[kd]) + " +%" + Math.round((USTA_CARP[kd] - 1) * 100), z(22, kd >= 4 ? "#c9a0ff" : "#f4dc90", "900")).setOrigin(0.5), 200));
+      }
+      let rl = (P().runTak?.[e.def.id] ?? []).filter(Boolean);
+      rl.forEach((q, k) => {
+        let x = -170 + (k - (rl.length - 1) / 2) * 58;
+        (s.add(wt(C(this, x, 232, runGorsel(q.t, q.s), 1), 58)), s.add(this.add.text(x + 24, 254, String(q.s), { ...z(24, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5)));
+      });
+    }
+    let r = this.add.zone(0, 0, 560, 620).setInteractive();
     (r.on("pointerup", () => this.closeInfo()), s.add(r), (this.infoCard = s));
   }
   closeInfo() {
@@ -19393,6 +19449,10 @@ class Os extends Phaser.Scene {
       if (f.special === "banner") t.banners++;
     }
     let yeniEmanet = null;
+    if (e.victory && e.stageId === KIZILAY_ID && !i) {
+      let q = { t: RUN_TUR[Math.floor(Math.random() * RUN_TUR.length)], s: 5 };
+      ((t.diamonds += 500), (t.runler ??= []).push(q), r.push({ diamonds: 500 }, { run: q }));
+    }
     // rün: zaferde %40 ihtimalle 1. seviye; boss bölümünün ilk zaferinde kesin 2. seviye (günlük ve sonsuzda yok)
     if (e.victory && !this.b.gunluk && !this.b.stage.sonsuz) {
       let bossIlk = this.b.stage.bossName && !i;
