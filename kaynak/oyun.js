@@ -2663,10 +2663,10 @@ function Ks(e) {
       }, 400)));
   });
 }
-var D = "'Cinzel', 'Trajan Pro', Georgia, serif",
-  // süslü (Decorative) aile Türkçe harflerde ve bitişik harflerde bozuk duruyordu: büyük başlıklar da Cinzel (900)
-  DD = "'Cinzel', Georgia, serif",
-  Gs = "'Alegreya', Georgia, serif",
+// oyunun yazı ailesi: eski kitap baskısı Crimson Text (başlık, düğme, rakam ve metin aynı aile)
+var D = "'Crimson Text', Georgia, serif",
+  DD = "'Crimson Text', Georgia, serif",
+  Gs = "'Crimson Text', Georgia, serif",
   I = {
     ink: "#ece2c8",
     stroke: "#1c140e",
@@ -2707,7 +2707,7 @@ function kutu(t, W, H, min = 20) {
 }
 // harita sağ sütunu: madalyon başlığı gerekirse iki satıra sarılır, alt yazı başlığın hemen altına oturur (küçültme yerine)
 // harita sağ sütunu: üç madalyon üst çubuk ile alt menü arasına eşit aralıkla yerleşir (etiketler alttaki madalyona değmez)
-const SUTUN_K = 0.86;
+const SUTUN_K = 0.82;
 function sutunY(i) {
   let ust = 168,
     alt = w - 132,
@@ -2736,7 +2736,7 @@ function muhur(sc, x, y, r = 30) {
     g = sc.add.graphics();
   (g.fillStyle(0, 0.45), g.fillCircle(2, 3, r), g.fillStyle(1250856, 1), g.fillCircle(0, 0, r), g.lineStyle(Math.max(2, r * 0.12), 14200904, 1), g.strokeCircle(0, 0, r), g.lineStyle(1, 16771530, 0.6), g.strokeCircle(0, 0, r * 0.8));
   c.add(g);
-  c.add(sc.add.text(0, r * 0.04, "✓", { fontFamily: "'Alegreya', Georgia, serif", fontStyle: "900", fontSize: Math.round(r * 1.25) + "px", color: "#f4dc90", stroke: "#3a2808", strokeThickness: Math.max(2, r * 0.1) }).setOrigin(0.5));
+  c.add(sc.add.text(0, r * 0.04, "✓", { fontFamily: D, fontStyle: "900", fontSize: Math.round(r * 1.25) + "px", color: "#f4dc90", stroke: "#3a2808", strokeThickness: Math.max(2, r * 0.1) }).setOrigin(0.5));
   return c;
 }
 function sigdir(t, max, metin) {
@@ -2744,26 +2744,28 @@ function sigdir(t, max, metin) {
   if (max) t.setScale(Math.min(1, max / Math.max(1, t.width)));
   return t;
 }
+// Crimson Text'in küçük harf gövdesi dar: aynı puntoda eski yazıdan küçük göründüğü için metin puntoları %8 büyük
+const YK = 1.08;
 function z(e = 30, t = I.ink, s = "800") {
   return {
-    fontFamily: "'Alegreya', Georgia, serif",
-    fontSize: e + "px",
+    fontFamily: "'Crimson Text', Georgia, serif",
+    fontSize: Math.round(e * YK) + "px",
     color: t,
     fontStyle: s,
   };
 }
 function ge(e = 48, t = I.ink) {
-  return { fontFamily: "'Cinzel', Georgia, serif", fontSize: e + "px", color: t, fontStyle: "700" };
+  return { fontFamily: D, fontSize: Math.round(e * YK) + "px", color: t, fontStyle: "700" };
 }
 function Z(e = 34, t = I.cream, s = 5) {
-  // sayılar ve kısa etiketler: başlıklarla aynı aile (Cinzel), keskin ve dik rakamlar
+  // sayılar ve kısa etiketler: Crimson Text kalın, düz (lining) rakamlar; ince koyu kenar yalnız harita üstünde okunurluk için
   return {
     fontFamily: D,
-    fontSize: e + "px",
+    fontSize: Math.round(e * YK) + "px",
     color: t,
     fontStyle: "700",
     stroke: I.stroke,
-    strokeThickness: s,
+    strokeThickness: Math.min(3, s),
   };
 }
 var $t = {
@@ -4961,19 +4963,25 @@ function G(e) {
   for (let a of YABANCI_AD) t = t.split(a.toLocaleUpperCase("tr-TR")).join(a.toUpperCase());
   return t;
 }
-// Cinzel yalnız büyük harf çizer (küçük harfler küçültülmüş büyük harftir): Türkçede "i" noktasız "I" görünüyordu.
-// Cinzel ile yazılan her metin Türkçede Türkçe kurallarıyla büyük harfe çevrilir (yabancı adlar korunur).
+// metin güvenliği: yok edilmiş metne yazılmaz; harf aralığı ve dikey pay ayarı (aşağıda)
 (function () {
   let T0 = Phaser.GameObjects.Text.prototype,
     st = T0.setText;
   let ut = T0.updateText;
   T0.updateText = function () {
     if (!this.canvas || !this.scene || !this.frame?.source) return this;
+    // Crimson Text bitişik harf aralığı (kerning) kullanır: Phaser harf aralığı verilince harfleri tek tek, aralıksız
+    // genişlikle çizip son harfleri kırpıyordu ("SANDIĞI" → "SANDIĞ"). Harf aralığı kapalı; İ noktası ve Ş çengeli
+    // kesilmesin diye üst ve altta küçük pay
+    this.letterSpacing = 0;
+    if (this.padding && this.padding.top < 3) ((this.padding.top = 3), (this.padding.bottom = Math.max(this.padding.bottom, 2)));
     return ut.call(this);
+  };
+  T0.setLetterSpacing = function () {
+    return this;
   };
   T0.setText = function (v) {
     if (!this.canvas || !this.scene) return this;
-    if (Ue() === "tr" && v != null && /Cinzel/.test(this.style?.fontFamily ?? "")) v = G(Array.isArray(v) ? v.join("\n") : String(v));
     return st.call(this, v);
   };
 })();
@@ -8192,7 +8200,7 @@ class ls extends Phaser.Scene {
       i = w * 0.62,
       r = this.add
         .text(T / 2, w * 0.44, "DYNASTY SIEGE", {
-          fontFamily: "Cinzel, 'Trajan Pro', Georgia, serif",
+          fontFamily: D,
           fontStyle: "700",
           fontSize: "76px",
           color: "#f4dc90",
@@ -8204,7 +8212,7 @@ class ls extends Phaser.Scene {
         .setShadow(0, 4, "#000", 12, !0, !0),
       n = this.add
         .text(T / 2, i + 44, "", {
-          fontFamily: "'Alegreya', Georgia, serif",
+          fontFamily: D,
           fontStyle: "700",
           fontSize: "30px",
           color: "#efe3c4",
@@ -8254,15 +8262,8 @@ async function Ua() {
   let e = document.fonts;
   if (!e) return;
   let t = [
-    "900 40px 'Cinzel'",
-    "700 40px 'Cinzel'",
-    "600 40px 'Cinzel'",
-    "700 40px 'Cinzel Decorative'",
-    "800 30px 'Alegreya'",
-    "900 30px 'Alegreya'",
-    "700 30px 'Alegreya'",
-    "500 30px 'Alegreya'",
     "400 30px 'Crimson Text'",
+    "700 30px 'Crimson Text'",
     "600 30px 'Crimson Text'",
   ].map((s) => e.load(s, "ĞğŞşİıÇçÖöÜü").catch(() => null));
   await Promise.race([Promise.all(t), new Promise((s) => setTimeout(s, 2500))]);
@@ -8431,88 +8432,83 @@ var Za = {
     stone: [3353380, 2301208],
     dark: [2761244, 1709329],
   };
+// düğme etiketleri baş harfleri büyük yazılır ("Devam Et", "Haritaya Dön"); İngilizcede bağlaçlar küçük kalır
+function basHarf(t) {
+  let s = String(t ?? ""),
+    tr = Ue() === "tr",
+    kucuk = /^(to|of|the|and|a|an|in|on|for|at|or|by|vs)$/i;
+  return s.replace(/(^|[\s(])([^\s(]+)/g, (h, on, k, i) => {
+    if (!tr && i > 0 && kucuk.test(k)) return on + k.toLowerCase();
+    let ilk = k[0];
+    return on + (tr ? (ilk === "i" ? "İ" : ilk === "ı" ? "I" : ilk.toLocaleUpperCase("tr")) : ilk.toUpperCase()) + k.slice(1);
+  });
+}
+// menü düğmesi renkleri: birincil safir, ikincil kömür, tehlike koyu kızıl (MENU belirteçleriyle aynı yapı)
+const DUGME_RENK = {
+  gold: [0x173a86, 0x0e2457],
+  blue: [0x173a86, 0x0e2457],
+  stone: [0x24252b, 0x17181c],
+  red: [0x7a1d1d, 0x4a1010],
+};
+// genel düğme: köşeleri pahlı levha, ince eskitilmiş altın çerçeve, Crimson Text SemiBold parşömen yazı (taç ve yan süs yok)
 function F(e, t, s, a, i, r, n, o = "gold", l = {}) {
   let d = e.add.container(t, s),
     h = e.add.graphics(),
     u = !0,
-    f = o === "gold" || o === "red",
-    _ = o === "gold" || o === "blue" ? "dugme_ana" : o === "red" ? "dugme_tehlike" : "dugme_ikincil",
-    g = M(_) ? e.add.image(0, 0, _) : null,
-    p = Za[_],
-    y = i,
-    k = a;
-  if (g) {
-    let E = a * 1.08;
-    k = E * (p.x1 - p.x0);
-    let te = (E * g.height) / g.width;
-    (g.setDisplaySize(E, te), (g.y = -((p.y0 + p.y1) / 2 - 0.5) * te), (y = (p.y1 - p.y0) * te));
-  }
-  let v = () => {
-    if (g) {
-      (h.clear(), g.setTint(u ? 16777215 : 6974066));
-      return;
-    }
-    let [E, te] = qa[o];
-    (h.clear(),
-      h.fillStyle(0, 0.45),
-      h.fillRoundedRect(-a / 2 + 3, -i / 2 + 5, a, i, 6),
-      h.fillGradientStyle(u ? E : 3814704, u ? E : 3814704, u ? te : 2762274, u ? te : 2762274, 1),
-      h.fillRect(-a / 2, -i / 2, a, i),
-      h.lineStyle(2, u ? (f ? 13081150 : 9071146) : 5919304, 1),
-      h.strokeRect(-a / 2 + 0.5, -i / 2 + 0.5, a - 1, i - 1),
-      h.lineStyle(1, 0, 0.6),
-      h.strokeRect(-a / 2 + 5, -i / 2 + 5, a - 10, i - 10),
-      h.fillStyle(u ? 13081150 : 5919304, 1));
-    for (let [ye, ze] of [
-      [-a / 2 + 9, -i / 2 + 9],
-      [a / 2 - 9, -i / 2 + 9],
-      [-a / 2 + 9, i / 2 - 9],
-      [a / 2 - 9, i / 2 - 9],
-    ])
-      h.fillCircle(ye, ze, 2.5);
-  };
-  (v(), d.add(g ?? h));
+    K = Math.min(16, i * 0.2),
+    pah = (w0, h0, k) => [
+      { x: -w0 / 2 + k, y: -h0 / 2 }, { x: w0 / 2 - k, y: -h0 / 2 }, { x: w0 / 2, y: -h0 / 2 + k }, { x: w0 / 2, y: h0 / 2 - k },
+      { x: w0 / 2 - k, y: h0 / 2 }, { x: -w0 / 2 + k, y: h0 / 2 }, { x: -w0 / 2, y: h0 / 2 - k }, { x: -w0 / 2, y: -h0 / 2 + k },
+    ],
+    v = (bas) => {
+      let [ust, alt] = DUGME_RENK[o] ?? DUGME_RENK.stone;
+      if (!u) ((ust = 0x2a2a2e), (alt = 0x1c1c20));
+      h.clear();
+      (h.fillStyle(0, 0.5), h.fillPoints(pah(a, i, K).map((q) => ({ x: q.x + 2, y: q.y + 5 })), !0));
+      (h.fillGradientStyle(u ? 0xe2bf6a : 0x77684a, u ? 0xe2bf6a : 0x77684a, u ? 0x8a6a2c : 0x4d4330, u ? 0x8a6a2c : 0x4d4330, 1), h.fillPoints(pah(a, i, K), !0));
+      (h.fillStyle(0x1a140a, 1), h.fillPoints(pah(a - 6, i - 6, K - 2), !0));
+      (h.fillGradientStyle(bas ? alt : ust, bas ? alt : ust, alt, alt, 1), h.fillPoints(pah(a - 10, i - 10, K - 3), !0));
+      (h.fillStyle(16777215, o === "stone" ? 0.04 : 0.07), h.fillRect(-a / 2 + K + 2, -i / 2 + 6, a - 2 * K - 4, i * 0.28));
+      if (i >= 64) (h.lineStyle(1.5, MENU.cerceve, u ? 0.8 : 0.4), h.strokePoints(pah(a - 18, i - 18, Math.max(4, K - 6)), !0, !0));
+    };
+  (v(!1), d.add(h));
   let R = 0;
   if (l.icon) {
-    let E = C(e, 0, 0, l.icon, 1).setOrigin(0.5);
-    if (g) {
-      let te = Math.min(y * 1.05, 70);
-      if (
-        (E.setScale(E.scaleX * (te / Math.max(E.displayWidth, E.displayHeight))), (E.x = r ? -k / 2 + te * 0.5 : 0), r)
-      )
-        R = te * 0.4; // yazı düğmenin ortasına yakın: simge sola, çerçeveye yaslanır
-    } else if ((E.setScale(E.scaleX * (l.iconScale ?? 0.9)), (E.x = r ? -a / 2 + 42 : 0), r)) R = 24;
+    let E = C(e, 0, 0, l.icon, 1).setOrigin(0.5),
+      te = Math.min(i * 0.62, 64);
+    (E.setScale(E.scaleX * (te / Math.max(E.displayWidth, E.displayHeight))), (E.x = r ? -a / 2 + 18 + te / 2 : 0));
+    if (r) R = te / 2 + 4;
     d.add(E);
   }
   let J = Math.round(l.size ?? 34),
-    B = e.add
-      .text(R, 0, G(r), { fontFamily: D, fontStyle: "700", fontSize: J + "px", color: g ? "#f4dc90" : "#e9dcc0" })
-      .setOrigin(0.5)
-      .setLetterSpacing(1)
-      .setShadow(0, 2, "#000000", 5, !1, !0);
+    B = e.add.text(R, 0, basHarf(r), { fontFamily: D, fontStyle: "600", fontSize: J + "px", color: MENU.parsomen }).setOrigin(0.5).setShadow(0, 2, "#000000", 4, !1, !0),
+    orta = () => {
+      // ş, ç, ğ gibi alt uzantılar çerçeveye yaklaşmasın: büyük harf gövdesine göre ortala
+      let mt = B.getTextMetrics?.();
+      if (mt) B.setY(((mt.descent - mt.ascent * 0.06) / 2 - 1) * B.scaleY);
+    };
   d.add(B);
   let N = e.add.zone(0, 0, a + 10, i + 14).setInteractive({ useHandCursor: !0 });
   (d.add(N),
     (d.zone = N),
-    N.on("pointerdown", () => u && e.tweens.add({ targets: d, scale: 0.96, duration: 60 })),
-    N.on("pointerout", () => e.tweens.add({ targets: d, scale: 1, duration: 80 })),
+    N.on("pointerdown", () => u && (v(!0), e.tweens.add({ targets: d, scale: 0.97, duration: 60 }))),
+    N.on("pointerout", () => (v(!1), e.tweens.add({ targets: d, scale: 1, duration: 80 }))),
     N.on("pointerup", () => {
-      if ((e.tweens.add({ targets: d, scale: 1, duration: 80 }), u)) (V("click", { volume: 0.7 }), n());
+      if ((v(!1), e.tweens.add({ targets: d, scale: 1, duration: 80 }), u)) (V("click", { volume: 0.7 }), n());
     }));
   let ee = () => {
-    let E = l.icon && r ? (g ? Math.min(y * 1.05, 70) * 0.95 : 90) : 0,
-      te = (g ? k * 0.94 : a) - E - (g ? 4 : 30),
-      ye = g ? y * 1.35 : i;
-    B.setScale(Math.min(1, te / B.width, ye / B.height));
+    let E = l.icon && r ? Math.min(i * 0.62, 64) + 8 : 0,
+      te = a - 2 * K - 20 - E;
+    (B.setScale(Math.min(1, te / B.width, (i - 16) / B.height)), orta());
   };
   return (
     ee(),
     (d.setLabel = (E) => {
-      (B.setText(G(E)), ee());
+      (B.setText(basHarf(E)), ee());
     }),
     (d.setEnabled = (E) => {
       if (E === u) return;
-      ((u = E), v(), B.setAlpha(E ? 1 : 0.55));
+      ((u = E), v(!1), B.setAlpha(E ? 1 : 0.55));
     }),
     d
   );
@@ -8730,9 +8726,9 @@ function $a(e, t, s, a, i, r) {
     (o.fillStyle(0, 0.45), o.fillRoundedRect(-a / 2 + 10, -i / 2 + 14, a, i, 18), n.add([o, us(e, a + 24, i + 24)]), r)
   ) {
     let l = e.add
-      .text(0, -i / 2 - 2, G(r), { fontFamily: D, fontStyle: "700", fontSize: "34px", color: "#f4dc90" })
+      .text(0, -i / 2 - 2, G(r), { fontFamily: D, fontStyle: "700", fontSize: "38px", color: MENU.baslikAltin })
       .setOrigin(0.5)
-      .setLetterSpacing(4)
+      .setLetterSpacing(2.5)
       .setShadow(0, 3, "#000000", 6, !1, !0);
     if (M("baslik_seridi")) {
       let d = e.add.image(0, -i / 2 - 10, "baslik_seridi"),
@@ -12842,7 +12838,7 @@ class _s extends Phaser.Scene {
       let alt = GY + GH / 2 - 22,
         yk = alt,
         // üstteki dalga yazısı ve zorluk madalyonlarına değmesin: sığmazsa önce meydan, sonra ezeli satırı düşer
-        sigar = () => satir.reduce((a, q) => a + q.height + 2, 0) <= GH - 150;
+        sigar = () => satir.reduce((a, q) => a + q.height + 2, 0) <= GH - 178;
       for (let q of [...satir].filter((q) => q.meyS || q.ezS)) if (!sigar()) (q.destroy(), satir.splice(satir.indexOf(q), 1));
       for (let q of [...satir].reverse()) ((yk -= q.height + 2), q.setY(yk));
       let b0 = yk - 8,
@@ -13406,8 +13402,8 @@ class _s extends Phaser.Scene {
               (!acik && bi.setTint(4210752).setAlpha(0.7), ic.add(bi));
             }
             if (!acik) ic.add(wt(C(this, RX + 40, yy, "ikon_kilit", 1), 28));
-            ic.add(sigdir(this.add.text(RX + 84, yy - 14, ust ? m("ust." + h).replace("!", "") : m(l.nameKey), z(24, acik ? "#f4dc90" : "#a39c88", "900")).setOrigin(0, 0.5), 360));
-            ic.add(sigdir(this.add.text(RX + 84, yy + 16, !acik ? m("spell.unlockAt", { n: l.unlockStage }) : d === ULT_IDX[h] && y < 5 ? m("gel.ust5") : ust ? m("gel.ustAcik") : m("gel.hazir"), z(24, "#c9c2ae", "800")).setOrigin(0, 0.5), 360));
+            ic.add(sigdir(this.add.text(RX + 84, yy - 17, ust ? m("ust." + h).replace("!", "") : m(l.nameKey), z(24, acik ? "#f4dc90" : "#a39c88", "900")).setOrigin(0, 0.5), 360));
+            ic.add(sigdir(this.add.text(RX + 84, yy + 19, !acik ? m("spell.unlockAt", { n: l.unlockStage }) : d === ULT_IDX[h] && y < 5 ? m("gel.ust5") : ust ? m("gel.ustAcik") : m("gel.hazir"), z(24, "#c9c2ae", "800")).setOrigin(0, 0.5), 360));
           });
         };
       return (ciz(), e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.heroPanel())), [e]);
@@ -19229,10 +19225,10 @@ class Os extends Phaser.Scene {
     for (let [n, o, uzun] of a) {
       let lb = this.add.text(RX, yy, n, z(24, "#c9a24a", "900")),
         vl = uzun
-          ? kutu(this.add.text(RX, yy + 30, o, { ...z(26, "#f2ead6", "800"), lineSpacing: -2 }), RW, 66, 22)
+          ? kutu(this.add.text(RX, yy + 36, o, { ...z(26, "#f2ead6", "800"), lineSpacing: -4 }), RW, 66, 22)
           : this.add.text(RX + RW, yy, o, z(27, "#f2ead6", "900")).setOrigin(1, 0);
       s.add([lb, vl]);
-      yy += uzun ? 36 + vl.displayHeight + 14 : 46;
+      yy += uzun ? 42 + vl.displayHeight + 14 : 48;
       let g = this.add.graphics();
       (g.lineStyle(1, 14200904, 0.25), g.lineBetween(RX, yy - 9, RX + RW, yy - 9), s.add(g));
     }
@@ -19684,7 +19680,6 @@ class Os extends Phaser.Scene {
           t = this.add.container(O / 2, cy),
           pn = pe(this, 0, 0, PW, PH, m("hud.paused"));
         // başlık: antik altın, harf aralığı bir tık dar
-        pn.list.forEach((o) => o.type === "Text" && o.setColor(B.baslikAltin).setLetterSpacing(2.5));
         t.add(pn);
         t.add(this.add.zone(0, 0, PW, PH).setInteractive());
         let y0 = -PH / 2 + 124,
