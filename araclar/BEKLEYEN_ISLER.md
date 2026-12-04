@@ -1,9 +1,9 @@
-# Bekleyen işler (4 Aralık 2026, 03:00)
+# Bekleyen işler (4 Aralık 2026, 07:40)
 
 Her iş `araclar/TESLIM_KONTROLU.md` ile teslim edilir.
 
-Bitti (4 Aralık gecesi): brifing baştan, vakayiname (küçülme, eski gravür, sabit yazı boyu), sonuç ekranı sığdırma, karşı saldırı penceresi, şimşek + gök gürültüsü, 10 yeni ses.
+Bitti: brifing, vakayiname, sonuç ekranı, karşı saldırı, şimşek + gök gürültüsü, 10 ses;
+ahenk turu 1 (kahraman kartı, kahraman detayı, başarımlar, Taç Ağacı açıklaması, mektup sayfası, Surlar Yıkılıyor).
 
-1. **Tüm pencerelerde ahenk taraması** (kap içeriğe göre biçilir, süs gerilmez, yazı küçültülmez; en kısa ve en uzun gerçek metin; TR ve EN):
-   Kahraman ve kahraman detayı, Şan Salonu (emanet, rün, ustalık, başarım), Kraliyet Hazinedarı, Taç Ağacı, ayarlar, giriş ödülü takvimi, güç paneli, bildirimler, kule kartı, öğretici kartları, ikinci şans, duraklatma.
-2. Telefonda kontrol bekleyenler (kullanıcı): kule büyüklüğü düzeltmesi, katılım penceresinin kendiliğinden açılması, ortam seslerinin düzeyi.
+1. Ahenk turu 2: Rünler sekmesi (sol yarı alt boş), Hazinedar Ayrıcalıklar kartları (yazı küçük, kart altı boş), öğretici kartları, bildirimler — EN metinle de.
+2. Telefonda kontrol bekleyenler (kullanıcı): kule büyüklüğü, katılım penceresinin kendiliğinden açılması, ortam seslerinin düzeyi.
