@@ -1,17 +1,9 @@
-# Bekleyen işler (4 Aralık 2026, 02:10)
+# Bekleyen işler (4 Aralık 2026, 03:00)
 
 Her iş `araclar/TESLIM_KONTROLU.md` ile teslim edilir.
 
-1. **Brifing penceresi baştan** (kullanıcı: "aşırı karışık, düzensiz, özensiz", IMG_4838)
-   - Harita önizlemesindeki yazılar (5 DALGA, NORMAL, olay metni, gece notu) resmin üstünde yüzüyor; ayrı, düzenli bir bilgi bloğuna alınmalı.
-   - Komutanlar sütununda tek boss büyük boşlukta yüzüyor.
-   - Kahraman sırası: kilitli kartların "9./14. bölümde katılır" yazıları küçük ve hizasız; ad ve komutan satırı dağınık.
-   - Takviyeler: "Elde …" yazısı kesik, simgeler farklı boyda, satır hizasız.
-   - Savaşa Başla çerçevenin altına taşıyor.
-2. **Vakayiname**
-   - Sayfa çevirince içerik küçülüyor.
-   - Tablolar kitabın eskiliğine uymuyor (parşömen tonu, çerçeve, yaşlandırma).
-   - Ölçü yanlış, kitaptan taşıyor; açı (perspektif) kitaba uymuyor.
-3. **Zafer ekranı telefona sığmıyor**: arma üstten, şövalye alttan kesiliyor; Sonraki Bölüm düğmesi çerçeveye taşıyor.
-4. **Tüm pencerelerde ahenk taraması** (kap içeriğe göre biçilir, süs gerilmez, yazı küçültülmez).
-5. Telefonda kontrol bekleyenler: kule büyüklüğü düzeltmesi, katılım penceresinin kendiliğinden açılması.
+Bitti (4 Aralık gecesi): brifing baştan, vakayiname (küçülme, eski gravür, sabit yazı boyu), sonuç ekranı sığdırma, karşı saldırı penceresi, şimşek + gök gürültüsü, 10 yeni ses.
+
+1. **Tüm pencerelerde ahenk taraması** (kap içeriğe göre biçilir, süs gerilmez, yazı küçültülmez; en kısa ve en uzun gerçek metin; TR ve EN):
+   Kahraman ve kahraman detayı, Şan Salonu (emanet, rün, ustalık, başarım), Kraliyet Hazinedarı, Taç Ağacı, ayarlar, giriş ödülü takvimi, güç paneli, bildirimler, kule kartı, öğretici kartları, ikinci şans, duraklatma.
+2. Telefonda kontrol bekleyenler (kullanıcı): kule büyüklüğü düzeltmesi, katılım penceresinin kendiliğinden açılması, ortam seslerinin düzeyi.
