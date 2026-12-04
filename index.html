@@ -20313,7 +20313,7 @@ class Os extends Phaser.Scene {
       H = Math.min(w * 0.86, (yan + 120) * 1.65),
       koy = () => {
         if (!this.scene.isActive() || !this.textures.exists(kh)) return;
-        let im = this.add.image(O / 2 - 560 * k - yan * 0.42, w + 10, kh).setOrigin(0.5, 1).setDepth(1.5);
+        let im = this.add.image(O / 2 - 560 * k - yan * 0.42, w - 6, kh).setOrigin(0.5, 1).setDepth(1.5);
         (im.setScale(H / im.height), zafer || im.setTint(8421504).setAlpha(0.85));
         let x0 = im.x;
         (im.setX(x0 - 80).setAlpha(0), this.tweens.add({ targets: im, x: x0, alpha: zafer ? 1 : 0.85, duration: 700, delay: 300, ease: "Cubic.Out" }));
@@ -20477,9 +20477,11 @@ class Os extends Phaser.Scene {
       d = M(l);
     let kisa = e.victory ? 0 : 130;
     // sonuç bir pencere değil, bir sahne: içerik ekran yüksekliğini doldurur
-    let ok = Math.min(1.12, (w - 20) / 1010, (O - 40) / 1520);
+    // arma (tepe -595) ile panel tabanı (+400) birlikte ekrana sığar: üstte ve altta 14 birim pay (arma tepeden kesiliyordu)
+    let boy = 995 - kisa,
+      ok = Math.min(1.12, (w - 28) / boy, (O - 40) / 1520);
     this.sonRapor = e.rapor ?? null;
-    (o.setScale(ok), o.setY(w / 2 + 62 * ok), (this.genisSonuc = this.sonucKahraman(ok, e.victory)));
+    (o.setScale(ok), o.setY((w - boy * ok) / 2 + 595 * ok), (this.genisSonuc = this.sonucKahraman(ok, e.victory)));
     if ((o.add(pe(this, 0, 40 - kisa / 2, 1100, 720 - kisa, d ? void 0 : e.victory ? m("end.victory") : m("end.defeat"))), d)) {
       let f = this.add.image(0, -392, l),
         _ = 500;
@@ -20524,7 +20526,7 @@ class Os extends Phaser.Scene {
       hzYazi = null;
     if (e.victory) {
       let YB = M("z_yildiz") && M("z_yildiz_yuva"),
-        SY = d ? -168 : -240;
+        SY = d ? -188 : -240;
       for (let g = 0; g < 5; g++) {
         let p = (g - 2) * 128,
           y = SY + Math.abs(g - 2) * 12;
@@ -20581,11 +20583,13 @@ class Os extends Phaser.Scene {
       }
       hzToplam = bir.find((x) => x.treasure)?.treasure ?? 0;
       let CX = -270,
-        CY = d ? 100 : 36,
+        CY = d ? 92 : 36,
+        KWB = 150;
         bs = KUC(this.b.gunluk ? m("daily.title") : n.length ? m("end.rewards") : m("end.replayReward"));
-      (bs.setPosition(CX, CY - 106), o.add(bs), bir.length || bs.setVisible(!1));
+      // başlık kartların hemen üstünde (kartın tacına binmez)
+      (bs.setPosition(CX, CY - ((NK0) => (NK0 > 3 ? 132 : KWB) * (4 / 3) / 2 + 20)(Math.min(r.length, 4))), o.add(bs), bir.length || bs.setVisible(!1));
       let NK = Math.min(bir.length, 4),
-        KA = NK > 3 ? 140 : 178;
+        KA = NK > 3 ? 140 : 172;
       bir.slice(0, NK).forEach((g, k) => {
         let [ik, yz] = yi(g),
           x = CX + (k - (NK - 1) / 2) * KA,
@@ -20593,7 +20597,7 @@ class Os extends Phaser.Scene {
         if (M("z_odul_karti")) {
           let ki = this.add.image(0, 0, "z_odul_karti");
           // ödül kartın kahramanıdır: halkanın içini doldurur, hafifçe taşar; süs çerçeve geri planda kalır
-          let KW = NK > 3 ? 132 : 164;
+          let KW = NK > 3 ? 132 : KWB;
           ki.setScale(KW / ki.width);
           let kh = ki.displayHeight;
           kart.add(ki);
@@ -20613,7 +20617,7 @@ class Os extends Phaser.Scene {
       });
       // --- sağ: kahraman ve deneyim çubuğu ---
       let HX = 250,
-        HY0 = CY - 40,
+        HY0 = CY - 28,
         onceki = (t.heroXp[s] ?? 0) - a,
         lv0 = Ne(onceki),
         lv1 = Ne(t.heroXp[s] ?? 0);
@@ -20701,7 +20705,7 @@ class Os extends Phaser.Scene {
     }
     let h = ce.find((f) => f.id === e.stageId + 1),
       u = e.victory && h?.playable,
-      BYB = PY0 + PH0 / 2 - 84;
+      BYB = PY0 + PH0 / 2 - 98;
     let hb = e.victory && hzToplam > 0,
       git = (fn) => () => (e.victory ? gecisReklami(this, fn) : fn());
     if (hb) {
@@ -20712,7 +20716,8 @@ class Os extends Phaser.Scene {
       (o.add(F(this, u ? -380 : -180, BYB, 280, 74, m("end.retry"), git(() => this.restart()), "stone")),
         o.add(F(this, u ? -80 : 180, BYB, 280, 74, m("end.map"), git(() => this.b.scene.start("Map")), "stone")));
     if (u) {
-      let sd = savasDugmesi(this, hb ? 368 : 300, BYB - 6, hb ? 360 : 400, m("end.next"), git(() => this.b.scene.start("Battle", { stageId: h.id })));
+      // kılıçlı düğme çerçevenin iç kenarını geçmez
+      let sd = savasDugmesi(this, hb ? 352 : 300, BYB - 6, hb ? 320 : 380, m("end.next"), git(() => this.b.scene.start("Battle", { stageId: h.id })));
       (o.add(sd), this.tweens.add({ targets: sd, scale: 1.035, duration: 900, yoyo: !0, repeat: -1, ease: "Sine.InOut", delay: 2200 }));
     }
     (o.setScale(ok * 0.7), this.tweens.add({ targets: o, scale: ok, duration: 260, ease: "Back.Out" }));
@@ -20817,7 +20822,7 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
     ilk = !r.ilkKatlama,
     kat = ilk ? REKLAM.ilkKatlamaKat : REKLAM.ganimetKat,
     mesgul = !1;
-  let ust = sc.add.text(x, y - 58, "\u25B6  " + G(ilk ? m("reklam.ilk") : m("reklam.dinle")), { fontFamily: D, fontStyle: "700", fontSize: "22px", color: "#9fd0ff" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0);
+  let ust = sc.add.text(x, y - 54, "\u25B6  " + G(ilk ? m("reklam.ilk") : m("reklam.dinle")), { fontFamily: D, fontStyle: "700", fontSize: "22px", color: "#9fd0ff" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0);
   let d = F(
     sc,
     x,
