@@ -11817,7 +11817,8 @@ class _s extends Phaser.Scene {
           mt = this.add.text(O2, W2, var_ ? m("mektup." + (q + 1)) : m("mektup.kilitli", { n: MEKTUP_BOLUM[q] }), { fontFamily: Gs, fontStyle: var_ ? "italic 700" : "700", fontSize: Math.round(fs * h) + "px", color: var_ ? "#4a120c" : "#3a2614", lineSpacing: 10 * h, wordWrap: { width: SW, useAdvancedWrap: !0 } }).setOrigin(0.5, 0);
           if (mt.height <= SH) break;
         }
-        mt.setY(f(0, 0.45)[1] - mt.height / 2);
+        // metin ve altındaki mühür izi birlikte sayfanın ortasında
+        mt.setY(f(0, 0.46)[1] - (mt.height + (var_ ? 46 * h : 0)) / 2);
         // mektubun altında imza yerine küçük kızıl mühür izi
         if (var_) {
           let ml = this.add.graphics(),
@@ -11914,7 +11915,16 @@ class _s extends Phaser.Scene {
         let o = tacPuan() - tacHarcanan();
         (n.add(this.add.text(CX, 92, m("tac.puan", { n: o }), { ...Z(58, "#ffe39a", 7) }).setOrigin(0.5)),
           M("ui_ipucu_seridi") && n.add(this.add.image(CX, 130, "ui_ipucu_seridi").setDisplaySize(620, 27)));
-        n.add(this.add.text(CX, 146, m("tac.aciklama"), { ...z(36, "#f1e6cc", "700"), align: "center", wordWrap: { width: VW.width * 0.7 }, stroke: "#120c06", strokeThickness: 5 }).setOrigin(0.5, 0));
+        // açıklama iki dengeli satır (cümle başına bir satır), ağacın üstünde yumuşak koyu bir şeritte
+        {
+          let ac = this.add.text(CX, 150, m("tac.aciklama").replace(/\. /, ".\n"), { ...z(30, "#f1e6cc", "700"), align: "center", lineSpacing: 2, stroke: "#120c06", strokeThickness: 4 }).setOrigin(0.5, 0);
+          if (ac.width > VW.width * 0.86) ac.setScale((VW.width * 0.86) / ac.width);
+          let sg = this.add.graphics(),
+            gw = ac.displayWidth + 120,
+            gh = ac.displayHeight + 16;
+          for (let k = 0; k < 10; k++) (sg.fillStyle(0, 0.07), sg.fillRoundedRect(CX - gw / 2 + k * 6, 142 + k * 0.8, gw - k * 12, gh - k * 1.6, gh / 2));
+          n.add([sg, ac]);
+        }
         a.forEach((l, h) => {
           let [u, f] = i[h],
             _ = VW.x + VW.width * u,
