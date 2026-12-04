@@ -20096,20 +20096,24 @@ class Os extends Phaser.Scene {
     let c = this.add.container(O / 2, w / 2);
     kok.add(c);
     // düzen: solda Thorgar, sağında başlık ve metin; altta üç eşit düğme ve açıklamaları; sağ üstte geri sayım halkası
+    // kap içeriğe göre: üst bölge (portre + metin) ve alt bölge (düğmeler + açıklamaları); aralarında boşluk kalmaz
     let KW = 1320,
-      KH = 560;
+      KH = 500;
     c.add(M("panel_kucuk") ? us(this, KW, KH) : this.add.rectangle(0, 0, KW, KH, 660528).setStrokeStyle(4, 14200904));
-    let px = -KW / 2 + 170,
-      py = -KH / 2 + 170;
+    let px = -KW / 2 + 180,
+      py = -KH / 2 + 168;
     c.add(Ae(this, px, py, 88, "kahraman_thorgar_portre", he.thorgar.color ?? 9075298));
     if (M("brf_kahraman_yuva_secili")) {
       let fr = this.add.image(px, 0, "brf_kahraman_yuva_secili");
       (fr.setScale((88 * 2 + 4) / 0.645 / fr.width), fr.setY(py - (0.521 - 0.5) * fr.displayHeight), c.add(fr));
     }
     let tx = px + 150,
-      TW = KW / 2 - 150 - tx;
-    (c.add(sigdir(this.add.text(tx, -KH / 2 + 66, G(m("sans.baslik")), { fontFamily: DD, fontStyle: "900", fontSize: "44px", color: "#ff9a6a", stroke: "#1a0804", strokeThickness: 6 }).setLetterSpacing(2), TW)),
-      c.add(kutu(this.add.text(tx, -KH / 2 + 130, m("sans.metin", hk()), { ...z(30, "#f1e7cd", "700"), lineSpacing: 4 }), TW, 170, 24)));
+      TW = KW / 2 - 190 - tx,
+      bas = sigdir(this.add.text(tx, 0, G(m("sans.baslik")), { fontFamily: DD, fontStyle: "900", fontSize: "44px", color: "#ff9a6a", stroke: "#1a0804", strokeThickness: 6 }).setLetterSpacing(2), TW),
+      mtn = this.add.text(tx, 0, m("sans.metin", hk()), { ...z(29, "#f1e7cd", "700"), lineSpacing: 4, wordWrap: { width: TW, useAdvancedWrap: !0 } }),
+      // başlık ve metin birlikte portrenin dikey ortasına hizalanır
+      bh = bas.displayHeight + 10 + mtn.height;
+    (bas.setY(py - bh / 2), mtn.setY(py - bh / 2 + bas.displayHeight + 10), c.add([bas, mtn]));
     let bitti = !1,
       sec = (k) => {
         if (bitti) return;
@@ -20117,7 +20121,7 @@ class Os extends Phaser.Scene {
       };
     let yeter = (P().diamonds ?? 0) >= ELMAS.ikinciSans,
       izliyor = !1,
-      by = KH / 2 - 140,
+      by = KH / 2 - 128,
       BX = [-400, 0, 400],
       bR = F(
         this,
@@ -20143,8 +20147,8 @@ class Os extends Phaser.Scene {
     c.add(this.add.text(BX[0], by + 72, m("sans.yari"), z(26, "#9fd0ff", "800")).setOrigin(0.5));
     c.add(this.add.text(BX[1], by + 72, yeter ? m("sans.tam") : m("sans.yetersiz", { n: P().diamonds ?? 0 }), z(26, yeter ? "#f4dc90" : "#c98a7a", "800")).setOrigin(0.5));
     let kalan = 10,
-      SX = KW / 2 - 110,
-      SY = -KH / 2 + 110,
+      SX = KW / 2 - 118,
+      SY = -KH / 2 + 118,
       hl = this.add.graphics(),
       sy = this.add.text(SX, SY, "10", { fontFamily: DD, fontStyle: "900", fontSize: "48px", color: "#f4dc90" }).setOrigin(0.5);
     c.add([hl, sy]);
