@@ -3250,7 +3250,7 @@ var $t = {
   "gel.y5": "üstün büyü açıldı",
   "gel.yildizTam": "★ 5 yıldız",
   "gel.yAlt": "Her yıldız: can ve güç +%8. 3★ büyüler güçlenir, 5★ üstün büyü.",
-  "gel.y3d": "3★: büyüler +%25. 5★: üstün büyü.",
+  "gel.y3d": "3★ · büyüler +%25\n5★ · üstün büyü",
   "gel.y5d": "5★: üstün büyü açık.",
   "gel.agac": "Yetenek Ağacı",
   "gel.puan": "Puan: {n}",
@@ -3276,7 +3276,7 @@ var $t = {
   "run.zehir.d": "%{p} çift vuruş",
   "run.kalkan.d": "can +%{p}",
   "run.altin.d": "altın +%{p}",
-  "run.bos": "Boş yuva: rün takmak için dokun",
+  "run.bos": "Boş yuva\nDokun, rün tak",
   "run.birles": "Birleştir",
   "run.adet": "Kesede {n}",
   "run.yok": "Elinde rün yok. Zaferlerden ve boss bölümlerinden düşer.",
@@ -4358,7 +4358,7 @@ var Ls = {
   "gel.y5": "ultimate spell unlocked",
   "gel.yildizTam": "★ 5 stars",
   "gel.yAlt": "Each star: +8% life and power. 3★ stronger spells, 5★ ultimate.",
-  "gel.y3d": "3★: spells +25%. 5★: ultimate spell.",
+  "gel.y3d": "3★ · spells +25%\n5★ · ultimate spell",
   "gel.y5d": "5★: ultimate spell unlocked.",
   "gel.agac": "Skill Tree",
   "gel.puan": "Points: {n}",
@@ -4384,7 +4384,7 @@ var Ls = {
   "run.zehir.d": "{p}% double hit",
   "run.kalkan.d": "life +{p}%",
   "run.altin.d": "gold +{p}%",
-  "run.bos": "Empty slot: tap to set a rune",
+  "run.bos": "Empty slot\nTap to set a rune",
   "run.birles": "Merge",
   "run.adet": "{n} in pouch",
   "run.yok": "You have no runes. They drop from victories and boss stages.",
@@ -13528,7 +13528,7 @@ class _s extends Phaser.Scene {
             let ps = m(i.passiveKey),
               ik = ps.indexOf(":"),
               SY = KH / 2 - 150,
-              pt = kutu(this.add.text(0, y0 + 74, ((x) => x.charAt(0).toLocaleUpperCase(Ue() === "tr" ? "tr" : "en") + x.slice(1))(ik > 0 ? ps.slice(ik + 1).trim() : ps), { ...z(24, "#e9e1cc", "700"), align: "center", lineSpacing: -3 }).setOrigin(0.5, 0), iw + 8, SY - 30 - (y0 + 72), 22);
+              pt = kutu(this.add.text(0, y0 + 74, ((x) => x.charAt(0).toLocaleUpperCase(Ue() === "tr" ? "tr" : "en") + x.slice(1))(ik > 0 ? ps.slice(ik + 1).trim() : ps), { ...z(22, "#e9e1cc", "700"), align: "center", lineSpacing: -2, wordWrap: { width: iw + 4, useAdvancedWrap: !0 } }).setOrigin(0.5, 0), iw + 8, SY - 22 - (y0 + 72), 20);
             k.add(pt);
             i.spells.forEach((l, d) => {
               let acik = (P().bestStars[l.unlockStage - 1] ?? 0) > 0 || l.unlockStage <= 1,
@@ -14009,13 +14009,14 @@ class _s extends Phaser.Scene {
           ic.add(this.add.text(0, -PH / 2 + 150, m("glory.featCount", { a: say, b: BASARIM.length }), { fontFamily: D, fontStyle: "700", fontSize: "24px", color: "#c9a24a" }).setOrigin(0.5).setLetterSpacing(2));
           // 4×3 yatay kart: solda madalyon, sağda başlık, açıklama ve ilerleme (dar sütunlarda yazılar çubuklara biniyordu)
           BASARIM.forEach(([k, f, ilerle], i) => {
+            // madalyon ile yazı arasında nefes payı; son sıra çerçeveye değmez
             let CW = 522,
-              RH = 150,
+              RH = 142,
               cx = -PW / 2 + 82 + CW / 2 + (i % 3) * CW,
-              cy = -PH / 2 + 182 + RH / 2 + Math.floor(i / 3) * RH,
-              x = cx - CW / 2 + 70,
-              tx = cx - CW / 2 + 128,
-              TW = CW - 150,
+              cy = -PH / 2 + 178 + RH / 2 + Math.floor(i / 3) * RH,
+              x = cx - CW / 2 + 72,
+              tx = cx - CW / 2 + 140,
+              TW = CW - 168,
               acik = basarimVar(k);
             let zg = this.add.graphics();
             (zg.fillStyle(0, acik ? 0.28 : 0.4), zg.fillRoundedRect(cx - CW / 2 + 8, cy - RH / 2 + 8, CW - 16, RH - 16, 14), zg.lineStyle(2, acik ? 14200904 : 4737096, acik ? 0.8 : 0.6), zg.strokeRoundedRect(cx - CW / 2 + 8, cy - RH / 2 + 8, CW - 16, RH - 16, 14), ic.add(zg));
@@ -14026,11 +14027,13 @@ class _s extends Phaser.Scene {
             madalyon(x, cy, 38, "basarim_" + k, acik);
             // sabit bölgeler: başlık (üst), açıklama (en çok iki satır, gerekirse küçülür), durum satırı (kartın dibine sabit)
             let UST = cy - RH / 2 + 14,
-              ALT = cy + RH / 2 - 26,
-              bt0 = sigdir(this.add.text(tx, UST, m("feat." + k), { fontFamily: D, fontStyle: "700", fontSize: "26px", color: acik ? "#f4dc90" : "#c9c2ae" }).setOrigin(0, 0), TW),
-              ac = kutu(this.add.text(tx, UST + 34, m("feat." + k + ".d"), { ...z(22, acik ? "#e2dac6" : "#b0a894", "700"), lineSpacing: -3 }).setOrigin(0, 0), TW, ALT - 14 - (UST + 34), 19);
+              ALT = cy + RH / 2 - 18,
+              bt0 = sigdir(this.add.text(tx, UST - 2, m("feat." + k), { fontFamily: D, fontStyle: "700", fontSize: "25px", color: acik ? "#f4dc90" : "#c9c2ae" }).setOrigin(0, 0), acik ? TW - 40 : TW),
+              // açıklamalar her kartta aynı boyda (kart kart farklı küçülme ahengi bozuyordu)
+              ac = this.add.text(tx, UST + 31, m("feat." + k + ".d"), { ...z(21, acik ? "#e2dac6" : "#b0a894", "700"), lineSpacing: -5, wordWrap: { width: TW, useAdvancedWrap: !0 } }).setOrigin(0, 0);
             ic.add([bt0, ac]);
-            if (acik) (ic.add(muhur(this, tx + TW - 16, ALT, 16)), ic.add(this.add.text(tx + TW - 40, ALT, m("feat.won"), z(22, "#f2d98a", "800")).setOrigin(1, 0.5)));
+            // kazanılan: kartın sağ üst köşesinde mühür (açıklamanın üstüne binen uzun yazı yerine)
+            if (acik) ic.add(muhur(this, cx + CW / 2 - 34, cy - RH / 2 + 32, 18));
             else if (ilerle) {
               let [a, b] = ilerle(),
                 sayi = this.add.text(tx + TW, ALT, Math.min(a, b).toLocaleString(Ue()) + " / " + b.toLocaleString(Ue()), z(22, "#c9c2ae", "800")).setOrigin(1, 0.5),
