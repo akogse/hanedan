@@ -12942,7 +12942,8 @@ class _s extends Phaser.Scene {
       ((x0 = Math.min(x0, b.x)), (y0 = Math.min(y0, b.y)), (x1 = Math.max(x1, b.right)), (y1 = Math.max(y1, b.bottom)));
     }
     if (x1 <= x0) return;
-    let UST = 172,
+    // geniş pencereler (brifing) üst çubuğun üstüne çıkabilir: perde zaten çubuğu karartıyor
+    let UST = par.some((o) => o.ustSerbest) ? 18 : 172,
       ALT = w - 16,
       SOL = Ke + 16,
       SAG = T - Ke - 16;
@@ -13111,8 +13112,8 @@ class _s extends Phaser.Scene {
         SG = 650,
         satir = [],
         kinG = e.waves.flatMap((q) => q.groups).find((g) => g.boss === "kinli" && P().kin?.[g.enemy]);
-      satir.push(this.add.text(LX, 0, e.gunluk ? m("daily.k." + e.gunluk) + ": " + m("daily.k." + e.gunluk + ".d") : m(e.eventKey, e.eventP), { ...z(24, "#f2ead6", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0));
-      if (e.hava) satir.push(this.add.text(LX, 0, m("hava." + e.hava + ".d"), { ...z(22, "#bfe0ff", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
+      satir.push(this.add.text(LX, 0, e.gunluk ? m("daily.k." + e.gunluk) + ": " + m("daily.k." + e.gunluk + ".d") : m(e.eventKey, e.eventP), { ...z(27, "#f2ead6", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0));
+      if (e.hava) satir.push(this.add.text(LX, 0, m("hava." + e.hava + ".d"), { ...z(25, "#bfe0ff", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
       let ezB = !e.gunluk && !e.sonsuz && ezeliBurada(e.id);
       if (ezB) satir.push(this.add.text(LX, 0, m("ezeli.not", { ad: ezeliAd(ezB), n: ezB.hasar }), { ...z(22, "#ff9a7a", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
       if (ezB) satir[satir.length - 1].ezS = !0;
@@ -13137,8 +13138,8 @@ class _s extends Phaser.Scene {
           if (q.getWrappedText().length <= n) break;
         }
       }
-      let bUst = YY + YH / 2 + 14,
-        bAlt = PH / 2 - 222,
+      let bUst = YY + YH / 2 + 6,
+        bAlt = PH / 2 - 244,
         topH = () => satir.reduce((a, q) => a + q.height + 6, -6),
         sigar = () => topH() <= bAlt - bUst;
       for (let q of [...satir].filter((q) => q.meyS || q.ezS)) if (!sigar()) (q.destroy(), satir.splice(satir.indexOf(q), 1));
@@ -13239,7 +13240,7 @@ class _s extends Phaser.Scene {
             let h2 = this.add.graphics();
             (h2.lineStyle(4, kizil ? 12088115 : 14200904, 1), h2.strokeCircle(x, y, R), t.add(h2));
           }
-          t.add(kutu(this.add.text(x, y + 72, ad, { ...z(24, KREM, "800"), align: "center", lineSpacing: -6 }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0), 166, 56, 21));
+          t.add(kutu(this.add.text(x, y + 72, ad, { ...z(24, KREM, "800"), align: "center", lineSpacing: -6 }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0), 184, 56, 21));
         },
         ezM = !e.gunluk && !e.sonsuz && ezeliBurada(e.id),
         bosslar = [...new Set([...e.waves.flatMap((q) => q.groups.filter((g) => g.boss).map((g) => g.enemy)), ...(ezM ? ["ezeli:" + ezM.tur] : [])])],
@@ -13363,7 +13364,7 @@ class _s extends Phaser.Scene {
         BY = PH / 2 - 92,
         sb;
       // takviyeler: düğmenin solunda üç madalyon + haberci (biri bedava). Seçilenler Savaşa Başla'da ödenir.
-      let TY = PH / 2 - 116,
+      let TY = PH / 2 - 128,
         tkSec = (this.tkSec = []),
         tkBedava = !1,
         tkC = this.add.container(0, 0);
@@ -13387,7 +13388,7 @@ class _s extends Phaser.Scene {
             let st = P().tkStok?.[k] ?? 0,
               yz = bd === k ? m("tk.hediye") : st > 0 ? m("tk.stok", { n: st }) : bedelYaz(d.bedel).toLocaleString(Ue());
             M(d.bedel.treasure ? "ikon_hazine" : "ikon_elmas") && bd !== k && !(st > 0) && tkC.add(wt(C(this, x - 30, y + 62, d.bedel.treasure ? "ikon_hazine" : "ikon_elmas", 1), 28));
-            tkC.add(this.add.text(x + (bd === k || st > 0 ? 0 : 12), y + 62, yz, { ...z(22, bd === k || st > 0 ? "#ffe6a0" : d.bedel.treasure ? "#f4dc90" : "#9fd0ff", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5));
+            tkC.add(this.add.text(x + (bd === k || st > 0 ? 0 : 12), y + 62, yz, { ...z(24, bd === k || st > 0 ? "#ffe6a0" : d.bedel.treasure ? "#f4dc90" : "#9fd0ff", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5));
             let zn = this.add.zone(x, y + 10, 140, 130).setInteractive({ useHandCursor: !0 });
             (zn.on("pointerup", () => {
               if (yasak) return this.toast(m("tk.demirYok"));
@@ -13408,7 +13409,7 @@ class _s extends Phaser.Scene {
             let pb = this.add.graphics();
             (pb.fillStyle(9116186, 1), pb.fillCircle(hx + 32, hy + 30, 16), pb.lineStyle(2, 16766080, 1), pb.strokeCircle(hx + 32, hy + 30, 16), pb.fillStyle(16774368, 1), pb.fillTriangle(hx + 27, hy + 22, hx + 27, hy + 38, hx + 40, hy + 30), tkC.add(pb));
           }
-          tkC.add(this.add.text(hx, hy + 62, m(tkBedava ? "tk.hediyeHazir" : "tk.odulAl"), { ...z(22, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5));
+          tkC.add(this.add.text(hx, hy + 62, m(tkBedava ? "tk.hediyeHazir" : "tk.odulAl"), { ...z(24, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5));
           let hz = this.add.zone(hx, hy + 10, 140, 130).setInteractive({ useHandCursor: !0 });
           (hz.on("pointerup", async () => {
             if (tkBedava) return this.toast(m("tk.bedavaHazir"));
@@ -13458,8 +13459,10 @@ class _s extends Phaser.Scene {
         h(),
         t.add(sb),
         t.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())),
-        t.setScale(0.85),
-        this.tweens.add({ targets: t, scale: 1, duration: 200, ease: "Back.Out" }),
+        // brifing büyük açılır: ekranın tüm yüksekliğini kullanır (pencere sığdırma gerekirse küçültür)
+        (t.ustSerbest = !0),
+        t.setScale(1.02),
+        this.tweens.add({ targets: t, scale: 1.2, duration: 200, ease: "Back.Out", onComplete: () => this.pencereSigdir() }),
         [t]
       );
     });
