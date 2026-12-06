@@ -81,6 +81,20 @@ var zt = {
     z_isik: "assets/z_isik.webp",
     z_xp_dolgu: "assets/z_xp_dolgu.webp",
     kh_tam_aldric: "assets/kh_tam_aldric.webp",
+    canta_ikon: "assets/canta_ikon.webp",
+    ganimet_toz: "assets/ganimet_toz.webp",
+    ganimet_kilic_0: "assets/ganimet_kilic_0.webp",
+    ganimet_kilic_1: "assets/ganimet_kilic_1.webp",
+    ganimet_kilic_2: "assets/ganimet_kilic_2.webp",
+    ganimet_zirh_0: "assets/ganimet_zirh_0.webp",
+    ganimet_zirh_1: "assets/ganimet_zirh_1.webp",
+    ganimet_zirh_2: "assets/ganimet_zirh_2.webp",
+    ganimet_tilsim_0: "assets/ganimet_tilsim_0.webp",
+    ganimet_tilsim_1: "assets/ganimet_tilsim_1.webp",
+    ganimet_tilsim_2: "assets/ganimet_tilsim_2.webp",
+    ganimet_cerceve_0: "assets/ganimet_cerceve_0.webp",
+    ganimet_cerceve_1: "assets/ganimet_cerceve_1.webp",
+    ganimet_cerceve_2: "assets/ganimet_cerceve_2.webp",
     kh_tam_sarya: "assets/kh_tam_sarya.webp",
     kh_tam_velmora: "assets/kh_tam_velmora.webp",
     kh_tam_thorgar: "assets/kh_tam_thorgar.webp",
@@ -2921,11 +2935,55 @@ var $t = {
   "gan.yuva.silah": "Silah",
   "gan.yuva.zirh": "Zırh",
   "gan.yuva.tilsim": "Tılsım",
-  "gan.oz.guc": "Hasar +%{v}",
   "gan.oz.can": "Can +%{v}",
   "gan.oz.bekleme": "Büyü bekleme −%{v}",
   "gan.oz.kritik": "Kritik +%{v}",
   "gan.oz.yaricap": "Büyü alanı +%{v}",
+  "gan.t.muhafizKilici": "Muhafız Kılıcı",
+  "gan.t.kalkanKiran": "Kalkan Kıran Balta",
+  "gan.t.sabahYildizi": "Sabah Yıldızı",
+  "gan.t.plakaZirh": "Plaka Zırh",
+  "gan.t.yeminZirhi": "Yemin Zırhı",
+  "gan.t.dikenliZirh": "Dikenli Zırh",
+  "gan.t.aslanMuhru": "Aslan Mührü",
+  "gan.t.yeminYuzugu": "Yemin Yüzüğü",
+  "gan.t.kartalBrosu": "Kartal Broşu",
+  "gan.t.avciYayi": "Avcı Yayı",
+  "gan.t.kuzgunYayi": "Kuzgun Yayı",
+  "gan.t.uzunYay": "Uzun Yay",
+  "gan.t.deriZirh": "Deri Zırh",
+  "gan.t.golgePelerini": "Gölge Pelerini",
+  "gan.t.izciYelegi": "İzci Yeleği",
+  "gan.t.kuzgunTuyu": "Kuzgun Tüyü",
+  "gan.t.kemikOkUcu": "Kemik Ok Ucu",
+  "gan.t.agirOkKesesi": "Ağır Ok Kesesi",
+  "gan.t.atesAsasi": "Ateş Asası",
+  "gan.t.buzAsasi": "Buz Asası",
+  "gan.t.yildizAsasi": "Yıldız Asası",
+  "gan.t.buyucuCuppesi": "Büyücü Cüppesi",
+  "gan.t.runCuppe": "Rün İşlemeli Cüppe",
+  "gan.t.sisPelerini": "Sis Pelerini",
+  "gan.t.kahinKristali": "Kâhin Kristali",
+  "gan.t.yildizKuresi": "Yıldız Küresi",
+  "gan.t.ejderGozu": "Ejder Gözü",
+  "gan.t.dagCekici": "Dağ Çekici",
+  "gan.t.orsKiran": "Örs Kıran",
+  "gan.t.sarsintiTokmagi": "Sarsıntı Tokmağı",
+  "gan.t.demirciOnlugu": "Demirci Önlüğü",
+  "gan.t.dagZirhi": "Dağ Zırhı",
+  "gan.t.runluZirh": "Rünlü Zırh",
+  "gan.t.orsTilsimi": "Örs Tılsımı",
+  "gan.t.korTasi": "Kor Taşı",
+  "gan.t.sakalHalkasi": "Sakal Halkası",
+  "gan.oz.buyuGuc": "Büyü gücü +%{v}",
+  "gan.oz.hiz": "Saldırı hızı +%{v}",
+  "gan.oz.delme": "Zırh delme +%{v}",
+  "gan.oz.yavas": "Vuruşta yavaşlatma %{v}",
+  "gan.oz.kuleHiz": "Kulelerin hızı +%{v}",
+  "gan.oz.askerCan": "Kışla askerleri can +%{v}",
+  "gan.oz.guc": "Saldırı gücü +%{v}",
+  "gan.odak": "Bu bölümde sık düşen ganimet: {ad} · {es}",
+  "gan.bosK": "{ad} için henüz ganimet yok. Bölüm brifinginde hangi eşyanın sık düştüğü yazar.",
   "gan.canta": "Çanta",
   "gan.ganimetler": "Ganimetler",
   "gan.erzak": "Erzak",
@@ -4059,11 +4117,55 @@ var Ls = {
   "gan.yuva.silah": "Weapon",
   "gan.yuva.zirh": "Armor",
   "gan.yuva.tilsim": "Charm",
-  "gan.oz.guc": "Damage +{v}%",
   "gan.oz.can": "Health +{v}%",
   "gan.oz.bekleme": "Spell cooldown −{v}%",
   "gan.oz.kritik": "Critical +{v}%",
   "gan.oz.yaricap": "Spell area +{v}%",
+  "gan.t.muhafizKilici": "Guardsman's Sword",
+  "gan.t.kalkanKiran": "Shieldbreaker Axe",
+  "gan.t.sabahYildizi": "Morning Star",
+  "gan.t.plakaZirh": "Plate Armor",
+  "gan.t.yeminZirhi": "Oath Armor",
+  "gan.t.dikenliZirh": "Spiked Armor",
+  "gan.t.aslanMuhru": "Lion Seal",
+  "gan.t.yeminYuzugu": "Oath Ring",
+  "gan.t.kartalBrosu": "Eagle Brooch",
+  "gan.t.avciYayi": "Hunter's Bow",
+  "gan.t.kuzgunYayi": "Raven Bow",
+  "gan.t.uzunYay": "Longbow",
+  "gan.t.deriZirh": "Leather Jerkin",
+  "gan.t.golgePelerini": "Shadow Cloak",
+  "gan.t.izciYelegi": "Ranger's Vest",
+  "gan.t.kuzgunTuyu": "Raven Feather",
+  "gan.t.kemikOkUcu": "Bone Arrowhead",
+  "gan.t.agirOkKesesi": "Heavy Quiver",
+  "gan.t.atesAsasi": "Fire Staff",
+  "gan.t.buzAsasi": "Frost Staff",
+  "gan.t.yildizAsasi": "Star Staff",
+  "gan.t.buyucuCuppesi": "Mage Robe",
+  "gan.t.runCuppe": "Rune-Stitched Robe",
+  "gan.t.sisPelerini": "Mist Mantle",
+  "gan.t.kahinKristali": "Seer's Crystal",
+  "gan.t.yildizKuresi": "Star Orb",
+  "gan.t.ejderGozu": "Dragon Eye",
+  "gan.t.dagCekici": "Mountain Hammer",
+  "gan.t.orsKiran": "Anvilbreaker",
+  "gan.t.sarsintiTokmagi": "Quake Maul",
+  "gan.t.demirciOnlugu": "Smith's Apron",
+  "gan.t.dagZirhi": "Mountain Mail",
+  "gan.t.runluZirh": "Runed Mail",
+  "gan.t.orsTilsimi": "Anvil Charm",
+  "gan.t.korTasi": "Ember Stone",
+  "gan.t.sakalHalkasi": "Beard Ring",
+  "gan.oz.buyuGuc": "Spell power +{v}%",
+  "gan.oz.hiz": "Attack speed +{v}%",
+  "gan.oz.delme": "Armor pierce +{v}%",
+  "gan.oz.yavas": "Slow on hit {v}%",
+  "gan.oz.kuleHiz": "Tower speed +{v}%",
+  "gan.oz.askerCan": "Barracks soldier health +{v}%",
+  "gan.oz.guc": "Attack power +{v}%",
+  "gan.odak": "Common loot here: {ad} · {es}",
+  "gan.bosK": "No loot for {ad} yet. Each stage briefing shows which item drops there most.",
   "gan.canta": "Bag",
   "gan.ganimetler": "Loot",
   "gan.erzak": "Supplies",
@@ -11346,23 +11448,53 @@ function agacPuan(h) {
 function dalDeger(n) {
   return n >= 4 ? n + 1 : n;
 }
-// ===== GANİMET: kahramanın giydiği eşyalar (silah, zırh, tılsım) =====
-// kalite: 0 bronz (1 özellik), 1 gümüş (2), 2 altın (3). Seviye 1-10: hazineyle, 6'dan sonra elmasla da.
-// ana güç yuvaya göre (silah hasar, zırh can, tılsım büyü bekleme); ek özellikler havuzdan.
+// ===== GANİMET: kahramana özgü eşyalar =====
+// Her kahraman yalnız kendi eşyasını giyer (Aldric kılıç/balta, Sarya yay, Velmora asa, Thorgar çekiç...).
+// Her kahramanın her yuvasında 3 temel eşya var (4 × 3 × 3 = 36), her biri bronz/gümüş/altın düşer.
+// Temel eşya ana özelliği belirler; ek özellikler kahramanın sınıf havuzundan gelir.
+// Her bölümün bir "ganimet odağı" vardır: bölümü tekrar oynamak o eşyanın peşine düşmek demektir.
 var GANIMET_YUVA = ["silah", "zirh", "tilsim"],
-  GANIMET_ANA = { silah: "guc", zirh: "can", tilsim: "bekleme" },
-  GANIMET_ANA_DEGER = [6, 10, 15],
-  GANIMET_OZ = ["guc", "can", "bekleme", "kritik", "yaricap"],
-  GANIMET_OZ_DEGER = { guc: [3, 5, 8], can: [4, 6, 10], bekleme: [2, 4, 6], kritik: [2, 3, 5], yaricap: [3, 5, 8] },
+  GANIMET_KALITE = ["bronz", "gumus", "altin"],
   GANIMET_SEVIYE = 10,
-  GANIMET_KALITE = ["bronz", "gumus", "altin"];
-// ganimet görseli: "ganimet_silah_2" gibi (kalite 0-2); gelmediyse eldeki simgeler
+  // ana özellik değeri (kaliteye göre); ek özellik bunun yarısı civarı
+  GANIMET_DEGER = {
+    guc: [6, 10, 15], buyuGuc: [6, 10, 15], can: [8, 13, 20], hiz: [5, 8, 12], delme: [6, 10, 15], yavas: [5, 8, 12],
+    kritik: [3, 5, 8], bekleme: [4, 7, 10], yaricap: [5, 8, 12], kuleHiz: [2, 3, 5], askerCan: [5, 8, 12],
+  },
+  // sınıf havuzları: fiziksel savaşçılar hasar/delme/hız; büyücü büyü gücü/bekleme/alan
+  GANIMET_HAVUZ = {
+    aldric: ["guc", "can", "kritik", "delme", "yavas", "askerCan"],
+    sarya: ["guc", "hiz", "delme", "kritik", "yavas", "can"],
+    velmora: ["buyuGuc", "bekleme", "yaricap", "yavas", "can", "kritik"],
+    thorgar: ["guc", "can", "kuleHiz", "delme", "yavas", "hiz"],
+  },
+  // [anahtar, ana özellik]
+  GANIMET_TEMEL = {
+    aldric: { silah: [["muhafizKilici", "guc"], ["kalkanKiran", "delme"], ["sabahYildizi", "yavas"]], zirh: [["plakaZirh", "can"], ["yeminZirhi", "askerCan"], ["dikenliZirh", "guc"]], tilsim: [["aslanMuhru", "kritik"], ["yeminYuzugu", "can"], ["kartalBrosu", "delme"]] },
+    sarya: { silah: [["avciYayi", "hiz"], ["kuzgunYayi", "delme"], ["uzunYay", "kritik"]], zirh: [["deriZirh", "can"], ["golgePelerini", "hiz"], ["izciYelegi", "guc"]], tilsim: [["kuzgunTuyu", "kritik"], ["kemikOkUcu", "delme"], ["agirOkKesesi", "yavas"]] },
+    velmora: { silah: [["atesAsasi", "buyuGuc"], ["buzAsasi", "yavas"], ["yildizAsasi", "yaricap"]], zirh: [["buyucuCuppesi", "bekleme"], ["runCuppe", "buyuGuc"], ["sisPelerini", "can"]], tilsim: [["kahinKristali", "bekleme"], ["yildizKuresi", "yaricap"], ["ejderGozu", "buyuGuc"]] },
+    thorgar: { silah: [["dagCekici", "guc"], ["orsKiran", "delme"], ["sarsintiTokmagi", "yavas"]], zirh: [["demirciOnlugu", "kuleHiz"], ["dagZirhi", "can"], ["runluZirh", "guc"]], tilsim: [["orsTilsimi", "kuleHiz"], ["korTasi", "guc"], ["sakalHalkasi", "can"]] },
+  };
+// ganimet görseli: kahramanın 3×3 sayfasından kare ("ganimet_aldric" sayfasında satır=yuva, sütun=temel); yoksa simge
 function ganimetIkon(g) {
-  let k = "ganimet_" + g.y + "_" + g.q;
-  return M(k) ? k : { silah: "ikon_kilic", zirh: "ikon_kalkan", tilsim: "ikon_buyu" }[g.y] ?? "ikon_parca";
+  let k = "ganimet_" + g.h + "_" + g.y + "_" + g.b;
+  if (M(k)) return k;
+  // kahramana özgü çizimler gelene dek ortak çizimler (kalite kendi renginde)
+  let ort = { silah: g.h === "aldric" ? "ganimet_kilic_" : null, zirh: "ganimet_zirh_", tilsim: "ganimet_tilsim_" }[g.y];
+  if (ort && M(ort + g.q)) return ort + g.q;
+  return { silah: { aldric: "ikon_kilic", sarya: "ikon_menzil", velmora: "ikon_buyu", thorgar: "ikon_fiziksel" }[g.h], zirh: "ikon_kalkan", tilsim: "ikon_tac" }[g.y] ?? "ikon_parca";
+}
+function ganimetTemel(g) {
+  return (GANIMET_TEMEL[g.h]?.[g.y] ?? [])[g.b] ?? GANIMET_TEMEL.aldric.silah[0];
+}
+function ganimetAd(g) {
+  return m("gan.kalite." + GANIMET_KALITE[g.q]) + " " + m("gan.t." + ganimetTemel(g)[0]);
 }
 function canta() {
-  return (P().canta ??= []);
+  let c = (P().canta ??= []);
+  // eski (kahramansız) ganimetler o anki kahramana ve yuvanın ilk temeline bağlanır
+  for (let g of c) if (!g.h) ((g.h = P().hero), (g.b = 0), (g.oz = (g.oz ?? []).map((o) => (GANIMET_HAVUZ[g.h].includes(o.t) ? o : { t: GANIMET_HAVUZ[g.h][0], v: o.v }))));
+  return c;
 }
 function giyili(h) {
   return ((P().giyili ??= {})[h] ??= {});
@@ -11375,42 +11507,60 @@ function ganimetSahibi(id) {
   for (let h in gy) for (let y of GANIMET_YUVA) if (gy[h][y] === id) return h;
   return null;
 }
+function ganimetAnaTur(g) {
+  return ganimetTemel(g)[1];
+}
 function ganimetAna(g) {
-  return Math.round(GANIMET_ANA_DEGER[g.q] * (1 + 0.12 * (g.lv - 1)) * 10) / 10;
+  return Math.round(GANIMET_DEGER[ganimetAnaTur(g)][g.q] * (1 + 0.12 * (g.lv - 1)) * 10) / 10;
 }
-function ganimetOzellikUret(q, haric = []) {
-  let havuz = GANIMET_OZ.filter((t) => !haric.includes(t)),
+function ganimetOzellikUret(h, q, haric = []) {
+  let havuz = GANIMET_HAVUZ[h].filter((t) => !haric.includes(t)),
     t = havuz[Math.floor(Math.random() * havuz.length)];
-  return { t, v: GANIMET_OZ_DEGER[t][q] };
+  return { t, v: Math.max(1, Math.round(GANIMET_DEGER[t][q] * (0.45 + Math.random() * 0.2))) };
 }
-function ganimetUret(q, y) {
+function ganimetUret(q, h, y, b) {
+  h ??= P().hero;
   y ??= GANIMET_YUVA[Math.floor(Math.random() * 3)];
-  let g = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), y, q, lv: 1, oz: [], kilit: !1, yeni: !0 };
-  // bronz 1, gümüş 2, altın 3 özellikle doğar
-  for (let i = 0; i <= q; i++) g.oz.push(ganimetOzellikUret(q, g.oz.map((o) => o.t)));
+  b ??= Math.floor(Math.random() * 3);
+  let g = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), h, y, b, q, lv: 1, oz: [], kilit: !1, yeni: !0 };
+  // bronz 1, gümüş 2, altın 3 ek özellikle doğar; ana özellik ek olarak tekrar etmez
+  for (let i = 0; i <= q; i++) g.oz.push(ganimetOzellikUret(h, q, [ganimetAnaTur(g), ...g.oz.map((o) => o.t)]));
   return g;
 }
-// zaferde düşen ganimet: komutanlı bölüm her zaman bırakır; diğerlerinde %35. 3 yıldız ve Demir zorluk kaliteyi artırır.
+// bölümün ganimet odağı: hangi kahramanın hangi eşyası daha sık düşer
+function ganimetOdak(id) {
+  let n = Number(id) || 1;
+  return { h: vt[(n * 3) % 4], y: GANIMET_YUVA[Math.floor((n - 1) / 4) % 3], b: n % 3 };
+}
+// zaferde düşen ganimet: komutanlı bölüm her zaman bırakır; diğerlerinde %40. 3 yıldız ve Demir zorluk kaliteyi artırır.
+// %55 bölümün odağındaki eşya, %25 odak kahramanın başka eşyası, kalanı saflardaki herhangi bir kahramana.
 function ganimetDus(stage, yildiz, mod, gunluk) {
   if (stage.sonsuz) return null;
   let boss = (stage.waves ?? []).some((w) => w.groups.some((g) => g.boss)),
-    ilk = !(P().bestStars?.[stage.id] > 0);
-  if (!boss && Math.random() > (gunluk ? 0.6 : 0.35)) return null;
+    ilk = !(P().bestStars?.[stage.id] > 0),
+    ilkGanimet = !(P().canta ?? []).length;
+  if (!boss && !ilkGanimet && Math.random() > (gunluk ? 0.6 : 0.4)) return null;
   let r = Math.random(),
     altin = 0.05 + (yildiz >= 3 ? 0.07 : 0) + (mod === "demir" ? 0.15 : 0) + (boss ? 0.05 : 0),
     gumus = 0.3 + (yildiz >= 3 ? 0.1 : 0) + (mod === "demir" ? 0.1 : 0),
     q = r < altin ? 2 : r < altin + gumus ? 1 : 0;
-  // komutanlı bölümün ilk zaferi en az gümüş
   if (boss && ilk) q = Math.max(q, 1);
-  let g = ganimetUret(q);
+  let acik = vt.filter((h) => kahramanAcik(h)),
+    od = ganimetOdak(stage.harita ?? stage.id),
+    h = acik.includes(od.h) ? od.h : P().hero,
+    k = Math.random(),
+    g;
+  // ilk ganimet: oyuncunun kendi kahramanına (sistemi hemen tanısın)
+  if (ilkGanimet) g = ganimetUret(q, P().hero, "silah", 0);
+  else if (k < 0.55) g = ganimetUret(q, h, od.y, od.b);
+  else if (k < 0.8) g = ganimetUret(q, h);
+  else g = ganimetUret(q, acik[Math.floor(Math.random() * acik.length)] ?? P().hero);
   (canta().push(g), istat("ganimet"));
   return g;
 }
 function ganimetGiy(h, id) {
   let g = ganimetBul(id);
-  if (!g) return;
-  let eski = ganimetSahibi(id);
-  if (eski) delete giyili(eski)[g.y];
+  if (!g || g.h !== h) return;
   giyili(h)[g.y] = id;
   g.yeni = !1;
   j();
@@ -11419,7 +11569,6 @@ function ganimetCikar(h, y) {
   delete giyili(h)[y];
   j();
 }
-// geliştirme bedeli: hazine seviye ve kaliteyle büyür; 6. seviyeden sonra elmas da ister
 function ganimetBedel(g) {
   if (g.lv >= GANIMET_SEVIYE) return null;
   let tr = Math.round(80 * (g.q + 1) * Math.pow(1.35, g.lv - 1)),
@@ -11431,13 +11580,11 @@ function ganimetGelistir(g) {
   let b = ganimetBedel(g),
     t = P();
   if (!b) return !1;
-  // demir tozu hazinenin dörtte birine kadar yerine geçer
   let tr = b.treasure - b.toz;
   if ((t.treasure ?? 0) < tr || (t.diamonds ?? 0) < b.diamonds) return !1;
   ((t.treasure -= tr), (t.diamonds = (t.diamonds ?? 0) - b.diamonds), (t.toz = (t.toz ?? 0) - b.toz), g.lv++, j());
   return !0;
 }
-// boş özellik yuvası doldurma ve yeniden atma (elmas); kalitenin sınırı (q+1) aşılamaz
 function ganimetOzBedel(g, yenile) {
   return (yenile ? 30 : 60) * (g.q + 1);
 }
@@ -11445,17 +11592,16 @@ function ganimetOzEkle(g) {
   let b = ganimetOzBedel(g, !1),
     t = P();
   if (g.oz.length > g.q || (t.diamonds ?? 0) < b) return !1;
-  ((t.diamonds -= b), g.oz.push(ganimetOzellikUret(g.q, g.oz.map((o) => o.t))), j());
+  ((t.diamonds -= b), g.oz.push(ganimetOzellikUret(g.h, g.q, [ganimetAnaTur(g), ...g.oz.map((o) => o.t)])), j());
   return !0;
 }
 function ganimetOzYenile(g, i) {
   let b = ganimetOzBedel(g, !0),
     t = P();
   if (!g.oz[i] || (t.diamonds ?? 0) < b) return !1;
-  ((t.diamonds -= b), (g.oz[i] = ganimetOzellikUret(g.q, g.oz.filter((_, k) => k !== i).map((o) => o.t))), j());
+  ((t.diamonds -= b), (g.oz[i] = ganimetOzellikUret(g.h, g.q, [ganimetAnaTur(g), ...g.oz.filter((_, k) => k !== i).map((o) => o.t)])), j());
   return !0;
 }
-// eritme: hazine ve demir tozu; kilitli ya da giyili olan eritilmez
 function ganimetEritDeger(g) {
   return { treasure: 40 * (g.q + 1) * g.lv, toz: 10 * (g.q + 1) * (g.q + 1) + 5 * (g.lv - 1) };
 }
@@ -11469,13 +11615,14 @@ function ganimetErit(id) {
 }
 // kahramanın giydiği ganimetlerin toplam etkisi (yüzde); takım: üç yuvada da altın
 function ganimetEtki(h) {
-  let e = { guc: 0, can: 0, bekleme: 0, kritik: 0, yaricap: 0, takim: !1 },
+  let e = { takim: !1 },
     gy = P().giyili?.[h] ?? {},
     altin = 0;
+  for (let k in GANIMET_DEGER) e[k] = 0;
   for (let y of GANIMET_YUVA) {
     let g = gy[y] && ganimetBul(gy[y]);
-    if (!g) continue;
-    e[GANIMET_ANA[y]] += ganimetAna(g);
+    if (!g || g.h !== h) continue;
+    e[ganimetAnaTur(g)] += ganimetAna(g);
     for (let o of g.oz) e[o.t] += o.v;
     if (g.q === 2) altin++;
   }
@@ -11492,18 +11639,22 @@ function ganimetGuc() {
   return toplam;
 }
 function heroCarpan(h) {
-  if (esitSart()) return { guc: 1, can: 1, bekleme: 1, yaricap: 1, kritik: 0 };
+  if (esitSart()) return { guc: 1, can: 1, bekleme: 1, yaricap: 1, kritik: 0, hiz: 1, delme: 0, yavas: 0 };
   let y = heroYildiz(h),
     a = heroAgac(h);
   let gn = ganimetEtki(h);
   return {
-    guc: (1 + 0.08 * (y - 1)) * (1 + 0.08 * dalDeger(a.saldiri)) * (1 + 0.02 * runBonus("h:" + h, "ates")) * (1 + gn.guc / 100),
+    guc: (1 + 0.08 * (y - 1)) * (1 + 0.08 * dalDeger(a.saldiri)) * (1 + 0.02 * runBonus("h:" + h, "ates")) * (1 + (gn.guc + gn.buyuGuc) / 100),
+    // ganimetten: saldırı hızı, zırh delme, vuruşta yavaşlatma
+    hiz: 1 + gn.hiz / 100,
+    delme: Math.min(0.6, gn.delme / 100),
+    yavas: Math.min(0.4, gn.yavas / 100),
     can: (1 + 0.08 * (y - 1)) * (1 + 0.1 * dalDeger(a.savunma)) * (1 + 0.03 * runBonus("h:" + h, "kalkan")) * (1 + gn.can / 100),
     bekleme: (1 - 0.06 * dalDeger(a.buyu)) * (1 - 0.015 * runBonus("h:" + h, "simsek")) * Math.max(0.5, 1 - gn.bekleme / 100),
     yaricap: (1 + 0.012 * runBonus("h:" + h, "ayaz")) * (1 + gn.yaricap / 100),
     kritik: 0.015 * runBonus("h:" + h, "zehir") + gn.kritik / 100,
     // takım bonusu: üç altın parça büyü gücünü ayrıca artırır
-    buyuGuc: (y >= 3 ? 1.25 : 1) * (gn.takim ? 1.2 : 1),
+    buyuGuc: (y >= 3 ? 1.25 : 1) * (gn.takim ? 1.2 : 1) * (1 + gn.buyuGuc / 200),
   };
 }
 // rünler: envanterde {t, s}; takılı olanlar runTak[hedef] = [{t,s}|null,...]; hedef "archer" gibi kule ya da "h:aldric"
@@ -13323,6 +13474,12 @@ class _s extends Phaser.Scene {
         satir = [],
         kinG = e.waves.flatMap((q) => q.groups).find((g) => g.boss === "kinli" && P().kin?.[g.enemy]);
       satir.push(this.add.text(LX, 0, e.gunluk ? m("daily.k." + e.gunluk) + ": " + m("daily.k." + e.gunluk + ".d") : m(e.eventKey, e.eventP), { ...z(27, "#f2ead6", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0));
+      // bu bölümün ganimet odağı: tekrar oynamanın bir nedeni
+      if (!e.sonsuz && !e.gunluk) {
+        let od = ganimetOdak(e.harita ?? e.id),
+          oh = kahramanAcik(od.h) ? od.h : P().hero;
+        satir.push(this.add.text(LX, 0, m("gan.odak", { ad: m(he[oh].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0], es: m("gan.t." + GANIMET_TEMEL[oh][od.y][od.b][0]) }), { ...z(23, "#f2c45a", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
+      }
       if (e.hava) satir.push(this.add.text(LX, 0, m("hava." + e.hava + ".d"), { ...z(25, "#bfe0ff", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
       let ezB = !e.gunluk && !e.sonsuz && ezeliBurada(e.id);
       if (ezB) satir.push(this.add.text(LX, 0, m("ezeli.not", { ad: ezeliAd(ezB), n: ezB.hasar }), { ...z(22, "#ff9a7a", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
@@ -13763,7 +13920,7 @@ class _s extends Phaser.Scene {
           });
           // toplam etki: yalnız sıfırdan büyük olanlar
           let et = ganimetEtki(hero),
-            satir = GANIMET_OZ.filter((t) => et[t] > 0).map((t) => ozYazi(t, Math.round(et[t] * 10) / 10));
+            satir = GANIMET_HAVUZ[hero].filter((t) => et[t] > 0).map((t) => ozYazi(t, Math.round(et[t] * 10) / 10));
           if (et.takim) satir.push(m("gan.takim"));
           let ey = UST + 360;
           satir.forEach((q, i) => ic.add(sigdir(this.add.text(LX, ey + i * 34, q, z(24, i === satir.length - 1 && et.takim ? "#ffd560" : "#cfe2ff", "800")).setOrigin(0.5, 0), 540)));
@@ -13771,14 +13928,15 @@ class _s extends Phaser.Scene {
           let ay = this.add.graphics();
           (ay.lineStyle(2, 0xc9a24a, 0.5), ay.lineBetween(RX0 - 34, UST - 20, RX0 - 34, PH / 2 - 60), ic.add(ay));
           // --- sağ: ızgara ---
-          let liste = [...canta()].sort((a, b) => b.q - a.q || b.lv - a.lv),
+          // ızgara yalnız seçili kahramanın eşyaları (her kahraman kendi eşyasını giyer)
+          let liste = canta().filter((g) => g.h === hero).sort((a, b) => b.q - a.q || b.lv - a.lv || a.y.localeCompare(b.y)),
             S = 112,
             KOL = 7,
             SAT = 2,
             AD = (RW - S) / (KOL - 1),
             sayfaN = Math.max(1, Math.ceil(liste.length / (KOL * SAT)));
           sayfa = Math.min(sayfa, sayfaN - 1);
-          if (!liste.length) ic.add(this.add.text(RX0 + RW / 2, UST + 120, m("gan.bos"), { ...z(26, "#b9b29e", "700"), align: "center", wordWrap: { width: RW - 60, useAdvancedWrap: !0 } }).setOrigin(0.5));
+          if (!liste.length) ic.add(this.add.text(RX0 + RW / 2, UST + 120, m("gan.bosK", { ad: m(he[hero].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0] }), { ...z(26, "#b9b29e", "700"), align: "center", wordWrap: { width: RW - 60, useAdvancedWrap: !0 } }).setOrigin(0.5));
           liste.slice(sayfa * KOL * SAT, (sayfa + 1) * KOL * SAT).forEach((g, i) => ic.add(kart(g, RX0 + S / 2 + (i % KOL) * AD, UST + S / 2 + Math.floor(i / KOL) * (S + 22), S)));
           if (sayfaN > 1) {
             let py = UST + 2 * (S + 22) + 10;
@@ -13796,8 +13954,8 @@ class _s extends Phaser.Scene {
           (dz.fillStyle(0, 0.35), dz.fillRoundedRect(RX0 - 14, DY, RW + 28, PH / 2 - 40 - DY, 16), dz.lineStyle(2, KALITE_RENK[g.q], 0.7), dz.strokeRoundedRect(RX0 - 14, DY, RW + 28, PH / 2 - 40 - DY, 16), ic.add(dz));
           ic.add(kart(g, RX0 + 70, DY + 84, 116, !0));
           let tx = RX0 + 150;
-          ic.add(this.add.text(tx, DY + 20, m("gan.kalite." + GANIMET_KALITE[g.q]) + " " + m("gan.yuva." + g.y) + " · " + m("gan.seviye", { n: g.lv }), { fontFamily: D, fontStyle: "700", fontSize: "28px", color: KALITE_YAZI[g.q] }));
-          ic.add(this.add.text(tx, DY + 60, ozYazi(GANIMET_ANA[g.y], ganimetAna(g)), z(26, "#fff1c8", "900")));
+          ic.add(sigdir(this.add.text(tx, DY + 20, ganimetAd(g) + " · " + m("gan.seviye", { n: g.lv }), { fontFamily: D, fontStyle: "700", fontSize: "28px", color: KALITE_YAZI[g.q] }), RW - 170));
+          ic.add(this.add.text(tx, DY + 60, ozYazi(ganimetAnaTur(g), ganimetAna(g)), z(26, "#fff1c8", "900")));
           // ek özellikler: her birinin yanında yenile; boş yuva varsa özellik ekle
           g.oz.forEach((o, i) => {
             let yy = DY + 100 + i * 40;
@@ -15769,7 +15927,7 @@ class Ss {
   }
   soldierHp() {
     let e = this.lv.soldiers.hp;
-    return Math.round(e * (this.s.heroId === "aldric" ? 1 + St.aldricSoldierHp : 1) * tacKule("barracks") * (1 + (RUN_ETKI.kalkan * runBonus("barracks", "kalkan")) / 100));
+    return Math.round(e * (this.s.heroId === "aldric" ? 1 + St.aldricSoldierHp : 1) * (1 + (this.s.ganAsker ?? 0)) * tacKule("barracks") * (1 + (RUN_ETKI.kalkan * runBonus("barracks", "kalkan")) / 100));
   }
   spawnSoldiers() {
     let e = this.lv.soldiers;
@@ -15881,7 +16039,7 @@ class Ss {
       }
     }
     if (
-      ((this.cd -= e * (1 + (this.s.heroId === "thorgar" ? St.thorgarAttackSpeed : 0) + this.s.towerBuff)), this.cd > 0)
+      ((this.cd -= e * (1 + (this.s.heroId === "thorgar" ? St.thorgarAttackSpeed : 0) + this.s.towerBuff + (this.s.ganKule ?? 0))), this.cd > 0)
     )
       return;
     let t = this.pickTarget();
@@ -16607,7 +16765,7 @@ class Ms {
     if (o && this.attackCd <= 0) {
       let l = this.def.ranged ? this.def.range : 50;
       if (Math.hypot(o.x - this.x, o.y - this.y) <= l + (this.def.ranged ? 0 : 12)) {
-        if (((this.attackCd = this.def.rate), (this.face = o.x >= this.x ? 1 : -1), !this.walkAnim))
+        if (((this.attackCd = this.def.rate / (this.carp?.hiz ?? 1)), (this.face = o.x >= this.x ? 1 : -1), !this.walkAnim))
           this.img.scaleX = this.face * this.bs;
         this.attack(o);
       }
@@ -16617,24 +16775,27 @@ class Ms {
   attack(e) {
     Ie("ses_kahraman_" + this.def.id + "_saldiri", null, { volume: 0.55, minGapMs: 200, maxLive: 1 });
     let t = mt(this.def.damage) * this.power * (1 + 0.25 * emanetGuc("garrik_baltasi")) * (Math.random() < (this.carp?.kritik ?? 0) ? 2 : 1),
-      s = this.def.id;
+      s = this.def.id,
+      // ganimet: zırh delme ve vuruşta yavaşlatma
+      dl = this.carp?.delme ?? 0,
+      yv = (n) => (this.carp?.yavas ?? 0) > 0 && n?.alive && n.status.addSlow("ganimet", this.carp.yavas, 1.5);
     if (s === "sarya") {
       let a = Math.random() < 0.25;
       this.s.addProjectile(
         new Me(this.s, "arrow", this.x, this.y - 70, e, null, 1200, (i, r, n) => {
-          if (n) this.s.combat.hit(n, a ? t * 2.5 : t, { kind: "physical", element: "none", crit: a });
+          if (n) (this.s.combat.hit(n, a ? t * 2.5 : t, { kind: "physical", element: "none", crit: a, pierce: dl }), yv(n));
         }),
       );
     } else if (s === "velmora")
       this.s.addProjectile(
         new Me(this.s, "magic", this.x + 30, this.y - 110, e, null, 700, (a, i, r) => {
           if ((this.s.fx.fireImpact(a, i, 40), r)) {
-            if ((this.s.combat.hit(r, t, { kind: "magic", element: "fire" }), r.alive)) r.status.burn(3, 2);
+            if ((this.s.combat.hit(r, t, { kind: "magic", element: "fire" }), yv(r), r.alive)) r.status.burn(3, 2);
           }
         }),
       );
     else {
-      if ((this.s.combat.hit(e, t, { kind: "physical", element: "none", ignoreShieldAura: !0 }), !this.walkAnim))
+      if ((this.s.combat.hit(e, t, { kind: "physical", element: "none", ignoreShieldAura: !0, pierce: dl }), yv(e), !this.walkAnim))
         this.s.tweens.add({ targets: this.img, angle: 12 * Math.sign(this.img.scaleX), yoyo: !0, duration: 120 });
       if (this.passiveCd <= 0) {
         if (s === "aldric") {
@@ -17259,6 +17420,13 @@ class Rs extends Phaser.Scene {
     let n = this.time.now;
     if (n - (this.basarimT ?? -1e9) < 1000) return;
     ((this.basarimT = n), this.time.delayedCall(0, () => basarimKontrol(this.scene.get("Hud"))));
+  }
+  // ganimetten savaş geneli etkiler (kuleler ve kışla askerleri)
+  get ganKule() {
+    return (this._ganE ??= ganimetEtki(this.heroId)).kuleHiz / 100;
+  }
+  get ganAsker() {
+    return (this._ganE ??= ganimetEtki(this.heroId)).askerCan / 100;
   }
   get heroId() {
     return this.hero?.def.id ?? P().hero;
@@ -20972,7 +21140,7 @@ class Os extends Phaser.Scene {
           let sayi = (yz.match(/\d+/) || [""])[0],
             ad = yz.replace(/\d+\s*/, "");
           // ganimet: kartın sayı yerinde kalite (kendi renginde), altında yuva adı
-          if (g.ganimet) ((sayi = m("gan.kalite." + GANIMET_KALITE[g.ganimet.q])), (ad = m("gan.yuva." + g.ganimet.y)));
+          if (g.ganimet) ((sayi = m("gan.kalite." + GANIMET_KALITE[g.ganimet.q])), (ad = m("gan.t." + ganimetTemel(g.ganimet)[0])));
           let sy0 = this.add.text(0, kh * 0.335, sayi || "★", { fontFamily: D, fontStyle: "700", fontSize: Math.round(KW * (g.ganimet ? 0.17 : 0.24)) + "px", color: g.ganimet ? ["#e0a060", "#d8e0ea", "#ffd560"][g.ganimet.q] : "#f4dc90" }).setOrigin(0.5);
           if (sy0.width > KW * 0.62) sy0.setScale((KW * 0.62) / sy0.width);
           (kart.add(sy0), g.treasure && (hzYazi = sy0));
@@ -21316,7 +21484,7 @@ function reklamIzle(e, yer) {
   });
 }
 function yi(e) {
-  if (e.ganimet) return [ganimetIkon(e.ganimet), m("gan.kalite." + GANIMET_KALITE[e.ganimet.q]) + "\n" + m("gan.yuva." + e.ganimet.y)];
+  if (e.ganimet) return [ganimetIkon(e.ganimet), ganimetAd(e.ganimet)];
   if (e.run) return [runGorsel(e.run.t, e.run.s), m("reward.run", { ad: m("run." + e.run.t), s: e.run.s })];
   if (e.emanet) return ["emanet_" + e.emanet, m("relic." + e.emanet)];
   if (e.rozet) return ["rozet_" + e.rozet, m("mode.badge", { m: m("mode." + e.rozet) })];
