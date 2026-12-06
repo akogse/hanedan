@@ -8405,7 +8405,9 @@ var EFX = {
   efx_ates: { url: "assets/efx_ates.webp?v=63c6409c", frameWidth: 300, frameHeight: 169, frames: 12, ax: 0.63, ay: 0.25, sure: 480 },
   efx_tipi: { url: "assets/efx_tipi.webp?v=47a6c6b5", frameWidth: 360, frameHeight: 202, frames: 16, ax: 0.5, ay: 0.6, sure: 900 },
 };
-var AGIR = /^harita_stage\d+_(tam|arka|gece|kis|firtina)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$/;
+// kahraman eşyaları: her eşyanın her kalitesi ayrı çizim (açılışta değil, çanta/ganimet gerektiğinde yüklenir)
+for (let h of ["aldric", "sarya", "velmora", "thorgar"]) for (let y of ["silah", "zirh", "tilsim"]) for (let b = 0; b < 3; b++) for (let q = 0; q < 3; q++) zt["ganimet_" + h + "_" + y + "_" + b + "_" + q] = "assets/ganimet_" + h + "_" + y + "_" + b + "_" + q + ".webp";
+var AGIR = /^harita_stage\d+_(tam|arka|gece|kis|firtina)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
 for (let k in EFX) et[k] = { url: EFX[k].url, frameWidth: EFX[k].frameWidth, frameHeight: EFX[k].frameHeight, frames: EFX[k].frames, originX: EFX[k].ax, originY: EFX[k].ay, bodyHeight: EFX[k].frameHeight };
 function sayfaIste(e, t, s) {
   // e: sahne, t: anahtar listesi (et ya da zt), s: hepsi gelince çağrılır
@@ -11564,12 +11566,15 @@ var GANIMET_YUVA = ["silah", "zirh", "tilsim"],
 function ganimetIkon(g) {
   let k = "ganimet_" + g.h + "_" + g.y + "_" + g.b;
   // her kalitenin kendi tasarımı: ganimet_<h>_<y>_<b>_<q>
-  if (M(k + "_" + g.q)) return k + "_" + g.q;
+  if (M(k + "_" + g.q) && Cs.textures.exists(k + "_" + g.q)) return k + "_" + g.q;
   if (M(k)) return k;
   // kahramana özgü çizimler gelene dek ortak çizimler (kalite kendi renginde)
   let ort = { silah: g.h === "aldric" ? "ganimet_kilic_" : null, zirh: "ganimet_zirh_", tilsim: "ganimet_tilsim_" }[g.y];
   if (ort && M(ort + g.q)) return ort + g.q;
   return { silah: { aldric: "ikon_kilic", sarya: "ikon_menzil", velmora: "ikon_buyu", thorgar: "ikon_fiziksel" }[g.h], zirh: "ikon_kalkan", tilsim: "ikon_tac" }[g.y] ?? "ikon_parca";
+}
+function ganimetCizimAnahtar(g) {
+  return "ganimet_" + g.h + "_" + g.y + "_" + g.b + "_" + g.q;
 }
 function ganimetTemel(g) {
   return (GANIMET_TEMEL[g.h]?.[g.y] ?? [])[g.b] ?? GANIMET_TEMEL.aldric.silah[0];
@@ -13954,7 +13959,8 @@ class _s extends Phaser.Scene {
             let sl = this.add.graphics();
             (sl.lineStyle(4, 0xffffff, 0.9), sl.strokeRoundedRect(-S / 2 - 6, -S / 2 - 6, S + 12, S + 12, 18), c.add(sl));
           }
-          c.add(wt(C(this, 0, -6, ganimetIkon(g), 1), S * 0.6));
+          // özel çizimler kenara kadar kırpılı: kartı daha cömert doldurur
+          { let ik = ganimetIkon(g), oz = ik === ganimetCizimAnahtar(g); c.add(wt(C(this, 0, oz ? -2 : -6, ik, 1), S * (oz ? 0.78 : 0.6))); }
           // seviye: sağ alt köşede koyu küçük levha (ikonun üstüne binmez)
           {
             let lt = this.add.text(S / 2 - 12, S / 2 - 9, String(g.lv), { ...z(Math.round(S * 0.17), "#fff1c8", "900") }).setOrigin(1, 1),
@@ -14092,6 +14098,8 @@ class _s extends Phaser.Scene {
           });
         };
       ((this.cantaSec = (id) => ((secili = id), ganimetBul(id) && (ganimetBul(id).yeni = !1), ciz())), ciz());
+      // eşya çizimleri ilk açılışta arkadan gelir; gelince bir kez yeniden çiz
+      sayfaIste(this, [...new Set(canta().map(ganimetCizimAnahtar))].filter(M), () => e.active && ciz());
       return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), e.setScale(0.92), this.tweens.add({ targets: e, scale: 1, duration: 200, ease: "Back.Out", onComplete: () => this.pencereSigdir() }), [e]);
     });
   }
@@ -19519,7 +19527,7 @@ class Rs extends Phaser.Scene {
     // ganimet: yalnız zaferde
     if (e && !this.gunlukDeneme) {
       let gn = ganimetDus(this.stage, t, this.mod, this.gunluk);
-      if (gn) ((a.ganimet = gn), j());
+      if (gn) ((a.ganimet = gn), j(), sayfaIste(this, [ganimetCizimAnahtar(gn)]));
     }
     if (e && this.mey && !this.meyBozuk && !(this.mey.t === "hasarsiz" && this.castleHp < this.castleMax)) {
       let o = meydanOdul(this.stage.id);
@@ -21253,6 +21261,10 @@ class Os extends Phaser.Scene {
           kart.add(hale);
           let ic = C(this, 0, (0.398 - 0.5) * kh, ik, 1);
           (wt(ic, KW * 0.74), kart.add(ic));
+          if (g.ganimet) {
+            let gk = ganimetCizimAnahtar(g.ganimet);
+            if (ik !== gk && M(gk)) sayfaIste(this, [gk], () => ic.active && this.textures.exists(gk) && (ic.setTexture(gk), wt(ic, KW * 0.74)));
+          }
           let sayi = (yz.match(/\d+/) || [""])[0],
             ad = yz.replace(/\d+\s*/, "");
           // ganimet: kartın sayı yerinde kalite (kendi renginde), altında yuva adı
