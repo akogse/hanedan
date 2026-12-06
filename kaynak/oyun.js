@@ -15324,6 +15324,9 @@ class Ss {
       (this.attacking = !0),
       this.sprite.off("animationcomplete"),
       this.sprite.setFlipX(!!this.atkFlip),
+      // Phaser aynalamayı kare kutusu içinde yapar, dayanak noktasının çevresinde değil: aynalı sayfada dayanak da aynalanır
+      // (yoksa tek yönlü sayfası olan kule, örn. 2. seviye balista, saldırırken yana kayıyordu)
+      this.atkFlip && this.sprite.setOrigin(1 - et[t].originX, et[t].originY),
       this.sprite.once("animationcomplete", () => {
         ((this.attacking = !1), this.sprite.setFlipX(!1), this.applyArt());
       }),
@@ -15354,6 +15357,7 @@ class Ss {
       (this.level++,
       (this.pending = null),
       (this.attacking = !1),
+      this.sprite?.off("animationcomplete").stop().setFlipX(!1),
       this.sprite.off("animationcomplete"),
       this.applyArt(),
       this.s.fx.levelUp(this.x, this.y + 22, this.level),
