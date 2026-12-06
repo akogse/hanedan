@@ -16554,6 +16554,17 @@ class Ms {
       (this.view = e.add.container(a, i)),
       (this.ring = e.add.ellipse(0, 2, 90, 30).setStrokeStyle(5, 15255674, 1).setVisible(!1)),
       this.view.add(this.ring));
+    // ganimet: silahın kalitesi savaşta sessizce görünür. Altında yalnız altın silahta, ayak altında yavaş nefes alan
+    // ince bir ışık; mermilerde gümüşte hafif iz, altında altın iz; yakın dövüşte vuruş anında küçük bir kıvılcım.
+    {
+      let sg = giyili(t.id).silah,
+        gs = sg && ganimetBul(sg);
+      this.ganQ = gs && gs.h === t.id ? gs.q : -1;
+      if (this.ganQ === 2) {
+        let gl = e.add.ellipse(0, 6, 150, 46, 16766080, 0.12).setBlendMode(Phaser.BlendModes.ADD);
+        (this.view.add(gl), e.tweens.add({ targets: gl, alpha: 0.24, scaleX: 1.06, duration: 2400, yoyo: !0, repeat: -1, ease: "Sine.InOut" }));
+      }
+    }
     let r = e.add.ellipse(0, 4, 120, 40, 16762976, 0.32).setBlendMode(Phaser.BlendModes.ADD),
       n;
     if (M("sv_secim")) {
@@ -16772,6 +16783,20 @@ class Ms {
     }
     this.view.setPosition(this.x, this.y).setDepth(this.y);
   }
+  // mermiye kalite izi: gümüşte seyrek soluk iz, altında altın renkli iz (kulelerin seviye izinden daha ince)
+  ganIz(p) {
+    if (this.ganQ < 1) return p;
+    p.lv = 2;
+    if (this.ganQ >= 2) p.renk = 16767104;
+    let iz0 = p.iz.bind(p);
+    p.iz = () => {
+      if (Math.random() > (this.ganQ >= 2 ? 0.5 : 0.25)) return;
+      let t = p.sprite,
+        h = p.s.add.image(t.x, t.y, "parcacik").setBlendMode(Phaser.BlendModes.ADD).setTint(p.renk).setDepth(2998).setScale(this.ganQ >= 2 ? 0.6 : 0.45).setAlpha(this.ganQ >= 2 ? 0.6 : 0.4);
+      p.s.tweens.add({ targets: h, alpha: 0, scale: 0.1, duration: 220, onComplete: () => h.destroy() });
+    };
+    return p;
+  }
   attack(e) {
     Ie("ses_kahraman_" + this.def.id + "_saldiri", null, { volume: 0.55, minGapMs: 200, maxLive: 1 });
     let t = mt(this.def.damage) * this.power * (1 + 0.25 * emanetGuc("garrik_baltasi")) * (Math.random() < (this.carp?.kritik ?? 0) ? 2 : 1),
@@ -16781,20 +16806,24 @@ class Ms {
       yv = (n) => (this.carp?.yavas ?? 0) > 0 && n?.alive && n.status.addSlow("ganimet", this.carp.yavas, 1.5);
     if (s === "sarya") {
       let a = Math.random() < 0.25;
-      this.s.addProjectile(
-        new Me(this.s, "arrow", this.x, this.y - 70, e, null, 1200, (i, r, n) => {
-          if (n) (this.s.combat.hit(n, a ? t * 2.5 : t, { kind: "physical", element: "none", crit: a, pierce: dl }), yv(n));
-        }),
-      );
+      let ok = new Me(this.s, "arrow", this.x, this.y - 70, e, null, 1200, (i, r, n) => {
+        if (n) (this.s.combat.hit(n, a ? t * 2.5 : t, { kind: "physical", element: "none", crit: a, pierce: dl }), yv(n));
+      });
+      (this.ganIz(ok), this.s.addProjectile(ok));
     } else if (s === "velmora")
       this.s.addProjectile(
-        new Me(this.s, "magic", this.x + 30, this.y - 110, e, null, 700, (a, i, r) => {
+        this.ganIz(new Me(this.s, "magic", this.x + 30, this.y - 110, e, null, 700, (a, i, r) => {
           if ((this.s.fx.fireImpact(a, i, 40), r)) {
             if ((this.s.combat.hit(r, t, { kind: "magic", element: "fire" }), yv(r), r.alive)) r.status.burn(3, 2);
           }
-        }),
+        })),
       );
     else {
+      // gümüş ve altın silahta vuruş anında kalite renginde küçük bir kıvılcım (yalnız vuruşta, sürekli değil)
+      if (this.ganQ >= 1) {
+        let kv = this.s.add.image(e.x + (Math.random() - 0.5) * 16, e.y - 36, "parcacik").setBlendMode(Phaser.BlendModes.ADD).setTint(this.ganQ >= 2 ? 16766080 : 14211311).setDepth(e.y + 5).setScale(this.ganQ >= 2 ? 1.1 : 0.75).setAlpha(0.9);
+        this.s.tweens.add({ targets: kv, alpha: 0, scale: kv.scale * 0.3, duration: 220, onComplete: () => kv.destroy() });
+      }
       if ((this.s.combat.hit(e, t, { kind: "physical", element: "none", ignoreShieldAura: !0, pierce: dl }), yv(e), !this.walkAnim))
         this.s.tweens.add({ targets: this.img, angle: 12 * Math.sign(this.img.scaleX), yoyo: !0, duration: 120 });
       if (this.passiveCd <= 0) {
