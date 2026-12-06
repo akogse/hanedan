@@ -11478,6 +11478,8 @@ var GANIMET_YUVA = ["silah", "zirh", "tilsim"],
 // ganimet görseli: kahramanın 3×3 sayfasından kare ("ganimet_aldric" sayfasında satır=yuva, sütun=temel); yoksa simge
 function ganimetIkon(g) {
   let k = "ganimet_" + g.h + "_" + g.y + "_" + g.b;
+  // her kalitenin kendi tasarımı: ganimet_<h>_<y>_<b>_<q>
+  if (M(k + "_" + g.q)) return k + "_" + g.q;
   if (M(k)) return k;
   // kahramana özgü çizimler gelene dek ortak çizimler (kalite kendi renginde)
   let ort = { silah: g.h === "aldric" ? "ganimet_kilic_" : null, zirh: "ganimet_zirh_", tilsim: "ganimet_tilsim_" }[g.y];
