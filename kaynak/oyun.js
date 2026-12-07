@@ -2817,6 +2817,8 @@ var $t = {
   "identity.youngRuler.tag": "İntikam",
   "intro.toBattle": "Savaşa Başla",
   "intro.chooseHero": "Konseyden bir kahraman seç",
+  "intro.kartSec": "Bir kader seç: kartlardan birine dokun",
+  "intro.oneri": "Yeni başlayana önerilen",
   "intro.heroNote": "İlk yoldaşını seç. Diğerleri sefer boyunca saflarına katılacak.",
   "map.treasure": "Krallık Hazinesi",
   "map.diamonds": "Elmas",
@@ -4100,6 +4102,8 @@ var Ls = {
   "identity.youngRuler.tag": "Avenged",
   "intro.toBattle": "To Battle",
   "intro.chooseHero": "Choose a hero from the council",
+  "intro.kartSec": "Choose your fate: tap one of the cards",
+  "intro.oneri": "Recommended to start",
   "intro.heroNote": "Choose your first companion. The others will join you along the campaign.",
   "map.treasure": "Royal Treasury",
   "map.diamonds": "Diamonds",
@@ -5977,7 +5981,8 @@ class Ze extends Phaser.Scene {
       if (this.textures.exists("logo_seffaf") && this.intro) {
         let lg = this.add.image(0, 0, "logo_seffaf").setAlpha(0);
         (lg.setScale(w / lg.height), this.stage.add(lg), (this.logoResim = lg));
-        (this.tweens.add({ targets: lg, alpha: 1, duration: 600 }), this.tweens.add({ targets: this.intro, alpha: 0, duration: 600 }));
+        // videonun son karesi ile şeffaf logo aynı: anında yer değiştirir (video kutusunun koyu kenarı görünmez)
+        (lg.setAlpha(1), this.intro.setVisible(!1), this.kenarlar?.setVisible(!1));
       } else if (this.intro) this.intro.setBlendMode(Phaser.BlendModes.SCREEN);
       else if (this.logoResim && this.logoResim.texture.key === "acilis_logo") this.logoResim.setBlendMode(Phaser.BlendModes.SCREEN);
     }
@@ -9705,7 +9710,7 @@ class ms extends Phaser.Scene {
       let i = a === t,
         r = a < t;
       this.layer.add(
-        this.add.circle(T / 2 + (a - 1) * 34, 186, i ? 7 : 5, i || r ? X.gold : 3818848).setStrokeStyle(1.5, 0, 0.6),
+        this.add.circle(T / 2 + (a - 1) * 40, 204, i ? 8 : 6, i || r ? X.gold : 3818848).setStrokeStyle(1.5, 0, 0.6),
       );
     }
   }
@@ -9718,6 +9723,9 @@ class ms extends Phaser.Scene {
         ((P().identity = t), j(), this.stepName());
       });
     s.setAlpha(0).disableInteractive();
+    let ipc = this.add.text(T / 2, w - 66, m("intro.kartSec"), z(32, "#e9e1cc", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 6, !1, !0);
+    (this.layer.add(ipc), this.tweens.add({ targets: ipc, alpha: 0.45, yoyo: !0, repeat: -1, duration: 900, ease: "Sine.InOut" }));
+    this.kimlikIpucu = ipc;
     let a = M("kimlik_kart_cercevesi"),
       i = a ? 500 : 470,
       r = a ? Math.round(500 * 1024 / 728) : 640,
@@ -9850,6 +9858,7 @@ class ms extends Phaser.Scene {
                 this.tweens.add({ targets: y, alpha: 0.5, yoyo: !0, repeat: -1, duration: 900, ease: "Sine.InOut" });
             }),
             s.setInteractive(),
+            this.kimlikIpucu?.destroy(),
             this.tweens.add({ targets: s, alpha: 1, duration: 300 }));
         }),
         u.setAlpha(0).setY(h + 40),
@@ -9876,6 +9885,8 @@ class ms extends Phaser.Scene {
           })
           .setOrigin(0.5, 0),
       ));
+    // yazılabilir alan işareti: alanın sağında kalem
+    this.layer.add(this.add.text(T / 2 + 410, 545, "\u270E", z(40, "#d9b25a", "800")).setOrigin(0.5).setAlpha(0.85));
     let t = document.createElement("input");
     ((t.id = "nameInput"),
       (t.type = "text"),
@@ -9909,7 +9920,7 @@ class ms extends Phaser.Scene {
     let TAM = vt.map((h) => "kh_tam_" + h).filter((k) => zt[k]);
     if (TAM.some((k) => !this.textures.exists(k))) return void sayfaIste(this, TAM, () => this.stepHero());
     (this.clear(m("intro.chooseHero"), 2),
-      this.layer.add(this.add.text(T / 2, 222, m("intro.heroNote"), z(30, "#b9c2d6", "700")).setOrigin(0.5)));
+      this.layer.add(this.add.text(T / 2, 234, m("intro.heroNote"), z(30, "#b9c2d6", "700")).setOrigin(0.5)));
     let e = [],
       t = null,
       s = Xt(this, T / 2, w - 82, 420, 92, m("intro.toBattle"), () => {
@@ -9978,6 +9989,8 @@ class ms extends Phaser.Scene {
           let bk = Ra[sp.id];
           M(bk) && d.add(wt(C(this, (si - 0.5) * 104, i / 2 - 86, bk, 1), 84));
         }),
+        // yeni başlayana önerilen: ilk bölümler sürü ağırlıklı, Aldric'in kışlası ve fazladan kale canı affedicidir
+        r === "aldric" && d.add(sigdir(this.add.text(0, -i / 2 + 34, G(m("intro.oneri")), { fontFamily: D, fontStyle: "900", fontSize: "26px", color: "#1a1206", backgroundColor: "#e2c06a", padding: { x: 16, y: 6 } }).setOrigin(0.5), a - 40)),
         d.setSize(a, i).setInteractive({ useHandCursor: !0 }),
         d.on("pointerup", () => {
           if (t === r) return;
