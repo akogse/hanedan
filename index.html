@@ -4052,7 +4052,7 @@ var $t = {
   "gel.y3": "büyüler güçlendi",
   "gel.y5": "üstün büyü açıldı",
   "gel.yildizTam": "★ 5 yıldız",
-  "gel.yAlt": "Her yıldız: can ve güç +%8. 3★ büyüler güçlenir, 5★ üstün büyü.",
+  "gel.yAlt": "Her yıldız +%8 can ve güç. 3★ güçlü büyü, 5★ üstün büyü.",
   "gel.y3d": "3★ · büyüler +%25\n5★ · üstün büyü",
   "gel.y5d": "5★: üstün büyü açık.",
   "gel.agac": "Yetenek Ağacı",
@@ -4086,7 +4086,7 @@ var $t = {
   "run.sec": "Rün seç",
   "run.envanter": "Rün Kesesi ({n})",
   "run.ipucu": "Aynı tür ve seviyeden üç rün birleşip bir üst seviyeye çıkar. Takılı rüne dokununca keseye döner.",
-  "run.bosEnv": "Kese boş. Rünler zaferlerden düşer; boss bölümünün ilk zaferi kesin rün verir.",
+  "run.bosEnv": "Kese boş. Rünler zaferlerden düşer; boss bölümlerinin ilk zaferi kesin rün verir.",
   "run.kuleler": "Kule Yuvaları",
   "run.birlesti": "{ad} rünü {s}. seviyeye çıktı!",
   "reward.run": "{ad} Rünü {s}",
@@ -4321,7 +4321,7 @@ var $t = {
   "emanet.sonraki": "Sonraki ({k}): {d}",
   "emanet.guclendir": "Güçlendir",
   "emanet.enUst": "En yüksek kademe",
-  "emanet.yuva2": "16. bölümde açılır",
+  "emanet.yuva2": "16. bölümde",
   "emanet.yuva3Ac": "{n} elmas",
   "emanet.elmasYok": "{n} elmas eksik",
   "emanet.hazineYok": "{n} hazine eksik",
@@ -4331,7 +4331,7 @@ var $t = {
   "reklam.gecisGec": "Devam",
   "mg.baslik": "Kraliyet Hazinedarı",
   "mg.hazinedar": "Hazinedar Corvin",
-  "mg.soz": "Hazine kılıçtan önce düşer, {hitap}. Doğru yerde harcanan her elmas bir surdur.",
+  "mg.soz": "Doğru yerde harcanan her elmas bir surdur, {hitap}.",
   "mg.sekHazine": "Hazine",
   "mg.sekAyricalik": "Ayrıcalıklar",
   "mg.baslangic": "Başlangıç Paketi",
@@ -4341,9 +4341,9 @@ var $t = {
   "mg.populer": "En çok seçilen",
   "mg.paket": "Elmas paketi",
   "mg.reklamsiz": "Reklamsız Krallık",
-  "mg.reklamsizIc": "Bölüm aralarındaki reklamlar kalkar. Ödüllü haberciler istersen yine gelir. Hemen 1.000 elmas.",
+  "mg.reklamsizIc": "Bölüm arası reklamlar kalkar. Hemen 1.000 elmas.",
   "mg.muhur": "Aylık Mühür",
-  "mg.muhurIc": "Hemen 300 elmas, sonra 30 gün boyunca her gün 150 elmas. Toplam 4.800 elmas.",
+  "mg.muhurIc": "Hemen 300 elmas, 30 gün her gün 150.",
   "mg.muhurKalan": "Mühür etkin · {n} gün kaldı",
   "mg.muhurGunluk": "Aylık Mühür: +{n} elmas",
   "mg.alindi": "Etkin",
@@ -5337,7 +5337,7 @@ var Ls = {
   "gel.y3": "spells empowered",
   "gel.y5": "ultimate spell unlocked",
   "gel.yildizTam": "★ 5 stars",
-  "gel.yAlt": "Each star: +8% life and power. 3★ stronger spells, 5★ ultimate.",
+  "gel.yAlt": "Each star +8% life and power. 3★ stronger spells, 5★ ultimate.",
   "gel.y3d": "3★ · spells +25%\n5★ · ultimate spell",
   "gel.y5d": "5★: ultimate spell unlocked.",
   "gel.agac": "Skill Tree",
@@ -5616,7 +5616,7 @@ var Ls = {
   "reklam.gecisGec": "Continue",
   "mg.baslik": "Royal Treasurer",
   "mg.hazinedar": "Treasurer Corvin",
-  "mg.soz": "Treasuries fall before swords do, {hitap}. Every diamond spent well is another wall.",
+  "mg.soz": "Every diamond spent well is another wall, {hitap}.",
   "mg.sekHazine": "Treasury",
   "mg.sekAyricalik": "Privileges",
   "mg.baslangic": "Starter Pack",
@@ -5626,9 +5626,9 @@ var Ls = {
   "mg.populer": "Most chosen",
   "mg.paket": "Diamond pack",
   "mg.reklamsiz": "Ad-Free Kingdom",
-  "mg.reklamsizIc": "No more ads between stages. Reward heralds still come if you want them. 1,000 diamonds now.",
+  "mg.reklamsizIc": "No ads between stages. 1,000 diamonds now.",
   "mg.muhur": "Monthly Seal",
-  "mg.muhurIc": "300 diamonds now, then 150 every day for 30 days. 4,800 diamonds in total.",
+  "mg.muhurIc": "300 diamonds now, 150 a day for 30 days.",
   "mg.muhurKalan": "Seal active · {n} days left",
   "mg.muhurGunluk": "Monthly Seal: +{n} diamonds",
   "mg.alindi": "Active",
@@ -10018,7 +10018,7 @@ function bildirim(e, x, y, yazi, gen = 1000) {
     let g = e.add.graphics();
     (g.fillStyle(1840142, 0.92), g.fillRoundedRect(-W / 2, -H / 2, W, H, 16), c.add(g));
   }
-  return (c.add(t), c.setAlpha(0).setScale(0.92), e.tweens.add({ targets: c, alpha: 1, scale: 1, duration: 180, ease: "Back.Out" }), c);
+  return (c.add(t), c.setSize(W, H), c.setAlpha(0).setScale(0.92), e.tweens.add({ targets: c, alpha: 1, scale: 1, duration: 180, ease: "Back.Out" }), c);
 }
 // ---- Rehber: hikâyedeki karakterler oyuncuyu ekranın ilgili yerine götürüp anlatır ----
 // adimlar: [{ kim, metin, hedef: () => {x,y,w,h} | null }]; x0..x1 sahnenin görünen yatay aralığı
@@ -11661,7 +11661,12 @@ var SONSUZ = {
 var ORS_KUSURSUZ = 10;
 // kalesiz haritalar (kale ayrı görsel): 7 Aralık'ta bütün haritalar kalesiz yeniden işlendi
 var KALESIZ_HARITA = !0,
-  KALE_GEN = 540;
+  KALE_GEN = 540,
+  // kale_buyuk görselinde köprü ayağı ve kapı eşiği (görsel kesirleri)
+  KOPRU_AYAK = [0.115, 0.915],
+  KALE_KAPI = [0.3, 0.77];
+// mağaza sürümünde gerçek ödeme bağlanınca false
+var DEMO_ODEME = !0;
 var SURUM = "0.9.0";
 var KURAL_YASAK = { kislasiz: ["barracks"], oksuz: ["archer", "eagle"] };
 var GUNLUK_KURAL = ["kitlik", "akin", "elit", "cam", "kislasiz", "oksuz", "devler"];
@@ -14264,7 +14269,7 @@ class _s extends Phaser.Scene {
       let fr = this.add.image(0, 0, "brf_madalyon_kule");
       (fr.setScale(126 / 0.72 / fr.width), fr.setY(-(0.538 - 0.5) * fr.displayHeight), acik || fr.setTint(8421504), c.add(fr));
     }
-    let ad = this.add.text(0, 92, G(m("sandik.ad")), { fontFamily: D, fontStyle: "700", fontSize: "26px", color: acik ? "#bfe0ff" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
+    let ad = this.add.text(0, 92, G(m("sandik.ad")), { fontFamily: D, fontStyle: "700", fontSize: "36px", color: acik ? "#bfe0ff" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
       alt = this.add.text(0, 116, "", z(24, "#9fd0ff", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0),
       yaz = () => {
         let r = reklamKayit(),
@@ -14363,8 +14368,8 @@ class _s extends Phaser.Scene {
       (fr.setScale(142 / 0.72 / fr.width), fr.setY(-(0.538 - 0.5) * fr.displayHeight), acik || fr.setTint(8421504), c.add(fr));
     }
     if (bitti) c.add(muhur(this, 44, 42, 22));
-    let ad = this.add.text(0, 118, G(m("daily.kisa")), { fontFamily: D, fontStyle: "700", fontSize: "26px", color: acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
-      alt = this.add.text(0, 144, !acik ? m("daily.locked") : bitti ? m("daily.done") : m("daily.k." + g0.kural), z(24, bitti ? "#f2d98a" : acik ? "#ffcf7a" : "#8d8676", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0);
+    let ad = this.add.text(0, 118, G(m("daily.kisa")), { fontFamily: D, fontStyle: "700", fontSize: "36px", color: acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
+      alt = this.add.text(0, 144, !acik ? m("daily.locked") : bitti ? m("daily.done") : m("daily.k." + g0.kural), z(32, bitti ? "#f2d98a" : acik ? "#ffcf7a" : "#8d8676", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0);
     sutunEtiket(ad, alt, 100, Math.min(290, (2 * (Be + 140) - 20) / SUTUN_K));
     c.add([ad, alt]);
     if (acik && !bitti) this.tweens.add({ targets: c, scale: 1.04, duration: 1100, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
@@ -14397,8 +14402,8 @@ class _s extends Phaser.Scene {
       let fr = this.add.image(0, 0, "brf_madalyon_kule");
       (fr.setScale(150 / 0.72 / fr.width), fr.setY(-(0.538 - 0.5) * fr.displayHeight), acik || fr.setTint(8421504), c.add(fr));
     }
-    let ad = this.add.text(0, 118, G(m("map.endless")), { fontFamily: D, fontStyle: "700", fontSize: "26px", color: acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
-      alt = this.add.text(0, 146, acik ? m("map.endlessRecord", { n: P().sonsuzRekor ?? 0 }) : m("map.endlessLocked"), z(24, acik ? "#cfc6ae" : "#8d8676", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0);
+    let ad = this.add.text(0, 118, G(m("map.endless")), { fontFamily: D, fontStyle: "700", fontSize: "36px", color: acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
+      alt = this.add.text(0, 146, acik ? m("map.endlessRecord", { n: P().sonsuzRekor ?? 0 }) : m("map.endlessLocked"), z(32, acik ? "#cfc6ae" : "#8d8676", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0);
     sutunEtiket(ad, alt, 100, Math.min(290, (2 * (Be + 140) - 20) / SUTUN_K));
     c.add([ad, alt]);
     if (acik) this.tweens.add({ targets: c, scale: 1.04, duration: 1300, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
@@ -15640,7 +15645,7 @@ class _s extends Phaser.Scene {
             } else {
               if (M("emanet_yuva_kilitli")) ic.add(wt(C(this, x, y, "emanet_yuva_kilitli", 1), 112).setAlpha(0.85));
               let yz = i === 1 ? m("emanet.yuva2") : m("emanet.yuva3Ac", { n: YUVA3_BEDEL });
-              ic.add(sigdir(this.add.text(x, y + 76, yz, { ...z(22, i === 2 ? "#9fd0ff" : "#b9b29e", "800"), align: "center" }).setOrigin(0.5, 0), 160));
+              ic.add(sigdir(this.add.text(x, y + 72, yz, { ...z(28, i === 2 ? "#9fd0ff" : "#b9b29e", "800"), align: "center", wordWrap: { width: 170, useAdvancedWrap: !0 }, lineSpacing: -2 }).setOrigin(0.5, 0), 190));
               if (i === 2) {
                 let zn = this.add.zone(x, y + 20, 160, 190).setInteractive({ useHandCursor: !0 });
                 (zn.on("pointerup", () => {
@@ -15731,7 +15736,7 @@ class _s extends Phaser.Scene {
           let grup = {};
           for (let q of env) (grup[q.t + ":" + q.s] ??= { t: q.t, s: q.s, n: 0 }).n++;
           let gl = Object.values(grup).sort((a, b) => b.s - a.s || RUN_TUR.indexOf(a.t) - RUN_TUR.indexOf(b.t));
-          if (!gl.length) ic.add(sigdir(this.add.text(LX, -PH / 2 + 260, m("run.bosEnv"), z(24, "#8d8676", "800")), 640));
+          if (!gl.length) ic.add(this.add.text(LX, -PH / 2 + 270, m("run.bosEnv"), { ...z(30, "#a39b88", "800"), wordWrap: { width: 640, useAdvancedWrap: !0 }, lineSpacing: 2 }));
           // her grup bir satır: rün, adı ve seviyesi, adedi; üç ve fazlasında sağda birleştirme düğmesi
           // altı gruba kadar tek geniş sütun; fazlasında iki sütun (düğme yalnız simge ve bedel)
           let iki = gl.length > 6,
@@ -15879,7 +15884,7 @@ class _s extends Phaser.Scene {
         (cer.lineStyle(4, 14200904, 1), cer.strokeRoundedRect(LX - LW / 2, -PH / 2 + 110, LW, 380, 18), e.add(cer));
       }
       e.add(this.add.text(LX, -PH / 2 + 520, G(m("mg.hazinedar")), { fontFamily: D, fontStyle: "700", fontSize: "26px", color: "#f4dc90" }).setOrigin(0.5).setLetterSpacing(2));
-      e.add(this.add.text(LX, -PH / 2 + 560, m("mg.soz", hk()), { ...z(24, "#e2dac6", "700"), fontStyle: "italic 700", align: "center", wordWrap: { width: LW, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0));
+      e.add(this.add.text(LX, -PH / 2 + 560, m("mg.soz", hk()), { ...z(28, "#e2dac6", "700"), fontStyle: "italic 700", align: "center", wordWrap: { width: LW, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0));
       // sekmeler
       let RX = -PW / 2 + 480,
         RW = PW - 520,
@@ -15941,8 +15946,8 @@ class _s extends Phaser.Scene {
           else for (let [dx, dy, bo] of YIG) e.add(wt(C(this, hx + dx, hy + dy, "ikon_elmas", 1), bo));
           // miktar kartın alt plakasında
           e.add(this.add.text(x, KY + KH * 0.315, d.elmas.toLocaleString(Ue()), { fontFamily: DD, fontStyle: "900", fontSize: "38px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0.5));
-          if (d.bonus) e.add(this.add.text(x - KW / 2 + 10, KY - KH / 2 + 26, "+" + yuzdeYaz(d.bonus), { fontFamily: D, fontStyle: "900", fontSize: "24px", color: "#ffffff", backgroundColor: "#a3261c", padding: { x: 10, y: 4 } }).setOrigin(0, 0.5));
-          if (pop) e.add(this.add.text(x, KY - KH / 2 - 22, G(m("mg.populer")), { fontFamily: D, fontStyle: "900", fontSize: "22px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 5 }).setOrigin(0.5).setLetterSpacing(2));
+          if (d.bonus) e.add(this.add.text(x - KW / 2 + 10, KY - KH / 2 + 26, "+" + yuzdeYaz(d.bonus), { fontFamily: D, fontStyle: "900", fontSize: "28px", color: "#ffffff", backgroundColor: "#a3261c", padding: { x: 10, y: 4 } }).setOrigin(0, 0.5));
+          if (pop) e.add(this.add.text(x, KY - KH / 2 - 22, G(m("mg.populer")), { fontFamily: D, fontStyle: "900", fontSize: "28px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 5 }).setOrigin(0.5).setLetterSpacing(1));
           e.add(F(this, x, KY + KH / 2 + 16, 200, 72, fiyat(k), () => this.satinAl(k, x, KY, e), pop ? "gold" : "blue", { size: 28 }));
         });
       } else {
@@ -15963,14 +15968,14 @@ class _s extends Phaser.Scene {
           if (M(gk)) e.add(wt(C(this, cx - CW / 2 + 130, CY + 10, gk, 1), k === "reklamsiz" ? 320 : 230));
           let tx = cx - CW / 2 + 260,
             tw = CW - 290;
-          e.add(this.add.text(tx, CY - CH / 2 + 120, m("mg." + k + "Ic"), { ...z(25, "#e9e1cc", "700"), wordWrap: { width: tw, useAdvancedWrap: !0 }, lineSpacing: 6 }).setOrigin(0, 0));
+          e.add(this.add.text(tx, CY - CH / 2 + 120, m("mg." + k + "Ic"), { ...z(28, "#e9e1cc", "700"), wordWrap: { width: tw, useAdvancedWrap: !0 }, lineSpacing: 6 }).setOrigin(0, 0));
           if (alindi) {
             let yz = k === "muhur" ? m("mg.muhurKalan", { n: muhurKalan() }) : m("mg.alindi");
             e.add(this.add.text(cx, CY + CH / 2 - 60, yz, z(26, "#f2d98a", "800")).setOrigin(0.5));
           } else e.add(F(this, cx, CY + CH / 2 - 64, 300, 86, fiyat(k), () => this.satinAl(k, cx, CY, e), "gold", { size: 30 }));
         });
       }
-      e.add(kutu(this.add.text(LX, PH / 2 - 118, m("mg.demo"), { ...z(22, "#9aa3b8", "700"), align: "center" }).setOrigin(0.5, 0), LW, 64, 19));
+      DEMO_ODEME && e.add(kutu(this.add.text(LX, PH / 2 - 118, m("mg.demo"), { ...z(28, "#9aa3b8", "700"), align: "center" }).setOrigin(0.5, 0), LW, 70, 24));
       return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), e.setScale(0.9), this.tweens.add({ targets: e, scale: 1, duration: 200, ease: "Back.Out" }), [e]);
     });
   }
@@ -16407,7 +16412,7 @@ class _s extends Phaser.Scene {
         );
       return (
         e.add(s),
-        e.add(this.add.text(0, 160, m("settings.version"), z(24, "#c9d2ea", "700")).setOrigin(0.5)),
+        e.add(this.add.text(0, 160, m("opening.bilgi.3", { v: SURUM }), z(28, "#c9d2ea", "700")).setOrigin(0.5)),
         e.add(F(this, 0, 262, 300, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
         [e]
       );
@@ -19294,11 +19299,33 @@ class Rs extends Phaser.Scene {
     // kalesiz haritalarda kale ayrı bir görsel: kapısı yolun ucuna oturur, havaya göre sürümü, canına göre hasarı değişir
     if (i && KALESIZ_HARITA && M("kale_buyuk") && !e.kizilay) {
       this.castle.destroy();
+      // köprünün ayağı yolun ucuna oturur (görselde köprü kapıdan sol-aşağıya iner); düşmanlar son adımda köprüden kapıya yürür
       let P0 = this.paths[0],
-        q = P0.at(Math.max(0, P0.length - 70));
+        KF = KOPRU_AYAK,
+        KK = KALE_KAPI,
+        G = KALE_GEN,
+        sag = re - 12,
+        dF = P0.length - 70;
+      // kale harita kenarından taşmasın: yol boyunca geri çekilir, yine sığmazsa biraz küçülür
+      while (dF > P0.length - 300 && P0.at(dF).x + (1 - KF[0]) * G > sag) dF -= 10;
+      let F = P0.at(Math.max(0, dF));
+      if (F.x + (1 - KF[0]) * G > sag) G = Math.max(440, (sag - F.x) / (1 - KF[0]));
+      let D = { x: F.x + (KK[0] - KF[0]) * G, y: F.y + (KK[1] - KF[1]) * G };
       this.kaleHava = e.hava && M("kale_buyuk_" + e.hava) ? "kale_buyuk_" + e.hava : "kale_buyuk";
-      this.castle = this.add.image(q.x, q.y + 10, this.kaleHava).setOrigin(0.3, 0.74);
-      (this.castle.setScale(KALE_GEN / this.castle.width).setDepth(q.y + 30), (this.castleInBg = !1), (this.kaleSprite = !0), this.kaleTint());
+      this.castle = this.add.image(F.x, F.y, this.kaleHava).setOrigin(KF[0], KF[1]);
+      (this.castle.setScale(G / this.castle.width).setDepth(D.y - 2), (this.castleInBg = !1), (this.kaleSprite = !0), this.kaleTint());
+      this.paths = this.paths.map((P) => {
+        // F'ye en yakın noktada kes (yan yollar ana yola birleştiği için hepsinin kuyruğu aynı), köprü boyunca kapıya uzat
+        let en = -1,
+          ed = 1 / 0;
+        for (let k = 0; k < P.pts.length; k++) {
+          let d = Math.hypot(P.pts[k].x - F.x, P.pts[k].y - F.y);
+          if (d < ed) ((ed = d), (en = k));
+        }
+        if (ed > 60) return P;
+        let yeni = P.pts.slice(0, en + 1).filter((_, k) => k % 3 === 0 || k === en);
+        return new ks([...yeni, { x: F.x + (D.x - F.x) * 0.5, y: F.y + (D.y - F.y) * 0.5 }, D, { x: D.x + (D.x - F.x) * 0.15, y: D.y + (D.y - F.y) * 0.15 }]);
+      });
     }
     ((this.castleCracks = this.add.graphics().setDepth(e.castle.y + 41)),
       this.ambientLife(),
@@ -20412,9 +20439,7 @@ class Rs extends Phaser.Scene {
     if (e.def.ezeli) ((P().ezeli.kacti = (P().ezeli.kacti ?? 0) + 1), j());
     if (
       ((this.castleHp = Math.max(0, this.castleHp - e.def.castleDamage)),
-      this.tweens.add({ targets: this.castle, x: this.castle.x + 8, yoyo: !0, repeat: 2, duration: 50 }),
-      this.castle.setTint(16767438),
-      this.time.delayedCall(110, () => (this.castle.clearTint(), this.kaleTint())),
+      this.kaleSars(e),
       this.kaleDarbe(e),
       this.events.emit("castleHit", this.castleHp),
       this.castleHp < (this.enAz?.can ?? 1 / 0) && (this.enAz = { can: this.castleHp, dalga: this.waves.index + 1 }),
@@ -20437,35 +20462,99 @@ class Rs extends Phaser.Scene {
     let t = this.paths[e % this.paths.length];
     return t.at(t.length - 6);
   }
+  // kale gövdesi darbeyi hisseder: kısa sıkışma + kızıl nabız (eski sarı boya parlaması yerine)
+  kaleSars(e) {
+    let k = this.castle;
+    if (!k) return;
+    if (this.kaleSarsT && this.time.now - this.kaleSarsT < 160) return;
+    this.kaleSarsT = this.time.now;
+    let sx = (k.kokSx ??= k.scaleX),
+      sy = (k.kokSy ??= k.scaleY),
+      g = e.def.boss ? 1.8 : 1;
+    this.tweens.killTweensOf(k);
+    (k.setScale(sx, sy),
+      this.tweens.add({ targets: k, scaleX: sx * (1 + 0.018 * g), scaleY: sy * (1 - 0.03 * g), duration: 70, yoyo: !0, ease: "Quad.Out", onComplete: () => k.setScale(sx, sy) }));
+    let c = { t: 0 };
+    this.tweens.add({
+      targets: c,
+      t: 1,
+      duration: 300,
+      ease: "Sine.Out",
+      onUpdate: () => {
+        let v = c.t,
+          r = 255,
+          gg = Math.round(178 + 77 * v),
+          bb = Math.round(160 + 95 * v);
+        k.setTint((r << 16) | (gg << 8) | bb);
+      },
+      onComplete: () => (k.clearTint(), this.kaleTint()),
+    });
+  }
   kaleDarbe(e) {
-    // kapıya darbe: kısa sarsıntı, kapı önünde taş tozu ve birkaç küçük taş parçası (abartısız, oyunun ressam diliyle)
+    // kapıya darbe: şok dalgası, ışık patlaması, kıvılcım, yay çizip yere düşen taşlar, toz ve kayıp can sayısı
     let t = this.kapi(e.pathIndex),
-      s = e.boss ? 1.8 : 1;
-    V("kale_darbe", { volume: e.boss ? 1 : 0.7, minGapMs: 220 });
-    this.cameras.main.shake(e.boss ? 320 : 140, 0.0022 * s);
-    for (let i = 0; i < 3 + (e.boss ? 3 : 0); i++) {
-      let r = this.add
-        .image(t.x + (Math.random() - 0.5) * 70, t.y - 20 - Math.random() * 30, "duman")
-        .setTint(Math.random() < 0.5 ? 12105126 : 10197909)
-        .setDepth(t.y + 55)
-        .setAlpha(0)
-        .setScale(0.6 + Math.random() * 0.4);
-      this.tweens.add({ targets: r, alpha: 0.55, duration: 120, onComplete: () => this.tweens.add({ targets: r, y: r.y - 50 - Math.random() * 40, x: r.x + (Math.random() - 0.5) * 70, scale: r.scale * 2.2, alpha: 0, duration: 900 + Math.random() * 400, ease: "Sine.Out", onComplete: () => r.destroy() }) });
+      boss = !!e.def.boss,
+      s = boss ? 1.8 : 1,
+      gx = t.x,
+      gy = t.y - 34,
+      D = t.y + 60,
+      simdi = this.time.now,
+      yogun = this.kaleDarbeT && simdi - this.kaleDarbeT < 140;
+    this.kaleDarbeT = simdi;
+    V("kale_darbe", { volume: boss ? 1 : 0.7, minGapMs: 220 });
+    this.cameras.main.shake(boss ? 340 : 150, 0.0026 * s);
+    if (boss) this.cameras.main.flash(140, 120, 20, 10, !1);
+    // kayıp can: kalpli kızıl sayı, kapının üstünden yükselir
+    // art arda darbelerde sayılar üst üste binmesin: her biri biraz daha yukarıdan çıkar
+    this.kaleSayiN = simdi - (this.kaleSayiT ?? 0) < 700 ? ((this.kaleSayiN ?? 0) + 1) % 4 : 0;
+    this.kaleSayiT = simdi;
+    this.fx.floatText(gx + (Math.random() - 0.5) * 30, gy - 70 - this.kaleSayiN * 38, "-" + e.def.castleDamage + " ❤", "#ff6a52", boss ? 46 : 36);
+    if (yogun) return;
+    // ışık patlaması ve şok halkası (varsa çizilmiş darbe animasyonu)
+    if (!this.fx.efx("efx_kale_darbe", gx, gy + 20, 260 * s, { max: 3, depth: D + 2 })) {
+      this.fx.flash(gx, gy, 16740418, 120 * s, 220);
+      let pr = this.add.image(gx, gy + 10, "parcacik").setTint(16747597).setBlendMode(Phaser.BlendModes.ADD).setDepth(D + 2).setScale(4 * s).setAlpha(0.7);
+      this.tweens.add({ targets: pr, scale: 13 * s, alpha: 0, duration: 380, ease: "Cubic.Out", onComplete: () => pr.destroy() });
     }
-    for (let i = 0; i < 5 * s; i++) {
-      let r = this.add
-        .image(t.x + (Math.random() - 0.5) * 40, t.y - 50 - Math.random() * 60, "parcacik")
-        .setTint(Math.random() < 0.5 ? 6908265 : 5263440)
-        .setDepth(t.y + 60)
-        .setScale(0.28 + Math.random() * 0.22);
+    this.fx.burst(gx, gy, "kivilcim", Math.round(7 * s), 16762966, 90 * s, 420, 0.85, D + 3);
+    // yere çarpan kızıl ışık lekesi (ADD), kapının dibinde söner
+    let lk = this.add.image(gx, t.y + 4, "parcacik").setTint(16733986).setBlendMode(Phaser.BlendModes.ADD).setDepth(D).setScale(7 * s, 2.6 * s).setAlpha(0.55);
+    this.tweens.add({ targets: lk, alpha: 0, scaleX: 11 * s, duration: 520, ease: "Sine.Out", onComplete: () => lk.destroy() });
+    // toz bulutu: yerden yanlara yayılır
+    for (let i = 0; i < 4 + (boss ? 3 : 0); i++) {
+      let yon = i % 2 ? 1 : -1,
+        r = this.add
+          .image(gx + (Math.random() - 0.5) * 40, t.y - 6 - Math.random() * 18, "duman")
+          .setTint(Math.random() < 0.5 ? 12105126 : 10197909)
+          .setDepth(D + 1)
+          .setAlpha(0)
+          .setScale(0.5 + Math.random() * 0.4);
+      this.tweens.add({ targets: r, alpha: 0.6, duration: 90, onComplete: () => this.tweens.add({ targets: r, y: r.y - 24 - Math.random() * 40, x: r.x + yon * (50 + Math.random() * 70), scale: r.scale * 2.4, alpha: 0, duration: 900 + Math.random() * 400, ease: "Sine.Out", onComplete: () => r.destroy() }) });
+    }
+    // taş parçaları: yukarı fırlar, yay çizer, yere düşüp seker ve söner
+    for (let i = 0; i < Math.round(6 * s); i++) {
+      let x0 = gx + (Math.random() - 0.5) * 50,
+        y0 = gy - 20 - Math.random() * 40,
+        x1 = x0 + (Math.random() - 0.5) * 220 * s,
+        yer = t.y + 4 + Math.random() * 30,
+        tepe = y0 - 50 - Math.random() * 70,
+        r = this.add
+          .image(x0, y0, "parcacik")
+          .setTint(Math.random() < 0.5 ? 7303023 : 5263440)
+          .setDepth(D + 4)
+          .setScale(0.3 + Math.random() * 0.28, 0.22 + Math.random() * 0.2),
+        c = { f: 0 },
+        sure = 520 + Math.random() * 240;
       this.tweens.add({
-        targets: r,
-        x: r.x + (Math.random() - 0.5) * 120,
-        y: t.y + 6 + Math.random() * 26,
-        angle: (Math.random() - 0.5) * 360,
-        duration: 420 + Math.random() * 220,
-        ease: "Quad.In",
-        onComplete: () => this.tweens.add({ targets: r, alpha: 0, duration: 300, onComplete: () => r.destroy() }),
+        targets: c,
+        f: 1,
+        duration: sure,
+        onUpdate: () => {
+          let f = c.f;
+          r.setPosition(x0 + (x1 - x0) * f, (1 - f) * (1 - f) * y0 + 2 * (1 - f) * f * tepe + f * f * yer);
+          r.angle += 9;
+        },
+        onComplete: () => this.tweens.add({ targets: r, y: yer - 10, duration: 120, yoyo: !0, ease: "Quad.Out", onComplete: () => this.tweens.add({ targets: r, alpha: 0, delay: 250, duration: 350, onComplete: () => r.destroy() }) }),
       });
     }
   }
@@ -22120,7 +22209,7 @@ class Os extends Phaser.Scene {
       let el = this.add.image(0, -200, "sv_el").setOrigin(0.344, 0.99).setDisplaySize(58, 120);
       (t.add(el), this.tweens.add({ targets: el, y: -180, yoyo: !0, repeat: -1, duration: 420, ease: "Sine.InOut" }));
     }
-    (t.add([s, i]), t.setAlpha(0), this.tweens.add({ targets: t, alpha: 1, duration: 300 }), (this.heroHint = t));
+    ((t.kutu = i), t.add([s, i]), t.setAlpha(0), this.tweens.add({ targets: t, alpha: 1, duration: 300 }), (this.heroHint = t));
   }
   updateHeroHint() {
     let e = this.heroHint;
@@ -22136,12 +22225,14 @@ class Os extends Phaser.Scene {
     let s = t.worldToScreen(t.hero.x, t.hero.y - 20),
       a = Ot(s.x, s.y);
     e.setPosition(a.x, a.y);
-    let i = e.list[1];
+    // kutu kahramanın üstüne sığmazsa altına iner (kutu bir kap: orijin yok, ortasından konumlanır)
+    let i = e.kutu;
     e.setVisible(!this.modalOpen);
-    let r = i.width / 2 + 10;
-    if ((i.setX(Phaser.Math.Clamp(a.x, r, O - r) - a.x), a.y - 330 - i.height < 110))
-      i.setY(260 + i.height).setOrigin(0.5, 1);
-    else i.setY(-330);
+    if (!i?.active) return;
+    let r = (i.width || 560) / 2 + 10,
+      h = i.height || 90;
+    i.setX(Phaser.Math.Clamp(a.x, r, O - r) - a.x);
+    i.setY(a.y - 380 - h / 2 < 110 ? 200 + h / 2 : -380);
   }
   pencereGizle() {
     let g = [this.toastC, this.tut?.box, this.tut?.marker, this.heroHint].filter((x) => x?.active && x.visible);
