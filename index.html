@@ -1892,6 +1892,15 @@
       originY: 0.9932,
       bodyHeight: 285.0,
     },
+    efx_kule_duman: {
+      url: "assets/anim_efx_kule_duman.webp?v=0499763b",
+      frameWidth: 339,
+      frameHeight: 263,
+      frames: 16,
+      originX: 0.4983,
+      originY: 0.9935,
+      bodyHeight: 260.0,
+    },
     kahraman_aldric_bekle: {
       url: "assets/anim_kahraman_aldric_bekle.webp?v=1e5f1fd4",
       frameWidth: 357,
@@ -9995,6 +10004,11 @@ var EFX = {
   vurus_ates: { url: "assets/vurus_ates.webp?v=80b1ef98", frameWidth: 220, frameHeight: 147, frames: 10, ax: 0.492, ay: 0.574, sure: 420 },
   vurus_buz: { url: "assets/vurus_buz.webp?v=aadc7461", frameWidth: 210, frameHeight: 220, frames: 10, ax: 0.497, ay: 0.473, sure: 360 },
   vurus_buyu: { url: "assets/vurus_buyu.webp?v=93dd5346", frameWidth: 220, frameHeight: 196, frames: 10, ax: 0.504, ay: 0.498, sure: 360 },
+  efx_harita_sonraki: { url: "assets/efx_harita_sonraki.webp?v=19c93d32", frameWidth: 260, frameHeight: 226, frames: 16, ax: 0.511, ay: 0.671, sure: 1200 },
+  efx_insa_dokunma: { url: "assets/efx_insa_dokunma.webp?v=7c8bfb17", frameWidth: 200, frameHeight: 111, frames: 12, ax: 0.516, ay: 0.631, sure: 480 },
+  efx_insa_secili: { url: "assets/efx_insa_secili.webp?v=daad2ec5", frameWidth: 200, frameHeight: 96, frames: 16, ax: 0.495, ay: 0.539, sure: 1200 },
+  efx_kale_darbe: { url: "assets/efx_kale_darbe.webp?v=f1516a99", frameWidth: 300, frameHeight: 217, frames: 14, ax: 0.489, ay: 0.577, sure: 600 },
+  efx_kule_yangin: { url: "assets/efx_kule_yangin.webp?v=3fb879dc", frameWidth: 200, frameHeight: 154, frames: 16, ax: 0.511, ay: 0.651, sure: 1200 },
   efx_ates: { url: "assets/efx_ates.webp?v=63c6409c", frameWidth: 300, frameHeight: 169, frames: 12, ax: 0.63, ay: 0.25, sure: 480 },
   efx_avci_isareti: { url: "assets/efx_avci_isareti.webp?v=423c256f", frameWidth: 320, frameHeight: 297, frames: 18, ax: 0.54, ay: 0.489, sure: 1200 },
   efx_kalkan_duvari: { url: "assets/efx_kalkan_duvari.webp?v=1611e65a", frameWidth: 320, frameHeight: 239, frames: 18, ax: 0.504, ay: 0.72, sure: 1200 },
@@ -10062,6 +10076,7 @@ function bolumSayfalari(e, t) {
   i.push(...Object.keys(et).filter((r) => /^(asker|sovalye)(_milis|_agir_piyade|_berserker)?_(bekle|yuru|saldiri|olum)$/.test(r)));
   // zafer ekranındaki canlı kahraman pozu (savaşta önceden yüklenir; sonuç ekranında beklemesin)
   if ("kh_zafer_" + t in et) i.push("kh_zafer_" + t);
+  i.push("efx_kule_duman");
   for (let r of [haritaTam(e), "harita_stage" + (e.harita ?? e.id) + "_arka"]) if (zt[r]) i.push(r);
   return [...new Set(i)];
 }
@@ -20201,6 +20216,14 @@ class Rs extends Phaser.Scene {
       this.kaleHava = e.hava && M("kale_buyuk_" + e.hava) ? "kale_buyuk_" + e.hava : "kale_buyuk";
       this.castle = this.add.image(F.x, F.y, this.kaleHava).setOrigin(KF[0], KF[1]);
       (this.castle.setScale(G / this.castle.width).setDepth(F.y - G * 0.55), (this.castleInBg = !1), (this.kaleSprite = !0), this.kaleTint());
+      // kalenin oturduğu düzlük: arkasında devam eden toprak yolu örter, kale havada durmaz
+      {
+        let zk = e.hava === "kis" && M("kale_zemin_kis") ? "kale_zemin_kis" : M("kale_zemin") ? "kale_zemin" : null;
+        if (zk) {
+          let z = this.add.image(F.x + (0.56 - KF[0]) * G, F.y + (0.7 - KF[1]) * G, zk).setDepth(-880);
+          (z.setScale((G * 1.12) / z.width), (this.kaleZemin = z), this.kaleTint.call({ kaleSprite: !0, stage: this.stage, castle: z }));
+        }
+      }
       this.paths = this.paths.map((P) => {
         // F'ye en yakın noktada kes (yan yollar ana yola birleştiği için hepsinin kuyruğu aynı), köprü boyunca kapıya uzat
         let en = -1,
@@ -20811,6 +20834,19 @@ class Rs extends Phaser.Scene {
     let ust = this.stage.sonsuz ? Math.max(1, ...ce.filter((c) => (P().bestStars[c.id] ?? 0) > 0).map((c) => c.id + 1)) : this.stage.id;
     return Object.keys(oe).filter((e) => oe[e].implemented && oe[e].unlockStage <= ust && !yasak.includes(e));
   }
+  // sürekli dönen efekt sayfası (ışık karışımı ya da normal); döndürür: sprite (yoksa null)
+  dongu(k, x, y, gen, o = {}) {
+    let d = EFX[k] ?? et[k];
+    if (!d || !this.textures.exists(k)) return null;
+    let sp = this.add.sprite(x, y, k, 0).setOrigin(d.ax ?? d.originX, d.ay ?? d.originY).setScale(gen / d.frameWidth).setDepth(o.depth ?? 4000);
+    if (EFX[k]) sp.setBlendMode(Phaser.BlendModes.ADD);
+    o.alpha && sp.setAlpha(o.alpha);
+    let c = { f: Math.random() * d.frames };
+    sp.tw = this.tweens.add({ targets: c, f: c.f + d.frames, duration: o.sure ?? d.sure ?? 1600, repeat: -1, onUpdate: () => sp.active && sp.setFrame(Math.floor(c.f) % d.frames) });
+    let yok = sp.destroy.bind(sp);
+    sp.destroy = () => (sp.tw?.remove(), yok());
+    return sp;
+  }
   // inşa noktasına dokunma: taş yuva hafifçe çöker ve kalkar, zeminde altın halka yayılır, birkaç kıvılcım yükselir
   insaDokun(e) {
     let s = this.stage.buildSpots[e],
@@ -20840,6 +20876,7 @@ class Rs extends Phaser.Scene {
     this.closeMenu();
     this.insaDokun(e);
     let s = this.stage.buildSpots[e];
+    (this.insaSecili?.destroy(), (this.insaSecili = this.dongu("efx_insa_secili", s.x, s.y + 22, 230, { depth: s.y - 29, alpha: 0.95 })));
     ((this.menuTarget = { kind: "spot", index: e }), (this.pendingBuild = t));
     let a = this.availableTowers().filter((n) => (this.stage.mineSpots.includes(e) ? n === "mine" : n !== "mine")),
       i =
@@ -21084,6 +21121,7 @@ class Rs extends Phaser.Scene {
     });
   }
   closeMenu() {
+    (this.insaSecili?.destroy(), (this.insaSecili = null));
     (this.fuzyonIsaret(null), this.menu?.destroy(),
       (this.menu = null),
       (this.menuTarget = null),
@@ -21534,23 +21572,32 @@ class Rs extends Phaser.Scene {
         isik = this.add.image(q.x, q.y + 4, "parcacik").setTint(16742963).setBlendMode(Phaser.BlendModes.ADD).setDepth(D).setScale(3.2 * b).setAlpha(0.3);
       this.tweens.add({ targets: isik, alpha: 0.5, scale: 3.8 * b, duration: 260 + Math.random() * 200, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
       this.kaleAlevler.push(isik);
-      // alev: yukarı süzülüp küçülen sıcak ışık parçacıkları (sarıdan kızıla), ışık karışımı
-      let al = this.add
-        .particles(q.x, q.y + 6, "parcacik", {
-          speedY: { min: -120 * b, max: -60 * b },
-          speedX: { min: -12, max: 12 },
-          scale: { start: 0.7 * b, end: 0.04 },
-          alpha: { start: 0.85, end: 0 },
-          tint: [16772458, 16747066, 16733210],
-          lifespan: { min: 280, max: 560 },
-          frequency: 16,
-          quantity: 1,
-          x: { min: -10 * b, max: 10 * b },
-          blendMode: "ADD",
-        })
-        .setDepth(D + 0.5);
+      // alev: çizilmiş yangın döngüsü (varsa), yoksa sıcak ışık parçacıkları
+      let al = this.dongu("efx_kule_yangin", q.x, q.y + 10, W * 0.075 * b * 1.6, { depth: D + 0.5 });
+      if (!al)
+        al = this.add
+          .particles(q.x, q.y + 6, "parcacik", {
+            speedY: { min: -120 * b, max: -60 * b },
+            speedX: { min: -12, max: 12 },
+            scale: { start: 0.7 * b, end: 0.04 },
+            alpha: { start: 0.85, end: 0 },
+            tint: [16772458, 16747066, 16733210],
+            lifespan: { min: 280, max: 560 },
+            frequency: 16,
+            quantity: 1,
+            x: { min: -10 * b, max: 10 * b },
+            blendMode: "ADD",
+          })
+          .setDepth(D + 0.5);
       this.kaleAlevler.push(al);
     }
+    // koyu duman sütunları: çizilmiş duman döngüsü ağır hasarda
+    if (sev >= 2 && this.textures.exists("efx_kule_duman"))
+      for (let [fx, fy] of dumanlar.slice(0, 3)) {
+        let q = nk(fx, fy),
+          dm = this.dongu("efx_kule_duman", q.x, q.y + 20, W * 0.16, { depth: D + 1.2, alpha: 0.8, sure: 2600 });
+        dm && this.kaleAlevler.push(dm);
+      }
     let ev = this.time.addEvent({
       delay: sev >= 2 ? 200 : 520,
       loop: !0,
