@@ -370,6 +370,27 @@ var zt = {
     ikon_kalkan: "assets/ikon_kalkan.webp",
     ikon_kilic: "assets/ikon_kilic.webp",
     ikon_kilit: "assets/ikon_kilit.webp",
+    asker_milis: "assets/asker_milis.webp",
+    asker_agir_piyade: "assets/asker_agir_piyade.webp",
+    asker_berserker: "assets/asker_berserker.webp",
+    kale_zemin: "assets/kale_zemin.webp",
+    kale_zemin_kis: "assets/kale_zemin_kis.webp",
+    kule_zemin: "assets/kule_zemin.webp",
+    kule_zemin_kis: "assets/kule_zemin_kis.webp",
+    bar_cerceve_boss: "assets/bar_cerceve_boss.webp",
+    bar_cerceve_dost: "assets/bar_cerceve_dost.webp",
+    bar_cerceve_dusman: "assets/bar_cerceve_dusman.webp",
+    bar_cerceve_elit: "assets/bar_cerceve_elit.webp",
+    bar_dolgu_altin: "assets/bar_dolgu_altin.webp",
+    bar_dolgu_kalkan: "assets/bar_dolgu_kalkan.webp",
+    bar_dolgu_kirmizi: "assets/bar_dolgu_kirmizi.webp",
+    bar_dolgu_yesil: "assets/bar_dolgu_yesil.webp",
+    bar_parilti: "assets/bar_parilti.webp",
+    dugum_kilitli: "assets/dugum_kilitli.webp",
+    dugum_simdiki_isik: "assets/dugum_simdiki_isik.webp",
+    ikon_onur: "assets/ikon_onur.webp",
+    yol_iz_parlak: "assets/yol_iz_parlak.webp",
+    yol_iz_sonuk: "assets/yol_iz_sonuk.webp",
     ikon_kitap: "assets/ikon_kitap.webp",
     ikon_menzil: "assets/ikon_menzil.webp",
     ikon_oynat: "assets/ikon_oynat.webp",
@@ -1406,6 +1427,385 @@ var zt = {
       originX: 0.5,
       originY: 0.9928,
       bodyHeight: 360.0,
+    },
+    // düşmanların yukarı (sırt) ve aşağı (yüz) yürüyüşü, kışla asker türleri
+    asker_agir_piyade_bekle: {
+      url: "assets/anim_asker_agir_piyade_bekle.webp",
+      frameWidth: 127,
+      frameHeight: 227,
+      frames: 24,
+      originX: 0.498,
+      originY: 0.9932,
+      bodyHeight: 220.0,
+    },
+    asker_agir_piyade_olum: {
+      url: "assets/anim_asker_agir_piyade_olum.webp",
+      frameWidth: 226,
+      frameHeight: 224,
+      frames: 9,
+      originX: 0.4989,
+      originY: 0.9909,
+      bodyHeight: 220.0,
+    },
+    asker_agir_piyade_saldiri: {
+      url: "assets/anim_asker_agir_piyade_saldiri.webp",
+      frameWidth: 206,
+      frameHeight: 232,
+      frames: 7,
+      originX: 0.4987,
+      originY: 0.9886,
+      bodyHeight: 220.0,
+    },
+    asker_agir_piyade_yuru: {
+      url: "assets/anim_asker_agir_piyade_yuru.webp",
+      frameWidth: 123,
+      frameHeight: 224,
+      frames: 8,
+      originX: 0.5,
+      originY: 0.992,
+      bodyHeight: 220.0,
+    },
+    asker_berserker_bekle: {
+      url: "assets/anim_asker_berserker_bekle.webp",
+      frameWidth: 226,
+      frameHeight: 228,
+      frames: 24,
+      originX: 0.4994,
+      originY: 0.9932,
+      bodyHeight: 220.0,
+    },
+    asker_berserker_olum: {
+      url: "assets/anim_asker_berserker_olum.webp",
+      frameWidth: 237,
+      frameHeight: 224,
+      frames: 9,
+      originX: 0.5011,
+      originY: 0.9909,
+      bodyHeight: 220.0,
+    },
+    asker_berserker_saldiri: {
+      url: "assets/anim_asker_berserker_saldiri.webp",
+      frameWidth: 247,
+      frameHeight: 232,
+      frames: 8,
+      originX: 0.5011,
+      originY: 0.9931,
+      bodyHeight: 220.0,
+    },
+    asker_berserker_yuru: {
+      url: "assets/anim_asker_berserker_yuru.webp",
+      frameWidth: 211,
+      frameHeight: 224,
+      frames: 8,
+      originX: 0.5,
+      originY: 0.9932,
+      bodyHeight: 220.0,
+    },
+    asker_milis_bekle: {
+      url: "assets/anim_asker_milis_bekle.webp",
+      frameWidth: 123,
+      frameHeight: 228,
+      frames: 24,
+      originX: 0.5021,
+      originY: 0.9932,
+      bodyHeight: 220.0,
+    },
+    asker_milis_olum: {
+      url: "assets/anim_asker_milis_olum.webp",
+      frameWidth: 209,
+      frameHeight: 223,
+      frames: 9,
+      originX: 0.5012,
+      originY: 0.9932,
+      bodyHeight: 220.0,
+    },
+    asker_milis_saldiri: {
+      url: "assets/anim_asker_milis_saldiri.webp",
+      frameWidth: 201,
+      frameHeight: 226,
+      frames: 8,
+      originX: 0.5,
+      originY: 0.9931,
+      bodyHeight: 220.0,
+    },
+    asker_milis_yuru: {
+      url: "assets/anim_asker_milis_yuru.webp",
+      frameWidth: 120,
+      frameHeight: 223,
+      frames: 8,
+      originX: 0.5,
+      originY: 0.9932,
+      bodyHeight: 220.0,
+    },
+    dusman_ates_iblisi_yuru_arka: {
+      url: "assets/anim_dusman_ates_iblisi_yuru_arka.webp",
+      frameWidth: 187,
+      frameHeight: 289,
+      frames: 8,
+      originX: 0.5018,
+      originY: 0.9931,
+      bodyHeight: 285.0,
+    },
+    dusman_ates_iblisi_yuru_on: {
+      url: "assets/anim_dusman_ates_iblisi_yuru_on.webp",
+      frameWidth: 162,
+      frameHeight: 297,
+      frames: 8,
+      originX: 0.5021,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_bataklik_balcigi_yuru_arka: {
+      url: "assets/anim_dusman_bataklik_balcigi_yuru_arka.webp",
+      frameWidth: 325,
+      frameHeight: 295,
+      frames: 8,
+      originX: 0.499,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_bataklik_balcigi_yuru_on: {
+      url: "assets/anim_dusman_bataklik_balcigi_yuru_on.webp",
+      frameWidth: 284,
+      frameHeight: 297,
+      frames: 8,
+      originX: 0.5,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_buz_trolu_yuru_arka: {
+      url: "assets/anim_dusman_buz_trolu_yuru_arka.webp",
+      frameWidth: 303,
+      frameHeight: 289,
+      frames: 8,
+      originX: 0.4989,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_buz_trolu_yuru_on: {
+      url: "assets/anim_dusman_buz_trolu_yuru_on.webp",
+      frameWidth: 267,
+      frameHeight: 292,
+      frames: 8,
+      originX: 0.5012,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_goblin_saman_yuru_arka: {
+      url: "assets/anim_dusman_goblin_saman_yuru_arka.webp",
+      frameWidth: 245,
+      frameHeight: 290,
+      frames: 8,
+      originX: 0.5013,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_goblin_saman_yuru_on: {
+      url: "assets/anim_dusman_goblin_saman_yuru_on.webp",
+      frameWidth: 237,
+      frameHeight: 294,
+      frames: 8,
+      originX: 0.5014,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_goblin_yuru_arka: {
+      url: "assets/anim_dusman_goblin_yuru_arka.webp",
+      frameWidth: 257,
+      frameHeight: 290,
+      frames: 8,
+      originX: 0.4987,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_goblin_yuru_on: {
+      url: "assets/anim_dusman_goblin_yuru_on.webp",
+      frameWidth: 272,
+      frameHeight: 289,
+      frames: 8,
+      originX: 0.5,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_hayalet_yuru_arka: {
+      url: "assets/anim_dusman_hayalet_yuru_arka.webp",
+      frameWidth: 247,
+      frameHeight: 294,
+      frames: 8,
+      originX: 0.5014,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_hayalet_yuru_on: {
+      url: "assets/anim_dusman_hayalet_yuru_on.webp",
+      frameWidth: 224,
+      frameHeight: 302,
+      frames: 8,
+      originX: 0.5,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_haydut_kalkan_yuru_arka: {
+      url: "assets/anim_dusman_haydut_kalkan_yuru_arka.webp",
+      frameWidth: 246,
+      frameHeight: 289,
+      frames: 8,
+      originX: 0.5013,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_haydut_kalkan_yuru_on: {
+      url: "assets/anim_dusman_haydut_kalkan_yuru_on.webp",
+      frameWidth: 217,
+      frameHeight: 289,
+      frames: 8,
+      originX: 0.4985,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_haydut_zirhli_yuru_arka: {
+      url: "assets/anim_dusman_haydut_zirhli_yuru_arka.webp",
+      frameWidth: 228,
+      frameHeight: 289,
+      frames: 8,
+      originX: 0.5014,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_haydut_zirhli_yuru_on: {
+      url: "assets/anim_dusman_haydut_zirhli_yuru_on.webp",
+      frameWidth: 214,
+      frameHeight: 289,
+      frames: 8,
+      originX: 0.5,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_iskelet_yuru_arka: {
+      url: "assets/anim_dusman_iskelet_yuru_arka.webp",
+      frameWidth: 209,
+      frameHeight: 289,
+      frames: 8,
+      originX: 0.5,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_iskelet_yuru_on: {
+      url: "assets/anim_dusman_iskelet_yuru_on.webp",
+      frameWidth: 224,
+      frameHeight: 289,
+      frames: 8,
+      originX: 0.4985,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_kemik_dev_yuru_arka: {
+      url: "assets/anim_dusman_kemik_dev_yuru_arka.webp",
+      frameWidth: 235,
+      frameHeight: 289,
+      frames: 8,
+      originX: 0.4986,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_kemik_dev_yuru_on: {
+      url: "assets/anim_dusman_kemik_dev_yuru_on.webp",
+      frameWidth: 222,
+      frameHeight: 296,
+      frames: 8,
+      originX: 0.5015,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_kos_yuru_arka: {
+      url: "assets/anim_dusman_kos_yuru_arka.webp",
+      frameWidth: 329,
+      frameHeight: 290,
+      frames: 8,
+      originX: 0.501,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_kos_yuru_on: {
+      url: "assets/anim_dusman_kos_yuru_on.webp",
+      frameWidth: 323,
+      frameHeight: 290,
+      frames: 8,
+      originX: 0.499,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_kurt_yuru_arka: {
+      url: "assets/anim_dusman_kurt_yuru_arka.webp",
+      frameWidth: 290,
+      frameHeight: 290,
+      frames: 8,
+      originX: 0.5,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_kurt_yuru_on: {
+      url: "assets/anim_dusman_kurt_yuru_on.webp",
+      frameWidth: 280,
+      frameHeight: 294,
+      frames: 8,
+      originX: 0.5,
+      originY: 0.9931,
+      bodyHeight: 285.0,
+    },
+    dusman_olu_buyucu_yuru_arka: {
+      url: "assets/anim_dusman_olu_buyucu_yuru_arka.webp",
+      frameWidth: 220,
+      frameHeight: 289,
+      frames: 8,
+      originX: 0.5,
+      originY: 0.9929,
+      bodyHeight: 285.0,
+    },
+    dusman_olu_buyucu_yuru_on: {
+      url: "assets/anim_dusman_olu_buyucu_yuru_on.webp",
+      frameWidth: 204,
+      frameHeight: 290,
+      frames: 8,
+      originX: 0.5,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_runlu_muhafiz_yuru_arka: {
+      url: "assets/anim_dusman_runlu_muhafiz_yuru_arka.webp",
+      frameWidth: 220,
+      frameHeight: 289,
+      frames: 8,
+      originX: 0.5,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_runlu_muhafiz_yuru_on: {
+      url: "assets/anim_dusman_runlu_muhafiz_yuru_on.webp",
+      frameWidth: 241,
+      frameHeight: 290,
+      frames: 8,
+      originX: 0.4986,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_varhol_sovalyesi_yuru_arka: {
+      url: "assets/anim_dusman_varhol_sovalyesi_yuru_arka.webp",
+      frameWidth: 225,
+      frameHeight: 289,
+      frames: 8,
+      originX: 0.5015,
+      originY: 0.9932,
+      bodyHeight: 285.0,
+    },
+    dusman_varhol_sovalyesi_yuru_on: {
+      url: "assets/anim_dusman_varhol_sovalyesi_yuru_on.webp",
+      frameWidth: 219,
+      frameHeight: 289,
+      frames: 8,
+      originX: 0.5,
+      originY: 0.9932,
+      bodyHeight: 285.0,
     },
     kahraman_aldric_bekle: {
       url: "assets/anim_kahraman_aldric_bekle.webp",
@@ -9412,6 +9812,9 @@ var xt = {
   kahraman_thorgar: { h: 136, ox: 0.5, oy: 0.97 },
   kahraman_thorgar_portre: { h: 160, ox: 0.5, oy: 0.5, focus: { x: 0.5, y: 0.38, span: 0.66 } },
   asker: { h: 112, ox: 0.5, oy: 0.97 },
+  asker_milis: { h: 106, ox: 0.5, oy: 0.97 },
+  asker_agir_piyade: { h: 118, ox: 0.5, oy: 0.97 },
+  asker_berserker: { h: 120, ox: 0.5, oy: 0.97 },
   sovalye: { h: 124, ox: 0.5, oy: 0.97 },
   sus_mese: { h: 165, ox: 0.5, oy: 0.95 },
   sus_mese_2: { h: 140, ox: 0.5, oy: 0.95 },
@@ -9571,7 +9974,7 @@ function bolumSayfalari(e, t) {
   }
   i.push(...Object.keys(et).filter((r) => r.startsWith("kahraman_" + t + "_")));
   // kışla askerleri ve Aldric'in şövalyeleri (küçük sayfalar, her bölümde)
-  i.push(...Object.keys(et).filter((r) => /^(asker|sovalye)_(bekle|yuru|saldiri|olum)$/.test(r)));
+  i.push(...Object.keys(et).filter((r) => /^(asker|sovalye)(_milis|_agir_piyade|_berserker)?_(bekle|yuru|saldiri|olum)$/.test(r)));
   // zafer ekranındaki canlı kahraman pozu (savaşta önceden yüklenir; sonuç ekranında beklemesin)
   if ("kh_zafer_" + t in et) i.push("kh_zafer_" + t);
   for (let r of [haritaTam(e), "harita_stage" + (e.harita ?? e.id) + "_arka"]) if (zt[r]) i.push(r);
@@ -11815,6 +12218,8 @@ var SONSUZ = {
 // ===== GÜNLÜK MEYDAN OKUMA: her gün bir bölüm ve bir kural, herkes için aynı =====
 var ORS_KUSURSUZ = 10;
 // kalesiz haritalar (kale ayrı görsel): 7 Aralık'ta bütün haritalar kalesiz yeniden işlendi
+// can barı çerçevelerinde iç kanal (görsel kesirleri: x0, x1, y0, y1)
+var BAR_KANAL = { bar_cerceve_dusman: [0.1348, 0.877, 0.4224, 0.5776], bar_cerceve_elit: [0.1387, 0.8652, 0.4, 0.6], bar_cerceve_boss: [0.1562, 0.916, 0.418, 0.5492], bar_cerceve_dost: [0.1602, 0.873, 0.4381, 0.5714] };
 var KALESIZ_HARITA = !0,
   KALE_GEN = 540,
   // kale_buyuk görselinde köprü ayağı ve kapı eşiği (görsel kesirleri)
@@ -21651,6 +22056,7 @@ class Rs extends Phaser.Scene {
     let e = this.bars;
     // havuz sahne yeniden başlayınca yok edilmiş resimleri tutuyordu (2. bölümden itibaren donma): ölüleri at
     (e.clear(), (this.durumHavuz = (this.durumHavuz ?? []).filter((x) => x.scene && x.active)), (this.durumN = 0));
+    ((this.barHavuz = (this.barHavuz ?? []).filter((x) => x.scene && x.active)), (this.barN = 0));
     // canlı can barı: yuvarlak koyu yuva + türüne göre kenar, parlak üst ışık, hasarda geride kalan açık iz (yavaşça erir),
     // düşük canda kızıl nabız; boss barı büyük ve onda bir bölmeli; kalkan üstte buz mavisi şerit
     let dt = Math.min(0.1, (this.game.loop.delta || 16) / 1000),
@@ -21670,7 +22076,43 @@ class Rs extends Phaser.Scene {
           if (ob.barBek > 0) ob.barBek -= dt;
           else ob.barIz = Math.max(r, ob.barIz - dt * 0.55);
         }
-        let iz = ob?.barIz ?? r;
+        let iz = ob?.barIz ?? r,
+          ck = { dusman: "bar_cerceve_dusman", elit: "bar_cerceve_elit", boss: "bar_cerceve_boss", kahraman: "bar_cerceve_dost", asker: "bar_cerceve_dost" }[tur],
+          dk = { dusman: "bar_dolgu_kirmizi", elit: "bar_dolgu_kirmizi", boss: "bar_dolgu_altin", kahraman: "bar_dolgu_yesil", asker: "bar_dolgu_yesil" }[tur],
+          resimli = M(ck) && M(dk);
+        if (resimli) {
+          // çizilmiş çerçeve ve dolgu: dolgu canla kırpılır, çerçeve en üstte; iz ve nabız grafikle altta/üstte
+          (e.fillStyle(1576450, 0.92), e.fillRect(x0, a, i, h));
+          if (iz > r) (e.fillStyle(16770720, 0.8), e.fillRect(x0, a, i * iz, h));
+          let hv = (this.barHavuz ??= []),
+            al = (k) => {
+              let im = hv[this.barN] ?? (hv[this.barN] = this.add.image(0, 0, k).setOrigin(0, 0));
+              this.barN++;
+              return im.setTexture(k).setVisible(!0).setAlpha(1);
+            },
+            dl = al(dk);
+          (dl.setCrop(), dl.setDisplaySize(i, h).setPosition(x0, a).setDepth(4500.1), dl.setCrop(0, 0, dl.width * r, dl.height));
+          let K = BAR_KANAL[ck],
+            cw = i / (K[1] - K[0]),
+            chh = h / (K[3] - K[2]),
+            cr = al(ck);
+          (cr.setCrop(), cr.setDisplaySize(cw, chh).setPosition(x0 - K[0] * cw, a - K[2] * chh).setDepth(4500.3));
+          if (r < 0.3 && r > 0) {
+            let pn = al("bar_parilti");
+            (pn.setCrop(), pn.setTint(16733440).setDisplaySize(i * r, h).setPosition(x0, a).setDepth(4500.2).setAlpha(0.25 + 0.35 * (0.5 + 0.5 * Math.sin(zaman * 9))));
+          } else if (tur === "boss" || tur === "kahraman") {
+            let f = (zaman * 0.35 + (ob ? (ob.barFaz ??= Math.random()) : 0)) % 1.6;
+            if (f < 1 && r > 0.15) {
+              let pn = al("bar_parilti");
+              (pn.setCrop(), pn.clearTint().setDisplaySize(i * 0.35, h).setPosition(x0 + f * i * r * 0.8, a).setDepth(4500.2).setAlpha(0.7));
+            }
+          }
+          if (o && o > 0) {
+            let kl = al("bar_dolgu_kalkan");
+            (kl.setCrop(), kl.setDisplaySize(i, 5).setPosition(x0, a - 8).setDepth(4500.2), kl.setCrop(0, 0, kl.width * Math.min(1, o), kl.height));
+          }
+          return;
+        }
         (e.fillStyle(0, 0.45), yr(x0 - 3, a - 2, i + 6, h + 6, R + 3));
         (e.fillStyle(855306, 0.95), yr(x0 - 3, a - 3, i + 6, h + 6, R + 3));
         (e.lineStyle(tur === "boss" ? 2.5 : 1.6, KEN[tur] ?? KEN.dusman, 1), e.strokeRoundedRect(x0 - 3, a - 3, i + 6, h + 6, R + 3));
@@ -21713,6 +22155,7 @@ class Rs extends Phaser.Scene {
       if (!a && s.hp >= s.maxHp) continue;
       t(s.x, s.y - (a ? 206 : 96), a ? 90 : 44, s.hp / s.maxHp, a ? 4441904 : 5612102, 0, s, a ? "kahraman" : "asker");
     }
+    for (let k = this.barN; k < this.barHavuz.length; k++) this.barHavuz[k].setVisible(!1);
   }
   finish(e) {
     if (this.ended) return;
