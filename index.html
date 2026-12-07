@@ -17338,8 +17338,12 @@ class Me {
       let n = Math.min(1, this.t),
         o = this.sx + (this.tx - this.sx) * n,
         l = this.sy + (this.ty - this.sy) * n,
-        d = Math.max(120, Math.hypot(this.tx - this.sx, this.ty - this.sy) * 0.45);
-      if ((t.setPosition(o, l - Math.sin(n * Math.PI) * d), (t.rotation += e * 8), Math.random() < 0.6)) {
+        // alçak, ağır bir yay: ateş topu kuyruğu arkada, burnu gidiş yönünde (eskiden kendi etrafında dönüyordu)
+        d = Math.min(170, Math.max(60, Math.hypot(this.tx - this.sx, this.ty - this.sy) * 0.22)),
+        yx = o - t.x,
+        yy = l - Math.sin(n * Math.PI) * d - t.y;
+      if (Math.abs(yx) + Math.abs(yy) > 0.5) t.rotation = Math.atan2(yy, yx);
+      if ((t.setPosition(o, l - Math.sin(n * Math.PI) * d), Math.random() < 0.6)) {
         let h = this.s.add.image(t.x, t.y, "parcacik").setTint(16747050).setDepth(2999).setScale(0.8).setAlpha(0.8);
         this.s.tweens.add({ targets: h, alpha: 0, scale: 0.2, duration: 260, onComplete: () => h.destroy() });
       }
