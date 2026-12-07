@@ -28,6 +28,19 @@ if WHITE: args.remove('--beyaz')
 #   Flow saldırı videoları 10 sn; asıl atış ~4 sn. Tüm videodan 18 kare almak atışa 6-7 kare bırakıyordu.
 ARALIK = '--aralik' in args
 if ARALIK: args.remove('--aralik')
+# --keskin: yapay zekâ videolarında gerçek pozlar birkaç karede bir gelir, aradakiler iki pozun harmanı (hayalet görüntü).
+#   Netlik (Laplace varyansı) yerel tepelerindeki kareler alınır; N en fazla bu kadar olur.
+KESKIN = '--keskin' in args
+if KESKIN: args.remove('--keskin')
+# --ayna: karakter sola bakıyorsa sayfa yatay çevrilir (oyundaki sayfalar sağa bakar)
+AYNA = '--ayna' in args
+if AYNA: args.remove('--ayna')
+# --son: döngü değil (ölüm, kalkış): son poz atılmaz
+SON = '--son' in args
+if SON: args.remove('--son')
+# --govdeson: boy ölçüsü son kareden (kalkış: ilk karede yerde yatıyor)
+GSON = '--govdeson' in args
+if GSON: args.remove('--govdeson')
 vid, out, N, BODY = args[0], args[1], int(args[2]), int(args[3])
 dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', vid]))
 tmp = tempfile.mkdtemp()
@@ -54,8 +67,32 @@ if ARALIK:
     # vuruş anı: hareketin en yoğun olduğu an (mermi bu karede çıkar)
     HIT = round(min(0.9, max(0.1, (pt - t0) / dur)), 3)
     print(f'aralik {t0:.2f}-{t1:.2f} sn', file=sys.stderr)
-# N evenly spaced frames over the clip (last frame == first for loops, so it is excluded)
-subprocess.check_call(['ffmpeg', '-v', 'error', '-ss', f'{t0:.3f}', '-t', f'{dur:.3f}', '-i', vid, '-vf', f'fps={N}/{dur},scale=1920:1080:flags=area', '-frames:v', str(N), f'{tmp}/f_%03d.png'])
+if KESKIN:
+    subprocess.check_call(['ffmpeg', '-v', 'error', '-ss', f'{t0:.3f}', '-t', f'{dur:.3f}', '-i', vid, '-vf', 'scale=1920:1080:flags=area', f'{tmp}/a_%04d.png'])
+    tum = sorted(glob.glob(f'{tmp}/a_*.png'))
+    sh = []
+    for pth in tum:
+        gimg = np.asarray(Image.open(pth).convert('L').resize((480, 270)), np.float32)
+        sh.append(ndimage.laplace(gimg).var())
+    sh = np.array(sh); med = np.median(sh)
+    tepe = [i for i in range(len(sh)) if sh[i] >= sh[max(0, i - 2):i + 3].max() and sh[i] > med * 0.9]
+    # birbirine çok yakın tepelerden netini tut
+    sec = []
+    for i in tepe:
+        if sec and i - sec[-1] < 3:
+            if sh[i] > sh[sec[-1]]: sec[-1] = i
+        else: sec.append(i)
+    # döngüde son kare ilkinin tekrarıysa at
+    if not SON and len(sec) > 2 and sec[-1] >= len(sh) - 2: sec = sec[:-1]
+    if SON and sec[-1] < len(sh) - 3: sec.append(len(sh) - 1)
+    if len(sec) > N: sec = [sec[round(k * (len(sec) - 1) / (N - 1))] for k in range(N)]
+    N = len(sec)
+    for k, i in enumerate(sec): os.rename(tum[i], f'{tmp}/f_{k:03d}.png')
+    for pth in glob.glob(f'{tmp}/a_*.png'): os.remove(pth)
+    print(f'keskin: {N} kare {sec}', file=sys.stderr)
+else:
+    # N evenly spaced frames over the clip (last frame == first for loops, so it is excluded)
+    subprocess.check_call(['ffmpeg', '-v', 'error', '-ss', f'{t0:.3f}', '-t', f'{dur:.3f}', '-i', vid, '-vf', f'fps={N}/{dur},scale=1920:1080:flags=area', '-frames:v', str(N), f'{tmp}/f_%03d.png'])
 paths = sorted(glob.glob(f'{tmp}/f_*.png'))
 assert len(paths) == N, (len(paths), N)
 frames = [np.asarray(Image.open(p).convert('RGB')).astype(np.float32) for p in paths]
@@ -107,7 +144,8 @@ def key(img):
     return np.dstack([np.clip(rgb, 0, 255), a * 255]).astype(np.uint8)
 
 rgba = [key(f) for f in frames]
-body = rgba[0][..., 3] > 128
+if AYNA: rgba = [np.ascontiguousarray(r[:, ::-1]) for r in rgba]
+body = rgba[-1 if GSON else 0][..., 3] > 128
 ys, xs = np.where(body)
 bx0, bx1, by0, by1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
 union = np.zeros(body.shape, bool)
