@@ -12430,8 +12430,10 @@ var TABLO = {
     sh: 1024,
     y0: 160,
     paths: [[b(-90, 560), b(142, 560), b(235, 599), b(300, 670), b(340, 762), b(382, 833), b(413, 860), b(462, 884), b(537, 896), b(585, 884), b(629, 862), b(700, 782), b(772, 585), b(852, 474), b(906, 429), b(951, 407), b(1011, 396), b(1056, 401), b(1135, 431), b(1195, 491), b(1225, 550), b(1251, 639), b(1285, 718), b(1325, 787), b(1373, 832), b(1405, 858), b(1479, 894), b(1599, 914), b(1667, 917), b(1768, 890), b(1885, 823), b(1936, 752), b(1968, 626), b(1987, 597), b(2064, 549), b(2129, 520), b(2190, 505)]],
-    spots: [b(387, 566), b(579, 645), b(708, 453), b(708, 950), b(836, 774), b(963, 582), b(1140, 678), b(1251, 885), b(1264, 372), b(1362, 566), b(1428, 996), b(1478, 741), b(1760, 740)],
+    spots: [b(387, 566), b(579, 645), b(708, 453), b(708, 950), b(836, 774), b(963, 582), b(1140, 678), b(1251, 885), b(1264, 372), b(1362, 566), b(1428, 996), b(1478, 741)],
     castle: b(2193, 492),
+    // resimdeki canlanacak yerler (resim pikseli, 1536x1024): için için yanan kamp ateşi, ay, gökyüzü, vadi sisi
+    canli: { ates: [[1142, 685, 1]], ay: [154, 45, 24], gok: [0, 0, 1536, 115], vadi: [170, 330], zemin: [560, 1000] },
   },
 };
 function tabloBul(e) {
@@ -20420,6 +20422,110 @@ class Rs extends Phaser.Scene {
       dy = c.midPoint.y - this.onM0.y;
     for (let im of this.onPlan) im.setPosition(im.kx - dx * im.par, im.ky - dy * im.par);
   }
+  // tek tablo canlı: resmin kendi öğeleri hareket eder (video gerekmez). Koordinatlar resim pikseli; k: resim -> dünya
+  tabloCanlandir(TB, G, k) {
+    let C0 = TB.canli;
+    if (!C0) return;
+    let X = (x) => G.x + x * k,
+      Y = (y) => G.y + y * k,
+      R = () => Math.random(),
+      ADD = Phaser.BlendModes.ADD;
+    if (!this.textures.exists("isik_yumusak")) {
+      let c = this.textures.createCanvas("isik_yumusak", 128, 128),
+        x2 = c.getContext(),
+        gr = x2.createRadialGradient(64, 64, 0, 64, 64, 64);
+      (gr.addColorStop(0, "rgba(255,255,255,1)"), gr.addColorStop(0.35, "rgba(255,255,255,0.45)"), gr.addColorStop(1, "rgba(255,255,255,0)"), (x2.fillStyle = gr), x2.fillRect(0, 0, 128, 128), c.refresh());
+    }
+    // ay: iki katlı nefes alan hale
+    if (C0.ay) {
+      let [ax, ay, ar] = C0.ay;
+      for (let [kat, a0, a1, sure] of [[9, 0.22, 0.34, 5200], [4, 0.35, 0.55, 3600]]) {
+        let h = this.add.image(X(ax), Y(ay), "isik_yumusak").setBlendMode(ADD).setTint(13625599).setDepth(-1012).setAlpha(a0);
+        h.setDisplaySize(ar * k * kat, ar * k * kat);
+        this.tweens.add({ targets: h, alpha: a1, scale: h.scale * 1.06, duration: sure, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
+      }
+    }
+    // yıldızlar: gökte rastgele, kendi ritminde parıldar (ayın yanına düşmez)
+    if (C0.gok && this.textures.exists("parcacik")) {
+      let [gx, gy, gw, gh] = C0.gok;
+      for (let i = 0, d = 0; i < 46 && d < 400; d++) {
+        let x = gx + R() * gw,
+          y = gy + R() * gh;
+        if (C0.ay && Math.hypot(x - C0.ay[0], y - C0.ay[1]) < C0.ay[2] * 3.2) continue;
+        i++;
+        let st = this.add.image(X(x), Y(y), "parcacik").setBlendMode(ADD).setTint(R() < 0.7 ? 15661055 : 16774368).setDepth(-1013).setScale(0.18 + R() * 0.32).setAlpha(0.15 + R() * 0.3);
+        this.tweens.add({ targets: st, alpha: 0.55 + R() * 0.4, duration: 700 + R() * 2200, delay: R() * 3000, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
+      }
+      // ayın önünden yavaşça geçen ince bulut
+      if (M("efekt_duman_bulutu") && C0.ay) {
+        let gec = () => {
+          if (!this.sys.isActive()) return;
+          let y = Y(C0.ay[1] + (R() - 0.4) * 60),
+            bl = this.add.image(G.x - 400, y, "efekt_duman_bulutu").setTint(1714736).setAlpha(0).setDepth(-1011).setScale(3 + R() * 1.5, 1 + R() * 0.5);
+          this.tweens.add({ targets: bl, alpha: 0.55, duration: 4000 });
+          this.tweens.add({ targets: bl, x: G.x + G.w + 400, duration: 70000 + R() * 30000, onComplete: () => (bl.destroy(), this.time.delayedCall(8000 + R() * 15000, gec)) });
+        };
+        this.time.delayedCall(R() * 6000, gec);
+      }
+    }
+    // vadi sisi: ufkun önünde farklı hızda kayan iki ince sis katmanı
+    if (C0.vadi && this.textures.exists("sis_seridi")) {
+      let [v0, v1] = C0.vadi;
+      [[v0 + (v1 - v0) * 0.25, 0.42, 150000, 1, 220], [v0 + (v1 - v0) * 0.7, 0.32, 105000, -1, 260], [v0 + (v1 - v0) * 0.5, 0.22, 72000, 1, 180]].forEach(([y, a, sure, yon, h]) => {
+        let t = this.add.tileSprite(G.x, Y(y), G.w, h, "sis_seridi").setOrigin(0, 0.5).setDepth(-1008).setAlpha(a).setTint(12112100).setTileScale(1.6, h / 399);
+        this.tweens.add({ targets: t, tilePositionX: 1536 * yon, duration: sure, repeat: -1 });
+        this.tweens.add({ targets: t, alpha: a * 0.6, duration: 9000 + R() * 5000, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
+      });
+    }
+    // ön plandaki ağaçların arasında yere yakın süzülen sis
+    if (C0.zemin && this.textures.exists("sis_seridi")) {
+      let [z0, z1] = C0.zemin;
+      [[z0 + (z1 - z0) * 0.55, 0.26, 120000, -1], [z0 + (z1 - z0) * 0.9, 0.34, 90000, 1]].forEach(([y, a, sure, yon]) => {
+        let t = this.add.tileSprite(G.x, Y(y), G.w, 240, "sis_seridi").setOrigin(0, 0.5).setDepth(4390).setAlpha(a).setTint(11454944).setTileScale(1.3, 240 / 399);
+        this.tweens.add({ targets: t, tilePositionX: 1536 * yon, duration: sure, repeat: -1 });
+      });
+    }
+    // için için yanan ateş: titreyen sıcak ışık, alev dilleri, yükselen kıvılcımlar ve rüzgârla yatan duman
+    for (let [fx0, fy0, kb] of C0.ates ?? []) {
+      let x = X(fx0),
+        y = Y(fy0),
+        D = y + 6;
+      let isik = this.add.image(x, y - 6, "isik_yumusak").setBlendMode(ADD).setTint(16747050).setDepth(D - 1).setAlpha(0.45);
+      isik.setDisplaySize(260 * kb, 170 * kb);
+      this.tweens.add({ targets: isik, alpha: 0.25, scaleX: isik.scaleX * 0.9, duration: 180, yoyo: !0, repeat: -1, ease: "Sine.InOut", repeatDelay: 40 });
+      let zemin = this.add.image(x, y + 4, "isik_yumusak").setBlendMode(ADD).setTint(16733440).setDepth(D - 2).setAlpha(0.25);
+      zemin.setDisplaySize(520 * kb, 220 * kb);
+      this.tweens.add({ targets: zemin, alpha: 0.12, duration: 900, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
+      if (M("efekt_alev_dili"))
+        this.time.addEvent({
+          delay: 110,
+          loop: !0,
+          callback: () => {
+            let o = this.add.image(x + (R() - 0.5) * 46 * kb, y, "efekt_alev_dili").setTint(R() < 0.5 ? 16747050 : 16762960).setBlendMode(ADD).setDepth(D).setScale((0.12 + R() * 0.08) * kb);
+            this.tweens.add({ targets: o, y: y - (30 + R() * 30) * kb, scaleX: o.scaleX * 0.4, alpha: 0, duration: 460 + R() * 200, onComplete: () => o.destroy() });
+          },
+        });
+      if (this.textures.exists("kivilcim"))
+        this.time.addEvent({
+          delay: 260,
+          loop: !0,
+          callback: () => {
+            let o = this.add.image(x + (R() - 0.5) * 40, y - 10, "kivilcim").setTint(16762960).setBlendMode(ADD).setDepth(D + 1).setScale(0.25 + R() * 0.25);
+            this.tweens.add({ targets: o, x: o.x + 30 + R() * 70, y: o.y - 120 - R() * 160, alpha: 0, duration: 1800 + R() * 1400, ease: "Sine.Out", onComplete: () => o.destroy() });
+          },
+        });
+      if (M("efekt_duman_bulutu"))
+        this.time.addEvent({
+          delay: 650,
+          loop: !0,
+          callback: () => {
+            let o = this.add.image(x + (R() - 0.5) * 30, y - 20, "efekt_duman_bulutu").setTint(9214367).setAlpha(0).setDepth(4320).setScale(0.35 * kb);
+            this.tweens.add({ targets: o, alpha: 0.32, duration: 900, yoyo: !0, hold: 2600 });
+            this.tweens.add({ targets: o, x: o.x + 120 + R() * 80, y: o.y - 260 - R() * 120, scale: o.scale * 3.2, angle: (R() - 0.5) * 40, duration: 4400 + R() * 1200, ease: "Sine.Out", onComplete: () => o.destroy() });
+          },
+        });
+    }
+  }
   drawMap() {
     let e = this.stage,
       t = haritaTam(e),
@@ -20435,6 +20541,7 @@ class Rs extends Phaser.Scene {
       let k = re / TB.sw,
         G = (this.genis = { x: 0, y: -TB.y0 * k, w: re, h: TB.sh * k, n: hN, tablo: !0 });
       this.add.image(G.x, G.y, TB.img).setOrigin(0).setDisplaySize(G.w, G.h).setDepth(-1020);
+      this.tabloCanlandir(TB, G, k);
     } else if (GENIS_ACIK && i && this.textures.exists(gk) && !e.kizilay) {
       let kx = re / GENIS.cw,
         ky = ue / GENIS.ch,
