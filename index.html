@@ -14548,7 +14548,9 @@ class _s extends Phaser.Scene {
     for (let o of this.gizliArayuz ?? []) o.active && o.setVisible(!0);
     this.gizliArayuz = [];
     // açılan pencerenin ağır görselleri yalnız o pencere kapanınca bırakılır
-    if (this.agirAcik) sayfaBirak(this, this.agirAcik);
+    // yeni açılan pencere aynı görselleri kullanıyorsa (mağazada sekme değişimi) onlar bırakılmaz: yoksa yerlerine kayıp-görsel kutusu çıkıyordu
+    let yeni = this.agirYeni ?? [];
+    if (this.agirAcik) sayfaBirak(this, this.agirAcik.filter((k) => !yeni.includes(k)));
     ((this.agirAcik = this.agirYeni ?? null), (this.agirYeni = null));
   }
   toast(e) {
@@ -15865,13 +15867,13 @@ class _s extends Phaser.Scene {
     this.openModal(() => {
       let PW = 1760,
         PH = 840,
-        e = this.add.container(T / 2, w / 2 + 14),
+        e = this.add.container(T / 2, w / 2 + 6),
         kay = P().magaza ?? {};
       (e.add(pe(this, 0, 0, PW, PH, m("mg.baslik"))), e.add(this.add.zone(0, 0, PW, PH).setInteractive()));
       // sol: hazinedar
       let LX = -PW / 2 + 250,
         LW = 380;
-      if (M("hazinedar_portre")) {
+      if (this.textures.exists("hazinedar_portre")) {
         let hp = this.add.image(LX, -PH / 2 + 300, "hazinedar_portre");
         hp.setScale(LW / hp.width);
         let mk = this.make.graphics({}, !1),
@@ -15904,7 +15906,7 @@ class _s extends Phaser.Scene {
         let AY = -PH / 2 + 262,
           AH = 210;
         if (!kay.baslangic) {
-          if (M("baslangic_paketi_afisi")) {
+          if (this.textures.exists("baslangic_paketi_afisi")) {
             let af = this.add.image(RX + RW / 2, AY, "baslangic_paketi_afisi");
             af.setScale(RW / af.width).setCrop(0, af.height * 0.18, af.width, (AH / (RW / af.width)));
             af.setY(AY - AH / 2 - af.height * 0.18 * af.scaleY + af.displayHeight / 2);
@@ -15913,10 +15915,19 @@ class _s extends Phaser.Scene {
           let cer = this.add.graphics();
           (cer.lineStyle(4, 14200904, 1), cer.strokeRoundedRect(RX, AY - AH / 2, RW, AH, 14), e.add(cer));
           let tx = RX + RW * 0.5;
-          e.add(this.add.text(tx, AY - 64, G(m("mg.baslangic")), { fontFamily: DD, fontStyle: "900", fontSize: "40px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0, 0.5).setLetterSpacing(2));
-          e.add(this.add.text(tx, AY - 4, m("mg.baslangicIc"), { ...z(26, "#efe7d2", "800"), wordWrap: { width: RW * 0.47, useAdvancedWrap: !0 } }).setOrigin(0, 0.5));
-          e.add(this.add.text(tx, AY + 66, m("mg.birKez"), z(22, "#ff9a7a", "800")).setOrigin(0, 0.5));
-          e.add(F(this, RX + RW - 150, AY + 60, 240, 80, fiyat("baslangic"), () => this.satinAl("baslangic", RX + RW - 150, AY + 60, e), "gold", { size: 30 }));
+          // yazı sütunu fiyat düğmesinin soluyla sınırlı (açıklama düğmenin altına girmesin); düğme afişin sağında dikey ortada
+          let BX = RX + RW - 150,
+            yW = BX - 136 - (tx -= RW * 0.05),
+            bas = this.add.text(tx, AY - AH / 2 + 18, G(m("mg.baslangic")), { fontFamily: DD, fontStyle: "900", fontSize: "40px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0, 0).setLetterSpacing(2),
+            ac = this.add.text(tx, 0, m("mg.baslangicIc"), { ...z(26, "#efe7d2", "800"), wordWrap: { width: yW, useAdvancedWrap: !0 } }).setOrigin(0, 0);
+          if (bas.width > yW) bas.setScale(yW / bas.width);
+          ac.setY(bas.y + bas.displayHeight + 6);
+          let bk = this.add.text(tx, ac.y + ac.height + 8, m("mg.birKez"), z(24, "#ff9a7a", "800")).setOrigin(0, 0),
+            asim = bk.y + bk.height - (AY + AH / 2 - 10);
+          if (asim > 0) for (let o of [bas, ac, bk]) o.y -= Math.min(asim, 14);
+          if (asim > 14) ac.setFontSize(23), bk.setY(ac.y + ac.height + 6);
+          e.add([bas, ac, bk]);
+          e.add(F(this, BX, AY, 240, 84, fiyat("baslangic"), () => this.satinAl("baslangic", BX, AY, e), "gold", { size: 30 }));
         } else {
           e.add(this.add.text(RX + RW / 2, AY, m("mg.baslangicAlindi"), { ...z(26, "#f2d98a", "800"), align: "center" }).setOrigin(0.5));
         }
