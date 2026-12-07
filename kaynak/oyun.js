@@ -2247,6 +2247,15 @@ var zt = {
       originY: 0.808,
       bodyHeight: 270.0,
     },
+    // kartal kulesi: kuş ayrı uçar (saldırı sayfasından ayrıldı), kuş dışarıdayken yuva boş görünür
+    kule_kartal_1_bos: { url: "assets/anim_kule_kartal_1_bos.webp", frameWidth: 374, frameHeight: 336, frames: 1, originX: 0.2072, originY: 0.8749, bodyHeight: 270.0 },
+    kus_kartal_1: { url: "assets/kus_kartal_1.webp", frameWidth: 96, frameHeight: 96, frames: 13 },
+    kule_kartal_2_bos: { url: "assets/anim_kule_kartal_2_bos.webp", frameWidth: 380, frameHeight: 331, frames: 1, originX: 0.2086, originY: 0.8681, bodyHeight: 270.0 },
+    kus_kartal_2: { url: "assets/kus_kartal_2.webp", frameWidth: 96, frameHeight: 96, frames: 12 },
+    kule_kartal_3_bos: { url: "assets/anim_kule_kartal_3_bos.webp", frameWidth: 408, frameHeight: 317, frames: 1, originX: 0.2235, originY: 0.8554, bodyHeight: 270.0 },
+    kus_kartal_3: { url: "assets/kus_kartal_3.webp", frameWidth: 96, frameHeight: 96, frames: 11 },
+    kule_kartal_dal_grifon_bos: { url: "assets/anim_kule_kartal_dal_grifon_bos.webp", frameWidth: 319, frameHeight: 325, frames: 1, originX: 0.2793, originY: 0.8657, bodyHeight: 270.0 },
+    kus_kartal_dal_grifon: { url: "assets/kus_kartal_dal_grifon.webp", frameWidth: 128, frameHeight: 128, frames: 4 },
     kule_kartal_1_saldiri_sag: {
       url: "assets/anim_kule_kartal_1_saldiri_sag.webp",
       frameWidth: 374,
@@ -9313,7 +9322,9 @@ function sayfaBirak(e, t) {
   for (let a of s) e.textures.remove(a);
 }
 function kuleSayfalari(e) {
-  return Object.keys(et).filter((t) => t.startsWith(e + "_") && /_(bekle|saldiri)(_sag|_sol)?$/.test(t.slice(e.length)));
+  let k = Object.keys(et).filter((t) => t.startsWith(e + "_") && /_(bekle|saldiri|bos)(_sag|_sol)?$/.test(t.slice(e.length)));
+  if (et["kus_" + e.slice(5)]) k.push("kus_" + e.slice(5));
+  return k;
 }
 function bolumSayfalari(e, t) {
   // bölümde görülebilecek her düşmanın, kahramanın ve haritanın sayfaları
@@ -17634,7 +17645,8 @@ class Ss {
     let t = this.pickTarget();
     if (!t) return;
     this.cd = this.lv.rate / (1 + (RUN_ETKI.simsek * runBonus(this.def.id, "simsek")) / 100);
-    let s = this.attacking ? 0 : this.playAttack(t);
+    // kartal: kulenin kendi saldırı oynatımı yok, kuş yuvadan kalkıp hedefe dalar
+    let s = this.attacking || this.kusAnahtar() ? 0 : this.playAttack(t);
     if (s > 0) this.pending = { t: s, target: t };
     else this.fire(t);
   }
@@ -17753,6 +17765,8 @@ class Ss {
         }),
       ),
         Ie("iksir", "muhur", { volume: 0.6, minGapMs: 160, maxLive: 2 }));
+    } else if (this.def.id === "eagle" && this.kusAnahtar()) {
+      (this.kusSaldir(e, (o) => this.s.combat.hit(o, i, { kind: "physical", element: "none" })), Ie("kartal", "arrow", { volume: 0.55, minGapMs: 1500, maxLive: 1 }));
     } else if (this.def.id === "eagle") {
       (this.s.addProjectile(
         new Me(this.s, "arrow", s, a - 10, e, null, 1300, (r, n, o) => {
@@ -17926,6 +17940,66 @@ class Ss {
       }
     }
   }
+  kusAnahtar() {
+    if (this.def.id !== "eagle") return null;
+    let a = this.artKey(),
+      k = "kus_" + (this.branch === "eagleFlock" ? "kartal_3" : a.slice(5));
+    return et[k] && Q(k) && this.s.textures.exists(k) ? k : null;
+  }
+  // kuş yuvadan kalkar, kanat çırparak hedefe kavis çizip dalar, vurur ve yuvaya döner; dışarıdayken yuva boş görünür
+  kusSaldir(e, vur, gec = 0) {
+    let S = this.s,
+      k = this.kusAnahtar(),
+      sp = this.sprite,
+      N = { x: sp.x + 6, y: sp.y - sp.displayHeight * 0.86 },
+      d = et[k],
+      gen = (k.includes("grifon") ? 0.62 : 0.46) * (xt[this.artKey()]?.w ?? 175),
+      b = S.add.sprite(N.x, N.y, k, 1).setScale(gen / d.frameWidth).setDepth(this.y + 600).setVisible(!1),
+      bos = this.artKey() + "_bos",
+      T = { x: e.x, y: e.y - 30 * (e.scale ?? 1) - (e.flying ? 70 : 0) },
+      kanat = (t) => b.setFrame(1 + (Math.floor(t * 20) % (d.frames - 1))),
+      t0 = 0,
+      uc = (A, B, sure, bitti, takip) => {
+        let c = { f: 0 },
+          kont = () => ({ x: (A.x + B().x) / 2, y: Math.min(A.y, B().y) - 110 });
+        S.tweens.add({
+          targets: c,
+          f: 1,
+          duration: sure / Math.max(1, (S.speed || 1) * 0.8),
+          ease: takip ? "Sine.In" : "Sine.Out",
+          onUpdate: () => {
+            let f = c.f,
+              Bn = B(),
+              K = kont(),
+              x = (1 - f) * (1 - f) * A.x + 2 * (1 - f) * f * K.x + f * f * Bn.x,
+              y = (1 - f) * (1 - f) * A.y + 2 * (1 - f) * f * K.y + f * f * Bn.y,
+              vx = x - b.x,
+              vy = y - b.y;
+            if (Math.abs(vx) > 0.5) b.setFlipX(vx < 0);
+            (b.setPosition(x, y), (b.angle = Phaser.Math.Clamp((Math.atan2(vy, Math.abs(vx) + 0.01) * 180) / Math.PI, -35, 45) * (b.flipX ? -1 : 1)), kanat((t0 += 0.016)));
+          },
+          onComplete: bitti,
+        });
+      };
+    this.kusDisarda = (this.kusDisarda ?? 0) + 1;
+    S.time.delayedCall(gec, () => {
+      if (!b.active) return;
+      b.setVisible(!0);
+      if (this.sprite?.active && S.textures.exists(bos) && !this.attacking) (this.sprite.stop(), be(this.sprite, bos, this.artKey(), 0.92), this.sprite.setFrame(0), (this.bekle = null), this.harman?.setVisible(!1));
+      let hedef = () => (e.alive ? ((T.x = e.x), (T.y = e.y - 30 * (e.scale ?? 1) - (e.flying ? 70 : 0)), T) : T),
+        sure = Phaser.Math.Clamp(Math.hypot(T.x - N.x, T.y - N.y) * 1.1, 320, 700);
+      uc(N, hedef, sure, () => {
+        if (e.alive) vur(e);
+        (S.fx.burst(b.x, b.y, "parcacik", 6, 9132587, 50, 420, 0.5, b.depth - 1), S.fx.hitSpark(b.x, b.y));
+        let D = { x: b.x, y: b.y };
+        uc(D, () => ({ x: this.sprite?.x ?? N.x, y: N.y }), 520, () => {
+          b.destroy();
+          this.kusDisarda = Math.max(0, (this.kusDisarda ?? 1) - 1);
+          if (!this.kusDisarda && this.sprite?.active && !this.attacking) this.applyArt();
+        });
+      }, !0);
+    });
+  }
   dalAtes(e, t, s, a, i) {
     let S = this.s;
     if (this.branch.startsWith("fz_")) return (this.fuzyonAtes(e, t, s, a, i), !0);
@@ -18077,12 +18151,14 @@ class Ss {
       case "eagleFlock": {
         let r = S.enemies.filter((n) => this.inRange(n)).sort((n, o) => n.remaining - o.remaining).slice(0, t.shots);
         if (!r.includes(e)) r[0] = e;
-        for (let n of r)
-          S.addProjectile(
-            new Me(S, "arrow", s + (Math.random() - 0.5) * 40, a - 10, n, null, 1300, (o, l, d) => {
-              if (d) S.combat.hit(d, i, { kind: "physical", element: "none" });
-            }),
-          );
+        for (let [j, n] of r.entries())
+          if (this.kusAnahtar()) this.kusSaldir(n, (d) => S.combat.hit(d, i, { kind: "physical", element: "none" }), j * 90);
+          else
+            S.addProjectile(
+              new Me(S, "arrow", s + (Math.random() - 0.5) * 40, a - 10, n, null, 1300, (o, l, d) => {
+                if (d) S.combat.hit(d, i, { kind: "physical", element: "none" });
+              }),
+            );
         return (Ie("dal_kartal_suru", "kartal", { volume: 0.7, minGapMs: 900, maxLive: 1 }), !0);
       }
     }
