@@ -203,7 +203,10 @@ def uret(KAL=KAL):
         # 6'nın üstü: düşman sayısı doyduğu için canları ve (biraz) altın kıtlığı artar
         if kit<1:
             out[s_]['gold']=round(out[s_]['gold']*kit**0.3/10)*10
-            for wk in out[s_]['waves']: wk['hpK']=round(wk['hpK']*(1/kit)**0.85,3)
+            nW=len(out[s_]['waves'])
+            for wi,wk in enumerate(out[s_]['waves']):
+                f=wi/max(1,nW-1)
+                wk['hpK']=round(wk['hpK']*(1+((1/kit)**0.85-1)*f**0.8),3)
         kit=kit**0.5
         for wk,wb in zip(out[s_]['waves'], taban[s_]['waves']):
             gk,gb=_altin(wk),_altin(wb)
@@ -211,6 +214,17 @@ def uret(KAL=KAL):
             if f<0.999:
                 for g in wk['groups']:
                     if not g.get('boss'): g['altin']=round(f,3)
+            # telefon için: bir dalgada en çok 220 birim; fazlası daha az ama daha canlı birime dönüşür
+            # (sayı azalınca altın da azalmasın diye altın çarpanı aynı oranda büyür)
+            N=sum(g['count'] for g in wk['groups'] if not g.get('boss'))
+            if N>220:
+                r=220/N
+                for g in wk['groups']:
+                    if g.get('boss'): continue
+                    c0=g['count']; c1=max(2,round(c0*r)); g['count']=c1
+                    g['hp']=round(g.get('hp',1)*c0/c1,2)
+                    g['altin']=round(g.get('altin',1)*c0/c1,3)
+                    if g.get('elite'): g['elite']=max(1,round(g['elite']*r))
     return out
 if __name__=='__main__':
     out=uret()
