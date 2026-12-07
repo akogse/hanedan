@@ -56,3 +56,13 @@ Her iş `araclar/TESLIM_KONTROLU.md` ile teslim edilir. Kullanıcı "asla durma,
 2. Uzman taraması devam (ELESTIRI.md).
 3. Son_Paket gelince: 21 kahraman animasyonu (sarya/velmora/thorgar × bekle,yuru,yuru_arka,saldiri,yetenek,olum,kalk → video_sprite.py, kahraman_<h>_<a> et girdileri, Aldric'inkiyle aynı biçim) + 9 kule atışı (mermi_ok/buz görsel, mermi_*_dongu ve vurus_* → efekt_siyah.py, Me sınıfına bağla).
 4. Mağaza kabuğu, satın alma/reklam, mağaza sayfası.
+
+## 7 Aralık akşam – test eleştirileri (16 madde) kod tarafı bitti
+Bekleyen görsel paketi: /tmp/Test_Elestirileri_Paketi.zip (21 görsel + 48 video). Gelince bağlanacaklar:
+- kale_zemin(_kis) → kalenin altına (kaleSprite kurulumunda, F noktası), kule_zemin(_kis) → Ss.zeminKur zaten okur
+- bar_* → drawBars (şu an grafikle çiziliyor)
+- yol_iz_parlak/sonuk, dugum_kilitli, dugum_simdiki_isik → Map.ilerlemeYolu / stageNode
+- ikon_onur → alt menü Şeref Salonu
+- dusman_*_yuru_arka/_on → video_sprite.py ile sayfa; Ws.update dikYon kodu hazır (Q kontrolü)
+- asker_milis / asker_agir_piyade / asker_berserker (+_bekle/_yuru/_saldiri/_olum) → askerDuzen hazır; xt boyut girdisi ekle
+- efx_kale_darbe, efx_insa_dokunma, efx_insa_secili, efx_kule_yangin, efx_harita_sonraki → efekt_siyah.py; efx_kule_duman → video_sprite.py
