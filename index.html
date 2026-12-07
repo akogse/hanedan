@@ -2827,6 +2827,15 @@ var $t = {
   "common.skip": "Atla",
   "opening.skip": "Geç",
   "opening.start": "Başla",
+  "opening.devam": "Devam Et",
+  "opening.bolum": "{c}. Çağ · {n}. bölüm seni bekliyor",
+  "opening.etk.haftalik": "Haftalık Sefer açık",
+  "opening.etk.akin": "Akın başladı · {t}",
+  "opening.etk.gunluk": "Günün savaşı hazır",
+  "opening.bilgi": "Bilgi",
+  "opening.bilgi.1": "Dynasty Siege · Hanedan Kuşatması",
+  "opening.bilgi.2": "Gizlilik: oyun verin yalnız bu cihazda tutulur.",
+  "opening.bilgi.3": "Sürüm {v}",
   "donus.1": "Gözcü Tepesi Harabesi",
   "donus.2": "Taşkın Çayırı",
   "donus.3": "Donmuş Geçit",
@@ -4084,6 +4093,15 @@ var Ls = {
   "common.continue": "Continue",
   "common.skip": "Skip",
   "opening.start": "Start",
+  "opening.devam": "Continue",
+  "opening.bolum": "Era {c} · stage {n} awaits",
+  "opening.etk.haftalik": "Weekly Expedition is open",
+  "opening.etk.akin": "A raid has begun · {t}",
+  "opening.etk.gunluk": "Today's battle is ready",
+  "opening.bilgi": "Info",
+  "opening.bilgi.1": "Dynasty Siege",
+  "opening.bilgi.2": "Privacy: your game data stays on this device.",
+  "opening.bilgi.3": "Version {v}",
   "donus.1": "Watch Hill Ruins",
   "donus.2": "Flooded Meadow",
   "donus.3": "Frozen Pass",
@@ -5905,8 +5923,11 @@ class Ze extends Phaser.Scene {
   preload() {
     // video oynatılamazsa (iPhone düşük güç modu vb.) gösterilecek son kare
     zt.acilis_logo && this.load.image("acilis_logo", zt.acilis_logo);
+    // ana ekranda dönen oyuncunun kahramanı boy boy durur (ağır görsel: önceden yüklenmez)
+    let hk = "kh_tam_" + (P().hero ?? "aldric");
+    P().identity && zt[hk] && !this.textures.exists(hk) && this.load.image(hk, zt[hk]);
   }
-  create() {
+  create(d) {
     (Ge(this),
       this.cameras.main.setBackgroundColor("#000000"),
       (this.waiting = !1),
@@ -5916,8 +5937,142 @@ class Ze extends Phaser.Scene {
       (this.burst = void 0));
     let e = this.pickUrl(_e.gecis);
     if (e) fetch(e).catch(() => null);
+    // dil değişince ana ekran videosuz, doğrudan bekleme hâlinde yeniden kurulur
+    if (d?.bekle) {
+      let lk = this.textures.exists("logo_seffaf") ? "logo_seffaf" : this.textures.exists("acilis_logo") ? "acilis_logo" : null;
+      if (lk) {
+        let lg = this.add.image(0, 0, lk);
+        (lg.setScale(w / lg.height), this.stage.add(lg), (this.logoResim = lg));
+      }
+      return this.toWaiting(!0);
+    }
     if (_e.yapimci) this.playStudio();
     else this.playIntro();
+  }
+  // ===== ANA EKRAN: canlı gece sahnesi, dönen oyuncu bilgisi, etkinlik kurdelesi, küçük düğmeler =====
+  anaSahne(hemen) {
+    let bgK = this.textures.exists("ana_sahne") ? "ana_sahne" : this.textures.exists("yukleme_arka_plani") ? "yukleme_arka_plani" : null,
+      kat = [],
+      sure = hemen ? 0 : 1400;
+    if (bgK) {
+      let bg = this.add.image(T / 2, w / 2, bgK).setDepth(-20).setAlpha(0),
+        k = Math.max(T / bg.width, w / bg.height) * 1.1;
+      bg.setScale(k);
+      kat.push(bg);
+      // yavaş nefes: sahne çok ağır yaklaşıp uzaklaşır, hafifçe kayar
+      this.tweens.add({ targets: bg, scale: k * 1.05, x: T / 2 - 40, duration: 26000, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
+    }
+    // sis: yatayda akan iki şerit
+    if (this.textures.exists("ana_sis")) {
+      for (let [y, h, a, hz] of [[w * 0.62, 360, 0.45, 0.25], [w * 0.8, 300, 0.6, 0.45]]) {
+        let ts = this.add.tileSprite(T / 2, y, T + 40, h, "ana_sis").setDepth(-16).setAlpha(0);
+        ts.tileScaleX = ts.tileScaleY = h / 512;
+        ((ts.hedefA = a), kat.push(ts));
+        this.time.addEvent({ delay: 33, loop: !0, callback: () => (ts.tilePositionX += hz) });
+      }
+    }
+    // ön katman: arka plandan daha çok kayar (derinlik)
+    if (this.textures.exists("ana_on")) {
+      let on = this.add.image(T / 2, w / 2, "ana_on").setDepth(-12).setAlpha(0),
+        k = Math.max(T / on.width, w / on.height) * 1.04;
+      (on.setScale(k), kat.push(on));
+      this.tweens.add({ targets: on, x: T / 2 + 36, duration: 26000, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
+    }
+    // okunurluk: üstte ve altta koyulaşma, logonun arkasında yumuşak gölge
+    let gl = this.add.graphics().setDepth(-10).setAlpha(0);
+    (gl.fillGradientStyle(0, 0, 0, 0, 0.55, 0.55, 0, 0), gl.fillRect(0, 0, T, w * 0.3), gl.fillGradientStyle(0, 0, 0, 0, 0, 0, 0.8, 0.8), gl.fillRect(0, w * 0.58, T, w * 0.42 + 2));
+    kat.push(gl);
+    for (let o of kat) this.tweens.add({ targets: o, alpha: o.hedefA ?? 1, duration: sure, delay: hemen ? 0 : 300 });
+    // kuzgunlar: ara ara gökyüzünden süzülür
+    if (this.textures.exists("ana_kuzgun")) {
+      let uc = () => {
+        if (!this.scene.isActive() || this.leaving) return;
+        let sol = Math.random() < 0.5,
+          y = w * (0.12 + Math.random() * 0.25),
+          r = this.add.image(sol ? -80 : T + 80, y, "ana_kuzgun").setDepth(-14).setAlpha(0.85),
+          b = 70 + Math.random() * 50;
+        (r.setScale(b / r.width), r.setFlipX(!sol));
+        let sy = r.scaleY;
+        this.tweens.add({ targets: r, scaleY: sy * 0.55, duration: 260, yoyo: !0, repeat: 5, delay: 400 });
+        this.tweens.add({ targets: r, x: sol ? T + 120 : -120, y: y - 60 + Math.random() * 120, duration: 9000 + Math.random() * 4000, onComplete: () => r.destroy() });
+        this.time.delayedCall(7000 + Math.random() * 9000, uc);
+      };
+      this.time.delayedCall(2500, uc);
+    }
+    // logo: şeffaf sürümü varsa videonun yerine geçer; yoksa video siyahı sahneye karışsın diye ekran karışımı
+    if (bgK) {
+      this.kenarlar && this.tweens.add({ targets: this.kenarlar, alpha: 0, duration: sure });
+      if (this.textures.exists("logo_seffaf") && this.intro) {
+        let lg = this.add.image(0, 0, "logo_seffaf").setAlpha(0);
+        (lg.setScale(w / lg.height), this.stage.add(lg), (this.logoResim = lg));
+        (this.tweens.add({ targets: lg, alpha: 1, duration: 600 }), this.tweens.add({ targets: this.intro, alpha: 0, duration: 600 }));
+      } else if (this.intro) this.intro.setBlendMode(Phaser.BlendModes.SCREEN);
+      else if (this.logoResim && this.logoResim.texture.key === "acilis_logo") this.logoResim.setBlendMode(Phaser.BlendModes.SCREEN);
+    }
+    this.anaBilgi(hemen);
+  }
+  anaBilgi(hemen) {
+    let t = P(),
+      gec = hemen ? 0 : 1600,
+      gir = (o, dy = 20) => (o.setAlpha(0), (o.y += dy), this.tweens.add({ targets: o, alpha: 1, y: o.y - dy, duration: 700, delay: gec, ease: "Cubic.Out" }), o);
+    // dönen oyuncu: krallık, sıradaki bölüm ve seçili kahraman
+    if (t.identity) {
+      let son = Math.max(0, ...Object.keys(t.bestStars ?? {}).map(Number).filter((k) => k <= 32 && (t.bestStars[k] ?? 0) > 0)),
+        sira = Math.min(32, son + 1),
+        hk = "kh_tam_" + (t.hero ?? "aldric"),
+        c = this.add.container(Be + 60, w - 70).setDepth(5);
+      if (this.textures.exists(hk)) {
+        let kh = this.add.image(Be + 250, w + 40, hk).setOrigin(0.5, 1).setDepth(-11),
+          kk = (w * 0.66) / kh.height;
+        (kh.setScale(kk), gir(kh, 40));
+      }
+      let ad = this.add.text(0, -44, G(t.kingdom ?? ""), { fontFamily: D, fontStyle: "700", fontSize: "40px", color: "#f4dc90" }).setOrigin(0, 0.5).setLetterSpacing(3).setShadow(0, 3, "#000", 8, !1, !0),
+        bl = this.add.text(0, 6, m("opening.bolum", { n: sira, c: sira > 16 ? "II" : "I" }), z(32, "#e9e1cc", "800")).setOrigin(0, 0.5).setShadow(0, 2, "#000", 6, !1, !0);
+      (c.add([ad, bl]), gir(c));
+    }
+    // açık etkinlik: kurdele üstünde duyuru (oyuncuyu geri çağıran neden)
+    let etk = haftalikAcik() && !haftalikBitti() ? m("opening.etk.haftalik") : akinAcik() && !akinBitti() ? m("opening.etk.akin", { t: sureYaz(akinKalanDk()) }) : gunlukAcik() && !gunlukBitti() ? m("opening.etk.gunluk") : null;
+    if (etk && t.identity) {
+      let k = this.add.container(T - Be - 330, 150).setDepth(5),
+        yz = this.add.text(0, -4, etk, z(30, "#fff1c8", "900")).setOrigin(0.5).setShadow(0, 2, "#000", 6, !1, !0);
+      if (this.textures.exists("ana_kurdele")) {
+        let kr = this.add.image(0, 0, "ana_kurdele");
+        (kr.setScale(560 / kr.width), k.add(kr), sigdir(yz, 560 * 0.66));
+      } else {
+        let g = this.add.graphics();
+        (g.fillStyle(1509722, 0.92), g.fillRoundedRect(-270, -36, 540, 72, 14), g.lineStyle(3, 13145658, 1), g.strokeRoundedRect(-270, -36, 540, 72, 14), k.add(g), sigdir(yz, 500));
+      }
+      (k.add(yz), gir(k, -20), this.tweens.add({ targets: k, angle: { from: -1.2, to: 1.2 }, duration: 2400, yoyo: !0, repeat: -1, ease: "Sine.InOut" }));
+    }
+    // küçük düğmeler: dil ve bilgi (sağ alt)
+    let kucuk = (x, ik, yazi, cb, kod) => {
+      let c = this.add.container(x, w - 96).setDepth(6),
+        g = this.add.graphics();
+      (g.fillStyle(0, 0.5), g.fillCircle(0, 4, 54), g.fillStyle(1513518, 1), g.fillCircle(0, 0, 52), g.lineStyle(3, 13145658, 1), g.strokeCircle(0, 0, 52), c.add(g));
+      if (this.textures.exists(ik)) c.add(wt(C(this, 0, 0, ik, 1), 70));
+      else c.add(this.add.text(0, 0, kod ?? yazi.slice(0, 2).toUpperCase(), z(30, "#f4dc90", "900")).setOrigin(0.5));
+      c.add(this.add.text(0, 76, yazi, z(28, "#e9e1cc", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 5, !1, !0));
+      (c.setSize(130, 150).setInteractive({ useHandCursor: !0 }), c.on("pointerup", () => !this.leaving && (V("ui_tik"), cb())));
+      return gir(c);
+    };
+    kucuk(T - Be - 90, "ikon_bilgi", m("opening.bilgi"), () => this.anaBilgiPenceresi());
+    kucuk(T - Be - 230, "ikon_dil", (Ue() === "tr" ? "English" : "Türkçe"), () => {
+      let yeni = Ue() === "tr" ? "en" : "tr";
+      (it(yeni), (P().lang = yeni), j(), this.scene.restart({ bekle: !0 }));
+    }, Ue() === "tr" ? "EN" : "TR");
+  }
+  anaBilgiPenceresi() {
+    if (this.bilgiAcik) return;
+    this.bilgiAcik = !0;
+    let c = this.add.container(T / 2, w / 2).setDepth(40),
+      ort = this.add.rectangle(0, 0, T * 2, w * 2, 0, 0.6).setInteractive();
+    c.add(ort);
+    let pan = pe(this, 0, 0, 980, 560, m("opening.bilgi"));
+    c.add(pan);
+    let sat = [m("opening.bilgi.1"), m("opening.bilgi.2"), m("opening.bilgi.3", { v: SURUM })];
+    sat.forEach((q, i) => c.add(sigdir(this.add.text(0, -120 + i * 70, q, z(32, i === 2 ? "#b9b29e" : "#e9e1cc", "800")).setOrigin(0.5), 860)));
+    let kapat = () => (c.destroy(), (this.bilgiAcik = !1));
+    (c.add(F(this, 0, 190, 300, 84, m("etk.tamam"), kapat, "gold", { size: 32 })), ort.on("pointerup", kapat));
   }
   playStudio() {
     let e = this.pickUrl(_e.yapimci),
@@ -5982,7 +6137,7 @@ class Ze extends Phaser.Scene {
         if (!e.scene || this.leaving || this.waiting) return;
         (e.loadURL(u, !1), e.setMute(!0), e.play(!1));
       }),
-      this.stage.add(this.softEdges()));
+      this.stage.add((this.kenarlar = this.softEdges())));
     let s = this.add
       .text(T - Be - 48, 52, m("opening.skip") + "  ›", {
         fontFamily: D,
@@ -6028,9 +6183,10 @@ class Ze extends Phaser.Scene {
       s = e.height || 1080;
     (e.setScale(w / s), e.setSize(t, s));
   }
-  toWaiting() {
+  toWaiting(hemen) {
     if (this.waiting || this.leaving) return;
     this.waiting = !0;
+    this.anaSahne(hemen);
     let e = this.intro;
     if (e && e.isPlaying()) {
       let o = e.getDuration();
@@ -6053,12 +6209,12 @@ class Ze extends Phaser.Scene {
       r.setScale(560 / r.width);
       let ic = r.displayHeight * (0.51 - 0.5);
       n = this.add
-        .text(0, ic, [...G(m("opening.start"))].join("\u2009"), { fontFamily: D, fontStyle: "700", fontSize: "48px", color: "#f8e6a8" })
+        .text(0, ic, [...G(m(P().identity ? "opening.devam" : "opening.start"))].join("\u2009"), { fontFamily: D, fontStyle: "700", fontSize: "48px", color: "#f8e6a8" })
         .setOrigin(0.5)
         .setShadow(0, 3, "#000000", 8, !1, !0);
       if (n.width > 560 * 0.56) n.setScale((560 * 0.56) / n.width);
     } else {
-      r = F(this, 0, 0, t, s, m("opening.start"), () => {}, "gold", { size: 44 });
+      r = F(this, 0, 0, t, s, m(P().identity ? "opening.devam" : "opening.start"), () => {}, "gold", { size: 44 });
       (r.zone.disableInteractive(), (n = this.add.zone(0, 0, 1, 1)));
     }
     (a.add([i, r, n]),
@@ -10852,6 +11008,7 @@ var SONSUZ = {
   waves: [{ groups: [{ enemy: "goblin", count: 1, interval: 1, delay: 0 }] }],
 };
 // ===== GÜNLÜK MEYDAN OKUMA: her gün bir bölüm ve bir kural, herkes için aynı =====
+var SURUM = "0.9.0";
 var KURAL_YASAK = { kislasiz: ["barracks"], oksuz: ["archer", "eagle"] };
 var GUNLUK_KURAL = ["kitlik", "akin", "elit", "cam", "kislasiz", "oksuz", "devler"];
 function gunTarih(d = new Date()) {
