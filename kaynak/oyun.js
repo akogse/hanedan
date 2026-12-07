@@ -1272,6 +1272,78 @@ var zt = {
       originY: 0.9729,
       bodyHeight: 342.0,
     },
+    asker_bekle: {
+      url: "assets/anim_asker_bekle.webp",
+      frameWidth: 126,
+      frameHeight: 226,
+      frames: 30,
+      originX: 0.5,
+      originY: 0.9925,
+      bodyHeight: 220.0,
+    },
+    asker_yuru: {
+      url: "assets/anim_asker_yuru.webp",
+      frameWidth: 164,
+      frameHeight: 226,
+      frames: 20,
+      originX: 0.473,
+      originY: 0.9848,
+      bodyHeight: 220.0,
+    },
+    asker_saldiri: {
+      url: "assets/anim_asker_saldiri.webp",
+      frameWidth: 217,
+      frameHeight: 224,
+      frames: 16,
+      originX: 0.6823,
+      originY: 0.9924,
+      bodyHeight: 220.0,
+    },
+    asker_olum: {
+      url: "assets/anim_asker_olum.webp",
+      frameWidth: 241,
+      frameHeight: 224,
+      frames: 18,
+      originX: 0.6268,
+      originY: 0.9912,
+      bodyHeight: 220.0,
+    },
+    sovalye_bekle: {
+      url: "assets/anim_sovalye_bekle.webp",
+      frameWidth: 174,
+      frameHeight: 225,
+      frames: 30,
+      originX: 0.5,
+      originY: 0.9925,
+      bodyHeight: 220.0,
+    },
+    sovalye_yuru: {
+      url: "assets/anim_sovalye_yuru.webp",
+      frameWidth: 207,
+      frameHeight: 225,
+      frames: 20,
+      originX: 0.4959,
+      originY: 0.9874,
+      bodyHeight: 220.0,
+    },
+    sovalye_saldiri: {
+      url: "assets/anim_sovalye_saldiri.webp",
+      frameWidth: 240,
+      frameHeight: 234,
+      frames: 16,
+      originX: 0.5816,
+      originY: 0.9928,
+      bodyHeight: 220.0,
+    },
+    sovalye_olum: {
+      url: "assets/anim_sovalye_olum.webp",
+      frameWidth: 208,
+      frameHeight: 227,
+      frames: 18,
+      originX: 0.4932,
+      originY: 0.9913,
+      bodyHeight: 220.0,
+    },
     kahraman_aldric_yuru: {
       url: "assets/anim_kahraman_aldric_yuru.webp",
       frameWidth: 282,
@@ -2139,6 +2211,96 @@ var zt = {
       originY: 0.808,
       bodyHeight: 270.0,
     },
+    kule_kartal_1_saldiri_sag: {
+      url: "assets/anim_kule_kartal_1_saldiri_sag.webp",
+      frameWidth: 374,
+      frameHeight: 336,
+      frames: 30,
+      originX: 0.2072,
+      originY: 0.8749,
+      bodyHeight: 270.0,
+      hit: 0.722,
+    },
+    kule_kartal_1_saldiri_sol: {
+      url: "assets/anim_kule_kartal_1_saldiri_sol.webp",
+      frameWidth: 285,
+      frameHeight: 336,
+      frames: 30,
+      originX: 0.7275,
+      originY: 0.8749,
+      bodyHeight: 270.0,
+      hit: 0.722,
+    },
+    kule_kartal_2_saldiri_sag: {
+      url: "assets/anim_kule_kartal_2_saldiri_sag.webp",
+      frameWidth: 380,
+      frameHeight: 331,
+      frames: 30,
+      originX: 0.2086,
+      originY: 0.8681,
+      bodyHeight: 270.0,
+      hit: 0.722,
+    },
+    kule_kartal_2_saldiri_sol: {
+      url: "assets/anim_kule_kartal_2_saldiri_sol.webp",
+      frameWidth: 388,
+      frameHeight: 333,
+      frames: 30,
+      originX: 0.7959,
+      originY: 0.8689,
+      bodyHeight: 270.0,
+      hit: 0.722,
+    },
+    kule_kartal_3_saldiri_sag: {
+      url: "assets/anim_kule_kartal_3_saldiri_sag.webp",
+      frameWidth: 408,
+      frameHeight: 317,
+      frames: 30,
+      originX: 0.2235,
+      originY: 0.8554,
+      bodyHeight: 270.0,
+      hit: 0.722,
+    },
+    kule_kartal_3_saldiri_sol: {
+      url: "assets/anim_kule_kartal_3_saldiri_sol.webp",
+      frameWidth: 411,
+      frameHeight: 321,
+      frames: 30,
+      originX: 0.7789,
+      originY: 0.8572,
+      bodyHeight: 270.0,
+      hit: 0.722,
+    },
+    kule_kartal_dal_grifon_saldiri_sag: {
+      url: "assets/anim_kule_kartal_dal_grifon_saldiri_sag.webp",
+      frameWidth: 319,
+      frameHeight: 325,
+      frames: 30,
+      originX: 0.2793,
+      originY: 0.8657,
+      bodyHeight: 270.0,
+      hit: 0.708,
+    },
+    kule_kartal_dal_grifon_saldiri_sol: {
+      url: "assets/anim_kule_kartal_dal_grifon_saldiri_sol.webp",
+      frameWidth: 322,
+      frameHeight: 325,
+      frames: 30,
+      originX: 0.7231,
+      originY: 0.8657,
+      bodyHeight: 270.0,
+      hit: 0.708,
+    },
+    kule_kisla_dal_berserk_saldiri: {
+      url: "assets/anim_kule_kisla_dal_berserk_saldiri.webp",
+      frameWidth: 314,
+      frameHeight: 274,
+      frames: 30,
+      originX: 0.5,
+      originY: 0.7904,
+      bodyHeight: 270.0,
+      hit: 0.6,
+    },
     kule_ayaz_1_bekle: {
       url: "assets/anim_kule_ayaz_1_bekle.webp",
       frameWidth: 308,
@@ -2585,6 +2747,38 @@ var zt = {
     harita_stage99_canli: {
       video: ["canli/harita_stage99_canli.mp4", "canli/harita_stage99_canli.webm"],
       mask: "canli/harita_stage99_canli_maske.png",
+    },
+    harita_stage2_canli: {
+      video: ["canli/harita_stage2_canli.mp4", "canli/harita_stage2_canli.webm"],
+      mask: "canli/harita_stage2_canli_maske.png",
+    },
+    harita_stage5_canli: {
+      video: ["canli/harita_stage5_canli.mp4", "canli/harita_stage5_canli.webm"],
+      mask: "canli/harita_stage5_canli_maske.png",
+    },
+    harita_stage6_canli: {
+      video: ["canli/harita_stage6_canli.mp4", "canli/harita_stage6_canli.webm"],
+      mask: "canli/harita_stage6_canli_maske.png",
+    },
+    harita_stage7_canli: {
+      video: ["canli/harita_stage7_canli.mp4", "canli/harita_stage7_canli.webm"],
+      mask: "canli/harita_stage7_canli_maske.png",
+    },
+    harita_stage8_canli: {
+      video: ["canli/harita_stage8_canli.mp4", "canli/harita_stage8_canli.webm"],
+      mask: "canli/harita_stage8_canli_maske.png",
+    },
+    harita_stage9_canli: {
+      video: ["canli/harita_stage9_canli.mp4", "canli/harita_stage9_canli.webm"],
+      mask: "canli/harita_stage9_canli_maske.png",
+    },
+    harita_stage10_canli: {
+      video: ["canli/harita_stage10_canli.mp4", "canli/harita_stage10_canli.webm"],
+      mask: "canli/harita_stage10_canli_maske.png",
+    },
+    harita_stage11_canli: {
+      video: ["canli/harita_stage11_canli.mp4", "canli/harita_stage11_canli.webm"],
+      mask: "canli/harita_stage11_canli_maske.png",
     },
     harita_kizilay_canli: {
       video: ["canli/harita_kizilay_canli.mp4", "canli/harita_kizilay_canli.webm"],
@@ -8993,6 +9187,8 @@ function bolumSayfalari(e, t) {
     if (n) i.push(...Object.keys(et).filter((o) => o.startsWith(n + "_")));
   }
   i.push(...Object.keys(et).filter((r) => r.startsWith("kahraman_" + t + "_")));
+  // kışla askerleri ve Aldric'in şövalyeleri (küçük sayfalar, her bölümde)
+  i.push(...Object.keys(et).filter((r) => /^(asker|sovalye)_(bekle|yuru|saldiri|olum)$/.test(r)));
   for (let r of [haritaTam(e), "harita_stage" + (e.harita ?? e.id) + "_arka"]) if (zt[r]) i.push(r);
   return [...new Set(i)];
 }
@@ -16739,11 +16935,19 @@ class Mt {
       (this.hp = a),
       (this.view = e.add.container(t, s)),
       this.view.add(e.add.ellipse(0, 2, 44, 14, 0, 0.22)),
-      (this.img = de(e.add.image(0, 0, n), n, 1)),
-      !M(n))
+      // canlı asker: bekleme, yürüme, saldırı ve ölüm sayfaları varsa sprite; yoksa eski sabit resim
+      (this.anim = Q(n + "_yuru") && Q(n + "_bekle") ? n : null),
+      (this.img = this.anim ? Ft(e, n + "_bekle", n, 1) : de(e.add.image(0, 0, n), n, 1)),
+      !M(n) && !this.anim)
     )
       this.img.setOrigin(0.5, 0.86).setScale(0.9);
-    ((this.bs = Math.abs(this.img.scaleX)), this.view.add(this.img));
+    ((this.bs = Math.abs(this.img.scaleX)), (this.yon = 1), (this.faz = Math.random()), this.view.add(this.img));
+  }
+  // sayfa ve kare: yön (sağ/sol) her sayfa değişiminde korunur
+  kare(ad, f) {
+    let k = this.anim + "_" + ad;
+    if (!Q(k)) k = this.anim + "_bekle";
+    (be(this.img, k, this.anim, 1), (this.img.scaleX = Math.abs(this.img.scaleX) * this.yon), Se(this.img, k, f));
   }
   setHome(e, t) {
     ((this.homeX = e), (this.homeY = t));
@@ -16761,13 +16965,27 @@ class Mt {
   die() {
     if (!this.alive) return;
     if (((this.alive = !1), this.engaged && this.engaged.blockedBy === this)) this.engaged.blockedBy = null;
-    ((this.engaged = null), this.s.fx.dust(this.x, this.y), this.view.setVisible(!1));
+    (this.engaged = null), this.s.fx.dust(this.x, this.y);
+    // ölüm sayfası varsa asker yere düşer, sonra solar; yeniden doğuşta görünür
+    if (this.anim && Q(this.anim + "_olum")) {
+      let d = { f: 0 };
+      this.olumTw?.stop();
+      this.olumTw = this.s.tweens.add({
+        targets: d,
+        f: 0.999,
+        duration: 650,
+        onUpdate: () => this.kare("olum", d.f),
+        onComplete: () => this.s.tweens.add({ targets: this.view, alpha: 0, delay: 500, duration: 400, onComplete: () => !this.alive && this.view.setVisible(!1) }),
+      });
+    } else this.view.setVisible(!1);
   }
   revive() {
     ((this.alive = !0),
       (this.hp = this.maxHp),
       (this.x = this.homeX),
       (this.y = this.homeY),
+      this.olumTw?.stop(),
+      this.anim && this.kare("bekle", 0),
       this.view.setVisible(!0).setAlpha(0),
       this.s.tweens.add({ targets: this.view, alpha: 1, duration: 300 }));
   }
@@ -16803,16 +17021,23 @@ class Mt {
         ((this.x += (a / r) * n),
         (this.y += (i / r) * n),
         (this.bobT += e * 14),
-        (this.img.y = -Math.abs(Math.sin(this.bobT)) * 4),
+        (this.img.y = this.anim ? 0 : -Math.abs(Math.sin(this.bobT)) * 4),
         Math.abs(a) > 2)
       )
-        this.img.scaleX = Math.sign(a) * this.bs;
-    } else this.img.y = 0;
+        ((this.yon = Math.sign(a)), (this.img.scaleX = this.yon * this.bs));
+      if (this.anim) ((this.faz += n / 90), this.kare("yuru", this.faz % 1));
+    } else {
+      this.img.y = 0;
+      if (this.anim && !(this.engaged && r < 40)) ((this.faz += e / 3), this.kare("bekle", this.faz % 1));
+    }
     if (this.engaged && r < 40) {
-      if (((this.img.scaleX = (this.engaged.x >= this.x ? 1 : -1) * this.bs), (this.attackCd -= e), this.attackCd <= 0))
+      this.yon = this.engaged.x >= this.x ? 1 : -1;
+      if (((this.img.scaleX = this.yon * Math.abs(this.img.scaleX)), (this.attackCd -= e), this.attackCd <= 0))
         ((this.attackCd = (this.rate ?? 1) * (1 - 0.2 * emanetGuc("kurt_disi"))),
           this.s.combat.hit(this.engaged, mt(this.damage), { kind: "physical", element: "none", ignoreShieldAura: !0 }),
-          this.s.tweens.add({ targets: this.img, angle: 14 * Math.sign(this.img.scaleX), yoyo: !0, duration: 110 }));
+          this.anim || this.s.tweens.add({ targets: this.img, angle: 14 * Math.sign(this.img.scaleX), yoyo: !0, duration: 110 }));
+      // saldırı sayfası bekleme süresine yayılır: vuruş anı döngünün başında
+      if (this.anim) this.kare("saldiri", Math.min(0.999, 1 - Math.max(0, this.attackCd) / ((this.rate ?? 1) * (1 - 0.2 * emanetGuc("kurt_disi")))));
     }
     this.view.setPosition(this.x, this.y).setDepth(this.y);
   }
