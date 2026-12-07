@@ -1,4 +1,25 @@
 var zt = {
+    ana_kurdele: "assets/ana_kurdele.webp",
+    ana_kuzgun: "assets/ana_kuzgun.webp",
+    ana_on: "assets/ana_on.webp",
+    ana_sahne: "assets/ana_sahne.webp",
+    ana_sis: "assets/ana_sis.webp",
+    logo_seffaf: "assets/logo_seffaf.webp",
+    ikon_dil: "assets/ikon_dil.webp",
+    ikon_etkinlik: "assets/ikon_etkinlik.webp",
+    kale_buyuk_hasar_hafif: "assets/kale_buyuk_hasar_hafif.webp",
+    basarim_akinci: "assets/basarim_akinci.webp",
+    basarim_demir_irade: "assets/basarim_demir_irade.webp",
+    basarim_efsane_usta: "assets/basarim_efsane_usta.webp",
+    basarim_emanet: "assets/basarim_emanet.webp",
+    basarim_haftalik: "assets/basarim_haftalik.webp",
+    basarim_seri: "assets/basarim_seri.webp",
+    basarim_sonsuz: "assets/basarim_sonsuz.webp",
+    basarim_talim: "assets/basarim_talim.webp",
+    elmas_paket_1: "assets/elmas_paket_1.webp",
+    elmas_paket_2: "assets/elmas_paket_2.webp",
+    elmas_paket_3: "assets/elmas_paket_3.webp",
+    elmas_paket_4: "assets/elmas_paket_4.webp",
     kale_buyuk_gece: "assets/kale_buyuk_gece.webp",
     kale_buyuk_kis: "assets/kale_buyuk_kis.webp",
     kale_buyuk_firtina: "assets/kale_buyuk_firtina.webp",
@@ -14903,11 +14924,11 @@ class _s extends Phaser.Scene {
           else if (k === "usta") ustaCiz();
           else basarimCiz();
         },
-        madalyon = (x, y, r, anahtar, acik, kizil) => {
+        madalyon = (x, y, r, anahtar, acik, kizil, gri) => {
           let g = this.add.graphics();
           (g.fillStyle(kizil ? 2759194 : 659744, 1), g.fillCircle(x, y, r + 4), g.fillStyle(acik ? 3818350 : 1315860, 0.45), g.fillCircle(x, y - 6, r * 0.7), ic.add(g));
           let im = this.add.image(x, y, anahtar);
-          (im.setScale((r * 1.6) / Math.max(im.width, im.height)), acik ? 0 : im.setTint(1381653).setAlpha(0.85), ic.add(im));
+          (im.setScale((r * 1.6) / Math.max(im.width, im.height)), acik ? 0 : gri ? im.setTint(8026752).setAlpha(0.75) : im.setTint(1381653).setAlpha(0.85), ic.add(im));
           let fk = "brf_madalyon_kule";
           if (M(fk)) {
             let fr = this.add.image(x, 0, fk);
@@ -15128,7 +15149,8 @@ class _s extends Phaser.Scene {
               let isk = this.add.image(x, cy, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.35);
               (isk.setScale(130 / isk.width), ic.add(isk));
             }
-            madalyon(x, cy, 38, M("basarim_" + k) ? "basarim_" + k : "ikon_yildiz", acik);
+            // kazanılmamış başarım: simgesi soluk görünür (hedef belli olsun), emanetler gibi gizli değil
+            madalyon(x, cy, 38, M("basarim_" + k) ? "basarim_" + k : "ikon_yildiz", acik, !1, !0);
             // sabit bölgeler: başlık (üst), açıklama (en çok iki satır, gerekirse küçülür), durum satırı (kartın dibine sabit)
             let UST = cy - RH / 2 + 14,
               ALT = cy + RH / 2 - 18,
@@ -15236,7 +15258,9 @@ class _s extends Phaser.Scene {
             hx = x,
             hy = KY - KH * 0.135;
           if (i === 3 && M("z_isik")) e.add(this.add.image(hx, hy, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.45).setTint(10479871).setScale(200 / this.textures.get("z_isik").getSourceImage().width));
-          for (let [dx, dy, bo] of YIG) e.add(wt(C(this, hx + dx, hy + dy, "ikon_elmas", 1), bo));
+          // paket görseli (kese, sandıkçık, sandık, hazine yığını); yoksa elmas yığını
+          if (M("elmas_paket_" + (i + 1))) e.add(wt(C(this, hx, hy + 4, "elmas_paket_" + (i + 1), 1), 128 + i * 8));
+          else for (let [dx, dy, bo] of YIG) e.add(wt(C(this, hx + dx, hy + dy, "ikon_elmas", 1), bo));
           // miktar kartın alt plakasında
           e.add(this.add.text(x, KY + KH * 0.315, d.elmas.toLocaleString(Ue()), { fontFamily: DD, fontStyle: "900", fontSize: "38px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0.5));
           if (d.bonus) e.add(this.add.text(x - KW / 2 + 10, KY - KH / 2 + 26, "+" + yuzdeYaz(d.bonus), { fontFamily: D, fontStyle: "900", fontSize: "24px", color: "#ffffff", backgroundColor: "#a3261c", padding: { x: 10, y: 4 } }).setOrigin(0, 0.5));
