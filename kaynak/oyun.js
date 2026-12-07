@@ -370,6 +370,10 @@ var zt = {
     ikon_kalkan: "assets/ikon_kalkan.webp",
     ikon_kilic: "assets/ikon_kilic.webp",
     ikon_kilit: "assets/ikon_kilit.webp",
+    dunya_cag1_genis: "assets/dunya_cag1_genis.webp",
+    dunya_cag2_genis: "assets/dunya_cag2_genis.webp",
+    dunya_bulut_on_1: "assets/dunya_bulut_on_1.webp",
+    dunya_bulut_on_2: "assets/dunya_bulut_on_2.webp",
     harita_genis1: "assets/harita_genis1.webp",
     harita_genis2: "assets/harita_genis2.webp",
     harita_genis3: "assets/harita_genis3.webp",
@@ -1826,6 +1830,15 @@ var zt = {
       originX: 0.4983,
       originY: 0.9935,
       bodyHeight: 260.0,
+    },
+    dunya_kus_suru: {
+      url: "assets/anim_dunya_kus_suru.webp",
+      frameWidth: 196,
+      frameHeight: 212,
+      frames: 4,
+      originX: 0.502,
+      originY: 0.9536,
+      bodyHeight: 200.0,
     },
     kahraman_aldric_bekle: {
       url: "assets/anim_kahraman_aldric_bekle.webp",
@@ -3473,6 +3486,8 @@ var zt = {
     zafer: "ses/zafer.mp3",
   },
   Rt = {
+    dunya_cag1_genis: { video: ["canli/dunya_cag1_genis.mp4", "canli/dunya_cag1_genis.webm"], mask: "canli/dunya_cag1_genis_maske.png" },
+    dunya_cag2_genis: { video: ["canli/dunya_cag2_genis.mp4", "canli/dunya_cag2_genis.webm"], mask: "canli/dunya_cag2_genis_maske.png" },
     harita_stage1_genis: { video: ["canli/harita_stage1_genis.mp4", "canli/harita_stage1_genis.webm"] },
     harita_stage2_genis: { video: ["canli/harita_stage2_genis.mp4", "canli/harita_stage2_genis.webm"] },
     harita_stage3_genis: { video: ["canli/harita_stage3_genis.mp4", "canli/harita_stage3_genis.webm"] },
@@ -3613,15 +3628,23 @@ window.addEventListener("webglcontextrestored", () => hataGoster({ message: "Web
 // KUCUK-BAS (araclar/kucult.py üretir, elle düzenleme)
 var KUCUK = {
   asker_bekle: ["assets/k/anim_asker_bekle.webp", 103, 184],
+  asker_milis_bekle: ["assets/k/anim_asker_milis_bekle.webp", 95, 176],
+  asker_milis_olum: ["assets/k/anim_asker_milis_olum.webp", 161, 172],
+  asker_milis_saldiri: ["assets/k/anim_asker_milis_saldiri.webp", 155, 174],
+  asker_milis_yuru: ["assets/k/anim_asker_milis_yuru.webp", 93, 172],
   asker_olum: ["assets/k/anim_asker_olum.webp", 196, 182],
   asker_saldiri: ["assets/k/anim_asker_saldiri.webp", 177, 182],
   asker_yuru: ["assets/k/anim_asker_yuru.webp", 134, 184],
   dusman_ates_iblisi_olum: ["assets/k/anim_dusman_ates_iblisi_olum.webp", 215, 248],
   dusman_ates_iblisi_saldiri: ["assets/k/anim_dusman_ates_iblisi_saldiri.webp", 289, 247],
   dusman_ates_iblisi_yuru: ["assets/k/anim_dusman_ates_iblisi_yuru.webp", 165, 244],
+  dusman_ates_iblisi_yuru_arka: ["assets/k/anim_dusman_ates_iblisi_yuru_arka.webp", 157, 243],
+  dusman_ates_iblisi_yuru_on: ["assets/k/anim_dusman_ates_iblisi_yuru_on.webp", 136, 250],
   dusman_bataklik_balcigi_olum: ["assets/k/anim_dusman_bataklik_balcigi_olum.webp", 280, 157],
   dusman_bataklik_balcigi_saldiri: ["assets/k/anim_dusman_bataklik_balcigi_saldiri.webp", 266, 153],
   dusman_bataklik_balcigi_yuru: ["assets/k/anim_dusman_bataklik_balcigi_yuru.webp", 246, 149],
+  dusman_bataklik_balcigi_yuru_arka: ["assets/k/anim_dusman_bataklik_balcigi_yuru_arka.webp", 167, 152],
+  dusman_bataklik_balcigi_yuru_on: ["assets/k/anim_dusman_bataklik_balcigi_yuru_on.webp", 146, 153],
   dusman_gargoyle_olum: ["assets/k/anim_dusman_gargoyle_olum.webp", 332, 185],
   dusman_gargoyle_saldiri: ["assets/k/anim_dusman_gargoyle_saldiri.webp", 314, 184],
   dusman_gargoyle_yuru: ["assets/k/anim_dusman_gargoyle_yuru.webp", 326, 187],
@@ -3630,32 +3653,52 @@ var KUCUK = {
   dusman_goblin_saman_olum: ["assets/k/anim_dusman_goblin_saman_olum.webp", 291, 185],
   dusman_goblin_saman_saldiri: ["assets/k/anim_dusman_goblin_saman_saldiri.webp", 291, 186],
   dusman_goblin_saman_yuru: ["assets/k/anim_dusman_goblin_saman_yuru.webp", 217, 186],
+  dusman_goblin_saman_yuru_arka: ["assets/k/anim_dusman_goblin_saman_yuru_arka.webp", 154, 182],
+  dusman_goblin_saman_yuru_on: ["assets/k/anim_dusman_goblin_saman_yuru_on.webp", 149, 185],
   dusman_goblin_yuru: ["assets/k/anim_dusman_goblin_yuru.webp", 220, 184],
+  dusman_goblin_yuru_arka: ["assets/k/anim_dusman_goblin_yuru_arka.webp", 156, 176],
+  dusman_goblin_yuru_on: ["assets/k/anim_dusman_goblin_yuru_on.webp", 165, 175],
   dusman_hayalet_yuru: ["assets/k/anim_dusman_hayalet_yuru.webp", 259, 249],
+  dusman_hayalet_yuru_arka: ["assets/k/anim_dusman_hayalet_yuru_arka.webp", 208, 248],
+  dusman_hayalet_yuru_on: ["assets/k/anim_dusman_hayalet_yuru_on.webp", 189, 254],
   dusman_haydut_kalkan_olum: ["assets/k/anim_dusman_haydut_kalkan_olum.webp", 233, 210],
   dusman_haydut_kalkan_saldiri: ["assets/k/anim_dusman_haydut_kalkan_saldiri.webp", 246, 209],
   dusman_haydut_kalkan_yuru: ["assets/k/anim_dusman_haydut_kalkan_yuru.webp", 189, 213],
+  dusman_haydut_kalkan_yuru_arka: ["assets/k/anim_dusman_haydut_kalkan_yuru_arka.webp", 177, 208],
+  dusman_haydut_kalkan_yuru_on: ["assets/k/anim_dusman_haydut_kalkan_yuru_on.webp", 156, 208],
   dusman_haydut_zirhli_olum: ["assets/k/anim_dusman_haydut_zirhli_olum.webp", 303, 240],
   dusman_haydut_zirhli_saldiri: ["assets/k/anim_dusman_haydut_zirhli_saldiri.webp", 273, 238],
   dusman_haydut_zirhli_yuru: ["assets/k/anim_dusman_haydut_zirhli_yuru.webp", 217, 241],
+  dusman_haydut_zirhli_yuru_arka: ["assets/k/anim_dusman_haydut_zirhli_yuru_arka.webp", 186, 235],
+  dusman_haydut_zirhli_yuru_on: ["assets/k/anim_dusman_haydut_zirhli_yuru_on.webp", 174, 235],
   dusman_iskelet_olum: ["assets/k/anim_dusman_iskelet_olum.webp", 263, 207],
   dusman_iskelet_saldiri: ["assets/k/anim_dusman_iskelet_saldiri.webp", 266, 207],
   dusman_iskelet_yuru: ["assets/k/anim_dusman_iskelet_yuru.webp", 204, 209],
+  dusman_iskelet_yuru_arka: ["assets/k/anim_dusman_iskelet_yuru_arka.webp", 147, 203],
+  dusman_iskelet_yuru_on: ["assets/k/anim_dusman_iskelet_yuru_on.webp", 157, 203],
   dusman_kos_olum: ["assets/k/anim_dusman_kos_olum.webp", 446, 251],
   dusman_kos_saldiri: ["assets/k/anim_dusman_kos_saldiri.webp", 429, 233],
   dusman_kos_yuru: ["assets/k/anim_dusman_kos_yuru.webp", 429, 233],
+  dusman_kos_yuru_arka: ["assets/k/anim_dusman_kos_yuru_arka.webp", 264, 233],
+  dusman_kos_yuru_on: ["assets/k/anim_dusman_kos_yuru_on.webp", 259, 233],
   dusman_kurt_olum: ["assets/k/anim_dusman_kurt_olum.webp", 301, 177],
   dusman_kurt_saldiri: ["assets/k/anim_dusman_kurt_saldiri.webp", 309, 182],
   dusman_kurt_yuru: ["assets/k/anim_dusman_kurt_yuru.webp", 302, 177],
+  dusman_kurt_yuru_arka: ["assets/k/anim_dusman_kurt_yuru_arka.webp", 171, 171],
+  dusman_kurt_yuru_on: ["assets/k/anim_dusman_kurt_yuru_on.webp", 165, 173],
   dusman_kuzgun_olum: ["assets/k/anim_dusman_kuzgun_olum.webp", 232, 131],
   dusman_kuzgun_saldiri: ["assets/k/anim_dusman_kuzgun_saldiri.webp", 233, 131],
   dusman_kuzgun_yuru: ["assets/k/anim_dusman_kuzgun_yuru.webp", 233, 131],
   dusman_olu_buyucu_olum: ["assets/k/anim_dusman_olu_buyucu_olum.webp", 250, 232],
   dusman_olu_buyucu_saldiri: ["assets/k/anim_dusman_olu_buyucu_saldiri.webp", 328, 230],
   dusman_olu_buyucu_yuru: ["assets/k/anim_dusman_olu_buyucu_yuru.webp", 216, 233],
+  dusman_olu_buyucu_yuru_arka: ["assets/k/anim_dusman_olu_buyucu_yuru_arka.webp", 173, 227],
+  dusman_olu_buyucu_yuru_on: ["assets/k/anim_dusman_olu_buyucu_yuru_on.webp", 160, 228],
   dusman_varhol_sovalyesi_olum: ["assets/k/anim_dusman_varhol_sovalyesi_olum.webp", 379, 248],
   dusman_varhol_sovalyesi_saldiri: ["assets/k/anim_dusman_varhol_sovalyesi_saldiri.webp", 331, 248],
   dusman_varhol_sovalyesi_yuru: ["assets/k/anim_dusman_varhol_sovalyesi_yuru.webp", 209, 251],
+  dusman_varhol_sovalyesi_yuru_arka: ["assets/k/anim_dusman_varhol_sovalyesi_yuru_arka.webp", 189, 243],
+  dusman_varhol_sovalyesi_yuru_on: ["assets/k/anim_dusman_varhol_sovalyesi_yuru_on.webp", 184, 243],
   kahraman_aldric_bekle: ["assets/k/anim_kahraman_aldric_bekle.webp", 246, 248],
   kahraman_aldric_kalk: ["assets/k/anim_kahraman_aldric_kalk.webp", 193, 251],
   kahraman_aldric_olum: ["assets/k/anim_kahraman_aldric_olum.webp", 272, 254],
@@ -3698,6 +3741,7 @@ var KUCUKG = {
   asker: ["assets/k/asker.webp", 439, 780],
   boss_kemik_krali: ["assets/k/boss_kemik_krali.webp", 780, 671],
   boss_seridi: ["assets/k/boss_seridi.webp", 1036, 317],
+  bulut_golgesi: ["assets/k/bulut_golgesi.webp", 1024, 683],
   dugme_kapat: ["assets/k/dugme_kapat.webp", 1017, 1024],
   dugme_yuvarlak: ["assets/k/dugme_yuvarlak.webp", 998, 1024],
   dusman_goblin: ["assets/k/dusman_goblin.webp", 524, 426],
@@ -3718,6 +3762,7 @@ var KUCUKG = {
   hud_buyu_cercevesi: ["assets/k/hud_buyu_cercevesi.webp", 1017, 1024],
   hud_kahraman_cercevesi: ["assets/k/hud_kahraman_cercevesi.webp", 1024, 1009],
   ipucu_balonu: ["assets/k/ipucu_balonu.webp", 1024, 235],
+  isik_huzmesi: ["assets/k/isik_huzmesi.webp", 1024, 683],
   kare_yuva: ["assets/k/kare_yuva.webp", 1024, 958],
   kh_anahtar_topuz: ["assets/k/kh_anahtar_topuz.webp", 119, 128],
   kimlik_commander: ["assets/k/kimlik_commander.webp", 1086, 1448],
@@ -10014,7 +10059,7 @@ function bolumSayfalari(e, t) {
 }
 function da(e) {
   for (let t in zt) if (!AGIR.test(t)) e.load.image(t, zt[t]);
-  for (let t in Rt) e.load.image(t + "_maske", Rt[t].mask);
+  for (let t in Rt) Rt[t].mask && e.load.image(t + "_maske", Rt[t].mask);
 }
 function ha(e) {
   return Rt[e] ?? null;
@@ -12250,6 +12295,10 @@ var SONSUZ = {
 // ===== GÜNLÜK MEYDAN OKUMA: her gün bir bölüm ve bir kural, herkes için aynı =====
 var ORS_KUSURSUZ = 10;
 // kalesiz haritalar (kale ayrı görsel): 7 Aralık'ta bütün haritalar kalesiz yeniden işlendi
+// dünya haritası genişletilmiş: şablonda (1536x1024) çağ resmi 1180x664; 1. çağ (356,210), 2. çağ (0,210)
+var DUNYA_G = { sw: 1536, sh: 1024, cw: 1180, ch: 664, y: 210, x: [356, 0] },
+  // dünya haritası menülerin arasına küçülür (yukarıda gökyüzü, aşağıda bulutlar görünür)
+  DUNYA_OLCEK = 0.88;
 // derinlikli harita: ChatGPT şablonunda (1536x1024) oyun alanı 900x506, (318,330) konumunda
 var GENIS = { sw: 1536, sh: 1024, cw: 900, ch: 506, x: 318, y: 330 },
   // haritaya göre ön plan seti (sol, sağ, üst, alt)
@@ -13731,7 +13780,9 @@ class _s extends Phaser.Scene {
       (this.modal = []),
       this.nodes.clear(),
       (this.world = this.add.container(0, 0)),
+      !this.textures.exists("dunya_kus_suru") && sayfaIste(this, ["dunya_kus_suru"]),
       this.drawWorld(),
+      this.dunyaOlcekle(),
       this.drawAmbient(),
       this.add.image(0, 0, "vinyet").setOrigin(0).setDisplaySize(T, w).setAlpha(0.75).setDepth(50),
       this.drawTopBar(),
@@ -14063,15 +14114,24 @@ class _s extends Phaser.Scene {
       return (d(), (e.alpha = 0), this.tweens.add({ targets: e, alpha: 1, duration: 220 }), [e]);
     });
   }
+  get dOlcek() {
+    return this.dunyaGenis ? DUNYA_OLCEK : 1;
+  }
   maxScroll() {
     // sağ sütundaki madalyonlar (haberci, günlük, sonsuz) haritanın son düğümlerini örtmesin: harita kenarının ötesine 300 birim kayar
-    return Math.max(0, ys + 300 - at);
+    return Math.max(0, ys * this.dOlcek + (this.dunyaGenis ? 520 : 300) - at);
+  }
+  minScroll() {
+    // genişletilmiş haritada sola, krallığın dış ormanına doğru da kayılır
+    return this.dunyaGenis ? -380 : 0;
   }
   setScroll(e) {
-    ((this.scroll = Phaser.Math.Clamp(e, 0, this.maxScroll())), (this.world.x = -this.scroll - Ke));
+    ((this.scroll = Phaser.Math.Clamp(e, this.minScroll(), this.maxScroll())), (this.world.x = -this.scroll - Ke));
+    if (this.dunyaGenis) for (let f of this.dunyaMaske ?? []) f();
+    this.dunyaOnGuncelle?.();
   }
   focusOn(e, t = !1) {
-    let s = Phaser.Math.Clamp(e - at / 2, 0, this.maxScroll());
+    let s = Phaser.Math.Clamp(e * this.dOlcek - at / 2, this.minScroll(), this.maxScroll());
     if (!t) return this.setScroll(s);
     let a = { v: this.scroll };
     this.tweens.add({ targets: a, v: s, duration: 900, ease: "Sine.InOut", onUpdate: () => this.setScroll(a.v) });
@@ -14109,6 +14169,34 @@ class _s extends Phaser.Scene {
       t = cag2Acik();
     // şeridi (bölüm adı) yalnız sıradaki tek düğüm taşır; eski kayıttan gelen oyuncuda birden çok oynanmamış düğüm açık olabilir
     this.siradaki = ce.find((q) => q.playable && At(q.id) && !((P().bestStars[q.id] ?? 0) > 0) && (q.era !== 2 || t))?.id ?? null;
+    // genişletilmiş çağ resimleri: çağ resminin dışında dağlar, gökyüzü, uçurumlar; canlı videoları maskeyle yalnız hareketli yerlerde
+    this.dunyaGenis = M("dunya_cag1_genis") && M("dunya_cag2_genis") && M("harita_cag1") && M("harita_cag2");
+    if (this.dunyaGenis)
+      for (let n = 1; n >= 0; n--) {
+        let k = le / DUNYA_G.cw,
+          gx = n * (le - DIKIS) - DUNYA_G.x[n] * k,
+          gy = -DUNYA_G.y * k,
+          gw = DUNYA_G.sw * k,
+          gh = DUNYA_G.sh * k,
+          gk = "dunya_cag" + (n + 1) + "_genis";
+        e.add(this.add.image(gx, gy, gk).setOrigin(0).setDisplaySize(gw, gh));
+        let r = ha(gk);
+        if (r && this.textures.exists(gk + "_maske")) {
+          let v = this.add.video(gx, gy).setOrigin(0).setVisible(!1),
+            mk = this.make.image({ x: 0, y: 0, key: gk + "_maske", add: !1 }).setOrigin(0);
+          e.add(v);
+          let yerles = () => {
+            let sc = e.scaleX;
+            mk.setPosition(e.x + gx * sc, e.y + gy * sc).setDisplaySize(gw * sc, gh * sc);
+          };
+          (v.setMask(mk.createBitmapMask()),
+            v.on("created", () => (v.setDisplaySize(gw, gh).setVisible(!0), yerles())),
+            v.on("error", () => v.destroy()),
+            v.on("unsupported", () => v.destroy()),
+            (this.dunyaMaske ??= []).push(yerles),
+            videoAdres(videoSec(r.video), 8000).then((u) => v.scene && (v.loadURL(u, !0), v.play(!0))));
+        }
+      }
     for (let n = 0; n < 2; n++) {
       let o = "harita_cag" + (n + 1);
       if (M(o)) {
@@ -14156,7 +14244,9 @@ class _s extends Phaser.Scene {
     if (!t) this.fogEra(1);
     // haritanın sağ ucu: sisli karanlığa kararır (3. çağ henüz yok)
     let kz = this.add.graphics();
-    (kz.fillGradientStyle(527380, 527380, 527380, 527380, 0, 0.97, 0, 0.97), kz.fillRect(ys - 260, 0, 270, w), kz.fillStyle(527380, 0.97), kz.fillRect(ys + 9, 0, 340, w), e.add(kz));
+    // genişletilmiş haritada sağ uçta karanlık bir perde yerine bilinmeyen kararmış topraklar görünür; yalnız uçta hafif koyulaşır
+    if (this.dunyaGenis) (kz.fillGradientStyle(527380, 527380, 527380, 527380, 0, 0.75, 0, 0.75), kz.fillRect(ys + 160, -400, 460, w + 800), e.add(kz));
+    else (kz.fillGradientStyle(527380, 527380, 527380, 527380, 0, 0.97, 0, 0.97), kz.fillRect(ys - 260, 0, 270, w), kz.fillStyle(527380, 0.97), kz.fillRect(ys + 9, 0, 340, w), e.add(kz));
     let r = this.add
       .text(ys - 280, 170, G(m("era.3") + " · " + m("common.comingSoon")), {
         fontFamily: D,
@@ -14363,6 +14453,21 @@ class _s extends Phaser.Scene {
     // dönüş ziyaretleri (seçim, düşen, sabit) haritanın asıl düğümünün yanında daha küçük madalyonla durur
     n.taban = e.tur === "tanitim" ? 1 : 0.82;
     n.setScale(n.taban);
+    // kilitli bölüm: zincirli taş madalyon (rakam üstüne yazılır); sıradaki bölüm: arkasında dönen altın hale ve ışık sütunu
+    if (rs) {
+      if (M("dugum_simdiki_isik")) {
+        let hl = this.add.image(0, 0, "dugum_simdiki_isik").setDisplaySize(190, 190).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.8);
+        (n.add(hl), this.tweens.add({ targets: hl, angle: 360, duration: 14000, repeat: -1 }), this.tweens.add({ targets: hl, alpha: 0.45, scale: hl.scale * 1.12, duration: 1100, yoyo: !0, repeat: -1, ease: "Sine.InOut" }));
+      }
+      if (Q("efx_harita_sonraki") || this.textures.exists("efx_harita_sonraki")) {
+        let d = EFX.efx_harita_sonraki;
+        if (d && this.textures.exists("efx_harita_sonraki")) {
+          let sp = this.add.sprite(0, 40, "efx_harita_sonraki", 0).setOrigin(d.ax, d.ay).setBlendMode(Phaser.BlendModes.ADD).setScale(220 / d.frameWidth).setAlpha(0.85),
+            c = { f: 0 };
+          (n.add(sp), this.tweens.add({ targets: c, f: d.frames, duration: d.sure * 1.4, repeat: -1, onUpdate: () => sp.active && sp.setFrame(Math.floor(c.f) % d.frames) }));
+        }
+      }
+    }
     let o = this.add.graphics();
     (o.fillStyle(0, 0.3),
       o.fillEllipse(5, 12, 104, 70),
@@ -14382,7 +14487,7 @@ class _s extends Phaser.Scene {
       let k = (y / 8) * Math.PI * 2 + 0.2;
       o.fillCircle(Math.cos(k) * 44, Math.sin(k) * 44, 2.6);
     }
-    let d = !s ? "stage_madalyonu_kilitli" : e.bossName ? "stage_madalyonu_boss" : "stage_madalyonu";
+    let d = !s ? (M("dugum_kilitli") ? "dugum_kilitli" : "stage_madalyonu_kilitli") : e.bossName ? "stage_madalyonu_boss" : "stage_madalyonu";
     if (M(d)) {
       (o.clear(), o.fillStyle(0, 0.3), o.fillEllipse(6, 58, 110, 34), n.add(o));
       let y = this.add.image(0, -6, d);
@@ -14392,7 +14497,7 @@ class _s extends Phaser.Scene {
     if (M(d)) {
       // numara madalyonun iç diskine ortalanır; altın degrade, kabartma gölge, iki hanede sığacak kadar küçülür
       // iç disk merkezleri görsellerden piksel ölçümüyle (araclar: disk rengi bileşeni), rakamın görsel merkezi kutudan ~1.7 yukarıda
-      let y = { stage_madalyonu: [0.3, -6.6, 68], stage_madalyonu_boss: [0.4, -1.5, 70], stage_madalyonu_kilitli: [0.6, -9.3, 64] }[d],
+      let y = { stage_madalyonu: [0.3, -6.6, 68], stage_madalyonu_boss: [0.4, -1.5, 70], stage_madalyonu_kilitli: [0.6, -9.3, 64], dugum_kilitli: [0, -14, 60] }[d],
         k = this.add
           .text(y[0], y[1], (e.kizilay ? "☾" : String(e.id)), {
             fontFamily: D,
@@ -14615,6 +14720,33 @@ class _s extends Phaser.Scene {
     }),
       n.add(p));
   }
+  // genişletilmiş dünya haritası: menülerin arasına küçülür; üstte gökyüzü, altta ve köşelerde kameraya yakın bulutlar
+  dunyaOlcekle() {
+    if (!this.dunyaGenis) return;
+    let S = DUNYA_OLCEK,
+      e = this.world;
+    e.setScale(S).setY((w - w * S) / 2 + 8);
+    // kenar bulutları: ince bir şerit halinde (oyun alanını kapatmaz), yatayda döşenir ve süzülür
+    let bulut = (k, y, oy, h) => {
+      if (!M(k)) return null;
+      let src = this.textures.get(k).getSourceImage(),
+        b = this.add.tileSprite(-Ke, y, at + 40, h, k).setOrigin(0, oy).setDepth(48);
+      b.setTileScale(h / src.height);
+      return b;
+    };
+    let ust = bulut("dunya_bulut_on_1", -6, 0, 150),
+      alt = bulut("dunya_bulut_on_2", w + 10, 1, 175);
+    if (ust) ust.setAlpha(0.8);
+    if (alt) alt.setAlpha(0.9);
+    // bulutlar kendiliğinden süzülür ve kaydırmada haritadan hızlı kayar (kameraya yakın)
+    let c = { t: 0 };
+    this.dunyaOnGuncelle = () => {
+      let d = (this.scroll ?? 0) * 1.25;
+      if (ust) ust.tilePositionX = d / ust.tileScaleX + c.t * 900;
+      if (alt) alt.tilePositionX = (d * 1.15) / alt.tileScaleX - c.t * 700;
+    };
+    this.tweens.add({ targets: c, t: 1, duration: 90000, repeat: -1, onUpdate: () => this.dunyaOnGuncelle() });
+  }
   drawAmbient() {
     let e = this.world,
       t = bs(7);
@@ -14634,6 +14766,14 @@ class _s extends Phaser.Scene {
         i = this.scroll - 100,
         r = this.add.container(i, a);
       e.add(r);
+      if (Q("dunya_kus_suru") && this.textures.exists("dunya_kus_suru")) {
+        let d = et.dunya_kus_suru,
+          k = this.add.sprite(0, 0, "dunya_kus_suru", 0).setScale(150 / d.frameHeight).setAlpha(0.9),
+          c = { f: 0 };
+        (r.add(k), this.tweens.add({ targets: c, f: d.frames * 40, duration: 16000, onUpdate: () => k.active && k.setFrame(Math.floor(c.f) % d.frames) }));
+        this.tweens.add({ targets: r, x: i + T + 300, y: a - 120, duration: 16000, onComplete: () => r.destroy() });
+        return;
+      }
       for (let n = 0; n < 6; n++) {
         let o = this.add.graphics();
         (o.lineStyle(2.2, 1840656, 0.75),
@@ -14759,7 +14899,7 @@ class _s extends Phaser.Scene {
         let n = this.nodes.get(id);
         if (!n) return null;
         this.focusOn(n.x);
-        return { x: n.x + this.world.x, y: n.y, w: 130, h: 130 };
+        return { x: n.x * this.world.scaleX + this.world.x, y: n.y * this.world.scaleY + this.world.y, w: 130 * this.world.scaleX, h: 130 * this.world.scaleX };
       },
       alt = (k) => () => this.altDugme?.[k] ?? null,
       sira = null,
@@ -15077,7 +15217,7 @@ class _s extends Phaser.Scene {
         ["ikon_kalkan", m("map.hero"), () => this.heroPanel()],
         ["ikon_tac", m("map.crownTree"), () => this.tacAgaci()],
         ["ikon_kitap", m("map.chronicle"), () => this.vakayiname()],
-        ["ikon_hazine", m("map.glory"), () => this.sanSalonu()],
+        [M("ikon_onur") ? "ikon_onur" : "ikon_hazine", m("map.glory"), () => this.sanSalonu()],
         ...(M("mini_ors_arka") && (P().bestStars[3] ?? 0) > 0 ? [[M("ikon_etkinlik") ? "ikon_etkinlik" : "ikon_kalkan", m("map.events"), () => this.etkinlikler(), etkinlikHazir()]] : []),
         ["ikon_disli", m("map.settings"), () => this.settings()],
       ],
