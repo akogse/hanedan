@@ -39,3 +39,10 @@ Her iş `araclar/TESLIM_KONTROLU.md` ile teslim edilir. Kullanıcı "asla durma,
 - BÜYÜK HATA bulundu ve düzeltildi: 10, 12, 14, 15, 16. haritalarda yan yollar haritanın ortasında bitiyordu; o yoldan gelen düşman yolun ortasında "kaleye ulaştı" sayılıyordu (2. çağdaki açıklanamayan zorluk ve 0.1–0.3 k değerleri bundandı). yolBirlestir() yan yolu katıldığı yerden ana yola bağlar.
 - Üretici: destek tavanı (ölü büyücü 5, şaman 8), 2. çağda ateş iblisi 45 / kurt 60 tavanı (fazlası ağır birliğe), 2. çağ hızlılara seçkin yok, 'tek' dalgada 1. çağ ve tavanlı türler yok, ilk dalgalar 2. çağda yumuşak rampa, k dalga ilerledikçe devreye girer.
 - Kalibrasyon artık önerilen kahramanla ('oner') yapılıyor; 2. çağ baştan kalibre ediliyor (/tmp/tst/kalH_*.log).
+
+## 7 Aralık (öğleden sonra) – görsel bekleyenler
+- İLK PAKET (üretimde): 49 kalesiz harita şeridi (kirpik/*_sag.jpg, sağ %30) + kale_buyuk_gece/kis/firtina/hasar.
+  Gelince: her şeridi asıl haritanın sağ %30'una, yalnız kale bölgesinden (x>~%84) yumuşak geçişle dik; yuvalar asıldan kalsın.
+  Sonra savaşta kale_buyuk sprite: kapı yolun ucuna (origin ~0.30,0.78), havaya göre sürüm, can <%66 hasar_hafif, <%33 hasar; kaleYangin odakları sprite kulelerine; castleInBg=false.
+- İKİNCİ PAKET: kale_buyuk_hasar_hafif, ikon_etkinlik (kod hazır), magaza_kapak, ana_sahne/ana_on/ana_sis/ana_kuzgun/ikon_dil/ana_kurdele/logo_seffaf (ana ekran kodu hazır, eksikte yükleme resmine düşer).
+- Ana ekran yapıldı (Opening.anaSahne/anaBilgi). Yeni görseller zt'ye eklenmeli (assets/*.webp).
