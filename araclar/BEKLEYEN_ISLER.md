@@ -49,3 +49,4 @@ Her iş `araclar/TESLIM_KONTROLU.md` ile teslim edilir. Kullanıcı "asla durma,
 - YAPILDI (yayında 007fde6): kalesiz haritalar birleştirildi (yedekler /tmp/harita_yedek), kale_buyuk + gece/kis/firtina/hasar; canlı harita maskelerinde kale bölgesi kapatıldı; 8 yeni başarım (simgeler gelince otomatik), başarım sayfalama.
 - Bekleyen görseller: Ikinci_Paket_Birlesik (22 görsel). Gelince: assets'e webp, zt'ye ekle (kale_buyuk_hasar_hafif, ikon_etkinlik, ana_*, ikon_dil, logo_seffaf, basarim_*, elmas_paket_1..4 → mağaza paket kartına bağla).
 - Kızıl Ay haritası (harita_kizilay_tam) hâlâ boyalı kaleli; kod orada eski kaleyi kullanıyor.
+- YAPILDI: Videolar_Dosya2 işlendi — 7 canlı harita (12,13,14,15,16,99,kızılay; maske hareketten otomatik), 16 kule animasyonu, Kızıl Ay Habercisi (görsel, portre, 4 animasyon). Bekleyen: Videolar_Dosya1 (8 harita, asker/şövalye 8, kartal 8, kışla berserk 1). Asker animasyonu için Mt sınıfına sayfa desteği eklenecek.
