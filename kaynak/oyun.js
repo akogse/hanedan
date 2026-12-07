@@ -370,6 +370,17 @@ var zt = {
     ikon_kalkan: "assets/ikon_kalkan.webp",
     ikon_kilic: "assets/ikon_kilic.webp",
     ikon_kilit: "assets/ikon_kilit.webp",
+    harita_genis1: "assets/harita_genis1.webp",
+    harita_genis2: "assets/harita_genis2.webp",
+    harita_genis3: "assets/harita_genis3.webp",
+    harita_genis4: "assets/harita_genis4.webp",
+    on_orman_sol: "assets/on_orman_sol.webp",
+    on_orman_sag: "assets/on_orman_sag.webp",
+    on_orman_ust: "assets/on_orman_ust.webp",
+    on_orman_alt: "assets/on_orman_alt.webp",
+    sis_seridi: "assets/sis_seridi.webp",
+    bulut_golgesi: "assets/bulut_golgesi.webp",
+    isik_huzmesi: "assets/isik_huzmesi.webp",
     asker_milis: "assets/asker_milis.webp",
     asker_agir_piyade: "assets/asker_agir_piyade.webp",
     asker_berserker: "assets/asker_berserker.webp",
@@ -3462,6 +3473,10 @@ var zt = {
     zafer: "ses/zafer.mp3",
   },
   Rt = {
+    harita_stage1_genis: { video: ["canli/harita_stage1_genis.mp4", "canli/harita_stage1_genis.webm"] },
+    harita_stage2_genis: { video: ["canli/harita_stage2_genis.mp4", "canli/harita_stage2_genis.webm"] },
+    harita_stage3_genis: { video: ["canli/harita_stage3_genis.mp4", "canli/harita_stage3_genis.webm"] },
+    harita_stage4_genis: { video: ["canli/harita_stage4_genis.mp4", "canli/harita_stage4_genis.webm"] },
     harita_stage1_canli: {
       video: ["canli/harita_stage1_canli.mp4", "canli/harita_stage1_canli.webm"],
       mask: "canli/harita_stage1_canli_maske.png",
@@ -9936,7 +9951,7 @@ var EFX = {
 };
 // kahraman eşyaları: her eşyanın her kalitesi ayrı çizim (açılışta değil, çanta/ganimet gerektiğinde yüklenir)
 for (let h of ["aldric", "sarya", "velmora", "thorgar"]) for (let y of ["silah", "zirh", "tilsim"]) for (let b = 0; b < 3; b++) for (let q = 0; q < 3; q++) zt["ganimet_" + h + "_" + y + "_" + b + "_" + q] = "assets/ganimet_" + h + "_" + y + "_" + b + "_" + q + ".webp";
-var AGIR = /^harita_stage\d+_(tam|arka|gece|kis|firtina)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
+var AGIR = /^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
 for (let k in EFX) et[k] = { url: EFX[k].url, frameWidth: EFX[k].frameWidth, frameHeight: EFX[k].frameHeight, frames: EFX[k].frames, originX: EFX[k].ax, originY: EFX[k].ay, bodyHeight: EFX[k].frameHeight };
 function sayfaIste(e, t, s) {
   // e: sahne, t: anahtar listesi (et ya da zt), s: hepsi gelince çağrılır
@@ -9992,7 +10007,9 @@ function bolumSayfalari(e, t) {
   // zafer ekranındaki canlı kahraman pozu (savaşta önceden yüklenir; sonuç ekranında beklemesin)
   if ("kh_zafer_" + t in et) i.push("kh_zafer_" + t);
   i.push("efx_kule_duman");
-  for (let r of [haritaTam(e), "harita_stage" + (e.harita ?? e.id) + "_arka"]) if (zt[r]) i.push(r);
+  for (let r of [haritaTam(e), "harita_stage" + (e.harita ?? e.id) + "_arka", "harita_genis" + (e.harita ?? e.id)]) if (zt[r]) i.push(r);
+  // derinlik katmanları (genişletilmiş haritalarda)
+  if (zt["harita_genis" + (e.harita ?? e.id)]) i.push(...(GENIS_ON[e.harita ?? e.id] ?? []), "sis_seridi", "bulut_golgesi", "isik_huzmesi");
   return [...new Set(i)];
 }
 function da(e) {
@@ -12233,6 +12250,13 @@ var SONSUZ = {
 // ===== GÜNLÜK MEYDAN OKUMA: her gün bir bölüm ve bir kural, herkes için aynı =====
 var ORS_KUSURSUZ = 10;
 // kalesiz haritalar (kale ayrı görsel): 7 Aralık'ta bütün haritalar kalesiz yeniden işlendi
+// derinlikli harita: ChatGPT şablonunda (1536x1024) oyun alanı 900x506, (318,330) konumunda
+var GENIS = { sw: 1536, sh: 1024, cw: 900, ch: 506, x: 318, y: 330 },
+  // haritaya göre ön plan seti (sol, sağ, üst, alt)
+  GENIS_ON = { 1: ["on_orman_sol", "on_orman_sag", "on_orman_ust", "on_orman_alt"], 2: ["on_orman_sol", "on_orman_sag", "on_orman_ust", "on_orman_alt"], 3: ["on_orman_sol", "on_orman_sag", "on_orman_ust", "on_orman_alt"], 4: ["on_orman_sol", "on_orman_sag", "on_orman_ust", "on_orman_alt"] },
+  // ekranda menülerin kapladığı şeritler (oyun alanı aralarına sığar)
+  MENU_UST = 110,
+  MENU_ALT = 150;
 // can barı çerçevelerinde iç kanal (görsel kesirleri: x0, x1, y0, y1)
 var BAR_KANAL = { bar_cerceve_dusman: [0.1348, 0.877, 0.4224, 0.5776], bar_cerceve_elit: [0.1387, 0.8652, 0.4, 0.6], bar_cerceve_boss: [0.1562, 0.916, 0.418, 0.5492], bar_cerceve_dost: [0.1602, 0.873, 0.4381, 0.5714] };
 var KALESIZ_HARITA = !0,
@@ -20064,14 +20088,94 @@ class Rs extends Phaser.Scene {
       this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scene.stop("Hud")),
       (this.tweens.timeScale = this.speed * OYUN_TEMPO));
   }
+  // derinlik: bulut gölgeleri ve sis haritanın üstünden süzülür, güneş huzmesi oyun alanına düşer,
+  // ön plan (kameraya yakın ağaç tepeleri, dallar, kayalar) görüşün kenarlarında durur ve kamera kayınca daha hızlı kayar
+  derinlikKur() {
+    let G = this.genis;
+    if (!G) return;
+    let c = this.cameras.main,
+      vw = c.width / this.minZoom,
+      vh = c.height / this.minZoom,
+      m0 = { x: c.midPoint.x, y: c.midPoint.y };
+    if (this.textures.exists("bulut_golgesi")) {
+      let b = this.add.tileSprite(G.x, G.y, G.w, G.h, "bulut_golgesi").setOrigin(0).setDepth(-870).setAlpha(0.5).setTileScale(2.2);
+      this.tweens.add({ targets: b, tilePositionX: -1024, tilePositionY: -340, duration: 160000, repeat: -1 });
+    }
+    if (this.textures.exists("sis_seridi"))
+      for (let [y, a, h, sure, yon] of [[G.y + G.h * 0.18, 0.4, 420, 90000, 1], [ue * 0.62, 0.2, 300, 130000, -1], [ue + 120, 0.32, 360, 110000, 1]]) {
+        let t = this.add.tileSprite(G.x, y, G.w, h, "sis_seridi").setOrigin(0, 0.5).setDepth(-860).setAlpha(a).setTileScale(1.4, h / 399);
+        this.tweens.add({ targets: t, tilePositionX: 1536 * yon, duration: sure, repeat: -1 });
+      }
+    if (this.textures.exists("isik_huzmesi")) {
+      let h = this.add.image(-160, -300, "isik_huzmesi").setOrigin(0).setBlendMode(Phaser.BlendModes.ADD).setDepth(4300).setAlpha(0.3);
+      h.setDisplaySize(re * 0.85, re * 0.85 * 0.667);
+      this.tweens.add({ targets: h, alpha: 0.14, duration: 5200, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
+    }
+    let on = GENIS_ON[G.n] ?? [];
+    this.onPlan = [];
+    let ekle = (k, x, y, ox, oy, gen, yuk, fx, d) => {
+      if (!k || !this.textures.exists(k)) return;
+      let im = this.add.image(x, y, k).setOrigin(ox, oy).setDepth(4400).setFlipX(!!fx);
+      gen ? im.setScale(gen / im.width) : im.setScale(yuk / im.height);
+      (im.kx = x), (im.ky = y), (im.par = d);
+      this.tweens.add({ targets: im, angle: { from: -0.8, to: 0.8 }, duration: 3800 + Math.random() * 1800, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
+      this.onPlan.push(im);
+    };
+    let L = m0.x - vw / 2,
+      R = m0.x + vw / 2,
+      T = m0.y - vh / 2,
+      B = m0.y + vh / 2;
+    (ekle(on[0], L - 30, m0.y, 0, 0.5, 0, vh * 1.08, !1, 0.35), ekle(on[1], R + 30, m0.y, 1, 0.5, 0, vh * 1.08, !1, 0.35));
+    (ekle(on[2], m0.x, T - 20, 0.5, 0, vw * 1.06, 0, !1, 0.25), ekle(on[3], m0.x, B + 30, 0.5, 1, vw * 1.06, 0, !1, 0.3));
+    this.onM0 = m0;
+  }
+  // ön plan paralaksı: kamera kaydıkça ve yakınlaştıkça kameraya yakın katman daha çok kayar
+  onPlanGuncelle() {
+    if (!this.onPlan?.length) return;
+    let c = this.cameras.main,
+      dx = c.midPoint.x - this.onM0.x,
+      dy = c.midPoint.y - this.onM0.y;
+    for (let im of this.onPlan) im.setPosition(im.kx - dx * im.par, im.ky - dy * im.par);
+  }
   drawMap() {
     let e = this.stage,
       t = haritaTam(e),
       s = M(t),
       a = s ? t : "harita_stage" + (e.harita ?? e.id) + "_arka",
       i = M(a);
-    if (i) this.add.image(0, 0, a).setOrigin(0).setDisplaySize(re, ue).setDepth(-1000);
-    else this.add.tileSprite(0, 0, re, ue, "harita_zemin_cim").setOrigin(0).setDepth(-1000);
+    let hN = e.harita ?? e.id,
+      gk = "harita_genis" + hN;
+    this.genis = null;
+    if (i && this.textures.exists(gk) && !e.kizilay) {
+      let kx = re / GENIS.cw,
+        ky = ue / GENIS.ch,
+        G = (this.genis = { x: -GENIS.x * kx, y: -GENIS.y * ky, w: GENIS.sw * kx, h: GENIS.sh * ky, n: hN });
+      this.add.image(G.x, G.y, gk).setOrigin(0).setDisplaySize(G.w, G.h).setDepth(-1020);
+      let gv = !e.hava ? ha("harita_stage" + hN + "_genis") : null;
+      if (gv) {
+        let v = this.add.video(G.x, G.y).setOrigin(0).setDepth(-1015).setVisible(!1);
+        (v.on("created", () => v.setDisplaySize(G.w, G.h).setVisible(!0)),
+          v.on("error", () => v.destroy()),
+          v.on("unsupported", () => v.destroy()),
+          videoAdres(videoSec(gv.video), 8000).then((u) => v.scene && (v.loadURL(u, !0), v.play(!0))));
+      }
+    }
+    if (i) {
+      let im = this.add.image(0, 0, a).setOrigin(0).setDisplaySize(re, ue).setDepth(-1000);
+      // genişletilmiş haritada keskin oyun alanı kenarlarından yumuşakça çevreye karışır (ek yeri görünmez)
+      if (this.genis) {
+        if (!this.textures.exists("kenar_yumusak")) {
+          let c = this.textures.createCanvas("kenar_yumusak", 512, 288),
+            x = c.getContext(),
+            K = 26;
+          x.fillStyle = "#fff";
+          for (let k = 0; k < K; k++) ((x.globalAlpha = (k + 1) / K), x.fillRect(k, k * 0.5625, 512 - 2 * k, 288 - k * 1.125));
+          c.refresh();
+        }
+        let mk = this.make.image({ x: 0, y: 0, key: "kenar_yumusak", add: !1 }).setOrigin(0).setDisplaySize(re, ue);
+        im.setMask(mk.createBitmapMask());
+      }
+    } else this.add.tileSprite(0, 0, re, ue, "harita_zemin_cim").setOrigin(0).setDepth(-1000);
     this.haritaKey = i ? a : null;
     // canlı (videolu) harita yalnız gündüz ilk ziyarette; havalı dönüşte ressam sürümü durağan
     let ck = e.kizilay ? "harita_kizilay_canli" : "harita_stage" + (e.harita ?? e.id) + "_canli",
@@ -20121,7 +20225,7 @@ class Rs extends Phaser.Scene {
         KF = KOPRU_AYAK,
         KK = KALE_KAPI,
         G = KALE_GEN,
-        sag = re - 12,
+        sag = this.genis ? this.genis.x + this.genis.w - 20 : re - 12,
         dF = P0.length - 70;
       // kale harita kenarından taşmasın: yol boyunca geri çekilir, yine sığmazsa biraz küçülür
       while (dF > P0.length - 300 && P0.at(dF).x + (1 - KF[0]) * G > sag) dF -= 10;
@@ -20579,6 +20683,15 @@ class Rs extends Phaser.Scene {
       sig = Math.min(W / re, H / ue);
     // açılışta haritanın tamamı görünür (yukarıdan, hâkim bakış); parmakla yakınlaşılır.
     // ekran oranı haritadan geniş/uzunsa kalan şeritler haritanın karartılmış, büyütülmüş kopyasıyla dolar
+    // genişletilmiş harita: oyun alanı üst ve alt menünün arasına sığar; menüler haritanın genişleyen kenarına oturur
+    if (this.genis) {
+      let G = this.genis,
+        z0 = Math.min(W / re, (H - MENU_UST - MENU_ALT) / ue);
+      ((this.minZoom = z0), (this.kaplaZoom = Math.max(W / G.w, H / G.h)));
+      (e.setZoom(z0), this.sinirKur(), e.centerOn(re / 2, ue / 2 + (MENU_ALT - MENU_UST) / 2 / z0), this.fx.setZoom(z0));
+      this.derinlikKur();
+      return;
+    }
     this.minZoom = sig;
     this.kaplaZoom = kapla;
     if (sig < kapla - 0.001) {
@@ -20615,6 +20728,17 @@ class Rs extends Phaser.Scene {
       dh = c.height / c.zoom,
       bw = Math.max(re, dw),
       bh = Math.max(ue, dh);
+    if (this.genis) {
+      // sınır genişletilmiş harita: görüş ondan genişse ortalanır
+      let G = this.genis,
+        gx = G.x,
+        gy = G.y,
+        gw = G.w,
+        gh = G.h;
+      if (dw > gw) ((gx -= (dw - gw) / 2), (gw = dw));
+      if (dh > gh) ((gy -= (dh - gh) / 2), (gh = dh));
+      return void c.setBounds(gx, gy, gw, gh);
+    }
     c.setBounds(re / 2 - bw / 2, ue / 2 - bh / 2, bw, bh);
   }
   setZoom(e, t, s) {
@@ -22050,6 +22174,7 @@ class Rs extends Phaser.Scene {
     this.time.paused = e;
   }
   update(e, t) {
+    this.onPlanGuncelle();
     if (this.paused || this.ended) return;
     if (this.speed < 2 && this.waves.running) this.hizliKaldi = !1;
     let s = Math.min(t / 1000, 0.05) * this.speed * OYUN_TEMPO;
