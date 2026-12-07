@@ -20,6 +20,8 @@ jobs:
         run: npm install
       - name: www klasörü
         run: npm run www
+      - name: Görselleri mağaza için küçült
+        run: pip install pillow && python3 araclar/magaza_sikistir.py www/assets
       - name: Android projesi
         run: npx cap add android && npx cap sync android
       - name: Yatay ekran ve tam ekran

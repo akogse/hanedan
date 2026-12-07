@@ -1,4 +1,18 @@
 var zt = {
+    kale_buyuk: "assets/kale_buyuk.webp",
+    mini_mahzen_arka: "assets/mini_mahzen_arka.webp",
+    mini_mahzen_kart_arka: "assets/mini_mahzen_kart_arka.webp",
+    mini_mahzen_kart_on: "assets/mini_mahzen_kart_on.webp",
+    mini_okcu_arka: "assets/mini_okcu_arka.webp",
+    mini_okcu_hedef: "assets/mini_okcu_hedef.webp",
+    mini_okcu_kuzgun: "assets/mini_okcu_kuzgun.webp",
+    mini_okcu_ok: "assets/mini_okcu_ok.webp",
+    mini_ors_arka: "assets/mini_ors_arka.webp",
+    mini_ors_cekic: "assets/mini_ors_cekic.webp",
+    mini_ors_kivilcim: "assets/mini_ors_kivilcim.webp",
+    mini_ors_ors: "assets/mini_ors_ors.webp",
+    rozet_akin: "assets/rozet_akin.webp",
+    rozet_haftalik: "assets/rozet_haftalik.webp",
     asker: "assets/asker.webp",
     ayrac: "assets/ayrac.webp",
     baslik_seridi: "assets/baslik_seridi.webp",
@@ -3534,17 +3548,23 @@ var $t = {
   "etk.baslik": "Etkinlikler",
   "etk.alt": "Her biri günde bir kez. Ödüller seferde işe yarar.",
   "etk.ors": "Demirci Örsü",
+  "etk.ors.d1": "Thorgar'la demir döv",
+  "etk.ors.d2": "İşaret altındayken vur",
   "etk.ors.d": "Thorgar'la demir döv: işaret altın bölgedeyken vur.",
   "etk.ors.odul": "Demir tozu",
   "etk.ors.ipucu": "İşaret altındayken dokun!",
   "etk.ors.say": "Vuruş {v}/5 · Puan {p}",
   "etk.ors.son": "Örs soğudu. {p} puan.",
   "etk.okcu": "Okçu Talimi",
+  "etk.okcu.d1": "Sarya'yla talim",
+  "etk.okcu.d2": "30 saniyede hedeflere dokun",
   "etk.okcu.d": "Sarya'yla talim: 30 saniyede hedeflere dokun.",
   "etk.okcu.odul": "Hazine",
   "etk.okcu.say": "{s} sn · {p} isabet",
   "etk.okcu.son": "Talim bitti. {p} isabet.",
   "etk.mahzen": "Hazine Mahzeni",
+  "etk.mahzen.d1": "Eş kartları bul",
+  "etk.mahzen.d2": "Hepsini bulana elmas",
   "etk.mahzen.d": "Eş kartları bul; hepsini bulana elmas.",
   "etk.mahzen.odul": "Hazine, elmas",
   "etk.mahzen.say": "Hak {h} · Bulunan {b}/{t}",
@@ -3574,6 +3594,31 @@ var $t = {
   "tk.bedava": "Bedava",
   "tk.odulAl": "Ödülü Al",
   "daily.kisa": "Günün Savaşı",
+  "mode.haftalik": "Haftalık Sefer",
+  "mode.akin": "Akın",
+  "weekly.title": "Haftalık Sefer",
+  "weekly.d": "{b}. bölüm · iki kural birden",
+  "weekly.reward": "Ödül: Sefer nişanı, 150 hazine, {e} elmas",
+  "weekly.odul": "150 hazine · {e} elmas",
+  "weekly.locked": "6. bölümü geçince açılır",
+  "weekly.done": "Bu hafta tamam · {n} gün kaldı",
+  "akin.title": "Akın",
+  "akin.d": "Altı kısa dalga, düşmanlar koşarak gelir. Altın bol.",
+  "akin.kart": "{b}. bölüm · altı hızlı dalga",
+  "akin.reward": "Ödül: Akın nişanı, 30 hazine, {e} elmas",
+  "akin.odul": "30 hazine · {e} elmas",
+  "akin.locked": "4. bölümü geçince açılır",
+  "akin.done": "Sonraki akın: {t}",
+  "akin.kalan": "Kalan süre: {t}",
+  "daily.kart1": "{b}. bölüm · günde bir",
+  "daily.odul": "40 hazine · {e} elmas",
+  "etk.sekme.sefer": "Seferler",
+  "etk.sekme.mini": "Talimler",
+  "etk.alt.sefer": "Gerçek savaşlar, herkes için eşit şartlarda.",
+  "etk.basla": "Başla",
+  "etk.kilit": "Kilitli",
+  "sure.sa": "{s} sa {d} dk",
+  "sure.dk": "{d} dk",
   "tk.hediye": "Hediye",
   "tk.hediyeHazir": "Hediye hazır",
   "tk.bedavaHazir": "Haberci hediyesi hazır: seçtiğin en değerli takviye ondan",
@@ -4761,17 +4806,23 @@ var Ls = {
   "etk.baslik": "Events",
   "etk.alt": "Each once a day. The rewards help on the campaign.",
   "etk.ors": "Smith's Anvil",
+  "etk.ors.d1": "Forge with Thorgar",
+  "etk.ors.d2": "Strike when the marker is gold",
   "etk.ors.d": "Forge with Thorgar: strike when the marker is in the gold.",
   "etk.ors.odul": "Iron dust",
   "etk.ors.ipucu": "Tap when the marker is in the gold!",
   "etk.ors.say": "Strike {v}/5 · Score {p}",
   "etk.ors.son": "The anvil cools. {p} points.",
   "etk.okcu": "Archery Drill",
+  "etk.okcu.d1": "Train with Sarya",
+  "etk.okcu.d2": "Tap targets for 30 seconds",
   "etk.okcu.d": "Train with Sarya: tap the targets in 30 seconds.",
   "etk.okcu.odul": "Treasure",
   "etk.okcu.say": "{s}s · {p} hits",
   "etk.okcu.son": "Drill over. {p} hits.",
   "etk.mahzen": "Treasure Vault",
+  "etk.mahzen.d1": "Find the matching cards",
+  "etk.mahzen.d2": "Find them all for diamonds",
   "etk.mahzen.d": "Find the matching cards; find them all for diamonds.",
   "etk.mahzen.odul": "Treasure, diamonds",
   "etk.mahzen.say": "Tries {h} · Found {b}/{t}",
@@ -4801,6 +4852,31 @@ var Ls = {
   "tk.bedava": "Free",
   "tk.odulAl": "Claim",
   "daily.kisa": "Daily Battle",
+  "mode.haftalik": "Weekly Expedition",
+  "mode.akin": "Raid",
+  "weekly.title": "Weekly Expedition",
+  "weekly.d": "Stage {b} · two rules at once",
+  "weekly.reward": "Reward: Expedition badge, 150 treasure, {e} diamonds",
+  "weekly.odul": "150 treasure · {e} diamonds",
+  "weekly.locked": "Unlocks after stage 6",
+  "weekly.done": "Done this week · {n} days left",
+  "akin.title": "Raid",
+  "akin.d": "Six short waves, the enemy comes running. Plenty of gold.",
+  "akin.kart": "Stage {b} · six fast waves",
+  "akin.reward": "Reward: Raid badge, 30 treasure, {e} diamonds",
+  "akin.odul": "30 treasure · {e} diamonds",
+  "akin.locked": "Unlocks after stage 4",
+  "akin.done": "Next raid in {t}",
+  "akin.kalan": "Time left: {t}",
+  "daily.kart1": "Stage {b} · once a day",
+  "daily.odul": "40 treasure · {e} diamonds",
+  "etk.sekme.sefer": "Expeditions",
+  "etk.sekme.mini": "Drills",
+  "etk.alt.sefer": "Real battles, on equal terms for everyone.",
+  "etk.basla": "Start",
+  "etk.kilit": "Locked",
+  "sure.sa": "{s}h {d}m",
+  "sure.dk": "{d}m",
   "tk.hediye": "Gift",
   "tk.hediyeHazir": "Gift ready",
   "tk.bedavaHazir": "The herald's gift is ready: it pays for your most valuable boost",
@@ -10691,6 +10767,7 @@ var SONSUZ = {
   waves: [{ groups: [{ enemy: "goblin", count: 1, interval: 1, delay: 0 }] }],
 };
 // ===== GÜNLÜK MEYDAN OKUMA: her gün bir bölüm ve bir kural, herkes için aynı =====
+var KURAL_YASAK = { kislasiz: ["barracks"], oksuz: ["archer", "eagle"] };
 var GUNLUK_KURAL = ["kitlik", "akin", "elit", "cam", "kislasiz", "oksuz", "devler"];
 function gunTarih(d = new Date()) {
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -10699,7 +10776,7 @@ function gunluk() {
   let t = gunTarih(),
     h = 0;
   for (let c of t) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  let acik = ce.filter((c) => c.playable && (P().bestStars[c.id] ?? 0) > 0).map((c) => c.id);
+  let acik = ce.filter((c) => c.playable && (P().bestStars[c.id] ?? 0) > 0 && (c.id > 32 || seferHarita(c.id))).map((c) => c.id);
   if (!acik.length) acik = [1];
   let bolum = acik[h % acik.length],
     yasak = { kislasiz: ["barracks"], oksuz: ["archer", "eagle"] },
@@ -10716,6 +10793,76 @@ function gunlukAcik() {
 }
 function gunlukBitti() {
   return P().gunlukSon === gunTarih();
+}
+// ===== HAFTALIK SEFER: haftada bir, iki kural birden, açılmış bölümlerin zor yarısından =====
+var HAFTA_CIFT = [["kitlik", "elit"], ["cam", "devler"], ["akin", "kislasiz"], ["elit", "oksuz"], ["kitlik", "akin"], ["devler", "elit"], ["cam", "kitlik"], ["akin", "devler"]];
+function yerelGun() {
+  return Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+}
+// pazartesiden başlayan hafta numarası (1 Ocak 1970 perşembe: +3)
+function haftaNo() {
+  return Math.floor((yerelGun() + 3) / 7);
+}
+function haftaKalanGun() {
+  return 7 - ((yerelGun() + 3) % 7);
+}
+function kuralKalan(bolum, ks) {
+  let yasak = ks.flatMap((k) => KURAL_YASAK[k] ?? []);
+  return Object.keys(oe).filter((e) => e !== "mine" && oe[e].implemented && oe[e].unlockStage <= bolum && !yasak.includes(e)).length;
+}
+function haftalik() {
+  let n = haftaNo(),
+    h = (n * 2654435761) >>> 0,
+    acik = ce.filter((c) => c.playable && c.id >= 3 && (P().bestStars[c.id] ?? 0) > 0 && (c.id > 32 || seferHarita(c.id))).map((c) => c.id);
+  if (!acik.length) acik = [3];
+  // zor yarı: açılmış bölümlerin son yarısı
+  let zor = acik.slice(Math.floor(acik.length / 2)),
+    bolum = zor[h % zor.length],
+    i0 = (h >>> 9) % HAFTA_CIFT.length,
+    kurallar = HAFTA_CIFT[i0];
+  for (let k = 1; k < HAFTA_CIFT.length && kuralKalan(bolum, kurallar) < Math.min(3, kuralKalan(bolum, [])); k++) kurallar = HAFTA_CIFT[(i0 + k) % HAFTA_CIFT.length];
+  return { hafta: n, bolum, kurallar };
+}
+function haftalikAcik() {
+  return (P().bestStars[6] ?? 0) > 0;
+}
+function haftalikBitti() {
+  return P().haftaSon === haftaNo();
+}
+// ===== AKIN: dört saatte bir, açılmış bir bölümün ilk altı dalgası, düşmanlar koşar =====
+var AKIN_SAAT = 4,
+  AKIN_DALGA = 6;
+function akinDilim() {
+  return Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / (AKIN_SAAT * 36e5));
+}
+function akinKalanDk() {
+  let ms = AKIN_SAAT * 36e5;
+  return Math.ceil((ms - ((Date.now() - new Date().getTimezoneOffset() * 6e4) % ms)) / 6e4);
+}
+function akin() {
+  let d = akinDilim(),
+    h = (d * 2246822519) >>> 0,
+    acik = ce.filter((c) => c.playable && c.id >= 2 && (P().bestStars[c.id] ?? 0) > 0 && (c.id > 32 || seferHarita(c.id))).map((c) => c.id);
+  if (!acik.length) acik = [2];
+  return { dilim: d, bolum: acik[h % acik.length], kurallar: ["akin"] };
+}
+function akinDalgalari(ws) {
+  return ws.slice(0, AKIN_DALGA).map((w0) => ({ ...w0, groups: w0.groups.filter((g) => !g.boss) })).filter((w0) => w0.groups.length);
+}
+// haritadaki Etkinlikler düğmesi için: şu an oynanabilecek etkinlik sayısı
+function etkinlikHazir() {
+  let n = (gunlukAcik() && !gunlukBitti() ? 1 : 0) + (haftalikAcik() && !haftalikBitti() ? 1 : 0) + (akinAcik() && !akinBitti() ? 1 : 0);
+  for (let k of ["ors", "okcu", "mahzen"]) if ((P().mini ?? {})[k] !== gunTarih()) n++;
+  return n;
+}
+function akinAcik() {
+  return (P().bestStars[4] ?? 0) > 0;
+}
+function akinBitti() {
+  return P().akinSon === akinDilim();
+}
+function sureYaz(dk) {
+  return dk >= 60 ? m("sure.sa", { s: Math.floor(dk / 60), d: dk % 60 }) : m("sure.dk", { d: dk });
 }
 // Kızıl Ay: on kızıl mühürlü mektubun hepsini bulana açılan gizli bölüm (Sınır Karakolu, kızıl ay gecesi)
 var KIZILAY_ID = 199;
@@ -13361,7 +13508,7 @@ class _s extends Phaser.Scene {
         ["ikon_tac", m("map.crownTree"), () => this.tacAgaci()],
         ["ikon_kitap", m("map.chronicle"), () => this.vakayiname()],
         ["ikon_hazine", m("map.glory"), () => this.sanSalonu()],
-        ...(M("mini_ors_arka") ? [["ikon_kalkan", m("map.events"), () => this.etkinlikler()]] : []),
+        ...(M("mini_ors_arka") && (P().bestStars[3] ?? 0) > 0 ? [["ikon_kalkan", m("map.events"), () => this.etkinlikler(), etkinlikHazir()]] : []),
         ["ikon_disli", m("map.settings"), () => this.settings()],
       ],
       t = this.add.graphics().setDepth(60);
@@ -13371,8 +13518,18 @@ class _s extends Phaser.Scene {
       i = s.reduce((n, o) => n + o, 0) + a * (s.length - 1),
       r = T / 2 - i / 2;
     this.altDugme = [];
-    e.forEach(([n, o, l], d) => {
+    e.forEach(([n, o, l, rozet], d) => {
       let h = r + s[d] / 2;
+      // bekleyen etkinlik sayısı: düğmenin sağ üst köşesinde kızıl mühür
+      if (rozet > 0)
+        this.time.delayedCall(0, () => {
+          let bx = h + s[d] / 2 - 18,
+            by = w - 72 - 44,
+            g = this.add.graphics().setDepth(62);
+          (g.fillStyle(0, 0.5), g.fillCircle(bx, by + 3, 25), g.fillStyle(11674146, 1), g.fillCircle(bx, by, 24), g.lineStyle(3, 16766080, 1), g.strokeCircle(bx, by, 24));
+          let tx = this.add.text(bx, by, String(rozet), z(30, "#fff4d6", "900")).setOrigin(0.5).setDepth(62);
+          this.tweens.add({ targets: [g, tx], alpha: { from: 1, to: 0.65 }, yoyo: !0, repeat: -1, duration: 900 });
+        });
       this.altDugme.push({ x: h, y: w - 72, w: s[d], h: 104 });
       ((r += s[d] + a),
         F(this, h, w - 72, s[d], 104, o, () => !this.modal.length && l(), "stone", {
@@ -13627,14 +13784,16 @@ class _s extends Phaser.Scene {
         SG = 650,
         satir = [],
         kinG = e.waves.flatMap((q) => q.groups).find((g) => g.boss === "kinli" && P().kin?.[g.enemy]);
-      satir.push(this.add.text(LX, 0, e.gunluk ? m("daily.k." + e.gunluk) + ": " + m("daily.k." + e.gunluk + ".d") : m(e.eventKey, e.eventP), { ...z(27, "#f2ead6", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0));
+      // etkinlik kuralları: her kural kendi satırında, tek satıra sığdırılır (iki kural alt alta)
+      if (e.gunluk) for (let k of e.kurallar ?? [e.gunluk]) satir.push(sigdir(this.add.text(LX, 0, m("daily.k." + k) + ": " + m("daily.k." + k + ".d"), z(27, "#f2ead6", "800")).setOrigin(0.5, 0), SG));
+      else satir.push(this.add.text(LX, 0, m(e.eventKey, e.eventP), { ...z(27, "#f2ead6", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0));
       // bu bölümün ganimet odağı: tekrar oynamanın bir nedeni
       if (!e.sonsuz && !e.gunluk) {
         let od = ganimetOdak(e.harita ?? e.id),
           oh = kahramanAcik(od.h) ? od.h : P().hero;
         satir.push(this.add.text(LX, 0, m("gan.odak", { ad: m(he[oh].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0], es: m("gan.t." + GANIMET_TEMEL[oh][od.y][od.b][0]) }), { ...z(23, "#f2c45a", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
       }
-      if (e.hava) satir.push(this.add.text(LX, 0, m("hava." + e.hava + ".d"), { ...z(25, "#bfe0ff", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
+      if (e.hava) satir.push(Object.assign(this.add.text(LX, 0, m("hava." + e.hava + ".d"), { ...z(25, "#bfe0ff", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0), { havaS: !0 }));
       let ezB = !e.gunluk && !e.sonsuz && ezeliBurada(e.id);
       if (ezB) satir.push(this.add.text(LX, 0, m("ezeli.not", { ad: ezeliAd(ezB), n: ezB.hasar }), { ...z(22, "#ff9a7a", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
       if (ezB) satir[satir.length - 1].ezS = !0;
@@ -13670,11 +13829,11 @@ class _s extends Phaser.Scene {
       for (let q of satir) (q.setY(yk), (yk += q.height + 6));
       let b0 = bUst;
       t.add(satir);
-      if (e.hava && satir[1]) {
+      if (e.hava && satir.some((q) => q.havaS)) {
         let hk2 = { gece: "donus_muhru_ay", kis: "donus_muhru_kar", firtina: "donus_muhru_simsek" }[e.hava];
         // hava mührü satırın solunda, satırla birlikte ortalı
         if (M(hk2)) {
-          let q = satir[1],
+          let q = satir.find((q) => q.havaS),
             gen = Math.min(q.width, SG);
           (q.setX(LX + 22), t.add(wt(C(this, LX + 22 - gen / 2 - 24, q.y + Math.min(q.height, 34) / 2, hk2, 1), 34)));
         }
@@ -13726,9 +13885,9 @@ class _s extends Phaser.Scene {
         };
         if (e.gunluk) {
           this.secMod = "normal";
-          mk.add(sigdir(this.add.text(LX, GY + GH / 2 - 30, m("daily.reward"), { ...z(22, "#ffcf7a", "800"), align: "center", stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5), GW - 60));
-          if (M("rozet_gunluk")) {
-            let rg = wt(C(this, LX + GW / 2 - 60, GY - GH / 2 + 56, "rozet_gunluk", 1), 84);
+          mk.add(sigdir(this.add.text(LX, GY + GH / 2 - 30, m(e.etk === "haftalik" ? "weekly.reward" : e.etk === "akin" ? "akin.reward" : "daily.reward", { e: ELMAS[e.etk ?? "gunluk"] }), { ...z(22, "#ffcf7a", "800"), align: "center", stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5), GW - 60));
+          if (M("rozet_" + (e.etk ?? "gunluk"))) {
+            let rg = wt(C(this, LX + GW / 2 - 60, GY - GH / 2 + 56, "rozet_" + (e.etk ?? "gunluk"), 1), 84);
             (mk.add(rg), this.tweens.add({ targets: rg, angle: { from: -6, to: 6 }, yoyo: !0, repeat: -1, duration: 1400, ease: "Sine.InOut" }));
           }
         } else e.sonsuz || modCiz();
@@ -13971,7 +14130,7 @@ class _s extends Phaser.Scene {
         basla = () => {
           let tk = tkOde();
           if (!tk) return !1;
-          (V("click", { volume: 0.7 }), this.scene.start("Battle", { stageId: e.id, mod: this.secMod ?? "normal", gunluk: e.gunluk ?? null, takviye: tk }));
+          (V("click", { volume: 0.7 }), this.scene.start("Battle", { stageId: e.id, mod: this.secMod ?? "normal", gunluk: e.gunluk ?? null, etk: e.etk ?? null, kurallar: e.kurallar ?? null, takviye: tk }));
           return !0;
         };
       ((this.tkYenile = tkCiz), e.sonsuz || (baslik(LX, TY - 80, m("tk.baslik"), 0, !0), tkCiz()));
@@ -14946,44 +15105,133 @@ class _s extends Phaser.Scene {
   miniHazir(k) {
     return (P().mini ?? {})[k] !== gunTarih();
   }
-  etkinlikler() {
+  // Etkinlikler: iki sekme. Seferler (günlük, haftalık, akın: gerçek savaşlar) ve Talimler (üç mini oyun)
+  etkinlikler(sekme) {
+    sekme = sekme ?? this.etkSekme ?? "sefer";
+    this.etkSekme = sekme;
     this.openModal(() => {
       let PW = 1500,
-        PH = 760,
+        PH = 840,
         t = this.add.container(T / 2, w / 2 + 30),
         pan = pe(this, 0, 0, PW, PH, m("etk.baslik"));
       (t.add(pan), t.add(this.add.zone(0, 0, PW, PH).setInteractive()));
-      t.add(this.add.text(0, -PH / 2 + 104, m("etk.alt"), { ...z(32, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5));
-      let kart = [
+      // sekmeler: seçili olan altın ve parlak, öbürü sönük
+      [["sefer", -170], ["mini", 170]].forEach(([k, dx]) => {
+        let ak = k === sekme;
+        let d0 = F(this, dx, -PH / 2 + 112, 300, 76, m("etk.sekme." + k), () => ak || (V("ui_tik"), this.closeModal(), this.etkinlikler(k)), ak ? "gold" : "stone", { size: 30 });
+        if (!ak) d0.setAlpha(0.62);
+        else {
+          let cz = this.add.graphics();
+          (cz.fillStyle(16766080, 1), cz.fillRoundedRect(dx - 110, -PH / 2 + 156, 220, 6, 3));
+          t.add(cz);
+        }
+        t.add(d0);
+      });
+      t.add(this.add.text(0, -PH / 2 + 182, m(sekme === "sefer" ? "etk.alt.sefer" : "etk.alt"), { ...z(30, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5));
+      let KW = 430,
+        KH = 540,
+        kartCiz = (i, o) => {
+          let x = (i - 1) * (KW + 36),
+            c = this.add.container(x, 112);
+          t.add(c);
+          let g = this.add.graphics();
+          (g.fillStyle(0, 0.45), g.fillRoundedRect(-KW / 2, -KH / 2, KW, KH, 26), g.lineStyle(3, o.hazir ? 14200904 : 6052956, 1), g.strokeRoundedRect(-KW / 2, -KH / 2, KW, KH, 26), c.add(g));
+          o.ust(c);
+          c.add(sigdir(this.add.text(0, -KH / 2 + 222, G(o.ad), { fontFamily: D, fontStyle: "700", fontSize: "36px", color: o.acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2), KW - 70));
+          // açıklama satır satır: her satır tek satır kalır, sığmazsa küçülür (satır kayması yok)
+          [].concat(o.d).forEach((sat, k) => c.add(sigdir(this.add.text(0, -KH / 2 + 282 + k * 44, sat, z(30, k ? "#ffcf7a" : "#e9e1cc", "800")).setOrigin(0.5), KW - 50)));
+          if (o.odul) {
+            let oy = KH / 2 - 148,
+              oyz = this.add.text(0, oy, o.odul, z(30, "#ffd27a", "900")).setOrigin(0, 0.5),
+              ow = (M(o.odulIk) ? 54 : 0) + oyz.width;
+            oyz.setX(-ow / 2 + (M(o.odulIk) ? 54 : 0));
+            if (M(o.odulIk)) c.add(wt(C(this, -ow / 2 + 22, oy, o.odulIk, 1).setOrigin(0.5), 44));
+            c.add(oyz);
+          }
+          c.add(F(this, 0, KH / 2 - 62, 320, 84, o.dugme, () => (o.hazir ? (V("ui_tik"), o.git()) : this.toast(o.neden)), o.hazir ? "gold" : "stone", { size: 30 }));
+        };
+      if (sekme === "sefer") {
+        let rozetUst = (ad, acik, bitti) => (c) => {
+            if (!M(ad)) return;
+            let r = wt(C(this, 0, -KH / 2 + 104, ad, 1).setOrigin(0.5), 168);
+            (acik || r.setTint(5263440), bitti && r.setAlpha(0.55), c.add(r));
+            if (bitti) c.add(muhur(this, 70, -KH / 2 + 150, 26));
+          },
+          ac = (st, ek) => (this.closeModal(), this.stagePanel({ ...st, ...ek })),
+          g0 = gunluk(),
+          gA = gunlukAcik(),
+          gB = gunlukBitti(),
+          hf = haftalik(),
+          hA = haftalikAcik(),
+          hB = haftalikBitti(),
+          ak = akin(),
+          aA = akinAcik(),
+          aB = akinBitti(),
+          kn = (k) => m("daily.k." + k);
+        kartCiz(0, {
+          ust: rozetUst("rozet_gunluk", gA, gB),
+          ad: m("daily.title"),
+          acik: gA,
+          d: gA ? [m("daily.kart1", { b: g0.bolum }), kn(g0.kural)] : [m("daily.locked")],
+          odul: m("daily.odul", { e: ELMAS.gunluk }),
+          odulIk: "ikon_elmas",
+          hazir: gA && !gB,
+          dugme: !gA ? m("etk.kilit") : gB ? m("etk.yarin") : m("etk.basla"),
+          neden: !gA ? m("daily.locked") : m("daily.done"),
+          git: () => ac(ce.find((q) => q.id === g0.bolum), { gunluk: g0.kural, etk: "gunluk", kurallar: [g0.kural] }),
+        });
+        kartCiz(1, {
+          ust: rozetUst("rozet_haftalik", hA, hB),
+          ad: m("weekly.title"),
+          acik: hA,
+          d: hA ? [m("weekly.d", { b: hf.bolum }), hf.kurallar.map(kn).join(" + ")] : [m("weekly.locked")],
+          odul: m("weekly.odul", { e: ELMAS.haftalik }),
+          odulIk: "ikon_elmas",
+          hazir: hA && !hB,
+          dugme: !hA ? m("etk.kilit") : hB ? m("weekly.done", { n: haftaKalanGun() }) : m("etk.basla"),
+          neden: !hA ? m("weekly.locked") : m("weekly.done", { n: haftaKalanGun() }),
+          git: () => ac(ce.find((q) => q.id === hf.bolum), { gunluk: hf.kurallar[0], etk: "haftalik", kurallar: hf.kurallar }),
+        });
+        kartCiz(2, {
+          ust: rozetUst("rozet_akin", aA, aB),
+          ad: m("akin.title"),
+          acik: aA,
+          d: aA ? [m("akin.kart", { b: ak.bolum }), aB ? m("akin.done", { t: sureYaz(akinKalanDk()) }) : m("akin.kalan", { t: sureYaz(akinKalanDk()) })] : [m("akin.locked")],
+          odul: m("akin.odul", { e: ELMAS.akin }),
+          odulIk: "ikon_elmas",
+          hazir: aA && !aB,
+          dugme: !aA ? m("etk.kilit") : aB ? sureYaz(akinKalanDk()) : m("etk.basla"),
+          neden: !aA ? m("akin.locked") : m("akin.done", { t: sureYaz(akinKalanDk()) }),
+          git: () => {
+            let st = ce.find((q) => q.id === ak.bolum);
+            ac(st, { gunluk: "akin", etk: "akin", kurallar: ["akin"], waves: akinDalgalari(st.waves), bossName: null });
+          },
+        });
+      } else {
+        [
           ["ors", "thorgar", "mini_ors_ors", "ganimet_toz", () => this.miniOrs()],
           ["okcu", "sarya", "mini_okcu_hedef", "ikon_hazine", () => this.miniOkcu()],
           ["mahzen", "aldric", "mini_mahzen_kart_arka", "ikon_elmas", () => this.miniMahzen()],
-        ],
-        KW = 420,
-        KH = 500;
-      kart.forEach(([k, kim, ik, od, git], i) => {
-        let x = (i - 1) * (KW + 40),
-          y = 70,
-          hz = this.miniHazir(k),
-          c = this.add.container(x, y);
-        t.add(c);
-        let g = this.add.graphics();
-        (g.fillStyle(0, 0.45), g.fillRoundedRect(-KW / 2, -KH / 2, KW, KH, 26), g.lineStyle(3, hz ? 14200904 : 6052956, 1), g.strokeRoundedRect(-KW / 2, -KH / 2, KW, KH, 26), c.add(g));
-        c.add(Ae(this, 0, -KH / 2 + 110, 76, "kahraman_" + kim + "_portre", he[kim].color));
-        if (M(ik)) c.add(wt(C(this, 110, -KH / 2 + 150, ik, 1).setOrigin(0.5), 96));
-        c.add(this.add.text(0, -KH / 2 + 222, G(m("etk." + k)), { fontFamily: D, fontStyle: "700", fontSize: "36px", color: "#f4dc90" }).setOrigin(0.5).setLetterSpacing(2));
-        let ac = this.add.text(0, -KH / 2 + 262, m("etk." + k + ".d"), { ...z(30, "#e9e1cc", "800"), align: "center", wordWrap: { width: KW - 60, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0);
-        c.add(ac);
-        // ödül satırı açıklamanın altında, simge + yazı birlikte ortalı
-        let oy = ac.y + ac.height + 34,
-          oyz = this.add.text(0, oy, m("etk." + k + ".odul"), z(30, "#ffd27a", "900")).setOrigin(0, 0.5),
-          ow = (M(od) ? 54 : 0) + oyz.width;
-        oyz.setX(-ow / 2 + (M(od) ? 54 : 0));
-        if (M(od)) c.add(wt(C(this, -ow / 2 + 22, oy, od, 1).setOrigin(0.5), 44));
-        c.add(oyz);
-        c.add(F(this, 0, KH / 2 - 62, 300, 84, hz ? m("etk.oyna") : m("etk.yarin"), () => (hz ? (V("ui_tik"), git()) : this.toast(m("etk.yarin"))), hz ? "gold" : "stone", { size: 32 }));
-      });
-      return [t, ds(this, PW / 2 - 66, -PH / 2 + 64 + 30 + w / 2 - w / 2, () => this.closeModal())].map((o, i) => (i === 1 ? (o.setPosition(T / 2 + PW / 2 - 66, w / 2 + 30 - PH / 2 + 64), o) : o));
+        ].forEach(([k, kim, ik, od, git], i) => {
+          let hz = this.miniHazir(k);
+          kartCiz(i, {
+            ust: (c) => {
+              c.add(Ae(this, 0, -KH / 2 + 110, 76, "kahraman_" + kim + "_portre", he[kim].color));
+              if (M(ik)) c.add(wt(C(this, 110, -KH / 2 + 150, ik, 1).setOrigin(0.5), 96));
+            },
+            ad: m("etk." + k),
+            acik: !0,
+            d: [m("etk." + k + ".d1"), m("etk." + k + ".d2")],
+            odul: m("etk." + k + ".odul"),
+            odulIk: od,
+            hazir: hz,
+            dugme: hz ? m("etk.oyna") : m("etk.yarin"),
+            neden: m("etk.yarin"),
+            git,
+          });
+        });
+      }
+      return [t, ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())].map((o, i) => (i === 1 ? (o.setPosition(T / 2 + PW / 2 - 66, w / 2 + 30 - PH / 2 + 64), o) : o));
     });
   }
   // mini oyun çerçevesi: arka plan resmi, başlık, kapatma; oyun alanı kabın içinde
@@ -15239,6 +15487,33 @@ class _s extends Phaser.Scene {
       );
     });
   }
+}
+// Yan yollar haritanın ortasında ana yola katılır; katıldıkları yerden sonra ana yolu izlemeleri gerekir.
+// (Eskiden yan yolun sonu kale sayılıyordu: o yoldan gelen düşman yolun ortasında kaleye vurmuş sayılıyordu.)
+function yolBirlestir(paths, kale) {
+  if (!paths || paths.length < 2 || !kale) return paths;
+  let out = paths.map((p) => p.slice());
+  for (let tur = 0; tur < 3; tur++)
+    for (let i = 1; i < out.length; i++) {
+      let p = out[i], son = p[p.length - 1];
+      if (Math.hypot(son.x - kale.x, son.y - kale.y) < 260) continue;
+      let en = null;
+      out.forEach((q, j) => {
+        if (j === i) return;
+        let qs = q[q.length - 1];
+        if (Math.hypot(qs.x - kale.x, qs.y - kale.y) >= 260) return;
+        for (let k = 0; k < q.length; k++) {
+          let d = Math.hypot(q[k].x - son.x, q[k].y - son.y);
+          if (!en || d < en.d) en = { d, q, k };
+        }
+      });
+      if (!en || en.d > 160) continue;
+      let k = en.k;
+      // katılma noktası tam köşeye denk gelmiyorsa bir sonraki noktadan devam (geri dönmesin)
+      if (k < en.q.length - 1 && Math.hypot(en.q[k + 1].x - son.x, en.q[k + 1].y - son.y) < Math.hypot(en.q[k + 1].x - en.q[k].x, en.q[k + 1].y - en.q[k].y)) k++;
+      out[i] = p.concat(en.q.slice(en.d < 4 ? k + 1 : k));
+    }
+  return out;
 }
 class ks {
   pts = [];
@@ -17927,11 +18202,12 @@ class Rs extends Phaser.Scene {
   }
   create() {
     let e = (this.stage = this.init0.stageId === 99 && this.sonsuzHazir ? this.sonsuzHazir : bolumBul(this.init0.stageId));
+    if ((this.init0.resume?.etk ?? this.init0.etk) === "akin") e = this.stage = { ...e, waves: akinDalgalari(e.waves), bossName: null };
     this.sonsuzHazir = null;
     ((muzikHava = e.kizilay ? "kizilay" : e.hava ?? null),
       (muzikSampiyon = !!e.waves?.some((q) => q.groups.some((g) => g.boss === "kinli" || g.boss === "sampiyon"))),
       (pt = null),
-      Ns("muzik_stage" + e.id), (this.paths = e.paths.map((r) => new ks(r))));
+      Ns("muzik_stage" + e.id), (this.paths = yolBirlestir(e.paths, e.castle).map((r) => new ks(r))));
     this.time.delayedCall(400, () => Ie("bolum_baslangic", "wave", { volume: 0.8 }));
     // hava ortamı: fırtınada yağmur ve rüzgâr, gecede cırcır ve baykuş, kışta uğuldayan rüzgâr; müziğin altında, kısık
     {
@@ -17950,6 +18226,10 @@ class Rs extends Phaser.Scene {
     let t = this.init0.resume ?? null;
     this.mod = t?.mod ?? this.init0.mod ?? "normal";
     this.gunluk = t?.gunluk ?? this.init0.gunluk ?? null;
+    // etkinlik: gunluk / haftalik / akin; kurallar listesi (haftalıkta iki kural birden)
+    this.etk = t?.etk ?? this.init0.etk ?? (this.gunluk ? "gunluk" : null);
+    this.kurallar = t?.kurallar ?? this.init0.kurallar ?? (this.gunluk ? [this.gunluk] : []);
+    if (this.kurallar.length && !this.gunluk) this.gunluk = this.kurallar[0];
     this.hizliKaldi = !0;
     let tk = t ? [] : this.init0.takviye ?? [],
       yb = e.sonsuz || this.init0.gunluk ? { can: 0, altin: 0 } : yerBonus(e.era);
@@ -17963,8 +18243,8 @@ class Rs extends Phaser.Scene {
     this.mektupDalga = this.mektupI >= 0 ? Phaser.Math.Between(0, Math.max(0, e.waves.length - 2)) : -1;
     ((this.takviye = tk), (this.bomba = tk.includes("bomba") ? 1 : 0));
     let gk = this.gunluk,
-      kaleCan = this.mod === "demir" ? 1 : (gk === "cam" ? 5 : e.castleHp + tac("kale") + Math.round(3 * emanetGuc("kemik_tac"))) + (tk.includes("sur") ? TAKVIYE.sur.can : 0) + (this.mod === "demir" ? 0 : yb.can) + (this.mod === "demir" || gk ? 0 : KAHRAMAN_UZMAN[t?.hero ?? P().hero]?.kale ?? 0),
-      altinK = gk === "kitlik" ? 0.6 : gk === "devler" ? 1.5 : 1;
+      kaleCan = this.mod === "demir" ? 1 : (this.kural("cam") ? 5 : e.castleHp + tac("kale") + Math.round(3 * emanetGuc("kemik_tac"))) + (tk.includes("sur") ? TAKVIYE.sur.can : 0) + (this.mod === "demir" ? 0 : yb.can) + (this.mod === "demir" || gk ? 0 : KAHRAMAN_UZMAN[t?.hero ?? P().hero]?.kale ?? 0),
+      altinK = (this.kural("kitlik") ? 0.6 : 1) * (this.kural("devler") ? 1.5 : 1) * (this.etk === "akin" ? 1.35 : 1);
     ((this.gold = t?.gold ?? Math.round((e.startGold + tac("ekonomi") * 30) * (1 + 0.2 * emanetGuc("haydut_muhru")) * altinK) + (tk.includes("sandik") ? TAKVIYE.sandik.altin : 0) + yb.altin),
       (this.castleMax = kaleCan),
       (this.castleHp = t?.castleHp ?? kaleCan),
@@ -18641,8 +18921,11 @@ class Rs extends Phaser.Scene {
   hitSpot(e, t) {
     return this.stage.buildSpots.findIndex((s, a) => !this.towers[a] && Math.hypot(s.x - e, (s.y + 20 - t) * 1.3) < 80);
   }
+  kural(k) {
+    return (this.kurallar ?? []).includes(k);
+  }
   availableTowers() {
-    let yasak = { kislasiz: ["barracks"], oksuz: ["archer", "eagle"] }[this.gunluk] ?? [];
+    let yasak = (this.kurallar ?? []).flatMap((k) => KURAL_YASAK[k] ?? []);
     if (this.mod === "demir") yasak = yasak.concat(demirYasak(this.stage.id));
     let ust = this.stage.sonsuz ? Math.max(1, ...ce.filter((c) => (P().bestStars[c.id] ?? 0) > 0).map((c) => c.id + 1)) : this.stage.id;
     return Object.keys(oe).filter((e) => oe[e].implemented && oe[e].unlockStage <= ust && !yasak.includes(e));
@@ -19018,8 +19301,8 @@ class Rs extends Phaser.Scene {
       dw = this.stage.waves?.[a],
       o = this.stage.sonsuz ? { hp: (1 + 0.09 * a) * 1.03 ** a, speed: 1 + 0.008 * Math.min(a, 40) } : dw?.hpK ? { hp: dw.hpK * (ek?.hp ?? 1) * (ek?.boss === "kinli" ? 1.2 : 1), speed: (1 + 0.012 * a) * (this.stage.hava === "kis" ? 0.9 : 1) } : _a(this.stage.id, a + 1),
       l = this.paths[t % this.paths.length],
-      zm = { kahramanca: [1.5, 1.1], demir: [1.25, 1] }[this.mod] ?? { akin: [1, 1.3], devler: [1.5, 1] }[this.gunluk] ?? [1, 1],
-      d = new ws(this, n, l, t, o.hp * zm[0], o.speed * zm[1], s ?? (this.gunluk === "elit" && !n.boss && (this.elitSay = (this.elitSay ?? 0) + 1) % 5 === 0 ? fs[Math.floor(Math.random() * fs.length)] : s), i);
+      zm = { kahramanca: [1.5, 1.1], demir: [1.25, 1] }[this.mod] ?? [(this.kural("devler") ? 1.5 : 1) * (this.etk === "akin" ? 1.15 : 1), this.kural("akin") ? 1.3 : 1],
+      d = new ws(this, n, l, t, o.hp * zm[0], o.speed * zm[1], s ?? (this.kural("elit") && !n.boss && (this.elitSay = (this.elitSay ?? 0) + 1) % 5 === 0 ? fs[Math.floor(Math.random() * fs.length)] : s), i);
     if (n.boss) muzikDurum("boss");
     if (ek?.boss) ((d.durum = ek.boss), ek.boss === "kinli" && (d.kin = P().kin?.[e] ?? null));
     if (ek?.olu) this.oluYap(d);
@@ -19675,6 +19958,8 @@ class Rs extends Phaser.Scene {
       castleHp: this.castleHp,
       mod: this.mod,
       gunluk: this.gunluk ?? void 0,
+      etk: this.etk ?? void 0,
+      kurallar: this.kurallar?.length ? this.kurallar : void 0,
       hero: this.heroId,
       towers: this.towers.flatMap((s) =>
         s ? [{ spot: s.spot, type: s.def.id, level: s.level, rally: s.rally ?? void 0, branch: s.branch ?? void 0 }] : [],
@@ -21275,7 +21560,7 @@ class Os extends Phaser.Scene {
   }
   restart() {
     let e = this.b.stage.id;
-    ((P().snapshot = null), j(), this.b.scene.restart({ stageId: e, mod: this.b.mod, gunluk: this.b.gunluk }));
+    ((P().snapshot = null), j(), this.b.scene.restart({ stageId: e, mod: this.b.mod, gunluk: this.b.gunluk, etk: this.b.etk, kurallar: this.b.kurallar }));
   }
   emanetToreni(k, bitti) {
     // ganimet sahnesi: dönen altın ışık, yerden yükselen emanet, kıvılcımlar
@@ -21483,7 +21768,15 @@ class Os extends Phaser.Scene {
         if (!rz[md]) ((rz[md] = !0), r.unshift({ rozet: md }));
       }
       ((t.zaferKahraman ??= []).includes(s) || t.zaferKahraman.push(s), istat("zafer"));
-      if (this.b.gunluk && t.gunlukSon !== gunTarih()) {
+      if (this.b.etk === "haftalik" && t.haftaSon !== haftaNo()) {
+        ((t.haftaSeri = t.haftaSon === haftaNo() - 1 ? (t.haftaSeri ?? 0) + 1 : 1), (t.haftaSon = haftaNo()), istat("haftalik"));
+        ((t.treasure += 150), (t.diamonds += ELMAS.haftalik), r.unshift({ rozet: "haftalik" }, { treasure: 150 }, { diamonds: ELMAS.haftalik }));
+      }
+      if (this.b.etk === "akin" && t.akinSon !== akinDilim()) {
+        ((t.akinSon = akinDilim()), istat("akin"));
+        ((t.treasure += 30), (t.diamonds += ELMAS.akin), r.unshift({ rozet: "akin" }, { treasure: 30 }, { diamonds: ELMAS.akin }));
+      }
+      if (this.b.etk === "gunluk" && t.gunlukSon !== gunTarih()) {
         let dun = gunTarih(new Date(Date.now() - 864e5));
         ((t.gunlukSeri = t.gunlukSon === dun ? (t.gunlukSeri ?? 0) + 1 : 1), (t.gunlukSon = gunTarih()), istat("gunluk"));
         ((t.treasure += 40), (t.diamonds += ELMAS.gunluk), r.unshift({ rozet: "gunluk" }, { treasure: 40 }, { diamonds: ELMAS.gunluk }));
@@ -21619,7 +21912,7 @@ class Os extends Phaser.Scene {
       let CX = -270,
         CY = d ? 82 : 36,
         KWB = 150,
-        bs = KUC(this.b.gunluk ? m("daily.title") : n.length ? m("end.rewards") : m("end.replayReward"));
+        bs = KUC(this.b.gunluk ? m(this.b.etk === "haftalik" ? "weekly.title" : this.b.etk === "akin" ? "akin.title" : "daily.title") : n.length ? m("end.rewards") : m("end.replayReward"));
       // başlık kartların hemen üstünde (kartın tacına binmez)
       (bs.setPosition(CX, CY - ((NK0) => (NK0 > 3 ? 132 : KWB) * (4 / 3) / 2 + 20)(Math.min(r.length, 4))), o.add(bs), bir.length || bs.setVisible(!1));
       let NK = Math.min(bir.length, 4),
@@ -21829,6 +22122,8 @@ var ELMAS = {
   yildiz4: 40,
   yildiz5: 100,
   gunluk: 50,
+  haftalik: 150,
+  akin: 20,
   bossIlk: 100,
 };
 var REKLAM = {

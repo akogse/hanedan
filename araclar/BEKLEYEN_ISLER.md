@@ -34,3 +34,8 @@ Her iş `araclar/TESLIM_KONTROLU.md` ile teslim edilir. Kullanıcı "asla durma,
 ## Aşama 4 · Test ve yayın.
 ## Eski: ahenk turu 2 (Rünler, Hazinedar, öğretici kartları, bildirimler); ganimet dengesi; zafer kartı görsel testi.
 ## Kullanıcıdan: hesaplar (Apple/Google), 12 test kişisi, whiteboard'daki kararlar; telefonda kule boyu, katılım penceresi, ortam sesi.
+
+## 7 Aralık – denge bulguları
+- BÜYÜK HATA bulundu ve düzeltildi: 10, 12, 14, 15, 16. haritalarda yan yollar haritanın ortasında bitiyordu; o yoldan gelen düşman yolun ortasında "kaleye ulaştı" sayılıyordu (2. çağdaki açıklanamayan zorluk ve 0.1–0.3 k değerleri bundandı). yolBirlestir() yan yolu katıldığı yerden ana yola bağlar.
+- Üretici: destek tavanı (ölü büyücü 5, şaman 8), 2. çağda ateş iblisi 45 / kurt 60 tavanı (fazlası ağır birliğe), 2. çağ hızlılara seçkin yok, 'tek' dalgada 1. çağ ve tavanlı türler yok, ilk dalgalar 2. çağda yumuşak rampa, k dalga ilerledikçe devreye girer.
+- Kalibrasyon artık önerilen kahramanla ('oner') yapılıyor; 2. çağ baştan kalibre ediliyor (/tmp/tst/kalH_*.log).

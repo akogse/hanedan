@@ -64,6 +64,9 @@ DIZI = {
 }
 try: KAL = {int(k):v for k,v in json.load(open(os.path.join(KOK,'araclar/denge_k.json'))).items()}
 except Exception: KAL = {}
+# destek birlikleri (çağıran/iyileştiren) kalabalık gelirse oyun kırılır: dalga başına tavan
+TAVAN={'necromancer':5,'goblinShaman':8,'fireImp':45,'wolf':60}
+TAVAN1={'necromancer':5,'goblinShaman':8}  # 1. çağda kurt sürüleri kalibre edildi, dokunma
 ERA1=['goblin','wolf','shieldBandit','armoredBandit','raven','goblinShaman','swampSlime']
 def havuz(s):
     p=[]
@@ -84,13 +87,14 @@ def _uret(KAL=KAL):
     out={}
     for s in range(1,33):
         rnd=random.Random(s*7919)
-        tur,W,yeni,boss,surp=S[s]; P=peak(s); KK=KAL.get(s,1.0); pool=havuz(s)
+        tur,W,yeni,boss,surp=S[s]; P=peak(s); KK=min(6.0,KAL.get(s,1.0)); pool=havuz(s)
         bossW={d:(ad,dr) for d,ad,dr in boss}
         waves=[]
         for w in range(1,W+1):
             f=(w-1)/max(1,W-1)
             # zorluk katsayısı dalga ilerledikçe devreye girer; ilk dalgalar küçük başlar (başlangıç altınıyla karşılanır)
-            B=P*(0.22+0.78*f**1.35)*(1+(KK-1)*f**0.8)
+            # 2. çağda tepe bütçe yüksek ama başlangıç altını sınırlı: ilk dalgalar daha yumuşak yükselir
+            B=P*((0.22+0.78*f**1.35) if s<=16 else (0.14+0.86*f**1.2))*(1+(KK-1)*f**0.8)
             if s<=2: B=max(B,190)
             # boss dalgasından sonraki dalga nefes aldırır
             if (w-1) in bossW and w not in bossW: B*=0.7
@@ -102,7 +106,7 @@ def _uret(KAL=KAL):
             if kal=='yeni' and yeni:
                 tip=[yeni[(w-1)%len(yeni)]]
             elif kal=='tek':
-                tip=[rnd.choice(pool)]
+                tip=[rnd.choice([x for x in pool if x not in (TAVAN if s>16 else TAVAN1) and (s<=16 or x not in ERA1)])]
             else:
                 if kal=='yeni': kal='karma'
                 roller=KALIP.get(kal,['suru'])
@@ -143,10 +147,16 @@ def _uret(KAL=KAL):
             # bütçe türlere bölünür; bir grup en çok 40 birim. Fazlası aynı türden ek gruplara gider (kayıp yok),
             # dalga başına ~120 birimi geçince can çarpanı (en çok 2.4) ve ağır birlik devreye girer
             birim=[(e, B*p/(eff(e)*hpK)) for e,p in zip(tip,pay)]
+            # tavanlı türlerin fazlası önce ağır birliğe aktarılır, can çarpanı kalanlardan hesaplanır
+            artan=0.0; b2=[]
+            for e,u in birim:
+                tv=(TAVAN if s>16 else TAVAN1).get(e)
+                if tv and u>tv: artan+=(u-tv)*eff(e)*hpK; u=tv
+                b2.append((e,u))
+            birim=b2
             topU=sum(u for _,u in birim)
             hpm=1.0
             if topU>120: hpm=min(2.4, topU/120)
-            artan=0.0
             for e,u in birim:
                 u/=hpm
                 ng=max(1,math.ceil(u/40))
@@ -156,7 +166,7 @@ def _uret(KAL=KAL):
                     grp={'enemy':e,'count':c_each,'interval':round(EN[e][4]*(0.85 if f>0.6 else 1),2),'delay':round(delay,1)}
                     if hpm>1.01: grp['hp']=round(hpm,2)
                     if olu or (oluEk and e==tip[-1] and e in ('goblin','wolf','shieldBandit','armoredBandit')) or (s>16 and e in ERA1): grp['olu']=1
-                    if s>=4 and f>0.55 and not EN[e][2]: grp['elite']=max(1,round(c_each*0.15))
+                    if s>=4 and f>0.55 and not EN[e][2] and not (s>16 and e in ('fireImp','wolf')): grp['elite']=max(1,round(c_each*0.15))
                     g.append(grp)
                     delay+=c_each*EN[e][4]*0.55+2
             if artan>0:
@@ -188,12 +198,19 @@ def uret(KAL=KAL):
     # zorluk katsayısı düşmanı çoğaltır ama kazanılan altını çoğaltmaz: her dalga k=1'deki altını verir
     out=_uret(KAL); taban=_uret({})
     for s_ in out:
+        # 6'nın üstündeki katsayı düşman sayısına değil, kıt altına dönüşür (düşman artışı orada doyuyor)
+        kit=min(1.0,6.0/KAL.get(s_,1.0))
+        # 6'nın üstü: düşman sayısı doyduğu için canları ve (biraz) altın kıtlığı artar
+        if kit<1:
+            out[s_]['gold']=round(out[s_]['gold']*kit**0.3/10)*10
+            for wk in out[s_]['waves']: wk['hpK']=round(wk['hpK']*(1/kit)**0.85,3)
+        kit=kit**0.5
         for wk,wb in zip(out[s_]['waves'], taban[s_]['waves']):
             gk,gb=_altin(wk),_altin(wb)
-            if gk>gb>0:
-                f=round(gb/gk,3)
+            f=(gb/gk if gk>gb>0 else 1.0)*kit
+            if f<0.999:
                 for g in wk['groups']:
-                    if not g.get('boss'): g['altin']=f
+                    if not g.get('boss'): g['altin']=round(f,3)
     return out
 if __name__=='__main__':
     out=uret()
