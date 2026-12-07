@@ -17,3 +17,9 @@ Yöntem: temiz kayıtla oyun açılır, gerçek dokunuşlarla ilerlenir, her an 
 
 ## Sıradaki
 İlk savaş öğreticisi, ilk zafer, sonuç ekranı, harita rehberi, brifing, kule menüleri, yükseltme, büyüler, yenilgi, 2. bölüm… sonuna kadar.
+
+## 7 Aralık öğleden sonra (kullanıcı bildirimleri dahil)
+6. Yenilgi ekranı: son satır düğmelerin altına giriyordu, öneri satırı çerçeveye taşıyordu → içerik kendi kabında; taşarsa alışkanlık satırı düşer, gerekirse kap hafif küçülür; satır genişliği 880.
+7. Savaş ekranı sağ-sol kenarları: büyütülmüş koyu kopya keskin bir çizgiyle bitiyordu → harita kenarı aynalanarak devam ediyor (ek yeri birebir), dışa doğru yumuşakça kararıyor.
+8. 4. harita (köprülü dere): kullanıcının videosu ile dere akıyor (maske yalnız dereyi seçer; kale/yuvalar ressam görseli). 6. bölüm ve dönüşleri.
+9. İlk bölüm: savaştan önce iki kule kartı üst üste açılıyordu → öğretici kuleleri kendi gösteriyor; öğretici eli artık açık halkada Gözcü Kulesi düğmesini gösteriyor; öğretici kutusu kule bilgi şeridinin üstüne binmiyor.
