@@ -3,6 +3,16 @@
 Yol haritası (Whiteboard): https://claude.ai/artifact/VhP2DuSAih3WNgiZGAkK5m
 Her iş `araclar/TESLIM_KONTROLU.md` ile teslim edilir. Kullanıcı "asla durma, bitene kadar" dedi.
 
+## Durum (7 Aralık sabah) — kaynakta hazır, YAYINLANMADI (kalibrasyon bitince hepsi birden)
+- Okçu %25, Ejder Ocağı %20 + alan daraldı; dalga üreteci v2 (rol/kalıp, 2. çağda ölü 1. çağ düşmanları, can çarpanı ≤2.4, fazla bütçe ağır birliğe, k ile altın artmaz: grup 'altin')
+- Yıldız 3+Kahramanca+Demir, Demir yasakları, Kahramanca ganimet; kahraman uzmanlıkları (KAHRAMAN_UZMAN, heroKule, kuleBedel)
+- Brifing: bolumTehdit + önerilen kahraman halkası/satırı; yenilgi raporu; teselli hazinesi
+- Kamera tam harita + kenar karartma; kale darbe efekti; Simyacı 1 kayma; konuşma yalnız ilk deneme
+- Öğretici metinleri kısaldı; harita rehberi her zafer 1 sistem (z1..z7)
+- gizlilik.html (ILETISIM_EPOSTASI kullanıcıdan)
+- Kalibrasyon: /tmp/tst/kal.py (STRAT=dengeli), sonuç kal7_*.json → araclar/denge_k.json yaz, sefer_dalga.py çalıştır, uzmanla tüm bölümleri doğrula
+- Sonra: UI kalite turu (KALITE_STANDARDI) ekran ekran: Kahraman kartları (yazı kutuda küçülüyor), Geliştir, Şan Salonu 4 sekme, Çanta, Hazinedar, Karşı Saldırı, Brifing, sonuç ekranı, kule bilgi kartı
+
 ## Aşama 1 · Oyun dengesi (şimdi)
 1. [sürüyor] Test oyuncusu: /tmp/tst (kayboldu ise yeniden yaz) — tarayıcıda Battle başlat, g.loop durdur,
    g.scene.render/renderer pre/postRender boşa, g.step(t,50) ile hızlı ilerlet; b.ikinciSans=true; duraklamayı aç.

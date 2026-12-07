@@ -38,10 +38,41 @@ S = {
  29:('tanitim',14,['ram'],[],None), 30:('tanitim',15,['boneGiant'],[],None), 31:('savunma',15,[],[],'akin'),
  32:('gerial',16,[],[(8,'kemikDevAta','sampiyon'),(16,'kemikKral','kinli')],None),
 }
+# düşman rolleri: her dalga bir "soru" sorar; doğru kule karşılığı olmadan geçilmez
+ROL = {
+ 'suru':  ['goblin','wolf','skeleton','fireImp'],
+ 'zirh':  ['shieldBandit','armoredBandit','varholKnight','ram'],
+ 'direnc':['swampSlime','goblinShaman','necromancer','runeGuard'],
+ 'hava':  ['raven','gargoyle'],
+ 'destek':['goblinShaman','shieldBandit','necromancer','runeGuard'],
+ 'tank':  ['swampSlime','iceTroll','boneGiant','varholKnight'],
+ 'gecilmez':['ghost','ram'],
+}
+# dalga kalıpları: hangi rolleri, hangi sırayla (eskort: önde zırh, arkada destek)
+KALIP = {
+ 'suru':['suru'], 'zirh':['zirh'], 'direnc':['direnc'], 'hava':['hava'],
+ 'karma':['suru','zirh'], 'eskort':['zirh','destek'], 'kanat':['hava','suru'],
+ 'kuşatma':['tank','suru'], 'karsit':['zirh','direnc'], 'ruh':['gecilmez','direnc'],
+}
+# bölüm türüne göre kalıp dizisi (dalga sayısına yayılır); duvar bölümleri her soruyu birden sorar
+DIZI = {
+ 'tanitim':['yeni','yeni','tek','karma','yeni','karsit','eskort','karma','kanat','karsit'],
+ 'secim':  ['tek','karma','karsit','kanat','eskort','karma','karsit','kuşatma','eskort','ruh'],
+ 'dusen':  ['karma','karsit','eskort','kanat','kuşatma','karsit','eskort','ruh','karma','kanat'],
+ 'savunma':['karma','eskort','karsit','kanat','kuşatma','eskort','karsit','ruh','karma','kanat'],
+ 'gerial': ['karsit','karma','eskort','kanat','kuşatma','karsit','eskort','ruh','karma','kanat'],
+}
+try: KAL = {int(k):v for k,v in json.load(open(os.path.join(KOK,'araclar/denge_k.json'))).items()}
+except Exception: KAL = {}
+ERA1=['goblin','wolf','shieldBandit','armoredBandit','raven','goblinShaman','swampSlime']
 def havuz(s):
     p=[]
     for k in range(1 if s<=16 else 17, s+1):
         for e in S[k][2]:
+            if e not in p: p.append(e)
+    # 2. çağ: Varhol 1. çağın düşmanlarını ölü olarak diriltir; karşıt sorular için onlar da havuzda
+    if s>16:
+        for e in ERA1:
             if e not in p: p.append(e)
     return p
 def q_of(s): return 1+(s-1)*7/15 if s<=16 else 9+(s-17)*7/15
@@ -49,82 +80,126 @@ def peak(s):
     q=q_of(s); W=S[s][1]
     return ip(PEAK,q)*math.sqrt(W/ip(WOLD,q))
 def eff(e): h,a,*_=EN[e]; return h/(1-0.5*a)
-out={}
-for s in range(1,33):
-    rnd=random.Random(s*7919)
-    tur,W,yeni,boss,surp=S[s]; P=peak(s); pool=havuz(s)
-    bossW={d:(ad,dr) for d,ad,dr in boss}
-    waves=[]
-    for w in range(1,W+1):
-        f=(w-1)/max(1,W-1)
-        B=P*(0.32+0.68*f**1.35)
-        if s<=2: B=max(B,190)
-        # boss dalgasından sonraki dalga nefes aldırır
-        if (w-1) in bossW and w not in bossW: B*=0.7
-        g=[]; uyari=None
-        if w in bossW: B*=0.55
-        # dalga içeriği
-        if tur=='tanitim' and yeni and w<=max(1,W//3):
-            tip=[yeni[(w-1)%len(yeni)]]+([rnd.choice([x for x in pool if x not in yeni])] if w>1 and len(pool)>len(yeni) else [])
-        else:
-            n=1 if w==1 else (2 if f<0.5 else 3)
-            agir=[x for x in pool if EN[x][3]]; hafif=[x for x in pool if not EN[x][3]]
+def _uret(KAL=KAL):
+    out={}
+    for s in range(1,33):
+        rnd=random.Random(s*7919)
+        tur,W,yeni,boss,surp=S[s]; P=peak(s)*KAL.get(s,1.0); pool=havuz(s)
+        bossW={d:(ad,dr) for d,ad,dr in boss}
+        waves=[]
+        for w in range(1,W+1):
+            f=(w-1)/max(1,W-1)
+            B=P*(0.32+0.68*f**1.35)
+            if s<=2: B=max(B,190)
+            # boss dalgasından sonraki dalga nefes aldırır
+            if (w-1) in bossW and w not in bossW: B*=0.7
+            g=[]; uyari=None
+            if w in bossW: B*=0.55
+            # dalga içeriği: kalıp dizisinden bu dalganın sorusu
+            dz=DIZI[tur]; kal=dz[(w-1)%len(dz)] if w<W else ('karma' if tur in('tanitim',) else 'eskort')
             tip=[]
-            for i in range(n):
-                kaynak=agir if (f>0.4 and i==0 and agir) else (pool)
-                c=rnd.choice(kaynak)
-                if c not in tip: tip.append(c)
-            if yeni and f>0.3 and rnd.random()<0.6 and yeni[-1] not in tip: tip.append(yeni[-1])
-        # sürpriz dalgaları (bölümün 2/3'ünde)
-        sw=max(2,round(W*0.66))
-        if surp and w==sw:
-            uyari=surp
-            if surp=='zirhli': tip=['armoredBandit','shieldBandit']
-            elif surp=='kuzgun': tip=['raven']
-            elif surp=='gargoyle': tip=['gargoyle']
-            elif surp=='hayalet': tip=['ghost']
-        if surp=='akin' and f>=0.6: uyari=uyari or ('akin' if w==W else None)
-        hpK=1+0.025*(w-1)+(0.08 if s>16 else 0.05)*f
-        olu = surp=='olu' and w>=2
-        if olu:
-            tip=[rnd.choice(['goblin','wolf','shieldBandit','armoredBandit']) ,rnd.choice(pool)]
-            if w==sw: uyari='olu'
-        # 2. çağ: Varhol ölüleri diriltir; 1. çağ düşmanları az sayıda, ölü hâlde katılır
-        oluEk = s>16 and not olu and w>1 and rnd.random()<0.45 and len(tip)<3
-        if oluEk: tip.append(rnd.choice(['goblin','wolf','shieldBandit','armoredBandit']))
-        tip=list(dict.fromkeys(tip))
-        # bütçeyi türlere böl
-        pay=[1.0]*len(tip)
-        if len(tip)>1: pay=[0.55]+[0.45/(len(tip)-1)]*(len(tip)-1)
-        delay=0
-        for e,p in zip(tip,pay):
-            ust=max(8,round(34/len(tip)))
-            c=max(2,round(B*p/(eff(e)*hpK)))
-            if c>ust:
-                k=c/ust; c=ust
-            else: k=1
-            grp={'enemy':e,'count':c,'interval':round(EN[e][4]*(0.85 if f>0.6 else 1),2),'delay':round(delay,1)}
-            if k>1: grp['hp']=round(k,2)
-            if olu or (oluEk and e==tip[-1] and e in ('goblin','wolf','shieldBandit','armoredBandit')): grp['olu']=1
-            if s>=4 and f>0.55 and not EN[e][2]: grp['elite']=max(1,round(c*0.15))
-            g.append(grp)
-            delay+=c*EN[e][4]*0.55+2
-        if w in bossW:
-            ad,dr=bossW[w]
-            bg={'enemy':ad,'count':1,'interval':1,'delay':round(delay+1,1),'boss':dr}
-            g.append(bg); uyari=uyari or ('boss2' if dr in('kacar','cekilir') and len(bossW)>1 and w==W else None)
-        wv={'groups':g,'hpK':round(hpK,3)}
-        if uyari: wv['uyari']=uyari
-        if surp=='kuzgun' or surp=='hayalet':
-            if w==sw+1: wv['pusu']=1
-        if surp=='akin' and f>=0.6: wv['akin']=1
-        waves.append(wv)
-    out[s]={'gold':round(ip(GOLD,q_of(s))/10)*10,'waves':waves}
-js='// SEFER-DALGA-BAS (araclar/sefer_dalga.py üretir, elle düzenleme)\nvar SEFER_DALGA = '+json.dumps(out,separators=(',',':'))+';\n// SEFER-DALGA-SON'
-p=os.path.join(KOK,'kaynak/oyun.js'); src=open(p,encoding='utf-8').read()
-if '// SEFER-DALGA-BAS' in src: src=re.sub(r'// SEFER-DALGA-BAS.*?// SEFER-DALGA-SON',lambda m:js,src,flags=re.S)
-else: src=src.replace('var ce = [',js+'\nvar ce = [',1)
-open(p,'w',encoding='utf-8').write(src)
+            if kal=='yeni' and yeni:
+                tip=[yeni[(w-1)%len(yeni)]]
+            elif kal=='tek':
+                tip=[rnd.choice(pool)]
+            else:
+                if kal=='yeni': kal='karma'
+                roller=KALIP.get(kal,['suru'])
+                for r in roller:
+                    aday=[x for x in ROL[r] if x in pool]
+                    if not aday: aday=[x for x in pool]
+                    # yeni düşmanı öne çıkar
+                    ny=[x for x in aday if x in yeni]
+                    c=ny[0] if ny and rnd.random()<0.6 else rnd.choice(aday)
+                    if c not in tip: tip.append(c)
+                # duvar ve son dalgalar: bir soru daha
+                if (tur in('dusen','gerial') or w==W) and f>0.5:
+                    ek=[x for x in pool if x not in tip]
+                    if ek: tip.append(rnd.choice(ek))
+            # sürpriz dalgaları (bölümün 2/3'ünde)
+            sw=max(2,round(W*0.66))
+            if surp and w==sw:
+                uyari=surp
+                if surp=='zirhli': tip=['armoredBandit','shieldBandit']
+                elif surp=='kuzgun': tip=['raven']
+                elif surp=='gargoyle': tip=['gargoyle']
+                elif surp=='hayalet': tip=['ghost']
+            if surp=='akin' and f>=0.6: uyari=uyari or ('akin' if w==W else None)
+            hpK=1+0.025*(w-1)+(0.08 if s>16 else 0.05)*f
+            olu = surp=='olu' and w>=2
+            if olu:
+                tip=[rnd.choice(['goblin','wolf','shieldBandit','armoredBandit']) ,rnd.choice(pool)]
+                if w==sw: uyari='olu'
+            # 2. çağ: Varhol ölüleri diriltir; 1. çağ düşmanları az sayıda, ölü hâlde katılır
+            oluEk = s>16 and not olu and w>1 and rnd.random()<0.45 and len(tip)<3
+            if oluEk: tip.append(rnd.choice(['goblin','wolf','shieldBandit','armoredBandit']))
+            tip=list(dict.fromkeys(tip))
+            # bütçeyi türlere böl
+            pay=[1.0]*len(tip)
+            if len(tip)>1: pay=[0.55]+[0.45/(len(tip)-1)]*(len(tip)-1)
+            delay=0
+            # bütçe türlere bölünür; bir grup en çok 40 birim. Fazlası aynı türden ek gruplara gider (kayıp yok),
+            # dalga başına ~120 birimi geçince can çarpanı (en çok 2.4) ve ağır birlik devreye girer
+            birim=[(e, B*p/(eff(e)*hpK)) for e,p in zip(tip,pay)]
+            topU=sum(u for _,u in birim)
+            hpm=1.0
+            if topU>120: hpm=min(2.4, topU/120)
+            artan=0.0
+            for e,u in birim:
+                u/=hpm
+                ng=max(1,math.ceil(u/40))
+                if ng>3: artan+=(u-120)*hpm*eff(e)*hpK; u=120; ng=3
+                c_each=max(2,round(u/ng))
+                for gi in range(ng):
+                    grp={'enemy':e,'count':c_each,'interval':round(EN[e][4]*(0.85 if f>0.6 else 1),2),'delay':round(delay,1)}
+                    if hpm>1.01: grp['hp']=round(hpm,2)
+                    if olu or (oluEk and e==tip[-1] and e in ('goblin','wolf','shieldBandit','armoredBandit')) or (s>16 and e in ERA1): grp['olu']=1
+                    if s>=4 and f>0.55 and not EN[e][2]: grp['elite']=max(1,round(c_each*0.15))
+                    g.append(grp)
+                    delay+=c_each*EN[e][4]*0.55+2
+            if artan>0:
+                agir=sorted([x for x in pool if x not in tip], key=lambda x:-EN[x][0]) or sorted(tip,key=lambda x:-EN[x][0])
+                e=agir[0]; c=max(2,round(artan/(eff(e)*hpK))); k=1
+                if c>30: k=min(2.4,c/30); c=30
+                grp={'enemy':e,'count':c,'interval':round(EN[e][4]*0.9,2),'delay':round(delay,1)}
+                if k>1: grp['hp']=round(k,2)
+                if s>16 and e in ERA1: grp['olu']=1
+                if s>=4 and not EN[e][2]: grp['elite']=max(1,round(c*0.15))
+                g.append(grp); delay+=c*EN[e][4]*0.55+2
+            if w in bossW:
+                ad,dr=bossW[w]
+                bg={'enemy':ad,'count':1,'interval':1,'delay':round(delay+1,1),'boss':dr}
+                g.append(bg); uyari=uyari or ('boss2' if dr in('kacar','cekilir') and len(bossW)>1 and w==W else None)
+            wv={'groups':g,'hpK':round(hpK,3)}
+            if uyari: wv['uyari']=uyari
+            if surp=='kuzgun' or surp=='hayalet':
+                if w==sw+1: wv['pusu']=1
+            if surp=='akin' and f>=0.6: wv['akin']=1
+            waves.append(wv)
+        out[s]={'gold':round(ip(GOLD,q_of(s))/10)*10,'waves':waves}
+
+    return out
+
 GOLDK={'goblin':6,'wolf':5,'shieldBandit':12,'armoredBandit':16,'raven':7,'goblinShaman':14,'swampSlime':18,'skeleton':6,'fireImp':7,'gargoyle':13,'varholKnight':30,'ghost':9,'necromancer':16,'runeGuard':22,'iceTroll':30,'ram':40,'boneGiant':55}
-for s in range(1,33):
-    w=out[s]['waves']; print(sum(GOLDK.get(g['enemy'],0)*g['count'] for x in w for g in x['groups']),s,S[s][0],out[s]['gold'],len(w),[sum(g['count'] for g in x['groups']) for x in w])
+def _altin(w): return sum(GOLDK.get(g['enemy'],0)*g['count'] for g in w['groups'] if not g.get('boss'))
+def uret(KAL=KAL):
+    # zorluk katsayısı düşmanı çoğaltır ama kazanılan altını çoğaltmaz: her dalga k=1'deki altını verir
+    out=_uret(KAL); taban=_uret({})
+    for s_ in out:
+        for wk,wb in zip(out[s_]['waves'], taban[s_]['waves']):
+            gk,gb=_altin(wk),_altin(wb)
+            if gk>gb>0:
+                f=round(gb/gk,3)
+                for g in wk['groups']:
+                    if not g.get('boss'): g['altin']=f
+    return out
+if __name__=='__main__':
+    out=uret()
+    js='// SEFER-DALGA-BAS (araclar/sefer_dalga.py üretir, elle düzenleme)\nvar SEFER_DALGA = '+json.dumps(out,separators=(',',':'))+';\n// SEFER-DALGA-SON'
+    p=os.path.join(KOK,'kaynak/oyun.js'); src=open(p,encoding='utf-8').read()
+    if '// SEFER-DALGA-BAS' in src: src=re.sub(r'// SEFER-DALGA-BAS.*?// SEFER-DALGA-SON',lambda m:js,src,flags=re.S)
+    else: src=src.replace('var ce = [',js+'\nvar ce = [',1)
+    open(p,'w',encoding='utf-8').write(src)
+    GOLDK={'goblin':6,'wolf':5,'shieldBandit':12,'armoredBandit':16,'raven':7,'goblinShaman':14,'swampSlime':18,'skeleton':6,'fireImp':7,'gargoyle':13,'varholKnight':30,'ghost':9,'necromancer':16,'runeGuard':22,'iceTroll':30,'ram':40,'boneGiant':55}
+    for s in range(1,33):
+        w=out[s]['waves']; print(sum(GOLDK.get(g['enemy'],0)*g['count'] for x in w for g in x['groups']),s,S[s][0],out[s]['gold'],len(w),[sum(g['count'] for g in x['groups']) for x in w])
