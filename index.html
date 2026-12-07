@@ -20144,8 +20144,34 @@ class Rs extends Phaser.Scene {
     let ust = this.stage.sonsuz ? Math.max(1, ...ce.filter((c) => (P().bestStars[c.id] ?? 0) > 0).map((c) => c.id + 1)) : this.stage.id;
     return Object.keys(oe).filter((e) => oe[e].implemented && oe[e].unlockStage <= ust && !yasak.includes(e));
   }
+  // inşa noktasına dokunma: taş yuva hafifçe çöker ve kalkar, zeminde altın halka yayılır, birkaç kıvılcım yükselir
+  insaDokun(e) {
+    let s = this.stage.buildSpots[e],
+      im = this.spotImgs[e],
+      x = s.x,
+      y = s.y + 22;
+    if (im?.visible) {
+      let sx = (im.kokSx ??= im.scaleX),
+        sy = (im.kokSy ??= im.scaleY);
+      (this.tweens.killTweensOf(im), im.setScale(sx, sy), this.tweens.add({ targets: im, scaleX: sx * 1.07, scaleY: sy * 0.88, duration: 80, yoyo: !0, ease: "Quad.Out" }));
+    }
+    if (!this.fx.efx("efx_insa_dokunma", x, y, 300, { max: 2, depth: s.y - 30 })) {
+      for (let [r, k, gec] of [[70, 6, 0], [46, 3, 90]]) {
+        let h = this.add.ellipse(x, y, r * 2, r, 0, 0).setStrokeStyle(k, 16762960, 0.95).setBlendMode(Phaser.BlendModes.ADD).setDepth(s.y - 30).setAlpha(0);
+        this.tweens.add({ targets: h, alpha: 1, delay: gec, duration: 60, onComplete: () => this.tweens.add({ targets: h, scale: 1.9, alpha: 0, duration: 420, ease: "Cubic.Out", onComplete: () => h.destroy() }) });
+      }
+      let pr = this.add.image(x, y, "parcacik").setTint(16766080).setBlendMode(Phaser.BlendModes.ADD).setDepth(s.y - 31).setScale(6, 3).setAlpha(0.6);
+      this.tweens.add({ targets: pr, scaleX: 10, scaleY: 5, alpha: 0, duration: 360, onComplete: () => pr.destroy() });
+    }
+    for (let i = 0; i < 6; i++) {
+      let a = (i / 6) * Math.PI * 2,
+        k = this.add.image(x + Math.cos(a) * 60, y + Math.sin(a) * 28, "kivilcim").setTint(16766080).setBlendMode(Phaser.BlendModes.ADD).setDepth(s.y + 5).setScale(0.8);
+      this.tweens.add({ targets: k, y: k.y - 40 - Math.random() * 30, alpha: 0, scale: 0.3, duration: 520 + Math.random() * 200, ease: "Sine.Out", onComplete: () => k.destroy() });
+    }
+  }
   openBuildMenu(e, t = null) {
     this.closeMenu();
+    this.insaDokun(e);
     let s = this.stage.buildSpots[e];
     ((this.menuTarget = { kind: "spot", index: e }), (this.pendingBuild = t));
     let a = this.availableTowers().filter((n) => (this.stage.mineSpots.includes(e) ? n === "mine" : n !== "mine")),
