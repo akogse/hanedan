@@ -46,3 +46,6 @@ Her iş `araclar/TESLIM_KONTROLU.md` ile teslim edilir. Kullanıcı "asla durma,
   Sonra savaşta kale_buyuk sprite: kapı yolun ucuna (origin ~0.30,0.78), havaya göre sürüm, can <%66 hasar_hafif, <%33 hasar; kaleYangin odakları sprite kulelerine; castleInBg=false.
 - İKİNCİ PAKET: kale_buyuk_hasar_hafif, ikon_etkinlik (kod hazır), magaza_kapak, ana_sahne/ana_on/ana_sis/ana_kuzgun/ikon_dil/ana_kurdele/logo_seffaf (ana ekran kodu hazır, eksikte yükleme resmine düşer).
 - Ana ekran yapıldı (Opening.anaSahne/anaBilgi). Yeni görseller zt'ye eklenmeli (assets/*.webp).
+- YAPILDI (yayında 007fde6): kalesiz haritalar birleştirildi (yedekler /tmp/harita_yedek), kale_buyuk + gece/kis/firtina/hasar; canlı harita maskelerinde kale bölgesi kapatıldı; 8 yeni başarım (simgeler gelince otomatik), başarım sayfalama.
+- Bekleyen görseller: Ikinci_Paket_Birlesik (22 görsel). Gelince: assets'e webp, zt'ye ekle (kale_buyuk_hasar_hafif, ikon_etkinlik, ana_*, ikon_dil, logo_seffaf, basarim_*, elmas_paket_1..4 → mağaza paket kartına bağla).
+- Kızıl Ay haritası (harita_kizilay_tam) hâlâ boyalı kaleli; kod orada eski kaleyi kullanıyor.
