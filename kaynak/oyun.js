@@ -13487,6 +13487,7 @@ class _s extends Phaser.Scene {
     }
     for (let n of ce) this.stageNode(n);
     if (kizilAyAcik()) this.stageNode(kizilAyBolum());
+    this.ilerlemeYolu();
     if (!t) this.fogEra(1);
     // haritanın sağ ucu: sisli karanlığa kararır (3. çağ henüz yok)
     let kz = this.add.graphics();
@@ -13640,6 +13641,50 @@ class _s extends Phaser.Scene {
       i.add(u),
       i.add(de(this.add.image(n - 60, o + 76, "ikon_yildiz"), "ikon_yildiz", 0.7)),
       i.add(this.add.text(n - 30, o + 76, h + " / " + d, Z(30, "#e8c87a", 5)).setOrigin(0, 0.5)));
+  }
+  // bölümler arası ilerleme izi: oynama sırasıyla düğümleri bağlar; geçilen yol altın ve parlak, sıradakine giden yol ışık akar, kilitliler sönük
+  ilerlemeYolu() {
+    let W = this.world,
+      sira = [...this.nodes.entries()].filter(([id]) => id <= 32).sort((a, b) => a[0] - b[0]);
+    if (sira.length < 2) return;
+    let ilk = Math.min(...sira.map(([, n]) => W.getIndex(n))),
+      g = this.add.graphics(),
+      akis = [];
+    W.addAt(g, ilk);
+    for (let k = 0; k < sira.length - 1; k++) {
+      let [aId, A] = sira[k],
+        [bId, B] = sira[k + 1],
+        bAcik = At(bId) && (ce.find((c) => c.id === bId)?.playable ?? !0),
+        bGecti = (P().bestStars[bId] ?? 0) > 0,
+        nk = xa({ x: A.x, y: A.y }, { x: B.x, y: B.y }, k, 2.2),
+        bos = 74 * (A.taban ?? 1);
+      nk = nk.filter((q) => Math.hypot(q.x - A.x, q.y - A.y) > bos + 6 && Math.hypot(q.x - B.x, q.y - B.y) > 74 * (B.taban ?? 1) + 6 && !(Math.abs(q.x - A.x) < 120 && q.y - A.y > 30 && q.y - A.y < 110) && !(Math.abs(q.x - B.x) < 120 && q.y - B.y > 30 && q.y - B.y < 110));
+      nk.forEach((q, i) => {
+        if (bGecti) {
+          (g.fillStyle(0, 0.4), g.fillCircle(q.x + 2, q.y + 3.5, 11), g.fillStyle(7228950, 1), g.fillCircle(q.x, q.y, 11), g.fillStyle(13081150, 1), g.fillCircle(q.x, q.y, 9), g.fillStyle(16770720, 1), g.fillCircle(q.x - 2, q.y - 2.5, 4));
+        } else if (bAcik) {
+          (g.fillStyle(0, 0.4), g.fillCircle(q.x + 2, q.y + 3.5, 10), g.fillStyle(5913896, 1), g.fillCircle(q.x, q.y, 10), g.fillStyle(9071402, 1), g.fillCircle(q.x, q.y, 8));
+          let ip = this.add.image(q.x, q.y, "parcacik").setTint(16766080).setBlendMode(Phaser.BlendModes.ADD).setScale(3).setAlpha(0);
+          (W.addAt(ip, ilk + 1), akis.push({ ip, f: i / nk.length }));
+        } else (g.fillStyle(0, 0.35), g.fillCircle(q.x + 1.5, q.y + 2.5, 7.5), g.fillStyle(3815994, 0.85), g.fillCircle(q.x, q.y, 7), g.fillStyle(6052956, 0.6), g.fillCircle(q.x - 1, q.y - 1.5, 3));
+      });
+    }
+    // sıradaki bölüme akan ışık: noktalar sırayla yanıp söner (yol oraya gidiyor hissi)
+    if (akis.length) {
+      let c = { t: 0 };
+      this.tweens.add({
+        targets: c,
+        t: 1,
+        duration: 1600,
+        repeat: -1,
+        onUpdate: () => {
+          for (let a of akis) {
+            let d = (((c.t - a.f) % 1) + 1) % 1;
+            a.ip.setAlpha(d < 0.25 ? Math.sin((d / 0.25) * Math.PI) * 0.95 : 0);
+          }
+        },
+      });
+    }
   }
   stageNode(e) {
     let t = this.world,
@@ -14108,7 +14153,20 @@ class _s extends Phaser.Scene {
       let _ = this.add.image(kx, 72, "hud_kaynak_plakasi").setDepth(60.5);
       _.setDisplaySize(kp, (kp * _.height) / _.width);
     }
-    (wt(C(this, kx - kp / 2 + kp * 0.24, 72, "ikon_tac", 1), 62).setDepth(61),
+    // plakanın yuvarlak yuvasında seçili kahramanın portresi (taç yerine): krallığın yüzü komutanın kahramanı
+    let pk = "kahraman_" + (e.hero || "aldric") + "_portre",
+      px = kx - kp / 2 + kp * 0.24;
+    if (this.textures.exists(pk)) {
+      let pr = this.add.image(px, 72, pk).setDepth(61),
+        R = 37;
+      let fo = xt[pk]?.focus ?? { x: 0.5, y: 0.4, span: 0.6 };
+      pr.setOrigin(fo.x, fo.y).setScale((R * 2.1) / (fo.span * Math.min(pr.width, pr.height)));
+      let mk = this.make.graphics({}, !1);
+      (mk.fillStyle(16777215), mk.fillCircle(px, 72, R), pr.setMask(mk.createGeometryMask()));
+      let hl = this.add.graphics().setDepth(61.1);
+      (hl.lineStyle(3, 13081150, 1), hl.strokeCircle(px, 72, R + 1));
+    } else wt(C(this, px, 72, "ikon_tac", 1), 62).setDepth(61);
+    (0,
       this.add
         .text(kx - kp / 2 + kp * 0.4, 70, G(e.kingdom || m("intro.kingdomDefault")), { fontFamily: D, fontStyle: "700", fontSize: "32px", color: "#f4dc90" })
         .setOrigin(0, 0.5)
