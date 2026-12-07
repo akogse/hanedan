@@ -2903,11 +2903,11 @@ var $t = {
   "branch.quakeRune": "Sarsıntı Rünü",
   "branch.quakeRune.desc": "Kulelere +%30 hasar; her 4 sn'de yeri sarsar: hasar ve yavaşlatma.",
   "enemy.goblin": "Goblin Piyade",
-  "enemy.goblin.desc": "Temel düşman. Kalabalık gelir.",
+  "enemy.goblin.desc": "Temel düşman, kalabalık gelir. Alan hasarı (Ejder Ocağı) sürüleri temizler.",
   "enemy.wolf": "Kurt",
-  "enemy.wolf.desc": "Çok hızlı, canı az.",
+  "enemy.wolf.desc": "Çok hızlı, canı az. Ayaz yavaşlatır, Kışla durdurur.",
   "enemy.shieldBandit": "Kalkanlı Haydut",
-  "enemy.shieldBandit.desc": "Fiziksel hasara dirençli. Önündeki düşmanları kalkanıyla korur.",
+  "enemy.shieldBandit.desc": "Kalkanı okları yutar, yanındakileri de korur. Büyü kuleleri kalkanı aşar.",
   "enemy.goblinChief": "Goblin Şefi",
   "enemy.goblinChief.desc": "Boss. Yardımına goblinler çağırır.",
   "enemy.alphaWolf": "Ulu Kurt",
@@ -3008,7 +3008,7 @@ var $t = {
   "gan.yuvaBos": "Boş",
   "guc.k.ganimet": "Ganimetler",
   "hero.thorgar.passive": "Demirci: Balista ve Rün Taşı %20 daha güçlü, kuleler %10 ucuz. Büyüye dirençlilere karşı.",
-  "hero.thorgar.passiveK": "Demirci · kuleler %10 ucuz",
+  "hero.thorgar.passiveK": "Demirci · büyüye dirençlilere karşı",
   "kat.kilit": "{n}. bölümde katılır",
   "kat.ust": "Saflarına katıldı",
   "kat.dugme": "Hoş geldin",
@@ -3531,6 +3531,32 @@ var $t = {
   "bonus.baslik": "Krallık bonusları",
   "bonus.kapali": "{yer} düştü: bonusu kapalı",
   "map.donus": "Dönüş",
+  "etk.baslik": "Etkinlikler",
+  "etk.alt": "Her biri günde bir kez. Ödüller seferde işe yarar.",
+  "etk.ors": "Demirci Örsü",
+  "etk.ors.d": "Thorgar'la demir döv: işaret altın bölgedeyken vur.",
+  "etk.ors.odul": "Demir tozu",
+  "etk.ors.ipucu": "İşaret altındayken dokun!",
+  "etk.ors.say": "Vuruş {v}/5 · Puan {p}",
+  "etk.ors.son": "Örs soğudu. {p} puan.",
+  "etk.okcu": "Okçu Talimi",
+  "etk.okcu.d": "Sarya'yla talim: 30 saniyede hedeflere dokun.",
+  "etk.okcu.odul": "Hazine",
+  "etk.okcu.say": "{s} sn · {p} isabet",
+  "etk.okcu.son": "Talim bitti. {p} isabet.",
+  "etk.mahzen": "Hazine Mahzeni",
+  "etk.mahzen.d": "Eş kartları bul; hepsini bulana elmas.",
+  "etk.mahzen.odul": "Hazine, elmas",
+  "etk.mahzen.say": "Hak {h} · Bulunan {b}/{t}",
+  "etk.mahzen.son": "{b} eş buldun.",
+  "etk.oyna": "Oyna",
+  "etk.yarin": "Yarın yine",
+  "etk.tamam": "Tamam",
+  "etk.bos": "Bu sefer eli boş.",
+  "etk.mukemmel": "Kusursuz!",
+  "etk.iyi": "İyi",
+  "etk.iska": "Iska",
+  "map.events": "Etkinlikler",
   "tk.baslik": "Takviyeler",
   "brf.oneri": "ÖNERİLEN",
   "brf.uygun": "Bu bölüme uygun: {t} çok.",
@@ -3853,9 +3879,9 @@ var $t = {
   "enemy.skeleton": "İskelet Asker",
   "enemy.skeleton.desc": "Ateşle yakılmadıkça öldükten sonra bir kez yeniden kalkar.",
   "enemy.fireImp": "Ateş İblisi",
-  "enemy.fireImp.desc": "Çok hızlı. Ateşten etkilenmez.",
+  "enemy.fireImp.desc": "Çok hızlı, ateşten etkilenmez. Ayaz ve Fırtına iş görür.",
   "enemy.ghost": "Hayalet",
-  "enemy.ghost.desc": "Fiziksel saldırılar zor işler; askerlerin içinden geçip gider.",
+  "enemy.ghost.desc": "Fiziksel saldırılar zor işler; askerlerin içinden geçer. Büyü kuleleri vurur.",
   "enemy.gargoyle": "Gargoyle",
   "enemy.gargoyle.desc": "Uçan taş canavar. Zırhı kalın; yalnız havaya vuran kuleler yetişir.",
   "enemy.necromancer": "Ölü Büyücü",
@@ -3863,11 +3889,11 @@ var $t = {
   "enemy.iceTroll": "Buz Trolü",
   "enemy.iceTroll.desc": "Yaraları kendiliğinden kapanır; ateş ya da yakın dövüş bunu durdurur. Buzdan etkilenmez.",
   "enemy.runeGuard": "Rünlü Muhafız",
-  "enemy.runeGuard.desc": "Büyüye çok dayanıklı; rün kalkanıyla yakınındakileri korur.",
+  "enemy.runeGuard.desc": "Büyüye çok dayanıklı; rün kalkanıyla yakınındakileri korur. Gözcü ve Balista iş görür.",
   "enemy.varholKnight": "Varhol Şövalyesi",
-  "enemy.varholKnight.desc": "Ağır zırhlı ölü şövalye. Askerleri hızla biçer.",
+  "enemy.varholKnight.desc": "Ağır zırhlı ölü şövalye, askerleri hızla biçer. Büyü kuleleri zırhı deler.",
   "enemy.ram": "Koçbaşı",
-  "enemy.ram.desc": "Askerlerle durdurulamaz. Kapıya ulaşırsa 5 can götürür.",
+  "enemy.ram.desc": "Askerlerle durdurulamaz; kapıya ulaşırsa 5 can götürür. Kuleleri son yola yığ.",
   "enemy.boneGiant": "Kemik Dev",
   "enemy.boneGiant.desc": "Devasa ve dayanıklı. Ölünce içinden 3 iskelet dökülür.",
   "enemy.iskar": "Iskar",
@@ -3893,7 +3919,7 @@ var $t = {
   "mech.phase": "Kemik Kral öfkeleniyor!",
   "map.eraLocked": "II. Çağ için {n} yıldız gerekli.",
   "enemy.armoredBandit": "Zırhlı Haydut",
-  "enemy.armoredBandit.desc": "Ağır zırhlı ve dayanıklı. Fiziksel hasarın yarısını yutar; balista ve büyü işe yarar.",
+  "enemy.armoredBandit.desc": "Ağır zırh fiziksel hasarın yarısını yutar. Büyü kuleleri zırhı deler; Simyacı zırhı eritir.",
   "hud.income": "Gelir",
   "tut.mine": "Altın işaretler maden yeri. Maden dalga sürerken altın üretir: erken kur.",
   "enemy.raven": "Kara Kuzgun",
@@ -3902,7 +3928,7 @@ var $t = {
   "enemy.goblinShaman": "Goblin Şaman",
   "enemy.goblinShaman.desc": "Birkaç saniyede bir çevresindeki düşmanları iyileştirir. Önce onu indir.",
   "enemy.swampSlime": "Bataklık Balçığı",
-  "enemy.swampSlime.desc": "Yavaş ve dayanıklı, büyüye dirençli. Ölünce iki küçük balçığa bölünür.",
+  "enemy.swampSlime.desc": "Yavaş, dayanıklı ve büyüye dirençli. Gözcü, Balista ve askerler iş görür. Ölünce ikiye bölünür.",
   "enemy.slimeling": "Küçük Balçık",
   "enemy.slimeling.desc": "Bataklık Balçığı'ndan kopan parça.",
   "enemy.garrik": "Garrik Redclaw",
@@ -4104,11 +4130,11 @@ var Ls = {
   "branch.quakeRune": "Quake Rune",
   "branch.quakeRune.desc": "Towers get +30% damage; every 4 s the ground shakes: damage and slow.",
   "enemy.goblin": "Goblin Spearman",
-  "enemy.goblin.desc": "Basic enemy. Comes in numbers.",
+  "enemy.goblin.desc": "Basic foe that comes in crowds. Area damage (Dragon Forge) clears swarms.",
   "enemy.wolf": "Wolf",
-  "enemy.wolf.desc": "Very fast, low health.",
+  "enemy.wolf.desc": "Very fast, little health. Frost slows them, the Barracks stops them.",
   "enemy.shieldBandit": "Shield Bandit",
-  "enemy.shieldBandit.desc": "Resists physical damage. Shields the enemies in front of it.",
+  "enemy.shieldBandit.desc": "Its shield swallows arrows and guards its neighbours. Magic towers get past it.",
   "enemy.goblinChief": "Goblin Chief",
   "enemy.goblinChief.desc": "Boss. Calls goblins to his side.",
   "enemy.alphaWolf": "Great Wolf",
@@ -4209,7 +4235,7 @@ var Ls = {
   "gan.yuvaBos": "Empty",
   "guc.k.ganimet": "Loot",
   "hero.thorgar.passive": "Smith: Ballista and Rune Stone are 20% stronger; towers cost 10% less. Against magic resistance.",
-  "hero.thorgar.passiveK": "Smith · towers 10% cheaper",
+  "hero.thorgar.passiveK": "Smith · against magic resistance",
   "kat.kilit": "Joins at stage {n}",
   "kat.ust": "Joins your banner",
   "kat.dugme": "Welcome",
@@ -4732,6 +4758,32 @@ var Ls = {
   "bonus.baslik": "Kingdom bonuses",
   "bonus.kapali": "{yer} has fallen: its bonus is off",
   "map.donus": "Return",
+  "etk.baslik": "Events",
+  "etk.alt": "Each once a day. The rewards help on the campaign.",
+  "etk.ors": "Smith's Anvil",
+  "etk.ors.d": "Forge with Thorgar: strike when the marker is in the gold.",
+  "etk.ors.odul": "Iron dust",
+  "etk.ors.ipucu": "Tap when the marker is in the gold!",
+  "etk.ors.say": "Strike {v}/5 · Score {p}",
+  "etk.ors.son": "The anvil cools. {p} points.",
+  "etk.okcu": "Archery Drill",
+  "etk.okcu.d": "Train with Sarya: tap the targets in 30 seconds.",
+  "etk.okcu.odul": "Treasure",
+  "etk.okcu.say": "{s}s · {p} hits",
+  "etk.okcu.son": "Drill over. {p} hits.",
+  "etk.mahzen": "Treasure Vault",
+  "etk.mahzen.d": "Find the matching cards; find them all for diamonds.",
+  "etk.mahzen.odul": "Treasure, diamonds",
+  "etk.mahzen.say": "Tries {h} · Found {b}/{t}",
+  "etk.mahzen.son": "You found {b} pairs.",
+  "etk.oyna": "Play",
+  "etk.yarin": "Again tomorrow",
+  "etk.tamam": "Done",
+  "etk.bos": "Empty-handed this time.",
+  "etk.mukemmel": "Perfect!",
+  "etk.iyi": "Good",
+  "etk.iska": "Miss",
+  "map.events": "Events",
   "tk.baslik": "Boosts",
   "brf.oneri": "SUGGESTED",
   "brf.uygun": "A good fit: many {t} foes.",
@@ -5054,9 +5106,9 @@ var Ls = {
   "enemy.skeleton": "Skeleton Soldier",
   "enemy.skeleton.desc": "Rises once more after death unless it was burning.",
   "enemy.fireImp": "Fire Imp",
-  "enemy.fireImp.desc": "Very fast. Immune to fire.",
+  "enemy.fireImp.desc": "Very fast and immune to fire. Frost and Storm towers do the work.",
   "enemy.ghost": "Ghost",
-  "enemy.ghost.desc": "Takes little physical damage and passes through soldiers.",
+  "enemy.ghost.desc": "Physical attacks barely touch it; it walks through soldiers. Magic towers hit it.",
   "enemy.gargoyle": "Gargoyle",
   "enemy.gargoyle.desc": "A flying stone beast with thick armor. Only towers that hit air can reach it.",
   "enemy.necromancer": "Necromancer",
@@ -5064,11 +5116,11 @@ var Ls = {
   "enemy.iceTroll": "Ice Troll",
   "enemy.iceTroll.desc": "Its wounds close on their own unless it burns or is locked in melee. Immune to ice.",
   "enemy.runeGuard": "Rune Guard",
-  "enemy.runeGuard.desc": "Highly magic-resistant; its runes shield nearby allies.",
+  "enemy.runeGuard.desc": "Very resistant to magic; its rune shield guards those nearby. Watch Towers and ballistas do the work.",
   "enemy.varholKnight": "Varhol Knight",
-  "enemy.varholKnight.desc": "A heavily armored undead knight. Cuts down soldiers fast.",
+  "enemy.varholKnight.desc": "A heavily armoured undead knight that mows down soldiers. Magic towers pierce the armour.",
   "enemy.ram": "Battering Ram",
-  "enemy.ram.desc": "Cannot be blocked by soldiers. Costs 5 lives at the gate.",
+  "enemy.ram.desc": "Soldiers can't stop it; it takes 5 lives at the gate. Stack towers on the last stretch.",
   "enemy.boneGiant": "Bone Giant",
   "enemy.boneGiant.desc": "Huge and tough. Releases 3 skeletons when it dies.",
   "enemy.iskar": "Iskar",
@@ -5094,7 +5146,7 @@ var Ls = {
   "mech.phase": "The Bone King rages!",
   "map.eraLocked": "{n} stars are needed for Era II.",
   "enemy.armoredBandit": "Armored Bandit",
-  "enemy.armoredBandit.desc": "Heavily armored and tough. Shrugs off half of physical damage; ballistas and magic work.",
+  "enemy.armoredBandit.desc": "Heavy armour swallows half of physical damage. Magic towers pierce it; the Alchemist melts it.",
   "hud.income": "Income",
   "tut.mine": "Gold markers are mine sites. A mine earns gold during waves: build it early.",
   "enemy.raven": "Black Raven",
@@ -5103,7 +5155,7 @@ var Ls = {
   "enemy.goblinShaman": "Goblin Shaman",
   "enemy.goblinShaman.desc": "Heals nearby enemies every few seconds. Take it down first.",
   "enemy.swampSlime": "Swamp Slime",
-  "enemy.swampSlime.desc": "Slow, tough and resistant to magic. Splits into two small slimes when it dies.",
+  "enemy.swampSlime.desc": "Slow, tough and magic-resistant. Watch Towers, ballistas and soldiers do the work. Splits in two on death.",
   "enemy.slimeling": "Slimeling",
   "enemy.slimeling.desc": "A piece broken off a Swamp Slime.",
   "enemy.garrik": "Garrik Redclaw",
@@ -13309,6 +13361,7 @@ class _s extends Phaser.Scene {
         ["ikon_tac", m("map.crownTree"), () => this.tacAgaci()],
         ["ikon_kitap", m("map.chronicle"), () => this.vakayiname()],
         ["ikon_hazine", m("map.glory"), () => this.sanSalonu()],
+        ...(M("mini_ors_arka") ? [["ikon_kalkan", m("map.events"), () => this.etkinlikler()]] : []),
         ["ikon_disli", m("map.settings"), () => this.settings()],
       ],
       t = this.add.graphics().setDepth(60);
@@ -13404,9 +13457,11 @@ class _s extends Phaser.Scene {
       ALT = w - 16,
       SOL = Ke + 16,
       SAG = T - Ke - 16;
-    if (y0 >= UST && y1 <= ALT && x0 >= SOL && x1 <= SAG) return;
-    let k = Math.min(1, (ALT - UST) / (y1 - y0), (SAG - SOL) / (x1 - x0)),
-      cx = (x0 + x1) / 2,
+    // küçük pencere boş ekranda yüzmesin: sığdığı kadar büyür (en çok %22); büyük pencere sığana dek küçülür
+    let sk = par[0]._sk ?? 1,
+      k = Math.min(1.22 / sk, (ALT - UST) / (y1 - y0), (SAG - SOL) / (x1 - x0));
+    if (Math.abs(k - 1) < 0.01) return;
+    let cx = (x0 + x1) / 2,
       cy = (y0 + y1) / 2,
       hx = T / 2,
       hy = (UST + ALT) / 2;
@@ -13415,6 +13470,7 @@ class _s extends Phaser.Scene {
       if (o.type !== "Container" && b.width >= T * 0.9 && b.height >= w * 0.9) continue;
       (o.setScale?.(o.scaleX * k, o.scaleY * k), o.setPosition?.(hx + (o.x - cx) * k, hy + (o.y - cy) * k));
     }
+    for (let o of par) o._sk = sk * k;
   }
   closeModal() {
     for (let e of this.modal) e.destroy();
@@ -14204,18 +14260,9 @@ class _s extends Phaser.Scene {
             let ps = m(i.passiveKey + "K"),
               ik = -1,
               SY = KH / 2 - 150,
-              pt = kutu(this.add.text(0, y0 + 74, ((x) => x.charAt(0).toLocaleUpperCase(Ue() === "tr" ? "tr" : "en") + x.slice(1))(ik > 0 ? ps.slice(ik + 1).trim() : ps), { ...z(27, "#e9e1cc", "800"), align: "center", lineSpacing: 0, wordWrap: { width: iw + 4, useAdvancedWrap: !0 } }).setOrigin(0.5, 0), iw + 8, SY - 22 - (y0 + 72), 20);
+              pt = kutu(this.add.text(0, y0 + 74, ((x) => x.charAt(0).toLocaleUpperCase(Ue() === "tr" ? "tr" : "en") + x.slice(1))(ik > 0 ? ps.slice(ik + 1).trim() : ps), { ...z(27, "#e9e1cc", "800"), align: "center", lineSpacing: 0, wordWrap: { width: iw + 4, useAdvancedWrap: !0 } }).setOrigin(0.5, 0), iw + 8, KH / 2 - 130 - (y0 + 72), 24);
             k.add(pt);
-            i.spells.forEach((l, d) => {
-              let acik = (P().bestStars[l.unlockStage - 1] ?? 0) > 0 || l.unlockStage <= 1,
-                bx = (d - 0.5) * 78,
-                bk = buyuIkon(s, d, l.id);
-              if (M(bk)) {
-                let bi = wt(C(this, bx, SY, bk, 1), 58);
-                (!acik && bi.setTint(4210752).setAlpha(0.7), k.add(bi));
-              }
-              if (!acik) k.add(wt(C(this, bx, SY, "ikon_kilit", 1), 26));
-            });
+            // büyü simgeleri Geliştir ekranında; kartta uzmanlık yazısına yer kalsın
             let secZ = this.add.zone(0, -KH * 0.1, KW, KH * 0.8).setInteractive({ useHandCursor: !0 });
             let kil = !kahramanAcik(s);
             (secZ.on("pointerup", () => (kil ? (V("ui_tik"), this.toast(m("kat.kilit", { n: kahramanKatilim(s) }))) : P().hero !== s && (V("ui_tik"), (P().hero = s), j(), t()))), k.addAt(secZ, 0));
@@ -14893,6 +14940,254 @@ class _s extends Phaser.Scene {
         s.add(F(this, 0, 168, 260, 90, m("common.ok"), () => this.closeModal(), "gold")),
         [s]
       );
+    });
+  }
+  // ===== ETKİNLİKLER: günde bir kez oynanan kısa mini oyunlar (ödülleri küçük, savaşın yanında nefes) =====
+  miniHazir(k) {
+    return (P().mini ?? {})[k] !== gunTarih();
+  }
+  etkinlikler() {
+    this.openModal(() => {
+      let PW = 1500,
+        PH = 760,
+        t = this.add.container(T / 2, w / 2 + 30),
+        pan = pe(this, 0, 0, PW, PH, m("etk.baslik"));
+      (t.add(pan), t.add(this.add.zone(0, 0, PW, PH).setInteractive()));
+      t.add(this.add.text(0, -PH / 2 + 104, m("etk.alt"), { ...z(32, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5));
+      let kart = [
+          ["ors", "thorgar", "mini_ors_ors", "ganimet_toz", () => this.miniOrs()],
+          ["okcu", "sarya", "mini_okcu_hedef", "ikon_hazine", () => this.miniOkcu()],
+          ["mahzen", "aldric", "mini_mahzen_kart_arka", "ikon_elmas", () => this.miniMahzen()],
+        ],
+        KW = 420,
+        KH = 500;
+      kart.forEach(([k, kim, ik, od, git], i) => {
+        let x = (i - 1) * (KW + 40),
+          y = 70,
+          hz = this.miniHazir(k),
+          c = this.add.container(x, y);
+        t.add(c);
+        let g = this.add.graphics();
+        (g.fillStyle(0, 0.45), g.fillRoundedRect(-KW / 2, -KH / 2, KW, KH, 26), g.lineStyle(3, hz ? 14200904 : 6052956, 1), g.strokeRoundedRect(-KW / 2, -KH / 2, KW, KH, 26), c.add(g));
+        c.add(Ae(this, 0, -KH / 2 + 110, 76, "kahraman_" + kim + "_portre", he[kim].color));
+        if (M(ik)) c.add(wt(C(this, 110, -KH / 2 + 150, ik, 1).setOrigin(0.5), 96));
+        c.add(this.add.text(0, -KH / 2 + 222, G(m("etk." + k)), { fontFamily: D, fontStyle: "700", fontSize: "36px", color: "#f4dc90" }).setOrigin(0.5).setLetterSpacing(2));
+        let ac = this.add.text(0, -KH / 2 + 262, m("etk." + k + ".d"), { ...z(30, "#e9e1cc", "800"), align: "center", wordWrap: { width: KW - 60, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0);
+        c.add(ac);
+        // ödül satırı açıklamanın altında, simge + yazı birlikte ortalı
+        let oy = ac.y + ac.height + 34,
+          oyz = this.add.text(0, oy, m("etk." + k + ".odul"), z(30, "#ffd27a", "900")).setOrigin(0, 0.5),
+          ow = (M(od) ? 54 : 0) + oyz.width;
+        oyz.setX(-ow / 2 + (M(od) ? 54 : 0));
+        if (M(od)) c.add(wt(C(this, -ow / 2 + 22, oy, od, 1).setOrigin(0.5), 44));
+        c.add(oyz);
+        c.add(F(this, 0, KH / 2 - 62, 300, 84, hz ? m("etk.oyna") : m("etk.yarin"), () => (hz ? (V("ui_tik"), git()) : this.toast(m("etk.yarin"))), hz ? "gold" : "stone", { size: 32 }));
+      });
+      return [t, ds(this, PW / 2 - 66, -PH / 2 + 64 + 30 + w / 2 - w / 2, () => this.closeModal())].map((o, i) => (i === 1 ? (o.setPosition(T / 2 + PW / 2 - 66, w / 2 + 30 - PH / 2 + 64), o) : o));
+    });
+  }
+  // mini oyun çerçevesi: arka plan resmi, başlık, kapatma; oyun alanı kabın içinde
+  miniCerceve(k, arka) {
+    let PW = 1700,
+      PH = 860,
+      t = this.add.container(T / 2, w / 2 + 20);
+    t.tamEkran = !0;
+    let pan = pe(this, 0, 0, PW, PH, m("etk." + k));
+    t.add(pan);
+    if (M(arka)) {
+      let a = this.add.image(0, 20, arka);
+      (a.setScale(Math.max((PW - 60) / a.width, (PH - 120) / a.height)), a.setCrop(0, 0, a.width, a.height), t.add(a));
+      let mk = this.make.graphics({}, !1);
+      (mk.fillStyle(16777215), mk.fillRect(T / 2 - PW / 2 + 30, w / 2 + 20 - PH / 2 + 80, PW - 60, PH - 110), a.setMask(mk.createGeometryMask()));
+    }
+    t.add(this.add.zone(0, 0, PW, PH).setInteractive());
+    return { t, PW, PH };
+  }
+  miniBitir(k, odul, yazi) {
+    (((P().mini ??= {})[k] = gunTarih()), Object.entries(odul).forEach(([a, n]) => (P()[a] = (P()[a] ?? 0) + n)), j(), istat("mini"));
+    V("muhur");
+    this.time.delayedCall(400, () => {
+      this.closeModal();
+      this.openModal(() => {
+        let t = this.add.container(T / 2, w / 2 + 20),
+          PW = 900,
+          PH = 460;
+        t.add(pe(this, 0, 0, PW, PH, m("etk." + k)));
+        t.add(this.add.zone(0, 0, PW, PH).setInteractive());
+        t.add(this.add.text(0, -60, yazi, { ...z(36, "#e9e1cc", "900"), align: "center", wordWrap: { width: PW - 120 } }).setOrigin(0.5));
+        let parca = Object.entries(odul).filter(([, n]) => n > 0).map(([a, n]) => "+" + n + " " + m({ treasure: "yen.hazine", diamonds: "map.diamonds", toz: "gan.toz" }[a]).toLocaleLowerCase(Ue() === "tr" ? "tr" : "en"));
+        t.add(this.add.text(0, 30, parca.length ? parca.join("  ·  ") : m("etk.bos"), { ...z(36, "#ffd27a", "900") }).setOrigin(0.5));
+        t.add(F(this, 0, PH / 2 - 80, 300, 84, m("etk.tamam"), () => (this.closeModal(), this.etkinlikler()), "gold", { size: 32 }));
+        return [t];
+      });
+    });
+  }
+  // DEMİRCİ ÖRSÜ: gidip gelen işaret altın bölgedeyken dokun; beş vuruş, isabet arttıkça demir tozu
+  miniOrs() {
+    this.closeModal();
+    this.openModal(() => {
+      let { t, PW, PH } = this.miniCerceve("ors", "mini_ors_arka"),
+        ors = M("mini_ors_ors") ? wt(C(this, 0, 120, "mini_ors_ors", 1).setOrigin(0.5), 420) : this.add.rectangle(0, 160, 360, 120, 4210752);
+      t.add(ors);
+      let cek = M("mini_ors_cekic") ? wt(C(this, 140, -40, "mini_ors_cekic", 1).setOrigin(0.5), 260) : this.add.rectangle(140, -40, 60, 200, 7039851);
+      t.add(cek);
+      let BW = 900,
+        BY = -250,
+        bar = this.add.graphics(),
+        ipucu = this.add.text(0, BY - 70, m("etk.ors.ipucu"), { ...z(32, "#f2e6c8", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5),
+        say = this.add.text(0, PH / 2 - 70, "", { ...z(34, "#ffd27a", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5);
+      t.add([bar, ipucu, say]);
+      let vurus = 0,
+        puan = 0,
+        bolge = 140,
+        hiz = 1.1,
+        f = 0,
+        kilit = !1,
+        isaret = this.add.rectangle(0, BY, 14, 70, 16777215).setStrokeStyle(3, 0);
+      t.add(isaret);
+      let ciz = () => {
+        (bar.clear(), bar.fillStyle(0, 0.7), bar.fillRoundedRect(-BW / 2, BY - 24, BW, 48, 24), bar.fillStyle(12088115, 0.9), bar.fillRoundedRect(-bolge, BY - 24, bolge * 2, 48, 12), bar.fillStyle(15255674, 1), bar.fillRoundedRect(-bolge / 2, BY - 24, bolge, 48, 10), bar.lineStyle(3, 14200904, 1), bar.strokeRoundedRect(-BW / 2, BY - 24, BW, 48, 24));
+        say.setText(m("etk.ors.say", { v: vurus, p: puan }));
+      };
+      ciz();
+      let tik = (_, dt) => {
+        if (kilit) return;
+        f += (dt / 1000) * hiz;
+        isaret.x = Math.sin(f * Math.PI) * (BW / 2 - 20);
+      };
+      this.events.on("update", tik);
+      t.once("destroy", () => this.events.off("update", tik));
+      let zn = this.add.zone(0, 40, PW - 80, PH - 140).setInteractive();
+      t.add(zn);
+      zn.on("pointerdown", () => {
+        if (kilit || vurus >= 5) return;
+        kilit = !0;
+        let d = Math.abs(isaret.x),
+          p = d <= bolge / 2 ? 2 : d <= bolge ? 1 : 0;
+        ((puan += p), vurus++);
+        this.tweens.add({ targets: cek, angle: -50, duration: 90, yoyo: !0, ease: "Quad.In" });
+        this.time.delayedCall(90, () => {
+          this.cameras.main.shake(p ? 120 : 60, p ? 0.004 : 0.002);
+          V(p ? "kale_darbe" : "ui_tik", { volume: 0.6 });
+          if (p && M("mini_ors_kivilcim")) {
+            let kv = wt(C(this, 0, 60, "mini_ors_kivilcim", 1).setOrigin(0.5), p === 2 ? 360 : 220).setBlendMode(Phaser.BlendModes.ADD);
+            (t.add(kv), this.tweens.add({ targets: kv, scale: kv.scale * 1.4, alpha: 0, duration: 420, onComplete: () => kv.destroy() }));
+          }
+          let ny = this.add.text(isaret.x, BY + 60, m(p === 2 ? "etk.mukemmel" : p ? "etk.iyi" : "etk.iska"), { ...z(34, p === 2 ? "#ffe066" : p ? "#f2e6c8" : "#ff9a7a", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5);
+          (t.add(ny), this.tweens.add({ targets: ny, y: ny.y + 40, alpha: 0, duration: 700, onComplete: () => ny.destroy() }));
+          ((bolge = Math.max(70, bolge - 14)), (hiz += 0.22), ciz());
+          if (vurus >= 5) return void this.miniBitir("ors", { toz: puan * 3 }, m("etk.ors.son", { p: puan }));
+          this.time.delayedCall(260, () => (kilit = !1));
+        });
+      });
+      return [t, ds(this, T / 2 + PW / 2 - 66, w / 2 + 20 - PH / 2 + 64, () => this.closeModal())];
+    });
+  }
+  // OKÇU TALİMİ: 30 saniye; beliren hedeflere dokun, geçen kuzgun üç puan
+  miniOkcu() {
+    this.closeModal();
+    this.openModal(() => {
+      let { t, PW, PH } = this.miniCerceve("okcu", "mini_okcu_arka"),
+        sure = 30,
+        puan = 0,
+        bitti = !1,
+        ust = this.add.text(0, -PH / 2 + 120, "", { ...z(36, "#ffd27a", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5);
+      t.add(ust);
+      let yaz = () => ust.setText(m("etk.okcu.say", { s: Math.ceil(sure), p: puan }));
+      yaz();
+      let vur = (o, n) => {
+        if (bitti || !o.active) return;
+        ((puan += n), yaz(), V("ui_tik", { volume: 0.5 }));
+        if (M("mini_okcu_ok")) {
+          let ok = wt(C(this, o.x - 60, o.y, "mini_okcu_ok", 1).setOrigin(0.9, 0.5), 160);
+          (t.add(ok), this.tweens.add({ targets: ok, alpha: 0, delay: 300, duration: 300, onComplete: () => ok.destroy() }));
+        }
+        o.disableInteractive();
+        this.tweens.add({ targets: o, scale: o.scale * 1.25, alpha: 0, duration: 220, onComplete: () => o.destroy() });
+      };
+      let hedef = () => {
+        if (bitti) return;
+        let x = (Math.random() - 0.5) * (PW - 360),
+          y = -PH / 2 + 260 + Math.random() * (PH - 420),
+          o = M("mini_okcu_hedef") ? wt(C(this, x, y, "mini_okcu_hedef", 1).setOrigin(0.5), 150) : this.add.circle(x, y, 60, 12088115);
+        (o.setInteractive({ useHandCursor: !0 }), o.on("pointerdown", () => vur(o, 1)), t.add(o));
+        let s0 = o.scale;
+        (o.setScale(0), this.tweens.add({ targets: o, scale: s0, duration: 160, ease: "Back.Out" }));
+        this.time.delayedCall(1300, () => o.active && this.tweens.add({ targets: o, scale: 0, duration: 150, onComplete: () => o.destroy() }));
+      };
+      let kuzgun = () => {
+        if (bitti) return;
+        let y = -PH / 2 + 220 + Math.random() * 200,
+          o = M("mini_okcu_kuzgun") ? wt(C(this, -PW / 2 + 60, y, "mini_okcu_kuzgun", 1).setOrigin(0.5), 130) : this.add.circle(-PW / 2 + 60, y, 40, 0);
+        (o.setInteractive({ useHandCursor: !0 }), o.on("pointerdown", () => vur(o, 3)), t.add(o));
+        this.tweens.add({ targets: o, x: PW / 2 - 60, y: y + (Math.random() - 0.5) * 120, duration: 1800, onComplete: () => o.destroy() });
+      };
+      let saat = this.time.addEvent({ delay: 720, loop: !0, callback: hedef }),
+        ks = this.time.addEvent({ delay: 4200, loop: !0, callback: kuzgun }),
+        sy = this.time.addEvent({
+          delay: 100,
+          loop: !0,
+          callback: () => {
+            sure -= 0.1;
+            yaz();
+            if (sure <= 0 && !bitti) ((bitti = !0), saat.remove(), ks.remove(), sy.remove(), this.miniBitir("okcu", { treasure: Math.min(120, puan * 4) }, m("etk.okcu.son", { p: puan })));
+          },
+        });
+      t.once("destroy", () => (saat.remove(), ks.remove(), sy.remove()));
+      hedef();
+      return [t, ds(this, T / 2 + PW / 2 - 66, w / 2 + 20 - PH / 2 + 64, () => this.closeModal())];
+    });
+  }
+  // HAZİNE MAHZENİ: 12 kart, 6 eş; 18 açılışta bul. Her eş hazine, hepsi elmas
+  miniMahzen() {
+    this.closeModal();
+    this.openModal(() => {
+      let { t, PW, PH } = this.miniCerceve("mahzen", "mini_mahzen_arka"),
+        ik = ["ikon_altin", "ikon_elmas", "ikon_hazine", "ikon_tac", "ganimet_toz", "ikon_kalkan"].filter((k) => M(k)),
+        dizi = [...ik.slice(0, 6), ...ik.slice(0, 6)].sort(() => Math.random() - 0.5),
+        hak = 18,
+        bulunan = 0,
+        acik = [],
+        kilit = !1,
+        ust = this.add.text(0, -PH / 2 + 120, "", { ...z(36, "#ffd27a", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5);
+      t.add(ust);
+      let yaz = () => ust.setText(m("etk.mahzen.say", { h: hak, b: bulunan, t: dizi.length / 2 }));
+      yaz();
+      let CW = 170,
+        CH = 230,
+        kol = 6,
+        sat = Math.ceil(dizi.length / kol),
+        x0 = -((kol - 1) * (CW + 30)) / 2,
+        y0 = -PH / 2 + 220 + CH / 2;
+      let bitir = () => this.miniBitir("mahzen", { treasure: bulunan * 15, diamonds: bulunan === dizi.length / 2 ? 20 : 0 }, m("etk.mahzen.son", { b: bulunan }));
+      dizi.forEach((key, i) => {
+        let x = x0 + (i % kol) * (CW + 30),
+          y = y0 + Math.floor(i / kol) * (CH + 30),
+          c = this.add.container(x, y),
+          sirt = M("mini_mahzen_kart_arka") ? this.add.image(0, 0, "mini_mahzen_kart_arka").setDisplaySize(CW, CH) : this.add.rectangle(0, 0, CW, CH, 659744).setStrokeStyle(4, 14200904),
+          yuz = M("mini_mahzen_kart_on") ? this.add.image(0, 0, "mini_mahzen_kart_on").setDisplaySize(CW, CH) : this.add.rectangle(0, 0, CW, CH, 15195320).setStrokeStyle(4, 14200904),
+          sim = wt(C(this, 0, 0, key, 1).setOrigin(0.5), 96);
+        (yuz.setVisible(!1), sim.setVisible(!1), c.add([sirt, yuz, sim]), t.add(c));
+        c.key = key;
+        c.ac = (v) => (sirt.setVisible(!v), yuz.setVisible(v), sim.setVisible(v));
+        let zn = this.add.zone(0, 0, CW, CH).setInteractive({ useHandCursor: !0 });
+        c.add(zn);
+        zn.on("pointerdown", () => {
+          if (kilit || c.bulundu || acik.includes(c) || hak <= 0) return;
+          this.tweens.add({ targets: c, scaleX: 0, duration: 90, yoyo: !0, onYoyo: () => c.ac(!0) });
+          (acik.push(c), V("ui_tik", { volume: 0.4 }));
+          if (acik.length < 2) return;
+          ((hak--), (kilit = !0));
+          let [a, b] = acik;
+          this.time.delayedCall(520, () => {
+            if (a.key === b.key) ((a.bulundu = b.bulundu = !0), bulunan++, V("yildiz", { volume: 0.5 }), this.tweens.add({ targets: [a, b], scale: 1.08, yoyo: !0, duration: 140 }));
+            else [a, b].forEach((q) => this.tweens.add({ targets: q, scaleX: 0, duration: 90, yoyo: !0, onYoyo: () => q.ac(!1) }));
+            ((acik = []), (kilit = !1), yaz());
+            if (bulunan === dizi.length / 2 || hak <= 0) this.time.delayedCall(500, bitir);
+          });
+        });
+      });
+      return [t, ds(this, T / 2 + PW / 2 - 66, w / 2 + 20 - PH / 2 + 64, () => this.closeModal())];
     });
   }
   settings() {
@@ -21198,7 +21493,8 @@ class Os extends Phaser.Scene {
       basarimSonra = () => basarimKontrol(this, basarimEk);
     j();
     // önce bölüm sonu konuşması biter; emanet töreni ve başarımlar sonuç ekranının üstüne sırayla gelir
-    if (e.victory) {
+    // bölüm sonu konuşması yalnız ilk zaferde (tekrar kazananı bekletmez)
+    if (e.victory && !i) {
       let f = hikaye(e.stageId);
       if (f && f.post.length) await this.dialogue(f.post);
     }

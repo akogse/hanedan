@@ -1,0 +1,18 @@
+{
+  "name": "hanedan-kusatmasi",
+  "version": "0.9.0",
+  "private": true,
+  "description": "Dynasty Siege – Hanedan Kuşatması (Capacitor kabuğu)",
+  "scripts": {
+    "www": "node araclar/www_hazirla.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@capacitor/preferences": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}

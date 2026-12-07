@@ -84,12 +84,13 @@ def _uret(KAL=KAL):
     out={}
     for s in range(1,33):
         rnd=random.Random(s*7919)
-        tur,W,yeni,boss,surp=S[s]; P=peak(s)*KAL.get(s,1.0); pool=havuz(s)
+        tur,W,yeni,boss,surp=S[s]; P=peak(s); KK=KAL.get(s,1.0); pool=havuz(s)
         bossW={d:(ad,dr) for d,ad,dr in boss}
         waves=[]
         for w in range(1,W+1):
             f=(w-1)/max(1,W-1)
-            B=P*(0.32+0.68*f**1.35)
+            # zorluk katsayısı dalga ilerledikçe devreye girer; ilk dalgalar küçük başlar (başlangıç altınıyla karşılanır)
+            B=P*(0.22+0.78*f**1.35)*(1+(KK-1)*f**0.8)
             if s<=2: B=max(B,190)
             # boss dalgasından sonraki dalga nefes aldırır
             if (w-1) in bossW and w not in bossW: B*=0.7
@@ -110,7 +111,8 @@ def _uret(KAL=KAL):
                     if not aday: aday=[x for x in pool]
                     # yeni düşmanı öne çıkar
                     ny=[x for x in aday if x in yeni]
-                    c=ny[0] if ny and rnd.random()<0.6 else rnd.choice(aday)
+                    a2=[x for x in aday if x not in ERA1]
+                    c=ny[0] if ny and rnd.random()<0.6 else (rnd.choice(a2) if s>16 and a2 and rnd.random()<0.75 else rnd.choice(aday))
                     if c not in tip: tip.append(c)
                 # duvar ve son dalgalar: bir soru daha
                 if (tur in('dusen','gerial') or w==W) and f>0.5:

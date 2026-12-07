@@ -27,6 +27,10 @@ Her iş `araclar/TESLIM_KONTROLU.md` ile teslim edilir. Kullanıcı "asla durma,
 6. Öğretim akışı: tanıt → ipucusuz sına → birleştir → duvar.
 ## Aşama 2 · Tutundurma: günlük görevler, Saatli Akın, Haftalık Sefer, mini oyunlar, bildirimler.
 ## Aşama 3 · Mağaza: Capacitor, bulut derleme, satın alma, reklam+izin, ölçüm, gizlilik, performans.
+- Hazır: package.json, capacitor.config.json, araclar/www_hazirla.js, .github/workflows/android.yml (elle başlatılan hata ayıklama APK). npm bu ortamda kapalı: kurulum GitHub Actions'ta.
+- BOYUT: assets 277 MB + ses/canli/acilis ~41 MB = ~320 MB. Google Play taban modülü 200 MB sınırı → ya Play Asset Delivery ya da çekirdek paket + geri kalanı ilk açılışta CDN'den (GitHub Pages CORS açık) indirip önbelleğe alma. WebP kalitesini 88→78 düşürmek ~%30 kazandırır; önce ölç.
+- İmzalama anahtarı ve App Store Connect API anahtarı GitHub secrets'a kullanıcı ekler (gh oturumu yok).
+- Etkinlikler (Demirci Örsü, Okçu Talimi, Hazine Mahzeni) kodda hazır; mini_ors_arka görseli gelene kadar alt çubukta gizli. Haftalık Sefer ve Akın: görseller gelince (rozet_haftalik, rozet_akin) — gunluk kural altyapısı this.kural olarak ayrılmalı.
 ## Aşama 4 · Test ve yayın.
 ## Eski: ahenk turu 2 (Rünler, Hazinedar, öğretici kartları, bildirimler); ganimet dengesi; zafer kartı görsel testi.
 ## Kullanıcıdan: hesaplar (Apple/Google), 12 test kişisi, whiteboard'daki kararlar; telefonda kule boyu, katılım penceresi, ortam sesi.
