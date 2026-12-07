@@ -66,3 +66,13 @@ Bekleyen görsel paketi: /tmp/Test_Elestirileri_Paketi.zip (21 görsel + 48 vide
 - dusman_*_yuru_arka/_on → video_sprite.py ile sayfa; Ws.update dikYon kodu hazır (Q kontrolü)
 - asker_milis / asker_agir_piyade / asker_berserker (+_bekle/_yuru/_saldiri/_olum) → askerDuzen hazır; xt boyut girdisi ekle
 - efx_kale_darbe, efx_insa_dokunma, efx_insa_secili, efx_kule_yangin, efx_harita_sonraki → efekt_siyah.py; efx_kule_duman → video_sprite.py
+
+## Derinlikli harita (deneme 1–4) – /tmp/Derin_Haritalar_Deneme.zip gönderildi
+Şablon: 1536x1024, çekirdek 900x506 @ (318,330). Gelince:
+- genis görseli yükselt; çekirdeğin yerine orijinal harita_stageN_tam'ı 40px yumuşak kenarla yapıştır (bozulma olmasın)
+- dünya: çekirdek 2304 geniş → genişlik 2304*1536/900, yükseklik 1296*1024/506; çekirdek ofseti (318/900*2304, 330/506*1296)
+  → bütün yol/yuva/kale koordinatlarına ofset ekle YA DA görseli negatif ofsetle çiz (tercih: görsel -ofset'te, koordinat aynı)
+- kamera: oyun alanı üst menü (~110px) ile alt menü (~190px) arasına sığacak min zoom; sınırlar genişletilmiş dünyaya
+- ayna bantları kaldır; canlı video genis.mp4 (3:2) → maske yeniden üret
+- ön plan: on_orman_sol/sag/ust/alt kamera kaymasının 1.25 katı paralaks, sallanma (shader yok, hafif açı/ölçek tween)
+- bulut_golgesi kayan karo (MULTIPLY), sis_seridi 2 kat farklı hızda, isik_huzmesi ADD nabız
