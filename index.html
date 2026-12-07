@@ -9531,6 +9531,14 @@ function Yt(e) {
 function C(e, t, s, a, i = 1) {
   return de(e.add.image(t, s, a), a, i);
 }
+// gri ve sönük gösterim (kilitli öğeler): WebGL'de renk matrisiyle gerçek gri, değilse gri boya
+function griYap(o, parlak = 0.6) {
+  if (o.preFX) {
+    let c = o.preFX.addColorMatrix();
+    (c.grayscale(1), c.brightness(parlak, !0));
+  } else o.setTint(Math.round(255 * parlak) * 65793);
+  return o;
+}
 function wt(e, t) {
   return (e.setScale(e.scaleX * (t / Math.max(e.displayWidth, e.displayHeight, 1))), e);
 }
@@ -16989,11 +16997,16 @@ class ws {
           h = (1 - Math.max(0, this.attackCd) / d + ri) % 1;
         Se(l, this.attackAnim, h);
       } else {
-        if ((be(l, this.walkAnim, this.animFit, this.animScale), s)) {
+        // yol yukarı tırmanırken sırtı, aşağı inerken yüzü görünür (o yönün yürüyüş sayfası varsa); arada titremesin diye eşikli
+        let yy = a.dy / i,
+          yk = this.walkAnim;
+        if (s) this.dikYon = yy < -0.62 ? "arka" : yy > 0.62 ? "on" : yy > -0.4 && yy < 0.4 ? null : this.dikYon;
+        if (this.dikYon && Q(yk + "_" + this.dikYon)) yk += "_" + this.dikYon;
+        if ((be(l, yk, this.animFit, this.animScale), s)) {
           let d = this.speed * (1 - t.slowTotal(this.boss)) * (1 + t.haste);
           this.walkPhase += (d * e) / (this.def.stride ?? 150);
         }
-        Se(l, this.walkAnim, this.walkPhase);
+        Se(l, yk, this.walkPhase);
       }
     } else if (s) {
       let l = 1 - t.slowTotal(this.boss);
@@ -21519,13 +21532,21 @@ class Os extends Phaser.Scene {
           d = w - 92,
           h = this.add.container(l, d),
           u = this.b.spellUnlocked(o);
+        // kilitli yuva: büyünün kendi simgesi ve çerçeve gri, sönük; köşede küçük kilit ve açılacağı bölüm (kilitli olduğu bir bakışta okunur)
+        let cer = null;
         if (M("hud_buyu_cercevesi"))
-          (h.add(this.add.circle(0, 0, 60, u ? 858168 : 1842984)),
-            h.add(this.add.image(0, 0, "hud_buyu_cercevesi").setDisplaySize(158, 159)));
+          (h.add(this.add.circle(0, 0, 60, u ? 858168 : 1316880)),
+            h.add((cer = this.add.image(0, 0, "hud_buyu_cercevesi").setDisplaySize(158, 159))));
         else (h.add(this.add.circle(0, 0, 60, 1840142)), h.add(this.add.circle(0, 0, 54, u ? 4864556 : 3814188)));
-        let f = C(this, 0, 0, u ? buyuIkon(this.b.hero.def.id, this.b.hero.def.spells.indexOf(n), n.id) : "ikon_kilit", 1).setOrigin(0.5);
-        wt(f, u ? 100 : 64);
+        let f = C(this, 0, 0, buyuIkon(this.b.hero.def.id, this.b.hero.def.spells.indexOf(n), n.id), 1).setOrigin(0.5);
+        wt(f, 100);
         h.add(f);
+        if (!u) {
+          (griYap(f, 0.55), cer && griYap(cer, 0.8));
+          let kl = de(this.add.image(38, 36, "ikon_kilit"), "ikon_kilit", 0.62);
+          h.add(kl);
+          if (n.unlockStage) h.add(this.add.text(-30, 40, String(n.unlockStage), { ...Z(26), color: "#d8d2c4" }).setOrigin(0.5).setStroke("#141414", 6));
+        }
         let _ = this.add.graphics();
         h.add(_);
         let g = this.add.text(0, 0, "", Z(34)).setOrigin(0.5);
@@ -22521,17 +22542,23 @@ class Os extends Phaser.Scene {
   }
   messageCard(e, t) {
     return this.modal((s) => {
-      // iki eşit sütun: solda resim, sağda metin; ikisi de içerik alanında dikey ortalı, düğme altta ortada
-      let PW = 1080,
-        PH = 500,
-        a = this.add.container(O / 2, w / 2),
-        orta = -PH / 2 + 40 + (PH - 40 - 130) / 2;
+      // pencere içeriğe göre boyutlanır: solda resim, sağda metin yan yana, ikisi dikey ortalı; düğme altta ortada (büyük kutuda yüzen tek satır kalmasın)
+      let a = this.add.container(O / 2, w / 2),
+        i = wt(C(this, 0, 0, t, 1), t.startsWith("buyu_") ? 190 : 230),
+        TW = 560,
+        r = this.add.text(0, 0, e, { ...z(32, "#f1e7cd", "700"), lineSpacing: 6, wordWrap: { width: TW, useAdvancedWrap: !0 } }).setOrigin(0, 0.5),
+        tw = Math.min(TW, r.width),
+        IW = i.displayWidth,
+        BOS = 56,
+        icH = Math.max(i.displayHeight, r.height),
+        PW = Math.max(720, 90 + IW + BOS + tw + 90),
+        PH = 70 + icH + 40 + 78 + 50,
+        orta = -PH / 2 + 70 + icH / 2,
+        sol = -(IW + BOS + tw) / 2;
       a.add(pe(this, 0, 0, PW, PH));
-      let i = wt(C(this, -PW / 4 + 20, orta, t, 1), t.startsWith("buyu_") ? 200 : 260);
-      (i.setY(orta + (i.originY - 0.5) * i.displayHeight), a.add(i));
-      let r = kutu(this.add.text(0, 0, e, { ...z(30, "#f1e7cd", "700"), lineSpacing: 4, wordWrap: { width: PW / 2 - 60, useAdvancedWrap: !0 } }).setOrigin(0, 0.5), PW / 2 - 60, PH - 190, 22);
-      (r.setY(orta), a.add(r));
-      a.add(F(this, 0, PH / 2 - 66, 280, 78, m("common.ok"), () => s(), "gold"));
+      (i.setPosition(sol + IW / 2 + (i.originX - 0.5) * IW, orta + (i.originY - 0.5) * i.displayHeight), a.add(i));
+      (r.setPosition(sol + IW + BOS, orta), a.add(r));
+      a.add(F(this, 0, PH / 2 - 50 - 39, 280, 78, m("common.ok"), () => s(), "gold"));
       return [a];
     });
   }
