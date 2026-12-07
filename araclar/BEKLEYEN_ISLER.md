@@ -50,3 +50,9 @@ Her iş `araclar/TESLIM_KONTROLU.md` ile teslim edilir. Kullanıcı "asla durma,
 - Bekleyen görseller: Ikinci_Paket_Birlesik (22 görsel). Gelince: assets'e webp, zt'ye ekle (kale_buyuk_hasar_hafif, ikon_etkinlik, ana_*, ikon_dil, logo_seffaf, basarim_*, elmas_paket_1..4 → mağaza paket kartına bağla).
 - Kızıl Ay haritası (harita_kizilay_tam) hâlâ boyalı kaleli; kod orada eski kaleyi kullanıyor.
 - YAPILDI: Videolar_Dosya2 işlendi — 7 canlı harita (12,13,14,15,16,99,kızılay; maske hareketten otomatik), 16 kule animasyonu, Kızıl Ay Habercisi (görsel, portre, 4 animasyon). Bekleyen: Videolar_Dosya1 (8 harita, asker/şövalye 8, kartal 8, kışla berserk 1). Asker animasyonu için Mt sınıfına sayfa desteği eklenecek.
+
+## ÖNCELİK SIRASI (7 Aralık 15:45 güncel)
+1. Arayüz kalite turu (ŞİMDİ): /tmp/tst/ui_etk.py ile ekranları çek, KALITE_STANDARDI'na göre düzelt (Geliştir, Şan Salonu, Çanta, Hazinedar, Tac Ağacı, Ayarlar, kule bilgi kartı, brifing, Karşı Saldırı).
+2. Uzman taraması devam (ELESTIRI.md).
+3. Son_Paket gelince: 21 kahraman animasyonu (sarya/velmora/thorgar × bekle,yuru,yuru_arka,saldiri,yetenek,olum,kalk → video_sprite.py, kahraman_<h>_<a> et girdileri, Aldric'inkiyle aynı biçim) + 9 kule atışı (mermi_ok/buz görsel, mermi_*_dongu ve vurus_* → efekt_siyah.py, Me sınıfına bağla).
+4. Mağaza kabuğu, satın alma/reklam, mağaza sayfası.
