@@ -21406,23 +21406,46 @@ class Rs extends Phaser.Scene {
     let e = this.bars;
     // havuz sahne yeniden başlayınca yok edilmiş resimleri tutuyordu (2. bölümden itibaren donma): ölüleri at
     (e.clear(), (this.durumHavuz = (this.durumHavuz ?? []).filter((x) => x.scene && x.active)), (this.durumN = 0));
-    let t = (s, a, i, r, n, o) => {
-      if (
-        (e.fillStyle(1840142, 1),
-        e.fillRect(s - i / 2 - 3, a - 3, i + 6, 14),
-        e.fillStyle(5909026, 1),
-        e.fillRect(s - i / 2, a, i, 8),
-        e.fillStyle(n, 1),
-        e.fillRect(s - i / 2, a, i * Math.max(0, r), 8),
-        o && o > 0)
-      )
-        (e.fillStyle(13624319, 1), e.fillRect(s - i / 2, a - 6, i * Math.min(1, o), 5));
-    };
+    // canlı can barı: yuvarlak koyu yuva + türüne göre kenar, parlak üst ışık, hasarda geride kalan açık iz (yavaşça erir),
+    // düşük canda kızıl nabız; boss barı büyük ve onda bir bölmeli; kalkan üstte buz mavisi şerit
+    let dt = Math.min(0.1, (this.game.loop.delta || 16) / 1000),
+      zaman = this.time.now / 1000,
+      KEN = { dusman: 4602422, elit: 13081150, boss: 14726224, kahraman: 13938487, asker: 6987402 },
+      yr = (x, y, w, h, r) => (w <= 0 ? 0 : w < h ? e.fillRect(x, y, w, h) : e.fillRoundedRect(x, y, w, h, Math.min(r, w / 2))),
+      t = (s, a, i, r, n, o, ob, tur = "dusman") => {
+        r = Math.max(0, Math.min(1, r));
+        let h = tur === "boss" ? 13 : tur === "kahraman" ? 11 : 8,
+          x0 = s - i / 2,
+          R = h / 2;
+        // hasar izi
+        if (ob) {
+          if (ob.barIz == null || r > ob.barIz) ((ob.barIz = r), (ob.barBek = 0));
+          else if (r < (ob.barSon ?? r)) ob.barBek = 0.32;
+          ob.barSon = r;
+          if (ob.barBek > 0) ob.barBek -= dt;
+          else ob.barIz = Math.max(r, ob.barIz - dt * 0.55);
+        }
+        let iz = ob?.barIz ?? r;
+        (e.fillStyle(0, 0.45), yr(x0 - 3, a - 2, i + 6, h + 6, R + 3));
+        (e.fillStyle(855306, 0.95), yr(x0 - 3, a - 3, i + 6, h + 6, R + 3));
+        (e.lineStyle(tur === "boss" ? 2.5 : 1.6, KEN[tur] ?? KEN.dusman, 1), e.strokeRoundedRect(x0 - 3, a - 3, i + 6, h + 6, R + 3));
+        (e.fillStyle(2758672, 1), yr(x0, a, i, h, R));
+        if (iz > r) (e.fillStyle(16770720, 0.85), yr(x0, a, i * iz, h, R));
+        (e.fillStyle(n, 1), yr(x0, a, i * r, h, R));
+        (e.fillStyle(0, 0.22), yr(x0, a + h * 0.62, i * r, h * 0.38, R * 0.5));
+        (e.fillStyle(16777215, 0.32), yr(x0 + 2, a + 1, i * r - 4, h * 0.32, R * 0.4));
+        if (r < 0.3 && r > 0) (e.fillStyle(16724768, 0.18 + 0.22 * (0.5 + 0.5 * Math.sin(zaman * 9))), yr(x0, a, i * r, h, R));
+        if (tur === "boss") {
+          e.fillStyle(0, 0.45);
+          for (let k = 1; k < 10; k++) e.fillRect(x0 + (i * k) / 10 - 0.75, a + 2, 1.5, h - 4);
+        }
+        if (o && o > 0) (e.fillStyle(10477823, 0.95), yr(x0, a - 7, i * Math.min(1, o), 5, 2.5), e.fillStyle(16777215, 0.4), yr(x0 + 1, a - 7, i * Math.min(1, o) - 2, 2, 1));
+      };
     for (let s of this.enemies) {
       if (!s.alive) continue;
       let a = s.y - (s.boss ? 178 : s.def.id === "wolf" ? 100 : 132) * s.scale;
       if (s.hp < s.maxHp || s.elite || s.shieldHp > 0)
-        t(s.x, a, s.boss ? 110 : 56, s.hp / s.maxHp, s.elite ? 13081150 : 11024940, s.shieldHp / s.maxHp);
+        t(s.x, a, s.boss ? 130 : 60, s.hp / s.maxHp, s.boss ? 15228448 : s.elite ? 11027210 : 13379634, s.shieldHp / s.maxHp, s, s.boss ? "boss" : s.elite ? "elit" : "dusman");
       let i = s.x - 26,
         r = a - 17,
         n = (o, k) => {
@@ -21443,7 +21466,7 @@ class Rs extends Phaser.Scene {
     for (let s of this.allFighters()) {
       let a = s === this.hero;
       if (!a && s.hp >= s.maxHp) continue;
-      t(s.x, s.y - (a ? 206 : 96), a ? 84 : 40, s.hp / s.maxHp, a ? 15253600 : 6986312);
+      t(s.x, s.y - (a ? 206 : 96), a ? 90 : 44, s.hp / s.maxHp, a ? 4441904 : 5612102, 0, s, a ? "kahraman" : "asker");
     }
   }
   finish(e) {
