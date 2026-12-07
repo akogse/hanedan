@@ -660,15 +660,6 @@ var zt = {
       originY: 0.979,
       bodyHeight: 290.0,
     },
-    boss_kizil_haberci_saldiri: {
-      url: "assets/anim_boss_kizil_haberci_saldiri.webp",
-      frameWidth: 299,
-      frameHeight: 294,
-      frames: 18,
-      originX: 0.4956,
-      originY: 0.9922,
-      bodyHeight: 290.0,
-    },
     boss_kizil_haberci_olum: {
       url: "assets/anim_boss_kizil_haberci_olum.webp",
       frameWidth: 306,
@@ -678,13 +669,22 @@ var zt = {
       originY: 0.9821,
       bodyHeight: 290.0,
     },
+    boss_kizil_haberci_saldiri: {
+      url: "assets/anim_boss_kizil_haberci_saldiri.webp",
+      frameWidth: 304,
+      frameHeight: 343,
+      frames: 18,
+      originX: 0.5036,
+      originY: 0.9911,
+      bodyHeight: 290.0,
+    },
     boss_kizil_haberci_yetenek: {
       url: "assets/anim_boss_kizil_haberci_yetenek.webp",
-      frameWidth: 298,
-      frameHeight: 318,
+      frameWidth: 382,
+      frameHeight: 342,
       frames: 20,
-      originX: 0.4989,
-      originY: 0.9928,
+      originX: 0.4943,
+      originY: 0.9911,
       bodyHeight: 290.0,
     },
     boss_kemik_krali_olum: {
@@ -1343,6 +1343,42 @@ var zt = {
       originX: 0.4932,
       originY: 0.9913,
       bodyHeight: 220.0,
+    },
+    kh_zafer_aldric: {
+      url: "assets/anim_kh_zafer_aldric.webp",
+      frameWidth: 373,
+      frameHeight: 366,
+      frames: 24,
+      originX: 0.7065,
+      originY: 0.9941,
+      bodyHeight: 360.0,
+    },
+    kh_zafer_sarya: {
+      url: "assets/anim_kh_zafer_sarya.webp",
+      frameWidth: 319,
+      frameHeight: 364,
+      frames: 24,
+      originX: 0.6281,
+      originY: 0.994,
+      bodyHeight: 360.0,
+    },
+    kh_zafer_velmora: {
+      url: "assets/anim_kh_zafer_velmora.webp",
+      frameWidth: 270,
+      frameHeight: 376,
+      frames: 24,
+      originX: 0.5294,
+      originY: 0.9942,
+      bodyHeight: 360.0,
+    },
+    kh_zafer_thorgar: {
+      url: "assets/anim_kh_zafer_thorgar.webp",
+      frameWidth: 256,
+      frameHeight: 369,
+      frames: 24,
+      originX: 0.5021,
+      originY: 0.9941,
+      bodyHeight: 360.0,
     },
     kahraman_aldric_yuru: {
       url: "assets/anim_kahraman_aldric_yuru.webp",
@@ -2291,15 +2327,123 @@ var zt = {
       bodyHeight: 270.0,
       hit: 0.708,
     },
+    kule_fuzyon_asit_1_bekle: {
+      url: "assets/anim_kule_fuzyon_asit_1_bekle.webp",
+      frameWidth: 172,
+      frameHeight: 306,
+      frames: 36,
+      originX: 0.5,
+      originY: 0.8803,
+      bodyHeight: 270.0,
+    },
+    kule_fuzyon_asit_2_bekle: {
+      url: "assets/anim_kule_fuzyon_asit_2_bekle.webp",
+      frameWidth: 171,
+      frameHeight: 309,
+      frames: 36,
+      originX: 0.501,
+      originY: 0.8701,
+      bodyHeight: 270.0,
+    },
+    kule_fuzyon_buhar_1_bekle: {
+      url: "assets/anim_kule_fuzyon_buhar_1_bekle.webp",
+      frameWidth: 221,
+      frameHeight: 315,
+      frames: 36,
+      originX: 0.4984,
+      originY: 0.8177,
+      bodyHeight: 270.0,
+    },
+    kule_fuzyon_buhar_2_bekle: {
+      url: "assets/anim_kule_fuzyon_buhar_2_bekle.webp",
+      frameWidth: 223,
+      frameHeight: 317,
+      frames: 36,
+      originX: 0.5016,
+      originY: 0.8239,
+      bodyHeight: 270.0,
+    },
+    kule_fuzyon_curuk_1_bekle: {
+      url: "assets/anim_kule_fuzyon_curuk_1_bekle.webp",
+      frameWidth: 177,
+      frameHeight: 274,
+      frames: 36,
+      originX: 0.502,
+      originY: 0.887,
+      bodyHeight: 270.0,
+    },
+    kule_fuzyon_curuk_2_bekle: {
+      url: "assets/anim_kule_fuzyon_curuk_2_bekle.webp",
+      frameWidth: 181,
+      frameHeight: 274,
+      frames: 36,
+      originX: 0.5,
+      originY: 0.8702,
+      bodyHeight: 270.0,
+    },
+    kule_fuzyon_duman_1_bekle: {
+      url: "assets/anim_kule_fuzyon_duman_1_bekle.webp",
+      frameWidth: 214,
+      frameHeight: 317,
+      frames: 36,
+      originX: 0.5,
+      originY: 0.8273,
+      bodyHeight: 270.0,
+    },
+    kule_fuzyon_duman_2_bekle: {
+      url: "assets/anim_kule_fuzyon_duman_2_bekle.webp",
+      frameWidth: 229,
+      frameHeight: 317,
+      frames: 36,
+      originX: 0.4992,
+      originY: 0.835,
+      bodyHeight: 270.0,
+    },
+    kule_fuzyon_kutup_1_bekle: {
+      url: "assets/anim_kule_fuzyon_kutup_1_bekle.webp",
+      frameWidth: 156,
+      frameHeight: 274,
+      frames: 36,
+      originX: 0.5,
+      originY: 0.8544,
+      bodyHeight: 270.0,
+    },
+    kule_fuzyon_kutup_2_bekle: {
+      url: "assets/anim_kule_fuzyon_kutup_2_bekle.webp",
+      frameWidth: 163,
+      frameHeight: 274,
+      frames: 36,
+      originX: 0.4957,
+      originY: 0.8505,
+      bodyHeight: 270.0,
+    },
+    kule_fuzyon_simsek_1_bekle: {
+      url: "assets/anim_kule_fuzyon_simsek_1_bekle.webp",
+      frameWidth: 192,
+      frameHeight: 274,
+      frames: 36,
+      originX: 0.5,
+      originY: 0.8131,
+      bodyHeight: 270.0,
+    },
+    kule_fuzyon_simsek_2_bekle: {
+      url: "assets/anim_kule_fuzyon_simsek_2_bekle.webp",
+      frameWidth: 182,
+      frameHeight: 274,
+      frames: 36,
+      originX: 0.5,
+      originY: 0.8239,
+      bodyHeight: 270.0,
+    },
     kule_kisla_dal_berserk_saldiri: {
       url: "assets/anim_kule_kisla_dal_berserk_saldiri.webp",
-      frameWidth: 314,
+      frameWidth: 360,
       frameHeight: 274,
       frames: 30,
-      originX: 0.5,
+      originX: 0.5635,
       originY: 0.7904,
       bodyHeight: 270.0,
-      hit: 0.6,
+      hit: 0.625,
     },
     kule_ayaz_1_bekle: {
       url: "assets/anim_kule_ayaz_1_bekle.webp",
@@ -9134,6 +9278,13 @@ var EFX = {
   efx_yildirim: { url: "assets/efx_yildirim.webp", frameWidth: 300, frameHeight: 172, frames: 10, ax: 0.5, ay: 0.64, sure: 420 },
   efx_zehir: { url: "assets/efx_zehir.webp", frameWidth: 300, frameHeight: 224, frames: 16, ax: 0.33, ay: 0.3, sure: 700 },
   efx_ates: { url: "assets/efx_ates.webp", frameWidth: 300, frameHeight: 169, frames: 12, ax: 0.63, ay: 0.25, sure: 480 },
+  efx_avci_isareti: { url: "assets/efx_avci_isareti.webp", frameWidth: 320, frameHeight: 297, frames: 18, ax: 0.54, ay: 0.489, sure: 1200 },
+  efx_kalkan_duvari: { url: "assets/efx_kalkan_duvari.webp", frameWidth: 320, frameHeight: 239, frames: 18, ax: 0.504, ay: 0.72, sure: 1200 },
+  efx_kizil_ay_dalgasi: { url: "assets/efx_kizil_ay_dalgasi.webp", frameWidth: 320, frameHeight: 266, frames: 18, ax: 0.49, ay: 0.494, sure: 1200 },
+  efx_kraliyet_muhafizi: { url: "assets/efx_kraliyet_muhafizi.webp", frameWidth: 200, frameHeight: 320, frames: 18, ax: 0.498, ay: 0.88, sure: 1200 },
+  efx_kuzgun_suru: { url: "assets/efx_kuzgun_suru.webp", frameWidth: 320, frameHeight: 247, frames: 18, ax: 0.572, ay: 0.439, sure: 1200 },
+  efx_meteor: { url: "assets/efx_meteor.webp", frameWidth: 302, frameHeight: 320, frames: 18, ax: 0.519, ay: 0.595, sure: 1310 },
+  efx_ors_darbesi: { url: "assets/efx_ors_darbesi.webp", frameWidth: 320, frameHeight: 283, frames: 18, ax: 0.562, ay: 0.483, sure: 1200 },
   efx_tipi: { url: "assets/efx_tipi.webp", frameWidth: 360, frameHeight: 202, frames: 16, ax: 0.5, ay: 0.6, sure: 900 },
 };
 // kahraman eşyaları: her eşyanın her kalitesi ayrı çizim (açılışta değil, çanta/ganimet gerektiğinde yüklenir)
@@ -9189,6 +9340,8 @@ function bolumSayfalari(e, t) {
   i.push(...Object.keys(et).filter((r) => r.startsWith("kahraman_" + t + "_")));
   // kışla askerleri ve Aldric'in şövalyeleri (küçük sayfalar, her bölümde)
   i.push(...Object.keys(et).filter((r) => /^(asker|sovalye)_(bekle|yuru|saldiri|olum)$/.test(r)));
+  // zafer ekranındaki canlı kahraman pozu (savaşta önceden yüklenir; sonuç ekranında beklemesin)
+  if ("kh_zafer_" + t in et) i.push("kh_zafer_" + t);
   for (let r of [haritaTam(e), "harita_stage" + (e.harita ?? e.id) + "_arka"]) if (zt[r]) i.push(r);
   return [...new Set(i)];
 }
@@ -20407,6 +20560,8 @@ class Rs extends Phaser.Scene {
       return;
     }
     if (t === "raise" || t === "boneKing") {
+      // Kızıl Ay Habercisi: her yeteneğinde borusundan kızıl ay dalgası
+      if (e.def.id === "kizilHaberci") this.fx.efx("efx_kizil_ay_dalgasi", e.x, e.y - 120, 520, { max: 1 });
       let s = (e.yetenekSira = (e.yetenekSira ?? 0) + 1);
       if (s % 2) {
         let a = t === "boneKing" ? 5 : 4;
@@ -20509,14 +20664,16 @@ class Rs extends Phaser.Scene {
           let h = new Mt(this, o + d, l + (d > 0 ? 8 : -8), Math.round(130 * r), [8 * r, 12 * r], 0.4, "sovalye");
           ((h.lifetime = 15), (h.view.y -= 300), (h.y = l), this.summons.push(h), this.fx.dust(o + d, l, !1));
         }
-        (this.fx.ring(o, l, 90, 13081150, 400, 8),
+        (this.fx.efx("efx_kraliyet_muhafizi", o, l, 300, { max: 1 }),
+          this.fx.ring(o, l, 90, 13081150, 400, 8),
           this.fx.flash(o, l - 60, 16770720, 220, 420),
           this.fx.burst(o, l - 30, "kivilcim", 18, 16770720, 120, 600, 1.2),
           this.cameras.main.shake(140, 0.004));
         break;
       }
       case "ravenSwarm": {
-        (this.fx.burst(t, s - 40, "kivilcim", 40, 2761784, i.radius * 1.1, 800, 2.2),
+        (this.fx.efx("efx_kuzgun_suru", t, s - 30, i.radius * 2.8, { max: 1 }),
+          this.fx.burst(t, s - 40, "kivilcim", 40, 2761784, i.radius * 1.1, 800, 2.2),
           this.fx.burst(t, s - 60, "duman", 8, 1709602, i.radius * 0.8, 900, 1.4),
           this.fx.ring(t, s, i.radius, 3814736, 500, 10));
         for (let n of this.enemiesNear(t, s, i.radius))
@@ -20526,6 +20683,8 @@ class Rs extends Phaser.Scene {
         break;
       }
       case "meteor": {
+        // meteor videosu: düşüş ve patlama tek sahne (çarpma anı oyundaki mermiyle aynı ana denk gelir)
+        let mv = this.fx.efx("efx_meteor", t, s, i.radius * 3.4, { max: 1 });
         this.addProjectile(
           new Me(
             this,
@@ -20549,6 +20708,7 @@ class Rs extends Phaser.Scene {
             0.6,
           ),
         );
+        if (mv) this.projectiles?.[this.projectiles.length - 1]?.sprite?.setAlpha(0);
         break;
       }
       case "shieldWall": {
@@ -20593,7 +20753,7 @@ class Rs extends Phaser.Scene {
             (S.fx.dust(o, l, !0), S.tweens.add({ targets: gor, alpha: 0, scale: 0.6, duration: 260, onComplete: () => gor.destroy() }));
           },
         };
-        (this.summons.push(duvar), this.fx.ring(o, l, i.radius, 16766080, 420, 8), this.fx.flash(o, l - 50, 16770720, 200, 380), this.cameras.main.shake(120, 0.004));
+        (this.summons.push(duvar), this.fx.efx("efx_kalkan_duvari", o, l + 10, 330, { max: 1 }), this.fx.ring(o, l, i.radius, 16766080, 420, 8), this.fx.flash(o, l - 50, 16770720, 200, 380), this.cameras.main.shake(120, 0.004));
         break;
       }
       case "huntersMark": {
@@ -20609,7 +20769,7 @@ class Rs extends Phaser.Scene {
           if (!hedef.alive || hedef.status.markT <= 0 || !isr.active) return (this.events.off("update", tak), isr.destroy());
           isr.setPosition(hedef.x, hedef.y - (hedef.flying ? 70 : 0) + 6);
         };
-        (this.events.on("update", tak), this.fx.flash(hedef.x, hedef.y - 60, 16729156, 120, 300), this.fx.floatText(hedef.x, hedef.y - 140, m("spell.huntersMark"), "#ff8a6a", 30));
+        (this.events.on("update", tak), this.fx.efx("efx_avci_isareti", hedef.x, hedef.y - 50, 230, { max: 1 }), this.fx.flash(hedef.x, hedef.y - 60, 16729156, 120, 300), this.fx.floatText(hedef.x, hedef.y - 140, m("spell.huntersMark"), "#ff8a6a", 30));
         break;
       }
       case "elementStorm": {
@@ -20649,7 +20809,8 @@ class Rs extends Phaser.Scene {
         break;
       }
       case "anvilStrike": {
-        (this.fx.ring(t, s, i.radius, 13081150, 450, 12),
+        (this.fx.efx("efx_ors_darbesi", t, s - 20, i.radius * 2.6, { max: 1 }),
+          this.fx.ring(t, s, i.radius, 13081150, 450, 12),
           this.fx.ring(t, s, i.radius * 0.6, 16769184, 300, 8),
           this.fx.flash(t, s - 20, 16765056, i.radius * 1.4, 300),
           this.fx.burst(t, s, "kivilcim", 22, 16756832, i.radius, 520, 1.3),
@@ -22375,16 +22536,24 @@ class Os extends Phaser.Scene {
     let yan = O / 2 - 560 * k;
     if (yan < 150) return !1;
     let kh = "kh_tam_" + (this.b.heroId ?? P().hero),
+      zk = "kh_zafer_" + (this.b.heroId ?? P().hero),
       H = Math.min(w * 0.86, (yan + 120) * 1.65),
       koy = () => {
         if (!this.scene.isActive() || !this.textures.exists(kh)) return;
-        let im = this.add.image(O / 2 - 560 * k - yan * 0.42, w - 6, kh).setOrigin(0.5, 1).setDepth(1.5);
-        (im.setScale(H / im.height), zafer || im.setTint(8421504).setAlpha(0.85));
+        // zaferde canlı poz (kılıç kalkar, kuzgun konar...), yenilgide soluk durağan resim
+        let canli = zafer && zk in et && this.textures.exists(zk) && this.textures.get(zk).frameTotal > 2,
+          im = canli ? this.add.sprite(O / 2 - 560 * k - yan * 0.42, w - 6, zk, 0).setOrigin(et[zk].originX, et[zk].originY).setDepth(1.5) : this.add.image(O / 2 - 560 * k - yan * 0.42, w - 6, kh).setOrigin(0.5, 1).setDepth(1.5);
+        (im.setScale(H / (canli ? et[zk].bodyHeight : im.height)), zafer || im.setTint(8421504).setAlpha(0.85));
+        if (canli) {
+          let d = { f: 0 };
+          this.tweens.add({ targets: d, f: et[zk].frames - 0.001, duration: 4000, repeat: -1, onUpdate: () => im.active && im.setFrame(Math.floor(d.f)) });
+        }
         let x0 = im.x;
         (im.setX(x0 - 80).setAlpha(0), this.tweens.add({ targets: im, x: x0, alpha: zafer ? 1 : 0.85, duration: 700, delay: 300, ease: "Cubic.Out" }));
-        if (zafer) this.tweens.add({ targets: im, scaleY: im.scaleY * 1.008, duration: 1800, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
+        if (zafer && !canli) this.tweens.add({ targets: im, scaleY: im.scaleY * 1.008, duration: 1800, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
       };
-    this.textures.exists(kh) ? koy() : sayfaIste(this, [kh], koy);
+    let iste = [kh, ...(zafer && zk in et ? [zk] : [])].filter((q) => !this.textures.exists(q));
+    iste.length ? sayfaIste(this, iste, koy) : koy();
     let sk = zafer ? "z_zafer_sancagi" : "z_yenilgi_sancagi",
       ra = this.sonRapor;
     // rapor paneli çerçevesiyle birlikte sağdaki boşluğa sığmalı (16:9'da sağdan kesiliyordu); sığmıyorsa puan ortadaki satırda gösterilir
