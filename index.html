@@ -459,6 +459,7 @@
     dunya_cag2_genis: "assets/dunya_cag2_genis.webp?v=519dbede",
     dunya_bulut_on_1: "assets/dunya_bulut_on_1.webp?v=a7666c53",
     dunya_bulut_on_2: "assets/dunya_bulut_on_2.webp?v=487017e0",
+    tablo_stage1_donus: "assets/tablo_stage1_donus.webp?v=8d2ccc67",
     harita_genis1: "assets/harita_genis1.webp?v=0efa2552",
     harita_genis2: "assets/harita_genis2.webp?v=945a6802",
     harita_genis3: "assets/harita_genis3.webp?v=fa4a7b17",
@@ -10081,7 +10082,7 @@ var EFX = {
 };
 // kahraman eşyaları: her eşyanın her kalitesi ayrı çizim (açılışta değil, çanta/ganimet gerektiğinde yüklenir)
 for (let h of ["aldric", "sarya", "velmora", "thorgar"]) for (let y of ["silah", "zirh", "tilsim"]) for (let b = 0; b < 3; b++) for (let q = 0; q < 3; q++) zt["ganimet_" + h + "_" + y + "_" + b + "_" + q] = "assets/ganimet_" + h + "_" + y + "_" + b + "_" + q + ".webp";
-var AGIR = /^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
+var AGIR = /^tablo_|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
 for (let k in EFX) et[k] = { url: EFX[k].url, frameWidth: EFX[k].frameWidth, frameHeight: EFX[k].frameHeight, frames: EFX[k].frames, originX: EFX[k].ax, originY: EFX[k].ay, bodyHeight: EFX[k].frameHeight };
 function sayfaIste(e, t, s) {
   // e: sahne, t: anahtar listesi (et ya da zt), s: hepsi gelince çağrılır
@@ -10137,9 +10138,15 @@ function bolumSayfalari(e, t) {
   // zafer ekranındaki canlı kahraman pozu (savaşta önceden yüklenir; sonuç ekranında beklemesin)
   if ("kh_zafer_" + t in et) i.push("kh_zafer_" + t);
   i.push("efx_kule_duman");
-  for (let r of [haritaTam(e), "harita_stage" + (e.harita ?? e.id) + "_arka", "harita_genis" + (e.harita ?? e.id)]) if (zt[r]) i.push(r);
+  let tb = tabloBul(e);
+  if (tb) {
+    // tek tablo: eski harita, genişletilmiş dolgu ve ön plan dalları yüklenmez
+    i.push(tb.img, "sis_seridi", "bulut_golgesi", "isik_huzmesi");
+    return [...new Set(i)].filter((k) => zt[k] || k in et);
+  }
+  for (let r of [haritaTam(e), "harita_stage" + (e.harita ?? e.id) + "_arka", GENIS_ACIK ? "harita_genis" + (e.harita ?? e.id) : ""]) if (zt[r]) i.push(r);
   // derinlik katmanları (genişletilmiş haritalarda)
-  if (zt["harita_genis" + (e.harita ?? e.id)]) i.push(...(GENIS_ON[e.harita ?? e.id] ?? []), "sis_seridi", "bulut_golgesi", "isik_huzmesi");
+  if (GENIS_ACIK && zt["harita_genis" + (e.harita ?? e.id)]) i.push(...(GENIS_ON[e.harita ?? e.id] ?? []), "sis_seridi", "bulut_golgesi", "isik_huzmesi");
   return [...new Set(i)];
 }
 function da(e) {
@@ -12391,6 +12398,26 @@ var GENIS = { sw: 1536, sh: 1024, cw: 900, ch: 506, x: 318, y: 330 },
   // ekranda menülerin kapladığı şeritler (oyun alanı aralarına sığar)
   MENU_UST = 110,
   MENU_ALT = 150;
+// TEK TABLO harita: oyun alanı, çevresi ve ufku tek resim (yapıştırma, ayna, dolgu yok).
+// Resmin tamamı oyun dünyası; oyun alanı resmin y0..(y0 + sw*9/16) bandı (2304x1296 birim). Yol ve yuvalar bu resme göre ölçüldü.
+// Açılışta resim ekran genişliğini doldurur, oyun alanı menülerin arasına oturur; yukarı kaydırınca ufuk, aşağı kaydırınca ön plan.
+// eski "genişletilmiş" savaş haritası (küçük haritayı başka bir manzaraya yapıştırma + ön plan dalları) kapalı:
+// ek yerleri ve uyumsuz ışık veriyordu. Tek tablosu gelmemiş haritalar ekranı kaplar, kenarda boşluk bırakmaz.
+var GENIS_ACIK = !1;
+var TABLO = {
+  harita_stage1_donus: {
+    img: "tablo_stage1_donus",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 560), b(142, 560), b(235, 599), b(300, 670), b(340, 762), b(382, 833), b(413, 860), b(462, 884), b(537, 896), b(585, 884), b(629, 862), b(700, 782), b(772, 585), b(852, 474), b(906, 429), b(951, 407), b(1011, 396), b(1056, 401), b(1135, 431), b(1195, 491), b(1225, 550), b(1251, 639), b(1285, 718), b(1325, 787), b(1373, 832), b(1405, 858), b(1479, 894), b(1599, 914), b(1667, 917), b(1768, 890), b(1885, 823), b(1936, 752), b(1968, 626), b(1987, 597), b(2064, 549), b(2129, 520), b(2190, 505)]],
+    spots: [b(387, 566), b(579, 645), b(708, 453), b(708, 950), b(836, 774), b(963, 582), b(1140, 678), b(1251, 885), b(1264, 372), b(1362, 566), b(1428, 996), b(1478, 741), b(1760, 740)],
+    castle: b(2193, 492),
+  },
+};
+function tabloBul(e) {
+  return e && !e.kizilay ? TABLO[haritaTam(e)] ?? null : null;
+}
 // can barı çerçevelerinde iç kanal (görsel kesirleri: x0, x1, y0, y1)
 var BAR_KANAL = { bar_cerceve_dusman: [0.1348, 0.877, 0.4224, 0.5776], bar_cerceve_elit: [0.1387, 0.8652, 0.4, 0.6], bar_cerceve_boss: [0.1562, 0.916, 0.418, 0.5492], bar_cerceve_dost: [0.1602, 0.873, 0.4381, 0.5714] };
 var KALESIZ_HARITA = !0,
@@ -20234,6 +20261,11 @@ class Rs extends Phaser.Scene {
     let e = (this.stage = this.init0.stageId === 99 && this.sonsuzHazir ? this.sonsuzHazir : bolumBul(this.init0.stageId));
     if ((this.init0.resume?.etk ?? this.init0.etk) === "akin") e = this.stage = { ...e, waves: akinDalgalari(e.waves), bossName: null };
     this.sonsuzHazir = null;
+    // tek tablo haritada yol, yuvalar ve kale o resme göre ölçülmüş kendi değerlerini kullanır
+    {
+      let tb = tabloBul(e);
+      if (tb) e = this.stage = { ...e, paths: tb.paths, buildSpots: tb.spots, mineSpots: tb.mines ?? [], castle: tb.castle, river: null, tablo: tb };
+    }
     ((muzikHava = e.kizilay ? "kizilay" : e.hava ?? null),
       (muzikSampiyon = !!e.waves?.some((q) => q.groups.some((g) => g.boss === "kinli" || g.boss === "sampiyon"))),
       (pt = null),
@@ -20336,7 +20368,7 @@ class Rs extends Phaser.Scene {
       h.setDisplaySize(re * 0.85, re * 0.85 * 0.667);
       this.tweens.add({ targets: h, alpha: 0.14, duration: 5200, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
     }
-    let on = GENIS_ON[G.n] ?? [];
+    let on = G.tablo ? [] : GENIS_ON[G.n] ?? [];
     this.onPlan = [];
     let ekle = (k, x, y, ox, oy, gen, yuk, fx, d) => {
       if (!k || !this.textures.exists(k)) return;
@@ -20371,7 +20403,13 @@ class Rs extends Phaser.Scene {
     let hN = e.harita ?? e.id,
       gk = "harita_genis" + hN;
     this.genis = null;
-    if (i && this.textures.exists(gk) && !e.kizilay) {
+    let TB = e.tablo && this.textures.exists(e.tablo.img) ? e.tablo : null;
+    if (TB) {
+      // tek tablo: resmin tamamı dünya; oyun alanı (0..re, 0..ue) resmin y0 bandı
+      let k = re / TB.sw,
+        G = (this.genis = { x: 0, y: -TB.y0 * k, w: re, h: TB.sh * k, n: hN, tablo: !0 });
+      this.add.image(G.x, G.y, TB.img).setOrigin(0).setDisplaySize(G.w, G.h).setDepth(-1020);
+    } else if (GENIS_ACIK && i && this.textures.exists(gk) && !e.kizilay) {
       let kx = re / GENIS.cw,
         ky = ue / GENIS.ch,
         G = (this.genis = { x: -GENIS.x * kx, y: -GENIS.y * ky, w: GENIS.sw * kx, h: GENIS.sh * ky, n: hN });
@@ -20385,7 +20423,7 @@ class Rs extends Phaser.Scene {
           videoAdres(videoSec(gv.video), 8000).then((u) => v.scene && (v.loadURL(u, !0), v.play(!0))));
       }
     }
-    if (i) {
+    if (i && !TB) {
       let im = this.add.image(0, 0, a).setOrigin(0).setDisplaySize(re, ue).setDepth(-1000);
       // genişletilmiş haritada keskin oyun alanı kenarlarından yumuşakça çevreye karışır (ek yeri görünmez)
       if (this.genis) {
@@ -20400,11 +20438,11 @@ class Rs extends Phaser.Scene {
         let mk = this.make.image({ x: 0, y: 0, key: "kenar_yumusak", add: !1 }).setOrigin(0).setDisplaySize(re, ue);
         im.setMask(mk.createBitmapMask());
       }
-    } else this.add.tileSprite(0, 0, re, ue, "harita_zemin_cim").setOrigin(0).setDepth(-1000);
-    this.haritaKey = i ? a : null;
+    } else if (!TB) this.add.tileSprite(0, 0, re, ue, "harita_zemin_cim").setOrigin(0).setDepth(-1000);
+    this.haritaKey = i && !TB ? a : null;
     // canlı (videolu) harita yalnız gündüz ilk ziyarette; havalı dönüşte ressam sürümü durağan
     let ck = e.kizilay ? "harita_kizilay_canli" : "harita_stage" + (e.harita ?? e.id) + "_canli",
-      r = s && (!e.hava || e.kizilay) ? ha(ck) : null;
+      r = s && !TB && (!e.hava || e.kizilay) ? ha(ck) : null;
     if (r) {
       let g = this.add.video(0, 0).setOrigin(0).setDepth(-999).setVisible(!1),
         p = this.make
@@ -20491,7 +20529,14 @@ class Rs extends Phaser.Scene {
               .setDepth(g.y - 40)
           : C(this, g.x, g.y + 22, "insa_noktasi").setDepth(g.y - 40);
         if (s) y.setAlpha(0);
-        if (e.mineSpots.includes(p)) y.setTint(16766080).setAlpha(s ? 0 : 1);
+        // tek tabloda yuvalar resimde boyalı değil: kulenin oturduğu taş halkalı toprak, gecede ışığa göre kısılır
+        if (TB && M("kule_zemin")) {
+          y.destroy();
+          let kz = e.hava === "kis" && M("kule_zemin_kis") ? "kule_zemin_kis" : "kule_zemin";
+          y = this.add.image(g.x, g.y + 24, kz).setDisplaySize(200, 92).setDepth(g.y - 40);
+          if (e.hava) y.setTint({ gece: 9478336, kis: 14214384, firtina: 10135712 }[e.hava] ?? 16777215);
+        }
+        if (e.mineSpots.includes(p)) y.setTint(16766080).setAlpha(s && !TB ? 0 : 1);
         this.spotImgs[p] = y;
       }));
     let l = (g, p, y) => {
@@ -20909,12 +20954,32 @@ class Rs extends Phaser.Scene {
     // açılışta haritanın tamamı görünür (yukarıdan, hâkim bakış); parmakla yakınlaşılır.
     // ekran oranı haritadan geniş/uzunsa kalan şeritler haritanın karartılmış, büyütülmüş kopyasıyla dolar
     // genişletilmiş harita: oyun alanı üst ve alt menünün arasına sığar; menüler haritanın genişleyen kenarına oturur
+    if (this.genis?.tablo) {
+      // tek tablo: resim ekranı doldurur (kenarda boşluk, ayna ya da dolgu yok); oyun alanı menülerin arasına ortalanır,
+      // yukarı kaydırınca ufuk, aşağı kaydırınca ön plan görünür
+      let G = this.genis,
+        z0 = Math.max(W / G.w, H / G.h);
+      ((this.minZoom = z0), (this.kaplaZoom = z0));
+      let y0 = 1 / 0,
+        y1 = -1 / 0;
+      for (let P of this.paths) for (let q of P.pts) if (q.x > 0 && q.x < re) ((y0 = Math.min(y0, q.y)), (y1 = Math.max(y1, q.y)));
+      for (let q of this.stage.buildSpots) ((y0 = Math.min(y0, q.y - 120)), (y1 = Math.max(y1, q.y + 60)));
+      (e.setZoom(z0), this.sinirKur(), e.centerOn(re / 2, (y0 + y1) / 2 + (MENU_UST - MENU_ALT) / 2 / z0 * -1), this.fx.setZoom(z0));
+      this.derinlikKur();
+      return;
+    }
     if (this.genis) {
       let G = this.genis,
         z0 = Math.min(W / re, (H - MENU_UST - MENU_ALT) / ue);
       ((this.minZoom = z0), (this.kaplaZoom = Math.max(W / G.w, H / G.h)));
       (e.setZoom(z0), this.sinirKur(), e.centerOn(re / 2, ue / 2 + (MENU_ALT - MENU_UST) / 2 / z0), this.fx.setZoom(z0));
       this.derinlikKur();
+      return;
+    }
+    // telefon (ekran 16:9'dan geniş): harita ekran genişliğini doldurur, üst ve alt kenar kaydırılarak görülür; ayna şeridi yok
+    if (W / H >= re / ue - 0.01) {
+      ((this.minZoom = kapla), (this.kaplaZoom = kapla));
+      (e.setZoom(kapla), this.sinirKur(), e.centerOn(re / 2, ue / 2 + (MENU_ALT - MENU_UST) / 2 / kapla), this.fx.setZoom(kapla));
       return;
     }
     this.minZoom = sig;
