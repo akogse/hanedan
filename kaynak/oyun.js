@@ -17587,21 +17587,43 @@ class Ss {
       })(this.sprite),
       this.def.id === "barracks")
     ) {
-      let e = this.lv.soldiers;
-      for (let t of this.soldiers)
-        ((t.maxHp = this.soldierHp()), (t.hp = t.maxHp), (t.damage = e.damage), (t.armor = e.armor));
+      let e = this.lv.soldiers,
+        d = this.askerDuzen();
+      // tür ya da sayı değiştiyse askerler yeni düzenle çıkar (kışladan yeni birlik)
+      if (this.askerTur !== d.img + ":" + d.n) {
+        for (let t of this.soldiers) {
+          if (t.engaged && t.engaged.blockedBy === t) t.engaged.blockedBy = null;
+          t.destroy();
+        }
+        ((this.soldiers = []), (this.respawn = []), this.spawnSoldiers());
+      } else
+        for (let t of this.soldiers)
+          ((t.maxHp = Math.round(this.soldierHp() * d.k)), (t.hp = t.maxHp), (t.damage = e.damage.map((x) => x * d.k)), (t.armor = e.armor));
     }
   }
   soldierHp() {
     let e = this.lv.soldiers.hp;
     return Math.round(e * heroKule("barracks", this.s.heroId).asker * (1 + (this.s.ganAsker ?? 0)) * tacKule("barracks") * (1 + (RUN_ETKI.kalkan * runBonus("barracks", "kalkan")) / 100));
   }
+  // kışla seviyesiyle asker türü ve sayısı değişir: 1. seviye 2 milis, 2. seviye 3 asker, 3. seviye 3 ağır piyade, Öfkeli Savaşçı 4 berserker
+  // (toplam can ve hasar korunur: az asker daha güçlü; o türün çizimi yoksa mevcut asker görseli kullanılır)
+  askerDuzen() {
+    let e = this.lv.soldiers,
+      b = this.branch,
+      bz = b === "berserkers",
+      n = e.n ?? (bz ? 4 : b ? 3 : this.level === 1 ? 2 : 3),
+      tur = bz ? "asker_berserker" : b ? (e.img ?? "asker") : ["asker_milis", "asker", "asker_agir_piyade"][Math.min(2, this.level - 1)],
+      img = M(tur) || Q(tur + "_bekle") ? tur : e.img && M(e.img) ? e.img : "asker";
+    return { n, img, k: 3 / n };
+  }
   spawnSoldiers() {
-    let e = this.lv.soldiers;
-    for (let t = 0; t < 3; t++) {
+    let e = this.lv.soldiers,
+      d = this.askerDuzen();
+    this.askerTur = d.img + ":" + d.n;
+    for (let t = 0; t < d.n; t++) {
       let s = this.slotOffset(t),
-        a = new Mt(this.s, this.rally.x + s.x, this.rally.y + s.y, this.soldierHp(), e.damage, e.armor, e.img && M(e.img) ? e.img : "asker");
-      ((a.rate = e.rate ?? 1), e.tint && (a.tint = e.tint) && a.img.setTint(e.tint));
+        a = new Mt(this.s, this.rally.x + s.x, this.rally.y + s.y, Math.round(this.soldierHp() * d.k), e.damage.map((x) => x * d.k), e.armor, d.img);
+      ((a.rate = e.rate ?? 1), e.tint && d.img === "asker" && (a.tint = e.tint) && a.img.setTint(e.tint));
       ((a.x = this.x), (a.y = this.y + 30), this.soldiers.push(a), this.respawn.push(0));
     }
   }
@@ -17610,7 +17632,8 @@ class Ss {
       { x: -30, y: -14 },
       { x: 30, y: -10 },
       { x: 0, y: 22 },
-    ][e];
+      { x: 0, y: -40 },
+    ][e % 4];
   }
   setRally(e) {
     ((this.rally = e),
@@ -19425,7 +19448,7 @@ class Rs extends Phaser.Scene {
       let D = { x: F.x + (KK[0] - KF[0]) * G, y: F.y + (KK[1] - KF[1]) * G };
       this.kaleHava = e.hava && M("kale_buyuk_" + e.hava) ? "kale_buyuk_" + e.hava : "kale_buyuk";
       this.castle = this.add.image(F.x, F.y, this.kaleHava).setOrigin(KF[0], KF[1]);
-      (this.castle.setScale(G / this.castle.width).setDepth(D.y - 2), (this.castleInBg = !1), (this.kaleSprite = !0), this.kaleTint());
+      (this.castle.setScale(G / this.castle.width).setDepth(F.y - G * 0.55), (this.castleInBg = !1), (this.kaleSprite = !0), this.kaleTint());
       this.paths = this.paths.map((P) => {
         // F'ye en yakın noktada kes (yan yollar ana yola birleştiği için hepsinin kuyruğu aynı), köprü boyunca kapıya uzat
         let en = -1,
@@ -22203,7 +22226,10 @@ class Os extends Phaser.Scene {
       [m("hud.target"), m("target." + e.def.target)],
       [m("hud.priority"), m("priority." + e.def.priority), !0],
     ];
-    if (t.soldiers) a.push([m("hud.soldiers"), `3 × ${e.soldierHp()} ❤  ${t.soldiers.damage[0]}–${t.soldiers.damage[1]} ⚔`, !0]);
+    if (t.soldiers) {
+      let dz = e.askerDuzen();
+      a.push([m("hud.soldiers"), `${dz.n} × ${Math.round(e.soldierHp() * dz.k)} ❤  ${Math.round(t.soldiers.damage[0] * dz.k)}–${Math.round(t.soldiers.damage[1] * dz.k)} ⚔`, !0]);
+    }
     else if (t.income) a.push([m("hud.income"), `+${t.income} / ${t.interval} ${saniyeK()}`]);
     else if (t.buff) a.push([m("hud.buff"), `+${Math.round(t.buff * 100)}%`]);
     else (a.push([m("hud.damage"), `${t.damage[0]}–${t.damage[1]}`]), a.push([m("hud.rate"), t.rate.toFixed(2) + " " + saniyeK()]));
