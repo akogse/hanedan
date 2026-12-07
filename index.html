@@ -17510,10 +17510,31 @@ class Ss {
     if (
       ((this.level = r),
       (this.sprite = e.add.sprite(a, i + 22, this.artKey()).setDepth(i + 22)),
+      this.zeminKur(),
       this.applyArt(),
       t.id === "barracks")
     )
       ((this.rally = n ?? e.defaultRally(a, i, this.lv.range)), this.spawnSoldiers());
+  }
+  // kule yere otursun: altında zemin izi (çizimi varsa) ve yumuşak temas gölgesi; havada duruyormuş gibi görünmesin
+  zeminKur() {
+    let e = this.s,
+      W = (xt[this.artKey()]?.w ?? 175) * 1.02,
+      x = this.x,
+      y = this.y + 24,
+      D = this.y + 21,
+      kis = e.stage?.hava === "kis",
+      zk = kis && M("kule_zemin_kis") ? "kule_zemin_kis" : M("kule_zemin") ? "kule_zemin" : null;
+    this.zemin = [];
+    if (zk) this.zemin.push(e.add.image(x, y, zk).setDisplaySize(W * 1.35, W * 0.62).setDepth(D - 0.2));
+    if (!e.textures.exists("golge_yumusak")) {
+      let c = e.textures.createCanvas("golge_yumusak", 128, 128),
+        x2 = c.getContext(),
+        gr = x2.createRadialGradient(64, 64, 0, 64, 64, 64);
+      (gr.addColorStop(0, "rgba(8,6,4,1)"), gr.addColorStop(0.45, "rgba(8,6,4,0.75)"), gr.addColorStop(1, "rgba(8,6,4,0)"), (x2.fillStyle = gr), x2.fillRect(0, 0, 128, 128), c.refresh());
+    }
+    for (let [g, h, a] of [[1.12, 0.38, 0.42], [0.7, 0.22, 0.38]])
+      this.zemin.push(e.add.image(x, y - 2, "golge_yumusak").setDisplaySize(W * g, W * h).setAlpha(a).setDepth(D));
   }
   get lv() {
     return this.branch ? DAL[this.branch] : this.def.levels[this.level - 1];
@@ -18341,6 +18362,7 @@ class Ss {
   }
   destroy() {
     (this.sprite.off("animationcomplete"), this.sprite.destroy(), this.harman?.destroy());
+    for (let z of this.zemin ?? []) z.destroy();
     for (let e of this.soldiers) {
       if (e.engaged && e.engaged.blockedBy === e) e.engaged.blockedBy = null;
       e.destroy();
