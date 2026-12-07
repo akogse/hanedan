@@ -17190,7 +17190,16 @@ class Mt {
         return;
       }
     }
-    if (this.engaged && (!this.engaged.alive || this.engaged.blockedBy !== this)) this.engaged = null;
+    // son öldürdüğü yerde kalır: tuttuğu düşman ölünce bekleme noktası olduğu yer olur (oyuncunun gönderdiği noktadan çok uzaklaşmadan)
+    if (this.engaged && (!this.engaged.alive || this.engaged.blockedBy !== this)) {
+      let ol = !this.engaged.alive;
+      this.engaged = null;
+      if (ol) {
+        let ax = this.capaX ?? this.guardX,
+          ay = this.capaY ?? this.guardY;
+        if (Math.hypot(this.x - ax, this.y - ay) <= KAHRAMAN_TASMA) ((this.guardX = this.x), (this.guardY = this.y));
+      }
+    }
     if (!this.engaged) {
       let n = null,
         o = 1 / 0;
@@ -18175,7 +18184,10 @@ class Ss {
 var hi = 130,
   Ts = 1,
   ui = 0.6,
-  Ma = 150;
+  Ma = 150,
+  // kahraman: menzile giren düşmana yürür; oyuncunun gönderdiği noktadan en fazla bu kadar uzaklaşır
+  KAHRAMAN_GORUS = 250,
+  KAHRAMAN_TASMA = 420;
 class Ms {
   s;
   def;
@@ -18323,11 +18335,17 @@ class Ms {
   }
   moveTo(e, t) {
     Ie("ses_kahraman_" + this.def.id + "_emir" + (Jt === "en" ? "_en" : ""), null, { volume: 0.9, minGapMs: 2500, maxLive: 1, detune: 0 });
-    ((this.guardX = e), (this.guardY = t), this.birakHepsi());
+    ((this.guardX = this.capaX = e), (this.guardY = this.capaY = t), this.birakHepsi());
     ((this.engaged = null), (this.target = null), this.s.fx.ring(e, t, 50, 15255674, 400, 5));
   }
   birakHepsi() {
     for (let h of this.s.enemies) if (h.blockedBy === this) h.blockedBy = null;
+  }
+  // son öldürdüğü yerde kalır (oyuncunun gönderdiği noktadan tasma mesafesi içinde)
+  sonOldurme() {
+    let ax = this.capaX ?? this.guardX,
+      ay = this.capaY ?? this.guardY;
+    if (this.alive && Math.hypot(this.x - ax, this.y - ay) <= KAHRAMAN_TASMA) ((this.guardX = this.x), (this.guardY = this.y));
   }
   takeHit(e) {
     if (!this.alive) return;
@@ -18369,7 +18387,16 @@ class Ms {
     }
     if ((this.tickOneShot(e), this.hp < this.maxHp)) this.hp = Math.min(this.maxHp, this.hp + this.maxHp * 0.015 * e);
     if (this.passiveCd > 0) this.passiveCd -= e;
-    if (this.engaged && (!this.engaged.alive || this.engaged.blockedBy !== this)) this.engaged = null;
+    // son öldürdüğü yerde kalır: tuttuğu düşman ölünce bekleme noktası olduğu yer olur (oyuncunun gönderdiği noktadan çok uzaklaşmadan)
+    if (this.engaged && (!this.engaged.alive || this.engaged.blockedBy !== this)) {
+      let ol = !this.engaged.alive;
+      this.engaged = null;
+      if (ol) {
+        let ax = this.capaX ?? this.guardX,
+          ay = this.capaY ?? this.guardY;
+        if (Math.hypot(this.x - ax, this.y - ay) <= KAHRAMAN_TASMA) ((this.guardX = this.x), (this.guardY = this.y));
+      }
+    }
     if (
       this.target &&
       (!this.target.alive ||
@@ -18380,13 +18407,16 @@ class Ms {
     let t = Math.hypot(this.guardX - this.x, this.guardY - this.y) > 30 && !this.engaged;
     // uzak menzilli kahraman da yanına gelen düşmanı durdurur (yanından geçip gitmesin), ama daha dar alanda
     if (!this.engaged && !t) {
+      // menzile giren düşmana kendisi yürür (yakın dövüşçü geniş görüş alanı); oyuncunun noktasından tasma mesafesinden öteye kovalamaz
       let l = null,
         d = 1 / 0,
-        alan = this.def.ranged ? 95 : Ma;
+        alan = this.def.ranged ? 95 : KAHRAMAN_GORUS,
+        ax = this.capaX ?? this.guardX,
+        ay = this.capaY ?? this.guardY;
       for (let h of this.s.enemies) {
         if (!h.alive || h.flying || h.def.unblockable || (h.blockedBy && h.blockedBy !== this)) continue;
-        let u = Math.hypot(h.x - this.guardX, h.y - this.guardY);
-        if (u < alan && u < d) ((d = u), (l = h));
+        let u = Math.hypot(h.x - this.x, h.y - this.y);
+        if (u < alan && u < d && Math.hypot(h.x - ax, h.y - ay) <= KAHRAMAN_TASMA) ((d = u), (l = h));
       }
       if (l) ((this.engaged = l), (l.blockedBy = this));
     }
@@ -18411,6 +18441,8 @@ class Ms {
     }
     let s = this.guardX,
       a = this.guardY;
+    if (this.engaged && Math.hypot(this.engaged.x - (this.capaX ?? this.guardX), this.engaged.y - (this.capaY ?? this.guardY)) > KAHRAMAN_TASMA + 60)
+      (this.engaged.blockedBy === this && (this.engaged.blockedBy = null), (this.engaged = null));
     if (this.engaged) ((s = this.engaged.x + 40 * this.engaged.facing), (a = this.engaged.y + 4));
     let i = s - this.x,
       r = a - this.y,
@@ -18422,9 +18454,16 @@ class Ms {
         this.oneShot = null;
         let d = this.walkKeyFor(i, r);
         (this.setAnim(d), (this.walkPhase += l / hi), Se(this.img, d, this.walkPhase));
-      } else ((this.bobT += e * 12), (this.img.y = -Math.abs(Math.sin(this.bobT)) * 5));
+      } else {
+        let once = Math.sin(this.bobT);
+        ((this.bobT += (l / 46) * Math.PI), (this.img.y = -Math.abs(Math.sin(this.bobT)) * 9), (this.img.angle = Math.sin(this.bobT) * 4.5));
+        if (Math.sign(once) !== Math.sign(Math.sin(this.bobT))) {
+          let t2 = this.s.add.image(this.x - this.face * 14, this.y + 4, "duman").setTint(10196617).setAlpha(0.42).setScale(0.32).setDepth(this.y - 1);
+          this.s.tweens.add({ targets: t2, x: t2.x - this.face * 24, y: t2.y - 10, scale: 0.6, alpha: 0, duration: 520, onComplete: () => t2.destroy() });
+        }
+      }
       if (!this.walkAnim && Math.abs(i) > 2) this.img.scaleX = Math.sign(i) * this.bs;
-    } else if (((this.img.y = 0), this.walkAnim)) {
+    } else if (((this.img.y = 0), this.walkAnim || (this.img.angle = 0), this.walkAnim)) {
       let l = this.engaged ?? (this.def.ranged ? this.target : null);
       if (this.oneShot);
       else if (this.atkAnim && l) {
@@ -20359,7 +20398,7 @@ class Rs extends Phaser.Scene {
       this.fx.explosion(e.x, e.y, 90);
       for (let a of this.allFighters()) if (Math.hypot(a.x - e.x, a.y - e.y) < 90) a.takeHit(30);
     }
-    if (e.blockedBy && e.blockedBy.engaged === e) e.blockedBy.engaged = null;
+    if (e.blockedBy && e.blockedBy.engaged === e) (e.blockedBy.sonOldurme?.(), (e.blockedBy.engaged = null));
     if (e.durum === "kacar" || e.durum === "cekilir") return this.bossKacar(e);
     if (e.def.ezeli) ((P().ezeli.bitti = !0), j(), this.events.emit("toast", m("ezeli.dustu", { ad: ezeliAd(P().ezeli) })), istat("ezeli"));
     if (((e.blockedBy = null), e.boss)) (this.fx.explosion(e.x, e.y, 160), this.cameras.main.shake(300, 0.008), this.fx.flash?.(e.x, e.y - 60, 16770720, 420, 700));
