@@ -7259,6 +7259,7 @@ class Ze extends Phaser.Scene {
     return P().identity ? "Map" : "Intro";
   }
   preload() {
+    geriYukle(this, ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf"]);
     // video oynatılamazsa (iPhone düşük güç modu vb.) gösterilecek son kare
     zt.acilis_logo && this.load.image("acilis_logo", zt.acilis_logo);
     // ana ekranda dönen oyuncunun kahramanı boy boy durur (ağır görsel: önceden yüklenmez)
@@ -10100,8 +10101,14 @@ var EFX = {
 };
 // kahraman eşyaları: her eşyanın her kalitesi ayrı çizim (açılışta değil, çanta/ganimet gerektiğinde yüklenir)
 for (let h of ["aldric", "sarya", "velmora", "thorgar"]) for (let y of ["silah", "zirh", "tilsim"]) for (let b = 0; b < 3; b++) for (let q = 0; q < 3; q++) zt["ganimet_" + h + "_" + y + "_" + b + "_" + q] = "assets/ganimet_" + h + "_" + y + "_" + b + "_" + q + ".webp";
-var AGIR = /^tablo_|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
+var AGIR = /^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
 for (let k in EFX) et[k] = { url: EFX[k].url, frameWidth: EFX[k].frameWidth, frameHeight: EFX[k].frameHeight, frames: EFX[k].frames, originX: EFX[k].ax, originY: EFX[k].ay, bodyHeight: EFX[k].frameHeight };
+// savaşta gerekmeyen büyük menü ve dünya haritası görselleri savaş boyunca bellekten çıkar (≈160 MB, telefon belleği):
+// ait oldukları sahne açılırken geri yüklenir
+var SAVASTA_BIRAK = ["harita_cag1", "harita_cag2", "dunya_cag1_genis", "dunya_cag2_genis", "ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo", "brf_brifing_harita_cercevesi"];
+function geriYukle(e, t) {
+  for (let k of t) zt[k] && !e.textures.exists(k) && e.load.image(k, zt[k]);
+}
 function sayfaIste(e, t, s) {
   // e: sahne, t: anahtar listesi (et ya da zt), s: hepsi gelince çağrılır
   let a = t.filter((i) => !e.textures.exists(i));
@@ -11097,6 +11104,9 @@ class ms extends Phaser.Scene {
   input0 = null;
   constructor() {
     super("Intro");
+  }
+  preload() {
+    geriYukle(this, ["harita_cag1"]);
   }
   create(e) {
     if ((Ge(this), e?.fade)) this.cameras.main.fadeIn(900, 0, 0, 0);
@@ -13906,6 +13916,9 @@ class _s extends Phaser.Scene {
   constructor() {
     super("Map");
   }
+  preload() {
+    geriYukle(this, ["harita_cag1", "harita_cag2", "dunya_cag1_genis", "dunya_cag2_genis", "brf_brifing_harita_cercevesi"]);
+  }
   create(e) {
     if (e?.fade) this.cameras.main.fadeIn(900, 0, 0, 0);
     (Ge(this),
@@ -15491,6 +15504,10 @@ class _s extends Phaser.Scene {
   secimPanel(e) {
     // Karşı saldırı: iki yerden birini savun; öteki düşer ve perdenin boss bölümü orada geçer
     let sec = SEFER[e.id].s;
+    {
+      let kk = sec.map((h) => (DONUS.includes(h) ? "harita_stage" + h + "_donus_kucuk" : "harita_stage" + h + "_" + HAVA[h] + "_kucuk")).filter((k) => zt[k] && !this.textures.exists(k));
+      if (kk.length) return void sayfaIste(this, kk, () => this.secimPanel(e));
+    }
     this.openModal(() => {
       let PW = 1500,
         PH = 880,
@@ -15537,6 +15554,11 @@ class _s extends Phaser.Scene {
   }
   stagePanel(e) {
     if (e.tur === "secim" && e.secimsiz) return this.secimPanel(e);
+    // harita önizlemesi açılışta yüklenmez (50 önizleme ≈ 45 MB): pencere açılırken gelir
+    {
+      let hk = haritaKucuk(e);
+      if (zt[hk] && !this.textures.exists(hk)) return void sayfaIste(this, [hk], () => this.stagePanel(e));
+    }
     this.openModal(() => {
       // Brifing penceresi (görsel paketi 6): kadife zemin, altın çerçeveli harita, mühürlü parşömen,
       // defneli madalyonlar, kahraman yuvaları ve kılıçlı savaş düğmesi. Yazılar kodla basılır.
@@ -20229,6 +20251,7 @@ class Rs extends Phaser.Scene {
     return this.hero?.def.id ?? P().hero;
   }
   preload() {
+    sayfaBirak(this, SAVASTA_BIRAK);
     let e = bolumBul(this.init0.stageId),
       t = this.init0.resume?.hero ?? P().hero;
     if (e.sonsuz) this.sonsuzHazir = e;
