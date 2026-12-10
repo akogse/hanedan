@@ -12696,6 +12696,13 @@ var TABLO = {
     canli: { ates: [[78, 360, 0.45], [368, 378, 0.45], [660, 420, 0.45], [920, 432, 0.45], [1239, 428, 0.45], [1500, 472, 0.45], [63, 518, 0.45], [232, 848, 0.45], [604, 945, 0.45], [1287, 878, 0.45], [1430, 806, 0.45], [1208, 128, 1.0]], ay: [308, 75, 78], gok: [0, 0, 1536, 150], vadi: [170, 330], zemin: [600, 1010] },
   },
 };
+// tek tablo haritanın canlı videosu (resmin birebir hizalı canlanmış hâli): video yalnız maskenin beyaz yerlerinde (su, ağaç, sis, ateş) oynar,
+// yol ve zemin keskin resimden gelir. Video gelen haritada koddaki ortam efektleri kapalı (kullanıcı videoyu istiyor)
+var TABLO_VIDEO = new Set(["stage4_tam"]);
+function tabloVideo(TB) {
+  let ad = TB?.img?.replace(/^tablo_/, "");
+  return ad && TABLO_VIDEO.has(ad) ? { video: "canli/tablo_" + ad + ".mp4", mask: "canli/tablo_" + ad + "_maske.png", key: "tablo_" + ad + "_vmaske" } : null;
+}
 function tabloBul(e) {
   return e ? TABLO[haritaTam(e)] ?? null : null;
 }
@@ -20524,6 +20531,10 @@ class Rs extends Phaser.Scene {
     {
       let ck = e.kizilay ? "harita_kizilay_canli" : "harita_stage" + (e.harita ?? e.id) + "_canli";
       if (!tabloBul(e) && Rt[ck]?.mask && !this.textures.exists(ck + "_maske")) this.load.image(ck + "_maske", Rt[ck].mask);
+      let tv = tabloVideo(tabloBul(e));
+      if (tv && !this.textures.exists(tv.key)) this.load.image(tv.key, tv.mask);
+      // video arkada şimdiden inmeye başlar
+      tv && videoHazirla(tv.video);
     }
     if (!s.length) return;
     // bölüm yükleme ekranı: bölümün haritası karartılmış, çağ ve bölüm sırası, süslü ad, altın dolan çubuk
@@ -20878,7 +20889,17 @@ class Rs extends Phaser.Scene {
       let k = re / TB.sw,
         G = (this.genis = { x: 0, y: -TB.y0 * k, w: re, h: TB.sh * k, n: hN, tablo: !0 });
       this.add.image(G.x, G.y, TB.img).setOrigin(0).setDisplaySize(G.w, G.h).setDepth(-1020);
-      this.tabloCanlandir(TB, G, k);
+      let tv = tabloVideo(TB);
+      if (tv && this.textures.exists(tv.key)) {
+        let v = this.add.video(G.x, G.y).setOrigin(0).setDepth(-1019).setVisible(!1),
+          mk = this.make.image({ x: G.x, y: G.y, key: tv.key, add: !1 }).setOrigin(0).setDisplaySize(G.w, G.h);
+        (v.setMask(mk.createBitmapMask()),
+          v.on("created", () => v.setDisplaySize(G.w, G.h).setVisible(!0)),
+          v.on("error", () => (v.destroy(), this.tabloCanlandir(TB, G, k))),
+          v.on("unsupported", () => (v.destroy(), this.tabloCanlandir(TB, G, k))),
+          videoAdres(tv.video, 8000).then((u) => v.scene && (v.loadURL(u, !0), v.play(!0))));
+        this.tabloVideoObj = v;
+      } else this.tabloCanlandir(TB, G, k);
     } else if (GENIS_ACIK && i && this.textures.exists(gk) && !e.kizilay) {
       let kx = re / GENIS.cw,
         ky = ue / GENIS.ch,
