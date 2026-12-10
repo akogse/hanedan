@@ -7056,7 +7056,10 @@ function yt(e, t, s, a) {
     (e.setVolume(t), a?.());
     return;
   }
-  i.tweens.add({ targets: e, volume: t, duration: s, onComplete: () => a?.() });
+  // ses kısılırken başka yerde durdurulup yok edilirse tween ölü sese yazıp her karede hata veriyordu: sesin yaşadığı denetlenir
+  let canli = () => !!e?.currentConfig && !e.pendingRemove,
+    o = { v: canli() ? e.volume : t };
+  i.tweens.add({ targets: o, v: t, duration: s, onUpdate: () => canli() && e.setVolume(o.v), onComplete: () => (canli() && e.setVolume(t), a?.()) });
 }
 function Xs(e = 900) {
   let t = [...Object.values(Le), ...(nt ? [nt] : [])].filter(Boolean);
@@ -20611,7 +20614,7 @@ class Rs extends Phaser.Scene {
       let ok = { firtina: "ortam_firtina", gece: "ortam_gece", kis: "ortam_kis" }[e.kizilay ? "" : e.hava];
       if (ok && this.cache.audio.exists(ok) && !Ee.muted) {
         let os = this.sound.add(ok, { loop: !0, volume: 0 });
-        (os.play(), this.tweens.add({ targets: os, volume: Ee.sfx * 0.45, duration: 2500 }));
+        (os.play(), yt(os, Ee.sfx * 0.45, 2500));
         this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => (os.stop(), os.destroy()));
         this.ortamSes = os;
       }
