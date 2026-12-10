@@ -12700,6 +12700,7 @@ var TABLO = {
 // yol ve zemin keskin resimden gelir. Video gelen haritada koddaki ortam efektleri kapalı (kullanıcı videoyu istiyor)
 // adresler düz yazılır: derleyici içerik parmak izi ekler, değişen maske/video telefonda yenilenir
 var TABLO_VIDEO = {
+  stage5_tam: ["canli/tablo_stage5_tam.mp4", "canli/tablo_stage5_tam_maske.png"],
   stage3_tam: ["canli/tablo_stage3_tam.mp4", "canli/tablo_stage3_tam_maske.png"],
   stage2_tam: ["canli/tablo_stage2_tam.mp4", "canli/tablo_stage2_tam_maske.png"],
   stage1_tam: ["canli/tablo_stage1_tam.mp4", "canli/tablo_stage1_tam_maske.png"],
