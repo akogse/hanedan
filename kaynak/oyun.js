@@ -12696,12 +12696,16 @@ var TABLO = {
     canli: { ates: [[78, 360, 0.45], [368, 378, 0.45], [660, 420, 0.45], [920, 432, 0.45], [1239, 428, 0.45], [1500, 472, 0.45], [63, 518, 0.45], [232, 848, 0.45], [604, 945, 0.45], [1287, 878, 0.45], [1430, 806, 0.45], [1208, 128, 1.0]], ay: [308, 75, 78], gok: [0, 0, 1536, 150], vadi: [170, 330], zemin: [600, 1010] },
   },
 };
-// tek tablo haritanın canlı videosu (resmin birebir hizalı canlanmış hâli): video yalnız maskenin beyaz yerlerinde (su, ağaç, sis, ateş) oynar,
+// tek tablo haritanın canlı videosu (resmin birebir hizalı canlanmış hâli): video yalnız maskenin beyaz yerlerinde (hızlı akan su, şelale, ateş; yapay zekânın yavaş "yüzen" sahnesi alınmaz) oynar,
 // yol ve zemin keskin resimden gelir. Video gelen haritada koddaki ortam efektleri kapalı (kullanıcı videoyu istiyor)
-var TABLO_VIDEO = new Set(["stage4_tam"]);
+// adresler düz yazılır: derleyici içerik parmak izi ekler, değişen maske/video telefonda yenilenir
+var TABLO_VIDEO = {
+  stage4_tam: ["canli/tablo_stage4_tam.mp4", "canli/tablo_stage4_tam_maske.png"],
+};
 function tabloVideo(TB) {
   let ad = TB?.img?.replace(/^tablo_/, "");
-  return ad && TABLO_VIDEO.has(ad) ? { video: "canli/tablo_" + ad + ".mp4", mask: "canli/tablo_" + ad + "_maske.png", key: "tablo_" + ad + "_vmaske" } : null;
+  let a = ad && TABLO_VIDEO[ad];
+  return a ? { video: a[0], mask: a[1], key: "tablo_" + ad + "_vmaske_" + (a[1].split("?v=")[1] ?? "") } : null;
 }
 function tabloBul(e) {
   return e ? TABLO[haritaTam(e)] ?? null : null;
