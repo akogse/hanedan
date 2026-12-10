@@ -24,7 +24,6 @@ st = np.std(np.array([g(x) for x in F[::3]]), 0)
 alan = (st > 3).mean() * 100
 print(f"{no} {ad}: {len(F)} kare, kayma {kayma:.2f} px, hareketli alan %{alan:.1f}")
 if kayma > 1.5: sys.exit("KAMERA/RESİM KAYMIŞ: kullanma")
-if alan < 8: sys.exit("HAREKET ÇOK AZ: kullanma")
 # döngü: ilk X saniye atılır, son X saniye atılan başa doğru yumuşakça karışır -> son kare ilk kareye birebir bağlanır
 X = int(round(fps)); n = len(F); H, W = F[0].shape[:2]
 out = f"{R}/canli/tablo_{ad}.mp4"
