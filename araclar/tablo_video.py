@@ -38,5 +38,9 @@ for i in range(X, n):
     else: fr = F[i]
     p.stdin.write(fr.tobytes())
 p.stdin.close(); p.wait()
-subprocess.run([sys.executable, f"{R}/araclar/tablo_maske.py", out, f"{R}/canli/tablo_{ad}_maske.png"], check=True)
+r = subprocess.run([sys.executable, f"{R}/araclar/tablo_maske.py", out, f"{R}/canli/tablo_{ad}_maske.png"], check=True, capture_output=True, text=True).stdout
+print(r.strip()); hiz = float(r.rsplit("%", 1)[1])
+if hiz < 1.5:
+    os.remove(out); os.remove(f"{R}/canli/tablo_{ad}_maske.png")
+    sys.exit("GERÇEK AKIŞ YOK: video yalnız yüzüyor/dalgalanıyor (su, ateş, bulut akmıyor): kullanma")
 print("tamam", out, os.path.getsize(out)//1024, "KB")

@@ -55,3 +55,10 @@ Son güncelleme: 10 Aralık 2026. **Yeni sohbet önce bu dosyayı, sonra `aracla
 - Brifing penceresi çakışmaları, dünya haritası yan yazı okunurluğu.
 - Zafer ekranında sürekli HATA (#277…): `yt()` ses geçişi ölü sese yazıyordu → düzeltildi.
 - Savaşı yeşil kayıp-doku kaplaması: `drawMap` başında `Va(this)` ile ışık/vinyet dokuları yeniden kuruluyor.
+
+
+## Canlı video durumu (10 Ara akşamı)
+- Taş Köprü (04, bölüm 6) oyunda. İlk sürüm bütün haritayı dalgalandırıyordu: yapay zekâ videoları sahnenin tamamını yavaşça "yüzdürüyor".
+  Çözüm araclar/tablo_maske.py: video yalnız kare-kare HIZLI değişen yerde (akan su, şelale, ateş, bulut) görünür, gerisi keskin resim.
+- V3 paketindeki diğer 27 video ölçüldü: hızlı akış alanı %0–0.7 (yalnız yüzme). Oyuna KONMADI. tablo_video.py artık bunları reddediyor (<%1.5).
+- Video/maske adresleri TABLO_VIDEO nesnesinde düz yazılır (derleyici ?v= parmak izi ekler).
