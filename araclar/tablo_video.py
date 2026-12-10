@@ -38,5 +38,5 @@ for i in range(X, n):
     else: fr = F[i]
     p.stdin.write(fr.tobytes())
 p.stdin.close(); p.wait()
-subprocess.run([sys.executable, f"{R}/araclar/canli_maske.py", out, f"{R}/canli/tablo_{ad}_maske.png", "--esik", "3", "--gen", "1024"], check=True)
+subprocess.run([sys.executable, f"{R}/araclar/tablo_maske.py", out, f"{R}/canli/tablo_{ad}_maske.png"], check=True)
 print("tamam", out, os.path.getsize(out)//1024, "KB")
