@@ -375,6 +375,33 @@ var zt = {
     dunya_bulut_on_1: "assets/dunya_bulut_on_1.webp",
     dunya_bulut_on_2: "assets/dunya_bulut_on_2.webp",
     tablo_stage1_donus: "assets/tablo_stage1_donus.webp",
+    tablo_stage1_tam: "assets/tablo_stage1_tam.webp",
+    tablo_stage2_tam: "assets/tablo_stage2_tam.webp",
+    tablo_stage3_tam: "assets/tablo_stage3_tam.webp",
+    tablo_stage4_tam: "assets/tablo_stage4_tam.webp",
+    tablo_stage5_tam: "assets/tablo_stage5_tam.webp",
+    tablo_stage6_tam: "assets/tablo_stage6_tam.webp",
+    tablo_stage7_tam: "assets/tablo_stage7_tam.webp",
+    tablo_stage8_tam: "assets/tablo_stage8_tam.webp",
+    tablo_stage2_donus: "assets/tablo_stage2_donus.webp",
+    tablo_stage3_donus: "assets/tablo_stage3_donus.webp",
+    tablo_stage5_donus: "assets/tablo_stage5_donus.webp",
+    tablo_stage6_donus: "assets/tablo_stage6_donus.webp",
+    tablo_stage7_donus: "assets/tablo_stage7_donus.webp",
+    tablo_stage9_tam: "assets/tablo_stage9_tam.webp",
+    tablo_stage10_tam: "assets/tablo_stage10_tam.webp",
+    tablo_stage11_tam: "assets/tablo_stage11_tam.webp",
+    tablo_stage14_tam: "assets/tablo_stage14_tam.webp",
+    tablo_stage15_tam: "assets/tablo_stage15_tam.webp",
+    tablo_stage16_tam: "assets/tablo_stage16_tam.webp",
+    tablo_stage9_donus: "assets/tablo_stage9_donus.webp",
+    tablo_stage10_donus: "assets/tablo_stage10_donus.webp",
+    tablo_stage11_donus: "assets/tablo_stage11_donus.webp",
+    tablo_stage12_donus: "assets/tablo_stage12_donus.webp",
+    tablo_stage15_donus: "assets/tablo_stage15_donus.webp",
+    tablo_stage16_donus: "assets/tablo_stage16_donus.webp",
+    tablo_stage99_tam: "assets/tablo_stage99_tam.webp",
+    tablo_kizilay_tam: "assets/tablo_kizilay_tam.webp",
     harita_genis1: "assets/harita_genis1.webp",
     harita_genis2: "assets/harita_genis2.webp",
     harita_genis3: "assets/harita_genis3.webp",
@@ -4890,6 +4917,21 @@ var $t = {
   "map.events": "Etkinlikler",
   "tk.baslik": "Takviyeler",
   "brf.oneri": "ÖNERİLEN",
+  "yuk.ipucu": "İPUCU",
+  "yuk.ip.0": "Uçanlar askerlerin üstünden geçer. Gözcü, Ayaz ve Fırtına vurur; Ejder Ocağı ve Balista vuramaz.",
+  "yuk.ip.1": "Zırhlı düşmana Balista ile Simyacı: Balista zırhı deler, Simyacı zırhı eritir.",
+  "yuk.ip.2": "3. seviyeye çıkan kule uzmanlaşabilir: kuleye dokun, bir dal seç.",
+  "yuk.ip.3": "Yan yana iki 3. seviye element kulesi füzyonla tek, güçlü bir kuleye dönüşür.",
+  "yuk.ip.4": "Krallık Madeni dalga sürerken altın üretir: ne kadar erken kurarsan o kadar kazanırsın.",
+  "yuk.ip.5": "Ejder Ocağı yakar: yanan düşman yürürken erir.",
+  "yuk.ip.6": "Kışlaya dokun ve bayrakla askerlerini yolun dar yerine diz.",
+  "yuk.ip.7": "Kahramanına dokun, sonra gideceği yere: savaşın en sıcak noktasına koşar.",
+  "yuk.ip.8": "Aynı tür ve seviyeden üç rün birleşip bir üst seviyeye çıkar.",
+  "yuk.ip.9": "Kuleler öldürdükçe ustalaşır. Altın ve Efsane kademeleri birer rün yuvası açar.",
+  "yuk.ip.10": "Büyük düşmanlar düşerken emanet bırakır. Şan Salonu'nda kuşanırsın.",
+  "yuk.ip.11": "Boss bölümlerinin ilk zaferi kesin rün verir.",
+  "yuk.ip.12": "Kahramanca modda düşmanlar daha güçlüdür ama altın ganimet şansı artar.",
+  "yuk.ip.13": "Yanlış yere kurduğun kuleyi satabilirsin: altınının bir kısmı geri döner.",
   "kat.kilitKisa": "{n}. bölüm",
   "brf.uygun": "Bu bölüme uygun: {t} çok.",
   "brf.oneriK": "Önerilen: {h} · {t} çok",
@@ -6176,6 +6218,21 @@ var Ls = {
   "map.events": "Events",
   "tk.baslik": "Boosts",
   "brf.oneri": "SUGGESTED",
+  "yuk.ipucu": "TIP",
+  "yuk.ip.0": "Flyers pass over soldiers. Watch, Frost and Storm towers hit them; the Dragon Forge and Ballista cannot.",
+  "yuk.ip.1": "Against armour, use the Ballista and the Alchemist: one pierces armour, the other melts it.",
+  "yuk.ip.2": "A level 3 tower can specialise: tap it and pick a branch.",
+  "yuk.ip.3": "Two nearby level 3 element towers can fuse into one powerful tower.",
+  "yuk.ip.4": "The Royal Mine earns gold during waves: the earlier you build it, the more it pays.",
+  "yuk.ip.5": "The Dragon Forge burns: burning foes melt as they walk.",
+  "yuk.ip.6": "Tap a Barracks and use the flag to hold your soldiers at a narrow point.",
+  "yuk.ip.7": "Tap your hero, then a spot: they rush to the hottest part of the fight.",
+  "yuk.ip.8": "Three runes of the same type and level merge into the next level.",
+  "yuk.ip.9": "Towers master their craft as they kill. Gold and Legend ranks each open a rune slot.",
+  "yuk.ip.10": "Great foes drop relics when they fall. Equip them in the Hall of Glory.",
+  "yuk.ip.11": "The first victory in a boss stage always grants a rune.",
+  "yuk.ip.12": "In Heroic mode enemies are tougher, but gold loot is more likely.",
+  "yuk.ip.13": "You can sell a misplaced tower: part of its gold comes back.",
   "kat.kilitKisa": "Stage {n}",
   "brf.uygun": "A good fit: many {t} foes.",
   "brf.oneriK": "Suggested: {h} · many {t} foes",
@@ -12360,9 +12417,288 @@ var TABLO = {
     // resimdeki canlanacak yerler (resim pikseli, 1536x1024): için için yanan kamp ateşi, ay, gökyüzü, vadi sisi
     canli: { ates: [[1142, 685, 1]], ay: [154, 45, 24], gok: [0, 0, 1536, 115], vadi: [170, 330], zemin: [560, 1000] },
   },
+  harita_stage1_tam: {
+    img: "tablo_stage1_tam",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 147), b(0, 147), b(135, 172), b(225, 226), b(218, 311), b(248, 412), b(333, 491), b(416, 566), b(529, 631), b(675, 671), b(900, 710), b(1125, 716), b(1350, 696), b(1496, 642), b(1642, 597), b(1800, 574), b(1796, 856)]],
+    spots: [b(234, 582), b(388, 708), b(472, 456), b(808, 582), b(878, 820), b(990, 596), b(1200, 596), b(1214, 820), b(1382, 554), b(1396, 834), b(1634, 484), b(1634, 918)],
+    castle: b(1796, 856),
+    canli: { vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage2_tam: {
+    img: "tablo_stage2_tam",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 412), b(0, 412), b(90, 435), b(180, 491), b(292, 514), b(562, 536), b(742, 548), b(866, 559), b(896, 592), b(886, 633), b(900, 660), b(968, 671), b(1170, 671), b(1350, 676), b(1485, 671), b(1521, 642), b(1539, 581), b(1575, 536), b(1710, 615), b(1683, 844)]],
+    spots: [b(136, 596), b(150, 330), b(360, 316), b(514, 414), b(808, 316), b(1256, 876), b(1284, 442), b(1424, 554), b(1466, 792), b(1578, 974), b(1760, 974)],
+    castle: b(1683, 844),
+    canli: { ates: [[994, 342, 0.8]], vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage3_tam: {
+    img: "tablo_stage3_tam",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 566), b(0, 566), b(135, 570), b(248, 574), b(338, 536), b(450, 491), b(585, 458), b(742, 435), b(900, 412), b(1058, 379), b(1148, 345), b(1215, 327), b(1282, 340), b(1350, 390), b(1395, 446), b(1440, 502), b(1508, 548), b(1552, 592), b(1620, 597), b(1755, 592), b(1890, 615), b(1840, 811)], [b(-90, 566), b(0, 566), b(135, 570), b(248, 588), b(292, 638), b(338, 682), b(450, 728), b(585, 784), b(742, 818), b(900, 822), b(1080, 800), b(1260, 761), b(1395, 716), b(1474, 671), b(1530, 626), b(1552, 597), b(1620, 597), b(1755, 592), b(1890, 615), b(1840, 811)]],
+    spots: [b(192, 456), b(290, 792), b(360, 400), b(612, 904), b(654, 638), b(766, 288), b(794, 932), b(822, 582), b(976, 274), b(1032, 918), b(1116, 540), b(1648, 484), b(1928, 890)],
+    castle: b(1840, 811),
+    canli: { vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage4_tam: {
+    img: "tablo_stage4_tam",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 430), b(0, 430), b(135, 435), b(270, 446), b(382, 476), b(518, 502), b(652, 536), b(742, 570), b(810, 610), b(866, 633), b(945, 615), b(1035, 588), b(1125, 584), b(1215, 597), b(1305, 588), b(1440, 559), b(1575, 536), b(1642, 502), b(1688, 458), b(1755, 424), b(1845, 417), b(1796, 687)], [b(-90, 885), b(0, 885), b(90, 878), b(225, 851), b(382, 806), b(562, 777), b(675, 761), b(754, 739), b(788, 694), b(821, 656), b(866, 633), b(945, 615), b(1035, 588), b(1125, 584), b(1215, 597), b(1305, 588), b(1440, 559), b(1575, 536), b(1642, 502), b(1688, 458), b(1755, 424), b(1845, 417), b(1796, 687)]],
+    spots: [b(94, 750), b(178, 274), b(206, 610), b(318, 946), b(374, 358), b(388, 638), b(570, 652), b(682, 428), b(766, 862), b(892, 512), b(920, 750), b(1214, 484), b(1396, 358), b(1564, 414), b(1564, 680), b(1704, 792), b(1914, 722)],
+    mines: [2, 12],
+    castle: b(1796, 687),
+    canli: { vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage5_tam: {
+    img: "tablo_stage5_tam",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 1106), b(0, 1106), b(112, 1054), b(225, 1020), b(338, 993), b(495, 975), b(630, 959), b(749, 946), b(900, 901), b(1125, 847), b(1350, 788), b(1501, 750), b(1649, 705), b(1739, 660), b(1800, 599), b(1773, 703)]],
+    spots: [b(178, 918), b(374, 1100), b(388, 792), b(556, 848), b(612, 1072), b(738, 834), b(808, 1044), b(906, 778), b(1074, 974), b(1102, 736), b(1158, 568), b(1298, 680), b(1298, 918), b(1508, 624), b(1634, 498), b(1732, 932), b(1886, 834)],
+    castle: b(1773, 703),
+    canli: { simsek: !0, vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage6_tam: {
+    img: "tablo_stage6_tam",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 469), b(0, 469), b(112, 484), b(202, 525), b(248, 592), b(315, 660), b(428, 716), b(562, 739), b(698, 705), b(810, 649), b(922, 615), b(1012, 597), b(1125, 626), b(1260, 671), b(1395, 682), b(1530, 660), b(1642, 626), b(1755, 592), b(1818, 754)], [b(1225, -22), b(1271, 98), b(1294, 154), b(1316, 210), b(1287, 273), b(1215, 322), b(1159, 379), b(1114, 435), b(1058, 484), b(1017, 541), b(1012, 597), b(1125, 626), b(1260, 671), b(1395, 682), b(1530, 660), b(1642, 626), b(1755, 592), b(1818, 754)]],
+    spots: [b(122, 680), b(150, 372), b(346, 526), b(486, 848), b(514, 582), b(752, 554), b(752, 806), b(920, 484), b(920, 736), b(1102, 736), b(1298, 540), b(1340, 792), b(1396, 386), b(1438, 204), b(1494, 554), b(1578, 764), b(1718, 876)],
+    castle: b(1818, 754),
+    canli: { vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage7_tam: {
+    img: "tablo_stage7_tam",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 597), b(0, 597), b(135, 595), b(270, 592), b(428, 588), b(495, 559), b(562, 502), b(652, 446), b(765, 401), b(900, 379), b(1035, 379), b(1170, 401), b(1282, 446), b(1350, 502), b(1406, 559), b(1458, 592), b(1575, 592), b(1710, 604), b(1773, 811)], [b(-90, 597), b(0, 597), b(135, 595), b(270, 592), b(428, 588), b(484, 626), b(551, 682), b(652, 739), b(788, 795), b(945, 836), b(1080, 836), b(1215, 800), b(1294, 750), b(1350, 682), b(1395, 626), b(1458, 592), b(1575, 592), b(1710, 604), b(1773, 811)]],
+    spots: [b(80, 484), b(80, 792), b(248, 708), b(346, 470), b(444, 736), b(514, 400), b(584, 848), b(626, 260), b(752, 904), b(850, 274), b(948, 946), b(1088, 274), b(1214, 932), b(1368, 372), b(1368, 834), b(1494, 708), b(1522, 470), b(1550, 876), b(1718, 932)],
+    castle: b(1773, 811),
+    canli: { ates: [[548, 522, 0.7], [642, 540, 0.8], [777, 567, 0.7]], vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage8_tam: {
+    img: "tablo_stage8_tam",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 401), b(0, 401), b(112, 417), b(248, 446), b(382, 469), b(518, 502), b(630, 548), b(720, 592), b(783, 626), b(900, 615), b(1080, 610), b(1260, 610), b(1440, 610), b(1508, 626), b(1541, 671), b(1552, 728), b(1575, 784), b(1620, 818), b(1710, 836), b(1800, 851), b(1818, 980)], [b(-90, 934), b(0, 934), b(135, 908), b(270, 874), b(405, 840), b(518, 795), b(608, 739), b(686, 694), b(742, 649), b(783, 626), b(900, 615), b(1080, 610), b(1260, 610), b(1440, 610), b(1508, 626), b(1541, 671), b(1552, 728), b(1575, 784), b(1620, 818), b(1710, 836), b(1800, 851), b(1818, 980)]],
+    spots: [b(150, 540), b(206, 722), b(276, 988), b(374, 638), b(430, 358), b(458, 960), b(556, 638), b(640, 372), b(780, 484), b(850, 834), b(962, 498), b(1018, 722), b(1172, 470), b(1284, 722), b(1452, 778), b(1550, 484), b(1564, 918), b(1648, 638), b(1816, 1100)],
+    castle: b(1818, 980),
+    canli: { ates: [[375, 738, 0.8], [453, 783, 0.8], [818, 723, 0.7], [867, 412, 0.6], [1102, 870, 0.6]], vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage2_donus: {
+    img: "tablo_stage2_donus",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 480), b(0, 480), b(112, 498), b(202, 525), b(259, 570), b(315, 626), b(382, 682), b(450, 723), b(585, 746), b(788, 750), b(1012, 750), b(1238, 750), b(1440, 746), b(1530, 723), b(1586, 682), b(1642, 638), b(1688, 604), b(1773, 766)]],
+    spots: [b(164, 638), b(374, 526), b(528, 624), b(724, 862), b(808, 638), b(920, 862), b(990, 638), b(1116, 862), b(1256, 638), b(1466, 624), b(1508, 848)],
+    castle: b(1773, 766),
+    canli: { simsek: !0, vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage3_donus: {
+    img: "tablo_stage3_donus",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 552), b(0, 552), b(90, 570), b(202, 604), b(315, 638), b(450, 626), b(585, 622), b(742, 620), b(900, 620), b(1058, 620), b(1215, 626), b(1328, 642), b(1406, 638), b(1485, 604), b(1575, 570), b(1665, 536), b(1778, 514), b(1818, 777)], [b(-90, 552), b(0, 552), b(90, 570), b(202, 604), b(315, 649), b(338, 705), b(360, 772), b(416, 840), b(495, 896), b(608, 941), b(742, 975), b(900, 986), b(1058, 964), b(1192, 919), b(1282, 862), b(1339, 795), b(1361, 728), b(1384, 671), b(1406, 638), b(1485, 604), b(1575, 570), b(1665, 536), b(1778, 514), b(1818, 777)]],
+    spots: [b(136, 708), b(262, 834), b(444, 498), b(486, 736), b(1018, 330), b(1032, 1086), b(1144, 736), b(1256, 1030), b(1382, 526), b(1424, 876), b(1550, 708), b(1564, 456), b(1746, 904)],
+    castle: b(1818, 777),
+    canli: { vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage5_donus: {
+    img: "tablo_stage5_donus",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 941), b(0, 941), b(68, 930), b(180, 885), b(292, 836), b(405, 790), b(495, 739), b(562, 682), b(652, 626), b(765, 581), b(855, 536), b(945, 498), b(1035, 458), b(1125, 412), b(1215, 390), b(1350, 379), b(1462, 363), b(1552, 334), b(1620, 300), b(1710, 266), b(1773, 496)]],
+    spots: [b(94, 694), b(192, 1044), b(346, 694), b(388, 960), b(430, 526), b(528, 848), b(696, 484), b(710, 722), b(878, 652), b(948, 372), b(1004, 204), b(1060, 694), b(1144, 526), b(1326, 498), b(1368, 204), b(1508, 470), b(1718, 624)],
+    castle: b(1773, 496),
+    canli: { simsek: !0, vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage6_donus: {
+    img: "tablo_stage6_donus",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 476), b(0, 476), b(135, 476), b(292, 480), b(349, 525), b(416, 592), b(484, 660), b(551, 723), b(608, 739), b(788, 739), b(968, 732), b(1114, 723), b(1260, 723), b(1440, 723), b(1620, 728), b(1773, 844)], [b(1406, 68), b(1316, 188), b(1271, 244), b(1238, 278), b(1159, 356), b(1091, 435), b(1024, 502), b(972, 559), b(972, 597), b(1017, 649), b(1080, 705), b(1114, 723), b(1260, 723), b(1440, 723), b(1620, 728), b(1773, 844)]],
+    spots: [b(234, 596), b(430, 764), b(514, 512), b(668, 862), b(682, 568), b(850, 624), b(864, 904), b(906, 456), b(1032, 848), b(1046, 316), b(1256, 834), b(1270, 568), b(1298, 386), b(1452, 610), b(1466, 330), b(1466, 848), b(1606, 218)],
+    castle: b(1773, 844),
+    canli: { vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage7_donus: {
+    img: "tablo_stage7_donus",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 597), b(0, 597), b(90, 599), b(180, 588), b(248, 559), b(338, 514), b(450, 469), b(585, 430), b(742, 401), b(900, 383), b(1080, 379), b(1260, 379), b(1440, 383), b(1575, 394), b(1688, 424), b(1755, 458), b(1800, 491), b(1868, 520), b(1840, 698)], [b(-90, 597), b(0, 597), b(90, 599), b(180, 592), b(248, 638), b(338, 682), b(450, 716), b(608, 743), b(788, 761), b(968, 768), b(1125, 761), b(1282, 739), b(1440, 694), b(1575, 649), b(1688, 592), b(1778, 548), b(1868, 520), b(1840, 698)]],
+    spots: [b(178, 456), b(178, 736), b(318, 848), b(346, 386), b(486, 932), b(598, 582), b(654, 862), b(668, 302), b(850, 876), b(990, 260), b(1032, 876), b(1172, 260), b(1214, 890), b(1354, 260), b(1466, 806), b(1648, 288), b(1648, 876), b(1704, 708), b(1872, 806)],
+    kaleHava: null,
+    castle: b(1840, 698),
+    canli: { ates: [[790, 525, 0.8]], vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage9_tam: {
+    img: "tablo_stage9_tam",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 525), b(0, 525), b(225, 530), b(450, 530), b(675, 530), b(799, 536), b(832, 581), b(837, 660), b(837, 750), b(850, 800), b(945, 806), b(1170, 806), b(1395, 806), b(1575, 806), b(1710, 784), b(1773, 867)]],
+    spots: [b(94, 694), b(192, 414), b(276, 652), b(486, 414), b(570, 694), b(668, 414), b(724, 792), b(892, 470), b(990, 666), b(1018, 918), b(1172, 694), b(1228, 918), b(1298, 568), b(1354, 1044), b(1438, 694), b(1480, 918), b(1662, 1002)],
+    castle: b(1773, 867),
+    canli: { ates: [[112, 870, 0.9], [142, 360, 0.6], [645, 375, 0.6], [867, 480, 0.6], [1470, 435, 0.5], [1440, 810, 0.6]], vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage10_tam: {
+    img: "tablo_stage10_tam",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 165), b(0, 165), b(112, 178), b(225, 199), b(338, 244), b(472, 300), b(585, 350), b(652, 401), b(698, 446), b(754, 491), b(855, 502), b(968, 514), b(1102, 536), b(1238, 581), b(1350, 626), b(1462, 649), b(1575, 649), b(1710, 660), b(1773, 890)], [b(-90, 1020), b(0, 1020), b(135, 986), b(270, 941), b(405, 908), b(518, 874), b(585, 829), b(596, 772), b(612, 723), b(675, 660), b(731, 592), b(765, 536), b(776, 502), b(855, 502), b(968, 514), b(1102, 536), b(1238, 581), b(1350, 626), b(1462, 649), b(1575, 649), b(1710, 660), b(1773, 890)]],
+    spots: [b(192, 750), b(374, 792), b(472, 638), b(486, 1002), b(626, 540), b(710, 820), b(738, 1016), b(892, 722), b(1074, 722), b(1298, 414), b(1536, 960), b(1592, 540), b(1592, 792), b(1718, 1016), b(1900, 1016)],
+    castle: b(1773, 890),
+    canli: { vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage11_tam: {
+    img: "tablo_stage11_tam",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 469), b(0, 469), b(112, 484), b(225, 520), b(315, 570), b(371, 638), b(439, 705), b(540, 761), b(675, 806), b(832, 822), b(990, 806), b(1125, 768), b(1260, 705), b(1372, 626), b(1440, 548), b(1467, 458), b(1440, 379), b(1390, 322), b(1485, 316), b(1598, 350), b(1710, 401), b(1822, 453), b(1912, 491), b(1818, 754)]],
+    spots: [b(178, 624), b(220, 400), b(318, 750), b(402, 400), b(430, 890), b(458, 568), b(612, 904), b(794, 932), b(822, 708), b(976, 918), b(1214, 848), b(1242, 330), b(1340, 484), b(1410, 736), b(1606, 190), b(1620, 526), b(1648, 722), b(1914, 820), b(1984, 652)],
+    castle: b(1818, 754),
+    canli: { ay: [1197, 48, 33], gok: [0, 0, 1536, 150], isik: [[578, 518, 8257418], [678, 518, 8257418]], vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage14_tam: {
+    img: "tablo_stage14_tam",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 552), b(0, 552), b(225, 552), b(450, 552), b(675, 552), b(855, 554), b(968, 559), b(1125, 552), b(1350, 548), b(1575, 548), b(1755, 548), b(1773, 754)], [b(990, 221), b(979, 300), b(968, 390), b(963, 480), b(968, 559), b(1125, 552), b(1350, 548), b(1575, 548), b(1755, 548), b(1773, 754)], [b(945, 1386), b(945, 1297), b(950, 1155), b(956, 1020), b(963, 885), b(963, 750), b(968, 638), b(968, 559), b(1125, 552), b(1350, 548), b(1575, 548), b(1755, 548), b(1773, 754)]],
+    spots: [b(192, 442), b(234, 666), b(360, 792), b(374, 442), b(724, 1016), b(794, 848), b(822, 260), b(850, 442), b(850, 680), b(1074, 834), b(1074, 1016), b(1102, 260), b(1102, 442), b(1130, 666), b(1242, 960), b(1522, 428), b(1550, 666), b(1578, 260), b(1606, 834), b(1844, 876)],
+    castle: b(1773, 754),
+    canli: { isik: [[390, 382, 9425151], [870, 393, 16734778], [398, 668, 10354506], [900, 660, 12611839], [645, 528, 16765562]], vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage15_tam: {
+    img: "tablo_stage15_tam",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 232), b(0, 232), b(135, 260), b(270, 300), b(405, 345), b(540, 379), b(675, 408), b(810, 446), b(900, 480), b(968, 530), b(1080, 525), b(1215, 536), b(1350, 559), b(1485, 581), b(1620, 597), b(1755, 610), b(1773, 800)], [b(-90, 885), b(0, 885), b(135, 858), b(270, 818), b(405, 784), b(540, 739), b(652, 682), b(765, 626), b(855, 574), b(922, 548), b(968, 530), b(1080, 525), b(1215, 536), b(1350, 559), b(1485, 581), b(1620, 597), b(1755, 610), b(1773, 800)]],
+    spots: [b(164, 386), b(206, 722), b(276, 932), b(332, 442), b(486, 582), b(486, 946), b(584, 274), b(654, 526), b(710, 778), b(878, 302), b(920, 820), b(976, 652), b(1018, 414), b(1200, 414), b(1228, 652), b(1410, 456), b(1494, 694), b(1592, 442), b(1606, 876), b(1788, 918)],
+    castle: b(1773, 800),
+    canli: { ates: [[732, 615, 0.7], [510, 412, 0.6]], vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage16_tam: {
+    img: "tablo_stage16_tam",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 350), b(0, 350), b(135, 368), b(270, 379), b(405, 394), b(518, 412), b(608, 446), b(664, 480), b(698, 514), b(742, 559), b(832, 588), b(945, 615), b(1080, 626), b(1215, 615), b(1350, 592), b(1485, 581), b(1620, 592), b(1755, 615), b(1773, 867)], [b(-90, 1106), b(0, 1106), b(135, 1065), b(270, 1020), b(382, 986), b(472, 952), b(540, 919), b(585, 874), b(608, 818), b(619, 750), b(641, 682), b(675, 615), b(716, 570), b(742, 559), b(832, 588), b(945, 615), b(1080, 626), b(1215, 615), b(1350, 592), b(1485, 581), b(1620, 592), b(1755, 615), b(1773, 867)]],
+    spots: [b(178, 484), b(192, 218), b(374, 554), b(388, 1100), b(542, 624), b(570, 1030), b(724, 834), b(752, 1016), b(850, 708), b(934, 498), b(976, 834), b(1032, 344), b(1116, 512), b(1130, 736), b(1298, 484), b(1326, 708), b(1410, 344), b(1508, 722), b(1536, 470), b(1732, 988), b(1914, 988)],
+    castle: b(1773, 867),
+    canli: { isik: [[1140, 60, 12611839], [90, 675, 12611839], [1470, 840, 12611839]], vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage9_donus: {
+    img: "tablo_stage9_donus",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 476), b(0, 476), b(112, 491), b(202, 536), b(248, 592), b(292, 649), b(382, 682), b(472, 705), b(562, 728), b(675, 761), b(788, 795), b(900, 813), b(1012, 800), b(1102, 761), b(1170, 694), b(1215, 615), b(1249, 536), b(1305, 469), b(1395, 430), b(1508, 417), b(1598, 430), b(1676, 412), b(1732, 368), b(1773, 552)]],
+    spots: [b(108, 372), b(136, 638), b(332, 512), b(360, 330), b(640, 876), b(780, 666), b(836, 918), b(962, 652), b(1032, 386), b(1088, 890), b(1116, 554), b(1214, 400), b(1270, 750), b(1354, 582), b(1480, 708), b(1536, 190), b(1886, 680)],
+    castle: b(1773, 552),
+    canli: { isik: [[300, 555, 16742938], [285, 690, 16742938], [975, 495, 16742938], [1140, 645, 16742938], [660, 900, 16742938], [1200, 840, 16742938], [375, 450, 16742938], [1148, 90, 16742938]], simsek: !0, vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage10_donus: {
+    img: "tablo_stage10_donus",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 282), b(0, 282), b(90, 300), b(180, 345), b(270, 401), b(360, 469), b(450, 536), b(540, 592), b(608, 638), b(652, 671), b(765, 682), b(900, 705), b(1058, 723), b(1215, 728), b(1350, 723), b(1462, 705), b(1552, 682), b(1620, 649), b(1665, 604), b(1750, 844)], [b(-90, 1065), b(0, 1065), b(135, 1047), b(270, 1020), b(405, 993), b(518, 964), b(630, 919), b(709, 862), b(731, 806), b(698, 750), b(657, 700), b(652, 671), b(765, 682), b(900, 705), b(1058, 723), b(1215, 728), b(1350, 723), b(1462, 705), b(1552, 682), b(1620, 649), b(1665, 604), b(1750, 844)]],
+    spots: [b(136, 470), b(444, 680), b(500, 848), b(612, 358), b(626, 1044), b(724, 554), b(794, 960), b(906, 820), b(920, 596), b(1088, 834), b(1102, 610), b(1270, 540), b(1270, 848), b(1438, 596), b(1452, 820), b(1564, 470), b(1564, 960), b(1746, 974)],
+    castle: b(1750, 844),
+    canli: { vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage11_donus: {
+    img: "tablo_stage11_donus",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 536), b(0, 536), b(135, 548), b(270, 566), b(382, 581), b(472, 604), b(529, 649), b(574, 705), b(652, 739), b(788, 746), b(945, 750), b(1058, 746), b(1148, 728), b(1226, 705), b(1282, 750), b(1350, 806), b(1440, 840), b(1575, 856), b(1710, 844), b(1845, 806), b(1818, 890)]],
+    spots: [b(164, 680), b(178, 386), b(276, 820), b(416, 708), b(556, 820), b(640, 988), b(724, 624), b(766, 862), b(906, 638), b(920, 960), b(1004, 470), b(1242, 1072), b(1298, 904), b(1438, 1072), b(1522, 554), b(1564, 736), b(1592, 974), b(1760, 1030), b(1942, 1016)],
+    castle: b(1818, 890),
+    canli: { simsek: !0, vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage12_donus: {
+    img: "tablo_stage12_donus",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 273), b(0, 273), b(135, 282), b(248, 296), b(315, 334), b(382, 390), b(450, 446), b(518, 502), b(574, 559), b(630, 615), b(788, 620), b(1012, 620), b(1238, 620), b(1462, 620), b(1575, 615), b(1665, 610), b(1750, 777)], [b(-90, 998), b(0, 998), b(135, 993), b(270, 986), b(338, 941), b(394, 885), b(450, 818), b(506, 750), b(562, 682), b(608, 638), b(630, 615), b(788, 620), b(1012, 620), b(1238, 620), b(1462, 620), b(1575, 615), b(1665, 610), b(1750, 777)], [b(392, -22), b(416, 98), b(428, 154), b(446, 210), b(468, 266), b(490, 322), b(518, 379), b(544, 435), b(572, 498), b(598, 559), b(630, 615), b(788, 620), b(1012, 620), b(1238, 620), b(1462, 620), b(1575, 615), b(1665, 610), b(1750, 777)]],
+    spots: [b(80, 498), b(108, 876), b(206, 1100), b(304, 470), b(318, 204), b(332, 736), b(444, 596), b(514, 918), b(640, 330), b(654, 806), b(738, 498), b(822, 736), b(920, 498), b(976, 834), b(1102, 498), b(1130, 736), b(1270, 414), b(1452, 736), b(1536, 442), b(1550, 904)],
+    castle: b(1750, 777),
+    canli: { ates: [[915, 818, 0.9], [960, 480, 0.6]], vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage15_donus: {
+    img: "tablo_stage15_donus",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 368), b(0, 368), b(112, 390), b(225, 424), b(338, 458), b(450, 491), b(540, 525), b(580, 552), b(619, 514), b(698, 484), b(788, 480), b(878, 498), b(945, 536), b(972, 592), b(1058, 604), b(1215, 604), b(1350, 597), b(1485, 588), b(1620, 581), b(1710, 570), b(1773, 800)], [b(-90, 1110), b(0, 1110), b(68, 1099), b(180, 1042), b(292, 986), b(405, 941), b(495, 908), b(585, 874), b(641, 829), b(675, 772), b(686, 716), b(680, 682), b(765, 687), b(878, 660), b(956, 626), b(972, 592), b(1058, 604), b(1215, 604), b(1350, 597), b(1485, 588), b(1620, 581), b(1710, 570), b(1773, 800)]],
+    spots: [b(80, 610), b(94, 820), b(276, 806), b(374, 638), b(416, 1058), b(444, 274), b(542, 694), b(654, 960), b(696, 372), b(780, 806), b(836, 974), b(948, 750), b(1186, 722), b(1228, 484), b(1340, 820), b(1480, 708), b(1536, 302), b(1704, 946), b(1844, 1086), b(1942, 932)],
+    kaleHava: null,
+    castle: b(1773, 800),
+    canli: { vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage16_donus: {
+    img: "tablo_stage16_donus",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 300), b(0, 300), b(112, 350), b(225, 401), b(338, 446), b(428, 491), b(484, 548), b(540, 604), b(608, 649), b(675, 678), b(720, 682), b(810, 649), b(945, 615), b(1080, 592), b(1215, 581), b(1350, 592), b(1462, 610), b(1575, 592), b(1665, 559), b(1773, 698)], [b(-90, 1065), b(0, 1065), b(135, 1031), b(270, 998), b(405, 964), b(518, 919), b(608, 862), b(652, 795), b(675, 739), b(698, 694), b(720, 682), b(810, 649), b(945, 615), b(1080, 592), b(1215, 581), b(1350, 592), b(1462, 610), b(1575, 592), b(1665, 559), b(1773, 698)]],
+    spots: [b(206, 820), b(304, 554), b(388, 848), b(416, 358), b(472, 1058), b(514, 722), b(542, 232), b(724, 890), b(724, 1072), b(780, 540), b(836, 372), b(878, 750), b(962, 498), b(1186, 694), b(1284, 848), b(1354, 344), b(1452, 904), b(1466, 484), b(1466, 722), b(1676, 834), b(1886, 834)],
+    castle: b(1773, 698),
+    canli: { vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_stage99_tam: {
+    img: "tablo_stage99_tam",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 372), b(0, 372), b(135, 386), b(270, 401), b(450, 417), b(630, 430), b(810, 440), b(990, 440), b(1125, 453), b(1260, 469), b(1395, 476), b(1530, 476), b(1642, 491), b(1732, 520), b(1800, 548), b(1863, 574), b(1935, 588), b(1916, 747)], [b(-90, 896), b(0, 896), b(180, 874), b(360, 851), b(540, 836), b(720, 818), b(900, 795), b(1035, 768), b(1170, 750), b(1350, 732), b(1530, 710), b(1642, 682), b(1732, 649), b(1800, 610), b(1863, 581), b(1935, 588), b(1916, 747)]],
+    spots: [b(108, 1058), b(192, 274), b(192, 750), b(220, 512), b(388, 960), b(402, 582), b(528, 274), b(570, 988), b(612, 666), b(710, 232), b(780, 610), b(808, 918), b(864, 330), b(976, 624), b(990, 890), b(1144, 344), b(1158, 596), b(1214, 862), b(1340, 596), b(1410, 358), b(1424, 834), b(1522, 596), b(1774, 778), b(2026, 764)],
+    mines: [0, 9],
+    kale: 440,
+    castle: b(1916, 747),
+    canli: { ates: [[1155, 423, 0.4], [1275, 735, 0.5], [1500, 668, 0.5], [960, 345, 0.4], [615, 142, 0.7]], vadi: [170, 330], zemin: [600, 1010] },
+  },
+  harita_kizilay_tam: {
+    img: "tablo_kizilay_tam",
+    sw: 1536,
+    sh: 1024,
+    y0: 160,
+    paths: [[b(-90, 350), b(0, 350), b(68, 356), b(135, 390), b(180, 446), b(202, 525), b(225, 604), b(270, 671), b(338, 739), b(428, 795), b(540, 840), b(675, 874), b(855, 896), b(1035, 903), b(1215, 896), b(1395, 874), b(1552, 840), b(1642, 806), b(1710, 772), b(1796, 867)]],
+    spots: [b(304, 470), b(402, 638), b(640, 750), b(808, 1002), b(822, 778), b(990, 1016), b(1018, 792), b(1200, 778), b(1256, 1002), b(1382, 764), b(1522, 960), b(1550, 708)],
+    castle: b(1796, 867),
+    canli: { ates: [[78, 360, 0.45], [368, 378, 0.45], [660, 420, 0.45], [920, 432, 0.45], [1239, 428, 0.45], [1500, 472, 0.45], [63, 518, 0.45], [232, 848, 0.45], [604, 945, 0.45], [1287, 878, 0.45], [1430, 806, 0.45], [1208, 128, 1.0]], ay: [308, 75, 78], gok: [0, 0, 1536, 150], vadi: [170, 330], zemin: [600, 1010] },
+  },
 };
 function tabloBul(e) {
-  return e && !e.kizilay ? TABLO[haritaTam(e)] ?? null : null;
+  return e ? TABLO[haritaTam(e)] ?? null : null;
+}
+// tek tablonun kendi ışığı (alacakaranlık resmine gece kalesi düşmesin): kale ve kule yeri renklerini o belirler
+function kaleHavasi(e) {
+  return e.tablo && "kaleHava" in e.tablo ? e.tablo.kaleHava : e.hava;
 }
 // can barı çerçevelerinde iç kanal (görsel kesirleri: x0, x1, y0, y1)
 var BAR_KANAL = { bar_cerceve_dusman: [0.1348, 0.877, 0.4224, 0.5776], bar_cerceve_elit: [0.1387, 0.8652, 0.4, 0.6], bar_cerceve_boss: [0.1562, 0.916, 0.418, 0.5492], bar_cerceve_dost: [0.1602, 0.873, 0.4381, 0.5714] };
@@ -20170,6 +20506,11 @@ class Rs extends Phaser.Scene {
     let e = bolumBul(this.init0.stageId),
       t = this.init0.resume?.hero ?? P().hero;
     if (e.sonsuz) this.sonsuzHazir = e;
+    // yükleme ekranının arkasındaki harita önizlemesi her şeyden önce iner
+    {
+      let hk0 = haritaKucuk(e);
+      if (zt[hk0] && !this.textures.exists(hk0)) this.load.image(hk0, zt[hk0]);
+    }
     this.yuklenen = [...bolumSayfalari(e, t), ...Object.keys(EFX)];
     let s = this.yuklenen.filter((n) => !this.textures.exists(n));
     for (let n of s)
@@ -20179,7 +20520,7 @@ class Rs extends Phaser.Scene {
       } else this.load.image(n, zt[n]);
     {
       let ck = e.kizilay ? "harita_kizilay_canli" : "harita_stage" + (e.harita ?? e.id) + "_canli";
-      if (Rt[ck]?.mask && !this.textures.exists(ck + "_maske")) this.load.image(ck + "_maske", Rt[ck].mask);
+      if (!tabloBul(e) && Rt[ck]?.mask && !this.textures.exists(ck + "_maske")) this.load.image(ck + "_maske", Rt[ck].mask);
     }
     if (!s.length) return;
     // bölüm yükleme ekranı: bölümün haritası karartılmış, çağ ve bölüm sırası, süslü ad, altın dolan çubuk
@@ -20190,10 +20531,16 @@ class Rs extends Phaser.Scene {
       ek = (x) => (ogeler.push(x), x),
       hk = haritaKucuk(e);
     this.cameras.main.setBackgroundColor("#05070c");
-    if (this.textures.exists(hk)) {
-      let bg = ek(this.add.image(SW / 2, SH / 2, hk));
-      (bg.setScale(Math.max(SW / bg.width, SH / bg.height) * 1.04), bg.setTint(9474192));
-    }
+    // arka planda bölümün haritası; önizleme henüz yüklenmediyse (bölüme doğrudan girildiğinde) önce o gelir
+    let arkaKur = () => {
+      if (!this.textures.exists(hk) || this._yukArka) return;
+      let bg = (this._yukArka = ek(this.add.image(SW / 2, SH / 2, hk)));
+      (bg.setScale(Math.max(SW / bg.width, SH / bg.height) * 1.04), bg.setTint(9474192).setDepth(-5).setAlpha(0));
+      this.tweens.add({ targets: bg, alpha: 1, scale: bg.scale * 1.03, duration: 900 });
+    };
+    this._yukArka = null;
+    if (this.textures.exists(hk)) arkaKur();
+    else this.load.once("filecomplete-image-" + hk, arkaKur);
     let kar = ek(this.add.graphics());
     (kar.fillStyle(0, 0.38), kar.fillRect(0, 0, SW, SH), kar.fillGradientStyle(0, 0, 0, 0, 0.75, 0.75, 0, 0), kar.fillRect(0, 0, SW, SH * 0.3), kar.fillGradientStyle(0, 0, 0, 0, 0, 0, 0.85, 0.85), kar.fillRect(0, SH * 0.6, SW, SH * 0.4));
     let cy = SH / 2 - 40 * k,
@@ -20205,7 +20552,7 @@ class Rs extends Phaser.Scene {
     let ol = ek(this.add.text(SW / 2, cy + 128 * k, m(e.eventKey, e.eventP), { ...z(Math.round(26 * k), "#d9d0b8", "700"), align: "center", wordWrap: { width: 1000 * k, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
     ol.setAlpha(0.9);
     let BW = 620 * k,
-      BY = SH - 150 * k,
+      BY = SH - 200 * k,
       iw = BW * 0.859,
       dol = null,
       a = null;
@@ -20221,7 +20568,29 @@ class Rs extends Phaser.Scene {
         l = (SW - o) / 2;
       (a.clear(), a.fillStyle(660528, 1), a.fillRoundedRect(l, BY, o, 14, 7), a.fillStyle(13081150, 1), a.fillRoundedRect(l, BY, Math.max(14, o * n), 14, 7));
     };
-    (r(0), this.load.on("progress", r), this.load.once("complete", () => ogeler.forEach((x) => x.destroy())));
+    // yüzde: çubuğun üstünde yumuşakça sayar
+    let yz = ek(this.add.text(SW / 2, BY - 62 * k, "", { fontFamily: DD, fontStyle: "900", fontSize: Math.round(34 * k) + "px", color: "#f4dc90", stroke: "#1a1206", strokeThickness: 5 * k }).setOrigin(0.5)),
+      gorunen = 0,
+      hedefY = 0,
+      yaz = () => yz.setText(Jt === "tr" ? "%" + Math.round(gorunen * 100) : Math.round(gorunen * 100) + "%"),
+      sayac = this.time.addEvent({ delay: 30, loop: !0, callback: () => ((gorunen += (hedefY - gorunen) * 0.25), yaz()) });
+    yaz();
+    // ipucu: oyunu öğreten kısa bilgiler, sırayla süzülerek değişir
+    let IPN = 14,
+      ip0 = Math.floor(Math.random() * IPN),
+      ipBas = ek(this.add.text(SW / 2, BY + 66 * k, m("yuk.ipucu"), { fontFamily: DD, fontStyle: "900", fontSize: Math.round(22 * k) + "px", color: "#c9a24a", letterSpacing: 4 }).setOrigin(0.5)),
+      ipT = ek(this.add.text(SW / 2, BY + 94 * k, m("yuk.ip." + ip0), { ...z(Math.round(28 * k), "#e8dfc8", "700"), align: "center", wordWrap: { width: 1100 * k, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0)),
+      ipSay = this.time.addEvent({
+        delay: 3400,
+        loop: !0,
+        callback: () => {
+          this.tweens.add({ targets: ipT, alpha: 0, duration: 220, onComplete: () => ((ip0 = (ip0 + 1) % IPN), ipT.setText(m("yuk.ip." + ip0)), this.tweens.add({ targets: ipT, alpha: 1, duration: 260 })) });
+        },
+      });
+    ipBas.setAlpha(0.9);
+    let r0 = r;
+    r = (n) => ((hedefY = n), r0(n));
+    (r(0), this.load.on("progress", r), this.load.once("complete", () => (sayac.remove(), ipSay.remove(), ogeler.forEach((x) => x.destroy()))));
   }
   create() {
     let e = (this.stage = this.init0.stageId === 99 && this.sonsuzHazir ? this.sonsuzHazir : bolumBul(this.init0.stageId));
@@ -20423,11 +20792,36 @@ class Rs extends Phaser.Scene {
         this.tweens.add({ targets: t, tilePositionX: 1536 * yon, duration: sure, repeat: -1 });
       });
     }
+    // resimdeki büyülü ışıklar (sunak, kristal, mezar ışığı, lav): kendi renginde nefes alan parıltı
+    for (let [lx, ly, renk] of C0.isik ?? []) {
+      let g = this.add.image(X(lx), Y(ly), "isik_yumusak").setBlendMode(ADD).setTint(renk).setDepth(Y(ly) < 0 ? -1009 : Y(ly) - 2).setAlpha(0.3);
+      g.setDisplaySize(230, 150);
+      this.tweens.add({ targets: g, alpha: 0.58, scale: g.scale * 1.12, duration: 1400 + R() * 1600, delay: R() * 1500, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
+    }
+    // fırtınalı gök: ara ara çakan şimşek göğü ve sahneyi bir an aydınlatır
+    if (C0.simsek) {
+      let flas = this.add.rectangle(G.x, G.y, G.w, G.h, 14217471).setOrigin(0).setBlendMode(ADD).setAlpha(0).setDepth(-1007);
+      let cak = () => {
+        if (!this.sys.isActive()) return;
+        this.tweens.chain({ targets: flas, tweens: [{ alpha: 0.22, duration: 60 }, { alpha: 0.04, duration: 90 }, { alpha: 0.16, duration: 50 }, { alpha: 0, duration: 420 }] });
+        this.time.delayedCall(6000 + R() * 9000, cak);
+      };
+      this.time.delayedCall(3000 + R() * 5000, cak);
+    }
     // için için yanan ateş: titreyen sıcak ışık, alev dilleri, yükselen kıvılcımlar ve rüzgârla yatan duman
+    // küçük olanlar (fener, meşale) yalnız titreyen ışıktır; tam ateş en çok beş tane (telefon yükü)
+    let tamAtes = 0;
     for (let [fx0, fy0, kb] of C0.ates ?? []) {
       let x = X(fx0),
         y = Y(fy0),
         D = y + 6;
+      if (kb < 0.5 || tamAtes >= 5) {
+        let f = this.add.image(x, y - 4, "isik_yumusak").setBlendMode(ADD).setTint(16758090).setDepth(D).setAlpha(0.5);
+        f.setDisplaySize(150 * Math.max(kb, 0.35) * 2, 110 * Math.max(kb, 0.35) * 2);
+        this.tweens.add({ targets: f, alpha: 0.28, duration: 140 + R() * 120, yoyo: !0, repeat: -1, repeatDelay: R() * 80, ease: "Sine.InOut" });
+        continue;
+      }
+      tamAtes++;
       let isik = this.add.image(x, y - 6, "isik_yumusak").setBlendMode(ADD).setTint(16747050).setDepth(D - 1).setAlpha(0.45);
       isik.setDisplaySize(260 * kb, 170 * kb);
       this.tweens.add({ targets: isik, alpha: 0.25, scaleX: isik.scaleX * 0.9, duration: 180, yoyo: !0, repeat: -1, ease: "Sine.InOut", repeatDelay: 40 });
@@ -20465,6 +20859,8 @@ class Rs extends Phaser.Scene {
     }
   }
   drawMap() {
+    // ışık ve vinyet tuval dokuları bellek bırakmada silinmiş olabilir: savaş çizilmeden yeniden kurulur (yoksa ekran yeşil "kayıp doku" kaplanıyordu)
+    Va(this);
     let e = this.stage,
       t = haritaTam(e),
       s = M(t),
@@ -20552,13 +20948,13 @@ class Rs extends Phaser.Scene {
     )
       this.castle.setVisible(!1);
     // kalesiz haritalarda kale ayrı bir görsel: kapısı yolun ucuna oturur, havaya göre sürümü, canına göre hasarı değişir
-    if (i && KALESIZ_HARITA && M("kale_buyuk") && !e.kizilay) {
+    if ((i || TB) && KALESIZ_HARITA && M("kale_buyuk") && (!e.kizilay || TB)) {
       this.castle.destroy();
       // köprünün ayağı yolun ucuna oturur (görselde köprü kapıdan sol-aşağıya iner); düşmanlar son adımda köprüden kapıya yürür
       let P0 = this.paths[0],
         KF = KOPRU_AYAK,
         KK = KALE_KAPI,
-        G = KALE_GEN,
+        G = TB?.kale ?? KALE_GEN,
         sag = this.genis ? this.genis.x + this.genis.w - 20 : re - 12,
         dF = P0.length - 70;
       // kale harita kenarından taşmasın: yol boyunca geri çekilir, yine sığmazsa biraz küçülür
@@ -20566,7 +20962,8 @@ class Rs extends Phaser.Scene {
       let F = P0.at(Math.max(0, dF));
       if (F.x + (1 - KF[0]) * G > sag) G = Math.max(440, (sag - F.x) / (1 - KF[0]));
       let D = { x: F.x + (KK[0] - KF[0]) * G, y: F.y + (KK[1] - KF[1]) * G };
-      this.kaleHava = e.hava && M("kale_buyuk_" + e.hava) ? "kale_buyuk_" + e.hava : "kale_buyuk";
+      let kh = kaleHavasi(e);
+      this.kaleHava = kh && M("kale_buyuk_" + kh) ? "kale_buyuk_" + kh : "kale_buyuk";
       this.castle = this.add.image(F.x, F.y, this.kaleHava).setOrigin(KF[0], KF[1]);
       (this.castle.setScale(G / this.castle.width).setDepth(F.y - G * 0.55), (this.castleInBg = !1), (this.kaleSprite = !0), this.kaleTint());
       // kalenin oturduğu düzlük: arkasında devam eden toprak yolu örter, kale havada durmaz
@@ -20603,9 +21000,10 @@ class Rs extends Phaser.Scene {
         // tek tabloda yuvalar resimde boyalı değil: kulenin oturduğu taş halkalı toprak, gecede ışığa göre kısılır
         if (TB && M("kule_zemin")) {
           y.destroy();
-          let kz = e.hava === "kis" && M("kule_zemin_kis") ? "kule_zemin_kis" : "kule_zemin";
+          let kh = kaleHavasi(e),
+            kz = kh === "kis" && M("kule_zemin_kis") ? "kule_zemin_kis" : "kule_zemin";
           y = this.add.image(g.x, g.y + 24, kz).setDisplaySize(200, 92).setDepth(g.y - 40);
-          if (e.hava) y.setTint({ gece: 9478336, kis: 14214384, firtina: 10135712 }[e.hava] ?? 16777215);
+          if (kh) y.setTint({ gece: 9478336, kis: 14214384, firtina: 10135712 }[kh] ?? 16777215);
         }
         if (e.mineSpots.includes(p)) y.setTint(16766080).setAlpha(s && !TB ? 0 : 1);
         this.spotImgs[p] = y;
@@ -21804,7 +22202,7 @@ class Rs extends Phaser.Scene {
   // gece/kış/fırtına sürümü olmayan kale görseli haritanın ışığına boyanır
   kaleTint() {
     if (!this.kaleSprite) return;
-    let hv = this.stage.hava,
+    let hv = kaleHavasi(this.stage),
       k = this.castle.texture.key;
     if (hv && !k.endsWith("_" + hv)) this.castle.setTint({ gece: 9478336, kis: 14214384, firtina: 10135712 }[hv] ?? 16777215);
     else this.castle.clearTint();
