@@ -1,6 +1,6 @@
 # Hanedan Kuşatması (Dynasty Siege) — Proje Durumu
 
-Son güncelleme: 10 Aralık 2026. **Yeni sohbet önce bu dosyayı, sonra `araclar/BENIOKU.md`, `araclar/KALITE_STANDARDI.md`, `araclar/TESLIM_KONTROLU.md` dosyalarını okur.**
+Son güncelleme: 14 Aralık 2026. **Yeni sohbet önce bu dosyayı, sonra `araclar/BENIOKU.md`, `araclar/KALITE_STANDARDI.md`, `araclar/TESLIM_KONTROLU.md` dosyalarını okur.**
 
 ## Oyun ve teknik yapı
 - Ortaçağ kale savunma oyunu, painterly dark fantasy 2D, yatay ekran. iOS + Android hedefi.
@@ -20,8 +20,10 @@ Son güncelleme: 10 Aralık 2026. **Yeni sohbet önce bu dosyayı, sonra `aracla
 - Her harita tek resim (1536x1024, ChatGPT). Oyun alanı resmin y=160..1024 bandı; dünya 2304x1296; ölçek 1.5. Kod: `TABLO` nesnesi (`tabloBul`, `tabloCanlandir`, `drawMap` TB dalı, `setupCamera` tablo dalı). Resimler `assets/tablo_*.webp` (3072x2048).
 - Eski "genişletilmiş dolgu" kapalı (`GENIS_ACIK = false`).
 - Oyunda 28 harita: Gözcü Tepesi (stage1_donus) + 27 yeni.
-- **Bekleyen 6 düzeltilmiş harita** (kullanıcı gönderdi, henüz oyunda değil): `araclar/bekleyen/harita_duzeltme/` → 12 harita04_donus (Yıkık Su Kemeri), 16 harita08_donus (Kızıl Pençe Limanı), 20 harita12_ilk (Kuzey Kalesi'nin Düşüşü), 21 harita13_ilk (Koç ve Kalkan), 29 harita13_donus (Demirciler Kasabası), 30 harita14_donus (Kristal Uçurumlar). Not: 21 ve 30 düzeltilince fazla boşaldı; oyunda bakılacak.
-- Yol ve kule yeri ölçüm araçları: `araclar/bekleyen/olcum/` (`veri.py` yol noktaları ekran 1024x683 ölçeğinde ×1.5 = resim; `isle.py` yerleştirici; `yasak.py` yasak bölgeler; `eski.json` eski yol/yuva sayıları; `sonuc.json` ölçüm sonucu). Yol sayıları ve yuva sayıları eski bölümlerle aynı tutulur (dalga tasarımı buna bağlı).
+- Oyunda 34 tek tablo harita (14 Ara: 6 düzeltilmiş harita eklendi: 4/8/13/14 dönüş, 12/13 ilk; `araclar/tablo_ekle.py NO resim.png`).
+- **Kule yerleri** `araclar/tablo_yerlesim.py [--yalniz anahtar] [--yaz]` ile kurulur: yola en az 170 birim (taban elipsi), en çok 270 (kopuk yok), kuleler arası elips 240x150, telefon kamerasında menü altına düşmez, resimdeki ateş/ışık/su/lav üstüne konmaz, kapsama + iki yan dengesi. Elle yasak bölgeler `araclar/tablo_yasak.json`. Her TABLO girdisinde `alan: [y0, y1]` kameranın menüler arasına sığdırdığı bant.
+- Kamera (tek tablo): `alan` üst ve alt menü arasına sığar; sığmazsa en çok %20 uzaklaşır, yanda resmin aynalı, karartılmış devamı (ince şerit). Kale: yol sağdan gelirse aynalanır.
+- Yol ölçüm araçları: `araclar/bekleyen/olcum/` (`veri.py` yol noktaları ekran 1024x683 ölçeğinde ×1.5 = resim; `isle.py` yerleştirici; `yasak.py` yasak bölgeler; `eski.json` eski yol/yuva sayıları; `sonuc.json` ölçüm sonucu). Yol sayıları ve yuva sayıları eski bölümlerle aynı tutulur (dalga tasarımı buna bağlı).
 
 ## Videolar (canlı harita)
 - ChatGPT'nin ilk iki seti neredeyse hareketsiz (hareketli alan %0–0.9 ve %0.1–3; eski Flow videosu %6.4). Kullanılmadı.
@@ -29,28 +31,37 @@ Son güncelleme: 10 Aralık 2026. **Yeni sohbet önce bu dosyayı, sonra `aracla
 
 ## Yükleme ekranı
 - Yapıldı: bölüm haritası arkada, sayan yüzde, 14 dönen ipucu (`yuk.ip.0..13`).
-- Bekleyen görseller: `araclar/bekleyen/yukleme/` → ipucu paneli (nine-slice), mühür (DÖNMEZ: taç dik; nefes alır, kenarında parıltı dolaşır), çubuk çerçevesi + dolgu.
+- 14 Ara: yükleme görselleri yerleşti (`yuk_ipucu_panel` dokuz dilim, `yuk_muhur` dönmez/nefes alır/kenarında parıltı, `yuk_cubuk` + `yuk_cubuk_dolgu` kırpılarak dolar). İpucu yazısı 34 birim.
 
-## SIRADAKİ İŞLER (bu sırayla)
-### A) Savaş ekranı (kullanıcının 10 Aralık oynanış videosu, Sisli Bataklık)
-1. Resmi bulanıklaştıran sis katmanlarını kaldır (tabloCanlandir vadi/zemin sisi, ambient `sis_seridi` depth -860); sadece ufukta hafif sis. Zemindeki koyu `bulut_golgesi` lekelerini kaldır.
-2. Kule yerlerini yeniden kur: yolun iki yanı ve dönemeç içleri; yoldan kopukları at; taban yola binmesin (en az ~170 birim). `kule_zemin` çukur gibi görünüyor → ince, taş döşeli, zemine oturan işaret.
-3. Kale yolun ucuna otursun, kapısı yolun geldiği yöne baksın (gerekirse aynala); havada durmasın.
-4. Kamera: oyun alanı üst/alt menüler arasına tam sığsın; düşmanlar üst çubuğun arkasından çıkmasın.
-5. Kuleler ~%35 büyüsün, kahraman biraz küçülsün.
-6. Kuleler hedefe dönsün (`_sag/_sol` çizimi varsa o, yoksa aynalama); mermiler namludan çıkıp düşmanın gövdesine gitsin.
-7. Kahraman: dokunma alanı büyüsün, sürükleyerek yönlendirme.
-8. Dünya haritası: iki parmakla yakınlaştırma.
-→ Bitince 6. bölümü telefon boyutunda oynatıp önce/sonra görüntüsü gönder.
-- Daha dik kamera açısı istendi: kodla mümkün değil (açı resme çizili); referanstaki derinlik bu açıdan geliyor, önerilmedi. Kullanıcı yine isterse 34 harita yeniden çizilir.
-### B) 6 düzeltilmiş haritayı yerleştir (yukarıdaki araçlarla).
-### C) Yükleme ekranı görsellerini yerleştir.
-### D) Zorluk dengesi: yeni yollar eskiye göre %0–38 kısa (Fırtına Tepesi -38, Sonsuz -36, Şimşek Sırtı -34, Çanlı Manastır ve Kızıl Ay -30). `araclar/bolum_simulasyonu.js` ile gerçek dalgalar oynatılıp dalga hızı/sayısı ayarlanacak. Hedef: ilk denemede kolay geçilmesin, doğru yerleşimle geçilebilsin.
+## 14 Aralık oturumu (A, B, C, D yapıldı)
+### A) Savaş ekranı — bitti (eabdb1b)
+- Sis: tek tablo haritalarda vadi sisi ufka (oyun alanının üstüne, resim y < y0) çekildi; yer sisi ve oyun alanını kaplayan ortam sisi kalktı (ortam sisi artık ufukta, derinlik -1005); zemindeki koyu bulut gölgeleri (bulutGolgesi + bulut_golgesi dokusu) tek tabloda yok, dokusu da yüklenmiyor.
+- Kule yerleri (yukarıdaki araç) 28 haritada yeniden; `kule_zemin` yeni: ince, taş döşeli (prosedürel; kaynak: oturum notu), kışlık sürümü.
+- Kale: yol sağdan gelirse aynalanır (`kaleAyna`), alev odakları aynaya uyar.
+- Kamera: `alan` menüler arasına; en çok %20 uzaklaşma; yan şerit aynalı ve karartılmış. Düşman yolun başında 0.7 sn'de sisten belirir.
+- `KULE_OLCEK = 1.35` (savaşta kule boyu, zemin, dokunma alanı), kahraman `Ts = 0.86`, yuva işareti 230x106.
+- Kule yönü: `_sag/_sol` sayfası yoksa `YON_SAG` listesindeki tek yönlü sayfalar (ejder 3, nefes, mancınık) aynalanır; simetrik kuleler dönmez. Mermi `namlu()` (NAMLU tablosu) noktasından çıkar, düşmanın `govde()` ortasına gider.
+- Kahraman: `kahramanaDokundu` geniş alan; üstünden başlayan sürükleme kamerayı değil kahramanı yönlendirir (altın iz + hedef halkası).
+- Dünya haritası: iki parmak yakınlaştırma 1x–2x (`zumAyarla`, `dikeyKur`), yakınken dikey kaydırma.
+- Çizim yükü ölçümü (Sisli Bataklık, savaş başı): ekran örtüsü 8.2x → 4.9x, nesne 70 → 61. Gerçek telefonda FPS ölçülmedi (bulut ortamında GPU yok).
+### B) 6 düzeltilmiş harita — bitti (2286d93)
+### C) Yükleme ekranı görselleri — bitti (eabdb1b)
+### D) Zorluk dengesi — bitti (1c0b45c)
+- `node araclar/denge_ab.js "9,10" [eski|yeni|ikisi] [iyi|zayif] [canKatsayısı]` (yerel sunucu 8765). Tek bölüm/tarayıcı çalıştır: aynı sayfada 3+ bölüm bellek taşırıyor.
+- Ölçüm: yol uzunluğu tek başına belirleyici değil (Fırtına Tepesi -36% yol ama yeni daha kolay); kule yerleri ve dönemeçler de etkiliyor.
+- `TABLO.zor` (düşman canı çarpanı, spawnEnemy'de; sonsuzda yok) 18 haritada 0.70–1.25. Ayrıntı: `notlar/denge_ab_14ara.txt`.
+- Açık: 15. harita (bölüm 29, 31) zor=0.7 tavanında hâlâ eskisinden zor; yuvalar gevşek yerleşimde → elle düzelt, zor'u yeniden ölç. Bot 2. çağda zayıf (her bölüm kayıp): göreli karşılaştırma için kullanıldı; "ilk denemede kolay geçilmesin" hedefi eski dengeye eşitlenerek korunuyor, insanla telefonda denenmedi.
+
+## SIRADAKİ İŞLER
+1. Kullanıcı telefonda Sisli Bataklık ve 2–3 haritayı oynayıp bakacak: kule büyüklüğü, yan şerit (kamera uzaklaşınca resmin yanında karartılmış aynalı şerit), kahraman sürükleme, harita yakınlaştırma.
+2. 15. harita (Koç ve Kalkan / dönüş) yuvaları elle; `araclar/tablo_yasak.json` + `tablo_yerlesim.py --yalniz ... --yaz`, sonra `denge_ab.js 29,31`.
+3. Kızıl Pençe Limanı (dönüş 8): kuleler ıslak liman zemininde duruyor; kullanıcı beğenmezse resimde kara parçaları istenecek.
+4. Yeni eklenen haritalarda bölüm mekaniği yerleri (ör. Koç ve Kalkan'daki örs) eski koordinatta; tek tabloya göre taşınmalı.
 ### E) Mağaza hazırlığı (%70 civarı olacağız)
 - Kullanıcı hesapları açacak (cüzdanı yanında olunca): Apple Developer bireysel, yıllık 99 USD (Apple Developer uygulamasından, iki adımlı doğrulama, kimlikteki ad); Google Play kişisel, 25 USD. Google kişisel hesap: mağazaya çıkmadan önce **en az 12 testçi 14 gün kesintisiz kapalı test** (15+ Gmail topla, Android kullanıcıları).
 - Sonra: Capacitor + Codemagic, TestFlight, Game Center/Play oturumu, ödeme (Apple/Google), reklam (AdMob), sıralama tabloları, ücretsiz plandaki seslerin Starter planla yeniden üretilmesi, mağaza sayfası, gizlilik politikası, yaş derecelendirmesi.
 
-## Son yapılanlar (10 Aralık)
+## Önceki (10 Aralık)
 - Telefonda çökme: açılış belleği ~1.1 GB → 514 MB, savaş 874 → 712 MB (dönüş haritaları, canlı maskeler, mini oyun arka planları, harita önizlemeleri gerektiğinde yükleniyor; savaşta menü görselleri bırakılıyor).
 - Brifing penceresi çakışmaları, dünya haritası yan yazı okunurluğu.
 - Zafer ekranında sürekli HATA (#277…): `yt()` ses geçişi ölü sese yazıyordu → düzeltildi.
