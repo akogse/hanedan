@@ -1,0 +1,73 @@
+1 harita_stage1_tam ESKİ kale_kaybi=0 yol=3068
+1 harita_stage1_tam YENİ kale_kaybi=0 yol=2562
+2 harita_stage2_tam ESKİ kale_kaybi=0 yol=2301
+2 harita_stage2_tam YENİ kale_kaybi=0 yol=2338
+3 harita_stage1_donus ESKİ kale_kaybi=0 yol=3068
+3 harita_stage1_donus YENİ kale_kaybi=0 yol=2983
+4 harita_stage2_donus ESKİ kale_kaybi=0 yol=2301
+4 harita_stage2_donus YENİ kale_kaybi=0 yol=2172
+5 harita_stage3_tam ESKİ kale_kaybi=0 yol=2320
+5 harita_stage3_tam YENİ kale_kaybi=13 yol=2173
+6 harita_stage4_tam ESKİ kale_kaybi=3 yol=2311
+6 harita_stage4_tam YENİ kale_kaybi=7 yol=2161
+7 harita_stage3_donus ESKİ kale_kaybi=21 yol=2320
+7 harita_stage3_donus YENİ kale_kaybi=32 yol=2360
+8 harita_stage4_donus ESKİ kale_kaybi=119 yol=2311
+8 harita_stage4_donus YENİ kale_kaybi=195 yol=2095
+9 harita_stage5_tam ESKİ kale_kaybi=8 yol=3382
+9 harita_stage5_tam YENİ kale_kaybi=7 yol=2174
+10 harita_stage6_tam ESKİ kale_kaybi=140 yol=2395
+10 harita_stage6_tam YENİ kale_kaybi=79 yol=2021
+11 harita_stage5_donus ESKİ kale_kaybi=64 yol=3382
+11 harita_stage5_donus YENİ kale_kaybi=17 yol=2282
+12 harita_stage6_donus ESKİ kale_kaybi=88 yol=2395
+12 harita_stage6_donus YENİ kale_kaybi=50 yol=1878
+13 harita_stage7_tam ESKİ kale_kaybi=36 yol=2252
+13 harita_stage7_tam YENİ kale_kaybi=17 yol=2241
+14 harita_stage8_tam ESKİ kale_kaybi=51 yol=2476
+14 harita_stage8_tam YENİ kale_kaybi=258 yol=2233
+15 harita_stage7_donus ESKİ kale_kaybi=54 yol=2252
+15 harita_stage7_donus YENİ kale_kaybi=37 yol=2128
+16 harita_stage8_donus ESKİ kale_kaybi=44 yol=2476
+16 harita_stage8_donus YENİ kale_kaybi=148 yol=2436
+17 harita_stage9_tam ESKİ kale_kaybi=813 yol=2442
+17 harita_stage9_tam YENİ kale_kaybi=1097 yol=2227
+18 harita_stage10_tam ESKİ kale_kaybi=0 yol=2384
+18 harita_stage10_tam YENİ kale_kaybi=0 yol=2305
+19 harita_stage9_donus ESKİ kale_kaybi=7 yol=2442
+19 harita_stage9_donus YENİ kale_kaybi=11 yol=2389
+20 harita_stage10_donus ESKİ kale_kaybi=40 yol=2384
+20 harita_stage10_donus YENİ kale_kaybi=54 yol=2357
+21 harita_stage11_tam ESKİ kale_kaybi=0 yol=2872
+21 harita_stage11_tam YENİ kale_kaybi=6 yol=2646
+22 harita_stage12_tam ESKİ kale_kaybi=143 yol=2209
+22 harita_stage12_tam YENİ kale_kaybi=157 yol=2239
+23 harita_stage11_donus ESKİ kale_kaybi=246 yol=2872
+23 harita_stage11_donus ESKİ kale_kaybi=310 yol=2872
+23 harita_stage11_donus YENİ kale_kaybi=220 yol=2150
+24 harita_stage12_donus ESKİ kale_kaybi=416 yol=2209
+24 harita_stage12_donus YENİ kale_kaybi=307 yol=2113
+25 harita_stage13_tam ESKİ kale_kaybi=0 yol=2690
+25 harita_stage13_tam YENİ kale_kaybi=0 yol=2205
+26 harita_stage14_tam ESKİ kale_kaybi=264 yol=1909
+26 harita_stage14_tam YENİ kale_kaybi=566 yol=1827
+27 harita_stage13_donus ESKİ kale_kaybi=514 yol=2690
+27 harita_stage13_donus YENİ kale_kaybi=497 yol=2254
+28 harita_stage14_donus ESKİ kale_kaybi=515 yol=1909
+28 harita_stage14_donus YENİ kale_kaybi=672 yol=1834
+29 harita_stage15_tam ESKİ kale_kaybi=240 yol=2353
+29 harita_stage15_tam YENİ kale_kaybi=1104 yol=2190
+30 harita_stage16_tam ESKİ kale_kaybi=937 yol=2671
+30 harita_stage16_tam YENİ kale_kaybi=940 yol=2362
+31 harita_stage15_donus ESKİ kale_kaybi=6 yol=2353
+31 harita_stage15_donus YENİ kale_kaybi=131 yol=2293
+32 harita_stage16_donus ESKİ kale_kaybi=1103 yol=2671
+32 harita_stage16_donus YENİ kale_kaybi=1422 yol=2165
+
+# 14 Ara denge karşılaştırması (araclar/denge_ab.js, bot "iyi", tohumlu zar, kale yıkılmaz; kale_kaybi = sızanların kale hasarı toplamı)
+# Aynı bölüm eski yol (tek tablo kapalı) ve yeni tek tablo yoluyla. Kale canı 20 civarı: kayıp > 20 bot için yenilgi demek.
+# Duyarlılık ölçümü (yalnız yeni, düşman canı x0.8 / x1.25): 7: 32->2, 10: 79->26, 13: 17->0, 14: 258->81, 12: 50->0, 9: 7->27, 11: 17->50
+# Sonuç: harita başına TABLO.zor (düşman canı çarpanı) yazıldı; 1.0'a yakın olanlar yazılmadı.
+# Doğrulama (zor uygulanmış): 14: 57 (eski 51), 11: 48 (eski 64), 31: 38 (eski 6) -> 0.7 tavan, 29: 568 (eski 240) -> 0.7 tavan, 5: 6 (eski 0)
+# Not: 29 ve 31 (Koç ve Kalkan / Kemik Devi bölgesi, 15. harita) yol neredeyse aynı boyda olduğu hâlde zor: kule yerleri gevşek
+# yerleşimde (yola 340 birime kadar). Gelecek iş: bu iki haritada yuvaları elle düzeltmek, sonra zor'u 1'e yaklaştırmak.

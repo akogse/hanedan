@@ -5,7 +5,7 @@
 // Bot: kule yerlerini yol kapsamasına göre sıralar, altın yettikçe sırayla kurar (tür sırası dengeli), yuvaların yarısı dolunca
 // en düşük seviyeli kuleyi yükseltir. Strateji "zayif": kapsaması en düşük yerlerden başlar (ilk deneme gibi).
 const { chromium } = require('playwright');
-const ids = process.argv[2].split(',').map(Number), kip = process.argv[3] || 'ikisi', strat = process.argv[4] || 'iyi';
+const ids = process.argv[2].split(',').map(Number), kip = process.argv[3] || 'ikisi', strat = process.argv[4] || 'iyi', hpK = +(process.argv[5] || 1);
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
   const p = await b.newPage({ viewport: { width: 640, height: 300 } });
@@ -31,7 +31,7 @@ const ids = process.argv[2].split(',').map(Number), kip = process.argv[3] || 'ik
     }, [sid, eski]);
     for (let i = 0; i < 60; i++) { await p.waitForTimeout(1000); if (await p.evaluate(() => { const b = window.__g.scene.getScene('Battle'); return !!(b && b.sys.isActive() && b.towers && b.hero); })) break; }
     await p.waitForTimeout(500);
-    const r = await p.evaluate((strat) => {
+    const r = await p.evaluate(([strat, HPK]) => {
       const sc = window.__g.scene.getScene('Battle'); sc.ikinciSans = true; sc.hud.ikinciSansSor = (f) => f(false);
       const lst = { yol: 0 }; sc.paths.forEach(q => lst.yol += q.length); lst.yol = Math.round(lst.yol / sc.paths.length);
       const kap = sc.stage.buildSpots.map((s, i) => { let n = 0; for (const P of sc.paths) for (let k = 0; k < P.pts.length; k += 3) { const q = P.pts[k]; const dx = q.x - s.x, dy = (q.y - s.y) * 1.15; if (dx * dx + dy * dy < 300 * 300) n++; } return { i, n }; });
@@ -39,7 +39,11 @@ const ids = process.argv[2].split(',').map(Number), kip = process.argv[3] || 'ik
       const mine = new Set(sc.stage.mineSpots);
       const sira = kap.filter(k => !mine.has(k.i)).map(k => k.i);
       const tur = ['archer', 'fire', 'frost', 'ballista', 'archer', 'storm', 'alchemist', 'archer', 'fire', 'rune'].filter(t => sc.availableTowers().includes(t));
-      let ti = 0, step = 0, dt = 50, sizan = 0; const er = sc.enemyReachedCastle.bind(sc); sc.enemyReachedCastle = (e) => (sizan++, er(e));
+      // kale yıkılmaz (ölçüm sonuna kadar sürer); sızan düşmanın kalan canı / doğan toplam can = sızma oranı
+      sc.castleMax = sc.castleHp = 99999;
+      let ti = 0, step = 0, dt = 50, sizan = 0, sizanCan = 0, dogan = 0, kaleZarar = 0;
+      const er = sc.enemyReachedCastle.bind(sc); sc.enemyReachedCastle = (e) => (sizan++, sizanCan += Math.max(0, e.hp), kaleZarar += e.def.castleDamage ?? 1, er(e));
+      const sp = sc.spawnEnemy.bind(sc); sc.spawnEnemy = (...a) => { const d = sp(...a); if (d) { d.hp *= HPK; d.maxHp *= HPK; dogan += d.maxHp; } return d; };
       const fiyat = (t) => oe[t].levels[0].cost;
       const hamle = () => {
         const kurulu = sc.towers.filter(Boolean).length;
@@ -51,13 +55,13 @@ const ids = process.argv[2].split(',').map(Number), kip = process.argv[3] || 'ik
         if (en) { const c = en.def.levels[en.level].cost; if (sc.gold >= c) { sc.gold -= c; en.upgrade(); } }
       };
       sc.paused = false;
-      while (step < 30000 && !sc.ended) {
+      while (step < 30000 && !sc.ended && !(sc.waves.index + 1 >= sc.waves.total && !sc.waves.spawning && !sc.enemies.length && step > 200)) {
         if (step % 10 === 0) hamle();
         if (!sc.waves.spawning && !sc.enemies.length && sc.waves.index + 1 < sc.waves.total) { try { sc.startNextWave(); } catch (e) { } }
         sc.paused = false; sc.speed = 1 / (window.OYUN_TEMPO || 1); sc.update(0, dt); step++;
       }
-      return { bitti: sc.ended, zafer: sc.castleHp > 0 && sc.ended, kale: sc.castleHp + '/' + sc.castleMax, dalga: (sc.waves.index + 1) + '/' + sc.waves.total, sizan, sure: Math.round(step * dt / 1000), yol: lst.yol, kule: sc.towers.filter(Boolean).length + '/' + sc.stage.buildSpots.length };
-    }, strat);
+      return { kaleZarar, kaleCan: sc.stage.castleHp, oran: +(sizanCan / Math.max(1, dogan)).toFixed(4), dalga: (sc.waves.index + 1) + '/' + sc.waves.total, sizan, sure: Math.round(step * dt / 1000), yol: lst.yol, kule: sc.towers.filter(Boolean).length + '/' + sc.stage.buildSpots.length };
+    }, [strat, hpK]);
     console.log(sid, ad, eski ? 'ESKİ' : 'YENİ', strat, JSON.stringify(r));
   }
   console.log('hatalar', errs.length ? [...new Set(errs)].slice(0, 5).join(' | ') : 'yok');
