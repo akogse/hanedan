@@ -7713,10 +7713,13 @@ class Ze extends Phaser.Scene {
           if (t.getCurrentTime() > 0.04) (a.remove(), s());
         },
       });
+    // iPhone: geçiş videosu oyun döngüsünden başlatıldığı için (dokunuşun kendisinden değil) Safari oynatmayı reddedebilir ya da
+    // düşük güç modunda hiç başlamaz; o zaman ekran 12 sn donuk kalıyordu. 1.2 sn içinde başlamazsa ışık çakmasıyla hemen geçilir.
     (t.once("complete", () => this.goMenu()),
       t.once("error", () => this.flashOut()),
-      t.play(!1),
-      this.time.delayedCall(12000, () => this.goMenu()));
+      t.play(!1)?.catch?.(() => this.flashOut()),
+      this.time.delayedCall(1200, () => !this.gone && !(t.getCurrentTime() > 0.04) && (a.remove(), this.flashOut())),
+      this.time.delayedCall(9000, () => this.goMenu()));
   }
   pickUrl(e) {
     if (!e?.length) return null;
@@ -7736,7 +7739,12 @@ class Ze extends Phaser.Scene {
       (this.leaving = !0),
       this.cameras.main.fadeOut(220, 0, 0, 0),
       this.time.delayedCall(230, () => {
-        (this.intro?.destroy(), this.burst?.destroy(), this.scene.start(Ze.menuScene(), { fade: !0 }));
+        (this.intro?.destroy(), this.burst?.destroy());
+        // açılışa özel büyük görseller harita açılmadan bırakılır (telefon belleği; açılışa dönünce preload yeniden yükler)
+        let gk = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo", "kh_tam_" + (P().hero ?? "aldric")];
+        this.children.list.filter((o) => gk.includes(o.texture?.key)).forEach((o) => o.destroy());
+        sayfaBirak(this, gk);
+        this.scene.start(Ze.menuScene(), { fade: !0 });
       }));
   }
 }
