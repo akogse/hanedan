@@ -15,7 +15,7 @@ RE, UE = 2304, 1296
 KF = (0.115, 0.915)
 KK = (0.3, 0.77)
 YAKIN, UZAK = 170, 270  # yol eksenine uzaklık (birim)
-ARA_X, ARA_Y = 240, 150  # iki yuva arası en az (elips)
+ARA_X, ARA_Y = 250, 180  # iki yuva arası en az (elips); kule gövdeleri üst üste binmesin (N10)
 MENZIL = 330
 DIK = 1.5  # dikey uzaklık katsayısı (taban 230x104 elips)
 ZEMIN_KAT = [1.0, 0.5, 0.15, 0.03]  # sıkı / gevşek / taban / serbest zemin  # kapsama hesabı
@@ -155,6 +155,11 @@ def yerlestir(key, d, im, yasak=()):
         B0 = BANT; BANT = B0 + 160
         r = _yerlestir(key, d, im, list(yasak), gevset=True)
         BANT = B0
+    if len(r['spots']) < n:
+        # son basamak: en gevşek aralık (225x155), yine bant geniş
+        B0 = BANT; BANT = B0 + 160
+        r = _yerlestir(key, d, im, list(yasak), gevset=2)
+        BANT = B0
     if r['kotu']:
         r2 = _yerlestir(key, d, im, list(yasak) + [(x, y, 120) for x, y in r['kotu']], gevset=len(r['spots']) < n or r.get('gevset'))
         if len(r2['spots']) >= len(r['spots']) and len(r2['kotu']) < len(r['kotu']): r = r2
@@ -164,7 +169,7 @@ def yerlestir(key, d, im, yasak=()):
 def _yerlestir(key, d, im, yasak=(), gevset=False):
     global UZAK, ARA_X, ARA_Y
     U0, A0 = (UZAK, ARA_X, ARA_Y), None
-    if gevset: UZAK, ARA_X, ARA_Y = 340, 225, 140
+    if gevset: UZAK, ARA_X, ARA_Y = (340, 225, 155) if gevset == 2 else (340, 235, 165)
     K = RE / 1536; Y0 = d['y0']
     W = [catmull(P) for P in d['paths']]
     TUM = np.vstack(W)
