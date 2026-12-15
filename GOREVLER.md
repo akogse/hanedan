@@ -50,4 +50,5 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 ## İnceleyen oturumun işleri (çalışan oturum dokunmaz)
 - [x] 15. harita (bölüm 29, 31) kule yerleri: geniş bantla yeniden (yola ortalama uzaklık 185 → 172, en uzak 303 → 270 altı); yeni yuvalarla kale kaybı 29: 1104 → 716, 31: 131 → 55 (zor 1). zor 0.7 korundu (eski: 240 ve 6).
 - [x] Bölüm mekaniği yerleri: örs (13. harita ilk ve dönüş) demirhanenin yanına (`TABLO.ors`), mabetler (14. harita ilk ve dönüş) resmin kristal/ateş öğelerine (`TABLO.mabet`); kule yerleri bunlardan kaçacak şekilde yeniden kuruldu.
-- PR incelemesi ve main'e birleştirme.
+- [x] PR #1 birleştirildi (5db1421).
+- [x] araclar/CHATGPT_TASARIM_ISTEGI.md incelendi: 2. madde (Element Mabedi şeridi) kodla çözüldü: sıradaki düğüm en üste alınıyor, görsel gerekmez. 3. madde (dar kule görselleri) yapılmayacak: kullanıcı kulelerin %35 büyümesini istedi; çakışma yuva aralığıyla (araclar/tablo_yerlesim.py) çözülür, kule animasyonları videodan üretildi, yeniden çizilemez. 1. madde (TR logo) kullanıcı kararı bekliyor. Çalışan oturum yeni görsel isteği yazmadan önce bu listeye sorsun.
