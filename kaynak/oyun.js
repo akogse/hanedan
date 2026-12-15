@@ -16110,7 +16110,7 @@ class _s extends Phaser.Scene {
       if (!e.sonsuz && !e.gunluk) {
         let od = ganimetOdak(e.harita ?? e.id),
           oh = kahramanAcik(od.h) ? od.h : P().hero;
-        satir.push(this.add.text(LX, 0, m("gan.odak", { ad: m(he[oh].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0], es: m("gan.t." + GANIMET_TEMEL[oh][od.y][od.b][0]) }), { ...z(23, "#f2c45a", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
+        satir.push(Object.assign(this.add.text(LX, 0, m("gan.odak", { ad: m(he[oh].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0], es: m("gan.t." + GANIMET_TEMEL[oh][od.y][od.b][0]) }), { ...z(23, "#f2c45a", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0), { odS: !0 }));
       }
       if (e.hava) satir.push(Object.assign(this.add.text(LX, 0, m("hava." + e.hava + ".d"), { ...z(25, "#bfe0ff", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0), { havaS: !0 }));
       let ezB = !e.gunluk && !e.sonsuz && ezeliBurada(e.id);
@@ -16137,13 +16137,12 @@ class _s extends Phaser.Scene {
           if (q.getWrappedText().length <= n) break;
         }
       }
-      let bUst = YY + YH / 2 + 6,
+      let bUst = YY + YH / 2,
         bAlt = PH / 2 - 244,
-        topH = () => satir.reduce((a, q) => a + q.height + 6, -6),
+        topH = () => satir.reduce((a, q) => a + q.height + 2, -2),
         sigar = () => topH() <= bAlt - bUst;
-      for (let q of [...satir].filter((q) => q.meyS || q.ezS)) if (!sigar()) (q.destroy(), satir.splice(satir.indexOf(q), 1));
-      // yine sığmazsa yazılar birlikte bir tık küçülür (hepsi aynı boyda kalır, kesilmez)
-      if (!sigar()) for (let q of satir) q.setFontSize(Math.round(parseFloat(q.style.fontSize) * 0.9));
+      // "Takviyeler" başlığının üstüne taşan satır olmaz: sığmazsa önce meydan, sonra ezeli, en son ganimet odağı satırı düşer
+      for (let q of [...satir].filter((q) => q.meyS || q.ezS || q.odS)) if (!sigar()) (q.destroy(), satir.splice(satir.indexOf(q), 1));
       let yk = (bUst + bAlt) / 2 - topH() / 2;
       for (let q of satir) (q.setY(yk), (yk += q.height + 6));
       let b0 = bUst;
