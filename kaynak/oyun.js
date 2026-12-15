@@ -12886,6 +12886,7 @@ var TABLO_VIDEO = {
   stage2_tam: ["canli/tablo_stage2_tam.mp4", "canli/tablo_stage2_tam_maske.png"],
   stage1_tam: ["canli/tablo_stage1_tam.mp4", "canli/tablo_stage1_tam_maske.png"],
   stage4_tam: ["canli/tablo_stage4_tam.mp4", "canli/tablo_stage4_tam_maske.png"],
+  stage8_tam: ["canli/tablo_stage8_tam.mp4", "canli/tablo_stage8_tam_maske.png"],
 };
 function tabloVideo(TB) {
   let ad = TB?.img?.replace(/^tablo_/, "");
