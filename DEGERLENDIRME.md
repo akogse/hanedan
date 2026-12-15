@@ -176,3 +176,93 @@ Esin oyunu: video ~%80 anı (çok birim, sayılar, alt panel). Bizim: savaş kar
 ## Notlar
 - Test sunucusunun (`python -m http.server`, tek iş parçacıklı) yük anında `ERR_CONNECTION_REFUSED` verdiği görüldü; konsoldaki hata oyundan değil, test düzeneğinden: 2 `yetenek_*_buyu.webp`, `kare_yuva.webp`, `kimlik_commander.webp` istekleri reddedildi (G19 taramasında `ThreadingHTTPServer` kullan).
 - Sunucuda "yeni kayıt" için `localStorage.clear()` yetmiyor: oyun bellekteki `P()` durumunu kayda yeniden yazıyor; temiz kayıt için `Object.assign(P(), Dt())` + `scene.start('Intro')` kullandım.
+
+---
+
+## I. Kullanıcının 3 başlığı (N15) — koddan çıkarıldı
+
+Kaynak: `kaynak/oyun.js` (bölüm tablosu `ce`, dalga yöneticisi `zs`, kule `Ss`, mermi `Me`) ve oyun içinden dökülen veri. Aşağıdaki sayılar KODDAN okundu, oynayarak doğrulanmadı.
+
+### I.1 Harita dinamikleri (32 bölüm)
+
+32 bölüm = 16 harita × 2 ziyaret: ilk ziyaret ("tanıtım") ve dönüş (seçim / düşen / savunma / geri al). Dönüş, aynı haritada aynı mekanikle başka hava/boss ile oynanır.
+
+| Bölüm (harita) | Mekanik | Hava | Maden | Boss |
+|---|---|---|---|---|
+| 1 (1) | – | – | – | – |
+| 2 (2) | – | – | – | – |
+| 3 (1 dönüş) | – | gece | – | – |
+| 4 (2 dönüş) | – | fırtına | – | goblinChief |
+| 5 (3) | – | – | – | – |
+| 6 (4) | – | – | 2 | – |
+| 7 (3 dönüş) | – | kış | – | – |
+| 8 (4 dönüş) | – | gece | 2 | alphaWolf |
+| 9 (5) | – | – | – | – |
+| 10 (6) | – | – | – | – |
+| 11 (5 dönüş) | – | fırtına | – | – |
+| 12 (6 dönüş) | – | kış | – | banditCaptain |
+| 13 (7) | – | – | – | – |
+| 14 (8) | – | – | – | – |
+| 15 (7 dönüş) | – | gece | – | – |
+| 16 (8 dönüş) | – | fırtına | – | garrik |
+| 17 / 19 (9) | **kül fırtınası** | –/gece | – | – |
+| 18 / 20 (10) | **heykel→gargoyle** | –/kış | – | –/iskar |
+| 21 / 23 (11) | **mezar** | –/fırtına | – | – |
+| 22 / 24 (12) | **yanma** | –/kış | – | –/iskar |
+| 25 / 27 (13) | **örs** | –/gece | – | – |
+| 26 / 28 (14) | **mabet** | –/fırtına | – | –/kemikKral |
+| 29 / 31 (15) | **şafak** | –/gece | – | – |
+| 30 / 32 (16) | **kemik** | –/fırtına | – | –/kemikKral |
+
+**Gözlem:** Özel mekanik yalnızca 17–32'de (8 mekanik × 2 ziyaret). **1–16'da hiçbir bölümde mekanik yok**; çeşitlilik yalnız hava (gece/fırtına/kış), 2 maden (6, 8) ve dönüş bölümlerindeki boss'tan geliyor. Oyuncu oyuna girdikten sonraki ilk 16 bölümde (oyunun ilk büyük bölümü) harita "aynı" hissedebilir.
+
+**Dinamiksiz bölümler** (mekanik yok, hava yok, maden yok, boss yok): **1, 2, 5, 9, 10, 13, 14** (hepsi ilk ziyaret). 6 yalnız maden. Her birine tek satır öneri [ÖNERİ, denge etkisi ölçülmeli, `TABLO.zor`'a dokunulmadan]:
+- **1:** bilinçli sade (öğretici) — değiştirme.
+- **2:** kuru çalılık: ateş kulesi vurunca tutuşur, yoldaki düşmanı yakar (yanma mekaniğinin hafif öncüsü; ilk ateş kulesi bölümü).
+- **5:** yıkık köprü: tek geçitte yavaşlatma bölgesi (balista/çıkış noktası fırsatı).
+- **9:** kuzgun/kartal bölümü: periyodik rüzgâr; uçan dalgada kartal kulesi menzil bonusu.
+- **10:** şaman totemi: yakındaki düşmanı iyileştirir, öncelikli hedef (simyacı/goblin şaman tanıtımı).
+- **13:** bataklık gazı: simyacı zehri veya ateşle patlar (kule sinerjisi).
+- **14:** yol ayrımı (iki yoldan biri sırayla kapanır) — oyuncuyu yerleşimi yeniden düşünmeye iter.
+
+Rakiplerden örnek [genel tür bilgisi, doğrulanmadı]: Kingdom Rush'ta hemen her haritanın kendine ait bir olayı/engeli var (özel tuzak, savaş alanı olayı); Bloons TD 6'da harita şekli ve engel (su, hendek, kule yasak alanı) çeşitliliği taşıyor.
+
+### I.2 Kurulum zamanı (dalga temposu)
+
+Dalga yöneticisi `zs` ve sahnenin `update`'i (satır ~23618–23632):
+- **İlk dalga:** otomatik geri sayım **45 sn** (bölüm 1–2) / **30 sn** (diğer hepsi); oyuncu "Dalgayı Başlat"a basarak erken çağırabilir (kalan saniye × 2 altın bonusu, `Ut = 2`).
+- **Dalga arası:** önceki dalganın **son çıkışından 10 sn sonra** (`Vt = 10`) sonraki dalga otomatik başlar; **saha tamamen temizlenirse bekleme 3 sn'ye (`Pa = 3`) iner**. Yani kısa bir rakip dalganın hemen ardından savunmayı yenilemek için **3–10 sn** var.
+- Kule kurma şu ana kadar ANINDA (0 sn). G28b ile kurulum 1,5 sn, yükseltme 2–3 sn olursa: ilk dalgadaki 30–45 sn rahat yeter, ama dalga arası 3 sn'lik pencerede 1,5 sn'lik kurulum sığar, 2–3 sn'lik yükseltme **dalga başına yetişmez** ve yükseltilen kule (ateş etmediği için) dalgayı güçsüz karşılar. Bu, zorluğu artırır; ölçümü ayrıca yaptım (GOREVLER.md → G28b).
+- Öneri [VARSAYIM]: inşa sürerken ateş etmeyen kule için dalga arası sayacı (3 sn) "tüm inşalar bitene kadar" duraklasın, ya da yükseltme süresini 2/3 sn yerine 1/1,5 sn yap.
+
+### I.3 Kule seviye tablosu — görünüm, mermi, vuruş
+
+10 kule türü, her biri **3 seviye + 2 dal (4. kademe) = 5 görünüm**; ayrıca 6 füzyon ×2 = 12 füzyon görünümü (toplam 20 dal + 12 füzyon çizimi).
+
+| Kule | 1 | 2 | 3 | Dal A / Dal B | Sprite (bekle/saldırı) 1→2→3 |
+|---|---|---|---|---|---|
+| Gözcü (okçu) | ✔ | ✔ | ✔ | keskin nişancı / ok yağmuru | EVET, 3 ayrı sayfa seti (sağ/sol saldırı) |
+| Kışla | ✔ | ✔ | ✔ | muhafız / berserker | EVET (+ asker sayısı/türü seviyeyle değişir) |
+| Ejder (ateş) | ✔ | ✔ | ✔ | mancınık / nefes | EVET |
+| Ayaz (buz) | ✔ | ✔ | ✔ | mühür / fırtına | EVET |
+| Balista | ✔ | ✔ | ✔ | mızrak / kanca | EVET (sağ/sol) |
+| Maden | ✔ | ✔ | ✔ | darphane / muhafız | EVET |
+| Fırtına | ✔ | ✔ | ✔ | zincir / gök gürültüsü | EVET |
+| Kartal | ✔ | ✔ | ✔ | grifon / sürü | EVET (+ "boş" sayfa: kartal kuleden uçar) |
+| Simyacı | ✔ | ✔ | ✔ | veba / asit | EVET |
+| Rün | ✔ | ✔ | ✔ | savaş / sarsıntı | EVET |
+
+**Görünür fark nerede var, nerede yok** (`Me` sınıfı ve `finish`, satır ~18880–18960):
+- **Kule gövdesi:** her seviyede ve her dalda **değişiyor** (ayrı bekle/saldırı sayfası). ✔
+- **Mermi dokusu:** SADECE 6 tür (ok, cıvata, ateş topu, buz, büyü, iksir). Seviye 1/2/3 aynı doku; **değişmiyor**. Seviyeyle değişenler: boyut +%20 / +%40, hız +%15 / +%30, **2. seviyeden ışık izi** (parçacık), **3. seviyede parlayan çekirdek (hale)**. Bu "daha büyük/parlak" ölçekleme, farklı bir mermi tasarımı değil.
+- **Vuruş efekti:** türüne göre 6 doku (`vurus_ok/ates/buz/buyu`); seviye 2/3'te boyut +%15/+%30; **3. seviyede ek halka + parıltı**. Seviyeye özgü yeni doku yok.
+- **Dallar:** `dalAtes` kendi mantığıyla çalışıyor (halka, `frostImpact`, `fireImpact`); dallara özel mermi/vuruş dokusu **yok** (aynı 6 türden biri).
+- **Ses:** atış sesi tür başına; seviye/dalla farklılaşıyor mu **doğrulamadım**.
+
+**Değişmeyenler listesi ve öneri** [ÖNERİ; yeni doku gerektiren iş için ChatGPT istek metni yazılabilir]:
+1. 6 mermi türü seviye boyunca aynı doku → her tür için seviye 2/3 mermi varyantı (daha çok parıltı/iz rengi) — **görsel gerekli**.
+2. Dal mermi ve vuruşları ortak (okçu "keskin" ile "ok yağmuru" aynı ok) → dal başına imza efekti — **görsel gerekli** (veya mevcut halkaya renk/şekil farkı, kod).
+3. Vuruş efekti seviyeyle yalnız büyüyor → 3. seviyede ek ses ve ekran sarsıntısı (hafif) — kod.
+4. Kışla askerleri: sayı/tür değişiyor ✔, ama ok/mermi yok (yakın dövüş) — vuruş geri bildirimi dövüş efektinde; bakılmadı.
+
+Kıyas örnekleri [genel bilgi, doğrulanmadı]: Kingdom Rush'ta kule seviyeleri ve dalları (ör. okçu → keskin nişancı) farklı görünüm VE farklı mermi/animasyon taşır; Bloons TD 6'da her yükseltme kademesi görsel olarak da kulede (ve mermi dokusunda) görünür. Green TD gibi WC3 haritalarında yükseltmeler çoğunlukla yeni birim modeli/yetenek efekti (büyü parıltısı) ile gösterilir.
