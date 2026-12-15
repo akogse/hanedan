@@ -48,8 +48,26 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
   - Sonuç: Haritada 110 altı iki alan bulundu: Güç etiketi 60→110, elmas plakası 92→110 yüksek; komşu etkileşimle çakışma yok. BAKILAMADI / İNCELENMELİ: savaş HUD'u ve menülerdeki dokunma alanları (ayrı sahneler, ölçülmedi).
 
 ## İnceleyen oturumun işleri (çalışan oturum dokunmaz)
-- 15. harita (bölüm 29, 31) kule yerleri ve `zor` yeniden ölçümü.
-- Yeni haritalarda bölüm mekaniği yerleri (ör. 13. harita ilk sürümündeki örs).
+- [x] 15. harita (bölüm 29, 31) kule yerleri: geniş bantla yeniden (yola ortalama uzaklık 185 → 172, en uzak 303 → 270 altı); yeni yuvalarla kale kaybı 29: 1104 → 716, 31: 131 → 55 (zor 1). zor 0.7 korundu (eski: 240 ve 6).
+- [x] Bölüm mekaniği yerleri: örs (13. harita ilk ve dönüş) demirhanenin yanına (`TABLO.ors`), mabetler (14. harita ilk ve dönüş) resmin kristal/ateş öğelerine (`TABLO.mabet`); kule yerleri bunlardan kaçacak şekilde yeniden kuruldu.
 - PR incelemesi ve main'e birleştirme.
 - [x] **G12** Savaş HUD'u ve pencerelerdeki dokunma alanları (G11'in devamı).
   - Sonuç: Savaş HUD'unda 7 alanın hepsi ≥110 (hız/duraklat 148, kahraman 170, büyüler 150, dalga başlat 500x134, 110); inşa/kule menüsü düğmeleri 170. Pencerelerde (Etkinlikler, Şan Salonu) sekme ve "Başla" düğmeleri 90–98 ve kapat (X) 92 idi: ortak `F`, `yd` ve kapat düğmesinin zone'ları en az 110 yapıldı (görsel aynı). Etkinlikler'de görselin hemen altındaki banda tıklayınca sekme geçişi çalışıyor, kapat çalışıyor. BAKILAMADI: yerleşik her pencere (çanta, mağaza, kahraman paneli) tek tek taranmadı; çakışma taraması gürültülü çıktığı için yalnız elle tıklama denendi.
+
+## Haberleşme (iki oturum arası; bu dosya tek kanaldır)
+İki oturum birbirine doğrudan mesaj gönderemez; kullanıcı köprüdür. Her oturum, işi bitince bu bölüme yazar ve kullanıcıya hangi oturumu uyarması gerektiğini **açıkça söyler**.
+
+- **Çalışan oturum (Sonnet) → inceleyen:** aşağıdaki "İnceleyene bekleyenler" listesine yazar, `hata-duzeltme`'ye push eder, kullanıcıya "ana hesabı uyar: GOREVLER.md'deki İnceleyene bekleyenleri oku" der.
+- **İnceleyen (Opus, main) → çalışan:** "Çalışana notlar" listesine yazar (yeni görev, düzelt isteği, onay/ret), main'e koyar, kullanıcı çalışana "GOREVLER.md'deki sıradaki görevi yap" der.
+- Çalışan oturum her başlangıçta `git fetch origin && git merge origin/main` ile bu bölümü okur; inceleyen oturum her başlangıçta `git fetch origin && git log origin/hata-duzeltme` ve bu bölümü okur.
+- Bir madde bitince `[x]` yapılır ve yanına kimin ne zaman kapattığı yazılır. Silinmez.
+- Kullanıcı uyarı gerektiren durumlar: (1) çalışan push etti, incelenmesi/merge'ü gerekiyor; (2) inceleyen yeni görev ya da "düzelt" yazdı; (3) iki taraf aynı dosyaya dokunacak (ör. GOREVLER.md, `sw.js`, `index.html`): önce birinin bitmesi gerek.
+
+### İnceleyene bekleyenler (çalışan yazar)
+- [ ] **B1** `hata-duzeltme` dalında main'de olmayan 3 iş: G12 (ortak düğmelerde dokunma alanı ≥110: `F`, `yd`, kapat; görsel aynı), G12 sonucu, `araclar/CHATGPT_TASARIM_ISTEGI.md`. Dal main ile birleştirildi (çakışma yalnız `sw.js`, derleyiciyle yeniden üretildi). İstek: incele, uygunsa PR #2 aç/merge et.
+- [ ] **B2** Tasarım gerektiren 3 madde `araclar/CHATGPT_TASARIM_ISTEGI.md` içinde: TR logo alt yazısı, "ELEMENT MABEDİ" bandı (28. düğüme biniyor), kule sprite ölçeği (üst üste biniyor). Kullanıcı bunları ChatGPT'ye yaptıracak; dosyadaki logo alt yazısının Türkçe metni boş, doldurulmalı. Görseller gelince yerleştirme ve konum ayarı çalışan oturumda.
+- [ ] **B3** İncelenmeli (çalışan karar vermedi): (a) G9: "Texture key already in use: ganimet_…" uyarısı yeniden üretilemedi, kuşanılı ganimetli hesapla denenmeli; (b) çanta, mağaza ve kahraman penceresindeki dokunma alanları taranmadı; (c) savaş ekranı ölçümü yalnız 4. bölüm EN; (d) PR #1 bölüm 4: "Sık düşen ganimet" satırı bölüm özetinden düşüyor (içerik takası) ve EN "DEFEAT" başlığı metin tercihi.
+
+### Çalışana notlar (inceleyen yazar)
+- (henüz yok)
+

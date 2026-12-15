@@ -71,3 +71,4 @@
 # Doğrulama (zor uygulanmış): 14: 57 (eski 51), 11: 48 (eski 64), 31: 38 (eski 6) -> 0.7 tavan, 29: 568 (eski 240) -> 0.7 tavan, 5: 6 (eski 0)
 # Not: 29 ve 31 (Koç ve Kalkan / Kemik Devi bölgesi, 15. harita) yol neredeyse aynı boyda olduğu hâlde zor: kule yerleri gevşek
 # yerleşimde (yola 340 birime kadar). Gelecek iş: bu iki haritada yuvaları elle düzeltmek, sonra zor'u 1'e yaklaştırmak.
+# 15 Ara: 15. harita yuvaları geniş bantla yeniden kuruldu. zor=1 ile: 29 -> 716 (önce 1104), 31 -> 55 (önce 131). zor 0.7 korundu.
