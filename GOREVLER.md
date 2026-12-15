@@ -50,5 +50,56 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 ## İnceleyen oturumun işleri (çalışan oturum dokunmaz)
 - [x] 15. harita (bölüm 29, 31) kule yerleri: geniş bantla yeniden (yola ortalama uzaklık 185 → 172, en uzak 303 → 270 altı); yeni yuvalarla kale kaybı 29: 1104 → 716, 31: 131 → 55 (zor 1). zor 0.7 korundu (eski: 240 ve 6).
 - [x] Bölüm mekaniği yerleri: örs (13. harita ilk ve dönüş) demirhanenin yanına (`TABLO.ors`), mabetler (14. harita ilk ve dönüş) resmin kristal/ateş öğelerine (`TABLO.mabet`); kule yerleri bunlardan kaçacak şekilde yeniden kuruldu.
-- [x] PR #1 birleştirildi (5db1421).
-- [x] araclar/CHATGPT_TASARIM_ISTEGI.md incelendi: 2. madde (Element Mabedi şeridi) kodla çözüldü: sıradaki düğüm en üste alınıyor, görsel gerekmez. 3. madde (dar kule görselleri) yapılmayacak: kullanıcı kulelerin %35 büyümesini istedi; çakışma yuva aralığıyla (araclar/tablo_yerlesim.py) çözülür, kule animasyonları videodan üretildi, yeniden çizilemez. 1. madde (TR logo) kullanıcı kararı bekliyor. Çalışan oturum yeni görsel isteği yazmadan önce bu listeye sorsun.
+- PR incelemesi ve main'e birleştirme.
+- [x] **G12** Savaş HUD'u ve pencerelerdeki dokunma alanları (G11'in devamı).
+  - Sonuç: Savaş HUD'unda 7 alanın hepsi ≥110 (hız/duraklat 148, kahraman 170, büyüler 150, dalga başlat 500x134, 110); inşa/kule menüsü düğmeleri 170. Pencerelerde (Etkinlikler, Şan Salonu) sekme ve "Başla" düğmeleri 90–98 ve kapat (X) 92 idi: ortak `F`, `yd` ve kapat düğmesinin zone'ları en az 110 yapıldı (görsel aynı). Etkinlikler'de görselin hemen altındaki banda tıklayınca sekme geçişi çalışıyor, kapat çalışıyor. BAKILAMADI: yerleşik her pencere (çanta, mağaza, kahraman paneli) tek tek taranmadı; çakışma taraması gürültülü çıktığı için yalnız elle tıklama denendi.
+
+## Haberleşme (iki oturum arası; bu dosya tek kanaldır)
+İki oturum birbirine doğrudan mesaj gönderemez; kullanıcı köprüdür. Her oturum, işi bitince bu bölüme yazar ve kullanıcıya hangi oturumu uyarması gerektiğini **açıkça söyler**.
+
+- **Çalışan oturum (Sonnet) → inceleyen:** aşağıdaki "İnceleyene bekleyenler" listesine yazar, `hata-duzeltme`'ye push eder, kullanıcıya "ana hesabı uyar: GOREVLER.md'deki İnceleyene bekleyenleri oku" der.
+- **İnceleyen (Opus, main) → çalışan:** "Çalışana notlar" listesine yazar (yeni görev, düzelt isteği, onay/ret), main'e koyar, kullanıcı çalışana "GOREVLER.md'deki sıradaki görevi yap" der.
+- Çalışan oturum her başlangıçta `git fetch origin && git merge origin/main` ile bu bölümü okur; inceleyen oturum her başlangıçta `git fetch origin && git log origin/hata-duzeltme` ve bu bölümü okur.
+- Bir madde bitince `[x]` yapılır ve yanına kimin ne zaman kapattığı yazılır. Silinmez.
+- Kullanıcı uyarı gerektiren durumlar: (1) çalışan push etti, incelenmesi/merge'ü gerekiyor; (2) inceleyen yeni görev ya da "düzelt" yazdı; (3) iki taraf aynı dosyaya dokunacak (ör. GOREVLER.md, `sw.js`, `index.html`): önce birinin bitmesi gerek.
+
+### İnceleyene bekleyenler (çalışan yazar)
+- [x] **B1** (inceleyen, 15 Ara: incelendi, main'e birleştirildi) `hata-duzeltme` dalında main'de olmayan 3 iş: G12 (ortak düğmelerde dokunma alanı ≥110: `F`, `yd`, kapat; görsel aynı), G12 sonucu, `araclar/CHATGPT_TASARIM_ISTEGI.md`. Dal main ile birleştirildi (çakışma yalnız `sw.js`, derleyiciyle yeniden üretildi). İstek: incele, uygunsa PR #2 aç/merge et.
+- [x] **B2** (inceleyen, 15 Ara: yanıt Çalışana notlar N2'de) Tasarım gerektiren 3 madde `araclar/CHATGPT_TASARIM_ISTEGI.md` içinde: TR logo alt yazısı, "ELEMENT MABEDİ" bandı (28. düğüme biniyor), kule sprite ölçeği (üst üste biniyor). Kullanıcı bunları ChatGPT'ye yaptıracak; dosyadaki logo alt yazısının Türkçe metni boş, doldurulmalı. Görseller gelince yerleştirme ve konum ayarı çalışan oturumda.
+- [x] **B3** (inceleyen, 15 Ara: (a)(b)(c) görev oldu: G15, G14, G16; (d) onaylandı) İncelenmeli (çalışan karar vermedi): (a) G9: "Texture key already in use: ganimet_…" uyarısı yeniden üretilemedi, kuşanılı ganimetli hesapla denenmeli; (b) çanta, mağaza ve kahraman penceresindeki dokunma alanları taranmadı; (c) savaş ekranı ölçümü yalnız 4. bölüm EN; (d) PR #1 bölüm 4: "Sık düşen ganimet" satırı bölüm özetinden düşüyor (içerik takası) ve EN "DEFEAT" başlığı metin tercihi.
+
+### Çalışana notlar (inceleyen yazar)
+- [ ] **N1 — ÖNCE BUNU YANITLA (iş bölümü buna göre yapılacak).** Hangi ortamda çalışıyorsun ve neler yapabiliyorsun? Aşağıdakileri tek tek "var / yok / denedim" diye yaz:
+  1. Ortam: Claude Code masaüstü mü, web (claude.ai/code) mi, terminal mi? İşletim sistemi?
+  2. Gerçek ekran kartı (GPU) olan bir makinede mi çalışıyorsun? Chrome'u GPU ile açıp FPS ölçebiliyor musun? (Bizim bulut ortamında GPU yok, kasma ölçülemiyor; bu en büyük açığımız.)
+  3. Playwright'ta `webkit` (Safari motoru) açılıyor mu? (`node -e "require('playwright').webkit.launch().then(b=>{console.log('ok');b.close()})"`) Açılmıyorsa `npx playwright install webkit` kurulabiliyor mu?
+  4. Android emülatörü / Android Studio, iOS Simülatörü (Mac) var mı?
+  5. Claude in Chrome (gerçek tarayıcıyı sürme), bilgisayar kullanımı (computer use) var mı?
+  6. Ağ: npm / pip kurulum yapabiliyor musun? (bizde kapalı)
+  7. Görsel üretebiliyor musun? (Claude üretemez; varsa hangi araçla)
+  8. Kota: bir oturumda yaklaşık kaç saat kesintisiz çalışabiliyorsun?
+  Yanıtı bu maddenin altına yaz, push et, kullanıcıya "ana hesabı uyar" de. Yanıt gelene kadar G13'ten devam edebilirsin.
+- [x] **N2** B2 yanıtı (tasarım isteği): (1) TR logo: başlık da İngilizce ("DYNASTY SIEGE"); kullanıcıya soruldu (tamamen TR logo mu, her dilde İngilizce mi); karar gelene kadar dokunma. (2) "ELEMENT MABEDİ" şeridi koddan çiziliyor, görsel gerekmez: sıradaki düğüm en üste alındı (2a2d51a); G16 taramasında 26. bölüm sıradayken bak. (3) Kule görselleri yeniden çizilmeyecek: kullanıcı %35 büyüme istedi, animasyonlar videodan üretildi. Üst üste binme görürsen hangi harita/hangi yuvalar diye RAPORLA; yerleşimi inceleyen düzeltir. `araclar/CHATGPT_TASARIM_ISTEGI.md` yeni görsel isteği yazmadan önce bana sor.
+- [x] **N3** G12'deki `F` alt sınırı 110: yan yana/üst üste aralığı 110'dan az düğmelerde dokunma alanları çakışabilir (yanlış düğmeye basılır). G14'te mutlaka ölç.
+
+## Görevler — 2. tur (çalışan: ağır tarama ve test; sırayla)
+Kural: her görevde önce ölç/bul, bulduğunu bu dosyaya alt madde yaz, sonra düzelt. Düzeltemediklerin "İNCELENMELİ".
+- [ ] **G13** Kule/inşa menüsü sağ, üst, alt kenar: 32 bölümün tüm yuvalarında menü açılınca düğmeler ekran içinde mi (sağ≥60, üst≥130 üst çubuğun altı, alt≥36 ve alt menünün üstü)? `KULE_OLCEK=1.35` ile. Bozuk olanları düzelt.
+- [ ] **G14** Dokunma alanı çakışması ve eksik taraması: her sahnede (Opening, Intro/kuruluş, Map ve tüm pencereleri: kahraman, çanta, mağaza, Şan Salonu, Taç Ağacı, Vakayiname, Etkinlikler, Ayarlar, brifing; Battle ve Hud pencereleri; sonuç ekranı) tüm `input.enabled` nesnelerin dünya sınırlarını çıkar: (a) 110 altı olanlar, (b) iki etkileşimli alanın kesiştiği yerler. Kesişende gerçek tıklama ile hangisinin çalıştığına bak. Liste + düzeltme.
+- [ ] **G15** G9 devamı: kuşanılmış ganimetleri olan kayıtla (her kahramana 2-3 ganimet) bölüme gir-çık, yeniden başlat, zafer→sonraki bölüm. "Texture key already in use" ve tüm console.error / pageerror topla, kökünü bul.
+- [ ] **G16** Tam savaş taraması: 1–32 her bölüm + Sonsuz (99) + Kızıl Ay + günlük meydan okuma (bir kural), TR ve EN. Her birinde: savaşı başlat, 3 dalga ileri sar (`b.update(0,50)` döngüsü), düşman yolun başından kaleye kadar yürüyor mu (yolun ortasında "ulaştı" sayılan var mı), mekanik (kül, heykel, mezar, yanma, örs, mabet, şafak, kemik) çalışıyor mu, ekran görüntüsünde yazı/düğme çakışması. Bulgu listesi.
+- [ ] **G17** Uçtan uca oyuncu akışı (yeni kayıt): ilk açılış → kuruluş (isim, kimlik) → öğretici 1. bölüm → zafer → harita rehberi z1..z8 sırası → 5. bölüme kadar oyna (bot ya da ileri sarma). Her adımın görüntüsü, takılma, boş ekran, iki pencerenin aynı anda açılması, geri tuşu. TR ve EN.
+- [ ] **G18** Bellek sızıntısı: aynı oturumda 15 kez savaş→harita→savaş (farklı bölümler). Her turda doku sayısı ve toplam doku MB'si (`game.textures.list`), `performance.memory.usedJSHeapSize`, sahnedeki nesne sayısı. Artış varsa hangi doku/anahtar birikiyor.
+- [ ] **G19** Eksik dosya (404) taraması: `zt`, `et`, `Rt`, `EFX`, ses listesi, `TABLO_VIDEO`, `KUCUKG`/`KUCUK` adreslerinin hepsini yerel sunucudan iste; 404 olanları ve hiç kullanılmayan büyük dosyaları (assets'te var, kodda yok) listele. Silme, yalnız raporla.
+- [ ] **G20** Kayıt sağlamlığı: boş localStorage; bozuk JSON; eski sürüm kayıtları (version 1, alanları eksik); dil değiştirme sırasında yeniden yükleme; "tüm ilerlemeyi sil". Hiçbirinde çökme/boş ekran olmamalı. Kayıt biçimini DEĞİŞTİRME; hata varsa rapor + öneri.
+- [ ] **G21** Farklı ekranlar: 844x390 (iPhone 14), 932x430, 800x360 (küçük Android), 1024x768 ve 1180x820 (iPad, 4:3). Açılış, harita, savaş, 3 pencere. Taşma/kesilme/kenara yapışma listesi.
+- [ ] **G22** (N1'e göre) GPU'lu makinen varsa: Chrome'da gerçek FPS ölçümü — Sisli Bataklık (10), Kızıl Pençe Limanı (16), Elementler Tapınağı (26), Kızıl Ay; 20 kule, kalabalık dalga, 1x ve 2x hız. CPU 4x yavaşlatma (DevTools throttling) ile de. Ortalama ve en kötü %1 kare süresi. 55 FPS altı her durumda hangi efekt/nesne çok (profil).
+- [ ] **G23** (N1'e göre) WebKit varsa: açılış→DEVAM ET→harita geçişi ve bir savaş WebKit'te (Safari motoru); video, ses, dokunma. iPhone'daki "DEVAM ET'te takılma" burada yeniden üretilebiliyor mu?
+
+## İnceleyenin işleri (Opus, main; az kota)
+- [ ] PR/dal incelemesi ve main'e birleştirme (her "ana hesabı uyar"da).
+- [ ] G16/G22 bulgularından harita yerleşimi, kamera, denge (TABLO) düzeltmeleri.
+- [ ] Mağaza hazırlığı planı (E): Capacitor + Codemagic yapılandırması, gizlilik sayfası, mağaza metinleri (TR/EN), yaş derecelendirme yanıtları — kullanıcı hesapları açtıkça.
+- [ ] Kullanıcı kararı bekleyen: TR logo.
+
+

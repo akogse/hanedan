@@ -10728,7 +10728,7 @@ function F(e, t, s, a, i, r, n, o = "gold", l = {}) {
       if (mt) B.setY(((mt.descent - mt.ascent * 0.06) / 2 - 1) * B.scaleY);
     };
   d.add(B);
-  let N = e.add.zone(0, 0, a + 10, i + 14).setInteractive({ useHandCursor: !0 });
+  let N = e.add.zone(0, 0, Math.max(a + 10, 110), Math.max(i + 14, 110)).setInteractive({ useHandCursor: !0 });
   (d.add(N),
     (d.zone = N),
     N.on("pointerdown", () => u && (v(!0), e.tweens.add({ targets: d, scale: 0.97, duration: 60 }))),
@@ -10797,7 +10797,7 @@ function ds(e, t, s, a, i = 92) {
   if (M("ui_dugme_yuvarlak") || !M("dugme_kapat")) return yd(e, t, s, i / 2.2, "✕", a);
   let r = e.add.container(t, s);
   r.add(e.add.image(0, 0, "dugme_kapat").setDisplaySize(i, i));
-  let n = e.add.zone(0, 0, i + 20, i + 20).setInteractive({ useHandCursor: !0 });
+  let n = e.add.zone(0, 0, Math.max(i + 20, 110), Math.max(i + 20, 110)).setInteractive({ useHandCursor: !0 });
   return (
     r.add(n),
     n.on("pointerdown", () => e.tweens.add({ targets: r, scale: 0.9, duration: 60 })),
@@ -11019,7 +11019,7 @@ function yd(e, t, s, a, i, r) {
     l = M("ui_dugme_yuvarlak") ? e.add.image(0, 0, "ui_dugme_yuvarlak").setDisplaySize(a * 2.3, a * 2.3) : e.add.circle(0, 0, a, 660528, 0.96).setStrokeStyle(Math.max(3, a * 0.09), 14200904, 1),
     d = e.add.text(0, -a * 0.06, i, { fontFamily: "Georgia, serif", fontStyle: "700", fontSize: Math.round(a * 1.1) + "px", color: "#f4dc90" }).setOrigin(0.5);
   n.add([o, l, d]);
-  let h = e.add.zone(0, 0, a * 2.2, a * 2.2).setInteractive({ useHandCursor: !0 });
+  let h = e.add.zone(0, 0, Math.max(a * 2.2, 110), Math.max(a * 2.2, 110)).setInteractive({ useHandCursor: !0 });
   return (
     h.on("pointerdown", () => n.setScale(0.92)),
     h.on("pointerout", () => n.setScale(1)),
