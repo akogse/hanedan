@@ -15601,7 +15601,7 @@ class _s extends Phaser.Scene {
         this.tweens.add({ targets: o, v: g, delay: 900, duration: 1400, ease: "Cubic.Out", onUpdate: () => gy.setText(m("guc.kisa", { n: Math.round(o.v).toLocaleString(Ue()) })), onComplete: () => (V("muhur", { volume: 0.5 }), this.tweens.add({ targets: gy, scale: 1.12, yoyo: !0, duration: 160 })) });
       }
       e.sonGuc !== g && ((e.sonGuc = g), j());
-      let zn = this.add.zone(gx - 40 + lw / 2, 146, lw, 60).setInteractive({ useHandCursor: !0 }).setDepth(62);
+      let zn = this.add.zone(gx - 40 + lw / 2, 150, Math.max(lw, 110), 110).setInteractive({ useHandCursor: !0 }).setDepth(62);
       zn.on("pointerup", () => (V("ui_tik"), this.gucPanel()));
     }
     let r = [
@@ -15637,7 +15637,7 @@ class _s extends Phaser.Scene {
           ar = this.add.graphics().setDepth(61.5);
         (ar.fillStyle(0, 0.5), ar.fillCircle(px + 2, 74, 22), ar.fillStyle(1916815, 1), ar.fillCircle(px, 72, 21), ar.fillStyle(3891676, 0.55), ar.fillCircle(px, 66, 13), ar.lineStyle(3, 14200904, 1), ar.strokeCircle(px, 72, 21));
         this.add.text(px, 70, "+", { fontFamily: D, fontStyle: "900", fontSize: "34px", color: "#f4dc90" }).setOrigin(0.5).setDepth(61.6);
-        let zn = this.add.zone(f, 72, n, 92).setInteractive({ useHandCursor: !0 }).setDepth(62);
+        let zn = this.add.zone(f, 72, n, 110).setInteractive({ useHandCursor: !0 }).setDepth(62);
         zn.on("pointerup", () => !this.modal.length && !this.drag?.moved && (V("ui_tik"), this.magaza()));
       }
     });
