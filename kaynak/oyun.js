@@ -16670,9 +16670,9 @@ class _s extends Phaser.Scene {
       let ROL = { "hero.role.tank": "kh_rol_tank", "hero.role.ranged": "kh_rol_menzil", "hero.role.magic": "kh_rol_buyu", "hero.role.support": "kh_rol_destek" },
         KW = 372,
         KH = KW * (900 / 399),
-        olcek = Math.min(1, (PH - 110) / KH);
+        olcek = Math.min(1, (PH - 140) / KH);
       ((KW *= olcek), (KH *= olcek));
-      let kartlar = this.add.container(0, 8);
+      let kartlar = this.add.container(0, 28);
       e.add(kartlar);
       let t = () => {
         (kartlar.removeAll(!0),
@@ -16719,7 +16719,7 @@ class _s extends Phaser.Scene {
             // alt bölme: ad, unvan, pasif, yetenekler, düğme
             let y0 = ay0 + ah + 22,
               x0 = -KW / 2 + KW * 0.1,
-              iw = KW * 0.8;
+              iw = KW * 0.84;
             // ad kartın iç genişliğine sığdırılır; rol sağ üst rozette, burada yalnız unvan
             // uzun ad küçülmek yerine ilk adla yazılır (tam ad Geliştir ekranının başlığında)
             let adT = this.add.text(0, y0 - 4, m(i.nameKey).replace(/^(Sir|Sör) /, ""), { fontFamily: D, fontStyle: "700", fontSize: "30px", color: "#f4dc90" }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0);
