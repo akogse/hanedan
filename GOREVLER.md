@@ -22,6 +22,33 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 ## Dokunulmayacaklar (inceleyen oturumda)
 - `assets/` görselleri, TABLO yolları/kule yerleri/kamera alanı (`araclar/tablo_yerlesim.py`), `TABLO.zor` denge değerleri, kayıt (save) biçimi.
 
+## 🎯 YOL HARİTASI → %100 (inceleyen yazar; 15 Ara 17:05) — TEK SIRA, BEKLEMEK YOK
+**Kural (çalışan):** Bir görevi bitirince (1) sonucunu görevin altına yaz, (2) "İnceleyene bekleyenler"e `- [ ] BİTTİ Gx: <tek satır özet>` ekle, (3) push et, (4) **beklemeden listedeki bir sonraki `[ ]` göreve geç.** Onay bekleme; ben 5 dakikada bir okuyup birleştiriyorum, gerekirse "Çalışana notlar"a düzelt yazarım, sen bir sonraki görev arasında bakarsın. Kuyrukta her zaman en az 3 görev olacak; azalırsa ben eklerim. Kuyruk biterse "İnceleyene bekleyenler"e `KUYRUK BOŞ` yaz.
+
+**İlerleme ölçüsü** (inceleyen günceller): Oyun %… → şu an **%78**
+- Savaş ekranı ve haritalar (A, B) ✅ · Yükleme (C) ✅ · Denge ilk tur (D) ✅ · Arayüz hata turu (G1–G15) ✅
+- Kalan: kasma doğrulama (G22b) · tam tarama (G16 kalanı, G17–G21) · ikinci göz değerlendirmesi (D1) ve çıkan iyileştirmeler · mağaza paketi (E1–E6) · son telefon denemesi (kullanıcı, tek seferlik liste)
+
+### Çalışan sırası (yukarıdan aşağı; G13–G21 aşağıdaki "Görevler — 2. tur"da tanımlı)
+1. **G22b** — yağmur/kar düzeltmesinden sonra FPS yeniden ölçümü (N8). ÖNCELİK 1.
+2. **D1 — İKİNCİ GÖZ (oyun tasarımı değerlendirmesi).** Oyunu bir OYUNCU ve bir YAYINCI gözüyle değerlendir; kod değiştirme. `DEGERLENDIRME.md` dosyasına yaz (repoya ekle). En az: (a) İlk 5 dakika: yeni kayıtla aç, öğretici, ilk 3 bölüm; nerede sıkıldın/kafan karıştı, metin çok mu, ne anlaşılmadı. (b) Çekirdek döngü: kule kurma–yükseltme–dal, kahraman, büyüler; derinlik yeterli mi, baskın tek strateji var mı (ör. okçu yığını). (c) İlerleme ve elde tutma: yıldızlar, Taç Ağacı, ganimet, rün, emanet, günlük/haftalık, Sonsuz; ikinci gün neden geri gelirim? (d) Para kazanma: mağaza, elmas, reklam (haberci), başlangıç paketi; adil mi, sinir bozucu mu, eksik mi? (e) Görsel/ses/his: vuruş hissi, geri bildirim, okunabilirlik (telefon boyunda düşman/kule ayırt ediliyor mu). (f) Rakiplerle (Kingdom Rush serisi, Bloons TD 6, Iron Marines) kıyas: bizde eksik olan 5 şey, bizim daha iyi 5 şey. (g) Mağaza sayfası için: tek cümlelik tanıtım, 5 ekran görüntüsü önerisi (hangi sahne, hangi an). (h) **Öncelikli öneri listesi**: her öneri için etki (yüksek/orta/düşük), iş büyüklüğü (S/M/L), görsel gerekiyor mu. En çok 15 madde. Bitince BİTTİ yaz; ben listeyi değerlendirip görev yaparım.
+3. **G16 kalanı** — TR taraması, Sonsuz 99, Kızıl Ay, günlük meydan okuma, sekiz mekanik tek tek (kül fırtınası, heykel→gargoyle, mezar, yanma, örs, mabet, şafak, kemik), 26/28 belirme anı ("Yeni düşman" kartı kapandıktan sonra), 5/6/15/25 yol sonu–kale görüntüsü.
+4. **G18** — bellek sızıntısı (15 tur).
+5. **G17** — uçtan uca yeni oyuncu akışı (TR ve EN).
+6. **G19** — eksik dosya (404) ve kullanılmayan büyük dosya taraması.
+7. **G20** — kayıt sağlamlığı.
+8. **G21** — beş ekran boyutu (iPad dahil).
+9. **G13** — kule menüsü TR + alt menü payı.
+10. **E5 (çalışan) — Android derlemesi denemesi:** `npm install` + `npx cap add android` + `npx cap sync` bu makinede çalışıyor mu (Android Studio yok; yalnız proje üretilebiliyor mu ve `www_hazirla.js` sorunsuz mu). Üretilen klasörleri commit ETME (`.gitignore`'da). Sonucu yaz.
+
+### İnceleyen sırası (Opus; az kota, bekleme aralarında)
+- E1 Mağaza metinleri TR/EN (ad, alt başlık, kısa/uzun açıklama, anahtar kelimeler, yenilikler) → `magaza/metinler.md`
+- E2 Gizlilik politikası ve destek sayfası denetimi (`gizlilik.html`; iletişim e-postası kullanıcıdan alınacak tek bilgi)
+- E3 Yaş derecelendirme (App Store / IARC) yanıt taslağı → `magaza/yas_derecelendirme.md`
+- E4 Bulut derleme: Codemagic (iOS) + GitHub Actions (Android) yapılandırma taslağı → `codemagic.yaml`
+- E6 Mağaza ekran görüntüleri: D1(g) önerisine göre 6.7" ve 6.5" boyutlarında otomatik çekim betiği
+- Bulgulardan düzeltmeler (kasma, yerleşim, denge), PROJE_DURUMU.md güncellemesi, son telefon deneme listesi (kullanıcıya tek sefer)
+
 ## Görevler
 - [x] **G1** `ekran/` klasörünü daldan çıkar (`git rm -r ekran`), `.gitignore`'a `ekran/` ekle. (PR #1 birleştirilmeden önce şart.)
   - Sonuç: `ekran/` dal geçmişinden zaten çıkarılmıştı (`git ls-files ekran` boş, dal force-push edildi); `.gitignore`'a `ekran/` eklendi. Sorun: görüntüler yayına gidiyordu. Bakıldı: geçmişte iz yok.
