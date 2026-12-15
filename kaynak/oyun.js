@@ -10109,16 +10109,36 @@ var SAVASTA_BIRAK = ["harita_cag1", "harita_cag2", "dunya_cag1_genis", "dunya_ca
 function geriYukle(e, t) {
   for (let k of t) zt[k] && !e.textures.exists(k) && e.load.image(k, zt[k]);
 }
+// başka bir sahnede yüklenmekte olan anahtarlar (Map, Battle, Hud aynı ganimet görselini aynı anda isteyince
+// ikinci yükleme "Texture key already in use" uyarısı veriyordu): ikinci sahne kuyruğa eklemez, ilkinin bitmesini bekler
+var YUKLENIYOR = new Set();
 function sayfaIste(e, t, s) {
   // e: sahne, t: anahtar listesi (et ya da zt), s: hepsi gelince çağrılır
   let a = t.filter((i) => !e.textures.exists(i));
   if (!a.length) return void (s && s());
+  let bek = a.filter((i) => YUKLENIYOR.has(i));
+  a = a.filter((i) => !YUKLENIYOR.has(i));
+  if (bek.length) {
+    let tm = e.textures,
+      kontrol = () => {
+        if (bek.every((i) => tm.exists(i) || !YUKLENIYOR.has(i))) return (tm.off("addtexture", kontrol), !a.length && s && s(), !0);
+      };
+    if (!kontrol()) tm.on("addtexture", kontrol);
+    if (!a.length) return;
+  }
+  for (let i of a) {
+    YUKLENIYOR.add(i);
+    let bit = () => YUKLENIYOR.delete(i);
+    (e.load.once("filecomplete-spritesheet-" + i, bit), e.load.once("filecomplete-image-" + i, bit), e.load.once("loaderror", (f) => f?.key === i && bit()));
+  }
+  e.load.once("complete", () => a.forEach((i) => YUKLENIYOR.delete(i)));
   for (let i of a)
     if (i in et) {
       let r = et[i];
       e.load.spritesheet(i, r.url, { frameWidth: r.frameWidth, frameHeight: r.frameHeight, endFrame: r.frames - 1 });
     } else if (zt[i]) e.load.image(i, zt[i]);
-  if (s) e.load.once("complete", s);
+  // başka sahnede yüklenmekte olan da varsa geri çağrı hepsi gelince (yeniden sorulur)
+  if (s) e.load.once("complete", bek.length ? () => sayfaIste(e, t, s) : s);
   e.load.isLoading() || e.load.start();
 }
 function sayfaBirak(e, t) {
