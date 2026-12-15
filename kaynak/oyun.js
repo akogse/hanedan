@@ -20606,7 +20606,8 @@ class Zt {
         x1 = Math.max(...this.buttons.map((b) => b.x + Pe + 10)) * k,
         y0 = Math.min(...this.buttons.map((b) => b.y - Pe - 14)) * k,
         y1 = Math.max(...this.buttons.map((b) => b.y + Pe + (b.pill ? 100 : 14))) * k,
-        dx = Math.max(0, v.x + 10 / i - (t + x0)) - Math.max(0, t + x1 - (v.right - 10 / i)),
+        // yan boşluk 60 birim (standart: düğmeler kenardan en az 60 içeride)
+        dx = Math.max(0, v.x + 60 / i - (t + x0)) - Math.max(0, t + x1 - (v.right - 60 / i)),
         dy = Math.max(0, v.y + 130 / i - (s + y0)) - Math.max(0, s + y1 - (v.bottom - 36 / i));
       if (dx || dy) {
         n.setPosition(t + dx, s + dy);
