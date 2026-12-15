@@ -20784,8 +20784,8 @@ class Rs extends Phaser.Scene {
     let kar = ek(this.add.graphics());
     (kar.fillStyle(0, 0.38), kar.fillRect(0, 0, SW, SH), kar.fillGradientStyle(0, 0, 0, 0, 0.75, 0.75, 0, 0), kar.fillRect(0, 0, SW, SH * 0.3), kar.fillGradientStyle(0, 0, 0, 0, 0, 0, 0.85, 0.85), kar.fillRect(0, SH * 0.6, SW, SH * 0.4));
     let YK = ["yuk_ipucu_panel", "yuk_muhur", "yuk_cubuk", "yuk_cubuk_dolgu"].every((q) => this.textures.exists(q)),
-      cy = SH / 2 - (YK ? 120 : 40) * k,
-      ust = ek(this.add.text(SW / 2, cy - 92 * k, G(m("vaka.cag", { c: m(Nt[(e.era ?? 1) - 1].nameKey), n: e.id }).replace(" · ", "  ·  ")), { fontFamily: D, fontStyle: "700", fontSize: Math.round(24 * k) + "px", color: "#c9a24a" }).setOrigin(0.5).setLetterSpacing(6 * k));
+      cy = SH / 2 - (YK ? 130 : 40) * k,
+      ust = ek(this.add.text(SW / 2, cy - (YK ? 112 : 92) * k, G(m("vaka.cag", { c: m(Nt[(e.era ?? 1) - 1].nameKey), n: e.id }).replace(" · ", "  ·  ")), { fontFamily: D, fontStyle: "700", fontSize: Math.round(24 * k) + "px", color: "#c9a24a" }).setOrigin(0.5).setLetterSpacing(6 * k));
     if (this.textures.exists("brf_baslik_kurdelesi")) ek(this.add.image(SW / 2, cy, "brf_baslik_kurdelesi").setDisplaySize(980 * k, 163 * k));
     let ad = ek(this.add.text(SW / 2, cy - 4 * k, G(m(e.nameKey)), { fontFamily: DD, fontStyle: "900", fontSize: Math.round(56 * k) + "px", color: "#f4dc90", stroke: "#1a1206", strokeThickness: 6 * k }).setOrigin(0.5).setLetterSpacing(4 * k).setShadow(0, 4 * k, "#000", 10 * k, !0, !0));
     if (ad.width > 760 * k) ad.setScale((760 * k) / ad.width);
@@ -20794,7 +20794,7 @@ class Rs extends Phaser.Scene {
     ol.setAlpha(0.9);
     if (YK) {
       // mühür: taç dik durur (dönmez), yavaşça nefes alır; altın kenarında bir parıltı dolaşır
-      let MY = SH - 376 * k,
+      let MY = SH - 386 * k,
         MD = 150 * k,
         mh = ek(this.add.image(SW / 2, MY, "yuk_muhur").setDisplaySize(MD, MD)),
         ms = mh.scale;
@@ -20817,7 +20817,7 @@ class Rs extends Phaser.Scene {
       }
     }
     let BW = (YK ? 900 : 620) * k,
-      BY = SH - (YK ? 218 : 200) * k,
+      BY = SH - (YK ? 228 : 200) * k,
       iw = BW * 0.859,
       dol = null,
       a = null;
@@ -20854,7 +20854,7 @@ class Rs extends Phaser.Scene {
     // ipucu: oyunu öğreten kısa bilgiler, sırayla süzülerek değişir
     let IPN = 14,
       ip0 = Math.floor(Math.random() * IPN),
-      PY = SH - 91 * k,
+      PY = SH - 101 * k,
       pan = YK ? ek(this.add.nineslice(SW / 2, PY, "yuk_ipucu_panel", void 0, 1240 * k, 150 * k, 46, 46, 44, 44).setOrigin(0.5, 0.5)) : null,
       ipBas = ek(this.add.text(SW / 2, YK ? PY - 44 * k : BY + 66 * k, m("yuk.ipucu"), { fontFamily: DD, fontStyle: "900", fontSize: Math.round((YK ? 30 : 22) * k) + "px", color: "#e3c06a", letterSpacing: 4 }).setOrigin(0.5)),
       ipT = ek(this.add.text(SW / 2, YK ? PY - 22 * k : BY + 94 * k, m("yuk.ip." + ip0), { ...z(Math.round((YK ? 34 : 28) * k), "#f0e8d4", "700"), align: "center", wordWrap: { width: (YK ? 1140 : 1100) * k, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0)),
