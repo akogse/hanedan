@@ -17480,8 +17480,10 @@ class _s extends Phaser.Scene {
           [].concat(o.d).forEach((sat, k) => c.add(sigdir(this.add.text(0, -KH / 2 + 282 + k * 44, sat, z(30, k ? "#ffcf7a" : "#e9e1cc", "800")).setOrigin(0.5), KW - 50)));
           if (o.odul) {
             let oy = KH / 2 - 148,
-              oyz = this.add.text(0, oy, o.odul, z(30, "#ffd27a", "900")).setOrigin(0, 0.5),
-              ow = (M(o.odulIk) ? 54 : 0) + oyz.width;
+              oyz = this.add.text(0, oy, o.odul, z(30, "#ffd27a", "900")).setOrigin(0, 0.5);
+            // uzun dilde tek satır kartın kenarına taşar: yazı küçültülmez, iki satıra bölünür
+            if ((M(o.odulIk) ? 54 : 0) + oyz.width > KW - 70) oyz.setText(o.odul.replace(" \u00b7 ", "\n")).setLineSpacing(4);
+            let ow = (M(o.odulIk) ? 54 : 0) + oyz.width;
             oyz.setX(-ow / 2 + (M(o.odulIk) ? 54 : 0));
             if (M(o.odulIk)) c.add(wt(C(this, -ow / 2 + 22, oy, o.odulIk, 1).setOrigin(0.5), 44));
             c.add(oyz);
@@ -17508,7 +17510,7 @@ class _s extends Phaser.Scene {
           kn = (k) => m("daily.k." + k);
         kartCiz(0, {
           ust: rozetUst("rozet_gunluk", gA, gB),
-          ad: m("daily.title"),
+          ad: m("daily.kisa"),
           acik: gA,
           d: gA ? [m("daily.kart1", { b: g0.bolum }), kn(g0.kural)] : [m("daily.locked")],
           odul: m("daily.odul", { e: ELMAS.gunluk }),
