@@ -10164,6 +10164,52 @@ function kuleSayfalari(e) {
   if (et["kus_" + e.slice(5)]) k.push("kus_" + e.slice(5));
   return k;
 }
+// G28a: bölümde kurulabilecek her kule türünün seviye-1 sayfaları bölüm yüklenirken inip çözülsün
+// (eskiden ilk kuruluşta indi: 4x CPU'da 300–475 ms'lik ana iş parçacığı donması). Yasaklı kural/mod yalnız listeyi kısaltır; üst küme güvenli.
+function kuleOnYuk(e, arka) {
+  if (KULE_ONYUK !== 1 && !arka) return [];
+  let ust = e.sonsuz ? Math.max(1, ...ce.filter((c) => (P().bestStars[c.id] ?? 0) > 0).map((c) => c.id + 1)) : e.id,
+    k = [];
+  // mod 2'de GPU belleği için yalnız ilk 2 tür (gözcü, kışla ≈ 40 MB) önyüklenir; diğer türler oyuncu menüde o kuleyi seçince (önizleme dokunuşu) arka planda iner.
+  // Hepsini önyüklemek bölüm 16/32'de ≈242 MB doku tutuyordu (G28c ölçümü).
+  for (let t of Object.keys(oe).filter((t) => oe[t].implemented && oe[t].unlockStage <= ust && di[t]).slice(0, KULE_ONYUK_TUR)) k.push(...kuleSayfalari(di[t] + "_1"));
+  return k;
+}
+// G28a (mod 2): kule sayfaları tek tek, sırayla: fetch → createImageBitmap (webp çözme ana iş parçacığı dışında) → addSpriteSheet.
+// Hata olursa sayfa eski yoldan (sayfaIste) ihtiyaç anında yüklenir; bölüm bitince "kule_" dokuları zaten toptan atılır.
+var KULE_ONYUK_TUR = 2; // arka plan önyüklemesinde bölüm başında inen kule türü sayısı (kalanı önizlemede)
+var KULE_Q = { kuyruk: [], calisiyor: false };
+function kuleArkaIste(sc, keys, oncelik, korun) {
+  for (let k of keys) {
+    if (!(k in et) || sc.textures.exists(k) || YUKLENIYOR.has(k)) continue;
+    YUKLENIYOR.add(k);
+    if (korun) (sc.kuleYuk = sc.kuleYuk ?? []).push(k);
+    // sıradaki seviye ön yüklemesi (korun, öncelikli değil) seyrek: 400 ms; oyuncunun beklediği sayfa 150 ms
+    let ara = oncelik || !korun ? 150 : 400;
+    oncelik ? KULE_Q.kuyruk.unshift([sc, k, ara]) : KULE_Q.kuyruk.push([sc, k, ara]);
+  }
+  kuleKuyrukIsle();
+}
+async function kuleKuyrukIsle() {
+  if (KULE_Q.calisiyor) return;
+  KULE_Q.calisiyor = true;
+  while (KULE_Q.kuyruk.length) {
+    let [sc, k, ara] = KULE_Q.kuyruk.shift(),
+      r = et[k];
+    try {
+      if (sc.sys?.isActive() || sc.sys?.isPaused()) {
+        let bmp = await createImageBitmap(await (await fetch(r.url)).blob());
+        if ((sc.sys?.isActive() || sc.sys?.isPaused()) && !sc.textures.exists(k)) {
+          sc.textures.addSpriteSheet(k, bmp, { frameWidth: r.frameWidth, frameHeight: r.frameHeight, endFrame: r.frames - 1 });
+          sc.load.emit("filecomplete", k, "spritesheet");
+        } else bmp.close?.();
+      }
+    } catch (x) {}
+    YUKLENIYOR.delete(k);
+    await new Promise((res) => setTimeout(res, ara));
+  }
+  KULE_Q.calisiyor = false;
+}
 function bolumSayfalari(e, t) {
   // bölümde görülebilecek her düşmanın, kahramanın ve haritanın sayfaları
   let s = new Set();
@@ -18913,6 +18959,10 @@ class Me {
   }
 }
 // savaşta kule boyu (14 Ara: kuleler %35 büyüdü; yuvalar buna göre yeniden kuruldu, araclar/tablo_yerlesim.py)
+// G28b: kule kurulum / yükseltme süresi (oyun saniyesi; oyun hızıyla kısalır). TEK tablo: bir süreyi 0 yapmak o işlemi eski gibi anında yapar.
+//   kur = ilk kurulum, yuk2 = 1→2, yuk3 = 2→3, dal = 3→dal/füzyon. İnşa sürerken kule ateş etmez, rün güçlendirmez, kışla askeri çıkarmaz.
+var INSA_SURE = { kur: 1.5, yuk2: 2, yuk3: 3, dal: 3 };
+var KULE_ONYUK = 2; // G28a: 0 = eski (ilk kuruluşta iner, takılır) · 1 = bölüm yüklenirken hepsi iner (yükleme uzar) · 2 = bölüm açıldıktan sonra arka planda, ana iş parçacığını kilitlemeden
 var KULE_OLCEK = 1.15,
   // tek saldırı sayfası olup yönü belli olanlar (sağa bakar): hedef soldaysa aynalanır; simetrik kuleler (kristal, küre, kazan) dönmez
   YON_SAG = { kule_ejder_3: 1, kule_ejder_dal_nefes: 1, kule_ejder_dal_mancinik: 1 },
@@ -18937,6 +18987,11 @@ class Ss {
   pending = null;
   attacking = !1;
   branch = null;
+  insaT = 0;
+  insaSure = 0;
+  insaIlk = !1;
+  insaGr = null;
+  odenen = 0;
   constructor(e, t, s, a, i, r = 1, n, b) {
     this.s = e;
     this.def = t;
@@ -18952,7 +19007,59 @@ class Ss {
       this.applyArt(),
       t.id === "barracks")
     )
-      ((this.rally = n ?? e.defaultRally(a, i, this.lv.range)), this.spawnSoldiers());
+      ((this.rally = n ?? e.defaultRally(a, i, this.lv.range)), e.insaBeklet || this.spawnSoldiers());
+  }
+  // G28b: inşa süresi. ilk: yeni kurulum (kışla askeri bitince çıkar); yükseltmede kışla askerleri savaşmaya devam eder
+  insaBasla(sure, ilk) {
+    if (!(sure > 0)) return;
+    ((this.insaT = this.insaSure = sure), (this.insaIlk = !!ilk), (this.attacking = !1));
+    this.insaGr ??= this.s.add.graphics().setDepth(this.y + 60);
+    this.insaYenile(0);
+  }
+  insaYenile(p) {
+    let sp = this.sprite,
+      g = this.insaGr;
+    if (!sp?.active || !g) return;
+    // N18: iskele görselleri (iskele_1/2/3 = yeni kurulumda şantiye, iskele_yuk = yükseltmede ön yarım iskele) varsa kullanılır; yoksa soluk kule + halka yedeği
+    this.insaIskele(p);
+    if (this.insaIlk && M("iskele_1")) (sp.setAlpha(0), this.harman?.setVisible(!1));
+    else (sp.setAlpha(0.42 + 0.38 * p).setTint(0xcdbfa6), this.harman?.setAlpha(0.42 + 0.38 * p));
+    let rx = 78 * KULE_OLCEK,
+      ry = rx * 0.46,
+      cx = this.x,
+      cy = this.y + 24;
+    g.clear();
+    g.lineStyle(9, 0x241a10, 0.7).strokeEllipse(cx, cy, rx * 2, ry * 2);
+    if (p > 0.01) {
+      g.lineStyle(7, 0xffd27a, 0.95).beginPath();
+      let n = Math.max(2, Math.round(p * 48));
+      for (let i = 0; i <= n; i++) {
+        let a = -Math.PI / 2 + (p * 2 * Math.PI * i) / n;
+        i ? g.lineTo(cx + Math.cos(a) * rx, cy + Math.sin(a) * ry) : g.moveTo(cx + Math.cos(a) * rx, cy + Math.sin(a) * ry);
+      }
+      g.strokePath();
+    }
+  }
+  // N18: aşama değişimi TEK yerde. Yeni kurulumda p<1/3 → iskele_1, <2/3 → iskele_2, sonra iskele_3; yükseltmede kulenin önüne iskele_yuk.
+  // Görsel tabanı 1024x1024 tuvalde ≈760 px geniş, alt kenarın 60 px üstünde (notlar/chatgpt_iskele_istegi.md): kule zemin elipsine oturtulur.
+  insaIskele(p) {
+    let k = this.insaIlk ? "iskele_" + (p < 1 / 3 ? 1 : p < 2 / 3 ? 2 : 3) : "iskele_yuk";
+    if (!M(k) || !this.s.textures.exists(k)) return this.insaImg?.setVisible(!1);
+    let W = (xt[this.artKey()]?.w ?? 175) * 1.02 * KULE_OLCEK * 1.35;
+    this.insaImg ??= this.s.add.image(this.x, this.y + 24, k);
+    this.insaImg.setTexture(k).setVisible(!0).setOrigin(0.5, 0.77).setPosition(this.x, this.y + 24).setScale(W / 760).setDepth(this.insaIlk ? this.y + 22 : this.y + 40);
+  }
+  insaBitir() {
+    this.insaT = 0;
+    this.insaGr?.destroy();
+    this.insaGr = null;
+    this.insaImg?.destroy();
+    this.insaImg = null;
+    if (this.sprite?.active) (this.sprite.setAlpha(1).clearTint(), this.harmanla(0));
+    this.s.fx.buildImpact(this.x, this.y + 22);
+    this.s.sfx?.("upgrade");
+    if (this.insaIlk && this.def.id === "barracks" && !this.soldiers.length) this.spawnSoldiers();
+    this.insaIlk = !1;
   }
   // kule yere otursun: altında zemin izi (çizimi varsa) ve yumuşak temas gölgesi; havada duruyormuş gibi görünmesin
   zeminKur() {
@@ -18987,6 +19094,7 @@ class Ss {
   }
   takeBranch(e) {
     if (!DAL[e]) return;
+    this.insaBasla(INSA_SURE.dal, !1);
     (istat("dal"), this.s.basarimSay());
     ((this.branch = e),
       (this.level = 4),
@@ -19027,6 +19135,8 @@ class Ss {
         });
       }
     }
+    // G28a: bir sonraki seviyenin sayfaları arka planda önceden iner (yükseltmede takılma olmasın); kuleTemizle bunları da korur/atar
+    if (KULE_ONYUK === 2 && !this.branch && this.level < 3) kuleArkaIste(this.s, kuleSayfalari(di[this.def.id] + "_" + (this.level + 1)), !1, !0);
     if (Q(t)) {
       // bekleme döngüsü elle sürülür: iki kare arasında yumuşak geçiş (saniyede 5 kare akıcı görünsün, bellek artmasın)
       (s.stop(), be(s, t, e, 0.92 * KULE_OLCEK));
@@ -19117,6 +19227,7 @@ class Ss {
       }));
   }
   upgrade() {
+    this.insaBasla([0, INSA_SURE.yuk2, INSA_SURE.yuk3][this.level] ?? 0, !1);
     if (
       (this.level++,
       (this.pending = null),
@@ -19212,6 +19323,11 @@ class Ss {
     return !0;
   }
   update(e) {
+    if (this.insaT > 0) {
+      ((this.insaT -= e), this.insaT <= 0 ? this.insaBitir() : this.insaYenile(1 - this.insaT / this.insaSure));
+      // yükseltilen kışlanın askerleri savaşmaya devam eder; diğer her şey inşa bitene kadar bekler
+      if (this.insaT > 0 && !(this.def.id === "barracks" && !this.insaIlk)) return void this.harmanla(e / Math.max(1, this.s.speed || 1));
+    }
     this.saldiriHarmanla(e) || this.harmanla(e / Math.max(1, this.s.speed || 1));
     if (this.silencedT > 0) {
       if (((this.silencedT -= e), this.silencedT <= 0)) this.sprite.clearTint();
@@ -19288,6 +19404,7 @@ class Ss {
     else this.fire(t);
   }
   empowers(e) {
+    if (this.insaT > 0) return !1;
     let t = e.x - this.x,
       s = (e.y - this.y) * 1.15;
     return t * t + s * s <= this.lv.range * this.lv.range;
@@ -19813,7 +19930,7 @@ class Ss {
     return !1;
   }
   destroy() {
-    (this.sprite.off("animationcomplete"), this.sprite.destroy(), this.harman?.destroy());
+    (this.sprite.off("animationcomplete"), this.sprite.destroy(), this.harman?.destroy(), this.insaGr?.destroy(), this.insaImg?.destroy());
     for (let z of this.zemin ?? []) z.destroy();
     for (let e of this.soldiers) {
       if (e.engaged && e.engaged.blockedBy === e) e.engaged.blockedBy = null;
@@ -20816,7 +20933,7 @@ class Rs extends Phaser.Scene {
       let hk0 = haritaKucuk(e);
       if (zt[hk0] && !this.textures.exists(hk0)) this.load.image(hk0, zt[hk0]);
     }
-    this.yuklenen = [...bolumSayfalari(e, t), ...Object.keys(EFX)];
+    this.yuklenen = [...bolumSayfalari(e, t), ...Object.keys(EFX), ...kuleOnYuk(e)];
     let s = this.yuklenen.filter((n) => !this.textures.exists(n));
     for (let n of s)
       if (n in et) {
@@ -20954,6 +21071,7 @@ class Rs extends Phaser.Scene {
       (pt = null),
       Ns("muzik_stage" + e.id), (this.paths = yolBirlestir(e.paths, e.castle).map((r) => new ks(r))));
     this.time.delayedCall(400, () => Ie("bolum_baslangic", "wave", { volume: 0.8 }));
+    if (KULE_ONYUK === 2) this.time.delayedCall(1200, () => { kuleArkaIste(this, kuleOnYuk(this.stage, !0)); });
     // hava ortamı: fırtınada yağmur ve rüzgâr, gecede cırcır ve baykuş, kışta uğuldayan rüzgâr; müziğin altında, kısık
     {
       let ok = { firtina: "ortam_firtina", gece: "ortam_gece", kis: "ortam_kis" }[e.kizilay ? "" : e.hava];
@@ -22256,6 +22374,8 @@ class Rs extends Phaser.Scene {
       t)
     )
       (this.showRange(s.x, s.y, oe[t].levels[0].range), this.events.emit("towerPreview", t));
+    // G28c: seçilen (önizlenen) kulenin seviye-1 sayfaları arka planda öne alınır; onay dokunuşuna kadar inip çözülür
+    if (t && KULE_ONYUK === 2) kuleArkaIste(this, kuleSayfalari(di[t] + "_1"), !0, !0);
     this.events.emit("buildMenu", e);
   }
   openTowerMenu(e, t = !1) {
@@ -22362,7 +22482,9 @@ class Rs extends Phaser.Scene {
         },
       });
     }
-    let i = Math.floor(ps(s.def.id, s.level, s.branch) * gs);
+    let i = s.insaT > 0 && s.insaIlk && s.odenen ? s.odenen : Math.floor(ps(s.def.id, s.level, s.branch) * gs);
+    // inşa sürerken yükseltme/dal/füzyon yok: yalnız iptal (satış) ve bilgi
+    if (s.insaT > 0) a = a.filter((o) => o.id === "sell" || o.id === "info");
     if (
       (a.push({
         id: "sell",
@@ -22533,13 +22655,18 @@ class Rs extends Phaser.Scene {
     if (this.gold < s || this.towers[e]) return;
     this.gold -= s;
     let a = this.placeTower(e, t, 1, void 0, !0);
+    a.odenen = s;
     (istat("kule"), this.basarimSay(), this.meydanKontrol(t));
     this.events.emit("towerBuilt", a);
   }
   placeTower(e, t, s, a, i, b) {
     let r = this.stage.buildSpots[e],
-      n = new Ss(this, oe[t], e, r.x, r.y, s, a, b);
+      yeni = !!i && INSA_SURE.kur > 0;
+    this.insaBeklet = yeni;
+    let n = new Ss(this, oe[t], e, r.x, r.y, s, a, b);
+    this.insaBeklet = !1;
     if (((this.towers[e] = n), this.spotImgs[e]?.setVisible(!1), i)) n.dropIn();
+    if (yeni) n.insaBasla(INSA_SURE.kur, !0);
     return n;
   }
   // yükseltilen ya da satılan kulelerin artık kullanılmayan animasyon sayfaları bellekten atılır
@@ -22554,6 +22681,7 @@ class Rs extends Phaser.Scene {
       for (let t of this.towers)
         if (t) {
           for (let k of kuleSayfalari(t.artKey())) kul.add(k);
+          if (!t.branch && t.level < 3) for (let k of kuleSayfalari(di[t.def.id] + "_" + (t.level + 1))) kul.add(k);
           for (let sp of [t.sprite, t.harman]) if (sp?.texture && sp.visible) kul.add(sp.texture.key);
         }
       let bos = this.kuleYuk.filter((k) => !kul.has(k));
@@ -22564,7 +22692,8 @@ class Rs extends Phaser.Scene {
   }
   sellTower(e) {
     let t = this.towers[e],
-      s = Math.floor(ps(t.def.id, t.level, t.branch) * gs);
+      // inşa sürerken iptal: ödenen bedel tamamen geri gelir (yükseltme sürerken normal satış)
+      s = t.insaT > 0 && t.insaIlk && t.odenen ? t.odenen : Math.floor(ps(t.def.id, t.level, t.branch) * gs);
     ((this.gold += s),
       this.fx.coin(t.x, t.y - 100, s),
       V("altin", { volume: 0.5 }),
