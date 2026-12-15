@@ -32,6 +32,12 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 - [x] **G4** Kule yarıçap menüsünün sol kenarda kesilmesi: menü ekran kenarına yakın kulede ekran içine kaymalı; sağ, üst ve alt kenarlarda da aynısını dene (kuleler artık %35 büyük, `KULE_OLCEK`).
   - Sonuç: yalnız sol/sağ yan boşluk 10 → 60 birim (`6c93324`). Sol kenar TR (2. bölüm inşa menüsü) ve EN (4. bölüm kule menüsü) bakıldı. **Sağ, üst ve alt kenar bu turda denenmedi**; mevcut dy kaydırması (üst 130, alt 36 birim) olduğu gibi duruyor, `KULE_OLCEK` ile yeniden ölçülmeli.
 - [ ] **G5** Bulduğun diğer hatalar: önce bu dosyaya madde olarak ekle (G6, G7...), sonra sırayla yap.
+- [ ] **G6** Şan Salonu (Emanetler sekmesi): "Boş yuva" etiketleri ile "800 elmas" etiketinin taban çizgisi ~4 px kaymış; aynı satırda hizalanmalı.
+- [ ] **G7** Kuruluş akışı, isim alanı: 18 "W" gibi geniş harfler kırpılıyor, kalem simgesi çerçeve dışında kalıyor.
+- [ ] **G8** Etkinlikler: sekme alt çizgisi alt başlık yazısına değiyor (Seferler sekmesi); boşluk en az 24 birim.
+- [ ] **G9** Konsol uyarısı "Texture key already in use: ganimet_aldric_silah_0_0": bölüm yeniden başlatılınca aynı doku anahtarı ikinci kez ekleniyor; kökünü bul (önce var mı diye bak).
+- [ ] **G10** Ayarlar ekranı: "Tüm ilerleme silinsin mi?" onay düğmesinin yeni (küçük "mi") hâlini TR ve EN görüntüle (önceki turda yalnız işlev doğrulandı).
+- [ ] **G11** Dokunma alanları: 44 pt (110 birim) altındaki düğmeleri sırala (en az: haritada/pencerelerde gördüklerin); düzeltilebilenleri düzelt, kalanları "incelenmeli" yaz.
 
 ## İnceleyen oturumun işleri (çalışan oturum dokunmaz)
 - 15. harita (bölüm 29, 31) kule yerleri ve `zor` yeniden ölçümü.
