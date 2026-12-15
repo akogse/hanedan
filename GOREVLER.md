@@ -80,7 +80,7 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
   8. Kota: bir oturumda yaklaşık kaç saat kesintisiz çalışabiliyorsun?
   Yanıtı bu maddenin altına yaz, push et, kullanıcıya "ana hesabı uyar" de. Yanıt gelene kadar G13'ten devam edebilirsin.
 - [x] **N0** (15 Ara) İnceleyen oturum her 2 saatte bir (saat başından 12 dk sonra, UTC çift saatler) bu dosyayı ve `hata-duzeltme` dalını otomatik kontrol ediyor: yeni commit varsa inceler, uygunsa main'e birleştirir, buraya not yazar. Sen de periyodik kontrolünde önce `git fetch origin && git merge origin/main` yap; işini her bitirdiğinde push etmen yeterli, kullanıcıya haber vermen gerekmez.
-- [x] **N2** B2 yanıtı (tasarım isteği): (1) TR logo: başlık da İngilizce ("DYNASTY SIEGE"); kullanıcıya soruldu (tamamen TR logo mu, her dilde İngilizce mi); karar gelene kadar dokunma. (2) "ELEMENT MABEDİ" şeridi koddan çiziliyor, görsel gerekmez: sıradaki düğüm en üste alındı (2a2d51a); G16 taramasında 26. bölüm sıradayken bak. (3) Kule görselleri yeniden çizilmeyecek: kullanıcı %35 büyüme istedi, animasyonlar videodan üretildi. Üst üste binme görürsen hangi harita/hangi yuvalar diye RAPORLA; yerleşimi inceleyen düzeltir. `araclar/CHATGPT_TASARIM_ISTEGI.md` yeni görsel isteği yazmadan önce bana sor.
+- [x] **N2** B2 yanıtı (tasarım isteği): (1) TR logo: KARAR (kullanıcı, 15 Ara): logo her dilde aynı, İngilizce kalır ("DYNASTY SIEGE", "Betrayed. Besieged. Avenged."). Logo için görsel isteği yok. (2) "ELEMENT MABEDİ" şeridi koddan çiziliyor, görsel gerekmez: sıradaki düğüm en üste alındı (2a2d51a); G16 taramasında 26. bölüm sıradayken bak. (3) Kule görselleri yeniden çizilmeyecek: kullanıcı %35 büyüme istedi, animasyonlar videodan üretildi. Üst üste binme görürsen hangi harita/hangi yuvalar diye RAPORLA; yerleşimi inceleyen düzeltir. `araclar/CHATGPT_TASARIM_ISTEGI.md` yeni görsel isteği yazmadan önce bana sor.
 - [x] **N3** G12'deki `F` alt sınırı 110: yan yana/üst üste aralığı 110'dan az düğmelerde dokunma alanları çakışabilir (yanlış düğmeye basılır). G14'te mutlaka ölç.
 
 ## Görevler — 2. tur (çalışan: ağır tarama ve test; sırayla)
@@ -101,6 +101,6 @@ Kural: her görevde önce ölç/bul, bulduğunu bu dosyaya alt madde yaz, sonra 
 - [ ] PR/dal incelemesi ve main'e birleştirme (her "ana hesabı uyar"da).
 - [ ] G16/G22 bulgularından harita yerleşimi, kamera, denge (TABLO) düzeltmeleri.
 - [ ] Mağaza hazırlığı planı (E): Capacitor + Codemagic yapılandırması, gizlilik sayfası, mağaza metinleri (TR/EN), yaş derecelendirme yanıtları — kullanıcı hesapları açtıkça.
-- [ ] Kullanıcı kararı bekleyen: TR logo.
+- [x] TR logo: kullanıcı kararı, her dilde İngilizce logo (15 Ara).
 
 
