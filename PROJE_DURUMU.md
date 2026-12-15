@@ -1,6 +1,6 @@
 # Hanedan Kuşatması (Dynasty Siege) — Proje Durumu
 
-Son güncelleme: 14 Aralık 2026. **Yeni sohbet önce bu dosyayı, sonra `araclar/BENIOKU.md`, `araclar/KALITE_STANDARDI.md`, `araclar/TESLIM_KONTROLU.md` dosyalarını okur.**
+Son güncelleme: 15 Aralık 2026. **Yeni sohbet önce bu dosyayı, sonra `araclar/BENIOKU.md`, `araclar/KALITE_STANDARDI.md`, `araclar/TESLIM_KONTROLU.md` dosyalarını okur.**
 
 ## Oyun ve teknik yapı
 - Ortaçağ kale savunma oyunu, painterly dark fantasy 2D, yatay ekran. iOS + Android hedefi.
@@ -32,6 +32,12 @@ Son güncelleme: 14 Aralık 2026. **Yeni sohbet önce bu dosyayı, sonra `aracla
 ## Yükleme ekranı
 - Yapıldı: bölüm haritası arkada, sayan yüzde, 14 dönen ipucu (`yuk.ip.0..13`).
 - 14 Ara: yükleme görselleri yerleşti (`yuk_ipucu_panel` dokuz dilim, `yuk_muhur` dönmez/nefes alır/kenarında parıltı, `yuk_cubuk` + `yuk_cubuk_dolgu` kırpılarak dolar). İpucu yazısı 34 birim.
+
+## 15 Aralık — yeni sohbet buradan başlar
+- İki hesapla ortak çalışma: **GOREVLER.md** tek kanal (görev sırası, DURUM satırı, BİTTİ/BOŞTAYIM/TAKILDIM, N notları). Çalışan hesap (Sonnet, kullanıcının Windows bilgisayarı, RX 580 GPU, WebKit) `hata-duzeltme` dalında; inceleyen (bu hesap) main'e birleştirir. Otomatik periyodik kontrol KAPALI (kota): kullanıcı "kontrol et" dedikçe bakılır.
+- Bugün: kasma (yağmur/kar tek parçacık yayıcısı; 16. bölüm 4x yavaşta 24→45 FPS), kale–yol şeridi (`kaleYolu`), yuva aralığı 250x180, `KULE_OLCEK` 1,15, kahraman portreden sürükle + yola yapışma, açılış geçişi tarayıcı zamanlayıcı yedeği, görsel çift yükleme koruması (`YUKLENIYOR`), ganimet olasılık bilgisi, mağaza metinleri (`magaza/metinler.md`), yaş/gizlilik taslağı (`magaza/yas_derecelendirme.md`), paket kimliği **com.dynastysiege**, logo her dilde İngilizce.
+- Apple Developer: başvuru "Enrollment Pending" (15 Ara). Steam: mobilden sonra düşünülecek (kullanıcı kararı bekliyor).
+- Oyun ~%80. Kalan: GOREVLER.md sırası (G22b kalanı, D1 ikinci göz, G24 kahraman testi, G16–G21 taramalar), gerçek ödeme/AdMob, Capacitor + bulut derleme, mağaza görselleri, kullanıcı telefon denemesi.
 
 ## 14 Aralık oturumu (A, B, C, D yapıldı)
 ### A) Savaş ekranı — bitti (eabdb1b)
