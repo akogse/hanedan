@@ -51,3 +51,5 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 - 15. harita (bölüm 29, 31) kule yerleri ve `zor` yeniden ölçümü.
 - Yeni haritalarda bölüm mekaniği yerleri (ör. 13. harita ilk sürümündeki örs).
 - PR incelemesi ve main'e birleştirme.
+- [x] **G12** Savaş HUD'u ve pencerelerdeki dokunma alanları (G11'in devamı).
+  - Sonuç: Savaş HUD'unda 7 alanın hepsi ≥110 (hız/duraklat 148, kahraman 170, büyüler 150, dalga başlat 500x134, 110); inşa/kule menüsü düğmeleri 170. Pencerelerde (Etkinlikler, Şan Salonu) sekme ve "Başla" düğmeleri 90–98 ve kapat (X) 92 idi: ortak `F`, `yd` ve kapat düğmesinin zone'ları en az 110 yapıldı (görsel aynı). Etkinlikler'de görselin hemen altındaki banda tıklayınca sekme geçişi çalışıyor, kapat çalışıyor. BAKILAMADI: yerleşik her pencere (çanta, mağaza, kahraman paneli) tek tek taranmadı; çakışma taraması gürültülü çıktığı için yalnız elle tıklama denendi.
