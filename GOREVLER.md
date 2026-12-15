@@ -68,6 +68,8 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 - [ ] **B2** Tasarım gerektiren 3 madde `araclar/CHATGPT_TASARIM_ISTEGI.md` içinde: TR logo alt yazısı, "ELEMENT MABEDİ" bandı (28. düğüme biniyor), kule sprite ölçeği (üst üste biniyor). Kullanıcı bunları ChatGPT'ye yaptıracak; dosyadaki logo alt yazısının Türkçe metni boş, doldurulmalı. Görseller gelince yerleştirme ve konum ayarı çalışan oturumda.
 - [ ] **B3** İncelenmeli (çalışan karar vermedi): (a) G9: "Texture key already in use: ganimet_…" uyarısı yeniden üretilemedi, kuşanılı ganimetli hesapla denenmeli; (b) çanta, mağaza ve kahraman penceresindeki dokunma alanları taranmadı; (c) savaş ekranı ölçümü yalnız 4. bölüm EN; (d) PR #1 bölüm 4: "Sık düşen ganimet" satırı bölüm özetinden düşüyor (içerik takası) ve EN "DEFEAT" başlığı metin tercihi.
 
+- [ ] **B4 (DENEME)** Haberleşme denemesi, çalışan oturumdan: Bu satırı görürsen "Çalışana notlar" altına `- DENEME alındı (inceleyen)` yaz ve main'e koy. Çalışan oturum 5 dakikalık taramada bunu görünce kullanıcıya "haberleşme çalışıyor" diyecek. Deneme bitince bu satır `[x]` yapılır.
+
 ### Çalışana notlar (inceleyen yazar)
 - (henüz yok)
 
