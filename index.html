@@ -16268,7 +16268,7 @@ class _s extends Phaser.Scene {
           mk.removeAll(!0);
           let rz = P().rozetler?.[e.id] ?? {};
           modlar.forEach((md, i) => {
-            let x = LX + GW / 2 - 46 - (2 - i) * 100,
+            let x = LX + GW / 2 - 46 - (2 - i) * 124,
               y = GY - GH / 2 + 46,
               sec = this.secMod === md,
               kilit = md !== "normal" && !acikMod;
@@ -16290,7 +16290,7 @@ class _s extends Phaser.Scene {
               let lv = this.add.graphics();
               (lv.fillStyle(0, 0.62), lv.fillRoundedRect(et.x - et.displayWidth / 2 - 16, et.y - 19, et.displayWidth + 32, 38, 19), lv.lineStyle(1.5, 13081150, 0.7), lv.strokeRoundedRect(et.x - et.displayWidth / 2 - 16, et.y - 19, et.displayWidth + 32, 38, 19), mk.add([lv, et]));
             }
-            let zn = this.add.zone(x, y + 10, 100, 120).setInteractive({ useHandCursor: !0 });
+            let zn = this.add.zone(x, y + 10, 124, 120).setInteractive({ useHandCursor: !0 });
             (zn.on("pointerup", () => {
               if (kilit) return this.toast(m("mode.locked"));
               ((this.secMod = md), V("ui_tik"), modCiz(), md === "demir" && this.tkSec?.includes("sur") && this.tkSec.splice(this.tkSec.indexOf("sur"), 1), this.tkYenile?.());
@@ -16835,7 +16835,7 @@ class _s extends Phaser.Scene {
               pt = kutu(this.add.text(0, y0 + 74, ((x) => x.charAt(0).toLocaleUpperCase(Ue() === "tr" ? "tr" : "en") + x.slice(1))(ik > 0 ? ps.slice(ik + 1).trim() : ps), { ...z(27, "#e9e1cc", "800"), align: "center", lineSpacing: 0, wordWrap: { width: iw + 4, useAdvancedWrap: !0 } }).setOrigin(0.5, 0), iw + 8, KH / 2 - 130 - (y0 + 72), 24);
             k.add(pt);
             // büyü simgeleri Geliştir ekranında; kartta uzmanlık yazısına yer kalsın
-            let secZ = this.add.zone(0, -KH * 0.1, KW, KH * 0.8).setInteractive({ useHandCursor: !0 });
+            let secZ = this.add.zone(0, -44, KW, KH - 152).setInteractive({ useHandCursor: !0 });
             let kil = !kahramanAcik(s);
             (secZ.on("pointerup", () => (kil ? (V("ui_tik"), this.toast(m("kat.kilit", { n: kahramanKatilim(s) }))) : P().hero !== s && (V("ui_tik"), (P().hero = s), j(), t()))), k.addAt(secZ, 0));
             // yıldızlar: kartın üst kemerinde, ad şeridinin üstünde
