@@ -7661,7 +7661,8 @@ class Ze extends Phaser.Scene {
       this.time.delayedCall(230, () => {
         (this.intro?.destroy(), this.burst?.destroy());
         // açılışa özel büyük görseller harita açılmadan bırakılır (telefon belleği; açılışa dönünce preload yeniden yükler)
-        let gk = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo", "kh_tam_" + (P().hero ?? "aldric")];
+        // (kahraman portresi bırakılmaz: haritadaki katılım penceresi aynı görseli kullanabiliyor, bırakılırsa portre boş kalıyordu)
+        let gk = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo"];
         this.children.list.filter((o) => gk.includes(o.texture?.key)).forEach((o) => o.destroy());
         sayfaBirak(this, gk);
         this.scene.start(Ze.menuScene(), { fade: !0 });
@@ -15059,6 +15060,9 @@ class _s extends Phaser.Scene {
       rs = r && (e.id === this.siradaki || e.kizilay),
       n = this.add.container(e.mapPos.x, e.mapPos.y);
     (t.add(n), this.nodes.set(e.id, n));
+    // sıradaki bölümün ad şeridi komşu düğümlerin altında kalmasın (Element Mabedi şeridinin ucu 28. düğümün altına giriyordu):
+    // bütün düğümler çizildikten sonra bu düğüm en üste alınır
+    if (rs) this.time.delayedCall(0, () => n.active && t.bringToTop(n));
     // dönüş ziyaretleri (seçim, düşen, sabit) haritanın asıl düğümünün yanında daha küçük madalyonla durur
     n.taban = e.tur === "tanitim" ? 1 : 0.82;
     n.setScale(n.taban);
