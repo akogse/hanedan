@@ -21054,6 +21054,54 @@ class Rs extends Phaser.Scene {
     (ekle(on[2], m0.x, T - 20, 0.5, 0, vw * 1.06, 0, !1, 0.25), ekle(on[3], m0.x, B + 30, 0.5, 1, vw * 1.06, 0, !1, 0.3));
     this.onM0 = m0;
   }
+  // tek tablo: resimde boyalı yol kale alanının kenarında biter, kalenin köprü ayağı ise biraz ileride durur; aradaki parça
+  // (düşmanın yürüdüğü yer) resmin kendi yol dokusundan kopyalanmış yumuşak kenarlı bir toprak yolla doldurulur (yol çimende kopmaz)
+  kaleYolu(TB, F, P0) {
+    let ham = TB.paths[0],
+      bit = ham[ham.length - 2],
+      en = (x, y) => {
+        let k0 = 0,
+          d0 = 1 / 0;
+        P0.pts.forEach((q, k) => {
+          let d = Math.hypot(q.x - x, q.y - y);
+          if (d < d0) ((d0 = d), (k0 = k));
+        });
+        return k0;
+      },
+      i0 = Math.max(0, en(bit.x, bit.y) - 8),
+      iF = en(F.x, F.y);
+    if (iF - i0 < 4) return;
+    let pts = P0.pts.slice(i0, iF + 1),
+      G = this.genis,
+      src = this.textures.get(TB.img).getSourceImage(),
+      kx = src.width / G.w,
+      ky = src.height / G.h,
+      YW = 64,
+      x0 = Math.min(...pts.map((q) => q.x)) - YW,
+      y0 = Math.min(...pts.map((q) => q.y)) - YW,
+      x1 = Math.max(...pts.map((q) => q.x)) + YW,
+      y1 = Math.max(...pts.map((q) => q.y)) + YW,
+      W = Math.ceil(x1 - x0),
+      H = Math.ceil(y1 - y0),
+      key = "kale_yolu_" + TB.img;
+    if (W > 900 || H > 900) return;
+    // yol dokusu: boyalı yolun bitişinden biraz önceki bir parçası
+    let o = P0.pts[Math.max(0, i0 - 10)],
+      PS = 72,
+      pc = document.createElement("canvas");
+    ((pc.width = PS), (pc.height = PS));
+    pc.getContext("2d").drawImage(src, (o.x - G.x) * kx - PS / 2, (o.y - G.y) * ky - PS / 2, PS, PS, 0, 0, PS, PS);
+    if (this.textures.exists(key)) this.textures.remove(key);
+    let cv = this.textures.createCanvas(key, W, H),
+      c = cv.getContext(),
+      pat = c.createPattern(pc, "repeat");
+    pat.setTransform && pat.setTransform(new DOMMatrix().scale(1 / kx, 1 / ky));
+    ((c.lineCap = c.lineJoin = "round"), (c.filter = "blur(6px)"), (c.strokeStyle = pat), (c.lineWidth = YW));
+    c.beginPath();
+    pts.forEach((q, k) => (k ? c.lineTo(q.x - x0, q.y - y0) : c.moveTo(q.x - x0, q.y - y0)));
+    (c.stroke(), (c.filter = "none"), (c.lineWidth = YW * 0.7), c.stroke(), cv.refresh());
+    this.add.image(x0, y0, key).setOrigin(0).setDepth(-1010);
+  }
   // ön plan paralaksı: kamera kaydıkça ve yakınlaştıkça kameraya yakın katman daha çok kayar
   onPlanGuncelle() {
     if (!this.onPlan?.length) return;
@@ -21328,6 +21376,7 @@ class Rs extends Phaser.Scene {
           (z.setScale((G * 1.12) / z.width), (this.kaleZemin = z), this.kaleTint.call({ kaleSprite: !0, stage: this.stage, castle: z }));
         }
       }
+      TB && this.kaleYolu(TB, F, P0);
       this.paths = this.paths.map((P) => {
         // F'ye en yakın noktada kes (yan yollar ana yola birleştiği için hepsinin kuyruğu aynı), köprü boyunca kapıya uzat
         let en = -1,
