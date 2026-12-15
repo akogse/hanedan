@@ -4449,6 +4449,8 @@ var $t = {
   "gan.gelistir": "Geliştir",
   "gan.ozEkle": "Özellik ekle",
   "gan.yenile": "Yenile",
+  "gan.olasilik": "Olasılıklar",
+  "gan.olasilikIc": "Yenilemede yeni özellik {n} türden biri, her biri %{p}. Değeri bu kalitenin üst sınırının %45–65'i, aralıktaki her değer eşit olasılıklı.",
   "gan.erit": "Erit",
   "gan.kilit": "Kilitle",
   "gan.kilitAc": "Kilidi aç",
@@ -5750,6 +5752,8 @@ var Ls = {
   "gan.gelistir": "Upgrade",
   "gan.ozEkle": "Add trait",
   "gan.yenile": "Reroll",
+  "gan.olasilik": "Odds",
+  "gan.olasilikIc": "A reroll gives one of {n} stats, each {p}%. Its value is 45–65% of this quality's maximum; every value in that range is equally likely.",
   "gan.erit": "Smelt",
   "gan.kilit": "Lock",
   "gan.kilitAc": "Unlock",
@@ -16729,6 +16733,12 @@ class _s extends Phaser.Scene {
             let yb = this.add.text(tx + 380, yy, "↻ " + m("gan.yenile") + " · " + ganimetOzBedel(g, !0), z(22, "#9fd0ff", "800")).setInteractive({ useHandCursor: !0 });
             (yb.on("pointerup", () => (ganimetOzYenile(g, i) ? (V("muhur"), this.plakaYenile?.(), ciz()) : this.toast(m("emanet.elmasYok", { n: ganimetOzBedel(g, !0) - (P().diamonds ?? 0) })))), ic.add(yb));
           });
+          // mağaza kuralı: elmasla (dolaylı olarak parayla) yapılan rastgele yenilemenin olasılıkları oyuncuya gösterilir
+          if (g.oz.length) {
+            let n = Math.max(1, GANIMET_HAVUZ[g.h].filter((t) => t !== ganimetAnaTur(g) && !g.oz.slice(1).some((o) => o.t === t)).length),
+              ol = this.add.text(RX0 + RW - 6, DY + 100 + g.oz.length * 40, "ⓘ " + m("gan.olasilik"), z(24, "#9fd0ff", "800")).setOrigin(1, 0).setInteractive({ useHandCursor: !0 });
+            (ol.on("pointerup", () => (V("ui_tik"), this.toast(m("gan.olasilikIc", { n, p: Math.round((100 / n) * 10) / 10 })))), ic.add(ol));
+          }
           let sh = ganimetSahibi(g.id);
           if (sh && sh !== hero) ic.add(this.add.text(tx, DY + 100 + g.oz.length * 40, m("gan.giyen", { ad: m(he[sh].nameKey) }), z(22, "#c9b98f", "800")));
           // işlem düğmeleri: ayrıntı kutusunun altında tek sıra, eşit aralık (kutunun dışına taşmaz)
