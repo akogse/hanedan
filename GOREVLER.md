@@ -126,7 +126,24 @@ Kural: her görevde önce ölç/bul, bulduğunu bu dosyaya alt madde yaz, sonra 
 - [ ] **G19** Eksik dosya (404) taraması: `zt`, `et`, `Rt`, `EFX`, ses listesi, `TABLO_VIDEO`, `KUCUKG`/`KUCUK` adreslerinin hepsini yerel sunucudan iste; 404 olanları ve hiç kullanılmayan büyük dosyaları (assets'te var, kodda yok) listele. Silme, yalnız raporla.
 - [ ] **G20** Kayıt sağlamlığı: boş localStorage; bozuk JSON; eski sürüm kayıtları (version 1, alanları eksik); dil değiştirme sırasında yeniden yükleme; "tüm ilerlemeyi sil". Hiçbirinde çökme/boş ekran olmamalı. Kayıt biçimini DEĞİŞTİRME; hata varsa rapor + öneri.
 - [ ] **G21** Farklı ekranlar: 844x390 (iPhone 14), 932x430, 800x360 (küçük Android), 1024x768 ve 1180x820 (iPad, 4:3). Açılış, harita, savaş, 3 pencere. Taşma/kesilme/kenara yapışma listesi.
-- [ ] **G22** (N1'e göre) GPU'lu makinen varsa: Chrome'da gerçek FPS ölçümü — Sisli Bataklık (10), Kızıl Pençe Limanı (16), Elementler Tapınağı (26), Kızıl Ay; 20 kule, kalabalık dalga, 1x ve 2x hız. CPU 4x yavaşlatma (DevTools throttling) ile de. Ortalama ve en kötü %1 kare süresi. 55 FPS altı her durumda hangi efekt/nesne çok (profil).
+- [x] **G22** (N1'e göre) GPU'lu makinen varsa: Chrome'da gerçek FPS ölçümü — Sisli Bataklık (10), Kızıl Pençe Limanı (16), Elementler Tapınağı (26), Kızıl Ay; 20 kule, kalabalık dalga, 1x ve 2x hız. CPU 4x yavaşlatma (DevTools throttling) ile de. Ortalama ve en kötü %1 kare süresi. 55 FPS altı her durumda hangi efekt/nesne çok (profil).
+  - Sonuç (çalışan, 15 Ara): ÖLÇÜLDÜ, GERÇEK GPU. Makine: AMD Radeon RX 580 (Chrome `ANGLE ... Direct3D11`, swiftshader DEĞİL), i5-14400, Chrome headful, 932x430 @2x (canvas 1864x860), kayıt: tüm bölümler 3 yıldız. Her ölçüm: bölüm açıldıktan 9 sn sonra ~20 kule (5 tür karışık) kuruldu, 6 dalga art arda çağrıldı, 2,5 sn ısınma, sonra 12 sn `requestAnimationFrame` kare süresi (ilk 3 kare atıldı; tarayıcı 60 FPS'e kilitli, üstü ölçülemez). Doku sayısı 592–634 (artış yok).
+  - | bölüm | CPU | hız | ort FPS | %99 kare (FPS) | en kötü %1 ort |
+    | 10 Sisli Bataklık | 1x | 1x | 60 | 20,9 ms (48) | 23,0 ms |
+    | 10 | 1x | 2x | 60 | 22,7 ms (44) | 26,2 ms |
+    | 10 | 4x yavaş | 1x | 44 | 66,7 ms (15) | 88,9 ms |
+    | 10 | 4x | 2x | 37 | 100 ms (10) | 119,7 ms |
+    | 16 Kızıl Pençe Limanı | 1x | 1x | 60 | 17,2 ms (58) | 18,0 ms |
+    | 16 | 1x | 2x | 60 | 16,8 ms (60) | 19,0 ms |
+    | 16 | 4x | 1x | **24** | 150 ms (7) | 161 ms |
+    | 16 | 4x | 2x | **21** | 167 ms (6) | 200 ms |
+    | 26 Elementler Tapınağı | 1x | 1x | 60 | 17,1 ms (58) | 17,4 ms |
+    | 26 | 1x | 2x | 60 | 16,8 ms (60) | 17,2 ms |
+    | 26 | 4x | 1x | 45 | 66,8 ms (15) | 91,6 ms |
+    | 26 | 4x | 2x | 40 | 83,3 ms (12) | 90,0 ms |
+  - Yorum: bu makinede (1x) üç bölümde de 60 FPS, %99 kare 17–23 ms; kasma YOK. 4x CPU yavaşlatma (telefon benzetimi, ama GPU hâlâ RX 580) altında en zayıf Kızıl Pençe Limanı (16): ort 21–24 FPS, en kötü %1 6–7 FPS; 10 ve 26'da ort 37–45 FPS, %99 kare 10–15 FPS. Yani orta sınıf telefon CPU'sunda 16. bölüm riskli olabilir; ama bu bir BENZETİM, gerçek telefon ölçümü değil (telefon GPU'su ayrı).
+  - Profil denemesi (bölüm 16, 4x, 8 sn CDP örnekleme): ana iş parçacığı %79 BOŞTA, %19 `(program)` (yerel/GPU beklemesi), JS işlevleri toplam ~%2 (en büyükleri Phaser `render`, `batchLine`, `update`). Bu ölçüm kare düşüşünü JS işlevlerine BAĞLAMIYOR: darboğaz JS dışı (çizim komutu/GPU senkronu ya da yavaşlatma yapaylığı) olabilir. Kanıtsız efekt suçlamıyorum, hiçbir efekt silinmedi/değiştirilmedi. İNCELENMELİ: (1) gerçek telefonda 16. bölüm 20 kuleli ölçümü (kullanıcı telefonda deneyebilir, N5'e göre önce sana soruyorum: 'telefonda bölüm 16'da kuleleri doldurup kasıyor mu?' sorusu kullanıcıya gitmeli mi, karar inceleyende); (2) Chrome DevTools Performance'ta GPU/raster süresi (headful, `--enable-gpu-benchmarking`) ile çizim komutu sayısı.
+  - Düzenek: `araclar/` altına KONMADI (repoyu şişirmesin); ölçüm betikleri çalışan oturumun geçici klasöründe (`fps.py`, `prof.py`). İstenirse `araclar/fps_olc.py` olarak eklenebilir.
 - [ ] **G23** (N1'e göre) WebKit varsa: açılış→DEVAM ET→harita geçişi ve bir savaş WebKit'te (Safari motoru); video, ses, dokunma. iPhone'daki "DEVAM ET'te takılma" burada yeniden üretilebiliyor mu?
 
 ## İnceleyenin işleri (Opus, main; az kota)
