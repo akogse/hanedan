@@ -17028,7 +17028,7 @@ class _s extends Phaser.Scene {
             iki = cag1Bitti();
           ic.add(this.add.text(-PW / 2 + 110, -PH / 2 + 160, G(m("glory.slots")), { fontFamily: D, fontStyle: "700", fontSize: "24px", color: "#c9a24a" }).setLetterSpacing(3));
           for (let i = 0; i < 3; i++) {
-            let x = -PW / 2 + 180 + i * 165,
+            let x = -PW / 2 + 180 + i * 195,
               y = -PH / 2 + 272,
               k = tak[i],
               acik = i === 0 || (i === 1 && iki) || (i === 2 && P().yuva3);
@@ -17043,7 +17043,7 @@ class _s extends Phaser.Scene {
               let g = this.add.graphics();
               (g.lineStyle(3, 14200904, 0.6), g.strokeCircle(x, y, 54), g.fillStyle(0, 0.35), g.fillCircle(x, y, 52), ic.add(g));
               ic.add(this.add.text(x, y - 4, "+", { fontFamily: D, fontSize: "56px", color: "#c9a24a" }).setOrigin(0.5).setAlpha(0.7));
-              ic.add(this.add.text(x, y + 76, m("glory.slotEmpty"), { ...z(24, "#b9b29e", "700"), align: "center" }).setOrigin(0.5, 0));
+              ic.add(this.add.text(x, y + 72, m("glory.slotEmpty"), { ...z(28, "#b9b29e", "800"), align: "center" }).setOrigin(0.5, 0));
             } else {
               if (M("emanet_yuva_kilitli")) ic.add(wt(C(this, x, y, "emanet_yuva_kilitli", 1), 112).setAlpha(0.85));
               let yz = i === 1 ? m("emanet.yuva2") : m("emanet.yuva3Ac", { n: YUVA3_BEDEL });
