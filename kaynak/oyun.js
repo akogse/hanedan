@@ -5773,7 +5773,7 @@ var Ls = {
     "Elements trigger each other. When ice strikes a burning enemy, the rising steam slows everything inside it. Build a Dragon Forge next to a Frost Tower.",
   "tut.spell": "Spell ready: tap its icon, then the target.",
   "end.victory": "VICTORY",
-  "end.defeat": "THE CASTLE HAS FALLEN",
+  "end.defeat": "DEFEAT",
   "end.castleLeft": "Castle health left: {n}%",
   "end.newStar": "New star!",
   "end.newStars": "{n} new stars!",
@@ -25179,16 +25179,16 @@ class Os extends Phaser.Scene {
       let g = f.height * f.scaleY,
         p = this.add
           // yazı şeridin düz orta kısmının dikey merkezinde (görselde %76.5)
-          .text(0, -392 + g * 0.262, G(e.victory ? m("end.victory") : m("end.defeat")), {
+          .text(0, -392 + g * (e.victory ? 0.262 : 0.32), G(e.victory ? m("end.victory") : m("end.defeat")), {
             fontFamily: DD,
             fontStyle: "700",
-            fontSize: "40px",
+            fontSize: "44px",
             color: "#ffe6a0",
             stroke: "#1a1206",
             strokeThickness: 6,
           })
           .setOrigin(0.5)
-          .setLetterSpacing(5)
+          .setLetterSpacing(3)
           .setShadow(0, 3, "#000", 8, !1, !0);
       o.add([f, p]);
       let y = f.scale;
