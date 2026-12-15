@@ -10206,7 +10206,7 @@ for (let h of ["aldric", "sarya", "velmora", "thorgar"]) for (let y of ["silah",
 // yalnız savaşta görünen büyük görseller (kule 2./3. seviye, dal ve füzyon çizimleri, büyük kale ve hâlleri ≈126 MB)
 // ve yalnız ilk açılıştaki kimlik kartları (≈18 MB): açılışta yüklenmez; savaş/tanıtım sahnesi açılırken iner, çıkarken bellekten bırakılır.
 // iPhone Safari dünya haritasına geçerken bellek taşıp sayfayı kapatıyordu ("birçok kez sorun oluştu").
-var SAVAS_YALNIZ = /^kule_[a-z]+_[23]$|^kule_[a-z]+_dal_[a-z]+$|^kule_fuzyon_[a-z]+_\d$|^kale_buyuk(_[a-z_]+)?$/;
+var SAVAS_YALNIZ = /^kule_[a-z]+_[23]$|^kule_[a-z]+_dal_[a-z]+$|^kule_fuzyon_[a-z]+_\d$|^kale_buyuk(_[a-z_]+)?$|^kale_zemin(_kis)?$|^sv_menzil$|^hud_(buyu|kahraman)_cercevesi$|^(zafer|yenilgi)_afisi$|^kule_halka_menusu$|^kule_menzil_halkasi$|^kare_yuva$|^sandik_odulu$|^panel_buyuk$/;
 var TANITIM_YALNIZ = ["kimlik_commander", "kimlik_exiledHeir", "kimlik_youngRuler"];
 var AGIR = /^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
 for (let k in EFX) et[k] = { url: EFX[k].url, frameWidth: EFX[k].frameWidth, frameHeight: EFX[k].frameHeight, frames: EFX[k].frames, originX: EFX[k].ax, originY: EFX[k].ay, bodyHeight: EFX[k].frameHeight };
@@ -10375,6 +10375,18 @@ function videoHazirla(u) {
     .catch(() => u));
 }
 // en çok `sn` milisaniye bekler; yetişmezse video akıştan oynar (ilk açılış), indirme arkada sürer
+// N20: Phaser Video nesnesi yok edilirken kendi (UUID adlı, kare boyutunda) video dokusunu dokular listesinden kaldırmıyor:
+// her Harita/Savaş girişinde dünya haritası videolarının 4 dokusu (≈12 MB) bellekte kalıp birikiyordu (3 turda 411 → 443 MB).
+var VIDEO_YAMA = (() => {
+  let pd = Phaser.GameObjects.Video.prototype.preDestroy;
+  Phaser.GameObjects.Video.prototype.preDestroy = function () {
+    let tm = this.scene?.sys?.textures,
+      keys = [this.videoTexture?.key, this._key];
+    pd.call(this);
+    if (tm) for (let k of new Set(keys)) if (k && tm.exists(k)) tm.remove(k);
+  };
+  return !0;
+})();
 function videoAdres(u, sn = 2500) {
   return Promise.race([videoHazirla(u), new Promise((r) => setTimeout(() => r(videoBlob[u] ?? u), sn))]);
 }
@@ -23824,7 +23836,7 @@ class Rs extends Phaser.Scene {
             al = (k) => {
               let im = hv[this.barN] ?? (hv[this.barN] = this.add.image(0, 0, k).setOrigin(0, 0));
               this.barN++;
-              return im.setTexture(k).setVisible(!0).setAlpha(1);
+              return im.setTexture(k).clearTint().setVisible(!0).setAlpha(1);
             },
             dl = al(dk);
           (dl.setCrop(), dl.setDisplaySize(i, h).setPosition(x0, a).setDepth(4500.1), dl.setCrop(0, 0, dl.width * r, dl.height));
@@ -23833,7 +23845,7 @@ class Rs extends Phaser.Scene {
             chh = h / (K[3] - K[2]),
             cr = al(ck);
           (cr.setCrop(), cr.setDisplaySize(cw, chh).setPosition(x0 - K[0] * cw, a - K[2] * chh).setDepth(4500.3));
-          if (r < 0.3 && r > 0) {
+          if (r < 0.3 && r > 0 && tur !== "insa") {
             let pn = al("bar_parilti");
             (pn.setCrop(), pn.setTint(16733440).setDisplaySize(i * r, h).setPosition(x0, a).setDepth(4500.2).setAlpha(0.25 + 0.35 * (0.5 + 0.5 * Math.sin(zaman * 9))));
           } else if (tur === "boss" || tur === "kahraman") {
