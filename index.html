@@ -10661,6 +10661,8 @@ function basHarf(t) {
     kucuk = /^(to|of|the|and|a|an|in|on|for|at|or|by|vs)$/i;
   return s.replace(/(^|[\s(])([^\s(]+)/g, (h, on, k, i) => {
     if (!tr && i > 0 && kucuk.test(k)) return on + k.toLowerCase();
+    // Türkçede soru eki ayrı yazılır ve küçük kalır: "Silinsin mi?"
+    if (tr && i > 0 && /^(mi|mı|mu|mü)[?!.,]*$/i.test(k)) return on + k.toLocaleLowerCase("tr");
     let ilk = k[0];
     return on + (tr ? (ilk === "i" ? "İ" : ilk === "ı" ? "I" : ilk.toLocaleUpperCase("tr")) : ilk.toUpperCase()) + k.slice(1);
   });
@@ -16755,9 +16757,9 @@ class _s extends Phaser.Scene {
       let ROL = { "hero.role.tank": "kh_rol_tank", "hero.role.ranged": "kh_rol_menzil", "hero.role.magic": "kh_rol_buyu", "hero.role.support": "kh_rol_destek" },
         KW = 372,
         KH = KW * (900 / 399),
-        olcek = Math.min(1, (PH - 110) / KH);
+        olcek = Math.min(1, (PH - 140) / KH);
       ((KW *= olcek), (KH *= olcek));
-      let kartlar = this.add.container(0, 8);
+      let kartlar = this.add.container(0, 28);
       e.add(kartlar);
       let t = () => {
         (kartlar.removeAll(!0),
@@ -16804,7 +16806,7 @@ class _s extends Phaser.Scene {
             // alt bölme: ad, unvan, pasif, yetenekler, düğme
             let y0 = ay0 + ah + 22,
               x0 = -KW / 2 + KW * 0.1,
-              iw = KW * 0.8;
+              iw = KW * 0.84;
             // ad kartın iç genişliğine sığdırılır; rol sağ üst rozette, burada yalnız unvan
             // uzun ad küçülmek yerine ilk adla yazılır (tam ad Geliştir ekranının başlığında)
             let adT = this.add.text(0, y0 - 4, m(i.nameKey).replace(/^(Sir|Sör) /, ""), { fontFamily: D, fontStyle: "700", fontSize: "30px", color: "#f4dc90" }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0);
@@ -20691,7 +20693,8 @@ class Zt {
         x1 = Math.max(...this.buttons.map((b) => b.x + Pe + 10)) * k,
         y0 = Math.min(...this.buttons.map((b) => b.y - Pe - 14)) * k,
         y1 = Math.max(...this.buttons.map((b) => b.y + Pe + (b.pill ? 100 : 14))) * k,
-        dx = Math.max(0, v.x + 10 / i - (t + x0)) - Math.max(0, t + x1 - (v.right - 10 / i)),
+        // yan boşluk 60 birim (standart: düğmeler kenardan en az 60 içeride)
+        dx = Math.max(0, v.x + 60 / i - (t + x0)) - Math.max(0, t + x1 - (v.right - 60 / i)),
         dy = Math.max(0, v.y + 130 / i - (s + y0)) - Math.max(0, s + y1 - (v.bottom - 36 / i));
       if (dx || dy) {
         n.setPosition(t + dx, s + dy);
