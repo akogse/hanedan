@@ -25282,7 +25282,7 @@ class Os extends Phaser.Scene {
         KWB = 150,
         bs = KUC(this.b.gunluk ? m(this.b.etk === "haftalik" ? "weekly.title" : this.b.etk === "akin" ? "akin.title" : "daily.title") : n.length ? m("end.rewards") : m("end.replayReward"));
       // başlık kartların hemen üstünde (kartın tacına binmez)
-      (bs.setPosition(CX, CY - ((NK0) => (NK0 > 3 ? 132 : KWB) * (4 / 3) / 2 + 20)(Math.min(r.length, 4))), o.add(bs), bir.length || bs.setVisible(!1));
+      (bs.setPosition(CX, CY - ((NK0) => (NK0 > 3 ? 132 : KWB) * (4 / 3) / 2 + 30)(Math.min(r.length, 4))), o.add(bs), bir.length || bs.setVisible(!1));
       let NK = Math.min(bir.length, 4),
         KA = NK > 3 ? 140 : 172;
       bir.slice(0, NK).forEach((g, k) => {
@@ -25569,7 +25569,9 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
     ilk = !r.ilkKatlama,
     kat = ilk ? REKLAM.ilkKatlamaKat : REKLAM.ganimetKat,
     mesgul = !1;
-  let ust = sc.add.text(x, y - 50, "\u25B6  " + G(ilk ? m("reklam.ilk") : m("reklam.dinle")), { fontFamily: D, fontStyle: "700", fontSize: "22px", color: "#9fd0ff" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0);
+  let ust = sc.add.text(x, y - 50, "\u25B6 " + G(ilk ? m("reklam.ilk") : m("reklam.dinle")), { fontFamily: D, fontStyle: "700", fontSize: "22px", color: "#9fd0ff" }).setOrigin(0.5).setLetterSpacing(0.5).setShadow(0, 2, "#000", 4, !1, !0);
+  // uzun dillerde yazı sağdaki "Sonraki Bölüm" süsüne girmesin: dışa taşan kadar sola kayar
+  ust.x -= Math.max(0, ust.width / 2 - 150);
   let d = F(
     sc,
     x,
