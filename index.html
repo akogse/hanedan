@@ -10728,7 +10728,7 @@ function F(e, t, s, a, i, r, n, o = "gold", l = {}) {
       if (mt) B.setY(((mt.descent - mt.ascent * 0.06) / 2 - 1) * B.scaleY);
     };
   d.add(B);
-  let N = e.add.zone(0, 0, Math.max(a + 10, 110), Math.max(i + 14, 110)).setInteractive({ useHandCursor: !0 });
+  let N = e.add.zone(0, 0, Math.max(a + 10, 120), Math.max(i + 14, 120)).setInteractive({ useHandCursor: !0 });
   (d.add(N),
     (d.zone = N),
     N.on("pointerdown", () => u && (v(!0), e.tweens.add({ targets: d, scale: 0.97, duration: 60 }))),
@@ -10797,7 +10797,7 @@ function ds(e, t, s, a, i = 92) {
   if (M("ui_dugme_yuvarlak") || !M("dugme_kapat")) return yd(e, t, s, i / 2.2, "✕", a);
   let r = e.add.container(t, s);
   r.add(e.add.image(0, 0, "dugme_kapat").setDisplaySize(i, i));
-  let n = e.add.zone(0, 0, Math.max(i + 20, 110), Math.max(i + 20, 110)).setInteractive({ useHandCursor: !0 });
+  let n = e.add.zone(0, 0, Math.max(i + 20, 120), Math.max(i + 20, 120)).setInteractive({ useHandCursor: !0 });
   return (
     r.add(n),
     n.on("pointerdown", () => e.tweens.add({ targets: r, scale: 0.9, duration: 60 })),
@@ -11019,7 +11019,7 @@ function yd(e, t, s, a, i, r) {
     l = M("ui_dugme_yuvarlak") ? e.add.image(0, 0, "ui_dugme_yuvarlak").setDisplaySize(a * 2.3, a * 2.3) : e.add.circle(0, 0, a, 660528, 0.96).setStrokeStyle(Math.max(3, a * 0.09), 14200904, 1),
     d = e.add.text(0, -a * 0.06, i, { fontFamily: "Georgia, serif", fontStyle: "700", fontSize: Math.round(a * 1.1) + "px", color: "#f4dc90" }).setOrigin(0.5);
   n.add([o, l, d]);
-  let h = e.add.zone(0, 0, Math.max(a * 2.2, 110), Math.max(a * 2.2, 110)).setInteractive({ useHandCursor: !0 });
+  let h = e.add.zone(0, 0, Math.max(a * 2.2, 120), Math.max(a * 2.2, 120)).setInteractive({ useHandCursor: !0 });
   return (
     h.on("pointerdown", () => n.setScale(0.92)),
     h.on("pointerout", () => n.setScale(1)),
@@ -16290,7 +16290,7 @@ class _s extends Phaser.Scene {
               let lv = this.add.graphics();
               (lv.fillStyle(0, 0.62), lv.fillRoundedRect(et.x - et.displayWidth / 2 - 16, et.y - 19, et.displayWidth + 32, 38, 19), lv.lineStyle(1.5, 13081150, 0.7), lv.strokeRoundedRect(et.x - et.displayWidth / 2 - 16, et.y - 19, et.displayWidth + 32, 38, 19), mk.add([lv, et]));
             }
-            let zn = this.add.zone(x, y + 10, 80, 96).setInteractive({ useHandCursor: !0 });
+            let zn = this.add.zone(x, y + 10, 100, 120).setInteractive({ useHandCursor: !0 });
             (zn.on("pointerup", () => {
               if (kilit) return this.toast(m("mode.locked"));
               ((this.secMod = md), V("ui_tik"), modCiz(), md === "demir" && this.tkSec?.includes("sur") && this.tkSec.splice(this.tkSec.indexOf("sur"), 1), this.tkYenile?.());
@@ -16554,7 +16554,7 @@ class _s extends Phaser.Scene {
         let by0 = (0.537 - 0.5) * bim.displayHeight,
           yz = this.add.text(0, by0, G(m("map.play")), { fontFamily: D, fontStyle: "700", fontSize: "32px", color: "#fff1c8" }).setOrigin(0.5).setLetterSpacing(3).setShadow(0, 3, "#2a0505", 6, !0, !0);
         if (yz.width > 440 * 0.6) yz.setScale((440 * 0.6) / yz.width);
-        let bz = this.add.zone(0, by0, 440 * 0.8, bim.displayHeight * 0.55).setInteractive({ useHandCursor: !0 });
+        let bz = this.add.zone(0, by0, 440 * 0.8, Math.max(bim.displayHeight * 0.55, 120)).setInteractive({ useHandCursor: !0 });
         (bz.on("pointerdown", () => bim.setTint(14737632)),
           bz.on("pointerout", () => bim.clearTint()),
           bz.on("pointerup", () => (bim.clearTint(), basla())));
@@ -16641,7 +16641,7 @@ class _s extends Phaser.Scene {
             if (u !== hero) p.setAlpha(acik ? 0.7 : 0.3);
             ic.add(p);
             if (acik) {
-              let zn = this.add.zone(x, y, 96, 96).setInteractive({ useHandCursor: !0 });
+              let zn = this.add.zone(x, y, 110, 110).setInteractive({ useHandCursor: !0 });
               (zn.on("pointerup", () => ((hero = u), V("ui_tik"), ciz())), ic.add(zn));
             }
           });
@@ -17209,7 +17209,7 @@ class _s extends Phaser.Scene {
             if (var_ && kd > 0 && M("emanet_cerceve_" + KADEME_AD[kd])) ic.add(wt(C(this, x, y + 30 - 42, "emanet_cerceve_" + KADEME_AD[kd], 1), 132));
             ic.add(this.add.text(x, y + 30 + 64, var_ ? (takili ? "✦" : "") : "?", { fontFamily: D, fontStyle: "700", fontSize: "24px", color: "#f4dc90" }).setOrigin(0.5));
             ic.add(kutu(this.add.text(x, y + 136, var_ ? m("relic." + k) : m("glory.lockedRelic", { n: EMANET[k] }), { ...z(26, var_ ? "#f4dc90" : "#a39b8a", "800"), align: "center", lineSpacing: -4 }).setOrigin(0.5, 0), 200, 64, 22));
-            let zn = this.add.zone(x, y + 60, 200, 300).setInteractive({ useHandCursor: !0 });
+            let zn = this.add.zone(x, y + 60, 200, 280).setInteractive({ useHandCursor: !0 });
             (zn.on("pointerup", () => {
               if (!var_) return;
               // ilk dokunuş seçer (bilgi ve güçlendirme), seçiliyken dokunmak takar ya da çıkarır
