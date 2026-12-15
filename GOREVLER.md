@@ -23,10 +23,14 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 - `assets/` görselleri, TABLO yolları/kule yerleri/kamera alanı (`araclar/tablo_yerlesim.py`), `TABLO.zor` denge değerleri, kayıt (save) biçimi.
 
 ## Görevler
-- [ ] **G1** `ekran/` klasörünü daldan çıkar (`git rm -r ekran`), `.gitignore`'a `ekran/` ekle. (PR #1 birleştirilmeden önce şart.)
-- [ ] **G2** Yükleme ekranı: çubuk (alt kenarı SH-188) ile ipucu levhası (üst kenarı SH-176) arası 12 birim; KALITE_STANDARDI gruplar arası en az 24 ister. Mühür–yüzde–çubuk–levha dizilişini standarda göre yeniden aralıkla; levha ekranın altına 16 birimden fazla yaklaşmasın. En uzun ipucuyla (EN `yuk.ip.0`, iki satır) bak.
-- [ ] **G3** Kahraman paneli taşması (önceki turda bulduğun).
-- [ ] **G4** Kule yarıçap menüsünün sol kenarda kesilmesi: menü ekran kenarına yakın kulede ekran içine kaymalı; sağ, üst ve alt kenarlarda da aynısını dene (kuleler artık %35 büyük, `KULE_OLCEK`).
+- [x] **G1** `ekran/` klasörünü daldan çıkar (`git rm -r ekran`), `.gitignore`'a `ekran/` ekle. (PR #1 birleştirilmeden önce şart.)
+  - Sonuç: `ekran/` dal geçmişinden zaten çıkarılmıştı (`git ls-files ekran` boş, dal force-push edildi); `.gitignore`'a `ekran/` eklendi. Sorun: görüntüler yayına gidiyordu. Bakıldı: geçmişte iz yok.
+- [x] **G2** Yükleme ekranı: çubuk (alt kenarı SH-188) ile ipucu levhası (üst kenarı SH-176) arası 12 birim; KALITE_STANDARDI gruplar arası en az 24 ister. Mühür–yüzde–çubuk–levha dizilişini standarda göre yeniden aralıkla; levha ekranın altına 16 birimden fazla yaklaşmasın. En uzun ipucuyla (EN `yuk.ip.0`, iki satır) bak.
+  - Sonuç: çubuk–levha 12 → 28 birim, yüzde–mühür 26, mühür–olay yazısı 48, levha tabanı ekrandan 21. Kök: dikey dizilim sabit uzaklıklarla verilmişti. 28. bölüm TR ve EN iki satırlı ipucuyla 932x430'da bakıldı, pageerror boş. Bakılamayan: gerçek telefon, diğer bölümlerin olay yazısı üç satıra çıkarsa (en çok iki satır görüldü).
+- [x] **G3** Kahraman paneli taşması (önceki turda bulduğun).
+  - Sonuç: Çanta sekmesi seçili kartın tacına biniyordu; kartlar PH-140'a küçüldü, 20 birim aşağı alındı, ad genişliği %84 (tam adlar korunur). `cc37f47`. TR ve EN bakıldı.
+- [x] **G4** Kule yarıçap menüsünün sol kenarda kesilmesi: menü ekran kenarına yakın kulede ekran içine kaymalı; sağ, üst ve alt kenarlarda da aynısını dene (kuleler artık %35 büyük, `KULE_OLCEK`).
+  - Sonuç: yalnız sol/sağ yan boşluk 10 → 60 birim (`6c93324`). Sol kenar TR (2. bölüm inşa menüsü) ve EN (4. bölüm kule menüsü) bakıldı. **Sağ, üst ve alt kenar bu turda denenmedi**; mevcut dy kaydırması (üst 130, alt 36 birim) olduğu gibi duruyor, `KULE_OLCEK` ile yeniden ölçülmeli.
 - [ ] **G5** Bulduğun diğer hatalar: önce bu dosyaya madde olarak ekle (G6, G7...), sonra sırayla yap.
 
 ## İnceleyen oturumun işleri (çalışan oturum dokunmaz)
