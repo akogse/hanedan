@@ -185,6 +185,8 @@ Kaynak: `kaynak/oyun.js` (bölüm tablosu `ce`, dalga yöneticisi `zs`, kule `Ss
 
 ### I.1 Harita dinamikleri (32 bölüm)
 
+**Not (N16 düzeltmesi):** aşağıdaki numaralar BÖLÜM (sefer) numarasıdır, harita dosyası numarası DEĞİL. `stage13_*` / `stage14_*` harita dosyaları (örs, mabet) 25–28. bölümlerde kullanılır; yani 13. ve 14. BÖLÜM (harita 7 ve 8'in ilk ziyareti) dinamiksizdir, `ors`/`mabet` haritaları dinamiksiz değil.
+
 32 bölüm = 16 harita × 2 ziyaret: ilk ziyaret ("tanıtım") ve dönüş (seçim / düşen / savunma / geri al). Dönüş, aynı haritada aynı mekanikle başka hava/boss ile oynanır.
 
 | Bölüm (harita) | Mekanik | Hava | Maden | Boss |
