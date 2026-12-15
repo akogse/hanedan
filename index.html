@@ -516,6 +516,10 @@
     kale_zemin_kis: "assets/kale_zemin_kis.webp?v=760760d3",
     kule_zemin: "assets/kule_zemin.webp?v=8bd62cdf",
     kule_zemin_kis: "assets/kule_zemin_kis.webp?v=860f077d",
+    iskele_1: "assets/iskele_1.webp?v=05d43767",
+    iskele_2: "assets/iskele_2.webp?v=81f2e39e",
+    iskele_3: "assets/iskele_3.webp?v=b86a111b",
+    iskele_yuk: "assets/iskele_yuk.webp?v=efcfbc6e",
     bar_cerceve_boss: "assets/bar_cerceve_boss.webp?v=bc868c0e",
     bar_cerceve_dost: "assets/bar_cerceve_dost.webp?v=72f8aac3",
     bar_cerceve_dusman: "assets/bar_cerceve_dusman.webp?v=e9adf7e4",
@@ -7745,22 +7749,26 @@ class Ze extends Phaser.Scene {
   }
   goMenu() {
     if (this.gone) return;
-    // yedek: iOS sekmesi arka plana gidip sahne saati durursa sahne zamanlayıcısı hiç çalışmaz; tarayıcı zamanlayıcısı 1,5 sn sonra geçişi yine yapar
+    // geçiş TEK işlevde: açılışa özel büyük görseller (≈40 MB) her yolda bırakılır, sonra harita açılır.
+    // Yedek yol (iOS sahne saati durursa tarayıcı zamanlayıcısı) önceden bırakmadan geçiyordu: telefonda bellek taşıp sayfa kapanıyordu.
+    // (kahraman portresi bırakılmaz: haritadaki katılım penceresi aynı görseli kullanabiliyor, bırakılırsa portre boş kalıyordu)
     let gecti = !1,
-      yedek = setTimeout(() => !gecti && this.sys.isActive() && (this.intro?.destroy(), this.burst?.destroy(), this.scene.start(Ze.menuScene(), { fade: !0 })), 1500);
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => ((gecti = !0), clearTimeout(yedek)));
-    ((this.gone = !0),
-      (this.leaving = !0),
-      this.cameras.main.fadeOut(220, 0, 0, 0),
-      this.time.delayedCall(230, () => {
+      gec = () => {
+        if (gecti || !this.sys.isActive()) return;
+        gecti = !0;
+        clearTimeout(yedek);
+        // açılış videolarının dokuları (1920x1080, ≈8 MB) video nesnesiyle birlikte gitmiyordu: elle bırakılır
+        let vk = [this.intro, this.burst].map((v) => v?.texture?.key).filter((k) => k && this.textures.exists(k));
         (this.intro?.destroy(), this.burst?.destroy());
-        // açılışa özel büyük görseller harita açılmadan bırakılır (telefon belleği; açılışa dönünce preload yeniden yükler)
-        // (kahraman portresi bırakılmaz: haritadaki katılım penceresi aynı görseli kullanabiliyor, bırakılırsa portre boş kalıyordu)
+        vk.forEach((k) => this.textures.exists(k) && this.textures.remove(k));
         let gk = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo"];
         this.children.list.filter((o) => gk.includes(o.texture?.key)).forEach((o) => o.destroy());
         sayfaBirak(this, gk);
         this.scene.start(Ze.menuScene(), { fade: !0 });
-      }));
+      },
+      yedek = setTimeout(gec, 1500);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => ((gecti = !0), clearTimeout(yedek)));
+    ((this.gone = !0), (this.leaving = !0), this.cameras.main.fadeOut(220, 0, 0, 0), this.time.delayedCall(230, gec));
   }
 }
 var c = {
@@ -10195,7 +10203,12 @@ var EFX = {
 };
 // kahraman eşyaları: her eşyanın her kalitesi ayrı çizim (açılışta değil, çanta/ganimet gerektiğinde yüklenir)
 for (let h of ["aldric", "sarya", "velmora", "thorgar"]) for (let y of ["silah", "zirh", "tilsim"]) for (let b = 0; b < 3; b++) for (let q = 0; q < 3; q++) zt["ganimet_" + h + "_" + y + "_" + b + "_" + q] = "assets/ganimet_" + h + "_" + y + "_" + b + "_" + q + ".webp";
-var AGIR = /^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
+// yalnız savaşta görünen büyük görseller (kule 2./3. seviye, dal ve füzyon çizimleri, büyük kale ve hâlleri ≈126 MB)
+// ve yalnız ilk açılıştaki kimlik kartları (≈18 MB): açılışta yüklenmez; savaş/tanıtım sahnesi açılırken iner, çıkarken bellekten bırakılır.
+// iPhone Safari dünya haritasına geçerken bellek taşıp sayfayı kapatıyordu ("birçok kez sorun oluştu").
+var SAVAS_YALNIZ = /^kule_[a-z]+_[23]$|^kule_[a-z]+_dal_[a-z]+$|^kule_fuzyon_[a-z]+_\d$|^kale_buyuk(_[a-z_]+)?$/;
+var TANITIM_YALNIZ = ["kimlik_commander", "kimlik_exiledHeir", "kimlik_youngRuler"];
+var AGIR = /^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
 for (let k in EFX) et[k] = { url: EFX[k].url, frameWidth: EFX[k].frameWidth, frameHeight: EFX[k].frameHeight, frames: EFX[k].frames, originX: EFX[k].ax, originY: EFX[k].ay, bodyHeight: EFX[k].frameHeight };
 // savaşta gerekmeyen büyük menü ve dünya haritası görselleri savaş boyunca bellekten çıkar (≈160 MB, telefon belleği):
 // ait oldukları sahne açılırken geri yüklenir
@@ -10336,7 +10349,7 @@ function bolumSayfalari(e, t) {
   return [...new Set(i)];
 }
 function da(e) {
-  for (let t in zt) if (!AGIR.test(t)) e.load.image(t, zt[t]);
+  for (let t in zt) if (!AGIR.test(t) && !SAVAS_YALNIZ.test(t)) e.load.image(t, zt[t]);
   // savaş haritalarının canlı video maskeleri açılışta değil, o bölüm açılırken yüklenir (18 maske ≈ 36 MB bellek)
   for (let t in Rt) Rt[t].mask && !/^harita_(stage\d+|kizilay)_canli$/.test(t) && e.load.image(t + "_maske", Rt[t].mask);
 }
@@ -10392,7 +10405,8 @@ function Se(e, t, s) {
 function ua(e) {
   let t = e.make.graphics({ x: 0, y: 0 }, !1);
   for (let s of Js()) {
-    if (e.textures.exists(s.key)) continue;
+    // savaşta inen gerçek çizimin yerine yedek çizim üretilmesin (anahtar dolu görünür, asıl görsel hiç yüklenmezdi)
+    if (e.textures.exists(s.key) || (SAVAS_YALNIZ.test(s.key) && zt[s.key])) continue;
     (t.clear(), s.draw(new rt(t), s.w, s.h), t.generateTexture(s.key, s.w, s.h));
   }
   if (!e.textures.exists("harita_zemin_cim"))
@@ -11269,7 +11283,8 @@ class ms extends Phaser.Scene {
     super("Intro");
   }
   preload() {
-    geriYukle(this, ["harita_cag1"]);
+    geriYukle(this, ["harita_cag1", ...TANITIM_YALNIZ]);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sayfaBirak(this, TANITIM_YALNIZ));
   }
   create(e) {
     if ((Ge(this), e?.fade)) this.cameras.main.fadeIn(900, 0, 0, 0);
@@ -19108,12 +19123,15 @@ class Ss {
     // N18: iskele görselleri (iskele_1/2/3 = yeni kurulumda şantiye, iskele_yuk = yükseltmede ön yarım iskele) varsa kullanılır; yoksa soluk kule + halka yedeği
     this.insaIskele(p);
     if (this.insaIlk && M("iskele_1")) (sp.setAlpha(0), this.harman?.setVisible(!1));
+    else if (!this.insaIlk && M("iskele_yuk")) sp.setAlpha(1).clearTint();
     else (sp.setAlpha(0.42 + 0.38 * p).setTint(0xcdbfa6), this.harman?.setAlpha(0.42 + 0.38 * p));
+    g.clear();
+    // süre, savaşın çizilmiş bar çerçevesiyle gösterilir (drawBars); halka yalnız bar görselleri yoksa yedek
+    if (M("bar_cerceve_dost") && M("bar_dolgu_altin")) return;
     let rx = 78 * KULE_OLCEK,
       ry = rx * 0.46,
       cx = this.x,
       cy = this.y + 24;
-    g.clear();
     g.lineStyle(9, 0x241a10, 0.7).strokeEllipse(cx, cy, rx * 2, ry * 2);
     if (p > 0.01) {
       g.lineStyle(7, 0xffd27a, 0.95).beginPath();
@@ -19128,19 +19146,48 @@ class Ss {
   // N18: aşama değişimi TEK yerde. Yeni kurulumda p<1/3 → iskele_1, <2/3 → iskele_2, sonra iskele_3; yükseltmede kulenin önüne iskele_yuk.
   // Görsel tabanı 1024x1024 tuvalde ≈760 px geniş, alt kenarın 60 px üstünde (notlar/chatgpt_iskele_istegi.md): kule zemin elipsine oturtulur.
   insaIskele(p) {
-    let k = this.insaIlk ? "iskele_" + (p < 1 / 3 ? 1 : p < 2 / 3 ? 2 : 3) : "iskele_yuk";
-    if (!M(k) || !this.s.textures.exists(k)) return this.insaImg?.setVisible(!1);
-    let W = (xt[this.artKey()]?.w ?? 175) * 1.02 * KULE_OLCEK * 1.35;
-    this.insaImg ??= this.s.add.image(this.x, this.y + 24, k);
-    this.insaImg.setTexture(k).setVisible(!0).setOrigin(0.5, 0.77).setPosition(this.x, this.y + 24).setScale(W / 760).setDepth(this.insaIlk ? this.y + 22 : this.y + 40);
+    let yeni = this.insaIlk,
+      a = yeni ? Math.min(2, Math.floor(p * 3)) : -1,
+      k = yeni ? "iskele_" + (a + 1) : "iskele_yuk",
+      S = this.s;
+    if (!M(k) || !S.textures.exists(k)) return (this.insaImg?.setVisible(!1), this.insaAlt?.setVisible(!1));
+    // assets/iskele_*.webp: 570x498, taban elipsi tuvalin tam genişliği, merkezi y %71,5. Her kulede AYNI boy (kulenin kendi taş tabanı kadar), kuleden kuleye değişmez
+    let sc = (175 * KULE_OLCEK * 0.98) / 570,
+      x = this.x,
+      y = this.y + 24,
+      kur = (o, key, d) => (o ?? S.add.image(x, y, key)).setTexture(key).setOrigin(0.5, 0.715).setPosition(x, y).setScale(sc).setDepth(d).setVisible(!0);
+    if (!yeni) return void (this.insaImg = kur(this.insaImg, k, this.y + 40));
+    // kademeli yükselme: bir önceki aşama altta tam durur, yeni aşama aşağıdan yukarı açılarak üstüne biner
+    if (a > 0) this.insaAlt = kur(this.insaAlt, "iskele_" + a, this.y + 21.9);
+    else this.insaAlt?.setVisible(!1);
+    this.insaImg = kur(this.insaImg, k, this.y + 22);
+    let ust = [172, 61, 5][a],
+      alt = a ? 498 : 225, // 1. aşamada taban baştan görünür, duvar yükselir
+      q = Math.min(1, Math.max(0, (p * 3 - a) / 0.8)),
+      yc = Math.round(alt - (alt - ust) * (1 - (1 - q) * (1 - q)));
+    this.insaImg.setCrop(0, yc, 570, 498 - yc);
+    if (this.insaA !== a) {
+      this.insaA = a;
+      S.fx?.dust?.(x + (Math.random() - 0.5) * 40, y + 6);
+      S.tweens.add({ targets: this.insaImg, scaleY: sc * 1.04, duration: 90, yoyo: !0 });
+      a && S.sfx?.("build");
+    }
   }
   insaBitir() {
     this.insaT = 0;
     this.insaGr?.destroy();
     this.insaGr = null;
-    this.insaImg?.destroy();
-    this.insaImg = null;
-    if (this.sprite?.active) (this.sprite.setAlpha(1).clearTint(), this.harmanla(0));
+    // iskele bir anda kaybolmaz: kule belirirken çeyrek saniyede söner (yeni kurulumda kule de aynı sürede görünür olur)
+    let isk = [this.insaImg, this.insaAlt].filter(Boolean),
+      ilk = this.insaIlk && isk.length;
+    if (isk.length) this.s.tweens.add({ targets: isk, alpha: 0, duration: 260, onComplete: () => isk.forEach((o) => o.destroy()) });
+    this.insaImg = this.insaAlt = null;
+    this.insaA = void 0;
+    if (this.sprite?.active) {
+      (this.sprite.clearTint(), this.harmanla(0));
+      if (ilk) (this.sprite.setAlpha(0), this.s.tweens.add({ targets: this.sprite, alpha: 1, duration: 260 }));
+      else this.sprite.setAlpha(1);
+    }
     this.s.fx.buildImpact(this.x, this.y + 22);
     this.s.sfx?.("upgrade");
     if (this.insaIlk && this.def.id === "barracks" && !this.soldiers.length) this.spawnSoldiers();
@@ -20015,7 +20062,7 @@ class Ss {
     return !1;
   }
   destroy() {
-    (this.sprite.off("animationcomplete"), this.sprite.destroy(), this.harman?.destroy(), this.insaGr?.destroy(), this.insaImg?.destroy());
+    (this.sprite.off("animationcomplete"), this.sprite.destroy(), this.harman?.destroy(), this.insaGr?.destroy(), this.insaImg?.destroy(), this.insaAlt?.destroy());
     for (let z of this.zemin ?? []) z.destroy();
     for (let e of this.soldiers) {
       if (e.engaged && e.engaged.blockedBy === e) e.engaged.blockedBy = null;
@@ -21018,7 +21065,7 @@ class Rs extends Phaser.Scene {
       let hk0 = haritaKucuk(e);
       if (zt[hk0] && !this.textures.exists(hk0)) this.load.image(hk0, zt[hk0]);
     }
-    this.yuklenen = [...bolumSayfalari(e, t), ...Object.keys(EFX), ...kuleOnYuk(e)];
+    this.yuklenen = [...bolumSayfalari(e, t), ...Object.keys(EFX), ...kuleOnYuk(e), ...Object.keys(zt).filter((k) => SAVAS_YALNIZ.test(k))];
     let s = this.yuklenen.filter((n) => !this.textures.exists(n));
     for (let n of s)
       if (n in et) {
@@ -23766,8 +23813,8 @@ class Rs extends Phaser.Scene {
           else ob.barIz = Math.max(r, ob.barIz - dt * 0.55);
         }
         let iz = ob?.barIz ?? r,
-          ck = { dusman: "bar_cerceve_dusman", elit: "bar_cerceve_elit", boss: "bar_cerceve_boss", kahraman: "bar_cerceve_dost", asker: "bar_cerceve_dost" }[tur],
-          dk = { dusman: "bar_dolgu_kirmizi", elit: "bar_dolgu_kirmizi", boss: "bar_dolgu_altin", kahraman: "bar_dolgu_yesil", asker: "bar_dolgu_yesil" }[tur],
+          ck = { dusman: "bar_cerceve_dusman", elit: "bar_cerceve_elit", boss: "bar_cerceve_boss", kahraman: "bar_cerceve_dost", asker: "bar_cerceve_dost", insa: "bar_cerceve_dost" }[tur],
+          dk = { dusman: "bar_dolgu_kirmizi", elit: "bar_dolgu_kirmizi", boss: "bar_dolgu_altin", kahraman: "bar_dolgu_yesil", asker: "bar_dolgu_yesil", insa: "bar_dolgu_altin" }[tur],
           resimli = M(ck) && M(dk);
         if (resimli) {
           // çizilmiş çerçeve ve dolgu: dolgu canla kırpılır, çerçeve en üstte; iz ve nabız grafikle altta/üstte
@@ -23817,6 +23864,12 @@ class Rs extends Phaser.Scene {
         }
         if (o && o > 0) (e.fillStyle(10477823, 0.95), yr(x0, a - 7, i * Math.min(1, o), 5, 2.5), e.fillStyle(16777215, 0.4), yr(x0 + 1, a - 7, i * Math.min(1, o) - 2, 2, 1));
       };
+    // inşa/yükseltme süresi: oyunun can barlarıyla aynı çizilmiş çerçeve ve altın dolgu (iskelenin ya da kulenin hemen üstünde)
+    for (let T of this.towers ?? []) {
+      if (!T || !(T.insaT > 0) || !T.sprite?.active) continue;
+      let ust = T.insaIlk && T.insaImg?.visible ? T.y - 104 : T.sprite.getBounds().y - 14;
+      t(T.x, ust, 84, 1 - T.insaT / T.insaSure, 16765562, 0, null, "insa");
+    }
     for (let s of this.enemies) {
       if (!s.alive) continue;
       let a = s.y - (s.boss ? 178 : s.def.id === "wolf" ? 100 : 132) * s.scale;
