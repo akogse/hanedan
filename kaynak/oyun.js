@@ -22254,7 +22254,9 @@ class Rs extends Phaser.Scene {
   }
   // kahramanı sürükleyerek yönlendirme: parmağın bıraktığı yere yürür; sürerken kahramandan parmağa altın iz ve hedef halkası
   kahramanIz(x, y) {
-    let g = (this.kahramanIzG ??= this.add.graphics().setDepth(4450)),
+    // sahne yeniden başlayınca (ikinci savaş) eski çizim nesnesi yok edilmiş olur: iz ve hedef halkası görünmez kalıyordu (G24)
+    if (!this.kahramanIzG || this.kahramanIzG.scene !== this) this.kahramanIzG = this.add.graphics().setDepth(4450);
+    let g = this.kahramanIzG,
       h = this.hero;
     g.clear();
     if (x === void 0) return void g.setVisible(!1);
