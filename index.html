@@ -21077,7 +21077,7 @@ class Rs extends Phaser.Scene {
       let hk0 = haritaKucuk(e);
       if (zt[hk0] && !this.textures.exists(hk0)) this.load.image(hk0, zt[hk0]);
     }
-    this.yuklenen = [...bolumSayfalari(e, t), ...Object.keys(EFX), ...kuleOnYuk(e), ...Object.keys(zt).filter((k) => SAVAS_YALNIZ.test(k))];
+    this.yuklenen = [...bolumSayfalari(e, t), ...Object.keys(EFX), ...kuleOnYuk(e), ...Object.keys(zt).filter((k) => SAVAS_YALNIZ.test(k) && !(/^kale_buyuk_(gece|kis|firtina)$/.test(k) && k !== "kale_buyuk_" + kaleHavasi(e)))];
     let s = this.yuklenen.filter((n) => !this.textures.exists(n));
     for (let n of s)
       if (n in et) {
