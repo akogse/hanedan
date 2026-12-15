@@ -7639,7 +7639,8 @@ class Ze extends Phaser.Scene {
       t.once("error", () => this.flashOut()),
       t.play(!1)?.catch?.(() => this.flashOut()),
       this.time.delayedCall(1200, () => !this.gone && !(t.getCurrentTime() > 0.04) && (a.remove(), this.flashOut())),
-      this.time.delayedCall(9000, () => this.goMenu()));
+      this.time.delayedCall(9000, () => this.goMenu()),
+      setTimeout(() => this.sys.isActive() && this.goMenu(), 10000));
   }
   pickUrl(e) {
     if (!e?.length) return null;
@@ -7655,6 +7656,10 @@ class Ze extends Phaser.Scene {
   }
   goMenu() {
     if (this.gone) return;
+    // yedek: iOS sekmesi arka plana gidip sahne saati durursa sahne zamanlayıcısı hiç çalışmaz; tarayıcı zamanlayıcısı 1,5 sn sonra geçişi yine yapar
+    let gecti = !1,
+      yedek = setTimeout(() => !gecti && this.sys.isActive() && (this.intro?.destroy(), this.burst?.destroy(), this.scene.start(Ze.menuScene(), { fade: !0 })), 1500);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => ((gecti = !0), clearTimeout(yedek)));
     ((this.gone = !0),
       (this.leaving = !0),
       this.cameras.main.fadeOut(220, 0, 0, 0),
@@ -21579,6 +21584,35 @@ class Rs extends Phaser.Scene {
           .setAngle(-18);
         this.tweens.add({ targets: n, alpha: 0.28, duration: 5000 + i() * 4000, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
       }
+      return;
+    }
+    // yağmur ve düşen taneler (kar, kül, yaprak): tek parçacık yayıcısı. Eskiden her damla ayrı resim + iki tween'di ve her
+    // düşüşte yok edilip yeniden yaratılıyordu (fırtınada saniyede ~150 nesne): telefon işlemcisinde kasma (G22, 16. bölüm 4x yavaşta 21 FPS).
+    // Görünüm aynı: aynı doku, renk, sayı, hız, açı ve saydamlık; nesneler havuzdan gelir.
+    if ((s === "rain" || s === "fall") && this.add.particles) {
+      let yg = s === "rain",
+        L0 = yg ? 700 : 7000,
+        L1 = yg ? 1000 : 12000,
+        Lo = (L0 + L1) / 2,
+        dy = ue + 80,
+        o = yg ? 0.9 : e === "kivilcim" ? 1.6 : 0.36,
+        p = yg ? 0.45 : 0.75,
+        em = this.add.particles(0, 0, e, {
+          x: { min: -200, max: re + 200 },
+          y: -40,
+          lifespan: { min: L0, max: L1 },
+          speedY: { min: (dy / L1) * 1000, max: (dy / L0) * 1000 },
+          speedX: yg ? { min: (-160 / L1) * 1000, max: (-160 / L0) * 1000 } : { min: (120 / L1) * 1000, max: (320 / L0) * 1000 },
+          scale: { min: o * 0.6, max: o * 1.2 },
+          rotate: yg ? 14 : { start: 0, end: 360, random: !0 },
+          alpha: { start: p, end: p * 0.8 },
+          tint: a,
+          frequency: Lo / t,
+          quantity: 1,
+          maxAliveParticles: Math.ceil(t * 1.3),
+        }).setDepth(4420);
+      // açılışta ekran boş başlamasın: yağmur zaten dolu gelir
+      if (t > 1) em.fastForward?.(L1, 50); // (kül fırtınası tek tek ekler: o yukarıdan başlasın)
       return;
     }
     let r = (n) => {
