@@ -46,3 +46,11 @@ Her ekran, her efekt ve her denge değişikliği bu standarda göre teslim edili
 ## 7. Teslim
 - Her değişen ekran TR ve EN, en kısa ve en uzun içerikle 932×430'da görüntülenir ve gerçekten bakılır.
 - Sayfa hatası yok; `node --check kaynak/oyun.js` temiz; derleme temiz.
+
+## Bellek ve düşük donanım (16 Ara, kullanıcının isteği: "çok daha düşük işlemcili telefonlarda da açılacak")
+Hedef cihaz: en zayıf desteklenen telefon (iPhone 8 / SE 2 sınıfı, 2–3 GB RAM; Android 3 GB RAM, orta-alt işlemci).
+- **Bellek bütçesi (Phaser doku toplamı, w×h×4):** açılış ≤ 200 MB, dünya haritası ≤ 250 MB, savaş ≤ 350 MB. Aşan teslim edilmez.
+- Her sahne yalnız kendi görsellerini yükler, çıkarken bırakır. Açılışta "hepsini yükle" yok.
+- Açılış → harita → savaş → harita döngüsü 3 kez: bellek her turda aynı yere iner (sızıntı yok).
+- Kasma ölçümü 6x CPU yavaşlatmada da yapılır (4x yetmez); p99 kare ≤ 50 ms hedef.
+- Yeni görsel eklerken: ekrandaki en büyük boyundan büyük çözünürlük yok; dokunun bellekteki MB'ı teslim notuna yazılır.
