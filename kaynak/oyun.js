@@ -14404,7 +14404,7 @@ class _s extends Phaser.Scene {
       }
       t.add(kutu(this.add.text(RX, y + 162, m("kat." + h), { ...z(34, "#efe6d0", "700"), fontStyle: "italic 700", lineSpacing: 6, wordWrap: { width: RW, useAdvancedWrap: !0 } }), RW, 250, 26));
       let ps = m(def.passiveKey);
-      t.add(kutu(this.add.text(RX, y + 430, ps, { ...z(26, "#9fd0ff", "800"), wordWrap: { width: RW, useAdvancedWrap: !0 } }), RW, 80, 22));
+      t.add(kutu(this.add.text(RX, y + 425, ps, { ...z(30, "#9fd0ff", "800"), wordWrap: { width: RW, useAdvancedWrap: !0 } }), RW, 90, 22));
       t.add(
         F(this, RX + RW / 2, PH / 2 - 86, 380, 90, m("kat.dugme"), () => {
           (this.closeModal(), this.time.delayedCall(500, () => this.katilimKontrol()));
@@ -15519,7 +15519,7 @@ class _s extends Phaser.Scene {
     // 3. zafer: Taç Ağacı (artık harcanacak birkaç puan var)
     else if (!r.z3 && y(3)) ((anahtar = "z3"), (sira = [{ kim: "thorgar", metin: m("rh.z1.1"), hedef: alt(1) }]));
     // 4. zafer: günlük meydan okuma
-    else if (!r.z4 && y(4)) ((anahtar = "z4"), (sira = [{ kim: "sarya", metin: m("rh.z1.2"), hedef: () => ({ x: T - Be - 140, y: w - 560, w: 190, h: 250 }) }]));
+    else if (!r.z4 && y(4)) ((anahtar = "z4"), (sira = [{ kim: "sarya", metin: m("rh.z1.2"), hedef: () => ({ x: T - Be - SUTUN_X, y: sutunY(1) + 10, w: 190, h: 250 }) }]));
     // 5. zafer: beş yıldız ve zorluklar
     else if (!r.z5 && y(5)) ((anahtar = "z5"), (sira = [{ kim: "aldric", metin: m("rh.z3.0"), hedef: dugum(1) }]));
     // 6. zafer: Şan Salonu (emanetler, başarımlar)
