@@ -17472,7 +17472,7 @@ class _s extends Phaser.Scene {
         }
         t.add(d0);
       });
-      t.add(this.add.text(0, -PH / 2 + 182, m(sekme === "sefer" ? "etk.alt.sefer" : "etk.alt"), { ...z(30, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5));
+      t.add(this.add.text(0, -PH / 2 + 206, m(sekme === "sefer" ? "etk.alt.sefer" : "etk.alt"), { ...z(30, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5));
       let KW = 430,
         KH = 540,
         kartCiz = (i, o) => {
