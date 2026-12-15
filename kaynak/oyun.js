@@ -21984,7 +21984,7 @@ class Rs extends Phaser.Scene {
         }
         if (this.drag.active && this.drag.kahraman && this.drag.moved) {
           let w = this.cameras.main.getWorldPoint(e.x, e.y);
-          (this.kahramanIz(), this.hero.alive && this.hero.moveTo(Phaser.Math.Clamp(w.x, 40, re - 40), Phaser.Math.Clamp(w.y, 60, ue - 30)), this.setState("idle"));
+          (this.kahramanIz(), this.kahramanGonder(w.x, w.y), this.setState("idle"));
           this.drag.active = !1;
           return;
         }
@@ -22026,7 +22026,7 @@ class Rs extends Phaser.Scene {
         this.setState("idle");
         return;
       }
-      (this.hero.moveTo(Phaser.Math.Clamp(e, 40, re - 40), Phaser.Math.Clamp(t, 60, ue - 30)), this.setState("idle"));
+      (this.kahramanGonder(e, t), this.setState("idle"));
       return;
     }
     if (this.kahramanaDokundu(e, t)) {
@@ -22049,6 +22049,23 @@ class Rs extends Phaser.Scene {
     let h = this.hero;
     return !!h?.alive && (Math.hypot(e - h.x, (t - (h.y - 60)) * 0.8) < 135 || Math.hypot(e - h.x, (t - h.y) * 1.6) < 120);
   }
+  // kahramanın gideceği yer: yola yakınsa (160 birim) yolun üstüne kayar; kahraman düşmanın geçtiği yerde durur
+  yolaYapis(x, y) {
+    let en = null;
+    for (let P of this.paths) {
+      let q = P.nearest(x, y);
+      if (!en || q.dist < en.dist) en = { dist: q.dist, P, d: q.d };
+    }
+    if (en && en.dist < 160 && en.d > 40) {
+      let a = en.P.at(en.d);
+      return { x: a.x, y: a.y };
+    }
+    return { x, y };
+  }
+  kahramanGonder(x, y) {
+    let q = this.yolaYapis(Phaser.Math.Clamp(x, 40, re - 40), Phaser.Math.Clamp(y, 60, ue - 30));
+    this.hero.alive && this.hero.moveTo(q.x, q.y);
+  }
   // kahramanı sürükleyerek yönlendirme: parmağın bıraktığı yere yürür; sürerken kahramandan parmağa altın iz ve hedef halkası
   kahramanIz(x, y) {
     let g = (this.kahramanIzG ??= this.add.graphics().setDepth(4450)),
@@ -22056,6 +22073,7 @@ class Rs extends Phaser.Scene {
     g.clear();
     if (x === void 0) return void g.setVisible(!1);
     g.setVisible(!0);
+    ({ x, y } = this.yolaYapis(x, y));
     let dx = x - h.x,
       dy = y - (h.y - 10),
       L = Math.hypot(dx, dy),
@@ -23823,10 +23841,44 @@ class Os extends Phaser.Scene {
       i.add(this.add.circle(-6, -8, 9, 16777215, 0.08)),
       i.add(this.add.text(0, 1, String(a), { fontFamily: D, fontStyle: "700", fontSize: "28px", color: "#ffe6a0", stroke: "#120c04", strokeThickness: 4 }).setOrigin(0.5)),
       (this.heroDead = this.add.text(t, s, "", Z(44)).setOrigin(0.5).setVisible(!1)),
+      // portreden haritaya sürükle-bırak: kahraman bırakılan yere gider (kahramanın kendisini bulup tutmak gerekmez)
       this.add
         .zone(t, s, 170, 170)
         .setInteractive({ useHandCursor: !0 })
+        .on("pointerdown", (pt) => {
+          if (!this.b.hero.alive || this.b.ended) return;
+          this.portreSurukle = { x: pt.x, y: pt.y, aktif: !1 };
+          let B = this.b,
+            dunya = (q) => B.cameras.main.getWorldPoint(q.x, q.y),
+            hareket = (q) => {
+              let S = this.portreSurukle;
+              if (!S || !q.isDown) return;
+              if (!S.aktif && Math.hypot(q.x - S.x, q.y - S.y) > 30) ((S.aktif = !0), B.closeMenu(), B.setState("heroMove"));
+              if (S.aktif) {
+                let wp = dunya(q);
+                B.kahramanIz(Phaser.Math.Clamp(wp.x, 40, re - 40), Phaser.Math.Clamp(wp.y, 60, ue - 30));
+              }
+            },
+            birak = (q) => {
+              this.input.off("pointermove", hareket);
+              this.input.off("pointerup", birak);
+              let S = this.portreSurukle;
+              if (S?.aktif) {
+                B.kahramanIz();
+                // menünün (portre, büyüler, alt çubuk) üstünde bırakılırsa vazgeçilir
+                if (!this.isOverUI(q)) {
+                  let wp = dunya(q);
+                  B.kahramanGonder(wp.x, wp.y);
+                }
+                B.setState("idle");
+                this.time.delayedCall(0, () => (this.portreSurukle = null));
+              }
+            };
+          (this.input.on("pointermove", hareket), this.input.on("pointerup", birak));
+        })
         .on("pointerup", () => {
+          if (this.portreSurukle?.aktif) return;
+          this.portreSurukle = null;
           if (!this.b.hero.alive) return;
           if (
             (this.b.closeMenu(),
