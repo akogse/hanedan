@@ -10576,6 +10576,8 @@ function basHarf(t) {
     kucuk = /^(to|of|the|and|a|an|in|on|for|at|or|by|vs)$/i;
   return s.replace(/(^|[\s(])([^\s(]+)/g, (h, on, k, i) => {
     if (!tr && i > 0 && kucuk.test(k)) return on + k.toLowerCase();
+    // Türkçede soru eki ayrı yazılır ve küçük kalır: "Silinsin mi?"
+    if (tr && i > 0 && /^(mi|mı|mu|mü)[?!.,]*$/i.test(k)) return on + k.toLocaleLowerCase("tr");
     let ilk = k[0];
     return on + (tr ? (ilk === "i" ? "İ" : ilk === "ı" ? "I" : ilk.toLocaleUpperCase("tr")) : ilk.toUpperCase()) + k.slice(1);
   });
