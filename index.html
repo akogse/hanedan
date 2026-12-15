@@ -10255,18 +10255,23 @@ function kuleOnYuk(e, arka) {
   if (KULE_ONYUK !== 1 && !arka) return [];
   let ust = e.sonsuz ? Math.max(1, ...ce.filter((c) => (P().bestStars[c.id] ?? 0) > 0).map((c) => c.id + 1)) : e.id,
     k = [];
-  for (let t of Object.keys(oe)) if (oe[t].implemented && oe[t].unlockStage <= ust && di[t]) k.push(...kuleSayfalari(di[t] + "_1"));
+  // mod 2'de GPU belleği için yalnız ilk 2 tür (gözcü, kışla ≈ 40 MB) önyüklenir; diğer türler oyuncu menüde o kuleyi seçince (önizleme dokunuşu) arka planda iner.
+  // Hepsini önyüklemek bölüm 16/32'de ≈242 MB doku tutuyordu (G28c ölçümü).
+  for (let t of Object.keys(oe).filter((t) => oe[t].implemented && oe[t].unlockStage <= ust && di[t]).slice(0, KULE_ONYUK_TUR)) k.push(...kuleSayfalari(di[t] + "_1"));
   return k;
 }
 // G28a (mod 2): kule sayfaları tek tek, sırayla: fetch → createImageBitmap (webp çözme ana iş parçacığı dışında) → addSpriteSheet.
 // Hata olursa sayfa eski yoldan (sayfaIste) ihtiyaç anında yüklenir; bölüm bitince "kule_" dokuları zaten toptan atılır.
+var KULE_ONYUK_TUR = 2; // arka plan önyüklemesinde bölüm başında inen kule türü sayısı (kalanı önizlemede)
 var KULE_Q = { kuyruk: [], calisiyor: false };
 function kuleArkaIste(sc, keys, oncelik, korun) {
   for (let k of keys) {
     if (!(k in et) || sc.textures.exists(k) || YUKLENIYOR.has(k)) continue;
     YUKLENIYOR.add(k);
     if (korun) (sc.kuleYuk = sc.kuleYuk ?? []).push(k);
-    oncelik ? KULE_Q.kuyruk.unshift([sc, k]) : KULE_Q.kuyruk.push([sc, k]);
+    // sıradaki seviye ön yüklemesi (korun, öncelikli değil) seyrek: 400 ms; oyuncunun beklediği sayfa 150 ms
+    let ara = oncelik || !korun ? 150 : 400;
+    oncelik ? KULE_Q.kuyruk.unshift([sc, k, ara]) : KULE_Q.kuyruk.push([sc, k, ara]);
   }
   kuleKuyrukIsle();
 }
@@ -10274,7 +10279,7 @@ async function kuleKuyrukIsle() {
   if (KULE_Q.calisiyor) return;
   KULE_Q.calisiyor = true;
   while (KULE_Q.kuyruk.length) {
-    let [sc, k] = KULE_Q.kuyruk.shift(),
+    let [sc, k, ara] = KULE_Q.kuyruk.shift(),
       r = et[k];
     try {
       if (sc.sys?.isActive() || sc.sys?.isPaused()) {
@@ -10286,7 +10291,7 @@ async function kuleKuyrukIsle() {
       }
     } catch (x) {}
     YUKLENIYOR.delete(k);
-    await new Promise((res) => setTimeout(res, 150));
+    await new Promise((res) => setTimeout(res, ara));
   }
   KULE_Q.calisiyor = false;
 }
@@ -19099,7 +19104,10 @@ class Ss {
     let sp = this.sprite,
       g = this.insaGr;
     if (!sp?.active || !g) return;
-    sp.setAlpha(0.42 + 0.38 * p).setTint(0xcdbfa6);
+    // N18: iskele görselleri (iskele_1/2/3 = yeni kurulumda şantiye, iskele_yuk = yükseltmede ön yarım iskele) varsa kullanılır; yoksa soluk kule + halka yedeği
+    this.insaIskele(p);
+    if (this.insaIlk && M("iskele_1")) (sp.setAlpha(0), this.harman?.setVisible(!1));
+    else (sp.setAlpha(0.42 + 0.38 * p).setTint(0xcdbfa6), this.harman?.setAlpha(0.42 + 0.38 * p));
     let rx = 78 * KULE_OLCEK,
       ry = rx * 0.46,
       cx = this.x,
@@ -19116,10 +19124,21 @@ class Ss {
       g.strokePath();
     }
   }
+  // N18: aşama değişimi TEK yerde. Yeni kurulumda p<1/3 → iskele_1, <2/3 → iskele_2, sonra iskele_3; yükseltmede kulenin önüne iskele_yuk.
+  // Görsel tabanı 1024x1024 tuvalde ≈760 px geniş, alt kenarın 60 px üstünde (notlar/chatgpt_iskele_istegi.md): kule zemin elipsine oturtulur.
+  insaIskele(p) {
+    let k = this.insaIlk ? "iskele_" + (p < 1 / 3 ? 1 : p < 2 / 3 ? 2 : 3) : "iskele_yuk";
+    if (!M(k) || !this.s.textures.exists(k)) return this.insaImg?.setVisible(!1);
+    let W = (xt[this.artKey()]?.w ?? 175) * 1.02 * KULE_OLCEK * 1.35;
+    this.insaImg ??= this.s.add.image(this.x, this.y + 24, k);
+    this.insaImg.setTexture(k).setVisible(!0).setOrigin(0.5, 0.77).setPosition(this.x, this.y + 24).setScale(W / 760).setDepth(this.insaIlk ? this.y + 22 : this.y + 40);
+  }
   insaBitir() {
     this.insaT = 0;
     this.insaGr?.destroy();
     this.insaGr = null;
+    this.insaImg?.destroy();
+    this.insaImg = null;
     if (this.sprite?.active) (this.sprite.setAlpha(1).clearTint(), this.harmanla(0));
     this.s.fx.buildImpact(this.x, this.y + 22);
     this.s.sfx?.("upgrade");
@@ -19995,7 +20014,7 @@ class Ss {
     return !1;
   }
   destroy() {
-    (this.sprite.off("animationcomplete"), this.sprite.destroy(), this.harman?.destroy(), this.insaGr?.destroy());
+    (this.sprite.off("animationcomplete"), this.sprite.destroy(), this.harman?.destroy(), this.insaGr?.destroy(), this.insaImg?.destroy());
     for (let z of this.zemin ?? []) z.destroy();
     for (let e of this.soldiers) {
       if (e.engaged && e.engaged.blockedBy === e) e.engaged.blockedBy = null;
@@ -22439,6 +22458,8 @@ class Rs extends Phaser.Scene {
       t)
     )
       (this.showRange(s.x, s.y, oe[t].levels[0].range), this.events.emit("towerPreview", t));
+    // G28c: seçilen (önizlenen) kulenin seviye-1 sayfaları arka planda öne alınır; onay dokunuşuna kadar inip çözülür
+    if (t && KULE_ONYUK === 2) kuleArkaIste(this, kuleSayfalari(di[t] + "_1"), !0, !0);
     this.events.emit("buildMenu", e);
   }
   openTowerMenu(e, t = !1) {
