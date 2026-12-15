@@ -12896,6 +12896,19 @@ function tabloBul(e) {
   return e ? TABLO[haritaTam(e)] ?? null : null;
 }
 // tek tablonun kendi ışığı (alacakaranlık resmine gece kalesi düşmesin): kale ve kule yeri renklerini o belirler
+// Kule zeminleri komşu yuvanın zeminine değmesin: iki yuva arasındaki elips-uzaklığı kadar genişlik verilir.
+// Yuva konumları DEĞİŞMEZ; yalnız zemin (toprak/taş halka) çizimi komşuya girmeyecek boyuta kısılır.
+// w0: istenen genişlik, oran: yükseklik/genişlik, minK: en çok bu kadar küçülür (0..1). Dönen: 0..1 çarpan.
+function zeminSigdir(spots, x, y, w0, oran, minK) {
+  let en = w0;
+  for (const q of spots || []) {
+    const dx = Math.abs(q.x - x),
+      dy = Math.abs(q.y - y);
+    if (dx < 1 && dy < 1) continue;
+    en = Math.min(en, Math.hypot(dx, dy / oran) * 0.99);
+  }
+  return Math.max(minK ?? 0, Math.min(1, en / w0));
+}
 function kaleHavasi(e) {
   return e.tablo && "kaleHava" in e.tablo ? e.tablo.kaleHava : e.hava;
 }
@@ -18950,7 +18963,9 @@ class Ss {
       kis = e.stage?.hava === "kis",
       zk = kis && M("kule_zemin_kis") ? "kule_zemin_kis" : M("kule_zemin") ? "kule_zemin" : null;
     this.zemin = [];
-    if (zk) this.zemin.push(e.add.image(x, y, zk).setDisplaySize(W * 1.35, W * 0.62).setDepth(D - 0.2));
+    // komşu yuvanın zeminine girmesin (kule 1,35 büyütüldü, yuvalar 177–200 birim arayla)
+    const sg = zeminSigdir(e.stage?.buildSpots, this.x, this.y, W * 1.35, 0.62 / 1.35, 0.35);
+    if (zk) this.zemin.push(e.add.image(x, y, zk).setDisplaySize(W * 1.35 * sg, W * 0.62 * sg).setDepth(D - 0.2));
     if (!e.textures.exists("golge_yumusak")) {
       let c = e.textures.createCanvas("golge_yumusak", 128, 128),
         x2 = c.getContext(),
@@ -18958,7 +18973,7 @@ class Ss {
       (gr.addColorStop(0, "rgba(8,6,4,1)"), gr.addColorStop(0.45, "rgba(8,6,4,0.75)"), gr.addColorStop(1, "rgba(8,6,4,0)"), (x2.fillStyle = gr), x2.fillRect(0, 0, 128, 128), c.refresh());
     }
     for (let [g, h, a] of [[1.12, 0.38, 0.42], [0.7, 0.22, 0.38]])
-      this.zemin.push(e.add.image(x, y - 2, "golge_yumusak").setDisplaySize(W * g, W * h).setAlpha(a).setDepth(D));
+      this.zemin.push(e.add.image(x, y - 2, "golge_yumusak").setDisplaySize(W * g * sg, W * h * sg).setAlpha(a).setDepth(D));
   }
   get lv() {
     return this.branch ? DAL[this.branch] : this.def.levels[this.level - 1];
@@ -21356,7 +21371,10 @@ class Rs extends Phaser.Scene {
           y.destroy();
           let kh = kaleHavasi(e),
             kz = kh === "kis" && M("kule_zemin_kis") ? "kule_zemin_kis" : "kule_zemin";
-          y = this.add.image(g.x, g.y + 24, kz).setDisplaySize(230, 106).setDepth(g.y - 40);
+          {
+            let zk = zeminSigdir(e.buildSpots, g.x, g.y, 230, 106 / 230, 0.6);
+            y = this.add.image(g.x, g.y + 24, kz).setDisplaySize(230 * zk, 106 * zk).setDepth(g.y - 40);
+          }
           if (kh) y.setTint({ gece: 9478336, kis: 14214384, firtina: 10135712 }[kh] ?? 16777215);
         }
         if (e.mineSpots.includes(p)) y.setTint(16766080).setAlpha(s && !TB ? 0 : 1);
