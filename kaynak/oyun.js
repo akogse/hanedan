@@ -11309,7 +11309,7 @@ class ms extends Phaser.Scene {
           .setOrigin(0.5, 0),
       ));
     // yazılabilir alan işareti: alanın sağında kalem
-    this.layer.add(this.add.text(T / 2 + 410, 545, "\u270E", z(40, "#d9b25a", "800")).setOrigin(0.5).setAlpha(0.85));
+    this.layer.add(this.add.text(T / 2 + 392, 545, "\u270E", z(40, "#d9b25a", "800")).setOrigin(0.5).setAlpha(0.85));
     let t = document.createElement("input");
     ((t.id = "nameInput"),
       (t.type = "text"),
@@ -11323,9 +11323,14 @@ class ms extends Phaser.Scene {
       ((t.style.top = a.top + a.height * (545 / w) + "px"),
         (t.style.left = a.left + a.width / 2 + "px"),
         (t.style.boxSizing = "border-box"),
-        (t.style.width = (a.width * 740) / T + "px"),
+        (t.style.width = (a.width * 720) / T + "px"),
         (t.style.fontSize = Math.max(16, a.height * 0.045) + "px"));
     };
+    // geniş harfler (W, M) 18 karakterden önce alanı doldurur: yazı küçültülmez, alana sığmayan son harfler yazılmaz (kırpılmaz)
+    t.addEventListener("input", () => {
+      let v = t.value;
+      while (v.length && t.scrollWidth > t.clientWidth) ((v = v.slice(0, -1)), (t.value = v));
+    });
     (s(),
       window.addEventListener("resize", s),
       this.events.once("stepDone", () => window.removeEventListener("resize", s)),
