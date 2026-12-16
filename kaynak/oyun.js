@@ -7472,10 +7472,10 @@ class Ze extends Phaser.Scene {
   preload() {
     geriYukle(this, ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf"]);
     // video oynatılamazsa (iPhone düşük güç modu vb.) gösterilecek son kare
-    zt.acilis_logo && this.load.image("acilis_logo", zt.acilis_logo);
+    geriYukle(this, ["acilis_logo"]);
     // ana ekranda dönen oyuncunun kahramanı boy boy durur (ağır görsel: önceden yüklenmez)
     let hk = "kh_tam_" + (P().hero ?? "aldric");
-    P().identity && zt[hk] && !this.textures.exists(hk) && this.load.image(hk, zt[hk]);
+    P().identity && geriYukle(this, [hk]);
   }
   create(d) {
     (Ge(this),
@@ -7486,7 +7486,6 @@ class Ze extends Phaser.Scene {
       (this.stage = this.add.container(T / 2, w / 2)),
       (this.burst = void 0));
     let e = this.pickUrl(_e.gecis);
-    if (e) fetch(e).catch(() => null);
     // dil değişince ana ekran videosuz, doğrudan bekleme hâlinde yeniden kurulur
     if (d?.bekle) {
       let lk = this.textures.exists("logo_seffaf") ? "logo_seffaf" : this.textures.exists("acilis_logo") ? "acilis_logo" : null;
@@ -7606,7 +7605,7 @@ class Ze extends Phaser.Scene {
       (c.setSize(130, 150).setInteractive({ useHandCursor: !0 }), c.on("pointerup", () => !this.leaving && (V("ui_tik"), cb())));
       return gir(c);
     };
-    kucuk(T - Be - 90, "ikon_bilgi", m("opening.bilgi"), () => this.anaBilgiPenceresi());
+    kucuk(T - Be - 90, "ikon_bilgi", m("opening.bilgi"), () => (ARKA.hazir ? this.anaBilgiPenceresi() : arkaBekle(() => this.sys.isActive() && this.anaBilgiPenceresi())));
     kucuk(T - Be - 230, "ikon_dil", (Ue() === "tr" ? "English" : "Türkçe"), () => {
       let yeni = Ue() === "tr" ? "en" : "tr";
       (it(yeni), (P().lang = yeni), j(), this.scene.restart({ bekle: !0 }));
@@ -7735,6 +7734,7 @@ class Ze extends Phaser.Scene {
     (e.setScale(w / s), e.setSize(t, s));
   }
   toWaiting(hemen) {
+    arkaBaslat(this);
     if (this.waiting || this.leaving) return;
     this.waiting = !0;
     this.anaSahne(hemen);
@@ -7874,8 +7874,31 @@ class Ze extends Phaser.Scene {
   flashOut() {
     (this.cameras.main.flash(500, 255, 220, 150), this.time.delayedCall(450, () => this.goMenu()));
   }
+  // N45: oyuncu görseller inmeden devam ederse yükleme çubuğu ve ipucu gösterilir, hazır olunca geçilir
+  arkaCubuk() {
+    arkaBaslat(this);
+    if (this.cubuk?.scene === this) return;
+    let W = 720,
+      g = this.add.graphics().setDepth(901),
+      zemin = this.add.rectangle(T / 2, w * 0.86, W + 120, 150, 0, 0.62).setDepth(900),
+      yazi = this.add.text(T / 2, w * 0.86 - 28, "", z(30, "#efe3c4", "700")).setOrigin(0.5).setDepth(901),
+      ciz = () => {
+        g.clear();
+        g.fillStyle(2760986, 1).fillRoundedRect(T / 2 - W / 2, w * 0.86 + 10, W, 10, 5);
+        g.fillStyle(13081150, 1).fillRoundedRect(T / 2 - W / 2, w * 0.86 + 10, Math.max(10, W * ARKA.oran), 10, 5);
+        yazi.setText(Math.round(ARKA.oran * 100) + "%");
+      };
+    this.cubuk = zemin;
+    let t = this.time.addEvent({ delay: 200, loop: !0, callback: ciz });
+    ciz();
+    arkaBekle(() => {
+      if (!this.sys.isActive() || this.cubuk !== zemin) return;
+      (t.remove(), g.destroy(), zemin.destroy(), yazi.destroy(), (this.cubuk = null), this.goMenu());
+    });
+  }
   goMenu() {
     if (this.gone) return;
+    if (!ARKA.hazir) return void this.arkaCubuk();
     // geçiş TEK işlevde: açılışa özel büyük görseller (≈40 MB) her yolda bırakılır, sonra harita açılır.
     // Yedek yol (iOS sahne saati durursa tarayıcı zamanlayıcısı) önceden bırakmadan geçiyordu: telefonda bellek taşıp sayfa kapanıyordu.
     // (kahraman portresi bırakılmaz: haritadaki katılım penceresi aynı görseli kullanabiliyor, bırakılırsa portre boş kalıyordu)
@@ -10563,8 +10586,16 @@ var KTX_YAMA = (() => {
   };
   return !0;
 })();
+// N46: TEK YÜKLEME KAPISI. Her görsel sahnenin kuyruğuna buradan girer (sayfa mı tek görsel mi burada belli olur).
+// KTX2 / webp seçimi ve kırpma, yükleyiciye takılı yamalardadır (KIRP_YAMA, KTX_YAMA); kule arka plan yolu (kuleArkaIste)
+// aynı ktxEkle / kirpEkle işlevlerini kullanır. Bekleyen-tamamlanan takibi ve geri çağrı için sayfaIste.
+function kuyrukla(e, k, url) {
+  let r = et[k];
+  if (r) e.load.spritesheet(k, r.url, { frameWidth: r.frameWidth, frameHeight: r.frameHeight, endFrame: r.frames - 1 });
+  else if ((url ??= zt[k])) e.load.image(k, url);
+}
 function geriYukle(e, t) {
-  for (let k of t) zt[k] && !e.textures.exists(k) && e.load.image(k, zt[k]);
+  for (let k of t) !e.textures.exists(k) && kuyrukla(e, k);
 }
 // başka bir sahnede yüklenmekte olan anahtarlar (Map, Battle, Hud aynı ganimet görselini aynı anda isteyince
 // ikinci yükleme "Texture key already in use" uyarısı veriyordu): ikinci sahne kuyruğa eklemez, ilkinin bitmesini bekler
@@ -10589,11 +10620,7 @@ function sayfaIste(e, t, s) {
     (e.load.once("filecomplete-spritesheet-" + i, bit), e.load.once("filecomplete-image-" + i, bit), e.load.once("loaderror", (f) => f?.key === i && bit()));
   }
   e.load.once("complete", () => a.forEach((i) => YUKLENIYOR.delete(i)));
-  for (let i of a)
-    if (i in et) {
-      let r = et[i];
-      e.load.spritesheet(i, r.url, { frameWidth: r.frameWidth, frameHeight: r.frameHeight, endFrame: r.frames - 1 });
-    } else if (zt[i]) e.load.image(i, zt[i]);
+  for (let i of a) kuyrukla(e, i);
   // başka sahnede yüklenmekte olan da varsa geri çağrı hepsi gelince (yeniden sorulur)
   if (s) e.load.once("complete", bek.length ? () => sayfaIste(e, t, s) : s);
   e.load.isLoading() || e.load.start();
@@ -10705,10 +10732,50 @@ function bolumSayfalari(e, t) {
   if (GENIS_ACIK && zt["harita_genis" + (e.harita ?? e.id)]) i.push(...(GENIS_ON[e.harita ?? e.id] ?? []), "sis_seridi", "bulut_golgesi", "isik_huzmesi");
   return [...new Set(i)];
 }
-function da(e) {
-  for (let t in zt) if (!AGIR.test(t) && !SAVAS_YALNIZ.test(t)) e.load.image(t, zt[t]);
+// N45: ilk açılış iki aşamalı. Boot yalnız açılış ekranının görsellerini indirir (≈1,6 MB); geri kalanı "Arka" sahnesi
+// öncelik sırasıyla indirir: (1) harita ve tanıtımın kullandıkları, (2) kalan görseller, (3) sesler. Haritaya / tanıtıma
+// geçiş görseller tamamlanmadan yapılmaz (eksik görsel ya da yedek çizim olmaz); yedek çizimler set bittikten sonra üretilir.
+var ACILIS_SETI = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo", "ana_kuzgun", "ana_kurdele", "ikon_bilgi", "ikon_dil", "dugme_ana", "kivilcim"];
+var ARKA = { hazir: !1, oran: 0, bekleyen: [] };
+function arkaBekle(cb) {
+  ARKA.hazir ? cb() : ARKA.bekleyen.push(cb);
+}
+// arka plan, açılış videosu ve menü bandı kullanırken başlamaz: ana ekran beklemeye geçince (ya da en geç 20 sn'de) başlar
+function arkaBaslat(e) {
+  if (ARKA.basladi || ARKA.hazir) return;
+  ((ARKA.basladi = !0), e.scene.launch("Arka"));
+}
+function arkaListesi() {
+  let once = /^(harita|dunya|map|ikon|panel|dugme|sus|hud|kimlik|kh_|konusma|brf|mini)/,
+    l = Object.keys(zt).filter((t) => !AGIR.test(t) && !SAVAS_YALNIZ.test(t)).map((t) => [t, zt[t]]);
   // savaş haritalarının canlı video maskeleri açılışta değil, o bölüm açılırken yüklenir (18 maske ≈ 36 MB bellek)
-  for (let t in Rt) Rt[t].mask && !/^harita_(stage\d+|kizilay)_canli$/.test(t) && e.load.image(t + "_maske", Rt[t].mask);
+  for (let t in Rt) Rt[t].mask && !/^harita_(stage\d+|kizilay)_canli$/.test(t) && l.push([t + "_maske", Rt[t].mask]);
+  return l.sort((a, b) => once.test(b[0]) - once.test(a[0]));
+}
+class Ark extends Phaser.Scene {
+  constructor() {
+    super("Arka");
+  }
+  preload() {
+    this.eksik = arkaListesi().filter(([k]) => !this.textures.exists(k));
+    for (let [k, u] of this.eksik) kuyrukla(this, k, u);
+    this.load.on("progress", (v) => (ARKA.oran = v));
+  }
+  create() {
+    // inemeyen kaldıysa (ağ koptu) aralıklı yeniden dener; kalıcı olarak bulunamayan dosya oyunu sonsuza dek bekletmez
+    let kalan = this.eksik.filter(([k]) => !this.textures.exists(k));
+    if (kalan.length && (!navigator.onLine || (this.deneme = (this.deneme ?? 0) + 1) < 6)) return void this.time.delayedCall(3000, () => this.scene.restart());
+    ARKA.hazir = !0;
+    ua(this);
+    for (let cb of ARKA.bekleyen.splice(0)) cb();
+    // videolar en son: sesler bittikten sonra bütün olarak önbelleğe alınır
+    this.load.once("complete", () => {
+      try {
+        (videoHazirla(videoSec(_e.giris)), videoHazirla(videoSec(_e.gecis)));
+      } catch {}
+    });
+    (Fs(this), this.load.start());
+  }
 }
 function ha(e) {
   return Rt[e] ?? null;
@@ -10775,7 +10842,7 @@ function ua(e) {
   let t = e.make.graphics({ x: 0, y: 0 }, !1);
   for (let s of Js()) {
     // savaşta inen gerçek çizimin yerine yedek çizim üretilmesin (anahtar dolu görünür, asıl görsel hiç yüklenmezdi)
-    if (e.textures.exists(s.key) || (SAVAS_YALNIZ.test(s.key) && zt[s.key])) continue;
+    if (e.textures.exists(s.key) || (zt[s.key] && (SAVAS_YALNIZ.test(s.key) || !ARKA.hazir))) continue;
     (t.clear(), s.draw(new rt(t), s.w, s.h), t.generateTexture(s.key, s.w, s.h));
   }
   if (!e.textures.exists("harita_zemin_cim"))
@@ -10886,20 +10953,16 @@ class ls extends Phaser.Scene {
         this.tweens.add({ targets: l, alpha: 1, duration: 700 });
       }),
       o(0),
-      this.load.on("progress", o),
-      da(this),
-      Fs(this));
+      this.load.on("progress", o));
+    geriYukle(this, ACILIS_SETI);
   }
   async create() {
     (ua(this), Ys(this.game));
-    try {
-      (videoHazirla(videoSec(_e.giris)), videoHazirla(videoSec(_e.gecis)));
-    } catch {}
     let e = Us();
     (seferKur(), it(e.lang),
       await Ua(),
       this.cameras.main.fadeOut(250, 11, 9, 7),
-      this.time.delayedCall(260, () => this.scene.start(Ze.available() ? "Opening" : Ze.menuScene(), { fade: !0 })));
+      this.time.delayedCall(260, () => (Ze.available() ? this.scene.start("Opening", { fade: !0 }) : (arkaBaslat(this), arkaBekle(() => this.scene.start(Ze.menuScene(), { fade: !0 }))))));
   }
 }
 async function Ua() {
@@ -18174,7 +18237,7 @@ class _s extends Phaser.Scene {
         this.tweens.add({ targets: a, alpha: 1, duration: 250 });
       };
       if (this.textures.exists(arka)) kur();
-      else (this.load.image(arka, zt[arka]), this.load.once("filecomplete-image-" + arka, kur), this.load.isLoading() || this.load.start());
+      else (kuyrukla(this, arka), this.load.once("filecomplete-image-" + arka, kur), this.load.isLoading() || this.load.start());
     }
     t.add(this.add.zone(0, 0, PW, PH).setInteractive());
     return { t, PW, PH };
@@ -21439,23 +21502,19 @@ class Rs extends Phaser.Scene {
     // yükleme ekranının arkasındaki harita önizlemesi her şeyden önce iner
     {
       let hk0 = haritaKucuk(e);
-      if (zt[hk0] && !this.textures.exists(hk0)) this.load.image(hk0, zt[hk0]);
+      geriYukle(this, [hk0]);
     }
     this.yuklenen = savasDosyalari(e, t, !!this.init0.resume);
     // N31: inemeyen görsel olursa savaş başlamaz (create'te beklenir)
     this.yukHata = [];
     this.load.off("loaderror", this.yukHataTut, this).on("loaderror", this.yukHataTut, this);
     let s = this.yuklenen.filter((n) => !this.textures.exists(n));
-    for (let n of s)
-      if (n in et) {
-        let o = et[n];
-        this.load.spritesheet(n, o.url, { frameWidth: o.frameWidth, frameHeight: o.frameHeight, endFrame: o.frames - 1 });
-      } else this.load.image(n, zt[n]);
+    for (let n of s) kuyrukla(this, n);
     {
       let ck = e.kizilay ? "harita_kizilay_canli" : "harita_stage" + (e.harita ?? e.id) + "_canli";
-      if (!tabloBul(e) && Rt[ck]?.mask && !this.textures.exists(ck + "_maske")) this.load.image(ck + "_maske", Rt[ck].mask);
+      if (!tabloBul(e) && Rt[ck]?.mask && !this.textures.exists(ck + "_maske")) kuyrukla(this, ck + "_maske", Rt[ck].mask);
       let tv = tabloVideo(tabloBul(e));
-      if (tv && !this.textures.exists(tv.key)) this.load.image(tv.key, tv.mask);
+      if (tv && !this.textures.exists(tv.key)) kuyrukla(this, tv.key, tv.mask);
       // video arkada şimdiden inmeye başlar
       tv && videoHazirla(tv.video);
     }
@@ -23278,7 +23337,7 @@ class Rs extends Phaser.Scene {
       }
     }
     let eksik = [...new Set(g)].filter((k) => zt[k] && !this.textures.exists(k));
-    for (let k of eksik) (this.load.image(k, zt[k]), this.yuklenen.includes(k) || this.yuklenen.push(k));
+    for (let k of eksik) (kuyrukla(this, k), this.yuklenen.includes(k) || this.yuklenen.push(k));
     if (eksik.length && !this.load.isLoading()) this.load.start();
     return eksik;
   }
@@ -26740,7 +26799,7 @@ var Cs = new Phaser.Game({
   render: { antialias: !0, roundPixels: !1, mipmapFilter: "LINEAR_MIPMAP_LINEAR", powerPreference: "high-performance" },
   fps: { target: 60, smoothStep: !0 },
   audio: { disableWebAudio: !1 },
-  scene: [ls, Ze, ms, _s, Rs, Os],
+  scene: [ls, Ze, ms, _s, Rs, Os, Ark],
 });
 Oa(Cs);
 window.__game = Cs;
