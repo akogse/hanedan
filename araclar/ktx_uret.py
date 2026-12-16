@@ -1,5 +1,5 @@
 """N38: animasyon sayfalarını (assets/anim_* ve assets/kl/anim_*) KTX2'ye kodlar. Actions'ta çalışır (BASISU ortam değişkeni).
-kullanım: python araclar/ktx_uret.py kule=0.25,dusman=0.25,boss=0.25,kahraman=0.25,diger=0.25
+kullanım: python araclar/ktx_uret.py kule=1,dusman=1,boss=1,kahraman=1,diger=1
 çıktı: cikti/assets/ktx/...  Ardından depoya kopyalanıp araclar/ktx_tablo.py çalıştırılır."""
 import glob, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -14,17 +14,20 @@ def tur(ad):
 if __name__ == '__main__':
     rdo = dict(p.split('=') for p in sys.argv[1].split(','))
     tablo = kirp_tablosu()
-    liste = sorted(glob.glob('assets/anim_*.webp') + glob.glob('assets/kl/anim_*.webp'))
+    # asıl sayfalar yayınlanmayan kaynak-gorseller dalında (KAYNAK: o dalın çalışma dizini)
+    kok = os.environ.get('KAYNAK', '.')
+    liste = sorted(f.replace(os.sep, '/') for d in ('assets/anim_*.webp', 'assets/kl/anim_*.webp') for f in glob.glob(d, root_dir=kok))
+    assert liste, 'kaynak sayfa yok: ' + kok
     def kodla(yol):
-        yol = yol.replace(os.sep, '/')
+        dosya = os.path.join(kok, yol)
         ad = os.path.splitext(os.path.basename(yol))[0]
         alt = 'kl/' if yol.startswith('assets/kl/') else ''
         png = 'hazir/%s%s.png' % (alt, ad); cik = 'cikti/assets/ktx/' + alt
         os.makedirs('hazir/' + alt, exist_ok=True); os.makedirs(cik, exist_ok=True)
-        hazirla(yol, tablo).save(png)
+        hazirla(dosya, tablo, yol).save(png)
         subprocess.run([os.environ['BASISU'], '-ktx2', '-uastc', '-uastc_rdo_l', rdo.get(tur(ad), rdo['diger']), '-no_multithreading',
                         png, '-output_path', cik], check=True, stdout=subprocess.DEVNULL)
-        return os.path.getsize(yol), os.path.getsize(cik + ad + '.ktx2')
+        return os.path.getsize(dosya), os.path.getsize(cik + ad + '.ktx2')
     with ThreadPoolExecutor(os.cpu_count()) as h:
         boy = list(h.map(kodla, liste))
     ozet = '%d sayfa, webp %.0f MB -> ktx2 %.0f MB' % (len(boy), sum(a for a, _ in boy) / 1048576, sum(b for _, b in boy) / 1048576)

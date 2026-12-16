@@ -5,7 +5,7 @@ on:
     inputs:
       rdo:
         description: "kategori=RDO listesi"
-        default: "kule=0.25,dusman=0.25,boss=0.25,kahraman=0.25,diger=0.25"
+        default: "kule=1,dusman=1,boss=1,kahraman=1,diger=1"
 permissions:
   contents: write
 jobs:
@@ -13,6 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: kaynak-gorseller
+          path: gorseller
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -29,6 +33,7 @@ jobs:
       - name: Kodla (tüm sayfalar)
         env:
           RDO: ${{ inputs.rdo }}
+          KAYNAK: gorseller
         run: |
           set -euo pipefail
           pip install pillow

@@ -13,10 +13,11 @@ def kirp_tablosu():
     s = open('kaynak/oyun.js', encoding='utf-8').read()
     return json.loads(re.search(r'// KIRP-BAS[^\n]*\nvar KIRP = (.*?);\n// KIRP-SON', s, re.S).group(1))
 
-def hazirla(yol, tablo):
+def hazirla(yol, tablo, anahtar=None):
     """oyundaki KIRP_YAMA ile aynı paketleme + ön-çarpılmış alfa"""
     im = Image.open(yol).convert('RGBA')
-    k = tablo.get(yol)
+    anahtar = anahtar or yol
+    k = tablo.get(anahtar)
     if k:
         fw, fh, gen, W, H, d = k
         n, sutun = len(d) // 4, im.width // fw
