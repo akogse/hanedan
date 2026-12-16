@@ -25,6 +25,7 @@ jobs:
       - name: Yatay ekran ve tam ekran
         run: |
           sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
+          sed -i 's#</application>#<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/></application>#' android/app/src/main/AndroidManifest.xml
       - name: APK
         working-directory: android
         run: ./gradlew assembleDebug

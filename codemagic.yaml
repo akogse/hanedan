@@ -12,6 +12,8 @@ workflows:
         - app_store_connect
       vars:
         BUNDLE_ID: com.dynastysiege
+        # AdMob uygulama kimligi: simdilik Google'in DENEME kimligi; yayindan once gercegiyle degistirilecek
+        ADMOB_APP_ID: ca-app-pub-3940256099942544~1458002511
       node: 22
       xcode: latest
       cocoapods: default
@@ -40,6 +42,10 @@ workflows:
           done
           $PB -c "Delete :UIViewControllerBasedStatusBarAppearance" $P || true
           $PB -c "Add :UIViewControllerBasedStatusBarAppearance bool false" $P
+          $PB -c "Delete :GADApplicationIdentifier" $P || true
+          $PB -c "Add :GADApplicationIdentifier string $ADMOB_APP_ID" $P
+          $PB -c "Delete :NSUserTrackingUsageDescription" $P || true
+          $PB -c "Add :NSUserTrackingUsageDescription string This identifier is used to show you more relevant ads." $P
           # App Store simgesinde saydamlik olamaz: JPEG'e gidip gelerek duzlestirilir
           sips -s format jpeg -s formatOptions best simge_1024.png --out /tmp/simge.jpg
           sips -s format png /tmp/simge.jpg --out ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
@@ -74,6 +80,8 @@ workflows:
     environment:
       android_signing:
         - hanedan_keystore
+      vars:
+        ADMOB_APP_ID: ca-app-pub-3940256099942544~3347511713
       node: 22
       java: 21
     scripts:
@@ -86,6 +94,8 @@ workflows:
           npx cap add android
           npx cap sync android
           sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
+          # AdMob kimligi manifestte yoksa uygulama acilista kapanir
+          sed -i "s#</application>#<meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB_APP_ID\"/></application>#" android/app/src/main/AndroidManifest.xml
           sed -i "s/versionCode [0-9]*/versionCode $PROJECT_BUILD_NUMBER/; s/versionName \"[^\"]*\"/versionName \"1.0\"/" android/app/build.gradle
       - name: AAB ve imza
         script: |

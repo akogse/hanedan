@@ -5339,6 +5339,13 @@ var $t = {
   "mg.reklamsizIc": "Bölüm arası reklamlar kalkar. Hemen 1.000 elmas.",
   "mg.muhur": "Aylık Mühür",
   "mg.muhurIc": "Hemen 300 elmas, 30 gün her gün 150.",
+  "mg.abone": "Abonelik etkin",
+  "mg.geriYukle": "Satın alımları geri yükle",
+  "mg.geriTamam": "Satın alımlar geri yüklendi",
+  "mg.aboneMetni": "Aylık Mühür aylık aboneliktir ({f} / ay). Dönem bitmeden en az 24 saat önce iptal edilmezse kendiliğinden yenilenir; mağaza hesabı ayarlarından yönetilir ve iptal edilir.",
+  "mg.kosullar": "Kullanım Şartları",
+  "mg.gizlilik": "Gizlilik",
+  "mg.abonelikYonet": "Aboneliği yönet",
   "mg.muhurKalan": "Mühür etkin · {n} gün kaldı",
   "mg.muhurGunluk": "Aylık Mühür: +{n} elmas",
   "mg.alindi": "Etkin",
@@ -6644,6 +6651,13 @@ var Ls = {
   "mg.reklamsizIc": "No ads between stages. 1,000 diamonds now.",
   "mg.muhur": "Monthly Seal",
   "mg.muhurIc": "300 diamonds now, 150 a day for 30 days.",
+  "mg.abone": "Subscription active",
+  "mg.geriYukle": "Restore purchases",
+  "mg.geriTamam": "Purchases restored",
+  "mg.aboneMetni": "Monthly Seal is a monthly subscription ({f} / month). It renews automatically unless cancelled at least 24 hours before the period ends; manage or cancel it in your store account settings.",
+  "mg.kosullar": "Terms of Use",
+  "mg.gizlilik": "Privacy",
+  "mg.abonelikYonet": "Manage subscription",
   "mg.muhurKalan": "Seal active · {n} days left",
   "mg.muhurGunluk": "Monthly Seal: +{n} diamonds",
   "mg.alindi": "Active",
@@ -13666,7 +13680,140 @@ var KALESIZ_HARITA = !0,
   KOPRU_AYAK = [0.115, 0.915],
   KALE_KAPI = [0.3, 0.77];
 // mağaza sürümünde gerçek ödeme bağlanınca false
-var DEMO_ODEME = !0;
+var DEMO_ODEME = !0; // yalnız WEB demosu; uygulamada (Capacitor) her zaman gerçek mağaza kullanılır
+// ---- Uygulama içi satın alma (cordova-plugin-purchase; sunucu yok, kayıtlar cihazda doğrulanır) ----
+var Odeme = (() => {
+  let hazir = !1,
+    bekleyen = {};
+  let uygulama = () => !!window.Capacitor?.isNativePlatform?.(),
+    kimlik = (k) => "com.dynastysiege." + k,
+    anahtar = (id) => String(id).replace("com.dynastysiege.", ""),
+    store = () => window.CdvPurchase?.store,
+    plat = () => (window.Capacitor.getPlatform() === "ios" ? window.CdvPurchase.Platform.APPLE_APPSTORE : window.CdvPurchase.Platform.GOOGLE_PLAY),
+    urun = (k) => store()?.get(kimlik(k), plat()),
+    sonuc = (k, ok) => {
+      let f = bekleyen[k];
+      (delete bekleyen[k], f && f(ok));
+    };
+  // abonelik durumu mağazanın cihazdaki kaydından; kayda yazılır ki çevrimdışı açılışta da geçerli kalsın
+  let aboneBak = () => {
+    if (!hazir) return;
+    let t = P(),
+      var_ = !!store().owned(kimlik("muhur"));
+    if (!var_ && !navigator.onLine) return;
+    ((t.magaza ??= {}).muhurAbone = var_), j();
+  };
+  let onaylandi = (tx) => {
+    for (let u of tx.products ?? []) {
+      let k = anahtar(u.id);
+      if (!MAGAZA[k]) continue;
+      // önce ödül kayda yazılır, sonra işlem kapatılır: arada uygulama kapanırsa mağaza işlemi yeniden gönderir
+      magazaTeslim(k, tx.transactionId);
+      sonuc(k, !0);
+    }
+    tx.finish();
+  };
+  return {
+    uygulama,
+    async baslat() {
+      if (!uygulama() || !store() || hazir) return;
+      let { ProductType: T_ } = window.CdvPurchase,
+        tur = { p1: T_.CONSUMABLE, p2: T_.CONSUMABLE, p3: T_.CONSUMABLE, p4: T_.CONSUMABLE, baslangic: T_.NON_CONSUMABLE, reklamsiz: T_.NON_CONSUMABLE, muhur: T_.PAID_SUBSCRIPTION };
+      store().register(Object.keys(tur).map((k) => ({ id: kimlik(k), type: tur[k], platform: plat() })));
+      store().when().approved(onaylandi).receiptUpdated(aboneBak).productUpdated(aboneBak);
+      store().error((e) => console.warn("odeme", e.code, e.message));
+      await store().initialize([plat()]);
+      ((hazir = !0), aboneBak());
+    },
+    // mağazanın yerel para birimindeki fiyatı; henüz gelmediyse null
+    fiyat: (k) => (uygulama() ? (urun(k)?.pricing?.price ?? null) : null),
+    satinAl(k) {
+      let teklif = urun(k)?.getOffer();
+      if (!hazir || !teklif) return Promise.reject(Error("magaza hazir degil"));
+      return new Promise((coz, red) => {
+        bekleyen[k] = coz;
+        teklif.order().then((h) => {
+          if (!h) return;
+          delete bekleyen[k];
+          h.code === window.CdvPurchase.ErrorCode.PAYMENT_CANCELLED ? coz(!1) : red(h);
+        }, red);
+      });
+    },
+    async geriYukle() {
+      if (!hazir) throw Error("magaza hazir degil");
+      let h = await store().restorePurchases();
+      if (h) throw h;
+      aboneBak();
+    },
+    yonet: () => store()?.manageSubscriptions?.(plat()),
+  };
+})();
+// satın alınanın kayda işlenmesi (web demosu ve mağaza ortak). Aynı işlem iki kez ödül vermez.
+function magazaTeslim(k, islem) {
+  let d = MAGAZA[k],
+    t = P(),
+    kay = (t.magaza ??= {}),
+    alim = (kay.alim ??= []);
+  if (islem && alim.some((q) => q.i === islem)) return !1;
+  // tek seferlikler ve abonelik yenilemeleri: peşin ödül yalnız ilk alışta
+  let once = (k === "baslangic" && kay.baslangic) || (k === "reklamsiz" && kay.reklamsiz) || (k === "muhur" && Odeme.uygulama() && alim.some((q) => q.k === "muhur"));
+  alim.push({ k, t: Date.now(), ...(islem ? { i: islem } : {}) });
+  once || ((t.diamonds += d.elmas ?? 0), (t.treasure += d.hazine ?? 0));
+  if (k === "baslangic") kay.baslangic = !0;
+  if (k === "reklamsiz") kay.reklamsiz = !0;
+  if (k === "muhur") Odeme.uygulama() ? ((kay.muhurAbone = !0), once || (kay.muhurSon = gunTarih())) : ((kay.muhurBas = gunTarih()), (kay.muhurSon = gunTarih()));
+  return (j(), !once);
+}
+// ---- Reklam (AdMob) köprüsü: yalnız uygulamada; web'de 5 sn'lik demo ekranları kalır ----
+// DİKKAT: aşağıdakiler Google'ın DENEME reklam kimlikleri; yayından önce gerçek birimlerle değiştirilip deneme: !1 yapılacak
+var REKLAM_KIMLIK = {
+  deneme: !0,
+  ios: { odullu: "ca-app-pub-3940256099942544/1712485313", gecis: "ca-app-pub-3940256099942544/4411468910" },
+  android: { odullu: "ca-app-pub-3940256099942544/5224354917", gecis: "ca-app-pub-3940256099942544/1033173712" },
+};
+async function reklamBaslat() {
+  let A = window.Capacitor?.isNativePlatform?.() && window.Capacitor.Plugins?.AdMob;
+  if (!A) return;
+  let kisisel = !0;
+  await A.initialize();
+  try {
+    // önce AB onay formu, sonra iOS izleme izni
+    let o = await A.requestConsentInfo();
+    if (o.isConsentFormAvailable && o.status === "REQUIRED") await A.showConsentForm();
+    if (window.Capacitor.getPlatform() === "ios") {
+      if ((await A.trackingAuthorizationStatus()).status === "notDetermined") await A.requestTrackingAuthorization();
+      kisisel = (await A.trackingAuthorizationStatus()).status === "authorized";
+    }
+  } catch (e) {
+    ((kisisel = !1), console.warn("reklam izni", e?.message));
+  }
+  let id = REKLAM_KIMLIK[window.Capacitor.getPlatform()],
+    secenek = (adId) => ({ adId, isTesting: REKLAM_KIMLIK.deneme, npa: !kisisel }),
+    goster = async (hazirla, ac, olaylar) => {
+      let tut = [],
+        odul = !1;
+      try {
+        await A[hazirla.ad](secenek(hazirla.id));
+        await new Promise((coz, red) => {
+          Promise.all([
+            olaylar.odul && A.addListener(olaylar.odul, () => (odul = !0)),
+            A.addListener(olaylar.kapandi, coz),
+            A.addListener(olaylar.acilamadi, red),
+          ]).then((l) => ((tut = l.filter(Boolean)), A[ac]().catch(red)), red);
+        });
+      } finally {
+        for (let l of tut) l.remove();
+      }
+      return odul;
+    };
+  window.HanedanReklam = {
+    odullu: () => goster({ ad: "prepareRewardVideoAd", id: id.odullu }, "showRewardVideoAd", { odul: "onRewardedVideoAdReward", kapandi: "onRewardedVideoAdDismissed", acilamadi: "onRewardedVideoAdFailedToShow" }),
+    gecis: () => goster({ ad: "prepareInterstitial", id: id.gecis }, "showInterstitial", { kapandi: "interstitialAdDismissed", acilamadi: "interstitialAdFailedToShow" }).catch(() => {}),
+  };
+}
+// eklentiler "deviceready" ile gelir
+window.Capacitor?.isNativePlatform?.() &&
+  document.addEventListener("deviceready", () => (Odeme.baslat().catch((e) => console.warn("odeme", e?.message)), reklamBaslat().catch((e) => console.warn("reklam", e?.message))), { once: !0 });
 var SURUM = "0.9.0";
 var KURAL_YASAK = { kislasiz: ["barracks"], oksuz: ["archer", "eagle"] };
 var GUNLUK_KURAL = ["kitlik", "akin", "elit", "cam", "kislasiz", "oksuz", "devler"];
@@ -17433,7 +17580,7 @@ class _s extends Phaser.Scene {
             (yb.on("pointerup", () => (ganimetOzYenile(g, i) ? (V("muhur"), this.plakaYenile?.(), ciz()) : this.toast(m("emanet.elmasYok", { n: ganimetOzBedel(g, !0) - (P().diamonds ?? 0) })))), ic.add(yb));
           });
           // mağaza kuralı: elmasla (dolaylı olarak parayla) yapılan rastgele yenilemenin olasılıkları oyuncuya gösterilir
-          if (g.oz.length) {
+          if (g.oz.length || g.oz.length <= g.q) {
             let n = Math.max(1, GANIMET_HAVUZ[g.h].filter((t) => t !== ganimetAnaTur(g) && !g.oz.slice(1).some((o) => o.t === t)).length),
               ol = this.add.text(RX0 + RW - 6, DY + 100 + g.oz.length * 40, "ⓘ " + m("gan.olasilik"), z(24, "#9fd0ff", "800")).setOrigin(1, 0).setInteractive({ useHandCursor: !0 });
             (ol.on("pointerup", () => (V("ui_tik"), this.toast(m("gan.olasilikIc", { n, p: Math.round((100 / n) * 10) / 10 })))), ic.add(ol));
@@ -18132,7 +18279,7 @@ class _s extends Phaser.Scene {
         let b = F(this, RX + RW / 2 - 170 + i * 340, -PH / 2 + 112, 320, 76, ad, () => k !== sekme && (V("ui_tik"), this.closeModal(), this.magaza(k)), k === sekme ? "blue" : "stone", { size: 28 });
         e.add(b);
       });
-      let fiyat = (k) => MAGAZA[k].fiyat[Ue() === "tr" ? "tr" : "en"];
+      let fiyat = (k) => Odeme.fiyat(k) ?? MAGAZA[k].fiyat[Ue() === "tr" ? "tr" : "en"];
       if (sekme === "hazine") {
         // başlangıç paketi afişi (bir kez)
         let AY = -PH / 2 + 262,
@@ -18196,7 +18343,7 @@ class _s extends Phaser.Scene {
       } else {
         // ayrıcalıklar: Reklamsız Krallık ve Aylık Mühür
         let CW = (RW - 40) / 2,
-          CH = PH - 260,
+          CH = PH - 260 - (Odeme.uygulama() ? 120 : 0), // uygulamada altta abonelik metni ve bağlantıları için yer
           CY = -PH / 2 + 180 + CH / 2;
         [
           ["reklamsiz", "reklamsiz_sancak"],
@@ -18213,25 +18360,35 @@ class _s extends Phaser.Scene {
             tw = CW - 290;
           e.add(this.add.text(tx, CY - CH / 2 + 120, m("mg." + k + "Ic"), { ...z(28, "#e9e1cc", "700"), wordWrap: { width: tw, useAdvancedWrap: !0 }, lineSpacing: 6 }).setOrigin(0, 0));
           if (alindi) {
-            let yz = k === "muhur" ? m("mg.muhurKalan", { n: muhurKalan() }) : m("mg.alindi");
+            let yz = k === "muhur" ? (Odeme.uygulama() ? m("mg.abone") : m("mg.muhurKalan", { n: muhurKalan() })) : m("mg.alindi");
             e.add(this.add.text(cx, CY + CH / 2 - 60, yz, z(26, "#f2d98a", "800")).setOrigin(0.5));
           } else e.add(F(this, cx, CY + CH / 2 - 64, 300, 86, fiyat(k), () => this.satinAl(k, cx, CY, e), "gold", { size: 30 }));
         });
       }
-      DEMO_ODEME && e.add(kutu(this.add.text(LX, PH / 2 - 118, m("mg.demo"), { ...z(28, "#9aa3b8", "700"), align: "center" }).setOrigin(0.5, 0), LW, 70, 24));
+      // uygulama: geri yükleme (Apple şartı); abonelik sekmesinde süre/yenileme metni, koşullar ve gizlilik bağlantıları
+      if (Odeme.uygulama()) {
+        let bag = (x, y, yazi, is) => {
+          let b = this.add.text(x, y, yazi, z(24, "#9fd0ff", "800")).setOrigin(0.5).setInteractive({ useHandCursor: !0 });
+          (b.on("pointerup", () => (V("ui_tik"), is())), e.add(b));
+        };
+        bag(LX, PH / 2 - 92, "↻ " + m("mg.geriYukle"), () => Odeme.geriYukle().then(() => this.sys.isActive() && (this.toast(m("mg.geriTamam")), this.closeModal(), this.magaza(sekme)), () => this.toast(m("mg.hata"))));
+        if (sekme === "ayricalik") {
+          e.add(this.add.text(RX + RW / 2, PH / 2 - 158, m("mg.aboneMetni", { f: fiyat("muhur") }), { ...z(19, "#b9b29e", "700"), align: "center", wordWrap: { width: RW - 20, useAdvancedWrap: !0 } }).setOrigin(0.5));
+          bag(RX + RW / 2 - 260, PH / 2 - 92, m("mg.kosullar"), () => window.open("https://www.apple.com/legal/internet-services/itunes/dev/stdeula/", "_blank"));
+          bag(RX + RW / 2, PH / 2 - 92, m("mg.gizlilik"), () => window.open("https://akogse.github.io/hanedan/gizlilik.html", "_blank"));
+          bag(RX + RW / 2 + 260, PH / 2 - 92, m("mg.abonelikYonet"), () => Odeme.yonet());
+        }
+      }
+      DEMO_ODEME && !Odeme.uygulama() && e.add(kutu(this.add.text(LX, PH / 2 - 118, m("mg.demo"), { ...z(28, "#9aa3b8", "700"), align: "center" }).setOrigin(0.5, 0), LW, 70, 24));
       return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), e.setScale(0.9), this.tweens.add({ targets: e, scale: 1, duration: 200, ease: "Back.Out" }), [e]);
     });
   }
   satinAl(k, x, y, kap) {
     let d = MAGAZA[k],
-      ver = () => {
-        let t = P(),
-          kay = (t.magaza ??= {});
-        ((kay.alim ??= []).push({ k, t: Date.now() }), (t.diamonds += d.elmas ?? 0), (t.treasure += d.hazine ?? 0));
-        if (k === "baslangic") kay.baslangic = !0;
-        if (k === "reklamsiz") kay.reklamsiz = !0;
-        if (k === "muhur") ((kay.muhurBas = gunTarih()), (kay.muhurSon = gunTarih()));
-        j();
+      ver = (teslimli) => {
+        // uygulamada ödülü mağaza olayı zaten işledi; web demosunda burada işlenir
+        teslimli || magazaTeslim(k);
+        if (!this.sys.isActive() || !kap.scene) return;
         let wx = kap.x + x * kap.scaleX,
           wy = kap.y + y * kap.scaleY,
           sek = k === "reklamsiz" || k === "muhur" ? "ayricalik" : "hazine";
@@ -18241,7 +18398,7 @@ class _s extends Phaser.Scene {
         d.hazine && this.time.delayedCall(500, () => this.sandikOdul(d.hazine, !1, { x: wx, y: wy + 60, hazine: !0 }));
         this.time.delayedCall(1700, () => this.magaza(sek));
       };
-    if (window.HanedanOdeme?.satinAl) return void window.HanedanOdeme.satinAl(k).then((ok) => ok && ver()).catch(() => this.toast(m("mg.hata")));
+    if (Odeme.uygulama()) return void Odeme.satinAl(k).then((ok) => ok && ver(!0)).catch(() => this.toast(m("mg.hata")));
     // demo onayı
     let kok = this.add.container(0, 0).setDepth(300),
       perde = Tt(this, 0.6);
@@ -18250,7 +18407,7 @@ class _s extends Phaser.Scene {
     (kok.add(c), c.add(pe(this, 0, 0, 900, 440, m("mg.onay"))), c.add(this.add.zone(0, 0, 900, 440).setInteractive()));
     c.add(this.add.text(0, -70, (MAGAZA[k].ad ? m("sandik.kazanc", { n: MAGAZA[k].elmas.toLocaleString(Ue()) }).replace("+", "") : m("mg." + k)) + " · " + MAGAZA[k].fiyat[Ue() === "tr" ? "tr" : "en"], { fontFamily: D, fontStyle: "700", fontSize: "32px", color: "#f4dc90" }).setOrigin(0.5));
     c.add(this.add.text(0, 6, m("mg.demoOnay"), { ...z(24, "#e2dac6", "700"), align: "center", wordWrap: { width: 760, useAdvancedWrap: !0 } }).setOrigin(0.5));
-    c.add(F(this, -170, 130, 300, 88, m("mg.al"), () => (kok.destroy(), ver()), "gold", { size: 28 }));
+    c.add(F(this, -170, 130, 300, 88, m("mg.al"), () => (kok.destroy(), ver(!1)), "gold", { size: 28 }));
     c.add(F(this, 170, 130, 260, 88, m("reklam.vazgec"), () => (V("ui_tik"), kok.destroy()), "stone", { size: 28 }));
   }
   muhurKontrol() {
@@ -26704,7 +26861,7 @@ function muhurKalan() {
   return Math.max(0, MAGAZA.muhur.gun - gunFarki(k.muhurBas, gunTarih()));
 }
 function muhurAktif() {
-  return muhurKalan() > 0;
+  return Odeme.uygulama() ? !!P().magaza?.muhurAbone : muhurKalan() > 0;
 }
 var ELMAS = {
   basarim: 100,
@@ -26719,7 +26876,7 @@ var ELMAS = {
   bossIlk: 100,
 };
 var REKLAM = {
-  gecisIlkBolum: 3, // bu bölüm geçilmeden geçiş reklamı yok
+  gecisIlkBolum: 5, // bu bölüm geçilmeden geçiş reklamı yok
   gecisSavasAraligi: 3,
   gecisDakika: 4,
   sandikMin: 20,
@@ -26749,7 +26906,7 @@ function reklamSay() {
 function gecisGerekli() {
   let r = reklamKayit(),
     t = P();
-  if (t.magaza?.reklamsiz) return !1;
+  if (t.magaza?.reklamsiz || muhurAktif()) return !1;
   if (!((t.bestStars?.[REKLAM.gecisIlkBolum] ?? 0) > 0)) return !1;
   // son 4 dakikada ödüllü reklam izlendiyse (ganimet, İkinci Şans, sandık) geçiş reklamı çıkmaz
   if (Date.now() - (r.odulluZaman ?? 0) < REKLAM.gecisDakika * 6e4) return !1;
