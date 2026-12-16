@@ -1,0 +1,45 @@
+name: basis_deneme
+# N32-F: tek kule sayfasını KTX2'ye (Basis Universal) kodlar. Depoya YAZMAZ; çıktı artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      sayfa:
+        description: "kodlanacak sayfa (depo kökünden)"
+        default: "assets/anim_kule_gozcu_1_saldiri_sag.webp"
+permissions:
+  contents: read
+jobs:
+  kodla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: basisu derle
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/BinomialLLC/basis_universal.git /tmp/bu
+          git -C /tmp/bu rev-parse HEAD
+          cmake -S /tmp/bu -B /tmp/bu/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/bu/build -j"$(nproc)"
+          B="$(find /tmp/bu -type f -name basisu -perm -u+x | head -1)"
+          test -x "$B"
+          echo "BASISU=$B" >> "$GITHUB_ENV"
+      - name: Kodla (UASTC ve ETC1S)
+        env:
+          SAYFA: ${{ inputs.sayfa }}
+        run: |
+          set -euo pipefail
+          pip install pillow
+          mkdir -p cikti/uastc cikti/etc1s
+          python -c "import os;from PIL import Image;Image.open(os.environ['SAYFA']).convert('RGBA').save('cikti/sayfa.png')"
+          "$BASISU" -ktx2 -uastc -uastc_rdo_l 1.0 cikti/sayfa.png -output_path cikti/uastc
+          "$BASISU" -ktx2 -q 255 cikti/sayfa.png -output_path cikti/etc1s
+          cp "$SAYFA" cikti/asil.webp
+          cp /tmp/bu/webgl/transcoder/build/basis_transcoder.js /tmp/bu/webgl/transcoder/build/basis_transcoder.wasm cikti/
+          ls -lR cikti | tee cikti/boyutlar.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: basis-deneme
+          path: cikti
