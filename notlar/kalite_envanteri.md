@@ -1,0 +1,62 @@
+# Kalite envanteri (N78): 932x430, TR
+
+Kaynak: ekran görüntüleri (açılış, harita, rehber z1-z2, 20 pencere, savaş, inşa halkası, düşman kartı, zafer, yenilgi, ikinci şans, duraklatma, Vakayiname) ve `kaynak/oyun.js` taraması.
+Görüntüsü **alınamayanlar** (yalnız koddan yazıldı ya da hiç bakılmadı): rehber z3/z8/ilk, boss tanıtımı, mini oyun sonuçları, ganimet düşmesi, füzyon, Sonsuz sonu, karşı saldırı seçim penceresi, mektup açılışı, emanet töreni. İlk 5 bölüm tek tek oynanarak taranmadı. EN taranmadı.
+
+Tür: **kod** = yerleşim/hizalama/boyut/zamanlama/okunurluk/akış. **görsel** / **animasyon** = görünüşe dair (kural 5).
+
+## A. Yerleşim ve okunurluk (kod; görsel beklemez)
+
+| # | Ekran | Sorun | Tür |
+|---|---|---|---|
+| 1 | Zafer | "Kalan kale canı: %100" satırı "Tekrar oynama ödülü" başlığının üstüne biniyor | kod |
+| 2 | Zafer | "Habercinin ilk hediyesi" yazısı düğmelerle ödüller arasına sıkışmış, çok küçük | kod |
+| 3 | Rehber (z2) | Metnin son satırı "Tamam ›" ile çakışıyor, kutu metne göre büyümüyor | kod (N70-A) |
+| 4 | Rehber | Metin ve unvan çok küçük (astigmat okuma ölçütü), portre metne yapışık | kod (N70-A) |
+| 5 | Harita dönüşü | Rehber ile giriş ödülü/vurgular ortak sıraya bağlı değil | kod (N79) |
+| 6 | Brifing | Sayfa dolu ve karışık; takviyeler düğme gibi görünmüyor; simge adları dibinde | kod (N71), kartlar için #20 |
+| 7 | Brifing | Seviye "1" rozeti kilitli kahramanda; önizleme altında anlamsız 5 boş halka; "NORMAL" rozeti hizasız | kod (N70-B) |
+| 8 | Kahraman detayı | Alt açıklamalar ve yetenek yazıları okunmayacak kadar küçük | kod |
+| 9 | Şan Salonu / Başarımlar | 12 kart üst üste sıkışık, ilerleme sayıları çerçeve kenarında | kod |
+| 10 | Mağaza | "Demo: fiyatlar örnektir" ve paket açıklaması çok küçük; "Tek seferlik teklif" görselin üstünde okunmuyor | kod |
+| 11 | Savaş (inşa halkası) | Halka ekran kenarında HUD ve yetenek düğmesiyle çakışıyor | kod |
+| 12 | Güç penceresi | Sol liste ince çizgili tablo gibi, satır yazıları küçük | kod (boyut), çizgiler #24 |
+| 13 | Ayarlar | Anahtar altındaki "Açık" yazıları ve destek adresi küçük | kod |
+
+## B. Görsel gerekli (tek ZIP olarak istenecek)
+
+Hepsi şeffaf PNG/WebP (aksi yazılmadıysa), yazısız, mevcut lacivert-altın boyalı tarzda.
+
+| # | Dosya | Boyut (px) | Nerede / nasıl | Seçerken bakılacak | Tarz örneği |
+|---|---|---|---|---|---|
+| 14 | `oneri_kurdele` | 340x340 | Kahraman seçiminde önerilen kartın sol üst köşesi; yazı kod ile üstüne | Köşeye çapraz oturmalı, düz alan yazıya yetmeli | `ana_kurdele` |
+| 15 | `kimlik_metin_zemini` | 420x380 | Kimlik kartında metnin arkası (bugün kodla geçiş ve dikdörtgen) | Üstü tamamen erimeli, kart içine sığmalı, kenar çizgisi olmamalı | kimlik kartı çerçevesi |
+| 16 | `vakayiname_yeni_seridi` | 900x160 | "Yeni sayfa eklendi" (bugün düz kırmızı etiket) | Parşömen şerit + mühür; ortada yazı alanı | Vakayiname kitabı |
+| 17 | `vakayiname_rozet` | 96x96 | Haritadaki Vakayiname düğmesinde yeni sayfa işareti (N77) | 40 px'te seçilebilmeli | `ui` mühür görselleri |
+| 18 | `sayfa_cevir_00..11` | 12 kare, 960x1200 | Vakayiname sayfa çevirme (N77-3) | Kareler aynı hizada, sayfa sırtı sabit, arka yüz kâğıt | açık kitap görseli |
+| 19 | `ogretici_iz` | 48x48 | Kahraman sürükleme gösteriminde iz noktası (bugün gösterimde iz yok) | Altın boncuk, küçükte net | `sv_hedef` |
+| 20 | `brf_takviye_karti` + `_secili` | 300x340 | Brifing takviye düğmeleri (N71) | Basılabilir durduğu belli olmalı; seçili halde parıltılı çerçeve ve onay | brifing çerçevesi |
+| 21 | `bilgi_balonu` | 560x300 | Kule/Kışla bilgisi, seçeneğin yanında (N72-3); kahraman bilgisi | 9 parçaya bölünebilir düz kenar | `panel_kucuk` |
+| 22 | `rozet_zemin_kirmizi` | 160x80 | Mağazadaki "+%17" köşe etiketi (bugün düz kırmızı kutu) | Kumaş/mühür dokusu | `ana_kurdele` |
+| 23 | `agac_ad_plakasi` | 320x72 | Taç Ağacı dal adları (bugün düz koyu dikdörtgen) | Dar, iki satıra da uyan | Taç Ağacı arkaplanı |
+| 24 | `satir_ayraci` | 800x16 | Güç penceresi ve listelerdeki düz çizgiler | İnce altın süs, uçları eriyen | pencere süsleri |
+| 25 | `takvim_gun_karti` + `_bugun` + `_yedinci` | 260x360 | Giriş ödülü gün kutuları (bugün kodla kutu) | Üstte gün, ortada ödül, altta sayı alanı | pencere çerçevesi |
+| 26 | `ustalik_cubuk` + `_dolu` | 420x36 | Ustalık ve başarım ilerleme çubukları (bugün ince kod çubuğu) | Yatayda uzatılabilir | `bar_cerceve_dost` |
+| 27 | `ors_cubugu` + `ors_isaret` | 900x70, 30x100 | Demirci Örsü zamanlama çubuğu (bugün düz renkli dikdörtgenler) | Hedef bölgesi belirgin | mini örs arkaplanı |
+| 28 | `rehber_vurgu` | 360x160 | Rehberin hedef düğme çevresindeki parıltı (bugün kod çerçevesi) | 9 parçaya bölünebilir, ortası boş | `sv_secim` |
+| 29 | `perde_gecis` | 1920x1080 | Sahne geçişlerindeki perde (N76: kahverengi kare) | Koyu, desen sakin | açılış arkaplanı |
+| 30 | `kazanim_parilti_00..07` | 8 kare, 512x256 | Başarım şeridinin üstünden geçen parıltı (bugün soluk paralelkenar gibi duruyor) | Yumuşak kenar, sert şekil yok | zafer ışıkları |
+
+## C. Kodla çizilen, görünür ama görüntüde kusur seçilmeyen öğeler (kural 5 gereği karar bekliyor)
+
+| # | Öğe | Kodda | Öneri |
+|---|---|---|---|
+| 31 | Kahraman sürükleme izi ve hedef halkası | `kahramanIz` | #19 + `sv_hedef` görseli |
+| 32 | Bulut gölgesi, yumuşak ışık, kenar yumuşatma, vinyet, gökyüzü | `createCanvas` dokuları | Atmosfer efekti: görünür yama değil; istenirse görselle değiştirilir |
+| 33 | Harita zemin dokuları (çim, yol, parşömen) | `generateTexture` | Görsel yoksa yedek; kullanılıp kullanılmadığı doğrulanmalı |
+| 34 | Boss tanıtımı, mektup "Dokun!" halkası, düğüm halkaları | `showBoss`, `mektupGoster`, `stageNode` | Görüntüsü alınıp ayrıca değerlendirilecek |
+
+`kule_zemin` prosedürel değil: `assets/kule_zemin.webp` dosyasından geliyor.
+
+## D. Animasyonsuz "an"lar
+Vakayiname yeni sayfa (#16, #18), kilit açılışı (haritada yeni düğme/özellik), kahraman seviye atlaması zafer ekranında (yalnız çubuk doluyor), unvan atlaması. Kilit açılışı ve seviye atlama görüntüsü alınmadığı için görsel isteği henüz yazılmadı.
