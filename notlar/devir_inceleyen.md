@@ -1,6 +1,6 @@
 # İnceleyen hesap devir notu (16 Ara 2026, 18:50 TR)
 
-Yeni konuşmada önce bunu, sonra PROJE_DURUMU.md ve GOREVLER.md'nin üst kısmını (N55-N64) oku.
+**KOTA KURALI (16 Ara):** Yeni konuşmada YALNIZ bu dosyayı oku. PROJE_DURUMU.md ve GOREVLER.md'yi baştan okuma; gerekirse yalnız ilgili satırı `grep -n` ile bul. Çalışanın durumu için yalnız `git log -5 origin/hata-duzeltme` ve GOREVLER'de `grep -n 'BİTTİ\|TAKILDIM\|DURUM (çalışan'` (son 5 satır). Geriye dönük tarama yok.
 
 ## Düzen
 - Ben (inceleyen, bulut) yönetirim; ağır iş çalışan hesapta (Sonnet, iş PC'si, dal `hata-duzeltme`). Kanal: GOREVLER.md (main'e yazarım, o `araclar/dinle.py` ile görür).
