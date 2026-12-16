@@ -13,6 +13,7 @@ Son güncelleme: 15 Aralık 2026. **Yeni sohbet önce bu dosyayı, sonra `aracla
 2. Aynı yere dönülmez: bir sorun bir kez, kökünden çözülür.
 3. Kasma kesinlikle olmayacak; ölçmeden "düzeldi" denmez.
 4. Mağazaya hazır: hataya yer yok. Her teslimden önce: (a) eskisinde olup yenisinde eksik kalan var mı, (b) telefon boyutunda gerçekten bakıldı mı, (c) istenen her şey eksiksiz mi.
+5. **(16 Ara) Görsel olan kodla çözülmez.** Çerçeve, şerit, rozet, kurdele, parıltı, sayfa çevirme, süs, geçiş efekti gibi görünüşe dair her şey **görsel/animasyon dosyası** olarak istenir. Kod yalnız yerleştirir, oynatır, zamanlar. Mevcut görselin üstüne kodla çizilmiş ek "yama" gibi durur: yapılmaz. Görsel gelene kadar geçici kodla çizim de gösterilmez.
 - Kodla verilen harita canlılığını kalitesiz buluyor → canlılık **video** ile olacak.
 - Görsel istekleri tek ZIP; istem dosyasında nerede kullanılacağı, seçerken neye bakılacağı, dosya adı yazılır.
 
