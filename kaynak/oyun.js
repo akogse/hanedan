@@ -11557,6 +11557,8 @@ function bildirim(e, x, y, yazi, gen = 1000) {
 }
 // ---- Rehber: hikâyedeki karakterler oyuncuyu ekranın ilgili yerine götürüp anlatır ----
 // adimlar: [{ kim, metin, hedef: () => {x,y,w,h} | null }]; x0..x1 sahnenin görünen yatay aralığı
+// en küçük rahat okuma boyu (astigmat göz): anlatım ve diyalog metinleri bunun altına inmez
+var OKUMA_PX = 39;
 function rehber(e, adimlar, bitti, x0 = -Ke, x1 = T + Ke) {
   let D0 = 940,
     kok = e.add.container(0, 0).setDepth(D0),
@@ -11602,11 +11604,14 @@ function rehber(e, adimlar, bitti, x0 = -Ke, x1 = T + Ke) {
       } else el.setVisible(!1);
       // konuşma kutusu: hedefin karşı yarısında
       kutu.removeAll(!0);
-      let KW = Math.min(1180, x1 - x0 - 80),
-        KH = 250,
+      let KW = Math.min(1320, x1 - x0 - 80),
+        stil = { ...z(OKUMA_PX, "#f4ecd6", "700"), wordWrap: { width: KW - 300 - 56, useAdvancedWrap: !0 }, lineSpacing: 8 },
+        olc = e.add.text(0, 0, a.metin, stil),
+        KH = Math.max(270, Math.ceil(olc.height) + 168),
         ky = h && h.y > w * 0.5 ? 70 + KH / 2 + 60 : w - KH / 2 - 170,
         kx = (x0 + x1) / 2;
       if (h && h.y > w * 0.5 && h.y - h.h / 2 < ky + KH / 2 + 30) ky = Math.max(KH / 2 + 30, h.y - h.h / 2 - KH / 2 - 60);
+      olc.destroy();
       kutu.setPosition(kx, ky);
       let g = e.add.graphics();
       (g.fillStyle(0, 0.5), g.fillRoundedRect(-KW / 2 + 8, -KH / 2 + 10, KW, KH, 18), kutu.add(g));
@@ -11618,12 +11623,12 @@ function rehber(e, adimlar, bitti, x0 = -Ke, x1 = T + Ke) {
         let fr = e.add.image(px, -6, "brf_kahraman_yuva_secili");
         (fr.setScale((82 * 2) / 0.6 / fr.width), kutu.add(fr));
       }
-      let tx = px + 130,
+      let tx = px + 170,
         ad = e.add.text(tx, -KH / 2 + 34, G(hk ? m(hk.nameKey) : a.kim), { fontFamily: D, fontStyle: "700", fontSize: "28px", color: "#f4dc90" }).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0);
       kutu.add(ad);
       if (hk) kutu.add(e.add.text(tx + ad.width + 18, -KH / 2 + 40, m(hk.titleKey), z(24, "#c9c2ae", "700")));
       tam = a.metin;
-      yazi = e.add.text(tx, -KH / 2 + 80, "", { ...z(31, "#f4ecd6", "700"), wordWrap: { width: KW / 2 - tx - 40, useAdvancedWrap: !0 }, lineSpacing: 6 });
+      yazi = e.add.text(tx, -KH / 2 + 80, "", stil);
       kutu.add(yazi);
       let n = 0;
       akis = e.time.addEvent({ delay: 18, repeat: tam.length - 1, callback: () => yazi.setText(tam.slice(0, ++n)) });
@@ -26699,9 +26704,9 @@ class Os extends Phaser.Scene {
 
         }
       }
+      let yeniYildiz = "";
       if (n.length) {
-        let R = this.add.text(0, SY + 82, G(n.length > 1 ? m("end.newStars", { n: n.length }) : m("end.newStar")), Z(24, "#ffe6a0", 5)).setOrigin(0.5).setLetterSpacing(2).setAlpha(0);
-        (o.add(R), this.tweens.add({ targets: R, alpha: 1, delay: 700 + e.stars * 300, duration: 300 }));
+        yeniYildiz = (n.length > 1 ? m("end.newStars", { n: n.length }) : m("end.newStar")) + " · ";
       }
       {
         // eksik yıldızın gerçek farkı: kaç can daha kalsaydı bir yıldız daha gelirdi
@@ -26710,7 +26715,7 @@ class Os extends Phaser.Scene {
           gerek = null;
         if (e.stars < 3) for (let h = ch + 1; h <= cm; h++) if (ba(h, cm) > e.stars) { gerek = h - ch; break; }
         let sat = m("end.castleLeft", { n: e.hpPct }) + (gerek ? " · " + m("end.yildizFark", { n: e.stars + 1, c: gerek }) : "") + (!this.genisSonuc && e.rapor?.puan ? " · " + m("rapor.puan") + " " + e.rapor.puan.toLocaleString(Ue()) : "");
-        o.add(sigdir(this.add.text(0, SY + 124, sat, z(24, "#cfc6ae", "700")).setOrigin(0.5), 1000));
+        o.add(sigdir(this.add.text(0, SY + 90, yeniYildiz + sat, z(24, yeniYildiz ? "#ffe6a0" : "#cfc6ae", "700")).setOrigin(0.5), 1000));
       }
       // --- sol: ödül kartları ---
       let bir = [];
