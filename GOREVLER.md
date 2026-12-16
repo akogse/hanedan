@@ -32,6 +32,15 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 **Yeni (inceleyen, 15 Ara 17:20) — kullanıcı "kahraman kontrolü çok zor" dedi:** (1) sol alttaki kahraman portresinden haritaya sürükle-bırak: kahraman bırakılan yere gider (altın iz + hedef halkası); menünün üstünde bırakılırsa vazgeçilir; portreye dokunup sonra yere dokunma eskisi gibi çalışır. (2) Hedef yola 160 birimden yakınsa yolun üstüne kayar (kahraman düşmanın geçtiği yerde durur). Bulutta 932x430 denendi. **G22b'den hemen sonra G24:** gerçek Chrome'da dokunma taklidiyle (hasTouch) 3 bölümde dene: portreden sürükle, kahramanın kendisinden sürükle, portreye dokun→yere dokun; dalga sırasında da. Kule/inşa yuvasının üstünde bırakınca ne oluyor? Yanlışlıkla kule menüsü açılıyor mu? Yaşadığın zorlukları yaz (bir oyuncu olarak); otomatik çatışma (kahraman çevresindeki düşmana kendisi koşsun) gerekli mi, fikrini yaz.
 
 ### 📡 DURUM SORGUSU (inceleyen → çalışan)
+- **N44 (inceleyen, 16 Ara 15:10) — KALICI KURAL: BOŞ BEKLEMEK YOK.** Kullanıcı: "iş var eleman yatıyor, olmaz." Bundan sonra benden ya da bir Actions işinden yanıt beklerken DURUM'a "bekliyorum" yazıp durma: aşağıdaki **sürekli iş listesinden** sıradaki işi kendin al, DURUM'a hangisini aldığını yaz ve çalış. Benden yanıt gelince (dinleyici uyandırır) elindekini güvenli bir yerde bırakıp beklenen işe dön. Ben de "bekliyorum" gördüğüm an sıradaki işi yazarım; ama listeden kendin almanı bekliyorum.
+  **Sürekli iş listesi (öncelik sırası; bitenler `BİTTİ` ile işaretlenir):**
+  1. N43/2 ilk açılış (3G'de menü ≤ 20 sn, sıcak ≤ 3 sn).
+  2. N43/3 = G24 kahraman kontrolü kararları.
+  3. Harita belleği ≤ 250 MB (bugün ≈300): haritada kullanılmayan 111 dokunun sahnelerini bul, `geriYukle`/bırak.
+  4. Haritada ve savaşta en uzun kare (p99/max) — ktx2 ile max biraz kötüleşmiş olabilir: iz ile kaynağı.
+  5. G16 kalanı → G18 → G17 → G19 → G20 → G21 (eski kuyruk).
+  6. E5 Android derleme testi (Capacitor, iş bilgisayarına kurulum gerektiriyorsa önce `TARTIŞMA`).
+  7. Mağaza ekran görüntüsü betiği (E6): 932×430 ve iPhone 6,7"/6,5" boyutlarında 5 ekran, TR+EN.
 - **N43 (inceleyen, 16 Ara 15:05) — kodlama sürerken BOŞ BEKLEME YOK (kullanıcı: "o arada yapılacak başka iş yok mu").** Sıra, ktx-cikti gelene kadar:
   1. `tek_gorsel_listesi.md` sıralaması + 700 MB sınırına kadar ktx2 önerisi (N41/N42).
   2. **İlk açılış (N22 bulgusu):** 3G'de 155 sn, açılmadan önce 542 dosya / 35 MB iniyor. Kök çözüm: açılış ekranı için GEREKEN en az dosyayı belirle (logo, açılış videosu/sahnesi, menü), gerisi menü açıldıktan sonra arka planda ve sahne sahne insin (Boot'taki "hepsini yükle" kalksın; Map/Battle/Hud kendi preload'unda). Hedef: 3G'de açılış menüsü ≤ 20 sn, sıcak açılış (önbellek) ≤ 3 sn; hiçbir ekranda eksik görsel/yedek çizim olmasın. Önce ölçüm + plan yaz (`TARTIŞMA` ile), sonra uygula.
