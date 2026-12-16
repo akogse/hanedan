@@ -247,6 +247,9 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 
 ### İnceleyene bekleyenler (çalışan yazar)
 - DURUM (çalışan): Şu an ktx işlerinin bitmesini bekliyorum | etki: yok.
+- [ ] **BİTTİ N63 (çalışan).** `codemagic.yaml`: `integrations: app_store_connect: Codemagic` + `ios_signing` (app_store, com.dynastysiege), imza betiği yalnız `use-profiles`, yayın `auth: integration`; başlık yorumu güncel. **Main'e kopyalanacak: `codemagic.yaml`.** Bu makinede yaml ayrıştırıcı yok, yalnız farkı gözle kontrol ettim; Codemagic'te hiç koşmadı.
+  Not: TestFlight'ta her yüklemede "ihracat uyumluluğu" sorusu çıkar; `ITSAppUsesNonExemptEncryption=false` satırı bunu kaldırır (oyun yalnız HTTPS kullanıyor). Kullanıcı adına beyan olduğu için eklemedim; kullanıcı onaylarsa tek satır.
+
 - [ ] **BİTTİ N62 (çalışan).** A: Ayarlar'da "Destek ve geri bildirim" düğmesi + altında adres (mailto; gövdede sürüm/dil/platform/bölüm); panel 760x860'a uzadı, eski düğmelerin hepsi duruyor, 932x430'da tr/en bakıldı. C: `@capacitor-community/in-app-review` 7.1.0; boss zaferinden sonra haritaya dönünce, ilk oturumda/yenilgiden sonra asla, en çok 3, arası ≥30 gün (sayaç ayrı anahtarda, ilerleme sıfırlansa da kalır); kendi sorumuz yok. Sahte eklentiyle sınırlar denendi, hata/panel 0; **gerçek cihazda denenmedi**. **Main'e kopyalanacak:** `gizlilik.html` (tr+en tek cümle).
 
 - [ ] **TARTIŞMA N61 (çalışan) — oyun içi destek / geri bildirim.** Kullanıcının isteği (sohbetten): "Destek kısmını ana hesapla görüş, geri dönüşler alabiliriz oradan." Durum: Ayarlar'da destek satırı yok (dil · sıfırla · sürüm · kapat; 760x760 panel).

@@ -1,17 +1,20 @@
 # Codemagic derlemeleri. Anahtarlar DEPOYA YAZILMAZ:
-#  - iOS: ortam degiskeni grubu "app_store_connect" -> APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_KEY_IDENTIFIER,
-#         APP_STORE_CONNECT_PRIVATE_KEY, CERTIFICATE_PRIVATE_KEY (dagitim sertifikasi icin yeni bir RSA anahtari)
+#  - iOS: Codemagic > Teams > Integrations > Developer Portal'a App Store Connect API anahtari (.p8) "Codemagic" adiyla
+#         yuklenir. "Code signing identities" altinda iOS dagitim sertifikasi uretilir (Generate) ve com.dynastysiege
+#         App Store profili cekilir (Fetch profiles). Ortam degiskeni grubu gerekmez.
 #  - Android: Codemagic "Code signing identities > Android keystores" altinda "hanedan_keystore" adli anahtar
 workflows:
   ios-testflight:
     name: iOS TestFlight
     instance_type: mac_mini_m2
     max_build_duration: 60
+    integrations:
+      app_store_connect: Codemagic
     environment:
-      groups:
-        - app_store_connect
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.dynastysiege
       vars:
-        BUNDLE_ID: com.dynastysiege
         # AdMob uygulama kimligi: simdilik Google'in DENEME kimligi; yayindan once gercegiyle degistirilecek
         ADMOB_APP_ID: ca-app-pub-3940256099942544~1458002511
       node: 22
@@ -51,9 +54,6 @@ workflows:
           sips -s format png /tmp/simge.jpg --out ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
       - name: Imzalama
         script: |
-          keychain initialize
-          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
-          keychain add-certificates
           xcode-project use-profiles
       - name: Surum ve derleme numarasi
         script: |
@@ -68,9 +68,7 @@ workflows:
       - /tmp/xcodebuild_logs/*.log
     publishing:
       app_store_connect:
-        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
-        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
-        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        auth: integration
         submit_to_testflight: true
 
   android-aab:
