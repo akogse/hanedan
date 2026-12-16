@@ -1,7 +1,7 @@
 HANEDAN KUŞATMASI · MÜZİK VE SES PROMPTLARI
 ============================================================
 
-Toplam 113 dosya. Hepsi ElevenLabs STARTER (ticari lisans) ile üretilecek.
+Toplam 121 dosya (D bölümü 16 Ara eklendi). Hepsi ElevenLabs STARTER (ticari lisans) ile üretilecek.
 Müzik: ElevenLabs Music, 2 dakika, enstrümantal. Ses: ElevenLabs Sound Effects, Süre alanına yazılanı gir, Prompt Influence yüksek (0.7).
 Her blokta: dosya adı, süre, oyunda nerede çaldığı ve tek prompt. Promptu --- çizgileri arasından kopyala.
 Dosyaları bu adlarla mp3 olarak gönder; döngü hizalamasını ve ses seviyesini ben yaparım.
@@ -696,4 +696,57 @@ A dwarf's war hammer smash with a hearty battle grunt. No words. Painterly dark-
 Nerede: Thorgar düştüğünde.
 ---
 A stout dwarf's heavy groan and a war hammer thudding to the ground. No words. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
+---
+
+############################################################
+D · EKSİK KALANLAR (16 Ara; oyunda var ama lisans kaydı yoktu)
+############################################################
+yildiz_2.mp3 ve yildiz_3.mp3 üretilmez: yildiz.mp3'ten perde farkıyla ben türetirim.
+
+[114] gok_gurultusu.mp3   (SFX · 4 sn)
+Nerede: Fırtına haritasında şimşek çaktığında.
+---
+A deep rolling thunder clap close overhead, sharp crack followed by a long low rumble fading out, heavy storm atmosphere. Painterly dark-fantasy medieval game, cinematic, no music, no voice, clean start.
+---
+
+[115] kahraman_katilim.mp3   (SFX · 4 sn)
+Nerede: Yeni kahraman krallığa katıldığında (mühür basılır).
+---
+A royal wax seal stamped onto parchment with a heavy thud, followed by a warm rising golden magical chime and a short triumphant brass swell. Painterly dark-fantasy medieval game, no voice, clean start and gentle tail.
+---
+
+[116] kale_darbe.mp3   (SFX · 1,3 sn)
+Nerede: Düşman kaleye ulaşıp kaleye vurduğunda.
+---
+A heavy impact against a stone castle gate, wood and iron shuddering, stone dust crumbling. Painterly dark-fantasy medieval game, punchy and weighty, close-miked, no music, no voice, clean start and quick tail.
+---
+
+[117] odul_kart.mp3   (SFX · 1 sn)
+Nerede: Ödül kartı açıldığında.
+---
+A card flipping over with a crisp paper snap and a bright short magical sparkle. Painterly dark-fantasy medieval game, satisfying and light, no music, no voice, clean start and quick tail.
+---
+
+[118] ortam_firtina.mp3   (AMBİYANS · 18 sn, döngü)
+Nerede: Fırtına haritası savaşlarında arka plan ortam sesi.
+---
+Seamless looping ambience of a violent storm over a battlefield: heavy steady rain, gusting wind, distant thunder rumbles. No music, no voices, no sudden loud hits, constant level from start to end so it loops cleanly.
+---
+
+[119] ortam_gece.mp3   (AMBİYANS · 18 sn, döngü)
+Nerede: Gece haritası savaşlarında arka plan ortam sesi.
+---
+Seamless looping night ambience on a medieval battlefield: crickets, a soft cold wind, distant crackling campfires, an occasional faraway owl. No music, no voices, constant level so it loops cleanly.
+---
+
+[120] ortam_kis.mp3   (AMBİYANS · 18 sn, döngü)
+Nerede: Kış haritası savaşlarında arka plan ortam sesi.
+---
+Seamless looping winter blizzard ambience: howling icy wind, blowing snow hiss, faint creaking of frozen wood. No music, no voices, constant level so it loops cleanly.
+---
+
+[121] sayfa_cevir.mp3   (SFX · 1 sn)
+Nerede: Vakayiname (kronik) sayfası çevrilirken.
+---
+A single heavy old parchment page turning in a leather-bound book, soft paper rustle. Painterly dark-fantasy medieval game, close-miked, no music, no voice, clean start and quick tail.
 ---
