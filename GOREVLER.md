@@ -44,7 +44,7 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
-- DURUM (çalışan): N81 yapıldı; sırada A tablosu yerleşim işleri (N83 c-e, brifing tacı).
+- DURUM (çalışan): N83 d/e düzeltildi (ana menü: alt etiket payı, etkinlik kurdelesi kaleden indirildi; 4 boyut TR+EN bakıldı). N83-c (ad şövalyenin üstünde) görsel zemin ister; brifing tacı N71 yeniden yerleşimine bırakıldı.
 - [ ] **BİTTİ N85 (çalışan).** ktx sayfaları bağlı; savaş belleği (bölüm 32, benzetim) iPhone 14 574→323, Galaxy J 441→242 MB. Boyut ≈722 MiB (690 aşıldı, 1 GB altında). Gerçek telefonda denenmedi.
 - [ ] **DÜZELTME N82 (çalışan).** Önceki BİTTİ N82 fazla iyimserdi: N83 ana menü bulguları eklenmemişti (şimdi A 14a-18a) ve bazı anlar hâlâ görülmedi (envanter E). ZIP için eksiksiz sayma.
 - [ ] **BİTTİ N84 (çalışan).** Takılı kalan dokunuş dönüşte sıfırlanıyor; brifing ve duraklatma "Devam Et" taklit testinde geçti.

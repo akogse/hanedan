@@ -7773,7 +7773,7 @@ class Ze extends Phaser.Scene {
     // açık etkinlik: kurdele üstünde duyuru (oyuncuyu geri çağıran neden)
     let etk = haftalikAcik() && !haftalikBitti() ? m("opening.etk.haftalik") : akinAcik() && !akinBitti() ? m("opening.etk.akin", { t: sureYaz(akinKalanDk()) }) : gunlukAcik() && !gunlukBitti() ? m("opening.etk.gunluk") : null;
     if (etk && t.identity) {
-      let k = this.add.container(T - Be - 330, 150).setDepth(5),
+      let k = this.add.container(T - Be - 300, w - 300).setDepth(5),
         yz = this.add.text(0, -4, etk, z(30, "#fff1c8", "900")).setOrigin(0.5).setShadow(0, 2, "#000", 6, !1, !0);
       if (this.textures.exists("ana_kurdele")) {
         let kr = this.add.image(0, 0, "ana_kurdele");
@@ -7786,7 +7786,7 @@ class Ze extends Phaser.Scene {
     }
     // küçük düğmeler: dil ve bilgi (sağ alt)
     let kucuk = (x, ik, yazi, cb, kod) => {
-      let c = this.add.container(x, w - 96).setDepth(6),
+      let c = this.add.container(x, w - 122).setDepth(6),
         g = this.add.graphics();
       (g.fillStyle(0, 0.5), g.fillCircle(0, 4, 54), g.fillStyle(1513518, 1), g.fillCircle(0, 0, 52), g.lineStyle(3, 13145658, 1), g.strokeCircle(0, 0, 52), c.add(g));
       if (this.textures.exists(ik)) c.add(wt(C(this, 0, 0, ik, 1), 70));
