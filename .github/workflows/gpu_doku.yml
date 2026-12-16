@@ -1,0 +1,52 @@
+# Elle tetiklenir (workflow_dispatch). Büyük dokuları GPU sıkıştırmalı KTX'e çevirir: ASTC 4x4 (iOS) ve ETC2 RGBA (Android).
+# Çıktı assets/gpu/ altına yazılır ve 'hata-duzeltme' dalına commit edilir (main'e asla).
+# İş bilgisayarına hiçbir araç indirilmez: kodlayıcılar yalnız bu runner'da kurulur.
+name: gpu_doku
+on:
+  workflow_dispatch:
+    inputs:
+      asil_boyut_mp:
+        description: "Bu megapikselden büyük görseller sıkıştırılır"
+        default: "0.9"
+      astc_blok:
+        description: "ASTC blok boyutu (4x4 kalite öncelikli; 6x6 yalnız gözle fark yoksa)"
+        default: "4x4"
+permissions:
+  contents: write
+jobs:
+  sikistir:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: hata-duzeltme
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: astcenc (resmi ARM sürümü, sabit sürüm)
+        run: |
+          set -e
+          ASTC_VER=5.3.0
+          curl -fsSL -o astc.zip "https://github.com/ARM-software/astc-encoder/releases/download/${ASTC_VER}/astcenc-${ASTC_VER}-linux-x64.zip"
+          unzip -q astc.zip -d astc_arac
+          ASTC_BIN=$(find astc_arac -name 'astcenc-avx2' -o -name 'astcenc-sse4.1' | head -1)
+          echo "ASTCENC=$PWD/$ASTC_BIN" >> "$GITHUB_ENV"
+          chmod +x "$ASTC_BIN"
+      - name: etcpak (ETC2) kaynaktan derle
+        run: |
+          set -e
+          sudo apt-get update -qq && sudo apt-get install -y -qq cmake build-essential
+          git clone --depth 1 --branch 1.0 https://github.com/wolfpld/etcpak.git etcpak_src
+          cd etcpak_src && git submodule update --init --recursive -q
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j4 --target etcpak
+          echo "ETCPAK=$PWD/build/etcpak" >> "$GITHUB_ENV"
+      - name: Sıkıştır
+        run: python araclar/gpu_doku.py --mp "${{ inputs.asil_boyut_mp }}" --astc-blok "${{ inputs.astc_blok }}"
+      - name: Commit (hata-duzeltme)
+        run: |
+          git config user.name "gpu-doku-bot"
+          git config user.email "gpu-doku-bot@users.noreply.github.com"
+          git add assets/gpu araclar/gpu_doku_rapor.json
+          git commit -m "gpu_doku: ASTC/ETC2 dokulari uretildi" || echo "degisiklik yok"
+          git push origin hata-duzeltme
