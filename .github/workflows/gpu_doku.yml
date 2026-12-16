@@ -1,5 +1,5 @@
 # Elle tetiklenir (workflow_dispatch). Büyük dokuları GPU sıkıştırmalı KTX'e çevirir: ASTC 4x4 (iOS) ve ETC2 RGBA (Android).
-# Çıktı assets/gpu/ altına yazılır ve 'hata-duzeltme' dalına commit edilir (main'e asla).
+# Çıktı depoya commit EDİLMEZ; 'gpu-doku' artifact'i olarak indirilir.
 # İş bilgisayarına hiçbir araç indirilmez: kodlayıcılar yalnız bu runner'da kurulur.
 name: gpu_doku
 on:
@@ -12,7 +12,7 @@ on:
         description: "ASTC blok boyutu (4x4 kalite öncelikli; 6x6 yalnız gözle fark yoksa)"
         default: "4x4"
 permissions:
-  contents: write
+  contents: read
 jobs:
   sikistir:
     runs-on: ubuntu-24.04
@@ -47,13 +47,15 @@ jobs:
           echo "ETCPAK=$PWD/etcpak_src/build/etcpak" >> "$GITHUB_ENV"
       - name: Sıkıştır
         run: python araclar/gpu_doku.py --mp "${{ inputs.asil_boyut_mp }}" --astc-blok "${{ inputs.astc_blok }}"
-      - name: Commit (hata-duzeltme)
-        run: |
-          git config user.name "gpu-doku-bot"
-          git config user.email "gpu-doku-bot@users.noreply.github.com"
-          git add assets/gpu araclar/gpu_doku_rapor.json
-          git commit -m "gpu_doku: ASTC/ETC2 dokulari uretildi" || echo "degisiklik yok"
-          git push origin hata-duzeltme
+      - name: Çıktıyı artifact olarak yükle (depoya YAZILMAZ: toplam GB'larca; mağaza derlemesi buradan alır)
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpu-doku
+          path: |
+            assets/gpu
+            araclar/gpu_doku_rapor.json
+          retention-days: 14
+          compression-level: 6
       - name: ETC2 derlenemediyse bildir
         if: steps.etcpak.outcome != 'success'
         run: echo "::warning::etcpak derlenemedi; yalniz ASTC uretildi"
