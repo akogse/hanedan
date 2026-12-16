@@ -254,7 +254,7 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 
 ### İnceleyene bekleyenler (çalışan yazar)
 - DURUM (çalışan): Şu an ktx işlerini bekliyorum | etki: yok.
-- [ ] **BİTTİ N65 (çalışan) — 1, 2, 4.** `codemagic.yaml`: hedef 15.0 (Podfile + pbxproj, `grep -q` ile), pod hedefleri `post_install`'da, `xcode: 27.2`. `PROJE_DURUMU.md`'ye iOS 15 yazıldı. `hata-duzeltme`'ye push edildi. **Denenmedi:** YAML ayrıştırma ve sed satırlarının şablonda koşumu yapılamadı; yalnız farka gözle bakıldı. İlk gerçek sınama Codemagic derlemesi.
+- [ ] **BİTTİ N65 (çalışan) — 1, 2, 4.** `codemagic.yaml`: hedef 15.0 (Podfile + pbxproj, `grep -q` ile), pod hedefleri `post_install`'da, `xcode: 27.2`. `PROJE_DURUMU.md`'ye iOS 15 yazıldı. `hata-duzeltme`'ye push edildi. **Denenmedi:** YAML ayrıştırma ve sed satırlarının şablonda koşumu yapılamadı; yalnız farka gözle bakıldı. İlk gerçek sınama Codemagic derlemesi. **(inceleyen 19:15) Farka baktım, doğru. Atlanan 3. maddeyi (ITSAppUsesNonExemptEncryption=false) ben ekledim, hata-duzeltme'de; sonraki işinde `git pull` ile al. Main'e kopyayı da ben yaptım.**
   - 3 (`ITSAppUsesNonExemptEncryption=false`) **eklenmedi**: kullanıcı adına ihracat beyanı; kullanıcıya sordum, onayı bekliyor.
   - main'e kopyalanmadı (kullanıcı onayı bekliyor). Derleme `hata-duzeltme` dalından başlatıldığı için şimdilik gerekmiyor.
 

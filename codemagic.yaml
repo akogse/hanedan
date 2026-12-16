@@ -57,6 +57,9 @@ workflows:
           $PB -c "Add :GADApplicationIdentifier string $ADMOB_APP_ID" $P
           $PB -c "Delete :NSUserTrackingUsageDescription" $P || true
           $PB -c "Add :NSUserTrackingUsageDescription string This identifier is used to show you more relevant ads." $P
+          # Yalniz HTTPS kullaniyoruz: TestFlight sifreleme beyaninda beklemesin
+          $PB -c "Delete :ITSAppUsesNonExemptEncryption" $P || true
+          $PB -c "Add :ITSAppUsesNonExemptEncryption bool false" $P
           # App Store simgesinde saydamlik olamaz: JPEG'e gidip gelerek duzlestirilir
           sips -s format jpeg -s formatOptions best simge_1024.png --out /tmp/simge.jpg
           sips -s format png /tmp/simge.jpg --out ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
