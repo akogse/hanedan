@@ -22681,7 +22681,7 @@ class Rs extends Phaser.Scene {
         // kahramanın üstünden başlayan sürükleme kamerayı değil kahramanı yönlendirir
         if (!s && !this.ended && !this.hud?.modalOpen && !this.menu && this.state !== "spell" && this.state !== "rally") {
           let w = this.cameras.main.getWorldPoint(e.x, e.y);
-          if (this.kahramanaDokundu(w.x, w.y)) this.drag.kahraman = !0;
+          if (this.kahramanSecilir(w.x, w.y)) this.drag.kahraman = !0;
         }
       }),
       this.input.on("pointermove", (e) => {
@@ -22762,7 +22762,7 @@ class Rs extends Phaser.Scene {
       (this.kahramanGonder(e, t), this.setState("idle"));
       return;
     }
-    if (this.kahramanaDokundu(e, t)) {
+    if (this.kahramanSecilir(e, t)) {
       this.setState("heroMove");
       return;
     }
@@ -22782,6 +22782,21 @@ class Rs extends Phaser.Scene {
     let h = this.hero;
     return !!h?.alive && (Math.hypot(e - h.x, (t - (h.y - 60)) * 0.8) < 135 || Math.hypot(e - h.x, (t - h.y) * 1.6) < 120);
   }
+  // G24: kahraman ile kule / boş yuva çakışınca parmağa en yakın olan seçilir
+  kahramanSecilir(e, t) {
+    if (!this.kahramanaDokundu(e, t)) return !1;
+    let h = this.hero,
+      uzak = Math.hypot(e - h.x, t - (h.y - 50)),
+      i = this.hitTower(e, t),
+      j = i < 0 ? this.hitSpot(e, t) : -1,
+      o = i >= 0 ? this.towers[i] : j >= 0 ? this.stage.buildSpots[j] : null;
+    return !o || uzak <= Math.hypot(e - o.x, t - (i >= 0 ? o.y - 50 * KULE_OLCEK : o.y + 20));
+  }
+  // G24: parmakla verilen hedef ekranda görünen alanın içinde kalır
+  gorusteTut(x, y) {
+    let v = this.cameras.main.worldView;
+    return { x: Phaser.Math.Clamp(x, Math.max(40, v.x + 40), Math.min(re - 40, v.right - 40)), y: Phaser.Math.Clamp(y, Math.max(60, v.y + 40), Math.min(ue - 30, v.bottom - 30)) };
+  }
   // kahramanın gideceği yer: yola yakınsa (160 birim) yolun üstüne kayar; kahraman düşmanın geçtiği yerde durur
   yolaYapis(x, y) {
     let en = null;
@@ -22796,8 +22811,9 @@ class Rs extends Phaser.Scene {
     return { x, y };
   }
   kahramanGonder(x, y) {
-    let q = this.yolaYapis(Phaser.Math.Clamp(x, 40, re - 40), Phaser.Math.Clamp(y, 60, ue - 30));
-    this.hero.alive && this.hero.moveTo(q.x, q.y);
+    let g = this.gorusteTut(x, y),
+      q = this.yolaYapis(g.x, g.y);
+    this.hero.alive && (this.hero.moveTo(q.x, q.y), (this.kahramanHedef = q));
   }
   // kahramanı sürükleyerek yönlendirme: parmağın bıraktığı yere yürür; sürerken kahramandan parmağa altın iz ve hedef halkası
   kahramanIz(x, y) {
@@ -22808,14 +22824,26 @@ class Rs extends Phaser.Scene {
     g.clear();
     if (x === void 0) return void g.setVisible(!1);
     g.setVisible(!0);
+    ({ x, y } = this.gorusteTut(x, y));
     ({ x, y } = this.yolaYapis(x, y));
     let dx = x - h.x,
       dy = y - (h.y - 10),
       L = Math.hypot(dx, dy),
-      n = Math.floor(L / 34);
-    g.fillStyle(16766080, 0.85);
-    for (let i = 1; i < n; i++) g.fillCircle(h.x + (dx * i) / n, h.y - 10 + (dy * i) / n, 5);
-    (g.lineStyle(5, 16766080, 0.95), g.strokeEllipse(x, y, 110, 44), g.lineStyle(3, 16777215, 0.6), g.strokeEllipse(x, y, 70, 28));
+      n = Math.floor(L / 40);
+    for (let i = 1; i < n; i++) {
+      let px = h.x + (dx * i) / n,
+        py = h.y - 10 + (dy * i) / n;
+      (g.fillStyle(2759178, 0.6), g.fillCircle(px, py, 12), g.fillStyle(16766080, 1), g.fillCircle(px, py, 9));
+    }
+    (g.lineStyle(11, 2759178, 0.6), g.strokeEllipse(x, y, 156, 62), g.lineStyle(7, 16766080, 1), g.strokeEllipse(x, y, 156, 62), g.lineStyle(4, 16777215, 0.8), g.strokeEllipse(x, y, 96, 38));
+  }
+  // G24: oyuncunun gönderdiği yere varınca küçük "geldi" halkası (bir kez)
+  kahramanVardiMi() {
+    let q = this.kahramanHedef,
+      h = this.hero;
+    if (!q) return;
+    if (!h.alive || h.guardX !== q.x || h.guardY !== q.y) return void (this.kahramanHedef = null);
+    if (Math.hypot(h.x - q.x, h.y - q.y) < 12) ((this.kahramanHedef = null), this.fx.ring(q.x, q.y, 70, 16766080, 500, 6));
   }
   setState(e) {
     if (((this.state = e), this.hero.select(e === "heroMove"), e !== "rally"))
@@ -24198,6 +24226,7 @@ class Rs extends Phaser.Scene {
     if (this.bekliyor) return;
     this.onPlanGuncelle();
     if (this.paused || this.ended) return;
+    this.kahramanHedef && this.kahramanVardiMi();
     if (this.speed < 2 && this.waves.running) this.hizliKaldi = !1;
     let s = Math.min(t / 1000, 0.05) * this.speed * OYUN_TEMPO;
     muzikNefes(Math.min(t / 1000, 0.05));
