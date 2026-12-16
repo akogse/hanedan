@@ -1,6 +1,6 @@
 """N36: örnek görselleri kodlamaya hazırlar (kırpıp paketler, alfayı önceden çarpar) ve farklı RDO değerleriyle
 KTX2 (UASTC + zstd) üretir. Actions'ta çalışır; BASISU ortam değişkeni basisu yolunu verir.
-kullanım: python araclar/basis_deneme.py 1,2,3,4   (depo kökünden; çıktı: cikti/)
+kullanım: python araclar/basis_deneme.py 1,2,3,4 [seviye 0-4] [ad parçaları]; rdo=0: RDO kapalı   (depo kökünden; çıktı: cikti/)
 Aynı hazırlık yerelde `hazirla()` ile yeniden üretilebildiği için başvuru PNG'leri çıktıya konmaz."""
 import json, os, re, struct, subprocess, sys
 from PIL import Image
@@ -42,16 +42,19 @@ def hazirla(yol, tablo, anahtar=None):
 
 if __name__ == '__main__':
     rdo = [r.strip() for r in (sys.argv[1] if len(sys.argv) > 1 else '1,2,3,4').split(',')]
+    seviye = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else '2'
+    suzgec = [a for a in (sys.argv[3] if len(sys.argv) > 3 else '').split(',') if a]
     tablo, satir = kirp_tablosu(), []
     os.makedirs('hazir', exist_ok=True)
-    for yol in LISTE:
+    for yol in (y for y in LISTE if not suzgec or any(a in y for a in suzgec)):
         ad = os.path.splitext(os.path.basename(yol))[0]
         png = 'hazir/%s.png' % ad
         im = hazirla(yol, tablo); im.save(png)
         for r in rdo:
             cik = 'cikti/rdo%s' % r
             os.makedirs(cik, exist_ok=True)
-            subprocess.run([os.environ['BASISU'], '-ktx2', '-uastc', '-uastc_rdo_l', r, png, '-output_path', cik], check=True)
+            rdo_ayar = [] if float(r) == 0 else ['-uastc_rdo_l', r]
+            subprocess.run([os.environ['BASISU'], '-ktx2', '-uastc', '-uastc_level', seviye, *rdo_ayar, png, '-output_path', cik], check=True)
             k = '%s/%s.ktx2' % (cik, ad)
             with open(k, 'rb') as f:
                 ustsik = struct.unpack('<I', f.read(48)[44:48])[0]   # 2 = zstd

@@ -5,7 +5,13 @@ on:
     inputs:
       rdo:
         description: "uastc_rdo_l değerleri"
-        default: "1,2,3,4"
+        default: "0"
+      seviye:
+        description: "uastc_level (0-4)"
+        default: "4"
+      ornek:
+        description: "yalnız adında bunlar geçenler (boş: hepsi)"
+        default: "ates_iblisi,boss_iskar,aldric"
 permissions:
   contents: write
 jobs:
@@ -29,10 +35,12 @@ jobs:
       - name: Kodla (UASTC, RDO taraması)
         env:
           RDO: ${{ inputs.rdo }}
+          SEVIYE: ${{ inputs.seviye }}
+          ORNEK: ${{ inputs.ornek }}
         run: |
           set -euo pipefail
           pip install pillow
-          python araclar/basis_deneme.py "$RDO"
+          python araclar/basis_deneme.py "$RDO" "$SEVIYE" "$ORNEK"
       - uses: actions/upload-artifact@v4
         with:
           name: basis-deneme
