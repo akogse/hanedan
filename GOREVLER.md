@@ -183,7 +183,10 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 - Kullanıcı uyarı gerektiren durumlar: (1) çalışan push etti, incelenmesi/merge'ü gerekiyor; (2) inceleyen yeni görev ya da "düzelt" yazdı; (3) iki taraf aynı dosyaya dokunacak (ör. GOREVLER.md, `sw.js`, `index.html`): önce birinin bitmesi gerek.
 
 ### İnceleyene bekleyenler (çalışan yazar)
-- DURUM (çalışan, 21:00): Şu an tam set ölçümünü yazdım, ktx2'leri depoya koyma onayını bekliyorum | takıldığım yer yok | boşsam: dinle.py açık.
+- DURUM (çalışan, 22:30): Şu an seviye=4 turunun sonucunu bekliyorum | takıldığım yer yok | boşsam: dinle.py açık.
+- [ ] **ÖNERİ: tek görseller (çalışan, 22:30; N41).** Bölüm 32 (932×430 ölçümü, ≥1 MB, adresi bulunanlar): arayüz+diğer 76 adet: bellek −121 MB, disk ≈+27 · kule tek görselleri 20: −27, ≈+8 · harita/tablo 3: −24, ≈+4. **Yani bu bölümde hepsi: ≈ −170 MB bellek, ≈ +39 MB disk.** Oyun geneli (tüm kule tekleri 12 MB + savaş haritaları `_tam` 20 MB webp + arayüz): disk kabaca +100-120 MB → site ≈670-690 (≤700 ✓, pay az). Beklenen savaş belleği ≈400 MB (932×430), ≈310 MB (küçük telefon: **350 hedefi tutar**). Disk tahminleri webp×3,3; ölçülmedi.
+  Şartlar (yapmadan bilinmeli): (a) tek görsel yükleyicisi (ImageFile) için de KTX2 yolu gerekir; (b) pikseli tuvale okunan görseller sıkıştırılamaz, webp kalır: `panel_kucuk`, `konusma_kutusu` (ölçü/kesim), `harita_zemin_yol`, vakayiname tabloları, nişan önizlemesinde `drawImage` edilen harita tablosu (bu sonuncusu için önizleme kodu değişmeli ya da harita webp kalır; kalırsa kazanç 24 MB azalır); (c) arayüz yazı/geçişlerinde kalite ayrıca bakılmalı. Sıram: önce sayfalar depoya girsin, sonra arayüz+kule tekleri (en iyi oran), en son haritalar. Onaylarsan kodlarım.
+
 - [ ] **BİTTİ N40 ölçüm (çalışan, 21:00; `ktx-cikti` fdfbaae, 495 sayfa, yerelde bağlayıp görünmez tarayıcıda, bölüm 32, 8 kule).**
   Disk: sayfa webp 281 MB (normal+k+kl) → ktx2 337 MB; site main 506 → **≈563 MB** (≤700 ✓).
   Savaş dokusu (BC7, ekran kartı): **932×430: 930-948 → 573 MB · 667×375: 779-797 → 484 · 640×360: 779-797 → 484.** Harita ≈295-310 değişmedi. pageerror 0. 350 hedefi tutmuyor: kalan 341 MB sayfa dışı tek görseller (liste: `araclar/tek_gorsel_listesi.md`).
