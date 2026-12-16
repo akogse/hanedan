@@ -10443,10 +10443,13 @@ function siradakiIndir(sahne) {
       maske = [tabloVideo(tabloBul(b))?.mask, !tabloBul(b) && Rt[ck]?.mask];
     for (let k of [haritaKucuk(b), ...efx, ...savasDosyalari(b, s.hero, !1), ...kuleOnYuk(b, !0)]) {
       let u = et[k]?.url ?? zt[k];
-      if (u && !onInen.has(u) && !sahne.textures.exists(k)) liste.push(u);
+      let ktx = u && KTX[u];
+      if (ktx) liste.push(BASIS_ISCI, BASIS_JS, BASIS_WASM);
+      if (u && !onInen.has(ktx || u) && !sahne.textures.exists(k)) liste.push(ktx || u);
     }
     for (let u of maske) if (u && !onInen.has(u)) liste.push(u);
   }
+  liste = [...new Set(liste)].filter((u) => !onInen.has(u));
   let sira = () => {
     // yalnız Harita açıkken sürer: savaşta bant genişliği savaşındır
     if (!sahne.sys.isActive() || !liste.length || !navigator.onLine) return;
@@ -10482,54 +10485,164 @@ var KIRP = {"assets/anim_asker_agir_piyade_olum.webp?v=2dc5bb90":[226,224,678,59
 // N33-G: sayfa iner inmez saydam kenarları kırpılmış kareler sıkı paketlenip ekran kartına öyle yüklenir (dosya aynı,
 // yeniden sıkıştırma yok; kare boyu/yerleşim "trim" ile aynen korunur). Tuval yüklemeden hemen sonra boşaltılır; bellekte
 // yalnız asıl resim kalır (eskisi gibi). Ekran kartı bağlamı kaybolursa tuval o resimden yeniden çizilir.
+// kırpılmış karelerin sayfadaki yeri (araclar/basis_deneme.py hazirla() ile birebir aynı olmalı)
+function kirpYerlesim(d, W) {
+  let yer = [],
+    x = 0,
+    y = 0,
+    h = 0;
+  for (let i of [...Array(d.length / 4).keys()].sort((a, b) => d[b * 4 + 3] - d[a * 4 + 3])) {
+    let w = d[i * 4 + 2];
+    (x + w > W && ((y += h + 2), (x = 0), (h = 0)), (yer[i] = [x, y]), (x += w + 2), (h = Math.max(h, d[i * 4 + 3])));
+  }
+  return yer;
+}
+// sayfayı kırpılmış dokuya çevirip ekler; uygun değilse null (çağıran ham sayfayı ekler). Yükleyici ve kule arka plan yolu ortak kullanır.
+function kirpEkle(tm, key, img, url) {
+  let k = KIRP[url];
+  if (!k || !img || img.width !== k[2] || !tm.game.renderer.gl || tm.exists(key)) return null;
+  let [fw, fh, , W, H, d] = k,
+    n = d.length / 4,
+    sutun = Math.floor(img.width / fw),
+    yer = kirpYerlesim(d, W),
+    cv = document.createElement("canvas");
+  let ciz = () => {
+    cv.width = W;
+    cv.height = H;
+    let c = cv.getContext("2d");
+    if (!c) return !1;
+    for (let i = 0; i < n; i++) {
+      let [bx, by, w, h] = d.slice(i * 4, i * 4 + 4);
+      c.drawImage(img, (i % sutun) * fw + bx, Math.floor(i / sutun) * fh + by, w, h, yer[i][0], yer[i][1], w, h);
+    }
+    return !0;
+  };
+  if (!ciz()) return null;
+  let tex = tm.create(key, cv, W, H);
+  if (!tex) return null;
+  tex.add("__BASE", 0, 0, 0, W, H);
+  for (let i = 0; i < n; i++) {
+    let [bx, by, w, h] = d.slice(i * 4, i * 4 + 4);
+    tex.add(i, 0, yer[i][0], yer[i][1], w, h).setTrim(fw, fh, bx, by, w, h);
+  }
+  let gt = tex.source[0].glTexture,
+    yukle = gt._processTexture;
+  gt._processTexture = function () {
+    (cv.width || ciz(), yukle.call(this), (cv.width = cv.height = 0));
+  };
+  cv.width = cv.height = 0;
+  (tm.emit("addtexture", key, tex), tm.emit("addtexture-" + key, tex));
+  return tex;
+}
 var KIRP_YAMA = (() => {
   let asil = Phaser.Loader.FileTypes.SpriteSheetFile.prototype.addToCache;
   Phaser.Loader.FileTypes.SpriteSheetFile.prototype.addToCache = function () {
     // derle.py tablodaki adlara da sürüm eki (?v=) koyar: adres aynen eşleşir
-    let k = KIRP[this.url],
-      img = this.data,
-      tm = this.cache;
-    if (!k || !img || img.width !== k[2] || !tm.game.renderer.gl || tm.exists(this.key)) return asil.call(this);
-    let [fw, fh, , W, H, d] = k,
-      n = d.length / 4,
-      sutun = Math.floor(img.width / fw),
-      yer = [],
-      cv = document.createElement("canvas");
-    {
-      let x = 0,
-        y = 0,
-        h = 0;
-      for (let i of [...Array(n).keys()].sort((a, b) => d[b * 4 + 3] - d[a * 4 + 3])) {
-        let w = d[i * 4 + 2];
-        (x + w > W && ((y += h + 2), (x = 0), (h = 0)), (yer[i] = [x, y]), (x += w + 2), (h = Math.max(h, d[i * 4 + 3])));
-      }
-    }
-    let ciz = () => {
-      cv.width = W;
-      cv.height = H;
-      let c = cv.getContext("2d");
-      if (!c) return !1;
-      for (let i = 0; i < n; i++) {
-        let [bx, by, w, h] = d.slice(i * 4, i * 4 + 4);
-        c.drawImage(img, (i % sutun) * fw + bx, Math.floor(i / sutun) * fh + by, w, h, yer[i][0], yer[i][1], w, h);
-      }
-      return !0;
-    };
-    if (!ciz()) return asil.call(this);
-    let tex = tm.create(this.key, cv, W, H);
+    let tex = kirpEkle(this.cache, this.key, this.data, this.url);
     if (!tex) return asil.call(this);
-    tex.add("__BASE", 0, 0, 0, W, H);
-    for (let i = 0; i < n; i++) {
-      let [bx, by, w, h] = d.slice(i * 4, i * 4 + 4);
-      tex.add(i, 0, yer[i][0], yer[i][1], w, h).setTrim(fw, fh, bx, by, w, h);
-    }
-    let gt = tex.source[0].glTexture,
-      yukle = gt._processTexture;
-    gt._processTexture = function () {
-      (cv.width || ciz(), yukle.call(this), (cv.width = cv.height = 0));
+    this.pendingDestroy(tex);
+  };
+  return !0;
+})();
+// N38: animasyon sayfası tabloda varsa webp yerine KTX2 iner; işçide ekran kartının biçimine çevrilir (bellek 1/4).
+// Dosyanın içi zaten kırpılmış ve ön-çarpılmış alfalıdır. Tablo boşken hiçbir şey değişmez (araclar/ktx_tablo.py yazar).
+// KTX-BAS
+var KTX = {};
+// KTX-SON
+var BASIS_JS = "assets/basis/basis_transcoder.js?v=8732a5b8",
+  BASIS_WASM = "assets/basis/basis_transcoder.wasm?v=55f1c1fc",
+  BASIS_ISCI = "assets/basis/isci.js?v=df736739";
+var ktxBicimi = null,
+  ktxIsci = null,
+  ktxBekleyen = new Map(),
+  ktxSira = 0;
+function ktxBicimSec(gl) {
+  if (ktxBicimi) return ktxBicimi;
+  // [basis çeviri kodu, WebGL iç biçimi]; hiçbiri yoksa RGBA (13)
+  for (let [uzanti, kod, ic] of [
+    ["WEBGL_compressed_texture_astc", 10, 37808],
+    ["WEBGL_compressed_texture_etc", 1, 37496],
+    ["EXT_texture_compression_bptc", 6, 36492],
+    ["WEBGL_compressed_texture_s3tc", 3, 33779],
+  ])
+    if (gl.getExtension(uzanti)) return (ktxBicimi = [kod, ic]);
+  return (ktxBicimi = [13, 0]);
+}
+function ktxCevir(buf, bicim) {
+  if (!ktxIsci) {
+    ktxIsci = new Worker(BASIS_ISCI);
+    ktxIsci.onmessage = ({ data: c }) => {
+      let b = ktxBekleyen.get(c.id);
+      (ktxBekleyen.delete(c.id), c.hata ? b[1](new Error(c.hata)) : b[0](c));
     };
-    cv.width = cv.height = 0;
-    (tm.emit("addtexture", this.key, tex), tm.emit("addtexture-" + this.key, tex), this.pendingDestroy(tex));
+    // işçi hiç açılamazsa bekleyenler hata alır (yükleme ekranı yeniden dener)
+    ktxIsci.onerror = () => {
+      for (let b of ktxBekleyen.values()) b[1](new Error("isci"));
+      (ktxBekleyen.clear(), ktxIsci.terminate(), (ktxIsci = null));
+    };
+  }
+  let tam = (u) => new URL(u, location.href).href;
+  return new Promise((tamam, red) => {
+    let id = ++ktxSira;
+    (ktxBekleyen.set(id, [tamam, red]), ktxIsci.postMessage({ id, buf, bicim, js: tam(BASIS_JS), wasm: tam(BASIS_WASM) }, [buf]));
+  });
+}
+// çevrilmiş KTX2 verisinden kareli doku kurar (yükleyici ve kule arka plan yolu ortak kullanır)
+function ktxEkle(tm, key, c, [kod, ic], url, cfg) {
+  let { w, h, veri } = c;
+  let tex;
+  if (kod !== 13)
+    tex = tm.addCompressedTexture(key, { compressed: !0, generateMipmap: !1, width: w, height: h, internalFormat: ic, format: ic, mipmaps: [{ data: veri, width: w, height: h }] });
+  else {
+    let cv = document.createElement("canvas");
+    ((cv.width = w), (cv.height = h), cv.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(veri.buffer), w, h), 0, 0));
+    ((tex = tm.create(key, cv, w, h)), tex?.add("__BASE", 0, 0, 0, w, h), tex && (tm.emit("addtexture", key, tex), tm.emit("addtexture-" + key, tex)));
+  }
+  if (!tex) return null;
+  let k = KIRP[url],
+    fw = cfg.frameWidth,
+    fh = cfg.frameHeight;
+  if (k) {
+    let [, , , W, , d] = k,
+      yer = kirpYerlesim(d, W);
+    for (let i = 0; i < d.length / 4; i++) {
+      let [bx, by, gw, gh] = d.slice(i * 4, i * 4 + 4);
+      tex.add(i, 0, yer[i][0], yer[i][1], gw, gh).setTrim(fw, fh, bx, by, gw, gh);
+    }
+  } else {
+    let sutun = Math.floor(w / fw),
+      n = (cfg.endFrame ?? sutun * Math.floor(h / fh) - 1) + 1;
+    for (let i = 0; i < n; i++) tex.add(i, 0, (i % sutun) * fw, Math.floor(i / sutun) * fh, fw, fh);
+  }
+  return tex;
+}
+var KTX_YAMA = (() => {
+  let P0 = Phaser.Loader.FileTypes.SpriteSheetFile.prototype,
+    indir = Phaser.Loader.File.prototype.load,
+    ekle = P0.addToCache;
+  P0.load = function () {
+    let r = this.cache.game.renderer;
+    if (!this.asilUrl && KTX[this.url] && r.gl) {
+      this.asilUrl = this.url;
+      this.url = KTX[this.url];
+      this.xhrSettings.responseType = "arraybuffer";
+      this.onProcess = function () {
+        this.state = Phaser.Loader.FILE_PROCESSING;
+        let bicim = ktxBicimSec(r.gl);
+        ktxCevir(this.xhrLoader.response, bicim[0]).then(
+          (c) => ((this.data = { ktx: c, bicim }), this.onProcessComplete()),
+          () => this.onProcessError(),
+        );
+      };
+    }
+    return indir.call(this);
+  };
+  P0.addToCache = function () {
+    let c = this.data?.ktx;
+    if (!c) return ekle.call(this);
+    if (this.cache.exists(this.key)) return this.pendingDestroy(this.cache.get(this.key));
+    let tex = ktxEkle(this.cache, this.key, c, this.data.bicim, this.asilUrl, this.config);
+    tex && this.pendingDestroy(tex);
   };
   return !0;
 })();
@@ -10616,11 +10729,18 @@ async function kuleKuyrukIsle() {
       r = et[k];
     try {
       if (sc.sys?.isActive() || sc.sys?.isPaused()) {
-        let bmp = await createImageBitmap(await (await fetch(r.url)).blob());
+        let gl = sc.game.renderer.gl,
+          ktx = gl && KTX[r.url],
+          yanit = await fetch(ktx || r.url);
+        if (!yanit.ok) throw new Error(yanit.status);
+        let bicim = ktx && ktxBicimSec(gl),
+          veri = ktx ? await ktxCevir(await yanit.arrayBuffer(), bicim[0]) : await createImageBitmap(await yanit.blob());
         if ((sc.sys?.isActive() || sc.sys?.isPaused()) && !sc.textures.exists(k)) {
-          sc.textures.addSpriteSheet(k, bmp, { frameWidth: r.frameWidth, frameHeight: r.frameHeight, endFrame: r.frames - 1 });
+          let cfg = { frameWidth: r.frameWidth, frameHeight: r.frameHeight, endFrame: r.frames - 1 };
+          if (ktx) ktxEkle(sc.textures, k, veri, bicim, r.url, cfg);
+          else kirpEkle(sc.textures, k, veri, r.url) || sc.textures.addSpriteSheet(k, veri, cfg);
           sc.load.emit("filecomplete", k, "spritesheet");
-        } else bmp.close?.();
+        } else veri.close?.();
       }
     } catch (x) {}
     YUKLENIYOR.delete(k);
@@ -21533,7 +21653,7 @@ class Rs extends Phaser.Scene {
     (r(0), this.load.on("progress", r), this.load.once("complete", () => this.yukHata.length || (sayac.remove(), ipSay.remove(), ogeler.forEach((x) => x.destroy()))));
   }
   yukHataTut(f) {
-    if (f.type === "image" || f.type === "spritesheet") this.yukHata.push({ tur: f.type, k: f.key, u: f.url, c: f.config });
+    if (f.type === "image" || f.type === "spritesheet") this.yukHata.push({ tur: f.type, k: f.key, u: f.asilUrl ?? f.url, c: f.config });
   }
   // N31: dosyalar gelmeden savaş kurulmaz (eksik dokuyla yeşil kutulu ekran olmasın). Yükleme ekranı durur, sessizce yeniden denenir.
   baglantiBekle() {
