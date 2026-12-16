@@ -86,7 +86,8 @@
 <script>/*OYUN_KODU*/</script>
 
 <script>
-if ('serviceWorker' in navigator) {
+// uygulama kabugunda (Capacitor) dosyalar zaten telefonda: servis calisani kaydedilmez
+if ('serviceWorker' in navigator && !window.Capacitor) {
   // yeni sürüm gelince eski kopyayla devam etme: yeni çalışan devraldığı an sayfayı bir kez yenile
   var yenilendi = false, ilkKurulum = !navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', function () { if (ilkKurulum || yenilendi) return; yenilendi = true; location.reload(); });

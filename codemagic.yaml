@@ -1,0 +1,97 @@
+# Codemagic derlemeleri. Anahtarlar DEPOYA YAZILMAZ:
+#  - iOS: ortam degiskeni grubu "app_store_connect" -> APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_KEY_IDENTIFIER,
+#         APP_STORE_CONNECT_PRIVATE_KEY, CERTIFICATE_PRIVATE_KEY (dagitim sertifikasi icin yeni bir RSA anahtari)
+#  - Android: Codemagic "Code signing identities > Android keystores" altinda "hanedan_keystore" adli anahtar
+workflows:
+  ios-testflight:
+    name: iOS TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      groups:
+        - app_store_connect
+      vars:
+        BUNDLE_ID: com.dynastysiege
+      node: 22
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Bagimliliklar ve www
+        script: |
+          npm install
+          npm run www
+      - name: iOS projesi
+        script: |
+          npx cap add ios
+          npx cap sync ios
+      - name: Yatay ekran, gizli durum cubugu, simge
+        script: |
+          P=ios/App/App/Info.plist
+          PB=/usr/libexec/PlistBuddy
+          for K in UISupportedInterfaceOrientations "UISupportedInterfaceOrientations~ipad"; do
+            $PB -c "Delete :$K" $P || true
+            $PB -c "Add :$K array" $P
+            $PB -c "Add :$K:0 string UIInterfaceOrientationLandscapeLeft" $P
+            $PB -c "Add :$K:1 string UIInterfaceOrientationLandscapeRight" $P
+          done
+          for K in UIRequiresFullScreen UIStatusBarHidden; do
+            $PB -c "Delete :$K" $P || true
+            $PB -c "Add :$K bool true" $P
+          done
+          $PB -c "Delete :UIViewControllerBasedStatusBarAppearance" $P || true
+          $PB -c "Add :UIViewControllerBasedStatusBarAppearance bool false" $P
+          # App Store simgesinde saydamlik olamaz: JPEG'e gidip gelerek duzlestirilir
+          sips -s format jpeg -s formatOptions best simge_1024.png --out /tmp/simge.jpg
+          sips -s format png /tmp/simge.jpg --out ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
+      - name: Imzalama
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
+          keychain add-certificates
+          xcode-project use-profiles
+      - name: Surum ve derleme numarasi
+        script: |
+          cd ios/App
+          sed -i '' 's/MARKETING_VERSION = [^;]*;/MARKETING_VERSION = 1.0;/' App.xcodeproj/project.pbxproj
+          agvtool new-version -all "$PROJECT_BUILD_NUMBER"
+      - name: IPA
+        script: |
+          xcode-project build-ipa --workspace ios/App/App.xcworkspace --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
+        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
+        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        submit_to_testflight: true
+
+  android-aab:
+    name: Android AAB (yalniz derleme)
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      android_signing:
+        - hanedan_keystore
+      node: 22
+      java: 21
+    scripts:
+      - name: Bagimliliklar ve www
+        script: |
+          npm install
+          npm run www
+      - name: Android projesi
+        script: |
+          npx cap add android
+          npx cap sync android
+          sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
+          sed -i "s/versionCode [0-9]*/versionCode $PROJECT_BUILD_NUMBER/; s/versionName \"[^\"]*\"/versionName \"1.0\"/" android/app/build.gradle
+      - name: AAB ve imza
+        script: |
+          cd android
+          ./gradlew bundleRelease
+          jarsigner -keystore "$CM_KEYSTORE_PATH" -storepass "$CM_KEYSTORE_PASSWORD" -keypass "$CM_KEY_PASSWORD" \
+            app/build/outputs/bundle/release/app-release.aab "$CM_KEY_ALIAS"
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
