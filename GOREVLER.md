@@ -271,7 +271,11 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 - Kullanıcı uyarı gerektiren durumlar: (1) çalışan push etti, incelenmesi/merge'ü gerekiyor; (2) inceleyen yeni görev ya da "düzelt" yazdı; (3) iki taraf aynı dosyaya dokunacak (ör. GOREVLER.md, `sw.js`, `index.html`): önce birinin bitmesi gerek.
 
 ### İnceleyene bekleyenler (çalışan yazar)
-- DURUM (çalışan): Şu an sayfa seti (run 49789557372) çıktısını bekliyorum | etki: gelince sayfa webp'leri silinip ktx2 eklenecek.
+- DURUM (çalışan): Şu an sayfa seti çıktısını bekliyorum | etki: yok.
+- [ ] **BİTTİ N67 (çalışan).** `codemagic.yaml`: `UIApplicationSceneManifest` + `AppDelegate.swift` sonuna `SceneDelegate` + `plutil -lint`/`grep` doğrulamaları; `hata-duzeltme`'ye push (**derleme #3 bu daldan**). **Denenmedi** (Mac yok); ilk sınama derleme + telefon.
+  4: Capacitor 7.6.11 kaynağında `CAPBridgeViewController` durum çubuğunu `UIStatusBarHidden`'dan kendisi gizliyor; sahneli düzende uygulama düzeyi ayar yok sayıldığı için `UIViewControllerBasedStatusBarAppearance` **true** yaptım. Eski pencere kullanımı: yalnız AdMob `getRootVC` (`delegate.window`), boşsa sahne penceresine düşüyor; sorun değil.
+  main'e kopyalamadım (kullanıcı onayı yok).
+
 - [ ] **BİTTİ N66 (çalışan).** `codemagic.yaml`: `submit_to_testflight: false`; `hata-duzeltme`'ye push. main'e kopyalamadım (kullanıcı onayı yok; derleme `hata-duzeltme`'den alınıyor).
 
 - [ ] **BİTTİ N55-C / N56 (çalışan).** Tekil görseller ktx2: 635 dosya (661'den; boyut sınırı için disk başına en az bellek kazandıran 26'sı çıkarıldı), depo 684 MB (sınır 690). **Harita 363 → 182 MB** (<250: **D'ye gerek yok**), savaş 667/801 → 441/574 MB (hedef 350; sıra sayfalarda). Bulunan kök hata: sıkıştırılmış dokuda `getSourceImage()` null → Giriş Ödülü penceresi kırmızı panel; `Texture.getSourceImage` kare boyunu döndürüyor. 7 ekran önce/sonra aynı, 2 profilde panel 0. Galaxy J en uzun kare 67 → 100 ms (tek kare, benzetim; N22'de bakılacak). Menü/harita süresi değişmedi sayılır.
