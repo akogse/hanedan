@@ -22,6 +22,11 @@ Tür: **kod** = yerleşim/hizalama/boyut/zamanlama/okunurluk/akış. **görsel**
 | 11 | Savaş (inşa halkası) | Halka ekran kenarında HUD ve yetenek düğmesiyle çakışıyor | kod |
 | 12 | Güç penceresi | Sol liste ince çizgili tablo gibi, satır yazıları küçük | kod (boyut), çizgiler #24 |
 | 13 | Ayarlar | Anahtar altındaki "Açık" yazıları ve destek adresi küçük | kod |
+| 14a | Ana menü | İç metinlerde sayılar altın rakam setiyle çiziliyor, cümle içinde farklı taban/renk duruyor (N83-b; tasarım kararı gerekiyor: altın rakam bilerek kurulmuştu) | karar |
+| 15a | Ana menü | Ad + bölüm yazısı şövalye resminin üstüne zeminsiz biniyor (N83-c) | kod (yer) ya da görsel zemin |
+| 16a | Ana menü | "English" / "Bilgi" etiketleri alt kenara yapışık (N83-d) | kod |
+| 17a | Ana menü | "Günün savaşı hazır" kurdelesi kale kulelerinin üstünde (N83-e) | kod |
+| 18a | Brifing | Başlık tacı/kurdelesi üstteki altın sayacının simgesini örtüyor (N84 eki) | kod |
 
 ## B. Görsel gerekli (tek ZIP olarak istenecek)
 
@@ -75,3 +80,5 @@ Vakayiname yeni sayfa (#16, #18), kilit açılışı (haritada yeni düğme/öze
 - Kızıl Ay, Sonsuz (brifing ve savaş), karşı saldırı seçimi, emanet töreni, mini oyun sonucu, boss şeridi (görsel, sorun yok) görüldü.
 - #19 eski #31'i (kahraman izi) karşılıyor.
 - **Hâlâ görülmedi:** açılış videosu (cihazda), haberci sandığı ödül anı, mektup "Dokun!", füzyon, son söz/jenerik, Sonsuz sonu, satın alma onayı, çevrimdışı açılış, N76 kahverengi kare (üretilemedi).
+- N83-a: "OGUZHAN": yazı tipinde Ğ var, "Oğuzhan" kaydı tarayıcıda Ğ ile çiziliyor (ana menü ve harita denendi); büyük olasılıkla ad Ğ'siz girildi. iPhone WebKit'te denenmedi.
+- Logodaki İngilizce slogan TR'de kalıyor (logo kararı; değiştirilmedi, N83-f).
