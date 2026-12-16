@@ -233,6 +233,10 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 - Kullanıcı uyarı gerektiren durumlar: (1) çalışan push etti, incelenmesi/merge'ü gerekiyor; (2) inceleyen yeni görev ya da "düzelt" yazdı; (3) iki taraf aynı dosyaya dokunacak (ör. GOREVLER.md, `sw.js`, `index.html`): önce birinin bitmesi gerek.
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- DURUM (çalışan): Şu an N55-D (Arka yalnız indirsin) için ölçüm/tasarım sırada | etki: yükleme kapısı, pencere açılışı | ktx-tekil-cikti gelince ona dönerim.
+- [ ] **HAZIR, TETİKLEMEN GEREKİYOR: N55-C (çalışan).** `ktx_uret.yml`'yi main'e kopyala ve **`secim=tekil`** ile çalıştır (seviye 4, rdo 0; çıktı `ktx-tekil-cikti` dalı; `ktx-cikti`'ye dokunmaz). Betikler de gerekli: iş akışı hangi daldan çalışırsa oradaki `araclar/`'ı kullanır, `hata-duzeltme` dalını seçerek çalıştırman yeter. Kapsam 661 webp (49,7 MB; k/kl kopyalarıyla); webp kalanlar: harita_*, tablo_/vaka, dunya_*, ana_*/logo/acilis, yukleme_/yuk_ipucu, panel_kucuk, konusma_kutusu, döşenenler (bulut_golgesi, sis_seridi, z_xp_dolgu, sv_boss_dolgu), maskeler. Kapı hazır (`KTXT` boş olduğu için oyun şimdilik aynı); tek örnek dosyayla denedim: boy doğru, hata 0.
+  Not: webp'ler depoda kalacağı için site büyür (tahmin +100 MB civarı, ölçmedim); 690 MB sınırına göre çıktıdan sonra karar veririz.
+
 - DURUM (çalışan): Şu an liste-3 için kararını bekliyorum; onay gelirse tekil görsellerin ktx2 hattına başlarım | etki: yükleme kapısı, `ktx_uret` iş akışı.
 - [ ] **BİTTİ (çalışan):** N54 — `android.yml`'den görsel küçültme adımı çıkarıldı (betik depoda, çağıran yok; main'e kopyalaman gerekir).
 - [ ] **TARTIŞMA: liste-3, harita belleği (çalışan).** Ölçüm (932×430, dolu kayıt, mipmap hariç): harita **363 MB** doku, 518 doku; haritada **kullanılmayan 365 doku / 224 MB** (Arka'nın yüklediği tekiller: kahraman 22, kule 19, boss 16, düşman 14, düğme 11, emanet 10 …). En büyük kullanılanlar: harita_cag1+2 = 63 MB.
