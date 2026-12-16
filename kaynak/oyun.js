@@ -10333,6 +10333,9 @@ for (let k in EFX) et[k] = { url: EFX[k].url, frameWidth: EFX[k].frameWidth, fra
 var SAVASTA_BIRAK = ["harita_cag1", "harita_cag2", "dunya_cag1_genis", "dunya_cag2_genis", "ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo", "brf_brifing_harita_cercevesi"];
 // N23: seviye 2/3, dal ve füzyon kule resimleri bölüm başında değil, gerekeceği anda (kule bir seviye altındayken) iner
 var KULE_GECIKMELI = /^kule_[a-z]+_[23]$|^kule_[a-z]+_dal_[a-z]+$|^kule_fuzyon_[a-z]+_\d$/;
+// N23: kahraman yeteneği / özel düşman efektleri yalnız o savaşta kullanılacaksa iner (görsel aynı)
+var EFX_YETENEK = { royalGuard: ["efx_kraliyet_muhafizi"], ravenSwarm: ["efx_kuzgun_suru"], meteor: ["efx_meteor"], shieldWall: ["efx_kalkan_duvari"], huntersMark: ["efx_avci_isareti"], elementStorm: ["efx_tipi"], anvilStrike: ["efx_ors_darbesi"] };
+var EFX_SARTLI = new Set([...Object.values(EFX_YETENEK).flat(), "efx_kizil_ay_dalgasi", "efx_harita_sonraki"]);
 function geriYukle(e, t) {
   for (let k of t) zt[k] && !e.textures.exists(k) && e.load.image(k, zt[k]);
 }
@@ -21203,7 +21206,7 @@ class Rs extends Phaser.Scene {
       let hk0 = haritaKucuk(e);
       if (zt[hk0] && !this.textures.exists(hk0)) this.load.image(hk0, zt[hk0]);
     }
-    this.yuklenen = [...bolumSayfalari(e, t), ...Object.keys(EFX), ...kuleOnYuk(e), ...Object.keys(zt).filter((k) => SAVAS_YALNIZ.test(k) && !(!this.init0.resume && KULE_GECIKMELI.test(k)) && !(/^kale_buyuk_(gece|kis|firtina)$/.test(k) && k !== "kale_buyuk_" + kaleHavasi(e)))];
+    this.yuklenen = [...bolumSayfalari(e, t), ...Object.keys(EFX).filter((k) => !EFX_SARTLI.has(k)), ...kuleOnYuk(e), ...Object.keys(zt).filter((k) => SAVAS_YALNIZ.test(k) && !(!this.init0.resume && KULE_GECIKMELI.test(k)) && !(/^kale_buyuk_(gece|kis|firtina)$/.test(k) && k !== "kale_buyuk_" + kaleHavasi(e)))];
     let s = this.yuklenen.filter((n) => !this.textures.exists(n));
     for (let n of s)
       if (n in et) {
@@ -21403,6 +21406,7 @@ class Rs extends Phaser.Scene {
     if (
       ((this.hero = new Ms(this, he[s], Ne(P().heroXp[s] ?? 0), i.x, i.y - 40)),
       (this.towers = e.buildSpots.map(() => null)),
+      this.efxIste(),
       t)
     ) {
       for (let r of t.towers) this.placeTower(r.spot, r.type, r.level, r.rally, !1, r.branch);
@@ -22951,6 +22955,12 @@ class Rs extends Phaser.Scene {
   }
   // yükseltilen ya da satılan kulelerin artık kullanılmayan animasyon sayfaları bellekten atılır
   // (yoksa uzun bölümde her seviyenin sayfası birikir ve telefon tarayıcısı çöker)
+  efxIste() {
+    let k = this.hero.def.spells.flatMap((sp) => EFX_YETENEK[sp.id] ?? []);
+    if (this.stage.sonsuz || this.stage.waves.some((w) => w.groups?.some((g) => g.enemy === "kizilHaberci"))) k.push("efx_kizil_ay_dalgasi");
+    for (let n of k) this.yuklenen.includes(n) || this.yuklenen.push(n);
+    sayfaIste(this, k);
+  }
   // kulelerin bir sonraki adımda gösterebileceği resimler (seviye, dal, füzyon); eksik olanı kuyruğa koyar
   kuleResimIste() {
     let g = [],
