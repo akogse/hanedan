@@ -10324,6 +10324,8 @@ for (let k in EFX) et[k] = { url: EFX[k].url, frameWidth: EFX[k].frameWidth, fra
 // savaşta gerekmeyen büyük menü ve dünya haritası görselleri savaş boyunca bellekten çıkar (≈160 MB, telefon belleği):
 // ait oldukları sahne açılırken geri yüklenir
 var SAVASTA_BIRAK = ["harita_cag1", "harita_cag2", "dunya_cag1_genis", "dunya_cag2_genis", "ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo", "brf_brifing_harita_cercevesi"];
+// N23: seviye 2/3, dal ve füzyon kule resimleri bölüm başında değil, gerekeceği anda (kule bir seviye altındayken) iner
+var KULE_GECIKMELI = /^kule_[a-z]+_[23]$|^kule_[a-z]+_dal_[a-z]+$|^kule_fuzyon_[a-z]+_\d$/;
 function geriYukle(e, t) {
   for (let k of t) zt[k] && !e.textures.exists(k) && e.load.image(k, zt[k]);
 }
@@ -19378,6 +19380,12 @@ class Ss {
     let e = this.artKey(),
       t = e + "_bekle",
       s = this.sprite;
+    this.s.kuleResimPlan?.();
+    // resim henüz inmediyse eski görünüm kalır (yükseltmede iskele önünde), inince uygulanır
+    if (zt[e] && !this.s.textures.exists(e)) {
+      this.s.load.once("filecomplete-image-" + e, () => this.sprite?.active && this.artKey() === e && this.applyArt());
+      return;
+    }
     if (this.sonArt !== e) ((this.sonArt = e), this.s.kuleTemizle?.());
     {
       let a = kuleSayfalari(e).filter((i) => !this.s.textures.exists(i));
@@ -21188,7 +21196,7 @@ class Rs extends Phaser.Scene {
       let hk0 = haritaKucuk(e);
       if (zt[hk0] && !this.textures.exists(hk0)) this.load.image(hk0, zt[hk0]);
     }
-    this.yuklenen = [...bolumSayfalari(e, t), ...Object.keys(EFX), ...kuleOnYuk(e), ...Object.keys(zt).filter((k) => SAVAS_YALNIZ.test(k) && !(/^kale_buyuk_(gece|kis|firtina)$/.test(k) && k !== "kale_buyuk_" + kaleHavasi(e)))];
+    this.yuklenen = [...bolumSayfalari(e, t), ...Object.keys(EFX), ...kuleOnYuk(e), ...Object.keys(zt).filter((k) => SAVAS_YALNIZ.test(k) && !(!this.init0.resume && KULE_GECIKMELI.test(k)) && !(/^kale_buyuk_(gece|kis|firtina)$/.test(k) && k !== "kale_buyuk_" + kaleHavasi(e)))];
     let s = this.yuklenen.filter((n) => !this.textures.exists(n));
     for (let n of s)
       if (n in et) {
@@ -22771,6 +22779,14 @@ class Rs extends Phaser.Scene {
           (this.closeMenu(), this.startRally(e));
         },
       });
+    // dal/füzyon simgeleri henüz inmediyse menü, inince açılır (yerel önbellekten anlık)
+    let gerek = a.map((o) => o.icon).filter((k) => zt[k] && !this.textures.exists(k));
+    if (gerek.length) {
+      this.kuleResimIste();
+      this.load.once("complete", () => !this.ended && this.menuTarget?.kind === "tower" && this.menuTarget.index === e && !this.menu && this.openTowerMenu(e, t));
+      if (!this.load.isLoading()) this.load.start();
+      return;
+    }
     (V("menu_ac", { volume: 0.6 }),
       (this.menu = new Zt(
         this,
@@ -22928,6 +22944,34 @@ class Rs extends Phaser.Scene {
   }
   // yükseltilen ya da satılan kulelerin artık kullanılmayan animasyon sayfaları bellekten atılır
   // (yoksa uzun bölümde her seviyenin sayfası birikir ve telefon tarayıcısı çöker)
+  // kulelerin bir sonraki adımda gösterebileceği resimler (seviye, dal, füzyon); eksik olanı kuyruğa koyar
+  kuleResimIste() {
+    let g = [],
+      tw = (this.towers ?? []).filter(Boolean);
+    for (let s of tw) {
+      g.push(s.artKey());
+      if (s.branch) continue;
+      if (s.level < 3) g.push(di[s.def.id] + "_" + (s.level + 1));
+      if (s.level < 2) continue;
+      for (let b of s.def.branches ?? []) g.push(DAL[b.id].art);
+      for (let p of tw) {
+        let tur = p !== s && !p.branch && p.level >= 2 && fuzyonTuru(s.def.id, p.def.id);
+        if (tur) g.push(DAL["fz_" + tur].art);
+      }
+    }
+    let eksik = [...new Set(g)].filter((k) => zt[k] && !this.textures.exists(k));
+    for (let k of eksik) (this.load.image(k, zt[k]), this.yuklenen.includes(k) || this.yuklenen.push(k));
+    if (eksik.length && !this.load.isLoading()) this.load.start();
+    return eksik;
+  }
+  kuleResimPlan() {
+    if (this.kuleResimBek) return;
+    this.kuleResimBek = !0;
+    queueMicrotask(() => {
+      this.kuleResimBek = !1;
+      if (this.sys.isActive() || this.sys.isPaused()) this.kuleResimIste();
+    });
+  }
   kuleTemizle() {
     if (this.kuleTemizT) return;
     // oyun duraklatılmışken de çalışsın diye sahne saati değil gerçek zaman
