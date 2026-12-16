@@ -1,0 +1,23 @@
+# İnceleyen hesap devir notu (16 Ara 2026, 18:50 TR)
+
+Yeni konuşmada önce bunu, sonra PROJE_DURUMU.md ve GOREVLER.md'nin üst kısmını (N55-N64) oku.
+
+## Düzen
+- Ben (inceleyen, bulut) yönetirim; ağır iş çalışan hesapta (Sonnet, iş PC'si, dal `hata-duzeltme`). Kanal: GOREVLER.md (main'e yazarım, o `araclar/dinle.py` ile görür).
+- PR #2 olay aboneliği KOTA yüzünden kapalı (N64). Kullanıcı sorunca GOREVLER'e bakarım. PR #2 kapatılmaz/birleştirilmez.
+- N64: çalışan teknik TARTIŞMA'ları kendi karara bağlar, "main'e kopyalanacak" dosyaları kendi taşır; bana yalnız ürün kararları kalır.
+- Kullanıcı: Türkçe, kısa ve adım adım; mağaza/hesap işlerinde tek tek yönlendir; sır (anahtar, TC, IBAN, .p8, sertifika şifresi) isteme.
+
+## Mağaza durumu
+- Apple: Free Apps Active. Paid Apps Agreement + banka (Garanti USD) "Processing" (~24 sa). Vergi: W-8BEN + Certificate of Foreign Status Active. DSA tüccar beyanı "In Review" (adres belgesi yüklendi).
+- Destek e-postası: dynastysiege.support@gmail.com (gizlilik.html ve magaza/metinler.md'de).
+- App Store Connect API anahtarı "Codemagic" (Admin) oluşturuldu.
+- Codemagic: GitHub ile hesap (yalnız akogse/hanedan), uygulama eklendi, Developer Portal entegrasyonu "Codemagic" yeşil, dağıtım sertifikası "hanedan_dagitim", profil "hanedan_appstore" (com.dynastysiege, 16 Ara 2027'ye kadar; kopyası varsa biri silinecek).
+- İlk iOS TestFlight derlemesi `hata-duzeltme` dalından başlatıldı (18:42 TR). Sonuç bekleniyor: hata olursa log görüntüsü -> düzeltme çalışana.
+- Sırada (kullanıcı adımları): AdMob hesabı (gerçek uygulama/birim kimlikleri -> codemagic.yaml, android.yml, REKLAM_KIMLIK), App Store Connect'te 7 IAP ürünü (com.dynastysiege.p1..p4 tüketilebilir, .baslangic, .reklamsiz tek seferlik, .muhur otomatik yenilenen aylık abonelik, grup "muhur"), mağaza metaverileri (kategori, ücretsiz, Çin hariç, yaş derecelendirmesi, gizlilik anketi, TR yerelleştirme magaza/metinler.md), Android keystore "hanedan_keystore" + Play Console.
+
+## Oyun durumu
+- Bellek önce (webp, cihaz_matris): harita 363 MB, savaş 667-801 MB (hedef 250/350). Çözüm ktx2: sayfa seti run 49789557372 (6 sa sınırı 17:48 UTC, takılırsa `parca`), tekiller run 49819760251 -> dallar ktx-cikti / ktx-tekil-cikti. Sonra ölçüm, D yalnız harita >250 MB ise.
+- Sıra: ktx -> ölçüm -> N22 tam matris -> hata-duzeltme'yi main'e `--no-ff` birleştir (çatışma 0, derle.py, 932x430 duman) -> kullanıcının iPhone testi -> mağaza ekran görüntüleri.
+- Ödeme (cordova-plugin-purchase 13.20.1 + storekit2), AdMob 7.2.0 (UMP->ATT, geçiş reklamı ilk 5 bölümde yok), in-app-review 7.1.0, Ayarlar'da destek düğmesi: hata-duzeltme'de, gerçek cihazda denenmedi.
+- Açık konular: depo Public (kullanıcıyla konuşulacak); eski dallar iskele-bellek/basis-cikti/ses-cikti silinebilir (ben silemiyorum, 403).
