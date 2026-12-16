@@ -64,6 +64,11 @@ Stars, Heroic and Iron difficulties, daily battles, weekly campaigns and the End
 
 Plays offline. English and Turkish.
 
+## Destek ve gizlilik
+- Destek e-postası: dynastysiege.support@gmail.com
+- Destek URL'si: https://akogse.github.io/hanedan/gizlilik.html (sayfanın "İletişim / Contact" bölümü)
+- Gizlilik politikası URL'si: https://akogse.github.io/hanedan/gizlilik.html
+
 ## Yenilikler (ilk sürüm)
 - TR: Hanedan Kuşatması'nın ilk sürümü. Kaleni koru!
 - EN: The first release of Dynasty Siege. Defend your castle!

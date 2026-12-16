@@ -31,7 +31,7 @@ Beklenen derece: **App Store 9+** (seyrek hafif fantastik şiddet, hafif korku),
 | Satın alma geçmişi | Evet (Apple/Google işler) | Uygulama işlevi | Hayır | Hayır |
 | Oyun ilerlemesi | Hayır (yalnız cihazda, localStorage) | — | — | — |
 | Çökme verisi | Şu an yok | — | — | — |
-Veri satışı yok. Veri şifreli aktarılıyor (AdMob HTTPS). Kullanıcı verisini silme: oyun içi "Tüm ilerlemeyi sil" (yalnız cihazdaki veri).
+Veri satışı yok. Veri şifreli aktarılıyor (AdMob HTTPS). Kullanıcı verisini silme: oyun içi "İlerlemeyi sıfırla" (yalnız cihazdaki veri).
 
 ## Hedef kitle
 - Çocuklara yönelik değil (Google Play "Families" programı dışı); hedef yaş 13+. Bu, AdMob'da çocuk yönelimli işaretleme gerektirmez.
