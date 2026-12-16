@@ -1,0 +1,29 @@
+# Çalışan hesabın GOREVLER.md'ye yazdığı yeni satırları PR #2'ye yorum olarak aktarır (o bilgisayarda gh yok).
+# Yorum, PR'ı izleyen inceleyen hesabı anında uyandırır. Yalnız hata-duzeltme dalına gelen push'larda çalışır.
+name: pano
+on:
+  push:
+    branches: [hata-duzeltme]
+    paths: [GOREVLER.md]
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+jobs:
+  aktar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: "Yeni satırları PR #2'ye yaz"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ONCE: ${{ github.event.before }}
+          SONRA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git diff "$ONCE" "$SONRA" -- GOREVLER.md | grep '^+' | grep -v '^+++' | grep -E 'DURUM \(çalışan|BİTTİ|TARTIŞMA|TAKILDIM|KARAR|ARA RAPOR|ACİL' | cut -c2-600 > yeni.txt || true
+          if [ ! -s yeni.txt ]; then echo "aktarılacak satır yok"; exit 0; fi
+          { echo "**Çalışan hesaptan (GOREVLER.md, ${SONRA:0:7}):**"; echo; cat yeni.txt; } > govde.md
+          gh api repos/${{ github.repository }}/issues/2/comments -F body=@govde.md
