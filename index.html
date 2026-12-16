@@ -7962,6 +7962,8 @@ class Ze extends Phaser.Scene {
   }
   // N45: oyuncu görseller inmeden devam ederse yükleme çubuğu ve ipucu gösterilir, hazır olunca geçilir
   arkaCubuk() {
+    let harita = Ze.menuScene() === "Map",
+      oran = () => (harita ? (ARKA.haritaOran ?? 0) : ARKA.oran);
     arkaBaslat(this);
     if (this.cubuk?.scene === this) return;
     let W = 720,
@@ -7971,20 +7973,20 @@ class Ze extends Phaser.Scene {
       ciz = () => {
         g.clear();
         g.fillStyle(2760986, 1).fillRoundedRect(T / 2 - W / 2, w * 0.86 + 10, W, 10, 5);
-        g.fillStyle(13081150, 1).fillRoundedRect(T / 2 - W / 2, w * 0.86 + 10, Math.max(10, W * ARKA.oran), 10, 5);
-        yazi.setText(Math.round(ARKA.oran * 100) + "%");
+        g.fillStyle(13081150, 1).fillRoundedRect(T / 2 - W / 2, w * 0.86 + 10, Math.max(10, W * oran()), 10, 5);
+        yazi.setText(Math.round(oran() * 100) + "%");
       };
     this.cubuk = zemin;
     let t = this.time.addEvent({ delay: 200, loop: !0, callback: ciz });
     ciz();
-    arkaBekle(() => {
+    (harita ? haritaBekle : arkaBekle)(() => {
       if (!this.sys.isActive() || this.cubuk !== zemin) return;
       (t.remove(), g.destroy(), zemin.destroy(), yazi.destroy(), (this.cubuk = null), this.goMenu());
     });
   }
   goMenu() {
     if (this.gone) return;
-    if (!ARKA.hazir) return void this.arkaCubuk();
+    if (Ze.menuScene() === "Map" ? !(ARKA.hazir || ARKA.harita) : !ARKA.hazir) return void this.arkaCubuk();
     // geçiş TEK işlevde: açılışa özel büyük görseller (≈40 MB) her yolda bırakılır, sonra harita açılır.
     // Yedek yol (iOS sahne saati durursa tarayıcı zamanlayıcısı) önceden bırakmadan geçiyordu: telefonda bellek taşıp sayfa kapanıyordu.
     // (kahraman portresi bırakılmaz: haritadaki katılım penceresi aynı görseli kullanabiliyor, bırakılırsa portre boş kalıyordu)
@@ -7998,7 +8000,9 @@ class Ze extends Phaser.Scene {
         (this.intro?.destroy(), this.burst?.destroy());
         vk.forEach((k) => this.textures.exists(k) && this.textures.remove(k));
         let gk = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo"];
-        this.children.list.filter((o) => gk.includes(o.texture?.key)).forEach((o) => o.destroy());
+        // grupların İÇİNDEKİLER de silinir (logo "stage" grubunda): kalırsa dokusu bırakılınca bir kare daha çizilip hata paneli açılıyordu
+        let sil = (o) => (o.list && [...o.list].forEach(sil), gk.includes(o.texture?.key) && o.destroy());
+        [...this.children.list].forEach(sil);
         sayfaBirak(this, gk);
         this.scene.start(Ze.menuScene(), { fade: !0 });
       },
@@ -10822,7 +10826,12 @@ function bolumSayfalari(e, t) {
 // öncelik sırasıyla indirir: (1) harita ve tanıtımın kullandıkları, (2) kalan görseller, (3) sesler. Haritaya / tanıtıma
 // geçiş görseller tamamlanmadan yapılmaz (eksik görsel ya da yedek çizim olmaz); yedek çizimler set bittikten sonra üretilir.
 var ACILIS_SETI = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo", "ana_kuzgun", "ana_kurdele", "ikon_bilgi", "ikon_dil", "dugme_ana", "kivilcim"];
-var ARKA = { hazir: !1, oran: 0, bekleyen: [] };
+// N46-2: DEVAM yalnız haritanın kendi setini bekler; gerisi haritadayken arkada iner (pencere/savaş açılırsa o zaman beklenir)
+var HARITA_SETI = /^(ana_|logo|acilis|harita_(cag\d|zemin_|bayragi)|dunya|ikon|rozet|stage_|donus|takviye|baslik|hud_kaynak|ui_|z_|duman|guc_|haberci|yuk_muhur|panel_kucuk|dugme_(kapat|yuvarlak|ikincil|tehlike)|sus_|brf_|asker$|dugum_|yol_iz|sv_el$|parcacik|kivilcim|kahraman_[A-Za-z]+_portre$|kahraman_(aldric|sarya|velmora|thorgar)$|dusman_(goblin|hayalet|haydut_zirhli|iskelet|kuzgun)$|boss_(kemik_krali|seridi)$)/;
+var ARKA = { hazir: !1, oran: 0, bekleyen: [], harita: !1, haritaBekleyen: [] };
+function haritaBekle(cb) {
+  ARKA.hazir || ARKA.harita ? cb() : ARKA.haritaBekleyen.push(cb);
+}
 function arkaBekle(cb) {
   ARKA.hazir ? cb() : ARKA.bekleyen.push(cb);
 }
@@ -10832,7 +10841,7 @@ function arkaBaslat(e) {
   ((ARKA.basladi = !0), e.scene.launch("Arka"));
 }
 function arkaListesi() {
-  let once = /^(harita|dunya|map|ikon|panel|dugme|sus|hud|kimlik|kh_|konusma|brf|mini)/,
+  let once = HARITA_SETI,
     l = Object.keys(zt).filter((t) => !AGIR.test(t) && !SAVAS_YALNIZ.test(t)).map((t) => [t, zt[t]]);
   // savaş haritalarının canlı video maskeleri açılışta değil, o bölüm açılırken yüklenir (18 maske ≈ 36 MB bellek)
   for (let t in Rt) Rt[t].mask && !/^harita_(stage\d+|kizilay)_canli$/.test(t) && l.push([t + "_maske", Rt[t].mask]);
@@ -10845,14 +10854,25 @@ class Ark extends Phaser.Scene {
   preload() {
     this.eksik = arkaListesi().filter(([k]) => !this.textures.exists(k));
     for (let [k, u] of this.eksik) kuyrukla(this, k, u);
-    this.load.on("progress", (v) => (ARKA.oran = v));
+    let set = this.eksik.map(([k]) => k).filter((k) => HARITA_SETI.test(k)),
+      bak = () => {
+        if (ARKA.harita) return;
+        let n = set.reduce((a, k) => a + (this.textures.exists(k) ? 1 : 0), 0);
+        ARKA.haritaOran = set.length ? n / set.length : 1;
+        if (n === set.length) {
+          ARKA.harita = !0;
+          for (let cb of ARKA.haritaBekleyen.splice(0)) cb();
+        }
+      };
+    (this.load.on("progress", (v) => (ARKA.oran = v)), this.load.on("filecomplete", bak), bak());
   }
   create() {
     // inemeyen kaldıysa (ağ koptu) aralıklı yeniden dener; kalıcı olarak bulunamayan dosya oyunu sonsuza dek bekletmez
     let kalan = this.eksik.filter(([k]) => !this.textures.exists(k));
     if (kalan.length && (!navigator.onLine || (this.deneme = (this.deneme ?? 0) + 1) < 6)) return void this.time.delayedCall(3000, () => this.scene.restart());
-    ARKA.hazir = !0;
+    ((ARKA.hazir = !0), (ARKA.harita = !0));
     ua(this);
+    for (let cb of ARKA.haritaBekleyen.splice(0)) cb();
     for (let cb of ARKA.bekleyen.splice(0)) cb();
     // videolar en son: sesler bittikten sonra bütün olarak önbelleğe alınır
     this.load.once("complete", () => {
@@ -16171,6 +16191,7 @@ class _s extends Phaser.Scene {
   }
   takvimAc() {
     if (this.modal.length || !takvimHazir()) return;
+    if (!this.arkaHazirsa(() => this.takvimAc())) return;
     let t = P(),
       tk = (t.takvim ??= { gun: 0, son: null }),
       bugun = tk.gun % 7,
@@ -16603,7 +16624,10 @@ class _s extends Phaser.Scene {
           560,
           100,
           m("map.resumeBtn"),
-          () => this.scene.start("Battle", { stageId: e.stageId, resume: e }),
+          () => {
+            let git = () => this.scene.start("Battle", { stageId: e.stageId, resume: e });
+            this.arkaHazirsa(git) && git();
+          },
           "gold",
           { size: 32 },
         ),
@@ -16624,7 +16648,27 @@ class _s extends Phaser.Scene {
         ),
       ));
   }
+  // arka plan seti bitmeden istenen pencere/savaş: çerçeve içinde oyunun mührü nefes alır, görseller gelince kendiliğinden açılır
+  arkaHazirsa(cb) {
+    if (ARKA.hazir) return !0;
+    this.closeModal();
+    let zemin = Tt(this, 0.55, () => this.closeModal()),
+      kap = this.add.container(T / 2, w / 2);
+    M("panel_kucuk") && kap.add(us(this, 360, 300));
+    if (M("yuk_muhur")) {
+      let mh = this.add.image(0, 0, "yuk_muhur").setDisplaySize(170, 170),
+        sx = mh.scaleX;
+      (kap.add(mh), this.tweens.add({ targets: mh, scale: { from: sx * 0.92, to: sx * 1.06 }, alpha: { from: 0.75, to: 1 }, duration: 700, yoyo: !0, repeat: -1 }));
+    }
+    ((this.modal = [zemin, kap]), zemin.setDepth?.(100), kap.setDepth(101));
+    arkaBekle(() => {
+      if (!this.sys.isActive() || this.modal[1] !== kap) return;
+      (this.closeModal(), cb());
+    });
+    return !1;
+  }
   openModal(e) {
+    if (!this.arkaHazirsa(() => this.openModal(e))) return;
     this.closeModal();
     let t = Tt(this, 0.55, () => this.closeModal());
     ((this.modal = [t, ...e()]), this.modal.forEach((s, a) => s.setDepth?.(100 + a)));
