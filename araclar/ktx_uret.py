@@ -29,6 +29,10 @@ if __name__ == '__main__':
     tekil = len(sys.argv) > 3 and sys.argv[3] == 'tekil'
     liste = tekiller(kok) if tekil else sorted(f.replace(os.sep, '/') for d in ('assets/anim_*.webp', 'assets/kl/anim_*.webp') for f in glob.glob(d, root_dir=kok))
     assert liste, 'kaynak sayfa yok: ' + kok
+    parca = os.environ.get('PARCA', '')
+    if parca:
+        assert parca in ('1', '2', '3', '4'), 'PARCA 1..4 olmalı'
+        liste = liste[int(parca) - 1::4]
     def kodla(yol):
         dosya = os.path.join(kok, yol)
         ad = os.path.splitext(os.path.basename(yol))[0]
