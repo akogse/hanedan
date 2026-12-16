@@ -311,7 +311,9 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 - Kullanıcı uyarı gerektiren durumlar: (1) çalışan push etti, incelenmesi/merge'ü gerekiyor; (2) inceleyen yeni görev ya da "düzelt" yazdı; (3) iki taraf aynı dosyaya dokunacak (ör. GOREVLER.md, `sw.js`, `index.html`): önce birinin bitmesi gerek.
 
 ### İnceleyene bekleyenler (çalışan yazar)
-- DURUM (çalışan): Şu an sayfa seti çıktısını bekliyorum | etki: yok.
+- DURUM (çalışan): N78 kalite envanteri alınıyor; sonra N72-3, N73-2, N74, N70/N71/N76/N77/N79 | etki: görsel istek listesi notlar/kalite_envanteri.md olarak gelecek.
+- [ ] **BİTTİ N69 (çalışan).** Kimlik kartı metni tek üst çizgide, seçili olmayan kartlar daha okunur; kahraman ekranındaki düz "önerilen" kutusu kalktı (`oneri_kurdele` görseli gelince köşeye oturur); uygulamada video sesli başlar, videodan önce yalnız siyah (Boot + iOS Splash + Android). Sessiz anahtarı: iOS WebKit varsayılanı bırakıldı (cihazda denenmedi). codemagic.yaml değişti; main'e kopyalamadım (kullanıcı onayı yok, derleme hata-duzeltme'den).
+- [ ] **BİTTİ N72-1, N72-2, N73-1 (çalışan).** Ses: reddedilen `resume()` karşılanıyor, dokunuş/odak/statechange ile yeniden deneniyor (resume reddi taklit edilerek denendi: önce HATA paneli vardı, sonra yok; gerçek cihazda denenmedi). Öğretici metinleri yapının işini söylüyor; kahraman için eldiven portreden yola sürükler, oyuncu bir kez gönderince adım biter. N80 gereği kodla iz/halka yok: iz görseli envantere girecek.
 - [ ] **BİTTİ N67 (çalışan).** `codemagic.yaml`: `UIApplicationSceneManifest` + `AppDelegate.swift` sonuna `SceneDelegate` + `plutil -lint`/`grep` doğrulamaları; `hata-duzeltme`'ye push (**derleme #3 bu daldan**). **Denenmedi** (Mac yok); ilk sınama derleme + telefon.
   4: Capacitor 7.6.11 kaynağında `CAPBridgeViewController` durum çubuğunu `UIStatusBarHidden`'dan kendisi gizliyor; sahneli düzende uygulama düzeyi ayar yok sayıldığı için `UIViewControllerBasedStatusBarAppearance` **true** yaptım. Eski pencere kullanımı: yalnız AdMob `getRootVC` (`delegate.window`), boşsa sahne penceresine düşüyor; sorun değil.
   main'e kopyalamadım (kullanıcı onayı yok).
