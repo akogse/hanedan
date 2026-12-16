@@ -32,7 +32,6 @@ for yol in sorted(aday):
     t = tempfile.mkdtemp()
     kaynak = os.path.join(t, 'k.png')
     tuval = Image.new('RGBA', (W4, H4), (0, 0, 0, 0)); tuval.paste(im.convert('RGBA'), (0, 0)); tuval.save(kaynak)
-    rel = yol[len('assets/'):].rsplit('.', 1)[0] + '.ktx'
     govde = yol[len('assets/'):].rsplit('.', 1)[0]
     cikti = {'astc': f'assets/gpu/astc/{govde}.ktx'}
     os.makedirs(os.path.dirname(cikti['astc']), exist_ok=True)
