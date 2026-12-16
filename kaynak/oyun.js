@@ -15350,7 +15350,7 @@ class _s extends Phaser.Scene {
   }
   create(e) {
     this.time.delayedCall(6000, () => siradakiIndir(this));
-    if (e?.fade) this.cameras.main.fadeIn(900, 0, 0, 0);
+    this.cameras.main.fadeIn(e?.fade ? 900 : 260, 0, 0, 0);
     (Ge(this),
       It("muzik_harita"),
       (this.modal = []),
@@ -27243,7 +27243,7 @@ var Cs = new Phaser.Game({
   parent: "game",
   width: Ht,
   height: Is,
-  backgroundColor: uygulamaMi() ? "#000000" : "#15110d",
+  backgroundColor: "#000000",
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   input: { activePointers: 3 },
   render: { antialias: !0, roundPixels: !1, mipmapFilter: "LINEAR_MIPMAP_LINEAR", powerPreference: "high-performance" },
