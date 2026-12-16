@@ -52,7 +52,9 @@ for key, url in zt.items():
     if key in HARIC or key.startswith(('kh_tam_', 'kahraman_', 'brf_', 'ikon_', 'kule_', 'tac_', 'buyu_')) or not os.path.exists(url) or url.startswith('assets/k/'): continue
     im = Image.open(url); W, H = im.size
     # tek görseller: ölçülen en büyük görünümün 2.4 katı (retina ekran + sonradan büyütülen yerleşimler; 1.5 bulanık kalıyordu)
-    if key in gor: f = min(1, 2.4 * gor[key])
+    # dünya haritaları yalnız Harita/Intro'da, en çok 1690 mantıksal px çizilir: q<=1.5 cihazda gereken <= 2534 px
+    if key in ('harita_cag1', 'harita_cag2'): f = 2560 / W
+    elif key in gor: f = min(1, 2.4 * gor[key])
     elif max(W, H) <= 1100: f = min(1, 768 / max(W, H))  # ölçülmemiş: 768 px'e kadar (512 mantıksal px'e dek keskin)
     else: continue
     if f > 0.8: continue

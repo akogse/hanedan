@@ -3802,6 +3802,8 @@ var KUCUKG = {
   emanet_kurt_disi: ["assets/k/emanet_kurt_disi.webp", 255, 256],
   emanet_kuzgun_tuyu: ["assets/k/emanet_kuzgun_tuyu.webp", 215, 256],
   harita_bayragi: ["assets/k/harita_bayragi.webp", 441, 1024],
+  harita_cag1: ["assets/k/harita_cag1.webp", 3840, 2160],
+  harita_cag2: ["assets/k/harita_cag2.webp", 3840, 2160],
   hud_buyu_cercevesi: ["assets/k/hud_buyu_cercevesi.webp", 1017, 1024],
   hud_kahraman_cercevesi: ["assets/k/hud_kahraman_cercevesi.webp", 1024, 1009],
   ipucu_balonu: ["assets/k/ipucu_balonu.webp", 1024, 235],
@@ -4033,6 +4035,11 @@ if (q <= 1.5)
 // tek görseller: küçük dosya yüklenir, doku asıl boyutuyla tanıtılır (UV oransal): ekrandaki boy ve yerleşim aynı kalır
 if (q <= 1.5) {
   for (let k in KUCUKG) if (zt[k]) zt[k] = KUCUKG[k][0];
+  // küçük ekran katmanı: dünya haritaları 1920 px yeter (gereken <= 1217 px); doku yine asıl boyutla tanıtılır
+  if (EKRAN_KATMAN === "dusuk") {
+    if (zt.harita_cag1) zt.harita_cag1 = "assets/kl/harita_cag1.webp";
+    if (zt.harita_cag2) zt.harita_cag2 = "assets/kl/harita_cag2.webp";
+  }
   let ekle = Phaser.Textures.TextureManager.prototype.addImage;
   Phaser.Textures.TextureManager.prototype.addImage = function (k, s, d) {
     let t = ekle.call(this, k, s, d),
