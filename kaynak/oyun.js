@@ -5608,6 +5608,8 @@ var $t = {
   "settings.on": "Açık",
   "settings.off": "Kapalı",
   "settings.reset": "İlerlemeyi sıfırla",
+  "destek.dugme": "Destek ve geri bildirim",
+  "destek.govde": "Sürüm {v} · dil {d} · {p} · ulaşılan bölüm {b}",
   "settings.resetConfirm": "Tüm ilerleme silinsin mi?",
   "settings.version": "Sürüm 0.2 · Erken erişim",
   "phase2.title": "Yakında",
@@ -6920,6 +6922,8 @@ var Ls = {
   "settings.on": "On",
   "settings.off": "Off",
   "settings.reset": "Reset progress",
+  "destek.dugme": "Support & feedback",
+  "destek.govde": "Version {v} · language {d} · {p} · stage reached {b}",
   "settings.resetConfirm": "Delete all progress?",
   "settings.version": "Version 0.2 · Early access",
   "phase2.title": "Coming soon",
@@ -13726,9 +13730,48 @@ async function reklamBaslat() {
     gecis: () => goster({ ad: "prepareInterstitial", id: id.gecis }, "showInterstitial", { kapandi: "interstitialAdDismissed", acilamadi: "interstitialAdFailedToShow" }).catch(() => {}),
   };
 }
+// ---- Destek e-postası: gövdede yalnız sürüm/dil/platform/bölüm; kimlik bilgisi yok, oyuncu göndermeden görür ----
+var DESTEK_EPOSTA = "dynastysiege.support@gmail.com";
+function destekAc() {
+  let bolum = Math.max(0, ...Object.keys(P().bestStars ?? {}).map(Number).filter((n) => n < 99)),
+    govde = "\n\n---\n" + m("destek.govde", { v: SURUM, d: Ue(), p: window.Capacitor?.getPlatform?.() ?? "web", b: bolum });
+  window.open("mailto:" + DESTEK_EPOSTA + "?subject=" + encodeURIComponent("Dynasty Siege " + SURUM) + "&body=" + encodeURIComponent(govde), "_self");
+}
+// ---- Mağaza puanlama penceresi (işletim sisteminin kendi penceresi; önünde bizim sorumuz YOK) ----
+// boss zaferinden sonra haritaya dönünce; ilk oturumda ve yenilgiden sonra asla; en çok 3 kez, arası en az 30 gün.
+// Sayaç ayrı anahtarda: "İlerlemeyi sıfırla" onu silmez.
+var PUAN_ANAHTAR = "hanedan-puan",
+  PUAN_ILK_OTURUM = !1,
+  puanBekliyor = !1;
+var puanOku = () => {
+  try {
+    return JSON.parse(localStorage.getItem(PUAN_ANAHTAR)) ?? {};
+  } catch {
+    return {};
+  }
+};
+var puanYaz = (k) => {
+  try {
+    localStorage.setItem(PUAN_ANAHTAR, JSON.stringify(k));
+  } catch {}
+};
+function puanBaslat() {
+  let k = puanOku();
+  ((PUAN_ILK_OTURUM = !k.acildi), puanYaz({ ...k, acildi: !0 }));
+}
+function puanSor(sc) {
+  let A = window.Capacitor?.isNativePlatform?.() && window.Capacitor.Plugins?.InAppReview;
+  if (!puanBekliyor || !A || PUAN_ILK_OTURUM) return;
+  sc.time.delayedCall(1500, () => {
+    let k = puanOku();
+    if (!puanBekliyor || !sc.sys.isActive() || sc.modal?.length || (k.say ?? 0) >= 3 || Date.now() - (k.son ?? 0) < 30 * 864e5) return;
+    ((puanBekliyor = !1), puanYaz({ ...k, say: (k.say ?? 0) + 1, son: Date.now() }));
+    A.requestReview().catch((e) => console.warn("puan", e?.message));
+  });
+}
 // eklentiler "deviceready" ile gelir
 window.Capacitor?.isNativePlatform?.() &&
-  document.addEventListener("deviceready", () => (Odeme.baslat().catch((e) => console.warn("odeme", e?.message)), reklamBaslat().catch((e) => console.warn("reklam", e?.message))), { once: !0 });
+  document.addEventListener("deviceready", () => (puanBaslat(), Odeme.baslat().catch((e) => console.warn("odeme", e?.message)), reklamBaslat().catch((e) => console.warn("reklam", e?.message))), { once: !0 });
 var SURUM = "0.9.0";
 var KURAL_YASAK = { kislasiz: ["barracks"], oksuz: ["archer", "eagle"] };
 var GUNLUK_KURAL = ["kitlik", "akin", "elit", "cam", "kislasiz", "oksuz", "devler"];
@@ -15216,6 +15259,7 @@ class _s extends Phaser.Scene {
       this.setupScroll(),
       this.revealNewStage());
     this.time.delayedCall(this.yeniAcildi ? 4200 : 1200, () => this.rehberKontrol());
+    puanSor(this);
     if (e?.secimAc) this.time.delayedCall(350, () => this.stagePanel(ce.find((q) => q.id === e.secimAc)));
     // yeni mektup önce okunur (savaşta toplanan); yeni bölüm tablosu sayfa çevrilerek görülür
     if (P().yeniMektup) {
@@ -18697,16 +18741,16 @@ class _s extends Phaser.Scene {
   settings() {
     this.openModal(() => {
       let e = this.add.container(T / 2, w / 2);
-      (e.add(pe(this, 0, 0, 760, 760, m("settings.title"))),
-        e.add(this.add.zone(0, 0, 760, 760).setInteractive()));
-      let a = sesAnahtari(this, -170, -230, "music"),
-        i = sesAnahtari(this, 170, -230, "sfx");
+      (e.add(pe(this, 0, 0, 760, 860, m("settings.title"))),
+        e.add(this.add.zone(0, 0, 760, 860).setInteractive()));
+      let a = sesAnahtari(this, -170, -280, "music"),
+        i = sesAnahtari(this, 170, -280, "sfx");
       (e.add([a, i]),
         e.add(
           F(
             this,
             0,
-            -62,
+            -124,
             480,
             100,
             m("hud.language"),
@@ -18721,7 +18765,7 @@ class _s extends Phaser.Scene {
         s = F(
           this,
           0,
-          62,
+          -14,
           480,
           100,
           m("settings.reset"),
@@ -18737,8 +18781,10 @@ class _s extends Phaser.Scene {
         );
       return (
         e.add(s),
-        e.add(this.add.text(0, 160, m("opening.bilgi.3", { v: SURUM }), z(28, "#c9d2ea", "700")).setOrigin(0.5)),
-        e.add(F(this, 0, 262, 300, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
+        e.add(F(this, 0, 96, 480, 100, m("destek.dugme"), () => destekAc(), "blue", { size: 28 })),
+        e.add(this.add.text(0, 170, DESTEK_EPOSTA, z(24, "#9fd0ff", "700")).setOrigin(0.5)),
+        e.add(this.add.text(0, 220, m("opening.bilgi.3", { v: SURUM }), z(28, "#c9d2ea", "700")).setOrigin(0.5)),
+        e.add(F(this, 0, 316, 300, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
         [e]
       );
     });
@@ -26367,6 +26413,8 @@ class Os extends Phaser.Scene {
       i = t.bestStars[e.stageId] ?? 0,
       { rewards: r, newStars: n } = e.victory ? za(e.stageId, i, e.stars) : { rewards: [], newStars: [] };
     if (((t.heroXp[s] = (t.heroXp[s] ?? 0) + a), e.victory)) t.bestStars[e.stageId] = Math.max(i, e.stars);
+    // puanlama: yalnız boss bölümü zaferi aday olur, yenilgi adaylığı siler
+    puanBekliyor = e.victory ? puanBekliyor || (!this.b.gunluk && !this.b.stage.sonsuz && (this.b.stage.waves ?? []).some((q) => q.groups.some((g) => g.boss))) : !1;
     if (e.meydan) this.time.delayedCall(1800, () => this.toast(m("mey.basari", { o: e.meydan })));
     if (e.victory && !i && SEFER[e.stageId] && M(vakaKey(e.stageId))) t.yeniVaka = e.stageId;
     // ezeli düşman doğar: 6. bölümden sonra, kaleye en az 3 can aldıran ve kaçan düşman ad alır
