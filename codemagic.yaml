@@ -52,7 +52,7 @@ workflows:
             $PB -c "Add :$K bool true" $P
           done
           $PB -c "Delete :UIViewControllerBasedStatusBarAppearance" $P || true
-          $PB -c "Add :UIViewControllerBasedStatusBarAppearance bool false" $P
+          $PB -c "Add :UIViewControllerBasedStatusBarAppearance bool true" $P
           $PB -c "Delete :GADApplicationIdentifier" $P || true
           $PB -c "Add :GADApplicationIdentifier string $ADMOB_APP_ID" $P
           $PB -c "Delete :NSUserTrackingUsageDescription" $P || true
@@ -60,6 +60,32 @@ workflows:
           # Yalniz HTTPS kullaniyoruz: TestFlight sifreleme beyaninda beklemesin
           $PB -c "Delete :ITSAppUsesNonExemptEncryption" $P || true
           $PB -c "Add :ITSAppUsesNonExemptEncryption bool false" $P
+          # iOS 27 SDK: UIScene yasam dongusu zorunlu (yoksa uygulama acilista kapanir). Capacitor 7 sablonu sahnesiz.
+          M=:UIApplicationSceneManifest
+          C=$M:UISceneConfigurations:UIWindowSceneSessionRoleApplication
+          $PB -c "Delete $M" $P || true
+          $PB -c "Add $M dict" $P
+          $PB -c "Add $M:UIApplicationSupportsMultipleScenes bool false" $P
+          $PB -c "Add $M:UISceneConfigurations dict" $P
+          $PB -c "Add $C array" $P
+          $PB -c "Add $C:0 dict" $P
+          $PB -c "Add $C:0:UISceneConfigurationName string Default Configuration" $P
+          $PB -c "Add $C:0:UISceneDelegateClassName string SceneDelegate" $P
+          $PB -c "Add $C:0:UISceneStoryboardFile string Main" $P
+          cat >> ios/App/App/AppDelegate.swift <<'EOF'
+
+          @objc(SceneDelegate)
+          class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+              var window: UIWindow?
+              func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+                  guard let url = URLContexts.first?.url else { return }
+                  _ = ApplicationDelegateProxy.shared.application(UIApplication.shared, open: url, options: [:])
+              }
+          }
+          EOF
+          plutil -lint $P || exit 1
+          plutil -p $P | grep -q SceneDelegate || exit 1
+          grep -q "class SceneDelegate" ios/App/App/AppDelegate.swift || exit 1
           # App Store simgesinde saydamlik olamaz: JPEG'e gidip gelerek duzlestirilir
           sips -s format jpeg -s formatOptions best simge_1024.png --out /tmp/simge.jpg
           sips -s format png /tmp/simge.jpg --out ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
@@ -80,7 +106,7 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_testflight: true
+        submit_to_testflight: false
 
   android-aab:
     name: Android AAB (yalniz derleme)
