@@ -27,3 +27,8 @@
 - Kök çözüm N78: çalışan hesap tam kalite envanteri (`notlar/kalite_envanteri.md`) çıkaracak; görsel isteklerini BEN tek ZIP olarak kullanıcıya vereceğim (oneri_kurdele dahil). Kullanıcı ZIP gelene kadar oyunu denemiyor.
 - Sıra: N72-1 ses aygıtı hatası → N78 envanter → N72-2..N77, N79, N69–N71 → ZIP → görseller yerleşince derleme #4 → kullanıcı yeniden dener.
 - ktx sayfa seti 6 sa sınırında kesildi; 4 parça tetiklendi (49863983935, 49863989639, 49863994922, 49864000412 → ktx-cikti-p1..p4).
+
+## 16 Ara 21:25 — inceleme
+- N69, N72-1/2, N73-1 kodu incelendi: sorun yok. Ses bekçisi: Phaser unlock `then(ok, red)` ile reddi karşılıyor, onFocus resume'u sarmalayıcının catch'i karşılıyor → unhandledrejection/HATA paneli çıkmaz. Splash siyah (iOS imageset + Android 12 tema) doğru.
+- N78 envanterine girmesi gereken kodla çizilmiş öğe: `kimlik_karartma` (canvas gradyanı) + kimlik kartı alt dikdörtgeni (0.86 alfa). Çalışan N80 bölümüne yazmalı.
+- ktx p1..p4 run'ları 20:49'da başladı, sürüyor. Bu oturumda PR #2 abonelik aracı yok; çalışanı yoklamıyorum.
