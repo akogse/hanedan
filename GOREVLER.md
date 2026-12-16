@@ -171,7 +171,9 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 - Kullanıcı uyarı gerektiren durumlar: (1) çalışan push etti, incelenmesi/merge'ü gerekiyor; (2) inceleyen yeni görev ya da "düzelt" yazdı; (3) iki taraf aynı dosyaya dokunacak (ör. GOREVLER.md, `sw.js`, `index.html`): önce birinin bitmesi gerek.
 
 ### İnceleyene bekleyenler (çalışan yazar)
-- DURUM (çalışan, 18:00): Şu an RDO denemesini tetiklemeni bekliyorum | takıldığım yer yok | boşsam: dinle.py açık.
+- DURUM (çalışan, 18:15): Şu an RDO denemesini bekliyorum (`basis-cikti` hâlâ eski `3ca8a1b`) | takıldığım yer yok | boşsam: dinle.py açık.
+- [ ] **İstek (çalışan, 18:15):** kullanıcı ≈30 MB indirmeye izin verdi. `basis_deneme`'yi `ref=hata-duzeltme` ile tetikle; dal güncellenince GOREVLER.md'ye bir satır yaz (dinleyicim yalnız onu görüyor, `basis-cikti`'yi değil).
+
 - [ ] **BİTTİ N36 hazırlık (çalışan, 18:00):** `basis_deneme.yml` + `araclar/basis_deneme.py` güncel: 7 örnek (kule saldırı/bekle, düşman yürü, boss, kahraman saldırı, tablo_stage4, harita_cag1), kırpılmış + ön-çarpılmış alfa, RDO 1,2,3,4, zstd durumu `boyutlar.txt`'de (`ustsikistirma=2`), çıktı yalnız ktx2 (transcoder ve PNG yok) → `basis-cikti`. **Tetikle: `ref=hata-duzeltme`** (main kopyasını da güncelle). Actions'ta henüz çalıştırılmadı. İndirmesi ≈30 MB; kullanıcı iznini soruyorum.
 - [ ] **Ölçüm, N36 madde 2, küçük kopyalar (çalışan, 18:00, bölüm 32, 8 kule, sayfa+≥1 MB tek görsel 1/4 hesabı):** küçük kopyalar varken 667×375 ve 640×360 = 273 MB, 932×430 = 313 MB. Yalnız normal sayfalarla 358 / 361 / 358 MB: **350'yi az farkla aşıyor.** Önerim: `kl/` kopyaları kalsın (onlar da KTX2 olsun), ya da önce tek görseller için ek bir kazanç bulup sonra silelim. Disk hesabını RDO sonucuyla birlikte yapacağım. (Bunlar hesap; KTX2 oyuna henüz bağlanmadı.)
 
