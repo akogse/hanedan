@@ -5143,6 +5143,8 @@ var $t = {
   "tk.baslik": "Takviyeler",
   "brf.oneri": "ÖNERİLEN",
   "yuk.ipucu": "İPUCU",
+  "yuk.baglanti": "Bağlantı bekleniyor…",
+  "yuk.harita": "‹  Harita",
   "yuk.ip.0": "Uçanlar askerlerin üstünden geçer. Gözcü, Ayaz ve Fırtına vurur; Ejder Ocağı ve Balista vuramaz.",
   "yuk.ip.1": "Zırhlı düşmana Balista ile Simyacı: Balista zırhı deler, Simyacı zırhı eritir.",
   "yuk.ip.2": "3. seviyeye çıkan kule uzmanlaşabilir: kuleye dokun, bir dal seç.",
@@ -6446,6 +6448,8 @@ var Ls = {
   "tk.baslik": "Boosts",
   "brf.oneri": "SUGGESTED",
   "yuk.ipucu": "TIP",
+  "yuk.baglanti": "Waiting for connection…",
+  "yuk.harita": "‹  Map",
   "yuk.ip.0": "Flyers pass over soldiers. Watch, Frost and Storm towers hit them; the Dragon Forge and Ballista cannot.",
   "yuk.ip.1": "Against armour, use the Ballista and the Alchemist: one pierces armour, the other melts it.",
   "yuk.ip.2": "A level 3 tower can specialise: tap it and pick a branch.",
@@ -10336,6 +10340,39 @@ var KULE_GECIKMELI = /^kule_[a-z]+_[23]$|^kule_[a-z]+_dal_[a-z]+$|^kule_fuzyon_[
 // N23: kahraman yeteneği / özel düşman efektleri yalnız o savaşta kullanılacaksa iner (görsel aynı)
 var EFX_YETENEK = { royalGuard: ["efx_kraliyet_muhafizi"], ravenSwarm: ["efx_kuzgun_suru"], meteor: ["efx_meteor"], shieldWall: ["efx_kalkan_duvari"], huntersMark: ["efx_avci_isareti"], elementStorm: ["efx_tipi"], anvilStrike: ["efx_ors_darbesi"] };
 var EFX_SARTLI = new Set([...Object.values(EFX_YETENEK).flat(), "efx_kizil_ay_dalgasi", "efx_harita_sonraki"]);
+function savasDosyalari(e, t, devam) {
+  return [...bolumSayfalari(e, t), ...Object.keys(EFX).filter((k) => !EFX_SARTLI.has(k)), ...kuleOnYuk(e), ...Object.keys(zt).filter((k) => SAVAS_YALNIZ.test(k) && !(!devam && KULE_GECIKMELI.test(k)) && !(/^kale_buyuk_(gece|kis|firtina)$/.test(k) && k !== "kale_buyuk_" + kaleHavasi(e)))];
+}
+// N31: oyuncu haritada boştayken sıradaki 2 bölümün dosyaları servis çalışanının önbelleğine sessizce iner (çevrimdışı ve yavaş ağ için)
+var onInen = new Set();
+function siradakiIndir(sahne) {
+  let ag = navigator.connection;
+  if (!navigator.onLine || !navigator.serviceWorker?.controller || ag?.saveData) return;
+  let s = P(),
+    son = Math.max(0, ...Object.keys(s.bestStars ?? {}).map(Number).filter((n) => n <= 32 && s.bestStars[n] > 0)),
+    liste = [];
+  for (let n = son + 1; n <= Math.min(32, son + 2); n++) {
+    let b = bolumBul(n),
+      efx = (he[s.hero]?.spells ?? []).flatMap((sp) => EFX_YETENEK[sp.id] ?? []),
+      ck = "harita_stage" + (b.harita ?? b.id) + "_canli",
+      maske = [tabloVideo(tabloBul(b))?.mask, !tabloBul(b) && Rt[ck]?.mask];
+    for (let k of [haritaKucuk(b), ...efx, ...savasDosyalari(b, s.hero, !1), ...kuleOnYuk(b, !0)]) {
+      let u = et[k]?.url ?? zt[k];
+      if (u && !onInen.has(u) && !sahne.textures.exists(k)) liste.push(u);
+    }
+    for (let u of maske) if (u && !onInen.has(u)) liste.push(u);
+  }
+  let sira = () => {
+    // yalnız Harita açıkken sürer: savaşta bant genişliği savaşındır
+    if (!sahne.sys.isActive() || !liste.length || !navigator.onLine) return;
+    let u = liste.shift();
+    fetch(u)
+      .then((r) => r.ok && r.blob().then(() => onInen.add(u)))
+      .catch(() => (liste.length = 0))
+      .finally(() => setTimeout(sira, 60));
+  };
+  sira();
+}
 function geriYukle(e, t) {
   for (let k of t) zt[k] && !e.textures.exists(k) && e.load.image(k, zt[k]);
 }
@@ -14665,6 +14702,7 @@ class _s extends Phaser.Scene {
     geriYukle(this, ["harita_cag1", "harita_cag2", "dunya_cag1_genis", "dunya_cag2_genis", "brf_brifing_harita_cercevesi"]);
   }
   create(e) {
+    this.time.delayedCall(6000, () => siradakiIndir(this));
     if (e?.fade) this.cameras.main.fadeIn(900, 0, 0, 0);
     (Ge(this),
       It("muzik_harita"),
@@ -21206,7 +21244,10 @@ class Rs extends Phaser.Scene {
       let hk0 = haritaKucuk(e);
       if (zt[hk0] && !this.textures.exists(hk0)) this.load.image(hk0, zt[hk0]);
     }
-    this.yuklenen = [...bolumSayfalari(e, t), ...Object.keys(EFX).filter((k) => !EFX_SARTLI.has(k)), ...kuleOnYuk(e), ...Object.keys(zt).filter((k) => SAVAS_YALNIZ.test(k) && !(!this.init0.resume && KULE_GECIKMELI.test(k)) && !(/^kale_buyuk_(gece|kis|firtina)$/.test(k) && k !== "kale_buyuk_" + kaleHavasi(e)))];
+    this.yuklenen = savasDosyalari(e, t, !!this.init0.resume);
+    // N31: inemeyen görsel olursa savaş başlamaz (create'te beklenir)
+    this.yukHata = [];
+    this.load.off("loaderror", this.yukHataTut, this).on("loaderror", this.yukHataTut, this);
     let s = this.yuklenen.filter((n) => !this.textures.exists(n));
     for (let n of s)
       if (n in et) {
@@ -21311,6 +21352,7 @@ class Rs extends Phaser.Scene {
       yaz = () => yz.setText(Jt === "tr" ? "%" + Math.round(gorunen * 100) : Math.round(gorunen * 100) + "%"),
       sayac = this.time.addEvent({ delay: 30, loop: !0, callback: () => ((gorunen += (hedefY - gorunen) * 0.25), yaz()) });
     yaz();
+    this.yukYuzde = yz;
     // ipucu: oyunu öğreten kısa bilgiler, sırayla süzülerek değişir
     let IPN = 14,
       ip0 = Math.floor(Math.random() * IPN),
@@ -21328,9 +21370,43 @@ class Rs extends Phaser.Scene {
     ipBas.setAlpha(0.9);
     let r0 = r;
     r = (n) => ((hedefY = n), r0(n));
-    (r(0), this.load.on("progress", r), this.load.once("complete", () => (sayac.remove(), ipSay.remove(), ogeler.forEach((x) => x.destroy()))));
+    (r(0), this.load.on("progress", r), this.load.once("complete", () => this.yukHata.length || (sayac.remove(), ipSay.remove(), ogeler.forEach((x) => x.destroy()))));
+  }
+  yukHataTut(f) {
+    if (f.type === "image" || f.type === "spritesheet") this.yukHata.push({ tur: f.type, k: f.key, u: f.url, c: f.config });
+  }
+  // N31: dosyalar gelmeden savaş kurulmaz (eksik dokuyla yeşil kutulu ekran olmasın). Yükleme ekranı durur, sessizce yeniden denenir.
+  baglantiBekle() {
+    this.bekliyor = !0;
+    let W = this.scale.width,
+      H = this.scale.height,
+      o = H / 1080,
+      yazi = (x, y, q, boy) => this.add.text(x, y, q, z(Math.round(boy * o), "#f0e8d4", "800")).setOrigin(0.5).setDepth(20).setStroke("#1a1206", 6 * o).setVisible(!1),
+      // yazı yüzdenin yerine geçer (çubuğun üstü): "%100" beklerken yanıltmasın
+      not = yazi(W / 2, H - 293 * o, m("yuk.baglanti"), 34),
+      don = yazi(120 * o, 56 * o, m("yuk.harita"), 36).setPadding(30 * o).setInteractive({ useHandCursor: !0 });
+    this.time.delayedCall(2500, () => (this.yukYuzde?.active && this.yukYuzde.setVisible(!1), not.setVisible(!0), don.setVisible(!0)));
+    let birak = () => (this.load.off("loaderror", this.yukHataTut, this), (this.bekliyor = !1));
+    don.once("pointerup", () => {
+      (birak(), sayfaBirak(this, this.yuklenen), this.scene.start("Map"));
+    });
+    let dene = this.time.addEvent({
+      delay: 3000,
+      loop: !0,
+      callback: () => {
+        if (this.load.isLoading() || !navigator.onLine) return;
+        for (let f of this.yukHata.splice(0)) f.tur === "spritesheet" ? this.load.spritesheet(f.k, f.u, f.c) : this.load.image(f.k, f.u);
+        this.load.once("complete", () => {
+          if (this.yukHata.length || !this.bekliyor) return;
+          (dene.remove(), birak(), this.scene.restart(this.init0));
+        });
+        this.load.start();
+      },
+    });
   }
   create() {
+    if (this.yukHata?.length) return this.baglantiBekle();
+    (this.load.off("loaderror", this.yukHataTut, this), (this.bekliyor = !1));
     let e = (this.stage = this.init0.stageId === 99 && this.sonsuzHazir ? this.sonsuzHazir : bolumBul(this.init0.stageId));
     if ((this.init0.resume?.etk ?? this.init0.etk) === "akin") e = this.stage = { ...e, waves: akinDalgalari(e.waves), bossName: null };
     this.sonsuzHazir = null;
@@ -23922,6 +23998,7 @@ class Rs extends Phaser.Scene {
     this.time.paused = e;
   }
   update(e, t) {
+    if (this.bekliyor) return;
     this.onPlanGuncelle();
     if (this.paused || this.ended) return;
     if (this.speed < 2 && this.waves.running) this.hizliKaldi = !1;
