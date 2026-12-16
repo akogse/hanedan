@@ -1,0 +1,42 @@
+# ElevenLabs API ile oyun seslerini ticari lisanslı planla üretir. Anahtar: depo gizli değişkeni ELEVENLABS_API_KEY.
+# Çıktı depo geçmişine YAZILMAZ: geçmişsiz 'ses-cikti' dalına konur; dinlenip seçilenler oyuna ayrıca eklenir.
+name: ses_uret
+on:
+  workflow_dispatch:
+    inputs:
+      secim:
+        description: "deneme | sfx | muzik | hepsi | dosya adları (virgülle)"
+        default: "deneme"
+      varyasyon:
+        description: "her ses için örnek sayısı (müzik 1)"
+        default: "2"
+permissions:
+  contents: write
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: "Üret"
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          SECIM: ${{ inputs.secim }}
+          VAR: ${{ inputs.varyasyon }}
+        run: |
+          set -euo pipefail
+          test -n "$ELEVENLABS_API_KEY" || { echo "ELEVENLABS_API_KEY gizli değişkeni yok"; exit 1; }
+          python araclar/ses_uret.py "$SECIM" "$VAR"
+      - name: "Çıktıyı geçmişsiz ses-cikti dalına yaz"
+        if: always()
+        run: |
+          set -euo pipefail
+          test -d cikti || exit 0
+          cd cikti
+          git init -q -b ses-cikti
+          git config user.name "ses-bot"; git config user.email "ses-bot@users.noreply.github.com"
+          git add -A && git commit -qm "ses_uret çıktısı (${{ github.run_id }}, ${{ inputs.secim }})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ses-cikti
