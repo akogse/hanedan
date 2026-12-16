@@ -7672,7 +7672,9 @@ class Ze extends Phaser.Scene {
         // açılışa özel büyük görseller harita açılmadan bırakılır (telefon belleği; açılışa dönünce preload yeniden yükler)
         // (kahraman portresi bırakılmaz: haritadaki katılım penceresi aynı görseli kullanabiliyor, bırakılırsa portre boş kalıyordu)
         let gk = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo"];
-        this.children.list.filter((o) => gk.includes(o.texture?.key)).forEach((o) => o.destroy());
+        // grupların İÇİNDEKİLER de silinir (logo "stage" grubunda): kalırsa dokusu bırakılınca bir kare daha çizilip hata paneli açılıyordu
+        let sil = (o) => (o.list && [...o.list].forEach(sil), gk.includes(o.texture?.key) && o.destroy());
+        [...this.children.list].forEach(sil);
         sayfaBirak(this, gk);
         this.scene.start(Ze.menuScene(), { fade: !0 });
       }));
