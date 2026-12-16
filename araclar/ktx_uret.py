@@ -13,6 +13,7 @@ def tur(ad):
 
 if __name__ == '__main__':
     rdo = dict(p.split('=') for p in sys.argv[1].split(','))
+    seviye = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else '4'
     tablo = kirp_tablosu()
     # asıl sayfalar yayınlanmayan kaynak-gorseller dalında (KAYNAK: o dalın çalışma dizini)
     kok = os.environ.get('KAYNAK', '.')
@@ -25,8 +26,9 @@ if __name__ == '__main__':
         png = 'hazir/%s%s.png' % (alt, ad); cik = 'cikti/assets/ktx/' + alt
         os.makedirs('hazir/' + alt, exist_ok=True); os.makedirs(cik, exist_ok=True)
         hazirla(dosya, tablo, yol).save(png)
-        subprocess.run([os.environ['BASISU'], '-ktx2', '-uastc', '-uastc_rdo_l', rdo.get(tur(ad), rdo['diger']), '-no_multithreading',
-                        png, '-output_path', cik], check=True, stdout=subprocess.DEVNULL)
+        r = rdo.get(tur(ad), rdo['diger'])
+        subprocess.run([os.environ['BASISU'], '-ktx2', '-uastc', '-uastc_level', seviye, *([] if float(r) == 0 else ['-uastc_rdo_l', r]),
+                        '-no_multithreading', png, '-output_path', cik], check=True, stdout=subprocess.DEVNULL)
         return os.path.getsize(dosya), os.path.getsize(cik + ad + '.ktx2')
     with ThreadPoolExecutor(os.cpu_count()) as h:
         boy = list(h.map(kodla, liste))
