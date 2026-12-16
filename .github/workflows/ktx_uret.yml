@@ -5,7 +5,10 @@ on:
     inputs:
       rdo:
         description: "kategori=RDO listesi"
-        default: "kule=1,dusman=1,boss=1,kahraman=1,diger=1"
+        default: "kule=0,dusman=0,boss=0,kahraman=0,diger=0"
+      seviye:
+        description: "uastc_level (0-4)"
+        default: "4"
 permissions:
   contents: write
 jobs:
@@ -33,11 +36,12 @@ jobs:
       - name: Kodla (tüm sayfalar)
         env:
           RDO: ${{ inputs.rdo }}
+          SEVIYE: ${{ inputs.seviye }}
           KAYNAK: gorseller
         run: |
           set -euo pipefail
           pip install pillow
-          python araclar/ktx_uret.py "$RDO"
+          python araclar/ktx_uret.py "$RDO" "$SEVIYE"
       - name: "Çıktıyı geçmişsiz ktx-cikti dalına yaz (çalışan hesap git fetch ile alır; iş bitince dal silinir)"
         run: |
           set -euo pipefail
