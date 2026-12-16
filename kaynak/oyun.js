@@ -4361,6 +4361,7 @@ var $t = {
   "intro.chooseHero": "Konseyden bir kahraman seç",
   "intro.kartSec": "Bir kader seç: kartlardan birine dokun",
   "intro.oneri": "Yeni başlayana önerilen",
+  "intro.oneriKisa": "ÖNERİLEN",
   "intro.heroNote": "İlk yoldaşını seç. Diğerleri sefer boyunca saflarına katılacak.",
   "map.treasure": "Krallık Hazinesi",
   "map.diamonds": "Elmas",
@@ -5675,6 +5676,7 @@ var Ls = {
   "intro.chooseHero": "Choose a hero from the council",
   "intro.kartSec": "Choose your fate: tap one of the cards",
   "intro.oneri": "Recommended to start",
+  "intro.oneriKisa": "RECOMMENDED",
   "intro.heroNote": "Choose your first companion. The others will join you along the campaign.",
   "map.treasure": "Royal Treasury",
   "map.diamonds": "Diamonds",
@@ -7719,7 +7721,7 @@ class Ze extends Phaser.Scene {
       .setOrigin(0.5)
       .setLetterSpacing(8)
       .setVisible(!1);
-    // Sessiz başlar: iOS sessiz videoyu dokunmadan oynatır ("başlamak için dokun" ekranı çıkmaz).
+    // Uygulamada SESLİ başlar (Capacitor otomatik oynatmaya izin verir). Web'de sessiz başlar: iOS sessiz videoyu dokunmadan oynatır ("başlamak için dokun" ekranı çıkmaz).
     // İlk dokunuşta ses açılır. Video hiç oynatılamazsa (düşük güç modu) doğrudan logo + Başla ekranına geçilir.
     (e.on("locked", () => {
       if (this.waiting || this.leaving) return;
@@ -7731,11 +7733,11 @@ class Ze extends Phaser.Scene {
       this.toWaiting();
     }),
       e.on("unlocked", () => t.destroy()),
-      e.setMute(!0),
+      e.setMute(!uygulamaMi()),
       this.input.once("pointerdown", () => !this.leaving && e.isPlaying() && e.setMute(!1)),
       videoIlk(videoSec(_e.giris)).then((u) => {
         if (!e.scene || this.leaving || this.waiting) return;
-        (e.loadURL(u, !1), e.setMute(!0), e.play(!1));
+        (e.loadURL(u, !1), e.setMute(!uygulamaMi()), e.play(!1));
       }),
       this.stage.add((this.kenarlar = this.softEdges())));
     let s = this.add
@@ -11029,11 +11031,20 @@ function griYap(o, parlak = 0.6) {
 function wt(e, t) {
   return (e.setScale(e.scaleX * (t / Math.max(e.displayWidth, e.displayHeight, 1))), e);
 }
+// Capacitor kabuğunda mı (iOS/Android uygulaması)?
+function uygulamaMi() {
+  return !!window.Capacitor?.isNativePlatform?.();
+}
 class ls extends Phaser.Scene {
   constructor() {
     super("Boot");
   }
   preload() {
+    // uygulamada dosyalar telefonda: simgeden videoya kadar yalnız siyah (başlık, görsel, çubuk yok)
+    if (uygulamaMi()) {
+      (Ge(this), this.cameras.main.setBackgroundColor("#000000"), geriYukle(this, ACILIS_SETI));
+      return;
+    }
     (Ge(this), this.cameras.main.setBackgroundColor("#0b0907"));
     let e = this.add.graphics(),
       t = 720,
@@ -11092,7 +11103,7 @@ class ls extends Phaser.Scene {
     let e = Us();
     (seferKur(), it(e.lang),
       await Ua(),
-      this.cameras.main.fadeOut(250, 11, 9, 7),
+      this.cameras.main.fadeOut(250, ...(uygulamaMi() ? [0, 0, 0] : [11, 9, 7])),
       this.time.delayedCall(260, () => (Ze.available() ? this.scene.start("Opening", { fade: !0 }) : (arkaBaslat(this), arkaBekle(() => this.scene.start(Ze.menuScene(), { fade: !0 }))))));
   }
 }
@@ -11886,15 +11897,29 @@ class ms extends Phaser.Scene {
       });
     s.setAlpha(0).disableInteractive();
     let ipc = this.add.text(T / 2, w - 66, m("intro.kartSec"), z(32, "#e9e1cc", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 6, !1, !0);
-    (this.layer.add(ipc), this.tweens.add({ targets: ipc, alpha: 0.45, yoyo: !0, repeat: -1, duration: 900, ease: "Sine.InOut" }));
+    (this.layer.add(ipc), this.tweens.add({ targets: ipc, alpha: 0.75, yoyo: !0, repeat: -1, duration: 900, ease: "Sine.InOut" }));
     this.kimlikIpucu = ipc;
     let a = M("kimlik_kart_cercevesi"),
-      i = a ? 500 : 470,
-      r = a ? Math.round(500 * 1024 / 728) : 640,
+      i = a ? 484 : 470,
+      r = a ? Math.round(484 * 1024 / 728) : 640,
+      // üç kartta metin aynı çizgiden başlar; koyu alan en uzun metne göre yükselir
+      yazBoy = { ...z(30, "#f2f4fa", "700"), align: "center", lineSpacing: 0, stroke: "#05070d", strokeThickness: 5 },
+      yazUst = 0,
       n = (o) => o.getData("glow");
+    if (a) {
+      let en = i * 0.66 - 24,
+        boy = Math.max(
+          ...Ja.map((o) => {
+            let q = this.add.text(0, 0, m("identity." + o + ".desc"), { ...yazBoy, wordWrap: { width: en, useAdvancedWrap: !0 } }),
+              h = q.height;
+            return (q.destroy(), h);
+          }),
+        );
+      yazUst = r * 0.218 - boy;
+    }
     (Ja.forEach((o, l) => {
-      let d = T / 2 + (l - 1) * (i + 70),
-        h = a ? 590 : 560,
+      let d = T / 2 + (l - 1) * (i + 80),
+        h = a ? 614 : 560,
         u = this.add.container(d, h),
         f = "kimlik_" + o;
       if (a) {
@@ -11924,27 +11949,20 @@ class ms extends Phaser.Scene {
           let cv = this.textures.createCanvas("kimlik_karartma", 4, 256),
             cx = cv.getContext(),
             gr = cx.createLinearGradient(0, 0, 0, 256);
-          for (let q = 0; q <= 10; q++) gr.addColorStop(q / 10, "rgba(5,7,13," + (0.9 * Math.pow(q / 10, 1.4)).toFixed(3) + ")");
+          for (let q = 0; q <= 10; q++) gr.addColorStop(q / 10, "rgba(5,7,13," + (0.86 * Math.pow(q / 10, 1.4)).toFixed(3) + ")");
           ((cx.fillStyle = gr), cx.fillRect(0, 0, 4, 256), cv.refresh());
         }
-        let k0 = -r * 0.2,
-          k1 = -r * 0.01,
+        let k1 = Math.min(-r * 0.01, yazUst - 4),
+          k0 = k1 - r * 0.14,
           k = this.add.container(0, 0, [
             this.add.image(0, k0, "kimlik_karartma").setOrigin(0.5, 0).setDisplaySize(g, k1 - k0),
-            this.add.rectangle(0, k1, g, y + p / 2 - k1, 329485, 0.92).setOrigin(0.5, 0),
+            this.add.rectangle(0, k1, g, y + p / 2 - k1, 329485, 0.86).setOrigin(0.5, 0),
           ]);
         (u.add(k),
           u.add(
             this.add
-              .text(0, r * 0.215, m("identity." + o + ".desc"), {
-                ...z(30, "#f2f4fa", "700"),
-                align: "center",
-                wordWrap: { width: g - 44, useAdvancedWrap: !0 },
-                lineSpacing: 2,
-                stroke: "#05070d",
-                strokeThickness: 5,
-              })
-              .setOrigin(0.5, 1)
+              .text(0, yazUst, m("identity." + o + ".desc"), { ...yazBoy, wordWrap: { width: g - 24, useAdvancedWrap: !0 } })
+              .setOrigin(0.5, 0)
               .setShadow(0, 2, "#000", 8, !0, !0),
           ),
           u.add(this.add.image(0, 0, "kimlik_kart_cercevesi").setDisplaySize(i, r)),
@@ -12011,7 +12029,7 @@ class ms extends Phaser.Scene {
               this.tweens.add({
                 targets: _,
                 scale: p ? 1.03 : 0.94,
-                alpha: p ? 1 : 0.55,
+                alpha: p ? 1 : 0.7,
                 duration: 260,
                 ease: "Back.Out",
               });
@@ -12107,7 +12125,7 @@ class ms extends Phaser.Scene {
     (vt.forEach((r, n) => {
       let o = he[r],
         l = T / 2 + (n - 1.5) * (a + 30),
-        d = this.add.container(l, 590),
+        d = this.add.container(l, 606),
         h = jt(this, a, i, !0);
       if (
         (h.getData("glow").setAlpha(0),
@@ -12157,7 +12175,14 @@ class ms extends Phaser.Scene {
           M(bk) && d.add(wt(C(this, (si - 0.5) * 104, i / 2 - 86, bk, 1), 84));
         }),
         // yeni başlayana önerilen: ilk bölümler sürü ağırlıklı, Aldric'in kışlası ve fazladan kale canı affedicidir
-        r === "aldric" && d.add(sigdir(this.add.text(0, -i / 2 + 34, G(m("intro.oneri")), { fontFamily: D, fontStyle: "900", fontSize: "26px", color: "#1a1206", backgroundColor: "#e2c06a", padding: { x: 16, y: 6 } }).setOrigin(0.5), a - 40)),
+        r === "aldric" &&
+          M("oneri_kurdele") &&
+          (() => {
+            // sol üst köşeye çapraz kurdele; yazı 45° ve şeridin boyuna sığar. Kartın çocuğu: seçimde kartla büyür
+            let kr = this.add.image(-a / 2 - 6, -i / 2 - 6, "oneri_kurdele").setOrigin(0).setDisplaySize(170, 170),
+              y = this.add.text(-a / 2 + 56, -i / 2 + 56, G(m("intro.oneriKisa")), { fontFamily: D, fontStyle: "900", fontSize: "22px", color: "#2a1a04" }).setOrigin(0.5).setAngle(-45);
+            (y.setScale(Math.min(1, 150 / y.width)), d.add([kr, y]));
+          })(),
         d.setSize(a, i).setInteractive({ useHandCursor: !0 }),
         d.on("pointerup", () => {
           if (t === r) return;
@@ -12180,8 +12205,8 @@ class ms extends Phaser.Scene {
             s.setInteractive(),
             this.tweens.add({ targets: s, alpha: 1, duration: 300 }));
         }),
-        d.setAlpha(0).setY(630),
-        this.tweens.add({ targets: d, alpha: 1, y: 590, duration: 600, delay: 150 + n * 120, ease: "Cubic.Out" }),
+        d.setAlpha(0).setY(646),
+        this.tweens.add({ targets: d, alpha: 1, y: 606, duration: 600, delay: 150 + n * 120, ease: "Cubic.Out" }),
         e.push(d),
         this.layer.add(d));
     }),
@@ -27135,7 +27160,7 @@ var Cs = new Phaser.Game({
   parent: "game",
   width: Ht,
   height: Is,
-  backgroundColor: "#15110d",
+  backgroundColor: uygulamaMi() ? "#000000" : "#15110d",
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   input: { activePointers: 3 },
   render: { antialias: !0, roundPixels: !1, mipmapFilter: "LINEAR_MIPMAP_LINEAR", powerPreference: "high-performance" },

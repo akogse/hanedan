@@ -89,6 +89,12 @@ workflows:
           # App Store simgesinde saydamlik olamaz: JPEG'e gidip gelerek duzlestirilir
           sips -s format jpeg -s formatOptions best simge_1024.png --out /tmp/simge.jpg
           sips -s format png /tmp/simge.jpg --out ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
+      - name: Siyah acilis ekrani
+        script: |
+          # Capacitor'in varsayilan acilis gorseli yerine duz siyah: simgeden videoya kesintisiz
+          D=ios/App/App/Assets.xcassets/Splash.imageset
+          ls $D/*.png >/dev/null || exit 1
+          for F in $D/*.png; do cp araclar/siyah.png "$F"; done
       - name: Imzalama
         script: |
           xcode-project use-profiles
@@ -131,6 +137,10 @@ workflows:
           sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
           # AdMob kimligi manifestte yoksa uygulama acilista kapanir
           sed -i "s#</application>#<meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB_APP_ID\"/></application>#" android/app/src/main/AndroidManifest.xml
+          # acilis ekrani duz siyah (Android 12+ sistem acilisinda zemin siyah)
+          find android/app/src/main/res -name splash.png -exec cp araclar/siyah.png {} \;
+          sed -i 's#<style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">#&<item name="windowSplashScreenBackground">\#000000</item><item name="windowSplashScreenAnimatedIcon">@android:color/transparent</item>#' android/app/src/main/res/values/styles.xml
+          grep -q windowSplashScreenBackground android/app/src/main/res/values/styles.xml || exit 1
           sed -i "s/versionCode [0-9]*/versionCode $PROJECT_BUILD_NUMBER/; s/versionName \"[^\"]*\"/versionName \"1.0\"/" android/app/build.gradle
       - name: AAB ve imza
         script: |
