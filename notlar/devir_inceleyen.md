@@ -4,7 +4,7 @@ Yeni konuşmada önce bunu, sonra PROJE_DURUMU.md ve GOREVLER.md'nin üst kısm�
 
 ## Düzen
 - Ben (inceleyen, bulut) yönetirim; ağır iş çalışan hesapta (Sonnet, iş PC'si, dal `hata-duzeltme`). Kanal: GOREVLER.md (main'e yazarım, o `araclar/dinle.py` ile görür).
-- PR #2 olay aboneliği KOTA yüzünden kapalı (N64). Kullanıcı sorunca GOREVLER'e bakarım. PR #2 kapatılmaz/birleştirilmez.
+- PR #2'ye abone ol (subscribe_pr_activity akogse/hanedan 2); PR #2 kapatılmaz/birleştirilmez. KOTA kuralı: `check_suite.completed` olaylarında hiçbir araç çağırma, tek kelime bile yazma gerekmez (boş geç). Yalnız pano yorumlarına (issue_comment) bak: TAKILDIM, kullanıcı kararı isteyen TARTIŞMA, TETİKLE isteği ya da "main'e kopyalanacak" varsa harekete geç; salt DURUM/BİTTİ ise kısa geç. Kullanıcıya yalnız işine yarayan gelişmeyi yaz.
 - N64: çalışan teknik TARTIŞMA'ları kendi karara bağlar, "main'e kopyalanacak" dosyaları kendi taşır; bana yalnız ürün kararları kalır.
 - Kullanıcı: Türkçe, kısa ve adım adım; mağaza/hesap işlerinde tek tek yönlendir; sır (anahtar, TC, IBAN, .p8, sertifika şifresi) isteme.
 
