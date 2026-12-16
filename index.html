@@ -4118,6 +4118,10 @@ var KUCUKL = {
 // KTX-BAS
 var KTX = {};
 // KTX-SON
+// tek görseller: asıl adres -> [ktx2 adresi, asıl en, asıl boy]
+// KTXT-BAS
+var KTXT = {};
+// KTXT-SON
 // ekranı küçük cihazda (telefonlar) animasyon sayfalarının küçük kopyası yüklenir: bellek ~yarıya iner, görüntü aynı boyda
 // düşük ekran katmanı: gereken kaynak çözünürlüğü = en yakın yakınlık (1,7) × cihaz pikseli / mantıksal piksel. Küçük ekranlı telefonlarda (iPhone SE/8, Galaxy A0x/J: ≈0,67–0,72) bu ≈1,2 eder; sayfalar 1,2 katına göre hazırlanmış kopyadan (assets/kl) yüklenir. Ekranda görünen boyut ve keskinlik aynı, bellek yarıya yakın.
 var EKRAN_KATMAN = (st.h * Da) / w <= 0.72 ? "dusuk" : "normal";
@@ -10484,7 +10488,7 @@ function siradakiIndir(sahne) {
       maske = [tabloVideo(tabloBul(b))?.mask, !tabloBul(b) && Rt[ck]?.mask];
     for (let k of [haritaKucuk(b), ...efx, ...savasDosyalari(b, s.hero, !1), ...kuleOnYuk(b, !0)]) {
       let u = et[k]?.url ?? zt[k];
-      let ktx = u && KTX[u];
+      let ktx = u && (KTX[u] ?? KTXT[u]?.[0]);
       if (ktx) liste.push(BASIS_ISCI, BASIS_JS, BASIS_WASM);
       if (u && !onInen.has(ktx || u) && !sahne.textures.exists(k)) liste.push(ktx || u);
     }
@@ -10637,6 +10641,7 @@ function ktxEkle(tm, key, c, [kod, ic], url, cfg) {
     ((tex = tm.create(key, cv, w, h)), tex?.add("__BASE", 0, 0, 0, w, h), tex && (tm.emit("addtexture", key, tex), tm.emit("addtexture-" + key, tex)));
   }
   if (!tex) return null;
+  if (!cfg) return tex; // tek görsel: kare eklenmez, temel kare kullanılır
   let k = KIRP[url],
     fw = cfg.frameWidth,
     fh = cfg.frameHeight;
@@ -10654,6 +10659,43 @@ function ktxEkle(tm, key, c, [kod, ic], url, cfg) {
   }
   return tex;
 }
+// tek görsel: ktx2 4'ün katına dolgulu olduğundan temel kare asıl boyuna ayarlanır
+var KTXT_YAMA = (() => {
+  let P0 = Phaser.Loader.FileTypes.ImageFile.prototype,
+    indir = Phaser.Loader.File.prototype.load,
+    ekle = P0.addToCache;
+  P0.load = function () {
+    let r = this.cache.game.renderer,
+      k = KTXT[this.url];
+    if (!this.asilUrl && k && r.gl) {
+      this.asilUrl = this.url;
+      this.asilBoy = [k[1], k[2]];
+      this.url = k[0];
+      this.xhrSettings.responseType = "arraybuffer";
+      this.onProcess = function () {
+        this.state = Phaser.Loader.FILE_PROCESSING;
+        let bicim = ktxBicimSec(r.gl);
+        ktxCevir(this.xhrLoader.response, bicim[0]).then(
+          (c) => ((this.data = { ktx: c, bicim }), this.onProcessComplete()),
+          () => this.onProcessError(),
+        );
+      };
+    }
+    return indir.call(this);
+  };
+  P0.addToCache = function () {
+    let c = this.data?.ktx;
+    if (!c) return ekle.call(this);
+    let tm = this.cache.game.textures,
+      [w, h] = this.asilBoy;
+    if (tm.exists(this.key)) return;
+    let { data } = this;
+    let tex = ktxEkle(tm, this.key, c, data.bicim, this.asilUrl, null);
+    tex?.frames.__BASE.setSize(w, h, 0, 0);
+    this.data = null;
+  };
+  return !0;
+})();
 var KTX_YAMA = (() => {
   let P0 = Phaser.Loader.FileTypes.SpriteSheetFile.prototype,
     indir = Phaser.Loader.File.prototype.load,

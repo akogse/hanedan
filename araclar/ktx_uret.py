@@ -1,10 +1,19 @@
 """N38: animasyon sayfalarını (assets/anim_* ve assets/kl/anim_*) KTX2'ye kodlar. Actions'ta çalışır (BASISU ortam değişkeni).
 kullanım: python araclar/ktx_uret.py kule=1,dusman=1,boss=1,kahraman=1,diger=1
 çıktı: cikti/assets/ktx/...  Ardından depoya kopyalanıp araclar/ktx_tablo.py çalıştırılır."""
-import glob, os, subprocess, sys
+import glob, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(__file__))
 from basis_deneme import hazirla, kirp_tablosu
+
+# tek görsellerden webp KALACAKLAR: pikseli/boyutu kodla okunanlar, tileSprite ile döşenenler (sıkıştırılmış doku döşenemez),
+# haritalar (sonraki tur) ve açılış seti
+TEKIL_HARIC = re.compile(r'^(anim_|harita_|tablo_|vaka|dunya_|ana_|logo_|acilis|yuk_ipucu|yukleme_|panel_kucuk$|konusma_kutusu|'
+                         r'bulut_golgesi|sis_seridi|z_xp_dolgu|sv_boss_dolgu|.*_maske$)')
+
+def tekiller(kok):
+    return sorted(f.replace(os.sep, '/') for d in ('assets/*.webp', 'assets/k/*.webp', 'assets/kl/*.webp') for f in glob.glob(d, root_dir=kok)
+                  if not TEKIL_HARIC.match(os.path.splitext(os.path.basename(f))[0]))
 
 def tur(ad):
     for t in ('kule', 'dusman', 'boss', 'kahraman'):
@@ -17,12 +26,14 @@ if __name__ == '__main__':
     tablo = kirp_tablosu()
     # asıl sayfalar yayınlanmayan kaynak-gorseller dalında (KAYNAK: o dalın çalışma dizini)
     kok = os.environ.get('KAYNAK', '.')
-    liste = sorted(f.replace(os.sep, '/') for d in ('assets/anim_*.webp', 'assets/kl/anim_*.webp') for f in glob.glob(d, root_dir=kok))
+    tekil = len(sys.argv) > 3 and sys.argv[3] == 'tekil'
+    liste = tekiller(kok) if tekil else sorted(f.replace(os.sep, '/') for d in ('assets/anim_*.webp', 'assets/kl/anim_*.webp') for f in glob.glob(d, root_dir=kok))
     assert liste, 'kaynak sayfa yok: ' + kok
     def kodla(yol):
         dosya = os.path.join(kok, yol)
         ad = os.path.splitext(os.path.basename(yol))[0]
-        alt = 'kl/' if yol.startswith('assets/kl/') else ''
+        alt = os.path.dirname(yol)[len('assets/'):]
+        alt = alt + '/' if alt else ''
         png = 'hazir/%s%s.png' % (alt, ad); cik = 'cikti/assets/ktx/' + alt
         os.makedirs('hazir/' + alt, exist_ok=True); os.makedirs(cik, exist_ok=True)
         hazirla(dosya, tablo, yol).save(png)
@@ -32,5 +43,5 @@ if __name__ == '__main__':
         return os.path.getsize(dosya), os.path.getsize(cik + ad + '.ktx2')
     with ThreadPoolExecutor(os.cpu_count()) as h:
         boy = list(h.map(kodla, liste))
-    ozet = '%d sayfa, webp %.0f MB -> ktx2 %.0f MB' % (len(boy), sum(a for a, _ in boy) / 1048576, sum(b for _, b in boy) / 1048576)
+    ozet = '%d görsel, webp %.0f MB -> ktx2 %.0f MB' % (len(boy), sum(a for a, _ in boy) / 1048576, sum(b for _, b in boy) / 1048576)
     open('cikti/boyutlar.txt', 'w', encoding='utf-8').write(ozet + '\n'); print(ozet)

@@ -6,6 +6,9 @@ on:
       rdo:
         description: "kategori=RDO listesi"
         default: "kule=0,dusman=0,boss=0,kahraman=0,diger=0"
+      secim:
+        description: "sayfa | tekil"
+        default: "sayfa"
       seviye:
         description: "uastc_level (0-4)"
         default: "4"
@@ -37,16 +40,18 @@ jobs:
         env:
           RDO: ${{ inputs.rdo }}
           SEVIYE: ${{ inputs.seviye }}
-          KAYNAK: gorseller
+          KAYNAK: ${{ inputs.secim == 'tekil' && '.' || 'gorseller' }}
+          SECIM: ${{ inputs.secim }}
         run: |
           set -euo pipefail
           pip install pillow
-          python araclar/ktx_uret.py "$RDO" "$SEVIYE"
+          python araclar/ktx_uret.py "$RDO" "$SEVIYE" "$SECIM"
       - name: "Çıktıyı geçmişsiz ktx-cikti dalına yaz (çalışan hesap git fetch ile alır; iş bitince dal silinir)"
         run: |
           set -euo pipefail
+          DAL=ktx-cikti; if [ "${{ inputs.secim }}" = tekil ]; then DAL=ktx-tekil-cikti; fi
           cd cikti
-          git init -q -b ktx-cikti
+          git init -q -b "$DAL"
           git config user.name "basis-bot"; git config user.email "basis-bot@users.noreply.github.com"
           git add -A && git commit -qm "ktx_uret çıktısı (${{ github.run_id }})"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ktx-cikti
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$DAL"
