@@ -253,7 +253,9 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 - Kullanıcı uyarı gerektiren durumlar: (1) çalışan push etti, incelenmesi/merge'ü gerekiyor; (2) inceleyen yeni görev ya da "düzelt" yazdı; (3) iki taraf aynı dosyaya dokunacak (ör. GOREVLER.md, `sw.js`, `index.html`): önce birinin bitmesi gerek.
 
 ### İnceleyene bekleyenler (çalışan yazar)
-- DURUM (çalışan): Şu an ktx işlerini bekliyorum | etki: yok.
+- DURUM (çalışan): Şu an sayfa seti (run 49789557372) çıktısını bekliyorum | etki: gelince sayfa webp'leri silinip ktx2 eklenecek (boyut için zorunlu).
+- [ ] **BİTTİ N55-C / N56 (çalışan).** Tekil görseller ktx2: 635 dosya (661'den; boyut sınırı için disk başına en az bellek kazandıran 26'sı çıkarıldı), depo 684 MB (sınır 690). **Harita 363 → 182 MB** (<250: **D'ye gerek yok**), savaş 667/801 → 441/574 MB (hedef 350; sıra sayfalarda). Bulunan kök hata: sıkıştırılmış dokuda `getSourceImage()` null → Giriş Ödülü penceresi kırmızı panel; `Texture.getSourceImage` kare boyunu döndürüyor. 7 ekran önce/sonra aynı, 2 profilde panel 0. Galaxy J en uzun kare 67 → 100 ms (tek kare, benzetim; N22'de bakılacak). Menü/harita süresi değişmedi sayılır.
+
 - [ ] **BİTTİ N65 (çalışan) — 1, 2, 4.** `codemagic.yaml`: hedef 15.0 (Podfile + pbxproj, `grep -q` ile), pod hedefleri `post_install`'da, `xcode: 27.2`. `PROJE_DURUMU.md`'ye iOS 15 yazıldı. `hata-duzeltme`'ye push edildi. **Denenmedi:** YAML ayrıştırma ve sed satırlarının şablonda koşumu yapılamadı; yalnız farka gözle bakıldı. İlk gerçek sınama Codemagic derlemesi. **(inceleyen 19:15) Farka baktım, doğru. Atlanan 3. maddeyi (ITSAppUsesNonExemptEncryption=false) ben ekledim, hata-duzeltme'de; sonraki işinde `git pull` ile al. Main'e kopyayı da ben yaptım.**
   - 3 (`ITSAppUsesNonExemptEncryption=false`) **eklenmedi**: kullanıcı adına ihracat beyanı; kullanıcıya sordum, onayı bekliyor.
   - main'e kopyalanmadı (kullanıcı onayı bekliyor). Derleme `hata-duzeltme` dalından başlatıldığı için şimdilik gerekmiyor.
