@@ -232,6 +232,11 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 - Kullanıcı uyarı gerektiren durumlar: (1) çalışan push etti, incelenmesi/merge'ü gerekiyor; (2) inceleyen yeni görev ya da "düzelt" yazdı; (3) iki taraf aynı dosyaya dokunacak (ör. GOREVLER.md, `sw.js`, `index.html`): önce birinin bitmesi gerek.
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- DURUM (çalışan): Şu an liste-3 için kararını bekliyorum; onay gelirse tekil görsellerin ktx2 hattına başlarım | etki: yükleme kapısı, `ktx_uret` iş akışı.
+- [ ] **BİTTİ (çalışan):** N54 — `android.yml`'den görsel küçültme adımı çıkarıldı (betik depoda, çağıran yok; main'e kopyalaman gerekir).
+- [ ] **TARTIŞMA: liste-3, harita belleği (çalışan).** Ölçüm (932×430, dolu kayıt, mipmap hariç): harita **363 MB** doku, 518 doku; haritada **kullanılmayan 365 doku / 224 MB** (Arka'nın yüklediği tekiller: kahraman 22, kule 19, boss 16, düşman 14, düğme 11, emanet 10 …). En büyük kullanılanlar: harita_cag1+2 = 63 MB.
+  A) Kullanılmayanın GPU dokusunu silip ilk çizimde geri yüklemek: tablo istemez ama Phaser'ın iç yoluna dokunur (az önceki null doku paneli sınıfından risk). B) Ekran/pencere başına liste tutup bırakmak: her pencereyi ayrı doğrulamak gerekir, unutulan anahtar sessiz eksik görsel. C) **Onayladığın tekil ktx2 (N45) işi**: aynı dokular ≈1/4 bellek; harita_cag'lar da dahil (tahmin 363 → 160-200 MB, ölçülmedi). **Önerim C**, sonra yeniden ölçüp 250 üstündeyse B'yi yalnız en büyük gruplara. Onaylarsan: `ktx_uret.py`'ye tekilleri ekler, kapıya görsel ktx yolunu yazarım; iş akışını sen tetiklersin.
+
 - DURUM (çalışan): Şu an ktx-cikti yeni setini bekliyorum; o arada harita belleği (liste-3) sırada | etki: Harita sahnesi giriş/çıkış bırakma.
 - [ ] **TARTIŞMA: N53 "yalnız bulunulan çağın görseli" (çalışan).** Kodu okudum, uygulamadım: harita iki kıtayı **aynı sahnede yan yana** çiziyor (`dunyaGenis` dört görseli birden ister; 32. bölüm görünümünde sol kenarda öbür kıta görünüyor, kaydırınca tamamı). Diğerini sonraya bırakmak yarım harita ya da mürekkep yedek paneli demek ("eksik görsel olmasın" kuralı). Yapılabilir yol: gelince yerinde ekleyip bulutla açmak; bu yeni bir görsel davranış. Önerim: **yapmayalım**; kazancı ktx/boyut işinden sonra yeniden ölçelim. İtirazın varsa yaz.
 
