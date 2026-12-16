@@ -1,0 +1,105 @@
+# Codemagic derlemeleri. Anahtarlar DEPOYA YAZILMAZ:
+#  - iOS: Codemagic > Teams > Integrations > Developer Portal'a App Store Connect API anahtari (.p8) "Codemagic" adiyla
+#         yuklenir. "Code signing identities" altinda iOS dagitim sertifikasi uretilir (Generate) ve com.dynastysiege
+#         App Store profili cekilir (Fetch profiles). Ortam degiskeni grubu gerekmez.
+#  - Android: Codemagic "Code signing identities > Android keystores" altinda "hanedan_keystore" adli anahtar
+workflows:
+  ios-testflight:
+    name: iOS TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: Codemagic
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.dynastysiege
+      vars:
+        # AdMob uygulama kimligi: simdilik Google'in DENEME kimligi; yayindan once gercegiyle degistirilecek
+        ADMOB_APP_ID: ca-app-pub-3940256099942544~1458002511
+      node: 22
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Bagimliliklar ve www
+        script: |
+          npm install
+          npm run www
+      - name: iOS projesi
+        script: |
+          npx cap add ios
+          npx cap sync ios
+      - name: Yatay ekran, gizli durum cubugu, simge
+        script: |
+          P=ios/App/App/Info.plist
+          PB=/usr/libexec/PlistBuddy
+          for K in UISupportedInterfaceOrientations "UISupportedInterfaceOrientations~ipad"; do
+            $PB -c "Delete :$K" $P || true
+            $PB -c "Add :$K array" $P
+            $PB -c "Add :$K:0 string UIInterfaceOrientationLandscapeLeft" $P
+            $PB -c "Add :$K:1 string UIInterfaceOrientationLandscapeRight" $P
+          done
+          for K in UIRequiresFullScreen UIStatusBarHidden; do
+            $PB -c "Delete :$K" $P || true
+            $PB -c "Add :$K bool true" $P
+          done
+          $PB -c "Delete :UIViewControllerBasedStatusBarAppearance" $P || true
+          $PB -c "Add :UIViewControllerBasedStatusBarAppearance bool false" $P
+          $PB -c "Delete :GADApplicationIdentifier" $P || true
+          $PB -c "Add :GADApplicationIdentifier string $ADMOB_APP_ID" $P
+          $PB -c "Delete :NSUserTrackingUsageDescription" $P || true
+          $PB -c "Add :NSUserTrackingUsageDescription string This identifier is used to show you more relevant ads." $P
+          # App Store simgesinde saydamlik olamaz: JPEG'e gidip gelerek duzlestirilir
+          sips -s format jpeg -s formatOptions best simge_1024.png --out /tmp/simge.jpg
+          sips -s format png /tmp/simge.jpg --out ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
+      - name: Imzalama
+        script: |
+          xcode-project use-profiles
+      - name: Surum ve derleme numarasi
+        script: |
+          cd ios/App
+          sed -i '' 's/MARKETING_VERSION = [^;]*;/MARKETING_VERSION = 1.0;/' App.xcodeproj/project.pbxproj
+          agvtool new-version -all "$PROJECT_BUILD_NUMBER"
+      - name: IPA
+        script: |
+          xcode-project build-ipa --workspace ios/App/App.xcworkspace --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+
+  android-aab:
+    name: Android AAB (yalniz derleme)
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      android_signing:
+        - hanedan_keystore
+      vars:
+        ADMOB_APP_ID: ca-app-pub-3940256099942544~3347511713
+      node: 22
+      java: 21
+    scripts:
+      - name: Bagimliliklar ve www
+        script: |
+          npm install
+          npm run www
+      - name: Android projesi
+        script: |
+          npx cap add android
+          npx cap sync android
+          sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
+          # AdMob kimligi manifestte yoksa uygulama acilista kapanir
+          sed -i "s#</application>#<meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB_APP_ID\"/></application>#" android/app/src/main/AndroidManifest.xml
+          sed -i "s/versionCode [0-9]*/versionCode $PROJECT_BUILD_NUMBER/; s/versionName \"[^\"]*\"/versionName \"1.0\"/" android/app/build.gradle
+      - name: AAB ve imza
+        script: |
+          cd android
+          ./gradlew bundleRelease
+          jarsigner -keystore "$CM_KEYSTORE_PATH" -storepass "$CM_KEYSTORE_PASSWORD" -keypass "$CM_KEY_PASSWORD" \
+            app/build/outputs/bundle/release/app-release.aab "$CM_KEY_ALIAS"
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
