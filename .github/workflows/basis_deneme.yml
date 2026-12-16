@@ -1,11 +1,11 @@
 name: basis_deneme
-# N32-F: tek kule sayfasını KTX2'ye (Basis Universal) kodlar. Depoya YAZMAZ; çıktı artifact.
+# N36: 7 örnek görseli (kırpılmış, ön-çarpılmış alfa) farklı RDO değerleriyle KTX2'ye kodlar. Depo geçmişine YAZMAZ.
 on:
   workflow_dispatch:
     inputs:
-      sayfa:
-        description: "kodlanacak sayfa (depo kökünden)"
-        default: "assets/anim_kule_gozcu_1_saldiri_sag.webp"
+      rdo:
+        description: "uastc_rdo_l değerleri"
+        default: "1,2,3,4"
 permissions:
   contents: write
 jobs:
@@ -26,19 +26,13 @@ jobs:
           B="$(find /tmp/bu -type f -name basisu -perm -u+x | head -1)"
           test -x "$B"
           echo "BASISU=$B" >> "$GITHUB_ENV"
-      - name: Kodla (UASTC ve ETC1S)
+      - name: Kodla (UASTC, RDO taraması)
         env:
-          SAYFA: ${{ inputs.sayfa }}
+          RDO: ${{ inputs.rdo }}
         run: |
           set -euo pipefail
           pip install pillow
-          mkdir -p cikti/uastc cikti/etc1s
-          python -c "import os;from PIL import Image;Image.open(os.environ['SAYFA']).convert('RGBA').save('cikti/sayfa.png')"
-          "$BASISU" -ktx2 -uastc -uastc_rdo_l 1.0 cikti/sayfa.png -output_path cikti/uastc
-          "$BASISU" -ktx2 -q 255 cikti/sayfa.png -output_path cikti/etc1s
-          cp "$SAYFA" cikti/asil.webp
-          cp /tmp/bu/webgl/transcoder/build/basis_transcoder.js /tmp/bu/webgl/transcoder/build/basis_transcoder.wasm cikti/
-          ls -lR cikti | tee cikti/boyutlar.txt
+          python araclar/basis_deneme.py "$RDO"
       - uses: actions/upload-artifact@v4
         with:
           name: basis-deneme
