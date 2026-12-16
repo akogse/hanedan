@@ -7485,7 +7485,6 @@ class Ze extends Phaser.Scene {
       (this.gone = !1),
       (this.stage = this.add.container(T / 2, w / 2)),
       (this.burst = void 0));
-    let e = this.pickUrl(_e.gecis);
     // dil değişince ana ekran videosuz, doğrudan bekleme hâlinde yeniden kurulur
     if (d?.bekle) {
       let lk = this.textures.exists("logo_seffaf") ? "logo_seffaf" : this.textures.exists("acilis_logo") ? "acilis_logo" : null;
@@ -7683,7 +7682,7 @@ class Ze extends Phaser.Scene {
       e.on("unlocked", () => t.destroy()),
       e.setMute(!0),
       this.input.once("pointerdown", () => !this.leaving && e.isPlaying() && e.setMute(!1)),
-      videoAdres(videoSec(_e.giris)).then((u) => {
+      videoIlk(videoSec(_e.giris)).then((u) => {
         if (!e.scene || this.leaving || this.waiting) return;
         (e.loadURL(u, !1), e.setMute(!0), e.play(!1));
       }),
@@ -7734,7 +7733,9 @@ class Ze extends Phaser.Scene {
     (e.setScale(w / s), e.setSize(t, s));
   }
   toWaiting(hemen) {
-    arkaBaslat(this);
+    // önce geçiş videosu (0,7 MB; DEVAM'da oynar), sonra arka plan seti
+    let gv = this.pickUrl(_e.gecis);
+    gv ? videoHazirla(gv).finally(() => arkaBaslat(this)) : arkaBaslat(this);
     if (this.waiting || this.leaving) return;
     this.waiting = !0;
     this.anaSahne(hemen);
@@ -10811,6 +10812,17 @@ var VIDEO_YAMA = (() => {
   };
   return !0;
 })();
+// N47: açılış videosu önbellekte yoksa BEKLEMEDEN akıştan oynar (faststart: ilk saniyede başlar); aynı dosyayı ayrıca bütün
+// indirmek bandı ikiye bölerdi. Bütün kopya önbelleğe sonra (Arka sahnesinin sonunda) alınır; sonraki açılışlar oradan oynar.
+function videoIlk(u) {
+  if (videoBlob[u]) return Promise.resolve(videoBlob[u]);
+  return window.caches
+    ? caches
+        .match(u)
+        .then((m) => (m ? videoHazirla(u) : u))
+        .catch(() => u)
+    : Promise.resolve(u);
+}
 function videoAdres(u, sn = 2500) {
   return Promise.race([videoHazirla(u), new Promise((r) => setTimeout(() => r(videoBlob[u] ?? u), sn))]);
 }
