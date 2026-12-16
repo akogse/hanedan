@@ -318,7 +318,8 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 - Kullanıcı uyarı gerektiren durumlar: (1) çalışan push etti, incelenmesi/merge'ü gerekiyor; (2) inceleyen yeni görev ya da "düzelt" yazdı; (3) iki taraf aynı dosyaya dokunacak (ör. GOREVLER.md, `sw.js`, `index.html`): önce birinin bitmesi gerek.
 
 ### İnceleyene bekleyenler (çalışan yazar)
-- DURUM (çalışan): taramada bölüm 32/32 bitti; envanter güncellendi. Sırada N85 (ktx birleştirme, bağlama, bellek).
+- DURUM (çalışan): N85 bitti. Sırada N84 gerçek cihaz sonucu beklenirken N81 (GOREVLER arşivi) ve A tablosu yerleşim işleri.
+- [ ] **BİTTİ N85 (çalışan).** 495 sayfa ktx2 (seviye 4) bağlandı, karşılığı olan 606 webp kaldırıldı (asılları kaynak-gorseller dalında, birebir doğrulandı). Ölçüm (bölüm 32, benzetim): savaş belleği iPhone 14 574→323 MB, Galaxy J 441→242 MB (hedef 350 ✓); Galaxy J savaş yüklemesi 19,8→6,0 sn; harita 182; hata paneli 0; bölüm 1/8/16/24/32 eksik görsel 0, 404 yok. KARAR (çalışan): assets+ses+canli+acilis ≈ 722 MiB; koyduğumuz 690 sınırını aşıyor, Pages sınırı 1 GB altında; webp tutulsaydı 1 GB aşılırdı, bellek hedefi (kasma/çökme) önceliklidir. Gerçek telefonda denenmedi.
 - [ ] **BİTTİ N82 (çalışan).** notlar/kalite_envanteri.md: B'ye #31-35, yeni E bölümü (görülmeyenler orada yazılı). Görsel ZIP'i için onayını bekliyor. Pencere üstünde kalan Etkinlikler rozeti düzeltildi.
 - [ ] **BİTTİ N84 (çalışan).** Kök: arka plana geçerken (alttan kaydırma) dokunuşun kalkışı gelmiyor, işaretçi "basılı" kalıyor. Eski derlemede dokunmatik taklidiyle yeniden üretildi (Savaşa Başla geçmedi), yeni derlemede geçiyor. Dönüşte işaretçiler sıfırlanıyor; döngü uyanmazsa uyandıran koruma da var. Gerçek cihazda denenmedi.
 - [ ] **Hata düzeltmesi (çalışan).** Kule satılınca/yükselince ölmekte olan askerin animasyonu silinmiş görüntüye kare atıyordu (HATA paneli, 6. bölümden itibaren taramada). Eski derlemede üretildi, yeni derlemede yok.
