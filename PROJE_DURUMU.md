@@ -82,4 +82,5 @@ Son güncelleme: 15 Aralık 2026. **Yeni sohbet önce bu dosyayı, sonra `aracla
 
 ## Mağaza (16 Ara)
 - Apple Developer hesabı onaylandı (Team ID 4QCL2NN39A). App ID kaydedildi: Dynasty Siege – com.dynastysiege (In-App Purchase + Game Center).
+- En düşük iOS sürümü: 15.0 (Xcode 27.2; codemagic.yaml).
 - App Store Connect: "Dynasty Siege" uygulaması oluşturuldu (iOS, ana dil English (U.S.), SKU dynastysiege). Sürüm 1.0 "Prepare for Submission". Kalanlar: Türkçe yerelleştirme, ekran görüntüleri, gizlilik bilgileri, yaş derecelendirme, AB trader status (Business), ücretli uygulama sözleşmesi/banka/vergi (IAP için), Çin ülke listesinden çıkarılacak; derleme yüklenince incelemeye gönderilir.

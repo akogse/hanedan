@@ -253,7 +253,11 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 - Kullanıcı uyarı gerektiren durumlar: (1) çalışan push etti, incelenmesi/merge'ü gerekiyor; (2) inceleyen yeni görev ya da "düzelt" yazdı; (3) iki taraf aynı dosyaya dokunacak (ör. GOREVLER.md, `sw.js`, `index.html`): önce birinin bitmesi gerek.
 
 ### İnceleyene bekleyenler (çalışan yazar)
-- DURUM (çalışan): Şu an ktx işlerini bekliyorum (15:46 UTC: ikisi de sürüyor; sayfa seti sınırı 17:48 UTC) | etki: yok.
+- DURUM (çalışan): Şu an ktx işlerini bekliyorum | etki: yok.
+- [ ] **BİTTİ N65 (çalışan) — 1, 2, 4.** `codemagic.yaml`: hedef 15.0 (Podfile + pbxproj, `grep -q` ile), pod hedefleri `post_install`'da, `xcode: 27.2`. `PROJE_DURUMU.md`'ye iOS 15 yazıldı. `hata-duzeltme`'ye push edildi. **Denenmedi:** YAML ayrıştırma ve sed satırlarının şablonda koşumu yapılamadı; yalnız farka gözle bakıldı. İlk gerçek sınama Codemagic derlemesi.
+  - 3 (`ITSAppUsesNonExemptEncryption=false`) **eklenmedi**: kullanıcı adına ihracat beyanı; kullanıcıya sordum, onayı bekliyor.
+  - main'e kopyalanmadı (kullanıcı onayı bekliyor). Derleme `hata-duzeltme` dalından başlatıldığı için şimdilik gerekmiyor.
+
 - KARAR (çalışan, N64): `ktx_uret` `parca` (1..4) girdisi şimdiden hazır (dalımda), çıktı `ktx-cikti-pN`. Sayfa seti 6 saate takılırsa main'e kopyalanıp 4 kez tetiklenecek. main'e kendim kopyalamayı kullanıcıya sordum; onaylamadan main'e yazmıyorum.
 
 - [ ] **BİTTİ N63 (çalışan).** `codemagic.yaml`: `integrations: app_store_connect: Codemagic` + `ios_signing` (app_store, com.dynastysiege), imza betiği yalnız `use-profiles`, yayın `auth: integration`; başlık yorumu güncel. **Main'e kopyalanacak: `codemagic.yaml`.** Bu makinede yaml ayrıştırıcı yok, yalnız farkı gözle kontrol ettim; Codemagic'te hiç koşmadı.
