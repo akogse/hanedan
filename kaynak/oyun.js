@@ -7425,11 +7425,27 @@ function Dt() {
   };
 }
 var xe = Dt();
+// Bozulmuş alan (null, yanlış tür, bilinmeyen dil/kahraman) açılışı kilitlemesin: varsayılana döner. Kayıt biçimi aynı.
+function kayitOnar(k) {
+  let v = Dt();
+  for (let a in k) {
+    let d = v[a],
+      x = k[a];
+    if (d === void 0) x === null && delete k[a];
+    else if (typeof d === "number") k[a] = x !== null && Number.isFinite(+x) ? +x : d;
+    else if (Array.isArray(d)) Array.isArray(x) || (k[a] = d);
+    else if (d && typeof d === "object") k[a] = x && typeof x === "object" && !Array.isArray(x) ? { ...d, ...x } : d;
+    else if (typeof d === "string" && typeof x !== "string") k[a] = d;
+  }
+  if (k.lang !== "tr" && k.lang !== "en") k.lang = v.lang;
+  if (!(k.hero in v.heroXp)) k.hero = v.hero;
+  return k;
+}
 function Us() {
   try {
     let e = localStorage.getItem("hanedan-kusatmasi-save-v1");
     let ham = e ? JSON.parse(e) : null;
-    if (ham) xe = { ...Dt(), ...ham };
+    if (ham) xe = kayitOnar({ ...Dt(), ...ham });
     if (xe.mastery || xe.heroShards || xe.banners)
       ((xe.treasure = (xe.treasure ?? 0) + (xe.mastery ?? 0) * 25), (xe.diamonds = (xe.diamonds ?? 0) + ((xe.heroShards ?? 0) + (xe.banners ?? 0)) * 5), (xe.mastery = xe.heroShards = xe.banners = 0));
     // elmas ölçeği: eski kayıttaki elmas 20 kat (yeni fiyatlarla aynı değer)
@@ -7454,6 +7470,11 @@ function Us() {
     // hikâyeli katılımdan önceki kayıtlar: seçili kahraman ilk kahraman sayılır, deneyim kazanmış olanlar açık kalır
     if (ham && !xe.ilkKahraman) ((xe.ilkKahraman = xe.hero), (xe.eskiAcik = Object.keys(xe.heroXp ?? {}).filter((h) => (xe.heroXp[h] ?? 0) > 0)), (xe.katilan = ["aldric", "sarya", "velmora", "thorgar"].filter((h) => h === xe.hero || xe.eskiAcik.includes(h))));
   } catch {
+    // okunamayan kayıt üzerine yazılmadan önce saklanır (destekle kurtarılabilsin)
+    try {
+      let e = localStorage.getItem("hanedan-kusatmasi-save-v1");
+      e && localStorage.setItem("hanedan-kusatmasi-save-v1-bozuk", e);
+    } catch {}
     xe = Dt();
   }
   return xe;
