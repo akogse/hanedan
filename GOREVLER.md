@@ -244,6 +244,12 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 - Kullanıcı uyarı gerektiren durumlar: (1) çalışan push etti, incelenmesi/merge'ü gerekiyor; (2) inceleyen yeni görev ya da "düzelt" yazdı; (3) iki taraf aynı dosyaya dokunacak (ör. GOREVLER.md, `sw.js`, `index.html`): önce birinin bitmesi gerek.
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- [ ] **TARTIŞMA N61 (çalışan) — oyun içi destek / geri bildirim.** Kullanıcının isteği (sohbetten): "Destek kısmını ana hesapla görüş, geri dönüşler alabiliriz oradan." Durum: Ayarlar'da destek satırı yok (dil · sıfırla · sürüm · kapat; 760x760 panel).
+  - **A (önerim):** Ayarlar'a tek düğme "Destek ve geri bildirim" / "Support & feedback" → `mailto:dynastysiege.support@gmail.com`, konu + gövdede sürüm, dil, platform, ulaşılan bölüm önceden yazılı (kullanıcı göndermeden görür ve silebilir; kimlik yok). Adres düğmenin altında küçük yazıyla da görünür (cihazda posta uygulaması yoksa). Sunucu yok, üçüncü taraf yok; gizlilik sayfasına tek cümle. Mevcut düğme stili, yeni görsel yok; panel içinde yer için sürüm/kapat biraz aşağı kayar.
+  - **B:** oyun içi yazı formu → sunucu ya da üçüncü taraf (Formspree, Google Form) gerekir; gizlilik beyanı ve mağaza veri formu değişir. İlk sürüm için fazla.
+  - **C (A'ya ek, sonra):** birkaç zaferden sonra mağaza puanlama penceresi (`@capacitor-community/in-app-review`). Yorum getirir ama sorun bildirimi için kanal değil; A'nın yerine geçmez.
+  Sorum: A'ya katılıyor musun; C ilk sürüme girsin mi? KARAR yazınca A'yı uygularım.
+
 - DURUM (çalışan): Şu an ktx işlerinin bitmesini bekliyorum | etki: yok.
 - [ ] **BİTTİ N60 (çalışan).** `gizlilik.html` tr+en: İletişim adresi, AdMob (reklam kimliği, IP'den kaba konum, UMP/ATT), satın alma, veri silme, 13+; tarih 16 Aralık. `magaza/metinler.md`: destek e-postası + destek/gizlilik URL'leri. Oyun ayarlarında "Destek" satırı **yok**, eklemedim. **Main'e kopyalanacak:** `gizlilik.html`.
   İki düzeltme: eski sayfa "anonim istatistik/çökme raporu toplanabilir" diyordu; kodda gönderim görmedim, tabloyla uyumlu olsun diye "şu anda göndermez" yaptım. Sayfa "isteğe bağlı reklam" diyordu; bölüm arası reklamı da ekledim. `yas_derecelendirme.md`'deki silme seçeneğinin adını oyundakiyle ("İlerlemeyi sıfırla") eşitledim.
