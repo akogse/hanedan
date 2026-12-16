@@ -21,3 +21,9 @@ Yeni konuşmada önce bunu, sonra PROJE_DURUMU.md ve GOREVLER.md'nin üst kısm�
 - Sıra: ktx -> ölçüm -> N22 tam matris -> hata-duzeltme'yi main'e `--no-ff` birleştir (çatışma 0, derle.py, 932x430 duman) -> kullanıcının iPhone testi -> mağaza ekran görüntüleri.
 - Ödeme (cordova-plugin-purchase 13.20.1 + storekit2), AdMob 7.2.0 (UMP->ATT, geçiş reklamı ilk 5 bölümde yok), in-app-review 7.1.0, Ayarlar'da destek düğmesi: hata-duzeltme'de, gerçek cihazda denenmedi.
 - Açık konular: depo Public (kullanıcıyla konuşulacak); eski dallar iskele-bellek/basis-cikti/ses-cikti silinebilir (ben silemiyorum, 403).
+
+## 16 Ara 21:20 — TestFlight #3 telefonda açıldı (UIScene düzeltmesi tuttu)
+- Kullanıcı ilk telefon turunda çok kusur buldu → N69–N80 (GOREVLER). KURAL 5: görsel olan kodla çözülmez (görsel iste).
+- Kök çözüm N78: çalışan hesap tam kalite envanteri (`notlar/kalite_envanteri.md`) çıkaracak; görsel isteklerini BEN tek ZIP olarak kullanıcıya vereceğim (oneri_kurdele dahil). Kullanıcı ZIP gelene kadar oyunu denemiyor.
+- Sıra: N72-1 ses aygıtı hatası → N78 envanter → N72-2..N77, N79, N69–N71 → ZIP → görseller yerleşince derleme #4 → kullanıcı yeniden dener.
+- ktx sayfa seti 6 sa sınırında kesildi; 4 parça tetiklendi (49863983935, 49863989639, 49863994922, 49864000412 → ktx-cikti-p1..p4).
