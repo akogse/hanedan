@@ -25967,44 +25967,30 @@ class Os extends Phaser.Scene {
       i = bildirim(this, 0, -380, m("tut.hero", { name: a }), 560);
     ((t.kutu = i), t.add([s, i]), this.kahramanGosterisi(t), t.setAlpha(0), this.tweens.add({ targets: t, alpha: 1, duration: 300 }), (this.heroHint = t));
   }
-  // canlı gösterim: altın eldiven portreden yola sürükler (gerçek sürüklemenin izi ve hedef halkasıyla)
+  // canlı gösterim: eldiven portreden yola sürükler. Kural 5: yalnız görsel dosyaları; iz görseli gelince (ogretici_iz) eklenir
   kahramanGosterisi(kap) {
-    let g = this.add.graphics().setDepth(401),
-      halka = this.add.graphics().setDepth(401),
-      el = M("sv_el") ? this.add.image(0, 0, "sv_el").setOrigin(0.344, 0.99).setDisplaySize(64, 132).setDepth(402) : this.add.circle(0, 0, 22, 16766080).setDepth(402);
-    kap.gosteri = { g, halka, el, t0: this.time.now };
+    if (!M("sv_el") || !M("sv_hedef")) return;
+    let halka = this.add.image(0, 0, "sv_hedef").setDisplaySize(150, 60).setDepth(401),
+      el = this.add.image(0, 0, "sv_el").setOrigin(0.344, 0.99).setDisplaySize(64, 133).setDepth(402);
+    kap.gosteri = { halka, el, t0: this.time.now };
     this.b.kahramanGonderildi = !1;
-    kap.once("destroy", () => (g.destroy(), halka.destroy(), el.destroy()));
+    kap.once("destroy", () => (halka.destroy(), el.destroy()));
   }
   gosteriCiz(e) {
     let G = e.gosteri,
       B = this.b;
     if (!G) return;
     let gor = e.visible && !this.portreSurukle?.aktif && B.state !== "heroMove";
-    (G.g.setVisible(gor), G.halka.setVisible(gor), G.el.setVisible(gor));
+    (G.halka.setVisible(gor), G.el.setVisible(gor));
     if (!gor) return void (G.t0 = this.time.now);
     let yol = B.yolaYapis(B.hero.x - 280, B.hero.y),
       h = B.worldToScreen(yol.x, yol.y),
-      bx = this.hpX,
-      by = this.hpY,
       hx = Phaser.Math.Clamp(h.x, 120, O - 120),
       hy = Phaser.Math.Clamp(h.y, 160, w - 240),
       k = ((this.time.now - G.t0) % 2200) / 2200,
-      u = Phaser.Math.Easing.Sine.InOut(Phaser.Math.Clamp((k - 0.12) / 0.62, 0, 1)),
-      x = bx + (hx - bx) * u,
-      y = by + (hy - by) * u - Math.sin(u * Math.PI) * 60,
-      n = Math.floor((Math.hypot(hx - bx, hy - by) * u) / 40);
-    G.g.clear();
-    for (let i = 1; i <= n; i++) {
-      let v = (u * i) / (n + 1),
-        px = bx + (hx - bx) * v,
-        py = by + (hy - by) * v - Math.sin(v * Math.PI) * 60;
-      (G.g.fillStyle(2759178, 0.6), G.g.fillCircle(px, py, 12), G.g.fillStyle(16766080, 1), G.g.fillCircle(px, py, 9));
-    }
-    let r = 46 + Math.sin(this.time.now / 160) * 5;
-    G.halka.clear();
-    (G.halka.lineStyle(10, 2759178, 0.6), G.halka.strokeEllipse(hx, hy, r * 2.2, r), G.halka.lineStyle(6, 16766080, 1), G.halka.strokeEllipse(hx, hy, r * 2.2, r));
-    G.el.setPosition(x, y).setAlpha(k < 0.08 ? k / 0.08 : k > 0.9 ? (1 - k) / 0.1 : 1);
+      u = Phaser.Math.Easing.Sine.InOut(Phaser.Math.Clamp((k - 0.12) / 0.62, 0, 1));
+    G.halka.setPosition(hx, hy);
+    G.el.setPosition(this.hpX + (hx - this.hpX) * u, this.hpY + (hy - this.hpY) * u - Math.sin(u * Math.PI) * 60).setAlpha(k < 0.08 ? k / 0.08 : k > 0.9 ? (1 - k) / 0.1 : 1);
   }
   updateHeroHint() {
     let e = this.heroHint;
