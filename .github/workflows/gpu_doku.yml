@@ -34,13 +34,17 @@ jobs:
           echo "ASTCENC=$PWD/$ASTC_BIN" >> "$GITHUB_ENV"
           chmod +x "$ASTC_BIN"
       - name: etcpak (ETC2) kaynaktan derle
+        id: etcpak
+        continue-on-error: true   # ETC2 derlenemezse ASTC (iOS) yine üretilip commit edilir
         run: |
-          set -e
-          sudo apt-get update -qq && sudo apt-get install -y -qq cmake build-essential
-          git clone --depth 1 --branch 1.0 https://github.com/wolfpld/etcpak.git etcpak_src
-          cd etcpak_src && git submodule update --init --recursive -q
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j4 --target etcpak
-          echo "ETCPAK=$PWD/build/etcpak" >> "$GITHUB_ENV"
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq cmake build-essential pkg-config libpng-dev
+          git clone --depth 1 --branch 2.1 https://github.com/wolfpld/etcpak.git etcpak_src
+          cmake -S etcpak_src -B etcpak_src/build -DCMAKE_BUILD_TYPE=Release -DMARCH_NATIVE=OFF
+          cmake --build etcpak_src/build -j4
+          test -x "$PWD/etcpak_src/build/etcpak"
+          echo "ETCPAK=$PWD/etcpak_src/build/etcpak" >> "$GITHUB_ENV"
       - name: Sıkıştır
         run: python araclar/gpu_doku.py --mp "${{ inputs.asil_boyut_mp }}" --astc-blok "${{ inputs.astc_blok }}"
       - name: Commit (hata-duzeltme)
@@ -50,3 +54,6 @@ jobs:
           git add assets/gpu araclar/gpu_doku_rapor.json
           git commit -m "gpu_doku: ASTC/ETC2 dokulari uretildi" || echo "degisiklik yok"
           git push origin hata-duzeltme
+      - name: ETC2 derlenemediyse bildir
+        if: steps.etcpak.outcome != 'success'
+        run: echo "::warning::etcpak derlenemedi; yalniz ASTC uretildi"
