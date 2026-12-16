@@ -7307,8 +7307,29 @@ function sesBekcisi(oyun) {
   };
   c.addEventListener?.("statechange", () => (c.state === "running" ? birak() : c.state !== "closed" && kur()));
 }
+// Uygulama arka plandan dönünce "görünür oldum" olayı gelmezse/geç gelirse oyun döngüsü uykuda kalır: ekran donuk, "Devam Et"
+// çalışmaz. Dönüş işaretlerinde ve her dokunuşta bakılır: kare ilerlemiyorsa döngü uyandırılır.
+function donguBekcisi(oyun) {
+  let kurulu = !1,
+    bak = () => {
+      if (kurulu || document.hidden) return;
+      kurulu = !0;
+      let f = oyun.loop.frame;
+      setTimeout(() => {
+        kurulu = !1;
+        if (document.hidden || oyun.loop.frame !== f) return;
+        (oyun.events.emit("visible"), oyun.loop.sleep(), oyun.loop.wake(), oyun.events.emit("focus"));
+      }, 300);
+    };
+  for (let o of ["visibilitychange", "pageshow", "focus", "touchstart", "pointerdown", "resume"]) window.addEventListener(o, bak, !0);
+  document.addEventListener("resume", bak, !0);
+  // arka plana geçerken parmağın kalkışı kaybolursa işaretçi "basılı" kalır ve dönüşte düğmeler basmaz: sıfırlanır
+  let sifirla = () => !document.hidden && oyun.input?.pointers?.forEach((q) => q.reset?.());
+  (document.addEventListener("visibilitychange", sifirla, !0), document.addEventListener("resume", sifirla, !0), window.addEventListener("pageshow", sifirla, !0));
+}
 function Ys(e) {
   ((ke = e),
+    donguBekcisi(e),
     sesBekcisi(e),
     La(),
     (e.sound.mute = Ee.muted),
@@ -7945,6 +7966,8 @@ class Ze extends Phaser.Scene {
       t.play(!1)?.catch?.(() => this.flashOut()),
       this.time.delayedCall(1200, () => !this.gone && !(t.getCurrentTime() > 0.04) && (a.remove(), this.flashOut())),
       this.time.delayedCall(9000, () => this.goMenu()),
+      // oyun saati dursa da (arka plandan dönüş) takılmasın: video başlamadıysa gerçek zamanla geçilir
+      setTimeout(() => this.sys.isActive() && !this.gone && !(t.getCurrentTime() > 0.04) && this.goMenu(), 1800),
       setTimeout(() => this.sys.isActive() && this.goMenu(), 10000));
   }
   pickUrl(e) {
@@ -19774,7 +19797,8 @@ class Mt {
     this.view.setPosition(this.x, this.y).setDepth(this.y);
   }
   destroy() {
-    this.view.destroy();
+    // süren ölüm animasyonu yok edilmiş görüntüye kare atmasın (kule satılınca / yükselince)
+    (this.olumTw?.stop(), this.s.tweens.killTweensOf(this.view), this.view.destroy());
   }
 }
 class Me {
