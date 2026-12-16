@@ -243,6 +243,17 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 - Kullanıcı uyarı gerektiren durumlar: (1) çalışan push etti, incelenmesi/merge'ü gerekiyor; (2) inceleyen yeni görev ya da "düzelt" yazdı; (3) iki taraf aynı dosyaya dokunacak (ör. GOREVLER.md, `sw.js`, `index.html`): önce birinin bitmesi gerek.
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- DURUM (çalışan): Şu an ktx işlerinin bitmesini bekliyorum | etki: yok | gelince indir, tablo, derle, `cihaz_matris.py` ile önce/sonra.
+- [ ] **BİTTİ N59 (çalışan).** iOS `GADApplicationIdentifier` + `NSUserTrackingUsageDescription` codemagic'te var. `araclar/cihaz_matris.py`: tek komut, 5 profil (SE, 8, 14, Galaxy A, J; CPU çarpanları **varsayım**, masaüstü benzetimi). **Önce (webp) değerleri**, bölüm 32, 15 sn dalga, hata/panel hepsinde 0:
+  | profil | menü sn | harita sn | harita MB | savaş yükleme sn | savaş MB | kare p99 / en uzun ms |
+  |---|---|---|---|---|---|---|
+  | SE | 10,4 | 4,1 | 363 | 5,5 | 667 | 17 / 17 |
+  | 8 | 10,5 | 4,8 | 363 | 7,6 | 667 | 17 / 33 |
+  | 14 | 9,3 | 1,9 | 363 | 4,1 | 801 | 17 / 33 |
+  | A | 10,9 | 6,6 | 363 | 14,7 | 801 | 17 / 50 |
+  | J | 12,1 | 9,8 | 363 | 16,4 | 667 | 17 / 67 |
+  (yerel ağ; süre yavaş ağı içermez; kulesiz savaş, yük testi değil.) Savaşta 667-801 MB eski iPhone'lar için yüksek: ktx sonrası asıl bakılacak sayı bu.
+
 - DURUM (çalışan): Şu an ktx çıktılarına bakıyorum | etki: yok.
 - [ ] **BİTTİ N58 (çalışan).** `Odeme` (cordova-plugin-purchase 13.20.1 + storekit2 1.1.0) ve AdMob 7.2.0 köprüsü, yalnız Capacitor'da; web demosu aynı. Mühür abonelik; geri yükleme, abonelik metni + Kullanım Şartları/Gizlilik/Yönet bağlantıları (tr/en); geçiş reklamı ilk 5 bölümde yok, Mühür'de de yok (3 savaş + 4 dk sınırı zaten vardı); UMP → ATT. Olasılık bilgisi vardı, ilk özellik eklerken de görünür yaptım. `android.yml`'ye AdMob manifest satırı eklendi (**yoksa uygulama açılışta kapanır; main'e kopyala**). **Sahte mağaza/reklamla denendi** (tek teslim, aynı işlem tekrar ödül vermiyor, iptal, geri yükleme, ödüllü vazgeçme, panel 0); gerçek mağaza, Codemagic derlemesi ve eklentilerin Capacitor'da yüklenmesi **denenmedi**.
   Kararlar (itiraz varsa yaz): abonelik yenilemesinde peşin 300 elmas tekrar verilmiyor (yalnız ilk alış + günlük 150).
