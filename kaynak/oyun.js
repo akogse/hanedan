@@ -7277,8 +7277,39 @@ function sesDegistir(e) {
   }
   sesKaydet();
 }
+// iOS: izin penceresi, arama, arka plan ses oturumunu keser; o sırada resume() reddedilir ("Failed to start the audio device").
+// Phaser resume()'u reddi yakalamadan çağırıyor: red burada karşılanır ve bağlam ilk fırsatta yeniden başlatılır.
+function sesBekcisi(oyun) {
+  let c = oyun.sound?.context;
+  if (!c?.resume) return;
+  let asil = c.resume.bind(c),
+    kurulu = !1,
+    olaylar = ["pointerdown", "touchend", "focus", "visibilitychange"],
+    dene = () => {
+      if (document.hidden) return;
+      c.state === "running" ? birak() : c.resume();
+    },
+    birak = () => {
+      kurulu = !1;
+      for (let o of olaylar) window.removeEventListener(o, dene, !0);
+    },
+    kur = () => {
+      if (kurulu) return;
+      kurulu = !0;
+      for (let o of olaylar) window.addEventListener(o, dene, !0);
+    };
+  c.resume = () => {
+    let p = asil();
+    return (
+      p.catch((h) => (console.warn("ses", c.state, h?.message), kur())),
+      p
+    );
+  };
+  c.addEventListener?.("statechange", () => (c.state === "running" ? birak() : c.state !== "closed" && kur()));
+}
 function Ys(e) {
   ((ke = e),
+    sesBekcisi(e),
     La(),
     (e.sound.mute = Ee.muted),
     e.events.on("hidden", () => e.sound.pauseAll()),
