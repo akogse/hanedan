@@ -47,7 +47,7 @@ jobs:
           echo "ETCPAK=$PWD/etcpak_src/build/etcpak" >> "$GITHUB_ENV"
       - name: Sıkıştır
         run: python araclar/gpu_doku.py --mp "${{ inputs.asil_boyut_mp }}" --astc-blok "${{ inputs.astc_blok }}"
-      - name: Çıktıyı artifact olarak yükle (depoya YAZILMAZ: toplam GB'larca; mağaza derlemesi buradan alır)
+      - name: "Çıktıyı artifact olarak yükle (depoya YAZILMAZ: toplam GB'larca; mağaza derlemesi buradan alır)"
         uses: actions/upload-artifact@v4
         with:
           name: gpu-doku
