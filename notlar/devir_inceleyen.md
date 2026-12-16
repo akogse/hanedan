@@ -13,7 +13,7 @@ Yeni konuşmada önce bunu, sonra PROJE_DURUMU.md ve GOREVLER.md'nin üst kısm�
 - Destek e-postası: dynastysiege.support@gmail.com (gizlilik.html ve magaza/metinler.md'de).
 - App Store Connect API anahtarı "Codemagic" (Admin) oluşturuldu.
 - Codemagic: GitHub ile hesap (yalnız akogse/hanedan), uygulama eklendi, Developer Portal entegrasyonu "Codemagic" yeşil, dağıtım sertifikası "hanedan_dagitim", profil "hanedan_appstore" (com.dynastysiege, 16 Ara 2027'ye kadar; kopyası varsa biri silinecek).
-- İlk iOS TestFlight derlemesi `hata-duzeltme` dalından başlatıldı (18:42 TR). Sonuç bekleniyor: hata olursa log görüntüsü -> düzeltme çalışana.
+- iOS derleme #1 düştü (Xcode 27.2 en düşük iOS 15; Capacitor 14.0 kuruyordu) -> N65 (hedef 15.0, xcode: 27.2, ITSAppUsesNonExemptEncryption=false). Derleme #2 (16 Ara 19:45) BAŞARILI: IPA + App Store Connect yüklemesi geçti, Apple işliyor. Sırada: kullanıcı TestFlight iç test grubu + iPhone kurulumu, sonra ilk açılış kontrol listesi (ödeme/AdMob/ses/yatay/bellek).
 - Sırada (kullanıcı adımları): AdMob hesabı (gerçek uygulama/birim kimlikleri -> codemagic.yaml, android.yml, REKLAM_KIMLIK), App Store Connect'te 7 IAP ürünü (com.dynastysiege.p1..p4 tüketilebilir, .baslangic, .reklamsiz tek seferlik, .muhur otomatik yenilenen aylık abonelik, grup "muhur"), mağaza metaverileri (kategori, ücretsiz, Çin hariç, yaş derecelendirmesi, gizlilik anketi, TR yerelleştirme magaza/metinler.md), Android keystore "hanedan_keystore" + Play Console.
 
 ## Oyun durumu
