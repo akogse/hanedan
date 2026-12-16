@@ -4703,7 +4703,7 @@ var $t = {
   "hero.role.support": "Destek",
   "hero.level": "Sv. {n}",
   "hero.respawn": "{n} sn",
-  "hero.tapToMove": "Kahramana dokun, sonra gideceği yere dokun.",
+  "hero.tapToMove": "Portreden yola sürükle: kahraman oraya koşar.",
   "spell.royalGuard": "Kral Muhafızları",
   "spell.royalGuard.desc": "Yola takviye şövalyeler iner.",
   "spell.shieldWall": "Kalkan Duvarı",
@@ -4764,12 +4764,12 @@ var $t = {
   "combo.melt": "Erime",
   "combo.overload": "Aşırı Yük",
   "tut.skip": "Öğreticiyi atla",
-  "tut.1": "Parlayan taş halkaya dokun: kule dikelim.",
-  "tut.2": "Gözcü Kulesi'ni seç ve onayla.",
-  "tut.3": "Şimdi yolun dibine bir Kışla kur.",
-  "tut.4": "Kışlaya dokun; bayrakla askerleri yerleştir.",
-  "tut.5": "Hazırsan boruyu çal: dalga başlasın.",
-  "tut.hero": "Bu {name}. Ona dokun, sonra gideceği yere.",
+  "tut.1": "Parlayan taş halka bir inşa yeri. Dokun: oraya ilk kulemizi dikelim.",
+  "tut.2": "Gözcü Kulesi menzilindeki düşmana ok yağdırır. Halkadan onu seç ve onayla.",
+  "tut.3": "Kışla asker yetiştirir: askerler düşmanı durdurur, kuleler vurur. İşaretli yere bir Kışla kur.",
+  "tut.4": "Askerler bayrağın olduğu yerde nöbet tutar. Kışlaya dokun, bayrağı yolda istediğin yere koy.",
+  "tut.5": "Boru, düşman dalgasını çağırır. Hazırsan boruya dokun.",
+  "tut.hero": "Ben {name}. Beni portremden tut ve düşmanın geçeceği yere sürükle.",
   "speed.vfast": "Çok hızlı",
   "speed.fast": "Hızlı",
   "speed.medium": "Orta",
@@ -4779,7 +4779,7 @@ var $t = {
   "reach.long": "Uzun",
   "reach.vlong": "Çok uzun",
   "strip.armor": "Zırh",
-  "tut.6": "Altın birikince kuleye dokun ve yükselt.",
+  "tut.6": "Yükseltilen kule daha sert vurur. Altın birikince kuleye dokun ve yükselt.",
   "tut.burn": "Ejder Ocağı yakar: yanan düşman zamanla erir.",
   "tut.combo":
     "Elementler birbirini tetikler. Yanan bir düşmana buz isabet ederse yükselen buhar bulutu içindeki herkesi yavaşlatır. Ejder Ocağı ile Ayaz Kulesi’ni yan yana kur.",
@@ -6018,7 +6018,7 @@ var Ls = {
   "hero.role.support": "Support",
   "hero.level": "Lv. {n}",
   "hero.respawn": "{n}s",
-  "hero.tapToMove": "Tap your hero, then tap where to go.",
+  "hero.tapToMove": "Drag from the portrait to the road: your hero runs there.",
   "spell.royalGuard": "Royal Guard",
   "spell.royalGuard.desc": "Reinforcement knights land on the road.",
   "spell.shieldWall": "Shield Wall",
@@ -6079,12 +6079,12 @@ var Ls = {
   "combo.melt": "Melt",
   "combo.overload": "Overload",
   "tut.skip": "Skip tutorial",
-  "tut.1": "Tap a glowing ring to build a tower.",
-  "tut.2": "Pick the Watch Tower and confirm.",
-  "tut.3": "Now build a Barracks by the road.",
-  "tut.4": "Tap the Barracks; the flag places soldiers.",
-  "tut.5": "Ready? Sound the horn to start the wave.",
-  "tut.hero": "This is {name}. Tap them, then a spot.",
+  "tut.1": "The glowing stone ring is a building site. Tap it and we raise our first tower.",
+  "tut.2": "The Watch Tower rains arrows on every foe in range. Pick it from the ring and confirm.",
+  "tut.3": "A Barracks raises soldiers: they stop the enemy on the road while towers strike. Build one on the marked spot.",
+  "tut.4": "Soldiers stand guard at their banner. Tap the Barracks and plant the banner where you want them on the road.",
+  "tut.5": "The war horn calls the next wave. Tap it when you are ready.",
+  "tut.hero": "I am {name}. Take hold of my portrait and drag me to where the enemy will pass.",
   "speed.vfast": "Very fast",
   "speed.fast": "Fast",
   "speed.medium": "Average",
@@ -6094,7 +6094,7 @@ var Ls = {
   "reach.long": "Long",
   "reach.vlong": "Very long",
   "strip.armor": "Armor",
-  "tut.6": "With more gold, tap a tower to upgrade it.",
+  "tut.6": "An upgraded tower hits harder. When you have the gold, tap a tower and upgrade it.",
   "tut.burn": "The Dragon Forge burns: burning foes melt away.",
   "tut.combo":
     "Elements trigger each other. When ice strikes a burning enemy, the rising steam slows everything inside it. Build a Dragon Forge next to a Frost Tower.",
@@ -23354,7 +23354,7 @@ class Rs extends Phaser.Scene {
   kahramanGonder(x, y) {
     let g = this.gorusteTut(x, y),
       q = this.yolaYapis(g.x, g.y);
-    this.hero.alive && (this.hero.moveTo(q.x, q.y), (this.kahramanHedef = q));
+    this.hero.alive && (this.hero.moveTo(q.x, q.y), (this.kahramanHedef = q), (this.kahramanGonderildi = !0));
   }
   // kahramanı sürükleyerek yönlendirme: parmağın bıraktığı yere yürür; sürerken kahramandan parmağa altın iz ve hedef halkası
   kahramanIz(x, y) {
@@ -25965,17 +25965,53 @@ class Os extends Phaser.Scene {
     this.tweens.add(s.type === "Container" ? { targets: s.list[0], scaleX: s.list[0].scaleX * 1.18, scaleY: s.list[0].scaleY * 1.18, alpha: 0.5, yoyo: !0, repeat: -1, duration: 600, ease: "Sine.InOut" } : { targets: s, scale: 1.3, alpha: 0.3, yoyo: !0, repeat: -1, duration: 600 });
     let a = m(he[this.b.hero.def.id].nameKey),
       i = bildirim(this, 0, -380, m("tut.hero", { name: a }), 560);
-    if (M("sv_el")) {
-      let el = this.add.image(0, -200, "sv_el").setOrigin(0.344, 0.99).setDisplaySize(58, 120);
-      (t.add(el), this.tweens.add({ targets: el, y: -180, yoyo: !0, repeat: -1, duration: 420, ease: "Sine.InOut" }));
+    ((t.kutu = i), t.add([s, i]), this.kahramanGosterisi(t), t.setAlpha(0), this.tweens.add({ targets: t, alpha: 1, duration: 300 }), (this.heroHint = t));
+  }
+  // canlı gösterim: altın eldiven portreden yola sürükler (gerçek sürüklemenin izi ve hedef halkasıyla)
+  kahramanGosterisi(kap) {
+    let g = this.add.graphics().setDepth(401),
+      halka = this.add.graphics().setDepth(401),
+      el = M("sv_el") ? this.add.image(0, 0, "sv_el").setOrigin(0.344, 0.99).setDisplaySize(64, 132).setDepth(402) : this.add.circle(0, 0, 22, 16766080).setDepth(402);
+    kap.gosteri = { g, halka, el, t0: this.time.now };
+    this.b.kahramanGonderildi = !1;
+    kap.once("destroy", () => (g.destroy(), halka.destroy(), el.destroy()));
+  }
+  gosteriCiz(e) {
+    let G = e.gosteri,
+      B = this.b;
+    if (!G) return;
+    let gor = e.visible && !this.portreSurukle?.aktif && B.state !== "heroMove";
+    (G.g.setVisible(gor), G.halka.setVisible(gor), G.el.setVisible(gor));
+    if (!gor) return void (G.t0 = this.time.now);
+    let yol = B.yolaYapis(B.hero.x - 280, B.hero.y),
+      h = B.worldToScreen(yol.x, yol.y),
+      bx = this.hpX,
+      by = this.hpY,
+      hx = Phaser.Math.Clamp(h.x, 120, O - 120),
+      hy = Phaser.Math.Clamp(h.y, 160, w - 240),
+      k = ((this.time.now - G.t0) % 2200) / 2200,
+      u = Phaser.Math.Easing.Sine.InOut(Phaser.Math.Clamp((k - 0.12) / 0.62, 0, 1)),
+      x = bx + (hx - bx) * u,
+      y = by + (hy - by) * u - Math.sin(u * Math.PI) * 60,
+      n = Math.floor((Math.hypot(hx - bx, hy - by) * u) / 40);
+    G.g.clear();
+    for (let i = 1; i <= n; i++) {
+      let v = (u * i) / (n + 1),
+        px = bx + (hx - bx) * v,
+        py = by + (hy - by) * v - Math.sin(v * Math.PI) * 60;
+      (G.g.fillStyle(2759178, 0.6), G.g.fillCircle(px, py, 12), G.g.fillStyle(16766080, 1), G.g.fillCircle(px, py, 9));
     }
-    ((t.kutu = i), t.add([s, i]), t.setAlpha(0), this.tweens.add({ targets: t, alpha: 1, duration: 300 }), (this.heroHint = t));
+    let r = 46 + Math.sin(this.time.now / 160) * 5;
+    G.halka.clear();
+    (G.halka.lineStyle(10, 2759178, 0.6), G.halka.strokeEllipse(hx, hy, r * 2.2, r), G.halka.lineStyle(6, 16766080, 1), G.halka.strokeEllipse(hx, hy, r * 2.2, r));
+    G.el.setPosition(x, y).setAlpha(k < 0.08 ? k / 0.08 : k > 0.9 ? (1 - k) / 0.1 : 1);
   }
   updateHeroHint() {
     let e = this.heroHint;
     if (!e) return;
     let t = this.b;
-    if (t.state === "heroMove" || !t.hero.alive || t.ended) {
+    // adım, oyuncu kahramanı bir kez kendisi gönderince tamamlanır
+    if (t.kahramanGonderildi || !t.hero.alive || t.ended) {
       ((P().tutorialDone.hero = !0),
         j(),
         (this.heroHint = null),
@@ -25993,6 +26029,7 @@ class Os extends Phaser.Scene {
       h = i.height || 90;
     i.setX(Phaser.Math.Clamp(a.x, r, O - r) - a.x);
     i.setY(a.y - 380 - h / 2 < 110 ? 200 + h / 2 : -380);
+    this.gosteriCiz(e);
   }
   pencereGizle() {
     let g = [this.toastC, this.tut?.box, this.tut?.marker, this.heroHint].filter((x) => x?.active && x.visible);
