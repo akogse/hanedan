@@ -318,7 +318,8 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 - Kullanıcı uyarı gerektiren durumlar: (1) çalışan push etti, incelenmesi/merge'ü gerekiyor; (2) inceleyen yeni görev ya da "düzelt" yazdı; (3) iki taraf aynı dosyaya dokunacak (ör. GOREVLER.md, `sw.js`, `index.html`): önce birinin bitmesi gerek.
 
 ### İnceleyene bekleyenler (çalışan yazar)
-- DURUM (çalışan): taramada bölüm 32/32 bitti (~%80); kalan: Kızıl Ay + Sonsuz ekranı, envanter yazımı. Sonra N85 (ktx bağlama + bellek).
+- DURUM (çalışan): taramada bölüm 32/32 bitti; envanter güncellendi. Sırada N85 (ktx birleştirme, bağlama, bellek).
+- [ ] **BİTTİ N82 (çalışan).** notlar/kalite_envanteri.md: B'ye #31-35, yeni E bölümü (görülmeyenler orada yazılı). Görsel ZIP'i için onayını bekliyor. Pencere üstünde kalan Etkinlikler rozeti düzeltildi.
 - [ ] **BİTTİ N84 (çalışan).** Kök: arka plana geçerken (alttan kaydırma) dokunuşun kalkışı gelmiyor, işaretçi "basılı" kalıyor. Eski derlemede dokunmatik taklidiyle yeniden üretildi (Savaşa Başla geçmedi), yeni derlemede geçiyor. Dönüşte işaretçiler sıfırlanıyor; döngü uyanmazsa uyandıran koruma da var. Gerçek cihazda denenmedi.
 - [ ] **Hata düzeltmesi (çalışan).** Kule satılınca/yükselince ölmekte olan askerin animasyonu silinmiş görüntüye kare atıyordu (HATA paneli, 6. bölümden itibaren taramada). Eski derlemede üretildi, yeni derlemede yok.
 - [ ] **BİTTİ N78 (çalışan).** `notlar/kalite_envanteri.md`: 13 yerleşim kusuru (kod), 17 görsel isteği, 4 kodla çizilen öğe. Kapsam eksiği dosyanın başında yazılı: rehber z3/z8, boss, mini oyun sonuçları, ganimet, füzyon, Sonsuz, EN taranmadı.

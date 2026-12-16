@@ -46,6 +46,11 @@ Hepsi şeffaf PNG/WebP (aksi yazılmadıysa), yazısız, mevcut lacivert-altın 
 | 28 | `rehber_vurgu` | 360x160 | Rehberin hedef düğme çevresindeki parıltı (bugün kod çerçevesi) | 9 parçaya bölünebilir, ortası boş | `sv_secim` |
 | 29 | `perde_gecis` | 1920x1080 | Sahne geçişlerindeki perde (N76: kahverengi kare) | Koyu, desen sakin | açılış arkaplanı |
 | 30 | `kazanim_parilti_00..07` | 8 kare, 512x256 | Başarım şeridinin üstünden geçen parıltı (bugün soluk paralelkenar gibi duruyor) | Yumuşak kenar, sert şekil yok | zafer ışıkları |
+| 31 | `menu_dugme` + `_basili` | 640x120 | Duraklatma ve menü düğmeleri (`menuDugme`, bugün kodla çizim; kural 5, N84 eki) | Basılı hali ayrı, 9 parçaya bölünebilir | brifing düğmesi |
+| 32 | `bildirim_muhru` | 96x96 | Etkinlikler sayı rozeti, çanta "yeni" noktası (bugün kod dairesi) | Ortada sayı alanı, 40 px'te net | `ui` mühür görselleri |
+| 33 | `harita_zemin_parsomen` | 512x512, döşenebilir | Kodla üretilen parşömen zemini (dosyası yok; çim ve yolun dosyası var) | Ek yeri görünmemeli | kitap sayfası |
+| 34 | `seviye_atlama_00..07` | 8 kare, 512x512 | Zaferde kahraman portresinin arkasında (D) | Ortası boş, yumuşak kenar | zafer ışıkları |
+| 35 | `kilit_acilis_00..09` | 10 kare, 256x256 | Haritada yeni düğme/özellik açılırken (D) | Kilit kırılır, altın parçacık | `ui` kilit simgesi |
 
 ## C. Kodla çizilen, görünür ama görüntüde kusur seçilmeyen öğeler (kural 5 gereği karar bekliyor)
 
@@ -60,3 +65,13 @@ Hepsi şeffaf PNG/WebP (aksi yazılmadıysa), yazısız, mevcut lacivert-altın 
 
 ## D. Animasyonsuz "an"lar
 Vakayiname yeni sayfa (#16, #18), kilit açılışı (haritada yeni düğme/özellik), kahraman seviye atlaması zafer ekranında (yalnız çubuk doluyor), unvan atlaması. Kilit açılışı ve seviye atlama görüntüsü alınmadığı için görsel isteği henüz yazılmadı.
+
+## E. 32 bölüm ve ek ekran taraması (16 Ara, N82)
+
+- 1-32 oynanarak tarandı (giriş, ilk dalga, yoğun an, sonuç). Kare kayması, eksik görsel (yeşil kutu) görülmedi. Tek hata penceresi asker animasyonuydu; düzeltildi. 24, 27-30, 32. bölümlerde bot süre içinde bitiremedi (sonuç ekranı yok).
+- Yoğun anda hasar sayıları, "SEVİYE 3" ve "KATLİAM!" yazıları üst üste yığılıyor, yol okunmuyor (kod, A).
+- EN: başarım şeridinde açıklama "Win a stage without the castle..." diye kesiliyor; "Unlocks after stage 16" çok küçük (kod, A).
+- Pencere açıkken Etkinlikler rozeti ekranda kalıyordu: düzeltildi.
+- Kızıl Ay, Sonsuz (brifing ve savaş), karşı saldırı seçimi, emanet töreni, mini oyun sonucu, boss şeridi (görsel, sorun yok) görüldü.
+- #19 eski #31'i (kahraman izi) karşılıyor.
+- **Hâlâ görülmedi:** açılış videosu (cihazda), haberci sandığı ödül anı, mektup "Dokun!", füzyon, son söz/jenerik, Sonsuz sonu, satın alma onayı, çevrimdışı açılış, N76 kahverengi kare (üretilemedi).

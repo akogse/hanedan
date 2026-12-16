@@ -16948,7 +16948,7 @@ class _s extends Phaser.Scene {
             g = this.add.graphics().setDepth(62);
           (g.fillStyle(0, 0.5), g.fillCircle(bx, by + 3, 25), g.fillStyle(11674146, 1), g.fillCircle(bx, by, 24), g.lineStyle(3, 16766080, 1), g.strokeCircle(bx, by, 24));
           let tx = this.add.text(bx, by, String(rozet), z(30, "#fff4d6", "900")).setOrigin(0.5).setDepth(62);
-          this.tweens.add({ targets: [g, tx], alpha: { from: 1, to: 0.65 }, yoyo: !0, repeat: -1, duration: 900 });
+          let kap = this.add.container(0, 0, [g, tx]).setDepth(62); this.tweens.add({ targets: kap, alpha: { from: 1, to: 0.65 }, yoyo: !0, repeat: -1, duration: 900 });
         });
       this.altDugme.push({ x: h, y: w - 72, w: s[d], h: 104 });
       ((r += s[d] + a),
