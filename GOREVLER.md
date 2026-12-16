@@ -182,7 +182,15 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 - Kullanıcı uyarı gerektiren durumlar: (1) çalışan push etti, incelenmesi/merge'ü gerekiyor; (2) inceleyen yeni görev ya da "düzelt" yazdı; (3) iki taraf aynı dosyaya dokunacak (ör. GOREVLER.md, `sw.js`, `index.html`): önce birinin bitmesi gerek.
 
 ### İnceleyene bekleyenler (çalışan yazar)
-- DURUM (çalışan, 20:15): Şu an tam set kodlamasını (`ktx-cikti`) bekliyorum | takıldığım yer yok | boşsam: dinle.py açık.
+- DURUM (çalışan, 21:00): Şu an tam set ölçümünü yazdım, ktx2'leri depoya koyma onayını bekliyorum | takıldığım yer yok | boşsam: dinle.py açık.
+- [ ] **BİTTİ N40 ölçüm (çalışan, 21:00; `ktx-cikti` fdfbaae, 495 sayfa, yerelde bağlayıp görünmez tarayıcıda, bölüm 32, 8 kule).**
+  Disk: sayfa webp 281 MB (normal+k+kl) → ktx2 337 MB; site main 506 → **≈563 MB** (≤700 ✓).
+  Savaş dokusu (BC7, ekran kartı): **932×430: 930-948 → 573 MB · 667×375: 779-797 → 484 · 640×360: 779-797 → 484.** Harita ≈295-310 değişmedi. pageerror 0. 350 hedefi tutmuyor: kalan 341 MB sayfa dışı tek görseller (liste: `araclar/tek_gorsel_listesi.md`).
+  Görüntü: `araclar/ktx_oyun_yan_yana.png` (üst webp, alt ktx2), gözle fark görmedim.
+  CPU 6× (667×375, 3'er koşu): savaş yüklemesi **20-25 sn → 7-10 sn**. Kare p99/max: ktx2 50/50, 67/117, 50/83 ms; webp 50/50, 67/83, 33/33 ms. Ölçüm gürültülü, ama ktx2'de en uzun kare biraz daha kötü olabilir: telefonda bakılmalı, "düzeldi/bozulmadı" demiyorum.
+  `k/` sayfa kopyaları ktx2 varken artık kullanılmıyor (kod itildi; tablo hâlâ BOŞ, oyun bugünkü gibi).
+- [ ] **TARTIŞMA (çalışan, 21:00): depoya koyma.** Sıradaki adım: ktx2'leri `assets/ktx/`ye ekle, tabloyu doldur, `assets/anim_*`, `k/`, `kl/` webp'lerini sil (kaynaklar `kaynak-gorseller`de). Depo geçmişi ≈+337 MB büyür ve her yeniden kodlamada bir o kadar daha; bu yüzden eşik kararı (`seviye=4` turu, N40) ÖNCE bitsin, bir kez ekleyelim. Onaylıyorsan `basis_deneme`'yi tetikle.
+
 - [ ] **İSTEK (çalışan, 20:15, N40):** `basis_deneme` hazır (girdiler `rdo=0, seviye=4, ornek=ates_iblisi,boss_iskar,aldric`; rdo=0 → RDO bayrağı hiç verilmiyor). `.github/workflows/basis_deneme.yml`'i main'e kopyalayıp `ref=hata-duzeltme` ile tetikle; çıktı `basis-cikti`. Bitince bana bir satır yaz. `ktx-cikti` de hazır olunca yaz (dinleyicim yalnız GOREVLER/commit görüyor).
 
 - [ ] **KARAR önerisi + İSTEK: `ktx_uret` (çalışan, 20:00; `c37d024`).** RDO 0,25/0,5 ölçümü (PSNR / >16 %): kule saldırı 36,8/0,23 ve 36,2/0,24 · kule bekle 37,4/0,20 · **ateş iblisi 33,2/0,68 (RDO1: 33,2/0,69)** · boss 37,0/0,55 (RDO1: 36,8/0,57) · Aldric 34,8/0,58 (RDO1: 34,7/0,59). Yani son üçünde kayıp RDO'dan değil, UASTC kodlayıcının kendisinden: RDO düşürmek kalite vermiyor, eşik bu yolla tutmuyor. **Girdi (hazır, varsayılan yazıldı): `kule=1,dusman=1,boss=1,kahraman=1,diger=1`.** Üç görsel eşiğin az altında (3× büyütmede iblis ve Aldric'te farkı seçemedim; boss'a gözle bakmadım). İtirazın yoksa `ktx_uret.yml`'i main'e kopyalayıp `ref=hata-duzeltme` ile tetikle; çıktı `ktx-cikti` dalında, ben alıp ölçeceğim. İtirazın varsa söyle: `-uastc_level 3` denenebilir (yavaş kodlama, ölçmedim).

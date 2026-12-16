@@ -4107,6 +4107,9 @@ var KUCUKL = {
   sovalye_yuru: ["assets/kl/anim_sovalye_yuru.webp?v=04d5e200", 140, 152]
 };
 // KUCUKL-SON
+// KTX-BAS
+var KTX = {};
+// KTX-SON
 // ekranı küçük cihazda (telefonlar) animasyon sayfalarının küçük kopyası yüklenir: bellek ~yarıya iner, görüntü aynı boyda
 // düşük ekran katmanı: gereken kaynak çözünürlüğü = en yakın yakınlık (1,7) × cihaz pikseli / mantıksal piksel. Küçük ekranlı telefonlarda (iPhone SE/8, Galaxy A0x/J: ≈0,67–0,72) bu ≈1,2 eder; sayfalar 1,2 katına göre hazırlanmış kopyadan (assets/kl) yüklenir. Ekranda görünen boyut ve keskinlik aynı, bellek yarıya yakın.
 var EKRAN_KATMAN = (st.h * Da) / w <= 0.72 ? "dusuk" : "normal";
@@ -4115,6 +4118,8 @@ if (q <= 1.5)
     let d = et[k];
     if (!d) continue;
     let [u, fw, fh] = (EKRAN_KATMAN === "dusuk" && KUCUKL[k]) || KUCUK[k];
+    // N40: sıkıştırılmış (1/4 bellek) sayfa varsa k/ kopyası gerekmez, asıl boy kullanılır; kl/ (küçük ekran) sürer
+    if (u.indexOf("/k/") > 0 && KTX[d.url]) continue;
     ((d.bodyHeight *= fh / d.frameHeight), (d.url = u), (d.frameWidth = fw), (d.frameHeight = fh));
   }
 // tek görseller: küçük dosya yüklenir, doku asıl boyutuyla tanıtılır (UV oransal): ekrandaki boy ve yerleşim aynı kalır
@@ -10546,9 +10551,6 @@ var KIRP_YAMA = (() => {
 })();
 // N38: animasyon sayfası tabloda varsa webp yerine KTX2 iner; işçide ekran kartının biçimine çevrilir (bellek 1/4).
 // Dosyanın içi zaten kırpılmış ve ön-çarpılmış alfalıdır. Tablo boşken hiçbir şey değişmez (araclar/ktx_tablo.py yazar).
-// KTX-BAS
-var KTX = {};
-// KTX-SON
 var BASIS_JS = "assets/basis/basis_transcoder.js?v=8732a5b8",
   BASIS_WASM = "assets/basis/basis_transcoder.wasm?v=55f1c1fc",
   BASIS_ISCI = "assets/basis/isci.js?v=df736739";
