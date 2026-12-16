@@ -79,3 +79,7 @@ Son güncelleme: 15 Aralık 2026. **Yeni sohbet önce bu dosyayı, sonra `aracla
   Çözüm araclar/tablo_maske.py: video yalnız kare-kare HIZLI değişen yerde (akan su, şelale, ateş, bulut) görünür, gerisi keskin resim.
 - V3 paketindeki diğer 27 video ölçüldü: hızlı akış alanı %0–0.7 (yalnız yüzme). Oyuna KONMADI. tablo_video.py artık bunları reddediyor (<%1.5).
 - Video/maske adresleri TABLO_VIDEO nesnesinde düz yazılır (derleyici ?v= parmak izi ekler).
+
+## Mağaza (16 Ara)
+- Apple Developer hesabı onaylandı (Team ID 4QCL2NN39A). App ID kaydedildi: Dynasty Siege – com.dynastysiege (In-App Purchase + Game Center).
+- App Store Connect: "Dynasty Siege" uygulaması oluşturuldu (iOS, ana dil English (U.S.), SKU dynastysiege). Sürüm 1.0 "Prepare for Submission". Kalanlar: Türkçe yerelleştirme, ekran görüntüleri, gizlilik bilgileri, yaş derecelendirme, AB trader status (Business), ücretli uygulama sözleşmesi/banka/vergi (IAP için), Çin ülke listesinden çıkarılacak; derleme yüklenince incelemeye gönderilir.
