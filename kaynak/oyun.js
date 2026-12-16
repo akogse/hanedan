@@ -17370,14 +17370,17 @@ class _s extends Phaser.Scene {
             let k = Ne(P().heroXp[u] ?? 0),
               bx = g + r * 0.8,
               by = py + r * 0.8;
-            if (M("brf_seviye_rozeti")) {
-              let rz = this.add.image(bx, by, "brf_seviye_rozeti");
-              (rz.setScale(46 / rz.height), d.add(rz));
-            } else {
-              let rz = this.add.graphics();
-              (rz.fillStyle(527380, 1), rz.fillCircle(bx, by, 19), rz.lineStyle(2.5, 14200904, 1), rz.strokeCircle(bx, by, 19), d.add(rz));
+            // N70-B: henüz katılmamış kahramanda seviye rozeti olmaz
+            if (!kil) {
+              if (M("brf_seviye_rozeti")) {
+                let rz = this.add.image(bx, by, "brf_seviye_rozeti");
+                (rz.setScale(46 / rz.height), d.add(rz));
+              } else {
+                let rz = this.add.graphics();
+                (rz.fillStyle(527380, 1), rz.fillCircle(bx, by, 19), rz.lineStyle(2.5, 14200904, 1), rz.strokeCircle(bx, by, 19), d.add(rz));
+              }
+              d.add(this.add.text(bx, by - 2, String(k), { ...z(k > 9 ? 19 : 22, "#f4dc90", "900") }).setOrigin(0.5).setAlpha(_ ? 1 : 0.8));
             }
-            d.add(this.add.text(bx, by - 2, String(k), { ...z(k > 9 ? 19 : 22, "#f4dc90", "900") }).setOrigin(0.5).setAlpha(_ ? 1 : 0.8));
             if (!kil && !_ && !e.gunluk && bolumTehdit(e)?.hero === u) {
               // bu bölümün tehdidine karşı güçlü kahraman: portrenin çevresinde nefes alan altın halka
               let hr = this.add.graphics();
