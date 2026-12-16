@@ -10373,6 +10373,24 @@ function siradakiIndir(sahne) {
   };
   sira();
 }
+// N31: Phaser her yayı (daire, yuvarlak köşe) 100 noktayla ve HER KAREDE yeniden üçgenliyor; haritada ≈370 küçük nokta
+// işlemciyi tüketiyordu. Nokta sayısı yarıçapa göre (sapma < 0,1 px); büyük yaylar aynen 100 noktada kalır.
+var YAY_YAMA = (() => {
+  Phaser.GameObjects.Graphics.prototype.arc = function (x, y, r, a0, a1, ters, tasma = 0) {
+    let P2 = Math.PI * 2,
+      s = a1 - a0;
+    if (ters) s = s < -P2 ? -P2 : s > 0 ? -P2 + (s % P2) : s;
+    else s = s > P2 ? P2 : s < 0 ? P2 + (s % P2) : s;
+    let tam = Math.min(100, Math.max(16, Math.ceil(4.4 * Math.sqrt(Math.abs(r) * 3)))),
+      n = Math.max(2, Math.ceil(tam * Math.min(1, Math.abs(s) / P2 + tasma)));
+    for (let i = 0; i <= n; i++) {
+      let t = a0 + (s * (1 + tasma) * i) / n;
+      this.lineTo(x + Math.cos(t) * r, y + Math.sin(t) * r);
+    }
+    return this;
+  };
+  return !0;
+})();
 function geriYukle(e, t) {
   for (let k of t) zt[k] && !e.textures.exists(k) && e.load.image(k, zt[k]);
 }
