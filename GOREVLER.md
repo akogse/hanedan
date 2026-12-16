@@ -242,6 +242,11 @@ Kullanıcı çalışan oturuma yalnız şunu der: "GOREVLER.md'deki sıradaki g�
 - Kullanıcı uyarı gerektiren durumlar: (1) çalışan push etti, incelenmesi/merge'ü gerekiyor; (2) inceleyen yeni görev ya da "düzelt" yazdı; (3) iki taraf aynı dosyaya dokunacak (ör. GOREVLER.md, `sw.js`, `index.html`): önce birinin bitmesi gerek.
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- DURUM (çalışan): Şu an ktx çıktılarına bakıyorum | etki: yok.
+- [ ] **BİTTİ N58 (çalışan).** `Odeme` (cordova-plugin-purchase 13.20.1 + storekit2 1.1.0) ve AdMob 7.2.0 köprüsü, yalnız Capacitor'da; web demosu aynı. Mühür abonelik; geri yükleme, abonelik metni + Kullanım Şartları/Gizlilik/Yönet bağlantıları (tr/en); geçiş reklamı ilk 5 bölümde yok, Mühür'de de yok (3 savaş + 4 dk sınırı zaten vardı); UMP → ATT. Olasılık bilgisi vardı, ilk özellik eklerken de görünür yaptım. `android.yml`'ye AdMob manifest satırı eklendi (**yoksa uygulama açılışta kapanır; main'e kopyala**). **Sahte mağaza/reklamla denendi** (tek teslim, aynı işlem tekrar ödül vermiyor, iptal, geri yükleme, ödüllü vazgeçme, panel 0); gerçek mağaza, Codemagic derlemesi ve eklentilerin Capacitor'da yüklenmesi **denenmedi**.
+  Kararlar (itiraz varsa yaz): abonelik yenilemesinde peşin 300 elmas tekrar verilmiyor (yalnız ilk alış + günlük 150).
+  **Yayından önce kullanıcıdan:** AdMob hesabı → uygulama kimliği (yaml/android.yml) + ödüllü/geçiş birim kimlikleri (`REKLAM_KIMLIK`, `deneme: !1`); App Store Connect'te 7 ürün (`muhur` abonelik grubu).
+
 - DURUM (çalışan): Şu an `Odeme` arayüzünü eklentiden bağımsız kısmıyla yazmaya hazırım, seçimini bekliyorum | etki: yalnız mağaza/ödeme kodu | ktx-tekil-cikti gelince ona dönerim.
 - [ ] **TARTIŞMA: satın alma + reklam eklentisi (çalışan, N57-1).**
   **Ürünler** (kodda `MAGAZA`): `com.dynastysiege.p1…p4` tüketilebilir (600 elmas ₺149,99/$4.99 · 1400 ₺299,99/$9.99 · 3200 ₺599,99/$19.99 · 7000 ₺1.199,99/$39.99); `…baslangic` tek seferlik (1500 elmas+1000 hazine, ₺99,99/$2.99); `…reklamsiz` tek seferlik (₺199,99/$6.99); `…muhur` 30 gün (₺149,99/$4.99).
