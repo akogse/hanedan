@@ -18,7 +18,7 @@ workflows:
         # AdMob uygulama kimligi: simdilik Google'in DENEME kimligi; yayindan once gercegiyle degistirilecek
         ADMOB_APP_ID: ca-app-pub-3940256099942544~1458002511
       node: 22
-      xcode: latest
+      xcode: 27.2
       cocoapods: default
     scripts:
       - name: Bagimliliklar ve www
@@ -28,6 +28,14 @@ workflows:
       - name: iOS projesi
         script: |
           npx cap add ios
+          # Xcode 27 en dusuk iOS 15 istiyor; Capacitor 7 sablonu 14.0 kuruyor. Sablon degisirse sessizce gecmesin.
+          sed -i '' "s/platform :ios, '14.0'/platform :ios, '15.0'/" ios/App/Podfile
+          grep -q "platform :ios, '15.0'" ios/App/Podfile || exit 1
+          sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = 14.0;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g' ios/App/App.xcodeproj/project.pbxproj
+          grep -q "IPHONEOS_DEPLOYMENT_TARGET = 15.0;" ios/App/App.xcodeproj/project.pbxproj || exit 1
+          # pod'lar kendi hedefini tasiyabilir: 15'in altindakiler yukseltilir
+          sed -i '' "s/assertDeploymentTarget(installer)/&; installer.pods_project.targets.each { |t| t.build_configurations.each { |c| c.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0' if c.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < 15.0 } }/" ios/App/Podfile
+          grep -q "installer.pods_project.targets.each" ios/App/Podfile || exit 1
           npx cap sync ios
       - name: Yatay ekran, gizli durum cubugu, simge
         script: |
