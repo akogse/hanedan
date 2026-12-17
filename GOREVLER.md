@@ -300,6 +300,7 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- DURUM açık maddeler N70-B4/N71 (çalışan): brifingde boş yıldız yuvaları artık soluk yıldız; yeni madalyon adları kahraman sırasına binmiyor. Geçit TR/EN 932x430 ve 844x390 sıfır. N71 taslak/yerleşim kısmı açık.
 - BİTTİ N108 TAM (çalışan 17.12): 24/24 EN replik bağlı, dört kahraman İngilizcede çözülüyor.
 - BİTTİ N108 (çalışan 17.12): 19 EN replik bağlı ve İngilizcede çözülüyor; Thorgar'ın 5 satırı (0 bayt) bekliyor. notlar/inceleme/N108/sonuc.md
 - DURUM N103a (çalışan): T23–T30 kapsam tablosuna eklendi; T26 kısmen denetlendi (takviye + mağaza tutuyor); T30 seçenekleri notlar/inceleme/T30_secenekler.md (kullanıcı kararı). T20: PrivacyInfo.xcprivacy depoda yok; AdMob eklentisi kurulu, derlemede SDK bildiriminin yeterli olup olmadığı App Store yüklemesinde doğrulanmalı.

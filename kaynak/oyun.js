@@ -17610,7 +17610,11 @@ class _s extends Phaser.Scene {
         let rzb = P().rozetler?.[e.id] ?? {},
           doluB = [a >= 1, a >= 2, a >= 3, !!rzb.kahramanca, !!rzb.demir];
         for (let k = 0; k < 5; k++)
-          if (doluB[k]) t.add(wt(C(this, LX + (0.228 + k * 0.1357 - 0.5) * YW, YY + (0.487 - 0.5) * YH, M("ikon_yildiz_hud") ? "ikon_yildiz_hud" : "ikon_yildiz", 1), YW * 0.122));
+          {
+          // boş yuva da yıldız olarak okunur (soluk), yalnız halka kalmaz
+          let yk0 = wt(C(this, LX + (0.228 + k * 0.1357 - 0.5) * YW, YY + (0.487 - 0.5) * YH, doluB[k] ? (M("ikon_yildiz_hud") ? "ikon_yildiz_hud" : "ikon_yildiz") : "ikon_yildiz_bos", 1), YW * (doluB[k] ? 0.122 : 0.1));
+          t.add(doluB[k] ? yk0 : yk0.setAlpha(0.75));
+        }
       }
       // olay metni, hava ve kin: harita önizlemesinin altında karartma bandında, alttan yukarı dizilir
       let PY = YY + YH / 2 + 92,
@@ -17758,7 +17762,7 @@ class _s extends Phaser.Scene {
             let h2 = this.add.graphics();
             (h2.lineStyle(4, kizil ? 12088115 : 14200904, 1), h2.strokeCircle(x, y, R), t.add(h2));
           }
-          t.add(kutu(this.add.text(x, y + 78, ad, { ...z(36, KREM, "800"), align: "center", lineSpacing: -8 }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0), 194, 88, 31));
+          t.add(kutu(this.add.text(x, y + 82, ad, { ...z(36, KREM, "800"), align: "center", lineSpacing: -8 }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0), 194, 88, 31));
         },
         ezM = !e.gunluk && !e.sonsuz && ezeliBurada(e.id),
         bosslar = [...new Set([...e.waves.flatMap((q) => q.groups.filter((g) => g.boss).map((g) => g.enemy)), ...(ezM ? ["ezeli:" + ezM.tur] : [])])],
@@ -17788,7 +17792,7 @@ class _s extends Phaser.Scene {
         });
 
       }
-      let KY = yeni.length ? HY + 290 : HY;
+      let KY = yeni.length ? HY + 316 : HY;
       // karşı saldırı kazanılmadan önce seçim geri alınabilir (öbür yerin düşeceği yer de değişir)
       if (e.tur === "secim" && !e.secimsiz && !((P().bestStars[e.id] ?? 0) > 0) && !e.gunluk) {
         let degistir = () => {
