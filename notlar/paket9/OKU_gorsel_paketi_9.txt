@@ -1,5 +1,5 @@
 DYNASTY SIEGE — GÖRSEL PAKETİ 9: KALİTE ENVANTERİ (17 Ara 2026)
-14 resim (18 dosya) + 5 animasyon (Flow videosu)
+14 resim (18 dosya) + 5 animasyon (hepsi ChatGPT)
 
 NEDEN
 Oyun baştan sona tarandı: açılış videosu, 32 bölüm, Kızıl Ay, Sonsuz, bütün pencereler, zafer, yenilgi, son sahne.
@@ -129,8 +129,10 @@ ORTAK EK — her resim prompt'unun SONUNA ekle (12 ve 14 hariç):
    Seçerken bak: kapı ve buzlu merdiven ilk bakışta görülüyor; alt üçte bir sade; sahne kasvetli ama zafer hissi var.
 
 
-════════════════════════ ANİMASYONLAR (Flow) ════════════════════════
+════════════════════════ ANİMASYONLAR (ChatGPT video) ════════════════════════
 Kamera her videoda SABİT. 2–3 saniye yeter. Ben kareleri ayırıp oyuna koyarım.
+Yol: başlangıç karesi olanlarda resmi ChatGPT'ye yükle ve "Bu resmi başlangıç karesi olarak kullanıp video yap" diyip
+prompt'u yapıştır. Başlangıç karesi olmayanlarda prompt'u doğrudan video isteği olarak ver. Yatay (16:9) iste.
 
 A1) sayfa_cevir — Vakayiname sayfa çevirme
    Nerede: Vakayiname'de sayfa değiştirirken. Bugün sayfa aniden değişiyor.
@@ -140,30 +142,30 @@ A1) sayfa_cevir — Vakayiname sayfa çevirme
 
 A2) vaka_yazildi — "Vakayiname'ye yeni sayfa yazıldı" anı
    Nerede: Zaferden sonra haritaya dönünce, Vakayiname'ye yeni sayfa eklendiğini gösteren an. Bugün düz kırmızı yazı.
-   Önce ChatGPT ile başlangıç karesi (vaka_yazildi_baslangic.png, yatay 1536×1024):
+   Önce başlangıç karesi (resim) (vaka_yazildi_baslangic.png, yatay 1536×1024):
    "a tightly rolled aged parchment scroll lying horizontally, with antique gold end caps and a navy blue silk tie, a white goose quill resting on top of it, isolated on a flat solid pure magenta #FF00FF background, warm candlelight from the top left, painterly but crisp, no text"
-   Flow prompt: "static locked camera, the scroll unrolls smoothly to the left and right into a wide open parchment banner, the quill rises and writes a few elegant flowing ink lines of decorative illegible calligraphy in the middle, then a deep red wax seal with a gold ring is pressed onto the right end of the parchment, the background stays flat solid magenta the whole time, 3 seconds"
+   Video prompt: "static locked camera, the scroll unrolls smoothly to the left and right into a wide open parchment banner, the quill rises and writes a few elegant flowing ink lines of decorative illegible calligraphy in the middle, then a deep red wax seal with a gold ring is pressed onto the right end of the parchment, the background stays flat solid magenta the whole time, 3 seconds"
    Seçerken bak: arka plan baştan sona düz magenta; parşömen ortada ve düz açılıyor; okunur harf yok.
 
 A3) kazanim_parilti — başarım şeridinden geçen ışık
    Nerede: Başarım kazanınca çıkan şeridin üstünden geçen ışık süpürmesi. Bugün soluk bir paralelkenar gibi duruyor.
-   Flow, metinden video (başlangıç karesi yok):
+   Video, başlangıç karesi yok:
    "pure black background, a single soft diagonal beam of warm golden light sweeps smoothly from the left edge to the right edge, gentle feathered edges, a few tiny golden sparkles trailing behind it, nothing else in the frame, black before and after, 1.5 seconds"
    Seçerken bak: arka plan tam siyah (oyun siyahı saydam yapar); ışığın kenarları yumuşak, sert çizgi yok.
 
 A4) seviye_atlama — kahraman seviye atlaması (ve unvan atlaması)
    Nerede: Zafer ekranında kahraman seviye atladığında portrenin ARKASINDA patlayan ışık. Unvan atlarken de bu kullanılacak.
    Bugün yalnız çubuk doluyor, an hissedilmiyor.
-   Flow, metinden video:
+   Video, başlangıç karesi yok:
    "pure black background, centered radiant burst of warm golden light: a bright ring expands outward from the center with long soft light rays and a shower of tiny golden sparks, then slowly fades, the very center stays dark and empty, perfectly centered, nothing else in the frame, 2 seconds"
    Seçerken bak: tam ortalı; ortası boş (portre oraya gelir); siyah zemin; sonunda tamamen sönüyor.
 
 A5) kilit_acilis — haritada yeni özellik açılması
    Nerede: Haritada yeni bir düğme/özellik açıldığında (Taç Ağacı, Vakayiname, Sonsuz…) üstündeki kilidin kırılması.
    Bugün düğme birden beliriyor.
-   Önce ChatGPT ile başlangıç karesi (kilit_baslangic.png, kare 1024×1024), referans ikon_kilit.png:
+   Önce başlangıç karesi (resim) (kilit_baslangic.png, kare 1024×1024), referans ikon_kilit.png:
    "a single ornate closed padlock of dark iron with antique gold trim and one sapphire in the center, front view" + ORTAK EK
-   Flow prompt: "static locked camera, the padlock shakes twice, the shackle snaps open with a burst of tiny golden sparks, then the padlock breaks apart into a few gold and iron pieces that fly outward and fade away, leaving the frame completely empty, the background stays flat solid magenta the whole time, 2 seconds"
+   Video prompt: "static locked camera, the padlock shakes twice, the shackle snaps open with a burst of tiny golden sparks, then the padlock breaks apart into a few gold and iron pieces that fly outward and fade away, leaving the frame completely empty, the background stays flat solid magenta the whole time, 2 seconds"
    Seçerken bak: arka plan baştan sona düz magenta; sonda kare tamamen boş.
 
 
