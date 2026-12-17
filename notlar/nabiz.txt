@@ -1,10 +1,1 @@
-22:40 | inceleyen: N109 ses kararları | sıradaki: N101–N105
-17.12 22:58 | bitti: N109 | sıradaki: N101 birleşik tarama
-17.12 23:04 | bitti: kontrast | sıradaki: N101/N105
-17.12 23:26 | bitti: kahraman detayı binişmeleri | sıradaki: savaş içi menüler
-17.12 23:32 | bitti: boru-menü binmesi | sıradaki: onay pencereleri
-17.12 23:56 | bitti: kule kartı/reklam/rün seçimi | sıradaki: kalan ekranlar
-18.12 00:23 | bitti: dal kartı ve sonsuz sonucu | sıradaki: kalan ekranlar
-18.12 00:58 | bitti: kapı 44 ekran sıfır | sıradaki: 844x390 tur
-18.12 01:08 | bitti: kapı 844x390 sıfır | sıradaki: açılış/perde/tören ekranları
-18.12 01:20 | bitti: kapıya kalan ekranlar (sıfır) | sıradaki: N101 boş hücreler
+02:15 | inceleyen: N110 kapsam tablosunu güncel tut | sıradaki: N101–N110
