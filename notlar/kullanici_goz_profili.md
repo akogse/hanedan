@@ -96,7 +96,7 @@ O12 Duygu: zafer anı coşku veriyor mu, yenilgi "bir daha" dedirtiyor mu, hikâ
 
 Her oturumda O1–O12'den en az üçüne derinlemesine bak; bulguları "O no" ile yaz. Kullanıcı kararı gerektirenler (denge, para, tasarım yönü) öneri olarak inceleyene.
 
-# BÖLÜM 3 — GENEL TEKNİK KUSUR TAKSONOMİSİ (oyun kalite güvencesi; kullanıcı söylemese de aranır)
+# BÖLÜM 3 — GENEL TEKNİK KUSUR TAKSONOMİSİ (T1–T22) (oyun kalite güvencesi; kullanıcı söylemese de aranır)
 Kullanıcı: "Bu tarz kusurların bulunması gerektiğini defalarca söyledim; ben söyleyip kural olmadan da bulunmalı."
 P maddeleri ÖRNEKTİR, sınır değildir. Aşağıdaki her sınıf, her ekranda ve her durumda, kullanıcı hiç söylemese de
 aranır. Yeni bir kusur türü bulunduğunda sınıf buraya eklenir.
@@ -111,5 +111,19 @@ T7 Metin: yazım hatası, çevrilmemiş metin, yanlış dil, eksik glif (Ğ Ş �
 T8 Performans: kare hızı, bellek, yükleme süresi, ısınma, düşük cihazda takılma, uzun oturumda bellek sızıntısı (30+ dk).
 T9 Platform: arka plan/ön plan, kesinti (arama, bildirim, Denetim Merkezi), internet kopması, ilk kurulum, güncelleme sonrası kayıt, yön/çentik, iOS ve Android farkları, mağaza kuralları.
 T10 Hata günlüğü: konsol hatası, uyarı, yakalanmamış söz (promise), __MISSING, 404 dosya: SIFIR olmalı.
+
+
+T11 Gerçek cihaz yakınlığı: Playwright WebKit (iOS Safari motoru) + Android benzeticisi düşük profil (2 GB RAM, eski GPU); KTX2/basis dokuları cihazdaki biçimle (ASTC/ETC2) çözülmüş hâliyle: bantlaşma, bloklaşma, ön-çarpılmış alfa halesi; webp aslıyla yan yana karşılaştır.
+T12 Kare hızından bağımsızlık: iPhone 14 Pro Max 120 Hz (ProMotion), Düşük Güç Modu 30 Hz, Android 90 Hz: oyun hızı, mermi, animasyon, tween süreleri, zamanlayıcılar AYNI olmalı (kareye değil zamana bağlı). 30/60/120 Hz'de aynı bölümü oynat, sonuçlar ve süreler eşit mi?
+T13 Ekran çeşitliliği: 16:9 (iPhone SE/8), 19.5:9, 20:9 ve 21:9 uzun Android, iPad 4:3, katlanır; yatayda çentik/Dinamik Ada SOLDA ve SAĞDA (telefon iki yöne de çevrilebilir, oyun sırasında çevirme); alt ana ekran çubuğuna yakın düğmeler (iOS kenar kaydırma hareketi çakışması).
+T14 Kesintiler: gelen arama, alarm, Siri, Denetim Merkezi, bildirim, ekran görüntüsü, uygulama değiştirici, kilit ekranı, arka planda sistemin uygulamayı öldürmesi ve geri açılış (kaldığı yer), ödül alınırken/satın alma sürerken arka plana alma (çifte ödül, kayıp ödül).
+T15 Ses oturumu: sessiz düğmesi, başka uygulama müzik çalarken (oyun müziği ne yapmalı), Bluetooth kulaklık takıp çıkarma, ses kısma, reklam sesi sonrası oyun sesinin dönüşü.
+T16 Giriş sınırları: iki parmakla aynı anda iki düğme, çok hızlı art arda dokunma, geçiş/animasyon sırasında dokunma, uzun basma, düğmeden kaydırarak çıkma, Android GERİ tuşu/hareketi (her ekranda ne yapar; pencereyi kapatmalı, savaşta duraklatmalı, ana menüde çıkış onayı).
+T17 Kayıt ve sürüm: önceki derlemelerin (#1–#4c) kayıtlarından açılış (ilerleme, altın, kahraman, ayar kaybı yok), bozuk/yarım kayıt, ilk kurulum, güncelleme sonrası; cihaz saati/saat dilimi değiştirilerek günlük ödül istismarı ve gün atlaması.
+T18 Ağ ve para akışları: internetsiz açılış, yavaş ağ, reklam yok/yüklenemedi (ödüllü düğme ne gösterir), reklam yarıda kapatma, satın alma iptali/hatası/bekleyen ödeme, "Satın Alımları Geri Yükle" (Apple zorunlu), aynı satın almanın iki kez işlenmesi.
+T19 Uzun oturum: 90 dk kesintisiz oyun: bellek büyümesi (sızıntı), kare hızı düşüşü, ısınma; 32 bölümü art arda oynayınca bellek başa dönüyor mu?
+T20 Mağaza uyumu: iOS PrivacyInfo.xcprivacy (AdMob için zorunlu), App Tracking Transparency izni ve metni, AB/GDPR için UMP izin penceresi, yaş derecesi ile reklam içeriği; Android hedef API (güncel Play şartı), 16 KB sayfa boyutu uyumu, Android 15 kenardan kenara (edge-to-edge) zorlaması ve sistem çubukları, uygulama boyutu ve ilk açılış süresi.
+T21 Yerel ayar: Türkçe yerel ayarda büyük/küçük harf (i/İ, ı/I), sayı biçimi (1.000 / 1,000) her iki dilde tutarlı, İngilizcede tekil/çoğul ("1 waves" olmamalı), cihaz dili Türkçe ama oyun İngilizce (ve tersi).
+T22 Ekonomi ve kilitlenme: gerçek oyuncu becerisiyle (bot değil, orta beceri benzetimi) zorluk eğrisi; parasız/çıkışsız kalınan durum var mı (softlock); ödül ve satın alma çifte tetiklenmesi.
 
 YÖNTEM: her sınıf için otomatik denetim (kalite_gecidi.py + kare_izci.py) + oyuncu gibi oynarken göz. Hangi sınıfın hangi ekranda nasıl denetlendiği `notlar/inceleme/kapsam.md` tablosunda; boş hücre = denetlenmemiş = geçit geçmedi.
