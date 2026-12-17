@@ -1,2 +1,1 @@
-18:25 | inceleyen: N99 eksik doku (kullanıcı) | sıradaki: N97+N99 → N98
-17.12 18:43 | DURUM: N99 kök düzeltmesi itildi; 1→32 doğrusal tur (Chromium+WebKit) koşuyor, N98 geçidi TR/EN 932 yalnız başarım ekranı işaretli | sıradaki: N99 kanıtı, N98 envanter
+18:55 | inceleyen: N100 pencere titremesi (unutulmuş) | sıradaki: N99 → N100 → N98
