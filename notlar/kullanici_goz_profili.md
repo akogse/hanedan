@@ -96,7 +96,7 @@ O12 Duygu: zafer anı coşku veriyor mu, yenilgi "bir daha" dedirtiyor mu, hikâ
 
 Her oturumda O1–O12'den en az üçüne derinlemesine bak; bulguları "O no" ile yaz. Kullanıcı kararı gerektirenler (denge, para, tasarım yönü) öneri olarak inceleyene.
 
-# BÖLÜM 3 — GENEL TEKNİK KUSUR TAKSONOMİSİ (T1–T22) (oyun kalite güvencesi; kullanıcı söylemese de aranır)
+# BÖLÜM 3 — GENEL TEKNİK KUSUR TAKSONOMİSİ (T1–T30) (oyun kalite güvencesi; kullanıcı söylemese de aranır)
 Kullanıcı: "Bu tarz kusurların bulunması gerektiğini defalarca söyledim; ben söyleyip kural olmadan da bulunmalı."
 P maddeleri ÖRNEKTİR, sınır değildir. Aşağıdaki her sınıf, her ekranda ve her durumda, kullanıcı hiç söylemese de
 aranır. Yeni bir kusur türü bulunduğunda sınıf buraya eklenir.
@@ -125,5 +125,13 @@ T19 Uzun oturum: 90 dk kesintisiz oyun: bellek büyümesi (sızıntı), kare hı
 T20 Mağaza uyumu: iOS PrivacyInfo.xcprivacy (AdMob için zorunlu), App Tracking Transparency izni ve metni, AB/GDPR için UMP izin penceresi, yaş derecesi ile reklam içeriği; Android hedef API (güncel Play şartı), 16 KB sayfa boyutu uyumu, Android 15 kenardan kenara (edge-to-edge) zorlaması ve sistem çubukları, uygulama boyutu ve ilk açılış süresi.
 T21 Yerel ayar: Türkçe yerel ayarda büyük/küçük harf (i/İ, ı/I), sayı biçimi (1.000 / 1,000) her iki dilde tutarlı, İngilizcede tekil/çoğul ("1 waves" olmamalı), cihaz dili Türkçe ama oyun İngilizce (ve tersi).
 T22 Ekonomi ve kilitlenme: gerçek oyuncu becerisiyle (bot değil, orta beceri benzetimi) zorluk eğrisi; parasız/çıkışsız kalınan durum var mı (softlock); ödül ve satın alma çifte tetiklenmesi.
+T23 Sanat tutarlılığı: cihaz ölçeğinde her görselin netliği (biri bulanık/pikselli kalmasın), ışık yönü (sol üst), gölge, renk sıcaklığı, çizim tarzı; yeni gelen görselin eskilerle yan yana uyumu; birim/kule/kahraman boy oranları.
+T24 Derinlik ve sıralama: yürüyen birimlerin kule/ağaç/kalenin ÖNÜNDE mi ARKASINDA mı geçtiği (y'ye göre derinlik), mermi/efektin yanlış katmanda kalması, can çubuklarının birbirinin üstüne binmesi.
+T25 Oyun mantığı: menzil dışına ateş, ölü/kaybolan hedefe giden mermi, yoldan sapan düşman, eksi can, yanlış hasar sayısı, etkinin (yanma, yavaşlatma) görselinin süresiyle uyumu, aynı anda ölen düşmanların ödülü.
+T26 Metin–mantık tutarlılığı: ekranda yazan her sayı ve vaat (%35 can, +150 altın, "en fazla 6 kule", yetenek açıklamaları, mağaza paket içerikleri) koddaki gerçek değerle AYNI mı; her birini oyunda ölçerek doğrula.
+T27 Ses–görüntü uyumu: saldırı/vuruş/ölüm sesi doğru karede mi, sesi olmayan önemli eylem, aynı sesin aşırı tekrarı (40 okçu aynı anda), müzik geçişlerinin zamanı.
+T28 Animasyon bütünlüğü: bekleme döngüsünün dikişi, saldırı animasyonunun vuruş anı, ölüm animasyonunun yarıda kesilmesi, ters yöne bakan birim, kare atlaması.
+T29 Hukuk ve lisans: yazı tipleri, sesler, müzik (ElevenLabs ticari koşulları), görsellerin ticari kullanımı, "Dynasty Siege" adının mağazada çakışması/marka; gizlilik politikası sayfasının erişilebilir ve koddaki gerçek davranışla uyumlu olması.
+T30 Yayın sonrası görünürlük: çökme/hata kaydı yayında da görülebiliyor mu (şu an yok: oyuncunun yaşadığı hatayı hiç bilmeyeceğiz), kaydın cihaz değişiminde/silip yüklemede korunması (bulut kayıt yok: ilerleme kaybolur). Bunlar KULLANICI KARARI: seçenekleri ve gizlilik etkisini yaz, uygulama.
 
 YÖNTEM: her sınıf için otomatik denetim (kalite_gecidi.py + kare_izci.py) + oyuncu gibi oynarken göz. Hangi sınıfın hangi ekranda nasıl denetlendiği `notlar/inceleme/kapsam.md` tablosunda; boş hücre = denetlenmemiş = geçit geçmedi.
