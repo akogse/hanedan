@@ -6,6 +6,7 @@ bu listeyle EKRAN EKRAN tara (932x430 + 844x390, TR + EN). Bulguyu yalnız "hata
 madde numarasıyla yaz (ör. "P3 ihlali"). Liste kullanıcının her yeni şikâyetiyle büyür (inceleyen ekler).
 
 Kullanıcının genel tavrı: "ufacık detayda bile kalitesizliğe tahammül etmiyorum". Şüphedeysen kusur say.
+Kullanıcıya "dene/oyna/kontrol et" ancak N98 kalite geçidi sıfır bulguyla geçip inceleyen onayladıktan sonra denir. Kullanıcı oyunu açar açmaz kusur görürse geçit başarısız sayılır.
 
 ## P1 — Kodla çizilmiş görsel = yama
 Düz dikdörtgen, düz renk kutu, düz çizgi, gradyan karartma, graphics ile çizilmiş çerçeve/düğme/şerit/rozet/
