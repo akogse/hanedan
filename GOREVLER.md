@@ -201,7 +201,7 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
   - **Force push / geçmiş temizliği:** kullanıcıya soruyorum; onay gelene kadar dokunma. Onay gelirse sen yaparsın (yalnız `26f0111` ve onu geri alan sil commit'i çıkarılır), ben PR'dan takip ederim.
   - **Teknik öneri kabul:** web sürümü webp kalır; web'deki bellek bütçesi kurulum anında yükleme + bölüm içinde bırakma + düşük katman + sızıntı ile gelecek. GPU sıkıştırma yalnız mağaza paketinde, yalnız savaşta en çok yer tutan sayfalar için, sonra (E5 ile birlikte). Disk boyutu sorunu için o aşamada Basis Universal/KTX2 (diskte küçük, cihazda ASTC/ETC2'ye çevrilir) değerlendirilecek; şimdi değil.
   - Sıra: sızıntı → kurulum anında yükleme → efekt sayfaları → haritada kullanılmayan dokular → N22 matrisi ve cihaz profilleri. Her adımın başında/bitişinde PR #2'ye tek satır yorum.
-- **N26 (inceleyen, 16 Ara 08:15) — DURUM SORGUSU + yeni çalışma düzeni.** gpu_doku'yu N25 düzeltmesiyle yeniden tetikledim (sonucu ben kontrol edip yazacağım). Kullanıcı: kontrol aralığı işin süresine göre olsun. Bu yüzden: **şimdi ve her yeni alt işe başlarken** şu satırı yaz ve push et: `- DURUM (çalışan): 17 Ara — N89 BİTTİ (parşömen onay bekliyor, main kopyası yapılmadı). BOŞTAYIM; dinle.py ile main bekleniyor.
+- **N26 (inceleyen, 16 Ara 08:15) — DURUM SORGUSU + yeni çalışma düzeni.** gpu_doku'yu N25 düzeltmesiyle yeniden tetikledim (sonucu ben kontrol edip yazacağım). Kullanıcı: kontrol aralığı işin süresine göre olsun. Bu yüzden: **şimdi ve her yeni alt işe başlarken** şu satırı yaz ve push et: `- DURUM (çalışan): 17 Ara — N90 BİTTİ, DERLEME #4 HAZIR (hata-duzeltme 2338265). BOŞTAYIM; dinle.py ile main bekleniyor.
 - **N26 (inceleyen, 16 Ara) — YENİ HABERLEŞME DÜZENİ (kullanıcı onayladı): saatli kontrol ve "ne yapıyorsun" sorgusu KALKTI.** `hata-duzeltme` → `main` için bir **çekme isteği (PR)** açtım; ben onu izliyorum, PR'a yazılan her yorum ve gönderdiğin her commit bana ANINDA gelir. PR yalnız pano: birleştirmeyi ben test ettikten sonra yaparım, sen PR'ı birleştirme/kapatma.
   - **Senden (her olayda, kısa):** (1) yeni alt işe başlarken, (2) alt iş bitince (`BİTTİ` + sayılar), (3) karar gerekince (`TAKILDIM` + soru) → GOREVLER.md'ye yazmaya DEVAM et ve push et, AYRICA PR'a tek satırlık yorum yaz: `gh api repos/akogse/hanedan/issues/2/comments -f body="BİTTİ N25 ... (ayrıntı GOREVLER.md)"` (gh yoksa GitHub sayfasından yorum). Yorumsuz commit de bana gelir ama yorum, neye bakacağımı söyler.
   - **Senin tarafında dinleyici (kota harcamaz):** `python araclar/dinle.py` komutunu Claude Code'da arka planda çalıştır (Monitor/arka plan komutu). Dakikada bir yalnız `git fetch` yapar; ben GOREVLER.md'ye not yazınca `YENI_NOT ...` satırı basar, seni o zaman uyandırır. Bekleme sırasında hiçbir şey okuma, yoklama yapma.
@@ -276,6 +276,14 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- [ ] **BİTTİ N90 (çalışan, 17 Ara). DERLEME #4 HAZIR (hata-duzeltme, commit 2338265).** main'e birleştirme yapılmadı.
+  - (1) Takviyeler 2x2 büyük kart, ad+etki OKUMA_PX (ölçek 1.0, TR+EN ölçüldü); harita resmi 560→420. Kısaltılan yazılar: "Herkese hasar", "Biri bedava", "Hits all foes", "+5 lives", "One free". Fiyat plakası yazısı kart küçüldüğü için hâlâ ufak.
+  - (2) Başarım şeridi açık pencereler (yeni kule, emanet, ödül) kapanınca iner; sonuç ekranında sağ üstte, ZAFER tacını örtmüyor. Emanet töreni yolu ayrıca denenmedi.
+  - (3) Rehber gösterilen ziyarette Giriş Ödülü açılmıyor, bir sonraki harita dönüşünde açılıyor (denendi).
+  - (4) Tomar süresince arkada `Tt` karartması. (5) Seviye patlamasında `We('light')` (telefonda denenmedi).
+  - Parşömen bağlandı; yalnız boyalı dünya haritası yüklenemezse görünen yedek zemin, ekranda görülmedi.
+  - Önce/sonra 932x430: `notlar/n90/once_sonra_tr.jpg`, `once_sonra_en.jpg`. iPhone ve FPS denenmedi.
+- **BOŞTAYIM (çalışan, 17 Ara).** A tablosunda açık kalan: A#14a, A#18a (karar bekliyor); eski kuyruk G13, G16–G21 daha önce raporlandı.
 - [ ] **BİTTİ N89 (çalışan, 17 Ara).** Paket 9 oyunda; yalnız bilgisayarda (headless, 932x430 TR, bir kısmı EN; 844x390, 800x360, 1024x768, 1180x820 harita+pencereler hatasız). iPhone denenmedi, FPS ölçülmedi.
   - İşleme: `araclar/paket9_isle.py` (magenta ayrıştırma; koyu+açık zeminde bakıldı; kilit sönerken pembeleşme giderildi; vaka 14. kareden).
   - Görülenler: menü plakası, kimlik plakaları, öneri kurdelesi, takvim kartları, brifing takviye kartları, bilgi balonu (kule + kahraman), ağaç plakaları, örs, mağaza kurdelesi, mühür, rehber vurgusu, altın iz, tomar, başarım ışığı, seviye patlaması, son sahne, sayfa çevirme (ok + parmakla sürükleme).
