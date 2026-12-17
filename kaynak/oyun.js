@@ -5307,6 +5307,8 @@ var $t = {
   "rh.ilk.0": "{hitap}, {k} krallığının haritası önünüzde. Her mühür bir savaş alanı; düşman sınırdan başkente doğru onları birer birer yakıyor.",
   "rh.ilk.1": "İlk ateş Sınır Karakolu'nda yandı. Mühre dokunun: gelen düşmanları görür, yanınıza alacağınız kahramanı seçer ve savaşa çıkarsınız.",
   "rh.z1.0": "Karakol ayakta! Her zafer yıldız kazandırır: kale ne kadar az yara alırsa o kadar çok. Yıldızlar Taç Puanı olur; hepsi burada sayılır.",
+  "rh.sandik": "Haberci Sandığı açıldı: haberciyi dinlersen içinden elmas çıkar. Her gün yeniden dolar.",
+  "rh.vaka": "Zaferini Vakayiname'ye yazdım; dilediğinde oku.",
   "rh.z1.1": "Her yıldız bir Taç Puanı. Taç Ağacı'nda o puanlarla kulelerine kalıcı güç dökerim. Beğenmezsen puanı geri alır, başka yere harcarsın.",
   "rh.z1.2": "Kuzgunlarım her şafak yeni bir tehdit getirecek. Günlük Meydan Okuma: her gün başka bir bölüm, başka bir kural. Seriyi bozmazsan ödül büyür.",
   "rh.z1.3": "Ama önce köy. Kurtlar değirmene dadandı; sıradaki mühür sizi bekliyor.",
@@ -6622,6 +6624,8 @@ var Ls = {
   "rh.ilk.0": "{hitap}, the map of {k} lies before you. Every seal is a battlefield, and the enemy is burning them one by one, from the border to the capital.",
   "rh.ilk.1": "The first fire was lit at the Border Outpost. Tap its seal: you will see who is coming, choose the hero at your side and march to battle.",
   "rh.z1.0": "The outpost stands! Every victory earns stars: the less the castle bleeds, the more. Stars become Crown Points; they are all counted here.",
+  "rh.sandik": "The Herald's Chest is open: hear the herald out and there are diamonds inside. It refills every day.",
+  "rh.vaka": "I have written your victory into the Chronicle; read it whenever you wish.",
   "rh.z1.1": "Every star is a Crown Point. In the Crown Tree I forge them into lasting power for your towers. Don't like it? Take the point back and spend it elsewhere.",
   "rh.z1.2": "My ravens will bring a new threat every dawn. The Daily Challenge: a different stage and a different rule each day. Keep the streak and the reward grows.",
   "rh.z1.3": "But first, the village. Wolves are prowling the mill; the next seal awaits you.",
@@ -15380,14 +15384,7 @@ class _s extends Phaser.Scene {
     this.time.delayedCall(this.yeniAcildi ? 4200 : 1200, () => this.rehberKontrol());
     puanSor(this);
     if (e?.secimAc) this.time.delayedCall(350, () => this.stagePanel(ce.find((q) => q.id === e.secimAc)));
-    // yeni mektup önce okunur (savaşta toplanan); yeni bölüm tablosu sayfa çevrilerek görülür
-    if (P().yeniMektup) {
-      let t = "m" + (P().yeniMektup - 1);
-      ((P().yeniMektup = 0), (P().yeniVaka = 0), j(), this.time.delayedCall(900, () => this.vakayiname(t, !0)));
-    } else if (P().yeniVaka) {
-      let t = P().yeniVaka;
-      ((P().yeniVaka = 0), j(), this.time.delayedCall(900, () => this.vakayiname(t, !0)));
-    }
+    // N77: Vakayiname kendiliğinden açılmaz; yeni sayfa düğmesindeki mühürle gösterilir, açmak oyuncunundur
     this.time.delayedCall(this.yeniAcildi ? 4700 : 1600, () => this.katilimKontrol());
   }
   // hikâyeli katılım: yeni katılan kahraman haritada tam boy portre ve kendi sözüyle karşılanır (her kahraman bir kez)
@@ -15440,11 +15437,14 @@ class _s extends Phaser.Scene {
     });
   }
   vakayiname(e, t = !1) {
+    // düğmeden açılınca okunmamış sayfaya (önce mektup) gider ve işaret kalkar
+    if (e === void 0 && (P().yeniMektup || P().yeniVaka)) e = P().yeniMektup ? "m" + (P().yeniMektup - 1) : P().yeniVaka;
     // vakayiname tabloları haritanın ilk ziyaretine aittir (vaka_NN: harita numarası)
     let vk = vakaKey,
       K = ["vakayiname_cerceve", ...ce.map((x) => vk(x.id)).filter((x) => zt[x])];
     if (K.some((x) => !this.textures.exists(x))) return void (this.toast(m("common.loading")), sayfaIste(this, K, () => this.vakayiname(e, t)));
     this.agirYeni = K;
+    if (P().yeniMektup || P().yeniVaka) ((P().yeniMektup = 0), (P().yeniVaka = 0), j(), this.vakaMuhru?.destroy(), (this.vakaMuhru = null));
     // sayfalar: bölüm tabloları, ardından (ilk mektup bulunduysa) on kızıl mühürlü mektup; mektup sayfası "m3" gibi anılır
     let s = ce.filter((d) => M(vk(d.id))).map((d) => d.id),
       a = (d) => (P().bestStars[d] ?? 0) > 0,
@@ -15513,10 +15513,6 @@ class _s extends Phaser.Scene {
         mt.setY(f(0, 0.47)[1] - mt.height / 2);
         (_.add(mt),
           _.add(this.add.text(...f(0.705, 0.86), r + 1 + " / " + s.length, { ...U, fontSize: Math.round(30 * h) + "px", color: "#5a3818" }).setOrigin(0.5)));
-        if (t && x === e) {
-          let L = this.add.text(...f(0.295, 0.1), m("vaka.yeni"), { ...U, fontSize: Math.round(30 * h) + "px", color: "#fff1c8", backgroundColor: "#7a1f14", padding: { x: 22, y: 8 } }).setOrigin(0.5);
-          _.add(L);
-        }
       };
       // mektup sayfası: solda mühürlü zarf, sağda el yazısı mektup
       let mektupSayfa = (q) => {
@@ -15546,7 +15542,6 @@ class _s extends Phaser.Scene {
           (ml.lineStyle(2 * h, 7951654, 0.7), ml.lineBetween(O2 - 120 * h, yy, O2 + 120 * h, yy), ml.fillStyle(9050129, 0.9), ml.fillCircle(O2, yy, 12 * h), _.add(ml));
         }
         (_.add(mt), _.add(this.add.text(...f(0.705, 0.86), r + 1 + " / " + s.length, { ...U, fontSize: Math.round(30 * h) + "px", color: "#5a3818" }).setOrigin(0.5)));
-        if (t && s[r] === e) _.add(this.add.text(...f(0.295, 0.1), m("vaka.yeni"), { ...U, fontSize: Math.round(28 * h) + "px", color: "#fff1c8", backgroundColor: "#7a1f14", padding: { x: 22, y: 8 } }).setOrigin(0.5));
       };
       let cevriliyor = !1,
         p = (x) => {
@@ -16531,7 +16526,9 @@ class _s extends Phaser.Scene {
       },
       alt = (k) => () => this.altDugme?.[k] ?? null,
       sira = null,
-      anahtar = null;
+      anahtar = null,
+      // ilk yeni Vakayiname sayfasında Aldric'in tek cümlesi (bir kez)
+      vakaAdim = !r.vaka && (t.yeniVaka || t.yeniMektup) ? [{ kim: "aldric", metin: m("rh.vaka"), hedef: alt(2), isaret: "vaka" }] : [];
     // çoktan geçilmiş aşamaların anlatımı sessizce kapanır (eski kayıtla gelen oyuncu hepsini art arda görmesin)
     // her zaferden sonra yalnız bir yeni sistem anlatılır (oyuncu bir seferde bir şey öğrenir)
     for (let [k, sonra] of [["ilk", 2], ["z1", 3], ["z2", 4], ["z3", 5], ["z4", 6], ["z5", 7], ["z6", 8], ["z8", 18]]) if (!r[k] && y(sonra)) r[k] = !0;
@@ -16543,7 +16540,7 @@ class _s extends Phaser.Scene {
         ]));
     else if (!r.z1 && y(1))
       // 1. zafer: yıldızlar ve sıradaki mühür
-      ((anahtar = "z1"), (sira = [{ kim: "aldric", metin: m("rh.z1.0"), hedef: () => this.ustPlaka?.[2] ?? null }, ...(y(2) ? [] : [{ kim: "aldric", metin: m("rh.z1.3"), hedef: dugum(2) }])]));
+      ((anahtar = "z1"), (sira = [{ kim: "aldric", metin: m("rh.z1.0"), hedef: () => this.ustPlaka?.[2] ?? null }, { kim: "aldric", metin: m("rh.sandik"), hedef: () => ({ x: T - Be - SUTUN_X, y: sutunY(0) + 10, w: 190, h: 250 }) }, ...vakaAdim, ...(y(2) ? [] : [{ kim: "aldric", metin: m("rh.z1.3"), hedef: dugum(2) }])]));
     // 2. zafer: kahraman konseyi
     else if (!r.z2 && y(2)) ((anahtar = "z2"), (sira = [{ kim: "aldric", metin: m("rh.z2.1"), hedef: alt(0) }]));
     // 3. zafer: Taç Ağacı (artık harcanacak birkaç puan var)
@@ -16565,10 +16562,11 @@ class _s extends Phaser.Scene {
     if (!sira && !r.hz && r.z2 && (t.treasure ?? 0) >= 40)
       ((anahtar = "hz"), (sira = [{ kim: "aldric", metin: m("rh.hz.0", hk()), hedef: () => this.ustPlaka?.[0] ?? null }, { kim: "aldric", metin: m("rh.z2.1"), hedef: alt(0) }]));
     else if (!sira && !r.el && (t.diamonds ?? 0) >= ELMAS.ikinciSans) ((anahtar = "el"), (sira = [{ kim: "thorgar", metin: m("rh.el.0", hk()), hedef: () => this.ustPlaka?.[1] ?? null }]));
+    if (!sira && vakaAdim.length) ((anahtar = "vaka"), (sira = vakaAdim));
     if (!sira) return void (takvimHazir() && this.takvimAc());
     ((this.rehberAcik = !0),
       rehber(this, sira, () => {
-        ((this.rehberAcik = !1), (r[anahtar] = !0), j());
+        ((this.rehberAcik = !1), (r[anahtar] = !0), sira.some((q) => q.isaret === "vaka") && (r.vaka = !0), j());
         // aynı ziyarette sıradaki anlatım da varsa (ör. eski kayıtla birden çok eşik) onu da göster
         this.time.delayedCall(500, () => this.rehberKontrol());
       }));
@@ -16869,6 +16867,12 @@ class _s extends Phaser.Scene {
           let kap = this.add.container(0, 0, [g, tx]).setDepth(62); this.tweens.add({ targets: kap, alpha: { from: 1, to: 0.65 }, yoyo: !0, repeat: -1, duration: 900 });
         });
       this.altDugme.push({ x: h, y: w - 72, w: s[d], h: 104 });
+      // Vakayiname'de okunmamış sayfa: düğmenin köşesinde kızıl mühür
+      if (d === 2 && (P().yeniVaka || P().yeniMektup) && M("kizil_muhur_mektup")) {
+        let mh = wt(C(this, h + s[d] / 2 - 18, w - 116, "kizil_muhur_mektup", 1), 66);
+        this.vakaMuhru = this.add.container(0, 0, [mh]).setDepth(62);
+        this.tweens.add({ targets: mh, scale: mh.scale * 1.14, yoyo: !0, repeat: -1, duration: 800, ease: "Sine.InOut" });
+      }
       ((r += s[d] + a),
         F(this, h, w - 72, s[d], 104, o, () => !this.modal.length && l(), "stone", {
           // uzun adda simge kalkar, yazı küçülmeden sığar

@@ -60,6 +60,8 @@ Hepsi şeffaf PNG/WebP (aksi yazılmadıysa), yazısız, mevcut lacivert-altın 
 | 34 | `seviye_atlama_00..07` | 8 kare, 512x512 | Zaferde kahraman portresinin arkasında (D) | Ortası boş, yumuşak kenar | zafer ışıkları |
 | 35 | `kilit_acilis_00..09` | 10 kare, 256x256 | Haritada yeni düğme/özellik açılırken (D) | Kilit kırılır, altın parçacık | `ui` kilit simgesi |
 | 36 | `son_sahne` | 2532x1170 | 32. bölüm sonu konuşmasının arkasında (ayrı epilog sahnesi yok) | Tahtın arkasında buzun altına inen kapı; alt üçte bir yazıya uygun sade | zafer ve perde kartları |
+| 37 | `vaka_isaret` | 128x128 | Vakayiname düğmesinin köşesinde okunmamış sayfa işareti (şimdilik kızıl mektup görseli) | Küçükte okunur mühür/kurdele | `kizil_muhur_mektup` |
+| 38 | `vaka_yazildi_00..11` | 12 kare, 900x200 | "Yeni sayfa yazıldı" anı: parşömen açılır, tüy yazar, mühür basılır | Yazı alanı boş kalsın | kitap sayfası |
 
 ## C. Kodla çizilen, görünür ama görüntüde kusur seçilmeyen öğeler (kural 5 gereği karar bekliyor)
 
