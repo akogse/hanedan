@@ -15016,7 +15016,7 @@ function basarimGoster() {
   // açık pencere (yeni kule, emanet, ödül) varken bekler
   if (e.sys.settings.key === "Hud" && e.pencereSay > 0) return void e.time.delayedCall(400, basarimGoster);
   let W = 900,
-    H = 156,
+    H = 188,
     sonuc = e.sys.settings.key === "Hud" && e.sonucEkrani,
     SK = sonuc ? Phaser.Math.Clamp((O / 2 - 270) / W, 0.55, 0.92) : 1,
     X0 = sonuc ? O - (W * SK) / 2 - 8 : e.sys.settings.key === "Hud" ? O / 2 : T / 2,
@@ -15034,9 +15034,9 @@ function basarimGoster() {
   let s0 = ik.scale;
   ik.setScale(0);
   // üç sabit satır: etiket, başlık, açıklama (üst üste binmesin)
-  (c.add(e.add.text(-W / 2 + 180, -62, G(m("feat.won")), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: "#c9a24a" }).setLetterSpacing(3)),
-    c.add(sigdir(e.add.text(-W / 2 + 180, -32, m("feat." + k), { fontFamily: DD, fontStyle: "900", fontSize: "39px", color: "#f4dc90" }).setShadow(0, 3, "#000", 6, !1, !0), W - 400)),
-    c.add(kutu(e.add.text(-W / 2 + 180, 7, m("feat." + k + ".d"), z(24, "#e9e1cc", "700")), W - 424, 58, 17)));
+  (c.add(e.add.text(-W / 2 + 180, -76, G(m("feat.won")), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: "#c9a24a" }).setLetterSpacing(3)),
+    c.add(sigdir(e.add.text(-W / 2 + 180, -35, m("feat." + k), { fontFamily: DD, fontStyle: "900", fontSize: "39px", color: "#f4dc90" }).setShadow(0, 3, "#000", 6, !1, !0), W - 400)),
+    c.add(kutu(e.add.text(-W / 2 + 180, 19, m("feat." + k + ".d"), z(24, "#e9e1cc", "700")), W - 424, 58, 17)));
   // ödül: iki satır, simgeli (taç puanı ve elmas)
   let tp = e.add.container(W / 2 - 130, 0);
   [["ikon_tac", m("feat.odulTac"), "#f4dc90"], ["ikon_elmas", m("feat.odulElmas", { n: ELMAS.basarim }), "#9fd0ff"]].forEach(([ik2, yz, rk], i) => {
@@ -15910,7 +15910,7 @@ class _s extends Phaser.Scene {
           if (l < 3)
             h.add(
               F(this, 420, 0, 400, 108, m("tac.yukselt", { n: l + 1 + (Ue() === "tr" ? " yıldız" : " stars") }), () => {
-                if (tacPuan() - tacHarcanan() < l + 1) return this.toast(m("tac.yetersiz"));
+                if (tacPuan() - tacHarcanan() < l + 1) return (V("yetersiz"), this.toast(m("tac.yetersiz")));
                 ((P().tac = { ...(P().tac ?? {}), [r]: l + 1 }), j(), V("altin"), d());
               }, "gold", { size: 34 }),
             );
@@ -16813,7 +16813,7 @@ class _s extends Phaser.Scene {
     bekle(250, () => perde.on("pointerup", bitir));
     let damga = muhur(this, x, y, 52);
     (kap.add(damga), damga.setScale(2.4).setAlpha(0));
-    this.tweens.add({ targets: damga, scale: 1, alpha: 1, duration: 260, ease: "Quad.In", onComplete: () => kap.active && V("muhur") });
+    this.tweens.add({ targets: damga, scale: 1, alpha: 1, duration: 260, ease: "Quad.In", onComplete: () => kap.active && Ie("muhur_basma", "muhur") });
     if (k > 1) {
       bekle(300, () => {
         p9Efx(this, "efx_seviye_atlama", (sp) => {
@@ -16831,6 +16831,7 @@ class _s extends Phaser.Scene {
         bx = mat.tx + x * mat.a,
         by = mat.ty + y * mat.d,
         hedef = (birim === null ? null : this.ustPlaka?.[birim]) ?? { x: bx, y: by - 320 };
+      V("odul_ucus", { volume: 0.8 });
       for (let n = 0; n < 8; n++) {
         let im = wt(C(this, bx, by, ik, 1), 64).setDepth(310),
           p0 = { t: 0 },
@@ -17202,7 +17203,7 @@ class _s extends Phaser.Scene {
       p &&
         this.time.delayedCall(700 + i * 900, () =>
           p9Efx(this, "efx_kilit_acilis", (sp) => {
-            (sp.setPosition(p.x, p.y).setScale(1.1).setDepth(70), sp.once("animationcomplete", () => sp.destroy()), V("upgrade", { volume: 0.7 }));
+            (sp.setPosition(p.x, p.y).setScale(1.1).setDepth(70), sp.once("animationcomplete", () => sp.destroy()), Ie("kilit_acilis", "upgrade", { volume: 0.7 }));
           }));
     });
   }
@@ -17397,6 +17398,7 @@ class _s extends Phaser.Scene {
     for (let o of par) o._sk = sk * k;
   }
   closeModal() {
+    this.modal && V("pencere_kapanis", { volume: 0.7 });
     solarakSil(this, this.modal);
     this.modal = [];
     for (let o of this.gizliArayuz ?? []) o.active && o.setVisible(!0);
@@ -21769,6 +21771,7 @@ class Ms {
           if (e.status.tryStun(1, e.boss)) this.s.fx.ring(e.x, e.y, 50, 15255674, 300, 5);
         } else if (s === "thorgar") {
           ((this.passiveCd = 10),
+            Ie("ses_kahraman_thorgar_yetenek", null, { volume: 0.8 }),
             this.s.fx.ring(this.x, this.y, 100, 13081150, 380, 8),
             this.s.fx.dust(this.x, this.y));
           for (let a of this.s.enemiesNear(this.x, this.y, 100)) {
@@ -22411,6 +22414,7 @@ class Rs extends Phaser.Scene {
       (this.menuTarget = null),
       (this.pendingBuild = null),
       (this.ended = !1),
+      (this.kaleUyardi = !1),
       (this.paused = !1),
       (this.state = "idle"),
       (this.xpEarned = 0),
@@ -24566,6 +24570,8 @@ class Rs extends Phaser.Scene {
       yogun = this.kaleDarbeT && simdi - this.kaleDarbeT < 140;
     this.kaleDarbeT = simdi;
     V("kale_darbe", { volume: boss ? 1 : 0.7, minGapMs: 220 });
+    // kale tehlikeye ilk düştüğünde bir kez uyarılır (ses dosyası gelene dek sessiz)
+    if (!this.kaleUyardi && this.castleHp <= this.maxCastleHp * 0.3) ((this.kaleUyardi = !0), V("kale_tehlikede", { volume: 0.9 }));
     this.cameras.main.shake(boss ? 340 : 150, 0.0026 * s);
     if (boss) this.cameras.main.flash(140, 120, 20, 10, !1);
     // kayıp can: kalpli kızıl sayı, kapının üstünden yükselir
@@ -26037,7 +26043,7 @@ class Os extends Phaser.Scene {
   }
   showBoss(e) {
     if (!this.duyuruIc) return void this.duyuru(() => ((this.duyuruIc = !0), this.showBoss(e), (this.duyuruIc = !1)), 2600);
-    ((this.boss = e), V("boss_uyari", { volume: 0.9 }));
+    ((this.boss = e), Ie("boss_giris", "boss_uyari", { volume: 0.9 }));
     let t = this.add.container(0, w / 2 - 40).setAlpha(0);
     if (M("boss_seridi")) {
       let i = this.add.image(O / 2, 0, "boss_seridi"),
@@ -26851,7 +26857,7 @@ class Os extends Phaser.Scene {
     let halka = () => (hl.clear(), hl.fillStyle(0, 0.45), hl.fillCircle(SX, SY, 50), hl.lineStyle(7, 4210752, 1), hl.strokeCircle(SX, SY, 50), hl.lineStyle(7, kalan <= 3 ? 16737843 : 14200904, 1), hl.beginPath(), hl.arc(SX, SY, 50, -Math.PI / 2, -Math.PI / 2 + (kalan / 10) * Math.PI * 2), hl.strokePath());
     halka();
     let sayac = this.time.addEvent({ delay: 1000, repeat: 9, callback: () => (sy.setText(String(--kalan)), halka(), kalan <= 0 && !izliyor && sec(!1)) });
-    (c.setScale(0.9).setAlpha(0), this.tweens.add({ targets: c, scale: 1, alpha: 1, duration: 260, ease: "Back.Out" }), V("boss_uyari", { volume: 0.5 }));
+    (c.setScale(0.9).setAlpha(0), this.tweens.add({ targets: c, scale: 1, alpha: 1, duration: 260, ease: "Back.Out" }), Ie("ikinci_sans", "boss_uyari", { volume: 0.5 }));
   }
   async messageCard(e, t) {
     await dokuHazir(this, [t]);
@@ -27006,7 +27012,7 @@ class Os extends Phaser.Scene {
         t.add(zn);
         zn.on("pointerdown", () => im.setTexture("brf_takviye_karti_secili").setDisplaySize(KW, KH));
         zn.on("pointerout", () => im.setTexture("brf_takviye_karti").setDisplaySize(KW, KH));
-        zn.on("pointerup", () => (V("ui_tik"), bitti(), b.mabetSec(el)));
+        zn.on("pointerup", () => (Ie("mabet_kutsama", "ui_tik"), bitti(), b.mabetSec(el)));
       });
       let ok = Math.min(1, (O - 40) / (PW + 60), (w - 60) / (PH + 130));
       t.setScale(ok);
@@ -27497,7 +27503,7 @@ class Os extends Phaser.Scene {
             onComplete: () => {
               if (lv1 > lv0) {
                 let lu = this.add.text(BX, BY - 44, G(m("end.levelUp", { n: lv1 })), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: "#ffe6a0" }).setOrigin(0.5).setShadow(0, 2, "#000", 6, !1, !0).setScale(0);
-                (o.add(lu), this.tweens.add({ targets: lu, scale: 1, duration: 300, ease: "Back.Out" }), V("upgrade", { volume: 0.7 }));
+                (o.add(lu), this.tweens.add({ targets: lu, scale: 1, duration: 300, ease: "Back.Out" }), Ie("seviye_atlama", "upgrade", { volume: 0.7 }));
                 We("light");
                 p9Efx(this, "efx_seviye_atlama", (sp) => {
                   if (!o.active) return void sp.destroy();
