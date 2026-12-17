@@ -1,1 +1,2 @@
 20:12 | inceleyen: N106 ses envanteri (hızlı) | sıradaki: N106 → N101–N105
+17.12 20:11 | bitti: N106 ses envanteri (hata-duzeltme: notlar/ses_envanteri.md; EN'de kahraman sesi yok) | sıradaki: tam tur bulguları, N105
