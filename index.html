@@ -7805,7 +7805,7 @@ class Ze extends Phaser.Scene {
     }
     // küçük düğmeler: dil ve bilgi (sağ alt)
     let kucuk = (x, ik, yazi, cb, kod) => {
-      let c = this.add.container(x, w - 122).setDepth(6),
+      let c = this.add.container(x, w - 152).setDepth(6),
         g = this.add.graphics();
       (g.fillStyle(0, 0.5), g.fillCircle(0, 4, 54), g.fillStyle(1513518, 1), g.fillCircle(0, 0, 52), g.lineStyle(3, 13145658, 1), g.strokeCircle(0, 0, 52), c.add(g));
       if (this.textures.exists(ik)) c.add(wt(C(this, 0, 0, ik, 1), 70));
@@ -17341,8 +17341,10 @@ class _s extends Phaser.Scene {
             // yalnız seçili zorluğun adı yazılır (üç ad yan yana sığmıyordu); simgeler ayırt edici
             if (sec) {
               // seçili zorluğun adı madalyonların altında koyu bir levhada (haritanın üstünde boşta yüzmesin)
-              let et = this.add.text(LX + GW / 2 - 46 - 100, y + 56, G(m("mode." + md)), { fontFamily: D, fontStyle: "700", fontSize: "22px", color: "#ffe6a0" }).setOrigin(0.5, 0.5).setLetterSpacing(2);
+              let et = this.add.text(x, y + 56, G(m("mode." + md)), { fontFamily: D, fontStyle: "700", fontSize: "22px", color: "#ffe6a0" }).setOrigin(0.5, 0.5).setLetterSpacing(2);
               sigdir(et, 280);
+              // yazı seçili madalyonun altında; önizlemenin dışına taşmaz
+              et.setX(Math.min(x, LX + GW / 2 - et.displayWidth / 2 - 22));
               let lv = this.add.graphics();
               (lv.fillStyle(0, 0.62), lv.fillRoundedRect(et.x - et.displayWidth / 2 - 16, et.y - 19, et.displayWidth + 32, 38, 19), lv.lineStyle(1.5, 13081150, 0.7), lv.strokeRoundedRect(et.x - et.displayWidth / 2 - 16, et.y - 19, et.displayWidth + 32, 38, 19), mk.add([lv, et]));
             }
@@ -18525,7 +18527,7 @@ class _s extends Phaser.Scene {
           else for (let [dx, dy, bo] of YIG) e.add(wt(C(this, hx + dx, hy + dy, "ikon_elmas", 1), bo));
           // miktar kartın alt plakasında
           e.add(this.add.text(x, KY + KH * 0.315, d.elmas.toLocaleString(Ue()), { fontFamily: DD, fontStyle: "900", fontSize: "38px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0.5));
-          if (d.bonus) e.add(this.add.text(x - KW / 2 + 10, KY - KH / 2 + 26, "+" + yuzdeYaz(d.bonus), { fontFamily: D, fontStyle: "900", fontSize: "28px", color: "#ffffff", backgroundColor: "#a3261c", padding: { x: 10, y: 4 } }).setOrigin(0, 0.5));
+          if (d.bonus) e.add(this.add.text(x, KY - KH / 2 + 30, "+" + yuzdeYaz(d.bonus), { fontFamily: D, fontStyle: "900", fontSize: "30px", color: "#9fe08a", stroke: "#0d1406", strokeThickness: 7 }).setOrigin(0.5));
           if (pop) e.add(this.add.text(x, KY - KH / 2 - 22, G(m("mg.populer")), { fontFamily: D, fontStyle: "900", fontSize: "28px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 5 }).setOrigin(0.5).setLetterSpacing(1));
           e.add(F(this, x, KY + KH / 2 + 16, 200, 72, fiyat(k), () => this.satinAl(k, x, KY, e), pop ? "gold" : "blue", { size: 28 }));
         });
