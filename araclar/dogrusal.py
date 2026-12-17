@@ -25,7 +25,9 @@ ADIM = r"""() => {
   if (b.waves && !b.ended) {
     b.gold = Math.max(b.gold, 5000); b.castleHp = b.maxCastleHp = 99999;
     const T = Object.keys(oe).filter((k) => (oe[k].unlockStage ?? 1) <= b.stage.id);
-    b.stage.buildSpots.forEach((s, i) => { if (!b.towers[i] && T.length) try { b.placeTower(i, T[i % T.length], Math.min(3, 1 + (b.stage.id > 4) + (b.stage.id > 10)), i % 2 ? 'b' : 'a', !0); } catch (e) {} });
+    b.stage.buildSpots.forEach((s, i) => { if (!b.towers[i] && T.length) try { b.placeTower(i, T[i % T.length], 1, void 0, !0); } catch (e) {} });
+    // oyuncu gibi: kurulu kuleyi sonradan yükseltir (görsel yükleme yolu da denensin)
+    if (b.stage.id > 4) { const k = b.towers.find((t) => t && t.level < 2); if (k) try { k.upgrade(); } catch (e) {} }
     if (!b.waves.spawning) b.startNextWave();
   }
   return { bitti: !!b.ended, dalga: b.waves?.index };
