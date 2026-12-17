@@ -14911,7 +14911,7 @@ function basarimGoster() {
   // üç sabit satır: etiket, başlık, açıklama (üst üste binmesin)
   (c.add(e.add.text(-W / 2 + 180, -62, G(m("feat.won")), { fontFamily: D, fontStyle: "700", fontSize: "22px", color: "#c9a24a" }).setLetterSpacing(3)),
     c.add(sigdir(e.add.text(-W / 2 + 180, -32, m("feat." + k), { fontFamily: DD, fontStyle: "900", fontSize: "36px", color: "#f4dc90" }).setShadow(0, 3, "#000", 6, !1, !0), W - 400)),
-    c.add(kutu(e.add.text(-W / 2 + 180, 18, m("feat." + k + ".d"), z(24, "#e9e1cc", "700")), W - 400, 52, 20)));
+    c.add(kutu(e.add.text(-W / 2 + 180, 11, m("feat." + k + ".d"), z(24, "#e9e1cc", "700")), W - 424, 62, 17)));
   // ödül: iki satır, simgeli (taç puanı ve elmas)
   let tp = e.add.container(W / 2 - 130, 0);
   [["ikon_tac", m("feat.odulTac"), "#f4dc90"], ["ikon_elmas", m("feat.odulElmas", { n: ELMAS.basarim }), "#9fd0ff"]].forEach(([ik2, yz, rk], i) => {
@@ -27229,9 +27229,9 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
   if (ilk && e.stageId === 1 && !sc.b?.gunluk) {
     let yan = O / 2 - 560 * ok,
       genis = sc.genisSonuc && yan >= 150,
-      BW = genis ? 470 : 560,
-      metin = sc.add.text(0, 0, m("reklam.aldric", hk()), { ...z(21, "#efe6cf", "700"), wordWrap: { width: BW - (genis ? 44 : 130), useAdvancedWrap: !0 }, lineSpacing: 3 }).setOrigin(genis ? 0.5 : 0, 0.5),
-      BH = Math.max(96, metin.height + 40),
+      BW = genis ? 450 : 560,
+      metin = sc.add.text(0, 0, m("reklam.aldric", hk()), { ...z(21, "#efe6cf", "700"), wordWrap: { width: BW - (genis ? 84 : 160), useAdvancedWrap: !0 }, lineSpacing: 3 }).setOrigin(genis ? 0.5 : 0, 0.5),
+      BH = Math.max(120, metin.height + 72),
       bx,
       by,
       ux,
@@ -27240,22 +27240,16 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
       let H = Math.min(w * 0.86, (yan + 120) * 1.65),
         fx = O / 2 - 560 * ok - yan * 0.42,
         ust0 = w + 10 - H;
-      ((bx = Math.max(BW / 2 + 16, fx + BW * 0.32)), (by = Math.max(BH / 2 + 14, ust0 + H * 0.02 - BH / 2 - 10)), (ux = fx + 30 - bx), (uy = ust0 + H * 0.06 - by));
+      // sol kenarda durur: üst ortadaki başarım şeridine binmez
+      ((bx = BW / 2 + 16), (by = Math.max(BH / 2 + 14, ust0 + H * 0.02 - BH / 2 - 10)), (ux = fx + 30 - bx), (uy = ust0 + H * 0.06 - by));
       bal = sc.add.container(bx, by).setDepth(3).setAlpha(0);
     } else {
       ((bx = Math.min(x, 140)), (by = y - 196), (ux = x - bx), (uy = BH / 2 + 26));
       bal = sc.add.container(bx, by).setAlpha(0);
       o.add(bal);
     }
-    let kut = sc.add.graphics();
-    (kut.fillStyle(1182985, 0.95), kut.fillRoundedRect(-BW / 2, -BH / 2, BW, BH, 14), kut.lineStyle(2, 13081150, 1), kut.strokeRoundedRect(-BW / 2, -BH / 2, BW, BH, 14));
-    // kuyruk balonun kenarından konuşana doğru
-    let kx = Math.max(-BW / 2 + 30, Math.min(BW / 2 - 30, ux * 0.35)),
-      ky = uy > 0 ? BH / 2 - 2 : -BH / 2 + 2,
-      ux2 = Math.max(-BW / 2, Math.min(BW / 2, ux * 0.6)),
-      uy2 = uy > 0 ? Math.min(uy, BH / 2 + 34) : Math.max(uy, -BH / 2 - 34);
-    (kut.fillStyle(1182985, 0.95), kut.fillTriangle(kx - 16, ky, kx + 16, ky, ux2, uy2), kut.lineStyle(2, 13081150, 1), kut.lineBetween(kx - 16, ky, ux2, uy2), kut.lineBetween(kx + 16, ky, ux2, uy2));
-    bal.add(kut);
+    // N75: balon kodla çizilen düz dikdörtgen değil, oyunun panel görseli
+    bal.add(M("panel_kucuk") ? us(sc, BW, BH) : sc.add.rectangle(0, 0, BW, BH, 1182985).setStrokeStyle(2, 13081150));
     if (genis) bal.add(metin.setPosition(0, 0));
     else (bal.add(Ae(sc, -BW / 2 + 58, 0, 42, "kahraman_aldric_portre", he.aldric.color)), bal.add(metin.setPosition(-BW / 2 + 112, 0)));
     sc.tweens.add({ targets: bal, alpha: 1, y: by - 8, delay: 1600, duration: 420, ease: "Cubic.Out" });
