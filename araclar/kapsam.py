@@ -1,23 +1,48 @@
-# N101: T1–T30 × ekran/durum kapsam tablosu. Boş hücre ("—") = denetlenmedi = geçit geçmedi.
-# G = kalite_gecidi (durağan), K = kare_izci (pencere açılışı), D = dogrusal (oyun boyunca sürekli izleme + konsol). Kullanım: python araclar/kapsam.py
-import os
+# N101/N110: T1–T22 × ekran/durum kapsam tablosu, gerçek sonuç dosyalarından üretilir (elle işaret yok).
+# Boş hücre ("—") = denetlenmedi. Harf = denetleyen araç; sonunda "!" = o denetim bulgu verdi.
+# G = kalite_gecidi 932x430 TR/EN · B = aynı geçit başka en-boylarda (T13) · E = ek_denetim (EK=1: T4 T5 T6 T9)
+# K = kare_izci (pencere açılışı) · D = dogrusal (oyun boyunca izleme) · H = hz_denetimi (T12). Kullanım: python araclar/kapsam.py
+import json, os
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-POP = 'takvim kahraman canta emanet run ustalik basarim magaza_hazine magaza_ayricalik etkinlik etkinlik_talim ayarlar tac_agaci brifing vakayiname'.split()
-SAVAS = 'savas duraklat yeni_dusman zafer yenilgi sonsuz ogretici diyalog'.split()
-YOK = 'acilis giris_adimlari kahraman_detayi ganimet_dolu secim_mabet ikinci_sans kule_menusu final_sahnesi onay_pencereleri reklam_pencereleri'.split()
+GEC = os.path.join(KOK, 'notlar', 'inceleme', 'gecit')
+def oku(ad):
+    try: return json.load(open(os.path.join(GEC, ad, 'ihlaller.json'), encoding='utf-8'))
+    except Exception: return {}
+ana = [oku('tr_932x430'), oku('en_932x430')]
+BOY = ['667x375', '844x390', '1000x430', '1180x820']
+diger = {b: [oku('tr_' + b), oku('en_' + b)] for b in BOY}
+try: hz = json.load(open(os.path.join(GEC, 'hz.json'), encoding='utf-8'))
+except Exception: hz = {}
+ekranlar = list(dict.fromkeys(list(ana[0]) + list(ana[1])))
+POP_K = set('takvim kahraman canta emanet run ustalik basarim magaza_hazine magaza_ayricalik etkinlik etkinlik_talim ayarlar tac_agaci vakayiname brifing_1'.split())
+D_SAVAS = {'savas', 'yeni_dusman', 'zafer'}
 T = ['T%d' % i for i in range(1, 23)]
 def huc(e, t):
-    g = e in POP or e in SAVAS[:6]; k = e in POP or e == 'duraklat'; d = e in SAVAS and e != 'yenilgi' and e != 'sonsuz' and e != 'duraklat'
-    araclar = {'T1': 'GD', 'T2': 'G', 'T3': 'KD', 'T4': '', 'T5': '', 'T6': '', 'T7': 'G', 'T8': 'D', 'T9': '', 'T10': 'GD'}.get(t, '')
-    v = ''.join(a for a in araclar if (a == 'G' and g) or (a == 'K' and k) or (a == 'D' and d))
+    v = ''
+    if t in ('T1', 'T2', 'T7', 'T10'):
+        r = [d[e] for d in ana if e in d and 'ihlal' in d[e]]
+        if len(r) == 2: v += 'G' + ('!' if any(x['ihlal'] for x in r) else '')
+    if t in ('T4', 'T5', 'T6', 'T9'):
+        r = [d[e]['ek'] for d in ana if e in d and t in d[e].get('ek', {})]
+        if r: v += 'E' + ('!' if any(x[t] for x in r) else '')
+    if t == 'T13':
+        r = [(d[e]) for b in BOY for d in diger[b] if e in d and 'ihlal' in d[e]]
+        boylar = sum(1 for b in BOY if all(e in d and 'ihlal' in d[e] for d in diger[b]))
+        if boylar >= 2: v += 'B%d' % boylar + ('!' if any(x['ihlal'] for x in r) else '')
+    if t in ('T3', 'T10') and e in POP_K: v += 'K' if t == 'T3' else ''
+    if t in ('T3', 'T8') and e in D_SAVAS: v += 'D'
+    if t == 'T12' and e in hz.get('ekranlar', []): v += 'H' + ('' if hz.get('gecti') else '!')
     return v or '—'
-o = ['# N101 kapsam tablosu (betikle: araclar/kapsam.py)', '', 'G = kalite_gecidi.py, K = kare_izci.py, D = dogrusal.py (sürekli izleme). "—" = denetlenmedi.',
-     'G yalnız 932x430 TR/EN koştu; 844x390 ve 2532x1170 bekliyor. D: TR/EN 1→32 koşuyor. T4 giriş, T5 durum, T6 ses, T9 platform için otomatik denetim HENÜZ YOK.', '',
+o = ['# N101 kapsam tablosu (betikle: araclar/kapsam.py)', '',
+     'G kalite geçidi 932x430 TR/EN · B geçit başka en-boylarda (sayı = kaç boy) · E ek denetim (giriş, durum, ses, platform) · K kare izci · D sürekli izleme · H kare hızı. "!" bulgu var, "—" denetlenmedi.',
+     'T11 gerçek cihaz, T14–T22: ekran bazında otomatik denetim yok (aşağıdaki durum satırlarına bakın).', '',
      '| ekran/durum | ' + ' | '.join(T) + ' |', '|' + '---|' * 23]
-bos = 0
-for e in POP + SAVAS + YOK:
-    h = [huc(e, t) for t in T]; bos += h.count('—'); o.append(f'| {e} | ' + ' | '.join(h) + ' |')
-o.insert(4, f'Boş hücre: {bos} / {len(POP + SAVAS + YOK) * 22}. GEÇİT GEÇMEDİ.')
+bos = unlem = 0
+for e in ekranlar:
+    h = [huc(e, t) for t in T]; bos += h.count('—'); unlem += sum('!' in x for x in h)
+    o.append(f'| {e} | ' + ' | '.join(h) + ' |')
+top = len(ekranlar) * 22
+o.insert(4, f'Dolu hücre: {top - bos} / {top} (%{round(100 * (top - bos) / max(top, 1))}). Bulgulu hücre: {unlem}.')
 o += ['', '## T11–T30 durumu (ekran bağımsız)', '', '| sınıf | durum |', '|---|---|',
       '| T11 cihaz yakınlığı | WebKit kurulu, TR tam tur koşuyor. Android benzeticisi YOK: SDK kurulumu ve lisans kabulü kullanıcıya bağlı |',
       '| T12 kare hızı | denetlenmedi |', '| T13 ekran çeşitliliği | yalnız 932x430; diğer oranlar bekliyor |',
@@ -29,4 +54,4 @@ o += ['', '## T11–T30 durumu (ekran bağımsız)', '', '| sınıf | durum |', 
       '| T21 yerel ayar | İngilizce tekil/çoğul düzeltildi. Sayı biçimi denetlenmedi |', '| T22 ekonomi | denetlenmedi |',
       '| T23 sanat tutarlılığı | denetlenmedi |', '| T24 derinlik/sıralama | denetlenmedi |', '| T25 oyun mantığı | denetlenmedi |', '| T26 metin–mantık | KISMEN: takviye sayıları (+150 altın, +5 can), mağaza paket içerikleri ve bonus yüzdeleri (TL ve USD) kodla tutuyor. Kule/kahraman yetenek metinleri ölçülmedi |', '| T27 ses–görüntü | denetlenmedi (kulakla dinleme yok) |', '| T28 animasyon | denetlenmedi |', '| T29 hukuk/lisans | ses lisansı kaydı notlar/ticari_sesler.txt; yazı tipi, marka adı, gizlilik metni uyumu denetlenmedi |', '| T30 yayın sonrası | KULLANICI KARARI: notlar/inceleme/T30_secenekler.md |']
 open(os.path.join(KOK, 'notlar', 'inceleme', 'kapsam.md'), 'w', encoding='utf-8').write('\n'.join(o) + '\n')
-print(bos)
+print('dolu', top - bos, '/', top, '%%%d' % round(100 * (top - bos) / max(top, 1)), 'bulgulu', unlem)

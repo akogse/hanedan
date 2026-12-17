@@ -1,0 +1,62 @@
+# N110: kalite_gecidi her durumda ayrıca T4 (giriş), T5 (durum/çıkış), T6 (ses), T9 (platform) sorar. EK=1 ile açılır.
+# T4: en üstte olan dokunma hedefleri 40 CSS px'ten küçük olamaz, birbirinin merkezini örtemez.
+# T5: Android geri / kapatma sonrası ekran takılı kalmaz (tam ekran perde ya da bilgi kartı geride kalmaz).
+# T6: durum açılırken ya da kapanırken en az bir ses çalar.
+# T9: uygulama arka plana alınıp dönünce hata olmaz, savaş duraklar, pencere yerinde kalır.
+SES_KUR = """()=>{const M=window.__game.sound; if(M.__izli)return; M.__izli=1; window.__ses=[]; const e=M.add.bind(M); M.add=(k,c)=>{window.__ses.push(k); return e(k,c)}; const p=M.play.bind(M); M.play=(k,c)=>{window.__ses.push(k); return p(k,c)}}"""
+
+HEDEF = r"""()=>{const g=window.__game, cv=g.canvas.getBoundingClientRect(), K=cv.height/g.scale.height, H=[];
+  for (const sc of g.scene.getScenes(true).filter(s=>!['Arka','Boot'].includes(s.scene.key))) {
+    const cam=sc.cameras.main, wv=cam.worldView;
+    const gez=(o)=>{ if(!o.visible||(o.alpha??1)<0.08) return; 
+      if(o.input&&o.input.enabled){ const m=o.getWorldTransformMatrix(), sbt=o.scrollFactorX===0, z=cam.zoom;
+        const sx=Math.hypot(m.a,m.b)*(sbt?1:z), sy=Math.hypot(m.c,m.d)*(sbt?1:z), ha=o.input.hitArea;
+        let w=ha&&ha.width?ha.width:ha&&ha.radius?ha.radius*2:o.width, h=ha&&ha.height?ha.height:ha&&ha.radius?ha.radius*2:o.height;
+        const cx=sbt?m.tx:(m.tx-wv.x)*z, cy=sbt?m.ty:(m.ty-wv.y)*z;
+        H.push({x:cx*K,y:cy*K,w:w*sx*K,h:h*sy*K,sahne:sc.scene.key,ad:(o.texture&&o.texture.key!=='__DEFAULT'&&o.texture.key!=='__MISSING')?o.texture.key:o.type}); }
+      if(o.list) o.list.forEach(gez); };
+    [...sc.children.list].map((o,i)=>[o,i]).sort((a,b)=>(a[0].depth-b[0].depth)||(a[1]-b[1])).forEach(([o])=>gez(o));
+  }
+  const W=cv.width, HH=cv.height;
+  const perde=a=>a.w>=W*0.95&&a.h>=HH*0.95;
+  const ust=(px,py)=>{for(let i=H.length-1;i>=0;i--){const a=H[i]; if(Math.abs(px-a.x)<=a.w/2&&Math.abs(py-a.y)<=a.h/2) return i;} return -1};
+  const kucuk=[], ortu=[]; let acik=0, son=-1; H.forEach((a,i)=>{ if(perde(a)) son=i; });
+  H.forEach((a,i)=>{ if(perde(a)||i<son) return; // perdenin altındaki hedefler zaten erişilemez if(a.x<0||a.y<0||a.x>W||a.y>HH) return; const t=ust(a.x,a.y);
+    if(t!==i){ const b=H[t]; if(b&&!perde(b)&&b.w<W*0.6&&!(Math.abs(b.x-a.x)<6&&Math.abs(b.y-a.y)<6)) ortu.push(a.ad+' @'+Math.round(a.x)+','+Math.round(a.y)+' <- '+b.ad); return; }
+    acik++; if(Math.min(a.w,a.h)<40) kucuk.push(a.ad+' '+Math.round(a.w)+'x'+Math.round(a.h)+' @'+Math.round(a.x)+','+Math.round(a.y)); });
+  return {kucuk, ortu, acik, perde:H.filter(perde).length};
+}"""
+
+GIZLE = """(g_)=>{const d=document; Object.defineProperty(d,'hidden',{configurable:true,get:()=>g_}); Object.defineProperty(d,'visibilityState',{configurable:true,get:()=>g_?'hidden':'visible'}); d.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event(g_?'blur':'focus'))}"""
+
+DURUM = """()=>{const g=window.__game, m=g.scene.getScene('Map'), h=g.scene.getScene('Hud'), b=g.scene.getScene('Battle');
+  const harita=g.scene.isActive('Map'), savas=g.scene.isActive('Hud');
+  return {harita, savas, modal:harita?(m.modal?.length??0):0, kart:savas?!!h.infoCard?.active:false, menu:savas?!!b.menu:false,
+    duraklat:savas?!!h.duraklatKapat:false, sonuc:savas?!!h.sonucEkrani:false, modalOpen:savas?!!h.modalOpen:false}}"""
+
+def denetle_ek(pg, hata):
+    """Açık durumu yoklar; döner {sınıf: [bulgu]} (boş liste = geçti)."""
+    r = {'T4': [], 'T5': [], 'T6': [], 'T9': []}
+    h = pg.evaluate(HEDEF)
+    r['T4'] = ['küçük hedef ' + x for x in h['kucuk']][:6] + ['örtülü hedef ' + x for x in h['ortu']][:6]
+    acilis_sesi = pg.evaluate("()=>window.__ses.length")
+    d0 = pg.evaluate(DURUM)
+    pg.evaluate(GIZLE, True); pg.wait_for_timeout(400); pg.evaluate(GIZLE, False); pg.wait_for_timeout(900)
+    d1 = pg.evaluate(DURUM)
+    if d0['modal'] and not d1['modal']: r['T9'].append('arka plandan dönünce pencere kayboldu')
+    if d0['savas'] and not d0['sonuc'] and not d0['modalOpen'] and not d1['duraklat']: r['T9'].append('arka plana alınınca savaş duraklamadı')
+    r['T9'] += ['hata: ' + e for e in hata[:2]]
+    if d1['duraklat'] and not d0['duraklat']:
+        pg.evaluate("()=>window.geriTusu()"); pg.wait_for_timeout(600)
+    pg.evaluate("()=>{window.__ses.length=0}")
+    if not d0['sonuc']:
+        pg.evaluate("()=>window.geriTusu()"); pg.wait_for_timeout(900)
+        d2 = pg.evaluate(DURUM); h2 = pg.evaluate(HEDEF)
+        if d0['modal'] and d2['modal']: r['T5'].append('geri tuşu pencereyi kapatmadı')
+        if d2['harita'] and not d2['modal'] and h2['perde']: r['T5'].append('geri tuşundan sonra tam ekran perde geride kaldı')
+        if d0['kart'] and d2['kart'] and d2['duraklat']: r['T5'].append('geri tuşu bilgi kartını kapatmadan duraklat açtı')
+        if d2['harita'] is False and d2['savas'] and not h2['acik']: r['T5'].append('ekranda dokunulacak düğme yok (çıkışsız)')
+    if not h['acik'] and not h['perde']: r['T5'].append('dokunulacak hedef yok (çıkışsız)')
+    kapanis_sesi = pg.evaluate("()=>window.__ses.length")
+    if not acilis_sesi and not kapanis_sesi: r['T6'].append('açılışta ve kapanışta ses yok')
+    return r

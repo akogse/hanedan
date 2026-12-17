@@ -12049,9 +12049,15 @@ function belir(sc, list, ms = 140) {
     sc.tweens.add({ targets: o, alpha: 1, duration: ms, ease: "Sine.Out" });
   }
 }
+// pencerenin üstünde açılan katmanlar (rün seçimi, reklam): Android geri önce en üsttekini kapatır
+const USTKAT = [];
 function geriTusu() {
   let g = window.__game;
   if (!g) return;
+  while (USTKAT.length) {
+    let u = USTKAT.pop();
+    if (u.acik()) return void u.kapat();
+  }
   let h = g.scene.getScene("Hud"),
     harita = g.scene.getScene("Map");
   if (g.scene.isActive("Hud")) {
@@ -18605,6 +18611,7 @@ class _s extends Phaser.Scene {
       bg = Tt(this, 0.5, () => kap.destroy());
     (bg.setDepth(199), kap.add(pe(this, 0, 0, 1100, 560, m("run.sec"))), kap.add(this.add.zone(0, 0, 1100, 560).setInteractive()));
     kap.once("destroy", () => bg.destroy());
+    USTKAT.push({ acik: () => kap.active, kapat: () => kap.destroy() });
     liste.slice(0, 16).forEach((q, k) => {
       let x = -406 + (k % 8) * 116,
         y = -96 + Math.floor(k / 8) * 184;
@@ -27984,6 +27991,7 @@ function reklamIzle(e, yer) {
         if (bitti) return;
         ((bitti = !0), clearInterval(zm), kap.destroy(), ok && reklamSay(), coz(ok));
       };
+    USTKAT.push({ acik: () => !bitti && kap.active, kapat: () => kapat(!1) });
     let vz = F(e, 0, 262, 300, 90, m("reklam.vazgec"), () => kapat(!1), "stone");
     p.add(vz);
     // gerçek saatle sayar: sonuç ekranında sahne saati duraklatılmış olabilir
