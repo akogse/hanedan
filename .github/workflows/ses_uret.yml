@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       secim:
-        description: "deneme | sfx | muzik | hepsi | dosya adları (virgülle)"
+        description: "deneme | sfx | muzik | hepsi | dosya adları (virgülle) | tts | tts:dosya adları"
         default: "deneme"
       varyasyon:
         description: "her ses için örnek sayısı (müzik 1)"
