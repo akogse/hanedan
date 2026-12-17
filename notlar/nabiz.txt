@@ -1,1 +1,1 @@
-18:15 | inceleyen: N98 tam kalite geçidi eklendi | sıradaki: N97 → N98
+18:25 | inceleyen: N99 eksik doku (kullanıcı) | sıradaki: N97+N99 → N98

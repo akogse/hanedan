@@ -56,6 +56,9 @@ Kilitli şey kilitli görünür ama yanlış bilgi göstermez (kilitli kahramand
 Ekran görüntüsünde bozuk doku/hata gibi okunan efekt ret (yarı saydam, mor parlayan, iç içe geçmiş sprite'lar).
 Her ekranı durdurulmuş tek kare olarak da değerlendir: mağaza görüntüsü olsa utandırır mı?
 
+## P13 — Eksik doku
+Siyah kare + yeşil çapraz (Phaser eksik doku) EN AĞIR kusur: kullanıcı 2. bölümde öğretici kartında gördü. Her görselin gösterilmeden önce yüklendiği garanti edilir; test sıfır kayıtla, doğrusal oynanarak yapılır.
+
 ## P12 — Ritim
 Aynı sıradaki öğeler aynı yapıda: bir kartın altında etiket varsa hepsinde olur (Giriş Ödülü'nde yalnız 3 kartta etiket vardı).
 
