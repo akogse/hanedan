@@ -301,6 +301,7 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- BULGU (çalışan): giriş kahraman kartlarında süs ayracı unvanın üstünden geçiyordu, açıklama iç çerçeveye değiyordu. Düzeltildi. Açılış, Bilgi, kimlik, krallık adı, kahraman seçimi TR/EN kapı kurallarıyla tarandı: sıfır.
 - DURUM N98 (çalışan): kapı artık 44 ekran/durum × TR/EN (932x430) ve 'kesik yazı' kuralıyla sıfır bulgu. 844x390 tam turu da sıfır. Sonradan eklendi ve sıfır: perde kartı, üç mini oyun, emanet töreni. Kapıda olmayan: açılış/giriş sahneleri.
 - BULGU (çalışan): dal kulesi bilgi kartında açıklama '…' ile kesiliyordu; sonsuz sonucunda dalga sayısı kurdeleye biniyordu. Düzeltildi. Kapıya dolu çanta, kışla/dal kartı, konuşma, sonsuz sonucu eklendi.
 - BULGU (çalışan): kule bilgi kartında satırlar çerçeveden taşıyordu (Menzil kesiliyor, başlık-açıklama biniyor), demo reklam penceresinde yazı Vazgeç düğmesinin üstündeydi, rün seçimde seviye sayısı ada biniyordu. Üçü düzeltildi; kapıya eklendi, TR/EN 932x430 ve 844x390 sıfır.

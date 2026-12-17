@@ -12480,7 +12480,7 @@ class ms extends Phaser.Scene {
       }
       (d.add(
         this.add
-          .text(0, -50, m(o.nameKey), {
+          .text(0, -56, m(o.nameKey), {
             fontFamily: D,
             fontStyle: "700",
             fontSize: "39px",
@@ -12492,7 +12492,7 @@ class ms extends Phaser.Scene {
         ((v) => v.setScale(Math.min(1, (a - 70) / v.width)))(d.list[d.list.length - 1]),
         d.add(
           this.add
-            .text(0, 0, G(m(o.titleKey)), {
+            .text(0, -10, G(m(o.titleKey)), {
               fontFamily: D,
               fontStyle: "700",
               fontSize: "39px",
@@ -12504,9 +12504,9 @@ class ms extends Phaser.Scene {
         ((v) => v.setScale(Math.min(1, (a - 60) / v.width)))(d.list[d.list.length - 1]),
         // rol: kartın sağ üst köşesinde simge (unvanla aynı satıra sığmıyordu)
         ((rk) => rk && M(rk) && d.add(wt(C(this, a / 2 - 52, -i / 2 + 62, rk, 1), 58)))({ "hero.role.tank": "kh_rol_tank", "hero.role.ranged": "kh_rol_menzil", "hero.role.magic": "kh_rol_buyu", "hero.role.support": "kh_rol_destek" }[o.roleKey]),
-        d.add(cs(this, 0, 36, 220)),
+        d.add(cs(this, 0, 50, 220)), // ayraç unvanın altında (39px unvanın üstünden geçiyordu)
         // pasif sabit kutuda; altında iki büyü simgesi ve ilk büyünün adı (uzun açıklama kahraman ekranında)
-        d.add(kutu(this.add.text(0, 48, m(o.passiveKey), { ...z(31, "#eef1f8", "800"), align: "center", lineSpacing: 0 }).setOrigin(0.5, 0), a - 56, 176, 24)),
+        d.add(kutu(this.add.text(0, 62, m(o.passiveKey), { ...z(31, "#eef1f8", "800"), align: "center", lineSpacing: 0 }).setOrigin(0.5, 0), a - 84, 170, 24)),
         o.spells.forEach((sp, si) => {
           let bk = Ra[sp.id];
           M(bk) && d.add(wt(C(this, (si - 0.5) * 104, i / 2 - 68, bk, 1), 76));
