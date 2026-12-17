@@ -5159,6 +5159,12 @@ var $t = {
   "etk.iska": "Iska",
   "map.events": "Etkinlikler",
   "tk.baslik": "Takviyeler",
+  "tk.sandik.k": "+150 altın",
+  "tk.sur.k": "+5 kale canı",
+  "tk.bomba.k": "Tüm düşmanlara hasar",
+  "tk.haberci": "Haberci",
+  "tk.haberci.k": "Bir takviye bedava",
+  "tk.izle": "▶ İzle · Ücretsiz",
   "brf.oneri": "ÖNERİLEN",
   "yuk.ipucu": "İPUCU",
   "yuk.baglanti": "Bağlantı bekleniyor…",
@@ -6476,6 +6482,12 @@ var Ls = {
   "etk.iska": "Miss",
   "map.events": "Events",
   "tk.baslik": "Boosts",
+  "tk.sandik.k": "+150 gold",
+  "tk.sur.k": "+5 castle lives",
+  "tk.bomba.k": "Damages all foes",
+  "tk.haberci": "Herald",
+  "tk.haberci.k": "One boost free",
+  "tk.izle": "▶ Watch · Free",
   "brf.oneri": "SUGGESTED",
   "yuk.ipucu": "TIP",
   "yuk.baglanti": "Waiting for connection…",
@@ -17195,7 +17207,7 @@ class _s extends Phaser.Scene {
         }
       }
       let bUst = YY + YH / 2,
-        bAlt = PH / 2 - 244,
+        bAlt = PH / 2 - 286,
         topH = () => satir.reduce((a, q) => a + q.height + 2, -2),
         sigar = () => topH() <= bAlt - bUst;
       // "Takviyeler" başlığının üstüne taşan satır olmaz: sığmazsa önce meydan, sonra ezeli, en son ganimet odağı satırı düşer
@@ -17295,7 +17307,7 @@ class _s extends Phaser.Scene {
             let h2 = this.add.graphics();
             (h2.lineStyle(4, kizil ? 12088115 : 14200904, 1), h2.strokeCircle(x, y, R), t.add(h2));
           }
-          t.add(kutu(this.add.text(x, y + 72, ad, { ...z(24, KREM, "800"), align: "center", lineSpacing: -6 }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0), 184, 56, 21));
+          t.add(kutu(this.add.text(x, y + 80, ad, { ...z(24, KREM, "800"), align: "center", lineSpacing: -6 }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0), 184, 56, 21));
         },
         ezM = !e.gunluk && !e.sonsuz && ezeliBurada(e.id),
         bosslar = [...new Set([...e.waves.flatMap((q) => q.groups.filter((g) => g.boss).map((g) => g.enemy)), ...(ezM ? ["ezeli:" + ezM.tur] : [])])],
@@ -17412,11 +17424,21 @@ class _s extends Phaser.Scene {
           }));
         // seçili kahraman: adı ve komutan etkisi sütunda ortalı iki satır
         let hh = he[P().hero],
-          ay = KY + 166;
+          ay = KY + 180;
         d.add(sigdir(this.add.text(RC, ay, m(hh.nameKey), { fontFamily: D, fontStyle: "700", fontSize: "28px", color: "#f4dc90" }).setOrigin(0.5, 0).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0), RW));
-        let ps = m(hh.passiveKey),
-          pt = this.add.text(RC, ay + 38, ps, { ...z(28, KREM, "700"), align: "center", wordWrap: { width: RW - 20, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0);
-        (dulsuz(pt, RW - 20), d.add(pt));
+        // N71: tek satır rol; uzun açıklama dokununca açılan bilgi balonunda
+        let rl = sigdir(this.add.text(RC, ay + 44, m(hh.passiveKey + "K") + "  ⓘ", z(29, KREM, "700")).setOrigin(0.5, 0), RW - 20);
+        d.add(rl);
+        let balon = () => {
+          let b = this.add.container(RC, ay - 40),
+            yz = this.add.text(0, 0, m(hh.passiveKey), { ...z(29, KREM, "700"), align: "center", wordWrap: { width: RW - 110, useAdvancedWrap: !0 }, lineSpacing: 4 }).setOrigin(0.5),
+            BH = yz.height + 70,
+            ort = this.add.zone(-RC, -(ay - 40), PW, PH).setInteractive();
+          (b.add(ort), b.add(M("panel_kucuk") ? us(this, RW - 30, BH) : this.add.rectangle(0, 0, RW - 30, BH, 660528)), b.add(yz), d.add(b));
+          (V("ui_tik"), ort.on("pointerup", () => b.destroy()), b.setAlpha(0), this.tweens.add({ targets: b, alpha: 1, duration: 160 }));
+        };
+        let rz2 = this.add.zone(RC, ay + 36, RW, 100).setInteractive({ useHandCursor: !0 });
+        (rz2.on("pointerup", balon), d.add(rz2));
       };
       // altın toz zerreleri
       for (let k = 0; k < 16; k++) {
@@ -17428,7 +17450,7 @@ class _s extends Phaser.Scene {
       }
       // savaş düğmesi: kılıçlı kızıl plaka
       let BX = RC,
-        BY = PH / 2 - 92,
+        BY = PH / 2 - 112,
         sb;
       // takviyeler: düğmenin solunda üç madalyon + haberci (biri bedava). Seçilenler Savaşa Başla'da ödenir.
       let TY = PH / 2 - 128,
@@ -17441,49 +17463,47 @@ class _s extends Phaser.Scene {
         tkCiz = () => {
           tkC.removeAll(!0);
           let bd = bedavaHangi();
+          // N71: her takviye düğme gibi bir kart: simge, ad, etkisi ve bedeli; dokunma alanı kartın tamamı
+          let KW = 334, KH = 104,
+            yer = (i) => [LX + (i % 2 ? 1 : -1) * (KW / 2 + 3), 250 + (i > 1 ? KH + 2 : 0)],
+            kart = (i, sec, ikon, soluk, ad, etki, bedelIk, bedel, renk, bas) => {
+              let [x, y] = yer(i);
+              if (sec && M("z_isik")) tkC.add(this.add.image(x, y, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.75).setDisplaySize(KW * 1.15, KH * 1.9));
+              // zemin: yuvarlak simge yuvalı levha görseli; seçili kart parlar ve mühürlenir
+              if (M("konusma_kutusu")) tkC.add(this.add.image(x, y, "konusma_kutusu").setDisplaySize(KW, KH));
+              else tkC.add(this.add.rectangle(x, y, KW, KH, 660528).setStrokeStyle(3, 14200904));
+              if (M(ikon)) tkC.add(wt(C(this, x - KW / 2 + 48, y, ikon, 1), 56).setAlpha(soluk ? 0.35 : 1));
+              let tx = x - KW / 2 + 98, gen = KW - 120;
+              tkC.add(sigdir(this.add.text(tx, y - 20, ad, z(22, "#f4dc90", "900")).setOrigin(0, 0.5), gen));
+              tkC.add(sigdir(this.add.text(tx, y, etki, z(21, "#e9e1cc", "700")).setOrigin(0, 0.5), gen));
+              let bx = tx;
+              if (bedelIk && M(bedelIk)) (tkC.add(wt(C(this, tx + 10, y + 20, bedelIk, 1), 20)), (bx = tx + 32));
+              tkC.add(sigdir(this.add.text(bx, y + 20, bedel, z(21, renk, "900")).setOrigin(0, 0.5), gen - 30));
+              if (sec) tkC.add(muhur(this, x - KW / 2 + 72, y - KH / 2 + 24, 15));
+              let zn = this.add.zone(x, y, KW, KH + 4).setInteractive({ useHandCursor: !0 });
+              (zn.on("pointerup", bas), tkC.add(zn));
+            };
           ["sandik", "sur", "bomba"].forEach((k, i) => {
-            let x = LX + (i - 1.5) * 158,
-              y = TY,
-              d = TAKVIYE[k],
+            let d = TAKVIYE[k],
               sec = tkSec.includes(k),
               yasak = k === "sur" && this.secMod === "demir",
-              g = this.add.graphics();
-            (g.fillStyle(0, 0.5), g.fillCircle(x, y + 4, 44), g.fillStyle(sec ? 3812898 : 1315860, 1), g.fillCircle(x, y, 42), g.lineStyle(sec ? 5 : 3, sec ? 16766080 : 9069604, 1), g.strokeCircle(x, y, 42), tkC.add(g));
-            if (sec && M("z_isik")) tkC.addAt(this.add.image(x, y, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.5).setScale(140 / this.textures.get("z_isik").getSourceImage().width), 0);
-            if (M(d.ikon)) tkC.add(wt(C(this, x, y, d.ikon, 1), 74).setAlpha(yasak ? 0.35 : 1));
-            if (sec) tkC.add(muhur(this, x + 32, y - 32, 17));
-            let st = P().tkStok?.[k] ?? 0,
-              yz = bd === k ? m("tk.hediye") : st > 0 ? m("tk.stok", { n: st }) : bedelYaz(d.bedel).toLocaleString(Ue());
-            M(d.bedel.treasure ? "ikon_hazine" : "ikon_elmas") && bd !== k && !(st > 0) && tkC.add(wt(C(this, x - 30, y + 62, d.bedel.treasure ? "ikon_hazine" : "ikon_elmas", 1), 28));
-            tkC.add(this.add.text(x + (bd === k || st > 0 ? 0 : 12), y + 62, yz, { ...z(24, bd === k || st > 0 ? "#ffe6a0" : d.bedel.treasure ? "#f4dc90" : "#9fd0ff", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5));
-            let zn = this.add.zone(x, y + 10, 140, 130).setInteractive({ useHandCursor: !0 });
-            (zn.on("pointerup", () => {
-              if (yasak) return this.toast(m("tk.demirYok"));
-              (V("ui_tik"), sec ? tkSec.splice(tkSec.indexOf(k), 1) : (tkSec.push(k), this.toast(m("tk." + k) + ": " + m("tk." + k + ".d"))), tkCiz());
-            }),
-              tkC.add(zn));
+              st = P().tkStok?.[k] ?? 0,
+              hediye = bd === k || st > 0;
+            kart(i, sec, d.ikon, yasak, m("tk." + k), m("tk." + k + ".k"),
+              hediye ? null : d.bedel.treasure ? "ikon_hazine" : "ikon_elmas",
+              bd === k ? m("tk.hediye") : st > 0 ? m("tk.stok", { n: st }) : bedelYaz(d.bedel).toLocaleString(Ue()),
+              hediye ? "#ffe6a0" : d.bedel.treasure ? "#f4dc90" : "#9fd0ff",
+              () => {
+                if (yasak) return this.toast(m("tk.demirYok"));
+                (V("ui_tik"), sec ? tkSec.splice(tkSec.indexOf(k), 1) : (tkSec.push(k), this.toast(m("tk." + k) + ": " + m("tk." + k + ".d"))), tkCiz());
+              });
           });
-          // haberci: bir takviye bedava
-          let hx = LX + 1.5 * 158,
-            hy = TY,
-            hg = this.add.graphics();
-          // haberci (ödüllü reklam): diğer takviyelerle aynı madalyon; izlenmeden önce "Ödülü Al" ve oynat rozeti, sonra altın ışık ve mühür
-          if (tkBedava && M("z_isik")) tkC.add(this.add.image(hx, hy, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.55).setScale(150 / this.textures.get("z_isik").getSourceImage().width));
-          (hg.fillStyle(0, 0.5), hg.fillCircle(hx, hy + 4, 44), hg.fillStyle(tkBedava ? 3812898 : 1315860, 1), hg.fillCircle(hx, hy, 42), hg.lineStyle(tkBedava ? 5 : 3, tkBedava ? 16766080 : 9069604, 1), hg.strokeCircle(hx, hy, 42), tkC.add(hg));
-          M("haberci_mektup") && tkC.add(wt(C(this, hx, hy, "haberci_mektup", 1), 70));
-          if (tkBedava) tkC.add(muhur(this, hx + 32, hy - 32, 17));
-          else {
-            let pb = this.add.graphics();
-            (pb.fillStyle(9116186, 1), pb.fillCircle(hx + 32, hy + 30, 16), pb.lineStyle(2, 16766080, 1), pb.strokeCircle(hx + 32, hy + 30, 16), pb.fillStyle(16774368, 1), pb.fillTriangle(hx + 27, hy + 22, hx + 27, hy + 38, hx + 40, hy + 30), tkC.add(pb));
-          }
-          tkC.add(this.add.text(hx, hy + 62, m(tkBedava ? "tk.hediyeHazir" : "tk.odulAl"), { ...z(24, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5));
-          let hz = this.add.zone(hx, hy + 10, 140, 130).setInteractive({ useHandCursor: !0 });
-          (hz.on("pointerup", async () => {
+          // haberci (ödüllü reklam): dördüncü kart; bir takviyeyi bedava yapar
+          kart(3, tkBedava, "haberci_mektup", !1, m("tk.haberci"), m("tk.haberci.k"), null, m(tkBedava ? "tk.hediyeHazir" : "tk.izle"), "#ffe6a0", async () => {
             if (tkBedava) return this.toast(m("tk.bedavaHazir"));
             V("ui_tik");
             if (await reklamIzle(this, "takviye")) ((tkBedava = !0), tkSec.length || this.toast(m("tk.bedavaSec")), tkCiz());
-          }),
-            tkC.add(hz));
+          });
         },
         tkOde = () => {
           // seçilen takviyelerin bedeli; önce stok (giriş takviminden), yetmezse savaş başlamaz
@@ -17506,7 +17526,7 @@ class _s extends Phaser.Scene {
           (V("click", { volume: 0.7 }), this.scene.start("Battle", { stageId: e.id, mod: this.secMod ?? "normal", gunluk: e.gunluk ?? null, etk: e.etk ?? null, kurallar: e.kurallar ?? null, takviye: tk }));
           return !0;
         };
-      ((this.tkYenile = tkCiz), e.sonsuz || (baslik(LX, TY - 80, m("tk.baslik"), 0, !0), tkCiz()));
+      ((this.tkYenile = tkCiz), e.sonsuz || (baslik(LX, 178, m("tk.baslik"), 0, !0), tkCiz()));
       if (M("brf_dugme_savas")) {
         sb = this.add.container(BX, BY);
         let bim = this.add.image(0, 0, "brf_dugme_savas");
