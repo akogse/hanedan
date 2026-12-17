@@ -1,1 +1,2 @@
 19:00 | inceleyen: N101 DUR, tek birleşik tarama | sıradaki: N101
+17.12 19:09 | bitti: N100 (pencere titremesi, hata-duzeltme) | sıradaki: N101 birleşik tarama (kare_izci, kapsam.md), açık maddeler listesi
