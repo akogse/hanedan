@@ -11852,7 +11852,7 @@ function savasDugmesi(e, x, y, gen, yazi, cb) {
   let y0 = (0.537 - 0.5) * im.displayHeight,
     t = e.add.text(0, y0, G(yazi), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: "#fff1c8" }).setOrigin(0.5).setLetterSpacing(3).setShadow(0, 3, "#2a0505", 6, !0, !0);
   if (t.width > gen * 0.68) t.setScale((gen * 0.68) / t.width);
-  let z0 = e.add.zone(0, y0, gen * 0.8, im.displayHeight * 0.55).setInteractive({ useHandCursor: !0 });
+  let z0 = e.add.zone(0, y0, gen * 0.92, Math.max(116, im.displayHeight * 0.7)).setInteractive({ useHandCursor: !0 });
   (z0.on("pointerdown", () => im.setTint(14737632)), z0.on("pointerout", () => im.clearTint()), z0.on("pointerup", () => (im.clearTint(), V("click", { volume: 0.7 }), cb())));
   return (c.add([im, t, z0]), c);
 }
@@ -17994,7 +17994,7 @@ class _s extends Phaser.Scene {
           (b.add(ort), b.add(balon(this, RW - 30, BH)), b.add(yz), d.add(b));
           (V("ui_tik"), ort.on("pointerup", () => b.destroy()), b.setAlpha(0), this.tweens.add({ targets: b, alpha: 1, duration: 160 }));
         };
-        let rz2 = this.add.zone(RC, ay + 36, RW, 100).setInteractive({ useHandCursor: !0 });
+        let rz2 = this.add.zone(RC, ay + 36, RW, 118).setInteractive({ useHandCursor: !0 });
         (rz2.on("pointerup", acBalon), d.add(rz2));
       };
       // altın toz zerreleri

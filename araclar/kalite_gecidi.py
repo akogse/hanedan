@@ -230,7 +230,7 @@ def main():
                     for v in ihl: say[v['tur']] = say.get(v['tur'], 0) + 1
                     print(dil, boy, ad, say, 'kucuk', len(kucuk), 'cizim', len(cizim), flush=True)
                     if EK:
-                        try: sonuc[ad]['ek'] = E.denetle_ek(pg, hata)
+                        try: sonuc[ad]['ek'] = E.denetle_ek(pg, hata, ad)
                         except Exception as e: sonuc[ad]['ek'] = {'hata': str(e)[:200]}
                         print(dil, ad, 'EK', {k: v for k, v in sonuc[ad]['ek'].items() if v}, flush=True); hata.clear()
                 def ac_harita():
@@ -253,8 +253,11 @@ def main():
                         if js: pg.evaluate(f"()=>{{const h={H}, b={B}; {js}}}")
                         cek(ad, bek)
                     except Exception as e: print(dil, boy, ad, 'ACILMADI', str(e)[:120], flush=True); sonuc[ad] = {'acilmadi': str(e)[:200]}
+                if SEC:  # kısmi koşu tam turun sonuçlarını ezmesin: üstüne işlenir
+                    try: sonuc = {**json.load(open(os.path.join(klasor, 'ihlaller.json'), encoding='utf-8')), **sonuc}
+                    except Exception: pass
                 json.dump(sonuc, open(os.path.join(klasor, 'ihlaller.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-                toplam[f'{dil}_{boy}'] = sum(len(v.get('ihlal', [])) for v in sonuc.values())
+                toplam[f'{dil}_{boy}'] = sum(len(v.get('ihlal', [])) for k, v in sonuc.items() if not SEC or k in SEC)
                 ctx.close()
         br.close()
     srv.shutdown()

@@ -19,3 +19,8 @@ Kaynak: 17 Aralık, N89 ekran kontrolleri (bilgisayarda headless Chrome; iPhone'
 - Paket 10 · ÖNERİ (çalışan, 17 Ara): kapat (✕), sayfa okları, Kızıl Ay (☾) işareti | şu an: yazı karakteri / oynat simgesi | öneri: yuvarlak kapat-çarpı ve ok görseli, hilal simgesi | tür: görsel | etki: orta
 - Paket 10 · ÖNERİ (çalışan, 17 Ara): Geliştir ekranı yetenek ağacı daire ve çizgileri, "+" boş yuvalar | şu an: kodla çizili (P1) | öneri: düğüm ve bağ görselleri | tür: görsel | etki: yüksek
 - ÖNERİ (çalışan, 17.12): Giriş Ödülü (Paket 10) | şu an: mevcut onay simgesi, z_isik ve sesler | öneri: `alindi_muhru`, `bugun_isik` (ADD), `muhur_basma` animasyonu; Paket 10 ses: kart açılışı, mühür basma, simge uçuşu, sayaç | tür: görsel/animasyon/ses | etki: orta
+
+## N110 ek denetiminden (uygulanmadı)
+- Yeni düşman kartı ve savaş konuşması açılırken ses yok: kısa bir açılış sesi (kart çevirme / parşömen) eklenebilir.
+- Rün sekmesinde yuva dokunma alanları ~32 px (önerilen 44): yuva aralığı açılacak yerleşim gerekiyor.
+- Emanet sekmesinde iki dokunma alanı üst üste.

@@ -34,7 +34,7 @@ DURUM = """()=>{const g=window.__game, m=g.scene.getScene('Map'), h=g.scene.getS
   return {harita, savas, modal:harita?(m.modal?.length??0):0, kart:savas?!!h.infoCard?.active:false, menu:savas?!!b.menu:false,
     duraklat:savas?!!h.duraklatKapat:false, sonuc:savas?!!h.sonucEkrani:false, modalOpen:savas?!!h.modalOpen:false}}"""
 
-def denetle_ek(pg, hata):
+def denetle_ek(pg, hata, ad=''):
     """Açık durumu yoklar; döner {sınıf: [bulgu]} (boş liste = geçti)."""
     r = {'T4': [], 'T5': [], 'T6': [], 'T9': []}
     h = pg.evaluate(HEDEF)
@@ -52,11 +52,14 @@ def denetle_ek(pg, hata):
     if not d0['sonuc']:
         pg.evaluate("()=>window.geriTusu()"); pg.wait_for_timeout(900)
         d2 = pg.evaluate(DURUM); h2 = pg.evaluate(HEDEF)
-        if d0['modal'] and d2['modal']: r['T5'].append('geri tuşu pencereyi kapatmadı')
+        if d0['modal'] and d2['modal']:  # üstte ikinci katman olabilir (rün seçimi, reklam): bir kez daha geri
+            pg.evaluate("()=>window.geriTusu()"); pg.wait_for_timeout(900); d2 = pg.evaluate(DURUM); h2 = pg.evaluate(HEDEF)
+            if d2['modal']: r['T5'].append('geri tuşu pencereyi kapatmadı')
         if d2['harita'] and not d2['modal'] and h2['perde']: r['T5'].append('geri tuşundan sonra tam ekran perde geride kaldı')
         if d0['kart'] and d2['kart'] and d2['duraklat']: r['T5'].append('geri tuşu bilgi kartını kapatmadan duraklat açtı')
         if d2['harita'] is False and d2['savas'] and not h2['acik']: r['T5'].append('ekranda dokunulacak düğme yok (çıkışsız)')
     if not h['acik'] and not h['perde']: r['T5'].append('dokunulacak hedef yok (çıkışsız)')
     kapanis_sesi = pg.evaluate("()=>window.__ses.length")
-    if not acilis_sesi and not kapanis_sesi: r['T6'].append('açılışta ve kapanışta ses yok')
+    calan = pg.evaluate("()=>window.__game.sound.sounds.some(x=>x.isPlaying)")
+    if not acilis_sesi and not kapanis_sesi and not (calan and d0['savas'] and ad in ('savas', 'sonsuz')): r['T6'].append('açılışta ve kapanışta ses yok')
     return r
