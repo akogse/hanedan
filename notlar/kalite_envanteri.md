@@ -59,7 +59,7 @@ Hepsi şeffaf PNG/WebP (aksi yazılmadıysa), yazısız, mevcut lacivert-altın 
 | 33 | `harita_zemin_parsomen` | 512x512, döşenebilir | Kodla üretilen parşömen zemini (dosyası yok; çim ve yolun dosyası var) | Ek yeri görünmemeli | kitap sayfası |
 | 34 | `seviye_atlama_00..07` | 8 kare, 512x512 | Zaferde kahraman portresinin arkasında (D) | Ortası boş, yumuşak kenar | zafer ışıkları |
 | 35 | `kilit_acilis_00..09` | 10 kare, 256x256 | Haritada yeni düğme/özellik açılırken (D) | Kilit kırılır, altın parçacık | `ui` kilit simgesi |
-| 36 | Son söz (32. bölüm sonrası) | Oyunda ayrı epilog/jenerik sahnesi yok, yalnız 3 satırlık konuşma. İstek: `son_sahne`, tahtın arkasında buzun altına inen kapı, tek görsel 2532×1170 | görsel | görsel | görsel |
+| 36 | `son_sahne` | 2532x1170 | 32. bölüm sonu konuşmasının arkasında (ayrı epilog sahnesi yok) | Tahtın arkasında buzun altına inen kapı; alt üçte bir yazıya uygun sade | zafer ve perde kartları |
 
 ## C. Kodla çizilen, görünür ama görüntüde kusur seçilmeyen öğeler (kural 5 gereği karar bekliyor)
 
