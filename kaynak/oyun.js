@@ -4427,6 +4427,8 @@ var $t = {
   "tower.archer.role": "Tek hedef, kritik vuruş",
   "tower.barracks": "Kışla",
   "tower.barracks.role": "Yolu tutan askerler",
+  "hud.kur": "Kur",
+  "hud.yukselt": "Yükselt",
   "tower.fire": "Ejder Ocağı",
   "tower.fire.role": "Alan hasarı ve yanma",
   "tower.frost": "Ayaz Kulesi",
@@ -5750,6 +5752,8 @@ var Ls = {
   "tower.archer.role": "Single target, critical hits",
   "tower.barracks": "Barracks",
   "tower.barracks.role": "Soldiers hold the road",
+  "hud.kur": "Build",
+  "hud.yukselt": "Upgrade",
   "tower.fire": "Dragon Forge",
   "tower.fire.role": "Area damage and burning",
   "tower.frost": "Frost Tower",
@@ -21799,8 +21803,8 @@ class Zt {
         // fiyat plakası: altın sikke + sayı
         let py = u + Pe + 12;
         ((p.pill = e.add.image(h, py, "z_fiyat_plakasi").setDisplaySize(156, 52)), n.add(p.pill));
-        if (M("ikon_altin")) ((p.sikke = wt(C(e, h - 44, py, "ikon_altin", 1), 34)), n.add(p.sikke));
-        ((p.text = e.add.text(h + 14, py, l.label, z(33, "#f4dc90", "900")).setOrigin(0.5).setShadow(0, 2, "#000", 3, !1, !0)), n.add(p.text));
+        if (M("ikon_altin") && /^\d/.test(l.label)) ((p.sikke = wt(C(e, h - 44, py, "ikon_altin", 1), 34)), n.add(p.sikke));
+        ((p.text = e.add.text(/^\d/.test(l.label) ? h + 14 : h, py, l.label, z(33, "#f4dc90", "900")).setOrigin(0.5).setShadow(0, 2, "#000", 3, !1, !0)), n.add(p.text));
       } else if (l.label)
         ((p.pill = e.add
           .rectangle(h, u + 68, Math.max(84, l.label.length * 24 + 30), 48, 858168)
@@ -23484,7 +23488,7 @@ class Rs extends Phaser.Scene {
               "ikon_kilit"),
           iconScale: d ? 1.4 : 0.36,
           angle: i[o],
-          label: String(l),
+          label: d ? m("hud.kur") : String(l),
           enabled: this.gold >= l,
           cost: l,
           selected: d,
@@ -23520,7 +23524,7 @@ class Rs extends Phaser.Scene {
         icon: t ? "ikon_tamam" : "ikon_yukselt",
         iconScale: t ? 1.4 : 1,
         angle: -90,
-        label: String(r),
+        label: t ? m("hud.yukselt") : String(r),
         enabled: this.gold >= r,
         cost: r,
         selected: t,
@@ -25751,8 +25755,67 @@ class Os extends Phaser.Scene {
       r = Ot(sc.x, sc.y);
     return r.y > w * 0.5;
   }
+  // N72-3: kule/kışla bilgisi dokunulan halkanın hemen yanında (ekranın en altında değil)
+  yanKart(e, t, s) {
+    let M0 = this.b.menu;
+    if (!M0?.buttons?.length) return !1;
+    let a = oe[e],
+      i = t > 0 ? a.levels[t - 1] : null,
+      r = s > 0 ? a.levels[s - 1] : null,
+      n = r ?? i,
+      y = (k, v) => !!i && !!r && JSON.stringify(k) !== JSON.stringify(v),
+      _ = (k) => m(k <= 0.85 ? "speed.vfast" : k <= 1.3 ? "speed.fast" : k <= 2.15 ? "speed.medium" : "speed.slow"),
+      g = (k) => m(k < 260 ? "reach.short" : k < 300 ? "reach.medium" : k < 330 ? "reach.long" : "reach.vlong"),
+      p = [];
+    if (n.soldiers)
+      p.push([m("hud.soldiers"), "3 × " + n.soldiers.hp, y(i?.soldiers?.hp, r?.soldiers?.hp)],
+        [m("hud.damage"), n.soldiers.damage[0] + "–" + n.soldiers.damage[1], y(i?.soldiers?.damage, r?.soldiers?.damage)],
+        [m("strip.armor"), yuzdeYaz(Math.round(n.soldiers.armor * 100)), y(i?.soldiers?.armor, r?.soldiers?.armor)]);
+    else if (n.income) p.push([m("hud.income"), "+" + n.income + " / " + n.interval + " " + saniyeK(), y(i?.income, r?.income)]);
+    else if (n.buff) p.push([m("hud.buff"), "+" + yuzdeYaz(Math.round(n.buff * 100)), y(i?.buff, r?.buff)]);
+    else
+      p.push([m("hud.damage"), n.damage[0] + "–" + n.damage[1], y(i?.damage, r?.damage)],
+        [m("hud.rate"), _(n.rate), y(_(i?.rate ?? 0), _(r?.rate ?? 0))],
+        [m("hud.range"), g(n.range), y(g(i?.range ?? 0), g(r?.range ?? 0))]);
+    p.push([m("hud.target"), m("target." + a.target), !1]);
+    // halkanın ekrandaki sınırları
+    let k = q / this.b.cameras.main.zoom,
+      pts = M0.buttons.map((b) => {
+        let c = this.b.worldToScreen(M0.container.x + b.x * k, M0.container.y + b.y * k);
+        return Ot(c.x, c.y);
+      }),
+      o0 = this.b.worldToScreen(M0.container.x, M0.container.y),
+      o1 = Ot(o0.x, o0.y),
+      sol = Math.min(o1.x - 100, ...pts.map((c) => c.x - 110)),
+      sag = Math.max(o1.x + 100, ...pts.map((c) => c.x + 110)),
+      W = 470,
+      H = 150 + p.length * 46,
+      sagda = O - sag - 40 >= W,
+      solda = sol - 40 >= W;
+    if (!sagda && !solda) return !1;
+    let x = sagda && (!solda || o1.x < O / 2) ? sag + 20 + W / 2 : sol - 20 - W / 2,
+      yy = Phaser.Math.Clamp(o1.y, 160 + H / 2, w - 250 - H / 2),
+      o = this.add.container(x, yy).setDepth(300);
+    if (M("panel_kucuk")) o.add(us(this, W + 16, H + 16));
+    else o.add(this.add.rectangle(0, 0, W, H, 660528, 0.95).setStrokeStyle(3, 14200904));
+    let X = -W / 2 + 36,
+      gen = W - 72,
+      Y = -H / 2 + 24;
+    o.add(sigdir(this.add.text(X, Y, m(a.nameKey) + " · " + m("hud.level", { n: s || t }) + (r && t > 0 ? "  ▲" : ""), z(32, "#f4dc90", "900")), gen));
+    o.add(sigdir(this.add.text(X, Y + 44, m(a.roleKey), z(26, "#e9e1cc", "700")), gen));
+    p.forEach(([ad, v, art], J) => {
+      let ry = Y + 92 + J * 46;
+      o.add(sigdir(this.add.text(X, ry + 4, ad, z(24, "#b9c2d6", "800")), 160));
+      o.add(sigdir(this.add.text(W / 2 - 36, ry, v + (art ? " ▲" : ""), z(30, art ? "#9fe08a" : "#ece2c8", "900")).setOrigin(1, 0), gen - 170));
+    });
+    o.setAlpha(0).setScale(0.94);
+    this.tweens.add({ targets: o, alpha: 1, scale: 1, duration: 160, ease: "Back.Out" });
+    this.strip = o;
+    return !0;
+  }
   showStrip(e, t, s) {
     this.hideStrip();
+    if (this.yanKart(e, t, s)) return;
     let ust = this.stripUst(),
       Y = ust ? 230 : w - 96;
     let a = oe[e],
