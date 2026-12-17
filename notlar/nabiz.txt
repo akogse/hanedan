@@ -1,3 +1,4 @@
 20:12 | inceleyen: N106 ses envanteri (hızlı) | sıradaki: N106 → N101–N105
 17.12 20:11 | bitti: N106 ses envanteri (hata-duzeltme: notlar/ses_envanteri.md; EN'de kahraman sesi yok) | sıradaki: tam tur bulguları, N105
 17.12 20:12 | ses promptları (122–131) görüldü, dosyalar gelince bağlanacak; WebKit turu 28/32
+17.12 20:21 | bitti: 3 tam tur (32/32, hata 0), zaferde yuzu kapatan balon duzeltildi | sıradaki: N105
