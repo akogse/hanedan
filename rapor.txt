@@ -1,0 +1,13 @@
+başlangıç kredisi: (28108, 33500, 'starter')
+kitaplıktaki sesler: adam - dominant, firm, aldric, alice - clear, engaging educator, bella - professional, bright, warm, bill - wise, mature, balanced, brian - deep, resonant and comforting, callum - husky trickster, charlie - deep, confident, energetic, chris - charming, down-to-earth, daniel - steady broadcaster, eric - smooth, trustworthy, george - warm, captivating storyteller, harry - fierce warrior, jessica - playful, bright, warm, laura - enthusiast, quirky attitude, liam - energetic, social media creator, lily - velvety actress, matilda - knowledgable, professional, river - relaxed, neutral, informative, roger - laid-back, casual, resonant, sarah - mature, reassuring, confident, sarya, thorgar, velmora, will - relaxed optimist
+tamam cikti/ses_kahraman_thorgar_secim_2_en__v1.mp3
+tamam cikti/ses_kahraman_thorgar_secim_2_en__v2.mp3
+tamam cikti/ses_kahraman_thorgar_emir_en__v1.mp3
+tamam cikti/ses_kahraman_thorgar_emir_en__v2.mp3
+tamam cikti/ses_kahraman_thorgar_emir_2_en__v1.mp3
+tamam cikti/ses_kahraman_thorgar_emir_2_en__v2.mp3
+tamam cikti/ses_kahraman_thorgar_buyu_en__v1.mp3
+tamam cikti/ses_kahraman_thorgar_buyu_en__v2.mp3
+tamam cikti/ses_kahraman_thorgar_zafer_en__v1.mp3
+tamam cikti/ses_kahraman_thorgar_zafer_en__v2.mp3
+bitiş kredisi: (28108, 33500, 'starter')
