@@ -10900,6 +10900,20 @@ function sayfaIste(e, t, s) {
   if (s) e.load.once("complete", bek.length ? () => sayfaIste(e, t, s) : s);
   e.load.isLoading() || e.load.start();
 }
+// N99: dokuyu gösteren kod önce yüklendiğinden emin olur (yedek görsel yok, siyah __MISSING karesi asla)
+function dokuHazir(sahne, anahtarlar) {
+  return new Promise((bitti) => sayfaIste(sahne, anahtarlar.filter((k) => k && M(k)), bitti));
+}
+// kalıcı denetim: eksik dokuya her başvuru kaydedilir (oyuncuya gösterilmez; testler window.__eksikDoku'ya bakar)
+{
+  let P0 = Phaser.Textures.TextureManager.prototype,
+    g0 = P0.get;
+  P0.get = function (k) {
+    let r = g0.call(this, k);
+    if (typeof k === "string" && k && k !== "__MISSING" && r.key === "__MISSING") (window.__eksikDoku ??= []).push(k);
+    return r;
+  };
+}
 function sayfaBirak(e, t) {
   let s = new Set(t.filter((a) => e.textures.exists(a)));
   if (!s.size) return;
@@ -11183,7 +11197,17 @@ function Yt(e) {
   return M(e) ? e : e + "_govde";
 }
 function C(e, t, s, a, i = 1) {
-  return de(e.add.image(t, s, a), a, i);
+  if (!M(a) || e.textures.exists(a)) return de(e.add.image(t, s, a), a, i);
+  // güvenlik ağı: doku henüz gelmediyse görsel saklı durur, gelince aynı ölçüyle görünür
+  let o = e.add.image(t, s, "__DEFAULT").setVisible(!1);
+  sayfaIste(e, [a], () => {
+    if (!o.active || !e.textures.exists(a)) return;
+    o.setTexture(a);
+    de(o, a, i);
+    o.__boy && wt(o, o.__boy);
+    o.setVisible(!0);
+  });
+  return o;
 }
 // gri ve sönük gösterim (kilitli öğeler): WebGL'de renk matrisiyle gerçek gri, değilse gri boya
 function griYap(o, parlak = 0.6) {
@@ -11194,6 +11218,7 @@ function griYap(o, parlak = 0.6) {
   return o;
 }
 function wt(e, t) {
+  e.__boy = t;
   return (e.setScale(e.scaleX * (t / Math.max(e.displayWidth, e.displayHeight, 1))), e);
 }
 // Capacitor kabuğunda mı (iOS/Android uygulaması)?
@@ -11876,7 +11901,7 @@ function yd(e, t, s, a, i, r) {
   let n = e.add.container(t, s),
     o = e.add.circle(0, 4, a, 0, 0.45),
     l = M("ui_dugme_yuvarlak") ? e.add.image(0, 0, "ui_dugme_yuvarlak").setDisplaySize(a * 2.3, a * 2.3) : e.add.circle(0, 0, a, 660528, 0.96).setStrokeStyle(Math.max(3, a * 0.09), 14200904, 1),
-    d = i === "‹" || i === "›" ? (e.add.image(i === "‹" ? -a * 0.06 : a * 0.06, 0, "ikon_oynat").setDisplaySize(a * 0.9, a * 1.05).setFlipX(i === "‹")) : e.add.text(0, -a * 0.06, i, { fontFamily: "Georgia, serif", fontStyle: "700", fontSize: Math.round(a * 1.1) + "px", color: "#f4dc90" }).setOrigin(0.5);
+    d = i === "✕" && M("dugme_kapat") ? (l.setVisible?.(!1), e.add.image(0, 0, "dugme_kapat").setDisplaySize(a * 2.3, a * 2.3)) : i === "‹" || i === "›" ? (e.add.image(i === "‹" ? -a * 0.06 : a * 0.06, 0, "ikon_oynat").setDisplaySize(a * 0.9, a * 1.05).setFlipX(i === "‹")) : e.add.text(0, -a * 0.06, i, { fontFamily: "Georgia, serif", fontStyle: "700", fontSize: Math.round(a * 1.1) + "px", color: "#f4dc90" }).setOrigin(0.5);
   n.add([o, l, d]);
   let h = e.add.zone(0, 0, Math.max(a * 2.2, 120), Math.max(a * 2.2, 120)).setInteractive({ useHandCursor: !0 });
   return (
@@ -17392,8 +17417,11 @@ class _s extends Phaser.Scene {
         sigar = () => topH() <= bAlt - bUst;
       // "Takviyeler" başlığının üstüne taşan satır olmaz: sığmazsa önce meydan, sonra ezeli, en son ganimet odağı satırı düşer
       for (let q of [...satir].filter((q) => q.meyS || q.ezS || q.odS)) if (!sigar()) (q.destroy(), satir.splice(satir.indexOf(q), 1));
-      let yk = (bUst + bAlt) / 2 - topH() / 2;
-      for (let q of satir) (q.setY(yk), (yk += q.height + 6));
+      // kalanlar (olay, hava) yine sığmıyorsa hepsi aynı oranda küçülür: şeride binmez, bilgi düşmez
+      let oran = Math.min(1, (bAlt - bUst) / (topH() + 4 * satir.length));
+      oran < 1 && satir.forEach((q) => q.setScale(q.scaleX * oran));
+      let yk = (bUst + bAlt) / 2 - satir.reduce((a, q) => a + q.displayHeight + 4, -4) / 2;
+      for (let q of satir) (q.setY(yk), (yk += q.displayHeight + 4));
       let b0 = bUst;
       t.add(satir);
       if (e.hava && satir.some((q) => q.havaS)) {
@@ -18503,8 +18531,9 @@ class _s extends Phaser.Scene {
               tx = cx - CW / 2 + 140,
               TW = CW - 168,
               acik = basarimVar(k);
-            let zg = this.add.graphics();
-            (zg.fillStyle(0, acik ? 0.28 : 0.4), zg.fillRoundedRect(cx - CW / 2 + 8, cy - RH / 2 + 8, CW - 16, RH - 16, 14), zg.lineStyle(2, acik ? 14200904 : 4737096, acik ? 0.8 : 0.6), zg.strokeRoundedRect(cx - CW / 2 + 8, cy - RH / 2 + 8, CW - 16, RH - 16, 14), ic.add(zg));
+            let zg = this.add.nineslice(cx, cy, "z_fiyat_plakasi", void 0, CW - 16, RH - 14, 40, 40, 28, 28);
+            acik || zg.setTint(0x8f96a8);
+            ic.add(zg);
             if (acik && M("z_isik")) {
               let isk = this.add.image(x, cy, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.35);
               (isk.setScale(130 / isk.width), ic.add(isk));
@@ -18516,13 +18545,13 @@ class _s extends Phaser.Scene {
               ALT = cy + RH / 2 - 18,
               bt0 = sigdir(this.add.text(tx, UST - 2, m("feat." + k), { fontFamily: D, fontStyle: "700", fontSize: "25px", color: acik ? "#f4dc90" : "#c9c2ae" }).setOrigin(0, 0), acik ? TW - 40 : TW),
               // açıklamalar her kartta aynı boyda (kart kart farklı küçülme ahengi bozuyordu)
-              ac = this.add.text(tx, UST + 31, m("feat." + k + ".d"), { ...z(23, acik ? "#e2dac6" : "#c3bba6", "700"), lineSpacing: -7, wordWrap: { width: TW, useAdvancedWrap: !0 } }).setOrigin(0, 0);
+              ac = this.add.text(tx, UST + 28, m("feat." + k + ".d"), { ...z(23, acik ? "#e2dac6" : "#c3bba6", "700"), lineSpacing: -7, wordWrap: { width: TW, useAdvancedWrap: !0 } }).setOrigin(0, 0);
             ic.add([bt0, ac]);
             // kazanılan: kartın sağ üst köşesinde mühür (açıklamanın üstüne binen uzun yazı yerine)
             if (acik) ic.add(muhur(this, cx + CW / 2 - 34, cy - RH / 2 + 32, 18));
             else if (ilerle) {
               let [a, b] = ilerle(),
-                sayi = this.add.text(tx + TW - 10, ALT - 4, Math.min(a, b).toLocaleString(Ue()) + " / " + b.toLocaleString(Ue()), z(24, "#c9c2ae", "800")).setOrigin(1, 0.5),
+                sayi = this.add.text(tx + TW - 10, ALT - 4, Math.min(a, b).toLocaleString(Ue()) + " / " + b.toLocaleString(Ue()), z(23, "#c9c2ae", "800")).setOrigin(1, 0.5),
                 bw = TW - sayi.width - 14,
                 g = this.add.graphics(),
                 by = ALT - 6;
@@ -26620,7 +26649,8 @@ class Os extends Phaser.Scene {
     let sayac = this.time.addEvent({ delay: 1000, repeat: 9, callback: () => (sy.setText(String(--kalan)), halka(), kalan <= 0 && !izliyor && sec(!1)) });
     (c.setScale(0.9).setAlpha(0), this.tweens.add({ targets: c, scale: 1, alpha: 1, duration: 260, ease: "Back.Out" }), V("boss", { volume: 0.5 }));
   }
-  messageCard(e, t) {
+  async messageCard(e, t) {
+    await dokuHazir(this, [t]);
     return this.modal((s) => {
       // pencere içeriğe göre boyutlanır: solda resim, sağda metin yan yana, ikisi dikey ortalı; düğme altta ortada (büyük kutuda yüzen tek satır kalmasın)
       let a = this.add.container(O / 2, w / 2),
