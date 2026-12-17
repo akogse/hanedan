@@ -26933,7 +26933,7 @@ class Os extends Phaser.Scene {
     let halka = () => (hl.clear(), hl.fillStyle(0, 0.45), hl.fillCircle(SX, SY, 50), hl.lineStyle(7, 4210752, 1), hl.strokeCircle(SX, SY, 50), hl.lineStyle(7, kalan <= 3 ? 16737843 : 14200904, 1), hl.beginPath(), hl.arc(SX, SY, 50, -Math.PI / 2, -Math.PI / 2 + (kalan / 10) * Math.PI * 2), hl.strokePath());
     halka();
     let sayac = this.time.addEvent({ delay: 1000, repeat: 9, callback: () => (sy.setText(String(--kalan)), halka(), kalan <= 0 && !izliyor && sec(!1)) });
-    (c.setScale(0.9).setAlpha(0), this.tweens.add({ targets: c, scale: 1, alpha: 1, duration: 260, ease: "Back.Out" }), V("boss", { volume: 0.5 }));
+    (c.setScale(0.9).setAlpha(0), this.tweens.add({ targets: c, scale: 1, alpha: 1, duration: 260, ease: "Back.Out" }), V("boss_uyari", { volume: 0.5 }));
   }
   async messageCard(e, t) {
     await dokuHazir(this, [t]);
