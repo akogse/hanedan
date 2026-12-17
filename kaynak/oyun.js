@@ -12249,12 +12249,12 @@ class ms extends Phaser.Scene {
         ((v) => v.setScale(Math.min(1, (a - 60) / v.width)))(d.list[d.list.length - 1]),
         // rol: kartın sağ üst köşesinde simge (unvanla aynı satıra sığmıyordu)
         ((rk) => rk && M(rk) && d.add(wt(C(this, a / 2 - 52, -i / 2 + 62, rk, 1), 58)))({ "hero.role.tank": "kh_rol_tank", "hero.role.ranged": "kh_rol_menzil", "hero.role.magic": "kh_rol_buyu", "hero.role.support": "kh_rol_destek" }[o.roleKey]),
-        d.add(cs(this, 0, 44, 220)),
+        d.add(cs(this, 0, 36, 220)),
         // pasif sabit kutuda; altında iki büyü simgesi ve ilk büyünün adı (uzun açıklama kahraman ekranında)
-        d.add(kutu(this.add.text(0, 62, m(o.passiveKey), { ...z(27, "#eef1f8", "800"), align: "center", lineSpacing: 2 }).setOrigin(0.5, 0), a - 70, i / 2 - 150 - 62, 22)),
+        d.add(kutu(this.add.text(0, 48, m(o.passiveKey), { ...z(31, "#eef1f8", "800"), align: "center", lineSpacing: 0 }).setOrigin(0.5, 0), a - 56, 176, 24)),
         o.spells.forEach((sp, si) => {
           let bk = Ra[sp.id];
-          M(bk) && d.add(wt(C(this, (si - 0.5) * 104, i / 2 - 86, bk, 1), 84));
+          M(bk) && d.add(wt(C(this, (si - 0.5) * 104, i / 2 - 68, bk, 1), 76));
         }),
         // yeni başlayana önerilen: ilk bölümler sürü ağırlıklı, Aldric'in kışlası ve fazladan kale canı affedicidir
         r === "aldric" &&
