@@ -3501,6 +3501,25 @@
     seviye_atlama: "ses/seviye_atlama.mp3?v=0413ede4",
     vaka_yazildi: "ses/vaka_yazildi.mp3?v=e4b0b105",
     yetersiz: "ses/yetersiz.mp3?v=63739962",
+    ses_kahraman_aldric_buyu_en: "ses/ses_kahraman_aldric_buyu_en.mp3?v=7c8b434c",
+    ses_kahraman_aldric_emir_2_en: "ses/ses_kahraman_aldric_emir_2_en.mp3?v=3fd8df22",
+    ses_kahraman_aldric_emir_en: "ses/ses_kahraman_aldric_emir_en.mp3?v=a2be634f",
+    ses_kahraman_aldric_secim_2_en: "ses/ses_kahraman_aldric_secim_2_en.mp3?v=19088ace",
+    ses_kahraman_aldric_secim_en: "ses/ses_kahraman_aldric_secim_en.mp3?v=2dbe8e57",
+    ses_kahraman_aldric_zafer_en: "ses/ses_kahraman_aldric_zafer_en.mp3?v=918266e5",
+    ses_kahraman_sarya_buyu_en: "ses/ses_kahraman_sarya_buyu_en.mp3?v=116b8046",
+    ses_kahraman_sarya_emir_2_en: "ses/ses_kahraman_sarya_emir_2_en.mp3?v=6dcdfc4c",
+    ses_kahraman_sarya_emir_en: "ses/ses_kahraman_sarya_emir_en.mp3?v=18d3b940",
+    ses_kahraman_sarya_secim_2_en: "ses/ses_kahraman_sarya_secim_2_en.mp3?v=ef81f58d",
+    ses_kahraman_sarya_secim_en: "ses/ses_kahraman_sarya_secim_en.mp3?v=6d67ce5b",
+    ses_kahraman_sarya_zafer_en: "ses/ses_kahraman_sarya_zafer_en.mp3?v=6896f6f3",
+    ses_kahraman_thorgar_secim_en: "ses/ses_kahraman_thorgar_secim_en.mp3?v=c620c31d",
+    ses_kahraman_velmora_buyu_en: "ses/ses_kahraman_velmora_buyu_en.mp3?v=20c16506",
+    ses_kahraman_velmora_emir_2_en: "ses/ses_kahraman_velmora_emir_2_en.mp3?v=b7f34dbd",
+    ses_kahraman_velmora_emir_en: "ses/ses_kahraman_velmora_emir_en.mp3?v=9f040ba9",
+    ses_kahraman_velmora_secim_2_en: "ses/ses_kahraman_velmora_secim_2_en.mp3?v=ccf592eb",
+    ses_kahraman_velmora_secim_en: "ses/ses_kahraman_velmora_secim_en.mp3?v=7d56bff6",
+    ses_kahraman_velmora_zafer_en: "ses/ses_kahraman_velmora_zafer_en.mp3?v=c40bd0db",
     balista: "ses/balista.mp3?v=978e41d3",
     combo_asiriyuk: "ses/combo_asiriyuk.mp3?v=aa37a65e",
     combo_buhar: "ses/combo_buhar.mp3?v=a65de162",
@@ -7541,7 +7560,8 @@ function Ys(e) {
 }
 function js(e) {
   if (Qt[e]) return Qt[e];
-  let t = [e, e + "_2", e + "_3", e + "_4", e + "_5"].filter((s) => s in tt && !!ke?.cache.audio.exists(s));
+  // İngilizce repliklerde varyant numarası dil ekinden önce gelir (secim_2_en)
+  let t = [e, ...[2, 3, 4, 5].map((n) => (e.endsWith("_en") ? e.slice(0, -3) + "_" + n + "_en" : e + "_" + n))].filter((s) => s in tt && !!ke?.cache.audio.exists(s));
   return ((Qt[e] = t), t);
 }
 function Ie(e, t, s = {}) {

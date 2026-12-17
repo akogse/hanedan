@@ -3415,6 +3415,25 @@ var zt = {
     seviye_atlama: "ses/seviye_atlama.mp3",
     vaka_yazildi: "ses/vaka_yazildi.mp3",
     yetersiz: "ses/yetersiz.mp3",
+    ses_kahraman_aldric_buyu_en: "ses/ses_kahraman_aldric_buyu_en.mp3",
+    ses_kahraman_aldric_emir_2_en: "ses/ses_kahraman_aldric_emir_2_en.mp3",
+    ses_kahraman_aldric_emir_en: "ses/ses_kahraman_aldric_emir_en.mp3",
+    ses_kahraman_aldric_secim_2_en: "ses/ses_kahraman_aldric_secim_2_en.mp3",
+    ses_kahraman_aldric_secim_en: "ses/ses_kahraman_aldric_secim_en.mp3",
+    ses_kahraman_aldric_zafer_en: "ses/ses_kahraman_aldric_zafer_en.mp3",
+    ses_kahraman_sarya_buyu_en: "ses/ses_kahraman_sarya_buyu_en.mp3",
+    ses_kahraman_sarya_emir_2_en: "ses/ses_kahraman_sarya_emir_2_en.mp3",
+    ses_kahraman_sarya_emir_en: "ses/ses_kahraman_sarya_emir_en.mp3",
+    ses_kahraman_sarya_secim_2_en: "ses/ses_kahraman_sarya_secim_2_en.mp3",
+    ses_kahraman_sarya_secim_en: "ses/ses_kahraman_sarya_secim_en.mp3",
+    ses_kahraman_sarya_zafer_en: "ses/ses_kahraman_sarya_zafer_en.mp3",
+    ses_kahraman_thorgar_secim_en: "ses/ses_kahraman_thorgar_secim_en.mp3",
+    ses_kahraman_velmora_buyu_en: "ses/ses_kahraman_velmora_buyu_en.mp3",
+    ses_kahraman_velmora_emir_2_en: "ses/ses_kahraman_velmora_emir_2_en.mp3",
+    ses_kahraman_velmora_emir_en: "ses/ses_kahraman_velmora_emir_en.mp3",
+    ses_kahraman_velmora_secim_2_en: "ses/ses_kahraman_velmora_secim_2_en.mp3",
+    ses_kahraman_velmora_secim_en: "ses/ses_kahraman_velmora_secim_en.mp3",
+    ses_kahraman_velmora_zafer_en: "ses/ses_kahraman_velmora_zafer_en.mp3",
     balista: "ses/balista.mp3",
     combo_asiriyuk: "ses/combo_asiriyuk.mp3",
     combo_buhar: "ses/combo_buhar.mp3",
@@ -7455,7 +7474,8 @@ function Ys(e) {
 }
 function js(e) {
   if (Qt[e]) return Qt[e];
-  let t = [e, e + "_2", e + "_3", e + "_4", e + "_5"].filter((s) => s in tt && !!ke?.cache.audio.exists(s));
+  // İngilizce repliklerde varyant numarası dil ekinden önce gelir (secim_2_en)
+  let t = [e, ...[2, 3, 4, 5].map((n) => (e.endsWith("_en") ? e.slice(0, -3) + "_" + n + "_en" : e + "_" + n))].filter((s) => s in tt && !!ke?.cache.audio.exists(s));
   return ((Qt[e] = t), t);
 }
 function Ie(e, t, s = {}) {
