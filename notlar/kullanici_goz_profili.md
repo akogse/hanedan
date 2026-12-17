@@ -28,7 +28,7 @@ bacaklarına bindi; "Günün savaşı" kurdelesi kuleleri kapattı; 5 tapınak k
 
 ## P4 — Okunurluk
 Yazılar telefonda rahat okunur (OKUMA_PX altı yok). Küçük fiyat, küçük komutan adı, küçük rehber yazısı ret.
-Açık zemin üstünde açık yazı (altın ışık üstünde altın yazı) ret.
+Açık zemin üstünde açık yazı (altın ışık üstünde altın yazı) ret. Düğme yazısı iç plakaya göre küçük/ince kalıp 'kayboluyorsa' ret (Giriş Ödülü 'Al'/'İkiye Katla'): yazı iç plaka yüksekliğinin ~yarısı, kalın, konturlu; kontrast ≥ 4.5.
 
 ## P5 — Yazı tutarlılığı
 Cümle içindeki sayı metnin yazı tipinde (altın rakam seti yalnız tek başına duran sayılarda).
