@@ -1,0 +1,171 @@
+DYNASTY SIEGE — GÖRSEL PAKETİ 9: KALİTE ENVANTERİ (17 Ara 2026)
+14 resim (18 dosya) + 5 animasyon (Flow videosu)
+
+NEDEN
+Oyun baştan sona tarandı: açılış videosu, 32 bölüm, Kızıl Ay, Sonsuz, bütün pencereler, zafer, yenilgi, son sahne.
+Oyunda hâlâ KODLA ÇİZİLMİŞ (düz kutu, düz çizgi, düz renk) ya da hiç olmayan görseller var. Bu paket hepsini
+tek seferde kapatıyor. Listede olmayan bir görsel için sonradan ikinci paket gelmeyecek.
+
+İSTENMEYENLER (zaten oyunda var, yenisi gerekmiyor)
+- Menü düğmeleri (duraklatma/ayarlar): mevcut dugme_ana / dugme_ikincil / dugme_tehlike kullanılacak.
+- Liste ayraç çizgileri: mevcut ayrac.webp kullanılacak.
+- İlerleme çubukları: mevcut bar_cerceve_dost + bar_dolgu_* kullanılacak.
+- Sahne geçiş perdesi: düz siyah karartma kalıyor (kahverengi kare düzeltildi).
+- Vakayiname "yeni sayfa" için ayrı şerit ve iki ayrı rozet yerine tek animasyon (A2) + tek mühür (3).
+
+KESİN KURALLAR (önceki paketlerle aynı)
+- Resimlerde yazı, harf, sayı YOK (yazıları oyun kendisi koyar).
+- Arka plan düz magenta #FF00FF. Boş kalacak iç kısımlar da magenta. (İstisna: 12 ve 14 tam kare resimdir.)
+- Her resimden 2 çeşit üret, iyi olanı seç (aşağıda "Seçerken bak" yazanlara göre).
+- Dosya adını aynen kullan (.png). Boyut önemli değil; büyük üret, ben küçültürüm.
+- Referans resimler "referans" klasöründe. Her prompt'la birlikte ilgili referansı ChatGPT'ye yükle
+  ve "bu oyunun mevcut arayüzü, aynı tarzda" de.
+
+STİL KİTABI: A takımı ailesi (defne yaprağı, yuvarlak safir, antika altın #D8B048 / vurgu #F4DC90,
+çok koyu kraliyet lacivert kadife, şam deseni). Işık sol üstten sıcak mum ışığı. Resimsel ama keskin kenar.
+
+ORTAK EK — her resim prompt'unun SONUNA ekle (12 ve 14 hariç):
+"premium dark fantasy mobile strategy game UI element, antique warm gold (not lemon yellow) with gold laurel leaves and small round deep blue sapphires, very dark royal navy enamel or damask velvet where navy is used, heavy readable embossed ornament, lit by warm candlelight from the top left with soft shadow to the bottom right, painterly but crisp edges, perfectly symmetrical, straight front view, no text, no letters, no numbers, isolated on a flat solid pure magenta #FF00FF background, no pink or magenta reflections on the metal, no glow or smoke around the object, no shadow on the background"
+
+
+════════════════════════ RESİMLER (ChatGPT) ════════════════════════
+
+1) oneri_kurdele.png — kare (1024×1024)
+   Nerede: Oyunun başında kahraman seçerken Aldric'in kartının sol üst köşesi. Üstüne oyun "ÖNERİLEN" yazar.
+   Referans: ana_kurdele.png, kimlik_kart_cercevesi.png
+   Prompt: "a royal navy blue silk ribbon wrapped diagonally across the top-left corner of a card, running at exactly 45 degrees from the left edge to the top edge, with antique gold embroidered borders and a small gold fleur-de-lis clasp at each end where it folds behind the card, the middle of the ribbon is a wide flat smooth band left completely empty for a word, the corner area outside the ribbon and the whole background are flat magenta" + ORTAK EK
+   Seçerken bak: şerit tam 45°, ortadaki düz alan geniş ve boş, uçları köşeden taşmıyor.
+
+2) kimlik_metin_plakasi.png — kare (1024×1024)
+   Nerede: Oyun başındaki üç "kader" kartının alt yarısı; kartın açıklama yazısı bunun üstünde durur.
+   Bugün kodla çizilmiş yarı saydam koyu kutu var, yama gibi görünüyor.
+   Referans: kimlik_kart_cercevesi.png
+   Prompt: "an ornate text plaque for the lower half of a tall portrait card frame: a large flat panel of very dark navy damask velvet, almost black, with a slim antique gold border, a crest of gold filigree and laurel along the top edge with one small sapphire in the middle, plain straight sides and bottom so it fits inside a card frame, the velvet inside is completely plain and empty for text, wider than tall" + ORTAK EK
+   Seçerken bak: iç kısım düz ve sakin (yazı okunacak), kenarlar ince, kart çerçevesinin altın tonuyla aynı.
+
+3) bildirim_muhru.png — kare (1024×1024)
+   Nerede: Haritada Etkinlikler düğmesindeki sayı rozeti, çantadaki "yeni" işareti, Vakayiname düğmesindeki
+   okunmamış sayfa işareti. Ekranda 40 piksel kadar küçük görünecek. Ortasına oyun sayı yazar.
+   Referans: kizil_muhur_mektup.png
+   Prompt: "a single round deep crimson red wax seal with a thin antique gold ring around it, smooth slightly domed flat center left completely empty for a number, small irregular wax drips on the outer edge, bold simple silhouette readable at a very small size" + ORTAK EK
+   Seçerken bak: küçültünce (telefonda tırnak kadar) hâlâ net bir kırmızı mühür gibi duruyor, ortası boş.
+
+4) ogretici_iz.png — kare (1024×1024)
+   Nerede: İlk bölümdeki öğreticide eldiven kahramanı portreden yola sürüklerken arkasında bıraktığı
+   noktalı altın iz. Ekranda 20 piksel kadar.
+   Referans: sv_hedef.png
+   Prompt: "a single small round polished antique gold bead with a tiny deep blue sapphire in the very center, simple and bold, the bead fills most of the image" + ORTAK EK
+   Seçerken bak: çok küçükken bile yuvarlak ve parlak görünüyor; süs yok, sade.
+
+5) brf_takviye_karti.png ve brf_takviye_karti_secili.png — kare (1024×1024), İKİ DOSYA
+   Nerede: Bölüme girmeden önceki brifing penceresinde "Takviyeler" (hazine sandığı, sur taşları, bomba,
+   reklamla ödül). Oyuncu karta dokunup seçer. Ortadaki yuvaya oyun takviyenin simgesini, alttaki
+   plakaya fiyatı yazar. Bugün konuşma kutusu resmi gerilerek kullanılıyor, düğmeye benzemiyor.
+   Referans: panel_kucuk.png, brf_brifing_harita_cercevesi.png
+   Prompt (önce bu): "a pressable game card button, slightly taller than wide, very dark navy damask velvet face with an antique gold beveled frame and small gold corner ornaments, a large round empty socket in the upper two thirds with a gold ring and four tiny sapphires for an icon, a small flat gold price plaque at the bottom center left empty, the card looks thick and raised like a physical button" + ORTAK EK
+   Sonra AYNI SOHBETTE: "Now the same card in its selected state: identical shape and size, the gold frame brighter and thicker with warm light on it, a small round gold seal with a check mark engraved in the top-right corner, everything else identical"
+   Seçerken bak: düğme olduğu belli (kalın, kabarık); seçili hali yan yana konunca anında fark ediliyor; iki dosya aynı boyda.
+
+6) bilgi_balonu.png — yatay (1536×1024)
+   Nerede: Kule kurarken halkanın yanında açılan "bu kule ne yapar" kutusu, brifingde kahraman rolü, kahraman
+   bilgisi. Oyun bunu içeriğin boyuna göre esnetir; bu yüzden köşeler süslü, kenarlar DÜZ olmalı.
+   Referans: panel_kucuk.png
+   Prompt: "a wide information panel, very dark navy damask velvet interior completely plain and empty, a slim antique gold beveled border with perfectly straight even edges, small ornate gold corner pieces with one tiny sapphire each in the four corners only, nothing decorative in the middle of any edge" + ORTAK EK
+   Seçerken bak: kenarların ortası tamamen düz (esneyince bozulmasın), köşeler aynı.
+
+7) rozet_zemin_kirmizi.png — yatay (1536×1024)
+   Nerede: Mağazada paketlerin köşesindeki "+%17" ve "En iyi teklif" etiketi. Bugün düz kırmızı kutu.
+   Referans: ana_kurdele.png
+   Prompt: "a short wide crimson red silk ribbon tag with antique gold embroidered edges and a forked swallowtail cut on both ends, a small gold fleur-de-lis stud at each end, the flat middle band left completely empty for text" + ORTAK EK
+   Seçerken bak: ortası düz ve boş, kumaş dokusu belli, mağazanın lacivertine karşı canlı.
+
+8) agac_ad_plakasi.png — yatay (1536×1024)
+   Nerede: Taç Ağacı ekranında her dalın adının yazdığı küçük plaka. Bugün düz koyu dikdörtgen.
+   Referans: tac_agaci_arka.png
+   Prompt: "a long narrow name plaque, dark polished walnut wood with an antique gold rim, small gold oak leaves curling at both ends, flat wooden middle left completely empty for a name, about four times wider than tall" + ORTAK EK
+   Seçerken bak: uzun ve ince; ağacın altın-ahşap tonuna uyuyor; iki satır yazı sığacak yükseklikte.
+
+9) takvim_gun_karti.png, takvim_gun_karti_bugun.png, takvim_gun_karti_yedinci.png — dikey (1024×1536), ÜÇ DOSYA
+   Nerede: Her gün girişte açılan "Giriş Ödülü" penceresindeki 7 gün kutusu. Üstte gün, ortada ödül simgesi,
+   altta miktar (hepsini oyun yazar). Bugün kodla çizilmiş kutular.
+   Referans: panel_kucuk.png
+   Prompt (önce bu): "a tall reward calendar card, dark navy damask velvet with an antique gold frame, a small empty gold banner across the top for a day name, a large empty round area in the middle for a reward icon, a small empty flat gold plaque at the bottom for an amount" + ORTAK EK
+   AYNI SOHBETTE: "The same card for today: identical layout, the gold frame glowing warmly brighter with a thin bright gold inner line, slightly more ornate top banner"
+   AYNI SOHBETTE: "The same card for the seventh and grand day: identical size and layout, deep crimson velvet instead of navy, a small gold crown on top of the frame, richer gold ornaments"
+   Seçerken bak: üçü aynı boy ve yerleşim; "bugün" ve "7. gün" uzaktan bile ayrılıyor.
+
+10) ors_cubugu.png ve ors_isaret.png — İKİ DOSYA
+   Nerede: Demirci Örsü mini oyunu: kayan işaret çubuğun ortasındaki kızgın bölgeye gelince vurursun.
+   Bugün düz renkli dikdörtgenler.
+   Referans: mini_ors_arka.png
+   ors_cubugu.png, yatay (1536×1024): "a long horizontal forged iron bar with riveted dark steel ends and gold bands, the middle third of the bar glowing orange-white hot like metal in a forge, the rest dark cooled iron, about twelve times wider than tall" + ORTAK EK
+   ors_isaret.png, dikey (1024×1536): "a single vertical antique gold needle pointer shaped like a slim blacksmith hammer handle, with a small sapphire on top and a sharp point at the bottom" + ORTAK EK
+   Seçerken bak: kızgın orta bölge çubuğun kalanından net ayrılıyor; işaret ince ve dik.
+
+11) rehber_vurgu.png — yatay (1536×1024)
+   Nerede: Öğretici bir düğmeyi gösterirken düğmenin çevresine konan çerçeve (eldivenin gösterdiği yer).
+   Oyun bunu düğmenin boyuna göre esnetir.
+   Referans: sv_secim.png
+   Prompt: "four ornate antique gold corner brackets forming an empty rectangular frame, each bracket an L shape with laurel leaves and one small sapphire, nothing between the corners, the entire inside and outside flat magenta" + ORTAK EK
+   Seçerken bak: yalnız dört köşe, araları boş; köşeler birbirinin aynısı.
+
+12) harita_zemin_parsomen.png — kare (1024×1024), MAGENTA YOK
+   Nerede: Harita kenarlarında görünen parşömen zemin (bugün kodla üretilen bir doku).
+   Prompt: "seamless tileable texture of aged warm parchment paper, subtle fibers, faint stains and gentle tone variation, evenly lit, no edges, no vignette, no objects, no text, top view, the pattern must repeat without visible seams"
+   Seçerken bak: yan yana dört kopya koyunca ek yeri görünmüyor (ChatGPT'den "make it seamless" iste).
+
+13) menu_ad_plakasi.png — yatay (1536×1024)
+   Nerede: Ana menünün sol altı: oyuncu adı ("OĞUZHAN") ve "I. Çağ · 2. bölüm seni bekliyor" yazısının arkası.
+   Bugün yazı şövalyenin bacaklarının üstüne zeminsiz biniyor (ekran_ana_menu.png'ye bak).
+   Referans: ana_kurdele.png, ekran_ana_menu.png
+   Prompt: "a wide low plaque for a player name and a subtitle line, very dark navy velvet with a slim antique gold border, a small gold crown ornament at the top center, a thin gold divider line across the middle, both halves left completely empty for text, the right end fading into an elegant gold scroll" + ORTAK EK
+   Seçerken bak: alçak ve geniş, iki satır yazı sığıyor, şövalyenin resmini olabildiğince az kapatacak kadar sade.
+
+14) son_sahne.png — çok geniş (1536×1024 üret, ben 2532×1170'e kırparım), MAGENTA YOK
+   Nerede: 32. bölüm, Kemik Kral yenildikten sonraki son konuşmaların arkası: "Ama tahtın arkasında bir kapı var.
+   Aşağı, kuzeye, buzun altına iniyor. ... Yalnızca bir çağ kapandı." Oyunun I. Çağ'ının son görüntüsü.
+   Referans: tac_agaci_arka.png (tarz), vaka_01.png (tarz)
+   Prompt: "wide cinematic dark fantasy key art, the ruined throne hall of the defeated Bone King after the battle, a massive throne carved from giant bones now empty and cracked, broken bone soldiers lying still on the stone floor, behind the throne a tall ancient stone doorway is open and a stairway descends into blue glacial ice glowing coldly from below, cold blue light from the door mixing with warm torchlight from the left, dust and a few embers in the air, mood of victory but an unfinished story, painterly realistic style matching high-end game key art, the bottom third of the image calm and dark for dialogue text, no characters standing, no text"
+   Seçerken bak: kapı ve buzlu merdiven ilk bakışta görülüyor; alt üçte bir sade; sahne kasvetli ama zafer hissi var.
+
+
+════════════════════════ ANİMASYONLAR (Flow) ════════════════════════
+Kamera her videoda SABİT. 2–3 saniye yeter. Ben kareleri ayırıp oyuna koyarım.
+
+A1) sayfa_cevir — Vakayiname sayfa çevirme
+   Nerede: Vakayiname'de sayfa değiştirirken. Bugün sayfa aniden değişiyor.
+   Başlangıç karesi: referans/vakayiname_cerceve.png (oyundaki açık kitabın kendisi; KESİNLİKLE bu kare)
+   Prompt: "static locked camera, top view of the same open old book, the right page lifts from its bottom right corner, curls smoothly and turns over to the left side, its back side is the same blank aged parchment, a soft shadow moves across the pages under the turning page, the page settles flat on the left, both pages stay blank with no writing, candles and table do not move, slow and elegant, 2 seconds"
+   Seçerken bak: kitap ve masa hiç kaymıyor; sayfa kıvrılarak dönüyor (düz kart gibi değil); sonda iki sayfa boş.
+
+A2) vaka_yazildi — "Vakayiname'ye yeni sayfa yazıldı" anı
+   Nerede: Zaferden sonra haritaya dönünce, Vakayiname'ye yeni sayfa eklendiğini gösteren an. Bugün düz kırmızı yazı.
+   Önce ChatGPT ile başlangıç karesi (vaka_yazildi_baslangic.png, yatay 1536×1024):
+   "a tightly rolled aged parchment scroll lying horizontally, with antique gold end caps and a navy blue silk tie, a white goose quill resting on top of it, isolated on a flat solid pure magenta #FF00FF background, warm candlelight from the top left, painterly but crisp, no text"
+   Flow prompt: "static locked camera, the scroll unrolls smoothly to the left and right into a wide open parchment banner, the quill rises and writes a few elegant flowing ink lines of decorative illegible calligraphy in the middle, then a deep red wax seal with a gold ring is pressed onto the right end of the parchment, the background stays flat solid magenta the whole time, 3 seconds"
+   Seçerken bak: arka plan baştan sona düz magenta; parşömen ortada ve düz açılıyor; okunur harf yok.
+
+A3) kazanim_parilti — başarım şeridinden geçen ışık
+   Nerede: Başarım kazanınca çıkan şeridin üstünden geçen ışık süpürmesi. Bugün soluk bir paralelkenar gibi duruyor.
+   Flow, metinden video (başlangıç karesi yok):
+   "pure black background, a single soft diagonal beam of warm golden light sweeps smoothly from the left edge to the right edge, gentle feathered edges, a few tiny golden sparkles trailing behind it, nothing else in the frame, black before and after, 1.5 seconds"
+   Seçerken bak: arka plan tam siyah (oyun siyahı saydam yapar); ışığın kenarları yumuşak, sert çizgi yok.
+
+A4) seviye_atlama — kahraman seviye atlaması (ve unvan atlaması)
+   Nerede: Zafer ekranında kahraman seviye atladığında portrenin ARKASINDA patlayan ışık. Unvan atlarken de bu kullanılacak.
+   Bugün yalnız çubuk doluyor, an hissedilmiyor.
+   Flow, metinden video:
+   "pure black background, centered radiant burst of warm golden light: a bright ring expands outward from the center with long soft light rays and a shower of tiny golden sparks, then slowly fades, the very center stays dark and empty, perfectly centered, nothing else in the frame, 2 seconds"
+   Seçerken bak: tam ortalı; ortası boş (portre oraya gelir); siyah zemin; sonunda tamamen sönüyor.
+
+A5) kilit_acilis — haritada yeni özellik açılması
+   Nerede: Haritada yeni bir düğme/özellik açıldığında (Taç Ağacı, Vakayiname, Sonsuz…) üstündeki kilidin kırılması.
+   Bugün düğme birden beliriyor.
+   Önce ChatGPT ile başlangıç karesi (kilit_baslangic.png, kare 1024×1024), referans ikon_kilit.png:
+   "a single ornate closed padlock of dark iron with antique gold trim and one sapphire in the center, front view" + ORTAK EK
+   Flow prompt: "static locked camera, the padlock shakes twice, the shackle snaps open with a burst of tiny golden sparks, then the padlock breaks apart into a few gold and iron pieces that fly outward and fade away, leaving the frame completely empty, the background stays flat solid magenta the whole time, 2 seconds"
+   Seçerken bak: arka plan baştan sona düz magenta; sonda kare tamamen boş.
+
+
+════════════════════════ TESLİM ════════════════════════
+Hepsini tek ZIP olarak gönder (resimler .png, videolar .mp4). Seçemediğin olursa iki çeşidi de koy, ben seçerim.
