@@ -1,0 +1,51 @@
+başlangıç kredisi: (27648, 33500, 'starter')
+kitaplıktaki sesler: adam - dominant, firm, aldric, alice - clear, engaging educator, bella - professional, bright, warm, bill - wise, mature, balanced, brian - deep, resonant and comforting, callum - husky trickster, charlie - deep, confident, energetic, chris - charming, down-to-earth, daniel - steady broadcaster, eric - smooth, trustworthy, george - warm, captivating storyteller, harry - fierce warrior, jessica - playful, bright, warm, laura - enthusiast, quirky attitude, liam - energetic, social media creator, lily - velvety actress, matilda - knowledgable, professional, river - relaxed, neutral, informative, roger - laid-back, casual, resonant, sarah - mature, reassuring, confident, sarya, thorgar, velmora, will - relaxed optimist
+tamam cikti/ses_kahraman_aldric_secim_en__v1.mp3
+tamam cikti/ses_kahraman_aldric_secim_en__v2.mp3
+tamam cikti/ses_kahraman_aldric_secim_2_en__v1.mp3
+tamam cikti/ses_kahraman_aldric_secim_2_en__v2.mp3
+tamam cikti/ses_kahraman_aldric_emir_en__v1.mp3
+tamam cikti/ses_kahraman_aldric_emir_en__v2.mp3
+tamam cikti/ses_kahraman_aldric_emir_2_en__v1.mp3
+tamam cikti/ses_kahraman_aldric_emir_2_en__v2.mp3
+tamam cikti/ses_kahraman_aldric_buyu_en__v1.mp3
+tamam cikti/ses_kahraman_aldric_buyu_en__v2.mp3
+tamam cikti/ses_kahraman_aldric_zafer_en__v1.mp3
+tamam cikti/ses_kahraman_aldric_zafer_en__v2.mp3
+tamam cikti/ses_kahraman_sarya_secim_en__v1.mp3
+tamam cikti/ses_kahraman_sarya_secim_en__v2.mp3
+tamam cikti/ses_kahraman_sarya_secim_2_en__v1.mp3
+tamam cikti/ses_kahraman_sarya_secim_2_en__v2.mp3
+tamam cikti/ses_kahraman_sarya_emir_en__v1.mp3
+tamam cikti/ses_kahraman_sarya_emir_en__v2.mp3
+tamam cikti/ses_kahraman_sarya_emir_2_en__v1.mp3
+tamam cikti/ses_kahraman_sarya_emir_2_en__v2.mp3
+tamam cikti/ses_kahraman_sarya_buyu_en__v1.mp3
+tamam cikti/ses_kahraman_sarya_buyu_en__v2.mp3
+tamam cikti/ses_kahraman_sarya_zafer_en__v1.mp3
+tamam cikti/ses_kahraman_sarya_zafer_en__v2.mp3
+tamam cikti/ses_kahraman_velmora_secim_en__v1.mp3
+tamam cikti/ses_kahraman_velmora_secim_en__v2.mp3
+tamam cikti/ses_kahraman_velmora_secim_2_en__v1.mp3
+tamam cikti/ses_kahraman_velmora_secim_2_en__v2.mp3
+tamam cikti/ses_kahraman_velmora_emir_en__v1.mp3
+tamam cikti/ses_kahraman_velmora_emir_en__v2.mp3
+tamam cikti/ses_kahraman_velmora_emir_2_en__v1.mp3
+tamam cikti/ses_kahraman_velmora_emir_2_en__v2.mp3
+tamam cikti/ses_kahraman_velmora_buyu_en__v1.mp3
+tamam cikti/ses_kahraman_velmora_buyu_en__v2.mp3
+tamam cikti/ses_kahraman_velmora_zafer_en__v1.mp3
+tamam cikti/ses_kahraman_velmora_zafer_en__v2.mp3
+tamam cikti/ses_kahraman_thorgar_secim_en__v1.mp3
+tamam cikti/ses_kahraman_thorgar_secim_en__v2.mp3
+HATA cikti/ses_kahraman_thorgar_secim_2_en__v1.mp3 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your API key (hanedan-github) quota of 15000. You have 0 credits remaining, while 14 credits are required for this request.","status":"quota_exceeded","request_id":"a2e364b6942e40b41acc9b656ceb276b"}}
+HATA cikti/ses_kahraman_thorgar_secim_2_en__v2.mp3 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your API key (hanedan-github) quota of 15000. You have 0 credits remaining, while 14 credits are required for this request.","status":"quota_exceeded","request_id":"ae77724658953957efefa92f1b717fc2"}}
+HATA cikti/ses_kahraman_thorgar_emir_en__v1.mp3 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your API key (hanedan-github) quota of 15000. You have 0 credits remaining, while 14 credits are required for this request.","status":"quota_exceeded","request_id":"dec019001c7a30f5ceac55a0da34241a"}}
+HATA cikti/ses_kahraman_thorgar_emir_en__v2.mp3 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your API key (hanedan-github) quota of 15000. You have 0 credits remaining, while 14 credits are required for this request.","status":"quota_exceeded","request_id":"ba3321f7295a136afd5b53b05892d3d9"}}
+HATA cikti/ses_kahraman_thorgar_emir_2_en__v1.mp3 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your API key (hanedan-github) quota of 15000. You have 0 credits remaining, while 8 credits are required for this request.","status":"quota_exceeded","request_id":"6c3f923dee9dcd72e13e6a6338f67b0c"}}
+HATA cikti/ses_kahraman_thorgar_emir_2_en__v2.mp3 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your API key (hanedan-github) quota of 15000. You have 0 credits remaining, while 8 credits are required for this request.","status":"quota_exceeded","request_id":"0940daf0531f9664272877085382db0e"}}
+HATA cikti/ses_kahraman_thorgar_buyu_en__v1.mp3 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your API key (hanedan-github) quota of 15000. You have 0 credits remaining, while 12 credits are required for this request.","status":"quota_exceeded","request_id":"d25f1892926fff905cad5680dc6c740f"}}
+HATA cikti/ses_kahraman_thorgar_buyu_en__v2.mp3 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your API key (hanedan-github) quota of 15000. You have 0 credits remaining, while 12 credits are required for this request.","status":"quota_exceeded","request_id":"afa914cd1e489a971e180d35dc45ec81"}}
+HATA cikti/ses_kahraman_thorgar_zafer_en__v1.mp3 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your API key (hanedan-github) quota of 15000. You have 0 credits remaining, while 16 credits are required for this request.","status":"quota_exceeded","request_id":"5fb496dacf1ee5c39e58c61585dd9ba7"}}
+HATA cikti/ses_kahraman_thorgar_zafer_en__v2.mp3 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your API key (hanedan-github) quota of 15000. You have 0 credits remaining, while 16 credits are required for this request.","status":"quota_exceeded","request_id":"d294db68cabe2364ac92611cbe39ae81"}}
+bitiş kredisi: (27648, 33500, 'starter')
