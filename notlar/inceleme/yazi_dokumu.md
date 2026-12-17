@@ -2,10 +2,10 @@
 
 | rol | yazı sayısı | küçük (<39) | kontrast <4.5 | farklı boy sayısı |
 |---|---|---|---|---|
-| deger | 108 | 18 | 0 | 4 |
-| dugme | 32 | 24 | 0 | 8 |
-| etiket | 274 | 43 | 0 | 13 |
-| govde | 22 | 2 | 0 | 12 |
+| deger | 62 | 18 | 0 | 4 |
+| dugme | 22 | 11 | 0 | 8 |
+| etiket | 148 | 40 | 0 | 12 |
+| govde | 14 | 2 | 0 | 10 |
 
 ## Kural dışı satırlar
 
@@ -45,17 +45,6 @@
 | en_844x390 | detay_velmora | dugme | Train · 40 | 35 | 17.57 |
 | en_844x390 | detay_velmora | dugme | Star · 800 | 35 | 17.57 |
 | en_844x390 | detay_velmora | etiket | Ultimate form at 5 stars | 36 | 12.27 |
-| en_932x430 | detay_aldric | dugme | Train · 40 | 37 | 17.57 |
-| en_932x430 | detay_aldric | dugme | Star · 800 | 37 | 17.57 |
-| en_932x430 | detay_aldric | etiket | Ultimate form at 5 stars | 38 | 12.28 |
-| en_932x430 | detay_sarya | dugme | Train · 40 | 37 | 17.57 |
-| en_932x430 | detay_sarya | dugme | Star · 800 | 37 | 17.57 |
-| en_932x430 | detay_sarya | etiket | Ultimate form at 5 stars | 38 | 12.28 |
-| en_932x430 | detay_thorgar | dugme | Train · 40 | 37 | 17.57 |
-| en_932x430 | detay_thorgar | dugme | Star · 800 | 37 | 17.57 |
-| en_932x430 | detay_thorgar | etiket | Ultimate form at 5 stars | 38 | 12.35 |
-| en_932x430 | detay_velmora | dugme | Train · 40 | 38 | 17.57 |
-| en_932x430 | detay_velmora | dugme | Star · 800 | 38 | 17.57 |
 | tr_844x390 | detay_aldric | etiket | ALDRIC IRONSHIELD | 37 | 7.08 |
 | tr_844x390 | detay_aldric | etiket | Sv. 1 · Güç %100 | 37 | 13.96 |
 | tr_844x390 | detay_aldric | dugme | Eğit · 40 | 33 | 17.57 |
@@ -90,11 +79,6 @@
 | tr_844x390 | detay_velmora | dugme | Eğit · 40 | 35 | 17.57 |
 | tr_844x390 | detay_velmora | dugme | Yıldız · 800 | 35 | 17.57 |
 | tr_844x390 | detay_velmora | etiket | 5 yıldızda üstün biçim | 38 | 12.25 |
-| tr_932x430 | detay_aldric | dugme | Eğit · 40 | 37 | 17.57 |
-| tr_932x430 | detay_aldric | dugme | Yıldız · 800 | 37 | 17.57 |
-| tr_932x430 | detay_sarya | dugme | Eğit · 40 | 37 | 17.57 |
-| tr_932x430 | detay_sarya | dugme | Yıldız · 800 | 37 | 17.57 |
-| tr_932x430 | detay_thorgar | dugme | Eğit · 40 | 37 | 17.57 |
-| tr_932x430 | detay_thorgar | dugme | Yıldız · 800 | 37 | 17.57 |
-| tr_932x430 | detay_velmora | dugme | Eğit · 40 | 38 | 17.57 |
-| tr_932x430 | detay_velmora | dugme | Yıldız · 800 | 38 | 17.57 |
+| tr_932x430 | savas | dugme | Dalgayı Başlat | 36 | 17.57 |
+| tr_932x430 | kule_menu | dugme | Dalgayı Başlat | 36 | 17.57 |
+| tr_932x430 | kur_menu | dugme | Dalgayı Başlat | 36 | 17.57 |

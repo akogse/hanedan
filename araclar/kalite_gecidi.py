@@ -38,6 +38,7 @@ SAVAS = [
     ('zafer', 5, SONUC % "{victory:true,stars:3,hpPct:100,stageId:5,rapor:{puan:999999,yeni:true,zMax:999}}", 9000),
     ('yenilgi', 5, SONUC % "{victory:false,stars:0,hpPct:0,stageId:12,rapor:{puan:0,kalan:12,sonDalga:true,tehdit:'armoredBandit'}}", 8000),
     ('sonsuz', 99, '', 1500),
+    ('kule_menu', 16, 'b.gold=9999; b.build(0,"archer"); setTimeout(()=>b.openTowerMenu(0),7000)', 10000), ('kur_menu', 16, 'b.gold=9999; b.openBuildMenu(0)', 1500), ('kur_secili', 16, 'b.gold=9999; b.openBuildMenu(0,"archer")', 1500),
 ]
 
 OLC = r"""() => {

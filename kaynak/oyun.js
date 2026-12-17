@@ -26282,6 +26282,14 @@ class Os extends Phaser.Scene {
         gy = Phaser.Math.Clamp(r.y, 196, w - 220);
       // köşelerdeki arayüzün (sol alt kahraman ve büyüler, sağ alt dalga düğmesi) üstüne binmesin; sayı yazısı dahil arada boşluk kalır
       if ((gx < 620 || gx > O - 600) && gy > w - 390) gy = w - 390;
+      // açık kule/inşa menüsünün üstüne binen boru menü kapanana dek gizlenir (düğmeleri örtüyordu)
+      let mn = e.menu?.container;
+      if (mn?.active) {
+        let mp = e.worldToScreen(mn.x, mn.y),
+          mo = Ot(mp.x, mp.y),
+          mr = 330 * mn.scaleX * e.cameras.main.zoom;
+        if (Math.hypot(gx - mo.x, gy - mo.y) < mr) s.c.setVisible(!1);
+      }
       (s.c.setPosition(gx, gy), s.ring.clear());
       let n = e.waves.countdown;
       if (n > 0) {
