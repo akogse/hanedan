@@ -1,7 +1,7 @@
 # Kalite envanteri (N78): 932x430, TR
 
 Kaynak: ekran görüntüleri (açılış, harita, rehber z1-z2, 20 pencere, savaş, inşa halkası, düşman kartı, zafer, yenilgi, ikinci şans, duraklatma, Vakayiname) ve `kaynak/oyun.js` taraması.
-Görüntüsü **alınamayanlar** (yalnız koddan yazıldı ya da hiç bakılmadı): rehber z3/z8/ilk, boss tanıtımı, mini oyun sonuçları, ganimet düşmesi, füzyon, Sonsuz sonu, karşı saldırı seçim penceresi, mektup açılışı, emanet töreni. İlk 5 bölüm tek tek oynanarak taranmadı. EN taranmadı.
+**17 Ara (N86):** daha önce görülmeyen ekranlar test kancalarıyla açılıp görüntülendi (bölüm E). Yalnız iPhone'da denenmeyenler orada ayrıca yazılı. İlk notlar 16 Ara'dandır.
 
 Tür: **kod** = yerleşim/hizalama/boyut/zamanlama/okunurluk/akış. **görsel** / **animasyon** = görünüşe dair (kural 5).
 
@@ -27,6 +27,9 @@ Tür: **kod** = yerleşim/hizalama/boyut/zamanlama/okunurluk/akış. **görsel**
 | 16a | Ana menü | "English" / "Bilgi" etiketleri alt kenara yapışık (N83-d) | kod |
 | 17a | Ana menü | "Günün savaşı hazır" kurdelesi kale kulelerinin üstünde (N83-e) | kod |
 | 18a | Brifing | Başlık tacı/kurdelesi üstteki altın sayacının simgesini örtüyor (N84 eki) | kod |
+| 19a | Sonsuz sonu | "DALGA DAYANDIN" yazısı altın ışığın üstünde okunmuyor | kod |
+| 20a | Savaş (füzyon) | Füzyon sonrası çıkan kule adı yazısı üst sayaçların altında kalıyor | kod |
+| 21a | Mağaza | İndirim kurdeleleri (%17/%33/%46) sandık görselinin üstüne biniyor (#10 ile birlikte) | kod |
 
 ## B. Görsel gerekli (tek ZIP olarak istenecek)
 
@@ -56,6 +59,7 @@ Hepsi şeffaf PNG/WebP (aksi yazılmadıysa), yazısız, mevcut lacivert-altın 
 | 33 | `harita_zemin_parsomen` | 512x512, döşenebilir | Kodla üretilen parşömen zemini (dosyası yok; çim ve yolun dosyası var) | Ek yeri görünmemeli | kitap sayfası |
 | 34 | `seviye_atlama_00..07` | 8 kare, 512x512 | Zaferde kahraman portresinin arkasında (D) | Ortası boş, yumuşak kenar | zafer ışıkları |
 | 35 | `kilit_acilis_00..09` | 10 kare, 256x256 | Haritada yeni düğme/özellik açılırken (D) | Kilit kırılır, altın parçacık | `ui` kilit simgesi |
+| 36 | Son söz (32. bölüm sonrası) | Oyunda ayrı epilog/jenerik sahnesi yok, yalnız 3 satırlık konuşma. İstek: `son_sahne`, tahtın arkasında buzun altına inen kapı, tek görsel 2532×1170 | görsel | görsel | görsel |
 
 ## C. Kodla çizilen, görünür ama görüntüde kusur seçilmeyen öğeler (kural 5 gereği karar bekliyor)
 
@@ -79,6 +83,13 @@ Vakayiname yeni sayfa (#16, #18), kilit açılışı (haritada yeni düğme/öze
 - Pencere açıkken Etkinlikler rozeti ekranda kalıyordu: düzeltildi.
 - Kızıl Ay, Sonsuz (brifing ve savaş), karşı saldırı seçimi, emanet töreni, mini oyun sonucu, boss şeridi (görsel, sorun yok) görüldü.
 - #19 eski #31'i (kahraman izi) karşılıyor.
-- **Hâlâ görülmedi:** açılış videosu (cihazda), haberci sandığı ödül anı, mektup "Dokun!", füzyon, son söz/jenerik, Sonsuz sonu, satın alma onayı, çevrimdışı açılış, N76 kahverengi kare (üretilemedi).
+**N86 (17 Ara), tarayıcıda test kancalarıyla görüldü, sayfa hatası yok:**
+- 24, 27, 28, 29, 30, 32: zafer ve yenilgi ekranları. 24 yenilgide ikinci şans penceresi açılıyor. Yenilgideki "Zafere {n} düşman" sayısı bütün kalan dalgaların toplamıdır (doğru).
+- Haberci sandığı (küçük, büyük), mektup "Dokun!" ve alınışı, füzyon (halka, an, sonuç), Sonsuz sonu, satın alma onayı (demo penceresi), oyun bittikten sonra ana menü ve harita (ayrı bir "bitti" hâli yok).
+- 32. bölüm: savaş öncesi 3, sonrası 3 konuşma, zafer, emanet, başarımlar.
+- Çevrimdışı: yerel sunucu dışı her istek engellenerek açıldı; dışarıya hiç istek yok.
+- Açılış ve giriş videosu kare kare: "Başla"ya basınca video küçük siyah bir kutu olarak menünün üstünde duruyordu; **düzeltildi** (ekran karışımı + yumuşak karartma).
+- Geçişler (menü→harita, harita→brifing→savaş, savaş→zafer→harita): boş kahverengi kare yok; düz kareler karartma/açılma kareleri. Zafer→harita 0,25–0,45 sn.
+- **Yalnız iPhone'da kalan:** açılış videosu ve "Başla" geçişi (SCREEN karışımı WebKit'te denenmedi), çevrimdışı uygulama açılışı, gerçek satın alma.
 - N83-a: "OGUZHAN": yazı tipinde Ğ var, "Oğuzhan" kaydı tarayıcıda Ğ ile çiziliyor (ana menü ve harita denendi); büyük olasılıkla ad Ğ'siz girildi. iPhone WebKit'te denenmedi.
 - Logodaki İngilizce slogan TR'de kalıyor (logo kararı; değiştirilmedi, N83-f).

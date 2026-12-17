@@ -7941,6 +7941,9 @@ class Ze extends Phaser.Scene {
           k1 = w / vh,
           dw = vw * k1;
         (t.setSize(vw, vh), t.setScale(k0).setPosition(T / 2 + (this.stage.x - T / 2), this.stage.y), t.setVisible(!0), this.stage.setVisible(!1));
+        // küçük başlayan videonun siyahı menünün üstünde kutu olmasın: ekran karışımıyla siyah saydam, arkası yumuşakça kararır
+        let fon = this.add.rectangle(T / 2, w / 2, T + 40, w + 40, 0, 1).setDepth(49).setAlpha(0);
+        (t.setBlendMode(Phaser.BlendModes.SCREEN), this.tweens.add({ targets: fon, alpha: 1, duration: 520, ease: "Sine.In" }));
         this.tweens.add({ targets: t, scale: k1, x: T / 2, y: w / 2, duration: 650, ease: "Cubic.Out" });
         if (dw < T + 4) {
           let kn = this.add.graphics().setDepth(51),
@@ -7950,6 +7953,7 @@ class Ze extends Phaser.Scene {
           (kn.fillStyle(0, 1), kn.fillRect(-20, -20, sol + 20 + 2, w + 40), kn.fillRect(sag - 2, -20, T - sag + 22, w + 40));
           (kn.fillGradientStyle(0, 0, 0, 0, 1, 0, 1, 0), kn.fillRect(sol, -20, KG, w + 40));
           (kn.fillGradientStyle(0, 0, 0, 0, 0, 1, 0, 1), kn.fillRect(sag - KG, -20, KG, w + 40));
+          (kn.setAlpha(0), this.tweens.add({ targets: kn, alpha: 1, duration: 520, ease: "Sine.In" }));
         }
       },
       a = this.time.addEvent({
