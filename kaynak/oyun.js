@@ -7030,6 +7030,8 @@ function m(e, t) {
   if (e === "ezeli.adi" && P()?.ezeli) return ezeliAd(P().ezeli);
   let a = Ka[Jt][e] ?? $t[e] ?? e;
   if (t) for (let i in t) a = a.split("{" + i + "}").join(String(t[i]));
+  // T21: "1 days / 1 stars" olmasın
+  if (t && Jt === "en") a = a.replace(/\b1 (wave|star|day|tower|level)s\b/g, "1 $1").replace(/\b1 lives\b/g, "1 life").replace(/\b1 foes\b/g, "1 foe").replace(/\b1 enemies\b/g, "1 enemy");
   return a;
 }
 // Türkçe büyük harfte yabancı özel isimler noktasız I ile yazılır (ALDRİC değil ALDRIC)
@@ -11889,6 +11891,22 @@ function belir(sc, list, ms = 140) {
     sc.tweens.add({ targets: o, alpha: 1, duration: ms, ease: "Sine.Out" });
   }
 }
+function geriTusu() {
+  let g = window.__game;
+  if (!g) return;
+  let h = g.scene.getScene("Hud"),
+    harita = g.scene.getScene("Map");
+  if (g.scene.isActive("Hud")) {
+    if (h.duraklatKapat) return void h.duraklatKapat();
+    if (h.modalOpen) return;
+    if (h.b.menu) return void h.b.closeMenu();
+    return void h.openPause();
+  }
+  if (g.scene.isActive("Map") && harita.modal?.length) return void harita.closeModal();
+  window.Capacitor?.Plugins?.App?.minimizeApp?.();
+}
+window.geriTusu = geriTusu;
+window.Capacitor?.Plugins?.App?.addListener?.("backButton", geriTusu);
 function Tt(e, t = 0.55, s) {
   let a = e.add.rectangle(-1500, -800, 6000, 3000, 854535, t).setOrigin(0).setInteractive();
   if (s) a.on("pointerup", s);
@@ -14883,7 +14901,7 @@ function meydanAcik(e, gunluk) {
 var TAKVIM = [{ treasure: 200 }, { tk: "sandik" }, { diamonds: 40 }, { tk: "sur" }, { treasure: 400 }, { tk: "bomba" }, { diamonds: 300 }];
 function takvimHazir() {
   let t = P();
-  return (t.bestStars[1] ?? 0) > 0 && t.takvim?.son !== gunTarih();
+  return (t.bestStars[1] ?? 0) > 0 && !(t.takvim?.son >= gunTarih());
 }
 function takvimIkon(o) {
   return o.tk ? TAKVIYE[o.tk].ikon : o.diamonds ? "ikon_elmas" : "ikon_hazine";
@@ -25455,6 +25473,11 @@ class Os extends Phaser.Scene {
     return this.input.hitTestPointer(e).length > 0;
   }
   create() {
+    // T14: arama/bildirim/uygulama değiştirme: dönüşte savaş kendiliğinden akmasın
+    this.duraklatKapat = null;
+    let gizlenince = () => this.scene.isActive() && !this.sonucEkrani && this.openPause();
+    this.game.events.on("hidden", gizlenince);
+    this.events.once("shutdown", () => this.game.events.off("hidden", gizlenince));
     (As(this),
       (this.gates = []),
       this.buildTopBar(),
@@ -26866,6 +26889,7 @@ class Os extends Phaser.Scene {
     if (this.modalOpen || this.b.ended) return;
     (this.b.closeMenu(),
       this.modal((e) => {
+        this.duraklatKapat = () => ((this.duraklatKapat = null), e());
         // panel: başlık şeridinin tacı dahil üstteki sayaçların altında boşluk bırakır
         let B = MENU,
           PW = 640,
@@ -26879,9 +26903,9 @@ class Os extends Phaser.Scene {
         t.add(this.add.zone(0, 0, PW, PH).setInteractive());
         let y0 = -PH / 2 + 124,
           adim = B.dugmeY + B.dugmeArasi;
-        t.add(menuDugme(this, 0, y0, m("hud.resume"), () => e(), !0));
-        t.add(menuDugme(this, 0, y0 + adim, m("hud.restart"), () => (e(), this.restart())));
-        t.add(menuDugme(this, 0, y0 + adim * 2, m("hud.quit"), () => (e(), this.b.scene.start("Map")), "tehlike"));
+        t.add(menuDugme(this, 0, y0, m("hud.resume"), () => this.duraklatKapat(), !0));
+        t.add(menuDugme(this, 0, y0 + adim, m("hud.restart"), () => (this.duraklatKapat(), this.restart())));
+        t.add(menuDugme(this, 0, y0 + adim * 2, m("hud.quit"), () => (this.duraklatKapat(), this.b.scene.start("Map")), "tehlike"));
         let ay = y0 + adim * 2 + B.dugmeY / 2 + 34,
           g = this.add.graphics();
         (g.lineStyle(1.5, B.cerceve, 0.45), g.lineBetween(-PW / 2 + 120, ay, PW / 2 - 120, ay), t.add(g));
