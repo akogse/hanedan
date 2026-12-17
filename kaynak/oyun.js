@@ -15600,7 +15600,7 @@ class _s extends Phaser.Scene {
           (this.closeModal(), this.time.delayedCall(500, () => this.katilimKontrol()));
         }, "gold", { size: 32 }),
       );
-      return (t.setScale(0.9), this.tweens.add({ targets: t, scale: 1, duration: 260, ease: "Back.Out" }), [t]);
+      return ([t]);
     });
   }
   vakayiname(e, t = !1) {
@@ -15957,7 +15957,12 @@ class _s extends Phaser.Scene {
   }
   update(e, t) {
     // pencere içeriği sonradan çizilebilir (sekme, geç yüklenen görsel): birkaç karede bir yeniden sığdırılır
-    if (this.modal?.length && ((this._sigS = (this._sigS ?? 0) + 1) % 6 === 0)) this.pencereSigdir();
+    if (this.modal?.length && !this._aciliyor && ((this._sigS = (this._sigS ?? 0) + 1) % 6 === 0)) {
+      // yalnız içerik gerçekten değiştiyse (nesne sayısı ya da yeni doku): nabız gibi atan öğeler pencereyi oynatmasın
+      let say = (l) => l.reduce((n, o) => n + 1 + (o.list ? say(o.list) : 0), 0),
+        iz = say(this.modal) + ":" + Object.keys(this.textures.list).length;
+      if (iz !== this._sigIz) ((this._sigIz = iz), this.pencereSigdir());
+    }
     if (this.drag.on || Math.abs(this.vel) < 0.05) return;
     (this.setScroll(this.scroll + this.vel * (t / 16)), (this.vel *= Math.pow(0.92, t / 16)));
   }
@@ -16688,9 +16693,9 @@ class _s extends Phaser.Scene {
     });
     kap.add(F(this, -220, PH / 2 - 132, 360, 92, m("takvim.al"), () => al(!1), "gold", { size: 34 }));
     kap.add(F(this, 220, PH / 2 - 132, 400, 92, m("takvim.katla"), () => al(!0), "stone", { size: 30, icon: "ikon_oynat" }));
-    ((kap.alpha = 0), this.tweens.add({ targets: kap, alpha: 1, duration: 260 }));
+    
     let bg = Tt(this, 0.6, () => al(!1));
-    ((this.modal = [bg, kap]), this.modal.forEach((q, a) => q.setDepth(100 + a)));
+    ((this.modal = [bg, kap]), this.modal.forEach((q, a) => q.setDepth(100 + a)), this.pencereAc());
   }
   rehberKontrol() {
     if (!this.scene.isActive()) return;
@@ -17156,7 +17161,7 @@ class _s extends Phaser.Scene {
         sx = mh.scaleX;
       (kap.add(mh), this.tweens.add({ targets: mh, scale: { from: sx * 0.92, to: sx * 1.06 }, alpha: { from: 0.75, to: 1 }, duration: 700, yoyo: !0, repeat: -1 }));
     }
-    ((this.modal = [zemin, kap]), zemin.setDepth?.(100), kap.setDepth(101));
+    ((this.modal = [zemin, kap]), zemin.setDepth?.(100), kap.setDepth(101), this.pencereAc());
     arkaBekle(() => {
       if (!this.sys.isActive() || this.modal[1] !== kap) return;
       (this.closeModal(), cb());
@@ -17168,13 +17173,36 @@ class _s extends Phaser.Scene {
     this.closeModal();
     let t = Tt(this, 0.55, () => this.closeModal());
     ((this.modal = [t, ...e()]), this.modal.forEach((s, a) => s.setDepth?.(100 + a)));
-    this.pencereSigdir();
+    this.pencereAc();
     // pencere açıkken alt menü ve sağ sütun gizlenir (pencereyle yarışmasın, çerçeveler üst üste binmesin); üst çubuk kalır
     this.gizliArayuz = this.children.list.filter((o) => o.depth >= 30 && o.depth < 100 && o.visible && o.alpha > 0.05 && !this.modal.includes(o) && o.getBounds && o.getBounds().bottom > 200);
     for (let o of this.gizliArayuz) o.setVisible(!1);
   }
   // pencere (başlık şeridinin tacı dahil) üst çubuğun altında boşluk bırakarak ekrana sığar; gerekirse orantılı küçülür
+  // N100: açılış tek harekettir. Pencere önce son boyutuna/yerine sığdırılır, sonra yalnız o hedefe doğru büyüyüp belirir;
+  // hareket sürerken yeniden sığdırma yapılmaz (eskiden tween ile sığdırma birbirini ezip pencereyi titretiyordu).
+  pencereAc() {
+    this._aciliyor = !1;
+    this.acilisTw?.remove();
+    this.pencereSigdir();
+    let par = this.modal.slice(1).filter((o) => o.setScale && o.setPosition),
+      son = par.map((o) => {
+        let tam = o.tamEkran || (o.type !== "Container" && o.getBounds?.().width >= T * 0.9);
+        return { o, x: o.x, y: o.y, sx: o.scaleX, sy: o.scaleY, a: o.alpha, tam };
+      }),
+      kur = (p) => {
+        for (let q of son) {
+          if (!q.o.active) continue;
+          let k = q.tam ? 1 : 0.94 + 0.06 * p;
+          (q.o.setPosition(q.tam ? q.x : T / 2 + (q.x - T / 2) * k, q.tam ? q.y : w / 2 + (q.y - w / 2) * k), q.o.setScale(q.sx * k, q.sy * k), q.o.setAlpha(q.a * p));
+        }
+      };
+    this._aciliyor = !0;
+    kur(0);
+    this.acilisTw = this.tweens.addCounter({ from: 0, to: 1, duration: 180, ease: "Cubic.Out", onUpdate: (tw) => kur(tw.getValue()), onComplete: () => (kur(1), (this._aciliyor = !1)) });
+  }
   pencereSigdir() {
+    if (this._aciliyor) return;
     let par = this.modal.slice(1).filter((o) => o.getBounds && o.visible !== !1);
     if (!par.length) return;
     // tam ekran sahne (Taç Ağacı, vakayiname kitabı gibi) küçültülmez
@@ -17275,7 +17303,7 @@ class _s extends Phaser.Scene {
         );
       });
       t.add(this.add.text(0, PH / 2 - 66, m("secim.dusen"), { ...z(24, "#ff9a7a", "800"), align: "center" }).setOrigin(0.5));
-      return (t.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), t.setScale(0.9), this.tweens.add({ targets: t, scale: 1, duration: 200, ease: "Back.Out" }), [t]);
+      return (t.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [t]);
     });
   }
   stagePanel(e) {
@@ -17761,8 +17789,8 @@ class _s extends Phaser.Scene {
         t.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())),
         // brifing büyük açılır: ekranın tüm yüksekliğini kullanır (pencere sığdırma gerekirse küçültür)
         (t.ustPay = 142),
-        t.setScale(0.9),
-        this.tweens.add({ targets: t, scale: 1, duration: 200, ease: "Back.Out", onComplete: () => this.pencereSigdir() }),
+        
+
         [t]
       );
     });
@@ -17949,7 +17977,7 @@ class _s extends Phaser.Scene {
       ((this.cantaSec = (id) => ((secili = id), ganimetBul(id) && (ganimetBul(id).yeni = !1), ciz())), ciz());
       // eşya çizimleri ilk açılışta arkadan gelir; gelince bir kez yeniden çiz
       sayfaIste(this, [...new Set(canta().map(ganimetCizimAnahtar))].filter(M), () => e.active && ciz());
-      return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), e.setScale(0.92), this.tweens.add({ targets: e, scale: 1, duration: 200, ease: "Back.Out", onComplete: () => this.pencereSigdir() }), [e]);
+      return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
     });
   }
   heroPanel() {
@@ -18559,7 +18587,7 @@ class _s extends Phaser.Scene {
             }
           });
         };
-      return (ciz(sekme), e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), e.setScale(0.9), this.tweens.add({ targets: e, scale: 1, duration: 200, ease: "Back.Out" }), [e]);
+      return (ciz(sekme), e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
     });
   }
   // ---- Kraliyet Hazinedarı (mağaza) ----
@@ -18708,7 +18736,7 @@ class _s extends Phaser.Scene {
         }
       }
       DEMO_ODEME && !Odeme.uygulama() && e.add(kutu(this.add.text(LX, PH / 2 - 118, m("mg.demo"), { ...z(28, "#9aa3b8", "700"), align: "center" }).setOrigin(0.5, 0), LW, 70, 24));
-      return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), e.setScale(0.9), this.tweens.add({ targets: e, scale: 1, duration: 200, ease: "Back.Out" }), [e]);
+      return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
     });
   }
   satinAl(k, x, y, kap) {
