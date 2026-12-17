@@ -48,8 +48,65 @@ def uret(b, n):
     return istek("/sound-generation", g)
 
 
+def tts_satirlari(yol="notlar/tts_satirlar.txt"):
+    """Satır biçimi: dosya_adi.mp3 | Ses adı (ElevenLabs kitaplığındaki ad, büyük/küçük fark etmez) | metin"""
+    out = []
+    for l in open(yol, encoding="utf-8"):
+        l = l.strip()
+        if not l or l.startswith("#"):
+            continue
+        ad, ses, metin = [x.strip() for x in l.split("|", 2)]
+        out.append({"ad": ad, "ses": ses, "metin": metin})
+    return out
+
+
+def sesler():
+    d = json.loads(istek("/voices"))
+    return {v["name"].strip().lower(): v["voice_id"] for v in d.get("voices", [])}
+
+
+def tts(sid, metin):
+    return istek("/text-to-speech/%s?output_format=mp3_44100_128" % sid,
+                 {"text": metin, "model_id": "eleven_v3"})
+
+
+def tts_calis(secim, var):
+    os.makedirs("cikti", exist_ok=True)
+    k0 = kredi()
+    satir = ["başlangıç kredisi: %s" % (k0,)]
+    try:
+        tablo = sesler()
+    except Exception as e:  # noqa: BLE001
+        tablo = {}
+        satir.append("HATA ses listesi okunamadı: %s" % e)
+    satir.append("kitaplıktaki sesler: " + ", ".join(sorted(tablo)))
+    liste = tts_satirlari()
+    if secim not in ("tts", "tts_hepsi"):
+        adlar = set(x.strip() for x in secim[4:].split(","))
+        liste = [b for b in liste if b["ad"] in adlar]
+    for b in liste:
+        sid = next((v for k, v in tablo.items() if b["ses"].lower() in k), None)
+        if not sid:
+            satir.append("SES YOK %s: '%s' kitaplıkta bulunamadı" % (b["ad"], b["ses"]))
+            continue
+        for v in range(1, var + 1):
+            hedef = "cikti/%s__v%d.mp3" % (b["ad"][:-4], v)
+            try:
+                open(hedef, "wb").write(tts(sid, b["metin"]))
+                satir.append("tamam %s" % hedef)
+            except urllib.error.HTTPError as e:
+                satir.append("HATA %s %s %s" % (hedef, e.code, e.read()[:300].decode("utf-8", "replace")))
+    k1 = kredi()
+    satir.append("bitiş kredisi: %s" % (k1,))
+    open("cikti/rapor.txt", "w", encoding="utf-8").write("\n".join(satir) + "\n")
+    print("\n".join(satir))
+
+
 if __name__ == "__main__":
     secim, var = sys.argv[1], int(sys.argv[2])
+    if secim.startswith("tts"):
+        tts_calis(secim, var)
+        sys.exit(0)
     hepsi = oku()
     assert len(hepsi) >= 100, "prompt dosyası okunamadı: %d blok" % len(hepsi)
     if secim == "deneme":

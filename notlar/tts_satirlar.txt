@@ -1,0 +1,26 @@
+# İngilizce kahraman replikleri (Türkçeleriyle aynı an, aynı karakter). Biçim: dosya | ElevenLabs ses adı | metin
+# Sesler kullanıcının ElevenLabs kitaplığındaki Voice Design sesleri (Türkçe repliklerde kullanılanlar). Model eleven_v3.
+ses_kahraman_aldric_secim_en.mp3 | Aldric | [calm, steady] At your command.
+ses_kahraman_aldric_secim_2_en.mp3 | Aldric | [firm] My shield is ready.
+ses_kahraman_aldric_emir_en.mp3 | Aldric | [resolute] I'll hold the road!
+ses_kahraman_aldric_emir_2_en.mp3 | Aldric | [steady] Moving there now.
+ses_kahraman_aldric_buyu_en.mp3 | Aldric | [battle cry] For the King!
+ses_kahraman_aldric_zafer_en.mp3 | Aldric | [proud, weary] The kingdom still stands.
+ses_kahraman_sarya_secim_en.mp3 | Sarya | [sharp, focused] I've got eyes on them.
+ses_kahraman_sarya_secim_2_en.mp3 | Sarya | [confident] Arrow nocked.
+ses_kahraman_sarya_emir_en.mp3 | Sarya | [whispering] Moving quietly.
+ses_kahraman_sarya_emir_2_en.mp3 | Sarya | [quick] Better view from there.
+ses_kahraman_sarya_buyu_en.mp3 | Sarya | [fierce shout] Ravens, fly!
+ses_kahraman_sarya_zafer_en.mp3 | Sarya | [satisfied, a little smug] Not a single arrow wasted.
+ses_kahraman_velmora_secim_en.mp3 | Velmora | [softly, mysterious] The runes are whispering...
+ses_kahraman_velmora_secim_2_en.mp3 | Velmora | [calm] I am listening.
+ses_kahraman_velmora_emir_en.mp3 | Velmora | [measured] Let the path open.
+ses_kahraman_velmora_emir_2_en.mp3 | Velmora | [serene] I will be there.
+ses_kahraman_velmora_buyu_en.mp3 | Velmora | [commanding, echoing] Elements, awaken!
+ses_kahraman_velmora_zafer_en.mp3 | Velmora | [quiet, grave] The dead did not win today.
+ses_kahraman_thorgar_secim_en.mp3 | Thorgar | [hearty] Hammer's ready!
+ses_kahraman_thorgar_secim_2_en.mp3 | Thorgar | [gruff, amused] What are we forging?
+ses_kahraman_thorgar_emir_en.mp3 | Thorgar | [laughs] Short legs, coming through!
+ses_kahraman_thorgar_emir_2_en.mp3 | Thorgar | [booming] Off we go!
+ses_kahraman_thorgar_buyu_en.mp3 | Thorgar | [roaring] Hear the anvil ring!
+ses_kahraman_thorgar_zafer_en.mp3 | Thorgar | [laughs heartily] Ha! Iron always wins.

@@ -810,3 +810,63 @@ Nerede: 32. bölüm sonu, Kemik Kral yenildikten sonraki son sahne ve jenerik. Z
 ---
 Epic yet bittersweet orchestral dark fantasy finale theme: begins quietly with a lone solo cello and soft choir over cold shimmering strings, grows into a noble heroic brass and full orchestra theme of hard-won victory with powerful war drums, then softens into a mysterious icy ending with high strings and a distant horn that hints the story continues. Cinematic medieval kingdom, emotional, instrumental only.
 ---
+
+[132] muhur_basma.mp3   (SFX · 0,6 sn)
+Nerede: Giriş Ödülü'nde karta "alındı" mührü basılırken (genel muhur sesinden ayrı, daha ağır ve kesin).
+---
+A heavy red wax seal stamp pressed down firmly onto thick parchment: a short soft squish of warm wax and a solid deep wooden thump, decisive and satisfying. Close-miked, very short, medieval, no music, no voice.
+---
+
+[133] sayac_tik.mp3   (SFX · 0,3 sn)
+Nerede: Ödül sayacı sayarak artarken her adımda (çok hızlı art arda çalar, yorucu olmamalı).
+---
+A single tiny bright gold coin tick, crisp and light like a small coin dropping onto a stack, very short with almost no tail, pleasant when repeated rapidly. No music, no voice.
+---
+
+[134] kale_tehlikede.mp3   (SFX · 2 sn)
+Nerede: Kale canı tehlikeli seviyeye düştüğünde bir kez çalan uyarı.
+---
+Urgent medieval castle alarm: a large bronze warning bell struck twice with a deep resonant clang, under it a short low ominous horn swell, tense and serious but not deafening. Fantasy siege game, no music beyond the horn, no voice.
+---
+
+[135] boss_giris.mp3   (SFX · 3 sn)
+Nerede: Boss ilk kez sahneye çıkarken (tanıtım kartı ve kamera vurgusu).
+---
+Dramatic dark fantasy boss entrance: heavy distant footsteps shaking the ground, a deep monstrous growl rising, then a massive low orchestral hit with a dark choir accent and rumbling tail. Cinematic, threatening, powerful, no words.
+---
+
+[136] mabet_kutsama.mp3   (SFX · 2 sn)
+Nerede: Savaşta element tapınağı (mabet) seçildiğinde kutsama anı.
+---
+A sacred elemental blessing: a soft ethereal choir swell with shimmering crystal chimes and a warm rising magical whoosh, ending in a gentle resonant glow tone. Holy, mystical, uplifting, fantasy game, no words.
+---
+
+[137] ikinci_sans.mp3   (SFX · 1,5 sn)
+Nerede: Kale düşmek üzereyken açılan "ikinci şans" penceresi.
+---
+A tense heartbeat-like low drum thump followed by a hopeful rising shimmer and a single clear bell tone, the feeling of a last chance. Fantasy game, short, dramatic, no music bed, no voice.
+---
+
+[138] muzik_menu.mp3   (MÜZİK · 120 sn)
+Nerede: Açılış ve ana menü: oyunun ilk duyulan müziği, kalenin gece manzarası üstünde.
+---
+Majestic and mysterious dark fantasy main menu theme: opens with a distant lone horn and soft harp over gentle night strings, then a noble heroic melody on cellos and French horns with a soft choir, restrained war drums in the background, sense of an ancient kingdom under siege at night, inviting and grand but not loud, seamless loop, instrumental only.
+---
+
+[139] ortam_orman.mp3   (AMBİYANS · 20 sn, döngü)
+Nerede: Ormanlık ve tarla bölümlerinin ortam sesi (gündüz).
+---
+Daytime medieval countryside forest ambience: gentle wind through leaves and tall grass, distant songbirds, a woodpecker far away, soft rustling, a faint stream, calm and natural, seamless loop, no music, no voice.
+---
+
+[140] ortam_bataklik.mp3   (AMBİYANS · 20 sn, döngü)
+Nerede: Bataklık bölümlerinin ortam sesi.
+---
+Eerie swamp ambience: slow bubbling mud, croaking frogs, buzzing insects, dripping water, a distant strange bird call, damp and murky atmosphere, seamless loop, no music, no voice.
+---
+
+[141] ortam_kiyi.mp3   (AMBİYANS · 20 sn, döngü)
+Nerede: Kıyı ve liman bölümlerinin ortam sesi.
+---
+Stormy coastal harbor ambience: waves crashing on rocks and wooden piers, creaking ship ropes and timbers, seagulls crying in strong wind, distant rumble of the sea, seamless loop, no music, no voice.
+---
