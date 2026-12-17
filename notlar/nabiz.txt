@@ -1,2 +1,1 @@
-19:40 | inceleyen: N103 T23–T30 + N97 inceleme bulguları | sıradaki: N101+N102+N103
-17.12 19:32 | bitti: N102'nin kod açıkları (geri tuşu, arka planda duraklatma, saat istismarı, EN tekil; hata-duzeltme) | sıradaki: tam tur bulguları, T11-T22 denetimleri
+19:48 | inceleyen: N105 oyun geneli yazı sistemi | sıradaki: N101–N105
