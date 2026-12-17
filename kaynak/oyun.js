@@ -5039,7 +5039,7 @@ var $t = {
   "gel.y3": "büyüler güçlendi",
   "gel.y5": "üstün büyü açıldı",
   "gel.yildizTam": "5 yıldız",
-  "gel.yAlt": "Her yıldız +%8 can ve güç. 3 yıldızda güçlü büyü, 5 yıldızda üstün büyü.",
+  "gel.yAlt": "Yıldız: +%8 güç, can\n3 yıldız: güçlü büyü\n5 yıldız: üstün büyü",
   "gel.y3d": "3 yıldız · büyüler +%25\n5 yıldız · üstün büyü",
   "gel.y5d": "5 yıldız: üstün büyü açık.",
   "gel.agac": "Yetenek Ağacı",
@@ -5047,9 +5047,9 @@ var $t = {
   "gel.dal.saldiri": "Saldırı",
   "gel.dal.savunma": "Savunma",
   "gel.dal.buyu": "Büyü",
-  "gel.dalD.saldiri": "Her basamak +%8 güç",
-  "gel.dalD.savunma": "Her basamak +%10 can",
-  "gel.dalD.buyu": "Her basamak −%6 bekleme",
+  "gel.dalD.saldiri": "+%8 güç",
+  "gel.dalD.savunma": "+%10 can",
+  "gel.dalD.buyu": "−%6 bekleme",
   "gel.sifirla": "Sıfırla · {n}",
   "gel.runler": "Rünler",
   "gel.yuvaY3": "3 yıldızda açılır",
@@ -6379,7 +6379,7 @@ var Ls = {
   "gel.y3": "spells empowered",
   "gel.y5": "ultimate spell unlocked",
   "gel.yildizTam": "5 stars",
-  "gel.yAlt": "Each star +8% life and power. 3 stars stronger spells, 5 stars ultimate.",
+  "gel.yAlt": "Star: +8% life, power\n3 stars: more power\n5 stars: ultimate",
   "gel.y3d": "3 stars · spells +25%\n5 stars · ultimate spell",
   "gel.y5d": "5 stars: ultimate spell unlocked.",
   "gel.agac": "Skill Tree",
@@ -6387,9 +6387,9 @@ var Ls = {
   "gel.dal.saldiri": "Attack",
   "gel.dal.savunma": "Defense",
   "gel.dal.buyu": "Magic",
-  "gel.dalD.saldiri": "Each step +8% power",
-  "gel.dalD.savunma": "Each step +10% life",
-  "gel.dalD.buyu": "Each step −6% cooldown",
+  "gel.dalD.saldiri": "+8% power",
+  "gel.dalD.savunma": "+10% life",
+  "gel.dalD.buyu": "−6% cooldown",
   "gel.sifirla": "Reset · {n}",
   "gel.runler": "Runes",
   "gel.yuvaY3": "Opens at 3 stars",
@@ -18369,7 +18369,7 @@ class _s extends Phaser.Scene {
   heroDetay(h) {
     this.openModal(() => {
       let PW = 1720,
-        PH = 820,
+        PH = 870, // 39px yazılar için satır aralıkları açıldı
         e = this.add.container(T / 2, w / 2 + 10),
         i = he[h];
       (e.add(pe(this, 0, 0, PW, PH, m(i.nameKey).replace(/^(Sir|Sör) /, ""))), e.add(this.add.zone(0, 0, PW, PH).setInteractive()));
@@ -18384,12 +18384,12 @@ class _s extends Phaser.Scene {
             LX = -PW / 2 + 70;
           // sol: portre, seviye, eğitim
           let PX = LX + 150,
-            PY = -PH / 2 + 222,
+            PY = -PH / 2 + 212,
             YC = M("kahraman_yildiz_cercevesi");
           ic.add(Ae(this, PX, PY, YC ? 104 : 112, "kahraman_" + h + "_portre", i.color));
           if (YC) {
             // çerçevenin alt yayındaki beş yıldız yuvası (görselden ölçüldü); kazanılan yıldız yuvaya oturur
-            let FW = 372;
+            let FW = 340;
             ic.add(wt(C(this, PX, PY, "kahraman_yildiz_cercevesi", 1), FW));
             [[-0.262, 0.29], [-0.133, 0.351], [0.001, 0.371], [0.133, 0.351], [0.251, 0.29]].forEach(([dx, dy], q) => q < y && ic.add(wt(C(this, PX + dx * FW, PY + dy * FW, "ikon_yildiz", 1), 38)));
           } else
@@ -18398,10 +18398,9 @@ class _s extends Phaser.Scene {
                 st = C(this, PX + Math.cos(a) * 142, PY + Math.sin(a) * 142, q < y ? "ikon_yildiz" : "ikon_yildiz_bos", 1);
               (wt(st, 46), q >= y && st.setAlpha(0.5), ic.add(st));
             }
-          ic.add(this.add.text(LX + 150, -PH / 2 + 434, m("hero.level", { n: lv }), z(28, "#f4dc90", "900")).setOrigin(0.5));
-          ic.add(this.add.text(LX + 150, -PH / 2 + 470, m("gel.guc", { n: Math.round(heroCarpan(h).guc * 100) }), z(24, "#e9e1cc", "800")).setOrigin(0.5));
+          ic.add(sigdir(this.add.text(LX + 150, -PH / 2 + 424, m("hero.level", { n: lv }) + " · " + m("gel.guc", { n: Math.round(heroCarpan(h).guc * 100) }), z(28, "#f4dc90", "900")).setOrigin(0.5), 368));
           let EG = 40;
-          ic.add(F(this, LX + 150, -PH / 2 + 540, 320, 80, m("egit.dugme") + " · " + EG, () => {
+          ic.add(F(this, LX + 150, -PH / 2 + 502, 320, 80, m("egit.dugme") + " · " + EG, () => {
             if ((sv.treasure ?? 0) < EG) return void (V("ui_tik"), this.toast(m("egit.yok") + " (" + (sv.treasure ?? 0) + ")"));
             let lv0 = Ne(sv.heroXp[h] ?? 0);
             ((sv.treasure -= EG), (sv.heroXp[h] = (sv.heroXp[h] ?? 0) + 50), j(), odulSesi(this));
@@ -18411,12 +18410,12 @@ class _s extends Phaser.Scene {
           // yıldız yükseltme
           if (y < 5) {
             let bd = YILDIZ_BEDEL[y];
-            ic.add(F(this, LX + 150, -PH / 2 + 626, 340, 80, m("gel.yildiz", { n: bd.toLocaleString(Ue()) }), () => {
+            ic.add(F(this, LX + 150, -PH / 2 + 590, 340, 80, m("gel.yildiz", { n: bd.toLocaleString(Ue()) }), () => {
               if ((sv.diamonds ?? 0) < bd) return void (V("ui_tik"), this.toast(m("emanet.elmasYok", { n: bd - (sv.diamonds ?? 0) })));
               (((sv.heroYildiz ??= {})[h] = y + 1), (sv.diamonds -= bd), j(), Ie("seviye_atlama", "muhur"), this.toast(m("gel.yildizOldu", { n: y + 1 }) + (y + 1 === 3 ? " · " + m("gel.y3") : y + 1 === 5 ? " · " + m("gel.y5") : "")), this.plakaYenile(), ciz());
             }, "stone", { icon: "ikon_elmas", size: 28 }));
-          } else ic.add(this.add.text(LX + 150, -PH / 2 + 626, m("gel.yildizTam"), z(26, "#f2d98a", "900")).setOrigin(0.5));
-          ic.add(this.add.text(LX + 150, -PH / 2 + 678, m(y >= 5 ? "gel.y5d" : y >= 3 ? "gel.y3d" : "gel.yAlt"), { ...z(26, "#d8d0bc", "800"), align: "center", wordWrap: { width: 340, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
+          } else ic.add(this.add.text(LX + 150, -PH / 2 + 590, m("gel.yildizTam"), z(26, "#f2d98a", "900")).setOrigin(0.5));
+          ic.add(kutu(this.add.text(LX + 172, -PH / 2 + 640, m(y >= 5 ? "gel.y5d" : y >= 3 ? "gel.y3d" : "gel.yAlt"), { ...z(26, "#d8d0bc", "800"), align: "center", lineSpacing: -4, wordWrap: { width: 340, useAdvancedWrap: !0 } }).setOrigin(0.5, 0), 340, 160, 32));
           // orta: yetenek ağacı (3 dal × 4 basamak)
           let AX = -PW / 2 + 470,
             ag = heroAgac(h),
@@ -18428,14 +18427,14 @@ class _s extends Phaser.Scene {
               ik = "yetenek_" + h + "_" + d,
               ika = M(ik) ? ik : { saldiri: "ikon_kilic", savunma: "ikon_kalkan", buyu: "ikon_buyu" }[d];
             ic.add(wt(C(this, cx, -PH / 2 + 236, ika, 1), 100));
-            ic.add(this.add.text(cx, -PH / 2 + 300, m("gel.dal." + d), z(26, "#f4dc90", "900")).setOrigin(0.5));
-            ic.add(this.add.text(cx, -PH / 2 + 316, m("gel.dalD." + d), { ...z(26, "#d8d0bc", "800"), align: "center", wordWrap: { width: 205, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
+            ic.add(this.add.text(cx, -PH / 2 + 310, m("gel.dal." + d), z(26, "#f4dc90", "900")).setOrigin(0.5));
+            ic.add(this.add.text(cx, -PH / 2 + 334, m("gel.dalD." + d), { ...z(26, "#d8d0bc", "800"), align: "center", lineSpacing: -6, wordWrap: { width: 210, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
             for (let n = 0; n < 4; n++) {
-              let yy = -PH / 2 + 436 + n * 76,
+              let yy = -PH / 2 + 468 + n * 80,
                 al = ag[d] > n,
                 sira = ag[d] === n,
                 g = this.add.graphics();
-              if (n > 0) (g.lineStyle(5, al ? 14200904 : 4210752, 1), g.lineBetween(cx, yy - 76 + 32, cx, yy - 32));
+              if (n > 0) (g.lineStyle(5, al ? 14200904 : 4210752, 1), g.lineBetween(cx, yy - 80 + 32, cx, yy - 32));
               (g.fillStyle(al ? 3812898 : 1315860, 1), g.fillCircle(cx, yy, 32), g.lineStyle(sira && pk > 0 ? 5 : 3, al ? 16766080 : sira && pk > 0 ? 10479871 : 6971992, 1), g.strokeCircle(cx, yy, 32), ic.add(g));
               ic.add(this.add.text(cx, yy, n === 3 ? "" : "+" + (n + 1), { ...z(26, al ? "#ffe6a0" : "#8d8676", "900") }).setOrigin(0.5));
               if (n === 3 && M("ikon_yildiz")) ic.add(this.add.image(cx, yy, "ikon_yildiz").setDisplaySize(40, 40).setAlpha(al ? 1 : 0.45));
@@ -18454,14 +18453,14 @@ class _s extends Phaser.Scene {
               ((sv.diamonds -= 100), (sv.agac ??= {})[h] = { saldiri: 0, savunma: 0, buyu: 0 }, j(), this.plakaYenile(), ciz());
             }, "stone", { icon: "ikon_elmas", size: 24 }));
           // sağ: rün yuvaları
-          let RX = PW / 2 - 480;
+          let RX = PW / 2 - 530;
           BAS(RX, -PH / 2 + 150, m("gel.runler"));
           this.runYuvalari(ic, "h:" + h, RX + 40, -PH / 2 + 236, ciz, !0);
           // büyüler: simge, ad ve durum (kilitli / 5★ üstün biçim)
           BAS(RX, -PH / 2 + 580, m("gel.buyuler"));
           i.spells.forEach((l, d) => {
             let acik = (P().bestStars[l.unlockStage - 1] ?? 0) > 0 || l.unlockStage <= 1,
-              yy = -PH / 2 + 648 + d * 76,
+              yy = -PH / 2 + 662 + d * 96,
               ust = d === ULT_IDX[h] && y >= 5,
               bk = buyuIkon(h, d, l.id);
             if (M(bk)) {
@@ -18469,8 +18468,8 @@ class _s extends Phaser.Scene {
               (!acik && bi.setTint(4210752).setAlpha(0.7), ic.add(bi));
             }
             if (!acik) ic.add(wt(C(this, RX + 40, yy, "ikon_kilit", 1), 28));
-            ic.add(sigdir(this.add.text(RX + 84, yy - 17, ust ? m("ust." + h).replace("!", "") : m(l.nameKey), z(24, acik ? "#f4dc90" : "#a39c88", "900")).setOrigin(0, 0.5), 360));
-            ic.add(sigdir(this.add.text(RX + 84, yy + 19, !acik ? m("spell.unlockAt", { n: l.unlockStage }) : d === ULT_IDX[h] && y < 5 ? m("gel.ust5") : ust ? m("gel.ustAcik") : m("gel.hazir"), z(26, "#d8d0bc", "800")).setOrigin(0, 0.5), 360));
+            ic.add(sigdir(this.add.text(RX + 84, yy - 22, ust ? m("ust." + h).replace("!", "") : m(l.nameKey), z(24, acik ? "#f4dc90" : "#a39c88", "900")).setOrigin(0, 0.5), 368));
+            ic.add(sigdir(this.add.text(RX + 84, yy + 23, !acik ? m("spell.unlockAt", { n: l.unlockStage }) : d === ULT_IDX[h] && y < 5 ? m("gel.ust5") : ust ? m("gel.ustAcik") : m("gel.hazir"), z(26, "#d8d0bc", "800")).setOrigin(0, 0.5), 368));
           });
         };
       return (ciz(), e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.heroPanel())), [e]);
@@ -18495,14 +18494,14 @@ class _s extends Phaser.Scene {
       }
       if (!acik) {
         ic.add(wt(C(this, x, y, "ikon_kilit", 1), YR * 0.75));
-        if (dikey) ic.add(this.add.text(x + 80, y, m(hedef.startsWith("h:") ? (q === 1 ? "gel.yuvaY3" : "gel.yuvaY5") : q === 1 ? "usta.yuva3" : "usta.yuva4"), { ...z(24, "#8d8676", "800"), wordWrap: { width: 250, useAdvancedWrap: !0 } }).setOrigin(0, 0.5));
+        if (dikey) ic.add(this.add.text(x + 80, y, m(hedef.startsWith("h:") ? (q === 1 ? "gel.yuvaY3" : "gel.yuvaY5") : q === 1 ? "usta.yuva3" : "usta.yuva4"), { ...z(24, "#8d8676", "800"), wordWrap: { width: 300, useAdvancedWrap: !0 }, lineSpacing: -8 }).setOrigin(0, 0.5));
         continue;
       }
       if (r0) {
         ic.add(wt(C(this, x, y, runGorsel(r0.t, r0.s), 1), IK));
         ic.add(this.add.text(x + YR * 0.72, y + YR * 0.62, String(r0.s), { ...z(24, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5));
-        if (dikey) ic.add(this.add.text(x + 80, y, m("run." + r0.t) + "\n" + m("run." + r0.t + ".d", { p: +(RUN_ETKI[r0.t] * r0.s).toFixed(1) }), { ...z(24, "#e9e1cc", "800"), lineSpacing: 2 }).setOrigin(0, 0.5));
-      } else if (dikey) ic.add(this.add.text(x + 80, y, m("run.bos"), { ...z(24, "#8d8676", "800"), wordWrap: { width: 250, useAdvancedWrap: !0 } }).setOrigin(0, 0.5));
+        if (dikey) ic.add(kutu(this.add.text(x + 80, y, m("run." + r0.t) + "\n" + m("run." + r0.t + ".d", { p: +(RUN_ETKI[r0.t] * r0.s).toFixed(1) }), { ...z(24, "#e9e1cc", "800"), lineSpacing: -8, wordWrap: { width: 300, useAdvancedWrap: !0 } }).setOrigin(0, 0.5), 300, 116, 30));
+      } else if (dikey) ic.add(this.add.text(x + 80, y, m("run.bos"), { ...z(24, "#8d8676", "800"), wordWrap: { width: 300, useAdvancedWrap: !0 }, lineSpacing: -8 }).setOrigin(0, 0.5));
       let zn = this.add.zone(x, y, YR * 2 + 10, YR * 2 + 10).setInteractive({ useHandCursor: !0 });
       (zn.on("pointerup", () => {
         V("ui_tik");

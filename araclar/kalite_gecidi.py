@@ -28,6 +28,8 @@ HARITA = [
     ('ayarlar', 's.settings()'), ('tac_agaci', 's.tacAgaci()'), ('brifing_1', 's.stagePanel(ce.find(e=>e.id===1))'),
     ('brifing_5', 's.stagePanel(ce.find(e=>e.id===5))'), ('brifing_16', 's.stagePanel(ce.find(e=>e.id===16))'),
     ('brifing_32', 's.stagePanel(ce.find(e=>e.id===32))'), ('vakayiname', 's.vakayiname()'),
+    ('detay_aldric', 's.heroDetay("aldric")'), ('detay_sarya', 's.heroDetay("sarya")'), ('detay_thorgar', 's.heroDetay("thorgar")'), ('detay_velmora', 's.heroDetay("velmora")'),
+    ('guc', 's.gucPanel()'), ('secim', 's.secimPanel(ce.find(e=>e.tur==="secim"))'), ('murekkep', 's.inkPanel(ce.find(e=>e.tur==="mabet")??ce.find(e=>e.id===8))'),
 ]
 SONUC = "h.tut=null; b.ended=true; h.endSequence(%s)"
 SAVAS = [

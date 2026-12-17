@@ -301,6 +301,7 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- BULGU (çalışan): 39px tabanı, kapıda olmayan ekranlarda satırları üst üste bindirmişti (kahraman detayı: ağaç açıklamaları düğümlere giriyordu). Düzeltildi; kapıya detay×4, güç, seçim, mürekkep eklendi, sıfır. Kapı dışında kalan ekranlar (savaş içi menüler, onaylar) aynı gözle taranacak. Brifingde bölüm 16/32 olay ve hava yazısı sığdırmayla ~24px: yerleşim kararı (N71) gerekiyor.
 - DURUM N105 (çalışan): kontrastı 4,5 altı yazı kalmadı (takvim miktarı, vakayiname koyulaştırıldı); tam geçit TR/EN 932x430 sıfır. Kalan: küçük (<39) satırlar (çoğu sığdırma ile 38) ve yaziRol.
 - BİTTİ N109 (çalışan): sesler anlama göre ayrıldı (ödül/satın alma = odul_ucus+sayac_tik, yeni açılan = kilit_acilis, kahraman gelişimi = seviye_atlama, upgrade yalnız kule; kule birleşimi de upgrade), Sarya yetenek sesi patlamaya hizalandı, ortam_kiyi Kızıl Pençe Limanı'na bağlandı. Sesli kayıt: notlar/inceleme/N107/ses_anlari.webm + ses_anlari.md (son 7 ses oyundan değil doğrudan çalındı). Kulakla dinlenmedi.
 - DURUM N101: ekran × test tablosu %16 dolu (114/726 hücre; T23–T30 satır olarak ayrıca, çoğu denetlenmedi).
