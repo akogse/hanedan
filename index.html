@@ -5022,6 +5022,7 @@ var $t = {
   "takvim.ad.sur": "Sur Taşı",
   "takvim.ad.bomba": "Bomba",
   "takvim.alindi": "Giriş ödülü: {o}",
+  "takvim.reklamYok": "Haberci şu an yok: ödülü normal alabilirsin",
   "tk.stok": "Elde {n}",
   "mey.kule": "En fazla {n} kule kur",
   "mey.hasarsiz": "Kale hiç can kaybetmesin",
@@ -6361,6 +6362,7 @@ var Ls = {
   "takvim.ad.sur": "Walls",
   "takvim.ad.bomba": "Bomb",
   "takvim.alindi": "Daily reward: {o}",
+  "takvim.reklamYok": "No herald right now: you can still claim the reward",
   "tk.stok": "Owned {n}",
   "mey.kule": "Build at most {n} towers",
   "mey.hasarsiz": "Lose no castle lives",
@@ -16799,15 +16801,20 @@ class _s extends Phaser.Scene {
       kap = this.add.container(T / 2, w / 2 + 20),
       al = async (kat) => {
         if (alindi) return;
-        if (kat && !(await reklamIzle(this, "takvim"))) return;
+        if (kat) {
+          // reklam gelmediyse düğme pasifleşir ve nedeni yazılır (sessiz düğme yok)
+          if (!(await reklamIzle(this, "takvim"))) return void (katla.active && (katla.setEnabled(!1), this.toast(m("takvim.reklamYok"))));
+          if (alindi || !kap.active) return;
+        }
         alindi = !0;
+        let once = [t.treasure ?? 0, t.diamonds ?? 0];
         let o = TAKVIM[bugun],
           k = kat ? 2 : 1;
         if (o.tk) ((t.tkStok ??= {})[o.tk] = (t.tkStok[o.tk] ?? 0) + k);
         else if (o.diamonds) t.diamonds = (t.diamonds ?? 0) + o.diamonds * k;
         else t.treasure = (t.treasure ?? 0) + o.treasure * k;
         ((tk.gun += 1), (tk.son = gunTarih()), j(), V("muhur"), istat("takvim"));
-        (this.closeModal(), this.toast(m("takvim.alindi", { o: takvimYazi(o, k) })), this.plakaYenile?.());
+        this.takvimAn(kap, x0 + bugun * (KW + ARA), -30, o, k, once);
       };
     kap.add(pe(this, 0, 0, PW, PH, m("takvim.baslik")));
     kap.add(this.add.zone(0, 0, PW, PH).setInteractive());
@@ -16822,7 +16829,12 @@ class _s extends Phaser.Scene {
         gecti = i < bugun,
         bu = i === bugun,
         son = i === 6;
-      if (bu && M("z_isik")) kap.add(this.add.image(x, y, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.55).setScale(330 / this.textures.get("z_isik").getSourceImage().width));
+      if (bu && M("z_isik")) {
+        // bugünün kartı arkasında nabız gibi atan ışık
+        let isik = this.add.image(x, y, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.4).setScale(330 / this.textures.get("z_isik").getSourceImage().width);
+        kap.add(isik);
+        this.tweens.add({ targets: isik, alpha: 0.8, scale: isik.scale * 1.14, duration: 850, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
+      }
       let kart = this.add.image(x, y, bu ? "takvim_gun_karti_bugun" : son ? "takvim_gun_karti_yedinci" : "takvim_gun_karti").setDisplaySize(KW, KH);
       gecti && kart.setTint(9079434);
       kap.add(kart);
@@ -16834,12 +16846,98 @@ class _s extends Phaser.Scene {
       // kart altı kısa ad her kartta (ritim)
       kap.add(sigdir(this.add.text(x, y + KH / 2 + 26, m("takvim.ad." + (o.tk ?? (o.diamonds ? "elmas" : "hazine"))), { ...z(30, "#f4dc90", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5), KW + 8));
       if (gecti) kap.add(muhur(this, x, y, 34));
+      // 7. gün her zaman ayrıcalıklı: üstünden ara ara ışık süpürmesi
+      if (son && !gecti) {
+        let supur = () =>
+          kap.active &&
+          !alindi &&
+          p9Efx(this, "efx_kazanim_parilti", (sp) => {
+            if (!kap.active) return void sp.destroy();
+            (sp.setPosition(x, y).setDisplaySize(KW * 1.15, KH).setBlendMode(Phaser.BlendModes.ADD), kap.add(sp), sp.once("animationcomplete", () => sp.destroy()));
+          });
+        this.time.delayedCall(400, supur);
+        let tekrar = this.time.addEvent({ delay: 2600, loop: !0, callback: supur });
+        kap.once("destroy", () => tekrar.remove());
+      }
     });
     kap.add(F(this, -225, PH / 2 - 132, 420, 100, m("takvim.al"), () => al(!1), "stone"));
-    kap.add(F(this, 225, PH / 2 - 132, 420, 100, m("takvim.katla"), () => al(!0), "gold", { icon: "ikon_oynat" }));
+    let katla = F(this, 225, PH / 2 - 132, 420, 100, m("takvim.katla"), () => al(!0), "gold", { icon: "ikon_oynat" });
+    kap.add(katla);
     
     let bg = Tt(this, 0.6, () => al(!1));
     ((this.modal = [bg, kap]), this.modal.forEach((q, a) => q.setDepth(100 + a)), this.pencereAc());
+  }
+  // N104-EK: ödül bir andır — mühür basılır, simgeler sayaca uçar, sayaç sayarak artar; dokunan bekletilmez
+  takvimAn(kap, x, y, o, k, once) {
+    let zamanlar = [],
+      ucanlar = [],
+      bitti = !1,
+      bekle = (ms, fn) => zamanlar.push(this.time.delayedCall(ms, fn)),
+      birim = o.tk ? null : o.diamonds ? 1 : 0,
+      bitir = () => {
+        if (bitti) return;
+        bitti = !0;
+        zamanlar.forEach((z0) => z0.remove());
+        ucanlar.forEach((u) => (this.tweens.killTweensOf(u), u.destroy()));
+        perde.destroy();
+        (this.closeModal(), this.toast(m("takvim.alindi", { o: takvimYazi(o, k) })), this.plakaYenile?.());
+        // sayaç eski değerden yenisine sayarak çıkar ve hafifçe büyür
+        let yazi = birim === null ? null : this.plakaYazi?.[birim];
+        if (yazi?.active) {
+          let son = [P().treasure ?? 0, P().diamonds ?? 0][birim],
+            s0 = { v: once[birim] },
+            olcek = yazi.scale;
+          yazi.setText(String(once[birim]));
+          this.tweens.add({ targets: s0, v: son, duration: 600, ease: "Cubic.Out", onUpdate: () => yazi.active && yazi.setText(String(Math.round(s0.v))) });
+          this.tweens.add({ targets: yazi, scale: olcek * 1.25, duration: 150, yoyo: !0, repeat: 1 });
+          V("altin", { volume: 0.8 });
+        }
+      },
+      perde = this.add.zone(T / 2, w / 2, T * 2, w * 2).setInteractive().setDepth(300);
+    // yanlışlıkla çift dokunuş anı yutmasın
+    bekle(250, () => perde.on("pointerup", bitir));
+    let damga = muhur(this, x, y, 52);
+    (kap.add(damga), damga.setScale(2.4).setAlpha(0));
+    this.tweens.add({ targets: damga, scale: 1, alpha: 1, duration: 260, ease: "Quad.In", onComplete: () => kap.active && V("muhur") });
+    if (k > 1) {
+      bekle(300, () => {
+        p9Efx(this, "efx_seviye_atlama", (sp) => {
+          if (!kap.active) return void sp.destroy();
+          (sp.setPosition(x, y).setDisplaySize(330, 330).setBlendMode(Phaser.BlendModes.ADD), kap.add(sp), sp.once("animationcomplete", () => sp.destroy()));
+        });
+        let iki = this.add.text(x, y - 40, "×2", { fontFamily: DD, fontStyle: "900", fontSize: "88px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 10 }).setOrigin(0.5).setScale(0);
+        (kap.add(iki), this.tweens.add({ targets: iki, scale: 1, duration: 320, ease: "Back.Out" }));
+      });
+    }
+    let ik = takvimIkon(o);
+    bekle(k > 1 ? 800 : 420, () => {
+      if (!kap.active || !M(ik)) return;
+      let mat = kap.getWorldTransformMatrix(),
+        bx = mat.tx + x * mat.a,
+        by = mat.ty + y * mat.d,
+        hedef = (birim === null ? null : this.ustPlaka?.[birim]) ?? { x: bx, y: by - 320 };
+      for (let n = 0; n < 8; n++) {
+        let im = wt(C(this, bx, by, ik, 1), 64).setDepth(310),
+          p0 = { t: 0 },
+          ox = bx + (n - 3.5) * 70,
+          oy = by - 160 - (n % 3) * 50;
+        ucanlar.push(im);
+        this.tweens.add({
+          targets: p0,
+          t: 1,
+          delay: n * 55,
+          duration: 620,
+          ease: "Sine.In",
+          onUpdate: () => {
+            let q = p0.t,
+              r = 1 - q;
+            im.active && im.setPosition(r * r * bx + 2 * r * q * ox + q * q * hedef.x, r * r * by + 2 * r * q * oy + q * q * hedef.y);
+          },
+          onComplete: () => (im.destroy(), n % 3 === 0 && V("altin", { volume: 0.35 })),
+        });
+      }
+    });
+    bekle(k > 1 ? 1900 : 1500, bitir);
   }
   rehberKontrol() {
     if (!this.scene.isActive()) return;

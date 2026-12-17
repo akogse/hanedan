@@ -297,6 +297,7 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- BİTTİ N104-EK (çalışan 17.12, mevcut görsellerle): bugün kartında nabız ışığı, 7. günde ışık süpürmesi, Al'da mühür iner + simgeler sayaca uçar + sayaç sayar + ses, İkiye Katla'da patlama ve ×2, dokununca hızlanır, reklam gelmezse düğme pasif + açıklama. Kanıt notlar/inceleme/N104/giris_odulu_ani.jpg. Telefonda denenmedi; ses kulakla dinlenmedi. Özel görseller Paket 10'da.
 - BİTTİ N104 (çalışan 17.12): tüm F()/menuDugme yazıları tek kuralda (plakanın ~%55'i, 800, koyu kontur+gölge; simge yazı boyunda); Giriş Ödülü'nde iki düğme aynı boy, İkiye Katla birincil. Kontrast denetimi geçide HENÜZ eklenmedi (N105 ile). Kanıt notlar/inceleme/N104/.
 - BİTTİ N103(b) (çalışan 17.12): zafer düğme sırası (haberci yazısı kaldırıldı, ilk seferde 'Hediye ×3'), boş 'Savaşın kahramanı' gizli, ayarlar/duraklat başlıkları içeri, mağaza demo notu yukarı, yenilgi içeriği ortalandı. Kapanış solmasının glTexture çökmesi de bulundu ve düzeltildi. TR 932x430; EN ve telefon denenmedi. N103(a), N104-EK, N105 sırada.
 - BULGU (çalışan, 17.12, N102): Android geri tuşu yoktu (T16), arka plandan dönüşte savaş akıyordu (T14), saat geri alınınca günlük ödül tekrar alınıyordu (T17), EN '1 days' (T21) | DÜZELTİLDİ, Chromium'da denendi; cihazda denenmedi. @capacitor/app eklendi (yeni eklenti: derlemede kontrol). Android benzeticisi için SDK kurulumu/lisansı kullanıcıya bağlı.

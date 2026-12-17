@@ -1,0 +1,1618 @@
+[
+ {
+  "bolum": 1,
+  "kart": [
+   "pencere:Sir Aldric Ironshield Komutanım, sınır karakolunda",
+   "ogretici:Parlayan taş halka bir inşa yeri. Dokun: oraya ilk",
+   "ogretici:Gözcü Kulesi menzilindeki düşmana ok yağdırır. Hal"
+  ],
+  "eksik": [],
+  "hata": [],
+  "olay": [
+   [
+    "donma",
+    "",
+    417
+   ],
+   [
+    "donma",
+    "",
+    100
+   ],
+   [
+    "donma",
+    "",
+    133
+   ],
+   [
+    "sicrama",
+    "Opening Video 8a68a188-1dc6-4751-947e-9fb9f1634241",
+    "w:1664"
+   ],
+   [
+    "ani_belirme",
+    "Opening Image logo_seffaf",
+    1920
+   ],
+   [
+    "ani_kaybolma",
+    "Opening Video ",
+    1920
+   ],
+   [
+    "donma",
+    "Opening",
+    100
+   ],
+   [
+    "donma",
+    "Arka",
+    233
+   ],
+   [
+    "donma",
+    "Battle+Hud+Arka",
+    233
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud NineSlice dg_tehlike",
+    519
+   ],
+   [
+    "donma",
+    "Battle+Hud",
+    117
+   ],
+   [
+    "donma",
+    "Battle+Hud",
+    183
+   ],
+   [
+    "donma",
+    "Battle+Hud+Arka",
+    117
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text 5 düşman üst üste · ",
+    398
+   ],
+   [
+    "ani_belirme",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Temel düşman, kalaba",
+    535
+   ],
+   [
+    "ani_kaybolma",
+    "Hud NineSlice panel_kucuk",
+    952
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image brf_zemin",
+    902
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image brf_zemin",
+    902
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text Parlayan taş halka b",
+    517
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text SIR ALDRIC IRONSHIEL",
+    352
+   ],
+   [
+    "ani_belirme",
+    "Hud Rectangle ",
+    6000
+   ],
+   [
+    "ani_belirme",
+    "Hud Text 3 yeni yıldız! · Kal",
+    376
+   ],
+   [
+    "ani_belirme",
+    "Hud Image z_xp_cerceve",
+    348
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text Temel düşman, kalaba",
+    535
+   ],
+   [
+    "ani_belirme",
+    "Hud Sprite efx_seviye_atlama",
+    507
+   ],
+   [
+    "sicrama",
+    "Hud TileSprite 0dbc5f3a-b72b-4504-8446-60cc96366bf9",
+    "w:-423"
+   ],
+   [
+    "ani_belirme",
+    "Hud Sprite efx_kazanim_parilti",
+    810
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Sprite efx_kazanim_parilti",
+    810
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Sprite efx_seviye_atlama",
+    507
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Bir bölümü baştan so",
+    436
+   ],
+   [
+    "ani_kaybolma",
+    "Hud NineSlice panel_kucuk",
+    828
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image brf_zemin",
+    782
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image brf_zemin",
+    782
+   ],
+   [
+    "ani_belirme",
+    "Hud Sprite efx_kazanim_parilti",
+    810
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Sprite efx_kazanim_parilti",
+    810
+   ]
+  ],
+  "konsol": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "warning: Service Worker registration blocked by Playwright"
+  ],
+  "bos_kare": [
+   [
+    11,
+    "bos_000.jpg"
+   ],
+   [
+    15,
+    "bos_001.jpg"
+   ],
+   [
+    1,
+    "bos_002.jpg"
+   ],
+   [
+    8,
+    "bos_003.jpg"
+   ],
+   [
+    8,
+    "bos_004.jpg"
+   ],
+   [
+    8,
+    "bos_005.jpg"
+   ],
+   [
+    8,
+    "bos_006.jpg"
+   ],
+   [
+    14,
+    "bos_007.jpg"
+   ],
+   [
+    12,
+    "bos_008.jpg"
+   ],
+   [
+    8,
+    "bos_009.jpg"
+   ],
+   [
+    8,
+    "bos_010.jpg"
+   ],
+   [
+    1,
+    "bos_011.jpg"
+   ],
+   [
+    1,
+    "bos_012.jpg"
+   ],
+   [
+    1,
+    "bos_013.jpg"
+   ],
+   [
+    1,
+    "bos_014.jpg"
+   ],
+   [
+    1,
+    "bos_015.jpg"
+   ],
+   [
+    1,
+    "bos_016.jpg"
+   ],
+   [
+    1,
+    "bos_017.jpg"
+   ],
+   [
+    1,
+    "bos_018.jpg"
+   ],
+   [
+    1,
+    "bos_019.jpg"
+   ],
+   [
+    1,
+    "bos_020.jpg"
+   ],
+   [
+    1,
+    "bos_021.jpg"
+   ],
+   [
+    1,
+    "bos_022.jpg"
+   ],
+   [
+    1,
+    "bos_023.jpg"
+   ],
+   [
+    1,
+    "bos_024.jpg"
+   ],
+   [
+    1,
+    "bos_025.jpg"
+   ],
+   [
+    1,
+    "bos_026.jpg"
+   ],
+   [
+    1,
+    "bos_027.jpg"
+   ],
+   [
+    1,
+    "bos_028.jpg"
+   ],
+   [
+    1,
+    "bos_029.jpg"
+   ],
+   [
+    1,
+    "bos_030.jpg"
+   ],
+   [
+    1,
+    "bos_031.jpg"
+   ],
+   [
+    1,
+    "bos_032.jpg"
+   ],
+   [
+    1,
+    "bos_033.jpg"
+   ],
+   [
+    1,
+    "bos_034.jpg"
+   ],
+   [
+    1,
+    "bos_035.jpg"
+   ],
+   [
+    1,
+    "bos_036.jpg"
+   ],
+   [
+    1,
+    "bos_037.jpg"
+   ],
+   [
+    1,
+    "bos_038.jpg"
+   ],
+   [
+    1,
+    "bos_039.jpg"
+   ],
+   [
+    1,
+    "bos_040.jpg"
+   ],
+   [
+    1,
+    "bos_041.jpg"
+   ],
+   [
+    1,
+    "bos_042.jpg"
+   ],
+   [
+    1,
+    "bos_043.jpg"
+   ],
+   [
+    2,
+    "bos_044.jpg"
+   ],
+   [
+    2,
+    "bos_045.jpg"
+   ],
+   [
+    2,
+    "bos_046.jpg"
+   ],
+   [
+    2,
+    "bos_047.jpg"
+   ],
+   [
+    2,
+    "bos_048.jpg"
+   ]
+  ]
+ },
+ {
+  "bolum": 2,
+  "kart": [
+   "pencere:Değirmenci Değirmeni yaktılar! Kurtlar köyün içind",
+   "pencere:YENİ KULE Ejder Ocağı Alan hasarı ve yanma Hedef Y",
+   "pencere:Ejder Ocağı yakar: yanan düşman zamanla erir. Tama",
+   "pencere:Değirmenci Hepimiz kaleye vardık. Sağ olun, Komuta"
+  ],
+  "eksik": [],
+  "hata": [],
+  "olay": [
+   [
+    "donma",
+    "Arka",
+    183
+   ],
+   [
+    "donma",
+    "Battle+Hud+Arka",
+    133
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud NineSlice dg_tehlike",
+    519
+   ],
+   [
+    "ani_belirme",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Çok hızlı, canı az. ",
+    487
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text 5 düşman üst üste · ",
+    398
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text 10 düşman üst üste ·",
+    413
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text Çok hızlı, canı az. ",
+    487
+   ],
+   [
+    "ani_belirme",
+    "Hud Rectangle ",
+    6000
+   ],
+   [
+    "ani_belirme",
+    "Hud Text 3 yeni yıldız! · Kal",
+    378
+   ],
+   [
+    "ani_belirme",
+    "Hud Image z_xp_cerceve",
+    348
+   ],
+   [
+    "ani_belirme",
+    "Hud Sprite efx_seviye_atlama",
+    507
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Sprite efx_seviye_atlama",
+    507
+   ]
+  ],
+  "konsol": [],
+  "bos_kare": []
+ },
+ {
+  "bolum": 3,
+  "kart": [
+   "pencere:Sarya Ravenseye İki duman birden yükseliyor: karak",
+   "pencere:YENİ KULE Ayaz Kulesi Yavaşlatma Hedef Hava + Yer ",
+   "pencere:Elementler birbirini tetikler. Yanan bir düşmana b",
+   "pencere:Thorgar Anvilfist Sınır Karakolu ayakta. Ama öbür "
+  ],
+  "eksik": [],
+  "hata": [],
+  "olay": [
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud NineSlice dg_tehlike",
+    519
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text 5 düşman üst üste · ",
+    398
+   ],
+   [
+    "ani_belirme",
+    "Hud Rectangle ",
+    6000
+   ],
+   [
+    "ani_belirme",
+    "Hud Text 3 yeni yıldız! · Kal",
+    378
+   ],
+   [
+    "ani_belirme",
+    "Hud Image z_xp_cerceve",
+    348
+   ],
+   [
+    "ani_belirme",
+    "Hud Sprite efx_seviye_atlama",
+    507
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Sprite efx_seviye_atlama",
+    507
+   ]
+  ],
+  "konsol": [],
+  "bos_kare": []
+ },
+ {
+  "bolum": 4,
+  "kart": [
+   "pencere:Sir Aldric Ironshield Savunamadığımız yer düştü, K",
+   "pencere:Sarya Ravenseye Kaçtı. Ama kaçanlar unutmaz; onu e"
+  ],
+  "eksik": [],
+  "hata": [],
+  "olay": [
+   [
+    "donma",
+    "Arka",
+    200
+   ],
+   [
+    "donma",
+    "Battle+Hud+Arka",
+    117
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud NineSlice dg_tehlike",
+    519
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text 5 düşman üst üste · ",
+    398
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text 10 düşman üst üste ·",
+    413
+   ],
+   [
+    "ani_belirme",
+    "Hud Rectangle ",
+    537
+   ],
+   [
+    "ani_belirme",
+    "Hud Rectangle ",
+    537
+   ],
+   [
+    "ani_belirme",
+    "Hud TileSprite a75a6699-822b-4788-8ed1-1c0338211cbd",
+    536
+   ],
+   [
+    "ani_belirme",
+    "Hud Image sv_boss_cerceve",
+    640
+   ],
+   [
+    "sicrama",
+    "Hud TileSprite a75a6699-822b-4788-8ed1-1c0338211cbd",
+    "w:-14"
+   ],
+   [
+    "ani_belirme",
+    "Hud Rectangle ",
+    6000
+   ],
+   [
+    "ani_belirme",
+    "Hud Text 3 yeni yıldız! · Kal",
+    346
+   ],
+   [
+    "ani_belirme",
+    "Hud Image z_xp_cerceve",
+    348
+   ],
+   [
+    "ani_belirme",
+    "Hud Sprite efx_seviye_atlama",
+    507
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Sprite efx_seviye_atlama",
+    507
+   ]
+  ],
+  "konsol": [],
+  "bos_kare": []
+ },
+ {
+  "bolum": 5,
+  "kart": [
+   "pencere:Sarya Ravenseye Akınlar hep aynı saatte, aynı yold",
+   "pencere:YENİ KULE Kuşatma Balistası Zırh delme Hedef Yer Ö",
+   "pencere:Büyü hazır: sol alttaki simgeye, sonra hedefe doku",
+   "pencere:Sarya Ravenseye Ölen bir haydut son nefesinde fısı"
+  ],
+  "eksik": [],
+  "hata": [],
+  "olay": [
+   [
+    "donma",
+    "Arka",
+    167
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud NineSlice dg_tehlike",
+    519
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Kuşatma Balistası",
+    330
+   ],
+   [
+    "ani_belirme",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Kalkanlı Haydut",
+    309
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Kalkanı okları yutar",
+    479
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text 5 düşman üst üste · ",
+    398
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text 10 düşman üst üste ·",
+    413
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text Kalkanlı Haydut",
+    309
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text Kalkanı okları yutar",
+    479
+   ],
+   [
+    "ani_belirme",
+    "Hud Rectangle ",
+    6000
+   ],
+   [
+    "ani_belirme",
+    "Hud Text 3 yeni yıldız! · Kal",
+    378
+   ],
+   [
+    "ani_belirme",
+    "Hud Image z_xp_cerceve",
+    348
+   ],
+   [
+    "ani_belirme",
+    "Hud Sprite efx_seviye_atlama",
+    507
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Sprite efx_seviye_atlama",
+    507
+   ]
+  ],
+  "konsol": [],
+  "bos_kare": []
+ },
+ {
+  "bolum": 6,
+  "kart": [
+   "pencere:Sir Aldric Ironshield Taş Köprü nehrin tek geçidi.",
+   "pencere:YENİ KULE Krallık Madeni Bölüm içi altın üretimi H",
+   "pencere:Altın işaretler maden yeri. Maden dalga sürerken a",
+   "pencere:Thorgar Anvilfist Şu kalkanın arkasına bak. Bir ar"
+  ],
+  "eksik": [],
+  "hata": [],
+  "olay": [
+   [
+    "donma",
+    "Arka",
+    167
+   ],
+   [
+    "donma",
+    "Battle+Hud+Arka",
+    133
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud NineSlice dg_tehlike",
+    519
+   ],
+   [
+    "donma",
+    "Battle+Hud+Arka",
+    133
+   ],
+   [
+    "ani_belirme",
+    "Hud Rectangle ",
+    6000
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Sir Aldric Ironshiel",
+    367
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Taş Köprü nehrin tek",
+    595
+   ],
+   [
+    "ani_belirme",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Ağır zırh fiziksel h",
+    488
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text 5 düşman üst üste · ",
+    398
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text 10 düşman üst üste ·",
+    413
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text Ağır zırh fiziksel h",
+    488
+   ],
+   [
+    "ani_belirme",
+    "Hud Rectangle ",
+    6000
+   ],
+   [
+    "ani_belirme",
+    "Hud Text 3 yeni yıldız! · Kal",
+    346
+   ],
+   [
+    "ani_belirme",
+    "Hud Image z_xp_cerceve",
+    348
+   ],
+   [
+    "ani_belirme",
+    "Hud Sprite efx_seviye_atlama",
+    507
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Sprite efx_seviye_atlama",
+    507
+   ]
+  ],
+  "konsol": [],
+  "bos_kare": []
+ },
+ {
+  "bolum": 7,
+  "kart": [
+   "pencere:Velmora Geçit de köprü de aynı gece kuşatıldı. Bir",
+   "pencere:YENİ KULE Fırtına Kulesi Zincirleme sekme Hedef Ha",
+   "pencere:Sarya Ravenseye Öbür yer düştü. Goblin şefi geri d"
+  ],
+  "eksik": [],
+  "hata": [],
+  "olay": [
+   [
+    "donma",
+    "Arka",
+    150
+   ],
+   [
+    "donma",
+    "Battle+Hud+Arka",
+    150
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud NineSlice dg_tehlike",
+    519
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text 5 düşman üst üste · ",
+    398
+   ],
+   [
+    "ani_belirme",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Ağır zırh fiziksel h",
+    488
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text Ağır zırh fiziksel h",
+    488
+   ],
+   [
+    "ani_belirme",
+    "Hud Rectangle ",
+    6000
+   ],
+   [
+    "ani_belirme",
+    "Hud Text 3 yeni yıldız! · Kal",
+    346
+   ],
+   [
+    "ani_belirme",
+    "Hud Image z_xp_cerceve",
+    348
+   ],
+   [
+    "ani_belirme",
+    "Hud Sprite efx_seviye_atlama",
+    507
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Sprite efx_seviye_atlama",
+    507
+   ]
+  ],
+  "konsol": [],
+  "bos_kare": []
+ },
+ {
+  "bolum": 8,
+  "kart": [
+   "pencere:Sir Aldric Ironshield Şef intikam için döndü ve Ta",
+   "pencere:Sarya Ravenseye Şef bu kez kalkmadı. Ama Ulu Kurt "
+  ],
+  "eksik": [],
+  "hata": [],
+  "olay": [
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud NineSlice dg_tehlike",
+    519
+   ],
+   [
+    "ani_belirme",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Ağır zırh fiziksel h",
+    488
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text 5 düşman üst üste · ",
+    398
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text 10 düşman üst üste ·",
+    413
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text Ağır zırh fiziksel h",
+    488
+   ],
+   [
+    "ani_belirme",
+    "Hud Rectangle ",
+    6000
+   ],
+   [
+    "ani_belirme",
+    "Hud Text 3 yeni yıldız! · Kal",
+    346
+   ],
+   [
+    "ani_belirme",
+    "Hud Image z_xp_cerceve",
+    348
+   ],
+   [
+    "ani_belirme",
+    "Hud Sprite efx_seviye_atlama",
+    507
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Sprite efx_seviye_atlama",
+    507
+   ]
+  ],
+  "konsol": [],
+  "bos_kare": []
+ },
+ {
+  "bolum": 9,
+  "kart": [
+   "pencere:Sarya Ravenseye Gökyüzü kararıyor. Kuzgunlar geliy",
+   "pencere:YENİ KULE Kartal Yuvası Hava savunması Hedef Hava ",
+   "pencere:Uçanlar askerlerin üstünden geçer. Gözcü, Ayaz, Fı",
+   "pencere:Velmora Bu kuzgunların gözlerinde rün var. Biriler"
+  ],
+  "eksik": [],
+  "hata": [],
+  "olay": [
+   [
+    "donma",
+    "Arka",
+    133
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud NineSlice dg_tehlike",
+    519
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text 5 düşman üst üste · ",
+    398
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Yolda en ilerideki d",
+    317
+   ],
+   [
+    "ani_belirme",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Uçar; askerlerin ve ",
+    523
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text 5 düşman üst üste · ",
+    398
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text 10 düşman üst üste ·",
+    413
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text Uçar; askerlerin ve ",
+    523
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Toplam 1000 düşman y",
+    375
+   ],
+   [
+    "ani_belirme",
+    "Hud Sprite efx_kazanim_parilti",
+    880
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Sprite efx_kazanim_parilti",
+    880
+   ],
+   [
+    "ani_kaybolma",
+    "Hud NineSlice panel_kucuk",
+    900
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image brf_zemin",
+    850
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image brf_zemin",
+    850
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text Toplam 1000 düşman y",
+    375
+   ],
+   [
+    "ani_belirme",
+    "Hud Rectangle ",
+    6000
+   ],
+   [
+    "ani_belirme",
+    "Hud Text 3 yeni yıldız! · Kal",
+    346
+   ],
+   [
+    "ani_belirme",
+    "Hud Image z_xp_cerceve",
+    348
+   ],
+   [
+    "ani_belirme",
+    "Hud Rectangle ",
+    20000
+   ]
+  ],
+  "konsol": [],
+  "bos_kare": []
+ },
+ {
+  "bolum": 10,
+  "kart": [
+   "pencere:Sarya Ravenseye Sis o kadar koyu ki kendi okumu gö",
+   "pencere:YENİ KULE Simyacı Kulesi Zehir ve zırh eritme Hede",
+   "pencere:Sarya Ravenseye Şamanın çantasında mühürlü bir mek"
+  ],
+  "eksik": [],
+  "hata": [],
+  "olay": [
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud NineSlice dg_tehlike",
+    519
+   ],
+   [
+    "ani_belirme",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Birkaç saniyede bir ",
+    557
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text Birkaç saniyede bir ",
+    557
+   ],
+   [
+    "ani_belirme",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Ağır zırh fiziksel h",
+    488
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text Ağır zırh fiziksel h",
+    488
+   ],
+   [
+    "ani_belirme",
+    "Hud Rectangle ",
+    6000
+   ],
+   [
+    "ani_belirme",
+    "Hud Text 3 yeni yıldız! · Kal",
+    346
+   ],
+   [
+    "ani_belirme",
+    "Hud Image z_xp_cerceve",
+    348
+   ],
+   [
+    "ani_belirme",
+    "Hud Sprite efx_seviye_atlama",
+    507
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Sprite efx_seviye_atlama",
+    507
+   ]
+  ],
+  "konsol": [],
+  "bos_kare": []
+ },
+ {
+  "bolum": 11,
+  "kart": [
+   "pencere:Sarya Ravenseye Tepe de bataklık da yanıyor. Haydu",
+   "pencere:Thorgar Anvilfist Öbür yeri bir haydut yüzbaşısı a"
+  ],
+  "eksik": [],
+  "hata": [],
+  "olay": [
+   [
+    "donma",
+    "Battle+Hud+Arka",
+    117
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud NineSlice dg_tehlike",
+    519
+   ],
+   [
+    "ani_belirme",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Ağır zırh fiziksel h",
+    488
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text Ağır zırh fiziksel h",
+    488
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text 5 düşman üst üste · ",
+    398
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text 10 düşman üst üste ·",
+    413
+   ],
+   [
+    "ani_belirme",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Birkaç saniyede bir ",
+    557
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text Birkaç saniyede bir ",
+    557
+   ],
+   [
+    "ani_belirme",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Uçar; askerlerin ve ",
+    523
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text Uçar; askerlerin ve ",
+    523
+   ],
+   [
+    "ani_belirme",
+    "Hud Rectangle ",
+    6000
+   ],
+   [
+    "ani_belirme",
+    "Hud Text 3 yeni yıldız! · Kal",
+    346
+   ],
+   [
+    "ani_belirme",
+    "Hud Image z_xp_cerceve",
+    348
+   ]
+  ],
+  "konsol": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  "bos_kare": []
+ },
+ {
+  "bolum": 12,
+  "kart": [
+   "pencere:Sir Aldric Ironshield Garrik'in yüzbaşısı Sisli Ba",
+   "pencere:Sarya Ravenseye Ulu Kurt düştü. Dişini aldım; Şan "
+  ],
+  "eksik": [],
+  "hata": [],
+  "olay": [
+   [
+    "donma",
+    "Arka",
+    117
+   ],
+   [
+    "donma",
+    "Battle+Hud+Arka",
+    133
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud Image hud_kaynak_plakasi",
+    380
+   ],
+   [
+    "ani_belirme",
+    "Hud NineSlice dg_tehlike",
+    519
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text 5 düşman üst üste · ",
+    398
+   ],
+   [
+    "ani_belirme",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Ağır zırh fiziksel h",
+    488
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text Ağır zırh fiziksel h",
+    488
+   ],
+   [
+    "ani_belirme",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Birkaç saniyede bir ",
+    557
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text Birkaç saniyede bir ",
+    557
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Toplam 100 element k",
+    459
+   ],
+   [
+    "ani_belirme",
+    "Hud Sprite efx_kazanim_parilti",
+    880
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Sprite efx_kazanim_parilti",
+    880
+   ],
+   [
+    "ani_belirme",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_belirme",
+    "Hud Text Uçar; askerlerin ve ",
+    523
+   ],
+   [
+    "ani_kaybolma",
+    "Hud NineSlice panel_kucuk",
+    900
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image brf_zemin",
+    850
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image brf_zemin",
+    850
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text Toplam 100 element k",
+    459
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Image ui_bilgi_karti",
+    1080
+   ],
+   [
+    "ani_kaybolma",
+    "Hud Text Uçar; askerlerin ve ",
+    523
+   ],
+   [
+    "ani_belirme",
+    "Hud Rectangle ",
+    6000
+   ],
+   [
+    "ani_belirme",
+    "Hud Text 3 yeni yıldız! · Kal",
+    346
+   ],
+   [
+    "ani_belirme",
+    "Hud Image z_xp_cerceve",
+    348
+   ],
+   [
+    "ani_belirme",
+    "Hud Rectangle ",
+    20000
+   ]
+  ],
+  "konsol": [],
+  "bos_kare": []
+ }
+]
