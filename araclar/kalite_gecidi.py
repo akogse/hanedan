@@ -54,7 +54,8 @@ OLC = r"""() => {
       const m = o.getWorldTransformMatrix ? o.getWorldTransformMatrix() : null;
       const oy = m ? Math.hypot(m.c, m.d) * (sbt ? 1 : z) : 1;
       hepsi.push({ sahne: sc.scene.key, tur: o.type, x, y, w: bw, h: bh, key: o.texture?.key ?? '', metin: o.type === 'Text' ? o.text : '',
-        punto: o.type === 'Text' ? parseFloat(o.style.fontSize) * oy : 0, sx: m ? Math.hypot(m.a, m.b) * (sbt ? 1 : z) : 1, yer: o.__yer || '' });
+        punto: o.type === 'Text' ? parseFloat(o.style.fontSize) * oy : 0, sx: m ? Math.hypot(m.a, m.b) * (sbt ? 1 : z) : 1, yer: o.__yer || '',
+        renk: o.type === 'Text' ? String(o.style.color) : '', kontur: o.type === 'Text' && o.style.strokeThickness > 0 ? String(o.style.stroke) : '', alfa: a, ton: o.type === 'Text' && o.tintTopLeft !== 16777215 ? o.tintTopLeft : -1 });
     };
     [...sc.children.list].map((o, i) => [o, i]).sort((p, q) => (p[0].depth - q[0].depth) || (p[1] - q[1])).forEach(([o]) => gez(o, 1, o.depth));
   }
@@ -86,6 +87,45 @@ def ic_alan(o):
     if k in ('menu_ad_plakasi', 'agac_ad_plakasi', 'z_fiyat_plakasi', 'yuk_ipucu_panel'):
         return (x + w * 0.06, y + h * 0.08, x + w * 0.94, y + h * 0.92)
     return None
+
+def _par(r, g, b):
+    f = lambda c: c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    return 0.2126 * f(r / 255) + 0.7152 * f(g / 255) + 0.0722 * f(b / 255)
+
+def _renk(s):
+    m_ = re.match(r'#([0-9a-fA-F]{6})', s or '')
+    return tuple(int(m_.group(1)[i:i + 2], 16) for i in (0, 2, 4)) if m_ else None
+
+def rol(o, u, i):
+    t = o['metin'].strip(); cx, cy = o['x'] + o['w'] / 2, o['y'] + o['h'] / 2
+    for k in reversed(u[:i]):
+        if k['x'] <= cx <= k['x'] + k['w'] and k['y'] <= cy <= k['y'] + k['h'] and k['key']:
+            if k['key'].startswith('dg_'): return 'dugme'
+            if k['key'].startswith('panel_') and cy < k['y'] + 90: return 'pencere_basligi'
+            break
+    if re.fullmatch(r'[+×−-]?[%₺$]?[\d.,]+[%×]?', t): return 'deger'
+    return 'govde' if len(t) > 28 else 'etiket'
+
+def kontrast(im, o, k):
+    """WCAG oranı: yazı rengi ile (konturluysa kontur, değilse yazının çevresindeki görüntünün ortanca) zemin parlaklığı."""
+    fg = _renk(o['renk'])
+    if not fg: return None
+    zemin = _renk(o['kontur'])
+    if zemin is None:
+        kutu = (max(0, int(o['x'] * k)), max(0, int(o['y'] * k)), min(im.width, int((o['x'] + o['w']) * k)), min(im.height, int((o['y'] + o['h']) * k)))
+        if kutu[2] - kutu[0] < 4 or kutu[3] - kutu[1] < 4: return None
+        px = list(im.crop(kutu).resize((60, 20)).getdata())
+        uzak = [p for p in px if sum(abs(a - b) for a, b in zip(p, fg)) > 110] or px
+        uzak.sort(key=lambda p: _par(*p)); zemin = uzak[len(uzak) // 2]
+    a, b = _par(*fg), _par(*zemin)
+    return round((max(a, b) + 0.05) / (min(a, b) + 0.05), 2)
+
+def yazi_dok(png, d, k):
+    im = Image.open(png).convert('RGB'); u = d['ust']; out = []
+    for i, o in enumerate(u):
+        if not o['metin'].strip() or o['alfa'] < 0.55 or o['x'] > d['W'] or o['y'] > d['H'] or o['x'] + o['w'] < 0: continue
+        out.append({'rol': rol(o, u, i), 'metin': o['metin'].strip().replace('\n', ' ')[:40], 'punto': round(o['punto']), 'kontrast': kontrast(im, o, k), 'renk': o['renk'], 'kontur': bool(o['kontur'])})
+    return out
 
 def denetle(d):
     W, HH, u = d['W'], d['H'], d['ust']
@@ -127,6 +167,23 @@ def isaretle(png, d, ihl, yol, k):
         x, y, w, h = v['kutu']; c.rectangle([x * k, y * k, (x + w) * k, (y + h) * k], outline=renk[v['tur']], width=4)
     im.resize((im.width // 2, im.height // 2), 1).save(yol, quality=85)
 
+def dokum_yaz():
+    """N105: bütün ihlaller.json dosyalarından yazı dökümü; kural dışı = punto < OKUMA_PX ya da kontrast < 4.5"""
+    import glob, collections
+    sat = []; ozet = collections.defaultdict(lambda: [0, 0, 0, set()])
+    for f in sorted(glob.glob(os.path.join(CIKTI, '*_*x*', 'ihlaller.json'))):
+        yer = os.path.basename(os.path.dirname(f))
+        for ad, v in json.load(open(f, encoding='utf-8')).items():
+            for y in v.get('yazi', []):
+                o = ozet[y['rol']]; o[0] += 1; o[3].add(y['punto'])
+                k = y['punto'] < 39; z = y['kontrast'] is not None and y['kontrast'] < 4.5
+                o[1] += k; o[2] += z
+                if k or z: sat.append(f"| {yer} | {ad} | {y['rol']} | {y['metin'].replace('|', '/')} | {y['punto']} | {y['kontrast']} |")
+    o = ['# N105 yazı dökümü (betikle: araclar/kalite_gecidi.py)', '', '| rol | yazı sayısı | küçük (<39) | kontrast <4.5 | farklı boy sayısı |', '|---|---|---|---|---|']
+    o += [f"| {r} | {v[0]} | {v[1]} | {v[2]} | {len(v[3])} |" for r, v in sorted(ozet.items())]
+    o += ['', '## Kural dışı satırlar', '', '| dil_boy | ekran | rol | metin | punto | kontrast |', '|---|---|---|---|---|---|'] + sat
+    open(os.path.join(KOK, 'notlar', 'inceleme', 'yazi_dokumu.md'), 'w', encoding='utf-8').write('\n'.join(o) + '\n')
+
 def main():
     srv = Sunucu(('127.0.0.1', 0), functools.partial(Sessiz, directory=KOK))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -150,11 +207,12 @@ def main():
                 def cek(ad, bek):
                     pg.wait_for_timeout(bek); png = os.path.join(klasor, '_tmp.png'); pg.screenshot(path=png)
                     d = pg.evaluate(OLC); ihl, kucuk, cizim = denetle(d)
+                    dokum = yazi_dok(png, d, cw * 3 / d['W'])
                     panel = pg.evaluate("()=>(document.body.innerText.match(/HATA #\\d+[^\\n]*/g)||[]).slice(0,2)")
                     for h in hata[:2] + panel: ihl.append({'tur': 'eksik_doku', 'metin': h, 'kutu': [0, 0, 10, 10], 'ek': 'hata'})
                     hata.clear(); k = cw * 3 / d['W']
                     isaretle(png, d, ihl, os.path.join(klasor, ad + '.jpg'), k); os.remove(png)
-                    sonuc[ad] = {'ihlal': ihl, 'kucuk': kucuk, 'cizim': cizim}
+                    sonuc[ad] = {'ihlal': ihl, 'kucuk': kucuk, 'cizim': cizim, 'yazi': dokum}
                     say = {}
                     for v in ihl: say[v['tur']] = say.get(v['tur'], 0) + 1
                     print(dil, boy, ad, say, 'kucuk', len(kucuk), 'cizim', len(cizim), flush=True)
@@ -181,6 +239,7 @@ def main():
                 ctx.close()
         br.close()
     srv.shutdown()
+    dokum_yaz()
     print('TOPLAM', toplam)
 
 if __name__ == '__main__': main()

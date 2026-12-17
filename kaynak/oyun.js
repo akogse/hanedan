@@ -18695,9 +18695,9 @@ class _s extends Phaser.Scene {
         basarimCiz = () => {
           let say = BASARIM.filter(([k]) => basarimVar(k)).length;
           ic.add(this.add.text(0, -PH / 2 + 150, m("glory.featCount", { a: say, b: BASARIM.length }), { fontFamily: D, fontStyle: "700", fontSize: "24px", color: "#c9a24a" }).setOrigin(0.5).setLetterSpacing(2));
-          // 4×3 yatay kart: solda madalyon, sağda başlık, açıklama ve ilerleme (dar sütunlarda yazılar çubuklara biniyordu)
-          // 12'den fazlası sayfalara bölünür (3×4 kart; kartlar küçülmez)
-          let SF = 12,
+          // 3×3 yatay kart (N105: yazılar okunur boyda): solda madalyon, sağda başlık, açıklama ve ilerleme (dar sütunlarda yazılar çubuklara biniyordu)
+          // 9'dan fazlası sayfalara bölünür; kartlar ve yazılar küçülmez
+          let SF = 9,
             sfSay = Math.ceil(BASARIM.length / SF),
             sf = Math.min(this.basSayfa ?? 0, sfSay - 1);
           if (sfSay > 1) {
@@ -18712,7 +18712,7 @@ class _s extends Phaser.Scene {
           BASARIM.slice(sf * SF, sf * SF + SF).forEach(([k, f, ilerle], i) => {
             // madalyon ile yazı arasında nefes payı; son sıra çerçeveye değmez
             let CW = 522,
-              RH = 142,
+              RH = 188,
               cx = -PW / 2 + 82 + CW / 2 + (i % 3) * CW,
               cy = -PH / 2 + 178 + RH / 2 + Math.floor(i / 3) * RH,
               x = cx - CW / 2 + 72,
@@ -18729,17 +18729,17 @@ class _s extends Phaser.Scene {
             // kazanılmamış başarım: simgesi soluk görünür (hedef belli olsun), emanetler gibi gizli değil
             madalyon(x, cy, 38, M("basarim_" + k) ? "basarim_" + k : "ikon_yildiz", acik, !1, !0);
             // sabit bölgeler: başlık (üst), açıklama (en çok iki satır, gerekirse küçülür), durum satırı (kartın dibine sabit)
-            let UST = cy - RH / 2 + 14,
-              ALT = cy + RH / 2 - 18,
-              bt0 = sigdir(this.add.text(tx, UST - 2, m("feat." + k), { fontFamily: D, fontStyle: "700", fontSize: "25px", color: acik ? "#f4dc90" : "#c9c2ae" }).setOrigin(0, 0), acik ? TW - 40 : TW),
+            let UST = cy - RH / 2 + 18,
+              ALT = cy + RH / 2 - 38,
+              bt0 = sigdir(this.add.text(tx, UST - 2, m("feat." + k), { fontFamily: D, fontStyle: "700", fontSize: "32px", color: acik ? "#f4dc90" : "#c9c2ae" }).setOrigin(0, 0), acik ? TW - 40 : TW),
               // açıklamalar her kartta aynı boyda (kart kart farklı küçülme ahengi bozuyordu)
-              ac = this.add.text(tx, UST + 28, m("feat." + k + ".d"), { ...z(23, acik ? "#e2dac6" : "#c3bba6", "700"), lineSpacing: -7, wordWrap: { width: TW, useAdvancedWrap: !0 } }).setOrigin(0, 0);
+              ac = this.add.text(tx, UST + 40, m("feat." + k + ".d"), { ...z(28, acik ? "#e2dac6" : "#c3bba6", "700"), lineSpacing: -7, wordWrap: { width: TW, useAdvancedWrap: !0 } }).setOrigin(0, 0);
             ic.add([bt0, ac]);
             // kazanılan: kartın sağ üst köşesinde mühür (açıklamanın üstüne binen uzun yazı yerine)
             if (acik) ic.add(muhur(this, cx + CW / 2 - 34, cy - RH / 2 + 32, 18));
             else if (ilerle) {
               let [a, b] = ilerle(),
-                sayi = this.add.text(tx + TW - 10, ALT - 4, Math.min(a, b).toLocaleString(Ue()) + " / " + b.toLocaleString(Ue()), z(23, "#c9c2ae", "800")).setOrigin(1, 0.5),
+                sayi = this.add.text(tx + TW - 10, ALT - 4, Math.min(a, b).toLocaleString(Ue()) + " / " + b.toLocaleString(Ue()), z(28, "#c9c2ae", "800")).setOrigin(1, 0.5),
                 bw = TW - sayi.width - 14,
                 g = this.add.graphics(),
                 by = ALT - 6;
