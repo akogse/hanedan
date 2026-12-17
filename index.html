@@ -7268,7 +7268,7 @@ const MENU = {
   metinAgirlik: "400",
   dugmePunto: 38,
   ayarPunto: 30,
-  durumPunto: 25,
+  durumPunto: 28,
   parsomen: "#f1e0b8",
   durumAcik: "#cdbf9f",
   durumKapali: "#8a8272",
@@ -18010,7 +18010,7 @@ class _s extends Phaser.Scene {
               (((sv.heroYildiz ??= {})[h] = y + 1), (sv.diamonds -= bd), j(), V("muhur"), this.toast(m("gel.yildizOldu", { n: y + 1 }) + (y + 1 === 3 ? " · " + m("gel.y3") : y + 1 === 5 ? " · " + m("gel.y5") : "")), this.plakaYenile(), ciz());
             }, "stone", { icon: "ikon_elmas", size: 28 }));
           } else ic.add(this.add.text(LX + 150, -PH / 2 + 626, m("gel.yildizTam"), z(26, "#f2d98a", "900")).setOrigin(0.5));
-          ic.add(this.add.text(LX + 150, -PH / 2 + 678, m(y >= 5 ? "gel.y5d" : y >= 3 ? "gel.y3d" : "gel.yAlt"), { ...z(24, "#c9c2ae", "800"), align: "center", wordWrap: { width: 330, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
+          ic.add(this.add.text(LX + 150, -PH / 2 + 678, m(y >= 5 ? "gel.y5d" : y >= 3 ? "gel.y3d" : "gel.yAlt"), { ...z(26, "#d8d0bc", "800"), align: "center", wordWrap: { width: 340, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
           // orta: yetenek ağacı (3 dal × 4 basamak)
           let AX = -PW / 2 + 470,
             ag = heroAgac(h),
@@ -18023,7 +18023,7 @@ class _s extends Phaser.Scene {
               ika = M(ik) ? ik : { saldiri: "ikon_kilic", savunma: "ikon_kalkan", buyu: "ikon_buyu" }[d];
             ic.add(wt(C(this, cx, -PH / 2 + 236, ika, 1), 100));
             ic.add(this.add.text(cx, -PH / 2 + 300, m("gel.dal." + d), z(26, "#f4dc90", "900")).setOrigin(0.5));
-            ic.add(this.add.text(cx, -PH / 2 + 316, m("gel.dalD." + d), { ...z(24, "#c9c2ae", "800"), align: "center", wordWrap: { width: 200, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
+            ic.add(this.add.text(cx, -PH / 2 + 316, m("gel.dalD." + d), { ...z(26, "#d8d0bc", "800"), align: "center", wordWrap: { width: 205, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
             for (let n = 0; n < 4; n++) {
               let yy = -PH / 2 + 436 + n * 76,
                 al = ag[d] > n,
@@ -18063,7 +18063,7 @@ class _s extends Phaser.Scene {
             }
             if (!acik) ic.add(wt(C(this, RX + 40, yy, "ikon_kilit", 1), 28));
             ic.add(sigdir(this.add.text(RX + 84, yy - 17, ust ? m("ust." + h).replace("!", "") : m(l.nameKey), z(24, acik ? "#f4dc90" : "#a39c88", "900")).setOrigin(0, 0.5), 360));
-            ic.add(sigdir(this.add.text(RX + 84, yy + 19, !acik ? m("spell.unlockAt", { n: l.unlockStage }) : d === ULT_IDX[h] && y < 5 ? m("gel.ust5") : ust ? m("gel.ustAcik") : m("gel.hazir"), z(24, "#c9c2ae", "800")).setOrigin(0, 0.5), 360));
+            ic.add(sigdir(this.add.text(RX + 84, yy + 19, !acik ? m("spell.unlockAt", { n: l.unlockStage }) : d === ULT_IDX[h] && y < 5 ? m("gel.ust5") : ust ? m("gel.ustAcik") : m("gel.hazir"), z(26, "#d8d0bc", "800")).setOrigin(0, 0.5), 360));
           });
         };
       return (ciz(), e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.heroPanel())), [e]);
@@ -18387,13 +18387,13 @@ class _s extends Phaser.Scene {
               ALT = cy + RH / 2 - 18,
               bt0 = sigdir(this.add.text(tx, UST - 2, m("feat." + k), { fontFamily: D, fontStyle: "700", fontSize: "25px", color: acik ? "#f4dc90" : "#c9c2ae" }).setOrigin(0, 0), acik ? TW - 40 : TW),
               // açıklamalar her kartta aynı boyda (kart kart farklı küçülme ahengi bozuyordu)
-              ac = this.add.text(tx, UST + 31, m("feat." + k + ".d"), { ...z(21, acik ? "#e2dac6" : "#b0a894", "700"), lineSpacing: -5, wordWrap: { width: TW, useAdvancedWrap: !0 } }).setOrigin(0, 0);
+              ac = this.add.text(tx, UST + 31, m("feat." + k + ".d"), { ...z(23, acik ? "#e2dac6" : "#c3bba6", "700"), lineSpacing: -7, wordWrap: { width: TW, useAdvancedWrap: !0 } }).setOrigin(0, 0);
             ic.add([bt0, ac]);
             // kazanılan: kartın sağ üst köşesinde mühür (açıklamanın üstüne binen uzun yazı yerine)
             if (acik) ic.add(muhur(this, cx + CW / 2 - 34, cy - RH / 2 + 32, 18));
             else if (ilerle) {
               let [a, b] = ilerle(),
-                sayi = this.add.text(tx + TW, ALT, Math.min(a, b).toLocaleString(Ue()) + " / " + b.toLocaleString(Ue()), z(22, "#c9c2ae", "800")).setOrigin(1, 0.5),
+                sayi = this.add.text(tx + TW - 10, ALT - 4, Math.min(a, b).toLocaleString(Ue()) + " / " + b.toLocaleString(Ue()), z(24, "#c9c2ae", "800")).setOrigin(1, 0.5),
                 bw = TW - sayi.width - 14,
                 g = this.add.graphics(),
                 by = ALT - 6;
@@ -18465,13 +18465,12 @@ class _s extends Phaser.Scene {
           let BX = RX + RW - 150,
             yW = BX - 136 - (tx -= RW * 0.05),
             bas = this.add.text(tx, AY - AH / 2 + 18, G(m("mg.baslangic")), { fontFamily: DD, fontStyle: "900", fontSize: "40px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0, 0).setLetterSpacing(2),
-            ac = this.add.text(tx, 0, m("mg.baslangicIc"), { ...z(26, "#efe7d2", "800"), wordWrap: { width: yW, useAdvancedWrap: !0 } }).setOrigin(0, 0);
+            ac = this.add.text(tx, 0, m("mg.baslangicIc"), { ...z(28, "#fff6de", "800"), stroke: "#0a0e1c", strokeThickness: 5, wordWrap: { width: yW, useAdvancedWrap: !0 } }).setOrigin(0, 0);
           if (bas.width > yW) bas.setScale(yW / bas.width);
           ac.setY(bas.y + bas.displayHeight + 6);
-          let bk = this.add.text(tx, ac.y + ac.height + 8, m("mg.birKez"), z(24, "#ff9a7a", "800")).setOrigin(0, 0),
-            asim = bk.y + bk.height - (AY + AH / 2 - 10);
-          if (asim > 0) for (let o of [bas, ac, bk]) o.y -= Math.min(asim, 14);
-          if (asim > 14) ac.setFontSize(23), bk.setY(ac.y + ac.height + 6);
+          // "tek seferlik teklif" fiyat dugmesinin altinda: aciklama sutununa sigmiyor, cerceveden tasiyordu
+          let bk = sigdir(this.add.text(BX, AY + 58, m("mg.birKez"), { ...z(25, "#ffb08f", "800"), stroke: "#0a0e1c", strokeThickness: 5 }).setOrigin(0.5, 0), 250);
+          for (let f = 29; f > 22 && ac.y + ac.height > AY + AH / 2 - 8; f--) ac.setFontSize(f);
           e.add([bas, ac, bk]);
           e.add(F(this, BX, AY, 240, 84, fiyat("baslangic"), () => this.satinAl("baslangic", BX, AY, e), "gold", { size: 30 }));
         } else {
@@ -18990,7 +18989,7 @@ class _s extends Phaser.Scene {
       return (
         e.add(s),
         e.add(F(this, 0, 96, 480, 100, m("destek.dugme"), () => destekAc(), "blue", { size: 28 })),
-        e.add(this.add.text(0, 170, DESTEK_EPOSTA, z(24, "#9fd0ff", "700")).setOrigin(0.5)),
+        e.add(this.add.text(0, 170, DESTEK_EPOSTA, z(27, "#9fd0ff", "700")).setOrigin(0.5)),
         e.add(this.add.text(0, 220, m("opening.bilgi.3", { v: SURUM }), z(28, "#c9d2ea", "700")).setOrigin(0.5)),
         e.add(F(this, 0, 316, 300, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
         [e]
@@ -26620,7 +26619,7 @@ class Os extends Phaser.Scene {
     o.add(sayi);
     let sy = { v: 0 };
     this.tweens.add({ targets: sy, v: dalga, duration: Math.min(2200, 300 + dalga * 60), ease: "Cubic.Out", onUpdate: () => sayi.setText(String(Math.round(sy.v))) });
-    o.add(this.add.text(0, 10, G(m("end.sonsuzDalga")), { fontFamily: D, fontStyle: "700", fontSize: "26px", color: "#c9a24a" }).setOrigin(0.5).setLetterSpacing(5));
+    o.add(this.add.text(0, 10, G(m("end.sonsuzDalga")), { fontFamily: D, fontStyle: "700", fontSize: "26px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 7 }).setOrigin(0.5).setLetterSpacing(5));
     if (rekor) {
       let rk = this.add.text(0, 66, G(m("end.rekorYeni")), { fontFamily: DD, fontStyle: "900", fontSize: "40px", color: "#ff9a5a", stroke: "#1a0806", strokeThickness: 6 }).setOrigin(0.5).setLetterSpacing(4).setScale(0);
       (o.add(rk), this.tweens.add({ targets: rk, scale: 1, delay: 1700, duration: 420, ease: "Back.Out", onStart: () => (V("upgrade", { volume: 0.8 }), this.cameras.main.shake(140, 0.004)) }));
@@ -27136,7 +27135,7 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
     ilk = !r.ilkKatlama,
     kat = ilk ? REKLAM.ilkKatlamaKat : REKLAM.ganimetKat,
     mesgul = !1;
-  let ust = sc.add.text(x, y - 50, "\u25B6 " + G(ilk ? m("reklam.ilk") : m("reklam.dinle")), { fontFamily: D, fontStyle: "700", fontSize: "22px", color: "#9fd0ff" }).setOrigin(0.5).setLetterSpacing(0.5).setShadow(0, 2, "#000", 4, !1, !0);
+  let ust = sc.add.text(x, y - 50, "\u25B6 " + G(ilk ? m("reklam.ilk") : m("reklam.dinle")), { fontFamily: D, fontStyle: "700", fontSize: "25px", color: "#9fd0ff", stroke: "#0a0e1c", strokeThickness: 4 }).setOrigin(0.5).setLetterSpacing(0.5).setShadow(0, 2, "#000", 4, !1, !0);
   // uzun dillerde yazı sağdaki "Sonraki Bölüm" süsüne girmesin: dışa taşan kadar sola kayar
   ust.x -= Math.max(0, ust.width / 2 - 150);
   let d = F(
