@@ -17524,7 +17524,7 @@ class _s extends Phaser.Scene {
             yz = this.add.text(0, 0, m(hh.passiveKey), { ...z(29, KREM, "700"), align: "center", wordWrap: { width: RW - 110, useAdvancedWrap: !0 }, lineSpacing: 4 }).setOrigin(0.5),
             BH = yz.height + 70,
             ort = this.add.zone(-RC, -(ay - 40), PW, PH).setInteractive();
-          (b.add(ort), b.add(M("panel_kucuk") ? us(this, RW - 30, BH) : this.add.rectangle(0, 0, RW - 30, BH, 660528)), b.add(yz), d.add(b));
+          (b.add(ort), b.add(us(this, RW - 30, BH)), b.add(yz), d.add(b));
           (V("ui_tik"), ort.on("pointerup", () => b.destroy()), b.setAlpha(0), this.tweens.add({ targets: b, alpha: 1, duration: 160 }));
         };
         let rz2 = this.add.zone(RC, ay + 36, RW, 100).setInteractive({ useHandCursor: !0 });
@@ -17560,7 +17560,7 @@ class _s extends Phaser.Scene {
               let [x, y] = yer(i);
               if (sec && M("z_isik")) tkC.add(this.add.image(x, y, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.75).setDisplaySize(KW * 1.15, KH * 1.9));
               // zemin: yuvarlak simge yuvalı levha görseli; seçili kart parlar ve mühürlenir
-              if (M("konusma_kutusu")) tkC.add(this.add.image(x, y, "konusma_kutusu").setDisplaySize(KW, KH));
+              tkC.add(this.add.image(x, y, "konusma_kutusu").setDisplaySize(KW, KH));
               else tkC.add(this.add.rectangle(x, y, KW, KH, 660528).setStrokeStyle(3, 14200904));
               if (M(ikon)) tkC.add(wt(C(this, x - KW / 2 + 48, y, ikon, 1), 56).setAlpha(soluk ? 0.35 : 1));
               let tx = x - KW / 2 + 98, gen = KW - 120;
@@ -25882,8 +25882,7 @@ class Os extends Phaser.Scene {
     let x = sagda && (!solda || o1.x < O / 2) ? sag + 20 + W / 2 : sol - 20 - W / 2,
       yy = Phaser.Math.Clamp(o1.y, 160 + H / 2, w - 250 - H / 2),
       o = this.add.container(x, yy).setDepth(300);
-    if (M("panel_kucuk")) o.add(us(this, W + 16, H + 16));
-    else o.add(this.add.rectangle(0, 0, W, H, 660528, 0.95).setStrokeStyle(3, 14200904));
+    o.add(us(this, W + 16, H + 16));
     let X = -W / 2 + 36,
       gen = W - 72,
       Y = -H / 2 + 24;
@@ -27330,7 +27329,7 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
       o.add(bal);
     }
     // N75: balon kodla çizilen düz dikdörtgen değil, oyunun panel görseli
-    bal.add(M("panel_kucuk") ? us(sc, BW, BH) : sc.add.rectangle(0, 0, BW, BH, 1182985).setStrokeStyle(2, 13081150));
+    bal.add(us(sc, BW, BH));
     if (genis) bal.add(metin.setPosition(0, 0));
     else (bal.add(Ae(sc, -BW / 2 + 58, 0, 42, "kahraman_aldric_portre", he.aldric.color)), bal.add(metin.setPosition(-BW / 2 + 112, 0)));
     sc.tweens.add({ targets: bal, alpha: 1, y: by - 8, delay: 1600, duration: 420, ease: "Cubic.Out" });

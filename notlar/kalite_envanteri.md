@@ -43,7 +43,7 @@ Hepsi şeffaf PNG/WebP (aksi yazılmadıysa), yazısız, mevcut lacivert-altın 
 | 17 | `vakayiname_rozet` | 96x96 | Haritadaki Vakayiname düğmesinde yeni sayfa işareti (N77) | 40 px'te seçilebilmeli | `ui` mühür görselleri |
 | 18 | `sayfa_cevir_00..11` | 12 kare, 960x1200 | Vakayiname sayfa çevirme (N77-3) | Kareler aynı hizada, sayfa sırtı sabit, arka yüz kâğıt | açık kitap görseli |
 | 19 | `ogretici_iz` | 48x48 | Kahraman sürükleme gösteriminde iz noktası (bugün gösterimde iz yok) | Altın boncuk, küçükte net | `sv_hedef` |
-| 20 | `brf_takviye_karti` + `_secili` | 300x340 | Brifing takviye düğmeleri (N71) | Basılabilir durduğu belli olmalı; seçili halde parıltılı çerçeve ve onay | brifing çerçevesi |
+| 20 | `brf_takviye_karti` + `_secili` | 300x340 | Brifing takviye düğmeleri (N71) | Basılabilir durduğu belli olmalı; seçili halde parıltılı çerçeve ve onay. ŞU AN GEÇİCİ: `konusma_kutusu` geriliyor, bu görsel gelince değişecek | brifing çerçevesi |
 | 21 | `bilgi_balonu` | 560x300 | Kule/Kışla bilgisi, seçeneğin yanında (N72-3); kahraman bilgisi | 9 parçaya bölünebilir düz kenar | `panel_kucuk` |
 | 22 | `rozet_zemin_kirmizi` | 160x80 | Mağazadaki "+%17" köşe etiketi (bugün düz kırmızı kutu) | Kumaş/mühür dokusu | `ana_kurdele` |
 | 23 | `agac_ad_plakasi` | 320x72 | Taç Ağacı dal adları (bugün düz koyu dikdörtgen) | Dar, iki satıra da uyan | Taç Ağacı arkaplanı |

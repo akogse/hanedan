@@ -5,6 +5,9 @@ kok = os.path.dirname(k)
 sablon = open(os.path.join(k, 'sablon.html'), encoding='utf-8').read()
 oyun = open(os.path.join(k, 'oyun.js'), encoding='utf-8').read()
 assert '</script' not in oyun.lower()
+# N87: kodla çizilen yedek kutu yok; bu görseller eksikse derleme durur
+eksik = [g for g in ('panel_kucuk', 'konusma_kutusu') if not os.path.exists(os.path.join(kok, 'assets', g + '.webp'))]
+assert not eksik, f'zorunlu gorsel eksik: {eksik}'
 assert sablon.count('/*OYUN_KODU*/') == 1
 # üst düzey ad çakışması kontrolü: derlenmiş kodda adlar kısa; yeni bir "var X" eskisinin üstüne yazmasın
 from collections import Counter
