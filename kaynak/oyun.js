@@ -11647,8 +11647,8 @@ function xpOran(e) {
 function bildirim(e, x, y, yazi, gen = 1000) {
   let c = e.add.container(x, y),
     t = e.add.text(0, 0, yazi, { ...z(30, "#f1e7cd", "800"), wordWrap: { width: gen, useAdvancedWrap: !0 }, align: "center" }).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0),
-    W = t.width + 90,
-    H = t.height + 46;
+    W = t.width + 130,
+    H = t.height + 70;
   if (M("panel_kucuk")) {
     let g = e.add.graphics();
     (g.fillStyle(0, 0.45), g.fillRoundedRect(-W / 2 + 6, -H / 2 + 8, W, H, 14), c.add([g, us(e, W, H)]));
@@ -12051,7 +12051,7 @@ class ms extends Phaser.Scene {
     this.clear(m("intro.chooseIdentity"), 0);
     let e = [],
       t = null,
-      s = Xt(this, T / 2, w - 66, 380, 92, m("common.continue"), () => {
+      s = Xt(this, T / 2, w - 74, 380, 86, m("common.continue"), () => {
         if (!t) return;
         ((P().identity = t), j(), this.stepName());
       });
@@ -12075,7 +12075,7 @@ class ms extends Phaser.Scene {
             return (q.destroy(), h);
           }),
         );
-      yazUst = r * 0.218 - boy;
+      yazUst = r * 0.198 - boy;
     }
     (Ja.forEach((o, l) => {
       let d = T / 2 + (l - 1) * (i + 80),
@@ -12231,7 +12231,7 @@ class ms extends Phaser.Scene {
           .setOrigin(0.5, 0),
       ));
     // yazılabilir alan işareti: alanın sağında kalem
-    this.layer.add(this.add.text(T / 2 + 392, 545, "\u270E", z(40, "#d9b25a", "800")).setOrigin(0.5).setAlpha(0.85));
+    this.layer.add(this.add.text(T / 2 + 362, 545, "\u270E", z(40, "#d9b25a", "800")).setOrigin(0.5).setAlpha(0.85));
     let t = document.createElement("input");
     ((t.id = "nameInput"),
       (t.type = "text"),
@@ -12245,7 +12245,7 @@ class ms extends Phaser.Scene {
       ((t.style.top = a.top + a.height * (545 / w) + "px"),
         (t.style.left = a.left + a.width / 2 + "px"),
         (t.style.boxSizing = "border-box"),
-        (t.style.width = (a.width * 720) / T + "px"),
+        (t.style.width = (a.width * 640) / T + "px"),
         (t.style.fontSize = Math.max(16, a.height * 0.045) + "px"));
     };
     // geniş harfler (W, M) 18 karakterden önce alanı doldurur: yazı küçültülmez, alana sığmayan son harfler yazılmaz (kırpılmaz)
@@ -12273,7 +12273,7 @@ class ms extends Phaser.Scene {
       this.layer.add(this.add.text(T / 2, 234, m("intro.heroNote"), z(30, "#b9c2d6", "700")).setOrigin(0.5)));
     let e = [],
       t = null,
-      s = Xt(this, T / 2, w - 82, 420, 92, m("intro.toBattle"), () => {
+      s = Xt(this, T / 2, w - 68, 420, 82, m("intro.toBattle"), () => {
         if (!t) return;
         ((P().hero = t),
           (P().ilkKahraman = t),
@@ -25675,7 +25675,7 @@ class Os extends Phaser.Scene {
   }
   toast(e) {
     this.toastC?.destroy();
-    let t = bildirim(this, O / 2, 160, e);
+    let t = bildirim(this, O / 2, this.dusKart?.active ? w * 0.36 : 160, e);
     (
       this.tweens.add({ targets: t, alpha: 0, delay: 2600, duration: 400, onComplete: () => t.destroy() }),
       (this.toastC = t));
@@ -26635,15 +26635,15 @@ class Os extends Phaser.Scene {
       s = this.add.container(O / 2, w - 345),
       // metin portre çerçevesinden boşlukla başlar ve Atla düğmesine kadar uzanır
       a = ne(this, -284, -50, t.text, 540, 30),
-      i = Math.max(176, a.height + 92),
+      i = Math.max(204, a.height + 122),
       r = this.add.graphics();
     if (M("panel_kucuk")) (r.fillStyle(0, 0.5), r.fillRoundedRect(-466, -i / 2 + 8, 940, i, 20), s.add([r, us(this, 952, i + 12)]));
     else (r.fillStyle(0, 0.5), r.fillRoundedRect(-466, -i / 2 + 8, 940, i, 20), r.fillStyle(660528, 0.97), r.fillRoundedRect(-470, -i / 2, 940, i, 20), r.lineStyle(4, 14200904, 1), r.strokeRoundedRect(-470, -i / 2, 940, i, 20), s.add(r));
-    (a.setY(-a.height / 2 + 18), a.setColor("#f1e7cd"), s.add(a));
+    (a.setY(-a.height / 2 + 24), a.setColor("#f1e7cd"), s.add(a));
     // konuşan: Sir Aldric (krallığın kalkanı, oyuncunun sağ kolu)
     (s.add(Ae(this, -385, 0, 58, "kahraman_aldric_portre", he.aldric.color ?? 9075298)),
       M("brf_kahraman_yuva_secili") && s.add(this.add.image(-385, 0, "brf_kahraman_yuva_secili").setScale((58 * 2) / 0.6 / this.textures.get("brf_kahraman_yuva_secili").getSourceImage().width)),
-      s.add(this.add.text(-284, -a.height / 2 - 18, G(m(he.aldric.nameKey)), { fontFamily: D, fontStyle: "700", fontSize: "26px", color: "#f4dc90" }).setOrigin(0, 0.5).setLetterSpacing(2)));
+      s.add(this.add.text(-284, -a.height / 2 - 10, G(m(he.aldric.nameKey)), { fontFamily: D, fontStyle: "700", fontSize: "26px", color: "#f4dc90" }).setOrigin(0, 0.5).setLetterSpacing(2)));
     let n = F(this, 368, 0, 170, 72, m("common.skip"), () => this.endTut(), "stone", { size: 28 });
     if ((s.add(n), s.setAlpha(0), this.tweens.add({ targets: s, alpha: 1, duration: 200 }), (e.box = s), t.auto))
       this.time.delayedCall(t.auto * 1000, () => this.tut && this.tut.steps[this.tut.i] === t && this.nextTut());
@@ -27313,19 +27313,19 @@ class Os extends Phaser.Scene {
     }
     let h = ce.find((f) => f.id === e.stageId + 1),
       u = e.victory && h?.playable,
-      BYB = PY0 + PH0 / 2 - 98;
+      BYB = PY0 + PH0 / 2 - 108;
     let hb = e.victory && hzToplam > 0,
       git = (fn) => () => (e.victory ? gecisReklami(this, fn) : fn());
     if (hb) {
-      (o.add(F(this, u ? -432 : -330, BYB, 180, 74, m("end.retry"), git(() => this.restart()), "stone")),
-        o.add(F(this, u ? -237 : -100, BYB, 180, 74, m("end.map"), git(() => this.b.scene.start("Map")), "stone")));
+      (o.add(F(this, u ? -385 : -330, BYB, 176, 74, m("end.retry"), git(() => this.restart()), "stone")),
+        o.add(F(this, u ? -201 : -100, BYB, 176, 74, m("end.map"), git(() => this.b.scene.start("Map")), "stone")));
       ganimetHabercisi(this, o, u ? 25 : 200, BYB, e, hzToplam, hzYazi, ok);
     } else
       (o.add(F(this, u ? -380 : -180, BYB, 280, 74, m("end.retry"), git(() => this.restart()), "stone")),
         o.add(F(this, u ? -80 : 180, BYB, 280, 74, m("end.map"), git(() => this.b.scene.start("Map")), "stone")));
     if (u) {
       // kılıçlı düğme çerçevenin iç kenarını geçmez
-      let sd = savasDugmesi(this, hb ? 352 : 300, BYB - 6, hb ? 320 : 380, m("end.next"), git(() => this.b.scene.start("Battle", { stageId: h.id })));
+      let sd = savasDugmesi(this, hb ? 326 : 290, BYB - 6, hb ? 300 : 370, m("end.next"), git(() => this.b.scene.start("Battle", { stageId: h.id })));
       (o.add(sd), this.tweens.add({ targets: sd, scale: 1.035, duration: 900, yoyo: !0, repeat: -1, ease: "Sine.InOut", delay: 2200 }));
     }
     (o.setScale(ok * 0.7), this.tweens.add({ targets: o, scale: ok, duration: 260, ease: "Back.Out" }));

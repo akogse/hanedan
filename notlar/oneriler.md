@@ -12,3 +12,6 @@ Kaynak: 17 Aralık, N89 ekran kontrolleri (bilgisayarda headless Chrome; iPhone'
 - ÖNERİ (çalışan, 11:40): "Vakayiname'ye yeni sayfa" tomarı | şu an: arkadaki harita kararmıyor, yazı düğümlere karışıyor | öneri: tomar süresince hafif karartma | tür: kod | etki: düşük
 - ÖNERİ (çalışan, 11:40): kahraman seviye atlaması | şu an: ışık ve ses var, titreşim yok | öneri: patlama anında hafif titreşim | tür: kod | etki: düşük
 - ÖNERİ (çalışan, 17 Ara): Android geri tuşu | şu an: oyun geri tuşunu dinlemiyor (`@capacitor/app` yok); savaşta basılınca uygulamadan çıkabilir (cihazda denenmedi) | öneri: `@capacitor/app` eklenip geri tuşu açık pencereyi kapatsın, savaşta duraklatsın | tür: kod | etki: yüksek
+- Paket 10 · ÖNERİ (çalışan, 17 Ara): zafer ekranı Aldric tam boy animasyonu (kh_zafer_aldric) | şu an: kalçada silinmiş kılıç izi gibi bulanık leke, ayak yanında mor saçak (P10); diğer 3 kahraman bakılmadı | öneri: sayfanın yeniden üretilmesi | tür: görsel/animasyon | etki: yüksek
+- Paket 10 · ÖNERİ (çalışan, 17 Ara): açılışta BAŞLA sonrası | şu an: ~1 sn neredeyse tam beyaz kare (P10) | öneri: daha kısa/yumuşak parlama | tür: animasyon | etki: orta
+- Paket 10 · ÖNERİ (çalışan, 17 Ara): ad ekranı yazı alanı ve kalem işareti | şu an: kodla çizili kutu + yazı karakteri kalem (P1) | öneri: yazı alanı çerçevesi ve kalem görseli | tür: görsel | etki: orta
