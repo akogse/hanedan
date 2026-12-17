@@ -3,3 +3,4 @@
 17.12 23:04 | bitti: kontrast | sıradaki: N101/N105
 17.12 23:26 | bitti: kahraman detayı binişmeleri | sıradaki: savaş içi menüler
 17.12 23:32 | bitti: boru-menü binmesi | sıradaki: onay pencereleri
+17.12 23:56 | bitti: kule kartı/reklam/rün seçimi | sıradaki: kalan ekranlar
