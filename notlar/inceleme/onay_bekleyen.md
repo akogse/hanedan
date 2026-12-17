@@ -1,0 +1,32 @@
+# Onay bekleyenler (N111)
+
+Görüntüler "sonra" hâlidir (932x430 TR). "Önce" için 17 Ara akşamındaki derleme (c. N105 öncesi) gerekir; ayrı kesit alınmadı.
+
+## İnceleyen onayı
+
+| ekran | kesit | açıklama |
+|---|---|---|
+| detay_aldric | onay/detay_aldric.jpg | Kahraman detayı: 39 punto için yeniden yerleşim; ağaç açıklaması düğümlere binmiyor |
+| kule_bilgi | onay/kule_bilgi.jpg | Kule bilgi kartı: satırlar çerçeve içinde |
+| dal_bilgi | onay/dal_bilgi.jpg | Dal kulesi kartı: açıklama kesilmiyor |
+| reklam | onay/reklam.jpg | Demo reklam penceresi: yazı düğmeden ayrıldı |
+| run_sec | onay/run_sec.jpg | Rün seçimi: seviye sayısı ada binmiyor |
+| sonsuz_son | onay/sonsuz_son.jpg | Sonsuz sonucu: dalga sayısı kurdelenin üstünde |
+| brifing_1 | onay/brifing_1.jpg | Brifing: boş yuvalar soluk yıldız; madalyon adları kahraman sırasından ayrıldı |
+| harita | onay/harita.jpg | Harita: Vakayiname mühründe ünlem |
+| kule_menu | onay/kule_menu.jpg | Kule menüsü: dalga borusu menünün üstüne binmiyor |
+| vakayiname | onay/vakayiname.jpg | Vakayiname: yazı kontrastı 4,5 üstü |
+| takvim | onay/takvim.jpg | Giriş ödülü: miktar yazısı koyulaştı |
+| giriş kahraman seçimi | onay/giris_kahraman.jpg | Ayraç unvanın altında; açıklama çerçeveden ayrıldı |
+
+## İnceleyen onayı — görüntüsü olmayanlar
+- N107/N108/N109 sesler: N107/ses_anlari.webm (kulakla dinlenmedi; son yedi ses doğrudan çalındı).
+- Android geri tuşu artık rün seçimi ve demo reklam katmanını kapatıyor (önce perde açık kalıyordu).
+- N105 kalanı: yaziRol yardımcısı yazılmadı; sığdırmayla 38 ve altına inen satırlar yazi_dokumu.md'de.
+- "DERLEME HAZIR" yazılmadı.
+
+## Kullanıcı kararı gerekenler
+- T30 (oyun içi hata bildirimi ve kayıt yedeği): T30_secenekler.md.
+- Brifing 16/32: olay ve hava yazısı sığdırmayla ~24 punto; yerleşim kararı/taslak gerekiyor (N71).
+- Android benzeticisi: SDK kurulumu ve lisans kabulü.
+- Gizlilik dosyası (PrivacyInfo.xcprivacy) depoda yok; App Store yüklemesinde doğrulanmalı.

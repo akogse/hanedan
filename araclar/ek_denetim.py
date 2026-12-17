@@ -21,7 +21,7 @@ HEDEF = r"""()=>{const g=window.__game, cv=g.canvas.getBoundingClientRect(), K=c
   const perde=a=>a.w>=W*0.95&&a.h>=HH*0.95;
   const ust=(px,py)=>{for(let i=H.length-1;i>=0;i--){const a=H[i]; if(Math.abs(px-a.x)<=a.w/2&&Math.abs(py-a.y)<=a.h/2) return i;} return -1};
   const kucuk=[], ortu=[]; let acik=0, son=-1; H.forEach((a,i)=>{ if(perde(a)) son=i; });
-  H.forEach((a,i)=>{ if(perde(a)||i<son) return; // perdenin altındaki hedefler zaten erişilemez if(a.x<0||a.y<0||a.x>W||a.y>HH) return; const t=ust(a.x,a.y);
+  H.forEach((a,i)=>{ if(perde(a)||i<son) return; /* perdenin altındaki hedefler zaten erişilemez */ if(a.x<0||a.y<0||a.x>W||a.y>HH) return; const t=ust(a.x,a.y);
     if(t!==i){ const b=H[t]; if(b&&!perde(b)&&b.w<W*0.6&&!(Math.abs(b.x-a.x)<6&&Math.abs(b.y-a.y)<6)) ortu.push(a.ad+' @'+Math.round(a.x)+','+Math.round(a.y)+' <- '+b.ad); return; }
     acik++; if(Math.min(a.w,a.h)<40) kucuk.push(a.ad+' '+Math.round(a.w)+'x'+Math.round(a.h)+' @'+Math.round(a.x)+','+Math.round(a.y)); });
   return {kucuk, ortu, acik, perde:H.filter(perde).length};
