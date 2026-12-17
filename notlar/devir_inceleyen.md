@@ -32,3 +32,9 @@
 - N69, N72-1/2, N73-1 kodu incelendi: sorun yok. Ses bekçisi: Phaser unlock `then(ok, red)` ile reddi karşılıyor, onFocus resume'u sarmalayıcının catch'i karşılıyor → unhandledrejection/HATA paneli çıkmaz. Splash siyah (iOS imageset + Android 12 tema) doğru.
 - N78 envanterine girmesi gereken kodla çizilmiş öğe: `kimlik_karartma` (canvas gradyanı) + kimlik kartı alt dikdörtgeni (0.86 alfa). Çalışan N80 bölümüne yazmalı.
 - ktx p1..p4 run'ları 20:49'da başladı, sürüyor. Bu oturumda PR #2 abonelik aracı yok; çalışanı yoklamıyorum.
+
+## 17 Ara 16:00 — Google Play hesabı (kullanıcıyla adım adım)
+- Kullanıcı Play Console hesabını AKŞAM açacak; iOS'taki gibi tek tek adım. 1. adım verildi (play.google.com/console/signup, "Kendiniz/Personal"). Hazırlık: Gmail, adına kart (ön ödemeli değil), kimlik, Android cihaz doğrulaması için ödünç Android telefon, iş bilgisayarı.
+- Kişisel hesap: 12 test kullanıcısı x 14 gün kapalı test zorunlu → Android, iOS'tan önce başlamalı. Kullanıcı 14–15 Android'li Gmail adresi toplayacak.
+- Gizlilik: AdMob var → "veri toplanmıyor" beyan edilemez (H5). Gerçek AdMob kimlikleri + mağaza ürünleri kullanıcıyla konuşulacak.
+- Derleme #4c (hata-duzeltme) kullanıcı başlatıyor; telefon bulguları → profil (notlar/kullanici_goz_profili.md) + Paket 10.
