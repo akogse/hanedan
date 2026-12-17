@@ -4747,6 +4747,7 @@ var $t = {
   "end.map": "Harita",
   "end.next": "Sonraki bölüm",
   "reklam.katla": "Hazine ×{n}",
+  "reklam.katlaIlk": "Hediye ×{n}",
   "sandik.ad": "Haberci Sandığı",
   // HIKAYE-TR-BAS (araclar/hikaye32.py)
   "hy.1.pre.0": "{hitap}, sınır karakolundan duman yükseliyor. Goblinler ormandan taştı. Konsey toplandı; emrinizi bekliyoruz.",
@@ -6085,6 +6086,7 @@ var Ls = {
   "end.map": "Map",
   "end.next": "Next stage",
   "reklam.katla": "Treasure ×{n}",
+  "reklam.katlaIlk": "Gift ×{n}",
   "sandik.ad": "Herald's Chest",
   // HIKAYE-EN-BAS (araclar/hikaye32.py)
   "hy.1.pre.0": "{hitap}, smoke is rising from the border outpost. Goblins have poured out of the forest. The council is gathered; we await your command.",
@@ -7295,6 +7297,9 @@ function menuDugme(e, x, y, yazi, cb, birincil, W = MENU.dugmeG, H = MENU.dugmeY
   let t = e.add.text(0, 0, yazi, { fontFamily: MENU.yazi, fontStyle: MENU.dugmeAgirlik, fontSize: MENU.dugmePunto + "px", color: MENU.parsomen }).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0);
   // alt uzantılı harfler (ş, ç, ğ) çerçeveye yaklaşmasın: yazı büyük harf gövdesine göre ortalanır
   let mt = t.getTextMetrics?.();
+  if (mt) t.setY((mt.descent - mt.ascent * 0.06) / 2 - 1);
+  dugmeYazisi(t, H * 0.76);
+  mt = t.getTextMetrics?.();
   if (mt) t.setY((mt.descent - mt.ascent * 0.06) / 2 - 1);
   if (t.width > W - 110) t.setScale((W - 110) / t.width);
   let z0 = e.add.zone(0, 0, W, H + MENU.dugmeArasi - 4).setInteractive({ useHandCursor: !0 });
@@ -11543,6 +11548,16 @@ function kahramanAcik(id) {
 // N97: genel düğme görselden (araclar/dugme_ince.py): iki uç sabit, orta esner. gold/blue → safir, stone/dark → ikincil, red → tehlike
 // kare biçimli dar düğmeler (ok, duraklat) yuvarlak görseli kullanır. tint: basılı; pasif hâl gri görsel
 const DG = { gold: ["dg_ana", 190, 127], blue: ["dg_ana", 190, 127], stone: ["dg_ikincil", 195, 127], dark: ["dg_ikincil", 195, 127], red: ["dg_tehlike", 180, 119], pasif: ["dg_pasif", 195, 127] };
+// N104: düğme yazısı rolü — boy iç plaka yüksekliğinin yarısından biraz fazlası, kalın, koyu kontur + gölge (her zeminde okunur)
+function dugmeYazisi(t, plaka) {
+  let boy = Math.max(30, Math.round(plaka * 0.55));
+  t.setFontSize(boy);
+  t.setFontStyle("800");
+  t.setColor("#fff6de");
+  t.setStroke("#14100c", Math.max(4, Math.round(boy * 0.16)));
+  t.setShadow(0, 3, "#000000", 5, !0, !0);
+  return boy;
+}
 function F(e, t, s, a, i, r, n, o = "gold", l = {}) {
   let d = e.add.container(t, s),
     u = !0,
@@ -11583,6 +11598,8 @@ function F(e, t, s, a, i, r, n, o = "gold", l = {}) {
       if (mt) B.setY(((mt.descent - mt.ascent * 0.06) / 2 - 1) * B.scaleY);
     };
   d.add(B);
+  let BOY = dugmeYazisi(B, i * (buyuk ? 0.72 : 0.76));
+  if (E && B.text) ((iw = Math.min(i * 0.56, BOY * 1.15)), E.setScale(E.scaleX * (iw / Math.max(E.displayWidth, E.displayHeight))));
   let N = e.add.zone(0, 0, Math.max(a + 10, 120), Math.max(i + 14, 120)).setInteractive({ useHandCursor: !0 });
   (d.add(N),
     (d.zone = N),
@@ -11593,7 +11610,7 @@ function F(e, t, s, a, i, r, n, o = "gold", l = {}) {
     }));
   let ee = () => {
     // yazı levhanın iç alanında kalır (uç süslerine binmez); simge varsa simge + yazı birlikte ortalanır
-    let ic = yuv ? a * 0.6 : buyuk ? Math.max(a * 0.56, a * 1.06 - 2 * 188 * sx - 4) : a - 2 * 28 * sx,
+    let ic = yuv ? a * 0.6 : buyuk ? Math.min(a * 0.62, Math.max(a * 0.52, a * 1.06 - 2 * 188 * sx - 4)) : a - 2 * 28 * sx,
       ek = E ? iw + 10 : 0;
     (B.setScale(Math.min(1, (ic - (r === "" ? 0 : ek)) / B.width, (i * 0.82) / B.height)), orta());
     if (E) {
@@ -16732,8 +16749,8 @@ class _s extends Phaser.Scene {
       kap.add(sigdir(this.add.text(x, y + KH / 2 + 26, m("takvim.ad." + (o.tk ?? (o.diamonds ? "elmas" : "hazine"))), { ...z(30, "#f4dc90", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5), KW + 8));
       if (gecti) kap.add(muhur(this, x, y, 34));
     });
-    kap.add(F(this, -220, PH / 2 - 132, 360, 92, m("takvim.al"), () => al(!1), "gold", { size: 34 }));
-    kap.add(F(this, 220, PH / 2 - 132, 400, 92, m("takvim.katla"), () => al(!0), "stone", { size: 30, icon: "ikon_oynat" }));
+    kap.add(F(this, -225, PH / 2 - 132, 420, 100, m("takvim.al"), () => al(!1), "stone"));
+    kap.add(F(this, 225, PH / 2 - 132, 420, 100, m("takvim.katla"), () => al(!0), "gold", { icon: "ikon_oynat" }));
     
     let bg = Tt(this, 0.6, () => al(!1));
     ((this.modal = [bg, kap]), this.modal.forEach((q, a) => q.setDepth(100 + a)), this.pencereAc());
@@ -18780,7 +18797,7 @@ class _s extends Phaser.Scene {
           bag(RX + RW / 2 + 260, PH / 2 - 92, m("mg.abonelikYonet"), () => Odeme.yonet());
         }
       }
-      DEMO_ODEME && !Odeme.uygulama() && e.add(kutu(this.add.text(LX, PH / 2 - 118, m("mg.demo"), { ...z(28, "#9aa3b8", "700"), align: "center" }).setOrigin(0.5, 0), LW, 70, 24));
+      DEMO_ODEME && !Odeme.uygulama() && e.add(kutu(this.add.text(LX, PH / 2 - 150, m("mg.demo"), { ...z(28, "#9aa3b8", "700"), align: "center" }).setOrigin(0.5, 0), LW, 70, 24));
       return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
     });
   }
@@ -19203,8 +19220,8 @@ class _s extends Phaser.Scene {
       let e = this.add.container(T / 2, w / 2);
       (e.add(pe(this, 0, 0, 760, 860, m("settings.title"))),
         e.add(this.add.zone(0, 0, 760, 860).setInteractive()));
-      let a = sesAnahtari(this, -170, -280, "music"),
-        i = sesAnahtari(this, 170, -280, "sfx");
+      let a = sesAnahtari(this, -148, -262, "music"),
+        i = sesAnahtari(this, 148, -262, "sfx");
       (e.add([a, i]),
         e.add(
           F(
@@ -19242,7 +19259,7 @@ class _s extends Phaser.Scene {
       return (
         e.add(s),
         e.add(F(this, 0, 96, 480, 100, m("destek.dugme"), () => destekAc(), "blue", { size: 28 })),
-        e.add(this.add.text(0, 170, DESTEK_EPOSTA, z(27, "#9fd0ff", "700")).setOrigin(0.5)),
+        e.add(sigdir(this.add.text(0, 172, DESTEK_EPOSTA, z(27, "#9fd0ff", "700")).setOrigin(0.5), 540)),
         e.add(this.add.text(0, 220, m("opening.bilgi.3", { v: SURUM }), z(28, "#c9d2ea", "700")).setOrigin(0.5)),
         e.add(F(this, 0, 316, 300, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
         [e]
@@ -25871,14 +25888,14 @@ class Os extends Phaser.Scene {
     let g = this.add.graphics();
     (g.lineStyle(2, 14200904, 0.6), g.lineBetween(-gen / 2 + 50, Y + 140, gen / 2 - 50, Y + 140), c.add(g));
     Y += 178;
-    KUC(m("rapor.kahraman"), Y);
     if (ra.kule) {
+    KUC(m("rapor.kahraman"), Y);
       let ik = ii[ra.kule.id];
       M(ik) && c.add(wt(C(this, -gen / 2 + 92, Y + 70, ik, 1), 72));
       (c.add(sigdir(this.add.text(-gen / 2 + 150, Y + 50, m(oe[ra.kule.id].nameKey), { ...z(26, "#f2ead6", "900") }).setOrigin(0, 0.5), gen - 190)),
         c.add(this.add.text(-gen / 2 + 150, Y + 86, m("rapor.dusman", { n: ra.kule.n }), z(24, "#f4dc90", "800")).setOrigin(0, 0.5)));
-    } else c.add(this.add.text(0, Y + 60, "—", z(26, "#c9c2ae", "800")).setOrigin(0.5));
     Y += 136;
+    }
     KUC(m("rapor.zincir"), Y);
     c.add(this.add.text(0, Y + 40, "×" + ra.zMax, { fontFamily: DD, fontStyle: "900", fontSize: "40px", color: "#ffb070", stroke: "#1a0a04", strokeThickness: 5 }).setOrigin(0.5));
     Y += 98;
@@ -26913,7 +26930,7 @@ class Os extends Phaser.Scene {
         let ay = y0 + adim * 2 + B.dugmeY / 2 + 34,
           g = this.add.graphics();
         (g.lineStyle(1.5, B.cerceve, 0.45), g.lineBetween(-PW / 2 + 120, ay, PW / 2 - 120, ay), t.add(g));
-        t.add([sesAnahtari(this, -150, ay + 104, "music"), sesAnahtari(this, 150, ay + 104, "sfx")]);
+        t.add([sesAnahtari(this, -128, ay + 104, "music"), sesAnahtari(this, 128, ay + 104, "sfx")]);
         return [t];
       }));
   }
@@ -27458,7 +27475,7 @@ class Os extends Phaser.Scene {
       if (Y - 14 > SINIR) {
         let k = Math.max(0.78, (SINIR + 200) / (Y - 14 + 200));
         (ic.setScale(k), ic.setY(-200 - -200 * k));
-      }
+      } else ic.setY(Math.min(70, (SINIR - (Y - 14)) / 2)); // içerik az ise boşluk tek yerde toplanmasın (P2)
       // soğuk ton ve yükselen kül
       let sg = this.add.rectangle(-2000, -2000, 8000, 8000, 1189433, 0.22).setOrigin(0).setDepth(-2);
       sg.setAlpha(0);
@@ -27472,16 +27489,16 @@ class Os extends Phaser.Scene {
     }
     let h = ce.find((f) => f.id === e.stageId + 1),
       u = e.victory && h?.playable,
-      BYB = PY0 + PH0 / 2 - 108;
+      BYB = PY0 + PH0 / 2 - 118;
     let hb = e.victory && hzToplam > 0,
       git = (fn) => () => (e.victory ? gecisReklami(this, fn) : fn());
     if (hb) {
-      (o.add(F(this, u ? -385 : -330, BYB, 176, 74, m("end.retry"), git(() => this.restart()), "stone")),
-        o.add(F(this, u ? -201 : -100, BYB, 176, 74, m("end.map"), git(() => this.b.scene.start("Map")), "stone")));
+      (o.add(F(this, u ? -385 : -330, BYB, 176, 84, m("end.retry"), git(() => this.restart()), "stone")),
+        o.add(F(this, u ? -201 : -100, BYB, 176, 84, m("end.map"), git(() => this.b.scene.start("Map")), "stone")));
       ganimetHabercisi(this, o, u ? 25 : 200, BYB, e, hzToplam, hzYazi, ok);
     } else
-      (o.add(F(this, u ? -380 : -180, BYB, 280, 74, m("end.retry"), git(() => this.restart()), "stone")),
-        o.add(F(this, u ? -80 : 180, BYB, 280, 74, m("end.map"), git(() => this.b.scene.start("Map")), "stone")));
+      (o.add(F(this, u ? -380 : -180, BYB, 280, 84, m("end.retry"), git(() => this.restart()), "stone")),
+        o.add(F(this, u ? -80 : 180, BYB, 280, 84, m("end.map"), git(() => this.b.scene.start("Map")), "stone")));
     if (u) {
       // kılıçlı düğme çerçevenin iç kenarını geçmez
       let sd = savasDugmesi(this, hb ? 326 : 290, BYB - 6, hb ? 300 : 370, m("end.next"), git(() => this.b.scene.start("Battle", { stageId: h.id })));
@@ -27591,18 +27608,13 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
     ilk = !r.ilkKatlama,
     kat = ilk ? REKLAM.ilkKatlamaKat : REKLAM.ganimetKat,
     mesgul = !1;
-  let ust = sc.add.text(x, y - 50, G(ilk ? m("reklam.ilk") : m("reklam.dinle")), { fontFamily: D, fontStyle: "700", fontSize: "25px", color: "#9fd0ff", stroke: "#0a0e1c", strokeThickness: 4 }).setOrigin(0.5).setLetterSpacing(0.5).setShadow(0, 2, "#000", 4, !1, !0);
-  // uzun dillerde yazı sağdaki "Sonraki Bölüm" süsüne girmesin: dışa taşan kadar sola kayar
-  ust.x -= Math.max(0, ust.width / 2 - 150);
-  let ustS = yanSimge(sc, ust, "ikon_oynat", 26, 16);
-  if (ustS) o.add(ustS);
   let d = F(
     sc,
     x,
     y,
-    280,
-    74,
-    m("reklam.katla", { n: kat }),
+    290,
+    84,
+    m(ilk ? "reklam.katlaIlk" : "reklam.katla", { n: kat }),
     async () => {
       if (mesgul) return;
       mesgul = !0;
@@ -27618,7 +27630,7 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
         (sc.tweens.add({ targets: s0, v: hz * kat, duration: 1100, ease: "Cubic.Out", onUpdate: () => yazi.setText(String(Math.round(s0.v))) }),
           sc.tweens.add({ targets: yazi, scale: sc0 * 1.5, duration: 260, yoyo: !0, repeat: 2 }));
       }
-      (sc.tweens.killTweensOf(d), d.destroy(), ust.destroy(), ustS?.destroy());
+      (sc.tweens.killTweensOf(d), d.destroy());
       if (bal) (sc.tweens.killTweensOf(bal), sc.tweens.add({ targets: bal, alpha: 0, duration: 300, onComplete: () => bal.destroy() }));
       // düğmenin yerinde sade bir onay, üstünde kazanç
       let onay = sc.add.text(x, y, G(m("reklam.katla", { n: kat })), { fontFamily: D, fontStyle: "700", fontSize: "24px", color: "#9fd0ff" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0),
@@ -27634,9 +27646,9 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
         }
     },
     "blue",
-    { size: 32 },
+    { size: 32, icon: "ikon_oynat" },
   );
-  (o.add([ust, d]), sc.tweens.add({ targets: d, scale: 1.05, duration: 800, yoyo: !0, repeat: -1, ease: "Sine.InOut", delay: 2400 }));
+  (o.add(d), sc.tweens.add({ targets: d, scale: 1.05, duration: 800, yoyo: !0, repeat: -1, ease: "Sine.InOut", delay: 2400 }));
   // 1. bölüm: Aldric haberciyi tanıtır (yalnız ilk kez, oyuncuyu zorlamadan).
   // Geniş ekranda soldaki tam boy kahramanın konuşma balonu olur; bilgileri örtmez.
   let bal = null;
