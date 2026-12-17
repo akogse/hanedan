@@ -21620,15 +21620,25 @@ class Ps {
   release(e) {
     (e.setActive(!1).setVisible(!1), this.pool.push(e));
   }
+  // Hasar/ödül rakamları saniyede onlarca kez yazılır: her ayar ayrı bir doku çizimi demekti (rakam başına 6).
+  // Havuzdaki yazı aynı biçimdeyse yalnız metin değişir (1 çizim); biçim değişirse ayarlar toplanıp 2 çizimle kurulur.
+  rakamYaz(t, str, boy, renk, kenar, kalin) {
+    let anahtar = boy + renk + kenar + kalin;
+    if (t._bicim === anahtar) return t.setText(str);
+    let sustur = () => (t.updateText = () => t),
+      ciz = () => (delete t.updateText, t.updateText());
+    (sustur(), t.setText(str).setFontSize(boy), ciz());
+    // renk geçişi yazının güncel yüksekliğine göre kurulur
+    (sustur(), altinRakam(t, renk).setStroke(kenar, kalin), ciz());
+    t._bicim = anahtar;
+    return t;
+  }
   damageNumber(e, t, s, a) {
     if (s <= 0) return;
     let i = this.text();
-    (i.setText(String(s)),
-      i.setFontSize(a ? 54 : 40),
-      // normal vuruş fildişi-altın, kritik kızıl-turuncu; ikisi de dökme yazı, koyu kenar ve gölgeli
-      altinRakam(i, a ? "#ff5a2e" : "#f3dca0"),
-      i.setStroke("#140b06", a ? 7 : 6),
-      i.setPosition(e + (Math.random() - 0.5) * 30, t),
+    this.rakamYaz(i, String(s), a ? 54 : 40, a ? "#ff5a2e" : "#f3dca0", "#140b06", a ? 7 : 6);
+    // normal vuruş fildişi-altın, kritik kızıl-turuncu; ikisi de dökme yazı, koyu kenar ve gölgeli
+    (i.setPosition(e + (Math.random() - 0.5) * 30, t),
       i
         .setDepth(5000)
         .setAlpha(1)
@@ -21649,8 +21659,8 @@ class Ps {
     t = Math.max(t, kam.worldView.y + 200 / kam.zoom);
     let r = this.text();
     // hasar ve ödül sayıları: rengin tonlarıyla dökme yazı, koyu kenar ve gölge (düz renk yazı sade kalıyordu)
-    (r.setText(s).setFontSize(Math.round(i * 1.12)), altinRakam(r, a).setStroke("#1e1208", 6),
-      r.setPosition(e, t).setDepth(5000).setAlpha(1).setScale(1),
+    this.rakamYaz(r, String(s), Math.round(i * 1.12), a, "#1e1208", 6);
+    (r.setPosition(e, t).setDepth(5000).setAlpha(1).setScale(1),
       this.s.tweens.add({
         targets: r,
         y: t - 60,
