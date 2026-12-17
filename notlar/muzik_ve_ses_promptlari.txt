@@ -750,3 +750,63 @@ Nerede: Vakayiname (kronik) sayfası çevrilirken.
 ---
 A single heavy old parchment page turning in a leather-bound book, soft paper rustle. Painterly dark-fantasy medieval game, close-miked, no music, no voice, clean start and quick tail.
 ---
+
+[122] ses_kahraman_sarya_yetenek.mp3   (SFX · 2 sn)
+Nerede: Sarya (Kuzgun Okçu) aktif yeteneği: yay gerilir, mor büyüyle kuzgun sürüsü patlar, ok bırakılır.
+---
+Dark fantasy hero ability: a longbow drawn tight with a creaking wooden strain, then a sudden explosive burst of dozens of ravens' wings flapping and harsh croaking cries swirling outward with a low mystical whoosh, ending in a sharp powerful arrow release and a fast whistling arrow flying away. Cinematic, punchy, close and clear, no music, no voice.
+---
+
+[123] ses_kahraman_thorgar_yetenek.mp3   (SFX · 2 sn)
+Nerede: Thorgar (Dağ Demircisi) aktif yeteneği: dev çekiçle yere/örse iner, kıvılcım ve sarsıntı.
+---
+Dark fantasy dwarf blacksmith hero ability: a huge war hammer swung with a heavy whoosh and slammed onto an iron anvil and stone ground, a massive metallic clang with deep earth-shaking boom, a shower of crackling sparks and small rocks scattering, short rumbling tail. Cinematic, heavy, powerful, no music, no voice.
+---
+
+[124] ses_kahraman_velmora_yetenek.mp3   (SFX · 2 sn)
+Nerede: Velmora (Rün Bilgesi) aktif yeteneği: rünler parlar, büyü toplanıp patlar.
+---
+Dark fantasy sorceress hero ability: glowing ancient runes humming and charging with a rising shimmering crystalline tone, swirling arcane energy gathering fast, then released in a bright magical blast with a deep resonant pulse and sparkling crystal tail. Cinematic, mystical, clean, no music, no voice.
+---
+
+[125] kilit_acilis.mp3   (SFX · 1,5 sn)
+Nerede: Haritada yeni özellik açılırken kilidin kırılması (kilit_acilis animasyonu).
+---
+An ornate heavy iron padlock rattling twice, then the shackle snapping open with a crisp metallic clack, the lock breaking apart into pieces that clatter away, followed by a short bright magical chime of reward. Fantasy game unlock moment, satisfying, clean, no music, no voice.
+---
+
+[126] seviye_atlama.mp3   (SFX · 2,5 sn)
+Nerede: Kahraman seviye ya da unvan atladığında portrenin arkasındaki altın ışık patlaması.
+---
+Triumphant short fantasy level-up sting: a rising shimmering golden whoosh into a bright regal brass and choir accent with sparkling magical bells, warm and uplifting, ending with a soft glittering tail. Medieval epic game, short, celebratory, no voice words.
+---
+
+[127] vaka_yazildi.mp3   (SFX · 3 sn)
+Nerede: Vakayiname'ye yeni sayfa yazıldı anı: tomar açılır, tüy kalem yazar, mühür basılır.
+---
+An old parchment scroll unrolling with a dry paper rustle, a quill pen scratching quickly across the parchment in a few elegant strokes, then a wax seal pressed firmly with a soft heavy thump. Intimate, close-miked, medieval chronicle moment, no music, no voice.
+---
+
+[128] pencere_kapanis.mp3   (SFX · 0,6 sn)
+Nerede: Oyundaki pencerelerin kapanışı (açılışta menu_ac var; kapanışın sesi yok).
+---
+A short soft fantasy UI close sound: a light parchment and velvet swish folding away with a tiny muted wooden tap at the end. Subtle, elegant, very short, no music, no voice.
+---
+
+[129] yetersiz.mp3   (SFX · 0,6 sn)
+Nerede: Altın/elmas yetmediğinde ya da yapılamayan bir eyleme dokunulduğunda.
+---
+A short muted fantasy UI denial sound: a dull low wooden knock with a soft hollow metallic coin clink that falls flat, gentle and not annoying, clearly saying no. Very short, no music, no voice.
+---
+
+[130] odul_ucus.mp3   (SFX · 1 sn)
+Nerede: Ödül simgeleri (altın, elmas, sandık) karttan üstteki sayaca uçarken.
+---
+A quick sparkling magical whoosh of several gold coins and gems flying through the air with tiny glittering chimes, ending in a soft bright collect sound. Fantasy reward moment, light, satisfying, no music, no voice.
+---
+
+[131] muzik_final.mp3   (MÜZİK · 120 sn)
+Nerede: 32. bölüm sonu, Kemik Kral yenildikten sonraki son sahne ve jenerik. Zafer ama bitmemiş hikâye.
+---
+Epic yet bittersweet orchestral dark fantasy finale theme: begins quietly with a lone solo cello and soft choir over cold shimmering strings, grows into a noble heroic brass and full orchestra theme of hard-won victory with powerful war drums, then softens into a mysterious icy ending with high strings and a distant horn that hints the story continues. Cinematic medieval kingdom, emotional, instrumental only.
+---
