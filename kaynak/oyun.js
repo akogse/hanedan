@@ -5179,9 +5179,12 @@ var $t = {
   "etk.iska": "Iska",
   "map.events": "Etkinlikler",
   "tk.baslik": "Takviyeler",
+  "tk.sandik.ad": "Hazine",
+  "tk.sur.ad": "Sur Taşı",
+  "tk.bomba.ad": "Bomba",
   "tk.sandik.k": "+150 altın",
   "tk.sur.k": "+5 kale canı",
-  "tk.bomba.k": "Herkese hasar",
+  "tk.bomba.k": "Toplu hasar",
   "tk.haberci": "Haberci",
   "tk.haberci.k": "Biri bedava",
   "tk.izle": "▶ İzle",
@@ -6507,9 +6510,12 @@ var Ls = {
   "etk.iska": "Miss",
   "map.events": "Events",
   "tk.baslik": "Boosts",
+  "tk.sandik.ad": "Chest",
+  "tk.sur.ad": "Walls",
+  "tk.bomba.ad": "Bomb",
   "tk.sandik.k": "+150 gold",
   "tk.sur.k": "+5 lives",
-  "tk.bomba.k": "Hits all foes",
+  "tk.bomba.k": "Hits all",
   "tk.haberci": "Herald",
   "tk.haberci.k": "One free",
   "tk.izle": "▶ Watch",
@@ -17448,7 +17454,7 @@ class _s extends Phaser.Scene {
             let h2 = this.add.graphics();
             (h2.lineStyle(4, kizil ? 12088115 : 14200904, 1), h2.strokeCircle(x, y, R), t.add(h2));
           }
-          t.add(kutu(this.add.text(x, y + 80, ad, { ...z(24, KREM, "800"), align: "center", lineSpacing: -6 }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0), 184, 56, 21));
+          t.add(kutu(this.add.text(x, y + 78, ad, { ...z(36, KREM, "800"), align: "center", lineSpacing: -8 }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0), 194, 88, 31));
         },
         ezM = !e.gunluk && !e.sonsuz && ezeliBurada(e.id),
         bosslar = [...new Set([...e.waves.flatMap((q) => q.groups.filter((g) => g.boss).map((g) => g.enemy)), ...(ezM ? ["ezeli:" + ezM.tur] : [])])],
@@ -17478,7 +17484,7 @@ class _s extends Phaser.Scene {
         });
 
       }
-      let KY = yeni.length ? HY + 272 : HY;
+      let KY = yeni.length ? HY + 290 : HY;
       // karşı saldırı kazanılmadan önce seçim geri alınabilir (öbür yerin düşeceği yer de değişir)
       if (e.tur === "secim" && !e.secimsiz && !((P().bestStars[e.id] ?? 0) > 0) && !e.gunluk) {
         let degistir = () => {
@@ -17605,9 +17611,9 @@ class _s extends Phaser.Scene {
           tkC.removeAll(!0);
           let bd = bedavaHangi();
           // N71: her takviye düğme gibi bir kart: simge, ad, etkisi ve bedeli; dokunma alanı kartın tamamı
-          let SUT = 280, KW = 168, KH = 188,
+          let SUT = 262, KW = 168, KH = 188,
             kart = (i, sec, ikon, soluk, ad, etki, bedelIk, bedel, renk, bas) => {
-              let x = LX + (i - 1.5) * SUT,
+              let x = LX + 30 + (i - 1.5) * SUT,
                 y = 80 + KH / 2;
               if (sec && M("z_isik")) tkC.add(this.add.image(x, y, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.7).setDisplaySize(KW * 1.5, KH * 1.3));
               tkC.add(this.add.image(x, y, sec ? "brf_takviye_karti_secili" : "brf_takviye_karti").setDisplaySize(KW, KH));
@@ -17619,8 +17625,8 @@ class _s extends Phaser.Scene {
               tkC.add(yz);
               // ad ve etki kartın altında ortalı iki satır
               let st = { align: "center", stroke: "#05070d", strokeThickness: 4 },
-                t1 = sigdir(this.add.text(x, y + KH / 2 + 2, ad, { ...z(OKUMA_PX, "#f4dc90", "900"), fontSize: Math.round(OKUMA_PX * 1.1) + "px", ...st }).setOrigin(0.5, 0), SUT - 8),
-                t2 = sigdir(this.add.text(x, y + KH / 2 + 46, etki, { ...z(OKUMA_PX, "#e9e1cc", "700"), fontSize: Math.round(OKUMA_PX * 1.1) + "px", ...st }).setOrigin(0.5, 0), SUT - 8);
+                t1 = sigdir(this.add.text(x, y + KH / 2 + 2, ad, { ...z(OKUMA_PX, "#f4dc90", "900"), fontSize: Math.round(OKUMA_PX * 1.1) + "px", ...st }).setOrigin(0.5, 0), SUT - 30),
+                t2 = sigdir(this.add.text(x, y + KH / 2 + 46, etki, { ...z(OKUMA_PX, "#e9e1cc", "700"), fontSize: Math.round(OKUMA_PX * 1.1) + "px", ...st }).setOrigin(0.5, 0), SUT - 30);
               tkC.add([t1, t2]);
               let zn = this.add.zone(x, y + 46, SUT - 8, KH + 92).setInteractive({ useHandCursor: !0 });
               (zn.on("pointerup", bas), tkC.add(zn));
@@ -17631,7 +17637,7 @@ class _s extends Phaser.Scene {
               yasak = k === "sur" && this.secMod === "demir",
               st = P().tkStok?.[k] ?? 0,
               hediye = bd === k || st > 0;
-            kart(i, sec, d.ikon, yasak, m("tk." + k), m("tk." + k + ".k"),
+            kart(i, sec, d.ikon, yasak, m("tk." + k + ".ad"), m("tk." + k + ".k"),
               hediye ? null : d.bedel.treasure ? "ikon_hazine" : "ikon_elmas",
               bd === k ? m("tk.hediye") : st > 0 ? m("tk.stok", { n: st }) : bedelYaz(d.bedel).toLocaleString(Ue()),
               hediye ? "#ffe6a0" : d.bedel.treasure ? "#f4dc90" : "#9fd0ff",
@@ -21550,7 +21556,22 @@ class Ps {
   }
   damageNumber(e, t, s, a) {
     if (s <= 0) return;
+    let an = this.s.time.now;
+    this.sonRakam = (this.sonRakam ?? []).filter((n) => an - n.an < 420 && n.i.visible && n.i._sira === n.sira);
+    // aynı hedefe aynı anda gelen vuruşlar tek sayıda toplanır (iç içe yazılmasın)
+    let ayni = this.sonRakam.find((n) => an - n.an < 140 && Math.abs(n.x - e) < 45 && Math.abs(n.y - t) < 45);
+    if (ayni) {
+      ((ayni.deger += s), (ayni.kritik ||= a));
+      this.rakamYaz(ayni.i, String(ayni.deger), ayni.kritik ? 54 : 40, ayni.kritik ? "#ff5a2e" : "#f3dca0", "#140b06", ayni.kritik ? 7 : 6);
+      return;
+    }
+    // yakında duran sayı varsa yenisi onun üstüne dizilir
+    let kat = 0;
+    while (kat < 3 && this.sonRakam.some((n) => Math.abs(n.x - e) < 90 && Math.abs(n.yg - (t - kat * 46)) < 40)) kat++;
     let i = this.text();
+    i._sira = (i._sira ?? 0) + 1;
+    this.sonRakam.push({ i, sira: i._sira, x: e, y: t, yg: t - kat * 46, deger: s, kritik: a, an });
+    t -= kat * 46;
     this.rakamYaz(i, String(s), a ? 54 : 40, a ? "#ff5a2e" : "#f3dca0", "#140b06", a ? 7 : 6);
     // normal vuruş fildişi-altın, kritik kızıl-turuncu; ikisi de dökme yazı, koyu kenar ve gölgeli
     (i.setPosition(e + (Math.random() - 0.5) * 30, t),
@@ -24768,7 +24789,7 @@ class Rs extends Phaser.Scene {
             (S.fx.dust(o, l, !0), S.tweens.add({ targets: gor, alpha: 0, scale: 0.6, duration: 260, onComplete: () => gor.destroy() }));
           },
         };
-        (this.summons.push(duvar), this.fx.efx("efx_kalkan_duvari", o, l + 10, 330, { max: 1 }), this.fx.ring(o, l, i.radius, 16766080, 420, 8), this.fx.flash(o, l - 50, 16770720, 200, 380), this.cameras.main.shake(120, 0.004));
+        (this.summons.push(duvar), this.fx.efx("efx_kalkan_duvari", o, l + 10, 290, { max: 1, depth: l + 1, sure: 650, alpha: 0.75 }), this.fx.ring(o, l, i.radius, 16766080, 420, 8), this.fx.flash(o, l - 50, 16770720, 200, 380), this.cameras.main.shake(120, 0.004));
         break;
       }
       case "huntersMark": {
