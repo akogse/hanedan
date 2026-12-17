@@ -301,6 +301,7 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- BULGU (çalışan): dal kulesi bilgi kartında açıklama '…' ile kesiliyordu; sonsuz sonucunda dalga sayısı kurdeleye biniyordu. Düzeltildi. Kapıya dolu çanta, kışla/dal kartı, konuşma, sonsuz sonucu eklendi.
 - BULGU (çalışan): kule bilgi kartında satırlar çerçeveden taşıyordu (Menzil kesiliyor, başlık-açıklama biniyor), demo reklam penceresinde yazı Vazgeç düğmesinin üstündeydi, rün seçimde seviye sayısı ada biniyordu. Üçü düzeltildi; kapıya eklendi, TR/EN 932x430 ve 844x390 sıfır.
 - BULGU (çalışan): dalga çağırma boruları açık kule menüsünün üstüne biniyordu (yükselt/sat düğmesini örtüyordu); menü açıkken altında kalan boru gizleniyor. Kapıya kule/inşa menüsü eklendi.
 - BULGU (çalışan): 39px tabanı, kapıda olmayan ekranlarda satırları üst üste bindirmişti (kahraman detayı: ağaç açıklamaları düğümlere giriyordu). Düzeltildi; kapıya detay×4, güç, seçim, mürekkep eklendi, sıfır. Kapı dışında kalan ekranlar (savaş içi menüler, onaylar) aynı gözle taranacak. Brifingde bölüm 16/32 olay ve hava yazısı sığdırmayla ~24px: yerleşim kararı (N71) gerekiyor.

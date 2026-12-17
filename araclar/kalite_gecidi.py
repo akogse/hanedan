@@ -29,7 +29,7 @@ HARITA = [
     ('brifing_5', 's.stagePanel(ce.find(e=>e.id===5))'), ('brifing_16', 's.stagePanel(ce.find(e=>e.id===16))'),
     ('brifing_32', 's.stagePanel(ce.find(e=>e.id===32))'), ('vakayiname', 's.vakayiname()'),
     ('detay_aldric', 's.heroDetay("aldric")'), ('detay_sarya', 's.heroDetay("sarya")'), ('detay_thorgar', 's.heroDetay("thorgar")'), ('detay_velmora', 's.heroDetay("velmora")'),
-    ('guc', 's.gucPanel()'), ('run_sec', 's.sanSalonu("run"); P().runler=[{t:"ates",s:1},{t:"ayaz",s:2},{t:"altin",s:3}]; s.runSec(()=>{})'), ('reklam', 'reklamIzle(s,"takvim")'), ('secim', 's.secimPanel(ce.find(e=>e.tur==="secim"))'), ('murekkep', 's.inkPanel(ce.find(e=>e.tur==="mabet")??ce.find(e=>e.id===8))'),
+    ('guc', 's.gucPanel()'), ('canta_dolu', 'P().canta=[0,1,2,3,4,5,6,7].map(i=>ganimetUret(i%3,"aldric")); s.cantaPanel("aldric")'), ('run_sec', 's.sanSalonu("run"); P().runler=[{t:"ates",s:1},{t:"ayaz",s:2},{t:"altin",s:3}]; s.runSec(()=>{})'), ('reklam', 'reklamIzle(s,"takvim")'), ('secim', 's.secimPanel(ce.find(e=>e.tur==="secim"))'), ('murekkep', 's.inkPanel(ce.find(e=>e.tur==="mabet")??ce.find(e=>e.id===8))'),
 ]
 SONUC = "h.tut=null; b.ended=true; h.endSequence(%s)"
 SAVAS = [
@@ -38,6 +38,8 @@ SAVAS = [
     ('zafer', 5, SONUC % "{victory:true,stars:3,hpPct:100,stageId:5,rapor:{puan:999999,yeni:true,zMax:999}}", 9000),
     ('yenilgi', 5, SONUC % "{victory:false,stars:0,hpPct:0,stageId:12,rapor:{puan:0,kalan:12,sonDalga:true,tehdit:'armoredBandit'}}", 8000),
     ('sonsuz', 99, '', 1500),
+    ('kisla_bilgi', 32, 'b.gold=99999; b.build(0,"barracks"); setTimeout(()=>h.towerInfo(b.towers[0]),6500)', 9000), ('dal_bilgi', 32, 'b.gold=99999; b.build(0,"archer"); setTimeout(()=>{const t=b.towers[0]; t.upgrade(); t.upgrade(); t.takeBranch(t.def.branches[0].id); setTimeout(()=>h.towerInfo(t),6000)},6500)', 16000),
+    ('konusma', 5, 'h.dialogue(hikaye(5).pre)', 2500), ('sonsuz_son', 99, 'h.sonsuzSon({victory:false})', 8000),
     ('kule_bilgi', 16, 'b.gold=9999; b.build(0,"archer"); setTimeout(()=>h.towerInfo(b.towers[0]),6500)', 9000), ('ikinci_sans', 5, 'h.ikinciSansSor(()=>{})', 1500),
     ('kule_menu', 16, 'b.gold=9999; b.build(0,"archer"); setTimeout(()=>b.openTowerMenu(0),7000)', 10000), ('kur_menu', 16, 'b.gold=9999; b.openBuildMenu(0)', 1500), ('kur_secili', 16, 'b.gold=9999; b.openBuildMenu(0,"archer")', 1500),
 ]

@@ -26459,7 +26459,7 @@ class Os extends Phaser.Scene {
     this.closeInfo();
     // iki sütunlu kart: solda kule, ustalık ve rünler; sağda her özellik bir satır (etiket solda, değer sağda)
     let t = e.lv,
-      CW = 720,
+      CW = e.branch ? 900 : 720, // dal açıklaması uzun: kesilmesin diye kart genişler
       s = this.add.container(O - CW / 2 - 40, w / 2 + 40),
       LX = -CW / 2 + 150,
       solSon = 340;
@@ -26484,7 +26484,7 @@ class Os extends Phaser.Scene {
     for (let [n, o, uzun] of a) {
       let lb = this.add.text(RX, yy, n, z(24, "#c9a24a", "900")),
         vl = uzun
-          ? kutu(this.add.text(RX, yy + 48, o, { ...z(26, "#f2ead6", "800"), lineSpacing: -6 }), RW, 90, 30)
+          ? kutu(this.add.text(RX, yy + 48, o, { ...z(26, "#f2ead6", "800"), lineSpacing: -6 }), RW, e.branch ? 240 : 90, 30)
           : this.add.text(RX + RW, yy, o, z(27, "#f2ead6", "900")).setOrigin(1, 0);
       s.add([lb, vl]);
       yy += uzun ? 48 + vl.displayHeight + 14 : 56;
@@ -27246,13 +27246,13 @@ class Os extends Phaser.Scene {
     let o = this.add.container(O / 2, w / 2).setDepth(2);
     o.add(pe(this, 0, 30, 1000, 640, m("end.sonsuz")));
     if (M("z_isik")) {
-      let isk = this.add.image(0, -70, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(rekor ? 0.95 : 0.45);
+      let isk = this.add.image(0, -112, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(rekor ? 0.95 : 0.45);
       (isk.setScale((rekor ? 560 : 420) / isk.width), o.add(isk), this.tweens.add({ targets: isk, angle: 360, duration: 26000, repeat: -1 }));
     }
     // geniş ekranda yanlar boş kalmasın: solda kahraman, sağda sancak
     this.sonRapor = null;
     this.sonucKahraman(520 / 560, rekor);
-    let sayi = this.add.text(0, -70, "0", { fontFamily: DD, fontStyle: "900", fontSize: "120px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 10 }).setOrigin(0.5).setShadow(0, 6, "#000", 14, !1, !0);
+    let sayi = this.add.text(0, -112, "0", { fontFamily: DD, fontStyle: "900", fontSize: "120px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 10 }).setOrigin(0.5).setShadow(0, 6, "#000", 14, !1, !0);
     o.add(sayi);
     let sy = { v: 0 };
     this.tweens.add({ targets: sy, v: dalga, duration: Math.min(2200, 300 + dalga * 60), ease: "Cubic.Out", onUpdate: () => sayi.setText(String(Math.round(sy.v))) });
