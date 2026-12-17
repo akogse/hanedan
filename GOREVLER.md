@@ -298,6 +298,7 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- BULGU (çalışan 17.12): haberci balonu Aldric'in yüzünü kapatıyordu | zafer ekranı, geniş | notlar/inceleme/bulgular/zafer_girisi_kareler.png (düzeltildi). Tam tur raporu: notlar/inceleme/tam_tur.md
 - BİTTİ N106 (çalışan 17.12): notlar/ses_envanteri.md (hata-duzeltme). En önemlisi: İngilizcede kahraman sesi hiç yok (24 satır). Olmayan `boss` sesi düzeltildi.
 - DURUM N105 (çalışan 17.12, 2. adım): ortak yazı yardımcılarına 36 px taban; taşanlar düzeltildi (rünler, ustalık, başarımlar, brifing hava simgesi). Geçit TR/EN 932x430 sıfır. KALAN: rol yardımcısı yaziRol, 39 altı yazılar, büyük EN/TR diğer ekran oranları. BİTMEDİ.
 - DURUM N105 (çalışan 17.12): 1. adım — geçide yazı dökümü+kontrast eklendi (notlar/inceleme/yazi_dokumu.md, taban ölçüm), düğme rolü tek kuralda (N104), başarım kartları 3×3 ve büyük yazı. KALAN: rol yardımcısı yaziRol ve 317 add.text'in taşınması, <39 yazıların ekran ekran büyütülmesi. BİTMEDİ.

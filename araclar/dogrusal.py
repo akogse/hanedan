@@ -36,7 +36,7 @@ IZLE = r"""(() => {
           const m = o.getWorldTransformMatrix(), w = (o.width || 0) * Math.hypot(m.a, m.b);
           const ad = sc.scene.key + ' ' + o.type + ' ' + (o.type === 'Text' ? String(o.text).slice(0, 20) : anahtar);
           let z = iz.get(id);
-          if (!z) { iz.set(id, (z = { s: [], ad, w, al })); if (w > 300 && al > 0.9 && d < 2 && kare > 5) ek('ani_belirme', ad, Math.round(w)); }
+          if (!z) { iz.set(id, (z = { s: [], ad, w, al })); if (w > 300 && al > 0.9 && d < 2 && kare > 5 && m.ty > 0 && m.ty < 1080) ek('ani_belirme', ad, Math.round(w)); }
           z.s.push([m.tx, m.ty, w, kare]); if (z.s.length > 8) z.s.shift(); z.w = w; z.al = al;
           if (z.s.length === 8) for (let e = 0; e < (o.type === 'Text' ? 2 : 3); e++) {  // sayaç yazısının eni değişir: kusur değil
             const v = z.s.map((q) => q[e]), fark = v.slice(1).map((x, i) => x - v[i]);
@@ -50,7 +50,7 @@ IZLE = r"""(() => {
       };
       sc.children.list.forEach((o) => gez(o, 1, 0));
     }
-    for (const [id, z] of iz) if (!gor.has(id)) { if (z.w > 300 && z.al > 0.9 && g.scene.isActive(z.ad.split(' ')[0])) ek('ani_kaybolma', z.ad, Math.round(z.w)); iz.delete(id); }
+    for (const [id, z] of iz) if (!gor.has(id)) { const sy = z.s[z.s.length - 1]?.[1] ?? 0; if (sy > 0 && sy < 1080 && z.w > 300 && z.al > 0.9 && g.scene.isActive(z.ad.split(' ')[0])) ek('ani_kaybolma', z.ad, Math.round(z.w)); iz.delete(id); }
   };
   requestAnimationFrame(f);
 })()"""
@@ -93,6 +93,7 @@ def main():
         konsol = []  # T10
         pg.on('console', lambda m: m.type in ('error', 'warning') and konsol.append(m.type + ': ' + m.text[:200]))
         pg.on('response', lambda r: r.status >= 400 and konsol.append(f'{r.status} {r.url[-60:]}'))
+        pg.on('requestfailed', lambda r: konsol.append(f'yuklenemedi {r.failure} {r.url[:90]}'))
         pg.add_init_script(IZLE)
         # T1/T3: boş (tek renk) kare — yalnız Chromium ekran yayını
         bos = []

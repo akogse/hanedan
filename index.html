@@ -27855,8 +27855,8 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
       let H = Math.min(w * 0.86, (yan + 120) * 1.65),
         fx = O / 2 - 560 * ok - yan * 0.42,
         ust0 = w + 10 - H;
-      // sol kenarda durur: üst ortadaki başarım şeridine binmez
-      ((bx = BW / 2 + 16), (by = Math.max(BH / 2 + 14, ust0 + H * 0.02 - BH / 2 - 10)), (ux = fx + 30 - bx), (uy = ust0 + H * 0.06 - by));
+      // sol kenarda, altta durur: ne kahramanın yüzüne ne başarım şeridine biner
+      ((bx = BW / 2 + 16), (by = w - BH / 2 - 18), (ux = fx + 30 - bx), (uy = -BH / 2 - 24)); // yüzü kapatmasın: kahramanın altında
       bal = sc.add.container(bx, by).setDepth(3).setAlpha(0);
     } else {
       ((bx = Math.min(x, 140)), (by = y - 196), (ux = x - bx), (uy = BH / 2 + 26));
