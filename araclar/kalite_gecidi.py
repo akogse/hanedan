@@ -205,7 +205,7 @@ def main():
                 pg.evaluate(YAMA)
                 sonuc = {}
                 def cek(ad, bek):
-                    pg.wait_for_timeout(bek); png = os.path.join(klasor, '_tmp.png'); pg.screenshot(path=png)
+                    pg.wait_for_timeout(bek); png = os.path.join(klasor, '_tmp.png'); pg.locator('canvas').first.screenshot(path=png)
                     d = pg.evaluate(OLC); ihl, kucuk, cizim = denetle(d)
                     dokum = yazi_dok(png, d, cw * 3 / d['W'])
                     panel = pg.evaluate("()=>(document.body.innerText.match(/HATA #\\d+[^\\n]*/g)||[]).slice(0,2)")

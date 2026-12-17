@@ -4250,7 +4250,7 @@ const SUTUN_K = 0.82;
 // sütun merkezi sağ kenardan SUTUN_X içeride; yazı, nabız animasyonu (%4) dahil, kenara en az 40 birim kalacak genişlikte
 const SUTUN_X = 175;
 function sutunSig() {
-  return Math.min(330, (2 * (Be + SUTUN_X - 40)) / (SUTUN_K * 1.04));
+  return Math.min(330, (2 * (Be + SUTUN_X - 52)) / (SUTUN_K * 1.04));
 }
 function sutunY(i) {
   let ust = 128,
@@ -18734,9 +18734,9 @@ class _s extends Phaser.Scene {
             // sabit bölgeler: başlık (üst), açıklama (en çok iki satır, gerekirse küçülür), durum satırı (kartın dibine sabit)
             let UST = cy - RH / 2 + 18,
               ALT = cy + RH / 2 - 38,
-              bt0 = sigdir(this.add.text(tx, UST - 2, m("feat." + k), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: acik ? "#f4dc90" : "#c9c2ae" }).setOrigin(0, 0), acik ? TW - 40 : TW),
+              bt0 = sigdir(this.add.text(tx, UST + 6, m("feat." + k), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: acik ? "#f4dc90" : "#c9c2ae" }).setOrigin(0, 0), acik ? TW - 40 : TW),
               // açıklamalar her kartta aynı boyda (kart kart farklı küçülme ahengi bozuyordu)
-              ac = this.add.text(tx, UST + 40, m("feat." + k + ".d"), { ...z(28, acik ? "#e2dac6" : "#c3bba6", "700"), lineSpacing: -7, wordWrap: { width: TW, useAdvancedWrap: !0 } }).setOrigin(0, 0);
+              ac = this.add.text(tx, UST + 46, m("feat." + k + ".d"), { ...z(28, acik ? "#e2dac6" : "#c3bba6", "700"), lineSpacing: -7, wordWrap: { width: TW, useAdvancedWrap: !0 } }).setOrigin(0, 0);
             // açıklama ilerleme satırına inmez
             if (ac.getWrappedText().length > 2) ac.setFontSize(32);
             if (ac.height > ALT - 22 - ac.y) ac.setScale((ALT - 22 - ac.y) / ac.height);
