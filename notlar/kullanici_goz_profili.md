@@ -95,3 +95,21 @@ O11 Mağaza gözü: Apple/Google inceleyicisi ret sebebi bulur mu (çökme, yar�
 O12 Duygu: zafer anı coşku veriyor mu, yenilgi "bir daha" dedirtiyor mu, hikâye anları sinema gibi mi? Hiçbir an "teknik demo" gibi durmamalı.
 
 Her oturumda O1–O12'den en az üçüne derinlemesine bak; bulguları "O no" ile yaz. Kullanıcı kararı gerektirenler (denge, para, tasarım yönü) öneri olarak inceleyene.
+
+# BÖLÜM 3 — GENEL TEKNİK KUSUR TAKSONOMİSİ (oyun kalite güvencesi; kullanıcı söylemese de aranır)
+Kullanıcı: "Bu tarz kusurların bulunması gerektiğini defalarca söyledim; ben söyleyip kural olmadan da bulunmalı."
+P maddeleri ÖRNEKTİR, sınır değildir. Aşağıdaki her sınıf, her ekranda ve her durumda, kullanıcı hiç söylemese de
+aranır. Yeni bir kusur türü bulunduğunda sınıf buraya eklenir.
+
+T1 Görüntüleme: eksik doku, yanlış doku, geç beliren (pop-in) doku, gerilmiş/basık görsel (en-boy bozulması), bulanık/pikselli görsel (yanlış ölçek), kenarda magenta/siyah hale, şeffaflık hatası, kırpılmış görsel, dikiş/çizgi, yanlış katman sırası (öndeki arkada), ekrandan taşan öğe, yanlış renk tonu.
+T2 Yerleşim: taşma, çakışma, hizasızlık (aynı sıradaki öğeler farklı hizada), merkez kayması, güvenli alan/çentik, farklı ekran oranlarında (19.5:9, 16:9, 20:9, iPad 4:3) bozulma, uzun EN/TR metinde bozulma, büyük sayılarda (999.999) bozulma.
+T3 Hareket: titreme, sıçrama, ani belirme/kaybolma, takılma (kare düşüşü), yanlış hız, döngü dikişi (animasyon başa dönerken sıçrama), yarıda kesilen animasyon, aynı anda çakışan iki animasyon, geçişte boş/beyaz/kahverengi kare.
+T4 Giriş: çalışmayan düğme, iki kez tetiklenen düğme, çok küçük/kaymış dokunma alanı, arkadaki öğeye geçen dokunuş, takılı basılı hâl, hızlı ardışık dokunuşta bozulma, sürükleme/yakınlaştırmada sapma.
+T5 Durum: kayıt/yükleme hatası, ilerlemenin kaybolması, aynı ödülün iki kez alınması, kilitlenme (softlock: çıkışı olmayan ekran), yanlış kilit/açık durumu, sayaçların tutarsızlığı, zaman/gün hesaplama hatası.
+T6 Ses: eksik ses, kesilen ses, üst üste binen/çatlayan ses, ses seviyesi dengesizliği, sessiz modda davranış, müziğin geçişte kesilmesi, arka plandan dönüşte ses.
+T7 Metin: yazım hatası, çevrilmemiş metin, yanlış dil, eksik glif (Ğ Ş İ ı), kesik metin, emoji/özel simge, tutarsız terim (aynı şeye iki ad).
+T8 Performans: kare hızı, bellek, yükleme süresi, ısınma, düşük cihazda takılma, uzun oturumda bellek sızıntısı (30+ dk).
+T9 Platform: arka plan/ön plan, kesinti (arama, bildirim, Denetim Merkezi), internet kopması, ilk kurulum, güncelleme sonrası kayıt, yön/çentik, iOS ve Android farkları, mağaza kuralları.
+T10 Hata günlüğü: konsol hatası, uyarı, yakalanmamış söz (promise), __MISSING, 404 dosya: SIFIR olmalı.
+
+YÖNTEM: her sınıf için otomatik denetim (kalite_gecidi.py + kare_izci.py) + oyuncu gibi oynarken göz. Hangi sınıfın hangi ekranda nasıl denetlendiği `notlar/inceleme/kapsam.md` tablosunda; boş hücre = denetlenmemiş = geçit geçmedi.
