@@ -137,6 +137,9 @@ workflows:
           sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
           # AdMob kimligi manifestte yoksa uygulama acilista kapanir
           sed -i "s#</application>#<meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB_APP_ID\"/></application>#" android/app/src/main/AndroidManifest.xml
+          # oyunun simgesi (yoksa Capacitor varsayilani kalir)
+          cp -r araclar/android_simge/. android/app/src/main/res/
+          grep -q "@mipmap/ic_launcher_foreground" android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml || exit 1
           # acilis ekrani duz siyah (Android 12+ sistem acilisinda zemin siyah)
           find android/app/src/main/res -name splash.png -exec cp araclar/siyah.png {} \;
           sed -i 's#<style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">#&<item name="windowSplashScreenBackground">\#000000</item><item name="windowSplashScreenAnimatedIcon">@android:color/transparent</item>#' android/app/src/main/res/values/styles.xml

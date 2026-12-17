@@ -11,3 +11,4 @@ Kaynak: 17 Aralık, N89 ekran kontrolleri (bilgisayarda headless Chrome; iPhone'
 - ÖNERİ (çalışan, 11:40): harita rehberi sonrası | şu an: rehberin son "Tamam"ından hemen sonra Giriş Ödülü penceresi açılıyor | öneri: ödülü bir sonraki harita ziyaretine ya da birkaç saniye sonraya bırakmak | tür: kod | etki: orta
 - ÖNERİ (çalışan, 11:40): "Vakayiname'ye yeni sayfa" tomarı | şu an: arkadaki harita kararmıyor, yazı düğümlere karışıyor | öneri: tomar süresince hafif karartma | tür: kod | etki: düşük
 - ÖNERİ (çalışan, 11:40): kahraman seviye atlaması | şu an: ışık ve ses var, titreşim yok | öneri: patlama anında hafif titreşim | tür: kod | etki: düşük
+- ÖNERİ (çalışan, 17 Ara): Android geri tuşu | şu an: oyun geri tuşunu dinlemiyor (`@capacitor/app` yok); savaşta basılınca uygulamadan çıkabilir (cihazda denenmedi) | öneri: `@capacitor/app` eklenip geri tuşu açık pencereyi kapatsın, savaşta duraklatsın | tür: kod | etki: yüksek
