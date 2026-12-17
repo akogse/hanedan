@@ -294,6 +294,7 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- BULGU (çalışan, 17.12, N102): Android geri tuşu yoktu (T16), arka plandan dönüşte savaş akıyordu (T14), saat geri alınınca günlük ödül tekrar alınıyordu (T17), EN '1 days' (T21) | DÜZELTİLDİ, Chromium'da denendi; cihazda denenmedi. @capacitor/app eklendi (yeni eklenti: derlemede kontrol). Android benzeticisi için SDK kurulumu/lisansı kullanıcıya bağlı.
 - BULGU (çalışan, 17.12): savaş pencereleri, karartma ve öğretici kutusu tek karede yok oluyordu | Hud.modal, endTut, Map.closeModal | araclar/dogrusal.py olay kaydı (1–4. bölüm: 210 → 80) | DÜZELTİLDİ (kısa solma); kalan: kaynak plakası, yıldız/xp yazıları
 - BULGU (çalışan, 17.12): kahraman tacı ve can çubuğu başın çok üstünde havada (N99-5) | savaş | notlar/inceleme/acik_maddeler.md | DÜZELTİLDİ (boya göre)
 - BİTTİ N100 (çalışan 17.12): pencere titremesi kökten çözüldü — pencereyi kendi tween'i 1'e büyütürken sığdırma geri küçültüyordu (brifingde 141 px, 3 kez); Giriş Ödülü 6. karede 100 px sıçrıyordu. Tek açılış hareketi (pencereAc). Kanıt: notlar/inceleme/N100/ (grafik + önce/sonra video). EN ve telefon denenmedi.
