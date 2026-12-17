@@ -140,6 +140,8 @@ def denetle(d):
         ihl.append({'tur': tur, 'metin': o.get('metin', '')[:60], 'kutu': [round(o['x']), round(o['y']), round(o['w']), round(o['h'])], 'ek': ek})
     yazilar = [(i, o) for i, o in enumerate(u) if o['metin'].strip() not in ('', '!')]  # '!': düğme köşesine bilerek binen bildirim rozeti
     for i, t in yazilar:
+        # sığmadığı için '…' ile kesilmiş yazı (bilgi kaybı)
+        if t['metin'].rstrip().endswith('…') and len(t['metin']) > 25: ihl.append({'tur': 'kesik', 'metin': t['metin'].replace('\n', ' ')[-60:], 'kutu': [round(t['x']), round(t['y']), round(t['w']), round(t['h'])], 'ek': ''})
         x0, y0, x1, y1 = t['x'], t['y'], t['x'] + t['w'], t['y'] + t['h']
         if x1 < 0 or y1 < 0 or x0 > W or y0 > HH: continue
         if re.fullmatch(r'\d{1,2}', t['metin'].strip()): continue
