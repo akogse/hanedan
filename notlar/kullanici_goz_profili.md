@@ -11,7 +11,8 @@ Kullanıcının genel tavrı: "ufacık detayda bile kalitesizliğe tahammül etm
 Düz dikdörtgen, düz renk kutu, düz çizgi, gradyan karartma, graphics ile çizilmiş çerçeve/düğme/şerit/rozet/
 parıltı/geçiş efekti. Sanatın üstüne kodla eklenen her şey yama gibi görünür. Görsel istenir (Paket ZIP'i).
 Örnekler (reddedildi): kimlik kartı karartması, menü düğmeleri, ilerleme çubukları, öğretici izi ve halkası,
-"yeni sayfa" düz kırmızı yazısı, yedek dikdörtgen kutular.
+"yeni sayfa" düz kırmızı yazısı, yedek dikdörtgen kutular, `F()` ile kodla çizilen bütün düğmeler (Giriş Ödülü "Al").
+Emoji ve özel Unicode simgeler (▶ ✓ ★ ⚔ ♥ …) de P1: iOS'ta renkli emoji kutusu çıkar ("İkiye Katla"daki mavi ▶). Simge her zaman görsel.
 
 ## P2 — Ahenk: kap içeriğine göre
 Kutu/balon/panel/plaka içeriğin boyuna göre boylanır. Sabit kutuda sıkışmış ya da boşlukta yüzen yazı YOK.
@@ -22,7 +23,7 @@ Yazı kenara yapışmaz, çerçeveye binmez, kutudan taşmaz. İç zemin çerçe
 Hiçbir şey başka bir şeyin üstüne binmez: pencere HUD sayaçlarını, kurdele kaleyi/sanatı, yazı karakter
 resmini, başarım şeridi ZAFER tacını, iki rehber anlatımı birbirini, hasar sayıları birbirini, seçim kartları
 birbirini ve can çubuklarını örtmez. Örnekler: brifing tacı altın sayacını örttü; ad yazısı şövalyenin
-bacaklarına bindi; "Günün savaşı" kurdelesi kuleleri kapattı; 5 tapınak kartı iç içe girdi.
+bacaklarına bindi; "Günün savaşı" kurdelesi kuleleri kapattı; 5 tapınak kartı iç içe girdi; Giriş Ödülü düğmeleri pencerenin alt çerçevesine bindi; "7. Gün" yazısı tacın arkasında kaldı.
 
 ## P4 — Okunurluk
 Yazılar telefonda rahat okunur (OKUMA_PX altı yok). Küçük fiyat, küçük komutan adı, küçük rehber yazısı ret.
@@ -53,6 +54,9 @@ Kilitli şey kilitli görünür ama yanlış bilgi göstermez (kilitli kahramand
 ## P10 — Durgun karede glitch gibi görünen şey
 Ekran görüntüsünde bozuk doku/hata gibi okunan efekt ret (yarı saydam, mor parlayan, iç içe geçmiş sprite'lar).
 Her ekranı durdurulmuş tek kare olarak da değerlendir: mağaza görüntüsü olsa utandırır mı?
+
+## P12 — Ritim
+Aynı sıradaki öğeler aynı yapıda: bir kartın altında etiket varsa hepsinde olur (Giriş Ödülü'nde yalnız 3 kartta etiket vardı).
 
 ## P11 — Boşluk ve yarım iş
 Ekranda boş halkalar, "YAKINDA", yer tutucu, eksik çeviri, İngilizce ekranda Türkçe (ya da tersi) kalıntı ret.
