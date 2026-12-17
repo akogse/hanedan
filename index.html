@@ -17384,7 +17384,9 @@ class _s extends Phaser.Scene {
       // Vakayiname'de okunmamış sayfa: düğmenin köşesinde kızıl mühür
       if (d === 2 && (P().yeniVaka || P().yeniMektup) && M("kizil_muhur_mektup")) {
         let mh = wt(C(this, h + s[d] / 2 - 18, w - 116, M("bildirim_muhru") ? "bildirim_muhru" : "kizil_muhur_mektup", 1), 66);
-        this.vakaMuhru = this.add.container(0, 0, [mh]).setDepth(62);
+        // boş kırmızı daire kusur gibi okunuyordu: Etkinlikler rozetindeki sayı gibi bir ünlem taşır
+        let un = this.add.text(mh.x, mh.y, "!", { fontFamily: DD, fontStyle: "900", fontSize: "39px", color: "#ffe6a0", stroke: "#1a0a04", strokeThickness: 5 }).setOrigin(0.5);
+        this.vakaMuhru = this.add.container(0, 0, [mh, un]).setDepth(62);
         this.tweens.add({ targets: mh, scale: mh.scale * 1.14, yoyo: !0, repeat: -1, duration: 800, ease: "Sine.InOut" });
       }
       ((r += s[d] + a),

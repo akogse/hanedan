@@ -132,7 +132,7 @@ def denetle(d):
     ihl = []
     def ekle(tur, o, ek=''):
         ihl.append({'tur': tur, 'metin': o.get('metin', '')[:60], 'kutu': [round(o['x']), round(o['y']), round(o['w']), round(o['h'])], 'ek': ek})
-    yazilar = [(i, o) for i, o in enumerate(u) if o['metin'].strip()]
+    yazilar = [(i, o) for i, o in enumerate(u) if o['metin'].strip() not in ('', '!')]  # '!': düğme köşesine bilerek binen bildirim rozeti
     for i, t in yazilar:
         x0, y0, x1, y1 = t['x'], t['y'], t['x'] + t['w'], t['y'] + t['h']
         if x1 < 0 or y1 < 0 or x0 > W or y0 > HH: continue
