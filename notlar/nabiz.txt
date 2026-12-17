@@ -1,2 +1,1 @@
-18:15 | inceleyen: N98 tam kalite geçidi eklendi | sıradaki: N97 → N98
-17.12 18:17 | bitti: N97 (hata-duzeltme) | sıradaki: N98 (N96 dahil)
+18:25 | inceleyen: N99 eksik doku (kullanıcı) | sıradaki: N97+N99 → N98
