@@ -18520,12 +18520,12 @@ class _s extends Phaser.Scene {
     (bg.setDepth(199), kap.add(pe(this, 0, 0, 1100, 560, m("run.sec"))), kap.add(this.add.zone(0, 0, 1100, 560).setInteractive()));
     kap.once("destroy", () => bg.destroy());
     liste.slice(0, 16).forEach((q, k) => {
-      let x = -405 + (k % 8) * 116,
-        y = -80 + Math.floor(k / 8) * 150;
+      let x = -406 + (k % 8) * 116,
+        y = -96 + Math.floor(k / 8) * 184;
       kap.add(wt(C(this, x, y, runGorsel(q.t, q.s), 1), 84));
-      kap.add(this.add.text(x + 34, y + 30, String(q.s), { ...z(24, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5));
-      kap.add(sigdir(this.add.text(x, y + 66, m("run." + q.t), z(22, "#e9e1cc", "800")).setOrigin(0.5), 110));
-      let zn = this.add.zone(x, y + 10, 110, 140).setInteractive({ useHandCursor: !0 });
+      kap.add(this.add.text(x + 38, y + 12, String(q.s), { ...z(24, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5));
+      kap.add(sigdir(this.add.text(x, y + 76, m("run." + q.t), z(22, "#e9e1cc", "800")).setOrigin(0.5), 110));
+      let zn = this.add.zone(x, y + 14, 110, 170).setInteractive({ useHandCursor: !0 });
       (zn.on("pointerup", () => {
         let r0 = P().runler.splice(q.i, 1)[0];
         (odulSesi(this), kap.destroy(), cb(r0));
@@ -26459,12 +26459,12 @@ class Os extends Phaser.Scene {
     this.closeInfo();
     // iki sütunlu kart: solda kule, ustalık ve rünler; sağda her özellik bir satır (etiket solda, değer sağda)
     let t = e.lv,
-      CW = 640,
+      CW = 720,
       s = this.add.container(O - CW / 2 - 40, w / 2 + 40),
       LX = -CW / 2 + 150,
       solSon = 340;
     // önce içerik üstten ölçülerek dizilir (y = kartın üst kenarından); kart yüksekliği içeriğe göre belirlenir
-    s.add(wt(C(this, LX, 225, e.artKey(), 1), 220));
+    s.add(wt(C(this, LX, 256, e.artKey(), 1), 200));
     let a = [
       [e.branch ? m("branch." + e.branch) : m("hud.level", { n: e.level }), e.branch ? m("branch." + e.branch + ".desc") : m(e.def.roleKey), !0],
       [m("hud.target"), m("target." + e.def.target)],
@@ -26478,16 +26478,16 @@ class Os extends Phaser.Scene {
     else if (t.buff) a.push([m("hud.buff"), `+${Math.round(t.buff * 100)}%`]);
     else (a.push([m("hud.damage"), `${t.damage[0]}–${t.damage[1]}`]), a.push([m("hud.rate"), t.rate.toFixed(2) + " " + saniyeK()]));
     if (!t.income) a.push([m("hud.range"), String(Math.round(e.range))]);
-    let RX = -CW / 2 + 300,
-      RW = CW / 2 - 40 - RX,
+    let RX = -CW / 2 + 286,
+      RW = CW / 2 - 78 - RX,
       yy = 120;
     for (let [n, o, uzun] of a) {
       let lb = this.add.text(RX, yy, n, z(24, "#c9a24a", "900")),
         vl = uzun
-          ? kutu(this.add.text(RX, yy + 36, o, { ...z(26, "#f2ead6", "800"), lineSpacing: -4 }), RW, 66, 22)
+          ? kutu(this.add.text(RX, yy + 48, o, { ...z(26, "#f2ead6", "800"), lineSpacing: -6 }), RW, 90, 30)
           : this.add.text(RX + RW, yy, o, z(27, "#f2ead6", "900")).setOrigin(1, 0);
       s.add([lb, vl]);
-      yy += uzun ? 42 + vl.displayHeight + 14 : 48;
+      yy += uzun ? 48 + vl.displayHeight + 14 : 56;
       let g = this.add.graphics();
       (g.lineStyle(1, 14200904, 0.25), g.lineBetween(RX, yy - 9, RX + RW, yy - 9), s.add(g));
     }
@@ -26509,10 +26509,10 @@ class Os extends Phaser.Scene {
       });
       if (rl.length) solSon += 16 + rl.length * 64;
     }
-    let CH = Math.max(yy + 30, solSon + 40, 520);
+    let CH = Math.max(yy + 64, solSon + 60, 520);
     // her şeyi kart merkezine göre kaydır, çerçeveyi en alta koy
     s.list.forEach((o) => (o.y -= CH / 2));
-    (s.addAt(pe(this, 0, 0, CW, CH, m(e.def.nameKey)), 0), s.setY(Math.min(w / 2 + 40, w - CH / 2 - 150)));
+    (s.addAt(pe(this, 0, 0, CW, CH, m(e.def.nameKey)), 0), s.setY(Math.min(w / 2 + 40, w - CH / 2 - 130)));
     let r = this.add.zone(0, 0, CW, CH).setInteractive();
     (r.on("pointerup", () => this.closeInfo()), s.add(r), (this.infoCard = s));
   }
@@ -27882,22 +27882,23 @@ function reklamIzle(e, yer) {
       perde = e.add.rectangle(0, 0, W * 3, H * 3, 0, 0.82).setOrigin(0.5).setPosition(W / 2, H / 2).setInteractive();
     kap.add(perde);
     let p = e.add.container(W / 2, H / 2);
-    (kap.add(p), p.add(pe(e, 0, 0, 760, 530, m("reklam.geliyor"))));
+    (kap.add(p), p.add(pe(e, 0, 0, 900, 720, m("reklam.geliyor"))));
     // dikey düzen: mühürlü mektup, açıklama, geri sayım, düğme; aralar eşit
     {
       let rk = M("haberci_mektup") ? "haberci_mektup" : "ikon_hazine";
-      M(rk) && p.add(wt(C(e, 0, -112, rk, 1), rk === "haberci_mektup" ? 130 : 90));
+      M(rk) && p.add(wt(C(e, 0, -196, rk, 1), rk === "haberci_mektup" ? 130 : 90));
     }
-    let ac = e.add.text(0, -30, m("reklam.demo"), { ...z(26, "#e9e1cc", "700"), align: "center", lineSpacing: 4, wordWrap: { width: 600, useAdvancedWrap: !0 } }).setOrigin(0.5, 0);
+    let ac = e.add.text(0, -118, m("reklam.demo"), { ...z(26, "#e9e1cc", "700"), align: "center", lineSpacing: 4, wordWrap: { width: 740, useAdvancedWrap: !0 } }).setOrigin(0.5, 0);
+    kutu(ac, 740, 250, 30);
     p.add(ac);
-    let sayac = e.add.text(0, ac.y + ac.height + 34, String(REKLAM.demoSaniye), { fontFamily: DD, fontStyle: "900", fontSize: "44px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0.5);
+    let sayac = e.add.text(0, ac.y + ac.displayHeight + 44, String(REKLAM.demoSaniye), { fontFamily: DD, fontStyle: "900", fontSize: "44px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0.5);
     p.add(sayac);
     let bitti = !1,
       kapat = (ok) => {
         if (bitti) return;
         ((bitti = !0), clearInterval(zm), kap.destroy(), ok && reklamSay(), coz(ok));
       };
-    let vz = F(e, 0, 200, 260, 80, m("reklam.vazgec"), () => kapat(!1), "stone");
+    let vz = F(e, 0, 262, 300, 90, m("reklam.vazgec"), () => kapat(!1), "stone");
     p.add(vz);
     // gerçek saatle sayar: sonuç ekranında sahne saati duraklatılmış olabilir
     let kalan = REKLAM.demoSaniye,
@@ -27907,7 +27908,7 @@ function reklamIzle(e, yer) {
         sayac.setText(String(Math.max(0, kalan)));
         if (kalan <= 0) {
           (clearInterval(zm), sayac.setVisible(!1), vz.destroy());
-          let al = F(e, 0, 196, 320, 90, m("reklam.al"), () => kapat(!0), "gold");
+          let al = F(e, 0, 262, 360, 96, m("reklam.al"), () => kapat(!0), "gold");
           (p.add(al), al.setScale(0), e.tweens.add({ targets: al, scale: 1, duration: 260, ease: "Back.Out" }), odulSesi(e));
         }
       }, 1000);
