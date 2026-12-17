@@ -273,6 +273,7 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- [ ] **BİTTİ N88 (çalışan).** (a) duraklatma düğmeleri `dugme_*`, levha çizimi silindi; (b) güç penceresi çizgileri `ayrac`; (c) ustalık/başarım çubukları `bar_cerceve_dost`+dolgu; (e) çanta noktaları ve etkinlik sayısı mühür görseli (`bildirim_muhru` gelene kadar `kizil_muhur_mektup`); (d)(f)(g)(h) envanter B güncellendi; (i) `araclar/video_kare.py` (OpenCV; siyah/magenta), yapay videoyla denendi. 932x430 TR görüntülendi; EN ve 844x390 bakılmadı.
 - [ ] **BİTTİ N87 (çalışan).** Eklediğim 4 dikdörtgen yedek silindi, derle.py zorunlu görseli denetliyor, envanter B#20 GEÇİCİ notu eklendi. N86 zaten BİTTİ (aşağıda). Şu an: eski kuyruk (G13, G16–G21).
 - [ ] **BİTTİ N72-3 (çalışan, 17 Ara).** Kule/kışla bilgisi halkanın yanında kart (ad, rol, değerler, hedef); yer yoksa eski alt şerit. ✓ altında "Kur"/"Yükselt". TR+EN 932x430, inşa (sol/sağ) ve yükseltme. Dal/füzyon seçimi eski alt şeritte kaldı.
 - [ ] **BİTTİ N75 (çalışan, 17 Ara).** Haberci balonu panel görseli ve sol üstte; başarım şeridi açıklaması ödül simgesine binmiyor. Kullanıcının ekran görüntüsü gelmediği için "sandık üstündeki yazı" hangisi kesin değil.

@@ -38,30 +38,31 @@ Hepsi şeffaf PNG/WebP (aksi yazılmadıysa), yazısız, mevcut lacivert-altın 
 | # | Dosya | Boyut (px) | Nerede / nasıl | Seçerken bakılacak | Tarz örneği |
 |---|---|---|---|---|---|
 | 14 | `oneri_kurdele` | 340x340 | Kahraman seçiminde önerilen kartın sol üst köşesi; yazı kod ile üstüne | Köşeye çapraz oturmalı, düz alan yazıya yetmeli | `ana_kurdele` |
-| 15 | `kimlik_metin_zemini` | 420x380 | Kimlik kartında metnin arkası (bugün kodla geçiş ve dikdörtgen) | Üstü tamamen erimeli, kart içine sığmalı, kenar çizgisi olmamalı | kimlik kartı çerçevesi |
-| 16 | `vakayiname_yeni_seridi` | 900x160 | "Yeni sayfa eklendi" (bugün düz kırmızı etiket) | Parşömen şerit + mühür; ortada yazı alanı | Vakayiname kitabı |
-| 17 | `vakayiname_rozet` | 96x96 | Haritadaki Vakayiname düğmesinde yeni sayfa işareti (N77) | 40 px'te seçilebilmeli | `ui` mühür görselleri |
+| 15 | `kimlik_metin_plakasi` | 420x380 | Kimlik kartında metnin arkası (bugün kodla geçiş ve dikdörtgen) | Opak süslü plaka; kodla geçiş ve dikdörtgen kalkacak | kimlik kartı çerçevesi |
+| 16 | ~~`vakayiname_yeni_seridi`~~ | — | İSTENMEDİ (N88): `bildirim_muhru` + `vaka_yazildi` | — | — |
+| 17 | ~~`vakayiname_rozet`~~ | — | İSTENMEDİ (N88): `bildirim_muhru` | — | — |
 | 18 | `sayfa_cevir_00..11` | 12 kare, 960x1200 | Vakayiname sayfa çevirme (N77-3) | Kareler aynı hizada, sayfa sırtı sabit, arka yüz kâğıt | açık kitap görseli |
 | 19 | `ogretici_iz` | 48x48 | Kahraman sürükleme gösteriminde iz noktası (bugün gösterimde iz yok) | Altın boncuk, küçükte net | `sv_hedef` |
 | 20 | `brf_takviye_karti` + `_secili` | 300x340 | Brifing takviye düğmeleri (N71) | Basılabilir durduğu belli olmalı; seçili halde parıltılı çerçeve ve onay. ŞU AN GEÇİCİ: `konusma_kutusu` geriliyor, bu görsel gelince değişecek | brifing çerçevesi |
 | 21 | `bilgi_balonu` | 560x300 | Kule/Kışla bilgisi, seçeneğin yanında (N72-3); kahraman bilgisi | 9 parçaya bölünebilir düz kenar | `panel_kucuk` |
 | 22 | `rozet_zemin_kirmizi` | 160x80 | Mağazadaki "+%17" köşe etiketi (bugün düz kırmızı kutu) | Kumaş/mühür dokusu | `ana_kurdele` |
 | 23 | `agac_ad_plakasi` | 320x72 | Taç Ağacı dal adları (bugün düz koyu dikdörtgen) | Dar, iki satıra da uyan | Taç Ağacı arkaplanı |
-| 24 | `satir_ayraci` | 800x16 | Güç penceresi ve listelerdeki düz çizgiler | İnce altın süs, uçları eriyen | pencere süsleri |
+| 24 | ~~`satir_ayraci`~~ | — | İSTENMEDİ (N88): mevcut `ayrac` (kodda) | — | — |
 | 25 | `takvim_gun_karti` + `_bugun` + `_yedinci` | 260x360 | Giriş ödülü gün kutuları (bugün kodla kutu) | Üstte gün, ortada ödül, altta sayı alanı | pencere çerçevesi |
-| 26 | `ustalik_cubuk` + `_dolu` | 420x36 | Ustalık ve başarım ilerleme çubukları (bugün ince kod çubuğu) | Yatayda uzatılabilir | `bar_cerceve_dost` |
+| 26 | ~~`ustalik_cubuk` + `_dolu`~~ | — | İSTENMEDİ (N88): `bar_cerceve_dost` + `bar_dolgu_*` (kodda) | — | — |
 | 27 | `ors_cubugu` + `ors_isaret` | 900x70, 30x100 | Demirci Örsü zamanlama çubuğu (bugün düz renkli dikdörtgenler) | Hedef bölgesi belirgin | mini örs arkaplanı |
 | 28 | `rehber_vurgu` | 360x160 | Rehberin hedef düğme çevresindeki parıltı (bugün kod çerçevesi) | 9 parçaya bölünebilir, ortası boş | `sv_secim` |
-| 29 | `perde_gecis` | 1920x1080 | Sahne geçişlerindeki perde (N76: kahverengi kare) | Koyu, desen sakin | açılış arkaplanı |
+| 29 | ~~`perde_gecis`~~ | — | İSTENMEDİ (N88): düz siyah karartma kalır | — | — |
 | 30 | `kazanim_parilti_00..07` | 8 kare, 512x256 | Başarım şeridinin üstünden geçen parıltı (bugün soluk paralelkenar gibi duruyor) | Yumuşak kenar, sert şekil yok | zafer ışıkları |
-| 31 | `menu_dugme` + `_basili` | 640x120 | Duraklatma ve menü düğmeleri (`menuDugme`, bugün kodla çizim; kural 5, N84 eki) | Basılı hali ayrı, 9 parçaya bölünebilir | brifing düğmesi |
+| 31 | ~~`menu_dugme` + `_basili`~~ | — | İSTENMEDİ (N88): mevcut `dugme_*` (kodda) | — | — |
 | 32 | `bildirim_muhru` | 96x96 | Etkinlikler sayı rozeti, çanta "yeni" noktası (bugün kod dairesi) | Ortada sayı alanı, 40 px'te net | `ui` mühür görselleri |
 | 33 | `harita_zemin_parsomen` | 512x512, döşenebilir | Kodla üretilen parşömen zemini (dosyası yok; çim ve yolun dosyası var) | Ek yeri görünmemeli | kitap sayfası |
 | 34 | `seviye_atlama_00..07` | 8 kare, 512x512 | Zaferde kahraman portresinin arkasında (D) | Ortası boş, yumuşak kenar | zafer ışıkları |
 | 35 | `kilit_acilis_00..09` | 10 kare, 256x256 | Haritada yeni düğme/özellik açılırken (D) | Kilit kırılır, altın parçacık | `ui` kilit simgesi |
 | 36 | `son_sahne` | 2532x1170 | 32. bölüm sonu konuşmasının arkasında (ayrı epilog sahnesi yok) | Tahtın arkasında buzun altına inen kapı; alt üçte bir yazıya uygun sade | zafer ve perde kartları |
-| 37 | `vaka_isaret` | 128x128 | Vakayiname düğmesinin köşesinde okunmamış sayfa işareti (şimdilik kızıl mektup görseli) | Küçükte okunur mühür/kurdele | `kizil_muhur_mektup` |
+| 37 | ~~`vaka_isaret`~~ | — | İSTENMEDİ (N88): `bildirim_muhru` | — | — |
 | 38 | `vaka_yazildi_00..11` | 12 kare, 900x200 | "Yeni sayfa yazıldı" anı: parşömen açılır, tüy yazar, mühür basılır | Yazı alanı boş kalsın | kitap sayfası |
+| 39 | `menu_ad_plakasi` | 640x200 | Ana menü sol alt: ad + bölüm (N83-c) | İki satır yazı alanı | pencere çerçevesi |
 
 ## C. Kodla çizilen, görünür ama görüntüde kusur seçilmeyen öğeler (kural 5 gereği karar bekliyor)
 

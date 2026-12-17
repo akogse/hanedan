@@ -7218,40 +7218,39 @@ const MENU = {
   dugmeArasi: 26,
 };
 // menü düğmesi: düz zemin, ince eskitilmiş altın çerçeve; yazı kullanılabilir iç alana (çerçeve içi) göre ortalanır
+// N88: menü düğmeleri oyunun düğme görselleri; basılı hal ölçek + ton (kodla çizilen levha yok)
 function menuDugme(e, x, y, yazi, cb, birincil, W = MENU.dugmeG, H = MENU.dugmeY) {
   let c = e.add.container(x, y),
-    g = e.add.graphics(),
-    // köşeleri pahlı (kesik) levha: dış altın kenar, ince koyu ayırıcı, iç altın çizgi
-    pah = (w, h, k) => [
-      { x: -w / 2 + k, y: -h / 2 }, { x: w / 2 - k, y: -h / 2 }, { x: w / 2, y: -h / 2 + k }, { x: w / 2, y: h / 2 - k },
-      { x: w / 2 - k, y: h / 2 }, { x: -w / 2 + k, y: h / 2 }, { x: -w / 2, y: h / 2 - k }, { x: -w / 2, y: -h / 2 + k },
-    ],
-    ciz = (bas) => {
-      g.clear();
-      g.fillStyle(0, 0.5);
-      g.fillPoints(pah(W, H, 16).map((p) => ({ x: p.x + 2, y: p.y + 6 })), !0);
-      // dış altın kenar: üstü açık, altı koyu (eskitilmiş metal)
-      (g.fillGradientStyle(0xe2bf6a, 0xe2bf6a, 0x8a6a2c, 0x8a6a2c, 1), g.fillPoints(pah(W, H, 16), !0));
-      (g.fillStyle(0x1a140a, 1), g.fillPoints(pah(W - 7, H - 7, 14), !0));
-      let ust = birincil ? MENU.safir : MENU.komur,
-        alt = birincil ? MENU.safirAlt : MENU.komurAlt;
-      (g.fillGradientStyle(bas ? alt : ust, bas ? alt : ust, alt, alt, 1), g.fillPoints(pah(W - 11, H - 11, 12), !0));
-      // üst yarıda hafif ışık, iç altın çizgi
-      (g.fillStyle(0xffffff, birincil ? 0.07 : 0.04), g.fillRect(-W / 2 + 18, -H / 2 + 7, W - 36, H * 0.3));
-      (g.lineStyle(1.5, MENU.cerceve, 0.85), g.strokePoints(pah(W - 20, H - 20, 9), !0, !0));
-    };
-  ciz(!1);
-  let t = e.add.text(0, 0, yazi, { fontFamily: MENU.yazi, fontStyle: MENU.dugmeAgirlik, fontSize: MENU.dugmePunto + "px", color: MENU.parsomen }).setOrigin(0.5);
+    // taçlı görsellerin gövdesi resmin ortasından aşağıda: yazı gövdeye otursun
+    g = e.add.image(0, birincil === !0 ? 0 : -H * 0.08, birincil === "tehlike" ? "dugme_tehlike" : birincil ? "dugme_ana" : "dugme_ikincil").setDisplaySize(W * 1.06, H * 1.22),
+    bas = (b) => (b ? g.setTint(0xbdbdbd) : g.clearTint(), e.tweens.add({ targets: c, scale: b ? 0.97 : 1, duration: b ? 60 : 80 }));
+  let t = e.add.text(0, 0, yazi, { fontFamily: MENU.yazi, fontStyle: MENU.dugmeAgirlik, fontSize: MENU.dugmePunto + "px", color: MENU.parsomen }).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0);
   // alt uzantılı harfler (ş, ç, ğ) çerçeveye yaklaşmasın: yazı büyük harf gövdesine göre ortalanır
   let mt = t.getTextMetrics?.();
   if (mt) t.setY((mt.descent - mt.ascent * 0.06) / 2 - 1);
-  if (t.width > W - 60) t.setScale((W - 60) / t.width);
+  if (t.width > W - 110) t.setScale((W - 110) / t.width);
   let z0 = e.add.zone(0, 0, W, H + MENU.dugmeArasi - 4).setInteractive({ useHandCursor: !0 });
-  (z0.on("pointerdown", () => (ciz(!0), e.tweens.add({ targets: c, scale: 0.97, duration: 60 }))),
-    z0.on("pointerout", () => (ciz(!1), e.tweens.add({ targets: c, scale: 1, duration: 80 }))),
-    z0.on("pointerup", () => (ciz(!1), e.tweens.add({ targets: c, scale: 1, duration: 80 }), V("click", { volume: 0.7 }), cb())));
+  (z0.on("pointerdown", () => bas(!0)), z0.on("pointerout", () => bas(!1)), z0.on("pointerup", () => (bas(!1), V("click", { volume: 0.7 }), cb())));
   c.yazi = t;
   return (c.add([g, t, z0]), c);
+}
+// N88: okunmamış / yeni işareti tek görsel (bildirim_muhru gelene kadar kızıl mühür); sayı ortada
+function bildirimMuhru(sc, x, y, r, sayi) {
+  let k = M("bildirim_muhru") ? "bildirim_muhru" : "kizil_muhur_mektup",
+    c = sc.add.container(x, y, [wt(C(sc, 0, 0, k, 1), r * 2.4)]);
+  if (sayi) c.add(sc.add.text(0, 0, String(sayi), z(Math.round(r * 1.25), "#fff4d6", "900")).setOrigin(0.5).setStroke("#3a0a08", 6));
+  return c;
+}
+// N88: ilerleme çubuğu görselden (çerçeve + dolgu); (x, y) sol orta
+function gorselCubuk(sc, x, y, W, H, oran, dolgu = "bar_dolgu_altin") {
+  let k = BAR_KANAL.bar_cerceve_dost,
+    cer = sc.add.image(x, y, "bar_cerceve_dost").setOrigin(0, 0.5).setDisplaySize(W, H),
+    ic = sc.add.image(x + W * k[0], y + ((k[2] + k[3]) / 2 - 0.5) * H, dolgu).setOrigin(0, 0.5);
+  ic.setDisplaySize(W * (k[1] - k[0]), H * (k[3] - k[2]) * 1.15);
+  let o = Phaser.Math.Clamp(oran, 0, 1);
+  if (o > 0) ic.setCrop(0, 0, ic.frame.realWidth * Math.max(0.04, o), ic.frame.realHeight);
+  else ic.setVisible(!1);
+  return [cer, ic];
 }
 // ses anahtarı: ayar adı üstte, anahtar ortada, durum (Açık / Kapalı) altta daha küçük ve mat.
 // durum hem konumdan (topuz sağda = açık, safir yuva) hem yazıdan okunur
@@ -16876,16 +16875,14 @@ class _s extends Phaser.Scene {
       if (rozet > 0)
         this.time.delayedCall(0, () => {
           let bx = h + s[d] / 2 - 18,
-            by = w - 72 - 44,
-            g = this.add.graphics().setDepth(62);
-          (g.fillStyle(0, 0.5), g.fillCircle(bx, by + 3, 25), g.fillStyle(11674146, 1), g.fillCircle(bx, by, 24), g.lineStyle(3, 16766080, 1), g.strokeCircle(bx, by, 24));
-          let tx = this.add.text(bx, by, String(rozet), z(30, "#fff4d6", "900")).setOrigin(0.5).setDepth(62);
-          let kap = this.add.container(0, 0, [g, tx]).setDepth(62); this.tweens.add({ targets: kap, alpha: { from: 1, to: 0.65 }, yoyo: !0, repeat: -1, duration: 900 });
+            by = w - 72 - 44;
+          let kap = bildirimMuhru(this, bx, by, 26, rozet).setDepth(62);
+          this.tweens.add({ targets: kap, alpha: { from: 1, to: 0.65 }, yoyo: !0, repeat: -1, duration: 900 });
         });
       this.altDugme.push({ x: h, y: w - 72, w: s[d], h: 104 });
       // Vakayiname'de okunmamış sayfa: düğmenin köşesinde kızıl mühür
       if (d === 2 && (P().yeniVaka || P().yeniMektup) && M("kizil_muhur_mektup")) {
-        let mh = wt(C(this, h + s[d] / 2 - 18, w - 116, "kizil_muhur_mektup", 1), 66);
+        let mh = wt(C(this, h + s[d] / 2 - 18, w - 116, M("bildirim_muhru") ? "bildirim_muhru" : "kizil_muhur_mektup", 1), 66);
         this.vakaMuhru = this.add.container(0, 0, [mh]).setDepth(62);
         this.tweens.add({ targets: mh, scale: mh.scale * 1.14, yoyo: !0, repeat: -1, duration: 800, ease: "Sine.InOut" });
       }
@@ -17599,7 +17596,7 @@ class _s extends Phaser.Scene {
             (lg.fillStyle(0x05070d, 0.85), lg.fillRoundedRect(lt.x - lt.width - 8, lt.y - lt.height - 1, lt.width + 16, lt.height + 2, 8), lg.lineStyle(1.5, KALITE_RENK[g.q], 0.9), lg.strokeRoundedRect(lt.x - lt.width - 8, lt.y - lt.height - 1, lt.width + 16, lt.height + 2, 8), c.add([lg, lt]));
           }
           if (g.kilit && M("ikon_kilit")) c.add(wt(C(this, -S / 2 + 18, -S / 2 + 18, "ikon_kilit", 1), 26));
-          if (g.yeni) c.add(this.add.circle(S / 2 - 10, -S / 2 + 10, 9, 0xd83a2a).setStrokeStyle(2, 0xfff1c8));
+          if (g.yeni) c.add(bildirimMuhru(this, S / 2 - 10, -S / 2 + 10, 14));
           let sh = ganimetSahibi(g.id);
           if (sh && !tik) c.add(Ae(this, -S / 2 + 20, S / 2 - 20, 15, "kahraman_" + sh + "_portre", he[sh].color));
           let zn = this.add.zone(0, 0, S, S).setInteractive({ useHandCursor: !0 });
@@ -17754,7 +17751,7 @@ class _s extends Phaser.Scene {
       {
         let cb = F(this, -PW / 2 + 190, -PH / 2 + 66, 250, 70, m("gan.canta"), () => this.cantaPanel(), "blue", { size: 26, icon: M("canta_ikon") ? "canta_ikon" : "ikon_hazine" });
         e.add(cb);
-        if (canta().some((g) => g.yeni)) e.add(this.add.circle(-PW / 2 + 300, -PH / 2 + 40, 11, 0xd83a2a).setStrokeStyle(2, 0xfff1c8));
+        if (canta().some((g) => g.yeni)) e.add(bildirimMuhru(this, -PW / 2 + 300, -PH / 2 + 40, 17));
       }
       let ROL = { "hero.role.tank": "kh_rol_tank", "hero.role.ranged": "kh_rol_menzil", "hero.role.magic": "kh_rol_buyu", "hero.role.support": "kh_rol_destek" },
         KW = 372,
@@ -17869,7 +17866,7 @@ class _s extends Phaser.Scene {
         e.add(this.add.text(LX, y, m("guc.k." + k), z(26, "#e9e1cc", "800")).setOrigin(0, 0.5));
         e.add(this.add.text(LX + 600, y, kg.d[k].toLocaleString(Ue()), z(26, "#f4dc90", "900")).setOrigin(1, 0.5));
         let g = this.add.graphics();
-        (g.lineStyle(1, 14200904, 0.25), g.lineBetween(LX, y + 30, LX + 600, y + 30), e.add(g));
+        (g.destroy(), e.add(this.add.image(LX + 300, y + 30, "ayrac").setDisplaySize(600, 20).setAlpha(0.6)));
       });
       // asalet unvanları: güç eşiklerine bağlı gerçek ilerleme; her yeni unvan bir kez elmas getirir
       let RX = 80,
@@ -17888,7 +17885,7 @@ class _s extends Phaser.Scene {
           gecti = k < ui,
           g = this.add.graphics();
         if (ben) (g.fillStyle(3812898, 0.9), g.fillRoundedRect(RX - 10, y - 28, 620, 56, 10), g.lineStyle(3, 16766080, 1), g.strokeRoundedRect(RX - 10, y - 28, 620, 56, 10));
-        else (g.lineStyle(1, 14200904, 0.22), g.lineBetween(RX, y + 30, RX + 600, y + 30));
+        else e.add(this.add.image(RX + 300, y + 30, "ayrac").setDisplaySize(600, 20).setAlpha(0.55));
         e.add(g);
         if (gecti || ben) e.add(muhur(this, RX + 28, y, 17));
         else e.add(this.add.circle(RX + 28, y, 15).setStrokeStyle(2, 9074280, 0.8));
@@ -18282,9 +18279,8 @@ class _s extends Phaser.Scene {
             let g = this.add.graphics(),
               BW = 370,
               oran = son ? (n - onc) / (son - onc) : 1;
-            (g.fillStyle(0, 0.6), g.fillRoundedRect(x + 70, y + 20, BW, 18, 9), g.lineStyle(1.5, 14200904, 0.5), g.strokeRoundedRect(x + 70, y + 20, BW, 18, 9));
-            if (oran > 0) (g.fillStyle(kd >= 4 ? 10510591 : 14200904, 1), g.fillRoundedRect(x + 70, y + 20, Math.max(18, BW * Math.min(1, oran)), 18, 9));
-            ic.add(g);
+            g.destroy();
+            ic.add(gorselCubuk(this, x + 70, y + 29, BW, 34, oran, kd >= 4 ? "bar_dolgu_kalkan" : "bar_dolgu_altin"));
             ic.add(this.add.text(x + 70 + BW, y + 58, son ? m("usta.ilerle", { a: n.toLocaleString(Ue()), b: son.toLocaleString(Ue()) }) : m("usta.tavan", { a: n.toLocaleString(Ue()) }), z(22, "#b9b29e", "800")).setOrigin(1, 0.5));
           });
         },
@@ -18338,7 +18334,7 @@ class _s extends Phaser.Scene {
                 bw = TW - sayi.width - 14,
                 g = this.add.graphics(),
                 by = ALT - 6;
-              (g.fillStyle(0, 0.6), g.fillRoundedRect(tx, by, bw, 12, 6), g.fillStyle(14200904, 1), a > 0 && g.fillRoundedRect(tx, by, Math.max(12, bw * Math.min(1, a / b)), 12, 6), ic.add([g, sayi]));
+              (g.destroy(), ic.add([...gorselCubuk(this, tx, by + 6, bw, 24, a / b), sayi]));
             }
           });
         };
@@ -26512,7 +26508,7 @@ class Os extends Phaser.Scene {
           adim = B.dugmeY + B.dugmeArasi;
         t.add(menuDugme(this, 0, y0, m("hud.resume"), () => e(), !0));
         t.add(menuDugme(this, 0, y0 + adim, m("hud.restart"), () => (e(), this.restart())));
-        t.add(menuDugme(this, 0, y0 + adim * 2, m("hud.quit"), () => (e(), this.b.scene.start("Map"))));
+        t.add(menuDugme(this, 0, y0 + adim * 2, m("hud.quit"), () => (e(), this.b.scene.start("Map")), "tehlike"));
         let ay = y0 + adim * 2 + B.dugmeY / 2 + 34,
           g = this.add.graphics();
         (g.lineStyle(1.5, B.cerceve, 0.45), g.lineBetween(-PW / 2 + 120, ay, PW / 2 - 120, ay), t.add(g));
