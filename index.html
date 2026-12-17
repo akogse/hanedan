@@ -17374,7 +17374,11 @@ class _s extends Phaser.Scene {
     // açılan pencerenin ağır görselleri yalnız o pencere kapanınca bırakılır
     // yeni açılan pencere aynı görselleri kullanıyorsa (mağazada sekme değişimi) onlar bırakılmaz: yoksa yerlerine kayıp-görsel kutusu çıkıyordu
     let yeni = this.agirYeni ?? [];
-    if (this.agirAcik) sayfaBirak(this, this.agirAcik.filter((k) => !yeni.includes(k)));
+    if (this.agirAcik) {
+      // kapanan pencere solarken hâlâ çiziliyor: dokular solma bitip nesneler silinince bırakılır (yoksa glTexture hatası)
+      let eski = this.agirAcik.filter((k) => !yeni.includes(k));
+      setTimeout(() => this.textures && sayfaBirak(this, eski.filter((k) => !this.agirAcik?.includes(k) && !this.agirYeni?.includes(k))), 260);
+    }
     ((this.agirAcik = this.agirYeni ?? null), (this.agirYeni = null));
   }
   toast(e) {
