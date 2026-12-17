@@ -23183,24 +23183,38 @@ class Rs extends Phaser.Scene {
       // yerleşim aracının (araclar/tablo_yerlesim.py) yuvaları menülerden kaçırırken varsaydığı alan
       if (this.stage.tablo?.alan) [y0, y1] = this.stage.tablo.alan;
       let z0 = Math.max(zc * 0.8, Math.min(zc, (H - MENU_UST - MENU_ALT) / Math.max(1, y1 - y0)));
-      ((this.minZoom = z0), (this.kaplaZoom = zc), (this.alanY = [y0, y1]));
-      if (z0 < zc - 0.001) {
+      // N73: açılış görünümü z0; oyuncu iki parmakla daha da uzaklaşabilir (resmin yüksekliği ekranı doldurduğu sürece)
+      let uzak = z0 * 0.6;
+      ((this.minZoom = uzak), (this.acilisZoom = z0), (this.kaplaZoom = zc), (this.alanY = [y0, y1]));
+      {
+        // haritanın dışı: resmin dört yana aynalanmış devamı, dışa doğru karanlığa gömülür (boş siyah kenar yok)
         let TB = this.stage.tablo,
-          ek = (W / z0 - G.w) / 2 + 60;
-        for (let sd of [-1, 1]) this.add.image(sd < 0 ? G.x : G.x + G.w, G.y, TB.img).setOrigin(sd < 0 ? 1 : 0, 0).setDisplaySize(G.w, G.h).setFlipX(!0).setDepth(-1021);
+          ex = Math.max(60, (W / uzak - G.w) / 2 + 60),
+          ey = Math.max(0, (H / uzak - G.h) / 2 + 60);
+        for (let sx of [-1, 0, 1])
+          for (let sy of [-1, 0, 1])
+            if (sx || sy)
+              this.add.image(G.x + (sx < 0 ? 0 : sx > 0 ? G.w : 0), G.y + (sy < 0 ? 0 : sy > 0 ? G.h : 0), TB.img)
+                .setOrigin(sx < 0 ? 1 : 0, sy < 0 ? 1 : 0).setDisplaySize(G.w, G.h).setFlip(sx !== 0, sy !== 0).setDepth(-1021);
         let k = this.add.graphics().setDepth(-1018),
-          N = 24;
+          N = 24,
+          dx = ex / N,
+          dy = ey / N;
         for (let i = 0; i < N; i++) {
-          let f = (i + 0.5) / N,
-            dx = ek / N;
-          k.fillStyle(0, 0.9 * (1 - Math.pow(1 - f, 2.2)));
-          (k.fillRect(G.x + G.w + i * dx, G.y, dx + 0.5, G.h), k.fillRect(G.x - (i + 1) * dx, G.y, dx + 0.5, G.h));
+          k.fillStyle(0, 0.9 * (1 - Math.pow(1 - (i + 0.5) / N, 2.2)));
+          let l = G.x - (i + 1) * dx,
+            gen = G.w + 2 * (i + 1) * dx;
+          (k.fillRect(l, G.y - (i + 1) * dy, gen, dy + 0.5), k.fillRect(l, G.y + G.h + i * dy, gen, dy + 0.5));
+          (k.fillRect(l, G.y - i * dy, dx + 0.5, G.h + 2 * i * dy), k.fillRect(G.x + G.w + i * dx, G.y - i * dy, dx + 0.5, G.h + 2 * i * dy));
         }
       }
       // yine sığmazsa üst hizalanır: düşmanın girdiği yer üst çubuğun hemen altında görünür, taşan pay alt menünün boş ortasına düşer
       let cy = (y1 - y0) * z0 > H - MENU_UST - MENU_ALT + 1 ? y0 + (H / 2 - MENU_UST) / z0 : (y0 + y1) / 2 + (MENU_ALT - MENU_UST) / 2 / z0;
       (e.setZoom(z0), this.sinirKur(), e.centerOn(re / 2, cy), this.fx.setZoom(z0));
       this.derinlikKur();
+      // oyuncunun son seçtiği yakınlık (kayıttan ayrı bir cihaz ayarı)
+      let yk = +(localStorage.getItem("hanedan-yakinlik") || 0);
+      if (yk > 0) this.setZoom(z0 * yk);
       return;
     }
     if (this.genis) {
@@ -23334,6 +23348,7 @@ class Rs extends Phaser.Scene {
         if (this.pinch.active) {
           if (this.activePointers().length < 2) this.pinch.active = !1;
           this.drag.active = !1;
+          this.yakinlikSakla();
           return;
         }
         if (this.drag.active && this.drag.kahraman && this.drag.moved) {
@@ -23349,8 +23364,11 @@ class Rs extends Phaser.Scene {
         this.drag.active = !1;
       }),
       this.input.on("wheel", (e, t, s, a) => {
-        this.setZoom(this.cameras.main.zoom * (a > 0 ? 0.9 : 1.1), e.x, e.y);
+        (this.setZoom(this.cameras.main.zoom * (a > 0 ? 0.9 : 1.1), e.x, e.y), this.yakinlikSakla());
       }));
+  }
+  yakinlikSakla() {
+    if (this.acilisZoom) localStorage.setItem("hanedan-yakinlik", (this.cameras.main.zoom / this.acilisZoom).toFixed(3));
   }
   activePointers() {
     return this.input.manager.pointers.filter((e) => e.isDown);
@@ -26477,7 +26495,7 @@ class Os extends Phaser.Scene {
     e.marker
       .setVisible(!0)
       .setPosition(i.x, i.y)
-      .setScale(this.b.cameras.main.zoom / this.b.minZoom);
+      .setScale(this.b.cameras.main.zoom / (this.b.acilisZoom ?? this.b.minZoom));
     // vurgulanan nokta kutunun altında kalmasın: kutu ekranın üstüne geçer
     if (e.box) {
       let r = i.y > w - 460 ? 250 : w - 345;
