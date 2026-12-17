@@ -66,9 +66,50 @@ Aynı sıradaki öğeler aynı yapıda: bir kartın altında etiket varsa hepsin
 Ekranda boş halkalar, "YAKINDA", yer tutucu, eksik çeviri, İngilizce ekranda Türkçe (ya da tersi) kalıntı ret.
 Bir bölümün eksik yönü varsa listelenir, "sonra bakarız" bırakılmaz.
 
+## Kullanıcının beklentisi
+Kusurları kullanıcı tek tek söylemek zorunda kalmayacak. Oyun bir pencerede oyuncu gibi oynanır, kare kare izlenir; kusuru biz buluruz.
+
 ## Nasıl kullanılır
 1. Ekranı aç, önce 1 saniye "ilk bakış": göze batan ilk şey ne? (Kullanıcı tam böyle bakar.)
 2. P1–P11'i sırayla uygula.
 3. Bulgu: ekran | P no | ne | öneri | tür (kod/görsel/animasyon/ses).
 4. Kod olanı düzelt; görsel/animasyon olanı `notlar/oneriler.md`'ye "Paket 10" etiketiyle yaz (inceleyen ZIP'e koyar).
 5. Hissi gerçek telefonda anlaşılacak şeyleri (titreşim gücü, dokunuş gecikmesi) "cihazda bakılmalı" diye işaretle.
+
+# BÖLÜM 2 — OYUNCU GÖZÜ (kullanıcının söylediklerinden bağımsız, genel ölçüt)
+Yukarıdaki P maddeleri kullanıcının bugüne kadar yakaladıklarıdır; yeterli DEĞİLDİR. Oyunu mağazadan indirmiş,
+bizi tanımayan, sabırsız bir oyuncu gibi de bak. Çıta: türün en iyileri (Kingdom Rush, Iron Marines, Bloons TD 6,
+Rush Royale): her ekranı "bunların yanında amatör görünür mü?" diye sor.
+
+O1 İlk 60 saniye: oyuncu ne olduğunu, ne yapacağını ve neden önemli olduğunu anlıyor mu? Bekleme, boş ekran, okunacak duvar yazı var mı? İlk dokunuşa kadar kaç saniye?
+O2 Açıklık: her ekranda "şimdi ne yapmalıyım?" sorusunun cevabı tek bakışta görünüyor mu? Dokunulabilen şey dokunulabilir görünüyor mu, görünmeyen dokunulamıyor mu?
+O3 Geri bildirim: her dokunuşa anında görsel + ses tepkisi; her kazanç (altın, yıldız, seviye) hissediliyor mu? Sessiz/tepkisiz an var mı?
+O4 Neden-sonuç: kaybeden oyuncu NEDEN kaybettiğini anlıyor mu? Kule/düşman güçlü-zayıf yanları görünüyor mu?
+O5 Tempo: bölüm içinde ve bölümler arasında sıkıcı bekleme, gereksiz pencere, art arda açılan diyalog, uzun yükleme var mı? Hızlandırma ve atlama mantıklı yerlerde mi?
+O6 Zorluk eğrisi: ani duvar ya da hiç zorlanmadan geçilen uzun bölüm var mı? Bot turu sonuçlarını (kalan can, yıldız) bölüm bölüm grafikle.
+O7 Ödül ve adalet: ödüller tatmin edici mi? Reklam/satın alma itici, zorlayıcı ya da yanıltıcı mı? Oyuncu kandırılmış hisseder mi?
+O8 Tutarlılık: aynı işi yapan düğmeler, pencereler, sesler, yazı tonu her yerde aynı mı? Türkçe doğal mı (çeviri kokmuyor mu)?
+O9 Erişilebilirlik ve cihaz: küçük ekranda parmak hedefleri ≥ 44 pt, renk körlüğünde ayırt edilebilirlik, ses kapalıyken oynanabilirlik, çentik/güvenli alan, düşük cihazda akıcılık, pil ve ısınma.
+O10 Sağlamlık: arka plana alma, telefon araması, bildirim, internet kopması, uygulamayı savaş ortasında kapatma, saat değişimi, düşük depolama: oyun her durumda kaldığı yerden düzgün mü?
+O11 Mağaza gözü: Apple/Google inceleyicisi ret sebebi bulur mu (çökme, yarım özellik, "yakında", sahte düğme, gizlilik beyanı, reklam kuralları)?
+O12 Duygu: zafer anı coşku veriyor mu, yenilgi "bir daha" dedirtiyor mu, hikâye anları sinema gibi mi? Hiçbir an "teknik demo" gibi durmamalı.
+
+Her oturumda O1–O12'den en az üçüne derinlemesine bak; bulguları "O no" ile yaz. Kullanıcı kararı gerektirenler (denge, para, tasarım yönü) öneri olarak inceleyene.
+
+# BÖLÜM 3 — GENEL TEKNİK KUSUR TAKSONOMİSİ (oyun kalite güvencesi; kullanıcı söylemese de aranır)
+Kullanıcı: "Bu tarz kusurların bulunması gerektiğini defalarca söyledim; ben söyleyip kural olmadan da bulunmalı."
+P maddeleri ÖRNEKTİR, sınır değildir. Aşağıdaki her sınıf, her ekranda ve her durumda, kullanıcı hiç söylemese de
+aranır. Yeni bir kusur türü bulunduğunda sınıf buraya eklenir.
+
+T1 Görüntüleme: eksik doku, yanlış doku, geç beliren (pop-in) doku, gerilmiş/basık görsel (en-boy bozulması), bulanık/pikselli görsel (yanlış ölçek), kenarda magenta/siyah hale, şeffaflık hatası, kırpılmış görsel, dikiş/çizgi, yanlış katman sırası (öndeki arkada), ekrandan taşan öğe, yanlış renk tonu.
+T2 Yerleşim: taşma, çakışma, hizasızlık (aynı sıradaki öğeler farklı hizada), merkez kayması, güvenli alan/çentik, farklı ekran oranlarında (19.5:9, 16:9, 20:9, iPad 4:3) bozulma, uzun EN/TR metinde bozulma, büyük sayılarda (999.999) bozulma.
+T3 Hareket: titreme, sıçrama, ani belirme/kaybolma, takılma (kare düşüşü), yanlış hız, döngü dikişi (animasyon başa dönerken sıçrama), yarıda kesilen animasyon, aynı anda çakışan iki animasyon, geçişte boş/beyaz/kahverengi kare.
+T4 Giriş: çalışmayan düğme, iki kez tetiklenen düğme, çok küçük/kaymış dokunma alanı, arkadaki öğeye geçen dokunuş, takılı basılı hâl, hızlı ardışık dokunuşta bozulma, sürükleme/yakınlaştırmada sapma.
+T5 Durum: kayıt/yükleme hatası, ilerlemenin kaybolması, aynı ödülün iki kez alınması, kilitlenme (softlock: çıkışı olmayan ekran), yanlış kilit/açık durumu, sayaçların tutarsızlığı, zaman/gün hesaplama hatası.
+T6 Ses: eksik ses, kesilen ses, üst üste binen/çatlayan ses, ses seviyesi dengesizliği, sessiz modda davranış, müziğin geçişte kesilmesi, arka plandan dönüşte ses.
+T7 Metin: yazım hatası, çevrilmemiş metin, yanlış dil, eksik glif (Ğ Ş İ ı), kesik metin, emoji/özel simge, tutarsız terim (aynı şeye iki ad).
+T8 Performans: kare hızı, bellek, yükleme süresi, ısınma, düşük cihazda takılma, uzun oturumda bellek sızıntısı (30+ dk).
+T9 Platform: arka plan/ön plan, kesinti (arama, bildirim, Denetim Merkezi), internet kopması, ilk kurulum, güncelleme sonrası kayıt, yön/çentik, iOS ve Android farkları, mağaza kuralları.
+T10 Hata günlüğü: konsol hatası, uyarı, yakalanmamış söz (promise), __MISSING, 404 dosya: SIFIR olmalı.
+
+YÖNTEM: her sınıf için otomatik denetim (kalite_gecidi.py + kare_izci.py) + oyuncu gibi oynarken göz. Hangi sınıfın hangi ekranda nasıl denetlendiği `notlar/inceleme/kapsam.md` tablosunda; boş hücre = denetlenmemiş = geçit geçmedi.
