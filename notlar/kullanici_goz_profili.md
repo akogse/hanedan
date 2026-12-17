@@ -66,6 +66,9 @@ Aynı sıradaki öğeler aynı yapıda: bir kartın altında etiket varsa hepsin
 Ekranda boş halkalar, "YAKINDA", yer tutucu, eksik çeviri, İngilizce ekranda Türkçe (ya da tersi) kalıntı ret.
 Bir bölümün eksik yönü varsa listelenir, "sonra bakarız" bırakılmaz.
 
+## Kullanıcının beklentisi
+Kusurları kullanıcı tek tek söylemek zorunda kalmayacak. Oyun bir pencerede oyuncu gibi oynanır, kare kare izlenir; kusuru biz buluruz.
+
 ## Nasıl kullanılır
 1. Ekranı aç, önce 1 saniye "ilk bakış": göze batan ilk şey ne? (Kullanıcı tam böyle bakar.)
 2. P1–P11'i sırayla uygula.
