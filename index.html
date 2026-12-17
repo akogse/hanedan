@@ -10610,12 +10610,14 @@ var AGIR = /^son_sahne$|^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stag
 et.efx_kazanim_parilti = { url: "assets/efx_kazanim_parilti.webp?v=442fb128", frameWidth: 384, frameHeight: 216, frames: 16, sure: 900 };
 et.efx_seviye_atlama = { url: "assets/efx_seviye_atlama.webp?v=9e729e7e", frameWidth: 384, frameHeight: 309, frames: 20, sure: 1500 };
 et.efx_kilit_acilis = { url: "assets/efx_kilit_acilis.webp?v=4e71f2fb", frameWidth: 320, frameHeight: 198, frames: 20, sure: 1600 };
+et.efx_sayfa_cevir = { url: "assets/efx_sayfa_cevir.webp?v=07595e31", frameWidth: 800, frameHeight: 460, frames: 18, sure: 620 };
 et.efx_vaka_yazildi = { url: "assets/efx_vaka_yazildi.webp?v=1265cc7c", frameWidth: 480, frameHeight: 274, frames: 24, sure: 2200 };
 function p9Efx(sc, key, hazir) {
   let d = et[key];
   sayfaIste(sc, [key], () => {
     if (!sc.sys.isActive() || !sc.textures.exists(key)) return;
-    if (!sc.anims.exists(key)) sc.anims.create({ key, frames: sc.anims.generateFrameNumbers(key, { start: 0, end: d.frames - 1 }), frameRate: d.frames / (d.sure / 1000) });
+    sc.anims.exists(key) && sc.anims.remove(key);
+    sc.anims.create({ key, frames: sc.anims.generateFrameNumbers(key, { start: 0, end: d.frames - 1 }), frameRate: d.frames / (d.sure / 1000) });
     let sp = sc.add.sprite(0, 0, key, 0);
     hazir(sp);
     sp.active && sp.play(key);
@@ -10624,7 +10626,7 @@ function p9Efx(sc, key, hazir) {
 for (let k in EFX) et[k] = { url: EFX[k].url, frameWidth: EFX[k].frameWidth, frameHeight: EFX[k].frameHeight, frames: EFX[k].frames, originX: EFX[k].ax, originY: EFX[k].ay, bodyHeight: EFX[k].frameHeight };
 // savaşta gerekmeyen büyük menü ve dünya haritası görselleri savaş boyunca bellekten çıkar (≈160 MB, telefon belleği):
 // ait oldukları sahne açılırken geri yüklenir
-var SAVASTA_BIRAK = ["harita_cag1", "harita_cag2", "dunya_cag1_genis", "dunya_cag2_genis", "ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo", "brf_brifing_harita_cercevesi"];
+var SAVASTA_BIRAK = ["harita_cag1", "harita_cag2", "dunya_cag1_genis", "dunya_cag2_genis", "ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo", "brf_brifing_harita_cercevesi", "efx_vaka_yazildi", "efx_kilit_acilis", "efx_sayfa_cevir"];
 // N23: seviye 2/3, dal ve füzyon kule resimleri bölüm başında değil, gerekeceği anda (kule bir seviye altındayken) iner
 var KULE_GECIKMELI = /^kule_[a-z]+_[23]$|^kule_[a-z]+_dal_[a-z]+$|^kule_fuzyon_[a-z]+_\d$/;
 // N23: kahraman yeteneği / özel düşman efektleri yalnız o savaşta kullanılacaksa iner (görsel aynı)
@@ -15538,6 +15540,7 @@ class _s extends Phaser.Scene {
       this.drawResume(),
       this.setupScroll(),
       this.revealNewStage());
+    sayfaBirak(this, ["efx_kazanim_parilti", "efx_seviye_atlama", "son_sahne"]);
     this.kilitKontrol();
     this.time.delayedCall(this.yeniAcildi ? 1800 : 300, () => this.vakaTomari());
     this.time.delayedCall(this.yeniAcildi ? 4200 : P().yeniVaka ? 3900 : 1200, () => this.rehberKontrol());
@@ -15600,7 +15603,7 @@ class _s extends Phaser.Scene {
     if (e === void 0 && (P().yeniMektup || P().yeniVaka)) e = P().yeniMektup ? "m" + (P().yeniMektup - 1) : P().yeniVaka;
     // vakayiname tabloları haritanın ilk ziyaretine aittir (vaka_NN: harita numarası)
     let vk = vakaKey,
-      K = ["vakayiname_cerceve", ...ce.map((x) => vk(x.id)).filter((x) => zt[x])];
+      K = ["vakayiname_cerceve", "efx_sayfa_cevir", ...ce.map((x) => vk(x.id)).filter((x) => zt[x])];
     if (K.some((x) => !this.textures.exists(x))) return void (this.toast(m("common.loading")), sayfaIste(this, K, () => this.vakayiname(e, t)));
     this.agirYeni = K;
     if (P().yeniMektup || P().yeniVaka) ((P().yeniMektup = 0), (P().yeniVaka = 0), j(), this.vakaMuhru?.destroy(), (this.vakaMuhru = null));
@@ -15702,50 +15705,57 @@ class _s extends Phaser.Scene {
         }
         (_.add(mt), _.add(this.add.text(...f(0.705, 0.86), r + 1 + " / " + s.length, { ...U, fontSize: Math.round(30 * h) + "px", color: "#5a3818" }).setOrigin(0.5)));
       };
-      let cevriliyor = !1,
-        p = (x) => {
+      // N77-3 / N89: sayfa çevirme videodan; ok düğmesiyle ya da parmakla sürükleyerek (kareler parmağa bağlı)
+      let cev = null,
+        N = et.efx_sayfa_cevir.frames,
+        basla = (x) => {
           let y = r + x;
-          if (y < 0 || y >= s.length || cevriliyor) return;
-          cevriliyor = !0;
-          Ie("sayfa_cevir", "ui_tik", { volume: 0.9 });
-          let [sx, sy] = f(0.5, 0.5),
-            PWp = 1920 * h * 0.405,
-            PHp = 1080 * h * 0.8,
-            sayfa = (yon) => {
-              // yon 1: sağ sayfa, -1: sol sayfa; sırttan dışa doğru: sırtta koyu, kenarda açık parşömen
-              let c = this.add.container(sx, sy),
-                g2 = this.add.graphics(),
-                x0 = yon > 0 ? 0 : -PWp;
-              (g2.fillGradientStyle(yon > 0 ? 0x8a6a3a : 0xe9d6a8, yon > 0 ? 0xe9d6a8 : 0x8a6a3a, yon > 0 ? 0x8a6a3a : 0xe9d6a8, yon > 0 ? 0xe9d6a8 : 0x8a6a3a, 1), g2.fillRect(x0, -PHp / 2, PWp, PHp));
-              (g2.lineStyle(2, 0x6a4a22, 0.6), g2.strokeRect(x0, -PHp / 2, PWp, PHp));
-              c.add(g2);
-              d.add(c);
-              return c;
-            },
-            ilk = sayfa(x > 0 ? 1 : -1),
-            golge = this.add.rectangle(sx, sy, PWp * 2, PHp, 0, 0).setOrigin(0.5);
-          d.add(golge);
-          this.tweens.add({ targets: golge, fillAlpha: 0.25, yoyo: !0, duration: 230 });
-          (ilk.setAlpha(0.35), this.tweens.add({ targets: ilk, alpha: 1, duration: 90 }));
+          if (cev || y < 0 || y >= s.length) return null;
+          let im = this.add.image(...f((157 + 1763) / 2 / 1920, (35 + 958) / 2 / 1080), "efx_sayfa_cevir", x > 0 ? 0 : N - 1).setDisplaySize(1606 * h, 923 * h);
+          d.addAt(im, d.getIndex(_));
+          _.setAlpha(0);
+          return (cev = { x, y, k: 0, im });
+        },
+        ilerlet = (k) => {
+          if (!cev) return;
+          cev.k = k;
+          let q = Math.round(k * (N - 1));
+          cev.im.setFrame(cev.x > 0 ? q : N - 1 - q);
+        },
+        bitir = (tamam) => {
+          let c = cev;
+          if (!c || c.bitiyor) return;
+          c.bitiyor = !0;
+          let o = { k: c.k };
+          tamam && Ie("sayfa_cevir", "ui_tik", { volume: 0.9 });
           this.tweens.add({
-            targets: ilk,
-            scaleX: 0,
-            duration: 230,
-            ease: "Sine.In",
+            targets: o,
+            k: tamam ? 1 : 0,
+            duration: Math.max(80, Math.abs((tamam ? 1 : 0) - c.k) * et.efx_sayfa_cevir.sure),
+            ease: "Sine.InOut",
+            onUpdate: () => cev === c && c.im.active && ilerlet(o.k),
             onComplete: () => {
-              (ilk.destroy(), (r = y), g());
-              let ikinci = sayfa(x > 0 ? -1 : 1);
-              ikinci.scaleX = 0;
-              this.tweens.add({
-                targets: ikinci,
-                scaleX: 1,
-                duration: 230,
-                ease: "Sine.Out",
-                onComplete: () => this.tweens.add({ targets: ikinci, alpha: 0, duration: 140, onComplete: () => (ikinci.destroy(), golge.destroy(), (cevriliyor = !1)) }),
-              });
+              if (cev !== c || !d.active) return;
+              (tamam && ((r = c.y), g()), c.im.destroy(), (cev = null));
+              this.tweens.add({ targets: _, alpha: 1, duration: 160 });
             },
           });
+        },
+        p = (x) => basla(x) && bitir(!0),
+        x0 = null,
+        tasi = (ptr) => {
+          if (x0 === null || !d.active || cev?.bitiyor) return;
+          let dx = ptr.worldX - x0;
+          if (!cev && (Math.abs(dx) < 30 || !basla(dx < 0 ? 1 : -1))) return;
+          ilerlet(Phaser.Math.Clamp((-dx * cev.x) / (760 * h), 0, 1));
+        },
+        birak = () => {
+          x0 = null;
+          cev && !cev.bitiyor && bitir(cev.k > 0.28);
         };
+      d.list[1].on("pointerdown", (ptr) => (x0 = ptr.worldX));
+      (this.input.on("pointermove", tasi), this.input.on("pointerup", birak));
+      d.once("destroy", () => (this.input.off("pointermove", tasi), this.input.off("pointerup", birak)));
       g();
       let [b1, b2] = f(0.06, 0.5),
         [c1] = f(0.94, 0.5);
@@ -17617,16 +17627,16 @@ class _s extends Phaser.Scene {
         // N71: tek satır rol; uzun açıklama dokununca açılan bilgi balonunda
         let rl = sigdir(this.add.text(RC, ay + 44, m(hh.passiveKey + "K") + "  ⓘ", z(29, KREM, "700")).setOrigin(0.5, 0), RW - 20);
         d.add(rl);
-        let balon = () => {
+        let acBalon = () => {
           let b = this.add.container(RC, ay - 40),
             yz = this.add.text(0, 0, m(hh.passiveKey), { ...z(29, KREM, "700"), align: "center", wordWrap: { width: RW - 110, useAdvancedWrap: !0 }, lineSpacing: 4 }).setOrigin(0.5),
             BH = yz.height + 70,
             ort = this.add.zone(-RC, -(ay - 40), PW, PH).setInteractive();
-          (b.add(ort), b.add(us(this, RW - 30, BH)), b.add(yz), d.add(b));
+          (b.add(ort), b.add(balon(this, RW - 30, BH)), b.add(yz), d.add(b));
           (V("ui_tik"), ort.on("pointerup", () => b.destroy()), b.setAlpha(0), this.tweens.add({ targets: b, alpha: 1, duration: 160 }));
         };
         let rz2 = this.add.zone(RC, ay + 36, RW, 100).setInteractive({ useHandCursor: !0 });
-        (rz2.on("pointerup", balon), d.add(rz2));
+        (rz2.on("pointerup", acBalon), d.add(rz2));
       };
       // altın toz zerreleri
       for (let k = 0; k < 16; k++) {

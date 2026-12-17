@@ -122,3 +122,22 @@ video('kazanim_parilti', 16, 384, 'siyah')
 video('seviye_atlama', 20, 384, 'siyah')
 video('kilit_acilis', 20, 320, 'magenta')
 video('vaka_yazildi', 24, 480, 'magenta', bas=14)
+
+# sayfa çevirme: video kitapla bire bir (ilk/son kare = vakayiname_cerceve); yalnız sayfaların bölgesi kare olur
+def sayfa(n=18, en=800):
+    cap = cv2.VideoCapture(os.path.join(kay, 'sayfa_cevir.mp4'))
+    tum = []
+    while True:
+        ok, f = cap.read()
+        if not ok:
+            break
+        tum.append(cv2.cvtColor(f, cv2.COLOR_BGR2RGB))
+    boy = round(923 * en / 1606)
+    s = Image.new('RGB', (en * 5, boy * math.ceil(n / 5)))
+    for k in range(n):
+        f = tum[round(3 + k * (len(tum) - 7) / (n - 1))][35:958, 157:1763]
+        s.paste(Image.fromarray(f).resize((en, boy), Image.LANCZOS), ((k % 5) * en, (k // 5) * boy))
+    kaydet(s, 'efx_sayfa_cevir', 82)
+    print('   frameWidth', en, 'frameHeight', boy, 'frames', n)
+
+sayfa()
