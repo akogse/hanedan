@@ -30,7 +30,8 @@ bacaklarına bindi; "Günün savaşı" kurdelesi kuleleri kapattı; 5 tapınak k
 Yazılar telefonda rahat okunur (OKUMA_PX altı yok). Küçük fiyat, küçük komutan adı, küçük rehber yazısı ret.
 Açık zemin üstünde açık yazı (altın ışık üstünde altın yazı) ret. Düğme yazısı iç plakaya göre küçük/ince kalıp 'kayboluyorsa' ret (Giriş Ödülü 'Al'/'İkiye Katla'): yazı iç plaka yüksekliğinin ~yarısı, kalın, konturlu; kontrast ≥ 4.5.
 
-## P5 — Yazı tutarlılığı
+## P5 — Yazı tutarlılığı (oyun geneli yazı sistemi, N105)
+Kullanıcı bir yerde yazı kusuru gösterdiğinde düzeltme o yerle sınırlı kalmaz: aynı rolü taşıyan BÜTÜN yazılar, bütün düğmeler, bütün rakamlar birlikte düzeltilir.
 Cümle içindeki sayı metnin yazı tipinde (altın rakam seti yalnız tek başına duran sayılarda).
 Türkçe karakterler eksiksiz (Ğ, Ş, İ, ı; büyük harfte de). Aynı türden yazılar her ekranda aynı boy ve tonda.
 
