@@ -3,3 +3,4 @@
 17.12 19:16 | DURUM: N101 sürüyor — pencere kapanış solması + havada taç düzeldi (itildi), açık maddeler: notlar/inceleme/acik_maddeler.md | sıradaki: kalan geçişler, 1→32 TR+EN tarama, kapsam.md
 17.12 19:16 | DURUM: N101 — izlemeli tam tur TR→EN→WebKit koşuyor, kapsam.md'de 216 boş hücre | sıradaki: tur bulgularını düzeltmek, eksik ekran denetimleri
 17.12 19:16 | yeni görev yok; izlemeli tam tur (TR) koşuyor | sıradaki: tur bitince bulgular
+17.12 19:18 | yeni görev yok; izlemeli TR turu 3/32 | sıradaki: tur bitince bulgular
