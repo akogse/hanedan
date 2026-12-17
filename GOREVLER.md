@@ -297,6 +297,7 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- DURUM N105 (çalışan 17.12, 2. adım): ortak yazı yardımcılarına 36 px taban; taşanlar düzeltildi (rünler, ustalık, başarımlar, brifing hava simgesi). Geçit TR/EN 932x430 sıfır. KALAN: rol yardımcısı yaziRol, 39 altı yazılar, büyük EN/TR diğer ekran oranları. BİTMEDİ.
 - DURUM N105 (çalışan 17.12): 1. adım — geçide yazı dökümü+kontrast eklendi (notlar/inceleme/yazi_dokumu.md, taban ölçüm), düğme rolü tek kuralda (N104), başarım kartları 3×3 ve büyük yazı. KALAN: rol yardımcısı yaziRol ve 317 add.text'in taşınması, <39 yazıların ekran ekran büyütülmesi. BİTMEDİ.
 - BİTTİ N104-EK (çalışan 17.12, mevcut görsellerle): bugün kartında nabız ışığı, 7. günde ışık süpürmesi, Al'da mühür iner + simgeler sayaca uçar + sayaç sayar + ses, İkiye Katla'da patlama ve ×2, dokununca hızlanır, reklam gelmezse düğme pasif + açıklama. Kanıt notlar/inceleme/N104/giris_odulu_ani.jpg. Telefonda denenmedi; ses kulakla dinlenmedi. Özel görseller Paket 10'da.
 - BİTTİ N104 (çalışan 17.12): tüm F()/menuDugme yazıları tek kuralda (plakanın ~%55'i, 800, koyu kontur+gölge; simge yazı boyunda); Giriş Ödülü'nde iki düğme aynı boy, İkiye Katla birincil. Kontrast denetimi geçide HENÜZ eklenmedi (N105 ile). Kanıt notlar/inceleme/N104/.
