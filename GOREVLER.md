@@ -270,6 +270,7 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- [ ] **ARA RAPOR A tablosu (çalışan, 17 Ara).** A2, A8, A9, A10, A13, A19, A20: yazılar büyütüldü / yerleşim düzeltildi (TR+EN 932x430 görüntüyle). A11: inşa halkası 157 yuvanın 19'unda köşe düğmelerinin altında kalıyordu, şimdi 0. A1 932x430'da üretilemedi. Sırada N79/N77, sonra N71.
 - [ ] **BİTTİ N86 (çalışan).** Envanter eksiksiz, ZIP'e hazır (yalnız iPhone'da denenebilecekler bölüm E'de ayrı yazılı). Yeni bulgular: A 19a–21a, B #36 (son sahne görseli). Video karelerinde "Başla" siyah kutusu bulundu ve düzeltildi.
 - [ ] **ARA RAPOR N76 (çalışan).** Kök: oyun zemin rengi #15110d; zafer→harita geçişinde harita kurulurken 3 kare bu renk görünüyordu (ekran kaydıyla). Zemin siyah yapıldı, haritaya kısa açılma eklendi. Kalan: o anda ~1 sn siyah bekleme (harita dokuları), açılma efekti bu beklemede görünmeyebiliyor; perde görseli (#29) istenecekse ayrı iş.
 - [ ] **ARA RAPOR N74 (çalışan).** Simetri: Simyacı 2 (-24 birim), Simyacı 3 (-10) ve Balista 3 (+13) taş zeminin yanına oturuyordu; dayanak düzeltildi (0). Zıplama ÜRETİLEMEDİ: bekleme→atış gövde sapması 76 sayfada ≤ 2 birim, 9 kule seviye 1 ve 3 görüntüde sabit. Telefondaki eski derleme küçük k/ sayfalarını kullanıyordu; yeni derlemede yeniden bakılmalı.

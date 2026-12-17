@@ -21372,6 +21372,9 @@ class Ps {
       }));
   }
   floatText(e, t, s, a = "#e8c87a", i = 34) {
+    // üst sayaçların altında kalmasın (yazı 60 birim yükselir)
+    let kam = this.s.cameras.main;
+    t = Math.max(t, kam.worldView.y + 200 / kam.zoom);
     let r = this.text();
     // hasar ve ödül sayıları: rengin tonlarıyla dökme yazı, koyu kenar ve gölge (düz renk yazı sade kalıyordu)
     (r.setText(s).setFontSize(Math.round(i * 1.12)), altinRakam(r, a).setStroke("#1e1208", 6),
@@ -21794,6 +21797,24 @@ class Zt {
         // yan boşluk 60 birim (standart: düğmeler kenardan en az 60 içeride)
         dx = Math.max(0, v.x + 60 / i - (t + x0)) - Math.max(0, t + x1 - (v.right - 60 / i)),
         dy = Math.max(0, v.y + 130 / i - (s + y0)) - Math.max(0, s + y1 - (v.bottom - 36 / i));
+      // alt köşelerdeki HUD (solda kahraman ve büyüler, sağda dalga düğmesi): düğme altlarında kalmasın, en kısa yöne kaydır
+      {
+        let ust2 = v.bottom - 230 / i;
+        for (let [sol, sag] of [[v.x, v.x + 520 / i], [v.right - 420 / i, v.right]]) {
+          let yukari = 0,
+            yana = 0;
+          for (let b of this.buttons) {
+            let bx = t + dx + b.x * k,
+              by = s + dy + (b.y + Pe + (b.pill ? 30 : 0)) * k,
+              r = Pe * k;
+            if (bx + r <= sol || bx - r >= sag || by <= ust2) continue;
+            yukari = Math.max(yukari, by - ust2);
+            yana = Math.max(yana, sol === v.x ? sag - (bx - r) : bx + r - sol);
+          }
+          // yukarı yalnız üst sayaçlara girmeyecekse; yoksa yana
+          if (yukari > 0) yana < yukari || s + dy + y0 - yukari < v.y + 130 / i ? (dx += sol === v.x ? yana : -yana) : (dy -= yukari);
+        }
+      }
       if (dx || dy) {
         n.setPosition(t + dx, s + dy);
         let g = e.add.graphics().setDepth(5999);
