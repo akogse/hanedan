@@ -15852,7 +15852,7 @@ class _s extends Phaser.Scene {
         let [S, R] = f(0.295, 0.62),
           N = ce.find((L) => L.id === x),
           U = { fontFamily: D, fontStyle: "900", color: "#4a2a10" };
-        (_.add(sigdir(this.add.text(S, R, m("vaka.cag", { c: m("era." + (N?.era ?? 1)), n: x }), { ...U, fontSize: Math.round(30 * h) + "px", color: "#6a4520" }).setOrigin(0.5), 1920 * h * 0.34)),
+        (_.add(sigdir(this.add.text(S, R, m("vaka.cag", { c: m("era." + (N?.era ?? 1)), n: x }), { ...U, fontSize: Math.round(30 * h) + "px", color: "#3e2408" }).setOrigin(0.5), 1920 * h * 0.34)),
           _.add(sigdir(this.add.text(S, R + 58 * h, y ? vakaBaslik(x) : "? ? ?", { ...U, fontFamily: DD, fontSize: Math.round(52 * h) + "px" }).setOrigin(0.5), 1920 * h * 0.36)));
         {
           let L = this.add.graphics();
@@ -15878,7 +15878,7 @@ class _s extends Phaser.Scene {
         // metin sayfanın yazı alanında dikeyde ortalı (kısa metin sayfanın tepesinde kalıyordu)
         mt.setY(f(0, 0.47)[1] - mt.height / 2);
         (_.add(mt),
-          _.add(this.add.text(...f(0.705, 0.86), r + 1 + " / " + s.length, { ...U, fontSize: Math.round(30 * h) + "px", color: "#5a3818" }).setOrigin(0.5)));
+          _.add(this.add.text(...f(0.705, 0.86), r + 1 + " / " + s.length, { ...U, fontSize: Math.round(30 * h) + "px", color: "#3e2408" }).setOrigin(0.5)));
       };
       // mektup sayfası: solda mühürlü zarf, sağda el yazısı mektup
       let mektupSayfa = (q) => {
@@ -15888,7 +15888,7 @@ class _s extends Phaser.Scene {
           im = C(this, k, A, "kizil_muhur_mektup", 1);
         (im.setScale((1920 * h * 0.24) / im.width), !var_ && im.setTint(5263440).setAlpha(0.55), _.add(im));
         let [S, R] = f(0.295, 0.65);
-        (_.add(sigdir(this.add.text(S, R, m("mektup.sira", { n: q + 1, t: MEKTUP_BOLUM.length }), { ...U, fontSize: Math.round(30 * h) + "px", color: "#6a4520" }).setOrigin(0.5), 1920 * h * 0.34)),
+        (_.add(sigdir(this.add.text(S, R, m("mektup.sira", { n: q + 1, t: MEKTUP_BOLUM.length }), { ...U, fontSize: Math.round(30 * h) + "px", color: "#3e2408" }).setOrigin(0.5), 1920 * h * 0.34)),
           _.add(sigdir(this.add.text(S, R + 58 * h, var_ ? m("mektup.baslik") : "? ? ?", { ...U, fontFamily: DD, fontSize: Math.round(52 * h) + "px", color: var_ ? "#7a1a12" : "#4a2a10" }).setOrigin(0.5), 1920 * h * 0.36)));
         let [O2, W2] = f(0.705, 0.12),
           SW = 1920 * h * 0.3,
@@ -16895,7 +16895,7 @@ class _s extends Phaser.Scene {
       kap.add(sigdir(this.add.text(x, y + KH * (bu ? -0.301 : son ? -0.312 : -0.366), m("takvim.gun", { n: i + 1 }), z(bu ? 21 : 23, "#3a2405", "900")).setOrigin(0.5), KW * 0.54));
       let ik = takvimIkon(o);
       M(ik) && kap.add(wt(C(this, x, y + KH * 0.015, ik, 1), o.tk ? 82 : 76).setAlpha(gecti ? 0.4 : 1));
-      kap.add(sigdir(this.add.text(x, y + KH * 0.335, o.tk ? "×1" : takvimYazi(o), z(27, "#3a2405", "900")).setOrigin(0.5), KW * 0.56));
+      kap.add(sigdir(this.add.text(x, y + KH * 0.335, o.tk ? "×1" : takvimYazi(o), z(27, "#1c0f00", "900")).setOrigin(0.5), KW * 0.56));
       // kart altı kısa ad her kartta (ritim)
       kap.add(sigdir(this.add.text(x, y + KH / 2 + 26, m("takvim.ad." + (o.tk ?? (o.diamonds ? "elmas" : "hazine"))), { ...z(30, "#f4dc90", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5), KW + 8));
       if (gecti) kap.add(muhur(this, x, y, 34));
