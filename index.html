@@ -23745,6 +23745,7 @@ class Rs extends Phaser.Scene {
     this.events.emit("buildMenu", e);
   }
   openTowerMenu(e, t = !1) {
+    if (this.towers[e]?.birlesiyor) return;
     this.closeMenu();
     let s = this.towers[e];
     this.menuTarget = { kind: "tower", index: e };
@@ -23805,7 +23806,7 @@ class Rs extends Phaser.Scene {
       let acilar = [0, 45, 135],
         n = 0;
       this.towers.forEach((p, pi) => {
-        if (!p || p === s || p.level !== 3 || p.branch || n >= 3) return;
+        if (!p || p === s || p.birlesiyor || p.level !== 3 || p.branch || n >= 3) return;
         let tur = fuzyonTuru(s.def.id, p.def.id);
         if (!tur || Math.hypot(p.x - s.x, (p.y - s.y) * 1.15) > 340) return;
         let k = "fz_" + tur,
@@ -23918,7 +23919,9 @@ class Rs extends Phaser.Scene {
     // ortak kule ışığa dönüşüp birleşir; ana kule füzyon kulesine dönüşür
     let s = this.towers[e],
       p = this.towers[pi];
-    if (!s || !p) return;
+    if (!s || !p || s.birlesiyor || p.birlesiyor) return;
+    // birleşme sürerken iki kule de kilitli: ikinci füzyon / satış aynı kuleyi yok edip oyunu çökertiyordu
+    s.birlesiyor = p.birlesiyor = !0;
     (this.fuzyonIsaret(null), V("muhur", { volume: 0.9 }));
     let isin = this.add.graphics().setDepth(s.y + 200).setBlendMode(Phaser.BlendModes.ADD),
       t0 = { v: 0 };
@@ -23938,7 +23941,7 @@ class Rs extends Phaser.Scene {
     if (ps0) this.tweens.add({ targets: ps0, scaleX: 0, scaleY: ps0.scaleY * 1.4, alpha: 0, duration: 650, ease: "Cubic.In" });
     this.time.delayedCall(650, () => {
       (p.destroy(), (this.towers[pi] = null), this.spotImgs[pi]?.setVisible(!0), this.fx.dust(p.x, p.y + 20));
-      (s.takeBranch(k), this.fx.explosion?.(s.x, s.y - 60, 120), this.cameras.main.shake(220, 0.006), V("upgrade", { volume: 0.9 }));
+      ((s.birlesiyor = !1), s.takeBranch(k), this.fx.explosion?.(s.x, s.y - 60, 120), this.cameras.main.shake(220, 0.006), V("upgrade", { volume: 0.9 }));
       if (M("z_isik")) {
         let isk = this.add.image(s.x, s.y - 90, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setDepth(s.y + 300);
         (isk.setScale(60 / isk.width), this.tweens.add({ targets: isk, scale: 420 / isk.width, angle: 120, alpha: 0, duration: 900, ease: "Cubic.Out", onComplete: () => isk.destroy() }));
