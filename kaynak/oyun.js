@@ -3395,6 +3395,26 @@ var zt = {
     },
   },
   tt = {
+    boss_giris: "ses/boss_giris.mp3",
+    ikinci_sans: "ses/ikinci_sans.mp3",
+    kale_tehlikede: "ses/kale_tehlikede.mp3",
+    kilit_acilis: "ses/kilit_acilis.mp3",
+    mabet_kutsama: "ses/mabet_kutsama.mp3",
+    muhur_basma: "ses/muhur_basma.mp3",
+    muzik_final: "ses/muzik_final.mp3",
+    muzik_menu: "ses/muzik_menu.mp3",
+    odul_ucus: "ses/odul_ucus.mp3",
+    ortam_bataklik: "ses/ortam_bataklik.mp3",
+    ortam_kiyi: "ses/ortam_kiyi.mp3",
+    ortam_orman: "ses/ortam_orman.mp3",
+    pencere_kapanis: "ses/pencere_kapanis.mp3",
+    sayac_tik: "ses/sayac_tik.mp3",
+    ses_kahraman_sarya_yetenek: "ses/ses_kahraman_sarya_yetenek.mp3",
+    ses_kahraman_thorgar_yetenek: "ses/ses_kahraman_thorgar_yetenek.mp3",
+    ses_kahraman_velmora_yetenek: "ses/ses_kahraman_velmora_yetenek.mp3",
+    seviye_atlama: "ses/seviye_atlama.mp3",
+    vaka_yazildi: "ses/vaka_yazildi.mp3",
+    yetersiz: "ses/yetersiz.mp3",
     balista: "ses/balista.mp3",
     combo_asiriyuk: "ses/combo_asiriyuk.mp3",
     combo_buhar: "ses/combo_buhar.mp3",
@@ -4316,6 +4336,8 @@ function dulsuz(t, W) {
 }
 // Crimson Text'in küçük harf gövdesi dar: aynı puntoda eski yazıdan küçük göründüğü için metin puntoları %8 büyük
 const YK = 1.08;
+// N107: bölge ortam sesi (harita no). Kurak, yanık, kristal haritalarda ortam yok; kıyı haritası oyunda yok.
+const BOLGE_ORTAM = { 1: "ortam_orman", 2: "ortam_orman", 3: "ortam_orman", 4: "ortam_orman", 6: "ortam_bataklik", 10: "ortam_orman", 11: "ortam_bataklik", 13: "ortam_orman", 15: "ortam_orman" };
 const YAZI_TABAN = 39; // N105: hiçbir yazı okuma boyunun belirgin altına inmez
 function z(e = 30, t = I.ink, s = "800") {
   return {
@@ -12144,7 +12166,7 @@ class ms extends Phaser.Scene {
   }
   create(e) {
     if ((Ge(this), e?.fade)) this.cameras.main.fadeIn(900, 0, 0, 0);
-    (It("muzik_harita"),
+    (It("muzik_menu"),
       fa(this, T, w, M("harita_cag1") ? "harita_cag1" : "harita_stage1_arka"),
       (this.layer = this.add.container(0, 0)),
       this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.removeInput()),
@@ -15038,7 +15060,7 @@ function basarimGoster() {
     c.add(sigdir(e.add.text(-W / 2 + 180, -35, m("feat." + k), { fontFamily: DD, fontStyle: "900", fontSize: "39px", color: "#f4dc90" }).setShadow(0, 3, "#000", 6, !1, !0), W - 400)),
     c.add(kutu(e.add.text(-W / 2 + 180, 19, m("feat." + k + ".d"), z(24, "#e9e1cc", "700")), W - 424, 58, 17)));
   // ödül: iki satır, simgeli (taç puanı ve elmas)
-  let tp = e.add.container(W / 2 - 130, 0);
+  let tp = e.add.container(W / 2 - 152, 0);
   [["ikon_tac", m("feat.odulTac"), "#f4dc90"], ["ikon_elmas", m("feat.odulElmas", { n: ELMAS.basarim }), "#9fd0ff"]].forEach(([ik2, yz, rk], i) => {
     let yy = -24 + i * 48;
     (M(ik2) && tp.add(wt(C(e, -60, yy, ik2, 1), 40)), tp.add(e.add.text(-34, yy, yz, { fontFamily: D, fontStyle: "700", fontSize: "39px", color: rk }).setOrigin(0, 0.5)));
@@ -16849,7 +16871,7 @@ class _s extends Phaser.Scene {
               r = 1 - q;
             im.active && im.setPosition(r * r * bx + 2 * r * q * ox + q * q * hedef.x, r * r * by + 2 * r * q * oy + q * q * hedef.y);
           },
-          onComplete: () => (im.destroy(), n % 3 === 0 && V("altin", { volume: 0.35 })),
+          onComplete: () => (im.destroy(), n % 2 === 0 && Ie("sayac_tik", "altin", { volume: 0.45, minGapMs: 60 })),
         });
       }
     });
@@ -17211,6 +17233,7 @@ class _s extends Phaser.Scene {
     let s = P().yeniVaka;
     if (!s || this.game.registry.get("vakaTomari") === s) return;
     (this.game.registry.set("vakaTomari", s), p9Efx(this, "efx_vaka_yazildi", (sp) => {
+      V("vaka_yazildi", { volume: 0.7 });
       let perde = Tt(this, 0.6).setDepth(899).setAlpha(0).setScrollFactor(0),
         y = w * 0.42,
         yz = this.add.text(T / 2, y + 250, m("vaka.yeni"), z(34, "#fff1c8", "900")).setOrigin(0.5).setStroke("#05070d", 8).setDepth(901).setAlpha(0);
@@ -17414,6 +17437,7 @@ class _s extends Phaser.Scene {
     ((this.agirAcik = this.agirYeni ?? null), (this.agirYeni = null));
   }
   toast(e) {
+    /yetmiyor|yetmez|yeterli .* yok|yetersiz|not enough/i.test(e) && V("yetersiz", { volume: 0.7 });
     this.toastC?.destroy();
     let t = (this.toastC = bildirim(this, T / 2, w - 196, e).setDepth(90));
     this.tweens.add({ targets: t, alpha: 0, delay: 2200, duration: 400, onComplete: () => t.destroy() });
@@ -21771,7 +21795,6 @@ class Ms {
           if (e.status.tryStun(1, e.boss)) this.s.fx.ring(e.x, e.y, 50, 15255674, 300, 5);
         } else if (s === "thorgar") {
           ((this.passiveCd = 10),
-            Ie("ses_kahraman_thorgar_yetenek", null, { volume: 0.8 }),
             this.s.fx.ring(this.x, this.y, 100, 13081150, 380, 8),
             this.s.fx.dust(this.x, this.y));
           for (let a of this.s.enemiesNear(this.x, this.y, 100)) {
@@ -22625,7 +22648,8 @@ class Rs extends Phaser.Scene {
     if (KULE_ONYUK === 2) this.time.delayedCall(1200, () => { kuleArkaIste(this, kuleOnYuk(this.stage, !0)); });
     // hava ortamı: fırtınada yağmur ve rüzgâr, gecede cırcır ve baykuş, kışta uğuldayan rüzgâr; müziğin altında, kısık
     {
-      let ok = { firtina: "ortam_firtina", gece: "ortam_gece", kis: "ortam_kis" }[e.kizilay ? "" : e.hava];
+      let hr = e.harita ?? e.id,
+        ok = { firtina: "ortam_firtina", gece: "ortam_gece", kis: "ortam_kis" }[e.kizilay ? "" : e.hava] ?? BOLGE_ORTAM[hr];
       if (ok && this.cache.audio.exists(ok) && !Ee.muted) {
         let os = this.sound.add(ok, { loop: !0, volume: 0 });
         (os.play(), yt(os, Ee.sfx * 0.45, 2500));
@@ -24961,6 +24985,7 @@ class Rs extends Phaser.Scene {
     a.spellCd[e] = i.cooldown * (1 - tac("buyu") * 0.06) * (1 - 0.2 * emanetGuc("iskar_asasi")) * (a.carp?.bekleme ?? 1);
     if (ust) (this.fx.ring(t, s, (i.radius ?? 120) * 1.1, 16766080, 700, 12), this.fx.flash(t, s - 60, 16770720, 300, 600), this.events.emit("toast", m("ust." + a.def.id)));
     Ie("ses_kahraman_" + a.def.id + "_buyu" + (Jt === "en" ? "_en" : ""), null, { volume: 0.95, minGapMs: 1500, maxLive: 1, detune: 0 });
+    a.def.id !== "aldric" && V("ses_kahraman_" + a.def.id + "_yetenek", { volume: 0.7, minGapMs: 1500, maxLive: 1 });
     // büyüyü kahraman yapar: büyünün yapıldığı yöne döner ve yetenek animasyonunu oynatır
     {
       let yk = "kahraman_" + a.def.id + "_yetenek";
@@ -25960,6 +25985,7 @@ class Os extends Phaser.Scene {
     this.updateTutMarker();
   }
   toast(e) {
+    /yetmiyor|yetmez|yeterli .* yok|yetersiz|not enough/i.test(e) && V("yetersiz", { volume: 0.7 });
     this.toastC?.destroy();
     let t = bildirim(this, O / 2, this.dusKart?.active ? w * 0.36 : 160, e);
     (
@@ -27201,7 +27227,7 @@ class Os extends Phaser.Scene {
   }
   async endSequence(e) {
     // savaş müziği susar; zafer/yenilgi ezgisinden sonra harita müziği usulca gelir
-    (Xs(1600), this.time.delayedCall(6500, () => It("muzik_harita")));
+    (Xs(1600), this.time.delayedCall(6500, () => It(e.stageId === 32 && e.victory ? "muzik_final" : "muzik_harita")));
     if (e.victory) this.time.delayedCall(2200, () => Ie("ses_kahraman_" + (this.b.heroId ?? P().hero) + "_zafer" + (Jt === "en" ? "_en" : ""), null, { volume: 1, maxLive: 1, detune: 0 }));
     ((reklamKayit().savas = (reklamKayit().savas ?? 0) + 1), j());
     if (this.b.stage.sonsuz) return this.sonsuzSon(e);
@@ -27294,6 +27320,7 @@ class Os extends Phaser.Scene {
       if (f && f.post.length) {
         let son = null;
         if (this.b.stage.id === 32) {
+          It("muzik_final");
           await new Promise((tamam) => sayfaIste(this, ["son_sahne"], tamam));
           if (this.textures.exists("son_sahne")) {
             son = this.add.image(O / 2, w / 2, "son_sahne").setDepth(-1).setAlpha(0);

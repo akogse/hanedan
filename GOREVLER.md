@@ -299,6 +299,7 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- BİTTİ N107 (çalışan 17.12, ekran kaydı HARİÇ): 20 ses işlendi ve bağlandı (ortam_kiyi için kıyı haritası yok; bağlanmadı). Tablo ve eksikler: notlar/inceleme/N107/anlar.md. İki soru: kahraman yetenek sesleri büyü anında çalıyor, doğru mu? muhur/upgrade ayrıştırması ne kadar ileri gitsin?
 - DURUM T13 (çalışan): geçit TR/EN 844x390 ve 1180x820'de koşuldu; harita sağ sütun kenar payı ve başarım kart başlıkları düzeltildi (ikisi de sıfır). Geçit aracı iPad boyunda ekran görüntüsünü yanlış hizalıyordu, düzeltildi.
 - DURUM N105 (çalışan, gece 3. adım): tüm yazı taban boyu 39 (sabit boylu 69 çağrı dahil). Geçit TR/EN 932x430 sıfır. Güncel sayılar notlar/inceleme/yazi_dokumu.md (ölçek küçültmesiyle 39 altında kalanlar sürüyor). yaziRol yardımcısı yapılmadı. BİTMEDİ.
 - BULGU (çalışan 17.12): haberci balonu Aldric'in yüzünü kapatıyordu | zafer ekranı, geniş | notlar/inceleme/bulgular/zafer_girisi_kareler.png (düzeltildi). Tam tur raporu: notlar/inceleme/tam_tur.md
