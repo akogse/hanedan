@@ -1,5 +1,1 @@
-19:48 | inceleyen: N105 oyun geneli yazı sistemi | sıradaki: N101–N105
-17.12 19:40 | bitti: N104 + N103(b), glTexture çökmesi düzeltildi (hata-duzeltme) | sıradaki: N104-EK giriş ödülü anı, N105
-17.12 19:43 | bitti: N104-EK giriş ödülü anı (hata-duzeltme) | sıradaki: N105 yazı sistemi, tam tur bulguları
-17.12 19:52 | DURUM: N105 1. adım itildi (yazı dökümü tabanı); tam tur EN koşuyor | sıradaki: yaziRol ve küçük yazılar, tur bulguları
-17.12 20:06 | DURUM: N105 2. adım itildi (39 altı yazı 456→252, geçit TR/EN sıfır) | sıradaki: tam tur bulguları, yaziRol
+20:12 | inceleyen: N106 ses envanteri (hızlı) | sıradaki: N106 → N101–N105
