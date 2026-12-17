@@ -1,1 +1,2 @@
 19:48 | inceleyen: N105 oyun geneli yazı sistemi | sıradaki: N101–N105
+17.12 19:40 | bitti: N104 + N103(b), glTexture çökmesi düzeltildi (hata-duzeltme) | sıradaki: N104-EK giriş ödülü anı, N105
