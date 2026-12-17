@@ -3,3 +3,4 @@
 17.12 20:12 | ses promptları (122–131) görüldü, dosyalar gelince bağlanacak; WebKit turu 28/32
 17.12 20:21 | bitti: 3 tam tur (32/32, hata 0), zaferde yuzu kapatan balon duzeltildi | sıradaki: N105
 17.12 20:23 | bitti: EN başarım taşması; geçit zafer TR/EN 0 | sıradaki: N105
+17.12 20:33 | bitti: N105 yazı tabanı 39, geçit TR/EN sıfır | sıradaki: küçültülen yazılar, diğer ekran oranları
