@@ -303,6 +303,7 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- DURUM N110 (çalışan): kapsam %43 dolu (463/1078), bulgulu 4. T4/T5/T6/T9 (ek_denetim.py), T12 (hz_denetimi.py: 30/60/120 Hz düşman yolu farkı %0,1, tek bölüm), T13 (667x375, 1180x820, 1000x430 sıfır) eklendi. Açık bulgu: rün sekmesi yuvaları 32 px, emanet sekmesinde üst üste iki hedef, düşman kartı/konuşma açılışında ses yok.
 - BULGU (çalışan): giriş kahraman kartlarında süs ayracı unvanın üstünden geçiyordu, açıklama iç çerçeveye değiyordu. Düzeltildi. Açılış, Bilgi, kimlik, krallık adı, kahraman seçimi TR/EN kapı kurallarıyla tarandı: sıfır.
 - DURUM N98 (çalışan): kapı artık 44 ekran/durum × TR/EN (932x430) ve 'kesik yazı' kuralıyla sıfır bulgu. 844x390 tam turu da sıfır. Sonradan eklendi ve sıfır: perde kartı, üç mini oyun, emanet töreni. Kapıda olmayan: açılış/giriş sahneleri.
 - BULGU (çalışan): dal kulesi bilgi kartında açıklama '…' ile kesiliyordu; sonsuz sonucunda dalga sayısı kurdeleye biniyordu. Düzeltildi. Kapıya dolu çanta, kışla/dal kartı, konuşma, sonsuz sonucu eklendi.
