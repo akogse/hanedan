@@ -1,4 +1,4 @@
-# N101: T1–T22 × ekran/durum kapsam tablosu. Boş hücre ("—") = denetlenmedi = geçit geçmedi.
+# N101: T1–T30 × ekran/durum kapsam tablosu. Boş hücre ("—") = denetlenmedi = geçit geçmedi.
 # G = kalite_gecidi (durağan), K = kare_izci (pencere açılışı), D = dogrusal (oyun boyunca sürekli izleme + konsol). Kullanım: python araclar/kapsam.py
 import os
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -18,7 +18,7 @@ bos = 0
 for e in POP + SAVAS + YOK:
     h = [huc(e, t) for t in T]; bos += h.count('—'); o.append(f'| {e} | ' + ' | '.join(h) + ' |')
 o.insert(4, f'Boş hücre: {bos} / {len(POP + SAVAS + YOK) * 22}. GEÇİT GEÇMEDİ.')
-o += ['', '## T11–T22 durumu (ekran bağımsız)', '', '| sınıf | durum |', '|---|---|',
+o += ['', '## T11–T30 durumu (ekran bağımsız)', '', '| sınıf | durum |', '|---|---|',
       '| T11 cihaz yakınlığı | WebKit kurulu, TR tam tur koşuyor. Android benzeticisi YOK: SDK kurulumu ve lisans kabulü kullanıcıya bağlı |',
       '| T12 kare hızı | denetlenmedi |', '| T13 ekran çeşitliliği | yalnız 932x430; diğer oranlar bekliyor |',
       '| T14 kesintiler | arka plana alınca savaş duraklıyor (düzeltildi, Chromium). Arama/sistem öldürmesi: cihaz gerekir |',
@@ -26,6 +26,7 @@ o += ['', '## T11–T22 durumu (ekran bağımsız)', '', '| sınıf | durum |', 
       '| T17 kayıt/sürüm | saat geri alma istismarı kapatıldı. İleri alma sunucusuz engellenemez. Eski derleme kayıtları denetlenmedi |',
       '| T18 ağ/para | Geri Yükle ve UMP/ATT kodu var; gerçek reklam/mağaza kullanıcıya bağlı |', '| T19 uzun oturum | denetlenmedi |',
       '| T20 mağaza uyumu | PrivacyInfo.xcprivacy depoda yok (denetlenecek); Android hedef API: android klasörü henüz yok |',
-      '| T21 yerel ayar | İngilizce tekil/çoğul düzeltildi. Sayı biçimi denetlenmedi |', '| T22 ekonomi | denetlenmedi |']
+      '| T21 yerel ayar | İngilizce tekil/çoğul düzeltildi. Sayı biçimi denetlenmedi |', '| T22 ekonomi | denetlenmedi |',
+      '| T23 sanat tutarlılığı | denetlenmedi |', '| T24 derinlik/sıralama | denetlenmedi |', '| T25 oyun mantığı | denetlenmedi |', '| T26 metin–mantık | KISMEN: takviye sayıları (+150 altın, +5 can), mağaza paket içerikleri ve bonus yüzdeleri (TL ve USD) kodla tutuyor. Kule/kahraman yetenek metinleri ölçülmedi |', '| T27 ses–görüntü | denetlenmedi (kulakla dinleme yok) |', '| T28 animasyon | denetlenmedi |', '| T29 hukuk/lisans | ses lisansı kaydı notlar/ticari_sesler.txt; yazı tipi, marka adı, gizlilik metni uyumu denetlenmedi |', '| T30 yayın sonrası | KULLANICI KARARI: notlar/inceleme/T30_secenekler.md |']
 open(os.path.join(KOK, 'notlar', 'inceleme', 'kapsam.md'), 'w', encoding='utf-8').write('\n'.join(o) + '\n')
 print(bos)

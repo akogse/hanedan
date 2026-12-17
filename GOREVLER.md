@@ -299,6 +299,7 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- DURUM N103a (çalışan): T23–T30 kapsam tablosuna eklendi; T26 kısmen denetlendi (takviye + mağaza tutuyor); T30 seçenekleri notlar/inceleme/T30_secenekler.md (kullanıcı kararı). T20: PrivacyInfo.xcprivacy depoda yok; AdMob eklentisi kurulu, derlemede SDK bildiriminin yeterli olup olmadığı App Store yüklemesinde doğrulanmalı.
 - BİTTİ N107 (çalışan 17.12, ekran kaydı HARİÇ): 20 ses işlendi ve bağlandı (ortam_kiyi için kıyı haritası yok; bağlanmadı). Tablo ve eksikler: notlar/inceleme/N107/anlar.md. İki soru: kahraman yetenek sesleri büyü anında çalıyor, doğru mu? muhur/upgrade ayrıştırması ne kadar ileri gitsin?
 - DURUM T13 (çalışan): geçit TR/EN 844x390 ve 1180x820'de koşuldu; harita sağ sütun kenar payı ve başarım kart başlıkları düzeltildi (ikisi de sıfır). Geçit aracı iPad boyunda ekran görüntüsünü yanlış hizalıyordu, düzeltildi.
 - DURUM N105 (çalışan, gece 3. adım): tüm yazı taban boyu 39 (sabit boylu 69 çağrı dahil). Geçit TR/EN 932x430 sıfır. Güncel sayılar notlar/inceleme/yazi_dokumu.md (ölçek küçültmesiyle 39 altında kalanlar sürüyor). yaziRol yardımcısı yapılmadı. BİTMEDİ.

@@ -40,7 +40,7 @@ Boş hücre: 612 / 726. GEÇİT GEÇMEDİ.
 | onay_pencereleri | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | reklam_pencereleri | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
-## T11–T22 durumu (ekran bağımsız)
+## T11–T30 durumu (ekran bağımsız)
 
 | sınıf | durum |
 |---|---|
@@ -56,3 +56,11 @@ Boş hücre: 612 / 726. GEÇİT GEÇMEDİ.
 | T20 mağaza uyumu | PrivacyInfo.xcprivacy depoda yok (denetlenecek); Android hedef API: android klasörü henüz yok |
 | T21 yerel ayar | İngilizce tekil/çoğul düzeltildi. Sayı biçimi denetlenmedi |
 | T22 ekonomi | denetlenmedi |
+| T23 sanat tutarlılığı | denetlenmedi |
+| T24 derinlik/sıralama | denetlenmedi |
+| T25 oyun mantığı | denetlenmedi |
+| T26 metin–mantık | KISMEN: takviye sayıları (+150 altın, +5 can), mağaza paket içerikleri ve bonus yüzdeleri (TL ve USD) kodla tutuyor. Kule/kahraman yetenek metinleri ölçülmedi |
+| T27 ses–görüntü | denetlenmedi (kulakla dinleme yok) |
+| T28 animasyon | denetlenmedi |
+| T29 hukuk/lisans | ses lisansı kaydı notlar/ticari_sesler.txt; yazı tipi, marka adı, gizlilik metni uyumu denetlenmedi |
+| T30 yayın sonrası | KULLANICI KARARI: notlar/inceleme/T30_secenekler.md |
