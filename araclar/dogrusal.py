@@ -1,6 +1,7 @@
 # N99: sıfır kayıtla 1→32 doğrusal oyun; her kart/pencere/öğretici adımında görüntü ve eksik doku (__MISSING) denetimi.
 # Kullanım: python araclar/dogrusal.py [chromium|webkit] [tr|en] [ilk-son]
-import os, sys, threading, functools, http.server, socketserver, json
+import os, sys, threading, functools, http.server, socketserver, json, base64
+import numpy as np, cv2
 from playwright.sync_api import sync_playwright
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -13,6 +14,46 @@ class Sessiz(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 class Sunucu(socketserver.ThreadingMixIn, socketserver.TCPServer):
     daemon_threads = True
+
+# H0/N101: oyun boyunca her karede arayüz nesneleri izlenir (titreme, sıçrama, geçişsiz belirme, 100 ms üstü donma)
+IZLE = r"""(() => {
+  window.__olay = []; const iz = new Map(), ids = new WeakMap(); let say = 0, once = 0, kare = 0;
+  const ek = (tur, ad, ek2) => { if (window.__olay.length < 400) window.__olay.push([tur, ad, ek2]); };
+  const f = (t) => {
+    requestAnimationFrame(f);
+    const g = window.__game; if (!g?.scene) return; kare++;
+    if (once && t - once > 100) ek('donma', g.scene.getScenes(true).map((x) => x.scene.key).join('+'), Math.round(t - once));
+    once = t;
+    const gor = new Set();
+    for (const sc of g.scene.getScenes(true)) {
+      if (!['Hud', 'Map', 'Intro', 'Opening'].includes(sc.scene.key)) continue;
+      const gez = (o, a, d) => {
+        if (!o.visible) return; const al = a * (o.alpha ?? 1); if (al < 0.05) return;
+        const anahtar = o.texture?.key ?? '';
+        if (o.getWorldTransformMatrix && o.type !== 'Zone' && o.type !== 'Arc' && !/duman|parcacik|kivilcim|yaprak|kar_/.test(anahtar)) {
+          let id = ids.get(o); if (!id) ids.set(o, (id = ++say));
+          gor.add(id);
+          const m = o.getWorldTransformMatrix(), w = (o.width || 0) * Math.hypot(m.a, m.b);
+          const ad = sc.scene.key + ' ' + o.type + ' ' + (o.type === 'Text' ? String(o.text).slice(0, 20) : anahtar);
+          let z = iz.get(id);
+          if (!z) { iz.set(id, (z = { s: [], ad, w, al })); if (w > 300 && al > 0.9 && d < 2 && kare > 5) ek('ani_belirme', ad, Math.round(w)); }
+          z.s.push([m.tx, m.ty, w, kare]); if (z.s.length > 8) z.s.shift(); z.w = w; z.al = al;
+          if (z.s.length === 8) for (let e = 0; e < (o.type === 'Text' ? 2 : 3); e++) {  // sayaç yazısının eni değişir: kusur değil
+            const v = z.s.map((q) => q[e]), fark = v.slice(1).map((x, i) => x - v[i]);
+            const isaret = fark.filter((x) => Math.abs(x) > 1).map(Math.sign);
+            const don = isaret.slice(1).filter((x, i) => x !== isaret[i]).length;
+            if (don >= 3 && !z['t' + e]) { z['t' + e] = 1; ek('titreme', ad, 'xyw'[e] + ':' + Math.round(Math.max(...v) - Math.min(...v))); }
+            if (Math.abs(fark[3]) > 12 && Math.abs(fark[2]) < 0.5 && Math.abs(fark[4]) < 0.5 && !z['s' + e]) { z['s' + e] = 1; ek('sicrama', ad, 'xyw'[e] + ':' + Math.round(fark[3])); }
+          }
+        }
+        if (o.type === 'Container') o.list.forEach((c) => gez(c, al, d + 1));
+      };
+      sc.children.list.forEach((o) => gez(o, 1, 0));
+    }
+    for (const [id, z] of iz) if (!gor.has(id)) { if (z.w > 300 && z.al > 0.9 && g.scene.isActive(z.ad.split(' ')[0])) ek('ani_kaybolma', z.ad, Math.round(z.w)); iz.delete(id); }
+  };
+  requestAnimationFrame(f);
+})()"""
 
 # bir adım: açık kart/öğretici varsa adını döndürür; yoksa savaşı ilerletir
 ADIM = r"""() => {
@@ -49,6 +90,23 @@ def main():
         br = getattr(p, MOTOR).launch(headless=True, **({'channel': 'chrome', 'args': ['--ignore-gpu-blocklist']} if MOTOR == 'chromium' else {}))
         ctx = br.new_context(viewport={'width': 932, 'height': 430}, device_scale_factor=3, service_workers='block'); pg = ctx.new_page()
         pg.on('pageerror', lambda e: hata.append(str(e)[:200]))
+        konsol = []  # T10
+        pg.on('console', lambda m: m.type in ('error', 'warning') and konsol.append(m.type + ': ' + m.text[:200]))
+        pg.on('response', lambda r: r.status >= 400 and konsol.append(f'{r.status} {r.url[-60:]}'))
+        pg.add_init_script(IZLE)
+        # T1/T3: boş (tek renk) kare — yalnız Chromium ekran yayını
+        bos = []
+        if MOTOR == 'chromium':
+            cdp = ctx.new_cdp_session(pg)
+            def kare(k):
+                g = cv2.imdecode(np.frombuffer(base64.b64decode(k['data']), np.uint8), cv2.IMREAD_GRAYSCALE)
+                if g.std() < 5:
+                    ad = f'bos_{len(bos):03d}.jpg'; bos.append([round(float(g.mean())), ad])
+                    if len(bos) <= 40: open(os.path.join(CIKTI, ad), 'wb').write(base64.b64decode(k['data']))
+                try: cdp.send('Page.screencastFrameAck', {'sessionId': k['sessionId']})
+                except Exception: pass
+            cdp.on('Page.screencastFrame', kare)
+            cdp.send('Page.startScreencast', {'format': 'jpeg', 'quality': 40, 'maxWidth': 466, 'maxHeight': 215})
         pg.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.clear();localStorage.setItem('hk-dil','%s')}" % DIL)
         pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/index.html')
         pg.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=120000)
@@ -81,8 +139,10 @@ def main():
                     pg.evaluate(KAPAT)
             eksik = sorted({k for k in pg.evaluate("()=>window.__eksikDoku||[]") if not (len(k) == 36 and k.count("-") == 4)})  # UUID: yükleyicinin geçici anahtarı
             panel = pg.evaluate("()=>(document.body.innerText.match(/HATA #\\d+[^\\n]*/g)||[]).slice(0,2)")
-            rapor.append({'bolum': sid, 'kart': kartlar, 'eksik': eksik, 'hata': hata[:3] + panel})
-            print(sid, 'kart', len(kartlar), 'eksik', eksik[:6], (hata[:2] + panel) or '', flush=True); hata.clear()
+            olay = pg.evaluate("()=>window.__olay.splice(0)")
+            rapor.append({'bolum': sid, 'kart': kartlar, 'eksik': eksik, 'hata': hata[:3] + panel, 'olay': olay, 'konsol': sorted(set(konsol))[:20], 'bos_kare': bos[:]})
+            konsol.clear(); bos.clear() if len(bos) > 40 else None
+            print(sid, 'kart', len(kartlar), 'eksik', eksik[:6], 'olay', len(olay), 'konsol', len(rapor[-1]['konsol']), 'bos', len(rapor[-1]['bos_kare']), (hata[:2] + panel) or '', flush=True); hata.clear()
             json.dump(rapor, open(os.path.join(CIKTI, 'rapor.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         br.close()
     srv.shutdown()

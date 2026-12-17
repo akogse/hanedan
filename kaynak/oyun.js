@@ -11866,6 +11866,29 @@ function $a(e, t, s, a, i, r) {
   }
   return n;
 }
+// N101/T3: pencere, karartma ve öğretici kutusu tek karede belirip yok olmaz — kısa solma ile gelir ve gider.
+// Silinen nesne hemen dokunulmaz olur; oyun mantığı beklemez.
+function solarakSil(sc, list, ms = 140) {
+  let kapat = (o) => (o.input && o.disableInteractive(), o.list?.forEach(kapat));
+  for (let o of list) {
+    if (!o?.active) continue;
+    if (!o.setAlpha || !sc.sys.isActive()) {
+      o.destroy();
+      continue;
+    }
+    kapat(o);
+    sc.tweens.killTweensOf(o);
+    sc.tweens.add({ targets: o, alpha: 0, duration: ms, ease: "Sine.In", onComplete: () => o.destroy() });
+  }
+}
+function belir(sc, list, ms = 140) {
+  for (let o of list) {
+    // kendi giriş hareketi olan (saydamlığı ayarlanmış ya da tween'li) nesneye dokunulmaz
+    if (!o?.setAlpha || o.alpha < 1 || sc.tweens.getTweensOf(o).length) continue;
+    o.setAlpha(0);
+    sc.tweens.add({ targets: o, alpha: 1, duration: ms, ease: "Sine.Out" });
+  }
+}
 function Tt(e, t = 0.55, s) {
   let a = e.add.rectangle(-1500, -800, 6000, 3000, 854535, t).setOrigin(0).setInteractive();
   if (s) a.on("pointerup", s);
@@ -17240,7 +17263,7 @@ class _s extends Phaser.Scene {
     for (let o of par) o._sk = sk * k;
   }
   closeModal() {
-    for (let e of this.modal) e.destroy();
+    solarakSil(this, this.modal);
     this.modal = [];
     for (let o of this.gizliArayuz ?? []) o.active && o.setVisible(!0);
     this.gizliArayuz = [];
@@ -21316,7 +21339,8 @@ class Ms {
     }),
       this.view.add([r, n]),
       this.view.add(e.add.ellipse(0, 2, 70, 20, 0, 0.3)),
-      (this.marker = e.add.container(0, -238)));
+      (this.ust = Math.round((xt["kahraman_" + t.id]?.h ?? 150) * Ts + 16)),
+      (this.marker = e.add.container(0, -this.ust - 30)));
     let o = e.add.graphics();
     if (M("ikon_tac")) this.marker.add(wt(C(e, 0, -2, "ikon_tac", 1), 46));
     else (o.fillStyle(1840142, 0.9),
@@ -21347,7 +21371,7 @@ class Ms {
       o.fillCircle(-7, 6, 1.8),
       o.fillCircle(7, 6, 1.8),
       this.marker.add(o),
-      e.tweens.add({ targets: this.marker, y: -248, yoyo: !0, repeat: -1, duration: 900, ease: "Sine.InOut" }));
+      e.tweens.add({ targets: this.marker, y: -this.ust - 40, yoyo: !0, repeat: -1, duration: 900, ease: "Sine.InOut" }));
     let l = "kahraman_" + t.id + "_yuru";
     if (Q(l)) {
       if (((this.walkAnim = l), (this.img = Ft(e, l, "kahraman_" + t.id, Ts)), Q("kahraman_" + t.id + "_saldiri")))
@@ -25241,7 +25265,7 @@ class Rs extends Phaser.Scene {
     for (let s of this.allFighters()) {
       let a = s === this.hero;
       if (!a && s.hp >= s.maxHp) continue;
-      t(s.x, s.y - (a ? 206 : 96), a ? 90 : 44, s.hp / s.maxHp, a ? 4441904 : 5612102, 0, s, a ? "kahraman" : "asker");
+      t(s.x, s.y - (a ? (s.ust ?? 148) : 96), a ? 90 : 44, s.hp / s.maxHp, a ? 4441904 : 5612102, 0, s, a ? "kahraman" : "asker");
     }
     for (let k = this.barN; k < this.barHavuz.length; k++) this.barHavuz[k].setVisible(!1);
   }
@@ -26431,11 +26455,12 @@ class Os extends Phaser.Scene {
       }
       if (Ve > 0) perde.add(this.b.add.rectangle(-4000, -4000, 2e4, 4000 + cam.getWorldPoint(0, Ve * q).y, 854535, KR).setOrigin(0));
       let a = (i) => {
-        for (let r of s) r.destroy();
-        (perde.destroy(), gizli(), (this.modalOpen = !1), this.pencereSay--, this.b.setPaused(!1), t(i));
+        solarakSil(this, s);
+        (solarakSil(this.b, [perde]), gizli(), (this.modalOpen = !1), this.pencereSay--, this.b.setPaused(!1), t(i));
       };
       (s.push(Tt(this, KR).setDepth(400)), s.push(...e(a)));
       for (let r of s.slice(1)) if (r.setDepth && r.depth < 401) r.setDepth(401);
+      (belir(this, s), belir(this.b, [perde]));
     });
   }
   dialogue(e0) {
@@ -26800,8 +26825,7 @@ class Os extends Phaser.Scene {
   }
   endTut() {
     if (!this.tut) return;
-    (this.tut.box?.destroy(),
-      this.tut.marker?.destroy(),
+    (solarakSil(this, [this.tut.box, this.tut.marker]),
       (this.tut = null),
       (P().tutorialDone.basics = !0),
       this.time.delayedCall(600, () => this.showHeroHint()),
