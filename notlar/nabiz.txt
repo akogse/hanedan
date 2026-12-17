@@ -1,3 +1,1 @@
-21:25 | inceleyen: N107 yeni 20 ses bağlanacak | sıradaki: N107 + N101–N105
-17.12 21:18 | bitti: N107 (20 ses bağlı, ekran kaydı hariç) | sıradaki: N105
-17.12 21:19 | bitti: N103a kapsam + T30 seçenekleri, T26 kısmi | sıradaki: açık maddeler
+21:30 | inceleyen: N108 EN kahraman sesleri (19/24) | sıradaki: N107–N108 + N101–N105
