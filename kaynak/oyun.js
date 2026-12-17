@@ -7483,6 +7483,11 @@ function js(e) {
   let t = [e, ...[2, 3, 4, 5].map((n) => (e.endsWith("_en") ? e.slice(0, -3) + "_" + n + "_en" : e + "_" + n))].filter((s) => s in tt && !!ke?.cache.audio.exists(s));
   return ((Qt[e] = t), t);
 }
+// satın alma ve ödül toplama: uçuş sesi ve ardından sayaç tıkları (N109)
+function odulSesi(sc) {
+  V("odul_ucus", { volume: 0.8 });
+  for (let g of [350, 440, 530]) sc?.time?.delayedCall(g, () => V("sayac_tik", { volume: 0.45 }));
+}
 function Ie(e, t, s = {}) {
   if (Wa(e)) V(e, s);
   else if (t) V(t, s);
@@ -15096,7 +15101,7 @@ function basarimGoster() {
     if (!c.active) return void sp.destroy();
     (sp.setDisplaySize(W - 20, H - 16).setBlendMode(Phaser.BlendModes.ADD), c.add(sp), sp.once("animationcomplete", () => sp.destroy()));
   }));
-  (V("yildiz", { volume: 0.9, anahtar: "yildiz_3" }), e.time.delayedCall(260, () => V("upgrade", { volume: 0.6 })));
+  (V("yildiz", { volume: 0.9, anahtar: "yildiz_3" }), e.time.delayedCall(260, () => V("odul_ucus", { volume: 0.7 })));
   // sonuç ekranında panelin tacını örtmesin: ekranın en üstüne iner
   (e.tweens.add({ targets: c, y: HY, duration: 520, ease: "Back.Out" }),
     e.tweens.add({ targets: ik, scale: s0, delay: 300, duration: 420, ease: "Back.Out" }),
@@ -15958,7 +15963,7 @@ class _s extends Phaser.Scene {
             h.add(
               F(this, 420, 0, 400, 108, m("tac.yukselt", { n: l + 1 + (Ue() === "tr" ? " yıldız" : " stars") }), () => {
                 if (tacPuan() - tacHarcanan() < l + 1) return (V("yetersiz"), this.toast(m("tac.yetersiz")));
-                ((P().tac = { ...(P().tac ?? {}), [r]: l + 1 }), j(), V("altin"), d());
+                ((P().tac = { ...(P().tac ?? {}), [r]: l + 1 }), j(), odulSesi(this), d());
               }, "gold", { size: 34 }),
             );
           else h.add(this.add.text(440, 0, m("tac.maks"), z(32, "#f2d98a", "900")).setOrigin(0.5));
@@ -15971,7 +15976,7 @@ class _s extends Phaser.Scene {
               let t = P(),
                 bd = t.tacSifir ? ELMAS.tacSifir : 0;
               if ((t.diamonds ?? 0) < bd) return void (V("ui_tik"), this.toast(m("emanet.elmasYok", { n: bd - (t.diamonds ?? 0) })));
-              ((t.diamonds -= bd), (t.tacSifir = (t.tacSifir ?? 0) + 1), (t.tac = {}), j(), V("upgrade", { volume: 0.6 }), this.plakaYenile?.(), d());
+              ((t.diamonds -= bd), (t.tacSifir = (t.tacSifir ?? 0) + 1), (t.tac = {}), j(), odulSesi(this), this.plakaYenile?.(), d());
             }, "stone", { icon: P().tacSifir ? "ikon_elmas" : null, size: 26 }),
           );
         n.add(yd(this, VW.right - Be - 110, 104, 50, "✕", () => this.closeModal()));
@@ -16736,7 +16741,7 @@ class _s extends Phaser.Scene {
           },
         }),
         this.time.delayedCall(70 * n.length + 150, () => {
-          (this.tweens.add({ targets: r, scale: r.taban ?? 1, duration: 420, ease: "Back.Out" }), V("muhur"));
+          (this.tweens.add({ targets: r, scale: r.taban ?? 1, duration: 420, ease: "Back.Out" }), Ie("kilit_acilis", "muhur"));
           let d = this.add.particles(a.mapPos.x, a.mapPos.y + 20, "parcacik", {
             speed: { min: 60, max: 180 },
             angle: { min: 180, max: 360 },
@@ -16775,7 +16780,7 @@ class _s extends Phaser.Scene {
         if (o.tk) ((t.tkStok ??= {})[o.tk] = (t.tkStok[o.tk] ?? 0) + k);
         else if (o.diamonds) t.diamonds = (t.diamonds ?? 0) + o.diamonds * k;
         else t.treasure = (t.treasure ?? 0) + o.treasure * k;
-        ((tk.gun += 1), (tk.son = gunTarih()), j(), V("muhur"), istat("takvim"));
+        ((tk.gun += 1), (tk.son = gunTarih()), j(), V("click", { volume: 0.7 }), istat("takvim"));
         this.takvimAn(kap, x0 + bugun * (KW + ARA), -30, o, k, once);
       };
     kap.add(pe(this, 0, 0, PW, PH, m("takvim.baslik")));
@@ -16852,7 +16857,7 @@ class _s extends Phaser.Scene {
           yazi.setText(String(once[birim]));
           this.tweens.add({ targets: s0, v: son, duration: 600, ease: "Cubic.Out", onUpdate: () => yazi.active && yazi.setText(String(Math.round(s0.v))) });
           this.tweens.add({ targets: yazi, scale: olcek * 1.25, duration: 150, yoyo: !0, repeat: 1 });
-          V("altin", { volume: 0.8 });
+          V("sayac_tik", { volume: 0.6 });
         }
       },
       perde = this.add.zone(T / 2, w / 2, T * 2, w * 2).setInteractive().setDepth(300);
@@ -16860,6 +16865,7 @@ class _s extends Phaser.Scene {
     bekle(250, () => perde.on("pointerup", bitir));
     let damga = muhur(this, x, y, 52);
     (kap.add(damga), damga.setScale(2.4).setAlpha(0));
+    bekle(320, () => odulSesi(this)); // ödül uçuşu + sayaç (N109)
     this.tweens.add({ targets: damga, scale: 1, alpha: 1, duration: 260, ease: "Quad.In", onComplete: () => kap.active && Ie("muhur_basma", "muhur") });
     if (k > 1) {
       bekle(300, () => {
@@ -17010,7 +17016,7 @@ class _s extends Phaser.Scene {
       wt(C(this, gx, 146, ik, 1), 46).setDepth(61.1);
       if (g > once) {
         let o = { v: once };
-        this.tweens.add({ targets: o, v: g, delay: 900, duration: 1400, ease: "Cubic.Out", onUpdate: () => gy.setText(m("guc.kisa", { n: Math.round(o.v).toLocaleString(Ue()) })), onComplete: () => (V("muhur", { volume: 0.5 }), this.tweens.add({ targets: gy, scale: 1.12, yoyo: !0, duration: 160 })) });
+        this.tweens.add({ targets: o, v: g, delay: 900, duration: 1400, ease: "Cubic.Out", onUpdate: () => gy.setText(m("guc.kisa", { n: Math.round(o.v).toLocaleString(Ue()) })), onComplete: () => (Ie("seviye_atlama", "muhur", { volume: 0.6 }), this.tweens.add({ targets: gy, scale: 1.12, yoyo: !0, duration: 160 })) });
       }
       e.sonGuc !== g && ((e.sonGuc = g), j());
       let zn = this.add.zone(gx - 40 + lw / 2, 150, Math.max(lw, 110), 110).setInteractive({ useHandCursor: !0 }).setDepth(62);
@@ -17123,7 +17129,7 @@ class _s extends Phaser.Scene {
       yazi = hp && this.children.list.find((o) => o.type === "Text" && Math.abs(o.x - (hp.x - hp.w / 2 + hp.w * 0.61)) < 4 && Math.abs(o.y - 71) < 4),
       t = P(),
       bas = (hzn ? t.treasure : t.diamonds) - el;
-    (V(buyuk ? "upgrade" : "altin", { volume: 0.9 }), buyuk && this.cameras.main.shake(180, 0.005));
+    (odulSesi(this), buyuk && this.cameras.main.shake(180, 0.005));
     if (buyuk && M("buyuk_sandik")) {
       // her 10. sandık: büyük sandık ekranın ortasında açılır
       let bs = wt(C(this, T / 2, w / 2 - 20, "buyuk_sandik", 1), 300).setDepth(68),
@@ -17511,7 +17517,7 @@ class _s extends Phaser.Scene {
         c.add(this.add.text(0, KH / 2 + 74, m("secim.bonus", { b: bonusYazi(YER_BONUS[h]) }), { ...z(24, "#f2d98a", "800"), align: "center" }).setOrigin(0.5));
         c.add(
           F(this, 0, KH / 2 + 146, 260, 80, m("secim.savun"), () => {
-            ((P().secim ??= {})[e.id] = h), j(), V("muhur"), seferKur(), this.closeModal();
+            ((P().secim ??= {})[e.id] = h), j(), Ie("kilit_acilis", "muhur"), seferKur(), this.closeModal();
             this.time.delayedCall(60, () => this.scene.restart({ secimAc: e.id }));
           }, "gold", { size: 30 }),
         );
@@ -18143,7 +18149,7 @@ class _s extends Phaser.Scene {
             ic.add(this.add.text(tx + 30, yy, ozYazi(o.t, o.v), z(24, "#cfe2ff", "800")));
               if (M("ikon_yildiz")) ic.add(this.add.image(tx + 12, yy + 15, "ikon_yildiz").setDisplaySize(22, 22));
             let yb = this.add.text(tx + 380, yy, m("gan.yenile") + " · " + ganimetOzBedel(g, !0), z(22, "#9fd0ff", "800")).setInteractive({ useHandCursor: !0 });
-            (yb.on("pointerup", () => (ganimetOzYenile(g, i) ? (V("muhur"), this.plakaYenile?.(), ciz()) : this.toast(m("emanet.elmasYok", { n: ganimetOzBedel(g, !0) - (P().diamonds ?? 0) })))), ic.add(yb));
+            (yb.on("pointerup", () => (ganimetOzYenile(g, i) ? (odulSesi(this), this.plakaYenile?.(), ciz()) : this.toast(m("emanet.elmasYok", { n: ganimetOzBedel(g, !0) - (P().diamonds ?? 0) })))), ic.add(yb));
           });
           // mağaza kuralı: elmasla (dolaylı olarak parayla) yapılan rastgele yenilemenin olasılıkları oyuncuya gösterilir
           if (g.oz.length || g.oz.length <= g.q) {
@@ -18162,13 +18168,13 @@ class _s extends Phaser.Scene {
           dug.push([giyik ? m("gan.cikar") : m("gan.giy"), () => (giyik ? ganimetCikar(hero, g.y) : ganimetGiy(hero, g.id), V("ui_tik"), ciz()), giyik ? "stone" : "gold", null]);
           if (bd) {
             let [hz, el] = bedelYaz({ treasure: bd.treasure - bd.toz, diamonds: bd.diamonds });
-            dug.push([m("gan.gelistir") + " · " + hz + (el ? " + " + el : ""), () => (ganimetGelistir(g) ? (V("muhur"), this.plakaYenile?.(), ciz()) : this.toast(m("emanet.hazineYok", { n: Math.max(0, bd.treasure - bd.toz - (P().treasure ?? 0)) }))), "blue", "ikon_yukselt"]);
+            dug.push([m("gan.gelistir") + " · " + hz + (el ? " + " + el : ""), () => (ganimetGelistir(g) ? (odulSesi(this), this.plakaYenile?.(), ciz()) : this.toast(m("emanet.hazineYok", { n: Math.max(0, bd.treasure - bd.toz - (P().treasure ?? 0)) }))), "blue", "ikon_yukselt"]);
           }
-          if (g.oz.length <= g.q) dug.push([m("gan.ozEkle") + " · " + ganimetOzBedel(g, !1), () => (ganimetOzEkle(g) ? (V("muhur"), this.plakaYenile?.(), ciz()) : this.toast(m("emanet.elmasYok", { n: ganimetOzBedel(g, !1) - (P().diamonds ?? 0) }))), "blue", "ikon_elmas"]);
+          if (g.oz.length <= g.q) dug.push([m("gan.ozEkle") + " · " + ganimetOzBedel(g, !1), () => (ganimetOzEkle(g) ? (odulSesi(this), this.plakaYenile?.(), ciz()) : this.toast(m("emanet.elmasYok", { n: ganimetOzBedel(g, !1) - (P().diamonds ?? 0) }))), "blue", "ikon_elmas"]);
           dug.push([g.kilit ? m("gan.kilitAc") : m("gan.kilit"), () => ((g.kilit = !g.kilit), j(), V("ui_tik"), ciz()), "stone", null]);
           if (!g.kilit && !sh) dug.push([m("gan.erit"), () => {
             let d = ganimetErit(g.id);
-            if (d) (V("muhur"), this.toast(m("gan.eritildi", { h: d.treasure, t: d.toz })), (secili = null), this.plakaYenile?.(), ciz());
+            if (d) (odulSesi(this), this.toast(m("gan.eritildi", { h: d.treasure, t: d.toz })), (secili = null), this.plakaYenile?.(), ciz());
           }, "red", null]);
           let DW = (RW - (dug.length - 1) * 16) / dug.length;
           dug.forEach(([ad, f, rk, ik], i) => ic.add(F(this, RX0 + DW / 2 + i * (DW + 16), BYd, DW, 66, ad, f, rk, { size: 22, ...(ik ? { icon: ik } : {}) })));
@@ -18398,7 +18404,7 @@ class _s extends Phaser.Scene {
           ic.add(F(this, LX + 150, -PH / 2 + 540, 320, 80, m("egit.dugme") + " · " + EG, () => {
             if ((sv.treasure ?? 0) < EG) return void (V("ui_tik"), this.toast(m("egit.yok") + " (" + (sv.treasure ?? 0) + ")"));
             let lv0 = Ne(sv.heroXp[h] ?? 0);
-            ((sv.treasure -= EG), (sv.heroXp[h] = (sv.heroXp[h] ?? 0) + 50), j(), V("upgrade", { volume: 0.7 }));
+            ((sv.treasure -= EG), (sv.heroXp[h] = (sv.heroXp[h] ?? 0) + 50), j(), odulSesi(this));
             let lv1 = Ne(sv.heroXp[h]);
             (this.toast(m("egit.oldu", { n: 50 }) + (lv1 > lv0 ? "  ·  " + m("hero.level", { n: lv1 }) + "  ·  " + m("gel.puanGeldi") : "")), this.plakaYenile(), ciz());
           }, "stone", { icon: "ikon_hazine", size: 26 }));
@@ -18407,7 +18413,7 @@ class _s extends Phaser.Scene {
             let bd = YILDIZ_BEDEL[y];
             ic.add(F(this, LX + 150, -PH / 2 + 626, 340, 80, m("gel.yildiz", { n: bd.toLocaleString(Ue()) }), () => {
               if ((sv.diamonds ?? 0) < bd) return void (V("ui_tik"), this.toast(m("emanet.elmasYok", { n: bd - (sv.diamonds ?? 0) })));
-              (((sv.heroYildiz ??= {})[h] = y + 1), (sv.diamonds -= bd), j(), V("muhur"), this.toast(m("gel.yildizOldu", { n: y + 1 }) + (y + 1 === 3 ? " · " + m("gel.y3") : y + 1 === 5 ? " · " + m("gel.y5") : "")), this.plakaYenile(), ciz());
+              (((sv.heroYildiz ??= {})[h] = y + 1), (sv.diamonds -= bd), j(), Ie("seviye_atlama", "muhur"), this.toast(m("gel.yildizOldu", { n: y + 1 }) + (y + 1 === 3 ? " · " + m("gel.y3") : y + 1 === 5 ? " · " + m("gel.y5") : "")), this.plakaYenile(), ciz());
             }, "stone", { icon: "ikon_elmas", size: 28 }));
           } else ic.add(this.add.text(LX + 150, -PH / 2 + 626, m("gel.yildizTam"), z(26, "#f2d98a", "900")).setOrigin(0.5));
           ic.add(this.add.text(LX + 150, -PH / 2 + 678, m(y >= 5 ? "gel.y5d" : y >= 3 ? "gel.y3d" : "gel.yAlt"), { ...z(26, "#d8d0bc", "800"), align: "center", wordWrap: { width: 340, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
@@ -18436,7 +18442,7 @@ class _s extends Phaser.Scene {
               if (sira && pk > 0) {
                 let zn = this.add.zone(cx, yy, 90, 90).setInteractive({ useHandCursor: !0 });
                 (zn.on("pointerup", () => {
-                  (((sv.agac ??= {})[h] = { ...ag, [d]: ag[d] + 1 }), j(), V("upgrade", { volume: 0.7 }), ciz());
+                  (((sv.agac ??= {})[h] = { ...ag, [d]: ag[d] + 1 }), j(), Ie("seviye_atlama", "upgrade", { volume: 0.7 }), ciz());
                 }),
                   ic.add(zn));
               }
@@ -18523,7 +18529,7 @@ class _s extends Phaser.Scene {
       let zn = this.add.zone(x, y + 10, 110, 140).setInteractive({ useHandCursor: !0 });
       (zn.on("pointerup", () => {
         let r0 = P().runler.splice(q.i, 1)[0];
-        (V("muhur"), kap.destroy(), cb(r0));
+        (odulSesi(this), kap.destroy(), cb(r0));
       }),
         kap.add(zn));
     });
@@ -18600,7 +18606,7 @@ class _s extends Phaser.Scene {
                 (zn.on("pointerup", () => {
                   let t = P();
                   if ((t.diamonds ?? 0) < YUVA3_BEDEL) return void (V("ui_tik"), this.toast(m("emanet.elmasYok", { n: YUVA3_BEDEL - (t.diamonds ?? 0) })));
-                  ((t.diamonds -= YUVA3_BEDEL), (t.yuva3 = !0), j(), V("muhur"), this.plakaYenile?.(), ciz("emanet"));
+                  ((t.diamonds -= YUVA3_BEDEL), (t.yuva3 = !0), j(), Ie("kilit_acilis", "muhur"), this.plakaYenile?.(), ciz("emanet"));
                 }),
                   ic.add(zn));
               }
@@ -18629,7 +18635,7 @@ class _s extends Phaser.Scene {
                   if (!emanetVar(bk)) return;
                   let var_ = hz ? t.treasure ?? 0 : t.diamonds ?? 0;
                   if (var_ < n) return void (V("ui_tik"), this.toast(hz ? m("emanet.hazineYok", { n: n - var_ }) : m("emanet.elmasYok", { n: n - var_ })));
-                  (hz ? (t.treasure -= n) : (t.diamonds -= n), ((t.emanetKademe ??= {})[bk] = kd + 1), j(), V("upgrade", { volume: 0.9 }), this.plakaYenile?.(), (bilgi = bk), ciz("emanet"));
+                  (hz ? (t.treasure -= n) : (t.diamonds -= n), ((t.emanetKademe ??= {})[bk] = kd + 1), j(), odulSesi(this), this.plakaYenile?.(), (bilgi = bk), ciz("emanet"));
                 }, hz ? "gold" : "blue", { icon: hz ? "ikon_hazine" : "ikon_elmas", size: 28 }),
               );
             } else {
@@ -18673,7 +18679,7 @@ class _s extends Phaser.Scene {
                 if (t.length >= emanetYuva()) t.shift();
                 t.push(k);
               }
-              (j(), V(t.includes(k) ? "muhur" : "ui_tik"), (bilgi = k), ciz("emanet"));
+              (j(), V("ui_tik"), (bilgi = k), ciz("emanet"));
             }),
               ic.add(zn));
           });
@@ -18709,7 +18715,7 @@ class _s extends Phaser.Scene {
                   if ((sv.diamonds ?? 0) < bd) return void this.toast(m("emanet.elmasYok", { n: bd - (sv.diamonds ?? 0) }));
                   let say = 0;
                   sv.runler = sv.runler.filter((q) => (q.t === g.t && q.s === g.s && say < 3 ? (say++, !1) : !0));
-                  (sv.runler.push({ t: g.t, s: g.s + 1 }), (sv.diamonds -= bd), j(), V("muhur"), this.toast(m("run.birlesti", { ad: m("run." + g.t), s: g.s + 1 })), this.plakaYenile(), ciz("run"));
+                  (sv.runler.push({ t: g.t, s: g.s + 1 }), (sv.diamonds -= bd), j(), odulSesi(this), this.toast(m("run.birlesti", { ad: m("run." + g.t), s: g.s + 1 })), this.plakaYenile(), ciz("run"));
                 }, "gold", { size: iki ? 26 : 28, icon: bd ? "ikon_elmas" : iki ? "ikon_yukselt" : void 0 });
               ic.add(b);
             }
@@ -18975,7 +18981,7 @@ class _s extends Phaser.Scene {
           wy = kap.y + y * kap.scaleY,
           sek = k === "reklamsiz" || k === "muhur" ? "ayricalik" : "hazine";
         // mağaza görselleri bırakılmadan kapanır; ödül plakaya uçtuktan sonra aynı sekme yeniden açılır
-        (V("upgrade", { volume: 0.8 }), (this.agirAcik = null), this.closeModal());
+        (odulSesi(this), (this.agirAcik = null), this.closeModal());
         d.elmas && this.sandikOdul(d.elmas, !1, { x: wx, y: wy });
         d.hazine && this.time.delayedCall(500, () => this.sandikOdul(d.hazine, !1, { x: wx, y: wy + 60, hazine: !0 }));
         this.time.delayedCall(1700, () => this.magaza(sek));
@@ -19176,7 +19182,7 @@ class _s extends Phaser.Scene {
     (((P().mini ??= {})[k] = gunTarih()), Object.entries(odul).forEach(([a, n]) => (P()[a] = (P()[a] ?? 0) + n)), j(), istat("mini"));
     if (kusursuz) (((P().miniKusursuz ??= {})[k] = 1), j());
     this.time.delayedCall(1800, () => basarimKontrol(this));
-    V("muhur");
+    odulSesi(this);
     this.time.delayedCall(400, () => {
       this.closeModal();
       this.openModal(() => {
@@ -22681,6 +22687,7 @@ class Rs extends Phaser.Scene {
     {
       let hr = e.harita ?? e.id,
         ok = { firtina: "ortam_firtina", gece: "ortam_gece", kis: "ortam_kis" }[e.kizilay ? "" : e.hava] ?? BOLGE_ORTAM[hr];
+      if (e.nameKey === "donus.8") ok = "ortam_kiyi"; // liman: fırtınalı kıyı sesi hava sesinin yerine
       if (ok && this.cache.audio.exists(ok) && !Ee.muted) {
         let os = this.sound.add(ok, { loop: !0, volume: 0 });
         (os.play(), yt(os, Ee.sfx * 0.45, 2500));
@@ -24214,7 +24221,7 @@ class Rs extends Phaser.Scene {
     if (!s || !p || s.birlesiyor || p.birlesiyor) return;
     // birleşme sürerken iki kule de kilitli: ikinci füzyon / satış aynı kuleyi yok edip oyunu çökertiyordu
     s.birlesiyor = p.birlesiyor = !0;
-    (this.fuzyonIsaret(null), V("muhur", { volume: 0.9 }));
+    (this.fuzyonIsaret(null), V("upgrade", { volume: 0.9 }));
     let isin = this.add.graphics().setDepth(s.y + 200).setBlendMode(Phaser.BlendModes.ADD),
       t0 = { v: 0 };
     this.tweens.add({
@@ -25489,7 +25496,7 @@ class Rs extends Phaser.Scene {
         let t = P();
         if (kabul === "elmas") ((t.diamonds -= ELMAS.ikinciSans), j());
         ((this.castleHp = kabul === "elmas" ? this.castleMax : Math.max(5, Math.round(this.castleMax * ELMAS.ikinciSansReklamCan))), this.updateCastleDamage(), this.events.emit("castleHit", this.castleHp));
-        (this.fx.ring(this.castle.x, this.castle.y, 260, 16766080, 700, 12), this.fx.flash(this.castle.x, this.castle.y - 80, 16770720, 320, 600), this.cameras.main.shake(260, 0.006), V("muhur"));
+        (this.fx.ring(this.castle.x, this.castle.y, 260, 16766080, 700, 12), this.fx.flash(this.castle.x, this.castle.y - 80, 16770720, 320, 600), this.cameras.main.shake(260, 0.006), Ie("ikinci_sans", "muhur"));
       });
     }
     ((this.ended = !0), this.closeMenu());
@@ -25868,7 +25875,7 @@ class Os extends Phaser.Scene {
             b.combat.hit(q, q.maxHp * (q.def.boss ? 0.15 : 0.6) + 40, { kind: "magic", element: "none", ignoreShieldAura: !0 });
             b.fx.explosion?.(q.x, q.y, 120);
           }
-        (b.cameras.main.shake(420, 0.012), b.cameras.main.flash(260, 255, 220, 150), V("upgrade", { volume: 1 }), this.toast(m("tk.bombaPatladi")));
+        (b.cameras.main.shake(420, 0.012), b.cameras.main.flash(260, 255, 220, 150), Ie("combo_patlama", "upgrade", { volume: 1 }), this.toast(m("tk.bombaPatladi")));
         this.tweens.add({ targets: h, scale: 0, alpha: 0, duration: 350, ease: "Back.In", onComplete: () => h.destroy() });
       }));
   }
@@ -27128,7 +27135,7 @@ class Os extends Phaser.Scene {
     ik.setScale(250 / Math.max(ik.width, ik.height));
     let s0 = ik.scale;
     (ik.setScale(s0 * 0.2).setAlpha(0), c.add(ik));
-    (V("muhur", { volume: 0.9 }), this.time.delayedCall(500, () => V("zafer", { volume: 0.5 })));
+    (odulSesi(this), this.time.delayedCall(500, () => V("zafer", { volume: 0.5 })));
     this.tweens.add({
       targets: ik,
       y: -40,
@@ -27247,7 +27254,7 @@ class Os extends Phaser.Scene {
     o.add(dy);
     if (rekor) {
       let rk = this.add.text(0, 66, G(m("end.rekorYeni")), { fontFamily: DD, fontStyle: "900", fontSize: "40px", color: "#ff9a5a", stroke: "#1a0806", strokeThickness: 6 }).setOrigin(0.5).setLetterSpacing(4).setScale(0);
-      (o.add(rk), this.tweens.add({ targets: rk, scale: 1, delay: 1700, duration: 420, ease: "Back.Out", onStart: () => (V("upgrade", { volume: 0.8 }), this.cameras.main.shake(140, 0.004)) }));
+      (o.add(rk), this.tweens.add({ targets: rk, scale: 1, delay: 1700, duration: 420, ease: "Back.Out", onStart: () => (Ie("seviye_atlama", "upgrade", { volume: 0.8 }), this.cameras.main.shake(140, 0.004)) }));
       this.tweens.add({ targets: rk, scale: 1.06, delay: 2200, duration: 700, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
       if (eski > 0) o.add(this.add.text(0, 110, m("end.rekorEski", { n: eski }), z(22, "#b9b29e", "800")).setOrigin(0.5));
     } else o.add(this.add.text(0, 70, m("end.rekor", { n: eski }), z(26, "#e9e1cc", "800")).setOrigin(0.5));
@@ -27794,7 +27801,7 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
       let t = P(),
         ek = hz * (kat - 1);
       ((t.treasure += ek), (r.ilkKatlama = !0), j());
-      (V("altin", { volume: 0.95 }), sc.cameras.main.shake(120, 0.003));
+      (odulSesi(sc), sc.cameras.main.shake(120, 0.003));
       if (yazi) {
         let s0 = { v: hz },
           sc0 = yazi.scale;
@@ -27894,7 +27901,7 @@ function reklamIzle(e, yer) {
         if (kalan <= 0) {
           (clearInterval(zm), sayac.setVisible(!1), vz.destroy());
           let al = F(e, 0, 196, 320, 90, m("reklam.al"), () => kapat(!0), "gold");
-          (p.add(al), al.setScale(0), e.tweens.add({ targets: al, scale: 1, duration: 260, ease: "Back.Out" }), V("upgrade", { volume: 0.6 }));
+          (p.add(al), al.setScale(0), e.tweens.add({ targets: al, scale: 1, duration: 260, ease: "Back.Out" }), odulSesi(e));
         }
       }, 1000);
     (p.setScale(0.8), e.tweens.add({ targets: p, scale: 1, duration: 240, ease: "Back.Out" }));

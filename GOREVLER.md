@@ -300,6 +300,8 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- BİTTİ N109 (çalışan): sesler anlama göre ayrıldı (ödül/satın alma = odul_ucus+sayac_tik, yeni açılan = kilit_acilis, kahraman gelişimi = seviye_atlama, upgrade yalnız kule; kule birleşimi de upgrade), Sarya yetenek sesi patlamaya hizalandı, ortam_kiyi Kızıl Pençe Limanı'na bağlandı. Sesli kayıt: notlar/inceleme/N107/ses_anlari.webm + ses_anlari.md (son 7 ses oyundan değil doğrudan çalındı). Kulakla dinlenmedi.
+- DURUM N101: ekran × test tablosu %16 dolu (114/726 hücre; T23–T30 satır olarak ayrıca, çoğu denetlenmedi).
 - DURUM açık maddeler N70-B4/N71 (çalışan): brifingde boş yıldız yuvaları artık soluk yıldız; yeni madalyon adları kahraman sırasına binmiyor. Geçit TR/EN 932x430 ve 844x390 sıfır. N71 taslak/yerleşim kısmı açık.
 - BİTTİ N108 TAM (çalışan 17.12): 24/24 EN replik bağlı, dört kahraman İngilizcede çözülüyor.
 - BİTTİ N108 (çalışan 17.12): 19 EN replik bağlı ve İngilizcede çözülüyor; Thorgar'ın 5 satırı (0 bayt) bekliyor. notlar/inceleme/N108/sonuc.md

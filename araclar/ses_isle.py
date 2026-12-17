@@ -38,6 +38,7 @@ def lufs(d, r):
 def main(ham):
     for ad, (v, hedef, gecis) in SECIM.items():
         d, r = sf.read(os.path.join(ham, f'{ad}__v{v}.mp3'), always_2d=True)
+        d = d[int(r * {'ses_kahraman_sarya_yetenek': 0.55}.get(ad, 0)):]  # yayın germe payı: patlama yetenek karesine denk gelsin (N109)
         d = kirp(d, r, -30 if gecis else -45)
         if gecis:
             n = int(r * gecis); t = np.linspace(0, np.pi / 2, n)[:, None]

@@ -25,3 +25,8 @@
 Doğrulanan (başsız tarayıcı): 18 ses önbellekte (yüklenme arka planda tamamlanıyor), bölüm ortamı 4. haritada orman, fırtınada fırtına; "yetersiz" bildirimde çaldı; 404/JS hatası yok. Diğer anlar tek tek tetiklenip doğrulanmadı.
 
 Yapılmayan: (7) ekran kaydı; `muhur`/`upgrade` sesinin kalan yerlerde daha fazla ayrıştırılması; unvan atlamasında ayrı ses; İngilizce kahraman replikleri (dosya yok). `muhur_basma` -20,7 LUFS kaldı (hedef -18; tepe sınırı).
+
+
+## N109
+- ortam_kiyi: Kızıl Pençe Limanı (donus.8) bölümünde hava sesinin yerine çalar.
+- Sarya yetenek sesi: yayın germe payı kırpıldı; patlama yetenek karesine yakın (tepe ~0,45 sn). Thorgar 0,1 sn, Velmora 0,35 sn.
