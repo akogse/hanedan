@@ -1,0 +1,20 @@
+{
+ "ham": {
+  "magaza": 0,
+  "ayarlar": 0,
+  "kahraman": 0,
+  "vakayiname": 0,
+  "etkinlik": 0,
+  "bekleme_ekrani": [
+   "1. ÇAĞ – KARANLIK ORMAN AKINI  ·  5. BÖLÜM",
+   "KUZGUN GEÇİDİ",
+   "Sarya’nın izcileri akınların düzenli olduğunu fark ediyor.",
+   "İPUCU",
+   "Kahramanca modda düşmanlar daha güçlüdür ama altın ganimet şansı artar.",
+   "Bağlantı bekleniyor…",
+   "Harita"
+  ],
+  "savas_ilerliyor": true
+ },
+ "sorun": []
+}

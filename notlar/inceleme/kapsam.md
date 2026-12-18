@@ -92,7 +92,7 @@ Dolu hücre: 590 / 1128 (%52). Bulgulu hücre: 0.
 | T15 ses oturumu | kullanıcıya bağlı (iPhone) |
 | T16 giriş sınırları | Android geri tuşu: pencere, rün seçimi, reklam ve bilgi katmanını kapatıyor (tarayıcıda ölçüldü; cihazda denenmedi). Çoklu dokunma denetlenmedi |
 | T17 kayıt/sürüm | saat geri alma istismarı kapatıldı. İleri alma sunucusuz engellenemez. 9 bozuk/eski kayıtla açılış temiz (araclar/kayit_denetimi.py) |
-| T18 ağ/para | Geri Yükle ve UMP/ATT kodu var; gerçek reklam/mağaza kullanıcıya bağlı |
+| T18 ağ/para | ağ kesilince harita pencereleri hatasız; dosyası inmemiş savaş "Bağlantı bekleniyor + Harita" ekranında bekliyor, bağlantı gelince kendiliğinden açılıp ilerliyor (araclar/cevrimdisi_denetimi.py). Geri Yükle ve UMP/ATT kodu var; gerçek reklam/mağaza kullanıcıya bağlı |
 | T19 uzun oturum | 12 dk / 51 dalga sonsuz modda bellek ve doku sabit; iki sızıntı düzeltildi (araclar/uzun_oturum.py). 10 harita↔savaş geçişinde doku/tween/nesne sabit (araclar/gecis_dongusu.py). Gerçek cihaz ısınması denetlenmedi |
 | T20 mağaza uyumu | PrivacyInfo.xcprivacy depoda yok (denetlenecek); Android hedef API: android klasörü henüz yok |
 | T21 yerel ayar | İngilizce tekil/çoğul düzeltildi; sayılar yerel binlik ayraçlı (TR 1.234.567, EN 1,234,567; harita çubuğu, ödül sayaçları, savaş altını). Tarih/saat biçimi denetlenmedi |
