@@ -24652,7 +24652,7 @@ class Rs extends Phaser.Scene {
     this.kaleDarbeT = simdi;
     V("kale_darbe", { volume: boss ? 1 : 0.7, minGapMs: 220 });
     // kale tehlikeye ilk düştüğünde bir kez uyarılır (ses dosyası gelene dek sessiz)
-    if (!this.kaleUyardi && this.castleHp <= this.maxCastleHp * 0.3) ((this.kaleUyardi = !0), V("kale_tehlikede", { volume: 0.9 }));
+    if (!this.kaleUyardi && this.castleHp <= this.castleMax * 0.3) ((this.kaleUyardi = !0), V("kale_tehlikede", { volume: 0.9 }));
     this.cameras.main.shake(boss ? 340 : 150, 0.0026 * s);
     if (boss) this.cameras.main.flash(140, 120, 20, 10, !1);
     // kayıp can: kalpli kızıl sayı, kapının üstünden yükselir

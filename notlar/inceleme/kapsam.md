@@ -99,7 +99,7 @@ Dolu hücre: 590 / 1128 (%52). Bulgulu hücre: 0.
 | T22 ekonomi | 3 kasa durumu (0 / az / çok) × 10 harcama penceresi, her hedefe dokunuş: para negatif olmuyor, parasızken envanter değişmiyor, ödül kaynağı olmayan pencerede para artmıyor (araclar/ekonomi_denetimi.py). Mağaza: web demosu onay penceresiyle ödül verir, cihazda yalnız mağaza olayı verir (bilinçli). Gerçek StoreKit/Play Billing cihaz gerekir |
 | T23 sanat tutarlılığı | denetlenmedi |
 | T24 derinlik/sıralama | denetlenmedi |
-| T25 oyun mantığı | denetlenmedi |
+| T25 oyun mantığı | 7 bölüm (1,3,5,9,16,24,32) 3x hızda gerçekten oynandı: altın/can sonlu ve sınırda, düşman konumu sonlu, oyun bitiyor ve endSequence tam 1 kez (araclar/oyun_mantigi.py). Bulunan hata: kale tehlike sesi hiç çalmıyordu (tanımsız maxCastleHp), düzeltildi |
 | T26 metin–mantık | KISMEN: takviye sayıları (+150 altın, +5 can), mağaza paket içerikleri ve bonus yüzdeleri (TL ve USD) kodla tutuyor. Kule/kahraman yetenek metinleri ölçülmedi |
 | T27 ses–görüntü | denetlenmedi (kulakla dinleme yok) |
 | T28 animasyon | denetlenmedi |
