@@ -18489,7 +18489,7 @@ class _s extends Phaser.Scene {
       YR = dikey ? 56 : kucuk ? 36 : 46,
       IK = (dikey ? 76 : kucuk ? 54 : 62) * (M("run_yuvasi") ? 1.15 : 1);
     for (let q = 0; q < 3; q++) {
-      let x = dikey ? x0 + 70 : x0 + q * (kucuk ? 88 : 116),
+      let x = dikey ? x0 + 70 : x0 + q * (kucuk ? 108 : 116),
         y = dikey ? y0 + q * 118 : y0,
         acik = q < n,
         r0 = tak[q];
@@ -18508,7 +18508,8 @@ class _s extends Phaser.Scene {
         ic.add(this.add.text(x + YR * 0.72, y + YR * 0.62, String(r0.s), { ...z(24, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5));
         if (dikey) ic.add(kutu(this.add.text(x + 80, y, m("run." + r0.t) + "\n" + m("run." + r0.t + ".d", { p: +(RUN_ETKI[r0.t] * r0.s).toFixed(1) }), { ...z(24, "#e9e1cc", "800"), lineSpacing: -8, wordWrap: { width: 300, useAdvancedWrap: !0 } }).setOrigin(0, 0.5), 300, 116, 30));
       } else if (dikey) ic.add(this.add.text(x + 80, y, m("run.bos"), { ...z(24, "#8d8676", "800"), wordWrap: { width: 300, useAdvancedWrap: !0 }, lineSpacing: -8 }).setOrigin(0, 0.5));
-      let zn = this.add.zone(x, y, YR * 2 + 10, YR * 2 + 10).setInteractive({ useHandCursor: !0 });
+      let zn = this.add.zone(x, y, kucuk ? 108 : YR * 2 + 10, kucuk ? 112 : YR * 2 + 10) // dokunma alanı en az 40 px (N110)
+        .setInteractive({ useHandCursor: !0 });
       (zn.on("pointerup", () => {
         V("ui_tik");
         if (r0) return void ((tak[q] = null), (sv.runler ??= []).push(r0), j(), ciz());
@@ -26213,6 +26214,7 @@ class Os extends Phaser.Scene {
     let t = Te[e];
     if (t.boss) return;
     if (!this.duyuruIc) return void this.duyuru(() => ((this.duyuruIc = !0), this.newEnemyCard(e), (this.duyuruIc = !1)), 4900);
+    V("menu_ac", { volume: 0.6 });
     let s = (this.dusKart = this.add.container(O / 2, -170)),
       BK = M("ui_bilgi_karti"),
       W = BK ? 1080 : 960,
@@ -26699,6 +26701,7 @@ class Os extends Phaser.Scene {
     });
   }
   dialogue(e0) {
+    V("menu_ac", { volume: 0.6 });
     // uzun söz cümle sınırından sayfalara bölünür: her sayfa en çok iki satır, yazı hep aynı boyda kalır (küçültme yok)
     let e = [];
     {

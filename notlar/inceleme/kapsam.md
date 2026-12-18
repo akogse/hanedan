@@ -2,7 +2,7 @@
 
 G kalite geçidi 932x430 TR/EN · B geçit başka en-boylarda (sayı = kaç boy) · E ek denetim (giriş, durum, ses, platform) · K kare izci · D sürekli izleme · H kare hızı. "!" bulgu var, "—" denetlenmedi.
 T11 gerçek cihaz, T14–T22: ekran bazında otomatik denetim yok (aşağıdaki durum satırlarına bakın).
-Dolu hücre: 463 / 1078 (%43). Bulgulu hücre: 4.
+Dolu hücre: 463 / 1078 (%43). Bulgulu hücre: 0.
 
 | ekran/durum | T1 | T2 | T3 | T4 | T5 | T6 | T7 | T8 | T9 | T10 | T11 | T12 | T13 | T14 | T15 | T16 | T17 | T18 | T19 | T20 | T21 | T22 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -10,8 +10,8 @@ Dolu hücre: 463 / 1078 (%43). Bulgulu hücre: 4.
 | takvim | G | G | K | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
 | kahraman | G | G | K | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
 | canta | G | G | K | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| emanet | G | G | K | E! | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| run | G | G | K | E! | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
+| emanet | G | G | K | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
+| run | G | G | K | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
 | ustalik | G | G | K | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
 | basarim | G | G | K | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
 | magaza_hazine | G | G | K | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
@@ -40,7 +40,7 @@ Dolu hücre: 463 / 1078 (%43). Bulgulu hücre: 4.
 | murekkep | G | G | — | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
 | savas | G | G | D | E | E | E | G | D | E | G | — | H | B4 | — | — | — | — | — | — | — | — | — |
 | duraklat | G | G | — | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| yeni_dusman | G | G | D | E | E | E! | G | D | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
+| yeni_dusman | G | G | D | E | E | E | G | D | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
 | zafer | G | G | D | E | E | E | G | D | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
 | yenilgi | G | G | — | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
 | sonsuz | G | G | — | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
@@ -48,7 +48,7 @@ Dolu hücre: 463 / 1078 (%43). Bulgulu hücre: 4.
 | emanet_toreni | G | G | — | E | E | E | G | — | E | G | — | — | B3 | — | — | — | — | — | — | — | — | — |
 | kisla_bilgi | G | G | — | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
 | dal_bilgi | G | G | — | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| konusma | G | G | — | E | E | E! | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
+| konusma | G | G | — | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
 | sonsuz_son | G | G | — | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
 | kule_bilgi | G | G | — | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
 | ikinci_sans | G | G | — | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
