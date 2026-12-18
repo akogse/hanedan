@@ -17720,37 +17720,39 @@ class _s extends Phaser.Scene {
         };
       // --- sol: harita önizlemesi altın çerçevede ---
       let LX = -340,
-        GW = 370,
+        GW = 350,
+        PX = -780 + 40 + GW / 2,
+        TX = -125,
         GH = Math.round((GW * 9) / 16),
         GY = -PH / 2 + 96 + GH / 2,
         hk = haritaKucuk(e);
       let arka = this.add.graphics();
-      (arka.fillStyle(0, 0.6), arka.fillRect(LX - GW / 2, GY - GH / 2, GW, GH), t.add(arka));
+      (arka.fillStyle(0, 0.6), arka.fillRect(PX - GW / 2, GY - GH / 2, GW, GH), t.add(arka));
       if (M(hk)) {
-        let im = this.add.image(LX, GY, hk);
+        let im = this.add.image(PX, GY, hk);
         im.setScale(Math.max(GW / im.width, GH / im.height));
         let mk = this.make.graphics({}, !1);
         (mk.fillStyle(16777215), mk.fillRect(0, 0, GW, GH));
         let mask = mk.createGeometryMask();
         let sync = () => {
           let mx = t.getWorldTransformMatrix();
-          (mk.setPosition(mx.tx + (LX - GW / 2) * mx.scaleX, mx.ty + (GY - GH / 2) * mx.scaleY), mk.setScale(mx.scaleX, mx.scaleY));
+          (mk.setPosition(mx.tx + (PX - GW / 2) * mx.scaleX, mx.ty + (GY - GH / 2) * mx.scaleY), mk.setScale(mx.scaleX, mx.scaleY));
         };
         (sync(), this.events.on("postupdate", sync), im.on("destroy", () => this.events.off("postupdate", sync)), im.setMask(mask), t.add(im));
       }
       let gol = this.add.graphics();
       gol.fillGradientStyle(0, 0, 0, 0, 0.6, 0.6, 0, 0);
-      gol.fillRect(LX - GW / 2, GY - GH / 2, GW, 64);
+      gol.fillRect(PX - GW / 2, GY - GH / 2, GW, 64);
       gol.fillGradientStyle(0, 0, 0, 0, 0, 0, 0.65, 0.65);
-      gol.fillRect(LX - GW / 2, GY + GH / 2 - 80, GW, 80);
+      gol.fillRect(PX - GW / 2, GY + GH / 2 - 80, GW, 80);
       t.add(gol);
       if (M("brf_brifing_harita_cercevesi")) {
         let fw = GW / 0.879,
-          fr = resim("brf_brifing_harita_cercevesi", LX, 0, fw);
+          fr = resim("brf_brifing_harita_cercevesi", PX, 0, fw);
         (fr.setY(GY - (0.509 - 0.5) * fr.displayHeight), t.add(fr));
       }
       let dalgaY = this.add
-          .text(LX - GW / 2 + 30, GY - GH / 2 + 36, G(e.sonsuz ? m("map.endlessWaves", { n: P().sonsuzRekor ?? 0 }) : m("map.waves", { n: e.waves?.length ?? ya(e.id) })), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: "#f4dc90" })
+          .text(PX - GW / 2 + 30, GY - GH / 2 + 36, G(e.sonsuz ? m("map.endlessWaves", { n: P().sonsuzRekor ?? 0 }) : m("map.waves", { n: e.waves?.length ?? ya(e.id) })), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: "#f4dc90" })
           .setOrigin(0, 0.5)
           .setLetterSpacing(3)
           .setShadow(0, 2, "#000", 5, !1, !0);
@@ -17760,46 +17762,46 @@ class _s extends Phaser.Scene {
         (hp.fillStyle(0, 0.62), hp.fillRoundedRect(dalgaY.x - 14, dalgaY.y - 22, dalgaY.displayWidth + 28, 44, 22), hp.lineStyle(1.5, 13081150, 0.7), hp.strokeRoundedRect(dalgaY.x - 14, dalgaY.y - 22, dalgaY.displayWidth + 28, 44, 22), t.add([hp, dalgaY]));
       }
       let a = P().bestStars[e.id] ?? 0,
-        YW = 320,
+        YW = GW,
         YH = (YW * 159) / 600,
         YY = GY + GH / 2 + 22;
       if (M("ui_yildiz_tepsisi") && !e.sonsuz) {
-        t.add(this.add.image(LX, YY, "ui_yildiz_tepsisi").setDisplaySize(YW, YH));
+        t.add(this.add.image(PX, YY, "ui_yildiz_tepsisi").setDisplaySize(YW, YH));
         let rzb = P().rozetler?.[e.id] ?? {},
           doluB = [a >= 1, a >= 2, a >= 3, !!rzb.kahramanca, !!rzb.demir];
         for (let k = 0; k < 5; k++)
           {
           // boş yuva da yıldız olarak okunur (soluk), yalnız halka kalmaz
-          let yk0 = wt(C(this, LX + (0.228 + k * 0.1357 - 0.5) * YW, YY + (0.487 - 0.5) * YH, doluB[k] ? (M("ikon_yildiz_hud") ? "ikon_yildiz_hud" : "ikon_yildiz") : "ikon_yildiz_bos", 1), YW * (doluB[k] ? 0.122 : 0.1));
+          let yk0 = wt(C(this, PX + (0.228 + k * 0.1357 - 0.5) * YW, YY + (0.487 - 0.5) * YH, doluB[k] ? (M("ikon_yildiz_hud") ? "ikon_yildiz_hud" : "ikon_yildiz") : "ikon_yildiz_bos", 1), YW * (doluB[k] ? 0.122 : 0.1));
           t.add(doluB[k] ? yk0 : yk0.setAlpha(0.75));
         }
       }
       // olay metni, hava ve kin: harita önizlemesinin altında karartma bandında, alttan yukarı dizilir
       let PY = YY + YH / 2 + 92,
         PWd = 660,
-        SG = 860,
+        SG = 500,
         satir = [],
         kinG = e.waves.flatMap((q) => q.groups).find((g) => g.boss === "kinli" && P().kin?.[g.enemy]);
       // etkinlik kuralları: her kural kendi satırında, tek satıra sığdırılır (iki kural alt alta)
-      if (e.gunluk) for (let k of e.kurallar ?? [e.gunluk]) satir.push(sigdir(this.add.text(LX, 0, m("daily.k." + k) + ": " + m("daily.k." + k + ".d"), z(27, "#f2ead6", "800")).setOrigin(0.5, 0), SG));
-      else satir.push(this.add.text(LX, 0, m(e.eventKey, e.eventP), { ...z(27, "#f2ead6", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0));
+      if (e.gunluk) for (let k of e.kurallar ?? [e.gunluk]) satir.push(this.add.text(TX, 0, m("daily.k." + k) + ": " + m("daily.k." + k + ".d"), { ...z(39, "#f2ead6", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 }, lineSpacing: 0 }).setOrigin(0.5, 0));
+      else satir.push(this.add.text(TX, 0, m(e.eventKey, e.eventP), { ...z(39, "#f2ead6", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0));
       // bu bölümün ganimet odağı: tekrar oynamanın bir nedeni
       if (!e.sonsuz && !e.gunluk) {
         let od = ganimetOdak(e.harita ?? e.id),
           oh = kahramanAcik(od.h) ? od.h : P().hero;
-        satir.push(Object.assign(this.add.text(LX, 0, m("gan.odak", { ad: m(he[oh].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0], es: m("gan.t." + GANIMET_TEMEL[oh][od.y][od.b][0]) }), { ...z(23, "#f2c45a", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0), { odS: !0 }));
+        satir.push(Object.assign(this.add.text(TX, 0, m("gan.odak", { ad: m(he[oh].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0], es: m("gan.t." + GANIMET_TEMEL[oh][od.y][od.b][0]) }), { ...z(39, "#f2c45a", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0), { odS: !0 }));
       }
-      if (e.hava) satir.push(Object.assign(this.add.text(LX, 0, m("hava." + e.hava + ".d"), { ...z(25, "#bfe0ff", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0), { havaS: !0 }));
+      if (e.hava) satir.push(Object.assign(this.add.text(TX, 0, m("hava." + e.hava + ".d"), { ...z(39, "#bfe0ff", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0), { havaS: !0 }));
       let ezB = !e.gunluk && !e.sonsuz && ezeliBurada(e.id);
-      if (ezB) satir.push(this.add.text(LX, 0, m("ezeli.not", { ad: ezeliAd(ezB), n: ezB.hasar }), { ...z(22, "#ff9a7a", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
+      if (ezB) satir.push(this.add.text(TX, 0, m("ezeli.not", { ad: ezeliAd(ezB), n: ezB.hasar }), { ...z(39, "#ff9a7a", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
       if (ezB) satir[satir.length - 1].ezS = !0;
       if (MEYDAN[e.id] && !e.sonsuz && !e.gunluk && a > 0) {
         let tm = P().meydan?.[e.id],
           yz = a < 3 ? m("mey.kilit") : m(tm ? "mey.tamam" : "mey.satir", { d: meydanYazi(e.id), o: meydanOdul(e.id) });
-        let ms = this.add.text(LX, 0, yz, { ...z(22, tm ? "#f2d98a" : a < 3 ? "#b9b29e" : "#ffd27a", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0);
+        let ms = this.add.text(TX, 0, yz, { ...z(39, tm ? "#f2d98a" : a < 3 ? "#b9b29e" : "#ffd27a", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0);
         ((ms.meyS = !0), satir.push(ms));
       }
-      if (kinG) satir.push(this.add.text(LX, 0, "“" + m("kin." + P().kin[kinG.enemy]) + "” · " + m(Te[kinG.enemy].nameKey), { ...z(22, "#ff9a7a", "800"), fontStyle: "italic 800", align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
+      if (kinG) satir.push(this.add.text(TX, 0, "“" + m("kin." + P().kin[kinG.enemy]) + "” · " + m(Te[kinG.enemy].nameKey), { ...z(39, "#ff9a7a", "800"), fontStyle: "italic 800", align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
       // durum bloğu: yıldız tepsisi ile takviyeler arasındaki alanda, dikeyde ortalı; sığmazsa önce meydan, sonra ezeli satırı düşer
       // satırlar dengeli bölünür: son satırda tek kelime yetim kalmaz
       for (let q of satir) {
@@ -17814,17 +17816,17 @@ class _s extends Phaser.Scene {
           if (q.getWrappedText().length <= n) break;
         }
       }
-      let bUst = YY + YH / 2,
-        bAlt = 22,
+      let bUst = GY - GH / 2,
+        bAlt = 34,
         topH = () => satir.reduce((a, q) => a + q.height + 2, -2),
         sigar = () => topH() <= bAlt - bUst;
       // "Takviyeler" başlığının üstüne taşan satır olmaz: sığmazsa önce meydan, sonra ezeli, en son ganimet odağı satırı düşer
-      for (let q of [...satir].filter((q) => q.meyS || q.ezS || q.odS)) if (!sigar() && (bAlt - bUst) / (topH() + 4 * satir.length) < 0.74) (q.destroy(), satir.splice(satir.indexOf(q), 1)); // hafif küçültmeyle sığıyorsa bilgi düşmez
+      for (let q of [...satir].filter((q) => q.meyS || q.ezS || q.odS)) if (!sigar() && (bAlt - bUst) / (topH() + 2 * satir.length) < 0.74) (q.destroy(), satir.splice(satir.indexOf(q), 1)); // hafif küçültmeyle sığıyorsa bilgi düşmez
       // kalanlar (olay, hava) yine sığmıyorsa hepsi aynı oranda küçülür: şeride binmez, bilgi düşmez
-      let oran = Math.min(1, (bAlt - bUst) / (topH() + 4 * satir.length));
+      let oran = Math.min(1, (bAlt - bUst) / (topH() + 2 * satir.length));
       oran < 1 && satir.forEach((q) => q.setScale(q.scaleX * oran));
-      let yk = (bUst + bAlt) / 2 - satir.reduce((a, q) => a + q.displayHeight + 4, -4) / 2;
-      for (let q of satir) (q.setY(yk), (yk += q.displayHeight + 4));
+      let yk = (bUst + bAlt) / 2 - satir.reduce((a, q) => a + q.displayHeight + 2, -2) / 2;
+      for (let q of satir) (q.setY(yk), (yk += q.displayHeight + 2));
       let b0 = bUst;
       t.add(satir);
       if (e.hava && satir.some((q) => q.havaS)) {
@@ -17833,7 +17835,7 @@ class _s extends Phaser.Scene {
         if (M(hk2)) {
           let q = satir.find((q) => q.havaS),
             gen = Math.min(q.displayWidth, SG);
-          (q.setX(LX + 22), t.add(wt(C(this, LX + 22 - gen / 2 - 24, q.y + Math.min(q.displayHeight, 34) / 2, hk2, 1), 34)));
+          (q.setX(TX + 22), t.add(wt(C(this, TX + 22 - gen / 2 - 24, q.y + Math.min(q.displayHeight, 34) / 2, hk2, 1), 34)));
         }
       }
       // zorluk seçimi: harita önizlemesinin sağ üstünde üç madalyon (Normal / Kahramanca / Demir)
@@ -17848,7 +17850,7 @@ class _s extends Phaser.Scene {
           mk.removeAll(!0);
           let rz = P().rozetler?.[e.id] ?? {};
           modlar.forEach((md, i) => {
-            let x = LX + GW / 2 - 30 - (2 - i) * 66,
+            let x = PX + GW / 2 - 30 - (2 - i) * 66,
               y = GY - GH / 2 + 46,
               sec = this.secMod === md,
               kilit = md !== "normal" && !acikMod;
@@ -17868,7 +17870,7 @@ class _s extends Phaser.Scene {
               let et = this.add.text(x, y + 56, G(m("mode." + md)), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: "#ffe6a0" }).setOrigin(0.5, 0.5).setLetterSpacing(2);
               sigdir(et, 280);
               // yazı seçili madalyonun altında; önizlemenin dışına taşmaz
-              et.setX(Math.min(x, LX + GW / 2 - et.displayWidth / 2 - 22));
+              et.setX(Math.min(x, PX + GW / 2 - et.displayWidth / 2 - 22));
               let lv = this.add.graphics();
               (lv.fillStyle(0, 0.62), lv.fillRoundedRect(et.x - et.displayWidth / 2 - 16, et.y - 19, et.displayWidth + 32, 38, 19), lv.lineStyle(1.5, 13081150, 0.7), lv.strokeRoundedRect(et.x - et.displayWidth / 2 - 16, et.y - 19, et.displayWidth + 32, 38, 19), mk.add([lv, et]));
             }
@@ -17881,13 +17883,13 @@ class _s extends Phaser.Scene {
           });
           // seçili zorluğun açıklaması parşömenin altında
           if (this.secMod !== "normal")
-            mk.add(sigdir(this.add.text(LX + GW / 2 - 146, GY - GH / 2 + 88, m("mode." + this.secMod + ".d", ((y) => ({ a: m("tower." + y[0]), b: m("tower." + y[1]) }))(demirYasak(e.id))), { ...z(20, "#ffb49a", "800"), align: "center", stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5, 0), 330));
+            mk.add(sigdir(this.add.text(PX + GW / 2 - 146, GY - GH / 2 + 88, m("mode." + this.secMod + ".d", ((y) => ({ a: m("tower." + y[0]), b: m("tower." + y[1]) }))(demirYasak(e.id))), { ...z(20, "#ffb49a", "800"), align: "center", stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5, 0), 330));
         };
         if (e.gunluk) {
           this.secMod = "normal";
-          mk.add(sigdir(this.add.text(LX, GY + GH / 2 - 30, m(e.etk === "haftalik" ? "weekly.reward" : e.etk === "akin" ? "akin.reward" : "daily.reward", { e: ELMAS[e.etk ?? "gunluk"] }), { ...z(22, "#ffcf7a", "800"), align: "center", stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5), GW - 60));
+          mk.add(sigdir(this.add.text(PX, GY + GH / 2 - 30, m(e.etk === "haftalik" ? "weekly.reward" : e.etk === "akin" ? "akin.reward" : "daily.reward", { e: ELMAS[e.etk ?? "gunluk"] }), { ...z(22, "#ffcf7a", "800"), align: "center", stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5), GW - 60));
           if (M("rozet_" + (e.etk ?? "gunluk"))) {
-            let rg = wt(C(this, LX + GW / 2 - 60, GY - GH / 2 + 56, "rozet_" + (e.etk ?? "gunluk"), 1), 84);
+            let rg = wt(C(this, PX + GW / 2 - 60, GY - GH / 2 + 56, "rozet_" + (e.etk ?? "gunluk"), 1), 84);
             (mk.add(rg), this.tweens.add({ targets: rg, angle: { from: -6, to: 6 }, yoyo: !0, repeat: -1, duration: 1400, ease: "Sine.InOut" }));
           }
         } else e.sonsuz || modCiz();
