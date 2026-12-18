@@ -24,3 +24,4 @@
 18.12 11:36 | bitti: T14 kesinti | sıradaki: T22 ekonomi, T21 yerel ayar
 18.12 11:48 | T22 ekonomi denetimi yazıldı; geçit turu bitince koşar
 18.12 12:18 | bitti: T21 sayı biçimi, T22 ekonomi | sıradaki: T16 çoklu dokunuş, T15, T18
+18.12 12:25 | bitti: T18 çevrimdışı | sıradaki: T16 çoklu dokunuş, T20 PrivacyInfo
