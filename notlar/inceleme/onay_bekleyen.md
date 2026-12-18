@@ -43,3 +43,9 @@ Görüntüler "sonra" hâlidir (932x430 TR). "Önce" için 17 Ara akşamındaki 
 ## N112 karar (a)+(b)
 - (a) Giriş kahraman kartları: pasif metin 2-3 satıra kısaltıldı, 39 punto: `onay/n112_giris_kahraman_{tr,en}.jpg`
 - (b) Brifing 16/32: harita resmi solda; olay/ganimet/hava/meydan yazıları resmin yanında 39 punto, en fazla 2 satır sarma; yazı dökümünde brifing satırlarında <39 kalmadı: `onay/n112_brifing{16,32}_{tr,en}.jpg`
+
+## N105 yazı tabanı — durum (18 Ara, bilgisayar kapanmadan önce devir)
+- Kök değişiklik: `okunur()` her yazıyı en az 39 birime çıkarır; düğme yazısı (`dugmeYazisi`) tabanı 39; `sayiYaz` 10 milyon üstünü sıkıştırır (TR "20 Mn", EN "20M"); uzun metinler kısaltıldı (usta.alt, mg.*, glory.lockedRelic, priority.*, etk.*, rapor.baslik, end.next, unvan.hedef, sandik.adK, map.endlessK, weekly.d); başarımlar 6'lı sayfa; brifing resim solda, yazılar yanında 39 punto.
+- Tam geçit TR+EN 932x430, EK+PERF: TOPLAM 0, fps 60.5. Yazı dökümünde 39 altı: 2 satır kaldı → etkinlik kartı "Cam Kale + Devler Yürüyor" (36/38, haftalık sefer kural satırı) — kart genişliğine sığmıyor; çözüm: kural adlarını iki satıra bölmek ya da kısa kural adları.
+- `yaziRol(sahne, rol, metin, kap)` tek yardımcı HENÜZ YAZILMADI (N112-e): 316 `add.text` çağrısı hâlâ doğrudan; taban kökte (okunur) sağlandığı için ölçüm sıfıra yakın, ama rol tablosu/migrasyon açık iş.
+- Açık: Android emülatör (SDK kurulumu onaylı) + `bmgr` yedek testi; PrivacyInfo.xcprivacy'nin codemagic'e bağlanması; T15/T23/T26–29; 5 farklı ekran boyutunda (667x375, 844x390, 1000x430) yazı dökümü yeniden ölçülmedi — yalnız 932x430 temiz.

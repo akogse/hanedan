@@ -17871,7 +17871,7 @@ class _s extends Phaser.Scene {
           mk.removeAll(!0);
           let rz = P().rozetler?.[e.id] ?? {};
           modlar.forEach((md, i) => {
-            let x = PX + GW / 2 - 24 - (2 - i) * 58,
+            let x = PX + GW / 2 - 24 - (2 - i) * 66,
               y = GY - GH / 2 + 46,
               sec = this.secMod === md,
               kilit = md !== "normal" && !acikMod;
@@ -17895,7 +17895,7 @@ class _s extends Phaser.Scene {
               let lv = this.add.graphics();
               (lv.fillStyle(0, 0.62), lv.fillRoundedRect(et.x - et.displayWidth / 2 - 16, et.y - 19, et.displayWidth + 32, 38, 19), lv.lineStyle(1.5, 13081150, 0.7), lv.strokeRoundedRect(et.x - et.displayWidth / 2 - 16, et.y - 19, et.displayWidth + 32, 38, 19), mk.add([lv, et]));
             }
-            let zn = this.add.zone(x, y + 10, 58, 120).setInteractive({ useHandCursor: !0 });
+            let zn = this.add.zone(x, y + 10, 66, 120).setInteractive({ useHandCursor: !0 });
             (zn.on("pointerup", () => {
               if (kilit) return this.toast(m("mode.locked"));
               ((this.secMod = md), V("ui_tik"), modCiz(), md === "demir" && this.tkSec?.includes("sur") && this.tkSec.splice(this.tkSec.indexOf("sur"), 1), this.tkYenile?.());
