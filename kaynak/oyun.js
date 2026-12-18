@@ -6614,7 +6614,7 @@ var Ls = {
   "sefer.secim.event": "The enemy strikes two places at once. You can hold only one: {yer} is yours.",
   "sefer.dusen.event": "{yer} has fallen. Its commander is inside: take it back.",
   "sefer.savunma.event": "{yer} is besieged again. This time they come down both roads.",
-  "sefer.gerial.event": "{yer} will run red one last time. This battle will end an age.",
+  "sefer.gerial.event": "{yer} bleeds one last time. This battle ends an age.",
   "hava.gece": "Night",
   "hava.kis": "Winter",
   "hava.firtina": "Storm",
@@ -17731,9 +17731,9 @@ class _s extends Phaser.Scene {
         };
       // --- sol: harita önizlemesi altın çerçevede ---
       let LX = -340,
-        GW = 350,
+        GW = 390,
         PX = -780 + 40 + GW / 2,
-        TX = -125,
+        TX = -105,
         GH = Math.round((GW * 9) / 16),
         GY = -PH / 2 + 96 + GH / 2,
         hk = haritaKucuk(e);
@@ -17767,7 +17767,7 @@ class _s extends Phaser.Scene {
           .setOrigin(0, 0.5)
           .setLetterSpacing(3)
           .setShadow(0, 2, "#000", 5, !1, !0);
-      sigdir(dalgaY, GW * 0.34); // zorluk madalyonlarının altında kalmaz
+      sigdir(dalgaY, GW * 0.46); // zorluk madalyonlarının altında kalmaz
       {
         let hp = this.add.graphics();
         (hp.fillStyle(0, 0.62), hp.fillRoundedRect(dalgaY.x - 14, dalgaY.y - 22, dalgaY.displayWidth + 28, 44, 22), hp.lineStyle(1.5, 13081150, 0.7), hp.strokeRoundedRect(dalgaY.x - 14, dalgaY.y - 22, dalgaY.displayWidth + 28, 44, 22), t.add([hp, dalgaY]));
@@ -17790,7 +17790,7 @@ class _s extends Phaser.Scene {
       // olay metni, hava ve kin: harita önizlemesinin altında karartma bandında, alttan yukarı dizilir
       let PY = YY + YH / 2 + 92,
         PWd = 660,
-        SG = 500,
+        SG = 480,
         satir = [],
         kinG = e.waves.flatMap((q) => q.groups).find((g) => g.boss === "kinli" && P().kin?.[g.enemy]);
       // etkinlik kuralları: her kural kendi satırında, tek satıra sığdırılır (iki kural alt alta)
@@ -17861,7 +17861,7 @@ class _s extends Phaser.Scene {
           mk.removeAll(!0);
           let rz = P().rozetler?.[e.id] ?? {};
           modlar.forEach((md, i) => {
-            let x = PX + GW / 2 - 30 - (2 - i) * 66,
+            let x = PX + GW / 2 - 24 - (2 - i) * 58,
               y = GY - GH / 2 + 46,
               sec = this.secMod === md,
               kilit = md !== "normal" && !acikMod;
@@ -17933,7 +17933,7 @@ class _s extends Phaser.Scene {
             let h2 = this.add.graphics();
             (h2.lineStyle(4, kizil ? 12088115 : 14200904, 1), h2.strokeCircle(x, y, R), t.add(h2));
           }
-          t.add(kutu(this.add.text(x, y + 82, ad, { ...z(36, KREM, "800"), align: "center", lineSpacing: -8 }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0), 194, 88, 31));
+          t.add(kutu(this.add.text(x, y + 82, ad, { ...z(36, KREM, "800"), align: "center", lineSpacing: -8 }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0), 212, 122, 31));
         },
         ezM = !e.gunluk && !e.sonsuz && ezeliBurada(e.id),
         bosslar = [...new Set([...e.waves.flatMap((q) => q.groups.filter((g) => g.boss).map((g) => g.enemy)), ...(ezM ? ["ezeli:" + ezM.tur] : [])])],
@@ -18102,7 +18102,7 @@ class _s extends Phaser.Scene {
               // bedel kartın alt plakasında, okuma boyunda
               let by = y + KH * 0.29,
                 yz = sigdir(this.add.text(x, by, bedel, { ...z(OKUMA_PX, "#fff8e0", "900"), fontSize: OKUMA_PX + "px", stroke: "#2a1503", strokeThickness: 8 }).setOrigin(0.5), KW * (bedelIk ? 0.56 : 0.82));
-              if (bedelIk && M(bedelIk)) (yz.setX(x + 17), tkC.add(wt(C(this, x + 17 - yz.displayWidth / 2 - 20, by, bedelIk, 1), 34)));
+              if (bedelIk && M(bedelIk)) bedel === "" ? tkC.add(wt(C(this, x, by, bedelIk, 1), 50)) : (yz.setX(x + 17), tkC.add(wt(C(this, x + 17 - yz.displayWidth / 2 - 20, by, bedelIk, 1), 34)));
               tkC.add(yz);
               // ad ve etki kartın altında ortalı iki satır
               let st = { align: "center", stroke: "#05070d", strokeThickness: 4 },
@@ -18128,7 +18128,7 @@ class _s extends Phaser.Scene {
               });
           });
           // haberci (ödüllü reklam): dördüncü kart; bir takviyeyi bedava yapar
-          kart(3, tkBedava, "haberci_mektup", !1, m("tk.haberci"), m("tk.haberci.k"), tkBedava ? null : "ikon_oynat", m(tkBedava ? "tk.hediyeHazir" : "tk.izle"), "#ffe6a0", async () => {
+          kart(3, tkBedava, "haberci_mektup", !1, m("tk.haberci"), m("tk.haberci.k"), tkBedava ? null : "ikon_oynat", tkBedava ? m("tk.hediyeHazir") : "", "#ffe6a0", async () => {
             if (tkBedava) return this.toast(m("tk.bedavaHazir"));
             V("ui_tik");
             if (await reklamIzle(this, "takviye")) ((tkBedava = !0), tkSec.length || this.toast(m("tk.bedavaSec")), tkCiz());
