@@ -25,3 +25,4 @@
 18.12 11:48 | T22 ekonomi denetimi yazıldı; geçit turu bitince koşar
 18.12 12:18 | bitti: T21 sayı biçimi, T22 ekonomi | sıradaki: T16 çoklu dokunuş, T15, T18
 18.12 12:25 | bitti: T18 çevrimdışı | sıradaki: T16 çoklu dokunuş, T20 PrivacyInfo
+18.12 12:34 | bitti: T20 gizlilik taslağı | sıradaki: T16 çoklu dokunuş
