@@ -8,3 +8,8 @@
 18.12 15:38 | N105 39pt: ~14 satir kaldi (HUD buyuk sayi plakalari, zafer/rapor basligi) | sirada: onlar, sonra temiz gecit + hafta sonu devir notu
 18.12 15:48 | N105 39pt neredeyse bitti, tam gecit olcuyor | sirada: gecit sonucu, push, hafta sonu devir notu
 18.12 16:18 | N105 39pt: 3 satir kaldi (kural satiri, Lightning Rune, cift odul); temiz gecit olcuyor | sirada: devir notu
+18.12 16:25 | N105 39pt push edildi (gecit 0, fps 60.5), devir notu yazildi | sirada: yaziRol, emulator, PrivacyInfo, diger boyutlar
+18.12 16:48 | diger boyutlarda gecit olcuyor (667x375, 844x390, 1000x430) | sirada: bulgulari duzelt, push
+18.12 16:50 | N114: sentry.io/signup tarayici panelinde acildi, kullanici kayit olacak | sirada: AB bolgesi, DSN, Codemagic SENTRY_DSN
+18.12 17:18 | N114 bekliyor: kullanici Sentry kaydini yapacak; diger boyutlar gecit 0 | sirada: yaziRol, emulator
+18.12 17:48 | N114: Sentry hesabi acildi (AB), kullanici proje/DSN adimlarinda | sirada: IP saklama kapali, scrubber, Codemagic SENTRY_DSN
