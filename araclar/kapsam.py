@@ -14,6 +14,9 @@ diger = {b: [oku('tr_' + b), oku('en_' + b)] for b in BOY}
 try: hz = json.load(open(os.path.join(GEC, 'hz.json'), encoding='utf-8'))
 except Exception: hz = {}
 ekranlar = list(dict.fromkeys(list(ana[0]) + list(ana[1])))
+try: akis = json.load(open(os.path.join(GEC, 'akis_perf.json'), encoding='utf-8'))
+except Exception: akis = {}
+ekstra = [a for a in akis if a not in ekranlar]
 POP_K = set('takvim kahraman canta emanet run ustalik basarim magaza_hazine magaza_ayricalik etkinlik etkinlik_talim ayarlar tac_agaci vakayiname brifing_1'.split())
 D_SAVAS = {'savas', 'yeni_dusman', 'zafer'}
 T = ['T%d' % i for i in range(1, 23)]
@@ -31,21 +34,27 @@ def huc(e, t):
         if boylar >= 2: v += 'B%d' % boylar + ('!' if any(x['ihlal'] for x in r) else '')
     if t in ('T3', 'T10') and e in POP_K: v += 'K' if t == 'T3' else ''
     if t in ('T3', 'T8') and e in D_SAVAS: v += 'D'
+    if t in ('T3', 'T8'):
+        r = [d[e]['perf'] for d in ana if e in d and 'olcum' in d[e].get('perf', {})]
+        if len(r) == 2: v += 'P' + ('!' if any(x[t] for x in r) else '')
+        a = akis.get(e, {})
+        if len(a) == 2: v += 'A' + ('!' if any(x[t] for x in a.values()) else '')
     if t == 'T12' and e in hz.get('ekranlar', []): v += 'H' + ('' if hz.get('gecti') else '!')
     return v or '—'
 o = ['# N101 kapsam tablosu (betikle: araclar/kapsam.py)', '',
-     'G kalite geçidi 932x430 TR/EN · B geçit başka en-boylarda (sayı = kaç boy) · E ek denetim (giriş, durum, ses, platform) · K kare izci · D sürekli izleme · H kare hızı. "!" bulgu var, "—" denetlenmedi.',
+     'G kalite geçidi 932x430 TR/EN · B geçit başka en-boylarda (sayı = kaç boy) · E ek denetim (giriş, durum, ses, platform) · K kare izci · D sürekli izleme · P kare izci (her durumda: kare süresi ve ışınlanma) · A akış kare izci (açılış, savaş, harita) · H kare hızı. "!" bulgu var, "—" denetlenmedi.',
      'T11 gerçek cihaz, T14–T22: ekran bazında otomatik denetim yok (aşağıdaki durum satırlarına bakın).', '',
      '| ekran/durum | ' + ' | '.join(T) + ' |', '|' + '---|' * 23]
 bos = unlem = 0
-for e in ekranlar:
-    h = [huc(e, t) for t in T]; bos += h.count('—'); unlem += sum('!' in x for x in h)
+for e in ekranlar + ekstra:
+    h = [huc(e, t) for t in T]; unlem += sum('!' in x for x in h)
+    bos += (h.count('—') if e not in ekstra else [h[2], h[7]].count('—'))  # akış satırları yalnız T3/T8 için sayılır
     o.append(f'| {e} | ' + ' | '.join(h) + ' |')
-top = len(ekranlar) * 22
+top = len(ekranlar) * 22 + len(ekstra) * 2
 o.insert(4, f'Dolu hücre: {top - bos} / {top} (%{round(100 * (top - bos) / max(top, 1))}). Bulgulu hücre: {unlem}.')
 o += ['', '## T11–T30 durumu (ekran bağımsız)', '', '| sınıf | durum |', '|---|---|',
       '| T11 cihaz yakınlığı | WebKit kurulu, TR tam tur koşuyor. Android benzeticisi YOK: SDK kurulumu ve lisans kabulü kullanıcıya bağlı |',
-      '| T12 kare hızı | denetlenmedi |', '| T13 ekran çeşitliliği | yalnız 932x430; diğer oranlar bekliyor |',
+      '| T12 kare hızı | 30/60/120 Hz\'de aynı yol (araclar/hz_denetimi.py), yalnız savaş; menü animasyonları denetlenmedi |', '| T13 ekran çeşitliliği | 932x430 + 667x375, 844x390, 1000x430, 1180x820 tam geçit sıfır bulgu; 21:9 ve 4:3 oranları bu boyutlarla taklit edildi, gerçek iPad denenmedi |',
       '| T14 kesintiler | arka plana alınca savaş duraklıyor (düzeltildi, Chromium). Arama/sistem öldürmesi: cihaz gerekir |',
       '| T15 ses oturumu | kullanıcıya bağlı (iPhone) |', '| T16 giriş sınırları | Android geri tuşu: pencere, rün seçimi, reklam ve bilgi katmanını kapatıyor (tarayıcıda ölçüldü; cihazda denenmedi). Çoklu dokunma denetlenmedi |',
       '| T17 kayıt/sürüm | saat geri alma istismarı kapatıldı. İleri alma sunucusuz engellenemez. 9 bozuk/eski kayıtla açılış temiz (araclar/kayit_denetimi.py) |',

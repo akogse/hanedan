@@ -48,6 +48,7 @@ SAVAS = [
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ek_denetim as E
 EK = os.environ.get('EK') == '1'
+PERF = os.environ.get('PERF') == '1'
 
 OLC = r"""() => {
   const g = window.__game, W = g.scale.width, HH = g.scale.height, hepsi = [];
@@ -229,6 +230,10 @@ def main():
                     say = {}
                     for v in ihl: say[v['tur']] = say.get(v['tur'], 0) + 1
                     print(dil, boy, ad, say, 'kucuk', len(kucuk), 'cizim', len(cizim), flush=True)
+                    if PERF:
+                        try: sonuc[ad]['perf'] = E.perf_olc(pg)
+                        except Exception as e: sonuc[ad]['perf'] = {'hata': str(e)[:200]}
+                        print(dil, ad, 'PERF', sonuc[ad]['perf'], flush=True)
                     if EK:
                         try: sonuc[ad]['ek'] = E.denetle_ek(pg, hata, ad)
                         except Exception as e: sonuc[ad]['ek'] = {'hata': str(e)[:200]}

@@ -13,7 +13,7 @@ HEDEF = r"""()=>{const g=window.__game, cv=g.canvas.getBoundingClientRect(), K=c
         const sx=Math.hypot(m.a,m.b)*(sbt?1:z), sy=Math.hypot(m.c,m.d)*(sbt?1:z), ha=o.input.hitArea;
         let w=ha&&ha.width?ha.width:ha&&ha.radius?ha.radius*2:o.width, h=ha&&ha.height?ha.height:ha&&ha.radius?ha.radius*2:o.height;
         const cx=sbt?m.tx:(m.tx-wv.x)*z, cy=sbt?m.ty:(m.ty-wv.y)*z;
-        H.push({x:cx*K,y:cy*K,w:w*sx*K,h:h*sy*K,sahne:sc.scene.key,ad:(o.texture&&o.texture.key!=='__DEFAULT'&&o.texture.key!=='__MISSING')?o.texture.key:o.type}); }
+        H.push({x:cx*K,y:cy*K,w:w*sx*K,h:h*sy*K,an:sc.tweens.getTweensOf(o).some(t=>t.data&&t.data.some(d=>/^scale/.test(d.key)&&d.duration<=400)),sahne:sc.scene.key,ad:(o.texture&&o.texture.key!=='__DEFAULT'&&o.texture.key!=='__MISSING')?o.texture.key:o.type}); }
       if(o.list) o.list.forEach(gez); };
     [...sc.children.list].map((o,i)=>[o,i]).sort((a,b)=>(a[0].depth-b[0].depth)||(a[1]-b[1])).forEach(([o])=>gez(o));
   }
@@ -23,7 +23,7 @@ HEDEF = r"""()=>{const g=window.__game, cv=g.canvas.getBoundingClientRect(), K=c
   const kucuk=[], ortu=[]; let acik=0, son=-1; H.forEach((a,i)=>{ if(perde(a)) son=i; });
   H.forEach((a,i)=>{ if(perde(a)||i<son||a.w>=W*0.6) return; /* perdenin altındaki hedefler zaten erişilemez */ if(a.x<0||a.y<0||a.x>W||a.y>HH) return; const t=ust(a.x,a.y);
     if(t!==i){ const b=H[t]; if(b&&!perde(b)&&b.w<W*0.6&&!(Math.abs(b.x-a.x)<6&&Math.abs(b.y-a.y)<6)) ortu.push(a.ad+' @'+Math.round(a.x)+','+Math.round(a.y)+' '+Math.round(a.w)+'x'+Math.round(a.h)+' <- '+b.ad+' '+Math.round(b.w)+'x'+Math.round(b.h)+' @'+Math.round(b.x)+','+Math.round(b.y)); return; }
-    acik++; if(Math.min(a.w,a.h)<40) kucuk.push(a.ad+' '+Math.round(a.w)+'x'+Math.round(a.h)+' @'+Math.round(a.x)+','+Math.round(a.y)); });
+    acik++; if(Math.min(a.w,a.h)<40&&!a.an) kucuk.push(a.ad+' '+Math.round(a.w)+'x'+Math.round(a.h)+' @'+Math.round(a.x)+','+Math.round(a.y)); });
   return {kucuk, ortu, acik, perde:H.filter(perde).length};
 }"""
 
@@ -63,3 +63,33 @@ def denetle_ek(pg, hata, ad=''):
     calan = pg.evaluate("()=>window.__game.sound.sounds.some(x=>x.isPlaying)")
     if not acilis_sesi and not kapanis_sesi and not (calan and d0['savas'] and ad in ('savas', 'sonsuz')): r['T6'].append('açılışta ve kapanışta ses yok')
     return r
+
+
+# ---- N110 / T3 + T8: kare izci (hareket ve performans), her durumda 2 + 2,5 sn ----
+# Aşama A yalnız kare zamanlarını tutar (T8). Aşama B her karede sahne nesnelerinin konumunu karşılaştırır (T3):
+# bir nesne iki ardışık karede görünür ve opak kalıp tek karede ATLAMA kadar yer değiştirdiyse "ışınlanma" sayılır.
+PERF_JS = """async ([sureA, sureB, ATLAMA])=>{
+  const g=window.__game;
+  const kare=(ms)=>new Promise(r=>{const t=[]; const t0=performance.now(); const f=(n)=>{t.push(n); if(n-t0<ms) requestAnimationFrame(f); else r(t)}; requestAnimationFrame(f)});
+  const a=await kare(sureA); const d=[]; for(let i=1;i<a.length;i++) d.push(a[i]-a[i-1]); d.sort((x,y)=>x-y);
+  const q=p=>d.length?d[Math.min(d.length-1,Math.floor(d.length*p))]:0;
+  const m={kare:a.length, fps:+(a.length/(sureA/1000)).toFixed(1), p50:+q(.5).toFixed(1), p95:+q(.95).toFixed(1), maks:+(d.length?d[d.length-1]:0).toFixed(1), uzun:d.filter(x=>x>100).length};
+  const onc=new WeakMap(); const ihlal=[]; let n=0;
+  const gor=(o)=>{ for(let c=o;c;c=c.parentContainer){ if(!c.visible||c.alpha===0) return false } return true };
+  const dunya=(o)=>{ const mt=o.getWorldTransformMatrix?o.getWorldTransformMatrix():null; return mt?[mt.tx,mt.ty]:[o.x,o.y] };
+  const tara=()=>{ for(const sc of g.scene.getScenes(true)){ const L=sc.children?sc.children.list:[]; for(const o of L){ if(!o.active||o.type==='Zone'||o.type==='Graphics') continue; if(o.texture&&/^sv_durum_/.test(o.texture.key)) continue; /* havuzdaki durum rozeti her karede başka düşmana atanır: ışınlanma değil */ const v=gor(o)&&o.alpha>0.05; const p=dunya(o); const e=onc.get(o); if(e&&e.v&&v){ const dx=Math.abs(p[0]-e.p[0]), dy=Math.abs(p[1]-e.p[1]); if(Math.max(dx,dy)>ATLAMA&&ihlal.length<40) ihlal.push([sc.scene.key,o.type,o.texture?.key||(o.text||'').slice(0,18)||o.name||'',Math.round(dx),Math.round(dy)]) } onc.set(o,{p,v}) } } n++ };
+  await new Promise(r=>{const t0=performance.now(); const f=(t)=>{ tara(); if(t-t0<sureB) requestAnimationFrame(f); else r() }; requestAnimationFrame(f)});
+  return {m, ihlal, taranan:n};
+}"""
+def perf_baslat(pg, sureA=2000, sureB=2500, atlama=260):
+    pg.evaluate('(a)=>{window.__perf=(%s)(a)}' % PERF_JS, [sureA, sureB, atlama])  # beklemeden: ölçüm sürerken gerçek fare verilebilir
+def perf_olc(pg, sureA=2000, sureB=2500, atlama=260, hazir=False):
+    if not hazir: perf_baslat(pg, sureA, sureB, atlama)
+    r = pg.evaluate('()=>window.__perf'); m = r['m']; T3 = []; T8 = []
+    sey = {}
+    for x in r['ihlal']: sey['%s:%s %s' % (x[0], x[1], x[2])] = x
+    for k, x in list(sey.items())[:6]: T3.append('ışınlanma %s (%d,%d px)' % (k, x[3], x[4]))
+    if m['maks'] > 400: T8.append('kare takılması %d ms' % m['maks'])
+    if m['p95'] > 66: T8.append('p95 kare süresi %.0f ms' % m['p95'])
+    if m['fps'] < 15: T8.append('ortalama %.0f kare/sn' % m['fps'])
+    return {'T3': T3, 'T8': T8, 'olcum': m}

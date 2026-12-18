@@ -19308,12 +19308,20 @@ class _s extends Phaser.Scene {
         o.disableInteractive();
         this.tweens.add({ targets: o, scale: o.scale * 1.25, alpha: 0, duration: 220, onComplete: () => o.destroy() });
       };
+      let canliH = [];
       let hedef = () => {
         if (bitti) return;
-        let x = (Math.random() - 0.5) * (PW - 360),
-          y = -PH / 2 + 260 + Math.random() * (PH - 420),
-          o = M("mini_okcu_hedef") ? wt(C(this, x, y, "mini_okcu_hedef", 1).setOrigin(0.5), 150) : this.add.circle(x, y, 60, 12088115);
-        (o.setInteractive({ useHandCursor: !0 }), o.on("pointerdown", () => vur(o, 1)), t.add(o));
+        canliH = canliH.filter((q) => q.active);
+        // yeni hedef canlı bir hedefin üstüne binmez (altta kalan hedefe dokunulamıyordu)
+        let x = 0,
+          y = 0;
+        for (let dn = 0; dn < 12; dn++) {
+          x = (Math.random() - 0.5) * (PW - 360);
+          y = -PH / 2 + 260 + Math.random() * (PH - 420);
+          if (canliH.every((q) => Math.hypot(q.x - x, q.y - y) > 140)) break;
+        }
+        let o = M("mini_okcu_hedef") ? wt(C(this, x, y, "mini_okcu_hedef", 1).setOrigin(0.5), 150) : this.add.circle(x, y, 60, 12088115);
+        (o.setInteractive({ useHandCursor: !0 }), o.on("pointerdown", () => vur(o, 1)), t.add(o), canliH.push(o));
         let s0 = o.scale;
         (o.setScale(0), this.tweens.add({ targets: o, scale: s0, duration: 160, ease: "Back.Out" }));
         this.time.delayedCall(1300, () => o.active && this.tweens.add({ targets: o, scale: 0, duration: 150, onComplete: () => o.destroy() }));
