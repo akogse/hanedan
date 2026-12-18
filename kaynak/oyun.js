@@ -26196,7 +26196,7 @@ class Os extends Phaser.Scene {
         LH = 46;
       (lv.fillStyle(0x0b0f1c, 0.88), lv.fillRoundedRect(-LW / 2, -14 - LH / 2, LW, LH, 12), lv.lineStyle(2, 0xa8853c, 1), lv.strokeRoundedRect(-LW / 2, -14 - LH / 2, LW, LH, 12));
       s.add([lv, ad]);
-      (this.bossYeni = { dol, iz, iw }), (this.bossBarX = [0, 0]), (this.bossBar = s), (this.bossFill = this.add.graphics());
+      (this.bossYeni = { dol, iz, iw }), (this.bossBarX = [0, 0]), (this.bossBar = s), this.bossFill?.destroy(), (this.bossFill = this.add.graphics()), a.destroy(); // her boş boss çubuğunda iki Graphics sızıyordu (T19)
       return;
     }
     this.bossYeni = null;
