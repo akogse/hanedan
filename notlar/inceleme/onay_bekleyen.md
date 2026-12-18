@@ -20,6 +20,7 @@ Görüntüler "sonra" hâlidir (932x430 TR). "Önce" için 17 Ara akşamındaki 
 | giriş kahraman seçimi | onay/giris_kahraman.jpg | Ayraç unvanın altında; açıklama çerçeveden ayrıldı |
 
 ## İnceleyen onayı — görüntüsü olmayanlar
+- Giriş kahraman kartlarında pasif açıklaması sığdırmayla 39 puntonun altında (onay/giris_secim.jpg); metin kısaltma ya da kart yerleşimi kararı gerekir.
 - N107/N108/N109 sesler: N107/ses_anlari.webm (kulakla dinlenmedi; son yedi ses doğrudan çalındı).
 - Android geri tuşu artık rün seçimi ve demo reklam katmanını kapatıyor (önce perde açık kalıyordu).
 - N105 kalanı: yaziRol yardımcısı yazılmadı; sığdırmayla 38 ve altına inen satırlar yazi_dokumu.md'de.
