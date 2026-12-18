@@ -303,6 +303,7 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- BİTTİ T17 (çalışan): araclar/kayit_denetimi.py — 9 bozuk/eski kayıtla açılış ve harita; sayfa hatası ve HATA paneli 0.
 - BİTTİ N98 giriş (çalışan): açılıştan ilk savaş konuşmasına kadar TR/EN tarandı (kimlik, krallık adı, kahraman seçimi, perde kartı, konuşma, ilk yönlendirme); kural ihlali ve sayfa hatası yok. Kesit: onay/giris_secim.jpg, onay/giris_konusma.jpg.
 - DURUM N110 (çalışan): kapsam %43 dolu (463/1078), bulgulu 4. T4/T5/T6/T9 (ek_denetim.py), T12 (hz_denetimi.py: 30/60/120 Hz düşman yolu farkı %0,1, tek bölüm), T13 (667x375, 1180x820, 1000x430 sıfır) eklendi. Açık bulgu: rün sekmesi yuvaları 32 px, emanet sekmesinde üst üste iki hedef, düşman kartı/konuşma açılışında ses yok.
 - BULGU (çalışan): giriş kahraman kartlarında süs ayracı unvanın üstünden geçiyordu, açıklama iç çerçeveye değiyordu. Düzeltildi. Açılış, Bilgi, kimlik, krallık adı, kahraman seçimi TR/EN kapı kurallarıyla tarandı: sıfır.
