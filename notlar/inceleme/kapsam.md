@@ -68,7 +68,7 @@ Dolu hücre: 463 / 1078 (%43). Bulgulu hücre: 0.
 | T16 giriş sınırları | Android geri tuşu: pencere, rün seçimi, reklam ve bilgi katmanını kapatıyor (tarayıcıda ölçüldü; cihazda denenmedi). Çoklu dokunma denetlenmedi |
 | T17 kayıt/sürüm | saat geri alma istismarı kapatıldı. İleri alma sunucusuz engellenemez. 9 bozuk/eski kayıtla açılış temiz (araclar/kayit_denetimi.py) |
 | T18 ağ/para | Geri Yükle ve UMP/ATT kodu var; gerçek reklam/mağaza kullanıcıya bağlı |
-| T19 uzun oturum | 12 dk / 51 dalga sonsuz modda bellek ve doku sabit; iki sızıntı düzeltildi (araclar/uzun_oturum.py). Gerçek cihaz ısınması denetlenmedi |
+| T19 uzun oturum | 12 dk / 51 dalga sonsuz modda bellek ve doku sabit; iki sızıntı düzeltildi (araclar/uzun_oturum.py). 10 harita↔savaş geçişinde doku/tween/nesne sabit (araclar/gecis_dongusu.py). Gerçek cihaz ısınması denetlenmedi |
 | T20 mağaza uyumu | PrivacyInfo.xcprivacy depoda yok (denetlenecek); Android hedef API: android klasörü henüz yok |
 | T21 yerel ayar | İngilizce tekil/çoğul düzeltildi. Sayı biçimi denetlenmedi |
 | T22 ekonomi | denetlenmedi |

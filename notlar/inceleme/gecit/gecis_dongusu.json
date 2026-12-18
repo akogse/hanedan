@@ -1,0 +1,96 @@
+{
+ "dongu": 10,
+ "ornek": [
+  {
+   "heap": 124,
+   "tex": 534,
+   "tw": 59,
+   "ob": 35,
+   "zamanlayici": 2,
+   "snd": 1,
+   "aktif": "Map,Arka"
+  },
+  {
+   "heap": 87,
+   "tex": 529,
+   "tw": 56,
+   "ob": 34,
+   "zamanlayici": 3,
+   "snd": 1,
+   "aktif": "Map,Arka"
+  },
+  {
+   "heap": 89,
+   "tex": 529,
+   "tw": 56,
+   "ob": 34,
+   "zamanlayici": 3,
+   "snd": 1,
+   "aktif": "Map,Arka"
+  },
+  {
+   "heap": 129,
+   "tex": 529,
+   "tw": 56,
+   "ob": 34,
+   "zamanlayici": 3,
+   "snd": 1,
+   "aktif": "Map,Arka"
+  },
+  {
+   "heap": 86,
+   "tex": 529,
+   "tw": 56,
+   "ob": 34,
+   "zamanlayici": 3,
+   "snd": 1,
+   "aktif": "Map,Arka"
+  },
+  {
+   "heap": 127,
+   "tex": 529,
+   "tw": 56,
+   "ob": 34,
+   "zamanlayici": 3,
+   "snd": 1,
+   "aktif": "Map,Arka"
+  },
+  {
+   "heap": 120,
+   "tex": 529,
+   "tw": 56,
+   "ob": 34,
+   "zamanlayici": 3,
+   "snd": 1,
+   "aktif": "Map,Arka"
+  },
+  {
+   "heap": 93,
+   "tex": 529,
+   "tw": 56,
+   "ob": 34,
+   "zamanlayici": 3,
+   "snd": 1,
+   "aktif": "Map,Arka"
+  },
+  {
+   "heap": 102,
+   "tex": 529,
+   "tw": 56,
+   "ob": 34,
+   "zamanlayici": 3,
+   "snd": 1,
+   "aktif": "Map,Arka"
+  },
+  {
+   "heap": 130,
+   "tex": 529,
+   "tw": 56,
+   "ob": 34,
+   "zamanlayici": 3,
+   "snd": 1,
+   "aktif": "Map,Arka"
+  }
+ ],
+ "sorun": []
+}
