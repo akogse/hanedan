@@ -2,3 +2,4 @@
 18.12 14:03 | bitti: N112 a+b (kahraman pasif, brifing 39pt) | sıradaki: yaziRol yardımcısı, temiz tam geçit
 18.12 14:03 | yaziRol: gecit olcumu basladi (39 alti liste) | sirada: yaziRol yardimcisi + tasima
 18.12 14:18 | bitti: N112 a+b | sirada: yaziRol (gecit olcumu suruyor)
+18.12 14:48 | yaziRol: dugme yazi tabani 39 yapildi, tam gecit olcuyor | sirada: etiket/govde 39 alti satirlar
