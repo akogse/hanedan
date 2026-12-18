@@ -14,3 +14,4 @@
 18.12 17:18 | N114 bekliyor: kullanici Sentry kaydini yapacak; diger boyutlar gecit 0 | sirada: yaziRol, emulator
 18.12 17:48 | N114: Sentry hesabi acildi (AB), kullanici proje/DSN adimlarinda | sirada: IP saklama kapali, scrubber, Codemagic SENTRY_DSN
 18.12 17:58 | N114: SENTRY_DSN Codemagic'e eklendi (grup sentry), yaml push edildi | sirada: IP saklama/scrubber, dogrulama
+18.12 18:00 | N114 Sentry kurulumu tamam (AB, IP kapali, scrubber acik, DSN Codemagic'te) | acik: derleme sonrasi test hatasi dogrulamasi
