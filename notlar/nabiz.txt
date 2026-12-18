@@ -21,3 +21,4 @@
 18.12 10:49 | akış kare izci EN turunda; harita sürükleme için önce yakınlaştırma gerekiyor
 18.12 11:15 | bitti: T3/T8 tam kapsam, tablo güncel | sıradaki: boş sütunlar
 18.12 11:19 | haritada açılan pencere günlük ödül takvimi (tasarım gereği); yeni görev yok
+18.12 11:36 | bitti: T14 kesinti | sıradaki: T22 ekonomi, T21 yerel ayar
