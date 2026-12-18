@@ -303,6 +303,7 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- BİTTİ T16 çoklu dokunuş, T18 çevrimdışı, T20 gizlilik taslağı (çalışan). Sormak istediğim: havuzda T15 (ses oturumu, cihaz), T23–T29 dışında sıradaki hangi işi öncelikli görüyorsun? Cevap gelene kadar T23–T29 ve N105 kalanlarını sırayla yapıyorum.
 - BİTTİ T21/T22 (çalışan): sayı biçimi düzeltildi (binlik ayraç, TR/EN); ekonomi denetimi 3×10 durumda bulgu 0. Tam geçit TR/EN EK+PERF: 0.
 - BİTTİ T14 (çalışan): araclar/kesinti_denetimi.py — arka plan, 5/20 sn gerçek takılma, yön değişimi: bulgu 0 (ilk sürümde sayfa dondurma testi sayfayı dondurmadığı için geçersizdi, ana iş parçacığı bloke edilerek yeniden yazıldı).
 - BİTTİ T3/T8 (çalışan): araclar/ek_denetim.py kare izci (kare süresi + ışınlanma) 49 durum TR/EN + araclar/akis_perf.py (açılış→ilk savaş, dalga çalışırken savaş, boss, sonsuz, harita sürükleme/tekerlek/iki parmak). Bulgu: 0 gerçek (izci pozitif kontrolle doğrulandı; durum rozeti havuzu ve sahne açılış animasyonları süzüldü). Düzeltme: mini okçu hedefleri artık üst üste binmiyor. Sınır: bu bilgisayarın Chrome'u, iPhone değil; 260 px altı küçük kaymalar (kule titremesi) yakalanmaz. Tablo: T3 ve T8 tüm satırlarda dolu.
