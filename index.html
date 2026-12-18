@@ -23689,8 +23689,7 @@ class Rs extends Phaser.Scene {
           u.strokePath(),
           u.setPosition(a + d, s + h));
         let f = this.add.ellipse(a + d + 60, s + h + 230, 26, 9, 0, 0.16).setDepth(-450);
-        (this.tweens.add({ targets: u, scaleY: 0.35, yoyo: !0, repeat: -1, duration: 240 + l * 25 }),
-          this.tweens.add({ targets: [u], x: i + d, y: s + h + o, duration: n, onComplete: () => u.destroy() }),
+        (((fl) => (this.tweens.add({ targets: [u], x: i + d, y: s + h + o, duration: n, onComplete: () => (fl.remove(), u.destroy()) })))(this.tweens.add({ targets: u, scaleY: 0.35, yoyo: !0, repeat: -1, duration: 240 + l * 25 })), // kuş kanat tween'i kuşla birlikte kaldırılır (T19)
           this.tweens.add({
             targets: [f],
             x: i + d + 60,

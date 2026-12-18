@@ -303,6 +303,7 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- BİTTİ T19 (çalışan): 12 dk/51 dalga: bellek 193–220 MB, doku 659'da sabit, Hud 25 sabit. Bulgu+düzeltme: kuş sürüsünün kanat tween'i (sonsuz yoyo) kuş yok olunca kalıyordu (dalga başına ~10 sızan tween, 102→364); kuşla birlikte kaldırılıyor, ölü hedefli tween 81→0.
 - BİTTİ T19 sızıntı (çalışan): showBoss yeni boss çubuğu dalında her boss için iki Graphics (kullanılmayan `a` ve eski bossFill) sahnede kalıyordu; düzeltildi (3 dk: Graphics 1→7 iken 1→2).
 - BİTTİ T19 (çalışan): araclar/uzun_oturum.py — Sonsuz Kuşatma 3x hızda 6 dk (29 dalga): JS bellek 192–215 MB dalgalı artış yok, doku 625→648, hata 0. Gözlem: Hud nesne sayısı 24→37 yavaş artıyor (dalga başına ~0,4); kritik değil, kaynağı bakılmadı.
 - BİTTİ T17 (çalışan): araclar/kayit_denetimi.py — 9 bozuk/eski kayıtla açılış ve harita; sayfa hatası ve HATA paneli 0.
