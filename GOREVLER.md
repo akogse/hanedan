@@ -303,6 +303,7 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- BİTTİ T14 (çalışan): araclar/kesinti_denetimi.py — arka plan, 5/20 sn gerçek takılma, yön değişimi: bulgu 0 (ilk sürümde sayfa dondurma testi sayfayı dondurmadığı için geçersizdi, ana iş parçacığı bloke edilerek yeniden yazıldı).
 - BİTTİ T3/T8 (çalışan): araclar/ek_denetim.py kare izci (kare süresi + ışınlanma) 49 durum TR/EN + araclar/akis_perf.py (açılış→ilk savaş, dalga çalışırken savaş, boss, sonsuz, harita sürükleme/tekerlek/iki parmak). Bulgu: 0 gerçek (izci pozitif kontrolle doğrulandı; durum rozeti havuzu ve sahne açılış animasyonları süzüldü). Düzeltme: mini okçu hedefleri artık üst üste binmiyor. Sınır: bu bilgisayarın Chrome'u, iPhone değil; 260 px altı küçük kaymalar (kule titremesi) yakalanmaz. Tablo: T3 ve T8 tüm satırlarda dolu.
 - BİTTİ T19 geçiş (çalışan): 10 harita↔savaş geçişi: doku 529, tween 56, nesne 34 sabit; JS bellek tabanı 86→93 MB (GC dalgalanması). araclar/gecis_dongusu.py.
 - BİTTİ T19 (çalışan): 12 dk/51 dalga: bellek 193–220 MB, doku 659'da sabit, Hud 25 sabit. Bulgu+düzeltme: kuş sürüsünün kanat tween'i (sonsuz yoyo) kuş yok olunca kalıyordu (dalga başına ~10 sızan tween, 102→364); kuşla birlikte kaldırılıyor, ölü hedefli tween 81→0.

@@ -88,7 +88,7 @@ Dolu hücre: 590 / 1128 (%52). Bulgulu hücre: 0.
 | T11 cihaz yakınlığı | WebKit kurulu, TR tam tur koşuyor. Android benzeticisi YOK: SDK kurulumu ve lisans kabulü kullanıcıya bağlı |
 | T12 kare hızı | 30/60/120 Hz'de aynı yol (araclar/hz_denetimi.py), yalnız savaş; menü animasyonları denetlenmedi |
 | T13 ekran çeşitliliği | 932x430 + 667x375, 844x390, 1000x430, 1180x820 tam geçit sıfır bulgu; 21:9 ve 4:3 oranları bu boyutlarla taklit edildi, gerçek iPad denenmedi |
-| T14 kesintiler | arka plana alınca savaş duraklıyor (düzeltildi, Chromium). Arama/sistem öldürmesi: cihaz gerekir |
+| T14 kesintiler | arka plana alınca savaş duraklıyor; ana iş parçacığı 5 ve 20 sn bloke edilince (kilit/askıya alma benzeri) düşman yalnız 13 px ilerliyor, yeni dalga üretilmiyor; yön/boyut değişimi savaşı bozmuyor (araclar/kesinti_denetimi.py). Gelen arama sesi, sistem öldürmesi, düşük pil: cihaz gerekir |
 | T15 ses oturumu | kullanıcıya bağlı (iPhone) |
 | T16 giriş sınırları | Android geri tuşu: pencere, rün seçimi, reklam ve bilgi katmanını kapatıyor (tarayıcıda ölçüldü; cihazda denenmedi). Çoklu dokunma denetlenmedi |
 | T17 kayıt/sürüm | saat geri alma istismarı kapatıldı. İleri alma sunucusuz engellenemez. 9 bozuk/eski kayıtla açılış temiz (araclar/kayit_denetimi.py) |
