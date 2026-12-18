@@ -1,1 +1,1 @@
-13:05 | inceleyen: N112 onay incelemesi + kararlar | sıradaki: N112 → N101 kalanı
+13:40 | inceleyen: N113 hata raporlama + yedek doğrulama | sıradaki: N112, N113
