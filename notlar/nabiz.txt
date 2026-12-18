@@ -11,3 +11,4 @@
 18.12 05:54 | bitti: T19 uzun oturum | sıradaki: Hud nesne artışı, T14
 18.12 06:31 | bitti: Hud Graphics sızıntısı düzeltildi | sıradaki: havuz
 18.12 06:48 | T19 doku tavanı için 12 dk tur koşuyor
+18.12 07:31 | bitti: tween sızıntısı düzeltildi | sıradaki: havuz
