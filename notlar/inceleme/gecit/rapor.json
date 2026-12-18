@@ -1,0 +1,33 @@
+{
+ "ham": {
+  "dsnsiz_istek": 0,
+  "dsnsiz_panel": true,
+  "olay_sayisi": 4,
+  "mesajlar": [
+   "eksik doku: olmayan_doku_x",
+   "rapor-red",
+   "rapor-testi",
+   "Cannot read properties of null (reading 'tweens')"
+  ],
+  "ornek": {
+   "tags": {
+    "dil": "tr",
+    "platform": "web",
+    "sahne": "Opening"
+   },
+   "kare": [
+    {
+     "function": "initialize.add",
+     "filename": "app:///index.html",
+     "lineno": 86,
+     "colno": 1147594,
+     "in_app": true
+    }
+   ]
+  },
+  "dsnli_panel": false,
+  "kuyruk": 1,
+  "kuyruk_sonra": 0
+ },
+ "sorun": []
+}

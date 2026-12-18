@@ -3,6 +3,8 @@
 #         yuklenir. "Code signing identities" altinda iOS dagitim sertifikasi uretilir (Generate) ve com.dynastysiege
 #         App Store profili cekilir (Fetch profiles). Ortam degiskeni grubu gerekmez.
 #  - Android: Codemagic "Code signing identities > Android keystores" altinda "hanedan_keystore" adli anahtar
+#  - Hata raporlama (Sentry): DSN depoya YAZILMAZ. Codemagic > Environment variables: SENTRY_DSN (gizli), istege bagli SENTRY_ENV.
+#    araclar/www_hazirla.js bunlari index.html'e yazar; SENTRY_DSN bos ise raporlama sessizce kapali kalir.
 workflows:
   ios-testflight:
     name: iOS TestFlight

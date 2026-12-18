@@ -22,7 +22,7 @@ HEDEF = r"""()=>{const g=window.__game, cv=g.canvas.getBoundingClientRect(), K=c
   const ust=(px,py)=>{for(let i=H.length-1;i>=0;i--){const a=H[i]; if(Math.abs(px-a.x)<=a.w/2&&Math.abs(py-a.y)<=a.h/2) return i;} return -1};
   const kucuk=[], ortu=[]; let acik=0, son=-1; H.forEach((a,i)=>{ if(perde(a)) son=i; });
   H.forEach((a,i)=>{ if(perde(a)||i<son||a.w>=W*0.6) return; /* perdenin altındaki hedefler zaten erişilemez */ if(a.x<0||a.y<0||a.x>W||a.y>HH) return; const t=ust(a.x,a.y);
-    if(t!==i){ const b=H[t]; if(b&&!perde(b)&&b.w<W*0.6&&!(Math.abs(b.x-a.x)<6&&Math.abs(b.y-a.y)<6)) ortu.push(a.ad+' @'+Math.round(a.x)+','+Math.round(a.y)+' '+Math.round(a.w)+'x'+Math.round(a.h)+' <- '+b.ad+' '+Math.round(b.w)+'x'+Math.round(b.h)+' @'+Math.round(b.x)+','+Math.round(b.y)); return; }
+    if(t!==i){ const b=H[t]; if(b&&!perde(b)&&b.w<W*0.6&&!(a.w>b.w*1.5&&a.h>b.h*1.5)&&!(Math.abs(b.x-a.x)<6&&Math.abs(b.y-a.y)<6)) ortu.push(a.ad+' @'+Math.round(a.x)+','+Math.round(a.y)+' '+Math.round(a.w)+'x'+Math.round(a.h)+' <- '+b.ad+' '+Math.round(b.w)+'x'+Math.round(b.h)+' @'+Math.round(b.x)+','+Math.round(b.y)); return; }
     acik++; if(Math.min(a.w,a.h)<40&&!a.an) kucuk.push(a.ad+' '+Math.round(a.w)+'x'+Math.round(a.h)+' @'+Math.round(a.x)+','+Math.round(a.y)); });
   return {kucuk, ortu, acik, perde:H.filter(perde).length};
 }"""
@@ -34,10 +34,25 @@ DURUM = """()=>{const g=window.__game, m=g.scene.getScene('Map'), h=g.scene.getS
   return {harita, savas, modal:harita?(m.modal?.length??0):0, kart:savas?!!h.infoCard?.active:false, menu:savas?!!b.menu:false,
     duraklat:savas?!!h.duraklatKapat:false, sonuc:savas?!!h.sonucEkrani:false, modalOpen:savas?!!h.modalOpen:false}}"""
 
+# ---- T24: derinlik/sıralama. Çizim sırasında bir yazının ÜSTÜNE, onu büyük bölümüyle örten opak bir görsel/şekil çizilmişse yazı kaybolmuştur. ----
+DERINLIK = r"""()=>{const g=window.__game, cv=g.canvas.getBoundingClientRect(), K=cv.height/g.scale.height, W=cv.width, HH=cv.height, L=[];
+  let kok=0; const gez=(o,sc,cam)=>{ if(!o.visible||(o.alpha??1)<=0.02) return; if(o.list&&o.type==='Container'){ o.list.forEach(c=>gez(c,sc,cam)); return; }
+    let a=o.alpha??1, p=o.parentContainer; while(p){ if(!p.visible) return; a*=p.alpha??1; p=p.parentContainer; }
+    if(a<=0.02||!o.getBounds) return; const b=o.getBounds(); if(!b||!isFinite(b.width)||b.width<=0) return;
+    const sb=o.scrollFactorX===0, z=cam.zoom, x=(sb?b.x:(b.x-cam.worldView.x)*z)*K, y=(sb?b.y:(b.y-cam.worldView.y)*z)*K, w=b.width*(sb?1:z)*K, h=b.height*(sb?1:z)*K;
+    L.push({kok,cr:!!o.isCropped||!!o.mask,t:o.type,a,x,y,w,h,txt:o.type==='Text'?o.text:'',tex:o.texture?.key||'',sce:sc.scene.key}); };
+  for(const sc of g.scene.getScenes(true).filter(s=>!['Arka','Boot'].includes(s.scene.key))){ sc.children.depthSort?.(); sc.children.list.forEach(o=>{ kok=sc.scene.key+':'+(sc.children.list.indexOf(o)); gez(o,sc,sc.cameras.main); }); }
+  const out=[];
+  L.forEach((a,i)=>{ if(a.t!=='Text'||!a.txt||a.a<0.5||a.w<4||a.h<4||a.x>W||a.y>HH||a.x+a.w<0||a.y+a.h<0) return;
+    for(let j=i+1;j<L.length;j++){ const b=L[j]; if(b.t==='Text'||b.cr||b.kok!==a.kok||/dunya_kus|efx_/.test(b.tex)||b.a<0.9||b.w>=W*0.6&&b.h>=HH*0.6) continue; if(!/Image|Sprite|Graphics|Rectangle|NineSlice|TileSprite/.test(b.t)) continue;
+      const ox=Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)), oy=Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)); if(ox*oy>=0.7*a.w*a.h){ out.push(JSON.stringify(a.txt.slice(0,24))+' örtülü: '+b.t+(b.tex?'('+b.tex+')':'')+' '+Math.round(b.w)+'x'+Math.round(b.h)); break; } } });
+  return out.slice(0,6); }"""
+
 def denetle_ek(pg, hata, ad=''):
     """Açık durumu yoklar; döner {sınıf: [bulgu]} (boş liste = geçti)."""
-    r = {'T4': [], 'T5': [], 'T6': [], 'T9': []}
+    r = {'T4': [], 'T5': [], 'T6': [], 'T9': [], 'T24': []}
     h = pg.evaluate(HEDEF)
+    r['T24'] = pg.evaluate(DERINLIK)
     r['T4'] = ['küçük hedef ' + x for x in h['kucuk']][:6] + ['örtülü hedef ' + x for x in h['ortu']][:6]
     acilis_sesi = pg.evaluate("()=>window.__ses.length")
     d0 = pg.evaluate(DURUM)

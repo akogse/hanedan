@@ -3704,10 +3704,102 @@ var st = Es(),
   Is = Math.round(w * q);
 // Hata kalkanı: tek bir hata oyun döngüsünü durdurup ekranı dondurmasın (ses çalmaya devam ediyor, görüntü donuyordu).
 // Hata yakalanır, oyun sürer; ekranın köşesinde kısa bir kayıt çıkar (ekran görüntüsüyle hatanın yeri bulunur).
+// N113: otomatik hata raporlama (Sentry zarf biçimi, SDK'sız: kişisel veri yok, oturum tekrarı yok, performans izleme yok).
+// DSN derlemeden gelir (window.HK_ORTAM.dsn); boşsa her şey kapalıdır. Oyuncuya hiçbir şey gösterilmez. Çevrimdışıyken biriktirir.
+var Rapor = (() => {
+  let ort = window.HK_ORTAM || {},
+    cozum = /^(https?):\/\/([^@:\/]+)@([^\/]+)\/((?:[^\/]+\/)*)(\d+)$/.exec(String(ort.dsn || "").trim()),
+    native = !!window.Capacitor?.isNativePlatform?.(),
+    KUYRUK = "hk-rapor-kuyruk",
+    KURULUM = "hk-kurulum-id",
+    gorulen = {},
+    toplam = 0,
+    kurulum = "";
+  let uc = cozum ? cozum[1] + "://" + cozum[3] + "/" + cozum[4] + "api/" + cozum[5] + "/envelope/?sentry_key=" + cozum[2] + "&sentry_version=7" : "";
+  try {
+    kurulum = localStorage.getItem(KURULUM) || "";
+    if (!kurulum) localStorage.setItem(KURULUM, (kurulum = Array.from({ length: 16 }, () => Math.floor(Math.random() * 16).toString(16)).join("")));
+  } catch {}
+  let ortam = ort.env || (native ? "production" : "test"),
+    surum = () => "dynasty-siege@" + (typeof SURUM === "string" ? SURUM : "?") + (ort.build ? "+" + ort.build : ""),
+    kare = (st) =>
+      String(st || "")
+        .split("\n")
+        .map((x) => /^\s*(?:at\s+)?(?:(.*?)\s+\()?(?:.*?[\/\\])?([^\/\\():]+):(\d+):(\d+)\)?\s*$/.exec(x))
+        .filter(Boolean)
+        .map((m) => ({ function: m[1] || "?", filename: "app:///" + m[2], lineno: +m[3], colno: +m[4], in_app: !0 }))
+        .reverse()
+        .slice(-30),
+    kuyruk = () => {
+      try {
+        return JSON.parse(localStorage.getItem(KUYRUK) || "[]");
+      } catch {
+        return [];
+      }
+    },
+    kuyrukYaz = (k) => {
+      try {
+        localStorage.setItem(KUYRUK, JSON.stringify(k.slice(-20)));
+      } catch {}
+    },
+    yolla = (govde) =>
+      fetch(uc, { method: "POST", body: govde, keepalive: !0 }).then((r) => {
+        if (!r.ok && r.status >= 500) throw new Error("sunucu");
+        return !0;
+      }),
+    bosalt = () => {
+      let k = kuyruk();
+      if (!uc || !k.length || navigator.onLine === !1) return;
+      kuyrukYaz([]);
+      k.forEach((g) => yolla(g).catch(() => kuyrukYaz([...kuyruk(), g])));
+    },
+    zarf = (ev) => {
+      let id = ev.event_id;
+      return JSON.stringify({ event_id: id, sent_at: new Date().toISOString(), dsn: ort.dsn }) + "\n" + JSON.stringify({ type: "event" }) + "\n" + JSON.stringify(ev);
+    },
+    gonder = (ev) => {
+      let g = zarf(ev);
+      if (navigator.onLine === !1) return kuyrukYaz([...kuyruk(), g]);
+      yolla(g).catch(() => kuyrukYaz([...kuyruk(), g]));
+    };
+  if (uc) {
+    window.addEventListener("online", () => setTimeout(bosalt, 1500));
+    setTimeout(bosalt, 6000);
+  }
+  return {
+    acik: !!uc,
+    yakala(e, seviye = "error") {
+      if (!uc) return;
+      try {
+        let ad = String((e && e.name) || "Error").slice(0, 60),
+          ms = String((e && (e.message || e.reason?.message)) || e || "?").slice(0, 300),
+          st = String(e?.stack || e?.reason?.stack || ""),
+          fr = kare(st),
+          anahtar = ad + "|" + ms + "|" + (fr.length ? fr[fr.length - 1].filename + fr[fr.length - 1].lineno : "");
+        if (gorulen[anahtar] || toplam >= 25) return;
+        ((gorulen[anahtar] = 1), toplam++);
+        let sh = window.__game?.scene?.getScenes?.(!0)?.map((x) => x.scene.key).filter((x) => x !== "Arka" && x !== "Hud").join(",");
+        gonder({
+          event_id: Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join(""),
+          timestamp: Date.now() / 1000,
+          platform: "javascript",
+          level: seviye,
+          release: surum(),
+          environment: ortam,
+          exception: { values: [{ type: ad, value: ms, ...(fr.length ? { stacktrace: { frames: fr } } : {}) }] },
+          tags: { dil: (typeof Ue === "function" ? Ue() : "") || "", platform: window.Capacitor?.getPlatform?.() ?? "web", sahne: sh || "" },
+          user: { id: kurulum },
+          sdk: { name: "hk.minimal", version: "1", settings: { infer_ip: "never" } },
+        });
+      } catch {}
+    },
+  };
+})();
 var hataSay = 0;
 function hataGoster(e) {
   try {
     hataSay++;
+    Rapor.yakala(e);
     let ms = String((e && (e.message || e.reason?.message || e)) || "?").slice(0, 160),
       st = String(e?.stack || e?.reason?.stack || "")
         .split("\n")
@@ -3715,6 +3807,7 @@ function hataGoster(e) {
         .map((x) => x.replace(/https?:\/\/[^ )]*\//g, "").trim())
         .join(" | ")
         .slice(0, 400);
+    if (Rapor.acik) return; // raporlama açıkken oyuncuya hata paneli gösterilmez
     let d = document.getElementById("hataKutu");
     if (!d) {
       d = document.createElement("div");
@@ -7648,6 +7741,45 @@ function kayitOnar(k) {
   if (!(k.hero in v.heroXp)) k.hero = v.hero;
   return k;
 }
+// N113-2: kayıt aynası. WKWebView/WebView localStorage tek başına silinebilir ya da yedeğe girmeyebilir; kayıt ayrıca Capacitor Preferences'a
+// (iOS: UserDefaults → iCloud yedeği; Android: SharedPreferences → otomatik yedek) yazılır. localStorage'da kayıt yoksa oradan geri yüklenir.
+var Yedek = (() => {
+  let ANAHTAR = "hk-kayit-yedek",
+    KAYIT = "hanedan-kusatmasi-save-v1",
+    pr = () => (window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins?.Preferences : null),
+    hazir = !1,
+    son = "",
+    zm = null;
+  let yaz = () => {
+    zm = null;
+    try {
+      let v = localStorage.getItem(KAYIT);
+      if (v && v !== son) ((son = v), pr()?.set({ key: ANAHTAR, value: v }));
+    } catch {}
+  };
+  // başlangıç: kayıt varsa aynalama başlar; yoksa Preferences'tan geri yüklenir (sayfa bir kez yeniden yüklenir)
+  try {
+    if (pr()) {
+      if (localStorage.getItem(KAYIT)) hazir = !0;
+      else
+        Promise.resolve(pr().get({ key: ANAHTAR }))
+          .then((r) => {
+            if (r?.value && !sessionStorage.getItem("hk-yedek-dondu")) {
+              (sessionStorage.setItem("hk-yedek-dondu", "1"), localStorage.setItem(KAYIT, r.value), location.reload());
+            } else hazir = !0;
+          })
+          .catch(() => (hazir = !0));
+      window.addEventListener("pagehide", () => hazir && yaz());
+      document.addEventListener("visibilitychange", () => document.hidden && hazir && yaz());
+    }
+  } catch {}
+  return {
+    // her kayıtta çağrılır; yazma 2 sn'de bir toplanır
+    iste() {
+      if (hazir && pr() && !zm) zm = setTimeout(yaz, 2000);
+    },
+  };
+})();
 function Us() {
   try {
     let e = localStorage.getItem("hanedan-kusatmasi-save-v1");
@@ -7689,6 +7821,7 @@ function Us() {
 function j() {
   try {
     localStorage.setItem("hanedan-kusatmasi-save-v1", JSON.stringify(xe));
+    Yedek.iste();
   } catch {}
 }
 function P() {
@@ -10979,7 +11112,7 @@ function dokuHazir(sahne, anahtarlar) {
     g0 = P0.get;
   P0.get = function (k) {
     let r = g0.call(this, k);
-    if (typeof k === "string" && k && k !== "__MISSING" && r.key === "__MISSING") (window.__eksikDoku ??= []).push(k);
+    if (typeof k === "string" && k && k !== "__MISSING" && r.key === "__MISSING") ((window.__eksikDoku ??= []).push(k), !/^[0-9a-f]{8}-[0-9a-f]{4}-/.test(k) && Rapor.yakala({ name: "MissingTexture", message: "eksik doku: " + k }, "warning"));
     return r;
   };
 }
