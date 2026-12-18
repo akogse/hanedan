@@ -10,6 +10,7 @@ PENCERE = [('magaza_hazine', 's.magaza("hazine")'), ('magaza_ayricalik', 's.maga
            ('ustalik', 's.sanSalonu("usta")'), ('kahraman', 's.heroPanel()'), ('canta', 's.cantaPanel()'), ('tac_agaci', 's.tacAgaci()'),
            ('detay_aldric', 's.heroDetay("aldric")'), ('detay_sarya', 's.heroDetay("sarya")')]
 OZET = """()=>{const t=P(); const sa=(o)=>o?JSON.stringify(o):''; return {hz:t.treasure??0, el:t.diamonds??0, sig:sa(t.tkStok)+'|'+sa(t.emanetKademe)+'|'+(t.yuva3?1:0)+'|'+sa(t.ustalik)+'|'+sa(t.heroXp)+'|'+sa(t.heroKademe)+'|'+sa(t.tacAgaci)+'|'+sa(t.runeler)+'|'+sa(t.rune)}}"""
+LISTE = E.HEDEF.replace('return {kucuk, ortu, acik, perde:H.filter(perde).length};', 'return H.filter((a,i)=>!perde(a)&&i>=son);')
 sorun = []; kayit = {}
 def tikla(pg, t):
     pg.mouse.click(t['x'], t['y'])
@@ -29,7 +30,7 @@ with sync_playwright() as p:
             pg.evaluate("()=>{const s=window.__game.scene.getScene('Map'); %s}" % js); pg.wait_for_timeout(2500)
             b0 = pg.evaluate(OZET); gorulen = set(); tik = 0
             for tur in range(60):
-                h = pg.evaluate(E.HEDEF)
+                h = pg.evaluate(LISTE)
                 hed = [x for x in h if not (x['w'] >= 880 and x['h'] >= 400) and 0 < x['x'] < 932 and 0 < x['y'] < 430]
                 hed = [x for x in hed if ('%d,%d' % (x['x'] // 6, x['y'] // 6)) not in gorulen]
                 if not hed: break
@@ -38,7 +39,8 @@ with sync_playwright() as p:
                 tikla(pg, x); tik += 1; pg.wait_for_timeout(350)
                 o = pg.evaluate(OZET)
                 if o['hz'] < 0 or o['el'] < 0: sorun.append('%s/%s: para negatif (hazine %d, elmas %d) hedef %s' % (mod, ad, o['hz'], o['el'], x['ad'])); break
-                if o['hz'] > hz or o['el'] > el: sorun.append('%s/%s: para ARTTI (hazine %d>%d, elmas %d>%d) hedef %s' % (mod, ad, o['hz'], hz, o['el'], el, x['ad'])); break
+                # mağaza: web demosu onay penceresiyle ödül verir (cihazda yalnız mağaza olayı verir); bilinçli
+                if not ad.startswith('magaza') and (o['hz'] > hz or o['el'] > el): sorun.append('%s/%s: para ARTTI (hazine %d>%d, elmas %d>%d) hedef %s' % (mod, ad, o['hz'], hz, o['el'], el, x['ad'])); break
                 if not pg.evaluate("()=>window.__game.scene.getScene('Map').modal?.length"): pg.evaluate("()=>{const s=window.__game.scene.getScene('Map'); %s}" % js); pg.wait_for_timeout(1500)
             b1 = pg.evaluate(OZET)
             if mod == 'parasiz' and b1['sig'] != b0['sig']: sorun.append('parasiz/%s: parasız satın alma oldu (envanter değişti)' % ad)
