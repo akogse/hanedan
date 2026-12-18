@@ -54,3 +54,8 @@ Görüntüler "sonra" hâlidir (932x430 TR). "Önce" için 17 Ara akşamındaki 
 - Hesap kullanıcı tarafından Google ile açıldı, veri bölgesi AB seçildi. "Set up manually" ile JavaScript projesi oluşturuluyor (depo bağlanmadı, ajan komutu kullanılmadı).
 - Kalan (kullanıcıyla): proje ayarlarında IP saklama kapalı + Data Scrubber açık; DSN'yi Codemagic'te gizli `SENTRY_DSN` olarak ekle; auth token yalnız kaynak haritası gerekirse (kod küçültülmediği için şimdilik gerekmiyor); test hatası → panoda görünme doğrulaması.
 - Yerel doğrulama zaten var: `araclar/rapor_denetimi.py` (sahte alıcıyla zarf biçimi, çevrimdışı kuyruk, PII yok).
+
+## N114 Sentry — kurulum tamam (18 Ara 18:00)
+- Kuruluş `dynastysiege` (AB), proje `javascript` (Error monitoring yalnız; replay/tracing kapalı). Kuruluş ayarları: Require Data Scrubber açık, Prevent Storing of IP Addresses açık, Default Scrubbers açık (kullanıcı onayladı).
+- DSN Codemagic'te `sentry` grubunda gizli `SENTRY_DSN` olarak eklendi; `codemagic.yaml` iki akışta `groups: - sentry` okuyor (yaml yerelde ayrıştırılamadı, ilk derlemede görülecek).
+- Açık: bir derleme sonrası uygulamadan test hatası göndermek → Sentry panosunda görünme doğrulaması (cihaz/TestFlight gerekir). Kaynak haritası gerekmiyor (kod küçültülmüyor).
