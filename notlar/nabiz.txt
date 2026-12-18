@@ -2,3 +2,4 @@
 18.12 02:19 | N111 alındı: onay_bekleyen.md hazır; N110 turları koşuyor
 18.12 02:36 | N110: ek denetim bulguları düzeltildi; tam tur yeniden koşuyor
 18.12 02:48 | N110: tam tur ve en-boy turları koşuyor
+18.12 02:53 | bitti: N110 ilk tur | sıradaki: açık ek denetim bulguları
