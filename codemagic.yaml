@@ -16,6 +16,8 @@ workflows:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.dynastysiege
+      groups:
+        - sentry
       vars:
         # AdMob uygulama kimligi: simdilik Google'in DENEME kimligi; yayindan once gercegiyle degistirilecek
         ADMOB_APP_ID: ca-app-pub-3940256099942544~1458002511
@@ -123,6 +125,8 @@ workflows:
     environment:
       android_signing:
         - hanedan_keystore
+      groups:
+        - sentry
       vars:
         ADMOB_APP_ID: ca-app-pub-3940256099942544~3347511713
       node: 22
