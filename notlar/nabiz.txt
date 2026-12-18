@@ -23,3 +23,4 @@
 18.12 11:19 | haritada açılan pencere günlük ödül takvimi (tasarım gereği); yeni görev yok
 18.12 11:36 | bitti: T14 kesinti | sıradaki: T22 ekonomi, T21 yerel ayar
 18.12 11:48 | T22 ekonomi denetimi yazıldı; geçit turu bitince koşar
+18.12 12:18 | bitti: T21 sayı biçimi, T22 ekonomi | sıradaki: T16 çoklu dokunuş, T15, T18
