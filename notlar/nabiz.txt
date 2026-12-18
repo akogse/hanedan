@@ -5,3 +5,4 @@
 18.12 14:48 | yaziRol: dugme yazi tabani 39 yapildi, tam gecit olcuyor | sirada: etiket/govde 39 alti satirlar
 18.12 15:10 | kullanici 18:00'de bilgisayari kapatacak; simdi push edildi | sirada: kalan 39 alti ekranlar, 17:30'da temiz gecit+devir notu
 18.12 15:18 | basarim 39pt tamam+push; tam gecit olcuyor | sirada: kalan 39 alti ekranlar (18:00'e kadar)
+18.12 15:38 | N105 39pt: ~14 satir kaldi (HUD buyuk sayi plakalari, zafer/rapor basligi) | sirada: onlar, sonra temiz gecit + hafta sonu devir notu
