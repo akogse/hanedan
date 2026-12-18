@@ -66,7 +66,7 @@ OLC = r"""() => {
       const m = o.getWorldTransformMatrix ? o.getWorldTransformMatrix() : null;
       const oy = m ? Math.hypot(m.c, m.d) * (sbt ? 1 : z) : 1;
       hepsi.push({ sahne: sc.scene.key, tur: o.type, x, y, w: bw, h: bh, key: o.texture?.key ?? '', metin: o.type === 'Text' ? o.text : '',
-        punto: o.type === 'Text' ? parseFloat(o.style.fontSize) * oy : 0, sx: m ? Math.hypot(m.a, m.b) * (sbt ? 1 : z) : 1, yer: o.__yer || '',
+        punto: o.type === 'Text' ? parseFloat(o.style.fontSize) * oy : 0, fs: o.type === 'Text' ? parseFloat(o.style.fontSize) : 0, osc: o.scaleX ?? 1, oy, sx: m ? Math.hypot(m.a, m.b) * (sbt ? 1 : z) : 1, yer: o.__yer || '',
         renk: o.type === 'Text' ? String(o.style.color) : '', kontur: o.type === 'Text' && o.style.strokeThickness > 0 ? String(o.style.stroke) : '', alfa: a, ton: o.type === 'Text' && o.tintTopLeft !== 16777215 ? o.tintTopLeft : -1 });
     };
     [...sc.children.list].map((o, i) => [o, i]).sort((p, q) => (p[0].depth - q[0].depth) || (p[1] - q[1])).forEach(([o]) => gez(o, 1, o.depth));
@@ -136,7 +136,7 @@ def yazi_dok(png, d, k):
     im = Image.open(png).convert('RGB'); u = d['ust']; out = []
     for i, o in enumerate(u):
         if not o['metin'].strip() or o['alfa'] < 0.55 or o['x'] > d['W'] or o['y'] > d['H'] or o['x'] + o['w'] < 0: continue
-        out.append({'rol': rol(o, u, i), 'metin': o['metin'].strip().replace('\n', ' ')[:40], 'punto': round(o['punto']), 'kontrast': kontrast(im, o, k), 'renk': o['renk'], 'kontur': bool(o['kontur'])})
+        out.append({'rol': rol(o, u, i), 'metin': o['metin'].strip().replace('\n', ' ')[:40], 'punto': round(o['punto']), 'fs': o.get('fs'), 'osc': round(o.get('osc') or 0, 3), 'oy': round(o.get('oy') or 0, 3), 'kontrast': kontrast(im, o, k), 'renk': o['renk'], 'kontur': bool(o['kontur'])})
     return out
 
 def denetle(d):
@@ -176,7 +176,7 @@ def denetle(d):
 
 def isaretle(png, d, ihl, yol, k):
     im = Image.open(png).convert('RGB'); c = ImageDraw.Draw(im)
-    renk = {'tasma': (255, 60, 60), 'binisme': (255, 0, 255), 'kenar': (255, 160, 0), 'simge': (0, 255, 255), 'eksik_doku': (0, 255, 0)}
+    renk = {'tasma': (255, 60, 60), 'binisme': (255, 0, 255), 'kenar': (255, 160, 0), 'simge': (0, 255, 255), 'eksik_doku': (0, 255, 0), 'kesik': (255, 255, 0)}
     for v in ihl:
         x, y, w, h = v['kutu']; c.rectangle([x * k, y * k, (x + w) * k, (y + h) * k], outline=renk[v['tur']], width=4)
     im.resize((im.width // 2, im.height // 2), 1).save(yol, quality=85)

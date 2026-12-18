@@ -4286,7 +4286,7 @@ function Ot(e, t) {
 function okunur(px) {
   px = parseFloat(px);
   if (!isFinite(px) || px <= 0) return px;
-  return px >= 36 ? px : Math.round(px * 0.5 + 18);
+  return px >= 39 ? px : 39; // N105: hiçbir yazı 39 birimin altına inmez (tek kök)
 }
 function okunurStil(st) {
   if (!st || typeof st !== "object") return { fontSize: okunur(16) + "px" };
@@ -4434,6 +4434,11 @@ function yanSimge(sc, t, key, boy, ara = 8) {
 }
 function sigdir(t, max, metin) {
   if (metin !== void 0) t.setText(metin);
+  // sığmıyorsa önce harf aralığı (N105: küçültmeden önce) daraltılır; ölçek en son çare
+  if (max && t.width > max && t.letterSpacing > 0) {
+    let ls = t.letterSpacing;
+    for (let k = ls - 0.5; k >= 0 && t.width > max; k -= 0.5) t.setLetterSpacing(k);
+  }
   if (max) t.setScale(Math.min(1, max / Math.max(1, t.width)));
   return t;
 }
@@ -4622,7 +4627,7 @@ var $t = {
   "tower.alchemist.role": "Zehir ve zırh eritme",
   "tower.rune": "Rün Taşı",
   "tower.rune.role": "Çevredeki kulelere güç",
-  "priority.first": "Yolda en ilerideki düşmanı vurur",
+  "priority.first": "En öndeki düşmanı vurur",
   "priority.densest": "En kalabalık gruba atar",
   "priority.firstUnslowed": "Yavaşlamamış en öndeki düşmanı vurur",
   "priority.mostArmored": "En zırhlı düşmanı vurur",
@@ -5180,7 +5185,7 @@ var $t = {
   "usta.altin": "Altın Ustalık",
   "usta.efsane": "Efsane Ustalık",
   "usta.atladi": "{k}: {d}!",
-  "usta.alt": "Kuleler öldürdükçe ustalaşır: her kademe hasar katar, Altın ve Efsane kademeleri birer rün yuvası açar.",
+  "usta.alt": "Öldürdükçe ustalaşır: Altın ve Efsane kademeleri rün yuvası açar.",
   "usta.satir": "{n} düşman · hasar +%{p}",
   "usta.sonraki": "Sonraki: {n}",
   "usta.hasar": "hasar +%{p}",
@@ -5443,11 +5448,11 @@ var $t = {
   "reklam.gecisGec": "Devam",
   "mg.baslik": "Kraliyet Hazinedarı",
   "mg.hazinedar": "Hazinedar Corvin",
-  "mg.soz": "Doğru yerde harcanan her elmas bir surdur, {hitap}.",
+  "mg.soz": "Her elmas bir sur, {hitap}.",
   "mg.sekHazine": "Hazine",
   "mg.sekAyricalik": "Ayrıcalıklar",
   "mg.baslangic": "Başlangıç Paketi",
-  "mg.baslangicIc": "1.500 elmas ve 1.000 hazine. Erken güçlenmenin en kısa yolu.",
+  "mg.baslangicIc": "1.500 elmas + 1.000 hazine.",
   "mg.birKez": "Tek seferlik teklif",
   "mg.baslangicAlindi": "Başlangıç Paketi alındı. Hazinedar sana minnettar.",
   "mg.populer": "En çok seçilen",
@@ -5470,7 +5475,7 @@ var $t = {
   "mg.demoOnay": "Demo sürümü: gerçek ödeme alınmaz. Mağaza sürümünde burada App Store ya da Google Play ödeme ekranı açılır.",
   "mg.al": "Satın al",
   "mg.hata": "Satın alma tamamlanamadı",
-  "mg.demo": "Demo: fiyatlar örnektir, ödeme alınmaz",
+  "mg.demo": "Demo: örnek fiyatlar",
   "sandik.cift": "Bugün çift · {n} kaldı",
   "sandik.buyuk": "Büyük sandığa {n}",
   "sandik.kilit": "İlk zaferden sonra açılır",
@@ -5591,7 +5596,7 @@ var $t = {
   "glory.slotEmpty": "Boş yuva",
   "glory.slot2": "2. yuva 16. bölümden sonra açılır",
   "glory.tapRelic": "Bir emanete dokun: bilgisini gör. Tekrar dokun: tak ya da çıkar.",
-  "glory.lockedRelic": "Bölüm {n} zaferinde",
+  "glory.lockedRelic": "Bölüm {n}",
   "ayar.acik": "Açık",
   "ayar.kapali": "Kapalı",
   "glory.featCount": "Kazanılan {a}/{b} · her biri +1 Taç Puanı ve 100 elmas",
@@ -5967,7 +5972,7 @@ var Ls = {
   "tower.alchemist.role": "Poison and armor melting",
   "tower.rune": "Rune Stone",
   "tower.rune.role": "Empowers nearby towers",
-  "priority.first": "Hits the enemy furthest along the road",
+  "priority.first": "Hits the front enemy",
   "priority.densest": "Fires at the largest group",
   "priority.firstUnslowed": "Hits the leading enemy that is not slowed",
   "priority.mostArmored": "Hits the most armored enemy",
@@ -6525,7 +6530,7 @@ var Ls = {
   "usta.altin": "Gold Mastery",
   "usta.efsane": "Legend Mastery",
   "usta.atladi": "{k}: {d}!",
-  "usta.alt": "Towers grow masterful with every kill: each tier adds damage, and Gold and Legend tiers each open a rune slot.",
+  "usta.alt": "Kills raise mastery: Gold and Legend tiers open a rune slot.",
   "usta.satir": "{n} foes · damage +{p}%",
   "usta.sonraki": "Next: {n}",
   "usta.hasar": "damage +{p}%",
@@ -6788,11 +6793,11 @@ var Ls = {
   "reklam.gecisGec": "Continue",
   "mg.baslik": "Royal Treasurer",
   "mg.hazinedar": "Treasurer Corvin",
-  "mg.soz": "Every diamond spent well is another wall, {hitap}.",
+  "mg.soz": "Every diamond is a wall, {hitap}.",
   "mg.sekHazine": "Treasury",
   "mg.sekAyricalik": "Privileges",
   "mg.baslangic": "Starter Pack",
-  "mg.baslangicIc": "1,500 diamonds and 1,000 treasure. The fastest way to grow strong early.",
+  "mg.baslangicIc": "1,500 diamonds + 1,000 treasure.",
   "mg.birKez": "One-time offer",
   "mg.baslangicAlindi": "Starter Pack claimed. The Treasurer is grateful.",
   "mg.populer": "Most chosen",
@@ -6815,7 +6820,7 @@ var Ls = {
   "mg.demoOnay": "Demo version: no real payment is taken. In the store version the App Store or Google Play payment sheet opens here.",
   "mg.al": "Buy",
   "mg.hata": "The purchase could not be completed",
-  "mg.demo": "Demo: sample prices, no payment taken",
+  "mg.demo": "Demo: sample prices",
   "sandik.cift": "Double today · {n} left",
   "sandik.buyuk": "{n} to the great chest",
   "sandik.kilit": "Unlocks after the first victory",
@@ -6936,7 +6941,7 @@ var Ls = {
   "glory.slotEmpty": "Empty slot",
   "glory.slot2": "Slot 2 opens after stage 16",
   "glory.tapRelic": "Tap a relic to see it. Tap again to equip or remove it.",
-  "glory.lockedRelic": "Win stage {n}",
+  "glory.lockedRelic": "Stage {n}",
   "ayar.acik": "On",
   "ayar.kapali": "Off",
   "glory.featCount": "Earned {a}/{b} · each gives +1 Crown Point and 100 diamonds",
@@ -11753,7 +11758,7 @@ function kahramanAcik(id) {
 const DG = { gold: ["dg_ana", 190, 127], blue: ["dg_ana", 190, 127], stone: ["dg_ikincil", 195, 127], dark: ["dg_ikincil", 195, 127], red: ["dg_tehlike", 180, 119], pasif: ["dg_pasif", 195, 127] };
 // N104: düğme yazısı rolü — boy iç plaka yüksekliğinin yarısından biraz fazlası, kalın, koyu kontur + gölge (her zeminde okunur)
 function dugmeYazisi(t, plaka) {
-  let boy = Math.max(30, Math.round(plaka * 0.55));
+  let boy = Math.max(YAZI_TABAN, Math.round(plaka * 0.55));
   t.setFontSize(boy);
   t.setFontStyle("800");
   t.setColor("#fff6de");
@@ -11813,8 +11818,14 @@ function F(e, t, s, a, i, r, n, o = "gold", l = {}) {
     }));
   let ee = () => {
     // yazı levhanın iç alanında kalır (uç süslerine binmez); simge varsa simge + yazı birlikte ortalanır
-    let ic = yuv ? a * 0.6 : buyuk ? Math.min(a * 0.62, Math.max(a * 0.52, a * 1.06 - 2 * 188 * sx - 4)) : a - 2 * 28 * sx,
-      ek = E ? iw + 10 : 0;
+    let icH = () => (yuv ? a * 0.6 : buyuk ? Math.min(a * 0.62, Math.max(a * 0.52, a * 1.06 - 2 * 188 * sx - 4)) : a - 2 * 28 * sx),
+      ek = E ? iw + 10 : 0,
+      ic = icH();
+    // N105: yazı küçülmez, levha büyür (en çok %40): sığmayan etiket okuma boyunun altına inmesin
+    if (!yuv && B.text && B.width + (r === "" ? 0 : ek) > ic) {
+      let a1 = a * 1.4;
+      while (B.width + ek > ic && a < a1) ((a += 6), v(!1), (ic = icH()));
+    }
     (B.setScale(Math.min(1, (ic - (r === "" ? 0 : ek)) / B.width, (i * 0.82) / B.height)), orta());
     if (E) {
       let T2 = B.text ? B.displayWidth + ek : iw;
