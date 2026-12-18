@@ -1,1 +1,2 @@
 13:40 | inceleyen: N113 hata raporlama + yedek doğrulama | sıradaki: N112, N113
+18.12 14:03 | bitti: N112 a+b (kahraman pasif, brifing 39pt) | sıradaki: yaziRol yardımcısı, temiz tam geçit
