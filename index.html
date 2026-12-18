@@ -7968,6 +7968,7 @@ class Ze extends Phaser.Scene {
     let sat = [m("opening.bilgi.1"), m("opening.bilgi.2"), m("opening.bilgi.3", { v: SURUM })];
     sat.forEach((q, i) => c.add(sigdir(this.add.text(0, -120 + i * 70, q, z(32, i === 2 ? "#b9b29e" : "#e9e1cc", "800")).setOrigin(0.5), 860)));
     let kapat = () => (c.destroy(), (this.bilgiAcik = !1));
+    USTKAT.push({ acik: () => c.active, kapat: kapat }); // Android geri (N110/T16)
     (c.add(F(this, 0, 190, 300, 84, m("etk.tamam"), kapat, "gold", { size: 32 })), ort.on("pointerup", kapat));
   }
   playStudio() {
