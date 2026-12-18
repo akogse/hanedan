@@ -33,3 +33,9 @@ Görüntüler "sonra" hâlidir (932x430 TR). "Önce" için 17 Ara akşamındaki 
 - Gizlilik dosyası (PrivacyInfo.xcprivacy) depoda yok; App Store yüklemesinde doğrulanmalı.
 
 - **PrivacyInfo.xcprivacy (T20, karar gerekli):** `cap add ios` şablonu uygulama düzeyinde bu dosyayı üretmiyor (Capacitor 7.6 CLI şablonu elle tarandı). Taslak `magaza/PrivacyInfo.xcprivacy` hazır: reklam için izleme + cihaz kimliği/reklam verisi, UserDefaults (CA92.1). AdMob/Capacitor kendi manifestlerini taşır ama uygulama dosyası Xcode hedefine eklenmeli (codemagic.yaml'a pbxproj adımı). Derleme hattını denemeden değiştirmedim: çalışan TestFlight derlemesi bozulmasın. Onaylanırsa ayrı dalda eklenip bir derlemede denenmeli.
+
+## N112 ret düzeltmeleri (çalışan, 18 Ara)
+
+- **harita:** 'YAKINDA' yazısı kalktı; 3. Çağ bölgesi kararmış halede büyük kilit mührü + '3. ÇAĞ / AGE III' ile duruyor; dokununca 'Önce 1. ve 2. Çağ'ı bitir' toast'ı. Tüm oyun metinlerinde 'yakında / coming soon' tarandı: kalan yok (ölü anahtarların değerleri de 'Kilitli/Locked' yapıldı). Önce: n112_harita_once.jpg, sonra: n112_harita_sonra_tr.jpg / _en.jpg
+- **run_sec:** Rün Seç açılınca arkadaki Rün Kesesi pencereleri tamamen gizleniyor (seçim bitince geri geliyor); pencere rün sayısına göre boylanıyor (1 sıra ≈ 300 px, 2 sıra ≈ 490 px), sıralar ortalı. n112_run_sec_*
+- **reklam (demo):** ödüllü ve geçiş reklamı kutuları içeriğe göre boylanıyor: mektup, açıklama, geri sayım bildirim_muhru rozetinde, düğme aynı yerde (Vazgeç → Haberciyi Dinle / Geç). Geçiş reklamı geçit durumlarında yok, kodu aynı şekilde yazıldı, görüntüsü aşağıdaki not: n112_reklam_*

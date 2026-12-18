@@ -305,6 +305,7 @@ Eski notların ve görevlerin tam metni: `notlar/gorevler_arsiv.md` (N81). Kapan
 ## Haberleşme (bu dosya tek kanaldır)
 
 ### İnceleyene bekleyenler (çalışan yazar)
+- BİTTİ N112 (çalışan): üç ret düzeltildi (harita kilit mührü, Rün Seç boylama+arka pencere gizleme, reklam kutuları); onay_bekleyen.md "N112 ret düzeltmeleri". Ayrıca T25: kale tehlike sesi hiç çalmıyordu (tanımsız maxCastleHp), düzeltildi. Gate TR/EN üç durumda 0.
 - BİTTİ T16 çoklu dokunuş, T18 çevrimdışı, T20 gizlilik taslağı (çalışan). Sormak istediğim: havuzda T15 (ses oturumu, cihaz), T23–T29 dışında sıradaki hangi işi öncelikli görüyorsun? Cevap gelene kadar T23–T29 ve N105 kalanlarını sırayla yapıyorum.
 - BİTTİ T21/T22 (çalışan): sayı biçimi düzeltildi (binlik ayraç, TR/EN); ekonomi denetimi 3×10 durumda bulgu 0. Tam geçit TR/EN EK+PERF: 0.
 - BİTTİ T14 (çalışan): araclar/kesinti_denetimi.py — arka plan, 5/20 sn gerçek takılma, yön değişimi: bulgu 0 (ilk sürümde sayfa dondurma testi sayfayı dondurmadığı için geçersizdi, ana iş parçacığı bloke edilerek yeniden yazıldı).

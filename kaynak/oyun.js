@@ -4421,8 +4421,8 @@ var $t = {
   "common.close": "Kapat",
   "common.back": "Geri",
   "common.locked": "Kilitli",
-  "common.comingSoon": "Yakında",
-  "common.phase2": "Yakında açılacak.",
+  "common.comingSoon": "Kilitli",
+  "common.phase2": "Önceki çağları bitirince açılır.",
   "common.loading": "Yükleniyor…",
   "common.ok": "Tamam",
   "common.yes": "Evet",
@@ -4459,6 +4459,7 @@ var $t = {
   "map.resumeBtn": "Kaldığın yerden devam et",
   "map.discard": "Vazgeç",
   "map.eraLocked": "{n} yıldız gerekiyor",
+  "map.era3Locked": "3. Çağ kilitli: önce 1. ve 2. Çağ'ı bitir.",
   "map.stageLocked": "Önceki bölümü geç",
   "map.play": "Savaşa başla",
   "map.waves": "{n} dalga",
@@ -5721,8 +5722,8 @@ var $t = {
   "destek.govde": "Sürüm {v} · dil {d} · {p} · ulaşılan bölüm {b}",
   "settings.resetConfirm": "Tüm ilerleme silinsin mi?",
   "settings.version": "Sürüm 0.2 · Erken erişim",
-  "phase2.title": "Yakında",
-  "phase2.body": "Yakında: kule güçlendirmeleri, Taç Ağacı, ganimet ve hikâye vakayinamesi.",
+  "phase2.title": "Kilitli",
+  "phase2.body": "Bu bölge önceki çağlar bitince açılır.",
   "rotate.hint": "Yatay ekran önerilir",
 };
 var Ls = {
@@ -5761,8 +5762,8 @@ var Ls = {
   "common.close": "Close",
   "common.back": "Back",
   "common.locked": "Locked",
-  "common.comingSoon": "Coming soon",
-  "common.phase2": "Coming soon.",
+  "common.comingSoon": "Locked",
+  "common.phase2": "Opens after the earlier ages.",
   "common.loading": "Loading…",
   "common.ok": "OK",
   "common.yes": "Yes",
@@ -5799,6 +5800,7 @@ var Ls = {
   "map.resumeBtn": "Resume battle",
   "map.discard": "Discard",
   "map.eraLocked": "Requires {n} stars",
+  "map.era3Locked": "Age III is locked: finish Ages I and II first.",
   "map.stageLocked": "Clear the previous stage",
   "map.play": "To battle",
   "map.waves": "{n} waves",
@@ -7061,8 +7063,8 @@ var Ls = {
   "destek.govde": "Version {v} · language {d} · {p} · stage reached {b}",
   "settings.resetConfirm": "Delete all progress?",
   "settings.version": "Version 0.2 · Early access",
-  "phase2.title": "Coming soon",
-  "phase2.body": "Coming soon: tower upgrades, the Crown Tree, loot and the story chronicle.",
+  "phase2.title": "Locked",
+  "phase2.body": "This area opens after the earlier ages.",
   "rotate.hint": "Landscape recommended",
 };
 var Ka = { tr: $t, en: Ls };
@@ -16173,19 +16175,22 @@ class _s extends Phaser.Scene {
     // genişletilmiş haritada sağ uçta karanlık bir perde yerine bilinmeyen kararmış topraklar görünür; yalnız uçta hafif koyulaşır
     if (this.dunyaGenis) (kz.fillGradientStyle(527380, 527380, 527380, 527380, 0, 0.75, 0, 0.75), kz.fillRect(ys + 160, -400, 460, w + 800), e.add(kz));
     else (kz.fillGradientStyle(527380, 527380, 527380, 527380, 0, 0.97, 0, 0.97), kz.fillRect(ys - 260, 0, 270, w), kz.fillStyle(527380, 0.97), kz.fillRect(ys + 9, 0, 340, w), e.add(kz));
-    let r = this.add
-      .text(ys - 280, 170, G(m("era.3") + " · " + m("common.comingSoon")), {
-        fontFamily: D,
-        fontStyle: "700",
-        fontSize: "39px",
-        color: "#e8dcc0",
-        stroke: "#05070d",
-        strokeThickness: 5,
-      })
-      .setOrigin(1, 0.5)
-      .setLetterSpacing(3)
-      .setAlpha(0.85);
+    // 3. çağ: kararmış topraklar kilit mührüyle durur; dokununca ilerleme şartı söylenir ("yakında" denmez)
+    let r = this.add.container(ys - 150, 215),
+      gl = this.add.graphics();
+    (gl.fillStyle(527380, 0.5), gl.fillCircle(ys - 150, 235, 250), e.add(gl));
     e.add(r);
+    if (M("ikon_kilit")) {
+      let mu = wt(C(this, 0, -34, "ikon_kilit", 1), 210).setAlpha(0.95);
+      r.add(mu);
+    }
+    r.add(this.add.text(0, 96, G(m("era.3")), { fontFamily: D, fontStyle: "700", fontSize: "56px", color: "#e8dcc0", stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5).setLetterSpacing(3).setAlpha(0.9));
+    let kz3 = this.add.zone(0, 20, 330, 290).setInteractive({ useHandCursor: !0 });
+    (kz3.on("pointerup", () => {
+      if (this.modal.length || this.drag.moved) return;
+      (V("ui_tik"), this.toast(m("map.era3Locked")));
+    }),
+      r.add(kz3));
   }
   inkPanel(e) {
     let t = this.world,
@@ -16636,14 +16641,7 @@ class _s extends Phaser.Scene {
     (p.on("pointerup", () => {
       if (this.modal.length || this.drag.moved) return;
       if ((V("ui_tik"), !e.playable))
-        this.phase2Popup(
-          m(e.nameKey),
-          m(e.eventKey, e.eventP) +
-            `
-
-` +
-            m("common.phase2"),
-        );
+        this.toast(m("map.era3Locked"));
       else if (!s) this.toast(m("map.stageLocked"));
       else if (e.era === 2 && !cag2Acik()) this.toast(m("map.eraLocked", { n: Nt[1].starsRequired }));
       else this.stagePanel(e);
@@ -18527,14 +18525,25 @@ class _s extends Phaser.Scene {
   runSec(cb) {
     let liste = [...(P().runler ?? [])].map((q, i) => ({ ...q, i })).sort((a, b) => b.s - a.s || RUN_TUR.indexOf(a.t) - RUN_TUR.indexOf(b.t));
     if (!liste.length) return void this.toast(m("run.yok"));
-    let kap = this.add.container(T / 2, w / 2 + 10).setDepth(200),
+    // N112: pencere içeriğine göre boylanır; arkadaki pencere (Rün Kesesi) seçim sürerken tamamen gizlenir
+    let gor = liste.slice(0, 16),
+      n = gor.length,
+      sut = Math.min(n, 8),
+      sat = Math.ceil(n / 8),
+      PW = Math.max(760, sut * 116 + 150),
+      PH = sat * 184 + 130,
+      arka = (this.modal ?? []).filter((o) => o?.scene && o.visible),
+      kap = this.add.container(T / 2, w / 2 + 10).setDepth(200),
       bg = Tt(this, 0.5, () => kap.destroy());
-    (bg.setDepth(199), kap.add(pe(this, 0, 0, 1100, 560, m("run.sec"))), kap.add(this.add.zone(0, 0, 1100, 560).setInteractive()));
-    kap.once("destroy", () => bg.destroy());
+    arka.forEach((o) => o.setVisible(!1));
+    (bg.setDepth(199), kap.add(pe(this, 0, 0, PW, PH, m("run.sec"))), kap.add(this.add.zone(0, 0, PW, PH).setInteractive()));
+    kap.once("destroy", () => (bg.destroy(), arka.forEach((o) => o?.scene && o.setVisible(!0))));
     USTKAT.push({ acik: () => kap.active, kapat: () => kap.destroy() });
-    liste.slice(0, 16).forEach((q, k) => {
-      let x = -406 + (k % 8) * 116,
-        y = -96 + Math.floor(k / 8) * 184;
+    gor.forEach((q, k) => {
+      let r = Math.floor(k / 8),
+        say = Math.min(8, n - r * 8),
+        x = (k % 8 - (say - 1) / 2) * 116,
+        y = -PH / 2 + 162 + r * 184;
       kap.add(wt(C(this, x, y, runGorsel(q.t, q.s), 1), 84));
       kap.add(this.add.text(x + 38, y + 12, String(q.s), { ...z(24, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5));
       kap.add(sigdir(this.add.text(x, y + 76, m("run." + q.t), z(22, "#e9e1cc", "800")).setOrigin(0.5), 110));
@@ -27797,16 +27806,24 @@ function gecisReklami(e, devam) {
     perde = e.add.rectangle(O / 2, w / 2, O * 3, w * 3, 0, 0.9).setInteractive();
   kap.add(perde);
   let p = e.add.container(O / 2, w / 2);
-  (kap.add(p), p.add(pe(e, 0, 0, 820, 420, m("reklam.gecisBaslik"))));
-  p.add(e.add.text(0, -40, m("reklam.gecisDemo"), { ...z(26, "#e9e1cc", "700"), align: "center", wordWrap: { width: 680 } }).setOrigin(0.5));
+  // N112: içeriğe göre boylanır; geri sayım rozetle, düğme aynı yerde belirir
+  let ac = e.add.text(0, 0, m("reklam.gecisDemo"), { ...z(26, "#e9e1cc", "700"), align: "center", wordWrap: { width: 680, useAdvancedWrap: !0 } }).setOrigin(0.5, 0),
+    PH = 110 + 14 + ac.displayHeight + 22 + 76 + 22 + 90 + 44,
+    top = -PH / 2,
+    yT = top + 110 + 14,
+    yS = yT + ac.displayHeight + 22 + 38,
+    yD = yS + 38 + 22 + 45;
+  (kap.add(p), p.add(pe(e, 0, 0, 820, PH, m("reklam.gecisBaslik"))));
+  (ac.setY(yT), p.add(ac));
   let n = REKLAM.demoSaniye,
-    sy = e.add.text(0, 60, m("reklam.gecisSayac", { n }), z(26, "#c9c2ae", "800")).setOrigin(0.5);
+    sy = bildirimMuhru(e, 0, yS, 34, n),
+    syT = sy.list[1];
   p.add(sy);
   let zm = setInterval(() => {
     if (!kap.scene) return clearInterval(zm);
     n--;
-    if (n > 0) return void sy.setText(m("reklam.gecisSayac", { n }));
-    (clearInterval(zm), sy.destroy(), p.add(F(e, 0, 110, 300, 90, m("reklam.gecisGec"), () => (kap.destroy(), devam()), "gold", { size: 30 })));
+    if (n > 0) return void syT.setText(String(n));
+    (clearInterval(zm), sy.destroy(), p.add(F(e, 0, yD, 300, 90, m("reklam.gecisGec"), () => (kap.destroy(), devam()), "gold", { size: 30 })));
   }, 1e3);
 }
 // Zafer ekranı: haberciyi dinle -> ganimet katlanır (ilk seferde x3). 1. bölümde Aldric öğretir.
@@ -27904,24 +27921,31 @@ function reklamIzle(e, yer) {
       perde = e.add.rectangle(0, 0, W * 3, H * 3, 0, 0.82).setOrigin(0.5).setPosition(W / 2, H / 2).setInteractive();
     kap.add(perde);
     let p = e.add.container(W / 2, H / 2);
-    (kap.add(p), p.add(pe(e, 0, 0, 900, 720, m("reklam.geliyor"))));
-    // dikey düzen: mühürlü mektup, açıklama, geri sayım, düğme; aralar eşit
-    {
-      let rk = M("haberci_mektup") ? "haberci_mektup" : "ikon_hazine";
-      M(rk) && p.add(wt(C(e, 0, -196, rk, 1), rk === "haberci_mektup" ? 130 : 90));
-    }
-    let ac = e.add.text(0, -118, m("reklam.demo"), { ...z(26, "#e9e1cc", "700"), align: "center", lineSpacing: 4, wordWrap: { width: 740, useAdvancedWrap: !0 } }).setOrigin(0.5, 0);
+    // N112: pencere içeriğe göre boylanır: mektup, açıklama, geri sayım rozeti, düğme sıkı dizilir
+    let rk = M("haberci_mektup") ? "haberci_mektup" : "ikon_hazine",
+      ac = e.add.text(0, 0, m("reklam.demo"), { ...z(26, "#e9e1cc", "700"), align: "center", lineSpacing: 4, wordWrap: { width: 740, useAdvancedWrap: !0 } }).setOrigin(0.5, 0);
     kutu(ac, 740, 250, 30);
+    let MH = 120,
+      PH = 110 + MH + 16 + ac.displayHeight + 22 + 76 + 22 + 90 + 44,
+      top = -PH / 2,
+      yM = top + 110 + MH / 2,
+      yT = top + 110 + MH + 16,
+      yS = yT + ac.displayHeight + 22 + 38,
+      yD = yS + 38 + 22 + 45;
+    p.add(pe(e, 0, 0, 820, PH, m("reklam.geliyor")));
+    M(rk) && p.add(wt(C(e, 0, yM, rk, 1), rk === "haberci_mektup" ? MH : 90));
+    ac.setY(yT);
     p.add(ac);
-    let sayac = e.add.text(0, ac.y + ac.displayHeight + 44, String(REKLAM.demoSaniye), { fontFamily: DD, fontStyle: "900", fontSize: "44px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0.5);
-    p.add(sayac);
+    let rozet = bildirimMuhru(e, 0, yS, 34, REKLAM.demoSaniye),
+      sayac = rozet.list[1];
+    p.add(rozet);
     let bitti = !1,
       kapat = (ok) => {
         if (bitti) return;
         ((bitti = !0), clearInterval(zm), kap.destroy(), ok && reklamSay(), coz(ok));
       };
     USTKAT.push({ acik: () => !bitti && kap.active, kapat: () => kapat(!1) });
-    let vz = F(e, 0, 262, 300, 90, m("reklam.vazgec"), () => kapat(!1), "stone");
+    let vz = F(e, 0, yD, 300, 90, m("reklam.vazgec"), () => kapat(!1), "stone");
     p.add(vz);
     // gerçek saatle sayar: sonuç ekranında sahne saati duraklatılmış olabilir
     let kalan = REKLAM.demoSaniye,
@@ -27930,8 +27954,8 @@ function reklamIzle(e, yer) {
         kalan--;
         sayac.setText(String(Math.max(0, kalan)));
         if (kalan <= 0) {
-          (clearInterval(zm), sayac.setVisible(!1), vz.destroy());
-          let al = F(e, 0, 262, 360, 96, m("reklam.al"), () => kapat(!0), "gold");
+          (clearInterval(zm), rozet.setVisible(!1), vz.destroy());
+          let al = F(e, 0, yD, 360, 96, m("reklam.al"), () => kapat(!0), "gold");
           (p.add(al), al.setScale(0), e.tweens.add({ targets: al, scale: 1, duration: 260, ease: "Back.Out" }), odulSesi(e));
         }
       }, 1000);
