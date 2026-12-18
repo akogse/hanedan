@@ -4899,6 +4899,8 @@ var $t = {
   "reklam.katla": "Hazine ×{n}",
   "reklam.katlaIlk": "Hediye ×{n}",
   "sandik.ad": "Haberci Sandığı",
+  "sandik.adK": "Haberci",
+  "map.endlessK": "Sonsuz",
   // HIKAYE-TR-BAS (araclar/hikaye32.py)
   "hy.1.pre.0": "{hitap}, sınır karakolundan duman yükseliyor. Goblinler ormandan taştı. Konsey toplandı; emrinizi bekliyoruz.",
   "hy.1.pre.1": "Kuzgunlarım saydı: otuz meşale, belki fazlası. Goblin bu kadar düzenli yürümez. Biri onları sürüyor.",
@@ -5335,7 +5337,7 @@ var $t = {
   "etk.ors.son": "Örs soğudu. {p} puan.",
   "etk.okcu": "Okçu Talimi",
   "etk.okcu.d1": "Sarya'yla talim",
-  "etk.okcu.d2": "30 saniyede hedeflere dokun",
+  "etk.okcu.d2": "30 sn: hedeflere dokun",
   "etk.okcu.d": "Sarya'yla talim: 30 saniyede hedeflere dokun.",
   "etk.okcu.odul": "Hazine",
   "etk.okcu.say": "{s} sn · {p} isabet",
@@ -5402,7 +5404,7 @@ var $t = {
   "mode.haftalik": "Haftalık Sefer",
   "mode.akin": "Akın",
   "weekly.title": "Haftalık Sefer",
-  "weekly.d": "{b}. bölüm · iki kural birden",
+  "weekly.d": "{b}. bölüm · 2 kural",
   "weekly.reward": "Ödül: Sefer nişanı, 150 hazine, {e} elmas",
   "weekly.odul": "150 hazine · {e} elmas",
   "weekly.locked": "6. bölümü geçince açılır",
@@ -6244,6 +6246,8 @@ var Ls = {
   "reklam.katla": "Treasure ×{n}",
   "reklam.katlaIlk": "Gift ×{n}",
   "sandik.ad": "Herald's Chest",
+  "sandik.adK": "Herald",
+  "map.endlessK": "Endless",
   // HIKAYE-EN-BAS (araclar/hikaye32.py)
   "hy.1.pre.0": "{hitap}, smoke is rising from the border outpost. Goblins have poured out of the forest. The council is gathered; we await your command.",
   "hy.1.pre.1": "My ravens counted thirty torches, maybe more. Goblins never march in such order. Someone is driving them.",
@@ -6588,7 +6592,7 @@ var Ls = {
   "perde.7": "Iron and Element",
   "perde.8": "The Bone Throne",
   "gel.buyuler": "Spells",
-  "gel.ust5": "Ultimate form at 5 stars",
+  "gel.ust5": "Ultimate at 5 stars",
   "gel.ustAcik": "Ultimate spell",
   "gel.hazir": "Ready",
   "mektup.dokun": "Tap!",
@@ -6672,7 +6676,7 @@ var Ls = {
   "etk.alt": "Each once a day. The rewards help on the campaign.",
   "etk.ors": "Smith's Anvil",
   "etk.ors.d1": "Forge with Thorgar",
-  "etk.ors.d2": "Strike when the marker is gold",
+  "etk.ors.d2": "Strike on gold",
   "etk.ors.d": "Forge with Thorgar: strike when the marker is in the gold.",
   "etk.ors.odul": "Iron dust",
   "etk.ors.ipucu": "Tap when the marker is in the gold!",
@@ -6680,14 +6684,14 @@ var Ls = {
   "etk.ors.son": "The anvil cools. {p} points.",
   "etk.okcu": "Archery Drill",
   "etk.okcu.d1": "Train with Sarya",
-  "etk.okcu.d2": "Tap targets for 30 seconds",
+  "etk.okcu.d2": "Tap targets for 30 s",
   "etk.okcu.d": "Train with Sarya: tap the targets in 30 seconds.",
   "etk.okcu.odul": "Treasure",
   "etk.okcu.say": "{s}s · {p} hits",
   "etk.okcu.son": "Drill over. {p} hits.",
   "etk.mahzen": "Treasure Vault",
   "etk.mahzen.d1": "Find the matching cards",
-  "etk.mahzen.d2": "Find them all for diamonds",
+  "etk.mahzen.d2": "Match all: diamonds",
   "etk.mahzen.d": "Find the matching cards; find them all for diamonds.",
   "etk.mahzen.odul": "Treasure, diamonds",
   "etk.mahzen.say": "Tries {h} · Found {b}/{t}",
@@ -6747,7 +6751,7 @@ var Ls = {
   "mode.haftalik": "Weekly Expedition",
   "mode.akin": "Raid",
   "weekly.title": "Weekly Expedition",
-  "weekly.d": "Stage {b} · two rules at once",
+  "weekly.d": "Stage {b} · 2 rules",
   "weekly.reward": "Reward: Expedition badge, 150 treasure, {e} diamonds",
   "weekly.odul": "150 treasure · {e} diamonds",
   "weekly.locked": "Unlocks after stage 6",
@@ -17250,7 +17254,7 @@ class _s extends Phaser.Scene {
       let fr = this.add.image(0, 0, "brf_madalyon_kule");
       (fr.setScale(126 / 0.72 / fr.width), fr.setY(-(0.538 - 0.5) * fr.displayHeight), acik || fr.setTint(8421504), c.add(fr));
     }
-    let ad = this.add.text(0, 92, G(m("sandik.ad")), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: acik ? "#bfe0ff" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
+    let ad = this.add.text(0, 92, G(m("sandik.adK")), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: acik ? "#bfe0ff" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
       alt = this.add.text(0, 116, "", z(24, "#9fd0ff", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0),
       yaz = () => {
         let r = reklamKayit(),
@@ -17383,7 +17387,7 @@ class _s extends Phaser.Scene {
       let fr = this.add.image(0, 0, "brf_madalyon_kule");
       (fr.setScale(150 / 0.72 / fr.width), fr.setY(-(0.538 - 0.5) * fr.displayHeight), acik || fr.setTint(8421504), c.add(fr));
     }
-    let ad = this.add.text(0, 118, G(m("map.endless")), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
+    let ad = this.add.text(0, 118, G(m("map.endlessK")), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
       alt = this.add.text(0, 146, acik ? m("map.endlessRecord", { n: P().sonsuzRekor ?? 0 }) : m("map.endlessLocked"), z(32, acik ? "#cfc6ae" : "#8d8676", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0);
     sutunEtiket(ad, alt, 100, sutunSig());
     c.add([ad, alt]);
@@ -18446,7 +18450,7 @@ class _s extends Phaser.Scene {
             // seçili kart parlar, diğerleri soluk; kartın tamamına dokununca seçilir (yazı kahramanın başına biniyordu)
             // pasif: sabit kutuda (sığmazsa küçülür); altında yalnız iki büyü simgesi (adlar ve kilitler Geliştir ekranında)
             // kartta uzmanlığın kısa adı (tam açıklama Geliştir ekranında ve brifingde)
-            let ps = m(i.passiveKey + "K"),
+            let ps = m(i.passiveKey + "K").split(" · ")[0],
               ik = -1,
               SY = KH / 2 - 150,
               pt = kutu(this.add.text(0, y0 + 74, ((x) => x.charAt(0).toLocaleUpperCase(Ue() === "tr" ? "tr" : "en") + x.slice(1))(ik > 0 ? ps.slice(ik + 1).trim() : ps), { ...z(27, "#e9e1cc", "800"), align: "center", lineSpacing: 0, wordWrap: { width: iw + 4, useAdvancedWrap: !0 } }).setOrigin(0.5, 0), iw + 8, KH / 2 - 130 - (y0 + 72), 24);
