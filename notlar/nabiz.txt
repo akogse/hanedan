@@ -14,3 +14,8 @@
 18.12 07:31 | bitti: tween sızıntısı düzeltildi | sıradaki: havuz
 18.12 07:48 | yeni görev yok; kapsam tablosu saatlik yenileme sırada
 18.12 08:18 | bitti: kapsam durum satırları (%43) | sıradaki: havuz
+18.12 08:51 | bitti: T19 geçiş döngüsü temiz | sıradaki: havuz
+18.12 09:18 | yeni görev yok; günlük ödül çift tıklama koruması kodda var (alindi bayrağı)
+18.12 09:48 | T3/T8 kare izci tam turu koşuyor
+18.12 10:43 | akış kare izci koşuyor (gerçek fare sürükleme)
+18.12 10:49 | akış kare izci EN turunda; harita sürükleme için önce yakınlaştırma gerekiyor
