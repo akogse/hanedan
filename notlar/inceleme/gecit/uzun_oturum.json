@@ -1,125 +1,245 @@
 {
- "dakika": 6.0,
+ "dakika": 12.0,
  "ornek": [
   {
-   "heap": 202,
-   "tex": 625,
-   "batl": 139,
+   "heap": 193,
+   "tex": 632,
+   "batl": 152,
    "hud": 24,
    "dalga": 4,
    "kale": 99999,
-   "snd": 4,
-   "tw": 83
+   "snd": 6,
+   "tw": 102
   },
   {
    "heap": 207,
-   "tex": 627,
-   "batl": 154,
-   "hud": 27,
+   "tex": 636,
+   "batl": 186,
+   "hud": 26,
    "dalga": 7,
    "kale": 99999,
-   "snd": 3,
-   "tw": 81
-  },
-  {
-   "heap": 202,
-   "tex": 627,
-   "batl": 199,
-   "hud": 29,
-   "dalga": 10,
-   "kale": 99999,
-   "snd": 12,
-   "tw": 123
-  },
-  {
-   "heap": 200,
-   "tex": 643,
-   "batl": 381,
-   "hud": 28,
-   "dalga": 13,
-   "kale": 99999,
    "snd": 8,
-   "tw": 157
+   "tw": 117
   },
   {
    "heap": 215,
-   "tex": 648,
-   "batl": 217,
-   "hud": 31,
-   "dalga": 15,
+   "tex": 638,
+   "batl": 179,
+   "hud": 27,
+   "dalga": 9,
    "kale": 99999,
-   "snd": 6,
-   "tw": 156
+   "snd": 9,
+   "tw": 132
   },
   {
-   "heap": 213,
-   "tex": 646,
-   "batl": 201,
-   "hud": 30,
-   "dalga": 17,
+   "heap": 214,
+   "tex": 651,
+   "batl": 373,
+   "hud": 25,
+   "dalga": 12,
    "kale": 99999,
-   "snd": 7,
-   "tw": 157
+   "snd": 9,
+   "tw": 162
   },
   {
-   "heap": 213,
-   "tex": 650,
-   "batl": 247,
-   "hud": 34,
-   "dalga": 19,
+   "heap": 209,
+   "tex": 657,
+   "batl": 445,
+   "hud": 27,
+   "dalga": 14,
    "kale": 99999,
    "snd": 10,
-   "tw": 200
+   "tw": 168
   },
   {
-   "heap": 206,
-   "tex": 646,
-   "batl": 246,
-   "hud": 32,
-   "dalga": 21,
+   "heap": 219,
+   "tex": 659,
+   "batl": 438,
+   "hud": 25,
+   "dalga": 16,
    "kale": 99999,
-   "snd": 6,
-   "tw": 167
-  },
-  {
-   "heap": 195,
-   "tex": 646,
-   "batl": 251,
-   "hud": 32,
-   "dalga": 23,
-   "kale": 99999,
-   "snd": 4,
-   "tw": 191
-  },
-  {
-   "heap": 192,
-   "tex": 648,
-   "batl": 233,
-   "hud": 35,
-   "dalga": 25,
-   "kale": 99999,
-   "snd": 7,
-   "tw": 169
-  },
-  {
-   "heap": 203,
-   "tex": 646,
-   "batl": 228,
-   "hud": 34,
-   "dalga": 27,
-   "kale": 99999,
-   "snd": 7,
+   "snd": 8,
    "tw": 186
   },
   {
-   "heap": 196,
-   "tex": 648,
-   "batl": 244,
-   "hud": 37,
-   "dalga": 29,
+   "heap": 214,
+   "tex": 659,
+   "batl": 372,
+   "hud": 25,
+   "dalga": 18,
    "kale": 99999,
-   "snd": 5,
-   "tw": 190
+   "snd": 7,
+   "tw": 182
+  },
+  {
+   "heap": 216,
+   "tex": 661,
+   "batl": 280,
+   "hud": 26,
+   "dalga": 20,
+   "kale": 99999,
+   "snd": 7,
+   "tw": 152
+  },
+  {
+   "heap": 210,
+   "tex": 659,
+   "batl": 323,
+   "hud": 25,
+   "dalga": 22,
+   "kale": 99999,
+   "snd": 7,
+   "tw": 185
+  },
+  {
+   "heap": 220,
+   "tex": 661,
+   "batl": 298,
+   "hud": 26,
+   "dalga": 24,
+   "kale": 99999,
+   "snd": 4,
+   "tw": 183
+  },
+  {
+   "heap": 193,
+   "tex": 659,
+   "batl": 307,
+   "hud": 25,
+   "dalga": 26,
+   "kale": 99999,
+   "snd": 7,
+   "tw": 205
+  },
+  {
+   "heap": 194,
+   "tex": 659,
+   "batl": 323,
+   "hud": 25,
+   "dalga": 28,
+   "kale": 99999,
+   "snd": 7,
+   "tw": 235
+  },
+  {
+   "heap": 204,
+   "tex": 661,
+   "batl": 332,
+   "hud": 26,
+   "dalga": 30,
+   "kale": 99999,
+   "snd": 7,
+   "tw": 243
+  },
+  {
+   "heap": 200,
+   "tex": 659,
+   "batl": 307,
+   "hud": 25,
+   "dalga": 32,
+   "kale": 99999,
+   "snd": 4,
+   "tw": 236
+  },
+  {
+   "heap": 203,
+   "tex": 663,
+   "batl": 330,
+   "hud": 27,
+   "dalga": 34,
+   "kale": 99999,
+   "snd": 9,
+   "tw": 283
+  },
+  {
+   "heap": 200,
+   "tex": 659,
+   "batl": 309,
+   "hud": 25,
+   "dalga": 36,
+   "kale": 99999,
+   "snd": 4,
+   "tw": 252
+  },
+  {
+   "heap": 202,
+   "tex": 659,
+   "batl": 291,
+   "hud": 25,
+   "dalga": 38,
+   "kale": 99999,
+   "snd": 9,
+   "tw": 247
+  },
+  {
+   "heap": 195,
+   "tex": 661,
+   "batl": 325,
+   "hud": 26,
+   "dalga": 40,
+   "kale": 99999,
+   "snd": 10,
+   "tw": 290
+  },
+  {
+   "heap": 198,
+   "tex": 659,
+   "batl": 317,
+   "hud": 25,
+   "dalga": 42,
+   "kale": 99999,
+   "snd": 7,
+   "tw": 289
+  },
+  {
+   "heap": 195,
+   "tex": 659,
+   "batl": 302,
+   "hud": 25,
+   "dalga": 44,
+   "kale": 99999,
+   "snd": 4,
+   "tw": 277
+  },
+  {
+   "heap": 209,
+   "tex": 659,
+   "batl": 315,
+   "hud": 25,
+   "dalga": 46,
+   "kale": 99999,
+   "snd": 10,
+   "tw": 312
+  },
+  {
+   "heap": 197,
+   "tex": 659,
+   "batl": 302,
+   "hud": 25,
+   "dalga": 47,
+   "kale": 99999,
+   "snd": 3,
+   "tw": 307
+  },
+  {
+   "heap": 201,
+   "tex": 661,
+   "batl": 342,
+   "hud": 26,
+   "dalga": 49,
+   "kale": 99999,
+   "snd": 7,
+   "tw": 354
+  },
+  {
+   "heap": 205,
+   "tex": 659,
+   "batl": 348,
+   "hud": 25,
+   "dalga": 51,
+   "kale": 99999,
+   "snd": 6,
+   "tw": 364
   }
  ],
  "sorun": []
