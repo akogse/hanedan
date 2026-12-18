@@ -9,3 +9,4 @@
 18.12 15:48 | N105 39pt neredeyse bitti, tam gecit olcuyor | sirada: gecit sonucu, push, hafta sonu devir notu
 18.12 16:18 | N105 39pt: 3 satir kaldi (kural satiri, Lightning Rune, cift odul); temiz gecit olcuyor | sirada: devir notu
 18.12 16:25 | N105 39pt push edildi (gecit 0, fps 60.5), devir notu yazildi | sirada: yaziRol, emulator, PrivacyInfo, diger boyutlar
+18.12 16:48 | diger boyutlarda gecit olcuyor (667x375, 844x390, 1000x430) | sirada: bulgulari duzelt, push
