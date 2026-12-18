@@ -49,3 +49,8 @@ Görüntüler "sonra" hâlidir (932x430 TR). "Önce" için 17 Ara akşamındaki 
 - Tam geçit TR+EN 932x430, EK+PERF: TOPLAM 0, fps 60.5. Yazı dökümünde 39 altı: 2 satır kaldı → etkinlik kartı "Cam Kale + Devler Yürüyor" (36/38, haftalık sefer kural satırı) — kart genişliğine sığmıyor; çözüm: kural adlarını iki satıra bölmek ya da kısa kural adları.
 - `yaziRol(sahne, rol, metin, kap)` tek yardımcı HENÜZ YAZILMADI (N112-e): 316 `add.text` çağrısı hâlâ doğrudan; taban kökte (okunur) sağlandığı için ölçüm sıfıra yakın, ama rol tablosu/migrasyon açık iş.
 - Açık: Android emülatör (SDK kurulumu onaylı) + `bmgr` yedek testi; PrivacyInfo.xcprivacy'nin codemagic'e bağlanması; T15/T23/T26–29; 5 farklı ekran boyutunda (667x375, 844x390, 1000x430) yazı dökümü yeniden ölçülmedi — yalnız 932x430 temiz.
+
+## N114 Sentry — durum (18 Ara 17:50)
+- Hesap kullanıcı tarafından Google ile açıldı, veri bölgesi AB seçildi. "Set up manually" ile JavaScript projesi oluşturuluyor (depo bağlanmadı, ajan komutu kullanılmadı).
+- Kalan (kullanıcıyla): proje ayarlarında IP saklama kapalı + Data Scrubber açık; DSN'yi Codemagic'te gizli `SENTRY_DSN` olarak ekle; auth token yalnız kaynak haritası gerekirse (kod küçültülmediği için şimdilik gerekmiyor); test hatası → panoda görünme doğrulaması.
+- Yerel doğrulama zaten var: `araclar/rapor_denetimi.py` (sahte alıcıyla zarf biçimi, çevrimdışı kuyruk, PII yok).
