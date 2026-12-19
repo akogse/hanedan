@@ -1,0 +1,365 @@
+{
+ "kayit": {
+  "parasiz/magaza_hazine": {
+   "tik": 7,
+   "once": [
+    0,
+    0
+   ],
+   "sonra": [
+    0,
+    3200
+   ],
+   "envanter_degisti": false
+  },
+  "parasiz/magaza_ayricalik": {
+   "tik": 6,
+   "once": [
+    0,
+    0
+   ],
+   "sonra": [
+    0,
+    300
+   ],
+   "envanter_degisti": false
+  },
+  "parasiz/emanet": {
+   "tik": 16,
+   "once": [
+    0,
+    0
+   ],
+   "sonra": [
+    0,
+    0
+   ],
+   "envanter_degisti": false
+  },
+  "parasiz/run": {
+   "tik": 15,
+   "once": [
+    0,
+    0
+   ],
+   "sonra": [
+    0,
+    0
+   ],
+   "envanter_degisti": false
+  },
+  "parasiz/ustalik": {
+   "tik": 15,
+   "once": [
+    0,
+    0
+   ],
+   "sonra": [
+    0,
+    0
+   ],
+   "envanter_degisti": false
+  },
+  "parasiz/kahraman": {
+   "tik": 10,
+   "once": [
+    0,
+    0
+   ],
+   "sonra": [
+    0,
+    0
+   ],
+   "envanter_degisti": false
+  },
+  "parasiz/canta": {
+   "tik": 7,
+   "once": [
+    0,
+    0
+   ],
+   "sonra": [
+    0,
+    0
+   ],
+   "envanter_degisti": false
+  },
+  "parasiz/tac_agaci": {
+   "tik": 16,
+   "once": [
+    0,
+    0
+   ],
+   "sonra": [
+    0,
+    0
+   ],
+   "envanter_degisti": false
+  },
+  "parasiz/detay_aldric": {
+   "tik": 6,
+   "once": [
+    0,
+    0
+   ],
+   "sonra": [
+    0,
+    0
+   ],
+   "envanter_degisti": false
+  },
+  "parasiz/detay_sarya": {
+   "tik": 6,
+   "once": [
+    0,
+    0
+   ],
+   "sonra": [
+    0,
+    0
+   ],
+   "envanter_degisti": false
+  },
+  "az_para/magaza_hazine": {
+   "tik": 7,
+   "once": [
+    700,
+    25
+   ],
+   "sonra": [
+    700,
+    3225
+   ],
+   "envanter_degisti": false
+  },
+  "az_para/magaza_ayricalik": {
+   "tik": 7,
+   "once": [
+    700,
+    25
+   ],
+   "sonra": [
+    700,
+    325
+   ],
+   "envanter_degisti": false
+  },
+  "az_para/emanet": {
+   "tik": 16,
+   "once": [
+    700,
+    25
+   ],
+   "sonra": [
+    700,
+    25
+   ],
+   "envanter_degisti": false
+  },
+  "az_para/run": {
+   "tik": 15,
+   "once": [
+    700,
+    25
+   ],
+   "sonra": [
+    700,
+    25
+   ],
+   "envanter_degisti": false
+  },
+  "az_para/ustalik": {
+   "tik": 15,
+   "once": [
+    700,
+    25
+   ],
+   "sonra": [
+    700,
+    25
+   ],
+   "envanter_degisti": false
+  },
+  "az_para/kahraman": {
+   "tik": 17,
+   "once": [
+    700,
+    25
+   ],
+   "sonra": [
+    620,
+    25
+   ],
+   "envanter_degisti": true
+  },
+  "az_para/canta": {
+   "tik": 7,
+   "once": [
+    700,
+    25
+   ],
+   "sonra": [
+    700,
+    25
+   ],
+   "envanter_degisti": false
+  },
+  "az_para/tac_agaci": {
+   "tik": 16,
+   "once": [
+    700,
+    25
+   ],
+   "sonra": [
+    700,
+    25
+   ],
+   "envanter_degisti": false
+  },
+  "az_para/detay_aldric": {
+   "tik": 8,
+   "once": [
+    700,
+    25
+   ],
+   "sonra": [
+    620,
+    25
+   ],
+   "envanter_degisti": true
+  },
+  "az_para/detay_sarya": {
+   "tik": 6,
+   "once": [
+    700,
+    25
+   ],
+   "sonra": [
+    660,
+    25
+   ],
+   "envanter_degisti": true
+  },
+  "cok_para/magaza_hazine": {
+   "tik": 7,
+   "once": [
+    500000,
+    5000
+   ],
+   "sonra": [
+    500000,
+    8200
+   ],
+   "envanter_degisti": false
+  },
+  "cok_para/magaza_ayricalik": {
+   "tik": 6,
+   "once": [
+    500000,
+    5000
+   ],
+   "sonra": [
+    500000,
+    5300
+   ],
+   "envanter_degisti": false
+  },
+  "cok_para/emanet": {
+   "tik": 16,
+   "once": [
+    500000,
+    5000
+   ],
+   "sonra": [
+    500000,
+    4200
+   ],
+   "envanter_degisti": true
+  },
+  "cok_para/run": {
+   "tik": 14,
+   "once": [
+    500000,
+    5000
+   ],
+   "sonra": [
+    500000,
+    5000
+   ],
+   "envanter_degisti": false
+  },
+  "cok_para/ustalik": {
+   "tik": 14,
+   "once": [
+    500000,
+    5000
+   ],
+   "sonra": [
+    500000,
+    5000
+   ],
+   "envanter_degisti": false
+  },
+  "cok_para/kahraman": {
+   "tik": 10,
+   "once": [
+    500000,
+    5000
+   ],
+   "sonra": [
+    499960,
+    4200
+   ],
+   "envanter_degisti": true
+  },
+  "cok_para/canta": {
+   "tik": 7,
+   "once": [
+    500000,
+    5000
+   ],
+   "sonra": [
+    500000,
+    5000
+   ],
+   "envanter_degisti": false
+  },
+  "cok_para/tac_agaci": {
+   "tik": 16,
+   "once": [
+    500000,
+    5000
+   ],
+   "sonra": [
+    500000,
+    5000
+   ],
+   "envanter_degisti": false
+  },
+  "cok_para/detay_aldric": {
+   "tik": 6,
+   "once": [
+    500000,
+    5000
+   ],
+   "sonra": [
+    499960,
+    4200
+   ],
+   "envanter_degisti": true
+  },
+  "cok_para/detay_sarya": {
+   "tik": 6,
+   "once": [
+    500000,
+    5000
+   ],
+   "sonra": [
+    499960,
+    4200
+   ],
+   "envanter_degisti": true
+  }
+ },
+ "sorun": []
+}

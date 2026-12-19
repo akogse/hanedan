@@ -9,6 +9,9 @@ on:
       secim:
         description: "sayfa | tekil"
         default: "sayfa"
+      parca:
+        description: "1..4: listenin o dörtte biri (6 saat sınırı); boş = hepsi"
+        default: ""
       seviye:
         description: "uastc_level (0-4)"
         default: "4"
@@ -42,6 +45,7 @@ jobs:
           SEVIYE: ${{ inputs.seviye }}
           KAYNAK: ${{ inputs.secim == 'tekil' && '.' || 'gorseller' }}
           SECIM: ${{ inputs.secim }}
+          PARCA: ${{ inputs.parca }}
         run: |
           set -euo pipefail
           pip install pillow
@@ -50,6 +54,7 @@ jobs:
         run: |
           set -euo pipefail
           DAL=ktx-cikti; if [ "${{ inputs.secim }}" = tekil ]; then DAL=ktx-tekil-cikti; fi
+          if [ -n "${{ inputs.parca }}" ]; then DAL="$DAL-p${{ inputs.parca }}"; fi
           cd cikti
           git init -q -b "$DAL"
           git config user.name "basis-bot"; git config user.email "basis-bot@users.noreply.github.com"

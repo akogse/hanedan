@@ -1,0 +1,5632 @@
+{
+ "assets/acilis_logo.webp": {
+  "w": 1920,
+  "h": 1080,
+  "w4": 1920,
+  "h4": 1080,
+  "webp_bayt": 211752,
+  "rgba_bayt": 8294400,
+  "astc_bayt": 2073668,
+  "etc2_bayt": 2073652
+ },
+ "assets/ana_on.webp": {
+  "w": 2400,
+  "h": 1080,
+  "w4": 2400,
+  "h4": 1080,
+  "webp_bayt": 146718,
+  "rgba_bayt": 10368000,
+  "astc_bayt": 2592068,
+  "etc2_bayt": 2592052
+ },
+ "assets/ana_sahne.webp": {
+  "w": 2400,
+  "h": 1080,
+  "w4": 2400,
+  "h4": 1080,
+  "webp_bayt": 236432,
+  "rgba_bayt": 10368000,
+  "astc_bayt": 2592068,
+  "etc2_bayt": 2592052
+ },
+ "assets/ana_sis.webp": {
+  "w": 2048,
+  "h": 512,
+  "w4": 2048,
+  "h4": 512,
+  "webp_bayt": 273328,
+  "rgba_bayt": 4194304,
+  "astc_bayt": 1048644,
+  "etc2_bayt": 1048628
+ },
+ "assets/anim_asker_berserker_bekle.webp": {
+  "w": 1130,
+  "h": 1140,
+  "w4": 1132,
+  "h4": 1140,
+  "webp_bayt": 490106,
+  "rgba_bayt": 5161920,
+  "astc_bayt": 1290548,
+  "etc2_bayt": 1290532
+ },
+ "assets/anim_asker_olum.webp": {
+  "w": 1205,
+  "h": 896,
+  "w4": 1208,
+  "h4": 896,
+  "webp_bayt": 229890,
+  "rgba_bayt": 4329472,
+  "astc_bayt": 1082436,
+  "etc2_bayt": 1082420
+ },
+ "assets/anim_boss_garrik_olum.webp": {
+  "w": 2820,
+  "h": 1200,
+  "w4": 2820,
+  "h4": 1200,
+  "webp_bayt": 398686,
+  "rgba_bayt": 13536000,
+  "astc_bayt": 3384068,
+  "etc2_bayt": 3384052
+ },
+ "assets/anim_boss_garrik_saldiri.webp": {
+  "w": 3102,
+  "h": 900,
+  "w4": 3104,
+  "h4": 900,
+  "webp_bayt": 514340,
+  "rgba_bayt": 11174400,
+  "astc_bayt": 2793668,
+  "etc2_bayt": 2793652
+ },
+ "assets/anim_boss_garrik_yetenek.webp": {
+  "w": 2316,
+  "h": 1200,
+  "w4": 2316,
+  "h4": 1200,
+  "webp_bayt": 560984,
+  "rgba_bayt": 11116800,
+  "astc_bayt": 2779268,
+  "etc2_bayt": 2779252
+ },
+ "assets/anim_boss_garrik_yuru.webp": {
+  "w": 2154,
+  "h": 900,
+  "w4": 2156,
+  "h4": 900,
+  "webp_bayt": 444856,
+  "rgba_bayt": 7761600,
+  "astc_bayt": 1940468,
+  "etc2_bayt": 1940452
+ },
+ "assets/anim_boss_goblin_sefi_olum.webp": {
+  "w": 2454,
+  "h": 1200,
+  "w4": 2456,
+  "h4": 1200,
+  "webp_bayt": 570664,
+  "rgba_bayt": 11788800,
+  "astc_bayt": 2947268,
+  "etc2_bayt": 2947252
+ },
+ "assets/anim_boss_goblin_sefi_saldiri.webp": {
+  "w": 2550,
+  "h": 900,
+  "w4": 2552,
+  "h4": 900,
+  "webp_bayt": 588182,
+  "rgba_bayt": 9187200,
+  "astc_bayt": 2296868,
+  "etc2_bayt": 2296852
+ },
+ "assets/anim_boss_goblin_sefi_yetenek.webp": {
+  "w": 2352,
+  "h": 1200,
+  "w4": 2352,
+  "h4": 1200,
+  "webp_bayt": 665344,
+  "rgba_bayt": 11289600,
+  "astc_bayt": 2822468,
+  "etc2_bayt": 2822452
+ },
+ "assets/anim_boss_goblin_sefi_yuru.webp": {
+  "w": 2166,
+  "h": 900,
+  "w4": 2168,
+  "h4": 900,
+  "webp_bayt": 523970,
+  "rgba_bayt": 7804800,
+  "astc_bayt": 1951268,
+  "etc2_bayt": 1951252
+ },
+ "assets/anim_boss_haydut_yuzbasi_olum.webp": {
+  "w": 2478,
+  "h": 1200,
+  "w4": 2480,
+  "h4": 1200,
+  "webp_bayt": 339768,
+  "rgba_bayt": 11904000,
+  "astc_bayt": 2976068,
+  "etc2_bayt": 2976052
+ },
+ "assets/anim_boss_haydut_yuzbasi_saldiri.webp": {
+  "w": 2256,
+  "h": 900,
+  "w4": 2256,
+  "h4": 900,
+  "webp_bayt": 394054,
+  "rgba_bayt": 8121600,
+  "astc_bayt": 2030468,
+  "etc2_bayt": 2030452
+ },
+ "assets/anim_boss_haydut_yuzbasi_yetenek.webp": {
+  "w": 2070,
+  "h": 1200,
+  "w4": 2072,
+  "h4": 1200,
+  "webp_bayt": 433078,
+  "rgba_bayt": 9945600,
+  "astc_bayt": 2486468,
+  "etc2_bayt": 2486452
+ },
+ "assets/anim_boss_haydut_yuzbasi_yuru.webp": {
+  "w": 1626,
+  "h": 900,
+  "w4": 1628,
+  "h4": 900,
+  "webp_bayt": 322576,
+  "rgba_bayt": 5860800,
+  "astc_bayt": 1465268,
+  "etc2_bayt": 1465252
+ },
+ "assets/anim_boss_iskar_olum.webp": {
+  "w": 2172,
+  "h": 1200,
+  "w4": 2172,
+  "h4": 1200,
+  "webp_bayt": 517618,
+  "rgba_bayt": 10425600,
+  "astc_bayt": 2606468,
+  "etc2_bayt": 2606452
+ },
+ "assets/anim_boss_iskar_saldiri.webp": {
+  "w": 2754,
+  "h": 900,
+  "w4": 2756,
+  "h4": 900,
+  "webp_bayt": 570130,
+  "rgba_bayt": 9921600,
+  "astc_bayt": 2480468,
+  "etc2_bayt": 2480452
+ },
+ "assets/anim_boss_iskar_yetenek.webp": {
+  "w": 2490,
+  "h": 1200,
+  "w4": 2492,
+  "h4": 1200,
+  "webp_bayt": 771456,
+  "rgba_bayt": 11961600,
+  "astc_bayt": 2990468,
+  "etc2_bayt": 2990452
+ },
+ "assets/anim_boss_iskar_yuru.webp": {
+  "w": 1890,
+  "h": 1200,
+  "w4": 1892,
+  "h4": 1200,
+  "webp_bayt": 648404,
+  "rgba_bayt": 9081600,
+  "astc_bayt": 2270468,
+  "etc2_bayt": 2270452
+ },
+ "assets/anim_boss_kemik_krali_olum.webp": {
+  "w": 2454,
+  "h": 1200,
+  "w4": 2456,
+  "h4": 1200,
+  "webp_bayt": 502286,
+  "rgba_bayt": 11788800,
+  "astc_bayt": 2947268,
+  "etc2_bayt": 2947252
+ },
+ "assets/anim_boss_kemik_krali_saldiri.webp": {
+  "w": 2904,
+  "h": 900,
+  "w4": 2904,
+  "h4": 900,
+  "webp_bayt": 692262,
+  "rgba_bayt": 10454400,
+  "astc_bayt": 2613668,
+  "etc2_bayt": 2613652
+ },
+ "assets/anim_boss_kemik_krali_yetenek.webp": {
+  "w": 3168,
+  "h": 1200,
+  "w4": 3168,
+  "h4": 1200,
+  "webp_bayt": 1134676,
+  "rgba_bayt": 15206400,
+  "astc_bayt": 3801668,
+  "etc2_bayt": 3801652
+ },
+ "assets/anim_boss_kemik_krali_yuru.webp": {
+  "w": 2238,
+  "h": 1200,
+  "w4": 2240,
+  "h4": 1200,
+  "webp_bayt": 925284,
+  "rgba_bayt": 10752000,
+  "astc_bayt": 2688068,
+  "etc2_bayt": 2688052
+ },
+ "assets/anim_boss_kizil_haberci_olum.webp": {
+  "w": 1530,
+  "h": 1188,
+  "w4": 1532,
+  "h4": 1188,
+  "webp_bayt": 489120,
+  "rgba_bayt": 7280064,
+  "astc_bayt": 1820084,
+  "etc2_bayt": 1820068
+ },
+ "assets/anim_boss_kizil_haberci_saldiri.webp": {
+  "w": 1520,
+  "h": 1372,
+  "w4": 1520,
+  "h4": 1372,
+  "webp_bayt": 696362,
+  "rgba_bayt": 8341760,
+  "astc_bayt": 2085508,
+  "etc2_bayt": 2085492
+ },
+ "assets/anim_boss_kizil_haberci_yetenek.webp": {
+  "w": 1910,
+  "h": 1368,
+  "w4": 1912,
+  "h4": 1368,
+  "webp_bayt": 938588,
+  "rgba_bayt": 10462464,
+  "astc_bayt": 2615684,
+  "etc2_bayt": 2615668
+ },
+ "assets/anim_boss_kizil_haberci_yuru.webp": {
+  "w": 1500,
+  "h": 1490,
+  "w4": 1500,
+  "h4": 1492,
+  "webp_bayt": 918904,
+  "rgba_bayt": 8952000,
+  "astc_bayt": 2238068,
+  "etc2_bayt": 2238052
+ },
+ "assets/anim_boss_ulu_kurt_olum.webp": {
+  "w": 3024,
+  "h": 1200,
+  "w4": 3024,
+  "h4": 1200,
+  "webp_bayt": 803068,
+  "rgba_bayt": 14515200,
+  "astc_bayt": 3628868,
+  "etc2_bayt": 3628852
+ },
+ "assets/anim_boss_ulu_kurt_saldiri.webp": {
+  "w": 3174,
+  "h": 900,
+  "w4": 3176,
+  "h4": 900,
+  "webp_bayt": 873252,
+  "rgba_bayt": 11433600,
+  "astc_bayt": 2858468,
+  "etc2_bayt": 2858452
+ },
+ "assets/anim_boss_ulu_kurt_yetenek.webp": {
+  "w": 2988,
+  "h": 1200,
+  "w4": 2988,
+  "h4": 1200,
+  "webp_bayt": 832874,
+  "rgba_bayt": 14342400,
+  "astc_bayt": 3585668,
+  "etc2_bayt": 3585652
+ },
+ "assets/anim_boss_ulu_kurt_yuru.webp": {
+  "w": 3006,
+  "h": 1200,
+  "w4": 3008,
+  "h4": 1200,
+  "webp_bayt": 1101396,
+  "rgba_bayt": 14438400,
+  "astc_bayt": 3609668,
+  "etc2_bayt": 3609652
+ },
+ "assets/anim_dusman_ates_iblisi_olum.webp": {
+  "w": 1560,
+  "h": 1200,
+  "w4": 1560,
+  "h4": 1200,
+  "webp_bayt": 360036,
+  "rgba_bayt": 7488000,
+  "astc_bayt": 1872068,
+  "etc2_bayt": 1872052
+ },
+ "assets/anim_dusman_ates_iblisi_saldiri.webp": {
+  "w": 2106,
+  "h": 900,
+  "w4": 2108,
+  "h4": 900,
+  "webp_bayt": 379668,
+  "rgba_bayt": 7588800,
+  "astc_bayt": 1897268,
+  "etc2_bayt": 1897252
+ },
+ "assets/anim_dusman_ates_iblisi_yuru.webp": {
+  "w": 1218,
+  "h": 900,
+  "w4": 1220,
+  "h4": 900,
+  "webp_bayt": 284490,
+  "rgba_bayt": 4392000,
+  "astc_bayt": 1098068,
+  "etc2_bayt": 1098052
+ },
+ "assets/anim_dusman_bataklik_balcigi_olum.webp": {
+  "w": 3198,
+  "h": 1200,
+  "w4": 3200,
+  "h4": 1200,
+  "webp_bayt": 638488,
+  "rgba_bayt": 15360000,
+  "astc_bayt": 3840068,
+  "etc2_bayt": 3840052
+ },
+ "assets/anim_dusman_bataklik_balcigi_saldiri.webp": {
+  "w": 3132,
+  "h": 900,
+  "w4": 3132,
+  "h4": 900,
+  "webp_bayt": 867402,
+  "rgba_bayt": 11275200,
+  "astc_bayt": 2818868,
+  "etc2_bayt": 2818852
+ },
+ "assets/anim_dusman_bataklik_balcigi_yuru.webp": {
+  "w": 2976,
+  "h": 900,
+  "w4": 2976,
+  "h4": 900,
+  "webp_bayt": 624570,
+  "rgba_bayt": 10713600,
+  "astc_bayt": 2678468,
+  "etc2_bayt": 2678452
+ },
+ "assets/anim_dusman_buz_trolu_olum.webp": {
+  "w": 2646,
+  "h": 1200,
+  "w4": 2648,
+  "h4": 1200,
+  "webp_bayt": 686564,
+  "rgba_bayt": 12710400,
+  "astc_bayt": 3177668,
+  "etc2_bayt": 3177652
+ },
+ "assets/anim_dusman_buz_trolu_saldiri.webp": {
+  "w": 2760,
+  "h": 900,
+  "w4": 2760,
+  "h4": 900,
+  "webp_bayt": 598508,
+  "rgba_bayt": 9936000,
+  "astc_bayt": 2484068,
+  "etc2_bayt": 2484052
+ },
+ "assets/anim_dusman_buz_trolu_yuru.webp": {
+  "w": 2352,
+  "h": 900,
+  "w4": 2352,
+  "h4": 900,
+  "webp_bayt": 585622,
+  "rgba_bayt": 8467200,
+  "astc_bayt": 2116868,
+  "etc2_bayt": 2116852
+ },
+ "assets/anim_dusman_gargoyle_olum.webp": {
+  "w": 3222,
+  "h": 1200,
+  "w4": 3224,
+  "h4": 1200,
+  "webp_bayt": 722884,
+  "rgba_bayt": 15475200,
+  "astc_bayt": 3868868,
+  "etc2_bayt": 3868852
+ },
+ "assets/anim_dusman_gargoyle_saldiri.webp": {
+  "w": 3072,
+  "h": 900,
+  "w4": 3072,
+  "h4": 900,
+  "webp_bayt": 776372,
+  "rgba_bayt": 11059200,
+  "astc_bayt": 2764868,
+  "etc2_bayt": 2764852
+ },
+ "assets/anim_dusman_gargoyle_yuru.webp": {
+  "w": 3144,
+  "h": 900,
+  "w4": 3144,
+  "h4": 900,
+  "webp_bayt": 691510,
+  "rgba_bayt": 11318400,
+  "astc_bayt": 2829668,
+  "etc2_bayt": 2829652
+ },
+ "assets/anim_dusman_goblin_olum.webp": {
+  "w": 2832,
+  "h": 600,
+  "w4": 2832,
+  "h4": 600,
+  "webp_bayt": 265504,
+  "rgba_bayt": 6796800,
+  "astc_bayt": 1699268,
+  "etc2_bayt": 1699252
+ },
+ "assets/anim_dusman_goblin_saldiri.webp": {
+  "w": 3080,
+  "h": 600,
+  "w4": 3080,
+  "h4": 600,
+  "webp_bayt": 368672,
+  "rgba_bayt": 7392000,
+  "astc_bayt": 1848068,
+  "etc2_bayt": 1848052
+ },
+ "assets/anim_dusman_goblin_saman_olum.webp": {
+  "w": 2826,
+  "h": 1200,
+  "w4": 2828,
+  "h4": 1200,
+  "webp_bayt": 627772,
+  "rgba_bayt": 13574400,
+  "astc_bayt": 3393668,
+  "etc2_bayt": 3393652
+ },
+ "assets/anim_dusman_goblin_saman_saldiri.webp": {
+  "w": 2814,
+  "h": 900,
+  "w4": 2816,
+  "h4": 900,
+  "webp_bayt": 773670,
+  "rgba_bayt": 10137600,
+  "astc_bayt": 2534468,
+  "etc2_bayt": 2534452
+ },
+ "assets/anim_dusman_goblin_saman_yuru.webp": {
+  "w": 2100,
+  "h": 900,
+  "w4": 2100,
+  "h4": 900,
+  "webp_bayt": 650624,
+  "rgba_bayt": 7560000,
+  "astc_bayt": 1890068,
+  "etc2_bayt": 1890052
+ },
+ "assets/anim_dusman_goblin_yuru.webp": {
+  "w": 2160,
+  "h": 900,
+  "w4": 2160,
+  "h4": 900,
+  "webp_bayt": 412766,
+  "rgba_bayt": 7776000,
+  "astc_bayt": 1944068,
+  "etc2_bayt": 1944052
+ },
+ "assets/anim_dusman_hayalet_olum.webp": {
+  "w": 1860,
+  "h": 1200,
+  "w4": 1860,
+  "h4": 1200,
+  "webp_bayt": 479964,
+  "rgba_bayt": 8928000,
+  "astc_bayt": 2232068,
+  "etc2_bayt": 2232052
+ },
+ "assets/anim_dusman_hayalet_saldiri.webp": {
+  "w": 2136,
+  "h": 900,
+  "w4": 2136,
+  "h4": 900,
+  "webp_bayt": 538834,
+  "rgba_bayt": 7689600,
+  "astc_bayt": 1922468,
+  "etc2_bayt": 1922452
+ },
+ "assets/anim_dusman_hayalet_yuru.webp": {
+  "w": 1866,
+  "h": 1200,
+  "w4": 1868,
+  "h4": 1200,
+  "webp_bayt": 750016,
+  "rgba_bayt": 8966400,
+  "astc_bayt": 2241668,
+  "etc2_bayt": 2241652
+ },
+ "assets/anim_dusman_haydut_kalkan_olum.webp": {
+  "w": 1992,
+  "h": 1200,
+  "w4": 1992,
+  "h4": 1200,
+  "webp_bayt": 401342,
+  "rgba_bayt": 9561600,
+  "astc_bayt": 2390468,
+  "etc2_bayt": 2390452
+ },
+ "assets/anim_dusman_haydut_kalkan_saldiri.webp": {
+  "w": 2124,
+  "h": 900,
+  "w4": 2124,
+  "h4": 900,
+  "webp_bayt": 443858,
+  "rgba_bayt": 7646400,
+  "astc_bayt": 1911668,
+  "etc2_bayt": 1911652
+ },
+ "assets/anim_dusman_haydut_kalkan_yuru.webp": {
+  "w": 1596,
+  "h": 900,
+  "w4": 1596,
+  "h4": 900,
+  "webp_bayt": 377012,
+  "rgba_bayt": 5745600,
+  "astc_bayt": 1436468,
+  "etc2_bayt": 1436452
+ },
+ "assets/anim_dusman_haydut_zirhli_olum.webp": {
+  "w": 2274,
+  "h": 1200,
+  "w4": 2276,
+  "h4": 1200,
+  "webp_bayt": 375078,
+  "rgba_bayt": 10924800,
+  "astc_bayt": 2731268,
+  "etc2_bayt": 2731252
+ },
+ "assets/anim_dusman_haydut_zirhli_saldiri.webp": {
+  "w": 2064,
+  "h": 900,
+  "w4": 2064,
+  "h4": 900,
+  "webp_bayt": 366592,
+  "rgba_bayt": 7430400,
+  "astc_bayt": 1857668,
+  "etc2_bayt": 1857652
+ },
+ "assets/anim_dusman_haydut_zirhli_yuru.webp": {
+  "w": 1626,
+  "h": 900,
+  "w4": 1628,
+  "h4": 900,
+  "webp_bayt": 361322,
+  "rgba_bayt": 5860800,
+  "astc_bayt": 1465268,
+  "etc2_bayt": 1465252
+ },
+ "assets/anim_dusman_iskelet_olum.webp": {
+  "w": 2280,
+  "h": 1200,
+  "w4": 2280,
+  "h4": 1200,
+  "webp_bayt": 360292,
+  "rgba_bayt": 10944000,
+  "astc_bayt": 2736068,
+  "etc2_bayt": 2736052
+ },
+ "assets/anim_dusman_iskelet_saldiri.webp": {
+  "w": 2316,
+  "h": 900,
+  "w4": 2316,
+  "h4": 900,
+  "webp_bayt": 400574,
+  "rgba_bayt": 8337600,
+  "astc_bayt": 2084468,
+  "etc2_bayt": 2084452
+ },
+ "assets/anim_dusman_iskelet_yuru.webp": {
+  "w": 1752,
+  "h": 900,
+  "w4": 1752,
+  "h4": 900,
+  "webp_bayt": 400696,
+  "rgba_bayt": 6307200,
+  "astc_bayt": 1576868,
+  "etc2_bayt": 1576852
+ },
+ "assets/anim_dusman_kemik_dev_olum.webp": {
+  "w": 2592,
+  "h": 1200,
+  "w4": 2592,
+  "h4": 1200,
+  "webp_bayt": 660480,
+  "rgba_bayt": 12441600,
+  "astc_bayt": 3110468,
+  "etc2_bayt": 3110452
+ },
+ "assets/anim_dusman_kemik_dev_saldiri.webp": {
+  "w": 1956,
+  "h": 900,
+  "w4": 1956,
+  "h4": 900,
+  "webp_bayt": 633172,
+  "rgba_bayt": 7041600,
+  "astc_bayt": 1760468,
+  "etc2_bayt": 1760452
+ },
+ "assets/anim_dusman_kemik_dev_yuru.webp": {
+  "w": 1680,
+  "h": 1200,
+  "w4": 1680,
+  "h4": 1200,
+  "webp_bayt": 789002,
+  "rgba_bayt": 8064000,
+  "astc_bayt": 2016068,
+  "etc2_bayt": 2016052
+ },
+ "assets/anim_dusman_kos_olum.webp": {
+  "w": 3198,
+  "h": 1200,
+  "w4": 3200,
+  "h4": 1200,
+  "webp_bayt": 893302,
+  "rgba_bayt": 15360000,
+  "astc_bayt": 3840068,
+  "etc2_bayt": 3840052
+ },
+ "assets/anim_dusman_kos_saldiri.webp": {
+  "w": 3312,
+  "h": 900,
+  "w4": 3312,
+  "h4": 900,
+  "webp_bayt": 977444,
+  "rgba_bayt": 11923200,
+  "astc_bayt": 2980868,
+  "etc2_bayt": 2980852
+ },
+ "assets/anim_dusman_kos_yuru.webp": {
+  "w": 3318,
+  "h": 900,
+  "w4": 3320,
+  "h4": 900,
+  "webp_bayt": 672440,
+  "rgba_bayt": 11952000,
+  "astc_bayt": 2988068,
+  "etc2_bayt": 2988052
+ },
+ "assets/anim_dusman_kurt_olum.webp": {
+  "w": 3054,
+  "h": 1200,
+  "w4": 3056,
+  "h4": 1200,
+  "webp_bayt": 572080,
+  "rgba_bayt": 14668800,
+  "astc_bayt": 3667268,
+  "etc2_bayt": 3667252
+ },
+ "assets/anim_dusman_kurt_saldiri.webp": {
+  "w": 3060,
+  "h": 900,
+  "w4": 3060,
+  "h4": 900,
+  "webp_bayt": 685270,
+  "rgba_bayt": 11016000,
+  "astc_bayt": 2754068,
+  "etc2_bayt": 2754052
+ },
+ "assets/anim_dusman_kurt_yuru.webp": {
+  "w": 3078,
+  "h": 900,
+  "w4": 3080,
+  "h4": 900,
+  "webp_bayt": 537892,
+  "rgba_bayt": 11088000,
+  "astc_bayt": 2772068,
+  "etc2_bayt": 2772052
+ },
+ "assets/anim_dusman_kuzgun_olum.webp": {
+  "w": 3186,
+  "h": 1200,
+  "w4": 3188,
+  "h4": 1200,
+  "webp_bayt": 391782,
+  "rgba_bayt": 15302400,
+  "astc_bayt": 3825668,
+  "etc2_bayt": 3825652
+ },
+ "assets/anim_dusman_kuzgun_saldiri.webp": {
+  "w": 3198,
+  "h": 900,
+  "w4": 3200,
+  "h4": 900,
+  "webp_bayt": 581136,
+  "rgba_bayt": 11520000,
+  "astc_bayt": 2880068,
+  "etc2_bayt": 2880052
+ },
+ "assets/anim_dusman_kuzgun_yuru.webp": {
+  "w": 3198,
+  "h": 1200,
+  "w4": 3200,
+  "h4": 1200,
+  "webp_bayt": 769014,
+  "rgba_bayt": 15360000,
+  "astc_bayt": 3840068,
+  "etc2_bayt": 3840052
+ },
+ "assets/anim_dusman_olu_buyucu_olum.webp": {
+  "w": 1938,
+  "h": 900,
+  "w4": 1940,
+  "h4": 900,
+  "webp_bayt": 289692,
+  "rgba_bayt": 6984000,
+  "astc_bayt": 1746068,
+  "etc2_bayt": 1746052
+ },
+ "assets/anim_dusman_olu_buyucu_saldiri.webp": {
+  "w": 2568,
+  "h": 900,
+  "w4": 2568,
+  "h4": 900,
+  "webp_bayt": 485334,
+  "rgba_bayt": 9244800,
+  "astc_bayt": 2311268,
+  "etc2_bayt": 2311252
+ },
+ "assets/anim_dusman_olu_buyucu_yuru.webp": {
+  "w": 1668,
+  "h": 900,
+  "w4": 1668,
+  "h4": 900,
+  "webp_bayt": 458496,
+  "rgba_bayt": 6004800,
+  "astc_bayt": 1501268,
+  "etc2_bayt": 1501252
+ },
+ "assets/anim_dusman_runlu_muhafiz_olum.webp": {
+  "w": 2010,
+  "h": 1200,
+  "w4": 2012,
+  "h4": 1200,
+  "webp_bayt": 610072,
+  "rgba_bayt": 9657600,
+  "astc_bayt": 2414468,
+  "etc2_bayt": 2414452
+ },
+ "assets/anim_dusman_runlu_muhafiz_saldiri.webp": {
+  "w": 2166,
+  "h": 900,
+  "w4": 2168,
+  "h4": 900,
+  "webp_bayt": 497910,
+  "rgba_bayt": 7804800,
+  "astc_bayt": 1951268,
+  "etc2_bayt": 1951252
+ },
+ "assets/anim_dusman_runlu_muhafiz_yuru.webp": {
+  "w": 1620,
+  "h": 1200,
+  "w4": 1620,
+  "h4": 1200,
+  "webp_bayt": 746982,
+  "rgba_bayt": 7776000,
+  "astc_bayt": 1944068,
+  "etc2_bayt": 1944052
+ },
+ "assets/anim_dusman_varhol_sovalyesi_olum.webp": {
+  "w": 2754,
+  "h": 1200,
+  "w4": 2756,
+  "h4": 1200,
+  "webp_bayt": 411876,
+  "rgba_bayt": 13228800,
+  "astc_bayt": 3307268,
+  "etc2_bayt": 3307252
+ },
+ "assets/anim_dusman_varhol_sovalyesi_saldiri.webp": {
+  "w": 2400,
+  "h": 900,
+  "w4": 2400,
+  "h4": 900,
+  "webp_bayt": 435594,
+  "rgba_bayt": 8640000,
+  "astc_bayt": 2160068,
+  "etc2_bayt": 2160052
+ },
+ "assets/anim_dusman_varhol_sovalyesi_yuru.webp": {
+  "w": 1500,
+  "h": 900,
+  "w4": 1500,
+  "h4": 900,
+  "webp_bayt": 335100,
+  "rgba_bayt": 5400000,
+  "astc_bayt": 1350068,
+  "etc2_bayt": 1350052
+ },
+ "assets/anim_efx_kule_duman.webp": {
+  "w": 1356,
+  "h": 1052,
+  "w4": 1356,
+  "h4": 1052,
+  "webp_bayt": 395058,
+  "rgba_bayt": 5706048,
+  "astc_bayt": 1426580,
+  "etc2_bayt": 1426564
+ },
+ "assets/anim_kahraman_aldric_bekle.webp": {
+  "w": 2142,
+  "h": 1440,
+  "w4": 2144,
+  "h4": 1440,
+  "webp_bayt": 796510,
+  "rgba_bayt": 12349440,
+  "astc_bayt": 3087428,
+  "etc2_bayt": 3087412
+ },
+ "assets/anim_kahraman_aldric_olum.webp": {
+  "w": 2316,
+  "h": 720,
+  "w4": 2316,
+  "h4": 720,
+  "webp_bayt": 355026,
+  "rgba_bayt": 6670080,
+  "astc_bayt": 1667588,
+  "etc2_bayt": 1667572
+ },
+ "assets/anim_kahraman_aldric_saldiri.webp": {
+  "w": 3696,
+  "h": 720,
+  "w4": 3696,
+  "h4": 720,
+  "webp_bayt": 471056,
+  "rgba_bayt": 10644480,
+  "astc_bayt": 2661188,
+  "etc2_bayt": 2661172
+ },
+ "assets/anim_kahraman_aldric_yetenek.webp": {
+  "w": 3626,
+  "h": 720,
+  "w4": 3628,
+  "h4": 720,
+  "webp_bayt": 352254,
+  "rgba_bayt": 10448640,
+  "astc_bayt": 2612228,
+  "etc2_bayt": 2612212
+ },
+ "assets/anim_kahraman_aldric_yuru.webp": {
+  "w": 1410,
+  "h": 1440,
+  "w4": 1412,
+  "h4": 1440,
+  "webp_bayt": 614590,
+  "rgba_bayt": 8133120,
+  "astc_bayt": 2033348,
+  "etc2_bayt": 2033332
+ },
+ "assets/anim_kahraman_aldric_yuru_arka.webp": {
+  "w": 1345,
+  "h": 1416,
+  "w4": 1348,
+  "h4": 1416,
+  "webp_bayt": 648094,
+  "rgba_bayt": 7635072,
+  "astc_bayt": 1908836,
+  "etc2_bayt": 1908820
+ },
+ "assets/anim_kahraman_sarya_bekle.webp": {
+  "w": 1200,
+  "h": 1845,
+  "w4": 1200,
+  "h4": 1848,
+  "webp_bayt": 853280,
+  "rgba_bayt": 8870400,
+  "astc_bayt": 2217668,
+  "etc2_bayt": 2217652
+ },
+ "assets/anim_kahraman_sarya_kalk.webp": {
+  "w": 1065,
+  "h": 1095,
+  "w4": 1068,
+  "h4": 1096,
+  "webp_bayt": 232792,
+  "rgba_bayt": 4682112,
+  "astc_bayt": 1170596,
+  "etc2_bayt": 1170580
+ },
+ "assets/anim_kahraman_sarya_olum.webp": {
+  "w": 1420,
+  "h": 1095,
+  "w4": 1420,
+  "h4": 1096,
+  "webp_bayt": 287172,
+  "rgba_bayt": 6225280,
+  "astc_bayt": 1556388,
+  "etc2_bayt": 1556372
+ },
+ "assets/anim_kahraman_sarya_saldiri.webp": {
+  "w": 1256,
+  "h": 1095,
+  "w4": 1256,
+  "h4": 1096,
+  "webp_bayt": 320982,
+  "rgba_bayt": 5506304,
+  "astc_bayt": 1376644,
+  "etc2_bayt": 1376628
+ },
+ "assets/anim_kahraman_sarya_yetenek.webp": {
+  "w": 1456,
+  "h": 1095,
+  "w4": 1456,
+  "h4": 1096,
+  "webp_bayt": 333386,
+  "rgba_bayt": 6383104,
+  "astc_bayt": 1595844,
+  "etc2_bayt": 1595828
+ },
+ "assets/anim_kahraman_sarya_yuru.webp": {
+  "w": 1200,
+  "h": 1095,
+  "w4": 1200,
+  "h4": 1096,
+  "webp_bayt": 313664,
+  "rgba_bayt": 5260800,
+  "astc_bayt": 1315268,
+  "etc2_bayt": 1315252
+ },
+ "assets/anim_kahraman_sarya_yuru_arka.webp": {
+  "w": 956,
+  "h": 1095,
+  "w4": 956,
+  "h4": 1096,
+  "webp_bayt": 302330,
+  "rgba_bayt": 4191104,
+  "astc_bayt": 1047844,
+  "etc2_bayt": 1047828
+ },
+ "assets/anim_kahraman_thorgar_bekle.webp": {
+  "w": 1365,
+  "h": 1845,
+  "w4": 1368,
+  "h4": 1848,
+  "webp_bayt": 908514,
+  "rgba_bayt": 10112256,
+  "astc_bayt": 2528132,
+  "etc2_bayt": 2528116
+ },
+ "assets/anim_kahraman_thorgar_kalk.webp": {
+  "w": 1257,
+  "h": 1095,
+  "w4": 1260,
+  "h4": 1096,
+  "webp_bayt": 258492,
+  "rgba_bayt": 5523840,
+  "astc_bayt": 1381028,
+  "etc2_bayt": 1381012
+ },
+ "assets/anim_kahraman_thorgar_olum.webp": {
+  "w": 1676,
+  "h": 1095,
+  "w4": 1676,
+  "h4": 1096,
+  "webp_bayt": 317556,
+  "rgba_bayt": 7347584,
+  "astc_bayt": 1836964,
+  "etc2_bayt": 1836948
+ },
+ "assets/anim_kahraman_thorgar_saldiri.webp": {
+  "w": 1544,
+  "h": 1095,
+  "w4": 1544,
+  "h4": 1096,
+  "webp_bayt": 340930,
+  "rgba_bayt": 6768896,
+  "astc_bayt": 1692292,
+  "etc2_bayt": 1692276
+ },
+ "assets/anim_kahraman_thorgar_yetenek.webp": {
+  "w": 1456,
+  "h": 1095,
+  "w4": 1456,
+  "h4": 1096,
+  "webp_bayt": 315360,
+  "rgba_bayt": 6383104,
+  "astc_bayt": 1595844,
+  "etc2_bayt": 1595828
+ },
+ "assets/anim_kahraman_thorgar_yuru.webp": {
+  "w": 1084,
+  "h": 1095,
+  "w4": 1084,
+  "h4": 1096,
+  "webp_bayt": 340696,
+  "rgba_bayt": 4752256,
+  "astc_bayt": 1188132,
+  "etc2_bayt": 1188116
+ },
+ "assets/anim_kahraman_thorgar_yuru_arka.webp": {
+  "w": 1084,
+  "h": 1095,
+  "w4": 1084,
+  "h4": 1096,
+  "webp_bayt": 328004,
+  "rgba_bayt": 4752256,
+  "astc_bayt": 1188132,
+  "etc2_bayt": 1188116
+ },
+ "assets/anim_kahraman_velmora_bekle.webp": {
+  "w": 1260,
+  "h": 1845,
+  "w4": 1260,
+  "h4": 1848,
+  "webp_bayt": 1028644,
+  "rgba_bayt": 9313920,
+  "astc_bayt": 2328548,
+  "etc2_bayt": 2328532
+ },
+ "assets/anim_kahraman_velmora_kalk.webp": {
+  "w": 1164,
+  "h": 1095,
+  "w4": 1164,
+  "h4": 1096,
+  "webp_bayt": 253488,
+  "rgba_bayt": 5102976,
+  "astc_bayt": 1275812,
+  "etc2_bayt": 1275796
+ },
+ "assets/anim_kahraman_velmora_olum.webp": {
+  "w": 1552,
+  "h": 1095,
+  "w4": 1552,
+  "h4": 1096,
+  "webp_bayt": 322058,
+  "rgba_bayt": 6803968,
+  "astc_bayt": 1701060,
+  "etc2_bayt": 1701044
+ },
+ "assets/anim_kahraman_velmora_saldiri.webp": {
+  "w": 1568,
+  "h": 1095,
+  "w4": 1568,
+  "h4": 1096,
+  "webp_bayt": 414582,
+  "rgba_bayt": 6874112,
+  "astc_bayt": 1718596,
+  "etc2_bayt": 1718580
+ },
+ "assets/anim_kahraman_velmora_yetenek.webp": {
+  "w": 1260,
+  "h": 1095,
+  "w4": 1260,
+  "h4": 1096,
+  "webp_bayt": 390000,
+  "rgba_bayt": 5523840,
+  "astc_bayt": 1381028,
+  "etc2_bayt": 1381012
+ },
+ "assets/anim_kahraman_velmora_yuru.webp": {
+  "w": 1164,
+  "h": 1095,
+  "w4": 1164,
+  "h4": 1096,
+  "webp_bayt": 434364,
+  "rgba_bayt": 5102976,
+  "astc_bayt": 1275812,
+  "etc2_bayt": 1275796
+ },
+ "assets/anim_kahraman_velmora_yuru_arka.webp": {
+  "w": 1000,
+  "h": 1095,
+  "w4": 1000,
+  "h4": 1096,
+  "webp_bayt": 333310,
+  "rgba_bayt": 4384000,
+  "astc_bayt": 1096068,
+  "etc2_bayt": 1096052
+ },
+ "assets/anim_kh_zafer_aldric.webp": {
+  "w": 1865,
+  "h": 1830,
+  "w4": 1868,
+  "h4": 1832,
+  "webp_bayt": 772144,
+  "rgba_bayt": 13688704,
+  "astc_bayt": 3422244,
+  "etc2_bayt": 3422228
+ },
+ "assets/anim_kh_zafer_sarya.webp": {
+  "w": 1595,
+  "h": 1820,
+  "w4": 1596,
+  "h4": 1820,
+  "webp_bayt": 900878,
+  "rgba_bayt": 11618880,
+  "astc_bayt": 2904788,
+  "etc2_bayt": 2904772
+ },
+ "assets/anim_kh_zafer_thorgar.webp": {
+  "w": 1280,
+  "h": 1845,
+  "w4": 1280,
+  "h4": 1848,
+  "webp_bayt": 941470,
+  "rgba_bayt": 9461760,
+  "astc_bayt": 2365508,
+  "etc2_bayt": 2365492
+ },
+ "assets/anim_kh_zafer_velmora.webp": {
+  "w": 1350,
+  "h": 1880,
+  "w4": 1352,
+  "h4": 1880,
+  "webp_bayt": 958086,
+  "rgba_bayt": 10167040,
+  "astc_bayt": 2541828,
+  "etc2_bayt": 2541812
+ },
+ "assets/anim_kule_ayaz_1_bekle.webp": {
+  "w": 1848,
+  "h": 2004,
+  "w4": 1848,
+  "h4": 2004,
+  "webp_bayt": 954948,
+  "rgba_bayt": 14813568,
+  "astc_bayt": 3703460,
+  "etc2_bayt": 3703444
+ },
+ "assets/anim_kule_ayaz_1_saldiri.webp": {
+  "w": 2292,
+  "h": 1855,
+  "w4": 2292,
+  "h4": 1856,
+  "webp_bayt": 876458,
+  "rgba_bayt": 17015808,
+  "astc_bayt": 4254020,
+  "etc2_bayt": 4254004
+ },
+ "assets/anim_kule_ayaz_2_bekle.webp": {
+  "w": 1866,
+  "h": 2280,
+  "w4": 1868,
+  "h4": 2280,
+  "webp_bayt": 1196742,
+  "rgba_bayt": 17036160,
+  "astc_bayt": 4259108,
+  "etc2_bayt": 4259092
+ },
+ "assets/anim_kule_ayaz_2_saldiri.webp": {
+  "w": 1554,
+  "h": 1535,
+  "w4": 1556,
+  "h4": 1536,
+  "webp_bayt": 840444,
+  "rgba_bayt": 9560064,
+  "astc_bayt": 2390084,
+  "etc2_bayt": 2390068
+ },
+ "assets/anim_kule_ayaz_3_bekle.webp": {
+  "w": 1878,
+  "h": 2280,
+  "w4": 1880,
+  "h4": 2280,
+  "webp_bayt": 1272602,
+  "rgba_bayt": 17145600,
+  "astc_bayt": 4286468,
+  "etc2_bayt": 4286452
+ },
+ "assets/anim_kule_ayaz_3_saldiri.webp": {
+  "w": 2340,
+  "h": 1485,
+  "w4": 2340,
+  "h4": 1488,
+  "webp_bayt": 887458,
+  "rgba_bayt": 13927680,
+  "astc_bayt": 3481988,
+  "etc2_bayt": 3481972
+ },
+ "assets/anim_kule_ayaz_dal_firtina_bekle.webp": {
+  "w": 3372,
+  "h": 1836,
+  "w4": 3372,
+  "h4": 1836,
+  "webp_bayt": 1186850,
+  "rgba_bayt": 24763968,
+  "astc_bayt": 6191060,
+  "etc2_bayt": 6191044
+ },
+ "assets/anim_kule_ayaz_dal_firtina_saldiri.webp": {
+  "w": 3402,
+  "h": 1595,
+  "w4": 3404,
+  "h4": 1596,
+  "webp_bayt": 1462268,
+  "rgba_bayt": 21731136,
+  "astc_bayt": 5432852,
+  "etc2_bayt": 5432836
+ },
+ "assets/anim_kule_ayaz_dal_muhur_bekle.webp": {
+  "w": 1284,
+  "h": 1668,
+  "w4": 1284,
+  "h4": 1668,
+  "webp_bayt": 1016014,
+  "rgba_bayt": 8566848,
+  "astc_bayt": 2141780,
+  "etc2_bayt": 2141764
+ },
+ "assets/anim_kule_ayaz_dal_muhur_saldiri.webp": {
+  "w": 1566,
+  "h": 1540,
+  "w4": 1568,
+  "h4": 1540,
+  "webp_bayt": 906694,
+  "rgba_bayt": 9658880,
+  "astc_bayt": 2414788,
+  "etc2_bayt": 2414772
+ },
+ "assets/anim_kule_balista_1_bekle.webp": {
+  "w": 2148,
+  "h": 1644,
+  "w4": 2148,
+  "h4": 1644,
+  "webp_bayt": 1281726,
+  "rgba_bayt": 14125248,
+  "astc_bayt": 3531380,
+  "etc2_bayt": 3531364
+ },
+ "assets/anim_kule_balista_1_saldiri_sag.webp": {
+  "w": 2706,
+  "h": 1415,
+  "w4": 2708,
+  "h4": 1416,
+  "webp_bayt": 1049262,
+  "rgba_bayt": 15338112,
+  "astc_bayt": 3834596,
+  "etc2_bayt": 3834580
+ },
+ "assets/anim_kule_balista_1_saldiri_sol.webp": {
+  "w": 2826,
+  "h": 1420,
+  "w4": 2828,
+  "h4": 1420,
+  "webp_bayt": 1108182,
+  "rgba_bayt": 16063040,
+  "astc_bayt": 4015828,
+  "etc2_bayt": 4015812
+ },
+ "assets/anim_kule_balista_2_bekle.webp": {
+  "w": 1890,
+  "h": 1638,
+  "w4": 1892,
+  "h4": 1640,
+  "webp_bayt": 1320922,
+  "rgba_bayt": 12411520,
+  "astc_bayt": 3102948,
+  "etc2_bayt": 3102932
+ },
+ "assets/anim_kule_balista_2_saldiri_sag.webp": {
+  "w": 2550,
+  "h": 1440,
+  "w4": 2552,
+  "h4": 1440,
+  "webp_bayt": 1094730,
+  "rgba_bayt": 14699520,
+  "astc_bayt": 3674948,
+  "etc2_bayt": 3674932
+ },
+ "assets/anim_kule_balista_2_saldiri_sol.webp": {
+  "w": 2616,
+  "h": 1410,
+  "w4": 2616,
+  "h4": 1412,
+  "webp_bayt": 1160318,
+  "rgba_bayt": 14775168,
+  "astc_bayt": 3693860,
+  "etc2_bayt": 3693844
+ },
+ "assets/anim_kule_balista_3_bekle.webp": {
+  "w": 2304,
+  "h": 1638,
+  "w4": 2304,
+  "h4": 1640,
+  "webp_bayt": 1462272,
+  "rgba_bayt": 15114240,
+  "astc_bayt": 3778628,
+  "etc2_bayt": 3778612
+ },
+ "assets/anim_kule_balista_3_saldiri_sag.webp": {
+  "w": 2646,
+  "h": 1425,
+  "w4": 2648,
+  "h4": 1428,
+  "webp_bayt": 1345012,
+  "rgba_bayt": 15125376,
+  "astc_bayt": 3781412,
+  "etc2_bayt": 3781396
+ },
+ "assets/anim_kule_balista_3_saldiri_sol.webp": {
+  "w": 2442,
+  "h": 1395,
+  "w4": 2444,
+  "h4": 1396,
+  "webp_bayt": 1341958,
+  "rgba_bayt": 13647296,
+  "astc_bayt": 3411892,
+  "etc2_bayt": 3411876
+ },
+ "assets/anim_kule_balista_dal_kanca_bekle.webp": {
+  "w": 2676,
+  "h": 1644,
+  "w4": 2676,
+  "h4": 1644,
+  "webp_bayt": 1592342,
+  "rgba_bayt": 17597376,
+  "astc_bayt": 4399412,
+  "etc2_bayt": 4399396
+ },
+ "assets/anim_kule_balista_dal_kanca_saldiri_sag.webp": {
+  "w": 3144,
+  "h": 1460,
+  "w4": 3144,
+  "h4": 1460,
+  "webp_bayt": 1324152,
+  "rgba_bayt": 18360960,
+  "astc_bayt": 4590308,
+  "etc2_bayt": 4590292
+ },
+ "assets/anim_kule_balista_dal_kanca_saldiri_sol.webp": {
+  "w": 2844,
+  "h": 1370,
+  "w4": 2844,
+  "h4": 1372,
+  "webp_bayt": 1403174,
+  "rgba_bayt": 15607872,
+  "astc_bayt": 3902036,
+  "etc2_bayt": 3902020
+ },
+ "assets/anim_kule_balista_dal_mizrak_bekle.webp": {
+  "w": 2934,
+  "h": 1644,
+  "w4": 2936,
+  "h4": 1644,
+  "webp_bayt": 1540680,
+  "rgba_bayt": 19307136,
+  "astc_bayt": 4826852,
+  "etc2_bayt": 4826836
+ },
+ "assets/anim_kule_balista_dal_mizrak_saldiri_sag.webp": {
+  "w": 2994,
+  "h": 1440,
+  "w4": 2996,
+  "h4": 1440,
+  "webp_bayt": 1287816,
+  "rgba_bayt": 17256960,
+  "astc_bayt": 4314308,
+  "etc2_bayt": 4314292
+ },
+ "assets/anim_kule_balista_dal_mizrak_saldiri_sol.webp": {
+  "w": 2868,
+  "h": 1370,
+  "w4": 2868,
+  "h4": 1372,
+  "webp_bayt": 1309186,
+  "rgba_bayt": 15739584,
+  "astc_bayt": 3934964,
+  "etc2_bayt": 3934948
+ },
+ "assets/anim_kule_ejder_1_bekle.webp": {
+  "w": 1548,
+  "h": 1740,
+  "w4": 1548,
+  "h4": 1740,
+  "webp_bayt": 1000900,
+  "rgba_bayt": 10774080,
+  "astc_bayt": 2693588,
+  "etc2_bayt": 2693572
+ },
+ "assets/anim_kule_ejder_1_saldiri.webp": {
+  "w": 1542,
+  "h": 1610,
+  "w4": 1544,
+  "h4": 1612,
+  "webp_bayt": 857276,
+  "rgba_bayt": 9955712,
+  "astc_bayt": 2488996,
+  "etc2_bayt": 2488980
+ },
+ "assets/anim_kule_ejder_2_bekle.webp": {
+  "w": 1410,
+  "h": 1734,
+  "w4": 1412,
+  "h4": 1736,
+  "webp_bayt": 993500,
+  "rgba_bayt": 9804928,
+  "astc_bayt": 2451300,
+  "etc2_bayt": 2451284
+ },
+ "assets/anim_kule_ejder_2_saldiri.webp": {
+  "w": 1686,
+  "h": 1400,
+  "w4": 1688,
+  "h4": 1400,
+  "webp_bayt": 874120,
+  "rgba_bayt": 9452800,
+  "astc_bayt": 2363268,
+  "etc2_bayt": 2363252
+ },
+ "assets/anim_kule_ejder_3_bekle.webp": {
+  "w": 2208,
+  "h": 1830,
+  "w4": 2208,
+  "h4": 1832,
+  "webp_bayt": 991632,
+  "rgba_bayt": 16180224,
+  "astc_bayt": 4045124,
+  "etc2_bayt": 4045108
+ },
+ "assets/anim_kule_ejder_3_saldiri.webp": {
+  "w": 3348,
+  "h": 1570,
+  "w4": 3348,
+  "h4": 1572,
+  "webp_bayt": 970460,
+  "rgba_bayt": 21052224,
+  "astc_bayt": 5263124,
+  "etc2_bayt": 5263108
+ },
+ "assets/anim_kule_ejder_dal_mancinik_bekle.webp": {
+  "w": 1692,
+  "h": 1734,
+  "w4": 1692,
+  "h4": 1736,
+  "webp_bayt": 1139140,
+  "rgba_bayt": 11749248,
+  "astc_bayt": 2937380,
+  "etc2_bayt": 2937364
+ },
+ "assets/anim_kule_ejder_dal_mancinik_saldiri.webp": {
+  "w": 3144,
+  "h": 1530,
+  "w4": 3144,
+  "h4": 1532,
+  "webp_bayt": 1159564,
+  "rgba_bayt": 19266432,
+  "astc_bayt": 4816676,
+  "etc2_bayt": 4816660
+ },
+ "assets/anim_kule_ejder_dal_nefes_bekle.webp": {
+  "w": 2034,
+  "h": 1668,
+  "w4": 2036,
+  "h4": 1668,
+  "webp_bayt": 1240056,
+  "rgba_bayt": 13584192,
+  "astc_bayt": 3396116,
+  "etc2_bayt": 3396100
+ },
+ "assets/anim_kule_ejder_dal_nefes_saldiri.webp": {
+  "w": 1998,
+  "h": 1370,
+  "w4": 2000,
+  "h4": 1372,
+  "webp_bayt": 1007856,
+  "rgba_bayt": 10976000,
+  "astc_bayt": 2744068,
+  "etc2_bayt": 2744052
+ },
+ "assets/anim_kule_firtina_1_bekle.webp": {
+  "w": 948,
+  "h": 1710,
+  "w4": 948,
+  "h4": 1712,
+  "webp_bayt": 564362,
+  "rgba_bayt": 6491904,
+  "astc_bayt": 1623044,
+  "etc2_bayt": 1623028
+ },
+ "assets/anim_kule_firtina_1_saldiri.webp": {
+  "w": 1116,
+  "h": 1360,
+  "w4": 1116,
+  "h4": 1360,
+  "webp_bayt": 585058,
+  "rgba_bayt": 6071040,
+  "astc_bayt": 1517828,
+  "etc2_bayt": 1517812
+ },
+ "assets/anim_kule_firtina_2_bekle.webp": {
+  "w": 930,
+  "h": 1668,
+  "w4": 932,
+  "h4": 1668,
+  "webp_bayt": 764506,
+  "rgba_bayt": 6218304,
+  "astc_bayt": 1554644,
+  "etc2_bayt": 1554628
+ },
+ "assets/anim_kule_firtina_2_saldiri.webp": {
+  "w": 2472,
+  "h": 1400,
+  "w4": 2472,
+  "h4": 1400,
+  "webp_bayt": 744406,
+  "rgba_bayt": 13843200,
+  "astc_bayt": 3460868,
+  "etc2_bayt": 3460852
+ },
+ "assets/anim_kule_firtina_3_bekle.webp": {
+  "w": 942,
+  "h": 1638,
+  "w4": 944,
+  "h4": 1640,
+  "webp_bayt": 907060,
+  "rgba_bayt": 6192640,
+  "astc_bayt": 1548228,
+  "etc2_bayt": 1548212
+ },
+ "assets/anim_kule_firtina_3_saldiri.webp": {
+  "w": 2724,
+  "h": 1390,
+  "w4": 2724,
+  "h4": 1392,
+  "webp_bayt": 926874,
+  "rgba_bayt": 15167232,
+  "astc_bayt": 3791876,
+  "etc2_bayt": 3791860
+ },
+ "assets/anim_kule_firtina_dal_gokgurultusu_bekle.webp": {
+  "w": 3240,
+  "h": 1722,
+  "w4": 3240,
+  "h4": 1724,
+  "webp_bayt": 1216786,
+  "rgba_bayt": 22343040,
+  "astc_bayt": 5585828,
+  "etc2_bayt": 5585812
+ },
+ "assets/anim_kule_firtina_dal_gokgurultusu_saldiri.webp": {
+  "w": 2742,
+  "h": 1360,
+  "w4": 2744,
+  "h4": 1360,
+  "webp_bayt": 1050158,
+  "rgba_bayt": 14927360,
+  "astc_bayt": 3731908,
+  "etc2_bayt": 3731892
+ },
+ "assets/anim_kule_firtina_dal_zincir_bekle.webp": {
+  "w": 2514,
+  "h": 1650,
+  "w4": 2516,
+  "h4": 1652,
+  "webp_bayt": 1135264,
+  "rgba_bayt": 16625728,
+  "astc_bayt": 4156500,
+  "etc2_bayt": 4156484
+ },
+ "assets/anim_kule_firtina_dal_zincir_saldiri.webp": {
+  "w": 3036,
+  "h": 1420,
+  "w4": 3036,
+  "h4": 1420,
+  "webp_bayt": 1237302,
+  "rgba_bayt": 17244480,
+  "astc_bayt": 4311188,
+  "etc2_bayt": 4311172
+ },
+ "assets/anim_kule_fuzyon_asit_1_bekle.webp": {
+  "w": 1032,
+  "h": 1836,
+  "w4": 1032,
+  "h4": 1836,
+  "webp_bayt": 943802,
+  "rgba_bayt": 7579008,
+  "astc_bayt": 1894820,
+  "etc2_bayt": 1894804
+ },
+ "assets/anim_kule_fuzyon_asit_1_saldiri.webp": {
+  "w": 1695,
+  "h": 1148,
+  "w4": 1696,
+  "h4": 1148,
+  "webp_bayt": 656012,
+  "rgba_bayt": 7788032,
+  "astc_bayt": 1947076,
+  "etc2_bayt": 1947060
+ },
+ "assets/anim_kule_fuzyon_asit_2_bekle.webp": {
+  "w": 1026,
+  "h": 1854,
+  "w4": 1028,
+  "h4": 1856,
+  "webp_bayt": 1009780,
+  "rgba_bayt": 7631872,
+  "astc_bayt": 1908036,
+  "etc2_bayt": 1908020
+ },
+ "assets/anim_kule_fuzyon_asit_2_saldiri.webp": {
+  "w": 1056,
+  "h": 1570,
+  "w4": 1056,
+  "h4": 1572,
+  "webp_bayt": 813436,
+  "rgba_bayt": 6640128,
+  "astc_bayt": 1660100,
+  "etc2_bayt": 1660084
+ },
+ "assets/anim_kule_fuzyon_buhar_1_bekle.webp": {
+  "w": 1326,
+  "h": 1890,
+  "w4": 1328,
+  "h4": 1892,
+  "webp_bayt": 1210186,
+  "rgba_bayt": 10050304,
+  "astc_bayt": 2512644,
+  "etc2_bayt": 2512628
+ },
+ "assets/anim_kule_fuzyon_buhar_1_saldiri.webp": {
+  "w": 2195,
+  "h": 1112,
+  "w4": 2196,
+  "h4": 1112,
+  "webp_bayt": 683656,
+  "rgba_bayt": 9767808,
+  "astc_bayt": 2442020,
+  "etc2_bayt": 2442004
+ },
+ "assets/anim_kule_fuzyon_buhar_2_bekle.webp": {
+  "w": 1338,
+  "h": 1902,
+  "w4": 1340,
+  "h4": 1904,
+  "webp_bayt": 1199344,
+  "rgba_bayt": 10205440,
+  "astc_bayt": 2551428,
+  "etc2_bayt": 2551412
+ },
+ "assets/anim_kule_fuzyon_buhar_2_saldiri.webp": {
+  "w": 2465,
+  "h": 1128,
+  "w4": 2468,
+  "h4": 1128,
+  "webp_bayt": 653456,
+  "rgba_bayt": 11135616,
+  "astc_bayt": 2783972,
+  "etc2_bayt": 2783956
+ },
+ "assets/anim_kule_fuzyon_curuk_1_bekle.webp": {
+  "w": 1062,
+  "h": 1644,
+  "w4": 1064,
+  "h4": 1644,
+  "webp_bayt": 953066,
+  "rgba_bayt": 6996864,
+  "astc_bayt": 1749284,
+  "etc2_bayt": 1749268
+ },
+ "assets/anim_kule_fuzyon_curuk_1_saldiri.webp": {
+  "w": 1062,
+  "h": 1450,
+  "w4": 1064,
+  "h4": 1452,
+  "webp_bayt": 871414,
+  "rgba_bayt": 6179712,
+  "astc_bayt": 1544996,
+  "etc2_bayt": 1544980
+ },
+ "assets/anim_kule_fuzyon_curuk_2_bekle.webp": {
+  "w": 1086,
+  "h": 1644,
+  "w4": 1088,
+  "h4": 1644,
+  "webp_bayt": 1020122,
+  "rgba_bayt": 7154688,
+  "astc_bayt": 1788740,
+  "etc2_bayt": 1788724
+ },
+ "assets/anim_kule_fuzyon_curuk_2_saldiri.webp": {
+  "w": 1086,
+  "h": 1475,
+  "w4": 1088,
+  "h4": 1476,
+  "webp_bayt": 934104,
+  "rgba_bayt": 6423552,
+  "astc_bayt": 1605956,
+  "etc2_bayt": 1605940
+ },
+ "assets/anim_kule_fuzyon_duman_1_bekle.webp": {
+  "w": 1284,
+  "h": 1902,
+  "w4": 1284,
+  "h4": 1904,
+  "webp_bayt": 1200026,
+  "rgba_bayt": 9778944,
+  "astc_bayt": 2444804,
+  "etc2_bayt": 2444788
+ },
+ "assets/anim_kule_fuzyon_duman_1_saldiri.webp": {
+  "w": 1284,
+  "h": 1715,
+  "w4": 1284,
+  "h4": 1716,
+  "webp_bayt": 1035616,
+  "rgba_bayt": 8813376,
+  "astc_bayt": 2203412,
+  "etc2_bayt": 2203396
+ },
+ "assets/anim_kule_fuzyon_duman_2_bekle.webp": {
+  "w": 1374,
+  "h": 1902,
+  "w4": 1376,
+  "h4": 1904,
+  "webp_bayt": 1247682,
+  "rgba_bayt": 10479616,
+  "astc_bayt": 2619972,
+  "etc2_bayt": 2619956
+ },
+ "assets/anim_kule_fuzyon_duman_2_saldiri.webp": {
+  "w": 1374,
+  "h": 1750,
+  "w4": 1376,
+  "h4": 1752,
+  "webp_bayt": 1098098,
+  "rgba_bayt": 9643008,
+  "astc_bayt": 2410820,
+  "etc2_bayt": 2410804
+ },
+ "assets/anim_kule_fuzyon_kutup_1_bekle.webp": {
+  "w": 936,
+  "h": 1644,
+  "w4": 936,
+  "h4": 1644,
+  "webp_bayt": 903372,
+  "rgba_bayt": 6155136,
+  "astc_bayt": 1538852,
+  "etc2_bayt": 1538836
+ },
+ "assets/anim_kule_fuzyon_kutup_1_saldiri.webp": {
+  "w": 1548,
+  "h": 1530,
+  "w4": 1548,
+  "h4": 1532,
+  "webp_bayt": 734728,
+  "rgba_bayt": 9486144,
+  "astc_bayt": 2371604,
+  "etc2_bayt": 2371588
+ },
+ "assets/anim_kule_fuzyon_kutup_2_bekle.webp": {
+  "w": 978,
+  "h": 1644,
+  "w4": 980,
+  "h4": 1644,
+  "webp_bayt": 916484,
+  "rgba_bayt": 6444480,
+  "astc_bayt": 1611188,
+  "etc2_bayt": 1611172
+ },
+ "assets/anim_kule_fuzyon_kutup_2_saldiri.webp": {
+  "w": 1548,
+  "h": 1515,
+  "w4": 1548,
+  "h4": 1516,
+  "webp_bayt": 765924,
+  "rgba_bayt": 9387072,
+  "astc_bayt": 2346836,
+  "etc2_bayt": 2346820
+ },
+ "assets/anim_kule_fuzyon_simsek_1_bekle.webp": {
+  "w": 1152,
+  "h": 1644,
+  "w4": 1152,
+  "h4": 1644,
+  "webp_bayt": 926568,
+  "rgba_bayt": 7575552,
+  "astc_bayt": 1893956,
+  "etc2_bayt": 1893940
+ },
+ "assets/anim_kule_fuzyon_simsek_1_saldiri.webp": {
+  "w": 1152,
+  "h": 1460,
+  "w4": 1152,
+  "h4": 1460,
+  "webp_bayt": 738862,
+  "rgba_bayt": 6727680,
+  "astc_bayt": 1681988,
+  "etc2_bayt": 1681972
+ },
+ "assets/anim_kule_fuzyon_simsek_2_bekle.webp": {
+  "w": 1092,
+  "h": 1644,
+  "w4": 1092,
+  "h4": 1644,
+  "webp_bayt": 933278,
+  "rgba_bayt": 7180992,
+  "astc_bayt": 1795316,
+  "etc2_bayt": 1795300
+ },
+ "assets/anim_kule_fuzyon_simsek_2_saldiri.webp": {
+  "w": 1092,
+  "h": 1445,
+  "w4": 1092,
+  "h4": 1448,
+  "webp_bayt": 753744,
+  "rgba_bayt": 6324864,
+  "astc_bayt": 1581284,
+  "etc2_bayt": 1581268
+ },
+ "assets/anim_kule_gozcu_1_bekle.webp": {
+  "w": 906,
+  "h": 1638,
+  "w4": 908,
+  "h4": 1640,
+  "webp_bayt": 534480,
+  "rgba_bayt": 5956480,
+  "astc_bayt": 1489188,
+  "etc2_bayt": 1489172
+ },
+ "assets/anim_kule_gozcu_1_saldiri_sag.webp": {
+  "w": 1950,
+  "h": 1365,
+  "w4": 1952,
+  "h4": 1368,
+  "webp_bayt": 446992,
+  "rgba_bayt": 10681344,
+  "astc_bayt": 2670404,
+  "etc2_bayt": 2670388
+ },
+ "assets/anim_kule_gozcu_1_saldiri_sol.webp": {
+  "w": 1938,
+  "h": 1365,
+  "w4": 1940,
+  "h4": 1368,
+  "webp_bayt": 428284,
+  "rgba_bayt": 10615680,
+  "astc_bayt": 2653988,
+  "etc2_bayt": 2653972
+ },
+ "assets/anim_kule_gozcu_2_bekle.webp": {
+  "w": 930,
+  "h": 1638,
+  "w4": 932,
+  "h4": 1640,
+  "webp_bayt": 643982,
+  "rgba_bayt": 6113920,
+  "astc_bayt": 1528548,
+  "etc2_bayt": 1528532
+ },
+ "assets/anim_kule_gozcu_2_saldiri_sag.webp": {
+  "w": 1944,
+  "h": 1365,
+  "w4": 1944,
+  "h4": 1368,
+  "webp_bayt": 527680,
+  "rgba_bayt": 10637568,
+  "astc_bayt": 2659460,
+  "etc2_bayt": 2659444
+ },
+ "assets/anim_kule_gozcu_2_saldiri_sol.webp": {
+  "w": 1944,
+  "h": 1365,
+  "w4": 1944,
+  "h4": 1368,
+  "webp_bayt": 510820,
+  "rgba_bayt": 10637568,
+  "astc_bayt": 2659460,
+  "etc2_bayt": 2659444
+ },
+ "assets/anim_kule_gozcu_3_bekle.webp": {
+  "w": 1032,
+  "h": 1632,
+  "w4": 1032,
+  "h4": 1632,
+  "webp_bayt": 702022,
+  "rgba_bayt": 6736896,
+  "astc_bayt": 1684292,
+  "etc2_bayt": 1684276
+ },
+ "assets/anim_kule_gozcu_3_saldiri_sag.webp": {
+  "w": 1992,
+  "h": 1360,
+  "w4": 1992,
+  "h4": 1360,
+  "webp_bayt": 564052,
+  "rgba_bayt": 10836480,
+  "astc_bayt": 2709188,
+  "etc2_bayt": 2709172
+ },
+ "assets/anim_kule_gozcu_3_saldiri_sol.webp": {
+  "w": 2886,
+  "h": 1380,
+  "w4": 2888,
+  "h4": 1380,
+  "webp_bayt": 586100,
+  "rgba_bayt": 15941760,
+  "astc_bayt": 3985508,
+  "etc2_bayt": 3985492
+ },
+ "assets/anim_kule_gozcu_dal_keskin_bekle.webp": {
+  "w": 984,
+  "h": 1638,
+  "w4": 984,
+  "h4": 1640,
+  "webp_bayt": 724130,
+  "rgba_bayt": 6455040,
+  "astc_bayt": 1613828,
+  "etc2_bayt": 1613812
+ },
+ "assets/anim_kule_gozcu_dal_keskin_saldiri_sag.webp": {
+  "w": 1968,
+  "h": 1365,
+  "w4": 1968,
+  "h4": 1368,
+  "webp_bayt": 612474,
+  "rgba_bayt": 10768896,
+  "astc_bayt": 2692292,
+  "etc2_bayt": 2692276
+ },
+ "assets/anim_kule_gozcu_dal_keskin_saldiri_sol.webp": {
+  "w": 1968,
+  "h": 1360,
+  "w4": 1968,
+  "h4": 1360,
+  "webp_bayt": 613754,
+  "rgba_bayt": 10705920,
+  "astc_bayt": 2676548,
+  "etc2_bayt": 2676532
+ },
+ "assets/anim_kule_gozcu_dal_okyagmuru_bekle.webp": {
+  "w": 1464,
+  "h": 1632,
+  "w4": 1464,
+  "h4": 1632,
+  "webp_bayt": 968618,
+  "rgba_bayt": 9556992,
+  "astc_bayt": 2389316,
+  "etc2_bayt": 2389300
+ },
+ "assets/anim_kule_gozcu_dal_okyagmuru_saldiri_sag.webp": {
+  "w": 2202,
+  "h": 1380,
+  "w4": 2204,
+  "h4": 1380,
+  "webp_bayt": 879598,
+  "rgba_bayt": 12166080,
+  "astc_bayt": 3041588,
+  "etc2_bayt": 3041572
+ },
+ "assets/anim_kule_gozcu_dal_okyagmuru_saldiri_sol.webp": {
+  "w": 2202,
+  "h": 1380,
+  "w4": 2204,
+  "h4": 1380,
+  "webp_bayt": 845192,
+  "rgba_bayt": 12166080,
+  "astc_bayt": 3041588,
+  "etc2_bayt": 3041572
+ },
+ "assets/anim_kule_kartal_1_bekle.webp": {
+  "w": 1146,
+  "h": 1650,
+  "w4": 1148,
+  "h4": 1652,
+  "webp_bayt": 635334,
+  "rgba_bayt": 7585984,
+  "astc_bayt": 1896564,
+  "etc2_bayt": 1896548
+ },
+ "assets/anim_kule_kartal_1_saldiri_sag.webp": {
+  "w": 2244,
+  "h": 1680,
+  "w4": 2244,
+  "h4": 1680,
+  "webp_bayt": 573506,
+  "rgba_bayt": 15079680,
+  "astc_bayt": 3769988,
+  "etc2_bayt": 3769972
+ },
+ "assets/anim_kule_kartal_1_saldiri_sol.webp": {
+  "w": 1710,
+  "h": 1680,
+  "w4": 1712,
+  "h4": 1680,
+  "webp_bayt": 569438,
+  "rgba_bayt": 11504640,
+  "astc_bayt": 2876228,
+  "etc2_bayt": 2876212
+ },
+ "assets/anim_kule_kartal_2_bekle.webp": {
+  "w": 1146,
+  "h": 1638,
+  "w4": 1148,
+  "h4": 1640,
+  "webp_bayt": 824414,
+  "rgba_bayt": 7530880,
+  "astc_bayt": 1882788,
+  "etc2_bayt": 1882772
+ },
+ "assets/anim_kule_kartal_2_saldiri_sag.webp": {
+  "w": 2280,
+  "h": 1655,
+  "w4": 2280,
+  "h4": 1656,
+  "webp_bayt": 684766,
+  "rgba_bayt": 15102720,
+  "astc_bayt": 3775748,
+  "etc2_bayt": 3775732
+ },
+ "assets/anim_kule_kartal_2_saldiri_sol.webp": {
+  "w": 2328,
+  "h": 1665,
+  "w4": 2328,
+  "h4": 1668,
+  "webp_bayt": 685184,
+  "rgba_bayt": 15532416,
+  "astc_bayt": 3883172,
+  "etc2_bayt": 3883156
+ },
+ "assets/anim_kule_kartal_3_bekle.webp": {
+  "w": 1272,
+  "h": 1680,
+  "w4": 1272,
+  "h4": 1680,
+  "webp_bayt": 981198,
+  "rgba_bayt": 8547840,
+  "astc_bayt": 2137028,
+  "etc2_bayt": 2137012
+ },
+ "assets/anim_kule_kartal_3_saldiri_sag.webp": {
+  "w": 2448,
+  "h": 1585,
+  "w4": 2448,
+  "h4": 1588,
+  "webp_bayt": 799360,
+  "rgba_bayt": 15549696,
+  "astc_bayt": 3887492,
+  "etc2_bayt": 3887476
+ },
+ "assets/anim_kule_kartal_3_saldiri_sol.webp": {
+  "w": 2466,
+  "h": 1605,
+  "w4": 2468,
+  "h4": 1608,
+  "webp_bayt": 811650,
+  "rgba_bayt": 15874176,
+  "astc_bayt": 3968612,
+  "etc2_bayt": 3968596
+ },
+ "assets/anim_kule_kartal_dal_grifon_bekle.webp": {
+  "w": 1152,
+  "h": 1656,
+  "w4": 1152,
+  "h4": 1656,
+  "webp_bayt": 1003178,
+  "rgba_bayt": 7630848,
+  "astc_bayt": 1907780,
+  "etc2_bayt": 1907764
+ },
+ "assets/anim_kule_kartal_dal_grifon_saldiri_sag.webp": {
+  "w": 1914,
+  "h": 1625,
+  "w4": 1916,
+  "h4": 1628,
+  "webp_bayt": 794656,
+  "rgba_bayt": 12476992,
+  "astc_bayt": 3119316,
+  "etc2_bayt": 3119300
+ },
+ "assets/anim_kule_kartal_dal_grifon_saldiri_sol.webp": {
+  "w": 1932,
+  "h": 1625,
+  "w4": 1932,
+  "h4": 1628,
+  "webp_bayt": 802016,
+  "rgba_bayt": 12581184,
+  "astc_bayt": 3145364,
+  "etc2_bayt": 3145348
+ },
+ "assets/anim_kule_kartal_dal_suru_bekle.webp": {
+  "w": 2574,
+  "h": 1680,
+  "w4": 2576,
+  "h4": 1680,
+  "webp_bayt": 1253130,
+  "rgba_bayt": 17310720,
+  "astc_bayt": 4327748,
+  "etc2_bayt": 4327732
+ },
+ "assets/anim_kule_kartal_dal_suru_saldiri.webp": {
+  "w": 2215,
+  "h": 1104,
+  "w4": 2216,
+  "h4": 1104,
+  "webp_bayt": 698116,
+  "rgba_bayt": 9785856,
+  "astc_bayt": 2446532,
+  "etc2_bayt": 2446516
+ },
+ "assets/anim_kule_kisla_1_bekle.webp": {
+  "w": 1668,
+  "h": 1644,
+  "w4": 1668,
+  "h4": 1644,
+  "webp_bayt": 907596,
+  "rgba_bayt": 10968768,
+  "astc_bayt": 2742260,
+  "etc2_bayt": 2742244
+ },
+ "assets/anim_kule_kisla_1_saldiri.webp": {
+  "w": 1668,
+  "h": 1370,
+  "w4": 1668,
+  "h4": 1372,
+  "webp_bayt": 716668,
+  "rgba_bayt": 9153984,
+  "astc_bayt": 2288564,
+  "etc2_bayt": 2288548
+ },
+ "assets/anim_kule_kisla_2_bekle.webp": {
+  "w": 1668,
+  "h": 1638,
+  "w4": 1668,
+  "h4": 1640,
+  "webp_bayt": 1042896,
+  "rgba_bayt": 10942080,
+  "astc_bayt": 2735588,
+  "etc2_bayt": 2735572
+ },
+ "assets/anim_kule_kisla_2_saldiri.webp": {
+  "w": 1668,
+  "h": 1365,
+  "w4": 1668,
+  "h4": 1368,
+  "webp_bayt": 876244,
+  "rgba_bayt": 9127296,
+  "astc_bayt": 2281892,
+  "etc2_bayt": 2281876
+ },
+ "assets/anim_kule_kisla_3_bekle.webp": {
+  "w": 1794,
+  "h": 1638,
+  "w4": 1796,
+  "h4": 1640,
+  "webp_bayt": 1228794,
+  "rgba_bayt": 11781760,
+  "astc_bayt": 2945508,
+  "etc2_bayt": 2945492
+ },
+ "assets/anim_kule_kisla_3_saldiri.webp": {
+  "w": 1794,
+  "h": 1365,
+  "w4": 1796,
+  "h4": 1368,
+  "webp_bayt": 1023462,
+  "rgba_bayt": 9827712,
+  "astc_bayt": 2456996,
+  "etc2_bayt": 2456980
+ },
+ "assets/anim_kule_kisla_dal_berserk_bekle.webp": {
+  "w": 2004,
+  "h": 1638,
+  "w4": 2004,
+  "h4": 1640,
+  "webp_bayt": 1466140,
+  "rgba_bayt": 13146240,
+  "astc_bayt": 3286628,
+  "etc2_bayt": 3286612
+ },
+ "assets/anim_kule_kisla_dal_berserk_saldiri.webp": {
+  "w": 2160,
+  "h": 1370,
+  "w4": 2160,
+  "h4": 1372,
+  "webp_bayt": 1139744,
+  "rgba_bayt": 11854080,
+  "astc_bayt": 2963588,
+  "etc2_bayt": 2963572
+ },
+ "assets/anim_kule_kisla_dal_muhafiz_bekle.webp": {
+  "w": 1878,
+  "h": 1644,
+  "w4": 1880,
+  "h4": 1644,
+  "webp_bayt": 1361306,
+  "rgba_bayt": 12362880,
+  "astc_bayt": 3090788,
+  "etc2_bayt": 3090772
+ },
+ "assets/anim_kule_kisla_dal_muhafiz_saldiri.webp": {
+  "w": 1872,
+  "h": 1365,
+  "w4": 1872,
+  "h4": 1368,
+  "webp_bayt": 1089598,
+  "rgba_bayt": 10243584,
+  "astc_bayt": 2560964,
+  "etc2_bayt": 2560948
+ },
+ "assets/anim_kule_maden_1_bekle.webp": {
+  "w": 1854,
+  "h": 1644,
+  "w4": 1856,
+  "h4": 1644,
+  "webp_bayt": 1097906,
+  "rgba_bayt": 12205056,
+  "astc_bayt": 3051332,
+  "etc2_bayt": 3051316
+ },
+ "assets/anim_kule_maden_1_saldiri.webp": {
+  "w": 1650,
+  "h": 1164,
+  "w4": 1652,
+  "h4": 1164,
+  "webp_bayt": 551882,
+  "rgba_bayt": 7691712,
+  "astc_bayt": 1922996,
+  "etc2_bayt": 1922980
+ },
+ "assets/anim_kule_maden_2_bekle.webp": {
+  "w": 1908,
+  "h": 1644,
+  "w4": 1908,
+  "h4": 1644,
+  "webp_bayt": 1240794,
+  "rgba_bayt": 12547008,
+  "astc_bayt": 3136820,
+  "etc2_bayt": 3136804
+ },
+ "assets/anim_kule_maden_2_saldiri.webp": {
+  "w": 1760,
+  "h": 1160,
+  "w4": 1760,
+  "h4": 1160,
+  "webp_bayt": 627402,
+  "rgba_bayt": 8166400,
+  "astc_bayt": 2041668,
+  "etc2_bayt": 2041652
+ },
+ "assets/anim_kule_maden_3_bekle.webp": {
+  "w": 1950,
+  "h": 1644,
+  "w4": 1952,
+  "h4": 1644,
+  "webp_bayt": 1382752,
+  "rgba_bayt": 12836352,
+  "astc_bayt": 3209156,
+  "etc2_bayt": 3209140
+ },
+ "assets/anim_kule_maden_3_saldiri.webp": {
+  "w": 1625,
+  "h": 1096,
+  "w4": 1628,
+  "h4": 1096,
+  "webp_bayt": 698462,
+  "rgba_bayt": 7137152,
+  "astc_bayt": 1784356,
+  "etc2_bayt": 1784340
+ },
+ "assets/anim_kule_maden_dal_darphane_bekle.webp": {
+  "w": 2298,
+  "h": 1662,
+  "w4": 2300,
+  "h4": 1664,
+  "webp_bayt": 1755392,
+  "rgba_bayt": 15308800,
+  "astc_bayt": 3827268,
+  "etc2_bayt": 3827252
+ },
+ "assets/anim_kule_maden_dal_darphane_saldiri.webp": {
+  "w": 1920,
+  "h": 1100,
+  "w4": 1920,
+  "h4": 1100,
+  "webp_bayt": 898254,
+  "rgba_bayt": 8448000,
+  "astc_bayt": 2112068,
+  "etc2_bayt": 2112052
+ },
+ "assets/anim_kule_maden_dal_muhafiz_bekle.webp": {
+  "w": 1956,
+  "h": 1638,
+  "w4": 1956,
+  "h4": 1640,
+  "webp_bayt": 1484566,
+  "rgba_bayt": 12831360,
+  "astc_bayt": 3207908,
+  "etc2_bayt": 3207892
+ },
+ "assets/anim_kule_maden_dal_muhafiz_saldiri.webp": {
+  "w": 2440,
+  "h": 1120,
+  "w4": 2440,
+  "h4": 1120,
+  "webp_bayt": 786388,
+  "rgba_bayt": 10931200,
+  "astc_bayt": 2732868,
+  "etc2_bayt": 2732852
+ },
+ "assets/anim_kule_run_1_bekle.webp": {
+  "w": 1308,
+  "h": 1644,
+  "w4": 1308,
+  "h4": 1644,
+  "webp_bayt": 680440,
+  "rgba_bayt": 8601408,
+  "astc_bayt": 2150420,
+  "etc2_bayt": 2150404
+ },
+ "assets/anim_kule_run_1_saldiri.webp": {
+  "w": 2705,
+  "h": 1240,
+  "w4": 2708,
+  "h4": 1240,
+  "webp_bayt": 671842,
+  "rgba_bayt": 13431680,
+  "astc_bayt": 3357988,
+  "etc2_bayt": 3357972
+ },
+ "assets/anim_kule_run_2_bekle.webp": {
+  "w": 1194,
+  "h": 1650,
+  "w4": 1196,
+  "h4": 1652,
+  "webp_bayt": 821638,
+  "rgba_bayt": 7903168,
+  "astc_bayt": 1975860,
+  "etc2_bayt": 1975844
+ },
+ "assets/anim_kule_run_2_saldiri.webp": {
+  "w": 2550,
+  "h": 1196,
+  "w4": 2552,
+  "h4": 1196,
+  "webp_bayt": 666298,
+  "rgba_bayt": 12208768,
+  "astc_bayt": 3052260,
+  "etc2_bayt": 3052244
+ },
+ "assets/anim_kule_run_3_bekle.webp": {
+  "w": 3012,
+  "h": 1800,
+  "w4": 3012,
+  "h4": 1800,
+  "webp_bayt": 983268,
+  "rgba_bayt": 21686400,
+  "astc_bayt": 5421668,
+  "etc2_bayt": 5421652
+ },
+ "assets/anim_kule_run_3_saldiri.webp": {
+  "w": 2535,
+  "h": 1192,
+  "w4": 2536,
+  "h4": 1192,
+  "webp_bayt": 679612,
+  "rgba_bayt": 12091648,
+  "astc_bayt": 3022980,
+  "etc2_bayt": 3022964
+ },
+ "assets/anim_kule_run_dal_sarsinti_bekle.webp": {
+  "w": 1350,
+  "h": 1752,
+  "w4": 1352,
+  "h4": 1752,
+  "webp_bayt": 1150514,
+  "rgba_bayt": 9474816,
+  "astc_bayt": 2368772,
+  "etc2_bayt": 2368756
+ },
+ "assets/anim_kule_run_dal_sarsinti_saldiri.webp": {
+  "w": 1905,
+  "h": 1180,
+  "w4": 1908,
+  "h4": 1180,
+  "webp_bayt": 650268,
+  "rgba_bayt": 9005760,
+  "astc_bayt": 2251508,
+  "etc2_bayt": 2251492
+ },
+ "assets/anim_kule_run_dal_savas_bekle.webp": {
+  "w": 3030,
+  "h": 1776,
+  "w4": 3032,
+  "h4": 1776,
+  "webp_bayt": 1044792,
+  "rgba_bayt": 21539328,
+  "astc_bayt": 5384900,
+  "etc2_bayt": 5384884
+ },
+ "assets/anim_kule_run_dal_savas_saldiri.webp": {
+  "w": 2515,
+  "h": 1188,
+  "w4": 2516,
+  "h4": 1188,
+  "webp_bayt": 686492,
+  "rgba_bayt": 11956032,
+  "astc_bayt": 2989076,
+  "etc2_bayt": 2989060
+ },
+ "assets/anim_kule_simyaci_1_bekle.webp": {
+  "w": 1140,
+  "h": 1716,
+  "w4": 1140,
+  "h4": 1716,
+  "webp_bayt": 719814,
+  "rgba_bayt": 7824960,
+  "astc_bayt": 1956308,
+  "etc2_bayt": 1956292
+ },
+ "assets/anim_kule_simyaci_1_saldiri.webp": {
+  "w": 1980,
+  "h": 1375,
+  "w4": 1980,
+  "h4": 1376,
+  "webp_bayt": 589008,
+  "rgba_bayt": 10897920,
+  "astc_bayt": 2724548,
+  "etc2_bayt": 2724532
+ },
+ "assets/anim_kule_simyaci_2_bekle.webp": {
+  "w": 1158,
+  "h": 1728,
+  "w4": 1160,
+  "h4": 1728,
+  "webp_bayt": 932704,
+  "rgba_bayt": 8017920,
+  "astc_bayt": 2004548,
+  "etc2_bayt": 2004532
+ },
+ "assets/anim_kule_simyaci_2_saldiri.webp": {
+  "w": 1212,
+  "h": 1445,
+  "w4": 1212,
+  "h4": 1448,
+  "webp_bayt": 765912,
+  "rgba_bayt": 7019904,
+  "astc_bayt": 1755044,
+  "etc2_bayt": 1755028
+ },
+ "assets/anim_kule_simyaci_3_bekle.webp": {
+  "w": 1038,
+  "h": 1644,
+  "w4": 1040,
+  "h4": 1644,
+  "webp_bayt": 852338,
+  "rgba_bayt": 6839040,
+  "astc_bayt": 1709828,
+  "etc2_bayt": 1709812
+ },
+ "assets/anim_kule_simyaci_3_saldiri.webp": {
+  "w": 2286,
+  "h": 1380,
+  "w4": 2288,
+  "h4": 1380,
+  "webp_bayt": 830386,
+  "rgba_bayt": 12629760,
+  "astc_bayt": 3157508,
+  "etc2_bayt": 3157492
+ },
+ "assets/anim_kule_simyaci_dal_asit_bekle.webp": {
+  "w": 1164,
+  "h": 1644,
+  "w4": 1164,
+  "h4": 1644,
+  "webp_bayt": 1046480,
+  "rgba_bayt": 7654464,
+  "astc_bayt": 1913684,
+  "etc2_bayt": 1913668
+ },
+ "assets/anim_kule_simyaci_dal_asit_saldiri.webp": {
+  "w": 2016,
+  "h": 1385,
+  "w4": 2016,
+  "h4": 1388,
+  "webp_bayt": 1018592,
+  "rgba_bayt": 11192832,
+  "astc_bayt": 2798276,
+  "etc2_bayt": 2798260
+ },
+ "assets/anim_kule_simyaci_dal_veba_bekle.webp": {
+  "w": 1452,
+  "h": 1650,
+  "w4": 1452,
+  "h4": 1652,
+  "webp_bayt": 1174728,
+  "rgba_bayt": 9594816,
+  "astc_bayt": 2398772,
+  "etc2_bayt": 2398756
+ },
+ "assets/anim_kule_simyaci_dal_veba_saldiri.webp": {
+  "w": 3156,
+  "h": 1430,
+  "w4": 3156,
+  "h4": 1432,
+  "webp_bayt": 1585330,
+  "rgba_bayt": 18077568,
+  "astc_bayt": 4519460,
+  "etc2_bayt": 4519444
+ },
+ "assets/anim_sovalye_bekle.webp": {
+  "w": 1044,
+  "h": 1125,
+  "w4": 1044,
+  "h4": 1128,
+  "webp_bayt": 479184,
+  "rgba_bayt": 4710528,
+  "astc_bayt": 1177700,
+  "etc2_bayt": 1177684
+ },
+ "assets/anim_sovalye_olum.webp": {
+  "w": 1040,
+  "h": 908,
+  "w4": 1040,
+  "h4": 908,
+  "webp_bayt": 266414,
+  "rgba_bayt": 3777280,
+  "astc_bayt": 944388,
+  "etc2_bayt": 944372
+ },
+ "assets/anim_sovalye_yuru.webp": {
+  "w": 1035,
+  "h": 900,
+  "w4": 1036,
+  "h4": 900,
+  "webp_bayt": 344546,
+  "rgba_bayt": 3729600,
+  "astc_bayt": 932468,
+  "etc2_bayt": 932452
+ },
+ "assets/baslangic_paketi_afisi.webp": {
+  "w": 1920,
+  "h": 1080,
+  "w4": 1920,
+  "h4": 1080,
+  "webp_bayt": 208338,
+  "rgba_bayt": 8294400,
+  "astc_bayt": 2073668,
+  "etc2_bayt": 2073652
+ },
+ "assets/brf_brifing_harita_cercevesi.webp": {
+  "w": 1400,
+  "h": 858,
+  "w4": 1400,
+  "h4": 860,
+  "webp_bayt": 110116,
+  "rgba_bayt": 4816000,
+  "astc_bayt": 1204068,
+  "etc2_bayt": 1204052
+ },
+ "assets/brf_zemin.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 23216,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/dugme_kapat.webp": {
+  "w": 1017,
+  "h": 1024,
+  "w4": 1020,
+  "h4": 1024,
+  "webp_bayt": 354634,
+  "rgba_bayt": 4177920,
+  "astc_bayt": 1044548,
+  "etc2_bayt": 1044532
+ },
+ "assets/dugme_yuvarlak.webp": {
+  "w": 998,
+  "h": 1024,
+  "w4": 1000,
+  "h4": 1024,
+  "webp_bayt": 329756,
+  "rgba_bayt": 4096000,
+  "astc_bayt": 1024068,
+  "etc2_bayt": 1024052
+ },
+ "assets/dunya_cag1_genis.webp": {
+  "w": 1536,
+  "h": 1024,
+  "w4": 1536,
+  "h4": 1024,
+  "webp_bayt": 541220,
+  "rgba_bayt": 6291456,
+  "astc_bayt": 1572932,
+  "etc2_bayt": 1572916
+ },
+ "assets/dunya_cag2_genis.webp": {
+  "w": 1536,
+  "h": 1024,
+  "w4": 1536,
+  "h4": 1024,
+  "webp_bayt": 499608,
+  "rgba_bayt": 6291456,
+  "astc_bayt": 1572932,
+  "etc2_bayt": 1572916
+ },
+ "assets/efx_avci_isareti.webp": {
+  "w": 1920,
+  "h": 891,
+  "w4": 1920,
+  "h4": 892,
+  "webp_bayt": 114194,
+  "rgba_bayt": 6850560,
+  "astc_bayt": 1712708,
+  "etc2_bayt": 1712692
+ },
+ "assets/efx_buz.webp": {
+  "w": 1500,
+  "h": 676,
+  "w4": 1500,
+  "h4": 676,
+  "webp_bayt": 121324,
+  "rgba_bayt": 4056000,
+  "astc_bayt": 1014068,
+  "etc2_bayt": 1014052
+ },
+ "assets/efx_buz_halka.webp": {
+  "w": 1280,
+  "h": 736,
+  "w4": 1280,
+  "h4": 736,
+  "webp_bayt": 66736,
+  "rgba_bayt": 3768320,
+  "astc_bayt": 942148,
+  "etc2_bayt": 942132
+ },
+ "assets/efx_harita_sonraki.webp": {
+  "w": 1820,
+  "h": 678,
+  "w4": 1820,
+  "h4": 680,
+  "webp_bayt": 94294,
+  "rgba_bayt": 4950400,
+  "astc_bayt": 1237668,
+  "etc2_bayt": 1237652
+ },
+ "assets/efx_kale_darbe.webp": {
+  "w": 1800,
+  "h": 651,
+  "w4": 1800,
+  "h4": 652,
+  "webp_bayt": 78368,
+  "rgba_bayt": 4694400,
+  "astc_bayt": 1173668,
+  "etc2_bayt": 1173652
+ },
+ "assets/efx_kalkan_duvari.webp": {
+  "w": 1920,
+  "h": 717,
+  "w4": 1920,
+  "h4": 720,
+  "webp_bayt": 216940,
+  "rgba_bayt": 5529600,
+  "astc_bayt": 1382468,
+  "etc2_bayt": 1382452
+ },
+ "assets/efx_kizil_ay_dalgasi.webp": {
+  "w": 1920,
+  "h": 798,
+  "w4": 1920,
+  "h4": 800,
+  "webp_bayt": 104540,
+  "rgba_bayt": 6144000,
+  "astc_bayt": 1536068,
+  "etc2_bayt": 1536052
+ },
+ "assets/efx_kraliyet_muhafizi.webp": {
+  "w": 2000,
+  "h": 640,
+  "w4": 2000,
+  "h4": 640,
+  "webp_bayt": 80428,
+  "rgba_bayt": 5120000,
+  "astc_bayt": 1280068,
+  "etc2_bayt": 1280052
+ },
+ "assets/efx_kuzgun_suru.webp": {
+  "w": 1920,
+  "h": 741,
+  "w4": 1920,
+  "h4": 744,
+  "webp_bayt": 79736,
+  "rgba_bayt": 5713920,
+  "astc_bayt": 1428548,
+  "etc2_bayt": 1428532
+ },
+ "assets/efx_meteor.webp": {
+  "w": 1812,
+  "h": 960,
+  "w4": 1812,
+  "h4": 960,
+  "webp_bayt": 95916,
+  "rgba_bayt": 6958080,
+  "astc_bayt": 1739588,
+  "etc2_bayt": 1739572
+ },
+ "assets/efx_ors_darbesi.webp": {
+  "w": 1920,
+  "h": 849,
+  "w4": 1920,
+  "h4": 852,
+  "webp_bayt": 96656,
+  "rgba_bayt": 6543360,
+  "astc_bayt": 1635908,
+  "etc2_bayt": 1635892
+ },
+ "assets/efx_tipi.webp": {
+  "w": 1440,
+  "h": 808,
+  "w4": 1440,
+  "h4": 808,
+  "webp_bayt": 267176,
+  "rgba_bayt": 4654080,
+  "astc_bayt": 1163588,
+  "etc2_bayt": 1163572
+ },
+ "assets/efx_zehir.webp": {
+  "w": 1200,
+  "h": 896,
+  "w4": 1200,
+  "h4": 896,
+  "webp_bayt": 76764,
+  "rgba_bayt": 4300800,
+  "astc_bayt": 1075268,
+  "etc2_bayt": 1075252
+ },
+ "assets/harita_cag1.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1711934,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_cag2.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1624664,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_genis1.webp": {
+  "w": 1536,
+  "h": 1024,
+  "w4": 1536,
+  "h4": 1024,
+  "webp_bayt": 508226,
+  "rgba_bayt": 6291456,
+  "astc_bayt": 1572932,
+  "etc2_bayt": 1572916
+ },
+ "assets/harita_genis2.webp": {
+  "w": 1536,
+  "h": 1024,
+  "w4": 1536,
+  "h4": 1024,
+  "webp_bayt": 578736,
+  "rgba_bayt": 6291456,
+  "astc_bayt": 1572932,
+  "etc2_bayt": 1572916
+ },
+ "assets/harita_genis3.webp": {
+  "w": 1536,
+  "h": 1024,
+  "w4": 1536,
+  "h4": 1024,
+  "webp_bayt": 545024,
+  "rgba_bayt": 6291456,
+  "astc_bayt": 1572932,
+  "etc2_bayt": 1572916
+ },
+ "assets/harita_genis4.webp": {
+  "w": 1536,
+  "h": 1024,
+  "w4": 1536,
+  "h4": 1024,
+  "webp_bayt": 438142,
+  "rgba_bayt": 6291456,
+  "astc_bayt": 1572932,
+  "etc2_bayt": 1572916
+ },
+ "assets/harita_kizilay_tam.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 868774,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage10_donus.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1462390,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage10_kis.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1243212,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage10_tam.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1084268,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage11_donus.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1503436,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage11_firtina.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 699042,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage11_tam.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 718762,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage12_donus.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1604600,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage12_kis.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1101288,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage12_tam.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 961698,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage13_donus.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1310124,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage13_gece.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 934790,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage13_tam.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1058834,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage14_donus.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1525360,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage14_firtina.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1174750,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage14_tam.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1277056,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage15_donus.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1624850,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage15_gece.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 857036,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage15_tam.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1047542,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage16_donus.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1095418,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage16_firtina.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 804208,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage16_tam.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 822310,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage1_arka.webp": {
+  "w": 2048,
+  "h": 1152,
+  "w4": 2048,
+  "h4": 1152,
+  "webp_bayt": 812094,
+  "rgba_bayt": 9437184,
+  "astc_bayt": 2359364,
+  "etc2_bayt": 2359348
+ },
+ "assets/harita_stage1_donus.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1124548,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage1_gece.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 2282998,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage1_tam.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 2869752,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage2_donus.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1137004,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage2_firtina.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 2016450,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage2_tam.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 2279084,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage3_donus.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1435468,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage3_kis.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 3066206,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage3_tam.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 2694572,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage4_donus.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1106680,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage4_gece.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 848526,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage4_tam.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1156218,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage5_donus.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1250738,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage5_firtina.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 660320,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage5_tam.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 844240,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage6_donus.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1350716,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage6_kis.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1216394,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage6_tam.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1044004,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage7_donus.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1332810,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage7_gece.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 747280,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage7_tam.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 921830,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage8_donus.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1385570,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage8_firtina.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 964414,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage8_tam.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1168500,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage99_tam.webp": {
+  "w": 2304,
+  "h": 1296,
+  "w4": 2304,
+  "h4": 1296,
+  "webp_bayt": 594416,
+  "rgba_bayt": 11943936,
+  "astc_bayt": 2986052,
+  "etc2_bayt": 2986036
+ },
+ "assets/harita_stage9_donus.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 1010624,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage9_gece.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 788314,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_stage9_tam.webp": {
+  "w": 3840,
+  "h": 2160,
+  "w4": 3840,
+  "h4": 2160,
+  "webp_bayt": 865756,
+  "rgba_bayt": 33177600,
+  "astc_bayt": 8294468,
+  "etc2_bayt": 8294452
+ },
+ "assets/harita_zemin_cim.webp": {
+  "w": 1024,
+  "h": 1024,
+  "w4": 1024,
+  "h4": 1024,
+  "webp_bayt": 552368,
+  "rgba_bayt": 4194304,
+  "astc_bayt": 1048644,
+  "etc2_bayt": 1048628
+ },
+ "assets/harita_zemin_yol.webp": {
+  "w": 1024,
+  "h": 1024,
+  "w4": 1024,
+  "h4": 1024,
+  "webp_bayt": 516872,
+  "rgba_bayt": 4194304,
+  "astc_bayt": 1048644,
+  "etc2_bayt": 1048628
+ },
+ "assets/hud_buyu_cercevesi.webp": {
+  "w": 1017,
+  "h": 1024,
+  "w4": 1020,
+  "h4": 1024,
+  "webp_bayt": 305816,
+  "rgba_bayt": 4177920,
+  "astc_bayt": 1044548,
+  "etc2_bayt": 1044532
+ },
+ "assets/hud_kahraman_cercevesi.webp": {
+  "w": 1024,
+  "h": 1009,
+  "w4": 1024,
+  "h4": 1012,
+  "webp_bayt": 304132,
+  "rgba_bayt": 4145152,
+  "astc_bayt": 1036356,
+  "etc2_bayt": 1036340
+ },
+ "assets/k/anim_dusman_ates_iblisi_olum.webp": {
+  "w": 1290,
+  "h": 992,
+  "w4": 1292,
+  "h4": 992,
+  "webp_bayt": 300508,
+  "rgba_bayt": 5126656,
+  "astc_bayt": 1281732,
+  "etc2_bayt": 1281716
+ },
+ "assets/k/anim_dusman_ates_iblisi_saldiri.webp": {
+  "w": 1734,
+  "h": 741,
+  "w4": 1736,
+  "h4": 744,
+  "webp_bayt": 306878,
+  "rgba_bayt": 5166336,
+  "astc_bayt": 1291652,
+  "etc2_bayt": 1291636
+ },
+ "assets/k/anim_dusman_bataklik_balcigi_olum.webp": {
+  "w": 1680,
+  "h": 628,
+  "w4": 1680,
+  "h4": 628,
+  "webp_bayt": 260668,
+  "rgba_bayt": 4220160,
+  "astc_bayt": 1055108,
+  "etc2_bayt": 1055092
+ },
+ "assets/k/anim_dusman_gargoyle_olum.webp": {
+  "w": 1992,
+  "h": 740,
+  "w4": 1992,
+  "h4": 740,
+  "webp_bayt": 355794,
+  "rgba_bayt": 5896320,
+  "astc_bayt": 1474148,
+  "etc2_bayt": 1474132
+ },
+ "assets/k/anim_dusman_gargoyle_saldiri.webp": {
+  "w": 1884,
+  "h": 552,
+  "w4": 1884,
+  "h4": 552,
+  "webp_bayt": 385832,
+  "rgba_bayt": 4159872,
+  "astc_bayt": 1040036,
+  "etc2_bayt": 1040020
+ },
+ "assets/k/anim_dusman_gargoyle_yuru.webp": {
+  "w": 1956,
+  "h": 561,
+  "w4": 1956,
+  "h4": 564,
+  "webp_bayt": 371970,
+  "rgba_bayt": 4412736,
+  "astc_bayt": 1103252,
+  "etc2_bayt": 1103236
+ },
+ "assets/k/anim_dusman_goblin_saman_olum.webp": {
+  "w": 1746,
+  "h": 740,
+  "w4": 1748,
+  "h4": 740,
+  "webp_bayt": 310354,
+  "rgba_bayt": 5174080,
+  "astc_bayt": 1293588,
+  "etc2_bayt": 1293572
+ },
+ "assets/k/anim_dusman_goblin_saman_saldiri.webp": {
+  "w": 1746,
+  "h": 558,
+  "w4": 1748,
+  "h4": 560,
+  "webp_bayt": 404986,
+  "rgba_bayt": 3915520,
+  "astc_bayt": 978948,
+  "etc2_bayt": 978932
+ },
+ "assets/k/anim_dusman_hayalet_yuru.webp": {
+  "w": 1554,
+  "h": 996,
+  "w4": 1556,
+  "h4": 996,
+  "webp_bayt": 571162,
+  "rgba_bayt": 6199104,
+  "astc_bayt": 1549844,
+  "etc2_bayt": 1549828
+ },
+ "assets/k/anim_dusman_haydut_kalkan_olum.webp": {
+  "w": 1398,
+  "h": 840,
+  "w4": 1400,
+  "h4": 840,
+  "webp_bayt": 227638,
+  "rgba_bayt": 4704000,
+  "astc_bayt": 1176068,
+  "etc2_bayt": 1176052
+ },
+ "assets/k/anim_dusman_haydut_kalkan_saldiri.webp": {
+  "w": 1476,
+  "h": 627,
+  "w4": 1476,
+  "h4": 628,
+  "webp_bayt": 260832,
+  "rgba_bayt": 3707712,
+  "astc_bayt": 926996,
+  "etc2_bayt": 926980
+ },
+ "assets/k/anim_dusman_haydut_zirhli_olum.webp": {
+  "w": 1818,
+  "h": 960,
+  "w4": 1820,
+  "h4": 960,
+  "webp_bayt": 293794,
+  "rgba_bayt": 6988800,
+  "astc_bayt": 1747268,
+  "etc2_bayt": 1747252
+ },
+ "assets/k/anim_dusman_haydut_zirhli_saldiri.webp": {
+  "w": 1638,
+  "h": 714,
+  "w4": 1640,
+  "h4": 716,
+  "webp_bayt": 272386,
+  "rgba_bayt": 4696960,
+  "astc_bayt": 1174308,
+  "etc2_bayt": 1174292
+ },
+ "assets/k/anim_dusman_haydut_zirhli_yuru.webp": {
+  "w": 1302,
+  "h": 723,
+  "w4": 1304,
+  "h4": 724,
+  "webp_bayt": 278102,
+  "rgba_bayt": 3776384,
+  "astc_bayt": 944164,
+  "etc2_bayt": 944148
+ },
+ "assets/k/anim_dusman_iskelet_olum.webp": {
+  "w": 1578,
+  "h": 828,
+  "w4": 1580,
+  "h4": 828,
+  "webp_bayt": 236384,
+  "rgba_bayt": 5232960,
+  "astc_bayt": 1308308,
+  "etc2_bayt": 1308292
+ },
+ "assets/k/anim_dusman_iskelet_saldiri.webp": {
+  "w": 1596,
+  "h": 621,
+  "w4": 1596,
+  "h4": 624,
+  "webp_bayt": 247404,
+  "rgba_bayt": 3983616,
+  "astc_bayt": 995972,
+  "etc2_bayt": 995956
+ },
+ "assets/k/anim_dusman_kos_olum.webp": {
+  "w": 2676,
+  "h": 1004,
+  "w4": 2676,
+  "h4": 1004,
+  "webp_bayt": 672638,
+  "rgba_bayt": 10746816,
+  "astc_bayt": 2686772,
+  "etc2_bayt": 2686756
+ },
+ "assets/k/anim_dusman_kos_saldiri.webp": {
+  "w": 2574,
+  "h": 699,
+  "w4": 2576,
+  "h4": 700,
+  "webp_bayt": 613930,
+  "rgba_bayt": 7212800,
+  "astc_bayt": 1803268,
+  "etc2_bayt": 1803252
+ },
+ "assets/k/anim_dusman_kos_yuru.webp": {
+  "w": 2574,
+  "h": 699,
+  "w4": 2576,
+  "h4": 700,
+  "webp_bayt": 397162,
+  "rgba_bayt": 7212800,
+  "astc_bayt": 1803268,
+  "etc2_bayt": 1803252
+ },
+ "assets/k/anim_dusman_kurt_olum.webp": {
+  "w": 1806,
+  "h": 708,
+  "w4": 1808,
+  "h4": 708,
+  "webp_bayt": 283212,
+  "rgba_bayt": 5120256,
+  "astc_bayt": 1280132,
+  "etc2_bayt": 1280116
+ },
+ "assets/k/anim_dusman_kurt_saldiri.webp": {
+  "w": 1854,
+  "h": 546,
+  "w4": 1856,
+  "h4": 548,
+  "webp_bayt": 332910,
+  "rgba_bayt": 4068352,
+  "astc_bayt": 1017156,
+  "etc2_bayt": 1017140
+ },
+ "assets/k/anim_dusman_kurt_yuru.webp": {
+  "w": 1812,
+  "h": 531,
+  "w4": 1812,
+  "h4": 532,
+  "webp_bayt": 251562,
+  "rgba_bayt": 3855936,
+  "astc_bayt": 964052,
+  "etc2_bayt": 964036
+ },
+ "assets/k/anim_dusman_olu_buyucu_olum.webp": {
+  "w": 1500,
+  "h": 696,
+  "w4": 1500,
+  "h4": 696,
+  "webp_bayt": 209258,
+  "rgba_bayt": 4176000,
+  "astc_bayt": 1044068,
+  "etc2_bayt": 1044052
+ },
+ "assets/k/anim_dusman_olu_buyucu_saldiri.webp": {
+  "w": 1968,
+  "h": 690,
+  "w4": 1968,
+  "h4": 692,
+  "webp_bayt": 331820,
+  "rgba_bayt": 5447424,
+  "astc_bayt": 1361924,
+  "etc2_bayt": 1361908
+ },
+ "assets/k/anim_dusman_olu_buyucu_yuru.webp": {
+  "w": 1296,
+  "h": 699,
+  "w4": 1296,
+  "h4": 700,
+  "webp_bayt": 324726,
+  "rgba_bayt": 3628800,
+  "astc_bayt": 907268,
+  "etc2_bayt": 907252
+ },
+ "assets/k/anim_dusman_varhol_sovalyesi_olum.webp": {
+  "w": 2274,
+  "h": 992,
+  "w4": 2276,
+  "h4": 992,
+  "webp_bayt": 333430,
+  "rgba_bayt": 9031168,
+  "astc_bayt": 2257860,
+  "etc2_bayt": 2257844
+ },
+ "assets/k/anim_dusman_varhol_sovalyesi_saldiri.webp": {
+  "w": 1986,
+  "h": 744,
+  "w4": 1988,
+  "h4": 744,
+  "webp_bayt": 342802,
+  "rgba_bayt": 5916288,
+  "astc_bayt": 1479140,
+  "etc2_bayt": 1479124
+ },
+ "assets/k/anim_dusman_varhol_sovalyesi_yuru.webp": {
+  "w": 1254,
+  "h": 753,
+  "w4": 1256,
+  "h4": 756,
+  "webp_bayt": 268322,
+  "rgba_bayt": 3798144,
+  "astc_bayt": 949604,
+  "etc2_bayt": 949588
+ },
+ "assets/k/anim_kahraman_aldric_bekle.webp": {
+  "w": 1476,
+  "h": 992,
+  "w4": 1476,
+  "h4": 992,
+  "webp_bayt": 448612,
+  "rgba_bayt": 5856768,
+  "astc_bayt": 1464260,
+  "etc2_bayt": 1464244
+ },
+ "assets/k/anim_kahraman_aldric_saldiri.webp": {
+  "w": 2584,
+  "h": 504,
+  "w4": 2584,
+  "h4": 504,
+  "webp_bayt": 275542,
+  "rgba_bayt": 5209344,
+  "astc_bayt": 1302404,
+  "etc2_bayt": 1302388
+ },
+ "assets/k/anim_kahraman_aldric_yetenek.webp": {
+  "w": 2562,
+  "h": 508,
+  "w4": 2564,
+  "h4": 508,
+  "webp_bayt": 221724,
+  "rgba_bayt": 5210048,
+  "astc_bayt": 1302580,
+  "etc2_bayt": 1302564
+ },
+ "assets/k/anim_kahraman_aldric_yuru.webp": {
+  "w": 1005,
+  "h": 1028,
+  "w4": 1008,
+  "h4": 1028,
+  "webp_bayt": 375180,
+  "rgba_bayt": 4144896,
+  "astc_bayt": 1036292,
+  "etc2_bayt": 1036276
+ },
+ "assets/k/anim_kahraman_aldric_yuru_arka.webp": {
+  "w": 965,
+  "h": 1012,
+  "w4": 968,
+  "h4": 1012,
+  "webp_bayt": 390926,
+  "rgba_bayt": 3918464,
+  "astc_bayt": 979684,
+  "etc2_bayt": 979668
+ },
+ "assets/k/anim_kahraman_sarya_bekle.webp": {
+  "w": 805,
+  "h": 1240,
+  "w4": 808,
+  "h4": 1240,
+  "webp_bayt": 463572,
+  "rgba_bayt": 4007680,
+  "astc_bayt": 1001988,
+  "etc2_bayt": 1001972
+ },
+ "assets/k/anim_kahraman_thorgar_bekle.webp": {
+  "w": 825,
+  "h": 1115,
+  "w4": 828,
+  "h4": 1116,
+  "webp_bayt": 402764,
+  "rgba_bayt": 3696192,
+  "astc_bayt": 924116,
+  "etc2_bayt": 924100
+ },
+ "assets/k/anim_kahraman_velmora_bekle.webp": {
+  "w": 870,
+  "h": 1270,
+  "w4": 872,
+  "h4": 1272,
+  "webp_bayt": 565816,
+  "rgba_bayt": 4436736,
+  "astc_bayt": 1109252,
+  "etc2_bayt": 1109236
+ },
+ "assets/k/anim_kule_balista_3_bekle.webp": {
+  "w": 1806,
+  "h": 1284,
+  "w4": 1808,
+  "h4": 1284,
+  "webp_bayt": 965484,
+  "rgba_bayt": 9285888,
+  "astc_bayt": 2321540,
+  "etc2_bayt": 2321524
+ },
+ "assets/k/anim_kule_balista_3_saldiri_sag.webp": {
+  "w": 2010,
+  "h": 1080,
+  "w4": 2012,
+  "h4": 1080,
+  "webp_bayt": 798724,
+  "rgba_bayt": 8691840,
+  "astc_bayt": 2173028,
+  "etc2_bayt": 2173012
+ },
+ "assets/k/anim_kule_balista_3_saldiri_sol.webp": {
+  "w": 1884,
+  "h": 1075,
+  "w4": 1884,
+  "h4": 1076,
+  "webp_bayt": 850028,
+  "rgba_bayt": 8108736,
+  "astc_bayt": 2027252,
+  "etc2_bayt": 2027236
+ },
+ "assets/k/anim_kule_balista_dal_kanca_bekle.webp": {
+  "w": 1824,
+  "h": 1122,
+  "w4": 1824,
+  "h4": 1124,
+  "webp_bayt": 819272,
+  "rgba_bayt": 8200704,
+  "astc_bayt": 2050244,
+  "etc2_bayt": 2050228
+ },
+ "assets/k/anim_kule_balista_dal_kanca_saldiri_sag.webp": {
+  "w": 2148,
+  "h": 1000,
+  "w4": 2148,
+  "h4": 1000,
+  "webp_bayt": 670414,
+  "rgba_bayt": 8592000,
+  "astc_bayt": 2148068,
+  "etc2_bayt": 2148052
+ },
+ "assets/k/anim_kule_balista_dal_kanca_saldiri_sol.webp": {
+  "w": 1944,
+  "h": 935,
+  "w4": 1944,
+  "h4": 936,
+  "webp_bayt": 694764,
+  "rgba_bayt": 7278336,
+  "astc_bayt": 1819652,
+  "etc2_bayt": 1819636
+ },
+ "assets/k/anim_kule_balista_dal_mizrak_bekle.webp": {
+  "w": 1902,
+  "h": 1062,
+  "w4": 1904,
+  "h4": 1064,
+  "webp_bayt": 725186,
+  "rgba_bayt": 8103424,
+  "astc_bayt": 2025924,
+  "etc2_bayt": 2025908
+ },
+ "assets/k/anim_kule_balista_dal_mizrak_saldiri_sag.webp": {
+  "w": 1938,
+  "h": 930,
+  "w4": 1940,
+  "h4": 932,
+  "webp_bayt": 614796,
+  "rgba_bayt": 7232320,
+  "astc_bayt": 1808148,
+  "etc2_bayt": 1808132
+ },
+ "assets/k/anim_kule_balista_dal_mizrak_saldiri_sol.webp": {
+  "w": 1860,
+  "h": 890,
+  "w4": 1860,
+  "h4": 892,
+  "webp_bayt": 591920,
+  "rgba_bayt": 6636480,
+  "astc_bayt": 1659188,
+  "etc2_bayt": 1659172
+ },
+ "assets/k/anim_kule_maden_dal_darphane_bekle.webp": {
+  "w": 1764,
+  "h": 1272,
+  "w4": 1764,
+  "h4": 1272,
+  "webp_bayt": 1078256,
+  "rgba_bayt": 8975232,
+  "astc_bayt": 2243876,
+  "etc2_bayt": 2243860
+ },
+ "assets/k/anim_kule_maden_dal_darphane_saldiri.webp": {
+  "w": 1470,
+  "h": 844,
+  "w4": 1472,
+  "h4": 844,
+  "webp_bayt": 536334,
+  "rgba_bayt": 4969472,
+  "astc_bayt": 1242436,
+  "etc2_bayt": 1242420
+ },
+ "assets/kale_buyuk.webp": {
+  "w": 1200,
+  "h": 1200,
+  "w4": 1200,
+  "h4": 1200,
+  "webp_bayt": 279592,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/kale_buyuk_firtina.webp": {
+  "w": 1200,
+  "h": 1200,
+  "w4": 1200,
+  "h4": 1200,
+  "webp_bayt": 279554,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/kale_buyuk_gece.webp": {
+  "w": 1200,
+  "h": 1200,
+  "w4": 1200,
+  "h4": 1200,
+  "webp_bayt": 235872,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/kale_buyuk_hasar.webp": {
+  "w": 1200,
+  "h": 1200,
+  "w4": 1200,
+  "h4": 1200,
+  "webp_bayt": 320818,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/kale_buyuk_hasar_hafif.webp": {
+  "w": 1200,
+  "h": 1200,
+  "w4": 1200,
+  "h4": 1200,
+  "webp_bayt": 263856,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/kale_buyuk_kis.webp": {
+  "w": 1200,
+  "h": 1200,
+  "w4": 1200,
+  "h4": 1200,
+  "webp_bayt": 317748,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/kale_zemin.webp": {
+  "w": 1400,
+  "h": 694,
+  "w4": 1400,
+  "h4": 696,
+  "webp_bayt": 343412,
+  "rgba_bayt": 3897600,
+  "astc_bayt": 974468,
+  "etc2_bayt": 974452
+ },
+ "assets/kale_zemin_kis.webp": {
+  "w": 1400,
+  "h": 700,
+  "w4": 1400,
+  "h4": 700,
+  "webp_bayt": 392746,
+  "rgba_bayt": 3920000,
+  "astc_bayt": 980068,
+  "etc2_bayt": 980052
+ },
+ "assets/kare_yuva.webp": {
+  "w": 1024,
+  "h": 958,
+  "w4": 1024,
+  "h4": 960,
+  "webp_bayt": 305042,
+  "rgba_bayt": 3932160,
+  "astc_bayt": 983108,
+  "etc2_bayt": 983092
+ },
+ "assets/kimlik_commander.webp": {
+  "w": 1086,
+  "h": 1448,
+  "w4": 1088,
+  "h4": 1448,
+  "webp_bayt": 493104,
+  "rgba_bayt": 6301696,
+  "astc_bayt": 1575492,
+  "etc2_bayt": 1575476
+ },
+ "assets/kimlik_exiledHeir.webp": {
+  "w": 1086,
+  "h": 1448,
+  "w4": 1088,
+  "h4": 1448,
+  "webp_bayt": 401210,
+  "rgba_bayt": 6301696,
+  "astc_bayt": 1575492,
+  "etc2_bayt": 1575476
+ },
+ "assets/kimlik_youngRuler.webp": {
+  "w": 1086,
+  "h": 1448,
+  "w4": 1088,
+  "h4": 1448,
+  "webp_bayt": 423096,
+  "rgba_bayt": 6301696,
+  "astc_bayt": 1575492,
+  "etc2_bayt": 1575476
+ },
+ "assets/kl/anim_boss_garrik_olum.webp": {
+  "w": 2334,
+  "h": 992,
+  "w4": 2336,
+  "h4": 992,
+  "webp_bayt": 307222,
+  "rgba_bayt": 9269248,
+  "astc_bayt": 2317380,
+  "etc2_bayt": 2317364
+ },
+ "assets/kl/anim_boss_garrik_saldiri.webp": {
+  "w": 2556,
+  "h": 741,
+  "w4": 2556,
+  "h4": 744,
+  "webp_bayt": 391216,
+  "rgba_bayt": 7606656,
+  "astc_bayt": 1901732,
+  "etc2_bayt": 1901716
+ },
+ "assets/kl/anim_boss_garrik_yetenek.webp": {
+  "w": 1938,
+  "h": 1004,
+  "w4": 1940,
+  "h4": 1004,
+  "webp_bayt": 432998,
+  "rgba_bayt": 7791040,
+  "astc_bayt": 1947828,
+  "etc2_bayt": 1947812
+ },
+ "assets/kl/anim_boss_garrik_yuru.webp": {
+  "w": 1794,
+  "h": 750,
+  "w4": 1796,
+  "h4": 752,
+  "webp_bayt": 337762,
+  "rgba_bayt": 5402368,
+  "astc_bayt": 1350660,
+  "etc2_bayt": 1350644
+ },
+ "assets/kl/anim_boss_goblin_sefi_olum.webp": {
+  "w": 1686,
+  "h": 824,
+  "w4": 1688,
+  "h4": 824,
+  "webp_bayt": 325710,
+  "rgba_bayt": 5563648,
+  "astc_bayt": 1390980,
+  "etc2_bayt": 1390964
+ },
+ "assets/kl/anim_boss_goblin_sefi_saldiri.webp": {
+  "w": 1722,
+  "h": 606,
+  "w4": 1724,
+  "h4": 608,
+  "webp_bayt": 324140,
+  "rgba_bayt": 4192768,
+  "astc_bayt": 1048260,
+  "etc2_bayt": 1048244
+ },
+ "assets/kl/anim_boss_goblin_sefi_yetenek.webp": {
+  "w": 1614,
+  "h": 824,
+  "w4": 1616,
+  "h4": 824,
+  "webp_bayt": 376912,
+  "rgba_bayt": 5326336,
+  "astc_bayt": 1331652,
+  "etc2_bayt": 1331636
+ },
+ "assets/kl/anim_boss_goblin_sefi_yuru.webp": {
+  "w": 1482,
+  "h": 615,
+  "w4": 1484,
+  "h4": 616,
+  "webp_bayt": 292016,
+  "rgba_bayt": 3656576,
+  "astc_bayt": 914212,
+  "etc2_bayt": 914196
+ },
+ "assets/kl/anim_boss_haydut_yuzbasi_olum.webp": {
+  "w": 1650,
+  "h": 800,
+  "w4": 1652,
+  "h4": 800,
+  "webp_bayt": 201194,
+  "rgba_bayt": 5286400,
+  "astc_bayt": 1321668,
+  "etc2_bayt": 1321652
+ },
+ "assets/kl/anim_boss_haydut_yuzbasi_yetenek.webp": {
+  "w": 1362,
+  "h": 788,
+  "w4": 1364,
+  "h4": 788,
+  "webp_bayt": 243944,
+  "rgba_bayt": 4299328,
+  "astc_bayt": 1074900,
+  "etc2_bayt": 1074884
+ },
+ "assets/kl/anim_boss_iskar_olum.webp": {
+  "w": 1710,
+  "h": 948,
+  "w4": 1712,
+  "h4": 948,
+  "webp_bayt": 365046,
+  "rgba_bayt": 6491904,
+  "astc_bayt": 1623044,
+  "etc2_bayt": 1623028
+ },
+ "assets/kl/anim_boss_iskar_saldiri.webp": {
+  "w": 2172,
+  "h": 711,
+  "w4": 2172,
+  "h4": 712,
+  "webp_bayt": 413668,
+  "rgba_bayt": 6185856,
+  "astc_bayt": 1546532,
+  "etc2_bayt": 1546516
+ },
+ "assets/kl/anim_boss_iskar_yetenek.webp": {
+  "w": 1962,
+  "h": 948,
+  "w4": 1964,
+  "h4": 948,
+  "webp_bayt": 552514,
+  "rgba_bayt": 7447488,
+  "astc_bayt": 1861940,
+  "etc2_bayt": 1861924
+ },
+ "assets/kl/anim_boss_iskar_yuru.webp": {
+  "w": 1488,
+  "h": 948,
+  "w4": 1488,
+  "h4": 948,
+  "webp_bayt": 468064,
+  "rgba_bayt": 5642496,
+  "astc_bayt": 1410692,
+  "etc2_bayt": 1410676
+ },
+ "assets/kl/anim_boss_ulu_kurt_olum.webp": {
+  "w": 2070,
+  "h": 820,
+  "w4": 2072,
+  "h4": 820,
+  "webp_bayt": 440950,
+  "rgba_bayt": 6796160,
+  "astc_bayt": 1699108,
+  "etc2_bayt": 1699092
+ },
+ "assets/kl/anim_boss_ulu_kurt_saldiri.webp": {
+  "w": 2178,
+  "h": 618,
+  "w4": 2180,
+  "h4": 620,
+  "webp_bayt": 469420,
+  "rgba_bayt": 5406400,
+  "astc_bayt": 1351668,
+  "etc2_bayt": 1351652
+ },
+ "assets/kl/anim_boss_ulu_kurt_yetenek.webp": {
+  "w": 2064,
+  "h": 828,
+  "w4": 2064,
+  "h4": 828,
+  "webp_bayt": 467378,
+  "rgba_bayt": 6835968,
+  "astc_bayt": 1709060,
+  "etc2_bayt": 1709044
+ },
+ "assets/kl/anim_boss_ulu_kurt_yuru.webp": {
+  "w": 2040,
+  "h": 816,
+  "w4": 2040,
+  "h4": 816,
+  "webp_bayt": 583696,
+  "rgba_bayt": 6658560,
+  "astc_bayt": 1664708,
+  "etc2_bayt": 1664692
+ },
+ "assets/kl/anim_dusman_buz_trolu_olum.webp": {
+  "w": 2082,
+  "h": 944,
+  "w4": 2084,
+  "h4": 944,
+  "webp_bayt": 464112,
+  "rgba_bayt": 7869184,
+  "astc_bayt": 1967364,
+  "etc2_bayt": 1967348
+ },
+ "assets/kl/anim_dusman_buz_trolu_saldiri.webp": {
+  "w": 2154,
+  "h": 702,
+  "w4": 2156,
+  "h4": 704,
+  "webp_bayt": 414418,
+  "rgba_bayt": 6071296,
+  "astc_bayt": 1517892,
+  "etc2_bayt": 1517876
+ },
+ "assets/kl/anim_dusman_buz_trolu_yuru.webp": {
+  "w": 1842,
+  "h": 705,
+  "w4": 1844,
+  "h4": 708,
+  "webp_bayt": 400334,
+  "rgba_bayt": 5222208,
+  "astc_bayt": 1305620,
+  "etc2_bayt": 1305604
+ },
+ "assets/kl/anim_dusman_hayalet_olum.webp": {
+  "w": 1212,
+  "h": 780,
+  "w4": 1212,
+  "h4": 780,
+  "webp_bayt": 271992,
+  "rgba_bayt": 3781440,
+  "astc_bayt": 945428,
+  "etc2_bayt": 945412
+ },
+ "assets/kl/anim_dusman_haydut_zirhli_olum.webp": {
+  "w": 1362,
+  "h": 720,
+  "w4": 1364,
+  "h4": 720,
+  "webp_bayt": 198142,
+  "rgba_bayt": 3928320,
+  "astc_bayt": 982148,
+  "etc2_bayt": 982132
+ },
+ "assets/kl/anim_dusman_kos_olum.webp": {
+  "w": 2010,
+  "h": 752,
+  "w4": 2012,
+  "h4": 752,
+  "webp_bayt": 437744,
+  "rgba_bayt": 6052096,
+  "astc_bayt": 1513092,
+  "etc2_bayt": 1513076
+ },
+ "assets/kl/anim_dusman_kos_saldiri.webp": {
+  "w": 1932,
+  "h": 525,
+  "w4": 1932,
+  "h4": 528,
+  "webp_bayt": 385202,
+  "rgba_bayt": 4080384,
+  "astc_bayt": 1020164,
+  "etc2_bayt": 1020148
+ },
+ "assets/kl/anim_dusman_kos_yuru.webp": {
+  "w": 1932,
+  "h": 522,
+  "w4": 1932,
+  "h4": 524,
+  "webp_bayt": 243200,
+  "rgba_bayt": 4049472,
+  "astc_bayt": 1012436,
+  "etc2_bayt": 1012420
+ },
+ "assets/kl/anim_dusman_runlu_muhafiz_olum.webp": {
+  "w": 1428,
+  "h": 852,
+  "w4": 1428,
+  "h4": 852,
+  "webp_bayt": 360998,
+  "rgba_bayt": 4866624,
+  "astc_bayt": 1216724,
+  "etc2_bayt": 1216708
+ },
+ "assets/kl/anim_dusman_runlu_muhafiz_saldiri.webp": {
+  "w": 1536,
+  "h": 639,
+  "w4": 1536,
+  "h4": 640,
+  "webp_bayt": 293920,
+  "rgba_bayt": 3932160,
+  "astc_bayt": 983108,
+  "etc2_bayt": 983092
+ },
+ "assets/kl/anim_dusman_runlu_muhafiz_yuru.webp": {
+  "w": 1164,
+  "h": 864,
+  "w4": 1164,
+  "h4": 864,
+  "webp_bayt": 456980,
+  "rgba_bayt": 4022784,
+  "astc_bayt": 1005764,
+  "etc2_bayt": 1005748
+ },
+ "assets/kl/anim_dusman_varhol_sovalyesi_olum.webp": {
+  "w": 1710,
+  "h": 744,
+  "w4": 1712,
+  "h4": 744,
+  "webp_bayt": 221382,
+  "rgba_bayt": 5094912,
+  "astc_bayt": 1273796,
+  "etc2_bayt": 1273780
+ },
+ "assets/kl/anim_kule_ayaz_1_bekle.webp": {
+  "w": 1572,
+  "h": 1704,
+  "w4": 1572,
+  "h4": 1704,
+  "webp_bayt": 731420,
+  "rgba_bayt": 10714752,
+  "astc_bayt": 2678756,
+  "etc2_bayt": 2678740
+ },
+ "assets/kl/anim_kule_ayaz_2_bekle.webp": {
+  "w": 1296,
+  "h": 1584,
+  "w4": 1296,
+  "h4": 1584,
+  "webp_bayt": 834680,
+  "rgba_bayt": 8211456,
+  "astc_bayt": 2052932,
+  "etc2_bayt": 2052916
+ },
+ "assets/kl/anim_kule_ayaz_3_bekle.webp": {
+  "w": 1398,
+  "h": 1698,
+  "w4": 1400,
+  "h4": 1700,
+  "webp_bayt": 991036,
+  "rgba_bayt": 9520000,
+  "astc_bayt": 2380068,
+  "etc2_bayt": 2380052
+ },
+ "assets/kl/anim_kule_ayaz_dal_firtina_bekle.webp": {
+  "w": 2856,
+  "h": 1554,
+  "w4": 2856,
+  "h4": 1556,
+  "webp_bayt": 890064,
+  "rgba_bayt": 17775744,
+  "astc_bayt": 4444004,
+  "etc2_bayt": 4443988
+ },
+ "assets/kl/anim_kule_ayaz_dal_firtina_saldiri.webp": {
+  "w": 2886,
+  "h": 1350,
+  "w4": 2888,
+  "h4": 1352,
+  "webp_bayt": 1136418,
+  "rgba_bayt": 15618304,
+  "astc_bayt": 3904644,
+  "etc2_bayt": 3904628
+ },
+ "assets/kl/anim_kule_balista_1_bekle.webp": {
+  "w": 1506,
+  "h": 1152,
+  "w4": 1508,
+  "h4": 1152,
+  "webp_bayt": 690470,
+  "rgba_bayt": 6948864,
+  "astc_bayt": 1737284,
+  "etc2_bayt": 1737268
+ },
+ "assets/kl/anim_kule_balista_1_saldiri_sag.webp": {
+  "w": 1896,
+  "h": 990,
+  "w4": 1896,
+  "h4": 992,
+  "webp_bayt": 573960,
+  "rgba_bayt": 7523328,
+  "astc_bayt": 1880900,
+  "etc2_bayt": 1880884
+ },
+ "assets/kl/anim_kule_balista_1_saldiri_sol.webp": {
+  "w": 1938,
+  "h": 975,
+  "w4": 1940,
+  "h4": 976,
+  "webp_bayt": 578974,
+  "rgba_bayt": 7573760,
+  "astc_bayt": 1893508,
+  "etc2_bayt": 1893492
+ },
+ "assets/kl/anim_kule_balista_2_bekle.webp": {
+  "w": 1422,
+  "h": 1230,
+  "w4": 1424,
+  "h4": 1232,
+  "webp_bayt": 812450,
+  "rgba_bayt": 7017472,
+  "astc_bayt": 1754436,
+  "etc2_bayt": 1754420
+ },
+ "assets/kl/anim_kule_balista_2_saldiri_sag.webp": {
+  "w": 1920,
+  "h": 1085,
+  "w4": 1920,
+  "h4": 1088,
+  "webp_bayt": 665778,
+  "rgba_bayt": 8355840,
+  "astc_bayt": 2089028,
+  "etc2_bayt": 2089012
+ },
+ "assets/kl/anim_kule_balista_2_saldiri_sol.webp": {
+  "w": 1956,
+  "h": 1055,
+  "w4": 1956,
+  "h4": 1056,
+  "webp_bayt": 678728,
+  "rgba_bayt": 8262144,
+  "astc_bayt": 2065604,
+  "etc2_bayt": 2065588
+ },
+ "assets/kl/anim_kule_balista_3_bekle.webp": {
+  "w": 1662,
+  "h": 1182,
+  "w4": 1664,
+  "h4": 1184,
+  "webp_bayt": 835100,
+  "rgba_bayt": 7880704,
+  "astc_bayt": 1970244,
+  "etc2_bayt": 1970228
+ },
+ "assets/kl/anim_kule_balista_3_saldiri_sag.webp": {
+  "w": 1848,
+  "h": 995,
+  "w4": 1848,
+  "h4": 996,
+  "webp_bayt": 695180,
+  "rgba_bayt": 7362432,
+  "astc_bayt": 1840676,
+  "etc2_bayt": 1840660
+ },
+ "assets/kl/anim_kule_balista_3_saldiri_sol.webp": {
+  "w": 1734,
+  "h": 990,
+  "w4": 1736,
+  "h4": 992,
+  "webp_bayt": 736466,
+  "rgba_bayt": 6888448,
+  "astc_bayt": 1722180,
+  "etc2_bayt": 1722164
+ },
+ "assets/kl/anim_kule_balista_dal_kanca_bekle.webp": {
+  "w": 1368,
+  "h": 840,
+  "w4": 1368,
+  "h4": 840,
+  "webp_bayt": 494162,
+  "rgba_bayt": 4596480,
+  "astc_bayt": 1149188,
+  "etc2_bayt": 1149172
+ },
+ "assets/kl/anim_kule_balista_dal_kanca_saldiri_sag.webp": {
+  "w": 1614,
+  "h": 750,
+  "w4": 1616,
+  "h4": 752,
+  "webp_bayt": 418834,
+  "rgba_bayt": 4860928,
+  "astc_bayt": 1215300,
+  "etc2_bayt": 1215284
+ },
+ "assets/kl/anim_kule_balista_dal_kanca_saldiri_sol.webp": {
+  "w": 1458,
+  "h": 705,
+  "w4": 1460,
+  "h4": 708,
+  "webp_bayt": 437178,
+  "rgba_bayt": 4134720,
+  "astc_bayt": 1033748,
+  "etc2_bayt": 1033732
+ },
+ "assets/kl/anim_kule_balista_dal_mizrak_bekle.webp": {
+  "w": 1422,
+  "h": 798,
+  "w4": 1424,
+  "h4": 800,
+  "webp_bayt": 454434,
+  "rgba_bayt": 4556800,
+  "astc_bayt": 1139268,
+  "etc2_bayt": 1139252
+ },
+ "assets/kl/anim_kule_balista_dal_mizrak_saldiri_sag.webp": {
+  "w": 1452,
+  "h": 700,
+  "w4": 1452,
+  "h4": 700,
+  "webp_bayt": 384354,
+  "rgba_bayt": 4065600,
+  "astc_bayt": 1016468,
+  "etc2_bayt": 1016452
+ },
+ "assets/kl/anim_kule_balista_dal_mizrak_saldiri_sol.webp": {
+  "w": 1398,
+  "h": 665,
+  "w4": 1400,
+  "h4": 668,
+  "webp_bayt": 366916,
+  "rgba_bayt": 3740800,
+  "astc_bayt": 935268,
+  "etc2_bayt": 935252
+ },
+ "assets/kl/anim_kule_ejder_dal_mancinik_bekle.webp": {
+  "w": 1440,
+  "h": 1476,
+  "w4": 1440,
+  "h4": 1476,
+  "webp_bayt": 862262,
+  "rgba_bayt": 8501760,
+  "astc_bayt": 2125508,
+  "etc2_bayt": 2125492
+ },
+ "assets/kl/anim_kule_ejder_dal_mancinik_saldiri.webp": {
+  "w": 2622,
+  "h": 1275,
+  "w4": 2624,
+  "h4": 1276,
+  "webp_bayt": 820276,
+  "rgba_bayt": 13392896,
+  "astc_bayt": 3348292,
+  "etc2_bayt": 3348276
+ },
+ "assets/kl/anim_kule_ejder_dal_nefes_bekle.webp": {
+  "w": 1644,
+  "h": 1350,
+  "w4": 1644,
+  "h4": 1352,
+  "webp_bayt": 864518,
+  "rgba_bayt": 8890752,
+  "astc_bayt": 2222756,
+  "etc2_bayt": 2222740
+ },
+ "assets/kl/anim_kule_ejder_dal_nefes_saldiri.webp": {
+  "w": 1614,
+  "h": 1105,
+  "w4": 1616,
+  "h4": 1108,
+  "webp_bayt": 681510,
+  "rgba_bayt": 7162112,
+  "astc_bayt": 1790596,
+  "etc2_bayt": 1790580
+ },
+ "assets/kl/anim_kule_kartal_dal_suru_bekle.webp": {
+  "w": 2112,
+  "h": 1380,
+  "w4": 2112,
+  "h4": 1380,
+  "webp_bayt": 915422,
+  "rgba_bayt": 11658240,
+  "astc_bayt": 2914628,
+  "etc2_bayt": 2914612
+ },
+ "assets/kl/anim_kule_kartal_dal_suru_saldiri.webp": {
+  "w": 1820,
+  "h": 908,
+  "w4": 1820,
+  "h4": 908,
+  "webp_bayt": 504648,
+  "rgba_bayt": 6610240,
+  "astc_bayt": 1652628,
+  "etc2_bayt": 1652612
+ },
+ "assets/kl/anim_kule_kisla_1_bekle.webp": {
+  "w": 1302,
+  "h": 1284,
+  "w4": 1304,
+  "h4": 1284,
+  "webp_bayt": 593834,
+  "rgba_bayt": 6697344,
+  "astc_bayt": 1674404,
+  "etc2_bayt": 1674388
+ },
+ "assets/kl/anim_kule_kisla_1_saldiri.webp": {
+  "w": 1302,
+  "h": 1070,
+  "w4": 1304,
+  "h4": 1072,
+  "webp_bayt": 466198,
+  "rgba_bayt": 5591552,
+  "astc_bayt": 1397956,
+  "etc2_bayt": 1397940
+ },
+ "assets/kl/anim_kule_kisla_2_bekle.webp": {
+  "w": 1380,
+  "h": 1356,
+  "w4": 1380,
+  "h4": 1356,
+  "webp_bayt": 747648,
+  "rgba_bayt": 7485120,
+  "astc_bayt": 1871348,
+  "etc2_bayt": 1871332
+ },
+ "assets/kl/anim_kule_kisla_2_saldiri.webp": {
+  "w": 1380,
+  "h": 1130,
+  "w4": 1380,
+  "h4": 1132,
+  "webp_bayt": 602452,
+  "rgba_bayt": 6248640,
+  "astc_bayt": 1562228,
+  "etc2_bayt": 1562212
+ },
+ "assets/kl/anim_kule_kisla_3_bekle.webp": {
+  "w": 1506,
+  "h": 1380,
+  "w4": 1508,
+  "h4": 1380,
+  "webp_bayt": 906628,
+  "rgba_bayt": 8324160,
+  "astc_bayt": 2081108,
+  "etc2_bayt": 2081092
+ },
+ "assets/kl/anim_kule_kisla_3_saldiri.webp": {
+  "w": 1506,
+  "h": 1150,
+  "w4": 1508,
+  "h4": 1152,
+  "webp_bayt": 711212,
+  "rgba_bayt": 6948864,
+  "astc_bayt": 1737284,
+  "etc2_bayt": 1737268
+ },
+ "assets/kl/anim_kule_kisla_dal_berserk_bekle.webp": {
+  "w": 1398,
+  "h": 1140,
+  "w4": 1400,
+  "h4": 1140,
+  "webp_bayt": 767260,
+  "rgba_bayt": 6384000,
+  "astc_bayt": 1596068,
+  "etc2_bayt": 1596052
+ },
+ "assets/kl/anim_kule_kisla_dal_berserk_saldiri.webp": {
+  "w": 1506,
+  "h": 955,
+  "w4": 1508,
+  "h4": 956,
+  "webp_bayt": 592020,
+  "rgba_bayt": 5766592,
+  "astc_bayt": 1441716,
+  "etc2_bayt": 1441700
+ },
+ "assets/kl/anim_kule_kisla_dal_muhafiz_bekle.webp": {
+  "w": 1296,
+  "h": 1134,
+  "w4": 1296,
+  "h4": 1136,
+  "webp_bayt": 707804,
+  "rgba_bayt": 5889024,
+  "astc_bayt": 1472324,
+  "etc2_bayt": 1472308
+ },
+ "assets/kl/anim_kule_kisla_dal_muhafiz_saldiri.webp": {
+  "w": 1296,
+  "h": 945,
+  "w4": 1296,
+  "h4": 948,
+  "webp_bayt": 547376,
+  "rgba_bayt": 4914432,
+  "astc_bayt": 1228676,
+  "etc2_bayt": 1228660
+ },
+ "assets/kl/anim_kule_maden_1_bekle.webp": {
+  "w": 1344,
+  "h": 1194,
+  "w4": 1344,
+  "h4": 1196,
+  "webp_bayt": 609310,
+  "rgba_bayt": 6429696,
+  "astc_bayt": 1607492,
+  "etc2_bayt": 1607476
+ },
+ "assets/kl/anim_kule_maden_1_saldiri.webp": {
+  "w": 1195,
+  "h": 844,
+  "w4": 1196,
+  "h4": 844,
+  "webp_bayt": 311602,
+  "rgba_bayt": 4037696,
+  "astc_bayt": 1009492,
+  "etc2_bayt": 1009476
+ },
+ "assets/kl/anim_kule_maden_2_bekle.webp": {
+  "w": 1440,
+  "h": 1242,
+  "w4": 1440,
+  "h4": 1244,
+  "webp_bayt": 747816,
+  "rgba_bayt": 7165440,
+  "astc_bayt": 1791428,
+  "etc2_bayt": 1791412
+ },
+ "assets/kl/anim_kule_maden_2_saldiri.webp": {
+  "w": 1330,
+  "h": 876,
+  "w4": 1332,
+  "h4": 876,
+  "webp_bayt": 380400,
+  "rgba_bayt": 4667328,
+  "astc_bayt": 1166900,
+  "etc2_bayt": 1166884
+ },
+ "assets/kl/anim_kule_maden_3_bekle.webp": {
+  "w": 1548,
+  "h": 1302,
+  "w4": 1548,
+  "h4": 1304,
+  "webp_bayt": 903064,
+  "rgba_bayt": 8074368,
+  "astc_bayt": 2018660,
+  "etc2_bayt": 2018644
+ },
+ "assets/kl/anim_kule_maden_3_saldiri.webp": {
+  "w": 1290,
+  "h": 868,
+  "w4": 1292,
+  "h4": 868,
+  "webp_bayt": 438452,
+  "rgba_bayt": 4485824,
+  "astc_bayt": 1121524,
+  "etc2_bayt": 1121508
+ },
+ "assets/kl/anim_kule_maden_dal_darphane_bekle.webp": {
+  "w": 1320,
+  "h": 954,
+  "w4": 1320,
+  "h4": 956,
+  "webp_bayt": 651120,
+  "rgba_bayt": 5047680,
+  "astc_bayt": 1261988,
+  "etc2_bayt": 1261972
+ },
+ "assets/kl/anim_kule_maden_dal_muhafiz_bekle.webp": {
+  "w": 1320,
+  "h": 1104,
+  "w4": 1320,
+  "h4": 1104,
+  "webp_bayt": 732424,
+  "rgba_bayt": 5829120,
+  "astc_bayt": 1457348,
+  "etc2_bayt": 1457332
+ },
+ "assets/kl/anim_kule_maden_dal_muhafiz_saldiri.webp": {
+  "w": 1645,
+  "h": 756,
+  "w4": 1648,
+  "h4": 756,
+  "webp_bayt": 392634,
+  "rgba_bayt": 4983552,
+  "astc_bayt": 1245956,
+  "etc2_bayt": 1245940
+ },
+ "assets/kule_halka_menusu.webp": {
+  "w": 1024,
+  "h": 1017,
+  "w4": 1024,
+  "h4": 1020,
+  "webp_bayt": 248926,
+  "rgba_bayt": 4177920,
+  "astc_bayt": 1044548,
+  "etc2_bayt": 1044532
+ },
+ "assets/logo_seffaf.webp": {
+  "w": 1920,
+  "h": 1080,
+  "w4": 1920,
+  "h4": 1080,
+  "webp_bayt": 336798,
+  "rgba_bayt": 8294400,
+  "astc_bayt": 2073668,
+  "etc2_bayt": 2073652
+ },
+ "assets/madalyon_cerceve.webp": {
+  "w": 1010,
+  "h": 1024,
+  "w4": 1012,
+  "h4": 1024,
+  "webp_bayt": 250842,
+  "rgba_bayt": 4145152,
+  "astc_bayt": 1036356,
+  "etc2_bayt": 1036340
+ },
+ "assets/mini_mahzen_arka.webp": {
+  "w": 2400,
+  "h": 1080,
+  "w4": 2400,
+  "h4": 1080,
+  "webp_bayt": 312794,
+  "rgba_bayt": 10368000,
+  "astc_bayt": 2592068,
+  "etc2_bayt": 2592052
+ },
+ "assets/mini_okcu_arka.webp": {
+  "w": 2400,
+  "h": 1080,
+  "w4": 2400,
+  "h4": 1080,
+  "webp_bayt": 527052,
+  "rgba_bayt": 10368000,
+  "astc_bayt": 2592068,
+  "etc2_bayt": 2592052
+ },
+ "assets/mini_ors_arka.webp": {
+  "w": 2400,
+  "h": 1080,
+  "w4": 2400,
+  "h4": 1080,
+  "webp_bayt": 320120,
+  "rgba_bayt": 10368000,
+  "astc_bayt": 2592068,
+  "etc2_bayt": 2592052
+ },
+ "assets/panel_kucuk.webp": {
+  "w": 1024,
+  "h": 983,
+  "w4": 1024,
+  "h4": 984,
+  "webp_bayt": 419310,
+  "rgba_bayt": 4030464,
+  "astc_bayt": 1007684,
+  "etc2_bayt": 1007668
+ },
+ "assets/perde_1.webp": {
+  "w": 1920,
+  "h": 1080,
+  "w4": 1920,
+  "h4": 1080,
+  "webp_bayt": 273280,
+  "rgba_bayt": 8294400,
+  "astc_bayt": 2073668,
+  "etc2_bayt": 2073652
+ },
+ "assets/perde_2.webp": {
+  "w": 1920,
+  "h": 1080,
+  "w4": 1920,
+  "h4": 1080,
+  "webp_bayt": 345652,
+  "rgba_bayt": 8294400,
+  "astc_bayt": 2073668,
+  "etc2_bayt": 2073652
+ },
+ "assets/perde_3.webp": {
+  "w": 1920,
+  "h": 1080,
+  "w4": 1920,
+  "h4": 1080,
+  "webp_bayt": 222572,
+  "rgba_bayt": 8294400,
+  "astc_bayt": 2073668,
+  "etc2_bayt": 2073652
+ },
+ "assets/perde_4.webp": {
+  "w": 1920,
+  "h": 1080,
+  "w4": 1920,
+  "h4": 1080,
+  "webp_bayt": 267300,
+  "rgba_bayt": 8294400,
+  "astc_bayt": 2073668,
+  "etc2_bayt": 2073652
+ },
+ "assets/perde_5.webp": {
+  "w": 1920,
+  "h": 1080,
+  "w4": 1920,
+  "h4": 1080,
+  "webp_bayt": 283992,
+  "rgba_bayt": 8294400,
+  "astc_bayt": 2073668,
+  "etc2_bayt": 2073652
+ },
+ "assets/perde_6.webp": {
+  "w": 1920,
+  "h": 1080,
+  "w4": 1920,
+  "h4": 1080,
+  "webp_bayt": 225724,
+  "rgba_bayt": 8294400,
+  "astc_bayt": 2073668,
+  "etc2_bayt": 2073652
+ },
+ "assets/perde_7.webp": {
+  "w": 1920,
+  "h": 1080,
+  "w4": 1920,
+  "h4": 1080,
+  "webp_bayt": 257456,
+  "rgba_bayt": 8294400,
+  "astc_bayt": 2073668,
+  "etc2_bayt": 2073652
+ },
+ "assets/perde_8.webp": {
+  "w": 1920,
+  "h": 1080,
+  "w4": 1920,
+  "h4": 1080,
+  "webp_bayt": 262632,
+  "rgba_bayt": 8294400,
+  "astc_bayt": 2073668,
+  "etc2_bayt": 2073652
+ },
+ "assets/sandik_odulu.webp": {
+  "w": 1007,
+  "h": 1024,
+  "w4": 1008,
+  "h4": 1024,
+  "webp_bayt": 465674,
+  "rgba_bayt": 4128768,
+  "astc_bayt": 1032260,
+  "etc2_bayt": 1032244
+ },
+ "assets/sayfa_garrik_mektup.webp": {
+  "w": 1152,
+  "h": 1536,
+  "w4": 1152,
+  "h4": 1536,
+  "webp_bayt": 162122,
+  "rgba_bayt": 7077888,
+  "astc_bayt": 1769540,
+  "etc2_bayt": 1769524
+ },
+ "assets/sayfa_iskar_gunluk.webp": {
+  "w": 1152,
+  "h": 1536,
+  "w4": 1152,
+  "h4": 1536,
+  "webp_bayt": 170576,
+  "rgba_bayt": 7077888,
+  "astc_bayt": 1769540,
+  "etc2_bayt": 1769524
+ },
+ "assets/stage_madalyonu.webp": {
+  "w": 895,
+  "h": 1024,
+  "w4": 896,
+  "h4": 1024,
+  "webp_bayt": 341756,
+  "rgba_bayt": 3670016,
+  "astc_bayt": 917572,
+  "etc2_bayt": 917556
+ },
+ "assets/stage_madalyonu_boss.webp": {
+  "w": 963,
+  "h": 1024,
+  "w4": 964,
+  "h4": 1024,
+  "webp_bayt": 338280,
+  "rgba_bayt": 3948544,
+  "astc_bayt": 987204,
+  "etc2_bayt": 987188
+ },
+ "assets/stage_madalyonu_kilitli.webp": {
+  "w": 898,
+  "h": 1024,
+  "w4": 900,
+  "h4": 1024,
+  "webp_bayt": 254278,
+  "rgba_bayt": 3686400,
+  "astc_bayt": 921668,
+  "etc2_bayt": 921652
+ },
+ "assets/tablo_kizilay_tam.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 814840,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage10_donus.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 1171428,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage10_tam.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 1495014,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage11_donus.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 1158286,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage11_tam.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 803078,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage12_donus.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 1195108,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage12_tam.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 875548,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage13_donus.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 711822,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage13_tam.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 903890,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage14_donus.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 578300,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage14_tam.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 1303184,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage15_donus.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 1326844,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage15_tam.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 1382982,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage16_donus.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 935798,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage16_tam.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 967506,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage1_donus.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 982306,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage1_tam.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 1553888,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage2_donus.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 1137120,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage2_tam.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 1514058,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage3_donus.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 1258182,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage3_tam.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 1330674,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage4_donus.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 719740,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage4_tam.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 1764830,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage5_donus.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 960236,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage5_tam.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 1113256,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage6_donus.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 1074548,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage6_tam.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 826886,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage7_donus.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 1028460,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage7_tam.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 1088054,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage8_donus.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 705378,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage8_tam.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 1265140,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage99_tam.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 1171426,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage9_donus.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 994008,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tablo_stage9_tam.webp": {
+  "w": 3072,
+  "h": 2048,
+  "w4": 3072,
+  "h4": 2048,
+  "webp_bayt": 958040,
+  "rgba_bayt": 25165824,
+  "astc_bayt": 6291524,
+  "etc2_bayt": 6291508
+ },
+ "assets/tac_agaci_arka.webp": {
+  "w": 2880,
+  "h": 1620,
+  "w4": 2880,
+  "h4": 1620,
+  "webp_bayt": 581060,
+  "rgba_bayt": 18662400,
+  "astc_bayt": 4665668,
+  "etc2_bayt": 4665652
+ },
+ "assets/vaka_01.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 190942,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_02.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 192926,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_03.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 196564,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_04.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 224990,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_05.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 185638,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_06.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 173204,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_07.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 190084,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_08.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 166570,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_09.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 164862,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_10.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 194740,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_11.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 143994,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_12.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 183572,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_13.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 163310,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_14.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 192626,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_15.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 166410,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_16.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 136500,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_donus_01.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 387348,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_donus_02.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 505640,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_donus_03.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 567016,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_donus_04.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 373628,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_donus_05.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 447612,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_donus_06.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 513340,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_donus_07.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 365940,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_donus_08.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 425846,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_donus_09.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 399222,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_donus_10.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 479314,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_donus_11.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 479800,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_donus_12.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 522962,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_donus_13.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 411320,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_donus_14.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 504770,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_donus_15.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 366206,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vaka_donus_16.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 407750,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ },
+ "assets/vakayiname_cerceve.webp": {
+  "w": 1920,
+  "h": 1080,
+  "w4": 1920,
+  "h4": 1080,
+  "webp_bayt": 229708,
+  "rgba_bayt": 8294400,
+  "astc_bayt": 2073668,
+  "etc2_bayt": 2073652
+ },
+ "assets/yukleme_arka_plani.webp": {
+  "w": 1600,
+  "h": 900,
+  "w4": 1600,
+  "h4": 900,
+  "webp_bayt": 328992,
+  "rgba_bayt": 5760000,
+  "astc_bayt": 1440068,
+  "etc2_bayt": 1440052
+ }
+}

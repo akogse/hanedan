@@ -1,0 +1,61 @@
+# Onay bekleyenler (N111)
+
+Görüntüler "sonra" hâlidir (932x430 TR). "Önce" için 17 Ara akşamındaki derleme (c. N105 öncesi) gerekir; ayrı kesit alınmadı.
+
+## İnceleyen onayı
+
+| ekran | kesit | açıklama |
+|---|---|---|
+| detay_aldric | onay/detay_aldric.jpg | Kahraman detayı: 39 punto için yeniden yerleşim; ağaç açıklaması düğümlere binmiyor |
+| kule_bilgi | onay/kule_bilgi.jpg | Kule bilgi kartı: satırlar çerçeve içinde |
+| dal_bilgi | onay/dal_bilgi.jpg | Dal kulesi kartı: açıklama kesilmiyor |
+| reklam | onay/reklam.jpg | Demo reklam penceresi: yazı düğmeden ayrıldı |
+| run_sec | onay/run_sec.jpg | Rün seçimi: seviye sayısı ada binmiyor |
+| sonsuz_son | onay/sonsuz_son.jpg | Sonsuz sonucu: dalga sayısı kurdelenin üstünde |
+| brifing_1 | onay/brifing_1.jpg | Brifing: boş yuvalar soluk yıldız; madalyon adları kahraman sırasından ayrıldı |
+| harita | onay/harita.jpg | Harita: Vakayiname mühründe ünlem |
+| kule_menu | onay/kule_menu.jpg | Kule menüsü: dalga borusu menünün üstüne binmiyor |
+| vakayiname | onay/vakayiname.jpg | Vakayiname: yazı kontrastı 4,5 üstü |
+| takvim | onay/takvim.jpg | Giriş ödülü: miktar yazısı koyulaştı |
+| giriş kahraman seçimi | onay/giris_kahraman.jpg | Ayraç unvanın altında; açıklama çerçeveden ayrıldı |
+
+## İnceleyen onayı — görüntüsü olmayanlar
+- Giriş kahraman kartlarında pasif açıklaması sığdırmayla 39 puntonun altında (onay/giris_secim.jpg); metin kısaltma ya da kart yerleşimi kararı gerekir.
+- N107/N108/N109 sesler: N107/ses_anlari.webm (kulakla dinlenmedi; son yedi ses doğrudan çalındı).
+- Android geri tuşu artık rün seçimi ve demo reklam katmanını kapatıyor (önce perde açık kalıyordu).
+- N105 kalanı: yaziRol yardımcısı yazılmadı; sığdırmayla 38 ve altına inen satırlar yazi_dokumu.md'de.
+- "DERLEME HAZIR" yazılmadı.
+
+## Kullanıcı kararı gerekenler
+- T30 (oyun içi hata bildirimi ve kayıt yedeği): T30_secenekler.md.
+- Brifing 16/32: olay ve hava yazısı sığdırmayla ~24 punto; yerleşim kararı/taslak gerekiyor (N71).
+- Android benzeticisi: SDK kurulumu ve lisans kabulü.
+- Gizlilik dosyası (PrivacyInfo.xcprivacy) depoda yok; App Store yüklemesinde doğrulanmalı.
+
+- **PrivacyInfo.xcprivacy (T20, karar gerekli):** `cap add ios` şablonu uygulama düzeyinde bu dosyayı üretmiyor (Capacitor 7.6 CLI şablonu elle tarandı). Taslak `magaza/PrivacyInfo.xcprivacy` hazır: reklam için izleme + cihaz kimliği/reklam verisi, UserDefaults (CA92.1). AdMob/Capacitor kendi manifestlerini taşır ama uygulama dosyası Xcode hedefine eklenmeli (codemagic.yaml'a pbxproj adımı). Derleme hattını denemeden değiştirmedim: çalışan TestFlight derlemesi bozulmasın. Onaylanırsa ayrı dalda eklenip bir derlemede denenmeli.
+
+## N112 ret düzeltmeleri (çalışan, 18 Ara)
+
+- **harita:** 'YAKINDA' yazısı kalktı; 3. Çağ bölgesi kararmış halede büyük kilit mührü + '3. ÇAĞ / AGE III' ile duruyor; dokununca 'Önce 1. ve 2. Çağ'ı bitir' toast'ı. Tüm oyun metinlerinde 'yakında / coming soon' tarandı: kalan yok (ölü anahtarların değerleri de 'Kilitli/Locked' yapıldı). Önce: n112_harita_once.jpg, sonra: n112_harita_sonra_tr.jpg / _en.jpg
+- **run_sec:** Rün Seç açılınca arkadaki Rün Kesesi pencereleri tamamen gizleniyor (seçim bitince geri geliyor); pencere rün sayısına göre boylanıyor (1 sıra ≈ 300 px, 2 sıra ≈ 490 px), sıralar ortalı. n112_run_sec_*
+- **reklam (demo):** ödüllü ve geçiş reklamı kutuları içeriğe göre boylanıyor: mektup, açıklama, geri sayım bildirim_muhru rozetinde, düğme aynı yerde (Vazgeç → Haberciyi Dinle / Geç). Geçiş reklamı geçit durumlarında yok, kodu aynı şekilde yazıldı, görüntüsü aşağıdaki not: n112_reklam_*
+
+## N112 karar (a)+(b)
+- (a) Giriş kahraman kartları: pasif metin 2-3 satıra kısaltıldı, 39 punto: `onay/n112_giris_kahraman_{tr,en}.jpg`
+- (b) Brifing 16/32: harita resmi solda; olay/ganimet/hava/meydan yazıları resmin yanında 39 punto, en fazla 2 satır sarma; yazı dökümünde brifing satırlarında <39 kalmadı: `onay/n112_brifing{16,32}_{tr,en}.jpg`
+
+## N105 yazı tabanı — durum (18 Ara, bilgisayar kapanmadan önce devir)
+- Kök değişiklik: `okunur()` her yazıyı en az 39 birime çıkarır; düğme yazısı (`dugmeYazisi`) tabanı 39; `sayiYaz` 10 milyon üstünü sıkıştırır (TR "20 Mn", EN "20M"); uzun metinler kısaltıldı (usta.alt, mg.*, glory.lockedRelic, priority.*, etk.*, rapor.baslik, end.next, unvan.hedef, sandik.adK, map.endlessK, weekly.d); başarımlar 6'lı sayfa; brifing resim solda, yazılar yanında 39 punto.
+- Tam geçit TR+EN 932x430, EK+PERF: TOPLAM 0, fps 60.5. Yazı dökümünde 39 altı: 2 satır kaldı → etkinlik kartı "Cam Kale + Devler Yürüyor" (36/38, haftalık sefer kural satırı) — kart genişliğine sığmıyor; çözüm: kural adlarını iki satıra bölmek ya da kısa kural adları.
+- `yaziRol(sahne, rol, metin, kap)` tek yardımcı HENÜZ YAZILMADI (N112-e): 316 `add.text` çağrısı hâlâ doğrudan; taban kökte (okunur) sağlandığı için ölçüm sıfıra yakın, ama rol tablosu/migrasyon açık iş.
+- Açık: Android emülatör (SDK kurulumu onaylı) + `bmgr` yedek testi; PrivacyInfo.xcprivacy'nin codemagic'e bağlanması; T15/T23/T26–29; 5 farklı ekran boyutunda (667x375, 844x390, 1000x430) yazı dökümü yeniden ölçülmedi — yalnız 932x430 temiz.
+
+## N114 Sentry — durum (18 Ara 17:50)
+- Hesap kullanıcı tarafından Google ile açıldı, veri bölgesi AB seçildi. "Set up manually" ile JavaScript projesi oluşturuluyor (depo bağlanmadı, ajan komutu kullanılmadı).
+- Kalan (kullanıcıyla): proje ayarlarında IP saklama kapalı + Data Scrubber açık; DSN'yi Codemagic'te gizli `SENTRY_DSN` olarak ekle; auth token yalnız kaynak haritası gerekirse (kod küçültülmediği için şimdilik gerekmiyor); test hatası → panoda görünme doğrulaması.
+- Yerel doğrulama zaten var: `araclar/rapor_denetimi.py` (sahte alıcıyla zarf biçimi, çevrimdışı kuyruk, PII yok).
+
+## N114 Sentry — kurulum tamam (18 Ara 18:00)
+- Kuruluş `dynastysiege` (AB), proje `javascript` (Error monitoring yalnız; replay/tracing kapalı). Kuruluş ayarları: Require Data Scrubber açık, Prevent Storing of IP Addresses açık, Default Scrubbers açık (kullanıcı onayladı).
+- DSN Codemagic'te `sentry` grubunda gizli `SENTRY_DSN` olarak eklendi; `codemagic.yaml` iki akışta `groups: - sentry` okuyor (yaml yerelde ayrıştırılamadı, ilk derlemede görülecek).
+- Açık: bir derleme sonrası uygulamadan test hatası göndermek → Sentry panosunda görünme doğrulaması (cihaz/TestFlight gerekir). Kaynak haritası gerekmiyor (kod küçültülmüyor).

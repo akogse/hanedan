@@ -3,6 +3,8 @@
 #         yuklenir. "Code signing identities" altinda iOS dagitim sertifikasi uretilir (Generate) ve com.dynastysiege
 #         App Store profili cekilir (Fetch profiles). Ortam degiskeni grubu gerekmez.
 #  - Android: Codemagic "Code signing identities > Android keystores" altinda "hanedan_keystore" adli anahtar
+#  - Hata raporlama (Sentry): DSN depoya YAZILMAZ. Codemagic > Environment variables: SENTRY_DSN (gizli), istege bagli SENTRY_ENV.
+#    araclar/www_hazirla.js bunlari index.html'e yazar; SENTRY_DSN bos ise raporlama sessizce kapali kalir.
 workflows:
   ios-testflight:
     name: iOS TestFlight
@@ -14,6 +16,8 @@ workflows:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.dynastysiege
+      groups:
+        - sentry
       vars:
         # AdMob uygulama kimligi: simdilik Google'in DENEME kimligi; yayindan once gercegiyle degistirilecek
         ADMOB_APP_ID: ca-app-pub-3940256099942544~1458002511
@@ -89,6 +93,12 @@ workflows:
           # App Store simgesinde saydamlik olamaz: JPEG'e gidip gelerek duzlestirilir
           sips -s format jpeg -s formatOptions best simge_1024.png --out /tmp/simge.jpg
           sips -s format png /tmp/simge.jpg --out ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
+      - name: Siyah acilis ekrani
+        script: |
+          # Capacitor'in varsayilan acilis gorseli yerine duz siyah: simgeden videoya kesintisiz
+          D=ios/App/App/Assets.xcassets/Splash.imageset
+          ls $D/*.png >/dev/null || exit 1
+          for F in $D/*.png; do cp araclar/siyah.png "$F"; done
       - name: Imzalama
         script: |
           xcode-project use-profiles
@@ -115,6 +125,8 @@ workflows:
     environment:
       android_signing:
         - hanedan_keystore
+      groups:
+        - sentry
       vars:
         ADMOB_APP_ID: ca-app-pub-3940256099942544~3347511713
       node: 22
@@ -131,6 +143,13 @@ workflows:
           sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
           # AdMob kimligi manifestte yoksa uygulama acilista kapanir
           sed -i "s#</application>#<meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB_APP_ID\"/></application>#" android/app/src/main/AndroidManifest.xml
+          # oyunun simgesi (yoksa Capacitor varsayilani kalir)
+          cp -r araclar/android_simge/. android/app/src/main/res/
+          grep -q "@mipmap/ic_launcher_foreground" android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml || exit 1
+          # acilis ekrani duz siyah (Android 12+ sistem acilisinda zemin siyah)
+          find android/app/src/main/res -name splash.png -exec cp araclar/siyah.png {} \;
+          sed -i 's#<style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">#&<item name="windowSplashScreenBackground">\#000000</item><item name="windowSplashScreenAnimatedIcon">@android:color/transparent</item>#' android/app/src/main/res/values/styles.xml
+          grep -q windowSplashScreenBackground android/app/src/main/res/values/styles.xml || exit 1
           sed -i "s/versionCode [0-9]*/versionCode $PROJECT_BUILD_NUMBER/; s/versionName \"[^\"]*\"/versionName \"1.0\"/" android/app/build.gradle
       - name: AAB ve imza
         script: |

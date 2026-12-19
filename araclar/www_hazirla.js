@@ -8,4 +8,14 @@ for (const a of al) {
   const k = path.join(kok, a);
   if (fs.existsSync(k)) fs.cpSync(k, path.join(hedef, a), { recursive: true });
 }
+// N113: hata raporlama DSN'si ve sürüm etiketi derleme ortamından gelir (kodda ve depoda yok). SENTRY_DSN boşsa raporlama kapalıdır.
+{
+  const f = path.join(hedef, "index.html"), g = (x) => JSON.stringify(String(process.env[x] || ""));
+  let t = fs.readFileSync(f, "utf8");
+  const eski = 'window.HK_ORTAM={dsn:"",env:"",build:""};';
+  if (!t.includes(eski)) throw new Error("HK_ORTAM yer tutucusu bulunamadı");
+  t = t.replace(eski, "window.HK_ORTAM={dsn:" + g("SENTRY_DSN") + ",env:" + g("SENTRY_ENV") + ",build:" + g("CM_BUILD_NUMBER") + "};");
+  fs.writeFileSync(f, t);
+  console.log("raporlama:", process.env.SENTRY_DSN ? "AÇIK" : "kapalı (SENTRY_DSN yok)");
+}
 console.log("www hazır");
