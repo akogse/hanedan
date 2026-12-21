@@ -18458,7 +18458,7 @@ class _s extends Phaser.Scene {
         sb.add([bim, yz, bz]);
       } else sb = F(this, BX, BY, 400, 110, m("map.play"), () => basla(), "red", { icon: "ikon_kilic", size: 38 });
       this.tweens.add({ targets: sb, scale: 1.035, duration: 900, yoyo: !0, repeat: -1, ease: "Sine.InOut", delay: 400 });
-      t.once("destroy", () => this.time.delayedCall(0, () => this.tweens.getTweens().forEach((tw) => tw.targets.some((x) => !x.scene) && tw.remove())));
+      t.once("destroy", () => this.time.delayedCall(0, () => this.tweens.getTweens().forEach((tw) => tw.targets?.some((x) => !x.scene) && tw.remove())));
       return (
         h(),
         t.add(sb),
