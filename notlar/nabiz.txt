@@ -35,3 +35,4 @@
 21.12 21:11 | PUSH N146(2) alti anim kusuru (goblin sefi gecisinde hafif cift goruntu, bak); KTX2 yeniden kodlaniyor. ONCE_SONRA ve KULLANICI GORSEL kollarda
 21.12 21:12 | ONCE_SONRA HAZIR: hata-duzeltme notlar/inceleme/once_sonra/ (45 ekran + liste.md; duzelmeyenler liste sonunda)
 21.12 21:17 | KULLANICI GORSEL HAZIR: hata-duzeltme notlar/inceleme/kullanici_gorsel/ (16 jpg). Not: kuzgun saldiri animasyonu oyunda hic oynamiyor olabilir (ucanlar kilitlenmiyor)
+21.12 21:18 | Gece dongusu: KTX2 yeniden kodlaniyor; kuzgun saldiri animasyonu inceleniyor
