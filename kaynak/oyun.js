@@ -17840,7 +17840,7 @@ class _s extends Phaser.Scene {
         PH = 920,
         t = this.add.container(T / 2, w / 2 + 30);
       (t.add(pe(this, 0, 0, PW, PH, m("secim.baslik"))), t.add(this.add.zone(0, 0, PW, PH).setInteractive()));
-      t.add(this.add.text(0, -PH / 2 + 116, m("secim.soru"), { ...z(30, "#f2ead6", "800"), align: "center" }).setOrigin(0.5));
+      t.add(this.add.text(0, -PH / 2 + 146, m("secim.soru"), { ...z(30, "#f2ead6", "800"), align: "center" }).setOrigin(0.5));
       let KW = 300,
         KH = (KW * 768) / 576;
       sec.forEach((h, i) => {
