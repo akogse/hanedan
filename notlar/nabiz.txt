@@ -18,3 +18,4 @@
 21.12 19:34 | PUSH N140 (1-8,12). Boss direnc turleri calisan secimi, bak: Sef fiziksel, Kurt buz, Yuzbasi zehir, Garrik ates, Iskar simsek, Kemik Kral zehir. PrivacyInfo adimi zaten hata-duzeltme'de (95fa829), ayrilmadi
 21.12 19:34 | ALDIM N141: gecis reklami kaldiriliyor (ayri kol)
 21.12 19:38 | ALDIM N142: N141 kolu bitince Kol C'de. Goz tur2 birlestirildi, tam TR/EN gecit kosuyor
+21.12 19:48 | Gece dongusu: tam TR/EN gecit ve N141 kolu suruyor; KTX2 kodlamasi GitHub'da (ktx-tetik)
