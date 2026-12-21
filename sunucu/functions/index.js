@@ -16,6 +16,7 @@ const lig = require("./servis/lig");
 const ittifak = require("./servis/ittifak");
 const sohbet = require("./servis/sohbet");
 const davet = require("./servis/davet");
+const dunya = require("./servis/dunya");
 
 initializeApp();
 setGlobalOptions({ region: "europe-west1", maxInstances: 10 });
@@ -59,6 +60,10 @@ exports.davetKodum = cagri(davet.kodum);
 exports.davetKullan = cagri(davet.davetKullan);
 exports.yayinciKullan = cagri(davet.yayinciKullan);
 exports.odulAl = cagri(davet.odulAl);
+exports.ligTablosu = cagri(dunya.ligTablosu);
+exports.siralamaTablosu = cagri(dunya.siralamaTablosu);
+exports.meclis = cagri(dunya.meclis);
+exports.meclisOdulu = cagri(dunya.meclisOdulu);
 
 const TZ = "Europe/Istanbul";
 // pazartesi 00:10: biten haftanın ligleri (tekrar çalışması güvenlidir)

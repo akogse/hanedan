@@ -48,6 +48,6 @@ service cloud.firestore {
     }
 
     match /raporlar/{rapor} { allow read: if moderator(); }
-    // denemeler, sayaçlar, davet/yayıncı kodları, ad kayıtları: istemciye tamamen kapalı
+    // denemeler, sayaçlar, davet/yayıncı kodları, ad kayıtları, golgeler: istemciye tamamen kapalı
   }
 }

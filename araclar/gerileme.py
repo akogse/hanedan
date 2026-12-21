@@ -233,6 +233,11 @@ def _():
     r = subprocess.run(['node', '--test', yol('araclar', 'gelir_testi.js')], capture_output=True, text=True, encoding='utf-8', errors='replace')
     return [] if r.returncode == 0 else ['node --test araclar/gelir_testi.js kırmızı']
 
+@kontrol('sahte_profil_yasagi', 'N144: sıralama/lig/ittifak/sohbet kaydı \'gercek\' bayrağı olmadan oyuncu gibi görünemez (birim testleri, sahte db)')
+def _():
+    r = subprocess.run(['node', '--test', yol('sunucu', 'test', 'dunya.test.js')], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return [] if r.returncode == 0 else ['node --test sunucu/test/dunya.test.js kırmızı']
+
 @kontrol('derleme_guncel', 'Birleştirmede index.html eski kalır: kaynaktaki düzeltme oyuna gitmez')
 def _():
     def izli(m):

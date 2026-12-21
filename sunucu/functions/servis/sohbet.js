@@ -25,7 +25,7 @@ async function gonder(db, uid, { metin, istekId } = {}, simdi) {
     const son = C.hizSinifi(h?.son, simdi);
     if (!son) throw sinir("yavas");
     tx.set(hizRef, { son });
-    tx.set(mRef, { uid, ad: k.ad, metin: d.metin, t: simdi, gizli: false, sikayet: 0 });
+    tx.set(mRef, { gercek: true, uid, ad: k.ad, metin: d.metin, t: simdi, gizli: false, sikayet: 0 });
     return { mesajId };
   });
 }

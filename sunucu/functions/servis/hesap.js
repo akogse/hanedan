@@ -4,6 +4,7 @@ const { gecersiz, kimlik } = require("../cekirdek/hata");
 const { adDenetle } = require("../cekirdek/sohbet");
 const K = require("../cekirdek/kayit");
 const ittifak = require("./ittifak");
+const { ayrilmisAd } = require("../cekirdek/dunya");
 
 // İlk girişte ve ad / koşul değişiminde. Tekrar çağrılması güvenlidir.
 async function profil(db, uid, { ad, kosulKabul } = {}, simdi) {
@@ -12,6 +13,7 @@ async function profil(db, uid, { ad, kosulKabul } = {}, simdi) {
   if (ad !== undefined) {
     const d = adDenetle(ad);
     if (d.neden) throw gecersiz(d.neden);
+    if (ayrilmisAd(d.ad)) throw gecersiz("uygunsuz");
     temiz = d.ad;
   }
   const ref = db.doc("kullanicilar/" + uid);
@@ -57,6 +59,7 @@ async function hesapSil(db, uid, simdi) {
   await topluSil(await benim("oyuncular")); // sıralamalar
   await topluSil(await benim("lig_uyeleri"));
   await topluSil(await benim("lig_uyelikleri"));
+  await topluSil((await db.collection("golgeler").where("kaynakUid", "==", uid).get()).docs); // gruplardaki gölge satırlarında kimlik yoktur
   await topluSil(await benim("mesajlar"));
   // boss belgelerinde uid anahtarı kalmasın (vuruş kayıtları hangi haftalara katıldığını söyler)
   const denemeler = await benim("denemeler");

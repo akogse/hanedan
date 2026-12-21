@@ -1,6 +1,8 @@
 // Davet kodu (iki tarafa ödül) ve yayıncı kodu (oyuncuya küçük ödül; yayıncı sayacı).
+// Gelenin ödülü hemen; davet edeninki ve yayıncının "etkin" sayısı gelen ilk gerçek savaşını oynayınca.
 const { oku, kullanici } = require("./ortak");
-const { olmaz, yok, gecersiz } = require("../cekirdek/hata");
+const { olmaz, yok, gecersiz, sinir } = require("../cekirdek/hata");
+const Z = require("../cekirdek/zaman");
 const D = require("../cekirdek/davet");
 
 async function kodum(db, uid, _, simdi, rastgele = Math.random) {
@@ -19,9 +21,39 @@ async function kodum(db, uid, _, simdi, rastgele = Math.random) {
   throw olmaz("kod");
 }
 
+// Doğru ya da yanlış her kod denemesi sayılır (ayrı transaction: hata sayacı geri almaz).
+async function denemeSay(db, uid, simdi) {
+  const ref = db.doc("kullanicilar/" + uid + "/sayaclar/kod"), gun = Z.gunNo(simdi);
+  await db.runTransaction(async (tx) => {
+    await kullanici(tx, db, uid);
+    const s = await oku(tx, ref), n = s?.gun === gun ? s.n : 0;
+    if (n >= D.KOD_DENEME_GUNLUK) throw sinir("kod_deneme");
+    tx.set(ref, { gun, n: n + 1 });
+  });
+}
+
+// denemeBitir'in transaction'ı içinde: okumaları yapar, yazmaları yapan işlevi döndürür.
+async function ilkSavas(tx, db, uid, k, ozet, simdi) {
+  const yaz = [], ben = db.doc("kullanicilar/" + uid);
+  if (ozet.dalga >= D.ETKIN_DALGA) {
+    if (k.davetSira && !k.davetOdendi) {
+      const davetci = await oku(tx, db.doc("kullanicilar/" + k.davetEden)); // hesabını silmiş olabilir
+      if (davetci) yaz.push(() => tx.set(db.doc("kullanicilar/" + k.davetEden + "/oduller/davet_" + k.davetSira), { ...D.ODUL_DAVET_EDEN, t: simdi, alindi: false }));
+      yaz.push(() => tx.update(ben, { davetOdendi: true }));
+    }
+    if (k.yayinciKodu && !k.yayinciSayildi) {
+      const ref = db.doc("yayinci_kodlari/" + k.yayinciKodu), y = await oku(tx, ref);
+      if (y) yaz.push(() => tx.update(ref, { etkin: (y.etkin || 0) + 1 }));
+      yaz.push(() => tx.update(ben, { yayinciSayildi: true }));
+    }
+  }
+  return () => yaz.forEach((f) => f());
+}
+
 async function davetKullan(db, uid, { kod } = {}, simdi) {
   const k_ = D.kodDuzle(kod);
   if (!k_) throw gecersiz("kod");
+  await denemeSay(db, uid, simdi);
   return db.runTransaction(async (tx) => {
     const kullanan = await kullanici(tx, db, uid), x = await oku(tx, db.doc("davet_kodlari/" + k_));
     if (!x) throw yok("kod");
@@ -29,24 +61,25 @@ async function davetKullan(db, uid, { kod } = {}, simdi) {
     const davetci = await kullanici(tx, db, x.uid);
     const neden = D.davetUygun({ kullanan, kodSahibi: x.uid, davetci, simdi });
     if (neden) throw olmaz(neden);
-    tx.update(db.doc("kullanicilar/" + uid), { davetEden: x.uid });
+    tx.update(db.doc("kullanicilar/" + uid), { davetEden: x.uid, davetSira: (davetci.davetSayisi || 0) + 1 });
     tx.update(db.doc("kullanicilar/" + x.uid), { davetSayisi: (davetci.davetSayisi || 0) + 1 });
     tx.set(db.doc("kullanicilar/" + uid + "/oduller/davet"), { ...D.ODUL_GELEN, t: simdi, alindi: false });
-    tx.set(db.doc("kullanicilar/" + x.uid + "/oduller/davet_" + ((davetci.davetSayisi || 0) + 1)), { ...D.ODUL_DAVET_EDEN, t: simdi, alindi: false });
     return { odul: D.ODUL_GELEN };
   });
 }
 
-// yayinci_kodlari/{KOD} konsoldan/yönetim betiğinden açılır: {yayinciId, aktif, sayi}
+// yayinci_kodlari/{KOD} konsoldan/yönetim betiğinden açılır: {yayinciId, aktif, sayi, tavan?, son?}; "etkin" alanını sunucu tutar
 async function yayinciKullan(db, uid, { kod } = {}, simdi) {
   const k_ = D.kodDuzle(kod);
   if (!k_) throw gecersiz("kod");
+  await denemeSay(db, uid, simdi);
   const ref = db.doc("yayinci_kodlari/" + k_);
   return db.runTransaction(async (tx) => {
     const k = await kullanici(tx, db, uid), y = await oku(tx, ref);
     if (k.yayinciKodu === k_) return { odul: D.ODUL_YAYINCI };
-    if (!y?.aktif) throw yok("kod");
     if (k.yayinciKodu) throw olmaz("zaten_kullandi");
+    const neden = D.yayinciUygun(y, Z.gunTarih(simdi));
+    if (neden) throw neden === "kod" ? yok("kod") : olmaz(neden);
     tx.update(db.doc("kullanicilar/" + uid), { yayinciKodu: k_ });
     tx.update(ref, { sayi: (y.sayi || 0) + 1 });
     tx.set(db.doc("kullanicilar/" + uid + "/oduller/yayinci"), { ...D.ODUL_YAYINCI, t: simdi, alindi: false });
@@ -66,4 +99,4 @@ async function odulAl(db, uid, { odulId, istekId } = {}) {
     return { ...o, alindi: true };
   });
 }
-module.exports = { kodum, davetKullan, yayinciKullan, odulAl };
+module.exports = { kodum, davetKullan, yayinciKullan, odulAl, ilkSavas };

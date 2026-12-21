@@ -214,3 +214,4 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `t3b_mini_plaka` | Mini oyun yazıları plakasız, yönergesiz | statik |
 | `t3b_yildiz_nedeni` | Boş yıldız yuvasının nedeni yazmıyordu | statik |
 | `t3b_zirh_onerisi` | Zırh önerisinde Balista yoktu | statik |
+| `sahte_profil_yasagi` | N144: gerçek oyuncu gibi görünen sahte sıralama / lig / ittifak kaydı | statik |
