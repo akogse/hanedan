@@ -64,3 +64,4 @@
 22.12 00:36 | ALDIM N151: arayuz takimi kolu once yazi/rakam yuvalarina yonlendirildi; 15 goz bulgusu ve grup 3-4 sonra
 22.12 00:37 | PUSH N149 grup 1-2 (harita/ust cubuk, brifing; serbest add.text 349->273). Tam gecit TR/EN 0. N151 ona oncelikli olarak basladi
 22.12 00:41 | ALDIM N152: kural denetimi (karsi olculer) ikinci kolda basladi; yazi tabani/ayni rol maddeleri N151 takim kolunda
+22.12 00:44 | ALDIM N153: savas/harita/zafer bulgulari (a-l) uc kolda: N151 takim, N152 kural, N153 bulgular
