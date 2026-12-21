@@ -2,3 +2,4 @@
 21.12 17:17 | ALDIM N130-N134; N130-B yuvalar.json + gecit kurali calisiyor, 89 yuva bulgusu ayiklaniyor
 21.12 17:22 | ALDIM N135 (sirada, yol haritasi 3. adim). N130-A bitti (95 kontrol), N130-B: 4 gercek yuva kusuru duzeltildi, gecit kosuyor
 21.12 17:28 | N130-A+B birlestirildi; TR/EN tam gecit kosuyor, sonra bagimsiz goz (N131) ve push
+21.12 17:28 | Gece dongusu: yeni N yok (son N135, sirada). Tam gecit kosuyor; N131(1) testsiz kurallar alt ajanda; bagimsiz goz ekran bekliyor
