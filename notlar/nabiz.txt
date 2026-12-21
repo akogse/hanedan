@@ -7,3 +7,4 @@
 21.12 11:21 | bitti: T23, T24, T28 taramasi + Paket 10 listesi buyudu | sirada: T3 hareket, T13 ekran oranlari
 21.12 11:23 | bitti: dort kahraman zafer sayfasi bozuk, Paket 10 34 satir | sirada: dort ekran orani olcumu bitince GORSEL TARAMA BITTI
 21.12 11:30 | N121/N122 okundu: cam gorsellere isleniyor, kap listesi olcumle cikariliyor
+21.12 11:40 | N121/N122: cam 30 lacivert plakaya islendi, cam oturmasi denetimi temiz; tam gecit kosuyor
