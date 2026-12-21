@@ -499,6 +499,20 @@ var zt = {
     kimlik_metin_plakasi: "assets/kimlik_metin_plakasi.webp",
     bildirim_muhru: "assets/bildirim_muhru.webp",
     ogretici_iz: "assets/ogretici_iz.webp",
+    ikon_ok_sol: "assets/ikon_ok_sol.webp",
+    ikon_ok_sag: "assets/ikon_ok_sag.webp",
+    ikon_soru: "assets/ikon_soru.webp",
+    ikon_hilal_kizil: "assets/ikon_hilal_kizil.webp",
+    ikon_hazine_kucuk: "assets/ikon_hazine_kucuk.webp",
+    nokta_dolu: "assets/nokta_dolu.webp",
+    nokta_bos: "assets/nokta_bos.webp",
+    muhur_bos: "assets/muhur_bos.webp",
+    alindi_muhru: "assets/alindi_muhru.webp",
+    yetenek_dugum_bos: "assets/yetenek_dugum_bos.webp",
+    yetenek_dugum_siradaki: "assets/yetenek_dugum_siradaki.webp",
+    yetenek_dugum_dolu: "assets/yetenek_dugum_dolu.webp",
+    yetenek_bag_bos: "assets/yetenek_bag_bos.webp",
+    yetenek_bag_dolu: "assets/yetenek_bag_dolu.webp",
     bilgi_balonu: "assets/bilgi_balonu.webp",
     rozet_zemin_kirmizi: "assets/rozet_zemin_kirmizi.webp",
     agac_ad_plakasi: "assets/agac_ad_plakasi.webp",
@@ -4491,6 +4505,7 @@ function unvanNo(g) {
 }
 // "alındı / tamam" mührü: lacivert zemin, altın halka ve altın işaret (yeşil onay işaretinin yerine)
 function muhur(sc, x, y, r = 30) {
+  if (M("alindi_muhru")) return sc.add.container(x, y, [wt(sc.add.image(0, 0, "alindi_muhru"), r * 2.3)]);
   let c = sc.add.container(x, y),
     g = sc.add.graphics();
   (g.fillStyle(0, 0.45), g.fillCircle(2, 3, r), g.fillStyle(1250856, 1), g.fillCircle(0, 0, r), g.lineStyle(Math.max(2, r * 0.12), 14200904, 1), g.strokeCircle(0, 0, r), g.lineStyle(1, 16771530, 0.6), g.strokeCircle(0, 0, r * 0.8));
@@ -4727,13 +4742,13 @@ var $t = {
   "branch.guards": "Muhafızlar",
   "branch.guards.desc": "3 zırhlı şövalye: çok yüksek can ve %50 zırh. Yolu uzun süre tutar.",
   "branch.berserkers": "Berserkler",
-  "branch.berserkers.desc": "3 öfkeli savaşçı: yüksek hasar, hızlı vuruş, çabuk geri gelir.",
+  "branch.berserkers.desc": "4 öfkeli savaşçı: yüksek hasar, hızlı vuruş, çabuk geri gelir.",
   "branch.hellCatapult": "Cehennem Mancınığı",
   "branch.hellCatapult.desc": "Çok uzak menzil, dev ateş topu: geniş alan hasarı ve güçlü yanma.",
   "branch.flameBreath": "Alev Nefesi",
   "branch.flameBreath.desc": "Kısa menzilde durmadan alev püskürtür; önündeki herkesi yakar.",
   "branch.iceSeal": "Buz Mührü",
-  "branch.iceSeal.desc": "Aynı düşmana 4. isabette onu 2 sn dondurur (bosslar kısa süre). Güçlü yavaşlatma.",
+  "branch.iceSeal.desc": "Aynı düşmana 3. isabette onu 2 sn dondurur (bosslar kısa süre). Güçlü yavaşlatma.",
   "branch.blizzard": "Kar Fırtınası",
   "branch.blizzard.desc": "Her atış geniş bir alandaki tüm düşmanları yavaşlatır ve hasar verir.",
   "branch.piercingSpear": "Delici Mızrak",
@@ -4757,9 +4772,9 @@ var $t = {
   "branch.acid": "Asit",
   "branch.acid.desc": "Yüksek isabet hasarı; zırhı 7 sn boyunca yarıya indirir.",
   "branch.warRune": "Savaş Rünü",
-  "branch.warRune.desc": "Menzildeki kulelerin hasarı +%45.",
+  "branch.warRune.desc": "Menzildeki atış kulelerinin hasarı +%45.",
   "branch.quakeRune": "Sarsıntı Rünü",
-  "branch.quakeRune.desc": "Kulelere +%30 hasar; her 4 sn'de yeri sarsar: hasar ve yavaşlatma.",
+  "branch.quakeRune.desc": "Atış kulelerine +%30 hasar; her 4 sn'de yeri sarsar: hasar ve yavaşlatma.",
   "enemy.goblin": "Goblin Piyade",
   "enemy.goblin.desc": "Temel düşman, kalabalık gelir. Alan hasarı (Ejder Ocağı) sürüleri temizler.",
   "enemy.wolf": "Kurt",
@@ -4870,9 +4885,9 @@ var $t = {
   "gan.giyen": "{ad} giyiyor",
   "gan.yuvaBos": "Boş",
   "guc.k.ganimet": "Ganimetler",
-  "hero.thorgar.passive": "Demirci: Balista ve Rün Taşı %20 daha güçlü, kuleler %10 ucuz. Büyüye dirençlilere karşı.",
+  "hero.thorgar.passive": "Demirci: Balista ve Rün Taşı %20 daha güçlü, kule kurma ve yükseltme %10 ucuz. Büyüye dirençlilere karşı.",
   "hero.thorgar.passiveK": "Demirci · büyüye dirençlilere karşı",
-  "hero.thorgar.passiveS": "Demirci: Balista ve Rün %20 güçlü, kuleler %10 ucuz.",
+  "hero.thorgar.passiveS": "Demirci: Balista ve Rün %20 güçlü, kurma ve yükseltme %10 ucuz.",
   "kat.kilit": "{n}. bölümde katılır",
   "kat.ust": "Saflarına katıldı",
   "kat.dugme": "Hoş geldin",
@@ -4922,7 +4937,7 @@ var $t = {
   "hud.info": "Bilgi",
   "hud.rally": "Bayrak",
   "hud.maxLevel": "En üst seviye",
-  "hud.branchLocked": "4. seviye dalları 5. bölümde açılır",
+  "hud.branchLocked": "4. seviye dalları 14. bölümde açılır",
   "hud.branch": "Uzmanlık dalı",
   "hud.goldShort": "altın",
   "tut.branch": "3. seviye kule uzmanlaşabilir: kuleye dokun, bir dal seç.",
@@ -4996,7 +5011,7 @@ var $t = {
   "hy.2.post.1": "Kurtlar köye kendiliğinden inmez. Biri onları buraya sürdü, tıpkı goblinleri sürdüğü gibi.",
   "hy.3.pre.0": "İki duman birden yükseliyor: karakoldan ve değirmenden. Aynı saatte, aynı anda.",
   "hy.3.pre.1": "İkisine birden yetişemeyiz. {yer} bizim. Öbürü şafağa kadar dayanmak zorunda.",
-  "hy.3.pre.2": "Ayaz Kulesi'ni Ejder Ocağı'nın yanına kur. Donmuş düşmana değen ateş iki kat yakar.",
+  "hy.3.pre.2": "Ayaz Kulesi'ni Ejder Ocağı'nın yanına kur. Yanan düşmana buz değerse buhar yükselir, yakındakileri de yavaşlatır.",
   "hy.3.post.0": "{yer} ayakta. Ama öbür yerden artık duman yükselmiyor.",
   "hy.3.post.1": "Kuzgunum döndü. Öbür yer düştü; bir goblin şefi kendini oranın efendisi ilan etmiş.",
   "hy.4.pre.0": "Savunamadığımız yer düştü, {hitap}. {yer} artık goblin şefinin elinde.",
@@ -5214,7 +5229,7 @@ var $t = {
   "taktik.boss": "Komutan kaleye ulaştı. Büyüyü onun gelişine sakla, son kıvrımdaki kuleleri yükselt.",
   "taktik.ucan": "Uçanlar askerlerin üstünden geçer. Gökyüzünü okçular ve kartallar tutar.",
   "taktik.durmaz": "Askerler onları durduramaz. Kuleleri kapıya giden son yola yığ.",
-  "taktik.zirh": "Zırh oku da balista mızrağını da yutuyor. Büyü kuleleri zırhı deler.",
+  "taktik.zirh": "Zırh okları yutuyor. Balista ve büyü kuleleri zırhı deler.",
   "taktik.buyu": "Büyü onlara zor işliyor. Askerler ve balista daha iyi iş görür.",
   "taktik.hizli": "Hızlılar kulelerin önünden kayıp gidiyor. Ayaz Kulesi ile yavaşlat, yolun başında yakala.",
   "gel.dugme": "Geliştir",
@@ -5226,7 +5241,7 @@ var $t = {
   "gel.y5": "üstün büyü açıldı",
   "gel.yildizTam": "5 yıldız",
   "gel.yAlt": "Yıldız: +%8 güç, can\n3 yıldız: güçlü büyü\n5 yıldız: üstün büyü",
-  "gel.y3d": "3 yıldız · büyüler +%25\n5 yıldız · üstün büyü",
+  "gel.y3d": "3 yıldız · büyü hasarı ve dayanımı +%25\n5 yıldız · üstün büyü",
   "gel.y5d": "5 yıldız: üstün büyü açık.",
   "gel.agac": "Yetenek Ağacı",
   "gel.puan": "Puan: {n}",
@@ -5252,6 +5267,9 @@ var $t = {
   "run.zehir.d": "%{p} çift vuruş",
   "run.kalkan.d": "can +%{p}",
   "run.altin.d": "altın +%{p}",
+  "run.etkisiz": "Bu kulede etkisiz",
+  "run.yalnizMuhafiz": "Yalnız Hazine Muhafızında",
+  "run.yalnizSarsinti": "Yalnız Sarsıntı Rününde",
   "run.bos": "Boş yuva\nDokun, rün tak",
   "run.birles": "Birleştir",
   "run.adet": "Kesede {n}",
@@ -5358,7 +5376,7 @@ var $t = {
   "hava.firtina": "Fırtına",
   "hava.gece.d": "Gece: menzil %10 kısa, Ateş kulesi aydınlatır",
   "hava.kis.d": "Kış: düşman %10 yavaş, Ateş %10 zayıf",
-  "hava.firtina.d": "Fırtına: düşman ıslak, Fırtına kulesi %15 güçlü",
+  "hava.firtina.d": "Fırtına: düşman ıslak, Fırtına kulesi %15 güçlü, Ateş %10 zayıf",
   "uyari.zirhli": "Zırhlı yürüyüş",
   "uyari.zirhli.d": "Kalkanlılar ve zırhlılar birlikte geliyor. Balista ve büyü gerekecek.",
   "uyari.kuzgun": "Kuzgun sürüsü",
@@ -5454,8 +5472,8 @@ var $t = {
   "yuk.harita": "Harita",
   "yuk.ip.0": "Uçanlar askerlerin üstünden geçer. Gözcü, Ayaz, Fırtına ve Kartal vurur; Ejder Ocağı ve Balista vuramaz.",
   "yuk.ip.1": "Zırhlı düşmana Balista ile Simyacı: Balista zırhı deler, Simyacı zırhı eritir.",
-  "yuk.ip.2": "3. seviyeye çıkan kule uzmanlaşabilir: kuleye dokun, bir dal seç.",
-  "yuk.ip.3": "Yan yana iki 3. seviye element kulesi füzyonla tek, güçlü bir kuleye dönüşür.",
+  "yuk.ip.2": "14. bölümden itibaren 3. seviye kule uzmanlaşabilir: kuleye dokun, bir dal seç.",
+  "yuk.ip.3": "17. bölümden itibaren yan yana iki 3. seviye element kulesi füzyonla tek, güçlü bir kuleye dönüşür.",
   "yuk.ip.4": "Krallık Madeni dalga sürerken altın üretir: ne kadar erken kurarsan o kadar kazanırsın.",
   "yuk.ip.5": "Ejder Ocağı yakar: yanan düşman yürürken erir.",
   "yuk.ip.6": "Kışlaya dokun ve bayrakla askerlerini yolun dar yerine diz.",
@@ -5502,7 +5520,7 @@ var $t = {
   "daily.odul": "40 hazine · {e} elmas",
   "etk.sekme.sefer": "Seferler",
   "etk.sekme.mini": "Talimler",
-  "etk.alt.sefer": "Gerçek savaşlar, herkes için eşit şartlarda.",
+  "etk.alt.sefer": "Gerçek savaşlar: rün, yıldız, yetenek ve emanetler kapalı.",
   "etk.basla": "Başla",
   "etk.kilit": "Kilitli",
   "sure.sa": "{s} sa {d} dk",
@@ -5599,7 +5617,7 @@ var $t = {
   "rh.sandik": "Haberci Sandığı açıldı: haberciyi dinlersen içinden elmas çıkar. Her gün yeniden dolar.",
   "rh.vaka": "Zaferini Vakayiname'ye yazdım; dilediğinde oku.",
   "rh.z1.1": "Her yıldız bir Taç Puanı. Taç Ağacı'nda o puanlarla kulelerine kalıcı güç dökerim. Beğenmezsen puanı geri alır, başka yere harcarsın.",
-  "rh.z1.2": "Kuzgunlarım her şafak yeni bir tehdit getirecek. Günlük Meydan Okuma: her gün başka bir bölüm, başka bir kural. Seriyi bozmazsan ödül büyür.",
+  "rh.z1.2": "Kuzgunlarım her şafak yeni bir tehdit getirecek. Günlük Meydan Okuma: her gün başka bir bölüm, başka bir kural. Seriyi yedi gün sürdürürsen Sönmeyen Ateş başarımı senin.",
   "rh.z1.3": "Ama önce köy. Kurtlar değirmene dadandı; sıradaki mühür sizi bekliyor.",
   "rh.z2.0": "Büyük düşmanlar düşerken ardında emanet bırakır. Şan Salonu'nda onları kuşanır, başarımlarını ve rozetlerini görürsün.",
   "rh.z2.1": "Biz dördümüz krallığın konseyiyiz. Savaştıkça deneyim kazanır, güçleniriz. Kahraman salonunda bizi tanıyın; her savaştan önce yanınıza başka birini alabilirsiniz.",
@@ -5640,7 +5658,7 @@ var $t = {
   "branch.fz_curuk": "Çürük Buz",
   "branch.fz_curuk.desc": "Donmuş zehir zırhı çürütür, düşmanları yavaşlatır ve uzun süre zehirler.",
   "branch.fz_asit": "Asit Fırtınası",
-  "branch.fz_asit.desc": "Asit yağmuru ıslatır ve zehirler; ardından yeşil şimşek zehirlilerin arasında sıçrar.",
+  "branch.fz_asit.desc": "Asit yağmuru ıslatır ve zehirler; ardından yeşil şimşek yakındaki düşmanlara sıçrar.",
   "branch.fz_buhar2": "Büyük Buhar Kazanı",
   "branch.fz_buhar2.desc": "Daha geniş ateş, daha yoğun buhar, daha uzun yavaşlatma.",
   "branch.fz_simsek2": "Cehennem Fırtınası",
@@ -5652,7 +5670,7 @@ var $t = {
   "branch.fz_curuk2": "Kara Buz",
   "branch.fz_curuk2.desc": "Zırhı daha uzun süre çürütür, zehri ağırlaştırır.",
   "branch.fz_asit2": "Asit Tufanı",
-  "branch.fz_asit2.desc": "Şimşek altı zehirli düşmana sıçrar.",
+  "branch.fz_asit2.desc": "Şimşek altı düşmana kadar sıçrar.",
   "hud.fusion": "Füzyon",
   "endless.r1": "Dalgalar bitmez; her dalga bir öncekinden güçlü.",
   "endless.r2": "Her 5 dalgada bir komutan saldırır.",
@@ -6074,13 +6092,13 @@ var Ls = {
   "branch.guards": "Guardians",
   "branch.guards.desc": "3 armored knights: very high health and 50% armor. Holds the road for a long time.",
   "branch.berserkers": "Berserkers",
-  "branch.berserkers.desc": "3 furious fighters: high damage, fast strikes, quick respawn.",
+  "branch.berserkers.desc": "4 furious fighters: high damage, fast strikes, quick respawn.",
   "branch.hellCatapult": "Hell Catapult",
   "branch.hellCatapult.desc": "Very long range, huge fireballs: wide area damage and strong burning.",
   "branch.flameBreath": "Flame Breath",
   "branch.flameBreath.desc": "A constant short-range stream of fire that burns everyone in front of it.",
   "branch.iceSeal": "Ice Seal",
-  "branch.iceSeal.desc": "The 4th hit on the same enemy freezes it for 2 s (bosses briefly). Strong slow.",
+  "branch.iceSeal.desc": "The 3rd hit on the same enemy freezes it for 2 s (bosses briefly). Strong slow.",
   "branch.blizzard": "Blizzard",
   "branch.blizzard.desc": "Every shot slows and damages all enemies in a wide area.",
   "branch.piercingSpear": "Piercing Spear",
@@ -6104,9 +6122,9 @@ var Ls = {
   "branch.acid": "Acid",
   "branch.acid.desc": "High impact damage; halves armor for 7 s.",
   "branch.warRune": "War Rune",
-  "branch.warRune.desc": "Towers in range deal +45% damage.",
+  "branch.warRune.desc": "Shooting towers in range deal +45% damage.",
   "branch.quakeRune": "Quake Rune",
-  "branch.quakeRune.desc": "Towers get +30% damage; every 4 s the ground shakes: damage and slow.",
+  "branch.quakeRune.desc": "Shooting towers get +30% damage; every 4 s the ground shakes: damage and slow.",
   "enemy.goblin": "Goblin Spearman",
   "enemy.goblin.desc": "Basic foe that comes in crowds. Area damage (Dragon Forge) clears swarms.",
   "enemy.wolf": "Wolf",
@@ -6217,9 +6235,9 @@ var Ls = {
   "gan.giyen": "Worn by {ad}",
   "gan.yuvaBos": "Empty",
   "guc.k.ganimet": "Loot",
-  "hero.thorgar.passive": "Smith: Ballista and Rune Stone are 20% stronger; towers cost 10% less. Against magic resistance.",
+  "hero.thorgar.passive": "Smith: Ballista and Rune Stone are 20% stronger; building and upgrading towers costs 10% less. Against magic resistance.",
   "hero.thorgar.passiveK": "Smith · against magic resistance",
-  "hero.thorgar.passiveS": "Smith: Ballista and Rune 20% stronger, towers 10% cheaper.",
+  "hero.thorgar.passiveS": "Smith: Ballista and Rune 20% stronger, build and upgrade 10% cheaper.",
   "kat.kilit": "Joins at stage {n}",
   "kat.ust": "Joins your banner",
   "kat.dugme": "Welcome",
@@ -6269,7 +6287,7 @@ var Ls = {
   "hud.info": "Info",
   "hud.rally": "Flag",
   "hud.maxLevel": "Max level",
-  "hud.branchLocked": "Level 4 branches unlock at stage 5",
+  "hud.branchLocked": "Level 4 branches unlock at stage 14",
   "hud.branch": "Specialization",
   "hud.goldShort": "gold",
   "tut.branch": "A level 3 tower can specialise: tap it and pick a branch.",
@@ -6343,7 +6361,7 @@ var Ls = {
   "hy.2.post.1": "Wolves don't come down to a village on their own. Someone drove them here, just as they drove the goblins.",
   "hy.3.pre.0": "Two columns of smoke at once: the outpost and the mill. Same hour, same moment.",
   "hy.3.pre.1": "We cannot reach both. {yer} is ours. The other must hold until dawn.",
-  "hy.3.pre.2": "Build the Frost Tower beside the Dragon Forge. Fire that touches a frozen enemy burns twice as hard.",
+  "hy.3.pre.2": "Build the Frost Tower beside the Dragon Forge. When ice strikes a burning foe, steam rises and slows those around it.",
   "hy.3.post.0": "{yer} still stands. But no smoke rises from the other place anymore.",
   "hy.3.post.1": "My raven is back. The other place has fallen; a goblin chief has named himself its master.",
   "hy.4.pre.0": "The place we could not defend has fallen, {hitap}. {yer} is in the goblin chief's hands now.",
@@ -6561,7 +6579,7 @@ var Ls = {
   "taktik.boss": "The commander reached the castle. Save your spell for his arrival and upgrade the towers at the last bend.",
   "taktik.ucan": "Flyers pass over soldiers. Archers and eagles hold the sky.",
   "taktik.durmaz": "Soldiers can't stop them. Stack towers along the last road to the gate.",
-  "taktik.zirh": "Armor swallows arrows and ballista bolts alike. Magic towers pierce it.",
+  "taktik.zirh": "Armor swallows arrows. Ballistas and magic towers pierce it.",
   "taktik.buyu": "Magic barely touches them. Soldiers and ballistas do better work.",
   "taktik.hizli": "The fast ones slip past your towers. Slow them with the Frost Tower and catch them early.",
   "gel.dugme": "Develop",
@@ -6573,7 +6591,7 @@ var Ls = {
   "gel.y5": "ultimate spell unlocked",
   "gel.yildizTam": "5 stars",
   "gel.yAlt": "Star: +8% life, power\n3 stars: more power\n5 stars: ultimate",
-  "gel.y3d": "3 stars · spells +25%\n5 stars · ultimate spell",
+  "gel.y3d": "3 stars · spell damage and toughness +25%\n5 stars · ultimate spell",
   "gel.y5d": "5 stars: ultimate spell unlocked.",
   "gel.agac": "Skill Tree",
   "gel.puan": "Points: {n}",
@@ -6599,6 +6617,9 @@ var Ls = {
   "run.zehir.d": "{p}% double hit",
   "run.kalkan.d": "life +{p}%",
   "run.altin.d": "gold +{p}%",
+  "run.etkisiz": "No effect on this tower",
+  "run.yalnizMuhafiz": "Treasure Guard only",
+  "run.yalnizSarsinti": "Quake Rune only",
   "run.bos": "Empty slot\nTap to set a rune",
   "run.birles": "Merge",
   "run.adet": "{n} in pouch",
@@ -6705,7 +6726,7 @@ var Ls = {
   "hava.firtina": "Storm",
   "hava.gece.d": "Night: range 10% shorter, Fire towers light it up",
   "hava.kis.d": "Winter: enemies 10% slower, Fire 10% weaker",
-  "hava.firtina.d": "Storm: enemies wet, Storm tower 15% stronger",
+  "hava.firtina.d": "Storm: enemies wet, Storm tower 15% stronger, Fire 10% weaker",
   "uyari.zirhli": "Armored march",
   "uyari.zirhli.d": "Shields and plate together. You will need ballistae and magic.",
   "uyari.kuzgun": "Raven swarm",
@@ -6801,8 +6822,8 @@ var Ls = {
   "yuk.harita": "Map",
   "yuk.ip.0": "Flyers pass over soldiers. Watch, Frost, Storm and Eagle towers hit them; the Dragon Forge and Ballista cannot.",
   "yuk.ip.1": "Against armour, use the Ballista and the Alchemist: one pierces armour, the other melts it.",
-  "yuk.ip.2": "A level 3 tower can specialise: tap it and pick a branch.",
-  "yuk.ip.3": "Two nearby level 3 element towers can fuse into one powerful tower.",
+  "yuk.ip.2": "From stage 14, a level 3 tower can specialise: tap it and pick a branch.",
+  "yuk.ip.3": "From stage 17, two nearby level 3 element towers can fuse into one powerful tower.",
   "yuk.ip.4": "The Royal Mine earns gold during waves: the earlier you build it, the more it pays.",
   "yuk.ip.5": "The Dragon Forge burns: burning foes melt as they walk.",
   "yuk.ip.6": "Tap a Barracks and use the flag to hold your soldiers at a narrow point.",
@@ -6849,7 +6870,7 @@ var Ls = {
   "daily.odul": "40 treasure · {e} diamonds",
   "etk.sekme.sefer": "Expeditions",
   "etk.sekme.mini": "Drills",
-  "etk.alt.sefer": "Real battles, on equal terms for everyone.",
+  "etk.alt.sefer": "Real battles: runes, stars, skills and relics are off.",
   "etk.basla": "Start",
   "etk.kilit": "Locked",
   "sure.sa": "{s}h {d}m",
@@ -6946,7 +6967,7 @@ var Ls = {
   "rh.sandik": "The Herald's Chest is open: hear the herald out and there are diamonds inside. It refills every day.",
   "rh.vaka": "I have written your victory into the Chronicle; read it whenever you wish.",
   "rh.z1.1": "Every star is a Crown Point. In the Crown Tree I forge them into lasting power for your towers. Don't like it? Take the point back and spend it elsewhere.",
-  "rh.z1.2": "My ravens will bring a new threat every dawn. The Daily Challenge: a different stage and a different rule each day. Keep the streak and the reward grows.",
+  "rh.z1.2": "My ravens will bring a new threat every dawn. The Daily Challenge: a different stage and a different rule each day. Keep the streak for seven days and the Undying Flame feat is yours.",
   "rh.z1.3": "But first, the village. Wolves are prowling the mill; the next seal awaits you.",
   "rh.z2.0": "Great foes leave relics behind when they fall. In the Hall of Glory you equip them and see your achievements and badges.",
   "rh.z2.1": "The four of us are the kingdom's council. We grow stronger with every battle. Meet us in the Hero hall; before each battle you may bring a different one of us.",
@@ -6987,7 +7008,7 @@ var Ls = {
   "branch.fz_curuk": "Rotting Ice",
   "branch.fz_curuk.desc": "Frozen poison rots armor, slows enemies and poisons them for a long time.",
   "branch.fz_asit": "Acid Storm",
-  "branch.fz_asit.desc": "Acid rain soaks and poisons, then green lightning leaps between the poisoned.",
+  "branch.fz_asit.desc": "Acid rain soaks and poisons, then green lightning leaps between nearby enemies.",
   "branch.fz_buhar2": "Great Steam Cauldron",
   "branch.fz_buhar2.desc": "Wider fire, thicker steam, longer slow.",
   "branch.fz_simsek2": "Hellstorm",
@@ -6999,7 +7020,7 @@ var Ls = {
   "branch.fz_curuk2": "Black Ice",
   "branch.fz_curuk2.desc": "Rots armor longer, poison grows heavier.",
   "branch.fz_asit2": "Acid Deluge",
-  "branch.fz_asit2.desc": "Lightning leaps between six poisoned foes.",
+  "branch.fz_asit2.desc": "Lightning leaps between up to six enemies.",
   "hud.fusion": "Fusion",
   "endless.r1": "The waves never end; each is stronger than the last.",
   "endless.r2": "A commander attacks every 5 waves.",
@@ -10884,6 +10905,7 @@ var TANITIM_YALNIZ = ["kimlik_commander", "kimlik_exiledHeir", "kimlik_youngRule
 var AGIR = /^son_sahne$|^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
 // N89: arayüz efekt sayfaları (yalnız gerektiği anda iner)
 et.efx_kazanim_parilti = { url: "assets/efx_kazanim_parilti.webp", frameWidth: 384, frameHeight: 216, frames: 16, sure: 900 };
+et.efx_muhur_basma = { url: "assets/efx_muhur_basma.webp", frameWidth: 256, frameHeight: 256, frames: 24, sure: 1100 };
 et.efx_seviye_atlama = { url: "assets/efx_seviye_atlama.webp", frameWidth: 384, frameHeight: 309, frames: 20, sure: 1500 };
 et.efx_kilit_acilis = { url: "assets/efx_kilit_acilis.webp", frameWidth: 320, frameHeight: 198, frames: 20, sure: 1600 };
 et.efx_sayfa_cevir = { url: "assets/efx_sayfa_cevir.webp", frameWidth: 800, frameHeight: 460, frames: 18, sure: 620 };
@@ -12134,7 +12156,7 @@ function rehber(e, adimlar, bitti, x0 = -Ke, x1 = T + Ke) {
       let ip = e.add.text(KW / 2 - 50, KH / 2 - 52, (i + 1 < adimlar.length ? m("rh.devam") : m("common.ok") || "Tamam"), z(26, "#f4dc90", "800")).setOrigin(1, 0.5);
       (kutu.add(ip), e.tweens.add({ targets: ip, alpha: 0.35, duration: 650, yoyo: !0, repeat: -1 }));
       if (adimlar.length > 1)
-        for (let k = 0; k < adimlar.length; k++) kutu.add(e.add.circle(tx + k * 22, KH / 2 - 52, 6, k === i ? 16047248 : 5263440));
+        for (let k = 0; k < adimlar.length; k++) kutu.add(M("nokta_dolu") ? wt(e.add.image(tx + k * 24, KH / 2 - 52, k === i ? "nokta_dolu" : "nokta_bos"), 20) : e.add.circle(tx + k * 22, KH / 2 - 52, 6, k === i ? 16047248 : 5263440));
       (kutu.setAlpha(0).setScale(0.96), e.tweens.add({ targets: kutu, alpha: 1, scale: 1, duration: 220, ease: "Back.Out" }));
     };
   let gec = e.add.text(x0 + Ke + Be + 40, 200, m("rh.gec"), z(28, "#e2dac6", "800")).setOrigin(0, 0).setShadow(0, 2, "#000", 4, !1, !0).setInteractive({ useHandCursor: !0 });
@@ -12201,15 +12223,17 @@ function $a(e, t, s, a, i, r) {
 // Silinen nesne hemen dokunulmaz olur; oyun mantığı beklemez.
 function solarakSil(sc, list, ms = 140) {
   let kapat = (o) => (o.input && o.disableInteractive(), o.list?.forEach(kapat));
+  // döngülü tween iç nesnede kalırsa nesne silinse de sonsuza dek döner (pencere her açılışta birikiyordu): ağacın tamamı durdurulur
+  let bitir = (o) => (o.list?.slice().forEach(bitir), sc.tweens.killTweensOf(o), o.destroy());
   for (let o of list) {
     if (!o?.active) continue;
     if (!o.setAlpha || !sc.sys.isActive()) {
-      o.destroy();
+      bitir(o);
       continue;
     }
     kapat(o);
     sc.tweens.killTweensOf(o);
-    sc.tweens.add({ targets: o, alpha: 0, duration: ms, ease: "Sine.In", onComplete: () => o.destroy() });
+    sc.tweens.add({ targets: o, alpha: 0, duration: ms, ease: "Sine.In", onComplete: () => bitir(o) });
   }
 }
 function belir(sc, list, ms = 140) {
@@ -12277,7 +12301,7 @@ function yd(e, t, s, a, i, r) {
   let n = e.add.container(t, s),
     o = e.add.circle(0, 4, a, 0, 0.45),
     l = M("ui_dugme_yuvarlak") ? e.add.image(0, 0, "ui_dugme_yuvarlak").setDisplaySize(a * 2.3, a * 2.3) : e.add.circle(0, 0, a, 660528, 0.96).setStrokeStyle(Math.max(3, a * 0.09), 14200904, 1),
-    d = i === "✕" && M("dugme_kapat") ? (l.setVisible?.(!1), e.add.image(0, 0, "dugme_kapat").setDisplaySize(a * 2.3, a * 2.3)) : i === "‹" || i === "›" ? (e.add.image(i === "‹" ? -a * 0.06 : a * 0.06, 0, "ikon_oynat").setDisplaySize(a * 0.9, a * 1.05).setFlipX(i === "‹")) : e.add.text(0, -a * 0.06, i, { fontFamily: "Georgia, serif", fontStyle: "700", fontSize: Math.round(a * 1.1) + "px", color: "#f4dc90" }).setOrigin(0.5);
+    d = (i === "‹" || i === "›") && M("ikon_ok_sol") ? (l.setVisible?.(!1), wt(e.add.image(0, 0, i === "‹" ? "ikon_ok_sol" : "ikon_ok_sag"), a * 2.3)) : i === "✕" && M("dugme_kapat") ? (l.setVisible?.(!1), e.add.image(0, 0, "dugme_kapat").setDisplaySize(a * 2.3, a * 2.3)) : i === "‹" || i === "›" ? (e.add.image(i === "‹" ? -a * 0.06 : a * 0.06, 0, "ikon_oynat").setDisplaySize(a * 0.9, a * 1.05).setFlipX(i === "‹")) : e.add.text(0, -a * 0.06, i, { fontFamily: "Georgia, serif", fontStyle: "700", fontSize: Math.round(a * 1.1) + "px", color: "#f4dc90" }).setOrigin(0.5);
   n.add([o, l, d]);
   let h = e.add.zone(0, 0, Math.max(a * 2.2, 120), Math.max(a * 2.2, 120)).setInteractive({ useHandCursor: !0 });
   return (
@@ -12680,7 +12704,8 @@ class ms extends Phaser.Scene {
       ((t.style.top = a.top + a.height * (545 / w) + "px"),
         (t.style.left = a.left + a.width / 2 + "px"),
         (t.style.boxSizing = "border-box"),
-        (t.style.width = (a.width * 640) / T + "px"),
+        (t.style.width = (a.width * 720) / T + "px"),
+        (t.style.height = (a.width * 120) / T + "px"),
         (t.style.fontSize = Math.max(16, a.height * 0.045) + "px"));
     };
     // geniş harfler (W, M) 18 karakterden önce alanı doldurur: yazı küçültülmez, alana sığmayan son harfler yazılmaz (kırpılmaz)
@@ -15647,6 +15672,15 @@ function runYuvaSay(hedef) {
   let u = ustaKademe(hedef);
   return 1 + (u >= 3 ? 1 : 0) + (u >= 4 ? 1 : 0);
 }
+// rünün bu hedefte karşılığı yoksa (ya da yalnız bir dalda varsa) gösterilecek not anahtarı; altın her yuvada geçerli
+function runNotu(hedef, t) {
+  if (hedef.startsWith("h:") || t === "altin") return null;
+  if (hedef === "barracks") return ["ates", "ayaz", "kalkan"].includes(t) ? null : "run.etkisiz";
+  if (t === "kalkan") return "run.etkisiz";
+  if (hedef === "mine") return "run.yalnizMuhafiz";
+  if (hedef === "rune") return t === "ates" ? "run.yalnizSarsinti" : "run.etkisiz";
+  return null;
+}
 function runBonus(hedef, t) {
   if (esitSart()) return 0;
   return (P().runTak?.[hedef] ?? []).reduce((a, q) => a + (q && q.t === t ? q.s : 0), 0);
@@ -16202,11 +16236,11 @@ class _s extends Phaser.Scene {
             g = w * f + 40,
             p = tac(l),
             y = this.add.container(_, g),
-            k = this.add.circle(0, 0, 74, 0, 0.55).setStrokeStyle(r === l ? 7 : 3, r === l ? 16771530 : p ? 14200904 : 6971992, 1);
+            k = M("yetenek_dugum_bos") ? wt(this.add.image(0, 0, r === l ? "yetenek_dugum_siradaki" : p ? "yetenek_dugum_dolu" : "yetenek_dugum_bos"), 178) : this.add.circle(0, 0, 74, 0, 0.55).setStrokeStyle(r === l ? 7 : 3, r === l ? 16771530 : p ? 14200904 : 6971992, 1);
           y.add(k);
-          let A = wt(C(this, 0, 0, "tac_" + l, 1), 128);
+          let A = wt(C(this, 0, 0, "tac_" + l, 1), M("yetenek_dugum_bos") ? 112 : 128);
           (p || A.setTint(9474192), y.add(A));
-          for (let v = 0; v < 3; v++) y.add(this.add.circle(-26 + v * 26, 82, 9, v < p ? 16766032 : 2236962).setStrokeStyle(2, 14200904, 1));
+          for (let v = 0; v < 3; v++) y.add(M("nokta_dolu") ? wt(this.add.image(-28 + v * 28, 74, v < p ? "nokta_dolu" : "nokta_bos"), 27) : this.add.circle(-26 + v * 26, 82, 9, v < p ? 16766032 : 2236962).setStrokeStyle(2, 14200904, 1));
           // ad iki satıra sarılır (komşu dalın adına binmesin), arkasında koyu yuvarlatılmış şerit
           let v = this.add.text(0, 100, m("tac." + l), { ...z(33, "#f4e6c4", "800"), align: "center", lineSpacing: -6, wordWrap: { width: VW.width * 0.095 } }).setOrigin(0.5, 0);
           if (v.width > VW.width * 0.095) v.setScale((VW.width * 0.095) / v.width);
@@ -16712,6 +16746,10 @@ class _s extends Phaser.Scene {
           .text(0, 1, (e.kizilay ? "☾" : String(e.id)), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: "#f1e3c2" })
           .setOrigin(0.5),
       );
+    if (e.kizilay && M("ikon_hilal_kizil") && (s || i)) {
+      let z0 = n.list[n.list.length - 1];
+      if (z0?.text === "☾") (n.add(wt(this.add.image(z0.x, z0.y, "ikon_hilal_kizil"), 52)), z0.setVisible(!1));
+    }
     else n.add(de(this.add.image(0, 0, "ikon_kilit"), "ikon_kilit", 0.8).setAlpha(0.85));
     // bölüm adı şeridi: her düğümde aynı kural; üst çubuğa çarpacak düğümlerde yıldızların altına
     let h = G(e.secimsiz ? m("secim.baslik") : m(e.nameKey)),
@@ -16887,6 +16925,7 @@ class _s extends Phaser.Scene {
     // dönüş ziyareti: havanın rozeti (ay, kar, şimşek); karşı saldırı seçilmediyse kılıç rozeti yok, soru işareti
     let hr = { gece: "donus_muhru_ay", kis: "donus_muhru_kar", firtina: "donus_muhru_simsek" }[e.hava];
     if (hr && M(hr) && !e.secimsiz) n.add(wt(C(this, 50, -58, hr, 1), 58).setAlpha(s || i ? 1 : 0.7));
+    else if (e.secimsiz && e.tur === "secim" && M("ikon_soru")) n.add(wt(this.add.image(50, -58, "ikon_soru"), 62));
     else if (e.secimsiz && e.tur === "secim") n.add(this.add.text(50, -58, "?", { fontFamily: DD, fontStyle: "900", fontSize: "44px", color: "#ffd9a0", stroke: "#1a0604", strokeThickness: 7 }).setOrigin(0.5));
     // düşen yer: ilk ziyaret düğümünün yanında yırtık sancak (geri alınana kadar)
     if (e.tur === "tanitim" && yerDustu(e.harita) && M("dusmus_yer_bayragi")) {
@@ -17050,6 +17089,7 @@ class _s extends Phaser.Scene {
       };
     kap.add(pe(this, 0, 0, PW, PH, m("takvim.baslik")));
     kap.add(this.add.zone(0, 0, PW, PH).setInteractive());
+    sayfaIste(this, ["efx_muhur_basma"], () => {});
     kap.add(this.add.text(0, -PH / 2 + 118, m("takvim.alt"), { ...z(26, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5));
     let KW = 192,
       KH = 243,
@@ -17131,7 +17171,15 @@ class _s extends Phaser.Scene {
     let damga = muhur(this, x, y, 52);
     (kap.add(damga), damga.setScale(2.4).setAlpha(0));
     bekle(320, () => odulSesi(this)); // ödül uçuşu + sayaç (N109)
-    this.tweens.add({ targets: damga, scale: 1, alpha: 1, duration: 260, ease: "Quad.In", onComplete: () => kap.active && Ie("muhur_basma", "muhur") });
+    // N128: mühür videodan basılır (sayfa pencere açılırken istenir); henüz inmediyse eski büyüyüp oturma hareketi
+    if (this.textures.exists("efx_muhur_basma"))
+      p9Efx(this, "efx_muhur_basma", (sp) => {
+        if (!kap.active) return void sp.destroy();
+        (sp.setPosition(x, y).setDisplaySize(200, 200), kap.add(sp));
+        sp.once("animationcomplete", () => (damga.active && damga.setScale(1).setAlpha(1), sp.destroy()));
+        bekle(400, () => kap.active && Ie("muhur_basma", "muhur"));
+      });
+    else this.tweens.add({ targets: damga, scale: 1, alpha: 1, duration: 260, ease: "Quad.In", onComplete: () => kap.active && Ie("muhur_basma", "muhur") });
     if (k > 1) {
       bekle(300, () => {
         p9Efx(this, "efx_seviye_atlama", (sp) => {
@@ -18634,7 +18682,7 @@ class _s extends Phaser.Scene {
         else e.add(this.add.image(RX + 300, y + 30, "ayrac").setDisplaySize(600, 20).setAlpha(0.55));
         e.add(g);
         if (gecti || ben) e.add(muhur(this, RX + 28, y, 17));
-        else e.add(this.add.circle(RX + 28, y, 15).setStrokeStyle(2, 9074280, 0.8));
+        else e.add(M("muhur_bos") ? wt(this.add.image(RX + 28, y, "muhur_bos"), 36) : this.add.circle(RX + 28, y, 15).setStrokeStyle(2, 9074280, 0.8));
         e.add(sigdir(this.add.text(RX + 70, y, m("unvan." + k), z(27, ben ? "#ffe6a0" : gecti ? "#e9e1cc" : "#8d8676", "900")).setOrigin(0, 0.5), 330));
         e.add(this.add.text(RX + 590, y, esik.toLocaleString(Ue()), z(26, ben ? "#ffe6a0" : gecti ? "#c9c2ae" : "#8d8676", "900")).setOrigin(1, 0.5));
       });
@@ -18684,7 +18732,7 @@ class _s extends Phaser.Scene {
             ((sv.treasure -= EG), (sv.heroXp[h] = (sv.heroXp[h] ?? 0) + 50), j(), odulSesi(this));
             let lv1 = Ne(sv.heroXp[h]);
             (this.toast(m("egit.oldu", { n: 50 }) + (lv1 > lv0 ? "  ·  " + m("hero.level", { n: lv1 }) + "  ·  " + m("gel.puanGeldi") : "")), this.plakaYenile(), ciz());
-          }, "stone", { icon: "ikon_hazine", size: 26 }));
+          }, "stone", { icon: "ikon_hazine_kucuk", size: 26 }));
           // yıldız yükseltme
           if (y < 5) {
             let bd = YILDIZ_BEDEL[y];
@@ -18712,8 +18760,10 @@ class _s extends Phaser.Scene {
                 al = ag[d] > n,
                 sira = ag[d] === n,
                 g = this.add.graphics();
-              if (n > 0) (g.lineStyle(5, al ? 14200904 : 4210752, 1), g.lineBetween(cx, yy - 80 + 32, cx, yy - 32));
-              (g.fillStyle(al ? 3812898 : 1315860, 1), g.fillCircle(cx, yy, 32), g.lineStyle(sira && pk > 0 ? 5 : 3, al ? 16766080 : sira && pk > 0 ? 10479871 : 6971992, 1), g.strokeCircle(cx, yy, 32), ic.add(g));
+              if (n > 0 && M("yetenek_bag_bos")) ic.add(this.add.image(cx, yy - 40, al ? "yetenek_bag_dolu" : "yetenek_bag_bos").setDisplaySize(15, 36));
+                else if (n > 0) (g.lineStyle(5, al ? 14200904 : 4210752, 1), g.lineBetween(cx, yy - 80 + 32, cx, yy - 32));
+              if (M("yetenek_dugum_bos")) ic.add(wt(this.add.image(cx, yy, al ? "yetenek_dugum_dolu" : sira && pk > 0 ? "yetenek_dugum_siradaki" : "yetenek_dugum_bos"), 76));
+                else (g.fillStyle(al ? 3812898 : 1315860, 1), g.fillCircle(cx, yy, 32), g.lineStyle(sira && pk > 0 ? 5 : 3, al ? 16766080 : sira && pk > 0 ? 10479871 : 6971992, 1), g.strokeCircle(cx, yy, 32), ic.add(g));
               ic.add(this.add.text(cx, yy, n === 3 ? "" : "+" + (n + 1), { ...z(26, al ? "#ffe6a0" : "#8d8676", "900") }).setOrigin(0.5));
               if (n === 3 && M("ikon_yildiz")) ic.add(this.add.image(cx, yy, "ikon_yildiz").setDisplaySize(40, 40).setAlpha(al ? 1 : 0.45));
               if (sira && pk > 0) {
@@ -18778,7 +18828,7 @@ class _s extends Phaser.Scene {
       if (r0) {
         ic.add(wt(C(this, x, y, runGorsel(r0.t, r0.s), 1), IK));
         ic.add(this.add.text(x + YR * 0.72, y + YR * 0.62, String(r0.s), { ...z(24, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5));
-        if (dikey) ic.add(kutu(this.add.text(x + 80, y, m("run." + r0.t) + "\n" + m("run." + r0.t + ".d", { p: +(RUN_ETKI[r0.t] * r0.s).toFixed(1) }), { ...z(24, "#e9e1cc", "800"), lineSpacing: -8, wordWrap: { width: 300, useAdvancedWrap: !0 } }).setOrigin(0, 0.5), 300, 116, 30));
+        if (dikey) ic.add(kutu(this.add.text(x + 80, y, m("run." + r0.t) + "\n" + m("run." + r0.t + ".d", { p: +(RUN_ETKI[r0.t] * r0.s).toFixed(1) }) + (runNotu(hedef, r0.t) ? "\n" + m(runNotu(hedef, r0.t)) : ""), { ...z(24, "#e9e1cc", "800"), lineSpacing: -8, wordWrap: { width: 300, useAdvancedWrap: !0 } }).setOrigin(0, 0.5), 300, 116, 30));
       } else if (dikey) ic.add(this.add.text(x + 80, y, m("run.bos"), { ...z(24, "#8d8676", "800"), wordWrap: { width: 300, useAdvancedWrap: !0 }, lineSpacing: -8 }).setOrigin(0, 0.5));
       let zn = this.add.zone(x, y, kucuk ? 108 : YR * 2 + 10, kucuk ? 112 : YR * 2 + 10) // dokunma alanı en az 40 px (N110)
         .setInteractive({ useHandCursor: !0 });
@@ -18958,7 +19008,7 @@ class _s extends Phaser.Scene {
             }
             let kd = emanetKademe(k);
             if (var_ && kd > 0 && M("emanet_cerceve_" + KADEME_AD[kd])) ic.add(wt(C(this, x, y + 30 - 42, "emanet_cerceve_" + KADEME_AD[kd], 1), 132));
-            ic.add(this.add.text(x, y + 30 + 64, var_ ? ("") : "?", { ...rolStil("baslik_altin") }).setOrigin(0.5));
+            ic.add(!var_ && M("ikon_soru") ? wt(this.add.image(x, y + 30 + 64, "ikon_soru"), 58) : this.add.text(x, y + 30 + 64, var_ ? ("") : "?", { ...rolStil("baslik_altin") }).setOrigin(0.5));
               if (var_ && takili && M("ikon_tamam")) ic.add(this.add.image(x, y + 94, "ikon_tamam").setDisplaySize(30, 30));
             ic.add(kutu(this.add.text(x, y + 136, var_ ? m("relic." + k) : m("glory.lockedRelic", { n: EMANET[k] }), { ...z(26, var_ ? "#f4dc90" : "#a39b8a", "800"), align: "center", lineSpacing: -4 }).setOrigin(0.5, 0), 200, 64, 22));
             let zn = this.add.zone(x, y + 60, 200, 280).setInteractive({ useHandCursor: !0 });
@@ -21085,7 +21135,7 @@ class Ss {
         ((this.soldiers = []), (this.respawn = []), this.spawnSoldiers());
       } else
         for (let t of this.soldiers)
-          ((t.maxHp = Math.round(this.soldierHp() * d.k)), (t.hp = t.maxHp), (t.damage = e.damage.map((x) => x * d.k)), (t.armor = e.armor));
+          ((t.maxHp = Math.round(this.soldierHp() * d.k)), (t.hp = t.maxHp), (t.damage = e.damage.map((x) => x * d.k * kuleEk("barracks"))), (t.armor = e.armor));
     }
   }
   soldierHp() {
@@ -21109,7 +21159,7 @@ class Ss {
     this.askerTur = d.img + ":" + d.n;
     for (let t = 0; t < d.n; t++) {
       let s = this.slotOffset(t),
-        a = new Mt(this.s, this.rally.x + s.x, this.rally.y + s.y, Math.round(this.soldierHp() * d.k), e.damage.map((x) => x * d.k), e.armor, d.img);
+        a = new Mt(this.s, this.rally.x + s.x, this.rally.y + s.y, Math.round(this.soldierHp() * d.k), e.damage.map((x) => x * d.k * kuleEk("barracks")), e.armor, d.img);
       ((a.rate = e.rate ?? 1), e.tint && d.img === "asker" && (a.tint = e.tint) && a.img.setTint(e.tint));
       ((a.x = this.x), (a.y = this.y + 30), this.soldiers.push(a), this.respawn.push(0));
     }
@@ -21182,7 +21232,7 @@ class Ss {
           let a = 0;
           for (let i of this.s.enemies)
             if (i.alive && !i.flying && this.empowers(i)) {
-              (this.s.combat.hit(i, mt(t.damage) * this.s.damageBuff, { kind: "magic", element: "none", ignoreShieldAura: !0 }),
+              (this.s.combat.hit(i, mt(t.damage) * this.s.damageBuff * heroKule("rune", this.s.heroId).hasar * kuleEk("rune"), { kind: "magic", element: "none", ignoreShieldAura: !0 }),
                 i.alive && i.def.immune?.includes("ice") !== !0 && i.status.addSlow("quake", t.slow, t.slowTime),
                 a++);
             }
@@ -21247,7 +21297,7 @@ class Ss {
       e = (this.def.id === "fire" && (hv === "kis" || hv === "firtina") ? 0.9 : this.def.id === "storm" && hv === "firtina" ? 1.15 : 1) * tacKule(this.def.id) * (this.def.id === "fire" ? 1 + 0.2 * emanetGuc("ejder_kalbi") : 1) * (this.orsT > 0 ? 1.3 : 1) * (this.ocakT > 0 ? 1.4 : 1) * (this.s.mabet && this.s.mabet === { fire: "fire", frost: "ice", storm: "lightning", alchemist: "poison" }[this.def.id] ? 1.3 : 1);
     e *= heroKule(this.def.id, this.s.heroId).hasar;
     for (let t of this.s.towers)
-      if (t && t !== this && t.def.id === "rune" && t.silencedT <= 0 && t.empowers(this)) e = Math.max(e, heroKule(this.def.id, this.s.heroId).hasar * tacKule(this.def.id) * (1 + t.lv.buff * (1 + tac("run") * 0.1)) * (hv === "firtina" && this.def.id === "storm" ? 1.15 : (hv === "kis" || hv === "firtina") && this.def.id === "fire" ? 0.9 : 1));
+      if (t && t !== this && t.def.id === "rune" && t.silencedT <= 0 && t.empowers(this)) e = Math.max(e, heroKule(this.def.id, this.s.heroId).hasar * tacKule(this.def.id) * (1 + t.lv.buff * (1 + tac("run") * 0.1) * heroKule("rune", this.s.heroId).hasar) * (hv === "firtina" && this.def.id === "storm" ? 1.15 : (hv === "kis" || hv === "firtina") && this.def.id === "fire" ? 0.9 : 1));
     return e;
   }
   inRange(e) {
@@ -21304,6 +21354,8 @@ class Ss {
       s = nm.x,
       a = nm.y,
       i = mt(t.damage) * this.s.damageBuff * this.runeMul();
+    // Sarya'nın kritik şansı: kendi kritik zarı olmayan Kartal Yuvası ve Ok Yağmuru atışlarında (salvo başına)
+    if ((this.def.id === "eagle" || this.branch === "arrowRain") && Math.random() < heroKule(this.def.id, this.s.heroId).kritik) i *= 2;
     // dal (4. kademe) dahil seviye mermiye aktarılır: atış sırasında sahneye yazılır, mermi okur
     this.s.atesSeviye = this.branch ? 3 : this.level;
     this.s.time.delayedCall(0, () => (this.s.atesSeviye = 1));
@@ -25439,10 +25491,12 @@ class Rs extends Phaser.Scene {
       case "huntersMark": {
         // en güçlü düşmana avcı işareti: 10 sn boyunca her kaynaktan %50 fazla hasar
         let hedef = null;
-        for (let d of this.enemiesNear(t, s, 160)) if (!hedef || d.hp > hedef.hp) hedef = d;
-        if (!hedef) for (let d of this.enemiesNear(t, s, 260)) if (!hedef || d.hp > hedef.hp) hedef = d;
+        // alan (ganimet + üstün biçim) arama yarıçapını, üstün biçim süreyi de büyütür
+        let alanK = i.radius / a.def.spells[e].radius;
+        for (let d of this.enemiesNear(t, s, 160 * alanK)) if (!hedef || d.hp > hedef.hp) hedef = d;
+        if (!hedef) for (let d of this.enemiesNear(t, s, 260 * alanK)) if (!hedef || d.hp > hedef.hp) hedef = d;
         if (!hedef) break;
-        hedef.status.markT = 10;
+        hedef.status.markT = ust ? 16 : 10;
         let isr = M("sv_hedef") ? this.add.image(hedef.x, hedef.y, "sv_hedef").setTint(16729156).setDisplaySize(130, 72) : this.add.ellipse(hedef.x, hedef.y, 120, 60).setStrokeStyle(6, 16729156);
         (isr.setDepth(4060).setBlendMode(Phaser.BlendModes.ADD), this.tweens.add({ targets: isr, angle: 360, duration: 3000, repeat: -1 }));
         let tak = () => {
@@ -26627,8 +26681,8 @@ class Os extends Phaser.Scene {
       g = (k) => m(k < 260 ? "reach.short" : k < 300 ? "reach.medium" : k < 330 ? "reach.long" : "reach.vlong"),
       p = [];
     if (n.soldiers)
-      p.push([m("hud.soldiers"), "3 × " + n.soldiers.hp, y(i?.soldiers?.hp, r?.soldiers?.hp)],
-        [m("hud.damage"), n.soldiers.damage[0] + "–" + n.soldiers.damage[1], y(i?.soldiers?.damage, r?.soldiers?.damage)],
+      p.push([m("hud.soldiers"), ((s || t) === 1 ? "2 × " + Math.round(n.soldiers.hp * 1.5) : "3 × " + n.soldiers.hp), y(i?.soldiers?.hp, r?.soldiers?.hp)],
+        [m("hud.damage"), ((s || t) === 1 ? n.soldiers.damage.map((x) => Math.round(x * 1.5)) : n.soldiers.damage).join("–"), y(i?.soldiers?.damage, r?.soldiers?.damage)],
         [m("strip.armor"), yuzdeYaz(Math.round(n.soldiers.armor * 100)), y(i?.soldiers?.armor, r?.soldiers?.armor)]);
     else if (n.income) p.push([m("hud.income"), "+" + n.income + " / " + n.interval + " " + saniyeK(), y(i?.income, r?.income)]);
     else if (n.buff) p.push([m("hud.buff"), "+" + yuzdeYaz(Math.round(n.buff * 100)), y(i?.buff, r?.buff)]);
@@ -26702,10 +26756,10 @@ class Os extends Phaser.Scene {
       y = (k, v) => !!i && !!r && JSON.stringify(k) !== JSON.stringify(v);
     if (n.soldiers) {
       let k = n.soldiers.hp;
-      (p.push([m("hud.soldiers"), "3 × " + k, y(i?.soldiers?.hp, r?.soldiers?.hp)]),
+      (p.push([m("hud.soldiers"), (s || t) === 1 ? "2 × " + Math.round(k * 1.5) : "3 × " + k, y(i?.soldiers?.hp, r?.soldiers?.hp)]),
         p.push([
           m("hud.damage"),
-          n.soldiers.damage[0] + "–" + n.soldiers.damage[1],
+          ((s || t) === 1 ? n.soldiers.damage.map((x) => Math.round(x * 1.5)) : n.soldiers.damage).join("–"),
           y(i?.soldiers?.damage, r?.soldiers?.damage),
         ]),
         p.push([
@@ -26770,8 +26824,8 @@ class Os extends Phaser.Scene {
     s.add(wt(C(this, LX, 256, e.artKey(), 1), 200));
     let a = [
       [e.branch ? m("branch." + e.branch) : m("hud.level", { n: e.level }), e.branch ? m("branch." + e.branch + ".desc") : m(e.def.roleKey), !0],
-      [m("hud.target"), m("target." + e.def.target)],
-      [m("hud.priority"), m("priority." + e.def.priority), !0],
+      [m("hud.target"), m("target." + e.tgt)],
+      [m("hud.priority"), m("priority." + (e.branch === "treasureGuard" ? "first" : e.def.priority)), !0],
     ];
     if (t.soldiers) {
       let dz = e.askerDuzen();
@@ -27087,6 +27141,7 @@ class Os extends Phaser.Scene {
             let y = h ? x0 + 150 * S : x0 + TW - 150 * S,
               k = ust + 145 * S;
             if (l || M("kahraman_" + o.speaker + "_portre")) a.add(Ae(this, y, k, 87 * S, "kahraman_" + o.speaker + "_portre", he[o.speaker]?.color ?? 9075298));
+            else if (M("ikon_soru")) a.add(wt(this.add.image(y, k, "ikon_soru"), 180 * S));
             else (a.add(this.add.circle(y, k, 90 * S, 858168)), a.add(this.add.text(y, k, "?", ge(110, "#f4dc90")).setOrigin(0.5)));
             a.add(kap);
             // blok: ad + metin, sütun şeridin içinde yatayda ortada, dikeyde sayfa satırının üstünde ortada
@@ -27098,6 +27153,7 @@ class Os extends Phaser.Scene {
             a.add(this.add.image(aI1 - 8, ic1 - sayH / 2 + 4, "ikon_oynat").setDisplaySize(40, 46));
           } else {
             if (l || M("kahraman_" + o.speaker + "_portre")) a.add(Ae(this, u, w - 300, 140, "kahraman_" + o.speaker + "_portre", he[o.speaker]?.color ?? 9075298));
+            else if (M("ikon_soru")) a.add(wt(this.add.image(u, w - 300, "ikon_soru"), 296));
             else
               (a.add(this.add.circle(u, w - 300, 148, 1840142)),
                 a.add(this.add.circle(u, w - 300, 140, 9075298)),
