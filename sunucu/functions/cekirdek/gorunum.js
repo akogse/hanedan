@@ -13,6 +13,12 @@ function uygula(hedef, veri) {
   }
   return hedef;
 }
+// N142-8 hanedan rütbesi (statü: nişan, çerçeve, unvan, renk). İstemciden ALINMAZ (harcama taklit edilirdi):
+// kullanicilar/{uid}.rutbe'yi ileride yalnız satın alma makbuzunu doğrulayan sunucu işlevi yazar (henüz yok).
+const RUTBELER = ["bey", "pasa", "sultan"];
 // başka belgelere kopyalanacak alanlar (yoksa hiç yazılmaz)
-const alanlar = (k) => Object.fromEntries(YUVALAR.filter((y) => k?.[y]).map((y) => [y, k[y]]));
-module.exports = { YUVALAR, uygula, alanlar };
+const alanlar = (k) => ({
+  ...Object.fromEntries(YUVALAR.filter((y) => k?.[y]).map((y) => [y, k[y]])),
+  ...(RUTBELER.includes(k?.rutbe) ? { rutbe: k.rutbe } : {}),
+});
+module.exports = { YUVALAR, RUTBELER, uygula, alanlar };

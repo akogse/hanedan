@@ -195,4 +195,14 @@ test("gorunum: arma/kale profilden siralama, lig, ittifak ve sohbete kopyalanir;
   await hesap.profil(db, "u0", { arma: null }, AN);
   assert.strictEqual((await veri(db, "kullanicilar/u0")).arma, undefined);
 });
-
+
+test("rutbe: istemciden alinmaz; sunucudaki deger siralamaya ve ittifaka kopyalanir", async () => {
+  const db = await kur(1);
+  await hesap.profil(db, "u0", { rutbe: "sultan" }, AN);
+  assert.strictEqual((await veri(db, "kullanicilar/u0")).rutbe, undefined);
+  await db.doc("kullanicilar/u0").update({ rutbe: "pasa" });
+  await gunlukOyna(db, "u0");
+  assert.strictEqual((await skor.siralama(db, Z.donemler(AN).gunluk))[0].rutbe, "pasa");
+  const { id } = await ittifak.kur(db, "u0", { ad: "Kuzey Kurtlari", istekId: "a" }, AN);
+  assert.strictEqual((await veri(db, "ittifaklar/" + id + "/uyeler/u0")).rutbe, "pasa");
+});

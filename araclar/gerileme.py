@@ -238,6 +238,16 @@ def _():
     r = subprocess.run(['node', '--test', yol('araclar', 'kozmetik_testi.js')], capture_output=True, text=True, encoding='utf-8', errors='replace')
     return [] if r.returncode == 0 else ['node --test araclar/kozmetik_testi.js kırmızı']
 
+@kontrol('hanedan_rutbesi', 'N142-8: rütbe yalnız statü (güç vermez), oyuncuya kapalı')
+def _():
+    r = subprocess.run(['node', '--test', yol('araclar', 'rutbe_testi.js')], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return [] if r.returncode == 0 else ['node --test araclar/rutbe_testi.js kırmızı']
+
+@kontrol('yorum_nobeti', 'N142-7: yorum nöbeti sayımı ve artış uyarısı (örnek veri, ağsız)')
+def _():
+    r = subprocess.run([sys.executable, yol('araclar', 'yorum_testi.py')], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return [] if r.returncode == 0 else ['python araclar/yorum_testi.py kırmızı']
+
 @kontrol('derleme_guncel', 'Birleştirmede index.html eski kalır: kaynaktaki düzeltme oyuna gitmez')
 def _():
     def izli(m):
