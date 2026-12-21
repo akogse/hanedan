@@ -4486,8 +4486,8 @@ function sutunEtiket(ad, alt, y0, sig) {
     [u0, u1] = ton(ad.__renk),
     [a0, a1] = ton(alt.style.color);
   (gr.addColorStop(0, u0), gr.addColorStop(0.5, u1), gr.addColorStop(0.5, a0), gr.addColorStop(1, a1), ad.setFill(gr));
-  let pw = ad.displayWidth + 76,
-    ph = ad.displayHeight + 16,
+  let pw = ad.displayWidth + 104,
+    ph = ad.displayHeight + 36,
     pl = (ad.__plaka ??= ad.scene.add.nineslice(0, 0, "z_fiyat_plakasi", void 0, pw, ph, 40, 40, 28, 28));
   (pl.setSize(pw, ph), pl.setPosition(0, y0 - 6 + ph / 2), ad.setY(y0 - 6 + (ph - ad.displayHeight) / 2));
   return pl;
@@ -17047,30 +17047,35 @@ class _s extends Phaser.Scene {
         ["ikon_elmas", sayiYaz(e.diamonds ?? 0), 0.62],
         ["ikon_yildiz_hud", sayiYaz(bt()), 0.62],
       ],
-      n = 392,
-      o = 14;
+      o = 14,
+      // N151: yazı rol boyunda kalır, plaka yazıya göre büyür (yatayda yuvanın her yanında >=%8, dikeyde rakam yuvanın en çok %70'i)
+      kt = r.map(([l, d]) => Kutu(this, 0, 72, d, "sayacAltin", { boy: 36, kok: [0.5, 0.5] }).setDepth(61)),
+      YH = YUVALAR.hud_kaynak_plakasi[1],
+      nYat = Math.ceil(Math.max(...kt.map((q) => q.width)) / ((YH[2] - YH[0]) * 0.84)),
+      nDik = Math.ceil((0.72 * parseFloat(kt[0].style.fontSize)) / 0.7 / (YH[3] - YH[1]) / (290 / 1024)),
+      nUst = Math.floor((T - 2 * Be - kp - 40) / 3) - o,
+      n = Math.max(392, Math.min(Math.max(nYat, nDik), nUst, 560));
     this.ustPlaka = [];
     r.forEach(([l, d, h], u) => {
       let f = s - (r.length - u) * (n + o) + o + n / 2;
-      this.ustPlaka.push({ x: f, y: 72, w: n, h: 92 });
+      this.ustPlaka.push({ x: f, y: 72, w: n, h: Math.round((n * 290) / 1024) });
       if (M("hud_kaynak_plakasi")) {
         let _ = this.add.image(f, 72, "hud_kaynak_plakasi").setDepth(60.5);
         _.setDisplaySize(n, (n * _.height) / _.width);
       }
       let g = C(this, f - n / 2 + n * 0.24, 72, l, 1).setOrigin(0.5).setDepth(61);
-      (g.setScale((g.scaleX * (68 * h) / 0.62) / Math.max(g.displayWidth, g.displayHeight)),
-        (this.plakaYazi ??= [])[u] = altinRakam(Kutu(this, f - n / 2 + n * (l === "ikon_elmas" ? 0.585 : 0.6), 72, d, "sayacAltin", { boy: 36, kok: [0.5, 0.5] })
-          .setDepth(61), l === "ikon_hazine" ? "#f2c45a" : l === "ikon_elmas" ? "#9fd0ff" : "#f0d9a8"));
+      (g.setScale((g.scaleX * (68 * h * n / 392) / 0.62) / Math.max(g.displayWidth, g.displayHeight)),
+        (this.plakaYazi ??= [])[u] = altinRakam(kt[u].setPosition(f - n / 2 + n * (l === "ikon_elmas" ? 0.585 : 0.6), 72), l === "ikon_hazine" ? "#f2c45a" : l === "ikon_elmas" ? "#9fd0ff" : "#f0d9a8"));
       // rakam plakanın koyu alanından taşmaz (elmasta sağdaki + mührüne de yer kalır)
       {
         let tx = this.plakaYazi[u],
-          sig = () => (tx.setScale(1), tx.width > n * (l === "ikon_elmas" ? 0.36 : 0.42) && tx.setScale((n * (l === "ikon_elmas" ? 0.36 : 0.42)) / tx.width));
+          sig = () => tx.setScale(1); // yazı küçülmez: plaka yazıya göre büyütüldü
         (sig(), (tx._sig = sig));
       }
       if (l === "ikon_elmas") {
         // elmas plakası: sağ ucunda "+" mührü, dokununca Kraliyet Hazinedarı açılır
-        let px = f + n / 2 - 30;
-        if (M("ui_dugme_yuvarlak")) this.add.image(px, 72, "ui_dugme_yuvarlak").setDisplaySize(68, 68).setDepth(61.5);
+        let px = f + n / 2 - (30 * n) / 392;
+        if (M("ui_dugme_yuvarlak")) this.add.image(px, 72, "ui_dugme_yuvarlak").setDisplaySize((68 * n) / 392, (68 * n) / 392).setDepth(61.5);
         Kutu(this, px, 70, "+", "arti", { kok: [0.5, 0.5] }).setDepth(61.6);
         let zn = this.add.zone(f, 72, n, 110).setInteractive({ useHandCursor: !0 }).setDepth(62);
         zn.on("pointerup", () => !this.modal.length && !this.drag?.moved && (V("ui_tik"), this.magaza()));
@@ -17113,7 +17118,7 @@ class _s extends Phaser.Scene {
           gn = r.gunSandik ?? 0;
         ad.setText(G(m(habercisiz() ? "reklam.al" : "sandik.adK")));
         alt.setText(!acik ? m("sandik.kilit") : sandikDoldu() ? m("sandik.yarin") : gn < REKLAM.gunIlkCift ? m("sandik.cift", { n: REKLAM.gunIlkCift - gn }) : m("sandik.buyuk", { n: REKLAM.buyukSandikHer - ((r.sandikToplam ?? 0) % REKLAM.buyukSandikHer) }));
-        sutunEtiket(ad, alt, 76, sutunSig());
+        sutunEtiket(ad, alt, 88, sutunSig());
       };
     (yaz(), c.add([ad.__plaka, ad, alt]));
     this.sandikYaz = yaz;
@@ -17205,7 +17210,7 @@ class _s extends Phaser.Scene {
     if (bitti) c.add(muhur(this, 44, 42, 22));
     let ad = Kutu(this, 0, 118, G(m("daily.kisa")), acik ? "baslikAltin" : "sutunKapali", { kok: [0.5, 0.5], harf: 2, golge: [0, 2, "#000", 5, !1, !0] }),
       alt = Kutu(this, 0, 144, !acik ? m("daily.locked") : bitti ? m("daily.done") : m("daily.k." + g0.kural), bitti ? "altinParsomen" : acik ? "turuncu" : "kapali", { boy: 32, kok: [0.5, 0.5], golge: [0, 2, "#000", 4, !1, !0] });
-    c.add([sutunEtiket(ad, alt, 100, sutunSig()), ad, alt]);
+    c.add([sutunEtiket(ad, alt, 110, sutunSig()), ad, alt]);
     if (acik && !bitti) this.tweens.add({ targets: c, scale: SUTUN_K * 1.04, duration: 1100, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
     let zn = this.add.zone(0, 42, 180, 240).setInteractive({ useHandCursor: !0 });
     (zn.on("pointerup", () => {
@@ -17238,7 +17243,7 @@ class _s extends Phaser.Scene {
     }
     let ad = Kutu(this, 0, 118, G(m("map.endlessK")), acik ? "baslikAltin" : "sutunKapali", { kok: [0.5, 0.5], harf: 2, golge: [0, 2, "#000", 5, !1, !0] }),
       alt = Kutu(this, 0, 146, acik ? m("map.endlessRecord", { n: P().sonsuzRekor ?? 0 }) : m("map.endlessLocked"), acik ? "solukAlt" : "kapali", { boy: 32, kok: [0.5, 0.5], golge: [0, 2, "#000", 4, !1, !0] });
-    c.add([sutunEtiket(ad, alt, 100, sutunSig()), ad, alt]);
+    c.add([sutunEtiket(ad, alt, 110, sutunSig()), ad, alt]);
     if (acik) this.tweens.add({ targets: c, scale: SUTUN_K * 1.04, duration: 1300, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
     this.sonsuzDugme = { x: c.x, y: c.y };
     let zn = this.add.zone(0, 42, 180, 240).setInteractive({ useHandCursor: !0 });
@@ -17298,7 +17303,7 @@ class _s extends Phaser.Scene {
       ],
       t = this.add.graphics().setDepth(60);
     (t.fillGradientStyle(396060, 396060, 396060, 396060, 0, 0, 0.6, 0.6), t.fillRect(-Ke, w - 150, at, 150));
-    let s = e.map(() => Math.min(400, (T - 160) / e.length - 14)),
+    let s = e.map(() => Math.min(400, (T - 48) / e.length - 14)),
       a = 14,
       i = s.reduce((n, o) => n + o, 0) + a * (s.length - 1),
       r = T / 2 - i / 2;
@@ -17308,15 +17313,15 @@ class _s extends Phaser.Scene {
       // bekleyen etkinlik sayısı: düğmenin sağ üst köşesinde kızıl mühür
       if (rozet > 0)
         this.time.delayedCall(0, () => {
-          let bx = h + s[d] / 2 - 18,
-            by = w - 72 - 44;
+          let bx = h + s[d] / 2 - 2,
+            by = w - 72 - 58;
           let kap = bildirimMuhru(this, bx, by, 26, rozet).setDepth(62);
           this.tweens.add({ targets: kap, alpha: { from: 1, to: 0.65 }, yoyo: !0, repeat: -1, duration: 900 });
         });
       this.altDugme.push({ x: h, y: w - 72, w: s[d], h: 104 });
       // Vakayiname'de okunmamış sayfa: düğmenin köşesinde kızıl mühür
       if (d === 2 && (P().yeniVaka || P().yeniMektup) && M("kizil_muhur_mektup")) {
-        let mh = wt(C(this, h + s[d] / 2 - 18, w - 116, M("bildirim_muhru") ? "bildirim_muhru" : "kizil_muhur_mektup", 1), 66);
+        let mh = wt(C(this, h + s[d] / 2 - 2, w - 130, M("bildirim_muhru") ? "bildirim_muhru" : "kizil_muhur_mektup", 1), 66);
         // boş kırmızı daire kusur gibi okunuyordu: Etkinlikler rozetindeki sayı gibi bir ünlem taşır
         let un = Kutu(this, mh.x, mh.y, "!", "unlem", { kontur: ["#1a0a04", 5], kok: [0.5, 0.5] });
         this.vakaMuhru = this.add.container(0, 0, [mh, un]).setDepth(62);
@@ -17579,7 +17584,7 @@ class _s extends Phaser.Scene {
           let sus = { kontur: ["#05070d", 4], harf: 3, golge: [0, 2, "#000", 4, !1, !0] };
           if (M("brf_baslik_kurdelesi")) {
             let kw,
-              kr = Kurdele(this, x, y, "brf_baslik_kurdelesi", G(metin), "baslikAltin", { ...sus, gen: (yg) => (kw = gen > 0 ? gen : Math.max(250, yg / 0.64)), yuk: (g) => Math.max(52, g / 6), merkez: 0.5, genOran: 9 }),
+              kr = Kurdele(this, x, y, "brf_baslik_kurdelesi", G(metin), "baslikAltin", { ...sus, gen: (yg) => (kw = gen > 0 ? gen : Math.max(250, yg / 0.64)), yuk: (g) => Math.max(62, g / 6), merkez: 0.5, genOran: 9 }),
               k = kr.yazi,
               cx = ortala ? x : x + kw / 2;
             if (gen > 0 && k.width > kw * 0.74) k.setLetterSpacing(1);
@@ -17601,7 +17606,7 @@ class _s extends Phaser.Scene {
         TL = PX + GW / 0.879 / 2 + 16,
         TR = 240 + E - 16,
         TX = (TL + TR) / 2,
-        GH = Math.round((GW * 9) / 16),
+        GH = Math.round((GW * 9) / 16) + 24,
         GY = -PH / 2 + 96 + GH / 2,
         hk = haritaKucuk(e);
       let arka = this.add.graphics();
@@ -17631,11 +17636,10 @@ class _s extends Phaser.Scene {
       }
       let dalgaY = Kutu(this, PX, GY + GH / 2 - 62, G(e.sonsuz ? m("map.endlessWaves", { n: P().sonsuzRekor ?? 0 }) : m("map.waves", { n: e.waves?.length ?? ya(e.id) })), "baslikAltin", { kok: [0.5, 0.5], harf: 3, golge: [0, 2, "#000", 5, !1, !0] });
       dalgaY.setStroke("#05070d", 8); // açık mavi plakada altın yazı okunsun
-      sigdir(dalgaY, GW - 130); // resmin alt bölümünde ortada: plakanın iki ucundaki süse ve çerçeveye değmez
       {
         if (M("z_fiyat_plakasi")) {
-          let pw = dalgaY.displayWidth + 100;
-          t.add([this.add.nineslice(dalgaY.x, dalgaY.y, "z_fiyat_plakasi", void 0, pw, 68, 40, 40, 28, 28), dalgaY]);
+          let pw = Math.ceil(dalgaY.displayWidth / 0.62);
+          t.add([this.add.nineslice(dalgaY.x, dalgaY.y, "z_fiyat_plakasi", void 0, pw, 84, 40, 40, 28, 28), dalgaY]);
         } else {
         let hp = this.add.graphics();
         (hp.fillStyle(0, 0.62), hp.fillRoundedRect(dalgaY.x - dalgaY.displayWidth / 2 - 14, dalgaY.y - 22, dalgaY.displayWidth + 28, 44, 22), hp.lineStyle(1.5, 13081150, 0.7), hp.strokeRoundedRect(dalgaY.x - dalgaY.displayWidth / 2 - 14, dalgaY.y - 22, dalgaY.displayWidth + 28, 44, 22), t.add([hp, dalgaY]));
@@ -17842,7 +17846,7 @@ class _s extends Phaser.Scene {
         });
 
       }
-      let KY = yeni.length ? HY + 322 : HY;
+      let KY = yeni.length ? HY + 308 : HY;
       // karşı saldırı kazanılmadan önce seçim geri alınabilir (öbür yerin düşeceği yer de değişir)
       if (e.tur === "secim" && !e.secimsiz && !((P().bestStars[e.id] ?? 0) > 0) && !e.gunluk) {
         let degistir = () => {
@@ -17920,7 +17924,7 @@ class _s extends Phaser.Scene {
             } else if (!e.gunluk && bolumTehdit(e)?.hero === u)
               // bu bölüme önerilen kahraman: portrenin altında kısa altın etiket (ayrı bir satır düğmeye çarpıyordu)
             {
-              let ot = Kutu(this, g, py + 76, m("brf.oneri"), _ ? "oneriYesil" : "oneriAltin", { boy: 26, kontur: ["#05070d", 4], kok: [0.5, 0.5], harf: 1 });
+              let ot = Kutu(this, g, py + 106, m("brf.oneri"), _ ? "oneriYesil" : "oneriAltin", { boy: 26, kontur: ["#05070d", 4], kok: [0.5, 0.5], harf: 1 });
               if (M("z_fiyat_plakasi")) d.add(this.add.nineslice(g, ot.y, "z_fiyat_plakasi", void 0, (ot.width + 52) / 0.75, 90, 40, 40, 28, 28).setScale(0.75));
               d.add(ot);
             }
@@ -17934,7 +17938,7 @@ class _s extends Phaser.Scene {
           }));
         // seçili kahraman: adı ve komutan etkisi sütunda ortalı iki satır
         let hh = he[P().hero],
-          ay = KY + 180;
+          ay = KY + 214;
         d.add(Kutu(this, RC, ay, m(hh.nameKey), "baslikAltin", { kok: [0.5, 0], harf: 2, golge: [0, 2, "#000", 4, !1, !0], sigdir: RW }));
         // N71: tek satır rol; uzun açıklama dokununca açılan bilgi balonunda
         let rl = Kutu(this, RC, ay + 42, m(hh.passiveKey + "K"), "komutanEtki", { boy: 29, kok: [0.5, 0], sigdir: RW - 20 });
@@ -17962,7 +17966,7 @@ class _s extends Phaser.Scene {
       }
       // savaş düğmesi: kılıçlı kızıl plaka
       let BX = RC,
-        BY = PH / 2 - 108,
+        BY = PH / 2 - 96,
         sb;
       // takviyeler: düğmenin solunda üç madalyon + haberci (biri bedava). Seçilenler Savaşa Başla'da ödenir.
       let TY = PH / 2 - 128,
@@ -18042,12 +18046,12 @@ class _s extends Phaser.Scene {
       ((this.tkYenile = tkCiz), e.sonsuz || (baslik(LX, 36, m("tk.baslik"), 0, !0), tkCiz()));
       if (!e.sonsuz)
         for (let [ik, n, yon, renk] of [["ikon_hazine", P().treasure ?? 0, -1, "keseAltin"], ["ikon_elmas", P().diamonds ?? 0, 1, "keseElmas"]]) {
-          let yz = Kutu(this, LX + yon * 292, 36, sayiYaz(n), renk, { px: Math.round(OKUMA_PX * YK), kontur: ["#05070d", 5], kok: [0.5, 0.5], sigdir: 150 });
-          let sim = wt(C(this, 0, 36, ik, 1), 44);
-          // simge her zaman sayının solunda, ikisi birlikte kurdelenin dışında
-          yz.x += yon * (yz.displayWidth / 2 - (yon > 0 ? 20 : 50));
-          sim.x = yz.x - yz.displayWidth / 2 - 30;
-          t.add([yz, sim]);
+          // N151: sayı plakasız havada durmaz; plaka yazıya göre büyür, simge plakanın solunda
+          let pl = Plaka(this, 0, 36, "z_fiyat_plakasi", sayiYaz(n), renk, { px: Math.round(OKUMA_PX * YK), kontur: ["#05070d", 5], enAz: 80 }),
+            pw = pl.getBounds().width;
+          pl.x = LX + yon * 292 + yon * (pw / 2 - (yon > 0 ? 20 : 50));
+          let sim = wt(C(this, pl.x - pw / 2 - 28, 36, ik, 1), 48);
+          t.add([pl, sim]);
         }
       if (M("brf_dugme_savas")) {
         sb = this.add.container(BX, BY);
