@@ -17190,8 +17190,8 @@ class _s extends Phaser.Scene {
     let t = P(),
       tk = (t.takvim ??= { gun: 0, son: null }),
       bugun = tk.gun % 7,
-      PW = 1600,
-      PH = 700,
+      PW = 1840,
+      PH = 780,
       alindi = !1,
       kap = this.add.container(T / 2, w / 2 + 20),
       al = async (kat) => {
@@ -17215,9 +17215,10 @@ class _s extends Phaser.Scene {
     kap.add(this.add.zone(0, 0, PW, PH).setInteractive());
     sayfaIste(this, ["efx_muhur_basma"], () => {});
     kap.add(this.add.text(0, -PH / 2 + 118, m("takvim.alt"), { ...z(26, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5));
-    let KW = 192,
-      KH = 243,
-      ARA = 16,
+    // kartlar 1.25 büyük, yazı aynı boyda: gün yazısı altın şeride sığsın (21 birimlik şerit 39 puntoyu taşırıyordu)
+    let KW = 240,
+      KH = 304,
+      ARA = 10,
       x0 = -((KW + ARA) * 7 - ARA) / 2 + KW / 2;
     TAKVIM.forEach((o, i) => {
       let x = x0 + i * (KW + ARA),
@@ -17227,7 +17228,7 @@ class _s extends Phaser.Scene {
         son = i === 6;
       if (bu && M("z_isik")) {
         // bugünün kartı arkasında nabız gibi atan ışık
-        let isik = this.add.image(x, y, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.4).setScale(330 / this.textures.get("z_isik").getSourceImage().width);
+        let isik = this.add.image(x, y, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.4).setScale(412 / this.textures.get("z_isik").getSourceImage().width);
         kap.add(isik);
         this.tweens.add({ targets: isik, alpha: 0.8, scale: isik.scale * 1.14, duration: 850, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
       }
@@ -17235,13 +17236,13 @@ class _s extends Phaser.Scene {
       gecti && kart.setTint(9079434);
       kap.add(kart);
       // üstteki altın şeritte gün, ortadaki yuvada ödül, alttaki plakada miktar; takviye adı kartın altında
-      kap.add(sigdir(this.add.text(x, y + KH * (bu ? -0.301 : son ? -0.312 : -0.366), m("takvim.gun", { n: i + 1 }), z(bu ? 21 : 23, "#3a2405", "900")).setOrigin(0.5), KW * 0.54));
+      kap.add(sigdir(this.add.text(x, y + KH * (bu ? -0.306 : son ? -0.31 : -0.368), m("takvim.gun", { n: i + 1 }), z(bu ? 21 : 23, "#3a2405", "900")).setOrigin(0.5), KW * 0.54));
       let ik = takvimIkon(o);
-      M(ik) && kap.add(wt(C(this, x, y + KH * 0.015, ik, 1), o.tk ? 82 : 76).setAlpha(gecti ? 0.4 : 1));
+      M(ik) && kap.add(wt(C(this, x, y + KH * 0.015, ik, 1), o.tk ? 102 : 95).setAlpha(gecti ? 0.4 : 1));
       kap.add(sigdir(this.add.text(x, y + KH * 0.335, o.tk ? "×1" : takvimYazi(o), z(27, "#1c0f00", "900")).setOrigin(0.5), KW * 0.56));
       // kart altı kısa ad her kartta (ritim)
       kap.add(sigdir(this.add.text(x, y + KH / 2 + 26, m("takvim.ad." + (o.tk ?? (o.diamonds ? "elmas" : "hazine"))), { ...z(30, "#f4dc90", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5), KW + 8));
-      if (gecti) kap.add(muhur(this, x, y, 34));
+      if (gecti) kap.add(muhur(this, x, y, 43));
       // 7. gün her zaman ayrıcalıklı: üstünden ara ara ışık süpürmesi
       if (son && !gecti) {
         let supur = () =>
@@ -17292,14 +17293,14 @@ class _s extends Phaser.Scene {
       perde = this.add.zone(T / 2, w / 2, T * 2, w * 2).setInteractive().setDepth(300);
     // yanlışlıkla çift dokunuş anı yutmasın
     bekle(250, () => perde.on("pointerup", bitir));
-    let damga = muhur(this, x, y, 52);
+    let damga = muhur(this, x, y, 64);
     (kap.add(damga), damga.setScale(2.4).setAlpha(0));
     bekle(320, () => odulSesi(this)); // ödül uçuşu + sayaç (N109)
     // N128: mühür videodan basılır (sayfa pencere açılırken istenir); henüz inmediyse eski büyüyüp oturma hareketi
     if (this.textures.exists("efx_muhur_basma"))
       p9Efx(this, "efx_muhur_basma", (sp) => {
         if (!kap.active) return void sp.destroy();
-        (sp.setPosition(x, y).setDisplaySize(200, 200), kap.add(sp));
+        (sp.setPosition(x, y).setDisplaySize(250, 250), kap.add(sp));
         sp.once("animationcomplete", () => (damga.active && damga.setScale(1).setAlpha(1), sp.destroy()));
         bekle(400, () => kap.active && Ie("muhur_basma", "muhur"));
       });
