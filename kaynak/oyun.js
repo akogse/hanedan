@@ -25623,7 +25623,7 @@ class Rs extends Phaser.Scene {
       zaman = this.time.now / 1000,
       CERCEVE = { dusman: "bar_cerceve_dusman", elit: "bar_cerceve_elit", boss: "bar_cerceve_boss", kahraman: "bar_cerceve_dost", asker: "bar_cerceve_dost", insa: "bar_cerceve_dost" },
       KEN = { dusman: 4602422, elit: 13081150, boss: 14726224, kahraman: 13938487, asker: 6987402 },
-      BOY = { boss: 13, kahraman: 11 },
+      BOY = { boss: 14, kahraman: 11, dusman: 12, elit: 12 }, // N153-d: düşman barı telefonda okunsun (8 -> 12 px, 60 -> 90 px)
       // barın üst kenarı: çerçevenin alt kenarı tepenin 4 px üstünde kalır (tüm birimlerde aynı kural)
       uzerine = (ust, w, tur) => {
         let h = BOY[tur] ?? 8,
@@ -25706,9 +25706,9 @@ class Rs extends Phaser.Scene {
     for (let s of this.enemies) {
       if (!s.alive) continue;
       let tur = s.boss ? "boss" : s.elite ? "elit" : "dusman",
-        a = uzerine(figurUstu(s.view, s.body, s.flying ? 1.15 : 1), s.boss ? 130 : 60, tur);
+        a = uzerine(figurUstu(s.view, s.body, s.flying ? 1.15 : 1), s.boss ? 130 : 90, tur);
       if (s.hp < s.maxHp || s.elite || s.shieldHp > 0)
-        t(s.x, a, s.boss ? 130 : 60, s.hp / s.maxHp, s.boss ? 15228448 : s.elite ? 11027210 : 13379634, s.shieldHp / s.maxHp, s, tur);
+        t(s.x, a, s.boss ? 130 : 90, s.hp / s.maxHp, s.boss ? 15228448 : s.elite ? 11027210 : 13379634, s.shieldHp / s.maxHp, s, tur);
       let i = s.x - 26,
         r = a - 17,
         n = (o, k) => {
