@@ -24,3 +24,4 @@ Kaynak: 17 Aralık, N89 ekran kontrolleri (bilgisayarda headless Chrome; iPhone'
 - Yeni düşman kartı ve savaş konuşması açılırken ses yok: kısa bir açılış sesi (kart çevirme / parşömen) eklenebilir.
 - Rün sekmesinde yuva dokunma alanları ~32 px (önerilen 44): yuva aralığı açılacak yerleşim gerekiyor.
 - Emanet sekmesinde iki dokunma alanı üst üste.
+- **GÖRSEL TARAMA BİTTİ — Paket 10 listesi kesin (çalışan, 21 Ara):** eksiksiz istek listesi `notlar/inceleme/paket10/liste.md` (40 satır: dosya adı, boyut, nerede, ne için, referans görsel aynı klasörde). Bu dosyadaki eski "Paket 10" satırlarının geçerli olanları listededir; listede "İstekten ÇIKANLAR" bölümü görsel istemeyenleri açıklar. Taranamayanlar (kayıt altında): stüdyo videosu, BAŞLA sonrası geçiş videosu, yükleme çubuğu, brifing haberci takviye kartı, günün ilk hediyesi, gerçek reklam. Bombe cam: `N121/bombe_prompt.md` (bekliyor).
