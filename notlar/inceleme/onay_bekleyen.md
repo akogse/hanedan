@@ -65,3 +65,8 @@ Görüntüler "sonra" hâlidir (932x430 TR). "Önce" için 17 Ara akşamındaki 
 - Oyun içinden atılan hata okunur yığın iziyle geldi (`index.html:4370:21 in Ge`, `index.html:7990:6`). `index.html` küçültülmediği için kaynak haritası ve sentry-cli/auth token GEREKMİYOR.
 - Bulgu ve düzeltme: panoda IP'den türetilmiş ŞEHİR görünüyordu (IP saklama kapalı olduğu hâlde). Olaya boş `user.geo` eklendi; sonraki olayda konum yok.
 - İlk iki sınama olayında şehir bilgisi Sentry'de kayıtlı kaldı (yalnız kendi sınamamız).
+
+## T26 (21 Ara) — çalışan kararı ve kullanıcı kararları
+- KARAR (çalışan): Sarya'nın 5 yıldız üstün büyüsü kodda etkisizdi; Avcı İşareti süresi 10 → 16 sn, arama alanı x1,6 (öteki üstün büyülerin katsayısı). Kartal Yuvası/Ok Yağmuru kritiği, Thorgar'ın Rün Taşı bonusu, kışla ustalığı ve Ateş rününün asker hasarı artık gerçekten uygulanıyor. Denge tabloları değişmedi; bu dört durumda oyun biraz güçlendi, denge simülasyonu koşulmadı.
+- Kullanıcı kararı: Rün Taşı menzilindeki kulede Ejder Kalbi / Demirci Ateşi / Örs / Mabet çarpanları toplanmıyor (büyüğü alınıyor). Varsayılan: böyle kalıyor (toplamak dengeyi değiştirir).
+- Kullanıcı kararı: günlük/haftalık/akında kahraman güçleri kapalıyken ganimetin kule hızı ve asker canı açık kalıyor. Varsayılan: böyle kalıyor.
