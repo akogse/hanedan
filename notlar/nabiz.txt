@@ -2,3 +2,4 @@
 21.12 15:48 | yeni N yok; kapsam icin ekran denetimleri (Chrome, WebKit, eski kayit) kosuyor
 21.12 15:49 | N127 alindi: T29 bitti ve push (yazi tipi/Phaser lisans bildirimi eklendi); T26 alt ajanda, ekran denetimleri (T12,T14-T22) kosuyor
 21.12 16:04 | T26 bitti ve push (metinler koda uyduruldu, 4 uygulanmayan etki duzeltildi, gecit 0); T29 bitti; ekran denetimi (T12,T14-T22) kosuyor, siradaki T27 ve akis satirlari
+21.12 16:18 | yeni N yok; ekran denetimi sure siniri duzeltilip yeniden basladi (yaklasik 1 saat Chrome + WebKit); TR ilk bulgulari: etkinlikte cift dokunus ust uste pencere, T12/T14/T19 adaylari inceleniyor
