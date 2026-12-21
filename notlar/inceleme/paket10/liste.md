@@ -46,6 +46,8 @@ Referans görüntüler bu klasörde. N118 görsel tarama kolu (kol3) 21 Ara: one
 | 39 | anim_kh_zafer_thorgar.webp | kare 256×369, 24 kare | Zafer ekranı kahraman animasyonu | Bazı karelerde çekicin üstünde turuncu blok leke | ref_zafer_kareler.png |
 | 40 | logo_seffaf.webp (yeniden) | 1920×1080, şeffaf, aynı yerleşim | Açılış logosu | Slogan altında solda dikdörtgen parça eksik, harf çevreleri yer yer yarı saydam. Logo yazılıdır (yazı yok kuralının istisnası) | ref_akis_logo.jpg |
 
+**#15–36 (N126 kaynak araması, 21 Ara):** 22 sayfanın hiçbirinde kaynak video/kare yok (`../N126_anim_kaynak.md`). İstek şöyle yazılmalı: **figür oyundaki boyuyla AYNI kalsın, kare gereken kadar genişlesin/yükselsin** (tablodaki kare ölçüsü en küçük değil; her yanda en az 8 px boşluk). Kare boyutu ve origin ayarını kodda ben yaparım.
+
 ## İstekten ÇIKANLAR (görsel istenmiyor)
 - **`cam_rodaj_birincil/ikincil`:** onaylı cam görseli geldi ve bağlı (`assets/cam_bombeli.webp` 722×165; `kaynak/oyun.js` ~11884). N121/N122 başka kolda yayıyor.
 - **`rozet_seviye`:** `assets/brf_seviye_rozeti.webp` (109×128) zaten var; brifing ve kahraman kartında kullanılıyor. Savaştaki 4 daire (`buildHeroPanel`) bununla değiştirilecek (kod).
