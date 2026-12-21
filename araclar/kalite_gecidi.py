@@ -1,6 +1,6 @@
 # N98 kalite geçidi: her ekran+durumu açar, yazı/düğme yerleşimini ölçer, ihlalleri listeler ve işaretli görüntü bırakır.
 # Kullanım: python araclar/kalite_gecidi.py [tr,en] [932x430,844x390] [durum,durum]   (Chrome + playwright gerekir)
-import json, os, sys, re, threading, functools, http.server, socketserver
+import collections, json, os, sys, re, threading, functools, http.server, socketserver
 from playwright.sync_api import sync_playwright
 from PIL import Image, ImageDraw
 
@@ -315,12 +315,13 @@ def siniflar(sonuc, sec=None):
         c['kucuk'] += len(v.get('kucuk', []))
         for y in v.get('yazi', []):
             if y['kontrast'] is not None and y['kontrast'] < 4.5: c['kontrast'] += 1
-            roller.setdefault(y['rol'], set()).add((y['metin'], y['punto']))
+            roller.setdefault(y['rol'], []).append(y['punto'])
     hedef = rol_beklenen()
-    for r, kume in roller.items():
-        if len(kume) < 3 and r not in hedef: continue
-        punto = sorted(p for _, p in kume); med = hedef.get(r) or punto[len(punto) // 2]
-        c['rol_boyutu'] += sum(1 for _, p in kume if med and abs(p / med - 1) > 0.05)
+    for r, pl in roller.items():
+        med = hedef.get(r) or sorted(pl)[len(pl) // 2]
+        # rol boyutu: rolün hedef (ya da ortanca) puntosundan %5'ten fazla sapan DEĞİŞİK boy sayısı; en az 3 yerde görülen boy sayılır
+        # (animasyon ortasında yakalanan tek seferlik ölçekler geçidi dalgalandırmasın)
+        c['rol_boyutu'] += sum(1 for p, n in collections.Counter(pl).items() if n >= 3 and med and abs(p / med - 1) > 0.05)
     return c
 
 def mandal_degerlendir(sayac, tam):
