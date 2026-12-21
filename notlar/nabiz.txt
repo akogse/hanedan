@@ -1,2 +1,1 @@
-17:05 acil N133
-21.12 17:10 | N133: eldeki is kaydedildi+push (N128 baglama, N129 kurt, giris odulu buyutme, brifing tween); N130 basladi
+17:14 komuta
