@@ -1,0 +1,244 @@
+// ARAYÜZ TAKIMI (N134-2). Ekranda yazı yalnız bu dosyadaki bileşenlerle kurulur:
+//   Panel (pencere + başlık kurdelesi), Kurdele (sabit sanat, yazı şeritte), Plaka (içerik kadar görsel kutu),
+//   Kutu (yazı bloğu), Dugme / MenuDugme / SesAnahtari, Muhur / BildirimMuhru, UcanSayi (tek uçan yazı istisnası).
+// İç yuvalar YUVALAR'dan gelir (derle.py, araclar/yuvalar.json'u gömer; geçit aynı dosyayla denetler).
+// Renk, kalınlık, kontur burada rol olarak tanımlıdır; N117 rol boyaması (yaziRol) her yazıya kendiliğinden uygulanır.
+// Bileşen dışı add.text sayısı artamaz (araclar/gerileme.py: arayuz_mandal).
+// px: sabit boy; px yoksa boy çağrıdan gelir ve z() ile aynı okuma tabanından geçer. dd: başlık ailesi.
+const ARAYUZ_ROL = {
+  panelBaslik: { px: 44, agirlik: "700", renk: "#d9b25a", kontur: ["#3a2206", 4], harf: 2.5, golge: [0, 3, "#000000", 6, !1, !0] },
+  afis: { dd: !0, px: 44, agirlik: "700", renk: "#ffe6a0", kontur: ["#1a1206", 6], harf: 3, golge: [0, 3, "#000", 8, !1, !0] },
+  uyariBaslik: { dd: !0, px: 44, agirlik: "900", renk: "#ff9a6a", kontur: ["#1a0804", 6], harf: 2 },
+  sayac: { dd: !0, px: 48, agirlik: "900", renk: "#f4dc90" },
+  govde: { agirlik: "700", renk: "#f1e7cd" },
+  eposta: { agirlik: "700", renk: "#e9d9ae" },
+  soluk: { agirlik: "700", renk: "#b9b29e" },
+  bilgi: { agirlik: "800", renk: "#9fd0ff" },
+  deger: { agirlik: "800", renk: "#f4dc90" },
+  eksik: { agirlik: "800", renk: "#c98a7a" },
+  bolum: { agirlik: "900", renk: "#c9a24a", harf: 3 },
+  oge: { agirlik: "900", renk: "#f2e6c8" },
+  murekkep: { agirlik: "800", renk: "#3b2412" },
+  krem: { agirlik: "800", renk: "#e9e1cc" },
+  rapor: { agirlik: "900", renk: "#e9e1cc", kontur: ["#05070d", 4] },
+  raporSon: { agirlik: "900", renk: "#ffd27a", kontur: ["#05070d", 4] },
+  oneri: { agirlik: "900", renk: "#9fd0ff", kontur: ["#05070d", 4] },
+  aliskanlik: { agirlik: "800", renk: "#e9d49a", kontur: ["#05070d", 4] },
+};
+// yazı bloğu. o: boy, sar (satır genişliği), ara (satır arası), hiza, kok [ox, oy], sigdir (en çok genişlik)
+function Kutu(sc, x, y, metin, rol, o = {}) {
+  let r = ARAYUZ_ROL[rol],
+    st = { fontFamily: r.dd ? DD : D, fontStyle: r.agirlik, fontSize: (r.px ?? Math.max(YAZI_TABAN, Math.round(o.boy * YK))) + "px", color: r.renk };
+  if (r.kontur) ((st.stroke = r.kontur[0]), (st.strokeThickness = r.kontur[1]));
+  if (o.sar) st.wordWrap = { width: o.sar, useAdvancedWrap: !0 };
+  if (o.ara !== void 0) st.lineSpacing = o.ara;
+  if (o.hiza) st.align = o.hiza;
+  let t = sc.add.text(x, y, metin, st);
+  if (o.kok) t.setOrigin(o.kok[0], o.kok[1]);
+  if (r.harf) t.setLetterSpacing(r.harf);
+  if (r.golge) t.setShadow(...r.golge);
+  if (o.sigdir) sigdir(t, o.sigdir);
+  return t;
+}
+// içerik kadar görsel kutu: yazı görselin iç yuvasında ortalanır, kutu yazıya göre boyanır (enAz altına inmez).
+// Yükseklik geçidin ölçtüğü mürekkep kutusundan hesaplanır (satır boşluğu yuvaya sayılmaz). (x, y) görselin ortası.
+function Plaka(sc, x, y, gorsel, metin, rol, o = {}) {
+  let [x0, y0, x1, y1] = YUVALAR[gorsel][o.yuva ?? 0],
+    t = Kutu(sc, 0, 0, metin, rol, { ...o, kok: [0.5, 0.5], hiza: "center" }),
+    satir = t.height / t.getWrappedText().length,
+    W = o.gen ?? Math.ceil(t.width / (x1 - x0)),
+    H = Math.max(o.enAz ?? 0, Math.ceil((t.height - 0.44 * satir) / (y1 - y0)) + 8),
+    c = sc.add.container(x, y);
+  if (M(gorsel)) c.add(C(sc, 0, 0, gorsel, 1).setDisplaySize(W, H));
+  t.setPosition(o.dx ?? 0, ((y0 + y1) / 2 - 0.5) * H);
+  c.add(t);
+  c.yazi = t;
+  c.yuk = H;
+  return c;
+}
+// sanat oranı bozulmayan şerit/afiş: yazı yuvanın düz bandında. o.gen sayı ya da yazı genişliğinden hesap.
+// Görsel ve yazı ayrı döner (çağıran aynı kaba ekler; açılış hareketi yalnız görselde olabilir).
+function Kurdele(sc, x, y, gorsel, metin, rol, o = {}) {
+  let [x0, y0, x1, y1] = YUVALAR[gorsel][o.yuva ?? 0],
+    yazi = Kutu(sc, x, 0, metin, rol, { ...o, kok: [0.5, 0.5] }),
+    gen = typeof o.gen === "function" ? o.gen(yazi.width) : o.gen,
+    im = sc.add.image(x, y, gorsel);
+  im.setDisplaySize(gen, (gen * im.height) / im.width);
+  yazi.setY(y + ((o.merkez ?? (y0 + y1) / 2) - 0.5) * im.displayHeight + (o.dy ?? 0));
+  let enCok = gen * (o.genOran ?? x1 - x0);
+  if (yazi.width > enCok) yazi.setScale(enCok / yazi.width);
+  return { gorsel: im, yazi };
+}
+// pencere: panel çerçevesi + (varsa) başlık kurdelesi
+function Panel(e, t, s, a, i, r) {
+  let n = e.add.container(t, s),
+    o = e.add.graphics();
+  if ((n.add([o, us(e, a + 24, i + 24)]), r)) {
+    if (M("baslik_seridi")) {
+      // yazı şeridin mavi kadife bandının ortasında (merkez %61); taç direklerine pay kalsın diye yazı en çok %46
+      let k = Kurdele(e, 0, -i / 2 - 10, "baslik_seridi", G(r), "panelBaslik", { gen: (yg) => Math.min(a + 40, Math.max(yg / 0.46, 520)), merkez: 0.613, dy: 1, genOran: 0.46 });
+      n.add([k.gorsel, k.yazi]);
+    } else n.add(Kutu(e, 0, -i / 2 - 2, G(r), "panelBaslik", { kok: [0.5, 0.5] }));
+  }
+  return n;
+}
+// uçan hasar / ödül rakamı: bileşen dışı yazının tek istisnası (havuzlanır, biçimi rakamYaz kurar)
+function UcanSayi(sc) {
+  return sc.add.text(0, 0, "", { fontFamily: Gs, fontStyle: "900", fontSize: "39px", color: "#ffffff", stroke: "#2a1d14", strokeThickness: 7 }).setOrigin(0.5);
+}
+// eski kısa adlar: çağrı yerleri aynı bileşeni kullanır
+const F = Dugme,
+  pe = Panel;
+// "alındı / tamam" mührü: lacivert zemin, altın halka ve altın işaret (yeşil onay işaretinin yerine)
+function muhur(sc, x, y, r = 30) {
+  if (M("alindi_muhru")) return sc.add.container(x, y, [wt(sc.add.image(0, 0, "alindi_muhru"), r * 2.3)]);
+  let c = sc.add.container(x, y),
+    g = sc.add.graphics();
+  (g.fillStyle(0, 0.45), g.fillCircle(2, 3, r), g.fillStyle(1250856, 1), g.fillCircle(0, 0, r), g.lineStyle(Math.max(2, r * 0.12), 14200904, 1), g.strokeCircle(0, 0, r), g.lineStyle(1, 16771530, 0.6), g.strokeCircle(0, 0, r * 0.8));
+  c.add(g);
+  if (M("ikon_tamam")) c.add(sc.add.image(0, 0, "ikon_tamam").setDisplaySize(r * 1.25, r * 1.25));
+  return c;
+}
+// menü düğmesi: düz zemin, ince eskitilmiş altın çerçeve; yazı kullanılabilir iç alana (çerçeve içi) göre ortalanır
+// N88: menü düğmeleri oyunun düğme görselleri; basılı hal ölçek + ton (kodla çizilen levha yok)
+function menuDugme(e, x, y, yazi, cb, birincil, W = MENU.dugmeG, H = MENU.dugmeY) {
+  let c = e.add.container(x, y),
+    // taçlı görsellerin gövdesi resmin ortasından aşağıda: yazı gövdeye otursun
+    g = e.add.image(0, birincil === !0 ? 0 : -H * 0.08, birincil === "tehlike" ? "dugme_tehlike" : birincil ? "dugme_ana" : "dugme_ikincil").setDisplaySize(W * 1.06, H * (birincil ? 1.22 : 1.36)),
+    bas = (b) => (b ? g.setTint(0xbdbdbd) : g.clearTint(), e.tweens.add({ targets: c, scale: b ? 0.97 : 1, duration: b ? 60 : 80 }));
+  let t = e.add.text(0, 0, yazi, { fontFamily: MENU.yazi, fontStyle: MENU.dugmeAgirlik, fontSize: MENU.dugmePunto + "px", color: MENU.parsomen }).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0);
+  // alt uzantılı harfler (ş, ç, ğ) çerçeveye yaklaşmasın: yazı büyük harf gövdesine göre ortalanır
+  let mt = t.getTextMetrics?.();
+  if (mt) t.setY((mt.descent - mt.ascent * 0.06) / 2 - 1);
+  dugmeYazisi(t, H * 0.76);
+  mt = t.getTextMetrics?.();
+  if (mt) t.setY((mt.descent - mt.ascent * 0.06) / 2 - 1);
+  if (t.width > W - 110) t.setScale((W - 110) / t.width);
+  let z0 = e.add.zone(0, 0, W, H + MENU.dugmeArasi - 4).setInteractive({ useHandCursor: !0 });
+  (z0.on("pointerdown", () => bas(!0)), z0.on("pointerout", () => bas(!1)), z0.on("pointerup", () => (bas(!1), V("click", { volume: 0.7 }), cb())));
+  if (birincil === "tehlike") t.y -= H * 0.11; // tehlike görselinin plakası resmin ortasından yukarıda
+  c.yazi = t;
+  return (c.add([g, t, z0]), c);
+}
+// N88: okunmamış / yeni işareti tek görsel (bildirim_muhru gelene kadar kızıl mühür); sayı ortada
+function bildirimMuhru(sc, x, y, r, sayi) {
+  let k = M("bildirim_muhru") ? "bildirim_muhru" : "kizil_muhur_mektup",
+    c = sc.add.container(x, y, [wt(C(sc, 0, 0, k, 1), r * 2.4).setOrigin(0.5, k === "bildirim_muhru" ? 0.43 : 0.5)]);
+  if (sayi) c.add(sc.add.text(0, 0, String(sayi), z(Math.round(r * 1.25), "#fff4d6", "900")).setOrigin(0.5).setStroke("#3a0a08", 6));
+  return c;
+}
+// ses anahtarı: ayar adı üstte, anahtar ortada, durum (Açık / Kapalı) altta daha küçük ve mat.
+// durum hem konumdan (topuz sağda = açık, safir yuva) hem yazıdan okunur
+function sesAnahtari(e, x, y, tur) {
+  let c = e.add.container(x, y),
+    gorsel = M("kh_anahtar_yatak") && M("kh_anahtar_topuz"),
+    TW = 170,
+    TH = 58,
+    et = e.add.text(0, -TH / 2 - 32, m(tur === "music" ? "settings.music" : "settings.sfx"), { fontFamily: MENU.yazi, fontStyle: MENU.metinAgirlik, fontSize: MENU.ayarPunto + "px", color: MENU.parsomen }).setOrigin(0.5),
+    yol = e.add.graphics(),
+    yat = gorsel ? e.add.image(0, 0, "kh_anahtar_yatak") : null,
+    golge = e.add.circle(0, 4, TH * 0.36, 0, 0.55),
+    top = gorsel ? e.add.image(0, 0, "kh_anahtar_topuz") : e.add.circle(0, 0, TH / 2 - 8, 0xefe3c6),
+    dr = e.add.text(0, TH / 2 + 28, "", { fontFamily: MENU.yazi, fontStyle: MENU.metinAgirlik, fontSize: MENU.durumPunto + "px", color: MENU.durumAcik }).setOrigin(0.5);
+  if (yat) (yat.setScale(TW / yat.width), (TH = yat.displayHeight));
+  if (gorsel) top.setScale((TH * 0.72) / top.height);
+  if (et.width > 300) et.setScale(300 / et.width);
+  let ciz = (anim) => {
+    let on = Ee[tur] > 0,
+      tx = (on ? 1 : -1) * TW * 0.27;
+    yol.clear();
+    // iç yol: açıkken koyu orman yeşili, kapalıyken kömür; tutamak her iki durumda da yoldan ayrı okunur
+    (yol.fillStyle(on ? 0x2e5a35 : 0x1c1d21, 1), yol.fillRoundedRect(-TW * 0.4, -TH * 0.26, TW * 0.8, TH * 0.52, TH * 0.2));
+    if (!yat) (yol.lineStyle(2.5, MENU.cerceve, 1), yol.strokeRoundedRect(-TW / 2, -TH / 2, TW, TH, TH / 2));
+    (anim ? e.tweens.add({ targets: [top, golge], x: tx, duration: 150, ease: "Cubic.Out" }) : [top, golge].forEach((o) => o.setX(tx)));
+    gorsel ? top.setTint(on ? 0xffffff : 0x7a7670) : top.setFillStyle(on ? 0xefe3c6 : 0x6c6a66);
+    dr.setText(m(on ? "ayar.acik" : "ayar.kapali")).setColor(on ? MENU.durumAcik : MENU.durumKapali);
+  };
+  let z0 = e.add.zone(0, 0, Math.max(TW + 50, 230), TH + 120).setInteractive({ useHandCursor: !0 });
+  z0.on("pointerup", () => (sesDegistir(tur), V("ui_tik"), ciz(!0)));
+  (c.add([et, yol, ...(yat ? [yat] : []), golge, top, dr, z0]), ciz(!1));
+  return c;
+}
+// düğme: levha yazıya göre büyür, yazı küçülmez
+function Dugme(e, t, s, a, i, r, n, o = "gold", l = {}) {
+  let d = e.add.container(t, s),
+    u = !0,
+    yuv = a < i * 1.5,
+    // taçlı/zambaklı büyük sanat yalnız geniş ana düğmede; küçük düğmede sade plaka (uç süsleri yazıyı ezmesin)
+    buyuk = a >= 340 && i >= 84 && a >= i * 3.8,
+    sx = 1,
+    g = yuv ? e.add.image(0, 0, "dugme_yuvarlak") : e.add.nineslice(0, 0, buyuk ? "dg_ana" : "dg_k_ikincil", void 0, buyuk ? 600 : 260, void 0, buyuk ? 250 : 60, buyuk ? 250 : 60, 0, 0),
+    v = (bas) => {
+      let [k, ray, orta0] = DG[u ? o : "pasif"] ?? DG.stone;
+      if (yuv) {
+        let b = Math.max(a, i) * 1.12;
+        (g.setDisplaySize(b, b * 1.026), u ? (bas ? g.setTint(0xbdbdbd) : g.clearTint()) : g.setTint(0x6a6a6a));
+        return;
+      }
+      g.setTexture(buyuk ? k : k.replace("dg_", "dg_k_"));
+      if (!buyuk) (orta0 = g.height / 2 - 3.5), (ray = g.height - 6);
+      let sy = (i * (buyuk ? 1.06 : 1.04)) / ray,
+        W = (a * (buyuk ? 1.06 : 1.02)) / sy,
+        enAz = buyuk ? 520 : 140;
+      sx = sy;
+      if (W < enAz) ((sx = (sy * W) / enAz), (W = enAz));
+      (g.setSize(W, g.height), g.setScale(sx, sy), g.setPosition(0, -(orta0 - g.height / 2) * sy), bas ? g.setTint(0xbdbdbd) : g.clearTint());
+    };
+  (v(!1), d.add(g));
+  let E = null,
+    iw = 0;
+  if (l.icon) {
+    E = C(e, 0, 0, l.icon, 1).setOrigin(0.5);
+    iw = Math.min(i * 0.56, 56);
+    (E.setScale(E.scaleX * (iw / Math.max(E.displayWidth, E.displayHeight))), E.setFlipX?.(!!l.cevir), d.add(E));
+  }
+  let J = Math.round(l.size ?? 34),
+    B = e.add.text(0, 0, basHarf(r), { fontFamily: D, fontStyle: "600", fontSize: J + "px", color: MENU.parsomen }).setOrigin(0.5).setShadow(0, 2, "#000000", 4, !1, !0),
+    orta = () => {
+      // ş, ç, ğ gibi alt uzantılar çerçeveye yaklaşmasın: büyük harf gövdesine göre ortala
+      let mt = B.getTextMetrics?.();
+      if (mt) B.setY(((mt.descent - mt.ascent * 0.06) / 2 - 1) * B.scaleY);
+    };
+  d.add(B);
+  let BOY = dugmeYazisi(B, i * (buyuk ? 0.72 : 0.76), o);
+  if (E && B.text) ((iw = Math.min(i * 0.56, BOY * 1.15)), E.setScale(E.scaleX * (iw / Math.max(E.displayWidth, E.displayHeight))));
+  let N = e.add.zone(0, 0, Math.max(a + 10, 120), Math.max(i + 14, 120)).setInteractive({ useHandCursor: !0 });
+  (d.add(N),
+    (d.zone = N),
+    N.on("pointerdown", () => u && (v(!0), e.tweens.add({ targets: d, scale: 0.97, duration: 60 }))),
+    N.on("pointerout", () => (v(!1), e.tweens.add({ targets: d, scale: 1, duration: 80 }))),
+    N.on("pointerup", () => {
+      if ((v(!1), e.tweens.add({ targets: d, scale: 1, duration: 80 }), u)) (V("click", { volume: 0.7 }), n());
+    }));
+  let ee = () => {
+    // yazı levhanın iç alanında kalır (uç süslerine binmez); simge varsa simge + yazı birlikte ortalanır
+    let icH = () => (yuv ? a * 0.6 : buyuk ? Math.min(a * 0.62, Math.max(a * 0.52, a * 1.06 - 2 * 188 * sx - 4)) : a - 2 * 28 * sx),
+      ek = E ? iw + 10 : 0,
+      ic = icH();
+    // N105: yazı küçülmez, levha büyür (en çok %40): sığmayan etiket okuma boyunun altına inmesin
+    if (!yuv && B.text && B.width + (r === "" ? 0 : ek) > ic) {
+      let a1 = a * 1.4;
+      while (B.width + ek > ic && a < a1) ((a += 6), v(!1), (ic = icH()));
+    }
+    (B.setScale(Math.min(1, (ic - (r === "" ? 0 : ek)) / B.width, (i * 0.82) / B.height)), orta(), (d.gen = a));
+    if (E) {
+      let T2 = B.text ? B.displayWidth + ek : iw;
+      ((E.x = -T2 / 2 + iw / 2), (B.x = B.text ? T2 / 2 - B.displayWidth / 2 : 0));
+    }
+  };
+  return (
+    ee(),
+    (d.setLabel = (E2) => {
+      (B.setText(basHarf(E2)), ee());
+    }),
+    (d.setEnabled = (E2) => {
+      if (E2 === u) return;
+      ((u = E2), v(!1), B.setColor(E2 ? DUGME_YAZI : "#c6c8ce"), E && (E2 ? E.clearTint() : E.setTint(0x8c8c90)));
+    }),
+    d
+  );
+}
+const Muhur = muhur,
+  BildirimMuhru = bildirimMuhru,
+  MenuDugme = menuDugme,
+  SesAnahtari = sesAnahtari;

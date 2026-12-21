@@ -15,7 +15,8 @@ def oku(d):
         with open(yol(d), encoding='utf-8') as f: _onbellek[d] = f.read()
     return _onbellek[d]
 
-def oyun(): return oku('kaynak/oyun.js')
+# oyun kodu: bileşen dosyası + oyun.js (gövde aramaları ikisinde de çalışır)
+def oyun(): return oku('kaynak/arayuz.js') + oku('kaynak/oyun.js')
 
 def govde(bas):
     """oyun.js içinde `bas` regex'iyle başlayan tanımın gövdesi: aynı girintideki kapanış parantezine kadar."""
@@ -34,7 +35,7 @@ def kontrol(ad, kusur):
 def var(ad, kusur, *desenler, yer=None, dosya='kaynak/oyun.js'):
     """Düzeltmenin imzası kaynakta durmalı (yer: yalnız o tanımın gövdesinde aranır)."""
     def fn():
-        metin = govde(yer) if yer else oku(dosya)
+        metin = govde(yer) if yer else oyun() if dosya == 'kaynak/oyun.js' else oku(dosya)
         if yer and not metin: return [f'tanım bulunamadı: {yer}']
         return [f'imza yok ({yer or dosya}): {d}' for d in desenler if not re.search(d, metin)]
     STATIK.append((ad, kusur, fn))
@@ -42,7 +43,7 @@ def var(ad, kusur, *desenler, yer=None, dosya='kaynak/oyun.js'):
 def yok(ad, kusur, *desenler, yer=None, dosya='kaynak/oyun.js'):
     """Kusurun imzası kaynağa geri dönmemeli."""
     def fn():
-        metin = govde(yer) if yer else oku(dosya)
+        metin = govde(yer) if yer else oyun() if dosya == 'kaynak/oyun.js' else oku(dosya)
         if yer and not metin: return [f'tanım bulunamadı: {yer}']
         out = []
         for d in desenler:
@@ -130,8 +131,8 @@ def _():
 var('metin_kod_tutarli', 'N127/T26: metinde yazıp kodda uygulanmayan etkiler', r'"run\.etkisiz"', r'"run\.yalnizMuhafiz"', r'"hud\.branchLocked"')
 
 # ---------------------------------------------------------------- düğme / görsel (kodla çizim yerine sanat)
-var('dugme_F_gorsel', 'N97: F() düğmeleri kodla çiziliyordu', r'"dugme_yuvarlak"', r'"dg_ana" : "dg_k_ikincil"', yer=r'function F\(')
-yok('dugme_F_cizim', 'F() yine graphics ile çiziyor', r'add\.graphics\(\)', yer=r'function F\(')
+var('dugme_F_gorsel', 'N97: F() düğmeleri kodla çiziliyordu', r'"dugme_yuvarlak"', r'"dg_ana" : "dg_k_ikincil"', yer=r'function Dugme\(')
+yok('dugme_F_cizim', 'F() yine graphics ile çiziyor', r'add\.graphics\(\)', yer=r'function Dugme\(')
 var('menu_dugme_gorsel', 'N88: menü düğmeleri kodla çiziliyordu', r'"dugme_tehlike" : birincil \? "dugme_ana" : "dugme_ikin', yer=r'function menuDugme\(')
 var('muhur_gorseli', 'Ödül mührü kodla çizim yerine alindi_muhru', r'M\("alindi_muhru"\)\) return', yer=r'function muhur\(')
 var('bildirim_muhru', 'N88: yeni işareti tek görsel', r'"bildirim_muhru" : "kizil_muhur_mektup"')
@@ -259,7 +260,9 @@ def _():
         t = yol(m.group(1))
         if not os.path.exists(t): return m.group(0)
         with open(t, 'rb') as f: return '"' + m.group(1) + '?v=' + hashlib.md5(f.read()).hexdigest()[:8] + '"'
-    bek = oku('kaynak/sablon.html').replace('/*OYUN_KODU*/', re.sub(r'"((?:assets|ses|canli|acilis)/[^"?]+)"', izli, oku('kaynak/vakayiname.js') + oku('kaynak/gelir.js') + oku('kaynak/analitik.js') + '\n' + oyun()))
+    yv = json.loads(oku('araclar/yuvalar.json')); yv.pop('_aciklama', None)
+    kod = 'const YUVALAR = ' + json.dumps(yv, separators=(',', ':')) + ';\n' + oku('kaynak/arayuz.js') + oku('kaynak/vakayiname.js') + oku('kaynak/gelir.js') + oku('kaynak/analitik.js') + '\n' + oku('kaynak/oyun.js')
+    bek = oku('kaynak/sablon.html').replace('/*OYUN_KODU*/', re.sub(r'"((?:assets|ses|canli|acilis)/[^"?]+)"', izli, kod))
     return [] if bek == oku('index.html') else ['index.html kaynakla uyuşmuyor: python kaynak/derle.py']
 
 @kontrol('eksik_dosya', 'Koddaki görsel/ses yolu dosyasız (eksik doku, sessiz an)')
@@ -377,6 +380,21 @@ def tavan(ad, kusur, desen, en_cok):
         return [f'{desen}: {n} > tavan {en_cok}'] if n > en_cok else []
     STATIK.append((ad, kusur, fn))
 
+# N134-2 arayüz takımı: ekranda yazı yalnız kaynak/arayuz.js bileşenleriyle kurulur. Hedef 0; o zamana kadar mandal:
+# sayı artarsa KIRMIZI, azalırsa tavan aynı işlemde indirilir (inmeyen tavan da KIRMIZI).
+ARAYUZ_TAVAN = 330
+
+def bilesen_disi_yazi():
+    desen = re.compile(r'\badd\s*\.\s*(?:text|bitmapText)\s*\(|\bmake\s*\.\s*text\s*\(')
+    return sum(len(desen.findall(oku('kaynak/' + f))) for f in sorted(os.listdir(yol('kaynak'))) if f.endswith('.js') and f != 'arayuz.js')
+
+@kontrol('arayuz_mandal', 'N134: bileşen dışında serbest add.text (Plaka/Kurdele/Dugme/Kutu/Panel/Muhur kullanılır; uçan sayı: UcanSayi)')
+def _():
+    n = bilesen_disi_yazi()
+    if n > ARAYUZ_TAVAN: return [f'bileşen dışı add.text {n} > tavan {ARAYUZ_TAVAN} (yeni yazı bileşenle kurulur)']
+    if n < ARAYUZ_TAVAN: return [f'bileşen dışı add.text {n} < tavan {ARAYUZ_TAVAN}: gerileme.py ARAYUZ_TAVAN = {n} yap']
+    return []
+
 # Kural 5 / N80 / P1: görsel olan kodla çözülmez (bugünkü kullanım tavan; yenisi eklenemez)
 tavan('kod_cizimi_graphics', 'Kural 5: kodla yeni çizim (graphics) eklendi', r'(?:add|make)\.graphics\(', 148)
 tavan('kod_cizimi_sekil', 'Kural 5: kodla yeni şekil (rectangle/circle/...) eklendi', r'add\.(?:rectangle|circle|ellipse|triangle|line|star|polygon)\(', 93)
@@ -386,7 +404,7 @@ yok('sayi_cihaz_yereli', 'T21: sayı biçimi oyunun diline değil cihaza bağlı
 var('sayi_binlik', 'N105: binlik ayırıcı TR "." EN ","', r'toLocaleString\(Ue\(\)\)', yer=r'function sayiYaz\(')
 var('yazi_cozunurluk', 'N117: yazı dokusu cihaz piksel oranında üretilmiyor (bulanık)', r'\.setResolution\(')
 yok('tekrar_dene_yok', 'P8: oyuncuya "Tekrar dene" ekranı', r'"(?:[^"\\\n]|\\.)*(?:[Tt]ry [Aa]gain|[Tt]ekrar [Dd]ene(?!y))(?:[^"\\\n]|\\.)*"')
-var('dugme_tepkisi', 'P9/O3: düğme dokununca basılma ve ses vermiyor', r'"pointerdown"', r'V\("click"', yer=r'function F\(')
+var('dugme_tepkisi', 'P9/O3: düğme dokununca basılma ve ses vermiyor', r'"pointerdown"', r'V\("click"', yer=r'function Dugme\(')
 var('dugme_tepkisi_menu', 'P9/O3: menü düğmesi tepkisiz', r'"pointerdown"', r'V\("click"', yer=r'function menuDugme\(')
 
 @kontrol('emoji_kodda_yok', 'N97/P1: sözlük dışında, koddaki bir metinde emoji/özel simge')
