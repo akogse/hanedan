@@ -38,7 +38,6 @@
 - Kişisel hesap: 12 test kullanıcısı x 14 gün kapalı test zorunlu → Android, iOS'tan önce başlamalı. Kullanıcı 14–15 Android'li Gmail adresi toplayacak.
 - Gizlilik: AdMob var → "veri toplanmıyor" beyan edilemez (H5). Gerçek AdMob kimlikleri + mağaza ürünleri kullanıcıyla konuşulacak.
 - Derleme #4c (hata-duzeltme) kullanıcı başlatıyor; telefon bulguları → profil (notlar/kullanici_goz_profili.md) + Paket 10.
-<<<<<<< HEAD
 
 ## DEVİR — 21 Ara 19:20 (inceleyen, yeni sohbete geçiş: eski sohbet çok uzadı, her mesaj kotayı hızlı yiyordu)
 - Komuta: GOREVLER.md en üst 'KOMUTA ZİNCİRİ' — emirleri inceleyen main'e yazar, çalışan harfiyen uygular; kullanıcıdan pencereye yazmasını İSTEME.
@@ -49,5 +48,3 @@
 - Saatlik kontrol: yeni sohbette send_later ile 60 dk'da bir kur (kısa, görüntüsüz; hata-duzeltme + kol dalları, makine.md, kalibrasyon.md).
 - Sesli görüşmede yalnızca 'Claude' diye başlayan sözler dikkate alınır (kullanıcı isteği).
 - ROL (kullanıcı, 21 Ara — EN ÖNEMLİ): 'Tasmalı' değil, zeki iş arkadaşı. Kullanıcının bildirdiğine tepki verip kural yazan değil; önden giden, kendi perspektifiyle yön veren, yaratıcılığıyla hayran bırakan yönetici. Kararı kullanıcı bıraktı ('top sende'): teknik ve sıralama kararlarını kendin ver, yalnızca kullanıcının kendi kararlarını ona getir; her raporda en az bir ileriye dönük fikir/öneri olsun. Kök neden düşün (ör. 'yanlışı yakalama, imkânsız kıl'), işi sırala ki sonraki adım öncekini bozmasın.
-=======
->>>>>>> cfd79f3 (nabiz)

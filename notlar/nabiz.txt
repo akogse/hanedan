@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 18:36 N136 cok kollu
 21.12 18:38 | ALDIM N136: 10 cekirdek/16 GB/RX580; Kol B (anim), C (test hazirligi), D (vakayiname) baslatiliyor; Kol A (bende) N132
 21.12 18:43 | ALDIM N137. Kol C bitti (0942611); birlesik tam gecit suruyor
@@ -38,7 +37,6 @@
 21.12 21:17 | KULLANICI GORSEL HAZIR: hata-duzeltme notlar/inceleme/kullanici_gorsel/ (16 jpg). Not: kuzgun saldiri animasyonu oyunda hic oynamiyor olabilir (ucanlar kilitlenmiyor)
 21.12 21:18 | Gece dongusu: KTX2 yeniden kodlaniyor; kuzgun saldiri animasyonu inceleniyor
 21.12 21:24 | PUSH 11 KTX2 (N146 bitti). once_sonra brifing_32 soluk karesi kusur degil, tam kare eklendi. Kuzgun saldiri animasyonu kullanilmiyor: ucanlar engellenmez, tasarim geregi (degistirmedim)
-=======
 17:14 komuta
 21.12 17:17 | ALDIM N130-N134; N130-B yuvalar.json + gecit kurali calisiyor, 89 yuva bulgusu ayiklaniyor
 21.12 17:22 | ALDIM N135 (sirada, yol haritasi 3. adim). N130-A bitti (95 kontrol), N130-B: 4 gercek yuva kusuru duzeltildi, gecit kosuyor
@@ -48,4 +46,3 @@
 21.12 17:43 | N130 A+B, N131(1) push edildi (TR/EN gecit 0, gerileme 0). Bagimsiz goz tur1: 68 bulgu, simdi gideriliyor
 21.12 17:48 | Gece dongusu: yeni N yok; bagimsiz goz bulgulari iki alt ajanda (bg-a harita/brifing/savas, bg-b pencereler) gideriliyor
 21.12 18:18 | Gece dongusu: yeni N yok; bagimsiz goz bulgulari alt ajanlarda suruyor
->>>>>>> cfd79f3 (nabiz)
