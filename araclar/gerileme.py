@@ -228,13 +228,18 @@ def _():
     ac = [d for d in ('kaynak/oyun.js', 'kaynak/derle.py', 'index.html') if re.search(r'EkonomiSezon|ekonomi_sezon', oku(d))]
     return [f'kapalı modül bağlanmış: {ac}'] if ac else []
 
+@kontrol('gelir_kurallari', 'N142: teklif (48 sa, bir kez), son direniş sıralama modlarında kapalı, kozmetik güç vermez, uzak ayar ağsız')
+def _():
+    r = subprocess.run(['node', '--test', yol('araclar', 'gelir_testi.js')], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return [] if r.returncode == 0 else ['node --test araclar/gelir_testi.js kırmızı']
+
 @kontrol('derleme_guncel', 'Birleştirmede index.html eski kalır: kaynaktaki düzeltme oyuna gitmez')
 def _():
     def izli(m):
         t = yol(m.group(1))
         if not os.path.exists(t): return m.group(0)
         with open(t, 'rb') as f: return '"' + m.group(1) + '?v=' + hashlib.md5(f.read()).hexdigest()[:8] + '"'
-    bek = oku('kaynak/sablon.html').replace('/*OYUN_KODU*/', re.sub(r'"((?:assets|ses|canli|acilis)/[^"?]+)"', izli, oku('kaynak/vakayiname.js') + oku('kaynak/analitik.js') + '\n' + oyun()))
+    bek = oku('kaynak/sablon.html').replace('/*OYUN_KODU*/', re.sub(r'"((?:assets|ses|canli|acilis)/[^"?]+)"', izli, oku('kaynak/vakayiname.js') + oku('kaynak/gelir.js') + oku('kaynak/analitik.js') + '\n' + oyun()))
     return [] if bek == oku('index.html') else ['index.html kaynakla uyuşmuyor: python kaynak/derle.py']
 
 @kontrol('eksik_dosya', 'Koddaki görsel/ses yolu dosyasız (eksik doku, sessiz an)')

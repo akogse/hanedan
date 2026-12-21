@@ -20,6 +20,13 @@
 
 - **Habercisiz Krallık dönüşümü:** `habercisizDonusum` = ürünü olan (satın alma ya da geri yükleme) / cihaz.
 
+## Ana bağlı teklif ve A/B (N142)
+- **Gösterim → satın alma:** `teklifDonusum` = teklifi süresi içinde alan / teklif penceresini gören cihaz (mağazadan alsa da sayılır). `teklifGrup.a` / `.b` aynı oranın grup kırılımı.
+- **A/B altyapısı:** `kaynak/gelir.js` `uzakAyarUygula({genel, gruplar:{a,b}})`; anahtarlar `teklifAcik`, `teklifSaat` (24-72), `sonDirenisSn` (0-15), sınır dışı değer yok sayılır. Grup cihazda teklif başlarken çekilir (`kayit.ab`). Şablon `sunucu/remoteconfig.template.json` → `gelir`.
+- **Bağlı değil:** istemci Remote Config'i okumuyor (Kol E canlı değil); şu an iki grup aynı varsayılanı alır, aradaki fark anlamsızdır. **Fiyat A/B** kodda yok: mağaza fiyatı ürüne bağlıdır; ya Play fiyat deneyi / App Store fiyat denemesi ya da ikinci ürün kimliği gerekir.
+- **Ödüllü reklam noktaları:** `odullu.ganimet` (zafer ganimetini katla) ve `odullu.ikinciSans` (son direniş).
+- Örneklem küçükken (< 100 gösterim) gruplar karşılaştırılmaz.
+
 ## Kapalı test sonu (N141)
 Reklam geliri hedefin altındaysa `odulluGunBasina`, `reklamIzleyenOrani` ve `habercisizDonusum` ile yeniden değerlendirilir. Geçiş reklamı geri gelmez; tek seçenek yeni gönüllü ödüllü reklam noktası eklemek. Hedef rakamı henüz yazılmadı.
 

@@ -72,6 +72,7 @@ Görüntüler "sonra" hâlidir (932x430 TR). "Önce" için 17 Ara akşamındaki 
 - Kullanıcı kararı: günlük/haftalık/akında kahraman güçleri kapalıyken ganimetin kule hızı ve asker canı açık kalıyor. Varsayılan: böyle kalıyor.
 
 ## Görsel istekleri
+- Kozmetik mağaza (N142-3; görseller gelmeden oyuncuya kapalı): kale arması `arma_kurt`, `arma_ejder` (saydam zemin, kapı ve sancak üstünde kullanılacak); zafer sancağı `sancak_zafer`; kule görünümü `kule_kuzey`, `kule_col` (her biri mevcut tüm kule türleri, seviyeleri ve dalları için takım; mevcut kule görselleriyle aynı boyut ve oturma noktası); Sefer Sancağı ücretli şeridi için sezon başına `arma_sN`, `sancak_sN`, `kale_sN` (kale görünümü: hasar aşamalarıyla). Mağaza ekranı için her ürünün küçük önizlemesi.
 - Vakayiname boss gravürleri (N140-4), 10 adet, mürekkep çizimi, saydam zemin: Goblin Şefi (`goblinChief`), Ulu Kurt (`alphaWolf`), Haydut Yüzbaşı (`banditCaptain`),
   Garrik (`garrik`), Iskar (`iskar`), Kemik Kral (`kemikKral`), Kızıl Haberci (`kizilHaberci`), Varhol Komutanı (`varholKomutani`), Buz Trolü Reisi (`buzTroluReisi`),
   Kemik Dev Atası (`kemikDevAta`).
