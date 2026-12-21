@@ -336,6 +336,6 @@ def main():
     for ad, kusur, x in ger: print('gerileme KIRMIZI', ad, kusur, '->', x)
     toplam['gerileme'] = len(ger)
     print('TOPLAM', toplam)
-    if ger: sys.exit(1)
+    if any(v for v in toplam.values() if isinstance(v, (int, float))): sys.exit(1)  # N131: her ihlal geçidi durdurur
 
 if __name__ == '__main__': main()
