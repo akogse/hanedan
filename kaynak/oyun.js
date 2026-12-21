@@ -3436,6 +3436,8 @@ var zt = {
     ses_kahraman_thorgar_emir_en: "ses/ses_kahraman_thorgar_emir_en.mp3",
     ses_kahraman_thorgar_secim_2_en: "ses/ses_kahraman_thorgar_secim_2_en.mp3",
     ses_kahraman_thorgar_zafer_en: "ses/ses_kahraman_thorgar_zafer_en.mp3",
+    kizilay_isabet: "ses/kizilay_isabet.mp3",
+    tac_giyme_fanfar: "ses/tac_giyme_fanfar.mp3",
     balista: "ses/balista.mp3",
     combo_asiriyuk: "ses/combo_asiriyuk.mp3",
     combo_buhar: "ses/combo_buhar.mp3",
