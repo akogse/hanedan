@@ -15418,7 +15418,7 @@ function basarimGoster() {
   // açık pencere (yeni kule, emanet, ödül) varken bekler
   if (e.sys.settings.key === "Hud" && e.pencereSay > 0) return void e.time.delayedCall(400, basarimGoster);
   let W = 900,
-    H = 204,
+    H = 260,
     sonuc = e.sys.settings.key === "Hud" && e.sonucEkrani,
     SK = sonuc ? Phaser.Math.Clamp((O / 2 - 270) / W, 0.55, 0.92) : 1,
     X0 = sonuc ? O - (W * SK) / 2 - 8 : e.sys.settings.key === "Hud" ? O / 2 : T / 2,
@@ -15436,11 +15436,11 @@ function basarimGoster() {
   let s0 = ik.scale;
   ik.setScale(0);
   // üç sabit satır: etiket, başlık, açıklama (üst üste binmesin)
-  (c.add(e.add.text(-W / 2 + 180, -82, G(m("feat.won")), { ...rolStil("bolum_basligi") }).setLetterSpacing(3)),
+  (c.add(e.add.text(-W / 2 + 180, -96, G(m("feat.won")), { ...rolStil("bolum_basligi") }).setLetterSpacing(3)),
     c.add(sigdir(e.add.text(-W / 2 + 180, -46, m("feat." + k), { fontFamily: DD, fontStyle: "900", fontSize: "39px", color: "#f4dc90" }).setShadow(0, 3, "#000", 6, !1, !0), W - 400)),
-    c.add(kutu(e.add.text(-W / 2 + 180, 4, m("feat." + k + ".d"), z(24, "#e9e1cc", "700")), W - 424, 76, 17)));
+    c.add(kutu(e.add.text(-W / 2 + 180, 6, m("feat." + k + ".d"), z(24, "#e9e1cc", "700")), W - 424, 76, 17)));
   // ödül: iki satır, simgeli (taç puanı ve elmas)
-  let tp = e.add.container(W / 2 - 152, 0);
+  let tp = e.add.container(W / 2 - 166, 0);
   [["ikon_tac", m("feat.odulTac"), "#f4dc90"], ["ikon_elmas", m("feat.odulElmas", { n: ELMAS.basarim }), "#9fd0ff"]].forEach(([ik2, yz, rk], i) => {
     let yy = -24 + i * 48;
     (M(ik2) && tp.add(wt(C(e, -60, yy, ik2, 1), 40)), tp.add(e.add.text(-34, yy, yz, { fontFamily: D, fontStyle: "700", fontSize: "39px", color: rk }).setOrigin(0, 0.5)));
@@ -26444,7 +26444,7 @@ class Os extends Phaser.Scene {
     c.add(this.add.text(0, Y + 46, "×" + ra.zMax, { fontFamily: DD, fontStyle: "900", fontSize: "40px", color: "#ffb070", stroke: "#1a0a04", strokeThickness: 5 }).setOrigin(0.5));
     Y += 104;
     KUC(m("rapor.zor"), Y);
-    c.add(sigdir(this.add.text(0, Y + 44, ra.enAz ? m("rapor.zorD", { d: ra.enAz.dalga, y: ra.enAz.yuzde }) : m("rapor.yarasiz"), z(26, ra.enAz ? "#ff9a7a" : "#f2d98a", "900")).setOrigin(0.5), gen - 60));
+    c.add(sigdir(this.add.text(0, Y + 44, ra.enAz ? m("rapor.zorD", { d: ra.enAz.dalga, y: ra.enAz.yuzde }) : m("rapor.yarasiz"), z(26, ra.enAz ? "#ff9a7a" : "#f2d98a", "900")).setOrigin(0.5), gen - 104));
     (c.setAlpha(0), this.tweens.add({ targets: c, alpha: 1, duration: 600, delay: 300 }));
     return c;
   }
@@ -28050,7 +28050,7 @@ class Os extends Phaser.Scene {
     }
     let h = ce.find((f) => f.id === e.stageId + 1),
       u = e.victory && h?.playable,
-      BYB = PY0 + PH0 / 2 - 128;
+      BYB = PY0 + PH0 / 2 - 118;
     let hb = e.victory && hzToplam > 0,
       git = (fn) => () => (e.victory ? gecisReklami(this, fn) : fn());
     if (hb) {
