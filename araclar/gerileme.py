@@ -523,6 +523,21 @@ def _():
                 out.append(u + ': KIRP kaydi yok')
     return out[:12]
 
+
+# N153: inceleyenin taze göz bulguları (savaş / harita / zafer)
+var('yuva_belirgin', 'N153-a: boş taş yuvalar savaşta hep aynı baskınlıkta (yalnız kurulabilirken belirgin olmalı)', r'yuvaBelirgin\(\)', r'altin >= enAz \? 0\.8 : 0\.4', r'tutorial === "basics"')
+var('hud_kale_serbest', 'N153-b: hız/duraklat düğmeleri kalenin üstüne biniyor', r'HX = O >= 1700 \? \[1370, 1520\]')
+var('dalga_dugme_anlam', 'N153-c: dalga sürerken düğme hâlâ "Dalgayı başlat"', r'dugmeYazisi\(e\)', r'"hud\.callNext"', r'Sonraki dalgayı çağır \+\{n\}', r'Call next wave \+\{n\}')
+var('can_bari_okunur', 'N153-d: düşman can çubuğu telefonda okunmuyor (8 px)', r'dusman: 12, elit: 12', r'130 : 90')
+var('harita_kesik_dugum', 'N153-e: harita kenarında kesik bölüm düğümü', r'dugumKesmesiz\(sc\)', r'this\.dugumKesmesiz\(Phaser\.Math\.Clamp')
+var('cag_plakali', 'N153-f: "3. ÇAĞ" yazısı plakasız havada', r'Plaka\(this, 0, 96, "agac_ad_plakasi", G\(m\("era\.3"\)\)')
+var('siradaki_belirgin', 'N153-g: sıradaki bölüm belirgin değil / geçilen yol noktaları baskın', r'rs\) this\.tweens\.add\(\{ targets: y, scale: y\.scale \* 1\.07', r'fillCircle\(q\.x, q\.y, 6\.5\)')
+var('zafer_duzen', 'N153-h..l: zafer ekranı (başlık ortalı, etiketsiz sayı, iki bilgi ayrı öğe, rapor kabı içeriğe göre, seviye hizası)', r'CX = -240', r'\? "\+" : ""\)', r'ogeler\.push\(\[ipIk', r'H = Math\.min\(640, 120 \+ 178', r'HX - 38, BY - 46')
+
+def _ilk_kez(ad):
+    import ilk_kez_oynayan as I
+    return lambda pg, o: getattr(I, ad)(pg)
+
 # süreç kuralları (dosyadan okunabilenler)
 @kontrol('gerileme_listesi_tam', 'N130-A: kontrolün notlar/inceleme/gerileme.md satırı yok')
 def _():
@@ -817,6 +832,8 @@ TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_magaza_demo', 'N148-3: mağaza paketinde demo etiketi / örnek fiyat', b_magaza_demo),
     ('t_kozmetik_guc', 'N143: rekabette kozmetik gücü sıfır, seferde en çok %8', b_kozmetik_guc),
     ('t_ogretici_kart', 'N99: öğretici kartında siyah kare', b_ogretici_kart),
+    ('t_anlasilirlik_harita', 'N153-e/g: haritada kesik düğme, sıradaki bölüm nabzı (ilk kez oynayan)', lambda pg, o: __import__('ilk_kez_oynayan').harita(pg)),
+    ('t_anlasilirlik_savas', 'N153-a/c: yuva belirginliği, dalga düğmesi/sayaç durumu (ilk kez oynayan)', lambda pg, o: __import__('ilk_kez_oynayan').savas(pg)),
 ]
 
 class Harita:

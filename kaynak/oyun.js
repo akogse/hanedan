@@ -16078,19 +16078,19 @@ class _s extends Phaser.Scene {
     if ((this.zum ?? 1) > 1.001) return sc;
     let sol = Math.min(Be, 120) + 8,
       k = this.dOlcek,
-      hw = 105 * k * 0.82;
-    for (let tur = 0; tur < 4; tur++) {
-      let kes = ce.filter((d) => d.playable && At(d.id)).map((d) => d.mapPos.x * k - sc - Ke).filter((x) => x - hw < sol && x + hw > sol);
-      if (!kes.length) break;
-      let x = kes[0],
-        ac = sol - (x - hw),
-        gizle = x + hw - sol,
-        d1 = Phaser.Math.Clamp(sc - ac, this.minScroll(), this.maxScroll()),
-        d2 = Phaser.Math.Clamp(sc + gizle, this.minScroll(), this.maxScroll());
-      sc = Math.abs(d1 - sc) <= Math.abs(d2 - sc) && d1 !== sc ? d1 : d2 !== sc ? d2 : d1;
-      if (d1 === sc && d2 === sc) break;
+      hw = 110 * k,
+      xs = ce.filter((d) => d.playable && At(d.id)).map((d) => d.mapPos.x * k - Ke),
+      kesik = (c) => xs.filter((x) => x - c - hw < sol && x - c + hw > sol).length,
+      aday = [sc];
+    for (let x of xs) aday.push(x - hw - sol, x + hw - sol); // kesik düğümü tam göster ya da tam sakla
+    let en = sc,
+      ek = kesik(sc);
+    for (let c of aday) {
+      c = Phaser.Math.Clamp(c, this.minScroll(), this.maxScroll());
+      let n = kesik(c);
+      if (Math.abs(c - sc) <= 420 && (n < ek || (n === ek && Math.abs(c - sc) < Math.abs(en - sc)))) ((en = c), (ek = n));
     }
-    return sc;
+    return en;
   }
   focusOn(e, t = !1) {
     let s = this.dugumKesmesiz(Phaser.Math.Clamp(e * this.dOlcek - at / 2, this.minScroll(), this.maxScroll()));
@@ -27842,18 +27842,32 @@ class Os extends Phaser.Scene {
           ch = this.b.castleHp,
           gerek = null;
         if (e.stars < 3) for (let h = ch + 1; h <= cm; h++) if (ba(h, cm) > e.stars) { gerek = h - ch; break; }
-        // N153-k: iki ayrı bilgi iki satırda: 1) sonuç (kalan can, puan), 2) bir sonraki yıldızın şartı (simgesiyle)
+        // N153-k: iki ayrı bilgi tek satırda ama ayrı öğe: her biri kendi simgesiyle, aralarında boşluk (1: kale canı, 2: sonraki yıldızın şartı)
         let ipucu = gerek ? m("end.yildizFark", { n: e.stars + 1, c: gerek }) : e.stars >= 3 && !this.b.gunluk && !(dolu(3) && dolu(4)) ? m(dolu(3) ? "end.yildizDemir" : "end.yildizKahramanca") : "",
           ipIk = gerek ? "ikon_yildiz" : "rozet_" + (dolu(3) ? "demir" : "kahramanca"),
-          sat = m("end.castleLeft", { n: e.hpPct }) + (!this.genisSonuc && e.rapor?.puan ? " · " + m("rapor.puan") + " " + e.rapor.puan.toLocaleString(Ue()) : "");
-        o.add(sigdir(this.add.text(0, SY + 90, yeniYildiz + sat, z(24, yeniYildiz ? "#ffe6a0" : "#cfc6ae", "700")).setOrigin(0.5), 1000));
-        if (ipucu) {
-          let it = sigdir(this.add.text(0, SY + 126, ipucu, z(24, "#f0c870", "800")).setOrigin(0.5), 900),
-            ic0 = M(ipIk) ? wt(C(this, 0, SY + 126, ipIk, 1), 34) : null,
-            gen0 = it.displayWidth + (ic0 ? 34 + 10 : 0);
-          if (ic0) (ic0.setX(-gen0 / 2 + 17), it.setX(ic0.x + 17 + 10 + it.displayWidth / 2), o.add(ic0));
-          o.add(it);
-        }
+          sat = yeniYildiz + m("end.castleLeft", { n: e.hpPct }) + (!this.genisSonuc && e.rapor?.puan ? " · " + m("rapor.puan") + " " + e.rapor.puan.toLocaleString(Ue()) : ""),
+          ogeler = [[M("ikon_can") ? "ikon_can" : "ikon_kalp", sat, yeniYildiz ? "#ffe6a0" : "#cfc6ae", "700"]];
+        if (ipucu) ogeler.push([ipIk, ipucu, "#f0c870", "800"]);
+        let yy = SY + 94,
+          parca = ogeler.map(([ik, yz, renk, ag]) => {
+            let tx = this.add.text(0, yy, yz, z(24, renk, ag)).setOrigin(0, 0.5),
+              ic0 = M(ik) ? wt(C(this, 0, yy, ik, 1), 36) : null;
+            return { tx, ic0, en: tx.width + (ic0 ? 36 + 10 : 0) };
+          }),
+          GAP = 56,
+          top = parca.reduce((a2, q) => a2 + q.en, 0) + GAP * (parca.length - 1),
+          x0 = -top / 2;
+        // tek satıra sığmazsa ikinci öğe altına iner (yazı küçülmez)
+        let alt = top > 960;
+        if (alt) top = Math.max(...parca.map((q) => q.en));
+        parca.forEach((q, k) => {
+          let xx = alt ? -q.en / 2 : x0,
+            yk = alt ? yy + k * 38 : yy;
+          if (q.ic0) (q.ic0.setPosition(xx + 18, yk), o.add(q.ic0));
+          q.tx.setPosition(xx + (q.ic0 ? 46 : 0), yk);
+          o.add(q.tx);
+          x0 += q.en + GAP;
+        });
       }
       // --- sol: ödül kartları ---
       let bir = [];
@@ -27866,11 +27880,11 @@ class Os extends Phaser.Scene {
       }
       hzToplam = bir.find((x) => x.treasure)?.treasure ?? 0;
       let CX = -240,
-        CY = d ? 100 : 54, // N153-k: bilgi iki satıra çıktı, kartlar 18 birim aşağıda
+        CY = d ? 82 : 36,
         KWB = 150,
         bs = KUC(this.b.gunluk ? m(this.b.etk === "haftalik" ? "weekly.title" : this.b.etk === "akin" ? "akin.title" : "daily.title") : n.length ? m("end.rewards") : m("end.replayReward"));
       // başlık kartların hemen üstünde (kartın tacına binmez)
-      (bs.setPosition(CX, CY - ((NK0) => (NK0 > 3 ? 132 : KWB) * (4 / 3) / 2 + 30)(Math.min(r.length, 4))), bs.setX(Math.max(CX, -470 + bs.width / 2)), o.add(bs), bir.length || bs.setVisible(!1)); // uzun başlık çerçeveye değmez
+      (bs.setPosition(CX, CY - ((NK0) => (NK0 > 3 ? 132 : KWB) * (4 / 3) / 2 + 22)(Math.min(r.length, 4))), bs.setX(Math.max(CX, -470 + bs.width / 2)), o.add(bs), bir.length || bs.setVisible(!1)); // uzun başlık çerçeveye değmez
       let NK = Math.min(bir.length, 4),
         KA = NK > 3 ? 140 : NK === 2 ? 220 : 172;
       bir.slice(0, NK).forEach((g, k) => {
