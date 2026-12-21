@@ -210,3 +210,5 @@ ses_kahraman_thorgar_emir_2_en.mp3 — ElevenLabs STARTER (ticari lisans), TTS, 
 ses_kahraman_thorgar_emir_en.mp3 — ElevenLabs STARTER (ticari lisans), TTS, Voice Design, eleven_v3, İngilizce. (2026-12-17)
 ses_kahraman_thorgar_secim_2_en.mp3 — ElevenLabs STARTER (ticari lisans), TTS, Voice Design, eleven_v3, İngilizce. (2026-12-17)
 ses_kahraman_thorgar_zafer_en.mp3 — ElevenLabs STARTER (ticari lisans), TTS, Voice Design, eleven_v3, İngilizce. (2026-12-17)
+tac_giyme_fanfar.mp3 — ElevenLabs STARTER (ticari lisans), Sound Effects, sürüm 1, 4 sn → LUFS -16, kırpılmış 3,29 sn. (2026-12-22, run 50921428383)
+kizilay_isabet.mp3 — ElevenLabs STARTER (ticari lisans), Sound Effects, sürüm 1, 0,6 sn → LUFS -20. (2026-12-22, run 50921428383)
