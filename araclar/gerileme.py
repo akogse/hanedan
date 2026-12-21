@@ -382,7 +382,7 @@ def tavan(ad, kusur, desen, en_cok):
 
 # N134-2 arayüz takımı: ekranda yazı yalnız kaynak/arayuz.js bileşenleriyle kurulur. Hedef 0; o zamana kadar mandal:
 # sayı artarsa KIRMIZI, azalırsa tavan aynı işlemde indirilir (inmeyen tavan da KIRMIZI).
-ARAYUZ_TAVAN = 330
+ARAYUZ_TAVAN = 306
 
 def bilesen_disi_yazi():
     desen = re.compile(r'\badd\s*\.\s*(?:text|bitmapText)\s*\(|\bmake\s*\.\s*text\s*\(')
@@ -935,7 +935,7 @@ var('t3_kus_lekesi', 'Haritadaki kuş sürüsü mor haleli leke gibi duruyordu',
 var('t3_demirci_unvan', 'Thorgar kartında öteki kahramanlar gibi "ustası" yoktu', r'"Demirci ustası · büyüye')
 
 # ---------------------------------------------------------------- bağımsız göz tur 3 (tur3_g1/g2/g3.md): harita, brifing, menü ve pencereler
-var('t3_rozet_kilit', 'Açık/tamamlanmış bütün bölüm rozetlerinde rakamın üstünde asma kilit vardı (else zinciri kopmuştu)', r'\.setOrigin\(0\.5\),\s*\);\s*else n\.add\(de\(this\.add\.image\(0, 0, "ikon_kilit"\)')
+var('t3_rozet_kilit', 'Açık/tamamlanmış bütün bölüm rozetlerinde rakamın üstünde asma kilit vardı (else zinciri kopmuştu)', r'"dugumNoDuz", \{ kok: \[0\.5, 0\.5\] \}\),\s*\);\s*else n\.add\(de\(this\.add\.image\(0, 0, "ikon_kilit"\)')
 
 def calistir(yalniz_statik=False, sec=None):
     bulgu = statik(sec)

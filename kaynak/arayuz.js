@@ -24,21 +24,55 @@ const ARAYUZ_ROL = {
   raporSon: { agirlik: "900", renk: "#ffd27a", kontur: ["#05070d", 4] },
   oneri: { agirlik: "900", renk: "#9fd0ff", kontur: ["#05070d", 4] },
   aliskanlik: { agirlik: "800", renk: "#e9d49a", kontur: ["#05070d", 4] },
+  // harita ve üst çubuk (renk ve kalınlık burada; aralık/gölge/kontur yerine göre)
+  baslikAltin: { px: 39, agirlik: "700", renk: "#f4dc90" },
+  cagBaslik: { px: 56, agirlik: "700", renk: "#e8dcc0" },
+  sisBaslik: { px: 39, agirlik: "700", renk: "#e8d3a2" },
+  sisSayi: { agirlik: "700", renk: "#e8c87a", kontur: ["#1c140e", 3] },
+  parsomenBaslik: { px: 39, agirlik: "700", renk: "#2a1d12" },
+  dugumNo: { px: 44, agirlik: "900", renk: "#ffe9a8" },
+  dugumNoDuz: { px: 39, agirlik: "700", renk: "#f1e3c2" },
+  dugumAd: { px: 39, agirlik: "700", renk: "#f8e8c0" },
+  dugumAdKilit: { px: 39, agirlik: "700", renk: "#c8bca4" },
+  soru: { dd: !0, px: 44, agirlik: "900", renk: "#ffd9a0" },
+  unlem: { dd: !0, px: 39, agirlik: "900", renk: "#ffe6a0" },
+  gucDeger: { agirlik: "900", renk: "#ffe6a0" },
+  sayacAltin: { agirlik: "700", renk: "#f4dc90", kontur: ["#1c140e", 3] },
+  arti: { px: 44, agirlik: "900", renk: "#f4dc90" },
+  sutunMavi: { px: 39, agirlik: "700", renk: "#bfe0ff" },
+  sutunKapali: { px: 39, agirlik: "700", renk: "#9c958a" },
+  altinParsomen: { agirlik: "800", renk: "#f2d98a" },
+  turuncu: { agirlik: "800", renk: "#ffcf7a" },
+  kapali: { agirlik: "800", renk: "#8d8676" },
+  solukAlt: { agirlik: "800", renk: "#cfc6ae" },
+  duyuru: { dd: !0, agirlik: "900", renk: "#ffe6a0", kontur: ["#1a1206", 6] },
+  haberBaslik: { agirlik: "900", renk: "#fff1c8" },
+  surdur: { agirlik: "800", renk: "#e9dcc0" },
 };
-// yazı bloğu. o: boy, sar (satır genişliği), ara (satır arası), hiza, kok [ox, oy], sigdir (en çok genişlik)
+// yazı bloğu. o: boy (ya da sabit px), sar (satır genişliği), ara (satır arası), hiza, kok [ox, oy], sigdir (en çok genişlik),
+// harf (harf aralığı), golge [x, y, renk, bulanık, kontur, dolgu], kontur [renk, kalınlık], italik, ic (iç boşluk)
 function Kutu(sc, x, y, metin, rol, o = {}) {
   let r = ARAYUZ_ROL[rol],
-    st = { fontFamily: r.dd ? DD : D, fontStyle: r.agirlik, fontSize: (r.px ?? Math.max(YAZI_TABAN, Math.round(o.boy * YK))) + "px", color: r.renk };
-  if (r.kontur) ((st.stroke = r.kontur[0]), (st.strokeThickness = r.kontur[1]));
+    st = { fontFamily: r.dd ? DD : D, fontStyle: (o.italik ? "italic " : "") + r.agirlik, fontSize: (o.px ?? r.px ?? Math.max(YAZI_TABAN, Math.round(o.boy * YK))) + "px", color: r.renk },
+    kontur = o.kontur ?? r.kontur;
+  if (kontur) ((st.stroke = kontur[0]), (st.strokeThickness = kontur[1]));
+  if (o.ic) st.padding = o.ic;
   if (o.sar) st.wordWrap = { width: o.sar, useAdvancedWrap: !0 };
   if (o.ara !== void 0) st.lineSpacing = o.ara;
   if (o.hiza) st.align = o.hiza;
   let t = sc.add.text(x, y, metin, st);
   if (o.kok) t.setOrigin(o.kok[0], o.kok[1]);
-  if (r.harf) t.setLetterSpacing(r.harf);
-  if (r.golge) t.setShadow(...r.golge);
+  if (o.harf ?? r.harf) t.setLetterSpacing(o.harf ?? r.harf);
+  if (o.golge ?? r.golge) t.setShadow(...(o.golge ?? r.golge));
   if (o.sigdir) sigdir(t, o.sigdir);
   return t;
+}
+// yazının çizilmeden önceki genişliği (yerleşim hesabı)
+function YaziEni(sc, metin, rol, o = {}) {
+  let t = Kutu(sc, 0, 0, metin, rol, o),
+    en = t.width;
+  t.destroy();
+  return en;
 }
 // içerik kadar görsel kutu: yazı görselin iç yuvasında ortalanır, kutu yazıya göre boyanır (enAz altına inmez).
 // Yükseklik geçidin ölçtüğü mürekkep kutusundan hesaplanır (satır boşluğu yuvaya sayılmaz). (x, y) görselin ortası.
@@ -85,6 +119,21 @@ function Panel(e, t, s, a, i, r) {
 // uçan hasar / ödül rakamı: bileşen dışı yazının tek istisnası (havuzlanır, biçimi rakamYaz kurar)
 function UcanSayi(sc) {
   return sc.add.text(0, 0, "", { fontFamily: Gs, fontStyle: "900", fontSize: "39px", color: "#ffffff", stroke: "#2a1d14", strokeThickness: 7 }).setOrigin(0.5);
+}
+// bildirim: altın çerçeveli kadife şerit (harita ve savaş ortak)
+function bildirim(e, x, y, yazi, gen = 1000) {
+  let c = e.add.container(x, y),
+    t = e.add.text(0, 0, yazi, { ...z(30, "#f1e7cd", "800"), wordWrap: { width: gen, useAdvancedWrap: !0 }, align: "center" }).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0),
+    W = t.width + 130,
+    H = t.height + 70;
+  if (M("panel_kucuk")) {
+    let g = e.add.graphics();
+    (g.fillStyle(0, 0.45), g.fillRoundedRect(-W / 2 + 6, -H / 2 + 8, W, H, 14), c.add([g, us(e, W, H)]));
+  } else {
+    let g = e.add.graphics();
+    (g.fillStyle(1840142, 0.92), g.fillRoundedRect(-W / 2, -H / 2, W, H, 16), c.add(g));
+  }
+  return (c.add(t), c.setSize(W, H), c.setAlpha(0).setScale(0.92), e.tweens.add({ targets: c, alpha: 1, scale: 1, duration: 180, ease: "Back.Out" }), c);
 }
 // eski kısa adlar: çağrı yerleri aynı bileşeni kullanır
 const F = Dugme,
