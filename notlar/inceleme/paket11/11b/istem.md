@@ -1,4 +1,4 @@
-# PAKET 11b — ChatGPT istemleri (9 istek, 40 hücre/parça)
+# PAKET 11b — ChatGPT istemleri (11 istek: önce A ve B, sonra 1-9; 42 hücre/parça)
 
 Kapsam: A1 tablolarına bağlı olanlar (büyük plakalar, malzemeye göre çerçeveler, rödaj maskeleri, harita düğüm sancakları) + 11a'da verilmeyen ve karar kesin olanlar (Kızıl Ay kışla/fırtına 2-3/ayaz yeniden üretimleri, menzil halkası, karşı saldırı kartı, rozet/ikon seti). 11a'da VERİLENLER (tekrar istenmez): kule_firtina_1_kizilay, amb_altin_huzme, amb_kul, amb_mum_isigi, amb_toz, panel_golge.
 Referans kırpıkları: `ref/` (bu klasör). Her istekte hangi ref dosyalarının sohbete EKLENECEĞİ yazılı.
@@ -10,6 +10,30 @@ Gri maske/gölge istekleri (i3) için ortak not DEĞİŞİR: zemin saf beyaz #FF
 
 ## ÜRETİM BOYUTU NOTU
 ChatGPT en çok 1536x1024 / 1024x1536 / 1024x1024 verir. Aşağıdaki "son ölçü" oyuna girecek boyuttur; ChatGPT çıktısı hücre başına 512 px civarıdır, inceleyen keser, ölçekler, renk eşler. Hücre tarifinde ölçü yazmak ChatGPT'ye gerekmez; oran yeter.
+
+---
+## SIRA: ÖNCE İSTEK A ve B (N167-2: 11a ambiyanslarının yeniden üretimi), sonra 1-9
+
+Dayanak: `../../p11a_yeniden.md` (ölçüm: `araclar/p11a_gorunurluk.py`, 932x430@3, ADD): kül kaplaması %0,46, toz %0,14; koyu zeminde nokta okunuyor ama telefonda kül 15-20, toz 5-8 nokta seçiliyor (seyrek). ADD'de alfa 1'in üstü yok, ölçek büyütmek parçacığı seyreltir: ÇARE yoğunluk ve çekirdek boyudur, ölçek değil.
+Ortak kurallar (ikisi için): 1920x1080, SAF SİYAH zemin (ADD ile kullanılacak; zeminde vinyet/sis/degrade YOK), döngü: ilk ve son kare birbirinin aynısı (dikişsiz, fark 0), yazı yok, kamera sabit. 11a'da hangi araç/yöntemle üretildiyse AYNISI kullanılır (ChatGPT sprite ızgarası ya da kullanıcının video aracı).
+
+## İSTEK A — amb_kul (yenisi; yenilgi ekranı)
+Ekle: 11a'da verilen şimdiki amb_kul (karşılaştırma için, "çok seyrek ve küçük").
+Istem: "Siyah zeminde, kamera sabit, kusursuz döngülü (ilk kare = son kare) yükselen kül ve kor zerreleri animasyonu, 1920x1080. Önceki sürümden yaklaşık 4 KAT daha fazla parçacık; her parçacığın çekirdeği 4-6 piksel çapında YUMUŞAK parlak bir nokta (sert kenar yok, çekirdek tepe parlaklığı en az 200/255, çoğu 120 üstü), yavaş yükselen kor kırmızısı-turuncu ve gri-beyaz kül karışık, kimi büyük ve parlak, kimi küçük; hafif yana salınım, farklı hızlar. Ekranın %1,5-2'sini parçacıklar kaplasın (kalabalık değil, ama ekranın her yerinde birkaç düzine nokta görünsün). Zemin tamamen siyah kalsın, sis/duman/ışık huzmesi YOK."
+Kabul (ölçüm): ADD kaplama %1,5-2 (hedef), tepe ≥200/255, ilk-son kare farkı 0; koyu zeminde (35) parçacık kontrastı ≥0,7; telefon kırpığında ≥50 nokta seçilir. Açık zemin notu: ADD açık zeminde fiziksel olarak görünmez (kontrast 0,14), bu yüzden çekirdekler olabildiğince parlak ve çok; parşömen ekranlarında ambiyans kapalı kalır, açık zeminde okunma istenirse kodda zemin altına MUL koyu halka gerekir (belirsiz bölümü 10).
+| dosya | ölçü | karışım |
+|---|---|---|
+| `amb_kul.mp4` (+ 11a'daki adıyla aynı sprite/webp'e inceleyen çevirir) | 1920x1080, siyah zemin | ADD |
+
+## İSTEK B — amb_toz (yenisi; mağaza, kahraman, vakayiname)
+Ekle: 11a'da verilen şimdiki amb_toz.
+Istem: "Siyah zeminde, kamera sabit, kusursuz döngülü (ilk kare = son kare) ışık huzmesinde süzülen toz zerreleri, 1920x1080. Önceki sürümden yaklaşık 4 KAT daha fazla parçacık; çekirdek 4-6 piksel yumuşak, sıcak altın-beyaz parlayan nokta (sert kenar yok, tepe parlaklık en az 200/255), çok yavaş ve düzensiz süzülme, farklı derinlikte (kimi büyük ve net, kimi küçük ve sönük). Ekranın %0,6-1'ini kaplasın. Zemin tamamen siyah, ışık huzmesinin kendisi ÇİZİLMEZ (yalnız zerreler)."
+Kabul: ADD kaplama %0,6-1, tepe ≥200/255, ilk-son kare farkı 0; telefon kırpığında ≥25 nokta seçilir.
+| dosya | ölçü | karışım |
+|---|---|---|
+| `amb_toz.mp4` | 1920x1080, siyah zemin | ADD |
+
+Kesim sonrası: `python -E -P araclar/p11a_gorunurluk.py` yeniden çalışır; kaplama ve kontrast hedefin altındaysa yalnız o parça yeniden istenir.
 
 ---
 ## İSTEK 1 — Plaka şeritleri (3 şerit, dikey 1024x1536; HEPSİ yatay 3 parçalı: sol uç süslü / orta düz tekrar edilebilir / sağ uç süslü)
