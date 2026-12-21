@@ -7,3 +7,5 @@
 21.12 12:18 | yeni N yok; birlesik gecit kosuyor, akis ekranlari gorsel taramasi alt ajanda
 21.12 12:32 | cam (N121/N122) + N117 kalani + yerlesim duzeltmeleri hata-duzeltme dalinda push edildi; gecit TR/EN 0; akis ekrani taramasi suruyor
 21.12 12:33 | haberci demo penceresi basilamiyordu, duzeltildi ve push edildi; akis ekranlarinda 15 kod isi bulundu, sirada onlar
+21.12 13:01 | N124 uzerinde: cam kenari ekran boyuna gore guclendirildi, 3 gercek tasma duzeltildi, cerceve payi gecidi sikilasti; akis duzeltmeleri gecidi kosuyor
+21.12 13:01 | yeni N yok; akis duzeltmeleri ekranda dogrulandi, bildirim payi duzeltildi; gecit bitince N124 dali birlesecek
