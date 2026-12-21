@@ -132,18 +132,18 @@ test("etkin gunler D1/D7 icin yazilir", () => {
   assert.deepStrictEqual(u.veri().gelir.gunler, [0, 1, 7]);
 });
 
-test("satin alma ve gecis reklami oyun kaydindan bir kez sayilir; kayit degismez", () => {
-  const kayit = JSON.stringify({ magaza: { alim: [{ k: "p1", t: 100 * GUN }] }, reklam: { gecisZaman: 5 } });
+test("satin alma oyun kaydindan bir kez sayilir; kayit degismez", () => {
+  const kayit = JSON.stringify({ magaza: { alim: [{ k: "p1", t: 100 * GUN }] }, reklam: { gunSayi: 1 } });
   const depo = new Map([["hanedan-kusatmasi-save-v1", kayit]]);
   const t = kur(depo);
   t.gec(25);
   assert.deepStrictEqual(t.veri().gelir.alim, { p1: 1 });
-  assert.strictEqual(t.veri().gelir.gecis, 0);
+  assert.strictEqual(t.veri().gelir.habercisiz, false);
   assert.strictEqual(depo.get("hanedan-kusatmasi-save-v1"), kayit);
-  depo.set("hanedan-kusatmasi-save-v1", JSON.stringify({ magaza: { alim: [{ k: "p1", t: 100 * GUN }, { k: "muhur", t: 100 * GUN + 9 }] }, reklam: { gecisZaman: 9 } }));
+  depo.set("hanedan-kusatmasi-save-v1", JSON.stringify({ magaza: { alim: [{ k: "p1", t: 100 * GUN }, { k: "muhur", t: 100 * GUN + 9 }], reklamsiz: true } }));
   t.gec(25);
   assert.deepStrictEqual(t.veri().gelir.alim, { p1: 1, muhur: 1 });
-  assert.strictEqual(t.veri().gelir.gecis, 1);
+  assert.strictEqual(t.veri().gelir.habercisiz, true);
 });
 
 test("odullu reklam sarilir, sonuc degismez", async () => {
@@ -155,9 +155,18 @@ test("odullu reklam sarilir, sonuc degismez", async () => {
   assert.strictEqual(JSON.stringify(t.veri().gelir.odullu), '{"sandik":{"basla":2,"izle":1}}');
 });
 
+test("Habercisiz sahibinin beklemesiz odulu izleme sayilmaz; donusum ve izleme orani", async () => {
+  const t = kur(new Map(), { ek: { habercisiz: () => true, reklamIzle: () => Promise.resolve(true) } });
+  assert.strictEqual(await t.c.reklamIzle(null, "sandik"), true);
+  assert.strictEqual(JSON.stringify(t.veri().gelir.odullu), "{}");
+  const o = (habercisiz, odullu) => ({ eski: false, gelir: { ilkGun: 0, gunler: [0, 1], alim: {}, odullu, habercisiz } });
+  const p = t.A.panel([o(true, {}), o(false, { sandik: { basla: 1, izle: 1 } }), o(false, {}), o(false, {})], { bugun: 40 });
+  assert.deepStrictEqual([p.habercisizDonusum, p.reklamIzleyenOrani, p.odulluGunBasina], [0.25, 1 / 3, 1 / 6]);
+});
+
 test("panel: tutunma, odeme orani, ARPDAU, LTV30", () => {
   const t = kur();
-  const o = (gunler, alim = {}) => ({ eski: false, gelir: { ilkGun: 0, gunler, alim, odullu: { sandik: { basla: 2, izle: 1 } }, gecis: 1 } });
+  const o = (gunler, alim = {}) => ({ eski: false, gelir: { ilkGun: 0, gunler, alim, odullu: { sandik: { basla: 2, izle: 1 } } } });
   const p = t.A.panel([o([0, 1, 7, 30], { p1: 1 }), o([0])], { bugun: 40, fiyat: { p1: 5 }, net: 1 });
   assert.deepStrictEqual([p.d1, p.d7, p.d30, p.odemeOrani, p.arpdau, p.reklamTamamlama], [0.5, 0.5, 0.5, 0.5, 1, 0.5]);
   assert.strictEqual(p.ltv30, 16);

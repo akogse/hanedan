@@ -16,7 +16,12 @@
 - **Ödeme oranı** = en az bir satın alması olan / cihaz.
 - **ARPDAU** = (satın alma × fiyat × net + reklam geliri) / etkin cihaz-gün.
 - **LTV30** = ARPDAU × (D0–D1–D7–D30 arası doğrusal tutunma toplamı). D30 ölçülmeden boş. 30 günden ötesi uydurulmaz.
-- **Reklam izleme:** `reklamTamamlama` (izlenen / başlatılan ödüllü), `reklamIzleyenOrani`, `odulluGunBasina`, `gecisGunBasina`. Teklifin görülüp hiç dokunulmaması ölçülmüyor (arayüz çağrısı gerekir).
+- **Reklam izleme:** `reklamTamamlama` (izlenen / başlatılan ödüllü), `reklamIzleyenOrani`, `odulluGunBasina`. Habercisiz Krallık sahibinin beklemesiz aldığı ödül izleme sayılmaz; hiç reklam izlememiş sahip `reklamIzleyenOrani` ve `odulluGunBasina` paydasına girmez. Teklifin görülüp hiç dokunulmaması ölçülmüyor (arayüz çağrısı gerekir).
+
+- **Habercisiz Krallık dönüşümü:** `habercisizDonusum` = ürünü olan (satın alma ya da geri yükleme) / cihaz.
+
+## Kapalı test sonu (N141)
+Reklam geliri hedefin altındaysa `odulluGunBasina`, `reklamIzleyenOrani` ve `habercisizDonusum` ile yeniden değerlendirilir. Geçiş reklamı geri gelmez; tek seçenek yeni gönüllü ödüllü reklam noktası eklemek. Hedef rakamı henüz yazılmadı.
 
 ## Karar eşiği (destan §12)
 Reklam bütçesi ancak LTV / CPI > 1,3 iken. LTV30 alt sınırdır; küçük örneklemde (< 100 cihaz) karar verilmez.

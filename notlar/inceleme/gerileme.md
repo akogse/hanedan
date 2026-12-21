@@ -140,7 +140,8 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `denge_zor_kilidi` | Dokunulmayacaklar: bölüm zorluk (zor) değerleri değişti | statik (N131 kural kontrolü) |
 | `kayit_anahtari` | Dokunulmayacaklar: kayıt anahtarı/biçimi değişirse eski ilerleme kaybolur | statik (N131 kural kontrolü) |
 | `cam_kapsami` | N122: cam parşömen/kurdele/madalyon/mühür gibi malzemeye uygulanmış | statik (N131 kural kontrolü) |
-| `reklam_siniri` | N58: geçiş reklamı sınırı gevşetilmiş (ilk 5 bölüm, 3 savaşta bir, en az 3 dk) | statik (N131 kural kontrolü) |
+| `gecis_reklami_yok` | N141: geçiş reklamı kodu/birimi geri gelmemeli | statik |
+| `habercisiz_testleri` | N141: sahipken anında ödül, sandıkta günlük sınır | birim testi |
 | `reklam_izin_sirasi` | N58: önce AB onay formu, sonra iOS izleme izni; reddedilirse kişiselleştirilmemiş | statik (N131 kural kontrolü) |
 | `puan_penceresi` | N62: puanlama en çok 3 kez, 30 gün arayla, ilk oturumda değil | statik (N131 kural kontrolü) |
 | `magaza_sartlari` | N58: olasılıklar, geri yükleme, koşullar ve gizlilik bağlantısı (Apple) | statik (N131 kural kontrolü) |

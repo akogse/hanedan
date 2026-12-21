@@ -97,7 +97,7 @@ KARARLANDI (N140): 1-8 ve 12 uygulandı; 10-11 kararı GOREVLER N140'ta; 9 kulla
 6. **Ferman ödülü.** Yalnız mühür mü (şu anki kod), hazine/elmas da mı?
 7. **Fermanlar ne zaman açılır?** Bölüm geçilince mi (şu anki kod), sefer bitince mi?
 8. **Ad karışıklığı.** "Fermanlar" (kural modu) ile "Sefer Fermanı" (sezon kartı) aynı kelime. Birinin adı değişsin mi?
-9. **Zorla reklam.** Gelir modeli "zorla reklam yok" diyor; oyunda bölüm arası reklam ve "Reklamsız Krallık" ürünü var. Bölüm arası reklam kaldırılsın mı, ürün ne olsun?
+9. **Zorla reklam.** Gelir modeli "zorla reklam yok" diyor; oyunda bölüm arası reklam ve "Reklamsız Krallık" ürünü var. Bölüm arası reklam kaldırılsın mı, ürün ne olsun? **Güncel (N141, 21 Ara):** bölüm arası reklam kaldırıldı; ürün "Habercisiz Krallık".
 10. **Abonelik + sezon kartı** ikisi birden mi, önce yalnız kart mı? (öneri: önce kart, abonelik veriye göre)
 11. **Günün Kuşatması ve ligler.** Günlük savaş zaten var. Tek deneme + sıralama için sunucu gerekir: kapalı test sonrasına bırakılsın mı? (öneri: evet)
 12. **İki yol sorusu** ilk açılışta sorulsun mu? (öneri: hayır; "geç" düğmesi + Ayarlar anahtarı)

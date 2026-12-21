@@ -169,7 +169,7 @@ def _():
 var('giris_odulu_muhur_anim', 'N128: muhur_basma animasyonu bağlı değil', r'sayfaIste\(this, \["efx_muhur_basma"\]', yer=r'takvimAc\(\) \{')
 var('giris_odulu_muhur_oynar', 'N128: mühür basma videosu oynatılmıyor', r'p9Efx\(this, "efx_muhur_basma"', r'Ie\("muhur_basma"', yer=r'takvimAn\(')
 var('giris_odulu_reklamsiz', 'N104: reklam gelmezse düğme sessizce ölüydü', r'katla\.setEnabled\(!1\)', r'"takvim\.reklamYok"', yer=r'takvimAc\(\) \{')
-var('giris_odulu_ikon_dugme', 'N97: "İkiye katla" simgesi emoji yerine görsel', r'"takvim\.katla"\)[^\n]*icon: "ikon_oynat"')
+var('giris_odulu_ikon_dugme', 'N97: "İkiye katla" simgesi emoji yerine görsel', r'"takvim\.katla"[^\n]*icon: [^\n}]*"ikon_oynat"')
 
 # ---------------------------------------------------------------- oynanış yerleşimi
 var('boyut_takvim_perde', 'N90: Giriş Ödülü rehberin hemen ardından açılıyordu', r'!this\.rehberGosterildi && takvimHazir\(\)')
@@ -390,15 +390,20 @@ def _():
     return [f'cam listesinde: {a}' for a in re.findall(r"'(\w+)': \(", m.group(0)) if re.search(r'parsomen|tomar|kurdele|madalyon|muhur|vakayiname|mektup', a)]
 
 # mağaza, reklam, gizlilik
-@kontrol('reklam_siniri', 'N58: geçiş reklamı sınırı gevşetilmiş (ilk 5 bölüm, 3 savaşta bir, en az 3 dk)')
+@kontrol('gecis_reklami_yok', 'N141: zorunlu (bölüm arası geçiş) reklam kalktı; kod, birim kimliği ya da yorum geri gelmemeli')
 def _():
+    desen = r'(?i)interstitial|gecisReklam|gecisGerekli|gecisZaman|reklam\.gecis|HanedanReklam\??\.gecis|ge[çc]i[şs] reklam|3940256099942544/(4411468910|1033173712)'
+    dosyalar = ['kaynak/' + d for d in sorted(os.listdir(yol('kaynak'))) if d.endswith(('.js', '.html'))] + ['index.html', 'codemagic.yaml', 'capacitor.config.json']
     out = []
-    for ad, en_az in (('gecisIlkBolum', 5), ('gecisSavasAraligi', 3), ('gecisDakika', 3)):
-        m = re.search(r'(?m)^\s+' + ad + r': (\d+)', oyun())
-        if not m or int(m.group(1)) < en_az: out.append(f'{ad} < {en_az}')
-    g = govde(r'function gecisGerekli\(')
-    out += [f'gecisGerekli içinde yok: {d}' for d in ('reklamsiz', 'muhurAktif', 'odulluZaman', *[f'REKLAM.{a}' for a in ('gecisIlkBolum', 'gecisSavasAraligi', 'gecisDakika')]) if d not in g]
+    for d in dosyalar:
+        m = re.search(desen, oku(d))
+        if m: out.append(f'{d}: {m.group(0)}')
     return out
+
+@kontrol('habercisiz_testleri', 'N141: Habercisiz Krallık sahibine anında ödül, günlük sınır korunur (birim testleri)')
+def _():
+    r = subprocess.run(['node', '--test', yol('araclar', 'habercisiz_testi.js')], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return [] if r.returncode == 0 else ['node --test araclar/habercisiz_testi.js kırmızı']
 
 @kontrol('reklam_izin_sirasi', 'N58: önce AB onay formu, sonra iOS izleme izni; reddedilirse kişiselleştirilmemiş')
 def _():
