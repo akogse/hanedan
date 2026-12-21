@@ -18,4 +18,12 @@ Bu yolla iOS'ta kayıt UserDefaults'a (iCloud yedeği, WebKit boşaltmasından b
 
 ## Doğrulama
 - Otomatik (araclar/yedek_denetimi.py, sahte Preferences): kayıt yedeğe yazılıyor; localStorage silinince açılışta geri yükleniyor (hazine 424242 geri geldi); geri yükleme döngüsü yok; taze kurulum ve web sürümü etkilenmiyor. Sonuç: GEÇTİ.
-- **CİHAZDA DOĞRULANACAK:** (1) iPhone: iCloud yedeği al → uygulamayı sil → yedekten geri yükle → ilerleme geliyor mu. (2) Android: `adb shell bmgr backupnow com.dynastysiege` + kaldır + kur + `bmgr restore` (Android SDK/benzetici kurulumu onaylı, henüz kurulmadı; kurulunca ekran kaydıyla bu belgeye eklenecek).
+- **Android benzeticisinde doğrulandı (21 Ara 2026):** Android 15 (API 35) Google API x86_64, pixel_6, ekransız; hata-duzeltme dalından debug APK.
+  1. Uygulama açıldı, oyun içinden tanınır kayıt yazıldı: altın 424242, yıldız {1:3, 2:2}. `shared_prefs/CapacitorStorage.xml` içinde `hk-kayit-yedek` görüldü.
+  2. `bmgr transport com.android.localtransport/.LocalTransport` + `bmgr backupnow com.dynastysiege` → `result: Success` (~4,4 MB).
+  3. `adb uninstall` → `adb install` (yeniden). Uygulama açılmadan `CapacitorStorage.xml` geri gelmişti.
+  4. Açılışta oyun içinden okunan: `{"gold":424242,"yildiz":{"1":3,"2":2}}`. Açılış ekranı: T30_android_geri_yukleme.jpg.
+  - Not: "Zorla durdur" yapılmış uygulama için Android yedek almıyor (`Backup is not allowed`); normal kullanımda (ana ekrana dönmüş) alıyor.
+  - Ekran kaydı (90 sn, 47 MB) depoya konmadı; bilgisayarda `C:\Users\User\android-test\geri.mp4`.
+  - Sınır: yerel yedek taşıyıcısıyla denendi; Google hesabındaki bulut yedeği ayrıca denenmedi.
+- **CİHAZDA DOĞRULANACAK (kullanıcıya bağlı):** iPhone'da iCloud yedeği al → uygulamayı sil → yedekten geri yükle → ilerleme geliyor mu.
