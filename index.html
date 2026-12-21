@@ -12332,15 +12332,17 @@ function $a(e, t, s, a, i, r) {
 // Silinen nesne hemen dokunulmaz olur; oyun mantığı beklemez.
 function solarakSil(sc, list, ms = 140) {
   let kapat = (o) => (o.input && o.disableInteractive(), o.list?.forEach(kapat));
+  // döngülü tween iç nesnede kalırsa nesne silinse de sonsuza dek döner (pencere her açılışta birikiyordu): ağacın tamamı durdurulur
+  let bitir = (o) => (o.list?.slice().forEach(bitir), sc.tweens.killTweensOf(o), o.destroy());
   for (let o of list) {
     if (!o?.active) continue;
     if (!o.setAlpha || !sc.sys.isActive()) {
-      o.destroy();
+      bitir(o);
       continue;
     }
     kapat(o);
     sc.tweens.killTweensOf(o);
-    sc.tweens.add({ targets: o, alpha: 0, duration: ms, ease: "Sine.In", onComplete: () => o.destroy() });
+    sc.tweens.add({ targets: o, alpha: 0, duration: ms, ease: "Sine.In", onComplete: () => bitir(o) });
   }
 }
 function belir(sc, list, ms = 140) {
