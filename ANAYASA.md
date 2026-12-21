@@ -1,0 +1,121 @@
+# HANEDAN KUŞATMASI — ANAYASA (tek ve son kural kaynağı)
+
+Yazan: inceleyen, 22 Ara 2026 01:10. Kullanıcının isteği: "A'dan Z'ye bütün kuralları gözden geçir; mağazaya çıktığında hiçbir problem çıkmasın, yazılmamış kural kalmasın; bir kere tam kural yap, geriye dönüşsüz bundan sonra sadece hedefe gidelim."
+
+## 0. Bu belge nasıl çalışır
+1. **En üst kaynak budur.** Eski kurallar silinmez; bu belge onları BÖLÜM BÖLÜM bağlar (KALITE_STANDARDI, TESLIM_KONTROLU, kullanici_goz_profili P/O/T, sanat_yonetimi 1–10, destan_tasarimi §12, kozmetik §0). Çelişkide bu belge geçerlidir.
+2. **Donduruldu.** Bundan sonra kural eklemek ya da değiştirmek yalnız en alttaki DEĞİŞİKLİK KAYDI'na satır yazarak olur; her satırda: kural, neden, **neyi bozabilir / karşı ölçüsü**, testi. Bu üçü olmayan değişiklik geçersizdir.
+3. **Her kural bir testtir.** Her maddenin yanında ya otomatik geçit kontrolü ya bağımsız göz sorusu ya da cihaz kontrolü vardır; hiçbiri yoksa madde "yok" sayılır. Kapsam tablosu: `notlar/inceleme/anayasa_kapsam.md` (boş hücre = geçit geçmedi).
+4. **Çatışma sırası:** (1) oyuncunun güvenliği, hukuk ve mağaza kuralları → (2) çökme/veri kaybı yok → (3) okunurluk ve anlaşılırlık → (4) sanat ve ambiyans → (5) gelir → (6) hız.
+5. **Gör, algıla, sonra çöz.** Kullanıcının ya da gözün bildirdiği her şey önce 1:1 kırpıkla doğrulanır, kökü yazılır, sonra çözülür. Kanıt her zaman OYUN İÇİ görüntüdür (kare tablosu değil).
+
+## 1. Geriye dönüşsüz yol haritası (sıra kesin; bir aşama bitmeden sonraki başlamaz, bitmiş aşamaya geri dönülmez)
+- **A0 — Geçidin kendisi (ilk iş, bugün).** `kalite_gecidi.py` şu an yalnız gerileme bulgusunda başarısız oluyor; taşma, binişme, kenar, yuva, eksik doku, küçük yazı, kontrast yalnız YAZDIRILIYOR. "Geçit temiz" kararlarının çoğunun yanlış çıkmasının kök nedeni bu. Her bulgu sınıfı çıkış kodu 1 verir; mandal (tavan) kullanılan yerlerde tavan sıfıra doğru düşürülür, artamaz.
+- **A1 — Tasarım sistemi (yazı rolleri, plaka türleri, süs seviyeleri, kompozisyon kuralları, derinlik katmanları, malzemeler).** Tablolar: `araclar/yazi_rolleri.json`, `susleme_seviyeleri.json`, `malzemeler.json`. Önce bunlar, sonra ekran.
+- **A2 — TEK BÜYÜK GÖRSEL PAKETİ (Paket 11).** Yayına kadar gereken HER görsel/animasyon tek listede toplanır: derinlik (çerçeve, rödaj maskesi, gölge, ambiyans), büyük plakalar, malzemeye göre ekran zeminleri (çadır masası, kadife, taş galeri, deri), harita düğüm sancakları, menzil vb. eksikler, Kızıl Ay yeniden üretimleri, vakayiname ve ferman vitrini, mağaza ekran görüntüsü arka planları, uygulama simgesi son hâli. Kullanıcı bir kere üretir; sonradan "unuttuk" paketi YOK. Liste A1 tablolarından türetilir (A1 bitmeden paket yazılmaz).
+- **A3 — Ekranlar, grup grup** (üst çubuk → savaş HUD → brifing → kule kartı → mağaza/teklifler → zafer/yenilgi → harita → kahraman/taç ağacı → vakayiname → ayarlar/duraklat → açılış/giriş). Her grup: kompozisyon notu → uygulama → geçit → bağımsız göz → inceleyen → KİLİT. Kilitlenen grup bir daha açılmaz (yalnız DEĞİŞİKLİK KAYDI ile).
+- **A4 — İçerik geçişi:** hikâye, metinler, ses, denge (yeni başlayan + uzman bot), ekonomi.
+- **A5 — Mağaza ve hukuk geçişi** (Bölüm 8–9 eksiksiz).
+- **A6 — Kapalı test** (Play 12+ kişi x 14 gün; TestFlight dış grup), ölçüm, düzeltme.
+- **A7 — Yayın** (aşamalı), yayın sonrası nöbet.
+
+## 2. Kalite geçidi ve göz (meta kurallar)
+- Geçit kırmızıyken hiçbir şey "bitti" sayılmaz; kullanıcıya hiçbir derleme denettirilmez.
+- Bağımsız göz kalibrasyonu: kullanıcının bulduğu her kusur yeni vaka olur; göz ilk denemede bulmadıkça kalibrasyon AÇIK.
+- Her ekran: 932×430 (19,5:9) + 844×390 + 16:9 (667×375) + iPad 4:3; TR + EN; en kısa ve en uzun içerik; boş/dolu; küçük/büyük sayı; animasyon ortası.
+- Her bulgu yazılırken sınıf numarası (P/O/T/S/K…) ve kök neden.
+
+## 3. Sanat yönetimi ve arayüz (bağlı: `notlar/tasarim/sanat_yonetimi.md` 1–10, profil P1–P13, T1–T3, T23–T24)
+Eklenen (önceden yazılmamış):
+- **S1 Tek simge dili:** bütün simgeler aynı çizim ailesinde (boyalı, sol üst ışık, aynı kontur kalınlığı); gerçekçi sandık ile düz glif yan yana YOK.
+- **S2 Tipografi hiyerarşisi:** en çok 4 rol ailesi (başlık, alt başlık, gövde, sayı); rol yalnız boyutla değil ağırlık/renk/malzemeyle ayrılır; büyük harf yalnız başlıkta.
+- **S3 Hareket dili:** aynı tür olay aynı hareketle (pencere açılışı, ödül uçuşu, düğme basışı); süreler tabloda (`hareket.json`); 120 Hz/30 Hz'de aynı süre (T12).
+- **S4 Ses dili:** her etkileşimin sesi malzemesine uygun (parşömen, metal, ahşap, kadife); aynı anda aynı sesten en çok 3 örnek (T27).
+- **S5 Renk anlamı sabit:** kızıl = tehlike/geri alınamaz, safir = ana eylem, altın = ödül/değer, gri = pasif. Başka anlamda kullanılmaz.
+- **S6 Boş ve yükleme durumları tasarlanır:** boş liste, kilitli içerik, yükleniyor, çevrimdışı — her biri sanatla çizilmiş hâliyle (yer tutucu kutu YOK).
+
+## 4. Yerleşim ve kompozisyon (bağlı: sanat_yonetimi 9–10, N151, N157)
+- Önce okunurluk → plaka yazıya göre büyür; yazı küçültülerek sığdırılmaz; içerik kısaltılarak sığdırılmaz (anlam kaybı yoksa kısaltma serbest).
+- Çapa yok, öğe grubu kompozisyonu; her ekranın tek odak noktası, göz yolu, başparmak bölgesinde ana eylem.
+- Düğme ve süsü çerçeve çizgisinden ≥24 birim içeride; panel boyu gruplardan çıkar.
+- Plakasız sayı yok; aynı rol her ekranda aynı ölçü (fark ≤%5).
+- Güvenli alan: çentik/Dinamik Ada sağda ve solda, alt ana ekran çubuğu; Android 15 kenardan kenara.
+
+## 5. Oyun tasarımı ve mantık
+- **G1 İlk 10 dakika senaryosu yazılıdır** (`notlar/tasarim/ilk10dk.md`): saniye saniye ne görülür, ne öğretilir, ilk zafer kaçıncı dakikada, ilk ödül, ilk seçim. İlk dokunuş açılıştan ≤10 sn. Okuma duvarı yok; her şey oynayarak öğretilir.
+- **G2 Zorluk iki botla ölçülür:** uzman (hedef bandı) + ilk kez oynayan (sistemleri geç keşfeden, rastgele kule seçen); yeni başlayan ilk 8 bölümü geçer; hiçbir bölüm kozmetik/satın alma gerektirmez; duvar bölümleri (8/16/24/32) uzmanı zorlar.
+- **G3 Ekonomi tablosu:** her kaynak (altın, elmas, hazine, mühür, rün…) için giriş/çıkış tablosu ve 7/30 günlük benzetim; enflasyon yok, çıkmaz (softlock) yok, hiçbir oyuncu "hiçbir şey alamıyorum" noktasına düşmez (T22).
+- **G4 Ödül ritmi:** her oturumda (≈8 dk) en az bir hissedilen kazanç; her gün bir geri gelme sebebi; ödüller abartılı sayılarla değil anlamla.
+- **G5 Ekrandaki her sayı ve vaat kodla aynı** (T26) — otomatik test her metin anahtarındaki sayıyı koddaki değerle karşılaştırır.
+- **G6 Hiçbir şey kayıpla cezalandırılmaz:** yenilgide de küçük ilerleme; oyuncu "boşa oynadım" demez.
+- **G7 Hile ve zaman:** günlük/haftalık sayaçlar sunucu saatine göre (çevrimdışıyken cihaz saati ileri alınarak istismar edilemez); yerel kayıt imzalı.
+
+## 6. Hikâye, metin ve ses
+- **H1 Dünya kitabı** (`notlar/tasarim/dunya_kitabi.md`): her karakterin adı, unvanı, sesi (konuşma biçimi), görünüşü; her yer adı; zaman çizelgesi. Metin yazan herkes buna bakar; çelişki geçitte aranır.
+- **H2 Ad politikası (bugün tutarsız: TR ekranda "Redclaw'un Kalesi" ile "Kızıl Pençe Limanı" yan yana):** kişi adları her dilde AYNI (Aldric, Garrik, Sarya…); lakap ve yer adları dile göre ÇEVRİLİR ve her yerde aynı çeviri (TR: Kızıl Pençe, EN: Redclaw). Tam tablo dünya kitabında; geçit TR metinde EN lakap/yer adı arar.
+- **H3 Terim sözlüğü:** bir kavram = bir ad (ör. Fermanlar ≠ Sefer Sancağı; hazine/altın/elmas karışmaz). `araclar/terimler.json`; geçit eş anlamlı kaçağını arar.
+- **H4 Türkçe doğal yazılır**, çeviri kokmaz; İngilizce de yerel okur için yazılır (çeviri değil uyarlama). Tekil/çoğul, i/İ, sayı biçimi (T21).
+- **H5 Sözlü + yazılı:** her seslendirilmiş satır ekranda yazılı; altyazı satır başına ≤2 satır, okuma hızı ≤17 karakter/sn; ses ile yazı aynı metin; atlanabilir ama atlanınca hikâye özeti vakayinamede kalır.
+- **H6 Hikâye isteğe bağlı derinlikte:** yalnız oynamak isteyen 2 dokunuşla geçer; hikâyeyi seven her bölümde yeni bir şey bulur; süreklilik (önceki bölümde olan sonrakinde unutulmaz).
+- **H7 Ton:** heybetli karanlık fantastik; şiddet kanlı değil (yaş derecesi), alay ve argo yok.
+
+## 7. Gelir ve etik (bağlı: destan_tasarimi §11–12, kozmetik §0, N141–N144)
+- Sıralama satın alınmaz; rekabet modlarında satın alınan güç SIFIR. Hikâye modunda kozmetik gücü toplam ≤%8.
+- Zorunlu reklam yok; reklam yalnız gönüllü ödüllü; satın alan "Habercisiz Krallık" ile atlar.
+- Şans kutusu yok (her şey doğrudan ve içeriği görünerek satılır).
+- Sahte kıtlık yok: süresi biten teklif gerçekten biter; "son 1 tane" gibi yalan yok; geri sayım gerçek.
+- Fiyatlar her zaman mağazadan gelen yerel fiyat; oyunda sabit fiyat yazısı yok.
+- **Abonelik ekranı (Apple 3.1.2 / Play):** fiyat ve süre en belirgin bilgi; otomatik yenileme ve iptal metni; deneme varsa bitiş sonrası fiyat; Kullanım Koşulları (EULA) ve Gizlilik Politikası bağlantıları ekranda; "Satın Alımları Geri Yükle" görünür. **Kullanım Koşulları metni şu an YOK → A5'te yazılır.**
+- Çocuk hedeflenmez (Aileler programı yok); yaş derecesi metin ve reklam içeriğiyle uyumlu.
+
+## 8. Çevrimiçi, gizlilik, güvenlik
+- Çevrimdışı önce: sunucu yokken oyun tam oynanır; çevrimiçi özellikler sessizce bekler, hata ekranı yok.
+- Sunucu otoritesi: puan, ödül, lig, ittifak boss canı sunucuda doğrulanır; istemci yazamaz (kural testleri).
+- **Sohbet (Apple 1.2, Play UGC):** küfür filtresi TR/EN, şikâyet et, engelle, rapor kuyruğu ve 24 saat içinde işlem, kötüye kullanan hesabı kapatma; kurallar oyunda okunur.
+- **Hesap ve veri silme** oyunun içinden (Apple 5.1.1(v), Play hesap silme şartı) + web formu (Play için bağlantı).
+- KVKK/GDPR: veri envanteri, açık rıza (UMP), ATT metni, gizlilik politikası koddaki gerçek davranışla aynı (T29).
+- Sır yok: anahtar, sertifika, DSN dışındaki gizliler depoya girmez; geçit tarar.
+- **Depo herkese açık (public) — kod, görsel, ses ve plan herkesin kopyalayabileceği durumda. KULLANICI KARARI: gizliye (private) alınmalı.**
+
+## 9. Mağaza uyumu (yayından önce tek tek işaretlenir: `magaza/uyum_listesi.md`)
+- **Apple:** 2.1 çökme/yarım özellik yok, demo yazısı yok; 2.3 ekran görüntüleri ve metin oyunun gerçeği; 3.1.1 dijital ürün yalnız IAP; 3.1.2 abonelik bilgileri; geri yükle; 4.2 yeterli işlev; 5.1.1 hesap silme, gizlilik etiketi; PrivacyInfo.xcprivacy; ATT; ihracat şifreleme beyanı; yaş derecesi anketi; destek URL'si ve gizlilik URL'si çalışır.
+- **Google Play:** güncel hedef API; Play Billing güncel sürüm; 16 KB sayfa; Data Safety formu kodla aynı; reklam politikası (ödüllü gönüllü, yanıltıcı düğme yok); IARC derecesi; hesap silme bağlantısı; kapalı test 12+ kişi 14 gün; cihaz doğrulaması.
+- Ortak: mağaza metinleri TR/EN, ekran görüntüleri gerçek oyundan (A3 kilitlendikten sonra çekilir), tanıtım videosu, simge.
+
+## 10. Teknik sağlamlık (bağlı: T4–T22, bellek bütçesi)
+- Bellek, kare hızı, ısınma bütçeleri en zayıf hedef cihazda; sıkıştırma izi kontrolü (KTX2 → 1:1 karşılaştırma).
+- **Kayıt sürümü ve göç:** her kayıtta sürüm numarası; eski derlemelerin kayıtlarıyla açılış testi; bozuk kayıtta oyuncu ilerlemesi korunur; iCloud/Google yedeği ve bulut kayıt eşitlemesi; çakışmada en ileri ilerleme kazanır.
+- Kesintiler, ağ, satın alma yarıda kalması, reklam yüklenmemesi: her biri test senaryosu.
+- **Uzaktan kapatma anahtarları:** her çevrimiçi özellik ve her teklif Remote Config ile güncelleme beklemeden kapatılabilir.
+
+## 11. Hukuk ve lisans
+- Özgünlük: yordamsal "ezeli düşman" yok, yazılmış rakip (N140-1).
+- Marka: "Dynasty Siege" ve "Hanedan Kuşatması" için App Store/Play/marka veritabanı araması (yayından önce, sonuç `magaza/marka.md`).
+- Lisanslar: yazı tipleri (ticari, gömme izni), ElevenLabs ticari koşulları, ChatGPT görsellerinin ticari kullanımı, her ses/görsel kaynağı `lisanslar.md`'de.
+- Kullanım Koşulları + Gizlilik Politikası (TR/EN) yayımlanmış ve oyundan erişilebilir.
+
+## 12. Yayın operasyonu
+- Sürüm numarası kuralı (anlamlı sürüm + derleme no), her derlemenin notu.
+- Aşamalı yayın (Play %10→50→100; Apple aşamalı yayın), çökme oranı eşiği (≥%1 çökmeyen oturum altına düşerse dur).
+- Yorum nöbeti haftalık; destek e-postasına 48 saat içinde yanıt; iade talepleri mağaza üzerinden.
+- Her güncellemeden önce önceki sürüm kaydıyla açılış testi.
+
+## 13. Erişilebilirlik ve yerelleştirme
+- Ses kapalıyken oynanabilir (görsel geri bildirim); renk körlüğünde düşman/kule türleri biçimle de ayrılır; titreşim kapatılabilir; dokunma hedefi ≥44 pt.
+- TR ve EN eksiksiz; cihaz dili ile oyun dili ayrı seçilebilir.
+
+## 14. Süreç kuralları (iki hesap)
+- İnceleyen yönetir, karar verir, görsel paketi hazırlar; çalışan uygular ve oyuncu gibi oynayıp kare kare bulur; boşta kalan kol olmaz.
+- "Bitti" = geçit yeşil + bağımsız göz temiz + inceleyen oyun içi görüntüyü 1:1 gördü.
+- Kullanıcıya yalnız kendi kararları gelir; denemesi istenen derleme ancak A3 grubu kilitliyken.
+- Görsel olan kodla çözülmez; yedek/geçici çözüm yok; hata ekranı yok.
+
+## 15. Kullanıcı kararı bekleyenler (bu belgenin ortaya çıkardıkları)
+1. Depoyu gizliye almak (önerilen: EVET).
+2. H2 ad politikası (öneri yukarıda: kişi adı aynı, lakap/yer adı çevrilir).
+3. Kullanım Koşulları metni: inceleyen taslak yazar, kullanıcı onaylar.
+
+## DEĞİŞİKLİK KAYDI
+| tarih | madde | değişiklik | neden | neyi bozabilir / karşı ölçü | test |
+|---|---|---|---|---|---|
+| 22.12 | — | Belge oluşturuldu | Kullanıcı isteği | — | anayasa_kapsam.md |
