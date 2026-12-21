@@ -76,3 +76,18 @@ Görüntüler "sonra" hâlidir (932x430 TR). "Önce" için 17 Ara akşamındaki 
 - Ses anahtarının dolgusu (`kh_anahtar_yatak` için): açık ve kapalı iki iç dolgu (cam/mine dokulu). Şu an kodla çizilen düz yeşil/kömür kutu (ayarlar, duraklat; bulgu 34).
 - Takvim 7. gün kartı (`takvim_gun_karti_yedinci`): taç şeridin üstüne biniyor, "7. Gün" yazısı öteki günlerle aynı hizaya gelemiyor (bulgu 52).
 - Zafer/yenilgi sancakları (`z_yenilgi_sancagi`, `z_zafer_sancagi`): kenardaki mor hale temizlenmiş kesim (bulgu 63).
+
+
+## KOL D — vakayiname / destan (21 Ara)
+1. **Patent (öncelikli, hukukçu).** US10926179B2 (Nemesis), bitiş 2036. 1. istem geniş görünüyor. Oyunda ZATEN iki yakın mekanik var: "ezeli düşman" (kaçan düşman ad alıp döner) ve boss "kin" direnci. Seçenek: (a) yayından önce üçü birlikte hukukçuya sorulsun (öneri); (b) görüş gelene kadar ezeli düşman kapatılsın; (c) olduğu gibi kalsın.
+2. **İki "Vakayiname".** Oyunda 32 hikâye sayfalı Vakayiname ekranı zaten var; yeni tasarım oyuncunun savaş kayıtları. Seçenek: (a) aynı kitapta hikâye sayfasının altına savaş kaydı (öneri); (b) ayrı sekme; (c) yenisi eskisinin yerine.
+3. **Eski oyuncunun boş kitabı.** Geçilmiş bölümlere geriye dönük sayfa yazılsın mı? Ayrıntılar (kıl payı vb.) bilinmiyor. Şu an: yazılmıyor.
+4. **Boss gravürü sayısı.** Tasarım 8 diyor; kodda 7 boss + 3 bölge şampiyonu = 10 (şu an 10'una da başlık veriliyor).
+5. **Çağ sonu sayfası** her 4 bölümlük perdede mi (8 illüstrasyon, şu anki kod), 16 bölümlük çağda mı (2)?
+6. **Ferman ödülü.** Yalnız mühür mü (şu anki kod), hazine/elmas da mı?
+7. **Fermanlar ne zaman açılır?** Bölüm geçilince mi (şu anki kod), sefer bitince mi?
+8. **Ad karışıklığı.** "Fermanlar" (kural modu) ile "Sefer Fermanı" (sezon kartı) aynı kelime. Birinin adı değişsin mi?
+9. **Zorla reklam.** Gelir modeli "zorla reklam yok" diyor; oyunda bölüm arası reklam ve "Reklamsız Krallık" ürünü var. Bölüm arası reklam kaldırılsın mı, ürün ne olsun?
+10. **Abonelik + sezon kartı** ikisi birden mi, önce yalnız kart mı? (öneri: önce kart, abonelik veriye göre)
+11. **Günün Kuşatması ve ligler.** Günlük savaş zaten var. Tek deneme + sıralama için sunucu gerekir: kapalı test sonrasına bırakılsın mı? (öneri: evet)
+12. **İki yol sorusu** ilk açılışta sorulsun mu? (öneri: hayır; "geç" düğmesi + Ayarlar anahtarı)
