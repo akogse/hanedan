@@ -72,6 +72,7 @@ Kusurları kullanıcı tek tek söylemek zorunda kalmayacak. Oyun bir pencerede 
 
 ## Nasıl kullanılır
 1. Ekranı aç, önce 1 saniye "ilk bakış": göze batan ilk şey ne? (Kullanıcı tam böyle bakar.)
+   (N154 sınaması: iki bağımsız göz P14 olmadan 6 ekranda derinlik/yapıştırılmış kusurunu YAKALAMADI; "ilk bakış"ta P14 sorusu ayrıca, açıkça sorulur: düz baskı mı, yapıştırılmış mı?)
 2. P1–P11'i sırayla uygula.
 3. Bulgu: ekran | P no | ne | öneri | tür (kod/görsel/animasyon/ses).
 4. Kod olanı düzelt; görsel/animasyon olanı `notlar/oneriler.md`'ye "Paket 10" etiketiyle yaz (inceleyen ZIP'e koyar).
