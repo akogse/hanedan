@@ -602,6 +602,7 @@ var zt = {
     kule_simyaci_dal_veba: "assets/kule_simyaci_dal_veba.webp",
     madalyon_cerceve: "assets/madalyon_cerceve.webp",
     panel_buyuk: "assets/panel_buyuk.webp",
+    panel_golge: "assets/ui/panel_golge.webp",
     panel_kucuk: "assets/panel_kucuk.webp",
     sandik_odulu: "assets/sandik_odulu.webp",
     sovalye: "assets/sovalye.webp",
@@ -11337,7 +11338,7 @@ function bolumSayfalari(e, t) {
 // geçiş görseller tamamlanmadan yapılmaz (eksik görsel ya da yedek çizim olmaz); yedek çizimler set bittikten sonra üretilir.
 var ACILIS_SETI = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo", "ana_kuzgun", "ana_kurdele", "menu_ad_plakasi", "ikon_bilgi", "ikon_dil", "dugme_ana", "dg_ana", "dg_ikincil", "dg_tehlike", "dg_pasif", "dg_k_ana", "dg_k_ikincil", "dg_k_tehlike", "dg_k_pasif", "kivilcim"];
 // N46-2: DEVAM yalnız haritanın kendi setini bekler; gerisi haritadayken arkada iner (pencere/savaş açılırsa o zaman beklenir)
-var HARITA_SETI = /^(ana_|logo|acilis|harita_(cag\d|zemin_|bayragi)|dunya|ikon|rozet|stage_|donus|takviye|baslik|hud_kaynak|ui_|z_|duman|guc_|haberci|yuk_muhur|panel_kucuk|dugme_(kapat|yuvarlak|ikincil|tehlike)|sus_|brf_|asker$|dugum_|yol_iz|sv_el$|parcacik|kivilcim|kahraman_[A-Za-z]+_portre$|kahraman_(aldric|sarya|velmora|thorgar)$|dusman_(goblin|hayalet|haydut_zirhli|iskelet|kuzgun)$|boss_(kemik_krali|seridi)$)/;
+var HARITA_SETI = /^(ana_|logo|acilis|harita_(cag\d|zemin_|bayragi)|dunya|ikon|rozet|stage_|donus|takviye|baslik|hud_kaynak|ui_|z_|duman|guc_|haberci|yuk_muhur|panel_golge|panel_kucuk|dugme_(kapat|yuvarlak|ikincil|tehlike)|sus_|brf_|asker$|dugum_|yol_iz|sv_el$|parcacik|kivilcim|kahraman_[A-Za-z]+_portre$|kahraman_(aldric|sarya|velmora|thorgar)$|dusman_(goblin|hayalet|haydut_zirhli|iskelet|kuzgun)$|boss_(kemik_krali|seridi)$)/;
 var ARKA = { hazir: !1, oran: 0, bekleyen: [], harita: !1, haritaBekleyen: [] };
 function haritaBekle(cb) {
   ARKA.hazir || ARKA.harita ? cb() : ARKA.haritaBekleyen.push(cb);
@@ -11440,6 +11441,49 @@ function videoIlk(u) {
 }
 function videoAdres(u, sn = 2500) {
   return Promise.race([videoHazirla(u), new Promise((r) => setTimeout(() => r(videoBlob[u] ?? u), sn))]);
+}
+// N164: AMBİYANS (sanat_yonetimi ilke 6): ekran türüne göre ADD karışımlı, çok hafif video döngüsü. Pencerenin ÜSTÜNDE durur ama
+// dokunmayı engellemez (input hiç açılmaz); pencere kapanınca yok edilir (video dokusu VIDEO_YAMA ile bırakılır). Tek ambiyans / sahne.
+// alfa: karışım şiddeti, olcek: >1 ise büyütülür (parçacık iriye çıkar, seyreğe düşer; kırpılır). Telefonda ölçüm: araclar/gerileme.py (ambiyans satırı).
+var AMBIYANS = {
+  huzme: { video: "canli/amb_altin_huzme.webm", alfa: 0.3, en: 16 / 9 },
+  kul: { video: "canli/amb_kul.webm", alfa: 1, en: 16 / 9 },
+  mum: { video: "canli/amb_mum_isigi.webm", alfa: 0.4, en: 1, boy: 1.5 },
+  toz: { video: "canli/amb_toz.webm", alfa: 1, en: 16 / 9 },
+};
+function ambiyansBirak(sc, hemen) {
+  let v = sc._amb;
+  sc._amb = null;
+  if (!v?.scene) return;
+  if (hemen || !sc.sys.isActive()) return void v.destroy();
+  sc.tweens.add({ targets: v, alpha: 0, duration: 160, onComplete: () => v.scene && v.destroy() });
+}
+// o: { x, y, gen (kapsanacak genişlik), yuk (kapsanacak yükseklik), derin, siddet, yedek (video açılamazsa çağrılır) }
+function ambiyansKur(sc, tur, o = {}) {
+  let a = AMBIYANS[tur];
+  if (!a || typeof Phaser?.GameObjects?.Video !== "function") return null;
+  if (sc._amb?.scene && sc._amb.ambTur === tur) return sc._amb;
+  ambiyansBirak(sc, !0);
+  let v = sc.add.video(o.x ?? T / 2, o.y ?? w / 2).setDepth(o.derin ?? 9000).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0).setVisible(!1);
+  v.ambTur = tur;
+  sc._amb = v;
+  let boyla = () => {
+    let vw = v.video?.videoWidth || 1920,
+      vh = v.video?.videoHeight || 1080,
+      gen = o.gen ?? T,
+      yuk = o.yuk ?? w,
+      k = a.boy ? (yuk * a.boy) / vh : Math.max(gen / vw, yuk / vh);
+    v.setDisplaySize(vw * k * (a.olcek ?? 1), vh * k * (a.olcek ?? 1));
+  };
+  let yok = () => (v.scene && v.destroy(), o.yedek?.());
+  v.on("created", () => {
+    if (!v.scene) return;
+    (boyla(), v.setVisible(!0), sc.tweens.add({ targets: v, alpha: a.alfa * (o.siddet ?? 1), duration: 700 }));
+  });
+  v.on("error", yok);
+  v.on("unsupported", yok);
+  videoAdres(videoSec([a.video]), 3000).then((u) => v.scene && (v.loadURL(u, !0), v.setMute(!0), v.play(!0)));
+  return v;
 }
 function Q(e) {
   return e in et && (!ke || (ke.textures.exists(e) && ke.textures.get(e).frameTotal > 2));
@@ -11996,7 +12040,7 @@ function balon(e, W, H) {
   let r = 0.55;
   return e.add.nineslice(0, 0, "bilgi_balonu", void 0, W / r, H / r, 70, 70, 70, 70).setScale(r);
 }
-function us(e, t, s) {
+function us(e, t, s, golge = !0) {
   let a = e.textures.get("panel_kucuk").getSourceImage(),
     i = Math.round(a.width * 0.15),
     r = Math.min(0.6, Math.max(0.22, Math.min(t, s) / 7 / i)),
@@ -12012,7 +12056,9 @@ function us(e, t, s) {
     g = e.add.graphics();
     (g.fillStyle(330770, 0.92), g.fillRect(-t / 2 + m, -s / 2 + m, t - 2 * m, s - 2 * m));
   }
-  let c = e.add.container(0, 0, [g, n]);
+  // N164: gölge çerçevenin ALTINA (kapsayıcının ilk çocuğu), sol üst ışığa göre sağ-alta
+  let gl = golge ? panelGolge(e, t, s) : null,
+    c = e.add.container(0, 0, gl ? [gl, g, n] : [g, n]);
   c.ic = { x: -t / 2 + k, y: -s / 2 + k, w: t - 2 * k, h: s - 2 * k };
   return c;
 }
@@ -12112,13 +12158,8 @@ function jt(e, t, s, a = !1) {
           d.fillRoundedRect(-t / 2 - 10 - h * 8, -s / 2 - 10 - h * 8, t + 20 + h * 16, s + 20 + h * 16, 22 + h * 4));
       (i.add(d), i.setData("glow", d));
     }
-    let l = e.add.graphics();
-    return (
-      l.fillStyle(0, 0.5),
-      l.fillRoundedRect(-t / 2 + 10, -s / 2 + 14, t, s, 18),
-      i.add([l, us(e, t + 24, s + 24)]),
-      i
-    );
+    // N164: eski kodla çizilen kayık siyah dikdörtgen gölgenin yerine us() içindeki 9 dilim gölge
+    return (i.add(us(e, t + 24, s + 24)), i);
   }
   if (a) {
     let l = e.add.graphics().setBlendMode(Phaser.BlendModes.ADD);
@@ -15131,8 +15172,8 @@ function basarimGoster() {
     HY = sonuc ? (H * SK) / 2 + 6 : e.modalOpen ? H / 2 + 14 : 200,
     c = e.add.container(X0, -H).setDepth(9500).setScale(SK),
     g = e.add.graphics();
-  (g.fillStyle(0, 0.5), g.fillRoundedRect(-W / 2 + 8, -H / 2 + 12, W, H, 18), c.add(g));
-  if (M("panel_kucuk")) c.add(us(e, W, H));
+  if (M("panel_kucuk")) (g.destroy(), c.add(us(e, W, H)));
+  else (g.fillStyle(0, 0.5), g.fillRoundedRect(-W / 2 + 8, -H / 2 + 12, W, H, 18), c.add(g));
   if (M("z_isik")) {
     let isk = e.add.image(-W / 2 + 96, 0, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.9);
     (isk.setScale(240 / isk.width), c.add(isk), e.tweens.add({ targets: isk, angle: 360, duration: 9000, repeat: -1 }));
@@ -15797,7 +15838,7 @@ class _s extends Phaser.Scene {
       i = e ?? s.filter(a).pop() ?? 1;
     if ((P().mektup ?? []).length) s = [...s, ...MEKTUP_BOLUM.map((_, q) => "m" + q)];
     let r = s.indexOf(i) < 0 ? 0 : s.indexOf(i);
-    this.openModal(() => {
+    ((this._ambTur = "toz"), this.openModal(() => {
       let d = this.add.container(T / 2, w / 2),
         h = Math.min(w / 1080, T / 1920),
         u = this.add.image(0, 0, "vakayiname_cerceve").setScale(h);
@@ -15958,7 +15999,7 @@ class _s extends Phaser.Scene {
         this.tweens.add({ targets: u, alpha: 1, duration: 250 }),
         [d]
       );
-    });
+    }));
   }
   tacAgaci() {
     if (!this.textures.exists("tac_agaci_arka")) return void sayfaIste(this, ["tac_agaci_arka"], () => this.tacAgaci());
@@ -17398,7 +17439,7 @@ class _s extends Phaser.Scene {
       a = Kutu(this, 0, 0, m("map.resume", { stage: m(t.nameKey), wave: e.wave + 1 }), "surdur", { boy: 32, kok: [0, 0.5] }),
       i = Math.min(T - 120, a.width + 900),
       r = this.add.graphics();
-    (M("panel_kucuk") ? (r.fillStyle(0, 0.45), r.fillRoundedRect(-i / 2 + 6, -56, i, 124, 16), s.add([r, us(this, i + 10, 128)])) : (r.fillStyle(660528, 0.95), r.fillRoundedRect(-i / 2, -60, i, 120, 18), r.lineStyle(3, 14200904, 1), r.strokeRoundedRect(-i / 2, -60, i, 120, 18), s.add(r)),
+    (M("panel_kucuk") ? (r.destroy(), s.add(us(this, i + 10, 128))) : (r.fillStyle(660528, 0.95), r.fillRoundedRect(-i / 2, -60, i, 120, 18), r.lineStyle(3, 14200904, 1), r.strokeRoundedRect(-i / 2, -60, i, 120, 18), s.add(r)),
       a.setX(-i / 2 + 30),
       s.add(a),
       s.add(
@@ -17454,10 +17495,15 @@ class _s extends Phaser.Scene {
   }
   openModal(e) {
     if (!this.arkaHazirsa(() => this.openModal(e))) return;
+    // N164: aynı türden ambiyans pencere değişiminde (mağaza sekmesi) kesilip yeniden başlamaz
+    this._ambKal = this._ambTur;
     this.closeModal();
+    this._ambKal = null;
     let t = Tt(this, 0.55, () => this.closeModal());
     ((this.modal = [t, ...e()]), this.modal.forEach((s, a) => s.setDepth?.(100 + a)));
     this.pencereAc();
+    // ambiyans pencerenin üstünde, this.modal DIŞINDA (sığdırma/ölçekleme listesine girmez)
+    if (this._ambTur) (ambiyansKur(this, this._ambTur, { derin: 100 + this.modal.length + 5, gen: T }), (this._ambTur = null));
   }
   // pencere (başlık şeridinin tacı dahil) üst çubuğun altında boşluk bırakarak ekrana sığar; gerekirse orantılı küçülür
   // N100: açılış tek harekettir. Pencere önce son boyutuna/yerine sığdırılır, sonra yalnız o hedefe doğru büyüyüp belirir;
@@ -17529,6 +17575,7 @@ class _s extends Phaser.Scene {
   }
   closeModal() {
     this.modal && V("pencere_kapanis", { volume: 0.7 });
+    if (!this._ambKal || this._amb?.ambTur !== this._ambKal) ambiyansBirak(this);
     let solan = (this.modal ?? []).filter((o) => o?.active);
     solarakSil(this, this.modal);
     this.modal = [];
@@ -18335,7 +18382,7 @@ class _s extends Phaser.Scene {
     let TAM = vt.map((h) => "kh_tam_" + h).filter((k) => zt[k]);
     if (TAM.some((k) => !this.textures.exists(k))) return void (this.toast(m("common.loading")), sayfaIste(this, TAM, () => this.heroPanel()));
     this.agirYeni = TAM;
-    this.openModal(() => {
+    ((this._ambTur = "toz"), this.openModal(() => {
       let e = this.add.container(T / 2, w / 2 + 10),
         PW = 1720,
         PH = 900;
@@ -18441,7 +18488,7 @@ class _s extends Phaser.Scene {
           }));
       };
       return (t(), e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
-    });
+    }));
   }
   // Krallık Gücü: kaynaklara göre döküm ve asalet unvanları (güç eşikleri)
   gucPanel() {
@@ -18494,7 +18541,7 @@ class _s extends Phaser.Scene {
   }
   // Kahraman geliştirme: yıldız (elmas), yetenek ağacı (seviye puanı), rün yuvaları, eğitim (hazine)
   heroDetay(h) {
-    this.openModal(() => {
+    ((this._ambTur = "toz"), this.openModal(() => {
       let PW = 1720,
         PH = 870, // 39px yazılar için satır aralıkları açıldı
         e = this.add.container(T / 2, w / 2 + 10),
@@ -18602,7 +18649,7 @@ class _s extends Phaser.Scene {
           });
         };
       return (ciz(), e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.heroPanel())), [e]);
-    });
+    }));
   }
   // bir hedefin (kule türü ya da kahraman) rün yuvaları: dokununca envanterden rün seçilir; dolu yuvaya dokununca çıkar
   runYuvalari(ic, hedef, x0, y0, ciz, dikey, kucuk) {
@@ -18989,7 +19036,7 @@ class _s extends Phaser.Scene {
     let AG = ["hazinedar_portre", "baslangic_paketi_afisi"].filter((k) => zt[k]);
     if (AG.some((k) => !this.textures.exists(k))) return void (this.toast(m("common.loading")), sayfaIste(this, AG, () => this.magaza(sekme)));
     this.agirYeni = AG;
-    this.openModal(() => {
+    ((this._ambTur = "toz"), this.openModal(() => {
       let PW = 1760,
         PH = 840,
         e = this.add.container(T / 2, w / 2 + 6),
@@ -19110,7 +19157,7 @@ class _s extends Phaser.Scene {
           let cx = RX + CW / 2 + i * (CW + 40),
             g = this.add.graphics(),
             alindi = k === "reklamsiz" ? kay.reklamsiz : muhurAktif();
-          if (M("panel_kucuk")) e.add(us(this, CW, CH).setPosition(cx, CY));
+          if (M("panel_kucuk")) e.add(us(this, CW, CH, !1).setPosition(cx, CY));
           else (g.fillStyle(0, 0.4), g.fillRoundedRect(cx - CW / 2, CY - CH / 2, CW, CH, 16), g.lineStyle(3, 14200904, 0.9), g.strokeRoundedRect(cx - CW / 2, CY - CH / 2, CW, CH, 16), e.add(g));
           // başlık çerçevenin üst pervazının ALTINDA; görsel ve açıklama ortada alt alta, yan pervazlara binmez
           e.add(sigdir(this.add.text(cx, CY - CH / 2 + 100, G(m("mg." + k)), { fontFamily: DD, fontStyle: "900", fontSize: "39px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 5 }).setOrigin(0.5).setLetterSpacing(1), CW - 120));
@@ -19138,7 +19185,7 @@ class _s extends Phaser.Scene {
       }
       demoOdeme() && e.add(kutu(this.add.text(LX, PH / 2 - 150, m("mg.demo"), { ...z(28, "#9aa3b8", "700"), align: "center" }).setOrigin(0.5, 0), LW, 70, 24));
       return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
-    });
+    }));
   }
   // N142: ilk boss zaferinin ardından bir kez açılan süreli Başlangıç Paketi teklifi
   zaferTeklifi(sonraki) {
@@ -19253,7 +19300,7 @@ class _s extends Phaser.Scene {
             c = this.add.container(x, 86);
           t.add(c);
           if (M("panel_kucuk")) {
-            let cer = us(this, KW, KH);
+            let cer = us(this, KW, KH, !1);
             (o.hazir || cer.list?.forEach((q) => q.setTint?.(10066329)), c.add(cer));
           } else {
             let g = this.add.graphics();
@@ -19630,7 +19677,7 @@ class _s extends Phaser.Scene {
     });
   }
   settings() {
-    this.openModal(() => {
+    ((this._ambTur = "mum"), this.openModal(() => {
       let e = this.add.container(T / 2, w / 2);
       (e.add(pe(this, 0, 0, 880, 1000, m("settings.title"))),
         e.add(this.add.zone(0, 0, 880, 1000).setInteractive()));
@@ -19678,7 +19725,7 @@ class _s extends Phaser.Scene {
         e.add(F(this, 0, 364, 300, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
         [e]
       );
-    });
+    }));
   }
 }
 // Yan yollar haritanın ortasında ana yola katılır; katıldıkları yerden sonra ana yolu izlemeleri gerekir.
@@ -26751,7 +26798,7 @@ class Os extends Phaser.Scene {
       d = 150,
       h = this.add.graphics();
     // bilgi şeridi: panellerle aynı altın çerçeve ve kadife zemin
-    if (M("panel_kucuk")) (h.fillStyle(0, 0.45), h.fillRoundedRect(-l / 2 + 6, -d / 2 + 10, l, d, 14), o.add([h, us(this, l + 16, d + 16)]));
+    if (M("panel_kucuk")) (h.destroy(), o.add(us(this, l + 16, d + 16)));
     else
       (h.fillStyle(660528, 0.94),
         h.fillRoundedRect(-l / 2, -d / 2, l, d, 16),
@@ -26802,7 +26849,7 @@ class Os extends Phaser.Scene {
       r = 1060,
       n = 160,
       o = this.add.graphics();
-    if (M("panel_kucuk")) (o.fillStyle(0, 0.45), o.fillRoundedRect(-r / 2 + 6, -n / 2 + 10, r, n, 14), i.add([o, us(this, r + 16, n + 16)]));
+    if (M("panel_kucuk")) (o.destroy(), i.add(us(this, r + 16, n + 16)));
     else (o.fillStyle(660528, 0.94), o.fillRoundedRect(-r / 2, -n / 2, r, n, 16), o.lineStyle(3, 14200904, 1), o.strokeRoundedRect(-r / 2, -n / 2, r, n, 14), i.add(o));
     i.add(wt(C(this, -r / 2 + 66, 48, a.art, 1), 124));
     let l = m("branch." + t) + " · " + (s ? m(t.startsWith("fz_") ? "hud.fusion" : "hud.branch") + " · " + a.cost + " " + m("hud.goldShort") : t.startsWith("fz_") ? m("hud.fusion") : m(oe[e].nameKey));
@@ -27072,12 +27119,15 @@ class Os extends Phaser.Scene {
       }
       if (Ve > 0) perde.add(this.b.add.rectangle(-4000, -4000, 2e4, 4000 + cam.getWorldPoint(0, Ve * q).y, 854535, KR).setOrigin(0));
       let a = (i) => {
+        ambiyansBirak(this);
         solarakSil(this, s);
         (solarakSil(this.b, [perde]), gizli(), (this.modalOpen = !1), this.pencereSay--, this.b.setPaused(!1), t(i));
       };
       (s.push(Tt(this, KR).setDepth(400)), s.push(...e(a)));
       for (let r of s.slice(1)) if (r.setDepth && r.depth < 401) r.setDepth(401);
       (belir(this, s), belir(this.b, [perde]));
+      // N164: duraklat penceresinde mum ışığı (pencerenin üstünde, dokunmayı engellemez; kapanınca a() yok eder)
+      if (this._ambTur) (ambiyansKur(this, this._ambTur, { x: O / 2, derin: 450, gen: O + 2 * Be }), (this._ambTur = null));
     });
   }
   dialogue(e0) {
@@ -27389,7 +27439,7 @@ class Os extends Phaser.Scene {
       a = ne(this, -284, -50, t.text, 540, 30),
       i = Math.max(204, a.height + 122),
       r = this.add.graphics();
-    if (M("panel_kucuk")) (r.fillStyle(0, 0.5), r.fillRoundedRect(-466, -i / 2 + 8, 940, i, 20), s.add([r, us(this, 952, i + 12)]));
+    if (M("panel_kucuk")) (r.destroy(), s.add(us(this, 952, i + 12)));
     else (r.fillStyle(0, 0.5), r.fillRoundedRect(-466, -i / 2 + 8, 940, i, 20), r.fillStyle(660528, 0.97), r.fillRoundedRect(-470, -i / 2, 940, i, 20), r.lineStyle(4, 14200904, 1), r.strokeRoundedRect(-470, -i / 2, 940, i, 20), s.add(r));
     (a.setY(-a.height / 2 + 24), a.setColor("#f1e7cd"), s.add(a));
     // konuşan: Sir Aldric (krallığın kalkanı, oyuncunun sağ kolu)
@@ -27485,6 +27535,7 @@ class Os extends Phaser.Scene {
   }
   openPause() {
     if (this.modalOpen || this.b.ended) return;
+    this._ambTur = "mum";
     (this.b.closeMenu(),
       this.modal((e) => {
         this.duraklatKapat = () => ((this.duraklatKapat = null), e());
@@ -27619,11 +27670,15 @@ class Os extends Phaser.Scene {
       (i2.setScale((W0 * 0.8) / i2.width), c.add(i2), this.tweens.add({ targets: i2, angle: -360, duration: 60000, repeat: -1 }));
     }
     if (M("vinyet")) c.add(this.add.image(X0, 0, "vinyet").setOrigin(0).setDisplaySize(W0, w).setAlpha(zafer ? 0.85 : 1));
-    if (!zafer)
+    // N164: kül/huzme videosu pencerenin üstünde (derin 3); video açılamazsa eski kod parçacıkları yedek olarak çalışır
+    let kulCiz = () => {
+      if (zafer || !c.scene) return;
       for (let k = 0; k < 26; k++) {
         let kl = this.add.image(X0 + Math.random() * W0, w + 20, "parcacik").setTint(Math.random() < 0.5 ? 16737843 : 8421504).setBlendMode(Phaser.BlendModes.ADD).setScale(0.3 + Math.random() * 0.5).setAlpha(0.6);
         (c.add(kl), this.tweens.add({ targets: kl, y: -40, x: kl.x + (Math.random() - 0.5) * 200, alpha: 0, duration: 6000 + Math.random() * 6000, delay: Math.random() * 6000, repeat: -1 }));
       }
+    };
+    ambiyansKur(this, zafer ? "huzme" : "kul", { x: O / 2, derin: 3, gen: W0, yedek: kulCiz });
     (c.setAlpha(0), this.tweens.add({ targets: c, alpha: 1, duration: 700 }));
     return c;
   }
