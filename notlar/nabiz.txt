@@ -4,3 +4,4 @@
 21.12 10:54 | tam gecit suruyor; sirada N117 birlestirme
 21.12 11:08 | N119: cam_rodaj istegi Paket 10'a, magaza kusurlari duzeltildi; tam gecit bitince birlestirme
 21.12 11:17 | bitti: N117 yazi stilleri, N119 magaza kusurlari, N120 cam denemesi (notlar/inceleme/N120) push | sirada: N118 gorsel sutunlar
+21.12 11:21 | bitti: T23, T24, T28 taramasi + Paket 10 listesi buyudu | sirada: T3 hareket, T13 ekran oranlari
