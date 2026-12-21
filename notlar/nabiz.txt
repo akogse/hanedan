@@ -51,3 +51,4 @@
 21.12 22:18 | Gece dongusu: yeni N yok; N148(2) 32 bolum bot kosusu suruyor
 21.12 22:34 | PUSH N148(2): bot 32/32 (ilk strateji), zorluk degismedi; son darbe kamera cokmesi duzeltildi. Tam TR/EN gecit 0, gerileme 0/197. Oneri: 30 bolumde kale cani tam, iyi oyuncuya kolay olabilir; 26-32 1x'te 22-43 dk
 21.12 22:50 | ALDIM N149: A arayuz takimi, B anim oyun ici goruntu, E emulator basladi. KARAR: goz tur4 ayri kosulmuyor, takim gruplarinda yapilacak
+21.12 22:57 | Gece dongusu: yeni N yok; goz tur4 (tur3 duzeltmelerinin temiz kontrolu) basliyor
