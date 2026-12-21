@@ -18256,10 +18256,10 @@ class _s extends Phaser.Scene {
           tkC.removeAll(!0);
           let bd = bedavaHangi();
           // N71: her takviye düğme gibi bir kart: simge, ad, etkisi ve bedeli; dokunma alanı kartın tamamı
-          let SUT = 262, KW = 192, KH = 212,
+          let SUT = 262, KW = 186, KH = 204,
             kart = (i, sec, ikon, soluk, ad, etki, bedelIk, bedel, renk, bas) => {
               let x = LX + 30 + (i - 1.5) * SUT,
-                y = 64 + KH / 2;
+                y = 62 + KH / 2;
               if (sec && M("z_isik")) tkC.add(this.add.image(x, y, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.7).setDisplaySize(KW * 1.5, KH * 1.3));
               tkC.add(this.add.image(x, y, sec ? "brf_takviye_karti_secili" : "brf_takviye_karti").setDisplaySize(KW, KH));
               if (M(ikon)) tkC.add(wt(C(this, x, y - KH * 0.1, ikon, 1), 98).setAlpha(soluk ? 0.35 : 1));
@@ -18271,7 +18271,7 @@ class _s extends Phaser.Scene {
               // ad ve etki kartın altında ortalı iki satır
               let st = { align: "center", stroke: "#05070d", strokeThickness: 4 },
                 t1 = sigdir(this.add.text(x, y + KH / 2 + 2, ad, { ...z(OKUMA_PX, "#f4dc90", "900"), fontSize: Math.round(OKUMA_PX * 1.1) + "px", ...st }).setOrigin(0.5, 0), SUT - 30),
-                t2 = sigdir(this.add.text(x, y + KH / 2 + 41, etki, { ...z(OKUMA_PX, "#e9e1cc", "700"), fontSize: Math.round(OKUMA_PX * 1.1) + "px", ...st }).setOrigin(0.5, 0), SUT - 30);
+                t2 = sigdir(this.add.text(x, y + KH / 2 + 46, etki, { ...z(OKUMA_PX, "#e9e1cc", "700"), fontSize: Math.round(OKUMA_PX * 1.1) + "px", ...st }).setOrigin(0.5, 0), SUT - 30);
               tkC.add([t1, t2]);
               let zn = this.add.zone(x, y + 46, SUT - 8, KH + 92).setInteractive({ useHandCursor: !0 });
               (zn.on("pointerup", bas), tkC.add(zn));
