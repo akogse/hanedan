@@ -52,3 +52,5 @@
 21.12 22:34 | PUSH N148(2): bot 32/32 (ilk strateji), zorluk degismedi; son darbe kamera cokmesi duzeltildi. Tam TR/EN gecit 0, gerileme 0/197. Oneri: 30 bolumde kale cani tam, iyi oyuncuya kolay olabilir; 26-32 1x'te 22-43 dk
 21.12 22:50 | ALDIM N149: A arayuz takimi, B anim oyun ici goruntu, E emulator basladi. KARAR: goz tur4 ayri kosulmuyor, takim gruplarinda yapilacak
 21.12 22:57 | Gece dongusu: yeni N yok; goz tur4 (tur3 duzeltmelerinin temiz kontrolu) basliyor
+21.12 23:13 | PUSH ACIL DUZELTME: goz tur 2 birlestirmesinde KIRP tablosundan 179 animasyon kaydi silinmisti (kule/dusman/kahraman/boss yanlis dilimleniyordu). Geri getirildi + kirp_ktx kontrolu. O tarihten sonraki bir derleme alindiysa animasyonlar bozuktur
+21.12 23:18 | Gece dongusu: N149 A(ilk grup) ve E bitti, tam gecit kosuyor; B goruntuleri KIRP onarimi sonrasi yeniden aliniyor
