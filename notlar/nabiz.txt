@@ -10,3 +10,4 @@
 21.12 13:01 | N124 uzerinde: cam kenari ekran boyuna gore guclendirildi, 3 gercek tasma duzeltildi, cerceve payi gecidi sikilasti; akis duzeltmeleri gecidi kosuyor
 21.12 13:01 | yeni N yok; akis duzeltmeleri ekranda dogrulandi, bildirim payi duzeltildi; gecit bitince N124 dali birlesecek
 21.12 13:03 | akis duzeltmeleri push edildi (gecit+PERF 0); N124 dali birlestirildi, gecit kosuyor
+21.12 13:23 | N124 bitti, hata-duzeltme'de: cam kenari ekran boyuna gore, 3x kontak N121/kontak.jpg, bombe prompt N121/bombe_prompt.md, gecit cerceve payi sikilasti; kirpma kaynakli gorunen kusurlar tam ekranda yoktu
