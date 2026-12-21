@@ -1,13 +1,4 @@
-11:42 | inceleyen: N123 dört paralel kol | sıradaki: N123
-21.12 11:43 | N123: kol2 (yazi) ve kol3 (Paket 10) alt ajanlari basladi; kol1 cam gecidi kosuyor, kol4 ekran orani olcumu
-21.12 11:49 | kol3 birlesti (Paket10 39 satir); yerlesim hatalari duzeltiliyor; cam gecidi ve ekran orani olcumu kosuyor
-21.12 12:01 | cam gecidi 0 bulgu, panel cam kenari duzeltildi; yerlesim duzeltmeleri tam gecitte olculuyor
-21.12 12:08 | ekran orani olcumu: 667/844/1000 temiz, tablet 6 baslik tasmasi duzeltiliyor; yazi kolu bitti, tam gecit kosuyor
-21.12 12:16 | cam+yazi+yerlesim kollari birlesti; birlesik surumde tam gecit (EK) kosuyor, temizse push
-21.12 12:18 | yeni N yok; birlesik gecit kosuyor, akis ekranlari gorsel taramasi alt ajanda
-21.12 12:32 | cam (N121/N122) + N117 kalani + yerlesim duzeltmeleri hata-duzeltme dalinda push edildi; gecit TR/EN 0; akis ekrani taramasi suruyor
-21.12 12:33 | haberci demo penceresi basilamiyordu, duzeltildi ve push edildi; akis ekranlarinda 15 kod isi bulundu, sirada onlar
-21.12 13:01 | N124 uzerinde: cam kenari ekran boyuna gore guclendirildi, 3 gercek tasma duzeltildi, cerceve payi gecidi sikilasti; akis duzeltmeleri gecidi kosuyor
-21.12 13:01 | yeni N yok; akis duzeltmeleri ekranda dogrulandi, bildirim payi duzeltildi; gecit bitince N124 dali birlesecek
-21.12 13:03 | akis duzeltmeleri push edildi (gecit+PERF 0); N124 dali birlestirildi, gecit kosuyor
-21.12 13:23 | N124 bitti, hata-duzeltme'de: cam kenari ekran boyuna gore, 3x kontak N121/kontak.jpg, bombe prompt N121/bombe_prompt.md, gecit cerceve payi sikilasti; kirpma kaynakli gorunen kusurlar tam ekranda yoktu
+14:50 | inceleyen: N126 devam | sıradaki: N126
+21.12 14:46 | N126 alindi: kesik animasyon kaynagi alt ajanda araniyor; gecit bitince push, sonra ekran bagimsiz denetimler yeni surumde kosulacak
+21.12 14:48 | yeni N yok (N126 isleniyor); birlesik gecit kosuyor, kesik animasyon kaynagi alt ajanda
+21.12 14:56 | N126/1 bitti: 22 animasyonda kaynak yok, liste notu guncellendi; 932 tam gecit TR/EN 0, tablet EN kosuyor, sonra push
