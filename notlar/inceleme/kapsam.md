@@ -1,85 +1,85 @@
 # N101 kapsam tablosu (betikle: araclar/kapsam.py)
 
-G kalite geçidi 932x430 TR/EN · B geçit başka en-boylarda (sayı = kaç boy) · E ek denetim (giriş, durum, ses, platform) · K kare izci · N ekran denetimi (araclar/ekran_denetimi.py) · S eski/bozuk kayıtla açılış · W WebKit · U gerçek cihaz kısmı kullanıcıya bağlı · D sürekli izleme · P kare izci (her durumda: kare süresi ve ışınlanma) · A akış kare izci (açılış, savaş, harita) · H kare hızı. "!" bulgu var, "—" denetlenmedi.
+G kalite geçidi 932x430 TR/EN · B geçit başka en-boylarda (sayı = kaç boy) · E ek denetim (giriş, durum, ses, platform) · K kare izci · N ekran denetimi (araclar/ekran_denetimi.py) · S eski/bozuk kayıtla açılış · W WebKit · U gerçek cihaz kısmı kullanıcıya bağlı · D sürekli izleme · P kare izci (her durumda: kare süresi ve ışınlanma) · A akış kare izci (açılış, savaş, harita) · H kare hızı · C kodla çizilen şekil sınıflandırması. "!" bulgu var, "—" denetlenmedi.
 Akış satırlarında (açılış, savaş dalgaları, harita hareketi) yalnız T3/T8 sayılır.
-Dolu hücre: 590 / 1128 (%52). Bulgulu hücre: 0.
+Dolu hücre: 675 / 1226 (%55). Bulgulu hücre: 0.
 
-| ekran/durum | T1 | T2 | T3 | T4 | T5 | T6 | T7 | T8 | T9 | T10 | T11 | T12 | T13 | T14 | T15 | T16 | T17 | T18 | T19 | T20 | T21 | T22 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| harita | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| takvim | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| kahraman | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| canta | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| emanet | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| run | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| ustalik | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| basarim | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| magaza_hazine | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| magaza_ayricalik | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| etkinlik | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| etkinlik_talim | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| ayarlar | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| tac_agaci | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| brifing_1 | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| brifing_5 | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| brifing_16 | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| brifing_32 | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| vakayiname | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| detay_aldric | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| detay_sarya | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| detay_thorgar | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| detay_velmora | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| guc | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| mini_ors | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| mini_okcu | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| mini_mahzen | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| canta_dolu | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| run_sec | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| reklam | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| secim | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| murekkep | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| savas | G | G | DP | E | E | E | G | DP | E | G | — | H | B4 | — | — | — | — | — | — | — | — | — |
-| duraklat | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| yeni_dusman | G | G | DP | E | E | E | G | DP | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| zafer | G | G | DP | E | E | E | G | DP | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| yenilgi | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| sonsuz | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| perde_karti | G | G | PA | E | E | E | G | PA | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| emanet_toreni | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| kisla_bilgi | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| dal_bilgi | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| konusma | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| sonsuz_son | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| kule_bilgi | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| ikinci_sans | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| kule_menu | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| kur_menu | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| kur_secili | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| acilis | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| acilis_bilgi | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| kimlik | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| kralik_adi | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| kahraman_secimi | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| kahraman_secili | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| ilk_konusma | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| ilk_konusma_2 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| ilk_savas_rehber | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| savas_dalga_1 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| savas_dalga_1_2 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| savas_dalga_1_3 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| savas_dalga_5 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| savas_dalga_5_2 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| savas_dalga_5_3 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| savas_boss_16 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| savas_boss_16_2 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| savas_boss_16_3 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| savas_sonsuz | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| savas_sonsuz_2 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| savas_sonsuz_3 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| harita_bosta | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| harita_surukle | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| harita_uzaklas | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| harita_pinch | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| ekran/durum | T1 | T2 | T3 | T4 | T5 | T6 | T7 | T8 | T9 | T10 | T11 | T12 | T13 | T14 | T15 | T16 | T17 | T18 | T19 | T20 | T21 | T22 | T23 | T24 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| harita | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| takvim | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| kahraman | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| canta | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| emanet | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| run | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| ustalik | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| basarim | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| magaza_hazine | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| magaza_ayricalik | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| etkinlik | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| etkinlik_talim | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| ayarlar | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| tac_agaci | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| brifing_1 | G | G | K | — | — | — | G | — | — | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | — |
+| brifing_5 | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| brifing_16 | G | G | — | — | — | — | G | — | — | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | — |
+| brifing_32 | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| vakayiname | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| detay_aldric | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| detay_sarya | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| detay_thorgar | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| detay_velmora | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| guc | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| mini_ors | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| mini_okcu | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| mini_mahzen | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| canta_dolu | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| run_sec | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| reklam | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| secim | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| murekkep | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| savas | G | G | DP | E | E | E | G | DP | E | G | — | H | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| duraklat | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| yeni_dusman | G | G | DP | E | E | E | G | DP | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| zafer | G | G | DP | E | E | E | G | DP | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| yenilgi | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| sonsuz | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| perde_karti | G | G | PA | E | E | E | G | PA | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| emanet_toreni | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| kisla_bilgi | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| dal_bilgi | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| konusma | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| sonsuz_son | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| kule_bilgi | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| ikinci_sans | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| kule_menu | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| kur_menu | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| kur_secili | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — | C | E |
+| acilis | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| acilis_bilgi | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| kimlik | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| kralik_adi | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| kahraman_secimi | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| kahraman_secili | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| ilk_konusma | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| ilk_konusma_2 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| ilk_savas_rehber | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| savas_dalga_1 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| savas_dalga_1_2 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| savas_dalga_1_3 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| savas_dalga_5 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| savas_dalga_5_2 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| savas_dalga_5_3 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| savas_boss_16 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| savas_boss_16_2 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| savas_boss_16_3 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| savas_sonsuz | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| savas_sonsuz_2 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| savas_sonsuz_3 | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| harita_bosta | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| harita_surukle | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| harita_uzaklas | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| harita_pinch | — | — | A | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 ## T11–T30 durumu (ekran bağımsız)
 
@@ -97,8 +97,6 @@ Dolu hücre: 590 / 1128 (%52). Bulgulu hücre: 0.
 | T20 mağaza uyumu | PrivacyInfo.xcprivacy: CLI şablonu üretmiyor, taslak magaza/ altında, derleme hattına ekleme karar bekliyor (onay_bekleyen.md); Android hedef API: android klasörü henüz yok |
 | T21 yerel ayar | İngilizce tekil/çoğul düzeltildi; sayılar yerel binlik ayraçlı (TR 1.234.567, EN 1,234,567; harita çubuğu, ödül sayaçları, savaş altını). Tarih/saat biçimi denetlenmedi |
 | T22 ekonomi | 3 kasa durumu (0 / az / çok) × 10 harcama penceresi, her hedefe dokunuş: para negatif olmuyor, parasızken envanter değişmiyor, ödül kaynağı olmayan pencerede para artmıyor (araclar/ekonomi_denetimi.py). Mağaza: web demosu onay penceresiyle ödül verir, cihazda yalnız mağaza olayı verir (bilinçli). Gerçek StoreKit/Play Billing cihaz gerekir |
-| T23 sanat tutarlılığı | denetlenmedi |
-| T24 derinlik/sıralama | denetlenmedi |
 | T25 oyun mantığı | 7 bölüm (1,3,5,9,16,24,32) 3x hızda gerçekten oynandı: altın/can sonlu ve sınırda, düşman konumu sonlu, oyun bitiyor ve endSequence tam 1 kez (araclar/oyun_mantigi.py). Bulunan hata: kale tehlike sesi hiç çalmıyordu (tanımsız maxCastleHp), düzeltildi |
 | T26 metin–mantık | KISMEN: takviye sayıları (+150 altın, +5 can), mağaza paket içerikleri ve bonus yüzdeleri (TL ve USD) kodla tutuyor. Kule/kahraman yetenek metinleri ölçülmedi |
 | T27 ses–görüntü | denetlenmedi (kulakla dinleme yok) |

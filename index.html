@@ -18288,7 +18288,7 @@ class _s extends Phaser.Scene {
               // bedel kartın alt plakasında, okuma boyunda
               let by = y + KH * 0.29,
                 yz = sigdir(this.add.text(x, by, bedel, { ...z(OKUMA_PX, "#fff8e0", "900"), fontSize: OKUMA_PX + "px", stroke: "#2a1503", strokeThickness: 8 }).setOrigin(0.5), KW * (bedelIk ? 0.56 : 0.82));
-              if (bedelIk && M(bedelIk)) bedel === "" ? tkC.add(wt(C(this, x, by, bedelIk, 1), 50)) : (yz.setX(x + 17), tkC.add(wt(C(this, x + 17 - yz.displayWidth / 2 - 20, by, bedelIk, 1), 34)));
+              if (bedelIk && M(bedelIk)) bedel === "" ? tkC.add(wt(C(this, x, by, bedelIk, 1), 50)) : (yz.setX(x + 24), tkC.add(wt(C(this, x + 24 - yz.displayWidth / 2 - 27, by - 2, bedelIk, 1), 52))); // 34 px'te hazine yığını okunmuyordu
               tkC.add(yz);
               // ad ve etki kartın altında ortalı iki satır
               let st = { align: "center", stroke: "#05070d", strokeThickness: 4 },

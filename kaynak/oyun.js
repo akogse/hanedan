@@ -18201,7 +18201,7 @@ class _s extends Phaser.Scene {
               // bedel kartın alt plakasında, okuma boyunda
               let by = y + KH * 0.29,
                 yz = sigdir(this.add.text(x, by, bedel, { ...z(OKUMA_PX, "#fff8e0", "900"), fontSize: OKUMA_PX + "px", stroke: "#2a1503", strokeThickness: 8 }).setOrigin(0.5), KW * (bedelIk ? 0.56 : 0.82));
-              if (bedelIk && M(bedelIk)) bedel === "" ? tkC.add(wt(C(this, x, by, bedelIk, 1), 50)) : (yz.setX(x + 17), tkC.add(wt(C(this, x + 17 - yz.displayWidth / 2 - 20, by, bedelIk, 1), 34)));
+              if (bedelIk && M(bedelIk)) bedel === "" ? tkC.add(wt(C(this, x, by, bedelIk, 1), 50)) : (yz.setX(x + 24), tkC.add(wt(C(this, x + 24 - yz.displayWidth / 2 - 27, by - 2, bedelIk, 1), 52))); // 34 px'te hazine yığını okunmuyordu
               tkC.add(yz);
               // ad ve etki kartın altında ortalı iki satır
               let st = { align: "center", stroke: "#05070d", strokeThickness: 4 },
@@ -27420,7 +27420,7 @@ class Os extends Phaser.Scene {
       (this.tweens.add({ targets: isikB, alpha: 0.95, duration: 700 }), this.tweens.add({ targets: isikB, angle: 360, duration: 24000, repeat: -1 }));
       (this.tweens.add({ targets: isikK, alpha: 0.7, duration: 900 }), this.tweens.add({ targets: isikK, angle: -360, duration: 16000, repeat: -1 }));
     }
-    let zem = this.add.ellipse(0, 110, 300, 60, 16766080, 0.25).setBlendMode(Phaser.BlendModes.ADD);
+    let zem = (M("z_isik") ? this.add.image(0, 110, "z_isik").setDisplaySize(380, 100).setAlpha(0.45) : this.add.ellipse(0, 110, 300, 60, 16766080, 0.25)).setBlendMode(Phaser.BlendModes.ADD); // sert kenarlı elips yerine yumuşak ışık
     c.add(zem);
     let ik = this.add.image(0, 160, "emanet_" + k);
     ik.setScale(250 / Math.max(ik.width, ik.height));

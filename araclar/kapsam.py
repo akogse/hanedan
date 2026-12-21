@@ -26,13 +26,15 @@ def ekran_huc(kaynak, e, t, harf):
     r = [kaynak[d][e] for d in ('tr', 'en') if e in kaynak.get(d, {}) and t in kaynak[d][e]]
     return (harf + ('!' if any(x[t] for x in r) else '')) if len(r) == 2 else ''
 D_SAVAS = {'savas', 'yeni_dusman', 'zafer'}
-T = ['T%d' % i for i in range(1, 23)]
+T = ['T%d' % i for i in range(1, 25)]
 def huc(e, t):
     v = ''
     if t in ('T1', 'T2', 'T7', 'T10'):
         r = [d[e] for d in ana if e in d and 'ihlal' in d[e]]
         if len(r) == 2: v += 'G' + ('!' if any(x['ihlal'] for x in r) else '')
-    if t in ('T4', 'T5', 'T6', 'T9'):
+    if t == 'T23':  # kodla çizilen şekiller sınıflandırıldı: notlar/inceleme/T23_sanat.md
+        if all(e in d and 'cizim' in d[e] for d in ana): v += 'C'
+    if t in ('T4', 'T5', 'T6', 'T9', 'T24'):
         r = [d[e]['ek'] for d in ana if e in d and t in d[e].get('ek', {})]
         if r: v += 'E' + ('!' if any(x[t] for x in r) else '')
     if t == 'T13':
@@ -55,15 +57,15 @@ def huc(e, t):
         if len(r) == 2: v += 'W' + ('!' if any(any(x.values()) for x in r) else '') + '+U'
     return v or '—'
 o = ['# N101 kapsam tablosu (betikle: araclar/kapsam.py)', '',
-     'G kalite geçidi 932x430 TR/EN · B geçit başka en-boylarda (sayı = kaç boy) · E ek denetim (giriş, durum, ses, platform) · K kare izci · N ekran denetimi (araclar/ekran_denetimi.py) · S eski/bozuk kayıtla açılış · W WebKit · U gerçek cihaz kısmı kullanıcıya bağlı · D sürekli izleme · P kare izci (her durumda: kare süresi ve ışınlanma) · A akış kare izci (açılış, savaş, harita) · H kare hızı. "!" bulgu var, "—" denetlenmedi.',
+     'G kalite geçidi 932x430 TR/EN · B geçit başka en-boylarda (sayı = kaç boy) · E ek denetim (giriş, durum, ses, platform) · K kare izci · N ekran denetimi (araclar/ekran_denetimi.py) · S eski/bozuk kayıtla açılış · W WebKit · U gerçek cihaz kısmı kullanıcıya bağlı · D sürekli izleme · P kare izci (her durumda: kare süresi ve ışınlanma) · A akış kare izci (açılış, savaş, harita) · H kare hızı · C kodla çizilen şekil sınıflandırması. "!" bulgu var, "—" denetlenmedi.',
      'Akış satırlarında (açılış, savaş dalgaları, harita hareketi) yalnız T3/T8 sayılır.', '',
-     '| ekran/durum | ' + ' | '.join(T) + ' |', '|' + '---|' * 23]
+     '| ekran/durum | ' + ' | '.join(T) + ' |', '|' + '---|' * (len(T) + 1)]
 bos = unlem = 0
 for e in ekranlar + ekstra:
     h = [huc(e, t) for t in T]; unlem += sum('!' in x for x in h)
     bos += (h.count('—') if e not in ekstra else [h[2], h[7]].count('—'))  # akış satırları yalnız T3/T8 için sayılır
     o.append(f'| {e} | ' + ' | '.join(h) + ' |')
-top = len(ekranlar) * 22 + len(ekstra) * 2
+top = len(ekranlar) * len(T) + len(ekstra) * 2
 o.insert(4, f'Dolu hücre: {top - bos} / {top} (%{round(100 * (top - bos) / max(top, 1))}). Bulgulu hücre: {unlem}.')
 o += ['', '## T11–T30 durumu (ekran bağımsız)', '', '| sınıf | durum |', '|---|---|',
       '| T11 cihaz yakınlığı | WebKit kurulu, TR tam tur koşuyor. Android benzeticisi YOK: SDK kurulumu ve lisans kabulü kullanıcıya bağlı |',
@@ -74,6 +76,6 @@ o += ['', '## T11–T30 durumu (ekran bağımsız)', '', '| sınıf | durum |', 
       '| T18 ağ/para | ağ kesilince harita pencereleri hatasız; dosyası inmemiş savaş "Bağlantı bekleniyor + Harita" ekranında bekliyor, bağlantı gelince kendiliğinden açılıp ilerliyor (araclar/cevrimdisi_denetimi.py). Geri Yükle ve UMP/ATT kodu var; gerçek reklam/mağaza kullanıcıya bağlı |', '| T19 uzun oturum | 12 dk / 51 dalga sonsuz modda bellek ve doku sabit; iki sızıntı düzeltildi (araclar/uzun_oturum.py). 10 harita↔savaş geçişinde doku/tween/nesne sabit (araclar/gecis_dongusu.py). Gerçek cihaz ısınması denetlenmedi |',
       '| T20 mağaza uyumu | PrivacyInfo.xcprivacy: CLI şablonu üretmiyor, taslak magaza/ altında, derleme hattına ekleme karar bekliyor (onay_bekleyen.md); Android hedef API: android klasörü henüz yok |',
       '| T21 yerel ayar | İngilizce tekil/çoğul düzeltildi; sayılar yerel binlik ayraçlı (TR 1.234.567, EN 1,234,567; harita çubuğu, ödül sayaçları, savaş altını). Tarih/saat biçimi denetlenmedi |', '| T22 ekonomi | 3 kasa durumu (0 / az / çok) × 10 harcama penceresi, her hedefe dokunuş: para negatif olmuyor, parasızken envanter değişmiyor, ödül kaynağı olmayan pencerede para artmıyor (araclar/ekonomi_denetimi.py). Mağaza: web demosu onay penceresiyle ödül verir, cihazda yalnız mağaza olayı verir (bilinçli). Gerçek StoreKit/Play Billing cihaz gerekir |',
-      '| T23 sanat tutarlılığı | denetlenmedi |', '| T24 derinlik/sıralama | denetlenmedi |', '| T25 oyun mantığı | 7 bölüm (1,3,5,9,16,24,32) 3x hızda gerçekten oynandı: altın/can sonlu ve sınırda, düşman konumu sonlu, oyun bitiyor ve endSequence tam 1 kez (araclar/oyun_mantigi.py). Bulunan hata: kale tehlike sesi hiç çalmıyordu (tanımsız maxCastleHp), düzeltildi |', '| T26 metin–mantık | KISMEN: takviye sayıları (+150 altın, +5 can), mağaza paket içerikleri ve bonus yüzdeleri (TL ve USD) kodla tutuyor. Kule/kahraman yetenek metinleri ölçülmedi |', '| T27 ses–görüntü | denetlenmedi (kulakla dinleme yok) |', '| T28 animasyon | denetlenmedi |', '| T29 hukuk/lisans | ses lisansı kaydı notlar/ticari_sesler.txt; yazı tipi, marka adı, gizlilik metni uyumu denetlenmedi |', '| T30 yayın sonrası | T30-1 hata raporlama UYGULANDI, DSN BEKLİYOR (JS hataları: Sentry zarfı, kişisel veri yok, çevrimdışı kuyruk; yerel sahte alıcıyla doğrulandı: araclar/rapor_denetimi.py; yerel çökme için @sentry/capacitor eklenmedi, aşağıya bak). T30-2 kayıt aynası (Preferences) UYGULANDI, iCloud/Android yedek geri yüklemesi CİHAZDA DOĞRULANACAK (notlar/inceleme/T30_yedek.md) |']
+      '| T25 oyun mantığı | 7 bölüm (1,3,5,9,16,24,32) 3x hızda gerçekten oynandı: altın/can sonlu ve sınırda, düşman konumu sonlu, oyun bitiyor ve endSequence tam 1 kez (araclar/oyun_mantigi.py). Bulunan hata: kale tehlike sesi hiç çalmıyordu (tanımsız maxCastleHp), düzeltildi |', '| T26 metin–mantık | KISMEN: takviye sayıları (+150 altın, +5 can), mağaza paket içerikleri ve bonus yüzdeleri (TL ve USD) kodla tutuyor. Kule/kahraman yetenek metinleri ölçülmedi |', '| T27 ses–görüntü | denetlenmedi (kulakla dinleme yok) |', '| T28 animasyon | denetlenmedi |', '| T29 hukuk/lisans | ses lisansı kaydı notlar/ticari_sesler.txt; yazı tipi, marka adı, gizlilik metni uyumu denetlenmedi |', '| T30 yayın sonrası | T30-1 hata raporlama UYGULANDI, DSN BEKLİYOR (JS hataları: Sentry zarfı, kişisel veri yok, çevrimdışı kuyruk; yerel sahte alıcıyla doğrulandı: araclar/rapor_denetimi.py; yerel çökme için @sentry/capacitor eklenmedi, aşağıya bak). T30-2 kayıt aynası (Preferences) UYGULANDI, iCloud/Android yedek geri yüklemesi CİHAZDA DOĞRULANACAK (notlar/inceleme/T30_yedek.md) |']
 open(os.path.join(KOK, 'notlar', 'inceleme', 'kapsam.md'), 'w', encoding='utf-8').write('\n'.join(o) + '\n')
 print('dolu', top - bos, '/', top, '%%%d' % round(100 * (top - bos) / max(top, 1)), 'bulgulu', unlem)

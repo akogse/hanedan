@@ -12,6 +12,13 @@ Referans görüntüler bu klasörde. **Liste henüz kesin değil**: T3/T23/T28 g
 | 5 | ikon_ok_sol.webp, ikon_ok_sag.webp | 160×160 | Sayfa okları (Vakayiname ve sayfalı pencereler) | Oynat simgesi/yazı karakteri kullanılıyor | oyunda: Vakayiname |
 | 6 | ikon_hilal_kizil.webp | 160×160 | Haritada Kızıl Ay işareti | "☾" yazı karakteri kullanılıyor | ref_harita.jpg |
 | 7 | cam_rodaj_birincil.webp (lacivert safir tonlu), cam_rodaj_ikincil.webp (renksiz) | 600×200, 9 parçalı (köşe 64 px; kenarlar ve orta uzatılabilir) | Bütün düğmeler ve sekmeler; düğme gövdesinin ÜSTÜ, yazının ALTI (N119) | Düz mavi boya gibi duruyor: pahlı kenar, sol üstte ince parlak yansıma, altta koyu kırılma, orta neredeyse saydam | ref_magaza.jpg |
+| 8 | rozet_seviye.webp | 128×128 | Savaşta kahraman portresindeki seviye rozeti (rakam kodla yazılır) | 4 düz daireyle kodla çizili (P1) | oyunda: savaş, sol alt |
+| 9 | dalga_cerceve.webp, dalga_cerceve_patron.webp | 256×256, ortası saydam | Sıradaki dalga önizleme madalyonu | Düz daire + tek renk halka (P1) | oyunda: savaş, "Dalgayı Başlat" üstü |
+| 10 | nokta_dolu.webp, nokta_bos.webp | 64×64 | Taç ağacı düğüm seviye noktaları | Düz daire (P1) | oyunda: Taç Ağacı |
+| 11 | muhur_bos.webp | 96×96 | Güç penceresinde henüz alınmamış unvan yuvası | İnce çizgi halka (P1) | oyunda: Güç penceresi |
+| 12 | ikon_hazine_kucuk.webp | 128×128, sade tek nesne (hazine sikkesi/küçük sandık) | Fiyat plakalarındaki hazine bedeli | ikon_hazine küçük boyda leke gibi okunuyor | oyunda: brifing takviyeleri |
+| 13 | alindi_muhru.webp | 256×256 | Giriş Ödülü: alınmış gün mührü | Genel onay simgesi kullanılıyor | oyunda: Giriş Ödülü |
+| 14 | muhur_basma.webp | 8 karelik sayfa, kare 256×256 | Giriş Ödülü: mühür basma animasyonu | Şu an yalnız büyütme hareketi | oyunda: Giriş Ödülü |
 
 ## İstekten ÇIKANLAR (görsel istenmiyor)
 - **Rakam takımı:** `assets/rakamlar_altin.webp` zaten var (0–9 / % + − × : . ,) ve harf içermeyen her sayıda kökten kullanılıyor; yeni takım gerekmiyor.
