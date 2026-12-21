@@ -17972,7 +17972,7 @@ class _s extends Phaser.Scene {
       let TY = PH / 2 - 128,
         tkSec = (this.tkSec = []),
         tkBedava = !1,
-        tkC = this.add.container(0, 0);
+        tkC = this.add.container(0, -30);
       t.add(tkC);
       let bedelYaz = (b) => (b.treasure ? b.treasure : b.diamonds),
         bedavaHangi = () => (tkBedava && tkSec.length ? tkSec.reduce((a, k) => ((TAKVIYE[k].bedel.diamonds ?? 0) * 4 + (TAKVIYE[k].bedel.treasure ?? 0) > (TAKVIYE[a].bedel.diamonds ?? 0) * 4 + (TAKVIYE[a].bedel.treasure ?? 0) ? k : a)) : null),
@@ -17980,16 +17980,16 @@ class _s extends Phaser.Scene {
           tkC.removeAll(!0);
           let bd = bedavaHangi();
           // N71: her takviye düğme gibi bir kart: simge, ad, etkisi ve bedeli; dokunma alanı kartın tamamı
-          let SUT = 262, KW = 186, KH = 204,
+          let SUT = 262, KW = 206, KH = 226,
             kart = (i, sec, ikon, soluk, ad, etki, bedelIk, bedel, renk, bas) => {
               let x = LX + 30 + (i - 1.5) * SUT,
                 y = 62 + KH / 2;
               if (sec && M("z_isik")) tkC.add(this.add.image(x, y, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.7).setDisplaySize(KW * 1.5, KH * 1.3));
               tkC.add(this.add.image(x, y, sec ? "brf_takviye_karti_secili" : "brf_takviye_karti").setDisplaySize(KW, KH));
-              if (M(ikon)) tkC.add(wt(C(this, x, y - KH * 0.1, ikon, 1), 98).setAlpha(soluk ? 0.35 : 1));
+              if (M(ikon)) tkC.add(wt(C(this, x, y - KH * 0.1, ikon, 1), 108).setAlpha(soluk ? 0.35 : 1));
               // bedel kartın alt plakasında, okuma boyunda
               let by = y + KH * 0.235,
-                yz = Kutu(this, x, by, bedel, "bedel", { px: OKUMA_PX, kontur: ["#2a1503", 8], kok: [0.5, 0.5], sigdir: KW * (bedelIk ? 0.56 : habercisiz() && i === 3 ? 0.68 : 0.82) }); // haberci plakası: "Ödülü Al" yuvanın içinde
+                yz = Kutu(this, x, by, bedel, "bedel", { px: OKUMA_PX, kontur: ["#2a1503", 8], kok: [0.5, 0.5] }); // N151: bedel yazısı küçülmez; kart büyütüldü
               if (bedelIk && M(bedelIk)) (yz.setX(x + 18), tkC.add(wt(C(this, yz.x - yz.displayWidth / 2 - 20, by, bedelIk, 1), 36))); // 34 px'te hazine yığını okunmuyordu
               tkC.add(yz);
               // ad ve etki kartın altında ortalı iki satır
@@ -18043,14 +18043,14 @@ class _s extends Phaser.Scene {
           (V("click", { volume: 0.7 }), this.scene.start("Battle", { stageId: e.id, mod: this.secMod ?? "normal", gunluk: e.gunluk ?? null, etk: e.etk ?? null, kurallar: e.kurallar ?? null, takviye: tk }));
           return !0;
         };
-      ((this.tkYenile = tkCiz), e.sonsuz || (baslik(LX, 36, m("tk.baslik"), 0, !0), tkCiz()));
+      ((this.tkYenile = tkCiz), e.sonsuz || (baslik(LX, 6, m("tk.baslik"), 0, !0), tkCiz()));
       if (!e.sonsuz)
         for (let [ik, n, yon, renk] of [["ikon_hazine", P().treasure ?? 0, -1, "keseAltin"], ["ikon_elmas", P().diamonds ?? 0, 1, "keseElmas"]]) {
           // N151: sayı plakasız havada durmaz; plaka yazıya göre büyür, simge plakanın solunda
-          let pl = Plaka(this, 0, 36, "z_fiyat_plakasi", sayiYaz(n), renk, { px: Math.round(OKUMA_PX * YK), kontur: ["#05070d", 5], enAz: 80 }),
+          let pl = Plaka(this, 0, 0, "z_fiyat_plakasi", sayiYaz(n), renk, { px: Math.round(OKUMA_PX * YK), kontur: ["#05070d", 5], enAz: 80 }),
             pw = pl.getBounds().width;
           pl.x = LX + yon * 292 + yon * (pw / 2 - (yon > 0 ? 20 : 50));
-          let sim = wt(C(this, pl.x - pw / 2 - 28, 36, ik, 1), 48);
+          let sim = wt(C(this, pl.x - pw / 2 - 28, 0, ik, 1), 48);
           t.add([pl, sim]);
         }
       if (M("brf_dugme_savas")) {
@@ -22517,12 +22517,13 @@ class Zt {
       if (l.label && M("z_fiyat_plakasi")) {
         // fiyat plakası: altın sikke + sayı
         let py = u + Pe + 12;
-        ((p.pill = e.add.image(h, py, "z_fiyat_plakasi").setDisplaySize(156, 52)), n.add(p.pill));
+        // N151: yazı rol boyunda; plaka yazıya göre büyür (yuva: yatay her yanda >=%8, dikey rakam en çok %70)
+        ((p.pill = e.add.image(h, py, "z_fiyat_plakasi").setDisplaySize(156, 76)), n.add(p.pill));
         ((p.text = e.add.text(h, py, l.label, z(33, "#f4dc90", "900")).setOrigin(0.5).setShadow(0, 2, "#000", 3, !1, !0)), n.add(p.text));
-        if (M("ikon_altin") && /\d/.test(l.label)) {
-          // fiyatlı plaka: sikke solda, yazı sağında; uzun yazıda ("Kur 70") plaka büyür
-          let pw = Math.max(156, p.text.width + 86);
-          (p.pill.setDisplaySize(pw, 52), p.text.setX(h + 17), (p.sikke = wt(C(e, h - pw / 2 + 34, py, "ikon_altin", 1), 34)), n.add(p.sikke));
+        {
+          let sk = M("ikon_altin") && /\d/.test(l.label),
+            pw = Math.max(156, Math.ceil((p.text.width + (sk ? 50 : 0)) / (0.74 * 0.84)));
+          (p.pill.setDisplaySize(pw, 76), sk && (p.text.setX(h + 17), (p.sikke = wt(C(e, h - pw * 0.308 + 20, py, "ikon_altin", 1), 36)), n.add(p.sikke)));
         }
       } else if (l.label)
         ((p.pill = e.add
@@ -22539,7 +22540,7 @@ class Zt {
       let v = e.cameras.main.worldView,
         k = Ce / i,
         o0 = Ot((t - v.x) * i, (s - v.y) * i),
-        parca = this.buttons.map((b) => [b.x - Pe * 1.12, b.y - Pe * 1.28, b.x + Pe * 1.12, b.y + Pe + (b.pill ? 40 : 10)]);
+        parca = this.buttons.map((b) => [b.x - Pe * 1.12, b.y - Pe * 1.28, b.x + Pe * 1.12, b.y + Pe + (b.pill ? 52 : 10)]);
       // küçük menüde ad halkanın altında ya da üstünde durabilir: menüyü yerinden en az oynatan taraf seçilir
       let adY = etiket ? (a.length > 4 ? [etiket.y] : [etiket.y, etiket.y > 0 ? -RY - Pe - 34 : RY + Pe + 64]) : [0],
         yasak = [[0, 0, 1220, 128], [O - 310, 0, O, 150], [0, w - 280, 300, w], [280, w - 180, 650, w], [O - 580, w - 175, O, w], [O - 440, w - 255, O - 120, w - 170]],
