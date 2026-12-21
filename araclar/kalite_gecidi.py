@@ -177,6 +177,19 @@ def denetle(d):
                 tasma = max(ic[0] - x0, x1 - ic[2], ic[1] - y0 - 4, y1 - ic[3] - 4)
                 if tasma > 4: ekle('tasma', t, f"{o['key']} {round(tasma)}px")
                 break
+    # N130-B envanteri: her yazının altındaki en üst görsel ve yazının o görselin neresinde durduğu (oran)
+    d['zemin'] = []
+    for i, t in enumerate(u):
+        if t['metin'].strip() in ('', '!'): continue
+        cx, cy = t['x'] + t['w'] / 2, t['y'] + t['h'] / 2
+        if not (0 <= cx <= W and 0 <= cy <= HH): continue
+        for o in reversed(u[:i]):
+            if o['metin'] or o['key'] in ('', '__WHITE', '__DEFAULT') or o['w'] * o['h'] > 0.6 * W * HH or o['alfa'] < 0.35: continue
+            if o['x'] <= cx <= o['x'] + o['w'] and o['y'] <= cy <= o['y'] + o['h']:
+                r = lambda v, a0, n: round((v - a0) / max(n, 1), 3)
+                d['zemin'].append([o['key'], r(t['x'], o['x'], o['w']), r(t['y'], o['y'], o['h']), r(t['x'] + t['w'], o['x'], o['w']), r(t['y'] + t['h'], o['y'], o['h']),
+                                   t['metin'].replace('\n', ' ')[:30], round(t['x']), round(t['y']), round(t['w']), round(t['h']), round(o['w']), round(o['h'])])
+                break
     for n, (i, a) in enumerate(yazilar):
         for j, b in yazilar[n + 1:]:
             ox = min(a['x'] + a['w'], b['x'] + b['w']) - max(a['x'], b['x'])
@@ -244,6 +257,7 @@ def main():
                     isaretle(png, d, ihl, os.path.join(klasor, ad + '.jpg'), k); os.remove(png)
                     sonuc[ad] = {'ihlal': ihl, 'kucuk': kucuk, 'cizim': cizim, 'yazi': dokum}
                     sonuc[ad]['kap'] = sorted(kaplar(d))  # N122: yazı taşıyan görseller (cam kapsamı bundan çıkar)
+                    sonuc[ad]['zemin'] = d.get('zemin', [])
                     say = {}
                     for v in ihl: say[v['tur']] = say.get(v['tur'], 0) + 1
                     print(dil, boy, ad, say, 'kucuk', len(kucuk), 'cizim', len(cizim), flush=True)
