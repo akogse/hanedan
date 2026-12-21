@@ -2,6 +2,10 @@
 
 Amaç: kullanıcının söylemek ZORUNDA kaldığı her şey bir derstir. Her ders: ne kaçtı → neden kaçtı (düşünme hatası) → genel ilke → bundan sonra kendiliğinden ne yapıyorum. Ölçüt: kullanıcının günde bulduğu kusur/eksik sayısı sıfıra iner; sabah raporunda bu sayı yazılır.
 
+## EN BÜYÜK DERS (kullanıcı, 22 Ara 01:25): 'En büyük ve en baş kusurun komut almadan düşünmüyor olman.'
+Uygulama: her saatlik kontrolde ve her rapor öncesi, kimsenin sormadığı en az bir soruyu kendime sorup cevabını İŞE dönüştürürüm (görev, karar ya da kullanıcıya tek cümlelik öneri): 'Hedefe giden yolda şu an en büyük risk ne? Kimsenin fark etmediği, zamanı/parayı/kaliteyi en çok etkileyecek şey ne?' Raporda 'kendiliğinden düşündüklerim' bölümü olur; boş kalırsa o rapor başarısızdır.
+İlk örnek (01:30): Play kapalı testinin 14 günlük sayacı son derlemeyi beklemek zorunda değil; en erken, mevcut en iyi derlemeyle başlatılırsa yayın ~2 hafta öne çekilir, test süresince güncellemeler gider.
+
 ## 21–22 Ara gecesi (kullanıcının bulduğu: 9)
 1. Yazı plakadan taşıyor → tek ekrana bakıp sistemi sorgulamadım; okunurluk ile sığdırmayı birlikte düşünmedim. İlke: önce okunurluk, kap içeriğe göre. Ders: bir kural koyarken karşı ölçüsünü aynı anda yazarım.
 2. Düğmeler çerçeveye biniyor → bildirilen sınıfı tüm pencerelerde aramadım. Ders: her bulguyu bütün oyunda aynı sınıftan ararım.
