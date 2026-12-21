@@ -17746,7 +17746,7 @@ class _s extends Phaser.Scene {
         }
       }
       let bUst = GY - GH / 2 - 16,
-        bAlt = 4, // Takviyeler kurdelesinin üst kenarı
+        bAlt = -42, // Takviyeler başlığı ve kese plakalarının üst kenarı (N151: kart bloğu 30 yukarı alındı)
         topH = () => satir.reduce((a, q) => a + q.height + 2, -2),
         sigar = () => topH() <= bAlt - bUst;
       // "Takviyeler" başlığının üstüne taşan satır olmaz: sığmazsa önce meydan, en son ganimet odağı satırı düşer
