@@ -234,3 +234,9 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `t3_kus_lekesi` | Haritadaki kuş sürüsü mor haleli leke gibi duruyordu | statik |
 | `t3_demirci_unvan` | Thorgar kartında öteki kahramanlar gibi "ustası" yoktu | statik |
 | `sahte_profil_yasagi` | N144: gerçek oyuncu gibi görünen sahte sıralama / lig / ittifak kaydı | statik |
+| `gorsel_kilidi` (N146a) | Kurt ölümünde figür ~%18 küçülüyor, renk soluyordu | md5 |
+| `gorsel_kilidi` (N146b) | Goblin şefi ölümü yürümeden önden duruşa sıçrıyordu | md5 |
+| `gorsel_kilidi` (N146c) | İskar ölüm sonunda figür %8 büyüyordu, tepede artık noktalar | md5 |
+| `gorsel_kilidi` (N146d) | Gargoyle heykeli tek karede yok oluyordu | md5 |
+| `gorsel_kilidi` (N146e) | Kemik Kralı yeteneği mavi alev kalıntısıyla bitiyordu | md5 |
+| `gorsel_kilidi` (N146f) | Garrik saldırı 9/12: bacak üstünde gri kılıç izi | md5 |
