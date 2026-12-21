@@ -15,7 +15,7 @@ let gonderHatasi = null;
 const msj = coz("firebase-admin/messaging");
 require.cache[msj] = {
   id: msj, filename: msj, loaded: true,
-  exports: { getMessaging: () => ({ send: async (m) => { if (gonderHatasi) throw gonderHatasi; gonderilen.push(m); } }) },
+  exports: { getMessaging: () => ({ sendEach: async (ms) => ({ responses: ms.map((m) => { if (gonderHatasi) return { success: false, error: gonderHatasi }; gonderilen.push(m); return { success: true }; }) }) }) },
 };
 const f = require("../functions/index.js"); // initializeApp() burada
 const { getFirestore } = require(coz("firebase-admin/firestore"));
@@ -106,6 +106,9 @@ async function hepsi() {
 
   // sohbet, şikâyet, moderatör, engel
   const { mesajId } = await cagir(ad("mesajGonder"), { metin: "selam", istekId: "m" }, a);
+  const sayfa = await cagir(ad("mesajlar"), { adet: 30 }, a);
+  assert.ok(sayfa.some((m) => m.id === mesajId), "sohbet sayfası mesajı getirmedi");
+  assert.strictEqual((await cagir("mesajlar", { sonra: Date.now() + 1e5 }, a)).length, 0);
   await cagir(ad("sikayet"), { mesajId, neden: "spam" }, b);
   await cagir(ad("engelle"), { hedef: a.localId }, b);
   const raporId = mesajId + "_" + b.localId;

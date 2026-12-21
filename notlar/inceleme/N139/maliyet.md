@@ -118,3 +118,23 @@ Sonuç: **fonksiyonsuz = "güvenmeyen sunucu"**. Yalnız sohbet/şikâyet/engel/
 ## KARAR GEREKLİ (kullanıcı)
 - Blaze'e geçiş (kart, Firebase/Google Cloud hesabı) ve bütçe uyarıları: çevrimiçi özellikler açılacağı zaman. Öneri: şimdi geçme; çevrimiçiyi kapalı yayınla.
 - Fonksiyonsuz mimari ANAYASA §8'i gevşetmeyi gerektirir; öneri: gevşetme.
+
+## 7. Maliyet düzeltmeleri UYGULANDI (22 Aralık 2026, dal `kol-sunucu-maliyet`; yalnız `sunucu/` + `kaynak/sunucu/istemci.js` sabiti + notlar)
+Ölçüm: `cd sunucu && npm run okuma -- 200 120` (200 oyuncu, 24 saatlik tipik gün, sahte db'nin faturalanan-okuma sayacı; `test/okuma_olc.js`). İkinci sütun etkinliğin 24 saate yayıldığı seyrek durum (önbellek isabeti en düşük): `npm run okuma -- 200 1440`. Aynı betik düzeltmeden önceki kodla koşuldu ("önce").
+| Bileşen (oyuncu başına günlük okuma) | Önce | Sonra (yoğun, 2 sa pencere) | Sonra (seyrek, 24 sa) | Ne yapıldı |
+|---|---|---|---|---|
+| `profil` + `denemeAc` + `yedekle` x3 + `meclis` | 11,5 | 11,5 | 11,5 | değişmedi |
+| `denemeBitir` (+ `ligeYerlestir`) | 74 | 16,3 | 16,3 | 60 gölge belgesi yerine `golge_havuzu/{hafta}_{kademe}` tek belge (+ süreç belleği); havuzda ham uid yok |
+| `ligTablosu` x2 | 62 | 4 | 4 | `lig_ozetleri/{grup}` özeti (üyelik + özet = 2 okuma); özet yerleşim ve skor sonrası ayrı, grup başına sıralı işlemle güncellenir; özet yoksa üyelerden bir kez kurulur |
+| `siralamaTablosu` x3 | 137,8 | 10,1 | 62,6 | `siralama_ozetleri/{dönem}` süreli önbellek (günlük 5 dk, haftalık 15 dk, aylık 1 sa); özel `adet` önbelleği atlar. Yoğunlukla artan kazanç: 10.000 DAU'da ~1 |
+| `bildirimGonder` (24 tarama, cihaz = 1,5 x oyuncu) | 36 | 19,6 | 19,6 | yalnız yerel saati 09-22 olan `utcFarkDk` dilimleri okunur (`in`, sayfalı); gönderim `sendEach` 500'lük parça + eşzamanlı yazma; `timeoutSeconds: 540` + 480 sn süre bütçesi |
+| Sohbet, yalnız ittifak üyesi (%30), canlı dinleme (model) | 60 | 12 + açılış 35 (ölçüldü) | aynı | kural değişmedi; istemci sözleşmesi: açılışta `mesajlar` (son 30), sonra yalnız `sonra`; dinleme yalnız ekran açıkken (%20 varsayım) |
+| **Ağırlıklı günlük okuma / oyuncu** | **~339** | **~76** | **~128** | hedef <=150 sağlandı (seyrekte de) |
+Yazma: 21,3 -> 27,1 (seyrek 28,4)/oyuncu/gün: özet satırı + havuz/önbellek yazımları (+~6 yazma = +~0,5 USD/10.000 DAU/gün; okuma tasarrufu bunun çok üstünde). Düzeltilmiş tahmin: okuma ~340 -> ~76-130; 10.000 DAU'da Firestore okuma ~32 USD/ay -> ~8-14 USD/ay (§2 fiyatlarıyla; ölçüm sahte db, gerçek Firestore kotası ölçülmedi).
+Kod ayrıntıları ve sınırlar:
+- `denemeAc` `denemeler/{id}.expireAt` (30 gün) yazar; `lig_ozetleri`, `siralama_ozetleri`, `golge_havuzu` da `expireAt` taşır. TTL politikaları `firestore.indexes.json` `fieldOverrides` içinde (`"ttl": true`) bildirilidir; açılış adımı `notlar/firebase_kurulum.md` B-12. Mevcut (düzeltme öncesi) `denemeler` belgeleri `expireAt` taşımaz. Sohbet mesajı ve kapanmış rapor saklama süresi hâlâ kullanıcı kararı.
+- Özet belgeleri istemciye KAPALI (kural testi eklendi), satırlarda ham uid yok (anahtar `sha256(uid:bağlam)`); `hesapSil` özetlerden satırı ve ilgili önbellek belgelerini siler (testli). Gölge havuzunda kimliksiz gölge kayıtları 35 güne kadar kalır.
+- Sıralama önbelleği bayatlığı: oyuncunun kendi yeni puanı sıralamada en çok 5 dk (günlük) geç görünür; skor yanıtı puanı zaten verir. Bunu istemci ekranı belirtmeli.
+- Lig özeti, grup başına süreç içi sıralı ayrı işlemle güncellenir: skor transaction'ına eklenince 200 oyunculu emülatör yükünde `denemeBitir` 175 sn'ye çıktı (ortak belge kilidi); ayrılınca en uzun çağrı 6,5 sn, toplam süre 45 sn (önceki ölçüm 46,8 sn). Çok örnekli üretimde nadiren eski satır kalabilir, bir sonraki skorda düzelir.
+- `bildirimGonder` yalnız `utcFarkDk` alanı olan cihazları tarar (istemci her kayıtta yazmalı); gece dilimleri ve geçersiz belirteç silme sınandı (sahte db). Gerçek FCM `sendEach` sınanmadı. Sorgu için yeni bileşik dizin gerekmez (eşitlik + `in` + belge adı; emülatör dizin aramaz, `firebase deploy` sırasında konsol uyarırsa eklenecek).
+- Sınamalar (22 Aralık 2026): `npm test` 47/47 (sahte db; 9 yeni sınama `test/maliyet.test.js`), `npm run kurallar` 6/6 (yeni: özet koleksiyonları kapalı), `npm run yuk` ve `npm run yuk:emulator` (200 oyuncu) değişmezler sağlandı, `npm run islevler` emülatörde; 29 işlev (yeni: `mesajlar`).

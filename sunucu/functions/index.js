@@ -9,7 +9,6 @@ const { onSchedule } = require("firebase-functions/v2/scheduler");
 const { setGlobalOptions } = require("firebase-functions/v2");
 const { Hata } = require("./cekirdek/hata");
 const Z = require("./cekirdek/zaman");
-const B = require("./cekirdek/bildirim");
 const hesap = require("./servis/hesap");
 const skor = require("./servis/skor");
 const lig = require("./servis/lig");
@@ -17,6 +16,7 @@ const ittifak = require("./servis/ittifak");
 const sohbet = require("./servis/sohbet");
 const davet = require("./servis/davet");
 const dunya = require("./servis/dunya");
+const bildirim = require("./servis/bildirim");
 
 initializeApp();
 setGlobalOptions({ region: "europe-west1", maxInstances: 10 });
@@ -57,6 +57,8 @@ exports.bossOdulu = cagri(ittifak.bossOdulu);
 exports.mesajGonder = cagri(sohbet.gonder);
 exports.sikayet = cagri(sohbet.sikayet);
 exports.engelle = cagri(sohbet.engelle);
+// sohbet geçmişi sayfası: istemci sözleşmesi kaynak/sunucu/istemci.js SOHBET (canlı dinleme yalnız ekran açıkken, limit 30)
+exports.mesajlar = cagri(sohbet.mesajlar);
 exports.raporIncele = cagri((d, _, veri, simdi, auth) => sohbet.incele(d, auth.token.moderator === true, veri, simdi));
 // kodum'un 5. parametresi rastgele sayı üretecidir: sarmalayıcının verdiği auth oraya geçmesin
 exports.davetKodum = cagri((d, uid, veri, simdi) => davet.kodum(d, uid, veri, simdi));
@@ -76,20 +78,8 @@ exports.ligKapat = onSchedule({ schedule: "10 0 * * 1", timeZone: TZ, retryCount
 exports.ayKapat = onSchedule({ schedule: "20 0 1 * *", timeZone: TZ, retryCount: 3, timeoutSeconds: 540 }, async () => {
   await lig.ayiKapat(db(), Z.ayAnahtar(Date.now() - 864e5), Date.now());
 });
-exports.bildirimGonder = onSchedule({ schedule: "0 * * * *", timeZone: TZ }, async () => {
-  const simdi = Date.now();
-  const docs = (await db().collection("cihaz").where("izin", "==", true).get()).docs;
-  for (const d of docs) {
-    const c = d.data();
-    for (const b of B.secilen(c, simdi)) {
-      try {
-        await getMessaging().send({ token: c.token, notification: { title: "Dynasty Siege", body: b.metin } });
-        await d.ref.update({ ["gonderilen." + b.tur]: Z.gunTarih(simdi) });
-      } catch (e) {
-        if (e.code === "messaging/registration-token-not-registered") await d.ref.delete();
-        else console.warn("bildirim", e.code);
-        break;
-      }
-    }
-  }
+// Saatlik tarama: yalnız yerel saati uygun dilimler okunur, sayfa sayfa, eşzamanlı gönderim (servis/bildirim.js). 540 sn zaman aşımı.
+exports.bildirimGonder = onSchedule({ schedule: "0 * * * *", timeZone: TZ, timeoutSeconds: 540 }, async () => {
+  const r = await bildirim.gonder(db(), getMessaging(), Date.now());
+  console.log("bildirim", JSON.stringify(r));
 });
