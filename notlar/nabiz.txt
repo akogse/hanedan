@@ -16,3 +16,4 @@
 21.12 19:25 | PUSH Kol E (N139, kapali; emulator Java bekliyor). Goz tur2 duzeltme suruyor
 21.12 19:27 | ALDIM N140: metin/tasarim + PrivacyInfo bir kola, KTX2 bir kola; Android SDK lisansi kullanici onayinda (ben kabul etmem)
 21.12 19:34 | PUSH N140 (1-8,12). Boss direnc turleri calisan secimi, bak: Sef fiziksel, Kurt buz, Yuzbasi zehir, Garrik ates, Iskar simsek, Kemik Kral zehir. PrivacyInfo adimi zaten hata-duzeltme'de (95fa829), ayrilmadi
+21.12 19:34 | ALDIM N141: gecis reklami kaldiriliyor (ayri kol)
