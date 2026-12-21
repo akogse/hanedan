@@ -432,6 +432,14 @@ def _():
     r = subprocess.run([sys.executable, yol('araclar', 'metin_mantik.py')], capture_output=True, cwd=KOK, timeout=120, env={**os.environ, 'PYTHONIOENCODING': 'utf-8'})
     return [] if r.returncode == 0 else (r.stdout + r.stderr).decode('utf-8', 'replace').strip().splitlines()[-6:]
 
+# A1 tabloları (ANAYASA 1): yazı rolleri, süsleme, malzeme, hareket, terim; şema + tablolar arası tutarlılık (araclar/tablolar.py)
+@kontrol('tablolar_gecerli', 'A1: tasarım sistemi tabloları (yazi_rolleri, susleme_seviyeleri, malzemeler, hareket, terimler) şemaya ve birbirine uymuyor')
+def _():
+    import importlib.util
+    sp = importlib.util.spec_from_file_location('tablolar', yol('araclar', 'tablolar.py'))
+    mod = importlib.util.module_from_spec(sp); sp.loader.exec_module(mod)
+    return mod.denetle()[:8]
+
 # Kural 1 ve 4a: hiçbir efekt/görsel/ses sessizce düşmez; Dokunulmayacaklar: denge zorlukları
 ENVANTER = 'araclar/kural_envanteri.json'
 def envanter_durumu():

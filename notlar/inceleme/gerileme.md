@@ -141,6 +141,7 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `emoji_kodda_yok` | N97/P1: sözlük dışında, koddaki bir metinde emoji/özel simge | statik (N131 kural kontrolü) |
 | `ses_cagri_dosyali` | N106: kodda çağrılan sesin dosyası yok (sessiz an) | statik (N131 kural kontrolü) |
 | `metin_mantik` | N127/T26: ekrandaki sayı/vaat koddaki değerle tutmuyor (araclar/metin_mantik.py, node ister) | statik (N131 kural kontrolü) |
+| `tablolar_gecerli` | A1: yazı rolleri / süsleme / malzeme / hareket / terim tabloları şemaya ya da birbirine uymuyor (araclar/tablolar.py) | statik |
 | `envanter_eksilmez` | Kural 1/4a: eski sürümde olan efekt, görsel ya da ses yenisinde yok | statik (N131 kural kontrolü) |
 | `denge_zor_kilidi` | Dokunulmayacaklar: bölüm zorluk (zor) değerleri değişti | statik (N131 kural kontrolü) |
 | `kayit_anahtari` | Dokunulmayacaklar: kayıt anahtarı/biçimi değişirse eski ilerleme kaybolur | statik (N131 kural kontrolü) |

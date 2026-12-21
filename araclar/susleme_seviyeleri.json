@@ -1,0 +1,144 @@
+{
+ "_aciklama": "A1 (sanat_yonetimi 5): süs hiyerarşisi. Seviye 0-3. Kural: birincil öğe en süslü, ikincil sade çerçeve, bilgi satırı süssüz; ekranda en çok bir seviye-3 öğe ODAK olabilir (odak noktası: ANAYASA 4 / N157 ilke 10a), ekran seviyesi o ekranın en yüksek ortak seviyesidir.",
+ "_kararlar": [
+  "KARAR (çalışan): 4 seviye (0 sade, 1 hafif, 2 süslü, 3 törensel); neden: sanat_yonetimi \"üç seviye\" demişti (birincil/ikincil/bilgi) ama zafer/yenilgi/seviye atlama gibi tören anları için birincilin de üstü gerekiyor, aksi hâlde zafer afişi ile ana düğme aynı süste kalır.",
+  "KARAR (çalışan): bir ekranda seviye-3 öğe sayısı <= 2 ve biri ana odak (bir öğe 3 iken ana düğme 2 kalır); neden: \"her şey aynı ağırlıkta süslü olunca hiçbir şey öne çıkmıyor\" (sanat_yonetimi 5).",
+  "KARAR (çalışan): savaş HUD ve üst çubuk ekran seviyesi 1; neden: savaşta harita ve figürler önde, HUD çerçeve gibi kenarda (N151 2b); yalnız dalga düğmesi (birincil eylem) 2.",
+  "KARAR (çalışan): zafer/yenilgi ekran seviyesi 3, brifing 2 ve \"savaşa başla\" düğmesi 3; neden: oyuncunun karar/duygu anları; geçişler arası sıçrama (brifing->savaş->zafer) gözün odağını yönlendirir."
+ ],
+ "seviyeler": {
+  "0": {
+   "ad": "Sade",
+   "tarif": "süssüz: düz plaka, çerçeve yok, ayırıcı çizgi; bilgi satırları",
+   "ornek": "etki satırı, sayaç altı etiketi, liste satırı"
+  },
+  "1": {
+   "ad": "Hafif",
+   "tarif": "ince çerçeve, tek renk kenar, süs ucu yok; ikincil öğeler",
+   "ornek": "ikincil düğme, kart gövdesi, bilgi kartı, rozet"
+  },
+  "2": {
+   "ad": "Süslü",
+   "tarif": "altın kabartma çerçeve, köşe süsü; birincil öğeler",
+   "ornek": "ana düğme, pencere başlık kurdelesi, ödül kartı"
+  },
+  "3": {
+   "ad": "Törensel",
+   "tarif": "tam süs: taç/zambak/sancak, ambiyans animasyonu; ekranda en çok bir tane",
+   "ornek": "zafer afişi, yenilgi afişi, seviye atlama, kahraman portre çerçevesi"
+  }
+ },
+ "ekran_ogeleri": {
+  "acilis_giris": {
+   "ekran": 2,
+   "ogeler": {
+    "logo": 3,
+    "devam_dugmesi": 2,
+    "ikincil_dugme": 1,
+    "surum_yazisi": 0
+   }
+  },
+  "ust_cubuk": {
+   "ekran": 1,
+   "ogeler": {
+    "kaynak_plakasi": 1,
+    "sayi": 0,
+    "menu_dugmesi": 1
+   }
+  },
+  "savas_hud": {
+   "ekran": 1,
+   "ogeler": {
+    "hiz_duraklat_dugmesi": 1,
+    "dalga_dugmesi": 2,
+    "buyu_cercevesi": 2,
+    "can_cubugu": 0,
+    "kale_alani": 0
+   }
+  },
+  "brifing": {
+   "ekran": 2,
+   "ogeler": {
+    "baslik_kurdelesi": 2,
+    "savasa_basla": 3,
+    "takviye_karti": 1,
+    "bilgi_satiri": 0,
+    "parsomen_tomar": 1,
+    "harita_resmi": 2
+   }
+  },
+  "kule_karti": {
+   "ekran": 1,
+   "ogeler": {
+    "baslik": 1,
+    "yukselt_dugmesi": 2,
+    "etki_satiri": 0,
+    "kapat": 1
+   }
+  },
+  "magaza_teklif": {
+   "ekran": 2,
+   "ogeler": {
+    "populer_paket": 3,
+    "paket_karti": 2,
+    "fiyat_plakasi": 1,
+    "daha_sonra": 0
+   }
+  },
+  "zafer": {
+   "ekran": 3,
+   "ogeler": {
+    "zafer_afisi": 3,
+    "yildizlar": 2,
+    "odul_karti": 2,
+    "sonraki_dugmesi": 2,
+    "rapor_satirlari": 0
+   }
+  },
+  "yenilgi": {
+   "ekran": 3,
+   "ogeler": {
+    "yenilgi_afisi": 3,
+    "tekrar_dugmesi": 2,
+    "ikincil_dugme": 1,
+    "rapor_satirlari": 0
+   }
+  },
+  "harita": {
+   "ekran": 2,
+   "ogeler": {
+    "siradaki_bolum_dugumu": 3,
+    "gecilen_dugum": 1,
+    "kilitli_dugum": 0,
+    "cag_basligi": 2,
+    "yildiz_seridi": 1
+   }
+  },
+  "kahraman_tac": {
+   "ekran": 2,
+   "ogeler": {
+    "portre_cercevesi": 3,
+    "yetenek_dugumu": 1,
+    "ad_plakasi": 2,
+    "aciklama": 0
+   }
+  },
+  "vakayiname": {
+   "ekran": 2,
+   "ogeler": {
+    "sayfa_basi_harfi": 2,
+    "metin": 0,
+    "bolum_ayirici": 1
+   }
+  },
+  "ayarlar_duraklat": {
+   "ekran": 1,
+   "ogeler": {
+    "kapat_dugmesi": 1,
+    "ses_anahtari": 1,
+    "devam_dugmesi": 2,
+    "etiketler": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "_aciklama": "A1 (ANAYASA S1/sanat_yonetimi 1): ekran türü -> zemin malzemesi. Ortak dil (altın kabartma, safir) aksanda kalır, zemin malzemesi ekrana göre değişir. Tek ışık: sol üst sıcak (sanat_yonetimi 2). Görseller Paket 11'de GÖRSEL olarak istenir, kodla çizilmez.",
+ "_kararlar": [
+  "KARAR (çalışan): 12 ekran türü, 11 malzeme; savaş HUD ve üst çubuk aynı demir-altın çerçeveyi paylaşır; neden: HUD sahnenin sanatını ezmeyecek, kenarda çerçeve gibi durmalı (N151 2b).",
+  "KARAR (çalışan): zafer ve yenilgi AYRI malzeme (gün ışığı sancak / kül yanık taş); neden: S5 renk anlamı (kızıl = tehlike) ve G6 (yenilgi de kullanıcıyı cezalandırmaz: kül sönük ama sıcak kalır).",
+  "KARAR (çalışan): vakayiname eski kitap, ayarlar sade deri; neden: sanat_yonetimi 1 ayarlar/duraklat = deri cilt; vakayinamenin parşömen/mürekkep dili hikâye ekranını brifingden ayırır.",
+  "KARAR (çalışan): her ekranın tek malzemesi var (ekran->malzeme birebir); neden: iki malzeme bir ekranda \"mavi-altın kutu şablonu\" geri getirir."
+ ],
+ "isik": {
+  "yon": "sol_ust",
+  "renk": "sicak",
+  "kenar_isigi": "figürlerde aynı yönden"
+ },
+ "ekran_turleri": [
+  "acilis_giris",
+  "ust_cubuk",
+  "savas_hud",
+  "brifing",
+  "kule_karti",
+  "magaza_teklif",
+  "zafer",
+  "yenilgi",
+  "harita",
+  "kahraman_tac",
+  "vakayiname",
+  "ayarlar_duraklat"
+ ],
+ "malzemeler": {
+  "tas_kale": {
+   "ad": "Taş kale duvarı",
+   "ekran": [
+    "acilis_giris"
+   ],
+   "doku": "yontulmuş gri taş, mum ışığı",
+   "aksan": "altın kabartma",
+   "ses": "taş/metal"
+  },
+  "demir_altin_cerceve": {
+   "ad": "Demir ve altın çerçeve (HUD)",
+   "ekran": [
+    "ust_cubuk",
+    "savas_hud"
+   ],
+   "doku": "koyu demir, altın kenar, sahnenin kenarında sade",
+   "aksan": "altın, safir",
+   "ses": "metal"
+  },
+  "cadir_masasi": {
+   "ad": "Savaş çadırı ahşap masa + parşömen",
+   "ekran": [
+    "brifing"
+   ],
+   "doku": "ahşap masa, parşömen harita, mum, pusula",
+   "aksan": "altın, safir",
+   "ses": "parşömen, ahşap"
+  },
+  "tas_plaka_kart": {
+   "ad": "Kabartma taş/metal kart",
+   "ekran": [
+    "kule_karti"
+   ],
+   "doku": "koyu taş levha, metal köşe",
+   "aksan": "altın",
+   "ses": "metal"
+  },
+  "kadife_sandik": {
+   "ad": "Kadife ve sandık",
+   "ekran": [
+    "magaza_teklif"
+   ],
+   "doku": "koyu kadife, altın sikke, sandık ahşabı",
+   "aksan": "altın",
+   "ses": "kadife, sikke, menteşe"
+  },
+  "sancak_gunisigi": {
+   "ad": "Açılan sancaklar ve gün ışığı",
+   "ekran": [
+    "zafer"
+   ],
+   "doku": "savaş alanı üstüne sancak kumaşı, altın huzme",
+   "aksan": "altın",
+   "ses": "kumaş, boru"
+  },
+  "kul_yanik_tas": {
+   "ad": "Kül ve yanık taş",
+   "ekran": [
+    "yenilgi"
+   ],
+   "doku": "kararmış taş, kül, sönük kızıl ışık",
+   "aksan": "kızıl (tehlike)",
+   "ses": "boğuk metal"
+  },
+  "tablo_harita": {
+   "ad": "Boyalı harita tablosu",
+   "ekran": [
+    "harita"
+   ],
+   "doku": "toprak/tablo üstüne dikilmiş sancak ve kazıklar, gölgeli",
+   "aksan": "altın, safir",
+   "ses": "parşömen"
+  },
+  "tas_galeri": {
+   "ad": "Taş kemerli portre galerisi",
+   "ekran": [
+    "kahraman_tac"
+   ],
+   "doku": "taş kemer, portre çerçevesi, meşale",
+   "aksan": "altın, safir",
+   "ses": "taş"
+  },
+  "eski_kitap": {
+   "ad": "Eski kitap/vakayiname sayfası",
+   "ekran": [
+    "vakayiname"
+   ],
+   "doku": "yaşlı parşömen sayfa, mürekkep, deri cilt kenarı",
+   "aksan": "altın başharf",
+   "ses": "sayfa"
+  },
+  "sade_deri": {
+   "ad": "Sade deri cilt",
+   "ekran": [
+    "ayarlar_duraklat"
+   ],
+   "doku": "koyu deri, dikiş, az süs; duraklatta mum titremesi",
+   "aksan": "altın (az)",
+   "ses": "deri"
+  }
+ },
+ "ekran_malzeme": {
+  "acilis_giris": "tas_kale",
+  "ust_cubuk": "demir_altin_cerceve",
+  "savas_hud": "demir_altin_cerceve",
+  "brifing": "cadir_masasi",
+  "kule_karti": "tas_plaka_kart",
+  "magaza_teklif": "kadife_sandik",
+  "zafer": "sancak_gunisigi",
+  "yenilgi": "kul_yanik_tas",
+  "harita": "tablo_harita",
+  "kahraman_tac": "tas_galeri",
+  "vakayiname": "eski_kitap",
+  "ayarlar_duraklat": "sade_deri"
+ }
+}
