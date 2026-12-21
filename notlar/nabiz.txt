@@ -75,3 +75,4 @@
 22.12 01:09 | KOLLAR: 3 aktif (A0 gecit, N152 kural, N154/155 bitti, N156 kizilay, A1b belgeler); A1 tablolari + N153 bitti, birlestirme gecit sonrasi. SIR TARAMASI (gizliye almadan once): 1371 commit, tum dallar, 12 desen (AWS/Google/sk/ghp/xox/PEM/Sentry DSN/JSON anahtar/genel api_key=...) 0 bulgu; yalnizca ELEVENLABS_API_KEY ADI (workflow) geciyor. Kota: bilmiyorum
 22.12 01:10 | ALDIM N160: ElevenLabs odendi, ses uretimi yeniden tetiklendi (ses-tetik-n150). Kol sayisi: makine yukune gore, yeni kollar RAM bakilarak
 22.12 01:10 | KOLLAR: 5 aktif (A0, N152 kural, N156 kizilay, A1b belgeler, A2 paket11 listesi), RAM %69. Kota: bilmiyorum
+22.12 01:11 | PUSH N151 kismi: ust cubuk rakamlari/brifing hap+fiyat plakalari yazi boyunda buyuyor (kucultme yok), brifing goz bulgulari. Tam gecit TR/EN 0. Kalan N151 maddeleri suruyor
