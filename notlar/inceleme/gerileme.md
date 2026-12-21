@@ -1,0 +1,118 @@
+# N130-A gerileme kilidi
+
+Komut: `python araclar/gerileme.py` (çıkış 0 temiz, 1 bulgu; `--statik`, `--sec ad,ad`). `kalite_gecidi.py` TOPLAM satırında `gerileme`; bulgu varsa geçit çıkış kodu 1.
+Bilerek değiştirilen kilitli görsel/tanım sonrası: `python araclar/gerileme.py --kilitle`. Yuva (iç dikdörtgen) kuralı burada yok (ayrı yazılıyor).
+
+Statik kontrollerin çoğu düzeltmenin kod imzasını arar: düzeltme kaybolursa yanar, ama kod yeniden yazılırsa da yanar (o zaman kontrol güncellenir) ve davranışı kanıtlamaz.
+
+| kontrol | kusur | nasıl yakalar |
+|---|---|---|
+| `brifing_tween_hedefsiz` | Brifingde durdurulmuş tween (targets yok) hata paneli açıyordu | kaynak/dosya üzerinde statik |
+| `brifing_tween_hedefsiz_2` | Aynı kusur: hedefsiz tween korumasız geziliyor | kaynak/dosya üzerinde statik |
+| `solarak_sil_ic_tween` | Kapanan pencerede iç nesnelerin döngülü tween'i birikiyordu | kaynak/dosya üzerinde statik |
+| `doku_birakma_destroy` | Kapanan pencerenin dokusu solma bitmeden bırakılıyordu (glTexture) | kaynak/dosya üzerinde statik |
+| `doku_birakma_sure` | Doku sabit süreyle (260 ms) bırakılıyordu | kaynak/dosya üzerinde statik |
+| `doku_sekme_koru` | Mağazada sekme değişince kayıp görsel kutusu | kaynak/dosya üzerinde statik |
+| `pencere_tek_hareket` | N100: pencereler açılırken titriyordu | kaynak/dosya üzerinde statik |
+| `pencere_sigdir_kilidi` | N100: açılış sürerken yeniden sığdırma pencereyi oynatıyordu | dosya/tanım parmak izi (`gerileme_kilit.json`) |
+| `bildirim_pencere_bekler` | Başarım şeridi açık pencerenin / ZAFER tacının üstüne iniyordu | kaynak/dosya üzerinde statik |
+| `geri_ust_katman` | N102: Android geri tuşu üstteki katmanı kapatmıyordu | kaynak/dosya üzerinde statik |
+| `geri_tusu_bagli` | Android geri tuşu dinlenmiyor | kaynak/dosya üzerinde statik |
+| `rehber_tek_sira` | N79: iki rehber anlatımı üst üste açılıyordu | kaynak/dosya üzerinde statik |
+| `rehber_vaka_tek` | N77: Vakayiname kendiliğinden açılıyordu; artık tek cümle + mühür | kaynak/dosya üzerinde statik |
+| `dongu_bekcisi` | N84: arka plandan dönünce Devam Et / Savaşa Başla çalışmıyordu | kaynak/dosya üzerinde statik |
+| `isaretci_sifirla` | N84: takılı işaretçi | kaynak/dosya üzerinde statik |
+| `bekciler_kurulu` | Ses/döngü bekçisi kurulmuyor | kaynak/dosya üzerinde statik |
+| `ses_resume_reddi` | N72: iOS "Failed to start the audio device" hata paneli | kaynak/dosya üzerinde statik |
+| `gunluk_odul_saat` | N102: saat geri alınınca günlük ödül yeniden veriliyordu | kaynak/dosya üzerinde statik |
+| `kayit_onar` | G20: bozuk/eski kayıt açılışı kilitliyordu; yedeklenir | kaynak/dosya üzerinde statik |
+| `kayit_aynasi` | N113: kayıt Preferences aynasından geri yüklenmiyor | kaynak/dosya üzerinde statik |
+| `hata_raporu` | N113: otomatik hata raporu (çevrimdışı kuyruk) | kaynak/dosya üzerinde statik |
+| `kale_uyarisi` | T25: kale tehlike sesi hiç çalmıyordu (maxCastleHp) | kaynak/dosya üzerinde statik |
+| `kale_uyarisi_2` | Tanımsız alan adı | kaynak/dosya üzerinde statik |
+| `boss_cubugu_sizinti` | T19: boss çubuğu her boss için Graphics sızdırıyordu | kaynak/dosya üzerinde statik |
+| `kus_tween_sizinti` | T19: kuş kanat tween'i kuş silinince kalıyordu | kaynak/dosya üzerinde statik |
+| `en_tekil` | N102: İngilizcede "1 days / 1 stars" | kaynak/dosya üzerinde statik |
+| `gecis_siyah` | N76: sahne geçişinde kahverengi kare | kaynak/dosya üzerinde statik |
+| `ogretici_doku_bekler` | N99: öğretici kartında eksik doku (siyah kare) | kaynak/dosya üzerinde statik |
+| `eksik_doku_kaydi` | N99: eksik doku kalıcı denetimi | kaynak/dosya üzerinde statik |
+| `yazi_en_kucuk_boy` | N105: okuma boyunun altında yazı | kaynak/dosya üzerinde statik |
+| `yazi_rol_sistemi` | N117: yazılar "yapıştırılmış" duruyordu (rol başına dolgu/kontur/gölge) | kaynak/dosya üzerinde statik |
+| `cumle_ici_sayi` | N91: cümle içindeki sayı altın rakam görseliyle yazılıyordu | kaynak/dosya üzerinde statik |
+| `hasar_sayisi_topla` | N94: hasar sayıları iç içe biniyordu | kaynak/dosya üzerinde statik |
+| `rakam_tek_cizim` | H2: hasar rakamları her vuruşta 6 kez çiziliyordu | kaynak/dosya üzerinde statik |
+| `dul_satir` | N119: son satırda tek kelime | kaynak/dosya üzerinde statik |
+| `ceviri_esit` | N105/P11: İngilizce ekranda Türkçe (ya da eksik) metin | kaynak/dosya üzerinde statik |
+| `emoji_yok` | N97: emoji/özel simge iOS'ta renkli kutu çıkıyor | kaynak/dosya üzerinde statik |
+| `yakinda_yok` | N112: "YAKINDA" yazısı (yarım özellik) | kaynak/dosya üzerinde statik |
+| `metin_kod_tutarli` | N127/T26: metinde yazıp kodda uygulanmayan etkiler | kaynak/dosya üzerinde statik |
+| `dugme_F_gorsel` | N97: F() düğmeleri kodla çiziliyordu | kaynak/dosya üzerinde statik |
+| `dugme_F_cizim` | F() yine graphics ile çiziyor | kaynak/dosya üzerinde statik |
+| `menu_dugme_gorsel` | N88: menü düğmeleri kodla çiziliyordu | kaynak/dosya üzerinde statik |
+| `muhur_gorseli` | Ödül mührü kodla çizim yerine alindi_muhru | kaynak/dosya üzerinde statik |
+| `bildirim_muhru` | N88: yeni işareti tek görsel | kaynak/dosya üzerinde statik |
+| `menu_ad_plakasi` | N91: ana menü adı plakasız, şövalyeye biniyordu | kaynak/dosya üzerinde statik |
+| `takviye_karti` | N93: brifing takviyeleri okunmuyordu / konuşma kutusu geriliyordu | kaynak/dosya üzerinde statik |
+| `bilgi_karti` | N87: kule bilgisi kodla çizilmiş kutu | kaynak/dosya üzerinde statik |
+| `kimlik_plakasi` | N80/N88: kimlik kartında kodla geçiş | kaynak/dosya üzerinde statik |
+| `sayfa_cevirme` | N77-3: Vakayiname sayfa geçişi kötüydü | kaynak/dosya üzerinde statik |
+| `vaka_tomari` | N77-2: yeni sayfa bildirimi kaba | kaynak/dosya üzerinde statik |
+| `kilit_acilis` | P6: kilit açılışı animasyonsuz | kaynak/dosya üzerinde statik |
+| `ad_alani_gorsel` | N128: ad ekranında görsel yazı alanı | kaynak/dosya üzerinde statik |
+| `kahraman_rozet_kilitli` | N70-B: katılmamış kahramanda seviye rozeti | kaynak/dosya üzerinde statik |
+| `kodla_cizilen_yedek` | N87: görsel yoksa dikdörtgen çizen yedek dallar | kaynak/dosya üzerinde statik |
+| `zorunlu_gorsel_denetimi` | N87: derle.py eksik görselde durmalı | kaynak/dosya üzerinde statik |
+| `giris_odulu_kart_boyu` | Giriş Ödülü: gün yazısı altın şeride sığmıyordu (kart 1.25 büyütüldü) | kaynak/dosya üzerinde statik |
+| `giris_odulu_muhur_anim` | N128: muhur_basma animasyonu bağlı değil | kaynak/dosya üzerinde statik |
+| `giris_odulu_muhur_oynar` | N128: mühür basma videosu oynatılmıyor | kaynak/dosya üzerinde statik |
+| `giris_odulu_reklamsiz` | N104: reklam gelmezse düğme sessizce ölüydü | kaynak/dosya üzerinde statik |
+| `giris_odulu_ikon_dugme` | N97: "İkiye katla" simgesi emoji yerine görsel | kaynak/dosya üzerinde statik |
+| `boyut_takvim_perde` | N90: Giriş Ödülü rehberin hemen ardından açılıyordu | kaynak/dosya üzerinde statik |
+| `lisans_font` | T29: Crimson Text OFL bildirimi dağıtımda yoktu | kaynak/dosya üzerinde statik |
+| `lisans_phaser` | T29: Phaser MIT bildirimi dağıtımda yoktu | kaynak/dosya üzerinde statik |
+| `lisans_dagitimda` | Lisans bildirimi index.html'e girmemiş | kaynak/dosya üzerinde statik |
+| `ios_hedef` | N65: iOS derleme hedefi | kaynak/dosya üzerinde statik |
+| `ios_sifreleme` | N65-3: şifreleme beyanı | kaynak/dosya üzerinde statik |
+| `ios_uiscene` | N67: iOS 27 açılışta çöküyordu (UIScene) | kaynak/dosya üzerinde statik |
+| `ios_privacy` | T20: PrivacyInfo.xcprivacy derlemeye girmiyor | kaynak/dosya üzerinde statik |
+| `sw_capacitor` | N52: uygulama kabuğunda servis çalışanı kaydediliyordu | kaynak/dosya üzerinde statik |
+| `siyah_acilis` | N69: uygulamada açılış zemini siyah | kaynak/dosya üzerinde statik |
+| `derleme_guncel` | Birleştirmede index.html eski kalır: kaynaktaki düzeltme oyuna gitmez | kaynak/dosya üzerinde statik |
+| `eksik_dosya` | Koddaki görsel/ses yolu dosyasız (eksik doku, sessiz an) | kaynak/dosya üzerinde statik |
+| `ses_kahraman` | N106/N108: kahraman yetenek sesleri ve İngilizce replikler eksikti | kaynak/dosya üzerinde statik |
+| `ses_lisansli` | T29: ticari kaydı olmayan ses dosyası | kaynak/dosya üzerinde statik |
+| `efekt_sayfalari` | N128: efekt sayfası eski/küçük kalırsa kareler kayar | kaynak/dosya üzerinde statik |
+| `gizlilik_destek` | N60: destek adresi gizlilik sayfasında yok | kaynak/dosya üzerinde statik |
+| `uzaklasma` | N73-2: savaşta iki parmakla uzaklaşılamıyordu | kaynak/dosya üzerinde statik |
+| `boru_menu_gizli` | Dalga borusu açık kule menüsünün düğmelerini örtüyordu | kaynak/dosya üzerinde statik |
+| `fuzyon_kilidi` | Birleşme sırasında ikinci füzyon/satış oyunu çökertiyordu | dosya/tanım parmak izi (`gerileme_kilit.json`) |
+| `brf_zemin_cerceve` | N93: pencere zemini çerçeveye taşıyordu | kaynak/dosya üzerinde statik |
+| `uygulama_siyah_video` | N69: uygulamada video sessiz / açılışta siyah dışında görüntü | kaynak/dosya üzerinde statik |
+| `destek_dugmesi` | N60/N62: destek e-postası / geri bildirim | kaynak/dosya üzerinde statik |
+| `gorsel_kilidi` | N128/N129: yenilenen görsel (zafer sayfaları, ulu kurt, Paket 10) eski hâline döndü | dosya/tanım parmak izi (`gerileme_kilit.json`) |
+| `anim_tanim_kilidi` | N128/N129: kare boyu / ayak hizası eski değere dönerse figür sıçrar | dosya/tanım parmak izi (`gerileme_kilit.json`) |
+| `t_acilis` | Açılışta hata paneli / eksik doku | headless oyunda davranışı ölçer |
+| `t_yazi_boyu` | N105: pencerelerde 39 punto altı yazı | headless oyunda davranışı ölçer |
+| `t_titreme` | N100: pencere açılış titremesi | headless oyunda davranışı ölçer |
+| `t_tween_sizinti` | Kapanan pencerede döngülü tween birikmesi | headless oyunda davranışı ölçer |
+| `t_doku_birakma` | Solan pencerenin dokusu erken bırakılıyor | headless oyunda davranışı ölçer |
+| `t_brifing_tween` | Brifing kapanırken hedefsiz tween hatası | headless oyunda davranışı ölçer |
+| `t_takvim_kart` | Giriş Ödülü kart boyu / gün yazısı şeritte | headless oyunda davranışı ölçer |
+| `t_muhur_basma` | Giriş Ödülü mühür basma animasyonu | headless oyunda davranışı ölçer |
+| `t_geri_tusu` | Android geri tuşu pencereyi kapatmıyor | headless oyunda davranışı ölçer |
+| `t_eksik_doku` | Pencerelerde eksik doku / HATA paneli | headless oyunda davranışı ölçer |
+| `t_ogretici_kart` | N99: öğretici kartında siyah kare | headless oyunda davranışı ölçer |
+## Geri alma denemesi (21 Ara)
+Düzeltme geçici olarak geri alınıp kontrolün kırmızı yandığı görülenler: brifing hedefsiz tween, solarakSil iç tween, doku bırakma (260 ms ve destroy satırı), Giriş Ödülü kart boyu, muhur_basma, yazı 39 tabanı, lisans bildirimi, pencere açılış sıçraması (Back.Out) ve sığdırma kilidi, geri tuşu, kale uyarısı, emoji, dikdörtgen yedek, öğretici `dokuHazir`, görsel kilidi (eski logo), derleme güncelliği. Kalan kontroller tek tek geri alınıp denenmedi.
+`t_ogretici_kart` `await dokuHazir` geri alınınca yanmadı (C() güvenlik ağı dokuyu yine yüklüyor); o düzeltmeyi statik `ogretici_doku_bekler` kilitliyor.
+
+## N notları
+N70: yazi_en_kucuk_boy, pencere_tek_hareket, kahraman_rozet_kilitli. N71/N93: takviye_karti, brf_zemin_cerceve. N72: ses_resume_reddi. N73: uzaklasma. N75: kısmen (bildirim_pencere_bekler). N76: gecis_siyah. N77: rehber_vaka_tek, sayfa_cevirme, vaka_tomari. N79: rehber_tek_sira. N84: dongu_bekcisi, isaretci_sifirla. N87: kodla_cizilen_yedek, zorunlu_gorsel_denetimi. N88: menu_dugme_gorsel, bildirim_muhru, kimlik_plakasi. N90: boyut_takvim_perde, bildirim_pencere_bekler. N91: cumle_ici_sayi, menu_ad_plakasi. N94: hasar_sayisi_topla. N97: dugme_F_*, emoji_yok, giris_odulu_ikon_dugme. N99: ogretici_doku_bekler, eksik_doku_kaydi, t_ogretici_kart. N100: pencere_*, t_titreme. N102: geri_*, gunluk_odul_saat, en_tekil. N104: giris_odulu_*. N105/N117: yazi_*. N106-N109: ses_kahraman, eksik_dosya, ses_lisansli. N112: yakinda_yok. N113/N114: hata_raporu, kayit_aynasi. N127: metin_kod_tutarli. N128: gorsel_kilidi, anim_tanim_kilidi, efekt_sayfalari, ad_alani_gorsel, giris_odulu_muhur_*. N129: gorsel_kilidi, anim_tanim_kilidi.
+
+## Kontrol YAZILAMAYAN ya da yazılmayan
+- Göz hükmü isteyenler: sanat tutarlılığı, despill/pembe hale, derinlik, "yama gibi" duruş (P1 geneli), P10 glitch görünümü, yerleşim zevki (N71, N93, N112 ekran retleri), animasyon kalitesi ve kesik kareler (N126).
+- Cihaz/hesap isteyenler: iOS/Android gerçek derleme, ses oturumu kesintisi, titreşim, Sentry panosuna olayın düşmesi (N114/N115), satın alma/reklam, gerçek telefonda açılış videosu (N69).
+- Gerçek zamanlı his: sesin vuruş anına denk gelmesi (N109), ses yüksekliği (loudnorm, N107), kare hızı/bellek hedefleri (N85; ayrı araçlar var).
+- Bu betikte olmayıp geçidin başka yerinde olanlar: taşma/binişme/kontrast (`kalite_gecidi.py`), cam oturması (`cam_uret.denetle`), yuva kuralı.
+- Süreç kuralları (N92, N96, N101, N110, N111, N116, N118, N123, N131): kod kusuru değil.
+- Henüz kontrolü olmayan kod düzeltmeleri: N74 kule zemine oturma değerleri (Simyacı/Balista originleri), N75 sandık üstü yazı, N83 küçük ekran taramasında düzeltilen tekil hizalamalar, N92/N94/N95 tekil yerleşim düzeltmeleri, N118-B rozet/hap görselleri, N119-N122 cam kapsamı (yalnız cam oturması), N124 tekil taşmalar.
