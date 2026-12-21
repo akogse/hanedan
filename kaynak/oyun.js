@@ -3766,6 +3766,14 @@ var Rapor = (() => {
     window.addEventListener("online", () => setTimeout(bosalt, 1500));
     setTimeout(bosalt, 6000);
   }
+  // Panoda doğrulama: yalnız derleme SENTRY_ENV=test ile yapıldıysa, her sürümde bir kez sınama olayı gider (oyuncu görmez)
+  if (uc && ort.env === "test")
+    setTimeout(() => {
+      try {
+        if (localStorage.getItem("hk-sentry-sinama") === surum()) return;
+        (localStorage.setItem("hk-sentry-sinama", surum()), Rapor.yakala(new Error("Sentry sınaması: hata raporlama çalışıyor"), "info"));
+      } catch {}
+    }, 8000);
   return {
     acik: !!uc,
     yakala(e, seviye = "error") {

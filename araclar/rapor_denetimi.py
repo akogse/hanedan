@@ -80,7 +80,16 @@ with sync_playwright() as p:
     ham['kuyruk_sonra'] = pg.evaluate("()=>JSON.parse(localStorage.getItem('hk-rapor-kuyruk')||'[]').length")
     if 'cevrimdisi-hata' not in [x[3]['exception']['values'][0]['value'] for x in olaylar()]: sorun.append('bağlantı gelince kuyruk gönderilmedi')
     if ham['kuyruk_sonra']: sorun.append('gönderilen olay kuyruktan silinmedi')
+    ctx.close()
+    # C) SENTRY_ENV=test derlemesi: tek sınama olayı, yeniden açılışta tekrarlanmaz
+    GELEN.clear()
+    ctx = br.new_context(viewport={'width': 932, 'height': 430}, service_workers='block'); pg = ctx.new_page()
+    pg.add_init_script("Object.defineProperty(window,'HK_ORTAM',{configurable:true,set(v){v.dsn=%s;v.env='test';Object.defineProperty(window,'HK_ORTAM',{value:v,writable:true,configurable:true})},get(){return undefined}})" % json.dumps(DSN))
+    for tur in (1, 2):
+        pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/index.html'); pg.wait_for_timeout(13000)
+    ham['sinama_olayi'] = sum(1 for x in olaylar() if x[3]['exception']['values'][0]['value'].startswith('Sentry sınaması'))
+    if ham['sinama_olayi'] != 1: sorun.append('test derlemesinde sınama olayı %d kez gitti (1 olmalı)' % ham['sinama_olayi'])
     ctx.close(); br.close()
 srv.shutdown(); al.shutdown()
 json.dump({'ham': ham, 'sorun': sorun}, open(os.path.join(K.KOK, 'notlar', 'inceleme', 'gecit', 'rapor.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('GECTI' if not sorun else 'KALDI'); [print(' -', s) for s in sorun]; print(json.dumps(ham, ensure_ascii=False)[:700])
+print('GECTI' if not sorun else 'KALDI'); [print(' -', s) for s in sorun]; print(json.dumps(ham, ensure_ascii=False)[:900], 'sinama_olayi=', ham.get('sinama_olayi'))
