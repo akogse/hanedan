@@ -1,1 +1,2 @@
 15:47 | inceleyen: N127 dürtme | sıradaki: N126-2
+21.12 15:48 | yeni N yok; kapsam icin ekran denetimleri (Chrome, WebKit, eski kayit) kosuyor
