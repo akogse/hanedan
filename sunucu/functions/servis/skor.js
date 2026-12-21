@@ -1,0 +1,95 @@
+// Deneme aç -> savaş -> özet gönder. Puan sunucuda hesaplanır; aynı denemenin tekrar gönderimi aynı sonucu döndürür.
+const { oku, kullanici } = require("./ortak");
+const { gecersiz, yok, yetkisiz, sinir, kimlik } = require("../cekirdek/hata");
+const S = require("../cekirdek/skor");
+const L = require("../cekirdek/lig");
+const Z = require("../cekirdek/zaman");
+
+const GUNLUK_DENEME = 1; // "tek deneme + sıralama" (onay_bekleyen 11)
+
+// istekId istemcide üretilir: bağlantı koparsa aynı istek aynı denemeyi döndürür, hak yanmaz.
+async function denemeAc(db, uid, { istekId } = {}, simdi) {
+  kimlik(istekId, "istek");
+  const gun = Z.gunNo(simdi), sen = S.gununSenaryosu(simdi);
+  const id = uid + "_" + gun + "_" + istekId;
+  const ref = db.doc("denemeler/" + id), sayac = db.doc("kullanicilar/" + uid + "/sayaclar/deneme");
+  return db.runTransaction(async (tx) => {
+    await kullanici(tx, db, uid);
+    const d = await oku(tx, ref), s = await oku(tx, sayac);
+    if (d) return { denemeId: id, ...d.senaryo };
+    const n = s?.gun === gun ? s.n : 0;
+    if (n >= GUNLUK_DENEME) throw sinir("hak_bitti");
+    tx.set(sayac, { gun, n: n + 1 });
+    tx.set(ref, { uid, senaryo: sen, acildi: simdi, sonuc: null });
+    return { denemeId: id, ...sen };
+  });
+}
+
+async function denemeBitir(db, uid, { denemeId, ozet } = {}, simdi) {
+  if (typeof denemeId !== "string" || !/^[A-Za-z0-9_-]{1,160}$/.test(denemeId)) throw gecersiz("deneme");
+  const ref = db.doc("denemeler/" + denemeId);
+  // 1) doğrula (yalnız okuma). 2) lig grubu: ayrı ve kısa transaction (sayaç herkesin ortak belgesi).
+  // 3) puanı yaz: sonuç denemede saklıysa aynen döner; ortak belge yoktur.
+  const on = (await ref.get()).data();
+  if (!on) throw yok("deneme");
+  if (on.uid !== uid) throw yetkisiz("deneme");
+  if (on.sonuc) return on.sonuc;
+  const r = S.dogrula(on.senaryo, ozet, simdi - on.acildi);
+  // puan denemenin AÇILDIĞI döneme yazılır (gece yarısı sınırı)
+  const donem = Z.donemler(on.acildi), hafta = Z.haftaNo(on.acildi);
+  const grupId = r.gecerli ? await ligeYerlestir(db, uid, hafta) : null;
+  return db.runTransaction(async (tx) => {
+    const d = await oku(tx, ref);
+    if (!d) throw yok("deneme");
+    if (d.sonuc) return d.sonuc;
+    if (!r.gecerli) {
+      const sonuc = { kabul: false, neden: r.neden };
+      tx.set(ref, { ...d, sonuc });
+      return sonuc;
+    }
+    const k = await kullanici(tx, db, uid);
+    const yol = (x) => db.doc("siralama/" + x + "/oyuncular/" + uid);
+    const g = await oku(tx, yol(donem.gunluk)), h = await oku(tx, yol(donem.haftalik)), a = await oku(tx, yol(donem.aylik));
+    const ligRef = db.doc("lig_gruplari/" + grupId + "/lig_uyeleri/" + uid);
+    const ligUye = await oku(tx, ligRef);
+    const artis = Math.max(0, r.puan - (g?.puan || 0));
+    // --- yazmalar ---
+    if (artis > 0 || !g) {
+      tx.set(yol(donem.gunluk), { uid, ad: k.ad, puan: Math.max(r.puan, g?.puan || 0), t: simdi });
+      tx.set(yol(donem.haftalik), { uid, ad: k.ad, puan: (h?.puan || 0) + artis, t: simdi });
+      tx.set(yol(donem.aylik), { uid, ad: k.ad, puan: (a?.puan || 0) + artis, t: simdi });
+      tx.set(ligRef, { uid, ad: k.ad, puan: (ligUye?.puan || 0) + artis, t: simdi });
+    }
+    const sonuc = { kabul: true, puan: r.puan, grupId };
+    tx.set(ref, { ...d, sonuc, supheli: r.supheli });
+    return sonuc;
+  });
+}
+
+// Haftanın ilk puanında aynı kademede açık bir gruba yerleşir; tekrar çağrılması güvenlidir.
+async function ligeYerlestir(db, uid, hafta) {
+  const uyelikRef = db.doc("kullanicilar/" + uid + "/lig_uyelikleri/" + hafta);
+  return db.runTransaction(async (tx) => {
+    const k = await kullanici(tx, db, uid), uyelik = await oku(tx, uyelikRef);
+    if (uyelik) return uyelik.grupId;
+    const sayacRef = db.doc("lig_sayaclari/" + hafta + "_" + k.lig);
+    let sayac = (await oku(tx, sayacRef)) || { grup: 0, sayi: 0 };
+    if (sayac.sayi >= L.GRUP) sayac = { grup: sayac.grup + 1, sayi: 0 };
+    const grupId = hafta + "_" + k.lig + "_" + sayac.grup;
+    tx.set(sayacRef, { grup: sayac.grup, sayi: sayac.sayi + 1 });
+    tx.set(uyelikRef, { uid, grupId, hafta });
+    if (sayac.sayi === 0) tx.set(db.doc("lig_gruplari/" + grupId), { hafta, kademe: k.lig, kapandi: false });
+    // üye belgesi hemen yazılır: hiç puanlanmadan yarıda kalsa da grupta yeri bellidir
+    tx.set(db.doc("lig_gruplari/" + grupId + "/lig_uyeleri/" + uid), { uid, ad: k.ad, puan: 0, t: 0 });
+    return grupId;
+  }, { maxAttempts: 25 });
+}
+
+// uids verilirse arkadaş sekmesi (en çok 30).
+async function siralama(db, donem, { adet = 50, uids } = {}) {
+  if (!/^[gha]-[0-9-]{1,10}$/.test(donem)) throw gecersiz("donem");
+  const c = db.collection("siralama/" + donem + "/oyuncular");
+  const q = uids ? c.where("uid", "in", uids.slice(0, 30).map((u) => kimlik(u))) : c.orderBy("puan", "desc").limit(Math.min(100, adet));
+  return (await q.get()).docs.map((d) => d.data()).sort((a, b) => b.puan - a.puan || a.t - b.t);
+}
+module.exports = { GUNLUK_DENEME, denemeAc, denemeBitir, siralama };

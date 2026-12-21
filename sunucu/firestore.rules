@@ -1,0 +1,53 @@
+// DURUM: emülatörde ÇALIŞTIRILMADI (Java yok). Testler: test/kurallar.test.mjs
+// İlke: her şey kapalı. Puan, lig, ittifak, boss, sohbet, ödül YALNIZ Cloud Functions (admin) ile yazılır.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function giris() { return request.auth != null; }
+    function benim(uid) { return giris() && request.auth.uid == uid; }
+    function moderator() { return giris() && request.auth.token.get('moderator', false) == true; }
+    function ittifakUyesi(id) {
+      return giris() && exists(/databases/$(database)/documents/ittifaklar/$(id)/uyeler/$(request.auth.uid));
+    }
+
+    match /kullanicilar/{uid} {
+      allow read: if benim(uid);
+      match /oduller/{odul} { allow read: if benim(uid); }
+      match /engelli/{diger} {
+        allow read, delete: if benim(uid);
+        allow create, update: if benim(uid) && diger != uid
+          && request.resource.data.keys().hasOnly(['t']) && request.resource.data.t is int;
+      }
+    }
+
+    // bildirim kaydı: yalnız sahibi, yalnız bilinen alanlar; 'gonderilen' alanını istemci değiştiremez
+    match /cihaz/{uid} {
+      allow read, delete: if benim(uid);
+      allow create: if benim(uid) && cihazAlanlari() && !('gonderilen' in request.resource.data);
+      allow update: if benim(uid) && cihazAlanlari()
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['gonderilen']);
+      function cihazAlanlari() {
+        return request.resource.data.keys().hasOnly(['token', 'izin', 'dil', 'utcFarkDk', 'hazineDolum', 'sonOynama', 'gonderilen'])
+          && request.resource.data.get('token', '') is string && request.resource.data.get('token', '').size() < 4096;
+      }
+    }
+
+    match /yedek/{uid} { allow read: if benim(uid); }
+
+    match /siralama/{donem}/oyuncular/{uid} { allow read: if giris(); }
+    match /lig_gruplari/{grup} {
+      allow read: if giris();
+      match /lig_uyeleri/{uid} { allow read: if giris(); }
+    }
+
+    match /ittifaklar/{id} {
+      allow read: if giris();
+      match /uyeler/{uid} { allow read: if giris(); }
+      match /boss/{hafta} { allow read: if ittifakUyesi(id); }
+      match /mesajlar/{mesaj} { allow read: if ittifakUyesi(id) && resource.data.gizli == false; }
+    }
+
+    match /raporlar/{rapor} { allow read: if moderator(); }
+    // denemeler, sayaçlar, davet/yayıncı kodları, ad kayıtları: istemciye tamamen kapalı
+  }
+}

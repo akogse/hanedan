@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.firebaserc
+.env*
+*serviceAccount*.json
+.runtimeconfig.json
+google-services.json
+GoogleService-Info.plist
