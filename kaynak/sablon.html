@@ -107,11 +107,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   #nameInput {
     position: fixed; z-index: 30; left: 50%; top: 42%; transform: translate(-50%, -50%);
     font: 800 20px var(--font-body); padding: 10px 14px; width: min(320px, 80vw);
-    border-radius: 10px; border: 2px solid #d8b048; background: #0a1430; color: #f4dc90; text-align: center;
+    border: 0; background: url(assets/ui_yazi_alani.webp) center/100% 100% no-repeat; color: #f4dc90; text-align: center; padding: 0 9%;
     font-family: var(--font-body); font-weight: 600; outline: none;
-    box-shadow: 0 0 0 4px rgba(10,20,48,0.9), 0 0 24px rgba(216,176,72,0.35), inset 0 2px 8px rgba(0,0,0,0.6);
   }
-  #nameInput:focus { box-shadow: 0 0 0 4px rgba(10,20,48,0.9), 0 0 32px rgba(244,220,144,0.6), inset 0 2px 8px rgba(0,0,0,0.6); }
+  #nameInput:focus { filter: drop-shadow(0 0 10px rgba(244,220,144,0.6)); }
 </style>
 <script>if (window.Capacitor?.isNativePlatform?.()) document.documentElement.style.setProperty('--bg', '#000000');</script>
 <div id="game"></div>
