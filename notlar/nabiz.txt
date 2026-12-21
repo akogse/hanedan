@@ -71,3 +71,4 @@
 22.12 00:48 | ALDIM N155: sanat envanteri N154 koluna eklendi (tek liste); kod gereksinimleri takim icin listelenecek
 22.12 00:53 | ALDIM N156: kizil ay gorselleri isleme+baglama kolu basladi; N151-4 (dugme cerceveye binmez) takim koluna iletildi
 22.12 00:55 | ALDIM N157 (capa yok, oge oge kompozisyon) + ilke 10: takim koluna iletildi; her grup kompozisyon notuyla baslayacak
+22.12 01:01 | ALDIM N158/ANAYASA: A0 (gecit cikis kodu+kapsam), A1 tablolar, H1/G1/G3 belgeleri uc kolda basladi; takim kolu ekran isini durdurup rapor verecek (A3'te kilitlenir). Depo public: kullanici karari ANAYASA 15'te
