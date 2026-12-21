@@ -1,0 +1,18 @@
+{
+  "parameters": {
+    "icerik": {
+      "defaultValue": {
+        "value": "{\"teklifler\": {\"ucretsiz\": [{\"id\": \"hediye_elmas\", \"odul\": {\"elmas\": 20}}, {\"id\": \"hediye_hazine\", \"odul\": {\"hazine\": 60}}], \"indirimli\": [{\"id\": \"hazine_kucuk\", \"urun\": \"com.dynastysiege.hazine_kucuk_gunluk\", \"taslak\": true}, {\"id\": \"elmas_kucuk\", \"urun\": \"com.dynastysiege.elmas_kucuk_gunluk\", \"taslak\": true}, {\"id\": \"takviye\", \"urun\": \"com.dynastysiege.takviye_gunluk\", \"taslak\": true}]}, \"etkinlikler\": [{\"id\": \"yilbasi\", \"bas\": \"2026-12-28\", \"son\": \"2027-01-04\", \"ad\": {\"tr\": \"Yılbaşı Kuşatması\", \"en\": \"New Year Siege\"}}, {\"id\": \"hidirellez\", \"bas\": \"2027-05-03\", \"son\": \"2027-05-10\", \"ulkeler\": [\"TR\"], \"ad\": {\"tr\": \"Hıdırellez Baharı\", \"en\": \"Hidirellez Spring\"}}, {\"id\": \"cadilar\", \"bas\": \"2027-10-25\", \"son\": \"2027-11-01\", \"ad\": {\"tr\": \"Cadılar Ayı\", \"en\": \"Witches' Moon\"}}]}"
+      },
+      "valueType": "JSON",
+      "description": "Günlük teklifler ve etkinlik takvimi (teklif.js denetle() ile doğrulanır)"
+    },
+    "cevrimici_acik": {
+      "defaultValue": {
+        "value": "false"
+      },
+      "valueType": "BOOLEAN",
+      "description": "Çevrimiçi özelliklerin ana anahtarı"
+    }
+  }
+}

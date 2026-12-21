@@ -96,3 +96,14 @@ Analitik olayları cihazda tutuluyor; harici testçilerin sayaçları bize ulaş
 
 ## Takip — 21 animasyonun KTX2 kayıtları (21 Aralık)
 Yeni sayfalar webp yükleniyor; ekran kartı belleği arttı. KTX2 yeniden üretilmeli (kaynak webp -> kaynak-gorseller dalı).
+## KOL E — sunucu (N139, 21 Aralık)
+1. **Java (JDK 21).** Firebase emülatörü ve güvenlik kuralı testleri Java ister; bu iş bilgisayarına kurulmadı. Seçenek: (a) Java kurmaya izinli bir
+   bilgisayar/CI (GitHub Actions) üzerinde çalıştırmak (öneri), (b) bu bilgisayara kurulum izni. O ana dek kurallar ÇALIŞTIRILMADI.
+2. **Firebase projesi.** Kendi Google hesabınızla siz açacaksınız (`notlar/firebase_kurulum.md` B).
+3. **Blaze planı.** Cloud Functions için kart gerekir; 10 USD bütçe uyarısı (harcamayı durdurmaz).
+4. **Hukuk.** Gizlilik eki, KVKK yurt dışı aktarım yükümlülüğü, veri sorumlusu adı/adresi (`notlar/inceleme/N139/gizlilik_taslagi.md`).
+5. **Sohbet moderasyonu.** Apple 1.2 için şikâyetlere bakacak biri gerekir (hedef 24 saat). Kim bakacak? Seçenek: (a) siz, (b) ilk sürümde sohbet
+   kapalı, yalnız hazır mesajlar (öneri: kalabalık oluşana dek b).
+6. **Skor hilesi.** Savaş yeniden oynatılamadığı için sınır denetimi aşılabilir. Sıralamada değerli ödül açmadan önce tohumlu/kayıtlı simülasyon
+   yapılsın mı? (öneri: evet; o zamana dek ödüller küçük ve kozmetik)
+7. **Günün Kuşatması sunucuda** herkese aynı bölüm (5–32) ve kural; henüz o bölümü açmamış oyuncu da oynar. Uygun mu? Deneme hakkı 1. Uygun mu?

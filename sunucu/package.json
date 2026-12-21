@@ -1,0 +1,14 @@
+{
+  "name": "hanedan-sunucu",
+  "private": true,
+  "description": "Hanedan Kuşatması sunucu tarafı (Firebase). Oyuncuya kapalı.",
+  "scripts": {
+    "test": "node --test test/cekirdek.test.js test/servis.test.js test/istemci.test.js test/sarmalayici.test.js",
+    "yuk": "node test/yuk.js",
+    "kurallar": "firebase emulators:exec --only firestore --project demo-hanedan \"node --test test/kurallar.test.mjs\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.0",
+    "firebase": "^12.0.0"
+  }
+}
