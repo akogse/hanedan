@@ -1,6 +1,4 @@
-17:14 komuta
-21.12 17:17 | ALDIM N130-N134; N130-B yuvalar.json + gecit kurali calisiyor, 89 yuva bulgusu ayiklaniyor
-21.12 17:22 | ALDIM N135 (sirada, yol haritasi 3. adim). N130-A bitti (95 kontrol), N130-B: 4 gercek yuva kusuru duzeltildi, gecit kosuyor
-21.12 17:28 | N130-A+B birlestirildi; TR/EN tam gecit kosuyor, sonra bagimsiz goz (N131) ve push
-21.12 17:28 | Gece dongusu: yeni N yok (son N135, sirada). Tam gecit kosuyor; N131(1) testsiz kurallar alt ajanda; bagimsiz goz ekran bekliyor
-21.12 17:32 | N131(1) bitti: testsiz_kurallar.md + 35 yeni statik kontrol (119/119 yesil). Tam gecit kosuyor
+18:36 N136 cok kollu
+21.12 18:38 | ALDIM N136: 10 cekirdek/16 GB/RX580; Kol B (anim), C (test hazirligi), D (vakayiname) baslatiliyor; Kol A (bende) N132
+21.12 18:43 | ALDIM N137. Kol C bitti (0942611); birlesik tam gecit suruyor
+21.12 18:48 | Gece dongusu: tam gecit son adimda (gerileme); Kol B ve D suruyor, C bitti
