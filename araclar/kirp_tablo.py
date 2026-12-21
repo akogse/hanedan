@@ -29,6 +29,11 @@ def paketle(w_h, W):
     return y + h
 
 tablo, once, sonra = {}, 0, 0
+# webp'si depodan kalkmis (yalniz KTX2) sayfanin kaydi YENIDEN HESAPLANAMAZ: eskisi korunur.
+_eski = json.loads(re.search(r'(?m)^var KIRP = (.*);\r?$', s).group(1))
+for _u, _k in _eski.items():
+    if _u in sayfalar and not os.path.isfile(_u):
+        tablo[_u] = _k
 for u, (fw, fh, n) in sorted(sayfalar.items()):
     if not os.path.isfile(u):
         continue
@@ -53,7 +58,7 @@ for u, (fw, fh, n) in sorted(sayfalar.items()):
     once += mb; sonra += en[0] * en[1] * 4 / 1048576
     tablo[u] = [fw, fh, im.width, en[0], en[1], [v for b in kutu for v in (b[0], b[1], b[2] - b[0], b[3] - b[1])]]
 
-blok = '// KIRP-BAS (araclar/kirp_tablo.py üretir)\nvar KIRP = ' + json.dumps(tablo, separators=(',', ':')) + ';\n// KIRP-SON'
+blok = '// KIRP-BAS (araclar/kirp_tablo.py üretir)\nvar KIRP = ' + json.dumps(tablo, separators=(',', ':'), sort_keys=True) + ';\n// KIRP-SON'
 s2 = re.sub(r'// KIRP-BAS.*?// KIRP-SON', lambda m: blok, s, flags=re.S)
 open('kaynak/oyun.js', 'w', encoding='utf-8', newline='').write(s2)
 print(len(tablo), 'sayfa |', round(once), 'MB ->', round(sonra), 'MB | tablo', len(blok) // 1024, 'KB')
