@@ -132,6 +132,27 @@ function Kurdele(sc, x, y, gorsel, metin, rol, o = {}) {
   if (yazi.width > enCok) yazi.setScale(enCok / yazi.width);
   return { gorsel: im, yazi };
 }
+// N164: pencere gölgesi. assets/ui/panel_golge.webp (araclar/paket11a_isle.py: 627x627, alfa = gölge, 9 dilim); ışık sol üstten, gölge sağ-alta.
+// Dilim çizgileri kenar profilinin sabit olduğu aralıkta (köşeler tek parça, kenar/orta uzar): her pencere boyunda dikişsiz.
+// ic: panel kenarının (gölgenin %50 noktası) görselin dış kenarından uzaklığı [sol, sağ, üst, alt] (görsel pikseli); k: oyun birimi / görsel pikseli.
+// Gölge bir kutu ölçüsü değildir: getBounds'a katılmaz (pencere sığdırma / tam ekran denetimi bozulmaz).
+const PANEL_GOLGE = { sol: 225, sag: 202, ust: 260, alt: 262, ic: [104.5, 102.5, 185.5, 177], k: 0.26, dx: 3, dy: 6 };
+function panelGolge(e, t, s) {
+  if (!M("panel_golge") || !e.textures.exists("panel_golge")) return null;
+  let g = PANEL_GOLGE,
+    k = g.k,
+    sol = g.ic[0] * k,
+    sag = g.ic[1] * k,
+    ust = g.ic[2] * k,
+    alt = g.ic[3] * k,
+    W = t + sol + sag,
+    H = s + ust + alt,
+    n = e.add.nineslice(0, 0, "panel_golge", void 0, W / k, H / k, g.sol, g.sag, g.ust, g.alt);
+  n.setScale(k).setPosition((sag - sol) / 2 + g.dx, (alt - ust) / 2 + g.dy);
+  n.getBounds = void 0;
+  n.golge = !0;
+  return n;
+}
 // pencere: panel çerçevesi + (varsa) başlık kurdelesi
 function Panel(e, t, s, a, i, r) {
   let n = e.add.container(t, s),
@@ -156,8 +177,7 @@ function bildirim(e, x, y, yazi, gen = 1000) {
     W = t.width + 130,
     H = t.height + 70;
   if (M("panel_kucuk")) {
-    let g = e.add.graphics();
-    (g.fillStyle(0, 0.45), g.fillRoundedRect(-W / 2 + 6, -H / 2 + 8, W, H, 14), c.add([g, us(e, W, H)]));
+    c.add(us(e, W, H));
   } else {
     let g = e.add.graphics();
     (g.fillStyle(1840142, 0.92), g.fillRoundedRect(-W / 2, -H / 2, W, H, 16), c.add(g));
