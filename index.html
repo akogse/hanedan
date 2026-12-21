@@ -17873,11 +17873,11 @@ class _s extends Phaser.Scene {
         (fr.setY(GY - (0.509 - 0.5) * fr.displayHeight), t.add(fr));
       }
       let dalgaY = this.add
-          .text(PX - GW / 2 + 30, GY - GH / 2 + 36, G(e.sonsuz ? m("map.endlessWaves", { n: P().sonsuzRekor ?? 0 }) : m("map.waves", { n: e.waves?.length ?? ya(e.id) })), { ...rolStil("baslik_altin") })
+          .text(PX - GW / 2 + 30, GY + GH / 2 - 62, G(e.sonsuz ? m("map.endlessWaves", { n: P().sonsuzRekor ?? 0 }) : m("map.waves", { n: e.waves?.length ?? ya(e.id) })), { ...rolStil("baslik_altin") })
           .setOrigin(0, 0.5)
           .setLetterSpacing(3)
           .setShadow(0, 2, "#000", 5, !1, !0);
-      sigdir(dalgaY, GW * 0.46); // zorluk madalyonlarının altında kalmaz
+      sigdir(dalgaY, GW * 0.8); // resmin alt bölümünde: üstteki zorluk madalyonlarına değmez
       {
         let hp = this.add.graphics();
         (hp.fillStyle(0, 0.62), hp.fillRoundedRect(dalgaY.x - 14, dalgaY.y - 22, dalgaY.displayWidth + 28, 44, 22), hp.lineStyle(1.5, 13081150, 0.7), hp.strokeRoundedRect(dalgaY.x - 14, dalgaY.y - 22, dalgaY.displayWidth + 28, 44, 22), t.add([hp, dalgaY]));
@@ -17971,7 +17971,7 @@ class _s extends Phaser.Scene {
           mk.removeAll(!0);
           let rz = P().rozetler?.[e.id] ?? {};
           modlar.forEach((md, i) => {
-            let x = PX + GW / 2 - 24 - (2 - i) * 66,
+            let x = PX + GW / 2 - 62 - (2 - i) * 122,
               y = GY - GH / 2 + 46,
               sec = this.secMod === md,
               kilit = md !== "normal" && !acikMod;
@@ -17995,7 +17995,7 @@ class _s extends Phaser.Scene {
               let lv = this.add.graphics();
               (lv.fillStyle(0, 0.62), lv.fillRoundedRect(et.x - et.displayWidth / 2 - 16, et.y - 19, et.displayWidth + 32, 38, 19), lv.lineStyle(1.5, 13081150, 0.7), lv.strokeRoundedRect(et.x - et.displayWidth / 2 - 16, et.y - 19, et.displayWidth + 32, 38, 19), mk.add([lv, et]));
             }
-            let zn = this.add.zone(x, y + 10, 66, 120).setInteractive({ useHandCursor: !0 });
+            let zn = this.add.zone(x, y + 10, 122, 124).setInteractive({ useHandCursor: !0 });
             (zn.on("pointerup", () => {
               if (kilit) return this.toast(m("mode.locked"));
               ((this.secMod = md), V("ui_tik"), modCiz(), md === "demir" && this.tkSec?.includes("sur") && this.tkSec.splice(this.tkSec.indexOf("sur"), 1), this.tkYenile?.());

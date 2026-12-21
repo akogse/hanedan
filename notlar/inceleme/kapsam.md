@@ -2,7 +2,7 @@
 
 G kalite geçidi 932x430 TR/EN · B geçit başka en-boylarda (sayı = kaç boy) · E ek denetim (giriş, durum, ses, platform) · K kare izci · D sürekli izleme · P kare izci (her durumda: kare süresi ve ışınlanma) · A akış kare izci (açılış, savaş, harita) · H kare hızı. "!" bulgu var, "—" denetlenmedi.
 T11 gerçek cihaz, T14–T22: ekran bazında otomatik denetim yok (aşağıdaki durum satırlarına bakın).
-Dolu hücre: 590 / 1128 (%52). Bulgulu hücre: 4.
+Dolu hücre: 583 / 1128 (%52). Bulgulu hücre: 0.
 
 | ekran/durum | T1 | T2 | T3 | T4 | T5 | T6 | T7 | T8 | T9 | T10 | T11 | T12 | T13 | T14 | T15 | T16 | T17 | T18 | T19 | T20 | T21 | T22 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -20,10 +20,10 @@ Dolu hücre: 590 / 1128 (%52). Bulgulu hücre: 4.
 | etkinlik_talim | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
 | ayarlar | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
 | tac_agaci | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| brifing_1 | G | G | KP | E! | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| brifing_5 | G | G | P | E! | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| brifing_16 | G | G | P | E! | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
-| brifing_32 | G | G | P | E! | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
+| brifing_1 | G | G | K | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
+| brifing_5 | G | G | — | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
+| brifing_16 | G | G | — | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
+| brifing_32 | G | G | — | E | E | E | G | — | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
 | vakayiname | G | G | KP | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
 | detay_aldric | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
 | detay_sarya | G | G | P | E | E | E | G | P | E | G | — | — | B4 | — | — | — | — | — | — | — | — | — |
