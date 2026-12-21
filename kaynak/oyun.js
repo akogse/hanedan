@@ -17867,8 +17867,13 @@ class _s extends Phaser.Scene {
           .setShadow(0, 2, "#000", 5, !1, !0);
       sigdir(dalgaY, GW * 0.8); // resmin alt bölümünde: üstteki zorluk madalyonlarına değmez
       {
+        if (M("z_fiyat_plakasi")) {
+          let pw = dalgaY.displayWidth + 56;
+          t.add([this.add.nineslice(dalgaY.x - 28 + pw / 2, dalgaY.y, "z_fiyat_plakasi", void 0, pw, 58, 40, 40, 28, 28), dalgaY]);
+        } else {
         let hp = this.add.graphics();
         (hp.fillStyle(0, 0.62), hp.fillRoundedRect(dalgaY.x - 14, dalgaY.y - 22, dalgaY.displayWidth + 28, 44, 22), hp.lineStyle(1.5, 13081150, 0.7), hp.strokeRoundedRect(dalgaY.x - 14, dalgaY.y - 22, dalgaY.displayWidth + 28, 44, 22), t.add([hp, dalgaY]));
+        }
       }
       let a = P().bestStars[e.id] ?? 0,
         YW = GW,
@@ -18561,7 +18566,7 @@ class _s extends Phaser.Scene {
                 (wt(st, 40), q >= y && st.setAlpha(0.6), k.add(st));
               }
               let pk = agacPuan(s);
-              if (pk > 0) (k.add(this.add.circle(-KW / 2 + 42, -KH / 2 + 120, 26, 1320026).setStrokeStyle(3, 14200904)), k.add(this.add.text(-KW / 2 + 42, -KH / 2 + 120, "+" + pk, { ...z(28, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5)));
+              if (pk > 0) (k.add(M("brf_seviye_rozeti") ? this.add.image(-KW / 2 + 42, -KH / 2 + 120, "brf_seviye_rozeti").setDisplaySize(56, 66) : this.add.circle(-KW / 2 + 42, -KH / 2 + 120, 26, 1320026).setStrokeStyle(3, 14200904)), k.add(this.add.text(-KW / 2 + 42, -KH / 2 + 120, "+" + pk, { ...z(28, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5)));
             }
             if (kil) {
               // henüz saflara katılmadı: kemer kararır, ortada kilit; düğme yerine katılacağı bölüm
@@ -18866,9 +18871,12 @@ class _s extends Phaser.Scene {
               madalyon(x, y, 54, "emanet_" + k, !0);
               ic.add(kutu(this.add.text(x, y + 72, m("relic." + k), { ...z(24, "#f4dc90", "800"), align: "center", lineSpacing: -4 }).setOrigin(0.5, 0), 158, 62, 21));
             } else if (acik) {
+              if (M("run_yuvasi")) ic.add(wt(C(this, x, y, "run_yuvasi", 1), 124));
+              else {
               let g = this.add.graphics();
               (g.lineStyle(3, 14200904, 0.6), g.strokeCircle(x, y, 54), g.fillStyle(0, 0.35), g.fillCircle(x, y, 52), ic.add(g));
               ic.add(this.add.text(x, y - 4, "+", { fontFamily: D, fontSize: "56px", color: "#c9a24a" }).setOrigin(0.5).setAlpha(0.7));
+              }
               ic.add(this.add.text(x, y + 72, m("glory.slotEmpty"), { ...z(28, "#b9b29e", "800"), align: "center" }).setOrigin(0.5, 0));
             } else {
               if (M("emanet_yuva_kilitli")) ic.add(wt(C(this, x, y, "emanet_yuva_kilitli", 1), 112).setAlpha(0.85));
@@ -26043,11 +26051,9 @@ class Os extends Phaser.Scene {
     let a = Ne(P().heroXp[e.def.id] ?? 0),
       i = this.add.container(t + 58 * HK, s + 58 * HK);
     // seviye rozeti: kahraman çerçevesiyle aynı dil (altın halka, kraliyet mavisi, altın rakam)
-    (i.add(this.add.circle(1, 3, 29, 0, 0.55)),
-      i.add(this.add.circle(0, 0, 28, 15253610)),
-      i.add(this.add.circle(0, 0, 25, 9069604)),
-      i.add(this.add.circle(0, 0, 22, 1321579)),
-      i.add(this.add.circle(-6, -8, 9, 16777215, 0.08)),
+    (M("brf_seviye_rozeti")
+      ? i.add(this.add.image(0, 0, "brf_seviye_rozeti").setDisplaySize(58, 68))
+      : (i.add(this.add.circle(0, 0, 28, 15253610)), i.add(this.add.circle(0, 0, 22, 1321579))),
       i.add(this.add.text(0, 1, String(a), { ...rolStil("deger_altin"), stroke: "#120c04", strokeThickness: 4 }).setOrigin(0.5)),
       (this.heroDead = this.add.text(t, s, "", Z(44)).setOrigin(0.5).setVisible(!1)),
       // portreden haritaya sürükle-bırak: kahraman bırakılan yere gider (kahramanın kendisini bulup tutmak gerekmez)
@@ -26189,7 +26195,8 @@ class Os extends Phaser.Scene {
       let mk = this.make.graphics({}, !1);
       (mk.fillStyle(16777215), mk.fillCircle(this.wavePreview.x + i, this.wavePreview.y, 37), r.setMask(mk.createGeometryMask()));
       this.wavePreview.add(r);
-      this.wavePreview.add(this.add.circle(i, 0, 40).setStrokeStyle(4, Te[s].boss ? 9318181 : 13081150));
+      if (M("brf_madalyon_dusman")) this.wavePreview.add(this.add.image(i, 0, "brf_madalyon_dusman").setDisplaySize(Te[s].boss ? 118 : 104, Te[s].boss ? 119 : 105));
+      else this.wavePreview.add(this.add.circle(i, 0, 40).setStrokeStyle(4, Te[s].boss ? 9318181 : 13081150));
     });
   }
   bindEvents() {
