@@ -119,3 +119,7 @@ Başlangıçta kontrol sütunu boş olan (yalnız göz ya da cihaz bırakılmı�
 - H5 altyazı okuma hızı: ses süresi ölçümü ister, A4 ses geçişinde yazılacak (bugün YAZILMADI).
 - B13.1 dokunma hedefi ≥44 pt ölçümü: oyun içi etkileşimli nesne alanları çalışma anında ölçülür; gerçek cihaz ölçeğiyle doğrulanır (bugün otomatik YAZILMADI; `bekleyen` listesinde değil, aday: tarayıcı kontrolü).
 - Geçide bağlı olmayan betikler (`hz_denetimi.py`, `cevrimdisi_denetimi.py`, `kesinti_denetimi.py`, `kayit_denetimi.py`, `ekonomi_denetimi.py`, `cokdokunus_denetimi.py`, `akis_perf.py`): var ve çalışır, ama geçit/gerileme çalışırken çalışmaz; sonraki aşamada geçide bağlanır.
+
+## Birleşik baz çizgisi (n117-yazi ile birleşme sonrası, tr/en 932x430)
+
+A0 ilk sayılarından farklar (tavan yükseltme değil; birleşen kolların getirdiği/giderdiği gerçek farklar): `dugme_cerceve` 24 → 9 (düzelten kollar), `kucuk` tr 5 → 6, en 6 → 8 (yeni: Emanet "Bölümü/Win" 34–35 px, Haber "HERALD ... 3 left" 38–39 px), yeni sınıf `zemin_yok` (N166, brifing_5/16/32 her dilde 3). `zemin_yok` tavanı 0 bırakıldı: bu 3 ekran yanlış kırmızı olabilir (arayüz kolu inceliyor), tavan olarak YAZILMADI; gerçek hâl belli olana dek geçit tam koşuda bu 3 bulguyla kırmızıdır. Bekleyen listeden `a1_*` tabloları ve `a2_paket11_listesi` çıktı (birleşen kollar yazdı), bekleyen 22 → 15.

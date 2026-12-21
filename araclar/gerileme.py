@@ -1220,7 +1220,7 @@ def _():
     out = []
     try: kg = importlib.import_module('kalite_gecidi')
     except Exception as e: return [f'kalite_gecidi içe alınamadı: {type(e).__name__}: {e}']
-    gec = os.path.join(tempfile.mkdtemp(), 'm.json'); kg.MANDAL = gec; sus = io.StringIO(); os.environ.pop('MANDAL_KUR', None)  # kurulum kipi sentetik sınamayı bozmasın
+    gec = os.path.join(tempfile.mkdtemp(), 'm.json'); kg.MANDAL = gec; sus = io.StringIO(); kur_ort = os.environ.pop('MANDAL_KUR', None)  # kurulum kipi sentetik sınamayı bozmasın (sonda geri konur)
     json.dump({'x_1x1': {'tasma': 3, 'kucuk': 2}}, open(gec, 'w'))
     k = kg.mandal_degerlendir({'x_1x1': {'tasma': 4, 'kucuk': 2}}, True)
     if k != [('x_1x1', 'tasma', 4, 3)]: out.append(f'tavan aşımı kırmızı vermedi: {k}')
@@ -1242,6 +1242,7 @@ def _():
     if bulunan != ['plakasiz_sayi']: out.append(f'plakasız sayı yakalanmadı: {bulunan}')
     bulunan.clear(); kg.plakasiz_sayi({'W': 900, 'H': 430, 'ust': [kutu('z_fiyat_plakasi', 280, 90, 80, 50), kutu('', 300, 100, 30, 30, '12')]}, ekle)
     if bulunan: out.append(f'plakalı sayı yanlış yakalandı: {bulunan}')
+    if kur_ort is not None: os.environ['MANDAL_KUR'] = kur_ort
     return out
 
 @kontrol('anayasa_kapsam_dolu', 'ANAYASA §0.3: her madde kapsam tablosunda; kontrol sütunu boş değil, adı geçen kontrol/dosya gerçekten var')
