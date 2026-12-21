@@ -101,6 +101,5 @@ Dolu hücre: 688 / 1226 (%56). Bulgulu hücre: 1.
 | T25 oyun mantığı | 7 bölüm (1,3,5,9,16,24,32) 3x hızda gerçekten oynandı: altın/can sonlu ve sınırda, düşman konumu sonlu, oyun bitiyor ve endSequence tam 1 kez (araclar/oyun_mantigi.py). Bulunan hata: kale tehlike sesi hiç çalmıyordu (tanımsız maxCastleHp), düzeltildi |
 | T26 metin–mantık | KISMEN: takviye sayıları (+150 altın, +5 can), mağaza paket içerikleri ve bonus yüzdeleri (TL ve USD) kodla tutuyor. Kule/kahraman yetenek metinleri ölçülmedi |
 | T27 ses–görüntü | denetlenmedi (kulakla dinleme yok) |
-| T28 animasyon | denetlenmedi |
 | T29 hukuk/lisans | ses lisansı kaydı notlar/ticari_sesler.txt; yazı tipi, marka adı, gizlilik metni uyumu denetlenmedi |
 | T30 yayın sonrası | T30-1 hata raporlama UYGULANDI, DSN BEKLİYOR (JS hataları: Sentry zarfı, kişisel veri yok, çevrimdışı kuyruk; yerel sahte alıcıyla doğrulandı: araclar/rapor_denetimi.py; yerel çökme için @sentry/capacitor eklenmedi, aşağıya bak). T30-2 kayıt aynası (Preferences) UYGULANDI, iCloud/Android yedek geri yüklemesi CİHAZDA DOĞRULANACAK (notlar/inceleme/T30_yedek.md) |
