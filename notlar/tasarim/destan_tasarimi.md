@@ -1,0 +1,50 @@
+# DESTAN TASARIMI — Hanedan Kuşatması'nı oynanabilir ve unutulmaz kılmak
+(inceleyen + kullanıcı fikirleri, oyun tasarımı düşünürlerinden sentez — 21 Ara)
+
+## 0. Dayandığımız düşünceler (kısa)
+- Sid Meier: "Oyun, ilginç seçimler dizisidir." → Her ferman, her intikam düşmanı oyuncuya YENİ bir karar sorusu sormalı, sadece sayıları büyütmemeli.
+- Raph Koster (Theory of Fun): eğlence = örüntüyü öğrenmek; örüntü bitince sıkılma gelir. → Aynı haritayı farklı kuralla oynatmak (fermanlar) yeni örüntü verir, yeni sanat gerektirmez.
+- Jesse Schell'in "deneyim" merceği: önce oyuncunun ne HİSSETMESİNİ istediğimizi yaz, sonra mekaniği seç. Hedef his: "Benim hanedanım, benim düşmanım, benim destanım."
+- Hades (Supergiant): hikâye TEKRARLA açılır, kimse zorla dinlemez; ölmek/tekrar oynamak ödüllendirilir.
+- Shadow of Mordor: kişisel düşman en güçlü hafıza yaratır. DİKKAT: Warner Bros'un 'Nemesis' sistemi ABD'de patentli (2021). Biz prosedürel düşman hiyerarşisi KURMUYORUZ; elle yazılmış, sınırlı sayıda 'yemin eden düşman' anlatısı yapıyoruz. Yayından önce bu kısmı bir hukukçuya gösterelim (inceleyen hukukçu değil).
+- Kingdom Rush: mobil TD'de zirve; kahramanların kişiliği tek cümlelik replikle verilir, savaş hiç durmaz.
+- Darkest Dungeon: anlatıcının sesi, sıradan anı destana çevirir. → Vakayiname bizim anlatıcımız.
+- Celeste / Hades 'God Mode': zorluk ve hikâye yoğunluğunu oyuncu seçer, yargılanmaz.
+- Film hafızası (kullanıcının fikri): Helm's Deep "şafağa kadar dayan", 300 "dar geçit", Game of Thrones "Uzun Gece", Gladyatör "intikam yemini". Oyuncu bu duyguları zaten taşıyor; biz tetikliyoruz.
+
+## 1. İki yol, tek oyun (hikâye sever / oyun sever)
+İlk açılışta tek soru, parşömen üzerinde: "Destanı mı yaşamak istersin, yoksa yalnızca savaşı mı?"
+- DESTAN: kamp ateşi sohbetleri, vakayiname cümleleri uzun, düşman yeminleri sahnelenir.
+- SAVAŞ: aynı içerik kısa; sahneler tek dokunuşla geçer, vakayiname tek satır. Hiçbir oynanış ödülü kaçırılmaz.
+Ayarlardan her an değişir. Kural: hikâye SAVAŞIN İÇİNE girmez (en fazla 1 replik balonu), ETRAFINDA yaşar.
+
+## 2. Vakayiname (zaten tasarlandı: vakayiname.md) — omurga
+Aşağıdaki her sistem sonucunu vakayinameye yazar. Oyuncunun kendi tarihi = geri dönme sebebi.
+
+## 3. Yemin Eden Düşman (geri dönen düşman)
+- Her bölgede 1 'yeminli' (ör. goblin şefi Grask): oyuncu onu boss savaşında öldürmez de kaçırırsa (can %10 altında kaçış sahnesi) ileride geri döner.
+- Döndüğünde iz taşır: senin kulenin bıraktığı yanık, okun izi (önceden çizilmiş 2-3 yara varyantı — kod çizimi değil, görsel).
+- Seni hatırlar: "Kartal kulelerin gözümü aldı, Hanedan. Bu kez gökyüzüne kalkan getirdim." → ve GERÇEKTEN o kuleye karşı direnç getirir (Meier: yeni seçim sorusu).
+- Sonunda yenilince vakayinamede tam sayfa: "Grask'ın yemini, Kuzey Kapısı'nda bozuldu."
+- Sınırlı ve elle yazılmış: bölge başına 1 düşman, 2-3 dönüş, sabit replik havuzu.
+
+## 4. Fermanlar (tekrar oynanabilirlik, yeni harita çizmeden)
+Bitmiş her bölümün 'Fermanlar' sekmesi: aynı harita, tek kural değişikliği, ayrı mühür.
+Örnekler: Kızıl Ay (düşman hızlı, altın 2x) · Kahramansız Gece · Yarı Menzil · Tek Kule Türü · Sis (yol görünmez) · Şafağa Kadar Dayan.
+Her ferman bir film/efsane duygusunu çağırır; adı onu söyler.
+
+## 5. Şafağa Kadar Dayan (Helm's Deep anı)
+Özel bölümler: sayaç yok, gökyüzü gece→şafak aydınlanır (arka plan görselinin 4-5 aşaması — asset), son dalgada atlı takviye sahneye girer.
+Müzik şafakla birlikte açılır. Tek seferlik, unutulmaz an; her bölgenin finalinde 1 tane.
+
+## 6. Kamp Ateşi (hikâye sevenin evi)
+Bölümler arası isteğe bağlı ekran: kahramanlar ateş başında. Son savaşa göre değişen 2-3 replik
+(Sarya son savaşta parladıysa övülür, kale kıl payı kurtulduysa Thorgar homurdanır). Hades'teki gibi tekrar oynadıkça yeni sohbet açılır.
+Mevcut TTS hattıyla seslendirilir (ElevenLabs, kahraman sesleri hazır).
+
+## 7. Öncelik ve sıra (inceleyenin önerisi)
+1) Vakayiname (omurga, kodu Kol D'de başladı) 2) Fermanlar (en ucuz, en çok tekrar oynanış) 3) Yemin Eden Düşman 4) Şafak bölümleri 5) Kamp Ateşi 6) İlk açılış sorusu (Kamp Ateşi gelince anlamlı).
+Kapalı test verisi (Kol C analitiği) hangi sistemin ne kadar işe yaradığını gösterecek; sırayı veriye göre güncelleriz.
+
+## 8. Görsel / ses ihtiyacı (paket olarak istenecek, kod çizimi yok)
+Yeminli düşman yara varyantları + kaçış pozları, ferman mühürleri (6), şafak gökyüzü aşamaları, takviye süvari animasyonu, kamp ateşi sahnesi (arka plan + kahraman oturuş pozları), ilk açılış parşömeni. Sesler: şafak müziği, kamp ateşi ambiyansı, yeminli düşman replikleri (TTS).
