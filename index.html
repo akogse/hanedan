@@ -25772,7 +25772,8 @@ class Rs extends Phaser.Scene {
       E = Phaser.Math.Easing.Sine;
     ((this.tweens.timeScale = 0.3), c.zoomTo(z0 * 1.07, 500, E.Out), c.pan(e.x, e.y - 40, 500, E.Out));
     setTimeout(() => {
-      if (!this.scene.isActive()) return;
+      // sahne bu arada yeniden başladıysa c yok edilmiş eski kameradır (pan: null._bounds.x hatası)
+      if (!this.scene.isActive() || this.cameras.main !== c) return;
       // geri yaklaşırken kamera da eski merkezine döner (sonuç ekranının arkasında harita kaymış kalmasın)
       ((this.tweens.timeScale = t0), c.zoomTo(z0, 400, E.InOut, !0), c.pan(mx, my, 400, E.InOut, !0));
     }, 1100);

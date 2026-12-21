@@ -44,3 +44,47 @@ Reklam bütçesi ancak LTV / CPI > 1,3 iken. LTV30 alt sınırdır; küçük ör
 - `gelir.yerli = false` (web demosu) özetleri panele verilmez. TestFlight satın almaları gerçek para değildir: kapalı test ARPDAU/LTV'si gelir sayılmaz.
 - Yeniden kurulumda geri yüklenen kalıcı ürünler yeni satın alma gibi sayılabilir.
 - Abonelik yenilemesi yalnız mağaza işlemi uygulamaya iletirse sayılır; kesin rakam mağaza raporundadır.
+
+## Bot ile 32 bölüm (N148-2)
+`python -u araclar/bot32.py` · kale canı gerçek; son direniş, reklam, elmaslı canlanma, kozmetik yok.
+
+- **Botun kullandıkları:** iki kahraman büyüsü, kahraman yönlendirme (pasif kendiliğinden), taç ağacı, yetenek ağacı, kahraman yıldızı, rün, emanet, ganimet, kule ustalığı, yer bonusu, kazanılan hazine/elmasla takviye, kışla, maden, kartal, dal (14. bölümden), füzyon (17. bölümden), erken dalga, inşa süresi.
+- **İlerleme varsayımı:** önceki her bölüm bir kez 3 yıldızla geçilmiş; başarım, meydan, rozet, etkinlik ödülü yok. 1–2 yıldızla ilerleyen ya da büyü/kahraman kullanmayan oyuncu bu tabloda ölçülmedi.
+- **Sonuç:** 32/32 ilk stratejide geçildi; zorluk değiştirilmedi.
+- **32. bölüm, diğer stratejiler:** eski koşuda (adım sınırı 2000 sn iken) Aldric/alan 10/16 ve Thorgar/kışla 7/16 dalgada kale yıkıldı; Velmora ve Sarya 14/16'da süre sınırına takıldı (sınır bot hatasıydı, 6000 sn yapıldı). Yani 32. bölüm strateji seçimine duyarlı.
+- **Süre:** 1x hızda savaş saniyesi; 26–32. bölümler 22–43 dk.
+
+| bölüm | deneme | kale | dalga | süre (sn) | kahraman (sv/yıldız) | büyü |
+|---|---|---|---|---|---|---|
+| 1 | 1 geçti | 20/20 | 3/3 | 50 | velmora (1/1) | 0 |
+| 2 | 1 geçti | 22/22 | 3/3 | 46 | velmora (2/1) | 0 |
+| 3 | 1 geçti | 22/22 | 4/4 | 82 | velmora (3/1) | 0 |
+| 4 | 1 geçti | 22/22 | 5/5 | 136 | velmora (4/1) | 0 |
+| 5 | 1 geçti | 27/27 | 5/5 | 107 | velmora (6/1) | 4 |
+| 6 | 1 geçti | 28/28 | 6/6 | 172 | velmora (7/1) | 5 |
+| 7 | 1 geçti | 28/28 | 6/6 | 454 | velmora (8/1) | 16 |
+| 8 | 1 geçti | 28/28 | 7/7 | 533 | velmora (10/1) | 18 |
+| 9 | 1 geçti | 29/29 | 7/7 | 418 | velmora (12/1) | 18 |
+| 10 | 1 geçti | 29/29 | 8/8 | 824 | velmora (13/1) | 24 |
+| 11 | 1 geçti | 29/29 | 8/8 | 616 | velmora (14/1) | 47 |
+| 12 | 1 geçti | 29/29 | 9/9 | 710 | velmora (14/2) | 50 |
+| 13 | 1 geçti | 30/30 | 9/9 | 533 | velmora (15/2) | 40 |
+| 14 | 1 geçti | 30/30 | 10/10 | 1192 | velmora (16/2) | 79 |
+| 15 | 1 geçti | 33/33 | 10/10 | 875 | velmora (16/2) | 66 |
+| 16 | 1 geçti | 33/33 | 11/11 | 1205 | velmora (17/2) | 74 |
+| 17 | 1 geçti | 28/28 | 9/9 | 1014 | velmora (17/2) | 76 |
+| 18 | 1 geçti | 28/28 | 9/9 | 515 | velmora (18/2) | 37 |
+| 19 | 1 geçti | 28/28 | 10/10 | 1050 | velmora (18/2) | 83 |
+| 20 | 1 geçti | 26/28 | 10/10 | 1005 | velmora (18/2) | 74 |
+| 21 | 1 geçti | 30/30 | 10/10 | 668 | velmora (19/2) | 46 |
+| 22 | 1 geçti | 30/30 | 11/11 | 1303 | velmora (19/2) | 84 |
+| 23 | 1 geçti | 30/30 | 11/11 | 1174 | velmora (19/3) | 95 |
+| 24 | 1 geçti | 30/30 | 12/12 | 1474 | velmora (20/3) | 105 |
+| 25 | 1 geçti | 32/32 | 12/12 | 747 | velmora (20/3) | 61 |
+| 26 | 1 geçti | 32/32 | 13/13 | 1677 | velmora (20/3) | 97 |
+| 27 | 1 geçti | 32/32 | 13/13 | 1745 | velmora (20/3) | 146 |
+| 28 | 1 geçti | 32/32 | 14/14 | 1846 | velmora (20/3) | 118 |
+| 29 | 1 geçti | 34/34 | 14/14 | 2075 | velmora (20/3) | 81 |
+| 30 | 1 geçti | 34/34 | 15/15 | 2243 | velmora (20/3) | 164 |
+| 31 | 1 geçti | 37/37 | 15/15 | 1318 | velmora (20/3) | 92 |
+| 32 | 1 geçti | 37/37 | 16/16 | 2579 | velmora (20/3) | 175 |
