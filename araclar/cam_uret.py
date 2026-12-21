@@ -26,6 +26,12 @@ DILIM = {'dg_ana': 250, 'dg_ikincil': 250, 'dg_tehlike': 250, 'dg_pasif': 250, '
          'z_fiyat_plakasi': 40, 'panel_kucuk': 220}
 # yuvarlaklar ekranda ~100-200 px: 512'ye indirilir (KTX2 yerine webp açılınca bellek artmasın)
 BOY_SINIRI = {'dugme_yuvarlak': 512, 'dugme_kapat': 512}
+# N124: görselin oyun birimi başına doku pikseli. Kenar ışığı ve parlama EKRAN boyuna göre çizilir;
+# doku küçültülerek gösterilse de incelip kaybolmaz.
+PPU = {'dg_ana': 2.8, 'dg_ikincil': 2.8, 'dg_tehlike': 2.8, 'dg_pasif': 2.8, 'dugme_ana': 2.8, 'dugme_ikincil': 3.0, 'dugme_tehlike': 3.0,
+       'brf_dugme_savas': 2.7, 'dugme_yuvarlak': 8.0, 'ui_dugme_yuvarlak': 2.4, 'dugme_kapat': 9.0, 'hud_kaynak_plakasi': 3.0,
+       'paket_karti': 1.8, 'paket_karti_populer': 1.8, 'z_odul_karti': 1.5, 'kh_kart': 1.4, 'panel_kucuk': 2.0,
+       'menu_ad_plakasi': 1.4, 'kimlik_metin_plakasi': 1.3, 'ipucu_balonu': 2.0, 'yuk_ipucu_panel': 1.4}
 ASIL = os.path.join(KOK, 'araclar', 'kaynak_gorsel', 'plaka')
 CAM = os.path.join(KOK, 'araclar', 'kaynak_gorsel', 'cam_bombeli_seffaf.png')
 
@@ -96,7 +102,8 @@ def cam_katmani(ad, m):
     h, w = m.shape
     ys, xs = np.nonzero(m)
     ph = ys.max() - ys.min() + 1
-    k = max(0.2, min(ph / cam.shape[0], 0.5 if DUGME[ad][1] != 'p' else 0.3))  # ince şeritte de kenar ışığı görünür
+    k = PPU.get(ad, 1.1) * (0.62 if DUGME[ad][1] != 'p' else 0.45)
+    k = max(0.2, min(k, ph / 70))  # kenar, plakanın yarısını geçmesin
     dolgu = np.pad(m, 1)
     d, (iy, ix) = nd.distance_transform_edt(dolgu, return_indices=True)
     yy, xx = np.mgrid[0:h + 2, 0:w + 2]
@@ -113,13 +120,14 @@ def cam_katmani(ad, m):
         for c in range(4):
             profil[..., c] += agirlik * np.interp(t, np.arange(48), p[:, c])
     profil *= np.clip((40 - t) / 8, 0, 1)[..., None]
+    profil = np.clip(profil * 1.35, 0, 1)
     profil[~m] = 0
     # sol üst parlama: sabit boy, köşe diliminde; kenar çizgisinden içeride
     x0, y0 = xs.min(), ys.min()
     par = np.asarray(Image.open(CAM).convert('RGBA').crop((30, 14, 340, 80))).astype(float) / 255
-    gen = 310 * k
+    gen = min(310 * k, (xs.max() - xs.min()) * 0.45)
     if ad in DILIM: gen = min(gen, max(8, DILIM[ad] - x0 - 2))
-    gw, gh = max(2, int(gen)), max(2, int(66 * min(k, gen / 310)))
+    gw, gh = max(2, int(gen)), max(2, int(min(66 * k, ph * 0.3, gen * 0.3)))
     par = np.asarray(Image.fromarray((par * 255).astype(np.uint8)).resize((gw, gh), Image.LANCZOS)).astype(float) / 255
     par[..., :3] *= par[..., 3:]
     kat = np.zeros((h, w, 4))

@@ -19032,7 +19032,7 @@ class _s extends Phaser.Scene {
         },
         basarimCiz = () => {
           let say = BASARIM.filter(([k]) => basarimVar(k)).length;
-          ic.add(this.add.text(0, -PH / 2 + 150, m("glory.featCount", { a: say, b: BASARIM.length }), { ...rolStil("bolum_basligi") }).setOrigin(0.5).setLetterSpacing(2));
+          ic.add(this.add.text(0, -PH / 2 + 150, m("glory.featCount", { a: say, b: BASARIM.length }) + (BASARIM.length > 6 ? "  ·  " + (Math.min(this.basSayfa ?? 0, Math.ceil(BASARIM.length / 6) - 1) + 1) + "/" + Math.ceil(BASARIM.length / 6) : ""), { ...rolStil("bolum_basligi") }).setOrigin(0.5).setLetterSpacing(2));
           // 3×3 yatay kart (N105: yazılar okunur boyda): solda madalyon, sağda başlık, açıklama ve ilerleme (dar sütunlarda yazılar çubuklara biniyordu)
           // 9'dan fazlası sayfalara bölünür; kartlar ve yazılar küçülmez
           let SF = 6,
@@ -19045,7 +19045,7 @@ class _s extends Phaser.Scene {
               let b = F(this, dx, PH / 2 - 52, 92, 70, "", () => ((this.basSayfa = yeni), ciz("basarim")), "stone", { size: 40, icon: "ikon_oynat", cevir: yon < 0 });
               ic.add(b);
             };
-            (ok(-130, -1), ok(130, 1), ic.add(this.add.text(0, PH / 2 - 64, sf + 1 + " / " + sfSay, z(30, "#e9e1cc", "800")).setOrigin(0.5)));
+            (ok(-130, -1), ok(130, 1));
           }
           BASARIM.slice(sf * SF, sf * SF + SF).forEach(([k, f, ilerle], i) => {
             // madalyon ile yazı arasında nefes payı; son sıra çerçeveye değmez
@@ -19484,7 +19484,7 @@ class _s extends Phaser.Scene {
         BY = -250,
         bar = this.add.graphics(),
         ipucu = this.add.text(0, BY - 70, m("etk.ors.ipucu"), { ...z(32, "#f2e6c8", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5),
-        say = this.add.text(0, PH / 2 - 70, "", { ...z(34, "#ffd27a", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5);
+        say = this.add.text(0, PH / 2 - 98, "", { ...z(34, "#ffd27a", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5);
       t.add([bar, ipucu, say]);
       let vurus = 0,
         puan = 0,
@@ -27395,7 +27395,7 @@ class Os extends Phaser.Scene {
         let ay = y0 + adim * 2 + B.dugmeY / 2 + 34,
           g = this.add.graphics();
         (g.lineStyle(1.5, B.cerceve, 0.45), g.lineBetween(-PW / 2 + 120, ay, PW / 2 - 120, ay), t.add(g));
-        t.add([sesAnahtari(this, -128, ay + 104, "music"), sesAnahtari(this, 128, ay + 104, "sfx")]);
+        t.add([sesAnahtari(this, -122, ay + 104, "music"), sesAnahtari(this, 108, ay + 104, "sfx")]); // sağdaki uzun etiket çerçeveye değmesin
         return [t];
       }));
   }
@@ -27781,7 +27781,7 @@ class Os extends Phaser.Scene {
         KWB = 150,
         bs = KUC(this.b.gunluk ? m(this.b.etk === "haftalik" ? "weekly.title" : this.b.etk === "akin" ? "akin.title" : "daily.title") : n.length ? m("end.rewards") : m("end.replayReward"));
       // başlık kartların hemen üstünde (kartın tacına binmez)
-      (bs.setPosition(CX, CY - ((NK0) => (NK0 > 3 ? 132 : KWB) * (4 / 3) / 2 + 30)(Math.min(r.length, 4))), bs.setX(Math.max(CX, -480 + bs.width / 2)), o.add(bs), bir.length || bs.setVisible(!1)); // uzun başlık çerçeveye değmez
+      (bs.setPosition(CX, CY - ((NK0) => (NK0 > 3 ? 132 : KWB) * (4 / 3) / 2 + 30)(Math.min(r.length, 4))), bs.setX(Math.max(CX, -448 + bs.width / 2)), o.add(bs), bir.length || bs.setVisible(!1)); // uzun başlık çerçeveye değmez
       let NK = Math.min(bir.length, 4),
         KA = NK > 3 ? 140 : 172;
       bir.slice(0, NK).forEach((g, k) => {
@@ -27955,7 +27955,7 @@ class Os extends Phaser.Scene {
     }
     let h = ce.find((f) => f.id === e.stageId + 1),
       u = e.victory && h?.playable,
-      BYB = PY0 + PH0 / 2 - 118;
+      BYB = PY0 + PH0 / 2 - 128;
     let hb = e.victory && hzToplam > 0,
       git = (fn) => () => (e.victory ? gecisReklami(this, fn) : fn());
     if (hb) {
