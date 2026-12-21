@@ -24,7 +24,7 @@ var Analitik = (() => {
         } catch {}
       },
     bos = () => ({ v: 1, oturum: 0, toplamSn: 0, oturumlar: [], bolum: {}, huni: {}, eski: !1, acik: null }),
-    gelirBos = () => ({ ilkGun: gunNo(), gunler: [], alim: {}, ilkAlimGunu: null, sonAlim: 0, odullu: {}, habercisiz: !1, yerli: !1 }),
+    gelirBos = () => ({ ilkGun: gunNo(), gunler: [], alim: {}, ilkAlimGunu: null, sonAlim: 0, odullu: {}, habercisiz: !1, yerli: !1, teklif: null, grup: null }),
     bugun = () => {
       const g = veri.gelir,
         n = gunNo() - g.ilkGun;
@@ -44,6 +44,9 @@ var Analitik = (() => {
       }
       g.sonAlim = son;
       g.habercisiz = !!k?.magaza?.reklamsiz;
+      // N142 ana bağlı teklif: gösterildi mi, süresi içinde alındı mı; A/B grubu
+      if (k?.teklif) g.teklif = { goster: !!k.teklif.gosterildi, al: !!k.teklif.alindi };
+      g.grup = k?.ab ?? null;
     }),
     reklam = (yer, ok) => {
       const r = (veri.gelir.odullu[yer || "?"] ??= { basla: 0, izle: 0 });
@@ -231,6 +234,13 @@ var Analitik = (() => {
         for (const x of r) ((basla += x.basla), (izle += x.izle));
         if (izledi) izleyen++;
       }
+      // N142: teklifi gören cihazlar içinde alanlar; A/B grubuna göre ayrı
+      const teklifOran = (l) => {
+          const g = l.filter((o) => o.gelir.teklif?.goster);
+          return oran(g.filter((o) => o.gelir.teklif.al).length, g.length);
+        },
+        teklifDonusum = teklifOran(L),
+        teklifGrup = { a: teklifOran(L.filter((o) => o.gelir.grup === "a")), b: teklifOran(L.filter((o) => o.gelir.grup === "b")) };
       const d = { d1: tutunma(1), d7: tutunma(7), d30: tutunma(30) },
         arpdau = oran(iap * net + reklamGeliri, tumGun);
       // LTV30: ARPDAU x ilk 30 günde beklenen etkin gün (D0-D1-D7-D30 arası doğrusal)
@@ -245,7 +255,7 @@ var Analitik = (() => {
         }
         ltv30 = arpdau * toplam;
       }
-      return { cihaz: L.length, ...d, odemeOrani: oran(odeyen, L.length), arpdau, ltv30, reklamTamamlama: oran(izle, basla), reklamIzleyenOrani: oran(izleyen, gorebilen), odulluGunBasina: oran(izle, gun), habercisizDonusum: oran(sahip, L.length) };
+      return { cihaz: L.length, ...d, odemeOrani: oran(odeyen, L.length), arpdau, ltv30, reklamTamamlama: oran(izle, basla), reklamIzleyenOrani: oran(izleyen, gorebilen), odulluGunBasina: oran(izle, gun), habercisizDonusum: oran(sahip, L.length), teklifDonusum, teklifGrup };
     },
     // okuma: kopya döner (hata ayıklama ve ileride destek iletisine özet eklemek için)
     ozet: sessiz(() => veri && JSON.parse(JSON.stringify(veri))),

@@ -5605,7 +5605,14 @@ var $t = {
   "end.tip": "İpucu: Kuleleri yükseltmek, yeni kule kurmaktan çoğu zaman daha verimlidir. Kışlayı kavşaklara kur.",
   "end.heroXp": "{hero} +{n} deneyim",
   "end.xpWord": "deneyim",
-  "sans.baslik": "Surlar yıkılıyor!",
+  "sans.baslik": "Son Direniş!",
+  "sans.direnis": "Surlar {n} saniye darbe almaz",
+  "teklif.baslik": "Zafer Teklifi",
+  "teklif.soz": "İlk büyük zaferin kutlu olsun! Hazinedar sana bir kerelik bir paket ayırdı.",
+  "teklif.sure": "Teklif {n} saat sonra biter",
+  "teklif.kalan": "{n} saat kaldı",
+  "teklif.doldu": "Zafer teklifinin süresi doldu.",
+  "teklif.sonra": "Daha sonra",
   "sans.metin": "Surları bir kez daha ayağa kaldırabilirim, {hitap}. Elmasla tamamen, bir haberciyle yarı yarıya. Ama bu savaşta yalnız bir kez.",
   "sans.haberci": "Haberci",
   "sans.yari": "Reklamla · yarı can",
@@ -6957,7 +6964,14 @@ var Ls = {
   "end.tip": "Tip: upgrading towers often beats building new ones. Put barracks at road bends.",
   "end.heroXp": "{hero} +{n} XP",
   "end.xpWord": "XP",
-  "sans.baslik": "The walls are falling!",
+  "sans.baslik": "Last Stand!",
+  "sans.direnis": "The walls take no damage for {n} seconds",
+  "teklif.baslik": "Victory Offer",
+  "teklif.soz": "Your first great victory! The Treasurer has set aside a one-time pack for you.",
+  "teklif.sure": "Offer ends in {n} hours",
+  "teklif.kalan": "{n} h left",
+  "teklif.doldu": "The victory offer has ended.",
+  "teklif.sonra": "Later",
   "sans.metin": "I can raise these walls once more, {hitap}. Fully with diamonds, halfway with a herald. But only once in this battle.",
   "sans.haberci": "Herald",
   "sans.yari": "Watch an ad · half walls",
@@ -14369,7 +14383,7 @@ function magazaTeslim(k, islem) {
   let once = (k === "baslangic" && kay.baslangic) || (k === "reklamsiz" && kay.reklamsiz) || (k === "muhur" && Odeme.uygulama() && alim.some((q) => q.k === "muhur"));
   alim.push({ k, t: Date.now(), ...(islem ? { i: islem } : {}) });
   once || ((t.diamonds += d.elmas ?? 0), (t.treasure += d.hazine ?? 0));
-  if (k === "baslangic") kay.baslangic = !0;
+  if (k === "baslangic") ((kay.baslangic = !0), Gelir.teklifSatinAlindi(t, Date.now()));
   if (k === "reklamsiz") kay.reklamsiz = !0;
   if (k === "muhur") Odeme.uygulama() ? ((kay.muhurAbone = !0), once || (kay.muhurSon = gunTarih())) : ((kay.muhurBas = gunTarih()), (kay.muhurSon = gunTarih()));
   return (j(), !once);
@@ -15954,7 +15968,8 @@ class _s extends Phaser.Scene {
     this.time.delayedCall(this.yeniAcildi ? 1800 : 300, () => this.vakaTomari());
     this.time.delayedCall(this.yeniAcildi ? 4200 : P().yeniVaka ? 3900 : 1200, () => this.rehberKontrol());
     puanSor(this);
-    if (e?.secimAc) this.time.delayedCall(350, () => this.stagePanel(ce.find((q) => q.id === e.secimAc)));
+    if (Gelir.teklifBekliyor(P(), Date.now())) this.time.delayedCall(150, () => this.zaferTeklifi(e?.secimAc));
+    else if (e?.secimAc) this.time.delayedCall(350, () => this.stagePanel(ce.find((q) => q.id === e.secimAc)));
     // N77: Vakayiname kendiliğinden açılmaz; yeni sayfa düğmesindeki mühürle gösterilir, açmak oyuncunundur
     this.time.delayedCall(this.yeniAcildi ? 4700 : 1600, () => this.katilimKontrol());
   }
@@ -19244,7 +19259,7 @@ class _s extends Phaser.Scene {
         // başlangıç paketi afişi (bir kez)
         let AY = -PH / 2 + 262,
           AH = 210;
-        if (!kay.baslangic) {
+        if (Gelir.baslangicSatista(P(), Date.now())) {
           if (this.textures.exists("baslangic_paketi_afisi")) {
             let af = this.add.image(RX + RW / 2, AY, "baslangic_paketi_afisi");
             af.setScale(RW / af.width).setCrop(0, af.height * 0.18, af.width, (AH / (RW / af.width)));
@@ -19265,12 +19280,12 @@ class _s extends Phaser.Scene {
           if (bas.width > yW) bas.setScale(yW / bas.width);
           ac.setY(bas.y + bas.displayHeight + 6);
           // "tek seferlik teklif" fiyat dugmesinin altinda: aciklama sutununa sigmiyor, cerceveden tasiyordu
-          let bk = sigdir(this.add.text(BX, AY + 34, m("mg.birKez"), { ...z(25, "#ffb08f", "800"), stroke: "#0a0e1c", strokeThickness: 5 }).setOrigin(0.5, 0), 250);
+          let bk = sigdir(this.add.text(BX, AY + 34, P().teklif ? m("teklif.kalan", { n: Math.ceil(Gelir.teklifKalan(P(), Date.now()) / 3600e3) }) : m("mg.birKez"), { ...z(25, "#ffb08f", "800"), stroke: "#0a0e1c", strokeThickness: 5 }).setOrigin(0.5, 0), 250);
           for (let f = 29; f > 22 && ac.y + ac.height > AY + AH / 2 - 8; f--) ac.setFontSize(f);
           e.add([bas, ac, bk]);
           e.add(F(this, BX, AY - 16, 240, 84, fiyat("baslangic"), () => this.satinAl("baslangic", BX, AY - 16, e), "gold", { size: 30 }));
         } else {
-          e.add(this.add.text(RX + RW / 2, AY, m("mg.baslangicAlindi"), { ...z(26, "#f2d98a", "800"), align: "center" }).setOrigin(0.5));
+          e.add(this.add.text(RX + RW / 2, AY, m(kay.baslangic ? "mg.baslangicAlindi" : "teklif.doldu"), { ...z(26, "#f2d98a", "800"), align: "center" }).setOrigin(0.5));
         }
         // dört elmas paketi
         let KW = 218,
@@ -19350,6 +19365,42 @@ class _s extends Phaser.Scene {
       DEMO_ODEME && !Odeme.uygulama() && e.add(kutu(this.add.text(LX, PH / 2 - 150, m("mg.demo"), { ...z(28, "#9aa3b8", "700"), align: "center" }).setOrigin(0.5, 0), LW, 70, 24));
       return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
     });
+  }
+  // N142: ilk boss zaferinin ardından bir kez açılan süreli Başlangıç Paketi teklifi
+  zaferTeklifi(sonraki) {
+    if (!this.scene.isActive() || !Gelir.teklifBekliyor(P(), Date.now())) return;
+    let AG = ["baslangic_paketi_afisi"].filter((k) => zt[k]);
+    if (AG.some((k) => !this.textures.exists(k))) return void sayfaIste(this, AG, () => this.zaferTeklifi(sonraki));
+    this.agirYeni = AG;
+    this.openModal(() => {
+      let PW = 1100,
+        PH = 760,
+        e = this.add.container(T / 2, w / 2 + 14),
+        saat = Math.ceil(Gelir.teklifKalan(P(), Date.now()) / 3600e3),
+        yazi = (y, s, stil) => {
+          let t = this.add.text(0, y, s, { align: "center", wordWrap: { width: PW - 160, useAdvancedWrap: !0 }, ...stil }).setOrigin(0.5);
+          return (e.add(t), t);
+        };
+      (e.add(pe(this, 0, 0, PW, PH, m("teklif.baslik"))), e.add(this.add.zone(0, 0, PW, PH).setInteractive()));
+      if (this.textures.exists("baslangic_paketi_afisi")) {
+        let af = this.add.image(0, -130, "baslangic_paketi_afisi");
+        // afişin sağ yarısı yazı için boş bırakılmış: burada yalnız sandıklı sol bölümü ortalanır
+        (af.setScale(250 / af.height).setCrop(0, 0, af.width * 0.52, af.height), af.setX(af.displayWidth * 0.24), e.add(af));
+      }
+      yazi(50, m("teklif.soz"), z(30, "#e9e1cc", "700"));
+      yazi(146, m("mg.baslangic") + "\n" + m("mg.baslangicIc").replace("\n", " "), { ...z(34, "#ffe6a0", "800"), stroke: "#1a1206", strokeThickness: 5 });
+      yazi(222, m("teklif.sure", { n: saat }), z(28, "#ffb08f", "800"));
+      let fiyat = Odeme.fiyat("baslangic") ?? MAGAZA.baslangic.fiyat[Ue() === "tr" ? "tr" : "en"];
+      e.add(F(this, -180, 300, 320, 92, fiyat, () => this.satinAl("baslangic", -180, 300, e), "gold", { size: 32 }));
+      e.add(F(this, 180, 300, 300, 92, m("teklif.sonra"), () => (V("ui_tik"), this.closeModal()), "stone", { size: 30 }));
+      // pencere kapanınca (satın alınmadıysa) sıradaki bölümün brifingi açılır
+      sonraki &&
+        e.once("destroy", () => {
+          this.time.delayedCall(200, () => this.scene.isActive() && !this.modal.length && !P().magaza?.baslangic && this.stagePanel(ce.find((q) => q.id === sonraki)));
+        });
+      return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
+    });
+    ((P().teklif.gosterildi = !0), j());
   }
   satinAl(k, x, y, kap) {
     let d = MAGAZA[k],
@@ -22885,6 +22936,8 @@ class Rs extends Phaser.Scene {
       (this.menuTarget = null),
       (this.pendingBuild = null),
       (this.ended = !1),
+      (this.ikinciSans = !1),
+      (this.direnisSn = 0),
       (this.kaleUyardi = !1),
       (this.paused = !1),
       (this.state = "idle"),
@@ -23112,6 +23165,8 @@ class Rs extends Phaser.Scene {
     });
     let t = this.init0.resume ?? null;
     this.mod = t?.mod ?? this.init0.mod ?? "normal";
+    // son direniş savaş başına bir kez: yarıda bırakılıp sürdürülen savaşta yeniden verilmez
+    this.ikinciSans = !!t?.sonDirenis;
     this.gunluk = t?.gunluk ?? this.init0.gunluk ?? null;
     // etkinlik: gunluk / haftalik / akin; kurallar listesi (haftalıkta iki kural birden)
     this.etk = t?.etk ?? this.init0.etk ?? (this.gunluk ? "gunluk" : null);
@@ -24980,11 +25035,13 @@ class Rs extends Phaser.Scene {
   }
   enemyReachedCastle(e) {
     if (this.mey?.t === "hasarsiz") this.meydanBoz();
-    (this.kaleH ??= {})[e.def.id] = (this.kaleH[e.def.id] ?? 0) + e.def.castleDamage;
+    // son direnişten sonraki kısa sürede surlar darbe almaz
+    let hasar = this.direnisSn > 0 ? 0 : e.def.castleDamage;
+    (this.kaleH ??= {})[e.def.id] = (this.kaleH[e.def.id] ?? 0) + hasar;
     if (
-      ((this.castleHp = Math.max(0, this.castleHp - e.def.castleDamage)),
+      ((this.castleHp = Math.max(0, this.castleHp - hasar)),
       this.kaleSars(e),
-      this.kaleDarbe(e),
+      hasar && this.kaleDarbe(e),
       this.events.emit("castleHit", this.castleHp),
       this.castleHp < (this.enAz?.can ?? 1 / 0) && (this.enAz = { can: this.castleHp, dalga: this.waves.index + 1 }),
       e.destroy(),
@@ -25656,6 +25713,7 @@ class Rs extends Phaser.Scene {
       castleHp: this.castleHp,
       mod: this.mod,
       gunluk: this.gunluk ?? void 0,
+      sonDirenis: this.ikinciSans || void 0,
       etk: this.etk ?? void 0,
       kurallar: this.kurallar?.length ? this.kurallar : void 0,
       hero: this.heroId,
@@ -25736,6 +25794,7 @@ class Rs extends Phaser.Scene {
     this.kahramanHedef && this.kahramanVardiMi();
     if (this.speed < 2 && this.waves.running) this.hizliKaldi = !1;
     let s = Math.min(t / 1000, 0.05) * this.speed * OYUN_TEMPO;
+    this.direnisSn > 0 && (this.direnisSn -= s);
     muzikNefes(Math.min(t / 1000, 0.05));
     (this.waves.update(s),
       muzikDurum(
@@ -25895,16 +25954,20 @@ class Rs extends Phaser.Scene {
   }
   finish(e) {
     if (this.ended) return;
-    // İkinci Şans: kale düşerken 10 elmasla surlar bir kez daha ayağa kalkar (Demir zorluğunda ve Sonsuz'da yok)
-    // elmasla tam can, haberciyle (ödüllü reklam) yarı can; savaş başına bir kez
-    if (!e && !this.ikinciSans && !this.stage.sonsuz && this.mod !== "demir" && !this.gunluk) {
+    // Son Direniş (N142): kale düşerken surlar bir kez daha ayağa kalkar ve kısa süre darbe almaz.
+    // elmasla tam can, haberciyle (ödüllü reklam) yarı can; savaş başına bir kez; sıralamaya giren modlarda yok (Gelir)
+    if (Gelir.sonDirenisUygun({ zafer: !!e, kullanildi: this.ikinciSans, sonsuz: this.stage.sonsuz, mod: this.mod, gunluk: this.gunluk, etk: this.etk })) {
       ((this.ikinciSans = !0), (this.paused = !0), this.closeMenu());
+      let sn = P().snapshot;
+      sn?.stageId === this.stage.id && ((sn.sonDirenis = !0), j());
       return void this.scene.get("Hud").ikinciSansSor((kabul) => {
         this.paused = !1;
         if (!kabul) return this.finish(!1);
         let t = P();
         if (kabul === "elmas") ((t.diamonds -= ELMAS.ikinciSans), j());
         ((this.castleHp = kabul === "elmas" ? this.castleMax : Math.max(5, Math.round(this.castleMax * ELMAS.ikinciSansReklamCan))), this.updateCastleDamage(), this.events.emit("castleHit", this.castleHp));
+        this.direnisSn = Gelir.ayarlar(P()).sonDirenisSn;
+        this.direnisSn > 0 && this.events.emit("toast", m("sans.direnis", { n: this.direnisSn }));
         (this.fx.ring(this.castle.x, this.castle.y, 260, 16766080, 700, 12), this.fx.flash(this.castle.x, this.castle.y - 80, 16770720, 320, 600), this.cameras.main.shake(260, 0.006), Ie("ikinci_sans", "muhur"));
       });
     }
@@ -27721,6 +27784,8 @@ class Os extends Phaser.Scene {
       a = this.b.heroXpReward(e.victory),
       i = t.bestStars[e.stageId] ?? 0,
       { rewards: r, newStars: n } = e.victory ? za(e.stageId, i, e.stars) : { rewards: [], newStars: [] };
+    // N142: ilk boss zaferi (öncesinde hiçbir boss bölümü geçilmemiş) Başlangıç Paketi teklifini başlatır
+    if (e.victory && !i && !this.b.gunluk && this.b.stage.bossName && !ce.some((q) => q.bossName && (t.bestStars[q.id] ?? 0) > 0)) Gelir.teklifBaslat(t, Date.now());
     if (((t.heroXp[s] = (t.heroXp[s] ?? 0) + a), e.victory)) t.bestStars[e.stageId] = Math.max(i, e.stars);
     if (e.victory) Vakayiname.zafer(t, this.b, e, i);
     // puanlama: yalnız boss bölümü zaferi aday olur, yenilgi adaylığı siler
@@ -28128,7 +28193,10 @@ class Os extends Phaser.Scene {
         o.add(F(this, u ? -80 : 180, BYB, 280, 84, m("end.map"), () => this.b.scene.start("Map"), "stone")));
     if (u) {
       // kılıçlı düğme çerçevenin iç kenarını geçmez
-      let sd = savasDugmesi(this, yanda !== null ? (hb ? 222 : 0) : hb ? 326 : 290, BYB - 6, yanda !== null ? 450 : hb ? 300 : 370, m("end.next"), () => this.b.scene.start("Battle", { stageId: h.id }));
+      let sd = savasDugmesi(this, yanda !== null ? (hb ? 222 : 0) : hb ? 326 : 290, BYB - 6, yanda !== null ? 450 : hb ? 300 : 370, m("end.next"), () =>
+        // bekleyen zafer teklifi haritada gösterilir, ardından sıradaki bölümün brifingi açılır
+        Gelir.teklifBekliyor(P(), Date.now()) ? this.b.scene.start("Map", { secimAc: h.id }) : this.b.scene.start("Battle", { stageId: h.id }),
+      );
       (o.add(sd), this.tweens.add({ targets: sd, scale: 1.035, duration: 900, yoyo: !0, repeat: -1, ease: "Sine.InOut", delay: 2200 }));
     }
     (o.setScale(ok * 0.7), this.tweens.add({ targets: o, scale: ok, duration: 260, ease: "Back.Out" }));

@@ -6,6 +6,8 @@ sablon = open(os.path.join(k, 'sablon.html'), encoding='utf-8').read()
 oyun = open(os.path.join(k, 'oyun.js'), encoding='utf-8').read()
 # isimsiz analitik ayrı dosyada; oyundan önce gelir
 oyun = open(os.path.join(k, 'analitik.js'), encoding='utf-8').read() + '\n' + oyun
+# gelir kuralları (N142: teklif, son direniş, uzak ayar)
+oyun = open(os.path.join(k, 'gelir.js'), encoding='utf-8').read() + oyun
 oyun = open(os.path.join(k, 'vakayiname.js'), encoding='utf-8').read() + oyun
 assert '</script' not in oyun.lower()
 # N87: kodla çizilen yedek kutu yok; bu görseller eksikse derleme durur

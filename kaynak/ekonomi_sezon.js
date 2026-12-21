@@ -1,6 +1,7 @@
-// N138 / destan_tasarimi.md §11-12: Sefer Sancağı (sezon kartı), Hanedan Üyeliği, Başlangıç Paketi MANTIĞI.
+// N138 / destan_tasarimi.md §11-12: Sefer Sancağı (sezon kartı), Hanedan Üyeliği, kozmetik mağaza MANTIĞI.
+// (Başlangıç Paketi teklifi oyuna bağlıdır: kaynak/gelir.js)
 // OYUNCUYA KAPALI: derle.py bu dosyayı oyuna KOYMAZ; arayüz, satın alma ve mağaza kaydı yoktur. Ürün kimlikleri TASLAKTIR.
-// İşlevler oyun kaydını parametre alır ve yalnız yeni alanlara yazar (sezon, uyelik, teklif); kayıt biçimi bozulmaz
+// İşlevler oyun kaydını parametre alır ve yalnız yeni alanlara yazar (sezon, uyelik, kozmetik); kayıt biçimi bozulmaz
 // (kayitOnar tanımadığı alanı korur). Ödül olarak elmas/hazine eklenir: mevcut iki birim, yeni para birimi yok.
 // gun = yerel gün numarası (oyundaki yerelGun()), simdi = ms.
 var EkonomiSezon = (() => {
@@ -9,7 +10,6 @@ var EkonomiSezon = (() => {
     KADEME = 30,
     KADEME_PUAN = 100,
     PUAN = { zafer: 60, yildiz: 15, meydan: 40, gunluk: 50, yenilgi: 20 },
-    TEKLIF_MS = 72 * 3600e3,
     UYELIK_GUNLUK_ELMAS = 150;
 
   const urun = (ad, tur, usd) => ({ ios: "com.dynastysiege." + ad, android: "com.dynastysiege." + ad, tur, taslakUsd: usd, taslak: !0 });
@@ -128,13 +128,31 @@ var EkonomiSezon = (() => {
     return UYELIK_GUNLUK_ELMAS;
   }
 
-  // 72 saatlik tek seferlik teklif. Başlangıç anı bir kez yazılır: geri sayım gerçektir, yeniden başlamaz.
-  function baslangicTeklifi(kayit, simdi) {
-    if (kayit.magaza?.baslangic) return { gorunur: !1, kalanMs: 0 };
-    const t = (kayit.teklif ??= { ilkAn: simdi, enGec: simdi });
-    t.enGec = Math.max(t.enGec, simdi);
-    const kalanMs = Math.max(0, t.ilkAn + TEKLIF_MS - t.enGec);
-    return { gorunur: kalanMs > 0, kalanMs };
+  // N142 kozmetik mağaza: görünüm satar, güç vermez (kayıtta yalnız kozmetik alanı değişir). Görseller gelene kadar kapalı.
+  // Sefer Sancağı ücretli şeridinin arma / sancak / kale ödülleri aynı türlerdir.
+  const kozmetik = (id, yuva, usd, tr, en) => ({ id, yuva, ad: { tr, en }, ...urun("kozmetik_" + id, "tek_seferlik", usd) });
+  const KOZMETIK = [
+    kozmetik("arma_kurt", "arma", 1.99, "Kurt Arması", "Wolf Crest"),
+    kozmetik("arma_ejder", "arma", 1.99, "Ejder Arması", "Dragon Crest"),
+    kozmetik("kule_kuzey", "kule", 3.99, "Kuzey Kuleleri", "Northern Towers"),
+    kozmetik("kule_col", "kule", 3.99, "Çöl Kuleleri", "Desert Towers"),
+    kozmetik("sancak_zafer", "sancak", 1.99, "Zafer Sancağı", "Victory Banner"),
+  ];
+  const kozmetikTuru = (id) => KOZMETIK.find((q) => q.id === id)?.yuva ?? /^(arma|sancak|kale)_s\d+$/.exec(id)?.[1] ?? null;
+  const kozmetikSahip = (kayit) => [...new Set([...(kayit.kozmetik?.alinan ?? []), ...(kayit.sezon?.kozmetik ?? [])])];
+  // mağaza onayından (ya da geri yüklemeden) sonra; tekrar çağrılması zararsız
+  function kozmetikSatinAlindi(kayit, id) {
+    if (!KOZMETIK.some((q) => q.id === id)) return !1;
+    const k = (kayit.kozmetik ??= { alinan: [], secili: {} });
+    if (!k.alinan.includes(id)) k.alinan.push(id);
+    return !0;
+  }
+  // tür başına bir seçim; id null ise varsayılan görünüme döner
+  function kozmetikKusan(kayit, tur, id) {
+    if (id !== null && (kozmetikTuru(id) !== tur || !kozmetikSahip(kayit).includes(id))) return !1;
+    const k = (kayit.kozmetik ??= { alinan: [], secili: {} });
+    k.secili[tur] = id;
+    return !0;
   }
 
   // "Satın alımları geri yükle": mağazanın sahip olunan ürün kimlikleri verilir. Tekrar çağrılması zararsızdır.
@@ -145,9 +163,10 @@ var EkonomiSezon = (() => {
       sancak = s.has(URUNLER.sancak(kayit.sezon.no).ios);
     if (sancak) kayit.sezon.altin = !0;
     uyelikGuncelle(kayit, s.has(URUNLER.uyelik.ios));
+    for (const q of KOZMETIK) if (s.has(q.ios)) kozmetikSatinAlindi(kayit, q.id);
     return { sancak, uyelik: kayit.uyelik.aktif };
   }
 
-  return { ACIK, SEZON_GUN, KADEME, KADEME_PUAN, URUNLER, odulTablosu, sezonNo, kademe, kalanGun, bekleyen, odulAl, sezonGuncelle, savasPuani, altinYolAc, uyelikGuncelle, ayricaliklar, uyelikGunlukAl, baslangicTeklifi, geriYukle };
+  return { ACIK, SEZON_GUN, KADEME, KADEME_PUAN, URUNLER, odulTablosu, sezonNo, kademe, kalanGun, bekleyen, odulAl, sezonGuncelle, savasPuani, altinYolAc, uyelikGuncelle, ayricaliklar, uyelikGunlukAl, geriYukle, KOZMETIK, kozmetikSahip, kozmetikSatinAlindi, kozmetikKusan };
 })();
 if (typeof module === "object") module.exports = EkonomiSezon;
