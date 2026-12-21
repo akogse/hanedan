@@ -322,6 +322,9 @@ KILITLI_GORSEL = (
     + ['assets/ktx/anim_kh_zafer_%s.ktx2' % k for k in ('aldric', 'sarya', 'thorgar', 'velmora')]
     + ['assets/anim_boss_ulu_kurt_saldiri.webp', 'assets/kl/anim_boss_ulu_kurt_saldiri.webp', 'assets/ktx/anim_boss_ulu_kurt_saldiri.ktx2', 'assets/ktx/kl/anim_boss_ulu_kurt_saldiri.ktx2', 'assets/efx_muhur_basma.webp']
     + ['assets/%s.webp' % k for k in ('alindi_muhru', 'dg_k_ana', 'dg_k_ikincil', 'dg_k_pasif', 'dg_k_tehlike', 'ikon_hazine_kucuk', 'ikon_hilal_kizil', 'ikon_ok_sag', 'ikon_ok_sol', 'ikon_soru', 'logo_seffaf', 'muhur_bos', 'nokta_bos', 'nokta_dolu', 'ogretici_iz', 'ui_yazi_alani', 'yetenek_bag_bos', 'yetenek_bag_dolu', 'yetenek_dugum_bos', 'yetenek_dugum_dolu', 'yetenek_dugum_siradaki')])
+# N146(2): animasyon kusurları; sayfa + küçük kopyalar kilitli, silinen eski KTX2 geri gelmemeli (kilitte None)
+N146 = ('dusman_kurt_olum', 'boss_goblin_sefi_olum', 'boss_iskar_olum', 'dusman_gargoyle_olum', 'boss_kemik_krali_yetenek', 'boss_garrik_saldiri')
+KILITLI_GORSEL += [p for k in N146 for d in ('', 'k/', 'kl/') for p in ('assets/%sanim_%s.webp' % (d, k), 'assets/ktx/%sanim_%s.ktx2' % (d, k))]
 KILITLI_ANIM = ['anim_kh_zafer_%s' % k for k in ('aldric', 'sarya', 'thorgar', 'velmora')] + ['anim_boss_ulu_kurt_saldiri']
 
 def md5(p):
