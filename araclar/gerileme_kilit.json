@@ -1,9 +1,9 @@
 {
  "gorsel": {
-  "assets/anim_kh_zafer_aldric.webp": "d716536ec87e59ea041f75032fd00964",
-  "assets/anim_kh_zafer_sarya.webp": "89cb482afe9718f1ab729a6e2ae49ffe",
-  "assets/anim_kh_zafer_thorgar.webp": "e19be37d76731c2b3c0e96443edd6048",
-  "assets/anim_kh_zafer_velmora.webp": "e92cafe0d9eccf5231f83cf2440bf7a4",
+  "assets/anim_kh_zafer_aldric.webp": "2c54a35b4d30a612d78b4c52070623ab",
+  "assets/anim_kh_zafer_sarya.webp": "ff2434292535e116cabb5e8832556f0c",
+  "assets/anim_kh_zafer_thorgar.webp": "de485ed2ebf094394148679a5b8ed5cf",
+  "assets/anim_kh_zafer_velmora.webp": "4b6d6b742324086501a3219fac382df8",
   "assets/ktx/anim_kh_zafer_aldric.ktx2": null,
   "assets/ktx/anim_kh_zafer_sarya.ktx2": null,
   "assets/ktx/anim_kh_zafer_thorgar.ktx2": null,
@@ -36,10 +36,10 @@
   "assets/yetenek_dugum_siradaki.webp": "ab7d4a7b86d1d9f759f4c54c50ce3516"
  },
  "anim": {
-  "anim_kh_zafer_aldric": "{url:\"assets/anim_kh_zafer_aldric.webp\",frameWidth:373,frameHeight:366,frames:24,originX:0.6985,originY:0.975,bodyHeight:346.0,}",
-  "anim_kh_zafer_sarya": "{url:\"assets/anim_kh_zafer_sarya.webp\",frameWidth:319,frameHeight:364,frames:24,originX:0.4917,originY:0.9748,bodyHeight:346.0,}",
-  "anim_kh_zafer_thorgar": "{url:\"assets/anim_kh_zafer_thorgar.webp\",frameWidth:256,frameHeight:369,frames:24,originX:0.5021,originY:0.9724,bodyHeight:340.0,}",
-  "anim_kh_zafer_velmora": "{url:\"assets/anim_kh_zafer_velmora.webp\",frameWidth:270,frameHeight:376,frames:24,originX:0.5257,originY:0.9729,bodyHeight:340.0,}",
+  "anim_kh_zafer_aldric": "{url:\"assets/anim_kh_zafer_aldric.webp\",frameWidth:691,frameHeight:678,frames:24,originX:0.6985,originY:0.975,bodyHeight:641.0,}",
+  "anim_kh_zafer_sarya": "{url:\"assets/anim_kh_zafer_sarya.webp\",frameWidth:591,frameHeight:675,frames:24,originX:0.4917,originY:0.9748,bodyHeight:641.6,}",
+  "anim_kh_zafer_thorgar": "{url:\"assets/anim_kh_zafer_thorgar.webp\",frameWidth:482,frameHeight:695,frames:24,originX:0.5021,originY:0.9724,bodyHeight:640.4,}",
+  "anim_kh_zafer_velmora": "{url:\"assets/anim_kh_zafer_velmora.webp\",frameWidth:507,frameHeight:706,frames:24,originX:0.5257,originY:0.9729,bodyHeight:638.4,}",
   "anim_boss_ulu_kurt_saldiri": "{url:\"assets/anim_boss_ulu_kurt_saldiri.webp\",frameWidth:568,frameHeight:358,frames:18,originX:0.5282,originY:0.9705,bodyHeight:289,}"
  }
 }
