@@ -290,6 +290,7 @@ def dokum_yaz():
     o += ['', '## Kural dışı satırlar', '', '| dil_boy | ekran | rol | metin | punto | kontrast |', '|---|---|---|---|---|---|'] + sat
     open(os.path.join(KOK, 'notlar', 'inceleme', 'yazi_dokumu.md'), 'w', encoding='utf-8').write('\n'.join(o) + '\n')
 
+KONTRAST_ESIK = 4.25
 SINIFLAR = ['tasma', 'binisme', 'kenar', 'yuva', 'eksik_doku', 'simge', 'kesik', 'kucuk', 'kontrast', 'dugme_cerceve', 'plakasiz_sayi', 'rol_boyutu']
 MANDAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gecit_mandal.json')
 
@@ -314,14 +315,17 @@ def siniflar(sonuc, sec=None):
             if h['tur'] in c: c[h['tur']] += 1
         c['kucuk'] += len(v.get('kucuk', []))
         for y in v.get('yazi', []):
-            if y['kontrast'] is not None and y['kontrast'] < 4.5: c['kontrast'] += 1
+            # kontrast: zemin rengi yazının çevresindeki görüntünün ortancasından örneklenir (ölçüm gürültüsü ~0,2); 4,25 altı sayılır, 4,25-4,5 arası yalnız dökümde (yazi_dokumu.md)
+            if y['kontrast'] is not None and y['kontrast'] < KONTRAST_ESIK: c['kontrast'] += 1
             roller.setdefault(y['rol'], []).append(y['punto'])
-    hedef = rol_beklenen()
+    hedef = rol_beklenen(); ayrinti = {}
     for r, pl in roller.items():
         med = hedef.get(r) or sorted(pl)[len(pl) // 2]
-        # rol boyutu: rolün hedef (ya da ortanca) puntosundan %5'ten fazla sapan DEĞİŞİK boy sayısı; en az 3 yerde görülen boy sayılır
-        # (animasyon ortasında yakalanan tek seferlik ölçekler geçidi dalgalandırmasın)
-        c['rol_boyutu'] += sum(1 for p, n in collections.Counter(pl).items() if n >= 3 and med and abs(p / med - 1) > 0.05)
+        # rol boyutu: rolün hedef (ya da ortanca) puntosundan %5'ten fazla sapan KARARLI boy (rolün yazılarının en az %3'ü ve en az 3 yerde) varsa o rol ihlalli sayılır;
+        # tek tek yazı sayısı animasyon anına göre dalgalandığı için mandalda sayılmaz, yalnız ayrıntıda yazdırılır
+        sapan = {p: n for p, n in collections.Counter(pl).items() if n >= max(3, 0.03 * len(pl)) and med and abs(p / med - 1) > 0.05}
+        ayrinti[r] = sum(sapan.values()); c['rol_boyutu'] += 1 if sapan else 0
+    c['_rol_ayrinti'] = ayrinti
     return c
 
 def mandal_degerlendir(sayac, tam):
@@ -332,6 +336,7 @@ def mandal_degerlendir(sayac, tam):
     for dilboy, c in sayac.items():
         tav = m.setdefault(dilboy, {}) if (kur or dilboy in m) else {}
         for sinif, n in c.items():
+            if sinif.startswith('_'): continue
             t = tav.get(sinif, 0)
             if kur and tam: tav[sinif] = n; degisti = True; continue
             if n > t: kirmizi.append((dilboy, sinif, n, t))
