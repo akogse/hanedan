@@ -18,6 +18,13 @@ try: akis = json.load(open(os.path.join(GEC, 'akis_perf.json'), encoding='utf-8'
 except Exception: akis = {}
 ekstra = [a for a in akis if a not in ekranlar]
 POP_K = set('takvim kahraman canta emanet run ustalik basarim magaza_hazine magaza_ayricalik etkinlik etkinlik_talim ayarlar tac_agaci vakayiname brifing_1'.split())
+def ek_oku(ad):
+    try: return json.load(open(os.path.join(GEC, ad + '.json'), encoding='utf-8'))
+    except Exception: return {}
+ekr, web, kyt = ek_oku('ekran_chrome'), ek_oku('ekran_webkit'), ek_oku('ekran_kayit')
+def ekran_huc(kaynak, e, t, harf):
+    r = [kaynak[d][e] for d in ('tr', 'en') if e in kaynak.get(d, {}) and t in kaynak[d][e]]
+    return (harf + ('!' if any(x[t] for x in r) else '')) if len(r) == 2 else ''
 D_SAVAS = {'savas', 'yeni_dusman', 'zafer'}
 T = ['T%d' % i for i in range(1, 23)]
 def huc(e, t):
@@ -40,10 +47,16 @@ def huc(e, t):
         a = akis.get(e, {})
         if len(a) == 2: v += 'A' + ('!' if any(x[t] for x in a.values()) else '')
     if t == 'T12' and e in hz.get('ekranlar', []): v += 'H' + ('' if hz.get('gecti') else '!')
+    if t in ('T12', 'T14', 'T16', 'T18', 'T19', 'T20', 'T21', 'T22'): v += ekran_huc(ekr, e, t, 'N')
+    if t == 'T17': v += ekran_huc(kyt, e, t, 'S')
+    if t == 'T15' and ekran_huc(ekr, e, t, 'N'): v += ekran_huc(ekr, e, t, 'N') + '+U'
+    if t == 'T11':  # WebKit'te bütün ekran sınıfları koştu; kalan gerçek cihaz kısmı kullanıcıya bağlı
+        r = [web[d][e] for d in ('tr', 'en') if e in web.get(d, {})]
+        if len(r) == 2: v += 'W' + ('!' if any(any(x.values()) for x in r) else '') + '+U'
     return v or '—'
 o = ['# N101 kapsam tablosu (betikle: araclar/kapsam.py)', '',
-     'G kalite geçidi 932x430 TR/EN · B geçit başka en-boylarda (sayı = kaç boy) · E ek denetim (giriş, durum, ses, platform) · K kare izci · D sürekli izleme · P kare izci (her durumda: kare süresi ve ışınlanma) · A akış kare izci (açılış, savaş, harita) · H kare hızı. "!" bulgu var, "—" denetlenmedi.',
-     'T11 gerçek cihaz, T14–T22: ekran bazında otomatik denetim yok (aşağıdaki durum satırlarına bakın).', '',
+     'G kalite geçidi 932x430 TR/EN · B geçit başka en-boylarda (sayı = kaç boy) · E ek denetim (giriş, durum, ses, platform) · K kare izci · N ekran denetimi (araclar/ekran_denetimi.py) · S eski/bozuk kayıtla açılış · W WebKit · U gerçek cihaz kısmı kullanıcıya bağlı · D sürekli izleme · P kare izci (her durumda: kare süresi ve ışınlanma) · A akış kare izci (açılış, savaş, harita) · H kare hızı. "!" bulgu var, "—" denetlenmedi.',
+     'Akış satırlarında (açılış, savaş dalgaları, harita hareketi) yalnız T3/T8 sayılır.', '',
      '| ekran/durum | ' + ' | '.join(T) + ' |', '|' + '---|' * 23]
 bos = unlem = 0
 for e in ekranlar + ekstra:
