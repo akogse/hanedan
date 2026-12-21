@@ -5,3 +5,4 @@
 21.12 12:08 | ekran orani olcumu: 667/844/1000 temiz, tablet 6 baslik tasmasi duzeltiliyor; yazi kolu bitti, tam gecit kosuyor
 21.12 12:16 | cam+yazi+yerlesim kollari birlesti; birlesik surumde tam gecit (EK) kosuyor, temizse push
 21.12 12:18 | yeni N yok; birlesik gecit kosuyor, akis ekranlari gorsel taramasi alt ajanda
+21.12 12:32 | cam (N121/N122) + N117 kalani + yerlesim duzeltmeleri hata-duzeltme dalinda push edildi; gecit TR/EN 0; akis ekrani taramasi suruyor
