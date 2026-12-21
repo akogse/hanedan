@@ -21963,7 +21963,7 @@ class Ss {
     for (let t = 0; t < d.n; t++) {
       let s = this.slotOffset(t),
         a = new Mt(this.s, this.rally.x + s.x, this.rally.y + s.y, Math.round(this.soldierHp() * d.k), e.damage.map((x) => x * d.k * kuleEk("barracks")), e.armor, d.img);
-      ((a.rate = e.rate ?? 1), e.tint && d.img === "asker" && (a.tint = e.tint) && a.img.setTint(e.tint));
+      ((a.rate = (e.rate ?? 1) / (1 + (this.s.koz?.kule.barracks ?? 0) / 100)), e.tint && d.img === "asker" && (a.tint = e.tint) && a.img.setTint(e.tint));
       ((a.x = this.x), (a.y = this.y + 30), this.soldiers.push(a), this.respawn.push(0));
     }
   }
@@ -22079,7 +22079,7 @@ class Ss {
       return;
     let t = this.pickTarget();
     if (!t) return;
-    this.cd = this.lv.rate / (1 + (RUN_ETKI.simsek * runBonus(this.def.id, "simsek")) / 100);
+    this.cd = this.lv.rate / (1 + (RUN_ETKI.simsek * runBonus(this.def.id, "simsek")) / 100) / (1 + (this.s.koz?.kule[this.def.id] ?? 0) / 100);
     // kartal: kulenin kendi saldırı oynatımı yok, kuş yuvadan kalkıp hedefe dalar
     let s = this.attacking || this.kusAnahtar() ? 0 : this.playAttack(t);
     if (s > 0) this.pending = { t: s, target: t };
@@ -23892,6 +23892,9 @@ class Rs extends Phaser.Scene {
     this.kurallar = t?.kurallar ?? this.init0.kurallar ?? (this.gunluk ? [this.gunluk] : []);
     if (this.kurallar.length && !this.gunluk) this.gunluk = this.kurallar[0];
     this.hizliKaldi = !0;
+    // N143 kozmetik gücü: yalnız sefer savaşında; modül oyunda yoksa (kapalı) null
+    this.koz = typeof Kozmetik !== "undefined" && Kozmetik.ACIK ? Kozmetik.savasGucu(P(), { bolum: e.id, mod: this.mod, sonsuz: e.sonsuz, kizilay: e.kizilay, gunluk: this.gunluk, etk: this.etk, kurallar: this.kurallar, sirali: this.init0.sirali }) : null;
+    this.kozArtik = 0;
     let tk = t ? [] : this.init0.takviye ?? [],
       yb = e.sonsuz || this.init0.gunluk ? { can: 0, altin: 0 } : yerBonus(e.era);
     this.yerBonus = yb;
@@ -23906,6 +23909,8 @@ class Rs extends Phaser.Scene {
     let gk = this.gunluk,
       kaleCan = this.mod === "demir" ? 1 : (this.kural("cam") ? 5 : e.castleHp + tac("kale") + Math.round(3 * emanetGuc("kemik_tac"))) + (tk.includes("sur") ? TAKVIYE.sur.can : 0) + (this.mod === "demir" ? 0 : yb.can) + (this.mod === "demir" || gk ? 0 : KAHRAMAN_UZMAN[t?.hero ?? P().hero]?.kale ?? 0),
       altinK = (this.kural("kitlik") ? 0.6 : 1) * (this.kural("devler") ? 1.5 : 1) * (this.etk === "akin" ? 1.35 : 1);
+    // aşağı yuvarlanır: yüzde tavanı hiç aşılmaz
+    if (this.koz?.kale) kaleCan = Math.floor((kaleCan * (100 + this.koz.kale)) / 100);
     ((this.gold = t?.gold ?? Math.round((e.startGold + tac("ekonomi") * 30) * (1 + 0.2 * emanetGuc("haydut_muhru")) * altinK) + (tk.includes("sandik") ? TAKVIYE.sandik.altin : 0) + yb.altin),
       (this.castleMax = kaleCan),
       (this.castleHp = t?.castleHp ?? kaleCan),
@@ -25656,6 +25661,12 @@ class Rs extends Phaser.Scene {
       for (let a = 0; a < e.def.split.count; a++)
         this.spawnEnemy(e.def.split.into, e.pathIndex, null, this.waves.index, Math.max(0, e.dist - 10 - a * 34), e);
     let t = Math.max(1, Math.round(e.def.gold * (e.elite ? 2 : 1) * runAltinK() * (e.altinK ?? 1)));
+    // kozmetik altın payı: küçük ganimette yuvarlanıp kaybolmasın diye artık biriktirilir
+    if (this.koz?.altin) {
+      this.kozArtik += t * this.koz.altin;
+      t += Math.floor(this.kozArtik / 100);
+      this.kozArtik %= 100;
+    }
     (istat("dusman"), istat("altin", t), this.basarimSay(), this.zincirSay(), this.kulePayi(e));
     if (
       ((this.gold += t),

@@ -2,6 +2,7 @@
 const { oku, kullanici } = require("./ortak");
 const { gecersiz, olmaz, yok, yetkisiz, sinir, kimlik } = require("../cekirdek/hata");
 const C = require("../cekirdek/sohbet");
+const G = require("../cekirdek/gorunum");
 
 const NEDENLER = ["kufur", "taciz", "spam", "diger"];
 const mesajKimlik = (x) => {
@@ -25,7 +26,7 @@ async function gonder(db, uid, { metin, istekId } = {}, simdi) {
     const son = C.hizSinifi(h?.son, simdi);
     if (!son) throw sinir("yavas");
     tx.set(hizRef, { son });
-    tx.set(mRef, { uid, ad: k.ad, metin: d.metin, t: simdi, gizli: false, sikayet: 0 });
+    tx.set(mRef, { uid, ad: k.ad, ...G.alanlar(k), metin: d.metin, t: simdi, gizli: false, sikayet: 0 });
     return { mesajId };
   });
 }

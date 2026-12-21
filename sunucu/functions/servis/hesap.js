@@ -3,10 +3,11 @@ const { oku } = require("./ortak");
 const { gecersiz, kimlik } = require("../cekirdek/hata");
 const { adDenetle } = require("../cekirdek/sohbet");
 const K = require("../cekirdek/kayit");
+const G = require("../cekirdek/gorunum");
 const ittifak = require("./ittifak");
 
 // İlk girişte ve ad / koşul değişiminde. Tekrar çağrılması güvenlidir.
-async function profil(db, uid, { ad, kosulKabul } = {}, simdi) {
+async function profil(db, uid, { ad, kosulKabul, arma, kale } = {}, simdi) {
   kimlik(uid);
   let temiz;
   if (ad !== undefined) {
@@ -19,6 +20,7 @@ async function profil(db, uid, { ad, kosulKabul } = {}, simdi) {
     const eski = await oku(tx, ref);
     const k = eski || { uid, ad: "Hanedan " + uid.slice(-4), olusturma: simdi, lig: 0, ittifakId: null };
     if (temiz) k.ad = temiz;
+    G.uygula(k, { arma, kale });
     if (kosulKabul === true) k.kosulKabul = k.kosulKabul || simdi;
     tx.set(ref, k);
     return k;

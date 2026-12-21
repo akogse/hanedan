@@ -4,6 +4,7 @@ const { gecersiz, yok, yetkisiz, sinir, kimlik } = require("../cekirdek/hata");
 const S = require("../cekirdek/skor");
 const L = require("../cekirdek/lig");
 const Z = require("../cekirdek/zaman");
+const G = require("../cekirdek/gorunum");
 
 const GUNLUK_DENEME = 1; // "tek deneme + sıralama" (onay_bekleyen 11)
 
@@ -55,10 +56,10 @@ async function denemeBitir(db, uid, { denemeId, ozet } = {}, simdi) {
     const artis = Math.max(0, r.puan - (g?.puan || 0));
     // --- yazmalar ---
     if (artis > 0 || !g) {
-      tx.set(yol(donem.gunluk), { uid, ad: k.ad, puan: Math.max(r.puan, g?.puan || 0), t: simdi });
-      tx.set(yol(donem.haftalik), { uid, ad: k.ad, puan: (h?.puan || 0) + artis, t: simdi });
-      tx.set(yol(donem.aylik), { uid, ad: k.ad, puan: (a?.puan || 0) + artis, t: simdi });
-      tx.set(ligRef, { uid, ad: k.ad, puan: (ligUye?.puan || 0) + artis, t: simdi });
+      tx.set(yol(donem.gunluk), { uid, ad: k.ad, ...G.alanlar(k), puan: Math.max(r.puan, g?.puan || 0), t: simdi });
+      tx.set(yol(donem.haftalik), { uid, ad: k.ad, ...G.alanlar(k), puan: (h?.puan || 0) + artis, t: simdi });
+      tx.set(yol(donem.aylik), { uid, ad: k.ad, ...G.alanlar(k), puan: (a?.puan || 0) + artis, t: simdi });
+      tx.set(ligRef, { uid, ad: k.ad, ...G.alanlar(k), puan: (ligUye?.puan || 0) + artis, t: simdi });
     }
     const sonuc = { kabul: true, puan: r.puan, grupId };
     tx.set(ref, { ...d, sonuc, supheli: r.supheli });
@@ -80,7 +81,7 @@ async function ligeYerlestir(db, uid, hafta) {
     tx.set(uyelikRef, { uid, grupId, hafta });
     if (sayac.sayi === 0) tx.set(db.doc("lig_gruplari/" + grupId), { hafta, kademe: k.lig, kapandi: false });
     // üye belgesi hemen yazılır: hiç puanlanmadan yarıda kalsa da grupta yeri bellidir
-    tx.set(db.doc("lig_gruplari/" + grupId + "/lig_uyeleri/" + uid), { uid, ad: k.ad, puan: 0, t: 0 });
+    tx.set(db.doc("lig_gruplari/" + grupId + "/lig_uyeleri/" + uid), { uid, ad: k.ad, ...G.alanlar(k), puan: 0, t: 0 });
     return grupId;
   }, { maxAttempts: 25 });
 }

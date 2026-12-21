@@ -25,8 +25,10 @@
 | muhur (aylık) | 4,99 | 99,99 | 149,99 | 149 | 29.000 | 14,90 | 49 |
 | sefer_sancagi (kapalı) | 4,99 | 119,99 | - | 179 | 35.000 | 17,90 | 59 |
 | uyelik_aylik (kapalı) | 4,99 | 99,99 | - | 149 | 29.000 | 14,90 | 49 |
-| kozmetik küçük: arma, sancak (kapalı) | 1,99 | 49,99 | - | 69 | 15.000 | 6,90 | 25 |
-| kozmetik kule görünümü (kapalı) | 3,99 | 89,99 | - | 129 | 29.000 | 13,90 | 49 |
+| kozmetik Soylu parça (kapalı) | 1,99 | 49,99 | - | 69 | 15.000 | 6,90 | 25 |
+| kozmetik Hanedan set (kapalı) | 9,99 | - | - | - | - | - | - |
+| kozmetik Efsane set (kapalı) | 19,99 | - | - | - | - | - | - |
+| Hükümdar Sandığı (kapalı) | 39,99 | - | - | - | - | - | - |
 
 ## Uyarılar
 - Elmas paketlerinde "+%N" rozeti elmas miktarından hesaplanır; bir ülkede basamak oranları bozulursa rozet yanıltıcı olmamalı (p1-p4 aynı oranda indirilmeli).

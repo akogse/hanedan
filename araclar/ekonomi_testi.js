@@ -83,7 +83,7 @@ test("geri yukleme sancak ve uyeligi getirir, tekrarlanabilir, odul cogaltmaz", 
 test("mevcut kayit alanlari degismez, yalniz yeni alan eklenir", () => {
   const k = yeni(), once = JSON.stringify(k);
   oyna(k, 3);
-  E.kozmetikSatinAlindi(k, "arma_kurt");
+  require("../kaynak/kozmetik.js").satinAlindi(k, "arma_kizil_ay");
   E.uyelikGuncelle(k, false);
   const { sezon, kozmetik, uyelik, ...eski } = k;
   assert.strictEqual(JSON.stringify(eski), once);
