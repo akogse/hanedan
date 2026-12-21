@@ -11428,6 +11428,14 @@ function Ft(e, t, s, a = 1) {
   let i = e.add.sprite(0, 0, t, 0);
   return (be(i, t, s, a), i);
 }
+// can barının oturacağı tepe (dünya y'si): figürün ayağından çizili boy (bodyHeight) kadar yukarısı. be() her sayfada
+// bodyHeight * ölçek'i sabit tuttuğu için yürüme, saldırı ve yetenek sayfalarında aynı kalır (bar zıplamaz).
+// pay: uçanların kanadı çizili boyu aşar.
+function figurUstu(view, img, pay = 1) {
+  let d = et[img.texture?.key],
+    h = d?.bodyHeight ? d.bodyHeight * Math.abs(img.scaleY) : img.displayHeight * img.originY;
+  return view.y + (img.y - h * pay) * view.scaleY;
+}
 function be(e, t, s, a = 1) {
   let i = et[t];
   if (e.texture.key !== t) e.setTexture(t, 0);
@@ -21844,7 +21852,7 @@ class Ms {
       this.view.add([r, n]),
       this.view.add(e.add.ellipse(0, 2, 70, 20, 0, 0.3)),
       (this.ust = Math.round((xt["kahraman_" + t.id]?.h ?? 150) * Ts + 16)),
-      (this.marker = e.add.container(0, -this.ust - 30)));
+      (this.marker = e.add.container(0, -this.ust - 54)));
     let o = e.add.graphics();
     if (M("ikon_tac")) this.marker.add(wt(C(e, 0, -2, "ikon_tac", 1), 46));
     else (o.fillStyle(1840142, 0.9),
@@ -21875,7 +21883,7 @@ class Ms {
       o.fillCircle(-7, 6, 1.8),
       o.fillCircle(7, 6, 1.8),
       this.marker.add(o),
-      e.tweens.add({ targets: this.marker, y: -this.ust - 40, yoyo: !0, repeat: -1, duration: 900, ease: "Sine.InOut" }));
+      e.tweens.add({ targets: this.marker, y: -this.ust - 64, yoyo: !0, repeat: -1, duration: 900, ease: "Sine.InOut" }));
     let l = "kahraman_" + t.id + "_yuru";
     if (Q(l)) {
       if (((this.walkAnim = l), (this.img = Ft(e, l, "kahraman_" + t.id, Ts)), Q("kahraman_" + t.id + "_saldiri")))
@@ -25704,11 +25712,20 @@ class Rs extends Phaser.Scene {
     // düşük canda kızıl nabız; boss barı büyük ve onda bir bölmeli; kalkan üstte buz mavisi şerit
     let dt = Math.min(0.1, (this.game.loop.delta || 16) / 1000),
       zaman = this.time.now / 1000,
+      CERCEVE = { dusman: "bar_cerceve_dusman", elit: "bar_cerceve_elit", boss: "bar_cerceve_boss", kahraman: "bar_cerceve_dost", asker: "bar_cerceve_dost", insa: "bar_cerceve_dost" },
       KEN = { dusman: 4602422, elit: 13081150, boss: 14726224, kahraman: 13938487, asker: 6987402 },
+      BOY = { boss: 13, kahraman: 11 },
+      // barın üst kenarı: çerçevenin alt kenarı tepenin 4 px üstünde kalır (tüm birimlerde aynı kural)
+      uzerine = (ust, w, tur) => {
+        let h = BOY[tur] ?? 8,
+          ck = CERCEVE[tur],
+          K = M(ck) ? BAR_KANAL[ck] : null;
+        return ust - 4 - (K ? (h / (K[3] - K[2])) * (1 - K[2]) : h + 3);
+      },
       yr = (x, y, w, h, r) => (w <= 0 ? 0 : w < h ? e.fillRect(x, y, w, h) : e.fillRoundedRect(x, y, w, h, Math.min(r, w / 2))),
       t = (s, a, i, r, n, o, ob, tur = "dusman") => {
         r = Math.max(0, Math.min(1, r));
-        let h = tur === "boss" ? 13 : tur === "kahraman" ? 11 : 8,
+        let h = BOY[tur] ?? 8,
           x0 = s - i / 2,
           R = h / 2;
         // hasar izi
@@ -25720,7 +25737,7 @@ class Rs extends Phaser.Scene {
           else ob.barIz = Math.max(r, ob.barIz - dt * 0.55);
         }
         let iz = ob?.barIz ?? r,
-          ck = { dusman: "bar_cerceve_dusman", elit: "bar_cerceve_elit", boss: "bar_cerceve_boss", kahraman: "bar_cerceve_dost", asker: "bar_cerceve_dost", insa: "bar_cerceve_dost" }[tur],
+          ck = CERCEVE[tur],
           dk = { dusman: "bar_dolgu_kirmizi", elit: "bar_dolgu_kirmizi", boss: "bar_dolgu_altin", kahraman: "bar_dolgu_yesil", asker: "bar_dolgu_yesil", insa: "bar_dolgu_altin" }[tur],
           resimli = M(ck) && M(dk);
         if (resimli) {
@@ -25779,9 +25796,10 @@ class Rs extends Phaser.Scene {
     }
     for (let s of this.enemies) {
       if (!s.alive) continue;
-      let a = s.y - (s.boss ? 178 : s.def.id === "wolf" ? 100 : 132) * s.scale;
+      let tur = s.boss ? "boss" : s.elite ? "elit" : "dusman",
+        a = uzerine(figurUstu(s.view, s.body, s.flying ? 1.15 : 1), s.boss ? 130 : 60, tur);
       if (s.hp < s.maxHp || s.elite || s.shieldHp > 0)
-        t(s.x, a, s.boss ? 130 : 60, s.hp / s.maxHp, s.boss ? 15228448 : s.elite ? 11027210 : 13379634, s.shieldHp / s.maxHp, s, s.boss ? "boss" : s.elite ? "elit" : "dusman");
+        t(s.x, a, s.boss ? 130 : 60, s.hp / s.maxHp, s.boss ? 15228448 : s.elite ? 11027210 : 13379634, s.shieldHp / s.maxHp, s, tur);
       let i = s.x - 26,
         r = a - 17,
         n = (o, k) => {
@@ -25802,7 +25820,8 @@ class Rs extends Phaser.Scene {
     for (let s of this.allFighters()) {
       let a = s === this.hero;
       if (!a && s.hp >= s.maxHp) continue;
-      t(s.x, s.y - (a ? (s.ust ?? 148) : 96), a ? 90 : 44, s.hp / s.maxHp, a ? 4441904 : 5612102, 0, s, a ? "kahraman" : "asker");
+      let tur = a ? "kahraman" : "asker";
+      t(s.x, uzerine(figurUstu(s.view, s.img), a ? 90 : 44, tur), a ? 90 : 44, s.hp / s.maxHp, a ? 4441904 : 5612102, 0, s, tur);
     }
     for (let k = this.barN; k < this.barHavuz.length; k++) this.barHavuz[k].setVisible(!1);
   }

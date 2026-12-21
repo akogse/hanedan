@@ -246,3 +246,5 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `gorsel_kilidi` (N146e) | Kemik Kralı yeteneği mavi alev kalıntısıyla bitiyordu | md5 |
 | `gorsel_kilidi` (N146f) | Garrik saldırı 9/12: bacak üstünde gri kılıç izi | md5 |
 | `kirp_ktx` | yalniz KTX2 sayfanin kare yerlesimi kaydi silinmis: animasyonlar yanlis dilimlenir (ikinci sopa/pelerin parcasi) | statik |
+| `can_bari_tepede` | Can bari sabit yukseklikteydi: Garrik ve askerlerde kafayi ortuyordu; bar artik figurun cizili boyunun ustunde | statik |
+| `can_bari_sabit_boy` | Ayni kusur: s.y eksi elle yazilmis sayi geri donmesin | statik |
