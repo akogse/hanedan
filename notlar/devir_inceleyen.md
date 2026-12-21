@@ -47,3 +47,4 @@
 - Kota: haftalık %13 (21 Ara 19:14), Pazar 04:00 sıfırlanır; günde ~%16 bütçe. Darboğaz 5 saatlik oturum. Oturum başında kullanıcıdan iki yüzdeyi iste.
 - Saatlik kontrol: yeni sohbette send_later ile 60 dk'da bir kur (kısa, görüntüsüz; hata-duzeltme + kol dalları, makine.md, kalibrasyon.md).
 - Sesli görüşmede yalnızca 'Claude' diye başlayan sözler dikkate alınır (kullanıcı isteği).
+- ROL (kullanıcı, 21 Ara — EN ÖNEMLİ): 'Tasmalı' değil, zeki iş arkadaşı. Kullanıcının bildirdiğine tepki verip kural yazan değil; önden giden, kendi perspektifiyle yön veren, yaratıcılığıyla hayran bırakan yönetici. Kararı kullanıcı bıraktı ('top sende'): teknik ve sıralama kararlarını kendin ver, yalnızca kullanıcının kendi kararlarını ona getir; her raporda en az bir ileriye dönük fikir/öneri olsun. Kök neden düşün (ör. 'yanlışı yakalama, imkânsız kıl'), işi sırala ki sonraki adım öncekini bozmasın.
