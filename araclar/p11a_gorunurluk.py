@@ -8,7 +8,7 @@ ALFA = {'amb_kul': ARG[0] or 1.0, 'amb_toz': ARG[1] or 1.0, 'amb_altin_huzme': 0
 OLC = {'amb_kul': ARG[2] or 1.0, 'amb_toz': ARG[3] or 1.0, 'amb_altin_huzme': 1.0, 'amb_mum_isigi': 1.0}
 W, H = 2796, 1290
 for ad in ('amb_kul', 'amb_toz'):
-    c = cv2.VideoCapture(os.path.join(KOK, 'canli', ad + '.webm')); n = int(c.get(7)); kay = []
+    c = cv2.VideoCapture(os.path.join(KOK, 'canli', ad + '.mp4')); n = int(c.get(7)); kay = []
     for i in range(0, n, 20):
         c.set(1, i); ok, x = c.read()
         if not ok: continue

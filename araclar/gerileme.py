@@ -991,9 +991,10 @@ yok('panel_golge_kod_golgesi', 'us() altına eski kodla çizilen kayık siyah di
 var('panel_golge_kartsiz', 'Mağaza/ödül kartları gölgesiz kalmalı (us(..., !1)); kartlara gölge eklenirse ızgara kirlenir ve doku yükü artar', r'us\(this, CW, CH, !1\)', r'us\(this, KW, KH, !1\)')
 var('ambiyans_dokunmaz', 'Ambiyans dokunmayı engellemez (input açılmaz), ADD karışım, pencere kapanınca yok edilir: hayalet video bellekte kalıp sızıntı yapar / düğmeleri örter (karşı ölçü: PERF=1 bellek, kapanışta sc._amb boş)', r'setBlendMode\(Phaser\.BlendModes\.ADD\)\.setAlpha\(0\)\.setVisible\(!1\)', r'if \(!this\._ambKal \|\| this\._amb\?\.ambTur !== this\._ambKal\) ambiyansBirak\(this\)', r'ambiyansBirak\(this\);\s*\n\s*solarakSil\(this, s\)')
 yok('ambiyans_etkilesimli', 'Ambiyans videosu etkileşimli yapılırsa pencerenin düğmelerini yutar', r'ambiyansKur[\s\S]{0,900}setInteractive')
-@kontrol('ambiyans_dosyalari', 'Ambiyans webm dosyaları eksik/yeniden adlanmış: video 404 olur, ekran ambiyanssız kalır (karşı ölçü: dosya var, döngü ilk-son kare farkı kaynakla aynı)')
+yok('ambiyans_webm', 'Ambiyans webm/VP9 geri gelirse iOS WebView oynatamaz (KARAR N167-3: tek biçim mp4)', r'canli/amb_[a-z_]+\.webm')
+@kontrol('ambiyans_dosyalari', 'Ambiyans mp4 dosyaları (H.264, amb_uret.yml) eksik/yeniden adlanmış: video 404 olur, ekran ambiyanssız kalır (karşı ölçü: dosya var, döngü ilk-son kare farkı kaynakla aynı)')
 def _():
-    return [f'eksik: canli/{a}.webm' for a in ('amb_altin_huzme', 'amb_kul', 'amb_mum_isigi', 'amb_toz') if not os.path.exists(yol('canli', a + '.webm'))] + ([] if os.path.exists(yol('assets', 'ui', 'panel_golge.webp')) else ['eksik: assets/ui/panel_golge.webp'])
+    return [f'eksik: canli/{a}.mp4' for a in ('amb_altin_huzme', 'amb_kul', 'amb_mum_isigi', 'amb_toz') if not os.path.exists(yol('canli', a + '.mp4'))] + ([] if os.path.exists(yol('assets', 'ui', 'panel_golge.webp')) else ['eksik: assets/ui/panel_golge.webp'])
 
 def calistir(yalniz_statik=False, sec=None):
     bulgu = statik(sec)

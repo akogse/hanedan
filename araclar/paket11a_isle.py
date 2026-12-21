@@ -2,7 +2,7 @@
 Kullanım: python -E -P araclar/paket11a_isle.py <ham_klasor>   (ham klasör depo dışında, yeni boş klasör olmalı)
 Üretir:
   assets/ui/panel_golge.webp      beyaz zemindeki gölge haritası -> siyah renk + alfa = 255 - değer, yarı boyuta indirilmiş (627x627)
-  canli/amb_<ad>.webm             ADD karışımlı ambiyans döngüsü (siyah zemin), son kare (ilk kareyle özdeş) atılır -> dikişsiz döngü
+  (ambiyans videoları artık araclar/amb_mp4.py + amb_uret.yml ile mp4; bu betik yalnız gölgeyi üretir. Aşağıdaki webm kolu ESKİ, kullanılmaz)
 Gölge ölçüsü (ham 1254x1254, kendi 50% noktalarından): gölge dikdörtgeni x 209..1049, y 371..900; kenar profili x 450..850 ve y 520..730
 aralığında sabit (köşe yarıçapı büyük). 9 dilim çizgileri bu sabit aralıkta: ham L450 R404 T520 B524 -> yarı boyutta
 PANEL_GOLGE (kaynak/arayuz.js) ile AYNI olmalı: boy 627, sol 225, sağ 202, üst 260, alt 262; panel kenarı (50% noktası)
@@ -56,4 +56,5 @@ def video(ad, w, h):
 
 if __name__ == '__main__':
     golge()
-    for ad, (w, h) in AMB.items(): video(ad, w, h)
+    if '--webm' in sys.argv:  # eski yol (N167-3 ile bırakıldı): yalnız yerel deneme
+        for ad, (w, h) in AMB.items(): video(ad, w, h)

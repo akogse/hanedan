@@ -11442,14 +11442,15 @@ function videoIlk(u) {
 function videoAdres(u, sn = 2500) {
   return Promise.race([videoHazirla(u), new Promise((r) => setTimeout(() => r(videoBlob[u] ?? u), sn))]);
 }
+// KARAR N167-3: tek biçim H.264 mp4 (Android/Chrome ve iOS/Safari ikisi de oynatır; webm/VP9 iOS WebView'de güvenilmez, iki biçim bakım yükü). Kodlama: amb_uret.yml (Actions).
 // N164: AMBİYANS (sanat_yonetimi ilke 6): ekran türüne göre ADD karışımlı, çok hafif video döngüsü. Pencerenin ÜSTÜNDE durur ama
 // dokunmayı engellemez (input hiç açılmaz); pencere kapanınca yok edilir (video dokusu VIDEO_YAMA ile bırakılır). Tek ambiyans / sahne.
 // alfa: karışım şiddeti, olcek: >1 ise büyütülür (parçacık iriye çıkar, seyreğe düşer; kırpılır). Telefonda ölçüm: araclar/gerileme.py (ambiyans satırı).
 var AMBIYANS = {
-  huzme: { video: "canli/amb_altin_huzme.webm", alfa: 0.3, en: 16 / 9 },
-  kul: { video: "canli/amb_kul.webm", alfa: 1, en: 16 / 9 },
-  mum: { video: "canli/amb_mum_isigi.webm", alfa: 0.4, en: 1, boy: 1.5 },
-  toz: { video: "canli/amb_toz.webm", alfa: 1, en: 16 / 9 },
+  huzme: { video: "canli/amb_altin_huzme.mp4", alfa: 0.3, en: 16 / 9 },
+  kul: { video: "canli/amb_kul.mp4", alfa: 1, en: 16 / 9 },
+  mum: { video: "canli/amb_mum_isigi.mp4", alfa: 0.4, en: 1, boy: 1.5 },
+  toz: { video: "canli/amb_toz.mp4", alfa: 1, en: 16 / 9 },
 };
 function ambiyansBirak(sc, hemen) {
   let v = sc._amb;
