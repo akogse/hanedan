@@ -13,3 +13,4 @@
 21.12 19:20 | N132 tur1: 13/17 (%76); profil guncellendi, tur2 kacan 4 vakada
 21.12 19:21 | Gece dongusu: yeni N yok. Suren: goz tur2 duzeltme, Kol E sunucu, kalibrasyon tur2
 21.12 19:24 | N132: kumulatif 17/17 (iki goz: genel + malzeme/yazi); tam bastan tekrar yapilmadi, istersen kosarim. Push edildi
+21.12 19:25 | PUSH Kol E (N139, kapali; emulator Java bekliyor). Goz tur2 duzeltme suruyor
