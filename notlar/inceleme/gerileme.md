@@ -116,3 +116,45 @@ N70: yazi_en_kucuk_boy, pencere_tek_hareket, kahraman_rozet_kilitli. N71/N93: ta
 - Bu betikte olmayıp geçidin başka yerinde olanlar: taşma/binişme/kontrast (`kalite_gecidi.py`), cam oturması (`cam_uret.denetle`), yuva kuralı.
 - Süreç kuralları (N92, N96, N101, N110, N111, N116, N118, N123, N131): kod kusuru değil.
 - Henüz kontrolü olmayan kod düzeltmeleri: N74 kule zemine oturma değerleri (Simyacı/Balista originleri), N75 sandık üstü yazı, N83 küçük ekran taramasında düzeltilen tekil hizalamalar, N92/N94/N95 tekil yerleşim düzeltmeleri, N118-B rozet/hap görselleri, N119-N122 cam kapsamı (yalnız cam oturması), N124 tekil taşmalar.
+
+## N131: yazılı kurallardan gelen kontroller
+
+Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
+
+| kontrol | kural | nasıl yakalar |
+|---|---|---|
+| `kod_cizimi_graphics` | Kural 5: kodla yeni çizim (graphics) eklendi | statik (N131 kural kontrolü) |
+| `kod_cizimi_sekil` | Kural 5: kodla yeni şekil (rectangle/circle/...) eklendi | statik (N131 kural kontrolü) |
+| `kod_cizimi_zemin` | Kural 5: düz renk zeminli yazı etiketi | statik (N131 kural kontrolü) |
+| `buyuk_harf_yerelsiz` | T21/N83: yerelsiz toUpperCase (i → I, İ kaybolur) | statik (N131 kural kontrolü) |
+| `sayi_cihaz_yereli` | T21: sayı biçimi oyunun diline değil cihaza bağlı | statik (N131 kural kontrolü) |
+| `sayi_binlik` | N105: binlik ayırıcı TR "." EN "," | statik (N131 kural kontrolü) |
+| `yazi_cozunurluk` | N117: yazı dokusu cihaz piksel oranında üretilmiyor (bulanık) | statik (N131 kural kontrolü) |
+| `tekrar_dene_yok` | P8: oyuncuya "Tekrar dene" ekranı | statik (N131 kural kontrolü) |
+| `dugme_tepkisi` | P9/O3: düğme dokununca basılma ve ses vermiyor | statik (N131 kural kontrolü) |
+| `dugme_tepkisi_menu` | P9/O3: menü düğmesi tepkisiz | statik (N131 kural kontrolü) |
+| `emoji_kodda_yok` | N97/P1: sözlük dışında, koddaki bir metinde emoji/özel simge | statik (N131 kural kontrolü) |
+| `ses_cagri_dosyali` | N106: kodda çağrılan sesin dosyası yok (sessiz an) | statik (N131 kural kontrolü) |
+| `metin_mantik` | N127/T26: ekrandaki sayı/vaat koddaki değerle tutmuyor (araclar/metin_mantik.py, node ister) | statik (N131 kural kontrolü) |
+| `envanter_eksilmez` | Kural 1/4a: eski sürümde olan efekt, görsel ya da ses yenisinde yok | statik (N131 kural kontrolü) |
+| `denge_zor_kilidi` | Dokunulmayacaklar: bölüm zorluk (zor) değerleri değişti | statik (N131 kural kontrolü) |
+| `kayit_anahtari` | Dokunulmayacaklar: kayıt anahtarı/biçimi değişirse eski ilerleme kaybolur | statik (N131 kural kontrolü) |
+| `cam_kapsami` | N122: cam parşömen/kurdele/madalyon/mühür gibi malzemeye uygulanmış | statik (N131 kural kontrolü) |
+| `reklam_siniri` | N58: geçiş reklamı sınırı gevşetilmiş (ilk 5 bölüm, 3 savaşta bir, en az 3 dk) | statik (N131 kural kontrolü) |
+| `reklam_izin_sirasi` | N58: önce AB onay formu, sonra iOS izleme izni; reddedilirse kişiselleştirilmemiş | statik (N131 kural kontrolü) |
+| `puan_penceresi` | N62: puanlama en çok 3 kez, 30 gün arayla, ilk oturumda değil | statik (N131 kural kontrolü) |
+| `magaza_sartlari` | N58: olasılıklar, geri yükleme, koşullar ve gizlilik bağlantısı (Apple) | statik (N131 kural kontrolü) |
+| `demo_uygulamada_yok` | N118/N103: "Demo: örnek fiyatlar" gerçek uygulamada görünüyor | statik (N131 kural kontrolü) |
+| `dsn_kodda_yok` | N113: Sentry DSN koda gömülmüş | statik (N131 kural kontrolü) |
+| `rapor_anonim` | N113: hata raporunda IP/konum çıkarımı açık | statik (N131 kural kontrolü) |
+| `rapor_replay_yok` | N113: oturum tekrarı (replay) eklendi | statik (N131 kural kontrolü) |
+| `eklenti_surumu_sabit` | N58: mağaza/reklam eklentisi sürümü sabit değil (^ ya da ~) | statik (N131 kural kontrolü) |
+| `ios_xcode_sabit` | N65: xcode "latest" bırakılmış | statik (N131 kural kontrolü) |
+| `ios_testflight_bekleme` | N66: submit_to_testflight false olmalı | statik (N131 kural kontrolü) |
+| `acilis_zemini_native` | N69: iOS/Android açılış görseli siyah değil | statik (N131 kural kontrolü) |
+| `akis_magaza_sikistir_yok` | N54: magaza_sikistir.py (kalite kaybı) bir iş akışında çağrılıyor | statik (N131 kural kontrolü) |
+| `gerileme_listesi_tam` | N130-A: kontrolün notlar/inceleme/gerileme.md satırı yok | statik (N131 kural kontrolü) |
+| `yuva_gecitte` | N130-B: yuva kuralı geçitten düşmüş | statik (N131 kural kontrolü) |
+| `gecit_cozunurluk` | N130-C: geçit görüntüsü cihaz çözünürlüğünde değil | statik (N131 kural kontrolü) |
+| `test_uc_hata` | N53: test pageerror yanında oyunun HATA panelini de saymalı | statik (N131 kural kontrolü) |
+| `bagimsiz_goz_sarti` | N131/N132: kalibrasyonsuz ve bağımsız rapor olmadan "GEÇİT TEMİZ" yazılmış | statik (N131 kural kontrolü) |

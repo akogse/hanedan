@@ -3,7 +3,7 @@
 #           python araclar/gerileme.py --statik   (tarayıcısız)
 #           python araclar/gerileme.py --sec ad,ad  (yalnız bu kontroller)
 # Yeni bir kusur düzeltildiğinde buraya kontrolü, notlar/inceleme/gerileme.md'ye satırı eklenir.
-import functools, hashlib, json, os, re, struct, sys, threading
+import functools, hashlib, json, os, re, struct, subprocess, sys, threading
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -282,6 +282,141 @@ def _():
     k = json.loads(oku(KILIT))
     return [f'{a}: tanım değişmiş ya da yok (bilerek ise --kilitle)' for a in KILITLI_ANIM if not anim_tanimi(a) or anim_tanimi(a) != k['anim'].get(a)]
 
+# ---------------------------------------------------------------- N131: yazılı kurallar (tablo: notlar/inceleme/testsiz_kurallar.md)
+def tavan(ad, kusur, desen, en_cok):
+    """Mandal: kuralı çiğneyen kalıbın sayısı artamaz. Azaldıysa sayı buradan düşürülür."""
+    def fn():
+        n = len(re.findall(desen, oyun()))
+        return [f'{desen}: {n} > tavan {en_cok}'] if n > en_cok else []
+    STATIK.append((ad, kusur, fn))
+
+# Kural 5 / N80 / P1: görsel olan kodla çözülmez (bugünkü kullanım tavan; yenisi eklenemez)
+tavan('kod_cizimi_graphics', 'Kural 5: kodla yeni çizim (graphics) eklendi', r'(?:add|make)\.graphics\(', 148)
+tavan('kod_cizimi_sekil', 'Kural 5: kodla yeni şekil (rectangle/circle/...) eklendi', r'add\.(?:rectangle|circle|ellipse|triangle|line|star|polygon)\(', 93)
+yok('kod_cizimi_zemin', 'Kural 5: düz renk zeminli yazı etiketi', r'backgroundColor:(?!\s*"#000000")[^,\n}]*')
+tavan('buyuk_harf_yerelsiz', 'T21/N83: yerelsiz toUpperCase (i → I, İ kaybolur)', r'\.toUpperCase\(\)', 4)
+yok('sayi_cihaz_yereli', 'T21: sayı biçimi oyunun diline değil cihaza bağlı', r'toLocaleString\(\s*\)')
+var('sayi_binlik', 'N105: binlik ayırıcı TR "." EN ","', r'toLocaleString\(Ue\(\)\)', yer=r'function sayiYaz\(')
+var('yazi_cozunurluk', 'N117: yazı dokusu cihaz piksel oranında üretilmiyor (bulanık)', r'\.setResolution\(')
+yok('tekrar_dene_yok', 'P8: oyuncuya "Tekrar dene" ekranı', r'"(?:[^"\\\n]|\\.)*(?:[Tt]ry [Aa]gain|[Tt]ekrar [Dd]ene(?!y))(?:[^"\\\n]|\\.)*"')
+var('dugme_tepkisi', 'P9/O3: düğme dokununca basılma ve ses vermiyor', r'"pointerdown"', r'V\("click"', yer=r'function F\(')
+var('dugme_tepkisi_menu', 'P9/O3: menü düğmesi tepkisiz', r'"pointerdown"', r'V\("click"', yer=r'function menuDugme\(')
+
+@kontrol('emoji_kodda_yok', 'N97/P1: sözlük dışında, koddaki bir metinde emoji/özel simge')
+def _():
+    emoji = re.compile(u'[\u2139\u2300-\u23ff\u25a0-\u27bf\u2b00-\u2bff\U0001F000-\U0001FAFF]')
+    out = [f'oyun.js: {m.group(0)[:60]}' for m in re.finditer(r'"(?:[^"\\\n]|\\.)*"', oyun()) if emoji.search(m.group(0))]
+    # bugün kalan 10: görseli varsa gizlenen kapatma/hilal karakterleri ve sv_el yokken çizilen ok (yenisi eklenemez)
+    return [f"emoji/simge sayısı {len(out)} > tavan 10; son: {out[-1]}"] if len(out) > 10 else []
+
+@kontrol('ses_cagri_dosyali', 'N106: kodda çağrılan sesin dosyası yok (sessiz an)')
+def _():
+    var_ = {f.rsplit('.', 1)[0] for f in os.listdir(yol('ses'))}
+    ad = set(re.findall(r'(?<![\w.$])(?:V|Ie)\("([a-z0-9_]+)"\s*[,)]', oyun()))
+    if len(ad) < 20: return [f'ses çağrıları okunamadı ({len(ad)})']
+    return [f'sessiz: {a}' for a in sorted(ad) if a not in var_ and 'ses_' + a not in var_ and not any(v.startswith(a + '_') for v in var_)]
+
+@kontrol('metin_mantik', 'N127/T26: ekrandaki sayı/vaat koddaki değerle tutmuyor (araclar/metin_mantik.py, node ister)')
+def _():
+    r = subprocess.run([sys.executable, yol('araclar', 'metin_mantik.py')], capture_output=True, cwd=KOK, timeout=120, env={**os.environ, 'PYTHONIOENCODING': 'utf-8'})
+    return [] if r.returncode == 0 else (r.stdout + r.stderr).decode('utf-8', 'replace').strip().splitlines()[-6:]
+
+# Kural 1 ve 4a: hiçbir efekt/görsel/ses sessizce düşmez; Dokunulmayacaklar: denge zorlukları
+ENVANTER = 'araclar/kural_envanteri.json'
+def envanter_durumu():
+    s = oyun() + oku('kaynak/sablon.html')
+    return {'dosya': sorted(set(re.findall(r'(?:assets|ses|canli|acilis)/[\w./-]+\.(?:webp|png|jpg|mp3|mp4|webm)', s))),
+            'efekt_ses': sorted(set(re.findall(r'\b(?:efx|anim)_\w+', s)) | set(re.findall(r'(?<![\w.$])(?:V|Ie)\("([a-z0-9_]+)"\s*[,)]', s))),
+            'zor': re.findall(r'(?m)^\s+zor: ([\d.]+),', oyun())}
+
+@kontrol('envanter_eksilmez', 'Kural 1/4a: eski sürümde olan efekt, görsel ya da ses yenisinde yok')
+def _():
+    eski, yeni = json.loads(oku(ENVANTER)), envanter_durumu()
+    return [f'eksildi ({k}): {x} (bilerek ise --kilitle)' for k in ('dosya', 'efekt_ses') for x in sorted(set(eski[k]) - set(yeni[k]))][:20]
+
+@kontrol('denge_zor_kilidi', 'Dokunulmayacaklar: bölüm zorluk (zor) değerleri değişti')
+def _():
+    return [] if json.loads(oku(ENVANTER))['zor'] == envanter_durumu()['zor'] else ['zor değerleri kilitten farklı (inceleyen onayıyla: --kilitle)']
+
+var('kayit_anahtari', 'Dokunulmayacaklar: kayıt anahtarı değişirse eski ilerleme kaybolur', r'KAYIT = "hanedan-kusatmasi-save-v1",', r'getItem\("hanedan-kusatmasi-save-v1"\)', r'setItem\("hanedan-kusatmasi-save-v1", JSON')
+
+@kontrol('cam_kapsami', 'N122: cam parşömen/kurdele/madalyon/mühür gibi malzemeye uygulanmış')
+def _():
+    m = re.search(r'(?ms)^DUGME = \{.*?\}\s*$', oku('araclar/cam_uret.py'))
+    if not m: return ['cam listesi (DUGME) okunamadı']
+    return [f'cam listesinde: {a}' for a in re.findall(r"'(\w+)': \(", m.group(0)) if re.search(r'parsomen|tomar|kurdele|madalyon|muhur|vakayiname|mektup', a)]
+
+# mağaza, reklam, gizlilik
+@kontrol('reklam_siniri', 'N58: geçiş reklamı sınırı gevşetilmiş (ilk 5 bölüm, 3 savaşta bir, en az 3 dk)')
+def _():
+    out = []
+    for ad, en_az in (('gecisIlkBolum', 5), ('gecisSavasAraligi', 3), ('gecisDakika', 3)):
+        m = re.search(r'(?m)^\s+' + ad + r': (\d+)', oyun())
+        if not m or int(m.group(1)) < en_az: out.append(f'{ad} < {en_az}')
+    g = govde(r'function gecisGerekli\(')
+    out += [f'gecisGerekli içinde yok: {d}' for d in ('reklamsiz', 'muhurAktif', 'odulluZaman', *[f'REKLAM.{a}' for a in ('gecisIlkBolum', 'gecisSavasAraligi', 'gecisDakika')]) if d not in g]
+    return out
+
+@kontrol('reklam_izin_sirasi', 'N58: önce AB onay formu, sonra iOS izleme izni; reddedilirse kişiselleştirilmemiş')
+def _():
+    g = govde(r'async function reklamBaslat\(')
+    a, b = g.find('showConsentForm'), g.find('requestTrackingAuthorization')
+    return [] if 0 <= a < b and 'npa: !kisisel' in g else ['onay sırası ya da npa bozuk']
+
+var('puan_penceresi', 'N62: puanlama en çok 3 kez, 30 gün arayla, ilk oturumda değil', r'>= 3', r'30 \* 864e5', r'PUAN_ILK_OTURUM', r'requestReview', yer=r'function puanSor\(')
+var('magaza_sartlari', 'N58: olasılıklar, geri yükleme, koşullar ve gizlilik bağlantısı (Apple)', r'm\("gan\.olasilik"\)', r'Odeme\.geriYukle\(\)', r'stdeula', r'gizlilik\.html')
+var('demo_uygulamada_yok', 'N118/N103: "Demo: örnek fiyatlar" gerçek uygulamada görünüyor', r'DEMO_ODEME && !Odeme\.uygulama\(\) && [^\n]*"mg\.demo"')
+yok('dsn_kodda_yok', 'N113: Sentry DSN koda gömülmüş', r'https://[0-9a-f]{16,}@[\w.-]+/\d+')
+var('rapor_anonim', 'N113: hata raporunda IP/konum çıkarımı açık', r'infer_ip: "never"', r'geo: \{\}')
+yok('rapor_replay_yok', 'N113: oturum tekrarı (replay) eklendi', r'replayIntegration|@sentry/replay')
+
+@kontrol('eklenti_surumu_sabit', 'N58: mağaza/reklam eklentisi sürümü sabit değil (^ ya da ~)')
+def _():
+    d = json.loads(oku('package.json'))['dependencies']
+    return [f'{a}: {d.get(a, "yok")}' for a in ('@capacitor-community/admob', '@capacitor-community/in-app-review', 'cordova-plugin-purchase') if not re.fullmatch(r'\d+\.\d+\.\d+', d.get(a, ''))]
+
+var('ios_xcode_sabit', 'N65: xcode "latest" bırakılmış', r'xcode: 27\.\d+', dosya='codemagic.yaml')
+var('ios_testflight_bekleme', 'N66: submit_to_testflight false olmalı', r'submit_to_testflight: false', dosya='codemagic.yaml')
+var('acilis_zemini_native', 'N69: iOS/Android açılış görseli siyah değil', r'Splash\.imageset', r'windowSplashScreenBackground', dosya='codemagic.yaml')
+
+@kontrol('akis_magaza_sikistir_yok', 'N54: magaza_sikistir.py (kalite kaybı) bir iş akışında çağrılıyor')
+def _():
+    d = ['codemagic.yaml'] + ['.github/workflows/' + f for f in os.listdir(yol('.github', 'workflows'))]
+    return [f for f in d if re.search(r'(?m)^[^#\n]*magaza_sikistir', oku(f))]
+
+# süreç kuralları (dosyadan okunabilenler)
+@kontrol('gerileme_listesi_tam', 'N130-A: kontrolün notlar/inceleme/gerileme.md satırı yok')
+def _():
+    md = oku('notlar/inceleme/gerileme.md')
+    return [f'satır yok: {a}' for a, _k, _f in STATIK + TARAYICI if f'`{a}`' not in md]
+
+@kontrol('yuva_gecitte', 'N130-B: yuva kuralı geçitten düşmüş')
+def _():
+    g = oku('araclar/kalite_gecidi.py')
+    y = json.loads(oku('araclar/yuvalar.json'))
+    out = [f'geçitte yok: {d}' for d in ('yuva_denetle(d, ekle)', 'gerileme.calistir()', 'cam_uret.denetle()', 'sys.exit(1)') if d not in g]
+    return out + ([f'yuvalar.json küçülmüş ({len(y)})'] if len(y) < 20 else [])
+
+@kontrol('gecit_cozunurluk', 'N130-C: geçit görüntüsü cihaz çözünürlüğünde değil')
+def _():
+    g = oku('araclar/kalite_gecidi.py')
+    return [] if "'932x430,844x390'" in g and 'device_scale_factor=3' in g else ['932x430 @3x (2796x1290) varsayılanı yok']
+
+@kontrol('test_uc_hata', 'N53: test pageerror yanında oyunun HATA panelini de saymalı')
+def _():
+    return [f'{d}: {x} toplanmıyor' for d in ('araclar/gerileme.py', 'araclar/kalite_gecidi.py') for x in ('pageerror', 'HATA #') if x not in oku(d)]
+
+@kontrol('bagimsiz_goz_sarti', 'N131/N132: kalibrasyonsuz ve bağımsız rapor olmadan "GEÇİT TEMİZ" yazılmış')
+def _():
+    p = yol('notlar', 'inceleme', 'onay_bekleyen.md')
+    if not os.path.exists(p) or not re.search(r'(?m)^[#*\- ]*GEÇİT TEMİZ', oku('notlar/inceleme/onay_bekleyen.md')): return []
+    out = []
+    d = yol('notlar', 'inceleme', 'bagimsiz')
+    if not os.path.isdir(d) or not os.listdir(d): out.append('notlar/inceleme/bagimsiz/ raporu yok')
+    k = yol('notlar', 'inceleme', 'kalibrasyon.md')
+    if not os.path.exists(k) or 'KALİBRASYON TAMAM' not in oku('notlar/inceleme/kalibrasyon.md'): out.append('KALİBRASYON TAMAM yok')
+    return out
+
 def statik(sec=None):
     bulgu = []
     for ad, kusur, fn in STATIK:
@@ -476,7 +611,8 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if '--kilitle' in a:
         with open(yol(KILIT), 'w', encoding='utf-8') as f: json.dump(kilit_durumu(), f, indent=1)
-        print('kilit yazıldı:', KILIT); sys.exit(0)
+        with open(yol(ENVANTER), 'w', encoding='utf-8') as f: json.dump(envanter_durumu(), f, indent=1)
+        print('kilit yazıldı:', KILIT, ENVANTER); sys.exit(0)
     sec = a[a.index('--sec') + 1].split(',') if '--sec' in a else None
     bulgu = calistir('--statik' in a, sec)
     for ad, kusur, x in bulgu: print(f'KIRMIZI {ad}: {kusur} -> {x}')
