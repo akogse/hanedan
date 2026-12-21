@@ -3,8 +3,9 @@
   "private": true,
   "description": "Hanedan Kuşatması sunucu tarafı (Firebase). Oyuncuya kapalı.",
   "scripts": {
-    "test": "node --test test/cekirdek.test.js test/servis.test.js test/istemci.test.js test/sarmalayici.test.js test/dunya.test.js",
+    "test": "node --test test/cekirdek.test.js test/servis.test.js test/istemci.test.js test/sarmalayici.test.js test/dunya.test.js test/maliyet.test.js",
     "yuk": "node test/yuk.js",
+    "okuma": "node test/okuma_olc.js",
     "yuk:emulator": "firebase emulators:exec --only firestore --project demo-hanedan \"node test/yuk.js --emulator\"",
     "kurallar": "firebase emulators:exec --only firestore --project demo-hanedan \"node --test test/kurallar.test.mjs\"",
     "islevler": "firebase emulators:exec --only auth,firestore,functions --project demo-hanedan \"node test/islev_emulator.js\""

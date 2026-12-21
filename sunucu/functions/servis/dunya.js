@@ -4,25 +4,46 @@ const { gecersiz, olmaz, yok } = require("../cekirdek/hata");
 const D = require("../cekirdek/dunya");
 const Z = require("../cekirdek/zaman");
 const skor = require("./skor");
+const O = require("./ozet");
 
 const oyuncu = (u, uid) => ({ gercek: true, tur: "oyuncu", ad: u.ad, puan: u.puan, t: u.t, ben: u.uid === uid });
 const sirala = (a, b) => b.puan - a.puan || a.t - b.t;
+const sozlesme = ({ k, ...r }) => r; // özet satırının iç anahtarı dışarı çıkmaz
 
 // Oyuncunun bu haftaki grubu: gerçek üyeler + açık işaretli gölgeler. Kimlik döndürülmez.
+// N139 maliyet: 31 okuma yerine 2 (üyelik + lig_ozetleri/{grup}). Özet skor yazılırken aynı transaction'da güncellenir (servis/skor.js);
+// yoksa (bu düzeltmeden önce açılmış grup) üyelerden bir kez kurulur.
 async function ligTablosu(db, uid, _, simdi) {
   const hafta = Z.haftaNo(simdi);
   const uyelik = (await db.doc("kullanicilar/" + uid + "/lig_uyelikleri/" + hafta).get()).data();
   if (!uyelik) return { grupId: null, satirlar: [] };
-  const docs = (await db.collection("lig_gruplari/" + uyelik.grupId + "/lig_uyeleri").get()).docs.map((d) => d.data());
-  const satirlar = docs.sort(sirala).map((u, i) => ({ ...(u.gercek === false ? u : oyuncu(u, uid)), sira: i + 1 }));
+  const ozet = (await db.doc(O.ligOzetYolu(uyelik.grupId)).get()).data() || (await O.ligOzetiKur(db, uyelik.grupId, simdi));
+  const ben = O.ozAnahtar(uid, uyelik.grupId);
+  const satirlar = Object.values(ozet.satirlar).sort(sirala).map((u, i) => ({ ...(u.gercek === false ? sozlesme(u) : { ...oyuncu(u, uid), ben: u.k === ben }), sira: i + 1 }));
   return { grupId: uyelik.grupId, satirlar };
 }
 
 // Sıralama + hikâye hanedanları. Efsaneler sıra numarası almaz: yenilecek hedeflerdir.
-async function siralamaTablosu(db, uid, { donem, adet } = {}) {
-  const gercek = await skor.siralama(db, String(donem), { adet: Number.isInteger(adet) && adet > 0 ? adet : 50 });
-  const satirlar = [...gercek.map((u, i) => ({ ...oyuncu(u, uid), sira: i + 1 })), ...D.efsaneler(donem)].sort((a, b) => b.puan - a.puan);
-  return { donem, satirlar };
+// N139 maliyet: varsayılan tablo (ilk 50) siralama_ozetleri/{dönem} içinde kısa süre önbelleğe alınır (günlük 5 dk, haftalık 15 dk,
+// aylık 1 saat): bu sürede N oyuncu 50 yerine 1 okuma öder. Önbellek bayatlığı: oyuncunun kendi yeni puanı en çok bu kadar geç görünür.
+// Özel adet (50 dışı) önbelleği atlar.
+async function siralamaTablosu(db, uid, { donem, adet } = {}, simdi = Date.now()) {
+  const ozel = Number.isInteger(adet) && adet > 0 && adet !== O.SIRALAMA_ADET;
+  let satirlar;
+  if (ozel) satirlar = (await skor.siralama(db, String(donem), { adet })).map((u) => ({ ...oyuncu(u, uid) }));
+  else {
+    const gecerli = String(donem);
+    const ref = /^[gha]-[0-9-]{1,10}$/.test(gecerli) ? db.doc("siralama_ozetleri/" + gecerli) : null; // geçersiz dönemi skor.siralama reddeder
+    let o = ref ? (await ref.get()).data() : null;
+    if (!o || o.t > simdi || simdi - o.t >= O.SIRALAMA_OMUR_MS[gecerli[0]]) {
+      const gercek = await skor.siralama(db, gecerli, { adet: O.SIRALAMA_ADET });
+      o = { t: simdi, satirlar: gercek.map((u) => O.siraSatiri(u, gecerli)), expireAt: new Date(simdi + 2 * O.GUN_MS) };
+      await ref?.set(o).catch(() => {}); // önbellek yazılamazsa çağrı yine doğru yanıt verir
+    }
+    const ben = O.ozAnahtar(uid, gecerli);
+    satirlar = o.satirlar.map((u) => ({ ...oyuncu(u, uid), ben: u.k === ben }));
+  }
+  return { donem, satirlar: [...satirlar.map((u, i) => ({ ...u, sira: i + 1 })), ...D.efsaneler(donem)].sort((a, b) => b.puan - a.puan) };
 }
 
 const sayacYolu = (uid) => "kullanicilar/" + uid + "/sayaclar/meclis";

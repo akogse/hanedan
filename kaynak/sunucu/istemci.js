@@ -12,6 +12,10 @@ var Sunucu = (() => {
     // yalnız sonuncusu anlamlı olan işler
     TEKIL = ["yedekle"];
 
+  // Sohbet okuma sözleşmesi (N139 maliyet): canlı dinleyici her mesajı her üyeye ayrı okuma olarak faturalar (30 üyede 30x).
+  // Açılışta `mesajlar` işleviyle son ACILIS_ADET; ekran açıkken yalnız `sonra` (son görülen t) ile yenile ya da
+  // where(gizli==false).where(t > son).orderBy(t desc).limit(CANLI_TAVAN) dinleyicisi; ekran kapanınca dinleme KAPATILIR.
+  const SOHBET = { ACILIS_ADET: 30, SAYFA_TAVAN: 50, CANLI_TAVAN: 30, DINLE_YALNIZ_EKRAN_ACIKKEN: !0 };
   const istekKimligi = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 
   function kur({ tasiyici = null, depo = null, simdi = Date.now, acik = ACIK } = {}) {
@@ -80,6 +84,6 @@ var Sunucu = (() => {
     const cevrimici = () => ((sonraki = 0), (denemeSayisi = 0), bosalt(!0));
     return { sor, ekle, bosalt, cevrimici, bekleyen: () => kuyruk.length };
   }
-  return { ACIK, ANAHTAR, kur, istekKimligi };
+  return { ACIK, ANAHTAR, SOHBET, kur, istekKimligi };
 })();
 if (typeof module !== "undefined") module.exports = Sunucu;

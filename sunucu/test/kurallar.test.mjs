@@ -26,6 +26,14 @@ const mod = ortam.authenticatedContext("m", { moderator: true }).firestore();
 const anon = ortam.unauthenticatedContext().firestore();
 test.after(() => ortam.cleanup());
 
+test("N139 özet / önbellek belgeleri (lig_ozetleri, siralama_ozetleri, golge_havuzu) istemciye tamamen kapalı", async () => {
+  for (const yol of ["lig_ozetleri/g", "siralama_ozetleri/g-2026-12-21", "golge_havuzu/1_0"]) {
+    await assertFails(getDoc(doc(a, yol)));
+    await assertFails(setDoc(doc(a, yol), { satirlar: {} }));
+    await assertFails(getDoc(doc(anon, yol)));
+  }
+});
+
 test("başkasının verisi okunamaz / yazılamaz", async () => {
   await assertSucceeds(getDoc(doc(a, "kullanicilar/a")));
   await assertFails(getDoc(doc(b, "kullanicilar/a")));
