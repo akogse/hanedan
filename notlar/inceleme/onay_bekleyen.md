@@ -132,3 +132,6 @@ Yeni sayfalar webp yükleniyor; ekran kartı belleği arttı. KTX2 yeniden üret
 
 ## Kullanıcı kararı — Android SDK lisansları (N140)
 Android SDK kurulumu lisans sözleşmesi kabulü istiyor. Sözleşmeyi sizin adınıza kabul etmiyorum; isterseniz kurulumda lisansları kendiniz onaylayın ya da pencereden açıkça "Android SDK lisanslarını kabul et" yazın.
+
+## KARAR GEREKLİ (kullanıcı) — Firebase maliyeti (N161, ayrıntı: N139/maliyet.md)
+Cloud Functions Spark'ta çalışmaz; Spark'ın Firestore kotası da ~140 günlük oyuncuda biter. Blaze (kart) ücretsiz kotaları aynı tutar: ~0 USD (100 oyuncu), ~3 (1.000), ~60 (10.000), ~330 (50.000) USD/ay tahmini. Öneri: çevrimiçi kapalı yayınla, Blaze'e yalnız çevrimiçi açılırken geç, 10/25/50 USD bütçe uyarısı. Onaylıyor musun? Fonksiyonsuz mimari ANAYASA §8'i bozar; öneri: hayır.
