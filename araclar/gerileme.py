@@ -382,7 +382,7 @@ def tavan(ad, kusur, desen, en_cok):
 
 # N134-2 arayüz takımı: ekranda yazı yalnız kaynak/arayuz.js bileşenleriyle kurulur. Hedef 0; o zamana kadar mandal:
 # sayı artarsa KIRMIZI, azalırsa tavan aynı işlemde indirilir (inmeyen tavan da KIRMIZI).
-ARAYUZ_TAVAN = 306
+ARAYUZ_TAVAN = 273
 
 def bilesen_disi_yazi():
     desen = re.compile(r'\badd\s*\.\s*(?:text|bitmapText)\s*\(|\bmake\s*\.\s*text\s*\(')
@@ -929,8 +929,8 @@ var('t3_etkinlik_dugme', '"Başla/Oyna" düğmeleri kart çerçevesine biniyordu
 var('t3_canta_muhur', 'Çantada "yeni" mührü boş kırmızı daireydi', r'bildirimMuhru\(this, S / 2 - 16, -S / 2 \+ 16, 17, "!"\)')
 var('t3_guc_ayrac', 'Seçili unvan plakası üstündeki ayıracı kesiyordu', r'else if \(k !== ui - 1\) e\.add')
 var('t3_run_sec_bilgi', 'Rün seçiminde rakamın anlamı ve etki yazmıyordu', r'm\("gan\.seviye", \{ n: q\.s \}\)', r'm\("run\." \+ q\.t \+ "\.d"')
-var('t3_brifing_soz', 'Komutan sözünde "·" satır başında kalıyor, italik tırnak kesiliyordu', r'q\.text\.replace\("” · ", "”\\n"\)', r'fontStyle: "italic 800", padding: \{ left: 8, right: 8 \}')
-var('t3_onerilen_plaka', '"ÖNERİLEN" alttaki seçili kahraman adıyla karışıyordu', r'd\.add\(ot\);', r'ay = KY \+ 202')
+var('t3_brifing_soz', 'Komutan sözünde "·" satır başında kalıyor, italik tırnak kesiliyordu', r'q\.text\.replace\("” · ", "”\\n"\)', r'italik: !0, ic: \{ left: 8, right: 8 \}')
+var('t3_onerilen_plaka', '"ÖNERİLEN" alttaki seçili kahraman adıyla karışıyordu', r'd\.add\(ot\);', r'ay = KY \+ 180')
 var('t3_kus_lekesi', 'Haritadaki kuş sürüsü mor haleli leke gibi duruyordu', r'setAlpha\(0\.9\)\.setTint\(0x3a2e24\)')
 var('t3_demirci_unvan', 'Thorgar kartında öteki kahramanlar gibi "ustası" yoktu', r'"Demirci ustası · büyüye')
 

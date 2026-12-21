@@ -48,6 +48,28 @@ const ARAYUZ_ROL = {
   duyuru: { dd: !0, agirlik: "900", renk: "#ffe6a0", kontur: ["#1a1206", 6] },
   haberBaslik: { agirlik: "900", renk: "#fff1c8" },
   surdur: { agirlik: "800", renk: "#e9dcc0" },
+  // brifing ve karşı saldırı seçimi
+  degerAltin: { px: 39, agirlik: "700", renk: "#ffe6a0" },
+  fildisi: { agirlik: "800", renk: "#f2ead6" },
+  odak: { agirlik: "800", renk: "#f2c45a" },
+  havaMavi: { agirlik: "800", renk: "#bfe0ff" },
+  meydanAcik: { agirlik: "800", renk: "#ffd27a" },
+  meydanKilit: { agirlik: "800", renk: "#b9b29e" },
+  uyari: { agirlik: "800", renk: "#ff9a7a" },
+  kuralUyari: { agirlik: "800", renk: "#ffb49a" },
+  madalyonAd: { agirlik: "800", renk: "#e9e1cc" },
+  rozetNo: { agirlik: "900", renk: "#f4dc90" },
+  kilitNot: { agirlik: "800", renk: "#c9b98f" },
+  oneriYesil: { agirlik: "900", renk: "#9fe39a" },
+  oneriAltin: { agirlik: "900", renk: "#f4dc90" },
+  komutanEtki: { agirlik: "700", renk: "#e9e1cc" },
+  bedel: { agirlik: "900", renk: "#fff8e0" },
+  takviyeAd: { agirlik: "900", renk: "#f4dc90" },
+  takviyeEtki: { agirlik: "700", renk: "#e9e1cc" },
+  keseAltin: { agirlik: "900", renk: "#f4dc90" },
+  keseElmas: { agirlik: "900", renk: "#9fd0ff" },
+  savasYazi: { px: 39, agirlik: "700", renk: "#fff1c8", harf: 3, golge: [0, 3, "#2a0505", 6, !0, !0] },
+  havaKart: { px: 39, agirlik: "700", renk: "#cfe2ff" },
 };
 // yazı bloğu. o: boy (ya da sabit px), sar (satır genişliği), ara (satır arası), hiza, kok [ox, oy], sigdir (en çok genişlik),
 // harf (harf aralığı), golge [x, y, renk, bulanık, kontur, dolgu], kontur [renk, kalınlık], italik, ic (iç boşluk)
@@ -74,6 +96,13 @@ function YaziEni(sc, metin, rol, o = {}) {
   t.destroy();
   return en;
 }
+// sarılmış bir yazının tek satırdaki genişliği (satır dengeleme)
+function TekSatirEni(sc, t) {
+  let ham = sc.add.text(0, 0, t.text, { ...t.style.toJSON(), wordWrap: null }),
+    en = ham.width;
+  ham.destroy();
+  return en;
+}
 // içerik kadar görsel kutu: yazı görselin iç yuvasında ortalanır, kutu yazıya göre boyanır (enAz altına inmez).
 // Yükseklik geçidin ölçtüğü mürekkep kutusundan hesaplanır (satır boşluğu yuvaya sayılmaz). (x, y) görselin ortası.
 function Plaka(sc, x, y, gorsel, metin, rol, o = {}) {
@@ -97,7 +126,7 @@ function Kurdele(sc, x, y, gorsel, metin, rol, o = {}) {
     yazi = Kutu(sc, x, 0, metin, rol, { ...o, kok: [0.5, 0.5] }),
     gen = typeof o.gen === "function" ? o.gen(yazi.width) : o.gen,
     im = sc.add.image(x, y, gorsel);
-  im.setDisplaySize(gen, (gen * im.height) / im.width);
+  im.setDisplaySize(gen, typeof o.yuk === "function" ? o.yuk(gen) : (gen * im.height) / im.width);
   yazi.setY(y + ((o.merkez ?? (y0 + y1) / 2) - 0.5) * im.displayHeight + (o.dy ?? 0));
   let enCok = gen * (o.genOran ?? x1 - x0);
   if (yazi.width > enCok) yazi.setScale(enCok / yazi.width);
@@ -134,6 +163,54 @@ function bildirim(e, x, y, yazi, gen = 1000) {
     (g.fillStyle(1840142, 0.92), g.fillRoundedRect(-W / 2, -H / 2, W, H, 16), c.add(g));
   }
   return (c.add(t), c.setSize(W, H), c.setAlpha(0).setScale(0.92), e.tweens.add({ targets: c, alpha: 1, scale: 1, duration: 180, ease: "Back.Out" }), c);
+}
+function ds(e, t, s, a, i = 92) {
+  // kapatma her yerde aynı: altın halkalı yuvarlak düğme içinde ✕ (çapraz kılıç "savaş" gibi okunuyordu)
+  if (M("ui_dugme_yuvarlak") || !M("dugme_kapat")) return yd(e, t, s, i / 2.2, "✕", a);
+  let r = e.add.container(t, s);
+  r.add(e.add.image(0, 0, "dugme_kapat").setDisplaySize(i, i));
+  let n = e.add.zone(0, 0, Math.max(i + 20, 120), Math.max(i + 20, 120)).setInteractive({ useHandCursor: !0 });
+  return (
+    r.add(n),
+    n.on("pointerdown", () => e.tweens.add({ targets: r, scale: 0.9, duration: 60 })),
+    n.on("pointerout", () => e.tweens.add({ targets: r, scale: 1, duration: 80 })),
+    n.on("pointerup", () => {
+      (e.tweens.add({ targets: r, scale: 1, duration: 80 }), V("click", { volume: 0.7 }), a());
+    }),
+    r
+  );
+}
+function yd(e, t, s, a, i, r) {
+  // yuvarlak simge düğmesi: koyu lacivert, altın kenar
+  let n = e.add.container(t, s),
+    o = e.add.circle(0, 4, a, 0, 0.45),
+    l = M("ui_dugme_yuvarlak") ? e.add.image(0, 0, "ui_dugme_yuvarlak").setDisplaySize(a * 2.3, a * 2.3) : e.add.circle(0, 0, a, 660528, 0.96).setStrokeStyle(Math.max(3, a * 0.09), 14200904, 1),
+    d = (i === "‹" || i === "›") && M("ikon_ok_sol") ? (l.setVisible?.(!1), wt(e.add.image(0, 0, i === "‹" ? "ikon_ok_sol" : "ikon_ok_sag"), a * 2.3)) : i === "✕" && M("dugme_kapat") ? (l.setVisible?.(!1), e.add.image(0, 0, "dugme_kapat").setDisplaySize(a * 2.3, a * 2.3)) : i === "‹" || i === "›" ? (e.add.image(i === "‹" ? -a * 0.06 : a * 0.06, 0, "ikon_oynat").setDisplaySize(a * 0.9, a * 1.05).setFlipX(i === "‹")) : e.add.text(0, -a * 0.06, i, { fontFamily: "Georgia, serif", fontStyle: "700", fontSize: Math.round(a * 1.1) + "px", color: "#f4dc90" }).setOrigin(0.5);
+  n.add([o, l, d]);
+  let h = e.add.zone(0, 0, Math.max(a * 2.2, 120), Math.max(a * 2.2, 120)).setInteractive({ useHandCursor: !0 });
+  return (
+    h.on("pointerdown", () => n.setScale(0.92)),
+    h.on("pointerout", () => n.setScale(1)),
+    h.on("pointerup", () => (n.setScale(1), V("ui_tik"), r())),
+    n.add(h),
+    n
+  );
+}
+function ne(e, t, s, a, i, r = 30, n = I.ink) {
+  return e.add.text(t, s, a, { ...z(r, n, "700"), wordWrap: { width: i, useAdvancedWrap: !0 }, lineSpacing: 6 });
+}
+// kılıçlı kızıl savaş düğmesi (brifing ve zafer ekranı ortak)
+function savasDugmesi(e, x, y, gen, yazi, cb) {
+  if (!M("brf_dugme_savas")) return F(e, x, y, gen * 0.9, 104, yazi, cb, "red", { icon: "ikon_kilic", size: 34 });
+  let c = e.add.container(x, y),
+    im = e.add.image(0, 0, "brf_dugme_savas");
+  im.setScale(gen / im.width);
+  let y0 = (0.537 - 0.5) * im.displayHeight,
+    t = Kutu(e, 0, y0, G(yazi), "savasYazi", { kok: [0.5, 0.5] });
+  if (t.width > gen * 0.68) t.setScale((gen * 0.68) / t.width);
+  let z0 = e.add.zone(0, y0, gen * 0.92, Math.max(116, im.displayHeight * 0.7)).setInteractive({ useHandCursor: !0 });
+  (z0.on("pointerdown", () => im.setTint(14737632)), z0.on("pointerout", () => im.clearTint()), z0.on("pointerup", () => (im.clearTint(), V("click", { volume: 0.7 }), cb())));
+  return (c.add([im, t, z0]), c);
 }
 // eski kısa adlar: çağrı yerleri aynı bileşeni kullanır
 const F = Dugme,
