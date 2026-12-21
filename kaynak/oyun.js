@@ -27758,6 +27758,7 @@ class Os extends Phaser.Scene {
       i = t.bestStars[e.stageId] ?? 0,
       { rewards: r, newStars: n } = e.victory ? za(e.stageId, i, e.stars) : { rewards: [], newStars: [] };
     if (((t.heroXp[s] = (t.heroXp[s] ?? 0) + a), e.victory)) t.bestStars[e.stageId] = Math.max(i, e.stars);
+    if (e.victory) Vakayiname.zafer(t, this.b, e, i);
     // puanlama: yalnız boss bölümü zaferi aday olur, yenilgi adaylığı siler
     puanBekliyor = e.victory ? puanBekliyor || (!this.b.gunluk && !this.b.stage.sonsuz && (this.b.stage.waves ?? []).some((q) => q.groups.some((g) => g.boss))) : !1;
     if (e.meydan) this.time.delayedCall(1800, () => this.toast(m("mey.basari", { o: e.meydan })));

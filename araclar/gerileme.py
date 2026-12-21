@@ -191,7 +191,7 @@ def _():
         t = yol(m.group(1))
         if not os.path.exists(t): return m.group(0)
         with open(t, 'rb') as f: return '"' + m.group(1) + '?v=' + hashlib.md5(f.read()).hexdigest()[:8] + '"'
-    bek = oku('kaynak/sablon.html').replace('/*OYUN_KODU*/', re.sub(r'"((?:assets|ses|canli|acilis)/[^"?]+)"', izli, oku('kaynak/analitik.js') + '\n' + oyun()))
+    bek = oku('kaynak/sablon.html').replace('/*OYUN_KODU*/', re.sub(r'"((?:assets|ses|canli|acilis)/[^"?]+)"', izli, oku('kaynak/vakayiname.js') + oku('kaynak/analitik.js') + '\n' + oyun()))
     return [] if bek == oku('index.html') else ['index.html kaynakla uyuşmuyor: python kaynak/derle.py']
 
 @kontrol('eksik_dosya', 'Koddaki görsel/ses yolu dosyasız (eksik doku, sessiz an)')
