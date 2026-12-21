@@ -94,6 +94,10 @@ def ic_alan(o):
     if k.startswith('dg_'):
         kap = {'dg_tehlike': 170}.get(k, 182)
         return (x + kap * sx, y + h * 0.10, x + w - kap * sx, y + h * 0.90)
+    if k == 'panel_kucuk':  # altın çerçeve kalınlığı: yazı alt/yan süse binmesin (kol3 bulguları 22 px payla kaçmıştı)
+        return (x + 34, y + 18, x + w - 34, y + h - 40)
+    if k == 'ui_bilgi_karti':
+        return (x + w * 0.02, y + h * 0.10, x + w * 0.98, y + h * 0.90)
     if k.startswith('panel_') or k == 'bilgi_balonu':
         return (x + 22, y + 18, x + w - 22, y + h - 18)
     if k in ('menu_ad_plakasi', 'agac_ad_plakasi', 'z_fiyat_plakasi', 'yuk_ipucu_panel'):
@@ -131,6 +135,17 @@ def kontrast(im, o, k):
         uzak.sort(key=lambda p: _par(*p)); zemin = uzak[len(uzak) // 2]
     a, b = _par(*fg), _par(*zemin)
     return round((max(a, b) + 0.05) / (min(a, b) + 0.05), 2)
+
+def kaplar(d):
+    """Her yazının hemen altındaki görsel: 'yazı/rakam taşıyan kap' listesi."""
+    u, sonuc = d['ust'], set()
+    for i, o in enumerate(u):
+        if not o['metin'].strip(): continue
+        cx, cy = o['x'] + o['w'] / 2, o['y'] + o['h'] / 2
+        for k in reversed(u[:i]):
+            if k['key'] and not k['metin'] and k['x'] <= cx <= k['x'] + k['w'] and k['y'] <= cy <= k['y'] + k['h']:
+                sonuc.add(k['key']); break
+    return sonuc
 
 def yazi_dok(png, d, k):
     im = Image.open(png).convert('RGB'); u = d['ust']; out = []
@@ -227,6 +242,7 @@ def main():
                     hata.clear(); k = cw * 3 / d['W']
                     isaretle(png, d, ihl, os.path.join(klasor, ad + '.jpg'), k); os.remove(png)
                     sonuc[ad] = {'ihlal': ihl, 'kucuk': kucuk, 'cizim': cizim, 'yazi': dokum}
+                    sonuc[ad]['kap'] = sorted(kaplar(d))  # N122: yazı taşıyan görseller (cam kapsamı bundan çıkar)
                     say = {}
                     for v in ihl: say[v['tur']] = say.get(v['tur'], 0) + 1
                     print(dil, boy, ad, say, 'kucuk', len(kucuk), 'cizim', len(cizim), flush=True)
@@ -267,6 +283,8 @@ def main():
         br.close()
     srv.shutdown()
     dokum_yaz()
+    import cam_uret  # N121: cam her plakaya tam oturuyor mu
+    cam = cam_uret.denetle(); toplam['cam_oturmasi'] = len(cam); print('cam oturması', cam or 'sorun yok')
     print('TOPLAM', toplam)
 
 if __name__ == '__main__': main()
