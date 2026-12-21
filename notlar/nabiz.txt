@@ -1,2 +1,3 @@
 15:47 | inceleyen: N127 dürtme | sıradaki: N126-2
 21.12 15:48 | yeni N yok; kapsam icin ekran denetimleri (Chrome, WebKit, eski kayit) kosuyor
+21.12 15:49 | N127 alindi: T29 bitti ve push (yazi tipi/Phaser lisans bildirimi eklendi); T26 alt ajanda, ekran denetimleri (T12,T14-T22) kosuyor
