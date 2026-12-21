@@ -110,6 +110,10 @@ Eklenen (önceden yazılmamış):
 - Kullanıcıya yalnız kendi kararları gelir; denemesi istenen derleme ancak A3 grubu kilitliyken.
 - Görsel olan kodla çözülmez; yedek/geçici çözüm yok; hata ekranı yok.
 
+## 14b. Maliyet ve kullanıcı emeği (kullanıcı, 22 Ara 01:10)
+- Yeni ücretli servis, abonelik ya da kullandıkça öde hesabı ÖNERİLMEZ ve kurulmaz; ücretsiz katman yeterli değilse önce kullanıcıya maliyetle birlikte sorulur. Görseller kullanıcının mevcut ChatGPT'siyle üretilir (değişmez).
+- Kullanıcının emeği en kıt kaynaktır: görsel paketleri EN AZ istekle tasarlanır — tek istekte birden çok parça (aynı stil ailesinden 4–9 parçayı ızgara hâlinde tek resimde isteyip çalışanın kesmesi), 3 parçalı/döşenebilir doku ile tek görselden çok boyut, mevcut görselin yeniden kullanımı; istek sayısı paket başında yazılır ve her pakette düşürülmeye çalışılır.
+
 ## 15. Kullanıcı kararı bekleyenler (bu belgenin ortaya çıkardıkları)
 1. Depoyu gizliye almak — KULLANICI ONAYLADI; yarın: önce yalnız gizlilik/destek/koşullar sayfasını tutan küçük açık depo (dynastysiege), sayfa taşınır, App Store Connect gizlilik/destek adresi güncellenir, SONRA hanedan gizliye alınır (yoksa gizlilik URL'si bozulur). Gizliye almadan önce geçmişte sır taraması.
 2. H2 ad politikası — KULLANICI ONAYLADI.
@@ -119,4 +123,5 @@ Eklenen (önceden yazılmamış):
 | tarih | madde | değişiklik | neden | neyi bozabilir / karşı ölçü | test |
 |---|---|---|---|---|---|
 | 22.12 | — | Belge oluşturuldu | Kullanıcı isteği | — | anayasa_kapsam.md |
+| 22.12 | 14b | Maliyet ve kullanıcı emeği kuralı | Kullanıcı: ücretli yeni servis yok | Izgara isteklerde stil tutarsızlığı → kesimden sonra referansla renk/ölçek eşleme testi | paket başına istek sayısı + eşleme testi |
 | 22.12 | H2, §15 | Ad politikası ve depo gizliliği onaylandı | Kullanıcı kararı | Çeviri seslendirilmiş satırlarla çelişebilir → yeniden seslendirme listesi; gizlilik URL'si bozulabilir → önce ayrı site deposu | ad_tutarliligi (geçit), URL canlılık kontrolü |
