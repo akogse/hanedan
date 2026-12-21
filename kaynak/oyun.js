@@ -16073,8 +16073,27 @@ class _s extends Phaser.Scene {
     if (this.dunyaGenis) for (let f of this.dunyaMaske ?? []) f();
     this.dunyaOnGuncelle?.();
   }
+  // N153-e: dinlenen harita sol kenarda yarım kalmış bölüm düğümü göstermez; kesik düğüm ya tamamen görünür ya tamamen dışarıda kalır
+  dugumKesmesiz(sc) {
+    if ((this.zum ?? 1) > 1.001) return sc;
+    let sol = Math.min(Be, 120) + 8,
+      k = this.dOlcek,
+      hw = 105 * k * 0.82;
+    for (let tur = 0; tur < 4; tur++) {
+      let kes = ce.filter((d) => d.playable && At(d.id)).map((d) => d.mapPos.x * k - sc - Ke).filter((x) => x - hw < sol && x + hw > sol);
+      if (!kes.length) break;
+      let x = kes[0],
+        ac = sol - (x - hw),
+        gizle = x + hw - sol,
+        d1 = Phaser.Math.Clamp(sc - ac, this.minScroll(), this.maxScroll()),
+        d2 = Phaser.Math.Clamp(sc + gizle, this.minScroll(), this.maxScroll());
+      sc = Math.abs(d1 - sc) <= Math.abs(d2 - sc) && d1 !== sc ? d1 : d2 !== sc ? d2 : d1;
+      if (d1 === sc && d2 === sc) break;
+    }
+    return sc;
+  }
   focusOn(e, t = !1) {
-    let s = Phaser.Math.Clamp(e * this.dOlcek - at / 2, this.minScroll(), this.maxScroll());
+    let s = this.dugumKesmesiz(Phaser.Math.Clamp(e * this.dOlcek - at / 2, this.minScroll(), this.maxScroll()));
     if (!t) return this.setScroll(s);
     let a = { v: this.scroll };
     this.tweens.add({ targets: a, v: s, duration: 900, ease: "Sine.InOut", onUpdate: () => this.setScroll(a.v) });
@@ -16130,6 +16149,15 @@ class _s extends Phaser.Scene {
       let say = (l) => l.reduce((n, o) => n + 1 + (o.list ? say(o.list) : 0), 0),
         iz = say(this.modal) + ":" + Object.keys(this.textures.list).length;
       if (iz !== this._sigIz) ((this._sigIz = iz), this.pencereSigdir());
+    }
+    if (!this.drag.on && Math.abs(this.vel) < 0.05 && !this.kist && !this.modal?.length && this.scroll !== this.dinlenenS && !this.snapTw) {
+      // N153-e: kaydırma durunca (parmak yok, ivme bitti) kesik düğüm varsa yumuşakça oturt
+      this.dinlenenS = this.scroll;
+      let h = this.dugumKesmesiz(this.scroll);
+      if (Math.abs(h - this.scroll) > 1) {
+        let a = { v: this.scroll };
+        this.snapTw = this.tweens.add({ targets: a, v: h, duration: 260, ease: "Sine.Out", onUpdate: () => this.setScroll(a.v), onComplete: () => ((this.snapTw = null), (this.dinlenenS = this.scroll)) });
+      }
     }
     if (this.drag.on || Math.abs(this.vel) < 0.05) return;
     (this.setScroll(this.scroll + this.vel * (t / 16)), (this.vel *= Math.pow(0.92, t / 16)));
@@ -16227,7 +16255,8 @@ class _s extends Phaser.Scene {
       let mu = wt(C(this, 0, -34, "ikon_kilit", 1), 210).setAlpha(0.95);
       r.add(mu);
     }
-    r.add(Kutu(this, 0, 96, G(m("era.3")), "cagBaslik", { kontur: ["#05070d", 5], harf: 3, kok: [0.5, 0.5] }).setAlpha(0.9));
+    // N153-f: çağ adı plakasız havada durmasın; plaka yazıya göre boyanır (agac_ad_plakasi), yazı küçülmez
+    r.add(Plaka(this, 0, 96, "agac_ad_plakasi", G(m("era.3")), "cagBaslik", { kontur: ["#05070d", 5], harf: 3, enAz: 110 }).setAlpha(0.95));
     let kz3 = this.add.zone(0, 20, 330, 290).setInteractive({ useHandCursor: !0 });
     (kz3.on("pointerup", () => {
       if (this.modal.length || this.drag.moved) return;
@@ -16375,7 +16404,8 @@ class _s extends Phaser.Scene {
       nk = nk.filter((q) => Math.hypot(q.x - A.x, q.y - A.y) > bos + 6 && Math.hypot(q.x - B.x, q.y - B.y) > 74 * (B.taban ?? 1) + 6 && !(Math.abs(q.x - A.x) < 120 && q.y - A.y > 30 && q.y - A.y < 110) && !(Math.abs(q.x - B.x) < 120 && q.y - B.y > 30 && q.y - B.y < 110));
       nk.forEach((q, i) => {
         if (bGecti) {
-          (g.fillStyle(0, 0.4), g.fillCircle(q.x + 2, q.y + 3.5, 11), g.fillStyle(7228950, 1), g.fillCircle(q.x, q.y, 11), g.fillStyle(13081150, 1), g.fillCircle(q.x, q.y, 9), g.fillStyle(16770720, 1), g.fillCircle(q.x - 2, q.y - 2.5, 4));
+          // N153-g: geçilen yolun noktaları sakin (küçük, sönük); göz sıradaki bölüme akan parlak noktalara gider
+          (g.fillStyle(0, 0.3), g.fillCircle(q.x + 1.5, q.y + 2.5, 6.5), g.fillStyle(5913896, 0.8), g.fillCircle(q.x, q.y, 6.5), g.fillStyle(10854492, 0.75), g.fillCircle(q.x, q.y, 5));
         } else if (bAcik) {
           (g.fillStyle(0, 0.4), g.fillCircle(q.x + 2, q.y + 3.5, 10), g.fillStyle(5913896, 1), g.fillCircle(q.x, q.y, 10), g.fillStyle(9071402, 1), g.fillCircle(q.x, q.y, 8));
           let ip = this.add.image(q.x, q.y, "parcacik").setTint(16766080).setBlendMode(Phaser.BlendModes.ADD).setScale(3).setAlpha(0);
@@ -16455,6 +16485,8 @@ class _s extends Phaser.Scene {
       let y = this.add.image(0, -6, d);
       if ((y.setScale(150 / y.height), r)) y.setTint(16769712);
       n.add(y);
+      // N153-g: sıradaki bölümün madalyonu hafifçe atar; geçilenler sakin kalır
+      if (rs) this.tweens.add({ targets: y, scale: y.scale * 1.07, duration: 900, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
     } else n.add(o);
     if (M(d)) {
       // numara madalyonun iç diskine ortalanır; altın degrade, kabartma gölge, iki hanede sığacak kadar küçülür
