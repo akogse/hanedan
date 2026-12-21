@@ -152,10 +152,23 @@ def bindir(im, kat):
     rgb = kat[..., :3] + a[..., :3] * (1 - kat[..., 3:])
     return Image.fromarray((np.dstack([rgb, a[..., 3]]).clip(0, 1) * 255).round().astype(np.uint8), 'RGBA')
 
+def ic_bosalt(son, asil_im):
+    """Pencere çerçevesinin mavi iç paneli saydam yapılır: zemin (brf_zemin) çerçevenin ALTINA çizilir,
+    köşelerde mavi kare yama kalmaz. Süslemeler ve iki altın çizgi arasındaki mavi bant korunur."""
+    a = np.asarray(asil_im).astype(int)
+    mavi = (a[..., 3] > 200) & (a[..., 2] > a[..., 0] + 25) & (a[..., 2] >= a[..., 1] - 12)
+    et, _ = nd.label(mavi)
+    ic = nd.binary_dilation(et == et[a.shape[0] // 2, a.shape[1] // 2], np.ones((3, 3)), iterations=2)
+    kalan = 1 - nd.gaussian_filter(ic.astype(float), 0.8)
+    c = np.asarray(son).copy()
+    c[..., 3] = (c[..., 3] * kalan).round().astype(np.uint8)
+    return Image.fromarray(c, 'RGBA')
+
 def uret(ad):
     im = asil(ad)
     kat = cam_katmani(ad, plaka(ad))
     son = bindir(im, kat)
+    if ad == 'panel_kucuk': son = ic_bosalt(son, im)
     for alt in ('', 'k'):
         yol = os.path.join(KOK, 'assets', alt, ad + '.webp')
         if alt and not os.path.exists(yol): continue
