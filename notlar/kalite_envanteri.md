@@ -63,6 +63,7 @@ Hepsi şeffaf PNG/WebP (aksi yazılmadıysa), yazısız, mevcut lacivert-altın 
 | 37 | ~~`vaka_isaret`~~ | — | İSTENMEDİ (N88): `bildirim_muhru` | — | — |
 | 38 | `vaka_yazildi_00..11` | 12 kare, 900x200 | "Yeni sayfa yazıldı" anı: parşömen açılır, tüy yazar, mühür basılır | Yazı alanı boş kalsın | kitap sayfası |
 | 39 | `menu_ad_plakasi` | 640x200 | Ana menü sol alt: ad + bölüm (N83-c) | İki satır yazı alanı | pencere çerçevesi |
+| 40 | `menzil_halkasi` | 1024x1024, şeffaf, tam daire (kod yassıltır: 1,15) | Kule bilgi / kurma / yükseltme önizlemesinde menzil (N148-5). Bugün: `sv_menzil` turuncu halka görseli + kodla çizilen soluk altın elips dolgu; `kule_menzil_halkasi` dosyası kayıtlı ama kullanılmıyor | Yassılınca ince çizgi kaybolmasın; iç dolgu (çok saydam tül) görselin içinde olsun; yol ve çim üstünde seçilsin | `ui` altın süslemeleri |
 
 ## C. Kodla çizilen, görünür ama görüntüde kusur seçilmeyen öğeler (kural 5 gereği karar bekliyor)
 
