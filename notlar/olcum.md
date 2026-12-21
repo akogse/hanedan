@@ -88,3 +88,10 @@ Reklam bütçesi ancak LTV / CPI > 1,3 iken. LTV30 alt sınırdır; küçük ör
 | 30 | 1 geçti | 34/34 | 15/15 | 2243 | velmora (20/3) | 164 |
 | 31 | 1 geçti | 37/37 | 15/15 | 1318 | velmora (20/3) | 92 |
 | 32 | 1 geçti | 37/37 | 16/16 | 2579 | velmora (20/3) | 175 |
+
+## N152-8: orta oyuncu botu (ilk kez oynayan) - ilk 8 bölüm
+
+`python -u araclar/bot32.py --orta --hepsi` (kozmetiksiz; rastgele kule türü/yer, rün/emanet/taç/yetenek ağacı/takviye/füzyon/maden/bomba yok, büyü yalnız kale <%50 iken ve nadiren, kahraman yönlendirilmez; bölüm başı 3 deneme).
+- Bölüm 1-7: geçildi (ilk denemede 7/7; bölüm 6'da bir deneme kaybetti).
+- Bölüm 8 (Redclaw / Garrik): 0/3 (dalga 5-6/7'de kale düşüyor). Deneysel `--zorK` (yalnız ölçüm): x1,00 -> 0/3, x0,85 -> 0/6, x0,70 -> 2/6, x0,55 -> 4/6.
+- ÖNERİ (uygulanmadı; yalnız bölüm 8): `harita_stage8_tam` zor 0,75 -> 0,55 ve `harita_stage8_donus` 0,83 -> 0,61 (x0,73). TABLO.zor/kayıt biçimi değişmedi. Ayrıntı: `notlar/inceleme/kural_denetimi.md`.

@@ -12,7 +12,8 @@
   "rol_boyutu": 4,
   "simge": 0,
   "tasma": 0,
-  "yuva": 0
+  "yuva": 0,
+  "zemin_yok": 0
  },
  "tr_932x430": {
   "binisme": 0,
@@ -26,6 +27,7 @@
   "rol_boyutu": 4,
   "simge": 0,
   "tasma": 0,
-  "yuva": 0
+  "yuva": 0,
+  "zemin_yok": 0
  }
 }

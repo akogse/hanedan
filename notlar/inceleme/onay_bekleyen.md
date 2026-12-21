@@ -133,4 +133,10 @@ Yeni sayfalar webp yükleniyor; ekran kartı belleği arttı. KTX2 yeniden üret
 ## Kullanıcı kararı — Android SDK lisansları (N140)
 Android SDK kurulumu lisans sözleşmesi kabulü istiyor. Sözleşmeyi sizin adınıza kabul etmiyorum; isterseniz kurulumda lisansları kendiniz onaylayın ya da pencereden açıkça "Android SDK lisanslarını kabul et" yazın.
 
-- **ElevenLabs ödemesi başarısız (22 Ara):** ses üretimi "payment_issue" ile reddedildi (0 kredi harcandı). elevenlabs.io > Subscription sayfasında son faturayı ödemeniz gerekiyor; sonra `tac_giyme_fanfar` ve `kizilay_isabet` üretimini yeniden başlatırım.
+- **ElevenLabs ödemesi (22 Ara) — KAPANDI:** fatura ödendi, 02:07 denemesi başarılı; tac_giyme_fanfar ve kizilay_isabet üretildi, işlenip ses/ klasörüne bağlandı (notlar/ticari_sesler.txt).
+- **Hedef API 36 (kendim karar verdim):** Play 31 Ağu 2026'dan beri yeni uygulamada API 36 ister; `codemagic.yaml` Android hattı Capacitor 7 ile bunu elle sağlıyor. İlk derleme düşerse Capacitor 8'e geçiş (iOS'u da etkiler) gerekebilir: haber veririm, sizden karar istemem.
+- **Yeni keystore üretimi ve Codemagic'e `hanedan_keystore` olarak yüklenmesi:** yalnız siz yapabilirsiniz; şifreleri ve .jks dosyasını yedekleyin (kaybolursa güncelleme imzalanamaz).
+- **Play'de dil/ad:** varsayılan dil Türkçe, ad "Dynasty Siege: Kale Savunması" (metinler.md ile aynı). Uygun mu?
+- **Gizlilik/destek URL'si:** site deposu yarın; o zamana dek mağaza formunda yer tutucu. Depo gizliye alınırsa mevcut github.io gizlilik adresi düşer: önce site, sonra gizliye alma sırası korunmalı.
+- **Hedef kitle 13+** (çocuklara yönelik değil; AdMob çocuk işaretlemesi yok): onay?
+- **Telefon denemeleri:** ilk Android kurulumda geri tuşu, ödüllü reklam (deneme kimliği), lisans testçisiyle bir satın alma ve kenar boşlukları gözle bakılacak.

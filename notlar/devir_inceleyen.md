@@ -52,3 +52,9 @@
 ## 22 Ara 00:05 — Google Play hesabı açıldı
 - Play Console kişisel geliştirici hesabı oluşturuldu (dynastysiege.support@gmail.com, 25$ ödendi, web sitesi yok, para kazanma: reklam + IAP + abonelik, özel kategori: hiçbiri). Sırada: kimlik doğrulaması, ödünç Android ile cihaz doğrulaması (Play Console uygulaması), uygulama oluşturma (com.dynastysiege), kapalı test için 20+ testçi (12 kişi x 14 gün zorunlu).
 - Kızıl Ay görsel paketi kullanıcıya verildi (22 resim + 3 anim), N150. Saatlik kontrol send_later ile sürüyor.
+
+## 22 Ara 01:25 — gece özeti (devir için)
+- ANAYASA.md (depo kökü) tek ve son kural kaynağı, donduruldu; yol haritası A0→A7. Kullanıcı onayları: ad politikası H2, depo gizli (yarın: önce dynastysiege site deposu + App Store gizlilik URL'si, sonra gizli), ücretli yeni servis YOK (14b), görsel paketler parça parça (A2).
+- Görevler N151–N164 (yazı yuvaları, kural denetimi, taze göz bulguları, derinlik/sanat yönetimi, kompozisyon, Kızıl Ay bağlama, kapasite 6 kol). Kızıl Ay (`kizilay-gelen`) ve Paket 11a (`paket11a-gelen`) kullanıcıdan geldi.
+- Ders defteri: notlar/ders_defteri.md — sabah raporunda 'kullanıcının bulduğu kusur sayısı' yazılır.
+- Sabah: kimlik doğrulaması (Play), site deposu, sabah raporu 08:30 (oyun içi görüntülerle).

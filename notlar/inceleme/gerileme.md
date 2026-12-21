@@ -8,6 +8,7 @@ Statik kontrollerin çoğu düzeltmenin kod imzasını arar: düzeltme kaybolurs
 | kontrol | kusur | nasıl yakalar |
 |---|---|---|
 | `t_magaza_demo` | N148-3: mağaza paketinde demo etiketi / örnek fiyat | tarayıcı: dagitim ve Capacitor taklidiyle mağaza pencereleri |
+| `panel_zemini_var` | N166: modal pencere açılış hareketinin ortasında (alfa<1) çekilip panel zemini yok sanıldı | geçit her modal karede `MODAL_HAZIR` (üst kat alfası ≥0,99, tween yok) bekler; 12 sn sonra hâlâ değilse `zemin_yok` KIRMIZI. Neyi bozabilir: kalıcı animasyonlu modal öğesi (üst katta sonsuz tween) yanlış kırmızı verir; karşı ölçü: 12 sn zaman aşımı yalnız hareketi doğrular, zemin için `us()` içinde brf_zemin imzası da aranır. |
 | `arayuz_mandal` | N134: bileşen dışı serbest yazı (Plaka/Kurdele/Dugme/Kutu dışında add.text) | `kaynak/arayuz.js` dışındaki add.text sayısı `ARAYUZ_TAVAN`dan farklıysa (hedef 0) |
 | `dagitim_isareti` | N148-3: paket dağıtım diye işaretlenmiyor | `www_hazirla.js` statik |
 | `ucan_saldiri_yok` | N148-4: uçan düşmanın hiç oynamayan saldırı animasyonu kayıtlı | tanım statik |
@@ -107,6 +108,16 @@ Statik kontrollerin çoğu düzeltmenin kod imzasını arar: düzeltme kaybolurs
 | `t_geri_tusu` | Android geri tuşu pencereyi kapatmıyor | headless oyunda davranışı ölçer |
 | `t_eksik_doku` | Pencerelerde eksik doku / HATA paneli | headless oyunda davranışı ölçer |
 | `t_ogretici_kart` | N99: öğretici kartında siyah kare | headless oyunda davranışı ölçer |
+| `yuva_belirgin` | N153-a: boş taş yuvalar yalnız kurulabilirken belirgin (altın yeterli/yuva seçili; öğretici ayrı) | kaynak imzası |
+| `hud_kale_serbest` | N153-b: hız/duraklat düğmeleri kalenin üstüne binmez (sol kümede) | kaynak imzası |
+| `dalga_dugme_anlam` | N153-c: dalga sürerken düğme "Sonraki dalgayı çağır +altın" | kaynak imzası |
+| `can_bari_okunur` | N153-d: düşman can çubuğu 12 px / 90 birim | kaynak imzası |
+| `harita_kesik_dugum` | N153-e: dinlenen haritada kesik düğme yok | kaynak imzası |
+| `cag_plakali` | N153-f: "3. ÇAĞ" plakalı | kaynak imzası |
+| `siradaki_belirgin` | N153-g: sıradaki bölüm nabız, geçilen yol sakin | kaynak imzası |
+| `zafer_duzen` | N153-h..l: zafer ekranı düzeni | kaynak imzası |
+| `t_anlasilirlik_harita` | N153-e/g ilk kez oynayan: kesik düğme, sıradaki bölüm nabzı | headless oyunda davranışı ölçer (araclar/ilk_kez_oynayan.py) |
+| `t_anlasilirlik_savas` | N153-a/c ilk kez oynayan: yuva belirgin/sönük oranı ≥1.8, dalga düğmesi/sayaç durumu | headless oyunda davranışı ölçer (araclar/ilk_kez_oynayan.py) |
 ## Geri alma denemesi (21 Ara)
 Düzeltme geçici olarak geri alınıp kontrolün kırmızı yandığı görülenler: brifing hedefsiz tween, solarakSil iç tween, doku bırakma (260 ms ve destroy satırı), Giriş Ödülü kart boyu, muhur_basma, yazı 39 tabanı, lisans bildirimi, pencere açılış sıçraması (Back.Out) ve sığdırma kilidi, geri tuşu, kale uyarısı, emoji, dikdörtgen yedek, öğretici `dokuHazir`, görsel kilidi (eski logo), derleme güncelliği. Kalan kontroller tek tek geri alınıp denenmedi.
 `t_ogretici_kart` `await dokuHazir` geri alınınca yanmadı (C() güvenlik ağı dokuyu yine yüklüyor); o düzeltmeyi statik `ogretici_doku_bekler` kilitliyor.
@@ -141,7 +152,9 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `emoji_kodda_yok` | N97/P1: sözlük dışında, koddaki bir metinde emoji/özel simge | statik (N131 kural kontrolü) |
 | `ses_cagri_dosyali` | N106: kodda çağrılan sesin dosyası yok (sessiz an) | statik (N131 kural kontrolü) |
 | `metin_mantik` | N127/T26: ekrandaki sayı/vaat koddaki değerle tutmuyor (araclar/metin_mantik.py, node ister) | statik (N131 kural kontrolü) |
+| `tablolar_gecerli` | A1: yazı rolleri / süsleme / malzeme / hareket / terim tabloları şemaya ya da birbirine uymuyor (araclar/tablolar.py) | statik |
 | `envanter_eksilmez` | Kural 1/4a: eski sürümde olan efekt, görsel ya da ses yenisinde yok | statik (N131 kural kontrolü) |
+| `zemin_kucultme_sinirli` | N152-4: kule/yuva zemini komşuya değmesin diye %15'ten fazla küçültülmez; çakışma yuva aralığıyla çözülür | statik (N152) |
 | `denge_zor_kilidi` | Dokunulmayacaklar: bölüm zorluk (zor) değerleri değişti | statik (N131 kural kontrolü) |
 | `kayit_anahtari` | Dokunulmayacaklar: kayıt anahtarı/biçimi değişirse eski ilerleme kaybolur | statik (N131 kural kontrolü) |
 | `cam_kapsami` | N122: cam parşömen/kurdele/madalyon/mühür gibi malzemeye uygulanmış | statik (N131 kural kontrolü) |
@@ -295,3 +308,13 @@ Kaynak: `notlar/inceleme/anayasa_kapsam.md`. Hepsi statik (tarayıcısız). `BEK
 | `a0_gecit_siniflari` | A0: geçit her sınıfta çıkış kodu 1, mandal eksiksiz | `kalite_gecidi.py` `SINIFLAR` + `mandal_asan` + `sys.exit(1)`; `araclar/gecit_mandal.json` tr/en 932x430 her sınıf tamsayı | Mandalı elle yükseltmek diff'te görünür; yükseltme DEĞİŞİKLİK KAYDI ister |
 | `a0_mandal_davranisi` | A0: mandal artamaz, azalınca iner; düğme-çerçeve ve plakasız sayı ölçümleri doğru | Sentetik girdiyle `mandal_degerlendir`, `dugme_cerceve`, `plakasiz_sayi` | Gerçek oyunda ölçümün yanlış alarmı: ilk gerçek koşuda `ihlaller.json` kırpığına bakılır |
 | `anayasa_kapsam_dolu` | §0.3: kapsam tablosu eksiksiz | Her madde (S1–S6, G1–G7, H1–H7, Bölüm 4,7–14) satırı var, kontrol sütunu boş değil, adı geçen kontrol/dosya var | Tablo "dolu" ama kontrol zayıf olabilir: zayıflık notu sütunu ve göz turu |
+
+| `panel_golge_dilim` (N164) | Gölge 9 dilim çizgileri ölçüden (L225 R202 T260 B262 / 627 px) kayarsa köşe-kenar dikişi görünür; karşı ölçü: dilim çizgileri kenar profilinin sabit olduğu aralıkta, araclar/paket11a_isle.py ile aynı | statik |
+| `panel_golge_sinirsiz` (N164) | Gölge getBounds'a katılırsa pencereSigdir/tam ekran denetimi tüm pencereleri küçültür/kaydırır; karşı ölçü: gölge nesnesinde getBounds = void 0 | statik |
+| `panel_golge_kod_golgesi` (N164) | us() altına eski kayık siyah dikdörtgen gölge dönerse gölge ikilenir; karşı ölçü: gölge yalnız panelGolge() | statik |
+| `panel_golge_kartsiz` (N164) | Mağaza/ödül kartlarına gölge eklenirse ızgara kirlenir, doku/çizim yükü artar; karşı ölçü: us(..., !1) | statik |
+| `ambiyans_dokunmaz` (N164) | Ambiyans pencere kapanınca yok edilmezse bellek sızar, etkileşimli olursa düğmeleri yutar, ADD dışı karışım pencereyi boyar; karşı ölçü: ADD+alfa 0 başlangıç, closeModal/Hud a() içinde ambiyansBirak, PERF=1 bellek | statik |
+| `ambiyans_etkilesimli` (N164) | Ambiyans videosuna setInteractive eklenirse dokunmayı engeller | statik |
+| `ambiyans_dosyalari` (N164) | canli/amb_*.mp4 ya da assets/ui/panel_golge.webp eksik/yeniden adlanırsa ambiyans/gölge sessizce kaybolur; karşı ölçü: dosya var (döngü ilk-son farkı araclar/paket11a_isle.py'de doğrulanır) | statik |
+| `reklam_demo_magazada_yok` | magaza derlemesinde 'Demo: burada gercek bir reklam oynar' penceresi oyuncuya gorunur (Apple 2.1/2.3) | statik |
+| `ambiyans_webm` (N167-3) | Ambiyans webm/VP9'a dönerse iOS WebView oynatamaz, ekran ambiyanssız kalır; karşı ölçü: tek biçim H.264 mp4, kaynakta amb_*.webm adı yok | statik |

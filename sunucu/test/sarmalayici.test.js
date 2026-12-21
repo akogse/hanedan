@@ -18,7 +18,7 @@ test("sarmalayıcı: kimlik yalnız auth'tan, hatalar HttpsError", { skip: !coz 
   sahte("firebase-admin/app", { initializeApp() {} });
   sahte("firebase-admin/firestore", { getFirestore: () => db });
   sahte("firebase-admin/auth", { getAuth: () => ({ deleteUser: async (u) => silinen.push(u) }) });
-  sahte("firebase-admin/messaging", { getMessaging: () => ({ send: async () => {} }) });
+  sahte("firebase-admin/messaging", { getMessaging: () => ({ sendEach: async (m) => ({ responses: m.map(() => ({ success: true })) }) }) });
   const f = require("../functions/index.js");
   const cagir = (ad, data, uid = "u1", token = {}) => f[ad].run({ data, auth: uid ? { uid, token } : undefined });
 

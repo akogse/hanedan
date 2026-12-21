@@ -24,7 +24,14 @@ Hesap açma, giriş, şifre ve kart adımlarını **yalnız proje sahibi** yapar
 9. FCM: iOS için APNs anahtarını Cloud Messaging ayarlarına yükle.
 10. Moderatör yetkisi (kendi hesabın): admin SDK ile `getAuth().setCustomUserClaims(uid, {moderator: true})`.
 11. Yayıncı kodu: konsoldan `yayinci_kodlari/KOD` belgesi `{yayinciId, aktif: true, sayi: 0}` (KOD büyük harf/rakam).
-12. Temizlik (TTL): `denemeler`, sohbet mesajları ve kapanmış raporlar için saklama süresi belirlenip Firestore TTL açılmalı (kodda henüz yok).
+12. Temizlik (TTL, N139 maliyet): kod `expireAt` (Timestamp) alanını yazar; Firestore TTL politikası `firestore.indexes.json` `fieldOverrides` içinde (`"ttl": true`) bildirilidir ve `deploy --only firestore` ile açılır (elle: `gcloud firestore fields ttls update expireAt --collection-group=<ad> --enable-ttl`). Silme gecikmeli çalışır (genelde 24 saat içinde), silme başına 0,01 USD/100K.
+    | Koleksiyon | expireAt | Neden |
+    |---|---|---|
+    | `denemeler` | açılıştan 30 gün sonra | yinelenen isteğin sonucu ve boss/hesap silme eşlemesi yalnız aynı gün; 30 gün pay |
+    | `lig_ozetleri` | yazıldıktan 35 gün sonra | hafta kapanınca tablo okunmaz; skor yazıldıkça süre yenilenir |
+    | `siralama_ozetleri` | yazıldıktan 2 gün sonra | önbellek; 5-60 dk ömürlü, süre dolunca zaten yeniden kurulur |
+    | `golge_havuzu` | yazıldıktan 35 gün sonra | geçmiş 4 haftanın gölge adayları |
+    Sohbet mesajları ve kapanmış raporlar için saklama süresi hâlâ karar bekler (kullanıcı kararı; kodda expireAt YOK). Mevcut `denemeler` belgeleri `expireAt` taşımaz: eski kayıtlar için bir kez betikle doldurulmalı ya da elle silinmeli.
 
 ## C. Açmadan önce eksikler (kodda YOK)
 - İstemcide Firebase SDK / Capacitor eklentileri: anonim giriş, Apple/Google bağlama (`linkWithCredential`; kimlik başka hesaptaysa

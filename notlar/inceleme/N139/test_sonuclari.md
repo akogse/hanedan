@@ -5,7 +5,7 @@ Temurin JRE 25.0.5 (firebase-tools 16, Java 25 ister). Proje kimliği `demo-hane
 
 | Sınama | Komut (`sunucu/`) | Durum |
 |---|---|---|
-| Birim sınamaları (sahte db) | `npm test` | 38/38 |
+| Birim sınamaları (sahte db) | `npm test` | 47/47 |
 | Firestore güvenlik kuralları | `npm run kurallar` | 5/5, emülatör |
 | 28 Cloud Function: Auth + Firestore + Functions | `npm run islevler` | hepsi geçti, emülatör |
 | App Check zorunluluğu (belirteçsiz çağrı reddi) | `APP_CHECK=1 npm run islevler` | geçti, emülatör |

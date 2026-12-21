@@ -4,13 +4,19 @@ Kullanır: iki kahraman büyüsü, kahramanı yönlendirme (pasif yetenek kendil
 rün, emanet, ganimet, kule ustalığı, yer bonusu, kazanılan hazine/elmasla takviye, kışla, maden, kartal, dal, füzyon, erken dalga.
 İlerleme varsayımı: önceki her bölüm bir kez 3 yıldızla geçilmiş (başarım, meydan, rozet, etkinlik ödülü sayılmaz).
 Bölüm başına STRATEJILER sırayla denenir, ilk zaferde durur; her deneme raporlanır.
-Kullanım: python -u araclar/bot32.py [1,2,...] [--hepsi] [--json dosya]   (çıkış 0 = hepsi geçildi)"""
+Kullanım: python -u araclar/bot32.py [1,2,...] [--hepsi] [--json dosya]   (çıkış 0 = hepsi geçildi)
+N152-8 ORTA OYUNCU: `--orta` (varsayılan bölümler 1-8): ilk kez oynayan, sistemleri geç keşfeden oyuncu. Rastgele kule türü ve yeri, rün/emanet/taç ağacı/
+yetenek ağacı/kahraman yıldızı/takviye/füzyon/maden/bomba YOK, ganimet yalnız giyilir (geliştirilmez), büyü ancak kale tehlikedeyse ve geç,
+dal yalnız 6. bölümden sonra, kahramanı yönlendirmez. Bölüm başına 3 deneme (farklı rastgele tohum); ilk denemede geçme oranı ayrıca yazılır.
+Çıkış 0 = ilk 8 bölümün hepsi (en çok 3 denemede) geçildi.
+--deneme=N deneme sayısı; --zorK=0.9 YALNIZ ÖLÇÜM için bölümün düşman canını geçici çarpar (oyun verisi değişmez)."""
 import functools, http.server, json, os, socketserver, sys, threading
 from playwright.sync_api import sync_playwright
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.stdout.reconfigure(encoding='utf-8')
 
 # kahraman: None = bu bölümde açık olanlardan sırayla (0 = ilk seçilen). plan: kule karışımı. dal: hangi dal.
+ORTA_DENEME = [dict(orta=1, plan='rastgele', k=0, dal=0, maden=0, fz=0), dict(orta=1, plan='rastgele', k=0, dal=0, maden=0, fz=0), dict(orta=1, plan='rastgele', k=0, dal=0, maden=0, fz=0)]
 STRATEJILER = [
     dict(k=0, plan='dengeli', dal=0, maden=1, fz=1),
     dict(k=1, plan='alan', dal=1, maden=1, fz=1),
@@ -25,7 +31,7 @@ STRATEJILER = [
 ]
 
 JS = """async ([sid, st]) => {
-  const g = window.__game;
+  const g = window.__game, O = !!st.orta;
   g.loop.wake(); g.scene.getScenes(true).forEach(x => x.scene.key !== 'Arka' && g.scene.stop(x.scene.key));
   await new Promise(r => setTimeout(r, 300));
   const B = g.scene.getScene('Battle'), P0 = Object.getPrototypeOf(B);
@@ -51,7 +57,7 @@ JS = """async ([sid, st]) => {
     if (boss) elmas += ELMAS.bossIlk;
     ganimetDus(st_, 3, 'normal', null);
     // rün: boss ilk zaferi 2. seviye, diğerlerinde %40 (beşte iki) 1. seviye
-    if (boss || i % 5 === 1 || i % 5 === 3) runler.push({ t: ['ates', 'simsek', 'kalkan', 'ayaz', 'zehir', 'altin'][runler.length % 6], s: boss ? 2 : 1 });
+    if (!O && (boss || i % 5 === 1 || i % 5 === 3)) runler.push({ t: ['ates', 'simsek', 'kalkan', 'ayaz', 'zehir', 'altin'][runler.length % 6], s: boss ? 2 : 1 });
     s.bestStars[i] = 3;
   }
   const acik = vt.filter(h => kahramanAcik(h)).sort((a, b) => kahramanKatilim(a) - kahramanKatilim(b));
@@ -60,29 +66,29 @@ JS = """async ([sid, st]) => {
   for (let i = kahramanKatilim(h); i < sid; i++) s.heroXp[h] += xpB[i];
   const flying = ce[sid - 1].waves.some(w => w.groups.some(q => Te[q.enemy]?.flying));
   // taç ağacı: seviye n bedeli n yıldız
-  let puan = tacPuan();
+  let puan = O ? 0 : tacPuan();
   const onc = ['kale', 'ekonomi', 'okcu', 'ates', 'buyu', 'kahraman', 'firtina', 'balista', 'buz', 'simya', 'kartal', 'run', 'kisla'];
   for (let lv = 1; lv <= 3; lv++) for (const k of onc) if (puan >= lv) { s.tac[k] = lv; puan -= lv; }
   // yetenek ağacı
-  let ap = agacPuan(h); const ag = { saldiri: 0, savunma: 0, buyu: 0 };
+  let ap = O ? 0 : agacPuan(h); const ag = { saldiri: 0, savunma: 0, buyu: 0 };
   for (let n = 0; n < 12 && ap > 0; n++) { const d = ['buyu', 'saldiri', 'savunma'][n % 3]; if (ag[d] < 4) { ag[d]++; ap--; } }
   s.agac[h] = ag;
   // emanet (yuva sayısı kadar)
-  s.emanetler = Object.keys(EMANET).filter(k => EMANET[k] < sid);
+  s.emanetler = O ? [] : Object.keys(EMANET).filter(k => EMANET[k] < sid);
   const eo = ['kemik_tac', flying ? 'kuzgun_tuyu' : 'iskar_asasi', 'garrik_baltasi', 'iskar_asasi', 'haydut_muhru', 'ejder_kalbi', 'buz_taci', 'kurt_disi', 'kuzgun_tuyu'];
   s.emanetTakili = [...new Set(eo)].filter(k => s.emanetler.includes(k)).slice(0, emanetYuva());
   // hazine: takviye parası ayrılır, sonra kahraman yıldızı, emanet bronzu, ganimet geliştirme
   s.treasure = hazine; s.diamonds = elmas;
   const tk = [];
-  if (sid > 1) for (const k of ['sandik', 'sur', 'bomba']) { const bd = TAKVIYE[k].bedel; if (s.treasure >= (bd.treasure || 0) && s.diamonds >= (bd.diamonds || 0)) { s.treasure -= bd.treasure || 0; s.diamonds -= bd.diamonds || 0; tk.push(k); } }
+  if (sid > 1 && !O) for (const k of ['sandik', 'sur', 'bomba']) { const bd = TAKVIYE[k].bedel; if (s.treasure >= (bd.treasure || 0) && s.diamonds >= (bd.diamonds || 0)) { s.treasure -= bd.treasure || 0; s.diamonds -= bd.diamonds || 0; tk.push(k); } }
   s.heroYildiz[h] = 1;
-  while (s.heroYildiz[h] < 5 && s.treasure >= YILDIZ_BEDEL[s.heroYildiz[h]]) { s.treasure -= YILDIZ_BEDEL[s.heroYildiz[h]]; s.heroYildiz[h]++; }
-  for (const k of s.emanetTakili) if (s.treasure >= 400) { s.treasure -= 400; s.emanetKademe[k] = 1; }
+  while (!O && s.heroYildiz[h] < 5 && s.treasure >= YILDIZ_BEDEL[s.heroYildiz[h]]) { s.treasure -= YILDIZ_BEDEL[s.heroYildiz[h]]; s.heroYildiz[h]++; }
+  for (const k of s.emanetTakili) if (!O && s.treasure >= 400) { s.treasure -= 400; s.emanetKademe[k] = 1; }
   for (const y of GANIMET_YUVA) {
     const en = s.canta.filter(q => q.h === h && q.y === y).sort((a, b) => b.q - a.q)[0];
     if (en) giyili(h)[y] = en.id;
   }
-  for (let n = 0; n < 30; n++) { let oldu = false; for (const y of GANIMET_YUVA) { const q = giyili(h)[y] && ganimetBul(giyili(h)[y]); if (q && ganimetGelistir(q)) oldu = true; } if (!oldu) break; }
+  for (let n = 0; n < (O ? 0 : 30); n++) { let oldu = false; for (const y of GANIMET_YUVA) { const q = giyili(h)[y] && ganimetBul(giyili(h)[y]); if (q && ganimetGelistir(q)) oldu = true; } if (!oldu) break; }
   // rün birleştir (üç aynı -> bir üst) ve tak
   for (let oldu = true; oldu;) { oldu = false; for (const r of runler) { const es = runler.filter(q => q.t === r.t && q.s === r.s); if (es.length >= 3 && r.s < 4) { for (const q of es.slice(0, 3)) runler.splice(runler.indexOf(q), 1); runler.push({ t: r.t, s: r.s + 1 }); oldu = true; break; } } }
   // kule ustalığı: önceki bölümlerin ölümleri türlere dağılmış
@@ -102,26 +108,30 @@ JS = """async ([sid, st]) => {
   P0.create = create;
   if (!hazir) return { hata: 'savaş açılmadı' };
   const sc = g.scene.getScene('Battle'); sc.ikinciSans = true;
+  // deneysel (yalnız ölçüm): --zorK ile bölümün düşman can katsayısı geçici olarak çarpılır; her denemede aslına döner
+  { const tb = sc.stage.tablo; if (tb) { window.__zor0 ??= {}; window.__zor0[tb.img] ??= tb.zor ?? 1; tb.zor = window.__zor0[tb.img] * (st.zorK || 1); } }
   // açılıştaki süs zamanlayıcıları atılır; savaş içindekiler (füzyon, büyünün ikinci vuruşu) saatle birlikte işler
   sc.time.preUpdate(1e7, 0); sc.time.removeAllEvents(); sc.time.preUpdate(1e7, 0);
   const yakin = (s, r) => { let n = 0; for (const P of sc.paths) for (let k = 0; k < P.pts.length; k += 3) { const q = P.pts[k]; if ((q.x - s.x) ** 2 + ((q.y - s.y) * 1.15) ** 2 < r * r) n++; } return n; };
   const kap = sc.stage.buildSpots.map((s, i) => ({ i, n: yakin(s, 300) })).sort((a, b) => b.n - a.n);
-  const maden = new Set(sc.stage.mineSpots), sira = kap.filter(k => !maden.has(k.i)).map(k => k.i);
+  const maden = new Set(O ? [] : sc.stage.mineSpots), sira = kap.filter(k => !maden.has(k.i)).map(k => k.i);
+  if (O) sira.sort(() => Math.random() - 0.5); // yeri gelişigüzel seçer
   const PLAN = {
     dengeli: ['archer', 'fire', 'barracks', 'frost', 'ballista', 'storm', 'alchemist', 'archer', 'eagle', 'fire', 'rune'],
     alan: ['fire', 'archer', 'storm', 'fire', 'alchemist', 'barracks', 'frost', 'storm', 'rune', 'fire', 'eagle'],
     zirh: ['ballista', 'alchemist', 'barracks', 'ballista', 'archer', 'frost', 'storm', 'ballista', 'rune', 'fire'],
     kisla: ['barracks', 'archer', 'fire', 'barracks', 'storm', 'frost', 'archer', 'ballista', 'barracks', 'fire', 'rune', 'alchemist'],
   };
-  let tur = PLAN[st.plan].filter(x => sc.availableTowers().includes(x));
-  if (flying) { const u = ['eagle', 'storm', 'archer'].find(x => sc.availableTowers().includes(x)); tur.splice(2, 0, u); }
-  else tur = tur.filter(x => x !== 'eagle');
+  let tur = O ? [] : PLAN[st.plan].filter(x => sc.availableTowers().includes(x));
+  if (O) { const av = sc.availableTowers().filter(x => x !== 'mine'); for (let q = 0; q < 40; q++) tur.push(av[Math.floor(Math.random() * av.length)]); }
+  else if (flying) { const u = ['eagle', 'storm', 'archer'].find(x => sc.availableTowers().includes(x)); tur.splice(2, 0, u); }
+  else if (!O) tur = tur.filter(x => x !== 'eagle');
   let ti = 0, step = 0;
   const kurulu = () => sc.towers.filter(Boolean);
   const kur = (i, x) => { const c = oe[x].levels[0].cost; if (sc.gold < c) return false; sc.gold -= c; sc.placeTower(i, x, 1, undefined, true); return true; };
   const hamle = () => {
     // maden: birkaç kule kurulduktan sonra, savaşın başında
-    if (st.maden && sc.availableTowers().includes('mine') && kurulu().length >= 3 && sc.waves.index < sc.waves.total * 0.6) {
+    if (!O && st.maden && sc.availableTowers().includes('mine') && kurulu().length >= 3 && sc.waves.index < sc.waves.total * 0.6) {
       for (const i of maden) { const m_ = sc.towers[i]; if (!m_) { kur(i, 'mine'); return; } if (m_.def.id === 'mine' && m_.level < 3 && !(m_.insaT > 0)) { const c = m_.def.levels[m_.level].cost; if (sc.gold >= c) { sc.gold -= c; m_.upgrade(); return; } } }
     }
     const bos = sira.filter(i => !sc.towers[i]);
@@ -137,12 +147,12 @@ JS = """async ([sid, st]) => {
     for (const i of sira) { const t_ = sc.towers[i]; if (t_ && t_.level < 3 && !t_.branch && !(t_.insaT > 0) && (!en || t_.level < en.level)) en = t_; }
     if (en) { const c = en.def.levels[en.level].cost; if (sc.gold >= c) { sc.gold -= c; en.upgrade(); } return; }
     const uc = kurulu().filter(t_ => t_.level === 3 && !t_.branch && !(t_.insaT > 0) && !t_.birlesiyor && t_.def.id !== 'mine');
-    if (st.fz && sc.stage.id >= 17) for (const a of uc) for (const b of uc) {
+    if (!O && st.fz && sc.stage.id >= 17) for (const a of uc) for (const b of uc) {
       if (a === b) continue; const f = fuzyonTuru(a.def.id, b.def.id); if (!f || Math.hypot(b.x - a.x, (b.y - a.y) * 1.15) > 340) continue;
       const d = DAL['fz_' + f]; if (sc.gold >= d.cost) { sc.gold -= d.cost; sc.fuzyonYap(a.spot, b.spot, 'fz_' + f); return; }
     }
     for (const t_ of kurulu()) if (t_.branch?.startsWith('fz_') && !t_.branch.endsWith('2') && !(t_.insaT > 0)) { const d = DAL[t_.branch + '2']; if (d && sc.gold >= d.cost) { sc.gold -= d.cost; t_.takeBranch(t_.branch + '2'); return; } }
-    if (sc.stage.id >= ka) for (const t_ of uc) { const br = t_.def.branches, d = br?.[st.dal % br.length], c = d && DAL[d.id]?.cost; if (c && sc.gold >= c) { sc.gold -= c; t_.takeBranch(d.id); return; } }
+    if (sc.stage.id >= (O ? 6 : ka)) for (const t_ of uc) { const br = t_.def.branches, d = br?.[st.dal % br.length], c = d && DAL[d.id]?.cost; if (c && sc.gold >= c) { sc.gold -= c; t_.takeBranch(d.id); return; } }
     for (const i of maden) { const m_ = sc.towers[i]; if (sc.stage.id >= ka && st.maden && m_ && m_.level === 3 && !m_.branch && !(m_.insaT > 0)) { const d = m_.def.branches[0], c = DAL[d.id]?.cost; if (c && sc.gold >= c + 300) { sc.gold -= c; m_.takeBranch(d.id); return; } } }
   };
   const canli = () => sc.enemies.filter(e => e.alive);
@@ -152,6 +162,8 @@ JS = """async ([sid, st]) => {
   const buyu = () => {
     const hr = sc.hero, es = canli();
     if (!hr.alive || !es.length) return;
+    // orta oyuncu: büyüyü geç keşfeder; yalnız kale yarıdan azsa ve nadiren basar
+    if (O && !(sc.castleHp < sc.castleMax * 0.5 && Math.random() < 0.15)) return;
     for (let i = 0; i < 2; i++) {
       if (!sc.spellUnlocked(i) || hr.spellCd[i] > 0) continue;
       const d = hr.def.spells[i], r = d.radius || 160, tehlike = es.some(e => e.boss || kalan(e) < 500);
@@ -172,14 +184,14 @@ JS = """async ([sid, st]) => {
     }
   };
   const bomba = () => {
-    if (!sc.bomba) return;
+    if (O || !sc.bomba) return;
     const es = canli(), yak = es.filter(e => kalan(e) < 450);
     if (!(yak.length >= 5 || yak.some(e => e.boss) || (yak.length && sc.castleHp <= sc.castleMax * 0.35))) return;
     sc.bomba = 0; bombaSay++;
     for (const q of es) if (q.alive) sc.combat.hit(q, q.maxHp * (q.def.boss ? 0.15 : 0.6) + 40, { kind: 'magic', element: 'none', ignoreShieldAura: true });
   };
   const kahraman = () => {
-    const hr = sc.hero; if (!hr.alive) return;
+    const hr = sc.hero; if (!hr.alive || O) return;
     const es = canli().filter(e => !e.flying || hr.def.ranged);
     let p = null;
     if (es.length && !st.nobet) {
@@ -218,7 +230,10 @@ def main():
     args = sys.argv[1:]
     hepsi = '--hepsi' in args
     cikti = args[args.index('--json') + 1] if '--json' in args else None
-    ids = [int(x) for x in args[0].split(',')] if args and args[0][0].isdigit() else list(range(1, 33))
+    orta = '--orta' in args
+    zk = next((float(a.split('=')[1]) for a in args if a.startswith('--zorK=')), 1.0)
+    nden = next((int(a.split('=')[1]) for a in args if a.startswith('--deneme=')), 3)
+    ids = [int(x) for x in args[0].split(',')] if args and args[0][0].isdigit() else list(range(1, 9) if orta else range(1, 33))
     srv = Srv(('127.0.0.1', 0), functools.partial(Sessiz, directory=KOK))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     kayit = json.load(open(os.path.join(KOK, 'araclar', 'kalite_kayit.json'), encoding='utf-8'))
@@ -240,7 +255,7 @@ def main():
             if n_ and n_ % 4 == 0:  # bellek: sayfa tazelenir
                 cx.close(); cx, pg = ac()
             den = []
-            for no, st in enumerate(STRATEJILER):
+            for no, st in enumerate([dict(ORTA_DENEME[0], zorK=zk)] * nden if orta else STRATEJILER):
                 r = pg.evaluate(JS, [sid, {**st, 'no': no}])
                 # HATA paneli: oku, say, kaldır (bir sonraki denemenin sayımı temiz başlasın)
                 panel = pg.evaluate("()=>{const d=document.getElementById('hataKutu'), t=d?.textContent||''; d?.remove(); return t}")
@@ -253,6 +268,9 @@ def main():
             if cikti: json.dump(sonuc, open(cikti, 'w', encoding='utf-8'), ensure_ascii=False)
         br.close()
     srv.shutdown()
+    if orta:
+        ilk = [sid for sid in ids if sonuc[sid][0].get('gecti')]
+        print(f'ORTA: ilk denemede geçilen {len(ilk)}/{len(ids)} {ilk}')
     print(f'geçilen {len(ids) - len(kalan)}/{len(ids)}; kalan {kalan}; hata {len(hata)} {sorted(set(hata))[:8]}')
     sys.exit(1 if kalan or hata else 0)
 

@@ -60,13 +60,18 @@ async function engelle(db, uid, { hedef, kaldir } = {}, simdi) {
   return { engelli: !kaldir };
 }
 
-async function mesajlar(db, uid, { adet = 50 } = {}) {
+// Sohbet geçmişi sayfası (N139 maliyet). Canlı dinleyici her mesajı her üyeye ayrı okuma olarak faturalar; istemci sözleşmesi:
+// açılışta bu işlevle son SAYFA mesaj; sohbet ekranı açıkken `sonra` (son görülen t) ile yalnız yenileri; ekran kapanınca dinleme biter.
+// Gizli (şikâyetle gizlenmiş) mesaj sorguya hiç girmez: boşa okuma yok. Dizin: mesajlar (gizli, t desc).
+const SAYFA = 30, SAYFA_TAVAN = 50;
+async function mesajlar(db, uid, { adet = SAYFA, sonra } = {}) {
   const k = (await db.doc("kullanicilar/" + uid).get()).data();
   if (!k?.ittifakId) throw olmaz("uye_degil");
-  const [m, e] = await Promise.all([
-    db.collection("ittifaklar/" + k.ittifakId + "/mesajlar").orderBy("t", "desc").limit(Math.min(100, adet)).get(),
-    db.collection("kullanicilar/" + uid + "/engelli").get(),
-  ]);
+  if (sonra !== undefined && !Number.isFinite(sonra)) throw gecersiz("sonra");
+  const n = Number.isInteger(adet) && adet > 0 ? Math.min(SAYFA_TAVAN, adet) : SAYFA;
+  let q = db.collection("ittifaklar/" + k.ittifakId + "/mesajlar").where("gizli", "==", false);
+  if (sonra !== undefined) q = q.where("t", ">", sonra);
+  const [m, e] = await Promise.all([q.orderBy("t", "desc").limit(n).get(), db.collection("kullanicilar/" + uid + "/engelli").get()]);
   return C.gorunur(m.docs.map((d) => ({ id: d.id, ...d.data() })), e.docs.map((d) => d.id)).reverse();
 }
 
@@ -89,4 +94,4 @@ async function incele(db, moderator, { raporId, eylem, susturSaat = 24 } = {}, s
     return { durum: eylem };
   });
 }
-module.exports = { NEDENLER, gonder, sikayet, engelle, mesajlar, incele };
+module.exports = { SAYFA, SAYFA_TAVAN, NEDENLER, gonder, sikayet, engelle, mesajlar, incele };

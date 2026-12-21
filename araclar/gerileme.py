@@ -52,6 +52,7 @@ def yok(ad, kusur, *desenler, yer=None, dosya='kaynak/oyun.js'):
         return out
     STATIK.append((ad, kusur, fn))
 
+var('reklam_demo_magazada_yok', 'N165: magaza derlemesinde Demo reklam penceresi acilmamali (kopru yoksa false)', r'HK_ORTAM\?\.dagitim\) return Promise\.resolve\(!1\)', yer=r'function reklamIzle')
 var('can_bari_tepede', 'Can barı sabit yükseklikteydi; büyük figürlerin (Garrik, askerler) kafasını örtüyordu', r'figurUstu\(s\.view, s\.body', r'figurUstu\(s\.view, s\.img', yer=r'drawBars\(\) \{')
 yok('can_bari_sabit_boy', 'Aynı kusur: bar yüksekliği birime göre elle yazılmış sayı', r's\.y - \(s\.boss \?', r's\.y - \(a \?', yer=r'drawBars\(\) \{')
 
@@ -386,6 +387,15 @@ def tavan(ad, kusur, desen, en_cok):
         return [f'{desen}: {n} > tavan {en_cok}'] if n > en_cok else []
     STATIK.append((ad, kusur, fn))
 
+@kontrol('panel_zemini_var', 'N166: modal pencere yarı saydam (açılış hareketi sürerken) çekilmiş kare; panel zemini yok sanılıyor / harita yazı arkasından sızıyor')
+def _panel_zemini_var():
+    g = oku('araclar/kalite_gecidi.py'); out = []
+    for d in (r'MODAL_HAZIR\s*=', r"'zemin_yok'", r'wait_for_function\(MODAL_HAZIR'):
+        if not re.search(d, g): out.append(f'geçit imzası yok: {d}')
+    ar = oku('kaynak/oyun.js')
+    if not re.search(r'brf_zemin', ar): out.append('us(): panel koyu zemini (brf_zemin) yok')
+    return out
+
 # N134-2 arayüz takımı: ekranda yazı yalnız kaynak/arayuz.js bileşenleriyle kurulur. Hedef 0; o zamana kadar mandal:
 # sayı artarsa KIRMIZI, azalırsa tavan aynı işlemde indirilir (inmeyen tavan da KIRMIZI).
 ARAYUZ_TAVAN = 273
@@ -432,6 +442,14 @@ def _():
     r = subprocess.run([sys.executable, yol('araclar', 'metin_mantik.py')], capture_output=True, cwd=KOK, timeout=120, env={**os.environ, 'PYTHONIOENCODING': 'utf-8'})
     return [] if r.returncode == 0 else (r.stdout + r.stderr).decode('utf-8', 'replace').strip().splitlines()[-6:]
 
+# A1 tabloları (ANAYASA 1): yazı rolleri, süsleme, malzeme, hareket, terim; şema + tablolar arası tutarlılık (araclar/tablolar.py)
+@kontrol('tablolar_gecerli', 'A1: tasarım sistemi tabloları (yazi_rolleri, susleme_seviyeleri, malzemeler, hareket, terimler) şemaya ve birbirine uymuyor')
+def _():
+    import importlib.util
+    sp = importlib.util.spec_from_file_location('tablolar', yol('araclar', 'tablolar.py'))
+    mod = importlib.util.module_from_spec(sp); sp.loader.exec_module(mod)
+    return mod.denetle()[:8]
+
 # Kural 1 ve 4a: hiçbir efekt/görsel/ses sessizce düşmez; Dokunulmayacaklar: denge zorlukları
 ENVANTER = 'araclar/kural_envanteri.json'
 def envanter_durumu():
@@ -444,6 +462,21 @@ def envanter_durumu():
 def _():
     eski, yeni = json.loads(oku(ENVANTER)), envanter_durumu()
     return [f'eksildi ({k}): {x} (bilerek ise --kilitle)' for k in ('dosya', 'efekt_ses') for x in sorted(set(eski[k]) - set(yeni[k]))][:20]
+
+@kontrol('zemin_kucultme_sinirli', 'N152-4: kule/yuva zemini komşuya değmesin diye %15\'ten fazla KÜÇÜLTÜLMEZ (kaide ≈ inşa yuvası); çakışma yuva aralığıyla çözülür')
+def _():
+    o = oyun(); out = []
+    m = re.search(r'var ZEMIN_MIN_K = ([\d.]+);', o)
+    if not m or float(m.group(1)) < 0.85: out.append('ZEMIN_MIN_K yok ya da 0,85\'in altında')
+    for c in re.findall(r'zeminSigdir\([^;]*\)', o):
+        if 'ZEMIN_MIN_K' not in c and not c.startswith('zeminSigdir(spots'): out.append('zeminSigdir sabit alt sınırla çağrılıyor: ' + c[:80])
+    # TABLO.spots: elips uzaklığı (yükseklik/genişlik 0,62/1,35; en geniş zemin ≈ 277 birim) 238'in altına inen yuva çifti
+    for ad, seg in re.findall(r'(?ms)^  (harita_\w+): \{\n    img: "\w+".*?\n    spots: \[(.*?)\],\n', o):
+        pts = [(int(x), int(y)) for x, y in re.findall(r'b\((-?\d+), (-?\d+)\)', seg)]
+        for i in range(len(pts)):
+            for j in range(i + 1, len(pts)):
+                if ((pts[i][0] - pts[j][0]) ** 2 + ((pts[i][1] - pts[j][1]) / (0.62 / 1.35)) ** 2) ** 0.5 < 238: out.append(f'{ad}: yuva {i}-{j} aralığı 238 birimin altında')
+    return out[:20]
 
 @kontrol('denge_zor_kilidi', 'Dokunulmayacaklar: bölüm zorluk (zor) değerleri değişti')
 def _():
@@ -522,6 +555,21 @@ def _():
             if not (s and r and d4(s * fw) == w and d4(r * fh) == h and s * r >= n):
                 out.append(u + ': KIRP kaydi yok')
     return out[:12]
+
+
+# N153: inceleyenin taze göz bulguları (savaş / harita / zafer)
+var('yuva_belirgin', 'N153-a: boş taş yuvalar savaşta hep aynı baskınlıkta (yalnız kurulabilirken belirgin olmalı)', r'yuvaBelirgin\(\)', r'altin >= enAz \? 0\.8 : 0\.4', r'tutorial === "basics"')
+var('hud_kale_serbest', 'N153-b: hız/duraklat düğmeleri kalenin üstüne biniyor', r'HX = O >= 1700 \? \[1370, 1520\]')
+var('dalga_dugme_anlam', 'N153-c: dalga sürerken düğme hâlâ "Dalgayı başlat"', r'dugmeYazisi\(e\)', r'"hud\.callNext"', r'Sonraki dalgayı çağır \+\{n\}', r'Call next wave \+\{n\}')
+var('can_bari_okunur', 'N153-d: düşman can çubuğu telefonda okunmuyor (8 px)', r'dusman: 12, elit: 12', r'130 : 90')
+var('harita_kesik_dugum', 'N153-e: harita kenarında kesik bölüm düğümü', r'dugumKesmesiz\(sc\)', r'this\.dugumKesmesiz\(Phaser\.Math\.Clamp')
+var('cag_plakali', 'N153-f: "3. ÇAĞ" yazısı plakasız havada', r'Plaka\(this, 0, 96, "agac_ad_plakasi", G\(m\("era\.3"\)\)')
+var('siradaki_belirgin', 'N153-g: sıradaki bölüm belirgin değil / geçilen yol noktaları baskın', r'rs\) this\.tweens\.add\(\{ targets: y, scale: y\.scale \* 1\.07', r'fillCircle\(q\.x, q\.y, 6\.5\)')
+var('zafer_duzen', 'N153-h..l: zafer ekranı (başlık ortalı, etiketsiz sayı, iki bilgi ayrı öğe, rapor kabı içeriğe göre, seviye hizası)', r'CX = -240', r'\? "\+" : ""\)', r'ogeler\.push\(\[ipIk', r'H = Math\.min\(640, 120 \+ 178', r'HX - 38, BY - 46')
+
+def _ilk_kez(ad):
+    import ilk_kez_oynayan as I
+    return lambda pg, o: getattr(I, ad)(pg)
 
 # süreç kuralları (dosyadan okunabilenler)
 @kontrol('gerileme_listesi_tam', 'N130-A: kontrolün notlar/inceleme/gerileme.md satırı yok')
@@ -817,6 +865,8 @@ TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_magaza_demo', 'N148-3: mağaza paketinde demo etiketi / örnek fiyat', b_magaza_demo),
     ('t_kozmetik_guc', 'N143: rekabette kozmetik gücü sıfır, seferde en çok %8', b_kozmetik_guc),
     ('t_ogretici_kart', 'N99: öğretici kartında siyah kare', b_ogretici_kart),
+    ('t_anlasilirlik_harita', 'N153-e/g: haritada kesik düğme, sıradaki bölüm nabzı (ilk kez oynayan)', lambda pg, o: __import__('ilk_kez_oynayan').harita(pg)),
+    ('t_anlasilirlik_savas', 'N153-a/c: yuva belirginliği, dalga düğmesi/sayaç durumu (ilk kez oynayan)', lambda pg, o: __import__('ilk_kez_oynayan').savas(pg)),
 ]
 
 class Harita:
@@ -895,7 +945,7 @@ var('t2_bilgi_onizleme', 'Bilgi kartının altından dalga simgeleri sızıyordu
 var('t2_sutun', 'Günün Savaşı plakası sağ kenara dayanıyordu', r'const SUTUN_X = 200;')
 var('t2_brifing', 'Zorluk madalyonları ve dalga plakası sıkışık/okunmuyordu', r'let x = PX \+ \(i - 1\) \* 112,', r'dalgaY\.setStroke\(')
 var('t2_kahraman', 'Çanta düğmesi çerçeveye biniyor, seçili olmayanlar kilitli gibi karanlıktı', r'olcek = Math\.min\(1, 680 / KH\)', r'setTint\(14737632\)', yer=r'heroPanel\(\) \{')
-var('t2_kartlar', 'Etkinlik/mağaza kartları düz kod dikdörtgeniydi', r'us\(this, KW, KH\)', r'us\(this, CW, CH\)\.setPosition')
+var('t2_kartlar', 'Etkinlik/mağaza kartları düz kod dikdörtgeniydi', r'us\(this, KW, KH(?:, !1)?\)', r'us\(this, CW, CH(?:, !1)?\)\.setPosition')
 var('t2_emanet_plaka', 'Kilitli emanet kartının alt plakası boştu', r'"ikon_kilit", 1\), 36\)')
 var('t2_yeni_dusman', 'Başlık ve ad farklı taban çizgisindeydi', r'l\.setY\(dy \+ taban\(d\)')
 var('t2_zafer_bosluk', 'Deneyim çubuğu SONRAKİ tacına değiyordu', r'BY = HY0 \+ 114', r'BYB = PY0 \+ PH0 / 2 - 108')
@@ -948,14 +998,14 @@ var('t3_rozet_kilit', 'Açık/tamamlanmış bütün bölüm rozetlerinde rakamı
 # Kurallar: (1) karşılanmaya başlayan madde bu listeden SİLİNİR (aksi halde kırmızı), (2) listeye yeni ad EKLENEMEZ (BEKLEYEN_TAVAN artamaz),
 # (3) hedef 0. Değer = ANAYASA aşaması (hangi aşamada kapanacağı).
 BEKLEYEN = {
-    'a1_yazi_rolleri': 'A1', 'a1_susleme_seviyeleri': 'A1', 'a1_malzemeler': 'A1', 'a1_hareket': 'A1', 'a1_terimler': 'A1',
-    'a1_dunya_kitabi': 'A1', 'a1_ilk10dk': 'A1', 'a1_ekonomi_tablosu': 'A1', 'a1_rol_ailesi': 'A1', 'a2_paket11_listesi': 'A2',
+    
+    'a1_dunya_kitabi': 'A1', 'a1_ilk10dk': 'A1', 'a1_ekonomi_tablosu': 'A1', 
     'a4_yeni_baslayan_bot': 'A4', 's4_ses_en_cok_3': 'A4',
     'a5_kullanim_kosullari': 'A5', 'a5_uyum_listesi': 'A5', 'a5_marka': 'A5', 'a5_lisanslar': 'A5',
     'a5_hesap_silme_istemci': 'A5', 'a5_sohbet_istemci': 'A5', 'a5_uzaktan_kapatma_istemci': 'A5', 'a5_surum_tutarli': 'A5',
     'g7_yerel_kayit_imzasi': 'A5', 'b13_titresim_ayari': 'A3',
 }
-BEKLEYEN_TAVAN = 22
+BEKLEYEN_TAVAN = 15
 
 def ana(ad, kusur, fn):
     """fn() -> sorun listesi. ad BEKLEYEN'deyse sorun olması beklenir; sorun kalmadıysa kayıt silinmeli (kırmızı)."""
@@ -1152,7 +1202,7 @@ def _():
 @kontrol('a0_gecit_siniflari', 'A0: kalite_gecidi.py her bulgu sınıfında (taşma, binişme, kenar, yuva, eksik doku, küçük yazı, kontrast, düğme-çerçeve, plakasız sayı, rol boyutu) çıkış kodu 1 verir; mandal dosyası eksiksiz')
 def _():
     g = oku('araclar/kalite_gecidi.py'); out = []
-    for s in ('tasma', 'binisme', 'kenar', 'yuva', 'eksik_doku', 'kucuk', 'kontrast', 'dugme_cerceve', 'plakasiz_sayi', 'rol_boyutu', 'simge', 'kesik'):
+    for s in ('tasma', 'binisme', 'kenar', 'yuva', 'eksik_doku', 'kucuk', 'kontrast', 'dugme_cerceve', 'plakasiz_sayi', 'rol_boyutu', 'zemin_yok', 'simge', 'kesik'):
         if f"'{s}'" not in re.search(r"SINIFLAR = \[[^\]]*\]", g).group(0): out.append(f'SINIFLAR içinde yok: {s}')
     if 'mandal_asan' not in g or 'sys.exit(1)' not in g: out.append('çıkış kodu mantığı eksik')
     j, s = _json_oku('araclar/gecit_mandal.json')
@@ -1219,6 +1269,18 @@ def _():
                 if not os.path.exists(yol(t)): out.append(f'{a}: dosya yok: {t}')
             elif re.fullmatch(r'[a-z0-9_]+', t) and t not in adlar: out.append(f'{a}: kontrol yok: {t}')
     return out
+
+# ---------------------------------------------------------------- N164 paket 11a: panel gölgesi ve ambiyanslar
+var('panel_golge_dilim', 'Panel gölgesi 9 dilim çizgileri araclar/paket11a_isle.py ölçüsünden (L225 R202 T260 B262, görsel 627) kaymış: köşe/kenar dikişi görünür (karşı ölçü: her pencere boyunda dikişsiz)', r'PANEL_GOLGE = \{ sol: 225, sag: 202, ust: 260, alt: 262, ic: \[104\.5, 102\.5, 185\.5, 177\]', dosya='kaynak/arayuz.js')
+var('panel_golge_sinirsiz', 'Gölge getBounds\'a katılırsa pencereSigdir/tam ekran denetimi pencereyi küçültür ve bütün pencereler kayar (karşı ölçü: gölge nesnesi getBounds = void 0)', r'n\.getBounds = void 0', dosya='kaynak/arayuz.js')
+yok('panel_golge_kod_golgesi', 'us() altına eski kodla çizilen kayık siyah dikdörtgen gölge geri gelirse gölge ikilenir (karşı ölçü: gölge yalnız panelGolge)', r'fillStyle\(0, 0\.(?:45|5)\), \w\.fillRoundedRect\([^;]*\), \w\.add\(\[\w, us\(')
+var('panel_golge_kartsiz', 'Mağaza/ödül kartları gölgesiz kalmalı (us(..., !1)); kartlara gölge eklenirse ızgara kirlenir ve doku yükü artar', r'us\(this, CW, CH, !1\)', r'us\(this, KW, KH, !1\)')
+var('ambiyans_dokunmaz', 'Ambiyans dokunmayı engellemez (input açılmaz), ADD karışım, pencere kapanınca yok edilir: hayalet video bellekte kalıp sızıntı yapar / düğmeleri örter (karşı ölçü: PERF=1 bellek, kapanışta sc._amb boş)', r'setBlendMode\(Phaser\.BlendModes\.ADD\)\.setAlpha\(0\)\.setVisible\(!1\)', r'if \(!this\._ambKal \|\| this\._amb\?\.ambTur !== this\._ambKal\) ambiyansBirak\(this\)', r'ambiyansBirak\(this\);\s*\n\s*solarakSil\(this, s\)')
+yok('ambiyans_etkilesimli', 'Ambiyans videosu etkileşimli yapılırsa pencerenin düğmelerini yutar', r'ambiyansKur[\s\S]{0,900}setInteractive')
+yok('ambiyans_webm', 'Ambiyans webm/VP9 geri gelirse iOS WebView oynatamaz (KARAR N167-3: tek biçim mp4)', r'canli/amb_[a-z_]+\.webm')
+@kontrol('ambiyans_dosyalari', 'Ambiyans mp4 dosyaları (H.264, amb_uret.yml) eksik/yeniden adlanmış: video 404 olur, ekran ambiyanssız kalır (karşı ölçü: dosya var, döngü ilk-son kare farkı kaynakla aynı)')
+def _():
+    return [f'eksik: canli/{a}.mp4' for a in ('amb_altin_huzme', 'amb_kul', 'amb_mum_isigi', 'amb_toz') if not os.path.exists(yol('canli', a + '.mp4'))] + ([] if os.path.exists(yol('assets', 'ui', 'panel_golge.webp')) else ['eksik: assets/ui/panel_golge.webp'])
 
 def calistir(yalniz_statik=False, sec=None):
     bulgu = statik(sec)

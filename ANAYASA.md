@@ -12,7 +12,7 @@ Yazan: inceleyen, 22 Ara 2026 01:10. Kullanıcının isteği: "A'dan Z'ye bütü
 ## 1. Geriye dönüşsüz yol haritası (sıra kesin; bir aşama bitmeden sonraki başlamaz, bitmiş aşamaya geri dönülmez)
 - **A0 — Geçidin kendisi (ilk iş, bugün).** `kalite_gecidi.py` şu an yalnız gerileme bulgusunda başarısız oluyor; taşma, binişme, kenar, yuva, eksik doku, küçük yazı, kontrast yalnız YAZDIRILIYOR. "Geçit temiz" kararlarının çoğunun yanlış çıkmasının kök nedeni bu. Her bulgu sınıfı çıkış kodu 1 verir; mandal (tavan) kullanılan yerlerde tavan sıfıra doğru düşürülür, artamaz.
 - **A1 — Tasarım sistemi (yazı rolleri, plaka türleri, süs seviyeleri, kompozisyon kuralları, derinlik katmanları, malzemeler).** Tablolar: `araclar/yazi_rolleri.json`, `susleme_seviyeleri.json`, `malzemeler.json`. Önce bunlar, sonra ekran.
-- **A2 — TEK BÜYÜK GÖRSEL PAKETİ (Paket 11).** Yayına kadar gereken HER görsel/animasyon tek listede toplanır: derinlik (çerçeve, rödaj maskesi, gölge, ambiyans), büyük plakalar, malzemeye göre ekran zeminleri (çadır masası, kadife, taş galeri, deri), harita düğüm sancakları, menzil vb. eksikler, Kızıl Ay yeniden üretimleri, vakayiname ve ferman vitrini, mağaza ekran görüntüsü arka planları, uygulama simgesi son hâli. Kullanıcı bir kere üretir; sonradan "unuttuk" paketi YOK. Liste A1 tablolarından türetilir (A1 bitmeden paket yazılmaz).
+- **A2 — TEK BÜYÜK GÖRSEL PAKETİ (Paket 11).** Yayına kadar gereken HER görsel/animasyon tek listede toplanır: derinlik (çerçeve, rödaj maskesi, gölge, ambiyans), büyük plakalar, malzemeye göre ekran zeminleri (çadır masası, kadife, taş galeri, deri), harita düğüm sancakları, menzil vb. eksikler, Kızıl Ay yeniden üretimleri, vakayiname ve ferman vitrini, mağaza ekran görüntüsü arka planları, uygulama simgesi son hâli. Kullanıcı bir kere üretir; sonradan "unuttuk" paketi YOK. Liste A1 tablolarından türetilir. **Teslim PARÇA PARÇA (kullanıcı 01:12: ChatGPT günlük kotasına takılmamak için):** ana liste tektir ama ZIP'ler öncelik sırasıyla küçük parçalar hâlinde verilir (11a, 11b, …; her biri yaklaşık bir günlük ChatGPT kotası); bir parça ancak içindeki görsellerin tasarım kararları (A1 tablosu, kompozisyon notu) kesinleştiyse verilir — sonradan değişip yeniden üretim gerektirmesin. Sıra: en çok görünen ekranlar önce.
 - **A3 — Ekranlar, grup grup** (üst çubuk → savaş HUD → brifing → kule kartı → mağaza/teklifler → zafer/yenilgi → harita → kahraman/taç ağacı → vakayiname → ayarlar/duraklat → açılış/giriş). Her grup: kompozisyon notu → uygulama → geçit → bağımsız göz → inceleyen → KİLİT. Kilitlenen grup bir daha açılmaz (yalnız DEĞİŞİKLİK KAYDI ile).
 - **A4 — İçerik geçişi:** hikâye, metinler, ses, denge (yeni başlayan + uzman bot), ekonomi.
 - **A5 — Mağaza ve hukuk geçişi** (Bölüm 8–9 eksiksiz).
@@ -52,7 +52,7 @@ Eklenen (önceden yazılmamış):
 
 ## 6. Hikâye, metin ve ses
 - **H1 Dünya kitabı** (`notlar/tasarim/dunya_kitabi.md`): her karakterin adı, unvanı, sesi (konuşma biçimi), görünüşü; her yer adı; zaman çizelgesi. Metin yazan herkes buna bakar; çelişki geçitte aranır.
-- **H2 Ad politikası (bugün tutarsız: TR ekranda "Redclaw'un Kalesi" ile "Kızıl Pençe Limanı" yan yana):** kişi adları her dilde AYNI (Aldric, Garrik, Sarya…); lakap ve yer adları dile göre ÇEVRİLİR ve her yerde aynı çeviri (TR: Kızıl Pençe, EN: Redclaw). Tam tablo dünya kitabında; geçit TR metinde EN lakap/yer adı arar.
+- **H2 Ad politikası — KULLANICI ONAYLADI (22 Ara 01:05).** Kişi adları her dilde AYNI (Aldric, Garrik, Sarya, Velmora, Thorgar…); anlamı olan lakap ve yer adları oyuncunun dilinde ÇEVRİLİR ve her yerde aynı çeviri (TR 'Kemik Kral' / EN 'Bone King'; TR 'Kızıl Pençe Limanı' / EN 'Redclaw Harbor'; TR 'Garrik Kızıl Pençe' / EN 'Garrik Redclaw'). Bugünkü tutarsızlık (TR ekranda 'Redclaw'un Kalesi' + 'Kızıl Pençe Limanı') düzeltilir. Tam tablo dünya kitabında; geçit TR metinde EN lakap/yer adı, EN metinde TR lakap/yer adı arar; seslendirilmiş satırlar da aynı tabloya uyar (gerekirse yeniden seslendirme listesi).
 - **H3 Terim sözlüğü:** bir kavram = bir ad (ör. Fermanlar ≠ Sefer Sancağı; hazine/altın/elmas karışmaz). `araclar/terimler.json`; geçit eş anlamlı kaçağını arar.
 - **H4 Türkçe doğal yazılır**, çeviri kokmaz; İngilizce de yerel okur için yazılır (çeviri değil uyarlama). Tekil/çoğul, i/İ, sayı biçimi (T21).
 - **H5 Sözlü + yazılı:** her seslendirilmiş satır ekranda yazılı; altyazı satır başına ≤2 satır, okuma hızı ≤17 karakter/sn; ses ile yazı aynı metin; atlanabilir ama atlanınca hikâye özeti vakayinamede kalır.
@@ -110,12 +110,19 @@ Eklenen (önceden yazılmamış):
 - Kullanıcıya yalnız kendi kararları gelir; denemesi istenen derleme ancak A3 grubu kilitliyken.
 - Görsel olan kodla çözülmez; yedek/geçici çözüm yok; hata ekranı yok.
 
+## 14b. Maliyet ve kullanıcı emeği (kullanıcı, 22 Ara 01:10)
+- Yeni ücretli servis, abonelik ya da kullandıkça öde hesabı ÖNERİLMEZ ve kurulmaz; ücretsiz katman yeterli değilse önce kullanıcıya maliyetle birlikte sorulur. Görseller kullanıcının mevcut ChatGPT'siyle üretilir (değişmez).
+- Kullanıcının emeği en kıt kaynaktır: görsel paketleri EN AZ istekle tasarlanır — tek istekte birden çok parça (aynı stil ailesinden 4–9 parçayı ızgara hâlinde tek resimde isteyip çalışanın kesmesi), 3 parçalı/döşenebilir doku ile tek görselden çok boyut, mevcut görselin yeniden kullanımı; istek sayısı paket başında yazılır ve her pakette düşürülmeye çalışılır.
+
 ## 15. Kullanıcı kararı bekleyenler (bu belgenin ortaya çıkardıkları)
-1. Depoyu gizliye almak (önerilen: EVET).
-2. H2 ad politikası (öneri yukarıda: kişi adı aynı, lakap/yer adı çevrilir).
+1. Depoyu gizliye almak — KULLANICI ONAYLADI; yarın: önce yalnız gizlilik/destek/koşullar sayfasını tutan küçük açık depo (dynastysiege), sayfa taşınır, App Store Connect gizlilik/destek adresi güncellenir, SONRA hanedan gizliye alınır (yoksa gizlilik URL'si bozulur). Gizliye almadan önce geçmişte sır taraması.
+2. H2 ad politikası — KULLANICI ONAYLADI.
 3. Kullanım Koşulları metni: inceleyen taslak yazar, kullanıcı onaylar.
 
 ## DEĞİŞİKLİK KAYDI
 | tarih | madde | değişiklik | neden | neyi bozabilir / karşı ölçü | test |
 |---|---|---|---|---|---|
 | 22.12 | — | Belge oluşturuldu | Kullanıcı isteği | — | anayasa_kapsam.md |
+| 22.12 | §1 A2 | Görsel paketi parça parça teslim | Kullanıcı: günlük kota | Kararı kesinleşmemiş görsel erken istenirse yeniden üretim → parça yalnız kararları kesin görsellerle | parça listesinde 'karar kesin' sütunu |
+| 22.12 | 14b | Maliyet ve kullanıcı emeği kuralı | Kullanıcı: ücretli yeni servis yok | Izgara isteklerde stil tutarsızlığı → kesimden sonra referansla renk/ölçek eşleme testi | paket başına istek sayısı + eşleme testi |
+| 22.12 | H2, §15 | Ad politikası ve depo gizliliği onaylandı | Kullanıcı kararı | Çeviri seslendirilmiş satırlarla çelişebilir → yeniden seslendirme listesi; gizlilik URL'si bozulabilir → önce ayrı site deposu | ad_tutarliligi (geçit), URL canlılık kontrolü |
