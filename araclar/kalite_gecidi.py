@@ -311,6 +311,10 @@ def main():
                         if EK: pg.evaluate(E.SES_KUR); pg.evaluate("()=>{window.__game.scene.getScene('Map').children.list.filter(o=>o.depth>=190&&o.active).forEach(o=>o.destroy()); window.__ses.length=0}")
                         try: pg.evaluate(f"()=>{{const s={M}; if (typeof USTKAT !== 'undefined') USTKAT.splice(0).forEach(u => u.acik() && u.kapat()); s.closeModal(); {js}}}")
                         except Exception as e: print(dil, boy, ad, 'ACILMADI', str(e)[:120], flush=True); sonuc[ad] = {'acilmadi': str(e)[:200]}; continue
+                        # brifing gibi görseli sonradan yüklenen pencere açılış hareketinin ortasında (yarı saydam) çekilmesin
+                        if js:
+                            try: pg.wait_for_function(f"(()=>{{const s={M}; return s.modal?.length>0 && !s._aciliyor}})()", timeout=8000)
+                            except Exception: pass
                         cek(ad, 2500)
                 for ad, sid, js, bek in SAVAS:
                     if SEC and ad not in SEC: continue
