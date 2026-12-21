@@ -1,1 +1,2 @@
 18:36 N136 cok kollu
+21.12 18:38 | ALDIM N136: 10 cekirdek/16 GB/RX580; Kol B (anim), C (test hazirligi), D (vakayiname) baslatiliyor; Kol A (bende) N132
