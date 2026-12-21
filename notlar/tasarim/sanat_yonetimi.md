@@ -12,3 +12,5 @@ Kullanıcının iki gözleminden (A4 baskı hissi; resimler yapıştırılmış 
 8. **Ses malzemeyle uyumlu.** Parşömen açılınca kâğıt, mağaza sandığında menteşe ve sikke, ayarlarda deri. (ElevenLabs akışı.)
 
 Ölçüt (bağımsız göz profiline eklenecek): "Bu ekran oyunun dünyasının içinde mi, yoksa dünyanın üstüne konmuş bir form mu?" — ikincisiyse KIRMIZI.
+
+9. **Çapa değil, kompozisyon (kullanıcı, 22 Ara 00:54).** "Bunu sağa sabitledim, şunu sola, bunu bunun içine" mantığı A4 baskıyı üretir. Her öğe kendi içinde ayrı değerlendirilir: o öğenin İÇİNE gelen ve YANINA gelen her şeyle ilişkisi tek tek düşünülür — boşluk, hiza, görsel ağırlık, hangisi önde, hangisi ona eşlik ediyor, aralarında nefes var mı. Bileşen sistemi parçaların dilini verir (plaka, yazı rolü, süs seviyesi); yerleşimi ise her öğe grubu için ayrı ayrı kurulan kompozisyon belirler. Örnek: kahraman kartı = portre + ad + unvan + yıldız + düğme; bu beşlinin kendi içindeki dengesi ayrı, kartın pencere içindeki yeri ayrı, kartlar arası ilişki ayrı değerlendirilir. Ölçüt: her öğe grubunun 1:1 kırpığına bakan göz "bu grup kendi başına bir bütün mü, parçalar birbirine ait mi?" sorusunu cevaplar.
