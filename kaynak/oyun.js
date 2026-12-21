@@ -28327,6 +28327,8 @@ function reklamIzle(e, yer) {
     return Promise.resolve(window.HanedanReklam.odullu(yer))
       .then((ok) => (ok && reklamSay(), !!ok))
       .catch(() => !1);
+  // N165: magaza derlemesinde 'Demo' reklam penceresi ASLA gosterilmez (kopru yoksa reklam hazir degil sayilir)
+  if (window.HK_ORTAM?.dagitim) return Promise.resolve(!1);
   return new Promise((coz) => {
     let W = O,
       H = w,

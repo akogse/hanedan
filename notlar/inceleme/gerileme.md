@@ -267,3 +267,4 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `ambiyans_dokunmaz` (N164) | Ambiyans pencere kapanınca yok edilmezse bellek sızar, etkileşimli olursa düğmeleri yutar, ADD dışı karışım pencereyi boyar; karşı ölçü: ADD+alfa 0 başlangıç, closeModal/Hud a() içinde ambiyansBirak, PERF=1 bellek | statik |
 | `ambiyans_etkilesimli` (N164) | Ambiyans videosuna setInteractive eklenirse dokunmayı engeller | statik |
 | `ambiyans_dosyalari` (N164) | canli/amb_*.webm ya da assets/ui/panel_golge.webp eksik/yeniden adlanırsa ambiyans/gölge sessizce kaybolur; karşı ölçü: dosya var (döngü ilk-son farkı araclar/paket11a_isle.py'de doğrulanır) | statik |
+| `reklam_demo_magazada_yok` | magaza derlemesinde 'Demo: burada gercek bir reklam oynar' penceresi oyuncuya gorunur (Apple 2.1/2.3) | statik |

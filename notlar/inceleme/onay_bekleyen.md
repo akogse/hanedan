@@ -136,3 +136,12 @@ Android SDK kurulumu lisans sözleşmesi kabulü istiyor. Sözleşmeyi sizin ad�
 - **ElevenLabs ödemesi başarısız (22 Ara):** ses üretimi "payment_issue" ile reddedildi (0 kredi harcandı). elevenlabs.io > Subscription sayfasında son faturayı ödemeniz gerekiyor; sonra `tac_giyme_fanfar` ve `kizilay_isabet` üretimini yeniden başlatırım.
 ## KARAR GEREKLİ (kullanıcı) — Firebase maliyeti (N161, ayrıntı: N139/maliyet.md)
 Cloud Functions Spark'ta çalışmaz; Spark'ın Firestore kotası da ~140 günlük oyuncuda biter. Blaze (kart) ücretsiz kotaları aynı tutar: ~0 USD (100 oyuncu), ~3 (1.000), ~60 (10.000), ~330 (50.000) USD/ay tahmini. Öneri: çevrimiçi kapalı yayınla, Blaze'e yalnız çevrimiçi açılırken geç, 10/25/50 USD bütçe uyarısı. Onaylıyor musun? Fonksiyonsuz mimari ANAYASA §8'i bozar; öneri: hayır.
+
+## N165 — Play kapalı test: kullanıcıya düşenler (22 Ara)
+Ayrıntı: `notlar/play_kurulum.md` (sıralı adımlar), `notlar/play_kapali_test_esigi.md`, `magaza/play_giris.md`, `magaza/play_testci_daveti.md`.
+- **Hedef API 36 (kendim karar verdim):** Play 31 Ağu 2026'dan beri yeni uygulamada API 36 ister; `codemagic.yaml` Android hattı Capacitor 7 ile bunu elle sağlıyor. İlk derleme düşerse Capacitor 8'e geçiş (iOS'u da etkiler) gerekebilir: haber veririm, sizden karar istemem.
+- **Yeni keystore üretimi ve Codemagic'e `hanedan_keystore` olarak yüklenmesi:** yalnız siz yapabilirsiniz; şifreleri ve .jks dosyasını yedekleyin (kaybolursa güncelleme imzalanamaz).
+- **Play'de dil/ad:** varsayılan dil Türkçe, ad "Dynasty Siege: Kale Savunması" (metinler.md ile aynı). Uygun mu?
+- **Gizlilik/destek URL'si:** site deposu yarın; o zamana dek mağaza formunda yer tutucu. Depo gizliye alınırsa mevcut github.io gizlilik adresi düşer: önce site, sonra gizliye alma sırası korunmalı.
+- **Hedef kitle 13+** (çocuklara yönelik değil; AdMob çocuk işaretlemesi yok): onay?
+- **Telefon denemeleri:** ilk Android kurulumda geri tuşu, ödüllü reklam (deneme kimliği), lisans testçisiyle bir satın alma ve kenar boşlukları gözle bakılacak.
