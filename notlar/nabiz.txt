@@ -5,3 +5,4 @@
 21.12 17:28 | Gece dongusu: yeni N yok (son N135, sirada). Tam gecit kosuyor; N131(1) testsiz kurallar alt ajanda; bagimsiz goz ekran bekliyor
 21.12 17:32 | N131(1) bitti: testsiz_kurallar.md + 35 yeni statik kontrol (119/119 yesil). Tam gecit kosuyor
 21.12 17:43 | N130 A+B, N131(1) push edildi (TR/EN gecit 0, gerileme 0). Bagimsiz goz tur1: 68 bulgu, simdi gideriliyor
+21.12 17:48 | Gece dongusu: yeni N yok; bagimsiz goz bulgulari iki alt ajanda (bg-a harita/brifing/savas, bg-b pencereler) gideriliyor
