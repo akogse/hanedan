@@ -41,3 +41,19 @@ Ham raporlar: `bagimsiz/kalibrasyon/tam_tekrar/`.
 - Vaka 15 (düz mavi boya gibi düğme/sekme yüzü) ilk denemede yalnız eş kare 14'ün altında yazılmıştı, sayılmadı. Yalnız 15 ile ilk tekrar (m15): kaçırdı. Profile 'Yüzey testi' eklendi; ikinci tekrar (m15b): buldu (7. sıradan sonra, 'sekme ve fiyat düğmelerinin düz boyalı yüzü').
 - Sonuç: 17/17, ama ilk denemede değil. 'KALİBRASYON TAMAM' kararı inceleyenin.
 - Gözlem: düz yüz kusurunu göz önem sırasında geriye koyuyor; tek başına güvenilir değil. Öneri: bu kusur için geçide ölçülebilir bir kontrol de eklenebilir (düğme yüzünde ton çeşitliliği).
+
+## N148(1) ölçülür 'düz yüz' kontrolü: `araclar/duz_yuz.py` (gerileme `duz_yuz`, geçit de koşar)
+Ölçü: düğme yüzünün sol+sağ yazısız şeridinde parlaklığın %5-%95 aralığı; eşik 60. Düğme/sekme listesi betikte (yuvalar.json düğmeleri + pasif ve yuvarlaklar).
+
+| ne | ton aralığı | sonuç |
+|---|---|---|
+| vaka 15 karesi: sekme Hazine / Ayrıcalıklar / fiyat 99,99 | 17 / 7 / 16 | KIRMIZI |
+| vaka dönemindeki asıl görseller (`5ad958c^`): z_fiyat_plakasi, dg_k_ana, dg_k_ikincil | 6 / 19 / 8 | KIRMIZI |
+| bugünkü 16 düğme görseli | 94-220 | yeşil |
+
+- Eski kare: `python araclar/duz_yuz.py ../kal_kareler/15/a.png`; kalıcı kanıt parçası `araclar/kaynak_gorsel/vaka15_duz_yuz.png`.
+- Eşik boşlukta: vaka en çok 31 (kart fiyatlarının üst şeridi dahil), bugünkü en zayıf 94.
+- SINIR: kenar ışığı/gölgesi (cam pahı) olan yüzü geçirir; yüzün ortasındaki düzlüğü ve ekrandaki küçülmeyi ölçmez. Eski dg_tehlike, dugme_tehlike, dugme_yuvarlak, dugme_kapat boyalı parlamaları yüzünden bu ölçüte göre zaten düz değildi.
+- Düğme OLMAYAN yuvalar.json görselleri kapıyı durdurmaz. Bugün düz olanlar: ui_bilgi_karti (9), kh_kart (6), konusma_kutusu (10) (yazı panosu; istenirse sanat işi). Plaka maskesi olmayan yuvalar görselleri (takvim kartları, şeritler, afişler, parşömen, rozetler, ahşap plaka, mühür, ağaç düğümü) ÖLÇÜLMEDİ.
+
+KALİBRASYON TAMAM (kapsam: düğme/sekme yüzü; göz 17/17, vaka 15 ayrıca ölçümle kilitli)

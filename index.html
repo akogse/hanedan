@@ -15012,6 +15012,10 @@ var KALESIZ_HARITA = !0,
   KALE_KAPI = [0.3, 0.77];
 // mağaza sürümünde gerçek ödeme bağlanınca false
 var DEMO_ODEME = !0; // yalnız WEB demosu; uygulamada (Capacitor) her zaman gerçek mağaza kullanılır
+// N148-3: demo (etiket, örnek fiyat, ücretsiz onay) yalnız geliştirme derlemesinde. Mağaza paketini www_hazirla.js HK_ORTAM.dagitim ile işaretler.
+var demoOdeme = () => DEMO_ODEME && !window.HK_ORTAM?.dagitim && !Odeme.uygulama();
+// demo dışında fiyat yalnız mağazadan (yerel para birimi); henüz gelmediyse "…"
+var magazaFiyati = (k) => (demoOdeme() ? MAGAZA[k].fiyat[Ue() === "tr" ? "tr" : "en"] : (Odeme.fiyat(k) ?? "…"));
 // ---- Uygulama içi satın alma (cordova-plugin-purchase; sunucu yok, kayıtlar cihazda doğrulanır) ----
 var Odeme = (() => {
   let hazir = !1,
@@ -19977,7 +19981,7 @@ class _s extends Phaser.Scene {
       e.add(this.add.text(LX, -PH / 2 + 520, G(m("mg.hazinedar")), { ...rolStil("baslik_altin") }).setOrigin(0.5).setLetterSpacing(2));
       let soz = this.add.text(LX, -PH / 2 + 560, m("mg.soz", hk()), { ...z(28, "#e2dac6", "700"), fontStyle: "italic 700", align: "center", wordWrap: { width: LW, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0);
       // web demosunda altta fiyat notu var: söz ona binmez
-      if (DEMO_ODEME && !Odeme.uygulama()) soz.setScale(Math.min(1, (PH - 718) / soz.height));
+      if (demoOdeme()) soz.setScale(Math.min(1, (PH - 718) / soz.height));
       e.add(soz);
       // sekmeler
       let RX = -PW / 2 + 480,
@@ -19993,7 +19997,7 @@ class _s extends Phaser.Scene {
         b.setAlpha(k === sekme ? 1 : 0.62).setScale(k === sekme ? 1.04 : 0.96);
         e.add(b);
       });
-      let fiyat = (k) => Odeme.fiyat(k) ?? MAGAZA[k].fiyat[Ue() === "tr" ? "tr" : "en"];
+      let fiyat = magazaFiyati;
       if (sekme === "hazine") {
         // başlangıç paketi afişi (bir kez)
         let AY = -PH / 2 + 262,
@@ -20100,7 +20104,7 @@ class _s extends Phaser.Scene {
           bag(RX + RW / 2 + 260, PH / 2 - 92, m("mg.abonelikYonet"), () => Odeme.yonet());
         }
       }
-      DEMO_ODEME && !Odeme.uygulama() && e.add(kutu(this.add.text(LX, PH / 2 - 150, m("mg.demo"), { ...z(28, "#9aa3b8", "700"), align: "center" }).setOrigin(0.5, 0), LW, 70, 24));
+      demoOdeme() && e.add(kutu(this.add.text(LX, PH / 2 - 150, m("mg.demo"), { ...z(28, "#9aa3b8", "700"), align: "center" }).setOrigin(0.5, 0), LW, 70, 24));
       return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
     });
   }
@@ -20128,7 +20132,7 @@ class _s extends Phaser.Scene {
       yazi(50, m("teklif.soz"), z(30, "#e9e1cc", "700"));
       yazi(146, m("mg.baslangic") + "\n" + m("mg.baslangicIc").replace("\n", " "), { ...z(34, "#ffe6a0", "800"), stroke: "#1a1206", strokeThickness: 5 });
       yazi(222, m("teklif.sure", { n: saat }), z(28, "#ffb08f", "800"));
-      let fiyat = Odeme.fiyat("baslangic") ?? MAGAZA.baslangic.fiyat[Ue() === "tr" ? "tr" : "en"];
+      let fiyat = magazaFiyati("baslangic");
       e.add(F(this, -180, 300, 320, 92, fiyat, () => this.satinAl("baslangic", -180, 300, e), "gold", { size: 32 }));
       e.add(F(this, 180, 300, 300, 92, m("teklif.sonra"), () => (V("ui_tik"), this.closeModal()), "stone", { size: 30 }));
       // pencere kapanınca (satın alınmadıysa) sıradaki bölümün brifingi açılır
@@ -20156,7 +20160,7 @@ class _s extends Phaser.Scene {
         d.hazine && this.time.delayedCall(500, () => this.sandikOdul(d.hazine, !1, { x: wx, y: wy + 60, hazine: !0 }));
         this.time.delayedCall(1700, () => this.magaza(sek));
       };
-    if (Odeme.uygulama()) return void Odeme.satinAl(k).then((ok) => ok && ver(!0)).catch(() => this.toast(m("mg.hata")));
+    if (!demoOdeme()) return void Odeme.satinAl(k).then((ok) => ok && ver(!0)).catch(() => this.toast(m("mg.hata")));
     // demo onayı
     let kok = this.add.container(0, 0).setDepth(300),
       perde = Tt(this, 0.6);

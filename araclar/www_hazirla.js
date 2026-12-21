@@ -14,7 +14,7 @@ for (const a of al) {
   let t = fs.readFileSync(f, "utf8");
   const eski = 'window.HK_ORTAM={dsn:"",env:"",build:""};';
   if (!t.includes(eski)) throw new Error("HK_ORTAM yer tutucusu bulunamadı");
-  t = t.replace(eski, "window.HK_ORTAM={dsn:" + g("SENTRY_DSN") + ",env:" + g("SENTRY_ENV") + ",build:" + g("CM_BUILD_NUMBER") + "};");
+  t = t.replace(eski, "window.HK_ORTAM={dsn:" + g("SENTRY_DSN") + ",env:" + g("SENTRY_ENV") + ",build:" + g("CM_BUILD_NUMBER") + ",dagitim:1};"); // dagitim: mağaza paketi, demo ödeme kapalı (N148-3)
   fs.writeFileSync(f, t);
   console.log("raporlama:", process.env.SENTRY_DSN ? "AÇIK" : "kapalı (SENTRY_DSN yok)");
 }

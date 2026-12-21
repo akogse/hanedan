@@ -457,7 +457,7 @@ def _():
 
 var('puan_penceresi', 'N62: puanlama en çok 3 kez, 30 gün arayla, ilk oturumda değil', r'>= 3', r'30 \* 864e5', r'PUAN_ILK_OTURUM', r'requestReview', yer=r'function puanSor\(')
 var('magaza_sartlari', 'N58: olasılıklar, geri yükleme, koşullar ve gizlilik bağlantısı (Apple)', r'm\("gan\.olasilik"\)', r'Odeme\.geriYukle\(\)', r'stdeula', r'gizlilik\.html')
-var('demo_uygulamada_yok', 'N118/N103: "Demo: örnek fiyatlar" gerçek uygulamada görünüyor', r'DEMO_ODEME && !Odeme\.uygulama\(\) && [^\n]*"mg\.demo"')
+var('demo_uygulamada_yok', 'N118/N103: "Demo: örnek fiyatlar" gerçek uygulamada görünüyor', r'demoOdeme\(\) && [^\n]*"mg\.demo"')
 yok('dsn_kodda_yok', 'N113: Sentry DSN koda gömülmüş', r'https://[0-9a-f]{16,}@[\w.-]+/\d+')
 var('rapor_anonim', 'N113: hata raporunda IP/konum çıkarımı açık', r'infer_ip: "never"', r'geo: \{\}')
 yok('rapor_replay_yok', 'N113: oturum tekrarı (replay) eklendi', r'replayIntegration|@sentry/replay')
@@ -508,6 +508,13 @@ def _():
     k = yol('notlar', 'inceleme', 'kalibrasyon.md')
     if not os.path.exists(k) or 'KALİBRASYON TAMAM' not in oku('notlar/inceleme/kalibrasyon.md'): out.append('KALİBRASYON TAMAM yok')
     return out
+
+var('dagitim_isareti', 'N148-3: mağaza paketi dağıtım diye işaretlenmiyor (demo ödeme açık kalır)', r'dagitim:1', dosya='araclar/www_hazirla.js')
+
+@kontrol('duz_yuz', 'N119/N148: düğme/sekme yüzü düz boya (göz kalibrasyonda kaçırdı)')
+def _():
+    import duz_yuz
+    return [f'{ad}: {ne} (ton aralığı {t}, eşik {duz_yuz.ESIK})' for ad, ne, t in duz_yuz.denetle()]
 
 def statik(sec=None):
     bulgu = []
@@ -609,6 +616,31 @@ def b_eksik_doku(pg, o):
     for js in ('s.sanSalonu("emanet")', 's.cantaPanel()', 's.magaza("ayricalik")', 's.tacAgaci()', 's.etkinlikler()'):
         o.ac(pg, js)
     return []
+
+_MG_YAZI = """()=>{const out=[], gez=(n)=>{ if(n.visible===false) return; if(n.type==='Text') out.push(n.text); (n.list??[]).forEach(gez); };
+  window.__game.scene.getScene('Map').modal.forEach(gez); return out}"""
+
+def b_magaza_demo(pg, o):
+    # N148-3: mağaza paketinde demo etiketi ve örnek fiyat yok; fiyat mağazadan yerel gelir
+    ornek = ('₺', '$2.99', '$4.99', '$9.99', '$19.99', '$39.99', '$6.99')
+    out = []
+    def bak(durum, beklenen):
+        for js in ('s.magaza("hazine")', 's.magaza("ayricalik")', 'P().teklif={ilkAn:Date.now(),enGec:Date.now(),saat:48,gosterildi:!1}; s.zaferTeklifi()'):
+            o.ac(pg, 'P().magaza={}; ' + js)
+            y = ' | '.join(pg.evaluate(_MG_YAZI))
+            if re.search(r'Demo[:\s]', y): out.append(f'{durum}: demo yazısı görünüyor')
+            if any(x in y for x in ornek): out.append(f'{durum}: koddaki örnek fiyat görünüyor')
+            if beklenen not in y: out.append(f'{durum}: "{beklenen}" fiyatı yok')
+            o.kapat(pg)
+    try:
+        pg.evaluate("()=>{window.__ort=window.HK_ORTAM; window.HK_ORTAM={...window.__ort, dagitim:1}}")
+        bak('mağaza paketi, fiyat gelmedi', '…')
+        pg.evaluate("""()=>{window.HK_ORTAM=window.__ort; window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'ios'};
+          window.CdvPurchase={Platform:{APPLE_APPSTORE:'a',GOOGLE_PLAY:'g'},store:{get:()=>({pricing:{price:'€7,77'}})}}}""")
+        bak('uygulama', '€7,77')
+    finally:
+        pg.evaluate("()=>{window.HK_ORTAM=window.__ort; delete window.Capacitor; delete window.CdvPurchase}")
+    return out
 
 def b_ogretici_kart(pg, o):
     # N99: henüz yüklenmemiş dokuyu gösteren öğretici kartı
@@ -727,6 +759,7 @@ TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_muhur_basma', 'Giriş Ödülü mühür basma animasyonu', b_muhur_basma),
     ('t_geri_tusu', 'Android geri tuşu pencereyi kapatmıyor', b_geri_tusu),
     ('t_eksik_doku', 'Pencerelerde eksik doku / HATA paneli', b_eksik_doku),
+    ('t_magaza_demo', 'N148-3: mağaza paketinde demo etiketi / örnek fiyat', b_magaza_demo),
     ('t_kozmetik_guc', 'N143: rekabette kozmetik gücü sıfır, seferde en çok %8', b_kozmetik_guc),
     ('t_ogretici_kart', 'N99: öğretici kartında siyah kare', b_ogretici_kart),
 ]
