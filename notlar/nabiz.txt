@@ -72,3 +72,4 @@
 22.12 00:53 | ALDIM N156: kizil ay gorselleri isleme+baglama kolu basladi; N151-4 (dugme cerceveye binmez) takim koluna iletildi
 22.12 00:55 | ALDIM N157 (capa yok, oge oge kompozisyon) + ilke 10: takim koluna iletildi; her grup kompozisyon notuyla baslayacak
 22.12 01:01 | ALDIM N158/ANAYASA: A0 (gecit cikis kodu+kapsam), A1 tablolar, H1/G1/G3 belgeleri uc kolda basladi; takim kolu ekran isini durdurup rapor verecek (A3'te kilitlenir). Depo public: kullanici karari ANAYASA 15'te
+22.12 01:09 | KOLLAR: 3 aktif (A0 gecit, N152 kural, N154/155 bitti, N156 kizilay, A1b belgeler); A1 tablolari + N153 bitti, birlestirme gecit sonrasi. SIR TARAMASI (gizliye almadan once): 1371 commit, tum dallar, 12 desen (AWS/Google/sk/ghp/xox/PEM/Sentry DSN/JSON anahtar/genel api_key=...) 0 bulgu; yalnizca ELEVENLABS_API_KEY ADI (workflow) geciyor. Kota: bilmiyorum
