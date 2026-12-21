@@ -4913,6 +4913,8 @@ var $t = {
   "hud.startWave": "Dalgayı başlat",
   "hud.nextWave": "Sonraki dalga",
   "hud.nextIn": "{n} sn",
+  "hud.callNext": "Sonraki dalgayı çağır +{n}",
+  "hud.nextWaveCall": "Sonraki dalgayı çağır",
   "hud.paused": "Duraklatıldı",
   "hud.resume": "Devam Et",
   "hud.restart": "Yeniden Başla",
@@ -6276,6 +6278,8 @@ var Ls = {
   "hud.startWave": "Start wave",
   "hud.nextWave": "Next wave",
   "hud.nextIn": "{n}s",
+  "hud.callNext": "Call next wave +{n}",
+  "hud.nextWaveCall": "Call next wave",
   "hud.paused": "Paused",
   "hud.resume": "Resume",
   "hud.restart": "Restart",
@@ -16069,8 +16073,27 @@ class _s extends Phaser.Scene {
     if (this.dunyaGenis) for (let f of this.dunyaMaske ?? []) f();
     this.dunyaOnGuncelle?.();
   }
+  // N153-e: dinlenen harita sol kenarda yarım kalmış bölüm düğümü göstermez; kesik düğüm ya tamamen görünür ya tamamen dışarıda kalır
+  dugumKesmesiz(sc) {
+    if ((this.zum ?? 1) > 1.001) return sc;
+    let sol = Math.min(Be, 120) + 8,
+      k = this.dOlcek,
+      hw = 110 * k,
+      xs = ce.filter((d) => d.playable && At(d.id)).map((d) => d.mapPos.x * k - Ke),
+      kesik = (c) => xs.filter((x) => x - c - hw < sol && x - c + hw > sol).length,
+      aday = [sc];
+    for (let x of xs) aday.push(x - hw - sol, x + hw - sol); // kesik düğümü tam göster ya da tam sakla
+    let en = sc,
+      ek = kesik(sc);
+    for (let c of aday) {
+      c = Phaser.Math.Clamp(c, this.minScroll(), this.maxScroll());
+      let n = kesik(c);
+      if (Math.abs(c - sc) <= 420 && (n < ek || (n === ek && Math.abs(c - sc) < Math.abs(en - sc)))) ((en = c), (ek = n));
+    }
+    return en;
+  }
   focusOn(e, t = !1) {
-    let s = Phaser.Math.Clamp(e * this.dOlcek - at / 2, this.minScroll(), this.maxScroll());
+    let s = this.dugumKesmesiz(Phaser.Math.Clamp(e * this.dOlcek - at / 2, this.minScroll(), this.maxScroll()));
     if (!t) return this.setScroll(s);
     let a = { v: this.scroll };
     this.tweens.add({ targets: a, v: s, duration: 900, ease: "Sine.InOut", onUpdate: () => this.setScroll(a.v) });
@@ -16126,6 +16149,15 @@ class _s extends Phaser.Scene {
       let say = (l) => l.reduce((n, o) => n + 1 + (o.list ? say(o.list) : 0), 0),
         iz = say(this.modal) + ":" + Object.keys(this.textures.list).length;
       if (iz !== this._sigIz) ((this._sigIz = iz), this.pencereSigdir());
+    }
+    if (!this.drag.on && Math.abs(this.vel) < 0.05 && !this.kist && !this.modal?.length && this.scroll !== this.dinlenenS && !this.snapTw) {
+      // N153-e: kaydırma durunca (parmak yok, ivme bitti) kesik düğüm varsa yumuşakça oturt
+      this.dinlenenS = this.scroll;
+      let h = this.dugumKesmesiz(this.scroll);
+      if (Math.abs(h - this.scroll) > 1) {
+        let a = { v: this.scroll };
+        this.snapTw = this.tweens.add({ targets: a, v: h, duration: 260, ease: "Sine.Out", onUpdate: () => this.setScroll(a.v), onComplete: () => ((this.snapTw = null), (this.dinlenenS = this.scroll)) });
+      }
     }
     if (this.drag.on || Math.abs(this.vel) < 0.05) return;
     (this.setScroll(this.scroll + this.vel * (t / 16)), (this.vel *= Math.pow(0.92, t / 16)));
@@ -16223,7 +16255,8 @@ class _s extends Phaser.Scene {
       let mu = wt(C(this, 0, -34, "ikon_kilit", 1), 210).setAlpha(0.95);
       r.add(mu);
     }
-    r.add(Kutu(this, 0, 96, G(m("era.3")), "cagBaslik", { kontur: ["#05070d", 5], harf: 3, kok: [0.5, 0.5] }).setAlpha(0.9));
+    // N153-f: çağ adı plakasız havada durmasın; plaka yazıya göre boyanır (agac_ad_plakasi), yazı küçülmez
+    r.add(Plaka(this, 0, 96, "agac_ad_plakasi", G(m("era.3")), "cagBaslik", { kontur: ["#05070d", 5], harf: 3, enAz: 110 }).setAlpha(0.95));
     let kz3 = this.add.zone(0, 20, 330, 290).setInteractive({ useHandCursor: !0 });
     (kz3.on("pointerup", () => {
       if (this.modal.length || this.drag.moved) return;
@@ -16371,7 +16404,8 @@ class _s extends Phaser.Scene {
       nk = nk.filter((q) => Math.hypot(q.x - A.x, q.y - A.y) > bos + 6 && Math.hypot(q.x - B.x, q.y - B.y) > 74 * (B.taban ?? 1) + 6 && !(Math.abs(q.x - A.x) < 120 && q.y - A.y > 30 && q.y - A.y < 110) && !(Math.abs(q.x - B.x) < 120 && q.y - B.y > 30 && q.y - B.y < 110));
       nk.forEach((q, i) => {
         if (bGecti) {
-          (g.fillStyle(0, 0.4), g.fillCircle(q.x + 2, q.y + 3.5, 11), g.fillStyle(7228950, 1), g.fillCircle(q.x, q.y, 11), g.fillStyle(13081150, 1), g.fillCircle(q.x, q.y, 9), g.fillStyle(16770720, 1), g.fillCircle(q.x - 2, q.y - 2.5, 4));
+          // N153-g: geçilen yolun noktaları sakin (küçük, sönük); göz sıradaki bölüme akan parlak noktalara gider
+          (g.fillStyle(0, 0.3), g.fillCircle(q.x + 1.5, q.y + 2.5, 6.5), g.fillStyle(5913896, 0.8), g.fillCircle(q.x, q.y, 6.5), g.fillStyle(10854492, 0.75), g.fillCircle(q.x, q.y, 5));
         } else if (bAcik) {
           (g.fillStyle(0, 0.4), g.fillCircle(q.x + 2, q.y + 3.5, 10), g.fillStyle(5913896, 1), g.fillCircle(q.x, q.y, 10), g.fillStyle(9071402, 1), g.fillCircle(q.x, q.y, 8));
           let ip = this.add.image(q.x, q.y, "parcacik").setTint(16766080).setBlendMode(Phaser.BlendModes.ADD).setScale(3).setAlpha(0);
@@ -16451,6 +16485,8 @@ class _s extends Phaser.Scene {
       let y = this.add.image(0, -6, d);
       if ((y.setScale(150 / y.height), r)) y.setTint(16769712);
       n.add(y);
+      // N153-g: sıradaki bölümün madalyonu hafifçe atar; geçilenler sakin kalır
+      if (rs) this.tweens.add({ targets: y, scale: y.scale * 1.07, duration: 900, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
     } else n.add(o);
     if (M(d)) {
       // numara madalyonun iç diskine ortalanır; altın degrade, kabartma gölge, iki hanede sığacak kadar küçülür
@@ -25590,7 +25626,28 @@ class Rs extends Phaser.Scene {
       if (!this.enemies.length && a.index >= 0) a.countdown = Math.min(a.countdown, Pa);
       if (((a.countdown -= s), a.countdown <= 0)) this.startNextWave(!1);
     }
-    (this.drawBars(), this.menu?.refresh(this.gold));
+    (this.drawBars(), this.menu?.refresh(this.gold), this.yuvaBelirgin());
+  }
+  // N153-a: boş taş yuvalar yalnız kule kurulabilecekken (altın yeterli ya da yuva seçili) belirgin; yoksa sönük, düşmanlar öne çıkar
+  yuvaAlfa(i, altin, enAz, secili, ogretici) {
+    return ogretici || secili ? 1 : altin >= enAz ? 0.8 : 0.4;
+  }
+  yuvaBelirgin() {
+    if (!this.spotImgs.length) return;
+    if (!(this.yuvaSay = ((this.yuvaSay ?? 0) + 1) % 30)) {
+      let en = 1 / 0;
+      for (let n of this.availableTowers()) if (n !== "mine") en = Math.min(en, kuleBedel(oe[n].levels[0].cost, this.heroId));
+      this.yuvaEnAz = en;
+    }
+    let ogretici = this.stage.tutorial === "basics" && !P().tutorialDone.basics,
+      sec = this.menuTarget?.kind === "spot" ? this.menuTarget.index : -1;
+    this.spotImgs.forEach((im, i) => {
+      if (!im?.active || !im.visible || this.towers[i]) return;
+      im.kokA ??= im.alpha;
+      if (!im.kokA) return;
+      let h = this.yuvaAlfa(i, this.gold, this.yuvaEnAz ?? 0, i === sec, ogretici) * im.kokA;
+      im.alpha += (h - im.alpha) * 0.15;
+    });
   }
   drawBars() {
     let e = this.bars;
@@ -25603,7 +25660,7 @@ class Rs extends Phaser.Scene {
       zaman = this.time.now / 1000,
       CERCEVE = { dusman: "bar_cerceve_dusman", elit: "bar_cerceve_elit", boss: "bar_cerceve_boss", kahraman: "bar_cerceve_dost", asker: "bar_cerceve_dost", insa: "bar_cerceve_dost" },
       KEN = { dusman: 4602422, elit: 13081150, boss: 14726224, kahraman: 13938487, asker: 6987402 },
-      BOY = { boss: 13, kahraman: 11 },
+      BOY = { boss: 14, kahraman: 11, dusman: 12, elit: 12 }, // N153-d: düşman barı telefonda okunsun (8 -> 12 px, 60 -> 90 px)
       // barın üst kenarı: çerçevenin alt kenarı tepenin 4 px üstünde kalır (tüm birimlerde aynı kural)
       uzerine = (ust, w, tur) => {
         let h = BOY[tur] ?? 8,
@@ -25686,9 +25743,9 @@ class Rs extends Phaser.Scene {
     for (let s of this.enemies) {
       if (!s.alive) continue;
       let tur = s.boss ? "boss" : s.elite ? "elit" : "dusman",
-        a = uzerine(figurUstu(s.view, s.body, s.flying ? 1.15 : 1), s.boss ? 130 : 60, tur);
+        a = uzerine(figurUstu(s.view, s.body, s.flying ? 1.15 : 1), s.boss ? 130 : 90, tur);
       if (s.hp < s.maxHp || s.elite || s.shieldHp > 0)
-        t(s.x, a, s.boss ? 130 : 60, s.hp / s.maxHp, s.boss ? 15228448 : s.elite ? 11027210 : 13379634, s.shieldHp / s.maxHp, s, tur);
+        t(s.x, a, s.boss ? 130 : 90, s.hp / s.maxHp, s.boss ? 15228448 : s.elite ? 11027210 : 13379634, s.shieldHp / s.maxHp, s, tur);
       let i = s.x - 26,
         r = a - 17,
         n = (o, k) => {
@@ -25954,7 +26011,9 @@ class Os extends Phaser.Scene {
     }
     if (M("dugme_yuvarlak")) {
       // hız değeri düğmeye bağlı koyu rozette: simge ve rozet tek kontrol
-      let e = hs(this, O - 250, 78, 132, "ikon_hiz", () => {
+      // N153-b: kale sağ üstte durur; hız ve duraklat kalenin üstüne binmesin diye sayaç şeridinin yanına (sol küme) alınır
+      let HX = O >= 1700 ? [1370, 1520] : [O - 250, O - 96],
+        e = hs(this, HX[0], 78, 132, "ikon_hiz", () => {
           (this.b.setSpeed(this.b.speed === 1 ? 2 : 1), t.setText(this.b.speed + "×"));
         }),
         rz = this.add.graphics(),
@@ -25962,7 +26021,7 @@ class Os extends Phaser.Scene {
       (rz.fillStyle(0, 0.5), rz.fillRoundedRect(38 - 31, 40 - 17, 66, 38, 19), rz.fillStyle(526116, 1), rz.fillRoundedRect(38 - 33, 40 - 19, 66, 38, 19), rz.lineStyle(2.5, 14200904, 1), rz.strokeRoundedRect(38 - 33, 40 - 19, 66, 38, 19));
       (e.add([rz, t]),
         (this.speedBtn = { setLabel: (s) => t.text !== s && t.setText(s) }),
-        hs(this, O - 96, 78, 132, "ikon_duraklat", () => this.openPause()));
+        hs(this, HX[1], 78, 132, "ikon_duraklat", () => this.openPause()));
     } else
       ((this.speedBtn = F(
         this,
@@ -26128,6 +26187,10 @@ class Os extends Phaser.Scene {
         { icon: "ikon_dalga", iconScale: 0.9, size: 34 },
       )));
   }
+  dugmeYazisi(e) {
+    if (e.waves.index < 0) return m("hud.startWave");
+    return e.waves.countdown > 0 ? m("hud.callNext", { n: Math.ceil(e.waves.countdown * Ut) }) : m("hud.nextWaveCall");
+  }
   refreshPreview() {
     let e = this.b.waves.index + 1;
     if (e === this.lastPreviewWave) return;
@@ -26182,7 +26245,8 @@ class Os extends Phaser.Scene {
       sigdir(this.waveText, this.plakaMax, e.stage.sonsuz ? Math.max(0, e.waves.index + 1) + " / ∞" : Math.max(0, e.waves.index + 1) + " / " + e.waves.total));
     let t = e.canCallWave();
     // kırmızı düğme yalnızca bir şey yaptığında görünür: sonraki dalgayı başlatır (dalga ilerlemesi üst sayaçta)
-    let yaz = e.waves.index >= 0 && e.waves.countdown > 0 ? m("hud.startWave") + " · " + m("hud.nextIn", { n: Math.ceil(e.waves.countdown) }) : m("hud.startWave");
+    // N153-c: dalga sürerken düğme "Sonraki dalgayı çağır (+altın)" olur; "Dalgayı başlat" yalnız hiç dalga başlamamışken
+    let yaz = this.dugmeYazisi(e);
     if (yaz !== this.waveYazi) ((this.waveYazi = yaz), this.waveBtn.setLabel(yaz), (this.waveBtn.x = Math.min(O - 282, O - 40 - this.waveBtn.gen / 2))); // uzayan levha ekrandan taşmasın
     let gor = t && !e.ended;
     if (gor !== this.waveGor) {
@@ -26278,8 +26342,9 @@ class Os extends Phaser.Scene {
   }
   // savaş raporu: geniş ekranda sağdaki sancağın yerinde; puan, rekor, savaşın kahramanı, en uzun zincir, en zor an
   raporPanel(x, y, gen, ra) {
+    // N153-j: kap içeriğe göre (üst boşluk + bölümler + alt pay); eskiden sabit 640 idi, altı boş kalıyordu
     let c = this.add.container(x, y).setDepth(1.6),
-      H = 640;
+      H = Math.min(640, 120 + 178 + (ra.kule ? 136 : 0) + 104 + 44 + 24 + 70);
     c.add(pe(this, 0, 0, gen, H, m("rapor.baslik")));
     let KUC = (t2, yy) => c.add(this.add.text(0, yy, G(t2), { ...rolStil("vurgu_altin") }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0)),
       Y = -H / 2 + 120;
@@ -27782,8 +27847,32 @@ class Os extends Phaser.Scene {
           ch = this.b.castleHp,
           gerek = null;
         if (e.stars < 3) for (let h = ch + 1; h <= cm; h++) if (ba(h, cm) > e.stars) { gerek = h - ch; break; }
-        let sat = m("end.castleLeft", { n: e.hpPct }) + (gerek ? " · " + m("end.yildizFark", { n: e.stars + 1, c: gerek }) : e.stars >= 3 && !this.b.gunluk && !(dolu(3) && dolu(4)) ? " · " + m(dolu(3) ? "end.yildizDemir" : "end.yildizKahramanca") : "") + (!this.genisSonuc && e.rapor?.puan ? " · " + m("rapor.puan") + " " + e.rapor.puan.toLocaleString(Ue()) : "");
-        o.add(sigdir(this.add.text(0, SY + 90, yeniYildiz + sat, z(24, yeniYildiz ? "#ffe6a0" : "#cfc6ae", "700")).setOrigin(0.5), 1000));
+        // N153-k: iki ayrı bilgi tek satırda ama ayrı öğe: her biri kendi simgesiyle, aralarında boşluk (1: kale canı, 2: sonraki yıldızın şartı)
+        let ipucu = gerek ? m("end.yildizFark", { n: e.stars + 1, c: gerek }) : e.stars >= 3 && !this.b.gunluk && !(dolu(3) && dolu(4)) ? m(dolu(3) ? "end.yildizDemir" : "end.yildizKahramanca") : "",
+          ipIk = gerek ? "ikon_yildiz" : "rozet_" + (dolu(3) ? "demir" : "kahramanca"),
+          sat = yeniYildiz + m("end.castleLeft", { n: e.hpPct }) + (!this.genisSonuc && e.rapor?.puan ? " · " + m("rapor.puan") + " " + e.rapor.puan.toLocaleString(Ue()) : ""),
+          ogeler = [[M("ikon_can") ? "ikon_can" : "ikon_kalp", sat, yeniYildiz ? "#ffe6a0" : "#cfc6ae", "700"]];
+        if (ipucu) ogeler.push([ipIk, ipucu, "#f0c870", "800"]);
+        let yy = SY + 94,
+          parca = ogeler.map(([ik, yz, renk, ag]) => {
+            let tx = this.add.text(0, yy, yz, z(24, renk, ag)).setOrigin(0, 0.5),
+              ic0 = M(ik) ? wt(C(this, 0, yy, ik, 1), 36) : null;
+            return { tx, ic0, en: tx.width + (ic0 ? 36 + 10 : 0) };
+          }),
+          GAP = 56,
+          top = parca.reduce((a2, q) => a2 + q.en, 0) + GAP * (parca.length - 1),
+          x0 = -top / 2;
+        // tek satıra sığmazsa ikinci öğe altına iner (yazı küçülmez)
+        let alt = top > 960;
+        if (alt) top = Math.max(...parca.map((q) => q.en));
+        parca.forEach((q, k) => {
+          let xx = alt ? -q.en / 2 : x0,
+            yk = alt ? yy + k * 38 : yy;
+          if (q.ic0) (q.ic0.setPosition(xx + 18, yk), o.add(q.ic0));
+          q.tx.setPosition(xx + (q.ic0 ? 46 : 0), yk);
+          o.add(q.tx);
+          x0 += q.en + GAP;
+        });
       }
       // --- sol: ödül kartları ---
       let bir = [];
@@ -27795,12 +27884,12 @@ class Os extends Phaser.Scene {
         else bir.push({ ...g });
       }
       hzToplam = bir.find((x) => x.treasure)?.treasure ?? 0;
-      let CX = -270,
+      let CX = -240,
         CY = d ? 82 : 36,
         KWB = 150,
         bs = KUC(this.b.gunluk ? m(this.b.etk === "haftalik" ? "weekly.title" : this.b.etk === "akin" ? "akin.title" : "daily.title") : n.length ? m("end.rewards") : m("end.replayReward"));
       // başlık kartların hemen üstünde (kartın tacına binmez)
-      (bs.setPosition(CX, CY - ((NK0) => (NK0 > 3 ? 132 : KWB) * (4 / 3) / 2 + 30)(Math.min(r.length, 4))), bs.setX(Math.max(CX, -448 + bs.width / 2)), o.add(bs), bir.length || bs.setVisible(!1)); // uzun başlık çerçeveye değmez
+      (bs.setPosition(CX, CY - ((NK0) => (NK0 > 3 ? 132 : KWB) * (4 / 3) / 2 + 22)(Math.min(r.length, 4))), bs.setX(Math.max(CX, -470 + bs.width / 2)), o.add(bs), bir.length || bs.setVisible(!1)); // uzun başlık çerçeveye değmez
       let NK = Math.min(bir.length, 4),
         KA = NK > 3 ? 140 : NK === 2 ? 220 : 172;
       bir.slice(0, NK).forEach((g, k) => {
@@ -27822,7 +27911,7 @@ class Os extends Phaser.Scene {
             let gk = ganimetCizimAnahtar(g.ganimet);
             if (ik !== gk && M(gk)) sayfaIste(this, [gk], () => ic.active && this.textures.exists(gk) && (ic.setTexture(gk), wt(ic, KW * 0.74)));
           }
-          let sayi = (yz.match(/\d+/) || [""])[0],
+          let sayi = ((yz.match(/\d+/) || [""])[0] ? "+" : "") + (yz.match(/\d+/) || [""])[0], // N153-i: kazanç işareti; etiket altta
             ad = yz.replace(/\d+\s*/, "");
           // ganimet: kartın sayı yerinde kalite (kendi renginde), altında yuva adı
           if (g.ganimet) ((sayi = m("gan.kalite." + GANIMET_KALITE[g.ganimet.q])), (ad = m("gan.t." + ganimetTemel(g.ganimet)[0])));
@@ -27874,7 +27963,7 @@ class Os extends Phaser.Scene {
             onUpdate: () => ((dol.tilePositionX -= 1.2), doldur(dk.v)),
             onComplete: () => {
               if (lv1 > lv0) {
-                let lu = this.add.text(BX + 80, BY - 48, G(m("end.levelUp", { n: lv1 })), { ...rolStil("deger_altin") }).setOrigin(0.5).setShadow(0, 2, "#000", 6, !1, !0).setScale(0);
+                let lu = this.add.text(HX - 38, BY - 46, G(m("end.levelUp", { n: lv1 })), { ...rolStil("deger_altin") }).setOrigin(0, 0.5).setShadow(0, 2, "#000", 6, !1, !0).setScale(0);
                 (o.add(lu), this.tweens.add({ targets: lu, scale: 1, duration: 300, ease: "Back.Out" }), Ie("seviye_atlama", "upgrade", { volume: 0.7 }));
                 We("light");
                 p9Efx(this, "efx_seviye_atlama", (sp) => {
@@ -27886,7 +27975,7 @@ class Os extends Phaser.Scene {
             },
           }));
         // seviye atlanınca çubuğun üstünde "Seviye n!" çıkar; aynı bilgi altta ikinci kez yazılmaz
-        if (lv1 <= lv0) o.add(this.add.text(BX + BW / 2 - 14, BY - 46, G(m("hero.levelShort", { n: lv1 })), z(24, "#c9c2ae", "900")).setOrigin(1, 0.5));
+        if (lv1 <= lv0) o.add(this.add.text(HX - 38, BY - 46, G(m("hero.levelShort", { n: lv1 })), z(24, "#c9c2ae", "900")).setOrigin(0, 0.5));
       }
       // ekrana yağan altın yapraklar
       if (M("z_altin_yaprak"))
@@ -28101,7 +28190,7 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
       if (yazi) {
         let s0 = { v: hz },
           sc0 = yazi.scale;
-        (sc.tweens.add({ targets: s0, v: hz * kat, duration: 1100, ease: "Cubic.Out", onUpdate: () => yazi.setText(sayiYaz(s0.v)) }),
+        (sc.tweens.add({ targets: s0, v: hz * kat, duration: 1100, ease: "Cubic.Out", onUpdate: () => yazi.setText("+" + sayiYaz(s0.v)) }),
           sc.tweens.add({ targets: yazi, scale: sc0 * 1.5, duration: 260, yoyo: !0, repeat: 2 }));
       }
       (sc.tweens.killTweensOf(d), d.destroy());

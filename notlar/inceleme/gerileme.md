@@ -107,6 +107,16 @@ Statik kontrollerin çoğu düzeltmenin kod imzasını arar: düzeltme kaybolurs
 | `t_geri_tusu` | Android geri tuşu pencereyi kapatmıyor | headless oyunda davranışı ölçer |
 | `t_eksik_doku` | Pencerelerde eksik doku / HATA paneli | headless oyunda davranışı ölçer |
 | `t_ogretici_kart` | N99: öğretici kartında siyah kare | headless oyunda davranışı ölçer |
+| `yuva_belirgin` | N153-a: boş taş yuvalar yalnız kurulabilirken belirgin (altın yeterli/yuva seçili; öğretici ayrı) | kaynak imzası |
+| `hud_kale_serbest` | N153-b: hız/duraklat düğmeleri kalenin üstüne binmez (sol kümede) | kaynak imzası |
+| `dalga_dugme_anlam` | N153-c: dalga sürerken düğme "Sonraki dalgayı çağır +altın" | kaynak imzası |
+| `can_bari_okunur` | N153-d: düşman can çubuğu 12 px / 90 birim | kaynak imzası |
+| `harita_kesik_dugum` | N153-e: dinlenen haritada kesik düğme yok | kaynak imzası |
+| `cag_plakali` | N153-f: "3. ÇAĞ" plakalı | kaynak imzası |
+| `siradaki_belirgin` | N153-g: sıradaki bölüm nabız, geçilen yol sakin | kaynak imzası |
+| `zafer_duzen` | N153-h..l: zafer ekranı düzeni | kaynak imzası |
+| `t_anlasilirlik_harita` | N153-e/g ilk kez oynayan: kesik düğme, sıradaki bölüm nabzı | headless oyunda davranışı ölçer (araclar/ilk_kez_oynayan.py) |
+| `t_anlasilirlik_savas` | N153-a/c ilk kez oynayan: yuva belirgin/sönük oranı ≥1.8, dalga düğmesi/sayaç durumu | headless oyunda davranışı ölçer (araclar/ilk_kez_oynayan.py) |
 ## Geri alma denemesi (21 Ara)
 Düzeltme geçici olarak geri alınıp kontrolün kırmızı yandığı görülenler: brifing hedefsiz tween, solarakSil iç tween, doku bırakma (260 ms ve destroy satırı), Giriş Ödülü kart boyu, muhur_basma, yazı 39 tabanı, lisans bildirimi, pencere açılış sıçraması (Back.Out) ve sığdırma kilidi, geri tuşu, kale uyarısı, emoji, dikdörtgen yedek, öğretici `dokuHazir`, görsel kilidi (eski logo), derleme güncelliği. Kalan kontroller tek tek geri alınıp denenmedi.
 `t_ogretici_kart` `await dokuHazir` geri alınınca yanmadı (C() güvenlik ağı dokuyu yine yüklüyor); o düzeltmeyi statik `ogretici_doku_bekler` kilitliyor.
