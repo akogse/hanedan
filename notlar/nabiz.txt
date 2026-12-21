@@ -28,3 +28,4 @@
 21.12 20:41 | ALDIM N144: ayri kolda basladi
 21.12 20:47 | ALDIM N145: 17 vaka tam tekrar basladi (4 oyuncu gozu + 2 malzeme gozu, yeni oturumlar)
 21.12 20:48 | Gece dongusu: KTX2 baglandi (denetim suruyor), tur3 harita kolu bitti, kalibrasyon tam tekrar ve N144 suruyor
+21.12 20:51 | N145 sonuc: ilk denemede 16/17; vaka 15 profil duzeltmesinden sonra 2. tekrarda bulundu. KALIBRASYON TAMAM karari senin
