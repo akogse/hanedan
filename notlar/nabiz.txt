@@ -82,3 +82,4 @@
 22.12 01:16 | N161 Firebase: Spark yetmez (Firestore gunluk kota ~140 DAU'da dolar), Blaze'de 1.000 DAU ~3 USD, 10.000 DAU ~57 USD; fonksiyonsuz mimari ANAYASA 8'i bozar. Oneri: cevrimici kapali cik, Blaze cevrimici acilirken, uyarilar 10/25/50 USD. Karar kullanicida (onay_bekleyen). Sunucu okuma azaltma duzeltmeleri basladi
 22.12 01:18 | KOLLAR: A0 gecit, N152 kural, N156 kizilay, A1b belgeler, A2 paket11b, sunucu maliyet duzeltme (6 aktif), RAM %82 (yeni kol acilmiyor); birlestirme tam gecit sonrasi. Kota: bilmiyorum
 22.12 01:21 | ALDIM N164: paket 11a baglama kolu basladi (golge 9-dilim, 4 ambiyans ADD, gorunurluk olcumu, p11a_*.jpg)
+22.12 01:25 | ALDIM N165: Play kapali test hazirligi basladi (AAB/API/16KB dogrulama, esik listesi, play_giris.md, testci daveti). Anahtar uretmem; kullanici adimlari play_kurulum.md'de
