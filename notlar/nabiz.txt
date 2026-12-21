@@ -13,3 +13,4 @@
 21.12 13:23 | N124 bitti, hata-duzeltme'de: cam kenari ekran boyuna gore, 3x kontak N121/kontak.jpg, bombe prompt N121/bombe_prompt.md, gecit cerceve payi sikilasti; kirpma kaynakli gorunen kusurlar tam ekranda yoktu
 21.12 13:44 | GORSEL TARAMA BITTI — Paket 10 listesi kesin (hata-duzeltme: notlar/inceleme/paket10/liste.md, 40 istek); simdi diger ekran boylarinda gecit
 21.12 13:49 | yeni N yok; kodla cizili 5 oge mevcut gorsellerle degisti (ayri dalda), diger ekran boylari yeni cerceve kuraliyla olculuyor
+21.12 14:38 | olcumde gercek cokme bulundu (yavas karede pencere kapanirken glTexture), duzeltildi; birlesik tam gecit kosuyor
