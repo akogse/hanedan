@@ -70,3 +70,6 @@ Görüntüler "sonra" hâlidir (932x430 TR). "Önce" için 17 Ara akşamındaki 
 - KARAR (çalışan): Sarya'nın 5 yıldız üstün büyüsü kodda etkisizdi; Avcı İşareti süresi 10 → 16 sn, arama alanı x1,6 (öteki üstün büyülerin katsayısı). Kartal Yuvası/Ok Yağmuru kritiği, Thorgar'ın Rün Taşı bonusu, kışla ustalığı ve Ateş rününün asker hasarı artık gerçekten uygulanıyor. Denge tabloları değişmedi; bu dört durumda oyun biraz güçlendi, denge simülasyonu koşulmadı.
 - Kullanıcı kararı: Rün Taşı menzilindeki kulede Ejder Kalbi / Demirci Ateşi / Örs / Mabet çarpanları toplanmıyor (büyüğü alınıyor). Varsayılan: böyle kalıyor (toplamak dengeyi değiştirir).
 - Kullanıcı kararı: günlük/haftalık/akında kahraman güçleri kapalıyken ganimetin kule hızı ve asker canı açık kalıyor. Varsayılan: böyle kalıyor.
+
+## Görsel istekleri
+- Savaş haritası tabloları (görsel denetim bulguları 24, 25): 932×430 gibi geniş ekranda görüş tablodan geniş kalıyor (2796 birim görüş, 2304 birim tablo; her yanda ~246 birim). Bu şerit tablonun aynalanmış kopyasıyla dolduruluyor; simetrik ağaç, ev, kemik, meşale çiftleri görünüyor. Gereken: aynı tabloların iki yana çizilerek genişletilmiş hâli (her yanda en az %12, toplam en boy ≈ 2800×1536 oranı); mevcut orta alan piksel piksel aynı kalmalı. Kodla yalnız karartmadaki dikiş şeritleri giderildi.

@@ -426,6 +426,13 @@ def statik(sec=None):
         bulgu += [(ad, kusur, x) for x in r]
     return bulgu
 
+# ---------------------------------------------------------------- görsel denetim 21 Ara (brifing, harita, savaş menüleri)
+var('brf_tam_boy', 'Brifing 0,92 ölçeğe küçültülüyordu; yazılar okuma boyunun altında', r'\(t\.ustPay = 18\), \(t\.ustGizle = !0\)', r'SG = TR - TL - 50')
+var('brf_komutan_ad_arasi', 'Yan yana komutan adları bitişiyordu', r'AG = ADIM - 24')
+var('halka_menu_hud', 'Kule menüsü HUD düğmelerinin altında kalıyordu; bağlantı düz çizgiydi', r'for \(let \[c0, d0, c1, d1\] of yasak\)', r'fillCircle\(px, py, rr\)', yer=r'class Zt \{')
+var('harita_disi_dikissiz', 'Harita dışı karartması dikey şeritler bırakıyordu', r'k\.fillGradientStyle\(0, 0, 0, 0, \.\.\.al\)')
+var('bilgi_karti_kapat', 'Kule bilgi kartında kapatma düğmesi yoktu', r'ds\(this, CW / 2 - 44', yer=r'towerInfo\(e\) \{')
+
 # ---------------------------------------------------------------- tarayıcı (tek headless oturum)
 M = "window.__game.scene.getScene('Map')"
 

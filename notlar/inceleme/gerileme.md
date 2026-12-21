@@ -158,3 +158,8 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `gecit_cozunurluk` | N130-C: geçit görüntüsü cihaz çözünürlüğünde değil | statik (N131 kural kontrolü) |
 | `test_uc_hata` | N53: test pageerror yanında oyunun HATA panelini de saymalı | statik (N131 kural kontrolü) |
 | `bagimsiz_goz_sarti` | N131/N132: kalibrasyonsuz ve bağımsız rapor olmadan "GEÇİT TEMİZ" yazılmış | statik (N131 kural kontrolü) |
+| `brf_tam_boy` | Brifing küçültülüyordu (0,92) | statik |
+| `brf_komutan_ad_arasi` | Komutan adları bitişik | statik |
+| `halka_menu_hud` | Kule menüsü HUD altında, düz bağlantı çizgisi | statik |
+| `harita_disi_dikissiz` | Harita dışı karartmasında dikiş şeritleri | statik |
+| `bilgi_karti_kapat` | Bilgi kartında kapatma yok | statik |
