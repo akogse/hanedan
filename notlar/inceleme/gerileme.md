@@ -229,3 +229,4 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `t3_onerilen_plaka` | "ÖNERİLEN" alttaki seçili kahraman adıyla karışıyordu | statik |
 | `t3_kus_lekesi` | Haritadaki kuş sürüsü mor haleli leke gibi duruyordu | statik |
 | `t3_demirci_unvan` | Thorgar kartında öteki kahramanlar gibi "ustası" yoktu | statik |
+| `sahte_profil_yasagi` | N144: gerçek oyuncu gibi görünen sahte sıralama / lig / ittifak kaydı | statik |

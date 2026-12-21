@@ -79,4 +79,4 @@ function puanla(tablo, kMax, { dalga, zafer, kaleCan, sureSn, oldurme }, toplam,
   return p;
 }
 
-module.exports = { KURALLAR, HIZ_TAVAN, DENEME_OMRU_MS, DALGALAR, gununSenaryosu, dogrula, dalgaSuresi, dalgaSayimi, kaleTavan, karma };
+module.exports = { KURALLAR, HIZ_TAVAN, DENEME_OMRU_MS, DALGALAR, gununSenaryosu, dogrula, puanla, dalgaSuresi, dalgaSayimi, kaleTavan, karma };

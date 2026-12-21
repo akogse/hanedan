@@ -45,6 +45,8 @@ test("reddedilen özet sıralamaya yazılmaz ve yeniden denenemez", async () => 
 
 test("lig: 30'luk gruplar, hafta kapanışı bir kez uygular", async () => {
   const db = await kur(65);
+  // geçen hafta kalabalıktı: bu hafta grup boyu 30
+  await db.doc("lig_sayaclari/" + (Z.haftaNo(AN) - 1) + "_0").set({ grup: 2, sayi: 5, toplam: 65, golge: 0, boy: 30 });
   for (let i = 0; i < 65; i++) await gunlukOyna(db, "u" + i, AN, 1 + (i % 5 === 0 && S.gununSenaryosu(AN).kural === "cam" ? i % 5 : i % 20 % 5));
   const hafta = Z.haftaNo(AN);
   const gruplar = (await db.collection("lig_gruplari").get()).docs;
