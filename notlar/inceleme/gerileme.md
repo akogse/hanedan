@@ -259,3 +259,10 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `kirp_ktx` | yalniz KTX2 sayfanin kare yerlesimi kaydi silinmis: animasyonlar yanlis dilimlenir (ikinci sopa/pelerin parcasi) | statik |
 | `can_bari_tepede` | Can bari sabit yukseklikteydi: Garrik ve askerlerde kafayi ortuyordu; bar artik figurun cizili boyunun ustunde | statik |
 | `can_bari_sabit_boy` | Ayni kusur: s.y eksi elle yazilmis sayi geri donmesin | statik |
+| `panel_golge_dilim` (N164) | Gölge 9 dilim çizgileri ölçüden (L225 R202 T260 B262 / 627 px) kayarsa köşe-kenar dikişi görünür; karşı ölçü: dilim çizgileri kenar profilinin sabit olduğu aralıkta, araclar/paket11a_isle.py ile aynı | statik |
+| `panel_golge_sinirsiz` (N164) | Gölge getBounds'a katılırsa pencereSigdir/tam ekran denetimi tüm pencereleri küçültür/kaydırır; karşı ölçü: gölge nesnesinde getBounds = void 0 | statik |
+| `panel_golge_kod_golgesi` (N164) | us() altına eski kayık siyah dikdörtgen gölge dönerse gölge ikilenir; karşı ölçü: gölge yalnız panelGolge() | statik |
+| `panel_golge_kartsiz` (N164) | Mağaza/ödül kartlarına gölge eklenirse ızgara kirlenir, doku/çizim yükü artar; karşı ölçü: us(..., !1) | statik |
+| `ambiyans_dokunmaz` (N164) | Ambiyans pencere kapanınca yok edilmezse bellek sızar, etkileşimli olursa düğmeleri yutar, ADD dışı karışım pencereyi boyar; karşı ölçü: ADD+alfa 0 başlangıç, closeModal/Hud a() içinde ambiyansBirak, PERF=1 bellek | statik |
+| `ambiyans_etkilesimli` (N164) | Ambiyans videosuna setInteractive eklenirse dokunmayı engeller | statik |
+| `ambiyans_dosyalari` (N164) | canli/amb_*.webm ya da assets/ui/panel_golge.webp eksik/yeniden adlanırsa ambiyans/gölge sessizce kaybolur; karşı ölçü: dosya var (döngü ilk-son farkı araclar/paket11a_isle.py'de doğrulanır) | statik |

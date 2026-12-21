@@ -920,7 +920,7 @@ var('t2_bilgi_onizleme', 'Bilgi kartının altından dalga simgeleri sızıyordu
 var('t2_sutun', 'Günün Savaşı plakası sağ kenara dayanıyordu', r'const SUTUN_X = 200;')
 var('t2_brifing', 'Zorluk madalyonları ve dalga plakası sıkışık/okunmuyordu', r'let x = PX \+ \(i - 1\) \* 112,', r'dalgaY\.setStroke\(')
 var('t2_kahraman', 'Çanta düğmesi çerçeveye biniyor, seçili olmayanlar kilitli gibi karanlıktı', r'olcek = Math\.min\(1, 680 / KH\)', r'setTint\(14737632\)', yer=r'heroPanel\(\) \{')
-var('t2_kartlar', 'Etkinlik/mağaza kartları düz kod dikdörtgeniydi', r'us\(this, KW, KH\)', r'us\(this, CW, CH\)\.setPosition')
+var('t2_kartlar', 'Etkinlik/mağaza kartları düz kod dikdörtgeniydi', r'us\(this, KW, KH(?:, !1)?\)', r'us\(this, CW, CH(?:, !1)?\)\.setPosition')
 var('t2_emanet_plaka', 'Kilitli emanet kartının alt plakası boştu', r'"ikon_kilit", 1\), 36\)')
 var('t2_yeni_dusman', 'Başlık ve ad farklı taban çizgisindeydi', r'l\.setY\(dy \+ taban\(d\)')
 var('t2_zafer_bosluk', 'Deneyim çubuğu SONRAKİ tacına değiyordu', r'BY = HY0 \+ 114', r'BYB = PY0 \+ PH0 / 2 - 108')
@@ -967,6 +967,17 @@ var('t3_demirci_unvan', 'Thorgar kartında öteki kahramanlar gibi "ustası" yok
 
 # ---------------------------------------------------------------- bağımsız göz tur 3 (tur3_g1/g2/g3.md): harita, brifing, menü ve pencereler
 var('t3_rozet_kilit', 'Açık/tamamlanmış bütün bölüm rozetlerinde rakamın üstünde asma kilit vardı (else zinciri kopmuştu)', r'"dugumNoDuz", \{ kok: \[0\.5, 0\.5\] \}\),\s*\);\s*else n\.add\(de\(this\.add\.image\(0, 0, "ikon_kilit"\)')
+
+# ---------------------------------------------------------------- N164 paket 11a: panel gölgesi ve ambiyanslar
+var('panel_golge_dilim', 'Panel gölgesi 9 dilim çizgileri araclar/paket11a_isle.py ölçüsünden (L225 R202 T260 B262, görsel 627) kaymış: köşe/kenar dikişi görünür (karşı ölçü: her pencere boyunda dikişsiz)', r'PANEL_GOLGE = \{ sol: 225, sag: 202, ust: 260, alt: 262, ic: \[104\.5, 102\.5, 185\.5, 177\]', dosya='kaynak/arayuz.js')
+var('panel_golge_sinirsiz', 'Gölge getBounds\'a katılırsa pencereSigdir/tam ekran denetimi pencereyi küçültür ve bütün pencereler kayar (karşı ölçü: gölge nesnesi getBounds = void 0)', r'n\.getBounds = void 0', dosya='kaynak/arayuz.js')
+yok('panel_golge_kod_golgesi', 'us() altına eski kodla çizilen kayık siyah dikdörtgen gölge geri gelirse gölge ikilenir (karşı ölçü: gölge yalnız panelGolge)', r'fillStyle\(0, 0\.(?:45|5)\), \w\.fillRoundedRect\([^;]*\), \w\.add\(\[\w, us\(')
+var('panel_golge_kartsiz', 'Mağaza/ödül kartları gölgesiz kalmalı (us(..., !1)); kartlara gölge eklenirse ızgara kirlenir ve doku yükü artar', r'us\(this, CW, CH, !1\)', r'us\(this, KW, KH, !1\)')
+var('ambiyans_dokunmaz', 'Ambiyans dokunmayı engellemez (input açılmaz), ADD karışım, pencere kapanınca yok edilir: hayalet video bellekte kalıp sızıntı yapar / düğmeleri örter (karşı ölçü: PERF=1 bellek, kapanışta sc._amb boş)', r'setBlendMode\(Phaser\.BlendModes\.ADD\)\.setAlpha\(0\)\.setVisible\(!1\)', r'if \(!this\._ambKal \|\| this\._amb\?\.ambTur !== this\._ambKal\) ambiyansBirak\(this\)', r'ambiyansBirak\(this\);\s*\n\s*solarakSil\(this, s\)')
+yok('ambiyans_etkilesimli', 'Ambiyans videosu etkileşimli yapılırsa pencerenin düğmelerini yutar', r'ambiyansKur[\s\S]{0,900}setInteractive')
+@kontrol('ambiyans_dosyalari', 'Ambiyans webm dosyaları eksik/yeniden adlanmış: video 404 olur, ekran ambiyanssız kalır (karşı ölçü: dosya var, döngü ilk-son kare farkı kaynakla aynı)')
+def _():
+    return [f'eksik: canli/{a}.webm' for a in ('amb_altin_huzme', 'amb_kul', 'amb_mum_isigi', 'amb_toz') if not os.path.exists(yol('canli', a + '.webm'))] + ([] if os.path.exists(yol('assets', 'ui', 'panel_golge.webp')) else ['eksik: assets/ui/panel_golge.webp'])
 
 def calistir(yalniz_statik=False, sec=None):
     bulgu = statik(sec)
