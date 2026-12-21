@@ -26337,8 +26337,9 @@ class Os extends Phaser.Scene {
   }
   // savaş raporu: geniş ekranda sağdaki sancağın yerinde; puan, rekor, savaşın kahramanı, en uzun zincir, en zor an
   raporPanel(x, y, gen, ra) {
+    // N153-j: kap içeriğe göre (üst boşluk + bölümler + alt pay); eskiden sabit 640 idi, altı boş kalıyordu
     let c = this.add.container(x, y).setDepth(1.6),
-      H = 640;
+      H = Math.min(640, 120 + 178 + (ra.kule ? 136 : 0) + 104 + 44 + 24 + 70);
     c.add(pe(this, 0, 0, gen, H, m("rapor.baslik")));
     let KUC = (t2, yy) => c.add(this.add.text(0, yy, G(t2), { ...rolStil("vurgu_altin") }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0)),
       Y = -H / 2 + 120;
@@ -27841,8 +27842,18 @@ class Os extends Phaser.Scene {
           ch = this.b.castleHp,
           gerek = null;
         if (e.stars < 3) for (let h = ch + 1; h <= cm; h++) if (ba(h, cm) > e.stars) { gerek = h - ch; break; }
-        let sat = m("end.castleLeft", { n: e.hpPct }) + (gerek ? " · " + m("end.yildizFark", { n: e.stars + 1, c: gerek }) : e.stars >= 3 && !this.b.gunluk && !(dolu(3) && dolu(4)) ? " · " + m(dolu(3) ? "end.yildizDemir" : "end.yildizKahramanca") : "") + (!this.genisSonuc && e.rapor?.puan ? " · " + m("rapor.puan") + " " + e.rapor.puan.toLocaleString(Ue()) : "");
+        // N153-k: iki ayrı bilgi iki satırda: 1) sonuç (kalan can, puan), 2) bir sonraki yıldızın şartı (simgesiyle)
+        let ipucu = gerek ? m("end.yildizFark", { n: e.stars + 1, c: gerek }) : e.stars >= 3 && !this.b.gunluk && !(dolu(3) && dolu(4)) ? m(dolu(3) ? "end.yildizDemir" : "end.yildizKahramanca") : "",
+          ipIk = gerek ? "ikon_yildiz" : "rozet_" + (dolu(3) ? "demir" : "kahramanca"),
+          sat = m("end.castleLeft", { n: e.hpPct }) + (!this.genisSonuc && e.rapor?.puan ? " · " + m("rapor.puan") + " " + e.rapor.puan.toLocaleString(Ue()) : "");
         o.add(sigdir(this.add.text(0, SY + 90, yeniYildiz + sat, z(24, yeniYildiz ? "#ffe6a0" : "#cfc6ae", "700")).setOrigin(0.5), 1000));
+        if (ipucu) {
+          let it = sigdir(this.add.text(0, SY + 126, ipucu, z(24, "#f0c870", "800")).setOrigin(0.5), 900),
+            ic0 = M(ipIk) ? wt(C(this, 0, SY + 126, ipIk, 1), 34) : null,
+            gen0 = it.displayWidth + (ic0 ? 34 + 10 : 0);
+          if (ic0) (ic0.setX(-gen0 / 2 + 17), it.setX(ic0.x + 17 + 10 + it.displayWidth / 2), o.add(ic0));
+          o.add(it);
+        }
       }
       // --- sol: ödül kartları ---
       let bir = [];
@@ -27854,12 +27865,12 @@ class Os extends Phaser.Scene {
         else bir.push({ ...g });
       }
       hzToplam = bir.find((x) => x.treasure)?.treasure ?? 0;
-      let CX = -270,
-        CY = d ? 82 : 36,
+      let CX = -240,
+        CY = d ? 100 : 54, // N153-k: bilgi iki satıra çıktı, kartlar 18 birim aşağıda
         KWB = 150,
         bs = KUC(this.b.gunluk ? m(this.b.etk === "haftalik" ? "weekly.title" : this.b.etk === "akin" ? "akin.title" : "daily.title") : n.length ? m("end.rewards") : m("end.replayReward"));
       // başlık kartların hemen üstünde (kartın tacına binmez)
-      (bs.setPosition(CX, CY - ((NK0) => (NK0 > 3 ? 132 : KWB) * (4 / 3) / 2 + 30)(Math.min(r.length, 4))), bs.setX(Math.max(CX, -448 + bs.width / 2)), o.add(bs), bir.length || bs.setVisible(!1)); // uzun başlık çerçeveye değmez
+      (bs.setPosition(CX, CY - ((NK0) => (NK0 > 3 ? 132 : KWB) * (4 / 3) / 2 + 30)(Math.min(r.length, 4))), bs.setX(Math.max(CX, -470 + bs.width / 2)), o.add(bs), bir.length || bs.setVisible(!1)); // uzun başlık çerçeveye değmez
       let NK = Math.min(bir.length, 4),
         KA = NK > 3 ? 140 : NK === 2 ? 220 : 172;
       bir.slice(0, NK).forEach((g, k) => {
@@ -27881,7 +27892,7 @@ class Os extends Phaser.Scene {
             let gk = ganimetCizimAnahtar(g.ganimet);
             if (ik !== gk && M(gk)) sayfaIste(this, [gk], () => ic.active && this.textures.exists(gk) && (ic.setTexture(gk), wt(ic, KW * 0.74)));
           }
-          let sayi = (yz.match(/\d+/) || [""])[0],
+          let sayi = ((yz.match(/\d+/) || [""])[0] ? "+" : "") + (yz.match(/\d+/) || [""])[0], // N153-i: kazanç işareti; etiket altta
             ad = yz.replace(/\d+\s*/, "");
           // ganimet: kartın sayı yerinde kalite (kendi renginde), altında yuva adı
           if (g.ganimet) ((sayi = m("gan.kalite." + GANIMET_KALITE[g.ganimet.q])), (ad = m("gan.t." + ganimetTemel(g.ganimet)[0])));
@@ -27933,7 +27944,7 @@ class Os extends Phaser.Scene {
             onUpdate: () => ((dol.tilePositionX -= 1.2), doldur(dk.v)),
             onComplete: () => {
               if (lv1 > lv0) {
-                let lu = this.add.text(BX + 80, BY - 48, G(m("end.levelUp", { n: lv1 })), { ...rolStil("deger_altin") }).setOrigin(0.5).setShadow(0, 2, "#000", 6, !1, !0).setScale(0);
+                let lu = this.add.text(HX - 38, BY - 46, G(m("end.levelUp", { n: lv1 })), { ...rolStil("deger_altin") }).setOrigin(0, 0.5).setShadow(0, 2, "#000", 6, !1, !0).setScale(0);
                 (o.add(lu), this.tweens.add({ targets: lu, scale: 1, duration: 300, ease: "Back.Out" }), Ie("seviye_atlama", "upgrade", { volume: 0.7 }));
                 We("light");
                 p9Efx(this, "efx_seviye_atlama", (sp) => {
@@ -27945,7 +27956,7 @@ class Os extends Phaser.Scene {
             },
           }));
         // seviye atlanınca çubuğun üstünde "Seviye n!" çıkar; aynı bilgi altta ikinci kez yazılmaz
-        if (lv1 <= lv0) o.add(this.add.text(BX + BW / 2 - 14, BY - 46, G(m("hero.levelShort", { n: lv1 })), z(24, "#c9c2ae", "900")).setOrigin(1, 0.5));
+        if (lv1 <= lv0) o.add(this.add.text(HX - 38, BY - 46, G(m("hero.levelShort", { n: lv1 })), z(24, "#c9c2ae", "900")).setOrigin(0, 0.5));
       }
       // ekrana yağan altın yapraklar
       if (M("z_altin_yaprak"))
@@ -28160,7 +28171,7 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
       if (yazi) {
         let s0 = { v: hz },
           sc0 = yazi.scale;
-        (sc.tweens.add({ targets: s0, v: hz * kat, duration: 1100, ease: "Cubic.Out", onUpdate: () => yazi.setText(sayiYaz(s0.v)) }),
+        (sc.tweens.add({ targets: s0, v: hz * kat, duration: 1100, ease: "Cubic.Out", onUpdate: () => yazi.setText("+" + sayiYaz(s0.v)) }),
           sc.tweens.add({ targets: yazi, scale: sc0 * 1.5, duration: 260, yoyo: !0, repeat: 2 }));
       }
       (sc.tweens.killTweensOf(d), d.destroy());
