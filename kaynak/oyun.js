@@ -12136,7 +12136,7 @@ function rehber(e, adimlar, bitti, x0 = -Ke, x1 = T + Ke) {
       kutu.setPosition(kx, ky);
       let g = e.add.graphics();
       (g.fillStyle(0, 0.5), g.fillRoundedRect(-KW / 2 + 8, -KH / 2 + 10, KW, KH, 18), kutu.add(g));
-      kutu.add(M("panel_kucuk") ? us(e, KW, KH) : e.add.rectangle(0, 0, KW, KH, 660528).setStrokeStyle(4, 14200904));
+      kutu.add(us(e, KW, KH));
       let px = -KW / 2 + 130,
         hk = he[a.kim];
       kutu.add(Ae(e, px, -6, 82, "kahraman_" + a.kim + "_portre", hk?.color ?? 9075298));
@@ -27238,7 +27238,7 @@ class Os extends Phaser.Scene {
     // kap içeriğe göre: üst bölge (portre + metin) ve alt bölge (düğmeler + açıklamaları); aralarında boşluk kalmaz
     let KW = 1320,
       KH = 540; // düğme altı açıklamaları alt çerçevenin üstünde kalır
-    c.add(M("panel_kucuk") ? us(this, KW, KH) : this.add.rectangle(0, 0, KW, KH, 660528).setStrokeStyle(4, 14200904));
+    c.add(us(this, KW, KH));
     let px = -KW / 2 + 180,
       py = -KH / 2 + 168;
     c.add(Ae(this, px, py, 88, "kahraman_thorgar_portre", he.thorgar.color ?? 9075298));

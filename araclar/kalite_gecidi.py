@@ -331,6 +331,11 @@ def main():
     dokum_yaz()
     import cam_uret  # N121: cam her plakaya tam oturuyor mu
     cam = cam_uret.denetle(); toplam['cam_oturmasi'] = len(cam); print('cam oturması', cam or 'sorun yok')
+    import gerileme  # N130-A: düzeltilmiş kusurların kilidi (kendi headless oturumu; yukarıdaki tarayıcı kapandıktan sonra)
+    ger = gerileme.calistir()
+    for ad, kusur, x in ger: print('gerileme KIRMIZI', ad, kusur, '->', x)
+    toplam['gerileme'] = len(ger)
     print('TOPLAM', toplam)
+    if ger: sys.exit(1)
 
 if __name__ == '__main__': main()

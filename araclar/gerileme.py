@@ -1,0 +1,485 @@
+# N130-A gerileme kilidi: düzeltilmiş her kusur için bir kontrol. Düzeltme kaybolursa (birleştirme, geri alma) kırmızı yanar.
+# Kullanım: python araclar/gerileme.py            (statik + tek headless oturum; çıkış 0 = temiz, 1 = bulgu)
+#           python araclar/gerileme.py --statik   (tarayıcısız)
+#           python araclar/gerileme.py --sec ad,ad  (yalnız bu kontroller)
+# Yeni bir kusur düzeltildiğinde buraya kontrolü, notlar/inceleme/gerileme.md'ye satırı eklenir.
+import functools, hashlib, json, os, re, struct, sys, threading
+
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def yol(*p): return os.path.join(KOK, *p)
+
+_onbellek = {}
+def oku(d):
+    if d not in _onbellek:
+        with open(yol(d), encoding='utf-8') as f: _onbellek[d] = f.read()
+    return _onbellek[d]
+
+def oyun(): return oku('kaynak/oyun.js')
+
+def govde(bas):
+    """oyun.js içinde `bas` regex'iyle başlayan tanımın gövdesi: aynı girintideki kapanış parantezine kadar."""
+    m = re.search(r'(?m)^([ \t]*)' + bas, oyun())
+    if not m: return ''
+    s = re.compile(r'(?m)^' + m.group(1) + r'\}[;,)]?[ \t]*$').search(oyun(), m.end())
+    return oyun()[m.start():s.end() if s else len(oyun())]
+
+STATIK = []  # (ad, kusur, fn)  fn() -> bulgu listesi
+
+def kontrol(ad, kusur):
+    def sar(fn):
+        STATIK.append((ad, kusur, fn)); return fn
+    return sar
+
+def var(ad, kusur, *desenler, yer=None, dosya='kaynak/oyun.js'):
+    """Düzeltmenin imzası kaynakta durmalı (yer: yalnız o tanımın gövdesinde aranır)."""
+    def fn():
+        metin = govde(yer) if yer else oku(dosya)
+        if yer and not metin: return [f'tanım bulunamadı: {yer}']
+        return [f'imza yok ({yer or dosya}): {d}' for d in desenler if not re.search(d, metin)]
+    STATIK.append((ad, kusur, fn))
+
+def yok(ad, kusur, *desenler, yer=None, dosya='kaynak/oyun.js'):
+    """Kusurun imzası kaynağa geri dönmemeli."""
+    def fn():
+        metin = govde(yer) if yer else oku(dosya)
+        if yer and not metin: return [f'tanım bulunamadı: {yer}']
+        out = []
+        for d in desenler:
+            m = re.search(d, metin)
+            if m: out.append(f'kusur geri geldi ({yer or dosya}): {m.group(0)[:100]}')
+        return out
+    STATIK.append((ad, kusur, fn))
+
+# ---------------------------------------------------------------- pencereler, tween, doku
+var('brifing_tween_hedefsiz', 'Brifingde durdurulmuş tween (targets yok) hata paneli açıyordu', r'getTweens\(\)\.forEach\(\(tw\) => tw\.targets\?\.some\(')
+yok('brifing_tween_hedefsiz_2', 'Aynı kusur: hedefsiz tween korumasız geziliyor', r'tw\.targets\.(some|every|forEach|map)\(')
+var('solarak_sil_ic_tween', 'Kapanan pencerede iç nesnelerin döngülü tween\'i birikiyordu', r'o\.list\?\.slice\(\)\.forEach\(bitir\), sc\.tweens\.killTweensOf\(o\), o\.destroy\(\)', r'onComplete: \(\) => bitir\(o\)', yer=r'function solarakSil\(')
+var('doku_birakma_destroy', 'Kapanan pencerenin dokusu solma bitmeden bırakılıyordu (glTexture)', r'solarakSil\(this, this\.modal\)', r'o\.once\("destroy", \(\) => --n \|\| birak\(\)\)', yer=r'closeModal\(\) \{')
+yok('doku_birakma_sure', 'Doku sabit süreyle (260 ms) bırakılıyordu', r'sayfaBirak\([^\n]*\)\), \d{2,}\)', yer=r'closeModal\(\) \{')
+var('doku_sekme_koru', 'Mağazada sekme değişince kayıp görsel kutusu', r'agirAcik\.filter\(\(k\) => !yeni\.includes\(k\)\)', yer=r'closeModal\(\) \{')
+var('pencere_tek_hareket', 'N100: pencereler açılırken titriyordu', r'this\._aciliyor = !0', r'this\.acilisTw\?\.remove\(\)', yer=r'pencereAc\(\) \{')
+var('pencere_sigdir_kilidi', 'N100: açılış sürerken yeniden sığdırma pencereyi oynatıyordu', r'if \(this\._aciliyor\) return;', yer=r'pencereSigdir\(\) \{')
+var('bildirim_pencere_bekler', 'Başarım şeridi açık pencerenin / ZAFER tacının üstüne iniyordu', r'e\.pencereSay > 0\) return void')
+var('geri_ust_katman', 'N102: Android geri tuşu üstteki katmanı kapatmıyordu', r'USTKAT\.pop\(\)', yer=r'function geriTusu\(')
+var('geri_tusu_bagli', 'Android geri tuşu dinlenmiyor', r'addListener\?\.\("backButton", geriTusu\)')
+var('rehber_tek_sira', 'N79: iki rehber anlatımı üst üste açılıyordu', r'this\.modal\.length \|\| this\.rehberAcik\) return void')
+var('rehber_vaka_tek', 'N77: Vakayiname kendiliğinden açılıyordu; artık tek cümle + mühür', r'"rh\.vaka"', r'anahtar = "vaka"')
+
+# ---------------------------------------------------------------- arka plan / ses / kayıt
+var('dongu_bekcisi', 'N84: arka plandan dönünce Devam Et / Savaşa Başla çalışmıyordu', r'oyun\.loop\.sleep\(\), oyun\.loop\.wake\(\)', yer=r'function donguBekcisi\(')
+var('isaretci_sifirla', 'N84: takılı işaretçi', r'pointers\?\.forEach\(\(q\) => q\.reset\?\.\(\)\)', yer=r'function donguBekcisi\(')
+var('bekciler_kurulu', 'Ses/döngü bekçisi kurulmuyor', r'donguBekcisi\(e\),', r'sesBekcisi\(e\),')
+var('ses_resume_reddi', 'N72: iOS "Failed to start the audio device" hata paneli', r'p\.catch\(', yer=r'function sesBekcisi\(')
+var('gunluk_odul_saat', 'N102: saat geri alınınca günlük ödül yeniden veriliyordu', r'!\(t\.takvim\?\.son >= gunTarih\(\)\)', yer=r'function takvimHazir\(')
+var('kayit_onar', 'G20: bozuk/eski kayıt açılışı kilitliyordu; yedeklenir', r'kayitOnar\(\{ \.\.\.Dt\(\), \.\.\.ham \}\)', r'hanedan-kusatmasi-save-v1-bozuk')
+var('kayit_aynasi', 'N113: kayıt Preferences aynasından geri yüklenmiyor', r'Plugins\?\.Preferences')
+var('hata_raporu', 'N113: otomatik hata raporu (çevrimdışı kuyruk)', r'hk-rapor-kuyruk')
+var('kale_uyarisi', 'T25: kale tehlike sesi hiç çalmıyordu (maxCastleHp)', r'this\.castleHp <= this\.castleMax \* 0\.3')
+yok('kale_uyarisi_2', 'Tanımsız alan adı', r'\.maxCastleHp\b')
+var('boss_cubugu_sizinti', 'T19: boss çubuğu her boss için Graphics sızdırıyordu', r'this\.bossFill\?\.destroy\(\)')
+var('kus_tween_sizinti', 'T19: kuş kanat tween\'i kuş silinince kalıyordu', r'fl\.remove\(\), u\.destroy\(\)')
+var('en_tekil', 'N102: İngilizcede "1 days / 1 stars"', r'\(wave\|star\|day\|tower\|level\)s', yer=r'function m\(')
+var('gecis_siyah', 'N76: sahne geçişinde kahverengi kare', r'backgroundColor: "#000000"')
+var('ogretici_doku_bekler', 'N99: öğretici kartında eksik doku (siyah kare)', r'await dokuHazir\(this, \[t\]\)', yer=r'async messageCard\(')
+var('eksik_doku_kaydi', 'N99: eksik doku kalıcı denetimi', r'window\.__eksikDoku', r'MissingTexture')
+
+# ---------------------------------------------------------------- yazı sistemi
+@kontrol('yazi_en_kucuk_boy', 'N105: okuma boyunun altında yazı')
+def _():
+    out = []
+    for ad in ('OKUMA_PX', 'YAZI_TABAN'):
+        m = re.search(r'(?:var|const) ' + ad + r' = (\d+)', oyun())
+        if not m or int(m.group(1)) < 39: out.append(f'{ad} < 39')
+    if 'Math.max(YAZI_TABAN, Math.round(e * YK))' not in govde(r'function z\('): out.append('z() taban boyu uygulamıyor')
+    if not re.search(r'fz\.call\(this, okunur\(px\)', oyun()): out.append('setFontSize okunur() süzgecinden geçmiyor')
+    if 'return px >= 39 ? px : 39;' not in govde(r'function okunur\('): out.append('okunur() 39 tabanı yok')
+    return out
+
+var('yazi_rol_sistemi', 'N117: yazılar "yapıştırılmış" duruyordu (rol başına dolgu/kontur/gölge)', r'function yaziRol\(t, renk\)', r'altin: \[', r'murekkep: \[', r'return yaziRol\(this, renk\)')
+var('cumle_ici_sayi', 'N91: cümle içindeki sayı altın rakam görseliyle yazılıyordu', r'function cumleMi\(')
+var('hasar_sayisi_topla', 'N94: hasar sayıları iç içe biniyordu', r'ayni\.deger \+= ')
+var('rakam_tek_cizim', 'H2: hasar rakamları her vuruşta 6 kez çiziliyordu', r't\._bicim === anahtar\) return t\.setText')
+var('dul_satir', 'N119: son satırda tek kelime', r'function dulsuz\(')
+
+@kontrol('ceviri_esit', 'N105/P11: İngilizce ekranda Türkçe (ya da eksik) metin')
+def _():
+    def anahtarlar(ad):
+        m = re.search(r'(?m)^var ' + re.escape(ad) + r' = \{$', oyun())
+        s = re.compile(r'(?m)^\};?$').search(oyun(), m.end())
+        return set(re.findall(r'(?m)^  "([^"]+)":', oyun()[m.end():s.start()]))
+    tr, en = anahtarlar('$t'), anahtarlar('Ls')
+    out = [f'EN eksik: {k}' for k in sorted(tr - en)[:10]] + [f'TR eksik: {k}' for k in sorted(en - tr)[:10]]
+    if len(tr) < 500: out.append(f'sözlük okunamadı ({len(tr)})')
+    return out
+
+@kontrol('emoji_yok', 'N97: emoji/özel simge iOS\'ta renkli kutu çıkıyor')
+def _():
+    emoji = re.compile(u'[\u2139\u2300-\u23ff\u25a0-\u27bf\u2b00-\u2bff\U0001F000-\U0001FAFF]')
+    out = []
+    for m in re.finditer(r'(?m)^  "([^"]+)": "((?:[^"\\]|\\.)*)"', oyun()):
+        e = emoji.search(m.group(2))
+        if e: out.append(f'{m.group(1)}: {e.group()}')
+    return out[:10]
+
+@kontrol('yakinda_yok', 'N112: "YAKINDA" yazısı (yarım özellik)')
+def _():
+    return [f'{m.group(1)}: {m.group(2)[:60]}' for m in re.finditer(r'(?m)^  "([^"]+)": "((?:[^"\\]|\\.)*)"', oyun())
+            if re.search(r'YAKINDA|Yakında\b|[Cc]oming [Ss]oon|COMING SOON', m.group(2))]
+
+var('metin_kod_tutarli', 'N127/T26: metinde yazıp kodda uygulanmayan etkiler', r'"run\.etkisiz"', r'"run\.yalnizMuhafiz"', r'"hud\.branchLocked"')
+
+# ---------------------------------------------------------------- düğme / görsel (kodla çizim yerine sanat)
+var('dugme_F_gorsel', 'N97: F() düğmeleri kodla çiziliyordu', r'"dugme_yuvarlak"', r'"dg_ana" : "dg_k_ikincil"', yer=r'function F\(')
+yok('dugme_F_cizim', 'F() yine graphics ile çiziyor', r'add\.graphics\(\)', yer=r'function F\(')
+var('menu_dugme_gorsel', 'N88: menü düğmeleri kodla çiziliyordu', r'"dugme_tehlike" : birincil \? "dugme_ana" : "dugme_ikin', yer=r'function menuDugme\(')
+var('muhur_gorseli', 'Ödül mührü kodla çizim yerine alindi_muhru', r'M\("alindi_muhru"\)\) return', yer=r'function muhur\(')
+var('bildirim_muhru', 'N88: yeni işareti tek görsel', r'"bildirim_muhru" : "kizil_muhur_mektup"')
+var('menu_ad_plakasi', 'N91: ana menü adı plakasız, şövalyeye biniyordu', r'add\.image\(-40, 34, "menu_ad_plakasi"\)')
+var('takviye_karti', 'N93: brifing takviyeleri okunmuyordu / konuşma kutusu geriliyordu', r'sec \? "brf_takviye_karti_secili" : "brf_takviye_karti"')
+var('bilgi_karti', 'N87: kule bilgisi kodla çizilmiş kutu', r'add\.image\(0, 0, "ui_bilgi_karti"\)')
+var('kimlik_plakasi', 'N80/N88: kimlik kartında kodla geçiş', r'nineslice\(0, ust, "kimlik_metin_plakasi"')
+var('sayfa_cevirme', 'N77-3: Vakayiname sayfa geçişi kötüydü', r'"efx_sayfa_cevir"', r'Ie\("sayfa_cevir"')
+var('vaka_tomari', 'N77-2: yeni sayfa bildirimi kaba', r'"efx_vaka_yazildi"')
+var('kilit_acilis', 'P6: kilit açılışı animasyonsuz', r'"efx_kilit_acilis"')
+var('ad_alani_gorsel', 'N128: ad ekranında görsel yazı alanı', r'#nameInput[^}]*ui_yazi_alani\.webp', dosya='kaynak/sablon.html')
+var('kahraman_rozet_kilitli', 'N70-B: katılmamış kahramanda seviye rozeti', r'if \(!kil\) \{\s*\n\s*if \(M\("brf_seviye_rozeti"\)\)')
+
+@kontrol('kodla_cizilen_yedek', 'N87: görsel yoksa dikdörtgen çizen yedek dallar')
+def _():
+    return [m.group(0)[:100] for m in re.finditer(r'M\("(?:panel_kucuk|konusma_kutusu|ui_bilgi_karti)"\)\s*\?[^\n;]*:\s*[\w.]*add\.(?:rectangle|graphics)\(', oyun())]
+
+@kontrol('zorunlu_gorsel_denetimi', 'N87: derle.py eksik görselde durmalı')
+def _():
+    return [] if "assert not eksik" in oku('kaynak/derle.py') else ['derle.py eksik görsel denetimi yok']
+
+# ---------------------------------------------------------------- Giriş Ödülü
+@kontrol('giris_odulu_kart_boyu', 'Giriş Ödülü: gün yazısı altın şeride sığmıyordu (kart 1.25 büyütüldü)')
+def _():
+    g = govde(r'takvimAc\(\) \{'); out = []
+    for ad, en_az in (('PW', 1840), ('PH', 780), ('KW', 240), ('KH', 304)):
+        m = re.search(r'\b' + ad + r' = (\d+)', g)
+        if not m or int(m.group(1)) < en_az: out.append(f'{ad} < {en_az} ({m.group(1) if m else "yok"})')
+    m = re.search(r'm\("takvim\.gun"[^\n]*?z\(bu \? (\d+) : (\d+)', g)
+    if not m or max(int(m.group(1)), int(m.group(2))) * 1.08 > 39: out.append('gün yazısı okuma boyundan büyük istenmiş: şeritten taşar')
+    if not re.search(r'sigdir\(this\.add\.text\([^\n]*"takvim\.gun"', g): out.append('gün yazısı sigdir ile şeride sığdırılmıyor')
+    if 'takvim.ad.' not in g: out.append('kart altı kısa ad yok (P12 ritim)')
+    return out
+
+var('giris_odulu_muhur_anim', 'N128: muhur_basma animasyonu bağlı değil', r'sayfaIste\(this, \["efx_muhur_basma"\]', yer=r'takvimAc\(\) \{')
+var('giris_odulu_muhur_oynar', 'N128: mühür basma videosu oynatılmıyor', r'p9Efx\(this, "efx_muhur_basma"', r'Ie\("muhur_basma"', yer=r'takvimAn\(')
+var('giris_odulu_reklamsiz', 'N104: reklam gelmezse düğme sessizce ölüydü', r'katla\.setEnabled\(!1\)', r'"takvim\.reklamYok"', yer=r'takvimAc\(\) \{')
+var('giris_odulu_ikon_dugme', 'N97: "İkiye katla" simgesi emoji yerine görsel', r'"takvim\.katla"\)[^\n]*icon: "ikon_oynat"')
+
+# ---------------------------------------------------------------- oynanış yerleşimi
+var('boyut_takvim_perde', 'N90: Giriş Ödülü rehberin hemen ardından açılıyordu', r'!this\.rehberGosterildi && takvimHazir\(\)')
+
+# ---------------------------------------------------------------- hukuk / mağaza / derleme
+var('lisans_font', 'T29: Crimson Text OFL bildirimi dağıtımda yoktu', r'SIL Open Font License', r'Crimson Text Project Authors', dosya='kaynak/sablon.html')
+var('lisans_phaser', 'T29: Phaser MIT bildirimi dağıtımda yoktu', r'MIT License \(MIT\)', r'Phaser Studio', dosya='kaynak/sablon.html')
+var('lisans_dagitimda', 'Lisans bildirimi index.html\'e girmemiş', r'SIL Open Font License', r'Phaser Studio', dosya='index.html')
+var('ios_hedef', 'N65: iOS derleme hedefi', r"platform :ios, '15\.0'", dosya='codemagic.yaml')
+var('ios_sifreleme', 'N65-3: şifreleme beyanı', r'ITSAppUsesNonExemptEncryption bool false', dosya='codemagic.yaml')
+var('ios_uiscene', 'N67: iOS 27 açılışta çöküyordu (UIScene)', r'class SceneDelegate', r'UISceneDelegateClassName', dosya='codemagic.yaml')
+var('ios_privacy', 'T20: PrivacyInfo.xcprivacy derlemeye girmiyor', r'PrivacyInfo\.xcprivacy ios/App/App/', dosya='codemagic.yaml')
+var('sw_capacitor', 'N52: uygulama kabuğunda servis çalışanı kaydediliyordu', r'!window\.Capacitor', dosya='kaynak/sablon.html')
+var('siyah_acilis', 'N69: uygulamada açılış zemini siyah', r"isNativePlatform\?\.\(\)\) document\.documentElement\.style\.setProperty\('--bg', '#000000'\)", dosya='kaynak/sablon.html')
+
+@kontrol('derleme_guncel', 'Birleştirmede index.html eski kalır: kaynaktaki düzeltme oyuna gitmez')
+def _():
+    def izli(m):
+        t = yol(m.group(1))
+        if not os.path.exists(t): return m.group(0)
+        with open(t, 'rb') as f: return '"' + m.group(1) + '?v=' + hashlib.md5(f.read()).hexdigest()[:8] + '"'
+    bek = oku('kaynak/sablon.html').replace('/*OYUN_KODU*/', re.sub(r'"((?:assets|ses|canli|acilis)/[^"?]+)"', izli, oyun()))
+    return [] if bek == oku('index.html') else ['index.html kaynakla uyuşmuyor: python kaynak/derle.py']
+
+@kontrol('eksik_dosya', 'Koddaki görsel/ses yolu dosyasız (eksik doku, sessiz an)')
+def _():
+    yollar = set(re.findall(r'"((?:assets|ses|canli|acilis)/[^"?{}]+\.\w+)"', oyun()))
+    yollar |= set(re.findall(r'url\((assets/[^)]+)\)', oku('kaynak/sablon.html')))
+    ktx = re.search(r'(?m)^var KTX = (\{.*?\});', oyun())
+    ktx = json.loads(ktx.group(1)) if ktx else {}
+    # sıkıştırılmış karşılığı olan sayfanın webp'si depoda tutulmaz (N85)
+    return [f'yok: {p}' for p in sorted(yollar) if not os.path.exists(yol(ktx.get(p.replace('assets/k/', 'assets/'), p)))][:20]
+
+@kontrol('ses_kahraman', 'N106/N108: kahraman yetenek sesleri ve İngilizce replikler eksikti')
+def _():
+    out = [f'yok: ses_kahraman_{k}_yetenek' for k in ('aldric', 'sarya', 'velmora', 'thorgar') if not os.path.exists(yol('ses', f'ses_kahraman_{k}_yetenek.mp3'))]
+    n = len([f for f in os.listdir(yol('ses')) if f.endswith('_en.mp3')])
+    if n < 24: out.append(f'İngilizce replik {n}/24')
+    return out
+
+@kontrol('ses_lisansli', 'T29: ticari kaydı olmayan ses dosyası')
+def _():
+    k = oku('notlar/ticari_sesler.txt')
+    return [f'kayıtsız: ses/{f}' for f in sorted(os.listdir(yol('ses'))) if f.endswith('.mp3') and f[:-4] not in k][:10]
+
+def webp_boyut(p):
+    with open(p, 'rb') as f: b = f.read(32)
+    if b[:4] != b'RIFF': return None
+    t = b[12:16]
+    if t == b'VP8X': return (1 + int.from_bytes(b[24:27], 'little'), 1 + int.from_bytes(b[27:30], 'little'))
+    if t == b'VP8L':
+        v = int.from_bytes(b[21:25], 'little'); return ((v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1)
+    if t == b'VP8 ': return (struct.unpack('<H', b[26:28])[0] & 0x3fff, struct.unpack('<H', b[28:30])[0] & 0x3fff)
+    return None
+
+@kontrol('efekt_sayfalari', 'N128: efekt sayfası eski/küçük kalırsa kareler kayar')
+def _():
+    out = []
+    for ad, w, h, n in re.findall(r'et\.(efx_\w+) = \{ url: "[^"]+", frameWidth: (\d+), frameHeight: (\d+), frames: (\d+)', oyun()):
+        p = yol('assets', ad + '.webp')
+        boy = os.path.exists(p) and webp_boyut(p)
+        if not boy: out.append(f'{ad}: sayfa yok'); continue
+        if (boy[0] // int(w)) * (boy[1] // int(h)) < int(n) or boy[0] % int(w) or boy[1] % int(h): out.append(f'{ad}: {boy} {w}x{h}x{n} kare tutmuyor')
+    return out
+
+@kontrol('gizlilik_destek', 'N60: destek adresi gizlilik sayfasında yok')
+def _():
+    return [] if re.search(r'mailto:|@', oku('gizlilik.html')) else ['gizlilik.html destek e-postası yok']
+
+var('uzaklasma', 'N73-2: savaşta iki parmakla uzaklaşılamıyordu', r'this\.minZoom = uzak')
+var('boru_menu_gizli', 'Dalga borusu açık kule menüsünün düğmelerini örtüyordu', r'Math\.hypot\(gx - mo\.x, gy - mo\.y\) < mr\) s\.c\.setVisible\(!1\)')
+var('fuzyon_kilidi', 'Birleşme sırasında ikinci füzyon/satış oyunu çökertiyordu', r's\.birlesiyor = p\.birlesiyor = !0', r'if \(this\.towers\[e\]\?\.birlesiyor\) return')
+var('brf_zemin_cerceve', 'N93: pencere zemini çerçeveye taşıyordu', r'a\.width \* 0\.112 \* r')
+var('uygulama_siyah_video', 'N69: uygulamada video sessiz / açılışta siyah dışında görüntü', r'setMute\(!uygulamaMi\(\)\)', r'if \(uygulamaMi\(\)\) \{\s*\n\s*\(Ge\(this\), this\.cameras\.main\.setBackgroundColor\("#000000"\)')
+var('destek_dugmesi', 'N60/N62: destek e-postası / geri bildirim', r'function destekAc\(', r'DESTEK_EPOSTA = "[^"]+@')
+
+# ---------------------------------------------------------------- görsel kilidi (birleştirmede eski dosya geri gelirse)
+KILIT = 'araclar/gerileme_kilit.json'
+KILITLI_GORSEL = (
+    ['assets/anim_kh_zafer_%s.webp' % k for k in ('aldric', 'sarya', 'thorgar', 'velmora')]
+    + ['assets/ktx/anim_kh_zafer_%s.ktx2' % k for k in ('aldric', 'sarya', 'thorgar', 'velmora')]
+    + ['assets/anim_boss_ulu_kurt_saldiri.webp', 'assets/kl/anim_boss_ulu_kurt_saldiri.webp', 'assets/ktx/anim_boss_ulu_kurt_saldiri.ktx2', 'assets/ktx/kl/anim_boss_ulu_kurt_saldiri.ktx2', 'assets/efx_muhur_basma.webp']
+    + ['assets/%s.webp' % k for k in ('alindi_muhru', 'dg_k_ana', 'dg_k_ikincil', 'dg_k_pasif', 'dg_k_tehlike', 'ikon_hazine_kucuk', 'ikon_hilal_kizil', 'ikon_ok_sag', 'ikon_ok_sol', 'ikon_soru', 'logo_seffaf', 'muhur_bos', 'nokta_bos', 'nokta_dolu', 'ogretici_iz', 'ui_yazi_alani', 'yetenek_bag_bos', 'yetenek_bag_dolu', 'yetenek_dugum_bos', 'yetenek_dugum_dolu', 'yetenek_dugum_siradaki')])
+KILITLI_ANIM = ['anim_kh_zafer_%s' % k for k in ('aldric', 'sarya', 'thorgar', 'velmora')] + ['anim_boss_ulu_kurt_saldiri']
+
+def md5(p):
+    with open(yol(p), 'rb') as f: return hashlib.md5(f.read()).hexdigest()
+
+def anim_tanimi(ad):
+    m = re.search(r'\{[^{}]*url: "assets/' + ad + r'\.webp",[^{}]*\}', oyun())
+    return re.sub(r'\s+', '', m.group(0)) if m else None
+
+def kilit_durumu():
+    return {'gorsel': {p: md5(p) if os.path.exists(yol(p)) else None for p in KILITLI_GORSEL}, 'anim': {a: anim_tanimi(a) for a in KILITLI_ANIM}}
+
+@kontrol('gorsel_kilidi', 'N128/N129: yenilenen görsel (zafer sayfaları, ulu kurt, Paket 10) eski hâline döndü')
+def _():
+    k = json.loads(oku(KILIT))
+    out = []
+    for p in KILITLI_GORSEL:
+        if p not in k['gorsel']: out.append(f'kilitte yok: {p}')
+        elif k['gorsel'][p] is None:  # yenilemede silinen eski sıkıştırılmış kopya geri gelmemeli
+            if os.path.exists(yol(p)): out.append(f'silinen eski kopya geri gelmiş: {p}')
+        elif not os.path.exists(yol(p)): out.append(f'dosya yok: {p}')
+        elif md5(p) != k['gorsel'][p]: out.append(f'değişmiş: {p} (bilerek yenilendiyse: gerileme.py --kilitle)')
+    return out
+
+@kontrol('anim_tanim_kilidi', 'N128/N129: kare boyu / ayak hizası eski değere dönerse figür sıçrar')
+def _():
+    k = json.loads(oku(KILIT))
+    return [f'{a}: tanım değişmiş ya da yok (bilerek ise --kilitle)' for a in KILITLI_ANIM if not anim_tanimi(a) or anim_tanimi(a) != k['anim'].get(a)]
+
+def statik(sec=None):
+    bulgu = []
+    for ad, kusur, fn in STATIK:
+        if sec and ad not in sec: continue
+        try: r = fn()
+        except Exception as e: r = [f'kontrol çalışmadı: {type(e).__name__}: {e}']
+        bulgu += [(ad, kusur, x) for x in r]
+    return bulgu
+
+# ---------------------------------------------------------------- tarayıcı (tek headless oturum)
+M = "window.__game.scene.getScene('Map')"
+
+def b_acilis(pg, o):
+    return []  # hata paneli / pageerror / eksik doku her adımdan sonra genel olarak toplanır
+
+TAKVIM_AC = 'window.takvimHazir=()=>!0; P().takvim={gun:0,son:""}; s.takvimAc()'
+
+def b_yazi_boyu(pg, o):
+    out = []
+    for ad, js in (('ayarlar', 's.settings()'), ('brifing', 's.stagePanel(ce.find(e=>e.id===5))'), ('takvim', TAKVIM_AC), ('kahraman', 's.heroDetay("aldric")')):
+        o.ac(pg, js)
+        k = pg.evaluate(f"""()=>{{const s={M}, out=[]; const gez=(n)=>{{ if(!n.visible) return; if(n.list) return n.list.forEach(gez); if(n.type==='Text' && n.text.trim() && parseFloat(n.style.fontSize)<39) out.push(n.text.slice(0,30)+' '+n.style.fontSize); }}; (s.modal??[]).forEach(gez); return out.slice(0,4)}}""")
+        out += [f'{ad}: {x}' for x in k]
+    return out
+
+def b_titreme(pg, o):
+    out = []
+    for ad, js in (('ayarlar', 's.settings()'), ('brifing', 's.stagePanel(ce.find(e=>e.id===5))'), ('takvim', TAKVIM_AC)):
+        o.kapat(pg)
+        iz = pg.evaluate(f"""()=>new Promise(bit=>{{const s={M}; {js}; const iz=[]; let n=0; const kare=()=>{{ const k=(s.modal??[]).slice(1).find(x=>x.setScale&&x.active); if(k) iz.push([k.x,k.y,k.scaleX]); if(++n<45) requestAnimationFrame(kare); else bit(iz); }}; requestAnimationFrame(kare); }})""")
+        if len(iz) < 10: out.append(f'{ad}: pencere izlenemedi'); continue
+        for i, adi, esik in ((0, 'x', 0.5), (1, 'y', 0.5), (2, 'ölçek', 0.001)):
+            bolen = abs(iz[-1][2]) or 1 if i == 2 else 1
+            f = [(b[i] - a[i]) / bolen for a, b in zip(iz, iz[1:])]
+            yonler = [d > 0 for d in f if abs(d) > esik]
+            donus = sum(1 for a, b in zip(yonler, yonler[1:]) if a != b)
+            if donus > 0: out.append(f'{ad}: {adi} {donus} kez yön değiştirdi')
+    return out
+
+def b_tween_sizinti(pg, o):
+    # sahnesi kalmamış (silinmiş) nesneyi hâlâ döndüren tween = sızıntı
+    yetim = f"()=>{M}.tweens.getTweens().filter(t=>t.targets?.some(x=>x&&x.type&&!x.scene)).length"
+    out = []
+    for ad, js in (('kahraman', 's.heroDetay("aldric")'), ('takvim', TAKVIM_AC), ('brifing', 's.stagePanel(ce.find(e=>e.id===5))')):
+        o.ac(pg, js); o.kapat(pg); pg.wait_for_timeout(900)
+        n = pg.evaluate(yetim)
+        if n: out.append(f'{ad} kapanınca {n} yetim tween')
+    return out
+
+def b_doku_birakma(pg, o):
+    out = []
+    for js in ('s.heroDetay("aldric")', 's.magaza("hazine")', 's.vakayiname()'):
+        o.ac(pg, js)
+        # yavaş kare taklidi: kapanış başlar, döngü 700 ms uyur; pencere hâlâ duruyorken dokusu silinmiş olmamalı
+        k = pg.evaluate(f"""()=>new Promise(bit=>{{const s={M}, g=window.__game, solan=[...(s.modal??[])]; s.closeModal(); g.loop.sleep(); setTimeout(()=>{{ const out=[]; const gez=(n)=>{{ if(!n.active) return; if(n.list) return n.list.forEach(gez); const k=n.texture&&n.texture.key; if(n.type!=='Text'&&n.type!=='Graphics'&&k!==undefined && (k==='__MISSING'||!n.texture.source?.length)) out.push(n.type); }}; solan.forEach(gez); g.loop.wake(); bit(out.slice(0,3)); }}, 700); }})""")
+        out += [f'{js}: solan pencerenin dokusu erken bırakıldı ({x})' for x in k]
+        pg.wait_for_timeout(900)
+    return out
+
+def b_brifing_tween(pg, o):
+    # listede hedefsiz (durdurulup atılmış) tween varken brifing kapanınca hata çıkmamalı
+    o.ac(pg, 's.stagePanel(ce.find(e=>e.id===5))')
+    pg.evaluate(f"""()=>{{const s={M}, asil=s.tweens.getTweens; s.tweens.getTweens=function(){{return [...asil.call(this),{{targets:null,remove(){{}}}}]}}; s.closeModal(); window.__geri=()=>{{s.tweens.getTweens=asil}};}}""")
+    pg.wait_for_timeout(900)
+    pg.evaluate("()=>window.__geri()")
+    return []
+
+def b_takvim_kart(pg, o):
+    o.ac(pg, TAKVIM_AC)
+    r = pg.evaluate(f"""()=>{{const s={M}, out=[]; const hepsi=[]; const gez=(n)=>{{ if(n.list) return n.list.forEach(gez); hepsi.push(n); }}; (s.modal??[]).forEach(gez);
+      const kart=hepsi.filter(n=>/^takvim_gun_karti/.test(n.texture?.key??'')); const gun=hepsi.filter(n=>n.type==='Text'&&/^(\\d+\\. Gün|Day \\d+)$/.test(n.text));
+      if(kart.length!==7||gun.length!==7) return ['kart '+kart.length+' gün yazısı '+gun.length];
+      kart.forEach((k,i)=>{{const a=k.getBounds(), b=gun[i].getBounds(); if(k.displayWidth<239||k.displayHeight<303) out.push('kart küçük '+Math.round(k.displayWidth)+'x'+Math.round(k.displayHeight));
+        const merkez=(b.centerY-a.y)/a.height, en=b.width/a.width;
+        if(merkez<0.05||merkez>0.24||en>0.62) out.push((i+1)+'. gün yazısı şerit dışında (yükseklik '+merkez.toFixed(2)+', en '+en.toFixed(2)+')'); }});
+      return out.slice(0,4)}}""")
+    return r
+
+def b_muhur_basma(pg, o):
+    o.ac(pg, TAKVIM_AC)
+    pg.wait_for_function("window.__game.textures.exists('efx_muhur_basma')", timeout=30000)
+    var_ = pg.evaluate(f"""()=>new Promise(bit=>{{const s={M}, kap=s.modal[1]; s.takvimAn(kap,0,-30,{{treasure:200}},1,[0,0]); setTimeout(()=>{{ const bul=(n)=>n.texture?.key==='efx_muhur_basma'||(n.list??[]).some(bul); bit(bul(kap)); }},120); }})""")
+    return [] if var_ else ['ödül alınca mühür basma animasyonu oynamadı']
+
+def b_geri_tusu(pg, o):
+    o.ac(pg, 's.settings()'); pg.evaluate("()=>window.geriTusu()"); pg.wait_for_timeout(600)
+    n = pg.evaluate(f"()=>{M}.modal?.length??0")
+    return ['geri tuşu açık pencereyi kapatmadı'] if n else []
+
+def b_eksik_doku(pg, o):
+    for js in ('s.sanSalonu("emanet")', 's.cantaPanel()', 's.magaza("ayricalik")', 's.tacAgaci()', 's.etkinlikler()'):
+        o.ac(pg, js)
+    return []
+
+def b_ogretici_kart(pg, o):
+    # N99: henüz yüklenmemiş dokuyu gösteren öğretici kartı
+    pg.evaluate("()=>{const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Battle',{stageId:5});}")
+    pg.wait_for_function("(()=>{const b=window.__game.scene.getScene('Battle'); return !!(b&&b.stage&&b.stage.buildSpots&&!b.load.isLoading()&&window.__game.scene.isActive('Hud'))})()", timeout=90000)
+    pg.wait_for_timeout(2500)
+    pg.evaluate("()=>{window.__game.scene.getScene('Hud').messageCard('deneme','kule_ejder_2')}")
+    pg.wait_for_timeout(3000)
+    return []
+
+TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
+    ('t_acilis', 'Açılışta hata paneli / eksik doku', b_acilis),
+    ('t_yazi_boyu', 'N105: pencerelerde 39 punto altı yazı', b_yazi_boyu),
+    ('t_titreme', 'N100: pencere açılış titremesi', b_titreme),
+    ('t_tween_sizinti', 'Kapanan pencerede döngülü tween birikmesi', b_tween_sizinti),
+    ('t_doku_birakma', 'Solan pencerenin dokusu erken bırakılıyor', b_doku_birakma),
+    ('t_brifing_tween', 'Brifing kapanırken hedefsiz tween hatası', b_brifing_tween),
+    ('t_takvim_kart', 'Giriş Ödülü kart boyu / gün yazısı şeritte', b_takvim_kart),
+    ('t_muhur_basma', 'Giriş Ödülü mühür basma animasyonu', b_muhur_basma),
+    ('t_geri_tusu', 'Android geri tuşu pencereyi kapatmıyor', b_geri_tusu),
+    ('t_eksik_doku', 'Pencerelerde eksik doku / HATA paneli', b_eksik_doku),
+    ('t_ogretici_kart', 'N99: öğretici kartında siyah kare', b_ogretici_kart),
+]
+
+class Harita:
+    def hazir(self, pg):
+        pg.evaluate("()=>{const g=window.__game; window.basarimKontrol=()=>{}; window.takvimHazir=()=>false; P().rehber={ilk:1,z1:1,z2:1,z3:1,z4:1,z5:1,z6:1,z7:1,z8:1,hz:1,el:1,vaka:1}; j(); g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Map');}")
+        pg.wait_for_function("window.__game.scene.isActive('Map')&&!window.__game.scene.getScene('Map').load.isLoading()", timeout=60000)
+        pg.wait_for_timeout(2500)
+    def kapat(self, pg):
+        pg.evaluate(f"()=>{M}.closeModal()"); pg.wait_for_timeout(400)
+    def ac(self, pg, js):
+        self.kapat(pg)
+        pg.evaluate(f"()=>{{const s={M}; {js}}}")
+        pg.wait_for_function(f"!{M}.load.isLoading()", timeout=60000)
+        pg.wait_for_timeout(900)
+
+def tarayici(sec=None):
+    istenen = [t for t in TARAYICI if not sec or t[0] in sec]
+    if not istenen: return []
+    import http.server, socketserver
+    from playwright.sync_api import sync_playwright
+
+    class Sessiz(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+        def handle(self):
+            try: super().handle()
+            except (ConnectionError, OSError): pass
+    class Sunucu(socketserver.ThreadingMixIn, socketserver.TCPServer):
+        daemon_threads = True
+        def handle_error(self, *a): pass
+    srv = Sunucu(('127.0.0.1', 0), functools.partial(Sessiz, directory=KOK))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    kayit = json.load(open(yol('araclar', 'kalite_kayit.json'), encoding='utf-8'))
+    bulgu = []
+    with sync_playwright() as p:
+        br = p.chromium.launch(channel='chrome', headless=True, args=['--ignore-gpu-blocklist', '--enable-gpu-rasterization'])
+        ctx = br.new_context(viewport={'width': 932, 'height': 430}, device_scale_factor=2, service_workers='block')
+        pg = ctx.new_page(); hata = []
+        pg.on('pageerror', lambda e: hata.append(str(e)[:200]))
+        pg.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('hanedan-kusatmasi-save-v1',%s)}" % json.dumps(json.dumps(kayit)))
+        def topla(ad, kusur):
+            panel = pg.evaluate("()=>(document.body.innerText.match(/HATA #\\d+[^\\n]*/g)||[]).slice(0,2)")
+            eksik = pg.evaluate("()=>(window.__eksikDoku||[]).splice(0).filter(k=>!/^[0-9a-f]{8}-/.test(k)).slice(0,3)")
+            for x in hata[:3]: bulgu.append((ad, kusur, 'sayfa hatası: ' + x))
+            for x in panel: bulgu.append((ad, kusur, 'HATA paneli: ' + x))
+            for x in eksik: bulgu.append((ad, kusur, 'eksik doku: ' + x))
+            hata.clear()
+            return bool(panel)
+        def ac():
+            pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/index.html')
+            pg.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=90000)
+            pg.wait_for_function("window.__game.textures.exists('kule_zemin')&&!window.__game.scene.isActive('Arka')", timeout=150000)
+        o = Harita()
+        try:
+            ac()
+            topla('t_acilis', 'Açılışta hata paneli / eksik doku')
+            o.hazir(pg)
+            for ad, kusur, fn in istenen:
+                try: bulgu += [(ad, kusur, x) for x in fn(pg, o)]
+                except Exception as e: bulgu.append((ad, kusur, 'kontrol çalışmadı: ' + str(e).split('\n')[0][:160]))
+                try:
+                    if topla(ad, kusur): ac(); o.hazir(pg)
+                except Exception as e: bulgu.append((ad, kusur, 'sayfa yanıt vermiyor: ' + str(e)[:120]))
+        except Exception as e:
+            bulgu.append(('t_acilis', 'Oyun açılmıyor', str(e).split('\n')[0][:200] + ' | ' + ' ; '.join(hata[:2])))
+        br.close()
+    srv.shutdown()
+    return bulgu
+
+def calistir(yalniz_statik=False, sec=None):
+    bulgu = statik(sec)
+    if not yalniz_statik: bulgu += tarayici(sec)
+    return bulgu
+
+if __name__ == '__main__':
+    try: sys.stdout.reconfigure(encoding='utf-8')
+    except Exception: pass
+    a = sys.argv[1:]
+    if '--kilitle' in a:
+        with open(yol(KILIT), 'w', encoding='utf-8') as f: json.dump(kilit_durumu(), f, indent=1)
+        print('kilit yazıldı:', KILIT); sys.exit(0)
+    sec = a[a.index('--sec') + 1].split(',') if '--sec' in a else None
+    bulgu = calistir('--statik' in a, sec)
+    for ad, kusur, x in bulgu: print(f'KIRMIZI {ad}: {kusur} -> {x}')
+    n = len([1 for k in STATIK if not sec or k[0] in sec]) + (0 if '--statik' in a else len([1 for k in TARAYICI if not sec or k[0] in sec]))
+    print(f'gerileme: {len(bulgu)} bulgu / {n} kontrol')
+    sys.exit(1 if bulgu else 0)
