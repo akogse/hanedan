@@ -27,3 +27,4 @@
 21.12 20:29 | ALDIM N142(7,8): kozmetik kolunda N143 ardindan
 21.12 20:41 | ALDIM N144: ayri kolda basladi
 21.12 20:47 | ALDIM N145: 17 vaka tam tekrar basladi (4 oyuncu gozu + 2 malzeme gozu, yeni oturumlar)
+21.12 20:48 | Gece dongusu: KTX2 baglandi (denetim suruyor), tur3 harita kolu bitti, kalibrasyon tam tekrar ve N144 suruyor
