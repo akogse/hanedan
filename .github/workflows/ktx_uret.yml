@@ -41,7 +41,7 @@ jobs:
       - name: "Çıktıyı geçmişsiz ktx-cikti dalına yaz (çalışan hesap git fetch ile alır; iş bitince dal silinir)"
         run: |
           set -euo pipefail
-          DAL=ktx-cikti-n140; if [ "${{ inputs.secim }}" = tekil ]; then DAL=ktx-tekil-cikti; fi
+          DAL=ktx-cikti-n146; if [ "${{ inputs.secim }}" = tekil ]; then DAL=ktx-tekil-cikti; fi
           if [ -n "${{ inputs.parca }}" ]; then DAL="$DAL-p${{ inputs.parca }}"; fi
           cd cikti
           git init -q -b "$DAL"
