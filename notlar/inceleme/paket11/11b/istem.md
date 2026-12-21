@@ -1,4 +1,4 @@
-# PAKET 11b — ChatGPT istemleri (11 istek: önce A ve B, sonra 1-9; 42 hücre/parça)
+# PAKET 11b — ChatGPT istemleri (12 istek: önce A, B, C, sonra 1-9; 43 hücre/parça)
 
 Kapsam: A1 tablolarına bağlı olanlar (büyük plakalar, malzemeye göre çerçeveler, rödaj maskeleri, harita düğüm sancakları) + 11a'da verilmeyen ve karar kesin olanlar (Kızıl Ay kışla/fırtına 2-3/ayaz yeniden üretimleri, menzil halkası, karşı saldırı kartı, rozet/ikon seti). 11a'da VERİLENLER (tekrar istenmez): kule_firtina_1_kizilay, amb_altin_huzme, amb_kul, amb_mum_isigi, amb_toz, panel_golge.
 Referans kırpıkları: `ref/` (bu klasör). Her istekte hangi ref dosyalarının sohbete EKLENECEĞİ yazılı.
@@ -12,15 +12,15 @@ Gri maske/gölge istekleri (i3) için ortak not DEĞİŞİR: zemin saf beyaz #FF
 ChatGPT en çok 1536x1024 / 1024x1536 / 1024x1024 verir. Aşağıdaki "son ölçü" oyuna girecek boyuttur; ChatGPT çıktısı hücre başına 512 px civarıdır, inceleyen keser, ölçekler, renk eşler. Hücre tarifinde ölçü yazmak ChatGPT'ye gerekmez; oran yeter.
 
 ---
-## SIRA: ÖNCE İSTEK A ve B (N167-2: 11a ambiyanslarının yeniden üretimi), sonra 1-9
+## SIRA: ÖNCE İSTEK A, B (N167-2: 11a ambiyanslarının yeniden üretimi) ve C (N169: açık zemin için koyu ambiyans), sonra 1-9
 
 Dayanak: `../../p11a_yeniden.md` (ölçüm: `araclar/p11a_gorunurluk.py`, 932x430@3, ADD): kül kaplaması %0,46, toz %0,14; koyu zeminde nokta okunuyor ama telefonda kül 15-20, toz 5-8 nokta seçiliyor (seyrek). ADD'de alfa 1'in üstü yok, ölçek büyütmek parçacığı seyreltir: ÇARE yoğunluk ve çekirdek boyudur, ölçek değil.
-Ortak kurallar (ikisi için): 1920x1080, SAF SİYAH zemin (ADD ile kullanılacak; zeminde vinyet/sis/degrade YOK), döngü: ilk ve son kare birbirinin aynısı (dikişsiz, fark 0), yazı yok, kamera sabit. 11a'da hangi araç/yöntemle üretildiyse AYNISI kullanılır (ChatGPT sprite ızgarası ya da kullanıcının video aracı).
+Ortak kurallar (ikisi için): 1920x1080, SAF SİYAH zemin (ADD ile kullanılacak; zeminde vinyet/sis/degrade YOK), döngü: ilk ve son kare birbirinin aynısı (dikişsiz, fark 0), yazı yok, kamera sabit. KARAR (inceleyen N169): ChatGPT video üretiyor; A, B ve C ChatGPT'ye VİDEO olarak istenir (araç belirsizliği kalktı).
 
 ## İSTEK A — amb_kul (yenisi; yenilgi ekranı)
 Ekle: 11a'da verilen şimdiki amb_kul (karşılaştırma için, "çok seyrek ve küçük").
 Istem: "Siyah zeminde, kamera sabit, kusursuz döngülü (ilk kare = son kare) yükselen kül ve kor zerreleri animasyonu, 1920x1080. Önceki sürümden yaklaşık 4 KAT daha fazla parçacık; her parçacığın çekirdeği 4-6 piksel çapında YUMUŞAK parlak bir nokta (sert kenar yok, çekirdek tepe parlaklığı en az 200/255, çoğu 120 üstü), yavaş yükselen kor kırmızısı-turuncu ve gri-beyaz kül karışık, kimi büyük ve parlak, kimi küçük; hafif yana salınım, farklı hızlar. Ekranın %1,5-2'sini parçacıklar kaplasın (kalabalık değil, ama ekranın her yerinde birkaç düzine nokta görünsün). Zemin tamamen siyah kalsın, sis/duman/ışık huzmesi YOK."
-Kabul (ölçüm): ADD kaplama %1,5-2 (hedef), tepe ≥200/255, ilk-son kare farkı 0; koyu zeminde (35) parçacık kontrastı ≥0,7; telefon kırpığında ≥50 nokta seçilir. Açık zemin notu: ADD açık zeminde fiziksel olarak görünmez (kontrast 0,14), bu yüzden çekirdekler olabildiğince parlak ve çok; parşömen ekranlarında ambiyans kapalı kalır, açık zeminde okunma istenirse kodda zemin altına MUL koyu halka gerekir (belirsiz bölümü 10).
+Kabul (ölçüm): ADD kaplama %1,5-2 (hedef), tepe ≥200/255, ilk-son kare farkı 0; koyu zeminde (35) parçacık kontrastı ≥0,7; telefon kırpığında ≥50 nokta seçilir. Açık zemin notu: ADD açık zeminde fiziksel olarak görünmez (kontrast 0,14), bu yüzden çekirdekler olabildiğince parlak ve çok; parşömen ekranlarında ambiyans kapalı kalır, açık zeminde okunma için İSTEK C (koyu, normal karışım) ayrıca istenir.
 | dosya | ölçü | karışım |
 |---|---|---|
 | `amb_kul.mp4` (+ 11a'daki adıyla aynı sprite/webp'e inceleyen çevirir) | 1920x1080, siyah zemin | ADD |
@@ -34,6 +34,17 @@ Kabul: ADD kaplama %0,6-1, tepe ≥200/255, ilk-son kare farkı 0; telefon kırp
 | `amb_toz.mp4` | 1920x1080, siyah zemin | ADD |
 
 Kesim sonrası: `python -E -P araclar/p11a_gorunurluk.py` yeniden çalışır; kaplama ve kontrast hedefin altındaysa yalnız o parça yeniden istenir.
+
+
+## İSTEK C — amb_koyu_toz_kul (açık krem-parşömen zemin için; TEK video: koyu toz + koyu kül BİRLİKTE)
+KARAR (inceleyen N169): ADD açık zeminde görünmediği için parşömen/açık zemin ekranlarında (brifing masa üstü, vakayiname, ayarlar vb.) NORMAL alfa karışımlı KOYU parçacıklı ambiyans kullanılır; A/B koyu ekranlarda kalır.
+Ekle: ref/ref_ekran_brifing.jpg (parşömen zemin örneği), şimdiki amb_toz (hareket örneği).
+Istem: "Saf BEYAZ zeminde, kamera sabit, kusursuz döngülü (ilk kare = son kare) 1920x1080 video: açık krem parşömen üzerinde süzülen KOYU zerreler. İki tür birlikte: (1) koyu kahve-siyah ince kül/is parçacıkları, hafif düşen ve yana savrulan; (2) sıcak koyu kahve-kehribar toz zerreleri, çok yavaş yükselen. Her parçacık 4-6 piksel yumuşak çekirdek, ortası koyu (parlaklık 60/255'in altı), kenarı yumuşak; farklı boy ve derinlik, yaklaşık A/B kadar sık. Ekranın %1-1,5'ini kaplasın. Zemin saf beyaz (#FFFFFF) kalsın, sis/degrade/gölge/desen YOK; parçacıklar dışında hiçbir şey çizilmesin."
+Inceleyen dönüşümü: alfa = 1 − parlaklık (beyaz = saydam, koyu = opak), renk koyu kahveye sabitlenir, NORMAL alfa karışımıyla oynatılır.
+Kabul (ölçüm, `araclar/p11a_gorunurluk.py` normal-karışım kipi ya da eşdeğer): krem-parşömen zemin (170-200 parlaklık) üstünde parçacık kontrastı ≥ 0,35 (koyu parçacık / zemin), kaplama %1-1,5, tepe alfa ≥ 0,8, ilk-son kare farkı 0; telefon kırpığında (932x430@3) ≥ 30 nokta seçilir; koyu zeminde (35) kullanılmaz (koyu ekranlar A/B).
+| dosya | ölçü | karışım |
+|---|---|---|
+| `amb_koyu_toz_kul.mp4` (inceleyen alfa'lı webp'e çevirir) | 1920x1080, beyaz zemin → alfa | NORMAL (alfa) |
 
 ---
 ## İSTEK 1 — Plaka şeritleri (3 şerit, dikey 1024x1536; HEPSİ yatay 3 parçalı: sol uç süslü / orta düz tekrar edilebilir / sağ uç süslü)

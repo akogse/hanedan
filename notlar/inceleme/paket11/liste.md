@@ -1,6 +1,6 @@
 # PAKET 11 — ANA LİSTE (yayına kadar gereken HER görsel; tek liste, teslim parça parça)
 
-**Toplam ChatGPT isteği: 31** (11a 6 VERİLDİ + 11b 11 + 11c 4 + 11d 7 + 11e 3; 11b'nin ilk ikisi amb_kul ve amb_toz yeniden üretimi, N167-2) → yeni üretilecek 25; +2 isteğe bağlı (Kızıl Ay gözcü/balista). ~100 parça/hücre. Paket 10 (`../paket10/liste.md`; düğmeler dg_k_*, oklar, boss/düşman animasyonları, zafer animasyonları, logo) ayrı ve bu listeye GİRMEZ (tekrar yok). Animasyon: ChatGPT video üretmez; ambiyanslar 3 kareli sprite + kodda tween/ADD ile (kare üretimi ızgaradan), video gereken yerler "belirsiz" bölümünde.
+**Toplam ChatGPT isteği: 32** (11a 6 VERİLDİ + 11b 12 + 11c 4 + 11d 7 + 11e 3; 11b'nin ilk üçü: amb_kul, amb_toz yeniden (N167-2) ve açık zemin için koyu amb_koyu_toz_kul (N169)) → yeni üretilecek 26; +2 isteğe bağlı (Kızıl Ay gözcü/balista). ~100 parça/hücre. Paket 10 (`../paket10/liste.md`; düğmeler dg_k_*, oklar, boss/düşman animasyonları, zafer animasyonları, logo) ayrı ve bu listeye GİRMEZ (tekrar yok). Animasyon: ChatGPT video üretiyor (N169); 11b ambiyansları video, 11c ambiyansları sprite ya da video olarak yeniden değerlendirilir.
 Kaynaklar: ANAYASA §1 A2, §14b; GOREVLER N151/N154/N155/N156/N158/N161/N162/N163; derinlik_gorsel_istegi.md, derinlik_envanteri.md, sanat_envanteri.md, buyuk_plaka_istegi.md, onay_bekleyen.md "Görsel istekleri", kalite_envanteri.md, malzemeler.json, susleme_seviyeleri.json, yazi_rolleri.json, kizilay_yeniden.md (k156).
 
 ## Öncelik yöntemi
@@ -10,7 +10,7 @@ Puan = GÖRÜNME (1-5) x KUSUR AĞIRLIĞI (1-5). Görünme: her oyuncu her oturu
 | parça | içerik | istek | karar kesin | durum |
 |---|---|---|---|---|
 | 11a | kule_firtina_1_kizilay, amb_altin_huzme, amb_kul, amb_mum_isigi, amb_toz, panel_golge | 6 | evet | **VERİLDİ (N163)**; amb_kul ve amb_toz çok seyrek çıktı → 11b A/B ile yeniden |
-| 11b | ÖNCE amb_kul + amb_toz yeniden (yoğunluk x4), sonra plakalar, malzeme çerçeveleri, rödaj/gölge/vinyet, düğüm sancakları, karşı kart, rozet/ikon, Kızıl Ay kışla/fırtına2-3/ayaz, menzil | 9 | evet | **HAZIR** → `11b/istem.md` |
+| 11b | ÖNCE amb_kul + amb_toz yeniden (yoğunluk x4) + amb_koyu_toz_kul (açık zemin), sonra plakalar, malzeme çerçeveleri, rödaj/gölge/vinyet, düğüm sancakları, karşı kart, rozet/ikon, Kızıl Ay kışla/fırtına2-3/ayaz, menzil | 9 | evet | **HAZIR** → `11b/istem.md` |
 | 11c | malzeme zeminleri (döşenebilir), ambiyans kareleri | 4 | kısmen (ölçü A3 sonrası) | bekliyor |
 | 11d | vakayiname gravürleri, çağ sonu, ferman mühürleri/vitrin, kitap masası | 7 | kısmen (N140 soruları) | bekliyor |
 | 11e | mağaza ekran görüntüsü arka planları, simge | 3 | hayır (A3 kilidi sonrası) | bekliyor |
@@ -68,10 +68,10 @@ Karışım: N normal, ADD ekleyici, MUL çarpan. "Mevcut" = assets'ten yeniden k
 - Başka görsel için yeniden kullanım: kullanılan mevcut varlıklar "Mevcut" sütununda.
 
 ## Belirsiz / ek bilgi gereken
-10. Kül/toz açık zeminde okunma isteği (N167-2): ADD açık zeminde görünmez (ölçüm kontrast 0,14); yoğunluk x4 yalnız koyu zeminde işe yarar. Açık zemin gerçekten istenirse ayrı normal-karışımlı koyu parçacık sürümü gerekir (ek istek); şimdilik parşömen ekranlarında ambiyans kapalı.
+10. KARAR (inceleyen N169) — kapandı: kül/toz açık zeminde ADD ile görünmez (kontrast 0,14); parşömen/açık zemin ekranları için ayrı NORMAL karışımlı koyu toz+kül videosu, 11b İSTEK C (kabul: açık zeminde kontrast ≥0,35, kaplama %1-1,5, ilk-son kare farkı 0). A/B koyu ekranlarda kalır.
 1. 11b'nin 9 isteği tek günlük kotaya sığar mı: ChatGPT günlük görsel sınırı kullanıcı planına bağlı, bilinmiyor. Gerekirse 11b iki güne: (gün 1) i1-i4+i6, (gün 2) i5, i7-i9. Sorulur: günlük kaç üretim?
 2. Takvim 7. gün kartı, rozet_gunluk, başlangıç paketi afişi şeridi (1200x210), kemerli kart ışığı (kh_kart_isik), duraklat Yeniden Başla/Al pasif yüzü: önceki listelerde var ama bu pakette istek yok. Öneri: 11c'ye ek istek (2x2 kart ailesi), karar: kullanıcı ve ekran gruplarından sonra.
-3. Zafer animasyonları ve kuş sürüsü kare üretimi, Kızıl Ay isabet videosu: ChatGPT video üretmez; hareketler mevcut karelerle ve 3 karelik sprite ile; temizlik inceleyende (araç).
+3. KARAR (inceleyen N169): ChatGPT video üretiyor; ambiyanslar (#23, #24 kuş sürüsü/sancak dalgası) 3 karelik sprite yerine VİDEO istenebilir, Kızıl Ay isabet videosu ve zafer animasyonları yeniden üretilebilir. 11c'de ambiyans istekleri video olarak yeniden değerlendirilecek; temizlik/alfa dönüşümü inceleyende.
 4. Gravür sayısı 8/10 (N140 soru 4), çağ sonu 8/2 (soru 5), ferman ödülü/ad karışıklığı (soru 6-8): 11d kullanıcı yanıtına bağlı.
 5. Uygulama simgesi: şimdiki (taç+iskelet el, kızıl bulut) son hâl mi? Karar bekliyor.
 6. Mağaza arka planı: A3 kilidi sonrası, ekran görüntüleri çekildikten sonra; Apple 6,7" 2796x1290 (yatay) + iPad 4:3 + Play 1920x1080 hangi set zorunlu — mağaza metin klasöründen doğrulanacak.
