@@ -4,6 +4,8 @@ k = os.path.dirname(os.path.abspath(__file__))
 kok = os.path.dirname(k)
 sablon = open(os.path.join(k, 'sablon.html'), encoding='utf-8').read()
 oyun = open(os.path.join(k, 'oyun.js'), encoding='utf-8').read()
+# isimsiz analitik ayrı dosyada; oyundan önce gelir
+oyun = open(os.path.join(k, 'analitik.js'), encoding='utf-8').read() + '\n' + oyun
 assert '</script' not in oyun.lower()
 # N87: kodla çizilen yedek kutu yok; bu görseller eksikse derleme durur
 eksik = [g for g in ('panel_kucuk', 'konusma_kutusu') if not os.path.exists(os.path.join(kok, 'assets', g + '.webp'))]

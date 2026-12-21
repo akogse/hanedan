@@ -28499,4 +28499,5 @@ var Cs = new Phaser.Game({
 });
 Oa(Cs);
 window.__game = Cs;
+Analitik.bagla(Cs);
 Ks(() => !Cs.scene.isActive("Battle"));
