@@ -8,6 +8,7 @@ Statik kontrollerin çoğu düzeltmenin kod imzasını arar: düzeltme kaybolurs
 | kontrol | kusur | nasıl yakalar |
 |---|---|---|
 | `t_magaza_demo` | N148-3: mağaza paketinde demo etiketi / örnek fiyat | tarayıcı: dagitim ve Capacitor taklidiyle mağaza pencereleri |
+| `arayuz_mandal` | N134: bileşen dışı serbest yazı (Plaka/Kurdele/Dugme/Kutu dışında add.text) | `kaynak/arayuz.js` dışındaki add.text sayısı `ARAYUZ_TAVAN`dan farklıysa (hedef 0) |
 | `dagitim_isareti` | N148-3: paket dağıtım diye işaretlenmiyor | `www_hazirla.js` statik |
 | `ucan_saldiri_yok` | N148-4: uçan düşmanın hiç oynamayan saldırı animasyonu kayıtlı | tanım statik |
 | `duz_yuz` | N119/N148: düğme/sekme yüzü düz boya | `duz_yuz.py`: yüz şeridinde ton aralığı en az 60; eski vaka parçası hâlâ yakalanmalı |
