@@ -4306,6 +4306,7 @@ function okunurStil(st) {
 // çağrıları buradan geçer; rol yazı renginden çıkar: altin (kabartma), murekkep (parşömen), govde (krem), renkli (bilgi rengi).
 const ROL_SAYIM = {};
 function rolBul(renk) {
+  if (typeof renk === "string" && renk.length === 4) renk = renk.replace(/[0-9a-f]/gi, "$&$&"); // "#fff" de role oturur
   let m = typeof renk === "string" && renk.match(/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
   if (!m) return null;
   let [r, g, b] = m.slice(1).map((x) => parseInt(x, 16) / 255),
@@ -4351,12 +4352,20 @@ function Bs() {
     t = e.text,
     P_ = Phaser.GameObjects.Text.prototype,
     fz = P_.setFontSize;
-  for (let ad of ["setColor", "setStroke", "setShadow"]) YAZI_ASIL[ad] = P_[ad];
+  for (let ad of ["setColor", "setStroke", "setShadow", "setFill"]) YAZI_ASIL[ad] = P_[ad];
   P_.setFontSize = function (px) {
     return fz.call(this, okunur(px) + "px");
   };
   P_.setColor = function (renk) {
-    return this.__rol ? yaziRol(this, renk) : YAZI_ASIL.setColor.call(this, renk);
+    this.__ozelDolgu = !1;
+    if (this.__rol && rolBul(renk)) return yaziRol(this, renk);
+    if (this.__rol) ((this.__rol = null), this.clearTint()); // tanınmayan renk (rgba vb.) yutulmasın
+    return YAZI_ASIL.setColor.call(this, renk);
+  };
+  // çağıran kendi gradyanını kuruyorsa rol tonlaması üstüne binmez (iki kat tonlama yazıyı koyultuyordu)
+  P_.setFill = function (dolgu) {
+    if (this.__rol && dolgu && typeof dolgu !== "string") ((this.__ozelDolgu = !0), this.clearTint()); // rolü kalır, rengi çağıranındır
+    return YAZI_ASIL.setFill.call(this, dolgu);
   };
   P_.setStroke = function (renk, kalin) {
     if (!this.__rol) return YAZI_ASIL.setStroke.call(this, renk, kalin);
@@ -7439,7 +7448,7 @@ function cumleMi(v) {
     // kesilmesin diye üst ve altta küçük pay
     this.letterSpacing = 0;
     // N117: salt sayı yazısı altın rakam görselinden çizilir; üstüne rol tonlaması binerse koyulaşır
-    if (this.__rol === "altin") {
+    if (this.__rol === "altin" && !this.__ozelDolgu) {
       let sayi = this.context && !this.context._cumle && rakamVar(Array.isArray(this._text) ? this._text.join("") : String(this._text));
       if (sayi && this.tintTopLeft === 0xfff2bf) (this.clearTint(), (this.style.color = "#e9b552"), (this.__tonsuz = !0)); // ₺ gibi işaretler de rakamlar gibi altın
       else if (!sayi && this.__tonsuz) ((this.style.color = "#ffffff"), this.setTint(0xfff2bf, 0xfff2bf, 0xc08c34, 0xc08c34), (this.__tonsuz = !1));
