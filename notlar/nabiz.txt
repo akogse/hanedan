@@ -1,2 +1,3 @@
 17:14 komuta
 21.12 17:17 | ALDIM N130-N134; N130-B yuvalar.json + gecit kurali calisiyor, 89 yuva bulgusu ayiklaniyor
+21.12 17:22 | ALDIM N135 (sirada, yol haritasi 3. adim). N130-A bitti (95 kontrol), N130-B: 4 gercek yuva kusuru duzeltildi, gecit kosuyor
