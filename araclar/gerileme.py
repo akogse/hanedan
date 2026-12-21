@@ -188,7 +188,7 @@ var('siyah_acilis', 'N69: uygulamada açılış zemini siyah', r"isNativePlatfor
 # ---------------------------------------------------------------- N138: karanlık desen yasakları (destan_tasarimi.md §12)
 def _satis_metni():
     """oyun.js'deki mağaza/reklam/sezon metinleri + sezon mantığı."""
-    return '\n'.join(l for l in oyun().split('\n') if re.match(r'\s*"(mg|reklam|sezon|ferman|uyelik|teklif)\.', l)) + '\n' + oku('kaynak/ekonomi_sezon.js')
+    return '\n'.join(l for l in oyun().split('\n') if re.match(r'\s*"(mg|reklam|sezon|sancak|ferman|uyelik|teklif)\.', l)) + '\n' + oku('kaynak/ekonomi_sezon.js')
 
 @kontrol('kd_son_sans', '§12: "son şans" baskısı')
 def _():
@@ -212,6 +212,16 @@ yok('kd_sahte_sayim', '§12: sahte geri sayım (mağaza penceresinde kendi kendi
 def _():
     r = subprocess.run(['node', '--test', yol('araclar', 'ekonomi_testi.js')], capture_output=True, text=True, encoding='utf-8', errors='replace')
     return [] if r.returncode == 0 else ['node --test araclar/ekonomi_testi.js kırmızı']
+
+@kontrol('yazilmis_rakip', 'N140: oyuncu geçmişinden ad alan/direnç kazanan düşman (patent riski) geri gelmesin')
+def _():
+    r = subprocess.run(['node', '--test', yol('araclar', 'rakip_test.js')], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return [] if r.returncode == 0 else ['node --test araclar/rakip_test.js kırmızı']
+
+@kontrol('kd_sezon_adi', 'N140-8: sezon kartının adı Sefer Sancağı; "Ferman" kural moduna ait')
+def _():
+    m = re.search(r'(?i)sefer fermanı|campaign decree|URUNLER\.ferman|"ferman_s', oku('kaynak/ekonomi_sezon.js') + oyun() + oku('magaza/metinler.md'))
+    return [f'eski sezon adı: {m.group(0)}'] if m else []
 
 @kontrol('kd_sezon_kapali', 'N138: sezon/üyelik oyuncuya kapalı')
 def _():

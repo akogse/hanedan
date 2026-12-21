@@ -72,6 +72,10 @@ Görüntüler "sonra" hâlidir (932x430 TR). "Önce" için 17 Ara akşamındaki 
 - Kullanıcı kararı: günlük/haftalık/akında kahraman güçleri kapalıyken ganimetin kule hızı ve asker canı açık kalıyor. Varsayılan: böyle kalıyor.
 
 ## Görsel istekleri
+- Vakayiname boss gravürleri (N140-4), 10 adet, mürekkep çizimi, saydam zemin: Goblin Şefi (`goblinChief`), Ulu Kurt (`alphaWolf`), Haydut Yüzbaşı (`banditCaptain`),
+  Garrik (`garrik`), Iskar (`iskar`), Kemik Kral (`kemikKral`), Kızıl Haberci (`kizilHaberci`), Varhol Komutanı (`varholKomutani`), Buz Trolü Reisi (`buzTroluReisi`),
+  Kemik Dev Atası (`kemikDevAta`).
+- Vakayiname çağ sonu illüstrasyonları (N140-5): 8 adet (her 4 bölümlük perdeye bir tane).
 - Savaş haritası tabloları (görsel denetim bulguları 24, 25): 932×430 gibi geniş ekranda görüş tablodan geniş kalıyor (2796 birim görüş, 2304 birim tablo; her yanda ~246 birim). Bu şerit tablonun aynalanmış kopyasıyla dolduruluyor; simetrik ağaç, ev, kemik, meşale çiftleri görünüyor. Gereken: aynı tabloların iki yana çizilerek genişletilmiş hâli (her yanda en az %12, toplam en boy ≈ 2800×1536 oranı); mevcut orta alan piksel piksel aynı kalmalı. Kodla yalnız karartmadaki dikiş şeritleri giderildi.
 - Ses anahtarının dolgusu (`kh_anahtar_yatak` için): açık ve kapalı iki iç dolgu (cam/mine dokulu). Şu an kodla çizilen düz yeşil/kömür kutu (ayarlar, duraklat; bulgu 34).
 - Takvim 7. gün kartı (`takvim_gun_karti_yedinci`): taç şeridin üstüne biniyor, "7. Gün" yazısı öteki günlerle aynı hizaya gelemiyor (bulgu 52).
@@ -81,6 +85,8 @@ Görüntüler "sonra" hâlidir (932x430 TR). "Önce" için 17 Ara akşamındaki 
 Analitik olayları cihazda tutuluyor; harici testçilerin sayaçları bize ulaşmaz. Seçenekler (ayrıntı `kapali_test.md`): destek e-postasına kısa özet eklemek, ya da var olan Sentry'ye kimliksiz özet göndermek (gizlilik etiketi ve metni önce değişmeli).
 
 ## KOL D — vakayiname / destan (21 Ara)
+KARARLANDI (N140): 1-8 ve 12 uygulandı; 10-11 kararı GOREVLER N140'ta; 9 kullanıcı cevabı bekliyor. Aşağısı soruların ilk hâli.
+
 1. **Patent (öncelikli, hukukçu).** US10926179B2 (Nemesis), bitiş 2036. 1. istem geniş görünüyor. Oyunda ZATEN iki yakın mekanik var: "ezeli düşman" (kaçan düşman ad alıp döner) ve boss "kin" direnci. Seçenek: (a) yayından önce üçü birlikte hukukçuya sorulsun (öneri); (b) görüş gelene kadar ezeli düşman kapatılsın; (c) olduğu gibi kalsın.
 2. **İki "Vakayiname".** Oyunda 32 hikâye sayfalı Vakayiname ekranı zaten var; yeni tasarım oyuncunun savaş kayıtları. Seçenek: (a) aynı kitapta hikâye sayfasının altına savaş kaydı (öneri); (b) ayrı sekme; (c) yenisi eskisinin yerine.
 3. **Eski oyuncunun boş kitabı.** Geçilmiş bölümlere geriye dönük sayfa yazılsın mı? Ayrıntılar (kıl payı vb.) bilinmiyor. Şu an: yazılmıyor.

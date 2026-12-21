@@ -1,4 +1,4 @@
-// N138 / destan_tasarimi.md §11-12: Sefer Fermanı, Hanedan Üyeliği, Başlangıç Paketi MANTIĞI.
+// N138 / destan_tasarimi.md §11-12: Sefer Sancağı (sezon kartı), Hanedan Üyeliği, Başlangıç Paketi MANTIĞI.
 // OYUNCUYA KAPALI: derle.py bu dosyayı oyuna KOYMAZ; arayüz, satın alma ve mağaza kaydı yoktur. Ürün kimlikleri TASLAKTIR.
 // İşlevler oyun kaydını parametre alır ve yalnız yeni alanlara yazar (sezon, uyelik, teklif); kayıt biçimi bozulmaz
 // (kayitOnar tanımadığı alanı korur). Ödül olarak elmas/hazine eklenir: mevcut iki birim, yeni para birimi yok.
@@ -14,8 +14,9 @@ var EkonomiSezon = (() => {
 
   const urun = (ad, tur, usd) => ({ ios: "com.dynastysiege." + ad, android: "com.dynastysiege." + ad, tur, taslakUsd: usd, taslak: !0 });
   // Sezon başına bir kalıcı (tüketilmeyen) ürün: "satın alımları geri yükle" ile geri gelir.
+  // ("Fermanlar" adı kural moduna aittir; sezon kartı "Sefer Sancağı / Campaign Banner")
   const URUNLER = {
-    ferman: (sezon) => urun("ferman_s" + String(sezon).padStart(2, "0"), "tek_seferlik", 4.99),
+    sancak: (sezon) => urun("sefer_sancagi_s" + String(sezon).padStart(2, "0"), "tek_seferlik", 4.99),
     uyelik: urun("uyelik_aylik", "abonelik", 4.99),
     // başlangıç paketi oyunda zaten var: aynı kimlik
     baslangic: urun("baslangic", "tek_seferlik", 2.99),
@@ -137,14 +138,14 @@ var EkonomiSezon = (() => {
   }
 
   // "Satın alımları geri yükle": mağazanın sahip olunan ürün kimlikleri verilir. Tekrar çağrılması zararsızdır.
-  // Başlangıç paketi mevcut Odeme/magazaTeslim yolundan döner; burada yalnız ferman ve üyelik.
+  // Başlangıç paketi mevcut Odeme/magazaTeslim yolundan döner; burada yalnız Sefer Sancağı ve üyelik.
   function geriYukle(kayit, gun, sahip) {
     sezonGuncelle(kayit, gun);
     const s = new Set(sahip),
-      ferman = s.has(URUNLER.ferman(kayit.sezon.no).ios);
-    if (ferman) kayit.sezon.altin = !0;
+      sancak = s.has(URUNLER.sancak(kayit.sezon.no).ios);
+    if (sancak) kayit.sezon.altin = !0;
     uyelikGuncelle(kayit, s.has(URUNLER.uyelik.ios));
-    return { ferman, uyelik: kayit.uyelik.aktif };
+    return { sancak, uyelik: kayit.uyelik.aktif };
   }
 
   return { ACIK, SEZON_GUN, KADEME, KADEME_PUAN, URUNLER, odulTablosu, sezonNo, kademe, kalanGun, bekleyen, odulAl, sezonGuncelle, savasPuani, altinYolAc, uyelikGuncelle, ayricaliklar, uyelikGunlukAl, baslangicTeklifi, geriYukle };

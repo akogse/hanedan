@@ -101,6 +101,42 @@ test("kitap: sıralı sayfalar, bölge tamamlanınca çağ sonu; kapalı", () =>
   assert.equal(V.ACIK, false);
 });
 
+test("eski oyuncu: yalnız bilinenle kısa sayfa, ayrıntı uydurulmaz, tekrar çağrı bozmaz", () => {
+  let k = { bestStars: { 1: 3, 2: 1, 99: 3, 199: 3, 5: 0 } };
+  assert.equal(V.geriDoldur(k), 2);
+  assert.equal(V.geriDoldur(k), 0);
+  assert.deepEqual(Object.keys(k.kronik.sayfalar), ["1", "2"]);
+  let m = V.savasKaydi(k, 1, "tr", cevir, "Sınır Karakolu");
+  assert.equal(m.baslik, "Eski Kayıtlardan");
+  assert.deepEqual(m.satirlar, ["Sınır Karakolu zaferi kayıtlarda duruyor. Yıldız: 3."]);
+  assert.equal(m.gravur, null);
+  assert.equal(V.savasKaydi(k, 2, "en", cevir, "X").baslik, "From the Old Records");
+  assert.equal(V.savasKaydi(k, 5, "tr", cevir, "X"), null);
+  assert.deepEqual([k.kronik.boss, k.kronik.kahraman], [[], []]);
+});
+
+test("eski kayıt sayfası: aynı ya da iyi sonuç gerçek kayda çevirir, kötüsü dokunmaz", () => {
+  let k = { bestStars: { 1: 2 } };
+  V.geriDoldur(k);
+  assert.equal(V.kaydet(k, veri({ yildiz: 1, ilkZafer: false })), null);
+  assert.ok(k.kronik.sayfalar[1].eskiKayit);
+  let r = V.kaydet(k, veri({ yildiz: 2, ilkZafer: false }));
+  assert.ok(!r.yeniden && !r.sayfa.eskiKayit && r.sayfa.kayitlar.length);
+  assert.deepEqual(r.sayfa.eski, []);
+});
+
+test("kitap açılmadan tekrar oynanan bölümün eski mührü kaybolmaz", () => {
+  let b = { stage: { waves: [] }, heroId: "sarya", castleHp: 20, castleMax: 20 };
+  let k = {};
+  assert.equal(V.zafer(k, b, { stageId: 3, stars: 1 }, 3), null);
+  assert.equal(k.kronik.sayfalar[3].muhur, 3);
+  assert.ok(k.kronik.sayfalar[3].eskiKayit);
+});
+
+test("boss gravürü: 7 boss + 3 şampiyon = 10", () => {
+  assert.equal(V.BOSSLAR.length, 10);
+});
+
 test("zafer: sahneden veri toplar; günlük ve sonsuz yazılmaz; hata yutulur", () => {
   let b = { stage: { bossName: "alphaWolf", waves: [{ groups: [{ enemy: "alphaWolf", boss: "kacar" }] }] }, heroId: "sarya", castleHp: 20, castleMax: 20, enAz: undefined };
   let r = V.zafer({}, b, { stageId: 3, stars: 3, rapor: { kule: null } }, 0);

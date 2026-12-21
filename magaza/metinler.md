@@ -64,6 +64,15 @@ Stars, Heroic and Iron difficulties, daily battles, weekly campaigns and the End
 
 Plays offline. English and Turkish.
 
+## Sezon kartı — ürün açıklaması TASLAĞI (ürün henüz kayıtlı ve satışta değil)
+
+| Alan | TR | EN |
+|---|---|---|
+| Ürün adı (≤30) | Sefer Sancağı | Campaign Banner |
+| Açıklama | Bu sezonun Altın Yolu: açtığın kademelerin ek ödülleri ve sezona özel arma, sancak ve kale görünümü. Tek seferlik, 30 günlük sezon; abonelik değildir. | This season's Golden Road: extra rewards on the tiers you reach, plus a season crest, banner and castle look. One-time purchase for a 30-day season; not a subscription. |
+
+"Fermanlar / Decrees" adı kural değiştiren tekrar oynama modunundur; sezon kartında kullanılmaz.
+
 ## Destek ve gizlilik
 - Destek e-postası: dynastysiege.support@gmail.com
 - Destek URL'si: https://akogse.github.io/hanedan/gizlilik.html (sayfanın "İletişim / Contact" bölümü)

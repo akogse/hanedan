@@ -1,5 +1,7 @@
 // Hanedan Vakayinamesi (notlar/tasarim/vakayiname.md): her zafer kitaba bir sayfa olur. Burada yalnız mantık var:
 // kayıt seçimi, TR/EN şablon cümleler, saklama. derle.py bu dosyayı oyun.js'nin önüne ekler; node testleri require eder.
+// N140: ayrı sekme yok; aynı kitapta her hikâye sayfasının altında o bölümün savaş kaydı durur (savasKaydi).
+// Kitaptan önce geçilmiş bölümler yalnız bilinenle (bölüm adı, yıldız) "Eski Kayıtlardan" kısa sayfası alır; ayrıntı uydurulmaz.
 // Saklama: oyun kaydına yeni alan (kayit.kronik). Eski alanlara dokunulmaz; yedek (Preferences aynası) kaydın bütününü aldığı için kapsanır.
 // Kayıtta cümle değil tür + veri tutulur: dil değişince kitap da değişir.
 var Vakayiname = (() => {
@@ -18,6 +20,8 @@ var Vakayiname = (() => {
     tr: {
       yil: "Hanedanın {yil}. yılı",
       yeniden: "Yeniden yazıldı",
+      eskiBaslik: "Eski Kayıtlardan",
+      eski: ["{yer} zaferi kayıtlarda duruyor. Yıldız: {n}."],
       boss: ["Sancaklarımız dimdik kaldı; {boss} surlarımızın önünde yenildi.", "O gün {boss} yenildi; ozanlar bunu uzun yıllar anlattı."],
       kacti: ["{boss} savaş meydanını bırakıp kaçtı; hesap henüz kapanmadı.", "Surlarımız tuttu, {boss} geri çekildi. Yeniden karşılaşacağız."],
       kilpayi: ["Surlar çatırdadı ama düşmedi; o gece {can} can kalmıştı.", "Kapıda yalnız {can} can kalmışken saflar yeniden kapandı."],
@@ -33,6 +37,8 @@ var Vakayiname = (() => {
     en: {
       yil: "Year {yil} of the Dynasty",
       yeniden: "Rewritten",
+      eskiBaslik: "From the Old Records",
+      eski: ["The victory at {yer} stands in the records. Stars: {n}."],
       boss: ["Our banners stood tall; {boss} was beaten before our walls.", "That day {boss} was beaten, and the bards told of it for years."],
       kacti: ["{boss} fled the field; the debt is not yet paid.", "Our walls held and {boss} drew back. We shall meet again."],
       kilpayi: ["The walls cracked but did not fall; the castle's strength was down to {can} that night.", "With the gate's strength down to {can}, the ranks closed once more."],
@@ -76,6 +82,18 @@ var Vakayiname = (() => {
     return Math.floor((bolum - 1) / YIL_BOLUM) + 1;
   }
 
+  // kitaptan önceki zafer: kahraman, can, boss gibi ayrıntılar kayıtta yok, sayfaya da yazılmaz
+  const eskiSayfa = (kronik, bolum, yildiz) => ({ bolum, yil: yilHesap(kronik, bolum), muhur: Math.min(3, Math.max(1, Math.round(yildiz))), eski: [], kayitlar: [], eskiKayit: true });
+
+  // geçilmiş ama sayfası olmayan sefer bölümleri; tekrar çağrılması zararsız, var olan sayfaya dokunmaz. j() çağrısı arayanındır.
+  function geriDoldur(kayit) {
+    let k = onar(kayit),
+      n = 0;
+    for (let b = 1; b <= SON_BOLUM; b++)
+      if (!k.sayfalar[b] && kayit.bestStars?.[b] > 0) ((k.sayfalar[b] = eskiSayfa(k, b, kayit.bestStars[b])), n++);
+    return n;
+  }
+
   // veri: { bolum, yildiz, kahraman, ilkZafer, can (savaş sonu), enAz (en düşük, hiç vurulmadıysa null), canMax,
   //         boss, bossKacti, eskiKahramanlar, kule: { ad, n } }
   function adaylar(kronik, veri, sira) {
@@ -117,19 +135,21 @@ var Vakayiname = (() => {
         let b = veri.boss && veri.boss + (veri.bossKacti ? ":k" : "");
         if (b && BOSSLAR.includes(veri.boss) && !k.boss.includes(b)) k.boss.push(b);
       };
-    if (eski && yildiz <= eski.muhur) return (isle(), null);
+    // kısa eski sayfa, aynı ya da daha iyi sonuçla gerçek kayda döner
+    if (eski && (eski.eskiKayit ? yildiz < eski.muhur : yildiz <= eski.muhur)) return (isle(), null);
+    let yeniden = !!eski && yildiz > eski.muhur;
     // tarih silinmez: boss başlığı ve kahramanın ilk seferi yeniden yazımda korunur
     if (eski) kayitlar = sec([...eski.kayitlar.filter((q) => ["boss", "kacti", "ilk"].includes(q.t)), ...kayitlar.filter((q) => !eski.kayitlar.some((e) => sinif(e.t) === sinif(q.t) && ["boss", "ilk"].includes(sinif(e.t))))]);
     let sayfa = {
       bolum: veri.bolum,
       yil: eski?.yil ?? yilHesap(k, veri.bolum),
       muhur: yildiz,
-      eski: eski ? [...eski.eski, eski.muhur] : [],
+      eski: yeniden ? [...eski.eski, eski.muhur] : [...(eski?.eski ?? [])],
       kayitlar,
     };
     k.sayfalar[veri.bolum] = sayfa;
     isle();
-    return { sayfa, yeni: !eski, yeniden: !!eski };
+    return { sayfa, yeni: !eski, yeniden };
   }
 
   // savaş sahnesinden veri toplar (oyun.js'deki tek çağrı). Hata zafer ekranını asla bozmasın.
@@ -139,7 +159,11 @@ var Vakayiname = (() => {
       let boss = b.stage.bossName ?? null,
         kacti = false;
       for (let w of b.stage.waves ?? []) for (let g of w.groups) if (g.enemy === boss && (g.boss === "kacar" || g.boss === "cekilir")) kacti = true;
-      let kule = sonuc.rapor?.kule;
+      let kule = sonuc.rapor?.kule,
+        kronik = onar(kayit),
+        id = sonuc.stageId;
+      // bu bölüm kitaptan önce de geçilmişse eski mühür korunur
+      if (oncekiYildiz > 0 && id <= SON_BOLUM && !kronik.sayfalar[id]) kronik.sayfalar[id] = eskiSayfa(kronik, id, oncekiYildiz);
       return kaydet(kayit, {
         bolum: sonuc.stageId,
         yildiz: sonuc.stars,
@@ -173,9 +197,12 @@ var Vakayiname = (() => {
     return c.charAt(0).toLocaleUpperCase(dil) + c.slice(1);
   }
 
-  function sayfaMetni(sayfa, dil, cevir) {
-    let T = SABLON[dil] ?? SABLON.tr,
-      boss = sayfa.kayitlar.find((q) => q.t === "boss" || q.t === "kacti");
+  // yer: bölüm adı (yalnız eski kayıt sayfasında kullanılır)
+  function sayfaMetni(sayfa, dil, cevir, yer) {
+    let T = SABLON[dil] ?? SABLON.tr;
+    if (sayfa.eskiKayit)
+      return { yil: doldur(T.yil, { yil: sayfa.yil }), baslik: T.eskiBaslik, gravur: null, satirlar: [doldur(T.eski[0], { yer, n: sayfa.muhur })], not: null, muhur: MUHUR[sayfa.muhur], eskiMuhurler: [] };
+    let boss = sayfa.kayitlar.find((q) => q.t === "boss" || q.t === "kacti");
     return {
       yil: doldur(T.yil, { yil: sayfa.yil }),
       baslik: boss ? cevir("enemy." + boss.p.boss).toLocaleUpperCase(dil) : null,
@@ -187,9 +214,17 @@ var Vakayiname = (() => {
     };
   }
 
+  // hikâye sayfasının altına yazılacak savaş kaydı; bölüm hiç geçilmediyse null
+  function savasKaydi(kayit, bolum, dil, cevir, yer) {
+    geriDoldur(kayit);
+    let s = kayit.kronik.sayfalar[bolum];
+    return s ? sayfaMetni(s, dil, cevir, yer) : null;
+  }
+
   // kitap ekranının iskeleti: sıralı sayfalar; bir bölgenin bütün bölümleri yazılınca arkasına "çağ sonu" sayfası
   function kitap(kayit) {
-    let k = onar(kayit),
+    geriDoldur(kayit);
+    let k = kayit.kronik,
       l = [];
     for (let id of Object.keys(k.sayfalar).map(Number).sort((a, b) => a - b)) {
       l.push({ tur: "sayfa", bolum: id, sayfa: k.sayfalar[id] });
@@ -198,6 +233,6 @@ var Vakayiname = (() => {
     return l;
   }
 
-  return { ACIK, BOSSLAR, SABLON, onar, adaylar, sec, kaydet, zafer, cumle, sayfaMetni, kitap };
+  return { ACIK, BOSSLAR, SABLON, onar, adaylar, sec, kaydet, zafer, cumle, sayfaMetni, geriDoldur, savasKaydi, kitap };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Vakayiname;

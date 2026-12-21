@@ -52,6 +52,12 @@ test("mühür: yenilgi yazmaz, iyi sonuç yükseltir, kötüsü silmez; eski ala
   assert.deepEqual(ferman, { muhurler: { 3: { sis: 3 } }, v: 1 });
 });
 
+test("ödül yalnız mühür: hazine ve elmas değişmez; bölüm geçilince açılır", () => {
+  let k = { bestStars: { 1: 1 }, treasure: 5, diamonds: 7 };
+  assert.ok(F.muhurle(k, 1, "kizilAy", { victory: true, stars: 3 }));
+  assert.deepEqual([k.treasure, k.diamonds], [5, 7]);
+});
+
 test("bozuk kayıt onarılır", () => {
   for (let bozuk of [null, 1, "x", [], { muhurler: 3 }, { muhurler: { 3: null, 4: { sis: "a" } } }]) {
     let k = { ...kayit(), ferman: bozuk };

@@ -27,6 +27,7 @@ Dayanak düzeyi: [okundu] = sayfa açılıp okundu; [özet] = yalnız arama sonu
   4–5 sn'lik yazılış sahnesi "bir bölüm daha" akışını keser: ilk dokunuşta geçilmeli, tekrar oynayışta oynamamalı.
 
 ## 3. Yemin Eden Düşman
+- KARAR (N140-1): yerine yazılmış sabit rakip; "ezeli düşman" ve geçmişe bağlı "kin" direnci koddan kaldırıldı. Aşağısı karar öncesi araştırmadır.
 - İşe yarar: düşmanın seni hatırlayıp davranış değiştirmesi yeni karar doğurur; Meier'in "ilginç seçim" ölçütünde duruma bağlı ödünleşim esastır [özet]
   ([GDC 2012 özeti](https://gamedeveloper.com/design/gdc-2012-sid-meier-on-how-to-see-games-as-sets-of-interesting-decisions)).
 - HUKUKİ RİSK: [US10926179B2](https://patents.google.com/patent/US10926179B2/en) yürürlükte görünüyor, öngörülen bitiş 2036-08-11. 1. istem [okundu, araç özeti üzerinden] dar değil:
@@ -77,7 +78,7 @@ Dayanak düzeyi: [okundu] = sayfa açılıp okundu; [özet] = yalnız arama sonu
 - İşe yarar: "parayla kazanılıyor" algısı bırakma nedenlerinin başında [özet] (yukarıdaki Statista anketi).
 - Batar [yorum]: "zaman" tek oyunculu ilerlemede güçtür; sıralama savaşlarında eşitleme yalnız seviyeyi değil rün, emanet, ganimet, takviye ve ikinci şansı da kapsamalı, yoksa ilke sözde kalır.
 
-Sefer Fermanı (sezon kartı):
+Sefer Sancağı (sezon kartı):
 - İşe yarar: inceleme yorumlarında dolu içerikli, yaklaşık 10 dolarlık kart adil bulunuyor; 20 doların üstü pahalı deniyor [özet]
   ([AppFollow](https://appfollow.io/blog/what-mobile-game-players-want-monetization-insights-from-app-store-reviews), satıcı kaynağı).
 - Batar: süreli kart "zorlanıyorum" şikâyeti çekiyor; oyuncular geçmiş sezonu bitirebilmeyi övüyor [özet] (aynı kaynak).

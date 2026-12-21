@@ -5377,9 +5377,9 @@ var $t = {
   "mektup.8": "Sana sadık olanları say, taç taşıyan. Sonra yarısını sil.\n\nBen de bir zamanlar senin gibi saydım. Kalanlar beni bu mezara koydu.",
   "mektup.9": "Kızıl ay her yüz yılda bir doğar. O gece mühür kıl kadar incedir.\n\nHesapladım. Senin çağına denk geliyor.",
   "mektup.10": "Son mektup.\n\nKızıl ay doğduğunda kalenin en eski kulesine çık. Orada seni bekleyen ben değilim.\n\nBenden de eski olan.",
-  "ezeli.dogdu": "{tur} kalenden {n} can alıp kaçtı. Artık bir adı var: {ad}.",
-  "ezeli.dustu": "{ad} düştü. Hesap kapandı.",
-  "ezeli.not": "{ad} geri döndü: geçen sefer {n} can aldı.",
+  "rakip.goblinChief": "Goblin Şefi Grask geri döndü",
+  "rakip.garrik": "Garrik geri döndü",
+  "rakip.iskar": "Iskar geri döndü",
   "sefer.secim.event": "Düşman iki yere birden saldırıyor. Yalnız birini savunabilirsin: {yer} senin.",
   "sefer.dusen.event": "{yer} düştü. Komutanı içeride: yeri geri al.",
   "sefer.savunma.event": "{yer} yeniden kuşatıldı. Bu kez iki yoldan birden geliyorlar.",
@@ -5418,14 +5418,13 @@ var $t = {
   "kacis.garrik": "Varhol'da görüşürüz!",
   "kacis.iskar": "Kemik Kral beni bekliyor…",
   "kacis.kemikKral": "Tahtımda seni bekleyeceğim.",
-  "kin.fire": "Ateşinizi unutmadım.",
-  "kin.ice": "Buzunuz artık beni durduramaz.",
-  "kin.lightning": "Şimşeğiniz bu kez beni bulamayacak.",
-  "kin.poison": "Zehriniz kanımı artık yakmıyor.",
-  "kin.physical": "Oklarınızın izi hâlâ derimde. Bu kez kalkanım var.",
-  "kin.magic": "Büyünüzü tanıyorum artık.",
+  "kin.fire": "Ateş bana işlemez.",
+  "kin.ice": "Ayaz bana işlemez.",
+  "kin.lightning": "Şimşek beni kolay bulamaz.",
+  "kin.poison": "Zehir kanımı yakmaz.",
+  "kin.physical": "Okunuz da kılıcınız da kalkanımda kalır.",
+  "kin.magic": "Büyü bana zor işler.",
   "kin.baslik": "Kin",
-  "kin.not": "{ad} geri döndü: geçen sefer onu en çok yaralayan saldırıya %40 dayanıklı.",
   "secim.baslik": "Karşı Saldırı",
   "secim.soru": "Düşman ikisine birden saldırıyor. Hangisini savunacaksın?",
   "secim.savun": "Savun",
@@ -6729,9 +6728,9 @@ var Ls = {
   "mektup.8": "Count those loyal to you, crown-bearer. Then strike out half.\n\nI once counted as you do. Those who remained put me in this grave.",
   "mektup.9": "The red moon rises once every hundred years. On that night the seal is thin as a hair.\n\nI have counted the years. It falls in your time.",
   "mektup.10": "The last letter.\n\nWhen the red moon rises, climb the oldest tower of your castle. What waits for you there is not me.\n\nIt is older than me.",
-  "ezeli.dogdu": "{tur} took {n} lives from your castle and got away. Now it has a name: {ad}.",
-  "ezeli.dustu": "{ad} has fallen. The debt is paid.",
-  "ezeli.not": "{ad} is back: it took {n} lives last time.",
+  "rakip.goblinChief": "Goblin Chief Grask is back",
+  "rakip.garrik": "Garrik is back",
+  "rakip.iskar": "Iskar is back",
   "sefer.secim.event": "The enemy strikes two places at once. You can hold only one: {yer} is yours.",
   "sefer.dusen.event": "{yer} has fallen. Its commander is inside: take it back.",
   "sefer.savunma.event": "{yer} is besieged again. This time they come down both roads.",
@@ -6770,14 +6769,13 @@ var Ls = {
   "kacis.garrik": "See you in Varhol!",
   "kacis.iskar": "The Bone King awaits me…",
   "kacis.kemikKral": "I will wait for you on my throne.",
-  "kin.fire": "I haven't forgotten your fire.",
-  "kin.ice": "Your ice can't hold me any more.",
-  "kin.lightning": "Your lightning won't find me this time.",
-  "kin.poison": "Your poison no longer burns my blood.",
-  "kin.physical": "Your arrows still mark my hide. This time I brought a shield.",
-  "kin.magic": "I know your magic now.",
+  "kin.fire": "Fire barely touches me.",
+  "kin.ice": "Frost barely touches me.",
+  "kin.lightning": "Lightning rarely finds me.",
+  "kin.poison": "Poison does not burn my blood.",
+  "kin.physical": "My shield takes your arrows and blades.",
+  "kin.magic": "Magic barely bites me.",
   "kin.baslik": "Grudge",
-  "kin.not": "{ad} is back: 40% resistant to whatever hurt it most last time.",
   "secim.baslik": "Counter-attack",
   "secim.soru": "The enemy strikes both at once. Which one will you defend?",
   "secim.savun": "Defend",
@@ -7319,7 +7317,6 @@ function hk() {
   return { hitap: m("hitap." + (t.identity || "commander")), k: t.kingdom || m("intro.kingdomDefault") };
 }
 function m(e, t) {
-  if (e === "ezeli.adi" && P()?.ezeli) return ezeliAd(P().ezeli);
   let a = Ka[Jt][e] ?? $t[e] ?? e;
   if (t) for (let i in t) a = a.split("{" + i + "}").join(String(t[i]));
   // T21: "1 days / 1 stars" olmasın
@@ -14753,23 +14750,10 @@ var MEKTUP_BOLUM = [2, 5, 8, 11, 14, 17, 20, 23, 26, 29];
 function mektupVar(i) {
   return (P().mektup ?? []).includes(i);
 }
-// Ezeli düşman: bir bölümde kaleye en çok zarar veren düşman ad alır, 2-3 bölüm sonra şampiyon olarak döner
-var EZELI_AD = { tr: ["Kanlıdiş", "Kara Toynak", "Yaralı Pençe", "Kızıl Göz", "Kemikkıran", "Tek Kulak", "Gece Uluyan", "Demir Çene"], en: ["Bloodfang", "Black Hoof", "Scarred Claw", "Red Eye", "Bonebreaker", "One-Ear", "Night Howler", "Iron Jaw"] };
-function ezeliAd(z) {
-  return EZELI_AD[Ue() === "tr" ? "tr" : "en"][z.ad % 8];
-}
-// bu bölümde ezeli düşman dönecek mi
-function ezeliBurada(id) {
-  let z = P().ezeli;
-  return z && !z.bitti && id >= z.donus && id < 99 ? z : null;
-}
-function ezeliTanim(z) {
-  let k = z.tur,
-    b = Te[k],
-    id = "ezeli_" + k;
-  Te[id] = { ...b, id, nameKey: "ezeli.adi", descKey: b.descKey, hp: Math.round(b.hp * 7), gold: b.gold * 6, xp: 40, castleDamage: Math.max(3, b.castleDamage * 3), scale: 1.15, size: b.size * 1.4, split: null, revive: null, boss: { ability: b.flying ? "howl" : "rally", cooldown: 10 }, sampiyon: { aura: 13382451 }, ezeli: !0 };
-  return id;
-}
+// N140: yazılmış rakipler. Adları ve döndükleri bölüm senaryoda bellidir (araclar/sefer_dalga.py); oyuncunun onlara ne yaptığına bağlı değildir.
+var RAKIP = { goblinChief: 8, garrik: 20, iskar: 24 };
+// boss'un sabit dayanıklılığı (yalnız "kinli" dönüşünde uygulanır): her boss'un kendi özelliği, oyuncu geçmişinden bağımsız
+var KIN_DIRENC = { goblinChief: "physical", alphaWolf: "ice", banditCaptain: "poison", garrik: "fire", iskar: "lightning", kemikKral: "poison" };
 function seferKur() {
   sampiyonlariKur();
   ce.length = 0;
@@ -17974,7 +17958,8 @@ class _s extends Phaser.Scene {
         PWd = 660,
         SG = TR - TL - 50,
         satir = [],
-        kinG = e.waves.flatMap((q) => q.groups).find((g) => g.boss === "kinli" && P().kin?.[g.enemy]);
+        kinG = e.waves.flatMap((q) => q.groups).find((g) => g.boss === "kinli" && KIN_DIRENC[g.enemy]),
+        rakipMi = (u) => !e.gunluk && !e.sonsuz && RAKIP[u] === e.id;
       // etkinlik kuralları: her kural kendi satırında, tek satıra sığdırılır (iki kural alt alta)
       if (e.gunluk) for (let k of e.kurallar ?? [e.gunluk]) satir.push(this.add.text(TX, 0, m("daily.k." + k) + ": " + m("daily.k." + k + ".d"), { ...z(39, "#f2ead6", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 }, lineSpacing: 0 }).setOrigin(0.5, 0));
       else satir.push(this.add.text(TX, 0, m(e.eventKey, e.eventP), { ...z(39, "#f2ead6", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0));
@@ -17985,17 +17970,14 @@ class _s extends Phaser.Scene {
         satir.push(Object.assign(this.add.text(TX, 0, m("gan.odak", { ad: m(he[oh].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0], es: m("gan.t." + GANIMET_TEMEL[oh][od.y][od.b][0]) }), { ...z(39, "#f2c45a", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0), { odS: !0 }));
       }
       if (e.hava) satir.push(Object.assign(this.add.text(TX, 0, m("hava." + e.hava + ".d"), { ...z(39, "#bfe0ff", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0), { havaS: !0 }));
-      let ezB = !e.gunluk && !e.sonsuz && ezeliBurada(e.id);
-      if (ezB) satir.push(this.add.text(TX, 0, m("ezeli.not", { ad: ezeliAd(ezB), n: ezB.hasar }), { ...z(39, "#ff9a7a", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
-      if (ezB) satir[satir.length - 1].ezS = !0;
       if (MEYDAN[e.id] && !e.sonsuz && !e.gunluk && a > 0) {
         let tm = P().meydan?.[e.id],
           yz = a < 3 ? m("mey.kilit") : m(tm ? "mey.tamam" : "mey.satir", { d: meydanYazi(e.id), o: meydanOdul(e.id) });
         let ms = this.add.text(TX, 0, yz, { ...z(39, tm ? "#f2d98a" : a < 3 ? "#b9b29e" : "#ffd27a", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0);
         ((ms.meyS = !0), satir.push(ms));
       }
-      if (kinG) satir.push(this.add.text(TX, 0, "“" + m("kin." + P().kin[kinG.enemy]) + "” · " + m(Te[kinG.enemy].nameKey), { ...z(39, "#ff9a7a", "800"), fontStyle: "italic 800", align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
-      // durum bloğu: yıldız tepsisi ile takviyeler arasındaki alanda, dikeyde ortalı; sığmazsa önce meydan, sonra ezeli satırı düşer
+      if (kinG) satir.push(this.add.text(TX, 0, "“" + m("kin." + KIN_DIRENC[kinG.enemy]) + "” · " + m(rakipMi(kinG.enemy) ? "rakip." + kinG.enemy : Te[kinG.enemy].nameKey), { ...z(39, "#ff9a7a", "800"), fontStyle: "italic 800", align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
+      // durum bloğu: yıldız tepsisi ile takviyeler arasındaki alanda, dikeyde ortalı; sığmazsa önce meydan, sonra ganimet odağı satırı düşer
       // satırlar dengeli bölünür: son satırda tek kelime yetim kalmaz
       for (let q of satir) {
         let n = q.getWrappedText().length;
@@ -18022,8 +18004,8 @@ class _s extends Phaser.Scene {
         bAlt = 4, // Takviyeler kurdelesinin üst kenarı
         topH = () => satir.reduce((a, q) => a + q.height + 2, -2),
         sigar = () => topH() <= bAlt - bUst;
-      // "Takviyeler" başlığının üstüne taşan satır olmaz: sığmazsa önce meydan, sonra ezeli, en son ganimet odağı satırı düşer
-      for (let q of [...satir].filter((q) => q.meyS || q.ezS || q.odS)) if (!sigar() && (bAlt - bUst) / (topH() + 2 * satir.length) < 0.74) (q.destroy(), satir.splice(satir.indexOf(q), 1)); // hafif küçültmeyle sığıyorsa bilgi düşmez
+      // "Takviyeler" başlığının üstüne taşan satır olmaz: sığmazsa önce meydan, en son ganimet odağı satırı düşer
+      for (let q of [...satir].filter((q) => q.meyS || q.odS)) if (!sigar() && (bAlt - bUst) / (topH() + 2 * satir.length) < 0.74) (q.destroy(), satir.splice(satir.indexOf(q), 1)); // hafif küçültmeyle sığıyorsa bilgi düşmez
       // kalanlar (olay, hava) yine sığmıyorsa hepsi aynı oranda küçülür: şeride binmez, bilgi düşmez
       let oran = Math.min(1, (bAlt - bUst) / (topH() + 2 * satir.length));
       oran < 1 && satir.forEach((q) => q.setScale(q.scaleX * oran));
@@ -18100,7 +18082,7 @@ class _s extends Phaser.Scene {
       let RX = 240 + E,
         RW = 660,
         RC = RX + RW / 2,
-        madalyon = (x, y, anahtar, ad, kizil, sis, ezeliM, adGen = 176) => {
+        madalyon = (x, y, anahtar, ad, kizil, sis, rakip, adGen = 176) => {
           let g = this.add.graphics(),
             R = 56;
           g.fillStyle(kizil ? 2759194 : 659744, 1);
@@ -18115,7 +18097,7 @@ class _s extends Phaser.Scene {
           // görülmemiş düşman: kara siluet, adı soru işareti
           if (sis) (im.setTintFill(1052696), im.setAlpha(0.95));
           let fk = kizil ? "brf_madalyon_dusman" : "brf_madalyon_kule";
-          if (ezeliM && M("ezeli_cerceve")) t.add(wt(C(this, x, y - 6, "ezeli_cerceve", 1), R * 2 + 30));
+          if (rakip && M("ezeli_cerceve")) t.add(wt(C(this, x, y - 6, "ezeli_cerceve", 1), R * 2 + 30));
           else if (M(fk)) {
             let oran = kizil ? [0.652, 0.516] : [0.72, 0.538],
               fr = resim(fk, x, 0, (R * 2 + 6) / oran[0]);
@@ -18126,8 +18108,7 @@ class _s extends Phaser.Scene {
           }
           t.add(kutu(this.add.text(x, y + 82, ad, { ...z(36, KREM, "800"), align: "center", lineSpacing: -8 }).setOrigin(0.5, 0).setShadow(0, 2, "#000", 4, !1, !0), adGen, 122, 31));
         },
-        ezM = !e.gunluk && !e.sonsuz && ezeliBurada(e.id),
-        bosslar = [...new Set([...e.waves.flatMap((q) => q.groups.filter((g) => g.boss).map((g) => g.enemy)), ...(ezM ? ["ezeli:" + ezM.tur] : [])])],
+        bosslar = [...new Set(e.waves.flatMap((q) => q.groups.filter((g) => g.boss).map((g) => g.enemy)))],
         yeni = [...e.newTowers, ...(bosslar.length ? bosslar : e.newEnemies)],
         HY = -PH / 2 + 102;
       if (yeni.length) {
@@ -18150,9 +18131,8 @@ class _s extends Phaser.Scene {
         else baslik(RC, HY, m("map.newEnemies"), 0, !0);
         e.newTowers.forEach((u, f) => madalyon(x0 + 92 + f * ADIM, HY + 104, ii[u] ?? "ikon_kilit", m(oe[u].nameKey), !1, !1, !1, AG));
         (bosslar.length ? bosslar : e.newEnemies).forEach((u, f) => {
-          if (u.startsWith("ezeli:")) return void madalyon(dx + 92 + f * ADIM, HY + 104, Yt(Te[u.slice(6)].art), ezeliAd(ezM), !0, !1, !0, AG);
           let gr = gorulduMu(u);
-          madalyon(dx + 92 + f * ADIM, HY + 104, Yt(Te[u].art), gr ? m(Te[u].nameKey) : "? ? ?", !0, !gr, !1, AG);
+          madalyon(dx + 92 + f * ADIM, HY + 104, Yt(Te[u].art), gr ? m(Te[u].nameKey) : "? ? ?", !0, !gr, rakipMi(u), AG);
         });
 
       }
@@ -20511,7 +20491,6 @@ class vs {
     if (e.flying) a *= 1 + 0.2 * emanetGuc("kuzgun_tuyu");
     let kk = s.element !== "none" ? s.element : s.kind;
     if (e.kin && kk === e.kin) a *= 0.6;
-    if (e.def.boss) (e.kinH ??= {})[kk] = (e.kinH[kk] ?? 0) + a;
     if (
       ((a = Math.max(a > 0 ? 1 : 0, Math.round(a))),
       this.apply(e, a, s.element),
@@ -24868,7 +24847,7 @@ class Rs extends Phaser.Scene {
       zr = this.stage.sonsuz ? 1 : this.stage.tablo?.zor ?? 1,
       d = new ws(this, n, l, t, o.hp * zm[0] * zr, o.speed * zm[1], s ?? (this.kural("elit") && !n.boss && (this.elitSay = (this.elitSay ?? 0) + 1) % 5 === 0 ? fs[Math.floor(Math.random() * fs.length)] : s), i);
     if (n.boss) muzikDurum("boss");
-    if (ek?.boss) ((d.durum = ek.boss), ek.boss === "kinli" && (d.kin = P().kin?.[e] ?? null));
+    if (ek?.boss) ((d.durum = ek.boss), ek.boss === "kinli" && (d.kin = KIN_DIRENC[e] ?? null));
     if (ek?.olu) this.oluYap(d);
     // zorluk katsayısıyla çoğalan dalgalar fazladan altın getirmez
     if (ek?.altin) d.altinK = ek.altin;
@@ -24918,7 +24897,6 @@ class Rs extends Phaser.Scene {
     }
     if (e.blockedBy && e.blockedBy.engaged === e) (e.blockedBy.sonOldurme?.(), (e.blockedBy.engaged = null));
     if (e.durum === "kacar" || e.durum === "cekilir") return this.bossKacar(e);
-    if (e.def.ezeli) ((P().ezeli.bitti = !0), j(), this.events.emit("toast", m("ezeli.dustu", { ad: ezeliAd(P().ezeli) })), istat("ezeli"));
     if (((e.blockedBy = null), e.boss)) (this.fx.explosion(e.x, e.y, 160), this.cameras.main.shake(300, 0.008), this.fx.flash?.(e.x, e.y - 60, 16770720, 420, 700));
     if (this.waves.isLast && !this.waves.spawning && !this.enemies.some((q) => q !== e && q.alive)) this.sonDarbe(e);
     else this.fx.burst(e.x, e.y - 30, "parcacik", 6, 16773840, 50, 380, 0.9);
@@ -24977,10 +24955,8 @@ class Rs extends Phaser.Scene {
     return n;
   }
   bossKacar(e) {
-    // yaralı boss ölmez: geri çekilir, yolun başına doğru kaybolur; kin için en çok yediği hasar türü kaydedilir
+    // yaralı boss ölmez: geri çekilir, yolun başına doğru kaybolur
     e.blockedBy = null;
-    let en = Object.entries(e.kinH ?? {}).sort((a, b) => b[1] - a[1])[0];
-    if (en) (((P().kin ??= {})[e.def.id] = en[0]), j());
     let v = e.view,
       yz = m("kacis." + e.def.id) !== "kacis." + e.def.id ? m("kacis." + e.def.id, hk()) : m("kacis.genel");
     (this.fx.dust(e.x, e.y), this.cameras.main.shake(220, 0.005), V("boss_uyari", { volume: 0.5 }));
@@ -25006,9 +24982,7 @@ class Rs extends Phaser.Scene {
   }
   enemyReachedCastle(e) {
     if (this.mey?.t === "hasarsiz") this.meydanBoz();
-    if (!e.def.boss && !e.def.ezeli) (this.ezeliH ??= {})[e.def.id] = (this.ezeliH[e.def.id] ?? 0) + e.def.castleDamage;
     (this.kaleH ??= {})[e.def.id] = (this.kaleH[e.def.id] ?? 0) + e.def.castleDamage;
-    if (e.def.ezeli) ((P().ezeli.kacti = (P().ezeli.kacti ?? 0) + 1), j());
     if (
       ((this.castleHp = Math.max(0, this.castleHp - e.def.castleDamage)),
       this.kaleSars(e),
@@ -25668,16 +25642,9 @@ class Rs extends Phaser.Scene {
     let t = this.waves.index + 1;
     if (t >= this.waves.total) return;
     (this.saveSnapshot(t), this.waves.start(t), this.events.emit("waveStarted", t), this.sfx("wave"));
-    // ezeli düşman bölümün ortasındaki dalgada çıkar
     if (t === 0 && this.ilkDalgaT == null) this.ilkDalgaT = this.time.now;
     if (t === 0 && this.mey && !this.meyDuyuru) ((this.meyDuyuru = !0), this.events.emit("toast", m("mey.basla", { d: meydanYazi(this.stage.id) })));
     if (t === this.mektupDalga && !this.mektupCikti) ((this.mektupCikti = !0), this.time.delayedCall(Phaser.Math.Between(3000, 7000), () => this.mektupGoster()));
-    let ez = !this.stage.sonsuz && !this.gunluk && ezeliBurada(this.stage.id);
-    if (ez && t === Math.floor(this.waves.total / 2) && !this.ezeliCikti) {
-      this.ezeliCikti = !0;
-      let id = ezeliTanim(ez);
-      this.time.delayedCall(4000, () => !this.ended && this.spawnEnemy(id, 0, null, t, 0, null, { hp: 1 }));
-    }
   }
   canCallWave() {
     return !this.ended && !this.waves.spawning && this.waves.index + 1 < this.waves.total;
@@ -27763,14 +27730,6 @@ class Os extends Phaser.Scene {
     puanBekliyor = e.victory ? puanBekliyor || (!this.b.gunluk && !this.b.stage.sonsuz && (this.b.stage.waves ?? []).some((q) => q.groups.some((g) => g.boss))) : !1;
     if (e.meydan) this.time.delayedCall(1800, () => this.toast(m("mey.basari", { o: e.meydan })));
     if (e.victory && !i && SEFER[e.stageId] && M(vakaKey(e.stageId))) t.yeniVaka = e.stageId;
-    // ezeli düşman doğar: 6. bölümden sonra, kaleye en az 3 can aldıran ve kaçan düşman ad alır
-    if (e.victory && e.stageId >= 6 && e.stageId < 99 && !this.b.gunluk && (!t.ezeli || t.ezeli.bitti) && this.b.ezeliH) {
-      let en = Object.entries(this.b.ezeliH).sort((a, b) => b[1] - a[1])[0];
-      if (en && en[1] >= 3) {
-        let ad = ((t.ezeli?.ad ?? -1) + 1 + Math.floor(Math.random() * 7)) % 8;
-        ((t.ezeli = { tur: en[0], ad, hasar: en[1], bolum: e.stageId, donus: e.stageId + 2 + (e.stageId % 2) }), this.time.delayedCall(3200, () => this.toast(m("ezeli.dogdu", { ad: ezeliAd(t.ezeli), tur: m(Te[en[0]].nameKey), n: en[1] }))));
-      }
-    }
     for (let f of r) {
       if (
         ((t.treasure += f.treasure ?? 0),

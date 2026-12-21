@@ -7,7 +7,7 @@ const oyna = (k, n, gun = G) => { for (let i = 0; i < n; i++) E.savasPuani(k, gu
 
 test("oyuncuya kapali; urun kimlikleri taslak", () => {
   assert.strictEqual(E.ACIK, false);
-  for (const u of [E.URUNLER.ferman(3), E.URUNLER.uyelik, E.URUNLER.baslangic]) assert.ok(u.taslak && u.ios.startsWith("com.dynastysiege."));
+  for (const u of [E.URUNLER.sancak(3), E.URUNLER.uyelik, E.URUNLER.baslangic]) assert.ok(u.taslak && u.ios.startsWith("com.dynastysiege."));
 });
 
 test("kademe oynayarak ilerler ve 30'da durur", () => {
@@ -81,11 +81,11 @@ test("baslangic paketi: 72 saat, geri sayim yeniden baslamaz", () => {
   assert.strictEqual(E.baslangicTeklifi({ magaza: { baslangic: true } }, 0).gorunur, false);
 });
 
-test("geri yukleme ferman ve uyeligi getirir, tekrarlanabilir, odul cogaltmaz", () => {
+test("geri yukleme sancak ve uyeligi getirir, tekrarlanabilir, odul cogaltmaz", () => {
   const k = yeni();
   oyna(k, 5);
-  const sahip = [E.URUNLER.ferman(SEZON).ios, E.URUNLER.uyelik.ios];
-  assert.deepStrictEqual(E.geriYukle(k, G, sahip), { ferman: true, uyelik: true });
+  const sahip = [E.URUNLER.sancak(SEZON).ios, E.URUNLER.uyelik.ios];
+  assert.deepStrictEqual(E.geriYukle(k, G, sahip), { sancak: true, uyelik: true });
   E.geriYukle(k, G, sahip);
   assert.strictEqual(k.diamonds, 0);
 });

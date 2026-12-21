@@ -1,5 +1,6 @@
 // Fermanlar (notlar/tasarim/destan_tasarimi.md §4): bitmiş bölümü tek kural değişikliğiyle yeniden oynama, ayrı mühür.
 // Yalnız mantık; OYUNCUYA KAPALI: derle.py bu dosyayı oyuna eklemez, mevcut bölümler etkilenmez. node testleri require eder.
+// N140: ödül yalnız mühürdür (hazine/elmas verilmez); ferman bölüm geçilince açılır (seferin bitmesi beklenmez).
 // Kayıt: yeni alan kayit.ferman = { v, muhurler: { "<bölüm>": { "<ferman>": yıldız 1..3 } } }. Eski alanlara dokunulmaz.
 var Fermanlar = (() => {
   const ACIK = false,
