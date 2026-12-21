@@ -8063,6 +8063,12 @@ class Ze extends Phaser.Scene {
         pl.setScale(PW / pl.width);
         let PH = pl.displayHeight;
         (ad.setPosition(34, 34 - PH * 0.5), bl.setPosition(34, 34 - PH * 0.19), c.add(pl));
+        // N156: giyilmiş arma isim plakasının solunda; yazılar armanın genişliği kadar kayar
+        kozResim(this, "arma", (ak) => {
+          let ar = this.add.image(0, 34 - PH * 0.5, ak),
+            bo = PH * 0.8;
+          (ar.setScale(bo / ar.height).setOrigin(0, 0.5), (ar.x = 20), ad.setX(34 + bo + 4), bl.setX(34 + bo + 4), c.add(ar));
+        });
       }
       (c.add([ad, bl]), gir(c));
     }
@@ -10896,13 +10902,21 @@ function kozKayit() {
   for (let [ad, [url, bilgi]] of Object.entries(KOZMETIK_DOSYA)) {
     let k = ad.replace(/\.webp$/, "");
     if (k === ad) continue;
-    if (/^kule_[a-z]+_\d_[a-z]+$/.test(k) && bilgi) ((zt[k] = url), (xt[k] = { w: bilgi.w, ox: bilgi.ox, oy: bilgi.oy }));
-    else if (/^kale_[a-z]+$/.test(k)) zt[k] = url;
+    if (/^kule_[a-z]+_\d_[a-z]+$/.test(k) && bilgi) ((zt[k] = url), (xt[k] = { w: bilgi.w, ox: bilgi.ox, oy: bilgi.oy, w0: bilgi.w0, h0: bilgi.h0, oy0: bilgi.oy0 }));
+    else if (/^(kale|arma|sancak|vitrin|zafer_tepelik)_[a-z]+$/.test(k)) zt[k] = url;
     else if (/^[a-z]+_(hale|isabet)$/.test(k) && bilgi) {
       EFX[k] = { url, frameWidth: bilgi.frameWidth, frameHeight: bilgi.frameHeight, frames: bilgi.frames, ax: bilgi.ax, ay: bilgi.ay, sure: bilgi.sure, dongu: bilgi.dongu };
       et[k] = { url, frameWidth: bilgi.frameWidth, frameHeight: bilgi.frameHeight, frames: bilgi.frames, originX: bilgi.ax, originY: bilgi.ay, bodyHeight: bilgi.frameHeight };
     }
   }
+}
+// tek resimli kozmetik (arma, zafer tepeliği ...): giyilmişse resim inince cb(anahtar) çağrılır; giyilmemişse hiçbir şey olmaz
+function kozResim(sahne, yuva, cb) {
+  let p = kozGorunum()?.[yuva],
+    ad = p && Kozmetik.dosyaAdi(p, 1);
+  if (!ad || !Kozmetik.parcaDosyasi(p, 1)) return;
+  kozKayit();
+  sayfaIste(sahne, [ad], () => sahne.sys.isActive() && sahne.textures.exists(ad) && cb(ad));
 }
 // seviyedeki kule için giyilmiş kozmetik resim anahtarı; yoksa null (varsayılan görünüm). g: kozGorunum() sonucu
 function kozKule(g, tur, seviye) {
@@ -20667,7 +20681,7 @@ class Me {
         vg = { arrow: 80, bolt: 110, fireball: 170, ice: 120, magic: 120, potion: 110 }[this.kind] * (1 + (this.lv - 1) * 0.15);
       vk && this.s.fx?.efx(vk, e, t, vg, { max: 8, flip: Math.random() < 0.5 });
       // N156: efsane kademe kozmetik mermi vuruşu (ADD); en çok 3 eşzamanlı
-      this.s.kozPl?.isabet && this.s.fx?.efx(this.s.kozPl.isabet, e, t, 190 * (1 + (this.lv - 1) * 0.15), { max: 3, flip: Math.random() < 0.5 });
+      this.s.kozPl?.isabet && this.s.fx?.efx(this.s.kozPl.isabet, e, t, 190 * (1 + (this.lv - 1) * 0.15), { max: 3, flip: ((this.s.kozIsabetN = (this.s.kozIsabetN ?? 0) + 1) & 1) === 1 }); // Math.random YOK: görünüm sonucu değiştirmemeli (gerileme t_kozmetik_guc)
     }
     if (this.lv >= 3) {
       let r = this.s.add.ellipse(e, t, 30, 14).setStrokeStyle(4, this.renk, 0.95).setBlendMode(Phaser.BlendModes.ADD).setDepth(3001);
@@ -20922,32 +20936,47 @@ class Ss {
       h.setAlpha(f * s.alpha).setVisible(s.visible),
       s.isTinted ? h.setTint(s.tintTopLeft) : h.clearTint());
   }
+  // N156: giyilmiş kozmetik kule durağan resimle çizilir; atış zamanlaması varsayılan saldırı sayfasının bilgisinden (et) alınır,
+  // böylece savaş sonucu görünümden bağımsız kalır (sayfa inmez: yalnız et girdisi okunur)
+  kozMu() {
+    return !this.branch && !!kozKule(this.s.kozGor, this.def.id, this.level);
+  }
   attackKey(e) {
-    let t = this.artKey() + "_saldiri";
+    let koz = this.kozMu(),
+      ak = koz ? di[this.def.id] + "_" + this.level : this.artKey(),
+      Qk = koz ? (k) => k in et : Q,
+      t = ak + "_saldiri";
     this.atkFlip = !1;
     if (e) {
       let s = e.x < this.x - 12 ? "_sol" : "_sag",
         a = s === "_sol" ? "_sag" : "_sol";
-      if (Q(t + s)) return t + s;
+      if (Qk(t + s)) return t + s;
       // tek yönlü çizilmiş saldırı (ejderin başı sağa bakar): hedef soldaysa aynalanır
-      if (Q(t)) return (YON_SAG[this.artKey()] && s === "_sol" && (this.atkFlip = !0), t);
+      if (Qk(t)) return (YON_SAG[ak] && s === "_sol" && (this.atkFlip = !0), t);
       // yalnız öbür yönün sayfası varsa aynalanır: kule hedefin olduğu yöne döner (arbalet ters yöne ateş ediyordu)
-      if (Q(t + a)) return ((this.atkFlip = !0), t + a);
+      if (Qk(t + a)) return ((this.atkFlip = !0), t + a);
       return null;
     }
-    return Q(t) ? t : null;
+    return Qk(t) ? t : null;
   }
   playAttack(e) {
     let t = this.attackKey(e);
     if (!t) return 0;
     let s = this.s,
-      a = (s.textures.get(t).frameTotal || 2) - 1,
+      koz = this.kozMu(),
+      a = koz ? et[t].frames : (s.textures.get(t).frameTotal || 2) - 1,
       i =
         this.def.id === "barracks"
           ? 1.6
           : Math.min({ archer: 1.4, frost: 1.6, fire: 1.9, ballista: 1.8, storm: 1.6, alchemist: 1.4 }[this.def.id] ?? 1.4, this.lv.rate * 0.9, this.branch === "flameBreath" ? 1.2 : 99),
       r = "vurus_" + t + "_" + Math.round(i * 100);
     ((this.atkK = 0), (this.atkHiz = a / i));
+    // N156: sayfa çizilmez; "saldırıyor" durumu animasyonun süresi kadar sürer, atış gecikmesi aynı
+    if (koz) {
+      this.attacking = !0;
+      s.tweens.addCounter({ from: 0, to: 1, duration: i * 1000, onComplete: () => (this.attacking = !1) });
+      return i * (et[t].hit ?? li);
+    }
     if (!s.anims.exists(r))
       s.anims.create({ key: r, frames: s.anims.generateFrameNumbers(t, {}), frameRate: a / i, repeat: 0 });
     if (this.ezme) (this.ezme.stop(), (this.ezme = null));
@@ -21223,8 +21252,11 @@ class Ss {
   namlu(e) {
     let sp = this.sprite,
       d = et[sp.texture.key],
-      hU = d?.bodyHeight ? d.bodyHeight * Math.abs(sp.scaleY) : sp.displayHeight * sp.originY,
-      W = (xt[this.artKey()]?.w ?? 175) * 0.92 * KULE_OLCEK,
+      // N156: giyilmiş kule için namlu varsayılan kulenin ölçüsünden (w0/h0/oy0) hesaplanır: atış yeri görünüme göre kaymaz.
+      // Varsayılan durağan resim durumunun (sayfa inmeden önceki) formülü alınır; hareketli sayfa inince varsayılan ~%14 yükselir (bilinen fark, notlar/inceleme/kizilay_yeniden.md)
+      kz = this.kozMu() ? xt[this.artKey()] : null,
+      hU = kz?.h0 ? kz.h0 * kz.oy0 * 0.92 * KULE_OLCEK : d?.bodyHeight ? d.bodyHeight * Math.abs(sp.scaleY) : sp.displayHeight * sp.originY,
+      W = (kz?.w0 ?? xt[this.artKey()]?.w ?? 175) * 0.92 * KULE_OLCEK,
       yon = e ? Math.sign(e.x - this.x) || 1 : 0,
       [fx, fy] = (this.def.id === "fire" && (this.level >= 3 || this.branch) ? [0.3, 0.8] : NAMLU[this.def.id]) ?? [0, 0.85];
     return { x: this.x + yon * fx * W, y: sp.y - hU * fy };
@@ -27773,6 +27805,12 @@ class Os extends Phaser.Scene {
       o.add([f, k.yazi]);
       let y = f.scale;
       (f.setScale(0), this.tweens.add({ targets: f, scale: y, duration: 520, ease: "Back.Out" }));
+      // N156: giyilmiş zafer tepeliği kurdelenin üstünde (yalnız zaferde)
+      e.victory &&
+        kozResim(this, "zafer", (zk) => {
+          let zi = this.add.image(0, -392 - 230, zk).setScale(0);
+          (o.add(zi), this.tweens.add({ targets: zi, scale: 300 / zi.height, duration: 520, delay: 200, ease: "Back.Out" }));
+        });
     }
     let PH0 = 720 - kisa,
       PY0 = 40 - kisa / 2;
