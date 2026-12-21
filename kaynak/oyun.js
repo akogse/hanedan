@@ -17337,7 +17337,7 @@ class _s extends Phaser.Scene {
       zn.on("pointerup", () => (V("ui_tik"), this.gucPanel()));
     }
     let r = [
-        ["ikon_hazine", sayiYaz(e.treasure ?? 0), 0.7],
+        ["ikon_hazine", sayiYaz(e.treasure ?? 0), 0.57], // sandık yuva halkasını kaplıyordu
         ["ikon_elmas", sayiYaz(e.diamonds ?? 0), 0.62],
         ["ikon_yildiz_hud", sayiYaz(bt()), 0.62],
       ],
@@ -18256,22 +18256,22 @@ class _s extends Phaser.Scene {
           tkC.removeAll(!0);
           let bd = bedavaHangi();
           // N71: her takviye düğme gibi bir kart: simge, ad, etkisi ve bedeli; dokunma alanı kartın tamamı
-          let SUT = 262, KW = 168, KH = 188,
+          let SUT = 262, KW = 192, KH = 212,
             kart = (i, sec, ikon, soluk, ad, etki, bedelIk, bedel, renk, bas) => {
               let x = LX + 30 + (i - 1.5) * SUT,
-                y = 80 + KH / 2;
+                y = 64 + KH / 2;
               if (sec && M("z_isik")) tkC.add(this.add.image(x, y, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.7).setDisplaySize(KW * 1.5, KH * 1.3));
               tkC.add(this.add.image(x, y, sec ? "brf_takviye_karti_secili" : "brf_takviye_karti").setDisplaySize(KW, KH));
-              if (M(ikon)) tkC.add(wt(C(this, x, y - KH * 0.1, ikon, 1), 86).setAlpha(soluk ? 0.35 : 1));
+              if (M(ikon)) tkC.add(wt(C(this, x, y - KH * 0.1, ikon, 1), 98).setAlpha(soluk ? 0.35 : 1));
               // bedel kartın alt plakasında, okuma boyunda
-              let by = y + KH * 0.29,
+              let by = y + KH * 0.235,
                 yz = sigdir(this.add.text(x, by, bedel, { ...z(OKUMA_PX, "#fff8e0", "900"), fontSize: OKUMA_PX + "px", stroke: "#2a1503", strokeThickness: 8 }).setOrigin(0.5), KW * (bedelIk ? 0.56 : 0.82));
-              if (bedelIk && M(bedelIk)) bedel === "" ? tkC.add(wt(C(this, x, by, bedelIk, 1), 50)) : (yz.setX(x + 24), tkC.add(wt(C(this, x + 24 - yz.displayWidth / 2 - 27, by - 2, bedelIk, 1), 52))); // 34 px'te hazine yığını okunmuyordu
+              if (bedelIk && M(bedelIk)) bedel === "" ? tkC.add(wt(C(this, x, by, bedelIk, 1), 34)) : (yz.setX(x + 18), tkC.add(wt(C(this, x + 18 - yz.displayWidth / 2 - 20, by, bedelIk, 1), 36))); // 34 px'te hazine yığını okunmuyordu
               tkC.add(yz);
               // ad ve etki kartın altında ortalı iki satır
               let st = { align: "center", stroke: "#05070d", strokeThickness: 4 },
                 t1 = sigdir(this.add.text(x, y + KH / 2 + 2, ad, { ...z(OKUMA_PX, "#f4dc90", "900"), fontSize: Math.round(OKUMA_PX * 1.1) + "px", ...st }).setOrigin(0.5, 0), SUT - 30),
-                t2 = sigdir(this.add.text(x, y + KH / 2 + 46, etki, { ...z(OKUMA_PX, "#e9e1cc", "700"), fontSize: Math.round(OKUMA_PX * 1.1) + "px", ...st }).setOrigin(0.5, 0), SUT - 30);
+                t2 = sigdir(this.add.text(x, y + KH / 2 + 41, etki, { ...z(OKUMA_PX, "#e9e1cc", "700"), fontSize: Math.round(OKUMA_PX * 1.1) + "px", ...st }).setOrigin(0.5, 0), SUT - 30);
               tkC.add([t1, t2]);
               let zn = this.add.zone(x, y + 46, SUT - 8, KH + 92).setInteractive({ useHandCursor: !0 });
               (zn.on("pointerup", bas), tkC.add(zn));
@@ -18319,7 +18319,7 @@ class _s extends Phaser.Scene {
           (V("click", { volume: 0.7 }), this.scene.start("Battle", { stageId: e.id, mod: this.secMod ?? "normal", gunluk: e.gunluk ?? null, etk: e.etk ?? null, kurallar: e.kurallar ?? null, takviye: tk }));
           return !0;
         };
-      ((this.tkYenile = tkCiz), e.sonsuz || (baslik(LX, 52, m("tk.baslik"), 0, !0), tkCiz()));
+      ((this.tkYenile = tkCiz), e.sonsuz || (baslik(LX, 36, m("tk.baslik"), 0, !0), tkCiz()));
       if (M("brf_dugme_savas")) {
         sb = this.add.container(BX, BY);
         let bim = this.add.image(0, 0, "brf_dugme_savas");
@@ -19009,7 +19009,7 @@ class _s extends Phaser.Scene {
             }
             let kd = emanetKademe(k);
             if (var_ && kd > 0 && M("emanet_cerceve_" + KADEME_AD[kd])) ic.add(wt(C(this, x, y + 30 - 42, "emanet_cerceve_" + KADEME_AD[kd], 1), 132));
-            ic.add(!var_ && M("ikon_soru") ? wt(this.add.image(x, y + 30 + 64, "ikon_soru"), 58) : this.add.text(x, y + 30 + 64, var_ ? ("") : "?", { ...rolStil("baslik_altin") }).setOrigin(0.5));
+            ic.add(!var_ && M("ikon_soru") ? wt(this.add.image(x, y + 30 - 18, "ikon_soru"), 72) : this.add.text(x, y + 30 + 64, var_ ? ("") : "?", { ...rolStil("baslik_altin") }).setOrigin(0.5));
               if (var_ && takili && M("ikon_tamam")) ic.add(this.add.image(x, y + 94, "ikon_tamam").setDisplaySize(30, 30));
             ic.add(kutu(this.add.text(x, y + 136, var_ ? m("relic." + k) : m("glory.lockedRelic", { n: EMANET[k] }), { ...z(26, var_ ? "#f4dc90" : "#a39b8a", "800"), align: "center", lineSpacing: -4 }).setOrigin(0.5, 0), 200, 64, 22));
             let zn = this.add.zone(x, y + 60, 200, 280).setInteractive({ useHandCursor: !0 });
@@ -19139,14 +19139,19 @@ class _s extends Phaser.Scene {
             // kazanılmamış başarım: simgesi soluk görünür (hedef belli olsun), emanetler gibi gizli değil
             madalyon(x, cy, 38, M("basarim_" + k) ? "basarim_" + k : "ikon_yildiz", acik, !1, !0);
             // sabit bölgeler: başlık (üst), açıklama (en çok iki satır, gerekirse küçülür), durum satırı (kartın dibine sabit)
-            let UST = cy - RH / 2 + 26, // tablette başlık üst çerçeveye değiyordu
-              ALT = cy + RH / 2 - 46,
+            let UST = cy - RH / 2 + 36, // tablette başlık üst çerçeveye değiyordu
+              ALT = cy + RH / 2 - 48,
               bt0 = sigdir(this.add.text(tx, UST + 6, m("feat." + k), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: acik ? "#f4dc90" : "#c9c2ae" }).setOrigin(0, 0), acik ? TW - 40 : TW),
               // açıklamalar her kartta aynı boyda (kart kart farklı küçülme ahengi bozuyordu)
               ac = this.add.text(tx, UST + 46, m("feat." + k + ".d"), { ...z(39, acik ? "#e2dac6" : "#c3bba6", "700"), lineSpacing: -6, wordWrap: { width: TW, useAdvancedWrap: !0 } }).setOrigin(0, 0);
             // açıklama ilerleme satırına inmez
             if (ac.getWrappedText().length > 2) ac.setFontSize(32);
             if (ac.height > ALT - 22 - ac.y) ac.setScale((ALT - 22 - ac.y) / ac.height);
+            // ilerleme çubuğu olmayan kartta başlık + açıklama kartın dikey ortasına alınır (üste yığılmasın)
+            if (acik || !ilerle) {
+              let kay = Math.max(0, (cy + RH / 2 - 30 - (ac.y + ac.displayHeight) - (bt0.y - (cy - RH / 2 + 30))) / 2);
+              ((bt0.y += kay), (ac.y += kay));
+            }
             ic.add([bt0, ac]);
             // kazanılan: kartın sağ üst köşesinde mühür (açıklamanın üstüne binen uzun yazı yerine)
             if (acik) ic.add(muhur(this, cx + CW / 2 - 34, cy - RH / 2 + 32, 18));
@@ -19263,7 +19268,7 @@ class _s extends Phaser.Scene {
           if (M("elmas_paket_" + (i + 1))) e.add(wt(C(this, hx, hy + (d.bonus ? 18 : 4), "elmas_paket_" + (i + 1), 1), (128 + i * 8) * (d.bonus ? 0.82 : 1)));
           else for (let [dx, dy, bo] of YIG) e.add(wt(C(this, hx + dx, hy + dy, "ikon_elmas", 1), bo));
           // miktar kartın alt plakasında
-          e.add(this.add.text(x, KY + KH * 0.315, d.elmas.toLocaleString(Ue()), { fontFamily: DD, fontStyle: "900", fontSize: "39px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0.5));
+          e.add(this.add.text(x, KY + KH * 0.335, d.elmas.toLocaleString(Ue()), { fontFamily: DD, fontStyle: "900", fontSize: "39px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0.5));
           if (d.bonus) {
             let by = this.add.text(x, KY - KH / 2 + 30, "+" + yuzdeYaz(d.bonus), { fontFamily: D, fontStyle: "900", fontSize: "39px", color: "#fff1c8", stroke: "#3a0a08", strokeThickness: 5 }).setOrigin(0.5);
             M("rozet_zemin_kirmizi") && e.add(this.add.image(x, KY - KH / 2 + 31, "rozet_zemin_kirmizi").setDisplaySize(Math.max(170, by.width + 90), 46));
@@ -26050,7 +26055,7 @@ class Os extends Phaser.Scene {
         i.setDisplaySize(380, (380 * i.height) / i.width);
         let n = C(this, t - 190 + 91.2, 70, s, 1).setOrigin(0.5);
         return (
-          n.setScale((n.scaleX * ((78 * a) / 0.62)) / Math.max(n.displayWidth, n.displayHeight)).setDepth(1),
+          n.setScale((n.scaleX * ((64 * a) / 0.62)) / Math.max(n.displayWidth, n.displayHeight)).setDepth(1),
           t - 190 + 380 * 0.61
         );
       };
@@ -27618,7 +27623,7 @@ class Os extends Phaser.Scene {
     let sy = { v: 0 };
     this.tweens.add({ targets: sy, v: dalga, duration: Math.min(2200, 300 + dalga * 60), ease: "Cubic.Out", onUpdate: () => sayi.setText(String(Math.round(sy.v))) });
     let dy = this.add.text(0, 10, G(m("end.sonsuzDalga")), { ...rolStil("deger_altin"), stroke: "#1a1206", strokeThickness: 7 }).setOrigin(0.5).setLetterSpacing(5);
-    if (M("rozet_zemin_kirmizi")) o.add(this.add.image(0, 11, "rozet_zemin_kirmizi").setDisplaySize(dy.width + 150, 62));
+    if (M("rozet_zemin_kirmizi")) o.add(this.add.image(0, 11, "rozet_zemin_kirmizi").setDisplaySize(Math.round(dy.width / 0.58) + 24, 66));
     o.add(dy);
     if (rekor) {
       let rk = this.add.text(0, 66, G(m("end.rekorYeni")), { fontFamily: DD, fontStyle: "900", fontSize: "40px", color: "#ff9a5a", stroke: "#1a0806", strokeThickness: 6 }).setOrigin(0.5).setLetterSpacing(4).setScale(0);

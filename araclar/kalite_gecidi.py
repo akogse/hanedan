@@ -155,6 +155,36 @@ def yazi_dok(png, d, k):
         out.append({'rol': rol(o, u, i), 'metin': o['metin'].strip().replace('\n', ' ')[:40], 'punto': round(o['punto']), 'fs': o.get('fs'), 'osc': round(o.get('osc') or 0, 3), 'oy': round(o.get('oy') or 0, 3), 'kontrast': kontrast(im, o, k), 'renk': o['renk'], 'kontur': bool(o['kontur'])})
     return out
 
+YUVA = {k: v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'yuvalar.json'), encoding='utf-8')).items() if k[0] != '_'}
+
+def yuva_denetle(d, ekle):
+    # N130-B: yazı/ikon, üstüne konduğu görselin iç yuvasında ve dikeyde ortada olmalı (yalnız çerçeve taşması yetmez)
+    W, HH, u = d['W'], d['H'], d['ust']
+    for i, t in enumerate(u):
+        yazi = t['metin'].strip() not in ('', '!')
+        if not yazi and not t['key'].startswith('ikon_'): continue
+        cx, cy = t['x'] + t['w'] / 2, t['y'] + t['h'] / 2
+        if not (0 <= cx <= W and 0 <= cy <= HH): continue
+        for o in reversed(u[:i]):
+            if o['metin'] or o['key'] in ('', '__WHITE', '__DEFAULT') or o['key'].startswith('ikon_') or o['w'] * o['h'] > 0.6 * W * HH or o['alfa'] < 0.35: continue
+            if not (o['x'] <= cx <= o['x'] + o['w'] and o['y'] <= cy <= o['y'] + o['h']): continue
+            if o['key'] not in YUVA: break
+            # mürekkep kutusu: yazı kutusunun üst/alt iç boşluğu (satır yüksekliğinin ~%20'si) sayılmaz
+            if yazi:
+                sh = t['h'] / (t['metin'].count('\n') + 1); x0, x1, y0, y1 = t['x'] + 3, t['x'] + t['w'] - 3, t['y'] + 0.22 * sh, t['y'] + t['h'] - (0.3 if re.fullmatch(r'[^a-zçğıöşüA-ZÇĞİÖŞÜ]+', t['metin']) else 0.22) * sh
+            else:
+                x0, x1, y0, y1 = t['x'] + 0.1 * t['w'], t['x'] + 0.9 * t['w'], t['y'] + 0.1 * t['h'], t['y'] + 0.9 * t['h']
+            sl = YUVA[o['key']]
+            yv = [(o['x'] + a * o['w'], o['y'] + b * o['h'], o['x'] + c * o['w'], o['y'] + e * o['h']) for a, b, c, e in sl]
+            if o['key'] == 'z_fiyat_plakasi' and o['tur'] == 'NineSlice':  # köşeler sabit: iç yuva piksel payıyla
+                m = o['sx']; yv = [(o['x'] + 30 * m, o['y'] + 18 * m, o['x'] + o['w'] - 30 * m, o['y'] + o['h'] - 18 * m)]
+            a, b, c, e = min(yv, key=lambda k: max(k[0] - x0, x1 - k[2], 0) + max(k[1] - y0, y1 - k[3], 0))
+            tasma = max(a - x0, x1 - c, b - y0, y1 - e)
+            kacik = (y0 + y1) / 2 - (b + e) / 2
+            if tasma > 4: ekle('yuva', t, f"{o['key']} tasma {round(tasma)}px")
+            elif abs(kacik) > max(6, 0.2 * (e - b)) and (y1 - y0) > 0.3 * (e - b): ekle('yuva', t, f"{o['key']} dikey kacik {round(kacik)}px")
+            break
+
 def denetle(d):
     W, HH, u = d['W'], d['H'], d['ust']
     ihl = []
@@ -190,6 +220,7 @@ def denetle(d):
                 d['zemin'].append([o['key'], r(t['x'], o['x'], o['w']), r(t['y'], o['y'], o['h']), r(t['x'] + t['w'], o['x'], o['w']), r(t['y'] + t['h'], o['y'], o['h']),
                                    t['metin'].replace('\n', ' ')[:30], round(t['x']), round(t['y']), round(t['w']), round(t['h']), round(o['w']), round(o['h'])])
                 break
+    yuva_denetle(d, ekle)
     for n, (i, a) in enumerate(yazilar):
         for j, b in yazilar[n + 1:]:
             ox = min(a['x'] + a['w'], b['x'] + b['w']) - max(a['x'], b['x'])
@@ -205,10 +236,10 @@ def denetle(d):
 
 def isaretle(png, d, ihl, yol, k):
     im = Image.open(png).convert('RGB'); c = ImageDraw.Draw(im)
-    renk = {'tasma': (255, 60, 60), 'binisme': (255, 0, 255), 'kenar': (255, 160, 0), 'simge': (0, 255, 255), 'eksik_doku': (0, 255, 0), 'kesik': (255, 255, 0)}
+    renk = {'tasma': (255, 60, 60), 'binisme': (255, 0, 255), 'kenar': (255, 160, 0), 'simge': (0, 255, 255), 'eksik_doku': (0, 255, 0), 'kesik': (255, 255, 0), 'yuva': (255, 255, 255)}
     for v in ihl:
         x, y, w, h = v['kutu']; c.rectangle([x * k, y * k, (x + w) * k, (y + h) * k], outline=renk[v['tur']], width=4)
-    im.resize((im.width // 2, im.height // 2), 1).save(yol, quality=85)
+    (im if os.environ.get("TAM") else im.resize((im.width // 2, im.height // 2), 1)).save(yol, quality=85)
 
 def dokum_yaz():
     """N105: bütün ihlaller.json dosyalarından yazı dökümü; kural dışı = punto < OKUMA_PX ya da kontrast < 4.5"""
