@@ -130,3 +130,42 @@ test("oyuncuya kapali: modul derlemede yok, ag / magaza cagrisi yok, TABLO.zor o
   assert.ok(!/kozmetik\.js/.test(oku("kaynak/derle.py")) && !/var Kozmetik\b/.test(oku("index.html")));
   assert.ok(!/fetch\(|XMLHttpRequest|Odeme|zor/.test(oku("kaynak/kozmetik.js").replace(/\/\/.*$/gm, "")));
 });
+
+// N150: görsel eşlemesi
+const liste = (adlar) => Object.fromEntries(adlar.map((a) => [a, ["assets/kozmetik/" + a, /_(hale|isabet)\.webp$/.test(a) ? { frameWidth: 8, frameHeight: 8, frames: 4 } : null]]));
+const KIZILAY = [
+  ...["gozcu", "kisla", "ejder", "ayaz", "balista", "firtina"].flatMap((t) => [1, 2, 3].map((n) => `kule_${t}_${n}_kizilay`)),
+  "kale_kizilay", "sancak_kizilay", "arma_kizilay", "zafer_tepelik_kizilay", "vitrin_kizilay", "kizilay_hale", "kizilay_isabet",
+].map((a) => a + ".webp").concat("kizilay_tac_giyme.mp4", "kizilay_tac_giyme.webm");
+
+test("gorsel: adlar pakettekiyle ayni; eksik dosyada null (varsayilan), satista gorunmez", () => {
+  assert.strictEqual(K.dosyaAdi("kule_frost_kizil_ay", 3), "kule_ayaz_3_kizilay");
+  assert.strictEqual(K.dosyaAdi("zafer_kizil_ay"), "zafer_tepelik_kizilay");
+  assert.strictEqual(K.dosyaAdi("kale_buz_tahti"), null);
+  assert.strictEqual(K.dosyaAdi("arma_temel_kalkan"), null);
+  for (const y of K.YUVALAR) assert.strictEqual(K.parcaDosyasi(K.parcaId(y, "kizil_ay"), 1, {}), null);
+  assert.deepStrictEqual([K.efekt("kizil_ay", "hale", {}), K.efekt("kizil_ay", "tac_giyme", {}), K.vitrin("kizil_ay", {})], [null, null, null]);
+  assert.deepStrictEqual(K.satistakiUrunler({}), []);
+  assert.deepStrictEqual(K.satistakiUrunler(), [], "KOZMETIK_DOSYA tanimsizken de bos");
+});
+
+test("gorsel: dosyalar gelince yalniz o set satisa acilir; hale/isabet ADD, tac video", () => {
+  const m = liste(KIZILAY);
+  const id = K.satistakiUrunler(m).map((u) => u.id);
+  assert.deepStrictEqual(id, [...K.YUVALAR.map((y) => y + "_kizil_ay"), "set_kizil_ay", "efsane_kizil_ay"], "gorseli olmayan set ve sandik yok");
+  assert.strictEqual(K.parcaDosyasi("kule_archer_kizil_ay", 2, m), "assets/kozmetik/kule_gozcu_2_kizilay.webp");
+  for (const a of ["hale", "isabet"]) assert.strictEqual(K.efekt("kizil_ay", a, m).karisim, "ADD");
+  assert.strictEqual(K.efekt("kizil_ay", "tac_giyme", m).video.length, 2);
+  const eksik = liste(KIZILAY.filter((a) => a !== "kule_ejder_3_kizilay.webp" && a !== "kizilay_hale.webp"));
+  const kalan = K.satistakiUrunler(eksik).map((u) => u.id);
+  assert.ok(!kalan.includes("kule_fire_kizil_ay") && !kalan.includes("set_kizil_ay") && kalan.includes("kale_kizil_ay"));
+  m["kizilay_isabet.webp"][1] = null;
+  assert.strictEqual(K.efekt("kizil_ay", "isabet", m), null, "kare bilgisi olmayan sayfa yok sayilir");
+});
+
+test("gorsel: derlemedeki liste klasordeki dosyalarla ayni", () => {
+  const m = JSON.parse(/var KOZMETIK_DOSYA = (\{.*?\});$/m.exec(oku("index.html"))[1]),
+    d = path.join(__dirname, "..", "assets", "kozmetik"),
+    var_ = fs.existsSync(d) ? fs.readdirSync(d).filter((a) => !a.endsWith(".json")) : [];
+  assert.deepStrictEqual(Object.keys(m).sort(), var_.sort());
+});

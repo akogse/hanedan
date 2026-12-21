@@ -14,6 +14,12 @@ import json
 yuvalar = json.load(open(os.path.join(kok, 'araclar', 'yuvalar.json'), encoding='utf-8'))
 yuvalar.pop('_aciklama', None)
 oyun = 'const YUVALAR = ' + json.dumps(yuvalar, separators=(',', ':')) + ';\n' + open(os.path.join(k, 'arayuz.js'), encoding='utf-8').read() + oyun
+# N150: kozmetik görsel listesi (assets/kozmetik/); oyun listede olmayan dosyayı istemez
+import sys
+sys.path.insert(0, k)
+sys.dont_write_bytecode = True
+import kozmetik_liste
+oyun = kozmetik_liste.satir(kok) + oyun
 assert '</script' not in oyun.lower()
 # N87: kodla çizilen yedek kutu yok; bu görseller eksikse derleme durur
 eksik = [g for g in ('panel_kucuk', 'konusma_kutusu') if not os.path.exists(os.path.join(kok, 'assets', g + '.webp'))]

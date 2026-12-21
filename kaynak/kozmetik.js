@@ -140,6 +140,49 @@ var Kozmetik = (() => {
     return g;
   }
 
+  // ---- N150: görsel dosya eşlemesi. İşlenmiş dosyalar assets/kozmetik/ altına konur; derle.py listeyi KOZMETIK_DOSYA olarak
+  // gömer: { "dosya.uzantı": [adres, yanindaki_ad.json | null] }. Listede olmayan dosya İSTENMEZ (404 yok): işlev null döner,
+  // çağıran varsayılan görünümü çizer. Sayfa animasyonu (hale, isabet) için yanında kare bilgisi şart:
+  // kizilay_hale.json = {"frameWidth":..,"frameHeight":..,"frames":..,"ax":..,"ay":..,"sure":..}
+  const EK = { kizil_ay: "kizilay" }, // set kimliği -> dosya adı eki; eki olmayan setin görseli yoktur
+    KULE_AD = { archer: "gozcu", barracks: "kisla", fire: "ejder", frost: "ayaz", ballista: "balista", storm: "firtina" },
+    SEVIYELER = [1, 2, 3],
+    EFEKTLER = { hale: { karisim: "ADD" }, isabet: { karisim: "ADD" }, tac_giyme: { video: !0 } },
+    SESLER = { tac_giyme: "tac_giyme_fanfar", isabet: "kizilay_isabet" },
+    liste = (m) => m ?? (typeof KOZMETIK_DOSYA !== "undefined" ? KOZMETIK_DOSYA : {});
+
+  // parçanın uzantısız dosya adı; kule parçasında seviye gerekir
+  function dosyaAdi(parca, seviye = 1) {
+    const s = SETLER.find((x) => EK[x.id] && YUVALAR.some((y) => parca === parcaId(y, x.id)));
+    if (!s) return null;
+    const y = yuvasi(parca),
+      kok = y.startsWith("kule_") ? (SEVIYELER.includes(seviye) ? "kule_" + KULE_AD[y.slice(5)] + "_" + seviye : null) : y === "zafer" ? "zafer_tepelik" : y;
+    return kok && kok + "_" + EK[s.id];
+  }
+  // parçanın görsel adresi; yoksa null (varsayılan görünüm)
+  const parcaDosyasi = (parca, seviye, mevcut) => liste(mevcut)[dosyaAdi(parca, seviye) + ".webp"]?.[0] ?? null;
+  const parcaHazir = (parca, mevcut) => (yuvasi(parca)?.startsWith("kule_") ? SEVIYELER : [1]).every((n) => parcaDosyasi(parca, n, mevcut));
+  // set efekti: hale / isabet (ADD karışım sayfası) ya da tac_giyme (arka plan videosu, mp4 şart); eksikse null
+  function efekt(set, ad, mevcut) {
+    const e = EFEKTLER[ad];
+    if (!e || !EK[set]) return null;
+    const m = liste(mevcut),
+      kok = EK[set] + "_" + ad;
+    if (e.video) return m[kok + ".mp4"] ? { video: [".mp4", ".webm"].map((u) => m[kok + u]?.[0]).filter(Boolean) } : null;
+    const x = m[kok + ".webp"];
+    return x?.[1] ? { url: x[0], karisim: e.karisim, ...x[1] } : null;
+  }
+  const vitrin = (set, mevcut) => (EK[set] ? (liste(mevcut)["vitrin_" + EK[set] + ".webp"]?.[0] ?? null) : null);
+  // Mağazada yalnız görseli tam olan ürün görünür. Set ürününe vitrin, ayrıca üç efekt gerekir (set ürünleri canlı kademedir).
+  // Yalnız LİSTEYİ süzer: satın alınmışı geri yükleme ve sahiplik bundan etkilenmez.
+  function satistaMi(u, mevcut) {
+    if (!u.parcalar.every((p) => parcaHazir(p, mevcut))) return !1;
+    if (u.tur === "parca") return !0;
+    const setler = SETLER.filter((s) => u.parcalar.includes(parcaId("kale", s.id)));
+    return setler.every((s) => vitrin(s.id, mevcut) && Object.keys(EFEKTLER).every((a) => efekt(s.id, a, mevcut)));
+  }
+  const satistakiUrunler = (mevcut) => URUNLER.filter((u) => satistaMi(u, mevcut));
+
   // Set nişanı (yalnız görsel: kale üstünde hale + zafer fanfarı): setin bütün parçaları sahipse. Saklanmaz, türetilir.
   const nisanlar = (kayit) => {
     const p = new Set(sahip(kayit));
@@ -245,6 +288,6 @@ var Kozmetik = (() => {
     return !0;
   }
 
-  return { ACIK, KULELER, YUVALAR, SETLER, FIYAT, OZELLIK, GUC, TAVAN, UCRETSIZ, URUNLER, TOREN, REPLIK, bul, parcaId, setParcalari, yuvasi, sahip, sahipMi, satinAlindi, elmasIleAl, geriYukle, kusan, setKusan, gorunum, nisanlar, setKademesi, seferMi, savasGucu, onizleme, onizlemeOyna, toren, torenBitti, vakaYaz, vakaMetni };
+  return { ACIK, KULELER, YUVALAR, SETLER, FIYAT, OZELLIK, GUC, TAVAN, UCRETSIZ, URUNLER, TOREN, REPLIK, bul, parcaId, setParcalari, yuvasi, sahip, sahipMi, satinAlindi, elmasIleAl, geriYukle, kusan, setKusan, gorunum, nisanlar, setKademesi, seferMi, savasGucu, EK, EFEKTLER, SESLER, dosyaAdi, parcaDosyasi, parcaHazir, efekt, vitrin, satistaMi, satistakiUrunler, onizleme, onizlemeOyna, toren, torenBitti, vakaYaz, vakaMetni };
 })();
 if (typeof module === "object") module.exports = Kozmetik;

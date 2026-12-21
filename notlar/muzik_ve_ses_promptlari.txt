@@ -870,3 +870,15 @@ Nerede: Kıyı ve liman bölümlerinin ortam sesi.
 ---
 Stormy coastal harbor ambience: waves crashing on rocks and wooden piers, creaking ship ropes and timbers, seagulls crying in strong wind, distant rumble of the sea, seamless loop, no music, no voice.
 ---
+
+[142] tac_giyme_fanfar.mp3   (SFX · 4 sn)
+Nerede: Kızıl Ay kozmetik setinin Taç Giyme töreni.
+---
+A short royal coronation fanfare: heavy deep war drums, then a proud brass fanfare of French horns and trumpets, ending with one single clear bell toll that rings out. Dark fantasy, solemn and triumphant, no voice, no choir.
+---
+
+[143] kizilay_isabet.mp3   (SFX · 0,6 sn)
+Nerede: Kızıl Ay kozmetik kulelerinin isabet efekti.
+---
+A single short muffled burst of fire exploding on impact, followed by a thin metallic ring. Dry, close, punchy game sound effect, no music, no voice, no long tail.
+---

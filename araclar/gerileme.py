@@ -265,6 +265,9 @@ def _():
         with open(t, 'rb') as f: return '"' + m.group(1) + '?v=' + hashlib.md5(f.read()).hexdigest()[:8] + '"'
     yv = json.loads(oku('araclar/yuvalar.json')); yv.pop('_aciklama', None)
     kod = 'const YUVALAR = ' + json.dumps(yv, separators=(',', ':')) + ';\n' + oku('kaynak/arayuz.js') + oku('kaynak/vakayiname.js') + oku('kaynak/gelir.js') + oku('kaynak/analitik.js') + '\n' + oku('kaynak/oyun.js')
+    sys.path.insert(0, yol('kaynak')); sys.dont_write_bytecode = True
+    import kozmetik_liste
+    kod = kozmetik_liste.satir(yol()) + kod
     bek = oku('kaynak/sablon.html').replace('/*OYUN_KODU*/', re.sub(r'"((?:assets|ses|canli|acilis)/[^"?]+)"', izli, kod))
     return [] if bek == oku('index.html') else ['index.html kaynakla uyuşmuyor: python kaynak/derle.py']
 
