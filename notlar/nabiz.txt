@@ -1,1 +1,2 @@
 18:32 durtme: 17:43'ten beri commit yok. N132 kalibrasyondaysan ara ilerleme commit'i at (kac kusur denendi/bulundu); durduysan main'i cek, N132'den devam.
+21.12 18:36 | bg-a+bg-b birlestirildi (bagimsiz goz tur1 duzeltmeleri); TR/EN tam gecit kosuyor, sonra push ve tur2
