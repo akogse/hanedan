@@ -93,3 +93,6 @@ Analitik olayları cihazda tutuluyor; harici testçilerin sayaçları bize ulaş
 10. **Abonelik + sezon kartı** ikisi birden mi, önce yalnız kart mı? (öneri: önce kart, abonelik veriye göre)
 11. **Günün Kuşatması ve ligler.** Günlük savaş zaten var. Tek deneme + sıralama için sunucu gerekir: kapalı test sonrasına bırakılsın mı? (öneri: evet)
 12. **İki yol sorusu** ilk açılışta sorulsun mu? (öneri: hayır; "geç" düğmesi + Ayarlar anahtarı)
+
+## Takip — 21 animasyonun KTX2 kayıtları (21 Aralık)
+Yeni sayfalar webp yükleniyor; ekran kartı belleği arttı. KTX2 yeniden üretilmeli (kaynak webp -> kaynak-gorseller dalı).
