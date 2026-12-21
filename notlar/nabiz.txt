@@ -1,1 +1,2 @@
 14:50 | inceleyen: N126 devam | sıradaki: N126
+21.12 14:46 | N126 alindi: kesik animasyon kaynagi alt ajanda araniyor; gecit bitince push, sonra ekran bagimsiz denetimler yeni surumde kosulacak
