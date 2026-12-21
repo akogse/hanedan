@@ -1,4 +1,4 @@
-"""kaynak/vakayiname.js + kaynak/oyun.js + kaynak/sablon.html -> index.html. Kullanim: python3 kaynak/derle.py"""
+"""kaynak/vakayiname.js + kaynak/arayuz.js + kaynak/oyun.js + kaynak/sablon.html -> index.html. Kullanim: python3 kaynak/derle.py"""
 import os, re
 k = os.path.dirname(os.path.abspath(__file__))
 kok = os.path.dirname(k)
@@ -9,6 +9,11 @@ oyun = open(os.path.join(k, 'analitik.js'), encoding='utf-8').read() + '\n' + oy
 # gelir kuralları (N142: teklif, son direniş, uzak ayar)
 oyun = open(os.path.join(k, 'gelir.js'), encoding='utf-8').read() + oyun
 oyun = open(os.path.join(k, 'vakayiname.js'), encoding='utf-8').read() + oyun
+# arayüz bileşenleri; iç yuvalar geçidin okuduğu dosyadan gömülür (tek kaynak)
+import json
+yuvalar = json.load(open(os.path.join(kok, 'araclar', 'yuvalar.json'), encoding='utf-8'))
+yuvalar.pop('_aciklama', None)
+oyun = 'const YUVALAR = ' + json.dumps(yuvalar, separators=(',', ':')) + ';\n' + open(os.path.join(k, 'arayuz.js'), encoding='utf-8').read() + oyun
 assert '</script' not in oyun.lower()
 # N87: kodla çizilen yedek kutu yok; bu görseller eksikse derleme durur
 eksik = [g for g in ('panel_kucuk', 'konusma_kutusu') if not os.path.exists(os.path.join(kok, 'assets', g + '.webp'))]
