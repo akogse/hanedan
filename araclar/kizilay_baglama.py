@@ -44,6 +44,7 @@ def oyna(br, koz, ad):
     print(ad, 'kule dokulari', anah, flush=True)
     pg.locator('canvas').first.screenshot(path=os.path.join(CIKTI, f'savas_{ad}.png'))
     out = {'dokular': anah, 'bilgi': bilgi}
+    out['namlu'] = pg.evaluate("()=>window.__game.scene.getScene('Battle').towers.filter(Boolean).map(t=>{const n=t.namlu({x:t.x+100,y:t.y}); return [t.def.id,t.level,+n.x.toFixed(2),+n.y.toFixed(2)]})")
     pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle'); window.__isabet=0; window.__ates=0; const f=b.fx.efx.bind(b.fx); b.fx.efx=(k,...a)=>{ if(/_isabet$/.test(k)) window.__isabet++; return f(k,...a)}; window.__mermi=0; const fe=Me.prototype.finish; Me.prototype.finish=function(...a){window.__mermi++; return fe.apply(this,a)}; }")
     if PERF:
         pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle'); b.castleHp=b.castleMax; b.setSpeed(2); b.startNextWave(); }")
@@ -68,5 +69,7 @@ with sync_playwright() as p:
     br = p.chromium.launch(channel='chrome', headless=True, args=['--ignore-gpu-blocklist', '--enable-gpu-rasterization'])
     s = {ad: oyna(br, koz, ad) for ad, koz in (('kapali', False), ('acik', True))}
     br.close()
+fark = [(a, b) for a, b in zip(s['kapali']['namlu'], s['acik']['namlu']) if a != b]
+print('NAMLU kapali/acik farki (hareketli sayfa inince varsayilan kule ~%14 yukselir; kozmetik durağan-resim formulunu kullanir, gerileme t_kozmetik_guc icin):', fark or 'yok')
 json.dump(s, open(os.path.join(CIKTI, 'sonuc.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 srv.shutdown()
