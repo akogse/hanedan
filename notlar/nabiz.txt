@@ -61,3 +61,4 @@
 21.12 23:56 | PUSH N150(2,3): kozmetik dosya adlari eslendi (cizim kancasi henuz yok, gorseller gelince yazilacak), kirp_ktx gecitte kirmizi verdigi dogrulandi. (1) ses uretimi ses-tetik-n150 dalinda basladi
 21.12 23:57 | N150(1) SES URETILEMEDI: ElevenLabs aboneliginde odeme basarisiz (payment_issue), 0 kredi harcandi. Kullanici faturayi odemeli; onay_bekleyen'e yazildi
 22.12 00:18 | Gece dongusu: yeni N gorevi yok; arayuz takimi harita+brifing gruplari suruyor
+22.12 00:36 | ALDIM N151: arayuz takimi kolu once yazi/rakam yuvalarina yonlendirildi; 15 goz bulgusu ve grup 3-4 sonra
