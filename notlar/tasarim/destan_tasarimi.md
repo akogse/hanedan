@@ -56,3 +56,11 @@ Her seslendirilen replik yazılı da görünür (altyazı, her zaman açık seç
 - HANEDAN ARMASI: ilk açılışta oyuncu kendi armasını seçer (kalkan şekli + hayvan + renk; hazır parçalı görseller). Arma sancaklarda, kale kapısında, vakayiname mühründe, paylaşılan sayfalarda görünür. En ucuz 'bu benim hanedanım' hissi.
 - YAŞAYAN KALE: kampanya ilerledikçe kale görsel olarak değişir — kıl payı kurtulduğu savaşın yarası surda kalır, kazanılan zaferler burçlara sancak ekler, bölge sonlarında yeni sur katı. Harita/menüde oyuncunun kalesi onun geçmişini gösterir (aşamalı görseller, kod çizimi yok).
 - GÜNÜN KUŞATMASI: her gün herkese aynı ferman+harita; tek deneme hakkı, sıralama tablosu. Yeni içerik gerektirmez (fermanları kullanır), her gün geri dönme sebebi verir. Sunucu gerektirir → kapalı test sonrası karar.
+
+## 11. GELİR MODELİ (kullanıcıyla konuşuldu, 21 Ara 18:50) — ilke: para ZAMAN kazandırır, SIRALAMA satın almaz
+- SEFER FERMANI (sezon kartı, ~30 gün, ücretsiz + ücretli şerit): ana gelir motoru. Oynayarak açılır; ücretli şerit hız + kozmetik (arma, kale görünümü, sancak) verir.
+- HANEDAN ÜYELİĞİ (aylık abonelik): reklamsız, günlük elmas, çift sandık. Düzenli gelir.
+- BAŞLANGIÇ PAKETİ: ilk 3 günde tek seferlik, çok uygun; ilk ödemeyi yaptırmak sonrakileri 5-10 kat kolaylaştırır.
+- ÖDÜLLÜ REKLAM yalnızca oyuncunun seçtiği yerde (2x ödül, ikinci şans); zorla reklam YOK.
+- REKABET: Günün Kuşatması + haftalık 30 kişilik ligler (Bronz/Gümüş/Altın/Taht), Game Center / Play Games sıralamaları. Lig savaşlarında seviyeler EŞİTLENİR — beceri konuşur.
+- Asıl çarpan kullanıcı sayısı ve tutundurma: paylaşılabilir vakayiname sayfaları, mağaza öne çıkarma (Apple el emeği sanatı ve adil modeli ödüllendirir), çok dil (TR/EN + sonra DE/RU/PT-BR/ES), kapalı test verisiyle ilk 10 dakikanın cilası.
