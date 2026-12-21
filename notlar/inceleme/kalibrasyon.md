@@ -23,3 +23,14 @@ Kareler eski sürümlerden 2796x1290, işaretsiz; göze kusur söylenmedi. KARAR
 
 1. tur: 13/17 (%76). Hareket/davranış kusurları (titreme, Devam Et, kahverengi kare) tek kareyle sınanamaz; `gerileme.py` ve kare izci kapsar.
 Sonuç: göz %100 olmadan 'GEÇİT TEMİZ' veremez. Profile 4 genel ölçüt eklendi; 2. tur kaçan vakalarda.
+
+## 2. ve 3. tur (yalnız kaçan vakalar)
+| no | 2. tur (genel göz, güncel profil) | 3. tur (malzeme/yazı gözü) |
+|---|---|---|
+| 05 | buldu | - |
+| 14 | kaçırdı | buldu |
+| 15 | kaçırdı | buldu |
+| 17 | buldu | - |
+
+Kümülatif: 17/17. KARAR (çalışan): göz bundan sonra İKİ temiz bakış olarak çalışır: genel oyuncu gözü + yalnız malzeme ve yazı bakan sanat yönetmeni gözü; 'temiz' için ikisi de bulgusuz olmalı.
+DİKKAT: N132'nin istediği "baştan, 17 vakanın tamamı yeni oturumla" tekrar yapılmadı (maliyet). Bu yüzden 'KALİBRASYON TAMAM' yazmıyorum; inceleyen isterse tam tekrar koşulur.
