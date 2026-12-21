@@ -1,15 +1,38 @@
 # N139 test sonuçları (21 Aralık 2026)
 
-**Emülatör KULLANILMADI** (bu makinede Java yok, kurulmadı). Aşağıdaki servis ve yük sonuçları, Firestore API'sinin bir alt kümesini
-taklit eden bellek içi sahte veritabanına (`sunucu/test/sahte_db.js`) karşıdır.
+Firebase Local Emulator Suite çalıştırıldı (N149-3): firebase-tools 16.0.1, Firestore emülatörü 1.23.0, taşınabilir
+Temurin JRE 25.0.5 (firebase-tools 16, Java 25 ister). Proje kimliği `demo-hanedan`; gerçek projeye bağlanılmadı, dağıtım yok.
 
-| Sınama | Durum |
-|---|---|
-| Saf modüller (15), servisler (9), istemci modülü (3), sarmalayıcı yükleme (1): `npm test` | 28/28 geçti |
-| Yük/yarış betiği 240 oyuncu, 9 ayrı tohum + 600 oyuncu | değişmezler sağlandı |
-| Firestore güvenlik kuralları ve `kurallar.test.mjs` | **ÇALIŞTIRILMADI** |
-| Cloud Functions emülatörde / dağıtım / zamanlayıcı / App Check / FCM | **ÇALIŞTIRILMADI** |
-| Sorgu dizinleri (`firestore.indexes.json`) | **ÇALIŞTIRILMADI** |
+| Sınama | Komut (`sunucu/`) | Durum |
+|---|---|---|
+| Birim sınamaları (sahte db) | `npm test` | 38/38 |
+| Firestore güvenlik kuralları | `npm run kurallar` | 5/5, emülatör |
+| 28 Cloud Function: Auth + Firestore + Functions | `npm run islevler` | hepsi geçti, emülatör |
+| App Check zorunluluğu (belirteçsiz çağrı reddi) | `APP_CHECK=1 npm run islevler` | geçti, emülatör |
+| Yük/yarış 200 oyuncu, 3 tohum | `npm run yuk:emulator` | değişmezler sağlandı, istemciye ulaşan çakışma 0 |
+| Zamanlanmış 3 işlev | `islevler` içinde `.run()` | emülatör db'sine karşı geçti; zamanlayıcının tetiklemesi sınanmadı |
+| FCM gönderimi | sahte `send` | gerçek FCM **sınanmadı** (emülatörü yok, proje ister) |
+| Sorgu dizinleri (`firestore.indexes.json`) | | **sınanamadı**: emülatör dizin şartı aramaz |
+| App Attest / Play Integrity, belirteç imzası | | **sınanamadı**: emülatör imza doğrulamaz |
+| Remote Config şablonu | | yalnız JSON ayrıştırıldı |
+| Dağıtım | | yapılmadı |
+
+## Emülatörün bulduğu ve düzeltilen hatalar
+1. **`davetKodum` her çağrıda `internal` veriyordu** (üretimde de verirdi): sarmalayıcı 5. parametre olarak `auth` geçiyor,
+   `davet.kodum` onu rastgele sayı üreteci sanıyordu. `functions/index.js`; sınama `sarmalayici.test.js` içine eklendi.
+2. **Aynı ittifaka aynı anda katılma "Transaction lock timeout" ile düşüyordu** (200 oyunculu yük, 8 yinelemeye rağmen).
+   Admin SDK okurken belgeyi kilitler. Ortak belgeye giden `katil`, `vurusBitir`, lig yerleştirme ve `davetKullan` artık
+   süreç içinde sıraya giriyor (`servis/ortak.js sirayla`); sunucu ABORTED'ı `aborted` olarak döndürüyor (istemci yineler).
+   **Sınır:** sıra süreç başınadır; birden çok örnek (en çok 10) yine yarışır ve yük betiği tek süreçtir, bunu sınamaz.
+   Emülatörün kilit davranışı da üretimle birebir değildir.
+
+## Emülatör yük çıktısı (200 oyuncu, varsayılan tohum)
+```
+sureSn 46.8 · istek 3343 · istek kaybı 252 · yanıt kaybı 292 · çift gönderim 420 · istemci yinelemesi (ABORTED) 0
+en uzun çağrı (ms): davetKullan 10997, profil 4797, vurusAc 4274, denemeBitir 3926 (tohum 7: 6781), katil 708
+```
+Süreler 200 isteğin aynı anda tek makinedeki emülatöre yığılmasını ölçer; üretim gecikmesi değildir. `davetKullan`
+aynı koda 199 istek sıraya girdiği için en uzundur. Sıraya alma tek süreçli sahte db koşusunu yavaşlattı (600 oyuncu: 23 sn -> 87 sn): ortak belge başına iş artık tek tek yürür.
 
 ## Yük betiğinin kapsadığı
 Aynı anda boss vuruşu; istek kaybı ve yanıt kaybı (aynı istekId ile yineleme); çift gönderim; saat hilesi; uydurma özet/puan;

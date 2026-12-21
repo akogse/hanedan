@@ -1,5 +1,5 @@
-// Firestore güvenlik kuralı testleri. DURUM: ÇALIŞTIRILMADI (emülatör Java ister; bu makinede yok).
-// Java gelince: cd sunucu && npm install && npx firebase-tools emulators:exec --only firestore --project demo-hanedan "node --test test/kurallar.test.mjs"
+// Firestore güvenlik kuralı testleri (emülatör; Java 25 ister).
+// cd sunucu && npm install && npm run kurallar
 import test from "node:test";
 import fs from "node:fs";
 import { initializeTestEnvironment, assertFails, assertSucceeds } from "@firebase/rules-unit-testing";

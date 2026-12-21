@@ -1,6 +1,6 @@
 // Davet kodu (iki tarafa ödül) ve yayıncı kodu (oyuncuya küçük ödül; yayıncı sayacı).
 // Gelenin ödülü hemen; davet edeninki ve yayıncının "etkin" sayısı gelen ilk gerçek savaşını oynayınca.
-const { oku, kullanici } = require("./ortak");
+const { oku, kullanici, sirayla } = require("./ortak");
 const { olmaz, yok, gecersiz, sinir } = require("../cekirdek/hata");
 const Z = require("../cekirdek/zaman");
 const D = require("../cekirdek/davet");
@@ -54,7 +54,7 @@ async function davetKullan(db, uid, { kod } = {}, simdi) {
   const k_ = D.kodDuzle(kod);
   if (!k_) throw gecersiz("kod");
   await denemeSay(db, uid, simdi);
-  return db.runTransaction(async (tx) => {
+  return sirayla("davet/" + k_, () => db.runTransaction(async (tx) => {
     const kullanan = await kullanici(tx, db, uid), x = await oku(tx, db.doc("davet_kodlari/" + k_));
     if (!x) throw yok("kod");
     if (kullanan.davetEden === x.uid) return { odul: D.ODUL_GELEN };
@@ -65,7 +65,7 @@ async function davetKullan(db, uid, { kod } = {}, simdi) {
     tx.update(db.doc("kullanicilar/" + x.uid), { davetSayisi: (davetci.davetSayisi || 0) + 1 });
     tx.set(db.doc("kullanicilar/" + uid + "/oduller/davet"), { ...D.ODUL_GELEN, t: simdi, alindi: false });
     return { odul: D.ODUL_GELEN };
-  });
+  }, { maxAttempts: 25 }));
 }
 
 // yayinci_kodlari/{KOD} konsoldan/yönetim betiğinden açılır: {yayinciId, aktif, sayi, tavan?, son?}; "etkin" alanını sunucu tutar

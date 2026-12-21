@@ -1,5 +1,5 @@
 // İttifak (kur/katıl/ayrıl/rol/at) ve haftalık ortak boss.
-const { oku, kullanici } = require("./ortak");
+const { oku, kullanici, sirayla } = require("./ortak");
 const { gecersiz, olmaz, yok, yetkisiz, sinir, kimlik } = require("../cekirdek/hata");
 const { adDenetle, duzle } = require("../cekirdek/sohbet");
 const B = require("../cekirdek/boss");
@@ -33,7 +33,7 @@ async function kur(db, uid, { ad, istekId } = {}, simdi) {
 
 async function katil(db, uid, { id } = {}, simdi) {
   if (typeof id !== "string" || !/^[A-Za-z0-9_-]{1,129}$/.test(id)) throw gecersiz("ittifak");
-  return db.runTransaction(async (tx) => {
+  return sirayla("ittifak/" + id, () => db.runTransaction(async (tx) => {
     const k = await kullanici(tx, db, uid), i = await oku(tx, yol(db, id));
     if (k.ittifakId === id) return { id };
     if (k.ittifakId) throw olmaz("zaten_uye");
@@ -43,7 +43,7 @@ async function katil(db, uid, { id } = {}, simdi) {
     tx.set(uyeYol(db, id, uid), { gercek: true, uid, ad: k.ad, ...G.alanlar(k), rol: "uye", katilma: simdi });
     tx.update(db.doc("kullanicilar/" + uid), { ittifakId: id });
     return { id };
-  });
+  }, { maxAttempts: 25 }));
 }
 
 // cikan == eden: ayrılma; değilse atma. Lider ayrılırsa en kıdemli yardımcı (yoksa üye) lider olur; son üye ittifakı kapatır.
@@ -117,7 +117,10 @@ async function vurusBitir(db, uid, { vurusId, hasar } = {}, simdi) {
   if (typeof vurusId !== "string" || !/^[A-Za-z0-9_-]{1,129}$/.test(vurusId)) throw gecersiz("vurus");
   if (!Number.isInteger(hasar) || hasar < 0) throw gecersiz("hasar");
   const ref = db.doc("kullanicilar/" + uid + "/denemeler/" + vurusId);
-  return db.runTransaction(async (tx) => {
+  // boss belgesi ittifak başınadır: sıra anahtarı için vuruş kaydı önce okunur
+  const on = (await ref.get()).data();
+  if (!on) throw yok("vurus");
+  return sirayla("boss/" + on.ittifakId, () => db.runTransaction(async (tx) => {
     const v = await oku(tx, ref);
     if (!v) throw yok("vurus");
     if (v.sonuc) return v.sonuc;
@@ -137,7 +140,7 @@ async function vurusBitir(db, uid, { vurusId, hasar } = {}, simdi) {
     }
     tx.set(ref, { ...v, sonuc });
     return sonuc;
-  }, { maxAttempts: 25 });
+  }, { maxAttempts: 25 }));
 }
 async function bossOdulu(db, uid, { hafta } = {}, simdi) {
   if (!Number.isInteger(hafta)) throw gecersiz("hafta");
