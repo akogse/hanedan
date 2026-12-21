@@ -9,3 +9,4 @@
 21.12 19:03 | PUSH: Kol D (vakayiname, kapali) ve Kol C N138 (gelir, kapali) birlestirildi; goz tur2 duzeltme ve Kol B suruyor
 21.12 19:12 | ALDIM N139: Kol E (sunucu, emulator, hesapsiz) basliyor
 21.12 19:14 | N132: 17 vaka hazir, 4 temiz goz bakiyor (KARAR: vaka basina ajan yerine 4 grup, maliyet). Kol B, E, goz tur2 duzeltme suruyor
+21.12 19:20 | PUSH Kol B (21 animasyon, gecit 0). N132: 4 goz raporu geldi, puanlaniyor
