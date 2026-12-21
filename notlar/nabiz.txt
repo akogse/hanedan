@@ -77,3 +77,4 @@
 22.12 01:10 | KOLLAR: 5 aktif (A0, N152 kural, N156 kizilay, A1b belgeler, A2 paket11 listesi), RAM %69. Kota: bilmiyorum
 22.12 01:11 | PUSH N151 kismi: ust cubuk rakamlari/brifing hap+fiyat plakalari yazi boyunda buyuyor (kucultme yok), brifing goz bulgulari. Tam gecit TR/EN 0. Kalan N151 maddeleri suruyor
 22.12 01:12 | ALDIM N161: Paket 11 en az istek ilkesi (izgara) kola iletildi; Firebase ucretsiz katman/maliyet degerlendirmesi kolu basladi (N139/maliyet.md). Birlestirme: A1+N153+derinlik+takim n117'de, tam gecit kosuyor
+22.12 01:13 | ALDIM N162: Paket 11 parca parca; 11a (Kizil Ay yeniden + menzil halkasi + panel golgesi/cerceve/rodaj maskesi) bu gece, listeyi yazan kola iletildi
