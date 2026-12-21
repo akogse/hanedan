@@ -3,7 +3,7 @@
 Bu belge yalnız hazırlıktır: App Store Connect, Codemagic ayarı ve `codemagic.yaml` dağıtım hedefi DEĞİŞTİRİLMEDİ, derleme başlatılmadı.
 
 ## 1. Oyun içi isimsiz sayaçlar (`kaynak/analitik.js`)
-- Yer: cihazda `localStorage["hk-analitik"]`. Hiçbir adrese gönderilmez; yeni hizmet/hesap yok; kimlik ve tarih-saat tutulmaz.
+- Yer: cihazda `localStorage["hk-analitik"]`. Hiçbir adrese gönderilmez; yeni hizmet/hesap yok; kimlik ve saat tutulmaz (yalnız gün numarası). Gelir ölçümleri (N138): `notlar/olcum.md`.
 - Tutulan: oturum sayısı, toplam etkin süre, son 50 oturumun süresi; bölüm (ve zorluk) başına başlangıç / devam / zafer / yenilgi / bırakma, süre, bırakma dalgası; ilk 10 dakika hunisi (acilis, intro, harita, b1–b3 basla/zafer/yenilgi, dk5, dk10; saniye).
 - Arka plandaki süre sayılmaz; 5 dk üstü aradan dönüş yeni oturumdur. Uygulama savaş ortasında kapatılırsa sonraki açılışta "bırakma" sayılır.
 - Ölçüm eklenmeden önce kaydı olan oyuncuda huni tutulmaz (`eski: true`).

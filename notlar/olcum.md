@@ -1,0 +1,27 @@
+# Ölçüm paneli (N138)
+
+## Veri nereden
+| ölçüm | kaynak |
+|---|---|
+| D1 / D7 / D30, ödeme oranı, ARPDAU, LTV30, reklam oranları | cihazdaki `Analitik.ozet()` + `Analitik.panel([...])` |
+| Mağaza tarafı tutunma ve satış (kod gerekmez) | App Store Connect → App Analytics / Sales and Trends (tutunma yalnız paylaşımı açan kullanıcılardan) |
+| Reklam geliri, gösterim | AdMob panosu (cihaz reklam gelirini bilmez) |
+
+**Sınır:** özetler cihazdan çıkmıyor; elde toplanmadan panel hesaplanamaz. Toplama yolu karar bekliyor (`inceleme/kapali_test.md` §1). O zamana kadar App Store Connect + AdMob kullanılır.
+
+## Hesap
+`Analitik.panel(ozetler, { bugun, reklamGeliri, net, fiyat })`
+- `bugun`: gün numarası (yerel gün, 1970'ten). `reklamGeliri`: aynı dönemin AdMob USD toplamı. `net`: mağaza payından sonra kalan (küçük işletme programı 0,85; standart 0,70). `fiyat`: ürün → USD (`MAGAZA[k].fiyat.en`, örn. `{ p1: 4.99, muhur: 4.99 }`). Verilmeyen ürün 0 sayılır.
+- **Dn** = n. günü bitmiş cihazlar içinde n. gün açanlar. Ölçüm öncesinden kaydı olan (`eski`) girmez.
+- **Ödeme oranı** = en az bir satın alması olan / cihaz.
+- **ARPDAU** = (satın alma × fiyat × net + reklam geliri) / etkin cihaz-gün.
+- **LTV30** = ARPDAU × (D0–D1–D7–D30 arası doğrusal tutunma toplamı). D30 ölçülmeden boş. 30 günden ötesi uydurulmaz.
+- **Reklam izleme:** `reklamTamamlama` (izlenen / başlatılan ödüllü), `reklamIzleyenOrani`, `odulluGunBasina`, `gecisGunBasina`. Teklifin görülüp hiç dokunulmaması ölçülmüyor (arayüz çağrısı gerekir).
+
+## Karar eşiği (destan §12)
+Reklam bütçesi ancak LTV / CPI > 1,3 iken. LTV30 alt sınırdır; küçük örneklemde (< 100 cihaz) karar verilmez.
+
+## Süzme ve bilinen sapmalar
+- `gelir.yerli = false` (web demosu) özetleri panele verilmez. TestFlight satın almaları gerçek para değildir: kapalı test ARPDAU/LTV'si gelir sayılmaz.
+- Yeniden kurulumda geri yüklenen kalıcı ürünler yeni satın alma gibi sayılabilir.
+- Abonelik yenilemesi yalnız mağaza işlemi uygulamaya iletirse sayılır; kesin rakam mağaza raporundadır.

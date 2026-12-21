@@ -185,6 +185,39 @@ var('ios_privacy', 'T20: PrivacyInfo.xcprivacy derlemeye girmiyor', r'PrivacyInf
 var('sw_capacitor', 'N52: uygulama kabuğunda servis çalışanı kaydediliyordu', r'!window\.Capacitor', dosya='kaynak/sablon.html')
 var('siyah_acilis', 'N69: uygulamada açılış zemini siyah', r"isNativePlatform\?\.\(\)\) document\.documentElement\.style\.setProperty\('--bg', '#000000'\)", dosya='kaynak/sablon.html')
 
+# ---------------------------------------------------------------- N138: karanlık desen yasakları (destan_tasarimi.md §12)
+def _satis_metni():
+    """oyun.js'deki mağaza/reklam/sezon metinleri + sezon mantığı."""
+    return '\n'.join(l for l in oyun().split('\n') if re.match(r'\s*"(mg|reklam|sezon|ferman|uyelik|teklif)\.', l)) + '\n' + oku('kaynak/ekonomi_sezon.js')
+
+@kontrol('kd_son_sans', '§12: "son şans" baskısı')
+def _():
+    m = re.search(r'(?i)son şans|son fırsat|son saat|kaçırma|kaçırmadan|acele et|sadece bugün|tükeniyor|last chance|hurry|don.t miss|only today|running out', _satis_metni())
+    return [f'baskı ifadesi: {m.group(0)}'] if m else []
+
+@kontrol('kd_cift_birim', '§12: kafa karıştıran çift para birimi (satışta yalnız mevcut elmas/hazine)')
+def _():
+    out = []
+    g = govde(r'var MAGAZA = ')
+    fazla = set(re.findall(r'(\w+):', re.sub(r'"[^"]*"', '""', g))) - {'baslangic', 'p1', 'p2', 'p3', 'p4', 'reklamsiz', 'muhur', 'ad', 'elmas', 'hazine', 'bonus', 'fiyat', 'tr', 'en', 'gunluk', 'gun'}
+    if not g or fazla: out.append(f'MAGAZA tanımında beklenmeyen alan: {sorted(fazla)}')
+    birim = set(re.findall(r'kayit\.(\w+) = \(kayit\.\1 \?\? 0\) \+', oku('kaynak/ekonomi_sezon.js'))) - {'diamonds', 'treasure'}
+    if birim: out.append(f'sezonda yeni birim: {sorted(birim)}')
+    return out
+
+yok('kd_sans_kutusu', '§12: sezon/üyelik ödülünde şans kutusu', r'Math\.random', r'crypto\.getRandomValues', dosya='kaynak/ekonomi_sezon.js')
+yok('kd_sahte_sayim', '§12: sahte geri sayım (mağaza penceresinde kendi kendine işleyen sayaç)', r'setInterval', r'setTimeout', r'time\.addEvent', yer=r'magaza\(sekme')
+
+@kontrol('kd_sezon_testleri', '§12: gerçek geri sayım, şanssız ödül, geriye dönük açılış (birim testleri)')
+def _():
+    r = subprocess.run(['node', '--test', yol('araclar', 'ekonomi_testi.js')], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return [] if r.returncode == 0 else ['node --test araclar/ekonomi_testi.js kırmızı']
+
+@kontrol('kd_sezon_kapali', 'N138: sezon/üyelik oyuncuya kapalı')
+def _():
+    ac = [d for d in ('kaynak/oyun.js', 'kaynak/derle.py', 'index.html') if re.search(r'EkonomiSezon|ekonomi_sezon', oku(d))]
+    return [f'kapalı modül bağlanmış: {ac}'] if ac else []
+
 @kontrol('derleme_guncel', 'Birleştirmede index.html eski kalır: kaynaktaki düzeltme oyuna gitmez')
 def _():
     def izli(m):

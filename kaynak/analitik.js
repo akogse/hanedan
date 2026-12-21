@@ -1,5 +1,6 @@
 // N136 Kol C / N134-5: isimsiz oyun sayaçları (bölüm başlangıç/bitiş/bırakma, oturum süresi, ilk 10 dk hunisi).
-// YALNIZ CİHAZDA tutulur (localStorage "hk-analitik"); hiçbir adrese gönderilmez. Kimlik, tarih-saat, kişisel veri yok.
+// YALNIZ CİHAZDA tutulur (localStorage "hk-analitik"); hiçbir adrese gönderilmez. Kimlik, saat, kişisel veri yok (yalnız gün numarası).
+// Gelir ölçümleri (N138): etkin günler (D1/D7/D30), satın alma adetleri (oyun kaydından salt okunur), reklam sayıları.
 // Oyuna dokunmaz: Battle sahnesinin create / end / shutdown olaylarını dinler. Her hata sessizce yutulur.
 // derle.py bu dosyayı oyun.js'nin önüne ekler; oyun.js tek satırla bağlar: Analitik.bagla(game).
 var Analitik = (() => {
@@ -13,14 +14,56 @@ var Analitik = (() => {
     sonAn = 0,
     gizliAn = 0,
     yazilmayan = 0,
-    savas = null;
-  const sessiz = (f) =>
+    savas = null,
+    yerli = !1;
+  const gunNo = (ms = Date.now()) => Math.floor((ms - new Date(ms).getTimezoneOffset() * 6e4) / 864e5),
+    sessiz = (f) =>
       function (...a) {
         try {
           return f.apply(this, a);
         } catch {}
       },
     bos = () => ({ v: 1, oturum: 0, toplamSn: 0, oturumlar: [], bolum: {}, huni: {}, eski: !1, acik: null }),
+    gelirBos = () => ({ ilkGun: gunNo(), gunler: [], alim: {}, ilkAlimGunu: null, sonAlim: 0, odullu: {}, gecis: 0, sonGecis: null, yerli: !1 }),
+    bugun = () => {
+      const g = veri.gelir,
+        n = gunNo() - g.ilkGun;
+      // geri alınmış saat eksi gün yazmasın
+      if (n >= 0 && !g.gunler.includes(n) && g.gunler.length < 400) g.gunler.push(n);
+    },
+    // oyun kaydından yalnız okur: yeni satın almalar (magaza.alim) ve geçiş reklamı zamanı (reklam.gecisZaman)
+    kayitOku = sessiz(() => {
+      const k = JSON.parse(localStorage.getItem(KAYIT)),
+        g = veri.gelir;
+      let son = g.sonAlim;
+      for (const a of k?.magaza?.alim ?? []) {
+        if (!(a.t > g.sonAlim)) continue;
+        g.alim[a.k] = (g.alim[a.k] || 0) + 1;
+        g.ilkAlimGunu ??= Math.max(0, gunNo(a.t) - g.ilkGun);
+        son = Math.max(son, a.t);
+      }
+      g.sonAlim = son;
+      const z = k?.reklam?.gecisZaman ?? 0;
+      if (g.sonGecis !== null && z > g.sonGecis) g.gecis++;
+      g.sonGecis = z;
+    }),
+    reklam = (yer, ok) => {
+      const r = (veri.gelir.odullu[yer || "?"] ??= { basla: 0, izle: 0 });
+      r.basla++;
+      if (ok) r.izle++;
+      yaz();
+    },
+    // ödüllü reklam: oyunun reklamIzle işlevi sarılır (sonucu değiştirmez)
+    reklamSar = sessiz(() => {
+      if (typeof reklamIzle !== "function") return;
+      const asil = reklamIzle;
+      reklamIzle = function (sc, yer) {
+        return asil.apply(this, arguments).then((ok) => {
+          sessiz(reklam)(yer, ok);
+          return ok;
+        });
+      };
+    }),
     yaz = sessiz(() => {
       yazilmayan = 0;
       if (veri) localStorage.setItem(ANAHTAR, JSON.stringify(veri));
@@ -55,6 +98,10 @@ var Analitik = (() => {
         veri = bos();
         veri.eski = !!localStorage.getItem(KAYIT);
       }
+      veri.gelir = { ...gelirBos(), ...veri.gelir };
+      veri.gelir.yerli = yerli;
+      bugun();
+      kayitOku();
       birakildi();
       yeniOturum();
       adim("acilis");
@@ -66,6 +113,7 @@ var Analitik = (() => {
       sonAn = an;
       // askıdan dönüşte biriken boşluk süreye yazılmaz
       if (!veri || document.hidden || gecen <= 0 || gecen > 5 * TIK_MS) return;
+      bugun();
       const sn = gecen / 1000;
       veri.toplamSn += sn;
       veri.oturumlar[veri.oturumlar.length - 1] += sn;
@@ -80,6 +128,7 @@ var Analitik = (() => {
     gorunurluk = () => {
       if (document.hidden) {
         say();
+        kayitOku();
         gizliAn = Date.now();
         yaz();
         return;
@@ -129,13 +178,18 @@ var Analitik = (() => {
     tik = sessiz((game) => {
       say();
       for (const [sahne, ad] of [["Intro", "intro"], ["Map", "harita"]]) if (game.scene.isActive(sahne)) adim(ad);
-      if (++yazilmayan >= 10) yaz();
+      if (++yazilmayan >= 10) {
+        kayitOku();
+        yaz();
+      }
     });
   return {
     bagla: sessiz((game) => {
       if (bagli || !game) return;
       bagli = !0;
+      yerli = !!window.Capacitor?.isNativePlatform?.();
       yukle();
+      reklamSar();
       sonAn = Date.now();
       if (!sahneBagla(game)) game.events.once("ready", sessiz(() => sahneBagla(game)));
       document.addEventListener("visibilitychange", sessiz(gorunurluk));
@@ -143,6 +197,50 @@ var Analitik = (() => {
       setInterval(() => tik(game), TIK_MS);
       yaz();
     }),
+    // Panel hesabı (saf işlev; bkz. notlar/olcum.md). ozetler: cihazlardan alınmış ozet() çıktıları.
+    // secenek: bugun (gün no), reklamGeliri (USD, AdMob panosundan), net (mağaza payı sonrası oran), fiyat (ürün -> USD)
+    panel(ozetler, { bugun: b = gunNo(), reklamGeliri = 0, net = 0.85, fiyat = {} } = {}) {
+      const L = ozetler.filter((o) => o?.gelir),
+        oran = (a, c) => (c ? a / c : null),
+        tutunma = (n) => {
+          // ölçümden önce oynayanlar kohorta girmez; n. günü henüz bitmemiş cihaz sayılmaz
+          const u = L.filter((o) => !o.eski && b - o.gelir.ilkGun > n);
+          return oran(u.filter((o) => o.gelir.gunler.includes(n)).length, u.length);
+        };
+      let iap = 0,
+        odeyen = 0,
+        gun = 0,
+        basla = 0,
+        izle = 0,
+        gecis = 0,
+        izleyen = 0;
+      for (const o of L) {
+        const g = o.gelir,
+          a = Object.entries(g.alim),
+          r = Object.values(g.odullu);
+        gun += g.gunler.length;
+        gecis += g.gecis;
+        if (a.length) odeyen++;
+        for (const [k, n] of a) iap += (fiyat[k] ?? 0) * n;
+        for (const x of r) ((basla += x.basla), (izle += x.izle));
+        if (r.some((x) => x.izle)) izleyen++;
+      }
+      const d = { d1: tutunma(1), d7: tutunma(7), d30: tutunma(30) },
+        arpdau = oran(iap * net + reklamGeliri, gun);
+      // LTV30: ARPDAU x ilk 30 günde beklenen etkin gün (D0-D1-D7-D30 arası doğrusal)
+      let ltv30 = null;
+      if (arpdau !== null && d.d1 !== null && d.d7 !== null && d.d30 !== null) {
+        const nokta = [[0, 1], [1, d.d1], [7, d.d7], [30, d.d30]];
+        let toplam = 1;
+        for (let i = 1; i < nokta.length; i++) {
+          const [x0, y0] = nokta[i - 1],
+            [x1, y1] = nokta[i];
+          for (let x = x0 + 1; x <= x1; x++) toplam += y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
+        }
+        ltv30 = arpdau * toplam;
+      }
+      return { cihaz: L.length, ...d, odemeOrani: oran(odeyen, L.length), arpdau, ltv30, reklamTamamlama: oran(izle, basla), reklamIzleyenOrani: oran(izleyen, L.length), odulluGunBasina: oran(izle, gun), gecisGunBasina: oran(gecis, gun) };
+    },
     // okuma: kopya döner (hata ayıklama ve ileride destek iletisine özet eklemek için)
     ozet: sessiz(() => veri && JSON.parse(JSON.stringify(veri))),
   };
