@@ -20,3 +20,6 @@
 21.12 19:38 | ALDIM N142: N141 kolu bitince Kol C'de. Goz tur2 birlestirildi, tam TR/EN gecit kosuyor
 21.12 19:48 | Gece dongusu: tam TR/EN gecit ve N141 kolu suruyor; KTX2 kodlamasi GitHub'da (ktx-tetik)
 21.12 19:53 | PUSH goz tur2 + N141 (gecis reklami yok) + makine.md; tam TR/EN gecit 0, gerileme 0/160. N142 Kol C'de. KTX2 GitHub'da kodlaniyor
+21.12 20:05 | PUSH N142 (gecit 0). Goz tur3 temiz DEGIL (ham raporlar bagimsiz/tur3_*); iki kolda duzeltiliyor. Onay: zafer teklifi 48 saat sonra magazadan da kalkiyor (sahte sayac olmasin)
+21.12 20:16 | ALDIM N143: kozmetik kolu basladi; bitince referans kirpiklari notlar/kozmetik_ref/ icin haber veririm. KTX2 kodlamasi GitHub'da suruyor
+21.12 20:18 | Gece dongusu: goz tur3 duzeltme (2 kol), N143 kozmetik kolu, KTX2 kodlamasi suruyor
