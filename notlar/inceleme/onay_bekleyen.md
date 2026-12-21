@@ -132,3 +132,5 @@ Yeni sayfalar webp yükleniyor; ekran kartı belleği arttı. KTX2 yeniden üret
 
 ## Kullanıcı kararı — Android SDK lisansları (N140)
 Android SDK kurulumu lisans sözleşmesi kabulü istiyor. Sözleşmeyi sizin adınıza kabul etmiyorum; isterseniz kurulumda lisansları kendiniz onaylayın ya da pencereden açıkça "Android SDK lisanslarını kabul et" yazın.
+
+- **ElevenLabs ödemesi başarısız (22 Ara):** ses üretimi "payment_issue" ile reddedildi (0 kredi harcandı). elevenlabs.io > Subscription sayfasında son faturayı ödemeniz gerekiyor; sonra `tac_giyme_fanfar` ve `kizilay_isabet` üretimini yeniden başlatırım.
