@@ -18,3 +18,4 @@
 21.12 09:14 | bitti: Sentry sinama olayi (SENTRY_ENV=test) push | sirada: kullaniciyla derleme, sonra yaziRol
 21.12 09:23 | Android emulator kuruldu, APK derleniyor | sirada: bmgr yedek testi
 21.12 09:38 | bitti: Android yedek testi (T30-2) push | siradaki: 39 alti son satir
+21.12 09:41 | bitti: Android yedek testi + haftalik kart satiri push | sirada: kullanicidan Codemagic derlemesi (Sentry)
