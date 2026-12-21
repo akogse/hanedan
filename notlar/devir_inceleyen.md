@@ -38,3 +38,12 @@
 - Kişisel hesap: 12 test kullanıcısı x 14 gün kapalı test zorunlu → Android, iOS'tan önce başlamalı. Kullanıcı 14–15 Android'li Gmail adresi toplayacak.
 - Gizlilik: AdMob var → "veri toplanmıyor" beyan edilemez (H5). Gerçek AdMob kimlikleri + mağaza ürünleri kullanıcıyla konuşulacak.
 - Derleme #4c (hata-duzeltme) kullanıcı başlatıyor; telefon bulguları → profil (notlar/kullanici_goz_profili.md) + Paket 10.
+
+## DEVİR — 21 Ara 19:20 (inceleyen, yeni sohbete geçiş: eski sohbet çok uzadı, her mesaj kotayı hızlı yiyordu)
+- Komuta: GOREVLER.md en üst 'KOMUTA ZİNCİRİ' — emirleri inceleyen main'e yazar, çalışan harfiyen uygular; kullanıcıdan pencereye yazmasını İSTEME.
+- Aktif görevler: N130–N132 (gerileme kilidi ✓, yuva kuralı ✓, 35 kural test ✓, bağımsız göz tur1 ✓ ve bulguları düzeltildi; KALİBRASYON sürüyor) → N133 öncelik → N134 yol haritası → N135 (21 anim geldi, anim-yeniden-21 dalı; ulu kurt anim-yeniden dalı) → N136 çok kollu (A ana/UI takımı, B anim, C analitik+mağaza, D vakayiname+fermanlar, E Firebase) → N137 destan tasarımı → N138 gelir sistemleri → N139 Firebase altyapısı.
+- Tasarım belgeleri: notlar/tasarim/vakayiname.md, notlar/tasarim/destan_tasarimi.md (§9 sözlü+yazılı hikâye, §10 arma/yaşayan kale/günün kuşatması, §11-13 gelir, sıralamalar günlük/haftalık/aylık, günlük teklifler, hazine, ittifaklar, davet, yerel etkinlik, sezon kahramanı, yayıncı kodu). Kullanıcı hepsini onayladı; altyapı ŞİMDİ paralel (kullanıcı kararı).
+- Bekleyen kullanıcı işleri: Firebase projesi + kart (Blaze, 10$ bütçe uyarısı) — çalışan firebase_kurulum.md hazırlayınca; Google Play hesabı; vakayiname + ferman vitrini görsel paketleri (inceleyen hazırlayacak, arayüz takımı oturunca).
+- Kota: haftalık %13 (21 Ara 19:14), Pazar 04:00 sıfırlanır; günde ~%16 bütçe. Darboğaz 5 saatlik oturum. Oturum başında kullanıcıdan iki yüzdeyi iste.
+- Saatlik kontrol: yeni sohbette send_later ile 60 dk'da bir kur (kısa, görüntüsüz; hata-duzeltme + kol dalları, makine.md, kalibrasyon.md).
+- Sesli görüşmede yalnızca 'Claude' diye başlayan sözler dikkate alınır (kullanıcı isteği).
