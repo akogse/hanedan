@@ -48,3 +48,11 @@ Kapalı test verisi (Kol C analitiği) hangi sistemin ne kadar işe yaradığın
 
 ## 8. Görsel / ses ihtiyacı (paket olarak istenecek, kod çizimi yok)
 Yeminli düşman yara varyantları + kaçış pozları, ferman mühürleri (6), şafak gökyüzü aşamaları, takviye süvari animasyonu, kamp ateşi sahnesi (arka plan + kahraman oturuş pozları), ilk açılış parşömeni. Sesler: şafak müziği, kamp ateşi ambiyansı, yeminli düşman replikleri (TTS).
+
+## 9. Kullanıcı notu (21 Ara 18:45): hikâye hem SÖZLÜ hem YAZILI
+Her seslendirilen replik yazılı da görünür (altyazı, her zaman açık seçeneği); her yazılı sahne isteğe bağlı seslendirilir. Ses kapalı oynayan (otobüste, gece) hiçbir hikâyeyi kaçırmaz.
+
+## 10. Ek öneriler (inceleyen)
+- HANEDAN ARMASI: ilk açılışta oyuncu kendi armasını seçer (kalkan şekli + hayvan + renk; hazır parçalı görseller). Arma sancaklarda, kale kapısında, vakayiname mühründe, paylaşılan sayfalarda görünür. En ucuz 'bu benim hanedanım' hissi.
+- YAŞAYAN KALE: kampanya ilerledikçe kale görsel olarak değişir — kıl payı kurtulduğu savaşın yarası surda kalır, kazanılan zaferler burçlara sancak ekler, bölge sonlarında yeni sur katı. Harita/menüde oyuncunun kalesi onun geçmişini gösterir (aşamalı görseller, kod çizimi yok).
+- GÜNÜN KUŞATMASI: her gün herkese aynı ferman+harita; tek deneme hakkı, sıralama tablosu. Yeni içerik gerektirmez (fermanları kullanır), her gün geri dönme sebebi verir. Sunucu gerektirir → kapalı test sonrası karar.
