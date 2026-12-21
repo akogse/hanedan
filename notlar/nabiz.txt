@@ -15,3 +15,5 @@
 18.12 17:48 | N114: Sentry hesabi acildi (AB), kullanici proje/DSN adimlarinda | sirada: IP saklama kapali, scrubber, Codemagic SENTRY_DSN
 18.12 17:58 | N114: SENTRY_DSN Codemagic'e eklendi (grup sentry), yaml push edildi | sirada: IP saklama/scrubber, dogrulama
 18.12 18:00 | N114 Sentry kurulumu tamam (AB, IP kapali, scrubber acik, DSN Codemagic'te) | acik: derleme sonrasi test hatasi dogrulamasi
+21.12 09:14 | bitti: Sentry sinama olayi (SENTRY_ENV=test) push | sirada: kullaniciyla derleme, sonra yaziRol
+21.12 09:23 | Android emulator kuruldu, APK derleniyor | sirada: bmgr yedek testi
