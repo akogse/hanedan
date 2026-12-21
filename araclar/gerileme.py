@@ -476,6 +476,29 @@ def _():
     d = ['codemagic.yaml'] + ['.github/workflows/' + f for f in os.listdir(yol('.github', 'workflows'))]
     return [f for f in d if re.search(r'(?m)^[^#\n]*magaza_sikistir', oku(f))]
 
+@kontrol('kirp_ktx', 'yalniz KTX2 sayfanin kare yerlesimi kaydi yok/uyusmuyor: animasyon yanlis dilimlenir')
+def _():
+    import struct
+    o = oyun()
+    def tablo(ad): return json.loads(re.search(r'(?m)^var %s = (.*);\r?$' % ad, o).group(1))
+    kirp, ktx = tablo('KIRP'), tablo('KTX')
+    d4 = lambda v: (v + 3) // 4 * 4
+    out = []
+    for u, fw, fh, n in re.findall(r'url: "([^"]+\.webp)",\s*frameWidth: (\d+),\s*frameHeight: (\d+),\s*(?:endFrame: \d+,\s*)?frames: (\d+)', o):
+        fw, fh, n = int(fw), int(fh), int(n)
+        if u not in ktx or os.path.isfile(yol(u)) or not os.path.isfile(yol(ktx[u])):
+            continue
+        with open(yol(ktx[u]), 'rb') as f:
+            w, h = struct.unpack('<II', f.read(28)[20:28])
+        if u in kirp:
+            if (d4(kirp[u][3]), d4(kirp[u][4])) != (d4(w), d4(h)):
+                out.append(u + ': KIRP boyutu KTX2 ile uyusmuyor')
+        else:
+            s, r = w // fw, h // fh
+            if not (s and r and d4(s * fw) == w and d4(r * fh) == h and s * r >= n):
+                out.append(u + ': KIRP kaydi yok')
+    return out[:12]
+
 # süreç kuralları (dosyadan okunabilenler)
 @kontrol('gerileme_listesi_tam', 'N130-A: kontrolün notlar/inceleme/gerileme.md satırı yok')
 def _():
