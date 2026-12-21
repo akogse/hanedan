@@ -146,6 +146,7 @@
     dg_k_ikincil: "assets/dg_k_ikincil.webp?v=ae61c339",
     dg_k_tehlike: "assets/dg_k_tehlike.webp?v=fa47fd36",
     dg_k_pasif: "assets/dg_k_pasif.webp?v=da9d09a2",
+    cam_bombeli: "assets/cam_bombeli.webp?v=887a37ff",
     dugme_ikincil: "assets/dugme_ikincil.webp?v=32f5b448",
     dugme_kapat: "assets/dugme_kapat.webp?v=b7a140cd",
     dugme_tehlike: "assets/dugme_tehlike.webp?v=647404eb",
@@ -7528,8 +7529,8 @@ function cumleMi(v) {
     // N117: salt sayı yazısı altın rakam görselinden çizilir; üstüne rol tonlaması binerse koyulaşır
     if (this.__rol === "altin") {
       let sayi = this.context && !this.context._cumle && rakamVar(Array.isArray(this._text) ? this._text.join("") : String(this._text));
-      if (sayi && this.tintTopLeft === 0xfff2bf) (this.clearTint(), (this.__tonsuz = !0));
-      else if (!sayi && this.__tonsuz) (this.setTint(0xfff2bf, 0xfff2bf, 0xc08c34, 0xc08c34), (this.__tonsuz = !1));
+      if (sayi && this.tintTopLeft === 0xfff2bf) (this.clearTint(), (this.style.color = "#e9b552"), (this.__tonsuz = !0)); // ₺ gibi işaretler de rakamlar gibi altın
+      else if (!sayi && this.__tonsuz) ((this.style.color = "#ffffff"), this.setTint(0xfff2bf, 0xfff2bf, 0xc08c34, 0xc08c34), (this.__tonsuz = !1));
     }
     if (this.padding && this.padding.top < 3) ((this.padding.top = 3), (this.padding.bottom = Math.max(this.padding.bottom, 2)));
     return ut.call(this);
@@ -11964,8 +11965,18 @@ function F(e, t, s, a, i, r, n, o = "gold", l = {}) {
       sx = sy;
       if (W < enAz) ((sx = (sy * W) / enAz), (W = enAz));
       (g.setSize(W, g.height), g.setScale(sx, sy), g.setPosition(0, -(orta0 - g.height / 2) * sy), bas ? g.setTint(0xbdbdbd) : g.clearTint());
+      camYerlestir(bas);
     };
-  (v(!1), d.add(g));
+  // cam kaplama 9 parça: köşe payı 722x165 dokuda sol 170 (sol üst parlama), sağ 70, üst/alt 55
+  let cam = l.cam && !yuv && !buyuk && M("cam_bombeli") ? e.add.nineslice(0, 0, "cam_bombeli", void 0, 722, 165, 170, 70, 55, 55) : null,
+    camYerlestir = (bas) => {
+      if (!cam) return;
+      let yuk = 61 * g.scaleY,
+        en = (g.width - 62) * g.scaleX,
+        k = yuk / 165;
+      (cam.setSize(Math.max(260, en / k), 165), cam.setScale(en / cam.width, k), cam.setPosition(0, g.y - 1 * g.scaleY), bas ? cam.setTint(0xbdbdbd) : cam.clearTint());
+    };
+  (v(!1), d.add(g), cam && d.add(cam));
   let E = null,
     iw = 0;
   if (l.icon) {
@@ -19240,7 +19251,7 @@ class _s extends Phaser.Scene {
           let bk = sigdir(this.add.text(BX, AY + 34, m("mg.birKez"), { ...z(25, "#ffb08f", "800"), stroke: "#0a0e1c", strokeThickness: 5 }).setOrigin(0.5, 0), 250);
           for (let f = 29; f > 22 && ac.y + ac.height > AY + AH / 2 - 8; f--) ac.setFontSize(f);
           e.add([bas, ac, bk]);
-          e.add(F(this, BX, AY - 16, 240, 84, fiyat("baslangic"), () => this.satinAl("baslangic", BX, AY - 16, e), "gold", { size: 30 }));
+          e.add(F(this, BX, AY - 16, 240, 84, fiyat("baslangic"), () => this.satinAl("baslangic", BX, AY - 16, e), "gold", { size: 30, cam: !0 }));
         } else {
           e.add(this.add.text(RX + RW / 2, AY, m("mg.baslangicAlindi"), { ...z(26, "#f2d98a", "800"), align: "center" }).setOrigin(0.5));
         }
@@ -19276,7 +19287,7 @@ class _s extends Phaser.Scene {
             e.add(by);
           }
           if (pop) e.add(this.add.text(x, KY - KH / 2 - 22, G(m("mg.populer")), { fontFamily: D, fontStyle: "900", fontSize: "39px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 5 }).setOrigin(0.5).setLetterSpacing(1));
-          e.add(F(this, x, KY + KH / 2 + 16, 200, 72, fiyat(k), () => this.satinAl(k, x, KY, e), pop ? "gold" : "blue", { size: 28 }));
+          e.add(F(this, x, KY + KH / 2 + 16, 200, 72, fiyat(k), () => this.satinAl(k, x, KY, e), pop ? "gold" : "blue", { size: 28, cam: !0 }));
         });
       } else {
         // ayrıcalıklar: Reklamsız Krallık ve Aylık Mühür
@@ -19300,7 +19311,7 @@ class _s extends Phaser.Scene {
           if (alindi) {
             let yz = k === "muhur" ? (Odeme.uygulama() ? m("mg.abone") : m("mg.muhurKalan", { n: muhurKalan() })) : m("mg.alindi");
             e.add(this.add.text(cx, CY + CH / 2 - 60, yz, z(26, "#f2d98a", "800")).setOrigin(0.5));
-          } else e.add(F(this, cx, CY + CH / 2 - 64, 300, 86, fiyat(k), () => this.satinAl(k, cx, CY, e), "gold", { size: 30 }));
+          } else e.add(F(this, cx, CY + CH / 2 - 64, 300, 86, fiyat(k), () => this.satinAl(k, cx, CY, e), "gold", { size: 30, cam: !0 }));
         });
       }
       // uygulama: geri yükleme (Apple şartı); abonelik sekmesinde süre/yenileme metni, koşullar ve gizlilik bağlantıları
