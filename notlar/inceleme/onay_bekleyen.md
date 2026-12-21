@@ -107,3 +107,6 @@ Yeni sayfalar webp yükleniyor; ekran kartı belleği arttı. KTX2 yeniden üret
 6. **Skor hilesi.** Savaş yeniden oynatılamadığı için sınır denetimi aşılabilir. Sıralamada değerli ödül açmadan önce tohumlu/kayıtlı simülasyon
    yapılsın mı? (öneri: evet; o zamana dek ödüller küçük ve kozmetik)
 7. **Günün Kuşatması sunucuda** herkese aynı bölüm (5–32) ve kural; henüz o bölümü açmamış oyuncu da oynar. Uygun mu? Deneme hakkı 1. Uygun mu?
+
+## Kullanıcı kararı — Android SDK lisansları (N140)
+Android SDK kurulumu lisans sözleşmesi kabulü istiyor. Sözleşmeyi sizin adınıza kabul etmiyorum; isterseniz kurulumda lisansları kendiniz onaylayın ya da pencereden açıkça "Android SDK lisanslarını kabul et" yazın.
