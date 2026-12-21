@@ -31,3 +31,4 @@
 21.12 20:51 | N145 sonuc: ilk denemede 16/17; vaka 15 profil duzeltmesinden sonra 2. tekrarda bulundu. KALIBRASYON TAMAM karari senin
 21.12 21:01 | ALDIM N146: once/sonra bir kolda (bitince ONCE_SONRA HAZIR), anim kusurlari ikinci kolda. N143+N142(7,8) bitti: bot 32'nin 17'sini gecti (buyu/kahraman/tac agaci kullanmiyor), sart saglanmadi
 21.12 21:03 | ALDIM N147: oyun ici kareler cekiliyor (<=30 dk)
+21.12 21:11 | PUSH goz tur3 (3 kol) + KTX2 + N143 + N144; tam TR/EN gecit 0, gerileme 0/194. N145 sonucu yukarida. N146/N147 kollarda
