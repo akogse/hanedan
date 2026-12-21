@@ -77,7 +77,8 @@ for t in ['gozcu', 'kisla', 'ejder', 'ayaz', 'balista', 'firtina']:
         bx0 = cxr + (rx0 - cx) * s; bx1 = cxr + (rx1 - cx) * s
         by0 = byr + (ry0 - by) * s; by1 = byr + (ry1 - by) * s
         Wn = bx1 - bx0; Hn = by1 - by0
-        info = {'w': round(w * Wn / Wr, 2), 'ox': round((oxf * Wr - bx0) / Wn, 4), 'oy': round((oyf * Hr - by0) / Hn, 4)}
+        info = {'w': round(w * Wn / Wr, 2), 'ox': round((oxf * Wr - bx0) / Wn, 4), 'oy': round((oyf * Hr - by0) / Hn, 4),
+                'w0': w, 'h0': w * Hr / Wr, 'oy0': oyf}  # w0/h0: referans kulenin oyun birimindeki eni/boyu (namlu yeri varsayilanla ayni kalsin: savas sonucu gorunumden bagimsiz)
         json.dump(info, open(os.path.join(CIKTI, ad + '_kizilay.json'), 'w'))
         rapor[ad] = dict(s=round(s, 3), iou=round(float(iou), 3), iou_taban=round(float(iou_taban), 3), disc_ref=wdr, disc_raw=wd, boyut=list(out.size), r=round(r,3), xt=info)
         print(ad, rapor[ad])
