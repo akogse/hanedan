@@ -5,7 +5,7 @@ Referans görüntüler bu klasörde. N118 görsel tarama kolu (kol3) 21 Ara: one
 
 | # | dosya adı | boyut | nerede | ne için | referans |
 |---|---|---|---|---|---|
-| 1 | anim_kh_zafer_aldric.webp | 1865×3892, kare 373×366 (mevcut sayfayla aynı dizilim) | Zafer ekranı sol, tam boy Aldric | Kalçada silinmiş kılıç izi gibi bulanık leke, ayak yanında mor saçak | ref_zafer.jpg |
+| 1 | anim_kh_zafer_aldric.webp | 1865×1830, kare 373×366, 24 kare, 5 sütun (asıl sayfayla aynı dizilim) | Zafer ekranı sol, tam boy Aldric | Kalçada silinmiş kılıç izi gibi bulanık leke, ayak yanında mor saçak | ref_zafer.jpg |
 | 2 | ui_yazi_alani.webp | 1200×180 (üç parçaya uygun: uçlar süslü, orta düz) | Krallık adı ekranı yazı kutusu | Kutu kodla çizili (P1) | ref_ad_ekrani.jpg |
 | 3 | dg_k_ana / dg_k_ikincil / dg_k_tehlike / dg_k_pasif (.webp) | 600×200 (şimdiki 260×87 bulanıklaşıyor); uçları sade, kenarları düz, yatay 3 parçaya uygun | Küçük ve geniş bütün düğmeler (safir, lacivert, kızıl, gri) | Şimdikiler fiyat plakasından boyanmış | ref_magaza.jpg |
 | 4 | ikon_ok_sol.webp, ikon_ok_sag.webp | 160×160 | Sayfa okları (Vakayiname ve sayfalı pencereler) | Oynat simgesi/yazı karakteri kullanılıyor | ref_vakayiname.jpg |
