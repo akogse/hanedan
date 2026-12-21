@@ -20,7 +20,7 @@ jobs:
           git fetch --depth 1 origin paket11a-gelen
           mkdir -p /tmp/ham
           for a in amb_altin_huzme amb_kul amb_mum_isigi amb_toz; do git show FETCH_HEAD:paket11a_gelen/$a.mp4 > /tmp/ham/$a.mp4; done
-          ffmpeg -version | head -1
+          ffmpeg -version > /tmp/ffv.txt; head -1 /tmp/ffv.txt
       - name: Kodla ve döngü dikişini doğrula
         run: |
           set -euo pipefail
