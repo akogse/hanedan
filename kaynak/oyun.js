@@ -25585,7 +25585,28 @@ class Rs extends Phaser.Scene {
       if (!this.enemies.length && a.index >= 0) a.countdown = Math.min(a.countdown, Pa);
       if (((a.countdown -= s), a.countdown <= 0)) this.startNextWave(!1);
     }
-    (this.drawBars(), this.menu?.refresh(this.gold));
+    (this.drawBars(), this.menu?.refresh(this.gold), this.yuvaBelirgin());
+  }
+  // N153-a: boş taş yuvalar yalnız kule kurulabilecekken (altın yeterli ya da yuva seçili) belirgin; yoksa sönük, düşmanlar öne çıkar
+  yuvaAlfa(i, altin, enAz, secili, ogretici) {
+    return ogretici || secili ? 1 : altin >= enAz ? 0.8 : 0.4;
+  }
+  yuvaBelirgin() {
+    if (!this.spotImgs.length) return;
+    if (!(this.yuvaSay = ((this.yuvaSay ?? 0) + 1) % 30)) {
+      let en = 1 / 0;
+      for (let n of this.availableTowers()) if (n !== "mine") en = Math.min(en, kuleBedel(oe[n].levels[0].cost, this.heroId));
+      this.yuvaEnAz = en;
+    }
+    let ogretici = this.stage.tutorial === "basics" && !P().tutorialDone.basics,
+      sec = this.menuTarget?.kind === "spot" ? this.menuTarget.index : -1;
+    this.spotImgs.forEach((im, i) => {
+      if (!im?.active || !im.visible || this.towers[i]) return;
+      im.kokA ??= im.alpha;
+      if (!im.kokA) return;
+      let h = this.yuvaAlfa(i, this.gold, this.yuvaEnAz ?? 0, i === sec, ogretici) * im.kokA;
+      im.alpha += (h - im.alpha) * 0.15;
+    });
   }
   drawBars() {
     let e = this.bars;
