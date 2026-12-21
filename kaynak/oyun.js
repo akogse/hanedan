@@ -4913,6 +4913,8 @@ var $t = {
   "hud.startWave": "Dalgayı başlat",
   "hud.nextWave": "Sonraki dalga",
   "hud.nextIn": "{n} sn",
+  "hud.callNext": "Sonraki dalgayı çağır +{n}",
+  "hud.nextWaveCall": "Sonraki dalgayı çağır",
   "hud.paused": "Duraklatıldı",
   "hud.resume": "Devam Et",
   "hud.restart": "Yeniden Başla",
@@ -6276,6 +6278,8 @@ var Ls = {
   "hud.startWave": "Start wave",
   "hud.nextWave": "Next wave",
   "hud.nextIn": "{n}s",
+  "hud.callNext": "Call next wave +{n}",
+  "hud.nextWaveCall": "Call next wave",
   "hud.paused": "Paused",
   "hud.resume": "Resume",
   "hud.restart": "Restart",
@@ -25970,7 +25974,9 @@ class Os extends Phaser.Scene {
     }
     if (M("dugme_yuvarlak")) {
       // hız değeri düğmeye bağlı koyu rozette: simge ve rozet tek kontrol
-      let e = hs(this, O - 250, 78, 132, "ikon_hiz", () => {
+      // N153-b: kale sağ üstte durur; hız ve duraklat kalenin üstüne binmesin diye sayaç şeridinin yanına (sol küme) alınır
+      let HX = O >= 1700 ? [1370, 1520] : [O - 250, O - 96],
+        e = hs(this, HX[0], 78, 132, "ikon_hiz", () => {
           (this.b.setSpeed(this.b.speed === 1 ? 2 : 1), t.setText(this.b.speed + "×"));
         }),
         rz = this.add.graphics(),
@@ -25978,7 +25984,7 @@ class Os extends Phaser.Scene {
       (rz.fillStyle(0, 0.5), rz.fillRoundedRect(38 - 31, 40 - 17, 66, 38, 19), rz.fillStyle(526116, 1), rz.fillRoundedRect(38 - 33, 40 - 19, 66, 38, 19), rz.lineStyle(2.5, 14200904, 1), rz.strokeRoundedRect(38 - 33, 40 - 19, 66, 38, 19));
       (e.add([rz, t]),
         (this.speedBtn = { setLabel: (s) => t.text !== s && t.setText(s) }),
-        hs(this, O - 96, 78, 132, "ikon_duraklat", () => this.openPause()));
+        hs(this, HX[1], 78, 132, "ikon_duraklat", () => this.openPause()));
     } else
       ((this.speedBtn = F(
         this,
@@ -26144,6 +26150,10 @@ class Os extends Phaser.Scene {
         { icon: "ikon_dalga", iconScale: 0.9, size: 34 },
       )));
   }
+  dugmeYazisi(e) {
+    if (e.waves.index < 0) return m("hud.startWave");
+    return e.waves.countdown > 0 ? m("hud.callNext", { n: Math.ceil(e.waves.countdown * Ut) }) : m("hud.nextWaveCall");
+  }
   refreshPreview() {
     let e = this.b.waves.index + 1;
     if (e === this.lastPreviewWave) return;
@@ -26198,7 +26208,8 @@ class Os extends Phaser.Scene {
       sigdir(this.waveText, this.plakaMax, e.stage.sonsuz ? Math.max(0, e.waves.index + 1) + " / ∞" : Math.max(0, e.waves.index + 1) + " / " + e.waves.total));
     let t = e.canCallWave();
     // kırmızı düğme yalnızca bir şey yaptığında görünür: sonraki dalgayı başlatır (dalga ilerlemesi üst sayaçta)
-    let yaz = e.waves.index >= 0 && e.waves.countdown > 0 ? m("hud.startWave") + " · " + m("hud.nextIn", { n: Math.ceil(e.waves.countdown) }) : m("hud.startWave");
+    // N153-c: dalga sürerken düğme "Sonraki dalgayı çağır (+altın)" olur; "Dalgayı başlat" yalnız hiç dalga başlamamışken
+    let yaz = this.dugmeYazisi(e);
     if (yaz !== this.waveYazi) ((this.waveYazi = yaz), this.waveBtn.setLabel(yaz), (this.waveBtn.x = Math.min(O - 282, O - 40 - this.waveBtn.gen / 2))); // uzayan levha ekrandan taşmasın
     let gor = t && !e.ended;
     if (gor !== this.waveGor) {
