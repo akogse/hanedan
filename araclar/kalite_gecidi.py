@@ -85,6 +85,8 @@ YAMA = """() => {
   }
 }"""
 
+# N166: açık modal pencerenin (üst kat, ilk öğe karartma hariç) alfası 1 ve açılış hareketi bitmiş olmalı
+MODAL_HAZIR = "(()=>{const s=window.__game.scene.getScene('Map'); if(!s||!s.scene.isActive()) return true; const m=(s.modal||[]).slice(1); if(!m.length) return true; return !s._aciliyor && m.every(o=>(o.alpha??1)>=0.99) && s.tweens.getTweensOf(m).length===0})()"
 EMOJI = re.compile(u'[\u2139\u2194-\u21ff\u2300-\u23ff\u2460-\u24ff\u25a0-\u27bf\u2b00-\u2bff\U0001F000-\U0001FAFF]')
 
 def ic_alan(o):
@@ -236,7 +238,7 @@ def denetle(d):
 
 def isaretle(png, d, ihl, yol, k):
     im = Image.open(png).convert('RGB'); c = ImageDraw.Draw(im)
-    renk = {'tasma': (255, 60, 60), 'binisme': (255, 0, 255), 'kenar': (255, 160, 0), 'simge': (0, 255, 255), 'eksik_doku': (0, 255, 0), 'kesik': (255, 255, 0), 'yuva': (255, 255, 255)}
+    renk = {'tasma': (255, 60, 60), 'binisme': (255, 0, 255), 'kenar': (255, 160, 0), 'simge': (0, 255, 255), 'eksik_doku': (0, 255, 0), 'kesik': (255, 255, 0), 'yuva': (255, 255, 255), 'zemin_yok': (255, 0, 0)}
     for v in ihl:
         if os.environ.get('TEMIZ'): continue  # bağımsız göz işaretsiz kare görür
         x, y, w, h = v['kutu']; c.rectangle([x * k, y * k, (x + w) * k, (y + h) * k], outline=renk[v['tur']], width=4)
@@ -280,11 +282,15 @@ def main():
                 pg.evaluate(YAMA)
                 sonuc = {}
                 def cek(ad, bek):
+                    # N166: modal pencere tam açık değilken (açılış hareketi/yarı saydam) kare çekilmez; zemin ölçülür
+                    try: pg.wait_for_function(MODAL_HAZIR, timeout=12000)
+                    except Exception: pass
                     pg.wait_for_timeout(bek); png = os.path.join(klasor, '_tmp.png'); pg.locator('canvas').first.screenshot(path=png)
                     d = pg.evaluate(OLC); ihl, kucuk, cizim = denetle(d)
                     dokum = yazi_dok(png, d, cw * 3 / d['W'])
                     panel = pg.evaluate("()=>(document.body.innerText.match(/HATA #\\d+[^\\n]*/g)||[]).slice(0,2)")
                     for h in hata[:2] + panel: ihl.append({'tur': 'eksik_doku', 'metin': h, 'kutu': [0, 0, 10, 10], 'ek': 'hata'})
+                    if not pg.evaluate(MODAL_HAZIR): ihl.append({'tur': 'zemin_yok', 'metin': 'modal pencere 12 sn sonra tam açık değil (alfa<0.99 ya da hareket sürüyor)', 'kutu': [0, 0, 10, 10], 'ek': 'panel_zemini_var'})
                     hata.clear(); k = cw * 3 / d['W']
                     isaretle(png, d, ihl, os.path.join(klasor, ad + '.jpg'), k); os.remove(png)
                     sonuc[ad] = {'ihlal': ihl, 'kucuk': kucuk, 'cizim': cizim, 'yazi': dokum}

@@ -26045,20 +26045,25 @@ class Os extends Phaser.Scene {
       (this.add.image(0, 0, "vinyet").setOrigin(0).setDisplaySize(O, w).setDepth(-10).setAlpha(0.85),
       M("hud_kaynak_plakasi"))
     ) {
-      let e = (t, s, a) => {
-        let i = this.add.image(t, 70, "hud_kaynak_plakasi"),
-          r = 380;
-        i.setDisplaySize(380, (380 * i.height) / i.width);
-        let n = C(this, t - 190 + 91.2, 70, s, 1).setOrigin(0.5);
-        return (
-          n.setScale((n.scaleX * ((64 * a) / 0.62)) / Math.max(n.displayWidth, n.displayHeight)).setDepth(1),
-          t - 190 + 380 * 0.61
-        );
-      };
-      ((this.hpText = altinRakam(this.add.text(e(205, M("ikon_can") ? "ikon_can" : "ikon_kalp", 0.62), 70, "0", Z(46)).setOrigin(0.5), "#f0d9a8")),
-        (this.goldText = altinRakam(this.add.text(e(600, "ikon_altin", 0.62), 70, "0", Z(46, "#f4dc90")).setOrigin(0.5))),
-        (this.waveText = altinRakam(this.add.text(e(995, "ikon_dalga", 0.55), 70, "0", Z(46)).setOrigin(0.5), "#f0d9a8")),
-        (this.plakaMax = 380 * 0.44));
+      // N151/N166: rakam rol boyunda kalır, plaka yazıya göre büyür (üst çubuk harita tarafıyla aynı kural); sigdir küçültmesi yok
+      let YH = YUVALAR.hud_kaynak_plakasi[1],
+        olc = ["999.999", "99 / 99"].map((q) => {
+          let ht = Kutu(this, 0, 0, q, "sayacAltin", { px: 46 });
+          let en = ht.width;
+          return (ht.destroy(), en);
+        }),
+        nB = Math.max(380, Math.min(520, Math.floor(((O >= 1700 ? 1370 : O - 250) - 66 - 45 - 10) / 3), Math.ceil(Math.max(...olc) / ((YH[2] - YH[0]) * 0.84)), Math.ceil((0.72 * 46) / 0.7 / (YH[3] - YH[1]) / (290 / 1024)))),
+        e = (u, s, a) => {
+          let t = 15 + nB / 2 + u * (nB + 15),
+            i = this.add.image(t, 70, "hud_kaynak_plakasi");
+          i.setDisplaySize(nB, (nB * i.height) / i.width);
+          let n = C(this, t - nB / 2 + nB * 0.24, 70, s, 1).setOrigin(0.5);
+          return (n.setScale((n.scaleX * ((64 * a * nB) / 380 / 0.62)) / Math.max(n.displayWidth, n.displayHeight)).setDepth(1), { x: t - nB / 2 + nB * 0.61 });
+        };
+      ((this.hpText = altinRakam(this.add.text(e(0, M("ikon_can") ? "ikon_can" : "ikon_kalp", 0.62).x, 70, "0", Z(46)).setOrigin(0.5), "#f0d9a8")),
+        (this.goldText = altinRakam(this.add.text(e(1, "ikon_altin", 0.62).x, 70, "0", Z(46, "#f4dc90")).setOrigin(0.5))),
+        (this.waveText = altinRakam(this.add.text(e(2, "ikon_dalga", 0.55).x, 70, "0", Z(46)).setOrigin(0.5), "#f0d9a8")),
+        (this.plakaMax = 1e9));
     } else {
       let e = this.add.graphics();
       (e.fillStyle(0, 0.4),
