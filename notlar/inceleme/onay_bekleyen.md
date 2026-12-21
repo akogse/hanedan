@@ -70,3 +70,8 @@ Görüntüler "sonra" hâlidir (932x430 TR). "Önce" için 17 Ara akşamındaki 
 - KARAR (çalışan): Sarya'nın 5 yıldız üstün büyüsü kodda etkisizdi; Avcı İşareti süresi 10 → 16 sn, arama alanı x1,6 (öteki üstün büyülerin katsayısı). Kartal Yuvası/Ok Yağmuru kritiği, Thorgar'ın Rün Taşı bonusu, kışla ustalığı ve Ateş rününün asker hasarı artık gerçekten uygulanıyor. Denge tabloları değişmedi; bu dört durumda oyun biraz güçlendi, denge simülasyonu koşulmadı.
 - Kullanıcı kararı: Rün Taşı menzilindeki kulede Ejder Kalbi / Demirci Ateşi / Örs / Mabet çarpanları toplanmıyor (büyüğü alınıyor). Varsayılan: böyle kalıyor (toplamak dengeyi değiştirir).
 - Kullanıcı kararı: günlük/haftalık/akında kahraman güçleri kapalıyken ganimetin kule hızı ve asker canı açık kalıyor. Varsayılan: böyle kalıyor.
+
+## Görsel istekleri
+- Ses anahtarının dolgusu (`kh_anahtar_yatak` için): açık ve kapalı iki iç dolgu (cam/mine dokulu). Şu an kodla çizilen düz yeşil/kömür kutu (ayarlar, duraklat; bulgu 34).
+- Takvim 7. gün kartı (`takvim_gun_karti_yedinci`): taç şeridin üstüne biniyor, "7. Gün" yazısı öteki günlerle aynı hizaya gelemiyor (bulgu 52).
+- Zafer/yenilgi sancakları (`z_yenilgi_sancagi`, `z_zafer_sancagi`): kenardaki mor hale temizlenmiş kesim (bulgu 63).

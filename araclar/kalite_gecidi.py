@@ -24,7 +24,7 @@ HARITA = [
     ('harita', ''), ('takvim', 'window.takvimHazir=()=>!0; s.takvimAc()'), ('kahraman', 's.heroPanel()'),
     ('canta', 's.cantaPanel()'), ('emanet', 's.sanSalonu("emanet")'), ('run', 's.sanSalonu("run")'),
     ('ustalik', 's.sanSalonu("usta")'), ('basarim', 's.sanSalonu("basarim")'), ('magaza_hazine', 's.magaza("hazine")'),
-    ('magaza_ayricalik', 's.magaza("ayricalik")'), ('etkinlik', 's.etkinlikler()'), ('etkinlik_talim', 's.etkinlikler("talim")'),
+    ('magaza_ayricalik', 's.magaza("ayricalik")'), ('etkinlik', 's.etkinlikler()'), ('etkinlik_talim', 's.etkinlikler("mini")'),
     ('ayarlar', 's.settings()'), ('tac_agaci', 's.tacAgaci()'), ('brifing_1', 's.stagePanel(ce.find(e=>e.id===1))'),
     ('brifing_5', 's.stagePanel(ce.find(e=>e.id===5))'), ('brifing_16', 's.stagePanel(ce.find(e=>e.id===16))'),
     ('brifing_32', 's.stagePanel(ce.find(e=>e.id===32))'), ('vakayiname', 's.vakayiname()'),
