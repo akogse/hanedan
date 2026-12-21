@@ -387,6 +387,15 @@ def tavan(ad, kusur, desen, en_cok):
         return [f'{desen}: {n} > tavan {en_cok}'] if n > en_cok else []
     STATIK.append((ad, kusur, fn))
 
+@kontrol('panel_zemini_var', 'N166: modal pencere yarı saydam (açılış hareketi sürerken) çekilmiş kare; panel zemini yok sanılıyor / harita yazı arkasından sızıyor')
+def _panel_zemini_var():
+    g = oku('araclar/kalite_gecidi.py'); out = []
+    for d in (r'MODAL_HAZIR\s*=', r"'zemin_yok'", r'wait_for_function\(MODAL_HAZIR'):
+        if not re.search(d, g): out.append(f'geçit imzası yok: {d}')
+    ar = oku('kaynak/oyun.js')
+    if not re.search(r'brf_zemin', ar): out.append('us(): panel koyu zemini (brf_zemin) yok')
+    return out
+
 # N134-2 arayüz takımı: ekranda yazı yalnız kaynak/arayuz.js bileşenleriyle kurulur. Hedef 0; o zamana kadar mandal:
 # sayı artarsa KIRMIZI, azalırsa tavan aynı işlemde indirilir (inmeyen tavan da KIRMIZI).
 ARAYUZ_TAVAN = 273
