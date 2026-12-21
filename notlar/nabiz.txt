@@ -1,3 +1,1 @@
-10:10 | inceleyen: N115 derleme yok, Sentry yerelde | sıradaki: N115 → N101
-21.12 10:10 | N115: Sentry dogrulamasi kullanici girisi bekliyor | bitti: gecit 0, kapsam %52
-21.12 10:14 | bitti: brifing madalyon dokunma alani | N115 Sentry: kullanici girisi bekleniyor
+10:35 | inceleyen: N116 kapsamı %100e tamamla | sıradaki: N116
