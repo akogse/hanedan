@@ -30,3 +30,4 @@
 21.12 20:48 | Gece dongusu: KTX2 baglandi (denetim suruyor), tur3 harita kolu bitti, kalibrasyon tam tekrar ve N144 suruyor
 21.12 20:51 | N145 sonuc: ilk denemede 16/17; vaka 15 profil duzeltmesinden sonra 2. tekrarda bulundu. KALIBRASYON TAMAM karari senin
 21.12 21:01 | ALDIM N146: once/sonra bir kolda (bitince ONCE_SONRA HAZIR), anim kusurlari ikinci kolda. N143+N142(7,8) bitti: bot 32'nin 17'sini gecti (buyu/kahraman/tac agaci kullanmiyor), sart saglanmadi
+21.12 21:03 | ALDIM N147: oyun ici kareler cekiliyor (<=30 dk)
