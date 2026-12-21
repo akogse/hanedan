@@ -19,6 +19,24 @@ Referans görüntüler bu klasörde. **Liste henüz kesin değil**: T3/T23/T28 g
 | 12 | ikon_hazine_kucuk.webp | 128×128, sade tek nesne (hazine sikkesi/küçük sandık) | Fiyat plakalarındaki hazine bedeli | ikon_hazine küçük boyda leke gibi okunuyor | oyunda: brifing takviyeleri |
 | 13 | alindi_muhru.webp | 256×256 | Giriş Ödülü: alınmış gün mührü | Genel onay simgesi kullanılıyor | oyunda: Giriş Ödülü |
 | 14 | muhur_basma.webp | 8 karelik sayfa, kare 256×256 | Giriş Ödülü: mühür basma animasyonu | Şu an yalnız büyütme hareketi | oyunda: Giriş Ödülü |
+| 15 | anim_boss_kemik_krali_yetenek.webp | kare 528×300, 20 kare; figür kare içine sığsın, her yanda en az 8 px boşluk | Savaş animasyonu | 18 karede kenarda kesik (en uzun 395 px) | ref_kesik_kareler.png |
+| 16 | anim_boss_iskar_yetenek.webp | kare 415×300, 20 kare; figür kare içine sığsın, her yanda en az 8 px boşluk | Savaş animasyonu | 18 karede kenarda kesik (en uzun 335 px) | ref_kesik_kareler.png |
+| 17 | anim_dusman_goblin_saman_saldiri.webp | kare 469×300, 18 kare; figür kare içine sığsın, her yanda en az 8 px boşluk | Savaş animasyonu | 12 karede kenarda kesik (en uzun 236 px) | ref_kesik_kareler.png |
+| 18 | anim_boss_ulu_kurt_saldiri.webp | kare 529×300, 18 kare; figür kare içine sığsın, her yanda en az 8 px boşluk | Savaş animasyonu | 6 karede kenarda kesik (en uzun 196 px) | ref_kesik_kareler.png |
+| 19 | anim_dusman_gargoyle_yuru.webp | kare 524×300, 18 kare; figür kare içine sığsın, her yanda en az 8 px boşluk | Savaş animasyonu | 5 karede kenarda kesik (en uzun 177 px) | ref_kesik_kareler.png |
+| 20 | anim_dusman_kuzgun_yuru.webp | kare 533×300, 24 kare; figür kare içine sığsın, her yanda en az 8 px boşluk | Savaş animasyonu | 7 karede kenarda kesik (en uzun 165 px) | ref_kesik_kareler.png |
+| 21 | anim_boss_garrik_saldiri.webp | kare 517×300, 18 kare; figür kare içine sığsın, her yanda en az 8 px boşluk | Savaş animasyonu | 5 karede kenarda kesik (en uzun 146 px) | ref_kesik_kareler.png |
+| 22 | anim_boss_iskar_saldiri.webp | kare 459×300, 18 kare; figür kare içine sığsın, her yanda en az 8 px boşluk | Savaş animasyonu | 6 karede kenarda kesik (en uzun 133 px) | ref_kesik_kareler.png |
+| 23 | anim_dusman_hayalet_olum.webp | kare 310×300, 20 kare; figür kare içine sığsın, her yanda en az 8 px boşluk | Savaş animasyonu | 4 karede kenarda kesik (en uzun 111 px) | ref_kesik_kareler.png |
+| 24 | anim_boss_goblin_sefi_saldiri.webp | kare 425×300, 18 kare; figür kare içine sığsın, her yanda en az 8 px boşluk | Savaş animasyonu | 10 karede kenarda kesik (en uzun 99 px) | ref_kesik_kareler.png |
+| 25 | anim_dusman_kuzgun_saldiri.webp | kare 533×300, 18 kare; figür kare içine sığsın, her yanda en az 8 px boşluk | Savaş animasyonu | 13 karede kenarda kesik (en uzun 98 px) | ref_kesik_kareler.png |
+| 26 | anim_kule_firtina_dal_gokgurultusu_saldiri.webp | kare 457×272, 30 kare; figür kare içine sığsın, her yanda en az 8 px boşluk | Savaş animasyonu | 30 karede kenarda kesik (en uzun 97 px) | ref_kesik_kareler.png |
+| 27 | anim_dusman_kuzgun_olum.webp | kare 531×300, 20 kare; figür kare içine sığsın, her yanda en az 8 px boşluk | Savaş animasyonu | 4 karede kenarda kesik (en uzun 91 px) | ref_kesik_kareler.png |
+| 28 | anim_dusman_buz_trolu_saldiri.webp | kare 460×300, 18 kare; figür kare içine sığsın, her yanda en az 8 px boşluk | Savaş animasyonu | 6 karede kenarda kesik (en uzun 89 px) | ref_kesik_kareler.png |
+| 29 | anim_boss_goblin_sefi_olum.webp | kare 409×300, 20 kare; figür kare içine sığsın, her yanda en az 8 px boşluk | Savaş animasyonu | 7 karede kenarda kesik (en uzun 84 px) | ref_kesik_kareler.png |
+| 30 | anim_dusman_kurt_olum.webp | kare 509×300, 20 kare; figür kare içine sığsın, her yanda en az 8 px boşluk | Savaş animasyonu | 5 karede kenarda kesik (en uzun 78 px) | ref_kesik_kareler.png |
+| 31 | anim_dusman_haydut_zirhli_saldiri.webp | kare 344×300, 18 kare; figür kare içine sığsın, her yanda en az 8 px boşluk | Savaş animasyonu | 4 karede kenarda kesik (en uzun 67 px) | ref_kesik_kareler.png |
+| 32 | anim_dusman_haydut_zirhli_olum.webp | kare 379×300, 20 kare; figür kare içine sığsın, her yanda en az 8 px boşluk | Savaş animasyonu | 2 karede kenarda kesik (en uzun 61 px) | ref_kesik_kareler.png |
 
 ## İstekten ÇIKANLAR (görsel istenmiyor)
 - **Rakam takımı:** `assets/rakamlar_altin.webp` zaten var (0–9 / % + − × : . ,) ve harf içermeyen her sayıda kökten kullanılıyor; yeni takım gerekmiyor.
