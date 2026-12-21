@@ -1,4 +1,4 @@
-# N132 kalibrasyon
+# N132 kalibrasyon — YENİDEN AÇIK (N151)
 Kareler eski sürümlerden 2796x1290, işaretsiz; göze kusur söylenmedi. KARAR (çalışan): vaka başına ayrı ajan yerine 4 grup (maliyet). Ham raporlar: `bagimsiz/kalibrasyon/`.
 
 | no | kusur | 1. tur |
@@ -57,3 +57,23 @@ Ham raporlar: `bagimsiz/kalibrasyon/tam_tekrar/`.
 - Düğme OLMAYAN yuvalar.json görselleri kapıyı durdurmaz. Bugün düz olanlar: ui_bilgi_karti (9), kh_kart (6), konusma_kutusu (10) (yazı panosu; istenirse sanat işi). Plaka maskesi olmayan yuvalar görselleri (takvim kartları, şeritler, afişler, parşömen, rozetler, ahşap plaka, mühür, ağaç düğümü) ÖLÇÜLMEDİ.
 
 KALİBRASYON TAMAM (kapsam: düğme/sekme yüzü; göz 17/17, vaka 15 ayrıca ölçümle kilitli)
+
+## N151 YENİ VAKALAR (22 Ara) — kalibrasyon YENİDEN AÇIK (N151)
+Önceki kapanış satırı N151 ile geçersizdir: göz ve geçit 'yazı yuvadan büyük / plakasız sayı' sınıfını yakalamıyordu. Kaynak kareler `notlar/inceleme/kullanici_gorsel/` 05, 14, 16 (2796x1290). Çıplak 1:1 kırpıklar (ipucu yazısı yok): `bagimsiz/kalibrasyon/n151/k1..k6`. Eşlik eden ham özet: `bagimsiz/kalibrasyon/n151/raporlar.md`.
+NOT: görevdeki '22' plakası (sol büyü ikonunun altı) 05/14/16 karelerinde GÖRÜNMÜYOR (ikon altında plaka yok); bu vaka eklenemedi, '22' görünen kare verilirse k7 olarak eklenir.
+
+| no | kare/kırpık | beklenen bulgu | oyuncu gözü 1. tur | sanat yön. 1. tur | oyuncu 2. tur | sanat 2. tur |
+|---|---|---|---|---|---|---|
+| k1 | 05 üst çubuk (k1_ust_cubuk) | '27', '99.999', '0 / 11' rakamı mavi iç yuvadan büyük, üst-alt-yan kenara değiyor | buldu | buldu | - | - |
+| k2 | 14 '11 DALGA' (k2_dalga_hap) | Hap yazısı iç yuvayı dolduruyor, kenara değiyor | KAÇIRDI (yalnız 'önizlemeye biniyor') | KAÇIRDI (yalnız 'büyük/ağır') | buldu | buldu |
+| k3 | 14 takviye fiyatı (k3_takviye_fiyat) | Fiyat plakasında ikon+rakam sıkışık/bitişik | buldu | buldu | - | - |
+| k4 | 14 'İzle' (k4_izle) | 'İzle' plakada kesik/taşıyor, plaka içi dengesiz | KAÇIRDI (yalnız renk/simge farkı) | KAÇIRDI (yalnız 'ortalı değil') | buldu | buldu |
+| k5 | 14 '1.000.010', '20 Mn' (k5_plakasiz_sayi) | Plakasız, havada duran sayı | buldu | KAÇIRDI (yalnız 'farklı font') | - | buldu |
+| k6 | 16 kule kartı kapat (k6_kapat_dugmesi) | Kapat düğmesi çerçeve köşesine biniyor | buldu | buldu | - | - |
+
+İlk deneme: oyuncu gözü 4/6, sanat yönetmeni 3/6; iki göz birlikte 4/6 (k2 ve k4'ü ikisi de kaçırdı). 'Temiz' için ikisi de bulgusuz olmalı kuralıyla ilk deneme BAŞARISIZ.
+Neden kaçtı: k2/k4 'bu plaka çirkin/üstüne biniyor/ortalı değil' diye genel okundu; yazının İÇ YUVAYA oranı (harf yüksekliği %, yan boşluk %) ölçülmedi, 'kesik/kenara değiyor' sınıfı ayrı madde olarak yoktu. k5'te sanat gözü yalnız yazı tipine baktı, plakanın varlığını sormadı (profilde 'plakasız sayı' sorusu yoktu). Oyuncu gözü bunu 'havada yüzen yazı' (P2) ile yakaladı.
+Düzeltme: profile 'Yüzey/yuva testi — yazı yuvası' satırı eklendi (a: yazı yuvadan büyük mü, b: yuva içi boşluk/dengesiz mi, c: plakasız sayı).
+Tekrar (profil güncel, yeni temiz bağlam, tüm 3 kare): oyuncu 6/6, sanat 6/6 (k2, k4 ve k5 dahil).
+Gözlem: tekrar 'ilk deneme' sayılmaz; 2. denemede kusurları buldular ama aynı turda diğer kusurlarla birlikte çok yüksek sayıda (oyuncu 19+14+16, sanat 55 madde) bulgu üretti, k2/k4 sınırda ölçümler (%71) olarak yazıldı. Geçide ölçülebilir kontrol (yazı/yuva oranı, plakasız sayı) hâlâ gerekli: N151-(1) yuvalar.json kapsamı.
+Karar: kalibrasyon YENİDEN AÇIK; geçit bu sınıfı ölçene ve göz yeni karelerde ilk denemede bulana kadar kapanmaz.
