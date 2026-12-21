@@ -54,3 +54,5 @@
 21.12 22:57 | Gece dongusu: yeni N yok; goz tur4 (tur3 duzeltmelerinin temiz kontrolu) basliyor
 21.12 23:13 | PUSH ACIL DUZELTME: goz tur 2 birlestirmesinde KIRP tablosundan 179 animasyon kaydi silinmisti (kule/dusman/kahraman/boss yanlis dilimleniyordu). Geri getirildi + kirp_ktx kontrolu. O tarihten sonraki bir derleme alindiysa animasyonlar bozuktur
 21.12 23:18 | Gece dongusu: N149 A(ilk grup) ve E bitti, tam gecit kosuyor; B goruntuleri KIRP onarimi sonrasi yeniden aliniyor
+21.12 23:30 | PUSH N149 A ilk grup (arayuz takimi, serbest add.text 349->330; kalan 11 ekran grubu) + E (emulator: 28 islev gecti, davetKodum ve ittifak yarisi hatalari duzeltildi). Kullanici gorselleri 01-16 yeniden aliniyor
+21.12 23:48 | Gece dongusu: yeni N yok; arayuz takimi harita+brifing gruplari suruyor
