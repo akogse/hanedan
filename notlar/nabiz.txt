@@ -1,2 +1,3 @@
 16:40 | inceleyen: N128 Paket 10 geldi | sıradaki: N128
 21.12 16:49 | N128: Paket 10 yerlestirildi (dugme+cam, logo, ikon, muhur, dugum, yazi alani, zafer sayfalari); tam gecit kosuyor, sonra push
+21.12 16:49 | N128 tam gecit kosuyor; ekran denetimi arka planda
