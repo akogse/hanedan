@@ -36,3 +36,4 @@
 21.12 21:12 | ONCE_SONRA HAZIR: hata-duzeltme notlar/inceleme/once_sonra/ (45 ekran + liste.md; duzelmeyenler liste sonunda)
 21.12 21:17 | KULLANICI GORSEL HAZIR: hata-duzeltme notlar/inceleme/kullanici_gorsel/ (16 jpg). Not: kuzgun saldiri animasyonu oyunda hic oynamiyor olabilir (ucanlar kilitlenmiyor)
 21.12 21:18 | Gece dongusu: KTX2 yeniden kodlaniyor; kuzgun saldiri animasyonu inceleniyor
+21.12 21:24 | PUSH 11 KTX2 (N146 bitti). once_sonra brifing_32 soluk karesi kusur degil, tam kare eklendi. Kuzgun saldiri animasyonu kullanilmiyor: ucanlar engellenmez, tasarim geregi (degistirmedim)
