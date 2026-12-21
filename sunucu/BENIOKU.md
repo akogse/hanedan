@@ -6,3 +6,5 @@
 - `araclar/dalga_cikar.js`: `kaynak/oyun.js` dalga tablosu değişince çalıştırılır (test unutulursa kırılır)
 
 Kurulum: `notlar/firebase_kurulum.md`. Sonuçlar ve sınırlar: `notlar/inceleme/N139/`.
+
+N144: her sıralama/lig/ittifak/sohbet kaydı `gercek` bayrağı taşır (kural: `cekirdek/dunya.js` `denetle`, test: `test/dunya.test.js`, geçitte `sahte_profil_yasagi`). Gölge kayıtları `golgeler/` (istemciye kapalı); efsane hanedanlar ve Hanedan Meclisi veritabanına yazılmaz, okurken eklenir.

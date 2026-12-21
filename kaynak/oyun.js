@@ -4216,7 +4216,7 @@ var KUCUKL = {
 };
 // KUCUKL-SON
 // KTX-BAS
-var KTX = {"assets/anim_asker_agir_piyade_bekle.webp":"assets/ktx/anim_asker_agir_piyade_bekle.ktx2","assets/anim_asker_agir_piyade_olum.webp":"assets/ktx/anim_asker_agir_piyade_olum.ktx2","assets/anim_asker_agir_piyade_saldiri.webp":"assets/ktx/anim_asker_agir_piyade_saldiri.ktx2","assets/anim_asker_agir_piyade_yuru.webp":"assets/ktx/anim_asker_agir_piyade_yuru.ktx2","assets/anim_asker_bekle.webp":"assets/ktx/anim_asker_bekle.ktx2","assets/anim_asker_berserker_bekle.webp":"assets/ktx/anim_asker_berserker_bekle.ktx2","assets/anim_asker_berserker_olum.webp":"assets/ktx/anim_asker_berserker_olum.ktx2","assets/anim_asker_berserker_saldiri.webp":"assets/ktx/anim_asker_berserker_saldiri.ktx2","assets/anim_asker_berserker_yuru.webp":"assets/ktx/anim_asker_berserker_yuru.ktx2","assets/anim_asker_milis_bekle.webp":"assets/ktx/anim_asker_milis_bekle.ktx2","assets/anim_asker_milis_olum.webp":"assets/ktx/anim_asker_milis_olum.ktx2","assets/anim_asker_milis_saldiri.webp":"assets/ktx/anim_asker_milis_saldiri.ktx2","assets/anim_asker_milis_yuru.webp":"assets/ktx/anim_asker_milis_yuru.ktx2","assets/anim_asker_olum.webp":"assets/ktx/anim_asker_olum.ktx2","assets/anim_asker_saldiri.webp":"assets/ktx/anim_asker_saldiri.ktx2","assets/anim_asker_yuru.webp":"assets/ktx/anim_asker_yuru.ktx2","assets/anim_boss_garrik_olum.webp":"assets/ktx/anim_boss_garrik_olum.ktx2","assets/anim_boss_garrik_yetenek.webp":"assets/ktx/anim_boss_garrik_yetenek.ktx2","assets/anim_boss_garrik_yuru.webp":"assets/ktx/anim_boss_garrik_yuru.ktx2","assets/anim_boss_goblin_sefi_yetenek.webp":"assets/ktx/anim_boss_goblin_sefi_yetenek.ktx2","assets/anim_boss_goblin_sefi_yuru.webp":"assets/ktx/anim_boss_goblin_sefi_yuru.ktx2","assets/anim_boss_haydut_yuzbasi_olum.webp":"assets/ktx/anim_boss_haydut_yuzbasi_olum.ktx2","assets/anim_boss_haydut_yuzbasi_saldiri.webp":"assets/ktx/anim_boss_haydut_yuzbasi_saldiri.ktx2","assets/anim_boss_haydut_yuzbasi_yetenek.webp":"assets/ktx/anim_boss_haydut_yuzbasi_yetenek.ktx2","assets/anim_boss_haydut_yuzbasi_yuru.webp":"assets/ktx/anim_boss_haydut_yuzbasi_yuru.ktx2","assets/anim_boss_iskar_olum.webp":"assets/ktx/anim_boss_iskar_olum.ktx2","assets/anim_boss_iskar_yuru.webp":"assets/ktx/anim_boss_iskar_yuru.ktx2","assets/anim_boss_kemik_krali_olum.webp":"assets/ktx/anim_boss_kemik_krali_olum.ktx2","assets/anim_boss_kemik_krali_saldiri.webp":"assets/ktx/anim_boss_kemik_krali_saldiri.ktx2","assets/anim_boss_kemik_krali_yuru.webp":"assets/ktx/anim_boss_kemik_krali_yuru.ktx2","assets/anim_boss_kizil_haberci_olum.webp":"assets/ktx/anim_boss_kizil_haberci_olum.ktx2","assets/anim_boss_kizil_haberci_saldiri.webp":"assets/ktx/anim_boss_kizil_haberci_saldiri.ktx2","assets/anim_boss_kizil_haberci_yetenek.webp":"assets/ktx/anim_boss_kizil_haberci_yetenek.ktx2","assets/anim_boss_kizil_haberci_yuru.webp":"assets/ktx/anim_boss_kizil_haberci_yuru.ktx2","assets/anim_boss_ulu_kurt_olum.webp":"assets/ktx/anim_boss_ulu_kurt_olum.ktx2","assets/anim_boss_ulu_kurt_yetenek.webp":"assets/ktx/anim_boss_ulu_kurt_yetenek.ktx2","assets/anim_boss_ulu_kurt_yuru.webp":"assets/ktx/anim_boss_ulu_kurt_yuru.ktx2","assets/anim_dunya_kus_suru.webp":"assets/ktx/anim_dunya_kus_suru.ktx2","assets/anim_dusman_ates_iblisi_olum.webp":"assets/ktx/anim_dusman_ates_iblisi_olum.ktx2","assets/anim_dusman_ates_iblisi_saldiri.webp":"assets/ktx/anim_dusman_ates_iblisi_saldiri.ktx2","assets/anim_dusman_ates_iblisi_yuru.webp":"assets/ktx/anim_dusman_ates_iblisi_yuru.ktx2","assets/anim_dusman_ates_iblisi_yuru_arka.webp":"assets/ktx/anim_dusman_ates_iblisi_yuru_arka.ktx2","assets/anim_dusman_ates_iblisi_yuru_on.webp":"assets/ktx/anim_dusman_ates_iblisi_yuru_on.ktx2","assets/anim_dusman_bataklik_balcigi_olum.webp":"assets/ktx/anim_dusman_bataklik_balcigi_olum.ktx2","assets/anim_dusman_bataklik_balcigi_saldiri.webp":"assets/ktx/anim_dusman_bataklik_balcigi_saldiri.ktx2","assets/anim_dusman_bataklik_balcigi_yuru.webp":"assets/ktx/anim_dusman_bataklik_balcigi_yuru.ktx2","assets/anim_dusman_bataklik_balcigi_yuru_arka.webp":"assets/ktx/anim_dusman_bataklik_balcigi_yuru_arka.ktx2","assets/anim_dusman_bataklik_balcigi_yuru_on.webp":"assets/ktx/anim_dusman_bataklik_balcigi_yuru_on.ktx2","assets/anim_dusman_buz_trolu_olum.webp":"assets/ktx/anim_dusman_buz_trolu_olum.ktx2","assets/anim_dusman_buz_trolu_yuru.webp":"assets/ktx/anim_dusman_buz_trolu_yuru.ktx2","assets/anim_dusman_buz_trolu_yuru_arka.webp":"assets/ktx/anim_dusman_buz_trolu_yuru_arka.ktx2","assets/anim_dusman_buz_trolu_yuru_on.webp":"assets/ktx/anim_dusman_buz_trolu_yuru_on.ktx2","assets/anim_dusman_gargoyle_saldiri.webp":"assets/ktx/anim_dusman_gargoyle_saldiri.ktx2","assets/anim_dusman_goblin_olum.webp":"assets/ktx/anim_dusman_goblin_olum.ktx2","assets/anim_dusman_goblin_saman_olum.webp":"assets/ktx/anim_dusman_goblin_saman_olum.ktx2","assets/anim_dusman_goblin_saman_yuru.webp":"assets/ktx/anim_dusman_goblin_saman_yuru.ktx2","assets/anim_dusman_goblin_saman_yuru_arka.webp":"assets/ktx/anim_dusman_goblin_saman_yuru_arka.ktx2","assets/anim_dusman_goblin_saman_yuru_on.webp":"assets/ktx/anim_dusman_goblin_saman_yuru_on.ktx2","assets/anim_dusman_goblin_yuru.webp":"assets/ktx/anim_dusman_goblin_yuru.ktx2","assets/anim_dusman_goblin_yuru_arka.webp":"assets/ktx/anim_dusman_goblin_yuru_arka.ktx2","assets/anim_dusman_goblin_yuru_on.webp":"assets/ktx/anim_dusman_goblin_yuru_on.ktx2","assets/anim_dusman_hayalet_saldiri.webp":"assets/ktx/anim_dusman_hayalet_saldiri.ktx2","assets/anim_dusman_hayalet_yuru.webp":"assets/ktx/anim_dusman_hayalet_yuru.ktx2","assets/anim_dusman_hayalet_yuru_arka.webp":"assets/ktx/anim_dusman_hayalet_yuru_arka.ktx2","assets/anim_dusman_hayalet_yuru_on.webp":"assets/ktx/anim_dusman_hayalet_yuru_on.ktx2","assets/anim_dusman_haydut_kalkan_olum.webp":"assets/ktx/anim_dusman_haydut_kalkan_olum.ktx2","assets/anim_dusman_haydut_kalkan_saldiri.webp":"assets/ktx/anim_dusman_haydut_kalkan_saldiri.ktx2","assets/anim_dusman_haydut_kalkan_yuru.webp":"assets/ktx/anim_dusman_haydut_kalkan_yuru.ktx2","assets/anim_dusman_haydut_kalkan_yuru_arka.webp":"assets/ktx/anim_dusman_haydut_kalkan_yuru_arka.ktx2","assets/anim_dusman_haydut_kalkan_yuru_on.webp":"assets/ktx/anim_dusman_haydut_kalkan_yuru_on.ktx2","assets/anim_dusman_haydut_zirhli_yuru.webp":"assets/ktx/anim_dusman_haydut_zirhli_yuru.ktx2","assets/anim_dusman_haydut_zirhli_yuru_arka.webp":"assets/ktx/anim_dusman_haydut_zirhli_yuru_arka.ktx2","assets/anim_dusman_haydut_zirhli_yuru_on.webp":"assets/ktx/anim_dusman_haydut_zirhli_yuru_on.ktx2","assets/anim_dusman_iskelet_olum.webp":"assets/ktx/anim_dusman_iskelet_olum.ktx2","assets/anim_dusman_iskelet_saldiri.webp":"assets/ktx/anim_dusman_iskelet_saldiri.ktx2","assets/anim_dusman_iskelet_yuru.webp":"assets/ktx/anim_dusman_iskelet_yuru.ktx2","assets/anim_dusman_iskelet_yuru_arka.webp":"assets/ktx/anim_dusman_iskelet_yuru_arka.ktx2","assets/anim_dusman_iskelet_yuru_on.webp":"assets/ktx/anim_dusman_iskelet_yuru_on.ktx2","assets/anim_dusman_kemik_dev_olum.webp":"assets/ktx/anim_dusman_kemik_dev_olum.ktx2","assets/anim_dusman_kemik_dev_saldiri.webp":"assets/ktx/anim_dusman_kemik_dev_saldiri.ktx2","assets/anim_dusman_kemik_dev_yuru.webp":"assets/ktx/anim_dusman_kemik_dev_yuru.ktx2","assets/anim_dusman_kemik_dev_yuru_arka.webp":"assets/ktx/anim_dusman_kemik_dev_yuru_arka.ktx2","assets/anim_dusman_kemik_dev_yuru_on.webp":"assets/ktx/anim_dusman_kemik_dev_yuru_on.ktx2","assets/anim_dusman_kos_saldiri.webp":"assets/ktx/anim_dusman_kos_saldiri.ktx2","assets/anim_dusman_kos_yuru.webp":"assets/ktx/anim_dusman_kos_yuru.ktx2","assets/anim_dusman_kos_yuru_arka.webp":"assets/ktx/anim_dusman_kos_yuru_arka.ktx2","assets/anim_dusman_kos_yuru_on.webp":"assets/ktx/anim_dusman_kos_yuru_on.ktx2","assets/anim_dusman_kurt_saldiri.webp":"assets/ktx/anim_dusman_kurt_saldiri.ktx2","assets/anim_dusman_kurt_yuru.webp":"assets/ktx/anim_dusman_kurt_yuru.ktx2","assets/anim_dusman_kurt_yuru_arka.webp":"assets/ktx/anim_dusman_kurt_yuru_arka.ktx2","assets/anim_dusman_kurt_yuru_on.webp":"assets/ktx/anim_dusman_kurt_yuru_on.ktx2","assets/anim_dusman_olu_buyucu_olum.webp":"assets/ktx/anim_dusman_olu_buyucu_olum.ktx2","assets/anim_dusman_olu_buyucu_yuru.webp":"assets/ktx/anim_dusman_olu_buyucu_yuru.ktx2","assets/anim_dusman_olu_buyucu_yuru_arka.webp":"assets/ktx/anim_dusman_olu_buyucu_yuru_arka.ktx2","assets/anim_dusman_olu_buyucu_yuru_on.webp":"assets/ktx/anim_dusman_olu_buyucu_yuru_on.ktx2","assets/anim_dusman_runlu_muhafiz_olum.webp":"assets/ktx/anim_dusman_runlu_muhafiz_olum.ktx2","assets/anim_dusman_runlu_muhafiz_saldiri.webp":"assets/ktx/anim_dusman_runlu_muhafiz_saldiri.ktx2","assets/anim_dusman_runlu_muhafiz_yuru.webp":"assets/ktx/anim_dusman_runlu_muhafiz_yuru.ktx2","assets/anim_dusman_runlu_muhafiz_yuru_arka.webp":"assets/ktx/anim_dusman_runlu_muhafiz_yuru_arka.ktx2","assets/anim_dusman_runlu_muhafiz_yuru_on.webp":"assets/ktx/anim_dusman_runlu_muhafiz_yuru_on.ktx2","assets/anim_dusman_varhol_sovalyesi_olum.webp":"assets/ktx/anim_dusman_varhol_sovalyesi_olum.ktx2","assets/anim_dusman_varhol_sovalyesi_saldiri.webp":"assets/ktx/anim_dusman_varhol_sovalyesi_saldiri.ktx2","assets/anim_dusman_varhol_sovalyesi_yuru.webp":"assets/ktx/anim_dusman_varhol_sovalyesi_yuru.ktx2","assets/anim_dusman_varhol_sovalyesi_yuru_arka.webp":"assets/ktx/anim_dusman_varhol_sovalyesi_yuru_arka.ktx2","assets/anim_dusman_varhol_sovalyesi_yuru_on.webp":"assets/ktx/anim_dusman_varhol_sovalyesi_yuru_on.ktx2","assets/anim_efx_kule_duman.webp":"assets/ktx/anim_efx_kule_duman.ktx2","assets/anim_kahraman_aldric_bekle.webp":"assets/ktx/anim_kahraman_aldric_bekle.ktx2","assets/anim_kahraman_aldric_kalk.webp":"assets/ktx/anim_kahraman_aldric_kalk.ktx2","assets/anim_kahraman_aldric_olum.webp":"assets/ktx/anim_kahraman_aldric_olum.ktx2","assets/anim_kahraman_aldric_saldiri.webp":"assets/ktx/anim_kahraman_aldric_saldiri.ktx2","assets/anim_kahraman_aldric_yetenek.webp":"assets/ktx/anim_kahraman_aldric_yetenek.ktx2","assets/anim_kahraman_aldric_yuru.webp":"assets/ktx/anim_kahraman_aldric_yuru.ktx2","assets/anim_kahraman_aldric_yuru_arka.webp":"assets/ktx/anim_kahraman_aldric_yuru_arka.ktx2","assets/anim_kahraman_sarya_bekle.webp":"assets/ktx/anim_kahraman_sarya_bekle.ktx2","assets/anim_kahraman_sarya_kalk.webp":"assets/ktx/anim_kahraman_sarya_kalk.ktx2","assets/anim_kahraman_sarya_olum.webp":"assets/ktx/anim_kahraman_sarya_olum.ktx2","assets/anim_kahraman_sarya_saldiri.webp":"assets/ktx/anim_kahraman_sarya_saldiri.ktx2","assets/anim_kahraman_sarya_yetenek.webp":"assets/ktx/anim_kahraman_sarya_yetenek.ktx2","assets/anim_kahraman_sarya_yuru.webp":"assets/ktx/anim_kahraman_sarya_yuru.ktx2","assets/anim_kahraman_sarya_yuru_arka.webp":"assets/ktx/anim_kahraman_sarya_yuru_arka.ktx2","assets/anim_kahraman_thorgar_bekle.webp":"assets/ktx/anim_kahraman_thorgar_bekle.ktx2","assets/anim_kahraman_thorgar_kalk.webp":"assets/ktx/anim_kahraman_thorgar_kalk.ktx2","assets/anim_kahraman_thorgar_olum.webp":"assets/ktx/anim_kahraman_thorgar_olum.ktx2","assets/anim_kahraman_thorgar_saldiri.webp":"assets/ktx/anim_kahraman_thorgar_saldiri.ktx2","assets/anim_kahraman_thorgar_yetenek.webp":"assets/ktx/anim_kahraman_thorgar_yetenek.ktx2","assets/anim_kahraman_thorgar_yuru.webp":"assets/ktx/anim_kahraman_thorgar_yuru.ktx2","assets/anim_kahraman_thorgar_yuru_arka.webp":"assets/ktx/anim_kahraman_thorgar_yuru_arka.ktx2","assets/anim_kahraman_velmora_bekle.webp":"assets/ktx/anim_kahraman_velmora_bekle.ktx2","assets/anim_kahraman_velmora_kalk.webp":"assets/ktx/anim_kahraman_velmora_kalk.ktx2","assets/anim_kahraman_velmora_olum.webp":"assets/ktx/anim_kahraman_velmora_olum.ktx2","assets/anim_kahraman_velmora_saldiri.webp":"assets/ktx/anim_kahraman_velmora_saldiri.ktx2","assets/anim_kahraman_velmora_yetenek.webp":"assets/ktx/anim_kahraman_velmora_yetenek.ktx2","assets/anim_kahraman_velmora_yuru.webp":"assets/ktx/anim_kahraman_velmora_yuru.ktx2","assets/anim_kahraman_velmora_yuru_arka.webp":"assets/ktx/anim_kahraman_velmora_yuru_arka.ktx2","assets/anim_kule_ayaz_1_bekle.webp":"assets/ktx/anim_kule_ayaz_1_bekle.ktx2","assets/anim_kule_ayaz_1_saldiri.webp":"assets/ktx/anim_kule_ayaz_1_saldiri.ktx2","assets/anim_kule_ayaz_2_bekle.webp":"assets/ktx/anim_kule_ayaz_2_bekle.ktx2","assets/anim_kule_ayaz_2_saldiri.webp":"assets/ktx/anim_kule_ayaz_2_saldiri.ktx2","assets/anim_kule_ayaz_3_bekle.webp":"assets/ktx/anim_kule_ayaz_3_bekle.ktx2","assets/anim_kule_ayaz_3_saldiri.webp":"assets/ktx/anim_kule_ayaz_3_saldiri.ktx2","assets/anim_kule_ayaz_dal_firtina_bekle.webp":"assets/ktx/anim_kule_ayaz_dal_firtina_bekle.ktx2","assets/anim_kule_ayaz_dal_firtina_saldiri.webp":"assets/ktx/anim_kule_ayaz_dal_firtina_saldiri.ktx2","assets/anim_kule_ayaz_dal_muhur_bekle.webp":"assets/ktx/anim_kule_ayaz_dal_muhur_bekle.ktx2","assets/anim_kule_ayaz_dal_muhur_saldiri.webp":"assets/ktx/anim_kule_ayaz_dal_muhur_saldiri.ktx2","assets/anim_kule_balista_1_bekle.webp":"assets/ktx/anim_kule_balista_1_bekle.ktx2","assets/anim_kule_balista_1_saldiri_sag.webp":"assets/ktx/anim_kule_balista_1_saldiri_sag.ktx2","assets/anim_kule_balista_1_saldiri_sol.webp":"assets/ktx/anim_kule_balista_1_saldiri_sol.ktx2","assets/anim_kule_balista_2_bekle.webp":"assets/ktx/anim_kule_balista_2_bekle.ktx2","assets/anim_kule_balista_2_saldiri_sag.webp":"assets/ktx/anim_kule_balista_2_saldiri_sag.ktx2","assets/anim_kule_balista_2_saldiri_sol.webp":"assets/ktx/anim_kule_balista_2_saldiri_sol.ktx2","assets/anim_kule_balista_3_bekle.webp":"assets/ktx/anim_kule_balista_3_bekle.ktx2","assets/anim_kule_balista_3_saldiri_sag.webp":"assets/ktx/anim_kule_balista_3_saldiri_sag.ktx2","assets/anim_kule_balista_3_saldiri_sol.webp":"assets/ktx/anim_kule_balista_3_saldiri_sol.ktx2","assets/anim_kule_balista_dal_kanca_bekle.webp":"assets/ktx/anim_kule_balista_dal_kanca_bekle.ktx2","assets/anim_kule_balista_dal_kanca_saldiri_sag.webp":"assets/ktx/anim_kule_balista_dal_kanca_saldiri_sag.ktx2","assets/anim_kule_balista_dal_kanca_saldiri_sol.webp":"assets/ktx/anim_kule_balista_dal_kanca_saldiri_sol.ktx2","assets/anim_kule_balista_dal_mizrak_bekle.webp":"assets/ktx/anim_kule_balista_dal_mizrak_bekle.ktx2","assets/anim_kule_balista_dal_mizrak_saldiri_sag.webp":"assets/ktx/anim_kule_balista_dal_mizrak_saldiri_sag.ktx2","assets/anim_kule_balista_dal_mizrak_saldiri_sol.webp":"assets/ktx/anim_kule_balista_dal_mizrak_saldiri_sol.ktx2","assets/anim_kule_ejder_1_bekle.webp":"assets/ktx/anim_kule_ejder_1_bekle.ktx2","assets/anim_kule_ejder_1_saldiri.webp":"assets/ktx/anim_kule_ejder_1_saldiri.ktx2","assets/anim_kule_ejder_2_bekle.webp":"assets/ktx/anim_kule_ejder_2_bekle.ktx2","assets/anim_kule_ejder_2_saldiri.webp":"assets/ktx/anim_kule_ejder_2_saldiri.ktx2","assets/anim_kule_ejder_3_bekle.webp":"assets/ktx/anim_kule_ejder_3_bekle.ktx2","assets/anim_kule_ejder_3_saldiri.webp":"assets/ktx/anim_kule_ejder_3_saldiri.ktx2","assets/anim_kule_ejder_dal_mancinik_bekle.webp":"assets/ktx/anim_kule_ejder_dal_mancinik_bekle.ktx2","assets/anim_kule_ejder_dal_mancinik_saldiri.webp":"assets/ktx/anim_kule_ejder_dal_mancinik_saldiri.ktx2","assets/anim_kule_ejder_dal_nefes_bekle.webp":"assets/ktx/anim_kule_ejder_dal_nefes_bekle.ktx2","assets/anim_kule_ejder_dal_nefes_saldiri.webp":"assets/ktx/anim_kule_ejder_dal_nefes_saldiri.ktx2","assets/anim_kule_firtina_1_bekle.webp":"assets/ktx/anim_kule_firtina_1_bekle.ktx2","assets/anim_kule_firtina_1_saldiri.webp":"assets/ktx/anim_kule_firtina_1_saldiri.ktx2","assets/anim_kule_firtina_2_bekle.webp":"assets/ktx/anim_kule_firtina_2_bekle.ktx2","assets/anim_kule_firtina_2_saldiri.webp":"assets/ktx/anim_kule_firtina_2_saldiri.ktx2","assets/anim_kule_firtina_3_bekle.webp":"assets/ktx/anim_kule_firtina_3_bekle.ktx2","assets/anim_kule_firtina_3_saldiri.webp":"assets/ktx/anim_kule_firtina_3_saldiri.ktx2","assets/anim_kule_firtina_dal_gokgurultusu_bekle.webp":"assets/ktx/anim_kule_firtina_dal_gokgurultusu_bekle.ktx2","assets/anim_kule_firtina_dal_zincir_bekle.webp":"assets/ktx/anim_kule_firtina_dal_zincir_bekle.ktx2","assets/anim_kule_firtina_dal_zincir_saldiri.webp":"assets/ktx/anim_kule_firtina_dal_zincir_saldiri.ktx2","assets/anim_kule_fuzyon_asit_1_bekle.webp":"assets/ktx/anim_kule_fuzyon_asit_1_bekle.ktx2","assets/anim_kule_fuzyon_asit_1_saldiri.webp":"assets/ktx/anim_kule_fuzyon_asit_1_saldiri.ktx2","assets/anim_kule_fuzyon_asit_2_bekle.webp":"assets/ktx/anim_kule_fuzyon_asit_2_bekle.ktx2","assets/anim_kule_fuzyon_asit_2_saldiri.webp":"assets/ktx/anim_kule_fuzyon_asit_2_saldiri.ktx2","assets/anim_kule_fuzyon_buhar_1_bekle.webp":"assets/ktx/anim_kule_fuzyon_buhar_1_bekle.ktx2","assets/anim_kule_fuzyon_buhar_1_saldiri.webp":"assets/ktx/anim_kule_fuzyon_buhar_1_saldiri.ktx2","assets/anim_kule_fuzyon_buhar_2_bekle.webp":"assets/ktx/anim_kule_fuzyon_buhar_2_bekle.ktx2","assets/anim_kule_fuzyon_buhar_2_saldiri.webp":"assets/ktx/anim_kule_fuzyon_buhar_2_saldiri.ktx2","assets/anim_kule_fuzyon_curuk_1_bekle.webp":"assets/ktx/anim_kule_fuzyon_curuk_1_bekle.ktx2","assets/anim_kule_fuzyon_curuk_1_saldiri.webp":"assets/ktx/anim_kule_fuzyon_curuk_1_saldiri.ktx2","assets/anim_kule_fuzyon_curuk_2_bekle.webp":"assets/ktx/anim_kule_fuzyon_curuk_2_bekle.ktx2","assets/anim_kule_fuzyon_curuk_2_saldiri.webp":"assets/ktx/anim_kule_fuzyon_curuk_2_saldiri.ktx2","assets/anim_kule_fuzyon_duman_1_bekle.webp":"assets/ktx/anim_kule_fuzyon_duman_1_bekle.ktx2","assets/anim_kule_fuzyon_duman_1_saldiri.webp":"assets/ktx/anim_kule_fuzyon_duman_1_saldiri.ktx2","assets/anim_kule_fuzyon_duman_2_bekle.webp":"assets/ktx/anim_kule_fuzyon_duman_2_bekle.ktx2","assets/anim_kule_fuzyon_duman_2_saldiri.webp":"assets/ktx/anim_kule_fuzyon_duman_2_saldiri.ktx2","assets/anim_kule_fuzyon_kutup_1_bekle.webp":"assets/ktx/anim_kule_fuzyon_kutup_1_bekle.ktx2","assets/anim_kule_fuzyon_kutup_1_saldiri.webp":"assets/ktx/anim_kule_fuzyon_kutup_1_saldiri.ktx2","assets/anim_kule_fuzyon_kutup_2_bekle.webp":"assets/ktx/anim_kule_fuzyon_kutup_2_bekle.ktx2","assets/anim_kule_fuzyon_kutup_2_saldiri.webp":"assets/ktx/anim_kule_fuzyon_kutup_2_saldiri.ktx2","assets/anim_kule_fuzyon_simsek_1_bekle.webp":"assets/ktx/anim_kule_fuzyon_simsek_1_bekle.ktx2","assets/anim_kule_fuzyon_simsek_1_saldiri.webp":"assets/ktx/anim_kule_fuzyon_simsek_1_saldiri.ktx2","assets/anim_kule_fuzyon_simsek_2_bekle.webp":"assets/ktx/anim_kule_fuzyon_simsek_2_bekle.ktx2","assets/anim_kule_fuzyon_simsek_2_saldiri.webp":"assets/ktx/anim_kule_fuzyon_simsek_2_saldiri.ktx2","assets/anim_kule_gozcu_1_bekle.webp":"assets/ktx/anim_kule_gozcu_1_bekle.ktx2","assets/anim_kule_gozcu_1_saldiri_sag.webp":"assets/ktx/anim_kule_gozcu_1_saldiri_sag.ktx2","assets/anim_kule_gozcu_1_saldiri_sol.webp":"assets/ktx/anim_kule_gozcu_1_saldiri_sol.ktx2","assets/anim_kule_gozcu_2_bekle.webp":"assets/ktx/anim_kule_gozcu_2_bekle.ktx2","assets/anim_kule_gozcu_2_saldiri_sag.webp":"assets/ktx/anim_kule_gozcu_2_saldiri_sag.ktx2","assets/anim_kule_gozcu_2_saldiri_sol.webp":"assets/ktx/anim_kule_gozcu_2_saldiri_sol.ktx2","assets/anim_kule_gozcu_3_bekle.webp":"assets/ktx/anim_kule_gozcu_3_bekle.ktx2","assets/anim_kule_gozcu_3_saldiri_sag.webp":"assets/ktx/anim_kule_gozcu_3_saldiri_sag.ktx2","assets/anim_kule_gozcu_3_saldiri_sol.webp":"assets/ktx/anim_kule_gozcu_3_saldiri_sol.ktx2","assets/anim_kule_gozcu_dal_keskin_bekle.webp":"assets/ktx/anim_kule_gozcu_dal_keskin_bekle.ktx2","assets/anim_kule_gozcu_dal_keskin_saldiri_sag.webp":"assets/ktx/anim_kule_gozcu_dal_keskin_saldiri_sag.ktx2","assets/anim_kule_gozcu_dal_keskin_saldiri_sol.webp":"assets/ktx/anim_kule_gozcu_dal_keskin_saldiri_sol.ktx2","assets/anim_kule_gozcu_dal_okyagmuru_bekle.webp":"assets/ktx/anim_kule_gozcu_dal_okyagmuru_bekle.ktx2","assets/anim_kule_gozcu_dal_okyagmuru_saldiri_sag.webp":"assets/ktx/anim_kule_gozcu_dal_okyagmuru_saldiri_sag.ktx2","assets/anim_kule_gozcu_dal_okyagmuru_saldiri_sol.webp":"assets/ktx/anim_kule_gozcu_dal_okyagmuru_saldiri_sol.ktx2","assets/anim_kule_kartal_1_bekle.webp":"assets/ktx/anim_kule_kartal_1_bekle.ktx2","assets/anim_kule_kartal_1_bos.webp":"assets/ktx/anim_kule_kartal_1_bos.ktx2","assets/anim_kule_kartal_1_saldiri_sag.webp":"assets/ktx/anim_kule_kartal_1_saldiri_sag.ktx2","assets/anim_kule_kartal_1_saldiri_sol.webp":"assets/ktx/anim_kule_kartal_1_saldiri_sol.ktx2","assets/anim_kule_kartal_2_bekle.webp":"assets/ktx/anim_kule_kartal_2_bekle.ktx2","assets/anim_kule_kartal_2_bos.webp":"assets/ktx/anim_kule_kartal_2_bos.ktx2","assets/anim_kule_kartal_2_saldiri_sag.webp":"assets/ktx/anim_kule_kartal_2_saldiri_sag.ktx2","assets/anim_kule_kartal_2_saldiri_sol.webp":"assets/ktx/anim_kule_kartal_2_saldiri_sol.ktx2","assets/anim_kule_kartal_3_bekle.webp":"assets/ktx/anim_kule_kartal_3_bekle.ktx2","assets/anim_kule_kartal_3_bos.webp":"assets/ktx/anim_kule_kartal_3_bos.ktx2","assets/anim_kule_kartal_3_saldiri_sag.webp":"assets/ktx/anim_kule_kartal_3_saldiri_sag.ktx2","assets/anim_kule_kartal_3_saldiri_sol.webp":"assets/ktx/anim_kule_kartal_3_saldiri_sol.ktx2","assets/anim_kule_kartal_dal_grifon_bekle.webp":"assets/ktx/anim_kule_kartal_dal_grifon_bekle.ktx2","assets/anim_kule_kartal_dal_grifon_bos.webp":"assets/ktx/anim_kule_kartal_dal_grifon_bos.ktx2","assets/anim_kule_kartal_dal_grifon_saldiri_sag.webp":"assets/ktx/anim_kule_kartal_dal_grifon_saldiri_sag.ktx2","assets/anim_kule_kartal_dal_grifon_saldiri_sol.webp":"assets/ktx/anim_kule_kartal_dal_grifon_saldiri_sol.ktx2","assets/anim_kule_kartal_dal_suru_bekle.webp":"assets/ktx/anim_kule_kartal_dal_suru_bekle.ktx2","assets/anim_kule_kartal_dal_suru_saldiri.webp":"assets/ktx/anim_kule_kartal_dal_suru_saldiri.ktx2","assets/anim_kule_kisla_1_bekle.webp":"assets/ktx/anim_kule_kisla_1_bekle.ktx2","assets/anim_kule_kisla_1_saldiri.webp":"assets/ktx/anim_kule_kisla_1_saldiri.ktx2","assets/anim_kule_kisla_2_bekle.webp":"assets/ktx/anim_kule_kisla_2_bekle.ktx2","assets/anim_kule_kisla_2_saldiri.webp":"assets/ktx/anim_kule_kisla_2_saldiri.ktx2","assets/anim_kule_kisla_3_bekle.webp":"assets/ktx/anim_kule_kisla_3_bekle.ktx2","assets/anim_kule_kisla_3_saldiri.webp":"assets/ktx/anim_kule_kisla_3_saldiri.ktx2","assets/anim_kule_kisla_dal_berserk_bekle.webp":"assets/ktx/anim_kule_kisla_dal_berserk_bekle.ktx2","assets/anim_kule_kisla_dal_berserk_saldiri.webp":"assets/ktx/anim_kule_kisla_dal_berserk_saldiri.ktx2","assets/anim_kule_kisla_dal_muhafiz_bekle.webp":"assets/ktx/anim_kule_kisla_dal_muhafiz_bekle.ktx2","assets/anim_kule_kisla_dal_muhafiz_saldiri.webp":"assets/ktx/anim_kule_kisla_dal_muhafiz_saldiri.ktx2","assets/anim_kule_maden_1_bekle.webp":"assets/ktx/anim_kule_maden_1_bekle.ktx2","assets/anim_kule_maden_1_saldiri.webp":"assets/ktx/anim_kule_maden_1_saldiri.ktx2","assets/anim_kule_maden_2_bekle.webp":"assets/ktx/anim_kule_maden_2_bekle.ktx2","assets/anim_kule_maden_2_saldiri.webp":"assets/ktx/anim_kule_maden_2_saldiri.ktx2","assets/anim_kule_maden_3_bekle.webp":"assets/ktx/anim_kule_maden_3_bekle.ktx2","assets/anim_kule_maden_3_saldiri.webp":"assets/ktx/anim_kule_maden_3_saldiri.ktx2","assets/anim_kule_maden_dal_darphane_bekle.webp":"assets/ktx/anim_kule_maden_dal_darphane_bekle.ktx2","assets/anim_kule_maden_dal_darphane_saldiri.webp":"assets/ktx/anim_kule_maden_dal_darphane_saldiri.ktx2","assets/anim_kule_maden_dal_muhafiz_bekle.webp":"assets/ktx/anim_kule_maden_dal_muhafiz_bekle.ktx2","assets/anim_kule_maden_dal_muhafiz_saldiri.webp":"assets/ktx/anim_kule_maden_dal_muhafiz_saldiri.ktx2","assets/anim_kule_run_1_bekle.webp":"assets/ktx/anim_kule_run_1_bekle.ktx2","assets/anim_kule_run_1_saldiri.webp":"assets/ktx/anim_kule_run_1_saldiri.ktx2","assets/anim_kule_run_2_bekle.webp":"assets/ktx/anim_kule_run_2_bekle.ktx2","assets/anim_kule_run_2_saldiri.webp":"assets/ktx/anim_kule_run_2_saldiri.ktx2","assets/anim_kule_run_3_bekle.webp":"assets/ktx/anim_kule_run_3_bekle.ktx2","assets/anim_kule_run_3_saldiri.webp":"assets/ktx/anim_kule_run_3_saldiri.ktx2","assets/anim_kule_run_dal_sarsinti_bekle.webp":"assets/ktx/anim_kule_run_dal_sarsinti_bekle.ktx2","assets/anim_kule_run_dal_sarsinti_saldiri.webp":"assets/ktx/anim_kule_run_dal_sarsinti_saldiri.ktx2","assets/anim_kule_run_dal_savas_bekle.webp":"assets/ktx/anim_kule_run_dal_savas_bekle.ktx2","assets/anim_kule_run_dal_savas_saldiri.webp":"assets/ktx/anim_kule_run_dal_savas_saldiri.ktx2","assets/anim_kule_simyaci_1_bekle.webp":"assets/ktx/anim_kule_simyaci_1_bekle.ktx2","assets/anim_kule_simyaci_1_saldiri.webp":"assets/ktx/anim_kule_simyaci_1_saldiri.ktx2","assets/anim_kule_simyaci_2_bekle.webp":"assets/ktx/anim_kule_simyaci_2_bekle.ktx2","assets/anim_kule_simyaci_2_saldiri.webp":"assets/ktx/anim_kule_simyaci_2_saldiri.ktx2","assets/anim_kule_simyaci_3_bekle.webp":"assets/ktx/anim_kule_simyaci_3_bekle.ktx2","assets/anim_kule_simyaci_3_saldiri.webp":"assets/ktx/anim_kule_simyaci_3_saldiri.ktx2","assets/anim_kule_simyaci_dal_asit_bekle.webp":"assets/ktx/anim_kule_simyaci_dal_asit_bekle.ktx2","assets/anim_kule_simyaci_dal_asit_saldiri.webp":"assets/ktx/anim_kule_simyaci_dal_asit_saldiri.ktx2","assets/anim_kule_simyaci_dal_veba_bekle.webp":"assets/ktx/anim_kule_simyaci_dal_veba_bekle.ktx2","assets/anim_kule_simyaci_dal_veba_saldiri.webp":"assets/ktx/anim_kule_simyaci_dal_veba_saldiri.ktx2","assets/anim_sovalye_bekle.webp":"assets/ktx/anim_sovalye_bekle.ktx2","assets/anim_sovalye_olum.webp":"assets/ktx/anim_sovalye_olum.ktx2","assets/anim_sovalye_saldiri.webp":"assets/ktx/anim_sovalye_saldiri.ktx2","assets/anim_sovalye_yuru.webp":"assets/ktx/anim_sovalye_yuru.ktx2","assets/kl/anim_asker_agir_piyade_bekle.webp":"assets/ktx/kl/anim_asker_agir_piyade_bekle.ktx2","assets/kl/anim_asker_agir_piyade_olum.webp":"assets/ktx/kl/anim_asker_agir_piyade_olum.ktx2","assets/kl/anim_asker_agir_piyade_saldiri.webp":"assets/ktx/kl/anim_asker_agir_piyade_saldiri.ktx2","assets/kl/anim_asker_agir_piyade_yuru.webp":"assets/ktx/kl/anim_asker_agir_piyade_yuru.ktx2","assets/kl/anim_asker_bekle.webp":"assets/ktx/kl/anim_asker_bekle.ktx2","assets/kl/anim_asker_berserker_bekle.webp":"assets/ktx/kl/anim_asker_berserker_bekle.ktx2","assets/kl/anim_asker_berserker_olum.webp":"assets/ktx/kl/anim_asker_berserker_olum.ktx2","assets/kl/anim_asker_berserker_saldiri.webp":"assets/ktx/kl/anim_asker_berserker_saldiri.ktx2","assets/kl/anim_asker_berserker_yuru.webp":"assets/ktx/kl/anim_asker_berserker_yuru.ktx2","assets/kl/anim_asker_milis_bekle.webp":"assets/ktx/kl/anim_asker_milis_bekle.ktx2","assets/kl/anim_asker_milis_olum.webp":"assets/ktx/kl/anim_asker_milis_olum.ktx2","assets/kl/anim_asker_milis_saldiri.webp":"assets/ktx/kl/anim_asker_milis_saldiri.ktx2","assets/kl/anim_asker_milis_yuru.webp":"assets/ktx/kl/anim_asker_milis_yuru.ktx2","assets/kl/anim_asker_olum.webp":"assets/ktx/kl/anim_asker_olum.ktx2","assets/kl/anim_asker_saldiri.webp":"assets/ktx/kl/anim_asker_saldiri.ktx2","assets/kl/anim_asker_yuru.webp":"assets/ktx/kl/anim_asker_yuru.ktx2","assets/kl/anim_boss_garrik_olum.webp":"assets/ktx/kl/anim_boss_garrik_olum.ktx2","assets/kl/anim_boss_garrik_yetenek.webp":"assets/ktx/kl/anim_boss_garrik_yetenek.ktx2","assets/kl/anim_boss_garrik_yuru.webp":"assets/ktx/kl/anim_boss_garrik_yuru.ktx2","assets/kl/anim_boss_goblin_sefi_yetenek.webp":"assets/ktx/kl/anim_boss_goblin_sefi_yetenek.ktx2","assets/kl/anim_boss_goblin_sefi_yuru.webp":"assets/ktx/kl/anim_boss_goblin_sefi_yuru.ktx2","assets/kl/anim_boss_haydut_yuzbasi_olum.webp":"assets/ktx/kl/anim_boss_haydut_yuzbasi_olum.ktx2","assets/kl/anim_boss_haydut_yuzbasi_saldiri.webp":"assets/ktx/kl/anim_boss_haydut_yuzbasi_saldiri.ktx2","assets/kl/anim_boss_haydut_yuzbasi_yetenek.webp":"assets/ktx/kl/anim_boss_haydut_yuzbasi_yetenek.ktx2","assets/kl/anim_boss_haydut_yuzbasi_yuru.webp":"assets/ktx/kl/anim_boss_haydut_yuzbasi_yuru.ktx2","assets/kl/anim_boss_iskar_olum.webp":"assets/ktx/kl/anim_boss_iskar_olum.ktx2","assets/kl/anim_boss_iskar_yuru.webp":"assets/ktx/kl/anim_boss_iskar_yuru.ktx2","assets/kl/anim_boss_ulu_kurt_olum.webp":"assets/ktx/kl/anim_boss_ulu_kurt_olum.ktx2","assets/kl/anim_boss_ulu_kurt_yetenek.webp":"assets/ktx/kl/anim_boss_ulu_kurt_yetenek.ktx2","assets/kl/anim_boss_ulu_kurt_yuru.webp":"assets/ktx/kl/anim_boss_ulu_kurt_yuru.ktx2","assets/kl/anim_dusman_ates_iblisi_olum.webp":"assets/ktx/kl/anim_dusman_ates_iblisi_olum.ktx2","assets/kl/anim_dusman_ates_iblisi_saldiri.webp":"assets/ktx/kl/anim_dusman_ates_iblisi_saldiri.ktx2","assets/kl/anim_dusman_ates_iblisi_yuru.webp":"assets/ktx/kl/anim_dusman_ates_iblisi_yuru.ktx2","assets/kl/anim_dusman_ates_iblisi_yuru_arka.webp":"assets/ktx/kl/anim_dusman_ates_iblisi_yuru_arka.ktx2","assets/kl/anim_dusman_ates_iblisi_yuru_on.webp":"assets/ktx/kl/anim_dusman_ates_iblisi_yuru_on.ktx2","assets/kl/anim_dusman_bataklik_balcigi_olum.webp":"assets/ktx/kl/anim_dusman_bataklik_balcigi_olum.ktx2","assets/kl/anim_dusman_bataklik_balcigi_saldiri.webp":"assets/ktx/kl/anim_dusman_bataklik_balcigi_saldiri.ktx2","assets/kl/anim_dusman_bataklik_balcigi_yuru.webp":"assets/ktx/kl/anim_dusman_bataklik_balcigi_yuru.ktx2","assets/kl/anim_dusman_bataklik_balcigi_yuru_arka.webp":"assets/ktx/kl/anim_dusman_bataklik_balcigi_yuru_arka.ktx2","assets/kl/anim_dusman_bataklik_balcigi_yuru_on.webp":"assets/ktx/kl/anim_dusman_bataklik_balcigi_yuru_on.ktx2","assets/kl/anim_dusman_buz_trolu_olum.webp":"assets/ktx/kl/anim_dusman_buz_trolu_olum.ktx2","assets/kl/anim_dusman_buz_trolu_yuru.webp":"assets/ktx/kl/anim_dusman_buz_trolu_yuru.ktx2","assets/kl/anim_dusman_buz_trolu_yuru_arka.webp":"assets/ktx/kl/anim_dusman_buz_trolu_yuru_arka.ktx2","assets/kl/anim_dusman_buz_trolu_yuru_on.webp":"assets/ktx/kl/anim_dusman_buz_trolu_yuru_on.ktx2","assets/kl/anim_dusman_gargoyle_saldiri.webp":"assets/ktx/kl/anim_dusman_gargoyle_saldiri.ktx2","assets/kl/anim_dusman_goblin_olum.webp":"assets/ktx/kl/anim_dusman_goblin_olum.ktx2","assets/kl/anim_dusman_goblin_saman_olum.webp":"assets/ktx/kl/anim_dusman_goblin_saman_olum.ktx2","assets/kl/anim_dusman_goblin_saman_yuru.webp":"assets/ktx/kl/anim_dusman_goblin_saman_yuru.ktx2","assets/kl/anim_dusman_goblin_saman_yuru_arka.webp":"assets/ktx/kl/anim_dusman_goblin_saman_yuru_arka.ktx2","assets/kl/anim_dusman_goblin_saman_yuru_on.webp":"assets/ktx/kl/anim_dusman_goblin_saman_yuru_on.ktx2","assets/kl/anim_dusman_goblin_yuru.webp":"assets/ktx/kl/anim_dusman_goblin_yuru.ktx2","assets/kl/anim_dusman_goblin_yuru_arka.webp":"assets/ktx/kl/anim_dusman_goblin_yuru_arka.ktx2","assets/kl/anim_dusman_goblin_yuru_on.webp":"assets/ktx/kl/anim_dusman_goblin_yuru_on.ktx2","assets/kl/anim_dusman_hayalet_saldiri.webp":"assets/ktx/kl/anim_dusman_hayalet_saldiri.ktx2","assets/kl/anim_dusman_hayalet_yuru.webp":"assets/ktx/kl/anim_dusman_hayalet_yuru.ktx2","assets/kl/anim_dusman_hayalet_yuru_arka.webp":"assets/ktx/kl/anim_dusman_hayalet_yuru_arka.ktx2","assets/kl/anim_dusman_hayalet_yuru_on.webp":"assets/ktx/kl/anim_dusman_hayalet_yuru_on.ktx2","assets/kl/anim_dusman_haydut_kalkan_olum.webp":"assets/ktx/kl/anim_dusman_haydut_kalkan_olum.ktx2","assets/kl/anim_dusman_haydut_kalkan_saldiri.webp":"assets/ktx/kl/anim_dusman_haydut_kalkan_saldiri.ktx2","assets/kl/anim_dusman_haydut_kalkan_yuru.webp":"assets/ktx/kl/anim_dusman_haydut_kalkan_yuru.ktx2","assets/kl/anim_dusman_haydut_kalkan_yuru_arka.webp":"assets/ktx/kl/anim_dusman_haydut_kalkan_yuru_arka.ktx2","assets/kl/anim_dusman_haydut_kalkan_yuru_on.webp":"assets/ktx/kl/anim_dusman_haydut_kalkan_yuru_on.ktx2","assets/kl/anim_dusman_haydut_zirhli_yuru.webp":"assets/ktx/kl/anim_dusman_haydut_zirhli_yuru.ktx2","assets/kl/anim_dusman_haydut_zirhli_yuru_arka.webp":"assets/ktx/kl/anim_dusman_haydut_zirhli_yuru_arka.ktx2","assets/kl/anim_dusman_haydut_zirhli_yuru_on.webp":"assets/ktx/kl/anim_dusman_haydut_zirhli_yuru_on.ktx2","assets/kl/anim_dusman_iskelet_olum.webp":"assets/ktx/kl/anim_dusman_iskelet_olum.ktx2","assets/kl/anim_dusman_iskelet_saldiri.webp":"assets/ktx/kl/anim_dusman_iskelet_saldiri.ktx2","assets/kl/anim_dusman_iskelet_yuru.webp":"assets/ktx/kl/anim_dusman_iskelet_yuru.ktx2","assets/kl/anim_dusman_iskelet_yuru_arka.webp":"assets/ktx/kl/anim_dusman_iskelet_yuru_arka.ktx2","assets/kl/anim_dusman_iskelet_yuru_on.webp":"assets/ktx/kl/anim_dusman_iskelet_yuru_on.ktx2","assets/kl/anim_dusman_kos_saldiri.webp":"assets/ktx/kl/anim_dusman_kos_saldiri.ktx2","assets/kl/anim_dusman_kos_yuru.webp":"assets/ktx/kl/anim_dusman_kos_yuru.ktx2","assets/kl/anim_dusman_kos_yuru_arka.webp":"assets/ktx/kl/anim_dusman_kos_yuru_arka.ktx2","assets/kl/anim_dusman_kos_yuru_on.webp":"assets/ktx/kl/anim_dusman_kos_yuru_on.ktx2","assets/kl/anim_dusman_kurt_saldiri.webp":"assets/ktx/kl/anim_dusman_kurt_saldiri.ktx2","assets/kl/anim_dusman_kurt_yuru.webp":"assets/ktx/kl/anim_dusman_kurt_yuru.ktx2","assets/kl/anim_dusman_kurt_yuru_arka.webp":"assets/ktx/kl/anim_dusman_kurt_yuru_arka.ktx2","assets/kl/anim_dusman_kurt_yuru_on.webp":"assets/ktx/kl/anim_dusman_kurt_yuru_on.ktx2","assets/kl/anim_dusman_olu_buyucu_olum.webp":"assets/ktx/kl/anim_dusman_olu_buyucu_olum.ktx2","assets/kl/anim_dusman_olu_buyucu_yuru.webp":"assets/ktx/kl/anim_dusman_olu_buyucu_yuru.ktx2","assets/kl/anim_dusman_olu_buyucu_yuru_arka.webp":"assets/ktx/kl/anim_dusman_olu_buyucu_yuru_arka.ktx2","assets/kl/anim_dusman_olu_buyucu_yuru_on.webp":"assets/ktx/kl/anim_dusman_olu_buyucu_yuru_on.ktx2","assets/kl/anim_dusman_runlu_muhafiz_olum.webp":"assets/ktx/kl/anim_dusman_runlu_muhafiz_olum.ktx2","assets/kl/anim_dusman_runlu_muhafiz_saldiri.webp":"assets/ktx/kl/anim_dusman_runlu_muhafiz_saldiri.ktx2","assets/kl/anim_dusman_runlu_muhafiz_yuru.webp":"assets/ktx/kl/anim_dusman_runlu_muhafiz_yuru.ktx2","assets/kl/anim_dusman_runlu_muhafiz_yuru_arka.webp":"assets/ktx/kl/anim_dusman_runlu_muhafiz_yuru_arka.ktx2","assets/kl/anim_dusman_runlu_muhafiz_yuru_on.webp":"assets/ktx/kl/anim_dusman_runlu_muhafiz_yuru_on.ktx2","assets/kl/anim_dusman_varhol_sovalyesi_olum.webp":"assets/ktx/kl/anim_dusman_varhol_sovalyesi_olum.ktx2","assets/kl/anim_dusman_varhol_sovalyesi_saldiri.webp":"assets/ktx/kl/anim_dusman_varhol_sovalyesi_saldiri.ktx2","assets/kl/anim_dusman_varhol_sovalyesi_yuru.webp":"assets/ktx/kl/anim_dusman_varhol_sovalyesi_yuru.ktx2","assets/kl/anim_dusman_varhol_sovalyesi_yuru_arka.webp":"assets/ktx/kl/anim_dusman_varhol_sovalyesi_yuru_arka.ktx2","assets/kl/anim_dusman_varhol_sovalyesi_yuru_on.webp":"assets/ktx/kl/anim_dusman_varhol_sovalyesi_yuru_on.ktx2","assets/kl/anim_kahraman_aldric_bekle.webp":"assets/ktx/kl/anim_kahraman_aldric_bekle.ktx2","assets/kl/anim_kahraman_aldric_kalk.webp":"assets/ktx/kl/anim_kahraman_aldric_kalk.ktx2","assets/kl/anim_kahraman_aldric_olum.webp":"assets/ktx/kl/anim_kahraman_aldric_olum.ktx2","assets/kl/anim_kahraman_aldric_saldiri.webp":"assets/ktx/kl/anim_kahraman_aldric_saldiri.ktx2","assets/kl/anim_kahraman_aldric_yetenek.webp":"assets/ktx/kl/anim_kahraman_aldric_yetenek.ktx2","assets/kl/anim_kahraman_aldric_yuru.webp":"assets/ktx/kl/anim_kahraman_aldric_yuru.ktx2","assets/kl/anim_kahraman_aldric_yuru_arka.webp":"assets/ktx/kl/anim_kahraman_aldric_yuru_arka.ktx2","assets/kl/anim_kahraman_sarya_bekle.webp":"assets/ktx/kl/anim_kahraman_sarya_bekle.ktx2","assets/kl/anim_kahraman_sarya_kalk.webp":"assets/ktx/kl/anim_kahraman_sarya_kalk.ktx2","assets/kl/anim_kahraman_sarya_olum.webp":"assets/ktx/kl/anim_kahraman_sarya_olum.ktx2","assets/kl/anim_kahraman_sarya_saldiri.webp":"assets/ktx/kl/anim_kahraman_sarya_saldiri.ktx2","assets/kl/anim_kahraman_sarya_yetenek.webp":"assets/ktx/kl/anim_kahraman_sarya_yetenek.ktx2","assets/kl/anim_kahraman_sarya_yuru.webp":"assets/ktx/kl/anim_kahraman_sarya_yuru.ktx2","assets/kl/anim_kahraman_sarya_yuru_arka.webp":"assets/ktx/kl/anim_kahraman_sarya_yuru_arka.ktx2","assets/kl/anim_kahraman_thorgar_bekle.webp":"assets/ktx/kl/anim_kahraman_thorgar_bekle.ktx2","assets/kl/anim_kahraman_thorgar_kalk.webp":"assets/ktx/kl/anim_kahraman_thorgar_kalk.ktx2","assets/kl/anim_kahraman_thorgar_olum.webp":"assets/ktx/kl/anim_kahraman_thorgar_olum.ktx2","assets/kl/anim_kahraman_thorgar_saldiri.webp":"assets/ktx/kl/anim_kahraman_thorgar_saldiri.ktx2","assets/kl/anim_kahraman_thorgar_yetenek.webp":"assets/ktx/kl/anim_kahraman_thorgar_yetenek.ktx2","assets/kl/anim_kahraman_thorgar_yuru.webp":"assets/ktx/kl/anim_kahraman_thorgar_yuru.ktx2","assets/kl/anim_kahraman_thorgar_yuru_arka.webp":"assets/ktx/kl/anim_kahraman_thorgar_yuru_arka.ktx2","assets/kl/anim_kahraman_velmora_bekle.webp":"assets/ktx/kl/anim_kahraman_velmora_bekle.ktx2","assets/kl/anim_kahraman_velmora_kalk.webp":"assets/ktx/kl/anim_kahraman_velmora_kalk.ktx2","assets/kl/anim_kahraman_velmora_olum.webp":"assets/ktx/kl/anim_kahraman_velmora_olum.ktx2","assets/kl/anim_kahraman_velmora_saldiri.webp":"assets/ktx/kl/anim_kahraman_velmora_saldiri.ktx2","assets/kl/anim_kahraman_velmora_yetenek.webp":"assets/ktx/kl/anim_kahraman_velmora_yetenek.ktx2","assets/kl/anim_kahraman_velmora_yuru.webp":"assets/ktx/kl/anim_kahraman_velmora_yuru.ktx2","assets/kl/anim_kahraman_velmora_yuru_arka.webp":"assets/ktx/kl/anim_kahraman_velmora_yuru_arka.ktx2","assets/kl/anim_kule_ayaz_1_bekle.webp":"assets/ktx/kl/anim_kule_ayaz_1_bekle.ktx2","assets/kl/anim_kule_ayaz_2_bekle.webp":"assets/ktx/kl/anim_kule_ayaz_2_bekle.ktx2","assets/kl/anim_kule_ayaz_3_bekle.webp":"assets/ktx/kl/anim_kule_ayaz_3_bekle.ktx2","assets/kl/anim_kule_ayaz_dal_firtina_bekle.webp":"assets/ktx/kl/anim_kule_ayaz_dal_firtina_bekle.ktx2","assets/kl/anim_kule_ayaz_dal_firtina_saldiri.webp":"assets/ktx/kl/anim_kule_ayaz_dal_firtina_saldiri.ktx2","assets/kl/anim_kule_balista_1_bekle.webp":"assets/ktx/kl/anim_kule_balista_1_bekle.ktx2","assets/kl/anim_kule_balista_1_saldiri_sag.webp":"assets/ktx/kl/anim_kule_balista_1_saldiri_sag.ktx2","assets/kl/anim_kule_balista_1_saldiri_sol.webp":"assets/ktx/kl/anim_kule_balista_1_saldiri_sol.ktx2","assets/kl/anim_kule_balista_2_bekle.webp":"assets/ktx/kl/anim_kule_balista_2_bekle.ktx2","assets/kl/anim_kule_balista_2_saldiri_sag.webp":"assets/ktx/kl/anim_kule_balista_2_saldiri_sag.ktx2","assets/kl/anim_kule_balista_2_saldiri_sol.webp":"assets/ktx/kl/anim_kule_balista_2_saldiri_sol.ktx2","assets/kl/anim_kule_balista_3_bekle.webp":"assets/ktx/kl/anim_kule_balista_3_bekle.ktx2","assets/kl/anim_kule_balista_3_saldiri_sag.webp":"assets/ktx/kl/anim_kule_balista_3_saldiri_sag.ktx2","assets/kl/anim_kule_balista_3_saldiri_sol.webp":"assets/ktx/kl/anim_kule_balista_3_saldiri_sol.ktx2","assets/kl/anim_kule_balista_dal_kanca_bekle.webp":"assets/ktx/kl/anim_kule_balista_dal_kanca_bekle.ktx2","assets/kl/anim_kule_balista_dal_kanca_saldiri_sag.webp":"assets/ktx/kl/anim_kule_balista_dal_kanca_saldiri_sag.ktx2","assets/kl/anim_kule_balista_dal_kanca_saldiri_sol.webp":"assets/ktx/kl/anim_kule_balista_dal_kanca_saldiri_sol.ktx2","assets/kl/anim_kule_balista_dal_mizrak_bekle.webp":"assets/ktx/kl/anim_kule_balista_dal_mizrak_bekle.ktx2","assets/kl/anim_kule_balista_dal_mizrak_saldiri_sag.webp":"assets/ktx/kl/anim_kule_balista_dal_mizrak_saldiri_sag.ktx2","assets/kl/anim_kule_balista_dal_mizrak_saldiri_sol.webp":"assets/ktx/kl/anim_kule_balista_dal_mizrak_saldiri_sol.ktx2","assets/kl/anim_kule_ejder_dal_mancinik_bekle.webp":"assets/ktx/kl/anim_kule_ejder_dal_mancinik_bekle.ktx2","assets/kl/anim_kule_ejder_dal_mancinik_saldiri.webp":"assets/ktx/kl/anim_kule_ejder_dal_mancinik_saldiri.ktx2","assets/kl/anim_kule_ejder_dal_nefes_bekle.webp":"assets/ktx/kl/anim_kule_ejder_dal_nefes_bekle.ktx2","assets/kl/anim_kule_ejder_dal_nefes_saldiri.webp":"assets/ktx/kl/anim_kule_ejder_dal_nefes_saldiri.ktx2","assets/kl/anim_kule_kartal_dal_suru_bekle.webp":"assets/ktx/kl/anim_kule_kartal_dal_suru_bekle.ktx2","assets/kl/anim_kule_kartal_dal_suru_saldiri.webp":"assets/ktx/kl/anim_kule_kartal_dal_suru_saldiri.ktx2","assets/kl/anim_kule_kisla_1_bekle.webp":"assets/ktx/kl/anim_kule_kisla_1_bekle.ktx2","assets/kl/anim_kule_kisla_1_saldiri.webp":"assets/ktx/kl/anim_kule_kisla_1_saldiri.ktx2","assets/kl/anim_kule_kisla_2_bekle.webp":"assets/ktx/kl/anim_kule_kisla_2_bekle.ktx2","assets/kl/anim_kule_kisla_2_saldiri.webp":"assets/ktx/kl/anim_kule_kisla_2_saldiri.ktx2","assets/kl/anim_kule_kisla_3_bekle.webp":"assets/ktx/kl/anim_kule_kisla_3_bekle.ktx2","assets/kl/anim_kule_kisla_3_saldiri.webp":"assets/ktx/kl/anim_kule_kisla_3_saldiri.ktx2","assets/kl/anim_kule_kisla_dal_berserk_bekle.webp":"assets/ktx/kl/anim_kule_kisla_dal_berserk_bekle.ktx2","assets/kl/anim_kule_kisla_dal_berserk_saldiri.webp":"assets/ktx/kl/anim_kule_kisla_dal_berserk_saldiri.ktx2","assets/kl/anim_kule_kisla_dal_muhafiz_bekle.webp":"assets/ktx/kl/anim_kule_kisla_dal_muhafiz_bekle.ktx2","assets/kl/anim_kule_kisla_dal_muhafiz_saldiri.webp":"assets/ktx/kl/anim_kule_kisla_dal_muhafiz_saldiri.ktx2","assets/kl/anim_kule_maden_1_bekle.webp":"assets/ktx/kl/anim_kule_maden_1_bekle.ktx2","assets/kl/anim_kule_maden_1_saldiri.webp":"assets/ktx/kl/anim_kule_maden_1_saldiri.ktx2","assets/kl/anim_kule_maden_2_bekle.webp":"assets/ktx/kl/anim_kule_maden_2_bekle.ktx2","assets/kl/anim_kule_maden_2_saldiri.webp":"assets/ktx/kl/anim_kule_maden_2_saldiri.ktx2","assets/kl/anim_kule_maden_3_bekle.webp":"assets/ktx/kl/anim_kule_maden_3_bekle.ktx2","assets/kl/anim_kule_maden_3_saldiri.webp":"assets/ktx/kl/anim_kule_maden_3_saldiri.ktx2","assets/kl/anim_kule_maden_dal_darphane_bekle.webp":"assets/ktx/kl/anim_kule_maden_dal_darphane_bekle.ktx2","assets/kl/anim_kule_maden_dal_darphane_saldiri.webp":"assets/ktx/kl/anim_kule_maden_dal_darphane_saldiri.ktx2","assets/kl/anim_kule_maden_dal_muhafiz_bekle.webp":"assets/ktx/kl/anim_kule_maden_dal_muhafiz_bekle.ktx2","assets/kl/anim_kule_maden_dal_muhafiz_saldiri.webp":"assets/ktx/kl/anim_kule_maden_dal_muhafiz_saldiri.ktx2","assets/kl/anim_sovalye_bekle.webp":"assets/ktx/kl/anim_sovalye_bekle.ktx2","assets/kl/anim_sovalye_olum.webp":"assets/ktx/kl/anim_sovalye_olum.ktx2","assets/kl/anim_sovalye_saldiri.webp":"assets/ktx/kl/anim_sovalye_saldiri.ktx2","assets/kl/anim_sovalye_yuru.webp":"assets/ktx/kl/anim_sovalye_yuru.ktx2"};
+var KTX = {"assets/anim_asker_agir_piyade_bekle.webp":"assets/ktx/anim_asker_agir_piyade_bekle.ktx2","assets/anim_asker_agir_piyade_olum.webp":"assets/ktx/anim_asker_agir_piyade_olum.ktx2","assets/anim_asker_agir_piyade_saldiri.webp":"assets/ktx/anim_asker_agir_piyade_saldiri.ktx2","assets/anim_asker_agir_piyade_yuru.webp":"assets/ktx/anim_asker_agir_piyade_yuru.ktx2","assets/anim_asker_bekle.webp":"assets/ktx/anim_asker_bekle.ktx2","assets/anim_asker_berserker_bekle.webp":"assets/ktx/anim_asker_berserker_bekle.ktx2","assets/anim_asker_berserker_olum.webp":"assets/ktx/anim_asker_berserker_olum.ktx2","assets/anim_asker_berserker_saldiri.webp":"assets/ktx/anim_asker_berserker_saldiri.ktx2","assets/anim_asker_berserker_yuru.webp":"assets/ktx/anim_asker_berserker_yuru.ktx2","assets/anim_asker_milis_bekle.webp":"assets/ktx/anim_asker_milis_bekle.ktx2","assets/anim_asker_milis_olum.webp":"assets/ktx/anim_asker_milis_olum.ktx2","assets/anim_asker_milis_saldiri.webp":"assets/ktx/anim_asker_milis_saldiri.ktx2","assets/anim_asker_milis_yuru.webp":"assets/ktx/anim_asker_milis_yuru.ktx2","assets/anim_asker_olum.webp":"assets/ktx/anim_asker_olum.ktx2","assets/anim_asker_saldiri.webp":"assets/ktx/anim_asker_saldiri.ktx2","assets/anim_asker_yuru.webp":"assets/ktx/anim_asker_yuru.ktx2","assets/anim_boss_garrik_olum.webp":"assets/ktx/anim_boss_garrik_olum.ktx2","assets/anim_boss_garrik_yetenek.webp":"assets/ktx/anim_boss_garrik_yetenek.ktx2","assets/anim_boss_garrik_yuru.webp":"assets/ktx/anim_boss_garrik_yuru.ktx2","assets/anim_boss_goblin_sefi_saldiri.webp":"assets/ktx/anim_boss_goblin_sefi_saldiri.ktx2","assets/anim_boss_goblin_sefi_yetenek.webp":"assets/ktx/anim_boss_goblin_sefi_yetenek.ktx2","assets/anim_boss_goblin_sefi_yuru.webp":"assets/ktx/anim_boss_goblin_sefi_yuru.ktx2","assets/anim_boss_haydut_yuzbasi_olum.webp":"assets/ktx/anim_boss_haydut_yuzbasi_olum.ktx2","assets/anim_boss_haydut_yuzbasi_saldiri.webp":"assets/ktx/anim_boss_haydut_yuzbasi_saldiri.ktx2","assets/anim_boss_haydut_yuzbasi_yetenek.webp":"assets/ktx/anim_boss_haydut_yuzbasi_yetenek.ktx2","assets/anim_boss_haydut_yuzbasi_yuru.webp":"assets/ktx/anim_boss_haydut_yuzbasi_yuru.ktx2","assets/anim_boss_iskar_saldiri.webp":"assets/ktx/anim_boss_iskar_saldiri.ktx2","assets/anim_boss_iskar_yetenek.webp":"assets/ktx/anim_boss_iskar_yetenek.ktx2","assets/anim_boss_iskar_yuru.webp":"assets/ktx/anim_boss_iskar_yuru.ktx2","assets/anim_boss_kemik_krali_olum.webp":"assets/ktx/anim_boss_kemik_krali_olum.ktx2","assets/anim_boss_kemik_krali_saldiri.webp":"assets/ktx/anim_boss_kemik_krali_saldiri.ktx2","assets/anim_boss_kemik_krali_yuru.webp":"assets/ktx/anim_boss_kemik_krali_yuru.ktx2","assets/anim_boss_kizil_haberci_olum.webp":"assets/ktx/anim_boss_kizil_haberci_olum.ktx2","assets/anim_boss_kizil_haberci_saldiri.webp":"assets/ktx/anim_boss_kizil_haberci_saldiri.ktx2","assets/anim_boss_kizil_haberci_yetenek.webp":"assets/ktx/anim_boss_kizil_haberci_yetenek.ktx2","assets/anim_boss_kizil_haberci_yuru.webp":"assets/ktx/anim_boss_kizil_haberci_yuru.ktx2","assets/anim_boss_ulu_kurt_olum.webp":"assets/ktx/anim_boss_ulu_kurt_olum.ktx2","assets/anim_boss_ulu_kurt_saldiri.webp":"assets/ktx/anim_boss_ulu_kurt_saldiri.ktx2","assets/anim_boss_ulu_kurt_yetenek.webp":"assets/ktx/anim_boss_ulu_kurt_yetenek.ktx2","assets/anim_boss_ulu_kurt_yuru.webp":"assets/ktx/anim_boss_ulu_kurt_yuru.ktx2","assets/anim_dunya_kus_suru.webp":"assets/ktx/anim_dunya_kus_suru.ktx2","assets/anim_dusman_ates_iblisi_olum.webp":"assets/ktx/anim_dusman_ates_iblisi_olum.ktx2","assets/anim_dusman_ates_iblisi_saldiri.webp":"assets/ktx/anim_dusman_ates_iblisi_saldiri.ktx2","assets/anim_dusman_ates_iblisi_yuru.webp":"assets/ktx/anim_dusman_ates_iblisi_yuru.ktx2","assets/anim_dusman_ates_iblisi_yuru_arka.webp":"assets/ktx/anim_dusman_ates_iblisi_yuru_arka.ktx2","assets/anim_dusman_ates_iblisi_yuru_on.webp":"assets/ktx/anim_dusman_ates_iblisi_yuru_on.ktx2","assets/anim_dusman_bataklik_balcigi_olum.webp":"assets/ktx/anim_dusman_bataklik_balcigi_olum.ktx2","assets/anim_dusman_bataklik_balcigi_saldiri.webp":"assets/ktx/anim_dusman_bataklik_balcigi_saldiri.ktx2","assets/anim_dusman_bataklik_balcigi_yuru.webp":"assets/ktx/anim_dusman_bataklik_balcigi_yuru.ktx2","assets/anim_dusman_bataklik_balcigi_yuru_arka.webp":"assets/ktx/anim_dusman_bataklik_balcigi_yuru_arka.ktx2","assets/anim_dusman_bataklik_balcigi_yuru_on.webp":"assets/ktx/anim_dusman_bataklik_balcigi_yuru_on.ktx2","assets/anim_dusman_buz_trolu_olum.webp":"assets/ktx/anim_dusman_buz_trolu_olum.ktx2","assets/anim_dusman_buz_trolu_saldiri.webp":"assets/ktx/anim_dusman_buz_trolu_saldiri.ktx2","assets/anim_dusman_buz_trolu_yuru.webp":"assets/ktx/anim_dusman_buz_trolu_yuru.ktx2","assets/anim_dusman_buz_trolu_yuru_arka.webp":"assets/ktx/anim_dusman_buz_trolu_yuru_arka.ktx2","assets/anim_dusman_buz_trolu_yuru_on.webp":"assets/ktx/anim_dusman_buz_trolu_yuru_on.ktx2","assets/anim_dusman_gargoyle_saldiri.webp":"assets/ktx/anim_dusman_gargoyle_saldiri.ktx2","assets/anim_dusman_gargoyle_yuru.webp":"assets/ktx/anim_dusman_gargoyle_yuru.ktx2","assets/anim_dusman_goblin_olum.webp":"assets/ktx/anim_dusman_goblin_olum.ktx2","assets/anim_dusman_goblin_saldiri.webp":"assets/ktx/anim_dusman_goblin_saldiri.ktx2","assets/anim_dusman_goblin_saman_olum.webp":"assets/ktx/anim_dusman_goblin_saman_olum.ktx2","assets/anim_dusman_goblin_saman_saldiri.webp":"assets/ktx/anim_dusman_goblin_saman_saldiri.ktx2","assets/anim_dusman_goblin_saman_yuru.webp":"assets/ktx/anim_dusman_goblin_saman_yuru.ktx2","assets/anim_dusman_goblin_saman_yuru_arka.webp":"assets/ktx/anim_dusman_goblin_saman_yuru_arka.ktx2","assets/anim_dusman_goblin_saman_yuru_on.webp":"assets/ktx/anim_dusman_goblin_saman_yuru_on.ktx2","assets/anim_dusman_goblin_yuru.webp":"assets/ktx/anim_dusman_goblin_yuru.ktx2","assets/anim_dusman_goblin_yuru_arka.webp":"assets/ktx/anim_dusman_goblin_yuru_arka.ktx2","assets/anim_dusman_goblin_yuru_on.webp":"assets/ktx/anim_dusman_goblin_yuru_on.ktx2","assets/anim_dusman_hayalet_olum.webp":"assets/ktx/anim_dusman_hayalet_olum.ktx2","assets/anim_dusman_hayalet_saldiri.webp":"assets/ktx/anim_dusman_hayalet_saldiri.ktx2","assets/anim_dusman_hayalet_yuru.webp":"assets/ktx/anim_dusman_hayalet_yuru.ktx2","assets/anim_dusman_hayalet_yuru_arka.webp":"assets/ktx/anim_dusman_hayalet_yuru_arka.ktx2","assets/anim_dusman_hayalet_yuru_on.webp":"assets/ktx/anim_dusman_hayalet_yuru_on.ktx2","assets/anim_dusman_haydut_kalkan_olum.webp":"assets/ktx/anim_dusman_haydut_kalkan_olum.ktx2","assets/anim_dusman_haydut_kalkan_saldiri.webp":"assets/ktx/anim_dusman_haydut_kalkan_saldiri.ktx2","assets/anim_dusman_haydut_kalkan_yuru.webp":"assets/ktx/anim_dusman_haydut_kalkan_yuru.ktx2","assets/anim_dusman_haydut_kalkan_yuru_arka.webp":"assets/ktx/anim_dusman_haydut_kalkan_yuru_arka.ktx2","assets/anim_dusman_haydut_kalkan_yuru_on.webp":"assets/ktx/anim_dusman_haydut_kalkan_yuru_on.ktx2","assets/anim_dusman_haydut_zirhli_olum.webp":"assets/ktx/anim_dusman_haydut_zirhli_olum.ktx2","assets/anim_dusman_haydut_zirhli_saldiri.webp":"assets/ktx/anim_dusman_haydut_zirhli_saldiri.ktx2","assets/anim_dusman_haydut_zirhli_yuru.webp":"assets/ktx/anim_dusman_haydut_zirhli_yuru.ktx2","assets/anim_dusman_haydut_zirhli_yuru_arka.webp":"assets/ktx/anim_dusman_haydut_zirhli_yuru_arka.ktx2","assets/anim_dusman_haydut_zirhli_yuru_on.webp":"assets/ktx/anim_dusman_haydut_zirhli_yuru_on.ktx2","assets/anim_dusman_iskelet_olum.webp":"assets/ktx/anim_dusman_iskelet_olum.ktx2","assets/anim_dusman_iskelet_saldiri.webp":"assets/ktx/anim_dusman_iskelet_saldiri.ktx2","assets/anim_dusman_iskelet_yuru.webp":"assets/ktx/anim_dusman_iskelet_yuru.ktx2","assets/anim_dusman_iskelet_yuru_arka.webp":"assets/ktx/anim_dusman_iskelet_yuru_arka.ktx2","assets/anim_dusman_iskelet_yuru_on.webp":"assets/ktx/anim_dusman_iskelet_yuru_on.ktx2","assets/anim_dusman_kemik_dev_olum.webp":"assets/ktx/anim_dusman_kemik_dev_olum.ktx2","assets/anim_dusman_kemik_dev_saldiri.webp":"assets/ktx/anim_dusman_kemik_dev_saldiri.ktx2","assets/anim_dusman_kemik_dev_yuru.webp":"assets/ktx/anim_dusman_kemik_dev_yuru.ktx2","assets/anim_dusman_kemik_dev_yuru_arka.webp":"assets/ktx/anim_dusman_kemik_dev_yuru_arka.ktx2","assets/anim_dusman_kemik_dev_yuru_on.webp":"assets/ktx/anim_dusman_kemik_dev_yuru_on.ktx2","assets/anim_dusman_kos_olum.webp":"assets/ktx/anim_dusman_kos_olum.ktx2","assets/anim_dusman_kos_saldiri.webp":"assets/ktx/anim_dusman_kos_saldiri.ktx2","assets/anim_dusman_kos_yuru.webp":"assets/ktx/anim_dusman_kos_yuru.ktx2","assets/anim_dusman_kos_yuru_arka.webp":"assets/ktx/anim_dusman_kos_yuru_arka.ktx2","assets/anim_dusman_kos_yuru_on.webp":"assets/ktx/anim_dusman_kos_yuru_on.ktx2","assets/anim_dusman_kurt_saldiri.webp":"assets/ktx/anim_dusman_kurt_saldiri.ktx2","assets/anim_dusman_kurt_yuru.webp":"assets/ktx/anim_dusman_kurt_yuru.ktx2","assets/anim_dusman_kurt_yuru_arka.webp":"assets/ktx/anim_dusman_kurt_yuru_arka.ktx2","assets/anim_dusman_kurt_yuru_on.webp":"assets/ktx/anim_dusman_kurt_yuru_on.ktx2","assets/anim_dusman_kuzgun_olum.webp":"assets/ktx/anim_dusman_kuzgun_olum.ktx2","assets/anim_dusman_kuzgun_saldiri.webp":"assets/ktx/anim_dusman_kuzgun_saldiri.ktx2","assets/anim_dusman_kuzgun_yuru.webp":"assets/ktx/anim_dusman_kuzgun_yuru.ktx2","assets/anim_dusman_olu_buyucu_olum.webp":"assets/ktx/anim_dusman_olu_buyucu_olum.ktx2","assets/anim_dusman_olu_buyucu_saldiri.webp":"assets/ktx/anim_dusman_olu_buyucu_saldiri.ktx2","assets/anim_dusman_olu_buyucu_yuru.webp":"assets/ktx/anim_dusman_olu_buyucu_yuru.ktx2","assets/anim_dusman_olu_buyucu_yuru_arka.webp":"assets/ktx/anim_dusman_olu_buyucu_yuru_arka.ktx2","assets/anim_dusman_olu_buyucu_yuru_on.webp":"assets/ktx/anim_dusman_olu_buyucu_yuru_on.ktx2","assets/anim_dusman_runlu_muhafiz_olum.webp":"assets/ktx/anim_dusman_runlu_muhafiz_olum.ktx2","assets/anim_dusman_runlu_muhafiz_saldiri.webp":"assets/ktx/anim_dusman_runlu_muhafiz_saldiri.ktx2","assets/anim_dusman_runlu_muhafiz_yuru.webp":"assets/ktx/anim_dusman_runlu_muhafiz_yuru.ktx2","assets/anim_dusman_runlu_muhafiz_yuru_arka.webp":"assets/ktx/anim_dusman_runlu_muhafiz_yuru_arka.ktx2","assets/anim_dusman_runlu_muhafiz_yuru_on.webp":"assets/ktx/anim_dusman_runlu_muhafiz_yuru_on.ktx2","assets/anim_dusman_varhol_sovalyesi_olum.webp":"assets/ktx/anim_dusman_varhol_sovalyesi_olum.ktx2","assets/anim_dusman_varhol_sovalyesi_saldiri.webp":"assets/ktx/anim_dusman_varhol_sovalyesi_saldiri.ktx2","assets/anim_dusman_varhol_sovalyesi_yuru.webp":"assets/ktx/anim_dusman_varhol_sovalyesi_yuru.ktx2","assets/anim_dusman_varhol_sovalyesi_yuru_arka.webp":"assets/ktx/anim_dusman_varhol_sovalyesi_yuru_arka.ktx2","assets/anim_dusman_varhol_sovalyesi_yuru_on.webp":"assets/ktx/anim_dusman_varhol_sovalyesi_yuru_on.ktx2","assets/anim_efx_kule_duman.webp":"assets/ktx/anim_efx_kule_duman.ktx2","assets/anim_kahraman_aldric_bekle.webp":"assets/ktx/anim_kahraman_aldric_bekle.ktx2","assets/anim_kahraman_aldric_kalk.webp":"assets/ktx/anim_kahraman_aldric_kalk.ktx2","assets/anim_kahraman_aldric_olum.webp":"assets/ktx/anim_kahraman_aldric_olum.ktx2","assets/anim_kahraman_aldric_saldiri.webp":"assets/ktx/anim_kahraman_aldric_saldiri.ktx2","assets/anim_kahraman_aldric_yetenek.webp":"assets/ktx/anim_kahraman_aldric_yetenek.ktx2","assets/anim_kahraman_aldric_yuru.webp":"assets/ktx/anim_kahraman_aldric_yuru.ktx2","assets/anim_kahraman_aldric_yuru_arka.webp":"assets/ktx/anim_kahraman_aldric_yuru_arka.ktx2","assets/anim_kahraman_sarya_bekle.webp":"assets/ktx/anim_kahraman_sarya_bekle.ktx2","assets/anim_kahraman_sarya_kalk.webp":"assets/ktx/anim_kahraman_sarya_kalk.ktx2","assets/anim_kahraman_sarya_olum.webp":"assets/ktx/anim_kahraman_sarya_olum.ktx2","assets/anim_kahraman_sarya_saldiri.webp":"assets/ktx/anim_kahraman_sarya_saldiri.ktx2","assets/anim_kahraman_sarya_yetenek.webp":"assets/ktx/anim_kahraman_sarya_yetenek.ktx2","assets/anim_kahraman_sarya_yuru.webp":"assets/ktx/anim_kahraman_sarya_yuru.ktx2","assets/anim_kahraman_sarya_yuru_arka.webp":"assets/ktx/anim_kahraman_sarya_yuru_arka.ktx2","assets/anim_kahraman_thorgar_bekle.webp":"assets/ktx/anim_kahraman_thorgar_bekle.ktx2","assets/anim_kahraman_thorgar_kalk.webp":"assets/ktx/anim_kahraman_thorgar_kalk.ktx2","assets/anim_kahraman_thorgar_olum.webp":"assets/ktx/anim_kahraman_thorgar_olum.ktx2","assets/anim_kahraman_thorgar_saldiri.webp":"assets/ktx/anim_kahraman_thorgar_saldiri.ktx2","assets/anim_kahraman_thorgar_yetenek.webp":"assets/ktx/anim_kahraman_thorgar_yetenek.ktx2","assets/anim_kahraman_thorgar_yuru.webp":"assets/ktx/anim_kahraman_thorgar_yuru.ktx2","assets/anim_kahraman_thorgar_yuru_arka.webp":"assets/ktx/anim_kahraman_thorgar_yuru_arka.ktx2","assets/anim_kahraman_velmora_bekle.webp":"assets/ktx/anim_kahraman_velmora_bekle.ktx2","assets/anim_kahraman_velmora_kalk.webp":"assets/ktx/anim_kahraman_velmora_kalk.ktx2","assets/anim_kahraman_velmora_olum.webp":"assets/ktx/anim_kahraman_velmora_olum.ktx2","assets/anim_kahraman_velmora_saldiri.webp":"assets/ktx/anim_kahraman_velmora_saldiri.ktx2","assets/anim_kahraman_velmora_yetenek.webp":"assets/ktx/anim_kahraman_velmora_yetenek.ktx2","assets/anim_kahraman_velmora_yuru.webp":"assets/ktx/anim_kahraman_velmora_yuru.ktx2","assets/anim_kahraman_velmora_yuru_arka.webp":"assets/ktx/anim_kahraman_velmora_yuru_arka.ktx2","assets/anim_kh_zafer_aldric.webp":"assets/ktx/anim_kh_zafer_aldric.ktx2","assets/anim_kh_zafer_sarya.webp":"assets/ktx/anim_kh_zafer_sarya.ktx2","assets/anim_kh_zafer_thorgar.webp":"assets/ktx/anim_kh_zafer_thorgar.ktx2","assets/anim_kh_zafer_velmora.webp":"assets/ktx/anim_kh_zafer_velmora.ktx2","assets/anim_kule_ayaz_1_bekle.webp":"assets/ktx/anim_kule_ayaz_1_bekle.ktx2","assets/anim_kule_ayaz_1_saldiri.webp":"assets/ktx/anim_kule_ayaz_1_saldiri.ktx2","assets/anim_kule_ayaz_2_bekle.webp":"assets/ktx/anim_kule_ayaz_2_bekle.ktx2","assets/anim_kule_ayaz_2_saldiri.webp":"assets/ktx/anim_kule_ayaz_2_saldiri.ktx2","assets/anim_kule_ayaz_3_bekle.webp":"assets/ktx/anim_kule_ayaz_3_bekle.ktx2","assets/anim_kule_ayaz_3_saldiri.webp":"assets/ktx/anim_kule_ayaz_3_saldiri.ktx2","assets/anim_kule_ayaz_dal_firtina_bekle.webp":"assets/ktx/anim_kule_ayaz_dal_firtina_bekle.ktx2","assets/anim_kule_ayaz_dal_firtina_saldiri.webp":"assets/ktx/anim_kule_ayaz_dal_firtina_saldiri.ktx2","assets/anim_kule_ayaz_dal_muhur_bekle.webp":"assets/ktx/anim_kule_ayaz_dal_muhur_bekle.ktx2","assets/anim_kule_ayaz_dal_muhur_saldiri.webp":"assets/ktx/anim_kule_ayaz_dal_muhur_saldiri.ktx2","assets/anim_kule_balista_1_bekle.webp":"assets/ktx/anim_kule_balista_1_bekle.ktx2","assets/anim_kule_balista_1_saldiri_sag.webp":"assets/ktx/anim_kule_balista_1_saldiri_sag.ktx2","assets/anim_kule_balista_1_saldiri_sol.webp":"assets/ktx/anim_kule_balista_1_saldiri_sol.ktx2","assets/anim_kule_balista_2_bekle.webp":"assets/ktx/anim_kule_balista_2_bekle.ktx2","assets/anim_kule_balista_2_saldiri_sag.webp":"assets/ktx/anim_kule_balista_2_saldiri_sag.ktx2","assets/anim_kule_balista_2_saldiri_sol.webp":"assets/ktx/anim_kule_balista_2_saldiri_sol.ktx2","assets/anim_kule_balista_3_bekle.webp":"assets/ktx/anim_kule_balista_3_bekle.ktx2","assets/anim_kule_balista_3_saldiri_sag.webp":"assets/ktx/anim_kule_balista_3_saldiri_sag.ktx2","assets/anim_kule_balista_3_saldiri_sol.webp":"assets/ktx/anim_kule_balista_3_saldiri_sol.ktx2","assets/anim_kule_balista_dal_kanca_bekle.webp":"assets/ktx/anim_kule_balista_dal_kanca_bekle.ktx2","assets/anim_kule_balista_dal_kanca_saldiri_sag.webp":"assets/ktx/anim_kule_balista_dal_kanca_saldiri_sag.ktx2","assets/anim_kule_balista_dal_kanca_saldiri_sol.webp":"assets/ktx/anim_kule_balista_dal_kanca_saldiri_sol.ktx2","assets/anim_kule_balista_dal_mizrak_bekle.webp":"assets/ktx/anim_kule_balista_dal_mizrak_bekle.ktx2","assets/anim_kule_balista_dal_mizrak_saldiri_sag.webp":"assets/ktx/anim_kule_balista_dal_mizrak_saldiri_sag.ktx2","assets/anim_kule_balista_dal_mizrak_saldiri_sol.webp":"assets/ktx/anim_kule_balista_dal_mizrak_saldiri_sol.ktx2","assets/anim_kule_ejder_1_bekle.webp":"assets/ktx/anim_kule_ejder_1_bekle.ktx2","assets/anim_kule_ejder_1_saldiri.webp":"assets/ktx/anim_kule_ejder_1_saldiri.ktx2","assets/anim_kule_ejder_2_bekle.webp":"assets/ktx/anim_kule_ejder_2_bekle.ktx2","assets/anim_kule_ejder_2_saldiri.webp":"assets/ktx/anim_kule_ejder_2_saldiri.ktx2","assets/anim_kule_ejder_3_bekle.webp":"assets/ktx/anim_kule_ejder_3_bekle.ktx2","assets/anim_kule_ejder_3_saldiri.webp":"assets/ktx/anim_kule_ejder_3_saldiri.ktx2","assets/anim_kule_ejder_dal_mancinik_bekle.webp":"assets/ktx/anim_kule_ejder_dal_mancinik_bekle.ktx2","assets/anim_kule_ejder_dal_mancinik_saldiri.webp":"assets/ktx/anim_kule_ejder_dal_mancinik_saldiri.ktx2","assets/anim_kule_ejder_dal_nefes_bekle.webp":"assets/ktx/anim_kule_ejder_dal_nefes_bekle.ktx2","assets/anim_kule_ejder_dal_nefes_saldiri.webp":"assets/ktx/anim_kule_ejder_dal_nefes_saldiri.ktx2","assets/anim_kule_firtina_1_bekle.webp":"assets/ktx/anim_kule_firtina_1_bekle.ktx2","assets/anim_kule_firtina_1_saldiri.webp":"assets/ktx/anim_kule_firtina_1_saldiri.ktx2","assets/anim_kule_firtina_2_bekle.webp":"assets/ktx/anim_kule_firtina_2_bekle.ktx2","assets/anim_kule_firtina_2_saldiri.webp":"assets/ktx/anim_kule_firtina_2_saldiri.ktx2","assets/anim_kule_firtina_3_bekle.webp":"assets/ktx/anim_kule_firtina_3_bekle.ktx2","assets/anim_kule_firtina_3_saldiri.webp":"assets/ktx/anim_kule_firtina_3_saldiri.ktx2","assets/anim_kule_firtina_dal_gokgurultusu_bekle.webp":"assets/ktx/anim_kule_firtina_dal_gokgurultusu_bekle.ktx2","assets/anim_kule_firtina_dal_gokgurultusu_saldiri.webp":"assets/ktx/anim_kule_firtina_dal_gokgurultusu_saldiri.ktx2","assets/anim_kule_firtina_dal_zincir_bekle.webp":"assets/ktx/anim_kule_firtina_dal_zincir_bekle.ktx2","assets/anim_kule_firtina_dal_zincir_saldiri.webp":"assets/ktx/anim_kule_firtina_dal_zincir_saldiri.ktx2","assets/anim_kule_fuzyon_asit_1_bekle.webp":"assets/ktx/anim_kule_fuzyon_asit_1_bekle.ktx2","assets/anim_kule_fuzyon_asit_1_saldiri.webp":"assets/ktx/anim_kule_fuzyon_asit_1_saldiri.ktx2","assets/anim_kule_fuzyon_asit_2_bekle.webp":"assets/ktx/anim_kule_fuzyon_asit_2_bekle.ktx2","assets/anim_kule_fuzyon_asit_2_saldiri.webp":"assets/ktx/anim_kule_fuzyon_asit_2_saldiri.ktx2","assets/anim_kule_fuzyon_buhar_1_bekle.webp":"assets/ktx/anim_kule_fuzyon_buhar_1_bekle.ktx2","assets/anim_kule_fuzyon_buhar_1_saldiri.webp":"assets/ktx/anim_kule_fuzyon_buhar_1_saldiri.ktx2","assets/anim_kule_fuzyon_buhar_2_bekle.webp":"assets/ktx/anim_kule_fuzyon_buhar_2_bekle.ktx2","assets/anim_kule_fuzyon_buhar_2_saldiri.webp":"assets/ktx/anim_kule_fuzyon_buhar_2_saldiri.ktx2","assets/anim_kule_fuzyon_curuk_1_bekle.webp":"assets/ktx/anim_kule_fuzyon_curuk_1_bekle.ktx2","assets/anim_kule_fuzyon_curuk_1_saldiri.webp":"assets/ktx/anim_kule_fuzyon_curuk_1_saldiri.ktx2","assets/anim_kule_fuzyon_curuk_2_bekle.webp":"assets/ktx/anim_kule_fuzyon_curuk_2_bekle.ktx2","assets/anim_kule_fuzyon_curuk_2_saldiri.webp":"assets/ktx/anim_kule_fuzyon_curuk_2_saldiri.ktx2","assets/anim_kule_fuzyon_duman_1_bekle.webp":"assets/ktx/anim_kule_fuzyon_duman_1_bekle.ktx2","assets/anim_kule_fuzyon_duman_1_saldiri.webp":"assets/ktx/anim_kule_fuzyon_duman_1_saldiri.ktx2","assets/anim_kule_fuzyon_duman_2_bekle.webp":"assets/ktx/anim_kule_fuzyon_duman_2_bekle.ktx2","assets/anim_kule_fuzyon_duman_2_saldiri.webp":"assets/ktx/anim_kule_fuzyon_duman_2_saldiri.ktx2","assets/anim_kule_fuzyon_kutup_1_bekle.webp":"assets/ktx/anim_kule_fuzyon_kutup_1_bekle.ktx2","assets/anim_kule_fuzyon_kutup_1_saldiri.webp":"assets/ktx/anim_kule_fuzyon_kutup_1_saldiri.ktx2","assets/anim_kule_fuzyon_kutup_2_bekle.webp":"assets/ktx/anim_kule_fuzyon_kutup_2_bekle.ktx2","assets/anim_kule_fuzyon_kutup_2_saldiri.webp":"assets/ktx/anim_kule_fuzyon_kutup_2_saldiri.ktx2","assets/anim_kule_fuzyon_simsek_1_bekle.webp":"assets/ktx/anim_kule_fuzyon_simsek_1_bekle.ktx2","assets/anim_kule_fuzyon_simsek_1_saldiri.webp":"assets/ktx/anim_kule_fuzyon_simsek_1_saldiri.ktx2","assets/anim_kule_fuzyon_simsek_2_bekle.webp":"assets/ktx/anim_kule_fuzyon_simsek_2_bekle.ktx2","assets/anim_kule_fuzyon_simsek_2_saldiri.webp":"assets/ktx/anim_kule_fuzyon_simsek_2_saldiri.ktx2","assets/anim_kule_gozcu_1_bekle.webp":"assets/ktx/anim_kule_gozcu_1_bekle.ktx2","assets/anim_kule_gozcu_1_saldiri_sag.webp":"assets/ktx/anim_kule_gozcu_1_saldiri_sag.ktx2","assets/anim_kule_gozcu_1_saldiri_sol.webp":"assets/ktx/anim_kule_gozcu_1_saldiri_sol.ktx2","assets/anim_kule_gozcu_2_bekle.webp":"assets/ktx/anim_kule_gozcu_2_bekle.ktx2","assets/anim_kule_gozcu_2_saldiri_sag.webp":"assets/ktx/anim_kule_gozcu_2_saldiri_sag.ktx2","assets/anim_kule_gozcu_2_saldiri_sol.webp":"assets/ktx/anim_kule_gozcu_2_saldiri_sol.ktx2","assets/anim_kule_gozcu_3_bekle.webp":"assets/ktx/anim_kule_gozcu_3_bekle.ktx2","assets/anim_kule_gozcu_3_saldiri_sag.webp":"assets/ktx/anim_kule_gozcu_3_saldiri_sag.ktx2","assets/anim_kule_gozcu_3_saldiri_sol.webp":"assets/ktx/anim_kule_gozcu_3_saldiri_sol.ktx2","assets/anim_kule_gozcu_dal_keskin_bekle.webp":"assets/ktx/anim_kule_gozcu_dal_keskin_bekle.ktx2","assets/anim_kule_gozcu_dal_keskin_saldiri_sag.webp":"assets/ktx/anim_kule_gozcu_dal_keskin_saldiri_sag.ktx2","assets/anim_kule_gozcu_dal_keskin_saldiri_sol.webp":"assets/ktx/anim_kule_gozcu_dal_keskin_saldiri_sol.ktx2","assets/anim_kule_gozcu_dal_okyagmuru_bekle.webp":"assets/ktx/anim_kule_gozcu_dal_okyagmuru_bekle.ktx2","assets/anim_kule_gozcu_dal_okyagmuru_saldiri_sag.webp":"assets/ktx/anim_kule_gozcu_dal_okyagmuru_saldiri_sag.ktx2","assets/anim_kule_gozcu_dal_okyagmuru_saldiri_sol.webp":"assets/ktx/anim_kule_gozcu_dal_okyagmuru_saldiri_sol.ktx2","assets/anim_kule_kartal_1_bekle.webp":"assets/ktx/anim_kule_kartal_1_bekle.ktx2","assets/anim_kule_kartal_1_bos.webp":"assets/ktx/anim_kule_kartal_1_bos.ktx2","assets/anim_kule_kartal_1_saldiri_sag.webp":"assets/ktx/anim_kule_kartal_1_saldiri_sag.ktx2","assets/anim_kule_kartal_1_saldiri_sol.webp":"assets/ktx/anim_kule_kartal_1_saldiri_sol.ktx2","assets/anim_kule_kartal_2_bekle.webp":"assets/ktx/anim_kule_kartal_2_bekle.ktx2","assets/anim_kule_kartal_2_bos.webp":"assets/ktx/anim_kule_kartal_2_bos.ktx2","assets/anim_kule_kartal_2_saldiri_sag.webp":"assets/ktx/anim_kule_kartal_2_saldiri_sag.ktx2","assets/anim_kule_kartal_2_saldiri_sol.webp":"assets/ktx/anim_kule_kartal_2_saldiri_sol.ktx2","assets/anim_kule_kartal_3_bekle.webp":"assets/ktx/anim_kule_kartal_3_bekle.ktx2","assets/anim_kule_kartal_3_bos.webp":"assets/ktx/anim_kule_kartal_3_bos.ktx2","assets/anim_kule_kartal_3_saldiri_sag.webp":"assets/ktx/anim_kule_kartal_3_saldiri_sag.ktx2","assets/anim_kule_kartal_3_saldiri_sol.webp":"assets/ktx/anim_kule_kartal_3_saldiri_sol.ktx2","assets/anim_kule_kartal_dal_grifon_bekle.webp":"assets/ktx/anim_kule_kartal_dal_grifon_bekle.ktx2","assets/anim_kule_kartal_dal_grifon_bos.webp":"assets/ktx/anim_kule_kartal_dal_grifon_bos.ktx2","assets/anim_kule_kartal_dal_grifon_saldiri_sag.webp":"assets/ktx/anim_kule_kartal_dal_grifon_saldiri_sag.ktx2","assets/anim_kule_kartal_dal_grifon_saldiri_sol.webp":"assets/ktx/anim_kule_kartal_dal_grifon_saldiri_sol.ktx2","assets/anim_kule_kartal_dal_suru_bekle.webp":"assets/ktx/anim_kule_kartal_dal_suru_bekle.ktx2","assets/anim_kule_kartal_dal_suru_saldiri.webp":"assets/ktx/anim_kule_kartal_dal_suru_saldiri.ktx2","assets/anim_kule_kisla_1_bekle.webp":"assets/ktx/anim_kule_kisla_1_bekle.ktx2","assets/anim_kule_kisla_1_saldiri.webp":"assets/ktx/anim_kule_kisla_1_saldiri.ktx2","assets/anim_kule_kisla_2_bekle.webp":"assets/ktx/anim_kule_kisla_2_bekle.ktx2","assets/anim_kule_kisla_2_saldiri.webp":"assets/ktx/anim_kule_kisla_2_saldiri.ktx2","assets/anim_kule_kisla_3_bekle.webp":"assets/ktx/anim_kule_kisla_3_bekle.ktx2","assets/anim_kule_kisla_3_saldiri.webp":"assets/ktx/anim_kule_kisla_3_saldiri.ktx2","assets/anim_kule_kisla_dal_berserk_bekle.webp":"assets/ktx/anim_kule_kisla_dal_berserk_bekle.ktx2","assets/anim_kule_kisla_dal_berserk_saldiri.webp":"assets/ktx/anim_kule_kisla_dal_berserk_saldiri.ktx2","assets/anim_kule_kisla_dal_muhafiz_bekle.webp":"assets/ktx/anim_kule_kisla_dal_muhafiz_bekle.ktx2","assets/anim_kule_kisla_dal_muhafiz_saldiri.webp":"assets/ktx/anim_kule_kisla_dal_muhafiz_saldiri.ktx2","assets/anim_kule_maden_1_bekle.webp":"assets/ktx/anim_kule_maden_1_bekle.ktx2","assets/anim_kule_maden_1_saldiri.webp":"assets/ktx/anim_kule_maden_1_saldiri.ktx2","assets/anim_kule_maden_2_bekle.webp":"assets/ktx/anim_kule_maden_2_bekle.ktx2","assets/anim_kule_maden_2_saldiri.webp":"assets/ktx/anim_kule_maden_2_saldiri.ktx2","assets/anim_kule_maden_3_bekle.webp":"assets/ktx/anim_kule_maden_3_bekle.ktx2","assets/anim_kule_maden_3_saldiri.webp":"assets/ktx/anim_kule_maden_3_saldiri.ktx2","assets/anim_kule_maden_dal_darphane_bekle.webp":"assets/ktx/anim_kule_maden_dal_darphane_bekle.ktx2","assets/anim_kule_maden_dal_darphane_saldiri.webp":"assets/ktx/anim_kule_maden_dal_darphane_saldiri.ktx2","assets/anim_kule_maden_dal_muhafiz_bekle.webp":"assets/ktx/anim_kule_maden_dal_muhafiz_bekle.ktx2","assets/anim_kule_maden_dal_muhafiz_saldiri.webp":"assets/ktx/anim_kule_maden_dal_muhafiz_saldiri.ktx2","assets/anim_kule_run_1_bekle.webp":"assets/ktx/anim_kule_run_1_bekle.ktx2","assets/anim_kule_run_1_saldiri.webp":"assets/ktx/anim_kule_run_1_saldiri.ktx2","assets/anim_kule_run_2_bekle.webp":"assets/ktx/anim_kule_run_2_bekle.ktx2","assets/anim_kule_run_2_saldiri.webp":"assets/ktx/anim_kule_run_2_saldiri.ktx2","assets/anim_kule_run_3_bekle.webp":"assets/ktx/anim_kule_run_3_bekle.ktx2","assets/anim_kule_run_3_saldiri.webp":"assets/ktx/anim_kule_run_3_saldiri.ktx2","assets/anim_kule_run_dal_sarsinti_bekle.webp":"assets/ktx/anim_kule_run_dal_sarsinti_bekle.ktx2","assets/anim_kule_run_dal_sarsinti_saldiri.webp":"assets/ktx/anim_kule_run_dal_sarsinti_saldiri.ktx2","assets/anim_kule_run_dal_savas_bekle.webp":"assets/ktx/anim_kule_run_dal_savas_bekle.ktx2","assets/anim_kule_run_dal_savas_saldiri.webp":"assets/ktx/anim_kule_run_dal_savas_saldiri.ktx2","assets/anim_kule_simyaci_1_bekle.webp":"assets/ktx/anim_kule_simyaci_1_bekle.ktx2","assets/anim_kule_simyaci_1_saldiri.webp":"assets/ktx/anim_kule_simyaci_1_saldiri.ktx2","assets/anim_kule_simyaci_2_bekle.webp":"assets/ktx/anim_kule_simyaci_2_bekle.ktx2","assets/anim_kule_simyaci_2_saldiri.webp":"assets/ktx/anim_kule_simyaci_2_saldiri.ktx2","assets/anim_kule_simyaci_3_bekle.webp":"assets/ktx/anim_kule_simyaci_3_bekle.ktx2","assets/anim_kule_simyaci_3_saldiri.webp":"assets/ktx/anim_kule_simyaci_3_saldiri.ktx2","assets/anim_kule_simyaci_dal_asit_bekle.webp":"assets/ktx/anim_kule_simyaci_dal_asit_bekle.ktx2","assets/anim_kule_simyaci_dal_asit_saldiri.webp":"assets/ktx/anim_kule_simyaci_dal_asit_saldiri.ktx2","assets/anim_kule_simyaci_dal_veba_bekle.webp":"assets/ktx/anim_kule_simyaci_dal_veba_bekle.ktx2","assets/anim_kule_simyaci_dal_veba_saldiri.webp":"assets/ktx/anim_kule_simyaci_dal_veba_saldiri.ktx2","assets/anim_sovalye_bekle.webp":"assets/ktx/anim_sovalye_bekle.ktx2","assets/anim_sovalye_olum.webp":"assets/ktx/anim_sovalye_olum.ktx2","assets/anim_sovalye_saldiri.webp":"assets/ktx/anim_sovalye_saldiri.ktx2","assets/anim_sovalye_yuru.webp":"assets/ktx/anim_sovalye_yuru.ktx2","assets/kl/anim_asker_agir_piyade_bekle.webp":"assets/ktx/kl/anim_asker_agir_piyade_bekle.ktx2","assets/kl/anim_asker_agir_piyade_olum.webp":"assets/ktx/kl/anim_asker_agir_piyade_olum.ktx2","assets/kl/anim_asker_agir_piyade_saldiri.webp":"assets/ktx/kl/anim_asker_agir_piyade_saldiri.ktx2","assets/kl/anim_asker_agir_piyade_yuru.webp":"assets/ktx/kl/anim_asker_agir_piyade_yuru.ktx2","assets/kl/anim_asker_bekle.webp":"assets/ktx/kl/anim_asker_bekle.ktx2","assets/kl/anim_asker_berserker_bekle.webp":"assets/ktx/kl/anim_asker_berserker_bekle.ktx2","assets/kl/anim_asker_berserker_olum.webp":"assets/ktx/kl/anim_asker_berserker_olum.ktx2","assets/kl/anim_asker_berserker_saldiri.webp":"assets/ktx/kl/anim_asker_berserker_saldiri.ktx2","assets/kl/anim_asker_berserker_yuru.webp":"assets/ktx/kl/anim_asker_berserker_yuru.ktx2","assets/kl/anim_asker_milis_bekle.webp":"assets/ktx/kl/anim_asker_milis_bekle.ktx2","assets/kl/anim_asker_milis_olum.webp":"assets/ktx/kl/anim_asker_milis_olum.ktx2","assets/kl/anim_asker_milis_saldiri.webp":"assets/ktx/kl/anim_asker_milis_saldiri.ktx2","assets/kl/anim_asker_milis_yuru.webp":"assets/ktx/kl/anim_asker_milis_yuru.ktx2","assets/kl/anim_asker_olum.webp":"assets/ktx/kl/anim_asker_olum.ktx2","assets/kl/anim_asker_saldiri.webp":"assets/ktx/kl/anim_asker_saldiri.ktx2","assets/kl/anim_asker_yuru.webp":"assets/ktx/kl/anim_asker_yuru.ktx2","assets/kl/anim_boss_garrik_olum.webp":"assets/ktx/kl/anim_boss_garrik_olum.ktx2","assets/kl/anim_boss_garrik_yetenek.webp":"assets/ktx/kl/anim_boss_garrik_yetenek.ktx2","assets/kl/anim_boss_garrik_yuru.webp":"assets/ktx/kl/anim_boss_garrik_yuru.ktx2","assets/kl/anim_boss_goblin_sefi_saldiri.webp":"assets/ktx/kl/anim_boss_goblin_sefi_saldiri.ktx2","assets/kl/anim_boss_goblin_sefi_yetenek.webp":"assets/ktx/kl/anim_boss_goblin_sefi_yetenek.ktx2","assets/kl/anim_boss_goblin_sefi_yuru.webp":"assets/ktx/kl/anim_boss_goblin_sefi_yuru.ktx2","assets/kl/anim_boss_haydut_yuzbasi_olum.webp":"assets/ktx/kl/anim_boss_haydut_yuzbasi_olum.ktx2","assets/kl/anim_boss_haydut_yuzbasi_saldiri.webp":"assets/ktx/kl/anim_boss_haydut_yuzbasi_saldiri.ktx2","assets/kl/anim_boss_haydut_yuzbasi_yetenek.webp":"assets/ktx/kl/anim_boss_haydut_yuzbasi_yetenek.ktx2","assets/kl/anim_boss_haydut_yuzbasi_yuru.webp":"assets/ktx/kl/anim_boss_haydut_yuzbasi_yuru.ktx2","assets/kl/anim_boss_iskar_saldiri.webp":"assets/ktx/kl/anim_boss_iskar_saldiri.ktx2","assets/kl/anim_boss_iskar_yetenek.webp":"assets/ktx/kl/anim_boss_iskar_yetenek.ktx2","assets/kl/anim_boss_iskar_yuru.webp":"assets/ktx/kl/anim_boss_iskar_yuru.ktx2","assets/kl/anim_boss_ulu_kurt_olum.webp":"assets/ktx/kl/anim_boss_ulu_kurt_olum.ktx2","assets/kl/anim_boss_ulu_kurt_saldiri.webp":"assets/ktx/kl/anim_boss_ulu_kurt_saldiri.ktx2","assets/kl/anim_boss_ulu_kurt_yetenek.webp":"assets/ktx/kl/anim_boss_ulu_kurt_yetenek.ktx2","assets/kl/anim_boss_ulu_kurt_yuru.webp":"assets/ktx/kl/anim_boss_ulu_kurt_yuru.ktx2","assets/kl/anim_dusman_ates_iblisi_olum.webp":"assets/ktx/kl/anim_dusman_ates_iblisi_olum.ktx2","assets/kl/anim_dusman_ates_iblisi_saldiri.webp":"assets/ktx/kl/anim_dusman_ates_iblisi_saldiri.ktx2","assets/kl/anim_dusman_ates_iblisi_yuru.webp":"assets/ktx/kl/anim_dusman_ates_iblisi_yuru.ktx2","assets/kl/anim_dusman_ates_iblisi_yuru_arka.webp":"assets/ktx/kl/anim_dusman_ates_iblisi_yuru_arka.ktx2","assets/kl/anim_dusman_ates_iblisi_yuru_on.webp":"assets/ktx/kl/anim_dusman_ates_iblisi_yuru_on.ktx2","assets/kl/anim_dusman_bataklik_balcigi_olum.webp":"assets/ktx/kl/anim_dusman_bataklik_balcigi_olum.ktx2","assets/kl/anim_dusman_bataklik_balcigi_saldiri.webp":"assets/ktx/kl/anim_dusman_bataklik_balcigi_saldiri.ktx2","assets/kl/anim_dusman_bataklik_balcigi_yuru.webp":"assets/ktx/kl/anim_dusman_bataklik_balcigi_yuru.ktx2","assets/kl/anim_dusman_bataklik_balcigi_yuru_arka.webp":"assets/ktx/kl/anim_dusman_bataklik_balcigi_yuru_arka.ktx2","assets/kl/anim_dusman_bataklik_balcigi_yuru_on.webp":"assets/ktx/kl/anim_dusman_bataklik_balcigi_yuru_on.ktx2","assets/kl/anim_dusman_buz_trolu_olum.webp":"assets/ktx/kl/anim_dusman_buz_trolu_olum.ktx2","assets/kl/anim_dusman_buz_trolu_saldiri.webp":"assets/ktx/kl/anim_dusman_buz_trolu_saldiri.ktx2","assets/kl/anim_dusman_buz_trolu_yuru.webp":"assets/ktx/kl/anim_dusman_buz_trolu_yuru.ktx2","assets/kl/anim_dusman_buz_trolu_yuru_arka.webp":"assets/ktx/kl/anim_dusman_buz_trolu_yuru_arka.ktx2","assets/kl/anim_dusman_buz_trolu_yuru_on.webp":"assets/ktx/kl/anim_dusman_buz_trolu_yuru_on.ktx2","assets/kl/anim_dusman_gargoyle_saldiri.webp":"assets/ktx/kl/anim_dusman_gargoyle_saldiri.ktx2","assets/kl/anim_dusman_gargoyle_yuru.webp":"assets/ktx/kl/anim_dusman_gargoyle_yuru.ktx2","assets/kl/anim_dusman_goblin_olum.webp":"assets/ktx/kl/anim_dusman_goblin_olum.ktx2","assets/kl/anim_dusman_goblin_saldiri.webp":"assets/ktx/kl/anim_dusman_goblin_saldiri.ktx2","assets/kl/anim_dusman_goblin_saman_olum.webp":"assets/ktx/kl/anim_dusman_goblin_saman_olum.ktx2","assets/kl/anim_dusman_goblin_saman_saldiri.webp":"assets/ktx/kl/anim_dusman_goblin_saman_saldiri.ktx2","assets/kl/anim_dusman_goblin_saman_yuru.webp":"assets/ktx/kl/anim_dusman_goblin_saman_yuru.ktx2","assets/kl/anim_dusman_goblin_saman_yuru_arka.webp":"assets/ktx/kl/anim_dusman_goblin_saman_yuru_arka.ktx2","assets/kl/anim_dusman_goblin_saman_yuru_on.webp":"assets/ktx/kl/anim_dusman_goblin_saman_yuru_on.ktx2","assets/kl/anim_dusman_goblin_yuru.webp":"assets/ktx/kl/anim_dusman_goblin_yuru.ktx2","assets/kl/anim_dusman_goblin_yuru_arka.webp":"assets/ktx/kl/anim_dusman_goblin_yuru_arka.ktx2","assets/kl/anim_dusman_goblin_yuru_on.webp":"assets/ktx/kl/anim_dusman_goblin_yuru_on.ktx2","assets/kl/anim_dusman_hayalet_olum.webp":"assets/ktx/kl/anim_dusman_hayalet_olum.ktx2","assets/kl/anim_dusman_hayalet_saldiri.webp":"assets/ktx/kl/anim_dusman_hayalet_saldiri.ktx2","assets/kl/anim_dusman_hayalet_yuru.webp":"assets/ktx/kl/anim_dusman_hayalet_yuru.ktx2","assets/kl/anim_dusman_hayalet_yuru_arka.webp":"assets/ktx/kl/anim_dusman_hayalet_yuru_arka.ktx2","assets/kl/anim_dusman_hayalet_yuru_on.webp":"assets/ktx/kl/anim_dusman_hayalet_yuru_on.ktx2","assets/kl/anim_dusman_haydut_kalkan_olum.webp":"assets/ktx/kl/anim_dusman_haydut_kalkan_olum.ktx2","assets/kl/anim_dusman_haydut_kalkan_saldiri.webp":"assets/ktx/kl/anim_dusman_haydut_kalkan_saldiri.ktx2","assets/kl/anim_dusman_haydut_kalkan_yuru.webp":"assets/ktx/kl/anim_dusman_haydut_kalkan_yuru.ktx2","assets/kl/anim_dusman_haydut_kalkan_yuru_arka.webp":"assets/ktx/kl/anim_dusman_haydut_kalkan_yuru_arka.ktx2","assets/kl/anim_dusman_haydut_kalkan_yuru_on.webp":"assets/ktx/kl/anim_dusman_haydut_kalkan_yuru_on.ktx2","assets/kl/anim_dusman_haydut_zirhli_olum.webp":"assets/ktx/kl/anim_dusman_haydut_zirhli_olum.ktx2","assets/kl/anim_dusman_haydut_zirhli_saldiri.webp":"assets/ktx/kl/anim_dusman_haydut_zirhli_saldiri.ktx2","assets/kl/anim_dusman_haydut_zirhli_yuru.webp":"assets/ktx/kl/anim_dusman_haydut_zirhli_yuru.ktx2","assets/kl/anim_dusman_haydut_zirhli_yuru_arka.webp":"assets/ktx/kl/anim_dusman_haydut_zirhli_yuru_arka.ktx2","assets/kl/anim_dusman_haydut_zirhli_yuru_on.webp":"assets/ktx/kl/anim_dusman_haydut_zirhli_yuru_on.ktx2","assets/kl/anim_dusman_iskelet_olum.webp":"assets/ktx/kl/anim_dusman_iskelet_olum.ktx2","assets/kl/anim_dusman_iskelet_saldiri.webp":"assets/ktx/kl/anim_dusman_iskelet_saldiri.ktx2","assets/kl/anim_dusman_iskelet_yuru.webp":"assets/ktx/kl/anim_dusman_iskelet_yuru.ktx2","assets/kl/anim_dusman_iskelet_yuru_arka.webp":"assets/ktx/kl/anim_dusman_iskelet_yuru_arka.ktx2","assets/kl/anim_dusman_iskelet_yuru_on.webp":"assets/ktx/kl/anim_dusman_iskelet_yuru_on.ktx2","assets/kl/anim_dusman_kos_olum.webp":"assets/ktx/kl/anim_dusman_kos_olum.ktx2","assets/kl/anim_dusman_kos_saldiri.webp":"assets/ktx/kl/anim_dusman_kos_saldiri.ktx2","assets/kl/anim_dusman_kos_yuru.webp":"assets/ktx/kl/anim_dusman_kos_yuru.ktx2","assets/kl/anim_dusman_kos_yuru_arka.webp":"assets/ktx/kl/anim_dusman_kos_yuru_arka.ktx2","assets/kl/anim_dusman_kos_yuru_on.webp":"assets/ktx/kl/anim_dusman_kos_yuru_on.ktx2","assets/kl/anim_dusman_kurt_saldiri.webp":"assets/ktx/kl/anim_dusman_kurt_saldiri.ktx2","assets/kl/anim_dusman_kurt_yuru.webp":"assets/ktx/kl/anim_dusman_kurt_yuru.ktx2","assets/kl/anim_dusman_kurt_yuru_arka.webp":"assets/ktx/kl/anim_dusman_kurt_yuru_arka.ktx2","assets/kl/anim_dusman_kurt_yuru_on.webp":"assets/ktx/kl/anim_dusman_kurt_yuru_on.ktx2","assets/kl/anim_dusman_kuzgun_olum.webp":"assets/ktx/kl/anim_dusman_kuzgun_olum.ktx2","assets/kl/anim_dusman_kuzgun_saldiri.webp":"assets/ktx/kl/anim_dusman_kuzgun_saldiri.ktx2","assets/kl/anim_dusman_kuzgun_yuru.webp":"assets/ktx/kl/anim_dusman_kuzgun_yuru.ktx2","assets/kl/anim_dusman_olu_buyucu_olum.webp":"assets/ktx/kl/anim_dusman_olu_buyucu_olum.ktx2","assets/kl/anim_dusman_olu_buyucu_saldiri.webp":"assets/ktx/kl/anim_dusman_olu_buyucu_saldiri.ktx2","assets/kl/anim_dusman_olu_buyucu_yuru.webp":"assets/ktx/kl/anim_dusman_olu_buyucu_yuru.ktx2","assets/kl/anim_dusman_olu_buyucu_yuru_arka.webp":"assets/ktx/kl/anim_dusman_olu_buyucu_yuru_arka.ktx2","assets/kl/anim_dusman_olu_buyucu_yuru_on.webp":"assets/ktx/kl/anim_dusman_olu_buyucu_yuru_on.ktx2","assets/kl/anim_dusman_runlu_muhafiz_olum.webp":"assets/ktx/kl/anim_dusman_runlu_muhafiz_olum.ktx2","assets/kl/anim_dusman_runlu_muhafiz_saldiri.webp":"assets/ktx/kl/anim_dusman_runlu_muhafiz_saldiri.ktx2","assets/kl/anim_dusman_runlu_muhafiz_yuru.webp":"assets/ktx/kl/anim_dusman_runlu_muhafiz_yuru.ktx2","assets/kl/anim_dusman_runlu_muhafiz_yuru_arka.webp":"assets/ktx/kl/anim_dusman_runlu_muhafiz_yuru_arka.ktx2","assets/kl/anim_dusman_runlu_muhafiz_yuru_on.webp":"assets/ktx/kl/anim_dusman_runlu_muhafiz_yuru_on.ktx2","assets/kl/anim_dusman_varhol_sovalyesi_olum.webp":"assets/ktx/kl/anim_dusman_varhol_sovalyesi_olum.ktx2","assets/kl/anim_dusman_varhol_sovalyesi_saldiri.webp":"assets/ktx/kl/anim_dusman_varhol_sovalyesi_saldiri.ktx2","assets/kl/anim_dusman_varhol_sovalyesi_yuru.webp":"assets/ktx/kl/anim_dusman_varhol_sovalyesi_yuru.ktx2","assets/kl/anim_dusman_varhol_sovalyesi_yuru_arka.webp":"assets/ktx/kl/anim_dusman_varhol_sovalyesi_yuru_arka.ktx2","assets/kl/anim_dusman_varhol_sovalyesi_yuru_on.webp":"assets/ktx/kl/anim_dusman_varhol_sovalyesi_yuru_on.ktx2","assets/kl/anim_kahraman_aldric_bekle.webp":"assets/ktx/kl/anim_kahraman_aldric_bekle.ktx2","assets/kl/anim_kahraman_aldric_kalk.webp":"assets/ktx/kl/anim_kahraman_aldric_kalk.ktx2","assets/kl/anim_kahraman_aldric_olum.webp":"assets/ktx/kl/anim_kahraman_aldric_olum.ktx2","assets/kl/anim_kahraman_aldric_saldiri.webp":"assets/ktx/kl/anim_kahraman_aldric_saldiri.ktx2","assets/kl/anim_kahraman_aldric_yetenek.webp":"assets/ktx/kl/anim_kahraman_aldric_yetenek.ktx2","assets/kl/anim_kahraman_aldric_yuru.webp":"assets/ktx/kl/anim_kahraman_aldric_yuru.ktx2","assets/kl/anim_kahraman_aldric_yuru_arka.webp":"assets/ktx/kl/anim_kahraman_aldric_yuru_arka.ktx2","assets/kl/anim_kahraman_sarya_bekle.webp":"assets/ktx/kl/anim_kahraman_sarya_bekle.ktx2","assets/kl/anim_kahraman_sarya_kalk.webp":"assets/ktx/kl/anim_kahraman_sarya_kalk.ktx2","assets/kl/anim_kahraman_sarya_olum.webp":"assets/ktx/kl/anim_kahraman_sarya_olum.ktx2","assets/kl/anim_kahraman_sarya_saldiri.webp":"assets/ktx/kl/anim_kahraman_sarya_saldiri.ktx2","assets/kl/anim_kahraman_sarya_yetenek.webp":"assets/ktx/kl/anim_kahraman_sarya_yetenek.ktx2","assets/kl/anim_kahraman_sarya_yuru.webp":"assets/ktx/kl/anim_kahraman_sarya_yuru.ktx2","assets/kl/anim_kahraman_sarya_yuru_arka.webp":"assets/ktx/kl/anim_kahraman_sarya_yuru_arka.ktx2","assets/kl/anim_kahraman_thorgar_bekle.webp":"assets/ktx/kl/anim_kahraman_thorgar_bekle.ktx2","assets/kl/anim_kahraman_thorgar_kalk.webp":"assets/ktx/kl/anim_kahraman_thorgar_kalk.ktx2","assets/kl/anim_kahraman_thorgar_olum.webp":"assets/ktx/kl/anim_kahraman_thorgar_olum.ktx2","assets/kl/anim_kahraman_thorgar_saldiri.webp":"assets/ktx/kl/anim_kahraman_thorgar_saldiri.ktx2","assets/kl/anim_kahraman_thorgar_yetenek.webp":"assets/ktx/kl/anim_kahraman_thorgar_yetenek.ktx2","assets/kl/anim_kahraman_thorgar_yuru.webp":"assets/ktx/kl/anim_kahraman_thorgar_yuru.ktx2","assets/kl/anim_kahraman_thorgar_yuru_arka.webp":"assets/ktx/kl/anim_kahraman_thorgar_yuru_arka.ktx2","assets/kl/anim_kahraman_velmora_bekle.webp":"assets/ktx/kl/anim_kahraman_velmora_bekle.ktx2","assets/kl/anim_kahraman_velmora_kalk.webp":"assets/ktx/kl/anim_kahraman_velmora_kalk.ktx2","assets/kl/anim_kahraman_velmora_olum.webp":"assets/ktx/kl/anim_kahraman_velmora_olum.ktx2","assets/kl/anim_kahraman_velmora_saldiri.webp":"assets/ktx/kl/anim_kahraman_velmora_saldiri.ktx2","assets/kl/anim_kahraman_velmora_yetenek.webp":"assets/ktx/kl/anim_kahraman_velmora_yetenek.ktx2","assets/kl/anim_kahraman_velmora_yuru.webp":"assets/ktx/kl/anim_kahraman_velmora_yuru.ktx2","assets/kl/anim_kahraman_velmora_yuru_arka.webp":"assets/ktx/kl/anim_kahraman_velmora_yuru_arka.ktx2","assets/kl/anim_kule_ayaz_1_bekle.webp":"assets/ktx/kl/anim_kule_ayaz_1_bekle.ktx2","assets/kl/anim_kule_ayaz_2_bekle.webp":"assets/ktx/kl/anim_kule_ayaz_2_bekle.ktx2","assets/kl/anim_kule_ayaz_3_bekle.webp":"assets/ktx/kl/anim_kule_ayaz_3_bekle.ktx2","assets/kl/anim_kule_ayaz_dal_firtina_bekle.webp":"assets/ktx/kl/anim_kule_ayaz_dal_firtina_bekle.ktx2","assets/kl/anim_kule_ayaz_dal_firtina_saldiri.webp":"assets/ktx/kl/anim_kule_ayaz_dal_firtina_saldiri.ktx2","assets/kl/anim_kule_balista_1_bekle.webp":"assets/ktx/kl/anim_kule_balista_1_bekle.ktx2","assets/kl/anim_kule_balista_1_saldiri_sag.webp":"assets/ktx/kl/anim_kule_balista_1_saldiri_sag.ktx2","assets/kl/anim_kule_balista_1_saldiri_sol.webp":"assets/ktx/kl/anim_kule_balista_1_saldiri_sol.ktx2","assets/kl/anim_kule_balista_2_bekle.webp":"assets/ktx/kl/anim_kule_balista_2_bekle.ktx2","assets/kl/anim_kule_balista_2_saldiri_sag.webp":"assets/ktx/kl/anim_kule_balista_2_saldiri_sag.ktx2","assets/kl/anim_kule_balista_2_saldiri_sol.webp":"assets/ktx/kl/anim_kule_balista_2_saldiri_sol.ktx2","assets/kl/anim_kule_balista_3_bekle.webp":"assets/ktx/kl/anim_kule_balista_3_bekle.ktx2","assets/kl/anim_kule_balista_3_saldiri_sag.webp":"assets/ktx/kl/anim_kule_balista_3_saldiri_sag.ktx2","assets/kl/anim_kule_balista_3_saldiri_sol.webp":"assets/ktx/kl/anim_kule_balista_3_saldiri_sol.ktx2","assets/kl/anim_kule_balista_dal_kanca_bekle.webp":"assets/ktx/kl/anim_kule_balista_dal_kanca_bekle.ktx2","assets/kl/anim_kule_balista_dal_kanca_saldiri_sag.webp":"assets/ktx/kl/anim_kule_balista_dal_kanca_saldiri_sag.ktx2","assets/kl/anim_kule_balista_dal_kanca_saldiri_sol.webp":"assets/ktx/kl/anim_kule_balista_dal_kanca_saldiri_sol.ktx2","assets/kl/anim_kule_balista_dal_mizrak_bekle.webp":"assets/ktx/kl/anim_kule_balista_dal_mizrak_bekle.ktx2","assets/kl/anim_kule_balista_dal_mizrak_saldiri_sag.webp":"assets/ktx/kl/anim_kule_balista_dal_mizrak_saldiri_sag.ktx2","assets/kl/anim_kule_balista_dal_mizrak_saldiri_sol.webp":"assets/ktx/kl/anim_kule_balista_dal_mizrak_saldiri_sol.ktx2","assets/kl/anim_kule_ejder_dal_mancinik_bekle.webp":"assets/ktx/kl/anim_kule_ejder_dal_mancinik_bekle.ktx2","assets/kl/anim_kule_ejder_dal_mancinik_saldiri.webp":"assets/ktx/kl/anim_kule_ejder_dal_mancinik_saldiri.ktx2","assets/kl/anim_kule_ejder_dal_nefes_bekle.webp":"assets/ktx/kl/anim_kule_ejder_dal_nefes_bekle.ktx2","assets/kl/anim_kule_ejder_dal_nefes_saldiri.webp":"assets/ktx/kl/anim_kule_ejder_dal_nefes_saldiri.ktx2","assets/kl/anim_kule_kartal_dal_suru_bekle.webp":"assets/ktx/kl/anim_kule_kartal_dal_suru_bekle.ktx2","assets/kl/anim_kule_kartal_dal_suru_saldiri.webp":"assets/ktx/kl/anim_kule_kartal_dal_suru_saldiri.ktx2","assets/kl/anim_kule_kisla_1_bekle.webp":"assets/ktx/kl/anim_kule_kisla_1_bekle.ktx2","assets/kl/anim_kule_kisla_1_saldiri.webp":"assets/ktx/kl/anim_kule_kisla_1_saldiri.ktx2","assets/kl/anim_kule_kisla_2_bekle.webp":"assets/ktx/kl/anim_kule_kisla_2_bekle.ktx2","assets/kl/anim_kule_kisla_2_saldiri.webp":"assets/ktx/kl/anim_kule_kisla_2_saldiri.ktx2","assets/kl/anim_kule_kisla_3_bekle.webp":"assets/ktx/kl/anim_kule_kisla_3_bekle.ktx2","assets/kl/anim_kule_kisla_3_saldiri.webp":"assets/ktx/kl/anim_kule_kisla_3_saldiri.ktx2","assets/kl/anim_kule_kisla_dal_berserk_bekle.webp":"assets/ktx/kl/anim_kule_kisla_dal_berserk_bekle.ktx2","assets/kl/anim_kule_kisla_dal_berserk_saldiri.webp":"assets/ktx/kl/anim_kule_kisla_dal_berserk_saldiri.ktx2","assets/kl/anim_kule_kisla_dal_muhafiz_bekle.webp":"assets/ktx/kl/anim_kule_kisla_dal_muhafiz_bekle.ktx2","assets/kl/anim_kule_kisla_dal_muhafiz_saldiri.webp":"assets/ktx/kl/anim_kule_kisla_dal_muhafiz_saldiri.ktx2","assets/kl/anim_kule_maden_1_bekle.webp":"assets/ktx/kl/anim_kule_maden_1_bekle.ktx2","assets/kl/anim_kule_maden_1_saldiri.webp":"assets/ktx/kl/anim_kule_maden_1_saldiri.ktx2","assets/kl/anim_kule_maden_2_bekle.webp":"assets/ktx/kl/anim_kule_maden_2_bekle.ktx2","assets/kl/anim_kule_maden_2_saldiri.webp":"assets/ktx/kl/anim_kule_maden_2_saldiri.ktx2","assets/kl/anim_kule_maden_3_bekle.webp":"assets/ktx/kl/anim_kule_maden_3_bekle.ktx2","assets/kl/anim_kule_maden_3_saldiri.webp":"assets/ktx/kl/anim_kule_maden_3_saldiri.ktx2","assets/kl/anim_kule_maden_dal_darphane_bekle.webp":"assets/ktx/kl/anim_kule_maden_dal_darphane_bekle.ktx2","assets/kl/anim_kule_maden_dal_darphane_saldiri.webp":"assets/ktx/kl/anim_kule_maden_dal_darphane_saldiri.ktx2","assets/kl/anim_kule_maden_dal_muhafiz_bekle.webp":"assets/ktx/kl/anim_kule_maden_dal_muhafiz_bekle.ktx2","assets/kl/anim_kule_maden_dal_muhafiz_saldiri.webp":"assets/ktx/kl/anim_kule_maden_dal_muhafiz_saldiri.ktx2","assets/kl/anim_sovalye_bekle.webp":"assets/ktx/kl/anim_sovalye_bekle.ktx2","assets/kl/anim_sovalye_olum.webp":"assets/ktx/kl/anim_sovalye_olum.ktx2","assets/kl/anim_sovalye_saldiri.webp":"assets/ktx/kl/anim_sovalye_saldiri.ktx2","assets/kl/anim_sovalye_yuru.webp":"assets/ktx/kl/anim_sovalye_yuru.ktx2"};
 // KTX-SON
 // tek görseller: asıl adres -> [ktx2 adresi, asıl en, asıl boy]
 // KTXT-BAS
@@ -4328,7 +4328,8 @@ function rolBul(renk) {
     doy = d ? d / (1 - Math.abs(2 * l - 1)) : 0,
     ton = !d ? 0 : ust === r ? (60 * ((g - b) / d) + 360) % 360 : ust === g ? 60 * ((b - r) / d) + 120 : 60 * ((r - g) / d) + 240;
   if (l < 0.3) return "murekkep";
-  if (ton >= 32 && ton <= 54 && doy >= 0.5) return "altin";
+  // krem (kanal farkı küçük: #f2ead6, #ece2c8) gövde yazısıdır; açık tonda doygunluk yüksek çıktığı için altın sanılıyordu
+  if (ton >= 32 && ton <= 54 && doy >= 0.5 && d >= 0.2) return "altin";
   return doy < 0.5 ? "govde" : "renkli";
 }
 const ROL_GOLGE = {
@@ -4351,12 +4352,13 @@ function yaziRol(t, renk) {
   if (!t.__rol) ROL_SAYIM[rol] = (ROL_SAYIM[rol] ?? 0) + 1;
   let onceki = t.__rol;
   t.__rol = rol;
+  t.__altinRenk = renk;
   YAZI_ASIL.setColor.call(t, rol === "altin" ? "#ffffff" : renk);
   t.__tonsuz = !1;
   if (rol === "altin") t.setTint(0xfff2bf, 0xfff2bf, 0xc08c34, 0xc08c34);
   else if (onceki === "altin") t.clearTint();
   let kalin = rolKontur(t, t.__kalin ?? t.style.strokeThickness ?? 0);
-  YAZI_ASIL.setStroke.call(t, rol === "altin" ? "#3a2206" : "#1d1209", kalin);
+  YAZI_ASIL.setStroke.call(t, t.__konturRenk ?? (rol === "altin" ? "#3a2206" : "#1d1209"), kalin);
   YAZI_ASIL.setShadow.call(t, ...ROL_GOLGE[rol], false, true);
   if (rol === "altin") t.updateText(); // sayı mı sözcük mü: tonlama buna göre
   return t;
@@ -4384,7 +4386,7 @@ function Bs() {
   P_.setStroke = function (renk, kalin) {
     if (!this.__rol) return YAZI_ASIL.setStroke.call(this, renk, kalin);
     this.__kalin = kalin ?? 0;
-    return YAZI_ASIL.setStroke.call(this, this.__rol === "altin" ? "#3a2206" : "#1d1209", rolKontur(this, this.__kalin));
+    return YAZI_ASIL.setStroke.call(this, this.__konturRenk ?? (this.__rol === "altin" ? "#3a2206" : "#1d1209"), rolKontur(this, this.__kalin));
   };
   P_.setShadow = function (x, y, renk, bulanik, k, d) {
     return this.__rol ? YAZI_ASIL.setShadow.call(this, ...ROL_GOLGE[this.__rol], false, true) : YAZI_ASIL.setShadow.call(this, x, y, renk, bulanik, k, d);
@@ -4902,9 +4904,9 @@ var $t = {
   "gan.giyen": "{ad} giyiyor",
   "gan.yuvaBos": "Boş",
   "guc.k.ganimet": "Ganimetler",
-  "hero.thorgar.passive": "Demirci: Balista ve Rün Taşı %20 daha güçlü, kule kurma ve yükseltme %10 ucuz. Büyüye dirençlilere karşı.",
-  "hero.thorgar.passiveK": "Demirci · büyüye dirençlilere karşı",
-  "hero.thorgar.passiveS": "Demirci: Balista ve Rün %20 güçlü, kurma ve yükseltme %10 ucuz.",
+  "hero.thorgar.passive": "Demirci ustası: Balista ve Rün Taşı %20 daha güçlü, kule kurma ve yükseltme %10 ucuz. Büyüye dirençlilere karşı.",
+  "hero.thorgar.passiveK": "Demirci ustası · büyüye dirençlilere karşı",
+  "hero.thorgar.passiveS": "Demirci ustası: Balista ve Rün %20 güçlü, kurma ve yükseltme %10 ucuz.",
   "kat.kilit": "{n}. bölümde katılır",
   "kat.ust": "Saflarına katıldı",
   "kat.dugme": "Hoş geldin",
@@ -5232,6 +5234,8 @@ var $t = {
   "rapor.zorD": "Dalga {d} · kale %{y}",
   "rapor.yarasiz": "Kale hiç yara almadı",
   "end.yildizFark": "{n}. yıldıza {c} can",
+  "end.yildizKahramanca": "4. yıldız: Kahramanca mod",
+  "end.yildizDemir": "5. yıldız: Demir mod",
   "end.kalan": "Zafere {n} düşman kalmıştı.",
   "end.sonDalga": "Son dalgadaydın! Zafere {n} düşman kalmıştı.",
   "yen.dalga": "{d}. dalgada düştü ({t} dalga)",
@@ -5447,7 +5451,9 @@ var $t = {
   "etk.ors.d2": "İşaret altındayken vur",
   "etk.ors.d": "Thorgar'la demir döv: işaret altın bölgedeyken vur.",
   "etk.ors.odul": "Demir tozu",
-  "etk.ors.ipucu": "İşaret altındayken dokun!",
+  "etk.ors.ipucu": "İbre kızgın bölgedeyken dokun!",
+  "etk.okcu.ipucu": "Hedeflere dokun!",
+  "etk.mahzen.ipucu": "Eş kartları bul!",
   "etk.ors.say": "Vuruş {v}/5 · Puan {p}",
   "etk.ors.son": "Örs soğudu. {p} puan.",
   "etk.okcu": "Okçu Talimi",
@@ -5461,7 +5467,7 @@ var $t = {
   "etk.mahzen.d1": "Eş kartları bul",
   "etk.mahzen.d2": "Hepsini bulana elmas",
   "etk.mahzen.d": "Eş kartları bul; hepsini bulana elmas.",
-  "etk.mahzen.odul": "Hazine, elmas",
+  "etk.mahzen.odul": "Hazine \u00b7 elmas",
   "etk.mahzen.say": "Hak {h} · Bulunan {b}/{t}",
   "etk.mahzen.son": "{b} eş buldun.",
   "etk.oyna": "Oyna",
@@ -5560,10 +5566,6 @@ var $t = {
   "emanet.yuva3Ac": "{n} elmas",
   "emanet.elmasYok": "{n} elmas eksik",
   "emanet.hazineYok": "{n} hazine eksik",
-  "reklam.gecisBaslik": "Kısa bir ara",
-  "reklam.gecisDemo": "Demo: burada bölüm arası reklamı oynar. Reklamsız Krallık ile kalkar.",
-  "reklam.gecisSayac": "{n} saniye sonra geçebilirsin",
-  "reklam.gecisGec": "Devam",
   "mg.baslik": "Kraliyet Hazinedarı",
   "mg.hazinedar": "Hazinedar Corvin",
   "mg.soz": "Her elmas bir sur, {hitap}.",
@@ -5575,8 +5577,8 @@ var $t = {
   "mg.baslangicAlindi": "Başlangıç Paketi alındı. Hazinedar sana minnettar.",
   "mg.populer": "En çok seçilen",
   "mg.paket": "Elmas paketi",
-  "mg.reklamsiz": "Reklamsız Krallık",
-  "mg.reklamsizIc": "Bölüm arası reklamlar kalkar. Hemen 1.000 elmas.",
+  "mg.reklamsiz": "Habercisiz Krallık",
+  "mg.reklamsizIc": "Haberci beklenmez: ödüller anında. Hemen 1.000 elmas.",
   "mg.muhur": "Aylık Mühür",
   "mg.muhurIc": "Hemen 300 elmas, 30 gün her gün 150.",
   "mg.abone": "Abonelik etkin",
@@ -5597,6 +5599,7 @@ var $t = {
   "sandik.cift": "Çift ödül · {n}",
   "sandik.buyuk": "Büyük sandığa {n}",
   "sandik.kilit": "İlk zaferden sonra açılır",
+  "sandik.yarin": "Yarın yine dolar",
   "sandik.kazanc": "+{n} elmas",
   "sandik.buyukAcildi": "Büyük sandık!",
   "reklam.dinle": "Haberciyi dinle",
@@ -5604,16 +5607,26 @@ var $t = {
   "reklam.aldric": "Bir haberci geldi, {hitap}. Başkentten. Dinlerseniz Kral ganimetimizi katlar.",
   "reklam.geliyor": "Habercinin Hediyesi",
   "reklam.demo": "Haberci kısa bir haber getirdi. Sonuna kadar dinlersen ödülün senin.\n(Demo: burada gerçek bir reklam oynar.)",
-  "reklam.al": "Ödülü al",
+  "reklam.al": "Ödülü Al",
+  "reklam.alKisa": "Ödülü Al",
+  "reklam.alKat": "Ödülü Al ×{n}",
   "reklam.vazgec": "Vazgeç",
   "reklam.katlandi": "Ganimet katlandı",
   "end.tip": "İpucu: Kuleleri yükseltmek, yeni kule kurmaktan çoğu zaman daha verimlidir. Kışlayı kavşaklara kur.",
   "end.heroXp": "{hero} +{n} deneyim",
   "end.xpWord": "deneyim",
-  "sans.baslik": "Surlar yıkılıyor!",
+  "sans.baslik": "Son Direniş!",
+  "sans.direnis": "Surlar {n} saniye darbe almaz",
+  "teklif.baslik": "Zafer Teklifi",
+  "teklif.soz": "İlk büyük zaferin kutlu olsun! Hazinedar sana bir kerelik bir paket ayırdı.",
+  "teklif.sure": "Teklif {n} saat sonra biter",
+  "teklif.kalan": "{n} saat kaldı",
+  "teklif.doldu": "Zafer teklifinin süresi doldu.",
+  "teklif.sonra": "Daha sonra",
   "sans.metin": "Surları bir kez daha ayağa kaldırabilirim, {hitap}. Elmasla tamamen, bir haberciyle yarı yarıya. Ama bu savaşta yalnız bir kez.",
   "sans.haberci": "Haberci",
   "sans.yari": "Reklamla · yarı can",
+  "sans.yariH": "Yarı can",
   "sans.tam": "Tam can",
   "sans.yetersiz": "Elmasın yetmiyor ({n})",
   "sans.onar": "Onar",
@@ -5632,6 +5645,7 @@ var $t = {
   "rh.ilk.1": "İlk ateş Sınır Karakolu'nda yandı. Mühre dokunun: gelen düşmanları görür, yanınıza alacağınız kahramanı seçer ve savaşa çıkarsınız.",
   "rh.z1.0": "Karakol ayakta! Her zafer yıldız kazandırır: kale ne kadar az yara alırsa o kadar çok. Yıldızlar Taç Puanı olur; hepsi burada sayılır.",
   "rh.sandik": "Haberci Sandığı açıldı: haberciyi dinlersen içinden elmas çıkar. Her gün yeniden dolar.",
+  "rh.sandikH": "Haberci Sandığı açıldı: dokun, elmasını al. Her gün yeniden dolar.",
   "rh.vaka": "Zaferini Vakayiname'ye yazdım; dilediğinde oku.",
   "rh.z1.1": "Her yıldız bir Taç Puanı. Taç Ağacı'nda o puanlarla kulelerine kalıcı güç dökerim. Beğenmezsen puanı geri alır, başka yere harcarsın.",
   "rh.z1.2": "Kuzgunlarım her şafak yeni bir tehdit getirecek. Günlük Meydan Okuma: her gün başka bir bölüm, başka bir kural. Seriyi yedi gün sürdürürsen Sönmeyen Ateş başarımı senin.",
@@ -6583,6 +6597,8 @@ var Ls = {
   "rapor.zorD": "Wave {d} · castle {y}%",
   "rapor.yarasiz": "The castle took no wounds",
   "end.yildizFark": "{c} more lives for star {n}",
+  "end.yildizKahramanca": "Star 4: Heroic mode",
+  "end.yildizDemir": "Star 5: Iron mode",
   "end.kalan": "Only {n} foes stood between you and victory.",
   "end.sonDalga": "You reached the last wave! Only {n} foes were left.",
   "yen.dalga": "fell at wave {d} of {t}",
@@ -6799,6 +6815,8 @@ var Ls = {
   "etk.ors.d": "Forge with Thorgar: strike when the marker is in the gold.",
   "etk.ors.odul": "Iron dust",
   "etk.ors.ipucu": "Tap when the marker is in the gold!",
+  "etk.okcu.ipucu": "Tap the targets!",
+  "etk.mahzen.ipucu": "Find the matching pairs!",
   "etk.ors.say": "Strike {v}/5 · Score {p}",
   "etk.ors.son": "The anvil cools. {p} points.",
   "etk.okcu": "Archery Drill",
@@ -6812,7 +6830,7 @@ var Ls = {
   "etk.mahzen.d1": "Find the matching cards",
   "etk.mahzen.d2": "Match all: diamonds",
   "etk.mahzen.d": "Find the matching cards; find them all for diamonds.",
-  "etk.mahzen.odul": "Treasure, diamonds",
+  "etk.mahzen.odul": "Treasure \u00b7 diamonds",
   "etk.mahzen.say": "Tries {h} · Found {b}/{t}",
   "etk.mahzen.son": "You found {b} pairs.",
   "etk.oyna": "Play",
@@ -6911,10 +6929,6 @@ var Ls = {
   "emanet.yuva3Ac": "{n} diamonds",
   "emanet.elmasYok": "{n} diamonds short",
   "emanet.hazineYok": "{n} treasure short",
-  "reklam.gecisBaslik": "A short break",
-  "reklam.gecisDemo": "Demo: an ad between stages plays here. Ad-Free Kingdom removes it.",
-  "reklam.gecisSayac": "You can continue in {n} seconds",
-  "reklam.gecisGec": "Continue",
   "mg.baslik": "Royal Treasurer",
   "mg.hazinedar": "Treasurer Corvin",
   "mg.soz": "Every diamond is a wall, {hitap}.",
@@ -6926,8 +6940,8 @@ var Ls = {
   "mg.baslangicAlindi": "Starter Pack claimed. The Treasurer is grateful.",
   "mg.populer": "Most chosen",
   "mg.paket": "Diamond pack",
-  "mg.reklamsiz": "Ad-Free Kingdom",
-  "mg.reklamsizIc": "No ads between stages. 1,000 diamonds now.",
+  "mg.reklamsiz": "Herald's Pass",
+  "mg.reklamsizIc": "No waiting for the herald: rewards at once. 1,000 diamonds now.",
   "mg.muhur": "Monthly Seal",
   "mg.muhurIc": "300 diamonds now, 150 a day for 30 days.",
   "mg.abone": "Subscription active",
@@ -6948,6 +6962,7 @@ var Ls = {
   "sandik.cift": "Double · {n} left",
   "sandik.buyuk": "{n} to the great chest",
   "sandik.kilit": "Unlocks after the first victory",
+  "sandik.yarin": "Refills tomorrow",
   "sandik.kazanc": "+{n} diamonds",
   "sandik.buyukAcildi": "Great chest!",
   "reklam.dinle": "Hear the herald",
@@ -6956,15 +6971,25 @@ var Ls = {
   "reklam.geliyor": "The Herald's Gift",
   "reklam.demo": "The herald brings a short message. Hear it out and the reward is yours.\n(Demo: a real ad plays here.)",
   "reklam.al": "Claim reward",
+  "reklam.alKisa": "Claim",
+  "reklam.alKat": "Claim ×{n}",
   "reklam.vazgec": "Cancel",
   "reklam.katlandi": "Spoils multiplied",
   "end.tip": "Tip: upgrading towers often beats building new ones. Put barracks at road bends.",
   "end.heroXp": "{hero} +{n} XP",
   "end.xpWord": "XP",
-  "sans.baslik": "The walls are falling!",
+  "sans.baslik": "Last Stand!",
+  "sans.direnis": "The walls take no damage for {n} seconds",
+  "teklif.baslik": "Victory Offer",
+  "teklif.soz": "Your first great victory! The Treasurer has set aside a one-time pack for you.",
+  "teklif.sure": "Offer ends in {n} hours",
+  "teklif.kalan": "{n} h left",
+  "teklif.doldu": "The victory offer has ended.",
+  "teklif.sonra": "Later",
   "sans.metin": "I can raise these walls once more, {hitap}. Fully with diamonds, halfway with a herald. But only once in this battle.",
   "sans.haberci": "Herald",
   "sans.yari": "Watch an ad · half walls",
+  "sans.yariH": "Half walls",
   "sans.tam": "Full walls",
   "sans.yetersiz": "Not enough diamonds ({n})",
   "sans.onar": "Repair",
@@ -6983,6 +7008,7 @@ var Ls = {
   "rh.ilk.1": "The first fire was lit at the Border Outpost. Tap its seal: you will see who is coming, choose the hero at your side and march to battle.",
   "rh.z1.0": "The outpost stands! Every victory earns stars: the less the castle bleeds, the more. Stars become Crown Points; they are all counted here.",
   "rh.sandik": "The Herald's Chest is open: hear the herald out and there are diamonds inside. It refills every day.",
+  "rh.sandikH": "The Herald's Chest is open: tap it and take your diamonds. It refills every day.",
   "rh.vaka": "I have written your victory into the Chronicle; read it whenever you wish.",
   "rh.z1.1": "Every star is a Crown Point. In the Crown Tree I forge them into lasting power for your towers. Don't like it? Take the point back and spend it elsewhere.",
   "rh.z1.2": "My ravens will bring a new threat every dawn. The Daily Challenge: a different stage and a different rule each day. Keep the streak for seven days and the Undying Flame feat is yours.",
@@ -7488,9 +7514,12 @@ function cumleMi(v) {
     this.letterSpacing = 0;
     // N117: salt sayı yazısı altın rakam görselinden çizilir; üstüne rol tonlaması binerse koyulaşır
     if (this.__rol === "altin" && !this.__ozelDolgu) {
-      let sayi = this.context && !this.context._cumle && rakamVar(Array.isArray(this._text) ? this._text.join("") : String(this._text));
-      if (sayi && this.tintTopLeft === 0xfff2bf) (this.clearTint(), (this.style.color = "#e9b552"), (this.__tonsuz = !0)); // ₺ gibi işaretler de rakamlar gibi altın
-      else if (!sayi && this.__tonsuz) ((this.style.color = "#ffffff"), this.setTint(0xfff2bf, 0xfff2bf, 0xc08c34, 0xc08c34), (this.__tonsuz = !1));
+      let sayi = this.context && !this.context._cumle && rakamVar(Array.isArray(this._text) ? this._text.join("") : String(this._text)),
+        // çok satırlı yazıda nesne tonlaması paragrafın tümüne biniyordu (cümle ortasında renk değişiyordu): düz renk
+        cok = this.context && this.getWrappedText(Array.isArray(this._text) ? this._text.join("\n") : String(this._text)).length > 1,
+        duz = sayi ? "#e9b552" : cok ? this.__altinRenk : null; // ₺ gibi işaretler de rakamlar gibi altın
+      if (duz && (this.tintTopLeft === 0xfff2bf || this.__tonsuz)) (this.clearTint(), (this.style.color = duz), (this.__tonsuz = !0));
+      else if (!duz && this.__tonsuz) ((this.style.color = "#ffffff"), this.setTint(0xfff2bf, 0xfff2bf, 0xc08c34, 0xc08c34), (this.__tonsuz = !1));
     }
     if (this.padding && this.padding.top < 3) ((this.padding.top = 3), (this.padding.bottom = Math.max(this.padding.bottom, 2)));
     return ut.call(this);
@@ -11004,7 +11033,7 @@ var YAY_YAMA = (() => {
   return !0;
 })();
 // KIRP-BAS (araclar/kirp_tablo.py üretir)
-var KIRP = {"assets/efx_harita_sonraki.webp":[260,226,1820,1046,910,[0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226]],"assets/efx_insa_dokunma.webp":[200,111,2000,2426,111,[0,0,200,111,0,0,200,111,0,0,200,111,0,0,200,111,0,0,200,111,0,0,200,111,0,0,200,111,0,0,200,111,0,0,200,111,0,0,200,111,0,0,200,111,0,0,200,111]],"assets/efx_kale_darbe.webp":[300,217,1800,302,3064,[0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217]],"assets/efx_kule_yangin.webp":[200,154,2000,3242,154,[0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154]],"assets/efx_yildirim.webp":[300,172,1200,3022,172,[0,0,300,172,0,0,300,172,0,0,300,172,0,0,300,172,0,0,300,172,0,0,300,172,0,0,300,172,0,0,300,172,0,0,300,172,0,0,300,172]],"assets/vurus_ates.webp":[220,147,1980,2222,147,[0,0,220,147,0,0,220,147,0,0,220,147,0,0,220,147,0,0,220,147,0,0,220,147,0,0,220,147,0,0,220,147,0,0,220,147,0,0,220,147]],"assets/vurus_buyu.webp":[220,196,1980,2222,196,[0,0,220,196,0,0,220,196,0,0,220,196,0,0,220,196,0,0,220,196,0,0,220,196,0,0,220,196,0,0,220,196,0,0,220,196,0,0,220,196]],"assets/vurus_buz.webp":[210,220,1890,1060,442,[0,0,210,220,0,0,210,220,0,0,210,220,0,0,210,220,0,0,210,220,0,0,210,220,0,0,210,220,0,0,210,220,0,0,210,220,0,0,210,220]],"assets/vurus_ok.webp":[220,172,1980,2222,172,[0,0,220,172,0,0,220,172,0,0,220,172,0,0,220,172,0,0,220,172,0,0,220,172,0,0,220,172,0,0,220,172,0,0,220,172,0,0,220,172]],"assets/anim_kh_zafer_aldric.webp":[691,678,3455,3679,2593,[295,18,375,645,297,18,375,645,210,18,464,645,91,18,584,645,22,18,653,645,22,17,653,646,50,16,624,647,59,16,614,647,59,15,613,648,59,15,611,648,59,15,611,648,59,15,610,648,59,15,610,648,59,15,610,648,59,15,609,648,59,15,608,648,59,16,607,647,59,16,606,647,41,17,623,646,16,18,647,645,47,18,616,645,155,18,509,645,288,18,378,645,293,18,375,645]],"assets/anim_kh_zafer_sarya.webp":[591,675,2955,3225,1931,[97,15,384,645,100,17,381,643,101,21,380,639,102,20,379,640,102,20,379,640,102,20,385,640,101,19,395,641,100,18,398,642,98,18,400,642,98,18,400,642,97,17,401,643,97,17,401,643,96,17,402,643,96,17,402,643,95,18,403,642,94,18,404,642,93,18,405,642,91,19,407,641,91,20,402,640,91,20,393,640,91,20,389,640,91,21,389,639,93,18,388,642,95,15,386,645]],"assets/anim_kh_zafer_velmora.webp":[507,706,2535,3805,1989,[47,47,441,644,49,45,441,646,46,41,445,650,37,37,454,654,29,33,463,658,21,30,470,661,16,27,475,664,15,27,475,664,15,27,474,664,15,27,474,664,15,27,473,664,15,27,472,664,15,27,472,664,15,27,472,664,15,27,471,664,15,27,471,664,15,27,470,664,15,27,469,664,17,28,467,663,24,31,460,660,34,34,450,657,42,40,442,651,43,44,442,647,46,47,440,644]],"assets/anim_kh_zafer_thorgar.webp":[482,695,2410,3623,1952,[18,32,448,648,18,35,449,645,17,35,450,645,16,34,451,646,16,34,452,646,15,35,452,645,14,35,453,645,14,33,453,647,15,30,453,650,15,31,452,649,15,35,452,645,16,35,451,645,16,30,450,650,17,28,449,652,17,32,449,648,17,36,449,644,18,32,448,648,18,25,448,655,18,25,448,655,18,32,448,648,18,35,448,645,17,35,449,645,18,34,448,646,18,33,448,647]],"assets/anim_boss_ulu_kurt_saldiri.webp":[568,358,3408,2973,906,[40,58,486,290,40,58,486,290,32,64,471,283,32,64,471,283,9,49,494,298,9,9,488,315,37,11,458,313,48,16,472,308,31,59,492,290,37,54,487,295,39,52,505,297,35,48,523,301,41,49,518,300,54,56,501,293,47,62,467,287,34,55,479,294,40,58,486,290,40,58,486,290]],"assets/kl/anim_boss_ulu_kurt_saldiri.webp":[390,246,2340,2077,638,[25,37,338,205,25,37,338,205,20,42,328,199,20,42,328,199,4,31,344,210,4,4,340,221,23,5,319,220,31,9,328,216,19,39,342,203,23,35,339,207,24,34,351,208,22,31,363,211,26,32,360,210,35,36,348,206,30,40,325,202,21,36,334,206,25,37,338,205,25,37,338,205]],"assets/anim_dusman_gargoyle_yuru.webp":[576,343,3456,1515,1651,[72,89,489,227,9,73,553,241,26,23,522,288,43,12,490,299,45,9,474,303,63,34,464,282,67,20,452,294,51,9,477,303,26,23,522,288,47,34,500,278,54,88,513,227,72,84,470,233,71,75,452,259,70,59,448,261,68,46,462,276,69,51,455,270,71,68,447,262,72,84,470,233]],"assets/k/anim_dusman_gargoyle_yuru.webp":[358,213,2148,1871,541,[42,53,309,146,3,43,349,154,14,12,329,184,24,6,309,190,26,4,298,192,37,19,292,179,39,10,286,187,29,3,301,193,14,12,329,184,27,19,315,177,31,52,324,146,42,50,297,149,42,45,285,165,41,34,283,167,40,26,291,176,40,29,288,173,42,40,282,167,42,50,297,149]],"assets/kl/anim_dusman_gargoyle_yuru.webp":[269,160,1614,1417,412,[31,39,233,111,2,32,263,117,10,9,248,139,18,3,233,145,19,2,225,146,27,13,221,137,29,7,216,142,22,2,227,146,10,9,248,139,19,14,239,134,23,39,244,110,31,37,224,113,31,33,215,125,30,25,214,127,29,19,221,133,30,22,217,130,31,29,213,127,31,37,224,113]],"assets/anim_dusman_goblin_saldiri.webp":[481,316,3848,2925,594,[42,9,369,298,36,9,363,297,19,11,353,295,9,12,326,294,38,14,274,292,43,18,290,288,68,19,371,287,117,19,355,287,134,20,305,286,133,17,295,289,87,14,352,292,52,12,395,294,38,11,373,295,39,11,372,295,40,10,371,296,41,9,371,297]],"assets/k/anim_dusman_goblin_saldiri.webp":[282,185,2256,3358,179,[22,3,221,179,19,3,217,179,9,4,210,178,3,5,196,177,20,6,165,176,23,8,175,174,38,9,221,173,66,9,213,173,76,9,184,173,76,8,177,174,49,6,211,176,28,5,236,177,20,4,223,178,20,4,223,178,21,3,222,179,22,3,222,179]],"assets/kl/anim_dusman_goblin_saldiri.webp":[211,139,1688,2549,136,[16,2,167,135,13,2,165,135,6,2,158,135,2,3,147,134,14,4,125,133,16,5,133,132,28,6,167,131,49,6,160,131,56,6,139,131,56,5,134,132,36,4,159,133,20,3,179,134,14,2,169,135,15,2,168,135,15,2,168,135,16,1,167,136]],"assets/anim_dusman_goblin_saman_saldiri.webp":[507,424,3042,1356,1750,[52,98,332,292,53,77,330,312,54,65,315,324,56,65,295,324,56,69,296,320,55,70,311,319,53,75,329,314,50,98,337,291,50,98,332,291,52,35,389,354,51,39,442,350,51,20,447,374,18,9,458,406,42,27,430,375,9,22,446,388,26,22,412,388,51,96,338,292,52,98,316,291]],"assets/k/anim_dusman_goblin_saman_saldiri.webp":[315,263,1890,867,1113,[30,58,211,186,31,45,209,199,31,38,200,206,33,38,187,206,33,41,188,203,32,41,198,203,30,44,209,200,29,58,214,186,29,58,211,186,30,20,246,224,30,22,279,222,30,10,282,237,9,3,289,257,24,15,272,236,3,11,282,246,14,11,260,246,30,57,214,186,30,58,201,186]],"assets/kl/anim_dusman_goblin_saman_saldiri.webp":[236,197,1416,652,840,[22,43,159,141,22,33,158,150,23,28,151,155,24,28,142,155,24,30,142,153,23,30,150,153,22,32,158,151,21,43,161,140,21,43,159,140,22,14,185,169,22,16,210,167,22,7,212,179,6,2,218,193,17,10,205,179,2,8,212,185,10,8,196,185,22,42,162,140,22,43,151,140]],"assets/anim_dusman_kuzgun_saldiri.webp":[579,337,3474,1076,2434,[27,31,525,285,18,42,546,274,107,73,407,224,13,15,510,292,54,59,455,228,9,15,543,290,85,108,485,220,47,62,501,259,12,17,543,288,36,64,522,238,19,9,467,317,120,99,446,225,48,26,442,291,23,23,536,301,74,102,494,214,52,59,481,255,27,22,515,295,26,31,526,285]],"assets/k/anim_dusman_kuzgun_saldiri.webp":[253,147,1518,245,2198,[10,11,233,129,6,17,243,123,45,30,182,102,4,4,227,132,21,24,204,103,2,4,242,131,35,45,216,100,18,25,224,117,3,5,242,130,13,26,233,108,6,2,209,143,50,41,200,103,19,9,197,132,8,8,239,136,30,42,220,98,20,24,215,115,10,7,229,133,9,11,234,129]],"assets/kl/anim_dusman_kuzgun_yuru.webp":[198,125,1188,991,368,[12,1,152,111,9,2,163,109,6,2,171,110,1,19,183,93,1,35,189,77,9,42,188,70,19,42,175,70,31,42,163,72,40,42,143,83,41,42,134,80,41,37,130,75,30,31,138,81,17,25,147,87,12,13,147,98,12,2,150,110,10,3,160,108,6,3,173,109,6,27,189,85,12,42,183,70,28,42,152,70,39,42,141,79,39,33,129,79,20,25,141,87]],"assets/anim_kule_firtina_dal_gokgurultusu_saldiri.webp":[564,347,3384,2737,1594,[77,28,308,300,67,28,327,300,54,28,354,300,46,25,371,303,35,25,391,303,30,25,402,303,26,25,410,303,23,25,416,303,22,25,417,303,21,9,420,319,20,9,422,319,19,9,424,319,18,9,426,319,17,9,428,319,16,9,430,319,15,10,432,318,14,10,434,318,14,10,435,318,13,10,437,319,12,9,543,329,12,9,539,320,11,9,541,320,10,9,538,319,9,11,539,317,12,11,443,317,11,11,444,317,10,11,446,317,10,11,446,317,10,11,447,317,10,11,448,317]],"assets/anim_boss_garrik_saldiri.webp":[555,370,3330,2278,943,[16,65,356,295,42,67,323,293,51,72,307,289,34,75,324,286,9,62,349,299,82,9,297,352,90,43,314,317,89,46,317,314,15,61,384,300,66,71,431,290,70,69,288,292,19,71,339,289,69,71,473,290,61,68,484,293,65,67,472,294,73,67,343,293,74,66,291,294,17,65,355,295]],"assets/kl/anim_dusman_haydut_zirhli_olum.webp":[237,219,1422,776,771,[71,32,161,181,71,32,162,182,68,13,149,201,65,3,145,211,64,23,148,190,65,35,156,179,53,33,177,181,49,33,181,181,38,36,182,178,33,40,181,174,29,44,176,170,8,53,192,161,7,72,192,142,7,99,184,117,8,124,191,84,6,95,185,111,6,119,208,89,6,136,224,78,4,134,228,80,4,137,230,77]],"assets/k/anim_dusman_olu_buyucu_saldiri.webp":[362,273,2172,2255,496,[20,35,213,233,19,35,217,233,17,8,224,260,14,5,238,263,14,5,228,263,16,12,229,256,22,17,205,251,23,39,181,229,19,41,211,227,8,45,349,223,5,44,343,224,11,44,267,224,16,43,263,225,17,41,245,227,13,37,234,231,10,8,237,260,12,6,226,262,18,6,220,262]],"assets/anim_dusman_kurt_olum.webp":[526,324,3156,1993,1058,[14,9,500,286,15,9,502,289,12,14,503,285,9,19,498,280,22,24,459,285,42,24,391,285,45,19,362,291,40,18,343,268,54,23,319,264,79,34,289,276,97,64,263,251,98,81,290,232,98,75,340,237,117,59,355,246,110,50,374,247,99,70,393,212,77,87,415,194,58,91,431,200,45,95,442,197]],"assets/anim_dusman_kos_olum.webp":[623,325,3738,3691,796,[51,19,511,275,51,19,511,276,51,20,506,275,51,20,508,275,52,17,512,279,51,20,515,276,51,18,516,279,51,18,526,288,51,17,518,280,51,9,508,288,51,13,508,283,51,38,509,271,16,103,577,201,13,54,589,255,46,69,531,244,13,86,601,228,9,147,568,166,12,154,565,162,18,159,558,155,11,159,565,156]],"assets/k/anim_dusman_kuzgun_yuru.webp":[264,167,1584,1309,483,[17,2,200,146,12,3,217,145,7,3,228,145,2,26,243,122,2,48,251,101,13,57,249,92,26,57,231,92,42,57,215,94,54,57,189,109,56,57,177,105,56,50,172,99,40,42,184,107,23,34,194,114,17,18,195,130,16,3,199,145,14,5,211,143,9,5,229,143,9,37,250,112,17,57,242,92,38,57,202,92,53,57,187,104,52,45,171,104,27,34,187,115]],"assets/k/anim_dusman_gargoyle_olum.webp":[368,199,2208,3079,324,[35,5,316,181,35,5,316,182,35,4,316,183,35,4,316,182,36,4,314,181,37,4,311,180,38,8,308,177,41,23,306,172,19,49,342,132,7,46,357,136,7,46,349,139,3,46,317,136,78,46,241,137,78,33,242,151,78,46,242,139,78,46,242,139,78,46,242,139,78,46,242,139,78,46,242,139,78,105,242,80]],"assets/kl/anim_dusman_kos_olum.webp":[392,204,2352,2353,514,[30,10,326,177,30,10,326,177,30,10,323,177,30,10,324,177,30,9,327,179,30,11,329,177,30,9,329,179,30,9,335,185,30,9,330,179,30,3,324,186,30,6,324,182,30,22,325,174,8,62,367,131,6,32,375,164,27,41,338,157,6,52,383,147,4,90,361,108,5,95,360,105,9,97,354,102,5,98,359,102]],"assets/anim_dusman_buz_trolu_saldiri.webp":[494,398,2964,2997,680,[76,91,381,298,76,90,374,299,73,90,339,299,74,91,259,298,57,92,276,297,19,43,307,346,10,34,313,355,12,28,310,361,10,20,312,369,10,19,312,370,14,9,321,380,128,91,215,297,130,101,349,288,130,100,355,289,130,99,326,290,129,96,328,293,103,94,354,295,71,92,387,297]],"assets/kl/anim_boss_goblin_sefi_saldiri.webp":[299,263,1794,1388,674,[33,55,246,204,33,52,240,207,17,49,241,210,23,13,212,246,54,5,182,253,60,4,177,254,47,17,186,241,42,40,193,218,45,47,188,211,74,13,179,245,59,65,236,192,71,62,223,197,80,61,207,197,73,55,199,202,48,47,220,208,4,49,266,209,8,50,266,209,24,53,253,206]],"assets/k/anim_dusman_kuzgun_olum.webp":[216,163,1296,211,1129,[44,39,137,93,28,17,175,144,29,2,180,117,28,15,175,145,44,36,137,93,19,16,155,109,21,49,184,91,24,70,174,64,17,66,197,68,19,76,191,61,2,75,209,61,3,74,207,61]],"assets/anim_dusman_gargoyle_olum.webp":[596,322,3576,3182,789,[60,11,505,287,61,11,504,287,61,11,504,287,61,11,503,286,62,9,501,286,63,9,497,285,66,16,491,280,70,41,488,272,34,83,546,206,15,77,572,213,15,77,557,218,9,78,506,212,130,77,384,216,130,56,384,238,130,77,384,218,130,77,384,218,130,77,384,218,130,77,384,218,130,77,384,218,130,173,384,122]],"assets/anim_boss_kemik_krali_yetenek.webp":[551,370,3306,2099,1698,[105,9,323,315,26,9,509,327,27,9,510,337,25,9,517,337,10,16,523,334,15,16,517,334,15,16,524,338,15,16,524,338,19,16,518,338,21,16,516,338,23,20,507,338,12,20,527,339,9,20,529,341,19,19,518,339,19,19,518,339,17,19,521,339,17,19,521,339,17,19,521,339,23,20,513,340,67,27,410,296]],"assets/kl/anim_boss_goblin_sefi_olum.webp":[275,236,1650,1513,381,[33,32,202,191,29,9,191,220,37,4,172,228,41,5,151,227,37,4,172,228,29,9,191,220,33,32,202,191,32,72,214,153,6,72,245,151,23,79,232,143,24,78,234,144,14,77,247,143,4,81,263,142,10,82,261,141]],"assets/anim_boss_iskar_saldiri.webp":[555,353,3330,2233,908,[46,46,290,293,43,20,303,319,34,16,295,323,32,9,266,330,39,48,259,294,40,55,301,284,45,56,379,283,40,59,372,280,43,61,340,279,26,45,497,299,9,54,513,285,11,59,535,280,20,61,492,278,21,58,346,281,27,53,319,287,36,61,294,281,31,44,302,300,28,46,310,293]],"assets/kl/anim_dusman_buz_trolu_saldiri.webp":[386,311,2316,2389,540,[57,69,302,237,57,69,297,237,55,69,269,237,55,69,207,237,42,70,221,236,13,32,244,274,6,24,249,282,8,19,246,287,6,14,248,292,5,13,249,293,9,5,255,301,98,69,172,237,99,77,277,229,99,76,282,230,99,75,259,231,99,73,260,233,78,71,281,235,53,70,307,236]],"assets/kl/anim_dusman_hayalet_olum.webp":[212,267,1272,199,3455,[9,60,196,185,4,61,188,192,4,58,180,191,5,56,179,192,9,55,177,189,11,55,177,187,10,55,180,208,10,48,180,212,9,16,179,220,24,18,160,214,27,11,162,220,33,32,167,200,21,57,184,195,11,52,197,195,15,4,166,148,23,41,153,153,22,64,164,128,39,122,132,102,42,156,129,88]],"assets/anim_dusman_hayalet_olum.webp":[325,409,1950,1689,909,[17,95,294,276,9,97,281,287,10,92,269,286,11,89,268,287,17,88,264,283,21,88,264,280,18,87,269,313,18,76,269,319,16,28,269,330,41,30,238,322,45,20,241,330,53,52,250,301,35,91,276,291,21,83,295,295,26,9,248,220,39,67,227,227,37,102,244,189,62,191,198,148,68,243,191,127]],"assets/anim_boss_goblin_sefi_olum.webp":[400,344,2400,2154,540,[51,50,288,273,45,16,271,314,56,9,245,325,63,11,213,323,56,9,245,325,45,16,271,314,51,50,288,273,49,109,305,215,12,109,350,213,36,118,332,202,38,117,334,204,23,115,353,202,9,121,376,201,17,123,374,199]],"assets/anim_dusman_kuzgun_olum.webp":[494,373,2964,902,1253,[105,95,305,203,68,43,392,321,73,9,400,257,68,40,392,321,105,88,305,203,49,41,343,241,53,116,410,199,59,167,389,135,44,157,441,144,48,180,428,127,9,178,468,128,12,176,464,129]],"assets/k/anim_dusman_kurt_olum.webp":[311,192,1866,1200,648,[6,3,300,174,6,3,302,176,5,6,302,173,3,9,299,170,11,12,275,173,22,12,236,173,24,9,219,177,22,8,206,163,30,12,192,161,44,18,176,168,55,36,160,153,55,46,177,142,56,42,205,145,67,32,214,151,63,28,225,150,57,39,236,131,43,49,250,120,32,51,259,123,24,54,266,122]],"assets/kl/anim_dusman_kurt_olum.webp":[234,144,1404,918,492,[4,2,227,132,4,2,228,133,3,4,228,131,2,6,226,129,8,8,208,131,16,9,179,130,18,6,166,134,16,6,157,123,22,8,146,122,33,13,133,127,41,26,121,116,41,34,134,107,41,31,156,110,50,24,162,114,47,20,171,114,42,29,179,99,32,36,189,91,23,38,197,93,18,40,201,92]],"assets/anim_dusman_haydut_zirhli_saldiri.webp":[373,356,2238,2299,634,[66,50,265,295,72,50,256,296,74,24,232,322,75,9,165,337,65,21,175,325,10,24,230,322,21,38,219,308,22,35,219,311,24,44,217,302,76,20,165,327,70,60,294,287,59,60,296,286,60,59,297,287,67,58,290,288,67,56,287,290,65,54,279,292,65,52,266,293,66,50,263,295]],"assets/anim_dusman_olu_buyucu_saldiri.webp":[472,356,2832,2883,635,[29,49,272,298,28,48,276,298,25,13,286,333,21,10,306,337,21,9,291,338,23,19,293,327,31,25,263,321,33,54,230,292,28,57,269,289,13,62,449,285,9,61,442,286,16,61,344,285,23,59,338,287,24,56,315,290,19,51,300,295,16,14,303,332,19,10,288,336,26,10,281,336]],"assets/anim_dusman_kuzgun_yuru.webp":[604,382,3624,2902,1057,[43,9,450,325,33,13,486,321,22,13,510,321,9,66,545,268,9,115,564,220,35,136,560,199,65,136,519,199,101,136,483,205,128,136,423,237,132,136,396,230,133,120,383,215,97,102,409,233,58,84,434,250,45,46,434,288,42,13,445,321,37,17,474,317,25,17,514,317,26,91,560,244,44,136,543,199,91,136,453,199,127,136,416,227,125,108,379,227,67,83,418,252]],"assets/anim_boss_goblin_sefi_saldiri.webp":[443,390,2658,1989,976,[52,84,357,296,52,81,349,299,29,76,350,304,38,22,307,358,83,11,263,368,93,9,255,370,73,28,269,351,65,63,279,316,70,73,272,306,112,22,259,357,91,100,343,278,109,96,324,284,122,93,299,286,111,84,288,294,74,73,320,302,9,76,387,303,16,77,387,303,39,82,368,298]],"assets/anim_dusman_haydut_zirhli_olum.webp":[395,365,2370,1274,1239,[123,58,260,293,122,58,263,295,117,25,241,328,113,9,234,344,110,42,239,309,112,62,253,290,93,59,287,293,85,59,294,293,68,64,295,288,59,70,293,282,53,77,285,275,17,92,312,261,16,124,312,229,16,169,299,187,17,211,310,132,10,162,304,177,10,203,342,140,10,231,369,122,10,228,373,125,10,233,376,120]],"assets/kl/anim_dusman_gargoyle_olum.webp":[276,149,1656,2335,245,[25,3,239,137,26,3,238,137,26,3,238,137,26,3,238,137,26,2,237,137,27,2,235,136,28,5,232,134,30,17,231,130,14,36,257,100,5,33,269,104,5,33,262,106,2,34,239,103,58,33,182,105,58,24,182,114,58,33,183,106,58,33,183,106,58,33,183,106,58,33,183,106,58,33,183,106,58,78,183,61]],"assets/anim_boss_iskar_yetenek.webp":[432,434,2592,3275,774,[49,97,309,293,50,58,296,331,40,58,298,330,36,58,299,329,44,47,303,340,61,47,280,342,59,43,300,356,18,12,376,412,18,10,377,412,13,10,384,411,9,10,392,413,15,12,384,413,18,11,380,412,14,9,409,413,64,25,276,374,62,25,279,362,43,31,300,356,42,31,285,358,48,31,276,359,48,31,296,359]],"assets/k/anim_dusman_haydut_zirhli_olum.webp":[316,292,1896,1025,1016,[96,44,213,239,96,44,214,241,91,18,198,267,88,5,191,280,86,31,196,252,87,47,207,237,72,45,234,239,66,45,240,239,52,49,241,235,45,54,239,230,40,59,233,225,11,71,255,214,10,97,255,188,11,133,243,154,11,166,253,111,8,127,246,147,8,160,276,117,8,182,298,103,8,180,301,105,8,184,303,101]],"assets/kl/anim_boss_iskar_yetenek.webp":[340,342,2040,2631,619,[36,74,247,235,37,43,236,266,29,43,239,265,26,43,239,264,32,35,243,272,46,35,224,274,44,32,241,285,12,8,300,328,12,6,300,329,8,6,307,328,5,6,313,330,10,7,306,330,13,6,303,330,10,5,325,330,48,18,222,299,46,18,224,289,31,23,241,284,31,23,228,286,35,23,222,287,35,23,238,287]],"assets/kl/anim_boss_garrik_saldiri.webp":[457,305,2742,1413,1036,[12,52,297,247,33,54,270,245,40,58,257,242,26,59,271,241,5,49,292,251,65,6,249,294,72,33,263,266,71,36,266,263,11,48,320,252,52,57,359,243,56,55,241,245,13,57,282,242,55,57,393,243,48,54,403,246,52,54,393,246,58,54,287,245,59,53,244,246,12,52,297,247]],"assets/kl/anim_dusman_haydut_zirhli_saldiri.webp":[222,212,1332,1416,387,[37,28,162,180,40,28,157,180,42,12,143,196,42,3,103,205,36,11,109,197,6,12,139,196,10,20,135,188,11,18,134,190,12,24,133,185,43,10,102,199,39,34,180,175,33,33,181,175,33,33,182,176,37,32,178,177,38,31,175,178,36,30,171,178,36,29,163,179,37,28,161,180]],"assets/k/anim_dusman_kos_olum.webp":[521,272,3126,1949,1082,[40,14,432,234,40,14,432,234,40,15,428,233,40,15,430,233,41,14,433,235,40,15,436,234,40,15,437,235,40,13,445,245,40,14,437,237,40,5,430,246,40,9,430,241,40,30,431,231,11,84,486,172,10,43,496,218,36,56,448,207,9,70,507,195,6,122,479,141,10,127,475,139,14,131,470,134,7,132,476,134]],"assets/kl/anim_boss_iskar_saldiri.webp":[438,278,2628,1788,728,[34,34,233,235,32,14,243,255,25,11,236,258,23,5,215,264,29,35,209,236,29,42,243,227,33,42,303,227,30,45,298,224,32,46,272,224,18,33,397,240,5,41,407,228,6,45,426,224,13,46,393,223,14,44,277,225,19,40,256,230,26,46,237,225,22,33,243,240,20,34,249,235]],"assets/k/anim_dusman_haydut_zirhli_saldiri.webp":[296,283,1776,1859,513,[50,38,214,239,55,38,207,239,56,18,189,259,57,5,135,272,49,15,143,262,7,17,185,260,14,28,179,249,15,25,178,252,17,33,176,244,58,14,135,264,53,46,238,232,45,45,239,232,45,45,241,232,51,44,235,233,52,42,231,235,49,41,226,236,49,39,216,238,50,38,213,239]],"assets/kl/anim_dusman_olu_buyucu_saldiri.webp":[271,205,1626,1705,376,[15,26,160,176,14,26,163,176,12,5,169,197,10,3,180,199,10,3,172,199,11,9,173,193,16,12,155,190,17,29,136,172,14,30,159,172,5,33,263,169,3,33,258,169,7,33,202,169,11,32,199,170,12,30,185,172,9,27,177,175,7,6,178,196,9,4,170,198,13,4,166,198]]};
+var KIRP = {"assets/anim_boss_garrik_saldiri.webp":[555,370,3330,2278,943,[16,65,356,295,42,67,323,293,51,72,307,289,34,75,324,286,9,62,349,299,82,9,297,352,90,43,314,317,89,46,317,314,15,61,384,300,66,71,431,290,70,69,288,292,19,71,339,289,69,71,473,290,61,68,484,293,65,67,472,294,73,67,343,293,74,66,291,294,17,65,355,295]],"assets/anim_boss_goblin_sefi_olum.webp":[400,344,2400,2282,540,[13,39,306,294,9,29,314,305,5,18,322,317,63,11,213,323,56,9,245,325,45,16,271,314,51,50,288,273,49,109,305,215,12,109,350,213,36,118,332,202,38,117,334,204,23,115,353,202,9,121,376,201,17,123,374,199]],"assets/anim_boss_goblin_sefi_saldiri.webp":[443,390,2658,1989,976,[52,84,357,296,52,81,349,299,29,76,350,304,38,22,307,358,83,11,263,368,93,9,255,370,73,28,269,351,65,63,279,316,70,73,272,306,112,22,259,357,91,100,343,278,109,96,324,284,122,93,299,286,111,84,288,294,74,73,320,302,9,76,387,303,16,77,387,303,39,82,368,298]],"assets/anim_boss_iskar_olum.webp":[362,300,2172,3046,518,[7,4,305,292,7,4,305,292,6,5,303,291,5,0,356,296,2,4,288,291,1,16,285,278,8,19,281,281,11,46,309,254,9,94,327,206,21,92,314,208,21,90,314,210,24,88,307,212,31,90,292,210,31,85,292,215,31,82,293,218,31,80,292,220,31,80,292,220,31,80,292,220,31,78,292,222,30,80,283,220]],"assets/anim_boss_iskar_saldiri.webp":[555,353,3330,2233,908,[46,46,290,293,43,20,303,319,34,16,295,323,32,9,266,330,39,48,259,294,40,55,301,284,45,56,379,283,40,59,372,280,43,61,340,279,26,45,497,299,9,54,513,285,11,59,535,280,20,61,492,278,21,58,346,281,27,53,319,287,36,61,294,281,31,44,302,300,28,46,310,293]],"assets/anim_boss_iskar_yetenek.webp":[432,434,2592,3275,774,[49,97,309,293,50,58,296,331,40,58,298,330,36,58,299,329,44,47,303,340,61,47,280,342,59,43,300,356,18,12,376,412,18,10,377,412,13,10,384,411,9,10,392,413,15,12,384,413,18,11,380,412,14,9,409,413,64,25,276,374,62,25,279,362,43,31,300,356,42,31,285,358,48,31,276,359,48,31,296,359]],"assets/anim_boss_kemik_krali_yetenek.webp":[551,370,3306,2099,1708,[105,9,323,315,26,9,509,327,27,9,510,337,25,9,517,337,10,16,523,334,15,16,517,334,15,16,524,338,15,16,524,338,19,16,518,338,21,16,516,338,23,20,507,338,12,20,527,339,9,20,529,341,19,19,518,339,19,19,518,339,17,19,521,339,17,19,521,339,17,9,521,349,23,9,513,351,105,9,323,315]],"assets/anim_boss_ulu_kurt_saldiri.webp":[568,358,3408,2973,906,[40,58,486,290,40,58,486,290,32,64,471,283,32,64,471,283,9,49,494,298,9,9,488,315,37,11,458,313,48,16,472,308,31,59,492,290,37,54,487,295,39,52,505,297,35,48,523,301,41,49,518,300,54,56,501,293,47,62,467,287,34,55,479,294,40,58,486,290,40,58,486,290]],"assets/anim_dusman_buz_trolu_saldiri.webp":[494,398,2964,2997,680,[76,91,381,298,76,90,374,299,73,90,339,299,74,91,259,298,57,92,276,297,19,43,307,346,10,34,313,355,12,28,310,361,10,20,312,369,10,19,312,370,14,9,321,380,128,91,215,297,130,101,349,288,130,100,355,289,130,99,326,290,129,96,328,293,103,94,354,295,71,92,387,297]],"assets/anim_dusman_gargoyle_olum.webp":[596,322,3576,3182,789,[60,11,505,287,61,11,504,287,61,11,504,287,61,11,503,286,62,9,501,286,63,9,497,285,66,16,491,280,70,41,488,272,34,83,546,206,15,77,572,213,15,77,557,218,9,78,506,212,130,77,384,216,130,56,384,239,130,77,384,218,130,77,384,218,130,77,384,218,130,77,384,218,130,77,384,218,130,173,384,122]],"assets/anim_dusman_gargoyle_yuru.webp":[576,343,3456,1515,1651,[72,89,489,227,9,73,553,241,26,23,522,288,43,12,490,299,45,9,474,303,63,34,464,282,67,20,452,294,51,9,477,303,26,23,522,288,47,34,500,278,54,88,513,227,72,84,470,233,71,75,452,259,70,59,448,261,68,46,462,276,69,51,455,270,71,68,447,262,72,84,470,233]],"assets/anim_dusman_goblin_saldiri.webp":[481,316,3848,2925,594,[42,9,369,298,36,9,363,297,19,11,353,295,9,12,326,294,38,14,274,292,43,18,290,288,68,19,371,287,117,19,355,287,134,20,305,286,133,17,295,289,87,14,352,292,52,12,395,294,38,11,373,295,39,11,372,295,40,10,371,296,41,9,371,297]],"assets/anim_dusman_goblin_saman_saldiri.webp":[507,424,3042,1356,1750,[52,98,332,292,53,77,330,312,54,65,315,324,56,65,295,324,56,69,296,320,55,70,311,319,53,75,329,314,50,98,337,291,50,98,332,291,52,35,389,354,51,39,442,350,51,20,447,374,18,9,458,406,42,27,430,375,9,22,446,388,26,22,412,388,51,96,338,292,52,98,316,291]],"assets/anim_dusman_hayalet_olum.webp":[325,409,1950,1689,909,[17,95,294,276,9,97,281,287,10,92,269,286,11,89,268,287,17,88,264,283,21,88,264,280,18,87,269,313,18,76,269,319,16,28,269,330,41,30,238,322,45,20,241,330,53,52,250,301,35,91,276,291,21,83,295,295,26,9,248,220,39,67,227,227,37,102,244,189,62,191,198,148,68,243,191,127]],"assets/anim_dusman_haydut_zirhli_olum.webp":[395,365,2370,1274,1239,[123,58,260,293,122,58,263,295,117,25,241,328,113,9,234,344,110,42,239,309,112,62,253,290,93,59,287,293,85,59,294,293,68,64,295,288,59,70,293,282,53,77,285,275,17,92,312,261,16,124,312,229,16,169,299,187,17,211,310,132,10,162,304,177,10,203,342,140,10,231,369,122,10,228,373,125,10,233,376,120]],"assets/anim_dusman_haydut_zirhli_saldiri.webp":[373,356,2238,2299,634,[66,50,265,295,72,50,256,296,74,24,232,322,75,9,165,337,65,21,175,325,10,24,230,322,21,38,219,308,22,35,219,311,24,44,217,302,76,20,165,327,70,60,294,287,59,60,296,286,60,59,297,287,67,58,290,288,67,56,287,290,65,54,279,292,65,52,266,293,66,50,263,295]],"assets/anim_dusman_kos_olum.webp":[623,325,3738,3691,796,[51,19,511,275,51,19,511,276,51,20,506,275,51,20,508,275,52,17,512,279,51,20,515,276,51,18,516,279,51,18,526,288,51,17,518,280,51,9,508,288,51,13,508,283,51,38,509,271,16,103,577,201,13,54,589,255,46,69,531,244,13,86,601,228,9,147,568,166,12,154,565,162,18,159,558,155,11,159,565,156]],"assets/anim_dusman_kurt_olum.webp":[526,324,3156,2878,895,[14,9,500,286,15,9,502,289,12,14,503,285,3,14,508,285,9,11,480,298,28,9,413,300,26,0,390,314,15,0,377,296,21,0,363,302,43,0,338,323,61,19,312,296,65,42,341,272,66,35,397,278,87,17,416,289,80,8,437,290,67,34,458,248,42,55,483,226,22,61,497,230,10,66,505,226]],"assets/anim_dusman_kuzgun_olum.webp":[494,373,2964,902,1253,[105,95,305,203,68,43,392,321,73,9,400,257,68,40,392,321,105,88,305,203,49,41,343,241,53,116,410,199,59,167,389,135,44,157,441,144,48,180,428,127,9,178,468,128,12,176,464,129]],"assets/anim_dusman_kuzgun_saldiri.webp":[579,337,3474,1076,2434,[27,31,525,285,18,42,546,274,107,73,407,224,13,15,510,292,54,59,455,228,9,15,543,290,85,108,485,220,47,62,501,259,12,17,543,288,36,64,522,238,19,9,467,317,120,99,446,225,48,26,442,291,23,23,536,301,74,102,494,214,52,59,481,255,27,22,515,295,26,31,526,285]],"assets/anim_dusman_kuzgun_yuru.webp":[604,382,3624,2902,1057,[43,9,450,325,33,13,486,321,22,13,510,321,9,66,545,268,9,115,564,220,35,136,560,199,65,136,519,199,101,136,483,205,128,136,423,237,132,136,396,230,133,120,383,215,97,102,409,233,58,84,434,250,45,46,434,288,42,13,445,321,37,17,474,317,25,17,514,317,26,91,560,244,44,136,543,199,91,136,453,199,127,136,416,227,125,108,379,227,67,83,418,252]],"assets/anim_dusman_olu_buyucu_saldiri.webp":[472,356,2832,2883,635,[29,49,272,298,28,48,276,298,25,13,286,333,21,10,306,337,21,9,291,338,23,19,293,327,31,25,263,321,33,54,230,292,28,57,269,289,13,62,449,285,9,61,442,286,16,61,344,285,23,59,338,287,24,56,315,290,19,51,300,295,16,14,303,332,19,10,288,336,26,10,281,336]],"assets/anim_kh_zafer_aldric.webp":[691,678,3455,3679,2593,[295,18,375,645,297,18,375,645,210,18,464,645,91,18,584,645,22,18,653,645,22,17,653,646,50,16,624,647,59,16,614,647,59,15,613,648,59,15,611,648,59,15,611,648,59,15,610,648,59,15,610,648,59,15,610,648,59,15,609,648,59,15,608,648,59,16,607,647,59,16,606,647,41,17,623,646,16,18,647,645,47,18,616,645,155,18,509,645,288,18,378,645,293,18,375,645]],"assets/anim_kh_zafer_sarya.webp":[591,675,2955,3225,1931,[97,15,384,645,100,17,381,643,101,21,380,639,102,20,379,640,102,20,379,640,102,20,385,640,101,19,395,641,100,18,398,642,98,18,400,642,98,18,400,642,97,17,401,643,97,17,401,643,96,17,402,643,96,17,402,643,95,18,403,642,94,18,404,642,93,18,405,642,91,19,407,641,91,20,402,640,91,20,393,640,91,20,389,640,91,21,389,639,93,18,388,642,95,15,386,645]],"assets/anim_kh_zafer_thorgar.webp":[482,695,2410,3623,1952,[18,32,448,648,18,35,449,645,17,35,450,645,16,34,451,646,16,34,452,646,15,35,452,645,14,35,453,645,14,33,453,647,15,30,453,650,15,31,452,649,15,35,452,645,16,35,451,645,16,30,450,650,17,28,449,652,17,32,449,648,17,36,449,644,18,32,448,648,18,25,448,655,18,25,448,655,18,32,448,648,18,35,448,645,17,35,449,645,18,34,448,646,18,33,448,647]],"assets/anim_kh_zafer_velmora.webp":[507,706,2535,3805,1989,[47,47,441,644,49,45,441,646,46,41,445,650,37,37,454,654,29,33,463,658,21,30,470,661,16,27,475,664,15,27,475,664,15,27,474,664,15,27,474,664,15,27,473,664,15,27,472,664,15,27,472,664,15,27,472,664,15,27,471,664,15,27,471,664,15,27,470,664,15,27,469,664,17,28,467,663,24,31,460,660,34,34,450,657,42,40,442,651,43,44,442,647,46,47,440,644]],"assets/anim_kule_firtina_dal_gokgurultusu_saldiri.webp":[564,347,3384,2737,1594,[77,28,308,300,67,28,327,300,54,28,354,300,46,25,371,303,35,25,391,303,30,25,402,303,26,25,410,303,23,25,416,303,22,25,417,303,21,9,420,319,20,9,422,319,19,9,424,319,18,9,426,319,17,9,428,319,16,9,430,319,15,10,432,318,14,10,434,318,14,10,435,318,13,10,437,319,12,9,543,329,12,9,539,320,11,9,541,320,10,9,538,319,9,11,539,317,12,11,443,317,11,11,444,317,10,11,446,317,10,11,446,317,10,11,447,317,10,11,448,317]],"assets/efx_harita_sonraki.webp":[260,226,1820,1046,910,[0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226,0,0,260,226]],"assets/efx_insa_dokunma.webp":[200,111,2000,2426,111,[0,0,200,111,0,0,200,111,0,0,200,111,0,0,200,111,0,0,200,111,0,0,200,111,0,0,200,111,0,0,200,111,0,0,200,111,0,0,200,111,0,0,200,111,0,0,200,111]],"assets/efx_kale_darbe.webp":[300,217,1800,302,3064,[0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217,0,0,300,217]],"assets/efx_kule_yangin.webp":[200,154,2000,3242,154,[0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154,0,0,200,154]],"assets/efx_yildirim.webp":[300,172,1200,3022,172,[0,0,300,172,0,0,300,172,0,0,300,172,0,0,300,172,0,0,300,172,0,0,300,172,0,0,300,172,0,0,300,172,0,0,300,172,0,0,300,172]],"assets/k/anim_dusman_gargoyle_olum.webp":[368,199,2208,3079,324,[35,5,316,181,35,5,316,182,35,4,316,183,35,4,316,182,36,4,314,181,37,4,311,180,38,8,308,177,41,23,306,172,19,49,342,132,7,46,357,136,7,46,349,139,3,46,317,136,78,46,241,137,78,33,242,151,78,46,242,139,78,46,242,139,78,46,242,139,78,47,242,138,78,48,242,137,78,105,242,80]],"assets/k/anim_dusman_gargoyle_yuru.webp":[358,213,2148,1871,541,[42,53,309,146,3,43,349,154,14,12,329,184,24,6,309,190,26,4,298,192,37,19,292,179,39,10,286,187,29,3,301,193,14,12,329,184,27,19,315,177,31,52,324,146,42,50,297,149,42,45,285,165,41,34,283,167,40,26,291,176,40,29,288,173,42,40,282,167,42,50,297,149]],"assets/k/anim_dusman_goblin_saldiri.webp":[282,185,2256,3358,179,[22,3,221,179,19,3,217,179,9,4,210,178,3,5,196,177,20,6,165,176,23,8,175,174,38,9,221,173,66,9,213,173,76,9,184,173,76,8,177,174,49,6,211,176,28,5,236,177,20,4,223,178,20,4,223,178,21,3,222,179,22,3,222,179]],"assets/k/anim_dusman_goblin_saman_saldiri.webp":[315,263,1890,867,1113,[30,58,211,186,31,45,209,199,31,38,200,206,33,38,187,206,33,41,188,203,32,41,198,203,30,44,209,200,29,58,214,186,29,58,211,186,30,20,246,224,30,22,279,222,30,10,282,237,9,3,289,257,24,15,272,236,3,11,282,246,14,11,260,246,30,57,214,186,30,58,201,186]],"assets/k/anim_dusman_haydut_zirhli_olum.webp":[316,292,1896,1025,1016,[96,44,213,239,96,44,214,241,91,18,198,267,88,5,191,280,86,31,196,252,87,47,207,237,72,45,234,239,66,45,240,239,52,49,241,235,45,54,239,230,40,59,233,225,11,71,255,214,10,97,255,188,11,133,243,154,11,166,253,111,8,127,246,147,8,160,276,117,8,182,298,103,8,180,301,105,8,184,303,101]],"assets/k/anim_dusman_haydut_zirhli_saldiri.webp":[296,283,1776,1859,513,[50,38,214,239,55,38,207,239,56,18,189,259,57,5,135,272,49,15,143,262,7,17,185,260,14,28,179,249,15,25,178,252,17,33,176,244,58,14,135,264,53,46,238,232,45,45,239,232,45,45,241,232,51,44,235,233,52,42,231,235,49,41,226,236,49,39,216,238,50,38,213,239]],"assets/k/anim_dusman_kos_olum.webp":[521,272,3126,1949,1082,[40,14,432,234,40,14,432,234,40,15,428,233,40,15,430,233,41,14,433,235,40,15,436,234,40,15,437,235,40,13,445,245,40,14,437,237,40,5,430,246,40,9,430,241,40,30,431,231,11,84,486,172,10,43,496,218,36,56,448,207,9,70,507,195,6,122,479,141,10,127,475,139,14,131,470,134,7,132,476,134]],"assets/k/anim_dusman_kurt_olum.webp":[311,192,1866,1705,548,[6,3,300,189,6,3,302,189,5,6,302,186,0,6,304,186,4,5,288,180,15,3,247,182,13,0,235,188,7,0,227,177,11,0,218,181,24,0,204,192,34,9,188,180,36,23,206,165,37,19,238,168,50,8,249,175,45,3,263,175,38,0,273,170,0,31,311,138,0,34,309,140,4,37,302,139]],"assets/k/anim_dusman_kuzgun_olum.webp":[216,163,1296,211,1129,[44,39,137,93,28,17,175,144,29,2,180,117,28,15,175,145,44,36,137,93,19,16,155,109,21,49,184,91,24,70,174,64,17,66,197,68,19,76,191,61,2,75,209,61,3,74,207,61]],"assets/k/anim_dusman_kuzgun_saldiri.webp":[253,147,1518,245,2198,[10,11,233,129,6,17,243,123,45,30,182,102,4,4,227,132,21,24,204,103,2,4,242,131,35,45,216,100,18,25,224,117,3,5,242,130,13,26,233,108,6,2,209,143,50,41,200,103,19,9,197,132,8,8,239,136,30,42,220,98,20,24,215,115,10,7,229,133,9,11,234,129]],"assets/k/anim_dusman_kuzgun_yuru.webp":[264,167,1584,1309,483,[17,2,200,146,12,3,217,145,7,3,228,145,2,26,243,122,2,48,251,101,13,57,249,92,26,57,231,92,42,57,215,94,54,57,189,109,56,57,177,105,56,50,172,99,40,42,184,107,23,34,194,114,17,18,195,130,16,3,199,145,14,5,211,143,9,5,229,143,9,37,250,112,17,57,242,92,38,57,202,92,53,57,187,104,52,45,171,104,27,34,187,115]],"assets/k/anim_dusman_olu_buyucu_saldiri.webp":[362,273,2172,2255,496,[20,35,213,233,19,35,217,233,17,8,224,260,14,5,238,263,14,5,228,263,16,12,229,256,22,17,205,251,23,39,181,229,19,41,211,227,8,45,349,223,5,44,343,224,11,44,267,224,16,43,263,225,17,41,245,227,13,37,234,231,10,8,237,260,12,6,226,262,18,6,220,262]],"assets/kl/anim_boss_garrik_saldiri.webp":[457,305,2742,1413,1036,[12,52,297,247,33,54,270,245,40,58,257,242,26,59,271,241,5,49,292,251,65,6,249,294,72,33,263,266,71,36,266,263,11,48,320,252,52,57,359,243,56,55,241,245,13,57,282,242,55,57,393,243,48,54,403,246,52,54,393,246,58,54,287,245,59,53,244,246,12,52,297,247]],"assets/kl/anim_boss_goblin_sefi_olum.webp":[275,236,1650,1609,381,[6,26,215,203,4,18,220,213,1,11,224,219,41,5,151,227,37,4,172,228,29,9,191,220,33,32,202,191,32,72,214,153,6,72,245,151,23,79,232,143,24,78,234,144,14,77,247,143,4,81,263,142,10,82,261,141]],"assets/kl/anim_boss_goblin_sefi_saldiri.webp":[299,263,1794,1388,674,[33,55,246,204,33,52,240,207,17,49,241,210,23,13,212,246,54,5,182,253,60,4,177,254,47,17,186,241,42,40,193,218,45,47,188,211,74,13,179,245,59,65,236,192,71,62,223,197,80,61,207,197,73,55,199,202,48,47,220,208,4,49,266,209,8,50,266,209,24,53,253,206]],"assets/kl/anim_boss_iskar_olum.webp":[285,237,1710,1023,1121,[3,1,245,235,3,1,245,235,2,2,244,234,2,0,283,236,0,1,285,234,1,10,226,224,4,13,226,224,6,34,248,203,5,72,262,165,14,70,252,167,14,69,252,168,17,68,246,169,23,0,234,237,23,0,234,237,23,0,234,237,23,0,234,237,23,0,234,237,22,0,235,237,23,0,234,237,22,0,227,237]],"assets/kl/anim_boss_iskar_saldiri.webp":[438,278,2628,1788,728,[34,34,233,235,32,14,243,255,25,11,236,258,23,5,215,264,29,35,209,236,29,42,243,227,33,42,303,227,30,45,298,224,32,46,272,224,18,33,397,240,5,41,407,228,6,45,426,224,13,46,393,223,14,44,277,225,19,40,256,230,26,46,237,225,22,33,243,240,20,34,249,235]],"assets/kl/anim_boss_iskar_yetenek.webp":[340,342,2040,2631,619,[36,74,247,235,37,43,236,266,29,43,239,265,26,43,239,264,32,35,243,272,46,35,224,274,44,32,241,285,12,8,300,328,12,6,300,329,8,6,307,328,5,6,313,330,10,7,306,330,13,6,303,330,10,5,325,330,48,18,222,299,46,18,224,289,31,23,241,284,31,23,228,286,35,23,222,287,35,23,238,287]],"assets/kl/anim_boss_ulu_kurt_saldiri.webp":[390,246,2340,2077,638,[25,37,338,205,25,37,338,205,20,42,328,199,20,42,328,199,4,31,344,210,4,4,340,221,23,5,319,220,31,9,328,216,19,39,342,203,23,35,339,207,24,34,351,208,22,31,363,211,26,32,360,210,35,36,348,206,30,40,325,202,21,36,334,206,25,37,338,205,25,37,338,205]],"assets/kl/anim_dusman_buz_trolu_saldiri.webp":[386,311,2316,2389,540,[57,69,302,237,57,69,297,237,55,69,269,237,55,69,207,237,42,70,221,236,13,32,244,274,6,24,249,282,8,19,246,287,6,14,248,292,5,13,249,293,9,5,255,301,98,69,172,237,99,77,277,229,99,76,282,230,99,75,259,231,99,73,260,233,78,71,281,235,53,70,307,236]],"assets/kl/anim_dusman_gargoyle_olum.webp":[276,149,1656,2335,245,[25,3,239,137,26,3,238,137,26,3,238,137,26,3,238,137,26,2,237,137,27,2,235,136,28,5,232,134,30,17,231,130,14,36,257,100,5,33,269,104,5,33,262,106,2,34,239,103,58,33,182,105,58,24,182,114,58,33,183,106,58,34,183,105,58,34,183,105,58,34,183,105,58,36,183,103,58,78,183,61]],"assets/kl/anim_dusman_gargoyle_yuru.webp":[269,160,1614,1417,412,[31,39,233,111,2,32,263,117,10,9,248,139,18,3,233,145,19,2,225,146,27,13,221,137,29,7,216,142,22,2,227,146,10,9,248,139,19,14,239,134,23,39,244,110,31,37,224,113,31,33,215,125,30,25,214,127,29,19,221,133,30,22,217,130,31,29,213,127,31,37,224,113]],"assets/kl/anim_dusman_goblin_saldiri.webp":[211,139,1688,2549,136,[16,2,167,135,13,2,165,135,6,2,158,135,2,3,147,134,14,4,125,133,16,5,133,132,28,6,167,131,49,6,160,131,56,6,139,131,56,5,134,132,36,4,159,133,20,3,179,134,14,2,169,135,15,2,168,135,15,2,168,135,16,1,167,136]],"assets/kl/anim_dusman_goblin_saman_saldiri.webp":[236,197,1416,652,840,[22,43,159,141,22,33,158,150,23,28,151,155,24,28,142,155,24,30,142,153,23,30,150,153,22,32,158,151,21,43,161,140,21,43,159,140,22,14,185,169,22,16,210,167,22,7,212,179,6,2,218,193,17,10,205,179,2,8,212,185,10,8,196,185,22,42,162,140,22,43,151,140]],"assets/kl/anim_dusman_hayalet_olum.webp":[212,267,1272,199,3455,[9,60,196,185,4,61,188,192,4,58,180,191,5,56,179,192,9,55,177,189,11,55,177,187,10,55,180,208,10,48,180,212,9,16,179,220,24,18,160,214,27,11,162,220,33,32,167,200,21,57,184,195,11,52,197,195,15,4,166,148,23,41,153,153,22,64,164,128,39,122,132,102,42,156,129,88]],"assets/kl/anim_dusman_haydut_zirhli_olum.webp":[237,219,1422,776,771,[71,32,161,181,71,32,162,182,68,13,149,201,65,3,145,211,64,23,148,190,65,35,156,179,53,33,177,181,49,33,181,181,38,36,182,178,33,40,181,174,29,44,176,170,8,53,192,161,7,72,192,142,7,99,184,117,8,124,191,84,6,95,185,111,6,119,208,89,6,136,224,78,4,134,228,80,4,137,230,77]],"assets/kl/anim_dusman_haydut_zirhli_saldiri.webp":[222,212,1332,1416,387,[37,28,162,180,40,28,157,180,42,12,143,196,42,3,103,205,36,11,109,197,6,12,139,196,10,20,135,188,11,18,134,190,12,24,133,185,43,10,102,199,39,34,180,175,33,33,181,175,33,33,182,176,37,32,178,177,38,31,175,178,36,30,171,178,36,29,163,179,37,28,161,180]],"assets/kl/anim_dusman_kos_olum.webp":[392,204,2352,2353,514,[30,10,326,177,30,10,326,177,30,10,323,177,30,10,324,177,30,9,327,179,30,11,329,177,30,9,329,179,30,9,335,185,30,9,330,179,30,3,324,186,30,6,324,182,30,22,325,174,8,62,367,131,6,32,375,164,27,41,338,157,6,52,383,147,4,90,361,108,5,95,360,105,9,97,354,102,5,98,359,102]],"assets/kl/anim_dusman_kurt_olum.webp":[234,144,1404,1292,413,[4,2,227,142,4,2,228,142,3,4,228,140,0,4,229,140,2,3,218,136,10,2,188,137,9,0,179,142,5,0,172,133,7,0,166,136,17,0,155,144,25,6,143,136,26,16,156,125,27,14,181,127,37,5,189,133,33,2,199,132,28,0,206,128,0,22,234,105,0,25,233,106,2,27,229,105]],"assets/kl/anim_dusman_kuzgun_yuru.webp":[198,125,1188,991,368,[12,1,152,111,9,2,163,109,6,2,171,110,1,19,183,93,1,35,189,77,9,42,188,70,19,42,175,70,31,42,163,72,40,42,143,83,41,42,134,80,41,37,130,75,30,31,138,81,17,25,147,87,12,13,147,98,12,2,150,110,10,3,160,108,6,3,173,109,6,27,189,85,12,42,183,70,28,42,152,70,39,42,141,79,39,33,129,79,20,25,141,87]],"assets/kl/anim_dusman_olu_buyucu_saldiri.webp":[271,205,1626,1705,376,[15,26,160,176,14,26,163,176,12,5,169,197,10,3,180,199,10,3,172,199,11,9,173,193,16,12,155,190,17,29,136,172,14,30,159,172,5,33,263,169,3,33,258,169,7,33,202,169,11,32,199,170,12,30,185,172,9,27,177,175,7,6,178,196,9,4,170,198,13,4,166,198]],"assets/vurus_ates.webp":[220,147,1980,2222,147,[0,0,220,147,0,0,220,147,0,0,220,147,0,0,220,147,0,0,220,147,0,0,220,147,0,0,220,147,0,0,220,147,0,0,220,147,0,0,220,147]],"assets/vurus_buyu.webp":[220,196,1980,2222,196,[0,0,220,196,0,0,220,196,0,0,220,196,0,0,220,196,0,0,220,196,0,0,220,196,0,0,220,196,0,0,220,196,0,0,220,196,0,0,220,196]],"assets/vurus_buz.webp":[210,220,1890,1060,442,[0,0,210,220,0,0,210,220,0,0,210,220,0,0,210,220,0,0,210,220,0,0,210,220,0,0,210,220,0,0,210,220,0,0,210,220,0,0,210,220]],"assets/vurus_ok.webp":[220,172,1980,2222,172,[0,0,220,172,0,0,220,172,0,0,220,172,0,0,220,172,0,0,220,172,0,0,220,172,0,0,220,172,0,0,220,172,0,0,220,172,0,0,220,172]]};
 // KIRP-SON
 // N33-G: sayfa iner inmez saydam kenarları kırpılmış kareler sıkı paketlenip ekran kartına öyle yüklenir (dosya aynı,
 // yeniden sıkıştırma yok; kare boyu/yerleşim "trim" ile aynen korunur). Tuval yüklemeden hemen sonra boşaltılır; bellekte
@@ -11896,12 +11925,16 @@ function kahramanAcik(id) {
 // kare biçimli dar düğmeler (ok, duraklat) yuvarlak görseli kullanır. tint: basılı; pasif hâl gri görsel
 const DG = { gold: ["dg_ana", 190, 127], blue: ["dg_ana", 190, 127], stone: ["dg_ikincil", 195, 127], dark: ["dg_ikincil", 195, 127], red: ["dg_tehlike", 180, 119], pasif: ["dg_pasif", 195, 127] };
 // N104: düğme yazısı rolü — boy iç plaka yüksekliğinin yarısından biraz fazlası, kalın, koyu kontur + gölge (her zeminde okunur)
-function dugmeYazisi(t, plaka) {
+// kontur, plakanın renginin koyu tonu (her yüzde aynı siyah çerçeve yazıyı üstüne yapıştırılmış gösteriyordu)
+const DUGME_YAZI = "#fbe3a6";
+const DUGME_KONTUR = { blue: "#0a163e", red: "#3c0808", stone: "#111722", dark: "#111722", gold: "#3a2206" };
+function dugmeYazisi(t, plaka, renk) {
+  t.__konturRenk = DUGME_KONTUR[renk];
   let boy = Math.max(YAZI_TABAN, Math.round(plaka * 0.55));
   t.setFontSize(boy);
   t.setFontStyle("800");
-  t.setColor("#fff6de");
-  t.setStroke("#14100c", Math.max(4, Math.round(boy * 0.16)));
+  t.setColor(DUGME_YAZI);
+  t.setStroke("#14100c", Math.max(3, Math.round(boy * 0.08)));
   t.setShadow(0, 3, "#000000", 5, !0, !0);
   return boy;
 }
@@ -11921,7 +11954,7 @@ function F(e, t, s, a, i, r, n, o = "gold", l = {}) {
         return;
       }
       g.setTexture(buyuk ? k : k.replace("dg_", "dg_k_"));
-      if (!buyuk) (orta0 = g.height / 2), (ray = g.height - 6);
+      if (!buyuk) (orta0 = g.height / 2 - 3.5), (ray = g.height - 6);
       let sy = (i * (buyuk ? 1.06 : 1.04)) / ray,
         W = (a * (buyuk ? 1.06 : 1.02)) / sy,
         enAz = buyuk ? 520 : 140;
@@ -11945,7 +11978,7 @@ function F(e, t, s, a, i, r, n, o = "gold", l = {}) {
       if (mt) B.setY(((mt.descent - mt.ascent * 0.06) / 2 - 1) * B.scaleY);
     };
   d.add(B);
-  let BOY = dugmeYazisi(B, i * (buyuk ? 0.72 : 0.76));
+  let BOY = dugmeYazisi(B, i * (buyuk ? 0.72 : 0.76), o);
   if (E && B.text) ((iw = Math.min(i * 0.56, BOY * 1.15)), E.setScale(E.scaleX * (iw / Math.max(E.displayWidth, E.displayHeight))));
   let N = e.add.zone(0, 0, Math.max(a + 10, 120), Math.max(i + 14, 120)).setInteractive({ useHandCursor: !0 });
   (d.add(N),
@@ -11978,7 +12011,7 @@ function F(e, t, s, a, i, r, n, o = "gold", l = {}) {
     }),
     (d.setEnabled = (E2) => {
       if (E2 === u) return;
-      ((u = E2), v(!1), B.setAlpha(E2 ? 1 : 0.7));
+      ((u = E2), v(!1), B.setColor(E2 ? DUGME_YAZI : "#c6c8ce"), E && (E2 ? E.clearTint() : E.setTint(0x8c8c90)));
     }),
     d
   );
@@ -12212,12 +12245,13 @@ function $a(e, t, s, a, i, r) {
   let n = e.add.container(t, s),
     o = e.add.graphics();
   if (
-    (o.fillStyle(0, 0.45), o.fillRoundedRect(-a / 2 + 10, -i / 2 + 14, a, i, 18), n.add([o, us(e, a + 24, i + 24)]), r)
+    (n.add([o, us(e, a + 24, i + 24)]), r)
   ) {
     let l = e.add
-      .text(0, -i / 2 - 2, G(r), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: MENU.baslikAltin })
+      .text(0, -i / 2 - 2, G(r), { fontFamily: D, fontStyle: "700", fontSize: "44px", color: MENU.baslikAltin })
       .setOrigin(0.5)
       .setLetterSpacing(2.5)
+      .setStroke("#3a2206", 4) // kumaşa oturan koyu alt kenar
       .setShadow(0, 3, "#000000", 6, !1, !0);
     if (M("baslik_seridi")) {
       let d = e.add.image(0, -i / 2 - 10, "baslik_seridi"),
@@ -14371,7 +14405,7 @@ function magazaTeslim(k, islem) {
   let once = (k === "baslangic" && kay.baslangic) || (k === "reklamsiz" && kay.reklamsiz) || (k === "muhur" && Odeme.uygulama() && alim.some((q) => q.k === "muhur"));
   alim.push({ k, t: Date.now(), ...(islem ? { i: islem } : {}) });
   once || ((t.diamonds += d.elmas ?? 0), (t.treasure += d.hazine ?? 0));
-  if (k === "baslangic") kay.baslangic = !0;
+  if (k === "baslangic") ((kay.baslangic = !0), Gelir.teklifSatinAlindi(t, Date.now()));
   if (k === "reklamsiz") kay.reklamsiz = !0;
   if (k === "muhur") Odeme.uygulama() ? ((kay.muhurAbone = !0), once || (kay.muhurSon = gunTarih())) : ((kay.muhurBas = gunTarih()), (kay.muhurSon = gunTarih()));
   return (j(), !once);
@@ -14380,8 +14414,8 @@ function magazaTeslim(k, islem) {
 // DİKKAT: aşağıdakiler Google'ın DENEME reklam kimlikleri; yayından önce gerçek birimlerle değiştirilip deneme: !1 yapılacak
 var REKLAM_KIMLIK = {
   deneme: !0,
-  ios: { odullu: "ca-app-pub-3940256099942544/1712485313", gecis: "ca-app-pub-3940256099942544/4411468910" },
-  android: { odullu: "ca-app-pub-3940256099942544/5224354917", gecis: "ca-app-pub-3940256099942544/1033173712" },
+  ios: { odullu: "ca-app-pub-3940256099942544/1712485313" },
+  android: { odullu: "ca-app-pub-3940256099942544/5224354917" },
 };
 async function reklamBaslat() {
   let A = window.Capacitor?.isNativePlatform?.() && window.Capacitor.Plugins?.AdMob;
@@ -14401,27 +14435,24 @@ async function reklamBaslat() {
   }
   let id = REKLAM_KIMLIK[window.Capacitor.getPlatform()],
     secenek = (adId) => ({ adId, isTesting: REKLAM_KIMLIK.deneme, npa: !kisisel }),
-    goster = async (hazirla, ac, olaylar) => {
+    odullu = async () => {
       let tut = [],
         odul = !1;
       try {
-        await A[hazirla.ad](secenek(hazirla.id));
+        await A.prepareRewardVideoAd(secenek(id.odullu));
         await new Promise((coz, red) => {
           Promise.all([
-            olaylar.odul && A.addListener(olaylar.odul, () => (odul = !0)),
-            A.addListener(olaylar.kapandi, coz),
-            A.addListener(olaylar.acilamadi, red),
-          ]).then((l) => ((tut = l.filter(Boolean)), A[ac]().catch(red)), red);
+            A.addListener("onRewardedVideoAdReward", () => (odul = !0)),
+            A.addListener("onRewardedVideoAdDismissed", coz),
+            A.addListener("onRewardedVideoAdFailedToShow", red),
+          ]).then((l) => ((tut = l), A.showRewardVideoAd().catch(red)), red);
         });
       } finally {
         for (let l of tut) l.remove();
       }
       return odul;
     };
-  window.HanedanReklam = {
-    odullu: () => goster({ ad: "prepareRewardVideoAd", id: id.odullu }, "showRewardVideoAd", { odul: "onRewardedVideoAdReward", kapandi: "onRewardedVideoAdDismissed", acilamadi: "onRewardedVideoAdFailedToShow" }),
-    gecis: () => goster({ ad: "prepareInterstitial", id: id.gecis }, "showInterstitial", { kapandi: "interstitialAdDismissed", acilamadi: "interstitialAdFailedToShow" }).catch(() => {}),
-  };
+  window.HanedanReklam = { odullu };
 }
 // ---- Destek e-postası: gövdede yalnız sürüm/dil/platform/bölüm; kimlik bilgisi yok, oyuncu göndermeden görür ----
 var DESTEK_EPOSTA = "dynastysiege.support@gmail.com";
@@ -15959,7 +15990,8 @@ class _s extends Phaser.Scene {
     this.time.delayedCall(this.yeniAcildi ? 1800 : 300, () => this.vakaTomari());
     this.time.delayedCall(this.yeniAcildi ? 4200 : P().yeniVaka ? 3900 : 1200, () => this.rehberKontrol());
     puanSor(this);
-    if (e?.secimAc) this.time.delayedCall(350, () => this.stagePanel(ce.find((q) => q.id === e.secimAc)));
+    if (Gelir.teklifBekliyor(P(), Date.now())) this.time.delayedCall(150, () => this.zaferTeklifi(e?.secimAc));
+    else if (e?.secimAc) this.time.delayedCall(350, () => this.stagePanel(ce.find((q) => q.id === e.secimAc)));
     // N77: Vakayiname kendiliğinden açılmaz; yeni sayfa düğmesindeki mühürle gösterilir, açmak oyuncunundur
     this.time.delayedCall(this.yeniAcildi ? 4700 : 1600, () => this.katilimKontrol());
   }
@@ -16747,11 +16779,11 @@ class _s extends Phaser.Scene {
           .text(0, 1, (e.kizilay ? "☾" : String(e.id)), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: "#f1e3c2" })
           .setOrigin(0.5),
       );
+    else n.add(de(this.add.image(0, 0, "ikon_kilit"), "ikon_kilit", 0.8).setAlpha(0.85));
     if (e.kizilay && M("ikon_hilal_kizil") && (s || i)) {
       let z0 = n.list[n.list.length - 1];
       if (z0?.text === "☾") (n.add(wt(this.add.image(z0.x, z0.y, "ikon_hilal_kizil"), 52)), z0.setVisible(!1));
     }
-    else n.add(de(this.add.image(0, 0, "ikon_kilit"), "ikon_kilit", 0.8).setAlpha(0.85));
     // bölüm adı şeridi: her düğümde aynı kural; üst çubuğa çarpacak düğümlerde yıldızların altına
     let h = G(e.secimsiz ? m("secim.baslik") : m(e.nameKey)),
       H = 46,
@@ -16956,6 +16988,7 @@ class _s extends Phaser.Scene {
       let src = this.textures.get(k).getSourceImage(),
         b = this.add.tileSprite(-Ke, y, at + 40, h, k).setOrigin(0, oy).setDepth(48);
       b.setTileScale(h / src.height);
+      b.manzara = !0;
       return b;
     };
     let ust = bulut("dunya_bulut_on_1", -6, 0, 150),
@@ -16992,7 +17025,7 @@ class _s extends Phaser.Scene {
       e.add(r);
       if (Q("dunya_kus_suru") && this.textures.exists("dunya_kus_suru")) {
         let d = et.dunya_kus_suru,
-          k = this.add.sprite(0, 0, "dunya_kus_suru", 0).setScale(150 / d.frameHeight).setAlpha(0.9),
+          k = this.add.sprite(0, 0, "dunya_kus_suru", 0).setScale(150 / d.frameHeight).setAlpha(0.9).setTint(0x3a2e24), // mor hale leke gibi okunuyordu
           c = { f: 0 };
         (r.add(k), this.tweens.add({ targets: c, f: d.frames * 40, duration: 16000, onUpdate: () => k.active && k.setFrame(Math.floor(c.f) % d.frames) }));
         this.tweens.add({ targets: r, x: i + T + 300, y: a - 120, duration: 16000, onComplete: () => r.destroy() });
@@ -17134,8 +17167,8 @@ class _s extends Phaser.Scene {
         kap.once("destroy", () => tekrar.remove());
       }
     });
-    kap.add(F(this, -225, PH / 2 - 132, 420, 100, m("takvim.al"), () => al(!1), "stone"));
-    let katla = F(this, 225, PH / 2 - 132, 420, 100, m("takvim.katla"), () => al(!0), "gold", { icon: "ikon_oynat" });
+    kap.add(F(this, -225, PH / 2 - 132, 420, 100, m("takvim.al"), () => al(!1), "gold"));
+    let katla = F(this, 225, PH / 2 - 132, 420, 100, m(habercisiz() ? "reklam.alKat" : "takvim.katla", { n: 2 }), () => al(!0), "gold", { icon: habercisiz() ? null : "ikon_oynat" });
     kap.add(katla);
     
     let bg = Tt(this, 0.6, () => al(!1));
@@ -17252,7 +17285,7 @@ class _s extends Phaser.Scene {
         ]));
     else if (!r.z1 && y(1))
       // 1. zafer: yıldızlar ve sıradaki mühür
-      ((anahtar = "z1"), (sira = [{ kim: "aldric", metin: m("rh.z1.0"), hedef: () => this.ustPlaka?.[2] ?? null }, { kim: "aldric", metin: m("rh.sandik"), hedef: () => ({ x: T - Be - SUTUN_X, y: sutunY(0) + 10, w: 190, h: 250 }) }, ...vakaAdim, ...(y(2) ? [] : [{ kim: "aldric", metin: m("rh.z1.3"), hedef: dugum(2) }])]));
+      ((anahtar = "z1"), (sira = [{ kim: "aldric", metin: m("rh.z1.0"), hedef: () => this.ustPlaka?.[2] ?? null }, { kim: "aldric", metin: m(habercisiz() ? "rh.sandikH" : "rh.sandik"), hedef: () => ({ x: T - Be - SUTUN_X, y: sutunY(0) + 10, w: 190, h: 250 }) }, ...vakaAdim, ...(y(2) ? [] : [{ kim: "aldric", metin: m("rh.z1.3"), hedef: dugum(2) }])]));
     // 2. zafer: kahraman konseyi
     else if (!r.z2 && y(2)) ((anahtar = "z2"), (sira = [{ kim: "aldric", metin: m("rh.z2.1"), hedef: alt(0) }]));
     // 3. zafer: Taç Ağacı (artık harcanacak birkaç puan var)
@@ -17379,7 +17412,7 @@ class _s extends Phaser.Scene {
       d = [t.treasure ?? 0, t.diamonds ?? 0, bt()];
     (this.plakaYazi ?? []).forEach((x, i) => x?.scene && (x.setText(sayiYaz(d[i])), x._sig?.()));
   }
-  // Haberci sandığı: ödüllü reklam karşılığı elmas (REKLAM ayarları). Sınır yok; büyük sandık her 10.'da.
+  // Haberci sandığı: ödüllü reklam karşılığı elmas (REKLAM ayarları); büyük sandık her 10.'da. Günlük sınır yalnız beklemesiz açanda (sandikDoldu).
   drawSandik() {
     let acik = (P().bestStars?.[1] ?? 0) > 0,
       x = T - Be - SUTUN_X,
@@ -17403,34 +17436,32 @@ class _s extends Phaser.Scene {
       let fr = this.add.image(0, 0, "brf_madalyon_kule");
       (fr.setScale(126 / 0.72 / fr.width), fr.setY(-(0.538 - 0.5) * fr.displayHeight), acik || fr.setTint(8421504), c.add(fr));
     }
-    let ad = this.add.text(0, 92, G(m("sandik.adK")), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: acik ? "#bfe0ff" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
+    let ad = this.add.text(0, 92, G(m(habercisiz() ? "reklam.al" : "sandik.adK")), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: acik ? "#bfe0ff" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
       alt = this.add.text(0, 116, "", z(24, "#9fd0ff", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0),
       yaz = () => {
         let r = reklamKayit(),
           gn = r.gunSandik ?? 0;
-        alt.setText(!acik ? m("sandik.kilit") : gn < REKLAM.gunIlkCift ? m("sandik.cift", { n: REKLAM.gunIlkCift - gn }) : m("sandik.buyuk", { n: REKLAM.buyukSandikHer - ((r.sandikToplam ?? 0) % REKLAM.buyukSandikHer) }));
+        ad.setText(G(m(habercisiz() ? "reklam.al" : "sandik.adK")));
+        alt.setText(!acik ? m("sandik.kilit") : sandikDoldu() ? m("sandik.yarin") : gn < REKLAM.gunIlkCift ? m("sandik.cift", { n: REKLAM.gunIlkCift - gn }) : m("sandik.buyuk", { n: REKLAM.buyukSandikHer - ((r.sandikToplam ?? 0) % REKLAM.buyukSandikHer) }));
         sutunEtiket(ad, alt, 76, sutunSig());
       };
     (yaz(), c.add([ad.__plaka, ad, alt]));
+    this.sandikYaz = yaz;
     if (acik) this.tweens.add({ targets: c, scale: SUTUN_K * 1.04, duration: 1200, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
     let mesgul = !1,
       zn = this.add.zone(0, 30, 160, 200).setInteractive({ useHandCursor: !0 });
     (zn.on("pointerup", async () => {
       if (this.modal.length || this.drag?.moved || mesgul) return;
       if (!acik) return this.toast(m("sandik.kilit"));
+      if (sandikDoldu()) return this.toast(m("sandik.yarin"));
       (V("ui_tik"), (mesgul = !0));
       let ok = await reklamIzle(this, "sandik");
       mesgul = !1;
       if (!ok) return;
-      let r = reklamKayit(),
-        n = (r.sandikToplam = (r.sandikToplam ?? 0) + 1),
-        gn = (r.gunSandik = (r.gunSandik ?? 0) + 1),
-        buyuk = n % REKLAM.buyukSandikHer === 0,
-        rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)),
-        el = buyuk ? REKLAM.buyukSandik : gn > REKLAM.yorgunEsik ? rnd(REKLAM.yorgunMin, REKLAM.yorgunMax) : rnd(REKLAM.sandikMin, REKLAM.sandikMax);
-      if (!buyuk && gn <= REKLAM.gunIlkCift) el *= 2;
-      let t = P();
-      ((t.diamonds = (t.diamonds ?? 0) + el), j(), yaz());
+      let odul = sandikKazan();
+      if (!odul) return;
+      let { el, buyuk } = odul;
+      yaz();
       this.sandikOdul(el, buyuk);
     }),
       c.add(zn));
@@ -17712,7 +17743,7 @@ class _s extends Phaser.Scene {
     // Burada: takvim gibi openModal'dan geçmeyen pencereler de kapsanır.
     // üst çubuğun üstüne çıkan pencerede (çanta, mini oyun, kitap) sayaçlar da gizlenir: yarım sayı / yarım "Güç" görünmesin
     let ortuyor = this.modal.some((o) => o.ustSerbest || o.tamEkran || o.ustGizle),
-      gizle = this.children.list.filter((o) => o.depth >= 30 && o.depth < 100 && o.visible && o.alpha > 0.05 && !this.modal.includes(o) && (ortuyor || (o.getBounds && o.getBounds().bottom > 200)));
+      gizle = this.children.list.filter((o) => o.depth >= 30 && o.depth < 100 && !o.manzara && o.visible && o.alpha > 0.05 && !this.modal.includes(o) && (ortuyor || (o.getBounds && o.getBounds().bottom > 200)));
     this.gizliArayuz = [...(this.gizliArayuz ?? []).filter((o) => o.active), ...gizle];
     for (let o of gizle) o.setVisible(!1);
     let par = this.modal.slice(1).filter((o) => o.setScale && o.setPosition),
@@ -17809,7 +17840,7 @@ class _s extends Phaser.Scene {
         PH = 920,
         t = this.add.container(T / 2, w / 2 + 30);
       (t.add(pe(this, 0, 0, PW, PH, m("secim.baslik"))), t.add(this.add.zone(0, 0, PW, PH).setInteractive()));
-      t.add(this.add.text(0, -PH / 2 + 116, m("secim.soru"), { ...z(30, "#f2ead6", "800"), align: "center" }).setOrigin(0.5));
+      t.add(this.add.text(0, -PH / 2 + 146, m("secim.soru"), { ...z(30, "#f2ead6", "800"), align: "center" }).setOrigin(0.5));
       let KW = 300,
         KH = (KW * 768) / 576;
       sec.forEach((h, i) => {
@@ -17982,12 +18013,16 @@ class _s extends Phaser.Scene {
         let ms = this.add.text(TX, 0, yz, { ...z(39, tm ? "#f2d98a" : a < 3 ? "#b9b29e" : "#ffd27a", "800"), align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0);
         ((ms.meyS = !0), satir.push(ms));
       }
-      if (kinG) satir.push(this.add.text(TX, 0, "“" + m("kin." + KIN_DIRENC[kinG.enemy]) + "” · " + m(rakipMi(kinG.enemy) ? "rakip." + kinG.enemy : Te[kinG.enemy].nameKey), { ...z(39, "#ff9a7a", "800"), fontStyle: "italic 800", align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
+      if (kinG) satir.push(this.add.text(TX, 0, "“" + m("kin." + KIN_DIRENC[kinG.enemy]) + "” · " + m(rakipMi(kinG.enemy) ? "rakip." + kinG.enemy : Te[kinG.enemy].nameKey), { ...z(39, "#ff9a7a", "800"), fontStyle: "italic 800", padding: { left: 8, right: 8 }, align: "center", wordWrap: { width: SG, useAdvancedWrap: !0 } }).setOrigin(0.5, 0));
       // durum bloğu: yıldız tepsisi ile takviyeler arasındaki alanda, dikeyde ortalı; sığmazsa önce meydan, sonra ganimet odağı satırı düşer
       // satırlar dengeli bölünür: son satırda tek kelime yetim kalmaz
       for (let q of satir) {
         let n = q.getWrappedText().length;
         if (n < 2) continue;
+        if (q.text.startsWith("“") && q.text.includes("” · ")) {
+          q.setText(q.text.replace("” · ", "”\n"));
+          continue;
+        }
         // başlık ile içeriği ayrı satırlara bölünür ("Aldric / · Balta", "kule / türü kullan" gibi kopmalar olmaz)
         if (q.odS) {
           q.setText(q.text.replace(": ", ":\n"));
@@ -18054,6 +18089,7 @@ class _s extends Phaser.Scene {
               im = this.add.image(x, y, ik);
             (im.setScale(46 / Math.max(im.width, im.height)), (kilit || (!sec && !rz[md] && md !== "normal")) && im.setTint(kilit ? 3355443 : 10066329), mk.add(im));
             if (rz[md]) mk.add(muhur(this, x + 24, y + 22, 13));
+            if (kilit && M("ikon_kilit")) mk.add(wt(C(this, x + 22, y + 20, "ikon_kilit", 1), 30));
             // yalnız seçili zorluğun adı yazılır (üç ad yan yana sığmıyordu); simgeler ayırt edici
             if (sec) {
               // seçili zorluğun adı madalyonların altında koyu bir levhada (haritanın üstünde boşta yüzmesin)
@@ -18219,7 +18255,11 @@ class _s extends Phaser.Scene {
               d.add(this.add.text(g, py + 64, m("kat.kilitKisa", { n: kahramanKatilim(u) }), { ...z(26, "#c9b98f", "800"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5, 0));
             } else if (!e.gunluk && bolumTehdit(e)?.hero === u)
               // bu bölüme önerilen kahraman: portrenin altında kısa altın etiket (ayrı bir satır düğmeye çarpıyordu)
-              d.add(this.add.text(g, py + 64, m("brf.oneri"), { ...z(26, _ ? "#9fe39a" : "#f4dc90", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5, 0).setLetterSpacing(1));
+            {
+              let ot = this.add.text(g, py + 76, m("brf.oneri"), { ...z(26, _ ? "#9fe39a" : "#f4dc90", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5).setLetterSpacing(1);
+              if (M("z_fiyat_plakasi")) d.add(this.add.nineslice(g, ot.y, "z_fiyat_plakasi", void 0, (ot.width + 52) / 0.75, 90, 40, 40, 28, 28).setScale(0.75));
+              d.add(ot);
+            }
             let v = this.add.zone(g, py, 140, 140).setInteractive({ useHandCursor: !0 });
             (v.on("pointerup", () => {
               if (kil) return (V("ui_tik"), this.toast(m("kat.kilit", { n: kahramanKatilim(u) })));
@@ -18230,7 +18270,7 @@ class _s extends Phaser.Scene {
           }));
         // seçili kahraman: adı ve komutan etkisi sütunda ortalı iki satır
         let hh = he[P().hero],
-          ay = KY + 180;
+          ay = KY + 202;
         d.add(sigdir(this.add.text(RC, ay, m(hh.nameKey), { ...rolStil("baslik_altin") }).setOrigin(0.5, 0).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0), RW));
         // N71: tek satır rol; uzun açıklama dokununca açılan bilgi balonunda
         let rl = sigdir(this.add.text(RC, ay + 44, m(hh.passiveKey + "K"), z(29, KREM, "700")).setOrigin(0.5, 0), RW - 20);
@@ -18245,7 +18285,7 @@ class _s extends Phaser.Scene {
           (b.add(ort), b.add(balon(this, RW - 30, BH)), b.add(yz), d.add(b));
           (V("ui_tik"), ort.on("pointerup", () => b.destroy()), b.setAlpha(0), this.tweens.add({ targets: b, alpha: 1, duration: 160 }));
         };
-        let rz2 = this.add.zone(RC, ay + 36, RW, 118).setInteractive({ useHandCursor: !0 });
+        let rz2 = this.add.zone(RC, ay + 36, RW, 100).setInteractive({ useHandCursor: !0 });
         (rz2.on("pointerup", acBalon), d.add(rz2));
       };
       // altın toz zerreleri
@@ -18281,7 +18321,7 @@ class _s extends Phaser.Scene {
               if (M(ikon)) tkC.add(wt(C(this, x, y - KH * 0.1, ikon, 1), 98).setAlpha(soluk ? 0.35 : 1));
               // bedel kartın alt plakasında, okuma boyunda
               let by = y + KH * 0.235,
-                yz = sigdir(this.add.text(x, by, bedel, { ...z(OKUMA_PX, "#fff8e0", "900"), fontSize: OKUMA_PX + "px", stroke: "#2a1503", strokeThickness: 8 }).setOrigin(0.5), KW * (bedelIk ? 0.56 : 0.82));
+                yz = sigdir(this.add.text(x, by, bedel, { ...z(OKUMA_PX, "#fff8e0", "900"), fontSize: OKUMA_PX + "px", stroke: "#2a1503", strokeThickness: 8 }).setOrigin(0.5), KW * (bedelIk ? 0.56 : habercisiz() && i === 3 ? 0.68 : 0.82)); // haberci plakası: "Ödülü Al" yuvanın içinde
               if (bedelIk && M(bedelIk)) (yz.setX(x + 18), tkC.add(wt(C(this, yz.x - yz.displayWidth / 2 - 20, by, bedelIk, 1), 36))); // 34 px'te hazine yığını okunmuyordu
               tkC.add(yz);
               // ad ve etki kartın altında ortalı iki satır
@@ -18308,7 +18348,7 @@ class _s extends Phaser.Scene {
               });
           });
           // haberci (ödüllü reklam): dördüncü kart; bir takviyeyi bedava yapar
-          kart(3, tkBedava, "haberci_mektup", !1, m("tk.haberci"), m("tk.haberci.k"), tkBedava ? null : "ikon_oynat", tkBedava ? m("tk.hediyeHazir") : m("tk.izleKisa"), "#ffe6a0", async () => {
+          kart(3, tkBedava, "haberci_mektup", !1, m("tk.haberci"), m("tk.haberci.k"), tkBedava || habercisiz() ? null : "ikon_oynat", tkBedava ? m("tk.hediyeHazir") : m(habercisiz() ? "reklam.alKisa" : "tk.izleKisa"), "#ffe6a0", async () => {
             if (tkBedava) return this.toast(m("tk.bedavaHazir"));
             V("ui_tik");
             if (await reklamIzle(this, "takviye")) ((tkBedava = !0), tkSec.length || this.toast(m("tk.bedavaSec")), tkCiz());
@@ -18417,7 +18457,7 @@ class _s extends Phaser.Scene {
             (lg.fillStyle(0x05070d, 0.85), lg.fillRoundedRect(lt.x - lt.width - 8, lt.y - lt.height - 1, lt.width + 16, lt.height + 2, 8), lg.lineStyle(1.5, KALITE_RENK[g.q], 0.9), lg.strokeRoundedRect(lt.x - lt.width - 8, lt.y - lt.height - 1, lt.width + 16, lt.height + 2, 8), c.add([lg, lt]));
           }
           if (g.kilit && M("ikon_kilit")) c.add(wt(C(this, -S / 2 + 18, -S / 2 + 18, "ikon_kilit", 1), 26));
-          if (g.yeni) c.add(bildirimMuhru(this, S / 2 - 10, -S / 2 + 10, 14));
+          if (g.yeni) c.add(bildirimMuhru(this, S / 2 - 16, -S / 2 + 16, 17, "!"));
           let sh = ganimetSahibi(g.id);
           if (sh && !tik) c.add(Ae(this, -S / 2 + 20, S / 2 - 20, 15, "kahraman_" + sh + "_portre", he[sh].color));
           let zn = this.add.zone(0, 0, S, S).setInteractive({ useHandCursor: !0 });
@@ -18436,7 +18476,7 @@ class _s extends Phaser.Scene {
           // --- sol: kahraman seçimi, yuvalar, toplam etki ---
           vt.forEach((u, i) => {
             let acik = kahramanAcik(u),
-              x = LX + (i - 1.5) * 112,
+              x = LX + (i - 1.5) * 128,
               y = UST + 30,
               p = Ae(this, x, y, u === hero ? 44 : 38, "kahraman_" + u + "_portre", u === hero ? 15255674 : 5260872);
             if (u !== hero) p.setAlpha(acik ? 0.7 : 0.3);
@@ -18662,7 +18702,7 @@ class _s extends Phaser.Scene {
             {
               let y = heroYildiz(s);
               for (let q = 0; q < 5; q++) {
-                let st = C(this, (q - 2) * 40, ay0 + ah + 30, q < y ? "ikon_yildiz" : "ikon_yildiz_bos", 1);
+                let st = C(this, (q - 2) * 40, ay0 + ah + 38, q < y ? "ikon_yildiz" : "ikon_yildiz_bos", 1);
                 (wt(st, 40), q >= y && st.setAlpha(0.6), k.add(st));
               }
               let pk = agacPuan(s);
@@ -18719,7 +18759,7 @@ class _s extends Phaser.Scene {
           gecti = k < ui,
           g = this.add.graphics();
         if (ben) e.add(this.add.nineslice(RX + 300, y, "z_fiyat_plakasi", void 0, 684 / 0.6, 66 / 0.6, 40, 40, 28, 28).setScale(0.6));
-        else e.add(this.add.image(RX + 300, y + 30, "ayrac").setDisplaySize(600, 20).setAlpha(0.55));
+        else if (k !== ui - 1) e.add(this.add.image(RX + 300, y + 30, "ayrac").setDisplaySize(600, 20).setAlpha(0.55));
         e.add(g);
         if (gecti || ben) e.add(muhur(this, RX + 28, y, 17));
         else e.add(M("muhur_bos") ? wt(this.add.image(RX + 28, y, "muhur_bos"), 36) : this.add.circle(RX + 28, y, 15).setStrokeStyle(2, 9074280, 0.8));
@@ -18772,7 +18812,7 @@ class _s extends Phaser.Scene {
             ((sv.treasure -= EG), (sv.heroXp[h] = (sv.heroXp[h] ?? 0) + 50), j(), odulSesi(this));
             let lv1 = Ne(sv.heroXp[h]);
             (this.toast(m("egit.oldu", { n: 50 }) + (lv1 > lv0 ? "  ·  " + m("hero.level", { n: lv1 }) + "  ·  " + m("gel.puanGeldi") : "")), this.plakaYenile(), ciz());
-          }, "stone", { icon: "ikon_hazine_kucuk", size: 26 }));
+          }, "stone", { icon: "ikon_hazine", size: 26 }));
           // yıldız yükseltme
           if (y < 5) {
             let bd = YILDIZ_BEDEL[y];
@@ -18889,8 +18929,9 @@ class _s extends Phaser.Scene {
       n = gor.length,
       sut = Math.min(n, 8),
       sat = Math.ceil(n / 8),
-      PW = Math.max(760, sut * 176 + 170),
-      PH = sat * 246 + 172,
+      AD = Math.min(224, Math.floor((T - 200) / sut)),
+      PW = Math.max(760, sut * AD + 170),
+      PH = sat * 292 + 172,
       arka = (this.modal ?? []).filter((o) => o?.scene && o.visible),
       kap = this.add.container(T / 2, w / 2 + 10).setDepth(200),
       bg = Tt(this, 0.5, () => kap.destroy());
@@ -18901,8 +18942,8 @@ class _s extends Phaser.Scene {
     gor.forEach((q, k) => {
       let r = Math.floor(k / 8),
         say = Math.min(8, n - r * 8),
-        x = (k % 8 - (say - 1) / 2) * 176,
-        y = -PH / 2 + 222 + r * 246,
+        x = (k % 8 - (say - 1) / 2) * AD,
+        y = -PH / 2 + 222 + r * 292,
         KWr = 152,
         KHr = KWr * (4 / 3);
       if (M("z_odul_karti")) {
@@ -18910,9 +18951,10 @@ class _s extends Phaser.Scene {
         (ki.setScale(KWr / ki.width), (KHr = ki.displayHeight), kap.add(ki));
       }
       kap.add(wt(C(this, x, y + (0.398 - 0.5) * KHr, runGorsel(q.t, q.s), 1), 96));
-      kap.add(this.add.text(x, y + 0.335 * KHr, String(q.s), { ...z(28, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5));
+      kap.add(this.add.text(x, y + 0.335 * KHr, m("gan.seviye", { n: q.s }), { ...z(28, "#ffe6a0", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5));
       kap.add(sigdir(this.add.text(x, y + KHr / 2 + 22, m("run." + q.t), z(30, "#f4dc90", "900")).setOrigin(0.5), 168));
-      let zn = this.add.zone(x, y + 18, 168, KHr + 40).setInteractive({ useHandCursor: !0 });
+      kap.add(sigdir(this.add.text(x, y + KHr / 2 + 68, m("run." + q.t + ".d", { p: (+(RUN_ETKI[q.t] * q.s).toFixed(1)).toLocaleString(Ue()) }), z(26, "#e9e1cc", "800")).setOrigin(0.5), AD - 12));
+      let zn = this.add.zone(x, y + 40, 168, KHr + 84).setInteractive({ useHandCursor: !0 });
       (zn.on("pointerup", () => {
         let r0 = P().runler.splice(q.i, 1)[0];
         (odulSesi(this), kap.destroy(), cb(r0));
@@ -18991,7 +19033,10 @@ class _s extends Phaser.Scene {
             } else {
               if (M("emanet_yuva_kilitli")) ic.add(wt(C(this, x, y, "emanet_yuva_kilitli", 1), 112).setAlpha(0.85));
               let yz = i === 1 ? m("emanet.yuva2") : m("emanet.yuva3Ac", { n: YUVA3_BEDEL });
-              ic.add(sigdir(this.add.text(x, y + 72, yz, { ...z(28, i === 2 ? "#9fd0ff" : "#b9b29e", "800"), align: "center", wordWrap: { width: 170, useAdvancedWrap: !0 }, lineSpacing: -2 }).setOrigin(0.5, 0), 190));
+              let yt = i === 2 ? this.add.text(x + 24, y + 80, YUVA3_BEDEL.toLocaleString(Ue()), { ...z(32, "#cfe8ff", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5, 0) : sigdir(this.add.text(x, y + 72, yz, { ...z(28, i === 2 ? "#9fd0ff" : "#b9b29e", "800"), align: "center", wordWrap: { width: 170, useAdvancedWrap: !0 }, lineSpacing: -2 }).setOrigin(0.5, 0), 190);
+              if (i === 2 && M("z_fiyat_plakasi")) ic.add(this.add.nineslice(x, yt.y + yt.displayHeight / 2, "z_fiyat_plakasi", void 0, yt.width + 128, 76, 40, 40, 28, 28));
+              ic.add(yt);
+              if (i === 2) ic.add(wt(C(this, x - yt.width / 2 - 6, yt.y + yt.displayHeight / 2, "ikon_elmas", 1), 40));
               if (i === 2) {
                 let zn = this.add.zone(x, y + 20, 160, 190).setInteractive({ useHandCursor: !0 });
                 (zn.on("pointerup", () => {
@@ -19259,7 +19304,8 @@ class _s extends Phaser.Scene {
         ["ayricalik", m("mg.sekAyricalik")],
       ];
       sek.forEach(([k, ad], i) => {
-        let b = F(this, RX + RW / 2 - 170 + i * 340, -PH / 2 + 112, 320, 76, ad, () => k !== sekme && (V("ui_tik"), this.closeModal(), this.magaza(k)), k === sekme ? "blue" : "stone", { size: 28 });
+        let b = F(this, RX + RW / 2 - 170 + i * 340, -PH / 2 + 112, 320, 76, ad, () => k !== sekme && (V("ui_tik"), this.closeModal(), this.magaza(k)), k === sekme ? "gold" : "stone", { size: 28 });
+        b.setAlpha(k === sekme ? 1 : 0.62).setScale(k === sekme ? 1.04 : 0.96);
         e.add(b);
       });
       let fiyat = (k) => Odeme.fiyat(k) ?? MAGAZA[k].fiyat[Ue() === "tr" ? "tr" : "en"];
@@ -19267,7 +19313,7 @@ class _s extends Phaser.Scene {
         // başlangıç paketi afişi (bir kez)
         let AY = -PH / 2 + 262,
           AH = 210;
-        if (!kay.baslangic) {
+        if (Gelir.baslangicSatista(P(), Date.now())) {
           if (this.textures.exists("baslangic_paketi_afisi")) {
             let af = this.add.image(RX + RW / 2, AY, "baslangic_paketi_afisi");
             af.setScale(RW / af.width).setCrop(0, af.height * 0.18, af.width, (AH / (RW / af.width)));
@@ -19288,12 +19334,12 @@ class _s extends Phaser.Scene {
           if (bas.width > yW) bas.setScale(yW / bas.width);
           ac.setY(bas.y + bas.displayHeight + 6);
           // "tek seferlik teklif" fiyat dugmesinin altinda: aciklama sutununa sigmiyor, cerceveden tasiyordu
-          let bk = sigdir(this.add.text(BX, AY + 34, m("mg.birKez"), { ...z(25, "#ffb08f", "800"), stroke: "#0a0e1c", strokeThickness: 5 }).setOrigin(0.5, 0), 250);
+          let bk = sigdir(this.add.text(BX, AY + 34, P().teklif ? m("teklif.kalan", { n: Math.ceil(Gelir.teklifKalan(P(), Date.now()) / 3600e3) }) : m("mg.birKez"), { ...z(25, "#ffb08f", "800"), stroke: "#0a0e1c", strokeThickness: 5 }).setOrigin(0.5, 0), 250);
           for (let f = 29; f > 22 && ac.y + ac.height > AY + AH / 2 - 8; f--) ac.setFontSize(f);
           e.add([bas, ac, bk]);
           e.add(F(this, BX, AY - 16, 240, 84, fiyat("baslangic"), () => this.satinAl("baslangic", BX, AY - 16, e), "gold", { size: 30 }));
         } else {
-          e.add(this.add.text(RX + RW / 2, AY, m("mg.baslangicAlindi"), { ...z(26, "#f2d98a", "800"), align: "center" }).setOrigin(0.5));
+          e.add(this.add.text(RX + RW / 2, AY, m(kay.baslangic ? "mg.baslangicAlindi" : "teklif.doldu"), { ...z(26, "#f2d98a", "800"), align: "center" }).setOrigin(0.5));
         }
         // dört elmas paketi
         let KW = 218,
@@ -19373,6 +19419,42 @@ class _s extends Phaser.Scene {
       return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
     });
   }
+  // N142: ilk boss zaferinin ardından bir kez açılan süreli Başlangıç Paketi teklifi
+  zaferTeklifi(sonraki) {
+    if (!this.scene.isActive() || !Gelir.teklifBekliyor(P(), Date.now())) return;
+    let AG = ["baslangic_paketi_afisi"].filter((k) => zt[k]);
+    if (AG.some((k) => !this.textures.exists(k))) return void sayfaIste(this, AG, () => this.zaferTeklifi(sonraki));
+    this.agirYeni = AG;
+    this.openModal(() => {
+      let PW = 1100,
+        PH = 760,
+        e = this.add.container(T / 2, w / 2 + 14),
+        saat = Math.ceil(Gelir.teklifKalan(P(), Date.now()) / 3600e3),
+        yazi = (y, s, stil) => {
+          let t = this.add.text(0, y, s, { align: "center", wordWrap: { width: PW - 160, useAdvancedWrap: !0 }, ...stil }).setOrigin(0.5);
+          return (e.add(t), t);
+        };
+      (e.add(pe(this, 0, 0, PW, PH, m("teklif.baslik"))), e.add(this.add.zone(0, 0, PW, PH).setInteractive()));
+      if (this.textures.exists("baslangic_paketi_afisi")) {
+        let af = this.add.image(0, -130, "baslangic_paketi_afisi");
+        // afişin sağ yarısı yazı için boş bırakılmış: burada yalnız sandıklı sol bölümü ortalanır
+        (af.setScale(250 / af.height).setCrop(0, 0, af.width * 0.52, af.height), af.setX(af.displayWidth * 0.24), e.add(af));
+      }
+      yazi(50, m("teklif.soz"), z(30, "#e9e1cc", "700"));
+      yazi(146, m("mg.baslangic") + "\n" + m("mg.baslangicIc").replace("\n", " "), { ...z(34, "#ffe6a0", "800"), stroke: "#1a1206", strokeThickness: 5 });
+      yazi(222, m("teklif.sure", { n: saat }), z(28, "#ffb08f", "800"));
+      let fiyat = Odeme.fiyat("baslangic") ?? MAGAZA.baslangic.fiyat[Ue() === "tr" ? "tr" : "en"];
+      e.add(F(this, -180, 300, 320, 92, fiyat, () => this.satinAl("baslangic", -180, 300, e), "gold", { size: 32 }));
+      e.add(F(this, 180, 300, 300, 92, m("teklif.sonra"), () => (V("ui_tik"), this.closeModal()), "stone", { size: 30 }));
+      // pencere kapanınca (satın alınmadıysa) sıradaki bölümün brifingi açılır
+      sonraki &&
+        e.once("destroy", () => {
+          this.time.delayedCall(200, () => this.scene.isActive() && !this.modal.length && !P().magaza?.baslangic && this.stagePanel(ce.find((q) => q.id === sonraki)));
+        });
+      return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
+    });
+    ((P().teklif.gosterildi = !0), j());
+  }
   satinAl(k, x, y, kap) {
     let d = MAGAZA[k],
       ver = (teslimli) => {
@@ -19384,6 +19466,7 @@ class _s extends Phaser.Scene {
           sek = k === "reklamsiz" || k === "muhur" ? "ayricalik" : "hazine";
         // mağaza görselleri bırakılmadan kapanır; ödül plakaya uçtuktan sonra aynı sekme yeniden açılır
         (odulSesi(this), (this.agirAcik = null), this.closeModal());
+        k === "reklamsiz" && this.sandikC?.scene && this.sandikYaz?.();
         d.elmas && this.sandikOdul(d.elmas, !1, { x: wx, y: wy });
         d.hazine && this.time.delayedCall(500, () => this.sandikOdul(d.hazine, !1, { x: wx, y: wy + 60, hazine: !0 }));
         this.time.delayedCall(1700, () => this.magaza(sek));
@@ -19430,7 +19513,7 @@ class _s extends Phaser.Scene {
     this.etkSekme = sekme;
     this.openModal(() => {
       let PW = 1740,
-        PH = 840,
+        PH = 900,
         t = this.add.container(T / 2, w / 2 + 30),
         pan = pe(this, 0, 0, PW, PH, m("etk.baslik"));
       (t.add(pan), t.add(this.add.zone(0, 0, PW, PH).setInteractive()));
@@ -19443,10 +19526,10 @@ class _s extends Phaser.Scene {
       });
       t.add(this.add.text(0, -PH / 2 + 206, m(sekme === "sefer" ? "etk.alt.sefer" : "etk.alt"), { ...z(30, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5));
       let KW = 520, // çerçeve kalınlığı kadar geniş: yazı küçülmeden içinde kalır
-        KH = 512,
+        KH = 580,
         kartCiz = (i, o) => {
           let x = (i - 1) * (KW + 18),
-            c = this.add.container(x, 83);
+            c = this.add.container(x, 86);
           t.add(c);
           if (M("panel_kucuk")) {
             let cer = us(this, KW, KH);
@@ -19456,14 +19539,14 @@ class _s extends Phaser.Scene {
             (g.fillStyle(0, 0.45), g.fillRoundedRect(-KW / 2, -KH / 2, KW, KH, 26), g.lineStyle(3, o.hazir ? 14200904 : 6052956, 1), g.strokeRoundedRect(-KW / 2, -KH / 2, KW, KH, 26), c.add(g));
           }
           o.ust(c);
-          c.add(sigdir(this.add.text(0, -KH / 2 + 204, G(o.ad), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: o.acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2), KW - 124));
+          c.add(sigdir(this.add.text(0, -KH / 2 + 214, G(o.ad), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: o.acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2), KW - 124));
           // açıklama satır satır: her satır tek satır kalır, sığmazsa küçülür (satır kayması yok)
-          [].concat(o.d).forEach((sat, k) => c.add(sigdir(this.add.text(0, -KH / 2 + 258 + k * 42, sat, z(30, k ? "#ffcf7a" : "#e9e1cc", "800")).setOrigin(0.5), KW - 104)));
+          [].concat(o.d).forEach((sat, k) => c.add(sigdir(this.add.text(0, -KH / 2 + 268 + k * 42, sat, z(30, k ? "#ffcf7a" : "#e9e1cc", "800")).setOrigin(0.5), KW - 104)));
           if (o.odul) {
             // "40 hazine · 50 elmas": iki ayrı ödül iki satır, her satırın kendi simgesi (tek elmas simgesi hazineyi de elmas gibi gösteriyordu)
             let sat = o.odul.split(" \u00b7 ");
             sat.forEach((yazi, q) => {
-              let oy = sat.length > 1 ? KH / 2 - 160 + q * 46 : KH / 2 - 130,
+              let oy = sat.length > 1 ? KH / 2 - 218 + q * 44 : KH / 2 - 196,
                 ik = sat.length > 1 && q === 0 ? "ikon_hazine" : o.odulIk,
                 oyz = this.add.text(0, oy, yazi, z(30, "#ffd27a", "900")).setOrigin(0, 0.5),
                 ow = (M(ik) ? 54 : 0) + oyz.width;
@@ -19472,7 +19555,7 @@ class _s extends Phaser.Scene {
               c.add(oyz);
             });
           }
-          c.add(F(this, 0, KH / 2 - 50, 320, 84, o.dugme, () => (o.hazir ? (V("ui_tik"), o.git()) : this.toast(o.neden)), o.hazir ? "gold" : "stone", { size: 30 }));
+          c.add(F(this, 0, KH / 2 - 96, 320, 84, o.dugme, () => (o.hazir ? (V("ui_tik"), o.git()) : this.toast(o.neden)), o.hazir ? "gold" : "stone", { size: 30 }));
         };
       if (sekme === "sefer") {
         let rozetUst = (ad, acik, bitti) => (c) => {
@@ -19563,6 +19646,14 @@ class _s extends Phaser.Scene {
     });
   }
   // mini oyun çerçevesi: arka plan resmi, başlık, kapatma; oyun alanı kabın içinde
+  // yönerge ve sayaç resmin üstünde çıplak durmaz: fiyat plakasıyla aynı boyalı plaka, yazı değiştikçe boylanır
+  miniPlaka(t, yazi) {
+    if (!M("z_fiyat_plakasi")) return () => {};
+    let pl = this.add.nineslice(yazi.x, yazi.y, "z_fiyat_plakasi", void 0, 300, 120, 40, 40, 28, 28).setScale(0.75),
+      kur = () => yazi.text && pl.setSize((yazi.width + 110) / 0.75, (yazi.height + 34) / 0.75);
+    (t.addAt(pl, t.getIndex(yazi)), kur());
+    return kur;
+  }
   miniCerceve(k, arka) {
     let PW = 1700,
       PH = 860,
@@ -19622,18 +19713,20 @@ class _s extends Phaser.Scene {
       let cek = M("mini_ors_cekic") ? wt(C(this, 140, -40, "mini_ors_cekic", 1).setOrigin(0.5), 260) : this.add.rectangle(140, -40, 60, 200, 7039851);
       t.add(cek);
       let BW = 900,
-        BY = -250,
+        BY = -200,
         bar = this.add.graphics(),
-        ipucu = this.add.text(0, BY - 98, m("etk.ors.ipucu"), { ...z(32, "#f2e6c8", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5),
+        ipucu = this.add.text(0, BY - 122, m("etk.ors.ipucu"), { ...z(32, "#f2e6c8", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5),
         say = this.add.text(0, PH / 2 - 98, "", { ...z(34, "#ffd27a", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5);
       t.add([bar, ipucu, say]);
+      this.miniPlaka(t, ipucu);
+      let sayPlaka = () => {};
       let vurus = 0,
         puan = 0,
         bolge = 140,
         hiz = 1.1,
         f = 0,
         kilit = !1,
-        isaret = M("ors_isaret") ? this.add.image(0, BY - 8, "ors_isaret").setScale(120 / this.textures.get("ors_isaret").getSourceImage().height) : this.add.rectangle(0, BY, 14, 70, 16777215).setStrokeStyle(3, 0),
+        isaret = M("ors_isaret") ? this.add.image(0, BY - 8, "ors_isaret").setScale(150 / this.textures.get("ors_isaret").getSourceImage().height) : this.add.rectangle(0, BY, 14, 70, 16777215).setStrokeStyle(3, 0),
         cubuk = M("ors_cubugu") ? this.add.image(0, BY, "ors_cubugu") : null;
       // görselde kızgın bölge çubuğun ortadaki yaklaşık %32'si: vuruş bölgesiyle eşleşsin diye genişliği bölgeye bağlanır
       if (cubuk) {
@@ -19656,7 +19749,9 @@ class _s extends Phaser.Scene {
         }
         else (bar.clear(), bar.fillStyle(0, 0.7), bar.fillRoundedRect(-BW / 2, BY - 24, BW, 48, 24), bar.fillStyle(12088115, 0.9), bar.fillRoundedRect(-bolge, BY - 24, bolge * 2, 48, 12), bar.fillStyle(15255674, 1), bar.fillRoundedRect(-bolge / 2, BY - 24, bolge, 48, 10), bar.lineStyle(3, 14200904, 1), bar.strokeRoundedRect(-BW / 2, BY - 24, BW, 48, 24));
         say.setText(m("etk.ors.say", { v: vurus, p: puan }));
+        sayPlaka();
       };
+      ((sayPlaka = this.miniPlaka(t, say)), sayPlaka());
       ciz();
       let tik = (_, dt) => {
         if (kilit) return;
@@ -19700,9 +19795,12 @@ class _s extends Phaser.Scene {
         puan = 0,
         bitti = !1,
         ust = this.add.text(0, -PH / 2 + 120, "", { ...z(36, "#ffd27a", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5);
-      t.add(ust);
-      let yaz = () => ust.setText(m("etk.okcu.say", { s: Math.ceil(sure), p: puan }));
+      let ipucu = this.add.text(0, PH / 2 - 98, m("etk.okcu.ipucu"), { ...z(32, "#f2e6c8", "900") }).setOrigin(0.5);
+      t.add([ust, ipucu]);
+      let ustPlaka = () => {},
+        yaz = () => (ust.setText(m("etk.okcu.say", { s: Math.ceil(sure), p: puan })), ustPlaka());
       yaz();
+      ((ustPlaka = this.miniPlaka(t, ust)), this.miniPlaka(t, ipucu));
       let vur = (o, n) => {
         if (bitti || !o.active) return;
         ((puan += n), yaz(), V("ui_tik", { volume: 0.5 }));
@@ -19722,7 +19820,8 @@ class _s extends Phaser.Scene {
           y = 0;
         for (let dn = 0; dn < 12; dn++) {
           x = (Math.random() - 0.5) * (PW - 360);
-          y = -PH / 2 + 260 + Math.random() * (PH - 420);
+          y = -20 + Math.random() * 250; // ayaklı hedef çimende durur (gökyüzünde asılı kalmaz)
+          if (x < -PW / 2 + 440 && y > 30) continue; // sol alttaki sandık ve sadak yığınının üstüne konmaz
           if (canliH.every((q) => Math.hypot(q.x - x, q.y - y) > 140)) break;
         }
         let o = M("mini_okcu_hedef") ? wt(C(this, x, y, "mini_okcu_hedef", 1).setOrigin(0.5), 150) : this.add.circle(x, y, 60, 12088115);
@@ -19766,9 +19865,12 @@ class _s extends Phaser.Scene {
         acik = [],
         kilit = !1,
         ust = this.add.text(0, -PH / 2 + 120, "", { ...z(36, "#ffd27a", "900"), stroke: "#05070d", strokeThickness: 5 }).setOrigin(0.5);
-      t.add(ust);
-      let yaz = () => ust.setText(m("etk.mahzen.say", { h: hak, b: bulunan, t: dizi.length / 2 }));
+      let ipucu = this.add.text(0, PH / 2 - 92, m("etk.mahzen.ipucu"), { ...z(32, "#f2e6c8", "900") }).setOrigin(0.5);
+      t.add([ust, ipucu]);
+      let ustPlaka = () => {},
+        yaz = () => (ust.setText(m("etk.mahzen.say", { h: hak, b: bulunan, t: dizi.length / 2 })), ustPlaka());
       yaz();
+      ((ustPlaka = this.miniPlaka(t, ust)), this.miniPlaka(t, ipucu));
       let CW = 170,
         CH = 230,
         kol = 6,
@@ -19809,16 +19911,16 @@ class _s extends Phaser.Scene {
   settings() {
     this.openModal(() => {
       let e = this.add.container(T / 2, w / 2);
-      (e.add(pe(this, 0, 0, 760, 860, m("settings.title"))),
-        e.add(this.add.zone(0, 0, 760, 860).setInteractive()));
-      let a = sesAnahtari(this, -148, -262, "music"),
-        i = sesAnahtari(this, 148, -262, "sfx");
+      (e.add(pe(this, 0, 0, 880, 1000, m("settings.title"))),
+        e.add(this.add.zone(0, 0, 880, 1000).setInteractive()));
+      let a = sesAnahtari(this, -170, -332, "music"),
+        i = sesAnahtari(this, 170, -332, "sfx");
       (e.add([a, i]),
         e.add(
           F(
             this,
             0,
-            -124,
+            -164,
             480,
             100,
             m("hud.language"),
@@ -19833,7 +19935,7 @@ class _s extends Phaser.Scene {
         s = F(
           this,
           0,
-          -14,
+          216,
           480,
           100,
           m("settings.reset"),
@@ -19849,10 +19951,10 @@ class _s extends Phaser.Scene {
         );
       return (
         e.add(s),
-        e.add(F(this, 0, 96, 480, 100, m("destek.dugme"), () => destekAc(), "blue", { size: 28 })),
-        e.add(sigdir(this.add.text(0, 172, DESTEK_EPOSTA, z(27, "#e9d9ae", "700")).setOrigin(0.5), 540)),
-        e.add(this.add.text(0, 220, m("opening.bilgi.3", { v: SURUM }), z(28, "#b9b29e", "700")).setOrigin(0.5)),
-        e.add(F(this, 0, 316, 300, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
+        e.add(F(this, 0, -18, 480, 100, m("destek.dugme"), () => destekAc(), "blue", { size: 28 })),
+        e.add(sigdir(this.add.text(0, 70, DESTEK_EPOSTA, z(27, "#e9d9ae", "700")).setOrigin(0.5), 540)),
+        e.add(this.add.text(0, 116, m("opening.bilgi.3", { v: SURUM }), z(28, "#b9b29e", "700")).setOrigin(0.5)),
+        e.add(F(this, 0, 364, 300, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
         [e]
       );
     });
@@ -21229,7 +21331,7 @@ class Ss {
     for (let t = 0; t < d.n; t++) {
       let s = this.slotOffset(t),
         a = new Mt(this.s, this.rally.x + s.x, this.rally.y + s.y, Math.round(this.soldierHp() * d.k), e.damage.map((x) => x * d.k * kuleEk("barracks")), e.armor, d.img);
-      ((a.rate = e.rate ?? 1), e.tint && d.img === "asker" && (a.tint = e.tint) && a.img.setTint(e.tint));
+      ((a.rate = (e.rate ?? 1) / (1 + (this.s.koz?.kule.barracks ?? 0) / 100)), e.tint && d.img === "asker" && (a.tint = e.tint) && a.img.setTint(e.tint));
       ((a.x = this.x), (a.y = this.y + 30), this.soldiers.push(a), this.respawn.push(0));
     }
   }
@@ -21345,7 +21447,7 @@ class Ss {
       return;
     let t = this.pickTarget();
     if (!t) return;
-    this.cd = this.lv.rate / (1 + (RUN_ETKI.simsek * runBonus(this.def.id, "simsek")) / 100);
+    this.cd = this.lv.rate / (1 + (RUN_ETKI.simsek * runBonus(this.def.id, "simsek")) / 100) / (1 + (this.s.koz?.kule[this.def.id] ?? 0) / 100);
     // kartal: kulenin kendi saldırı oynatımı yok, kuş yuvadan kalkıp hedefe dalar
     let s = this.attacking || this.kusAnahtar() ? 0 : this.playAttack(t);
     if (s > 0) this.pending = { t: s, target: t };
@@ -22758,8 +22860,12 @@ class Zt {
         // fiyat plakası: altın sikke + sayı
         let py = u + Pe + 12;
         ((p.pill = e.add.image(h, py, "z_fiyat_plakasi").setDisplaySize(156, 52)), n.add(p.pill));
-        if (M("ikon_altin") && /^\d/.test(l.label)) ((p.sikke = wt(C(e, h - 44, py, "ikon_altin", 1), 34)), n.add(p.sikke));
-        ((p.text = e.add.text(/^\d/.test(l.label) ? h + 14 : h, py, l.label, z(33, "#f4dc90", "900")).setOrigin(0.5).setShadow(0, 2, "#000", 3, !1, !0)), n.add(p.text));
+        ((p.text = e.add.text(h, py, l.label, z(33, "#f4dc90", "900")).setOrigin(0.5).setShadow(0, 2, "#000", 3, !1, !0)), n.add(p.text));
+        if (M("ikon_altin") && /\d/.test(l.label)) {
+          // fiyatlı plaka: sikke solda, yazı sağında; uzun yazıda ("Kur 70") plaka büyür
+          let pw = Math.max(156, p.text.width + 86);
+          (p.pill.setDisplaySize(pw, 52), p.text.setX(h + 17), (p.sikke = wt(C(e, h - pw / 2 + 34, py, "ikon_altin", 1), 34)), n.add(p.sikke));
+        }
       } else if (l.label)
         ((p.pill = e.add
           .rectangle(h, u + 68, Math.max(84, l.label.length * 24 + 30), 48, 858168)
@@ -22807,16 +22913,15 @@ class Zt {
       if (Math.hypot(dx, dy) > 150 / i) {
         // menü yerinden kaydıysa hangi yuvanın menüsü olduğu: yuvada altın halka, menüye doğru küçülen altın boncuklar
         // (düz ince çizgi, ekran çiziği gibi okunuyordu)
-        let g = e.add.graphics().setDepth(5999),
-          L = Math.hypot(dx, dy),
-          son = Math.max(0, L - 150 / i),
-          adim = 30 / i;
-        (g.lineStyle(9 / i, 2759178, 0.7), g.strokeEllipse(t, s + 45, 120, 56), g.lineStyle(5 / i, 16766080, 1), g.strokeEllipse(t, s + 45, 120, 56));
-        for (let d = 70 / i; d < son; d += adim) {
-          let px = t + (dx * d) / L,
-            py = s + (dy * d) / L,
-            rr = (10 - 5 * (d / L)) / i;
-          (g.fillStyle(2759178, 0.7), g.fillCircle(px, py, rr + 3 / i), g.fillStyle(16766080, 1), g.fillCircle(px, py, rr));
+        let L = Math.hypot(dx, dy),
+          ux = dx / L,
+          uy = dy / L,
+          // iz menünün dış düğmelerinde biter (halkanın içine uzanmaz)
+          son = L - (1 / Math.hypot(ux / (RX + Pe), uy / (RY + Pe))) * (q / i),
+          g = e.add.container(0, 0).setDepth(5999);
+        for (let d = 90 / i; son > 160 / i && d < son; d += 34 / i) {
+          let boy = (26 - 10 * (d / L)) / i;
+          g.add(e.add.image(t + ux * d, s + uy * d, "nokta_dolu").setDisplaySize(boy, boy));
         }
         this.bag = g;
       }
@@ -22824,7 +22929,7 @@ class Zt {
     (n.setScale((0.2 * q) / i), e.tweens.add({ targets: n, scale: q / i, duration: 160, ease: "Back.Out" }));
   }
   paint(e) {
-    if ((e.bg.setFillStyle(e.b.selected ? 15255674 : e.on ? 858168 : 2764086), e.skin))
+    if ((e.bg.setFillStyle(e.b.selected ? 1320026 : e.on ? 858168 : 2764086), e.skin))
       if (e.b.selected) e.skin.setTint(16769162);
       else if (e.on) e.skin.clearTint();
       else e.skin.setTint(7829376);
@@ -22921,6 +23026,8 @@ class Rs extends Phaser.Scene {
       (this.menuTarget = null),
       (this.pendingBuild = null),
       (this.ended = !1),
+      (this.ikinciSans = !1),
+      (this.direnisSn = 0),
       (this.kaleUyardi = !1),
       (this.paused = !1),
       (this.state = "idle"),
@@ -23148,12 +23255,17 @@ class Rs extends Phaser.Scene {
     });
     let t = this.init0.resume ?? null;
     this.mod = t?.mod ?? this.init0.mod ?? "normal";
+    // son direniş savaş başına bir kez: yarıda bırakılıp sürdürülen savaşta yeniden verilmez
+    this.ikinciSans = !!t?.sonDirenis;
     this.gunluk = t?.gunluk ?? this.init0.gunluk ?? null;
     // etkinlik: gunluk / haftalik / akin; kurallar listesi (haftalıkta iki kural birden)
     this.etk = t?.etk ?? this.init0.etk ?? (this.gunluk ? "gunluk" : null);
     this.kurallar = t?.kurallar ?? this.init0.kurallar ?? (this.gunluk ? [this.gunluk] : []);
     if (this.kurallar.length && !this.gunluk) this.gunluk = this.kurallar[0];
     this.hizliKaldi = !0;
+    // N143 kozmetik gücü: yalnız sefer savaşında; modül oyunda yoksa (kapalı) null
+    this.koz = typeof Kozmetik !== "undefined" && Kozmetik.ACIK ? Kozmetik.savasGucu(P(), { bolum: e.id, mod: this.mod, sonsuz: e.sonsuz, kizilay: e.kizilay, gunluk: this.gunluk, etk: this.etk, kurallar: this.kurallar, sirali: this.init0.sirali }) : null;
+    this.kozArtik = 0;
     let tk = t ? [] : this.init0.takviye ?? [],
       yb = e.sonsuz || this.init0.gunluk ? { can: 0, altin: 0 } : yerBonus(e.era);
     this.yerBonus = yb;
@@ -23168,6 +23280,8 @@ class Rs extends Phaser.Scene {
     let gk = this.gunluk,
       kaleCan = this.mod === "demir" ? 1 : (this.kural("cam") ? 5 : e.castleHp + tac("kale") + Math.round(3 * emanetGuc("kemik_tac"))) + (tk.includes("sur") ? TAKVIYE.sur.can : 0) + (this.mod === "demir" ? 0 : yb.can) + (this.mod === "demir" || gk ? 0 : KAHRAMAN_UZMAN[t?.hero ?? P().hero]?.kale ?? 0),
       altinK = (this.kural("kitlik") ? 0.6 : 1) * (this.kural("devler") ? 1.5 : 1) * (this.etk === "akin" ? 1.35 : 1);
+    // aşağı yuvarlanır: yüzde tavanı hiç aşılmaz
+    if (this.koz?.kale) kaleCan = Math.floor((kaleCan * (100 + this.koz.kale)) / 100);
     ((this.gold = t?.gold ?? Math.round((e.startGold + tac("ekonomi") * 30) * (1 + 0.2 * emanetGuc("haydut_muhru")) * altinK) + (tk.includes("sandik") ? TAKVIYE.sandik.altin : 0) + yb.altin),
       (this.castleMax = kaleCan),
       (this.castleHp = t?.castleHp ?? kaleCan),
@@ -23639,16 +23753,6 @@ class Rs extends Phaser.Scene {
       }
       if (d.some((B) => Math.hypot(B.x - g, B.y - p) < 90)) continue;
       (d.push({ x: g, y: p }), C(this, g, p, R, u ? 0.85 + n() * 0.3 : 0.8 + n() * 0.45).setDepth(p));
-    }
-    for (let g of this.paths) {
-      let p = g.at(60),
-        y = this.add.graphics().setDepth(p.y - 60);
-      (y.lineStyle(4, 1840142, 1),
-        y.lineBetween(p.x + 40, p.y - 70, p.x + 40, p.y - 190),
-        y.fillStyle(3806224, 1),
-        y.fillTriangle(p.x + 42, p.y - 188, p.x + 96, p.y - 172, p.x + 42, p.y - 150),
-        y.lineStyle(1.5, 1840142, 1),
-        y.strokeTriangle(p.x + 42, p.y - 188, p.x + 96, p.y - 172, p.x + 42, p.y - 150));
     }
     this.add
       .image(0, 0, "isik")
@@ -24474,7 +24578,7 @@ class Rs extends Phaser.Scene {
               "ikon_kilit"),
           iconScale: d ? 1.4 : 0.36,
           angle: i[o],
-          label: d ? m("hud.kur") : String(l),
+          label: d ? m("hud.kur") + " " + l : String(l),
           enabled: this.gold >= l,
           cost: l,
           selected: d,
@@ -24918,6 +25022,12 @@ class Rs extends Phaser.Scene {
       for (let a = 0; a < e.def.split.count; a++)
         this.spawnEnemy(e.def.split.into, e.pathIndex, null, this.waves.index, Math.max(0, e.dist - 10 - a * 34), e);
     let t = Math.max(1, Math.round(e.def.gold * (e.elite ? 2 : 1) * runAltinK() * (e.altinK ?? 1)));
+    // kozmetik altın payı: küçük ganimette yuvarlanıp kaybolmasın diye artık biriktirilir
+    if (this.koz?.altin) {
+      this.kozArtik += t * this.koz.altin;
+      t += Math.floor(this.kozArtik / 100);
+      this.kozArtik %= 100;
+    }
     (istat("dusman"), istat("altin", t), this.basarimSay(), this.zincirSay(), this.kulePayi(e));
     if (
       ((this.gold += t),
@@ -25016,11 +25126,13 @@ class Rs extends Phaser.Scene {
   }
   enemyReachedCastle(e) {
     if (this.mey?.t === "hasarsiz") this.meydanBoz();
-    (this.kaleH ??= {})[e.def.id] = (this.kaleH[e.def.id] ?? 0) + e.def.castleDamage;
+    // son direnişten sonraki kısa sürede surlar darbe almaz
+    let hasar = this.direnisSn > 0 ? 0 : e.def.castleDamage;
+    (this.kaleH ??= {})[e.def.id] = (this.kaleH[e.def.id] ?? 0) + hasar;
     if (
-      ((this.castleHp = Math.max(0, this.castleHp - e.def.castleDamage)),
+      ((this.castleHp = Math.max(0, this.castleHp - hasar)),
       this.kaleSars(e),
-      this.kaleDarbe(e),
+      hasar && this.kaleDarbe(e),
       this.events.emit("castleHit", this.castleHp),
       this.castleHp < (this.enAz?.can ?? 1 / 0) && (this.enAz = { can: this.castleHp, dalga: this.waves.index + 1 }),
       e.destroy(),
@@ -25692,6 +25804,7 @@ class Rs extends Phaser.Scene {
       castleHp: this.castleHp,
       mod: this.mod,
       gunluk: this.gunluk ?? void 0,
+      sonDirenis: this.ikinciSans || void 0,
       etk: this.etk ?? void 0,
       kurallar: this.kurallar?.length ? this.kurallar : void 0,
       hero: this.heroId,
@@ -25772,6 +25885,7 @@ class Rs extends Phaser.Scene {
     this.kahramanHedef && this.kahramanVardiMi();
     if (this.speed < 2 && this.waves.running) this.hizliKaldi = !1;
     let s = Math.min(t / 1000, 0.05) * this.speed * OYUN_TEMPO;
+    this.direnisSn > 0 && (this.direnisSn -= s);
     muzikNefes(Math.min(t / 1000, 0.05));
     (this.waves.update(s),
       muzikDurum(
@@ -25931,16 +26045,20 @@ class Rs extends Phaser.Scene {
   }
   finish(e) {
     if (this.ended) return;
-    // İkinci Şans: kale düşerken 10 elmasla surlar bir kez daha ayağa kalkar (Demir zorluğunda ve Sonsuz'da yok)
-    // elmasla tam can, haberciyle (ödüllü reklam) yarı can; savaş başına bir kez
-    if (!e && !this.ikinciSans && !this.stage.sonsuz && this.mod !== "demir" && !this.gunluk) {
+    // Son Direniş (N142): kale düşerken surlar bir kez daha ayağa kalkar ve kısa süre darbe almaz.
+    // elmasla tam can, haberciyle (ödüllü reklam) yarı can; savaş başına bir kez; sıralamaya giren modlarda yok (Gelir)
+    if (Gelir.sonDirenisUygun({ zafer: !!e, kullanildi: this.ikinciSans, sonsuz: this.stage.sonsuz, mod: this.mod, gunluk: this.gunluk, etk: this.etk })) {
       ((this.ikinciSans = !0), (this.paused = !0), this.closeMenu());
+      let sn = P().snapshot;
+      sn?.stageId === this.stage.id && ((sn.sonDirenis = !0), j());
       return void this.scene.get("Hud").ikinciSansSor((kabul) => {
         this.paused = !1;
         if (!kabul) return this.finish(!1);
         let t = P();
         if (kabul === "elmas") ((t.diamonds -= ELMAS.ikinciSans), j());
         ((this.castleHp = kabul === "elmas" ? this.castleMax : Math.max(5, Math.round(this.castleMax * ELMAS.ikinciSansReklamCan))), this.updateCastleDamage(), this.events.emit("castleHit", this.castleHp));
+        this.direnisSn = Gelir.ayarlar(P()).sonDirenisSn;
+        this.direnisSn > 0 && this.events.emit("toast", m("sans.direnis", { n: this.direnisSn }));
         (this.fx.ring(this.castle.x, this.castle.y, 260, 16766080, 700, 12), this.fx.flash(this.castle.x, this.castle.y - 80, 16770720, 320, 600), this.cameras.main.shake(260, 0.006), Ie("ikinci_sans", "muhur"));
       });
     }
@@ -26390,7 +26508,7 @@ class Os extends Phaser.Scene {
       sigdir(this.hpText.setText(String(e.castleHp)), this.plakaMax),
       this.speedBtn.setLabel(e.speed + "×"),
       sigdir(this.goldText.setText(sayiYaz(e.gold)), this.plakaMax),
-      sigdir(this.waveText, this.plakaMax, e.stage.sonsuz ? String(Math.max(0, e.waves.index + 1)) : Math.max(0, e.waves.index + 1) + " / " + e.waves.total));
+      sigdir(this.waveText, this.plakaMax, e.stage.sonsuz ? Math.max(0, e.waves.index + 1) + " / ∞" : Math.max(0, e.waves.index + 1) + " / " + e.waves.total));
     let t = e.canCallWave();
     // kırmızı düğme yalnızca bir şey yaptığında görünür: sonraki dalgayı başlatır (dalga ilerlemesi üst sayaçta)
     let yaz = e.waves.index >= 0 && e.waves.countdown > 0 ? m("hud.startWave") + " · " + m("hud.nextIn", { n: Math.ceil(e.waves.countdown) }) : m("hud.startWave");
@@ -26401,7 +26519,7 @@ class Os extends Phaser.Scene {
       (this.tweens.killTweensOf(this.waveBtn), gor && this.waveBtn.setVisible(!0).setEnabled(!0));
       this.tweens.add({ targets: this.waveBtn, alpha: gor ? 1 : 0, duration: 220, onComplete: () => gor || this.waveBtn.setVisible(!1) });
     }
-    if ((this.wavePreview.setVisible(gor), gor)) this.refreshPreview();
+    if ((this.wavePreview.setVisible(gor && !this.infoCard), gor)) this.refreshPreview();
     let s = e.hero,
       a = this.heroRing;
     a.clear();
@@ -26712,8 +26830,8 @@ class Os extends Phaser.Scene {
       if (e.includes(i)) return;
       e.push(i);
       let r = this.add.container(0, 0).setDepth(250),
-        n = this.add.circle(0, 0, 58, 12859946, 0.25);
-      this.tweens.add({ targets: n, scale: 1.35, alpha: 0, repeat: -1, duration: 1100 });
+        n = this.add.image(0, 0, "parcacik").setTint(12859946).setAlpha(0.6).setDisplaySize(150, 150);
+      this.tweens.add({ targets: n, scale: n.scale * 1.35, alpha: 0, repeat: -1, duration: 1100 });
       let o = M("dugme_yuvarlak")
           ? this.add.image(0, 0, "dugme_yuvarlak").setDisplaySize(100, 102)
           : this.add.circle(0, 0, 44, 1840142, 0.95).setStrokeStyle(4, 13081150),
@@ -26731,12 +26849,38 @@ class Os extends Phaser.Scene {
         this.gates.push({ c: r, ring: l, bonus: h, plaka: hp, path: s }));
     });
   }
+  // boru, yol girişinde kulenin / kışlanın / boş yuvanın üstüne binmeyen ilk noktada durur
+  boruYeri(g) {
+    let e = this.b,
+      cam = e.cameras.main,
+      anahtar = [Math.round(cam.scrollX), Math.round(cam.scrollY), cam.zoom.toFixed(2), e.towers.filter(Boolean).length].join();
+    if (g.yerAnahtar === anahtar) return g.yer;
+    let hud = (x, y) => {
+        let p = e.worldToScreen(x, y);
+        return Ot(p.x, p.y);
+      },
+      k = (hud(100, 0).x - hud(0, 0).x) / 100,
+      yapilar = e.stage.buildSpots.map((p, n) => ({ ...hud(p.x, p.y), ust: (e.towers[n] ? 210 : 45) * k })),
+      en = null;
+    for (let d of [140, 90, 220, 310, 40, 400, 500]) {
+      let a = e.paths[g.path].at(d),
+        r = hud(a.x, a.y - 30),
+        x = Phaser.Math.Clamp(r.x, 70, O - 70),
+        y = Phaser.Math.Clamp(r.y, 196, w - 220),
+        ortu = 0;
+      for (let q of yapilar)
+        ortu += Math.max(0, Math.min(x + 55, q.x + 100 * k) - Math.max(x - 55, q.x - 100 * k)) * Math.max(0, Math.min(y + 90, q.y + 50 * k) - Math.max(y - 55, q.y - q.ust));
+      if (!en || ortu < en.ortu) en = { d, ortu };
+      if (!ortu) break;
+    }
+    return ((g.yerAnahtar = anahtar), (g.yer = en.d));
+  }
   updateGates() {
     let e = this.b,
       t = e.canCallWave() && !e.ended;
     for (let s of this.gates) {
-      if ((s.c.setVisible(t && !this.modalOpen && !(this.pencereSay > 0)), !t)) continue;
-      let a = e.paths[s.path].at(140),
+      if ((s.c.setVisible(t && !this.modalOpen && !this.sansAcik && !this.infoCard && !(this.pencereSay > 0)), !t)) continue;
+      let a = e.paths[s.path].at(this.boruYeri(s)),
         i = e.worldToScreen(a.x, a.y - 30),
         r = Ot(i.x, i.y);
       let gx = Phaser.Math.Clamp(r.x, 70, O - 70),
@@ -26925,17 +27069,25 @@ class Os extends Phaser.Scene {
     for (let q of this.b.menu?.adlar ?? []) q.active && q.setVisible(!0);
     (this.strip?.destroy(), (this.strip = null));
   }
+  olcu(metin, stil) {
+    let t = this.make.text({ text: metin, style: okunurStil(stil) }, !1),
+      g = t.width;
+    return (t.destroy(), g);
+  }
   towerInfo(e) {
     this.closeInfo();
     this.wavePreview?.setVisible(!1);
+    (this.b.showRange(e.x, e.y, e.range), (this.bilgiMenzili = this.b.rangeCircle));
     // iki sütunlu kart: solda kule, ustalık ve rünler; sağda her özellik bir satır (etiket solda, değer sağda)
     let t = e.lv,
-      CW = e.branch ? 900 : 720, // dal açıklaması uzun: kesilmesin diye kart genişler
+      tamEn = esitSart() || (!ustaKademe(e.def.id) && !(P().runTak?.[e.def.id] ?? []).some(Boolean)),
+      CW = e.branch ? 900 : tamEn ? 800 : 720, // dal açıklaması uzun: kesilmesin diye kart genişler
       s = this.add.container(O - CW / 2 - 40, w / 2 + 40),
       LX = -CW / 2 + 150,
       solSon = 340;
     // önce içerik üstten ölçülerek dizilir (y = kartın üst kenarından); kart yüksekliği içeriğe göre belirlenir
-    s.add(wt(C(this, LX, 256, e.artKey(), 1), 200));
+    let resim = wt(C(this, LX, tamEn ? 222 : 256, e.artKey(), 1), tamEn ? 170 : 200);
+    s.add(resim);
     let a = [
       [e.branch ? m("branch." + e.branch) : m("hud.level", { n: e.level }), e.branch ? m("branch." + e.branch + ".desc") : m(e.def.roleKey), !0],
       [m("hud.target"), m("target." + e.tgt)],
@@ -26951,8 +27103,17 @@ class Os extends Phaser.Scene {
     if (!t.income) a.push([m("hud.range"), String(Math.round(e.range))]);
     let RX = -CW / 2 + 286,
       RW = CW / 2 - 78 - RX,
-      yy = 120;
+      yy = 120,
+      sira = 0;
     for (let [n, o, uzun] of a) {
+      if (tamEn && sira++ === 1) {
+        // ad ve açıklama resmin yanında dikeyde ortalanır; satırlar resmin altından kartın tam enine başlar
+        let kay = Math.max(0, 222 - (120 + yy - 14) / 2);
+        s.list.forEach((q) => q !== resim && (q.y += kay));
+        ((RX = -CW / 2 + 90), (RW = CW - 180), (yy = Math.max(yy + kay, 326)));
+      }
+      // kısa değer etiketle aynı satırda kalır
+      if (uzun && sira > 1 && this.olcu(o, z(27, "#f2ead6", "900")) + this.olcu(n, z(24, "#c9a24a", "900")) + 40 <= RW) uzun = !1;
       let lb = this.add.text(RX, yy, n, z(24, "#c9a24a", "900")),
         vl = uzun
           ? kutu(this.add.text(RX, yy + 48, o, { ...z(26, "#f2ead6", "800"), lineSpacing: -6 }), RW, e.branch ? 240 : 90, 30)
@@ -26980,7 +27141,7 @@ class Os extends Phaser.Scene {
       });
       if (rl.length) solSon += 16 + rl.length * 64;
     }
-    let CH = Math.max(yy + 64, solSon + 60, 520);
+    let CH = tamEn ? yy + 50 : Math.max(yy + 64, solSon + 60, 520);
     // her şeyi kart merkezine göre kaydır, çerçeveyi en alta koy
     s.list.forEach((o) => (o.y -= CH / 2));
     (s.addAt(pe(this, 0, 0, CW, CH, m(e.def.nameKey)), 0), s.setY(Math.min(w / 2 + 20, w - CH / 2 - 185)));
@@ -26989,6 +27150,9 @@ class Os extends Phaser.Scene {
   }
   closeInfo() {
     (this.infoCard?.destroy(), (this.infoCard = null), this.wavePreview?.setVisible(!0));
+    // yalnız kartın açtığı çember silinir (bu arada açılan menünün çemberine dokunulmaz)
+    if (this.bilgiMenzili && this.b.rangeCircle === this.bilgiMenzili) (this.bilgiMenzili.destroy(), (this.b.rangeCircle = null));
+    this.bilgiMenzili = null;
   }
   async preBattle() {
     let e = this.b,
@@ -27168,7 +27332,7 @@ class Os extends Phaser.Scene {
     let e = [];
     {
       let S = Math.min(1.64, (O - 40) / 1024),
-        WMAX = Math.min(1040, O - 60 - 474 * S - 60 + 30 * S),
+        WMAX = Math.min(1040, O - 60 - 474 * S - 60 + 30 * S) - 80,
         olc = this.add.text(0, 0, "", { ...z(36, "#fff", "700"), wordWrap: { width: WMAX, useAdvancedWrap: !0 }, lineSpacing: 6 }),
         tek = (str) => (olc.setText(str), olc.height),
         iki = (olc.setText("A\nA"), olc.height);
@@ -27223,7 +27387,7 @@ class Os extends Phaser.Scene {
               tekW = olcu.width,
               satH = olcu.height + 6,
               Lmax = Math.max(1, Math.floor((yaziH + 6) / satH)),
-              WMAX = Math.min(1040, O - 60 - 474 * S - 60 + 30 * S),
+              WMAX = Math.min(1040, O - 60 - 474 * S - 60 + 30 * S) - 80,
               W = WMAX;
             olcu.destroy();
             // en az satırla en derli toplu sütun: tek satır sığıyorsa tek satır, değilse satırları eşit doluluğa yakın böl
@@ -27240,7 +27404,7 @@ class Os extends Phaser.Scene {
             for (let k = 0; k < 6 && mt.height > Lmax * satH && W < WMAX; k++) ((W = Math.min(WMAX, W * 1.08)), mt.setWordWrapWidth(W, !0));
             if (mt.height > yaziH) kutu(mt, W, yaziH, 28);
             let gercekW = Math.max(mt.displayWidth, adT.width),
-              ortaW = Math.max(240 * S, gercekW + 60 - 30 * S),
+              ortaW = Math.max(240 * S, gercekW + 140 - 30 * S), // 80: devam oku metnin son harflerine binmesin
               TW = 330 * S + ortaW + 144 * S,
               x0 = (O - TW) / 2,
               // yazı aralığı soldan yazıldı; sağ portreli kutuda ayna alınır
@@ -27259,11 +27423,11 @@ class Os extends Phaser.Scene {
             else (a.add(this.add.circle(y, k, 90 * S, 858168)), a.add(this.add.text(y, k, "?", ge(110, "#f4dc90")).setOrigin(0.5)));
             a.add(kap);
             // blok: ad + metin, sütun şeridin içinde yatayda ortada, dikeyde sayfa satırının üstünde ortada
-            let bx = (aI0 + aI1) / 2 - gercekW / 2,
+            let bx = (aI0 + aI1 - 80) / 2 - gercekW / 2,
               bh = adT.height + 6 + mt.displayHeight,
               by = (ic0 + ic1 - sayH) / 2 - bh / 2;
             (adT.setPosition(bx, by), mt.setPosition(bx, by + adT.height + 6), a.add(adT), a.add(mt));
-            a.add(this.add.text((aI0 + aI1) / 2, ic1 - sayH / 2 + 4, `${s + 1} / ${e.length}`, Z(24, "#c9c2ae", 4)).setOrigin(0.5));
+            a.add(this.add.text((aI0 + aI1 - 80) / 2, ic1 - sayH / 2 + 4, `${s + 1} / ${e.length}`, Z(24, "#c9c2ae", 4)).setOrigin(0.5));
             a.add(this.add.image(aI1 - 20, ic1 - sayH / 2 - 1, "ikon_oynat").setDisplaySize(54, 62));
           } else {
             if (l || M("kahraman_" + o.speaker + "_portre")) a.add(Ae(this, u, w - 300, 140, "kahraman_" + o.speaker + "_portre", he[o.speaker]?.color ?? 9075298));
@@ -27337,6 +27501,7 @@ class Os extends Phaser.Scene {
   }
   ikinciSansSor(cb) {
     // hikâyeden: Thorgar surları elmasla onarmayı teklif eder; 10 sn içinde seçilmezse vazgeçilmiş sayılır
+    this.sansAcik = !0;
     let kok = this.add.container(0, 0).setDepth(60),
       perde = Tt(this, 0.66);
     kok.add(perde);
@@ -27364,7 +27529,7 @@ class Os extends Phaser.Scene {
     let bitti = !1,
       sec = (k) => {
         if (bitti) return;
-        ((bitti = !0), sayac.remove(), V("ui_tik"), this.tweens.add({ targets: kok, alpha: 0, duration: 220, onComplete: () => kok.destroy() }), cb(k));
+        ((bitti = !0), (this.sansAcik = !1), sayac.remove(), V("ui_tik"), this.tweens.add({ targets: kok, alpha: 0, duration: 220, onComplete: () => kok.destroy() }), cb(k));
       };
     let yeter = (P().diamonds ?? 0) >= ELMAS.ikinciSans,
       izliyor = !1,
@@ -27376,7 +27541,7 @@ class Os extends Phaser.Scene {
         by,
         360,
         100,
-        m("sans.haberci"),
+        m(habercisiz() ? "reklam.al" : "sans.haberci"),
         async () => {
           if (izliyor || bitti) return;
           ((izliyor = !0), (sayac.paused = !0));
@@ -27385,13 +27550,13 @@ class Os extends Phaser.Scene {
           ok ? sec("reklam") : (sayac.paused = !1);
         },
         "blue",
-        { icon: "ikon_oynat", size: 26 },
+        { icon: habercisiz() ? null : "ikon_oynat", size: 26 },
       ),
       b1 = F(this, BX[1], by, 360, 100, m("sans.onar") + " " + ELMAS.ikinciSans, () => yeter && sec("elmas"), "red", { icon: "ikon_elmas", size: 32 }),
       b2 = F(this, BX[2], by, 360, 100, m("sans.vazgec"), () => sec(!1), "stone", { size: 32 });
     (yeter || b1.setEnabled(!1), c.add([bR, b1, b2]));
     this.tweens.add({ targets: yeter ? b1 : bR, scale: 1.05, duration: 500, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
-    c.add(this.add.text(BX[0], by + 72, m("sans.yari"), z(26, "#9fd0ff", "800")).setOrigin(0.5));
+    c.add(this.add.text(BX[0], by + 72, m(habercisiz() ? "sans.yariH" : "sans.yari"), z(26, "#9fd0ff", "800")).setOrigin(0.5));
     c.add(this.add.text(BX[1], by + 72, yeter ? m("sans.tam") : m("sans.yetersiz", { n: P().diamonds ?? 0 }), z(26, yeter ? "#f4dc90" : "#c98a7a", "800")).setOrigin(0.5));
     let kalan = 10,
       SX = KW / 2 - 118,
@@ -27571,7 +27736,7 @@ class Os extends Phaser.Scene {
         this.duraklatKapat = () => ((this.duraklatKapat = null), e());
         // panel: başlık şeridinin tacı dahil üstteki sayaçların altında boşluk bırakır
         let B = MENU,
-          PW = 640,
+          PW = 780,
           PH = 690,
           ust = 262,
           cy = Math.min(w - 30 - PH / 2, ust + PH / 2),
@@ -27722,7 +27887,8 @@ class Os extends Phaser.Scene {
     ((this.modalOpen = this.sonucEkrani = !0), V(rekor ? "zafer" : "yenilgi", { volume: 0.85 }), Tt(this, 0.62), this.sonucZemin(rekor));
     let o = this.add.container(O / 2, w / 2).setDepth(2);
     o.add(pe(this, 0, 30, 1000, 640, m("end.sonsuz")));
-    if (M("z_isik")) {
+    // ışık yalnız sayının arkasında döner (sayı yoksa boş bir patlama gibi duruyordu)
+    if (M("z_isik") && dalga > 0) {
       let isk = this.add.image(0, -112, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(rekor ? 0.95 : 0.45);
       (isk.setScale((rekor ? 560 : 420) / isk.width), o.add(isk), this.tweens.add({ targets: isk, angle: 360, duration: 26000, repeat: -1 }));
     }
@@ -27753,7 +27919,6 @@ class Os extends Phaser.Scene {
     // savaş müziği susar; zafer/yenilgi ezgisinden sonra harita müziği usulca gelir
     (Xs(1600), this.time.delayedCall(6500, () => It(e.stageId === 32 && e.victory ? "muzik_final" : "muzik_harita")));
     if (e.victory) this.time.delayedCall(2200, () => Ie("ses_kahraman_" + (this.b.heroId ?? P().hero) + "_zafer" + (Jt === "en" ? "_en" : ""), null, { volume: 1, maxLive: 1, detune: 0 }));
-    ((reklamKayit().savas = (reklamKayit().savas ?? 0) + 1), j());
     if (this.b.stage.sonsuz) return this.sonsuzSon(e);
     (this.endTut(), this.closeInfo());
     let t = P(),
@@ -27761,6 +27926,8 @@ class Os extends Phaser.Scene {
       a = this.b.heroXpReward(e.victory),
       i = t.bestStars[e.stageId] ?? 0,
       { rewards: r, newStars: n } = e.victory ? za(e.stageId, i, e.stars) : { rewards: [], newStars: [] };
+    // N142: ilk boss zaferi (öncesinde hiçbir boss bölümü geçilmemiş) Başlangıç Paketi teklifini başlatır
+    if (e.victory && !i && !this.b.gunluk && this.b.stage.bossName && !ce.some((q) => q.bossName && (t.bestStars[q.id] ?? 0) > 0)) Gelir.teklifBaslat(t, Date.now());
     if (((t.heroXp[s] = (t.heroXp[s] ?? 0) + a), e.victory)) t.bestStars[e.stageId] = Math.max(i, e.stars);
     if (e.victory) Vakayiname.zafer(t, this.b, e, i);
     // puanlama: yalnız boss bölümü zaferi aday olur, yenilgi adaylığı siler
@@ -27959,7 +28126,7 @@ class Os extends Phaser.Scene {
           ch = this.b.castleHp,
           gerek = null;
         if (e.stars < 3) for (let h = ch + 1; h <= cm; h++) if (ba(h, cm) > e.stars) { gerek = h - ch; break; }
-        let sat = m("end.castleLeft", { n: e.hpPct }) + (gerek ? " · " + m("end.yildizFark", { n: e.stars + 1, c: gerek }) : "") + (!this.genisSonuc && e.rapor?.puan ? " · " + m("rapor.puan") + " " + e.rapor.puan.toLocaleString(Ue()) : "");
+        let sat = m("end.castleLeft", { n: e.hpPct }) + (gerek ? " · " + m("end.yildizFark", { n: e.stars + 1, c: gerek }) : e.stars >= 3 && !this.b.gunluk && !(dolu(3) && dolu(4)) ? " · " + m(dolu(3) ? "end.yildizDemir" : "end.yildizKahramanca") : "") + (!this.genisSonuc && e.rapor?.puan ? " · " + m("rapor.puan") + " " + e.rapor.puan.toLocaleString(Ue()) : "");
         o.add(sigdir(this.add.text(0, SY + 90, yeniYildiz + sat, z(24, yeniYildiz ? "#ffe6a0" : "#cfc6ae", "700")).setOrigin(0.5), 1000));
       }
       // --- sol: ödül kartları ---
@@ -28118,12 +28285,12 @@ class Os extends Phaser.Scene {
       }
       (ip.setY(Y + ph / 2), ic.add(ip), (Y += ph + 12));
       // öneri: bu tehdide hangi kuleler ve hangi kahraman
-      let ONER = { zirh: ["velmora", ["fire", "frost", "storm", "alchemist"]], ucan: ["sarya", ["archer", "eagle", "frost", "storm"]], buyu: ["thorgar", ["archer", "ballista", "barracks"]], hizli: ["aldric", ["frost", "barracks"]], durmaz: ["velmora", ["fire", "storm", "alchemist"]] }[tk];
+      let ONER = { zirh: ["velmora", ["ballista", "fire", "frost", "storm", "alchemist"]], ucan: ["sarya", ["archer", "eagle", "frost", "storm"]], buyu: ["thorgar", ["archer", "ballista", "barracks"]], hizli: ["aldric", ["frost", "barracks"]], durmaz: ["velmora", ["fire", "storm", "alchemist"]] }[tk];
       if (ONER) {
         let kul = ONER[1].filter((k) => (oe[k]?.unlockStage ?? 99) <= e.stageId).map((k) => m(oe[k].nameKey)),
           hk = ONER[0],
           hAd = m(he[hk].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0];
-        if (kul.length) satir(m("yen.oneri", { k: kul.join(", ") }) + (hk !== s && kahramanAcik(hk) ? "  ·  " + m("yen.kahraman", { h: hAd }) : ""), 32, "#9fd0ff", "900");
+        if (kul.length) satir(m("yen.oneri", { k: kul.join(", ") }) + (hk !== s && kahramanAcik(hk) ? "  ·  " + m("yen.kahraman", { h: hAd }) : ""), 32, "#9fd0ff", "900", 980);
       }
       // savaş içi alışkanlık (harcanmayan altın ya da yükseltilmeyen kuleler) ve teselli ödülü aynı satırda
       let od = [];
@@ -28152,24 +28319,26 @@ class Os extends Phaser.Scene {
     let h = ce.find((f) => f.id === e.stageId + 1),
       u = e.victory && h?.playable,
       BYB = PY0 + PH0 / 2 - 108;
-    let hb = e.victory && hzToplam > 0,
-      git = (fn) => () => (e.victory ? gecisReklami(this, fn) : fn());
+    let hb = e.victory && hzToplam > 0;
     // geniş ekranda (sağda rapor sütunu) Tekrar ve Harita raporun altına iner: pencerede ana eylem büyür, düğmeler birbirine değmez
     let yanda = e.victory && this.raporX ? (this.raporX - o.x) / ok : null;
     if (yanda !== null) {
-      (o.add(F(this, yanda - 112, BYB, 196, 84, m("end.retry"), git(() => this.restart()), "stone")),
-        o.add(F(this, yanda + 112, BYB, 196, 84, m("end.map"), git(() => this.b.scene.start("Map")), "stone")));
+      (o.add(F(this, yanda - 112, BYB, 196, 84, m("end.retry"), () => this.restart(), "stone")),
+        o.add(F(this, yanda + 112, BYB, 196, 84, m("end.map"), () => this.b.scene.start("Map"), "stone")));
       if (hb) ganimetHabercisi(this, o, u ? -240 : 0, BYB, e, hzToplam, hzYazi, ok);
     } else if (hb) {
-      (o.add(F(this, u ? -385 : -330, BYB, 176, 84, m("end.retry"), git(() => this.restart()), "stone")),
-        o.add(F(this, u ? -201 : -100, BYB, 176, 84, m("end.map"), git(() => this.b.scene.start("Map")), "stone")));
+      (o.add(F(this, u ? -385 : -330, BYB, 176, 84, m("end.retry"), () => this.restart(), "stone")),
+        o.add(F(this, u ? -201 : -100, BYB, 176, 84, m("end.map"), () => this.b.scene.start("Map"), "stone")));
       ganimetHabercisi(this, o, u ? 25 : 200, BYB, e, hzToplam, hzYazi, ok);
     } else
-      (o.add(F(this, u ? -380 : -180, BYB, 280, 84, m("end.retry"), git(() => this.restart()), "stone")),
-        o.add(F(this, u ? -80 : 180, BYB, 280, 84, m("end.map"), git(() => this.b.scene.start("Map")), "stone")));
+      (o.add(F(this, u ? -380 : -180, BYB, 280, 84, m("end.retry"), () => this.restart(), "stone")),
+        o.add(F(this, u ? -80 : 180, BYB, 280, 84, m("end.map"), () => this.b.scene.start("Map"), "stone")));
     if (u) {
       // kılıçlı düğme çerçevenin iç kenarını geçmez
-      let sd = savasDugmesi(this, yanda !== null ? (hb ? 222 : 0) : hb ? 326 : 290, BYB - 6, yanda !== null ? 450 : hb ? 300 : 370, m("end.next"), git(() => this.b.scene.start("Battle", { stageId: h.id })));
+      let sd = savasDugmesi(this, yanda !== null ? (hb ? 222 : 0) : hb ? 326 : 290, BYB - 6, yanda !== null ? 450 : hb ? 300 : 370, m("end.next"), () =>
+        // bekleyen zafer teklifi haritada gösterilir, ardından sıradaki bölümün brifingi açılır
+        Gelir.teklifBekliyor(P(), Date.now()) ? this.b.scene.start("Map", { secimAc: h.id }) : this.b.scene.start("Battle", { stageId: h.id }),
+      );
       (o.add(sd), this.tweens.add({ targets: sd, scale: 1.035, duration: 900, yoyo: !0, repeat: -1, ease: "Sine.InOut", delay: 2200 }));
     }
     (o.setScale(ok * 0.7), this.tweens.add({ targets: o, scale: ok, duration: 260, ease: "Back.Out" }));
@@ -28211,9 +28380,6 @@ var ELMAS = {
   bossIlk: 100,
 };
 var REKLAM = {
-  gecisIlkBolum: 5, // bu bölüm geçilmeden geçiş reklamı yok
-  gecisSavasAraligi: 3,
-  gecisDakika: 4,
   sandikMin: 20,
   sandikMax: 40,
   gunIlkCift: 3,
@@ -28225,6 +28391,7 @@ var REKLAM = {
   ganimetKat: 2,
   ilkKatlamaKat: 3,
   demoSaniye: 5,
+  habercisizGunSandik: 20, // Habercisiz Krallık: sandık beklemesiz açıldığı için günde en çok bu kadar (yorgunEsik ile aynı)
 };
 function reklamKayit() {
   let r = (P().reklam ??= {}),
@@ -28234,49 +28401,28 @@ function reklamKayit() {
 }
 function reklamSay() {
   let r = reklamKayit();
-  ((r.toplam = (r.toplam ?? 0) + 1), (r.gunSayi = (r.gunSayi ?? 0) + 1), (r.odulluZaman = Date.now()), j());
+  ((r.toplam = (r.toplam ?? 0) + 1), (r.gunSayi = (r.gunSayi ?? 0) + 1), j());
 }
-// Geçiş reklamı: ilk 3 bölümden sonra, en az 3 savaşta ve 4 dakikada bir, yalnız zaferden sonra.
-// O savaşta ödüllü reklam izlendiyse ya da Reklamsız Krallık alındıysa çıkmaz. 5 saniye sonra geçilebilir.
-function gecisGerekli() {
+// Habercisiz Krallık (ürün kimliği "reklamsiz"): ödüllü düğmeler haberci beklemeden verir. Ödül ve günlük sayaçlar aynı.
+function habercisiz() {
+  return !!P().magaza?.reklamsiz;
+}
+// haberci sandığı: beklemesiz açan için günlük sınır
+function sandikDoldu() {
+  return habercisiz() && (reklamKayit().gunSandik ?? 0) >= REKLAM.habercisizGunSandik;
+}
+function sandikKazan() {
+  if (sandikDoldu()) return null;
   let r = reklamKayit(),
-    t = P();
-  if (t.magaza?.reklamsiz || muhurAktif()) return !1;
-  if (!((t.bestStars?.[REKLAM.gecisIlkBolum] ?? 0) > 0)) return !1;
-  // son 4 dakikada ödüllü reklam izlendiyse (ganimet, İkinci Şans, sandık) geçiş reklamı çıkmaz
-  if (Date.now() - (r.odulluZaman ?? 0) < REKLAM.gecisDakika * 6e4) return !1;
-  if ((r.savas ?? 0) - (r.gecisSavas ?? -99) < REKLAM.gecisSavasAraligi) return !1;
-  if (Date.now() - (r.gecisZaman ?? 0) < REKLAM.gecisDakika * 6e4) return !1;
-  return !0;
-}
-function gecisReklami(e, devam) {
-  if (!gecisGerekli()) return devam();
-  let r = reklamKayit();
-  ((r.gecisSavas = r.savas ?? 0), (r.gecisZaman = Date.now()), j());
-  if (window.HanedanReklam?.gecis) return void window.HanedanReklam.gecis().finally(devam);
-  let kap = e.add.container(0, 0).setDepth(5000),
-    perde = e.add.rectangle(O / 2, w / 2, O * 3, w * 3, 0, 0.9).setInteractive();
-  kap.add(perde);
-  let p = e.add.container(O / 2, w / 2);
-  // N112: içeriğe göre boylanır; geri sayım rozetle, düğme aynı yerde belirir
-  let ac = e.add.text(0, 0, m("reklam.gecisDemo"), { ...z(26, "#e9e1cc", "700"), align: "center", wordWrap: { width: 680, useAdvancedWrap: !0 } }).setOrigin(0.5, 0),
-    PH = 110 + 14 + ac.displayHeight + 22 + 76 + 22 + 90 + 44,
-    top = -PH / 2,
-    yT = top + 110 + 14,
-    yS = yT + ac.displayHeight + 22 + 38,
-    yD = yS + 38 + 22 + 45;
-  (kap.add(p), p.add(pe(e, 0, 0, 820, PH, m("reklam.gecisBaslik"))));
-  (ac.setY(yT), p.add(ac));
-  let n = REKLAM.demoSaniye,
-    sy = bildirimMuhru(e, 0, yS, 34, n),
-    syT = sy.list[1];
-  p.add(sy);
-  let zm = setInterval(() => {
-    if (!kap.scene) return clearInterval(zm);
-    n--;
-    if (n > 0) return void syT.setText(String(n));
-    (clearInterval(zm), sy.destroy(), p.add(F(e, 0, yD, 300, 90, m("reklam.gecisGec"), () => (kap.destroy(), devam()), "gold", { size: 30 })));
-  }, 1e3);
+    n = (r.sandikToplam = (r.sandikToplam ?? 0) + 1),
+    gn = (r.gunSandik = (r.gunSandik ?? 0) + 1),
+    buyuk = n % REKLAM.buyukSandikHer === 0,
+    rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)),
+    el = buyuk ? REKLAM.buyukSandik : gn > REKLAM.yorgunEsik ? rnd(REKLAM.yorgunMin, REKLAM.yorgunMax) : rnd(REKLAM.sandikMin, REKLAM.sandikMax);
+  if (!buyuk && gn <= REKLAM.gunIlkCift) el *= 2;
+  let t = P();
+  ((t.diamonds = (t.diamonds ?? 0) + el), j());
+  return { el, buyuk };
 }
 // Zafer ekranı: haberciyi dinle -> ganimet katlanır (ilk seferde x3). 1. bölümde Aldric öğretir.
 function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
@@ -28290,7 +28436,7 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
     y,
     290,
     84,
-    m(ilk ? "reklam.katlaIlk" : "reklam.katla", { n: kat }),
+    m(habercisiz() ? "reklam.alKat" : ilk ? "reklam.katlaIlk" : "reklam.katla", { n: kat }),
     async () => {
       if (mesgul) return;
       mesgul = !0;
@@ -28322,13 +28468,13 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
         }
     },
     "blue",
-    { size: 32, icon: "ikon_oynat" },
+    { size: 32, icon: habercisiz() ? null : "ikon_oynat" },
   );
   (o.add(d), sc.tweens.add({ targets: d, scale: 1.05, duration: 800, yoyo: !0, repeat: -1, ease: "Sine.InOut", delay: 2400 }));
   // 1. bölüm: Aldric haberciyi tanıtır (yalnız ilk kez, oyuncuyu zorlamadan).
   // Geniş ekranda soldaki tam boy kahramanın konuşma balonu olur; bilgileri örtmez.
   let bal = null;
-  if (ilk && e.stageId === 1 && !sc.b?.gunluk) {
+  if (ilk && e.stageId === 1 && !sc.b?.gunluk && !habercisiz()) {
     let yan = O / 2 - 560 * ok,
       genis = sc.genisSonuc && yan >= 150,
       BW = genis ? 450 : 560,
@@ -28362,6 +28508,7 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
 // Ödüllü reklam: uygulamada yerel köprü (AdMob) varsa gerçek reklam; web demosunda 5 sn'lik haberci ekranı.
 // Sonuç: izlendi -> true, vazgeçildi/başarısız -> false.
 function reklamIzle(e, yer) {
+  if (habercisiz()) return (reklamSay(), Promise.resolve(!0));
   if (window.HanedanReklam?.odullu)
     return Promise.resolve(window.HanedanReklam.odullu(yer))
       .then((ok) => (ok && reklamSay(), !!ok))

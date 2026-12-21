@@ -3,7 +3,14 @@ const { oku, kullanici } = require("./ortak");
 const { gecersiz, yok, yetkisiz, sinir, kimlik } = require("../cekirdek/hata");
 const S = require("../cekirdek/skor");
 const L = require("../cekirdek/lig");
+const D = require("../cekirdek/dunya");
+const davet = require("./davet");
 const Z = require("../cekirdek/zaman");
+const G = require("../cekirdek/gorunum");
+
+const { createHash } = require("node:crypto");
+// Gölge kaydının belge adı oyuncu kimliğini açığa vurmaz.
+const golgeKimlik = (uid, hafta) => createHash("sha256").update(uid + ":" + hafta).digest("hex").slice(0, 32);
 
 const GUNLUK_DENEME = 1; // "tek deneme + sıralama" (onay_bekleyen 11)
 
@@ -53,12 +60,23 @@ async function denemeBitir(db, uid, { denemeId, ozet } = {}, simdi) {
     const ligRef = db.doc("lig_gruplari/" + grupId + "/lig_uyeleri/" + uid);
     const ligUye = await oku(tx, ligRef);
     const artis = Math.max(0, r.puan - (g?.puan || 0));
+    const golgeRef = db.doc("golgeler/" + golgeKimlik(uid, hafta)), golge = await oku(tx, golgeRef);
+    const meclisRef = db.doc("kullanicilar/" + uid + "/sayaclar/meclis"), sayac = await oku(tx, meclisRef);
+    const davetYaz = await davet.ilkSavas(tx, db, uid, k, ozet, simdi); // okumalarını yapar, yazan işlevi döndürür
     // --- yazmalar ---
+    davetYaz();
+    tx.set(meclisRef, D.sayacEkle(sayac, Z.haftaNo(simdi), Z.gunNo(simdi), ozet));
+    // N144 gölge kuşatma kaydı: tohum + skor. Şüpheli (kusursuz ve en hızlıya yakın) sonuç gölge olmaz.
+    if (!r.supheli && r.puan > 0) {
+      const { tohum, bolum, kural } = d.senaryo, tarih = Z.gunTarih(d.acildi);
+      const kayitlar = [...(golge?.kayitlar || []), { tohum, bolum, kural, puan: r.puan, tarih }].slice(-7);
+      tx.set(golgeRef, { kaynakUid: uid, hafta, kademe: k.lig, puan: kayitlar.reduce((s, x) => s + x.puan, 0), t: simdi, tarih, kayitlar });
+    }
     if (artis > 0 || !g) {
-      tx.set(yol(donem.gunluk), { uid, ad: k.ad, puan: Math.max(r.puan, g?.puan || 0), t: simdi });
-      tx.set(yol(donem.haftalik), { uid, ad: k.ad, puan: (h?.puan || 0) + artis, t: simdi });
-      tx.set(yol(donem.aylik), { uid, ad: k.ad, puan: (a?.puan || 0) + artis, t: simdi });
-      tx.set(ligRef, { uid, ad: k.ad, puan: (ligUye?.puan || 0) + artis, t: simdi });
+      tx.set(yol(donem.gunluk), { gercek: true, uid, ad: k.ad, ...G.alanlar(k), puan: Math.max(r.puan, g?.puan || 0), t: simdi });
+      tx.set(yol(donem.haftalik), { gercek: true, uid, ad: k.ad, ...G.alanlar(k), puan: (h?.puan || 0) + artis, t: simdi });
+      tx.set(yol(donem.aylik), { gercek: true, uid, ad: k.ad, ...G.alanlar(k), puan: (a?.puan || 0) + artis, t: simdi });
+      tx.set(ligRef, { gercek: true, uid, ad: k.ad, ...G.alanlar(k), puan: (ligUye?.puan || 0) + artis, t: simdi });
     }
     const sonuc = { kabul: true, puan: r.puan, grupId };
     tx.set(ref, { ...d, sonuc, supheli: r.supheli });
@@ -69,18 +87,36 @@ async function denemeBitir(db, uid, { denemeId, ozet } = {}, simdi) {
 // Haftanın ilk puanında aynı kademede açık bir gruba yerleşir; tekrar çağrılması güvenlidir.
 async function ligeYerlestir(db, uid, hafta) {
   const uyelikRef = db.doc("kullanicilar/" + uid + "/lig_uyelikleri/" + hafta);
+  const onceki = (await uyelikRef.get()).data();
+  if (onceki) return onceki.grupId;
+  // gölge adayları transaction dışında okunur (yalnız geçmiş haftalar)
+  const kademe = (await db.doc("kullanicilar/" + uid).get()).data()?.lig ?? 0;
+  const haftalar = [1, 2, 3, 4].map((n) => hafta - n);
+  const adaylar = (await db.collection("golgeler").where("kademe", "==", kademe).where("hafta", "in", haftalar).limit(60).get()).docs.map((d) => d.data());
   return db.runTransaction(async (tx) => {
     const k = await kullanici(tx, db, uid), uyelik = await oku(tx, uyelikRef);
     if (uyelik) return uyelik.grupId;
     const sayacRef = db.doc("lig_sayaclari/" + hafta + "_" + k.lig);
-    let sayac = (await oku(tx, sayacRef)) || { grup: 0, sayi: 0 };
-    if (sayac.sayi >= L.GRUP) sayac = { grup: sayac.grup + 1, sayi: 0 };
+    let sayac = await oku(tx, sayacRef);
+    if (!sayac) {
+      // haftanın grup boyu, geçen haftanın bu kademedeki gerçek oyuncu sayısından bir kez belirlenir
+      const gecen = await oku(tx, db.doc("lig_sayaclari/" + (hafta - 1) + "_" + k.lig));
+      sayac = { grup: 0, sayi: 0, toplam: 0, golge: 0, boy: L.grupBoyu(gecen?.toplam || 0) };
+    }
+    if (sayac.sayi >= sayac.boy) sayac = { ...sayac, grup: sayac.grup + 1, sayi: 0, golge: 0 };
     const grupId = hafta + "_" + k.lig + "_" + sayac.grup;
-    tx.set(sayacRef, { grup: sayac.grup, sayi: sayac.sayi + 1 });
+    const satir = (i) => db.doc("lig_gruplari/" + grupId + "/lig_uyeleri/golge_" + i);
+    let golge = sayac.golge;
+    if (sayac.sayi === 0) {
+      const secilen = D.golgeSec(adaylar, sayac.boy - 1, uid, grupId);
+      tx.set(db.doc("lig_gruplari/" + grupId), { hafta, kademe: k.lig, kapandi: false });
+      secilen.forEach((g, i) => tx.set(satir(i), D.golgeSatiri(g)));
+      golge = secilen.length;
+    } else if (golge > 0 && sayac.sayi + 1 + golge > sayac.boy) tx.delete(satir(--golge)); // gerçek oyuncu gölgenin yerini alır
+    tx.set(sayacRef, { ...sayac, sayi: sayac.sayi + 1, toplam: sayac.toplam + 1, golge });
     tx.set(uyelikRef, { uid, grupId, hafta });
-    if (sayac.sayi === 0) tx.set(db.doc("lig_gruplari/" + grupId), { hafta, kademe: k.lig, kapandi: false });
     // üye belgesi hemen yazılır: hiç puanlanmadan yarıda kalsa da grupta yeri bellidir
-    tx.set(db.doc("lig_gruplari/" + grupId + "/lig_uyeleri/" + uid), { uid, ad: k.ad, puan: 0, t: 0 });
+    tx.set(db.doc("lig_gruplari/" + grupId + "/lig_uyeleri/" + uid), { gercek: true, uid, ad: k.ad, ...G.alanlar(k), puan: 0, t: 0 });
     return grupId;
   }, { maxAttempts: 25 });
 }

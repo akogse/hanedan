@@ -7,6 +7,13 @@
       "valueType": "JSON",
       "description": "Günlük teklifler ve etkinlik takvimi (teklif.js denetle() ile doğrulanır)"
     },
+    "gelir": {
+      "defaultValue": {
+        "value": "{\"genel\": {\"teklifAcik\": true, \"teklifSaat\": 48, \"sonDirenisSn\": 8}, \"gruplar\": {\"a\": {}, \"b\": {}}}"
+      },
+      "valueType": "JSON",
+      "description": "N142 A/B: kaynak/gelir.js uzakAyarUygula (istemci henüz bağlı değil)"
+    },
     "cevrimici_acik": {
       "defaultValue": {
         "value": "false"

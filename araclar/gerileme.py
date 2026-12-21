@@ -169,7 +169,7 @@ def _():
 var('giris_odulu_muhur_anim', 'N128: muhur_basma animasyonu bağlı değil', r'sayfaIste\(this, \["efx_muhur_basma"\]', yer=r'takvimAc\(\) \{')
 var('giris_odulu_muhur_oynar', 'N128: mühür basma videosu oynatılmıyor', r'p9Efx\(this, "efx_muhur_basma"', r'Ie\("muhur_basma"', yer=r'takvimAn\(')
 var('giris_odulu_reklamsiz', 'N104: reklam gelmezse düğme sessizce ölüydü', r'katla\.setEnabled\(!1\)', r'"takvim\.reklamYok"', yer=r'takvimAc\(\) \{')
-var('giris_odulu_ikon_dugme', 'N97: "İkiye katla" simgesi emoji yerine görsel', r'"takvim\.katla"\)[^\n]*icon: "ikon_oynat"')
+var('giris_odulu_ikon_dugme', 'N97: "İkiye katla" simgesi emoji yerine görsel', r'"takvim\.katla"[^\n]*icon: [^\n}]*"ikon_oynat"')
 
 # ---------------------------------------------------------------- oynanış yerleşimi
 var('boyut_takvim_perde', 'N90: Giriş Ödülü rehberin hemen ardından açılıyordu', r'!this\.rehberGosterildi && takvimHazir\(\)')
@@ -225,8 +225,33 @@ def _():
 
 @kontrol('kd_sezon_kapali', 'N138: sezon/üyelik oyuncuya kapalı')
 def _():
-    ac = [d for d in ('kaynak/oyun.js', 'kaynak/derle.py', 'index.html') if re.search(r'EkonomiSezon|ekonomi_sezon', oku(d))]
+    ac = [d for d in ('kaynak/oyun.js', 'kaynak/derle.py', 'index.html') if re.search(r'EkonomiSezon|ekonomi_sezon|kozmetik\.js|var Kozmetik\b|Kozmetik\.ACIK = ', oku(d))]
     return [f'kapalı modül bağlanmış: {ac}'] if ac else []
+
+@kontrol('gelir_kurallari', 'N142: teklif (48 sa, bir kez), son direniş sıralama modlarında kapalı, uzak ayar ağsız')
+def _():
+    r = subprocess.run(['node', '--test', yol('araclar', 'gelir_testi.js')], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return [] if r.returncode == 0 else ['node --test araclar/gelir_testi.js kırmızı']
+
+@kontrol('sahte_profil_yasagi', 'N144: sıralama/lig/ittifak/sohbet kaydı \'gercek\' bayrağı olmadan oyuncu gibi görünemez (birim testleri, sahte db)')
+def _():
+    r = subprocess.run(['node', '--test', yol('sunucu', 'test', 'dunya.test.js')], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return [] if r.returncode == 0 else ['node --test sunucu/test/dunya.test.js kırmızı']
+
+@kontrol('kozmetik_kurallari', 'N143: sahiplik, güç yalnız seferde ve en çok %8, kapalı (birim testleri)')
+def _():
+    r = subprocess.run(['node', '--test', yol('araclar', 'kozmetik_testi.js')], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return [] if r.returncode == 0 else ['node --test araclar/kozmetik_testi.js kırmızı']
+
+@kontrol('hanedan_rutbesi', 'N142-8: rütbe yalnız statü (güç vermez), oyuncuya kapalı')
+def _():
+    r = subprocess.run(['node', '--test', yol('araclar', 'rutbe_testi.js')], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return [] if r.returncode == 0 else ['node --test araclar/rutbe_testi.js kırmızı']
+
+@kontrol('yorum_nobeti', 'N142-7: yorum nöbeti sayımı ve artış uyarısı (örnek veri, ağsız)')
+def _():
+    r = subprocess.run([sys.executable, yol('araclar', 'yorum_testi.py')], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return [] if r.returncode == 0 else ['python araclar/yorum_testi.py kırmızı']
 
 @kontrol('derleme_guncel', 'Birleştirmede index.html eski kalır: kaynaktaki düzeltme oyuna gitmez')
 def _():
@@ -234,7 +259,7 @@ def _():
         t = yol(m.group(1))
         if not os.path.exists(t): return m.group(0)
         with open(t, 'rb') as f: return '"' + m.group(1) + '?v=' + hashlib.md5(f.read()).hexdigest()[:8] + '"'
-    bek = oku('kaynak/sablon.html').replace('/*OYUN_KODU*/', re.sub(r'"((?:assets|ses|canli|acilis)/[^"?]+)"', izli, oku('kaynak/vakayiname.js') + oku('kaynak/analitik.js') + '\n' + oyun()))
+    bek = oku('kaynak/sablon.html').replace('/*OYUN_KODU*/', re.sub(r'"((?:assets|ses|canli|acilis)/[^"?]+)"', izli, oku('kaynak/vakayiname.js') + oku('kaynak/gelir.js') + oku('kaynak/analitik.js') + '\n' + oyun()))
     return [] if bek == oku('index.html') else ['index.html kaynakla uyuşmuyor: python kaynak/derle.py']
 
 @kontrol('eksik_dosya', 'Koddaki görsel/ses yolu dosyasız (eksik doku, sessiz an)')
@@ -289,6 +314,22 @@ var('brf_zemin_cerceve', 'N93: pencere zemini çerçeveye taşıyordu', r'a\.wid
 var('uygulama_siyah_video', 'N69: uygulamada video sessiz / açılışta siyah dışında görüntü', r'setMute\(!uygulamaMi\(\)\)', r'if \(uygulamaMi\(\)\) \{\s*\n\s*\(Ge\(this\), this\.cameras\.main\.setBackgroundColor\("#000000"\)')
 var('destek_dugmesi', 'N60/N62: destek e-postası / geri bildirim', r'function destekAc\(', r'DESTEK_EPOSTA = "[^"]+@')
 
+# ---------------------------------------------------------------- tur 3 bağımsız göz: savaş, mini oyun, sonuç ekranları
+var('t3b_krem_govde', 'Krem gövde yazısı altın sanılıp paragrafa gradyan biniyordu', r'doy >= 0\.5 && d >= 0\.2\) return "altin"')
+var('t3b_cok_satir_duz', 'Çok satırlı altın yazıda renk gradyanı paragrafın tümüne biniyordu', r'getWrappedText\([^\n]*\)\.length > 1')
+var('t3b_dugme_kontur', 'Düğme etiketinde her yüzde aynı kalın siyah kontur', r'const DUGME_KONTUR', r't\.__konturRenk = DUGME_KONTUR\[renk\]')
+var('t3b_dugme_orta', 'Küçük düğmede yazı plakanın altında kalıyordu', r'orta0 = g\.height / 2 - 3\.5')
+var('t3b_dalga_onizleme', 'Dalga önizleme madalyonları bilgi kartının altından taşıyordu', r'setVisible\(gor && !this\.infoCard\)')
+var('t3b_boru_yeri', 'Boru düğmesi kulenin / kışlanın / yuvanın üstüne biniyordu', r'paths\[s\.path\]\.at\(this\.boruYeri\(s\)\)')
+var('t3b_boru_perde', 'Boru ikinci şans karartmasının ve bilgi kartının üstünde kalıyordu', r'!this\.sansAcik && !this\.infoCard')
+yok('t3b_kodla_bayrak', 'Yol girişinde kodla çizilmiş üçgen bayrak', r'fillTriangle\(p\.x \+ 42')
+yok('t3b_kodla_iz', 'Kaymış menünün izi kodla çizilmiş düz daire dizisiydi', r'g\.fillCircle\(px, py, rr\)')
+var('t3b_bilgi_menzil', 'Bilgi kartı açıkken seçili yapı sahada belli değildi', r'this\.bilgiMenzili = this\.b\.rangeCircle')
+var('t3b_kur_fiyat', 'Onaylarken fiyat kayboluyordu', r'm\("hud\.kur"\) \+ " " \+ l')
+var('t3b_mini_plaka', 'Mini oyun yönergesi / sayacı resmin üstünde plakasızdı', r'this\.miniPlaka\(t, ipucu\)', r'etk\.okcu\.ipucu', r'etk\.mahzen\.ipucu')
+var('t3b_yildiz_nedeni', '3 yıldızlı zaferde boş 4./5. yuvanın nedeni yazmıyordu', r'end\.yildizKahramanca')
+var('t3b_zirh_onerisi', 'Aldric Balista derken öneri listesinde Balista yoktu', r'zirh: \["velmora", \["ballista"')
+
 # ---------------------------------------------------------------- görsel kilidi (birleştirmede eski dosya geri gelirse)
 KILIT = 'araclar/gerileme_kilit.json'
 KILITLI_GORSEL = (
@@ -296,6 +337,9 @@ KILITLI_GORSEL = (
     + ['assets/ktx/anim_kh_zafer_%s.ktx2' % k for k in ('aldric', 'sarya', 'thorgar', 'velmora')]
     + ['assets/anim_boss_ulu_kurt_saldiri.webp', 'assets/kl/anim_boss_ulu_kurt_saldiri.webp', 'assets/ktx/anim_boss_ulu_kurt_saldiri.ktx2', 'assets/ktx/kl/anim_boss_ulu_kurt_saldiri.ktx2', 'assets/efx_muhur_basma.webp']
     + ['assets/%s.webp' % k for k in ('alindi_muhru', 'dg_k_ana', 'dg_k_ikincil', 'dg_k_pasif', 'dg_k_tehlike', 'ikon_hazine_kucuk', 'ikon_hilal_kizil', 'ikon_ok_sag', 'ikon_ok_sol', 'ikon_soru', 'logo_seffaf', 'muhur_bos', 'nokta_bos', 'nokta_dolu', 'ogretici_iz', 'ui_yazi_alani', 'yetenek_bag_bos', 'yetenek_bag_dolu', 'yetenek_dugum_bos', 'yetenek_dugum_dolu', 'yetenek_dugum_siradaki')])
+# N146(2): animasyon kusurları; sayfa + küçük kopyalar kilitli, silinen eski KTX2 geri gelmemeli (kilitte None)
+N146 = ('dusman_kurt_olum', 'boss_goblin_sefi_olum', 'boss_iskar_olum', 'dusman_gargoyle_olum', 'boss_kemik_krali_yetenek', 'boss_garrik_saldiri')
+KILITLI_GORSEL += [p for k in N146 for d in ('', 'k/', 'kl/') for p in ('assets/%sanim_%s.webp' % (d, k), 'assets/ktx/%sanim_%s.ktx2' % (d, k))]
 KILITLI_ANIM = ['anim_kh_zafer_%s' % k for k in ('aldric', 'sarya', 'thorgar', 'velmora')] + ['anim_boss_ulu_kurt_saldiri']
 
 def md5(p):
@@ -390,15 +434,20 @@ def _():
     return [f'cam listesinde: {a}' for a in re.findall(r"'(\w+)': \(", m.group(0)) if re.search(r'parsomen|tomar|kurdele|madalyon|muhur|vakayiname|mektup', a)]
 
 # mağaza, reklam, gizlilik
-@kontrol('reklam_siniri', 'N58: geçiş reklamı sınırı gevşetilmiş (ilk 5 bölüm, 3 savaşta bir, en az 3 dk)')
+@kontrol('gecis_reklami_yok', 'N141: zorunlu (bölüm arası geçiş) reklam kalktı; kod, birim kimliği ya da yorum geri gelmemeli')
 def _():
+    desen = r'(?i)interstitial|gecisReklam|gecisGerekli|gecisZaman|reklam\.gecis|HanedanReklam\??\.gecis|ge[çc]i[şs] reklam|3940256099942544/(4411468910|1033173712)'
+    dosyalar = ['kaynak/' + d for d in sorted(os.listdir(yol('kaynak'))) if d.endswith(('.js', '.html'))] + ['index.html', 'codemagic.yaml', 'capacitor.config.json']
     out = []
-    for ad, en_az in (('gecisIlkBolum', 5), ('gecisSavasAraligi', 3), ('gecisDakika', 3)):
-        m = re.search(r'(?m)^\s+' + ad + r': (\d+)', oyun())
-        if not m or int(m.group(1)) < en_az: out.append(f'{ad} < {en_az}')
-    g = govde(r'function gecisGerekli\(')
-    out += [f'gecisGerekli içinde yok: {d}' for d in ('reklamsiz', 'muhurAktif', 'odulluZaman', *[f'REKLAM.{a}' for a in ('gecisIlkBolum', 'gecisSavasAraligi', 'gecisDakika')]) if d not in g]
+    for d in dosyalar:
+        m = re.search(desen, oku(d))
+        if m: out.append(f'{d}: {m.group(0)}')
     return out
+
+@kontrol('habercisiz_testleri', 'N141: Habercisiz Krallık sahibine anında ödül, günlük sınır korunur (birim testleri)')
+def _():
+    r = subprocess.run(['node', '--test', yol('araclar', 'habercisiz_testi.js')], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return [] if r.returncode == 0 else ['node --test araclar/habercisiz_testi.js kırmızı']
 
 @kontrol('reklam_izin_sirasi', 'N58: önce AB onay formu, sonra iOS izleme izni; reddedilirse kişiselleştirilmemiş')
 def _():
@@ -472,7 +521,7 @@ def statik(sec=None):
 # ---------------------------------------------------------------- görsel denetim 21 Ara (brifing, harita, savaş menüleri)
 var('brf_tam_boy', 'Brifing 0,92 ölçeğe küçültülüyordu; yazılar okuma boyunun altında', r'\(t\.ustPay = 18\), \(t\.ustGizle = !0\)', r'SG = TR - TL - 50')
 var('brf_komutan_ad_arasi', 'Yan yana komutan adları bitişiyordu', r'AG = ADIM - 24')
-var('halka_menu_hud', 'Kule menüsü HUD düğmelerinin altında kalıyordu; bağlantı düz çizgiydi', r'for \(let \[c0, d0, c1, d1\] of yasak\)', r'fillCircle\(px, py, rr\)', yer=r'class Zt \{')
+var('halka_menu_hud', 'Kule menüsü HUD düğmelerinin altında kalıyordu; bağlantı düz çizgiydi', r'for \(let \[c0, d0, c1, d1\] of yasak\)', r'"nokta_dolu"\)\.setDisplaySize', yer=r'class Zt \{')
 var('harita_disi_dikissiz', 'Harita dışı karartması dikey şeritler bırakıyordu', r'k\.fillGradientStyle\(0, 0, 0, 0, \.\.\.al\)')
 var('bilgi_karti_kapat', 'Kule bilgi kartında kapatma düğmesi yoktu', r'ds\(this, CW / 2 - 44', yer=r'towerInfo\(e\) \{')
 
@@ -570,6 +619,103 @@ def b_ogretici_kart(pg, o):
     pg.wait_for_timeout(3000)
     return []
 
+# N143: kozmetik gücü gerçek savaşta. Modül sayfaya yalnız bu test için eklenir; döngü uyutulur, savaş sabit adımla yürür.
+_KOZ_JS = """async ([ayar, giyin]) => {
+  const g = window.__game, K = window.Kozmetik, B = g.scene.getScene('Battle'), P0 = Object.getPrototypeOf(B);
+  g.loop.wake(); g.scene.getScenes(true).forEach(x => x.scene.key !== 'Arka' && g.scene.stop(x.scene.key));
+  await new Promise(r => setTimeout(r, 300));
+  localStorage.clear(); it('tr'); const s = P();
+  // P() bellekteki kayıttır: her koşu aynı kayıtla başlar
+  window.__kozTaban ??= JSON.stringify(s); for (const k of Object.keys(s)) delete s[k]; Object.assign(s, JSON.parse(window.__kozTaban));
+  Object.assign(s, { lang: 'tr', identity: 'commander', kingdom: 'Test', sefer: 2, hero: 'velmora', mapSeen: 40 });
+  s.bestStars = {}; for (let i = 1; i <= 32; i++) s.bestStars[i] = 3;
+  s.rehber = { ilk: 1, z1: 1, z2: 1, z3: 1, z8: 1, hz: 1, el: 1 }; s.seenTowers = Object.keys(oe); s.seenEnemies = Object.keys(Te);
+  s.tutorialDone = { basics: 1, hero: 1, spell: 1, rally: 1, branch: 1, combo: 1, burn: 1, mine: 1, flying: 1, fusion: 1 };
+  s.perdeGor = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1 };
+  if (giyin) { for (const u of K.URUNLER) K.satinAlindi(s, u.id); K.setKusan(s, 'kizil_ay'); }
+  j();
+  const H = g.scene.getScene('Hud'), HP = Object.getPrototypeOf(H), modal = HP.modal; HP.modal = () => Promise.resolve();
+  const zar = Math.random, tohumla = (k = 0) => { let t = 12345 + k * 7919; Math.random = () => ((t = (t * 1664525 + 1013904223) >>> 0) / 4294967296); Phaser.Math.RND.sow(['koz']); };
+  const create = P0.create; let hazir = false;
+  P0.create = function (...a) { tohumla(); create.apply(this, a); g.loop.sleep(); hazir = true; };
+  // efekt ve ses savaş zarından (Math.random) pay alır, saldırı sayfası inmişse atış gecikir: ikisi de inen dosyaya bağlı.
+  // Test ikisini de susturur; savaş kuralları aynen çalışır.
+  const sesV = window.V, sesIe = window.Ie; window.V = window.Ie = () => {};
+  const bos = () => new Proxy(function () {}, { get: (h, k) => (k === 'then' ? undefined : bos()), apply: () => bos() });
+  try {
+    tohumla();
+    g.scene.start('Battle', { stageId: 9, ...ayar });
+    for (let i = 0; i < 900 && !hazir; i++) await new Promise(r => setTimeout(r, 100));
+    if (!hazir) return { hata: 'savaş açılmadı' };
+    const sc = g.scene.getScene('Battle');
+    tohumla();
+    sc.ikinciSans = true; sc.zincir = 0; sc.zSon = undefined; sc.zMax = 0; sc.elitSay = 0;
+    sc.fx = bos();
+    const turler = K.KULELER;
+    turler.forEach((t, i) => i < sc.stage.buildSpots.length && sc.placeTower(i, t, 1));
+    for (const t of sc.towers) if (t) t.playAttack = () => 0;
+    const atis = {}, iz = [], once = new Map();
+    let dusman = 0;
+    for (let n = 0; n < 1500 && !sc.ended; n++) {
+      if (!sc.waves.spawning && !sc.enemies.length && sc.waves.index + 1 < sc.waves.total) sc.startNextWave();
+      // oyun saati de sabit adımla: döngü uyurken time.now donar ve önceki koşudan kalan an farkı sonuca karışır
+      tohumla(n + 1); sc.time.now = 1e7 + n * 50; sc.paused = false; sc.speed = 1 / (window.OYUN_TEMPO || 1); sc.update(1e7 + n * 50, 50);
+      // atışta atanan bekleme (yalnız yükseldiği adım)
+      for (const t of sc.towers) if (t && t.def.id !== 'barracks') { if (t.cd > (once.get(t) ?? Infinity) + 1e-9) atis[t.def.id] = Math.max(atis[t.def.id] ?? 0, t.cd / t.lv.rate); once.set(t, t.cd); }
+      dusman = Math.max(dusman, sc.enemies.length);
+      if (n % 25 === 0) iz.push([sc.gold, sc.castleHp, sc.kills, sc.enemies.length, Math.round(sc.enemies.reduce((a, e) => a + e.dist + e.hp, 0))].join(':'));
+    }
+    const asker = sc.towers.find(t => t && t.def.id === 'barracks')?.soldiers[0]?.rate ?? null;
+    return { iz: iz.join(' '), kale: sc.castleMax, atis, asker, dusman, oldurme: sc.kills, koz: sc.koz };
+  } finally { window.V = sesV; window.Ie = sesIe; P0.create = create; HP.modal = modal; Math.random = zar; }
+}"""
+
+def _fark(a, b):
+    for k in a:
+        if a[k] != b[k]:
+            if k != 'iz': return f'{k}: {a[k]} / {b[k]}'
+            x, y = a[k].split(), b[k].split()
+            i = next((i for i, (p, q) in enumerate(zip(x, y)) if p != q), min(len(x), len(y)))
+            return f'iz[{i}]: {x[i:i+1]} / {y[i:i+1]}'
+
+def b_kozmetik_guc(pg, o):
+    pg.add_script_tag(path=yol('kaynak', 'kozmetik.js'))
+    pg.evaluate("()=>{ window.__kozAcik = Kozmetik.ACIK; Kozmetik.ACIK = true; }")
+    out = []
+    def kos(ayar, giyin):
+        r = pg.evaluate(_KOZ_JS, [ayar, giyin])
+        if r.get('hata'): raise RuntimeError(r['hata'])
+        return r
+    # ısınma: bölümün sayfaları savaş sırasında da iner; ilk koşular eksik kare sayısıyla farklı yürüyebilir.
+    # Kozmetiksiz koşu art arda iki kez aynı çıkınca karşılaştırma tabanı olur.
+    def taban(ayar):
+        once = kos(ayar, False)
+        for _ in range(6):
+            pg.wait_for_timeout(2000)
+            r = kos(ayar, False)
+            if r == once: return r
+            fark, once = _fark(once, r), r
+        out.append(f'{ayar}: aynı tohum aynı sonucu vermiyor, karşılaştırma geçersiz ({fark})')
+        return once
+    try:
+        rekabet = [('günlük', {'gunluk': 'cam', 'etk': 'gunluk'}), ('haftalık', {'gunluk': 'devler', 'etk': 'haftalik', 'kurallar': ['devler', 'akin']}),
+                   ('akın', {'gunluk': 'akin', 'etk': 'akin', 'kurallar': ['akin']}), ('sonsuz', {'stageId': 99}), ('Kızıl Ay', {'stageId': 199}),
+                   ('lig', {'mod': 'lig'}), ('sıralı/boss', {'sirali': True}), ('demir', {'mod': 'demir'})]
+        for ad, ayar in rekabet:
+            a, b = taban(ayar), kos(ayar, True)
+            if not a['oldurme']: out.append(f'{ad}: savaş yürümedi (öldürme yok)')
+            if a != b or b['koz'] is not None: out.append(f'{ad}: kozmetik sonucu değiştirdi ({_fark(a, b)})')
+        a, b = taban({}), kos({}, True)
+        if not b['koz'] or a['iz'] == b['iz']: out.append('sefer: kozmetik kancası çalışmıyor')
+        oran = {'kale': b['kale'] / a['kale'], **{t: a['atis'][t] / b['atis'][t] for t in b['atis'] if b['atis'].get(t) and a['atis'].get(t)}}
+        if a['asker']: oran['kışla'] = a['asker'] / b['asker']
+        asan = {k: round(v, 4) for k, v in oran.items() if v > 1.08 + 1e-9}
+        if asan: out.append(f'sefer: artış %8 üstünde: {asan}')
+        print('  kozmetik sefer oranları:', {k: round(v, 4) for k, v in oran.items()}, 'güç', b['koz'])
+    finally:
+        pg.evaluate("()=>{ Kozmetik.ACIK = window.__kozAcik; window.Kozmetik = undefined; Math.random && localStorage.clear(); window.__game.loop.wake(); }")
+    return out
+
 TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_acilis', 'Açılışta hata paneli / eksik doku', b_acilis),
     ('t_yazi_boyu', 'N105: pencerelerde 39 punto altı yazı', b_yazi_boyu),
@@ -581,6 +727,7 @@ TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_muhur_basma', 'Giriş Ödülü mühür basma animasyonu', b_muhur_basma),
     ('t_geri_tusu', 'Android geri tuşu pencereyi kapatmıyor', b_geri_tusu),
     ('t_eksik_doku', 'Pencerelerde eksik doku / HATA paneli', b_eksik_doku),
+    ('t_kozmetik_guc', 'N143: rekabette kozmetik gücü sıfır, seferde en çok %8', b_kozmetik_guc),
     ('t_ogretici_kart', 'N99: öğretici kartında siyah kare', b_ogretici_kart),
 ]
 
@@ -690,6 +837,23 @@ var('t2_yildiz_yuva', 'Kazanılan yıldız boş yuvadan ayırt edilmiyordu', r'"
 var('t2_soluk_yazi', 'Boş rün yuvası ve kademe yazısı soluktu', r'm\("run\.bos"\), \{ \.\.\.z\(24, "#f2e6c8"', r'kd \? "#e9e1cc" : "#d0c8b4"')
 var('t2_ayricalik_karti', 'Ayrıcalık kartında başlık ve görsel çerçeve pervazına biniyordu', r'CY - CH / 2 \+ 100, G\(m\("mg\."', r'wordWrap: \{ width: CW - 150')
 var('t2_gecit_ortu', 'Geçit kareleri arasında reklam örtüsü açık kalıp sonraki ekranları örtüyordu', r'USTKAT\.splice\(0\)\.forEach', dosya='araclar/kalite_gecidi.py')
+var('t3_bulut_gizlenmez', 'Pencere açılınca kenar bulutları gizlenip harita katmanları dikdörtgen dikiş olarak açılıyordu', r'b\.manzara = !0', r'o\.depth < 100 && !o\.manzara')
+yok('t3_pencere_golgesi', 'Pencere altında/sağında düz karartma dikdörtgeni taşıyordu', r'fillRoundedRect\(-a / 2 \+ 10, -i / 2 \+ 14, a, i, 18\), n\.add\(\[o, us\(')
+var('t3_magaza_sekme', 'Mağazada seçili sekme ayırt edilmiyordu', r'b\.setAlpha\(k === sekme \? 1 : 0\.62\)')
+var('t3_konusma_ok', 'Konuşma devam oku metnin son harflerine biniyordu', r'ortaW = Math\.max\(240 \* S, gercekW \+ 140 - 30 \* S\)')
+var('t3_takvim_al', 'Giriş ödülünde "Al" pasif gri düğmeydi', r'm\("takvim\.al"\), \(\) => al\(!1\), "gold"\)')
+var('t3_ayarlar_duzen', 'Ayarlar düğme süsleri birbirine ve pencereye biniyordu', r'pe\(this, 0, 0, 880, 1000, m\("settings\.title"\)\)')
+var('t3_etkinlik_dugme', '"Başla/Oyna" düğmeleri kart çerçevesine biniyordu', r'KH / 2 - 96, 320, 84, o\.dugme')
+var('t3_canta_muhur', 'Çantada "yeni" mührü boş kırmızı daireydi', r'bildirimMuhru\(this, S / 2 - 16, -S / 2 \+ 16, 17, "!"\)')
+var('t3_guc_ayrac', 'Seçili unvan plakası üstündeki ayıracı kesiyordu', r'else if \(k !== ui - 1\) e\.add')
+var('t3_run_sec_bilgi', 'Rün seçiminde rakamın anlamı ve etki yazmıyordu', r'm\("gan\.seviye", \{ n: q\.s \}\)', r'm\("run\." \+ q\.t \+ "\.d"')
+var('t3_brifing_soz', 'Komutan sözünde "·" satır başında kalıyor, italik tırnak kesiliyordu', r'q\.text\.replace\("” · ", "”\\n"\)', r'fontStyle: "italic 800", padding: \{ left: 8, right: 8 \}')
+var('t3_onerilen_plaka', '"ÖNERİLEN" alttaki seçili kahraman adıyla karışıyordu', r'd\.add\(ot\);', r'ay = KY \+ 202')
+var('t3_kus_lekesi', 'Haritadaki kuş sürüsü mor haleli leke gibi duruyordu', r'setAlpha\(0\.9\)\.setTint\(0x3a2e24\)')
+var('t3_demirci_unvan', 'Thorgar kartında öteki kahramanlar gibi "ustası" yoktu', r'"Demirci ustası · büyüye')
+
+# ---------------------------------------------------------------- bağımsız göz tur 3 (tur3_g1/g2/g3.md): harita, brifing, menü ve pencereler
+var('t3_rozet_kilit', 'Açık/tamamlanmış bütün bölüm rozetlerinde rakamın üstünde asma kilit vardı (else zinciri kopmuştu)', r'\.setOrigin\(0\.5\),\s*\);\s*else n\.add\(de\(this\.add\.image\(0, 0, "ikon_kilit"\)')
 
 def calistir(yalniz_statik=False, sec=None):
     bulgu = statik(sec)

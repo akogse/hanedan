@@ -73,6 +73,18 @@ Plays offline. English and Turkish.
 
 "Fermanlar / Decrees" adı kural değiştiren tekrar oynama modunundur; sezon kartında kullanılmaz.
 
+## Uygulama içi ürün: Habercisiz Krallık (`com.dynastysiege.reklamsiz`, tek seferlik)
+
+| Alan | TR | EN |
+|---|---|---|
+| Ürün adı (≤30) | Habercisiz Krallık | Herald's Pass |
+| Açıklama (≤45) | Ödüller haberci beklemeden. +1.000 elmas. | Rewards without the herald. +1,000 diamonds. |
+
+Uzun anlatım (gerekirse): Ödüllü reklam düğmeleri "Ödülü Al" olur ve ödülü anında verir; ödül aynıdır. Haberci Sandığı günde en çok 20 kez açılır. Satın alma "Satın alımları geri yükle" ile döner.
+Long form: Rewarded-ad buttons become "Claim reward" and pay at once; the rewards are the same. The Herald's Chest opens up to 20 times a day. "Restore purchases" brings it back.
+
+Oyunda zorunlu (kendiliğinden açılan) reklam yoktur; yalnız oyuncunun istediği ödüllü reklam vardır.
+
 ## Destek ve gizlilik
 - Destek e-postası: dynastysiege.support@gmail.com
 - Destek URL'si: https://akogse.github.io/hanedan/gizlilik.html (sayfanın "İletişim / Contact" bölümü)

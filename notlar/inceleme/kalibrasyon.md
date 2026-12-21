@@ -34,3 +34,10 @@ Sonuç: göz %100 olmadan 'GEÇİT TEMİZ' veremez. Profile 4 genel ölçüt ekl
 
 Kümülatif: 17/17. KARAR (çalışan): göz bundan sonra İKİ temiz bakış olarak çalışır: genel oyuncu gözü + yalnız malzeme ve yazı bakan sanat yönetmeni gözü; 'temiz' için ikisi de bulgusuz olmalı.
 DİKKAT: N132'nin istediği "baştan, 17 vakanın tamamı yeni oturumla" tekrar yapılmadı (maliyet). Bu yüzden 'KALİBRASYON TAMAM' yazmıyorum; inceleyen isterse tam tekrar koşulur.
+
+## N145 tam tekrar (17 vaka, yeni temiz oturumlar: 4 oyuncu gözü + 2 sanat yönetmeni gözü)
+Ham raporlar: `bagimsiz/kalibrasyon/tam_tekrar/`.
+- İlk denemede bulunan: **16/17** (01-14, 16, 17).
+- Vaka 15 (düz mavi boya gibi düğme/sekme yüzü) ilk denemede yalnız eş kare 14'ün altında yazılmıştı, sayılmadı. Yalnız 15 ile ilk tekrar (m15): kaçırdı. Profile 'Yüzey testi' eklendi; ikinci tekrar (m15b): buldu (7. sıradan sonra, 'sekme ve fiyat düğmelerinin düz boyalı yüzü').
+- Sonuç: 17/17, ama ilk denemede değil. 'KALİBRASYON TAMAM' kararı inceleyenin.
+- Gözlem: düz yüz kusurunu göz önem sırasında geriye koyuyor; tek başına güvenilir değil. Öneri: bu kusur için geçide ölçülebilir bir kontrol de eklenebilir (düğme yüzünde ton çeşitliliği).

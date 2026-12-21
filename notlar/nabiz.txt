@@ -15,3 +15,20 @@
 21.12 19:24 | N132: kumulatif 17/17 (iki goz: genel + malzeme/yazi); tam bastan tekrar yapilmadi, istersen kosarim. Push edildi
 21.12 19:25 | PUSH Kol E (N139, kapali; emulator Java bekliyor). Goz tur2 duzeltme suruyor
 21.12 19:27 | ALDIM N140: metin/tasarim + PrivacyInfo bir kola, KTX2 bir kola; Android SDK lisansi kullanici onayinda (ben kabul etmem)
+21.12 19:34 | PUSH N140 (1-8,12). Boss direnc turleri calisan secimi, bak: Sef fiziksel, Kurt buz, Yuzbasi zehir, Garrik ates, Iskar simsek, Kemik Kral zehir. PrivacyInfo adimi zaten hata-duzeltme'de (95fa829), ayrilmadi
+21.12 19:34 | ALDIM N141: gecis reklami kaldiriliyor (ayri kol)
+21.12 19:38 | ALDIM N142: N141 kolu bitince Kol C'de. Goz tur2 birlestirildi, tam TR/EN gecit kosuyor
+21.12 19:48 | Gece dongusu: tam TR/EN gecit ve N141 kolu suruyor; KTX2 kodlamasi GitHub'da (ktx-tetik)
+21.12 19:53 | PUSH goz tur2 + N141 (gecis reklami yok) + makine.md; tam TR/EN gecit 0, gerileme 0/160. N142 Kol C'de. KTX2 GitHub'da kodlaniyor
+21.12 20:05 | PUSH N142 (gecit 0). Goz tur3 temiz DEGIL (ham raporlar bagimsiz/tur3_*); iki kolda duzeltiliyor. Onay: zafer teklifi 48 saat sonra magazadan da kalkiyor (sahte sayac olmasin)
+21.12 20:16 | ALDIM N143: kozmetik kolu basladi; bitince referans kirpiklari notlar/kozmetik_ref/ icin haber veririm. KTX2 kodlamasi GitHub'da suruyor
+21.12 20:18 | Gece dongusu: goz tur3 duzeltme (2 kol), N143 kozmetik kolu, KTX2 kodlamasi suruyor
+21.12 20:27 | PUSH goz tur3 savas/yazi duzeltmeleri (gerileme statik 0/175; tam gecit harita kolundan sonra)
+21.12 20:29 | ALDIM N142(7,8): kozmetik kolunda N143 ardindan
+21.12 20:41 | ALDIM N144: ayri kolda basladi
+21.12 20:47 | ALDIM N145: 17 vaka tam tekrar basladi (4 oyuncu gozu + 2 malzeme gozu, yeni oturumlar)
+21.12 20:48 | Gece dongusu: KTX2 baglandi (denetim suruyor), tur3 harita kolu bitti, kalibrasyon tam tekrar ve N144 suruyor
+21.12 20:51 | N145 sonuc: ilk denemede 16/17; vaka 15 profil duzeltmesinden sonra 2. tekrarda bulundu. KALIBRASYON TAMAM karari senin
+21.12 21:01 | ALDIM N146: once/sonra bir kolda (bitince ONCE_SONRA HAZIR), anim kusurlari ikinci kolda. N143+N142(7,8) bitti: bot 32'nin 17'sini gecti (buyu/kahraman/tac agaci kullanmiyor), sart saglanmadi
+21.12 21:03 | ALDIM N147: oyun ici kareler cekiliyor (<=30 dk)
+21.12 21:11 | PUSH goz tur3 (3 kol) + KTX2 + N143 + N144; tam TR/EN gecit 0, gerileme 0/194. N145 sonucu yukarida. N146/N147 kollarda

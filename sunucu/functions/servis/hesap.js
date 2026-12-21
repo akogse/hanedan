@@ -3,15 +3,18 @@ const { oku } = require("./ortak");
 const { gecersiz, kimlik } = require("../cekirdek/hata");
 const { adDenetle } = require("../cekirdek/sohbet");
 const K = require("../cekirdek/kayit");
+const G = require("../cekirdek/gorunum");
 const ittifak = require("./ittifak");
+const { ayrilmisAd } = require("../cekirdek/dunya");
 
 // İlk girişte ve ad / koşul değişiminde. Tekrar çağrılması güvenlidir.
-async function profil(db, uid, { ad, kosulKabul } = {}, simdi) {
+async function profil(db, uid, { ad, kosulKabul, arma, kale } = {}, simdi) {
   kimlik(uid);
   let temiz;
   if (ad !== undefined) {
     const d = adDenetle(ad);
     if (d.neden) throw gecersiz(d.neden);
+    if (ayrilmisAd(d.ad)) throw gecersiz("uygunsuz");
     temiz = d.ad;
   }
   const ref = db.doc("kullanicilar/" + uid);
@@ -19,6 +22,7 @@ async function profil(db, uid, { ad, kosulKabul } = {}, simdi) {
     const eski = await oku(tx, ref);
     const k = eski || { uid, ad: "Hanedan " + uid.slice(-4), olusturma: simdi, lig: 0, ittifakId: null };
     if (temiz) k.ad = temiz;
+    G.uygula(k, { arma, kale });
     if (kosulKabul === true) k.kosulKabul = k.kosulKabul || simdi;
     tx.set(ref, k);
     return k;
@@ -57,6 +61,7 @@ async function hesapSil(db, uid, simdi) {
   await topluSil(await benim("oyuncular")); // sıralamalar
   await topluSil(await benim("lig_uyeleri"));
   await topluSil(await benim("lig_uyelikleri"));
+  await topluSil((await db.collection("golgeler").where("kaynakUid", "==", uid).get()).docs); // gruplardaki gölge satırlarında kimlik yoktur
   await topluSil(await benim("mesajlar"));
   // boss belgelerinde uid anahtarı kalmasın (vuruş kayıtları hangi haftalara katıldığını söyler)
   const denemeler = await benim("denemeler");

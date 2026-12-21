@@ -24,7 +24,7 @@ HARITA = [
     ('harita', ''), ('takvim', 'window.takvimHazir=()=>!0; s.takvimAc()'), ('kahraman', 's.heroPanel()'),
     ('canta', 's.cantaPanel()'), ('emanet', 's.sanSalonu("emanet")'), ('run', 's.sanSalonu("run")'),
     ('ustalik', 's.sanSalonu("usta")'), ('basarim', 's.sanSalonu("basarim")'), ('magaza_hazine', 's.magaza("hazine")'),
-    ('magaza_ayricalik', 's.magaza("ayricalik")'), ('etkinlik', 's.etkinlikler()'), ('etkinlik_talim', 's.etkinlikler("mini")'),
+    ('magaza_ayricalik', 's.magaza("ayricalik")'), ('zafer_teklifi', 'P().magaza={}; P().teklif={ilkAn:Date.now(),enGec:Date.now(),saat:48,gosterildi:!1}; s.zaferTeklifi()'), ('magaza_teklif', 'P().magaza={}; P().teklif={ilkAn:Date.now(),enGec:Date.now(),saat:48,gosterildi:!0}; s.magaza("hazine")'), ('magaza_teklif_doldu', 'P().magaza={}; P().teklif={ilkAn:1,enGec:1,saat:48,gosterildi:!0}; s.magaza("hazine")'), ('etkinlik', 's.etkinlikler()'), ('etkinlik_talim', 's.etkinlikler("mini")'),
     ('ayarlar', 's.settings()'), ('tac_agaci', 's.tacAgaci()'), ('brifing_1', 's.stagePanel(ce.find(e=>e.id===1))'),
     ('brifing_5', 's.stagePanel(ce.find(e=>e.id===5))'), ('brifing_16', 's.stagePanel(ce.find(e=>e.id===16))'),
     ('brifing_32', 's.stagePanel(ce.find(e=>e.id===32))'), ('vakayiname', 's.vakayiname()'),
@@ -311,6 +311,10 @@ def main():
                         if EK: pg.evaluate(E.SES_KUR); pg.evaluate("()=>{window.__game.scene.getScene('Map').children.list.filter(o=>o.depth>=190&&o.active).forEach(o=>o.destroy()); window.__ses.length=0}")
                         try: pg.evaluate(f"()=>{{const s={M}; if (typeof USTKAT !== 'undefined') USTKAT.splice(0).forEach(u => u.acik() && u.kapat()); s.closeModal(); {js}}}")
                         except Exception as e: print(dil, boy, ad, 'ACILMADI', str(e)[:120], flush=True); sonuc[ad] = {'acilmadi': str(e)[:200]}; continue
+                        # brifing gibi görseli sonradan yüklenen pencere açılış hareketinin ortasında (yarı saydam) çekilmesin
+                        if js:
+                            try: pg.wait_for_function(f"(()=>{{const s={M}; return s.modal?.length>0 && !s._aciliyor}})()", timeout=8000)
+                            except Exception: pass
                         cek(ad, 2500)
                 for ad, sid, js, bek in SAVAS:
                     if SEC and ad not in SEC: continue

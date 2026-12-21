@@ -142,3 +142,4 @@ YÖNTEM: her sınıf için otomatik denetim (kalite_gecidi.py + kare_izci.py) + 
 - **Yazı sanata ait mi:** yazı ve rakamlar plakaya işlenmiş gibi mi (kabartma, mürekkep, ışık yönü), yoksa üstüne yapıştırılmış düz dolgu + aynı kalın kontur mu? Her rol için sor.
 - **Düğme ve sekme derinliği:** plaka hacimli mi (cam/metal ışığı, gölge, kenar pahı) yoksa düz boyanmış renk alanı mı? Süslü çerçevenin içindeki düz mavi/kırmızı yüzey kusurdur.
 - **Harita mantığı:** her yol kesintisiz olarak kalenin kapısına/köprü ayağına ulaşıyor mu? Başlangıçtan kapıya parmakla izle; arada çimen, su, boşluk kalıyorsa kusur.
+- **Yüzey testi (her düğme ve sekme için zorunlu):** yüzün ortasından 4 kat büyütülmüş kırpık al; ışık yansıması, ton geçişi, doku ya da kabarıklık yoksa (tek renk ya da neredeyse tek renk alan) bunu AYRI bir bulgu olarak "düz boyalı yüz" diye yaz; hizalama ve yazı bulguları bunun yerine geçmez.

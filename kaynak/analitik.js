@@ -24,14 +24,14 @@ var Analitik = (() => {
         } catch {}
       },
     bos = () => ({ v: 1, oturum: 0, toplamSn: 0, oturumlar: [], bolum: {}, huni: {}, eski: !1, acik: null }),
-    gelirBos = () => ({ ilkGun: gunNo(), gunler: [], alim: {}, ilkAlimGunu: null, sonAlim: 0, odullu: {}, gecis: 0, sonGecis: null, yerli: !1 }),
+    gelirBos = () => ({ ilkGun: gunNo(), gunler: [], alim: {}, ilkAlimGunu: null, sonAlim: 0, odullu: {}, habercisiz: !1, yerli: !1, teklif: null, grup: null }),
     bugun = () => {
       const g = veri.gelir,
         n = gunNo() - g.ilkGun;
       // geri alınmış saat eksi gün yazmasın
       if (n >= 0 && !g.gunler.includes(n) && g.gunler.length < 400) g.gunler.push(n);
     },
-    // oyun kaydından yalnız okur: yeni satın almalar (magaza.alim) ve geçiş reklamı zamanı (reklam.gecisZaman)
+    // oyun kaydından yalnız okur: yeni satın almalar (magaza.alim) ve Habercisiz Krallık bayrağı (magaza.reklamsiz)
     kayitOku = sessiz(() => {
       const k = JSON.parse(localStorage.getItem(KAYIT)),
         g = veri.gelir;
@@ -43,9 +43,10 @@ var Analitik = (() => {
         son = Math.max(son, a.t);
       }
       g.sonAlim = son;
-      const z = k?.reklam?.gecisZaman ?? 0;
-      if (g.sonGecis !== null && z > g.sonGecis) g.gecis++;
-      g.sonGecis = z;
+      g.habercisiz = !!k?.magaza?.reklamsiz;
+      // N142 ana bağlı teklif: gösterildi mi, süresi içinde alındı mı; A/B grubu
+      if (k?.teklif) g.teklif = { goster: !!k.teklif.gosterildi, al: !!k.teklif.alindi };
+      g.grup = k?.ab ?? null;
     }),
     reklam = (yer, ok) => {
       const r = (veri.gelir.odullu[yer || "?"] ??= { basla: 0, izle: 0 });
@@ -58,8 +59,10 @@ var Analitik = (() => {
       if (typeof reklamIzle !== "function") return;
       const asil = reklamIzle;
       reklamIzle = function (sc, yer) {
+        // Habercisiz Krallık sahibinde reklam oynamaz: izleme sayılmaz
+        const bedava = typeof habercisiz === "function" && habercisiz();
         return asil.apply(this, arguments).then((ok) => {
-          sessiz(reklam)(yer, ok);
+          if (!bedava) sessiz(reklam)(yer, ok);
           return ok;
         });
       };
@@ -210,23 +213,36 @@ var Analitik = (() => {
       let iap = 0,
         odeyen = 0,
         gun = 0,
+        tumGun = 0,
         basla = 0,
         izle = 0,
-        gecis = 0,
-        izleyen = 0;
+        izleyen = 0,
+        gorebilen = 0,
+        sahip = 0;
       for (const o of L) {
         const g = o.gelir,
           a = Object.entries(g.alim),
           r = Object.values(g.odullu);
-        gun += g.gunler.length;
-        gecis += g.gecis;
+        const pas = g.habercisiz || g.alim.reklamsiz > 0,
+          izledi = r.some((x) => x.izle);
+        if (pas) sahip++;
+        // sahip olanın günleri izleme oranlarını düşürmesin: yalnız izlemişse sayılır
+        if (!pas || izledi) ((gorebilen++), (gun += g.gunler.length));
+        tumGun += g.gunler.length;
         if (a.length) odeyen++;
         for (const [k, n] of a) iap += (fiyat[k] ?? 0) * n;
         for (const x of r) ((basla += x.basla), (izle += x.izle));
-        if (r.some((x) => x.izle)) izleyen++;
+        if (izledi) izleyen++;
       }
+      // N142: teklifi gören cihazlar içinde alanlar; A/B grubuna göre ayrı
+      const teklifOran = (l) => {
+          const g = l.filter((o) => o.gelir.teklif?.goster);
+          return oran(g.filter((o) => o.gelir.teklif.al).length, g.length);
+        },
+        teklifDonusum = teklifOran(L),
+        teklifGrup = { a: teklifOran(L.filter((o) => o.gelir.grup === "a")), b: teklifOran(L.filter((o) => o.gelir.grup === "b")) };
       const d = { d1: tutunma(1), d7: tutunma(7), d30: tutunma(30) },
-        arpdau = oran(iap * net + reklamGeliri, gun);
+        arpdau = oran(iap * net + reklamGeliri, tumGun);
       // LTV30: ARPDAU x ilk 30 günde beklenen etkin gün (D0-D1-D7-D30 arası doğrusal)
       let ltv30 = null;
       if (arpdau !== null && d.d1 !== null && d.d7 !== null && d.d30 !== null) {
@@ -239,7 +255,7 @@ var Analitik = (() => {
         }
         ltv30 = arpdau * toplam;
       }
-      return { cihaz: L.length, ...d, odemeOrani: oran(odeyen, L.length), arpdau, ltv30, reklamTamamlama: oran(izle, basla), reklamIzleyenOrani: oran(izleyen, L.length), odulluGunBasina: oran(izle, gun), gecisGunBasina: oran(gecis, gun) };
+      return { cihaz: L.length, ...d, odemeOrani: oran(odeyen, L.length), arpdau, ltv30, reklamTamamlama: oran(izle, basla), reklamIzleyenOrani: oran(izleyen, gorebilen), odulluGunBasina: oran(izle, gun), habercisizDonusum: oran(sahip, L.length), teklifDonusum, teklifGrup };
     },
     // okuma: kopya döner (hata ayıklama ve ileride destek iletisine özet eklemek için)
     ozet: sessiz(() => veri && JSON.parse(JSON.stringify(veri))),

@@ -72,6 +72,9 @@ Görüntüler "sonra" hâlidir (932x430 TR). "Önce" için 17 Ara akşamındaki 
 - Kullanıcı kararı: günlük/haftalık/akında kahraman güçleri kapalıyken ganimetin kule hızı ve asker canı açık kalıyor. Varsayılan: böyle kalıyor.
 
 ## Görsel istekleri
+- Hanedan rütbesi (N142-8; kapalı): Bey / Paşa / Sultan için isim yanı nişanı (küçük, 3 adet), sıralama satırı çerçevesi (3), ittifak unvan plakası, rütbe rengi (taslak: #b08d57 / #8fb4d9 / #c2403f), rütbe atlama töreni (≤3 sn, Taç Giyme düzeni) ve sesi. Karar: eşikler (toplam harcama, USD liste): Bey 4,99; Paşa 29,99; Sultan 99,99. Sunucuda rütbeyi yazacak makbuz doğrulama işlevi henüz yok.
+- Kozmetik mağaza "Hanedan Hazinesi" (N143; görseller gelmeden oyuncuya kapalı): önce **Kızıl Ay** seti (`kizil_ay`), sonra `buz_tahti`, `altin_cag`. Set başına: kale görünümü (`kale_<set>`, hasar/hava halleriyle), 6 kule x 3 seviye (`kule_archer|barracks|fire|frost|ballista|storm_<set>`), sancak, arma motifi, zafer gösterisi, set nişanı halesi, Efsane mermi/isabet sayfaları ve sesi, Taç Giyme animasyonu + 4 kahraman repliği sesi, gravür, mağaza önizlemeleri. Temel arma motifleri: kalkan, kılıç, kule. Referans kırpıkları: `notlar/kozmetik_ref/`. Sefer Sancağı ücretli şeridi için ayrıca `arma_sN`, `sancak_sN`, `kale_sN`.
+- N143 için karar istenenler: (a) "%8 tavan" savaş değerlerinin (kule hızı, kale canı) her birine uygulandı; savaş altını (+%5 / +%10) ekonomi payı sayıldı, tavana girmiyor. (b) Kale canı aşağı yuvarlanıyor: 20-24 canda Soylu +%3 sıfır can ekler. (c) Sezon ödülü ve temel görünümler güç vermiyor. (d) Elmas fiyatları (Soylu 300, Hanedan 1600, Efsane 3500, Sandık 7000) ve USD basamakları (1,99 / 9,99 / 19,99 / 39,99) öneridir; güç satıldığı için mağaza metninde açıkça yazılmalı.
 - Vakayiname boss gravürleri (N140-4), 10 adet, mürekkep çizimi, saydam zemin: Goblin Şefi (`goblinChief`), Ulu Kurt (`alphaWolf`), Haydut Yüzbaşı (`banditCaptain`),
   Garrik (`garrik`), Iskar (`iskar`), Kemik Kral (`kemikKral`), Kızıl Haberci (`kizilHaberci`), Varhol Komutanı (`varholKomutani`), Buz Trolü Reisi (`buzTroluReisi`),
   Kemik Dev Atası (`kemikDevAta`).
@@ -82,6 +85,17 @@ Görüntüler "sonra" hâlidir (932x430 TR). "Önce" için 17 Ara akşamındaki 
 - Ses anahtarının dolgusu (`kh_anahtar_yatak` için): açık ve kapalı iki iç dolgu (cam/mine dokulu). Şu an kodla çizilen düz yeşil/kömür kutu (ayarlar, duraklat; bulgu 34).
 - Takvim 7. gün kartı (`takvim_gun_karti_yedinci`): taç şeridin üstüne biniyor, "7. Gün" yazısı öteki günlerle aynı hizaya gelemiyor (bulgu 52).
 - Zafer/yenilgi sancakları (`z_yenilgi_sancagi`, `z_zafer_sancagi`): kenardaki mor hale temizlenmiş kesim (bulgu 63).
+- Tur 3 (savaş kolu) düşman giriş sancağı: yol girişindeki kodla çizilen üçgen bayraklar kaldırıldı. İstenirse girişler için boyalı küçük sancak (saydam zemin, 256×384).
+- Tur 3 (savaş kolu) düğme yüzleri: mavi, kırmızı ve pasif cam yüzler (kenarda testere dişi/beyaz şerit; `z_dugme_*`), temiz kesim.
+- Tur 3 (savaş kolu) kapatma düğmesi: çapraz kılıç "savaş" gibi okunuyor; süslü X ikonu (saydam zemin, 256×256).
+- Tur 3 (savaş kolu) savaş HUD: hız "1×" hapı, savaş bilgi tablosu satır ayıracı ve xp çubuğu dolgusu.
+- Kuş sürüsü (`anim_dunya_kus_suru`, tur 3): haritada mor kenarlı bulanık leke gibi duruyor. Temiz kesilmiş, koyu, net 4 karelik sürü.
+- Karşı saldırı kartı (`karsi_saldiri_karti`, tur 3): pencere boşluğu keskin dikdörtgen ve kılıçları kesiyor; kemerli/süslü iç çerçeve. Harita küçük resimlerindeki gri fırça izi yol da düzeltilmeli.
+- Günün Savaşı rozeti (`rozet_gunluk`, tur 3): öteki iki etkinlik madalyonu gibi dolu zeminli ve çerçeveli olmalı.
+- Kahraman kartı seçim ışığı (`kh_kart_isik`, tur 3): kemerli kart biçimine uyan ışık (yuvarlak dikdörtgen değil).
+- Kitap zemini (vakayiname, tur 3): geniş ekranda iki yanda siyah şerit kalıyor; 2796×1290'ı dolduran masa/kitap zemini.
+- Başlangıç paketi afişi ve çerçevesi (tur 3): sandık alttan üstten kırpık, çerçeve ince düz çizgi; 1200×210 oranında süslü şerit.
+- Duraklat "Yeniden Başla" yüzü (tur 3): taçlı gümüş düğme ana eylem gibi duruyor; "Al/pasif" yüzündeki sürtme izleri de temizlenmeli.
 
 ## Kullanıcı kararı — kapalı test analitiği (21 Aralık, KARAR (çalışan): şimdilik yalnız cihazda)
 Analitik olayları cihazda tutuluyor; harici testçilerin sayaçları bize ulaşmaz. Seçenekler (ayrıntı `kapali_test.md`): destek e-postasına kısa özet eklemek, ya da var olan Sentry'ye kimliksiz özet göndermek (gizlilik etiketi ve metni önce değişmeli).
@@ -97,7 +111,7 @@ KARARLANDI (N140): 1-8 ve 12 uygulandı; 10-11 kararı GOREVLER N140'ta; 9 kulla
 6. **Ferman ödülü.** Yalnız mühür mü (şu anki kod), hazine/elmas da mı?
 7. **Fermanlar ne zaman açılır?** Bölüm geçilince mi (şu anki kod), sefer bitince mi?
 8. **Ad karışıklığı.** "Fermanlar" (kural modu) ile "Sefer Fermanı" (sezon kartı) aynı kelime. Birinin adı değişsin mi?
-9. **Zorla reklam.** Gelir modeli "zorla reklam yok" diyor; oyunda bölüm arası reklam ve "Reklamsız Krallık" ürünü var. Bölüm arası reklam kaldırılsın mı, ürün ne olsun?
+9. **Zorla reklam.** Gelir modeli "zorla reklam yok" diyor; oyunda bölüm arası reklam ve "Reklamsız Krallık" ürünü var. Bölüm arası reklam kaldırılsın mı, ürün ne olsun? **Güncel (N141, 21 Ara):** bölüm arası reklam kaldırıldı; ürün "Habercisiz Krallık".
 10. **Abonelik + sezon kartı** ikisi birden mi, önce yalnız kart mı? (öneri: önce kart, abonelik veriye göre)
 11. **Günün Kuşatması ve ligler.** Günlük savaş zaten var. Tek deneme + sıralama için sunucu gerekir: kapalı test sonrasına bırakılsın mı? (öneri: evet)
 12. **İki yol sorusu** ilk açılışta sorulsun mu? (öneri: hayır; "geç" düğmesi + Ayarlar anahtarı)

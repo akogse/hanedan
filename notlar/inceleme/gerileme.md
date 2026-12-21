@@ -140,7 +140,8 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `denge_zor_kilidi` | Dokunulmayacaklar: bölüm zorluk (zor) değerleri değişti | statik (N131 kural kontrolü) |
 | `kayit_anahtari` | Dokunulmayacaklar: kayıt anahtarı/biçimi değişirse eski ilerleme kaybolur | statik (N131 kural kontrolü) |
 | `cam_kapsami` | N122: cam parşömen/kurdele/madalyon/mühür gibi malzemeye uygulanmış | statik (N131 kural kontrolü) |
-| `reklam_siniri` | N58: geçiş reklamı sınırı gevşetilmiş (ilk 5 bölüm, 3 savaşta bir, en az 3 dk) | statik (N131 kural kontrolü) |
+| `gecis_reklami_yok` | N141: geçiş reklamı kodu/birimi geri gelmemeli | statik |
+| `habercisiz_testleri` | N141: sahipken anında ödül, sandıkta günlük sınır | birim testi |
 | `reklam_izin_sirasi` | N58: önce AB onay formu, sonra iOS izleme izni; reddedilirse kişiselleştirilmemiş | statik (N131 kural kontrolü) |
 | `puan_penceresi` | N62: puanlama en çok 3 kez, 30 gün arayla, ilk oturumda değil | statik (N131 kural kontrolü) |
 | `magaza_sartlari` | N58: olasılıklar, geri yükleme, koşullar ve gizlilik bağlantısı (Apple) | statik (N131 kural kontrolü) |
@@ -169,6 +170,11 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `kd_sahte_sayim` | §12: sahte geri sayım | statik |
 | `kd_sezon_testleri` | §12: gerçek sayaç, şanssız ödül (birim testi) | statik |
 | `kd_sezon_kapali` | N138: sezon mantığı oyuncuya kapalı | statik |
+| `gelir_kurallari` | N142: teklif süresi/tek gösterim, son direniş sıralama modlarında kapalı, uzak ayar ağsız | `node --test araclar/gelir_testi.js` |
+| `kozmetik_kurallari` | N143: kozmetik sahipliği, güç yalnız seferde ve en çok %8, oyuncuya kapalı | `node --test araclar/kozmetik_testi.js` |
+| `t_kozmetik_guc` | N143: rekabette kozmetikli/kozmetiksiz aynı tohumla birebir aynı; seferde artış %8 içinde | tarayıcı |
+| `hanedan_rutbesi` | N142-8: rütbe yalnız statü, güç vermez, oyuncuya kapalı | `node --test araclar/rutbe_testi.js` |
+| `yorum_nobeti` | N142-7: şikâyet başlığı sayımı ve artış uyarısı | `python araclar/yorum_testi.py` |
 | `yazilmis_rakip` | N140: oyuncu geçmişine bağlı düşman (ezeli/kin) geri gelmesin | birim testi |
 | `kd_sezon_adi` | N140: sezon kartı adı Sefer Sancağı | statik |
 | `t2_zafer_cozunurluk` | Zafer figürü video çözünürlüğünün yarısında kesilmişti (bulanık) | statik |
@@ -198,3 +204,39 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `t2_soluk_yazi` | Boş rün yuvası ve kademe yazısı soluktu | statik |
 | `t2_ayricalik_karti` | Ayrıcalık kartında başlık ve görsel çerçeve pervazına biniyordu | statik |
 | `t2_gecit_ortu` | Geçitte örtü açık kalıyordu | statik |
+| `t3b_krem_govde` | Krem gövde yazısı altın sanılıyordu | statik |
+| `t3b_cok_satir_duz` | Paragrafa renk gradyanı biniyordu | statik |
+| `t3b_dugme_kontur` | Düğme etiketinde tek tip kalın kontur | statik |
+| `t3b_dugme_orta` | Küçük düğmede yazı altta | statik |
+| `t3b_dalga_onizleme` | Dalga önizleme kart altından taşıyordu | statik |
+| `t3b_boru_yeri` | Boru yapıların üstüne biniyordu | statik |
+| `t3b_boru_perde` | Boru karartmanın üstünde kalıyordu | statik |
+| `t3b_kodla_bayrak` | Kodla çizilmiş giriş bayrağı | statik |
+| `t3b_kodla_iz` | Kodla çizilmiş menü izi | statik |
+| `t3b_bilgi_menzil` | Seçili yapı vurgulanmıyordu | statik |
+| `t3b_kur_fiyat` | Onayda fiyat kayboluyordu | statik |
+| `t3b_mini_plaka` | Mini oyun yazıları plakasız, yönergesiz | statik |
+| `t3b_yildiz_nedeni` | Boş yıldız yuvasının nedeni yazmıyordu | statik |
+| `t3b_zirh_onerisi` | Zırh önerisinde Balista yoktu | statik |
+| `t3_rozet_kilit` | Açık bölüm rozetlerinde rakamın üstünde asma kilit vardı | statik |
+| `t3_bulut_gizlenmez` | Pencere açılınca kenar bulutları gizlenip harita katmanları dikdörtgen dikiş olarak açılıyordu | statik |
+| `t3_pencere_golgesi` | Pencere altında/sağında düz karartma dikdörtgeni taşıyordu | statik |
+| `t3_magaza_sekme` | Mağazada seçili sekme ayırt edilmiyordu | statik |
+| `t3_konusma_ok` | Konuşma devam oku metnin son harflerine biniyordu | statik |
+| `t3_takvim_al` | Giriş ödülünde "Al" pasif gri düğmeydi | statik |
+| `t3_ayarlar_duzen` | Ayarlar düğme süsleri birbirine ve pencereye biniyordu | statik |
+| `t3_etkinlik_dugme` | "Başla/Oyna" düğmeleri kart çerçevesine biniyordu | statik |
+| `t3_canta_muhur` | Çantada "yeni" mührü boş kırmızı daireydi | statik |
+| `t3_guc_ayrac` | Seçili unvan plakası üstündeki ayıracı kesiyordu | statik |
+| `t3_run_sec_bilgi` | Rün seçiminde rakamın anlamı ve etki yazmıyordu | statik |
+| `t3_brifing_soz` | Komutan sözünde "·" satır başında kalıyor, italik tırnak kesiliyordu | statik |
+| `t3_onerilen_plaka` | "ÖNERİLEN" alttaki seçili kahraman adıyla karışıyordu | statik |
+| `t3_kus_lekesi` | Haritadaki kuş sürüsü mor haleli leke gibi duruyordu | statik |
+| `t3_demirci_unvan` | Thorgar kartında öteki kahramanlar gibi "ustası" yoktu | statik |
+| `sahte_profil_yasagi` | N144: gerçek oyuncu gibi görünen sahte sıralama / lig / ittifak kaydı | statik |
+| `gorsel_kilidi` (N146a) | Kurt ölümünde figür ~%18 küçülüyor, renk soluyordu | md5 |
+| `gorsel_kilidi` (N146b) | Goblin şefi ölümü yürümeden önden duruşa sıçrıyordu | md5 |
+| `gorsel_kilidi` (N146c) | İskar ölüm sonunda figür %8 büyüyordu, tepede artık noktalar | md5 |
+| `gorsel_kilidi` (N146d) | Gargoyle heykeli tek karede yok oluyordu | md5 |
+| `gorsel_kilidi` (N146e) | Kemik Kralı yeteneği mavi alev kalıntısıyla bitiyordu | md5 |
+| `gorsel_kilidi` (N146f) | Garrik saldırı 9/12: bacak üstünde gri kılıç izi | md5 |

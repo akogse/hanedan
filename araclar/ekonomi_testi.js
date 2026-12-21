@@ -71,16 +71,6 @@ test("uyelik: cevrimdisi durum korunur, gunde bir elmas, birikmez, saat geri ali
   assert.strictEqual(E.ayricaliklar({ magaza: { muhurAbone: true } }).reklamsiz, true);
 });
 
-test("baslangic paketi: 72 saat, geri sayim yeniden baslamaz", () => {
-  const k = yeni();
-  assert.strictEqual(E.baslangicTeklifi(k, 0).kalanMs, 72 * H);
-  assert.strictEqual(E.baslangicTeklifi(k, 10 * H).kalanMs, 62 * H);
-  assert.strictEqual(E.baslangicTeklifi(k, 0).kalanMs, 62 * H);
-  assert.strictEqual(E.baslangicTeklifi(k, 80 * H).gorunur, false);
-  assert.strictEqual(E.baslangicTeklifi(k, 1).gorunur, false);
-  assert.strictEqual(E.baslangicTeklifi({ magaza: { baslangic: true } }, 0).gorunur, false);
-});
-
 test("geri yukleme sancak ve uyeligi getirir, tekrarlanabilir, odul cogaltmaz", () => {
   const k = yeni();
   oyna(k, 5);
@@ -93,9 +83,9 @@ test("geri yukleme sancak ve uyeligi getirir, tekrarlanabilir, odul cogaltmaz", 
 test("mevcut kayit alanlari degismez, yalniz yeni alan eklenir", () => {
   const k = yeni(), once = JSON.stringify(k);
   oyna(k, 3);
-  E.baslangicTeklifi(k, 0);
+  require("../kaynak/kozmetik.js").satinAlindi(k, "arma_kizil_ay");
   E.uyelikGuncelle(k, false);
-  const { sezon, teklif, uyelik, ...eski } = k;
+  const { sezon, kozmetik, uyelik, ...eski } = k;
   assert.strictEqual(JSON.stringify(eski), once);
   assert.deepStrictEqual(JSON.parse(JSON.stringify(k)), k);
 });

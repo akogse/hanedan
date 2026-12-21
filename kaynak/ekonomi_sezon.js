@@ -1,15 +1,17 @@
-// N138 / destan_tasarimi.md §11-12: Sefer Sancağı (sezon kartı), Hanedan Üyeliği, Başlangıç Paketi MANTIĞI.
+// N138 / destan_tasarimi.md §11-12: Sefer Sancağı (sezon kartı), Hanedan Üyeliği, kozmetik mağaza MANTIĞI.
+// (Başlangıç Paketi teklifi oyuna bağlıdır: kaynak/gelir.js)
 // OYUNCUYA KAPALI: derle.py bu dosyayı oyuna KOYMAZ; arayüz, satın alma ve mağaza kaydı yoktur. Ürün kimlikleri TASLAKTIR.
-// İşlevler oyun kaydını parametre alır ve yalnız yeni alanlara yazar (sezon, uyelik, teklif); kayıt biçimi bozulmaz
+// İşlevler oyun kaydını parametre alır ve yalnız yeni alanlara yazar (sezon, uyelik, kozmetik); kayıt biçimi bozulmaz
 // (kayitOnar tanımadığı alanı korur). Ödül olarak elmas/hazine eklenir: mevcut iki birim, yeni para birimi yok.
 // gun = yerel gün numarası (oyundaki yerelGun()), simdi = ms.
 var EkonomiSezon = (() => {
+  // kozmetik kataloğu ve sahiplik N143 ile kaynak/kozmetik.js'de
+  const Koz = typeof Kozmetik !== "undefined" ? Kozmetik : require("./kozmetik.js");
   const ACIK = !1,
     SEZON_GUN = 30,
     KADEME = 30,
     KADEME_PUAN = 100,
     PUAN = { zafer: 60, yildiz: 15, meydan: 40, gunluk: 50, yenilgi: 20 },
-    TEKLIF_MS = 72 * 3600e3,
     UYELIK_GUNLUK_ELMAS = 150;
 
   const urun = (ad, tur, usd) => ({ ios: "com.dynastysiege." + ad, android: "com.dynastysiege." + ad, tur, taslakUsd: usd, taslak: !0 });
@@ -34,7 +36,9 @@ var EkonomiSezon = (() => {
   function odulTablosu(sezon) {
     const t = [];
     for (let k = 1; k <= KADEME; k++) {
-      const emek = k % 5 === 0 ? odul("elmas", 100) : odul("hazine", 40);
+      let emek = k % 5 === 0 ? odul("elmas", 100) : odul("hazine", 40);
+      // kozmetik §3: setlerin Soylu sancağı ücretsiz şeritten (sezon başına biri, sırayla)
+      if (k === 12) emek = { tur: "kozmetik", ad: Koz.parcaId("sancak", Koz.SETLER[sezon % Koz.SETLER.length].id), hikaye: HIKAYE.sancak };
       let altin = k % 2 ? odul("hazine", 120) : odul("elmas", 80);
       if (k === 10) altin = odul("arma", 0, "_s" + sezon);
       if (k === 20) altin = odul("sancak", 0, "_s" + sezon);
@@ -114,7 +118,7 @@ var EkonomiSezon = (() => {
     if (abone === !0 || abone === !1) u.aktif = abone;
     return u.aktif;
   }
-  // Eski Aylık Mühür sahibi reklamsız kalır (günlük elması mevcut kod verir; burada ikinci kez verilmez).
+  // reklamsiz: Habercisiz Krallık bayrağı ya da Mühür/üyelik (oyuna henüz bağlı değil). Mühür'ün günlük elmasını mevcut kod verir; burada ikinci kez verilmez.
   function ayricaliklar(kayit) {
     const u = !!kayit.uyelik?.aktif;
     return { reklamsiz: u || !!kayit.magaza?.muhurAbone || !!kayit.magaza?.reklamsiz, sandikKati: u ? 2 : 1, gunlukElmas: u ? UYELIK_GUNLUK_ELMAS : 0 };
@@ -128,15 +132,6 @@ var EkonomiSezon = (() => {
     return UYELIK_GUNLUK_ELMAS;
   }
 
-  // 72 saatlik tek seferlik teklif. Başlangıç anı bir kez yazılır: geri sayım gerçektir, yeniden başlamaz.
-  function baslangicTeklifi(kayit, simdi) {
-    if (kayit.magaza?.baslangic) return { gorunur: !1, kalanMs: 0 };
-    const t = (kayit.teklif ??= { ilkAn: simdi, enGec: simdi });
-    t.enGec = Math.max(t.enGec, simdi);
-    const kalanMs = Math.max(0, t.ilkAn + TEKLIF_MS - t.enGec);
-    return { gorunur: kalanMs > 0, kalanMs };
-  }
-
   // "Satın alımları geri yükle": mağazanın sahip olunan ürün kimlikleri verilir. Tekrar çağrılması zararsızdır.
   // Başlangıç paketi mevcut Odeme/magazaTeslim yolundan döner; burada yalnız Sefer Sancağı ve üyelik.
   function geriYukle(kayit, gun, sahip) {
@@ -145,9 +140,10 @@ var EkonomiSezon = (() => {
       sancak = s.has(URUNLER.sancak(kayit.sezon.no).ios);
     if (sancak) kayit.sezon.altin = !0;
     uyelikGuncelle(kayit, s.has(URUNLER.uyelik.ios));
+    Koz.geriYukle(kayit, sahip);
     return { sancak, uyelik: kayit.uyelik.aktif };
   }
 
-  return { ACIK, SEZON_GUN, KADEME, KADEME_PUAN, URUNLER, odulTablosu, sezonNo, kademe, kalanGun, bekleyen, odulAl, sezonGuncelle, savasPuani, altinYolAc, uyelikGuncelle, ayricaliklar, uyelikGunlukAl, baslangicTeklifi, geriYukle };
+  return { ACIK, SEZON_GUN, KADEME, KADEME_PUAN, URUNLER, odulTablosu, sezonNo, kademe, kalanGun, bekleyen, odulAl, sezonGuncelle, savasPuani, altinYolAc, uyelikGuncelle, ayricaliklar, uyelikGunlukAl, geriYukle };
 })();
 if (typeof module === "object") module.exports = EkonomiSezon;
