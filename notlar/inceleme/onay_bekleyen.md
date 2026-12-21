@@ -59,3 +59,9 @@ Görüntüler "sonra" hâlidir (932x430 TR). "Önce" için 17 Ara akşamındaki 
 - Kuruluş `dynastysiege` (AB), proje `javascript` (Error monitoring yalnız; replay/tracing kapalı). Kuruluş ayarları: Require Data Scrubber açık, Prevent Storing of IP Addresses açık, Default Scrubbers açık (kullanıcı onayladı).
 - DSN Codemagic'te `sentry` grubunda gizli `SENTRY_DSN` olarak eklendi; `codemagic.yaml` iki akışta `groups: - sentry` okuyor (yaml yerelde ayrıştırılamadı, ilk derlemede görülecek).
 - Açık: bir derleme sonrası uygulamadan test hatası göndermek → Sentry panosunda görünme doğrulaması (cihaz/TestFlight gerekir). Kaynak haritası gerekmiyor (kod küçültülmüyor).
+
+## N115 — Sentry derlemesiz doğrulandı (21 Ara)
+- Yerel web kopyası `www_hazirla.js` + `SENTRY_DSN`, `SENTRY_ENV=test` ortam değişkenleriyle hazırlandı; üç olay gitti, Sentry 200 döndü, panoda göründü: `N115_sentry_pano.jpg`.
+- Oyun içinden atılan hata okunur yığın iziyle geldi (`index.html:4370:21 in Ge`, `index.html:7990:6`). `index.html` küçültülmediği için kaynak haritası ve sentry-cli/auth token GEREKMİYOR.
+- Bulgu ve düzeltme: panoda IP'den türetilmiş ŞEHİR görünüyordu (IP saklama kapalı olduğu hâlde). Olaya boş `user.geo` eklendi; sonraki olayda konum yok.
+- İlk iki sınama olayında şehir bilgisi Sentry'de kayıtlı kaldı (yalnız kendi sınamamız).

@@ -61,7 +61,7 @@ with sync_playwright() as p:
         if not str(ev.get('release', '')).startswith('dynasty-siege@'): sorun.append('sürüm etiketi yok: %s' % ev.get('release'))
         izinli = {'event_id', 'timestamp', 'platform', 'level', 'release', 'environment', 'exception', 'tags', 'user', 'sdk'}
         if set(ev) - izinli: sorun.append('beklenmeyen alanlar: %s' % (set(ev) - izinli))
-        if set(ev.get('user', {})) != {'id'}: sorun.append('user yalnız rastgele kurulum kimliği olmalı: %s' % ev.get('user'))
+        if set(ev.get('user', {})) != {'id', 'geo'} or ev['user']['geo'] != {}: sorun.append('user yalnız rastgele kurulum kimliği ve BOŞ geo olmalı: %s' % ev.get('user'))
         if ev.get('sdk', {}).get('settings', {}).get('infer_ip') != 'never': sorun.append('IP çıkarımı kapatılmamış')
         fr = ev['exception']['values'][0].get('stacktrace', {}).get('frames', [])
         if not fr: sorun.append('yığın izi yok')

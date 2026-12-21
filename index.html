@@ -3883,7 +3883,7 @@ var Rapor = (() => {
           environment: ortam,
           exception: { values: [{ type: ad, value: ms, ...(fr.length ? { stacktrace: { frames: fr } } : {}) }] },
           tags: { dil: (typeof Ue === "function" ? Ue() : "") || "", platform: window.Capacitor?.getPlatform?.() ?? "web", sahne: sh || "" },
-          user: { id: kurulum },
+          user: { id: kurulum, geo: {} }, // boş geo: Sentry IP'den şehir/ülke türetmesin (panoda ölçüldü)
           sdk: { name: "hk.minimal", version: "1", settings: { infer_ip: "never" } },
         });
       } catch {}
