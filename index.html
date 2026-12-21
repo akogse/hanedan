@@ -17807,6 +17807,7 @@ class _s extends Phaser.Scene {
   }
   closeModal() {
     this.modal && V("pencere_kapanis", { volume: 0.7 });
+    let solan = (this.modal ?? []).filter((o) => o?.active);
     solarakSil(this, this.modal);
     this.modal = [];
     for (let o of this.gizliArayuz ?? []) o.active && o.setVisible(!0);
@@ -17815,9 +17816,14 @@ class _s extends Phaser.Scene {
     // yeni açılan pencere aynı görselleri kullanıyorsa (mağazada sekme değişimi) onlar bırakılmaz: yoksa yerlerine kayıp-görsel kutusu çıkıyordu
     let yeni = this.agirYeni ?? [];
     if (this.agirAcik) {
-      // kapanan pencere solarken hâlâ çiziliyor: dokular solma bitip nesneler silinince bırakılır (yoksa glTexture hatası)
-      let eski = this.agirAcik.filter((k) => !yeni.includes(k));
-      setTimeout(() => this.textures && sayfaBirak(this, eski.filter((k) => !this.agirAcik?.includes(k) && !this.agirYeni?.includes(k))), 260);
+      // kapanan pencere solarken hâlâ çiziliyor: dokular ancak nesneler gerçekten silinince bırakılır.
+      // Sabit süre (260 ms) yavaş karede solmadan önce doluyor, doku çizilirken siliniyordu (glTexture hatası, her karede).
+      let eski = this.agirAcik.filter((k) => !yeni.includes(k)),
+        birak = () => setTimeout(() => this.textures && sayfaBirak(this, eski.filter((k) => !this.agirAcik?.includes(k) && !this.agirYeni?.includes(k))), 0),
+        bekleyen = solan.filter((o) => o.active);
+      let n = bekleyen.length;
+      if (!n) birak();
+      else bekleyen.forEach((o) => o.once("destroy", () => --n || birak()));
     }
     ((this.agirAcik = this.agirYeni ?? null), (this.agirYeni = null));
   }
