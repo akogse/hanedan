@@ -24,7 +24,9 @@ jobs:
           mkdir -p /tmp/ham
           cp gelen/paket11a_gelen/amb_*.mp4 /tmp/ham/
           ls -l /tmp/ham
+          (command -v ffmpeg >/dev/null) || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
           ffmpeg -version > /tmp/ffv.txt
+          ffmpeg -hide_banner -encoders 2>/dev/null | grep -c libx264 || true
       - name: Kodla ve döngü dikişini doğrula
         run: |
           set -euo pipefail
