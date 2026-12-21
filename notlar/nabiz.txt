@@ -1,6 +1,5 @@
-10:50 | inceleyen: EN ÜST KURAL asla soru sorup durma | sıradaki: N116 + N117
-21.12 10:51 | N117 yazi rolleri birlesti, tam gecit kosuyor | N118: gorsel sutunlar, sonra Paket 10
-21.12 10:54 | N117 rol stilleri + parlama duzeltmesi hazir, tam gecit bitince birlesecek | Paket 10 listesi yazildi
-21.12 10:54 | tam gecit suruyor; sirada N117 birlestirme
-21.12 11:08 | N119: cam_rodaj istegi Paket 10'a, magaza kusurlari duzeltildi; tam gecit bitince birlestirme
-21.12 11:17 | bitti: N117 yazi stilleri, N119 magaza kusurlari, N120 cam denemesi (notlar/inceleme/N120) push | sirada: N118 gorsel sutunlar
+11:42 | inceleyen: N123 dört paralel kol | sıradaki: N123
+21.12 11:43 | N123: kol2 (yazi) ve kol3 (Paket 10) alt ajanlari basladi; kol1 cam gecidi kosuyor, kol4 ekran orani olcumu
+21.12 11:49 | kol3 birlesti (Paket10 39 satir); yerlesim hatalari duzeltiliyor; cam gecidi ve ekran orani olcumu kosuyor
+21.12 12:01 | cam gecidi 0 bulgu, panel cam kenari duzeltildi; yerlesim duzeltmeleri tam gecitte olculuyor
+21.12 12:08 | ekran orani olcumu: 667/844/1000 temiz, tablet 6 baslik tasmasi duzeltiliyor; yazi kolu bitti, tam gecit kosuyor
