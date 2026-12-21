@@ -1,0 +1,531 @@
+{
+ "_aciklama": "A1 (ANAYASA 1/S2/4): yazı rolleri TEK KAYNAK. Kod bu tablodan okuyacak (bu turda kod değişmedi). 4 aile: baslik, altbaslik, govde, sayi. Birim = oyun birimi (1920x1080, Phaser FIT); cihaz pt = birim * pt_birim.",
+ "_kararlar": [
+  "KARAR (çalışan): okunur taban = 39 birim (gövde/alt başlık), sayı 44, başlık 44-56; neden: 640x360 küçük Android'de 39 birim = 13,0 pt (>=13 pt eşiği), iPhone 14 Pro Max'te 15,5 pt; KALITE_STANDARDI'nın 28/30/34 değerleri yalnız 14 Pro Max ölçeğine göre yazılmıştı (28 birim küçük Android'de 9,3 pt) ve koddaki 39 tabanı onları fiilen hiç uygulatmadı.",
+  "KARAR (çalışan): ÇELİŞKİ ÇÖZÜMÜ: KALITE_STANDARDI tablosu 28-34 yürürlükten kalkar, 39 kod tabanı rol tablosunun govde/altbaslik değeri olur; sayı ayrı rol (44) çünkü rakam plaka içinde bir bakışta okunur olmalı; neden: iki kaynak aynı şeyi ayrı söylüyordu (N152-2).",
+  "KARAR (çalışan): aileler arası fark yalnız boyla değil ağırlık/renk/malzemeyle (S2): govde 700, altbaslik 700-900 altın, başlık altın kabartma + kontur; gövde varyantları (soluk/bilgi/uyarı/değer) AYNI boy, yalnız renk/ağırlık ayırır; neden: boy farkı yerine renk, plaka büyümesini ve %5 toleransı korur.",
+  "KARAR (çalışan): büyük harf yalnız baslik ailesinde (S2); bolum_basligi (altbaslik) büyük harf izni yok; neden: ANAYASA S2 \"büyük harf yalnız başlıkta\"; mevcut \"bolum\" rolü harf aralığı 3 ile büyük harf kullanıyorsa A3'te düzeltilir.",
+  "KARAR (çalışan): düğme yazısı sabit 39; plaka yazıya göre büyür, yazı plakaya göre küçülmez; neden: dugmeYazisi() şimdi boyu plaka*0.55 yapıyor (plaka büyüdükçe yazı büyüyor), bu aynı rolde %5 toleransı çiğner.",
+  "KARAR (çalışan): sayı_buyuk 56 ve afis_basligi 48 (mevcut 44/56 dağınıktı); 76-120 arası tek seferlik sahne rakamları rolsüz bırakıldı (plakasız ama süs animasyonu); neden: 4 aile sınırı ve rol sayısını 14 ile tutmak.",
+  "KARAR (çalışan): ucan_sayi plakasız yasağının tek istisnası; neden: havuzlanan uçan rakam plakayla uçurulamaz (N134-2 zaten tek istisna).",
+  "KARAR (çalışan): cihazlar için pt_birim FIT geometrisinden HESAPLANDI (min(en/1920, boy/1080)), gerçek cihazda ölçülmedi; neden: bu turda cihaz yok, indirme yok; gerçek ölçüm A3 grup kilidinde cihaz kontrolüyle."
+ ],
+ "birim": {
+  "oyun_alani": [
+   1920,
+   1080
+  ],
+  "olcek_kipi": "Phaser.Scale.FIT",
+  "formül": "pt_birim = min(cihaz_en/1920, cihaz_boy/1080)",
+  "kaynak": "kaynak/oyun.js:28288"
+ },
+ "cihazlar": [
+  {
+   "ad": "iphone_14_pro_max",
+   "en": 932,
+   "boy": 430,
+   "pt_birim": 0.3981,
+   "birim_pt": 2.51,
+   "39_birim_pt": 15.5,
+   "44_birim_pt": 17.5,
+   "48_birim_pt": 19.1,
+   "56_birim_pt": 22.3,
+   "34_birim_pt": 13.5,
+   "28_birim_pt": 11.1
+  },
+  {
+   "ad": "iphone_14",
+   "en": 844,
+   "boy": 390,
+   "pt_birim": 0.3611,
+   "birim_pt": 2.77,
+   "39_birim_pt": 14.1,
+   "44_birim_pt": 15.9,
+   "48_birim_pt": 17.3,
+   "56_birim_pt": 20.2,
+   "34_birim_pt": 12.3,
+   "28_birim_pt": 10.1
+  },
+  {
+   "ad": "iphone_se_8",
+   "en": 667,
+   "boy": 375,
+   "pt_birim": 0.3472,
+   "birim_pt": 2.88,
+   "39_birim_pt": 13.5,
+   "44_birim_pt": 15.3,
+   "48_birim_pt": 16.7,
+   "56_birim_pt": 19.4,
+   "34_birim_pt": 11.8,
+   "28_birim_pt": 9.7
+  },
+  {
+   "ad": "galaxy_a_915x412",
+   "en": 915,
+   "boy": 412,
+   "pt_birim": 0.3815,
+   "birim_pt": 2.62,
+   "39_birim_pt": 14.9,
+   "44_birim_pt": 16.8,
+   "48_birim_pt": 18.3,
+   "56_birim_pt": 21.4,
+   "34_birim_pt": 13.0,
+   "28_birim_pt": 10.7
+  },
+  {
+   "ad": "kucuk_android_640x360",
+   "en": 640,
+   "boy": 360,
+   "pt_birim": 0.3333,
+   "birim_pt": 3.0,
+   "39_birim_pt": 13.0,
+   "44_birim_pt": 14.7,
+   "48_birim_pt": 16.0,
+   "56_birim_pt": 18.7,
+   "34_birim_pt": 11.3,
+   "28_birim_pt": 9.3
+  },
+  {
+   "ad": "ipad_4_3_1024x768",
+   "en": 1024,
+   "boy": 768,
+   "pt_birim": 0.5333,
+   "birim_pt": 1.88,
+   "39_birim_pt": 20.8,
+   "44_birim_pt": 23.5,
+   "48_birim_pt": 25.6,
+   "56_birim_pt": 29.9,
+   "34_birim_pt": 18.1,
+   "28_birim_pt": 14.9
+  }
+ ],
+ "okunurluk": {
+  "en_kucuk_cihaz": "kucuk_android_640x360",
+  "asgari_pt": {
+   "baslik": 14,
+   "altbaslik": 12.5,
+   "govde": 12.5,
+   "sayi": 14
+  },
+  "not": "12,5 pt: Android 12 sp ve iOS 11 pt öncesi astigmat payı (N105 kullanıcı düzeltmesi); başlık/sayı 14 pt"
+ },
+ "aileler": {
+  "baslik": {
+   "asgari_birim": 44
+  },
+  "altbaslik": {
+   "asgari_birim": 39
+  },
+  "govde": {
+   "asgari_birim": 39
+  },
+  "sayi": {
+   "asgari_birim": 39
+  }
+ },
+ "kural": {
+  "plaka_dikey_en_cok": 0.7,
+  "plaka_yatay_her_yan_en_az": 0.08,
+  "rol_boyut_toleransi": 0.05,
+  "yazi_kucultulerek_sigdirilmaz": true,
+  "plakasiz_sayi_yasak": true
+ },
+ "roller": {
+  "pencere_basligi": {
+   "aile": "baslik",
+   "taban_birim": 44,
+   "agirlik": "700",
+   "renk": "#d9b25a",
+   "malzeme": "altin kabartma, kontur #3a2206/4, gölge",
+   "buyuk_harf": true,
+   "plaka_turu": "kurdele",
+   "aciklama": "Pencere/panel başlığı (Panel kurdelesi)"
+  },
+  "afis_basligi": {
+   "aile": "baslik",
+   "taban_birim": 48,
+   "agirlik": "700",
+   "renk": "#ffe6a0",
+   "malzeme": "altin kabartma, DD (başlık) ailesi, kontur #1a1206/6",
+   "buyuk_harf": true,
+   "plaka_turu": "afis",
+   "aciklama": "Zafer/yenilgi afişi, uyarı başlığı, duyuru, çağ başlığı, soru"
+  },
+  "bolum_basligi": {
+   "aile": "altbaslik",
+   "taban_birim": 39,
+   "agirlik": "700",
+   "renk": "#f4dc90",
+   "malzeme": "altin, hafif kontur",
+   "buyuk_harf": false,
+   "plaka_turu": "yok",
+   "aciklama": "Bölüm/sütun/grup alt başlığı, harita ve brifing başlıkları"
+  },
+  "dugme_yazisi": {
+   "aile": "altbaslik",
+   "taban_birim": 39,
+   "agirlik": "800",
+   "renk": "#fbe3a6",
+   "malzeme": "plaka rengine göre koyu kontur + gölge",
+   "buyuk_harf": false,
+   "plaka_turu": "dugme",
+   "aciklama": "Her düğme yazısı; boy plakadan türemez, plaka yazıya göre büyür"
+  },
+  "kart_adi": {
+   "aile": "altbaslik",
+   "taban_birim": 39,
+   "agirlik": "900",
+   "renk": "#f4dc90",
+   "malzeme": "altin",
+   "buyuk_harf": false,
+   "plaka_turu": "kart",
+   "aciklama": "Kart/madalyon/düğüm/takviye adı"
+  },
+  "govde_metni": {
+   "aile": "govde",
+   "taban_birim": 39,
+   "agirlik": "700",
+   "renk": "#f1e7cd",
+   "malzeme": "krem, yalnız koyu zeminde",
+   "buyuk_harf": false,
+   "plaka_turu": "yok",
+   "aciklama": "Açıklama, hikaye, ipucu, etki satırı; kontur yalnız harita üstünde",
+   "kontur_haritada": [
+    "#05070d",
+    4
+   ]
+  },
+  "govde_soluk": {
+   "aile": "govde",
+   "taban_birim": 39,
+   "agirlik": "700",
+   "renk": "#b9b29e",
+   "malzeme": "krem, düşük kontrast (>=4.5:1 korunur)",
+   "buyuk_harf": false,
+   "plaka_turu": "yok",
+   "aciklama": "Pasif, kilitli, ikincil bilgi (S5 gri = pasif)"
+  },
+  "govde_bilgi": {
+   "aile": "govde",
+   "taban_birim": 39,
+   "agirlik": "800",
+   "renk": "#9fd0ff",
+   "malzeme": "krem tabanlı, safir tonlu vurgu",
+   "buyuk_harf": false,
+   "plaka_turu": "yok",
+   "aciklama": "Bilgi/ipucu vurgusu (S5 safir)"
+  },
+  "govde_uyari": {
+   "aile": "govde",
+   "taban_birim": 39,
+   "agirlik": "800",
+   "renk": "#ff9a7a",
+   "malzeme": "krem tabanlı, kızıl tonlu vurgu",
+   "buyuk_harf": false,
+   "plaka_turu": "yok",
+   "aciklama": "Tehlike/geri alınamaz/eksik (S5 kızıl)"
+  },
+  "govde_deger": {
+   "aile": "govde",
+   "taban_birim": 39,
+   "agirlik": "800",
+   "renk": "#f4dc90",
+   "malzeme": "altin",
+   "buyuk_harf": false,
+   "plaka_turu": "yok",
+   "aciklama": "Ödül/değer vurgusu satır içinde (S5 altın)"
+  },
+  "murekkep_metin": {
+   "aile": "govde",
+   "taban_birim": 39,
+   "agirlik": "800",
+   "renk": "#3b2412",
+   "malzeme": "koyu mürekkep, yalnız parşömen üstünde",
+   "buyuk_harf": false,
+   "plaka_turu": "parsomen",
+   "aciklama": "Parşömen/tomar üstündeki yazı"
+  },
+  "sayi_plaka": {
+   "aile": "sayi",
+   "taban_birim": 44,
+   "agirlik": "900",
+   "renk": "#f4dc90",
+   "malzeme": "altin, düz (lining) rakam, Crimson Text",
+   "buyuk_harf": false,
+   "plaka_turu": "sayi_plakasi",
+   "aciklama": "Kaynak, fiyat, rozet, sayaç, düğüm no: plakasız sayı yasak"
+  },
+  "sayi_buyuk": {
+   "aile": "sayi",
+   "taban_birim": 56,
+   "agirlik": "900",
+   "renk": "#f4dc90",
+   "malzeme": "altin, DD ailesi, kontur",
+   "buyuk_harf": false,
+   "plaka_turu": "afis",
+   "aciklama": "Sonuç sayacı (hazine/xp toplamı, zincir, ödül sayısı)"
+  },
+  "ucan_sayi": {
+   "aile": "sayi",
+   "taban_birim": 44,
+   "agirlik": "900",
+   "renk": "#ffffff",
+   "malzeme": "beyaz + kalın koyu kontur #2a1d14/7",
+   "buyuk_harf": false,
+   "plaka_turu": "yok_istisna",
+   "aciklama": "Uçan hasar/ödül rakamı (havuzlanır); plakasız yasağının tek istisnası"
+  }
+ },
+ "plaka_turleri": {
+  "kaynak_plakasi": {
+   "yuvalar": [
+    "hud_kaynak_plakasi"
+   ],
+   "genisler": "yatay",
+   "not": "üst çubuk altın/elmas/can: simge + rakam"
+  },
+  "fiyat_plakasi": {
+   "yuvalar": [
+    "z_fiyat_plakasi"
+   ],
+   "genisler": "yatay",
+   "not": "takviye, kart, düğme altı fiyat"
+  },
+  "sayi_plakasi": {
+   "yuvalar": [
+    "hud_kaynak_plakasi",
+    "z_fiyat_plakasi",
+    "rozet_zemin_kirmizi",
+    "brf_seviye_rozeti",
+    "bildirim_muhru"
+   ],
+   "genisler": "yatay",
+   "not": "sayı_plaka rolünün tüm plakaları"
+  },
+  "rozet": {
+   "yuvalar": [
+    "rozet_zemin_kirmizi",
+    "brf_seviye_rozeti",
+    "bildirim_muhru"
+   ],
+   "genisler": "hayır (daire)",
+   "not": "daire rozet büyük görsel ister"
+  },
+  "dugme": {
+   "yuvalar": [
+    "dg_ana",
+    "dg_ikincil",
+    "dg_tehlike",
+    "dg_k_ana",
+    "dg_k_ikincil",
+    "dg_k_tehlike",
+    "dugme_ana",
+    "dugme_ikincil",
+    "dugme_tehlike",
+    "brf_dugme_savas"
+   ],
+   "genisler": "yatay (3 parça)",
+   "not": "S5: ana safir, ikincil gri, tehlike kızıl"
+  },
+  "kurdele": {
+   "yuvalar": [
+    "baslik_seridi",
+    "brf_baslik_kurdelesi"
+   ],
+   "genisler": "yatay (oran bozulmaz)",
+   "not": "başlık şeridi"
+  },
+  "afis": {
+   "yuvalar": [
+    "zafer_afisi",
+    "yenilgi_afisi"
+   ],
+   "genisler": "hayır",
+   "not": "sonuç afişi"
+  },
+  "kart": {
+   "yuvalar": [
+    "brf_takviye_karti",
+    "paket_karti",
+    "paket_karti_populer",
+    "z_odul_karti",
+    "ui_bilgi_karti",
+    "kh_kart",
+    "takvim_gun_karti",
+    "takvim_gun_karti_bugun",
+    "takvim_gun_karti_yedinci",
+    "agac_ad_plakasi"
+   ],
+   "genisler": "hayır",
+   "not": "kart yüksekliği içerikten çıkar"
+  },
+  "parsomen": {
+   "yuvalar": [
+    "brf_parsomen_tomari",
+    "konusma_kutusu"
+   ],
+   "genisler": "dikey",
+   "not": "içerik kadar kutu"
+  }
+ },
+ "eksik_yuva": [
+  "hud_buyu_cercevesi (sol büyü ikonu altı \"22\" plakası, N151b)",
+  "ui_bolum_seridi",
+  "ui_yildiz_tepsisi",
+  "ui_ipucu_seridi",
+  "z_secenek_yuvasi",
+  "brf_kahraman_yuva",
+  "brf_kahraman_yuva_secili",
+  "brf_madalyon_kule",
+  "brf_madalyon_dusman",
+  "z_xp_cerceve",
+  "hap (brifing \"11 DALGA\" hapı: görseli de yuvası da bulunamadı, N151c)",
+  "hud_kahraman_cercevesi"
+ ],
+ "kapsam": {
+  "arayuz_rol": {
+   "panelBaslik": "pencere_basligi",
+   "afis": "afis_basligi",
+   "uyariBaslik": "afis_basligi",
+   "sayac": "sayi_buyuk",
+   "govde": "govde_metni",
+   "eposta": "govde_metni",
+   "soluk": "govde_soluk",
+   "bilgi": "govde_bilgi",
+   "deger": "govde_deger",
+   "eksik": "govde_uyari",
+   "bolum": "bolum_basligi",
+   "oge": "kart_adi",
+   "murekkep": "murekkep_metin",
+   "krem": "govde_metni",
+   "rapor": "govde_metni",
+   "raporSon": "govde_deger",
+   "oneri": "govde_bilgi",
+   "aliskanlik": "govde_metni",
+   "baslikAltin": "bolum_basligi",
+   "cagBaslik": "afis_basligi",
+   "sisBaslik": "bolum_basligi",
+   "sisSayi": "sayi_plaka",
+   "parsomenBaslik": "bolum_basligi",
+   "dugumNo": "sayi_plaka",
+   "dugumNoDuz": "sayi_plaka",
+   "dugumAd": "kart_adi",
+   "dugumAdKilit": "govde_soluk",
+   "soru": "afis_basligi",
+   "unlem": "bolum_basligi",
+   "gucDeger": "sayi_plaka",
+   "sayacAltin": "sayi_plaka",
+   "arti": "sayi_plaka",
+   "sutunMavi": "govde_bilgi",
+   "sutunKapali": "govde_soluk",
+   "altinParsomen": "govde_deger",
+   "turuncu": "govde_deger",
+   "kapali": "govde_soluk",
+   "solukAlt": "govde_soluk",
+   "duyuru": "afis_basligi",
+   "haberBaslik": "kart_adi",
+   "surdur": "govde_metni",
+   "degerAltin": "sayi_plaka",
+   "fildisi": "govde_metni",
+   "odak": "govde_deger",
+   "havaMavi": "govde_bilgi",
+   "meydanAcik": "govde_deger",
+   "meydanKilit": "govde_soluk",
+   "uyari": "govde_uyari",
+   "kuralUyari": "govde_uyari",
+   "madalyonAd": "kart_adi",
+   "rozetNo": "sayi_plaka",
+   "kilitNot": "govde_soluk",
+   "oneriYesil": "govde_bilgi",
+   "oneriAltin": "govde_deger",
+   "komutanEtki": "govde_metni",
+   "bedel": "sayi_plaka",
+   "takviyeAd": "kart_adi",
+   "takviyeEtki": "govde_metni",
+   "keseAltin": "sayi_plaka",
+   "keseElmas": "sayi_plaka",
+   "savasYazi": "dugme_yazisi",
+   "havaKart": "govde_bilgi"
+  },
+  "desen": {
+   "z(19..36, renk, agirlik) -> add.text [160 çağrı]": "govde_metni (renge göre govde_soluk/bilgi/uyari/deger; etkin boy hepsi 39)",
+   "z(39..42) [6 çağrı]": "bolum_basligi",
+   "fontSize literal 39-40 [29 çağrı]": "govde_metni",
+   "MENU.dugmePunto 38": "dugme_yazisi",
+   "MENU.ayarPunto 30": "govde_metni",
+   "MENU.durumPunto 28": "govde_soluk",
+   "dugmeYazisi(t, plaka) boy=plaka*0.55": "dugme_yazisi",
+   "UcanSayi (arayuz.js)": "ucan_sayi",
+   "OKUMA_PX rehber/diyalog 39": "govde_metni",
+   "okunur()/okunurStil() global taban 39": "(kaldırılır: rol tablosu tek kaynak)"
+  }
+ },
+ "rolsuz": [
+  {
+   "kalip": "fontSize 46 (uyari.* başlığı, oyun.js:26326) / 50 (hero/ünvan adı oyun.js:12256,15746, relic.found 27471)",
+   "adet": 5,
+   "oneri": "afis_basligi (48) yönüne"
+  },
+  {
+   "kalip": "fontSize 56/60/64 (zincir sayacı 26274/26286, \"+\" 18697, hazine toplamı 18403)",
+   "adet": 4,
+   "oneri": "sayi_buyuk (56)"
+  },
+  {
+   "kalip": "fontSize 76-120 (x2 16897 88, perde 26880 84, sayaç 27568 120)",
+   "adet": 3,
+   "oneri": "rolsüz kalır: tek seferlik sahne rakamı, plaka yok; A3 grubunda karar"
+  },
+  {
+   "kalip": "z(37+) dışı, rol/stil tabanlı serbest add.text (kalan \"diger\" 47 çağrı: renk/boy dinamik, çağıran kurar)",
+   "adet": 47,
+   "oneri": "A3 grup uygulamasında tek tek role bağlanır; ARAYUZ_TAVAN mandalı bunları sayar"
+  },
+  {
+   "kalip": "rol/taban tabanlı add.text (YAZI_ROL[...] 4541-4546 yardımcıları, 22 çağrı)",
+   "adet": 22,
+   "oneri": "govde_* rollerine; YAZI_ROL kaldırılır"
+  }
+ ],
+ "olcum": {
+  "kaynak": "kaynak/oyun.js ve kaynak/arayuz.js statik tarama, 22 Ara 2026; add.text çağrısı 274 (ek: Kutu 66, z( 173)",
+  "z_nominal_histogram": {
+   "19": 1,
+   "21": 1,
+   "22": 16,
+   "23": 1,
+   "24": 30,
+   "25": 3,
+   "26": 31,
+   "27": 7,
+   "28": 16,
+   "30": 19,
+   "32": 15,
+   "33": 2,
+   "34": 6,
+   "36": 7,
+   "39": 3,
+   "40": 2,
+   "42": 1
+  },
+  "fontSize_literal_histogram": {
+   "39": 22,
+   "40": 9,
+   "46": 1,
+   "48": 1,
+   "50": 3,
+   "56": 2,
+   "60": 1,
+   "64": 1,
+   "76": 1,
+   "84": 1,
+   "88": 1,
+   "120": 1
+  },
+  "etkin_boy_notu": "z(n) = max(39, round(n*1.08)) ve okunur() de 39 altını büyütür => nominal 19-36 arası 160 çağrının TAMAMI etkin 39. KALITE_STANDARDI tablosundaki 28/30/34 hiç yürürlüğe girmedi.",
+  "rol_kullanim_ARAYUZ_ROL": "uyari 17, baslikAltin 15, geri kalan çoğunluk 1-5; kullanılmayan: rapor, raporSon, oneri, aliskanlik, keseAltin, keseElmas (6 rol, kod tarafında ölü ya da dolaylı)",
+  "tween_basis_olcekleri": "0.90 / 0.92 / 0.97 (3 farklı basış ölçeği)",
+  "buyuk_harf_cagrisi": "toUpperCase 4, toLocaleUpperCase 5 (T21 geçidi tavanı 4)"
+ },
+ "celiski_notu": "KALITE_STANDARDI.md \"1. Yazı\" tablosu (28/30/34/44) ile kod okunur()=39 / YAZI_TABAN=39: tek kaynak bu dosya. Tablonun alt sınırları (28-34) kaldırılır; KALITE_STANDARDI satırı bir sonraki dokunuşta bu dosyaya yönlendirilir (belge bu turda değişmedi)."
+}
