@@ -1,0 +1,7 @@
+başlangıç kredisi (kullanılan/limit/plan): (184, 35264, 'starter')
+tamam cikti/tac_giyme_fanfar__v1.mp3 (SFX)
+tamam cikti/tac_giyme_fanfar__v2.mp3 (SFX)
+tamam cikti/kizilay_isabet__v1.mp3 (SFX)
+tamam cikti/kizilay_isabet__v2.mp3 (SFX)
+bitiş kredisi (kullanılan/limit/plan): (184, 35264, 'starter')
+bu çalıştırmada harcanan: 0
