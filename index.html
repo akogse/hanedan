@@ -16842,7 +16842,7 @@ class _s extends Phaser.Scene {
     if (M(d)) {
       // numara madalyonun iç diskine ortalanır; altın degrade, kabartma gölge, iki hanede sığacak kadar küçülür
       // iç disk merkezleri görsellerden piksel ölçümüyle (araclar: disk rengi bileşeni), rakamın görsel merkezi kutudan ~1.7 yukarıda
-      let y = { stage_madalyonu: [0.3, -11, 68], stage_madalyonu_boss: [0.4, -6, 70], stage_madalyonu_kilitli: [0.6, -9.3, 64], dugum_kilitli: [0, -14, 60] }[d],
+      let y = { stage_madalyonu: [0.3, -18, 68], stage_madalyonu_boss: [0.4, -12, 70], stage_madalyonu_kilitli: [0.6, -9.3, 64], dugum_kilitli: [0, -14, 60] }[d],
         k = this.add
           .text(y[0], y[1], (e.kizilay ? "☾" : String(e.id)), {
             fontFamily: D,
@@ -18865,7 +18865,7 @@ class _s extends Phaser.Scene {
               (((sv.heroYildiz ??= {})[h] = y + 1), (sv.diamonds -= bd), j(), Ie("seviye_atlama", "muhur"), this.toast(m("gel.yildizOldu", { n: y + 1 }) + (y + 1 === 3 ? " · " + m("gel.y3") : y + 1 === 5 ? " · " + m("gel.y5") : "")), this.plakaYenile(), ciz());
             }, "stone", { icon: "ikon_elmas", size: 28 }));
           } else ic.add(this.add.text(LX + 150, -PH / 2 + 590, m("gel.yildizTam"), z(26, "#f2d98a", "900")).setOrigin(0.5));
-          ic.add(kutu(this.add.text(LX + 172, -PH / 2 + 640, m(y >= 5 ? "gel.y5d" : y >= 3 ? "gel.y3d" : "gel.yAlt"), { ...z(26, "#d8d0bc", "800"), align: "center", lineSpacing: -4, wordWrap: { width: 340, useAdvancedWrap: !0 } }).setOrigin(0.5, 0), 340, 160, 32));
+          ic.add(kutu(this.add.text(LX + 172, -PH / 2 + 652, m(y >= 5 ? "gel.y5d" : y >= 3 ? "gel.y3d" : "gel.yAlt"), { ...z(26, "#d8d0bc", "800"), align: "center", lineSpacing: 4, wordWrap: { width: 340, useAdvancedWrap: !0 } }).setOrigin(0.5, 0), 340, 160, 32));
           // orta: yetenek ağacı (3 dal × 4 basamak)
           let AX = -PW / 2 + 470,
             ag = heroAgac(h),
