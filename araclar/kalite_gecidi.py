@@ -238,6 +238,7 @@ def isaretle(png, d, ihl, yol, k):
     im = Image.open(png).convert('RGB'); c = ImageDraw.Draw(im)
     renk = {'tasma': (255, 60, 60), 'binisme': (255, 0, 255), 'kenar': (255, 160, 0), 'simge': (0, 255, 255), 'eksik_doku': (0, 255, 0), 'kesik': (255, 255, 0), 'yuva': (255, 255, 255)}
     for v in ihl:
+        if os.environ.get('TEMIZ'): continue  # bağımsız göz işaretsiz kare görür
         x, y, w, h = v['kutu']; c.rectangle([x * k, y * k, (x + w) * k, (y + h) * k], outline=renk[v['tur']], width=4)
     (im if os.environ.get("TAM") else im.resize((im.width // 2, im.height // 2), 1)).save(yol, quality=85)
 
