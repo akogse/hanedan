@@ -259,3 +259,4 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `kirp_ktx` | yalniz KTX2 sayfanin kare yerlesimi kaydi silinmis: animasyonlar yanlis dilimlenir (ikinci sopa/pelerin parcasi) | statik |
 | `can_bari_tepede` | Can bari sabit yukseklikteydi: Garrik ve askerlerde kafayi ortuyordu; bar artik figurun cizili boyunun ustunde | statik |
 | `can_bari_sabit_boy` | Ayni kusur: s.y eksi elle yazilmis sayi geri donmesin | statik |
+| `reklam_demo_magazada_yok` | magaza derlemesinde 'Demo: burada gercek bir reklam oynar' penceresi oyuncuya gorunur (Apple 2.1/2.3) | statik |

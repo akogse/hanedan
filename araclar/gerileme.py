@@ -52,6 +52,7 @@ def yok(ad, kusur, *desenler, yer=None, dosya='kaynak/oyun.js'):
         return out
     STATIK.append((ad, kusur, fn))
 
+var('reklam_demo_magazada_yok', 'N165: magaza derlemesinde Demo reklam penceresi acilmamali (kopru yoksa false)', r'HK_ORTAM\?\.dagitim\) return Promise\.resolve\(!1\)', yer=r'function reklamIzle')
 var('can_bari_tepede', 'Can barı sabit yükseklikteydi; büyük figürlerin (Garrik, askerler) kafasını örtüyordu', r'figurUstu\(s\.view, s\.body', r'figurUstu\(s\.view, s\.img', yer=r'drawBars\(\) \{')
 yok('can_bari_sabit_boy', 'Aynı kusur: bar yüksekliği birime göre elle yazılmış sayı', r's\.y - \(s\.boss \?', r's\.y - \(a \?', yer=r'drawBars\(\) \{')
 
