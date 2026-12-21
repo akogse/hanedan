@@ -882,3 +882,55 @@ Nerede: Kızıl Ay kozmetik kulelerinin isabet efekti.
 ---
 A single short muffled burst of fire exploding on impact, followed by a thin metallic ring. Dry, close, punchy game sound effect, no music, no voice, no long tail.
 ---
+
+############################################################
+E · SANAT YÖNETİMİ SESLERİ (N155) — ÜRETİLMEZ: ElevenLabs ödemesi başarısız, onay_bekleyen'de bekliyor
+############################################################
+
+[144] parsomen_acilis.mp3   (SFX · 1,2 sn)
+Nerede: Brifing penceresi açılışı (haritadan bölüm düğümüne yakınlaşma sonrası).
+---
+A thick old parchment map being unrolled and flattened on a wooden table: dry paper crackle, a soft scrape and a gentle thud at the end. Close, dry, no music, no voice.
+---
+
+[145] sandik_mentese_sikke.mp3   (SFX · 1,5 sn)
+Nerede: Mağaza/Hazine penceresi açılışı ve sandık açılan anlar.
+---
+A heavy wooden treasure chest lid creaking open on iron hinges, followed by a short cascade of gold coins settling and one bright coin ring. Close, dry, no music, no voice.
+---
+
+[146] sancak_acilis.mp3   (SFX · 2 sn)
+Nerede: Zafer ekranında sancağın açılışı (savaştan zafere geçiş).
+---
+A large cloth banner unfurling and snapping taut in the wind, with a low rope creak and a short warm brass swell at the end. Dark fantasy, no voice, no long tail.
+---
+
+[147] mum_citirti.mp3   (AMBİYANS · 6 sn, döngü)
+Nerede: Brifing ve duraklat ekranında mum ambiyansı (kısık, döngü).
+---
+A single candle flame flickering quietly in a still room: very soft crackle and faint wick sizzle, almost silent, seamless loop. No music, no voice.
+---
+
+[148] demir_levha_tik.mp3   (SFX · 0,4 sn)
+Nerede: Kule bilgi/dal/kışla panelinin açılışı ve satır seçimi.
+---
+A short dull metallic clack of a small iron plate being set on stone, one clean tap with a tiny ring. Dry, close, no music, no voice.
+---
+
+[149] deri_hisirti.mp3   (SFX · 0,8 sn)
+Nerede: Ayarlar ve duraklat penceresi açılışı, çanta açma.
+---
+Thick leather book cover being opened and a strap rustling: soft creak and slide of heavy leather. Dry, close, quiet, no music, no voice.
+---
+
+[150] ahsap_kazik.mp3   (SFX · 0,6 sn)
+Nerede: Harita bölüm düğümünün açılması (kazık toprağa çakılır, sancak kalkar).
+---
+A wooden stake driven into hard soil with one firm thud, followed by a short cloth flap of a small flag. Dry, close, no music, no voice.
+---
+
+[151] tas_adim.mp3   (SFX · 0,5 sn)
+Nerede: Kahraman galerisinde kart değiştirme.
+---
+One soft footstep on a stone floor inside a large hall, slight cold echo, then silence. Dry, no music, no voice.
+---
