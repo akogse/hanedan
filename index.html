@@ -7520,7 +7520,7 @@ function cumleMi(v) {
   T0.updateText = function () {
     if (!this.canvas || !this.scene || !this.frame?.source) return this;
     // altın rakamlar: tuval bir kez sarılır; rakam rengi (kritik, iyileşme vb.) nesnenin yazı renginden okunur
-    if (this.context && rakamImg) (rakamTuval(this.context), (this.context._rakamRenk = this._rakamRenk ?? this.style.color), (this.context._cumle = cumleMi(this._text)));
+    if (this.context && rakamImg) (rakamTuval(this.context), (this.context._rakamRenk = this._rakamRenk ?? this.style.color), (this.context._cumle = this.__rol === "murekkep" || cumleMi(this._text))); // parşömende sayı da mürekkeptir
     // Crimson Text bitişik harf aralığı (kerning) kullanır: Phaser harf aralığı verilince harfleri tek tek, aralıksız
     // genişlikle çizip son harfleri kırpıyordu ("SANDIĞI" → "SANDIĞ"). Harf aralığı kapalı; İ noktası ve Ş çengeli
     // kesilmesin diye üst ve altta küçük pay
