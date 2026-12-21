@@ -76,6 +76,17 @@ Okuma:
 `araclar/kalite_gecidi.py` her sınıfta çıkış kodu 1 verir; her `dil_boy` için sınıf başına tavan `araclar/gecit_mandal.json` içindedir (artamaz; azalınca geçit tavanı kendisi indirir; kayıtsız `dil_boy` tavanı 0).
 Sınıflar: `tasma`, `binisme`, `kenar`, `yuva`, `eksik_doku`, `simge`, `kesik`, `kucuk` (küçük yazı), `kontrast`, `dugme_cerceve`, `plakasiz_sayi`, `rol_boyutu`.
 
+Başlangıç sayıları (A0'ın ilk koşusu, tr/en 932x430; eski geçit bu hâliyle "yeşil" ve çıkış kodu 0 veriyordu):
+
+| sınıf | tr | en | not |
+|---|---|---|---|
+| `tasma`, `binisme`, `kenar`, `yuva`, `eksik_doku`, `simge`, `kesik` | 0 | 0 | eski ölçümler zaten kırmızı yapıyordu; tavan 0 |
+| `kucuk` (küçük yazı, <39 px) | 5 | 6 | Ayarlar ekranı (e-posta 37, "Açık", "Efekt ve Konuşma", "Müzik", "Sürüm 0.9.0" 38) |
+| `kontrast` (<4,25; 4,25–4,5 arası ölçüm gürültüsü bandı yalnız `yazi_dokumu.md`'de) | 0 (ilk koşuda 1) | 0 (ilk koşuda 0, ikincide 2) | brifingte "1" rakamı #e9b552 üstünde 4,39–4,48: sınırda |
+| `dugme_cerceve` | 24 | 24 | kart/pencere düğmeleri panelin iç dikdörtgeninden 5–58 px taşıyor (mağaza ayrıcalık, zafer teklifi, etkinlik, kahraman detayı, reklam, zafer, yenilgi, sonsuz son) |
+| `plakasiz_sayi` | 14 | 14 | hepsi "Güç" (taç ağacı güç sayfası) rakamları |
+| `rol_boyutu` (ihlalli rol sayısı) | 4 | 4 | ölçülen 4 kaba rolün hepsinde %5'ten fazla sapan kararlı boy var; yazı sayısı ayrıntısı geçit çıktısında (`_rol_ayrinti`). `yazi_rolleri.json` gelince rol hedefi tablodan okunur |
+
 ## Boş hücre listesi (A0 başlangıcı) ve çözümleri
 
 Başlangıçta kontrol sütunu boş olan (yalnız göz ya da cihaz bırakılmış) satırlar ve ne yapıldı:
