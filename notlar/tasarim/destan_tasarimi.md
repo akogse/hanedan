@@ -77,3 +77,21 @@ Reklam harcaması ancak bir oyuncunun ömür boyu getirisi (LTV) onu kazanma mal
 - Her ödülün altında tek cümlelik hikâye açıklaması (ör. 'Kuzey Kapısı'nı tutan muhafızların sancağı') — ürüne değil hikâyeye para verilir.
 - YASAK: sahte geri sayım, kafa karıştıran çift para birimi, 'son şans' baskısı, şans kutusu (gerekirse olasılıklar açıkça yazılır — mağaza kuralı).
 ### Görsel ihtiyacı (paket olarak istenecek): ferman ekranı iki şerit çerçevesi, kilit camı, her sezon zirve ödül görseli + animasyon, 30 kademe ödül ikonları, abonelik rozeti, başlangıç paketi kartı.
+
+## 13. SIRALAMALAR + GÜNLÜK TEKLİFLER + EK GELİR/BÜYÜME YÖNTEMLERİ (kullanıcı, 21 Ara 18:57)
+### Üç katmanlı sıralama (Game Center / Play Games tabloları + oyun içi görünüm)
+- GÜNLÜK: Günün Kuşatması puanı (herkese aynı harita+ferman, seviyeler eşit). Ödül: küçük, her gün (elmas, sandık). Kısa vadeli 'bugün de gir' sebebi.
+- HAFTALIK: 30 kişilik lig grubu (Bronz→Gümüş→Altın→Taht), ilk 5 yükselir, son 5 düşer. Ödül: lig sandığı + lig sancağı.
+- AYLIK: 'Hanedan Şanı' — ay boyunca toplanan mühür/ferman/lig puanı. İlk %1 'Ayın Hanedanı' unvanı: armanın üstünde bir ay görünür (kozmetik, satılamaz — tek gerçek prestij).
+- Hepsinde arkadaş sekmesi: 'arkadaşların arasında kaçıncısın' (asıl rekabet tanıdıklar arasında yaşanır).
+### Günlük cazip teklifler
+- Mağazada her gün 1 ÜCRETSİZ hediye (mağazaya girme alışkanlığı), yanında 2 indirimli teklif.
+- Kişiselleştirilmiş: oyuncunun eksiğine göre (kule malzemesi azsa malzeme paketi). Analitikten beslenir.
+- Fiyatlar dürüst: üstü çizili 'eski fiyat' yalnızca gerçekten o fiyata satılmışsa (mağaza ve tüketici kuralı).
+### Ek yöntemler (inceleyen önerileri)
+- HANEDAN HAZİNESİ (kumbara): oynadıkça hazineye elmas birikir, görünür şekilde dolar; bir kerelik ödemeyle kırılır. Kanıtlanmış ve adil — emeği parayla 'serbest bırakır'.
+- İTTİFAKLAR (lonca): 20-30 kişilik hanedan ittifakı; haftalık ORTAK BOSS (herkesin hasarı tek can barından düşer), ittifak sohbeti, yardım isteği. En güçlü tutundurma motoru — insanlar arkadaşlarını bırakmaz. Sunucu/üçüncü taraf altyapı gerekir → kapalı test sonrası.
+- DAVET ÖDÜLÜ: arkadaşını getirene ve gelene ödül; reklam maliyetini (CPI) doğrudan düşürür.
+- YEREL ETKİNLİKLER: gerçek takvime bağlı sınırlı etkinlikler (Yılbaşı kuşatması, Hıdırellez baharı, Cadılar ayı); sezon şeridi + özel kozmetik. Ülkeye göre farklı takvim.
+- SEZONUN KAHRAMANI: her sezon yeni kahraman; ücretsiz şeritte sezon sonunda emekle kazanılır, ücretlide ilk gün. Zaman satılır, güç değil (ligde seviyeler eşit).
+- YARATICI KODLARI: YouTuber/yayıncılara özel kod; kullanan oyuncu küçük ödül alır, yayıncıya gelir payı. Türkiye'de ucuz ve etkili büyüme.
