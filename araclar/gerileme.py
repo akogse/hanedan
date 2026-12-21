@@ -52,6 +52,9 @@ def yok(ad, kusur, *desenler, yer=None, dosya='kaynak/oyun.js'):
         return out
     STATIK.append((ad, kusur, fn))
 
+var('can_bari_tepede', 'Can barı sabit yükseklikteydi; büyük figürlerin (Garrik, askerler) kafasını örtüyordu', r'figurUstu\(s\.view, s\.body', r'figurUstu\(s\.view, s\.img', yer=r'drawBars\(\) \{')
+yok('can_bari_sabit_boy', 'Aynı kusur: bar yüksekliği birime göre elle yazılmış sayı', r's\.y - \(s\.boss \?', r's\.y - \(a \?', yer=r'drawBars\(\) \{')
+
 # ---------------------------------------------------------------- pencereler, tween, doku
 var('brifing_tween_hedefsiz', 'Brifingde durdurulmuş tween (targets yok) hata paneli açıyordu', r'getTweens\(\)\.forEach\(\(tw\) => tw\.targets\?\.some\(')
 yok('brifing_tween_hedefsiz_2', 'Aynı kusur: hedefsiz tween korumasız geziliyor', r'tw\.targets\.(some|every|forEach|map)\(')
