@@ -214,3 +214,18 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `t3b_mini_plaka` | Mini oyun yazıları plakasız, yönergesiz | statik |
 | `t3b_yildiz_nedeni` | Boş yıldız yuvasının nedeni yazmıyordu | statik |
 | `t3b_zirh_onerisi` | Zırh önerisinde Balista yoktu | statik |
+| `t3_rozet_kilit` | Açık bölüm rozetlerinde rakamın üstünde asma kilit vardı | statik |
+| `t3_bulut_gizlenmez` | Pencere açılınca kenar bulutları gizlenip harita katmanları dikdörtgen dikiş olarak açılıyordu | statik |
+| `t3_pencere_golgesi` | Pencere altında/sağında düz karartma dikdörtgeni taşıyordu | statik |
+| `t3_magaza_sekme` | Mağazada seçili sekme ayırt edilmiyordu | statik |
+| `t3_konusma_ok` | Konuşma devam oku metnin son harflerine biniyordu | statik |
+| `t3_takvim_al` | Giriş ödülünde "Al" pasif gri düğmeydi | statik |
+| `t3_ayarlar_duzen` | Ayarlar düğme süsleri birbirine ve pencereye biniyordu | statik |
+| `t3_etkinlik_dugme` | "Başla/Oyna" düğmeleri kart çerçevesine biniyordu | statik |
+| `t3_canta_muhur` | Çantada "yeni" mührü boş kırmızı daireydi | statik |
+| `t3_guc_ayrac` | Seçili unvan plakası üstündeki ayıracı kesiyordu | statik |
+| `t3_run_sec_bilgi` | Rün seçiminde rakamın anlamı ve etki yazmıyordu | statik |
+| `t3_brifing_soz` | Komutan sözünde "·" satır başında kalıyor, italik tırnak kesiliyordu | statik |
+| `t3_onerilen_plaka` | "ÖNERİLEN" alttaki seçili kahraman adıyla karışıyordu | statik |
+| `t3_kus_lekesi` | Haritadaki kuş sürüsü mor haleli leke gibi duruyordu | statik |
+| `t3_demirci_unvan` | Thorgar kartında öteki kahramanlar gibi "ustası" yoktu | statik |

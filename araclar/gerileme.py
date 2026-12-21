@@ -716,6 +716,23 @@ var('t2_yildiz_yuva', 'Kazanılan yıldız boş yuvadan ayırt edilmiyordu', r'"
 var('t2_soluk_yazi', 'Boş rün yuvası ve kademe yazısı soluktu', r'm\("run\.bos"\), \{ \.\.\.z\(24, "#f2e6c8"', r'kd \? "#e9e1cc" : "#d0c8b4"')
 var('t2_ayricalik_karti', 'Ayrıcalık kartında başlık ve görsel çerçeve pervazına biniyordu', r'CY - CH / 2 \+ 100, G\(m\("mg\."', r'wordWrap: \{ width: CW - 150')
 var('t2_gecit_ortu', 'Geçit kareleri arasında reklam örtüsü açık kalıp sonraki ekranları örtüyordu', r'USTKAT\.splice\(0\)\.forEach', dosya='araclar/kalite_gecidi.py')
+var('t3_bulut_gizlenmez', 'Pencere açılınca kenar bulutları gizlenip harita katmanları dikdörtgen dikiş olarak açılıyordu', r'b\.manzara = !0', r'o\.depth < 100 && !o\.manzara')
+yok('t3_pencere_golgesi', 'Pencere altında/sağında düz karartma dikdörtgeni taşıyordu', r'fillRoundedRect\(-a / 2 \+ 10, -i / 2 \+ 14, a, i, 18\), n\.add\(\[o, us\(')
+var('t3_magaza_sekme', 'Mağazada seçili sekme ayırt edilmiyordu', r'b\.setAlpha\(k === sekme \? 1 : 0\.62\)')
+var('t3_konusma_ok', 'Konuşma devam oku metnin son harflerine biniyordu', r'ortaW = Math\.max\(240 \* S, gercekW \+ 140 - 30 \* S\)')
+var('t3_takvim_al', 'Giriş ödülünde "Al" pasif gri düğmeydi', r'm\("takvim\.al"\), \(\) => al\(!1\), "gold"\)')
+var('t3_ayarlar_duzen', 'Ayarlar düğme süsleri birbirine ve pencereye biniyordu', r'pe\(this, 0, 0, 880, 1000, m\("settings\.title"\)\)')
+var('t3_etkinlik_dugme', '"Başla/Oyna" düğmeleri kart çerçevesine biniyordu', r'KH / 2 - 96, 320, 84, o\.dugme')
+var('t3_canta_muhur', 'Çantada "yeni" mührü boş kırmızı daireydi', r'bildirimMuhru\(this, S / 2 - 16, -S / 2 \+ 16, 17, "!"\)')
+var('t3_guc_ayrac', 'Seçili unvan plakası üstündeki ayıracı kesiyordu', r'else if \(k !== ui - 1\) e\.add')
+var('t3_run_sec_bilgi', 'Rün seçiminde rakamın anlamı ve etki yazmıyordu', r'm\("gan\.seviye", \{ n: q\.s \}\)', r'm\("run\." \+ q\.t \+ "\.d"')
+var('t3_brifing_soz', 'Komutan sözünde "·" satır başında kalıyor, italik tırnak kesiliyordu', r'q\.text\.replace\("” · ", "”\\n"\)', r'fontStyle: "italic 800", padding: \{ left: 8, right: 8 \}')
+var('t3_onerilen_plaka', '"ÖNERİLEN" alttaki seçili kahraman adıyla karışıyordu', r'd\.add\(ot\);', r'ay = KY \+ 202')
+var('t3_kus_lekesi', 'Haritadaki kuş sürüsü mor haleli leke gibi duruyordu', r'setAlpha\(0\.9\)\.setTint\(0x3a2e24\)')
+var('t3_demirci_unvan', 'Thorgar kartında öteki kahramanlar gibi "ustası" yoktu', r'"Demirci ustası · büyüye')
+
+# ---------------------------------------------------------------- bağımsız göz tur 3 (tur3_g1/g2/g3.md): harita, brifing, menü ve pencereler
+var('t3_rozet_kilit', 'Açık/tamamlanmış bütün bölüm rozetlerinde rakamın üstünde asma kilit vardı (else zinciri kopmuştu)', r'\.setOrigin\(0\.5\),\s*\);\s*else n\.add\(de\(this\.add\.image\(0, 0, "ikon_kilit"\)')
 
 def calistir(yalniz_statik=False, sec=None):
     bulgu = statik(sec)

@@ -87,6 +87,13 @@ Görüntüler "sonra" hâlidir (932x430 TR). "Önce" için 17 Ara akşamındaki 
 - Tur 3 (savaş kolu) düğme yüzleri: mavi, kırmızı ve pasif cam yüzler (kenarda testere dişi/beyaz şerit; `z_dugme_*`), temiz kesim.
 - Tur 3 (savaş kolu) kapatma düğmesi: çapraz kılıç "savaş" gibi okunuyor; süslü X ikonu (saydam zemin, 256×256).
 - Tur 3 (savaş kolu) savaş HUD: hız "1×" hapı, savaş bilgi tablosu satır ayıracı ve xp çubuğu dolgusu.
+- Kuş sürüsü (`anim_dunya_kus_suru`, tur 3): haritada mor kenarlı bulanık leke gibi duruyor. Temiz kesilmiş, koyu, net 4 karelik sürü.
+- Karşı saldırı kartı (`karsi_saldiri_karti`, tur 3): pencere boşluğu keskin dikdörtgen ve kılıçları kesiyor; kemerli/süslü iç çerçeve. Harita küçük resimlerindeki gri fırça izi yol da düzeltilmeli.
+- Günün Savaşı rozeti (`rozet_gunluk`, tur 3): öteki iki etkinlik madalyonu gibi dolu zeminli ve çerçeveli olmalı.
+- Kahraman kartı seçim ışığı (`kh_kart_isik`, tur 3): kemerli kart biçimine uyan ışık (yuvarlak dikdörtgen değil).
+- Kitap zemini (vakayiname, tur 3): geniş ekranda iki yanda siyah şerit kalıyor; 2796×1290'ı dolduran masa/kitap zemini.
+- Başlangıç paketi afişi ve çerçevesi (tur 3): sandık alttan üstten kırpık, çerçeve ince düz çizgi; 1200×210 oranında süslü şerit.
+- Duraklat "Yeniden Başla" yüzü (tur 3): taçlı gümüş düğme ana eylem gibi duruyor; "Al/pasif" yüzündeki sürtme izleri de temizlenmeli.
 
 ## Kullanıcı kararı — kapalı test analitiği (21 Aralık, KARAR (çalışan): şimdilik yalnız cihazda)
 Analitik olayları cihazda tutuluyor; harici testçilerin sayaçları bize ulaşmaz. Seçenekler (ayrıntı `kapali_test.md`): destek e-postasına kısa özet eklemek, ya da var olan Sentry'ye kimliksiz özet göndermek (gizlilik etiketi ve metni önce değişmeli).
