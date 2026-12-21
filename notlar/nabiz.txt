@@ -68,3 +68,4 @@
 22.12 00:46 | PUSH N151(5): kalibrasyon YENIDEN ACIK; 6 yeni vaka, iki goz ilk denemede 4/6 ve 3/6 (kacanlar: 11 DALGA hap, Izle kesik, plakasiz sayi); yuva/yazi olcusu profile eklendi, tekrarda 6/6. '22' plakasi 05/14/16 karelerinde gorunmuyor, gorunen kare lazim
 22.12 00:47 | ALDIM N154: derinlik/rodaj envanteri + gorsel istek listesi + goz profili P maddesi basladi; kod etkileri (bulanik arka plan, acilis hareketi) takim kolunda
 22.12 00:48 | Gece dongusu: yeni N yok (N154 son); 4 kol suruyor: N151/N149 takim, N152 kural, N153 bulgular, N154 envanter
+22.12 00:48 | ALDIM N155: sanat envanteri N154 koluna eklendi (tek liste); kod gereksinimleri takim icin listelenecek
