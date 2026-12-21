@@ -1,4 +1,2 @@
-14:50 | inceleyen: N126 devam | sıradaki: N126
-21.12 14:46 | N126 alindi: kesik animasyon kaynagi alt ajanda araniyor; gecit bitince push, sonra ekran bagimsiz denetimler yeni surumde kosulacak
-21.12 14:48 | yeni N yok (N126 isleniyor); birlesik gecit kosuyor, kesik animasyon kaynagi alt ajanda
-21.12 14:56 | N126/1 bitti: 22 animasyonda kaynak yok, liste notu guncellendi; 932 tam gecit TR/EN 0, tablet EN kosuyor, sonra push
+15:47 | inceleyen: N127 dürtme | sıradaki: N126-2
+21.12 15:48 | yeni N yok; kapsam icin ekran denetimleri (Chrome, WebKit, eski kayit) kosuyor
