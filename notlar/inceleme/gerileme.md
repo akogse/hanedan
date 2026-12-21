@@ -163,3 +163,9 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `halka_menu_hud` | Kule menüsü HUD altında, düz bağlantı çizgisi | statik |
 | `harita_disi_dikissiz` | Harita dışı karartmasında dikiş şeritleri | statik |
 | `bilgi_karti_kapat` | Bilgi kartında kapatma yok | statik |
+| `kd_son_sans` | §12: "son şans" baskısı | statik |
+| `kd_cift_birim` | §12: çift para birimi | statik |
+| `kd_sans_kutusu` | §12: şans kutusu | statik |
+| `kd_sahte_sayim` | §12: sahte geri sayım | statik |
+| `kd_sezon_testleri` | §12: gerçek sayaç, şanssız ödül (birim testi) | statik |
+| `kd_sezon_kapali` | N138: sezon mantığı oyuncuya kapalı | statik |

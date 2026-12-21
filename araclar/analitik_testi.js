@@ -9,8 +9,8 @@ const olaylar = () => {
     emit: (a, ...x) => (d[a] || []).forEach((f) => f(...x)),
   };
 };
-function kur(depo = new Map(), { bozukDepo = false } = {}) {
-  let an = 0, tik = null;
+function kur(depo = new Map(), { bozukDepo = false, an = 100 * 864e5, ek = {} } = {}) {
+  let tik = null;
   const dinle = {}, aktif = new Set();
   const savas = { events: olaylar(), stage: { id: 1 }, mod: "normal", waves: { index: -1 }, init0: {} };
   const game = { events: olaylar(), scene: { getScene: (k) => (k === "Battle" ? savas : null), isActive: (k) => aktif.has(k) } };
@@ -19,12 +19,12 @@ function kur(depo = new Map(), { bozukDepo = false } = {}) {
   const localStorage = bozukDepo
     ? { getItem: hata, setItem: hata }
     : { getItem: (k) => depo.get(k) ?? null, setItem: (k, v) => depo.set(k, String(v)) };
-  const c = { document, localStorage, window: { addEventListener: () => {} }, Date: { now: () => an }, setInterval: (f) => (tik = f) };
+  const c = { document, localStorage, window: { addEventListener: () => {} }, Date: class extends Date { static now() { return an; } constructor(...a) { super(...(a.length ? a : [an])); } }, setInterval: (f) => (tik = f), ...ek };
   vm.createContext(c);
   vm.runInContext(KOD, c);
   c.Analitik.bagla(game);
   return {
-    A: c.Analitik, depo, savas, aktif, document, dinle,
+    c, A: c.Analitik, depo, savas, aktif, document, dinle,
     gec: (sn) => { for (let i = 0; i < sn; i++) { an += 1000; tik?.(); } },
     atla: (ms) => { an += ms; },
     veri: () => JSON.parse(JSON.stringify(c.Analitik.ozet())),
@@ -114,7 +114,7 @@ test("kisisel veri ve kimlik yazilmaz; yalniz tek anahtar", () => {
   const t = kur();
   t.savas.events.emit("create");
   assert.deepStrictEqual([...t.depo.keys()], ["hk-analitik"]);
-  assert.deepStrictEqual(Object.keys(t.veri()).sort(), ["acik", "bolum", "eski", "huni", "oturum", "oturumlar", "toplamSn", "v"]);
+  assert.deepStrictEqual(Object.keys(t.veri()).sort(), ["acik", "bolum", "eski", "gelir", "huni", "oturum", "oturumlar", "toplamSn", "v"]);
   assert.ok(!/fetch|XMLHttpRequest|sendBeacon|hk-kurulum-id|WebSocket/.test(KOD), "analitik ag ya da kurulum kimligi kullanmamali");
 });
 
@@ -122,4 +122,44 @@ test("bozuk kayit ya da depo hatasi oyunu durdurmaz", () => {
   assert.strictEqual(kur(new Map([["hk-analitik", "{bozuk"]])).veri().oturum, 1);
   const t = kur(new Map(), { bozukDepo: true });
   assert.doesNotThrow(() => { t.gec(20); t.savas.events.emit("create"); t.savas.events.emit("end"); t.savas.events.emit("shutdown"); });
+});
+
+const GUN = 864e5;
+test("etkin gunler D1/D7 icin yazilir", () => {
+  const t = kur();
+  kur(t.depo, { an: 101 * GUN });
+  const u = kur(t.depo, { an: 107 * GUN });
+  assert.deepStrictEqual(u.veri().gelir.gunler, [0, 1, 7]);
+});
+
+test("satin alma ve gecis reklami oyun kaydindan bir kez sayilir; kayit degismez", () => {
+  const kayit = JSON.stringify({ magaza: { alim: [{ k: "p1", t: 100 * GUN }] }, reklam: { gecisZaman: 5 } });
+  const depo = new Map([["hanedan-kusatmasi-save-v1", kayit]]);
+  const t = kur(depo);
+  t.gec(25);
+  assert.deepStrictEqual(t.veri().gelir.alim, { p1: 1 });
+  assert.strictEqual(t.veri().gelir.gecis, 0);
+  assert.strictEqual(depo.get("hanedan-kusatmasi-save-v1"), kayit);
+  depo.set("hanedan-kusatmasi-save-v1", JSON.stringify({ magaza: { alim: [{ k: "p1", t: 100 * GUN }, { k: "muhur", t: 100 * GUN + 9 }] }, reklam: { gecisZaman: 9 } }));
+  t.gec(25);
+  assert.deepStrictEqual(t.veri().gelir.alim, { p1: 1, muhur: 1 });
+  assert.strictEqual(t.veri().gelir.gecis, 1);
+});
+
+test("odullu reklam sarilir, sonuc degismez", async () => {
+  let sonuc = true;
+  const t = kur(new Map(), { ek: { reklamIzle: () => Promise.resolve(sonuc) } });
+  assert.strictEqual(await t.c.reklamIzle(null, "sandik"), true);
+  sonuc = false;
+  assert.strictEqual(await t.c.reklamIzle(null, "sandik"), false);
+  assert.strictEqual(JSON.stringify(t.veri().gelir.odullu), '{"sandik":{"basla":2,"izle":1}}');
+});
+
+test("panel: tutunma, odeme orani, ARPDAU, LTV30", () => {
+  const t = kur();
+  const o = (gunler, alim = {}) => ({ eski: false, gelir: { ilkGun: 0, gunler, alim, odullu: { sandik: { basla: 2, izle: 1 } }, gecis: 1 } });
+  const p = t.A.panel([o([0, 1, 7, 30], { p1: 1 }), o([0])], { bugun: 40, fiyat: { p1: 5 }, net: 1 });
+  assert.deepStrictEqual([p.d1, p.d7, p.d30, p.odemeOrani, p.arpdau, p.reklamTamamlama], [0.5, 0.5, 0.5, 0.5, 1, 0.5]);
+  assert.strictEqual(p.ltv30, 16);
+  assert.strictEqual(t.A.panel([o([0])], { bugun: 1 }).d1, null);
 });
