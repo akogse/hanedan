@@ -35,6 +35,8 @@ HEDEFLER = """()=>{const g=window.__game, cv=g.canvas.getBoundingClientRect(), K
   const c=g.canvas.getBoundingClientRect(); return H.map(([x,y])=>[x+c.x,y+c.y])}"""
 PARA = """()=>{const s=P(), o={}; for(const k of ['gold','treasure','diamonds','toz','hazine','elmas']) if(typeof s[k]==='number') o[k]=s[k]; const b=window.__game.scene.getScene('Battle'); if(window.__game.scene.isActive('Hud')) o.altin=b.gold; return o}"""
 MODAL = "()=>{const g=window.__game, m=g.scene.getScene('Map'); return g.scene.isActive('Map')&&!g.scene.isActive('Hud')?(m.modal?.length??0):-1}"
+# açık pencere sayısı = dokunulabilir tam ekran perde sayısı (modal.length pencerenin NESNE sayısıdır, pencere sayısı değil: yanlış bulgu veriyordu)
+PERDE = "()=>{const m=window.__game.scene.getScene('Map'); return window.__game.scene.isActive('Map')?m.children.list.filter(o=>o.type==='Rectangle'&&o.width===6000&&o.input?.enabled).length:0}"
 SESLER = "()=>window.__game.sound.sounds.filter(s=>s.isPlaying&&!s.isPaused&&(s.volume??1)>0).map(s=>s.key).slice(0,4)"
 
 YASAK = re.compile(r'yakında|yapım aşamasında|\bsoon\b|coming|\btodo\b|lorem|\bbeta\b|\bdemo\b|\btest\b', re.I)
@@ -130,7 +132,7 @@ def main():
             for x, y in hedef[::adim][:6]:
                 ac() if not savasta else None
                 pg.mouse.click(x, y); pg.mouse.click(x, y); pg.wait_for_timeout(500)
-                if pg.evaluate(MODAL) > 2: t16.append('çift dokunuşla üst üste pencere @%d,%d' % (x, y))
+                if pg.evaluate(PERDE) > 1: t16.append('çift dokunuşla üst üste pencere @%d,%d' % (x, y))
                 neg = {k: v for k, v in pg.evaluate(PARA).items() if v < 0}
                 if neg: t22.append('eksi bakiye: %s' % neg)
                 if hata: t16.append('@%d,%d' % (x, y)); break
@@ -178,6 +180,12 @@ def main():
                         continue
                     print(dil, ad, {k: v for k, v in sonuc[dil][ad].items() if v}, flush=True)
                 ctx.close()
+                # her dil bitince kaydet: koşu yarıda kesilirse biten dil kaybolmasın
+                ara = os.path.join(CIKTI, f'ekran_{MOTOR}.json')
+                if not SEC:
+                    try: eski = json.load(open(ara, encoding='utf-8'))
+                    except Exception: eski = {}
+                    json.dump({**eski, dil: sonuc[dil]}, open(ara, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         br.close()
     srv.shutdown()
     yol = os.path.join(CIKTI, 'ekran_kayit.json' if KAYIT else f'ekran_{MOTOR}.json')
