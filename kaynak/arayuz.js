@@ -206,7 +206,7 @@ function savasDugmesi(e, x, y, gen, yazi, cb) {
     im = e.add.image(0, 0, "brf_dugme_savas");
   im.setScale(gen / im.width);
   let y0 = (0.537 - 0.5) * im.displayHeight,
-    t = Kutu(e, 0, y0, G(yazi), "savasYazi", { kok: [0.5, 0.5] });
+    t = Kutu(e, 0, y0 + 4, G(yazi), "savasYazi", { kok: [0.5, 0.5] });
   if (t.width > gen * 0.68) t.setScale((gen * 0.68) / t.width);
   let z0 = e.add.zone(0, y0, gen * 0.92, Math.max(116, im.displayHeight * 0.7)).setInteractive({ useHandCursor: !0 });
   (z0.on("pointerdown", () => im.setTint(14737632)), z0.on("pointerout", () => im.clearTint()), z0.on("pointerup", () => (im.clearTint(), V("click", { volume: 0.7 }), cb())));
