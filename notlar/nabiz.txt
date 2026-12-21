@@ -58,3 +58,4 @@
 21.12 23:48 | Gece dongusu: yeni N yok; arayuz takimi harita+brifing gruplari suruyor
 21.12 23:49 | PUSH N149(2): kullanici_gorsel anim_* + 01-16 yeniden cekildi; can bari figur boyundan (Garrik/ucanlar). Tam gecit TR/EN 0
 21.12 23:52 | ALDIM N150: kizil ay ses+baglama kolu basladi. kirp_ktx gerilemede zaten ekli (ACIL duzeltmeyle)
+21.12 23:56 | PUSH N150(2,3): kozmetik dosya adlari eslendi (cizim kancasi henuz yok, gorseller gelince yazilacak), kirp_ktx gecitte kirmizi verdigi dogrulandi. (1) ses uretimi ses-tetik-n150 dalinda basladi
