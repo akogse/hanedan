@@ -1,6 +1,12 @@
 # Kozmetik Mağaza — "Hanedan Hazinesi" (inceleyen, 21 Ara)
 
-Amaç: ödeyen oyuncu kendini HÜKÜMDAR gibi hissetsin; ödemeyen kendini eksik/güçsüz hissetmesin. Hiçbir kozmetik güç vermez. Şans kutusu YOK (doğrudan satın alma; yasal risk de yok).
+Amaç: ödeyen oyuncu kendini HÜKÜMDAR gibi hissetsin; ödemeyen kendini eksik/güçsüz hissetmesin. Şans kutusu YOK (doğrudan satın alma; yasal risk de yok).
+
+## 0. Ufak güç (kullanıcı kararı, 21 Ara 20:17: 'hepten boş görünüm olmasın')
+- **Sefer (hikâye) modunda** küçük savaş artışı: Soylu parça +%2, Hanedan set +%4, Efsane set +%6 (yalnız o setin kulelerinde saldırı hızı; kale görünümü kale canı +%3/%5/%8). Üst sınır: tüm kozmetikler toplamı en fazla +%8; birden çok set toplanmaz, en büyüğü geçer.
+- **Ekonomi/zaman:** set sahibine savaş altını +%5 (Efsane +%10). İlke 'ödeme zaman kazandırır' ile aynı çizgi.
+- **Rekabette SIFIR:** sıralama, lig, Günün Kuşatması, ittifak boss'u ve Kızıl Ay/Sonsuz sıralamasında tüm kozmetik güçleri kapalı (yalnız görünüm + his). Sıralama satın alınmaz.
+- Zorluk ayarı kozmetiksiz oyuncuya göre yapılır; hiçbir bölüm kozmetik gerektirmez (denge testi: kozmetiksiz 'iyi' bot her bölümü geçer).
 
 ## 1. Hanedan Setleri (çekirdek)
 Her set bir hikâye: kale görünümü + 6 kule görünümü + sancak + arma motifi + zafer gösterisi. Seti tamamlayan "set nişanı" kazanır (yalnız görsel: kale üstünde canlı hale + özel zafer fanfarı).
