@@ -1,0 +1,18 @@
+anim_dusman_hayalet_olum — 1 video
+
+KİM / NE: hayalet, öldüğünde (döngü değil, yere yığılır).
+KUSUR: 20 karenin 4'inde figür karenin kenarından kesiliyor (mevcut_kareler_kesik.png).
+
+NASIL: ChatGPT'ye iki resmi yükle:
+- baslangic_karesi.png → "Bu resmi videonun BAŞLANGIÇ KARESİ olarak kullan"
+- mevcut_kareler_kesik.png → "Hareket bu karelerdeki gibi olsun, ama hiçbir yeri kadrajdan taşmasın"
+Sonra prompt'u yapıştır, yatay (16:9) video iste.
+
+PROMPT:
+Static locked camera, side view, exactly the same character as in the starting image, on a flat solid pure magenta #FF00FF background. The character is struck down: staggers, collapses to the ground and stays lying still at the end (this is NOT a loop; it ends lying on the ground). The ENTIRE character (head, weapons, wings, tail, effects) stays fully inside the frame with clear magenta space on every side at all times; the camera never moves or zooms. Keep the exact same painterly realistic style, colors and lighting as the starting image. The background stays flat solid magenta the whole time, no shadows, no ground, no dust, no other objects. 2 seconds.
+
+SEÇERKEN BAK:
+1. En geniş/en yüksek anda bile hiçbir yer kadrajdan taşmıyor, her yanda magenta boşluk var mı?
+2. Karakter başlangıçtakiyle aynı mı (renk, kıyafet, silah)?
+3. Zemin baştan sona düz magenta mı?
+4. Sonunda yerde yatıyor mu?

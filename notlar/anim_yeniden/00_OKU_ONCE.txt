@@ -1,0 +1,10 @@
+KESİK ANİMASYONLAR — 21 video (Ulu Kurt denemesiyle aynı yöntem)
+
+Her klasör bir video. Her klasörde:
+- baslangic_karesi.png → ChatGPT'ye "başlangıç karesi" olarak yükle
+- mevcut_kareler_kesik.png → hareket referansı (kesik olan eski hali)
+- OKU.txt → kim, ne yapıyor, PROMPT ve seçerken bakılacak 4 madde
+
+Her videoyu ayrı sohbette üret (karakterler karışmasın).
+İndirdiğin videonun adını klasör adıyla aynı koy (ör. anim_dusman_kurt_olum.mp4), hepsini tek ZIP'te gönder.
+Flow kaynakları bulunursa bunlara gerek yok.
