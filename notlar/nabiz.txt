@@ -3,3 +3,4 @@
 21.12 11:49 | kol3 birlesti (Paket10 39 satir); yerlesim hatalari duzeltiliyor; cam gecidi ve ekran orani olcumu kosuyor
 21.12 12:01 | cam gecidi 0 bulgu, panel cam kenari duzeltildi; yerlesim duzeltmeleri tam gecitte olculuyor
 21.12 12:08 | ekran orani olcumu: 667/844/1000 temiz, tablet 6 baslik tasmasi duzeltiliyor; yazi kolu bitti, tam gecit kosuyor
+21.12 12:16 | cam+yazi+yerlesim kollari birlesti; birlesik surumde tam gecit (EK) kosuyor, temizse push
