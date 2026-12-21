@@ -46,3 +46,4 @@
 21.12 17:43 | N130 A+B, N131(1) push edildi (TR/EN gecit 0, gerileme 0). Bagimsiz goz tur1: 68 bulgu, simdi gideriliyor
 21.12 17:48 | Gece dongusu: yeni N yok; bagimsiz goz bulgulari iki alt ajanda (bg-a harita/brifing/savas, bg-b pencereler) gideriliyor
 21.12 18:18 | Gece dongusu: yeni N yok; bagimsiz goz bulgulari alt ajanlarda suruyor
+21.12 21:48 | ALDIM N148: iki kolda basladi
