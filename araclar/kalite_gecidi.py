@@ -132,6 +132,17 @@ def kontrast(im, o, k):
     a, b = _par(*fg), _par(*zemin)
     return round((max(a, b) + 0.05) / (min(a, b) + 0.05), 2)
 
+def kaplar(d):
+    """Her yazının hemen altındaki görsel: 'yazı/rakam taşıyan kap' listesi."""
+    u, sonuc = d['ust'], set()
+    for i, o in enumerate(u):
+        if not o['metin'].strip(): continue
+        cx, cy = o['x'] + o['w'] / 2, o['y'] + o['h'] / 2
+        for k in reversed(u[:i]):
+            if k['key'] and not k['metin'] and k['x'] <= cx <= k['x'] + k['w'] and k['y'] <= cy <= k['y'] + k['h']:
+                sonuc.add(k['key']); break
+    return sonuc
+
 def yazi_dok(png, d, k):
     im = Image.open(png).convert('RGB'); u = d['ust']; out = []
     for i, o in enumerate(u):
@@ -227,6 +238,7 @@ def main():
                     hata.clear(); k = cw * 3 / d['W']
                     isaretle(png, d, ihl, os.path.join(klasor, ad + '.jpg'), k); os.remove(png)
                     sonuc[ad] = {'ihlal': ihl, 'kucuk': kucuk, 'cizim': cizim, 'yazi': dokum}
+                    sonuc[ad]['kap'] = sorted(kaplar(d))  # N122: yazı taşıyan görseller (cam kapsamı bundan çıkar)
                     say = {}
                     for v in ihl: say[v['tur']] = say.get(v['tur'], 0) + 1
                     print(dil, boy, ad, say, 'kucuk', len(kucuk), 'cizim', len(cizim), flush=True)
@@ -267,6 +279,8 @@ def main():
         br.close()
     srv.shutdown()
     dokum_yaz()
+    import cam_uret  # N121: cam her plakaya tam oturuyor mu
+    cam = cam_uret.denetle(); toplam['cam_oturmasi'] = len(cam); print('cam oturması', cam or 'sorun yok')
     print('TOPLAM', toplam)
 
 if __name__ == '__main__': main()
