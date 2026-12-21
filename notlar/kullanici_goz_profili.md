@@ -136,3 +136,9 @@ T29 Hukuk ve lisans: yazı tipleri, sesler, müzik (ElevenLabs ticari koşullar�
 T30 Yayın sonrası görünürlük: çökme/hata kaydı yayında da görülebiliyor mu (şu an yok: oyuncunun yaşadığı hatayı hiç bilmeyeceğiz), kaydın cihaz değişiminde/silip yüklemede korunması (bulut kayıt yok: ilerleme kaybolur). Bunlar KULLANICI KARARI: seçenekleri ve gizlilik etkisini yaz, uygulama.
 
 YÖNTEM: her sınıf için otomatik denetim (kalite_gecidi.py + kare_izci.py) + oyuncu gibi oynarken göz. Hangi sınıfın hangi ekranda nasıl denetlendiği `notlar/inceleme/kapsam.md` tablosunda; boş hücre = denetlenmemiş = geçit geçmedi.
+
+## Sık kaçan denetimler (kalibrasyon sonrası eklendi; her ekranda ayrı ayrı yap)
+- **Yuvaya oturma:** kule, yapı, kahraman, rozet kendi taban/yuva dairesinin tam ortasında mı? Her birini 1:1 kırpıp taban merkeziyle karşılaştır (10 px kayma bile kusur).
+- **Yazı sanata ait mi:** yazı ve rakamlar plakaya işlenmiş gibi mi (kabartma, mürekkep, ışık yönü), yoksa üstüne yapıştırılmış düz dolgu + aynı kalın kontur mu? Her rol için sor.
+- **Düğme ve sekme derinliği:** plaka hacimli mi (cam/metal ışığı, gölge, kenar pahı) yoksa düz boyanmış renk alanı mı? Süslü çerçevenin içindeki düz mavi/kırmızı yüzey kusurdur.
+- **Harita mantığı:** her yol kesintisiz olarak kalenin kapısına/köprü ayağına ulaşıyor mu? Başlangıçtan kapıya parmakla izle; arada çimen, su, boşluk kalıyorsa kusur.
