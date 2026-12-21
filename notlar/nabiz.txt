@@ -56,3 +56,4 @@
 21.12 23:18 | Gece dongusu: N149 A(ilk grup) ve E bitti, tam gecit kosuyor; B goruntuleri KIRP onarimi sonrasi yeniden aliniyor
 21.12 23:30 | PUSH N149 A ilk grup (arayuz takimi, serbest add.text 349->330; kalan 11 ekran grubu) + E (emulator: 28 islev gecti, davetKodum ve ittifak yarisi hatalari duzeltildi). Kullanici gorselleri 01-16 yeniden aliniyor
 21.12 23:48 | Gece dongusu: yeni N yok; arayuz takimi harita+brifing gruplari suruyor
+21.12 23:49 | PUSH N149(2): kullanici_gorsel anim_* + 01-16 yeniden cekildi; can bari figur boyundan (Garrik/ucanlar). Tam gecit TR/EN 0
