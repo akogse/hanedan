@@ -99,6 +99,12 @@ workflows:
           D=ios/App/App/Assets.xcassets/Splash.imageset
           ls $D/*.png >/dev/null || exit 1
           for F in $D/*.png; do cp araclar/siyah.png "$F"; done
+      - name: Gizlilik bildirimi (PrivacyInfo.xcprivacy)
+        script: |
+          # Basarisiz olursa derleme DURMAZ; yalniz uyari yazilir (magaza gonderiminden once kayitta 'PrivacyInfo eklendi' gorulmeli)
+          cp magaza/PrivacyInfo.xcprivacy ios/App/App/PrivacyInfo.xcprivacy && \
+          ruby -e 'require "xcodeproj"; p = Xcodeproj::Project.open("ios/App/App.xcodeproj"); t = p.targets.find { |x| x.name == "App" }; g = p.main_group["App"]; unless t.resources_build_phase.files_references.any? { |f| f.path == "PrivacyInfo.xcprivacy" }; t.resources_build_phase.add_file_reference(g.new_file("PrivacyInfo.xcprivacy")); p.save; end; puts "PrivacyInfo eklendi"' \
+          || echo "UYARI: PrivacyInfo Xcode hedefine eklenemedi"
       - name: Imzalama
         script: |
           xcode-project use-profiles
