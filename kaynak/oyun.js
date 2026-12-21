@@ -12175,24 +12175,17 @@ function us(e, t, s) {
     r = Math.min(0.6, Math.max(0.22, Math.min(t, s) / 7 / i)),
     n = e.add.nineslice(0, 0, "panel_kucuk", void 0, t / r, s / r, i, i, i, i);
   n.setScale(r);
-  // panelin parlak kraliyet mavisi damask içini koyulaştır (ui_bilgi_karti tonuna yaklaşsın), kenar çerçeveye dokunma
+  // Çerçevenin içi saydam: koyu zemin çerçevenin ALTINA serilir ve kenarı iç altın çizginin altında kalır.
+  // (Üstüne artı biçiminde serildiğinde dört köşede panelin parlak mavisi kare yama olarak açıkta kalıyordu.)
   let k = Math.round(a.width * 0.112 * r),
-    kk = Math.round(a.width * 0.17 * r),
-    g = [];
-  if (M("brf_zemin")) {
-    // aynı resmin iki kırpımı (artı biçimi): tek dönüşüm, ek yeri görünmez
-    for (let yatay of [!0, !1]) {
-      let q = e.add.image(0, 0, "brf_zemin").setDisplaySize(t - 2 * k, s - 2 * k),
-        cx = (kk - k) / q.scaleX,
-        cy = (kk - k) / q.scaleY;
-      yatay ? q.setCrop(0, cy, q.width, q.height - 2 * cy) : q.setCrop(cx, 0, q.width - 2 * cx, q.height);
-      g.push(q);
-    }
-  } else {
-    let q = e.add.graphics();
-    (q.fillStyle(330770, 0.7), q.fillRect(-t / 2 + k, -s / 2 + k, t - 2 * k, s - 2 * k), g.push(q));
+    m = Math.round(a.width * 0.098 * r),
+    g;
+  if (M("brf_zemin")) g = e.add.image(0, 0, "brf_zemin").setDisplaySize(t - 2 * m, s - 2 * m);
+  else {
+    g = e.add.graphics();
+    (g.fillStyle(330770, 0.92), g.fillRect(-t / 2 + m, -s / 2 + m, t - 2 * m, s - 2 * m));
   }
-  let c = e.add.container(0, 0, [n, ...g]);
+  let c = e.add.container(0, 0, [g, n]);
   c.ic = { x: -t / 2 + k, y: -s / 2 + k, w: t - 2 * k, h: s - 2 * k };
   return c;
 }
