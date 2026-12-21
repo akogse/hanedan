@@ -4302,17 +4302,73 @@ function okunurStil(st) {
   if (fs == null) return st;
   return { ...st, fontSize: (typeof fs === "number" ? okunur(fs) : okunur(fs)) + "px" };
 }
+// N117 yaziRol: yazı sanatla aynı ışığı paylaşır (sol üstten). Her add.text ve sonradan gelen renk/kontur/gölge
+// çağrıları buradan geçer; rol yazı renginden çıkar: altin (kabartma), murekkep (parşömen), govde (krem), renkli (bilgi rengi).
+const ROL_SAYIM = {};
+function rolBul(renk) {
+  let m = typeof renk === "string" && renk.match(/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+  if (!m) return null;
+  let [r, g, b] = m.slice(1).map((x) => parseInt(x, 16) / 255),
+    ust = Math.max(r, g, b), alt = Math.min(r, g, b), l = (ust + alt) / 2, d = ust - alt,
+    doy = d ? d / (1 - Math.abs(2 * l - 1)) : 0,
+    ton = !d ? 0 : ust === r ? (60 * ((g - b) / d) + 360) % 360 : ust === g ? 60 * ((b - r) / d) + 120 : 60 * ((r - g) / d) + 240;
+  if (l < 0.3) return "murekkep";
+  if (ton >= 32 && ton <= 54 && doy >= 0.5) return "altin";
+  return doy < 0.5 ? "govde" : "renkli";
+}
+const ROL_GOLGE = {
+  altin: [2, 3, "rgba(0,0,0,0.6)", 4],
+  govde: [1, 2, "rgba(0,0,0,0.75)", 3],
+  renkli: [1, 2, "rgba(0,0,0,0.75)", 3],
+  murekkep: [0, 1, "rgba(92,54,20,0.35)", 2],
+};
+const YAZI_ASIL = {};
+// kontur: parşömende yok; diğerlerinde yalnız istenmişse, ince ve sıcak koyu (her yerde kalın siyah çerçeve yok)
+function rolKontur(t, kalin) {
+  let rol = t.__rol;
+  if (rol === "murekkep") return 0;
+  if (rol === "altin") return kalin > 0 ? Math.min(4, Math.max(2, kalin)) : 0; // yerleşimi büyütmez: olmayan kontur eklenmez
+  return kalin > 0 ? Math.min(3, kalin) : 0;
+}
+function yaziRol(t, renk) {
+  let rol = rolBul(renk);
+  if (!rol) return t;
+  if (!t.__rol) ROL_SAYIM[rol] = (ROL_SAYIM[rol] ?? 0) + 1;
+  let onceki = t.__rol;
+  t.__rol = rol;
+  YAZI_ASIL.setColor.call(t, rol === "altin" ? "#ffffff" : renk);
+  if (rol === "altin") t.setTint(0xfff2bf, 0xfff2bf, 0xc08c34, 0xc08c34);
+  else if (onceki === "altin") t.clearTint();
+  let kalin = rolKontur(t, t.__kalin ?? t.style.strokeThickness ?? 0);
+  YAZI_ASIL.setStroke.call(t, rol === "altin" ? "#3a2206" : "#1d1209", kalin);
+  YAZI_ASIL.setShadow.call(t, ...ROL_GOLGE[rol], false, true);
+  return t;
+}
 function Bs() {
   let e = Phaser.GameObjects.GameObjectFactory.prototype,
     t = e.text,
-    fz = Phaser.GameObjects.Text.prototype.setFontSize;
-  Phaser.GameObjects.Text.prototype.setFontSize = function (px) {
+    P_ = Phaser.GameObjects.Text.prototype,
+    fz = P_.setFontSize;
+  for (let ad of ["setColor", "setStroke", "setShadow"]) YAZI_ASIL[ad] = P_[ad];
+  P_.setFontSize = function (px) {
     return fz.call(this, okunur(px) + "px");
+  };
+  P_.setColor = function (renk) {
+    return this.__rol ? yaziRol(this, renk) : YAZI_ASIL.setColor.call(this, renk);
+  };
+  P_.setStroke = function (renk, kalin) {
+    if (!this.__rol) return YAZI_ASIL.setStroke.call(this, renk, kalin);
+    this.__kalin = kalin ?? 0;
+    return YAZI_ASIL.setStroke.call(this, this.__rol === "altin" ? "#3a2206" : "#1d1209", rolKontur(this, this.__kalin));
+  };
+  P_.setShadow = function (x, y, renk, bulanik, k, d) {
+    return this.__rol ? YAZI_ASIL.setShadow.call(this, ...ROL_GOLGE[this.__rol], false, true) : YAZI_ASIL.setShadow.call(this, x, y, renk, bulanik, k, d);
   };
   e.text = function (...s) {
     s[3] = okunurStil(s[3]);
     let a = t.apply(this, s);
-    return (a.setResolution(Math.min(3, q * 1.25)), a);
+    a.setResolution(Math.min(3, q * 1.25));
+    return yaziRol(a, typeof a.style.color === "string" ? a.style.color : null);
   };
 }
 function Ks(e) {
