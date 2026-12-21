@@ -6,3 +6,4 @@
 21.12 18:52 | Temiz goz tur2: 33 bulgu (tur1: 68); duzeltme kolu basladi
 21.12 18:53 | ALDIM N138: Kol C'ye verildi (gelir olcumleri + ekonomi_sezon, oyuncuya kapali)
 21.12 18:56 | Kol D bitti (vakayiname+fermanlar+arastirma, 81c9a39); 12 kullanici karari onay_bekleyen'de. Siradaki birlestirme gecit yesilse
+21.12 19:03 | PUSH: Kol D (vakayiname, kapali) ve Kol C N138 (gelir, kapali) birlestirildi; goz tur2 duzeltme ve Kol B suruyor
