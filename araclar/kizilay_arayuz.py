@@ -18,14 +18,15 @@ KOZ_KAYIT = {'alinan': ['efsane_kizil_ay'], 'secili': {y: y + '_kizil_ay' for y 
 CARD = """async () => {
   const g = window.__game, s = g.scene.getScene('Map'), K = window.Kozmetik, u = K.bul('efsane_kizil_ay'), W = g.scale.width, H = g.scale.height;
   await new Promise(r => { if (s.textures.exists('vitrin_kizilay')) r(); else { s.load.image('vitrin_kizilay', KOZMETIK_DOSYA['vitrin_kizilay.webp'][0]); s.load.once('complete', r); s.load.start(); } });
-  const cw = Math.min(W * 0.42, 880), ch = H * 0.80, cx = W / 2, cy = H / 2 + 10;
+  const cw = Math.min(W * 0.42, 880), ch = H * 0.92, cx = W / 2, cy = H / 2;
+  s.add.rectangle(W / 2, H / 2, W, H, 0x000000, 0.78).setDepth(99980);
   const kart = us(s, cw, ch); kart.setPosition(cx, cy).setDepth(99990);
-  const im = s.add.image(cx, cy - ch / 2 + 34, 'vitrin_kizilay').setOrigin(0.5, 0).setDepth(99991);
-  const k = (cw - 70) / im.width; im.setScale(k);
-  const ad = s.add.text(cx, cy - ch / 2 + 34 + im.displayHeight + 22, 'Kızıl Ay — Efsane Seti', { fontFamily: D, fontStyle: '700', fontSize: '46px', color: '#f4dc90' }).setOrigin(0.5, 0).setDepth(99992).setShadow(0, 3, '#000', 6, false, true);
-  const ac = s.add.text(cx, ad.y + 58, 'Kale, 6 kule, sancak, arma ve zafer tepeliği; canlı hale ve ateş vuruşu', { fontFamily: D, fontSize: '30px', color: '#e9e1cc', align: 'center', wordWrap: { width: cw - 90 } }).setOrigin(0.5, 0).setDepth(99992);
-  const dg = s.add.image(cx, cy + ch / 2 - 74, 'dg_ana').setDepth(99992); dg.setScale(Math.min(1.5, (cw * 0.6) / dg.width));
-  const fy = s.add.text(cx, dg.y - 2, '$' + u.taslakUsd.toFixed(2).replace('.', ',') + '  ·  Satın Al', { fontFamily: D, fontStyle: '800', fontSize: '40px', color: '#fbe3a6' }).setOrigin(0.5).setDepth(99993).setStroke('#3a2206', 7);
+  const im = s.add.image(cx, cy - ch / 2 + 40, 'vitrin_kizilay').setOrigin(0.5, 0).setDepth(99991);
+  const k = (cw - 84) / im.width; im.setScale(k);
+  const ad = s.add.text(cx, im.y + im.displayHeight + 14, 'Kızıl Ay — Efsane Seti', { fontFamily: D, fontStyle: '700', fontSize: '46px', color: '#f4dc90' }).setOrigin(0.5, 0).setDepth(99992).setShadow(0, 3, '#000', 6, false, true);
+  const ac = s.add.text(cx, ad.y + 56, 'Kale, 6 kule, sancak, arma ve zafer tepeliği; canlı hale ve ateş vuruşu', { fontFamily: D, fontSize: '30px', color: '#e9e1cc', align: 'center', wordWrap: { width: cw - 120 } }).setOrigin(0.5, 0).setDepth(99992);
+  const dg = s.add.image(cx, cy + ch / 2 - 118, 'dg_ana').setDepth(99992); dg.setScale((cw * 0.92) / dg.width);
+  const fy = s.add.text(cx, dg.y - 2, 'Satın Al · $' + u.taslakUsd.toFixed(2).replace('.', ','), { fontFamily: D, fontStyle: '800', fontSize: '29px', color: '#fbe3a6' }).setOrigin(0.5).setDepth(99993).setStroke('#3a2206', 5);
   return [W, H, cw, ch];
 }"""
 with sync_playwright() as p:
@@ -60,10 +61,16 @@ with sync_playwright() as p:
             r = pg.evaluate("()=>{const c=document.querySelector('canvas').getBoundingClientRect(); return [c.x,c.y,c.width,c.height]}")
             pg.evaluate("""([r, url, replik])=>{const v=document.createElement('video'); v.id='tacv'; v.src=url; v.muted=true; v.playsInline=true; v.preload='auto';
               Object.assign(v.style,{position:'fixed',left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px',objectFit:'cover',zIndex:99999,background:'#000'}); document.body.appendChild(v);
-              const d=document.createElement('div'); d.id='tacr'; d.textContent=replik; Object.assign(d.style,{position:'fixed',left:r[0]+'px',width:r[2]+'px',top:(r[1]+r[3]*0.78)+'px',textAlign:'center',zIndex:100000,color:'#fbe3a6',font:'700 '+Math.round(r[3]*0.07)+'px \\'Crimson Text\\', Georgia, serif',textShadow:'0 2px 8px #000, 0 0 4px #000',opacity:0}); document.body.appendChild(d);}""", [r, '/assets/kozmetik/kizilay_tac_giyme.mp4', tr['replik']])
+              const d=document.createElement('div'); d.id='tacr'; d.textContent=replik; Object.assign(d.style,{position:'fixed',left:r[0]+'px',width:r[2]+'px',top:(r[1]+r[3]*0.78)+'px',textAlign:'center',zIndex:100001,color:'#fbe3a6',font:'700 '+Math.round(r[3]*0.07)+'px \\'Crimson Text\\', Georgia, serif',textShadow:'0 2px 8px #000, 0 0 4px #000',opacity:0}); document.body.appendChild(d);}""", [r, '/assets/kozmetik/kizilay_tac_giyme.mp4', tr['replik']])
+            pg.evaluate("""([r, kale, arma])=>{ const mk=(id,src,st)=>{const i=document.createElement('img'); i.id=id; i.src=src; Object.assign(i.style,{position:'fixed',zIndex:100000,opacity:0,transformOrigin:'50% 100%'},st); document.body.appendChild(i); return i};
+              mk('tack', kale, {left:(r[0]+r[2]*0.28)+'px', top:(r[1]+r[3]*0.12)+'px', width:(r[2]*0.44)+'px'});
+              mk('tacm', arma, {left:(r[0]+r[2]*0.43)+'px', top:(r[1]+r[3]*0.50)+'px', width:(r[2]*0.14)+'px', filter:'drop-shadow(0 4px 10px #000)'}); }""", [r, '/assets/kozmetik/kale_kizilay.webp', '/assets/kozmetik/arma_kizilay.webp'])
             pg.wait_for_function("document.getElementById('tacv').readyState>=3", timeout=30000)
             for i, tm in enumerate((0.5, 1.6, 2.8, 3.8)):
-                pg.evaluate("""async (t)=>{const v=document.getElementById('tacv'); v.pause(); await new Promise(r=>{v.onseeked=r; v.currentTime=t}); document.getElementById('tacr').style.opacity = t>3.1 ? 1 : 0}""", tm)
+                pg.evaluate("""async (t)=>{const v=document.getElementById('tacv'); v.pause(); await new Promise(r=>{v.onseeked=r; v.currentTime=t}); document.getElementById('tacr').style.opacity = t>3.1 ? 1 : 0;
+                const k=document.getElementById('tack'), m=document.getElementById('tacm'); // adimlar: perde 0-0.9, iner 0.9-2.4, muhur 2.4-3.1, replik 3.1-4.6
+                const f=Math.min(1,Math.max(0,(t-0.9)/1.5)); k.style.opacity = t<0.9?0:Math.min(1,f*2); k.style.transform='translateY('+((1-f)*-120)+'px)';
+                m.style.opacity = t>=2.4 ? 1 : 0; m.style.transform = 'scale('+(t>=2.4&&t<2.9?1.35:1)+')'; }""", tm)
                 pg.wait_for_timeout(500); pg.screenshot(path=os.path.join(CIKTI, f'tac_{i}.png'), clip={'x': r[0], 'y': r[1], 'width': r[2], 'height': r[3]})
         print(ad, 'hata', hata[:4], flush=True); ctx.close()
     br.close()

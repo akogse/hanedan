@@ -9120,11 +9120,13 @@ class Ze extends Phaser.Scene {
         pl.setScale(PW / pl.width);
         let PH = pl.displayHeight;
         (ad.setPosition(34, 34 - PH * 0.5), bl.setPosition(34, 34 - PH * 0.19), c.add(pl));
-        // N156: giyilmiş arma isim plakasının solunda; yazılar armanın genişliği kadar kayar
+        // N156: giyilmiş arma isim plakasının sol ucunda mühür gibi durur; plaka ve yazılar armanın payı kadar sağa uzar
         kozResim(this, "arma", (ak) => {
-          let ar = this.add.image(0, 34 - PH * 0.5, ak),
-            bo = PH * 0.8;
-          (ar.setScale(bo / ar.height).setOrigin(0, 0.5), (ar.x = 20), ad.setX(34 + bo + 4), bl.setX(34 + bo + 4), c.add(ar));
+          let sh = PH * 0.62;
+          pl.setScale((PW + sh) / pl.width);
+          let P2 = pl.displayHeight,
+            ar = this.add.image(-40 + P2 * 0.16, 34 - P2 * 0.5, ak).setOrigin(0.5);
+          (ar.setScale((P2 * 0.92) / ar.height), ad.setPosition(34 + sh, 34 - P2 * 0.5), bl.setPosition(34 + sh, 34 - P2 * 0.19), c.add(ar));
         });
       }
       (c.add([ad, bl]), gir(c));
@@ -28862,11 +28864,14 @@ class Os extends Phaser.Scene {
       o.add([f, k.yazi]);
       let y = f.scale;
       (f.setScale(0), this.tweens.add({ targets: f, scale: y, duration: 520, ease: "Back.Out" }));
-      // N156: giyilmiş zafer tepeliği kurdelenin üstünde (yalnız zaferde)
+      // N156: giyilmiş zafer tepeliği varsayılan zafer armasının yerine geçer (kurdele yazısı üstünde kalır; yalnız zaferde)
       e.victory &&
         kozResim(this, "zafer", (zk) => {
-          let zi = this.add.image(0, -392 - 230, zk).setScale(0);
-          (o.add(zi), this.tweens.add({ targets: zi, scale: 300 / zi.height, duration: 520, delay: 200, ease: "Back.Out" }));
+          let zi = this.add.image(0, -392 - 70, zk).setScale(0);
+          // varsayılan arma gizlenince "ZAFER" yazısı kurdelesiz kalır: koyu kızıl, altın çerçeveli şerit arkasına çizilir
+          let sr = this.add.graphics();
+          (sr.fillStyle(5836304, 0.94), sr.fillRoundedRect(-190, k.yazi.y - 32, 380, 64, 12), sr.lineStyle(4, 14725706, 1), sr.strokeRoundedRect(-190, k.yazi.y - 32, 380, 64, 12));
+          (f.setVisible(!1), o.addAt(zi, o.list.indexOf(f)), o.addAt(sr, o.list.indexOf(f)), this.tweens.add({ targets: zi, scale: 430 / zi.height, duration: 520, delay: 200, ease: "Back.Out" }));
         });
     }
     let PH0 = 720 - kisa,
