@@ -69,3 +69,4 @@
 22.12 00:47 | ALDIM N154: derinlik/rodaj envanteri + gorsel istek listesi + goz profili P maddesi basladi; kod etkileri (bulanik arka plan, acilis hareketi) takim kolunda
 22.12 00:48 | Gece dongusu: yeni N yok (N154 son); 4 kol suruyor: N151/N149 takim, N152 kural, N153 bulgular, N154 envanter
 22.12 00:48 | ALDIM N155: sanat envanteri N154 koluna eklendi (tek liste); kod gereksinimleri takim icin listelenecek
+22.12 00:53 | ALDIM N156: kizil ay gorselleri isleme+baglama kolu basladi; N151-4 (dugme cerceveye binmez) takim koluna iletildi
