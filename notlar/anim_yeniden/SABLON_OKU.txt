@@ -1,0 +1,20 @@
+DENEME: ULU KURT SALDIRISI (anim_boss_ulu_kurt_saldiri) — 1 video
+
+NEDEN: Mevcut animasyonda kurt öne atılıp kafasını kaldırdığı karelerde başı ve sırtı karenin ÜST kenarından kesiliyor
+(mevcut_kareler_kesik.png, üst sıra 5–8. kareler). Kaynak video olmadığı için yeniden üretiyoruz.
+
+NEREDE: Savaşta Ulu Kurt boss'u kaleye ya da askere saldırırken (yaklaşık 1,5 saniyelik vuruş hareketi, döngüde oynar).
+
+NASIL: ChatGPT'ye iki resmi yükle:
+- baslangic_karesi.png → "Bu resmi videonun BAŞLANGIÇ KARESİ olarak kullan"
+- mevcut_kareler_kesik.png → "Hareket bu karelerdeki gibi olsun (öne atılma, ısırma, geri çekilme), ama hiçbir yeri kadrajdan taşmasın"
+Sonra aşağıdaki prompt'u yapıştır. Yatay (16:9) video iste.
+
+PROMPT:
+Static locked camera, side view, the same giant dark grey wolf boss with the chain around its neck and arrows in its back, standing on a flat solid pure magenta #FF00FF background. The wolf crouches, then lunges forward with a powerful snapping bite, head rising and jaws wide open, then pulls back to its starting stance so the clip loops seamlessly. The ENTIRE wolf (ears, raised head, tail, paws) stays fully inside the frame with clear magenta space on every side at all times; the camera never moves or zooms. Keep the exact same painterly realistic style, fur colors and lighting as the starting image. The background stays flat solid magenta the whole time, no shadows, no ground, no dust, no other objects. 2 seconds.
+
+SEÇERKEN BAK:
+1. En yüksek kafa anında kulak ve sırt kadrajın içinde mi, üstte magenta boşluk kalıyor mu? (asıl düzeltme bu)
+2. Kurt başlangıçtaki kurtla aynı mı (zincir, oklar, renk)?
+3. Zemin baştan sona düz magenta mı, gölge/toz yok mu?
+4. Son kare ilk kareye yakın mı (döngüde sıçramasın)?
