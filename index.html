@@ -28258,6 +28258,7 @@ function reklamIzle(e, yer) {
       perde = e.add.rectangle(0, 0, W * 3, H * 3, 0, 0.82).setOrigin(0.5).setPosition(W / 2, H / 2).setInteractive();
     kap.add(perde);
     let p = e.add.container(W / 2, H / 2);
+    kap.add(p); // yoksa pencere karartmanın altında kalır, düğmeler basılmaz
     // N112: pencere içeriğe göre boylanır: mektup, açıklama, geri sayım rozeti, düğme sıkı dizilir
     let rk = M("haberci_mektup") ? "haberci_mektup" : "ikon_hazine",
       ac = e.add.text(0, 0, m("reklam.demo"), { ...z(26, "#e9e1cc", "700"), align: "center", lineSpacing: 4, wordWrap: { width: 740, useAdvancedWrap: !0 } }).setOrigin(0.5, 0);

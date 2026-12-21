@@ -44,6 +44,7 @@ Referans görüntüler bu klasörde. N118 görsel tarama kolu (kol3) 21 Ara: one
 | 37 | anim_kh_zafer_sarya.webp | kare 319×364, 24 kare | Zafer ekranı kahraman animasyonu | Kuş bazı karelerde mora dönüyor, havada kopuk kuş ve yay parçaları var | ref_zafer_kareler.png |
 | 38 | anim_kh_zafer_velmora.webp | kare 270×376, 24 kare | Zafer ekranı kahraman animasyonu | Asanın yanında ve ayak tarafında yırtık/iz lekeleri | ref_zafer_kareler.png |
 | 39 | anim_kh_zafer_thorgar.webp | kare 256×369, 24 kare | Zafer ekranı kahraman animasyonu | Bazı karelerde çekicin üstünde turuncu blok leke | ref_zafer_kareler.png |
+| 40 | logo_seffaf.webp (yeniden) | 1920×1080, şeffaf, aynı yerleşim | Açılış logosu | Slogan altında solda dikdörtgen parça eksik, harf çevreleri yer yer yarı saydam. Logo yazılıdır (yazı yok kuralının istisnası) | ref_akis_logo.jpg |
 
 ## İstekten ÇIKANLAR (görsel istenmiyor)
 - **`cam_rodaj_birincil/ikincil`:** onaylı cam görseli geldi ve bağlı (`assets/cam_bombeli.webp` 722×165; `kaynak/oyun.js` ~11884). N121/N122 başka kolda yayıyor.
