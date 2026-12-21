@@ -1,2 +1,1 @@
-10:35 | inceleyen: N116 kapsamı %100e tamamla | sıradaki: N116
-21.12 10:43 | N116: ekran_denetimi.py yazildi (T12,T14-T22; WebKit T11), tam kosu basladi
+10:50 | inceleyen: EN ÜST KURAL asla soru sorup durma | sıradaki: N116 + N117
