@@ -163,3 +163,30 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `halka_menu_hud` | Kule menüsü HUD altında, düz bağlantı çizgisi | statik |
 | `harita_disi_dikissiz` | Harita dışı karartmasında dikiş şeritleri | statik |
 | `bilgi_karti_kapat` | Bilgi kartında kapatma yok | statik |
+| `t2_zafer_cozunurluk` | Zafer figürü video çözünürlüğünün yarısında kesilmişti (bulanık) | statik |
+| `t2_onerilen_portre` | ÖNERİLEN etiketli portre soluk kalıyordu | statik |
+| `t2_canta_yuva` | Çanta yuvaları düz kod kutusuydu | statik |
+| `t2_ondalik` | Atış süresi noktalı yazılıyordu; halka bilgisi ile kart farklı birimdeydi | statik |
+| `t2_kule_adi` | Kule adı haritada çıplak ve iki kez yazılıyordu | statik |
+| `t2_bilgi_onizleme` | Bilgi kartının altından dalga simgeleri sızıyordu | statik |
+| `t2_sutun` | Günün Savaşı plakası sağ kenara dayanıyordu | statik |
+| `t2_brifing` | Zorluk madalyonları ve dalga plakası sıkışık/okunmuyordu | statik |
+| `t2_kahraman` | Çanta düğmesi çerçeveye biniyor, seçili olmayanlar kilitli gibi karanlıktı | statik |
+| `t2_kartlar` | Etkinlik/mağaza kartları düz kod dikdörtgeniydi | statik |
+| `t2_emanet_plaka` | Kilitli emanet kartının alt plakası boştu | statik |
+| `t2_yeni_dusman` | Başlık ve ad farklı taban çizgisindeydi | statik |
+| `t2_zafer_bosluk` | Deneyim çubuğu SONRAKİ tacına değiyordu | statik |
+| `t2_kitap` | Kitap ekranının yanlarında yarım harita görünüyordu | statik |
+| `t2_dalga_sayac` | Dalga sayacı plakasızdı | statik |
+| `t2_anahtar_artik` | Aç/kapa anahtarının yanında kesim artığı (eski KTX2 geri dönmesin) | statik |
+| `t2_sutun_nabiz` | Sağ sütun nabzı alt çubuğa biniyordu | statik |
+| `t2_sutun_nabiz_eski` | Sağ sütun nabzı mutlak ölçekle büyüyor | statik |
+| `t2_bulut_dikisi` | Kenar bulut şeridinde dikdörtgen yamalar (dikiş) | statik |
+| `t2_dalga_dugmesi` | Geri sayımlı dalga düğmesi ekrandan taşıyordu, birim "Sn" | statik |
+| `t2_konusma_oku` | Konuşma devam oku çerçevenin iç kenarına biniyordu | statik |
+| `t2_baslik_tac` | Madalyon taçları brifing başlığına biniyordu | statik |
+| `t2_elmas_boslugu` | Elmas sayısı Takviyeler plakasına yapışıktı | statik |
+| `t2_yildiz_yuva` | Kazanılan yıldız boş yuvadan ayırt edilmiyordu | statik |
+| `t2_soluk_yazi` | Boş rün yuvası ve kademe yazısı soluktu | statik |
+| `t2_ayricalik_karti` | Ayrıcalık kartında başlık ve görsel çerçeve pervazına biniyordu | statik |
+| `t2_gecit_ortu` | Geçitte örtü açık kalıyordu | statik |

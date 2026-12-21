@@ -309,7 +309,7 @@ def main():
                     for ad, js in HARITA:
                         if SEC and ad not in SEC: continue
                         if EK: pg.evaluate(E.SES_KUR); pg.evaluate("()=>{window.__game.scene.getScene('Map').children.list.filter(o=>o.depth>=190&&o.active).forEach(o=>o.destroy()); window.__ses.length=0}")
-                        try: pg.evaluate(f"()=>{{const s={M}; s.closeModal(); {js}}}")
+                        try: pg.evaluate(f"()=>{{const s={M}; if (typeof USTKAT !== 'undefined') USTKAT.splice(0).forEach(u => u.acik() && u.kapat()); s.closeModal(); {js}}}")
                         except Exception as e: print(dil, boy, ad, 'ACILMADI', str(e)[:120], flush=True); sonuc[ad] = {'acilmadi': str(e)[:200]}; continue
                         cek(ad, 2500)
                 for ad, sid, js, bek in SAVAS:

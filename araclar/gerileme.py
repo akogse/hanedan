@@ -607,6 +607,47 @@ def tarayici(sec=None):
     srv.shutdown()
     return bulgu
 
+# ---------------------------------------------------------------- bağımsız göz tur 2 (notlar/inceleme/bagimsiz/tur2.md)
+var('t2_zafer_cozunurluk', 'Zafer figürü video çözünürlüğünün yarısında kesilmişti (bulanık)', r'kh_zafer_aldric: \{[^}]*bodyHeight: 6\d\d', r'kh_zafer_sarya: \{[^}]*bodyHeight: 6\d\d', r'kh_zafer_velmora: \{[^}]*bodyHeight: 6\d\d', r'kh_zafer_thorgar: \{[^}]*bodyHeight: 6\d\d')
+var('t2_onerilen_portre', 'ÖNERİLEN etiketli portre soluk kalıyordu', r'kil \? 0\.35 : oneri \? 1 : 0\.6')
+var('t2_canta_yuva', 'Çanta yuvaları düz kod kutusuydu', r'"kare_yuva"\)\.setDisplaySize\(160, 150\)', r'sayfaIste\(this, \["kare_yuva"\]', yer=r'cantaPanel\(h0')
+var('t2_ondalik', 'Atış süresi noktalı yazılıyordu; halka bilgisi ile kart farklı birimdeydi', r'atisYaz\(n\.rate\)', r'atisYaz\(t\.rate\)')
+var('t2_kule_adi', 'Kule adı haritada çıplak ve iki kez yazılıyordu', r'menu\?\.adlar \?\? \[\]\) q\.setVisible\(!1\)', r'this\.adlar\.unshift\(pl\)')
+var('t2_bilgi_onizleme', 'Bilgi kartının altından dalga simgeleri sızıyordu', r'wavePreview\?\.setVisible\(!1\)', r'wavePreview\?\.setVisible\(!0\)')
+var('t2_sutun', 'Günün Savaşı plakası sağ kenara dayanıyordu', r'const SUTUN_X = 200;')
+var('t2_brifing', 'Zorluk madalyonları ve dalga plakası sıkışık/okunmuyordu', r'let x = PX \+ \(i - 1\) \* 112,', r'dalgaY\.setStroke\(')
+var('t2_kahraman', 'Çanta düğmesi çerçeveye biniyor, seçili olmayanlar kilitli gibi karanlıktı', r'olcek = Math\.min\(1, 680 / KH\)', r'setTint\(14737632\)', yer=r'heroPanel\(\) \{')
+var('t2_kartlar', 'Etkinlik/mağaza kartları düz kod dikdörtgeniydi', r'us\(this, KW, KH\)', r'us\(this, CW, CH\)\.setPosition')
+var('t2_emanet_plaka', 'Kilitli emanet kartının alt plakası boştu', r'"ikon_kilit", 1\), 36\)')
+var('t2_yeni_dusman', 'Başlık ve ad farklı taban çizgisindeydi', r'l\.setY\(dy \+ taban\(d\)')
+var('t2_zafer_bosluk', 'Deneyim çubuğu SONRAKİ tacına değiyordu', r'BY = HY0 \+ 114', r'BYB = PY0 \+ PH0 / 2 - 108')
+var('t2_kitap', 'Kitap ekranının yanlarında yarım harita görünüyordu', r'"brf_zemin"\)\.setDisplaySize\(T \* 1\.2')
+var('t2_dalga_sayac', 'Dalga sayacı plakasızdı', r's\.plaka\?\.setVisible\(n > 0\)')
+yok('t2_anahtar_artik', 'Aç/kapa anahtarının yanında kesim artığı (eski KTX2 geri dönmesin)', r'ktx/kh_anahtar_yatak\.ktx2')
+
+var('t2_sutun_nabiz', 'Sağ sütun nabzı ölçeği 0,82 yerine 1,04 yapıp alt çubuğa bindiriyordu', r'targets: c, scale: SUTUN_K \* 1\.04, duration: 1300')
+yok('t2_sutun_nabiz_eski', 'Sağ sütun nabzı mutlak ölçekle büyüyor', r'targets: c, scale: 1\.04')
+
+@kontrol('t2_bulut_dikisi', 'Kenar bulut şeridi döşenince dikdörtgen yamalar görünüyordu (dikişli resim)')
+def _():
+    from PIL import Image, ImageChops, ImageStat
+    out = []
+    for n in (1, 2):
+        im = Image.open(yol('assets', f'dunya_bulut_on_{n}.webp')).convert('RGBA'); w, h = im.size
+        fark = ImageStat.Stat(ImageChops.difference(im.crop((0, 0, 1, h)), im.crop((w - 1, 0, w, h))).getchannel('A')).mean[0]
+        if fark > 10: out.append(f'dunya_bulut_on_{n}: sol/sağ kenar farkı {fark:.0f}')
+    return out
+
+var('t2_dalga_dugmesi', 'Geri sayımlı "Dalgayı Başlat" levhası sağdan taşıyordu ve "Sn" yazıyordu', r'Math\.min\(O - 282, O - 40 - this\.waveBtn\.gen / 2\)', r'\(ve\|ile\|veya\|sn\)')
+
+var('t2_konusma_oku', 'Konuşma devam oku çerçevenin iç kenarına biniyordu', r'ic1 - sayH / 2 - 1, "ikon_oynat"\)\.setDisplaySize\(54, 62\)')
+var('t2_baslik_tac', 'Madalyon taçları brifing başlığına biniyordu', r'baslik\(RC, HY - 14,', r'HY \+ 112, ii\[u\]')
+var('t2_elmas_boslugu', 'Elmas sayısı Takviyeler plakasına yapışıktı', r'yon > 0 \? 20 : 50')
+var('t2_yildiz_yuva', 'Kazanılan yıldız boş yuvadan ayırt edilmiyordu', r'"ikon_yildiz_hud", 1\), 52\)')
+var('t2_soluk_yazi', 'Boş rün yuvası ve kademe yazısı soluktu', r'm\("run\.bos"\), \{ \.\.\.z\(24, "#f2e6c8"', r'kd \? "#e9e1cc" : "#d0c8b4"')
+var('t2_ayricalik_karti', 'Ayrıcalık kartında başlık ve görsel çerçeve pervazına biniyordu', r'CY - CH / 2 \+ 100, G\(m\("mg\."', r'wordWrap: \{ width: CW - 150')
+var('t2_gecit_ortu', 'Geçit kareleri arasında reklam örtüsü açık kalıp sonraki ekranları örtüyordu', r'USTKAT\.splice\(0\)\.forEach', dosya='araclar/kalite_gecidi.py')
+
 def calistir(yalniz_statik=False, sec=None):
     bulgu = statik(sec)
     if not yalniz_statik: bulgu += tarayici(sec)
