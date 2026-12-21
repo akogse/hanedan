@@ -14,13 +14,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Kaynakları al (paket11a-gelen)
+      - uses: actions/checkout@v4
+        with:
+          ref: paket11a-gelen
+          path: gelen
+      - name: Kaynakları al
         run: |
           set -euo pipefail
-          git fetch --depth 1 origin paket11a-gelen
           mkdir -p /tmp/ham
-          for a in amb_altin_huzme amb_kul amb_mum_isigi amb_toz; do git show FETCH_HEAD:paket11a_gelen/$a.mp4 > /tmp/ham/$a.mp4; done
-          ffmpeg -version > /tmp/ffv.txt; head -1 /tmp/ffv.txt
+          cp gelen/paket11a_gelen/amb_*.mp4 /tmp/ham/
+          ls -l /tmp/ham
+          ffmpeg -version > /tmp/ffv.txt
       - name: Kodla ve döngü dikişini doğrula
         run: |
           set -euo pipefail
