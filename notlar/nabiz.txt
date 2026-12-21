@@ -1,10 +1,1 @@
-10:50 | inceleyen: EN ÜST KURAL asla soru sorup durma | sıradaki: N116 + N117
-21.12 10:51 | N117 yazi rolleri birlesti, tam gecit kosuyor | N118: gorsel sutunlar, sonra Paket 10
-21.12 10:54 | N117 rol stilleri + parlama duzeltmesi hazir, tam gecit bitince birlesecek | Paket 10 listesi yazildi
-21.12 10:54 | tam gecit suruyor; sirada N117 birlestirme
-21.12 11:08 | N119: cam_rodaj istegi Paket 10'a, magaza kusurlari duzeltildi; tam gecit bitince birlestirme
-21.12 11:17 | bitti: N117 yazi stilleri, N119 magaza kusurlari, N120 cam denemesi (notlar/inceleme/N120) push | sirada: N118 gorsel sutunlar
-21.12 11:21 | bitti: T23, T24, T28 taramasi + Paket 10 listesi buyudu | sirada: T3 hareket, T13 ekran oranlari
-21.12 11:23 | bitti: dort kahraman zafer sayfasi bozuk, Paket 10 34 satir | sirada: dort ekran orani olcumu bitince GORSEL TARAMA BITTI
-21.12 11:30 | N121/N122 okundu: cam gorsellere isleniyor, kap listesi olcumle cikariliyor
-21.12 11:40 | N121/N122: cam 30 lacivert plakaya islendi, cam oturmasi denetimi temiz; tam gecit kosuyor
+11:42 | inceleyen: N123 dört paralel kol | sıradaki: N123
