@@ -943,6 +943,283 @@ var('t3_demirci_unvan', 'Thorgar kartında öteki kahramanlar gibi "ustası" yok
 # ---------------------------------------------------------------- bağımsız göz tur 3 (tur3_g1/g2/g3.md): harita, brifing, menü ve pencereler
 var('t3_rozet_kilit', 'Açık/tamamlanmış bütün bölüm rozetlerinde rakamın üstünde asma kilit vardı (else zinciri kopmuştu)', r'"dugumNoDuz", \{ kok: \[0\.5, 0\.5\] \}\),\s*\);\s*else n\.add\(de\(this\.add\.image\(0, 0, "ikon_kilit"\)')
 
+# ---------------------------------------------------------------- ANAYASA kapsam kontrolleri (notlar/inceleme/anayasa_kapsam.md; A0)
+# BEKLEYEN: bugün GERÇEKTEN karşılanmayan ANAYASA maddeleri. Kontrol yazıldı, madde henüz karşılanmıyor: bekleyen sayılır (kırmızı değil).
+# Kurallar: (1) karşılanmaya başlayan madde bu listeden SİLİNİR (aksi halde kırmızı), (2) listeye yeni ad EKLENEMEZ (BEKLEYEN_TAVAN artamaz),
+# (3) hedef 0. Değer = ANAYASA aşaması (hangi aşamada kapanacağı).
+BEKLEYEN = {
+    'a1_yazi_rolleri': 'A1', 'a1_susleme_seviyeleri': 'A1', 'a1_malzemeler': 'A1', 'a1_hareket': 'A1', 'a1_terimler': 'A1',
+    'a1_dunya_kitabi': 'A1', 'a1_ilk10dk': 'A1', 'a1_ekonomi_tablosu': 'A1', 'a1_rol_ailesi': 'A1', 'a2_paket11_listesi': 'A2',
+    'a4_yeni_baslayan_bot': 'A4', 's4_ses_en_cok_3': 'A4',
+    'a5_kullanim_kosullari': 'A5', 'a5_uyum_listesi': 'A5', 'a5_marka': 'A5', 'a5_lisanslar': 'A5',
+    'a5_hesap_silme_istemci': 'A5', 'a5_sohbet_istemci': 'A5', 'a5_uzaktan_kapatma_istemci': 'A5', 'a5_surum_tutarli': 'A5',
+    'g7_yerel_kayit_imzasi': 'A5', 'b13_titresim_ayari': 'A3',
+}
+BEKLEYEN_TAVAN = 22
+
+def ana(ad, kusur, fn):
+    """fn() -> sorun listesi. ad BEKLEYEN'deyse sorun olması beklenir; sorun kalmadıysa kayıt silinmeli (kırmızı)."""
+    def sar():
+        sorun = fn()
+        if ad in BEKLEYEN:
+            return [] if sorun else [f'artık karşılanıyor: gerileme.py BEKLEYEN listesinden {ad} satırını sil (tavan düşer)']
+        return sorun
+    STATIK.append((ad, kusur, sar))
+
+def _var(*d): return [f'yok: {x}' for x in d if not os.path.exists(yol(x))]
+
+def _json_oku(d):
+    try:
+        with open(yol(d), encoding='utf-8') as f: return json.load(f), []
+    except FileNotFoundError: return None, [f'yok: {d}']
+    except Exception as e: return None, [f'okunamadı: {d}: {e}']
+
+@kontrol('bekleyen_tavan', 'ANAYASA §0.3: bekleyen madde sayısı artamaz, hedef 0')
+def _():
+    return [f'BEKLEYEN {len(BEKLEYEN)} > tavan {BEKLEYEN_TAVAN}: yeni madde bekleyene eklenemez'] if len(BEKLEYEN) > BEKLEYEN_TAVAN else (
+        [f'BEKLEYEN {len(BEKLEYEN)} < tavan {BEKLEYEN_TAVAN}: BEKLEYEN_TAVAN = {len(BEKLEYEN)} yap'] if len(BEKLEYEN) < BEKLEYEN_TAVAN else [])
+
+# --- A1 tabloları ve belgeler (ANAYASA §1 A1, S2, S3, G1, G3, H1, H3)
+for _ad, _d, _k in (('a1_yazi_rolleri', 'araclar/yazi_rolleri.json', 'S2/A1: yazı rolleri tablosu'), ('a1_susleme_seviyeleri', 'araclar/susleme_seviyeleri.json', 'A1: süsleme seviyeleri tablosu'),
+                    ('a1_malzemeler', 'araclar/malzemeler.json', 'A1/S4: malzeme tablosu'), ('a1_hareket', 'araclar/hareket.json', 'S3: hareket dili süre tablosu'),
+                    ('a1_terimler', 'araclar/terimler.json', 'H3: terim sözlüğü')):
+    ana(_ad, _k + ' yazılı ve geçerli JSON', (lambda d: lambda: _json_oku(d)[1])(_d))
+for _ad, _d, _k in (('a1_dunya_kitabi', 'notlar/tasarim/dunya_kitabi.md', 'H1/H2: dünya kitabı ve ad tablosu'), ('a1_ilk10dk', 'notlar/tasarim/ilk10dk.md', 'G1: ilk 10 dakika senaryosu'),
+                    ('a1_ekonomi_tablosu', 'notlar/tasarim/ekonomi_tablosu.md', 'G3: kaynak giriş/çıkış tablosu ve 7/30 günlük benzetim'), ('a2_paket11_listesi', 'notlar/inceleme/paket11/liste.md', 'A2: Paket 11 ana listesi'),
+                    ('a5_uyum_listesi', 'magaza/uyum_listesi.md', 'Bölüm 9: mağaza uyum listesi'), ('a5_marka', 'magaza/marka.md', 'Bölüm 11: marka araması sonucu'),
+                    ('a5_lisanslar', 'lisanslar.md', 'Bölüm 11: yazı tipi/ses/görsel lisans kaynakları')):
+    ana(_ad, _k + ' dosyası var ve boş değil', (lambda d: lambda: _var(d) or ([f'boş: {d}'] if os.path.getsize(yol(d)) < 200 else []))(_d))
+
+def _rol_ailesi():
+    j, s = _json_oku('araclar/yazi_rolleri.json')
+    if s: return s
+    aile = set()
+    def gez(x):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k in ('aile', 'ailesi') and isinstance(v, str): aile.add(v)
+                gez(v)
+        elif isinstance(x, list):
+            for v in x: gez(v)
+    gez(j)
+    return [f'rol ailesi {len(aile)} (1..4 olmalı)'] if not 1 <= len(aile) <= 4 else []
+ana('a1_rol_ailesi', 'S2: en çok 4 rol ailesi (başlık, alt başlık, gövde, sayı)', _rol_ailesi)
+
+ana('a4_yeni_baslayan_bot', 'G2: ikinci bot (ilk kez oynayan: sistemleri geç keşfeden, rastgele kule seçen) yazılı', lambda: _var('araclar/bot_yeni_baslayan.py'))
+ana('a5_kullanim_kosullari', 'Bölüm 7/11: Kullanım Koşulları (EULA) sayfası yayında ve oyundan bağlı', lambda: _var('kosullar.html'))
+
+def _ses3():
+    o = oyun(); v = re.search(r'\(t\.maxLive \?\? (\d+)\)', o)
+    if not v: return ['V() içinde maxLive varsayılanı bulunamadı']
+    out = [f'maxLive varsayılanı {v.group(1)} > 3'] if int(v.group(1)) > 3 else []
+    out += [f'maxLive {x} > 3' for x in sorted(set(re.findall(r'maxLive: *(\d+)', o)), key=int) if int(x) > 3]
+    return out
+ana('s4_ses_en_cok_3', 'S4/T27: aynı anda aynı sesten en çok 3 örnek (varsayılan ve her çağrı)', _ses3)
+
+# --- S2 / H2 / H7 / B7: metin kuralları (mandal: tavan = bugünkü sayı, artamaz, hedef 0)
+def _tablo(ad):
+    m = re.search(r'(?m)^var ' + re.escape(ad) + r' = \{$', oyun()); s = re.compile(r'(?m)^\};?$').search(oyun(), m.end())
+    return dict(re.findall(r'(?m)^  "([^"]+)": "((?:[^"\\]|\\.)*)",?$', oyun()[m.end():s.start()]))
+
+H2_TAVAN = 10  # kurulumda doldurulur
+@kontrol('h2_ad_politikasi', 'H2: lakap/yer adı dile göre ÇEVRİLİR ve her yerde aynı: TR metinde "Redclaw", EN metinde "Kızıl Pençe" yok (mandal)')
+def _():
+    tr, en = _tablo('$t'), _tablo('Ls')
+    n = sum(1 for v in tr.values() if re.search(r'Redclaw', v)) + sum(1 for v in en.values() if re.search(r'Kızıl Pençe|Kizil Pence', v))
+    if n > H2_TAVAN: return [f'H2: yanlış dilde lakap/yer adı {n} > tavan {H2_TAVAN}']
+    return [f'H2: {n} < tavan {H2_TAVAN}: gerileme.py H2_TAVAN = {n} yap'] if n < H2_TAVAN else []
+
+H7_TAVAN = 1
+H7_KELIME = r'\b(kanlı|kan\s+gölü|kana\s+bula|bağırsak|işkence|salak|aptal|gerizekalı|lanet\s+olsun|bok\b|siktir|blood-?soaked|gore\b|bloody|stupid|idiot|moron|damn|shit|fuck)'
+@kontrol('h7_ton', 'H7: şiddet kanlı değil, alay ve argo yok (TR/EN metin tablolarında yasak sözcük; mandal)')
+def _():
+    n = sum(1 for t in (_tablo('$t'), _tablo('Ls')) for v in t.values() if re.search(H7_KELIME, v, re.I))
+    if n > H7_TAVAN: return [f'H7: yasak sözcük geçen metin {n} > tavan {H7_TAVAN}']
+    return [f'H7: {n} < tavan {H7_TAVAN}: gerileme.py H7_TAVAN = {n} yap'] if n < H7_TAVAN else []
+
+B7_TAVAN = 0
+@kontrol('b7_sabit_fiyat_yok', 'Bölüm 7: oyun metninde sabit fiyat yazısı yok (fiyat mağazadan gelir; mandal)')
+def _():
+    n = sum(1 for t in (_tablo('$t'), _tablo('Ls')) for v in t.values() if re.search(r'[₺$€£]\s?\d|\d[\d.,]*\s?(TL|₺|USD|EUR|\$)(?![A-Za-z])', v))
+    if n > B7_TAVAN: return [f'sabit fiyat yazısı {n} > tavan {B7_TAVAN}']
+    return [f'{n} < tavan {B7_TAVAN}: gerileme.py B7_TAVAN = {n} yap'] if n < B7_TAVAN else []
+
+yok('b7_sans_kutusu_yok', 'Bölüm 7: şans kutusu yok (her şey doğrudan ve içeriği görünerek satılır)', r'(?i)\b(gacha|loot ?box|mystery ?box|sans_kutusu|sansKutusu|gizemli ?sand[ıi]k)\b')
+
+BUYUK_TAVAN = 9
+@kontrol('s2_buyuk_harf', 'S2: büyük harf yalnız başlıkta (kodda toUpperCase/toLocaleUpperCase çağrı sayısı tavandan fazla olamaz; hangi yazının başlık olduğu göz)')
+def _():
+    n = len(re.findall(r'to(?:Locale)?UpperCase\(', oyun()))
+    if n > BUYUK_TAVAN: return [f'büyük harfe çevirme {n} > tavan {BUYUK_TAVAN}']
+    return [f'{n} < tavan {BUYUK_TAVAN}: gerileme.py BUYUK_TAVAN = {n} yap'] if n < BUYUK_TAVAN else []
+
+# --- G6 / G7 / G5
+var('g6_yenilgide_ilerleme', 'G6: yenilgide de küçük ilerleme (teselli hazinesi + kahraman deneyimi)', r'e\.teselli = hz', r'heroXpReward\(e\.victory\)')
+ana('g7_yerel_kayit_imzasi', 'G7: yerel kayıt imzalı (kurcalama/saat istismarı)', lambda: [] if re.search(r'crypto\.subtle|digest\(|hmac|sha256', oku('kaynak/oyun.js'), re.I) else ['kayıt yazımında imza/özet yok'])
+
+# --- Bölüm 4: güvenli alan
+@kontrol('b4_guvenli_alan', 'Bölüm 4: çentik/Dinamik Ada sağda ve solda, alt çubuk: viewport-fit=cover ve safe-area-inset (sol, sağ, alt) kullanımı')
+def _():
+    h = oku('kaynak/sablon.html') + oyun(); out = []
+    if 'viewport-fit=cover' not in h: out.append('viewport-fit=cover yok')
+    for k in ('left', 'right', 'bottom'):
+        if not re.search(r'safe-area-inset-' + k, h): out.append(f'safe-area-inset-{k} kullanılmıyor')
+    return out
+
+# --- Bölüm 8: sunucu, hesap, sohbet, sır
+@kontrol('b8_kurallar_istemci_yazamaz', 'Bölüm 8: sunucu otoritesi: Firestore kurallarında istemci yazması yalnız kendi cihaz kaydı ve engelli listesi (puan, lig, ittifak, boss, sohbet, ödül yazılamaz)')
+def _():
+    out, yigin, d = [], [], 0
+    for sat in oku('sunucu/firestore.rules').splitlines():
+        s = sat.split('//')[0]
+        m = re.match(r'\s*match\s+(/\S+)\s*\{', s)
+        if m: yigin.append((m.group(1), d))
+        if re.search(r'\ballow\b[^;]*\b(create|update|write)\b', s):
+            yol_ = ''.join(p for p, _ in yigin)
+            if not re.search(r'/(engelli|cihaz)/', yol_ + '/'): out.append(f'istemci yazabiliyor: {yol_}')
+        d += s.count('{') - s.count('}')
+        while yigin and d <= yigin[-1][1]: yigin.pop()
+    return out
+@kontrol('b8_kural_test_dosyalari', 'Bölüm 8: sunucu kural/servis testleri depoda')
+def _():
+    return _var('sunucu/test/kurallar.test.mjs', 'sunucu/test/servis.test.js', 'sunucu/test/dunya.test.js', 'sunucu/test/cekirdek.test.js')
+@kontrol('b8_sohbet_sunucu', 'Bölüm 8 (Apple 1.2/Play UGC): sohbet sunucuda küfür filtresi TR/EN, şikâyet, engelle, rapor kuyruğu, hesap silme işlevleri var')
+def _():
+    s = oku('sunucu/functions/cekirdek/sohbet.js') + oku('sunucu/functions/servis/sohbet.js'); i = oku('sunucu/functions/index.js'); out = []
+    for k, d in (('küfür filtresi', r'(?i)k[uü]f[uü]r|yasak|profan|kelime'), ('şikâyet', r'(?i)[sş]ikayet|sikâyet|report'), ('engelle', r'(?i)engel|block')):
+        if not re.search(d, s): out.append(f'sunucu/sohbet: {k} yok')
+    if not re.search(r'(?i)hesap\w*[Ss]il|deleteAccount|hesapSil', i + oku('sunucu/functions/servis/hesap.js')): out.append('sunucu: hesap silme işlevi yok')
+    if not re.search(r'(?i)\btr\b[\s\S]*\ben\b|dil', s): out.append('sohbet filtresi dil ayrımı yok')
+    return out
+ana('a5_hesap_silme_istemci', 'Bölüm 8 (Apple 5.1.1(v), Play): hesap ve veri silme oyunun İÇİNDEN', lambda: [] if re.search(r'(?i)hesap\w*[Ss]il|deleteAccount|hesabi_sil|"settings\.(delete|hesapSil)', oyun() + oku('kaynak/sunucu/istemci.js')) else ['istemcide hesap silme çağrısı/düğmesi yok'])
+ana('a5_sohbet_istemci', 'Bölüm 8: sohbette şikâyet et ve engelle istemci arayüzü', lambda: [] if re.search(r'(?i)sohbet\w*\.(sikayet|engelle|report|block)|"(chat|sohbet)\.(report|sikayet|block|engelle)', oyun() + oku('kaynak/sunucu/istemci.js')) else ['istemcide sohbet şikâyet/engelle arayüzü yok'])
+
+@kontrol('sir_yok', 'Bölüm 8: anahtar, sertifika, gizli bilgi depoya girmez (izlenen metin dosyalarında bilinen sır kalıpları)')
+def _():
+    ls = subprocess.run(['git', 'ls-files'], cwd=KOK, capture_output=True, text=True, encoding='utf-8').stdout.splitlines()
+    kal = re.compile(r'-----BEGIN (?:RSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY-----|AIza[0-9A-Za-z_\-]{35}|AKIA[0-9A-Z]{16}|sk_live_[0-9A-Za-z]{16,}|xox[abp]-[0-9A-Za-z\-]{20,}|gh[pousr]_[0-9A-Za-z]{36}|"private_key"\s*:\s*"-----BEGIN')
+    out = []
+    for f in ls:
+        if f.endswith(('.png', '.webp', '.jpg', '.jpeg', '.mp3', '.ogg', '.wav', '.ktx2', '.mp4', '.woff2', '.ttf', '.zip', '.lock', 'package-lock.json')): continue
+        p = yol(f)
+        if not os.path.isfile(p) or os.path.getsize(p) > 3_000_000: continue
+        try: t = open(p, encoding='utf-8', errors='ignore').read()
+        except Exception: continue
+        m = kal.search(t)
+        if m: out.append(f'{f}: {m.group(0)[:24]}…')
+    for f in ls:
+        if re.search(r'(?i)(^|/)(\.env(\..*)?|.*\.(p12|pfx|jks|keystore|pem)|google-services\.json|GoogleService-Info\.plist|serviceAccount.*\.json)$', f): out.append(f'gizli dosya türü izleniyor: {f}')
+    return out
+
+# --- Bölüm 10: uzaktan kapatma; Bölüm 12: sürüm kuralı
+ana('a5_uzaktan_kapatma_istemci', 'Bölüm 10: her çevrimiçi özellik ve teklif Remote Config ile güncelleme beklemeden kapatılabilir (istemci uzak ayarı çekiyor)',
+    lambda: [] if len(re.findall(r'uzakAyarUygula\(', oyun() + oku('kaynak/sunucu/istemci.js') + oku('kaynak/gelir.js'))) > 1 and re.search(r'(?i)fetchAndActivate|remote-?config|uzakAyarCek', oyun() + oku('kaynak/sunucu/istemci.js')) else ['istemci uzak ayarı çekmiyor (uzakAyarUygula çağrılmıyor)'])
+@kontrol('b10_uzak_anahtar_sablonu', 'Bölüm 10: Remote Config şablonunda çevrimiçi ana anahtarı ve teklif anahtarı tanımlı')
+def _():
+    j, s = _json_oku('sunucu/remoteconfig.template.json')
+    if s: return s
+    p = j.get('parameters', {})
+    return [f'şablonda yok: {k}' for k in ('cevrimici_acik', 'gelir', 'icerik') if k not in p]
+
+def _surum():
+    pk = json.loads(oku('package.json'))['version']; mm = '.'.join(pk.split('.')[:2]); out = []
+    cm = re.search(r'MARKETING_VERSION = ([0-9.]+);', oku('codemagic.yaml')); vn = re.search(r'versionName \\?"([0-9.]+)', oku('codemagic.yaml'))
+    for ad, v in (('iOS MARKETING_VERSION', cm and cm.group(1)), ('Android versionName', vn and vn.group(1))):
+        if not v: out.append(f'{ad} bulunamadı')
+        elif '.'.join(v.split('.')[:2]) != mm: out.append(f'{ad} {v} != package.json {pk}')
+    for ad, t in (('TR', _tablo('$t')), ('EN', _tablo('Ls'))):
+        m = re.search(r'(\d+\.\d+)', t.get('settings.version', ''))
+        if not m or m.group(1) != mm: out.append(f'{ad} settings.version {t.get("settings.version")} != package.json {pk}')
+    return out
+ana('a5_surum_tutarli', 'Bölüm 12: sürüm numarası tek kural (anlamlı sürüm + derleme no): package.json, mağaza sürümü ve ayarlar ekranı aynı', _surum)
+var('b12_derleme_no', 'Bölüm 12: her derleme numaralanır (PROJECT_BUILD_NUMBER)', r'agvtool new-version -all "\$PROJECT_BUILD_NUMBER"', r'versionCode \$PROJECT_BUILD_NUMBER', dosya='codemagic.yaml')
+
+# --- Bölüm 13: erişilebilirlik
+def _titresim():
+    o = oyun()
+    if not re.search(r'navigator\.vibrate|Haptics', o): return []
+    t = _tablo('$t')
+    return [] if any(re.search(r'(?i)titre|vibrat|haptic', k + v) for k, v in t.items() if k.startswith('settings.')) else ['kodda titreşim var, ayarlarda kapatma anahtarı yok']
+ana('b13_titresim_ayari', 'Bölüm 13: titreşim ayarlardan kapatılabilir', _titresim)
+@kontrol('b13_dil_ayri', 'Bölüm 13: cihaz dili ile oyun dili ayrı seçilebilir (ayarlarda dil seçimi + cihaz dili yalnız ilk varsayılan)')
+def _():
+    o = oyun(); out = []
+    if '"settings.language"' not in o: out.append('ayarlarda dil seçimi yok')
+    if not re.search(r'navigator\.language', o): out.append('cihaz dilinden ilk varsayılan yok')
+    return out
+
+# --- A0: geçidin kendisi (kalite_gecidi.py her sınıfta çıkış kodu 1, mandal artamaz)
+@kontrol('a0_gecit_siniflari', 'A0: kalite_gecidi.py her bulgu sınıfında (taşma, binişme, kenar, yuva, eksik doku, küçük yazı, kontrast, düğme-çerçeve, plakasız sayı, rol boyutu) çıkış kodu 1 verir; mandal dosyası eksiksiz')
+def _():
+    g = oku('araclar/kalite_gecidi.py'); out = []
+    for s in ('tasma', 'binisme', 'kenar', 'yuva', 'eksik_doku', 'kucuk', 'kontrast', 'dugme_cerceve', 'plakasiz_sayi', 'rol_boyutu', 'simge', 'kesik'):
+        if f"'{s}'" not in re.search(r"SINIFLAR = \[[^\]]*\]", g).group(0): out.append(f'SINIFLAR içinde yok: {s}')
+    if 'mandal_asan' not in g or 'sys.exit(1)' not in g: out.append('çıkış kodu mantığı eksik')
+    j, s = _json_oku('araclar/gecit_mandal.json')
+    if s: return out + s
+    for dilboy in ('tr_932x430', 'en_932x430'):
+        for k in re.search(r"SINIFLAR = \[([^\]]*)\]", g).group(1).replace("'", '').replace(' ', '').split(','):
+            v = j.get(dilboy, {}).get(k)
+            if not isinstance(v, int) or v < 0: out.append(f'mandal eksik/geçersiz: {dilboy}.{k}')
+    return out
+
+@kontrol('a0_mandal_davranisi', 'A0: mandal artamaz (aşan kırmızı), azalınca tavan iner; düğme-çerçeve ve plakasız sayı ölçümleri sentetik girdiyle doğru')
+def _():
+    import importlib, tempfile, contextlib, io
+    sys.path.insert(0, yol('araclar'))
+    out = []
+    try: kg = importlib.import_module('kalite_gecidi')
+    except Exception as e: return [f'kalite_gecidi içe alınamadı: {type(e).__name__}: {e}']
+    gec = os.path.join(tempfile.mkdtemp(), 'm.json'); kg.MANDAL = gec; sus = io.StringIO(); os.environ.pop('MANDAL_KUR', None)  # kurulum kipi sentetik sınamayı bozmasın
+    json.dump({'x_1x1': {'tasma': 3, 'kucuk': 2}}, open(gec, 'w'))
+    k = kg.mandal_degerlendir({'x_1x1': {'tasma': 4, 'kucuk': 2}}, True)
+    if k != [('x_1x1', 'tasma', 4, 3)]: out.append(f'tavan aşımı kırmızı vermedi: {k}')
+    with contextlib.redirect_stdout(sus): k = kg.mandal_degerlendir({'x_1x1': {'tasma': 1, 'kucuk': 2}}, True)
+    if k or json.load(open(gec))['x_1x1']['tasma'] != 1: out.append('azalan sayı tavanı indirmedi')
+    k = kg.mandal_degerlendir({'x_1x1': {'tasma': 2, 'kucuk': 2}}, True)
+    if not k: out.append('indirilen tavan sonradan artabiliyor')
+    k = kg.mandal_degerlendir({'y_1x1': {'tasma': 1}}, True)
+    if not k: out.append('kayıtsız dil_boy tavanı 0 sayılmıyor')
+    kutu = lambda key, x, y, w, h, metin='': {'key': key, 'x': x, 'y': y, 'w': w, 'h': h, 'metin': metin, 'alfa': 1, 'sx': 1, 'tur': 'Image'}
+    bulunan = []
+    ekle = lambda tur, o, ek='': bulunan.append(tur)
+    panel = kutu('panel_buyuk', 100, 50, 400, 300)  # iç dikdörtgen: x 122..478, y 68..332
+    kg.dugme_cerceve({'W': 900, 'H': 430, 'ust': [panel, kutu('dg_k_x', 110, 200, 150, 60)]}, ekle)
+    if bulunan != ['dugme_cerceve']: out.append(f'çerçeveye binen düğme yakalanmadı: {bulunan}')
+    bulunan.clear(); kg.dugme_cerceve({'W': 900, 'H': 430, 'ust': [panel, kutu('dg_k_x', 200, 200, 150, 60)]}, ekle)
+    if bulunan: out.append(f'içerideki düğme yanlış yakalandı: {bulunan}')
+    bulunan.clear(); kg.plakasiz_sayi({'W': 900, 'H': 430, 'ust': [kutu('', 300, 100, 30, 30, '12')]}, ekle)
+    if bulunan != ['plakasiz_sayi']: out.append(f'plakasız sayı yakalanmadı: {bulunan}')
+    bulunan.clear(); kg.plakasiz_sayi({'W': 900, 'H': 430, 'ust': [kutu('z_fiyat_plakasi', 280, 90, 80, 50), kutu('', 300, 100, 30, 30, '12')]}, ekle)
+    if bulunan: out.append(f'plakalı sayı yanlış yakalandı: {bulunan}')
+    return out
+
+@kontrol('anayasa_kapsam_dolu', 'ANAYASA §0.3: her madde kapsam tablosunda; kontrol sütunu boş değil, adı geçen kontrol/dosya gerçekten var')
+def _():
+    if not os.path.exists(yol('notlar/inceleme/anayasa_kapsam.md')): return ['anayasa_kapsam.md yok']
+    k = oku('notlar/inceleme/anayasa_kapsam.md'); out = []
+    ids = ['S%d' % i for i in range(1, 7)] + ['G%d' % i for i in range(1, 8)] + ['H%d' % i for i in range(1, 8)]
+    satirlar = {}
+    for s in k.splitlines():
+        h = [c.strip() for c in s.strip().strip('|').split('|')]
+        if s.startswith('|') and len(h) >= 4 and re.match(r'^([SGH]\d+|B\d+\.\d+)\b', h[0]): satirlar[h[0].split(' ')[0]] = h
+    for i in ids:
+        if i not in satirlar: out.append(f'kapsam tablosunda yok: {i}')
+    for n in (4, 7, 8, 9, 10, 11, 12, 13, 14):
+        if not any(a.startswith(f'B{n}.') for a in satirlar): out.append(f'kapsam tablosunda yok: Bölüm {n}')
+    adlar = {a for a, _, _ in STATIK} | {a for a, _, _ in TARAYICI}
+    siniflar = set(re.search(r"SINIFLAR = \[([^\]]*)\]", oku('araclar/kalite_gecidi.py')).group(1).replace("'", '').replace(' ', '').split(','))
+    for a, h in satirlar.items():
+        if h[1] in ('', '—', '-'): out.append(f'kontrol sütunu boş: {a}')
+        for t in re.findall(r'`([^`]+)`', h[1]):
+            t = t.split(' ')[0]
+            if t.startswith('gecit.'):
+                if t[6:] not in siniflar: out.append(f'{a}: geçit sınıfı yok: {t}')
+            elif '/' in t or re.search(r'\.(py|js|mjs|json|md|html)$', t):
+                if not os.path.exists(yol(t)): out.append(f'{a}: dosya yok: {t}')
+            elif re.fullmatch(r'[a-z0-9_]+', t) and t not in adlar: out.append(f'{a}: kontrol yok: {t}')
+    return out
+
 def calistir(yalniz_statik=False, sec=None):
     bulgu = statik(sec)
     if not yalniz_statik: bulgu += tarayici(sec)

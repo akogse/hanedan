@@ -248,3 +248,50 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `kirp_ktx` | yalniz KTX2 sayfanin kare yerlesimi kaydi silinmis: animasyonlar yanlis dilimlenir (ikinci sopa/pelerin parcasi) | statik |
 | `can_bari_tepede` | Can bari sabit yukseklikteydi: Garrik ve askerlerde kafayi ortuyordu; bar artik figurun cizili boyunun ustunde | statik |
 | `can_bari_sabit_boy` | Ayni kusur: s.y eksi elle yazilmis sayi geri donmesin | statik |
+
+## ANAYASA kapsam kontrolleri (A0, 22 Ara)
+
+Kaynak: `notlar/inceleme/anayasa_kapsam.md`. Hepsi statik (tarayıcısız). `BEKLEYEN` listesindeki kontroller bugün gerçekten karşılanmayan maddelerdir: sorun varken kırmızı yanmaz; madde karşılanınca satırı listeden silinmezse kırmızı yanar. Liste artamaz (`bekleyen_tavan`), hedef 0. Mandal kontrollerinin tavanı bugünkü sayıdır, artamaz; azalınca kontrol tavanı indirmeyi söyler.
+
+| kontrol | kusur / madde | nasıl yakalar | neyi bozabilir / karşı ölçü |
+|---|---|---|---|
+| `bekleyen_tavan` | §0.3: bekleyen madde artamaz | `BEKLEYEN` uzunluğu `BEKLEYEN_TAVAN` ile eşit olmalı | Yeni açığı "bekleyen" diye gizlemek: ekleme tavanı aştığı için kırmızı; tavanı elle yükseltmek diff'te görünür ve DEĞİŞİKLİK KAYDI ister |
+| `a1_yazi_rolleri` | S2/A1: yazı rolleri tablosu | `araclar/yazi_rolleri.json` var ve geçerli JSON | Boş/bozuk dosya: yalnız ayrıştırma bakılır, içerik doğruluğu A1 göz turu |
+| `a1_susleme_seviyeleri` | A1: süsleme seviyeleri tablosu | `araclar/susleme_seviyeleri.json` var ve geçerli | Aynı: içerik göz |
+| `a1_malzemeler` | A1/S4: malzeme tablosu | `araclar/malzemeler.json` var ve geçerli | Aynı: içerik göz |
+| `a1_hareket` | S3: hareket dili süre tablosu | `araclar/hareket.json` var ve geçerli | Tablo var ama kod kullanmıyor: hareket kodu bağlantısı A3 grup turunda |
+| `a1_terimler` | H3: terim sözlüğü | `araclar/terimler.json` var ve geçerli | Eş anlamlı taraması sözlük gelince yazılır; o zamana dek yalnız varlık |
+| `a1_dunya_kitabi` | H1/H2: dünya kitabı | `notlar/tasarim/dunya_kitabi.md` var, ≥200 bayt | İçerik boş laf olabilir: göz (O8) |
+| `a1_ilk10dk` | G1: ilk 10 dakika senaryosu | `notlar/tasarim/ilk10dk.md` var, ≥200 bayt | Senaryo ile oyunun gerçeği ayrışabilir: O1/O2 göz turu |
+| `a1_ekonomi_tablosu` | G3: ekonomi tablosu | `notlar/tasarim/ekonomi_tablosu.md` var, ≥200 bayt | Tablo koddan sapabilir: `araclar/ekonomi_denetimi.py` ile karşılaştırma (geçide bağlı değil) |
+| `a1_rol_ailesi` | S2: en çok 4 rol ailesi | `yazi_rolleri.json` içindeki `aile` değerleri 1..4 | Dosya `aile` alanı olmadan yazılırsa kırmızı (alan adı sözleşmedir) |
+| `a2_paket11_listesi` | A2: Paket 11 ana listesi | `notlar/inceleme/paket11/liste.md` var, ≥200 bayt | Liste eksik olabilir: inceleyen A2 onayı |
+| `a4_yeni_baslayan_bot` | G2: ikinci bot | `araclar/bot_yeni_baslayan.py` var | Yalnız varlık; zorluk bandı sonucu A4 ölçümü |
+| `s4_ses_en_cok_3` | S4/T27: aynı sesten ≤3 örnek (bugün 5, bekleyen A4) | `V()` varsayılan `maxLive` ve her `maxLive:` ≤3 | Sınırı düşürmek bazı ses çağrılarını sessizleştirir: ses geçişinde (A4) kulakla dinleme |
+| `a5_kullanim_kosullari` | Bölüm 7/11: Kullanım Koşulları sayfası | `kosullar.html` var | Sayfa var ama oyundan bağlı değil: `magaza_sartlari` bağlantıyı ayrıca arar |
+| `a5_uyum_listesi` | Bölüm 9: mağaza uyum listesi | `magaza/uyum_listesi.md` var, ≥200 bayt | Maddelerin işaretli olması insan |
+| `a5_marka` | Bölüm 11: marka araması | `magaza/marka.md` var, ≥200 bayt | Sonucun doğruluğu insan |
+| `a5_lisanslar` | Bölüm 11: lisans kaynakları | `lisanslar.md` var, ≥200 bayt | Her kaynağın listede olması: `lisans_font`, `ses_lisansli` ile birlikte |
+| `h2_ad_politikasi` | H2: lakap/yer adı çevrilir (mandal, bugün TR'de 10 satır "Redclaw") | `$t` içinde "Redclaw", `Ls` içinde "Kızıl Pençe" sayısı tavandan fazla olamaz | Kişi adı (Garrik) yanlışlıkla çevrilmez; kullanıcı H2 onayı verene dek tablo önerilen politikadır |
+| `h7_ton` | H7: kanlı şiddet/argo yok (mandal, bugün 1 satır: "kana bulanacak") | TR/EN tablolarda yasak sözcük kalıbı sayısı tavandan fazla olamaz | Meşru kullanım ("kan" geçen masum cümle) yanlış alarm verir: kalıp dar tutuldu, yanlış alarmda kalıp daraltılır |
+| `b7_sabit_fiyat_yok` | Bölüm 7: sabit fiyat yazısı yok | Metin tablolarında para birimi+rakam kalıbı sayısı tavan (0) | Sahte tutarlar ("1000 altın") para birimi sayılmaz; yalnız ₺ $ € £ TL USD EUR |
+| `b7_sans_kutusu_yok` | Bölüm 7: şans kutusu yok | gacha, lootbox, mystery box, sans_kutusu, gizemli sandık imzası kodda yok | Başka adlı rastgele ödül kutusu: göz (O7, O11) |
+| `s2_buyuk_harf` | S2: büyük harf yalnız başlıkta (mandal, bugün 9 çağrı) | `toUpperCase`/`toLocaleUpperCase` çağrı sayısı tavan | Çağrının başlıkta olup olmadığı: göz (P5) |
+| `g6_yenilgide_ilerleme` | G6: yenilgide teselli | `e.teselli = hz` ve `heroXpReward(e.victory)` imzası | Kod yeniden yazılırsa imza yanar: kontrol güncellenir; davranış kanıtı değil (`kd_son_sans` ile birlikte) |
+| `g7_yerel_kayit_imzasi` | G7: yerel kayıt imzalı (bekleyen A5) | Kayıt yazımında `crypto.subtle`/özet/hmac var | İmza kırılmaz sanılabilir: istemci imzası caydırıcıdır, otorite sunucu |
+| `b4_guvenli_alan` | Bölüm 4: güvenli alan | `viewport-fit=cover` ve `safe-area-inset-left/right/bottom` | Kullanımın doğru yerde olması: cihaz (T13, çentik/Dinamik Ada) |
+| `b8_kurallar_istemci_yazamaz` | Bölüm 8: sunucu otoritesi | `firestore.rules` içinde istemci yazması yalnız `cihaz` ve `engelli` yollarında | Yeni yol eklenirse kırmızı; meşru yeni yazma için DEĞİŞİKLİK KAYDI + emülatör testi |
+| `b8_kural_test_dosyalari` | Bölüm 8: kural/servis testleri | `sunucu/test/*` dosyaları var | Testlerin geçmesi: `npm test` sunucuda (geçide bağlı değil) |
+| `b8_sohbet_sunucu` | Bölüm 8 (Apple 1.2/Play UGC) | Sunucu sohbetinde küfür filtresi, şikâyet, engelle; hesap silme işlevi | 24 saat işlem süresi operasyon: insan |
+| `a5_hesap_silme_istemci` | Bölüm 8 (Apple 5.1.1(v)): oyun içinden hesap silme (bekleyen A5) | İstemcide silme çağrısı/düğmesi imzası | Düğme var ama sunucuya bağlı değil: sunucu testi |
+| `a5_sohbet_istemci` | Bölüm 8: sohbette şikâyet/engelle arayüzü (bekleyen A5) | İstemcide şikâyet/engelle imzası | Aynı |
+| `sir_yok` | Bölüm 8: sır depoya girmez | `git ls-files` metin dosyalarında özel anahtar/AIza/AKIA/sk_live/xox/ghp kalıpları; `.env`, `.p12`, `.jks`, `google-services.json` türü dosyalar | Geçmiş commit'lerdeki sırlar taranmaz (yalnız çalışma ağacı): geçmiş taraması insan |
+| `a5_uzaktan_kapatma_istemci` | Bölüm 10: Remote Config ile kapatma (bekleyen A5) | İstemci uzak ayarı çekiyor (`uzakAyarUygula` çağrısı + fetch imzası) | Çevrimdışı varsayılan: kapalı anahtarlar varsayılan davranışla aynı kalmalı (`gelir_kurallari`) |
+| `b10_uzak_anahtar_sablonu` | Bölüm 10: uzak anahtar şablonu | `remoteconfig.template.json` içinde `cevrimici_acik`, `gelir`, `icerik` | Şablonun yayınlanmış olması: insan (Firebase konsolu) |
+| `a5_surum_tutarli` | Bölüm 12: tek sürüm kuralı (bekleyen A5: package 0.9.0, mağaza 1.0, ayarlar sözlüğü 0.2) | `package.json` major.minor = `MARKETING_VERSION` = `versionName` = ayarlar ekranı metni | Ayarlar metni sürümü elle yazılıdır: sürüm kodla yazdırılırsa kontrol sadeleşir |
+| `b12_derleme_no` | Bölüm 12: her derleme numaralı | `codemagic.yaml` içinde `PROJECT_BUILD_NUMBER` kullanımı | Kullanımın çalışır olması: derleme çıktısı |
+| `b13_titresim_ayari` | Bölüm 13: titreşim kapatılabilir (bekleyen A3) | Kodda titreşim varsa `settings.*` anahtarlarında titreşim ayarı | Ayar var, kod saymıyor: cihaz |
+| `b13_dil_ayri` | Bölüm 13: dil ayrı seçilir | `settings.language` + cihaz dilinden yalnız ilk varsayılan | Cihaz dili değişince oyun dili sıfırlanır mı: cihaz |
+| `a0_gecit_siniflari` | A0: geçit her sınıfta çıkış kodu 1, mandal eksiksiz | `kalite_gecidi.py` `SINIFLAR` + `mandal_asan` + `sys.exit(1)`; `araclar/gecit_mandal.json` tr/en 932x430 her sınıf tamsayı | Mandalı elle yükseltmek diff'te görünür; yükseltme DEĞİŞİKLİK KAYDI ister |
+| `a0_mandal_davranisi` | A0: mandal artamaz, azalınca iner; düğme-çerçeve ve plakasız sayı ölçümleri doğru | Sentetik girdiyle `mandal_degerlendir`, `dugme_cerceve`, `plakasiz_sayi` | Gerçek oyunda ölçümün yanlış alarmı: ilk gerçek koşuda `ihlaller.json` kırpığına bakılır |
+| `anayasa_kapsam_dolu` | §0.3: kapsam tablosu eksiksiz | Her madde (S1–S6, G1–G7, H1–H7, Bölüm 4,7–14) satırı var, kontrol sütunu boş değil, adı geçen kontrol/dosya var | Tablo "dolu" ama kontrol zayıf olabilir: zayıflık notu sütunu ve göz turu |

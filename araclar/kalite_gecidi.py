@@ -185,6 +185,36 @@ def yuva_denetle(d, ekle):
             elif abs(kacik) > max(6, 0.2 * (e - b)) and (y1 - y0) > 0.3 * (e - b): ekle('yuva', t, f"{o['key']} dikey kacik {round(kacik)}px")
             break
 
+def dugme_cerceve(d, ekle):
+    """A0: düğme kutusu, altındaki panelin İÇ dikdörtgeninden taşıyorsa (kesişim: çerçeve çizgisine biniyor ya da dışında) ihlal."""
+    W, HH, u = d['W'], d['H'], d['ust']
+    for i, o in enumerate(u):
+        if not o['key'].startswith('dg_') or o['metin'] or o['alfa'] < 0.55: continue
+        cx, cy = o['x'] + o['w'] / 2, o['y'] + o['h'] / 2
+        if not (0 <= cx <= W and 0 <= cy <= HH): continue
+        for p in reversed(u[:i]):
+            if p['metin'] or not p['key'] or p['key'].startswith(('dg_', 'ikon_')) or p['alfa'] < 0.55: continue
+            if not (p['x'] <= cx <= p['x'] + p['w'] and p['y'] <= cy <= p['y'] + p['h']): continue
+            ic = ic_alan(p)
+            if not ic or p['w'] * p['h'] < 1.5 * o['w'] * o['h']: continue
+            tasma = max(ic[0] - o['x'], o['x'] + o['w'] - ic[2], ic[1] - o['y'], o['y'] + o['h'] - ic[3])
+            if tasma > 4: ekle('dugme_cerceve', o, f"{o['key']} / {p['key']} {round(tasma)}px")
+            break
+
+PLAKASIZ = re.compile(r'[+×−-]?[%₺$]?\d[\d.,]*[%×]?')
+
+def plakasiz_sayi(d, ekle):
+    """A0: plakasız sayı: yalnız rakamdan oluşan yazının altında yazı taşıyan bir görsel (plaka/rozet/kurdele) yok; ikon ve tam ekran zemin plaka sayılmaz."""
+    W, HH, u = d['W'], d['H'], d['ust']
+    for i, t in enumerate(u):
+        m = t['metin'].strip()
+        if not m or t['alfa'] < 0.55 or not PLAKASIZ.fullmatch(m): continue
+        cx, cy = t['x'] + t['w'] / 2, t['y'] + t['h'] / 2
+        if not (0 <= cx <= W and 0 <= cy <= HH): continue
+        if not any(k['key'] and not k['metin'] and k['key'] not in ('__WHITE', '__DEFAULT') and not k['key'].startswith('ikon_') and k['alfa'] >= 0.35
+                   and k['w'] * k['h'] <= 0.35 * W * HH and k['x'] <= cx <= k['x'] + k['w'] and k['y'] <= cy <= k['y'] + k['h'] for k in u[:i]):
+            ekle('plakasiz_sayi', t, m[:20])
+
 def denetle(d):
     W, HH, u = d['W'], d['H'], d['ust']
     ihl = []
@@ -230,16 +260,17 @@ def denetle(d):
                 ekle('binisme', a, b['metin'][:40])
     for o in u:
         if o['key'] == '__MISSING': ekle('eksik_doku', o)
+    dugme_cerceve(d, ekle); plakasiz_sayi(d, ekle)
     kucuk = sorted({(round(t['punto']), t['metin'][:40]) for _, t in yazilar if t['punto'] < d['okuma'] * 0.99})
     cizim = sorted({o['yer'] for o in u if o['tur'] in ('Graphics', 'Rectangle', 'Arc', 'Ellipse', 'Triangle', 'Line', 'Star', 'Polygon') and o['yer']})
     return ihl, kucuk, cizim
 
 def isaretle(png, d, ihl, yol, k):
     im = Image.open(png).convert('RGB'); c = ImageDraw.Draw(im)
-    renk = {'tasma': (255, 60, 60), 'binisme': (255, 0, 255), 'kenar': (255, 160, 0), 'simge': (0, 255, 255), 'eksik_doku': (0, 255, 0), 'kesik': (255, 255, 0), 'yuva': (255, 255, 255)}
+    renk = {'tasma': (255, 60, 60), 'binisme': (255, 0, 255), 'kenar': (255, 160, 0), 'simge': (0, 255, 255), 'eksik_doku': (0, 255, 0), 'kesik': (255, 255, 0), 'yuva': (255, 255, 255), 'dugme_cerceve': (255, 128, 0), 'plakasiz_sayi': (128, 128, 255)}
     for v in ihl:
         if os.environ.get('TEMIZ'): continue  # bağımsız göz işaretsiz kare görür
-        x, y, w, h = v['kutu']; c.rectangle([x * k, y * k, (x + w) * k, (y + h) * k], outline=renk[v['tur']], width=4)
+        x, y, w, h = v['kutu']; c.rectangle([x * k, y * k, (x + w) * k, (y + h) * k], outline=renk.get(v['tur'], (255, 0, 0)), width=4)
     (im if os.environ.get("TAM") else im.resize((im.width // 2, im.height // 2), 1)).save(yol, quality=85)
 
 def dokum_yaz():
@@ -259,12 +290,62 @@ def dokum_yaz():
     o += ['', '## Kural dışı satırlar', '', '| dil_boy | ekran | rol | metin | punto | kontrast |', '|---|---|---|---|---|---|'] + sat
     open(os.path.join(KOK, 'notlar', 'inceleme', 'yazi_dokumu.md'), 'w', encoding='utf-8').write('\n'.join(o) + '\n')
 
+SINIFLAR = ['tasma', 'binisme', 'kenar', 'yuva', 'eksik_doku', 'simge', 'kesik', 'kucuk', 'kontrast', 'dugme_cerceve', 'plakasiz_sayi', 'rol_boyutu']
+MANDAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gecit_mandal.json')
+
+def rol_beklenen():
+    """araclar/yazi_rolleri.json varsa rolün hedef puntosu; yoksa None (ölçülen ortanca kullanılır)."""
+    try: j = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'yazi_rolleri.json'), encoding='utf-8'))
+    except Exception: return {}
+    out = {}
+    for k, v in (j.get('roller', j) if isinstance(j, dict) else {}).items():
+        if isinstance(v, (int, float)): out[k] = float(v)
+        elif isinstance(v, dict):
+            for a in ('punto', 'boy', 'px', 'size'):
+                if isinstance(v.get(a), (int, float)): out[k] = float(v[a]); break
+    return out
+
+def siniflar(sonuc, sec=None):
+    """A0: bir dil_boy turunun sonuçlarından sınıf başına bulgu sayısı (mandalla karşılaştırılır)."""
+    c = {k: 0 for k in SINIFLAR}; roller = {}
+    for ad, v in sonuc.items():
+        if sec and ad not in sec: continue
+        for h in v.get('ihlal', []):
+            if h['tur'] in c: c[h['tur']] += 1
+        c['kucuk'] += len(v.get('kucuk', []))
+        for y in v.get('yazi', []):
+            if y['kontrast'] is not None and y['kontrast'] < 4.5: c['kontrast'] += 1
+            roller.setdefault(y['rol'], set()).add((y['metin'], y['punto']))
+    hedef = rol_beklenen()
+    for r, kume in roller.items():
+        if len(kume) < 3 and r not in hedef: continue
+        punto = sorted(p for _, p in kume); med = hedef.get(r) or punto[len(punto) // 2]
+        c['rol_boyutu'] += sum(1 for _, p in kume if med and abs(p / med - 1) > 0.05)
+    return c
+
+def mandal_degerlendir(sayac, tam):
+    """Mandal: tavan = bugünkü sayı. Aşan kırmızı; azalan tavanı indirir (artış yok); kayıtsız dil_boy tavanı 0."""
+    try: m = json.load(open(MANDAL, encoding='utf-8'))
+    except Exception: m = {}
+    kur = os.environ.get('MANDAL_KUR') == '1'; kirmizi = []; degisti = False
+    for dilboy, c in sayac.items():
+        tav = m.setdefault(dilboy, {}) if (kur or dilboy in m) else {}
+        for sinif, n in c.items():
+            t = tav.get(sinif, 0)
+            if kur and tam: tav[sinif] = n; degisti = True; continue
+            if n > t: kirmizi.append((dilboy, sinif, n, t))
+            elif n < t and tam and dilboy in m: tav[sinif] = n; degisti = True; print(f'mandal indi: {dilboy} {sinif} {t} -> {n}')
+    if degisti:
+        m['_aciklama'] = 'A0 mandal: sınıf başına tavan = bugünkü bulgu sayısı; artamaz, azalınca kalite_gecidi.py tavanı kendisi indirir; hedef 0. İlk kurulum: MANDAL_KUR=1.'
+        json.dump(m, open(MANDAL, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
+    return kirmizi
+
 def main():
     srv = Sunucu(('127.0.0.1', 0), functools.partial(Sessiz, directory=KOK))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     adres = f'http://127.0.0.1:{srv.server_address[1]}/index.html'
     kayit = json.load(open(os.path.join(KOK, 'araclar', 'kalite_kayit.json'), encoding='utf-8'))
-    toplam = {}
+    toplam = {}; sayac = {}
     with sync_playwright() as p:
         br = p.chromium.launch(channel='chrome', headless=True, args=['--ignore-gpu-blocklist', '--enable-gpu-rasterization'])
         for dil in DILLER:
@@ -329,7 +410,8 @@ def main():
                     try: sonuc = {**json.load(open(os.path.join(klasor, 'ihlaller.json'), encoding='utf-8')), **sonuc}
                     except Exception: pass
                 json.dump(sonuc, open(os.path.join(klasor, 'ihlaller.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-                toplam[f'{dil}_{boy}'] = sum(len(v.get('ihlal', [])) for k, v in sonuc.items() if not SEC or k in SEC)
+                sayac[f'{dil}_{boy}'] = siniflar(sonuc, SEC)
+                print('SINIFLAR', dil, boy, sayac[f'{dil}_{boy}'], flush=True)
                 ctx.close()
         br.close()
     srv.shutdown()
@@ -340,7 +422,10 @@ def main():
     ger = gerileme.calistir()
     for ad, kusur, x in ger: print('gerileme KIRMIZI', ad, kusur, '->', x)
     toplam['gerileme'] = len(ger)
+    kirmizi = mandal_degerlendir(sayac, not SEC)
+    for dilboy, sinif, n, t in kirmizi: print(f'KIRMIZI geçit {dilboy} {sinif}: {n} bulgu > mandal tavanı {t}')
+    toplam['mandal_asan'] = len(kirmizi)
     print('TOPLAM', toplam)
-    if any(v for v in toplam.values() if isinstance(v, (int, float))): sys.exit(1)  # N131: her ihlal geçidi durdurur
+    if any(v for v in toplam.values() if isinstance(v, (int, float))): sys.exit(1)  # A0: her bulgu sınıfı geçidi durdurur (mandal tavanı dışında yeni bulgu yok)
 
 if __name__ == '__main__': main()
