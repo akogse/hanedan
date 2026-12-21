@@ -4337,11 +4337,13 @@ function yaziRol(t, renk) {
   let onceki = t.__rol;
   t.__rol = rol;
   YAZI_ASIL.setColor.call(t, rol === "altin" ? "#ffffff" : renk);
+  t.__tonsuz = !1;
   if (rol === "altin") t.setTint(0xfff2bf, 0xfff2bf, 0xc08c34, 0xc08c34);
   else if (onceki === "altin") t.clearTint();
   let kalin = rolKontur(t, t.__kalin ?? t.style.strokeThickness ?? 0);
   YAZI_ASIL.setStroke.call(t, rol === "altin" ? "#3a2206" : "#1d1209", kalin);
   YAZI_ASIL.setShadow.call(t, ...ROL_GOLGE[rol], false, true);
+  if (rol === "altin") t.updateText(); // sayı mı sözcük mü: tonlama buna göre
   return t;
 }
 function Bs() {
@@ -4410,6 +4412,7 @@ function saniyeK() {
 // sayaç rakamları: dökme altın (üstte açık krem, ortada altın, altta bronz), koyu kahve kenar ve gölge.
 // renk verilirse aynı yapı o rengin tonlarıyla kurulur (hasar sayıları için)
 function altinRakam(t, renk) {
+  if (t.__rol) ((t.__rol = null), t.clearTint()); // kendi altın gradyanını kuruyor: rol tonlaması üstüne binmez
   t._rakamRenk = renk || "#f2c45a";
   let c = Phaser.Display.Color,
     ana = c.HexStringToColor(renk || "#f2c45a"),
@@ -7435,6 +7438,12 @@ function cumleMi(v) {
     // genişlikle çizip son harfleri kırpıyordu ("SANDIĞI" → "SANDIĞ"). Harf aralığı kapalı; İ noktası ve Ş çengeli
     // kesilmesin diye üst ve altta küçük pay
     this.letterSpacing = 0;
+    // N117: salt sayı yazısı altın rakam görselinden çizilir; üstüne rol tonlaması binerse koyulaşır
+    if (this.__rol === "altin") {
+      let sayi = this.context && !this.context._cumle && rakamVar(Array.isArray(this._text) ? this._text.join("") : String(this._text));
+      if (sayi && this.tintTopLeft === 0xfff2bf) (this.clearTint(), (this.__tonsuz = !0));
+      else if (!sayi && this.__tonsuz) (this.setTint(0xfff2bf, 0xfff2bf, 0xc08c34, 0xc08c34), (this.__tonsuz = !1));
+    }
     if (this.padding && this.padding.top < 3) ((this.padding.top = 3), (this.padding.bottom = Math.max(this.padding.bottom, 2)));
     return ut.call(this);
   };
@@ -27764,7 +27773,7 @@ class Os extends Phaser.Scene {
         KWB = 150,
         bs = KUC(this.b.gunluk ? m(this.b.etk === "haftalik" ? "weekly.title" : this.b.etk === "akin" ? "akin.title" : "daily.title") : n.length ? m("end.rewards") : m("end.replayReward"));
       // başlık kartların hemen üstünde (kartın tacına binmez)
-      (bs.setPosition(CX, CY - ((NK0) => (NK0 > 3 ? 132 : KWB) * (4 / 3) / 2 + 30)(Math.min(r.length, 4))), o.add(bs), bir.length || bs.setVisible(!1));
+      (bs.setPosition(CX, CY - ((NK0) => (NK0 > 3 ? 132 : KWB) * (4 / 3) / 2 + 30)(Math.min(r.length, 4))), bs.setX(Math.max(CX, -480 + bs.width / 2)), o.add(bs), bir.length || bs.setVisible(!1)); // uzun başlık çerçeveye değmez
       let NK = Math.min(bir.length, 4),
         KA = NK > 3 ? 140 : 172;
       bir.slice(0, NK).forEach((g, k) => {
