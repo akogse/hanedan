@@ -153,6 +153,7 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `metin_mantik` | N127/T26: ekrandaki sayı/vaat koddaki değerle tutmuyor (araclar/metin_mantik.py, node ister) | statik (N131 kural kontrolü) |
 | `tablolar_gecerli` | A1: yazı rolleri / süsleme / malzeme / hareket / terim tabloları şemaya ya da birbirine uymuyor (araclar/tablolar.py) | statik |
 | `envanter_eksilmez` | Kural 1/4a: eski sürümde olan efekt, görsel ya da ses yenisinde yok | statik (N131 kural kontrolü) |
+| `zemin_kucultme_sinirli` | N152-4: kule/yuva zemini komşuya değmesin diye %15'ten fazla küçültülmez; çakışma yuva aralığıyla çözülür | statik (N152) |
 | `denge_zor_kilidi` | Dokunulmayacaklar: bölüm zorluk (zor) değerleri değişti | statik (N131 kural kontrolü) |
 | `kayit_anahtari` | Dokunulmayacaklar: kayıt anahtarı/biçimi değişirse eski ilerleme kaybolur | statik (N131 kural kontrolü) |
 | `cam_kapsami` | N122: cam parşömen/kurdele/madalyon/mühür gibi malzemeye uygulanmış | statik (N131 kural kontrolü) |

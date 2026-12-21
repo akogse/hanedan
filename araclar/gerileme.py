@@ -453,6 +453,21 @@ def _():
     eski, yeni = json.loads(oku(ENVANTER)), envanter_durumu()
     return [f'eksildi ({k}): {x} (bilerek ise --kilitle)' for k in ('dosya', 'efekt_ses') for x in sorted(set(eski[k]) - set(yeni[k]))][:20]
 
+@kontrol('zemin_kucultme_sinirli', 'N152-4: kule/yuva zemini komşuya değmesin diye %15\'ten fazla KÜÇÜLTÜLMEZ (kaide ≈ inşa yuvası); çakışma yuva aralığıyla çözülür')
+def _():
+    o = oyun(); out = []
+    m = re.search(r'var ZEMIN_MIN_K = ([\d.]+);', o)
+    if not m or float(m.group(1)) < 0.85: out.append('ZEMIN_MIN_K yok ya da 0,85\'in altında')
+    for c in re.findall(r'zeminSigdir\([^;]*\)', o):
+        if 'ZEMIN_MIN_K' not in c and not c.startswith('zeminSigdir(spots'): out.append('zeminSigdir sabit alt sınırla çağrılıyor: ' + c[:80])
+    # TABLO.spots: elips uzaklığı (yükseklik/genişlik 0,62/1,35; en geniş zemin ≈ 277 birim) 238'in altına inen yuva çifti
+    for ad, seg in re.findall(r'(?ms)^  (harita_\w+): \{\n    img: "\w+".*?\n    spots: \[(.*?)\],\n', o):
+        pts = [(int(x), int(y)) for x, y in re.findall(r'b\((-?\d+), (-?\d+)\)', seg)]
+        for i in range(len(pts)):
+            for j in range(i + 1, len(pts)):
+                if ((pts[i][0] - pts[j][0]) ** 2 + ((pts[i][1] - pts[j][1]) / (0.62 / 1.35)) ** 2) ** 0.5 < 238: out.append(f'{ad}: yuva {i}-{j} aralığı 238 birimin altında')
+    return out[:20]
+
 @kontrol('denge_zor_kilidi', 'Dokunulmayacaklar: bölüm zorluk (zor) değerleri değişti')
 def _():
     return [] if json.loads(oku(ENVANTER))['zor'] == envanter_durumu()['zor'] else ['zor değerleri kilitten farklı (inceleyen onayıyla: --kilitle)']
