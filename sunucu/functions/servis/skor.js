@@ -6,6 +6,7 @@ const L = require("../cekirdek/lig");
 const D = require("../cekirdek/dunya");
 const davet = require("./davet");
 const Z = require("../cekirdek/zaman");
+const G = require("../cekirdek/gorunum");
 
 const { createHash } = require("node:crypto");
 // Gölge kaydının belge adı oyuncu kimliğini açığa vurmaz.
@@ -72,10 +73,10 @@ async function denemeBitir(db, uid, { denemeId, ozet } = {}, simdi) {
       tx.set(golgeRef, { kaynakUid: uid, hafta, kademe: k.lig, puan: kayitlar.reduce((s, x) => s + x.puan, 0), t: simdi, tarih, kayitlar });
     }
     if (artis > 0 || !g) {
-      tx.set(yol(donem.gunluk), { gercek: true, uid, ad: k.ad, puan: Math.max(r.puan, g?.puan || 0), t: simdi });
-      tx.set(yol(donem.haftalik), { gercek: true, uid, ad: k.ad, puan: (h?.puan || 0) + artis, t: simdi });
-      tx.set(yol(donem.aylik), { gercek: true, uid, ad: k.ad, puan: (a?.puan || 0) + artis, t: simdi });
-      tx.set(ligRef, { gercek: true, uid, ad: k.ad, puan: (ligUye?.puan || 0) + artis, t: simdi });
+      tx.set(yol(donem.gunluk), { gercek: true, uid, ad: k.ad, ...G.alanlar(k), puan: Math.max(r.puan, g?.puan || 0), t: simdi });
+      tx.set(yol(donem.haftalik), { gercek: true, uid, ad: k.ad, ...G.alanlar(k), puan: (h?.puan || 0) + artis, t: simdi });
+      tx.set(yol(donem.aylik), { gercek: true, uid, ad: k.ad, ...G.alanlar(k), puan: (a?.puan || 0) + artis, t: simdi });
+      tx.set(ligRef, { gercek: true, uid, ad: k.ad, ...G.alanlar(k), puan: (ligUye?.puan || 0) + artis, t: simdi });
     }
     const sonuc = { kabul: true, puan: r.puan, grupId };
     tx.set(ref, { ...d, sonuc, supheli: r.supheli });
@@ -115,7 +116,7 @@ async function ligeYerlestir(db, uid, hafta) {
     tx.set(sayacRef, { ...sayac, sayi: sayac.sayi + 1, toplam: sayac.toplam + 1, golge });
     tx.set(uyelikRef, { uid, grupId, hafta });
     // üye belgesi hemen yazılır: hiç puanlanmadan yarıda kalsa da grupta yeri bellidir
-    tx.set(db.doc("lig_gruplari/" + grupId + "/lig_uyeleri/" + uid), { gercek: true, uid, ad: k.ad, puan: 0, t: 0 });
+    tx.set(db.doc("lig_gruplari/" + grupId + "/lig_uyeleri/" + uid), { gercek: true, uid, ad: k.ad, ...G.alanlar(k), puan: 0, t: 0 });
     return grupId;
   }, { maxAttempts: 25 });
 }

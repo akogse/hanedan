@@ -30,6 +30,13 @@
 ## Kapalı test sonu (N141)
 Reklam geliri hedefin altındaysa `odulluGunBasina`, `reklamIzleyenOrani` ve `habercisizDonusum` ile yeniden değerlendirilir. Geçiş reklamı geri gelmez; tek seçenek yeni gönüllü ödüllü reklam noktası eklemek. Hedef rakamı henüz yazılmadı.
 
+## Yorum nöbeti (N142-7, yayında haftalık)
+1. Yorumları indir: Play Console → Ratings and reviews → Reviews → CSV; App Store: App Store Connect API `customerReviews` yanıtı (JSON) ya da `date,rating,title,text` sütunlu CSV. Betik ağa çıkmaz. Dosyalar depoya konmaz (yorum metinleri kişisel veri içerebilir).
+2. `python araclar/yorum_nobeti.py dosya...` (son 5 haftayı kapsayan dosyalar). Çıkış 2 = artış.
+- Başlıklar: pay to win, para, geçilmiyor, reklam. Hücre: 3 yıldız ve altındaki şikâyet (parantezde toplam anma). Anahtar sözcük sayımıdır; artışta yorumlar okunarak doğrulanır.
+- **Artış:** son haftada ≥10 yorum, başlıkta ≥3 şikâyet, oran ≥%10 ve önceki 4 takvim haftasının 1,5 katından fazla.
+- **Yapılacak:** "geçilmiyor" → ilgili bölümlerin dengesi gevşetilir (analitikte bölüm yenilgi oranı); "pay to win / para" → kozmetik güç ve teklif sıklığı; "reklam" → ödüllü reklam noktaları. Eşikler örnek veriyle seçildi, gerçek yorumla ayarlanacak.
+
 ## Karar eşiği (destan §12)
 Reklam bütçesi ancak LTV / CPI > 1,3 iken. LTV30 alt sınırdır; küçük örneklemde (< 100 cihaz) karar verilmez.
 

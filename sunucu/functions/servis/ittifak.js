@@ -5,6 +5,7 @@ const { adDenetle, duzle } = require("../cekirdek/sohbet");
 const B = require("../cekirdek/boss");
 const { ayrilmisAd } = require("../cekirdek/dunya");
 const Z = require("../cekirdek/zaman");
+const G = require("../cekirdek/gorunum");
 
 const KAPASITE = 30, ROLLER = ["uye", "yardimci", "lider"];
 const yol = (db, id) => db.doc("ittifaklar/" + id);
@@ -24,7 +25,7 @@ async function kur(db, uid, { ad, istekId } = {}, simdi) {
     if (alinmis) throw olmaz("ad_alinmis");
     tx.set(adRef, { id });
     tx.set(yol(db, id), { ad: d.ad, anahtar, uyeSayisi: 1, lider: uid, olusturma: simdi });
-    tx.set(uyeYol(db, id, uid), { gercek: true, uid, ad: k.ad, rol: "lider", katilma: simdi });
+    tx.set(uyeYol(db, id, uid), { gercek: true, uid, ad: k.ad, ...G.alanlar(k), rol: "lider", katilma: simdi });
     tx.update(db.doc("kullanicilar/" + uid), { ittifakId: id });
     return { id };
   });
@@ -39,7 +40,7 @@ async function katil(db, uid, { id } = {}, simdi) {
     if (!i) throw yok("ittifak");
     if (i.uyeSayisi >= KAPASITE) throw sinir("dolu");
     tx.update(yol(db, id), { uyeSayisi: i.uyeSayisi + 1 });
-    tx.set(uyeYol(db, id, uid), { gercek: true, uid, ad: k.ad, rol: "uye", katilma: simdi });
+    tx.set(uyeYol(db, id, uid), { gercek: true, uid, ad: k.ad, ...G.alanlar(k), rol: "uye", katilma: simdi });
     tx.update(db.doc("kullanicilar/" + uid), { ittifakId: id });
     return { id };
   });

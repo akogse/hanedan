@@ -179,3 +179,32 @@ test("hesap silme: hiçbir belgede uid kalmaz (belgelenen istisnalar dışında)
   assert.strictEqual((await veri(db, "ittifaklar/" + id)).uyeSayisi, 1);
   await hesap.hesapSil(db, uid, AN); // tekrar güvenli
 });
+
+test("gorunum: arma/kale profilden siralama, lig, ittifak ve sohbete kopyalanir; bozuk kimlik reddedilir", async () => {
+  const db = await kur(1);
+  await assert.rejects(hesap.profil(db, "u0", { arma: "<img>" }, AN), { ayrinti: "gorunum" });
+  await assert.rejects(hesap.profil(db, "u0", { kale: "arma_x" }, AN), { ayrinti: "gorunum" });
+  await hesap.profil(db, "u0", { arma: "arma_kizil_ay", kale: "kale_kizil_ay" }, AN);
+  const { sonuc } = await gunlukOyna(db, "u0");
+  const t = Z.donemler(AN);
+  const satir = (await skor.siralama(db, t.gunluk))[0];
+  assert.deepStrictEqual([satir.arma, satir.kale], ["arma_kizil_ay", "kale_kizil_ay"]);
+  assert.strictEqual((await veri(db, "lig_gruplari/" + sonuc.grupId + "/lig_uyeleri/u0")).arma, "arma_kizil_ay");
+  const { id } = await ittifak.kur(db, "u0", { ad: "Kuzey Kurtlari", istekId: "a" }, AN);
+  assert.strictEqual((await veri(db, "ittifaklar/" + id + "/uyeler/u0")).arma, "arma_kizil_ay");
+  const { mesajId } = await sohbet.gonder(db, "u0", { metin: "selam", istekId: "m" }, AN);
+  assert.strictEqual((await veri(db, "ittifaklar/" + id + "/mesajlar/" + mesajId)).kale, "kale_kizil_ay");
+  await hesap.profil(db, "u0", { arma: null }, AN);
+  assert.strictEqual((await veri(db, "kullanicilar/u0")).arma, undefined);
+});
+
+test("rutbe: istemciden alinmaz; sunucudaki deger siralamaya ve ittifaka kopyalanir", async () => {
+  const db = await kur(1);
+  await hesap.profil(db, "u0", { rutbe: "sultan" }, AN);
+  assert.strictEqual((await veri(db, "kullanicilar/u0")).rutbe, undefined);
+  await db.doc("kullanicilar/u0").update({ rutbe: "pasa" });
+  await gunlukOyna(db, "u0");
+  assert.strictEqual((await skor.siralama(db, Z.donemler(AN).gunluk))[0].rutbe, "pasa");
+  const { id } = await ittifak.kur(db, "u0", { ad: "Kuzey Kurtlari", istekId: "a" }, AN);
+  assert.strictEqual((await veri(db, "ittifaklar/" + id + "/uyeler/u0")).rutbe, "pasa");
+});

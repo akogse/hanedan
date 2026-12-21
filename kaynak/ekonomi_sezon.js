@@ -5,6 +5,8 @@
 // (kayitOnar tanımadığı alanı korur). Ödül olarak elmas/hazine eklenir: mevcut iki birim, yeni para birimi yok.
 // gun = yerel gün numarası (oyundaki yerelGun()), simdi = ms.
 var EkonomiSezon = (() => {
+  // kozmetik kataloğu ve sahiplik N143 ile kaynak/kozmetik.js'de
+  const Koz = typeof Kozmetik !== "undefined" ? Kozmetik : require("./kozmetik.js");
   const ACIK = !1,
     SEZON_GUN = 30,
     KADEME = 30,
@@ -34,7 +36,9 @@ var EkonomiSezon = (() => {
   function odulTablosu(sezon) {
     const t = [];
     for (let k = 1; k <= KADEME; k++) {
-      const emek = k % 5 === 0 ? odul("elmas", 100) : odul("hazine", 40);
+      let emek = k % 5 === 0 ? odul("elmas", 100) : odul("hazine", 40);
+      // kozmetik §3: setlerin Soylu sancağı ücretsiz şeritten (sezon başına biri, sırayla)
+      if (k === 12) emek = { tur: "kozmetik", ad: Koz.parcaId("sancak", Koz.SETLER[sezon % Koz.SETLER.length].id), hikaye: HIKAYE.sancak };
       let altin = k % 2 ? odul("hazine", 120) : odul("elmas", 80);
       if (k === 10) altin = odul("arma", 0, "_s" + sezon);
       if (k === 20) altin = odul("sancak", 0, "_s" + sezon);
@@ -128,33 +132,6 @@ var EkonomiSezon = (() => {
     return UYELIK_GUNLUK_ELMAS;
   }
 
-  // N142 kozmetik mağaza: görünüm satar, güç vermez (kayıtta yalnız kozmetik alanı değişir). Görseller gelene kadar kapalı.
-  // Sefer Sancağı ücretli şeridinin arma / sancak / kale ödülleri aynı türlerdir.
-  const kozmetik = (id, yuva, usd, tr, en) => ({ id, yuva, ad: { tr, en }, ...urun("kozmetik_" + id, "tek_seferlik", usd) });
-  const KOZMETIK = [
-    kozmetik("arma_kurt", "arma", 1.99, "Kurt Arması", "Wolf Crest"),
-    kozmetik("arma_ejder", "arma", 1.99, "Ejder Arması", "Dragon Crest"),
-    kozmetik("kule_kuzey", "kule", 3.99, "Kuzey Kuleleri", "Northern Towers"),
-    kozmetik("kule_col", "kule", 3.99, "Çöl Kuleleri", "Desert Towers"),
-    kozmetik("sancak_zafer", "sancak", 1.99, "Zafer Sancağı", "Victory Banner"),
-  ];
-  const kozmetikTuru = (id) => KOZMETIK.find((q) => q.id === id)?.yuva ?? /^(arma|sancak|kale)_s\d+$/.exec(id)?.[1] ?? null;
-  const kozmetikSahip = (kayit) => [...new Set([...(kayit.kozmetik?.alinan ?? []), ...(kayit.sezon?.kozmetik ?? [])])];
-  // mağaza onayından (ya da geri yüklemeden) sonra; tekrar çağrılması zararsız
-  function kozmetikSatinAlindi(kayit, id) {
-    if (!KOZMETIK.some((q) => q.id === id)) return !1;
-    const k = (kayit.kozmetik ??= { alinan: [], secili: {} });
-    if (!k.alinan.includes(id)) k.alinan.push(id);
-    return !0;
-  }
-  // tür başına bir seçim; id null ise varsayılan görünüme döner
-  function kozmetikKusan(kayit, tur, id) {
-    if (id !== null && (kozmetikTuru(id) !== tur || !kozmetikSahip(kayit).includes(id))) return !1;
-    const k = (kayit.kozmetik ??= { alinan: [], secili: {} });
-    k.secili[tur] = id;
-    return !0;
-  }
-
   // "Satın alımları geri yükle": mağazanın sahip olunan ürün kimlikleri verilir. Tekrar çağrılması zararsızdır.
   // Başlangıç paketi mevcut Odeme/magazaTeslim yolundan döner; burada yalnız Sefer Sancağı ve üyelik.
   function geriYukle(kayit, gun, sahip) {
@@ -163,10 +140,10 @@ var EkonomiSezon = (() => {
       sancak = s.has(URUNLER.sancak(kayit.sezon.no).ios);
     if (sancak) kayit.sezon.altin = !0;
     uyelikGuncelle(kayit, s.has(URUNLER.uyelik.ios));
-    for (const q of KOZMETIK) if (s.has(q.ios)) kozmetikSatinAlindi(kayit, q.id);
+    Koz.geriYukle(kayit, sahip);
     return { sancak, uyelik: kayit.uyelik.aktif };
   }
 
-  return { ACIK, SEZON_GUN, KADEME, KADEME_PUAN, URUNLER, odulTablosu, sezonNo, kademe, kalanGun, bekleyen, odulAl, sezonGuncelle, savasPuani, altinYolAc, uyelikGuncelle, ayricaliklar, uyelikGunlukAl, geriYukle, KOZMETIK, kozmetikSahip, kozmetikSatinAlindi, kozmetikKusan };
+  return { ACIK, SEZON_GUN, KADEME, KADEME_PUAN, URUNLER, odulTablosu, sezonNo, kademe, kalanGun, bekleyen, odulAl, sezonGuncelle, savasPuani, altinYolAc, uyelikGuncelle, ayricaliklar, uyelikGunlukAl, geriYukle };
 })();
 if (typeof module === "object") module.exports = EkonomiSezon;

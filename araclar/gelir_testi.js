@@ -1,6 +1,6 @@
 // N142 gelir kuralları. Kullanım: node --test araclar/gelir_testi.js
 const test = require("node:test"), assert = require("node:assert"), fs = require("fs"), path = require("path");
-const G = require("../kaynak/gelir.js"), E = require("../kaynak/ekonomi_sezon.js");
+const G = require("../kaynak/gelir.js"), E = require("../kaynak/ekonomi_sezon.js"), K = require("../kaynak/kozmetik.js");
 const OYUN = fs.readFileSync(path.join(__dirname, "..", "kaynak", "oyun.js"), "utf8").replace(/\r\n/g, "\n");
 const H = 3600e3, T0 = 1e12;
 const kayit = () => ({ diamonds: 10, treasure: 5, bestStars: {}, magaza: {} });
@@ -74,28 +74,10 @@ test("oyun baglantisi: odullu noktalar ve teklif akisi", () => {
     assert.match(OYUN, s);
 });
 
-test("kozmetik: guc vermez, sahip olunmayan kusanilmaz, geri yuklenir, oyuncuya kapali", () => {
-  const k = kayit();
-  assert.strictEqual(E.kozmetikKusan(k, "arma", "arma_kurt"), false);
-  assert.strictEqual(E.kozmetikSatinAlindi(k, "yok"), false);
-  for (const q of E.KOZMETIK) (E.kozmetikSatinAlindi(k, q.id), E.kozmetikSatinAlindi(k, q.id));
-  assert.strictEqual(k.kozmetik.alinan.length, E.KOZMETIK.length);
-  assert.ok(E.kozmetikKusan(k, "arma", "arma_kurt"));
-  assert.strictEqual(E.kozmetikKusan(k, "kule", "arma_kurt"), false);
-  assert.ok(E.kozmetikKusan(k, "arma", null));
-  const { kozmetik, ...gerisi } = k;
-  assert.deepStrictEqual(gerisi, kayit(), "kozmetik baska alana dokunmaz");
-  for (const q of E.KOZMETIK) assert.deepStrictEqual(Object.keys(q).sort(), ["ad", "android", "id", "ios", "taslak", "taslakUsd", "tur", "yuva"]);
-  const y = kayit();
-  E.geriYukle(y, 600, [E.KOZMETIK[0].ios]);
-  assert.deepStrictEqual(y.kozmetik.alinan, [E.KOZMETIK[0].id]);
-  assert.strictEqual(E.ACIK, false);
-});
-
 test("uyelik: gunluk giris odulu; iptalde alinan hicbir sey kaybolmaz", () => {
   const k = kayit();
   E.savasPuani(k, 600, { zafer: true, yildiz: 3 });
-  E.kozmetikSatinAlindi(k, "sancak_zafer");
+  K.satinAlindi(k, "sancak_kizil_ay");
   E.uyelikGuncelle(k, true);
   assert.strictEqual(E.uyelikGunlukAl(k, 600), 150);
   const once = JSON.parse(JSON.stringify(k));

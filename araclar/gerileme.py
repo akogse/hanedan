@@ -225,10 +225,10 @@ def _():
 
 @kontrol('kd_sezon_kapali', 'N138: sezon/üyelik oyuncuya kapalı')
 def _():
-    ac = [d for d in ('kaynak/oyun.js', 'kaynak/derle.py', 'index.html') if re.search(r'EkonomiSezon|ekonomi_sezon', oku(d))]
+    ac = [d for d in ('kaynak/oyun.js', 'kaynak/derle.py', 'index.html') if re.search(r'EkonomiSezon|ekonomi_sezon|kozmetik\.js|var Kozmetik\b|Kozmetik\.ACIK = ', oku(d))]
     return [f'kapalı modül bağlanmış: {ac}'] if ac else []
 
-@kontrol('gelir_kurallari', 'N142: teklif (48 sa, bir kez), son direniş sıralama modlarında kapalı, kozmetik güç vermez, uzak ayar ağsız')
+@kontrol('gelir_kurallari', 'N142: teklif (48 sa, bir kez), son direniş sıralama modlarında kapalı, uzak ayar ağsız')
 def _():
     r = subprocess.run(['node', '--test', yol('araclar', 'gelir_testi.js')], capture_output=True, text=True, encoding='utf-8', errors='replace')
     return [] if r.returncode == 0 else ['node --test araclar/gelir_testi.js kırmızı']
@@ -237,6 +237,21 @@ def _():
 def _():
     r = subprocess.run(['node', '--test', yol('sunucu', 'test', 'dunya.test.js')], capture_output=True, text=True, encoding='utf-8', errors='replace')
     return [] if r.returncode == 0 else ['node --test sunucu/test/dunya.test.js kırmızı']
+
+@kontrol('kozmetik_kurallari', 'N143: sahiplik, güç yalnız seferde ve en çok %8, kapalı (birim testleri)')
+def _():
+    r = subprocess.run(['node', '--test', yol('araclar', 'kozmetik_testi.js')], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return [] if r.returncode == 0 else ['node --test araclar/kozmetik_testi.js kırmızı']
+
+@kontrol('hanedan_rutbesi', 'N142-8: rütbe yalnız statü (güç vermez), oyuncuya kapalı')
+def _():
+    r = subprocess.run(['node', '--test', yol('araclar', 'rutbe_testi.js')], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return [] if r.returncode == 0 else ['node --test araclar/rutbe_testi.js kırmızı']
+
+@kontrol('yorum_nobeti', 'N142-7: yorum nöbeti sayımı ve artış uyarısı (örnek veri, ağsız)')
+def _():
+    r = subprocess.run([sys.executable, yol('araclar', 'yorum_testi.py')], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return [] if r.returncode == 0 else ['python araclar/yorum_testi.py kırmızı']
 
 @kontrol('derleme_guncel', 'Birleştirmede index.html eski kalır: kaynaktaki düzeltme oyuna gitmez')
 def _():
@@ -601,6 +616,103 @@ def b_ogretici_kart(pg, o):
     pg.wait_for_timeout(3000)
     return []
 
+# N143: kozmetik gücü gerçek savaşta. Modül sayfaya yalnız bu test için eklenir; döngü uyutulur, savaş sabit adımla yürür.
+_KOZ_JS = """async ([ayar, giyin]) => {
+  const g = window.__game, K = window.Kozmetik, B = g.scene.getScene('Battle'), P0 = Object.getPrototypeOf(B);
+  g.loop.wake(); g.scene.getScenes(true).forEach(x => x.scene.key !== 'Arka' && g.scene.stop(x.scene.key));
+  await new Promise(r => setTimeout(r, 300));
+  localStorage.clear(); it('tr'); const s = P();
+  // P() bellekteki kayıttır: her koşu aynı kayıtla başlar
+  window.__kozTaban ??= JSON.stringify(s); for (const k of Object.keys(s)) delete s[k]; Object.assign(s, JSON.parse(window.__kozTaban));
+  Object.assign(s, { lang: 'tr', identity: 'commander', kingdom: 'Test', sefer: 2, hero: 'velmora', mapSeen: 40 });
+  s.bestStars = {}; for (let i = 1; i <= 32; i++) s.bestStars[i] = 3;
+  s.rehber = { ilk: 1, z1: 1, z2: 1, z3: 1, z8: 1, hz: 1, el: 1 }; s.seenTowers = Object.keys(oe); s.seenEnemies = Object.keys(Te);
+  s.tutorialDone = { basics: 1, hero: 1, spell: 1, rally: 1, branch: 1, combo: 1, burn: 1, mine: 1, flying: 1, fusion: 1 };
+  s.perdeGor = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1 };
+  if (giyin) { for (const u of K.URUNLER) K.satinAlindi(s, u.id); K.setKusan(s, 'kizil_ay'); }
+  j();
+  const H = g.scene.getScene('Hud'), HP = Object.getPrototypeOf(H), modal = HP.modal; HP.modal = () => Promise.resolve();
+  const zar = Math.random, tohumla = (k = 0) => { let t = 12345 + k * 7919; Math.random = () => ((t = (t * 1664525 + 1013904223) >>> 0) / 4294967296); Phaser.Math.RND.sow(['koz']); };
+  const create = P0.create; let hazir = false;
+  P0.create = function (...a) { tohumla(); create.apply(this, a); g.loop.sleep(); hazir = true; };
+  // efekt ve ses savaş zarından (Math.random) pay alır, saldırı sayfası inmişse atış gecikir: ikisi de inen dosyaya bağlı.
+  // Test ikisini de susturur; savaş kuralları aynen çalışır.
+  const sesV = window.V, sesIe = window.Ie; window.V = window.Ie = () => {};
+  const bos = () => new Proxy(function () {}, { get: (h, k) => (k === 'then' ? undefined : bos()), apply: () => bos() });
+  try {
+    tohumla();
+    g.scene.start('Battle', { stageId: 9, ...ayar });
+    for (let i = 0; i < 900 && !hazir; i++) await new Promise(r => setTimeout(r, 100));
+    if (!hazir) return { hata: 'savaş açılmadı' };
+    const sc = g.scene.getScene('Battle');
+    tohumla();
+    sc.ikinciSans = true; sc.zincir = 0; sc.zSon = undefined; sc.zMax = 0; sc.elitSay = 0;
+    sc.fx = bos();
+    const turler = K.KULELER;
+    turler.forEach((t, i) => i < sc.stage.buildSpots.length && sc.placeTower(i, t, 1));
+    for (const t of sc.towers) if (t) t.playAttack = () => 0;
+    const atis = {}, iz = [], once = new Map();
+    let dusman = 0;
+    for (let n = 0; n < 1500 && !sc.ended; n++) {
+      if (!sc.waves.spawning && !sc.enemies.length && sc.waves.index + 1 < sc.waves.total) sc.startNextWave();
+      // oyun saati de sabit adımla: döngü uyurken time.now donar ve önceki koşudan kalan an farkı sonuca karışır
+      tohumla(n + 1); sc.time.now = 1e7 + n * 50; sc.paused = false; sc.speed = 1 / (window.OYUN_TEMPO || 1); sc.update(1e7 + n * 50, 50);
+      // atışta atanan bekleme (yalnız yükseldiği adım)
+      for (const t of sc.towers) if (t && t.def.id !== 'barracks') { if (t.cd > (once.get(t) ?? Infinity) + 1e-9) atis[t.def.id] = Math.max(atis[t.def.id] ?? 0, t.cd / t.lv.rate); once.set(t, t.cd); }
+      dusman = Math.max(dusman, sc.enemies.length);
+      if (n % 25 === 0) iz.push([sc.gold, sc.castleHp, sc.kills, sc.enemies.length, Math.round(sc.enemies.reduce((a, e) => a + e.dist + e.hp, 0))].join(':'));
+    }
+    const asker = sc.towers.find(t => t && t.def.id === 'barracks')?.soldiers[0]?.rate ?? null;
+    return { iz: iz.join(' '), kale: sc.castleMax, atis, asker, dusman, oldurme: sc.kills, koz: sc.koz };
+  } finally { window.V = sesV; window.Ie = sesIe; P0.create = create; HP.modal = modal; Math.random = zar; }
+}"""
+
+def _fark(a, b):
+    for k in a:
+        if a[k] != b[k]:
+            if k != 'iz': return f'{k}: {a[k]} / {b[k]}'
+            x, y = a[k].split(), b[k].split()
+            i = next((i for i, (p, q) in enumerate(zip(x, y)) if p != q), min(len(x), len(y)))
+            return f'iz[{i}]: {x[i:i+1]} / {y[i:i+1]}'
+
+def b_kozmetik_guc(pg, o):
+    pg.add_script_tag(path=yol('kaynak', 'kozmetik.js'))
+    pg.evaluate("()=>{ window.__kozAcik = Kozmetik.ACIK; Kozmetik.ACIK = true; }")
+    out = []
+    def kos(ayar, giyin):
+        r = pg.evaluate(_KOZ_JS, [ayar, giyin])
+        if r.get('hata'): raise RuntimeError(r['hata'])
+        return r
+    # ısınma: bölümün sayfaları savaş sırasında da iner; ilk koşular eksik kare sayısıyla farklı yürüyebilir.
+    # Kozmetiksiz koşu art arda iki kez aynı çıkınca karşılaştırma tabanı olur.
+    def taban(ayar):
+        once = kos(ayar, False)
+        for _ in range(6):
+            pg.wait_for_timeout(2000)
+            r = kos(ayar, False)
+            if r == once: return r
+            fark, once = _fark(once, r), r
+        out.append(f'{ayar}: aynı tohum aynı sonucu vermiyor, karşılaştırma geçersiz ({fark})')
+        return once
+    try:
+        rekabet = [('günlük', {'gunluk': 'cam', 'etk': 'gunluk'}), ('haftalık', {'gunluk': 'devler', 'etk': 'haftalik', 'kurallar': ['devler', 'akin']}),
+                   ('akın', {'gunluk': 'akin', 'etk': 'akin', 'kurallar': ['akin']}), ('sonsuz', {'stageId': 99}), ('Kızıl Ay', {'stageId': 199}),
+                   ('lig', {'mod': 'lig'}), ('sıralı/boss', {'sirali': True}), ('demir', {'mod': 'demir'})]
+        for ad, ayar in rekabet:
+            a, b = taban(ayar), kos(ayar, True)
+            if not a['oldurme']: out.append(f'{ad}: savaş yürümedi (öldürme yok)')
+            if a != b or b['koz'] is not None: out.append(f'{ad}: kozmetik sonucu değiştirdi ({_fark(a, b)})')
+        a, b = taban({}), kos({}, True)
+        if not b['koz'] or a['iz'] == b['iz']: out.append('sefer: kozmetik kancası çalışmıyor')
+        oran = {'kale': b['kale'] / a['kale'], **{t: a['atis'][t] / b['atis'][t] for t in b['atis'] if b['atis'].get(t) and a['atis'].get(t)}}
+        if a['asker']: oran['kışla'] = a['asker'] / b['asker']
+        asan = {k: round(v, 4) for k, v in oran.items() if v > 1.08 + 1e-9}
+        if asan: out.append(f'sefer: artış %8 üstünde: {asan}')
+        print('  kozmetik sefer oranları:', {k: round(v, 4) for k, v in oran.items()}, 'güç', b['koz'])
+    finally:
+        pg.evaluate("()=>{ Kozmetik.ACIK = window.__kozAcik; window.Kozmetik = undefined; Math.random && localStorage.clear(); window.__game.loop.wake(); }")
+    return out
+
 TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_acilis', 'Açılışta hata paneli / eksik doku', b_acilis),
     ('t_yazi_boyu', 'N105: pencerelerde 39 punto altı yazı', b_yazi_boyu),
@@ -612,6 +724,7 @@ TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_muhur_basma', 'Giriş Ödülü mühür basma animasyonu', b_muhur_basma),
     ('t_geri_tusu', 'Android geri tuşu pencereyi kapatmıyor', b_geri_tusu),
     ('t_eksik_doku', 'Pencerelerde eksik doku / HATA paneli', b_eksik_doku),
+    ('t_kozmetik_guc', 'N143: rekabette kozmetik gücü sıfır, seferde en çok %8', b_kozmetik_guc),
     ('t_ogretici_kart', 'N99: öğretici kartında siyah kare', b_ogretici_kart),
 ]
 

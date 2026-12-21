@@ -170,7 +170,11 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `kd_sahte_sayim` | §12: sahte geri sayım | statik |
 | `kd_sezon_testleri` | §12: gerçek sayaç, şanssız ödül (birim testi) | statik |
 | `kd_sezon_kapali` | N138: sezon mantığı oyuncuya kapalı | statik |
-| `gelir_kurallari` | N142: teklif süresi/tek gösterim, son direniş sıralama modlarında kapalı, kozmetik güç vermez, uzak ayar ağsız | `node --test araclar/gelir_testi.js` |
+| `gelir_kurallari` | N142: teklif süresi/tek gösterim, son direniş sıralama modlarında kapalı, uzak ayar ağsız | `node --test araclar/gelir_testi.js` |
+| `kozmetik_kurallari` | N143: kozmetik sahipliği, güç yalnız seferde ve en çok %8, oyuncuya kapalı | `node --test araclar/kozmetik_testi.js` |
+| `t_kozmetik_guc` | N143: rekabette kozmetikli/kozmetiksiz aynı tohumla birebir aynı; seferde artış %8 içinde | tarayıcı |
+| `hanedan_rutbesi` | N142-8: rütbe yalnız statü, güç vermez, oyuncuya kapalı | `node --test araclar/rutbe_testi.js` |
+| `yorum_nobeti` | N142-7: şikâyet başlığı sayımı ve artış uyarısı | `python araclar/yorum_testi.py` |
 | `yazilmis_rakip` | N140: oyuncu geçmişine bağlı düşman (ezeli/kin) geri gelmesin | birim testi |
 | `kd_sezon_adi` | N140: sezon kartı adı Sefer Sancağı | statik |
 | `t2_zafer_cozunurluk` | Zafer figürü video çözünürlüğünün yarısında kesilmişti (bulanık) | statik |
