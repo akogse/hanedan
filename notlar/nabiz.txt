@@ -5,3 +5,4 @@
 21.12 15:01 | cokme duzeltmesi ve N118 B gorselleri push edildi (932 tam gecit TR/EN 0, tablet EN 0); siradaki: ekran bagimsiz denetimler yeni surumde
 21.12 15:18 | yeni N yok; yeni surumde kayit/kesinti/cevrimdisi/ekonomi/hz GECTI, oyun mantigi kosuyor; sonra PERF olcumu
 21.12 15:23 | alti ekran-bagimsiz denetim yeni surumde GECTI; PERF olcumu (TR 932) kosuyor
+21.12 15:35 | PERF (TR 932, cam sonrasi): tum ekranlar 60 fps, uzun kare yok, gecit 0
