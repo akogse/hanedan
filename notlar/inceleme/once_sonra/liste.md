@@ -53,7 +53,7 @@
 ## Düzelmedi / görsel yok
 
 - reklam ve mağaza: "Demo:" notu duruyor.
-- brifing penceresi: arkadaki harita rakamları pencereden hafif seçiliyor (brifing_32).
+- brifing_32 SONRA karesi soluk: pencere açılırken çekilmiş (kusur değil). Açılmış hâli: brifing_32_sonra_tam.jpg.
 - savaş zeminleri: soldaki aynalanmış şerit duruyor.
 - zafer: şövalyenin kalkanı panelin arkasında kalıyor.
 - yeni_dusman: "eritir." tek başına üçüncü satırda.
