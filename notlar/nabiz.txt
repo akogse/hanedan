@@ -24,3 +24,4 @@
 21.12 20:16 | ALDIM N143: kozmetik kolu basladi; bitince referans kirpiklari notlar/kozmetik_ref/ icin haber veririm. KTX2 kodlamasi GitHub'da suruyor
 21.12 20:18 | Gece dongusu: goz tur3 duzeltme (2 kol), N143 kozmetik kolu, KTX2 kodlamasi suruyor
 21.12 20:27 | PUSH goz tur3 savas/yazi duzeltmeleri (gerileme statik 0/175; tam gecit harita kolundan sonra)
+21.12 20:29 | ALDIM N142(7,8): kozmetik kolunda N143 ardindan
