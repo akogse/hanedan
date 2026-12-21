@@ -83,3 +83,4 @@
 22.12 01:18 | KOLLAR: A0 gecit, N152 kural, N156 kizilay, A1b belgeler, A2 paket11b, sunucu maliyet duzeltme (6 aktif), RAM %82 (yeni kol acilmiyor); birlestirme tam gecit sonrasi. Kota: bilmiyorum
 22.12 01:21 | ALDIM N164: paket 11a baglama kolu basladi (golge 9-dilim, 4 ambiyans ADD, gorunurluk olcumu, p11a_*.jpg)
 22.12 01:25 | ALDIM N165: Play kapali test hazirligi basladi (AAB/API/16KB dogrulama, esik listesi, play_giris.md, testci daveti). Anahtar uretmem; kullanici adimlari play_kurulum.md'de
+22.12 01:39 | Birlesik n117 tam gecit: TR 2 / EN 2 ihlal (brifing_16/32 binisme) -> push TUTULDU, kol duzeltiyor. N165 hazirligi bitti: Play hedef API 36 gerekiyor (35 reddedilir), Android akisi duzeltildi; magaza derlemesinde Demo reklam penceresi kapatildi
