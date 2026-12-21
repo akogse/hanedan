@@ -114,7 +114,7 @@ var EkonomiSezon = (() => {
     if (abone === !0 || abone === !1) u.aktif = abone;
     return u.aktif;
   }
-  // Eski Aylık Mühür sahibi reklamsız kalır (günlük elması mevcut kod verir; burada ikinci kez verilmez).
+  // reklamsiz: Habercisiz Krallık bayrağı ya da Mühür/üyelik (oyuna henüz bağlı değil). Mühür'ün günlük elmasını mevcut kod verir; burada ikinci kez verilmez.
   function ayricaliklar(kayit) {
     const u = !!kayit.uyelik?.aktif;
     return { reklamsiz: u || !!kayit.magaza?.muhurAbone || !!kayit.magaza?.reklamsiz, sandikKati: u ? 2 : 1, gunlukElmas: u ? UYELIK_GUNLUK_ELMAS : 0 };

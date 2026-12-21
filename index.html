@@ -386,14 +386,14 @@ var Analitik = (() => {
         } catch {}
       },
     bos = () => ({ v: 1, oturum: 0, toplamSn: 0, oturumlar: [], bolum: {}, huni: {}, eski: !1, acik: null }),
-    gelirBos = () => ({ ilkGun: gunNo(), gunler: [], alim: {}, ilkAlimGunu: null, sonAlim: 0, odullu: {}, gecis: 0, sonGecis: null, yerli: !1 }),
+    gelirBos = () => ({ ilkGun: gunNo(), gunler: [], alim: {}, ilkAlimGunu: null, sonAlim: 0, odullu: {}, habercisiz: !1, yerli: !1 }),
     bugun = () => {
       const g = veri.gelir,
         n = gunNo() - g.ilkGun;
       // geri alınmış saat eksi gün yazmasın
       if (n >= 0 && !g.gunler.includes(n) && g.gunler.length < 400) g.gunler.push(n);
     },
-    // oyun kaydından yalnız okur: yeni satın almalar (magaza.alim) ve geçiş reklamı zamanı (reklam.gecisZaman)
+    // oyun kaydından yalnız okur: yeni satın almalar (magaza.alim) ve Habercisiz Krallık bayrağı (magaza.reklamsiz)
     kayitOku = sessiz(() => {
       const k = JSON.parse(localStorage.getItem(KAYIT)),
         g = veri.gelir;
@@ -405,9 +405,7 @@ var Analitik = (() => {
         son = Math.max(son, a.t);
       }
       g.sonAlim = son;
-      const z = k?.reklam?.gecisZaman ?? 0;
-      if (g.sonGecis !== null && z > g.sonGecis) g.gecis++;
-      g.sonGecis = z;
+      g.habercisiz = !!k?.magaza?.reklamsiz;
     }),
     reklam = (yer, ok) => {
       const r = (veri.gelir.odullu[yer || "?"] ??= { basla: 0, izle: 0 });
@@ -420,8 +418,10 @@ var Analitik = (() => {
       if (typeof reklamIzle !== "function") return;
       const asil = reklamIzle;
       reklamIzle = function (sc, yer) {
+        // Habercisiz Krallık sahibinde reklam oynamaz: izleme sayılmaz
+        const bedava = typeof habercisiz === "function" && habercisiz();
         return asil.apply(this, arguments).then((ok) => {
-          sessiz(reklam)(yer, ok);
+          if (!bedava) sessiz(reklam)(yer, ok);
           return ok;
         });
       };
@@ -572,23 +572,29 @@ var Analitik = (() => {
       let iap = 0,
         odeyen = 0,
         gun = 0,
+        tumGun = 0,
         basla = 0,
         izle = 0,
-        gecis = 0,
-        izleyen = 0;
+        izleyen = 0,
+        gorebilen = 0,
+        sahip = 0;
       for (const o of L) {
         const g = o.gelir,
           a = Object.entries(g.alim),
           r = Object.values(g.odullu);
-        gun += g.gunler.length;
-        gecis += g.gecis;
+        const pas = g.habercisiz || g.alim.reklamsiz > 0,
+          izledi = r.some((x) => x.izle);
+        if (pas) sahip++;
+        // sahip olanın günleri izleme oranlarını düşürmesin: yalnız izlemişse sayılır
+        if (!pas || izledi) ((gorebilen++), (gun += g.gunler.length));
+        tumGun += g.gunler.length;
         if (a.length) odeyen++;
         for (const [k, n] of a) iap += (fiyat[k] ?? 0) * n;
         for (const x of r) ((basla += x.basla), (izle += x.izle));
-        if (r.some((x) => x.izle)) izleyen++;
+        if (izledi) izleyen++;
       }
       const d = { d1: tutunma(1), d7: tutunma(7), d30: tutunma(30) },
-        arpdau = oran(iap * net + reklamGeliri, gun);
+        arpdau = oran(iap * net + reklamGeliri, tumGun);
       // LTV30: ARPDAU x ilk 30 günde beklenen etkin gün (D0-D1-D7-D30 arası doğrusal)
       let ltv30 = null;
       if (arpdau !== null && d.d1 !== null && d.d7 !== null && d.d30 !== null) {
@@ -601,7 +607,7 @@ var Analitik = (() => {
         }
         ltv30 = arpdau * toplam;
       }
-      return { cihaz: L.length, ...d, odemeOrani: oran(odeyen, L.length), arpdau, ltv30, reklamTamamlama: oran(izle, basla), reklamIzleyenOrani: oran(izleyen, L.length), odulluGunBasina: oran(izle, gun), gecisGunBasina: oran(gecis, gun) };
+      return { cihaz: L.length, ...d, odemeOrani: oran(odeyen, L.length), arpdau, ltv30, reklamTamamlama: oran(izle, basla), reklamIzleyenOrani: oran(izleyen, gorebilen), odulluGunBasina: oran(izle, gun), habercisizDonusum: oran(sahip, L.length) };
     },
     // okuma: kopya döner (hata ayıklama ve ileride destek iletisine özet eklemek için)
     ozet: sessiz(() => veri && JSON.parse(JSON.stringify(veri))),
@@ -6166,10 +6172,6 @@ var $t = {
   "emanet.yuva3Ac": "{n} elmas",
   "emanet.elmasYok": "{n} elmas eksik",
   "emanet.hazineYok": "{n} hazine eksik",
-  "reklam.gecisBaslik": "Kısa bir ara",
-  "reklam.gecisDemo": "Demo: burada bölüm arası reklamı oynar. Reklamsız Krallık ile kalkar.",
-  "reklam.gecisSayac": "{n} saniye sonra geçebilirsin",
-  "reklam.gecisGec": "Devam",
   "mg.baslik": "Kraliyet Hazinedarı",
   "mg.hazinedar": "Hazinedar Corvin",
   "mg.soz": "Her elmas bir sur, {hitap}.",
@@ -6181,8 +6183,8 @@ var $t = {
   "mg.baslangicAlindi": "Başlangıç Paketi alındı. Hazinedar sana minnettar.",
   "mg.populer": "En çok seçilen",
   "mg.paket": "Elmas paketi",
-  "mg.reklamsiz": "Reklamsız Krallık",
-  "mg.reklamsizIc": "Bölüm arası reklamlar kalkar. Hemen 1.000 elmas.",
+  "mg.reklamsiz": "Habercisiz Krallık",
+  "mg.reklamsizIc": "Haberci beklenmez: ödüller anında. Hemen 1.000 elmas.",
   "mg.muhur": "Aylık Mühür",
   "mg.muhurIc": "Hemen 300 elmas, 30 gün her gün 150.",
   "mg.abone": "Abonelik etkin",
@@ -6203,6 +6205,7 @@ var $t = {
   "sandik.cift": "Çift ödül · {n}",
   "sandik.buyuk": "Büyük sandığa {n}",
   "sandik.kilit": "İlk zaferden sonra açılır",
+  "sandik.yarin": "Yarın yine dolar",
   "sandik.kazanc": "+{n} elmas",
   "sandik.buyukAcildi": "Büyük sandık!",
   "reklam.dinle": "Haberciyi dinle",
@@ -6210,7 +6213,9 @@ var $t = {
   "reklam.aldric": "Bir haberci geldi, {hitap}. Başkentten. Dinlerseniz Kral ganimetimizi katlar.",
   "reklam.geliyor": "Habercinin Hediyesi",
   "reklam.demo": "Haberci kısa bir haber getirdi. Sonuna kadar dinlersen ödülün senin.\n(Demo: burada gerçek bir reklam oynar.)",
-  "reklam.al": "Ödülü al",
+  "reklam.al": "Ödülü Al",
+  "reklam.alKisa": "Ödülü Al",
+  "reklam.alKat": "Ödülü Al ×{n}",
   "reklam.vazgec": "Vazgeç",
   "reklam.katlandi": "Ganimet katlandı",
   "end.tip": "İpucu: Kuleleri yükseltmek, yeni kule kurmaktan çoğu zaman daha verimlidir. Kışlayı kavşaklara kur.",
@@ -6220,6 +6225,7 @@ var $t = {
   "sans.metin": "Surları bir kez daha ayağa kaldırabilirim, {hitap}. Elmasla tamamen, bir haberciyle yarı yarıya. Ama bu savaşta yalnız bir kez.",
   "sans.haberci": "Haberci",
   "sans.yari": "Reklamla · yarı can",
+  "sans.yariH": "Yarı can",
   "sans.tam": "Tam can",
   "sans.yetersiz": "Elmasın yetmiyor ({n})",
   "sans.onar": "Onar",
@@ -6238,6 +6244,7 @@ var $t = {
   "rh.ilk.1": "İlk ateş Sınır Karakolu'nda yandı. Mühre dokunun: gelen düşmanları görür, yanınıza alacağınız kahramanı seçer ve savaşa çıkarsınız.",
   "rh.z1.0": "Karakol ayakta! Her zafer yıldız kazandırır: kale ne kadar az yara alırsa o kadar çok. Yıldızlar Taç Puanı olur; hepsi burada sayılır.",
   "rh.sandik": "Haberci Sandığı açıldı: haberciyi dinlersen içinden elmas çıkar. Her gün yeniden dolar.",
+  "rh.sandikH": "Haberci Sandığı açıldı: dokun, elmasını al. Her gün yeniden dolar.",
   "rh.vaka": "Zaferini Vakayiname'ye yazdım; dilediğinde oku.",
   "rh.z1.1": "Her yıldız bir Taç Puanı. Taç Ağacı'nda o puanlarla kulelerine kalıcı güç dökerim. Beğenmezsen puanı geri alır, başka yere harcarsın.",
   "rh.z1.2": "Kuzgunlarım her şafak yeni bir tehdit getirecek. Günlük Meydan Okuma: her gün başka bir bölüm, başka bir kural. Seriyi yedi gün sürdürürsen Sönmeyen Ateş başarımı senin.",
@@ -7517,10 +7524,6 @@ var Ls = {
   "emanet.yuva3Ac": "{n} diamonds",
   "emanet.elmasYok": "{n} diamonds short",
   "emanet.hazineYok": "{n} treasure short",
-  "reklam.gecisBaslik": "A short break",
-  "reklam.gecisDemo": "Demo: an ad between stages plays here. Ad-Free Kingdom removes it.",
-  "reklam.gecisSayac": "You can continue in {n} seconds",
-  "reklam.gecisGec": "Continue",
   "mg.baslik": "Royal Treasurer",
   "mg.hazinedar": "Treasurer Corvin",
   "mg.soz": "Every diamond is a wall, {hitap}.",
@@ -7532,8 +7535,8 @@ var Ls = {
   "mg.baslangicAlindi": "Starter Pack claimed. The Treasurer is grateful.",
   "mg.populer": "Most chosen",
   "mg.paket": "Diamond pack",
-  "mg.reklamsiz": "Ad-Free Kingdom",
-  "mg.reklamsizIc": "No ads between stages. 1,000 diamonds now.",
+  "mg.reklamsiz": "Herald's Pass",
+  "mg.reklamsizIc": "No waiting for the herald: rewards at once. 1,000 diamonds now.",
   "mg.muhur": "Monthly Seal",
   "mg.muhurIc": "300 diamonds now, 150 a day for 30 days.",
   "mg.abone": "Subscription active",
@@ -7554,6 +7557,7 @@ var Ls = {
   "sandik.cift": "Double · {n} left",
   "sandik.buyuk": "{n} to the great chest",
   "sandik.kilit": "Unlocks after the first victory",
+  "sandik.yarin": "Refills tomorrow",
   "sandik.kazanc": "+{n} diamonds",
   "sandik.buyukAcildi": "Great chest!",
   "reklam.dinle": "Hear the herald",
@@ -7562,6 +7566,8 @@ var Ls = {
   "reklam.geliyor": "The Herald's Gift",
   "reklam.demo": "The herald brings a short message. Hear it out and the reward is yours.\n(Demo: a real ad plays here.)",
   "reklam.al": "Claim reward",
+  "reklam.alKisa": "Claim",
+  "reklam.alKat": "Claim ×{n}",
   "reklam.vazgec": "Cancel",
   "reklam.katlandi": "Spoils multiplied",
   "end.tip": "Tip: upgrading towers often beats building new ones. Put barracks at road bends.",
@@ -7571,6 +7577,7 @@ var Ls = {
   "sans.metin": "I can raise these walls once more, {hitap}. Fully with diamonds, halfway with a herald. But only once in this battle.",
   "sans.haberci": "Herald",
   "sans.yari": "Watch an ad · half walls",
+  "sans.yariH": "Half walls",
   "sans.tam": "Full walls",
   "sans.yetersiz": "Not enough diamonds ({n})",
   "sans.onar": "Repair",
@@ -7589,6 +7596,7 @@ var Ls = {
   "rh.ilk.1": "The first fire was lit at the Border Outpost. Tap its seal: you will see who is coming, choose the hero at your side and march to battle.",
   "rh.z1.0": "The outpost stands! Every victory earns stars: the less the castle bleeds, the more. Stars become Crown Points; they are all counted here.",
   "rh.sandik": "The Herald's Chest is open: hear the herald out and there are diamonds inside. It refills every day.",
+  "rh.sandikH": "The Herald's Chest is open: tap it and take your diamonds. It refills every day.",
   "rh.vaka": "I have written your victory into the Chronicle; read it whenever you wish.",
   "rh.z1.1": "Every star is a Crown Point. In the Crown Tree I forge them into lasting power for your towers. Don't like it? Take the point back and spend it elsewhere.",
   "rh.z1.2": "My ravens will bring a new threat every dawn. The Daily Challenge: a different stage and a different rule each day. Keep the streak for seven days and the Undying Flame feat is yours.",
@@ -14986,8 +14994,8 @@ function magazaTeslim(k, islem) {
 // DİKKAT: aşağıdakiler Google'ın DENEME reklam kimlikleri; yayından önce gerçek birimlerle değiştirilip deneme: !1 yapılacak
 var REKLAM_KIMLIK = {
   deneme: !0,
-  ios: { odullu: "ca-app-pub-3940256099942544/1712485313", gecis: "ca-app-pub-3940256099942544/4411468910" },
-  android: { odullu: "ca-app-pub-3940256099942544/5224354917", gecis: "ca-app-pub-3940256099942544/1033173712" },
+  ios: { odullu: "ca-app-pub-3940256099942544/1712485313" },
+  android: { odullu: "ca-app-pub-3940256099942544/5224354917" },
 };
 async function reklamBaslat() {
   let A = window.Capacitor?.isNativePlatform?.() && window.Capacitor.Plugins?.AdMob;
@@ -15007,27 +15015,24 @@ async function reklamBaslat() {
   }
   let id = REKLAM_KIMLIK[window.Capacitor.getPlatform()],
     secenek = (adId) => ({ adId, isTesting: REKLAM_KIMLIK.deneme, npa: !kisisel }),
-    goster = async (hazirla, ac, olaylar) => {
+    odullu = async () => {
       let tut = [],
         odul = !1;
       try {
-        await A[hazirla.ad](secenek(hazirla.id));
+        await A.prepareRewardVideoAd(secenek(id.odullu));
         await new Promise((coz, red) => {
           Promise.all([
-            olaylar.odul && A.addListener(olaylar.odul, () => (odul = !0)),
-            A.addListener(olaylar.kapandi, coz),
-            A.addListener(olaylar.acilamadi, red),
-          ]).then((l) => ((tut = l.filter(Boolean)), A[ac]().catch(red)), red);
+            A.addListener("onRewardedVideoAdReward", () => (odul = !0)),
+            A.addListener("onRewardedVideoAdDismissed", coz),
+            A.addListener("onRewardedVideoAdFailedToShow", red),
+          ]).then((l) => ((tut = l), A.showRewardVideoAd().catch(red)), red);
         });
       } finally {
         for (let l of tut) l.remove();
       }
       return odul;
     };
-  window.HanedanReklam = {
-    odullu: () => goster({ ad: "prepareRewardVideoAd", id: id.odullu }, "showRewardVideoAd", { odul: "onRewardedVideoAdReward", kapandi: "onRewardedVideoAdDismissed", acilamadi: "onRewardedVideoAdFailedToShow" }),
-    gecis: () => goster({ ad: "prepareInterstitial", id: id.gecis }, "showInterstitial", { kapandi: "interstitialAdDismissed", acilamadi: "interstitialAdFailedToShow" }).catch(() => {}),
-  };
+  window.HanedanReklam = { odullu };
 }
 // ---- Destek e-postası: gövdede yalnız sürüm/dil/platform/bölüm; kimlik bilgisi yok, oyuncu göndermeden görür ----
 var DESTEK_EPOSTA = "dynastysiege.support@gmail.com";
@@ -17740,7 +17745,7 @@ class _s extends Phaser.Scene {
       }
     });
     kap.add(F(this, -225, PH / 2 - 132, 420, 100, m("takvim.al"), () => al(!1), "stone"));
-    let katla = F(this, 225, PH / 2 - 132, 420, 100, m("takvim.katla"), () => al(!0), "gold", { icon: "ikon_oynat" });
+    let katla = F(this, 225, PH / 2 - 132, 420, 100, m(habercisiz() ? "reklam.alKat" : "takvim.katla", { n: 2 }), () => al(!0), "gold", { icon: habercisiz() ? null : "ikon_oynat" });
     kap.add(katla);
     
     let bg = Tt(this, 0.6, () => al(!1));
@@ -17857,7 +17862,7 @@ class _s extends Phaser.Scene {
         ]));
     else if (!r.z1 && y(1))
       // 1. zafer: yıldızlar ve sıradaki mühür
-      ((anahtar = "z1"), (sira = [{ kim: "aldric", metin: m("rh.z1.0"), hedef: () => this.ustPlaka?.[2] ?? null }, { kim: "aldric", metin: m("rh.sandik"), hedef: () => ({ x: T - Be - SUTUN_X, y: sutunY(0) + 10, w: 190, h: 250 }) }, ...vakaAdim, ...(y(2) ? [] : [{ kim: "aldric", metin: m("rh.z1.3"), hedef: dugum(2) }])]));
+      ((anahtar = "z1"), (sira = [{ kim: "aldric", metin: m("rh.z1.0"), hedef: () => this.ustPlaka?.[2] ?? null }, { kim: "aldric", metin: m(habercisiz() ? "rh.sandikH" : "rh.sandik"), hedef: () => ({ x: T - Be - SUTUN_X, y: sutunY(0) + 10, w: 190, h: 250 }) }, ...vakaAdim, ...(y(2) ? [] : [{ kim: "aldric", metin: m("rh.z1.3"), hedef: dugum(2) }])]));
     // 2. zafer: kahraman konseyi
     else if (!r.z2 && y(2)) ((anahtar = "z2"), (sira = [{ kim: "aldric", metin: m("rh.z2.1"), hedef: alt(0) }]));
     // 3. zafer: Taç Ağacı (artık harcanacak birkaç puan var)
@@ -17984,7 +17989,7 @@ class _s extends Phaser.Scene {
       d = [t.treasure ?? 0, t.diamonds ?? 0, bt()];
     (this.plakaYazi ?? []).forEach((x, i) => x?.scene && (x.setText(sayiYaz(d[i])), x._sig?.()));
   }
-  // Haberci sandığı: ödüllü reklam karşılığı elmas (REKLAM ayarları). Sınır yok; büyük sandık her 10.'da.
+  // Haberci sandığı: ödüllü reklam karşılığı elmas (REKLAM ayarları); büyük sandık her 10.'da. Günlük sınır yalnız beklemesiz açanda (sandikDoldu).
   drawSandik() {
     let acik = (P().bestStars?.[1] ?? 0) > 0,
       x = T - Be - SUTUN_X,
@@ -18008,34 +18013,32 @@ class _s extends Phaser.Scene {
       let fr = this.add.image(0, 0, "brf_madalyon_kule");
       (fr.setScale(126 / 0.72 / fr.width), fr.setY(-(0.538 - 0.5) * fr.displayHeight), acik || fr.setTint(8421504), c.add(fr));
     }
-    let ad = this.add.text(0, 92, G(m("sandik.adK")), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: acik ? "#bfe0ff" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
+    let ad = this.add.text(0, 92, G(m(habercisiz() ? "reklam.al" : "sandik.adK")), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: acik ? "#bfe0ff" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 5, !1, !0),
       alt = this.add.text(0, 116, "", z(24, "#9fd0ff", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0),
       yaz = () => {
         let r = reklamKayit(),
           gn = r.gunSandik ?? 0;
-        alt.setText(!acik ? m("sandik.kilit") : gn < REKLAM.gunIlkCift ? m("sandik.cift", { n: REKLAM.gunIlkCift - gn }) : m("sandik.buyuk", { n: REKLAM.buyukSandikHer - ((r.sandikToplam ?? 0) % REKLAM.buyukSandikHer) }));
+        ad.setText(G(m(habercisiz() ? "reklam.al" : "sandik.adK")));
+        alt.setText(!acik ? m("sandik.kilit") : sandikDoldu() ? m("sandik.yarin") : gn < REKLAM.gunIlkCift ? m("sandik.cift", { n: REKLAM.gunIlkCift - gn }) : m("sandik.buyuk", { n: REKLAM.buyukSandikHer - ((r.sandikToplam ?? 0) % REKLAM.buyukSandikHer) }));
         sutunEtiket(ad, alt, 76, sutunSig());
       };
     (yaz(), c.add([ad.__plaka, ad, alt]));
+    this.sandikYaz = yaz;
     if (acik) this.tweens.add({ targets: c, scale: 1.04, duration: 1200, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
     let mesgul = !1,
       zn = this.add.zone(0, 30, 160, 200).setInteractive({ useHandCursor: !0 });
     (zn.on("pointerup", async () => {
       if (this.modal.length || this.drag?.moved || mesgul) return;
       if (!acik) return this.toast(m("sandik.kilit"));
+      if (sandikDoldu()) return this.toast(m("sandik.yarin"));
       (V("ui_tik"), (mesgul = !0));
       let ok = await reklamIzle(this, "sandik");
       mesgul = !1;
       if (!ok) return;
-      let r = reklamKayit(),
-        n = (r.sandikToplam = (r.sandikToplam ?? 0) + 1),
-        gn = (r.gunSandik = (r.gunSandik ?? 0) + 1),
-        buyuk = n % REKLAM.buyukSandikHer === 0,
-        rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)),
-        el = buyuk ? REKLAM.buyukSandik : gn > REKLAM.yorgunEsik ? rnd(REKLAM.yorgunMin, REKLAM.yorgunMax) : rnd(REKLAM.sandikMin, REKLAM.sandikMax);
-      if (!buyuk && gn <= REKLAM.gunIlkCift) el *= 2;
-      let t = P();
-      ((t.diamonds = (t.diamonds ?? 0) + el), j(), yaz());
+      let odul = sandikKazan();
+      if (!odul) return;
+      let { el, buyuk } = odul;
+      yaz();
       this.sandikOdul(el, buyuk);
     }),
       c.add(zn));
@@ -18884,7 +18887,7 @@ class _s extends Phaser.Scene {
               if (M(ikon)) tkC.add(wt(C(this, x, y - KH * 0.1, ikon, 1), 98).setAlpha(soluk ? 0.35 : 1));
               // bedel kartın alt plakasında, okuma boyunda
               let by = y + KH * 0.235,
-                yz = sigdir(this.add.text(x, by, bedel, { ...z(OKUMA_PX, "#fff8e0", "900"), fontSize: OKUMA_PX + "px", stroke: "#2a1503", strokeThickness: 8 }).setOrigin(0.5), KW * (bedelIk ? 0.56 : 0.82));
+                yz = sigdir(this.add.text(x, by, bedel, { ...z(OKUMA_PX, "#fff8e0", "900"), fontSize: OKUMA_PX + "px", stroke: "#2a1503", strokeThickness: 8 }).setOrigin(0.5), KW * (bedelIk ? 0.56 : habercisiz() && i === 3 ? 0.68 : 0.82)); // haberci plakası: "Ödülü Al" yuvanın içinde
               if (bedelIk && M(bedelIk)) (yz.setX(x + 18), tkC.add(wt(C(this, yz.x - yz.displayWidth / 2 - 20, by, bedelIk, 1), 36))); // 34 px'te hazine yığını okunmuyordu
               tkC.add(yz);
               // ad ve etki kartın altında ortalı iki satır
@@ -18911,7 +18914,7 @@ class _s extends Phaser.Scene {
               });
           });
           // haberci (ödüllü reklam): dördüncü kart; bir takviyeyi bedava yapar
-          kart(3, tkBedava, "haberci_mektup", !1, m("tk.haberci"), m("tk.haberci.k"), tkBedava ? null : "ikon_oynat", tkBedava ? m("tk.hediyeHazir") : m("tk.izleKisa"), "#ffe6a0", async () => {
+          kart(3, tkBedava, "haberci_mektup", !1, m("tk.haberci"), m("tk.haberci.k"), tkBedava || habercisiz() ? null : "ikon_oynat", tkBedava ? m("tk.hediyeHazir") : m(habercisiz() ? "reklam.alKisa" : "tk.izleKisa"), "#ffe6a0", async () => {
             if (tkBedava) return this.toast(m("tk.bedavaHazir"));
             V("ui_tik");
             if (await reklamIzle(this, "takviye")) ((tkBedava = !0), tkSec.length || this.toast(m("tk.bedavaSec")), tkCiz());
@@ -19975,6 +19978,7 @@ class _s extends Phaser.Scene {
           sek = k === "reklamsiz" || k === "muhur" ? "ayricalik" : "hazine";
         // mağaza görselleri bırakılmadan kapanır; ödül plakaya uçtuktan sonra aynı sekme yeniden açılır
         (odulSesi(this), (this.agirAcik = null), this.closeModal());
+        k === "reklamsiz" && this.sandikC?.scene && this.sandikYaz?.();
         d.elmas && this.sandikOdul(d.elmas, !1, { x: wx, y: wy });
         d.hazine && this.time.delayedCall(500, () => this.sandikOdul(d.hazine, !1, { x: wx, y: wy + 60, hazine: !0 }));
         this.time.delayedCall(1700, () => this.magaza(sek));
@@ -27949,7 +27953,7 @@ class Os extends Phaser.Scene {
         by,
         360,
         100,
-        m("sans.haberci"),
+        m(habercisiz() ? "reklam.al" : "sans.haberci"),
         async () => {
           if (izliyor || bitti) return;
           ((izliyor = !0), (sayac.paused = !0));
@@ -27958,13 +27962,13 @@ class Os extends Phaser.Scene {
           ok ? sec("reklam") : (sayac.paused = !1);
         },
         "blue",
-        { icon: "ikon_oynat", size: 26 },
+        { icon: habercisiz() ? null : "ikon_oynat", size: 26 },
       ),
       b1 = F(this, BX[1], by, 360, 100, m("sans.onar") + " " + ELMAS.ikinciSans, () => yeter && sec("elmas"), "red", { icon: "ikon_elmas", size: 32 }),
       b2 = F(this, BX[2], by, 360, 100, m("sans.vazgec"), () => sec(!1), "stone", { size: 32 });
     (yeter || b1.setEnabled(!1), c.add([bR, b1, b2]));
     this.tweens.add({ targets: yeter ? b1 : bR, scale: 1.05, duration: 500, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
-    c.add(this.add.text(BX[0], by + 72, m("sans.yari"), z(26, "#9fd0ff", "800")).setOrigin(0.5));
+    c.add(this.add.text(BX[0], by + 72, m(habercisiz() ? "sans.yariH" : "sans.yari"), z(26, "#9fd0ff", "800")).setOrigin(0.5));
     c.add(this.add.text(BX[1], by + 72, yeter ? m("sans.tam") : m("sans.yetersiz", { n: P().diamonds ?? 0 }), z(26, yeter ? "#f4dc90" : "#c98a7a", "800")).setOrigin(0.5));
     let kalan = 10,
       SX = KW / 2 - 118,
@@ -28326,7 +28330,6 @@ class Os extends Phaser.Scene {
     // savaş müziği susar; zafer/yenilgi ezgisinden sonra harita müziği usulca gelir
     (Xs(1600), this.time.delayedCall(6500, () => It(e.stageId === 32 && e.victory ? "muzik_final" : "muzik_harita")));
     if (e.victory) this.time.delayedCall(2200, () => Ie("ses_kahraman_" + (this.b.heroId ?? P().hero) + "_zafer" + (Jt === "en" ? "_en" : ""), null, { volume: 1, maxLive: 1, detune: 0 }));
-    ((reklamKayit().savas = (reklamKayit().savas ?? 0) + 1), j());
     if (this.b.stage.sonsuz) return this.sonsuzSon(e);
     (this.endTut(), this.closeInfo());
     let t = P(),
@@ -28725,24 +28728,23 @@ class Os extends Phaser.Scene {
     let h = ce.find((f) => f.id === e.stageId + 1),
       u = e.victory && h?.playable,
       BYB = PY0 + PH0 / 2 - 118;
-    let hb = e.victory && hzToplam > 0,
-      git = (fn) => () => (e.victory ? gecisReklami(this, fn) : fn());
+    let hb = e.victory && hzToplam > 0;
     // geniş ekranda (sağda rapor sütunu) Tekrar ve Harita raporun altına iner: pencerede ana eylem büyür, düğmeler birbirine değmez
     let yanda = e.victory && this.raporX ? (this.raporX - o.x) / ok : null;
     if (yanda !== null) {
-      (o.add(F(this, yanda - 112, BYB, 196, 84, m("end.retry"), git(() => this.restart()), "stone")),
-        o.add(F(this, yanda + 112, BYB, 196, 84, m("end.map"), git(() => this.b.scene.start("Map")), "stone")));
+      (o.add(F(this, yanda - 112, BYB, 196, 84, m("end.retry"), () => this.restart(), "stone")),
+        o.add(F(this, yanda + 112, BYB, 196, 84, m("end.map"), () => this.b.scene.start("Map"), "stone")));
       if (hb) ganimetHabercisi(this, o, u ? -240 : 0, BYB, e, hzToplam, hzYazi, ok);
     } else if (hb) {
-      (o.add(F(this, u ? -385 : -330, BYB, 176, 84, m("end.retry"), git(() => this.restart()), "stone")),
-        o.add(F(this, u ? -201 : -100, BYB, 176, 84, m("end.map"), git(() => this.b.scene.start("Map")), "stone")));
+      (o.add(F(this, u ? -385 : -330, BYB, 176, 84, m("end.retry"), () => this.restart(), "stone")),
+        o.add(F(this, u ? -201 : -100, BYB, 176, 84, m("end.map"), () => this.b.scene.start("Map"), "stone")));
       ganimetHabercisi(this, o, u ? 25 : 200, BYB, e, hzToplam, hzYazi, ok);
     } else
-      (o.add(F(this, u ? -380 : -180, BYB, 280, 84, m("end.retry"), git(() => this.restart()), "stone")),
-        o.add(F(this, u ? -80 : 180, BYB, 280, 84, m("end.map"), git(() => this.b.scene.start("Map")), "stone")));
+      (o.add(F(this, u ? -380 : -180, BYB, 280, 84, m("end.retry"), () => this.restart(), "stone")),
+        o.add(F(this, u ? -80 : 180, BYB, 280, 84, m("end.map"), () => this.b.scene.start("Map"), "stone")));
     if (u) {
       // kılıçlı düğme çerçevenin iç kenarını geçmez
-      let sd = savasDugmesi(this, yanda !== null ? (hb ? 222 : 0) : hb ? 326 : 290, BYB - 6, yanda !== null ? 450 : hb ? 300 : 370, m("end.next"), git(() => this.b.scene.start("Battle", { stageId: h.id })));
+      let sd = savasDugmesi(this, yanda !== null ? (hb ? 222 : 0) : hb ? 326 : 290, BYB - 6, yanda !== null ? 450 : hb ? 300 : 370, m("end.next"), () => this.b.scene.start("Battle", { stageId: h.id }));
       (o.add(sd), this.tweens.add({ targets: sd, scale: 1.035, duration: 900, yoyo: !0, repeat: -1, ease: "Sine.InOut", delay: 2200 }));
     }
     (o.setScale(ok * 0.7), this.tweens.add({ targets: o, scale: ok, duration: 260, ease: "Back.Out" }));
@@ -28784,9 +28786,6 @@ var ELMAS = {
   bossIlk: 100,
 };
 var REKLAM = {
-  gecisIlkBolum: 5, // bu bölüm geçilmeden geçiş reklamı yok
-  gecisSavasAraligi: 3,
-  gecisDakika: 4,
   sandikMin: 20,
   sandikMax: 40,
   gunIlkCift: 3,
@@ -28798,6 +28797,7 @@ var REKLAM = {
   ganimetKat: 2,
   ilkKatlamaKat: 3,
   demoSaniye: 5,
+  habercisizGunSandik: 20, // Habercisiz Krallık: sandık beklemesiz açıldığı için günde en çok bu kadar (yorgunEsik ile aynı)
 };
 function reklamKayit() {
   let r = (P().reklam ??= {}),
@@ -28807,49 +28807,28 @@ function reklamKayit() {
 }
 function reklamSay() {
   let r = reklamKayit();
-  ((r.toplam = (r.toplam ?? 0) + 1), (r.gunSayi = (r.gunSayi ?? 0) + 1), (r.odulluZaman = Date.now()), j());
+  ((r.toplam = (r.toplam ?? 0) + 1), (r.gunSayi = (r.gunSayi ?? 0) + 1), j());
 }
-// Geçiş reklamı: ilk 3 bölümden sonra, en az 3 savaşta ve 4 dakikada bir, yalnız zaferden sonra.
-// O savaşta ödüllü reklam izlendiyse ya da Reklamsız Krallık alındıysa çıkmaz. 5 saniye sonra geçilebilir.
-function gecisGerekli() {
+// Habercisiz Krallık (ürün kimliği "reklamsiz"): ödüllü düğmeler haberci beklemeden verir. Ödül ve günlük sayaçlar aynı.
+function habercisiz() {
+  return !!P().magaza?.reklamsiz;
+}
+// haberci sandığı: beklemesiz açan için günlük sınır
+function sandikDoldu() {
+  return habercisiz() && (reklamKayit().gunSandik ?? 0) >= REKLAM.habercisizGunSandik;
+}
+function sandikKazan() {
+  if (sandikDoldu()) return null;
   let r = reklamKayit(),
-    t = P();
-  if (t.magaza?.reklamsiz || muhurAktif()) return !1;
-  if (!((t.bestStars?.[REKLAM.gecisIlkBolum] ?? 0) > 0)) return !1;
-  // son 4 dakikada ödüllü reklam izlendiyse (ganimet, İkinci Şans, sandık) geçiş reklamı çıkmaz
-  if (Date.now() - (r.odulluZaman ?? 0) < REKLAM.gecisDakika * 6e4) return !1;
-  if ((r.savas ?? 0) - (r.gecisSavas ?? -99) < REKLAM.gecisSavasAraligi) return !1;
-  if (Date.now() - (r.gecisZaman ?? 0) < REKLAM.gecisDakika * 6e4) return !1;
-  return !0;
-}
-function gecisReklami(e, devam) {
-  if (!gecisGerekli()) return devam();
-  let r = reklamKayit();
-  ((r.gecisSavas = r.savas ?? 0), (r.gecisZaman = Date.now()), j());
-  if (window.HanedanReklam?.gecis) return void window.HanedanReklam.gecis().finally(devam);
-  let kap = e.add.container(0, 0).setDepth(5000),
-    perde = e.add.rectangle(O / 2, w / 2, O * 3, w * 3, 0, 0.9).setInteractive();
-  kap.add(perde);
-  let p = e.add.container(O / 2, w / 2);
-  // N112: içeriğe göre boylanır; geri sayım rozetle, düğme aynı yerde belirir
-  let ac = e.add.text(0, 0, m("reklam.gecisDemo"), { ...z(26, "#e9e1cc", "700"), align: "center", wordWrap: { width: 680, useAdvancedWrap: !0 } }).setOrigin(0.5, 0),
-    PH = 110 + 14 + ac.displayHeight + 22 + 76 + 22 + 90 + 44,
-    top = -PH / 2,
-    yT = top + 110 + 14,
-    yS = yT + ac.displayHeight + 22 + 38,
-    yD = yS + 38 + 22 + 45;
-  (kap.add(p), p.add(pe(e, 0, 0, 820, PH, m("reklam.gecisBaslik"))));
-  (ac.setY(yT), p.add(ac));
-  let n = REKLAM.demoSaniye,
-    sy = bildirimMuhru(e, 0, yS, 34, n),
-    syT = sy.list[1];
-  p.add(sy);
-  let zm = setInterval(() => {
-    if (!kap.scene) return clearInterval(zm);
-    n--;
-    if (n > 0) return void syT.setText(String(n));
-    (clearInterval(zm), sy.destroy(), p.add(F(e, 0, yD, 300, 90, m("reklam.gecisGec"), () => (kap.destroy(), devam()), "gold", { size: 30 })));
-  }, 1e3);
+    n = (r.sandikToplam = (r.sandikToplam ?? 0) + 1),
+    gn = (r.gunSandik = (r.gunSandik ?? 0) + 1),
+    buyuk = n % REKLAM.buyukSandikHer === 0,
+    rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)),
+    el = buyuk ? REKLAM.buyukSandik : gn > REKLAM.yorgunEsik ? rnd(REKLAM.yorgunMin, REKLAM.yorgunMax) : rnd(REKLAM.sandikMin, REKLAM.sandikMax);
+  if (!buyuk && gn <= REKLAM.gunIlkCift) el *= 2;
+  let t = P();
+  ((t.diamonds = (t.diamonds ?? 0) + el), j());
+  return { el, buyuk };
 }
 // Zafer ekranı: haberciyi dinle -> ganimet katlanır (ilk seferde x3). 1. bölümde Aldric öğretir.
 function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
@@ -28863,7 +28842,7 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
     y,
     290,
     84,
-    m(ilk ? "reklam.katlaIlk" : "reklam.katla", { n: kat }),
+    m(habercisiz() ? "reklam.alKat" : ilk ? "reklam.katlaIlk" : "reklam.katla", { n: kat }),
     async () => {
       if (mesgul) return;
       mesgul = !0;
@@ -28895,13 +28874,13 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
         }
     },
     "blue",
-    { size: 32, icon: "ikon_oynat" },
+    { size: 32, icon: habercisiz() ? null : "ikon_oynat" },
   );
   (o.add(d), sc.tweens.add({ targets: d, scale: 1.05, duration: 800, yoyo: !0, repeat: -1, ease: "Sine.InOut", delay: 2400 }));
   // 1. bölüm: Aldric haberciyi tanıtır (yalnız ilk kez, oyuncuyu zorlamadan).
   // Geniş ekranda soldaki tam boy kahramanın konuşma balonu olur; bilgileri örtmez.
   let bal = null;
-  if (ilk && e.stageId === 1 && !sc.b?.gunluk) {
+  if (ilk && e.stageId === 1 && !sc.b?.gunluk && !habercisiz()) {
     let yan = O / 2 - 560 * ok,
       genis = sc.genisSonuc && yan >= 150,
       BW = genis ? 450 : 560,
@@ -28935,6 +28914,7 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
 // Ödüllü reklam: uygulamada yerel köprü (AdMob) varsa gerçek reklam; web demosunda 5 sn'lik haberci ekranı.
 // Sonuç: izlendi -> true, vazgeçildi/başarısız -> false.
 function reklamIzle(e, yer) {
+  if (habercisiz()) return (reklamSay(), Promise.resolve(!0));
   if (window.HanedanReklam?.odullu)
     return Promise.resolve(window.HanedanReklam.odullu(yer))
       .then((ok) => (ok && reklamSay(), !!ok))

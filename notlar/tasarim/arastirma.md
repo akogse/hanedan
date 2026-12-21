@@ -93,7 +93,7 @@ Başlangıç Paketi:
 
 Ödüllü reklam, zorla reklam yok:
 - İşe yarar: inceleme yorumlarında en büyük para şikâyeti zorla reklam; isteğe bağlı olan kabul görüyor [özet] ([AppFollow](https://appfollow.io/blog/mobile-game-monetization)).
-- Batar: oyunda bölüm arası reklam kodu ve "Reklamsız Krallık" ürünü ZATEN var; belgeyle çelişiyor (onay_bekleyen.md). Kaldırılırsa o ürünün vaadi boşalır.
+- Batar: oyunda bölüm arası reklam kodu ve "Reklamsız Krallık" ürünü ZATEN var; belgeyle çelişiyor (onay_bekleyen.md). Kaldırılırsa o ürünün vaadi boşalır. **Güncel (N141, 21 Ara):** bölüm arası reklam kaldırıldı; ürün "Habercisiz Krallık".
 - Kural: Google Play aile politikası kapsamında ödüllü reklam da 5 saniyede kapatılabilir olmalı [özet] ([Play politikası](https://support.google.com/googleplay/android-developer/answer/9893335?hl=en)); hedef yaş beyanı buna göre seçilmeli.
 
 Ligler ve sıralama:

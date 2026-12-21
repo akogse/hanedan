@@ -103,7 +103,7 @@ Statik imza kontrolleri davranışı kanıtlamaz; düzeltmenin kodda durduğunu 
 
 | kural | kontrol | neden yazılamaz / eksik |
 |---|---|---|
-| N58 Geçiş reklamı sınırları | `reklam_siniri` (yeni) | |
+| N141 Geçiş reklamı yok | `gecis_reklami_yok`, `habercisiz_testleri` | N58 sınırları geçersiz |
 | N58 Önce AB onayı, sonra ATT | `reklam_izin_sirasi` (yeni) | |
 | N58 Olasılık ekranı, geri yükleme, koşullar, gizlilik | `magaza_sartlari` (yeni) | |
 | N58 Eklenti sürümleri sabit | `eklenti_surumu_sabit` (yeni) | |
