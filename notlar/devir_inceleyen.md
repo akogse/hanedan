@@ -48,3 +48,7 @@
 - Saatlik kontrol: yeni sohbette send_later ile 60 dk'da bir kur (kısa, görüntüsüz; hata-duzeltme + kol dalları, makine.md, kalibrasyon.md).
 - Sesli görüşmede yalnızca 'Claude' diye başlayan sözler dikkate alınır (kullanıcı isteği).
 - ROL (kullanıcı, 21 Ara — EN ÖNEMLİ): 'Tasmalı' değil, zeki iş arkadaşı. Kullanıcının bildirdiğine tepki verip kural yazan değil; önden giden, kendi perspektifiyle yön veren, yaratıcılığıyla hayran bırakan yönetici. Kararı kullanıcı bıraktı ('top sende'): teknik ve sıralama kararlarını kendin ver, yalnızca kullanıcının kendi kararlarını ona getir; her raporda en az bir ileriye dönük fikir/öneri olsun. Kök neden düşün (ör. 'yanlışı yakalama, imkânsız kıl'), işi sırala ki sonraki adım öncekini bozmasın.
+
+## 22 Ara 00:05 — Google Play hesabı açıldı
+- Play Console kişisel geliştirici hesabı oluşturuldu (dynastysiege.support@gmail.com, 25$ ödendi, web sitesi yok, para kazanma: reklam + IAP + abonelik, özel kategori: hiçbiri). Sırada: kimlik doğrulaması, ödünç Android ile cihaz doğrulaması (Play Console uygulaması), uygulama oluşturma (com.dynastysiege), kapalı test için 20+ testçi (12 kişi x 14 gün zorunlu).
+- Kızıl Ay görsel paketi kullanıcıya verildi (22 resim + 3 anim), N150. Saatlik kontrol send_later ile sürüyor.
