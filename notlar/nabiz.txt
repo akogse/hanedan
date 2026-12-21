@@ -11,3 +11,4 @@
 21.12 19:14 | N132: 17 vaka hazir, 4 temiz goz bakiyor (KARAR: vaka basina ajan yerine 4 grup, maliyet). Kol B, E, goz tur2 duzeltme suruyor
 21.12 19:20 | PUSH Kol B (21 animasyon, gecit 0). N132: 4 goz raporu geldi, puanlaniyor
 21.12 19:20 | N132 tur1: 13/17 (%76); profil guncellendi, tur2 kacan 4 vakada
+21.12 19:21 | Gece dongusu: yeni N yok. Suren: goz tur2 duzeltme, Kol E sunucu, kalibrasyon tur2
