@@ -294,6 +294,22 @@ var('brf_zemin_cerceve', 'N93: pencere zemini çerçeveye taşıyordu', r'a\.wid
 var('uygulama_siyah_video', 'N69: uygulamada video sessiz / açılışta siyah dışında görüntü', r'setMute\(!uygulamaMi\(\)\)', r'if \(uygulamaMi\(\)\) \{\s*\n\s*\(Ge\(this\), this\.cameras\.main\.setBackgroundColor\("#000000"\)')
 var('destek_dugmesi', 'N60/N62: destek e-postası / geri bildirim', r'function destekAc\(', r'DESTEK_EPOSTA = "[^"]+@')
 
+# ---------------------------------------------------------------- tur 3 bağımsız göz: savaş, mini oyun, sonuç ekranları
+var('t3b_krem_govde', 'Krem gövde yazısı altın sanılıp paragrafa gradyan biniyordu', r'doy >= 0\.5 && d >= 0\.2\) return "altin"')
+var('t3b_cok_satir_duz', 'Çok satırlı altın yazıda renk gradyanı paragrafın tümüne biniyordu', r'getWrappedText\([^\n]*\)\.length > 1')
+var('t3b_dugme_kontur', 'Düğme etiketinde her yüzde aynı kalın siyah kontur', r'const DUGME_KONTUR', r't\.__konturRenk = DUGME_KONTUR\[renk\]')
+var('t3b_dugme_orta', 'Küçük düğmede yazı plakanın altında kalıyordu', r'orta0 = g\.height / 2 - 3\.5')
+var('t3b_dalga_onizleme', 'Dalga önizleme madalyonları bilgi kartının altından taşıyordu', r'setVisible\(gor && !this\.infoCard\)')
+var('t3b_boru_yeri', 'Boru düğmesi kulenin / kışlanın / yuvanın üstüne biniyordu', r'paths\[s\.path\]\.at\(this\.boruYeri\(s\)\)')
+var('t3b_boru_perde', 'Boru ikinci şans karartmasının ve bilgi kartının üstünde kalıyordu', r'!this\.sansAcik && !this\.infoCard')
+yok('t3b_kodla_bayrak', 'Yol girişinde kodla çizilmiş üçgen bayrak', r'fillTriangle\(p\.x \+ 42')
+yok('t3b_kodla_iz', 'Kaymış menünün izi kodla çizilmiş düz daire dizisiydi', r'g\.fillCircle\(px, py, rr\)')
+var('t3b_bilgi_menzil', 'Bilgi kartı açıkken seçili yapı sahada belli değildi', r'this\.bilgiMenzili = this\.b\.rangeCircle')
+var('t3b_kur_fiyat', 'Onaylarken fiyat kayboluyordu', r'm\("hud\.kur"\) \+ " " \+ l')
+var('t3b_mini_plaka', 'Mini oyun yönergesi / sayacı resmin üstünde plakasızdı', r'this\.miniPlaka\(t, ipucu\)', r'etk\.okcu\.ipucu', r'etk\.mahzen\.ipucu')
+var('t3b_yildiz_nedeni', '3 yıldızlı zaferde boş 4./5. yuvanın nedeni yazmıyordu', r'end\.yildizKahramanca')
+var('t3b_zirh_onerisi', 'Aldric Balista derken öneri listesinde Balista yoktu', r'zirh: \["velmora", \["ballista"')
+
 # ---------------------------------------------------------------- görsel kilidi (birleştirmede eski dosya geri gelirse)
 KILIT = 'araclar/gerileme_kilit.json'
 KILITLI_GORSEL = (
@@ -482,7 +498,7 @@ def statik(sec=None):
 # ---------------------------------------------------------------- görsel denetim 21 Ara (brifing, harita, savaş menüleri)
 var('brf_tam_boy', 'Brifing 0,92 ölçeğe küçültülüyordu; yazılar okuma boyunun altında', r'\(t\.ustPay = 18\), \(t\.ustGizle = !0\)', r'SG = TR - TL - 50')
 var('brf_komutan_ad_arasi', 'Yan yana komutan adları bitişiyordu', r'AG = ADIM - 24')
-var('halka_menu_hud', 'Kule menüsü HUD düğmelerinin altında kalıyordu; bağlantı düz çizgiydi', r'for \(let \[c0, d0, c1, d1\] of yasak\)', r'fillCircle\(px, py, rr\)', yer=r'class Zt \{')
+var('halka_menu_hud', 'Kule menüsü HUD düğmelerinin altında kalıyordu; bağlantı düz çizgiydi', r'for \(let \[c0, d0, c1, d1\] of yasak\)', r'"nokta_dolu"\)\.setDisplaySize', yer=r'class Zt \{')
 var('harita_disi_dikissiz', 'Harita dışı karartması dikey şeritler bırakıyordu', r'k\.fillGradientStyle\(0, 0, 0, 0, \.\.\.al\)')
 var('bilgi_karti_kapat', 'Kule bilgi kartında kapatma düğmesi yoktu', r'ds\(this, CW / 2 - 44', yer=r'towerInfo\(e\) \{')
 

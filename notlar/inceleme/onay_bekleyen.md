@@ -83,6 +83,10 @@ Görüntüler "sonra" hâlidir (932x430 TR). "Önce" için 17 Ara akşamındaki 
 - Ses anahtarının dolgusu (`kh_anahtar_yatak` için): açık ve kapalı iki iç dolgu (cam/mine dokulu). Şu an kodla çizilen düz yeşil/kömür kutu (ayarlar, duraklat; bulgu 34).
 - Takvim 7. gün kartı (`takvim_gun_karti_yedinci`): taç şeridin üstüne biniyor, "7. Gün" yazısı öteki günlerle aynı hizaya gelemiyor (bulgu 52).
 - Zafer/yenilgi sancakları (`z_yenilgi_sancagi`, `z_zafer_sancagi`): kenardaki mor hale temizlenmiş kesim (bulgu 63).
+- Tur 3 (savaş kolu) düşman giriş sancağı: yol girişindeki kodla çizilen üçgen bayraklar kaldırıldı. İstenirse girişler için boyalı küçük sancak (saydam zemin, 256×384).
+- Tur 3 (savaş kolu) düğme yüzleri: mavi, kırmızı ve pasif cam yüzler (kenarda testere dişi/beyaz şerit; `z_dugme_*`), temiz kesim.
+- Tur 3 (savaş kolu) kapatma düğmesi: çapraz kılıç "savaş" gibi okunuyor; süslü X ikonu (saydam zemin, 256×256).
+- Tur 3 (savaş kolu) savaş HUD: hız "1×" hapı, savaş bilgi tablosu satır ayıracı ve xp çubuğu dolgusu.
 
 ## Kullanıcı kararı — kapalı test analitiği (21 Aralık, KARAR (çalışan): şimdilik yalnız cihazda)
 Analitik olayları cihazda tutuluyor; harici testçilerin sayaçları bize ulaşmaz. Seçenekler (ayrıntı `kapali_test.md`): destek e-postasına kısa özet eklemek, ya da var olan Sentry'ye kimliksiz özet göndermek (gizlilik etiketi ve metni önce değişmeli).

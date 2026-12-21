@@ -200,3 +200,17 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `t2_soluk_yazi` | Boş rün yuvası ve kademe yazısı soluktu | statik |
 | `t2_ayricalik_karti` | Ayrıcalık kartında başlık ve görsel çerçeve pervazına biniyordu | statik |
 | `t2_gecit_ortu` | Geçitte örtü açık kalıyordu | statik |
+| `t3b_krem_govde` | Krem gövde yazısı altın sanılıyordu | statik |
+| `t3b_cok_satir_duz` | Paragrafa renk gradyanı biniyordu | statik |
+| `t3b_dugme_kontur` | Düğme etiketinde tek tip kalın kontur | statik |
+| `t3b_dugme_orta` | Küçük düğmede yazı altta | statik |
+| `t3b_dalga_onizleme` | Dalga önizleme kart altından taşıyordu | statik |
+| `t3b_boru_yeri` | Boru yapıların üstüne biniyordu | statik |
+| `t3b_boru_perde` | Boru karartmanın üstünde kalıyordu | statik |
+| `t3b_kodla_bayrak` | Kodla çizilmiş giriş bayrağı | statik |
+| `t3b_kodla_iz` | Kodla çizilmiş menü izi | statik |
+| `t3b_bilgi_menzil` | Seçili yapı vurgulanmıyordu | statik |
+| `t3b_kur_fiyat` | Onayda fiyat kayboluyordu | statik |
+| `t3b_mini_plaka` | Mini oyun yazıları plakasız, yönergesiz | statik |
+| `t3b_yildiz_nedeni` | Boş yıldız yuvasının nedeni yazmıyordu | statik |
+| `t3b_zirh_onerisi` | Zırh önerisinde Balista yoktu | statik |
