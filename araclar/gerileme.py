@@ -511,6 +511,14 @@ def _():
 
 var('dagitim_isareti', 'N148-3: mağaza paketi dağıtım diye işaretlenmiyor (demo ödeme açık kalır)', r'dagitim:1', dosya='araclar/www_hazirla.js')
 
+@kontrol('ucan_saldiri_yok', 'N148-4: uçan düşman engellenemez, saldırı animasyonu hiç oynamaz; kayıtlı olmamalı')
+def _():
+    o = oyun()
+    ucan = [a for blok, a in re.findall(r'(flying: !0,(?:(?!flying)[\s\S]){0,200}?art: "(\w+)")', o)]
+    ucan += re.findall(r'"flying": !0[^\n]*?"art": "(\w+)"', o)
+    if not ucan: return ['uçan düşman bulunamadı']
+    return [f'{a}_saldiri kayıtlı' for a in ucan if re.search(rf'(?m)^\s+{a}_saldiri: ', o)]
+
 @kontrol('duz_yuz', 'N119/N148: düğme/sekme yüzü düz boya (göz kalibrasyonda kaçırdı)')
 def _():
     import duz_yuz

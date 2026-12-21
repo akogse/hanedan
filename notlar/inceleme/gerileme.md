@@ -9,6 +9,7 @@ Statik kontrollerin çoğu düzeltmenin kod imzasını arar: düzeltme kaybolurs
 |---|---|---|
 | `t_magaza_demo` | N148-3: mağaza paketinde demo etiketi / örnek fiyat | tarayıcı: dagitim ve Capacitor taklidiyle mağaza pencereleri |
 | `dagitim_isareti` | N148-3: paket dağıtım diye işaretlenmiyor | `www_hazirla.js` statik |
+| `ucan_saldiri_yok` | N148-4: uçan düşmanın hiç oynamayan saldırı animasyonu kayıtlı | tanım statik |
 | `duz_yuz` | N119/N148: düğme/sekme yüzü düz boya | `duz_yuz.py`: yüz şeridinde ton aralığı en az 60; eski vaka parçası hâlâ yakalanmalı |
 | `brifing_tween_hedefsiz` | Brifingde durdurulmuş tween (targets yok) hata paneli açıyordu | kaynak/dosya üzerinde statik |
 | `brifing_tween_hedefsiz_2` | Aynı kusur: hedefsiz tween korumasız geziliyor | kaynak/dosya üzerinde statik |
