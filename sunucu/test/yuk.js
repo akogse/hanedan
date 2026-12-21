@@ -1,7 +1,7 @@
-// YÜK / YARIŞ BETİĞİ — bellek içi SAHTE veritabanına karşı. Firebase EMÜLATÖRÜ DEĞİL (bu makinede Java yok).
+// YÜK / YARIŞ BETİĞİ. Varsayılan: bellek içi SAHTE veritabanı. "--emulator": Firestore emülatörü + gerçek admin SDK.
 // Sınanan: servis mantığının eşzamanlılık, bağlantı kopması, çift gönderim, saat/skor hilesi altında değişmezleri.
-// Sınanmayan: gerçek Firestore kotası/gecikmesi, belge başı yazma hızı, güvenlik kuralları, Cloud Functions.
-// kullanım: node sunucu/test/yuk.js [oyuncu] [tohum]
+// Sınanmayan: gerçek Firestore kotası/gecikmesi, belge başı yazma hızı, güvenlik kuralları, Cloud Functions (test/islev_emulator.js).
+// kullanım: npm run yuk -- [oyuncu] [tohum] · npm run yuk:emulator
 const assert = require("node:assert");
 const SahteDb = require("./sahte_db");
 const { durustOzet } = require("./yardimci");
@@ -9,15 +9,33 @@ const sv = (x) => require("../functions/servis/" + x);
 const hesap = sv("hesap"), skor = sv("skor"), lig = sv("lig"), ittifak = sv("ittifak"), sohbet = sv("sohbet"), davet = sv("davet");
 const Z = require("../functions/cekirdek/zaman");
 
-const N = +process.argv[2] || 240;
-let tohum = +process.argv[3] || 20261221;
+const EMULATOR = process.argv.includes("--emulator");
+const sayilar = process.argv.slice(2).filter((x) => x !== "--emulator");
+const N = +sayilar[0] || (EMULATOR ? 200 : 240);
+let tohum = +sayilar[1] || 20261221;
 const rastgele = () => ((tohum = (Math.imul(tohum, 48271) >>> 0) % 2147483647 || 1) / 2147483647);
 const AN = Date.parse("2026-12-21T09:00:00Z");
-const olay = { istek: 0, kopmaIstek: 0, kopmaYanit: 0, cift: 0, reddedilen: {} };
+const olay = { istek: 0, kopmaIstek: 0, kopmaYanit: 0, cift: 0, reddedilen: {}, cakisma: {}, enUzunMs: {} };
 const ret = (a) => (olay.reddedilen[a] = (olay.reddedilen[a] || 0) + 1);
 
 // Ağ: istek yolda kaybolabilir, yanıt kaybolabilir (sunucu uyguladı), istek iki kez gidebilir. İstemci aynı kimlikle yineler.
-async function ag(f) {
+async function ag(g) {
+  // Ortak belgede kilit çakışması (ABORTED): istemci.js bunu geçici sayar ve artan beklemeyle yineler.
+  const ad = String(g).match(/(\w+\.\w+)\(db/)?.[1] || "?";
+  const f = async () => {
+    for (let k = 0; ; k++) {
+      const bas = Date.now();
+      try {
+        return await g();
+      } catch (e) {
+        if (e.code !== 10 || k >= 8) throw e;
+        olay.cakisma[ad] = (olay.cakisma[ad] || 0) + 1;
+        await new Promise((r) => setTimeout(r, rastgele() * 500 * 2 ** Math.min(k, 4)));
+      } finally {
+        olay.enUzunMs[ad] = Math.max(olay.enUzunMs[ad] || 0, Date.now() - bas);
+      }
+    }
+  };
   for (let d = 0; ; d++) {
     olay.istek++;
     const z = d > 6 ? 1 : rastgele();
@@ -35,9 +53,18 @@ async function ag(f) {
 }
 const bekle = (e) => { if (!e.ayrinti) throw e; ret(e.ayrinti); return null; };
 
+// Yalnız emülatör: FIRESTORE_EMULATOR_HOST yoksa gerçek projeye bağlanmamak için durur.
+function emulatorDb() {
+  if (!process.env.FIRESTORE_EMULATOR_HOST) throw new Error("FIRESTORE_EMULATOR_HOST yok (emulators:exec ile çalıştırın)");
+  const yol = require.resolve("firebase-admin/firestore", { paths: [require("node:path").join(__dirname, "../functions")] });
+  const { Firestore } = require(yol);
+  return new Firestore({ projectId: "demo-hanedan" });
+}
+const DB_ADI = EMULATOR ? "Firestore emülatörü + firebase-admin" : "SAHTE bellek içi db; emülatör değil";
+
 (async () => {
   const bas = Date.now();
-  const db = new SahteDb({ gecikme: 3, rastgele, denemeTavani: 400 });
+  const db = EMULATOR ? emulatorDb() : new SahteDb({ gecikme: 3, rastgele, denemeTavani: 400 });
   const uid = Array.from({ length: N }, (_, i) => "o" + i);
   await Promise.all(uid.map((u) => ag(() => hesap.profil(db, u, { kosulKabul: true }, AN))));
 
@@ -122,6 +149,7 @@ const bekle = (e) => { if (!e.ayrinti) throw e; ret(e.ayrinti); return null; };
   assert.strictEqual(kisiler.filter((k) => k.davetEden).length, Math.min(20, N - 1));
   assert.strictEqual((await veri("kullanicilar/" + uid[0])).davetSayisi, Math.min(20, N - 1));
 
-  console.log("SONUÇ: bütün değişmezler sağlandı (SAHTE bellek içi db; emülatör değil)");
-  console.log(JSON.stringify({ oyuncu: N, hileci: hileci.size, ittifak: IT, ligGrubu: gruplar.length, bossToplamHasar: bossToplam, sureSn: (Date.now() - bas) / 1000, ag: { istek: olay.istek, istekKaybi: olay.kopmaIstek, yanitKaybi: olay.kopmaYanit, ciftGonderim: olay.cift }, reddedilen: olay.reddedilen, transaction: db.sayac }, null, 2));
+  console.log("SONUÇ: bütün değişmezler sağlandı (" + DB_ADI + ")");
+  console.log(JSON.stringify({ oyuncu: N, hileci: hileci.size, ittifak: IT, ligGrubu: gruplar.length, bossToplamHasar: bossToplam, sureSn: (Date.now() - bas) / 1000, ag: { istek: olay.istek, istekKaybi: olay.kopmaIstek, yanitKaybi: olay.kopmaYanit, ciftGonderim: olay.cift }, reddedilen: olay.reddedilen, transaction: db.sayac, ...(EMULATOR && { islemHatasiYenidenDeneme: olay.cakisma, enUzunCagriMs: olay.enUzunMs }) }, null, 2));
+  if (EMULATOR) await db.terminate();
 })().catch((e) => { console.error("BAŞARISIZ:", e); process.exit(1); });

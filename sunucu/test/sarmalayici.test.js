@@ -27,6 +27,7 @@ test("sarmalayıcı: kimlik yalnız auth'tan, hatalar HttpsError", { skip: !coz 
   await assert.rejects(cagir("mesajGonder", { metin: "selam", istekId: "a" }), { code: "failed-precondition" });
   await assert.rejects(cagir("raporIncele", { raporId: "x", eylem: "sil" }), { code: "permission-denied" });
   assert.ok((await cagir("denemeAc", { istekId: "a" })).denemeId);
+  assert.ok((await cagir("davetKodum", {})).kod); // sarmalayıcının auth'u kodum'un rastgele parametresine geçmemeli
   await cagir("hesapSil", {});
   assert.deepStrictEqual(silinen, ["u1"]);
   assert.strictEqual(db.belgeler.size, 0);

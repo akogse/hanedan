@@ -1,4 +1,4 @@
-// DURUM: emülatörde ÇALIŞTIRILMADI (Java yok). Testler: test/kurallar.test.mjs
+// Emülatörde sınandı: test/kurallar.test.mjs (npm run kurallar)
 // İlke: her şey kapalı. Puan, lig, ittifak, boss, sohbet, ödül YALNIZ Cloud Functions (admin) ile yazılır.
 rules_version = '2';
 service cloud.firestore {

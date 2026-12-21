@@ -1,5 +1,5 @@
 // Cloud Functions sarmalayıcıları. İş mantığı servis/ ve cekirdek/ içindedir; burada yalnız kimlik, saat ve hata çevirisi var.
-// DURUM: emülatörde ÇALIŞTIRILMADI (Java yok). Bölge: europe-west1 (KVKK).
+// Emülatörde sınandı: test/islev_emulator.js (npm run islevler). Bölge: europe-west1 (KVKK).
 const { initializeApp } = require("firebase-admin/app");
 const { getFirestore } = require("firebase-admin/firestore");
 const { getAuth } = require("firebase-admin/auth");
@@ -31,6 +31,8 @@ const cagri = (f) =>
     } catch (e) {
       if (e instanceof Hata) throw new HttpsError(e.kod, e.ayrinti);
       console.error(e);
+      // ortak belgede çakışma (gRPC ABORTED=10): istemci yineler
+      if (e.code === 10) throw new HttpsError("aborted", "mesgul");
       throw new HttpsError("internal", "sunucu");
     }
   });
@@ -56,7 +58,8 @@ exports.mesajGonder = cagri(sohbet.gonder);
 exports.sikayet = cagri(sohbet.sikayet);
 exports.engelle = cagri(sohbet.engelle);
 exports.raporIncele = cagri((d, _, veri, simdi, auth) => sohbet.incele(d, auth.token.moderator === true, veri, simdi));
-exports.davetKodum = cagri(davet.kodum);
+// kodum'un 5. parametresi rastgele sayı üretecidir: sarmalayıcının verdiği auth oraya geçmesin
+exports.davetKodum = cagri((d, uid, veri, simdi) => davet.kodum(d, uid, veri, simdi));
 exports.davetKullan = cagri(davet.davetKullan);
 exports.yayinciKullan = cagri(davet.yayinciKullan);
 exports.odulAl = cagri(davet.odulAl);

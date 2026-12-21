@@ -4,10 +4,10 @@ Hesap açma, giriş, şifre ve kart adımlarını **yalnız proje sahibi** yapar
 `google-services.json`, `GoogleService-Info.plist` ya da `.env` konmaz (`sunucu/.gitignore`; Codemagic'te gizli değişken olarak verilir).
 
 ## A. Hesapsız (şimdi; yalnız Java gerekir)
-1. JDK 21 ve Node 22 (kurulum kararı proje sahibinde; bu iş bilgisayarına kurulmadı).
+1. Java 25 (firebase-tools 16 şartı; taşınabilir Temurin JRE zip yeter, yalnız komutta `JAVA_HOME` + `PATH`) ve Node 22.
 2. `cd sunucu && npm install && (cd functions && npm install)`
 3. `npm test` ve `npm run yuk` (Java istemez).
-4. Kural testleri: `npx firebase-tools emulators:exec --only firestore --project demo-hanedan "node --test test/kurallar.test.mjs"`
+4. Emülatör sınamaları: `npm run kurallar`, `npm run yuk:emulator`, `npm run islevler`
 5. Bütün emülatörler: `npx firebase-tools emulators:start --project demo-hanedan`
    (`demo-` ile başlayan proje kimliği gerçek projeye bağlanmaz, giriş istemez.)
 

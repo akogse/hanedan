@@ -1,5 +1,5 @@
 // Deneme aç -> savaş -> özet gönder. Puan sunucuda hesaplanır; aynı denemenin tekrar gönderimi aynı sonucu döndürür.
-const { oku, kullanici } = require("./ortak");
+const { oku, kullanici, sirayla } = require("./ortak");
 const { gecersiz, yok, yetkisiz, sinir, kimlik } = require("../cekirdek/hata");
 const S = require("../cekirdek/skor");
 const L = require("../cekirdek/lig");
@@ -93,7 +93,7 @@ async function ligeYerlestir(db, uid, hafta) {
   const kademe = (await db.doc("kullanicilar/" + uid).get()).data()?.lig ?? 0;
   const haftalar = [1, 2, 3, 4].map((n) => hafta - n);
   const adaylar = (await db.collection("golgeler").where("kademe", "==", kademe).where("hafta", "in", haftalar).limit(60).get()).docs.map((d) => d.data());
-  return db.runTransaction(async (tx) => {
+  return sirayla("lig/" + hafta + "_" + kademe, () => db.runTransaction(async (tx) => {
     const k = await kullanici(tx, db, uid), uyelik = await oku(tx, uyelikRef);
     if (uyelik) return uyelik.grupId;
     const sayacRef = db.doc("lig_sayaclari/" + hafta + "_" + k.lig);
@@ -118,7 +118,7 @@ async function ligeYerlestir(db, uid, hafta) {
     // üye belgesi hemen yazılır: hiç puanlanmadan yarıda kalsa da grupta yeri bellidir
     tx.set(db.doc("lig_gruplari/" + grupId + "/lig_uyeleri/" + uid), { gercek: true, uid, ad: k.ad, ...G.alanlar(k), puan: 0, t: 0 });
     return grupId;
-  }, { maxAttempts: 25 });
+  }, { maxAttempts: 25 }));
 }
 
 // uids verilirse arkadaş sekmesi (en çok 30).
