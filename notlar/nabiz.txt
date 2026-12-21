@@ -3,3 +3,4 @@
 21.12 18:43 | ALDIM N137. Kol C bitti (0942611); birlesik tam gecit suruyor
 21.12 18:48 | Gece dongusu: tam gecit son adimda (gerileme); Kol B ve D suruyor, C bitti
 21.12 18:52 | PUSH: bagimsiz goz tur1 duzeltmeleri + Kol C (TR/EN gecit 0, gerileme 0). Tur2 temiz goz basladi; N132 kalibrasyon hazirligi; Kol B, D suruyor
+21.12 18:52 | Temiz goz tur2: 33 bulgu (tur1: 68); duzeltme kolu basladi
