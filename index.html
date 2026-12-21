@@ -5613,7 +5613,7 @@ var $t = {
   "mg.sekHazine": "Hazine",
   "mg.sekAyricalik": "Ayrıcalıklar",
   "mg.baslangic": "Başlangıç Paketi",
-  "mg.baslangicIc": "1.500 elmas + 1.000 hazine.",
+  "mg.baslangicIc": "1.500 elmas\n+ 1.000 hazine",
   "mg.birKez": "Tek seferlik",
   "mg.baslangicAlindi": "Başlangıç Paketi alındı. Hazinedar sana minnettar.",
   "mg.populer": "En çok seçilen",
@@ -6960,7 +6960,7 @@ var Ls = {
   "mg.sekHazine": "Treasury",
   "mg.sekAyricalik": "Privileges",
   "mg.baslangic": "Starter Pack",
-  "mg.baslangicIc": "1,500 diamonds + 1,000 treasure.",
+  "mg.baslangicIc": "1,500 diamonds\n+ 1,000 treasure",
   "mg.birKez": "One-time",
   "mg.baslangicAlindi": "Starter Pack claimed. The Treasurer is grateful.",
   "mg.populer": "Most chosen",
@@ -19237,10 +19237,10 @@ class _s extends Phaser.Scene {
           if (bas.width > yW) bas.setScale(yW / bas.width);
           ac.setY(bas.y + bas.displayHeight + 6);
           // "tek seferlik teklif" fiyat dugmesinin altinda: aciklama sutununa sigmiyor, cerceveden tasiyordu
-          let bk = sigdir(this.add.text(BX, AY + 58, m("mg.birKez"), { ...z(25, "#ffb08f", "800"), stroke: "#0a0e1c", strokeThickness: 5 }).setOrigin(0.5, 0), 250);
+          let bk = sigdir(this.add.text(BX, AY + 34, m("mg.birKez"), { ...z(25, "#ffb08f", "800"), stroke: "#0a0e1c", strokeThickness: 5 }).setOrigin(0.5, 0), 250);
           for (let f = 29; f > 22 && ac.y + ac.height > AY + AH / 2 - 8; f--) ac.setFontSize(f);
           e.add([bas, ac, bk]);
-          e.add(F(this, BX, AY, 240, 84, fiyat("baslangic"), () => this.satinAl("baslangic", BX, AY, e), "gold", { size: 30 }));
+          e.add(F(this, BX, AY - 16, 240, 84, fiyat("baslangic"), () => this.satinAl("baslangic", BX, AY - 16, e), "gold", { size: 30 }));
         } else {
           e.add(this.add.text(RX + RW / 2, AY, m("mg.baslangicAlindi"), { ...z(26, "#f2d98a", "800"), align: "center" }).setOrigin(0.5));
         }
