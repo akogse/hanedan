@@ -8381,7 +8381,7 @@ class Ze extends Phaser.Scene {
     return e[0];
   }
   flashOut() {
-    (this.cameras.main.flash(500, 255, 220, 150), this.time.delayedCall(450, () => this.goMenu()));
+    ((this.cameras.main.flashEffect.alpha = 0.38), this.cameras.main.flash(420, 255, 214, 140), this.time.delayedCall(300, () => this.goMenu())); // yumuşak altın parıltı: ekran beyaza kesmez
   }
   // N45: oyuncu görseller inmeden devam ederse yükleme çubuğu ve ipucu gösterilir, hazır olunca geçilir
   arkaCubuk() {
