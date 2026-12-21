@@ -65,10 +65,15 @@ def plaka(ad):
     m = np.zeros((h, w), bool)
     for nx, ny in noktalar: m |= bolge(nx, ny)
     ys, xs = np.nonzero(m)
-    if bicim == 'p':  # iç panel: köşe süsleri dışarıda kalır, kenar dalgası yumuşatılır
-        p = max(2, h // 40)
-        m = nd.binary_closing(np.pad(m, p * 3), iterations=p * 2)[p * 3:-p * 3, p * 3:-p * 3]
-        return nd.binary_opening(np.pad(m, 1), structure=np.ones((p * 2 + 1, p * 2 + 1)))[1:-1, 1:-1]
+    if bicim == 'p':  # iç panel: süsleri izleyen dalgalı kenar "yırtık" görünür; panelin düz kenarlarından temiz yuvarlak dikdörtgen
+        ys, xs = np.nonzero(m)
+        satir = [np.nonzero(m[y])[0] for y in range(ys.min(), ys.max() + 1)]
+        sutun = [np.nonzero(m[:, x])[0] for x in range(xs.min(), xs.max() + 1)]
+        x0, x1 = np.percentile([n[0] for n in satir if len(n)], 60), np.percentile([n[-1] for n in satir if len(n)], 40)
+        y0, y1 = np.percentile([n[0] for n in sutun if len(n)], 60), np.percentile([n[-1] for n in sutun if len(n)], 40)
+        t = Image.new('1', (w, h), 0)
+        ImageDraw.Draw(t).rounded_rectangle([x0, y0, x1, y1], radius=(y1 - y0) * 0.14, fill=1)
+        return np.asarray(t).copy()
     if bicim == 'd':  # disk: alana eşit daire (parlama/doku delikleri biçimi bozmasın)
         r = (xs.max() - xs.min() + ys.max() - ys.min()) / 4
         ox, oy = (xs.max() + xs.min()) / 2, (ys.max() + ys.min()) / 2

@@ -17733,7 +17733,7 @@ class _s extends Phaser.Scene {
     }
     this.openModal(() => {
       let PW = 1500,
-        PH = 880,
+        PH = 920,
         t = this.add.container(T / 2, w / 2 + 30);
       (t.add(pe(this, 0, 0, PW, PH, m("secim.baslik"))), t.add(this.add.zone(0, 0, PW, PH).setInteractive()));
       t.add(this.add.text(0, -PH / 2 + 116, m("secim.soru"), { ...z(30, "#f2ead6", "800"), align: "center" }).setOrigin(0.5));
@@ -17741,7 +17741,7 @@ class _s extends Phaser.Scene {
         KH = (KW * 768) / 576;
       sec.forEach((h, i) => {
         let x = (i ? 1 : -1) * 290,
-          y = -50,
+          y = -80,
           c = this.add.container(x, y),
           kk = DONUS.includes(h) ? "harita_stage" + h + "_donus_kucuk" : "harita_stage" + h + "_" + HAVA[h] + "_kucuk",
           wx0 = -KW / 2 + KW * 0.094,
@@ -17771,7 +17771,7 @@ class _s extends Phaser.Scene {
           }, "gold", { size: 30 }),
         );
       });
-      t.add(this.add.text(0, PH / 2 - 66, m("secim.dusen"), { ...z(24, "#ff9a7a", "800"), align: "center" }).setOrigin(0.5));
+      t.add(this.add.text(0, PH / 2 - 92, m("secim.dusen"), { ...z(24, "#ff9a7a", "800"), align: "center" }).setOrigin(0.5));
       return (t.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [t]);
     });
   }
@@ -18984,11 +18984,11 @@ class _s extends Phaser.Scene {
             }
           });
           // kule yuvaları: açık kule türleri, her satırda kule simgesi ve 1–3 yuva
-          let RX = 40,
+          let RX = 6,
             kl = Object.keys(oe).filter((k) => oe[k].implemented && k !== "mine" && (oe[k].unlockStage ?? 1) <= enUzakBolum() + 1);
           ic.add(this.add.text(RX, -PH / 2 + 136, G(m("run.kuleler")), { ...rolStil("bolum_basligi") }).setLetterSpacing(3));
           kl.forEach((k, q) => {
-            let x = RX + (q % 2) * 410,
+            let x = RX + (q % 2) * 390,
               y = -PH / 2 + 240 + Math.floor(q / 2) * 112;
             ic.add(wt(C(this, x + 40, y, ii[k], 1), 76));
             ic.add(sigdir(this.add.text(x + 86, y - 30, m(oe[k].nameKey), z(22, "#f4dc90", "900")).setOrigin(0, 0.5), 300));
@@ -19036,7 +19036,7 @@ class _s extends Phaser.Scene {
               let b = F(this, dx, PH / 2 - 52, 92, 70, "", () => ((this.basSayfa = yeni), ciz("basarim")), "stone", { size: 40, icon: "ikon_oynat", cevir: yon < 0 });
               ic.add(b);
             };
-            (ok(-130, -1), ok(130, 1), ic.add(this.add.text(0, PH / 2 - 52, sf + 1 + " / " + sfSay, z(30, "#e9e1cc", "800")).setOrigin(0.5)));
+            (ok(-130, -1), ok(130, 1), ic.add(this.add.text(0, PH / 2 - 64, sf + 1 + " / " + sfSay, z(30, "#e9e1cc", "800")).setOrigin(0.5)));
           }
           BASARIM.slice(sf * SF, sf * SF + SF).forEach(([k, f, ilerle], i) => {
             // madalyon ile yazı arasında nefes payı; son sıra çerçeveye değmez
@@ -19058,7 +19058,7 @@ class _s extends Phaser.Scene {
             // kazanılmamış başarım: simgesi soluk görünür (hedef belli olsun), emanetler gibi gizli değil
             madalyon(x, cy, 38, M("basarim_" + k) ? "basarim_" + k : "ikon_yildiz", acik, !1, !0);
             // sabit bölgeler: başlık (üst), açıklama (en çok iki satır, gerekirse küçülür), durum satırı (kartın dibine sabit)
-            let UST = cy - RH / 2 + 18,
+            let UST = cy - RH / 2 + 26, // tablette başlık üst çerçeveye değiyordu
               ALT = cy + RH / 2 - 46,
               bt0 = sigdir(this.add.text(tx, UST + 6, m("feat." + k), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: acik ? "#f4dc90" : "#c9c2ae" }).setOrigin(0, 0), acik ? TW - 40 : TW),
               // açıklamalar her kartta aynı boyda (kart kart farklı küçülme ahengi bozuyordu)
@@ -26480,7 +26480,7 @@ class Os extends Phaser.Scene {
     V("menu_ac", { volume: 0.6 });
     let s = (this.dusKart = this.add.container(O / 2, -170)),
       BK = M("ui_bilgi_karti"),
-      W = BK ? 1080 : 960,
+      W = BK ? 1240 : 960,
       H = BK ? (W * 270) / 1200 : 240;
     if (BK) s.add(this.add.image(0, 0, "ui_bilgi_karti").setDisplaySize(W, H));
     else s.add(pe(this, 0, 0, W, H));
@@ -26504,14 +26504,13 @@ class Os extends Phaser.Scene {
       l = this.add.text(n, 0, G(m("hud.newEnemy")), { ...z(24, "#ff9a7a", "900"), letterSpacing: 3 }),
       d = this.add.text(n, 0, m(t.nameKey), ge(40)),
       h = this.add.text(n, 0, m(t.descKey), { ...z(27, "#ece2c8", "700"), wordWrap: { width: o, useAdvancedWrap: !0 }, lineSpacing: 2 });
-    d.setScale(Math.min(1, o / d.width));
-    // açıklama kartın iç yüksekliğine sığar
-    let iy = H * 0.7,
-      kalan = iy - l.height - d.height * d.scaleY - 10;
+    // başlık ve ad aynı satırda: üç satırlık açıklama da çerçevenin içinde kalır
+    d.setScale(Math.min(1, (o - l.width - 22) / d.width));
+    let bas = Math.max(l.height, d.height * d.scaleY),
+      kalan = H * 0.68 - bas - 4;
     if (h.height > kalan) h.setScale(Math.max(0.86, kalan / h.height));
-    let u = l.height + d.height * d.scaleY + h.height * h.scaleY + 10,
-      f = -u / 2;
-    (l.setY(f), d.setY(f + l.height + 2), h.setY(f + l.height + d.height * d.scaleY + 10));
+    let f = -(bas + h.height * h.scaleY + 4) / 2;
+    (l.setY(f + (bas - l.height) / 2), d.setPosition(n + l.width + 22, f + (bas - d.height * d.scaleY) / 2), h.setY(f + bas + 4));
     (s.add([l, d, h]),
       this.tweens.add({ targets: s, y: 300, duration: 350, ease: "Back.Out" }),
       this.tweens.add({ targets: s, y: -220, delay: 4200, duration: 350, onComplete: () => s.destroy() }));
@@ -27144,7 +27143,7 @@ class Os extends Phaser.Scene {
     // düzen: solda Thorgar, sağında başlık ve metin; altta üç eşit düğme ve açıklamaları; sağ üstte geri sayım halkası
     // kap içeriğe göre: üst bölge (portre + metin) ve alt bölge (düğmeler + açıklamaları); aralarında boşluk kalmaz
     let KW = 1320,
-      KH = 500;
+      KH = 540; // düğme altı açıklamaları alt çerçevenin üstünde kalır
     c.add(M("panel_kucuk") ? us(this, KW, KH) : this.add.rectangle(0, 0, KW, KH, 660528).setStrokeStyle(4, 14200904));
     let px = -KW / 2 + 180,
       py = -KH / 2 + 168;
@@ -27167,7 +27166,7 @@ class Os extends Phaser.Scene {
       };
     let yeter = (P().diamonds ?? 0) >= ELMAS.ikinciSans,
       izliyor = !1,
-      by = KH / 2 - 128,
+      by = KH / 2 - 158,
       BX = [-400, 0, 400],
       bR = F(
         this,

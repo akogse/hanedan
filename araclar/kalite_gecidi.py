@@ -94,6 +94,10 @@ def ic_alan(o):
     if k.startswith('dg_'):
         kap = {'dg_tehlike': 170}.get(k, 182)
         return (x + kap * sx, y + h * 0.10, x + w - kap * sx, y + h * 0.90)
+    if k == 'panel_kucuk':  # altın çerçeve kalınlığı: yazı alt/yan süse binmesin (kol3 bulguları 22 px payla kaçmıştı)
+        return (x + 34, y + 18, x + w - 34, y + h - 40)
+    if k == 'ui_bilgi_karti':
+        return (x + w * 0.02, y + h * 0.10, x + w * 0.98, y + h * 0.90)
     if k.startswith('panel_') or k == 'bilgi_balonu':
         return (x + 22, y + 18, x + w - 22, y + h - 18)
     if k in ('menu_ad_plakasi', 'agac_ad_plakasi', 'z_fiyat_plakasi', 'yuk_ipucu_panel'):
