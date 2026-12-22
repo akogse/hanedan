@@ -3438,6 +3438,20 @@ var zt = {
     ses_kahraman_thorgar_zafer_en: "ses/ses_kahraman_thorgar_zafer_en.mp3",
     kizilay_isabet: "ses/kizilay_isabet.mp3",
     tac_giyme_fanfar: "ses/tac_giyme_fanfar.mp3",
+    ahsap_kazik: "ses/ahsap_kazik.mp3",
+    demir_levha_tik: "ses/demir_levha_tik.mp3",
+    deri_hisirti: "ses/deri_hisirti.mp3",
+    elmas_cingirti: "ses/elmas_cingirti.mp3",
+    kadife_hisirti: "ses/kadife_hisirti.mp3",
+    parsomen_acilis: "ses/parsomen_acilis.mp3",
+    parsomen_kapanis: "ses/parsomen_kapanis.mp3",
+    plaka_yerlesme: "ses/plaka_yerlesme.mp3",
+    sancak_acilis: "ses/sancak_acilis.mp3",
+    sandik_kapak_kapanis: "ses/sandik_kapak_kapanis.mp3",
+    sandik_mentese_sikke: "ses/sandik_mentese_sikke.mp3",
+    sikke_dokum: "ses/sikke_dokum.mp3",
+    tas_adim: "ses/tas_adim.mp3",
+    tas_kaydirma: "ses/tas_kaydirma.mp3",
     balista: "ses/balista.mp3",
     combo_asiriyuk: "ses/combo_asiriyuk.mp3",
     combo_buhar: "ses/combo_buhar.mp3",
@@ -7705,6 +7719,8 @@ function js(e) {
   let t = [e, ...[2, 3, 4, 5].map((n) => (e.endsWith("_en") ? e.slice(0, -3) + "_" + n + "_en" : e + "_" + n))].filter((s) => s in tt && !!ke?.cache.audio.exists(s));
   return ((Qt[e] = t), t);
 }
+// N173 S4: pencere türü -> [açılış, kapanış] malzeme sesi (araclar/malzemeler.json "ses" alanıyla uyumlu)
+var MALZEME_PENCERE = { parsomen: ["parsomen_acilis", "parsomen_kapanis"], sandik: ["sandik_mentese_sikke", "sandik_kapak_kapanis"], deri: ["deri_hisirti", "deri_hisirti"], tas: ["tas_adim", "pencere_kapanis"], galeri: ["tas_kaydirma", "pencere_kapanis"], kadife: ["kadife_hisirti", "pencere_kapanis"] };
 // satın alma ve ödül toplama: uçuş sesi ve ardından sayaç tıkları (N109)
 function odulSesi(sc) {
   V("odul_ucus", { volume: 0.8 });
@@ -7724,7 +7740,7 @@ function V(e, t = {}) {
   let a = performance.now();
   let hz = ke.scene.isActive("Battle") ? ke.scene.getScene("Battle").speed || 1 : 1;
   if (a - (Ws[e] ?? -1e9) < (t.minGapMs ?? 45) * Math.max(1, hz)) return;
-  if ((Ct[e] ?? 0) >= (t.maxLive ?? 5)) return;
+  if ((Ct[e] ?? 0) >= (t.maxLive ?? 3)) return;
   Ws[e] = a;
   let i = t.anahtar && s.includes(t.anahtar) ? t.anahtar : s[Math.floor(Math.random() * s.length)],
     r = ke.sound.add(i);
@@ -15872,7 +15888,7 @@ class _s extends Phaser.Scene {
       def = he[h];
     if (zt[key] && !this.textures.exists(key)) return void sayfaIste(this, [key], () => this.katilimKontrol());
     ((P().katilan ??= []).push(h), j(), Ie("kahraman_katilim", "muhur", { volume: 0.9 }));
-    this.openModal(() => {
+    this._pen = "kadife"; this.openModal(() => {
       let PW = 1400,
         PH = 800,
         t = this.add.container(T / 2, w / 2 + 14),
@@ -15925,7 +15941,7 @@ class _s extends Phaser.Scene {
       i = e ?? s.filter(a).pop() ?? 1;
     if ((P().mektup ?? []).length) s = [...s, ...MEKTUP_BOLUM.map((_, q) => "m" + q)];
     let r = s.indexOf(i) < 0 ? 0 : s.indexOf(i);
-    ((this._ambTur = "toz"), this.openModal(() => {
+    ((this._ambTur = "toz"), (this._pen = "parsomen"), this.openModal(() => {
       let d = this.add.container(T / 2, w / 2),
         h = Math.min(w / 1080, T / 1920),
         u = this.add.image(0, 0, "vakayiname_cerceve").setScale(h);
@@ -16091,7 +16107,7 @@ class _s extends Phaser.Scene {
   tacAgaci() {
     if (!this.textures.exists("tac_agaci_arka")) return void sayfaIste(this, ["tac_agaci_arka"], () => this.tacAgaci());
     this.agirYeni = ["tac_agaci_arka"];
-    this.openModal(() => {
+    this._pen = "tas"; this.openModal(() => {
       let VW = this.cameras.main.worldView,
         CX = VW.centerX,
         e = this.add.container(0, 0),
@@ -16144,6 +16160,7 @@ class _s extends Phaser.Scene {
           if (v.width > VW.width * 0.095) v.setScale((VW.width * 0.095) / v.width);
           let vz = this.add.graphics();
           (vz.destroy(), M("agac_ad_plakasi") && (() => {
+            Ie("plaka_yerlesme", null, { volume: 0.6, minGapMs: 300, maxLive: 1 });
             // yaprak uçları sabit, yalnız orta uzar (yazıyı örtmesin)
             let r2 = (v.displayHeight + 24) / 116;
             y.add(this.add.nineslice(0, 96 + v.displayHeight / 2 + 4, "agac_ad_plakasi", void 0, (v.displayWidth + 8) / r2 + 176, 116, 92, 92, 0, 0).setScale(r2));
@@ -16903,6 +16920,7 @@ class _s extends Phaser.Scene {
     (this.time.addEvent({ delay: 9000, loop: !0, callback: s }), this.time.delayedCall(1500, s));
   }
   revealNewStage() {
+    Ie("ahsap_kazik", null, { volume: 0.7, minGapMs: 800, maxLive: 1 });
     let e = P(),
       t = ce.filter((d) => d.playable && At(d.id)).reduce((d, h) => Math.max(d, h.id), 1),
       s = e.mapSeen ?? 1,
@@ -17267,6 +17285,12 @@ class _s extends Phaser.Scene {
   plakaYenile() {
     let t = P(),
       d = [t.treasure ?? 0, t.diamonds ?? 0, bt()];
+    // N173 S4: altın artınca sikke dökülür, elmas artınca kristal çınlar (ilk çizimde ve azalışta ses yok)
+    if (this._plSon) {
+      if (d[0] > this._plSon[0]) Ie("sikke_dokum", null, { volume: 0.5, minGapMs: 400, maxLive: 1 });
+      if (d[1] > this._plSon[1]) Ie("elmas_cingirti", null, { volume: 0.5, minGapMs: 400, maxLive: 1 });
+    }
+    this._plSon = d.slice();
     (this.plakaYazi ?? []).forEach((x, i) => x?.scene && (x.setText(sayiYaz(d[i])), x._sig?.()));
   }
   // Haberci sandığı: ödüllü reklam karşılığı elmas (REKLAM ayarları); büyük sandık her 10.'da. Günlük sınır yalnız beklemesiz açanda (sandikDoldu).
@@ -17587,9 +17611,18 @@ class _s extends Phaser.Scene {
   openModal(e) {
     if (!this.arkaHazirsa(() => this.openModal(e))) return;
     // N164: aynı türden ambiyans pencere değişiminde (mağaza sekmesi) kesilip yeniden başlamaz
+    // N173 S4: pencerenin malzemesine uygun açılış sesi (parşömen, sandık, deri, taş, kadife); mağaza sekme değişiminde tekrarlanmaz
+    let pm = MALZEME_PENCERE[this._pen],
+      onceki = this._penK,
+      acik = !!this.modal?.length;
+    this._pen = null;
     this._ambKal = this._ambTur;
+    this._icKapat = !0;
     this.closeModal();
+    this._icKapat = !1;
     this._ambKal = null;
+    this._penK = pm ?? null;
+    if (pm && (!acik || pm !== onceki)) Ie(pm[0], "menu_ac", { volume: 0.7, minGapMs: 200, maxLive: 2 });
     let t = Tt(this, 0.55, () => this.closeModal());
     ((this.modal = [t, ...e()]), this.modal.forEach((s, a) => s.setDepth?.(100 + a)));
     this.pencereAc();
@@ -17665,7 +17698,11 @@ class _s extends Phaser.Scene {
     for (let o of par) o._sk = sk * k;
   }
   closeModal() {
-    this.modal && V("pencere_kapanis", { volume: 0.7 });
+    if (this.modal && !this._icKapat) {
+      let pk = this._penK;
+      pk ? Ie(pk[1], "pencere_kapanis", { volume: 0.7, minGapMs: 200, maxLive: 2 }) : V("pencere_kapanis", { volume: 0.7 });
+    }
+    this._penK = null;
     if (!this._ambKal || this._amb?.ambTur !== this._ambKal) ambiyansBirak(this);
     let solan = (this.modal ?? []).filter((o) => o?.active);
     solarakSil(this, this.modal);
@@ -17700,7 +17737,7 @@ class _s extends Phaser.Scene {
       let kk = sec.map((h) => (DONUS.includes(h) ? "harita_stage" + h + "_donus_kucuk" : "harita_stage" + h + "_" + HAVA[h] + "_kucuk")).filter((k) => zt[k] && !this.textures.exists(k));
       if (kk.length) return void sayfaIste(this, kk, () => this.secimPanel(e));
     }
-    this.openModal(() => {
+    this._pen = "kadife"; this.openModal(() => {
       let PW = 1500,
         PH = 920,
         t = this.add.container(T / 2, w / 2 + 30);
@@ -17751,6 +17788,7 @@ class _s extends Phaser.Scene {
       let hk = haritaKucuk(e);
       if (zt[hk] && !this.textures.exists(hk)) return void sayfaIste(this, [hk], () => this.stagePanel(e));
     }
+    this._pen = "parsomen";
     this.openModal(() => {
       // Brifing penceresi (görsel paketi 6): kadife zemin, altın çerçeveli harita, mühürlü parşömen,
       // defneli madalyonlar, kahraman yuvaları ve kılıçlı savaş düğmesi. Yazılar kodla basılır.
@@ -18474,7 +18512,7 @@ class _s extends Phaser.Scene {
     let TAM = vt.map((h) => "kh_tam_" + h).filter((k) => zt[k]);
     if (TAM.some((k) => !this.textures.exists(k))) return void (this.toast(m("common.loading")), sayfaIste(this, TAM, () => this.heroPanel()));
     this.agirYeni = TAM;
-    ((this._ambTur = "toz"), this.openModal(() => {
+    ((this._ambTur = "toz"), (this._pen = "galeri"), this.openModal(() => {
       let e = this.add.container(T / 2, w / 2 + 10),
         PW = 1720,
         PH = 900;
@@ -18557,7 +18595,7 @@ class _s extends Phaser.Scene {
             // büyü simgeleri Geliştir ekranında; kartta uzmanlık yazısına yer kalsın
             let secZ = this.add.zone(0, -44, KW, KH - 152).setInteractive({ useHandCursor: !0 });
             let kil = !kahramanAcik(s);
-            (secZ.on("pointerup", () => (kil ? (V("ui_tik"), this.toast(m("kat.kilit", { n: kahramanKatilim(s) }))) : P().hero !== s && (V("ui_tik"), (P().hero = s), j(), t()))), k.addAt(secZ, 0));
+            (secZ.on("pointerup", () => (kil ? (V("ui_tik"), this.toast(m("kat.kilit", { n: kahramanKatilim(s) }))) : P().hero !== s && (Ie("tas_adim", "ui_tik", { volume: 0.8, minGapMs: 120, maxLive: 2 }), (P().hero = s), j(), t()))), k.addAt(secZ, 0));
             // yıldızlar: kartın üst kemerinde, ad şeridinin üstünde
             {
               let y = heroYildiz(s);
@@ -18633,7 +18671,7 @@ class _s extends Phaser.Scene {
   }
   // Kahraman geliştirme: yıldız (elmas), yetenek ağacı (seviye puanı), rün yuvaları, eğitim (hazine)
   heroDetay(h) {
-    ((this._ambTur = "toz"), this.openModal(() => {
+    ((this._ambTur = "toz"), (this._pen = "tas"), this.openModal(() => {
       let PW = 1720,
         PH = 870, // 39px yazılar için satır aralıkları açıldı
         e = this.add.container(T / 2, w / 2 + 10),
@@ -19128,7 +19166,7 @@ class _s extends Phaser.Scene {
     let AG = ["hazinedar_portre", "baslangic_paketi_afisi"].filter((k) => zt[k]);
     if (AG.some((k) => !this.textures.exists(k))) return void (this.toast(m("common.loading")), sayfaIste(this, AG, () => this.magaza(sekme)));
     this.agirYeni = AG;
-    ((this._ambTur = "toz"), this.openModal(() => {
+    ((this._ambTur = "toz"), (this._pen = "sandik"), this.openModal(() => {
       let PW = 1760,
         PH = 840,
         e = this.add.container(T / 2, w / 2 + 6),
@@ -19770,7 +19808,7 @@ class _s extends Phaser.Scene {
   }
   settings() {
     // N171/A3: pencere iki sütun; ekrana sığar (ölçek 1), yazı küçülmez
-    ((this._ambTur = "mum"), this.openModal(() => {
+    ((this._ambTur = "mum"), (this._pen = "deri"), this.openModal(() => {
       let PW = 1400,
         PH = 780,
         e = this.add.container(T / 2, w / 2);
@@ -26992,6 +27030,7 @@ class Os extends Phaser.Scene {
   }
   towerInfo(e) {
     this.closeInfo();
+    Ie("demir_levha_tik", "ui_tik", { volume: 0.6, minGapMs: 150, maxLive: 2 });
     this.wavePreview?.setVisible(!1);
     (this.b.showRange(e.x, e.y, e.range), (this.bilgiMenzili = this.b.rangeCircle));
     // iki sütunlu kart: solda kule, ustalık ve rünler; sağda her özellik bir satır (etiket solda, değer sağda)
@@ -27651,6 +27690,7 @@ class Os extends Phaser.Scene {
   openPause() {
     if (this.modalOpen || this.b.ended) return;
     this._ambTur = "mum";
+    Ie("deri_hisirti", "menu_ac", { volume: 0.7, minGapMs: 300, maxLive: 1 });
     (this.b.closeMenu(),
       this.modal((e) => {
         this.duraklatKapat = () => ((this.duraklatKapat = null), e());
@@ -27842,6 +27882,7 @@ class Os extends Phaser.Scene {
   async endSequence(e) {
     // savaş müziği susar; zafer/yenilgi ezgisinden sonra harita müziği usulca gelir
     (Xs(1600), this.time.delayedCall(6500, () => It(e.stageId === 32 && e.victory ? "muzik_final" : "muzik_harita")));
+    if (e.victory) this.time.delayedCall(400, () => Ie("sancak_acilis", null, { volume: 0.6, minGapMs: 1500, maxLive: 1 }));
     if (e.victory) this.time.delayedCall(2200, () => Ie("ses_kahraman_" + (this.b.heroId ?? P().hero) + "_zafer" + (Jt === "en" ? "_en" : ""), null, { volume: 1, maxLive: 1, detune: 0 }));
     if (this.b.stage.sonsuz) return this.sonsuzSon(e);
     (this.endTut(), this.closeInfo());
