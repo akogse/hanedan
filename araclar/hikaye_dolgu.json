@@ -389,5 +389,39 @@
    "fark": "İlk ziyaret: mor alacakaranlık, boş taht, kapıyı tutan iki dev kemik dev. Dönüş: fırtına, tahtta Kemik Kral ve Dev Ata, yıkılmış kapı devleri; YENİ KOL (G8e) sol üst kemik ormanından inen ikinci ölü hattı, platonun tepesinde ana yola katılır.",
    "kale_gorunumu": "Yerin kalesi (G10): Kemik Taht'a bakan karakol kalesi (hanedanın o yeri kendi üslubuyla tahkimi). İlk ziyaret gece sprite'ı, dönüş fırtına sprite'ı; mühür tutan kale, ikinci kale yok."
   }
+ },
+ "26": {
+  "ad_tr": "Demirciler Kasabası",
+  "ad_en": "Smiths Town",
+  "durum": "TASLAK (inceleyen onaylar)",
+  "g9": {
+   "durum_g9": "taslak: inceleyen onaylar",
+   "harita": 13,
+   "not_": "Kroki kolu taslağı (N184): araclar/harita_tasarim/s13.json ile birlikte; tr/en/nesneler alanları bu kolda yazılmadı (metin kolu).",
+   "odak_sahne": "Demirciler Kasabası ocak meydanı (üst sağ): gürleyen turuncu ocak, kasabanın örsü, etrafında kırağılı ahşap evler, ışıklı pencereler, mavi-altın sancaklar.",
+   "ikincil": [
+    "sol üst kuzey geçitten yeni karlı patikadan inen ikinci buz trolü hattı, başında dev buz reisi, çiğnenmiş iz (yeni yol kolu)",
+    "solda kırağılı demirci evleri, tüten bacalar, buz tutmuş su teknesi",
+    "uzakta kuzey sırtta kenarda soluk taçlı bir siluet, hafif mor parıltı (izleyen Kemik Kral)"
+   ],
+   "ilk_ziyaret": {
+    "yer_tr": "Koç ve Kalkan",
+    "yer_en": "Ram and Shield",
+    "bolum": "25",
+    "hava": "akşam, ocak ateşi",
+    "an": "Thorgar ocağı vadiye kurdu: kalkanlar dövülüyor, koçbaşı hazır, hayaletler vadinin ucunda toplanıyor.",
+    "olay": "Kalkanlar tamamlanır; Thorgar tacın demirinin ataları tarafından dövüldüğünü açıklar."
+   },
+   "donus": {
+    "yer_tr": "Demirciler Kasabası",
+    "yer_en": "Smiths Town",
+    "bolum": "27, 28",
+    "hava": "kırağılı gece",
+    "an": "Ocak kasabaya dönüşmüş; buz trolleri kuzeyden iniyor, Kemik Kral uzaktan izliyor.",
+    "olay": "Ocak ve mabet aynı anda kuşatılır (buz reisi); Kemik Kral'ın kendisi görünür ve tahtına çekilir."
+   },
+   "fark": "İlk ziyaret: akşam, açık hava ocağı, kalkan istifi ve koçbaşı, hayaletler. Dönüş: kırağılı gece, kasabaya dönmüş ocak, buz trolleri; YENİ KOL (G8e) sol üst kuzey geçitten inen ikinci buz trolü hattı, tepenin üstünde ana yola katılır.",
+   "kale_gorunumu": "Yerin kalesi (G10): vadi ocağının karakol kalesi (Thorgar'ın kalkanları sur boyunca). İlk ziyaret gündüz sprite'ı, dönüş gece sprite'ı; ikinci kale yok."
+  }
  }
 }
