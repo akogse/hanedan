@@ -52,7 +52,7 @@ SAVAS = [
     ('kule_menu', 16, 'b.gold=9999; b.build(0,"archer"); setTimeout(()=>b.openTowerMenu(0),7000)', 10000), ('kur_menu', 16, 'b.gold=9999; b.openBuildMenu(0)', 1500), ('kur_secili', 16, 'b.gold=9999; b.openBuildMenu(0,"archer")', 1500),
 ]
 
-GIRIS = [('giris_kimlik', 'stepIdentity()'), ('giris_isim', 'stepName()'), ('giris_kahraman', 'stepHero()')]
+GIRIS = [('acilis', None), ('giris_kimlik', 'stepIdentity()'), ('giris_isim', 'stepName()'), ('giris_kahraman', 'stepHero()')]
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ek_denetim as E
@@ -460,6 +460,12 @@ def main():
                 # N174: giriş akışı (kimlik / isim / kahraman): Intro sahnesi doğrudan sürülür (taze kayıt gerekmez)
                 for ad, adim in GIRIS:
                     if SEC and ad not in SEC: continue
+                    if adim is None:  # N186/F49: açılış (Opening) ekranı
+                        try:
+                            pg.evaluate("()=>{const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Opening',{fade:false})}")
+                            pg.wait_for_timeout(6000); cek(ad, 1500)
+                        except Exception as e: print(dil, boy, ad, 'ACILMADI', str(e)[:120], flush=True); sonuc[ad] = {'acilmadi': str(e)[:200]}
+                        continue
                     try:
                         pg.evaluate("()=>{const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Intro',{fade:false})}")
                         pg.wait_for_function("(()=>{const s=window.__game.scene.getScene('Intro'); return !!(s&&s.sys.isActive()&&s.layer&&s.layer.list.length>2)})()", timeout=60000); pg.wait_for_function("(()=>{const s=window.__game.scene.getScene('Intro'); return !s.load.isLoading() && ['kimlik_kart_cercevesi','kimlik_commander','kimlik_exiledHeir','kimlik_youngRuler','kimlik_metin_plakasi'].every(k=>s.textures.exists(k))})()", timeout=60000); pg.wait_for_timeout(2500)

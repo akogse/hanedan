@@ -8135,7 +8135,7 @@ class Ze extends Phaser.Scene {
         yz = this.add.text(0, -4, etk, z(30, "#fff1c8", "900")).setOrigin(0.5).setShadow(0, 2, "#000", 6, !1, !0);
       if (this.textures.exists("ana_kurdele")) {
         let kr = this.add.image(0, 0, "ana_kurdele");
-        (kr.setScale(560 / kr.width), k.add(kr), sigdir(yz, 560 * 0.66));
+        (kr.setScale(Math.max(560, yz.width / 0.62) / kr.width), k.add(kr), k.setX(Math.min(k.x, T - 24 - kr.displayWidth / 2))); // F49/ANAYASA 4: uzun metinde kurdele büyür, yazı küçülmez
       } else {
         let g = this.add.graphics();
         (g.fillStyle(1509722, 0.92), g.fillRoundedRect(-270, -36, 540, 72, 14), g.lineStyle(3, 13145658, 1), g.strokeRoundedRect(-270, -36, 540, 72, 14), k.add(g), sigdir(yz, 500));
@@ -8144,18 +8144,20 @@ class Ze extends Phaser.Scene {
     }
     // küçük düğmeler: dil ve bilgi (sağ alt)
     let kucuk = (x, ik, yazi, cb, kod) => {
-      let c = this.add.container(x, w - 152).setDepth(6),
+      let c = this.add.container(x, w - 196).setDepth(6), // F49: madalyon 116 -> 150, simge 70 -> 92, etiket plakalı
         g = this.add.graphics();
-      if (this.textures.exists("dugme_yuvarlak")) (g.destroy(), c.add(this.add.image(0, 0, "dugme_yuvarlak").setDisplaySize(116, 118)));
-      else (g.fillStyle(0, 0.5), g.fillCircle(0, 4, 54), g.fillStyle(1513518, 1), g.fillCircle(0, 0, 52), g.lineStyle(3, 13145658, 1), g.strokeCircle(0, 0, 52), c.add(g));
-      if (this.textures.exists(ik)) c.add(wt(C(this, 0, 0, ik, 1), 70));
+      if (this.textures.exists("dugme_yuvarlak")) (g.destroy(), c.add(this.add.image(0, 0, "dugme_yuvarlak").setDisplaySize(150, 153)));
+      else (g.fillStyle(0, 0.5), g.fillCircle(0, 4, 70), g.fillStyle(1513518, 1), g.fillCircle(0, 0, 68), g.lineStyle(3, 13145658, 1), g.strokeCircle(0, 0, 68), c.add(g));
+      if (this.textures.exists(ik)) c.add(wt(C(this, 0, 0, ik, 1), 92));
       else c.add(this.add.text(0, 0, kod ?? yazi.slice(0, 2).toUpperCase(), z(30, "#f4dc90", "900")).setOrigin(0.5));
-      c.add(this.add.text(0, 76, yazi, z(28, "#e9e1cc", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 5, !1, !0));
-      (c.setSize(130, 150).setInteractive({ useHandCursor: !0 }), c.on("pointerup", () => !this.leaving && (V("ui_tik"), cb())));
+      let et = this.add.text(0, 112, yazi, z(28, "#e9e1cc", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 5, !1, !0);
+      if (M("z_fiyat_plakasi")) c.add(this.add.nineslice(0, et.y, "z_fiyat_plakasi", void 0, (et.width + 70) / 0.6, 72 / 0.6, 40, 40, 28, 28).setScale(0.6));
+      c.add(et);
+      (c.setSize(190, 230).setInteractive({ useHandCursor: !0 }), c.on("pointerup", () => !this.leaving && (V("ui_tik"), cb())));
       return gir(c);
     };
-    kucuk(T - Be - 90, "ikon_bilgi", m("opening.bilgi"), () => (ARKA.hazir ? this.anaBilgiPenceresi() : arkaBekle(() => this.sys.isActive() && this.anaBilgiPenceresi())));
-    kucuk(T - Be - 230, "ikon_dil", (Ue() === "tr" ? "English" : "Türkçe"), () => {
+    kucuk(T - Be - 130, "ikon_bilgi", m("opening.bilgi"), () => (ARKA.hazir ? this.anaBilgiPenceresi() : arkaBekle(() => this.sys.isActive() && this.anaBilgiPenceresi())));
+    kucuk(T - Be - 340, "ikon_dil", (Ue() === "tr" ? "English" : "Türkçe"), () => {
       let yeni = Ue() === "tr" ? "en" : "tr";
       (it(yeni), (P().lang = yeni), j(), this.scene.restart({ bekle: !0 }));
     }, Ue() === "tr" ? "EN" : "TR");

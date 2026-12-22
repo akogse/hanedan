@@ -39,5 +39,7 @@
   "bilgi_balonu": [[0.05, 0.1, 0.95, 0.9]],
   "kimlik_kart_cercevesi": [[0.18, 0.715, 0.82, 0.80]],
   "kimlik_metin_plakasi": [[0.04, 0.08, 0.96, 0.96]],
-  "oneri_kurdele": [[0.0, 0.0, 1.0, 1.0]]
+  "oneri_kurdele": [[0.0, 0.0, 1.0, 1.0]],
+ "menu_ad_plakasi": [[0.06, 0.30, 0.90, 0.93]],
+ "ana_kurdele": [[0.12, 0.10, 0.88, 0.90]]
 }
