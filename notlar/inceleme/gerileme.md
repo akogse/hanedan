@@ -77,6 +77,7 @@ Statik kontrollerin çoğu düzeltmenin kod imzasını arar: düzeltme kaybolurs
 | `boyut_takvim_perde` | N90: Giriş Ödülü rehberin hemen ardından açılıyordu | kaynak/dosya üzerinde statik |
 | `lisans_font` | T29: Crimson Text OFL bildirimi dağıtımda yoktu | kaynak/dosya üzerinde statik |
 | `lisans_phaser` | T29: Phaser MIT bildirimi dağıtımda yoktu | kaynak/dosya üzerinde statik |
+| `lisans_basis` | T29/A5: Basis Universal (Apache-2.0) atfı dağıtımda yoktu | kaynak/dosya üzerinde statik |
 | `lisans_dagitimda` | Lisans bildirimi index.html'e girmemiş | kaynak/dosya üzerinde statik |
 | `ios_hedef` | N65: iOS derleme hedefi | kaynak/dosya üzerinde statik |
 | `ios_sifreleme` | N65-3: şifreleme beyanı | kaynak/dosya üzerinde statik |

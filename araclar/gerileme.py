@@ -182,6 +182,7 @@ var('boyut_takvim_perde', 'N90: Giriş Ödülü rehberin hemen ardından açıl�
 # ---------------------------------------------------------------- hukuk / mağaza / derleme
 var('lisans_font', 'T29: Crimson Text OFL bildirimi dağıtımda yoktu', r'SIL Open Font License', r'Crimson Text Project Authors', dosya='kaynak/sablon.html')
 var('lisans_phaser', 'T29: Phaser MIT bildirimi dağıtımda yoktu', r'MIT License \(MIT\)', r'Phaser Studio', dosya='kaynak/sablon.html')
+var('lisans_basis', 'T29/A5: Basis Universal (Apache-2.0) atfı dağıtımda yoktu', r'Basis Universal transcoder', r'Binomial LLC', r'Apache License, Version 2\.0', dosya='kaynak/sablon.html')
 var('lisans_dagitimda', 'Lisans bildirimi index.html\'e girmemiş', r'SIL Open Font License', r'Phaser Studio', dosya='index.html')
 var('ios_hedef', 'N65: iOS derleme hedefi', r"platform :ios, '15\.0'", dosya='codemagic.yaml')
 var('ios_sifreleme', 'N65-3: şifreleme beyanı', r'ITSAppUsesNonExemptEncryption bool false', dosya='codemagic.yaml')

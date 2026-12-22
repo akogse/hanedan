@@ -9,7 +9,7 @@
 |---|---|---|---|---|
 | Crimson Text (yazı tipi) | `index.html` gömülü (base64 woff), `kaynak/sablon.html` | SIL OFL 1.1 | VAR (`sablon.html` başı) | K |
 | Phaser 3.90.0 (oyun motoru) | `index.html` içine gömülü | MIT | VAR (aynı blok) | K |
-| Basis Universal çözücü (KTX2) | `assets/basis/basis_transcoder.js/.wasm`, `isci.js` | Apache-2.0 (BinomialLLC/basis_universal) | **YOK** | **E** |
+| Basis Universal çözücü (KTX2) | `assets/basis/basis_transcoder.js/.wasm`, `isci.js` | Apache-2.0 (BinomialLLC/basis_universal) | VAR (22 Ara eklendi) | K |
 | Capacitor (core, android, ios, app, preferences) | `package.json` ^7 | MIT | uygulama içinde listelenmedi | CI (paket lisansı doğrula) |
 | @capacitor-community/admob 7.2.0 | `package.json` | MIT (paket) | — | CI |
 | @capacitor-community/in-app-review 7.1.0 | `package.json` | MIT (paket) | — | CI |
@@ -67,7 +67,7 @@
 - Yer: önce web sayfası (`lisanslar.html`, site deposu) ve Ayarlar'dan bağlantı; uygulama içi listeyi eklemek zorunlu DEĞİL (MIT/OFL/Apache dağıtılan kopyada metin bulunmasını ister; `index.html` ve bu sayfa bunu sağlar).
 
 ## 6. Bu belgenin bulduğu eksikler / kararlar
-1. **E — Basis Universal (Apache-2.0) bildirimi dağıtımda yok:** `kaynak/sablon.html` bildirim bloğuna eklenmeli (çalışana iş; bu görevde oyun kaynağına dokunulmadı). Karar (çalışan): bildirim yalnız `sablon.html`/web sayfasında; wasm ikilisine ayrı dosya eklenmez.
+1. **K — Basis Universal (Apache-2.0) bildirimi eklendi** (22 Ara): `kaynak/sablon.html` bildirim bloğu madde 3, derlemeyle `index.html`'e girer; gerileme `lisans_basis`. Tam Apache metni yerine atıf + lisans bağlantısı + garanti reddi yazıldı (hukuk danışmanı yeterliliğe baksın). Karar (çalışan): bildirim yalnız `sablon.html`/web sayfasında; wasm ikilisine ayrı dosya eklenmez.
 2. **CI — Eklenti paket lisansları** derleme makinesinde `npm ls`/`license-checker` ile doğrulanmalı (burada `node_modules` yok).
 3. **Kullanıcı — OpenAI ve ElevenLabs koşullarının güncel metni** okunup "ticari kullanım doğrulandı" notu düşülmeli (§3-4).
 4. **CI — AdMob hesabı** program politikaları ve ödüllü reklam koşulları (gerçek birim kimliği alınırken).
