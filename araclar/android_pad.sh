@@ -19,7 +19,7 @@ assetPack {
     }
 }
 EOG
-grep -q "include ':ktx_paket'" $A/settings.gradle || echo "include ':ktx_paket'" >> $A/settings.gradle
+grep -q "include ':ktx_paket'" $A/settings.gradle || printf "\ninclude ':ktx_paket'\n" >> $A/settings.gradle
 grep -q '^android {' $A/app/build.gradle
 sed -i '0,/^android {/s//android {\n    assetPacks = [":ktx_paket"]/' $A/app/build.gradle
 grep -q 'assetPacks = \[":ktx_paket"\]' $A/app/build.gradle
