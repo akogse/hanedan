@@ -1,0 +1,239 @@
+{
+ "g8": {
+  "tur": "donus",
+  "kol": 2,
+  "uzun_w": 1.57,
+  "kavis": 123,
+  "giris": [
+   [
+    8.0,
+    5.3
+   ],
+   [
+    12.4,
+    4.6
+   ]
+  ],
+  "kesisme": 0,
+  "dugum": 0,
+  "alan": 85,
+  "avlu": 4.4,
+  "yuva": 0,
+  "yuva_sayi": 12,
+  "ihlal": {
+   "giris": 0,
+   "uzunluk": 0,
+   "kavis": 0,
+   "kesisme": 0,
+   "dugum": 0,
+   "alan": 0,
+   "avlu": 0,
+   "yuva": 0
+  },
+  "toplam": 0
+ },
+ "yuva_sayisi": 12,
+ "yuva_gereksiz": 0,
+ "yuva_cakisan": 0,
+ "okcu_pay_min": 10.3,
+ "okcu_pay_ort": 15.0,
+ "kollar": [
+  {
+   "kol": "ana",
+   "uzunluk": 3200,
+   "uzun_W": 1.67,
+   "ilk_menzile_birim": 716,
+   "sn_hizli135": 5.3,
+   "sn_yavas58": 12.3
+  },
+  {
+   "kol": "ust",
+   "uzunluk": 2751,
+   "uzun_W": 1.43,
+   "ilk_menzile_birim": 1119,
+   "sn_hizli135": 8.3,
+   "sn_yavas58": 19.3
+  }
+ ],
+ "yaklasma": {
+  "ana": {
+   "uc_ankraj_mesafe": 4.8,
+   "aci": 24.1,
+   "hedef": 23.3,
+   "sapma": 0.9
+  },
+  "ust": {
+   "uc_ankraj_mesafe": 5.2,
+   "aci": 24.1,
+   "hedef": 23.3,
+   "sapma": 0.9
+  }
+ },
+ "yapilabilirlik": {
+  "1_yol_bosluk (engel kenarina; >=70)": {
+   "ana": {
+    "gozcu_tepesi": 140
+   },
+   "ust": {
+    "gozcu_tepesi": 94
+   }
+  },
+  "1_ihlal": [],
+  "2_plaka_engel_cakisma": [],
+  "3_guvenli_alan": {
+   "4:3": {
+    "ihlal": [],
+    "giris": {
+     "ana": {
+      "ilk_gorunen": [
+       290,
+       900
+      ],
+      "gorunen_yol": 2622
+     },
+     "ust": {
+      "ilk_gorunen": [
+       293,
+       163
+      ],
+      "gorunen_yol": 2166
+     }
+    },
+    "gor_x": [
+     288,
+     2016
+    ]
+   },
+   "16:9": {
+    "ihlal": [],
+    "giris": {
+     "ana": {
+      "ilk_gorunen": [
+       2,
+       893
+      ],
+      "gorunen_yol": 2910
+     },
+     "ust": {
+      "ilk_gorunen": [
+       1,
+       199
+      ],
+      "gorunen_yol": 2460
+     }
+    },
+    "gor_x": [
+     0,
+     2304
+    ]
+   },
+   "19.5:9": {
+    "ihlal": [],
+    "giris": {
+     "ana": {
+      "ilk_gorunen": [
+       -241,
+       886
+      ],
+      "gorunen_yol": 3153
+     },
+     "ust": {
+      "ilk_gorunen": [
+       -241,
+       225
+      ],
+      "gorunen_yol": 2704
+     }
+    },
+    "gor_x": [
+     -246,
+     2550
+    ]
+   },
+   "21:9": {
+    "ihlal": [],
+    "giris": {
+     "ana": {
+      "ilk_gorunen": [
+       -288,
+       884
+      ],
+      "gorunen_yol": 3200
+     },
+     "ust": {
+      "ilk_gorunen": [
+       -288,
+       230
+      ],
+      "gorunen_yol": 2751
+     }
+    },
+    "gor_x": [
+     -288,
+     2592
+    ]
+   }
+  },
+  "4_isik": "metin: ust-sol yumusak isik (istemde, kale/kule sprite ile ayni)",
+  "5_olcek": "metin: istemde olcek cumlesi (goblin<insan<araba, kopru ~2 yol genisligi)",
+  "6_okunurluk": "metin: istemde >=3:1 sarti; resim gelince olculur (harita_denetim)",
+  "7_tint": "kale sprite: kale_buyuk_gece; harita tint yok (resim kendi mevsimini tasir)",
+  "8_ucan_odak_yol_mesafe": 127,
+  "8_ihlal": false
+ },
+ "g8e": {
+  "yeni_kol": [
+   "ust"
+  ],
+  "tam_disi_oran": {
+   "ana": 0.0,
+   "ust": 0.48
+  },
+  "uygun": true
+ },
+ "merkez_bant": {
+  "bant_x": [
+   0.0,
+   2304.0
+  ],
+  "tasma": [],
+  "giris": "yol x=0 bant kenarindan girer (kuyruk x<0 seritte cizilmez)"
+ },
+ "on_olum": {
+  "a_plaka_marj_px_min": 1.6,
+  "a_marj_tamam": false,
+  "a_40px_yukari_kayma_guvenli": false,
+  "b_kule_kutusu_odak_kesisen_plaka": [
+   11
+  ],
+  "b_kule_kutusu_yol_ortulen_plaka": [
+   1,
+   7,
+   10
+  ],
+  "c_kale_tint": "kale_hava=gece: istemde castle will be tinted by the game",
+  "i_g9b_cumle": "istem.md uretiminde FORBIDDEN bolumunde G9b cumlesi sabit (kontrol: zip_yap/uret sonrasi istem.md icinde aranir)",
+  "j_giris_kenar_px": {
+   "ana": 0.0,
+   "ust": 0.0
+  },
+  "j_giris_kenar_tamam": true,
+  "d_video_dongu": "video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()",
+  "f_ortak_arazi": "4/4 katman ortak; odak ayni: False",
+  "h_yer_adi": {
+   "oyun_donus_stage_N": [
+    "Gözcü Tepesi Harabesi",
+    "Watch Hill Ruins"
+   ],
+   "spec_yer_en": "Watch Hill Ruins",
+   "tutarli": true
+  }
+ },
+ "ihlal": [],
+ "sure_sn": {
+  "yol_arazi": 0.0,
+  "yuva_yerlestirme": 0.0,
+  "olcum": 0.72,
+  "aday_yuva": -1
+ }
+}

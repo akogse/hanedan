@@ -1,0 +1,6 @@
+# s3d (harita03_donus) DUZENLEME ISTEMI (gorsel is: kullanici ChatGPT'ye yaptirir)
+Neden: resimden olculen plaka-yol uzakliklari (G8c): 12 plakanin 9'u okcu kulesi menzilinde yolun %8'ini goremiyor (yuva ihlali 9; eski s3d dönüsü 1). Plaka 5 (resim 1073,501) yola 279 px, plaka 3 (1006,606) 178 px uzak; yol sol dongulerde, plakalarin cogu sag-orta. Kale ve yol cizimi iyi; yalniz plakalar yola yaklasmali.
+PROMPT (EN, tek, vurgulu):
+> Edit this exact painting without changing its style, lighting, castle, frozen waterfall, mountains or road layout: keep the road and the castle exactly where they are, and redraw the twelve round stone tower plates so that every plate sits close beside the road (its nearest edge within about 60 pixels of the road edge, at most 110 pixels from the road centre), spread along both loops of the road on the inner and outer sides, with no plate overlapping the road, no two plates touching, and the same plate drawing style as now; fill the old plate positions with natural snow and rocks.
+TR: yol ve kale ayni; 12 plaka yolun iki yanina (en fazla 110 px yol eksenine) tasinir; eski yerleri kar/kaya olur.
+Ek (opsiyonel, tum dönüs resimleri): ust plakalar (s1d resim 712,283; s2d 980,270; s10d 864,312 ve 640,279; s3d 856,308) oyun ust cubugunun altinda kalmiyor (ust_guvenli ihlali); plaka merkezi resimde en az y=330 (1024 olcek) olmali.

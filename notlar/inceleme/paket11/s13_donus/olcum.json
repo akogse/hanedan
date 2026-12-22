@@ -1,0 +1,244 @@
+{
+ "g8": {
+  "tur": "donus",
+  "kol": 2,
+  "uzun_w": 1.43,
+  "kavis": 142,
+  "giris": [
+   [
+    8.3,
+    4.9
+   ],
+   [
+    8.2,
+    4.0
+   ]
+  ],
+  "kesisme": 0,
+  "dugum": 0,
+  "alan": 86,
+  "avlu": 4.4,
+  "yuva": 0,
+  "yuva_sayi": 12,
+  "ihlal": {
+   "giris": 0,
+   "uzunluk": 0,
+   "kavis": 0,
+   "kesisme": 0,
+   "dugum": 0,
+   "alan": 0,
+   "avlu": 0,
+   "yuva": 0
+  },
+  "toplam": 0
+ },
+ "yuva_sayisi": 12,
+ "yuva_gereksiz": 0,
+ "yuva_cakisan": 0,
+ "okcu_pay_min": 9.9,
+ "okcu_pay_ort": 14.6,
+ "kollar": [
+  {
+   "kol": "ana",
+   "uzunluk": 2924,
+   "uzun_W": 1.52,
+   "ilk_menzile_birim": 740,
+   "sn_hizli135": 5.5,
+   "sn_yavas58": 12.8
+  },
+  {
+   "kol": "alt",
+   "uzunluk": 2414,
+   "uzun_W": 1.26,
+   "ilk_menzile_birim": 734,
+   "sn_hizli135": 5.4,
+   "sn_yavas58": 12.7
+  }
+ ],
+ "yaklasma": {
+  "ana": {
+   "uc_ankraj_mesafe": 0.6,
+   "aci": 20.6,
+   "hedef": 23.3,
+   "sapma": 2.6
+  },
+  "alt": {
+   "uc_ankraj_mesafe": 3.4,
+   "aci": 20.6,
+   "hedef": 23.3,
+   "sapma": 2.6
+  }
+ },
+ "yapilabilirlik": {
+  "1_yol_bosluk (engel kenarina; >=70)": {
+   "ana": {
+    "ocak_meydani": 105,
+    "demirci_evleri_sol": 368
+   },
+   "alt": {
+    "ocak_meydani": 414,
+    "demirci_evleri_sol": 165
+   }
+  },
+  "1_ihlal": [],
+  "2_plaka_engel_cakisma": [],
+  "3_guvenli_alan": {
+   "4:3": {
+    "ihlal": [],
+    "giris": {
+     "ana": {
+      "ilk_gorunen": [
+       290,
+       130
+      ],
+      "gorunen_yol": 2346
+     },
+     "alt": {
+      "ilk_gorunen": [
+       290,
+       930
+      ],
+      "gorunen_yol": 1836
+     }
+    },
+    "gor_x": [
+     288,
+     2016
+    ]
+   },
+   "16:9": {
+    "ihlal": [],
+    "giris": {
+     "ana": {
+      "ilk_gorunen": [
+       2,
+       130
+      ],
+      "gorunen_yol": 2634
+     },
+     "alt": {
+      "ilk_gorunen": [
+       2,
+       926
+      ],
+      "gorunen_yol": 2124
+     }
+    },
+    "gor_x": [
+     0,
+     2304
+    ]
+   },
+   "19.5:9": {
+    "ihlal": [],
+    "giris": {
+     "ana": {
+      "ilk_gorunen": [
+       -241,
+       130
+      ],
+      "gorunen_yol": 2877
+     },
+     "alt": {
+      "ilk_gorunen": [
+       -241,
+       923
+      ],
+      "gorunen_yol": 2367
+     }
+    },
+    "gor_x": [
+     -246,
+     2550
+    ]
+   },
+   "21:9": {
+    "ihlal": [],
+    "giris": {
+     "ana": {
+      "ilk_gorunen": [
+       -288,
+       130
+      ],
+      "gorunen_yol": 2924
+     },
+     "alt": {
+      "ilk_gorunen": [
+       -288,
+       923
+      ],
+      "gorunen_yol": 2414
+     }
+    },
+    "gor_x": [
+     -288,
+     2592
+    ]
+   }
+  },
+  "4_isik": "metin: ust-sol yumusak isik (istemde, kale/kule sprite ile ayni)",
+  "5_olcek": "metin: istemde olcek cumlesi (goblin<insan<araba, kopru ~2 yol genisligi)",
+  "6_okunurluk": "metin: istemde >=3:1 sarti; resim gelince olculur (harita_denetim)",
+  "7_tint": "kale sprite: kale_buyuk_gece; harita tint yok (resim kendi mevsimini tasir)",
+  "8_ucan_odak_yol_mesafe": 163,
+  "8_ihlal": false
+ },
+ "g8e": {
+  "yeni_kol": [
+   "alt"
+  ],
+  "tam_disi_oran": {
+   "ana": 0.0,
+   "alt": 0.62
+  },
+  "uygun": true
+ },
+ "merkez_bant": {
+  "bant_x": [
+   0.0,
+   2304.0
+  ],
+  "tasma": [],
+  "giris": "yol x=0 bant kenarindan girer (kuyruk x<0 seritte cizilmez)"
+ },
+ "on_olum": {
+  "a_plaka_marj_px_min": 1.6,
+  "a_marj_tamam": false,
+  "a_40px_yukari_kayma_guvenli": false,
+  "b_kule_kutusu_odak_kesisen_plaka": [
+   6,
+   10
+  ],
+  "b_kule_kutusu_yol_ortulen_plaka": [
+   2,
+   3,
+   7,
+   8,
+   11
+  ],
+  "c_kale_tint": "kale_hava=gece: istemde castle will be tinted by the game",
+  "i_g9b_cumle": "istem.md uretiminde FORBIDDEN bolumunde G9b cumlesi sabit (kontrol: zip_yap/uret sonrasi istem.md icinde aranir)",
+  "j_giris_kenar_px": {
+   "ana": 0.0,
+   "alt": 0.0
+  },
+  "j_giris_kenar_tamam": true,
+  "d_video_dongu": "video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()",
+  "f_ortak_arazi": "5/5 katman ortak; odak ayni: True",
+  "h_yer_adi": {
+   "oyun_donus_stage_N": [
+    "Demirciler Kasabası",
+    "Smiths’ Town"
+   ],
+   "spec_yer_en": "Smiths’ Town",
+   "tutarli": true
+  }
+ },
+ "ihlal": [],
+ "sure_sn": {
+  "yol_arazi": 0.0,
+  "yuva_yerlestirme": 0.0,
+  "olcum": 0.73,
+  "aday_yuva": -1
+ }
+}
