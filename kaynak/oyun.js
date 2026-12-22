@@ -18180,7 +18180,7 @@ class _s extends Phaser.Scene {
             } else if (!e.gunluk && bolumTehdit(e)?.hero === u)
               // bu bölüme önerilen kahraman: portrenin altında kısa altın etiket (ayrı bir satır düğmeye çarpıyordu)
             {
-              let ot = Kutu(this, g, py + 106, m("brf.oneri"), _ ? "oneriYesil" : "oneriAltin", { boy: 26, kontur: ["#05070d", 4], kok: [0.5, 0.5], harf: 1 });
+              let ot = Kutu(this, g, py + 98, m("brf.oneri"), _ ? "oneriYesil" : "oneriAltin", { boy: 26, kontur: ["#05070d", 4], kok: [0.5, 0.5], harf: 1 });
               if (M("z_fiyat_plakasi")) d.add(this.add.nineslice(g, ot.y, "z_fiyat_plakasi", void 0, (ot.width + 52) / 0.75, 90, 40, 40, 28, 28).setScale(0.75));
               d.add(ot);
             }
@@ -18194,7 +18194,7 @@ class _s extends Phaser.Scene {
           }));
         // seçili kahraman: adı ve komutan etkisi sütunda ortalı iki satır
         let hh = he[P().hero],
-          ay = KY + 214;
+          ay = KY + 184;
         d.add(Kutu(this, RC, ay, m(hh.nameKey), "baslikAltin", { kok: [0.5, 0], harf: 2, golge: [0, 2, "#000", 4, !1, !0], sigdir: RW }));
         // N71: tek satır rol; uzun açıklama dokununca açılan bilgi balonunda
         let rl = Kutu(this, RC, ay + 42, m(hh.passiveKey + "K"), "komutanEtki", { boy: 29, kok: [0.5, 0], sigdir: RW - 20 });
@@ -18222,7 +18222,7 @@ class _s extends Phaser.Scene {
       }
       // savaş düğmesi: kılıçlı kızıl plaka
       let BX = RC,
-        BY = PH / 2 - 96,
+        BY = PH / 2 - 114,
         sb;
       // takviyeler: düğmenin solunda üç madalyon + haberci (biri bedava). Seçilenler Savaşa Başla'da ödenir.
       let TY = PH / 2 - 128,
