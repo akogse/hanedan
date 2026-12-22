@@ -39,20 +39,22 @@ jobs:
           ls -l cikti; ls kare | wc -l
       - name: Varyantlar (kare dizisinden, 30 fps, 1536x1024)
         run: |
-          set -euo pipefail
+          set +e
           F="-framerate 30 -i kare/k_%04d.png -an -pix_fmt yuv420p -movflags +faststart"
           for crf in 24 26 28; do
-            ffmpeg -v error -y $F -c:v libx264 -preset slow -crf $crf -profile:v high -level 4.0 cikti/h264_crf$crf.mp4
+            ffmpeg -v error -y $F -c:v libx264 -preset slow -crf $crf -profile:v high -level 4.0 cikti/h264_crf$crf.mp4 2>>cikti/log.txt || echo "h264 crf$crf basarisiz" >> cikti/log.txt
           done
           for crf in 26 28 30; do
-            ffmpeg -v error -y $F -c:v libx265 -preset slow -crf $crf -tag:v hvc1 -x265-params log-level=error cikti/h265_crf$crf.mp4
+            ffmpeg -v error -y $F -c:v libx265 -preset slow -crf $crf -tag:v hvc1 cikti/h265_crf$crf.mp4 2>>cikti/log.txt || echo "h265 crf$crf basarisiz" >> cikti/log.txt
           done
           for crf in 34 40; do
-            ffmpeg -v error -y $F -c:v libsvtav1 -preset 6 -crf $crf cikti/av1_crf$crf.mp4 || echo "av1 crf$crf yok"
+            ffmpeg -v error -y $F -c:v libsvtav1 -preset 6 -crf $crf cikti/av1_crf$crf.mp4 2>>cikti/log.txt || echo "av1 crf$crf basarisiz" >> cikti/log.txt
           done
-          { echo "| dosya | MB |"; echo "|---|---|"; for f in cikti/*.mp4; do printf "| %s | %.2f |\n" "$(basename $f)" "$(echo "scale=2; $(stat -c%s $f)/1048576" | bc)"; done; } | tee cikti/boyut_tablosu.md
-          for f in cikti/h264_crf26.mp4 cikti/h265_crf28.mp4; do ffprobe -v error -show_entries stream=codec_name,profile,width,height,r_frame_rate,nb_frames,bit_rate -of csv=p=0 $f; done
+          for f in cikti/*.mp4; do ffprobe -v error -show_entries stream=codec_name,profile,width,height,r_frame_rate,nb_frames -of csv=p=0 $f | sed "s|^|$(basename $f): |" >> cikti/log.txt; done
+          python3 -c "import glob,os; print('| dosya | MB |\n|---|---|'); [print('| %s | %.2f |' % (os.path.basename(f), os.path.getsize(f)/1048576)) for f in sorted(glob.glob('cikti/*.mp4'))]" | tee cikti/boyut_tablosu.md
+          cat cikti/log.txt | tail -30
       - name: Çıktıyı geçmişsiz video-kodlandi dalına yaz
+        if: always()
         run: |
           set -euo pipefail
           cd cikti
