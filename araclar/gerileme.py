@@ -952,6 +952,11 @@ def b_zoom_uclari(pg, o):
         for r in Z.sinif_olc(pg.context.browser, adres, kayit, ad, (1, 14)):
             out += _zoom_bulgu(r, ad)
     return out
+def b_kapi_yol(pg, o):
+    """N179: 34 harita x iki kale görünümü: köprü ayağı yol çizgisine <=12 birim, kale yolun ucunu örter, yama yok, yürüme çizgisi kapıdan geçer"""
+    import n179_kale_yol as N
+    try: return N.bulgular(N.olc_hepsi(pg))
+    finally: N.hazirla(pg, 'normal')
 
 TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_acilis', 'Açılışta hata paneli / eksik doku', b_acilis),
@@ -971,6 +976,7 @@ TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_g1_ilk_savas_oncesi', 'G1: ilk savaştan önce <=1 ekran, ilk açılışta BAŞLA <=8 sn, ikinci açılışta video yok', b_g1_ilk_savas_oncesi),
     ('t_tarayici_hissi', 'N177: tarayıcı hissi (lastik kayma, uzun basış menüsü, mavi vurgu, çift dokunuş yakınlaşması, sağ tık) computed style', b_tarayici_hissi),
     ('t_zoom_uclari', 'N177: en uzakta harita dışı piksel 0 (ara zemin yoksa), en yakında ölçek <= doku 1:1', b_zoom_uclari),
+    ('t_kapi_yol', 'N179: kapı-yol mesafesi >12 birim, kale yolun ucundan önce durmuş ya da yama geri gelmiş (34 harita x 2 kale görünümü)', b_kapi_yol),
     ('t_anlasilirlik_savas', 'N153-a/c: yuva belirginliği, dalga düğmesi/sayaç durumu (ilk kez oynayan)', lambda pg, o: __import__('ilk_kez_oynayan').savas(pg)),
 ]
 
@@ -1518,6 +1524,22 @@ yok('ambiyans_webm', 'Ambiyans webm/VP9 geri gelirse iOS WebView oynatamaz (KARA
 @kontrol('ambiyans_dosyalari', 'Ambiyans mp4 dosyaları (H.264, amb_uret.yml) eksik/yeniden adlanmış: video 404 olur, ekran ambiyanssız kalır (karşı ölçü: dosya var, döngü ilk-son kare farkı kaynakla aynı)')
 def _():
     return [f'eksik: canli/{a}.mp4' for a in ('amb_altin_huzme', 'amb_kul', 'amb_mum_isigi', 'amb_toz') if not os.path.exists(yol('canli', a + '.mp4'))] + ([] if os.path.exists(yol('assets', 'ui', 'panel_golge.webp')) else ['eksik: assets/ui/panel_golge.webp'])
+
+# ---------------------------------------------------------------- N179: kale kapısı yolun bittiği yerde
+yok('kale_yolu_yamasi', 'N179: kale ile boyalı yol arasındaki boşluk doku yamasıyla (kaleYolu şeridi) kapatılıyordu; kale yolun ucuna oturmalı, yama geri gelmemeli', r'kaleYolu\(TB', r'kale_yolu_"', r'this\.kaleYolu')
+var('kale_ankraj_tablosu', 'N179: her tek tablo haritanın köprü ayağı yolun kendi üzerindeki `ankraj` noktasıdır (araclar/n179_ankraj.py); ankrajsız harita kaleyi yolun sonundan 70 birim önceye koyup kapı-yol boşluğu bırakır', r'ank = TB\?\.ankraj', r'let F = ank \? \{ x: ank\.x, y: ank\.y \}')
+@kontrol('kale_ankraj_her_haritada', 'N179: TABLO girişlerinden birinde `ankraj` yok (34 harita: 32 bölüm + Sonsuz + Kızıl Ay)')
+def _():
+    t = oku('kaynak/oyun.js'); a = t.index('var TABLO = {'); t = t[a:t.index('var TABLO_VIDEO')]
+    girisler = re.findall(r'\n  (harita_\w+): \{\n(.*?)\n  \},(?=\n)', t, re.S)
+    return [f'ankraj yok: {k}' for k, g in girisler if 'ankraj: b(' not in g] + ([] if len(girisler) == 34 else [f'harita sayısı {len(girisler)} != 34'])
+@kontrol('kale_kapi_yuvalar', 'N179: kale görselinin kapı eşiği ve köprü ayağı araclar/yuvalar.json kale_buyuk / kale_kizilay (tek kaynak); iki görünümde aynı olmalı')
+def _():
+    y = json.loads(oku('araclar/yuvalar.json')); out = []
+    for k in ('kale_buyuk', 'kale_kizilay'):
+        if k not in y or len(y[k][0]) != 4: out.append(f'yuvalar.json {k} yok/biçim bozuk')
+    if not out and max(abs(a - b) for a, b in zip(y['kale_buyuk'][0], y['kale_kizilay'][0])) > 0.02: out.append('iki kale görünümünün kapı/ayak noktası %2 den fazla ayrışmış')
+    return out
 
 def calistir(yalniz_statik=False, sec=None):
     bulgu = statik(sec)
