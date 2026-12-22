@@ -423,5 +423,39 @@
    "fark": "İlk ziyaret: akşam, açık hava ocağı, kalkan istifi ve koçbaşı, hayaletler. Dönüş: kırağılı gece, kasabaya dönmüş ocak, buz trolleri; YENİ KOL (G8e) sol üst kuzey geçitten inen ikinci buz trolü hattı, tepenin üstünde ana yola katılır.",
    "kale_gorunumu": "Yerin kalesi (G10): vadi ocağının karakol kalesi (Thorgar'ın kalkanları sur boyunca). İlk ziyaret gündüz sprite'ı, dönüş gece sprite'ı; ikinci kale yok."
   }
+ },
+ "10": {
+  "ad_tr": "Şimşek Sırtı",
+  "ad_en": "Lightning Ridge",
+  "durum": "TASLAK (inceleyen onaylar)",
+  "g9": {
+   "durum_g9": "taslak: inceleyen onaylar",
+   "harita": 5,
+   "not_": "Kroki kolu taslağı (N184): araclar/harita_tasarim/s5.json ile birlikte; tr/en/nesneler alanları bu kolda yazılmadı (metin kolu).",
+   "odak_sahne": "Yağmurda tepecikte yanan gözcü kulesi (sol alt): tepede alev, yanında haydut yüzbaşısının kızıl pençe sancağı ve zincirli dev Ulu Kurt, mor yıldırım ışığı.",
+   "ikincil": [
+    "sağ üstte dikili taşlara düşen mor yıldırım, yanık funda, buhar ve duman",
+    "sol üst karanlık sırttan çamurlu yeni patikadan inen haydut ve kurt hattı, çiğnenmiş iz (yeni yol kolu)",
+    "ilk akının geçtiği ezik funda, terk edilmiş haydut mızrakları, yırtık flama, yıldırımı yansıtan su birikintileri"
+   ],
+   "ilk_ziyaret": {
+    "yer_tr": "Fırtına Tepesi",
+    "yer_en": "Storm Hill",
+    "bolum": "9",
+    "hava": "alacakaranlık",
+    "an": "Gökyüzü kararıyor: kuzgun sürüsü gözcü kulesinin üstünde dönüyor, kartallar yuvalarında bekliyor.",
+    "olay": "Kuzgunların gözünde rün görülür; izleri bataklığa gider."
+   },
+   "donus": {
+    "yer_tr": "Şimşek Sırtı",
+    "yer_en": "Lightning Ridge",
+    "bolum": "11, 12",
+    "hava": "fırtına gecesi",
+    "an": "Gözcü kulesi yanıyor: Garrik'in haydutları kurtlarla iki yönden, yıldırım altında geliyor.",
+    "olay": "Tepe ve bataklık birlikte kuşatılır; Garrik'in yüzbaşısı yer alır ve Ulu Kurt'u zincirinden salar; kurt düşünce yüzbaşı Yağmacı Kampı'na kaçar."
+   },
+   "fark": "İlk ziyaret: alacakaranlık, sağlam gözcü kulesi, kuzgun sürüsü ve kartal yuvası. Dönüş: fırtına gecesi, yanan kule, kızıl pençe sancağı ve Ulu Kurt, dikili taşlara yıldırım; YENİ KOL (G8e) sol üst sırttan inen ikinci haydut-kurt hattı, tepenin üstünde ana yola katılır.",
+   "kale_gorunumu": "Yerin kalesi (G10): tepenin gözcü kalesi. İlk ziyaret gündüz sprite'ı, dönüş fırtına sprite'ı; ikinci kale yok (gözcü kulesi kaleden ayrı, alt solda)."
+  }
  }
 }
