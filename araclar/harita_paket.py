@@ -451,7 +451,7 @@ def zip_yap(ad, video_zip=False):
     ilk = None
     if tur == 'donus':   # N211: dönüş ZIP'i ilk ziyaret resmi (onaylı, gelen/haritaNN_tam.png) olmadan ÜRETİLMEZ
         for kd in (os.path.join(KOK, 'gelen'), os.path.join(KOK, 'notlar', 'inceleme', 'paket11', 'gelen')):
-            for nm in (f'harita{h:02d}_tam_genis_hizali.png', f'harita{h:02d}_tam_genis.png', f'harita{h:02d}_tam_v3.png', f'harita{h:02d}_tam.png'):   # N213: 21:9 genisletilmis ilk ziyaret resmi (hizali > ham genis > eski)
+            for nm in (f'harita{h:02d}_tam_genis_hizali.png', f'harita{h:02d}_tam_genis.png', f'harita{h:02d}_tam_v3.png', f'harita{h:02d}_tam_v2.png', f'harita{h:02d}_tam.png'):   # N213: 21:9 genisletilmis ilk ziyaret resmi (hizali > ham genis > eski)
                 if os.path.exists(os.path.join(kd, nm)): ilk = os.path.join(kd, nm); break
             if ilk: break
         if not ilk: print(f'UYARI: {ad} ZIP URETILMEDI: ilk ziyaret resmi gelen/harita{h:02d}_tam.png yok (onayli tam resim gelince tekrar calistir)'); return None
