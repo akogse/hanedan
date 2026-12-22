@@ -29,7 +29,7 @@ def oku(p): return open(os.path.join(KOK, p), encoding='utf-8').read()
 def tablolar():
     s = oku('kaynak/oyun.js'); a = s.index('var TABLO = {'); blk = s[a:a + 600000]
     vid = set(re.findall(r'^\s+(stage\d+_\w+|kizilay_\w+): \[', s[s.index('var TABLO_VIDEO = {'):s.index('var TABLO_VIDEO = {') + 6000], re.M))
-    ent = list(re.finditer(r'\n  (harita_\w+): \{\n    img: "(\w+)",\n    sw: (\d+),\n    sh: (\d+),\n    y0: (-?\d+),', blk))
+    ent = list(re.finditer(r'\n  (harita_\w+): \{\n    img: "(\w+)",(?:\n    (?://[^\n]*|plakaBoyali:[^\n]*|kaleTint:[^\n]*))*\n    sw: (\d+),\n    sh: (\d+),\n    y0: (-?\d+),', blk))
     pos = [m.start() for m in ent] + [len(blk)]; out = {}
     for i, m in enumerate(ent):
         seg = blk[m.start():pos[i + 1]]
