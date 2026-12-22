@@ -19,184 +19,196 @@
     -100
    ],
    [
-    158,
-    7
+    154,
+    -9
    ],
    [
-    167,
-    113
+    159,
+    83
    ],
    [
-    175,
-    220
+    163,
+    174
    ],
    [
-    191,
-    284
+    172,
+    218
    ],
    [
-    225,
-    341
+    193,
+    257
    ],
    [
-    276,
+    240,
+    320
+   ],
+   [
+    288,
     384
    ],
    [
-    338,
-    409
+    337,
+    426
    ],
    [
-    432,
-    431
+    400,
+    444
    ],
    [
-    526,
-    453
+    477,
+    448
    ],
    [
-    621,
-    475
+    554,
+    452
    ],
    [
-    700,
-    511
+    560,
+    452
    ],
    [
-    757,
-    577
+    566,
+    452
    ],
    [
-    783,
-    661
+    680,
+    448
    ],
    [
-    787,
-    706
+    731,
+    455
    ],
    [
-    805,
-    767
+    777,
+    478
    ],
    [
-    844,
-    816
+    814,
+    514
    ],
    [
-    898,
-    848
+    837,
+    559
    ],
    [
-    960,
-    855
+    853,
+    607
    ],
    [
-    1019,
-    838
+    878,
+    653
    ],
    [
-    1067,
-    798
+    917,
+    688
    ],
    [
-    1129,
-    719
+    965,
+    708
    ],
    [
-    1192,
-    640
+    1028,
+    721
    ],
    [
-    1255,
-    561
+    1084,
+    722
    ],
    [
-    1318,
-    482
+    1136,
+    703
    ],
    [
-    1351,
-    421
+    1177,
+    666
    ],
    [
-    1361,
-    352
+    1232,
+    595
+   ],
+   [
+    1286,
+    525
+   ],
+   [
+    1290,
+    520
+   ],
+   [
+    1293,
+    515
    ],
    [
     1358,
-    248
+    416
    ],
    [
-    1366,
-    197
+    1423,
+    317
    ],
    [
-    1390,
-    153
+    1465,
+    275
    ],
    [
-    1429,
-    120
+    1521,
+    252
    ],
    [
-    1476,
-    101
+    1582,
+    253
    ],
    [
-    1526,
-    100
-   ],
-   [
-    1578,
-    117
-   ],
-   [
-    1621,
-    150
-   ],
-   [
-    1652,
-    194
-   ],
-   [
-    1668,
-    246
-   ],
-   [
-    1667,
-    300
+    1600,
+    258
    ],
    [
     1645,
-    413
+    277
    ],
    [
-    1644,
-    463
+    1680,
+    312
    ],
    [
-    1660,
-    510
+    1700,
+    357
    ],
    [
-    1690,
-    549
+    1702,
+    407
    ],
    [
-    1731,
-    577
+    1697,
+    447
    ],
    [
-    1779,
-    589
+    1697,
+    485
    ],
    [
-    1829,
-    584
+    1710,
+    521
    ],
    [
-    1874,
-    564
+    1734,
+    551
+   ],
+   [
+    1766,
+    571
+   ],
+   [
+    1803,
+    581
+   ],
+   [
+    1841,
+    578
+   ],
+   [
+    1876,
+    563
    ],
    [
     1880,
@@ -334,55 +346,6 @@
    "engel": "plaka"
   },
   {
-   "ad": "nehir",
-   "tip": "cizgi",
-   "nokta": [
-    [
-     700,
-     -240
-    ],
-    [
-     740,
-     40
-    ],
-    [
-     830,
-     250
-    ],
-    [
-     1000,
-     420
-    ],
-    [
-     1250,
-     590
-    ],
-    [
-     1500,
-     700
-    ],
-    [
-     1800,
-     830
-    ],
-    [
-     2100,
-     950
-    ],
-    [
-     2420,
-     1100
-    ]
-   ],
-   "renk": [
-    90,
-    140,
-    200
-   ],
-   "engel": "gec",
-   "en": 70
-  },
-  {
    "ad": "maden_agzi_sol",
    "tip": "elips",
    "nokta": [
@@ -397,6 +360,47 @@
     60
    ],
    "engel": "kacin"
+  },
+  {
+   "ad": "nehir",
+   "tip": "cizgi",
+   "nokta": [
+    [
+     430,
+     -240
+    ],
+    [
+     470,
+     100
+    ],
+    [
+     520,
+     330
+    ],
+    [
+     560,
+     452
+    ],
+    [
+     610,
+     700
+    ],
+    [
+     680,
+     950
+    ],
+    [
+     780,
+     1300
+    ]
+   ],
+   "renk": [
+    90,
+    140,
+    200
+   ],
+   "engel": "gec",
+   "en": 64
   }
  ],
  "arazi_en": "a river valley with a stone bridge: a clear river cuts the whole picture DIAGONALLY, entering at the top edge left of centre and flowing down and to the right to leave at the lower right corner, with dark pine forest along the top and bottom edges. The road enters from the TOP edge near the upper left, runs down the WEST (lower-left) bank of the river close to the water, then at the middle of the picture crosses the river on the ONE flat stone bridge, climbs the EAST bank in a curve to the upper right and arrives at the bridgehead keep on the upper right: ONE continuous road, no junctions, no crossings except the bridge. On the east bank at the top centre, an old mine shaft with ore carts stands beside the first arches of a half-ruined stone aqueduct; a second mine shaft sits in the lower left corner and a third on the upper right bank. The open meadows on both banks are calm grass with a few rocks: that is where the tower plates go. Upper right: the bridgehead keep's low stone outer wall at the foot of a rise; the castle's courtyard is at its foot and the road arrives at it from the lower left.",
@@ -524,10 +528,10 @@
    }
   }
  },
- "yuva_deneme": 2000,
+ "yuva_deneme": 500,
  "kopru": {
-  "x": 1250,
-  "y": 590,
+  "x": 560,
+  "y": 452,
   "not": "nehir (gec) yalniz bu kopruden gecilir"
  },
  "kuyruk": [],
@@ -539,6 +543,6 @@
  "plaka_marj": 116,
  "plaka_marj_x": 116,
  "bant_zorunlu": true,
- "yuva_tohum_say": 10,
+ "yuva_tohum_say": 2,
  "yuva_cv_min": 0.05
 }
