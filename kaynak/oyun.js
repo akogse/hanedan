@@ -11570,6 +11570,20 @@ function videoAdres(u, sn = 2500) {
 // alfa: karışım şiddeti, olcek: >1 ise büyütülür (parçacık iriye çıkar, seyreğe düşer; kırpılır). Telefonda ölçüm: araclar/gerileme.py (ambiyans satırı).
 // N182: sancak düğümünde madalyon yuvasının (rakam diski) çapı, düğüm birimi
 var SANCAK_YUVA = 46;
+// N182 (paket 11b): 9 dilimli malzeme çerçevesi (kaynak 384x384, köşe 96, pencere kenarı 48 px). (x,y,w,h) = ÇERÇEVENİN İÇ PENCERESİ; çerçeve pencereyi %10 örter. k: çerçeve ölçeği.
+function Cerceve9(sc, x, y, w, h, key, k = 0.5) {
+  let g = 48 * k * 0.9;
+  return sc.add.nineslice(x, y, key, void 0, (w + 2 * g) / k, (h + 2 * g) / k, 96, 96, 96, 96).setScale(k);
+}
+// MUL rödaj: resmin kenarını çerçeve içine gömer (beyaz = resim olduğu gibi, siyah = kenar). rodaj_dikdortgen 9 dilimli (kenar 96, kaynak 384)
+function Rodaj(sc, x, y, w, h, key, k = 0.5) {
+  return sc.add.nineslice(x, y, key, void 0, w / k, h / k, 96, 96, 96, 96).setScale(k).setBlendMode(Phaser.BlendModes.MULTIPLY);
+}
+// N182 (paket 11b): HUD kaynak plakası. Yeni plaka 1200x400 (sol yuvarlak ikon yuvası x .233, geniş rakam yuvası x .362-.835 y .355-.70; araclar/yuvalar.json plaka_kaynak_buyuk);
+// ikon (0,24) ve rakam (0,6) ofsetleri eski plakayla aynı kaldı. Yoksa eski hud_kaynak_plakasi (1024x290).
+function KPL() {
+  return M("plaka_kaynak_buyuk") ? { k: "plaka_kaynak_buyuk", yuva: [0.362, 0.355, 0.835, 0.7], oran: 400 / 1200 } : { k: "hud_kaynak_plakasi", yuva: YUVALAR.hud_kaynak_plakasi[1], oran: 290 / 1024 };
+}
 var AMBIYANS = {
   huzme: { video: "canli/amb_altin_huzme.mp4", alfa: 0.3, en: 16 / 9 },
   kul: { video: "canli/amb_kul.mp4", alfa: 1, en: 16 / 9 },
@@ -12186,7 +12200,9 @@ function us(e, t, s, golge = !0) {
   }
   // N164: gölge çerçevenin ALTINA (kapsayıcının ilk çocuğu), sol üst ışığa göre sağ-alta
   let gl = golge ? panelGolge(e, t, s) : null,
-    c = e.add.container(0, 0, gl ? [gl, g, n] : [g, n]);
+    // N182 (paket 11b): panel iç vinyeti (MUL, sol üst ışık): düz zemin ışık/derinlik kazanır
+    vn = golge && M("vinyet_panel_ic") ? e.add.image(0, 0, "vinyet_panel_ic").setDisplaySize(t - 2 * m, s - 2 * m).setBlendMode(Phaser.BlendModes.MULTIPLY) : null,
+    c = e.add.container(0, 0, [...(gl ? [gl] : []), g, ...(vn ? [vn] : []), n]);
   c.ic = { x: -t / 2 + k, y: -s / 2 + k, w: t - 2 * k, h: s - 2 * k };
   return c;
 }
@@ -12240,6 +12256,15 @@ window.Capacitor?.Plugins?.App?.addListener?.("backButton", geriTusu);
 function Tt(e, t = 0.55, s) {
   let a = e.add.rectangle(-1500, -800, 6000, 3000, 854535, t).setOrigin(0).setInteractive();
   if (s) a.on("pointerup", s);
+  // N182 (paket 11b): perde düz karartma değil; kenarlara doğru koyulaşan vinyet (siyah alfa) eklenir, düz karartma hafifler. Vinyet perdeyle birlikte solar/yok olur.
+  if (M("vinyet_perde") && e.sys?.isActive?.() !== !1) {
+    let v = e.add.image(T / 2, w / 2, "vinyet_perde").setDisplaySize(T, w).setAlpha(0),
+      es = () => {
+        if (!a.scene || !v.scene) return void (v.scene && v.destroy());
+        (v.setDepth(a.depth + 0.01), v.setAlpha(Math.min(1, (a.alpha / Math.max(0.01, t)) * 0.8)), v.setVisible(a.visible));
+      };
+    (a.setFillStyle(854535, t * 0.7), e.events.on("postupdate", es), a.on("destroy", () => (e.events?.off("postupdate", es), v.scene && v.destroy())));
+  }
   return a;
 }
 function Ae(e, t, s, a, i, r = 13081150) {
@@ -16867,7 +16892,7 @@ class _s extends Phaser.Scene {
       let v = "kahraman_" + P().hero,
         HX = M(d) ? (SN ? -122 : d === "stage_madalyonu_boss" ? -116 : -104) : -76,
         R = de(this.add.image(HX, 38, v), v, 0.62),
-        J = this.add.ellipse(HX, 40, 60, 16, 0, 0.35);
+        J = M("golge_elips") ? this.add.image(HX, 42, "golge_elips").setDisplaySize(84, 21) : this.add.ellipse(HX, 40, 60, 16, 0, 0.35);
       (n.addAt(J, 0),
         n.add(R),
         this.tweens.add({ targets: R, y: 34, yoyo: !0, repeat: -1, duration: 1400, ease: "Sine.InOut" }));
@@ -17244,7 +17269,7 @@ class _s extends Phaser.Scene {
     let kp = 560,
       kx = t + kp / 2;
     if (M("hud_kaynak_plakasi")) {
-      let _ = this.add.image(kx, 72, "hud_kaynak_plakasi").setDepth(60.5);
+      let _ = this.add.image(kx, 72, KPL().k).setDepth(60.5);
       _.setDisplaySize(kp, (kp * _.height) / _.width);
     }
     // plakanın yuvarlak yuvasında seçili kahramanın portresi (taç yerine): krallığın yüzü komutanın kahramanı
@@ -17257,6 +17282,7 @@ class _s extends Phaser.Scene {
       pr.setOrigin(fo.x, fo.y).setScale((R * 2.1) / (fo.span * Math.min(pr.width, pr.height)));
       let mk = this.make.graphics({}, !1);
       (mk.fillStyle(16777215), mk.fillCircle(px, 72, R), pr.setMask(mk.createGeometryMask()));
+      if (M("rodaj_daire")) this.add.image(px, 72, "rodaj_daire").setDisplaySize(R * 2.1, R * 2.1).setBlendMode(Phaser.BlendModes.MULTIPLY).setDepth(61.05);
       let hl = this.add.graphics().setDepth(61.1);
       (hl.lineStyle(3, 13081150, 1), hl.strokeCircle(px, 72, R + 1));
     } else wt(C(this, px, 72, "ikon_tac", 1), 62).setDepth(61);
@@ -17295,17 +17321,17 @@ class _s extends Phaser.Scene {
       o = 14,
       // N151: yazı rol boyunda kalır, plaka yazıya göre büyür (yatayda yuvanın her yanında >=%8, dikeyde rakam yuvanın en çok %70'i)
       kt = r.map(([l, d]) => Kutu(this, 0, 72, d, "sayacAltin", { boy: 36, kok: [0.5, 0.5] }).setDepth(61)),
-      YH = YUVALAR.hud_kaynak_plakasi[1],
+      YH = KPL().yuva,
       nYat = Math.ceil(Math.max(...kt.map((q) => q.width)) / ((YH[2] - YH[0]) * 0.84)),
-      nDik = Math.ceil((0.72 * parseFloat(kt[0].style.fontSize)) / 0.7 / (YH[3] - YH[1]) / (290 / 1024)),
+      nDik = Math.ceil((0.72 * parseFloat(kt[0].style.fontSize)) / 0.7 / (YH[3] - YH[1]) / KPL().oran),
       nUst = Math.floor((T - 2 * Be - kp - 40) / 3) - o,
       n = Math.max(392, Math.min(Math.max(nYat, nDik), nUst, 560));
     this.ustPlaka = [];
     r.forEach(([l, d, h], u) => {
       let f = s - (r.length - u) * (n + o) + o + n / 2;
-      this.ustPlaka.push({ x: f, y: 72, w: n, h: Math.round((n * 290) / 1024) });
+      this.ustPlaka.push({ x: f, y: 72, w: n, h: Math.round(n * KPL().oran) });
       if (M("hud_kaynak_plakasi")) {
-        let _ = this.add.image(f, 72, "hud_kaynak_plakasi").setDepth(60.5);
+        let _ = this.add.image(f, 72, KPL().k).setDepth(60.5);
         _.setDisplaySize(n, (n * _.height) / _.width);
       }
       let g = C(this, f - n / 2 + n * 0.24, 72, l, 1).setOrigin(0.5).setDepth(61);
@@ -17905,7 +17931,11 @@ class _s extends Phaser.Scene {
       gol.fillGradientStyle(0, 0, 0, 0, 0, 0, 0.65, 0.65);
       gol.fillRect(PX - GW / 2, GY + GH / 2 - 80, GW, 80);
       t.add(gol);
-      if (M("brf_brifing_harita_cercevesi")) {
+      // N182 (paket 11b): malzemeye göre 9 dilimli çerçeve (brifing = çadır masası: ahşap-pirinç) + MUL rödaj (resim çerçeveye gömülür)
+      if (M("cerceve9_ahsap_pirinc") && M("rodaj_dikdortgen")) {
+        t.add(Rodaj(this, PX, GY, GW, GH, "rodaj_dikdortgen"));
+        t.add(Cerceve9(this, PX, GY, GW, GH, "cerceve9_ahsap_pirinc"));
+      } else if (M("brf_brifing_harita_cercevesi")) {
         let fw = GW / 0.879,
           fr = resim("brf_brifing_harita_cercevesi", PX, 0, fw);
         (fr.setY(GY - (0.509 - 0.5) * fr.displayHeight), t.add(fr));
@@ -19262,7 +19292,8 @@ class _s extends Phaser.Scene {
             e.add(af);
           }
           let cer = this.add.graphics();
-          (cer.lineStyle(4, 14200904, 1), cer.strokeRoundedRect(RX, AY - AH / 2, RW, AH, 14), e.add(cer));
+          if (M("cerceve9_kadife_altin")) e.add(Cerceve9(this, RX + RW / 2, AY, RW, AH, "cerceve9_kadife_altin", 0.32));
+          else (cer.lineStyle(4, 14200904, 1), cer.strokeRoundedRect(RX, AY - AH / 2, RW, AH, 14), e.add(cer));
           let tx = RX + RW * 0.5,
             golge = this.add.graphics(),
             gx = RX + RW * 0.3;
@@ -19312,7 +19343,10 @@ class _s extends Phaser.Scene {
           e.add(wt(C(this, mk0.x - mk0.width / 2 - 19, mk0.y, "ikon_elmas", 1), 38));
           if (d.bonus) {
             let by = this.add.text(x, KY - KH / 2 + 30, "+" + yuzdeYaz(d.bonus), { fontFamily: D, fontStyle: "900", fontSize: "39px", color: "#fff1c8", stroke: "#3a0a08", strokeThickness: 5 }).setOrigin(0.5);
-            M("rozet_zemin_kirmizi") && e.add(this.add.image(x, KY - KH / 2 + 31, "rozet_zemin_kirmizi").setDisplaySize(Math.max(170, by.width + 90), 46));
+            if (M("rozet_etiket_kizil")) {
+              let rw = Math.max(190, by.width / 0.5);
+              (e.add(this.add.image(x, KY - KH / 2 + 31, "rozet_etiket_kizil").setDisplaySize(rw, rw / 2)), by.setY(KY - KH / 2 + 31));
+            } else M("rozet_zemin_kirmizi") && e.add(this.add.image(x, KY - KH / 2 + 31, "rozet_zemin_kirmizi").setDisplaySize(Math.max(170, by.width + 90), 46));
             e.add(by);
           }
           if (pop) e.add(this.add.text(x, KY - KH / 2 - 22, G(m("mg.populer")), { fontFamily: D, fontStyle: "900", fontSize: "39px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 5 }).setOrigin(0.5).setLetterSpacing(1));
@@ -26253,16 +26287,16 @@ class Os extends Phaser.Scene {
       M("hud_kaynak_plakasi"))
     ) {
       // N151/N166: rakam rol boyunda kalır, plaka yazıya göre büyür (üst çubuk harita tarafıyla aynı kural); sigdir küçültmesi yok
-      let YH = YUVALAR.hud_kaynak_plakasi[1],
+      let YH = KPL().yuva,
         olc = ["999.999", "99 / 99"].map((q) => {
           let ht = Kutu(this, 0, 0, q, "sayacAltin", { px: 46 });
           let en = ht.width;
           return (ht.destroy(), en);
         }),
-        nB = Math.max(380, Math.min(520, Math.floor(((O >= 1700 ? 1370 : O - 250) - 66 - 45 - 10) / 3), Math.ceil(Math.max(...olc) / ((YH[2] - YH[0]) * 0.84)), Math.ceil((0.72 * 46) / 0.7 / (YH[3] - YH[1]) / (290 / 1024)))),
+        nB = Math.max(380, Math.min(520, Math.floor(((O >= 1700 ? 1370 : O - 250) - 66 - 45 - 10) / 3), Math.ceil(Math.max(...olc) / ((YH[2] - YH[0]) * 0.84)), Math.ceil((0.72 * 46) / 0.7 / (YH[3] - YH[1]) / KPL().oran))),
         e = (u, s, a) => {
           let t = 15 + nB / 2 + u * (nB + 15),
-            i = this.add.image(t, 70, "hud_kaynak_plakasi");
+            i = this.add.image(t, 70, KPL().k);
           i.setDisplaySize(nB, (nB * i.height) / i.width);
           let n = C(this, t - nB / 2 + nB * 0.24, 70, s, 1).setOrigin(0.5);
           return (n.setScale((n.scaleX * ((64 * a * nB) / 380 / 0.62)) / Math.max(n.displayWidth, n.displayHeight)).setDepth(1), { x: t - nB / 2 + nB * 0.61 });
@@ -26772,7 +26806,7 @@ class Os extends Phaser.Scene {
     this.bossYeni = null;
     (a.fillStyle(2363404, 1), a.fillRect(bx0, -16, bx1 - bx0, 32), s.add(a), (this.bossFill = this.add.graphics()), s.add(this.bossFill));
     if (M("hud_kaynak_plakasi")) {
-      let pl = this.add.image(0, 0, "hud_kaynak_plakasi");
+      let pl = this.add.image(0, 0, KPL().k);
       (pl.setDisplaySize(bw, (bw * pl.height) / pl.width), s.add(pl));
     }
     let bi = C(this, -bw / 2 + bw * 0.24, 0, Yt(e.def.art), 1);
@@ -27925,7 +27959,8 @@ class Os extends Phaser.Scene {
     let hic = dalga <= 0;
     if (hic) sayi.setVisible(!1);
     let dy = this.add.text(0, 10, G(m(hic ? "end.sonsuzHic" : "end.sonsuzDalga")), { ...rolStil("deger_altin"), stroke: "#1a1206", strokeThickness: 7 }).setOrigin(0.5).setLetterSpacing(5);
-    if (M("rozet_zemin_kirmizi")) o.add(this.add.image(0, 11, "rozet_zemin_kirmizi").setDisplaySize(Math.round(dy.width / 0.58) + 24, 66));
+    if (M("rozet_etiket_kizil")) o.add(this.add.image(0, 11, "rozet_etiket_kizil").setDisplaySize(Math.round(dy.width / 0.5), Math.round(dy.width / 1)));
+    else if (M("rozet_zemin_kirmizi")) o.add(this.add.image(0, 11, "rozet_zemin_kirmizi").setDisplaySize(Math.round(dy.width / 0.58) + 24, 66));
     o.add(dy);
     if (rekor) {
       let rk = this.add.text(0, 66, G(m("end.rekorYeni")), { fontFamily: DD, fontStyle: "900", fontSize: "40px", color: "#ff9a5a", stroke: "#1a0806", strokeThickness: 6 }).setOrigin(0.5).setLetterSpacing(4).setScale(0);
