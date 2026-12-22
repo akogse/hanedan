@@ -10,7 +10,7 @@ SID = int(sys.argv[2]) if len(sys.argv) > 2 else 24
 CIK = os.path.join(K.KOK, *(sys.argv[3].split('/') if len(sys.argv) > 3 else ['notlar', 'inceleme', 'paket11', '11c1c', 'ekran']))
 os.makedirs(CIK, exist_ok=True)
 ON = sys.argv[1] if len(sys.argv) > 1 else 'yeni4'
-SINIF = {'844x390': (844, 390), '1024x768': (1024, 768)}
+SINIF = {'844x390': (844, 390), '1024x768': (1024, 768), '934x400': (934, 400), '1024x439': (1024, 439)}
 TIP = ['archer', 'ballista', 'archer', 'frost', 'archer', 'ballista', 'archer', 'archer', 'frost', 'ballista', 'archer', 'archer']
 def main():
     from playwright.sync_api import sync_playwright

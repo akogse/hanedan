@@ -1,0 +1,31 @@
+{
+ "olcek_yeni_px_per_birim": 1.0,
+ "yeniden_buyutme": 1.0,
+ "donme_derece": -0.0,
+ "eslesme": 4946,
+ "inlier": 4930,
+ "orta_alan_cozunurluk_kaybi_dogrusal_yuzde": 0.0,
+ "orta_alan_piksel_kaybi_alan_yuzde": 0.0,
+ "tuval": [
+  1918,
+  1278
+ ],
+ "oran": 1.501,
+ "orijinal_ofset": [
+  191,
+  127
+ ],
+ "yan_serit_genislik_px": [
+  191,
+  191
+ ],
+ "ust_alt_px": [
+  127,
+  127
+ ],
+ "yan_serit_cozunurluk_kaybi_yuzde": 0.0,
+ "dikis_fark_once": 0.0,
+ "dikis_fark_sonra": 0.0,
+ "orta_alan_birebir": true,
+ "feather": 24
+}

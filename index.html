@@ -1490,6 +1490,7 @@ var zt = {
     dunya_bulut_on_2: "assets/dunya_bulut_on_2.webp?v=ed812306",
     tablo_stage1_donus: "assets/tablo_stage1_donus.webp?v=8d2ccc67",
     tablo_stage1_tam: "assets/tablo_stage1_tam.webp?v=ce386a05",
+    tablo_stage1_tam_genis: "assets/tablo_stage1_tam_genis.webp?v=a1b7c352",
     tablo_stage2_tam: "assets/tablo_stage2_tam.webp?v=0b4eabfe",
     tablo_stage3_tam: "assets/tablo_stage3_tam.webp?v=f53fa982",
     tablo_stage14_donus: "assets/tablo_stage14_donus.webp?v=7bb1b3f8",
@@ -1523,6 +1524,7 @@ var zt = {
     tablo_stage10_donus: "assets/tablo_stage10_donus.webp?v=aad94a88",
     tablo_stage11_donus: "assets/tablo_stage11_donus.webp?v=17517bc3",
     tablo_stage12_donus: "assets/tablo_stage12_donus.webp?v=ed9d71ae",
+    tablo_stage12_donus_genis: "assets/tablo_stage12_donus_genis.webp?v=7f94f3f1",
     tablo_stage15_donus: "assets/tablo_stage15_donus.webp?v=cd818077",
     tablo_stage16_donus: "assets/tablo_stage16_donus.webp?v=9ab0fa20",
     tablo_stage99_tam: "assets/tablo_stage99_tam.webp?v=e8982ae2",
@@ -14874,7 +14876,10 @@ var TABLO = {
     canli: { ates: [[1142, 685, 1]], ay: [154, 45, 24], gok: [0, 0, 1536, 115], vadi: [170, 330], zemin: [560, 1000] },
   },
   harita_stage1_tam: {
-    img: "tablo_stage1_tam",
+    img: "tablo_stage1_tam_genis",
+    // N212 DENEME: genis resim (harita01_tam_genis hizali; orta alan ORIJINAL piksel): ex=191 yan, ey=127 ust/alt (resim px); canliya ALINMAZ.
+    ex: 191,
+    ey: 127,
     // DENEME (N205, onaysız): yeni resim harita01_tam (ChatGPT, sabah sisi); yol/yuva resimden çıkarıldı (araclar/harita_baglama.py --resimden); canlıya ALINMAZ.
     plakaBoyali: true,
     // N205 DENEME: kale sprite tinti (araclar/kale_tint.py); canliya ALINMAZ.
@@ -15169,7 +15174,11 @@ var TABLO = {
     canli: { simsek: !0, vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage12_donus: {
-    img: "tablo_stage12_donus",
+    img: "tablo_stage12_donus_genis",
+    // N212 DENEME: genis resim (harita12_donus_genis hizali): ex=190, ey=126 ust, eyb=127 alt; canliya ALINMAZ.
+    ex: 190,
+    ey: 126,
+    eyb: 127,
     // DENEME (N195, onaysız): yeni resim tablo_stage12_donus_yeni4 (ChatGPT, 11c-1d); yol/yuva resimden çıkarıldı (araclar/harita_baglama.py --resimden); canlıya ALINMAZ.
     plakaBoyali: true,
     // N208 DENEME: kale ~%33 koyultuldu + soguk mavi-gri (kale_tint.py --oran=0.67 --guc=0.8; kale/cevre lum 1.10 -> 0.67); canliya ALINMAZ.
@@ -24435,7 +24444,7 @@ class Rs extends Phaser.Scene {
     let C0 = TB.canli;
     if (!C0) return;
     let X = (x) => G.x + (x + (TB.ex || 0)) * k,
-      Y = (y) => G.y + y * k,
+      Y = (y) => G.y + (y + (TB.ey || 0)) * k,
       R = () => Math.random(),
       ADD = Phaser.BlendModes.ADD;
     if (!this.textures.exists("isik_yumusak")) {
@@ -24580,14 +24589,15 @@ class Rs extends Phaser.Scene {
       // koordinatları aynı kalır, resim x=-ex*k'dan başlar. Canlı video ve maske yalnız orta (orijinal) alana oturur.
       let k = re / TB.sw,
         exw = (TB.ex || 0) * k,
-        G = (this.genis = { x: -exw, y: -TB.y0 * k, w: re + 2 * exw, h: TB.sh * k, n: hN, tablo: !0, exw });
+        eyw = (TB.ey || 0) * k, // N212: dikey pay (üst ey, alt eyb||ey; resim pikseli); yoksa eski davranış aynı
+        G = (this.genis = { x: -exw, y: -TB.y0 * k - eyw, w: re + 2 * exw, h: (TB.sh + (TB.ey || 0) + (TB.eyb ?? TB.ey ?? 0)) * k, n: hN, tablo: !0, exw });
       this.add.image(G.x, G.y, TB.img).setOrigin(0).setDisplaySize(G.w, G.h).setDepth(-1020);
       let tv = tabloVideo(TB);
       if (tv && this.textures.exists(tv.key)) {
-        let v = this.add.video(G.x + exw, G.y).setOrigin(0).setDepth(-1019).setVisible(!1),
-          mk = this.make.image({ x: G.x + exw, y: G.y, key: tv.key, add: !1 }).setOrigin(0).setDisplaySize(re, G.h);
+        let v = this.add.video(G.x + exw, G.y + eyw).setOrigin(0).setDepth(-1019).setVisible(!1),
+          mk = this.make.image({ x: G.x + exw, y: G.y + eyw, key: tv.key, add: !1 }).setOrigin(0).setDisplaySize(re, TB.sh * k);
         (v.setMask(mk.createBitmapMask()),
-          v.on("created", () => v.setDisplaySize(re, G.h).setVisible(!0)),
+          v.on("created", () => v.setDisplaySize(re, TB.sh * k).setVisible(!0)),
           v.on("error", () => (v.destroy(), this.tabloCanlandir(TB, G, k))),
           v.on("unsupported", () => (v.destroy(), this.tabloCanlandir(TB, G, k))),
           videoAdres(tv.video, 8000).then((u) => v.scene && (v.loadURL(u, !0), v.play(!0))));

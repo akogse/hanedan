@@ -265,6 +265,58 @@ def recete_dunyadan(d, T):
     pl = [list(T.px(x, y + 24, 1536)) + [round(230 * T.birim_px(1536)), round(106 * T.birim_px(1536)), 1.0] for x, y in d['spots']]
     return dict(kollar_px=kol, plakalar_px=pl, ankraj_px=list(T.px(*(d['ankraj'] or d['castle']), 1536)))
 
+GIRIS_KENAR_ESIK = 8.0   # N214: yol ucu resim kenarina en cok bu kadar px (1536 olcegi) uzakta olmali; yoksa RED
+
+def giris_kenar_px(img, rc, adim=2.0, tol=26.0):
+    """N214 'giris_kenar_px': resimden olculen GIRIS yolu ucunun resim (tuval) kenarina uzakligi, 1536 px olceginde.
+    Her kolun kale ankrajindan uzak ucu = giris ucu. Yol rengi = kolun o ucundan 30-90 px iceri bolgesinin Lab medyani. Kol ekseni boyunca
+    (iceriden disariya, ucun otesine, ayni dogrultuda resim kenarina kadar) 5x5 yama Lab uzakligi < tol ise yol sayilir (en cok 3 yama bosluk);
+    yol ucu = son yol yamasi. Donus: {kol: dict(baslangic_px, yol_ucu_px, kenar_px, red)}; kenar_px = ucun 4 kenara en yakin uzakligi."""
+    import cv2
+    a = np.asarray(img.convert('RGB').resize((1536, 1024), Image.LANCZOS)); lab = cv2.cvtColor(a, cv2.COLOR_RGB2LAB).astype(np.float32); H, W = lab.shape[:2]
+    an = np.array(rc['ankraj_px'], float); out = {}
+    def yama(x, y):
+        xi, yi = int(round(x)), int(round(y))
+        if xi < 2 or yi < 2 or xi > W - 3 or yi > H - 3: return None
+        return lab[yi - 2:yi + 3, xi - 2:xi + 3].reshape(-1, 3).mean(0)
+    for ad, kol in rc['kollar_px'].items():
+        P = np.array(kol, float)
+        if len(P) < 60: continue
+        if np.hypot(*(P[0] - an)) < np.hypot(*(P[-1] - an)): P = P[::-1]   # giris ucu = ankrajdan uzak uc, P[0] olsun
+        dy = P[0] - P[min(len(P) - 1, 10)]; dn = float(np.hypot(*dy)) or 1.0; dy = dy / dn
+        ref = [yama(*P[i]) for i in range(min(len(P) - 1, 50), min(len(P), 110), 4)]; ref = [r for r in ref if r is not None]
+        if not ref: continue
+        ref = np.median(np.array(ref), 0)
+        # tarama dizisi: kol noktalari (indeks 30 -> 0), sonra ayni dogrultuda resim kenarina kadar (2 px adim); en cok 3 yama (6 px) yol disi kalirsa yol bitti
+        ic = P[min(len(P) - 1, 50)::-1]; dizi = []
+        for u, v in zip(ic[:-1], ic[1:]):
+            n = max(1, int(np.hypot(*(v - u)) // adim)); dizi += [u + (v - u) * t / n for t in range(n)]
+        dizi += [P[0] + dy * adim * k for k in range(0, 3000)]
+        son = P[min(len(P) - 1, 50)].copy(); bos = 0
+        for q in dizi:
+            if q[0] < 0 or q[1] < 0 or q[0] > W - 1 or q[1] > H - 1: son = np.clip(q, [0, 0], [W - 1, H - 1]); break
+            c = yama(*q)
+            if c is None: break
+            if float(np.linalg.norm(c - ref)) < tol: son = q.copy(); bos = 0
+            else:
+                bos += 1
+                if bos > 20: break
+        # kilavuz yoldan yanal kayik resimde yol kenara degiyor olabilir: giris dogrultusundaki kenarda (kilavuz basi +-160 px) yol rengi en az 14 px kesintisiz mi?
+        hit = None
+        if dy[0] < -0.5: kx = [(0, y) for y in range(int(max(2, P[0][1] - 160)), int(min(H - 3, P[0][1] + 160)))]
+        elif dy[0] > 0.5: kx = [(W - 3, y) for y in range(int(max(2, P[0][1] - 160)), int(min(H - 3, P[0][1] + 160)))]
+        elif dy[1] < 0: kx = [(x, 2) for x in range(int(max(2, P[0][0] - 160)), int(min(W - 3, P[0][0] + 160)))]
+        else: kx = [(x, H - 3) for x in range(int(max(2, P[0][0] - 160)), int(min(W - 3, P[0][0] + 160)))]
+        run = 0
+        for (x, y) in kx:
+            c = yama(x + (2 if x < 3 else 0), y)
+            run = run + 1 if (c is not None and float(np.linalg.norm(c - ref)) < tol) else 0
+            if run >= 14: hit = (x, y); break
+        if hit is not None: son = np.array(hit, float)
+        kenar = float(min(son[0], W - 1 - son[0], son[1], H - 1 - son[1]))
+        out[ad] = dict(baslangic_px=[round(float(P[0][0]), 1), round(float(P[0][1]), 1)], yol_ucu_px=[round(float(son[0]), 1), round(float(son[1]), 1)], kenar_px=round(kenar, 1), red=bool(kenar > GIRIS_KENAR_ESIK))
+    return out
+
 def resimden(recete, anahtar='harita_stage12_donus', T=None, taban=None):
     """recete (json yolu ya da sözlük): kollar_px {ad: [[x,y]..]} (yol ekseni; 1536x1024 resim pikseli), plakalar_px [[cx,cy,w,h,skor]..], ankraj_px.
     T: tuval (varsayılan 3x2: dünya=(x*1,5, y*1,5-240); 21x9: dünya=(x/0,5333-288, y/0,5333-432)). taban: TABLO'da olmayan (paket) haritalar için taban veri sözlüğü.

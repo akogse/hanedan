@@ -210,6 +210,10 @@ def main():
           '', '```', 'spots: [' + ', '.join('b(%d, %d)' % q for q in d['spots']) + '],', 'ankraj: b(%d, %d), castle: b(%d, %d)' % (tuple(d['ankraj']) + tuple(d['castle'])), '```', '']
     json.dump(dict(paths=d['paths'], spots=d['spots'], ankraj=d['ankraj'], ex=d['ex_oneri'], ey=d['ey_oneri'], tuval=T.ad), open(os.path.join(cikti, 'resimden_%s.json' % ad), 'w', encoding='utf-8'))
     json.dump(R['rc'], open(os.path.join(cikti, 'recete_%s.json' % ad), 'w', encoding='utf-8'))
+    # N214: giris yolu ucu resim kenarina kac px (<= 8 olmali; degilse RED)
+    gk = adim('1b giris_kenar_px', lambda: BG.giris_kenar_px(img, R['rc']))
+    sonuc['giris_kenar_px'] = gk
+    L += ['### 1b. giris_kenar_px (resimden olculen giris yolu ucu -> resim kenari, 1536 px olcegi; kural <= %g px)' % BG.GIRIS_KENAR_ESIK, ''] + (['- kol `%s`: kılavuz başı %s, yol ucu %s, **kenara %s px -> %s**' % (k_, v_['baslangic_px'], v_['yol_ucu_px'], v_['kenar_px'], 'RED (yol başı resmin içinde bitiyor)' if v_['red'] else 'TAMAM') for k_, v_ in gk.items()] if gk else ['(ölçülemedi)']) + ['']
     # 2) G8
     ih = g8.get('ihlal', {}); L += ['## 2. G8 (harita düzeni; orta bant %80 üzerinden, ex değişmeden)', '', '- ' + ', '.join('%s %s' % (k, v) for k, v in g8.items() if k not in ('ihlal', 'tur')), '- İhlaller: %s -> toplam %s' % ({k: v for k, v in ih.items() if v}, g8.get('toplam')), '']
     # 3) yapılabilirlik + 4) resim denetimi
