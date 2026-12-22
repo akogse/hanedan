@@ -234,3 +234,7 @@ Uygulama: öneri VERİ olarak TABLO girdisine yazılır: `alan` (kamera hemen ku
 - DİKKAT (denge): ihtiyatli mod tam haritalarda yuva SAYISINI belirgin düşürüyor (s5 17->11, s8 19->13, s14 20->14, s15 20->14, s16 21->15, s12 20->13, s13 19->13, s7 19->14, s2 11->7): çünkü bu haritalarda çok yuva yoldan uzak. Taşıma olmadığı için bu bedel kaçınılmaz; bot denge koşusu AKŞAMA (KALAN) ve gerekirse eşiği %8'den düşürmek ya da bazı yuvaları (kale yakını) tutmak ayrı karar.
 - Dönüşte (serbest yer): taşıma cezası eklendi, ortalama taşıma ~730 -> ~350-540 birim; >400 birim taşınanlar `dikkat` listesinde ve düzen kılavuzunda TURUNCU (11c-2 paketleri bunları yeni plaka yeri olarak verir).
 - 11c-2 gün-1 (s14d, s10d, s4d) yeni yuvalarla ve hikâye taslaklarıyla (bölüm 28, 20, 8) yeniden üretildi; BEKLET sürüyor (onay).
+
+### N207 (22 Ara): Füzyon ekranında hava savunması uyarısı (ÖNERİ, inceleyen onaylar)
+- Bulgu (d7_teshis.md): füzyon ortak kuleyi YOK EDİYOR; hava ağırlıklı bölümlerde (bölüm 24: dalga 4'te 35 gargoyl, dalga 8'de 120 karga) oyuncu fırtına/kartal/okçu kulesini füzyonla yitirirse hava savunması kalmaz → kale 14 sn'de düşer. Botun düzeltmesi oyunu değiştirmez; gerçek oyuncu da aynı hatayı yapabilir.
+- Öneri: füzyon onay ekranında, füzyona giren kule o anki bölümün hava dalgalarına karşı tek/son hava savunmasıysa 'Bu kule hava savunmanı taşıyor' uyarısı (kırmızı şerit + Onayla/Vazgeç); eşik: füzyondan sonra hava hedefleyen kule sayısı ≤2 ve bölümde hava dalgası var. Metin TR/EN, ses yok. Karar: inceleyen (UI + metin işi, küçük).
