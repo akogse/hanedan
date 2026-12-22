@@ -14342,6 +14342,8 @@ var TABLO_VIDEO = {
   stage4_tam_boyali: ["canli/tablo_stage4_tam_boyali.mp4", "canli/tablo_stage4_tam_boyali_maske.png"],
   stage10_tam_boyali: ["canli/tablo_stage10_tam_boyali.mp4", "canli/tablo_stage10_tam_boyali_maske.png"],
   stage13_tam_boyali: ["canli/tablo_stage13_tam_boyali.mp4", "canli/tablo_stage13_tam_boyali_maske.png"],
+  stage14_tam_boyali: ["canli/tablo_stage14_tam_boyali.mp4", "canli/tablo_stage14_tam_boyali_maske.png"],
+  stage16_tam_boyali: ["canli/tablo_stage16_tam_boyali.mp4", "canli/tablo_stage16_tam_boyali_maske.png"],
   stage4_tam: ["canli/tablo_stage4_tam.mp4", "canli/tablo_stage4_tam_maske.png"],
   stage8_tam: ["canli/tablo_stage8_tam.mp4", "canli/tablo_stage8_tam_maske.png"],
 };
