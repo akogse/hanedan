@@ -59,12 +59,12 @@ Not: kapalı test izinde yüklenen sürüm sonra üretim izine "yükseltilebilir
 
 ### Boyut (N173-H ikinci tur)
 
-KARAR (çalışan): `public/assets` (KTX2 + webp görseller, 676 MB) Play Asset Delivery install-time paketine (`gorsel_paket`) alınır; temel modülde yalnız index.html, ses, video, kod kalır (69 MB, N174 hedefi <=150 MB tutuyor). Görsel kalite ve oyun kodu DEĞİŞMEZ. Gerekçe: Play'in güncel sınırları (support.google.com/googleplay/android-developer/answer/9859372, 22 Ara okuma): temel modül 500 MB (eski "200 MB" değil), asset pack 1,5 GB, modüller + install-time paketlerin toplamı 4 GB. Temel modül 69 MB ile sınırın çok altındayız; kalite kaybettirecek yeniden sıkıştırmaya gerek kalmadı. "AAB < 150 MB" hedefi Play sınırı değildir, tutmuyor (toplam 745 MB, kurulumda tamamı iner).
+KARAR (çalışan): `public/assets` (KTX2 + webp görseller, 676 MB) Play Asset Delivery install-time paketine (`gorsel_paket`) alınır; temel modülde yalnız index.html, ses, video, kod kalır (69 MB, N174 hedefi <=150 MB tutuyor). Görsel kalite ve oyun kodu DEĞİŞMEZ. Gerekçe: Play'in güncel sınırları (support.google.com/googleplay/android-developer/answer/9859372, 22 Ara okuma): temel (base) modül 200 MB sıkıştırılmış indirme (N175 kararı; destek sayfası 500 MB'ı yalnız "tek feature modülü" için verir), asset pack 1,5 GB, modüller + install-time paketlerin toplamı 4 GB. Temel modül 69 MB ile sınırın çok altındayız. Play sınırı sorun değil; ASIL hedef kullanıcının koyduğu TOPLAM <= 150 MB (dar depolu cihazlar) ve o tutmuyor (toplam 745 MB, kurulumda tamamı iner).
 
 | ölçü (MB, sıkıştırılmış, AAB içi) | önce | sonra |
 |---|---|---|
 | toplam AAB | 775 | 745 |
-| temel modül | 775 | **69** (sınır 500, hedef 150) |
+| temel modül | 775 | **69** (Play sınırı 200) |
 | `gorsel_paket` (install-time) | yok | 676 (sınır 1500) |
 | webm (mp4 kardeşi olan 26 dosya) | 29,3 | 0 (mağaza paketinde yalnız mp4) |
 
