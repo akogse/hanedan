@@ -157,6 +157,8 @@ JS = """async ([sid, st]) => {
     const uc = kurulu().filter(t_ => t_.level === 3 && !t_.branch && !(t_.insaT > 0) && !t_.birlesiyor && t_.def.id !== 'mine');
     if (!O && st.fz && sc.stage.id >= 17) for (const a of uc) for (const b of uc) {
       if (a === b) continue; const f = fuzyonTuru(a.def.id, b.def.id); if (!f || Math.hypot(b.x - a.x, (b.y - a.y) * 1.15) > 340) continue;
+      // N207: hava dalgalı bölümde füzyon hava savunmasını (fırtına/kartal/okçu) kurban etmez: ortak kule yok olur, füzyon kuleleri çoğunlukla yalnız yer (b24 d7: fırtına yenip 58 gargoyl sızdı)
+      if (flying && st.fzhava !== 0 && ['storm', 'eagle', 'archer'].some(x => a.def.id === x || b.def.id === x)) continue;
       const d = DAL['fz_' + f]; if (sc.gold >= d.cost) { sc.gold -= d.cost; sc.fuzyonYap(a.spot, b.spot, 'fz_' + f); return; }
     }
     for (const t_ of kurulu()) if (t_.branch?.startsWith('fz_') && !t_.branch.endsWith('2') && !(t_.insaT > 0)) { const d = DAL[t_.branch + '2']; if (d && sc.gold >= d.cost) { sc.gold -= d.cost; t_.takeBranch(t_.branch + '2'); return; } }
@@ -212,10 +214,20 @@ JS = """async ([sid, st]) => {
   };
   const bitti = () => sc.waves.index + 1 >= sc.waves.total && !sc.waves.spawning && !sc.enemies.length && step > 200;
   let bosluk = 0;
+  // N207 (yalniz olcum): st.teshis=1 -> dalga basina kule/kisla/asker dokumu, dusman isi haritasi, kale hasar olaylari, dalga basina dusman turleri
+  const TS = st.teshis ? { waves: sc.stage.waves.map(w => w.groups.map(g => g.enemy + 'x' + g.count + (g.delay ? '@' + g.delay : '') + (g.boss ? '!' : ''))), dalga: [], isi: {}, hasar: [], oldu: {}, uzak: {} } : null; let tsW = -1, tsHp = sc.castleHp;
+  const tsKaydet = () => { const bar = kurulu().filter(t_ => t_.def.id === 'barracks').map(t_ => ({ spot: t_.spot, lv: t_.level, rally: t_.rally && [Math.round(t_.rally.x), Math.round(t_.rally.y)], canli: t_.soldiers.filter(a => a.alive).length + '/' + t_.soldiers.length }));
+    TS.dalga.push({ w: sc.waves.index + 1, sn: Math.round(step / 20), hp: Math.round(sc.castleHp), altin: Math.round(sc.gold), kule: kurulu().map(t_ => t_.spot + ':' + t_.def.id + t_.level + (t_.branch ? '*' : '')), kisla: bar,
+      dusman: (() => { const o = {}; for (const e of canli()) o[e.def.id] = (o[e.def.id] || 0) + 1; return o; })() }); };
   try {
     while (step < 120000 && !sc.ended && sc.castleHp > 0 && !bitti()) {
       if (step % 10 === 0) { hamle(); buyu(); bomba(); }
       if (step % 20 === 0) kahraman();
+      if (TS) {
+        if (sc.waves.index !== tsW) { tsW = sc.waves.index; tsKaydet(); }
+        if (step % 10 === 0) for (const e of canli()) { const k = Math.round(e.x / 80) + ',' + Math.round(e.y / 80), H = e.flying ? 'hava' : 'isi'; (TS[H] ??= {})[k] = (TS[H][k] || 0) + 1; }
+        if (sc.castleHp < tsHp - 0.5) { const yak = canli().filter(e => kalan(e) < 200).map(e => e.def.id); TS.hasar.push({ w: sc.waves.index + 1, sn: Math.round(step / 20), hp: Math.round(sc.castleHp), yak }); tsHp = sc.castleHp; }
+      }
       if (!sc.waves.spawning && !sc.enemies.length && sc.waves.index + 1 < sc.waves.total) {
         // erken çağrı altın verir; "bekle" stratejisi büyü dolsun diye 12 sn bekler
         if (!st.bekle || ++bosluk > 240) { sc.startNextWave(); bosluk = 0; }
@@ -226,7 +238,7 @@ JS = """async ([sid, st]) => {
     }
   } catch (e) { return { hata: e.message + ' ' + (e.stack || '').split('\\n').slice(1, 4).join(' ') }; }
   return { gecti: sc.castleHp > 0 && (sc.victory === true || bitti() || (sc.ended && sc.waves.index + 1 >= sc.waves.total)), kale: Math.max(0, Math.round(sc.castleHp)) + '/' + sc.castleMax, dalga: (sc.waves.index + 1) + '/' + sc.waves.total, sure: Math.round(step / 20), kule: kurulu().length + '/' + sc.stage.buildSpots.length,
-    ilk: ILK, yolUz: sc.paths.map(p => Math.round(p.length)), kahraman: h, sv: Ne(s.heroXp[h]), yildiz: s.heroYildiz[h], buyu: buyuSay, bomba: bombaSay };
+    ilk: ILK, yolUz: sc.paths.map(p => Math.round(p.length)), kahraman: h, sv: Ne(s.heroXp[h]), yildiz: s.heroYildiz[h], buyu: buyuSay, bomba: bombaSay, teshis: TS && (tsKaydet(), TS) };
 }"""
 
 class Sessiz(http.server.SimpleHTTPRequestHandler):
@@ -235,6 +247,7 @@ class Srv(socketserver.ThreadingMixIn, socketserver.TCPServer):
     daemon_threads = True
     def handle_error(self, *a): pass
 
+TESHIS = None
 def main():
     args = sys.argv[1:]
     hepsi = '--hepsi' in args
@@ -243,6 +256,9 @@ def main():
     sadece = {int(x) for x in next((a.split('=')[1] for a in args if a.startswith('--sadece=')), '').split(',') if x}  # yalnız bu deneme numaraları (ölçüm; örn. --sadece=2,6,10)
     yuva = json.load(open(args[args.index('--yuva') + 1], encoding='utf-8')) if '--yuva' in args else {}
     yol = json.load(open(args[args.index('--yol') + 1], encoding='utf-8')) if '--yol' in args else {}
+    global TESHIS
+    TESHIS = args[args.index('--teshis') + 1] if '--teshis' in args else None  # N207: telemetri dosya öneki
+    ov = dict(q.split('=') for q in args[args.index('--ov') + 1].split(',')) if '--ov' in args else {}  # N207 (yalnız ölçüm): strateji anahtarlarını geçersiz kıl, örn. --ov fz=0,maden=0
     zk = next((float(a.split('=')[1]) for a in args if a.startswith('--zorK=')), 1.0)
     nden = next((int(a.split('=')[1]) for a in args if a.startswith('--deneme=')), 3)
     ids = [int(x) for x in args[0].split(',')] if args and args[0][0].isdigit() else list(range(1, 9) if orta else range(1, 33))
@@ -268,8 +284,10 @@ def main():
                 cx.close(); cx, pg = ac()
             den = []
             for no, st in enumerate([dict(ORTA_DENEME[0], zorK=zk)] * nden if orta else [dict(q, zorK=zk, yuva=yuva.get(str(sid)), yol=yol.get(str(sid))) for q in STRATEJILER]):
+                st = {**st, **{k_: (int(v_) if v_.lstrip('-').isdigit() else v_) for k_, v_ in ov.items()}}
                 if sadece and (no + 1) not in sadece: continue
-                r = pg.evaluate(JS, [sid, {**st, 'no': no}])
+                r = pg.evaluate(JS, [sid, {**st, 'no': no, 'teshis': TESHIS}])
+                if r.get('teshis'): json.dump(r.pop('teshis'), open(f'{TESHIS}_{sid}_d{no + 1}.json', 'w', encoding='utf-8'), ensure_ascii=False)
                 # HATA paneli: oku, say, kaldır (bir sonraki denemenin sayımı temiz başlasın)
                 panel = pg.evaluate("()=>{const d=document.getElementById('hataKutu'), t=d?.textContent||''; d?.remove(); return t}")
                 den.append(r)
