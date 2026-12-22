@@ -382,6 +382,14 @@
   "hap (brifing \"11 DALGA\" hapı: görseli de yuvası da bulunamadı, N151c)",
   "hud_kahraman_cercevesi"
  ],
+ "gecit_sinifi": {
+  "_aciklama": "N171/A3: kalite geçidinin sezgisel yazı sınıfı -> yazı rolleri ve izinli nominal punto (fontSize). Geçit bir yazının etkin boyunu (fs x ölçek) izinli boylardan en az birine %5 içinde ister; (sınıf, fs) kararlı >=3 yerde sapıyorsa rol_boyutu ihlali sayılır (ortanca değil, bu tablo hedeftir).",
+  "etiket": {"roller": ["bolum_basligi", "kart_adi", "govde_bilgi", "afis_basligi", "sayi_plaka", "sayi_buyuk"], "izinli_fs": [39, 44, 48, 56]},
+  "deger": {"roller": ["govde_deger", "sayi_plaka", "sayi_buyuk", "ucan_sayi"], "izinli_fs": [39, 44, 48, 56]},
+  "dugme": {"roller": ["dugme_yazisi"], "izinli_fs": [39]},
+  "govde": {"roller": ["govde_metni", "govde_soluk", "govde_uyari", "murekkep_metin"], "izinli_fs": [39]},
+  "pencere_basligi": {"roller": ["pencere_basligi", "afis_basligi"], "izinli_fs": [44, 48]}
+ },
  "kapsam": {
   "arayuz_rol": {
    "panelBaslik": "pencere_basligi",
