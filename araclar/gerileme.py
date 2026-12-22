@@ -862,6 +862,37 @@ def b_kozmetik_guc(pg, o):
         pg.evaluate("()=>{ Kozmetik.ACIK = window.__kozAcik; window.Kozmetik = undefined; Math.random && localStorage.clear(); window.__game.loop.wake(); }")
     return out
 
+def b_g1_ilk_savas_oncesi(pg, o):
+    """G1: (a) acilisHedef durum tablosu; (b) temiz kayıtla açılış <=8 sn ve BAŞLA'dan sonra Intro görülmeden Battle; ilk savaştan önce görülen ekran <=1 (Opening)."""
+    out = []
+    r = pg.evaluate("""()=>{const s=P(), y={identity:s.identity, bs:{...s.bestStars}}, g=()=>acilisHedef()[0]; const o={};
+      s.identity=null; s.bestStars={}; o.yeni=g(); o.bekler0=ilkSecimBekler(); s.bestStars={1:3}; o.zafer=g(); o.bekler1=ilkSecimBekler(); s.identity='commander'; o.eski=g(); o.bekler2=ilkSecimBekler();
+      s.identity=y.identity; s.bestStars=y.bs; return o}""")
+    if r['yeni'] != 'Battle' or r['bekler0']: out.append(f"yeni oyuncu hedefi {r['yeni']} (Battle olmalı)")
+    if r['zafer'] != 'Intro' or not r['bekler1']: out.append(f"1. zaferden sonra hedef {r['zafer']} (Intro olmalı)")
+    if r['eski'] != 'Map' or r['bekler2']: out.append(f"kimlikli eski kayıt hedefi {r['eski']} (Map olmalı)")
+    ctx = pg.context.browser.new_context(viewport={'width': 932, 'height': 430}, service_workers='block'); p2 = ctx.new_page()
+    try:
+        p2.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.clear();localStorage.setItem('hk-dil','tr')}window.__sah=[];setInterval(()=>{const g=window.__game;if(g&&g.scene)for(const sc of g.scene.getScenes(true))if(!window.__sah.includes(sc.scene.key))window.__sah.push(sc.scene.key)},50)")
+        p2.goto(pg.url)
+        p2.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.baslaGor===true", timeout=90000)
+        t = p2.evaluate("performance.now()")
+        if t > 8000: out.append(f'ilk açılışta BAŞLA istemi {t/1000:.1f} sn > 8 sn')
+        xy = p2.evaluate("""()=>{const g=window.__game,o=g.scene.getScene('Opening'),b=o.gecT.getBounds(),r=document.querySelector('canvas').getBoundingClientRect(),k=r.width/g.scale.width;return [r.left+(b.x+b.width/2)*k,r.top+(b.y+b.height/2)*k]}""")
+        p2.mouse.click(*xy)
+        p2.wait_for_function("(()=>{const b=window.__game.scene.getScene('Battle'); return !!(b&&b.stage&&window.__game.scene.isActive('Battle'))})()", timeout=120000)
+        sah = [k for k in p2.evaluate("window.__sah") if k not in ('Arka', 'Hud', 'Battle', 'Boot')]
+        if sah != ['Opening']: out.append(f'ilk savaştan önce görülen ekranlar {sah}: yalnız Opening (<=1) olmalı')
+        if not p2.evaluate("()=>P().acilisGoruldu===true"): out.append('acilisGoruldu yazılmadı')
+        p2.reload()
+        p2.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=90000)
+        t2 = p2.evaluate("performance.now()")
+        if p2.evaluate("()=>!!window.__game.scene.getScene('Opening').intro"): out.append('ikinci açılışta video yine oynadı')
+        if t2 > 5000: out.append(f'ikinci açılışta BAŞLA {t2/1000:.1f} sn (video yok, <=5 beklenir)')
+    finally:
+        ctx.close()
+    return out
+
 TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_acilis', 'Açılışta hata paneli / eksik doku', b_acilis),
     ('t_yazi_boyu', 'N105: pencerelerde 39 punto altı yazı', b_yazi_boyu),
@@ -877,6 +908,7 @@ TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_kozmetik_guc', 'N143: rekabette kozmetik gücü sıfır, seferde en çok %8', b_kozmetik_guc),
     ('t_ogretici_kart', 'N99: öğretici kartında siyah kare', b_ogretici_kart),
     ('t_anlasilirlik_harita', 'N153-e/g: haritada kesik düğme, sıradaki bölüm nabzı (ilk kez oynayan)', lambda pg, o: __import__('ilk_kez_oynayan').harita(pg)),
+    ('t_g1_ilk_savas_oncesi', 'G1: ilk savaştan önce <=1 ekran, ilk açılışta BAŞLA <=8 sn, ikinci açılışta video yok', b_g1_ilk_savas_oncesi),
     ('t_anlasilirlik_savas', 'N153-a/c: yuva belirginliği, dalga düğmesi/sayaç durumu (ilk kez oynayan)', lambda pg, o: __import__('ilk_kez_oynayan').savas(pg)),
 ]
 
@@ -1004,19 +1036,38 @@ var('t3_demirci_unvan', 'Thorgar kartında öteki kahramanlar gibi "ustası" yok
 # ---------------------------------------------------------------- bağımsız göz tur 3 (tur3_g1/g2/g3.md): harita, brifing, menü ve pencereler
 var('t3_rozet_kilit', 'Açık/tamamlanmış bütün bölüm rozetlerinde rakamın üstünde asma kilit vardı (else zinciri kopmuştu)', r'"dugumNoDuz", \{ kok: \[0\.5, 0\.5\] \}\),\s*\);\s*else n\.add\(de\(this\.add\.image\(0, 0, "ikon_kilit"\)')
 
+# ---------------------------------------------------------------- G1 ilk 10 dakika (N171 Kol D): ilk savaştan önce <=1 ekran, açılış <=8 sn
+var('g1_yeni_oyuncu_dogrudan_savasa', 'G1: yeni oyuncu ilk savaştan önce kimlik/ad/kahraman ekranı görüyordu (açılıştan sonra 3 ekran)',
+    r'if \(P\(\)\.identity\) return \["Map", \{ fade: !0 \}\];', r'ilkSecimBekler\(\) \? \["Intro", \{ fade: !0 \}\] : \["Battle", \{ stageId: 1 \}\]', yer=r'function acilisHedef\(')
+var('g1_secim_zaferden_sonra', 'G1: kimlik/ad/kahraman seçimi 1. zaferden sonra, harita açılmadan önce sorulmalı (kimlik yoksa)', r'if \(ilkSecimBekler\(\)\) return void this\.scene\.start\("Intro"', yer=r'create\(e\) \{\n    // G1')
+var('g1_kimlik_sonda_yazilir', 'G1: kimlik seçimin başında yazılırsa yarım kalan seçim sonsuza dek atlanır (kimlik = seçim bitti işareti)', r'this\.kimlikSecim = t', r'P\(\)\.identity = this\.kimlikSecim')
+yok('g1_kimlik_erken_yazim', 'G1: kimlik adımında P().identity yazılmamalı', r'\(\(P\(\)\.identity = t\), j\(\), this\.stepName\(\)\)')
+var('g1_eski_kayit_haritaya', 'G1: kimliği olan eski kayıt Harita\'ya gider (seçim atlanır)', r'if \(P\(\)\.identity\) return \["Map"')
+var('g1_sonraki_bolum_kapisi', 'G1: zaferde "Sonraki" düğmesi seçimi atlayıp 2. savaşa geçmemeli', r'ilkSecimBekler\(\) \? this\.b\.scene\.start\("Map"')
+yok('g1_intro_eski_cagri', 'G1: reset/açılış doğrudan Intro başlatmamalı (acilisHedef kullanılır)', r'scene\.start\("Intro"\)')
+@kontrol('g1_acilis_8sn', 'G1: ilk açılışta BAŞLA istemi video üstünde erken (<=8 sn); video hızlandırılmaz/kesilmez; sonraki açılışlarda video oynamaz (acilisGoruldu)')
+def _():
+    o = oyun(); out = []
+    if 'ACILIS_HIZ' in o or 'setPlaybackRate' in govde(r'  playIntro\(\) \{'): out.append('açılış videosu hızlandırılıyor (sanat bütünlüğü: yasak)')
+    if re.search(r'getCurrentTime\(\) >= e\.getDuration\(\) - 1', o): out.append('açılış videosunun sonu atlanıyor (yasak)')
+    if not re.search(r'targets: s, alpha: 0\.9, delay: ([0-9]|[1-9]\d\d|1\d\d\d), duration: \d+, onComplete: \(\) => \(this\.baslaGor = !0\)', o): out.append('video üstü BAŞLA istemi (baslaGor) yok ya da gecikmesi 2 sn üstü')
+    if 'this.baslaKap?.emit("pointerup")' not in o: out.append('erken BAŞLA dokunuşu doğrudan savaşa geçmiyor')
+    if not re.search(r'if \(d\?\.bekle \|\| P\(\)\.acilisGoruldu\)', o) or 'P().acilisGoruldu = !0' not in o: out.append('video yalnız ilk açılışta oynamıyor (acilisGoruldu)')
+    return out
+
 # ---------------------------------------------------------------- ANAYASA kapsam kontrolleri (notlar/inceleme/anayasa_kapsam.md; A0)
 # BEKLEYEN: bugün GERÇEKTEN karşılanmayan ANAYASA maddeleri. Kontrol yazıldı, madde henüz karşılanmıyor: bekleyen sayılır (kırmızı değil).
 # Kurallar: (1) karşılanmaya başlayan madde bu listeden SİLİNİR (aksi halde kırmızı), (2) listeye yeni ad EKLENEMEZ (BEKLEYEN_TAVAN artamaz),
 # (3) hedef 0. Değer = ANAYASA aşaması (hangi aşamada kapanacağı).
 BEKLEYEN = {
     
-    'a1_ilk10dk': 'A1', 'a1_ekonomi_tablosu': 'A1', 
+    'a1_ekonomi_tablosu': 'A1', 
     'a4_yeni_baslayan_bot': 'A4', 's4_ses_en_cok_3': 'A4',
     'a5_kullanim_kosullari': 'A5', 'a5_uyum_listesi': 'A5', 'a5_marka': 'A5', 'a5_lisanslar': 'A5',
     'a5_hesap_silme_istemci': 'A5', 'a5_sohbet_istemci': 'A5', 'a5_uzaktan_kapatma_istemci': 'A5', 'a5_surum_tutarli': 'A5',
     'g7_yerel_kayit_imzasi': 'A5', 'b13_titresim_ayari': 'A3',
 }
-BEKLEYEN_TAVAN = 14
+BEKLEYEN_TAVAN = 13
 
 def ana(ad, kusur, fn):
     """fn() -> sorun listesi. ad BEKLEYEN'deyse sorun olması beklenir; sorun kalmadıysa kayıt silinmeli (kırmızı)."""
