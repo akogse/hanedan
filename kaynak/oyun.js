@@ -8471,7 +8471,9 @@ class Ze extends Phaser.Scene {
         gecti = !0;
         clearTimeout(yedek);
         // açılış videolarının dokuları (1920x1080, ≈8 MB) video nesnesiyle birlikte gitmiyordu: elle bırakılır
-        let vk = [this.intro, this.burst].map((v) => v?.texture?.key).filter((k) => k && this.textures.exists(k));
+        // N173-H: video ilk kareyi vermeden (yavaş cihaz) sahne bırakılırsa nesnenin dokusu Phaser'ın ortak "__MISSING" dokusudur; onu silmek TextureManager.get'i
+        // bozuyordu (sonraki her video/doku sorgusu undefined: "HATA #1 ... reading 'key'"). "__" ile başlayan sistem dokuları asla bırakılmaz.
+        let vk = [this.intro, this.burst].map((v) => v?.texture?.key).filter((k) => k && !k.startsWith("__") && this.textures.exists(k));
         (this.intro?.destroy(), this.burst?.destroy());
         vk.forEach((k) => this.textures.exists(k) && this.textures.remove(k));
         let gk = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo"];
@@ -11319,7 +11321,7 @@ function dokuHazir(sahne, anahtarlar) {
     g0 = P0.get;
   P0.get = function (k) {
     let r = g0.call(this, k);
-    if (typeof k === "string" && k && k !== "__MISSING" && r.key === "__MISSING") ((window.__eksikDoku ??= []).push(k), !/^[0-9a-f]{8}-[0-9a-f]{4}-/.test(k) && Rapor.yakala({ name: "MissingTexture", message: "eksik doku: " + k }, "warning"));
+    if (typeof k === "string" && k && k !== "__MISSING" && r?.key === "__MISSING") ((window.__eksikDoku ??= []).push(k), !/^[0-9a-f]{8}-[0-9a-f]{4}-/.test(k) && Rapor.yakala({ name: "MissingTexture", message: "eksik doku: " + k }, "warning"));
     return r;
   };
 }
