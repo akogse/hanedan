@@ -249,9 +249,9 @@
  },
  "ihlal": [],
  "sure_sn": {
-  "yol_arazi": 0.01,
+  "yol_arazi": 0.02,
   "yuva_yerlestirme": 0.0,
-  "olcum": 0.94,
+  "olcum": 0.73,
   "aday_yuva": -1
  }
 }

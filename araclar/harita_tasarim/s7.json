@@ -1082,21 +1082,21 @@
   "an_en": "cold night, a thin silver moonlight through smoke, embers nearly dead",
   "an_en_kisa": "a cold, smoky night over the abandoned camp that has turned into a graveyard of wrecked caravans",
   "yer_en": "Caravan Graveyard",
-  "hikaye_en": "The same burnt clearing, days later, at night: the Caravan Graveyard. The camp has been abandoned and the ragged tent has collapsed into a heap of cloth and poles. Around the loop of the road lie the wrecks of the plundered caravans: overturned wagons, broken wheels, split barrels and crates, torn awnings, spilled coins and rolls of cloth in the ash. The fire pit is cold, the acid pits have crusted over and glow only faintly, the runestones at the upper right pulse blue. A thin trail of dropped lanterns and wheel ruts leads in from the lower left and joins the old road under the camp.",
+  "hikaye_en": "The same burnt clearing, days later, at night: the Caravan Graveyard. The camp has been abandoned and the ragged tent has collapsed into a heap of cloth and poles. Around the loop of the road lie the wrecks of the plundered caravans: overturned wagons, broken wheels, split barrels and crates, torn awnings, spilled coins and rolls of cloth in the ash. The fire pit is cold, the acid pits have crusted over and glow only faintly, the runestones at the upper right pulse blue. A thin trail of dropped lanterns and wheel ruts comes down from the top edge of the picture and joins the old road where it arcs over the top of the camp.",
   "odak_en": "THE COLLAPSED CAMP in the middle of the loop: the fallen tent cloth over splintered poles, wrecked wagons stacked against it, spilled crates and coins, a faint ember glow and one pale shaft of moonlight on the pile. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Dongunun ortasinda coken kamp cadiri: direk ve bez yigini, yan yatmis vagonlar, dokulmus sandik ve sikkeler, silik kor isigi ve yigina dusen soluk ay isigi.",
   "ikincil_en": [
    "A ROW OF WRECKED CARAVAN WAGONS along the bottom of the clearing: overturned beds, broken wheels, torn striped awnings, split barrels and rolls of cloth in the ash (only objects, nothing alive).",
    "THE RUNESTONES at the upper right pulsing blue, a faint blue glow on the wet stones and moss around them, thin mist.",
-   "THE SECOND TRAIL: a muddy track of deep wheel ruts and dropped lanterns coming in from the lower left under the bottom wreckage and joining the old road, the ruts clearly visible (the new road arm)."
+   "THE SECOND TRAIL: a muddy track of deep wheel ruts and dropped lanterns coming down from the TOP edge of the picture past the runestones' side and joining the old road at the top of the loop, the ruts clearly visible (the new road arm)."
   ],
   "ikincil_tr": [
    "alt kenarda sira sira devrik kervan vagonlari: kirik tekerlek, yirtik cadir bezi, yarilmis fici, kul icinde kumas topari",
    "sag ustte mavi nabiz atan ruhtaslari, islak tas ve yosun uzerinde soluk mavi isik, ince sis",
-   "sol alttan, enkazin altindan gelip eski yola katilan derin tekerlek izli, dusmus fenerli camurlu yeni iz (yeni yol kolu)"
+   "ust kenardan inip dongunun ust yayinda eski yola katilan derin tekerlek izli, dusmus fenerli camurlu yeni iz (yeni yol kolu)"
   ],
-  "ozet_tr": "Kervan Mezarligi: ayni yanik aciklik, gunler sonra gece. Odak: dongunun ortasinda coken kamp cadiri, devrik vagonlar, dokulmus sandik ve sikkeler. Ikincil: alt kenarda devrik kervan vagonlari, sag ustte mavi nabiz atan ruhtaslari, sol alttan gelen tekerlek izli yeni iz. YENI KOL (G8e): ikinci kol sol kenardan girer, alt enkazin ustunden gecip dongunun alt kenarinda ana yola katilir. Yol ilk ziyaretle AYNI. Kale = gece sprite'i.",
-  "tek_cumle_tr": "Yagmaci kampi coktu, yagmalanan kervanlarin enkazi kalmis; bu kez sol alttan ikinci bir iz de kaleye iniyor.",
+  "ozet_tr": "Kervan Mezarligi: ayni yanik aciklik, gunler sonra gece. Odak: dongunun ortasinda coken kamp cadiri, devrik vagonlar, dokulmus sandik ve sikkeler. Ikincil: alt kenarda devrik kervan vagonlari, sag ustte mavi nabiz atan ruhtaslari, ust kenardan inen tekerlek izli yeni iz. YENI KOL (G8e): ikinci kol UST kenardan girer, asagi inip dongunun ust yayinda ana yola katilir. Yol ilk ziyaretle AYNI. Kale = gece sprite'i.",
+  "tek_cumle_tr": "Yagmaci kampi coktu, yagmalanan kervanlarin enkazi kalmis; bu kez ust kenardan inen ikinci bir iz de eski yola katiliyor.",
   "isik_en": "One cold silver moonlight from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); warm light only at dying embers and the faint acid glow.",
   "video_en": [
    "thin smoke curls up from the cold fire pit and the collapsed tent",
@@ -1147,6 +1147,6 @@
     "katil": 145
    }
   },
-  "yol_en": "TWO road arms: the MAIN arm enters at the LEFT edge near the bottom, loops clockwise around the camp and curls up to the castle's stone bridge at the upper left; the SECOND arm (a new rutted track) enters at the LEFT edge a hand above it, runs east between the bottom wreckage and the loop, and merges softly into the main road under the camp; no other junctions, no crossings"
+  "yol_en": "TWO road arms: the MAIN arm enters at the LEFT edge near the bottom, loops clockwise around the camp and curls up to the castle's stone bridge at the upper left; the SECOND arm (a new rutted track) enters at the TOP edge of the picture, runs south and merges softly into the main road where it arcs over the top of the camp; no other junctions, no crossings"
  }
 }

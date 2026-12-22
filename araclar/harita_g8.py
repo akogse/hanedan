@@ -83,8 +83,9 @@ def olc(k, d, mr):
     G = d['kale']; avlu = G * G * 0.8 / (dw * 1536.0) * 100   # kale kutusu ~ G x 0.8G (yuva_oner KALE_KOP), dünya alanı dw x 1536
     an = Y.analiz(d, mr); yuva = len(an['gereksiz'])
     kav = min(yaricap(c) for c in cs)
-    it = {'giris': len(giris_ihl), 'uzunluk': int(max(Ls) / W < ESIK['uzun']), 'kavis': int(kav < ESIK['kavis']), 'kesisme': kes_n, 'dugum': dug,
-          'alan': int(alan < ESIK['alan']), 'avlu': int(avlu > ESIK['avlu']), 'yuva': yuva}
+    E = dict(ESIK, **(d.get('esik') or {}))   # harita basi esik (spec: g8b_alan_esik, kavis_esik + g8b_esik_gerekce); varsayilan ESIK
+    it = {'giris': len(giris_ihl), 'uzunluk': int(max(Ls) / W < E['uzun']), 'kavis': int(kav < E['kavis']), 'kesisme': kes_n, 'dugum': dug,
+          'alan': int(alan < E['alan']), 'avlu': int(avlu > E['avlu']), 'yuva': yuva}
     return dict(tur=d['tur'], kol=len(cs), uzun_w=round(max(Ls) / W, 2), kavis=round(kav), giris=[(None if g is None else round(g / HIZ, 1), round(ge / HIZ, 1)) for g, ge in gi],
                 kesisme=kes_n, dugum=dug, alan=round(alan), avlu=round(avlu, 1), yuva=yuva, yuva_sayi=len([1 for i in range(len(d['spots'])) if i not in mines]), ihlal=it, toplam=sum(it.values()))
 

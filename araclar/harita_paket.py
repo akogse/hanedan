@@ -157,7 +157,11 @@ def yerlestir(S, V, kat, yol, kb, tohum=7):
 def dd_yap(S, V, yol, spots):
     G = S.get('kale_g', 440); kx = None
     if S.get('alan_kale_say'): kb, _ = kale_kutu(S); kx = (kb[0], kb[2])   # N211: alan olcusu kale kutusu x-kapsamini da sayar
-    return dict(kale_x=kx, tur='donus', paths=[[(round(x), round(y)) for x, y in c[::12]] + [tuple(map(round, c[-1]))] for c in yol.values()], spots=[tuple(s) for s in spots], mines=[], kale=G, ex=0)
+    esik = {}
+    if S.get('g8b_alan_esik') is not None: esik['alan'] = S['g8b_alan_esik']
+    if S.get('kavis_esik') is not None: esik['kavis'] = S['kavis_esik']
+    if esik: assert S.get('g8b_esik_gerekce'), 'g8b_alan_esik/kavis_esik icin spec g8b_esik_gerekce (gerekce metni) zorunlu'
+    return dict(esik=esik, kale_x=kx, tur='donus', paths=[[(round(x), round(y)) for x, y in c[::12]] + [tuple(map(round, c[-1]))] for c in yol.values()], spots=[tuple(s) for s in spots], mines=[], kale=G, ex=0)
 
 G8G_PX = 60.0; G8G_BIRIM = G8G_PX / KT   # G8g (N241): 60 px / 0,5333 px-birim = 112,5 birim; kontrol 113
 G8G_KOPRU = 220.0   # kapi koprusu bolgesi: ankrajin bu yaricapi icinde yol kale kutusuna yaklasabilir (kopru ayagi)
@@ -506,6 +510,35 @@ def yol_tutarli(S, V, yol, yol_cumle):
         for x, y in zip(a, a[1:]): d += (y - x + math.pi) % (2 * math.pi) - math.pi
         if abs(math.degrees(d)) < 270: ih.append(f'metin: halka, kroki yolunun toplam donusu {round(abs(math.degrees(d)))} derece (<270)')
     return ih
+
+def giris_kenarlari(yol):
+    """N243: her kolun GIRIS kenari/kenarlari (uzatilmis yolun ilk noktasi; kosede ikisi): {kol: {'sol','ust','alt'}}"""
+    out = {}
+    for k, c in uzat(yol).items():
+        x, y = c[0]; e = set()
+        if x <= GORUS_X[0] + 250: e.add('sol')
+        if y <= -OY0 + 250: e.add('ust')
+        if y >= 1488 - 250: e.add('alt')
+        out[k] = e or {'?'}
+    return out
+_KEN = [({'ust'}, r'top edge|upper edge|top of the picture|top border|üst kenar|üstten'), ({'alt'}, r'bottom edge|bottom border|alt kenar|alttan giren'), ({'alt', 'sol'}, r'lower[- ]left|bottom[- ]left|sol alt|alt-sol'),
+        ({'ust', 'sol'}, r'upper[- ]left|sol üst|top[- ]left'), ({'sol'}, r'left edge|left corner|left side of the picture|sol kenar|soldan|sol köşe')]
+_YENI = re.compile(r'second (arm|trail|track|lane)|new (arm|trail|track)|\bnew rutted|second arm|SECOND|YENİ (KOL|YOL)|ikinci kol|yeni (kol|iz)|ikinci iz|YENI KOL', re.I)
+def giris_metin_tutarli(S, V, yol):
+    """N243: kroki yol verisindeki giris kenari ile metinlerdeki (yol_en, ozet_tr, ikincil_en/tr) giris kenari sozcukleri celisirse [aciklama]. Yeni kol cumleleri yeni kolun kenariyla, 'enters' cumleleri herhangi bir kolun kenariyla eslesmeli."""
+    gk = giris_kenarlari(yol); tam = set(giris_kenarlari(yollar(S)))
+    yeni = set().union(*[e for k, e in gk.items() if k not in tam]) if any(k not in tam for k in gk) else set(); hepsi = set().union(*gk.values())
+    metin = [V.get('yol_en', S.get('yol_en', '')), V.get('ozet_tr', '')] + list(V.get('ikincil_en', [])) + list(V.get('ikincil_tr', []))
+    ih = []
+    for m in metin:
+        for c in re.split(r'(?<=[.;!?])\s+|[;,]\s*|: ', m):
+            ed = set().union(*[ad for ad, rx in _KEN if re.search(rx, c, re.I)])
+            if not ed or not re.search(r'enter|girer|gelen|coming in|iz\b|kol', c, re.I): continue
+            if _YENI.search(c):
+                if yeni and not (ed & yeni): ih.append(f'yeni kol cumlesi {sorted(ed)} der, krokide yeni kol {sorted(yeni)} kenarindan giriyor: <{c[:90]}>')
+            elif re.search(r'enter|girer', c, re.I) and not re.search(r'\b(main|MAIN|ana)\b', c) and not (ed & hepsi):
+                ih.append(f'giris cumlesi {sorted(ed)} der, krokide girisler {sorted(hepsi)}: <{c[:90]}>')
+    return ih
 TR_FIG = re.compile(r'(haydut|asker|köylü|adam|insan|yığılıyor|yığılan|yürüyor|yürüyen|savaşçı|okçu|işçi|madenci|zırhlı|ordu\b|sürü|goblin|kurt|şef|canavar|yaratık|kuzgun sürü)\w*(?!\s*(bayrak|iz|işaret|totem|direk|tüy|sancak|kazık))', re.I)
 def oku_kontrol(oku):
     """N222: OKU metninde (1) ardisik tekrarli ifade, (2) TR figur sozcugu (G9b: nesne, iz, isik, duman, sancak, siluet); [(tur, parca)]"""
@@ -599,6 +632,7 @@ DOSYA ADI: resmi {dosya_adi} olarak kaydet.
 {en}
 """
     yt = yol_tutarli(S, V, yollar(S, V), yol_cumle); assert not yt, 'YOL TUTARSIZ: ' + str(yt)
+    gt = giris_metin_tutarli(S, V, yollar(S, V)); assert not gt, 'GIRIS KENARI METIN TUTARSIZ (N243): ' + ' | '.join(gt)
     ok_ = oku_kontrol(oku); assert not ok_, 'OKU HATASI: ' + str(ok_)
     hedef = os.path.join(KOK, 'teslim', f'{ad}.zip')
     with zipfile.ZipFile(hedef, 'w', zipfile.ZIP_DEFLATED) as z:
