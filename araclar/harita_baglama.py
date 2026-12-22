@@ -1,6 +1,7 @@
 # N184 / Paket 11c-1: ChatGPT'den dönen yeniden boyanmış harita PNG'sini oyuna bağlama hazırlığı. SADECE python + PIL + numpy + cv2 (tarayıcı açmaz).
 # Kullanım:
 #   python -E araclar/harita_baglama.py --resimden RECETE.json [anahtar]   'resimden çıkar' kipi (N195): resimden ölçülmüş yol/plaka/ankraj (1536x1024 px; sabit 1,5 birim/px, y + GY) -> dünya birimi paths/spots + G8 ölçümü (harita_g8.olc)
+#   (N209) her komuta `--tuval 21x9` eklenebilir: YENİ 21:9 tuval kroki resimleri (dünya x -288..2592, y -432..1488; 0,5333 px/birim; orta bant %80). Varsayılan 3x2 = eski ölçek (1,5 birim/px), bozulmaz. Bkz. araclar/tuval.py
 #   python -E araclar/harita_baglama.py --sentetik                          gerçek görsel olmadan uçtan uca test (çıkış 1 = başarısız)
 #   python -E araclar/harita_baglama.py --taban [anahtar]                   şimdiki görselin yol ekseni/plaka sapması (taban ölçüm)
 #   python -E araclar/harita_baglama.py GELEN.png [anahtar] [--yaz]         dönen PNG'yi 3072x2048'e oturt/kırp, sapmayı ölç, TABLO girdisi + plan yaz
@@ -12,7 +13,9 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import harita_denetim as HD
+import tablo_yerlesim as TY
 import harita_tuval as TV
+import tuval as TU
 
 KOK = HD.KOK
 F = TV.F
@@ -33,10 +36,11 @@ def oturt(im, boyut=BOYUT):
     return out, dict(kaynak=[w, h], kirpma_yuzde={'sol': round(kes[0], 2), 'ust': round(kes[1], 2), 'sag': round(kes[2], 2), 'alt': round(kes[3], 2)}, olcek=round(olcek, 3),
                      uyari=('kaynak 3072 px altı: ölçek büyütme, 1:1 keskinlik yok' if im.width < 3072 else None))
 
-def yol_ekseni(img, yollar, aralik=40.0, yar=75):
+def yol_ekseni(img, yollar, aralik=40.0, yar=75, f=None):
     """boyalı yolun ekseninin kılavuz yoldan yanal sapması. img: RGB PIL; yollar: [[(x,y) doku px,...],...]. Yol rengi kılavuz çevresinin
     medyan rengidir; her normal profilde yol renginde (ΔE küçük) ve kılavuza en yakın bitişik parça (30-150 px) bulunur, merkezi sapmadır.
     Dönüş: dünya birimi cinsinden (medyan, p90, azami), örnek sayısı, örneklerin listesi [(yol, i, sapma_px)]"""
+    f = f or F; kk = f / F; aralik = aralik * kk; yar = int(round(yar * kk))     # N209: px/birim tuvale göre (3x2 3072 px'te F); aralık/pencere/yol genişlik sınırları orantılı
     a = np.asarray(img).astype(np.float32); H, W = a.shape[:2]; ornek = []
     renk = []
     for c in yollar:
@@ -67,14 +71,15 @@ def yol_ekseni(img, yollar, aralik=40.0, yar=75):
             while l > 0 and yol[l - 1]: l -= 1
             r = k
             while r < len(yol) - 1 and yol[r + 1]: r += 1
-            if not 30 <= r - l + 1 <= 150: continue
+            if not 30 * kk <= r - l + 1 <= 150 * kk: continue
             ornek.append((ci, i, (l + r) / 2.0 - yar))
     if len(ornek) < 3: return None
-    m = np.abs([o[2] for o in ornek]) / F
+    m = np.abs([o[2] for o in ornek]) / f
     return dict(medyan=float(np.median(m)), p90=float(np.percentile(m, 90)), azami=float(m.max()), n=len(ornek), ornek=ornek)
 
-def plaka_merkezleri(img, merkezler, boy=(307, 141), pencere=110):
+def plaka_merkezleri(img, merkezler, boy=None, pencere=None, f=None):
     """beklenen plaka merkezleri (doku px) çevresinde oyundaki `kule_zemin` plaka sprite'ının gradyan şablonunu arar; döner: [(dx_px, dy_px, skor)]"""
+    f = f or F; boy = boy or (int(round(230 * f)), int(round(106 * f))); pencere = pencere or int(round(110 * f / F))    # N209: plaka 230x106 birim; 3x2'de (307,141)
     sp = Image.open(os.path.join(KOK, 'assets', 'kule_zemin.webp')).convert('RGBA').resize(boy, Image.LANCZOS)
     sa = np.asarray(sp).astype(np.float32); al = sa[..., 3] > 128
     g = np.asarray(img.convert('L')).astype(np.float32)
@@ -96,21 +101,23 @@ def plaka_merkezleri(img, merkezler, boy=(307, 141), pencere=110):
 
 def olc(img, duzen):
     """duzen: harita_tuval json (yol, plaka_px). Dönüş: rapor sözlüğü"""
-    yol = yol_ekseni(img, [[tuple(q) for q in c] for c in duzen['yol_yogun']])
-    pl = plaka_merkezleri(img, duzen['plaka_px'])
-    pm = [math.hypot(dx, dy) / F for dx, dy, s in pl]
+    f = duzen.get('f', F)
+    yol = yol_ekseni(img, [[tuple(q) for q in c] for c in duzen['yol_yogun']], f=f)
+    pl = plaka_merkezleri(img, duzen['plaka_px'], f=f)
+    pm = [math.hypot(dx, dy) / f for dx, dy, s in pl]
     r = dict(yol=None if yol is None else {k: round(v, 2) if isinstance(v, float) else v for k, v in yol.items() if k != 'ornek'},
              plaka=dict(medyan=round(float(np.median(pm)), 2), azami=round(max(pm), 2), asan=[i + 1 for i, m in enumerate(pm) if m > TOL_PLAKA],
-                        zayif_eslesme=[i + 1 for i, (_, _, s) in enumerate(pl) if s < 0.35], sapmalar=[(round(dx / F, 1), round(dy / F, 1), round(s, 2)) for dx, dy, s in pl]))
+                        zayif_eslesme=[i + 1 for i, (_, _, s) in enumerate(pl) if s < 0.35], sapmalar=[(round(dx / f, 1), round(dy / f, 1), round(s, 2)) for dx, dy, s in pl]))
     r['yol_tolerans_ici'] = bool(yol and yol['p90'] <= TOL_YOL)
     r['plaka_tolerans_ici'] = not r['plaka']['asan']
     r['yol_ornek'] = None if yol is None else yol['ornek']
     return r
 
-def duzen_yukle(anahtar):
-    V = HD.veri(); d = V[anahtar]
-    yol = TV.yol_noktalari(d)
-    return dict(anahtar=anahtar, d=d, yol_yogun=yol, plaka_px=[TV.px(x, y + 24) for x, y in d['spots']])
+def duzen_yukle(anahtar, T=None, d=None):
+    """T: tuval (araclar/tuval.py; varsayılan 3x2 = eski). d verilirse (paket duzen.json'dan kurulan) TABLO aranmaz. Piksel = 3072 genişlikli tuval."""
+    T = TU.al(T); d = d or HD.veri()[anahtar]; W = BOYUT[0]
+    yol = [[T.px(*q, W) for q in (TY.catmull(p) if len(p) > 3 else p)] for p in d['paths']]
+    return dict(anahtar=anahtar, d=d, yol_yogun=yol, plaka_px=[T.px(x, y + 24, W) for x, y in d['spots']], f=T.birim_px(W), tuval=T)
 
 def tablo_girdisi(duzen, rapor):
     """tolerans içiyse TABLO değişmez; dışıysa spots ve paths ölçülen sapmayla düzeltilmiş JS parçası + denge planı"""
@@ -138,15 +145,15 @@ def hedef_tablosu(anahtar):
     return dict(webp=asset, boyut=list(BOYUT), ktxt=('YENİLENMELİ: ' + k[asset][0] + ' (araclar/ktx_uret.py, Actions)') if asset in k else 'tabloda KTXT kaydı yok (webp doğrudan yüklenir)',
                 kirp='gerekmez (KIRP yalnız animasyon sayfaları içindir)', kucuk=f'{kucuk} {KUCUK[0]}x{KUCUK[1]} (yeni görselden 16:9 merkez kırpık; menü/brifing önizlemesi)')
 
-def uygula_yaz(anahtar, gelen, yaz=False, klasor=KLASOR):
-    duzen = duzen_yukle(anahtar); im = Image.open(gelen); out, orapor = oturt(im)
+def uygula_yaz(anahtar, gelen, yaz=False, klasor=KLASOR, T=None):
+    T = TU.al(T); duzen = duzen_yukle(anahtar, T); im = Image.open(gelen); out, orapor = oturt(im)
     r = olc(out, duzen); tg = tablo_girdisi(duzen, r); ht = hedef_tablosu(anahtar)
-    rapor = dict(anahtar=anahtar, gelen=os.path.basename(gelen), oturtma=orapor, olcum={k: v for k, v in r.items() if k != 'yol_ornek'}, tablo=tg, hedef=ht)
+    rapor = dict(anahtar=anahtar, tuval=T.ad, gelen=os.path.basename(gelen), oturtma=orapor, olcum={k: v for k, v in r.items() if k != 'yol_ornek'}, tablo=tg, hedef=ht)
     if yaz:
         os.makedirs(klasor, exist_ok=True); d = duzen['d']
         out.save(os.path.join(KOK, 'assets', d['img'] + '.webp.yeni'), 'WEBP', quality=88, method=6)
-        w, h = out.size; ch = int(w * 9 / 16); y0 = (h - ch) // 2
-        out.crop((0, y0, w, y0 + ch)).resize(KUCUK, Image.LANCZOS).save(os.path.join(KOK, ht['kucuk'].split()[0] + '.yeni'), 'WEBP', quality=82, method=6)
+        w, h = out.size; bx0, bx1 = T.orta_bant_px(w); bx0, bx1 = int(round(bx0)), int(round(bx1)); ch = int((bx1 - bx0) * 9 / 16); y0 = (h - ch) // 2     # küçük önizleme: orta bant (21:9'da %80) 16:9 merkez kırpık
+        out.crop((bx0, y0, bx1, y0 + ch)).resize(KUCUK, Image.LANCZOS).save(os.path.join(KOK, ht['kucuk'].split()[0] + '.yeni'), 'WEBP', quality=82, method=6)
         json.dump(rapor, open(os.path.join(klasor, f'baglama_{anahtar}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         L = [f'# Bağlama raporu: {anahtar}', '', f'Gelen: {rapor["gelen"]}, kaynak {orapor["kaynak"]}, kırpma %{orapor["kirpma_yuzde"]}, ölçek x{orapor["olcek"]}' + (f' ({orapor["uyari"]})' if orapor['uyari'] else ''), '',
              f'- Yol ekseni sapması (dünya birimi): {r["yol"]} (tolerans p90 <= {TOL_YOL:g}) -> {"İÇİNDE" if r["yol_tolerans_ici"] else "DIŞINDA"}',
@@ -156,53 +163,65 @@ def uygula_yaz(anahtar, gelen, yaz=False, klasor=KLASOR):
     return rapor
 
 # ---- sentetik test (gerçek görsel yok) ----
-def _sentetik_resim(d, dyol_px, dplaka_px, boy=(3072, 2048), tohum=3):
-    """yapay 'dönen' görsel: gürültülü zemin + kılavuz yolun (dyol, normal yönünde) kaydırılmış şeridi + plaka sprite'ı (dplaka kaydırmalı)"""
-    rng = np.random.default_rng(tohum)
+def _sentetik_resim(d, dyol_b, dplaka_b, boy=(3072, 2048), tohum=3, T=None):
+    """yapay 'dönen' görsel (tuval T): gürültülü zemin + kılavuz yolun (dyol_b DÜNYA BİRİMİ, normal yönünde) kaydırılmış şeridi + plaka sprite'ı (dplaka_b birim (dx,dy) ya da liste)"""
+    T = TU.al(T); f = T.birim_px(boy[0]); rng = np.random.default_rng(tohum)
     ki = rng.normal(0, 1, (boy[1] // 8, boy[0] // 8)).astype(np.float32)
     base = cv2.resize(ki, boy, interpolation=cv2.INTER_CUBIC)[..., None] * np.array([10, 11, 12], np.float32) + np.array([150, 160, 172], np.float32)
     ince = cv2.resize(rng.normal(0, 1, (boy[1] // 2, boy[0] // 2)).astype(np.float32), boy)[..., None] * 5
     im = Image.fromarray(np.clip(base + ince, 0, 255).astype(np.uint8)); dr = ImageDraw.Draw(im)
-    for c in TV.yol_noktalari(d):
+    for c in [[T.px(*q, boy[0]) for q in (TY.catmull(p) if len(p) > 3 else p)] for p in d['paths']]:
         P = np.array(c, np.float32); n = len(P)
         for i in range(n):
             t = P[min(n - 1, i + 2)] - P[max(0, i - 2)]; ln = float(np.hypot(*t))
             if ln < 1e-3: continue
-            nx, ny = -t[1] / ln, t[0] / ln; x, y = P[i][0] + nx * dyol_px, P[i][1] + ny * dyol_px; r = TV.YOL_GEN / 2
+            nx, ny = -t[1] / ln, t[0] / ln; x, y = P[i][0] + nx * dyol_b * f, P[i][1] + ny * dyol_b * f; r = TV.YOL_GEN * f / F / 2
             dr.ellipse((x - r, y - r, x + r, y + r), fill=(112, 88, 62))
-    sp = Image.open(os.path.join(KOK, 'assets', 'kule_zemin.webp')).convert('RGBA').resize((307, 141), Image.LANCZOS)
+    sp = Image.open(os.path.join(KOK, 'assets', 'kule_zemin.webp')).convert('RGBA'); sw_, sh_ = int(round(230 * f)), int(round(106 * f)); sp = sp.resize((sw_, sh_), Image.LANCZOS)
     for i, (x, y) in enumerate(d['spots']):
-        cx, cy = TV.px(x, y + 24); ox, oy = dplaka_px[i] if isinstance(dplaka_px, list) else dplaka_px
-        im.paste(sp, (int(cx - 153.5 + ox), int(cy - 70.5 + oy)), sp)
+        cx, cy = T.px(x, y + 24, boy[0]); ox, oy = dplaka_b[i] if isinstance(dplaka_b, list) else dplaka_b
+        im.paste(sp, (int(cx - sw_ / 2 + ox * f), int(cy - sh_ / 2 + oy * f)), sp)
     return im
 
-def sentetik(sessiz=False):
+def sentetik(sessiz=False, tuvaller=('3x2', '21x9')):
+    """her tuval kipinde: A) tolerans içi, B) tolerans dışı (spots düzeltilir), C) oturt kırpma, R) resimden: kılavuz yol/yuva piksele çevrilip geri dünyaya çıkarılır (koordinat doğruluğu)"""
     import tempfile
     hata = []
     def yaz(*a):
         if not sessiz: print(*a)
-    anahtar = 'harita_stage12_donus'; duzen = duzen_yukle(anahtar); d = duzen['d']
-    # A) tolerans içi: yol 9 birim (12 px), plaka (+6,-4 birim = 8, -5 px) kaydırmalı; 1536x1024 kaynak (ölçek büyütme yolu)
-    im = _sentetik_resim(d, 12, (8, -5)); kucuk = im.resize((1536, 1024), Image.LANCZOS)
-    t = os.path.join(tempfile.gettempdir(), 'n184_sentetik_A.png'); kucuk.save(t)
-    r = uygula_yaz(anahtar, t)
-    yaz('A', r['olcum']['yol'], r['olcum']['plaka']['medyan'], r['olcum']['plaka']['azami'], r['oturtma']['uyari'])
-    if r['olcum']['yol'] is None or abs(r['olcum']['yol']['medyan'] - 9) > 3: hata.append('A: yol ekseni sapması 9 birim beklenirdi: %s' % r['olcum']['yol'])
-    if not (5 <= r['olcum']['plaka']['medyan'] <= 10): hata.append('A: plaka sapması ~7 birim beklenirdi: %s' % r['olcum']['plaka']['medyan'])
-    if not r['olcum']['yol_tolerans_ici'] or not r['olcum']['plaka_tolerans_ici']: hata.append('A: tolerans içi sayılmalıydı')
-    if r['tablo']['degisiklik'] != 'yok': hata.append('A: TABLO değişmez beklenirdi')
-    # B) tolerans dışı: yol 30 birim (40 px), plaka (+22,+10 birim) -> yeni veri üretilmeli, spots yeni değerlerle
-    im = _sentetik_resim(d, 40, (int(22 * F), int(10 * F))); t = os.path.join(tempfile.gettempdir(), 'n184_sentetik_B.png'); im.save(t)
-    r = uygula_yaz(anahtar, t)
-    yaz('B', r['olcum']['yol'], r['olcum']['plaka']['medyan'], r['olcum']['plaka']['azami'], r['tablo']['degisiklik'])
-    if r['olcum']['yol_tolerans_ici']: hata.append('B: yol tolerans dışı sayılmalıydı')
-    if r['olcum']['plaka_tolerans_ici']: hata.append('B: plaka tolerans dışı sayılmalıydı')
-    if r['tablo']['degisiklik'] != 'var': hata.append('B: ayrı veri beklenirdi')
-    elif 'spots: [' not in r['tablo']['metin']: hata.append('B: spots metni yok')
-    else:
-        x0, y0 = d['spots'][0]; ilk = r['tablo']['metin'].split('b(')[1].split(')')[0].split(', ')
-        if abs(int(ilk[0]) - (x0 + 22)) > 4 or abs(int(ilk[1]) - (y0 + 10)) > 4: hata.append('B: yeni spot[0] (+22,+10) beklenirdi: %s' % ilk)
-    # C) oturt: geniş kaynak 16:9 -> 3:2 merkez kırpma
+    anahtar = 'harita_stage12_donus'; d = HD.veri()[anahtar]
+    for tn in tuvaller:
+        T = TU.al(tn); f = T.birim_px(BOYUT[0]); tol = 3.0 if T.ad == '3x2' else 4.5      # 21:9'da 1536 px'te 1 px = 1,9 birim: ölçüm toleransı gevşek
+        # A) yol 9 birim, plaka (+6,-4); 1536x1024 kaynak (ölçek büyütme yolu)
+        im = _sentetik_resim(d, 9, (6, -4), T=T); kucuk = im.resize((1536, 1024), Image.LANCZOS)
+        t = os.path.join(tempfile.gettempdir(), 'n184_sentetik_A.png'); kucuk.save(t)
+        r = uygula_yaz(anahtar, t, T=T)
+        yaz(T.ad, 'A', r['olcum']['yol'], r['olcum']['plaka']['medyan'], r['olcum']['plaka']['azami'], r['oturtma']['uyari'])
+        if r['olcum']['yol'] is None or abs(r['olcum']['yol']['medyan'] - 9) > tol: hata.append('%s A: yol ekseni sapması 9 birim beklenirdi: %s' % (T.ad, r['olcum']['yol']))
+        if not (7.2 - tol <= r['olcum']['plaka']['medyan'] <= 7.2 + tol): hata.append('%s A: plaka sapması ~7,2 birim beklenirdi: %s' % (T.ad, r['olcum']['plaka']['medyan']))
+        if not r['olcum']['yol_tolerans_ici'] or not r['olcum']['plaka_tolerans_ici']: hata.append('%s A: tolerans içi sayılmalıydı' % T.ad)
+        if r['tablo']['degisiklik'] != 'yok': hata.append('%s A: TABLO değişmez beklenirdi' % T.ad)
+        # B) tolerans dışı: yol 30 birim, plaka (+22,+10)
+        im = _sentetik_resim(d, 30, (22, 10), T=T); t = os.path.join(tempfile.gettempdir(), 'n184_sentetik_B.png'); im.save(t)
+        r = uygula_yaz(anahtar, t, T=T)
+        yaz(T.ad, 'B', r['olcum']['yol'], r['olcum']['plaka']['medyan'], r['olcum']['plaka']['azami'], r['tablo']['degisiklik'])
+        if r['olcum']['yol_tolerans_ici']: hata.append('%s B: yol tolerans dışı sayılmalıydı' % T.ad)
+        if r['olcum']['plaka_tolerans_ici']: hata.append('%s B: plaka tolerans dışı sayılmalıydı' % T.ad)
+        if r['tablo']['degisiklik'] != 'var': hata.append('%s B: ayrı veri beklenirdi' % T.ad)
+        elif 'spots: [' not in r['tablo']['metin']: hata.append('%s B: spots metni yok' % T.ad)
+        else:
+            x0, y0 = d['spots'][0]; ilk = r['tablo']['metin'].split('b(')[1].split(')')[0].split(', ')
+            if abs(int(ilk[0]) - (x0 + 22)) > tol or abs(int(ilk[1]) - (y0 + 10)) > tol: hata.append('%s B: yeni spot[0] (+22,+10) beklenirdi: %s' % (T.ad, ilk))
+        # R) resimden: kılavuz -> 1536 px reçete -> dünya (tuval dönüşümünün gidiş-dönüş doğruluğu + yol/yuva sayısı)
+        rc = recete_dunyadan(d, T); d2, _ = resimden(rc, anahtar, T)
+        e0 = d['paths'][0]; yol0 = TY.catmull(e0) if len(e0) > 3 else e0
+        sap = max(min(math.dist(q, w) for w in yol0) for q in d2['paths'][0][5:-5])
+        ssap = max(math.dist(a_, b_) for a_, b_ in zip(d['spots'], d2['spots']))
+        yaz(T.ad, 'R', 'yol azami sapma %.1f birim' % sap, 'yuva azami sapma %.1f birim' % ssap, 'ankraj', d2['ankraj'], d['ankraj'])
+        if sap > 6 or ssap > 1.5 * 1.875 or math.dist(d2['ankraj'], d['ankraj']) > 2 * 1.875: hata.append('%s R: resimden dönüşümü kılavuzdan saptı: yol %.1f yuva %.1f' % (T.ad, sap, ssap))
+        if T.ad == '21x9' and d2.get('ex_oneri') != 192: hata.append('21x9 R: ex önerisi 192 beklenirdi: %s' % d2.get('ex_oneri'))
+        if T.ad == '3x2' and d2.get('ex_oneri') not in (0, None): hata.append('3x2 R: ex 0 beklenirdi')
+    # C) oturt: geniş kaynak 16:9 -> 3:2 merkez kırpma (tuvalden bağımsız)
     o, rp = oturt(Image.new('RGB', (1920, 1080), (9, 9, 9)))
     if o.size != BOYUT or abs(rp['kirpma_yuzde']['sol'] - 7.81) > 0.3: hata.append('C: 16:9 -> 3:2 kırpma %%7,8 beklenirdi: %s' % rp)
     o, rp = oturt(Image.new('RGB', (1024, 1024), (9, 9, 9)))
@@ -237,32 +256,76 @@ def birlestir(ana, kol):
                 m = duzelt(bas + ana[j + 1:j + 1 + w], 3.5); return m[:len(bas) + w // 2] + ana[j + 1 + w // 2:]
     return None
 
-def resimden(recete, anahtar='harita_stage12_donus'):
-    """recete (json): kollar_px {ad: [[x,y]..]} (yol ekseni: kılavuz + kenar izleyerek rafine, yarı elle), plakalar_px [[cx,cy,w,h,skor]..] (halka şablon eşleme), ankraj_px.
-    Dönüş: d (HD.veri girdisi kopyası, paths/spots resimden) + harita_g8 ölçümü. spot y = plaka merkezi y - 24 (oyun plakayı y+24'e çizer)."""
+def recete_dunyadan(d, T):
+    """TEST/yardımcı: dünya verisinden (paths/spots/ankraj) tuval T'de 1536 px reçete (resimden'in tersi)"""
+    kol = {}
+    for i, p in enumerate(d['paths']):
+        pts = TY.catmull(p) if len(p) > 3 else list(p)
+        kol['ust' if i == 0 else 'k%d' % i] = [list(T.px(x, y, 1536)) for x, y in pts]
+    pl = [list(T.px(x, y + 24, 1536)) + [round(230 * T.birim_px(1536)), round(106 * T.birim_px(1536)), 1.0] for x, y in d['spots']]
+    return dict(kollar_px=kol, plakalar_px=pl, ankraj_px=list(T.px(*(d['ankraj'] or d['castle']), 1536)))
+
+def resimden(recete, anahtar='harita_stage12_donus', T=None, taban=None):
+    """recete (json yolu ya da sözlük): kollar_px {ad: [[x,y]..]} (yol ekseni; 1536x1024 resim pikseli), plakalar_px [[cx,cy,w,h,skor]..], ankraj_px.
+    T: tuval (varsayılan 3x2: dünya=(x*1,5, y*1,5-240); 21x9: dünya=(x/0,5333-288, y/0,5333-432)). taban: TABLO'da olmayan (paket) haritalar için taban veri sözlüğü.
+    Dönüş: d (paths/spots resimden; spot y = plaka merkezi y - 24) + harita_g8 ölçümü. G8 orta bant (ex değişmeden) üzerinden ölçülür; d['ex_oneri'] / d['ey_oneri'] = tuvalin yan/dikey manzara payı (mantıksal px)."""
     import copy, harita_g8 as G8, yuva_yarar as Y
-    r = json.load(open(recete, encoding='utf-8')); d = copy.deepcopy(HD.veri()[anahtar]); gy = HD.GY
-    cv = lambda x, y: (round(x * BIRIM_PX), round(y * BIRIM_PX + gy))
+    T = TU.al(T)
+    r = json.load(open(recete, encoding='utf-8')) if isinstance(recete, str) else recete
+    d = copy.deepcopy(taban or HD.veri()[anahtar])
+    cv = lambda x, y: tuple(round(v) for v in T.dunya(x, y, 1536))
     K = {k: duzelt(v) for k, v in r['kollar_px'].items()}; ana = K['ust']
     kollar = [ana] + [birlestir(ana, v) or v for k, v in K.items() if k != 'ust']
     d['paths'] = [[cv(x, y) for x, y in c] for c in kollar]
-    d['spots'] = [(round(p[0] * BIRIM_PX), round(p[1] * BIRIM_PX + gy - 24)) for p in r['plakalar_px']]
+    def sp(p): wx, wy = T.dunya(p[0], p[1], 1536); return (round(wx), round(wy - 24))
+    d['spots'] = [sp(p) for p in r['plakalar_px']]
     ax, ay = cv(*r['ankraj_px']); d['ankraj'] = (ax, ay); d['castle'] = (ax, ay); d['mines'] = []
-    return d, G8.olc(anahtar, d, Y.menziller())
+    g8 = G8.olc(anahtar, d, Y.menziller())
+    d['ex_oneri'], d['ey_oneri'], d['tuval'] = T.ex, T.ey, T.ad
+    return d, g8
+
+def recete_oto(img, d, T=None, W=BOYUT[0], plaka_esik=0.35):
+    """OTOMATİK reçete: kılavuz (kroki; d: paths/spots/ankraj dünya) etrafında resimden ölçülen yol ekseni sapması + plaka şablon sapması -> reçete (1536 px). img: PIL RGB, genişlik W (oturt çıktısı).
+    Yol: kılavuz boyunca 40 px'te bir dik kesitte yol rengi bitişik parçanın merkezi; ölçülemeyen yerlerde komşu sapma enterpolasyonu (kapsama oranı döner). Plaka: gradyan şablonu; skor < eşik ise kılavuz yeri.
+    Dönüş: reçete, bilgi (yol kapsama, ölçülemeyen yuvalar)"""
+    from scipy.ndimage import median_filter, gaussian_filter1d
+    T = TU.al(T); f = T.birim_px(W); k = 1536.0 / W
+    yollar = [[T.px(*q, W) for q in (TY.catmull(p) if len(p) > 3 else p)] for p in d['paths']]
+    yo = yol_ekseni(img, yollar, f=f); bilgi = dict(yol_olcum=None if yo is None else {a: round(b, 2) for a, b in yo.items() if a != 'ornek'}, kapsama=[])
+    kol = {}
+    for ci, c in enumerate(yollar):
+        P = np.array(c, np.float64); n = len(P); off = np.zeros(n); ok = False
+        if yo is not None:
+            o = [(i, v) for (cj, i, v) in yo['ornek'] if cj == ci]
+            if len(o) >= 3:
+                ii = np.array([x[0] for x in o]); vv = np.array([x[1] for x in o]); vv = median_filter(vv, 3, mode='nearest')
+                off = np.interp(np.arange(n), ii, vv); off = gaussian_filter1d(off, max(2.0, 25 * f / F)); ok = True
+        bilgi['kapsama'].append(round(len([1 for (cj, i, v) in (yo['ornek'] if yo else []) if cj == ci]) * 40 * f / F / max(1.0, float(np.sum(np.hypot(*np.diff(P, axis=0).T)))), 2))
+        Q = P.copy()
+        for i in range(n):
+            t = P[min(n - 1, i + 3)] - P[max(0, i - 3)]; ln = float(np.hypot(*t))
+            if ln > 1e-3: Q[i] += np.array([-t[1], t[0]]) / ln * off[i]
+        kol['ust' if ci == 0 else 'k%d' % ci] = (Q[::2] * k).tolist() + ([(Q[-1] * k).tolist()] if (n - 1) % 2 else [])
+    merk = [T.px(x, y + 24, W) for x, y in d['spots']]; pl = plaka_merkezleri(img, merk, f=f); pls = []; zay = []
+    for i, ((cx, cy), (dx, dy, s)) in enumerate(zip(merk, pl)):
+        if s < plaka_esik: dx = dy = 0.0; zay.append(i + 1)
+        pls.append([(cx + dx) * k, (cy + dy) * k, round(230 * f * k), round(106 * f * k), round(s, 2)])
+    bilgi['zayif_plaka'] = zay
+    return dict(kollar_px=kol, plakalar_px=pls, ankraj_px=list(np.array(T.px(*(d['ankraj'] or d['castle']), W)) * k)), bilgi
 
 def main():
-    a = [x for x in sys.argv[1:]]
+    a = sys.argv[1:]; T = TU.arg_tuval(a); a = TU.dusur(a)
     if '--resimden' in a:
-        i = a.index('--resimden'); d, o = resimden(a[i + 1], a[i + 2] if len(a) > i + 2 and not a[i + 2].startswith('--') else 'harita_stage12_donus')
-        print(json.dumps(dict(paths=d['paths'], spots=d['spots'], ankraj=d['ankraj'], g8=o), ensure_ascii=False, default=str)); return
-    if '--sentetik' in a: sys.exit(1 if sentetik() else 0)
+        i = a.index('--resimden'); d, o = resimden(a[i + 1], a[i + 2] if len(a) > i + 2 and not a[i + 2].startswith('--') else 'harita_stage12_donus', T)
+        print(json.dumps(dict(paths=d['paths'], spots=d['spots'], ankraj=d['ankraj'], ex_oneri=d['ex_oneri'], ey_oneri=d['ey_oneri'], g8=o), ensure_ascii=False, default=str)); return
+    if '--sentetik' in a: sys.exit(1 if sentetik(tuvaller=(('3x2', '21x9') if '--tuval' not in sys.argv and not any(x.startswith('--tuval=') for x in sys.argv) else (T.ad,))) else 0)
     if '--taban' in a:
         i = a.index('--taban'); anahtar = a[i + 1] if len(a) > i + 1 else 'harita_stage12_donus'
-        duzen = duzen_yukle(anahtar); im = Image.open(os.path.join(KOK, 'assets', duzen['d']['img'] + '.webp')).convert('RGB')
+        duzen = duzen_yukle(anahtar, T); im = Image.open(os.path.join(KOK, 'assets', duzen['d']['img'] + '.webp')).convert('RGB')
         r = olc(im, duzen); print(json.dumps({k: v for k, v in r.items() if k != 'yol_ornek'}, ensure_ascii=False, indent=1)); return
     pos = [x for x in a if not x.startswith('--')]
     if not pos: print(__doc__); return
-    r = uygula_yaz(pos[1] if len(pos) > 1 else 'harita_stage12_donus', pos[0], '--yaz' in a)
+    r = uygula_yaz(pos[1] if len(pos) > 1 else 'harita_stage12_donus', pos[0], '--yaz' in a, T=T)
     print(json.dumps(r, ensure_ascii=False, indent=1))
 
 if __name__ == '__main__': main()

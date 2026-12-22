@@ -10,6 +10,7 @@
 #   dokusuz   yol içi doku enerjisi / çevre zemin doku enerjisi (düz şerit = düşük)
 #   plaka     plaka ile çevresindeki zemin arası WCAG karşıtlık oranı (en kötü yuva), <3:1 kırmızı
 #   yol_sonu  boyalı yolun son çeyreğindeki karşıtlık / yolun geri kalanı (eriyip bitiyor = düşük) ve ankraj-bit uzaklığı
+#   (N209) --tuval 21x9: dunya->resim donusumu 21:9 tuvale gore (resim 2880x1920 birim kapsar; varsayilan 3x2 = eski, davranis ayni)
 #   kenar     4:3, 16:9, 19,5:9, 21:9 için açılış ölçeğinde yan düz şerit (px) ve oyun alanının görüş kenarına payı (% genişlik)
 import json, os, re, sys, math, hashlib
 import numpy as np, cv2
@@ -25,6 +26,8 @@ RAPOR = os.path.join(KOK, 'notlar', 'inceleme', 'harita_denetim.md')
 S = 768 / 3072.0                 # çalışma ölçeği: doku pikseli -> 768x512
 K_DK = 3072 / 2304.0             # dünya birimi -> doku pikseli (1,3333)
 GY = -240                        # tablo görselinin dünya y başlangıcı (G.y)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import tuval as _TU
+TUVAL = _TU.T32                  # N209: --tuval 21x9 ile TUVAL = _TU.T219 (varsayılan eski 3:2: davranış değişmez); dpx/plaka_olc/ciz buna bakar
 # eşikler (n184 kalibrasyonu: tam haritalar iyi sayıldı, eşik onların en kötüsünün üstünde; ayrıntı harita_denetim.md)
 ESIK = {'ayna': 0.55, 'tekrar': 0.70, 'sertlik': 0.28, 'dokusuz': 0.95, 'plaka': 3.0, 'yol_sonu': 0.60, 'uyum_alt': 0.25, 'uyum_ust': 1.10, 'simetri': 0.22, 'ankraj_bit': 60.0, 'yan_px': 0.5, 'alan_pay': -2.0}
 BULGU_AD = {'ayna': 'ayna/tekrar dikişi', 'sertlik': 'sert kesik yol kenarı', 'dokusuz': 'düz dokusuz yol', 'yapistirma': 'yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji)', 'plaka': 'plaka-zemin karşıtlığı <3:1',
@@ -57,8 +60,7 @@ def yukle(img, boy=768):
 
 def dpx(x, y, boy=768):
     """dünya -> çalışma pikseli"""
-    f = boy / 2304.0
-    return x * f, (y - GY) * f
+    return TUVAL.px(x, y, boy)
 
 def yol_cizgisi(d, boy=768):
     """TABLO yolunu Catmull-Rom ile yoğunlaştırır; çalışma pikseli (görsel içine kırpılmış)"""
@@ -210,7 +212,7 @@ def plaka_olc(a, d, boy=768):
     er = cv2.erode(al.astype(np.uint8), np.ones((15, 15), np.uint8)) > 0; kn = al & ~er; rim = tx[..., :3][kn].mean(0) if kn.sum() else rgb
     if kh in TINT:
         t = TINT[kh]; c = np.array([(t >> 16) & 255, (t >> 8) & 255, t & 255]) / 255.0; rgb = rgb * c; rim = rim * c
-    Lp = float(luma(rgb)); Lr = float(luma(rim)); f = boy / 2304.0; H, W = a.shape[:2]; L = luma(a)
+    Lp = float(luma(rgb)); Lr = float(luma(rim)); f = boy / TUVAL.w; H, W = a.shape[:2]; L = luma(a)
     oran = []
     for (x, y) in d['spots']:
         cx, cy = dpx(x, y + 24, boy)
@@ -341,14 +343,15 @@ def rapor_yaz(sonuc):
     open(RAPOR, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 
 def ciz(k, klasor):
-    V = veri(); d = V[k]; a = yukle(d['img'], 1536).astype(np.uint8)[..., ::-1].copy(); f = 1536 / 2304.0
+    V = veri(); d = V[k]; a = yukle(d['img'], 1536).astype(np.uint8)[..., ::-1].copy(); f = 1536 / TUVAL.w
     for c in yol_cizgisi(d, 1536): cv2.polylines(a, [np.array(c, np.int32).reshape(-1, 1, 2)], False, (0, 255, 255), 2)
     for (x, y) in d['spots']:
         cx, cy = dpx(x, y + 24, 1536); cv2.ellipse(a, (int(cx), int(cy)), (int(115 * f), int(53 * f)), 0, 0, 360, (255, 0, 255), 2)
     os.makedirs(klasor, exist_ok=True); cv2.imwrite(os.path.join(klasor, k + '_ciz.png'), a)
 
 def main():
-    a = sys.argv[1:]
+    global TUVAL
+    a = sys.argv[1:]; TUVAL = _TU.arg_tuval(a); a = _TU.dusur(a)
     if '--ciz' in a:
         k = a[a.index('--ciz') + 1]; ciz(k, a[a.index('--ciz') + 2] if len(a) > a.index('--ciz') + 2 else '.'); return
     sonuc = olc_hepsi()
