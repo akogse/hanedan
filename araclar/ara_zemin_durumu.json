@@ -1,0 +1,186 @@
+{
+ "ara_zemin_kullanan": [
+  "harita_kizilay_tam:844x390",
+  "harita_kizilay_tam:932x430",
+  "harita_stage10_donus:844x390",
+  "harita_stage10_donus:932x430",
+  "harita_stage10_tam:844x390",
+  "harita_stage10_tam:932x430",
+  "harita_stage12_donus:16x9_960x540",
+  "harita_stage12_donus:844x390",
+  "harita_stage12_donus:932x430",
+  "harita_stage12_tam:16x9_960x540",
+  "harita_stage12_tam:4x3_1024x768",
+  "harita_stage12_tam:844x390",
+  "harita_stage12_tam:932x430",
+  "harita_stage13_donus:844x390",
+  "harita_stage13_donus:932x430",
+  "harita_stage14_donus:16x9_960x540",
+  "harita_stage14_donus:4x3_1024x768",
+  "harita_stage14_donus:844x390",
+  "harita_stage14_donus:932x430",
+  "harita_stage14_tam:16x9_960x540",
+  "harita_stage14_tam:4x3_1024x768",
+  "harita_stage14_tam:844x390",
+  "harita_stage14_tam:932x430",
+  "harita_stage15_donus:844x390",
+  "harita_stage15_donus:932x430",
+  "harita_stage15_tam:844x390",
+  "harita_stage15_tam:932x430",
+  "harita_stage16_donus:844x390",
+  "harita_stage16_donus:932x430",
+  "harita_stage16_tam:844x390",
+  "harita_stage16_tam:932x430",
+  "harita_stage4_donus:844x390",
+  "harita_stage4_donus:932x430",
+  "harita_stage6_donus:844x390",
+  "harita_stage6_tam:844x390",
+  "harita_stage6_tam:932x430",
+  "harita_stage7_tam:844x390",
+  "harita_stage7_tam:932x430",
+  "harita_stage8_donus:844x390",
+  "harita_stage8_donus:932x430",
+  "harita_stage8_tam:844x390",
+  "harita_stage8_tam:932x430",
+  "harita_stage99_tam:844x390",
+  "harita_stage99_tam:932x430"
+ ],
+ "tablolar": {
+  "harita_kizilay_tam": {
+   "ex": 0,
+   "gerekli_ex": 232.0
+  },
+  "harita_stage10_donus": {
+   "ex": 0,
+   "gerekli_ex": 101.9
+  },
+  "harita_stage10_tam": {
+   "ex": 0,
+   "gerekli_ex": 158.2
+  },
+  "harita_stage11_donus": {
+   "ex": 0,
+   "gerekli_ex": 76.7
+  },
+  "harita_stage11_tam": {
+   "ex": 0,
+   "gerekli_ex": 76.7
+  },
+  "harita_stage12_donus": {
+   "ex": 0,
+   "gerekli_ex": 331.0
+  },
+  "harita_stage12_tam": {
+   "ex": 0,
+   "gerekli_ex": 393.2
+  },
+  "harita_stage13_donus": {
+   "ex": 0,
+   "gerekli_ex": 232.0
+  },
+  "harita_stage13_tam": {
+   "ex": 0,
+   "gerekli_ex": 76.7
+  },
+  "harita_stage14_donus": {
+   "ex": 0,
+   "gerekli_ex": 422.7
+  },
+  "harita_stage14_tam": {
+   "ex": 0,
+   "gerekli_ex": 367.0
+  },
+  "harita_stage15_donus": {
+   "ex": 0,
+   "gerekli_ex": 232.0
+  },
+  "harita_stage15_tam": {
+   "ex": 0,
+   "gerekli_ex": 232.0
+  },
+  "harita_stage16_donus": {
+   "ex": 0,
+   "gerekli_ex": 232.0
+  },
+  "harita_stage16_tam": {
+   "ex": 0,
+   "gerekli_ex": 232.0
+  },
+  "harita_stage1_donus": {
+   "ex": 0,
+   "gerekli_ex": 76.7
+  },
+  "harita_stage1_tam": {
+   "ex": 0,
+   "gerekli_ex": 76.7
+  },
+  "harita_stage2_donus": {
+   "ex": 0,
+   "gerekli_ex": 76.7
+  },
+  "harita_stage2_tam": {
+   "ex": 0,
+   "gerekli_ex": 76.7
+  },
+  "harita_stage3_donus": {
+   "ex": 0,
+   "gerekli_ex": 76.7
+  },
+  "harita_stage3_tam": {
+   "ex": 0,
+   "gerekli_ex": 76.7
+  },
+  "harita_stage4_donus": {
+   "ex": 0,
+   "gerekli_ex": 232.0
+  },
+  "harita_stage4_tam": {
+   "ex": 0,
+   "gerekli_ex": 76.7
+  },
+  "harita_stage5_donus": {
+   "ex": 0,
+   "gerekli_ex": 76.7
+  },
+  "harita_stage5_tam": {
+   "ex": 0,
+   "gerekli_ex": 76.7
+  },
+  "harita_stage6_donus": {
+   "ex": 0,
+   "gerekli_ex": 98.0
+  },
+  "harita_stage6_tam": {
+   "ex": 0,
+   "gerekli_ex": 175.7
+  },
+  "harita_stage7_donus": {
+   "ex": 0,
+   "gerekli_ex": 76.7
+  },
+  "harita_stage7_tam": {
+   "ex": 0,
+   "gerekli_ex": 232.0
+  },
+  "harita_stage8_donus": {
+   "ex": 0,
+   "gerekli_ex": 232.0
+  },
+  "harita_stage8_tam": {
+   "ex": 0,
+   "gerekli_ex": 232.0
+  },
+  "harita_stage99_tam": {
+   "ex": 0,
+   "gerekli_ex": 232.0
+  },
+  "harita_stage9_donus": {
+   "ex": 0,
+   "gerekli_ex": 76.7
+  },
+  "harita_stage9_tam": {
+   "ex": 0,
+   "gerekli_ex": 76.7
+  }
+ }
+}

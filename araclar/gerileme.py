@@ -1108,18 +1108,41 @@ BEKLEYEN = {
     'a4_yeni_baslayan_bot': 'A4',
     'a5_kullanim_kosullari': 'A5',
     'a5_hesap_silme_istemci': 'A5', 'a5_sohbet_istemci': 'A5', 'a5_uzaktan_kapatma_istemci': 'A5', 'a5_surum_tutarli': 'A5',
-    'g7_yerel_kayit_imzasi': 'A5',
+    'g7_yerel_kayit_imzasi': 'A5', 'duz_ara_zemin': 'B bekleniyor (Paket 11c)',
 }
-BEKLEYEN_TAVAN = 8  # N177: b13_titresim_ayari karşılandı (Ayarlar > Titreşim, We() kapalıyken çıkar); N173 Kol F: s4_ses_en_cok_3 karşılandı (V() varsayılanı 3)
+BEKLEYEN_TAVAN = 9  # N183: duz_ara_zemin eklendi (inceleyen kararı, B görselleri gelince silinir, tavan 8'e iner); N177: b13_titresim_ayari karşılandı (Ayarlar > Titreşim, We() kapalıyken çıkar); N173 Kol F: s4_ses_en_cok_3 karşılandı (V() varsayılanı 3)
+
+DAGITIM_KAPILI = {'duz_ara_zemin'}   # N183: mağaza/TestFlight modunda bekleyen sayılmaz, KIRMIZI
+DAGITIM = '--dagitim' in sys.argv or os.environ.get('HK_DAGITIM') == '1'
 
 def ana(ad, kusur, fn):
     """fn() -> sorun listesi. ad BEKLEYEN'deyse sorun olması beklenir; sorun kalmadıysa kayıt silinmeli (kırmızı)."""
     def sar():
         sorun = fn()
-        if ad in BEKLEYEN:
+        if ad in BEKLEYEN and not (DAGITIM and ad in DAGITIM_KAPILI):
             return [] if sorun else [f'artık karşılanıyor: gerileme.py BEKLEYEN listesinden {ad} satırını sil (tavan düşer)']
         return sorun
     STATIK.append((ad, kusur, sar))
+
+def _ara_zemin():
+    import harita_genislet as HG
+    rows, ara = HG.durum()
+    return [f'ara zemin kullanan: {x}' for x in ara]
+ana('duz_ara_zemin', 'N183: savaş haritasında kenar-renk düz ara zemin (geçici) görünüyor: B (genişletilmiş harita) gelmeden mağaza derlemesine girmemeli; `python araclar/gerileme.py --dagitim` KIRMIZI', _ara_zemin)
+
+@kontrol('ara_zemin_durumu_guncel', 'N183: araclar/ara_zemin_durumu.json (www_hazirla.js kapısı) tablo/alan verisinden eski kalmış')
+def _():
+    import harita_genislet as HG
+    rows, ara = HG.durum()
+    try: d = json.load(open(HG.OZEL_DOSYA, encoding='utf-8'))
+    except Exception: return ['ara_zemin_durumu.json yok: python araclar/harita_genislet.py --durum --yaz']
+    return [] if d.get('ara_zemin_kullanan') == ara else ['ara_zemin_durumu.json eski: python araclar/harita_genislet.py --durum --yaz']
+
+@kontrol('harita_genislet_sentetik', 'N183: genişletme birleştirme betiği (orta alan piksel piksel aynı, dikiş yok) sentetik testi')
+def _():
+    import harita_genislet as HG
+    return [] if HG.sentetik(True) == 0 else ['sentetik birleştirme testi başarısız']
+
 
 def _var(*d): return [f'yok: {x}' for x in d if not os.path.exists(yol(x))]
 

@@ -23319,7 +23319,7 @@ class Rs extends Phaser.Scene {
   tabloCanlandir(TB, G, k) {
     let C0 = TB.canli;
     if (!C0) return;
-    let X = (x) => G.x + x * k,
+    let X = (x) => G.x + (x + (TB.ex || 0)) * k,
       Y = (y) => G.y + y * k,
       R = () => Math.random(),
       ADD = Phaser.BlendModes.ADD;
@@ -23461,15 +23461,18 @@ class Rs extends Phaser.Scene {
     let TB = e.tablo && this.textures.exists(e.tablo.img) ? e.tablo : null;
     if (TB) {
       // tek tablo: resmin tamamı dünya; oyun alanı (0..re, 0..ue) resmin y0 bandı
+      // N183: TB.ex (mantıksal piksel) = resmin her yana genişletilmiş payı (Paket 11c, araclar/harita_genislet.py); yuva/yol/kale
+      // koordinatları aynı kalır, resim x=-ex*k'dan başlar. Canlı video ve maske yalnız orta (orijinal) alana oturur.
       let k = re / TB.sw,
-        G = (this.genis = { x: 0, y: -TB.y0 * k, w: re, h: TB.sh * k, n: hN, tablo: !0 });
+        exw = (TB.ex || 0) * k,
+        G = (this.genis = { x: -exw, y: -TB.y0 * k, w: re + 2 * exw, h: TB.sh * k, n: hN, tablo: !0, exw });
       this.add.image(G.x, G.y, TB.img).setOrigin(0).setDisplaySize(G.w, G.h).setDepth(-1020);
       let tv = tabloVideo(TB);
       if (tv && this.textures.exists(tv.key)) {
-        let v = this.add.video(G.x, G.y).setOrigin(0).setDepth(-1019).setVisible(!1),
-          mk = this.make.image({ x: G.x, y: G.y, key: tv.key, add: !1 }).setOrigin(0).setDisplaySize(G.w, G.h);
+        let v = this.add.video(G.x + exw, G.y).setOrigin(0).setDepth(-1019).setVisible(!1),
+          mk = this.make.image({ x: G.x + exw, y: G.y, key: tv.key, add: !1 }).setOrigin(0).setDisplaySize(re, G.h);
         (v.setMask(mk.createBitmapMask()),
-          v.on("created", () => v.setDisplaySize(G.w, G.h).setVisible(!0)),
+          v.on("created", () => v.setDisplaySize(re, G.h).setVisible(!0)),
           v.on("error", () => (v.destroy(), this.tabloCanlandir(TB, G, k))),
           v.on("unsupported", () => (v.destroy(), this.tabloCanlandir(TB, G, k))),
           videoAdres(tv.video, 8000).then((u) => v.scene && (v.loadURL(u, !0), v.play(!0))));

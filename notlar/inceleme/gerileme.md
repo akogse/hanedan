@@ -184,6 +184,9 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `brf_komutan_ad_arasi` | Komutan adları bitişik | statik |
 | `halka_menu_hud` | Kule menüsü HUD altında, düz bağlantı çizgisi | statik |
 | `harita_disi_dikissiz` | Harita dışı karartmasında dikiş şeritleri; N177: tablo kamerasında aynalı/gradyan dolgu geri gelmemeli | statik |
+| `duz_ara_zemin` (N183) | Savaş haritasında geçici düz kenar-renk ara zemini oyuncuya gider; karşı ölçü: tablo/alan verisinden setupCamera'nın aynasıyla 4 ekran sınıfında yan şerit hesabı (`harita_genislet.py --durum`); BEKLEYEN 'B bekleniyor'; `--dagitim` / `HK_DAGITIM=1` ve `www_hazirla.js` kapısı KIRMIZI; hesap oyun içi ölçümle (zoom_olcum.py) doğrulandı, 21:9 yalnız uyarı | statik |
+| `ara_zemin_durumu_guncel` (N183) | `araclar/ara_zemin_durumu.json` (mağaza paketi kapısı) eski kalırsa kapı yanlış geçer; karşı ölçü: dosya == hesap | statik |
+| `harita_genislet_sentetik` (N183) | Birleştirme betiği orta alanı bozar ya da dikiş bırakır; karşı ölçü: sentetik orijinal+yeni görselle orta alan piksel piksel aynı, dikiş basamağı < 2/255; gerçek model çıktısı ve göz: 11c görselleri gelince | statik |
 | `titresim_anahtari_kodda` (N177) | Titreşim anahtarı: We() kapalıyken çıkmazsa ya da düğme kaydetmezse kapatma çalışmaz; karşı ölçü: kod imzaları (Ayarlar düğmesi etiketi `settings.haptik`); gerçek titreşim cihaz | statik |
 | `tarayici_hissi_css` (N177) | Sablondan overscroll/touch-callout/user-drag/tap-highlight/user-select/touch-action/user-scalable/gesturestart/contextmenu biri düşerse oyun tarayıcı gibi hissettirir; karşı ölçü: kaynak imzası | statik |
 | `t_tarayici_hissi` (N177) | Aynı maddelerin computed style + contextmenu olayı ölçümü; iOS Safari'nin gerçek jest davranışı ve lastik kayma cihazda doğrulanır | davranış (tarayıcı) |
