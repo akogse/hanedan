@@ -18,3 +18,4 @@ Uygulama: her saatlik kontrolde ve her rapor öncesi, kimsenin sormadığı en a
 7. Taramayı ancak sorulunca başlattım → inisiyatif yok. Ders: kural yazdığım anda kendi taramamı başlatırım; her saatlik kontrolde bir ekranı taze gözle incelerim.
 8. Önce görmeden çözüm yazdım → Ders: önce 1:1 kırpıkla doğrula, sonra çöz.
 9. Geçidin kendisini hiç sorgulamamıştım (bulgular yazdırılıyor ama durdurmuyordu) → Ders: araca güvenmeden önce aracı denetlerim.
+10b. 11c-1b paketini çalışanın yuva aracına güvenip onayladım; aracın koyduğu 2 yeni yuva işe yaramazdı, giriş koşusu ve alan darlığını hiç ölçmedim → kullanıcı buldu. Ders: aracın ÇIKTISINI kendi gözümle oyuncu gibi oynatarak denetlerim (canavar nereden çıkıyor, ilk kule ne zaman vuruyor, yer var mı); kural yoksa önce kuralı yazarım (G8/G9).

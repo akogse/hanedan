@@ -57,6 +57,9 @@ Eklenen (önceden yazılmamış):
 - **G6 Hiçbir şey kayıpla cezalandırılmaz:** yenilgide de küçük ilerleme; oyuncu "boşa oynadım" demez.
 - **G7 Hile ve zaman:** günlük/haftalık sayaçlar sunucu saatine göre (çevrimdışıyken cihaz saati ileri alınarak istismar edilemez); yerel kayıt imzalı.
 
+- **G8 Harita düzeni (kullanıcı, 22 Ara 12:11):** (a) GİRİŞ KOŞUSU: her yol kolunun ilk %15'i (ve en az 3 sn yürüyüş) hiçbir yuvanın hiçbir kule menzilinde değildir — oyuncu canavarı gelirken görür; doğduğu yerde vurulmaz. (b) ALAN: oyun alanı ekran genişliğinin ≥%85'ini kullanır; kale avlusu ekranın ≤%6'sı; yol toplam uzunluğu ≥ 2,2 × ekran genişliği. (c) YUVA: her yuva yolun ≥%8'ini görür, kavşak/dönemeç gibi değerli yerlerde toplanır; arkadaki yuvanın önünü başka yuva kesmez; yola uzak, kenarda, ikinci sırada 'dolgu' yuva yok. Sayı haritanın ihtiyacına göre (bot ölçer), sabit değil. (d) Önce düzen tasarlanır, SONRA resim; resim serbest boyanır, veri resme uydurulur (resmi kurala boğmak sanatı öldürür). Test: `yuva_yarar.py` + `harita_denetim.py` mandal.
+- **G9 Harita hikâyeyi anlatır:** her haritada bölüm anlatısından 1 ODAK sahne (ışığın düştüğü, ilk bakışta okunan büyük öğe) + 2-3 ikincil hikâye öğesi; çıkartma boyutunda serpiştirilmiş nesne sayılmaz. Göz testi: haritaya 3 sn bakan kişi hikâyeyi tek cümleyle söyleyebilmeli.
+
 ## 6. Hikâye, metin ve ses
 - **H1 Dünya kitabı** (`notlar/tasarim/dunya_kitabi.md`): her karakterin adı, unvanı, sesi (konuşma biçimi), görünüşü; her yer adı; zaman çizelgesi. Metin yazan herkes buna bakar; çelişki geçitte aranır.
 - **H2 Ad politikası — KULLANICI ONAYLADI (22 Ara 01:05).** Kişi adları her dilde AYNI (Aldric, Garrik, Sarya, Velmora, Thorgar…); anlamı olan lakap ve yer adları oyuncunun dilinde ÇEVRİLİR ve her yerde aynı çeviri (TR 'Kemik Kral' / EN 'Bone King'; TR 'Kızıl Pençe Limanı' / EN 'Redclaw Harbor'; TR 'Garrik Kızıl Pençe' / EN 'Garrik Redclaw'). Bugünkü tutarsızlık (TR ekranda 'Redclaw'un Kalesi' + 'Kızıl Pençe Limanı') düzeltilir. Tam tablo dünya kitabında; geçit TR metinde EN lakap/yer adı, EN metinde TR lakap/yer adı arar; seslendirilmiş satırlar da aynı tabloya uyar (gerekirse yeniden seslendirme listesi).
@@ -130,6 +133,7 @@ Eklenen (önceden yazılmamış):
 | tarih | madde | değişiklik | neden | neyi bozabilir / karşı ölçü | test |
 |---|---|---|---|---|---|
 | 22.12 | — | Belge oluşturuldu | Kullanıcı isteği | — | anayasa_kapsam.md |
+| 22.12 | G8, G9 | Harita düzeni ve hikâye kuralları | 11c-1b reddi: yuvalar girişe çok yakın, alan dar, 2 yuva fazla, savaş/hikâye yok | Yuva sayısı ve yol uzunluğu değişir → bot denge koşusu | yuva_yarar.py, harita_denetim.py |
 | 22.12 | §0b | Tamlık yöntemi: kapsam oyundan türetilir (durum/varlık matrisi, sınıf genellemesi, kırmızı takım) | Kullanıcı: kitap eksik (kamera uçları, kapı-yol) | Matris çok büyür → öncelik: oyuncunun ilk 10 dk'da gördüğü hücreler önce | durum_matrisi.md boş hücre sayısı |
 | 22.12 | §1 A2 | Görsel paketi parça parça teslim | Kullanıcı: günlük kota | Kararı kesinleşmemiş görsel erken istenirse yeniden üretim → parça yalnız kararları kesin görsellerle | parça listesinde 'karar kesin' sütunu |
 | 22.12 | 14b | Maliyet ve kullanıcı emeği kuralı | Kullanıcı: ücretli yeni servis yok | Izgara isteklerde stil tutarsızlığı → kesimden sonra referansla renk/ölçek eşleme testi | paket başına istek sayısı + eşleme testi |
