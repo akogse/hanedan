@@ -87,6 +87,8 @@ YAMA = """() => {
 
 # N166: açık modal pencerenin (üst kat, ilk öğe karartma hariç) alfası 1 ve açılış hareketi bitmiş olmalı
 MODAL_HAZIR = "(()=>{const s=window.__game.scene.getScene('Map'); if(!s||!s.scene.isActive()) return true; const m=(s.modal||[]).slice(1); if(!m.length) return true; return !s._aciliyor && m.every(o=>(o.alpha??1)>=0.99) && s.tweens.getTweensOf(m).length===0})()"
+MODAL_VAR = "(()=>{const s=window.__game.scene.getScene('Map'); return !!s&&(s.modal||[]).length>1})()"
+MODAL_TANI = "(()=>{const s=window.__game.scene.getScene('Map'); const m=(s.modal||[]).slice(1); return {simdi:Date.now(), acilis:(s.__pa||[]).map(t=>Date.now()-t), aciliyor:s._aciliyor, oge:m.map((o,i)=>[i,o.type,o.alpha,s.tweens.getTweensOf(o).length]).filter(x=>x[2]<0.99||x[3]>0)}})()"
 EMOJI = re.compile(u'[\u2139\u2194-\u21ff\u2300-\u23ff\u2460-\u24ff\u25a0-\u27bf\u2b00-\u2bff\U0001F000-\U0001FAFF]')
 
 def ic_alan(o):
@@ -281,8 +283,12 @@ def main():
                 pg.wait_for_function("window.__game.textures.exists('kule_zemin')&&!window.__game.scene.isActive('Arka')", timeout=150000)
                 pg.evaluate(YAMA)
                 sonuc = {}
-                def cek(ad, bek):
-                    # N166: modal pencere tam açık değilken (açılış hareketi/yarı saydam) kare çekilmez; zemin ölçülür
+                def cek(ad, bek, modal_bekle=False):
+                    # N166: modal pencere tam açık değilken (açılış hareketi/yarı saydam) kare çekilmez; zemin ölçülür.
+                    # modal_bekle: pencere görseli sonradan yüklenip geç açılabilir (sayfaIste): önce pencerenin VAR olması beklenir
+                    if modal_bekle:
+                        try: pg.wait_for_function(MODAL_VAR, timeout=40000)
+                        except Exception: pass
                     try: pg.wait_for_function(MODAL_HAZIR, timeout=12000)
                     except Exception: pass
                     pg.wait_for_timeout(bek); png = os.path.join(klasor, '_tmp.png'); pg.locator('canvas').first.screenshot(path=png)
@@ -290,7 +296,7 @@ def main():
                     dokum = yazi_dok(png, d, cw * 3 / d['W'])
                     panel = pg.evaluate("()=>(document.body.innerText.match(/HATA #\\d+[^\\n]*/g)||[]).slice(0,2)")
                     for h in hata[:2] + panel: ihl.append({'tur': 'eksik_doku', 'metin': h, 'kutu': [0, 0, 10, 10], 'ek': 'hata'})
-                    if not pg.evaluate(MODAL_HAZIR): ihl.append({'tur': 'zemin_yok', 'metin': 'modal pencere 12 sn sonra tam açık değil (alfa<0.99 ya da hareket sürüyor)', 'kutu': [0, 0, 10, 10], 'ek': 'panel_zemini_var'})
+                    if not pg.evaluate(MODAL_HAZIR): ihl.append({'tur': 'zemin_yok', 'metin': 'modal pencere 12 sn sonra tam açık değil: ' + str(pg.evaluate(MODAL_TANI)), 'kutu': [0, 0, 10, 10], 'ek': 'panel_zemini_var'})
                     hata.clear(); k = cw * 3 / d['W']
                     isaretle(png, d, ihl, os.path.join(klasor, ad + '.jpg'), k); os.remove(png)
                     sonuc[ad] = {'ihlal': ihl, 'kucuk': kucuk, 'cizim': cizim, 'yazi': dokum}
@@ -312,6 +318,7 @@ def main():
                     pg.wait_for_function("window.__game.scene.isActive('Map')&&!window.__game.scene.getScene('Map').load.isLoading()", timeout=60000); pg.wait_for_timeout(5000)
                 if not SEC or any(a in SEC for a, _ in HARITA):
                     ac_harita()
+                    pg.evaluate("()=>{const s=window.__game.scene.getScene('Map'); const o=s.pencereAc.bind(s); s.__pa=[]; s.pencereAc=function(){s.__pa.push(Date.now()); return o()}}")  # N166 tanı: pencere kaç kez ve ne zaman açıldı
                     for ad, js in HARITA:
                         if SEC and ad not in SEC: continue
                         if EK: pg.evaluate(E.SES_KUR); pg.evaluate("()=>{window.__game.scene.getScene('Map').children.list.filter(o=>o.depth>=190&&o.active).forEach(o=>o.destroy()); window.__ses.length=0}")
@@ -321,7 +328,7 @@ def main():
                         if js:
                             try: pg.wait_for_function(f"(()=>{{const s={M}; return s.modal?.length>0 && !s._aciliyor}})()", timeout=8000)
                             except Exception: pass
-                        cek(ad, 2500)
+                        cek(ad, 2500, bool(js))
                 for ad, sid, js, bek in SAVAS:
                     if SEC and ad not in SEC: continue
                     try:

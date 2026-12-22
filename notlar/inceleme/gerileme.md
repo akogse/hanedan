@@ -9,6 +9,7 @@ Statik kontrollerin çoğu düzeltmenin kod imzasını arar: düzeltme kaybolurs
 |---|---|---|
 | `t_magaza_demo` | N148-3: mağaza paketinde demo etiketi / örnek fiyat | tarayıcı: dagitim ve Capacitor taklidiyle mağaza pencereleri |
 | `panel_zemini_var` | N166: modal pencere açılış hareketinin ortasında (alfa<1) çekilip panel zemini yok sanıldı | geçit her modal karede `MODAL_HAZIR` (üst kat alfası ≥0,99, tween yok) bekler; 12 sn sonra hâlâ değilse `zemin_yok` KIRMIZI. Neyi bozabilir: kalıcı animasyonlu modal öğesi (üst katta sonsuz tween) yanlış kırmızı verir; karşı ölçü: 12 sn zaman aşımı yalnız hareketi doğrular, zemin için `us()` içinde brf_zemin imzası da aranır. |
+| `t_tween_yetim_sayac` | N166: brifing kapanışındaki yetim tween temizliği `addCounter` açılış sayacını (hedefi düz nesne) öldürüyordu; `_aciliyor` takılı kalıp pencere yeniden sığdırması kapanıyordu | imza: temizlik yalnız `scene` alanı olup boş olan (yok edilmiş GameObject) hedefleri siler. Neyi bozabilir: gerçek yetim tween'ler yine silinmeli; karşı ölçü: geçit `panel_zemini_var` (`zemin_yok`) |
 | `arayuz_mandal` | N134: bileşen dışı serbest yazı (Plaka/Kurdele/Dugme/Kutu dışında add.text) | `kaynak/arayuz.js` dışındaki add.text sayısı `ARAYUZ_TAVAN`dan farklıysa (hedef 0) |
 | `dagitim_isareti` | N148-3: paket dağıtım diye işaretlenmiyor | `www_hazirla.js` statik |
 | `ucan_saldiri_yok` | N148-4: uçan düşmanın hiç oynamayan saldırı animasyonu kayıtlı | tanım statik |

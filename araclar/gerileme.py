@@ -387,6 +387,7 @@ def tavan(ad, kusur, desen, en_cok):
         return [f'{desen}: {n} > tavan {en_cok}'] if n > en_cok else []
     STATIK.append((ad, kusur, fn))
 
+var('t_tween_yetim_sayac', 'N166: brifing kapanırken yetim tween temizliği düz hedefli sayaç tween\'ini (pencere açılış sayacı) öldürüp _aciliyor\'u takılı bırakıyordu', r'tw\.targets\?\.some\(\(x\) => x && "scene" in x && !x\.scene\)')
 @kontrol('panel_zemini_var', 'N166: modal pencere yarı saydam (açılış hareketi sürerken) çekilmiş kare; panel zemini yok sanılıyor / harita yazı arkasından sızıyor')
 def _panel_zemini_var():
     g = oku('araclar/kalite_gecidi.py'); out = []

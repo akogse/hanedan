@@ -2,10 +2,10 @@
 
 | rol | yazı sayısı | küçük (<39) | kontrast <4.5 | farklı boy sayısı |
 |---|---|---|---|---|
-| deger | 422 | 0 | 9 | 20 |
+| deger | 438 | 0 | 10 | 20 |
 | dugme | 274 | 12 | 0 | 17 |
-| etiket | 1231 | 45 | 0 | 28 |
-| govde | 168 | 18 | 0 | 20 |
+| etiket | 1271 | 45 | 0 | 28 |
+| govde | 177 | 18 | 0 | 20 |
 
 ## Kural dışı satırlar
 
@@ -48,8 +48,8 @@
 | en_932x430 | ayarlar | govde | dynastysiege.support@gmail.com | 37 | 18.7 |
 | en_932x430 | ayarlar | etiket | Version 0.9.0 | 38 | 8.84 |
 | en_932x430 | brifing_5 | deger | 1 | 50 | 4.47 |
-| en_932x430 | brifing_16 | deger | 1 | 47 | 4.41 |
-| en_932x430 | brifing_32 | deger | 1 | 49 | 4.49 |
+| en_932x430 | brifing_16 | deger | 1 | 47 | 4.38 |
+| en_932x430 | brifing_32 | deger | 1 | 49 | 4.48 |
 | en_932x430 | zafer | etiket | The castle took no wounds | 38 | 18.71 |
 | tr_844x390 | harita | etiket | SONSUZ Rekor: 0 | 36 | None |
 | tr_844x390 | harita | etiket | GÜNÜN SAVAŞI Devler Yürüyor | 37 | None |
@@ -95,3 +95,4 @@
 | tr_932x430 | ayarlar | etiket | Açık | 38 | 10.48 |
 | tr_932x430 | ayarlar | govde | dynastysiege.support@gmail.com | 37 | 18.7 |
 | tr_932x430 | ayarlar | etiket | Sürüm 0.9.0 | 38 | 8.83 |
+| tr_932x430 | brifing_32 | deger | 1 | 48 | 4.43 |
