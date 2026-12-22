@@ -389,6 +389,16 @@ def tavan(ad, kusur, desen, en_cok):
     STATIK.append((ad, kusur, fn))
 
 var('t_tween_yetim_sayac', 'N166: brifing kapanırken yetim tween temizliği düz hedefli sayaç tween\'ini (pencere açılış sayacı) öldürüp _aciliyor\'u takılı bırakıyordu', r'tw\.targets\?\.some\(\(x\) => x && "scene" in x && !x\.scene\)')
+@kontrol('yuva_kapsami', 'N174: yazı taşıyan görselin iç yuvası yuvalar.json\'da yoksa geçit kırmızı verir (yuvasi_yok); bilinen taşıyıcıların yuvası tanımlı')
+def _yuva_kapsami():
+    out = []
+    g = oku('araclar/kalite_gecidi.py')
+    if 'yuvasi_yok' not in g: out.append("kalite_gecidi.py: yuvasi_yok (yuvası olmayan plaka kırmızı) kontrolü yok")
+    y = json.loads(oku('araclar/yuvalar.json'))
+    for k in ('bar_cerceve_dost', 'brf_kahraman_yuva', 'karsi_saldiri_karti', 'dugme_yuvarlak'):
+        if k not in y: out.append(f"yuvalar.json: {k} yuvası yok")
+    return out
+
 @kontrol('sabit_fiyat_metni', 'N171: kodda/harness çiziminde sabit "$" ya da "₺" fiyat metni (fiyat HER ZAMAN mağazadan yerel gelir; ANAYASA 7)')
 def _sabit_fiyat_metni():
     out = []

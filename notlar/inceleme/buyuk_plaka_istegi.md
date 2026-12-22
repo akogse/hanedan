@@ -15,3 +15,7 @@ Kural: yazı rol boyunda kalır (küçültme yok); plaka yazıya göre büyür. 
 
 ## 3. z_fiyat_plakasi (260x87)
 - Yuva [0,13-0,87] x [0,19-0,81] → yüksekliğin %62'si. Fiyat/sayı plakalarında dikey %70 kuralı için plaka yüksekliği ≥ rakam harf yüksekliği / (0,7*0,62) ≈ 65 birim; bileşen şu an 80-84 kullanıyor, sorun yok. Üç parçalı daha uzun bir sürüm (ikon yuvalı) istenir.
+
+## F50 (N173, P1): giriş kimlik seçimi kartları — resim yok
+
+Üç kimlik kartında (Hükümdar/Komutan/... `identity.*`) kart amacı olan resim görünmüyor: resim yuvası ince gökyüzü şeridi, iç alan düz koyu mavi metin kutusu. Kodla çözülmez (resim çizilmez). İSTEK: 3 adet kimlik kartı resmi (her biri kimliği anlatan portre/simge sahnesi, kart oranı yaklaşık 3:4, üstte ~%55 resim penceresi, altında yazı yuvası) + `araclar/yuvalar.json` için iç yuva ölçüsü. Kod tarafı hazır olunca resim dosyası eklenir; o zamana kadar metin kutusu kartın alt yarısında dengeli kalır.

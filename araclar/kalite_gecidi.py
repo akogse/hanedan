@@ -162,6 +162,8 @@ def yazi_dok(png, d, k):
 
 YUVA = {k: v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'yuvalar.json'), encoding='utf-8')).items() if k[0] != '_'}
 
+YUVASIZ_IZIN = re.compile(r'(panel_|dg_|ikon_|ui_|brf_zemin|sahne_|harita_|arka|zemin|perde|bilgi_balonu|z_isik|ganimet_|kahraman_[a-z]+_portre)')  # çerçeve/düğme/zemin: yuvası ic_alan'da ya da dekor
+
 def yuva_denetle(d, ekle):
     # N130-B: yazı/ikon, üstüne konduğu görselin iç yuvasında ve dikeyde ortada olmalı (yalnız çerçeve taşması yetmez)
     W, HH, u = d['W'], d['H'], d['ust']
@@ -173,7 +175,10 @@ def yuva_denetle(d, ekle):
         for o in reversed(u[:i]):
             if o['metin'] or o['key'] in ('', '__WHITE', '__DEFAULT') or o['key'].startswith('ikon_') or o['w'] * o['h'] > 0.6 * W * HH or o['alfa'] < 0.35: continue
             if not (o['x'] <= cx <= o['x'] + o['w'] and o['y'] <= cy <= o['y'] + o['h']): continue
-            if o['key'] not in YUVA: break
+            if o['key'] not in YUVA:
+                # N174: yazı taşıyan görselin iç yuvası yuvalar.json'da yoksa kırmızı (eskiden sessizce atlanıyordu); yuvasız izinli: dekor/zemin/ikon
+                if yazi and not YUVASIZ_IZIN.match(o['key']): ekle('yuva', t, f"{o['key']} yuvasi_yok (araclar/yuvalar.json'a iç yuva ekle)")
+                break
             # mürekkep kutusu: yazı kutusunun üst/alt iç boşluğu (satır yüksekliğinin ~%20'si) sayılmaz
             if yazi:
                 sh = t['h'] / (t['metin'].count('\n') + 1); x0, x1, y0, y1 = t['x'] + 3, t['x'] + t['w'] - 3, t['y'] + 0.22 * sh, t['y'] + t['h'] - (0.3 if re.fullmatch(r'[^a-zçğıöşüA-ZÇĞİÖŞÜ]+', t['metin']) else 0.22) * sh

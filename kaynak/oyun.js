@@ -4896,7 +4896,7 @@ var $t = {
   "guc.k.ganimet": "Ganimetler",
   "hero.thorgar.passive": "Demirci ustası: Balista ve Rün Taşı %20 daha güçlü, kule kurma ve yükseltme %10 ucuz. Büyüye dirençlilere karşı.",
   "hero.thorgar.passiveK": "Demirci ustası · büyüye dirençlilere karşı",
-  "hero.thorgar.passiveS": "Demirci ustası: Balista ve Rün %20 güçlü, kurma ve yükseltme %10 ucuz.",
+  "hero.thorgar.passiveS": "Demirci ustası: Balista ve Rün +%20, kurma/yükseltme %10 ucuz.",
   "hero.thorgar.passiveS.tam": "Demirci ustası: Balista ve Rün Taşı %20 güçlü, kule kurma ve yükseltme %10 ucuz. Büyüye dirençlilere karşı.",
   "kat.kilit": "{n}. bölümde katılır",
   "kat.ust": "Saflarına katıldı",
@@ -19088,8 +19088,8 @@ class _s extends Phaser.Scene {
               BW = 370,
               oran = son ? (n - onc) / (son - onc) : 1;
             g.destroy();
-            ic.add(gorselCubuk(this, x + 70, y + 34, BW, 80, oran, kd >= 4 ? "bar_dolgu_kalkan" : "bar_dolgu_altin"));
-            ic.add(this.add.text(x + 70 + BW * 0.92, y + 64, son ? m("usta.ilerle", { a: n.toLocaleString(Ue()), b: son.toLocaleString(Ue()) }) : m("usta.tavan", { a: n.toLocaleString(Ue()) }), z(22, "#b9b29e", "800")).setOrigin(1, 0.5));
+            ic.add(gorselCubuk(this, x + 70, y + 30, BW, 58, oran, kd >= 4 ? "bar_dolgu_kalkan" : "bar_dolgu_altin"));
+            ic.add(this.add.text(x + 70 + BW * 0.92, y + 90, son ? m("usta.ilerle", { a: n.toLocaleString(Ue()), b: son.toLocaleString(Ue()) }) : m("usta.tavan", { a: n.toLocaleString(Ue()) }), z(22, "#b9b29e", "800")).setOrigin(1, 0.5));
           });
         },
         basarimCiz = () => {
@@ -19421,7 +19421,7 @@ class _s extends Phaser.Scene {
       });
       t.add(this.add.text(0, -PH / 2 + 206, m(sekme === "sefer" ? "etk.alt.sefer" : "etk.alt"), { ...z(30, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5));
       let KW = 520, // çerçeve kalınlığı kadar geniş: yazı küçülmeden içinde kalır
-        KH = 580,
+        KH = 604,
         kartCiz = (i, o) => {
           let x = (i - 1) * (KW + 18),
             c = this.add.container(x, 86);
@@ -19434,9 +19434,9 @@ class _s extends Phaser.Scene {
             (g.fillStyle(0, 0.45), g.fillRoundedRect(-KW / 2, -KH / 2, KW, KH, 26), g.lineStyle(3, o.hazir ? 14200904 : 6052956, 1), g.strokeRoundedRect(-KW / 2, -KH / 2, KW, KH, 26), c.add(g));
           }
           o.ust(c);
-          c.add(sigdir(this.add.text(0, -KH / 2 + 192, G(o.ad), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: o.acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2), KW - 124));
+          c.add(sigdir(this.add.text(0, -KH / 2 + 208, G(o.ad), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: o.acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2), KW - 124));
           // açıklama satır satır: her satır tek satır kalır, sığmazsa küçülür (satır kayması yok)
-          [].concat(o.d).forEach((sat, k) => c.add(sigdir(this.add.text(0, -KH / 2 + 238 + k * 40, sat, z(30, k ? "#ffcf7a" : "#e9e1cc", "800")).setOrigin(0.5), KW - 104)));
+          [].concat(o.d).forEach((sat, k) => c.add(sigdir(this.add.text(0, -KH / 2 + 252 + k * 38, sat, z(30, k ? "#ffcf7a" : "#e9e1cc", "800")).setOrigin(0.5), KW - 104)));
           if (o.odul) {
             // "40 hazine · 50 elmas": iki ayrı ödül iki satır, her satırın kendi simgesi (tek elmas simgesi hazineyi de elmas gibi gösteriyordu)
             let sat = o.odul.split(" \u00b7 ");
@@ -19518,10 +19518,10 @@ class _s extends Phaser.Scene {
           let hz = this.miniHazir(k);
           kartCiz(i, {
             ust: (c) => {
-              c.add(Ae(this, 0, -KH / 2 + 100, 76, "kahraman_" + kim + "_portre", he[kim].color));
+              c.add(Ae(this, 0, -KH / 2 + 92, 60, "kahraman_" + kim + "_portre", he[kim].color));
               if (M("brf_kahraman_yuva")) {
                 let fr = this.add.image(0, 0, "brf_kahraman_yuva");
-                (fr.setScale((76 * 2 + 8) / 0.743 / fr.width), fr.setY(-KH / 2 + 100 - (0.494 - 0.5) * fr.displayHeight), c.add(fr));
+                (fr.setScale((60 * 2 + 8) / 0.743 / fr.width), fr.setY(-KH / 2 + 92 - (0.494 - 0.5) * fr.displayHeight), c.add(fr));
               }
               if (M(ik)) c.add(wt(C(this, 110, -KH / 2 + 140, ik, 1).setOrigin(0.5), 96));
             },
