@@ -884,7 +884,7 @@ A single short muffled burst of fire exploding on impact, followed by a thin met
 ---
 
 ############################################################
-E · SANAT YÖNETİMİ SESLERİ (N155) — ÜRETİLMEZ: ElevenLabs ödemesi başarısız, onay_bekleyen'de bekliyor
+E · SANAT YÖNETİMİ SESLERİ (N155; N173 Kol F'de üretilir: 144,145,146,148-151; 147 döngü ambiyans sonraki tura)
 ############################################################
 
 [144] parsomen_acilis.mp3   (SFX · 1,2 sn)
@@ -933,4 +933,46 @@ A wooden stake driven into hard soil with one firm thud, followed by a short clo
 Nerede: Kahraman galerisinde kart değiştirme.
 ---
 One soft footstep on a stone floor inside a large hall, slight cold echo, then silence. Dry, no music, no voice.
+---
+
+[152] kadife_hisirti.mp3   (SFX · 0,7 sn)
+Nerede: Kahraman kartı çevirme / kahraman tacı penceresi açılışı (kadife).
+---
+A heavy velvet cloth being drawn aside and settling: one soft, thick, muffled fabric swish. Short dry close-mic foley, no music, no voice, no long tail.
+---
+
+[153] sikke_dokum.mp3   (SFX · 0,8 sn)
+Nerede: Satın alma ve altın/elmas sayacının dolması (sikkeler avuca/taşa dökülür).
+---
+A few gold coins poured from a hand onto a stone slab: short bright clinks, then a quick settle. Short dry close-mic foley, no music, no voice, no long tail.
+---
+
+[154] elmas_cingirti.mp3   (SFX · 0,6 sn)
+Nerede: Elmas sayacı artışı ve elmas ödülü (kristal ince çınlama).
+---
+A single cut gemstone set down on polished stone with one small crystal clink and a faint glassy ring. Short dry close-mic foley, no music, no voice, no long tail.
+---
+
+[155] plaka_yerlesme.mp3   (SFX · 0,5 sn)
+Nerede: Ad plakası/kimlik plakası ve taş kart ekranda yerleşirken.
+---
+A thin engraved metal plate snapping into a stone socket: one crisp click and a tiny muted settle. Short dry close-mic foley, no music, no voice, no long tail.
+---
+
+[156] parsomen_kapanis.mp3   (SFX · 0,8 sn)
+Nerede: Brifing ve vakayiname parşömen/sayfa penceresi kapanışı.
+---
+A parchment scroll being rolled up and a ribbon tied: dry paper crinkle, one soft tug. Short dry close-mic foley, no music, no voice, no long tail.
+---
+
+[157] sandik_kapak_kapanis.mp3   (SFX · 0,7 sn)
+Nerede: Hazine/sandık penceresi kapanışı.
+---
+A heavy wooden chest lid swung shut with a dull wooden thud and a short iron latch click. Short dry close-mic foley, no music, no voice, no long tail.
+---
+
+[158] tas_kaydirma.mp3   (SFX · 0,6 sn)
+Nerede: Kahraman galerisinde kaydırma (taş levha kayar).
+---
+A heavy stone slab sliding a short distance on stone with a low gritty scrape, ending in a soft stop. Short dry close-mic foley, no music, no voice, no long tail.
 ---
