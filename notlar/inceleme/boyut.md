@@ -1,5 +1,7 @@
 # Boyut raporu (N173-H / N174, 22 Ara 2026)
 
+Çapraz bağ: kategori dökümü ve N185 bütçe kararı `notlar/boyut.md` dosyasında.
+
 Ölçüm: GitHub Actions `android.yml` (ilk 50959668031; PAD'li 50971567099; kontrol 50969183116 (k) ve 50971567431 (w)), imzasız release AAB; sayılar AAB içi sıkıştırılmış MB. Ayrıntı ve yöntem: `notlar/play_kurulum.md` "Boyut".
 
 ## Önce / sonra
