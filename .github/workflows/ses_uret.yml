@@ -1,15 +1,9 @@
 # ElevenLabs API ile oyun seslerini ticari lisanslı planla üretir. Anahtar: depo gizli değişkeni ELEVENLABS_API_KEY.
-# Çıktı depo geçmişine YAZILMAZ: geçmişsiz 'ses-cikti' dalına konur; dinlenip seçilenler oyuna ayrıca eklenir.
+# Çıktı depo geçmişine YAZILMAZ: geçmişsiz 'ses-cikti-n173' dalına konur; dinlenip seçilenler oyuna ayrıca eklenir.
 name: ses_uret
 on:
-  workflow_dispatch:
-    inputs:
-      secim:
-        description: "deneme | sfx | muzik | hepsi | dosya adları (virgülle) | tts | tts:dosya adları"
-        default: "deneme"
-      varyasyon:
-        description: "her ses için örnek sayısı (müzik 1)"
-        default: "2"
+  push:
+    branches: [ses-tetik-n173]
 permissions:
   contents: write
 jobs:
@@ -24,19 +18,19 @@ jobs:
       - name: "Üret"
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          SECIM: ${{ inputs.secim }}
-          VAR: ${{ inputs.varyasyon }}
+          SECIM: parsomen_acilis.mp3,sandik_mentese_sikke.mp3,sancak_acilis.mp3,demir_levha_tik.mp3,deri_hisirti.mp3,ahsap_kazik.mp3,tas_adim.mp3,kadife_hisirti.mp3,sikke_dokum.mp3,elmas_cingirti.mp3,plaka_yerlesme.mp3,parsomen_kapanis.mp3,sandik_kapak_kapanis.mp3,tas_kaydirma.mp3
+          VAR: 2
         run: |
           set -euo pipefail
           test -n "$ELEVENLABS_API_KEY" || { echo "ELEVENLABS_API_KEY gizli değişkeni yok"; exit 1; }
           python araclar/ses_uret.py "$SECIM" "$VAR"
-      - name: "Çıktıyı geçmişsiz ses-cikti dalına yaz"
+      - name: "Çıktıyı geçmişsiz ses-cikti-n173 dalına yaz"
         if: always()
         run: |
           set -euo pipefail
           test -d cikti || exit 0
           cd cikti
-          git init -q -b ses-cikti
+          git init -q -b ses-cikti-n173
           git config user.name "ses-bot"; git config user.email "ses-bot@users.noreply.github.com"
-          git add -A && git commit -qm "ses_uret çıktısı (${{ github.run_id }}, ${{ inputs.secim }})"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ses-cikti
+          git add -A && git commit -qm "ses_uret çıktısı (${{ github.run_id }}, parsomen_acilis.mp3,sandik_mentese_sikke.mp3,sancak_acilis.mp3,demir_levha_tik.mp3,deri_hisirti.mp3,ahsap_kazik.mp3,tas_adim.mp3,kadife_hisirti.mp3,sikke_dokum.mp3,elmas_cingirti.mp3,plaka_yerlesme.mp3,parsomen_kapanis.mp3,sandik_kapak_kapanis.mp3,tas_kaydirma.mp3)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ses-cikti-n173
