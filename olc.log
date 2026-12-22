@@ -1,0 +1,16 @@
+anim_kh_zafer_velmora {'uastc_baz': (4502, np.float32(40.4), 0.997), 'etc1s_q128': (831, np.float32(29.4), 0.96), 'etc1s_q192': (1010, np.float32(31.1), 0.97), 'etc1s_q255': (1081, np.float32(31.8), 0.974), 'uastc_rdo1': (4119, np.float32(39.0), 0.994)}
+anim_kh_zafer_thorgar {'uastc_baz': (4320, np.float32(40.5), 0.997), 'etc1s_q128': (798, np.float32(29.8), 0.961), 'etc1s_q192': (970, np.float32(31.4), 0.971), 'etc1s_q255': (1035, np.float32(32.0), 0.975), 'uastc_rdo1': (4095, np.float32(39.1), 0.995)}
+anim_kh_zafer_aldric {'uastc_baz': (3798, np.float32(41.8), 0.998), 'etc1s_q128': (699, np.float32(30.8), 0.976), 'etc1s_q192': (862, np.float32(32.4), 0.982), 'etc1s_q255': (928, np.float32(32.9), 0.984), 'uastc_rdo1': (3470, np.float32(40.6), 0.996)}
+anim_kh_zafer_sarya {'uastc_baz': (3718, np.float32(40.1), 0.997), 'etc1s_q128': (724, np.float32(30.0), 0.96), 'etc1s_q192': (868, np.float32(31.7), 0.971), 'etc1s_q255': (928, np.float32(32.3), 0.975), 'uastc_rdo1': (3398, np.float32(38.8), 0.993)}
+anim_kule_maden_dal_darphane_bekle {'uastc_baz': (2819, np.float32(37.1), 0.997), 'etc1s_q128': (487, np.float32(23.5), 0.902), 'etc1s_q192': (639, np.float32(25.1), 0.932), 'etc1s_q255': (694, np.float32(26.4), 0.95), 'uastc_rdo1': (2810, np.float32(36.8), 0.997)}
+anim_kule_simyaci_dal_veba_saldiri {'uastc_baz': (2759, np.float32(40.2), 0.995), 'etc1s_q128': (585, np.float32(28.5), 0.934), 'etc1s_q192': (719, np.float32(30.8), 0.953), 'etc1s_q255': (773, np.float32(32.0), 0.961), 'uastc_rdo1': (2447, np.float32(39.4), 0.992)}
+anim_kule_ayaz_2_bekle {'uastc_baz': (2728, np.float32(38.1), 0.998), 'etc1s_q128': (482, np.float32(24.6), 0.923), 'etc1s_q192': (631, np.float32(26.8), 0.952), 'etc1s_q255': (687, np.float32(28.3), 0.967), 'uastc_rdo1': (2710, np.float32(37.9), 0.997)}
+anim_kule_ayaz_3_bekle {'uastc_baz': (2657, np.float32(37.0), 0.997), 'etc1s_q128': (481, np.float32(23.7), 0.928), 'etc1s_q192': (629, np.float32(25.9), 0.955), 'etc1s_q255': (685, np.float32(27.4), 0.97), 'uastc_rdo1': (2641, np.float32(36.8), 0.997)}
+
+| ayar | toplam MB | baza oran | esigi gecen dosya |
+|---|---|---|---|
+| uastc_baz | 26.7 | 1.00 | 8 / 8 |
+| etc1s_q128 | 5.0 | 0.19 | 0 / 8 |
+| etc1s_q192 | 6.2 | 0.23 | 0 / 8 |
+| etc1s_q255 | 6.7 | 0.25 | 0 / 8 |
+| uastc_rdo1 | 25.1 | 0.94 | 8 / 8 |
