@@ -1,0 +1,321 @@
+{
+ "_aciklama": "s2 (Yanık Değirmen / Taşkın Çayırı): ortak arazi+yol+yuva, iki an (tam: gece alevi, dönüş: fırtına+sel). tek kol: sol alttan girer, sol-ortada tırmanır, üstte yay çizer, sağ-ortadan iner, alt çayırdan kaleye. Hikâye: araclar/hikaye32.py + kol-metin hikaye_dolgu.json '4' (g9 taslağı, onay bekliyor).",
+ "zemin": [
+  70,
+  78,
+  50
+ ],
+ "ankraj": [
+  1880,
+  760
+ ],
+ "kale_g": 440,
+ "yuva_n": 12,
+ "yuva_min": 12,
+ "kollar": {
+  "ana": [
+   [
+    -100,
+    930
+   ],
+   [
+    300,
+    890
+   ],
+   [
+    560,
+    780
+   ],
+   [
+    640,
+    560
+   ],
+   [
+    760,
+    380
+   ],
+   [
+    960,
+    270
+   ],
+   [
+    1200,
+    270
+   ],
+   [
+    1380,
+    380
+   ],
+   [
+    1440,
+    560
+   ],
+   [
+    1420,
+    720
+   ],
+   [
+    1500,
+    850
+   ],
+   [
+    1650,
+    880
+   ],
+   [
+    1760,
+    830
+   ],
+   [
+    1880,
+    760
+   ]
+  ]
+ },
+ "arazi": [
+  {
+   "ad": "orman_ust",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     -240
+    ],
+    [
+     2304,
+     -240
+    ],
+    [
+     2304,
+     30
+    ],
+    [
+     1700,
+     60
+    ],
+    [
+     1300,
+     50
+    ],
+    [
+     900,
+     60
+    ],
+    [
+     500,
+     50
+    ],
+    [
+     200,
+     70
+    ],
+    [
+     0,
+     50
+    ]
+   ],
+   "renk": [
+    30,
+    70,
+    40
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "orman_alt",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     1010
+    ],
+    [
+     500,
+     1000
+    ],
+    [
+     1000,
+     1020
+    ],
+    [
+     1500,
+     1005
+    ],
+    [
+     1900,
+     1015
+    ],
+    [
+     2304,
+     1005
+    ],
+    [
+     2304,
+     1296
+    ],
+    [
+     0,
+     1296
+    ]
+   ],
+   "renk": [
+    30,
+    70,
+    40
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kale_tepesi_dis_sur",
+   "tip": "poly",
+   "nokta": [
+    [
+     1960,
+     100
+    ],
+    [
+     2304,
+     100
+    ],
+    [
+     2304,
+     1005
+    ],
+    [
+     2000,
+     1005
+    ],
+    [
+     2030,
+     700
+    ],
+    [
+     1960,
+     420
+    ]
+   ],
+   "renk": [
+    110,
+    100,
+    105
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "yanik_degirmen",
+   "tip": "elips",
+   "nokta": [
+    540,
+    190,
+    110,
+    70
+   ],
+   "renk": [
+    120,
+    80,
+    60
+   ],
+   "engel": "kacin"
+  }
+ ],
+ "arazi_en": "a low open farm meadow in a river plain. A dark pine and oak tree line fills the top edge and the bottom edge; a small stream runs behind the trees at the top. The road enters at the left edge low in the picture, climbs the left-centre, arches over a low grassy rise in the upper middle, comes down the right-centre in a long soft curve and runs east along the bottom meadow to the castle courtyard on the right: ONE continuous road, no junctions, no crossings. In the upper left, on a low grassy rise left of the climbing road, stands the mill with its waterwheel; the open fields under the arch and between the road and the mill (stubble, hay ricks, a few boulders) are calm ground where the tower plates go. Right third: the village granary-keep's low stone outer wall and fence at the foot of a rise; the castle's courtyard is at its foot and the road arrives at it along the bottom meadow.",
+ "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (lower left), climbs the left-centre of the picture, arches over a low grassy rise in the upper middle, comes down the right-centre in a long soft curve and runs east along the bottom meadow to the courtyard on the right; no junctions, no forks, no crossings",
+ "tam": {
+  "odak": [
+   430,
+   110,
+   650,
+   250
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": "gece",
+  "an_tr": "gece, alev ışığı (ilk ziyaret)",
+  "an_en": "night lit by fire, tense, smoke over the valley",
+  "an_en_kisa": "a night of fire and smoke over a farm meadow, wolves loose in the village, frightened and urgent",
+  "yer_en": "Burnt Mill",
+  "hikaye_en": "The wolf raid on the Burnt Mill. It is night and the mill is burning; flames roar from its roof and the waterwheel, sparks climb into a smoky sky, and the glow lights the whole meadow orange. Wolves are loose in the village and torches of the goblin driver show at the dark tree line; the villagers are running with bundles along the road toward the village granary-keep, whose gate is open and lit by lanterns, with the blue-and-gold banner on its wall.",
+  "odak_en": "the BURNING WATERMILL on its low grassy rise (upper left): roaring orange flames from its roof and its waterwheel, a tall column of fiery smoke and a rain of sparks, throwing warm orange light over the meadow. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Alev alev yanan değirmen ve su çarkı; turuncu ışık çayıra vuruyor, kıvılcım ve duman sütunu.",
+  "ikincil_en": [
+   "WOLF TRACKS AND FLEEING VILLAGERS: big wolf paw prints in the mud and trampled earth along the road, an overturned handcart and dropped bundles at the road bend (small figures at most, far away, no children, no gore).",
+   "THE GRANARY-KEEP'S OUTER WORKS around the castle on the right: low stone outer wall and fence, lantern light at the open gate, blue-and-gold pennants.",
+   "A GOBLIN DRIVER'S TORCH LINE at the dark tree line at the top and bottom edges: a ragged string of torches and glowing eyes."
+  ],
+  "ikincil_tr": [
+   "yolda kurt izleri, devrik el arabası ve bohçalar (kaçan köylüler)",
+   "ambar-kalenin alçak taş dış suru ve çiti, açık kapıda fener, sancaklar",
+   "orman kenarında goblin sürücünün meşaleleri ve ateş gözleri"
+  ],
+  "ozet_tr": "Yanık Değirmen'e kurt baskını: gece, değirmen alev alev (odak); yolda kurt izleri ve kaçan köylüler; ormanda goblin sürücünün meşaleleri. Yol sol alttan girer, çayırın üstünden yay çizip sağ alttan ambar-kalenin avlusuna iner. Kale = köylülerin taş ambar-kalesi (G10; ilk ziyarette kapı açık, fenerli).",
+  "tek_cumle_tr": "Gece değirmen yanıyor, kurtlar köyde; köylüler ambar-kaleye koşuyor.",
+  "isik_en": "Warm orange firelight from the burning mill in the upper left, deep cool night shadows elsewhere; shadows fall away from the fire (to the lower right, the same as the castle and tower sprites).",
+  "video_en": [
+   "flames flicker and roar on the burning mill roof and waterwheel",
+   "sparks and thick smoke rise and drift slowly",
+   "torches at the tree line flicker",
+   "banner and pennants flutter",
+   "grass and leaves sway slightly in the heat wind"
+  ],
+  "video_tr": [
+   "değirmende alev titrer",
+   "kıvılcım ve duman yükselir",
+   "orman meşaleleri titrer",
+   "sancaklar dalgalanır",
+   "çimen/yaprak sallanır"
+  ]
+ },
+ "donus": {
+  "odak": [
+   430,
+   110,
+   650,
+   250
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": "firtina",
+  "an_tr": "fırtına, günler sonra (ikinci akın)",
+  "an_en": "storm, flood",
+  "an_en_kisa": "a stormy dusk over a flooded meadow, dark clouds, rain and distant lightning, grim and tense",
+  "yer_en": "Flooded Meadow",
+  "hikaye_en": "The same farm meadow days after the wolf raid: the Flooded Meadow in a storm. The mill has burnt down to a blackened stone skeleton standing in water; the storm rains have flooded the meadow into shallow brown-green ponds with a half-sunken fence line leading across it. Wolves of the second, better organised pack leap through the shallows and a goblin driver's torches glow at the tree line. The village granary-keep's gate is shut under the storm.",
+  "odak_en": "the FLOODED MEADOW around the burnt mill ruin (upper left): wide shallow floodwater with a half-sunken fence line and fence posts leading to the blackened stone skeleton of the mill and its dead waterwheel, a break in the clouds sending one cold shaft of light on the water. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Taşkın çayır: suya gömülmüş yarı batık çit hattı, yanık değirmenin taş iskeleti ve ölü çarkı; bulut aralığından soğuk ışık huzmesi.",
+  "ikincil_en": [
+   "WOLF TRACKS IN THE MUD AND WATER: large paw prints and flattened beds of the pack along the road, a gnawed piece of timber (the Great Wolf itself is NOT shown).",
+   "AN ABANDONED SLED AND BUNDLE beside the road bend, half in a puddle.",
+   "THE GRANARY-KEEP'S OUTER WORKS on the right: low stone wall and fence, gate shut, a lantern lit, rain streaks, blue-and-gold pennants wet and heavy."
+  ],
+  "ikincil_tr": [
+   "çamurda ve suda iri kurt izleri, sürü yatakları",
+   "yol dönemecinde terk edilmiş kızak ve bohça",
+   "ambar-kalenin dış suru, kapı kapalı, fener, ıslak sancaklar"
+  ],
+  "ozet_tr": "Taşkın Çayırı: aynı çayır, günler sonra, fırtına ve sel. Odak: suya gömülmüş çit hattı ve yanık değirmen iskeleti (ışık huzmesi). İkincil: çamurda kurt izleri, terk edilmiş kızak, kapalı kapılı ambar-kale. Yol ve arazi ilk ziyaretle AYNI. Kale = köylülerin ambar-kalesi (G10; kapı kapalı, fırtına altında).",
+  "tek_cumle_tr": "Aynı çayır günler sonra fırtınayla taşmış; yanık değirmenin iskeleti suda, ikinci kurt akını geliyor.",
+  "isik_en": "Dim cold stormy light from the UPPER LEFT through a break in the clouds, short soft shadows falling to the lower right (the same as the castle and tower sprites); a faint warm glow only at the lantern.",
+  "video_en": [
+   "rain streaks fall and ripples spread over the floodwater",
+   "dark clouds drift and a distant lightning flickers",
+   "reeds and fence-top grasses sway in the wind",
+   "the lantern at the gate flickers",
+   "pennants flutter heavily"
+  ],
+  "video_tr": [
+   "yağmur ve su halkaları",
+   "bulut akışı, uzak şimşek",
+   "sazlık sallanır",
+   "kapıda fener titrer",
+   "ıslak sancaklar dalgalanır"
+  ]
+ },
+ "kopru": null,
+ "yuva_deneme": 400
+}

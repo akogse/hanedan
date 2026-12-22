@@ -83,17 +83,27 @@ def yerlestir(S, V, kat, yol, kb):
             if any(plaka_cakisir(s, k) for k in engel): continue
             if odak and DK.rect_cakis(DK.pl_rect(s), tuple(odak), 6): continue
             cand.append((x, y, cv))
-    sec = []; tut = {}
-    N = S.get('yuva_n', 12)
-    while len(sec) < N:
-        best = None
-        for x, y, cv in cand:
-            if any(((x - qx) / 250.0) ** 2 + ((y - qy) / 126.0) ** 2 < 1 for qx, qy in sec): continue
-            g = sum(1.0 / (1 + tut.get(c, 0)) for c in cv)
-            if best is None or g > best[0]: best = (g, x, y, cv)
-        if not best or best[0] < 0.004 * toplam: break
-        sec.append((best[1], best[2]))
-        for c in best[3]: tut[c] = tut.get(c, 0) + 1
+    N = S.get('yuva_n', 12); import random
+    def dene(rng, k):
+        sec = []; tut = {}
+        while len(sec) < N:
+            adaylar = []
+            for x, y, cv in cand:
+                if any(((x - qx) / 250.0) ** 2 + ((y - qy) / 126.0) ** 2 < 1 for qx, qy in sec): continue
+                adaylar.append((sum(1.0 / (1 + tut.get(c, 0)) for c in cv), x, y, cv))
+            if not adaylar: break
+            adaylar.sort(key=lambda a: -a[0]); best = adaylar[0] if k == 1 else rng.choice(adaylar[:k])
+            if best[0] < 0.004 * toplam: break
+            sec.append((best[1], best[2]))
+            for c in best[3]: tut[c] = tut.get(c, 0) + 1
+        return sec
+    sec = dene(None, 1)
+    if len(sec) < N and S.get('yuva_deneme'):   # N-yuva paketlemesi: tohumlu rastgele açgözlü yeniden denemeler (aynı girdi = aynı sonuç)
+        rng = random.Random(7)
+        for _ in range(S['yuva_deneme']):
+            a = dene(rng, 6)
+            if len(a) > len(sec): sec = a
+            if len(sec) >= N: break
     return sec, len(cand)
 
 def dd_yap(S, V, yol, spots):
