@@ -16176,9 +16176,7 @@ class _s extends Phaser.Scene {
             Ie("plaka_yerlesme", null, { volume: 0.6, minGapMs: 300, maxLive: 1 });
             // yaprak uçları sabit, yalnız orta uzar (yazıyı örtmesin)
             // F33: tüm plakalar aynı (iki satırlık) boyda ve aynı hizada; tek satırlık ad plakanın ortasında durur
-            let tm = this.add.text(0, 0, "A\nA", v.style),
-              IKI = tm.displayHeight;
-            tm.destroy();
+            let IKI = v.getWrappedText().length > 1 ? v.displayHeight : 2 * v.displayHeight - 6; // tek satır: iki satırlık yükseklik (lineSpacing -6)
             v.setOrigin(0.5, 0.5).setY(100 + IKI / 2);
             // yükseklik hep iki satırlık; GENİŞLİK eskisi gibi satır sayısına göre (komşu plakaya binmesin)
             let r2 = (IKI + 24) / 116,
