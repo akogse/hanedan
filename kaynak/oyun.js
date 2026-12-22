@@ -17390,18 +17390,18 @@ class _s extends Phaser.Scene {
         gx = kx - kp / 2 + kp * 0.24,
         ik = M("guc_amblemi") ? "guc_amblemi" : "ikon_kilic";
       // güç haritanın üstünde boşta durmasın: koyu, altın kenarlı küçük levha; genişliği yazıya göre biçilir
-      let gy = Kutu(this, gx + 40, 146, m("guc.kisa", { n: Math.max(once, g).toLocaleString(Ue()) }), "gucDeger", { boy: 30, kok: [0, 0.5] }).setDepth(61.2),
+      let gy = Kutu(this, gx + 40, 190, m("guc.kisa", { n: Math.max(once, g).toLocaleString(Ue()) }), "gucDeger", { boy: 30, kok: [0, 0.5] }).setDepth(61.2),
         lw = gy.width + 98,
         lv = this.add.graphics().setDepth(60.8);
-      (lv.fillStyle(0, 0.45), lv.fillRoundedRect(gx - 38, 146 - 25, lw, 54, 27), lv.fillStyle(724529, 0.94), lv.fillRoundedRect(gx - 40, 146 - 28, lw, 54, 27), lv.lineStyle(2.5, 13081150, 1), lv.strokeRoundedRect(gx - 40, 146 - 28, lw, 54, 27));
+      (lv.fillStyle(0, 0.45), lv.fillRoundedRect(gx - 38, 190 - 25, lw, 54, 27), lv.fillStyle(724529, 0.94), lv.fillRoundedRect(gx - 40, 190 - 28, lw, 54, 27), lv.lineStyle(2.5, 13081150, 1), lv.strokeRoundedRect(gx - 40, 190 - 28, lw, 54, 27));
       gy.setText(m("guc.kisa", { n: once.toLocaleString(Ue()) }));
-      wt(C(this, gx, 146, ik, 1), 46).setDepth(61.1);
+      wt(C(this, gx, 190, ik, 1), 46).setDepth(61.1);
       if (g > once) {
         let o = { v: once };
         this.tweens.add({ targets: o, v: g, delay: 900, duration: 1400, ease: "Cubic.Out", onUpdate: () => gy.setText(m("guc.kisa", { n: Math.round(o.v).toLocaleString(Ue()) })), onComplete: () => (Ie("seviye_atlama", "muhur", { volume: 0.6 }), this.tweens.add({ targets: gy, scale: 1.12, yoyo: !0, duration: 160 })) });
       }
       e.sonGuc !== g && ((e.sonGuc = g), j());
-      let zn = this.add.zone(gx - 40 + lw / 2, 150, Math.max(lw, 110), 110).setInteractive({ useHandCursor: !0 }).setDepth(62);
+      let zn = this.add.zone(gx - 40 + lw / 2, 194, Math.max(lw, 110), 110).setInteractive({ useHandCursor: !0 }).setDepth(62);
       zn.on("pointerup", () => (V("ui_tik"), this.gucPanel()));
     }
     let r = [
