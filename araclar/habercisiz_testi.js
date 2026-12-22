@@ -41,21 +41,28 @@ test("sahip degilken reklam oynar", async () => {
 
 test("sandik odulu sahip olanda ve izleyende ayni", () => {
   const a = kur(sahip()), b = kur({ diamonds: 0 });
-  for (let i = 0; i < 20; i++) assert.deepStrictEqual({ ...a.c.sandikKazan() }, { ...b.c.sandikKazan() });
+  for (let i = 0; i < 5; i++) assert.deepStrictEqual({ ...a.c.sandikKazan() }, { ...b.c.sandikKazan() });
   assert.strictEqual(a.kayit.diamonds, b.kayit.diamonds);
 });
 
-test("gunluk sinir: sahip gunde 20 sandik acar, ertesi gun yeniden dolar", () => {
-  const { c, kayit } = kur(sahip());
-  for (let i = 0; i < 20; i++) assert.ok(c.sandikKazan());
-  const elmas = kayit.diamonds;
-  assert.strictEqual(c.sandikKazan(), null);
-  assert.strictEqual(kayit.diamonds, elmas);
-  assert.strictEqual(kayit.reklam.gunSandik, 20);
-  c.gun = "2026-12-22";
-  assert.ok(c.sandikKazan());
-  assert.strictEqual(kayit.reklam.gunSandik, 1);
-});
+// N171: sinir HERKES icin ayni (Habercisiz Krallik yalniz reklam izlemeyi atlar, siniri artirmaz: N141)
+for (const [ad, kayit0] of [["sahip", sahip()], ["izleyen", { diamonds: 0 }]]) {
+  test("gunluk sinir (" + ad + "): gunde 5 sandik acar, ertesi gun yeniden dolar", () => {
+    const { c, kayit } = kur(kayit0);
+    const SINIR = c.REKLAM.gunSandikSinir;
+    assert.strictEqual(SINIR, 5);
+    for (let i = 0; i < SINIR; i++) assert.ok(c.sandikKazan());
+    assert.strictEqual(c.sandikDoldu(), true);
+    const elmas = kayit.diamonds;
+    assert.strictEqual(c.sandikKazan(), null);
+    assert.strictEqual(kayit.diamonds, elmas);
+    assert.strictEqual(kayit.reklam.gunSandik, SINIR);
+    c.gun = "2026-12-22";
+    assert.strictEqual(c.sandikDoldu(), false);
+    assert.ok(c.sandikKazan());
+    assert.strictEqual(kayit.reklam.gunSandik, 1);
+  });
+}
 
 test("geri yukleme bayragi kurar, elmasi ikinci kez vermez", () => {
   const { c, kayit } = kur({ diamonds: 0 });

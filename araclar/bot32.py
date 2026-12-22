@@ -255,7 +255,7 @@ def main():
             if n_ and n_ % 4 == 0:  # bellek: sayfa tazelenir
                 cx.close(); cx, pg = ac()
             den = []
-            for no, st in enumerate([dict(ORTA_DENEME[0], zorK=zk)] * nden if orta else STRATEJILER):
+            for no, st in enumerate([dict(ORTA_DENEME[0], zorK=zk)] * nden if orta else [dict(q, zorK=zk) for q in STRATEJILER]):
                 r = pg.evaluate(JS, [sid, {**st, 'no': no}])
                 # HATA paneli: oku, say, kaldır (bir sonraki denemenin sayımı temiz başlasın)
                 panel = pg.evaluate("()=>{const d=document.getElementById('hataKutu'), t=d?.textContent||''; d?.remove(); return t}")

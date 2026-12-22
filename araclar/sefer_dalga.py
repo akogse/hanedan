@@ -182,6 +182,9 @@ def _uret(KAL=KAL):
                 ad,dr=bossW[w]
                 bg={'enemy':ad,'count':1,'interval':1,'delay':round(delay+1,1),'boss':dr}
                 g.append(bg); uyari=uyari or ('boss2' if dr in('kacar','cekilir') and len(bossW)>1 and w==W else None)
+            # N171: kurt sürüsü (bir dalgada >=40 kurt) 7. bölümden itibaren önceden duyurulur; kurtlar hızlı olduğu için ilk karşılaşmada kaleyi
+            # öğretilmeden vurmasın (orta oyuncu botu bölüm 8'de dalga 5'te kurt akınıyla düşüyordu); yalnız şerit metni, denge değişmez
+            if s>=7 and s<=16 and not uyari and sum(x['count'] for x in g if x['enemy']=='wolf')>=40: uyari='kurt'
             wv={'groups':g,'hpK':round(hpK,3)}
             if uyari: wv['uyari']=uyari
             if surp=='kuzgun' or surp=='hayalet':
