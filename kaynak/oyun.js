@@ -17022,7 +17022,7 @@ class _s extends Phaser.Scene {
     kap.add(pe(this, 0, 0, PW, PH, m("takvim.baslik")));
     kap.add(this.add.zone(0, 0, PW, PH).setInteractive());
     sayfaIste(this, ["efx_muhur_basma"], () => {});
-    kap.add(this.add.text(0, -PH / 2 + 118, m("takvim.alt"), { ...z(26, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5));
+    kap.add(this.add.text(0, -PH / 2 + 118, m("takvim.alt"), { ...z(26, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5, 0));
     // kartlar 1.25 büyük, yazı aynı boyda: gün yazısı altın şeride sığsın (21 birimlik şerit 39 puntoyu taşırıyordu)
     let KW = 240,
       KH = 304,
@@ -19262,7 +19262,7 @@ class _s extends Phaser.Scene {
           e.add([bas, ac, bk]);
           e.add(F(this, BX, AY - 16, 240, 84, fiyat("baslangic"), () => this.satinAl("baslangic", BX, AY - 16, e), "gold", { size: 30 }));
         } else {
-          e.add(this.add.text(RX + RW / 2, AY, m(kay.baslangic ? "mg.baslangicAlindi" : "teklif.doldu"), { ...z(26, "#f2d98a", "800"), align: "center" }).setOrigin(0.5));
+          e.add(this.add.text(RX + RW / 2, AY, m(kay.baslangic ? "mg.baslangicAlindi" : "teklif.doldu"), { ...z(26, "#f2d98a", "800"), align: "center" }).setOrigin(0.5, 0));
         }
         // dört elmas paketi
         let KW = 218,
@@ -19447,7 +19447,7 @@ class _s extends Phaser.Scene {
         d0.setAlpha(ak ? 1 : 0.62).setScale(ak ? 1.04 : 0.96);
         t.add(d0);
       });
-      t.add(this.add.text(0, -PH / 2 + 206, m(sekme === "sefer" ? "etk.alt.sefer" : "etk.alt"), { ...z(30, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5));
+      t.add(this.add.text(0, -PH / 2 + 206, m(sekme === "sefer" ? "etk.alt.sefer" : "etk.alt"), { ...z(30, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5, 0));
       let KW = 520, // çerçeve kalınlığı kadar geniş: yazı küçülmeden içinde kalır
         KH = 604,
         kartCiz = (i, o) => {
@@ -26595,7 +26595,7 @@ class Os extends Phaser.Scene {
   raporPanel(x, y, gen, ra) {
     // N153-j: kap içeriğe göre (üst boşluk + bölümler + alt pay); eskiden sabit 640 idi, altı boş kalıyordu
     let c = this.add.container(x, y).setDepth(1.6),
-      H = Math.min(640, 120 + 178 + (ra.kule ? 136 : 0) + 104 + 44 + 24 + 70);
+      H = Math.min(640, 120 + 178 + (ra.kule ? 136 : 0) + 104 + 44 + 48 + 24 + 70);
     c.add(pe(this, 0, 0, gen, H, m("rapor.baslik")));
     let KUC = (t2, yy) => c.add(this.add.text(0, yy, G(t2), { ...rolStil("vurgu_altin") }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0)),
       Y = -H / 2 + 120;
@@ -26626,7 +26626,8 @@ class Os extends Phaser.Scene {
     c.add(this.add.text(0, Y + 46, "×" + ra.zMax, { fontFamily: DD, fontStyle: "900", fontSize: "40px", color: "#ffb070", stroke: "#1a0a04", strokeThickness: 5 }).setOrigin(0.5));
     Y += 104;
     KUC(m("rapor.zor"), Y);
-    c.add(sigdir(this.add.text(0, Y + 44, ra.enAz ? m("rapor.zorD", { d: ra.enAz.dalga, y: ra.enAz.yuzde }) : m("rapor.yarasiz"), z(26, ra.enAz ? "#ff9a7a" : "#f2d98a", "900")).setOrigin(0.5), gen - 104));
+    // F25: uzun metin küçülmez, iki satıra kırılır (ANAYASA 4)
+    c.add(this.add.text(0, Y + 30, ra.enAz ? m("rapor.zorD", { d: ra.enAz.dalga, y: ra.enAz.yuzde }) : m("rapor.yarasiz"), { ...z(26, ra.enAz ? "#ff9a7a" : "#f2d98a", "900"), wordWrap: { width: gen - 104 }, align: "center" }).setOrigin(0.5, 0));
     (c.setAlpha(0), this.tweens.add({ targets: c, alpha: 1, duration: 600, delay: 300 }));
     return c;
   }

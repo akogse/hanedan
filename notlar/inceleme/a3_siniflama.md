@@ -14,7 +14,7 @@ Durum: ÇÖZÜLDÜ / SIRADA (a) / İSTEK (b) / KARAR (c).
 | F22 | a+c | SIRADA: "TEKRAR OYNAMA ÖDÜLÜ" plakası (a); "+30 DENEYİM" rengi: renk anlamı kararı (c) |
 | F23 | a | SIRADA: "Dene:" yazısı plakaya, Tekrar ana eylem (düğme malzemesi farkı) |
 | F24 | b | sancak dekupe artığı: görsel temizliği |
-| F25 | a | SIRADA: CLOSEST CALL satırı kutu büyüsün (sar genişlet), küçülme yok |
+| F25 | a | ÇÖZÜLDÜ (sigdir kalktı, kırılır, panel büyür): CLOSEST CALL satırı kutu büyüsün (sar genişlet), küçülme yok |
 | F26 | a | SIRADA: alt sekme plakası yazıya göre büyür, SONSUZ/Ayarlar çakışması ayrılır |
 | F27 | a+b | etiket plakası (a); pusula madalyonu soluk: görsel (b) |
 | F29 | a | 39 altı yazılar: rol_boyutu/kucuk kapısı ölçüyor, 844 kalanı tek tek |
