@@ -227,6 +227,18 @@ def bant_olc(S, V, kat, yol, spots, kb):
     if od and (od[0] < x0 or od[2] > x1): t.append('odak x dışı')
     if kb[2] > x1: t.append(f'kale kutusu x {kb[2]:.0f}>{x1:.0f}')
     return dict(bant_x=list(BANT), tasma=t, giris='yol x=0 bant kenarindan girer (kuyruk x<0 seritte cizilmez)')
+
+def celiski(S, V):
+    """N221: istem YASAK listesi (renk/figur/yapi/yazi) ile hikaye-odak-ikincil-arazi metni anahtar kelime cakismasi; [(yasak, cakisan cumle)]"""
+    metin = ' '.join([V.get('hikaye_en', ''), V.get('odak_en', ''), ' '.join(V.get('ikincil_en', [])), V.get('an_en', ''), S.get('arazi_en', ''), V.get('kopru_en', '')])
+    cum = [c.strip() for c in re.split(r'(?<=[.;!?])\s+', metin) if c.strip()]; out = []
+    for c in cum:
+        lc = c.lower()
+        if re.search(r'\b(red|crimson|scarlet)\b[^.;,]{0,25}\b(banners?|flags?|pennants?|standards?)\b|\b(banners?|flags?|pennants?)\b[^.;,]{0,12}\b(red|crimson|scarlet)\b', lc) and not V.get('kirmizi_sancak_izin') and not S.get('kirmizi_sancak_izin'): out.append(('no red banners (the kingdom is BLUE and GOLD)', c))
+        if re.search(r'\b(soldiers?|people|crowds?|villagers?|knights?|archers?|workers?|miners?|horses?|creatures?|figures?|troops?)\b', lc) and not re.search(r'\b(no|banners?|marks?|prints?|traces?|totems?|silhouettes?|far|distant|tracks?|abandoned|empty|left|camp|shields?|tents?|beds?)\b', lc): out.append(('No people, animals or creatures near the road/plates', c))
+        if re.search(r'\b(second castle|another castle|enemy castle|enemy keep|fortress)\b', lc) and 'far' not in lc and 'distant' not in lc and 'background' not in lc: out.append(('do not paint any castle/keep (G10)', c))
+        if re.search(r'\b(signboard|sign|inscriptions?|lettering|letters|logos?|writing|text)\b', lc): out.append(('no text, logos', c))
+    return out
 KULE_KUTU = (150, 210)   # kule sprite kutusu (genislik, yukseklik): plaka merkezinden yukari uzar
 def bos_zemin(S, V, kat, yol, spots, kb):
     """N218: kilavuzda her ~300x300 birimlik hucrede >=1 hikaye nesnesi / zemin farki (arazi katmani, yol, plaka, odak, kale, V['hikaye_nesne'] noktalari) var mi; bos hucre orani"""
@@ -403,7 +415,7 @@ Yöntem (N190/N192): resmi kurala boğmuyoruz. Kroki YALNIZ yaklaşık güzergâ
 >
 > READABILITY: the road must be a mid-tone with at least 3:1 contrast against the dark units that walk on it, and the plates at least 3:1 against the ground. No pure black or white blocks. Keep the top 8% and bottom 12% calmer (interface bars), nothing important there; keep important details (road, plates) out of the outer 8% strip at the left and right edges.
 >
-> FORBIDDEN: blood, corpses, wounded people, gore (13+); no red banners (the kingdom is BLUE and GOLD); no text, logos, extra roads, extra buildings; No people, animals or creatures anywhere near the road or plates, and nothing that could be mistaken for a game unit; tell the story with objects, traces, light, smoke, banners and silhouettes far in the background only. {G9C} do not paint the gray plate ellipses literally, paint {N} stone-ringed tower plates in the style of image 3 near those places, each beside the road at junctions and bends, never on the road, exactly {N} of them.
+> FORBIDDEN: blood, corpses, wounded people, gore (13+); no red banners of the kingdom (the kingdom is BLUE and GOLD){(' - the ONLY red banners allowed are the enemy red banners named in the story') if (V.get('kirmizi_sancak_izin') or S.get('kirmizi_sancak_izin')) else ''}; no text, logos, extra roads, extra buildings; No people, animals or creatures anywhere near the road or plates, and nothing that could be mistaken for a game unit; tell the story with objects, traces, light, smoke, banners and silhouettes far in the background only. {G9C} do not paint the gray plate ellipses literally, paint {N} stone-ringed tower plates in the style of image 3 near those places, each beside the road at junctions and bends, never on the road, exactly {N} of them.
 >
 > DETAIL DENSITY: The last attached image is the detail reference (a crop of an approved painting; no content to copy). {DETAY}
 >
@@ -474,6 +486,7 @@ def zip_yap(ad, video_zip=False):
                 if os.path.exists(os.path.join(kd, nm)): ilk = os.path.join(kd, nm); break
             if ilk: break
         if not ilk: print(f'UYARI: {ad} ZIP URETILMEDI: ilk ziyaret resmi gelen/harita{h:02d}_tam.png yok (onayli tam resim gelince tekrar calistir)'); return None
+    cl = celiski(S, V); assert not cl, 'CELISKI: ' + ' | '.join(f'<{a}> <-> <{b}>' for a, b in cl)
     assert DETAY in en, 'N218 detay yogunlugu cumlesi istemde yok: paketi yeniden uret'
     assert G9C in en, 'G9c (giris kenara) cumlesi istemde yok: paketi yeniden uret (harita_paket.py <ad>)'
     oj = json.load(open(os.path.join(kl, 'olcum.json'), encoding='utf-8'))['on_olum']; assert oj.get('j_giris_kenar_tamam'), f'G9c: yol ucu tuval kenarina > 8 px: {oj.get("j_giris_kenar_px")} (paketi yeniden uret)'

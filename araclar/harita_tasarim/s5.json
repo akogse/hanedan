@@ -611,7 +611,8 @@
     "katil": 5
    }
   },
-  "yol_en": "TWO road arms: the MAIN arm enters at the BOTTOM edge near the lower left, circles the hill clockwise and rises to the castle at the top centre; the SECOND arm (a new trail) enters at the LEFT edge about half-way up and merges softly into the main road on the far left side of the moor; no other junctions, no crossings"
+  "yol_en": "TWO road arms: the MAIN arm enters at the BOTTOM edge near the lower left, circles the hill clockwise and rises to the castle at the top centre; the SECOND arm (a new trail) enters at the LEFT edge about half-way up and merges softly into the main road on the far left side of the moor; no other junctions, no crossings",
+  "kirmizi_sancak_izin": true
  },
  "kuyruk": [],
  "sablon": "C",
