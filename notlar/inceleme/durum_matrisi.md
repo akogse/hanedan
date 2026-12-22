@@ -1,6 +1,6 @@
 # Durum matrisi (ANAYASA §0b-1 / §0b-2) — OTOMATİK ÜRETİLDİ, elle düzenlenmez
 
-**MATRİS: toplam hücre 3080 / boş hücre 909**  (kapsanan 2171, bunun 13 tanesi yalnız göz/cihaz etiketi = zayıf; uygulanamaz 204, ham 3284)
+**MATRİS: toplam hücre 3254 / boş hücre 982**  (kapsanan 2272, bunun 13 tanesi yalnız göz/cihaz etiketi = zayıf; uygulanamaz 222, ham 3476)
 
 Üretici: `python -E araclar/durum_matrisi.py --yaz` (deterministik). Ölçüm kanıtı: `araclar/matris_olc.py` -> `matris_olc.json`. Tavan: `araclar/matris_mandal.json` (boş hücre sayısı artamaz; gerileme `matris_bos_hucre_tavani`).
 
@@ -14,10 +14,10 @@ Kural: hücre ancak GEÇERLİ bir kontrole bağlıysa kapsanır; kontrol adı yo
 
 ## Koddan çıkarılanlar
 - sahneler (7): Arka, Battle, Boot, Hud, Intro, Map, Opening
-- ekran/pencere satırı: 78 (geçitte 57, geçitte karşılığı olmayan kod ekranı 21); düğme çağrısı sayılan satır: 55, toplam düğme çağrısı 219
-- girdi işleyicileri (sahne: sayı): drag={'Map': 26, 'Battle': 25, '(sahne dışı)': 1}; geri_tusu={'Boot': 1}; gorunurluk={'Hud': 2, '(sahne dışı)': 5}; pinch={'Battle': 7}; pointerdown={'Opening': 2, 'Boot': 2, 'Map': 7, 'Battle': 1, 'Hud': 3, '(sahne dışı)': 2}; pointermove={'Map': 3, 'Battle': 1, 'Hud': 2}; pointerup={'Opening': 7, 'Boot': 5, 'Intro': 2, 'Map': 30, 'Battle': 2, 'Hud': 11}; wheel={'Map': 1, 'Battle': 1}; yeniden_boyut={'Intro': 2, '(sahne dışı)': 1}; zoom={'Map': 2, 'Battle': 18, '(sahne dışı)': 2}
+- ekran/pencere satırı: 87 (geçitte 66, geçitte karşılığı olmayan kod ekranı 21); düğme çağrısı sayılan satır: 55, toplam düğme çağrısı 220
+- girdi işleyicileri (sahne: sayı): drag={'Map': 26, 'Battle': 25, '(sahne dışı)': 1}; geri_tusu={'Boot': 1}; gorunurluk={'Hud': 2, '(sahne dışı)': 5}; pinch={'Battle': 7}; pointerdown={'Opening': 2, 'Boot': 2, 'Map': 7, 'Battle': 1, 'Hud': 3, '(sahne dışı)': 2}; pointermove={'Map': 3, 'Battle': 1, 'Hud': 2}; pointerup={'Opening': 7, 'Boot': 5, 'Intro': 2, 'Map': 30, 'Battle': 2, 'Hud': 11}; wheel={'Map': 1, 'Battle': 1}; yeniden_boyut={'Intro': 2, '(sahne dışı)': 1}; zoom={'Map': 2, 'Battle': 21, '(sahne dışı)': 2}
 - haritalar: bölüm 34 (+Kızıl Ay: True), tablo görseli 34 (harita_kizilay_tam, 10_donus, 10_tam, 11_donus, 11_tam, 12_donus…), kale hava görünümü ['kale_buyuk_firtina', 'kale_buyuk_gece', 'kale_buyuk_kis']
-- varlık: kule 10, düşman 25, kahraman 4, ganimet görseli 121, ambiyans 4, video 38, ses 226, animasyon sayfası 27
+- varlık: kule 10, düşman 25, kahraman 4, ganimet görseli 121, ambiyans 5, video 39, ses 226, animasyon sayfası 27
 - geçit: diller ['tr', 'en'], boylar ['932x430', '844x390'] (ANAYASA §2 dört oran ister: ['932x430', '844x390', '667x375', '1024x768'])
 
 ## Aile özeti
@@ -27,11 +27,11 @@ Kural: hücre ancak GEÇERLİ bir kontrole bağlıysa kapsanır; kontrol adı yo
 | F harita | 140 | 68 | 72 | 0 | 0 | 68/0/0 |
 | D bağlam×eylem | 72 | 51 | 21 | 24 | 0 | 4/38/9 |
 | I yaşam döngüsü | 18 | 16 | 2 | 0 | 1 | 0/12/3 |
-| B ekran×oran | 468 | 278 | 190 | 0 | 0 | 122/156/0 |
-| A ekran×hâl | 678 | 317 | 361 | 180 | 0 | 267/7/43 |
+| B ekran×oran | 522 | 314 | 208 | 0 | 0 | 140/174/0 |
+| A ekran×hâl | 759 | 344 | 415 | 198 | 0 | 294/7/43 |
 | C sahne×cihaz | 30 | 27 | 3 | 0 | 12 | 0/2/13 |
-| H düğme | 268 | 238 | 30 | 0 | 0 | 57/57/124 |
-| G varlık | 1134 | 904 | 230 | 0 | 0 | 268/537/99 |
+| H düğme | 304 | 274 | 30 | 0 | 0 | 66/66/142 |
+| G varlık | 1137 | 906 | 231 | 0 | 0 | 268/539/99 |
 
 ## Öncelik 0: oyuncunun İLK 10 DAKİKADA gördüğü hücreler (`notlar/tasarim/ilk10dk.md` + `acilisHedef()` akışından: acilis_ana, acilis_bilgi, acilis_video, brifing_1, harita, harita_rehber, intro_ad, intro_kahraman, intro_kimlik, konusma, kule_menu, kur_menu, perde_karti, savas, savas_boru, savas_dalga_dugmesi, savas_dalga_uyarisi, savas_kahraman_paneli, savas_kule_karti, savas_ogretici, savas_toast, savas_ust_cubuk, yeni_dusman, zafer; kamera/harita: bölüm 1-2; varlık: ilk kule/düşman)
 
@@ -115,10 +115,10 @@ Kural: hücre ancak GEÇERLİ bir kontrole bağlıysa kapsanır; kontrol adı yo
 ## Öncelik 1: diğer boş hücreler (aile × satır, değer sayısı; tam liste JSON'da)
 - F harita: 64 boş hücre, 31 satır
 - I yaşam döngüsü: 1 boş hücre, 1 satır
-- B ekran×oran: 124 boş hücre, 52 satır
-- A ekran×hâl: 254 boş hücre, 54 satır
+- B ekran×oran: 142 boş hücre, 61 satır
+- A ekran×hâl: 308 boş hücre, 63 satır
 - H düğme: 15 boş hücre, 5 satır
-- G varlık: 213 boş hücre, 153 satır
+- G varlık: 214 boş hücre, 154 satır
 
 ### En çok boş hücresi olan satırlar (öncelik 1; ilk 25)
 - [A ekran×hâl] savas_mabet_secimi: 10
@@ -128,8 +128,17 @@ Kural: hücre ancak GEÇERLİ bir kontrole bağlıysa kapsanır; kontrol adı yo
 - [A ekran×hâl] savas_bomba_dugmesi: 8
 - [A ekran×hâl] savas_boss_seridi: 8
 - [A ekran×hâl] savas_dal_seridi: 8
+- [A ekran×hâl] harita_bas: 6
+- [A ekran×hâl] harita_dar: 6
+- [A ekran×hâl] harita_devam: 6
 - [A ekran×hâl] harita_toast: 6
 - [A ekran×hâl] harita_vaka_tomari: 6
+- [A ekran×hâl] ogretici_1: 6
+- [A ekran×hâl] ogretici_2: 6
+- [A ekran×hâl] ogretici_3: 6
+- [A ekran×hâl] ogretici_4: 6
+- [A ekran×hâl] ogretici_5: 6
+- [A ekran×hâl] ogretici_6: 6
 - [A ekran×hâl] savas_duyuru: 6
 - [A ekran×hâl] secim: 6
 - [A ekran×hâl] vakayiname: 6
@@ -137,21 +146,12 @@ Kural: hücre ancak GEÇERLİ bir kontrole bağlıysa kapsanır; kontrol adı yo
 - [A ekran×hâl] brifing_16: 5
 - [A ekran×hâl] brifing_32: 5
 - [A ekran×hâl] brifing_5: 5
-- [A ekran×hâl] emanet: 5
-- [A ekran×hâl] etkinlik: 5
-- [A ekran×hâl] etkinlik_talim: 5
-- [A ekran×hâl] kur_secili: 5
-- [A ekran×hâl] magaza_ayricalik: 5
-- [A ekran×hâl] mini_mahzen: 5
-- [A ekran×hâl] mini_okcu: 5
-- [A ekran×hâl] mini_ors: 5
-- [A ekran×hâl] run: 5
 
 ## Zayıf kapsam (yalnız göz/cihaz etiketi; otomatik ölçüm yok)
 C sahne×cihaz: 12, I yaşam döngüsü: 1
 
 ## Uygulanamaz hücrelerin nedenleri (denetlenebilir; yeni neden = elle gözden geçir)
-- 92× kilit kavramı yok
+- 110× kilit kavramı yok
 - 40× ekranda sayı yok
 - 39× tek durumlu (boş durum yok)
 - 9× tek durumlu (liste/boş durum yok)
