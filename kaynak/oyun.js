@@ -25644,6 +25644,7 @@ class Rs extends Phaser.Scene {
           maxHp: Math.round(420 * r),
           t: 7,
           view: gor,
+          img: kd, // can barı (drawBars -> figurUstu) tüm savaşçıların `img` alanından çizer; duvarın yoktu: hasar alınca her karede TypeError (N189 kök neden)
           takeHit(e) {
             if (!this.alive) return;
             ((this.hp -= e), S.tweens.add({ targets: gor, x: o + (Math.random() - 0.5) * 8, duration: 50, yoyo: !0 }), kd.setTintFill?.(16777215), S.time.delayedCall(60, () => kd.active && kd.clearTint()));

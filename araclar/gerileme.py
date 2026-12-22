@@ -964,6 +964,10 @@ def _():
             if not (m and re.search(r'\n    exHedef: \d+,', m.group(0))): out.append(f'{k}: alan bandı {a[1] - a[0]} > 1030 ve exHedef kararı yok (harita_alan_oneri.py --yaz)')
     return out
 
+def b_kalkan_duvari(pg, o):
+    import kalkan_duvari_testi as KD
+    return KD.degerlendir(pg)
+
 def b_alan_ex(pg, o):
     """alan bandı verisi kameraya aynen uygulanır: TABLO.alan = alanY ve açılış ölçeği setupCamera formülü (harita_genislet aynası) ile eşit; exHedef render'ı değiştirmez"""
     import zoom_olcum as Z
@@ -998,6 +1002,7 @@ TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
 
     ('t_kapi_yol', 'N179: kapı-yol mesafesi >12 birim, kale yolun ucundan önce durmuş ya da yama geri gelmiş (34 harita x 2 kale görünümü)', b_kapi_yol),
     ('t_plaka_boyali', 'N186: TABLO.plakaBoyali true iken kule_zemin plaka sprite çizilmez, yuva etkileşimi kalır; kapalıyken davranış aynı', b_plaka_boyali),
+    ('t_kalkan_duvari', 'N189: Kalkan Duvarı hasar alınca can barı çizimi (drawBars/figurUstu) çökmez: duvarın img çıpası var', b_kalkan_duvari),
     ('t_alan_ex', 'N186: TABLO.alan kameraya aynen uygulanır (alanY, açılış ölçeği formülü); exHedef render\'ı değiştirmez', b_alan_ex),
     ('t_anlasilirlik_savas', 'N153-a/c: yuva belirginliği, dalga düğmesi/sayaç durumu (ilk kez oynayan)', lambda pg, o: __import__('ilk_kez_oynayan').savas(pg)),
 ]

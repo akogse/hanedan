@@ -352,3 +352,4 @@ Kaynak: `notlar/inceleme/anayasa_kapsam.md`. Hepsi statik (tarayıcısız). `BEK
 - `harita_baglama_sentetik`: dönen görseli 3:2/3072x2048'e oturtma ve yol (<=16) / plaka (<=12 birim) sapma ölçümü sentetik testi.
 - `t_plaka_boyali` / `plaka_boyali_kodu`: N186 TABLO.plakaBoyali true iken kule_zemin sprite çizilmez, yuva etkileşimi kalır; kapalıyken davranış aynı (araclar/plaka_boyali_testi.py).
 - `t_alan_ex` / `tablo_alan_ex_veri`: N186 alan bandı verisi kameraya aynen uygulanır, ex>0 görsel genişliği uyumu, >1030 bantta exHedef kararı.
+- `t_kalkan_duvari`: N189 Kalkan Duvarı (summons düz nesnesi) hasar alınca drawBars/figurUstu `reading 'texture'` TypeError atmaz (duvarın `img` çıpası); negatif kontrol: img silinince hata çıkar (araclar/kalkan_duvari_testi.py).
