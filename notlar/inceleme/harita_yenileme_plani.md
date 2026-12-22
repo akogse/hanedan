@@ -6,7 +6,7 @@ Sıra ve gün (N197/N201): bölüm 1-4 haritaları önce (s1, s2, s3 tam; s1, s2
 
 Mevcut G8 = ESKİ resimli haritanın `harita_g8.py` ihlal sayısı (anlık görüntü `harita_yenileme_g8_anlik.json`; kategori: giris=G8a, uzunluk/kavis/kesisme/dugum/alan/avlu=G8b, yuva=G8c). Yeni krokiler (`paket11/s<N>_<tur>`) G8 + yapılabilirlik 8 madde + G8e (dönüş) ihlalsiz ölçülür. Canlı video: yalnız ilk ziyaretlerde var (eski sahne; yeni resim bağlanınca kalkar). Hikâye taslağı: metin kolu g9 (`araclar/hikaye_dolgu.json`, anahtar = 2 x harita), inceleyen onayı bekler.
 
-**harita yenileme %13.0 | kroki 20 onay 1 resim 1 baglama 0 video 0 bitti 0 yok 10 | 32 harita**
+**harita yenileme %13.5 | kroki 21 onay 1 resim 1 baglama 0 video 0 bitti 0 yok 9 | 32 harita**
 
 | sıra | gün | harita | bölüm | tür | yer (ekran adı) | mevcut G8 ihlal | canlı video | hikâye taslağı | durum |
 |---|---|---|---|---|---|---|---|---|---|
@@ -30,7 +30,7 @@ Mevcut G8 = ESKİ resimli haritanın `harita_g8.py` ihlal sayısı (anlık gör�
 | 18 | 25.12 | s9_donus | 19, 20 | donus | Lav Yarığı | 9 (giris 1, uzunluk 1, kavis 1, alan 1, avlu 1, yuva 4) | yok | yok | **yok** |
 | 19 | 25.12 | s11_donus | 23, 24 | donus | Çanlı Manastır | 8 (giris 1, uzunluk 1, kavis 1, alan 1, yuva 4) | yok | yok | **yok** |
 | 20 | 25.12 | s12_donus | 23, 24 | donus | Kuşatma Hendekleri | 6 (giris 2, uzunluk 1, kavis 1, kesisme 1, yuva 1) | yok | yok | **resim** |
-| 21 | 26.12 | s12_tam | 22 | tam | Kuzey Kalesi’nin Düşüşü | 19 (giris 3, uzunluk 1, kavis 1, kesisme 6, alan 1, avlu 1, yuva 6) | var (eski) | yok | **yok** |
+| 21 | 26.12 | s12_tam | 22 | tam | Kuzey Kalesi’nin Düşüşü | 19 (giris 3, uzunluk 1, kavis 1, kesisme 6, alan 1, avlu 1, yuva 6) | var (eski) | yok | **kroki** |
 | 22 | 26.12 | s14_tam | 26 | tam | Element Mabedi | 15 (giris 3, uzunluk 1, kavis 1, kesisme 2, alan 1, avlu 1, yuva 6) | var (eski) | yok | **kroki** |
 | 23 | 26.12 | s8_tam | 14 | tam | Kızıl Pençe Kalesi | 13 (giris 2, uzunluk 1, kavis 1, kesisme 1, alan 1, avlu 1, yuva 6) | var (eski) | yok | **yok** |
 | 24 | 26.12 | s6_tam | 10 | tam | Sisli Bataklık | 12 (giris 2, uzunluk 1, kavis 1, kesisme 2, alan 1, avlu 1, yuva 4) | var (eski) | yok | **kroki** |

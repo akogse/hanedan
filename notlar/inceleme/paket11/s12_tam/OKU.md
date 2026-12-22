@@ -1,0 +1,9 @@
+# Paket 12. harita (tam) - OKU
+Yer: **Kuzey Kalesi’nin Düşüşü** (ilk ziyaret); hava/an: soluk duman, kuşatmanın son saati (ilk ziyaret). Kale sprite: `kale_buyuk_hasar_hafif.webp` (G=440, ankraj [300, 642]).
+- Hikâye (tek cümle): Kuşatma kulesi alev alev yanıyor; yolda terk edilmiş arabalar ve düşmüş mavi-altın sancak kuşatmanın son saatini anlatıyor.
+- ODAK: Yanan kuşatma kulesi: açık zeminde tek başına duran, tekerlekli uzun dar tahta kule, üst katlarından fışkıran turuncu alev ve yükselen kara duman, dibinde kömürleşmiş koç başı ve yanında yere düşmüş mavi-altın sancak; üstünde hiçbir figür yok.  İkincil: Yol boyunca terk edilmiş arabalar: devrik arabalar, düşmüş bohçalar, dökülmüş tahıl çuvalı ve yol kenarında kayıp bir çocuk oyuncağı, kaçışı gösteren toz ve kül izleri (yalnız nesne, figür yok) / Geçidin üstündeki sırtta uzun direklerde siyah-mor kuşatma sancakları ve koyu kuşatma makineleri (mancınık ve koç), sürüklenen duman / Kalenin yanan müştemilatından akşam göğüne yükselen kara duman sütunları, geçide savrulan kıvılcımlar
+- Dosyalar: `kroki_1536_arazi.png` (kılavuz), `kroki_aciklamali.png` (açıklamalı, insan için), `kale_referans.png`, `stil_plaka_yol_s8t.jpg`, `atmosfer_1536.jpg`, `istem.md` (EN istem + TR özet), `olcum.json`, `duzen.json`.
+- Ölçüm: G8: uzun/W 3.76, min yaricap 128, kesisme 0, dugum 0, alan %96, avlu %4.4, giris sn [(18.9, 12.4)], yuva 9 (gereksiz 0, okcu payi min %9.4). İhlal: yok.
+- Hikâye taslağı: ONAY BEKLİYOR (metin kolu g9 taslağı `araclar/hikaye_dolgu.json` + `araclar/hikaye32.py`; inceleyen onaylar). Dönüşte yer adı = ekrandaki `donus.N` adı.
+- Yapılabilirlik 8 madde: bkz. `olcum.json` (yapilabilirlik).
+- Sıra: inceleyen onayı -> resim (ChatGPT, 3:2) -> `harita_baglama.py --resimden` -> G8/bot -> video (`harita_paket.py --video s12_tam`).

@@ -17,17 +17,17 @@ Giriş = yol başlangıcı (sol / sol-üst köşe / sol-alt köşe); dönüşte 
 | s5_donus | 11 | C sarmal | alt orta | alt kenar, sol |
 | s6_donus | 11 | J bataklık adaları | sag orta | sol-üst |
 | s7_tam | 13 | G halka | sol üst | sol-alt |
-| s8_tam | 14 | F kıyı/uçurum kenarı | sol alt | sol-üst |
+| s8_tam | 14 | F kıyı/uçurum kenarı (plan) | ust orta (plan) | - |
 | s7_donus | 15 | G halka | sol üst | sol-alt |
-| s8_donus | 16 | F kıyı/uçurum kenarı | sol alt | sol-üst |
+| s8_donus | 16 | F kıyı/uçurum kenarı (plan) | ust orta (plan) | - |
 | s9_tam | 17 | I labirent bahçe/mezar sıraları | sol orta | sol-üst |
 | s10_tam | 18 | K vadi tabanı geniş S + yan kol | sag ust | sol |
 | s9_donus | 19 | I labirent bahçe/mezar sıraları | sol orta | sol-üst |
 | s10_donus | 19 | K vadi tabanı geniş S + yan kol | sag ust | sol, sol-üst |
-| s11_tam | 21 | E iki giriş Y birleşme | ust orta | sol-alt, üst kenar |
-| s12_tam | 22 | D serpantin (plan) | sag orta (plan) | - |
-| s11_donus | 23 | E iki giriş Y birleşme | ust orta | sol-alt, üst kenar |
-| s12_donus | 23 | D serpantin (plan) | sag orta (plan) | - |
+| s11_tam | 21 | E iki giriş Y birleşme (plan) | sag ust (plan) | - |
+| s12_tam | 22 | D serpantin | sol alt | sol-üst |
+| s11_donus | 23 | E iki giriş Y birleşme (plan) | sag ust (plan) | - |
+| s12_donus | 23 | D serpantin | sol alt | sol-üst |
 | s13_tam | 25 | H sokaklar/tarla sınırları | sag ust | sol-üst |
 | s14_tam | 26 | F kıyı/uçurum kenarı | sag alt | üst kenar |
 | s13_donus | 27 | H sokaklar/tarla sınırları | sag ust | sol-alt, sol-üst |
