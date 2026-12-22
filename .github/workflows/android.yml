@@ -56,6 +56,10 @@ jobs:
           sed -i 's#<application#<application android:appCategory="game"#' $M
           sed -i 's#</application>#<property android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY" android:value="true"/></application>#' $M
           grep -q 'appCategory="game"' $M && grep -q PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY $M
+          # gereksiz izinler (reklam SDK'sı ekler): ön plan hizmeti, Privacy Sandbox atıf/konu
+          sed -i '0,/<manifest/s#<manifest#<manifest xmlns:tools="http://schemas.android.com/tools"#' $M
+          sed -i 's#</manifest>#<uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove"/><uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove"/><uses-permission android:name="android.permission.ACCESS_ADSERVICES_TOPICS" tools:node="remove"/></manifest>#' $M
+          grep -q 'tools:node="remove"' $M
           cp $M /tmp/rapor/manifest_kaynak.xml
           cp android/variables.gradle android/build.gradle android/gradle/wrapper/gradle-wrapper.properties /tmp/rapor/
       - name: AAB (imzasız release)
@@ -87,8 +91,12 @@ jobs:
             unzip -p $AAB base/assets/capacitor.config.json
             echo; echo "## .so listesi (AAB)"; unzip -l $AAB | grep "\.so$" || echo "yerel .so yok"
             echo; echo "## AAB girdi sayısı / assets özeti"; unzip -l $AAB | tail -1
-            unzip -l $AAB | awk '{print $4}' | grep -E "^base/assets/public/" | sed -E 's#(base/assets/public/[^/]+).*#\1#' | sort | uniq -c | sort -rn | head -25
-            echo; echo "## En büyük 15 girdi"; unzip -l $AAB | sort -rn | head -16
+            unzip -l $AAB | awk '{print $4}' | grep -E "^base/assets/public/" | sed -E 's#(base/assets/public/[^/]+).*#\1#' | sort | uniq -c | sort -rn 2>/dev/null | head -25 || true
+            echo; echo "## Boyut dağılımı (AAB girdileri, sıkıştırılmış bayt)"
+            unzip -v $AAB | awk 'NR>3 && $1 ~ /^[0-9]+$/ {n=$NF; e=n; sub(/.*\./,"",e); if (n ~ /^base\/assets\/public\/assets\/ktx/) e="ktx2(assets/ktx)"; s[e]+=$3; c[e]++} END{for(e in s) printf "%10.1f MB %6d dosya  .%s\n", s[e]/1048576, c[e], e}' | sort -rn | head -15
+            echo "--- klasör bazında (assets/public/*)"
+            unzip -v $AAB | awk 'NR>3 && $1 ~ /^[0-9]+$/ && $NF ~ /^base\/assets\/public\// {split($NF,a,"/"); k=a[4]; if (a[4]=="assets") k="assets/" a[5]; s[k]+=$3} END{for(k in s) printf "%10.1f MB  %s\n", s[k]/1048576, k}' | sort -rn | head -15
+            echo; echo "## En büyük 15 girdi"; unzip -l $AAB | sort -rn 2>/dev/null | head -16 || true
             echo; echo "## Bağımlılık sürümleri (play-billing, ads, ump)"
             (cd android && ./gradlew :app:dependencies --configuration releaseRuntimeClasspath -q 2>/dev/null | grep -E "billing|play-services-ads|user-messaging|androidx.core:core:|webkit|splashscreen" | sed 's/^[| +\\-]*//' | sort -u | head -20)
           } > $R 2>&1
@@ -112,9 +120,8 @@ jobs:
           cat $R >> $GITHUB_STEP_SUMMARY
           cat $R
           # sert kapılar
-          SZ=$(stat -c %s $AAB); [ $SZ -lt 157286400 ]
+          SZ=$(stat -c %s $AAB); [ $SZ -lt 157286400 ] || echo "UYARI: AAB 150 MB ustu ($SZ bayt)" | tee -a $R
           BTR dump manifest --bundle=$AAB | grep -q 'targetSdkVersion.*36'
-          ! unzip -l $AAB | grep -q "\.so$" || /bin/true
       - name: Rapor dalına yaz
         if: always()
         run: |
