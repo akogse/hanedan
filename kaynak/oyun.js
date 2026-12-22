@@ -7992,7 +7992,8 @@ class Ze extends Phaser.Scene {
       (this.stage = this.add.container(T / 2, w / 2)),
       (this.burst = void 0));
     // dil değişince ana ekran videosuz, doğrudan bekleme hâlinde yeniden kurulur
-    if (d?.bekle) {
+    // video bir kez izlendiyse (acilisGoruldu) yeniden oynamaz: logo + BAŞLA doğrudan
+    if (d?.bekle || P().acilisGoruldu) {
       let lk = this.textures.exists("logo_seffaf") ? "logo_seffaf" : this.textures.exists("acilis_logo") ? "acilis_logo" : null;
       if (lk) {
         let lg = this.add.image(0, 0, lk);
@@ -8209,12 +8210,11 @@ class Ze extends Phaser.Scene {
       this.input.once("pointerdown", () => !this.leaving && e.isPlaying() && e.setMute(!1)),
       videoIlk(videoSec(_e.giris)).then((u) => {
         if (!e.scene || this.leaving || this.waiting) return;
-        // G1: ilk dokunuş açılıştan <=8 sn (video 8,2 sn: 1,3x ile ~6,3 sn; kare/ses aynı, yalnız tempo)
-        (e.loadURL(u, !1), e.setMute(!uygulamaMi()), e.play(!1), e.setPlaybackRate(ACILIS_HIZ));
+        (e.loadURL(u, !1), e.setMute(!uygulamaMi()), e.play(!1));
       }),
       this.stage.add((this.kenarlar = this.softEdges())));
     let s = this.add
-      .text(T - Be - 48, 52, m("opening.skip"), {
+      .text(T - Be - 48, 52, m("opening.tap"), {
         fontFamily: D,
         fontStyle: "700",
         fontSize: "39px",
@@ -8226,13 +8226,12 @@ class Ze extends Phaser.Scene {
       .setInteractive({ useHandCursor: !0 });
     this.gecT = s;
     (s.input.hitArea.setTo(-30, -24, s.width + 60, s.height + 48),
-      this.tweens.add({ targets: s, alpha: 0.75, delay: 300, duration: 300 }),
+      this.tweens.add({ targets: s, alpha: 0.9, delay: 300, duration: 300, onComplete: () => (this.baslaGor = !0) }),
+      // G1: video TAM oynar (hız/kesme yok); BAŞLA istemi videonun üstünde ≈2 sn'de görünür, ilk dokunuşta doğrudan savaşa geçilir
       s.on("pointerup", () => {
-        (s.destroy(), e.setMute(!0), this.toWaiting());
+        (s.destroy(), e.setMute(!0), this.toWaiting(), this.baslaKap?.emit("pointerup"));
       }),
       e.once("complete", () => s.active && s.destroy()),
-      // son saniye yalnız logo durağı: BAŞLA istemi videonun bitmesini beklemez (son 1 sn atlanır; Geç ile aynı yol)
-      this.time.addEvent({ delay: 100, loop: !0, callback: () => !this.waiting && !this.leaving && e.getDuration() > 1 && e.getCurrentTime() >= e.getDuration() - 1 && (s.active && s.destroy(), this.toWaiting()) }),
       this.time.delayedCall(15000, () => {
         if (!this.waiting && !this.leaving && e.getCurrentTime() === 0 && !e.isPlaying()) this.goMenu();
       }));
@@ -8266,6 +8265,8 @@ class Ze extends Phaser.Scene {
     gv ? videoHazirla(gv).finally(() => arkaBaslat(this)) : arkaBaslat(this);
     if (this.waiting || this.leaving) return;
     this.waiting = !0;
+    // acilis_goruldu: video bir kez izlenince sonraki açılışlarda hiç oynamaz, doğrudan BAŞLA (yeni yerel alan; kayıt biçimi aynı)
+    if (!P().acilisGoruldu) ((P().acilisGoruldu = !0), j());
     this.anaSahne(hemen);
     let e = this.intro;
     if (e && e.isPlaying()) {
@@ -8297,6 +8298,7 @@ class Ze extends Phaser.Scene {
       r = F(this, 0, 0, t, s, m(P().identity ? "opening.devam" : "opening.start"), () => {}, "gold", { size: 44 });
       (r.zone.disableInteractive(), (n = this.add.zone(0, 0, 1, 1)));
     }
+    this.baslaKap = a;
     (a.add([i, r, n]),
       a.setSize(t + 100, s + 40).setInteractive({ useHandCursor: !0 }),
       this.tweens.add({ targets: a, alpha: 1, delay: 150, duration: 400 }),
@@ -11407,8 +11409,6 @@ function bolumSayfalari(e, t) {
 // N45: ilk açılış iki aşamalı. Boot yalnız açılış ekranının görsellerini indirir (≈1,6 MB); geri kalanı "Arka" sahnesi
 // öncelik sırasıyla indirir: (1) harita ve tanıtımın kullandıkları, (2) kalan görseller, (3) sesler. Haritaya / tanıtıma
 // geçiş görseller tamamlanmadan yapılmaz (eksik görsel ya da yedek çizim olmaz); yedek çizimler set bittikten sonra üretilir.
-// G1: açılış videosu hızı (ilk dokunuş <=8 sn); gerileme.py bu değeri denetler
-var ACILIS_HIZ = 1.3;
 var ACILIS_SETI = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo", "ana_kuzgun", "ana_kurdele", "menu_ad_plakasi", "ikon_bilgi", "ikon_dil", "dugme_ana", "dg_ana", "dg_ikincil", "dg_tehlike", "dg_pasif", "dg_k_ana", "dg_k_ikincil", "dg_k_tehlike", "dg_k_pasif", "kivilcim"];
 // N46-2: DEVAM yalnız haritanın kendi setini bekler; gerisi haritadayken arkada iner (pencere/savaş açılırsa o zaman beklenir)
 var HARITA_SETI = /^(ana_|logo|acilis|harita_(cag\d|zemin_|bayragi)|dunya|ikon|rozet|stage_|donus|takviye|baslik|hud_kaynak|ui_|z_|duman|guc_|haberci|yuk_muhur|panel_golge|panel_kucuk|dugme_(kapat|yuvarlak|ikincil|tehlike)|sus_|brf_|asker$|dugum_|yol_iz|sv_el$|parcacik|kivilcim|kahraman_[A-Za-z]+_portre$|kahraman_(aldric|sarya|velmora|thorgar)$|dusman_(goblin|hayalet|haydut_zirhli|iskelet|kuzgun)$|boss_(kemik_krali|seridi)$)/;

@@ -44,7 +44,7 @@ def main():
         pg.add_init_script(IZLE)
         pg.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.clear();localStorage.setItem('hk-dil','%s')}" % DIL)
         t_bas = time.time(); pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/index.html')
-        pg.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=180000)
+        pg.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.baslaGor===true", timeout=180000)
         t_hazir = pg.evaluate("performance.now()")
         bayt = pg.evaluate("()=>{const r=performance.getEntriesByType('resource');return {n:r.length, kb:Math.round(r.reduce((a,x)=>a+(x.encodedBodySize||0),0)/1024)}}")
         olay.append(('acilis_hazir_ms', round(t_hazir), bayt))
@@ -54,7 +54,8 @@ def main():
             olay.append(('dokun', an(), ad)); print('TIK', round(x), round(y), ad, flush=True); pg.mouse.click(x, y)
         # akış: kopya koordinatlar akis_perf.py'den (BAŞLA, kimlik kartı, ileri...)
         # G1 (N171 Kol D): BAŞLA doğrudan ilk savaşa götürür; kimlik/ad/kahraman ekranları İLK ZAFERDEN SONRA (döngüde 'Intro' işlenir)
-        tik(466, 380, 'BASLAMAK_ICIN_DOKUN'); pg.wait_for_timeout(1500); intro_adim = set()
+        xy = pg.evaluate("()=>{const g=window.__game,o=g.scene.getScene('Opening'),b=o.gecT.getBounds(),r=document.querySelector('canvas').getBoundingClientRect(),k=r.width/g.scale.width;return [r.left+(b.x+b.width/2)*k,r.top+(b.y+b.height/2)*k]}")
+        tik(xy[0], xy[1], 'BASLAMAK_ICIN_DOKUN_video_ustu'); pg.wait_for_timeout(1500); intro_adim = set()
         t_son_ilerleme = time.time(); bitti_t = None; gordu_tut = False; t_savas = None; bitenler = []; son_panel = 0; tut_anahtar = None; tut_t0 = time.time(); son_kule = 0; son_dalga = 0
         while time.time() - t_bas < SINIR:
             pg.wait_for_timeout(350)

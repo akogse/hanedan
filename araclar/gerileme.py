@@ -863,15 +863,22 @@ def b_g1_ilk_savas_oncesi(pg, o):
     if r['eski'] != 'Map' or r['bekler2']: out.append(f"kimlikli eski kayıt hedefi {r['eski']} (Map olmalı)")
     ctx = pg.context.browser.new_context(viewport={'width': 932, 'height': 430}, service_workers='block'); p2 = ctx.new_page()
     try:
-        p2.add_init_script("localStorage.clear();localStorage.setItem('hk-dil','tr');window.__sah=[];setInterval(()=>{const g=window.__game;if(g&&g.scene)for(const sc of g.scene.getScenes(true))if(!window.__sah.includes(sc.scene.key))window.__sah.push(sc.scene.key)},50)")
+        p2.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.clear();localStorage.setItem('hk-dil','tr')}window.__sah=[];setInterval(()=>{const g=window.__game;if(g&&g.scene)for(const sc of g.scene.getScenes(true))if(!window.__sah.includes(sc.scene.key))window.__sah.push(sc.scene.key)},50)")
         p2.goto(pg.url)
-        p2.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=90000)
+        p2.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.baslaGor===true", timeout=90000)
         t = p2.evaluate("performance.now()")
-        if t > 8000: out.append(f'açılış (BAŞLA istemi) {t/1000:.1f} sn > 8 sn')
-        p2.wait_for_timeout(1000); p2.mouse.click(466, 380)
+        if t > 8000: out.append(f'ilk açılışta BAŞLA istemi {t/1000:.1f} sn > 8 sn')
+        xy = p2.evaluate("""()=>{const g=window.__game,o=g.scene.getScene('Opening'),b=o.gecT.getBounds(),r=document.querySelector('canvas').getBoundingClientRect(),k=r.width/g.scale.width;return [r.left+(b.x+b.width/2)*k,r.top+(b.y+b.height/2)*k]}""")
+        p2.mouse.click(*xy)
         p2.wait_for_function("(()=>{const b=window.__game.scene.getScene('Battle'); return !!(b&&b.stage&&window.__game.scene.isActive('Battle'))})()", timeout=120000)
         sah = [k for k in p2.evaluate("window.__sah") if k not in ('Arka', 'Hud', 'Battle', 'Boot')]
         if sah != ['Opening']: out.append(f'ilk savaştan önce görülen ekranlar {sah}: yalnız Opening (<=1) olmalı')
+        if not p2.evaluate("()=>P().acilisGoruldu===true"): out.append('acilisGoruldu yazılmadı')
+        p2.reload()
+        p2.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=90000)
+        t2 = p2.evaluate("performance.now()")
+        if p2.evaluate("()=>!!window.__game.scene.getScene('Opening').intro"): out.append('ikinci açılışta video yine oynadı')
+        if t2 > 5000: out.append(f'ikinci açılışta BAŞLA {t2/1000:.1f} sn (video yok, <=5 beklenir)')
     finally:
         ctx.close()
     return out
@@ -891,7 +898,7 @@ TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_kozmetik_guc', 'N143: rekabette kozmetik gücü sıfır, seferde en çok %8', b_kozmetik_guc),
     ('t_ogretici_kart', 'N99: öğretici kartında siyah kare', b_ogretici_kart),
     ('t_anlasilirlik_harita', 'N153-e/g: haritada kesik düğme, sıradaki bölüm nabzı (ilk kez oynayan)', lambda pg, o: __import__('ilk_kez_oynayan').harita(pg)),
-    ('t_g1_ilk_savas_oncesi', 'G1: ilk savaştan önce <=1 ekran, açılış <=8 sn', b_g1_ilk_savas_oncesi),
+    ('t_g1_ilk_savas_oncesi', 'G1: ilk savaştan önce <=1 ekran, ilk açılışta BAŞLA <=8 sn, ikinci açılışta video yok', b_g1_ilk_savas_oncesi),
     ('t_anlasilirlik_savas', 'N153-a/c: yuva belirginliği, dalga düğmesi/sayaç durumu (ilk kez oynayan)', lambda pg, o: __import__('ilk_kez_oynayan').savas(pg)),
 ]
 
@@ -1028,20 +1035,14 @@ yok('g1_kimlik_erken_yazim', 'G1: kimlik adımında P().identity yazılmamalı',
 var('g1_eski_kayit_haritaya', 'G1: kimliği olan eski kayıt Harita\'ya gider (seçim atlanır)', r'if \(P\(\)\.identity\) return \["Map"')
 var('g1_sonraki_bolum_kapisi', 'G1: zaferde "Sonraki" düğmesi seçimi atlayıp 2. savaşa geçmemeli', r'ilkSecimBekler\(\) \? this\.b\.scene\.start\("Map"')
 yok('g1_intro_eski_cagri', 'G1: reset/açılış doğrudan Intro başlatmamalı (acilisHedef kullanılır)', r'scene\.start\("Intro"\)')
-@kontrol('g1_acilis_8sn', 'G1: açılış (BAŞLA istemi) <=8 sn: video 8,2 sn; hız x1,3 ve son 1 sn atlanır, Geç/BAŞLA gecikmeleri kısa')
+@kontrol('g1_acilis_8sn', 'G1: ilk açılışta BAŞLA istemi video üstünde erken (<=8 sn); video hızlandırılmaz/kesilmez; sonraki açılışlarda video oynamaz (acilisGoruldu)')
 def _():
     o = oyun(); out = []
-    m = re.search(r'var ACILIS_HIZ = ([\d.]+);', o)
-    if not m: return ['ACILIS_HIZ yok']
-    hiz = float(m.group(1))
-    # 1,9 sn önyükleme + (8,2 - 1) / hız (son 1 sn atlanır) <= 8
-    tahmin = 1.9 + (8.2 - 1) / hiz
-    if tahmin > 7.9: out.append(f'tahmini BAŞLA istemi {tahmin:.1f} sn > 7,9 (ACILIS_HIZ {hiz})')
-    if hiz > 1.5: out.append(f'ACILIS_HIZ {hiz} > 1,5: video belirgin hızlanır (sanat bozulur)')
-    if 'setPlaybackRate(ACILIS_HIZ)' not in o: out.append('video hızı uygulanmıyor')
-    if not re.search(r'getCurrentTime\(\) >= e\.getDuration\(\) - 1 &&[^\n]*this\.toWaiting\(\)', o): out.append('video sonu beklenmeden BAŞLA istemi (son 1 sn atlama) yok')
-    if not re.search(r'targets: s, alpha: 0\.75, delay: (\d{1,3}),', o): out.append('Geç düğmesi gecikmesi 1 sn altında değil')
-    if not re.search(r'targets: a, alpha: 1, delay: (1\d\d|\d\d), duration: [34]\d\d \}', o): out.append('BAŞLA düğmesi gecikmesi/süresi kısa değil')
+    if 'ACILIS_HIZ' in o or 'setPlaybackRate' in govde(r'  playIntro\(\) \{'): out.append('açılış videosu hızlandırılıyor (sanat bütünlüğü: yasak)')
+    if re.search(r'getCurrentTime\(\) >= e\.getDuration\(\) - 1', o): out.append('açılış videosunun sonu atlanıyor (yasak)')
+    if not re.search(r'targets: s, alpha: 0\.9, delay: ([0-9]|[1-9]\d\d|1\d\d\d), duration: \d+, onComplete: \(\) => \(this\.baslaGor = !0\)', o): out.append('video üstü BAŞLA istemi (baslaGor) yok ya da gecikmesi 2 sn üstü')
+    if 'this.baslaKap?.emit("pointerup")' not in o: out.append('erken BAŞLA dokunuşu doğrudan savaşa geçmiyor')
+    if not re.search(r'if \(d\?\.bekle \|\| P\(\)\.acilisGoruldu\)', o) or 'P().acilisGoruldu = !0' not in o: out.append('video yalnız ilk açılışta oynamıyor (acilisGoruldu)')
     return out
 
 # ---------------------------------------------------------------- ANAYASA kapsam kontrolleri (notlar/inceleme/anayasa_kapsam.md; A0)
