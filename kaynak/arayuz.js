@@ -308,7 +308,6 @@ function sesAnahtari(e, x, y, tur) {
     dr = e.add.text(0, TH / 2 + 28, "", { fontFamily: MENU.yazi, fontStyle: MENU.metinAgirlik, fontSize: MENU.durumPunto + "px", color: MENU.durumAcik }).setOrigin(0.5);
   if (yat) (yat.setScale(TW / yat.width), (TH = yat.displayHeight));
   if (gorsel) top.setScale((TH * 0.72) / top.height);
-  if (et.width > 300) et.setScale(300 / et.width);
   let ciz = (anim) => {
     let on = Ee[tur] > 0,
       tx = (on ? 1 : -1) * TW * 0.27;

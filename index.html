@@ -434,7 +434,6 @@ function sesAnahtari(e, x, y, tur) {
     dr = e.add.text(0, TH / 2 + 28, "", { fontFamily: MENU.yazi, fontStyle: MENU.metinAgirlik, fontSize: MENU.durumPunto + "px", color: MENU.durumAcik }).setOrigin(0.5);
   if (yat) (yat.setScale(TW / yat.width), (TH = yat.displayHeight));
   if (gorsel) top.setScale((TH * 0.72) / top.height);
-  if (et.width > 300) et.setScale(300 / et.width);
   let ciz = (anim) => {
     let on = Ee[tur] > 0,
       tx = (on ? 1 : -1) * TW * 0.27;
@@ -5578,6 +5577,8 @@ function sutunEtiket(ad, alt, y0, sig) {
   alt.setVisible(!1);
   ad.setOrigin(0.5, 0).setAlign("center").setStroke("#05070d", 7).setScale(1).setText(ad.__bas + "\n" + alt.text);
   if (ad.width > sig) ad.setLetterSpacing(0);
+  // N171: sığmazsa küçültme yok; alt satır ' · ' yerinden bölünür, plaka boyuna büyür
+  if (ad.width > sig && alt.text.includes(" · ")) ad.setText(ad.__bas + "\n" + alt.text.replace(" · ", "\n"));
   ad.setScale(Math.min(1.04, sig / ad.width)); // yuva hafif küçülür: yazı 39'un altına inmesin
   // rol yazıları beyaz boyanıp altın tonlamayla gelir (style.color "#ffffff"): kendi geçişimizde altın olarak verilir
   if (ad.__rol) ((ad.__rol = null), ad.clearTint());
@@ -19457,7 +19458,8 @@ class _s extends Phaser.Scene {
             AD = (RW - S) / (KOL - 1),
             sayfaN = Math.max(1, Math.ceil(liste.length / (KOL * SAT)));
           sayfa = Math.min(sayfa, sayfaN - 1);
-          if (!liste.length) ic.add(this.add.text(RX0 + RW / 2, (UST + PH / 2) / 2, m("gan.bosK", { ad: m(he[hero].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0] }), { ...z(26, "#b9b29e", "700"), align: "center", wordWrap: { width: RW - 60, useAdvancedWrap: !0 } }).setOrigin(0.5));
+          if (!liste.length && M("ikon_hazine")) ic.add(wt(C(this, RX0 + RW / 2, (UST + PH / 2) / 2 - 120, "ikon_hazine", 1), 120).setAlpha(0.7)); // boş durum: simge metni dengeler
+          if (!liste.length) ic.add(this.add.text(RX0 + RW / 2, (UST + PH / 2) / 2 + 30, m("gan.bosK", { ad: m(he[hero].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0] }), { ...z(26, "#b9b29e", "700"), align: "center", wordWrap: { width: RW - 60, useAdvancedWrap: !0 } }).setOrigin(0.5));
           liste.slice(sayfa * KOL * SAT, (sayfa + 1) * KOL * SAT).forEach((g, i) => ic.add(kart(g, RX0 + S / 2 + (i % KOL) * AD, UST + S / 2 + Math.floor(i / KOL) * (S + 22), S)));
           if (sayfaN > 1) {
             let py = UST + 2 * (S + 22) + 10;
@@ -20034,7 +20036,7 @@ class _s extends Phaser.Scene {
             ic.add(!var_ && M("ikon_soru") ? wt(this.add.image(x, y + 30 - 18, "ikon_soru"), 72) : this.add.text(x, y + 30 + 64, var_ ? ("") : "?", { ...rolStil("baslik_altin") }).setOrigin(0.5));
             if (!var_ && M("ikon_kilit")) ic.add(wt(C(this, x, y + 30 + 0.335 * 208, "ikon_kilit", 1), 36));
               if (var_ && takili && M("ikon_tamam")) ic.add(this.add.image(x, y + 94, "ikon_tamam").setDisplaySize(30, 30));
-            ic.add(kutu(this.add.text(x, y + 136, var_ ? m("relic." + k) : m("glory.lockedRelic", { n: EMANET[k] }), { ...z(26, var_ ? "#f4dc90" : "#a39b8a", "800"), align: "center", lineSpacing: -4 }).setOrigin(0.5, 0), 200, 64, 22));
+            ic.add(kutu(this.add.text(x, y + 136, var_ ? m("relic." + k) : m("glory.lockedRelic", { n: EMANET[k] }), { ...z(26, var_ ? "#f4dc90" : "#a39b8a", "800"), align: "center", lineSpacing: -4 }).setOrigin(0.5, 0), 218, 104, 39));
             let zn = this.add.zone(x, y + 60, 200, 280).setInteractive({ useHandCursor: !0 });
             (zn.on("pointerup", () => {
               if (!var_) return;
@@ -20469,14 +20471,14 @@ class _s extends Phaser.Scene {
             (g.fillStyle(0, 0.45), g.fillRoundedRect(-KW / 2, -KH / 2, KW, KH, 26), g.lineStyle(3, o.hazir ? 14200904 : 6052956, 1), g.strokeRoundedRect(-KW / 2, -KH / 2, KW, KH, 26), c.add(g));
           }
           o.ust(c);
-          c.add(sigdir(this.add.text(0, -KH / 2 + 214, G(o.ad), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: o.acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2), KW - 124));
+          c.add(sigdir(this.add.text(0, -KH / 2 + 192, G(o.ad), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: o.acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2), KW - 124));
           // açıklama satır satır: her satır tek satır kalır, sığmazsa küçülür (satır kayması yok)
-          [].concat(o.d).forEach((sat, k) => c.add(sigdir(this.add.text(0, -KH / 2 + 268 + k * 42, sat, z(30, k ? "#ffcf7a" : "#e9e1cc", "800")).setOrigin(0.5), KW - 104)));
+          [].concat(o.d).forEach((sat, k) => c.add(sigdir(this.add.text(0, -KH / 2 + 238 + k * 40, sat, z(30, k ? "#ffcf7a" : "#e9e1cc", "800")).setOrigin(0.5), KW - 104)));
           if (o.odul) {
             // "40 hazine · 50 elmas": iki ayrı ödül iki satır, her satırın kendi simgesi (tek elmas simgesi hazineyi de elmas gibi gösteriyordu)
             let sat = o.odul.split(" \u00b7 ");
             sat.forEach((yazi, q) => {
-              let oy = sat.length > 1 ? KH / 2 - 218 + q * 44 : KH / 2 - 196,
+              let oy = sat.length > 1 ? KH / 2 - 246 + q * 44 : KH / 2 - 222,
                 ik = sat.length > 1 && q === 0 ? "ikon_hazine" : o.odulIk,
                 oyz = this.add.text(0, oy, yazi, z(30, "#ffd27a", "900")).setOrigin(0, 0.5),
                 ow = (M(ik) ? 54 : 0) + oyz.width;
@@ -20485,7 +20487,7 @@ class _s extends Phaser.Scene {
               c.add(oyz);
             });
           }
-          c.add(F(this, 0, KH / 2 - 96, 320, 84, o.dugme, () => (o.hazir ? (V("ui_tik"), o.git()) : this.toast(o.neden)), o.hazir ? "gold" : "stone", { size: 30 }));
+          c.add(F(this, 0, KH / 2 - 124, 320, 84, o.dugme, () => (o.hazir ? (V("ui_tik"), o.git()) : this.toast(o.neden)), o.hazir ? "gold" : "stone", { size: 30 }));
         };
       if (sekme === "sefer") {
         let rozetUst = (ad, acik, bitti) => (c) => {
@@ -20839,52 +20841,30 @@ class _s extends Phaser.Scene {
     });
   }
   settings() {
+    // N171/A3: pencere iki sütun; ekrana sığar (ölçek 1), yazı küçülmez
     ((this._ambTur = "mum"), this.openModal(() => {
-      let e = this.add.container(T / 2, w / 2);
-      (e.add(pe(this, 0, 0, 880, 1000, m("settings.title"))),
-        e.add(this.add.zone(0, 0, 880, 1000).setInteractive()));
-      let a = sesAnahtari(this, -170, -332, "music"),
-        i = sesAnahtari(this, 170, -332, "sfx");
+      let PW = 1400,
+        PH = 780,
+        e = this.add.container(T / 2, w / 2);
+      (e.add(pe(this, 0, 0, PW, PH, m("settings.title"))), e.add(this.add.zone(0, 0, PW, PH).setInteractive()));
+      let a = sesAnahtari(this, -250, -215, "music"),
+        i = sesAnahtari(this, 250, -215, "sfx");
       (e.add([a, i]),
-        e.add(
-          F(
-            this,
-            0,
-            -164,
-            480,
-            100,
-            m("hud.language"),
-            () => {
-              (it(Ue() === "tr" ? "en" : "tr"), (P().lang = Ue()), j(), this.scene.restart());
-            },
-            "blue",
-            { size: 32 },
-          ),
-        ));
+        e.add(F(this, -350, -40, 480, 100, m("hud.language"), () => (it(Ue() === "tr" ? "en" : "tr"), (P().lang = Ue()), j(), this.scene.restart()), "blue", { size: 32 })));
       let t = !1,
-        s = F(
-          this,
-          0,
-          216,
-          480,
-          100,
-          m("settings.reset"),
-          () => {
-            if (!t) {
-              ((t = !0), s.setLabel(m("settings.resetConfirm")));
-              return;
-            }
-            (Zs(), this.scene.start("Intro"));
-          },
-          "red",
-          { size: 28 },
-        );
+        s = F(this, -350, 250, 480, 100, m("settings.reset"), () => {
+          if (!t) {
+            ((t = !0), s.setLabel(m("settings.resetConfirm")));
+            return;
+          }
+          (Zs(), this.scene.start("Intro"));
+        }, "red", { size: 28 });
       return (
         e.add(s),
-        e.add(F(this, 0, -18, 480, 100, m("destek.dugme"), () => destekAc(), "blue", { size: 28 })),
-        e.add(Kutu(this, 0, 70, DESTEK_EPOSTA, "eposta", { boy: 27, kok: [0.5, 0.5], sigdir: 540 })),
+        e.add(F(this, 270, -40, 540, 100, m("destek.dugme"), () => destekAc(), "blue", { size: 28 })),
+        e.add(Kutu(this, 0, 70, DESTEK_EPOSTA, "eposta", { boy: 27, kok: [0.5, 0.5] })),
         e.add(Kutu(this, 0, 116, m("opening.bilgi.3", { v: SURUM }), "soluk", { boy: 28, kok: [0.5, 0.5] })),
-        e.add(F(this, 0, 364, 300, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
+        e.add(F(this, 350, 250, 480, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
         [e]
       );
     }));
@@ -29558,12 +29538,12 @@ function reklamIzle(e, yer) {
       ac = e.add.text(0, 0, m("reklam.demo"), { ...z(26, "#e9e1cc", "700"), align: "center", lineSpacing: 4, wordWrap: { width: 740, useAdvancedWrap: !0 } }).setOrigin(0.5, 0);
     kutu(ac, 740, 250, 30);
     let MH = 120,
-      PH = 110 + MH + 16 + ac.displayHeight + 22 + 76 + 22 + 90 + 44,
+      PH = 110 + MH + 16 + ac.displayHeight + 22 + 76 + 22 + 96 + 96,
       top = -PH / 2,
       yM = top + 110 + MH / 2,
       yT = top + 110 + MH + 16,
       yS = yT + ac.displayHeight + 22 + 38,
-      yD = yS + 38 + 22 + 45;
+      yD = yS + 38 + 22 + 48;
     p.add(pe(e, 0, 0, 820, PH, m("reklam.geliyor")));
     M(rk) && p.add(wt(C(e, 0, yM, rk, 1), rk === "haberci_mektup" ? MH : 90));
     ac.setY(yT);
