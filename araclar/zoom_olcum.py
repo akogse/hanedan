@@ -31,7 +31,7 @@ OLC = """(sid)=>{const b=window.__game.scene.getScene('Battle'), c=b.cameras.mai
  r.docuBirebir = tx&&G ? tx.width/G.w : null;  // doku pikseli / dünya birimi = 1:1 ölçek (tuval pikseli = doku pikseli)
  r.uzak=gor(b.minZoom); r.varsayilan=gor(r.acilis??r.z0); r.yakin=gor(b.maxZoom);
  b.setZoom(r.z0); b.sinirKur(); c.centerOn(2304/2,1296/2); return r}"""
-BASLAT = "(sid)=>{const s=P(); s.snapshot=null; s.tutorialDone=new Proxy({},{get:()=>true,set:()=>true}); s.seenTowers=Object.keys(oe); s.seenEnemies=Object.keys(Te); const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Battle',{stageId:sid});}"
+BASLAT = "(sid)=>{const s=P(); s.snapshot=null; if(window.__OLC_SECIM) s.secim=Object.assign({},s.secim||{},window.__OLC_SECIM); s.tutorialDone=new Proxy({},{get:()=>true,set:()=>true}); s.seenTowers=Object.keys(oe); s.seenEnemies=Object.keys(Te); const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Battle',{stageId:sid});}"
 BEKLE = "(()=>{const b=window.__game.scene.getScene('Battle'); return !!(b&&b.stage&&b.stage.buildSpots&&!b.load.isLoading()&&b.cameras.main.alpha>0.99)})()"
 
 def sinif_olc(br, adres, kayit, ad, sids, kare=False, etiket='once'):

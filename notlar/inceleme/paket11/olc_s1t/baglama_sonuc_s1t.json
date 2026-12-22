@@ -1,0 +1,15 @@
+{
+ "ad": "s1t",
+ "anahtar": "harita_stage1_tam",
+ "tuval": "3x2",
+ "sid": 1,
+ "adimlar": {
+  "1 resimden": "tamam (0s)",
+  "3 yapilabilirlik": "tamam (0s)",
+  "4 resim denetimi": "tamam (0s)",
+  "5 fark": "tamam (0s)",
+  "6 guvenli alan": "tamam (60s)",
+  "7 savas karesi": "tamam (106s)",
+  "8 kale tint": "tamam (14s)"
+ }
+}

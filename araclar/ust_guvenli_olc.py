@@ -25,7 +25,7 @@ def main():
         for ad, (w, h) in ORAN.items():
             ctx = br.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, service_workers='block'); pg = ctx.new_page()
             pg.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('hanedan-kusatmasi-save-v1',%s)}" % json.dumps(json.dumps(dict(kayit, lang='tr'))))
-            pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/index.html')
+            pg.goto((os.environ.get('OLC_URL') or f'http://127.0.0.1:{srv.server_address[1]}') + '/index.html')   # N209: OLC_URL = resim_olc_hepsi kaplama sunucusu
             pg.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=90000)
             pg.wait_for_function("window.__game.textures.exists('kule_zemin')&&!window.__game.scene.isActive('Arka')", timeout=150000)
             pg.evaluate(Z.BASLAT, SID); pg.wait_for_function(Z.BEKLE, timeout=60000); pg.wait_for_timeout(2500)

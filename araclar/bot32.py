@@ -42,7 +42,7 @@ JS = """async ([sid, st]) => {
   window.__taban ??= JSON.stringify(s); for (const k of Object.keys(s)) delete s[k]; Object.assign(s, JSON.parse(window.__taban));
   Object.assign(s, { lang: 'tr', identity: 'commander', kingdom: 'Test', sefer: 2, hero: 'velmora', ilkKahraman: 'velmora', mapSeen: 40 });
   s.bestStars = {};
-  s.secim = { 3: 1, 7: 3, 11: 5, 19: 9, 23: 11, 27: 13 };
+  s.secim = Object.assign({ 3: 1, 7: 3, 11: 5, 19: 9, 23: 11, 27: 13 }, window.__OLC_SECIM || {});   // N209: resim_olc_hepsi dönüş haritası seçimi
   s.rehber = { ilk: 1, z1: 1, z2: 1, z3: 1, z8: 1, hz: 1, el: 1 }; s.seenTowers = Object.keys(oe); s.seenEnemies = Object.keys(Te);
   s.tutorialDone = { basics: 1, hero: 1, spell: 1, rally: 1, branch: 1, combo: 1, burn: 1, mine: 1, flying: 1, fusion: 1 };
   s.perdeGor = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1 };
@@ -274,7 +274,7 @@ def main():
             pg = cx.new_page()
             pg.on('pageerror', lambda e: hata.append('pageerror ' + str(e.stack or e)[:400]))
             pg.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('hanedan-kusatmasi-save-v1',%s)}" % json.dumps(json.dumps(kayit)))
-            pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/index.html')
+            pg.goto((os.environ.get('OLC_URL') or f'http://127.0.0.1:{srv.server_address[1]}') + '/index.html')   # N209: OLC_URL = resim_olc_hepsi kaplama sunucusu
             pg.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=90000)
             pg.wait_for_function("window.__game.textures.exists('kule_zemin')&&!window.__game.scene.isActive('Arka')", timeout=150000)
             return cx, pg
