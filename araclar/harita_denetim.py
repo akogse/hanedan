@@ -1,6 +1,7 @@
 # N184: 34 savaş haritasının (16 tam + 16 dönüş + Kızıl Ay + Sonsuz) görsel/yerleşim denetimi. SADECE python + PIL + numpy + cv2 (tarayıcı açmaz, hafif).
 # Kullanım: python -E araclar/harita_denetim.py [--yaz]   ölçer, tabloyu yazdırır; --yaz: notlar/inceleme/harita_denetim.md + harita_denetim_olcum.json
 #           python -E araclar/harita_denetim.py --mandal  mandalı ölçüme göre (yalnız AZALAN) indirir; artışta hata verir
+#           python -E araclar/harita_denetim.py --mandal --yeniden "gerekçe"  BİLİNÇLİ kalibrasyon: sayı artsa da yazar, gerekçeyi mandalın 'gecmis'ine kaydeder
 #           python -E araclar/harita_denetim.py --ciz ANAHTAR [klasör]  yol hattı + plaka yerleri bindirilmiş kontrol görseli
 # Ölçüler (her harita; tam ve dönüş ayrı sayılır):
 #   ayna      yol çevresinde dikey/yatay ayna ekseni boyunca iki yakanın yüksek-geçiren NCC'si (kaleydoskop dikişi; doğal doku ~0-0,35)
@@ -25,8 +26,8 @@ S = 768 / 3072.0                 # çalışma ölçeği: doku pikseli -> 768x512
 K_DK = 3072 / 2304.0             # dünya birimi -> doku pikseli (1,3333)
 GY = -240                        # tablo görselinin dünya y başlangıcı (G.y)
 # eşikler (n184 kalibrasyonu: tam haritalar iyi sayıldı, eşik onların en kötüsünün üstünde; ayrıntı harita_denetim.md)
-ESIK = {'ayna': 0.55, 'tekrar': 0.70, 'sertlik': 0.28, 'dokusuz': 0.95, 'plaka': 3.0, 'yol_sonu': 0.60, 'ankraj_bit': 60.0, 'yan_px': 0.5, 'alan_pay': -2.0}
-BULGU_AD = {'ayna': 'ayna/tekrar dikişi', 'sertlik': 'sert kesik yol kenarı', 'dokusuz': 'düz dokusuz yol', 'plaka': 'plaka-zemin karşıtlığı <3:1',
+ESIK = {'ayna': 0.55, 'tekrar': 0.70, 'sertlik': 0.28, 'dokusuz': 0.95, 'plaka': 3.0, 'yol_sonu': 0.60, 'uyum_alt': 0.25, 'uyum_ust': 1.10, 'simetri': 0.22, 'ankraj_bit': 60.0, 'yan_px': 0.5, 'alan_pay': -2.0}
+BULGU_AD = {'ayna': 'ayna/tekrar dikişi', 'sertlik': 'sert kesik yol kenarı', 'dokusuz': 'düz dokusuz yol', 'yapistirma': 'yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji)', 'plaka': 'plaka-zemin karşıtlığı <3:1',
             'yol_sonu': 'yol kale önüne boyalı bağlanmıyor (eriyor)', 'kenar': 'yan ara zemin / oyun alanı görüş dışı'}
 HAVA = {1: 'gece', 2: 'firtina', 3: 'kis', 4: 'gece', 5: 'firtina', 6: 'kis', 7: 'gece', 8: 'firtina', 9: 'gece', 10: 'kis', 11: 'firtina', 12: 'kis', 13: 'gece', 14: 'firtina', 15: 'gece', 16: 'firtina'}
 TINT = {'gece': 9478336, 'kis': 14214384, 'firtina': 10135712}
@@ -149,6 +150,44 @@ def profil_olc(gri, cizgiler, ymask_dis, yar=26):
     else: ys = 1.0
     return sertlik, dok, ys
 
+def _dog(g, a, b): return cv2.GaussianBlur(g, (0, 0), a) - cv2.GaussianBlur(g, (0, 0), b)
+
+def _ac(img, cz, yar=70):
+    """yolu düzleştirir: her yol noktasında normal boyunca (-yar..yar) örnek; satırlar yol boyunca"""
+    out = []
+    for c in cz:
+        P = np.array(c, np.float32)
+        if len(P) < 3: continue
+        d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; ss = np.arange(0, d[-1], 1.0)
+        x = np.interp(ss, d, P[:, 0]); y = np.interp(ss, d, P[:, 1]); tx = np.gradient(x); ty = np.gradient(y); ln = np.hypot(tx, ty) + 1e-6
+        off = np.arange(-yar, yar + 1)
+        X = (x[:, None] + (-ty / ln)[:, None] * off[None]).astype(np.float32); Y = (y[:, None] + (tx / ln)[:, None] * off[None]).astype(np.float32)
+        out.append(cv2.remap(img, X, Y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=np.nan))
+    return np.concatenate(out, 0)
+
+def doku_uyum(d):
+    """N186 (göz bulgusuna göre): yol bandı ile yan zemin arasındaki ÇOK ÖLÇEKLİ (DoG, sigma 0,8-12,8 px @1536) doku enerjisi oranı (log). Gabor/DoG eşdeğeri.
+    uyum_orta = 3,2-6,4 px ölçeği: düşük (<0,25) = yol çevresinden düz/bulanık/yapıştırma; çok yüksek (>1,1) = yol sahneden kopuk, aşırı karşıtlıklı kesik doku"""
+    a = yukle(d['img'], 1536); cz = yol_cizgisi(d, 1536); g = a.mean(2)
+    U = [_ac(_dog(g, x, y), cz) for x, y in ((.8, 1.6), (1.6, 3.2), (3.2, 6.4), (6.4, 12.8))]
+    t = np.arange(-70, 71); ri = np.abs(t) <= 14; gi = np.abs(t) >= 45; en = []
+    for M in U:
+        r = M[:, ri]; q = M[:, gi]; r = r[~np.isnan(r)]; q = q[~np.isnan(q)]
+        en.append(math.log((math.sqrt(float(np.mean(r ** 2))) + 1e-3) / (math.sqrt(float(np.mean(q ** 2))) + 1e-3)) if len(r) and len(q) else 0.0)
+    return en
+
+def simetri_olc(d, W=192):
+    """N186: tüm sahnenin kaba (192 px) aynalı özdeşliği: eksen etrafında iki yarının NCC'si (haç/artı ya da kaleydoskop kompozisyonu)"""
+    a = yukle(d['img'], W); g = cv2.resize(a.mean(2), (W, W * 2 // 3)); g = g - cv2.GaussianBlur(g, (0, 0), 3); en = 0.0
+    for yon in (0, 1):
+        G = g if yon == 0 else g.T; ww = G.shape[1]
+        for c in range(int(ww * .3), int(ww * .7) + 1):
+            n = min(c, ww - c)
+            if n < ww * .25: continue
+            L = G[:, c - n:c][:, ::-1]; R = G[:, c:c + n]; L = L - L.mean(); R = R - R.mean()
+            en = max(en, float((L * R).sum() / np.sqrt((L * L).sum() * (R * R).sum() + 1e-6)))
+    return en
+
 def lin(c):
     c = np.asarray(c, np.float32) / 255.0
     return np.where(c <= 0.03928, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
@@ -218,18 +257,19 @@ def olc_hepsi(anahtarlar=None, log=print):
         hp = hp_gri(a)
         ay, ay_yer = ayna_olc(hp, ym); tk, tk_ayna = tekrar_olc(hp, cz)
         sert, dok, ys = profil_olc(gri, cz, None)
-        pk = plaka_olc(a, d)
+        pk = plaka_olc(a, d); uy = doku_uyum(d); sm = simetri_olc(d)
         yk, ab = yol_sonu_ankraj(d)
         sonuc[k] = dict(tur=d['tur'], no=d['no'], img=d['img'], ayna=round(ay, 3), ayna_yer=ay_yer, tekrar=round(tk, 3), tekrar_ayna=round(tk_ayna, 3),
                         sertlik=round(sert, 3), dokusuz=round(dok, 3), plaka_min=round(pk[0], 2), plaka_med=round(pk[1], 2), plaka_kotu=pk[2], plaka_n=pk[3],
-                        yol_sonu=round(ys, 3), ankraj_yol=yk, ankraj_bit=ab, kenar=kenar_olc(d))
+                        yol_sonu=round(ys, 3), uyum=[round(x, 2) for x in uy], simetri=round(sm, 3), ankraj_yol=yk, ankraj_bit=ab, kenar=kenar_olc(d))
         log(k, {x: sonuc[k][x] for x in ('ayna', 'tekrar', 'sertlik', 'dokusuz', 'plaka_min', 'yol_sonu', 'ankraj_bit')})
     return sonuc
 
 def bulgular(r):
     """tek harita ölçümü -> bulgu kodları"""
     b = []
-    if r['ayna'] >= ESIK['ayna'] or r['tekrar_ayna'] >= ESIK['tekrar']: b.append('ayna')
+    if r['ayna'] >= ESIK['ayna'] or r['tekrar_ayna'] >= ESIK['tekrar'] or r['simetri'] >= ESIK['simetri']: b.append('ayna')
+    if r['uyum'][2] < ESIK['uyum_alt'] or r['uyum'][2] > ESIK['uyum_ust']: b.append('yapistirma')
     if r['sertlik'] >= ESIK['sertlik']: b.append('sertlik')
     if r['dokusuz'] <= ESIK['dokusuz']: b.append('dokusuz')
     if r['plaka_min'] < ESIK['plaka']: b.append('plaka')
@@ -264,12 +304,12 @@ def rapor_yaz(sonuc):
         tm = sum(1 for r in sonuc.values() if r['tur'] == 'tam' and k in bulgular(r)); dn = sum(1 for r in sonuc.values() if r['tur'] == 'donus' and k in bulgular(r))
         L.append(f'| {ad} | {sy[k]} | {tm} | {dn} |')
     L += ['', '## Harita başına (tam ve dönüş ayrı)', '',
-          '| harita | tür | ayna | tekrar | ayna-kopya | sertlik | dokusuz | plaka min (kötü/n) | yol sonu | ankraj-bit | 4:3 yan px | 16:9 yan px | 19,5:9 yan px | 21:9 yan px | en az pay % | bulgular |',
-          '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+          '| harita | tür | ayna | simetri | tekrar | ayna-kopya | sertlik | dokusuz | uyum (orta ölçek) | plaka min (kötü/n) | yol sonu | ankraj-bit | 4:3 yan px | 16:9 yan px | 19,5:9 yan px | 21:9 yan px | en az pay % | bulgular |',
+          '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
     sirali = sorted(sonuc.items(), key=lambda kv: (kv[1]['tur'], kv[1]['no']))
     for k, r in sirali:
         kn = r['kenar']; pay = min(v['pay'] for v in kn.values())
-        L.append(f"| {k.replace('harita_', '')} | {'tam' if r['tur'] == 'tam' else 'dönüş'} | {r['ayna']} | {r['tekrar']} | {r['tekrar_ayna']} | {r['sertlik']} | {r['dokusuz']} | {r['plaka_min']} ({r['plaka_kotu']}/{r['plaka_n']}) | {r['yol_sonu']} | {r['ankraj_bit']} | "
+        L.append(f"| {k.replace('harita_', '')} | {'tam' if r['tur'] == 'tam' else 'dönüş'} | {r['ayna']} | {r['simetri']} | {r['tekrar']} | {r['tekrar_ayna']} | {r['sertlik']} | {r['dokusuz']} | {r['uyum'][2]} | {r['plaka_min']} ({r['plaka_kotu']}/{r['plaka_n']}) | {r['yol_sonu']} | {r['ankraj_bit']} | "
                  + ' | '.join(str(kn[s]['yan_px']) for s in SIN) + f" | {pay} | {', '.join(BULGU_AD[b] for b in bulgular(r)) or '-'} |")
     # en kötü 5: bulgu sayısı + ağırlıklı normalize sapma
     def kotu(r):
@@ -279,13 +319,13 @@ def rapor_yaz(sonuc):
     L += ['', '## En kötü 5 (bulgu sayısı + sapma)', '', '| sıra | harita | bulgular |', '|---|---|---|']
     for i, (k, r) in enumerate(sorted(sonuc.items(), key=lambda kv: -kotu(kv[1]))[:5], 1):
         L.append(f"| {i} | {k.replace('harita_', '')} | {', '.join(BULGU_AD[b] for b in bulgular(r)) or '-'} |")
-    gz = [('s10/s12/s14 dönüş: aynalı doku dikişi', [10, 12, 14], ('ayna', 'sertlik')), ('s1/s7/s8/s15/s16 dönüş: düz dokusuz şerit', [1, 7, 8, 15, 16], ('dokusuz',)),
-          ('s9/s11/s13 dönüş: doku yapıştırma', [9, 11, 13], ('ayna', 'sertlik', 'dokusuz'))]
+    gz = [('s10/s12/s14 dönüş: aynalı doku dikişi', [10, 12, 14], ('ayna', 'sertlik', 'yapistirma')), ('s1/s7/s8/s15/s16 dönüş: düz dokusuz şerit', [1, 7, 8, 15, 16], ('dokusuz', 'yapistirma')),
+          ('s9/s11/s13 dönüş: doku yapıştırma', [9, 11, 13], ('ayna', 'sertlik', 'dokusuz', 'yapistirma'))]
     L += ['', '## İnceleyen gözü ile ölçü karşılaştırması (kalibrasyon)', '', '| göz bulgusu | ölçünün yakaladığı | kaçıran (KÖR NOKTA) |', '|---|---|---|']
     for ad, nolar, kod in gz:
         ok = [n for n in nolar if any(b in kod for b in bulgular(sonuc[f'harita_stage{n}_donus']))]
         L.append(f"| {ad} | {', '.join('s%d' % n for n in ok) or '-'} | {', '.join('s%d' % n for n in nolar if n not in ok) or '-'} |")
-    L += ['', 'Sonuç: ölçü, gözün yakaladığının yalnız bir bölümünü yakalar (yukarıdaki kaçıranlar). Sebep: kaleydoskop/yapıştırma çoğu yerde piksel kopyası değil, "doku-uyumsuzluğu"dur; NCC bunu görmez. Mandal bu yüzden gözün YERİNE değil, YANINDA çalışır: yeni görsel gelince önce göz (1:1 kırpık), sonra ölçü.',
+    L += ['', 'Sonuç (N186 kalibrasyonu sonrası): kaçıranlar sütunundaki harita ölçüye GÖRÜNMEZ (kör nokta). DÜRÜST SINIR: (1) s10/s12 "ayna" olarak değil, sert kenar ve DoG enerji uyumsuzluğu olarak yakalanır; yol ekseni aynası, boyuna tekrar ve NCC ayna ayırt etmedi (gerçek ayna piksel kopyası değil, yapay doku dikişi). Yalnız s14 (haç, sahne simetrisi 0,24) gerçek ayna olarak görülür. (2) Eşikler bu 11 göz örneği üzerinde ayarlandı, ayrı doğrulama kümesi yok (aşırı uyum riski); tam haritalar olumsuz kontrol: 2 yanlış pozitif (s10 tam, s16 tam, DoG alt eşik). (3) Ölçülemeyen: renk/ışık uyumsuzluğu, kenarın karla kaynaşması (algısal). Mandal gözün YERİNE değil, YANINDA çalışır: yeni görsel gelince önce göz (1:1 kırpık), sonra ölçü.',
           '', '## Okuma notları', '',
           '- **Kalibrasyon (dürüst sınır):** ölçümler sezgiseldir (görseli anlamaz): ayna/tekrar yalnız piksel-düzeyi kopyayı, sertlik yalnız yol kenarının profilini, dokusuz yalnız yüksek-frekans enerjisini ölçer. İnceleyenin 1:1 gözlemiyle (s10/s12/s14 dönüş ayna; s1/7/8/15/16 dönüş düz şerit; s9/11/13 dönüş doku yapıştırma) karşılaştırması aşağıda; ölçü gözle çelişirse GÖZ kazanır ve ölçü düzeltilir.',
           '- **Plaka**: plaka kodla çizilen `kule_zemin` (dönüşte `kule_zemin_kis` + hava tint\'i) sprite\'ıdır, resimde boyalı değildir; oranı plaka ortalama parlaklığı / çevre zemin halkası parlaklığıdır (WCAG göreli parlaklık).',
@@ -313,9 +353,14 @@ def main():
     if '--mandal' in a:
         try: eski = json.load(open(MANDAL, encoding='utf-8'))['say']
         except Exception: eski = None
-        if eski:
+        yeniden = a[a.index('--yeniden') + 1] if '--yeniden' in a else None
+        if eski and not yeniden:
             art = {k: (eski[k], sy[k]) for k in sy if sy[k] > eski.get(k, 0)}
             if art: print('MANDAL ARTIŞI (yazılmadı):', art); sys.exit(1)
-        json.dump(dict(say=sy, toplam=sum(sy.values())), open(MANDAL, 'w', encoding='utf-8'), indent=1); print('mandal yazıldı')
+        gec = []
+        try: gec = json.load(open(MANDAL, encoding='utf-8')).get('gecmis', [])
+        except Exception: pass
+        if yeniden: gec.append(dict(gerekce=yeniden, eski=eski, yeni=sy))
+        json.dump(dict(say=sy, toplam=sum(sy.values()), gecmis=gec), open(MANDAL, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print('mandal yazıldı')
 
 if __name__ == '__main__': main()

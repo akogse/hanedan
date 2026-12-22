@@ -1,5 +1,5 @@
 {
- "damga": "02c3bf989be81a8e",
+ "damga": "c7f6cf2a3c1c19dc",
  "sonuc": {
   "harita_stage1_donus": {
    "tur": "donus",
@@ -20,6 +20,13 @@
    "plaka_kotu": 12,
    "plaka_n": 12,
    "yol_sonu": 1.062,
+   "uyum": [
+    -0.3,
+    -0.39,
+    -0.46,
+    -0.2
+   ],
+   "simetri": 0.095,
    "ankraj_yol": 0.3,
    "ankraj_bit": 380.0,
    "kenar": {
@@ -64,6 +71,13 @@
    "plaka_kotu": 12,
    "plaka_n": 12,
    "yol_sonu": 0.459,
+   "uyum": [
+    -0.01,
+    0.1,
+    0.51,
+    0.56
+   ],
+   "simetri": 0.067,
    "ankraj_yol": 2.1,
    "ankraj_bit": 1.4,
    "kenar": {
@@ -108,6 +122,13 @@
    "plaka_kotu": 11,
    "plaka_n": 11,
    "yol_sonu": 0.446,
+   "uyum": [
+    -0.07,
+    0.22,
+    0.67,
+    0.68
+   ],
+   "simetri": 0.09,
    "ankraj_yol": 0.8,
    "ankraj_bit": 1.4,
    "kenar": {
@@ -152,6 +173,13 @@
    "plaka_kotu": 13,
    "plaka_n": 13,
    "yol_sonu": 0.74,
+   "uyum": [
+    -0.01,
+    0.1,
+    0.38,
+    0.46
+   ],
+   "simetri": 0.08,
    "ankraj_yol": 1.8,
    "ankraj_bit": 2.2,
    "kenar": {
@@ -196,6 +224,13 @@
    "plaka_kotu": 17,
    "plaka_n": 17,
    "yol_sonu": 0.34,
+   "uyum": [
+    -0.14,
+    0.06,
+    0.41,
+    0.44
+   ],
+   "simetri": 0.076,
    "ankraj_yol": 1.8,
    "ankraj_bit": 1.0,
    "kenar": {
@@ -240,6 +275,13 @@
    "plaka_kotu": 17,
    "plaka_n": 17,
    "yol_sonu": 1.028,
+   "uyum": [
+    0.01,
+    0.03,
+    0.32,
+    0.58
+   ],
+   "simetri": 0.075,
    "ankraj_yol": 2.2,
    "ankraj_bit": 3.0,
    "kenar": {
@@ -284,6 +326,13 @@
    "plaka_kotu": 17,
    "plaka_n": 17,
    "yol_sonu": 0.439,
+   "uyum": [
+    0.35,
+    0.32,
+    0.44,
+    0.78
+   ],
+   "simetri": 0.118,
    "ankraj_yol": 1.5,
    "ankraj_bit": 1.4,
    "kenar": {
@@ -328,6 +377,13 @@
    "plaka_kotu": 19,
    "plaka_n": 19,
    "yol_sonu": 0.712,
+   "uyum": [
+    -0.04,
+    0.16,
+    0.54,
+    0.61
+   ],
+   "simetri": 0.134,
    "ankraj_yol": 1.3,
    "ankraj_bit": 1.4,
    "kenar": {
@@ -372,6 +428,13 @@
    "plaka_kotu": 19,
    "plaka_n": 19,
    "yol_sonu": 0.651,
+   "uyum": [
+    0.22,
+    0.26,
+    0.62,
+    0.93
+   ],
+   "simetri": 0.121,
    "ankraj_yol": 3.8,
    "ankraj_bit": 1.4,
    "kenar": {
@@ -416,6 +479,13 @@
    "plaka_kotu": 11,
    "plaka_n": 11,
    "yol_sonu": 0.785,
+   "uyum": [
+    0.12,
+    0.2,
+    0.41,
+    0.73
+   ],
+   "simetri": 0.12,
    "ankraj_yol": 4.6,
    "ankraj_bit": 2.2,
    "kenar": {
@@ -460,6 +530,13 @@
    "plaka_kotu": 13,
    "plaka_n": 13,
    "yol_sonu": 0.422,
+   "uyum": [
+    0.31,
+    0.35,
+    0.5,
+    0.54
+   ],
+   "simetri": 0.095,
    "ankraj_yol": 3.0,
    "ankraj_bit": 2.2,
    "kenar": {
@@ -504,6 +581,13 @@
    "plaka_kotu": 17,
    "plaka_n": 17,
    "yol_sonu": 0.32,
+   "uyum": [
+    -0.02,
+    0.03,
+    0.28,
+    0.64
+   ],
+   "simetri": 0.075,
    "ankraj_yol": 6.5,
    "ankraj_bit": 67.2,
    "kenar": {
@@ -548,6 +632,13 @@
    "plaka_kotu": 17,
    "plaka_n": 17,
    "yol_sonu": 0.33,
+   "uyum": [
+    0.72,
+    0.72,
+    0.65,
+    0.68
+   ],
+   "simetri": 0.125,
    "ankraj_yol": 1.5,
    "ankraj_bit": 2.2,
    "kenar": {
@@ -592,6 +683,13 @@
    "plaka_kotu": 19,
    "plaka_n": 19,
    "yol_sonu": 0.705,
+   "uyum": [
+    -0.02,
+    -0.03,
+    0.3,
+    0.52
+   ],
+   "simetri": 0.157,
    "ankraj_yol": 0.6,
    "ankraj_bit": 1.4,
    "kenar": {
@@ -636,6 +734,13 @@
    "plaka_kotu": 17,
    "plaka_n": 17,
    "yol_sonu": 0.792,
+   "uyum": [
+    -0.05,
+    -0.11,
+    0.39,
+    1.28
+   ],
+   "simetri": 0.142,
    "ankraj_yol": 1.9,
    "ankraj_bit": 3.2,
    "kenar": {
@@ -680,6 +785,13 @@
    "plaka_kotu": 15,
    "plaka_n": 15,
    "yol_sonu": 0.843,
+   "uyum": [
+    -0.01,
+    -0.08,
+    0.06,
+    0.49
+   ],
+   "simetri": 0.064,
    "ankraj_yol": 0.2,
    "ankraj_bit": 0.0,
    "kenar": {
@@ -724,6 +836,13 @@
    "plaka_kotu": 19,
    "plaka_n": 19,
    "yol_sonu": 0.903,
+   "uyum": [
+    0.26,
+    0.3,
+    0.36,
+    0.65
+   ],
+   "simetri": 0.106,
    "ankraj_yol": 20.0,
    "ankraj_bit": 38.6,
    "kenar": {
@@ -768,6 +887,13 @@
    "plaka_kotu": 20,
    "plaka_n": 20,
    "yol_sonu": 0.412,
+   "uyum": [
+    0.26,
+    0.26,
+    0.41,
+    0.74
+   ],
+   "simetri": 0.16,
    "ankraj_yol": 1.7,
    "ankraj_bit": 2.2,
    "kenar": {
@@ -812,6 +938,13 @@
    "plaka_kotu": 20,
    "plaka_n": 20,
    "yol_sonu": 0.585,
+   "uyum": [
+    0.24,
+    0.4,
+    0.73,
+    0.89
+   ],
+   "simetri": 0.079,
    "ankraj_yol": 1.8,
    "ankraj_bit": 0.0,
    "kenar": {
@@ -856,6 +989,13 @@
    "plaka_kotu": 21,
    "plaka_n": 21,
    "yol_sonu": 0.168,
+   "uyum": [
+    0.02,
+    -0.02,
+    0.13,
+    0.6
+   ],
+   "simetri": 0.179,
    "ankraj_yol": 4.7,
    "ankraj_bit": 0.0,
    "kenar": {
@@ -900,6 +1040,13 @@
    "plaka_kotu": 17,
    "plaka_n": 17,
    "yol_sonu": 0.52,
+   "uyum": [
+    0.11,
+    0.0,
+    0.08,
+    0.2
+   ],
+   "simetri": 0.113,
    "ankraj_yol": 3.5,
    "ankraj_bit": 0.0,
    "kenar": {
@@ -944,6 +1091,13 @@
    "plaka_kotu": 18,
    "plaka_n": 18,
    "yol_sonu": 0.461,
+   "uyum": [
+    -0.04,
+    -0.13,
+    -0.08,
+    0.14
+   ],
+   "simetri": 0.065,
    "ankraj_yol": 4.1,
    "ankraj_bit": 1.4,
    "kenar": {
@@ -988,6 +1142,13 @@
    "plaka_kotu": 19,
    "plaka_n": 19,
    "yol_sonu": 0.423,
+   "uyum": [
+    -0.03,
+    0.02,
+    0.27,
+    0.68
+   ],
+   "simetri": 0.106,
    "ankraj_yol": 4.3,
    "ankraj_bit": 1.4,
    "kenar": {
@@ -1032,6 +1193,13 @@
    "plaka_kotu": 20,
    "plaka_n": 20,
    "yol_sonu": 0.486,
+   "uyum": [
+    -0.45,
+    -0.5,
+    -0.33,
+    -0.05
+   ],
+   "simetri": 0.097,
    "ankraj_yol": 6.5,
    "ankraj_bit": 1.4,
    "kenar": {
@@ -1076,6 +1244,13 @@
    "plaka_kotu": 20,
    "plaka_n": 20,
    "yol_sonu": 0.186,
+   "uyum": [
+    -0.13,
+    -0.02,
+    0.34,
+    0.71
+   ],
+   "simetri": 0.146,
    "ankraj_yol": 4.1,
    "ankraj_bit": 2.8,
    "kenar": {
@@ -1120,6 +1295,13 @@
    "plaka_kotu": 21,
    "plaka_n": 21,
    "yol_sonu": 0.994,
+   "uyum": [
+    -0.03,
+    -0.09,
+    0.24,
+    0.77
+   ],
+   "simetri": 0.081,
    "ankraj_yol": 2.4,
    "ankraj_bit": 2.2,
    "kenar": {
@@ -1164,6 +1346,13 @@
    "plaka_kotu": 24,
    "plaka_n": 24,
    "yol_sonu": 1.034,
+   "uyum": [
+    0.27,
+    0.27,
+    0.65,
+    0.85
+   ],
+   "simetri": 0.091,
    "ankraj_yol": 6.6,
    "ankraj_bit": 45.2,
    "kenar": {
@@ -1208,6 +1397,13 @@
    "plaka_kotu": 12,
    "plaka_n": 12,
    "yol_sonu": 0.797,
+   "uyum": [
+    0.21,
+    0.41,
+    0.45,
+    0.83
+   ],
+   "simetri": 0.139,
    "ankraj_yol": 2.8,
    "ankraj_bit": 2.2,
    "kenar": {
@@ -1252,6 +1448,13 @@
    "plaka_kotu": 17,
    "plaka_n": 17,
    "yol_sonu": 1.157,
+   "uyum": [
+    0.04,
+    0.27,
+    0.68,
+    0.99
+   ],
+   "simetri": 0.115,
    "ankraj_yol": 7.8,
    "ankraj_bit": 2.8,
    "kenar": {
@@ -1296,6 +1499,13 @@
    "plaka_kotu": 19,
    "plaka_n": 19,
    "yol_sonu": 0.539,
+   "uyum": [
+    -0.08,
+    -0.04,
+    0.06,
+    0.29
+   ],
+   "simetri": 0.107,
    "ankraj_yol": 3.4,
    "ankraj_bit": 0.0,
    "kenar": {
@@ -1340,6 +1550,13 @@
    "plaka_kotu": 20,
    "plaka_n": 20,
    "yol_sonu": 0.933,
+   "uyum": [
+    0.32,
+    0.44,
+    0.9,
+    1.16
+   ],
+   "simetri": 0.127,
    "ankraj_yol": 2.7,
    "ankraj_bit": 2.8,
    "kenar": {
@@ -1384,6 +1601,13 @@
    "plaka_kotu": 19,
    "plaka_n": 19,
    "yol_sonu": 0.462,
+   "uyum": [
+    0.1,
+    0.31,
+    0.98,
+    1.25
+   ],
+   "simetri": 0.085,
    "ankraj_yol": 2.4,
    "ankraj_bit": 32.6,
    "kenar": {
@@ -1428,6 +1652,13 @@
    "plaka_kotu": 19,
    "plaka_n": 19,
    "yol_sonu": 0.274,
+   "uyum": [
+    0.44,
+    0.34,
+    0.13,
+    0.22
+   ],
+   "simetri": 0.117,
    "ankraj_yol": 5.1,
    "ankraj_bit": 0.0,
    "kenar": {
@@ -1472,6 +1703,13 @@
    "plaka_kotu": 20,
    "plaka_n": 20,
    "yol_sonu": 0.349,
+   "uyum": [
+    0.66,
+    0.81,
+    1.22,
+    1.18
+   ],
+   "simetri": 0.244,
    "ankraj_yol": 3.1,
    "ankraj_bit": 0.0,
    "kenar": {
@@ -1502,6 +1740,7 @@
   "ayna": 1,
   "sertlik": 4,
   "dokusuz": 6,
+  "yapistirma": 10,
   "plaka": 34,
   "yol_sonu": 20,
   "kenar": 19
