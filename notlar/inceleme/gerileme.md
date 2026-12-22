@@ -319,3 +319,13 @@ Kaynak: `notlar/inceleme/anayasa_kapsam.md`. Hepsi statik (tarayıcısız). `BEK
 | `ambiyans_dosyalari` (N164) | canli/amb_*.mp4 ya da assets/ui/panel_golge.webp eksik/yeniden adlanırsa ambiyans/gölge sessizce kaybolur; karşı ölçü: dosya var (döngü ilk-son farkı araclar/paket11a_isle.py'de doğrulanır) | statik |
 | `reklam_demo_magazada_yok` | magaza derlemesinde 'Demo: burada gercek bir reklam oynar' penceresi oyuncuya gorunur (Apple 2.1/2.3) | statik |
 | `ambiyans_webm` (N167-3) | Ambiyans webm/VP9'a dönerse iOS WebView oynatamaz, ekran ambiyanssız kalır; karşı ölçü: tek biçim H.264 mp4, kaynakta amb_*.webm adı yok | statik |
+
+| `g1_yeni_oyuncu_dogrudan_savasa` (N171 Kol D) | G1: yeni oyuncu ilk savaştan önce kimlik/ad/kahraman ekranı görürse ilk 10 dk uzar; karşı ölçü: `acilisHedef()` kimlik yok + 1. bölüm kazanılmamış = Battle(1) | statik; davranış: `t_g1_ilk_savas_oncesi` |
+| `g1_secim_zaferden_sonra` (N171 Kol D) | Harita seçimi atlarsa yeni oyuncu kahramanını/adını hiç seçemez; karşı ölçü: `Map.create` başında `ilkSecimBekler()` ise Intro'ya yönlendirir | statik |
+| `g1_kimlik_sonda_yazilir` (N171 Kol D) | Kimlik adım 1'de yazılırsa yarım kalan seçim (uygulama kapanır) kalıcı atlanır, kahraman/katılım kaydı eksik kalır; karşı ölçü: kimlik yalnız kahraman adımı sonunda yazılır | statik |
+| `g1_kimlik_erken_yazim` (N171 Kol D) | Aynı kusurun eski imzası geri gelmesin | statik |
+| `g1_eski_kayit_haritaya` (N171 Kol D) | Eski kayıt (kimlik seçilmiş) seçim ekranını yeniden görürse ilerleme bozulmuş sanılır; karşı ölçü: kimlik varsa hedef Harita | statik; davranış: `t_g1_ilk_savas_oncesi` |
+| `g1_sonraki_bolum_kapisi` (N171 Kol D) | Zaferde SONRAKİ düğmesi seçimi atlayıp 2. savaşa geçerse seçim hiç sorulmaz; karşı ölçü: seçim bekliyorsa Harita (oradan Intro) | statik |
+| `g1_intro_eski_cagri` (N171 Kol D) | Sıfırlama/açılış doğrudan Intro'yu başlatırsa yeni oyuncu yine savaştan önce 3 ekran görür; karşı ölçü: tüm girişler `acilisHedef()` | statik |
+| `g1_acilis_8sn` (N171 Kol D) | Açılış >8 sn: video 8,2 sn sürer; karşı ölçü: ACILIS_HIZ 1,3 (üst sınır 1,5: sanat bozulmasın), video son 1 sn atlanır, Geç 0,3 sn, BAŞLA 0,15 sn gecikme; masaüstü tahmini, gerçek cihazda soğuk açılış ölçülmedi (cihaz) | statik; davranış: `t_g1_ilk_savas_oncesi` |
+| `t_g1_ilk_savas_oncesi` (N171 Kol D) | Temiz kayıtta açılış >8 sn ya da BAŞLA'dan savaşa kadar Opening dışında ekran (Intro vb.) görünürse; karşı ölçü: headless Chrome, yerel sunucu, 50 ms sahne izi (kısa ekranlar kaçabilir; iz 50 ms'den kısa sahneyi görmeyebilir) | davranış (tarayıcı) |
