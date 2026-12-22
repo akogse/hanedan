@@ -246,10 +246,10 @@
    "ad": "maden_agzi_sol",
    "tip": "elips",
    "nokta": [
-    520,
-    185,
-    120,
-    70
+    300,
+    110,
+    80,
+    45
    ],
    "renk": [
     100,
@@ -275,14 +275,14 @@
    "engel": "kacin"
   }
  ],
- "arazi_en": "a river valley with a stone bridge: a clear river runs diagonally through the picture from the upper left to the lower right, with a dark pine forest along the top and bottom edges. The road enters at the left edge in the middle of the picture, dips along the lower left bank, climbs in a long soft curve to the one stone bridge a little left of the centre, crosses the river on the bridge, climbs the right bank over a low rise in the upper right, turns down the right-centre in a long soft curve and runs east along the bottom meadow to the castle courtyard on the right: ONE continuous road, no junctions, no crossings except the bridge. On the upper left bank, upstream of the bridge, an old half-ruined stone aqueduct stands at the river (its first arches, with a mine shaft beside it); a second old mine shaft with ore carts sits on the upper right bank. The open meadows between the road and the river are calm grass with a few rocks: that is where the tower plates go. Right third: the bridgehead keep's low stone outer wall at the foot of a rise; the castle's courtyard is at its foot and the road arrives at it along the bottom meadow.",
+ "arazi_en": "a river valley with a stone bridge: a clear river runs diagonally through the picture from the upper left to the lower right, with a dark pine forest along the top and bottom edges. The road enters at the left edge in the middle of the picture, dips along the lower left bank, climbs in a long soft curve to the one stone bridge a little left of the centre, crosses the river on the bridge, climbs the right bank over a low rise in the upper right, turns down the right-centre in a long soft curve and runs east along the bottom meadow to the castle courtyard on the right: ONE continuous road, no junctions, no crossings except the bridge. On the upper (north-east) bank, upstream of the bridge and clear of the water, an old half-ruined stone aqueduct stands on dry ground near the river (its first arches); an old mine shaft with ore carts sits in the far upper-left corner on the left bank; a second old mine shaft with ore carts sits on the upper right bank. The open meadows between the road and the river are calm grass with a few rocks: that is where the tower plates go. Right third: the bridgehead keep's low stone outer wall at the foot of a rise; the castle's courtyard is at its foot and the road arrives at it along the bottom meadow.",
  "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (middle height), dips along the lower left bank, climbs in a long soft curve to the stone bridge a little left of the centre, crosses the river on the bridge, climbs the right bank over a low rise, turns down the right-centre in a long soft curve and runs east along the bottom meadow to the courtyard on the right; no junctions, no forks; the road crosses the river only on the bridge",
  "tam": {
   "odak": [
-   430,
-   110,
-   680,
-   250
+   800,
+   100,
+   1050,
+   240
   ],
   "odak_renk": [
    60,
@@ -296,7 +296,7 @@
   "an_en_kisa": "a bright day at a river crossing, busy and tense: armored bandits gathering at the bridge",
   "yer_en": "Stone Bridge",
   "hikaye_en": "The Stone Bridge, the river's only crossing, by day. Armored bandits mass at the bridge from the far bank while the old mine shafts on both banks are being worked again: ore carts, timber frames and thin smoke. Upstream a half-ruined old aqueduct stands over the water. The bridgehead keep's blue-and-gold banner flies at the right. On the road beside the bridge lie shields, one scraped bare of its crest.",
-  "odak_en": "the WORKING MINE SHAFT on the upper left bank beside the first broken arches of an old aqueduct upstream: a timber-framed shaft mouth with ore carts, a plume of dust-smoke and warm sunlight on the stone, the river sparkling beside it. It must be the brightest, largest readable thing in the picture.",
+  "odak_en": "the WORKING MINE SHAFT on the upper (north-east) bank beside the first broken arches of an old aqueduct upstream: a timber-framed shaft mouth with ore carts, a plume of dust-smoke and warm sunlight on the stone, the river sparkling beside it. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Yeniden işleyen maden ağzı ve yanında eski su kemerinin ilk kemerleri; kağnılar, toz-duman, nehir parıltısı.",
   "ikincil_en": [
    "ARMORED BANDITS massing on the far side of the bridge, small and in a loose crowd with large shields (no faces, no gore).",
@@ -328,10 +328,10 @@
  },
  "donus": {
   "odak": [
-   430,
-   110,
-   680,
-   250
+   800,
+   100,
+   1050,
+   240
   ],
   "odak_renk": [
    60,
@@ -345,7 +345,7 @@
   "an_en_kisa": "a dark moonlit night at a river crossing with a storm gathering on a distant hill, grim and tense",
   "yer_en": "Broken Aqueduct",
   "hikaye_en": "The same river crossing days later at night: the Broken Aqueduct. The old aqueduct upstream is now a row of collapsed arches with fallen stones in the shallows; the bridgehead keep's wall is scorched and patched. The Goblin Chief has returned for revenge with the Great Wolf's pack: goblin banners hung with raven feathers and totem poles stand on stakes by the road, and faint pale runes are carved into the stakes and stones. A storm gathers on a far hill, with a distant flash of lightning. This time the chief does not use the old bank track: the column marches in by a new trail from the upper left, down the left bank above the old road, and reaches the bridgehead by a different way.",
-  "odak_en": "the COLLAPSED STONE ARCHES OF THE BROKEN AQUEDUCT standing at the river on the upper left bank: a row of broken arches with fallen arch stones in the water and a dry cracked channel on top, one cold moonbeam breaking through the clouds onto the ruin. It must be the brightest, largest readable thing in the picture.",
+  "odak_en": "the COLLAPSED STONE ARCHES OF THE BROKEN AQUEDUCT standing at the river on the upper (north-east) bank: a row of broken arches with fallen arch stones in the water and a dry cracked channel on top, one cold moonbeam breaking through the clouds onto the ruin. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Yıkık su kemerinin çökmüş taş kemerleri, suya düşmüş kemer taşları; ay ışığı huzmesi.",
   "ikincil_en": [
    "GOBLIN CHIEF'S MARKS beside the road: goblin banners on stakes with black raven feathers, bone and feather totem poles, wolf paw prints and pack beds in the grass.",
@@ -448,7 +448,7 @@
   },
   "yol_en": "ONE road arm enters from outside the picture at the LEFT edge, at the UPPER left (higher than before), and winds down the left bank by a NEW route: it runs south-east, bends down the lower-left slope, swings through the low ground near the bottom and climbs in a long soft curve to the stone bridge a little left of the centre; it crosses the river on the bridge, climbs the right bank over a low rise, turns down the right-centre in a long soft curve and runs east along the bottom meadow to the courtyard on the right; no junctions, no forks; the road crosses the river only on the bridge"
  },
- "yuva_deneme": 300,
+ "yuva_deneme": 3000,
  "kopru": {
   "x": 1050,
   "y": 590,

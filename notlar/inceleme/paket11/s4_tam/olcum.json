@@ -31,8 +31,8 @@
  "yuva_sayisi": 12,
  "yuva_gereksiz": 0,
  "yuva_cakisan": 0,
- "okcu_pay_min": 10.2,
- "okcu_pay_ort": 20.9,
+ "okcu_pay_min": 8.8,
+ "okcu_pay_ort": 20.3,
  "kollar": [
   {
    "kol": "ana",
@@ -54,7 +54,7 @@
  "yapilabilirlik": {
   "1_yol_bosluk (engel kenarina; >=70)": {
    "ana": {
-    "maden_agzi_sol": 344,
+    "maden_agzi_sol": 396,
     "maden_agzi_sag": 110,
     "nehir": 0
    }
@@ -131,14 +131,14 @@
   "5_olcek": "metin: istemde olcek cumlesi (goblin<insan<araba, kopru ~2 yol genisligi)",
   "6_okunurluk": "metin: istemde >=3:1 sarti; resim gelince olculur (harita_denetim)",
   "7_tint": "kale sprite: kale_buyuk; harita tint yok (resim kendi mevsimini tasir)",
-  "8_ucan_odak_yol_mesafe": 367,
+  "8_ucan_odak_yol_mesafe": 175,
   "8_ihlal": false
  },
  "ihlal": [],
  "sure_sn": {
   "yol_arazi": 0.0,
-  "yuva_yerlestirme": 0.01,
-  "olcum": 0.19,
-  "aday_yuva": -1
+  "yuva_yerlestirme": 7.9,
+  "olcum": 0.26,
+  "aday_yuva": 683
  }
 }

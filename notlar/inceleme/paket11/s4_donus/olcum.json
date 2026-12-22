@@ -54,7 +54,7 @@
  "yapilabilirlik": {
   "1_yol_bosluk (engel kenarina; >=70)": {
    "ana": {
-    "maden_agzi_sol": 116,
+    "maden_agzi_sol": 120,
     "maden_agzi_sag": 110,
     "nehir": 0
    }
@@ -131,7 +131,7 @@
   "5_olcek": "metin: istemde olcek cumlesi (goblin<insan<araba, kopru ~2 yol genisligi)",
   "6_okunurluk": "metin: istemde >=3:1 sarti; resim gelince olculur (harita_denetim)",
   "7_tint": "kale sprite: kale_buyuk_gece; harita tint yok (resim kendi mevsimini tasir)",
-  "8_ucan_odak_yol_mesafe": 138,
+  "8_ucan_odak_yol_mesafe": 175,
   "8_ihlal": false
  },
  "g8e": {
@@ -143,8 +143,8 @@
  },
  "ihlal": [],
  "sure_sn": {
-  "yol_arazi": 0.01,
-  "yuva_yerlestirme": 0.01,
+  "yol_arazi": 0.0,
+  "yuva_yerlestirme": 0.0,
   "olcum": 0.22,
   "aday_yuva": -1
  }
