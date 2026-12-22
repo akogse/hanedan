@@ -18,15 +18,15 @@ KOZ_KAYIT = {'alinan': ['efsane_kizil_ay'], 'secili': {y: y + '_kizil_ay' for y 
 CARD = """async () => {
   const g = window.__game, s = g.scene.getScene('Map'), K = window.Kozmetik, u = K.bul('efsane_kizil_ay'), W = g.scale.width, H = g.scale.height;
   await new Promise(r => { if (s.textures.exists('vitrin_kizilay')) r(); else { s.load.image('vitrin_kizilay', KOZMETIK_DOSYA['vitrin_kizilay.webp'][0]); s.load.once('complete', r); s.load.start(); } });
+  const fiyat = (k) => (typeof magazaFiyati === 'function' ? magazaFiyati(k) : MAGAZA[k].fiyat.tr);  // N171: fiyat mağazadan/yerelden, sabit dolar yok
   const cw = Math.min(W * 0.42, 880), ch = H * 0.92, cx = W / 2, cy = H / 2;
   s.add.rectangle(W / 2, H / 2, W, H, 0x000000, 0.78).setDepth(99980);
   const kart = us(s, cw, ch); kart.setPosition(cx, cy).setDepth(99990);
   const im = s.add.image(cx, cy - ch / 2 + 40, 'vitrin_kizilay').setOrigin(0.5, 0).setDepth(99991);
-  const k = (cw - 84) / im.width; im.setScale(k);
+  const k = (cw - 84) / im.width * 0.8; im.setScale(k);
   const ad = s.add.text(cx, im.y + im.displayHeight + 14, 'Kızıl Ay — Efsane Seti', { fontFamily: D, fontStyle: '700', fontSize: '46px', color: '#f4dc90' }).setOrigin(0.5, 0).setDepth(99992).setShadow(0, 3, '#000', 6, false, true);
   const ac = s.add.text(cx, ad.y + 56, 'Kale, 6 kule, sancak, arma ve zafer tepeliği; canlı hale ve ateş vuruşu', { fontFamily: D, fontSize: '30px', color: '#e9e1cc', align: 'center', wordWrap: { width: cw - 120 } }).setOrigin(0.5, 0).setDepth(99992);
-  const dg = s.add.image(cx, cy + ch / 2 - 118, 'dg_ana').setDepth(99992); dg.setScale((cw * 0.92) / dg.width);
-  const fy = s.add.text(cx, dg.y - 2, 'Satın Al · $' + u.taslakUsd.toFixed(2).replace('.', ','), { fontFamily: D, fontStyle: '800', fontSize: '29px', color: '#fbe3a6' }).setOrigin(0.5).setDepth(99993).setStroke('#3a2206', 5);
+  const dgm = F(s, cx, cy + ch / 2 - 150, 460, 100, 'Satın Al · ' + fiyat('p3'), () => {}, 'gold', { size: 30 }); dgm.setDepth(99993);  // N171: oyunun gerçek düğme bileşeni; yazıya göre büyür, kart içinde
   return [W, H, cw, ch];
 }"""
 with sync_playwright() as p:
