@@ -14063,6 +14063,8 @@ var TABLO = {
     img: "tablo_stage12_donus",
     // DENEME (N195, onaysız): yeni resim tablo_stage12_donus_yeni3 (ChatGPT, 11c-1c); yol/yuva resimden çıkarıldı (araclar/harita_baglama.py --resimden); canlıya ALINMAZ.
     plakaBoyali: true,
+    // N202 DENEME: kale sprite tinti (araclar/kale_tint.py, hedef kale/cevre luminans orani 1.10); canliya ALINMAZ.
+    kaleTint: 0xcdcfd3,
     sw: 1536,
     sh: 1024,
     y0: 160,
@@ -25110,7 +25112,11 @@ class Rs extends Phaser.Scene {
     if (!this.kaleSprite) return;
     let hv = kaleHavasi(this.stage),
       k = this.castle.texture.key;
-    if (hv && !k.endsWith("_" + hv)) this.castle.setTint({ gece: 9478336, kis: 14214384, firtina: 10135712 }[hv] ?? 16777215);
+    let c0 = hv && !k.endsWith("_" + hv) ? ({ gece: 9478336, kis: 14214384, firtina: 10135712 }[hv] ?? 16777215) : 16777215,
+      // N202: TABLO.kaleTint (isteğe bağlı) kale sprite'ını tablonun kendi ışığına oturtur (araclar/kale_tint.py); yoksa bugünkü görünüm. Düzlük (kale_zemin) hariç.
+      kt = k.startsWith("kale_zemin") ? null : this.stage?.tablo?.kaleTint;
+    if (kt != null && kt !== 16777215) c0 = (Math.round((((c0 >> 16) & 255) * ((kt >> 16) & 255)) / 255) << 16) | (Math.round((((c0 >> 8) & 255) * ((kt >> 8) & 255)) / 255) << 8) | Math.round(((c0 & 255) * (kt & 255)) / 255);
+    if (c0 !== 16777215) this.castle.setTint(c0);
     else this.castle.clearTint();
   }
   kapi(e = 0) {
