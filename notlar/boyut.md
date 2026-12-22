@@ -173,3 +173,49 @@ Yöntem: `kaynak/oyun.js` içindeki tüm kare tüketicileri (`generateFrameNumbe
 3. KULLANILAN AMA 32 bölüm akışında istenmeyen sayfalar (SİLİNMEZ; oyuncu seçimine bağlı): 509 KTX2, 232,2 MB: kule dalları/füzyon/3. seviye (138,5 MB, 116 dosya: örn. balista dal kanca 8,4; balista dal mızrak 7,8; ayaz dal fırtına 5,8), kahraman sayfaları (16,0; seçilmeyen 3 kahraman), düşman/boss (32,0), `kh_zafer_*` (12,2), efx/diğer (31,0). Çıkarılamaz; yalnız yeniden boyutlandırma/sıkıştırma (akşam Actions) ve Seçenek C (paketleme) işi.
 4. KATMAN KOPYASI (önemli bulgu, karar gerektirir): `ktx/kl/` (190 dosya, 79 MB) düşük ekran katmanı (`EKRAN_KATMAN === "dusuk"`, `araclar/kucult.py KLASOR=kl ORAN=1.2`) için küçültülmüş kopyalar; aynı 190 sayfanın tam çözünürlüklü sürümü (170,3 MB) de pakette. Bir cihaz tek katmanı kullanır, yani her cihazda 79 MB (düşük katman) veya 170 MB (tam katman) kullanılmaz. Seçenekler: (i) iki katmanı da gönder (bugün, 249 MB); (ii) katmana göre ayrı mağaza paketi: Android'de `device-tier targeting` ile asset pack/modul seçimi (Play cihaz katmanı hedefleme; kod değişikliği küçük, kalite kaybı yok) -> her cihaz ~79 veya ~170 MB indirir, Plan B DEĞİL (indirme sonradan olmaz, kurulum zamanı); (iii) düşük katmanı tüm cihazlara ver (kalite düşer, REDDEDİLDİ). Öneri: (ii) araştırılsın (Play Console cihaz katmanı + `texture compression format` hedefleme ile benzer çalışır); beklenen ilk indirme düşüşü yüksek katman cihazlarda ~-79, düşük katman cihazlarda ~-170 MB.
 5. Kare/FPS düşürme için 3 örnek (akşam, tek başsız tarayıcı BelowNormal, oyun içi önce/sonra 1:1 kırpık + kare kare hareket farkı): adaylar kare sayısı yüksek, hareketi yavaş sayfalar: `kule_gozcu_1_bekle` (36 kare, bekleme 5 fps zaten), `kule_ejder_3_saldiri` (30 kare, 558x314), bir efx sayfası (`efx_meteor` 18 kare). Ölçüt: ardışık kare farkı (PSNR) yüksek olan çiftler 2'de 1 atılır; oyun içi süre korunur (frameRate ayarı). Kaynak sayfalar `kaynak-gorseller` dalında, yerelde yok; kare farkı analizi Actions'ta yapılacak.
+
+## Cihaz katmanına göre dağıtım (Play device targeting) - araştırma (N186, 22 Ara 2026; yalnız belge, uygulama kararı inceleyende)
+
+Kaynaklar (Android geliştirici belgeleri, bu turda okundu): Play Asset Delivery "device targeting", "Device targeting" yapılandırma sayfası (beta), "texture compression format targeting", "asset delivery test", bundletool sayfası.
+
+### 1. Mekanizma (doğrulananlar)
+- Güncel yol "device groups" (cihaz grupları, beta). Eski "device tier" kavramı yerine geçti; kullanılacak ad `#group_<ad>`, `DeviceTier` değil. Gerekli: AGP >= 8.10.0-alpha01 (bizde 8.13.0 var), `gradle.properties` içinde `android.experimental.enableDeviceTargetingConfigApi=true`.
+- Gruplar BUNDLE İÇİNDEKİ bir XML dosyasında tanımlanır (`device_targeting_config.xml`); Play Console'da ayrıca grup tanımı GEREKMEZ (belge: paketi yapılandırma dosyasıyla yükle). Bir grup en çok 5 seçiciden oluşur (VEYA); seçici içinde özellikler VE: RAM aralığı (`ram-min-bytes` dahil, `ram-max-bytes` hariç), cihaz modeli listesi (include/exclude, en çok 10000), sistem özellikleri, SoC (API >= 31). Birden çok gruba uyan cihaz XML'de ilk tanımlı gruba girer (sıra = öncelik). Hiçbirine uymayan "other" varyantını alır.
+- Ekran boyutu/yoğunluğu seçici DEĞİL; yoğunluk bölmesi yalnız ana modül kaynaklarını böler. Yani bizim `EKRAN_KATMAN` ölçütü (ekran) doğrudan ifade edilemez; en yakın vekil RAM (+ model listesi).
+- Gradle (ana modül `build.gradle`): `bundle { deviceTargetingConfig = file('device_targeting_config.xml'); deviceGroup { enableSplit = true; defaultGroup = "other" } }`.
+- Asset pack içinde klasör sonekleri: `.../gorsel_paket/src/main/assets/public/assets/ktx/kl#group_dusuk/` ve `.../ktx/t#group_other/`; derlemede sonek silinir, oyun `assets/ktx/kl/..` ve `assets/ktx/t/..` yollarına bakar. Soneksiz içerik herkese gider. Install-time pack ile çalışır (bugünkü `gorsel_paket` aynı kalır); PAD API'sine gerek yok. Cihaz hiçbir gruba uymazsa "other" gelir; hiçbir cihaza hiç varyant verilmemesi mümkün değil.
+- Önemli kısıt: `kl` (dusuk) klasörünü yalnız dusuk gruba verirsek yüksek grup cihazlar `kl` dosyalarını HİÇ görmez, `t` klasörünü (tam çözünürlük) yalnız `other` grubu görür. Bugünkü yerleşimde 190 tam sayfa `assets/ktx/` içinde 115 diğer sayfayla aynı klasörde; ayrı klasöre (`ktx/t/`) taşınması ve KTX tablosunun (araclar/ktx_tablo.py) o yola yönlenmesi gerekir.
+
+### 2. Oyunun katman kararıyla eşleşme (en büyük risk)
+- Oyunun `EKRAN_KATMAN` kararı çalışma zamanında EKRANDAN verilir (`(st.h*Da)/w <= 0.72`); paket katmanı kurulumda RAM/modelden verilir. İkisi çelişebilir. Paketin içinde yalnız bir katman varsa oyun O KATMANI kullanmak zorundadır; aksi halde olmayan dosyayı ister -> 404 + yeniden deneme döngüsü (N174'te yaşadığımız hata türü).
+- Çözüm tasarımı: (a) her varyant klasörüne küçük bir işaret dosyası konur (`ktx/kl/_k.txt`, `ktx/t/_k.txt`); (b) index.html'de oyun betiğinden önce küçük bir açılış betiği her iki işareti `fetch` (HEAD) eder, sonucu `window.HK_KATMAN` yapar; (c) oyun `EKRAN_KATMAN = HK_KATMAN ?? ekran ölçütü` kullanır (web/iOS sürümünde işaretler ikisi de vardır -> eski davranış); (d) yalnız `kl` varsa "dusuk", yalnız `t` varsa "normal". Eşleşmeyen kombinasyon: yüksek RAM + küçük ekran -> tam sayfalar (daha çok bellek ama RAM yüksek, güvenli); düşük RAM + büyük ekran (ör. 3 GB'lık tablet) -> `kl` sayfaları (ORAN 1,2: kamera en yakın yakınlaştırmada 1,333 olduğundan hafif yumuşaklık; bu bugün de dusuk katmanda olan davranış). Grup tanımı RAM'e göre konacağı için dusuk grup = (ör.) RAM < 3,5 GB; gerçek cihaz dağılımı Play Console cihaz kataloğundan kontrol edilmeli.
+- Gerileme kontrolü eklenmeli: (1) her KTX tablo girdisi ya katman-bağımsız bir klasöre ya da yalnız kendi katman tablosundan (KUCUKL/KUCUK) gelir; (2) `ktx/t` ve `ktx/kl` aynı sayfa kümesini içerir; (3) `HK_KATMAN` işareti yoksa oyun eski ekran ölçütüne düşer (web sürümü bozulmaz). Oturum testi: işaretleri engelleyip 404=0 doğrulaması.
+
+### 3. Test yolu
+- `bundletool build-apks --bundle=app.aab --output=app.apks` (tüm yapılandırmalar), cihaz belirtimiyle: `bundletool get-device-spec --output=spec.json`, sonra `build-apks --device-spec=spec.json` veya `extract-apks --apks=app.apks --device-spec=spec.json --output-dir=out`; `out` içinde `asset-slices/gorsel_paket-<grup>.apk` veya `...-other` görünür ve tek katman klasörü bulunmalı. Cihaz belirtiminin hangi RAM/grup değerini taşıdığı ve `--device-groups`/`--device-tier` benzeri bayrakların bu bundletool sürümünde olup olmadığı BELGEDEN DOĞRULANAMADI (okunan bundletool sayfası bu bayrakları listelemiyor); uygulama başında `bundletool help get-device-spec` ve `build-apks` çıktısına bakılacak, gerekirse `spec.json`'a `deviceGroups` alanı elle eklenecek. Alternatif: emülatör AVD'sini 2 GB ve 6 GB RAM ile iki kez kur (`hw.ramSize`), aynı `build-apks --connected-device` ile hangi paketin indiği `adb shell pm path` / `bundletool extract-apks` ile görülür (RAM'e göre seçicinin gerçekten tetiklendiğini bu yol kanıtlar; mevcut `araclar/android_emulator_dene.sh` bunu zaten `--connected-device` ile yapıyor, yalnız AVD RAM parametresi eklenir). Play tarafında nihai test: internal app sharing / test kanalı.
+
+### 4. iOS karşılığı (belgeden çıkarım, doğrulanmadı)
+- Aynı israf IPA'da VAR: Capacitor iOS, `www` dosyalarını uygulama paketine düz klasör olarak koyar; App Thinning (slicing) yalnız Asset Catalog içeriğini ve ODR'yi cihaza göre ayırır, düz dosyaları ayırmaz. Yani iPhone'lar her iki katmanı (249 MB) indirir.
+- Seçenek 1: Asset Catalog "Data Set" + cihaz özellikleri (bellek/grafik sınıfı) ile varyant: WebView bu dosyaları URL olarak okuyamaz; `WKURLSchemeHandler` veya Capacitor eklentisiyle `NSDataAsset` sunmak gerekir (1100+ dosya, ağır, yüksek risk).
+- Seçenek 2: On-Demand Resources etiketleri (`katman_dusuk`, `katman_tam`) + kod ile yalnız ilgili etiketi istemek: ilk indirmeyi küçültür ama "indiriliyor" durumu ve dosya erişimi gerektirir (Plan B'ye yakın; ertelenmiş karar).
+- Pratik: iOS'ta katman seçimi uygulama içinde `EKRAN_KATMAN` ile kalır, iki katman da pakette; iPhone'larda bellek kısıtı kl'yi gerektirir. Kazanç yalnız Android.
+
+### 5. Kazanç / risk / efor
+
+Bugünkü www 646 MB (N176 yetim ayıklaması sonrası; `kl` 79,0 + tam 190 sayfa 170,3 MB).
+
+| gösterge | bugün | yüksek grup (tam) | düşük grup (kl) |
+|---|---|---|---|
+| Android cihaz başına indirilen/kurulan (~) | 646 | ~567 (-79) | ~476 (-170) |
+| mağazadaki AAB toplam boyutu | 646 | 646 (değişmez; Play cihaz başına gösterir) | 646 |
+| iOS IPA | 646 | 646 | 646 |
+
+| madde | değerlendirme |
+|---|---|
+| Kalite kaybı | YOK (her cihaz zaten bugün kullandığı katmanı alır); tek ödün: ekran ölçütüyle RAM ölçütünün çeliştiği nadir cihazlarda katman değişimi |
+| Risk | Orta: beta özellik (Play politikası değişebilir), 404 riski (işaret dosyası + gerileme kontrolü ile kapatılır), PAD+device group birleşimini ilk kez deniyoruz (emülatörde doğrulanır), tablet/yarı-RAM cihazlarda yanlış katman |
+| Efor | 2-3 iş günü: `ktx_tablo.py` ile 190 sayfayı `ktx/t/`ye taşı (+ tablo yeniden üret, Actions), `android_pad.sh` içinde sonekli klasörler, `device_targeting_config.xml`, gradle ayarları (workflow'a), açılış betiği + `EKRAN_KATMAN` bağı, 3 gerileme kontrolü, 2 AVD (2/6 GB) ile emülatör doğrulaması |
+| Plan B ile ilişki | Plan B DEĞİL: kurulum anında inen install-time pakettir; yeni indirme yolu/oyuncu hatası yok |
+| Öneri | Uygula: Android'de en ucuz, kalitesiz kayıpsız -79/-170 MB; iOS için ayrı karar (ODR/Data Set yüksek efor) |
+
+Not: asıl hedefe (<= 450 MB toplam) katkısı yalnız cihaz başına: düşük grup 476 MB, ardından akşam Actions kazançları (sayfa küçültme, rdo1, ses, video, tablo q88 ~-100 MB) uygulanınca düşük grup ~380 MB, yüksek grup ~470 MB civarına iner.
