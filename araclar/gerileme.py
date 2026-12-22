@@ -1434,6 +1434,47 @@ yok('ambiyans_webm', 'Ambiyans webm/VP9 geri gelirse iOS WebView oynatamaz (KARA
 def _():
     return [f'eksik: canli/{a}.mp4' for a in ('amb_altin_huzme', 'amb_kul', 'amb_mum_isigi', 'amb_toz') if not os.path.exists(yol('canli', a + '.mp4'))] + ([] if os.path.exists(yol('assets', 'ui', 'panel_golge.webp')) else ['eksik: assets/ui/panel_golge.webp'])
 
+# --- N180: durum matrisi boş hücre tavanı (ANAYASA §0b-1: boş hücre = geçit geçmedi; mandal gibi artamaz, azaldıkça tavan iner)
+@kontrol('matris_bos_hucre_tavani', 'N180/ANAYASA §0b: durum matrisinde boş hücre sayısı tavanı aşamaz (mandal: araclar/matris_mandal.json); ANAYASA eksenine yeni değer eklenip kontrolü yazılmazsa boş hücre artar; durum_matrisi.json/md bayatsa kırmızı (karşı ölçü: araclar/durum_matrisi.py --yaz)')
+def _():
+    sys.path.insert(0, yol('araclar')); out = []
+    try:
+        import importlib; dm = importlib.import_module('durum_matrisi'); importlib.reload(dm)
+        X, E, R, H = dm.uret(); o = dm.ozet(H)
+    except Exception as e: return [f'durum_matrisi üretilemedi: {type(e).__name__}: {e}']
+    if E['bilinmeyen']: out.append(f"ANAYASA'da tanımsız eksen belirteci (matris tanımı yok): {E['bilinmeyen']}")
+    j, s = _json_oku('araclar/matris_mandal.json')
+    if s: return out + s
+    tavan = j.get('bos_hucre')
+    if not isinstance(tavan, int): return out + ['matris_mandal.json: bos_hucre yok']
+    if o['bos'] > tavan: out.append(f"boş hücre {o['bos']} > tavan {tavan} (yeni ekran/harita/varlık/eksen değeri için kontrol bağla ya da ölçüm araclar/matris_olc.py ile kanıtla)")
+    elif o['bos'] < tavan and os.environ.get('MATRIS_MANDAL_YAZMA') != '0':
+        j['bos_hucre'] = o['bos']; j['toplam_hucre'] = o['toplam']
+        with open(yol('araclar/matris_mandal.json'), 'w', encoding='utf-8') as f: json.dump(j, f, ensure_ascii=False, indent=1, sort_keys=True)
+        print(f"matris mandalı indi: {tavan} -> {o['bos']}")
+    gec = [c for h in H for c in h.get('gecersiz', [])]
+    if gec: out.append(f'matriste geçersiz kontrol bağlantısı: {sorted(set(gec))[:6]}')
+    kayit, s2 = _json_oku('notlar/inceleme/durum_matrisi.json')
+    if s2: out.append('notlar/inceleme/durum_matrisi.json yok: python -E araclar/durum_matrisi.py --yaz')
+    elif kayit.get('ozet', {}).get('bos') != o['bos'] or kayit.get('ozet', {}).get('toplam') != o['toplam']:
+        out.append(f"durum_matrisi.json bayat (dosya {kayit.get('ozet', {}).get('bos')}/{kayit.get('ozet', {}).get('toplam')}, güncel {o['bos']}/{o['toplam']}): python -E araclar/durum_matrisi.py --yaz")
+    return out
+
+@kontrol('matris_olc_bulgu_tavani', 'N180: araclar/matris_olc.py ölçümlerinin (kamera ucu, ekran oranı, giriş, ses, video) bulgu sayısı tavanı aşamaz (matris_mandal.json olc_bulgu)')
+def _():
+    j, s = _json_oku('araclar/matris_mandal.json')
+    if s: return s
+    olc, s2 = _json_oku('notlar/inceleme/matris_olc.json')
+    if s2: return []  # ölçüm henüz hiç koşmadıysa matris zaten boş hücre sayar
+    n = sum(len(v.get('bulgu', [])) for mod in olc.values() if isinstance(mod, dict) for v in mod.values() if isinstance(v, dict))
+    t = j.get('olc_bulgu')
+    if not isinstance(t, int): return ['matris_mandal.json: olc_bulgu yok']
+    if n > t: return [f'matris_olc bulgu {n} > tavan {t} (notlar/inceleme/matris_olc.json)']
+    if n < t and os.environ.get('MATRIS_MANDAL_YAZMA') != '0':
+        j['olc_bulgu'] = n
+        with open(yol('araclar/matris_mandal.json'), 'w', encoding='utf-8') as f: json.dump(j, f, ensure_ascii=False, indent=1, sort_keys=True)
+    return []
+
 def calistir(yalniz_statik=False, sec=None):
     bulgu = statik(sec)
     if not yalniz_statik: bulgu += tarayici(sec)
