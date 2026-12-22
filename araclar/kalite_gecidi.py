@@ -162,7 +162,7 @@ def yazi_dok(png, d, k):
 
 YUVA = {k: v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'yuvalar.json'), encoding='utf-8')).items() if k[0] != '_'}
 
-YUVASIZ_IZIN = re.compile(r'(panel_|dg_|ikon_|ui_|brf_zemin|sahne_|harita_|arka|zemin|perde|bilgi_balonu|z_isik|ganimet_|kahraman_[a-z]+_portre)')  # çerçeve/düğme/zemin: yuvası ic_alan'da ya da dekor
+YUVASIZ_IZIN = re.compile(r'(panel_|dg_|ikon_|ui_|brf_zemin|sahne_|harita_|arka|zemin|perde|z_isik|ganimet_|kahraman_[a-z]+_portre)')  # çerçeve/düğme/zemin: yuvası ic_alan'da ya da dekor
 
 def yuva_denetle(d, ekle):
     # N130-B: yazı/ikon, üstüne konduğu görselin iç yuvasında ve dikeyde ortada olmalı (yalnız çerçeve taşması yetmez)
