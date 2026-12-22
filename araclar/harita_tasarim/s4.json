@@ -71,144 +71,280 @@
     452
    ],
    [
-    680,
-    448
+    596,
+    452
    ],
    [
-    731,
-    455
+    626,
+    452
    ],
    [
-    777,
-    478
+    656,
+    454
    ],
    [
-    814,
-    514
+    686,
+    459
    ],
    [
-    837,
-    559
+    714,
+    467
    ],
    [
-    853,
-    607
+    742,
+    479
    ],
    [
-    878,
-    653
+    766,
+    496
    ],
    [
-    917,
-    688
+    787,
+    518
    ],
    [
-    965,
-    708
+    803,
+    544
    ],
    [
-    1028,
-    721
+    816,
+    570
    ],
    [
-    1084,
+    828,
+    598
+   ],
+   [
+    840,
+    625
+   ],
+   [
+    854,
+    652
+   ],
+   [
+    870,
+    677
+   ],
+   [
+    889,
+    701
+   ],
+   [
+    910,
     722
    ],
    [
-    1136,
-    703
+    933,
+    741
    ],
    [
-    1177,
-    666
+    959,
+    756
    ],
    [
-    1232,
-    595
+    987,
+    767
    ],
    [
-    1286,
-    525
+    1016,
+    774
    ],
    [
-    1290,
-    520
+    1046,
+    775
    ],
    [
-    1293,
-    515
+    1076,
+    771
    ],
    [
-    1358,
-    416
+    1104,
+    763
+   ],
+   [
+    1132,
+    751
+   ],
+   [
+    1158,
+    736
+   ],
+   [
+    1182,
+    718
+   ],
+   [
+    1205,
+    699
+   ],
+   [
+    1227,
+    678
+   ],
+   [
+    1248,
+    657
+   ],
+   [
+    1268,
+    635
+   ],
+   [
+    1288,
+    612
+   ],
+   [
+    1306,
+    589
+   ],
+   [
+    1324,
+    565
+   ],
+   [
+    1342,
+    540
+   ],
+   [
+    1357,
+    514
+   ],
+   [
+    1369,
+    487
+   ],
+   [
+    1374,
+    457
+   ],
+   [
+    1375,
+    427
+   ],
+   [
+    1375,
+    420
+   ],
+   [
+    1377,
+    395
+   ],
+   [
+    1383,
+    371
+   ],
+   [
+    1393,
+    349
+   ],
+   [
+    1407,
+    328
    ],
    [
     1423,
-    317
+    310
+   ],
+   [
+    1443,
+    294
    ],
    [
     1465,
+    283
+   ],
+   [
+    1488,
     275
    ],
    [
-    1521,
-    252
+    1513,
+    271
    ],
    [
-    1582,
-    253
+    1537,
+    271
    ],
    [
-    1600,
-    258
+    1562,
+    275
    ],
    [
-    1645,
-    277
+    1585,
+    283
    ],
    [
-    1680,
-    312
+    1607,
+    294
    ],
    [
-    1700,
-    357
+    1627,
+    310
    ],
    [
-    1702,
-    407
+    1643,
+    328
    ],
    [
-    1697,
-    447
+    1657,
+    349
    ],
    [
-    1697,
-    485
+    1667,
+    371
    ],
    [
-    1710,
-    521
+    1673,
+    395
    ],
    [
-    1734,
-    551
+    1675,
+    420
    ],
    [
-    1766,
-    571
+    1677,
+    444
    ],
    [
-    1803,
-    581
+    1683,
+    468
    ],
    [
-    1841,
-    578
+    1692,
+    490
    ],
    [
-    1876,
-    563
+    1705,
+    511
+   ],
+   [
+    1722,
+    529
+   ],
+   [
+    1741,
+    544
+   ],
+   [
+    1762,
+    556
+   ],
+   [
+    1784,
+    564
+   ],
+   [
+    1808,
+    569
+   ],
+   [
+    1833,
+    570
+   ],
+   [
+    1857,
+    567
    ],
    [
     1880,
@@ -453,7 +589,49 @@
    "çimen ve çam dalları sallanır",
    "gökyüzünden birkaç kuş geçer"
   ],
-  "yol_en": "ONE road arm enters from outside the picture at the TOP edge near the upper left, runs down the west bank of the diagonal river close to the water, crosses the river on the one stone bridge in the middle of the picture, climbs the east bank in a curve and rises to the courtyard on the upper right; no junctions, no forks; the road crosses the river only on the bridge"
+  "yol_en": "ONE road arm enters from outside the picture at the TOP edge near the upper left, runs down the west bank of the diagonal river close to the water, crosses the river on the one stone bridge in the middle of the picture, climbs the east bank in a curve and rises to the courtyard on the upper right; no junctions, no forks; the road crosses the river only on the bridge",
+  "hikaye_nesne": [
+   [
+    150,
+    950,
+    "terk edilmis kagni"
+   ],
+   [
+    450,
+    750,
+    "nehir kiyisi ag ve kayik"
+   ],
+   [
+    450,
+    950,
+    "devrik kutuk"
+   ],
+   [
+    1050,
+    950,
+    "kiyiya cekilmis salcik"
+   ],
+   [
+    1350,
+    950,
+    "tas kume ve fener"
+   ],
+   [
+    1650,
+    950,
+    "kirik araba tekeri"
+   ],
+   [
+    1950,
+    950,
+    "kereste yigini"
+   ],
+   [
+    2200,
+    950,
+    "erzak sandiklari"
+   ]
+  ]
  },
  "donus": {
   "odak": [
@@ -544,5 +722,6 @@
  "plaka_marj_x": 116,
  "bant_zorunlu": true,
  "yuva_tohum_say": 2,
- "yuva_cv_min": 0.05
+ "yuva_cv_min": 0.05,
+ "detay_kontrol": true
 }
