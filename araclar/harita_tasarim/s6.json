@@ -7,7 +7,7 @@
  ],
  "ankraj": [
   1880,
-  500
+  700
  ],
  "kale_g": 440,
  "yuva_n": 12,
@@ -17,259 +17,251 @@
   "ana": [
    [
     -100,
-    230
+    250
    ],
    [
     -70,
-    229
+    249
    ],
    [
     -40,
-    227
+    248
    ],
    [
     -10,
-    226
-   ],
-   [
-    20,
-    224
-   ],
-   [
-    50,
-    224
-   ],
-   [
-    80,
-    223
-   ],
-   [
-    110,
-    223
-   ],
-   [
-    140,
-    223
-   ],
-   [
-    170,
-    224
-   ],
-   [
-    200,
-    225
-   ],
-   [
-    230,
-    227
-   ],
-   [
-    260,
-    229
-   ],
-   [
-    290,
-    232
-   ],
-   [
-    319,
-    234
-   ],
-   [
-    349,
-    237
-   ],
-   [
-    379,
-    239
-   ],
-   [
-    409,
-    241
-   ],
-   [
-    439,
-    243
-   ],
-   [
-    469,
-    244
-   ],
-   [
-    499,
-    244
-   ],
-   [
-    529,
-    244
-   ],
-   [
-    559,
-    242
-   ],
-   [
-    589,
-    240
-   ],
-   [
-    619,
-    237
-   ],
-   [
-    649,
-    234
-   ],
-   [
-    679,
-    231
-   ],
-   [
-    708,
-    227
-   ],
-   [
-    738,
-    224
-   ],
-   [
-    768,
-    221
-   ],
-   [
-    798,
-    218
-   ],
-   [
-    828,
-    216
-   ],
-   [
-    858,
-    215
-   ],
-   [
-    888,
-    215
-   ],
-   [
-    918,
-    216
-   ],
-   [
-    948,
-    217
-   ],
-   [
-    978,
-    220
-   ],
-   [
-    1008,
-    222
-   ],
-   [
-    1037,
-    225
-   ],
-   [
-    1067,
-    227
-   ],
-   [
-    1097,
-    229
-   ],
-   [
-    1127,
-    231
-   ],
-   [
-    1157,
-    232
-   ],
-   [
-    1187,
-    232
-   ],
-   [
-    1217,
-    231
-   ],
-   [
-    1247,
-    230
-   ],
-   [
-    1250,
-    230
-   ],
-   [
-    1275,
-    232
-   ],
-   [
-    1299,
-    238
-   ],
-   [
-    1323,
     247
    ],
    [
-    1344,
-    261
+    20,
+    246
    ],
    [
-    1363,
-    277
+    50,
+    245
    ],
    [
-    1379,
-    296
+    80,
+    244
    ],
    [
-    1393,
-    317
+    110,
+    243
    ],
    [
-    1402,
-    341
+    140,
+    242
    ],
    [
-    1408,
-    365
+    170,
+    242
    ],
    [
-    1410,
-    390
+    200,
+    242
    ],
    [
-    1408,
-    415
+    230,
+    242
    ],
    [
-    1402,
-    439
+    260,
+    242
    ],
    [
-    1393,
-    463
+    290,
+    242
    ],
    [
-    1379,
-    484
+    320,
+    242
    ],
    [
-    1363,
-    503
+    350,
+    243
    ],
    [
-    1344,
-    519
+    380,
+    244
    ],
    [
-    1323,
-    533
+    410,
+    245
+   ],
+   [
+    440,
+    246
+   ],
+   [
+    470,
+    247
+   ],
+   [
+    500,
+    248
+   ],
+   [
+    530,
+    250
+   ],
+   [
+    560,
+    251
+   ],
+   [
+    590,
+    252
+   ],
+   [
+    620,
+    253
+   ],
+   [
+    650,
+    253
+   ],
+   [
+    680,
+    254
+   ],
+   [
+    710,
+    254
+   ],
+   [
+    740,
+    254
+   ],
+   [
+    770,
+    253
+   ],
+   [
+    800,
+    252
+   ],
+   [
+    830,
+    251
+   ],
+   [
+    860,
+    250
+   ],
+   [
+    890,
+    249
+   ],
+   [
+    920,
+    248
+   ],
+   [
+    950,
+    247
+   ],
+   [
+    980,
+    246
+   ],
+   [
+    1010,
+    245
+   ],
+   [
+    1040,
+    245
+   ],
+   [
+    1070,
+    245
+   ],
+   [
+    1100,
+    245
+   ],
+   [
+    1130,
+    246
+   ],
+   [
+    1160,
+    247
+   ],
+   [
+    1189,
+    248
+   ],
+   [
+    1219,
+    249
+   ],
+   [
+    1249,
+    250
+   ],
+   [
+    1275,
+    252
+   ],
+   [
+    1299,
+    258
+   ],
+   [
+    1321,
+    268
+   ],
+   [
+    1342,
+    282
+   ],
+   [
+    1360,
+    298
+   ],
+   [
+    1376,
+    318
+   ],
+   [
+    1387,
+    340
+   ],
+   [
+    1395,
+    363
+   ],
+   [
+    1399,
+    388
+   ],
+   [
+    1399,
+    412
+   ],
+   [
+    1395,
+    437
+   ],
+   [
+    1387,
+    460
+   ],
+   [
+    1376,
+    482
+   ],
+   [
+    1360,
+    502
+   ],
+   [
+    1342,
+    518
+   ],
+   [
+    1321,
+    532
    ],
    [
     1299,
@@ -285,343 +277,251 @@
    ],
    [
     1220,
-    549
-   ],
-   [
-    1190,
-    549
-   ],
-   [
-    1160,
-    548
-   ],
-   [
-    1130,
-    548
-   ],
-   [
-    1100,
-    549
-   ],
-   [
-    1070,
-    550
-   ],
-   [
-    1040,
     552
    ],
    [
-    1010,
+    1190,
+    554
+   ],
+   [
+    1160,
     555
    ],
    [
-    980,
-    559
-   ],
-   [
-    951,
-    562
-   ],
-   [
-    921,
-    565
-   ],
-   [
-    891,
-    568
-   ],
-   [
-    861,
-    569
-   ],
-   [
-    831,
-    568
-   ],
-   [
-    801,
-    566
-   ],
-   [
-    771,
-    562
-   ],
-   [
-    742,
-    557
-   ],
-   [
-    712,
-    551
-   ],
-   [
-    700,
-    548
-   ],
-   [
-    675,
-    550
-   ],
-   [
-    651,
+    1130,
     556
    ],
    [
-    627,
-    565
+    1100,
+    556
    ],
    [
-    606,
-    579
+    1070,
+    554
    ],
    [
-    587,
-    595
+    1040,
+    551
    ],
    [
-    571,
-    614
+    1010,
+    548
    ],
    [
-    557,
-    635
+    980,
+    548
    ],
    [
-    548,
-    659
+    951,
+    550
    ],
    [
-    542,
-    683
+    925,
+    552
    ],
    [
-    540,
-    708
+    901,
+    558
    ],
    [
-    542,
-    733
+    879,
+    568
    ],
    [
-    548,
-    757
+    858,
+    582
    ],
    [
-    557,
-    781
+    840,
+    598
    ],
    [
-    571,
+    824,
+    618
+   ],
+   [
+    813,
+    640
+   ],
+   [
+    805,
+    663
+   ],
+   [
+    801,
+    688
+   ],
+   [
+    801,
+    712
+   ],
+   [
+    805,
+    737
+   ],
+   [
+    813,
+    760
+   ],
+   [
+    824,
+    782
+   ],
+   [
+    840,
     802
    ],
    [
-    587,
-    821
+    858,
+    818
    ],
    [
-    606,
-    837
+    879,
+    832
    ],
    [
-    627,
-    851
+    901,
+    842
    ],
    [
-    651,
-    860
+    925,
+    848
    ],
    [
-    675,
-    866
+    950,
+    850
    ],
    [
-    700,
-    868
+    980,
+    852
    ],
    [
-    730,
-    869
-   ],
-   [
-    760,
-    871
-   ],
-   [
-    790,
-    872
-   ],
-   [
-    820,
-    873
-   ],
-   [
-    850,
-    874
-   ],
-   [
-    880,
-    874
-   ],
-   [
-    910,
-    874
-   ],
-   [
-    940,
-    873
-   ],
-   [
-    970,
-    872
-   ],
-   [
-    1000,
-    870
-   ],
-   [
-    1030,
-    868
-   ],
-   [
-    1060,
-    866
-   ],
-   [
-    1090,
-    863
-   ],
-   [
-    1119,
-    861
-   ],
-   [
-    1149,
-    859
-   ],
-   [
-    1179,
-    858
-   ],
-   [
-    1209,
-    858
-   ],
-   [
-    1239,
-    859
-   ],
-   [
-    1269,
-    860
-   ],
-   [
-    1299,
-    862
-   ],
-   [
-    1329,
-    864
-   ],
-   [
-    1359,
-    866
-   ],
-   [
-    1389,
-    869
-   ],
-   [
-    1400,
-    870
-   ],
-   [
-    1430,
-    868
-   ],
-   [
-    1460,
-    866
-   ],
-   [
-    1490,
-    862
-   ],
-   [
-    1519,
+    1010,
     855
    ],
    [
-    1547,
-    846
+    1040,
+    856
    ],
    [
-    1574,
-    833
+    1070,
+    857
+   ],
+   [
+    1100,
+    858
+   ],
+   [
+    1130,
+    858
+   ],
+   [
+    1160,
+    857
+   ],
+   [
+    1190,
+    856
+   ],
+   [
+    1220,
+    855
+   ],
+   [
+    1250,
+    854
+   ],
+   [
+    1280,
+    854
+   ],
+   [
+    1310,
+    854
+   ],
+   [
+    1340,
+    854
+   ],
+   [
+    1370,
+    855
+   ],
+   [
+    1400,
+    857
+   ],
+   [
+    1430,
+    859
+   ],
+   [
+    1450,
+    860
+   ],
+   [
+    1480,
+    858
+   ],
+   [
+    1510,
+    856
+   ],
+   [
+    1540,
+    853
+   ],
+   [
+    1570,
+    850
    ],
    [
     1599,
-    816
+    845
    ],
    [
-    1622,
-    796
+    1629,
+    839
    ],
    [
-    1643,
-    775
+    1657,
+    831
    ],
    [
-    1663,
-    753
+    1686,
+    821
    ],
    [
-    1683,
-    731
+    1713,
+    808
    ],
    [
-    1703,
-    708
+    1739,
+    793
    ],
    [
-    1722,
-    685
+    1764,
+    777
    ],
    [
-    1741,
-    662
+    1789,
+    761
    ],
    [
-    1760,
-    638
+    1814,
+    744
    ],
    [
-    1778,
-    614
+    1839,
+    727
    ],
    [
-    1797,
-    591
-   ],
-   [
-    1815,
-    567
-   ],
-   [
-    1835,
-    544
-   ],
-   [
-    1855,
-    523
-   ],
-   [
-    1877,
-    502
+    1864,
+    711
    ],
    [
     1880,
-    500
+    700
    ]
   ]
  },
@@ -789,25 +689,9 @@
     92
    ],
    "engel": "plaka"
-  },
-  {
-   "ad": "havuz_2",
-   "tip": "elips",
-   "nokta": [
-    1650,
-    150,
-    140,
-    45
-   ],
-   "renk": [
-    56,
-    88,
-    92
-   ],
-   "engel": "plaka"
   }
  ],
- "arazi_en": "a reed marsh of black water and reed islands in thick fog: dark dead trees and reeds fill the top edge and the bottom edge; scattered black pools and reed islands; in the upper middle the largest reed island carries the shaman's healing camp on stilts (calm ground around it, plates avoid it); a half-built alchemist's tower stands near the road; the road is a plank causeway and a muddy raised track that winds between the islands; the open mud-grass and reed islets between the bends are calm ground where the tower plates go; right third: the keep's rise and courtyard, the outpost keep standing on a firm hill at the edge of the marsh, at the foot of which the road arrives from the lower left.",
+ "arazi_en": "a reed marsh of black water and reed islands in thick fog: dark dead trees and reeds fill the top edge and the bottom edge; scattered black pools and reed islands; right of the middle the largest reed island carries the shaman's healing camp on stilts (calm ground around it, plates avoid it); a half-built alchemist's tower stands near the road; the road is a plank causeway and a muddy raised track that winds between the islands; the open mud-grass and reed islets between the bends are calm ground where the tower plates go; right third: the keep's rise and courtyard, the outpost keep standing on a firm hill at the edge of the marsh, at the foot of which the road arrives from the lower left.",
  "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (upper height), runs east along a plank causeway, winds between the reed islands in long soft curves and arrives at the courtyard on the upper right; no junctions, no forks, no crossings",
  "tam": {
   "an_tr": "sisli sabah, sis kalın (ilk ziyaret)",
@@ -815,19 +699,19 @@
   "an_en_kisa": "a thick fog over a reed marsh at dawn, eerie and quiet, with healing fires glowing in the mist",
   "yer_en": "Misty Marsh",
   "odak": [
-   1000,
-   160,
-   1260,
-   290
+   1540,
+   380,
+   1800,
+   510
   ],
   "hikaye_en": "The Misty Marsh at dawn, the fog so thick that lanterns are needed at noon: reed islands joined by a wooden causeway over black water. On the largest island a shaman's healing camp stands on stilts, with warm fires, hanging herb bundles and a kettle of green steam, while the alchemist's half-built tower rises by the road. Beside the causeway a sealed letter is nailed to a post, its wax seal pressed with a claw mark; the blue-and-gold banner of the outpost hangs on the keep at the right.",
-  "odak_en": "the SHAMAN'S HEALING CAMP on stilts on the biggest reed island in the upper middle: a raised wooden platform with three warm glowing fires, bundles of herbs hanging from poles, a large kettle venting green steam, lanterns in the fog around it, one shaft of pale light through the mist. It must be the brightest, largest readable thing in the picture; no people.",
+  "odak_en": "the SHAMAN'S HEALING CAMP on stilts on the biggest reed island in the right of the middle: a raised wooden platform with three warm glowing fires, bundles of herbs hanging from poles, a large kettle venting green steam, lanterns in the fog around it, one shaft of pale light through the mist. It must be the brightest, largest readable thing in the picture; no people.",
   "ikincil_en": [
    "THE ALCHEMIST'S HALF-BUILT TOWER of timber and brick by the road with glass flasks and copper pipes (no people).",
    "THE SEALED LETTER nailed to a wooden post beside the causeway, a wax seal with a claw mark, a lantern hanging above it.",
    "SUNKEN BOARDWALKS, reed boats pulled onto mud banks and stakes with hanging lanterns across the marsh, fog drifting between the islands."
   ],
-  "odak_tr": "Büyük sazlık adasında kazıklar üzerinde şifa kampı (üst orta): üç sıcak ateş, asılı otlar, yeşil buharlı kazan, sisin içinde fenerler.",
+  "odak_tr": "Büyük sazlık adasında kazıklar üzerinde şifa kampı (orta sağ): üç sıcak ateş, asılı otlar, yeşil buharlı kazan, sisin içinde fenerler.",
   "ikincil_tr": [
    "yol kenarında yarım kalmış kereste-tuğla simyacı kulesi, cam şişeler ve bakır borular",
    "kazığa çakılı mühürlü mektup, balmumu mührü pençe izli",
@@ -863,10 +747,10 @@
   "an_en_kisa": "a thick fog over a reed marsh at dawn, eerie and quiet, with healing fires glowing in the mist",
   "yer_en": "Misty Marsh",
   "odak": [
-   1000,
-   160,
-   1260,
-   290
+   1540,
+   380,
+   1800,
+   510
   ],
   "hikaye_en": "The Misty Marsh at dawn, the fog so thick that lanterns are needed at noon: reed islands joined by a wooden causeway over black water. On the largest island a shaman's healing camp stands on stilts, with warm fires, hanging herb bundles and a kettle of green steam, while the alchemist's half-built tower rises by the road. Beside the causeway a sealed letter is nailed to a post, its wax seal pressed with a claw mark; the blue-and-gold banner of the outpost hangs on the keep at the right.",
   "odak_en": "the SHAMAN'S HEALING CAMP on stilts on the biggest reed island in the upper middle: a raised wooden platform with three warm glowing fires, bundles of herbs hanging from poles, a large kettle venting green steam, lanterns in the fog around it, one shaft of pale light through the mist. It must be the brightest, largest readable thing in the picture; no people.",
@@ -906,7 +790,7 @@
   "kale_hava": null
  },
  "sablon": "J",
- "kale_konum": "sag ust",
+ "kale_konum": "sag orta",
  "giris": "sol-ust",
  "plaka_marj": 116,
  "plaka_marj_x": 116,
