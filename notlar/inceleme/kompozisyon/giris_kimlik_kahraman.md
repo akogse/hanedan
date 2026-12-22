@@ -7,7 +7,7 @@ Durumlar: kimlik (3 kart), isim, kahraman (4 kart, Aldric "onerilen"). Oranlar: 
 | Anahtar | Eski | Yeni | Karar |
 |---|---|---|---|
 | hero.thorgar.passiveS TR | Demirci ustasi: Balista ve Run +%20, kurma/yukseltme %10 ucuz. | AYNI (geri geldi) | Ara surumde "insa %10 ucuz" idi: "yukseltme" dusuyordu, geri alindi; kap buyudu (kart 660->690, metin kutusu 205->250, 5 satir sigar) |
-| intro.oneriKisa EN | RECOMMENDED | TOP PICK | Ayni anlam (onerilen/ilk tercih); kurdele uzunlugu icin. TR "ONERILEN" degismedi |
+| intro.oneriKisa EN | RECOMMENDED | RECOMMENDED (degismedi) | Kurdele EN icin buyur ve yatik durur, yazi kucultulmez; TR ile birebir anlam |
 | kahraman adi | tek satir, sigmazsa kuculuyordu | iki satira bolunur | bilgi dusmez, yazi kuculmez |
 Onceki turdaki (5f71816) Thorgar kisaltmasi da yukaridaki gibi geri alindi.
 

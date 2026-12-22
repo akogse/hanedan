@@ -7119,7 +7119,7 @@ var Ls = {
   "intro.chooseHero": "Choose a hero from the council",
   "intro.kartSec": "Choose your fate: tap one of the cards",
   "intro.oneri": "Recommended to start",
-  "intro.oneriKisa": "TOP PICK",
+  "intro.oneriKisa": "RECOMMENDED",
   "intro.heroNote": "Choose your first companion. The others will join you along the campaign.",
   "map.treasure": "Royal Treasury",
   "map.diamonds": "Diamonds",
@@ -13828,7 +13828,15 @@ class ms extends Phaser.Scene {
             // sol üst köşeye çapraz kurdele; yazı 45° ve şeridin boyuna sığar. Kartın çocuğu: seçimde kartla büyür
             let kr = this.add.image(-a / 2 + 19, -i / 2 + 4, "oneri_kurdele").setOrigin(0).setDisplaySize(210, 210),
               y = this.add.text(-a / 2 + 19 + 108, -i / 2 + 4 + 108, G(m("intro.oneriKisa")), { fontFamily: D, fontStyle: "800", fontSize: "39px", color: "#ffe9ae", stroke: "#0b1030", strokeThickness: 2 }).setOrigin(0.5).setAngle(-45);
-            d.add([kr, y]); // N174: yazı küçültülmez; kurdele büyür ve çerçevenin içinde başlar
+            {
+              if (false) { kr.setDisplaySize(210, 210).setPosition(-a / 2 + 19, -i / 2 + 4); y.setPosition(-a / 2 + 19 + 108, -i / 2 + 4 + 108); }
+              else {
+                // uzun metin (EN): kurdele daha yatık durur ve büyür; yazı küçülmez
+                let S = Math.round(y.width * 0.95 + 20), cx = -a / 2 + S * 0.62 + 12, cy = -i / 2 + S * 0.42;
+                kr.setOrigin(0.5).setDisplaySize(S, S).setPosition(cx, cy).setAngle(25);
+                y.setPosition(cx + 2, cy + 2).setAngle(-20);
+              }
+            } d.add([kr, y]); // N174: yazı küçültülmez; kurdele büyür ve çerçevenin içinde başlar
           })(),
         d.setSize(a, i).setInteractive({ useHandCursor: !0 }),
         d.on("pointerup", () => {
