@@ -2,12 +2,12 @@
  "g8": {
   "tur": "donus",
   "kol": 1,
-  "uzun_w": 3.76,
-  "kavis": 128,
+  "uzun_w": 3.79,
+  "kavis": 130,
   "giris": [
    [
-    18.9,
-    12.4
+    19.7,
+    12.5
    ]
   ],
   "kesisme": 0,
@@ -31,24 +31,24 @@
  "yuva_sayisi": 9,
  "yuva_gereksiz": 0,
  "yuva_cakisan": 0,
- "okcu_pay_min": 9.4,
+ "okcu_pay_min": 8.7,
  "okcu_pay_ort": 13.3,
  "kollar": [
   {
    "kol": "ana",
-   "uzunluk": 7411,
-   "uzun_W": 3.86,
-   "ilk_menzile_birim": 1700,
-   "sn_hizli135": 12.6,
-   "sn_yavas58": 29.3
+   "uzunluk": 7483,
+   "uzun_W": 3.9,
+   "ilk_menzile_birim": 1778,
+   "sn_hizli135": 13.2,
+   "sn_yavas58": 30.7
   }
  ],
  "yaklasma": {
   "ana": {
-   "uc_ankraj_mesafe": 4.2,
-   "aci": 46.2,
+   "uc_ankraj_mesafe": 2.2,
+   "aci": 45.6,
    "hedef": 23.3,
-   "sapma": 23.0
+   "sapma": 22.3
   }
  },
  "yapilabilirlik": {
@@ -64,9 +64,9 @@
      "ana": {
       "ilk_gorunen": [
        290,
-       130
+       106
       ],
-      "gorunen_yol": 5633
+      "gorunen_yol": 5640
      }
     },
     "gor_x": [
@@ -80,9 +80,9 @@
      "ana": {
       "ilk_gorunen": [
        2,
-       130
+       106
       ],
-      "gorunen_yol": 7121
+      "gorunen_yol": 7193
      }
     },
     "gor_x": [
@@ -96,9 +96,9 @@
      "ana": {
       "ilk_gorunen": [
        -241,
-       130
+       106
       ],
-      "gorunen_yol": 7364
+      "gorunen_yol": 7436
      }
     },
     "gor_x": [
@@ -112,9 +112,9 @@
      "ana": {
       "ilk_gorunen": [
        -288,
-       130
+       106
       ],
-      "gorunen_yol": 7411
+      "gorunen_yol": 7483
      }
     },
     "gor_x": [
@@ -130,6 +130,16 @@
   "8_ucan_odak_yol_mesafe": 119,
   "8_ihlal": false
  },
+ "g8g": {
+  "min_birim": 133,
+  "min_px": 71.1,
+  "yer": [
+   "ana",
+   200,
+   106
+  ],
+  "uygun": true
+ },
  "merkez_bant": {
   "bant_x": [
    0.0,
@@ -144,6 +154,7 @@
   "a_40px_yukari_kayma_guvenli": true,
   "b_kule_kutusu_odak_kesisen_plaka": [],
   "b_kule_kutusu_yol_ortulen_plaka": [
+   1,
    6
   ],
   "c_kale_tint": "kale_hava=hasar_hafif: istemde castle will be tinted by the game",
@@ -171,9 +182,9 @@
  },
  "ihlal": [],
  "sure_sn": {
-  "yol_arazi": 0.01,
-  "yuva_yerlestirme": 0.0,
-  "olcum": 0.59,
+  "yol_arazi": 0.0,
+  "yuva_yerlestirme": 0.01,
+  "olcum": 0.62,
   "aday_yuva": -1
  }
 }
