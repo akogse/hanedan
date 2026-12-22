@@ -44,7 +44,7 @@ Yürürlük tarihi: `<YAYIN TARİHİ>` · Yayıncı: `<YAYINCI ADI VE ADRESİ>` 
 - İade talepleri **mağazaya** yapılır: Apple için "reportaproblem.apple.com", Google Play için Play Store sipariş geçmişi/yardım. Mağazanın iade kararı bağlayıcıdır; biz iade yapmayız ve mağaza adına söz vermeyiz.
 - Dijital içerikte tüketici cayma hakkı (ör. AB/Türkiye) içerik teslim edilip kullanılmaya başlandığında, tüketicinin açık onayıyla, yasanın izin verdiği ölçüde sona erer; satın alma ekranında mağaza bu onayı ayrıca alabilir.
 
-### 4.3 Abonelik (Aylık Mühür)
+### 4.3 Abonelik (Hanedan Üyeliği)
 - Abonelik her dönem sonunda, iptal edilmedikçe **otomatik yenilenir**. Fiyat ve dönem satın alma ekranında en belirgin bilgidir; deneme sunulursa deneme bitiminde uygulanacak fiyat da orada yazar.
 - İptal: iOS'ta Ayarlar > Apple Kimliği > Abonelikler; Android'de Play Store > Ödemeler ve abonelikler. İptal, **mevcut dönemin sonunda** geçerli olur; kalan dönem için kısmi iade yoktur (mağaza kuralı ve yasa hariç).
 - Aboneliği oyunu silerek iptal etmiş olmazsınız.
@@ -146,7 +146,7 @@ Effective date: `<RELEASE DATE>` · Publisher: `<PUBLISHER NAME AND ADDRESS>` ·
 - Refund requests go **to the store**: Apple's "reportaproblem.apple.com", or Google Play order history/help. The store's decision is binding; we do not issue refunds ourselves or speak for the store.
 - For digital content, statutory withdrawal rights (e.g. EU/Türkiye) end, with your express consent and to the extent law allows, once delivery and use begin; the store may collect that consent at purchase.
 
-### 4.3 Subscription (Monthly Seal)
+### 4.3 Subscription (Dynasty Membership)
 - The subscription **renews automatically** each period unless cancelled. Price and period are the most prominent information on the purchase screen; if a trial is offered, the price after the trial is shown there too.
 - Cancel: iOS Settings > Apple ID > Subscriptions; Android Play Store > Payments & subscriptions. Cancellation takes effect **at the end of the current period**; no partial refund for the remaining period (except store rules or law).
 - Deleting the game does not cancel the subscription.

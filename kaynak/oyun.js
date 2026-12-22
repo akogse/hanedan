@@ -5562,17 +5562,17 @@ var $t = {
   "mg.paket": "Elmas paketi",
   "mg.reklamsiz": "Habercisiz Krallık",
   "mg.reklamsizIc": "Haberci beklenmez: ödüller anında. Hemen 1.000 elmas.",
-  "mg.muhur": "Aylık Mühür",
+  "mg.muhur": "Hanedan Üyeliği",
   "mg.muhurIc": "Hemen 300 elmas, 30 gün her gün 150.",
   "mg.abone": "Abonelik etkin",
   "mg.geriYukle": "Satın alımları geri yükle",
   "mg.geriTamam": "Satın alımlar geri yüklendi",
-  "mg.aboneMetni": "Aylık Mühür aylık aboneliktir ({f} / ay). Dönem bitmeden en az 24 saat önce iptal edilmezse kendiliğinden yenilenir; mağaza hesabı ayarlarından yönetilir ve iptal edilir.",
+  "mg.aboneMetni": "Hanedan Üyeliği aylık aboneliktir ({f} / ay). Dönem bitmeden en az 24 saat önce iptal edilmezse kendiliğinden yenilenir; mağaza hesabı ayarlarından yönetilir ve iptal edilir.",
   "mg.kosullar": "Kullanım Şartları",
   "mg.gizlilik": "Gizlilik",
   "mg.abonelikYonet": "Aboneliği yönet",
-  "mg.muhurKalan": "Mühür etkin · {n} gün kaldı",
-  "mg.muhurGunluk": "Aylık Mühür: +{n} elmas",
+  "mg.muhurKalan": "Üyelik etkin · {n} gün kaldı",
+  "mg.muhurGunluk": "Hanedan Üyeliği: +{n} elmas",
   "mg.alindi": "Etkin",
   "mg.onay": "Satın alma",
   "mg.demoOnay": "Demo sürümü: gerçek ödeme alınmaz. Mağaza sürümünde burada App Store ya da Google Play ödeme ekranı açılır.",
@@ -6936,17 +6936,17 @@ var Ls = {
   "mg.paket": "Diamond pack",
   "mg.reklamsiz": "Herald’s Pass",
   "mg.reklamsizIc": "No waiting for the herald: rewards at once. 1,000 diamonds now.",
-  "mg.muhur": "Monthly Seal",
+  "mg.muhur": "Dynasty Membership",
   "mg.muhurIc": "300 diamonds now, 150 a day for 30 days.",
   "mg.abone": "Subscription active",
   "mg.geriYukle": "Restore purchases",
   "mg.geriTamam": "Purchases restored",
-  "mg.aboneMetni": "Monthly Seal is a monthly subscription ({f} / month). It renews automatically unless cancelled at least 24 hours before the period ends; manage or cancel it in your store account settings.",
+  "mg.aboneMetni": "Dynasty Membership is a monthly subscription ({f} / month). It renews automatically unless cancelled at least 24 hours before the period ends; manage or cancel it in your store account settings.",
   "mg.kosullar": "Terms of Use",
   "mg.gizlilik": "Privacy",
   "mg.abonelikYonet": "Manage subscription",
-  "mg.muhurKalan": "Seal active · {n} days left",
-  "mg.muhurGunluk": "Monthly Seal: +{n} diamonds",
+  "mg.muhurKalan": "Membership active · {n} days left",
+  "mg.muhurGunluk": "Dynasty Membership: +{n} diamonds",
   "mg.alindi": "Active",
   "mg.onay": "Purchase",
   "mg.demoOnay": "Demo version: no real payment is taken. In the store version the App Store or Google Play payment sheet opens here.",
@@ -19235,7 +19235,7 @@ class _s extends Phaser.Scene {
           e.add(F(this, x, KY + KH / 2 + 16, 240, 84, fiyat(k), () => this.satinAl(k, x, KY, e), pop ? "gold" : "blue", { size: 34 }));
         });
       } else {
-        // ayrıcalıklar: Reklamsız Krallık ve Aylık Mühür
+        // ayrıcalıklar: Reklamsız Krallık ve Hanedan Üyeliği
         let CW = (RW - 40) / 2,
           CH = PH - 260 - (Odeme.uygulama() ? 120 : 0), // uygulamada altta abonelik metni ve bağlantıları için yer
           CY = -PH / 2 + 180 + CH / 2;
@@ -19341,7 +19341,7 @@ class _s extends Phaser.Scene {
     c.add(F(this, 170, 130, 260, 88, m("reklam.vazgec"), () => (V("ui_tik"), kok.destroy()), "stone", { size: 28 }));
   }
   muhurKontrol() {
-    // Aylık Mühür: 30 gün boyunca her gün haritaya ilk girişte 150 elmas
+    // Hanedan Üyeliği: 30 gün boyunca her gün haritaya ilk girişte 150 elmas
     let kay = P().magaza;
     if (!muhurAktif() || kay.muhurSon === gunTarih()) return;
     ((kay.muhurSon = gunTarih()), (P().diamonds += MAGAZA.muhur.gunluk), j());
