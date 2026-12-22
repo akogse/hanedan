@@ -354,6 +354,7 @@ Kaynak: `notlar/inceleme/anayasa_kapsam.md`. Hepsi statik (tarayıcısız). `BEK
 
 ## N184: harita denetimi ve 11c-1 hazırlığı
 - `harita_denetim`: 34 harita ölçümü (ayna/tekrar, sert yol kenarı, düz yol, plaka karşıtlığı, yol sonu, ekran kenarı) mandalı; sayı artamaz, bayat ölçüm kırmızı (`araclar/harita_denetim_mandal.json`).
+- `harita_g8`: ANAYASA G8 yol ölçüleri (giriş koşusu, yol/W, kavis, kesişme, alan/avlu, yuva kapsama; `araclar/harita_g8.py`, rapor `harita_g8.md`) kategori başına ihlal artamaz; bayat/azalan kırmızı değil (`araclar/harita_g8_mandal.json`).
 - `harita_baglama_sentetik`: dönen görseli 3:2/3072x2048'e oturtma ve yol (<=16) / plaka (<=12 birim) sapma ölçümü sentetik testi.
 - `t_plaka_boyali` / `plaka_boyali_kodu`: N186 TABLO.plakaBoyali true iken kule_zemin sprite çizilmez, yuva etkileşimi kalır; kapalıyken davranış aynı (araclar/plaka_boyali_testi.py).
 - `t_alan_ex` / `tablo_alan_ex_veri`: N186 alan bandı verisi kameraya aynen uygulanır, ex>0 görsel genişliği uyumu, >1030 bantta exHedef kararı.
