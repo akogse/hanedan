@@ -82,3 +82,35 @@ Sonuç: dar tutulmuş en iyi senaryoda bile ~190 MB; kalite şartıyla (adım 3 
 Plan B bütçesi: install-time çekirdek <= 150 MB = index/kod 3 + ses ~13 (opus) + arayüz/kahraman/ilk 3 bölüm dokuları (~60) + ilk bölüm videoları; kalan bölümler `fast-follow` (kurulum bittikten hemen sonra indirilir; Play mağaza boyutuna SAYILMAZ, ama diske yine iner) ya da `on-demand` (bölüm başına, oyuncu ilerledikçe; cihazda yer açar). Maliyet: Capacitor'da fast-follow/on-demand paketler APK bölmesi değil dosya olarak açılır; WebView bunlara asset olarak erişemez, bu yüzden küçük bir Android eklentisi (AssetPackManager + dosya sunumu) ve oyunda "indiriliyor" durumu gerekir (kod işi, ayrı iş). install-time çekirdek+geri kalan tek pakette kalırsa (bugünkü yapı) toplam = adım 5 sonrası ~190 MB.
 
 Bir sonraki ölçümler (öncelik): (a) harita 1920 yeniden boyutlandırma + 1:1 kırpık; (b) ETC1S koşusu (`ktx_uret.yml` + `ktx_olcum.py`, PSNR >= 32 / SSIM >= 0,975) en büyük 30 KTX2 üzerinde; (c) Actions'ta ffmpeg ile ses/video örnek turu.
+
+## N176 ölçümleri (22 Ara) - kümülatif tablo güncellemesi
+
+Ölçülü (yerel + Actions): 
+
+| adım | durum | kazanç (MB) | kümülatif www |
+|---|---|---|---|
+| 0. N175 sonu | ölçüldü: www 707, AAB 703 | | 707 |
+| 1a. ölü harita webp (3840 px `harita_stageN_{tam,donus,gece,kis,firtina}`, 49 dosya) ayıklandı | ÖLÇÜLDÜ: tüm 32 bölümde istenmiyor (TABLO her bölüm için `_tam` ve `_donus` tablosu veriyor, hava sürümleri `donusSahnesi` yüzünden erişilemez); ayıklanmış www ile 32 bölüm taraması: 404 = 0, eksik doku 0, HATA paneli 0 (`araclar/webp_ayikla.json` 416 -> 465) | -59,2 | 648 |
+| 1b. tablo_* (3072x2048) ekranda gösterilen en büyük boyuta + webp yeniden kodlama | ÖLÇÜLDÜ (`araclar/harita_kucult_olcum.py`, 32 dosya, ekran boyutuna indirgenmiş referansa karşı): q88 33,5 -> 27,7 MB, 32/32 dosya PSNR >= 32 ve SSIM >= 0,975; q85 -> 23,7 (2 dosya eşik altı); q80 -> 19,0 (27 dosya SSIM 0,965-0,975, PSNR 35-38). 1:1 kırpık (q80) gözle temiz. Not: harita 1920'ye inmez, ölçülen en büyük gösterim ölçeği 0,73-0,95 (kamera yakınlaştırması dahil) | -5,8 (q88, eşiği tutan) | 642 |
+| 2. ses | ÖLÇÜLDÜ (Actions ffmpeg, 226 mp3, 30,0 MB; süre farkı <= 7 ms): AAC 96k 21,6 MB (LUFS fark <= 0,6 dB); Opus 64k 14,0 MB (LUFS <= 0,5 dB, tepe <= 1,3 dB); Opus 48k 10,4 MB (LUFS 2,1 dB, kabul edilmez); AAC 64k 14,6 (LUFS 0,9). Seçim: Opus 64k (ogg). WebView/iOS: opus iOS WKWebView'da güvenilmez, iOS için AAC 96k | -16 (Android) | 626 |
+| 3. video (39 mp4, 32,2 MB) | ÖLÇÜLDÜ: crf22 37,9 MB (kaynak zaten düşük bit hızı, büyür); crf26 26,9 MB, SSIM >= 0,981, PSNR >= 38,8 dB; crf30 17,7 MB, SSIM 0,961 (kalite eşiğinin altı) | -5 (crf26) | 621 |
+| 4. KTX2 UASTC -> ETC1S | Actions koşusu devam ediyor/sonuç alt bölümde | ? | ? |
+| 5. KTX2'yi ekran boyutuna indirme | ÖLÇÜLDÜ yalnız ölçek: `araclar/doku_olcek.py` (32 bölüm, 407 doku anahtarı) 140/305 animasyon sayfasında en büyük gösterim ölçeği medyan 0,50; piksel orantılı tavan kazanç 64 MB (KTX2) + 11 MB (webp). Gerçek kazanç için kaynak sayfaları yeniden boyutlandırıp KIRP tablosunu yeniden üretmek gerek (kaynak-gorseller dalı, Actions) | tavan ~-64 | ~557 |
+
+Sonuç şimdilik: ETC1S dışındaki ölçülü adımlarla www 707 -> ~621 MB; KTX2 (378 MB anim_* + 55 diğer) hâlâ baskın. 150 MB hedefi yalnız ETC1S (orana bağlı) + ekran boyutuna indirme birlikte tutarsa mümkün olabilir; sonuçlar gelince buradaki tablo bu satırlarla tamamlanacak.
+
+## KALAN İŞLER (18:00 sonrası; yerel PSNR/SSIM/GPU gerektirenler)
+
+1. ETC1S/UASTC ayar koşusunun (`etc1s_olcum.yml`, dallar etc1s-tetik/etc1s2-tetik, çıktı etc1s-cikti[2]) sonucunu bu tabloya işle; eşiği geçen dosyaları `araclar/ktx_uret.py` ile (ETC1S ayarıyla) üret, `ktx_tablo.py` ile tabloyu yenile, `araclar/ktx_olcum.py` tüm dosyalarda koştur (yerel, CPU/RAM ağır).
+2. tablo_* yeniden kodlaması (q88, 32 dosya) uygula: indirgenmiş webp'ler + `TABLO sw/sh` ve KIRP/koordinat ölçeklerinin (dünya birimi) korunduğunu doğrulayan oyun içi 1:1 ekran görüntüsü (GPU gerektirir).
+3. KTX2 ekran boyutuna indirme: `notlar/inceleme/doku_olcek.json` listesine göre kaynak sayfaları küçült, KIRP yeniden üret, 1:1 görsel doğrulama + `ktx_olcum`.
+4. Ses: Opus 64k (Android) / AAC 96k (iOS) dönüşümü ve `ses` yükleyici (uzantı tablosu) değişikliği; bölüm başına LUFS doğrulaması (örnek turu Actions'ta yapıldı).
+5. Video crf26 dönüşümü (-5 MB, düşük öncelik).
+6. Hepsinden sonra AAB'yi Actions'ta yeniden üret, emülatör kapısı.
+
+## Plan B iş paketi (ayrı iş olarak GOREVLER'e önerilir)
+
+Amaç: install-time çekirdek <= 150 MB, kalan bölümler fast-follow/on-demand. Ölçülmüş girdi: bugün KTX2 ~433 MB; ETC1S gelse bile toplamın 150'yi geçmesi muhtemeldir (karar adım 4 sonucuna bağlı).
+- Kapsam: (1) bölüm -> doku/ses/video bağımlılık listesi üreten araç (dogrusal tarama çıktısı hazır: `istek.json`); (2) Gradle: `gorsel_paket` yerine `cekirdek` (install-time) + `bolum_N` (fast-follow/on-demand) paketleri (`araclar/android_pad.sh` genişletilir); (3) küçük Capacitor eklentisi: AssetPackManager durum/indirme olayları, indirilen paket dosyalarını WebView'a sunma (yerel sunucu yolu eşlemesi); (4) oyunda "indiriliyor" durumu: bölüm seçiminde paket kontrolü, ilerleme çubuğu, hata/tekrar dene, çevrimdışı mesajı; (5) iOS için karşılığı (On-Demand Resources) ayrı değerlendirme.
+- Süre: 6-9 iş günü (eklenti 2-3, oyun arayüzü 2, derleme/paket 1-2, test matrisi 1-2). 
+- Risk: yüksek; Play politikası ve WebView dosya erişimi, indirme yarım kalması, yer yetersizliği, mağaza incelemesi; her bölümün tüm varlıklarının listelenmesindeki kaçaklar (eksik doku = boş ekran) için zorunlu tam tarama kapısı.
