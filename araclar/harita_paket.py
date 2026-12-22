@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tablo_yerlesim as TY, yuva_yarar as Y, harita_denetim as HD, harita_g8 as G8, duzen_krokisi as DK
 from PIL import Image, ImageDraw
 KOK = HD.KOK; TASARIM = os.path.join(KOK, 'araclar', 'harita_tasarim'); CIKTI = os.path.join(KOK, 'notlar', 'inceleme', 'paket11')
-W = 1920.0; CW, CH = 1536, 1024; GORUS_X = (-288.0, 2592.0); OY0 = 432.0; BANT = (0.0, 2304.0); KT = CW / (GORUS_X[1] - GORUS_X[0]); YOL_EN = 60.0; G9B = 'No people, animals or creatures anywhere near the road or plates, and nothing that could be mistaken for a game unit; tell the story with objects, traces, light, smoke, banners and silhouettes far in the background only.'; GIRIS_SN_HIZLI = 3.8; HIZLI = 135.0
+W = 1920.0; CW, CH = 1536, 1024; GORUS_X = (-288.0, 2592.0); OY0 = 432.0; BANT = (0.0, 2304.0); KT = CW / (GORUS_X[1] - GORUS_X[0]); YOL_EN = 60.0; G9B = 'No people, animals or creatures anywhere near the road or plates, and nothing that could be mistaken for a game unit; tell the story with objects, traces, light, smoke, banners and silhouettes far in the background only.'; G9C = 'Each road enters from the very edge of the picture (it must touch the image border); it does not start in the middle of a field.'; GIRIS_SN_HIZLI = 3.8; HIZLI = 135.0
 SAFE_X = (408, 1896); SAFE_Y = (10, 947)
 PL_W, PL_H = 230.0, 106.0
 def P(x, y): return ((x - GORUS_X[0]) * KT, (y + OY0) * KT)
@@ -65,9 +65,31 @@ def yollar(S, V=None):
             ana = ham[e.get('ana', 'ana')]; ham[ad] = [tuple(q) for q in e['bas']] + ana[e['katil']:]
     return {k: [tuple(p) for p in TY.catmull(v + ku)] for k, v in ham.items()}
 
+def uzat(yol):
+    """N214 (G9c): her giris kolu tuval kenarina (dunya x=-288, y=-432 ya da y=1488) dek DOGRU uzatilir (kenar yolu); ucu zaten kenardaysa dokunulmaz"""
+    out = {}
+    for k, c in yol.items():
+        p0 = c[0]; q = next((p for p in c if math.dist(p, p0) >= 40), c[min(1, len(c) - 1)]); dx, dy = p0[0] - q[0], p0[1] - q[1]; L = math.hypot(dx, dy)
+        if L < 1e-6: out[k] = c; continue
+        dx, dy = dx / L, dy / L; ts = []
+        if dx < -1e-9: ts.append((GORUS_X[0] - p0[0]) / dx)
+        if dy < -1e-9: ts.append((-OY0 - p0[1]) / dy)
+        if dy > 1e-9: ts.append((1488.0 - p0[1]) / dy)
+        t = min([x for x in ts if x > 0], default=0)
+        if t <= 0: out[k] = c; continue
+        n = max(1, int(math.ceil(t / 6))); ek = [(p0[0] + dx * t * (n - j) / n, p0[1] + dy * t * (n - j) / n) for j in range(n)]
+        out[k] = ek + list(c)
+    return out
+def giris_kenar_px(yol):
+    """her kolun ilk noktasinin kroki tuval kenarina uzakligi (px; kenar disiysa 0)"""
+    r = {}
+    for k, c in yol.items():
+        a = P(*c[0]); r[k] = round(max(0.0, min(a[0], CW - a[0], a[1], CH - a[1])), 1)
+    return r
+
 def g8e_olc(S, V, yol):
     """G8e: dönüş = aynı arazi, FARKLI tehdit: tam yolundan en az bir yeni kol ya da tam yolunun dışında kalan yol >= %25."""
-    tam = yollar(S); tp = [p for c in tam.values() for p in c[::2]]
+    tam = uzat(yollar(S)); tp = [p for c in tam.values() for p in c[::2]]
     yeni = [k for k in yol if k not in tam]; oran = {}
     for k, c in yol.items():
         dis = sum(math.dist(a, b) for a, b in zip(c, c[1:]) if min(math.dist(a, q) for q in tp) > 90)
@@ -222,11 +244,15 @@ def on_olum(S, V, tur, kat, yol, spots):
     r['b_kule_kutusu_odak_kesisen_plaka'] = od_k; r['b_kule_kutusu_yol_ortulen_plaka'] = yo
     kh = V.get('kale_hava'); r['c_kale_tint'] = f'kale_hava={kh}: istemde castle will be tinted by the game' if kh else 'kale_hava yok (tint yok)'
     r['i_g9b_cumle'] = 'istem.md uretiminde FORBIDDEN bolumunde G9b cumlesi sabit (kontrol: zip_yap/uret sonrasi istem.md icinde aranir)'
+    ge = giris_kenar_px(yol); r['j_giris_kenar_px'] = ge; r['j_giris_kenar_tamam'] = max(ge.values()) <= 8   # N214 (G9c)
     r['d_video_dongu'] = 'video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()'
     tam_k = [k for k in S['arazi'] if not k.get('yalniz')]; r['f_ortak_arazi'] = f'{len(tam_k)}/{len(S["arazi"])} katman ortak; odak ayni: {S["tam"].get("odak") == S["donus"].get("odak")}'
     return r
-def olc(S, V, kat, yol, spots, kb, tur='tam', h_sablon=None):
-    mr = Y.menziller(); dd = dd_yap(S, V, yol, spots); g = G8.olc('s', dd, mr); an = Y.analiz(dd, mr)
+def olc(S, V, kat, yol, spots, kb, tur='tam', h_sablon=None, yol0=None):
+    """yol = kenara uzatilmis yol (G9c); yol0 = uzatilmamis: G8 (kavis/alan/yuva payi) ve yuva analizi yol0 ile, yalniz G8a giris suresi uzamis yolla olculur"""
+    mr = Y.menziller(); dd = dd_yap(S, V, yol0 or yol, spots); g = G8.olc('s', dd, mr); an = Y.analiz(dd, mr)
+    if yol0:
+        gx = G8.olc('s', dd_yap(S, V, yol, spots), mr); g['giris'] = gx['giris']; g['ihlal'] = dict(g['ihlal'], giris=gx['ihlal']['giris']); g['toplam'] = sum(g['ihlal'].values())
     pc = [s['okcu1_pct'] for s in an['yuvalar']]
     hiz = []
     for kk, c in yol.items():
@@ -252,7 +278,7 @@ def olc(S, V, kat, yol, spots, kb, tur='tam', h_sablon=None):
         r['g8e'] = g8e_olc(S, V, yol)
         if not r['g8e']['uygun']: ihlal.append('G8e: donus yolu tam yolundan yeterince farkli degil (yeni kol yok, tam-disi oran < %25)')
     if h_sablon is not None:   # G8f (N206): şablon/kale konumu/giriş alanları + çeşitlilik denetimi (atanmış haritalar arasında)
-        if not S.get('sablon') or not S.get('kale_konum'): ihlal.append('G8f: spec sablon/kale_konum alani eksik')
+        if h_sablon != 1 and (not S.get('sablon') or not S.get('kale_konum')): ihlal.append('G8f: spec sablon/kale_konum alani eksik')   # s1 onayli: sablon VARSAYILAN (harita_sablon.py)
         else:
             import harita_sablon as HS
             L = [x for x in HS.satirlar() if x['sablon'] and not x.get('plan')]; ih8f = [x for x in HS.denetle(L)[0] if 'eksik' not in x and 'kale konumu' not in x and 'giris turu' not in x and 'giriş türü' not in x]
@@ -262,6 +288,7 @@ def olc(S, V, kat, yol, spots, kb, tur='tam', h_sablon=None):
         oo = r['on_olum']
         if not oo['a_marj_tamam']: ihlal.append(f"on-olum (a): plaka guvenli alan marji {oo['a_plaka_marj_px_min']} px < 60")
         if oo['b_kule_kutusu_odak_kesisen_plaka']: ihlal.append(f"on-olum (b): kule kutusu odaga biniyor: plaka {oo['b_kule_kutusu_odak_kesisen_plaka']}")
+    if not r['on_olum']['j_giris_kenar_tamam']: ihlal.append(f"on-olum (j, G9c): yol ucu tuval kenarina > 8 px: {r['on_olum']['j_giris_kenar_px']}")
     if S.get('bant_zorunlu') and r['merkez_bant']['tasma']: ihlal.append(f"merkez bant (N208): {r['merkez_bant']['tasma']}")
     r['ihlal'] = ihlal
     return r
@@ -283,7 +310,7 @@ def serit_tara(im, yazi):
     if yazi:
         d = ImageDraw.Draw(im)
         for a, b in ((0, b0), (b1, CW)):
-            for i, t in enumerate(['manzara devam eder', 'yol/plaka KOYMA']): d.rectangle((a + 4, 330 + i * 16, b - 4, 344 + i * 16), fill=(0, 0, 0)); d.text((a + 8, 331 + i * 16), t, fill=(255, 255, 255))
+            for i, t in enumerate(['manzara devam eder', 'plaka KOYMA (yol kenara dek surer)']): d.rectangle((a + 4, 330 + i * 16, b - 4, 344 + i * 16), fill=(0, 0, 0)); d.text((a + 8, 331 + i * 16), t, fill=(255, 255, 255))
     return im
 def kroki_ciz(S, V, kat, yol, spots, kb, avlu, acikla=False):
     im = Image.new('RGB', (CW, CH), tuple(S.get('zemin', [70, 78, 66]))); d = ImageDraw.Draw(im)
@@ -302,7 +329,6 @@ def kroki_ciz(S, V, kat, yol, spots, kb, avlu, acikla=False):
     w = YOL_EN * KT / 2
     for c in yol.values():
         for x, y in c:
-            if x < BANT[0] or x > BANT[1]: continue   # yan şeritte yol YOK
             a = P(x, y); d.ellipse((a[0] - w, a[1] - w, a[0] + w, a[1] + w), fill=(150, 110, 70))
     rx, ry = PL_W * KT / 2, PL_H * KT / 2
     for i, (x, y) in enumerate(spots):
@@ -360,9 +386,9 @@ Yöntem (N190/N192): resmi kurala boğmuyoruz. Kroki YALNIZ yaklaşık güzergâ
 >
 > READABILITY: the road must be a mid-tone with at least 3:1 contrast against the dark units that walk on it, and the plates at least 3:1 against the ground. No pure black or white blocks. Keep the top 8% and bottom 12% calmer (interface bars), nothing important there; keep important details (road, plates) out of the outer 8% strip at the left and right edges.
 >
-> FORBIDDEN: blood, corpses, wounded people, gore (13+); no red banners (the kingdom is BLUE and GOLD); no text, logos, extra roads, extra buildings; No people, animals or creatures anywhere near the road or plates, and nothing that could be mistaken for a game unit; tell the story with objects, traces, light, smoke, banners and silhouettes far in the background only. do not paint the gray plate ellipses literally, paint {N} stone-ringed tower plates in the style of image 3 near those places, each beside the road at junctions and bends, never on the road, exactly {N} of them.
+> FORBIDDEN: blood, corpses, wounded people, gore (13+); no red banners (the kingdom is BLUE and GOLD); no text, logos, extra roads, extra buildings; No people, animals or creatures anywhere near the road or plates, and nothing that could be mistaken for a game unit; tell the story with objects, traces, light, smoke, banners and silhouettes far in the background only. {G9C} do not paint the gray plate ellipses literally, paint {N} stone-ringed tower plates in the style of image 3 near those places, each beside the road at junctions and bends, never on the road, exactly {N} of them.
 >
-> {('CASTLE TINT: the game draws the castle on top of the painting and will tint it for the weather/time of day of this scene (' + V['kale_hava'] + '); the castle will be tinted by the game, so do not paint it and keep the ground under it calm and neutral.') if V.get('kale_hava') else 'CASTLE TINT: the castle will be tinted by the game only if the scene needs it; do not paint it.'}\n>\n> CANVAS: the picture is a 21:9 field of view painted on a 3:2 canvas. Keep road and plates inside the central area; let the landscape continue to the left and right edges. The two diagonally hatched side strips of the guide (about 10% of the width at each side) mean: the landscape simply continues there (same ground, forest, water, rock as the neighbouring terrain), with NO road, NO plates, NO castle, NO focal scene and no text in them; do not paint the hatching. The road enters exactly at the left edge of the central area; the castle stands inside the central area.
+> {('CASTLE TINT: the game draws the castle on top of the painting and will tint it for the weather/time of day of this scene (' + V['kale_hava'] + '); the castle will be tinted by the game, so do not paint it and keep the ground under it calm and neutral.') if V.get('kale_hava') else 'CASTLE TINT: the castle will be tinted by the game only if the scene needs it; do not paint it.'}\n>\n> CANVAS: the picture is a 21:9 field of view painted on a 3:2 canvas. Keep road and plates inside the central area; let the landscape continue to the left and right edges. The two diagonally hatched side strips of the guide (about 10% of the width at each side) mean: the landscape simply continues there (same ground, forest, water, rock as the neighbouring terrain), with NO plates, NO castle, NO focal scene and no text in them (the road itself simply continues through the strip to the image border, as drawn in the guide); do not paint the hatching. Every road runs all the way to the very edge of the picture; the castle stands inside the central area.
 >
 > Output: one PNG, 3:2 (1536x1024 composition or larger 3:2), full bleed, uncompressed.
 
@@ -425,8 +451,12 @@ def zip_yap(ad, video_zip=False):
     ilk = None
     if tur == 'donus':   # N211: dönüş ZIP'i ilk ziyaret resmi (onaylı, gelen/haritaNN_tam.png) olmadan ÜRETİLMEZ
         for kd in (os.path.join(KOK, 'gelen'), os.path.join(KOK, 'notlar', 'inceleme', 'paket11', 'gelen')):
-            if os.path.exists(os.path.join(kd, f'harita{h:02d}_tam.png')): ilk = os.path.join(kd, f'harita{h:02d}_tam.png'); break
+            for nm in (f'harita{h:02d}_tam_genis_hizali.png', f'harita{h:02d}_tam_genis.png', f'harita{h:02d}_tam.png'):   # N213: 21:9 genisletilmis ilk ziyaret resmi (hizali > ham genis > eski)
+                if os.path.exists(os.path.join(kd, nm)): ilk = os.path.join(kd, nm); break
+            if ilk: break
         if not ilk: print(f'UYARI: {ad} ZIP URETILMEDI: ilk ziyaret resmi gelen/harita{h:02d}_tam.png yok (onayli tam resim gelince tekrar calistir)'); return None
+    assert G9C in en, 'G9c (giris kenara) cumlesi istemde yok: paketi yeniden uret (harita_paket.py <ad>)'
+    oj = json.load(open(os.path.join(kl, 'olcum.json'), encoding='utf-8'))['on_olum']; assert oj.get('j_giris_kenar_tamam'), f'G9c: yol ucu tuval kenarina > 8 px: {oj.get("j_giris_kenar_px")} (paketi yeniden uret)'
     assert G9B in en, 'G9b cumlesi istemde yok: paketi yeniden uret (harita_paket.py <ad>)'
     ad_tr, ad_en = yer_adlari(h, tur)
     ozet = V.get('ozet_tr', ''); yol_c = [c.strip() for c in re.split(r'(?<=[.!?])\s+', ozet) if re.match(r'(Yol|YENİ YOL|Ana yol|İki yol|Yollar)', c.strip())]
@@ -435,6 +465,7 @@ def zip_yap(ad, video_zip=False):
     dosya_adi = f'harita{h:02d}_{tur}.png'
     dosyalar = [('kroki_1536_arazi.png', '1_tasarim_kilavuzu.png'), ('kale_referans.png', '2_kale.png'), ('stil_plaka_yol_s8t.jpg', '3_plaka_ve_yol_stili.jpg'), ('atmosfer_1536.jpg', '4_atmosfer.jpg')]
     if ilk: dosyalar.append((ilk, '5_ilk_ziyaret_resmi.png'))
+    ilk_not = (f'\n   5. dosya = {os.path.basename(ilk)}: ilk ziyaretin 21:9 genişletilmiş onaylı resmi' + (' (HAM genişletme, hizalı sürüm değil; kroki 21:9 tuvalle aynı ölçekte, orta %80 özgün resim)' if 'hizali' not in os.path.basename(ilk) else '') + '; dönüşte arazi, yol ve plaka yerleri AYNI kalır, yalnız an/olay değişir.' if ilk else '')
     sira = '\n'.join(f'   {b.split("_")[0]}) {b}' for _, b in dosyalar)
     oku = f"""HARİTA {h} — {ad_tr.replace('i', 'İ').upper()} ({ad_en})
 
@@ -445,14 +476,15 @@ YOL: {yol_cumle}
 ADIMLAR
 1) Yeni bir sohbet aç.
 2) Bu klasördeki dosyaları numara sırasıyla yükle:
-{sira}
+{sira}{ilk_not}
 3) En alttaki İSTEM metnini yapıştır ve gönder.
-4) Resim oranı 3:2, çıktı 1536x1024 (ya da daha büyük 3:2). Kılavuzdaki taralı yan şeritler 21:9 ekran içindir: orada yalnız manzara devam eder, yol/plaka/kale olmaz.
+4) Resim oranı 3:2, çıktı 1536x1024 (ya da daha büyük 3:2). Kılavuzdaki taralı yan şeritler 21:9 ekran içindir: orada yalnız manzara devam eder; plaka/kale olmaz, yol ise resmin kenarına dek sürer.
 
 KONTROL (resim gelince bak)
 - Kale resme boyanmadı mı? (oyun çizer; kalenin altındaki zemin sakin olmalı)
 - Yol ve plakalar kılavuzdaki orta bantta mı?
 - Yol kaleye sol-alttan, köprünün ayağından mı varıyor?
+- Her yol resmin kenarına değiyor mu? (yol tarlanın ortasında başlamamalı; kılavuzdaki yol kenara dek uzar)
 - Odak sahne var mı, en parlak ve okunur mu?
 
 DOSYA ADI: resmi {dosya_adi} olarak kaydet.
@@ -474,18 +506,18 @@ def sefer_bolumleri(h, tur):
 
 def uret(ad, olc_only=False, zorla=False):
     t0 = time.time(); m = re.match(r's(\d+)_(tam|donus)$', ad); h = int(m.group(1)); tur = m.group(2)
-    S, V, kat = spec_yukle(h, tur); yol = yollar(S, V); kb, avlu = kale_kutu(S)
+    S, V, kat = spec_yukle(h, tur); yol0 = yollar(S, V); yol = uzat(yol0); kb, avlu = kale_kutu(S)
     ozel = bool(V.get('kollar') or V.get('kollar_ek'))   # G8e: dönüşe özel yol -> dönüşe özel yuva (tam yuvası/yolu DOKUNULMAZ)
     spots_dosya = os.path.join(TASARIM, f's{h}_donus_yuva.json' if tur == 'donus' and ozel else f's{h}_yuva.json')
     t1 = time.time()
     if os.path.exists(spots_dosya) and not S.get('yuva_yeniden'): spots = [tuple(s) for s in json.load(open(spots_dosya))]; nc = -1   # tam ve dönüş AYNI yuva: ilk üretim kilitlenir
     else:
         for tohum in range(7, 7 + S.get('yuva_tohum_say', 8)):   # yuva kalitesi (G8c gereksiz/pay) tutmazsa sonraki tohum
-            spots, nc = yerlestir(S, V, kat, yol, kb, tohum); rr = olc(S, V, kat, yol, spots, kb, tur, h)
+            spots, nc = yerlestir(S, V, kat, yol0, kb, tohum); rr = olc(S, V, kat, yol, spots, kb, tur, h, yol0)
             if not any(('yuva' in x or 'G8c' in x) for x in rr['ihlal']): break
             print('yuva tohum', tohum, 'olmadi:', [x for x in rr['ihlal'] if 'yuva' in x or 'G8c' in x])
         json.dump(spots, open(spots_dosya, 'w'))
-    t2 = time.time(); r = olc(S, V, kat, yol, spots, kb, tur, h); t3 = time.time()
+    t2 = time.time(); r = olc(S, V, kat, yol, spots, kb, tur, h, yol0); t3 = time.time()
     r['sure_sn'] = dict(yol_arazi=round(t1 - t0, 2), yuva_yerlestirme=round(t2 - t1, 2), olcum=round(t3 - t2, 2), aday_yuva=nc)
     print(ad, kroki_notu(r)); print('YOL:', json.dumps(r['kollar'], ensure_ascii=False)); print('YAKLASMA:', r['yaklasma']); print('YUVALAR:', spots)
     print('YAPILABILIRLIK:', json.dumps({k: v for k, v in r['yapilabilirlik'].items() if k.startswith(('1_ihlal', '2_', '8'))}, ensure_ascii=False))

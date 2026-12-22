@@ -6,12 +6,12 @@
   "kavis": 142,
   "giris": [
    [
-    6.1,
-    4.6
+    8.3,
+    4.9
    ],
    [
-    6.0,
-    3.7
+    8.2,
+    4.0
    ]
   ],
   "kesisme": 0,
@@ -40,19 +40,19 @@
  "kollar": [
   {
    "kol": "ana",
-   "uzunluk": 2736,
-   "uzun_W": 1.42,
-   "ilk_menzile_birim": 552,
-   "sn_hizli135": 4.1,
-   "sn_yavas58": 9.5
+   "uzunluk": 2924,
+   "uzun_W": 1.52,
+   "ilk_menzile_birim": 740,
+   "sn_hizli135": 5.5,
+   "sn_yavas58": 12.8
   },
   {
    "kol": "alt",
-   "uzunluk": 2226,
-   "uzun_W": 1.16,
-   "ilk_menzile_birim": 546,
-   "sn_hizli135": 4.0,
-   "sn_yavas58": 9.4
+   "uzunluk": 2414,
+   "uzun_W": 1.26,
+   "ilk_menzile_birim": 734,
+   "sn_hizli135": 5.4,
+   "sn_yavas58": 12.7
   }
  ],
  "yaklasma": {
@@ -134,17 +134,17 @@
     "giris": {
      "ana": {
       "ilk_gorunen": [
-       -100,
+       -241,
        130
       ],
-      "gorunen_yol": 2736
+      "gorunen_yol": 2877
      },
      "alt": {
       "ilk_gorunen": [
-       -100,
-       925
+       -241,
+       923
       ],
-      "gorunen_yol": 2226
+      "gorunen_yol": 2367
      }
     },
     "gor_x": [
@@ -157,17 +157,17 @@
     "giris": {
      "ana": {
       "ilk_gorunen": [
-       -100,
+       -288,
        130
       ],
-      "gorunen_yol": 2736
+      "gorunen_yol": 2924
      },
      "alt": {
       "ilk_gorunen": [
-       -100,
-       925
+       -288,
+       923
       ],
-      "gorunen_yol": 2226
+      "gorunen_yol": 2414
      }
     },
     "gor_x": [
@@ -189,7 +189,7 @@
   ],
   "tam_disi_oran": {
    "ana": 0.0,
-   "alt": 0.58
+   "alt": 0.62
   },
   "uygun": true
  },
@@ -218,6 +218,11 @@
   ],
   "c_kale_tint": "kale_hava=gece: istemde castle will be tinted by the game",
   "i_g9b_cumle": "istem.md uretiminde FORBIDDEN bolumunde G9b cumlesi sabit (kontrol: zip_yap/uret sonrasi istem.md icinde aranir)",
+  "j_giris_kenar_px": {
+   "ana": 0.0,
+   "alt": 0.0
+  },
+  "j_giris_kenar_tamam": true,
   "d_video_dongu": "video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()",
   "f_ortak_arazi": "5/5 katman ortak; odak ayni: True",
   "h_yer_adi": {
@@ -233,7 +238,7 @@
  "sure_sn": {
   "yol_arazi": 0.0,
   "yuva_yerlestirme": 0.0,
-  "olcum": 0.29,
+  "olcum": 0.69,
   "aday_yuva": -1
  }
 }

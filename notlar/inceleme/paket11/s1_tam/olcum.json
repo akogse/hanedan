@@ -6,8 +6,8 @@
   "kavis": 146,
   "giris": [
    [
-    5.9,
-    5.0
+    8.0,
+    5.3
    ]
   ],
   "kesisme": 0,
@@ -36,11 +36,11 @@
  "kollar": [
   {
    "kol": "ana",
-   "uzunluk": 3012,
-   "uzun_W": 1.57,
-   "ilk_menzile_birim": 528,
-   "sn_hizli135": 3.9,
-   "sn_yavas58": 9.1
+   "uzunluk": 3200,
+   "uzun_W": 1.67,
+   "ilk_menzile_birim": 716,
+   "sn_hizli135": 5.3,
+   "sn_yavas58": 12.3
   }
  ],
  "yaklasma": {
@@ -97,10 +97,10 @@
     "giris": {
      "ana": {
       "ilk_gorunen": [
-       -100,
-       890
+       -241,
+       886
       ],
-      "gorunen_yol": 3012
+      "gorunen_yol": 3153
      }
     },
     "gor_x": [
@@ -113,10 +113,10 @@
     "giris": {
      "ana": {
       "ilk_gorunen": [
-       -100,
-       890
+       -288,
+       884
       ],
-      "gorunen_yol": 3012
+      "gorunen_yol": 3200
      }
     },
     "gor_x": [
@@ -132,11 +132,48 @@
   "8_ucan_odak_yol_mesafe": 158,
   "8_ihlal": false
  },
+ "merkez_bant": {
+  "bant_x": [
+   0.0,
+   2304.0
+  ],
+  "tasma": [],
+  "giris": "yol x=0 bant kenarindan girer (kuyruk x<0 seritte cizilmez)"
+ },
+ "on_olum": {
+  "a_plaka_marj_px_min": 1.6,
+  "a_marj_tamam": false,
+  "a_40px_yukari_kayma_guvenli": false,
+  "b_kule_kutusu_odak_kesisen_plaka": [
+   10
+  ],
+  "b_kule_kutusu_yol_ortulen_plaka": [
+   4,
+   6,
+   9
+  ],
+  "c_kale_tint": "kale_hava yok (tint yok)",
+  "i_g9b_cumle": "istem.md uretiminde FORBIDDEN bolumunde G9b cumlesi sabit (kontrol: zip_yap/uret sonrasi istem.md icinde aranir)",
+  "j_giris_kenar_px": {
+   "ana": 0.0
+  },
+  "j_giris_kenar_tamam": true,
+  "d_video_dongu": "video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()",
+  "f_ortak_arazi": "4/4 katman ortak; odak ayni: False",
+  "h_yer_adi": {
+   "oyun_donus_stage_N": [
+    "Sınır Karakolu",
+    "Border Outpost"
+   ],
+   "spec_yer_en": "Border Outpost",
+   "tutarli": true
+  }
+ },
  "ihlal": [],
  "sure_sn": {
   "yol_arazi": 0.0,
-  "yuva_yerlestirme": 0.01,
-  "olcum": 0.17,
+  "yuva_yerlestirme": 0.0,
+  "olcum": 0.38,
   "aday_yuva": -1
  }
 }
