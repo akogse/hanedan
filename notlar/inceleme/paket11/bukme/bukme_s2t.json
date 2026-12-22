@@ -1,0 +1,14 @@
+{
+ "video": "vs2t/harita02_tam.mp4",
+ "resim": "vs2t/z/1_baslangic_karesi.png",
+ "esik_px": 0.9,
+ "kenar_esik": 0.06,
+ "hucre_px": 48,
+ "kenarli_hucre": 130,
+ "ihlal_hucre": 1,
+ "ihlal_orani": 0.0077,
+ "akis_p90_maks_kenarli": 1.391,
+ "akis_p90_ort_kenarli": 0.044,
+ "kutular": [],
+ "durum": "GECTI"
+}
