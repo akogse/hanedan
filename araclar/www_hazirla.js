@@ -10,12 +10,15 @@ for (const a of al) {
 }
 // N173-H (boyut): mp4 varken webm yalnız mp4 oynatamayan tarayıcı içindir (oyun ikisini sırayla dener, mp4 önce; iOS ve Android WebView mp4 oynatır).
 // Mağaza paketinde yalnız mp4 kalır (~29 MB). Web sürümü (kök) bu betikten geçmez. HK_TAM_WWW=1 ile ayıklama kapatılır.
-// DENENDİ VE VAZGEÇİLDİ: KTX2 karşılığı olan tek görsellerin webp'sini atmak (69 MB): oyun bazılarını (brf_zemin, efx_*, vurus_*, mermi_* ...) doğrudan webp yoluyla da ister (404 + yeniden deneme döngüsü, ilk savaş açılmadı).
+// webp ayıklama (N173-H): araclar/webp_ayikla.json = KTX2 karşılığı olan ve 32 bölümlük doğrusal oyun koşusunda (araclar/dogrusal.py akışı) YALNIZ KTX2 olarak istenen, webp adresi hiç istenmeyen dosyalar.
+// Toplu atma denendi: oyun bazılarını (brf_zemin, efx_*, vurus_*, mermi_*dongu, rakamlar_altin ...) doğrudan webp ile ister (spritesheet/Image yolu); bu yüzden yalnız koşuda kanıtlanmış liste atılır. Liste kodlama/tablolar değişince yenilenmeli (gerileme: www_webp_ayikla).
 if (!process.env.HK_TAM_WWW) {
   const gez = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? gez(path.join(d, e.name)) : [path.join(d, e.name)]));
   let webm = 0, webmB = 0;
   for (const f of gez(hedef)) if (f.endsWith(".webm") && fs.existsSync(f.slice(0, -5) + ".mp4")) { webmB += fs.statSync(f).size; webm++; fs.rmSync(f); }
-  console.log("ayiklandi: webm " + webm + " (" + (webmB / 1048576).toFixed(1) + " MB)");
+  let wp = 0, wpB = 0;
+  for (const w of JSON.parse(fs.readFileSync(path.join(kok, "araclar", "webp_ayikla.json"), "utf8"))) { const f = path.join(hedef, w); if (fs.existsSync(f)) { wpB += fs.statSync(f).size; wp++; fs.rmSync(f); } }
+  console.log("ayiklandi: webp " + wp + " (" + (wpB / 1048576).toFixed(1) + " MB), webm " + webm + " (" + (webmB / 1048576).toFixed(1) + " MB)");
 }
 // N113: hata raporlama DSN'si ve sürüm etiketi derleme ortamından gelir (kodda ve depoda yok). SENTRY_DSN boşsa raporlama kapalıdır.
 {
