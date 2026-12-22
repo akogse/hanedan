@@ -19724,99 +19724,123 @@
 },
 {
 "aile": "E kamera ucu",
-"durum": "bos",
+"durum": "kapsanan",
 "id": "E|199|uzak|1024x768",
-"kontrol": [],
+"kontrol": [
+"m:kamera"
+],
 "oncelik": 1,
 "satir": "bolum_199",
 "sutun": {
 "oran": "1024x768",
 "uc": "uzak"
-}
+},
+"tur": "olc"
 },
 {
 "aile": "E kamera ucu",
-"durum": "bos",
+"durum": "kapsanan",
 "id": "E|199|uzak|667x375",
-"kontrol": [],
+"kontrol": [
+"m:kamera"
+],
 "oncelik": 1,
 "satir": "bolum_199",
 "sutun": {
 "oran": "667x375",
 "uc": "uzak"
-}
+},
+"tur": "olc"
 },
 {
 "aile": "E kamera ucu",
-"durum": "bos",
+"durum": "kapsanan",
 "id": "E|199|uzak|844x390",
-"kontrol": [],
+"kontrol": [
+"m:kamera"
+],
 "oncelik": 1,
 "satir": "bolum_199",
 "sutun": {
 "oran": "844x390",
 "uc": "uzak"
-}
+},
+"tur": "olc"
 },
 {
 "aile": "E kamera ucu",
-"durum": "bos",
+"durum": "kapsanan",
 "id": "E|199|uzak|932x430",
-"kontrol": [],
+"kontrol": [
+"m:kamera"
+],
 "oncelik": 1,
 "satir": "bolum_199",
 "sutun": {
 "oran": "932x430",
 "uc": "uzak"
-}
+},
+"tur": "olc"
 },
 {
 "aile": "E kamera ucu",
-"durum": "bos",
+"durum": "kapsanan",
 "id": "E|199|yakin|1024x768",
-"kontrol": [],
+"kontrol": [
+"m:kamera"
+],
 "oncelik": 1,
 "satir": "bolum_199",
 "sutun": {
 "oran": "1024x768",
 "uc": "yakin"
-}
+},
+"tur": "olc"
 },
 {
 "aile": "E kamera ucu",
-"durum": "bos",
+"durum": "kapsanan",
 "id": "E|199|yakin|667x375",
-"kontrol": [],
+"kontrol": [
+"m:kamera"
+],
 "oncelik": 1,
 "satir": "bolum_199",
 "sutun": {
 "oran": "667x375",
 "uc": "yakin"
-}
+},
+"tur": "olc"
 },
 {
 "aile": "E kamera ucu",
-"durum": "bos",
+"durum": "kapsanan",
 "id": "E|199|yakin|844x390",
-"kontrol": [],
+"kontrol": [
+"m:kamera"
+],
 "oncelik": 1,
 "satir": "bolum_199",
 "sutun": {
 "oran": "844x390",
 "uc": "yakin"
-}
+},
+"tur": "olc"
 },
 {
 "aile": "E kamera ucu",
-"durum": "bos",
+"durum": "kapsanan",
 "id": "E|199|yakin|932x430",
-"kontrol": [],
+"kontrol": [
+"m:kamera"
+],
 "oncelik": 1,
 "satir": "bolum_199",
 "sutun": {
 "oran": "932x430",
 "uc": "yakin"
-}
+},
+"tur": "olc"
 },
 {
 "aile": "E kamera ucu",
@@ -22722,25 +22746,31 @@
 },
 {
 "aile": "F harita",
-"durum": "bos",
+"durum": "kapsanan",
 "id": "F|harita_kizilay_tam|kenar_harita_disi",
-"kontrol": [],
+"kontrol": [
+"m:kamera"
+],
 "oncelik": 1,
 "satir": "harita_kizilay_tam",
 "sutun": {
 "kontrol": "kenar_harita_disi"
-}
+},
+"tur": "olc"
 },
 {
 "aile": "F harita",
-"durum": "bos",
+"durum": "kapsanan",
 "id": "F|harita_kizilay_tam|yuva_duzeni",
-"kontrol": [],
+"kontrol": [
+"m:kamera"
+],
 "oncelik": 1,
 "satir": "harita_kizilay_tam",
 "sutun": {
 "kontrol": "yuva_duzeni"
-}
+},
+"tur": "olc"
 },
 {
 "aile": "F harita",
@@ -43800,9 +43830,9 @@
 }
 ],
 "ozet": {
-"bos": 919,
+"bos": 909,
 "hucre_ham": 3284,
-"kapsanan": 2161,
+"kapsanan": 2171,
 "na": 204,
 "toplam": 3080,
 "zayif": 13

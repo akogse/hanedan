@@ -1,6 +1,6 @@
 # Durum matrisi (ANAYASA §0b-1 / §0b-2) — OTOMATİK ÜRETİLDİ, elle düzenlenmez
 
-**MATRİS: toplam hücre 3080 / boş hücre 919**  (kapsanan 2161, bunun 13 tanesi yalnız göz/cihaz etiketi = zayıf; uygulanamaz 204, ham 3284)
+**MATRİS: toplam hücre 3080 / boş hücre 909**  (kapsanan 2171, bunun 13 tanesi yalnız göz/cihaz etiketi = zayıf; uygulanamaz 204, ham 3284)
 
 Üretici: `python -E araclar/durum_matrisi.py --yaz` (deterministik). Ölçüm kanıtı: `araclar/matris_olc.py` -> `matris_olc.json`. Tavan: `araclar/matris_mandal.json` (boş hücre sayısı artamaz; gerileme `matris_bos_hucre_tavani`).
 
@@ -23,8 +23,8 @@ Kural: hücre ancak GEÇERLİ bir kontrole bağlıysa kapsanır; kontrol adı yo
 ## Aile özeti
 | aile | toplam | kapsanan | boş | uygulanamaz | zayıf (yalnız göz/cihaz) | ölç/imza/araç |
 |---|---|---|---|---|---|---|
-| E kamera ucu | 272 | 264 | 8 | 0 | 0 | 264/0/0 |
-| F harita | 140 | 66 | 74 | 0 | 0 | 66/0/0 |
+| E kamera ucu | 272 | 272 | 0 | 0 | 0 | 272/0/0 |
+| F harita | 140 | 68 | 72 | 0 | 0 | 68/0/0 |
 | D bağlam×eylem | 72 | 51 | 21 | 24 | 0 | 4/38/9 |
 | I yaşam döngüsü | 18 | 16 | 2 | 0 | 1 | 0/12/3 |
 | B ekran×oran | 468 | 278 | 190 | 0 | 0 | 122/156/0 |
@@ -113,8 +113,7 @@ Kural: hücre ancak GEÇERLİ bir kontrole bağlıysa kapsanır; kontrol adı yo
 - [G varlık] kule_fire: ayak_noktasi, kenar_dolgusu, dongu_dikisi
 
 ## Öncelik 1: diğer boş hücreler (aile × satır, değer sayısı; tam liste JSON'da)
-- E kamera ucu: 8 boş hücre, 1 satır
-- F harita: 66 boş hücre, 31 satır
+- F harita: 64 boş hücre, 31 satır
 - I yaşam döngüsü: 1 boş hücre, 1 satır
 - B ekran×oran: 124 boş hücre, 52 satır
 - A ekran×hâl: 254 boş hücre, 54 satır
@@ -129,7 +128,6 @@ Kural: hücre ancak GEÇERLİ bir kontrole bağlıysa kapsanır; kontrol adı yo
 - [A ekran×hâl] savas_bomba_dugmesi: 8
 - [A ekran×hâl] savas_boss_seridi: 8
 - [A ekran×hâl] savas_dal_seridi: 8
-- [E kamera ucu] bolum_199: 8
 - [A ekran×hâl] harita_toast: 6
 - [A ekran×hâl] harita_vaka_tomari: 6
 - [A ekran×hâl] savas_duyuru: 6
@@ -147,6 +145,7 @@ Kural: hücre ancak GEÇERLİ bir kontrole bağlıysa kapsanır; kontrol adı yo
 - [A ekran×hâl] mini_mahzen: 5
 - [A ekran×hâl] mini_okcu: 5
 - [A ekran×hâl] mini_ors: 5
+- [A ekran×hâl] run: 5
 
 ## Zayıf kapsam (yalnız göz/cihaz etiketi; otomatik ölçüm yok)
 C sahne×cihaz: 12, I yaşam döngüsü: 1
