@@ -25,8 +25,8 @@ Okuma:
 | G5 Sayı ve vaat kodla aynı | `metin_mantik`, `metin_kod_tutarli`, `araclar/metin_mantik.py` | T26 | — | kısmi: tablo/sabit iddiaları; yeni metin için iddia eklenir |
 | G6 Kayıpla cezalandırma yok | `g6_yenilgide_ilerleme`, `kd_son_sans` | O7, O12 | — | teselli hazinesi + kahraman deneyimi kodda |
 | G7 Hile ve zaman | `gunluk_odul_saat`, `kayit_onar`, `g7_yerel_kayit_imzasi` | — | sunucu saati: cihaz saati ileri alma denemesi (cihaz) | **bugün ihlal:** yerel kayıtta imza yok (`bekleyen:A5`) |
-| H1 Dünya kitabı | `a1_dunya_kitabi` | O8: karakter sesi/adı tutarlı | — | belge A1'de (`bekleyen:A1`) |
-| H2 Ad politikası | `h2_ad_politikasi`, `ceviri_esit` | O8, T7 | karar: kullanıcı onayı (ANAYASA §15.2) | **bugün ihlal:** TR metinde "Redclaw" (mandal, tavan bugünkü sayı) |
+| H1 Dünya kitabı | `a1_dunya_kitabi` | O8: karakter sesi/adı tutarlı | — | belge var (`notlar/tasarim/dunya_kitabi.md`), bekleyenden çıktı |
+| H2 Ad politikası | `h2_ad_politikasi` (tavan 0), `ad_tutarliligi`, `ceviri_esit` | O8, T7 | seslendirilmiş satırlarda ad: elle (`yeniden_seslendirme.md`: bugün 0 satır) | karşılanıyor: onaylı ad tablosu (dünya kitabı §6) oyun.js + hikaye32.py + vakayiname.js + sunucu dunya.js'te uygulandı |
 | H3 Terim sözlüğü | `a1_terimler` | O8, T7: eş anlamlı kaçak | — | sözlük A1'de (`bekleyen:A1`); eş anlamlı taraması sözlük gelince yazılır |
 | H4 Doğal Türkçe/İngilizce | `cumle_ici_sayi`, `en_tekil`, `sayi_cihaz_yereli`, `sayi_binlik` | O8, T7, T21 | — | doğallık hükmü gözle |
 | H5 Sözlü + yazılı | `ses_kahraman`, `ceviri_esit` | T27, O8: altyazı ≤2 satır, ≤17 karakter/sn | ses/yazı eşleşmesi: kulak | **YAZILAMADI:** okuma hızı için ses süresi ölçümü gerekir; A4 ses geçişinde (ffprobe) yazılır |

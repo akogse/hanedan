@@ -36,6 +36,7 @@ SAVAS = [
     ('savas', 5, '', 1500), ('duraklat', 5, 'h.openPause()', 1500),
     ('yeni_dusman', 5, 'h.newEnemyCard("armoredBandit")', 1200),
     ('zafer', 5, SONUC % "{victory:true,stars:3,hpPct:100,stageId:5,rapor:{puan:999999,yeni:true,zMax:999}}", 9000),
+    ('zafer_basarim', 5, SONUC % "{victory:true,stars:3,hpPct:100,stageId:5,rapor:{puan:999999,yeni:true,zMax:999}}" + "; setTimeout(()=>basarimDuyur(h,'ilk_zafer'),2500)", 6500),  # N171: başarım bildirimi sonuç panelinin üstünü örtmesin
     ('yenilgi', 5, SONUC % "{victory:false,stars:0,hpPct:0,stageId:12,rapor:{puan:0,kalan:12,sonDalga:true,tehdit:'armoredBandit'}}", 8000),
     ('sonsuz', 99, '', 1500),
     ('perde_karti', 5, 'h.perdeKart(2)', 3500), ('emanet_toreni', 9, 'h.emanetToreni("kuzgun_tuyu",()=>{})', 5000),

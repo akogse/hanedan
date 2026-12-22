@@ -36,7 +36,7 @@ function golgeSec(adaylar, adet, haric, tuz) {
 
 // Hikâye hanedanları (notlar/senaryo.md): kurgu hedefler. oran: kusursuz zafer puanına göre.
 const EFSANELER = [
-  { id: "garrik", ad: "Redclaw Hanedanı", arma: "kahraman_garrik_portre", oran: 0.45 },
+  { id: "garrik", ad: "Kızıl Pençe Hanedanı", arma: "kahraman_garrik_portre", oran: 0.45 },
   { id: "iskar", ad: "Iskar'ın Kuzgunları", arma: "kahraman_iskar_portre", oran: 0.65 },
   { id: "varhol", ad: "Varhol Hanedanı", arma: "kahraman_varhol_portre", oran: 0.85 },
   { id: "kemikKral", ad: "Kemik Kral'ın Hanedanı", arma: "kahraman_kemikKral_portre", oran: 1 },
@@ -60,7 +60,7 @@ function efsaneler(donem) {
 const npc = (id, ad) => ({ gercek: false, tur: "npc", etiket: "hikâye", id, ad });
 const MECLIS = {
   ...npc("hanedan_meclisi", "Hanedan Meclisi"),
-  uyeler: [npc("aldric", "Sir Aldric"), npc("velmora", "Velmora"), npc("sarya", "Sarya"), npc("thorgar", "Thorgar")],
+  uyeler: [npc("aldric", "Sör Aldric"), npc("velmora", "Velmora"), npc("sarya", "Sarya"), npc("thorgar", "Thorgar")],
 };
 // Haftalık hikâye görevleri. alan: sayaclar/meclis içindeki ölçü (yalnız sunucuda doğrulanmış savaşlardan).
 const GOREVLER = [

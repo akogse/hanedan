@@ -4481,6 +4481,8 @@ function sutunEtiket(ad, alt, y0, sig) {
   alt.setVisible(!1);
   ad.setOrigin(0.5, 0).setAlign("center").setStroke("#05070d", 7).setScale(1).setText(ad.__bas + "\n" + alt.text);
   if (ad.width > sig) ad.setLetterSpacing(0);
+  // N171: sığmazsa küçültme yok; alt satır ' · ' yerinden bölünür, plaka boyuna büyür
+  if (ad.width > sig && alt.text.includes(" · ")) ad.setText(ad.__bas + "\n" + alt.text.replace(" · ", "\n"));
   ad.setScale(Math.min(1.04, sig / ad.width)); // yuva hafif küçülür: yazı 39'un altına inmesin
   // rol yazıları beyaz boyanıp altın tonlamayla gelir (style.color "#ffffff"): kendi geçişimizde altın olarak verilir
   if (ad.__rol) ((ad.__rol = null), ad.clearTint());
@@ -4642,8 +4644,8 @@ var $t = {
   "map.resume": "Yarım kalan savaş: {stage}, {wave}. dalga",
   "map.resumeBtn": "Kaldığın yerden devam et",
   "map.discard": "Vazgeç",
-  "map.eraLocked": "{n} yıldız gerekiyor",
-  "map.era3Locked": "3. Çağ kilitli: önce 1. ve 2. Çağ'ı bitir.",
+  "map.eraLocked": "2. Çağ için {n} yıldız gerekli.",
+  "map.era3Locked": "3. Çağ kilitli: önce 1. ve 2. Çağ’ı bitir.",
   "map.stageLocked": "Önceki bölümü geç",
   "map.play": "Savaşa başla",
   "map.waves": "{n} dalga",
@@ -4672,8 +4674,8 @@ var $t = {
   "stage.6": "Sisli Bataklık",
   "stage.6.event": "Goblin şamanından mühürlü bir mektup.",
   "stage.7": "Yağmacı Kampı",
-  "stage.7.event": "Redclaw’un karargahı kuşatılıyor.",
-  "stage.8": "Redclaw’un Kalesi",
+  "stage.7.event": "Kızıl Pençe karargâhı kuşatılıyor.",
+  "stage.8": "Kızıl Pençe Kalesi",
   "stage.8.event": "Garrik ile hesaplaşma.",
   "stage.9": "Kül Yağmuru",
   "stage.9.event": "Varhol sınırından ölü askerler yürüyor.",
@@ -4746,7 +4748,7 @@ var $t = {
   "branch.hook": "Kanca",
   "branch.hook.desc": "Hedefi yolda geri çeker ve kısa süre sersemletir. Komutanlar çekilmez.",
   "branch.mint": "Darphane",
-  "branch.mint.desc": "Dalga sürerken her 8 sn'de 42 altın. Ekonomiyi katlar.",
+  "branch.mint.desc": "Dalga sürerken her 8 sn’de 42 altın. Ekonomiyi katlar.",
   "branch.treasureGuard": "Hazine Muhafızı",
   "branch.treasureGuard.desc": "28 altın gelirine ek olarak bir muhafız yakındaki düşmanlara ok atar.",
   "branch.chainLightning": "Zincir Yıldırım",
@@ -4764,7 +4766,7 @@ var $t = {
   "branch.warRune": "Savaş Rünü",
   "branch.warRune.desc": "Menzildeki atış kulelerinin hasarı +%45.",
   "branch.quakeRune": "Sarsıntı Rünü",
-  "branch.quakeRune.desc": "Atış kulelerine +%30 hasar; her 4 sn'de yeri sarsar: hasar ve yavaşlatma.",
+  "branch.quakeRune.desc": "Atış kulelerine +%30 hasar; her 4 sn’de yeri sarsar: hasar ve yavaşlatma.",
   "enemy.goblin": "Goblin Piyade",
   "enemy.goblin.desc": "Temel düşman, kalabalık gelir. Alan hasarı (Ejder Ocağı) sürüleri temizler.",
   "enemy.wolf": "Kurt",
@@ -4781,13 +4783,13 @@ var $t = {
   "elite.fast": "Hızlı",
   "elite.regen": "Yenilenen",
   "elite.explode": "Patlayan",
-  "hero.aldric": "Sir Aldric Ironshield",
+  "hero.aldric": "Sör Aldric Demirkalkan",
   "hero.aldric.title": "Demir Şövalye",
   "hero.aldric.passive": "Kışla ustası: askerlerin canı %35 fazla, kale 2 can fazla. Sürülere ve hızlı düşmanlara karşı.",
   "hero.aldric.passiveK": "Kışla ustası · sürülere karşı",
   "hero.aldric.passiveS": "Kışla ustası: asker canı +%35, kale +2 can.",
   "hero.aldric.passiveS.tam": "Kışla ustası: asker canı +%35, kale +2 can. Sürülere ve hızlılara karşı.",
-  "hero.sarya": "Sarya Ravenseye",
+  "hero.sarya": "Sarya Kuzgungöz",
   "hero.sarya.title": "Kuzgun Okçu",
   "hero.sarya.passive": "Okçu ustası: Gözcü Kulesi ve Kartal Yuvasının menzili %15, kritik şansı %8 fazla. Uçanlara karşı.",
   "hero.sarya.passiveK": "Okçu ustası · uçanlara karşı",
@@ -4799,7 +4801,7 @@ var $t = {
   "hero.velmora.passiveK": "Büyü ustası · zırhlılara karşı",
   "hero.velmora.passiveS": "Büyü ustası: büyü kuleleri %15 güçlü.",
   "hero.velmora.passiveS.tam": "Büyü ustası: Ejder Ocağı, Ayaz, Fırtına ve Simyacı %15 güçlü. Zırhlılara karşı.",
-  "hero.thorgar": "Thorgar Anvilfist",
+  "hero.thorgar": "Thorgar Örsyumruk",
   "hero.thorgar.title": "Dağ Demircisi",
   "gan.kalite.bronz": "Bronz",
   "gan.kalite.gumus": "Gümüş",
@@ -4885,7 +4887,7 @@ var $t = {
   "kat.kilit": "{n}. bölümde katılır",
   "kat.ust": "Saflarına katıldı",
   "kat.dugme": "Hoş geldin",
-  "kat.aldric": "Kuzey kapısında bir yemin yankılandı. Sir Aldric kılıcını ayaklarının dibine bıraktı: “Taç ayakta durdukça kalkanım da yere düşmez.”",
+  "kat.aldric": "Kuzey kapısında bir yemin yankılandı. Sör Aldric kılıcını ayaklarının dibine bıraktı: “Taç ayakta durdukça kalkanım da yere düşmez.”",
   "kat.sarya": "Orman kıyısından bir kuzgun süzüldü, ardından okçusu geldi. Sarya kirişi kulağına çekti: “Gölgede saklananı ben görürüm. Gerisini sen yönet.”",
   "kat.velmora": "Bir gece eski rün taşları kendiliğinden parladı. Velmora sisin içinden yürüyüp geldi: “Bu kuşatmanın sonunu yıldızlarda okudum. Yazılanı değiştirmeye geldim.”",
   "kat.thorgar": "Dağdan inen örs sesleri kale kapısında kesildi. Thorgar çekicini omzuna aldı: “Duvarlarını ben dövmedim, ama düşmanını ben döverim.”",
@@ -4958,11 +4960,11 @@ var $t = {
   "combo.melt": "Erime",
   "combo.overload": "Aşırı Yük",
   "tut.skip": "Öğreticiyi atla",
-  "tut.1": "Parlayan taş halka bir inşa yeri. Dokun: oraya ilk kulemizi dikelim.",
-  "tut.2": "Gözcü Kulesi menzilindeki düşmana ok yağdırır. Halkadan onu seç ve onayla.",
-  "tut.3": "Kışla asker yetiştirir: askerler düşmanı durdurur, kuleler vurur. İşaretli yere bir Kışla kur.",
-  "tut.4": "Askerler bayrağın olduğu yerde nöbet tutar. Kışlaya dokun, bayrağı yolda istediğin yere koy.",
-  "tut.5": "Boru, düşman dalgasını çağırır. Hazırsan boruya dokun.",
+  "tut.1": "Parlayan halka bir inşa yeri. Dokun, ilk kulemizi dikelim.",
+  "tut.2": "Gözcü Kulesi menzildeki düşmana ok yağdırır. Seç ve onayla.",
+  "tut.3": "Kışla asker yetiştirir; askerler düşmanı durdurur. İşaretli yere Kışla kur.",
+  "tut.4": "Askerler bayrakta nöbet tutar. Kışlaya dokun, bayrağı yolda bir yere koy.",
+  "tut.5": "Boru düşman dalgasını çağırır. Hazırsan dokun.",
   "tut.hero": "Ben {name}. Beni portremden tut ve düşmanın geçeceği yere sürükle.",
   "speed.vfast": "Çok hızlı",
   "speed.fast": "Hızlı",
@@ -4973,7 +4975,7 @@ var $t = {
   "reach.long": "Uzun",
   "reach.vlong": "Çok uzun",
   "strip.armor": "Zırh",
-  "tut.6": "Yükseltilen kule daha sert vurur. Altın birikince kuleye dokun ve yükselt.",
+  "tut.6": "Yükseltilen kule daha sert vurur. Altın yetince kuleye dokun, yükselt.",
   "tut.burn": "Ejder Ocağı yakar: yanan düşman zamanla erir.",
   "tut.combo":
     "Elementler birbirini tetikler. Yanan bir düşmana buz isabet ederse yükselen buhar bulutu içindeki herkesi yavaşlatır. Ejder Ocağı ile Ayaz Kulesi’ni yan yana kur.",
@@ -4994,20 +4996,18 @@ var $t = {
   "sandik.adK": "Haberci",
   "map.endlessK": "Sonsuz",
   // HIKAYE-TR-BAS (araclar/hikaye32.py)
-  "hy.1.pre.0": "{hitap}, sınır karakolundan duman yükseliyor. Goblinler ormandan taştı. Konsey toplandı; emrinizi bekliyoruz.",
-  "hy.1.pre.1": "Kuzgunlarım saydı: otuz meşale, belki fazlası. Goblin bu kadar düzenli yürümez. Biri onları sürüyor.",
-  "hy.1.pre.2": "Taşı ben dizerim, ateşi sen yakarsın. Kuleleri yolun kıvrımlarına kur; düşman orada oyalanır.",
-  "hy.1.pre.3": "Rünler huzursuz. Bu sıradan bir baskın değil... ama önce karakolu kurtaralım.",
+  "hy.1.pre.0": "{hitap}, karakoldan duman yükseliyor. Goblinler ormandan taştı; emrinizi bekliyoruz.",
+  "hy.1.pre.1": "Otuz meşale saydım. Goblin bu kadar düzenli yürümez: biri onları sürüyor.",
   "hy.1.post.0": "Ölen goblinlerin boynunda kuzgun tüyleri vardı. O kuzgunlar benim kuzgunlarım değil.",
   "hy.1.post.1": "Bu bir öncü birlikti, {hitap}. Asıl ordu daha gelmedi.",
   "hy.2.pre.0": "Değirmeni yaktılar! Kurtlar köyün içinde, çocuklar hâlâ ambarda!",
   "hy.2.pre.1": "Benim köyüm de böyle yandı. O gece kimse gelmedi. Bu sefer biz geldik.",
-  "hy.2.pre.2": "Kurt hızlıdır ama ateşten korkar. Ejder Ocağı'mı yolun ağzına kur; yanan sürü dağılır.",
+  "hy.2.pre.2": "Kurt hızlıdır ama ateşten korkar. Ejder Ocağı’mı yolun ağzına kur; yanan sürü dağılır.",
   "hy.2.post.0": "Hepimiz kaleye vardık. Sağ olun, {hitap}.",
   "hy.2.post.1": "Kurtlar köye kendiliğinden inmez. Biri onları buraya sürdü, tıpkı goblinleri sürdüğü gibi.",
   "hy.3.pre.0": "İki duman birden yükseliyor: karakoldan ve değirmenden. Aynı saatte, aynı anda.",
   "hy.3.pre.1": "İkisine birden yetişemeyiz. {yer} bizim. Öbürü şafağa kadar dayanmak zorunda.",
-  "hy.3.pre.2": "Ayaz Kulesi'ni Ejder Ocağı'nın yanına kur. Yanan düşmana buz değerse buhar yükselir, yakındakileri de yavaşlatır.",
+  "hy.3.pre.2": "Ayaz Kulesi’ni Ejder Ocağı’nın yanına kur. Yanan düşmana buz değerse buhar yükselir, yakındakileri de yavaşlatır.",
   "hy.3.post.0": "{yer} ayakta. Ama öbür yerden artık duman yükselmiyor.",
   "hy.3.post.1": "Kuzgunum döndü. Öbür yer düştü; bir goblin şefi kendini oranın efendisi ilan etmiş.",
   "hy.4.pre.0": "Savunamadığımız yer düştü, {hitap}. {yer} artık goblin şefinin elinde.",
@@ -5018,7 +5018,7 @@ var $t = {
   "hy.4.post.2": "{yer} yeniden bizim. Sınırı tuttuk; şimdi kuzeye, geçide.",
   "hy.5.pre.0": "Akınlar hep aynı saatte, aynı yoldan geliyor. Başıboş çeteler böyle saat tutmaz.",
   "hy.5.pre.1": "Geçidi tutarsak kuzeyin yarısını korumuş oluruz. Kimin oynadığını sonra buluruz.",
-  "hy.5.pre.2": "Kalkanlı haydutlar okları göğüsler. Kuşatma Balistası'nı kur; mızrağı kalkanı da sahibini de deler.",
+  "hy.5.pre.2": "Kalkanlı haydutlar okları göğüsler. Kuşatma Balistası’nı kur; mızrağı kalkanı da sahibini de deler.",
   "hy.5.post.0": "Ölen bir haydut son nefesinde fısıldadı: 'Tacı düşürün.' Hangi tacı?",
   "hy.5.post.1": "Silahları da iyi dövülmüş. Bu çeliği haydut değil, bir lordun demircisi döver.",
   "hy.6.pre.0": "Taş Köprü nehrin tek geçidi. Burası düşerse kuzey yolu düşmana açılır.",
@@ -5028,7 +5028,7 @@ var $t = {
   "hy.6.post.1": "Pençe... Hayır. O arma yıllar önce kırıldı. Sahibi de onunla birlikte sürgüne gitti.",
   "hy.7.pre.0": "Geçit de köprü de aynı gece kuşatıldı. Biri bize bir ders veriyor: her şeyi tutamazsın.",
   "hy.7.pre.1": "O zaman tuttuğumuzu sonuna kadar tutarız. {yer} bizim.",
-  "hy.7.pre.2": "Eski Fırtına Kulesi'nin rünlerini çözdüm. Şimşeği bir düşmandan ötekine sıçrar; onu kalabalığa kur.",
+  "hy.7.pre.2": "Eski Fırtına Kulesi’nin rünlerini çözdüm. Şimşeği bir düşmandan ötekine sıçrar; onu kalabalığa kur.",
   "hy.7.post.0": "Öbür yer düştü. Goblin şefi geri dönmüş, {hitap}. Yanında kuzgunlardan da büyük bir kurt var.",
   "hy.7.post.1": "Şef demek. Geçen sefer yarım kalmıştı.",
   "hy.8.pre.0": "Şef intikam için döndü ve {yer} üzerinde bayrak dikti. Bu sefer kaçmayacak.",
@@ -5038,29 +5038,29 @@ var $t = {
   "hy.8.post.1": "Kurdun boynunda bir rün vardı. Kuzgunlar, goblinler, kurtlar... hepsi aynı ipe bağlı.",
   "hy.8.post.2": "İpin ucunu bulacağız. Tepedeki fırtınadan başlayarak.",
   "hy.9.pre.0": "Gökyüzü kararıyor. Kuzgunlar geliyor, sürüyle. Askerler uçanlara yetişemez.",
-  "hy.9.pre.1": "Dağın kartallarını çağırdım. Kartal Yuvası'nı kur; gökten gelen her şeyi pençeleriyle indirirler.",
+  "hy.9.pre.1": "Dağın kartallarını çağırdım. Kartal Yuvası’nı kur; gökten gelen her şeyi pençeleriyle indirirler.",
   "hy.9.pre.2": "Tepe düşerse bütün vadi kör kalır. Gözlerimizi kaybetmeyelim.",
   "hy.9.post.0": "Bu kuzgunların gözlerinde rün var. Birileri onların gözünden bakıyor. Bu büyüyü... tanıyorum.",
   "hy.9.post.1": "Tanıyor musun? Kimden?",
   "hy.9.post.2": "Sonra. İzleri bataklığa gidiyor. Önce oraya.",
   "hy.10.pre.0": "Sis o kadar koyu ki kendi okumu göremiyorum. Şamanlar yaralılarını büyüyle ayağa kaldırıyor; önce onları indir.",
-  "hy.10.pre.1": "Simyacı Kulesi'ni kurdum. İksiri zırhı yumuşatır; zehirli düşmana ateş değerse patlar.",
+  "hy.10.pre.1": "Simyacı Kulesi’ni kurdum. İksiri zırhı yumuşatır; zehirli düşmana ateş değerse patlar.",
   "hy.10.post.0": "Şamanın çantasında mühürlü bir mektup vardı. Bu sefer mühür kazınmamış: kırmızı bir pençe.",
-  "hy.10.post.1": "Redclaw. Garrik Redclaw. Kuzeyin eski lordu... ve bir zamanlar canımı kurtaran adam.",
+  "hy.10.post.1": "Kızıl Pençe. Garrik Kızıl Pençe. Kuzeyin eski lordu... ve bir zamanlar canımı kurtaran adam.",
   "hy.10.post.2": "Mektupta tek satır var: 'Kapıyı aç. Gerisini taç halleder.'",
   "hy.11.pre.0": "Tepe de bataklık da yanıyor. Haydutlar artık kurtlarla birlikte yürüyor.",
   "hy.11.pre.1": "Garrik bizi ikiye bölmek istiyor. Ona yarısını vereceğiz, yarısını asla. {yer} bizim.",
   "hy.11.pre.2": "Kulelerini karıştır, {hitap}. Tek bir kuleye güvenen her kale bir gün düşer.",
   "hy.11.post.0": "Öbür yeri bir haydut yüzbaşısı aldı. Bayrağında kırmızı bir pençe var.",
   "hy.11.post.1": "Ulu Kurt da onunla. Zincirini yüzbaşı tutuyor.",
-  "hy.12.pre.0": "Garrik'in yüzbaşısı {yer} üzerinde bayrak dikti ve Ulu Kurt'u zincirinden saldı.",
+  "hy.12.pre.0": "Garrik’in yüzbaşısı {yer} üzerinde bayrak dikti ve Ulu Kurt’u zincirinden saldı.",
   "hy.12.pre.1": "Kurt geçen savaşı unutmadı. Ona en çok ne işlediyse, derisi şimdi ona karşı sert.",
-  "hy.12.pre.2": "Kurt düşünce yüzbaşı geri çekilecek. Bırak gitsin; bizi Garrik'e o götürecek.",
-  "hy.12.post.0": "Ulu Kurt düştü. Dişini aldım; Şan Salonu'nda bizimle kalacak.",
-  "hy.12.post.1": "Yüzbaşı Yağmacı Kampı'na kaçtı. Garrik oradaysa hesap orada başlar.",
+  "hy.12.pre.2": "Kurt düşünce yüzbaşı geri çekilecek. Bırak gitsin; bizi Garrik’e o götürecek.",
+  "hy.12.post.0": "Ulu Kurt düştü. Dişini aldım; Şan Salonu’nda bizimle kalacak.",
+  "hy.12.post.1": "Yüzbaşı Yağmacı Kampı’na kaçtı. Garrik oradaysa hesap orada başlar.",
   "hy.13.pre.0": "Aldric! Hâlâ o tacın gölgesinde mi yaşıyorsun? Bir gün seni de sürgüne yollayacaklar.",
   "hy.13.pre.1": "Seni sürgüne yollayan taç değildi, Garrik. Kendi ihanetindi.",
-  "hy.13.pre.2": "Eski Rün Taşları'nı uyandırdım. Yanına kurduğun kuleler daha sert vurur.",
+  "hy.13.pre.2": "Eski Rün Taşları’nı uyandırdım. Yanına kurduğun kuleler daha sert vurur.",
   "hy.13.pre.3": "Kampın çukurlarından balçık taşıyor. Kestiğinde ikiye bölünür; ateşle bitir.",
   "hy.13.post.0": "Kamp düştü ama Garrik yok. Adamları kalesine çekildi.",
   "hy.13.post.1": "O zaman kalesine gideceğiz.",
@@ -5070,17 +5070,17 @@ var $t = {
   "hy.14.post.0": "Kale bizim ama Garrik yok.",
   "hy.14.post.1": "Kuzgunlarım kampı izliyor. Yüzbaşıyla birlikte geri dönecekler; bu gece, iki yoldan.",
   "hy.15.pre.0": "Kampı tuttuk sanıyorduk. Gece iki yoldan birden sardılar.",
-  "hy.15.pre.1": "Garrik'in son hamlesi. Burayı tutarsak kalesine giden yol temizlenir.",
+  "hy.15.pre.1": "Garrik’in son hamlesi. Burayı tutarsak kalesine giden yol temizlenir.",
   "hy.15.pre.2": "Karanlıkta menzil kısalır. Ejder Ocakları etrafı aydınlatır; okçuları onların yanına diz.",
-  "hy.15.post.0": "Kaçtılar; kaleye. Bu gece Redclaw'un kalesinin üstünde fırtına var.",
+  "hy.15.post.0": "Kaçtılar; kaleye. Bu gece Kızıl Pençe Kalesi’nin üstünde fırtına var.",
   "hy.16.pre.0": "Aldric! Kalemi bana geri vermeye mi geldin?",
   "hy.16.pre.1": "Teslim ol, Garrik. Bir zamanlar canımı kurtardın; seninkini kurtarmama izin ver.",
   "hy.16.pre.2": "Can mı? Kuzeyden gelenin yanında can diye bir şey kalmayacak.",
   "hy.16.pre.3": "Fırtınada ateş zayıflar, şimşek güçlenir. Bu gece Fırtına Kuleleri senin en iyi askerin.",
   "hy.16.post.0": "Bu iş bitmedi, Aldric. Kapıyı ben açtım... ama içeri giren ben olmayacağım.",
-  "hy.16.post.1": "Kaçtı. Kuzeye, sınırın ötesine. Varhol'a.",
+  "hy.16.post.1": "Kaçtı. Kuzeye, sınırın ötesine. Varhol’a.",
   "hy.16.post.2": "Ve gökten kül yağmaya başladı. Bu kül hiçbir yangından değil.",
-  "hy.17.pre.0": "Kül yağıyor ama ortada yangın yok. Bu kül sınırın ötesinden, Varhol'dan geliyor.",
+  "hy.17.pre.0": "Kül yağıyor ama ortada yangın yok. Bu kül sınırın ötesinden, Varhol’dan geliyor.",
   "hy.17.pre.1": "Kemiğe ateş iyi gelir. Yanarak düşen iskelet bir daha kalkmaz; ocakları yolun başına diz.",
   "hy.17.pre.2": "Bazıları tanıdık: ölen kurtlar, ölen haydutlar. Ölüleri zehir tutmaz, {hitap}.",
   "hy.17.pre.3": "Bu toprağa bir kez gömüldüler. Bir kez daha gömülecekler.",
@@ -5090,7 +5090,7 @@ var $t = {
   "hy.18.pre.1": "Taş Bekçiler savaşın ortasında uyanır. Gökyüzünü boş bırakma.",
   "hy.18.pre.2": "Bir de ateş iblisleri var. Ateşten doğmuşlar; Ejder Ocağı onlara işlemez. Buzla, demirle karşıla.",
   "hy.18.post.0": "Kaidelerin hepsinde aynı mühür var: mor bir kafatası.",
-  "hy.18.post.1": "Iskar'ın mührü. Benim öğrencimdi. Ölüleri dinlemeyi ona ben öğrettim... sürgüne de ben gönderttim.",
+  "hy.18.post.1": "Iskar’ın mührü. Benim öğrencimdi. Ölüleri dinlemeyi ona ben öğrettim... sürgüne de ben gönderttim.",
   "hy.18.post.2": "Bunu bize daha önce söylemeliydin, Velmora.",
   "hy.19.pre.0": "Iskar iki yere birden ölü yolladı. Bu onun eski oyunu: hocasını ikiye bölmek.",
   "hy.19.pre.1": "Bu sefer bölünen biz olmayacağız. {yer} bizim.",
@@ -5099,16 +5099,16 @@ var $t = {
   "hy.20.pre.0": "Yine karşılaştık, Aldric. Bu sefer arkamda ölüler var ve hiçbiri yorulmuyor.",
   "hy.20.pre.1": "Ölülerin arasında ne arıyorsun, Garrik? Sen yaşayanların lordu değil miydin?",
   "hy.20.pre.2": "Geçen sefer onu en çok neyle yaraladıysan ona karşı hazırlıklı geldi. Kulelerini karıştır.",
-  "hy.20.post.0": "Ben... sadece kapıyı açtım, Aldric. Asıl gelen Varhol'dan. Tacına iyi bak...",
+  "hy.20.post.0": "Ben... sadece kapıyı açtım, Aldric. Asıl gelen Varhol’dan. Tacına iyi bak...",
   "hy.20.post.1": "Ne dokunaklı. Hocama selamımı söyleyin; ders yakında başlıyor.",
   "hy.20.post.2": "Iskar. Kaçması bir davet, {hitap}. Bizi mezarlığa çağırıyor.",
   "hy.21.pre.0": "Hocam. Yıllar sonra yine aynı derslikteyiz. Bu sefer dersi ben veriyorum.",
   "hy.21.pre.1": "Bu mezarlıkta her ölü bir asker. Kalabalık yürürler; şimşeği aralarına sal.",
-  "hy.21.pre.2": "Gargoyle'lar mezar taşlarının üstünde bekliyor. Gökyüzünü yine boş bırakma.",
-  "hy.21.post.0": "Hâlâ anlamadınız mı? Kemik Kral'ın mezarının mührü bir taş değil. Sizin tacınız, {hitap}.",
-  "hy.21.post.1": "Taç düşerse mühür kırılır. Kuzey Kalesi'nden başlayacağım.",
+  "hy.21.pre.2": "Gargoyle’lar mezar taşlarının üstünde bekliyor. Gökyüzünü yine boş bırakma.",
+  "hy.21.post.0": "Hâlâ anlamadınız mı? Kemik Kral’ın mezarının mührü bir taş değil. Sizin tacınız, {hitap}.",
+  "hy.21.post.1": "Taç düşerse mühür kırılır. Kuzey Kalesi’nden başlayacağım.",
   "hy.21.post.2": "Kuzey Kalesi... Benim evim.",
-  "hy.22.pre.0": "Kaleniz düştü bile. Kapıdan kim çıkarsa onu da Kemik Kral'a götüreceğim.",
+  "hy.22.pre.0": "Kaleniz düştü bile. Kapıdan kim çıkarsa onu da Kemik Kral’a götüreceğim.",
   "hy.22.pre.1": "Kale düşüyor! Kadınlar, çocuklar hâlâ içeride!",
   "hy.22.pre.2": "Bu duvarları dedem dikti. Kaleyi kurtaramayız ama halkı kurtarabiliriz. Son kişi çıkana kadar yolu tutun!",
   "hy.22.pre.3": "Varhol şövalyeleri ağır yürür ama kolay düşmez. Önce yavaşlat, sonra hepsini birden vur.",
@@ -5123,12 +5123,12 @@ var $t = {
   "hy.24.pre.2": "Geçen sefer bana neyle vurduğunu hatırlıyorum, hocam. Aynı dersi iki kez almam.",
   "hy.24.post.0": "Sen bana ölüleri dinlemeyi öğrettin... Ben yalnızca... cevap verdim.",
   "hy.24.post.1": "Ben de seni dinlemedim. Bunun bedelini ikimiz ödedik, Iskar.",
-  "hy.24.post.2": "Asası elimizde. Ama Kemik Kral'ın uykusu artık bir asaya bağlı değil.",
+  "hy.24.post.2": "Asası elimizde. Ama Kemik Kral’ın uykusu artık bir asaya bağlı değil.",
   "hy.25.pre.0": "Ocağımı vadiye kurdum. Kalkanlar bitene kadar burayı tutun. Örsüme dokun: her darbem yakındaki kuleleri güçlendirir.",
   "hy.25.pre.1": "Hayaletlere kılıç işlemez, {hitap}. Ateş, buz, şimşek; elinde büyü ne varsa kullan.",
   "hy.25.pre.2": "Ölü büyücüleri önce indir. Her biri yürürken yanına yeni iskeletler kaldırıyor.",
   "hy.25.post.0": "Kalkanlar hazır. Ama söylemem gereken bir şey var: tacınızın demirini tanıyorum. Onu benim atalarım dövdü.",
-  "hy.25.post.1": "Kemik Kral'ı yenen ilk hükümdar, mezarın mühür taşını eritip taca döktürdü. Taç taşındıkça mühür tutar.",
+  "hy.25.post.1": "Kemik Kral’ı yenen ilk hükümdar, mezarın mühür taşını eritip taca döktürdü. Taç taşındıkça mühür tutar.",
   "hy.25.post.2": "O hâlde mühre güç vermenin bir yolu var. Kuzeyde dört elementin uyuduğu bir mabet.",
   "hy.26.pre.0": "Dört tapınak, dört güç ama yalnızca birini uyandırabilirim. Bir tapınağa dokun: o elementin kuleleri bu savaş boyunca daha sert vurur.",
   "hy.26.pre.1": "Buz trolüne buz işlemez, yarası da kendiliğinden kapanır. Ateşle, durmadan yak.",
@@ -5141,16 +5141,16 @@ var $t = {
   "hy.27.post.0": "Öbür yer düştü. Ve tepesinde bir taç gördüm, {hitap}. Kemikten.",
   "hy.28.pre.0": "Taç taşıyan. Yüz yıldır kapımı çalmanı bekliyordum.",
   "hy.28.pre.1": "Buz Reisi yaklaştığında ateşten başka her kule donar. Ejder Ocaklarını onun yoluna diz.",
-  "hy.28.pre.2": "Kemik Kral'ın kendisi... Dayanın! Gücünün ancak yarısıyla gelmiş olmalı.",
+  "hy.28.pre.2": "Kemik Kral’ın kendisi... Dayanın! Gücünün ancak yarısıyla gelmiş olmalı.",
   "hy.28.post.0": "Yeter. Gerisini tahtımda konuşuruz, taç taşıyan.",
-  "hy.28.post.1": "Çekildi, yenilmedi. Kemik Taht'a dönüyor; orada gücü tam olacak.",
+  "hy.28.post.1": "Çekildi, yenilmedi. Kemik Taht’a dönüyor; orada gücü tam olacak.",
   "hy.28.post.2": "O hâlde önce Kuzey Kalesi. Dedemin duvarlarını geri almadan tahta yürümeyeceğim.",
   "hy.29.pre.0": "Burçlarda ölü sancakları dalgalanıyor. Bugün inecekler.",
   "hy.29.pre.1": "Koçbaşları geliyor! Askerler onları durduramaz, kapıya kadar yürürler. Kulelerle yere serin.",
   "hy.29.pre.2": "Yeni kalkanlar askerlerin sırtında. Bu sefer geri adım yok.",
   "hy.29.post.0": "Sancağımız yeniden burçlarda. Dedemin duvarları ayakta.",
-  "hy.29.post.1": "Kemik Kral'ın ordusu tahtına çekiliyor. Bu kez peşlerinden gideceğiz.",
-  "hy.30.pre.0": "Kemik Taht'ın kapısındayız. Kral henüz tahtında değil; kapıyı kemik devler tutuyor.",
+  "hy.29.post.1": "Kemik Kral’ın ordusu tahtına çekiliyor. Bu kez peşlerinden gideceğiz.",
+  "hy.30.pre.0": "Kemik Taht’ın kapısındayız. Kral henüz tahtında değil; kapıyı kemik devler tutuyor.",
   "hy.30.pre.1": "Kemik devler yıkılınca içlerinden iskeletler dökülüyor. Kuleleri arka arkaya kur.",
   "hy.30.pre.2": "{k} için, halkımız için! Kapıyı açın!",
   "hy.30.post.0": "Kapı düştü. Ama arkamızdan haber var: Kuzey Kalesi yeniden kuşatılmış.",
@@ -5166,8 +5166,8 @@ var $t = {
   "hy.32.post.1": "Ama tahtın arkasında bir kapı var. Aşağı, kuzeye, buzun altına iniyor.",
   "hy.32.post.2": "O hâlde hikâye bitmedi. Yalnızca bir çağ kapandı.",
   "olay.9": "Kara kuzgunlar tepeyi sarıyor; Velmora dağın kartallarını çağırıyor.",
-  "olay.14": "Redclaw'un kalesi. Garrik ortada yok.",
-  "olay.30": "Kemik Taht'ın kapısı. Kemik devler yolu tutuyor.",
+  "olay.14": "Kızıl Pençe Kalesi. Garrik ortada yok.",
+  "olay.30": "Kemik Taht’ın kapısı. Kemik devler yolu tutuyor.",
   // HIKAYE-TR-SON
   "takvim.baslik": "Giriş Ödülü",
   "takvim.alt": "Her gün krallığına uğra, ödül büyüsün. Yedinci gün hazine dolu.",
@@ -5394,7 +5394,7 @@ var $t = {
   "uyari.akin": "Büyük akın",
   "uyari.akin.d": "İki yoldan birden saldırıyorlar.",
   "uyari.olu": "Ölüler kalkıyor",
-  "uyari.olu.d": "Kuzeyde düşen eski düşmanların, Varhol'un sancağıyla yürüyor.",
+  "uyari.olu.d": "Kuzeyde düşen eski düşmanların, Varhol’un sancağıyla yürüyor.",
   "enemy.varholKomutani": "Varhol Komutanı",
   "enemy.varholKomutani.desc": "Yanındaki askerlere kalkan verir. Önce onu düşür.",
   "enemy.buzTroluReisi": "Buz Trolü Reisi",
@@ -5405,8 +5405,8 @@ var $t = {
   "kacis.genel": "Bu iş bitmedi!",
   "kacis.goblinChief": "Bu iş bitmedi, {hitap}!",
   "kacis.alphaWolf": "Uluma ormanda yankılanıyor… Kurt kaçtı.",
-  "kacis.banditCaptain": "Yüzbaşı'nın borcu sende kaldı!",
-  "kacis.garrik": "Varhol'da görüşürüz!",
+  "kacis.banditCaptain": "Yüzbaşı’nın borcu sende kaldı!",
+  "kacis.garrik": "Varhol’da görüşürüz!",
   "kacis.iskar": "Kemik Kral beni bekliyor…",
   "kacis.kemikKral": "Tahtımda seni bekleyeceğim.",
   "kin.fire": "Ateş bana işlemez.",
@@ -5430,9 +5430,9 @@ var $t = {
   "etk.baslik": "Etkinlikler",
   "etk.alt": "Her biri günde bir kez. Ödüller seferde işe yarar.",
   "etk.ors": "Demirci Örsü",
-  "etk.ors.d1": "Thorgar'la demir döv",
+  "etk.ors.d1": "Thorgar’la demir döv",
   "etk.ors.d2": "İşaret altındayken vur",
-  "etk.ors.d": "Thorgar'la demir döv: işaret altın bölgedeyken vur.",
+  "etk.ors.d": "Thorgar’la demir döv: işaret altın bölgedeyken vur.",
   "etk.ors.odul": "Demir tozu",
   "etk.ors.ipucu": "İbre kızgın bölgedeyken dokun!",
   "etk.okcu.ipucu": "Hedeflere dokun!",
@@ -5440,9 +5440,9 @@ var $t = {
   "etk.ors.say": "Vuruş {v}/5 · Puan {p}",
   "etk.ors.son": "Örs soğudu. {p} puan.",
   "etk.okcu": "Okçu Talimi",
-  "etk.okcu.d1": "Sarya'yla talim",
+  "etk.okcu.d1": "Sarya’yla talim",
   "etk.okcu.d2": "30 sn: hedeflere dokun",
-  "etk.okcu.d": "Sarya'yla talim: 30 saniyede hedeflere dokun.",
+  "etk.okcu.d": "Sarya’yla talim: 30 saniyede hedeflere dokun.",
   "etk.okcu.odul": "Hazine",
   "etk.okcu.say": "{s} sn · {p} isabet",
   "etk.okcu.son": "Talim bitti. {p} isabet.",
@@ -5486,7 +5486,7 @@ var $t = {
   "yuk.ip.7": "Kahramanını parmağınla gideceği yere sürükle: savaşın en sıcak noktasına koşar.",
   "yuk.ip.8": "Aynı tür ve seviyeden üç rün birleşip bir üst seviyeye çıkar.",
   "yuk.ip.9": "Kuleler öldürdükçe ustalaşır. Altın ve Efsane kademeleri birer rün yuvası açar.",
-  "yuk.ip.10": "Büyük düşmanlar düşerken emanet bırakır. Şan Salonu'nda kuşanırsın.",
+  "yuk.ip.10": "Büyük düşmanlar düşerken emanet bırakır. Şan Salonu’nda kuşanırsın.",
   "yuk.ip.11": "Komutan bölümlerinin ilk zaferi kesin rün verir.",
   "yuk.ip.12": "Kahramanca modda düşmanlar daha güçlüdür ama altın ganimet şansı artar.",
   "yuk.ip.13": "Yanlış yere kurduğun kuleyi satabilirsin: altınının bir kısmı geri döner.",
@@ -5625,21 +5625,21 @@ var $t = {
   "rh.hz.0": "Krallık Hazinesi dolmaya başladı, {hitap}. Hazineyle bizi eğitebilirsiniz: Kahraman salonunda kartımızdaki Eğit düğmesi, kırk altına elli deneyim.",
   "rh.el.0": "Elmaslarını harcama, {hitap}. Kale düşerken elmasla surları bir kez daha ayağa kaldırırım. Her savaşta bir kez.",
   "rh.gec": "Rehberi geç",
-  "rh.ilk.0": "{hitap}, {k} krallığının haritası önünüzde. Her mühür bir savaş alanı; düşman sınırdan başkente doğru onları birer birer yakıyor.",
-  "rh.ilk.1": "İlk ateş Sınır Karakolu'nda yandı. Mühre dokunun: gelen düşmanları görür, yanınıza alacağınız kahramanı seçer ve savaşa çıkarsınız.",
-  "rh.z1.0": "Karakol ayakta! Her zafer yıldız kazandırır: kale ne kadar az yara alırsa o kadar çok. Yıldızlar Taç Puanı olur; hepsi burada sayılır.",
-  "rh.sandik": "Haberci Sandığı açıldı: haberciyi dinlersen içinden elmas çıkar. Her gün yeniden dolar.",
-  "rh.sandikH": "Haberci Sandığı açıldı: dokun, elmasını al. Her gün yeniden dolar.",
-  "rh.vaka": "Zaferini Vakayiname'ye yazdım; dilediğinde oku.",
-  "rh.z1.1": "Her yıldız bir Taç Puanı. Taç Ağacı'nda o puanlarla kulelerine kalıcı güç dökerim. Beğenmezsen puanı geri alır, başka yere harcarsın.",
+  "rh.ilk.0": "{hitap}, {k} haritası önünüzde. Her mühür bir savaş alanı.",
+  "rh.ilk.1": "İlk ateş Sınır Karakolu’nda yandı. Mühre dokunun.",
+  "rh.z1.0": "Karakol ayakta! Yıldızlar Taç Puanı olur: kale ne kadar az yara alırsa o kadar çok.",
+  "rh.sandik": "Haberci Sandığı açıldı: haberciyi dinle, elmas kazan.",
+  "rh.sandikH": "Haberci Sandığı açıldı: dokun, elmasını al.",
+  "rh.vaka": "Zaferini Vakayiname’ye yazdım.",
+  "rh.z1.1": "Her yıldız bir Taç Puanı. Taç Ağacı’nda o puanlarla kulelerine kalıcı güç dökerim. Beğenmezsen puanı geri alır, başka yere harcarsın.",
   "rh.z1.2": "Kuzgunlarım her şafak yeni bir tehdit getirecek. Günlük Meydan Okuma: her gün başka bir bölüm, başka bir kural. Seriyi yedi gün sürdürürsen Sönmeyen Ateş başarımı senin.",
-  "rh.z1.3": "Ama önce köy. Kurtlar değirmene dadandı; sıradaki mühür sizi bekliyor.",
-  "rh.z2.0": "Büyük düşmanlar düşerken ardında emanet bırakır. Şan Salonu'nda onları kuşanır, başarımlarını ve rozetlerini görürsün.",
+  "rh.z1.3": "Sıradaki mühür sizi bekliyor: kurtlar değirmeni sardı.",
+  "rh.z2.0": "Büyük düşmanlar düşerken ardında emanet bırakır. Şan Salonu’nda onları kuşanır, başarımlarını ve rozetlerini görürsün.",
   "rh.z2.1": "Biz dördümüz krallığın konseyiyiz. Savaştıkça deneyim kazanır, güçleniriz. Kahraman salonunda bizi tanıyın; her savaştan önce yanınıza başka birini alabilirsiniz.",
-  "rh.z2.2": "Her zaferi Vakayiname'ye ben yazıyorum. Bir bölümün hikâyesini merak edersen oradan yeniden okuyabilirsin.",
+  "rh.z2.2": "Her zaferi Vakayiname’ye ben yazıyorum. Bir bölümün hikâyesini merak edersen oradan yeniden okuyabilirsin.",
   "rh.z3.0": "Bir bölümde beş yıldız var: üçü seferden, biri Kahramanca, biri Demir zaferinden. Kazandığınız bölümün savaş planında bu iki zorluk açılır.",
   "rh.z8.0": "Garrik kaçtı ama kuzeyde ölüler uyanıyor. Sonsuz Kuşatma artık açık: dalgalar bitmez, her beşinde bir komutan gelir. Ne kadar dayanırsan rekorun o kadar yükselir.",
-  "rh.z8.1": "Şan Salonu'nda ikinci emanet yuvası açıldı. Artık iki emaneti birden kuşanabilirsin.",
+  "rh.z8.1": "Şan Salonu’nda ikinci emanet yuvası açıldı. Artık iki emaneti birden kuşanabilirsin.",
   "daily.title": "Günlük Meydan Okuma",
   "daily.today": "Bugünün kuralı",
   "daily.done": "Bugün kazanıldı",
@@ -5721,11 +5721,11 @@ var $t = {
   "relic.found": "Emanet Bulundu",
   "relic.ok": "Yuvaya tak",
   "relic.later": "Sonra",
-  "relic.full": "Yuvalar dolu; Şan Salonu'ndan değiştirebilirsin.",
+  "relic.full": "Yuvalar dolu; Şan Salonu’ndan değiştirebilirsin.",
   "feat.won": "Başarım Kazanıldı",
   "feat.odulTac": "+1 Taç",
   "feat.odulElmas": "+{n}",
-  "relic.kurt_disi": "Ulu Kurt'un Dişi",
+  "relic.kurt_disi": "Ulu Kurt’un Dişi",
   "relic.kurt_disi.d": "Kışla askerleri %{p} daha hızlı vurur.",
   "relic.haydut_muhru": "Yüzbaşının Mührü",
   "relic.haydut_muhru.d": "Bölüme %{p} daha fazla altınla başlarsın.",
@@ -5733,9 +5733,9 @@ var $t = {
   "relic.kuzgun_tuyu.d": "Uçan düşmanlar %{p} daha fazla hasar alır.",
   "relic.ejder_kalbi": "Ejder Kalbi",
   "relic.ejder_kalbi.d": "Ejder Ocağı %{p} daha fazla hasar verir.",
-  "relic.garrik_baltasi": "Garrik'in Baltası",
+  "relic.garrik_baltasi": "Garrik’in Baltası",
   "relic.garrik_baltasi.d": "Kahramanın %{p} daha fazla hasar verir.",
-  "relic.iskar_asasi": "Iskar'ın Asası",
+  "relic.iskar_asasi": "Iskar’ın Asası",
   "relic.iskar_asasi.d": "Kahraman büyüleri %{p} daha çabuk dolar.",
   "relic.buz_taci": "Buz Tacı",
   "relic.buz_taci.d": "Yavaşlatma etkileri %{p} daha uzun sürer.",
@@ -5753,7 +5753,7 @@ var $t = {
   "feat.boss_avcisi.d": "Altı komutanın hepsini yen.",
   "feat.kombo": "Element Ustası",
   "feat.haftalik": "Sefer Komutanı",
-  "feat.haftalik.d": "Haftalık Sefer'i 5 kez tamamla.",
+  "feat.haftalik.d": "Haftalık Sefer’i 5 kez tamamla.",
   "feat.akinci": "Akıncı",
   "feat.akinci.d": "20 Akın tamamla.",
   "feat.seri": "Sönmeyen Ateş",
@@ -5761,7 +5761,7 @@ var $t = {
   "feat.demir_irade": "Demir İrade",
   "feat.demir_irade.d": "10 bölümde Demir zorluğunu geç.",
   "feat.sonsuz": "Yıkılmayan Sur",
-  "feat.sonsuz.d": "Sonsuz Kuşatma'da 30. dalgaya ulaş.",
+  "feat.sonsuz.d": "Sonsuz Kuşatma’da 30. dalgaya ulaş.",
   "feat.emanet": "Emanetçi",
   "feat.emanet.d": "Bütün emanetleri topla.",
   "feat.efsane_usta": "Efsane Usta",
@@ -5801,34 +5801,34 @@ var $t = {
   "vaka.1.metin": "Sınır karakolunda sabah sisi dağılmadan orman ateş gözleriyle doldu. Goblinler ilk kez bu kadar düzenli yürüyordu. O gün ilk kuleler kuruldu, ilk oklar atıldı. Ölen goblinlerin boynundaki kuzgun tüylerini kimse önemsemedi. Önemsemeliydiler.",
   "vaka.2": "Değirmen Yanarken",
   "vaka.2.metin": "Kurtlar gece geldi. Değirmen alev alev yanarken köylüler kaleye koştu. Sarya o gece kimseye söylemedi ama yıllar önce kendi köyü de böyle yanmıştı ve kimse gelmemişti. Bu sefer gelen vardı. Sabah olduğunda herkes aynı soruyu soruyordu: kurtları köye kim sürdü?",
-  "vaka.3": "Kuzgunların Geçidi",
+  "vaka.3": "Kuzgun Geçidi",
   "vaka.3.metin": "Akınlar aynı saatte, aynı yoldan geliyordu. Geçit tutuldu; balistanın mızrakları kalkanları deldi. Ölen bir haydut son nefesinde iki kelime fısıldadı: 'Tacı düşürün.' O gün kimse anlamadı. Thorgar ise haydutların çeliğine uzun uzun baktı.",
   "vaka.4": "Taş Köprü",
-  "vaka.4.metin": "Taş Köprü'nün iki yakasında terk edilmiş madenler yeniden işledi. Zırhlı haydutlar köprüye yığıldı ama geçemediler. Bir kalkanın arkasında kazınmış bir armanın gölgesi kaldı: bir pençe. Aldric onu tanıdı ve tanımamış gibi yaptı.",
+  "vaka.4.metin": "Taş Köprü’nün iki yakasında terk edilmiş madenler yeniden işledi. Zırhlı haydutlar köprüye yığıldı ama geçemediler. Bir kalkanın arkasında kazınmış bir armanın gölgesi kaldı: bir pençe. Aldric onu tanıdı ve tanımamış gibi yaptı.",
   "vaka.5": "Fırtına Tepesi",
-  "vaka.5.metin": "Fırtına Tepesi'nde gökyüzü kuzgunlarla karardı; dağın kartalları onları tek tek indirdi. Kuzgunların gözlerinde rünler parlıyordu. Velmora o büyüyü tanıdı ve ilk kez bir soruya cevap vermedi.",
+  "vaka.5.metin": "Fırtına Tepesi’nde gökyüzü kuzgunlarla karardı; dağın kartalları onları tek tek indirdi. Kuzgunların gözlerinde rünler parlıyordu. Velmora o büyüyü tanıdı ve ilk kez bir soruya cevap vermedi.",
   "vaka.6": "Sisli Bataklık",
-  "vaka.6.metin": "Sisli bataklıkta şamanlar ölüleri büyüyle ayakta tutuyordu. Simyacının iksirleri sisin içinde zırhları eritti. Şamanın çantasından çıkan mektubun mühründe kırmızı bir pençe vardı ve tek bir satır: 'Kapıyı aç. Gerisini taç halleder.' Aldric mührü tanıdı: Garrik Redclaw, bir zamanlar canını kurtaran adam.",
+  "vaka.6.metin": "Sisli bataklıkta şamanlar ölüleri büyüyle ayakta tutuyordu. Simyacının iksirleri sisin içinde zırhları eritti. Şamanın çantasından çıkan mektubun mühründe kırmızı bir pençe vardı ve tek bir satır: 'Kapıyı aç. Gerisini taç halleder.' Aldric mührü tanıdı: Garrik Kızıl Pençe, bir zamanlar canını kurtaran adam.",
   "vaka.7": "Yağmacı Kampı",
-  "vaka.7.metin": "Garrik'in yağmacı kampı kazık duvarların ardında kaynıyordu. Garrik eski dostuna burçlardan seslendi: 'Bir gün seni de sürgüne yollayacaklar.' Uyanan rün taşları kulelere güç verdi, balçıklar ateşte eridi. Kamp düştü ama Garrik kalesine çekildi.",
-  "vaka.8": "Redclaw'ın Kalesi",
-  "vaka.8.metin": "Redclaw'un kalesinin kapıları kırıldığında içeride Garrik yoktu. Yalnızca masasında yarım kalmış bir mektup ve duvara kazınmış bir pençe. O gece Sarya'nın kuzgunları iki yoldan yaklaşan meşaleleri saydı. Garrik kaçmamıştı; geri dönmek için çekilmişti.",
+  "vaka.7.metin": "Garrik’in yağmacı kampı kazık duvarların ardında kaynıyordu. Garrik eski dostuna burçlardan seslendi: 'Bir gün seni de sürgüne yollayacaklar.' Uyanan rün taşları kulelere güç verdi, balçıklar ateşte eridi. Kamp düştü ama Garrik kalesine çekildi.",
+  "vaka.8": "Kızıl Pençe Kalesi",
+  "vaka.8.metin": "Kızıl Pençe Kalesi’nin kapıları kırıldığında içeride Garrik yoktu. Yalnızca masasında yarım kalmış bir mektup ve duvara kazınmış bir pençe. O gece Sarya’nın kuzgunları iki yoldan yaklaşan meşaleleri saydı. Garrik kaçmamıştı; geri dönmek için çekilmişti.",
   "vaka.9": "Kül Yağmuru",
-  "vaka.9.metin": "Tarlalara kül yağıyordu ama ortada yangın yoktu. Kül Varhol'dan geliyordu ve içinde ölü büyüsü vardı. İskeletler yıkıldıkça yeniden kalktı; yalnızca ateşle düşenler toprakta kaldı. Velmora savaş biter bitmez fısıldadı: 'Bu kadar ustasını ancak ben yetiştirdim.'",
+  "vaka.9.metin": "Tarlalara kül yağıyordu ama ortada yangın yoktu. Kül Varhol’dan geliyordu ve içinde ölü büyüsü vardı. İskeletler yıkıldıkça yeniden kalktı; yalnızca ateşle düşenler toprakta kaldı. Velmora savaş biter bitmez fısıldadı: 'Bu kadar ustasını ancak ben yetiştirdim.'",
   "vaka.10": "Taş Bekçiler",
   "vaka.10.metin": "Eski mabedin heykelleri kaidelerinden kalkıp gökyüzüne yükseldi. Savaştan sonra her kaidede aynı mühür vardı: mor bir kafatası. Velmora sonunda anlattı: Iskar onun öğrencisiydi; ölüleri dinlemeyi ona o öğretmiş, sürgüne de o göndertmişti.",
   "vaka.11": "Fısıltılar Mezarlığı",
-  "vaka.11.metin": "Fısıltılar Mezarlığı'nda öğrenci hocasını bekliyordu. Iskar geri çekilirken sırrı ortaya döktü: Kemik Kral'ın mezarını kapatan mühür bir taş değil, krallığın tacıydı. Taç düşerse mühür kırılacaktı. İlk hedefi de belliydi: Aldric'in evi, Kuzey Kalesi.",
-  "vaka.12": "Kuzey Kalesi'nin Düşüşü",
-  "vaka.12.metin": "Kuzey Kalesi'nin duvarlarını Aldric'in dedesi dikmişti. O gün Aldric kaleyi kurtaramayacağını biliyordu ama halkı kurtarabilirdi. Son köylü kapıdan çıktığında sancağını indirdi, ama yere düşürmedi. 'Geri döneceğiz,' dedi.",
+  "vaka.11.metin": "Fısıltılar Mezarlığı’nda öğrenci hocasını bekliyordu. Iskar geri çekilirken sırrı ortaya döktü: Kemik Kral’ın mezarını kapatan mühür bir taş değil, krallığın tacıydı. Taç düşerse mühür kırılacaktı. İlk hedefi de belliydi: Aldric’in evi, Kuzey Kalesi.",
+  "vaka.12": "Kuzey Kalesi’nin Düşüşü",
+  "vaka.12.metin": "Kuzey Kalesi’nin duvarlarını Aldric’in dedesi dikmişti. O gün Aldric kaleyi kurtaramayacağını biliyordu ama halkı kurtarabilirdi. Son köylü kapıdan çıktığında sancağını indirdi, ama yere düşürmedi. 'Geri döneceğiz,' dedi.",
   "vaka.13": "Koç ve Kalkan",
-  "vaka.13.metin": "Thorgar ocağını vadiye kurdu ve gece gündüz çekiç salladı. Şafakta kalkanlar hazırdı. O zaman konseye atalarından kalan sırrı anlattı: tacı onlar dövmüştü, Kemik Kral'ın mezar mührünü eriterek. Taç taşındıkça mühür tutacaktı.",
+  "vaka.13.metin": "Thorgar ocağını vadiye kurdu ve gece gündüz çekiç salladı. Şafakta kalkanlar hazırdı. O zaman konseye atalarından kalan sırrı anlattı: tacı onlar dövmüştü, Kemik Kral’ın mezar mührünü eriterek. Taç taşındıkça mühür tutacaktı.",
   "vaka.14": "Element Mabedi",
-  "vaka.14.metin": "Element Mabedi'nde dört güç uyuyordu ama Velmora yalnızca birini uyandırabildi. Seçim savaşın kaderini belirledi. Üç yoldan gelen ölüler rün çemberinde dağıldı ve tacın mührü yeniden sıkılaştı. Kuzey Kalesi'ni geri almanın zamanı gelmişti.",
-  "vaka.15": "Kuzey Kalesi'ni Geri Al",
-  "vaka.15.metin": "Şafakta saldırdılar. Koçbaşları kapıya yürüdü ama kuleler onları yolda devirdi; yeni kalkanlar geri adım attırmadı. Öğleye doğru ölü sancakları indi ve Aldric dedesinin burçlarına kendi sancağını çekti. Kemik Kral'ın ordusu ise tahtına doğru çekiliyordu.",
+  "vaka.14.metin": "Element Mabedi’nde dört güç uyuyordu ama Velmora yalnızca birini uyandırabildi. Seçim savaşın kaderini belirledi. Üç yoldan gelen ölüler rün çemberinde dağıldı ve tacın mührü yeniden sıkılaştı. Kuzey Kalesi’ni geri almanın zamanı gelmişti.",
+  "vaka.15": "Kuzey Kalesi’ni Geri Al",
+  "vaka.15.metin": "Şafakta saldırdılar. Koçbaşları kapıya yürüdü ama kuleler onları yolda devirdi; yeni kalkanlar geri adım attırmadı. Öğleye doğru ölü sancakları indi ve Aldric dedesinin burçlarına kendi sancağını çekti. Kemik Kral’ın ordusu ise tahtına doğru çekiliyordu.",
   "vaka.16": "Kemik Taht",
-  "vaka.16.metin": "Kemik Taht'ın kapısını kemik devler tutuyordu. Her biri yıkıldığında içinden yeni ölüler döküldü, ama kapı sonunda düştü. Tahta giden yol açıktı ve tahtın sahibi bekliyordu.",
+  "vaka.16.metin": "Kemik Taht’ın kapısını kemik devler tutuyordu. Her biri yıkıldığında içinden yeni ölüler döküldü, ama kapı sonunda düştü. Tahta giden yol açıktı ve tahtın sahibi bekliyordu.",
   "tac.okcu": "Okçu Ustalığı",
   "tac.okcu.desc": "Okçu kulelerinin hasarı +%{x}.",
   "tac.kisla": "Kışla Disiplini",
@@ -5857,10 +5857,10 @@ var $t = {
   "tac.ekonomi.desc": "Her bölüme +{x} altınla başla.",
   "map.chronicle": "Vakayiname",
   "vaka.kilitli": "Bu sayfa henüz yazılmadı.\n{n}. bölümü geçince açılır.",
-  "vaka.yeni": "Vakayiname'ye yeni sayfa eklendi",
+  "vaka.yeni": "Vakayiname’ye yeni sayfa eklendi",
   "vaka.cag": "{c} · {n}. Bölüm",
   "tac.puan": "Taç Puanı: {n}",
-  "tac.aciklama": "Bölümlerden kazandığın her yıldız bir Taç Puanı'dır. Puanlar istediğin zaman geri alınıp yeniden dağıtılabilir.",
+  "tac.aciklama": "Bölümlerden kazandığın her yıldız bir Taç Puanı’dır. Puanlar istediğin zaman geri alınıp yeniden dağıtılabilir.",
   "tac.yukselt": "Yükselt · {n}",
   "tac.maks": "En üst seviye",
   "tac.sifirla": "Geri Al",
@@ -5891,11 +5891,11 @@ var $t = {
   "enemy.iskar": "Iskar",
   "enemy.iskar.desc": "Sürgün saray büyücüsü. İskelet kaldırır, kuleleri susturur.",
   "enemy.kemikKral": "Kemik Kral",
-  "enemy.kemikKral.desc": "Kemik Taht'ın efendisi. Canı azaldıkça yeni güçler çağırır.",
+  "enemy.kemikKral.desc": "Kemik Taht’ın efendisi. Canı azaldıkça yeni güçler çağırır.",
   "speaker.iskar": "Iskar",
   "speaker.varhol": "Varhol Komutanı",
   "speaker.kemikKral": "Kemik Kral",
-  "speaker.garrik": "Garrik Redclaw",
+  "speaker.garrik": "Garrik Kızıl Pençe",
   "mech.ash": "Kül fırtınası! Kulelerin menzili kısaldı.",
   "mech.ashEnd": "Kül fırtınası dindi.",
   "mech.statue": "Taş bekçiler uyanıyor!",
@@ -5912,7 +5912,7 @@ var $t = {
   "mech.poison": "Zehir",
   "mech.revive": "Kalkıyor!",
   "mech.phase": "Kemik Kral öfkeleniyor!",
-  "map.eraLocked": "II. Çağ için {n} yıldız gerekli.",
+  "map.eraLocked": "2. Çağ için {n} yıldız gerekli.",
   "enemy.armoredBandit": "Zırhlı Haydut",
   "enemy.armoredBandit.desc": "Ağır zırh fiziksel hasarın yarısını yutar. Büyü kuleleri zırhı deler; Simyacı zırhı eritir.",
   "hud.income": "Gelir",
@@ -5925,8 +5925,8 @@ var $t = {
   "enemy.swampSlime": "Bataklık Balçığı",
   "enemy.swampSlime.desc": "Yavaş, dayanıklı ve büyüye dirençli. Gözcü, Balista ve askerler iş görür. Ölünce ikiye bölünür.",
   "enemy.slimeling": "Küçük Balçık",
-  "enemy.slimeling.desc": "Bataklık Balçığı'ndan kopan parça.",
-  "enemy.garrik": "Garrik Redclaw",
+  "enemy.slimeling.desc": "Bataklık Balçığı’ndan kopan parça.",
+  "enemy.garrik": "Garrik Kızıl Pençe",
   "enemy.garrik.desc": "Komutan. Savaş naraması atar: yakınındaki düşmanlara kalkan ve hız verir.",
   "hud.buff": "Güç artışı",
   "hud.rallied": "SAVAŞ NARASI",
@@ -5955,7 +5955,7 @@ var Ls = {
   "opening.bolum": "Age {c} · stage {n} awaits",
   "opening.etk.haftalik": "Weekly Expedition is open",
   "opening.etk.akin": "A raid has begun · {t}",
-  "opening.etk.gunluk": "Today's battle is ready",
+  "opening.etk.gunluk": "Today’s battle is ready",
   "opening.bilgi": "Info",
   "opening.bilgi.1": "Dynasty Siege",
   "opening.bilgi.2": "Privacy: your game data stays on this device.",
@@ -5974,7 +5974,7 @@ var Ls = {
   "donus.14": "Crystal Cliffs",
   "donus.15": "Royal Gardens",
   "donus.8": "Redclaw Harbor",
-  "donus.13": "Smiths' Town",
+  "donus.13": "Smiths’ Town",
   "donus.16": "Bone Forest",
   "opening.skip": "Skip",
   "opening.tap": "TAP TO BEGIN",
@@ -5996,7 +5996,7 @@ var Ls = {
   "identity.exiledHeir.desc": "Your dynasty was overthrown years ago. Defending the north wins back your name.",
   "intro.kingdomName": "Name your kingdom",
   "intro.kingdomDefault": "Northhold",
-  "intro.kingdomNote": "Tap to type. Your kingdom's name appears on the map and in the story.",
+  "intro.kingdomNote": "Tap to type. Your kingdom’s name appears on the map and in the story.",
   "identity.exiledHeir.tag": "Betrayed",
   "identity.commander.tag": "Besieged",
   "identity.youngRuler.tag": "Avenged",
@@ -6049,7 +6049,7 @@ var Ls = {
   "stage.6.event": "A sealed letter taken from a goblin shaman.",
   "stage.7": "Raider Camp",
   "stage.7.event": "Laying siege to Redclaw’s camp.",
-  "stage.8": "Redclaw’s Keep",
+  "stage.8": "Redclaw Keep",
   "stage.8.event": "The reckoning with Garrik.",
   "stage.9": "Ash Rain",
   "stage.9.event": "Dead soldiers march from the Varhol border.",
@@ -6065,7 +6065,7 @@ var Ls = {
   "stage.14.event": "The temple runes awaken.",
   "stage.15": "Retake the North Keep",
   "stage.15.event": "Aldric returns.",
-  "stage.16": "The Bone Throne",
+  "stage.16": "Bone Throne",
   "stage.16.event": "The final battle with Iskar and the Bone King.",
   "tower.archer": "Watch Tower",
   "tower.archer.role": "Single target, critical hits",
@@ -6187,7 +6187,7 @@ var Ls = {
   "gan.oz.bekleme": "Spell cooldown −{v}%",
   "gan.oz.kritik": "Critical +{v}%",
   "gan.oz.yaricap": "Spell area +{v}%",
-  "gan.t.muhafizKilici": "Guardsman's Sword",
+  "gan.t.muhafizKilici": "Guardsman’s Sword",
   "gan.t.kalkanKiran": "Shieldbreaker Axe",
   "gan.t.sabahYildizi": "Morning Star",
   "gan.t.plakaZirh": "Plate Armor",
@@ -6196,12 +6196,12 @@ var Ls = {
   "gan.t.aslanMuhru": "Lion Seal",
   "gan.t.yeminYuzugu": "Oath Ring",
   "gan.t.kartalBrosu": "Eagle Brooch",
-  "gan.t.avciYayi": "Hunter's Bow",
+  "gan.t.avciYayi": "Hunter’s Bow",
   "gan.t.kuzgunYayi": "Raven Bow",
   "gan.t.uzunYay": "Longbow",
   "gan.t.deriZirh": "Leather Jerkin",
   "gan.t.golgePelerini": "Shadow Cloak",
-  "gan.t.izciYelegi": "Ranger's Vest",
+  "gan.t.izciYelegi": "Ranger’s Vest",
   "gan.t.kuzgunTuyu": "Raven Feather",
   "gan.t.kemikOkUcu": "Bone Arrowhead",
   "gan.t.agirOkKesesi": "Heavy Quiver",
@@ -6211,13 +6211,13 @@ var Ls = {
   "gan.t.buyucuCuppesi": "Mage Robe",
   "gan.t.runCuppe": "Rune-Stitched Robe",
   "gan.t.sisPelerini": "Mist Mantle",
-  "gan.t.kahinKristali": "Seer's Crystal",
+  "gan.t.kahinKristali": "Seer’s Crystal",
   "gan.t.yildizKuresi": "Star Orb",
   "gan.t.ejderGozu": "Dragon Eye",
   "gan.t.dagCekici": "Mountain Hammer",
   "gan.t.orsKiran": "Anvilbreaker",
   "gan.t.sarsintiTokmagi": "Quake Maul",
-  "gan.t.demirciOnlugu": "Smith's Apron",
+  "gan.t.demirciOnlugu": "Smith’s Apron",
   "gan.t.dagZirhi": "Mountain Mail",
   "gan.t.runluZirh": "Runed Mail",
   "gan.t.orsTilsimi": "Anvil Charm",
@@ -6242,7 +6242,7 @@ var Ls = {
   "gan.ozEkle": "Add trait",
   "gan.yenile": "Reroll",
   "gan.olasilik": "Odds",
-  "gan.olasilikIc": "A reroll gives one of {n} stats, each {p}%. Its value is 45–65% of this quality's maximum; every value in that range is equally likely.",
+  "gan.olasilikIc": "A reroll gives one of {n} stats, each {p}%. Its value is 45–65% of this quality’s maximum; every value in that range is equally likely.",
   "gan.erit": "Smelt",
   "gan.kilit": "Lock",
   "gan.kilitAc": "Unlock",
@@ -6264,7 +6264,7 @@ var Ls = {
   "kat.aldric": "An oath rang out at the northern gate. Sir Aldric laid his sword at your feet: “While the crown stands, my shield does not fall.”",
   "kat.sarya": "A raven glided down from the forest edge, its archer close behind. Sarya drew the string to her ear: “I see what hides in shadow. You lead the rest.”",
   "kat.velmora": "One night the old rune stones lit up on their own. Velmora walked out of the mist: “I read the end of this siege in the stars. I came to rewrite it.”",
-  "kat.thorgar": "The anvil-beats coming down the mountain stopped at the castle gate. Thorgar shouldered his hammer: “I didn't forge your walls, but I'll hammer your foes.”",
+  "kat.thorgar": "The anvil-beats coming down the mountain stopped at the castle gate. Thorgar shouldered his hammer: “I didn’t forge your walls, but I’ll hammer your foes.”",
   "hero.role.tank": "Tank",
   "hero.role.ranged": "Ranged",
   "hero.role.magic": "Magic",
@@ -6334,11 +6334,11 @@ var Ls = {
   "combo.melt": "Melt",
   "combo.overload": "Overload",
   "tut.skip": "Skip tutorial",
-  "tut.1": "The glowing stone ring is a building site. Tap it and we raise our first tower.",
-  "tut.2": "The Watch Tower rains arrows on every foe in range. Pick it from the ring and confirm.",
-  "tut.3": "A Barracks raises soldiers: they stop the enemy on the road while towers strike. Build one on the marked spot.",
-  "tut.4": "Soldiers stand guard at their banner. Tap the Barracks and plant the banner where you want them on the road.",
-  "tut.5": "The war horn calls the next wave. Tap it when you are ready.",
+  "tut.1": "The glowing ring is a building site. Tap it to raise our first tower.",
+  "tut.2": "The Watch Tower shoots foes in range. Pick it and confirm.",
+  "tut.3": "A Barracks raises soldiers who stop the enemy. Build one on the marked spot.",
+  "tut.4": "Soldiers guard their banner. Tap the Barracks and plant the banner on the road.",
+  "tut.5": "The horn calls the next wave. Tap it when ready.",
   "tut.hero": "I am {name}. Take hold of my portrait and drag me to where the enemy will pass.",
   "speed.vfast": "Very fast",
   "speed.fast": "Fast",
@@ -6349,7 +6349,7 @@ var Ls = {
   "reach.long": "Long",
   "reach.vlong": "Very long",
   "strip.armor": "Armor",
-  "tut.6": "An upgraded tower hits harder. When you have the gold, tap a tower and upgrade it.",
+  "tut.6": "An upgraded tower hits harder. With enough gold, tap a tower and upgrade it.",
   "tut.burn": "The Dragon Forge burns: burning foes melt away.",
   "tut.combo":
     "Elements trigger each other. When ice strikes a burning enemy, the rising steam slows everything inside it. Build a Dragon Forge next to a Frost Tower.",
@@ -6366,37 +6366,35 @@ var Ls = {
   "end.next": "Next stage",
   "reklam.katla": "Treasure ×{n}",
   "reklam.katlaIlk": "Gift ×{n}",
-  "sandik.ad": "Herald's Chest",
+  "sandik.ad": "Herald’s Chest",
   "sandik.adK": "Herald",
   "map.endlessK": "Endless",
   // HIKAYE-EN-BAS (araclar/hikaye32.py)
-  "hy.1.pre.0": "{hitap}, smoke is rising from the border outpost. Goblins have poured out of the forest. The council is gathered; we await your command.",
-  "hy.1.pre.1": "My ravens counted thirty torches, maybe more. Goblins never march in such order. Someone is driving them.",
-  "hy.1.pre.2": "I'll lay the stone, you light the fire. Build towers at the bends of the road; that's where the enemy lingers.",
-  "hy.1.pre.3": "The runes are restless. This is no ordinary raid... but first, let us save the outpost.",
+  "hy.1.pre.0": "{hitap}, smoke is rising from the outpost. Goblins poured out of the forest; we await your command.",
+  "hy.1.pre.1": "I counted thirty torches. Goblins never march this orderly: someone is driving them.",
   "hy.1.post.0": "The dead goblins wore raven feathers around their necks. Those ravens are not mine.",
   "hy.1.post.1": "That was only a vanguard, {hitap}. The real army has not come yet.",
   "hy.2.pre.0": "They burned the mill! Wolves are in the village, and the children are still in the barn!",
   "hy.2.pre.1": "My village burned like this once. That night no one came. This time, we came.",
   "hy.2.pre.2": "Wolves are fast, but they fear fire. Put my Dragon Forge at the mouth of the road; a burning pack scatters.",
   "hy.2.post.0": "We all made it to the castle. Thank you, {hitap}.",
-  "hy.2.post.1": "Wolves don't come down to a village on their own. Someone drove them here, just as they drove the goblins.",
+  "hy.2.post.1": "Wolves don’t come down to a village on their own. Someone drove them here, just as they drove the goblins.",
   "hy.3.pre.0": "Two columns of smoke at once: the outpost and the mill. Same hour, same moment.",
   "hy.3.pre.1": "We cannot reach both. {yer} is ours. The other must hold until dawn.",
   "hy.3.pre.2": "Build the Frost Tower beside the Dragon Forge. When ice strikes a burning foe, steam rises and slows those around it.",
   "hy.3.post.0": "{yer} still stands. But no smoke rises from the other place anymore.",
   "hy.3.post.1": "My raven is back. The other place has fallen; a goblin chief has named himself its master.",
-  "hy.4.pre.0": "The place we could not defend has fallen, {hitap}. {yer} is in the goblin chief's hands now.",
+  "hy.4.pre.0": "The place we could not defend has fallen, {hitap}. {yer} is in the goblin chief’s hands now.",
   "hy.4.pre.1": "The chief knows how to run. When his life runs low he leaves his pack and takes to his heels.",
-  "hy.4.pre.2": "Then let's hit him as hard as we can before he does.",
-  "hy.4.post.0": "He got away. But those who flee don't forget; he will remember what burned him most.",
+  "hy.4.pre.2": "Then let’s hit him as hard as we can before he does.",
+  "hy.4.post.0": "He got away. But those who flee don’t forget; he will remember what burned him most.",
   "hy.4.post.1": "An enemy who flees returns for revenge, {hitap}. When he does, he will be armored against that weapon.",
   "hy.4.post.2": "{yer} is ours again. The border holds; now north, to the pass.",
-  "hy.5.pre.0": "The raids always come at the same hour, down the same road. Stray gangs don't keep time like that.",
-  "hy.5.pre.1": "Hold the pass and we protect half the north. We'll find out who is playing this game later.",
+  "hy.5.pre.0": "The raids always come at the same hour, down the same road. Stray gangs don’t keep time like that.",
+  "hy.5.pre.1": "Hold the pass and we protect half the north. We’ll find out who is playing this game later.",
   "hy.5.pre.2": "Shield bandits shrug off arrows. Build the Siege Ballista; its bolt pierces the shield and the man behind it.",
   "hy.5.post.0": "A dying bandit whispered with his last breath: 'Bring down the crown.' Which crown?",
-  "hy.5.post.1": "Their weapons are well forged, too. Bandits don't make steel like this; a lord's smith does.",
+  "hy.5.post.1": "Their weapons are well forged, too. Bandits don’t make steel like this; a lord’s smith does.",
   "hy.6.pre.0": "The Stone Bridge is the only crossing on the river. If it falls, the north road lies open.",
   "hy.6.pre.1": "There are old mine shafts on both banks. Build a Royal Mine and gold flows into the treasury while we fight.",
   "hy.6.pre.2": "Armored bandits are coming. Arrows barely scratch them; meet them with ballistas and fire.",
@@ -6404,56 +6402,56 @@ var Ls = {
   "hy.6.post.1": "A claw... No. That crest was broken years ago. Its owner went into exile with it.",
   "hy.7.pre.0": "The pass and the bridge, besieged on the same night. Someone is teaching us a lesson: you cannot hold everything.",
   "hy.7.pre.1": "Then what we hold, we hold to the end. {yer} is ours.",
-  "hy.7.pre.2": "I have deciphered the old Storm Tower's runes. Its lightning leaps from foe to foe; build it where they crowd.",
-  "hy.7.post.0": "The other place has fallen. The goblin chief is back, {hitap}. With him is a wolf bigger than any raven's tale.",
+  "hy.7.pre.2": "I have deciphered the old Storm Tower’s runes. Its lightning leaps from foe to foe; build it where they crowd.",
+  "hy.7.post.0": "The other place has fallen. The goblin chief is back, {hitap}. With him is a wolf bigger than any raven’s tale.",
   "hy.7.post.1": "The chief, then. We left that unfinished.",
-  "hy.8.pre.0": "The chief has come back for revenge and raised his banner over {yer}. This time he won't run.",
+  "hy.8.pre.0": "The chief has come back for revenge and raised his banner over {yer}. This time he won’t run.",
   "hy.8.pre.1": "Whatever power burned him most last time, he is now shielded against it. Vary your towers.",
   "hy.8.pre.2": "And that wolf... the Great Wolf. Leader of the pack. Its eyes glow like the ravens' eyes.",
   "hy.8.post.0": "The chief did not rise this time. But the Great Wolf fled into the forest; you can still hear its howl.",
-  "hy.8.post.1": "There was a rune on the wolf's neck. Ravens, goblins, wolves... all tied to the same string.",
-  "hy.8.post.2": "We'll find the end of that string. Starting with the storm on the hill.",
-  "hy.9.pre.0": "The sky is darkening. Ravens are coming, in flocks. Soldiers can't reach what flies.",
+  "hy.8.post.1": "There was a rune on the wolf’s neck. Ravens, goblins, wolves... all tied to the same string.",
+  "hy.8.post.2": "We’ll find the end of that string. Starting with the storm on the hill.",
+  "hy.9.pre.0": "The sky is darkening. Ravens are coming, in flocks. Soldiers can’t reach what flies.",
   "hy.9.pre.1": "I have called the mountain eagles. Build the Eagle Aerie; their talons bring down anything that comes from the sky.",
-  "hy.9.pre.2": "If the hill falls, the whole valley goes blind. Let's not lose our eyes.",
+  "hy.9.pre.2": "If the hill falls, the whole valley goes blind. Let’s not lose our eyes.",
   "hy.9.post.0": "These ravens have runes in their eyes. Someone is looking through them. This spell... I know it.",
   "hy.9.post.1": "You know it? From whom?",
   "hy.9.post.2": "Later. Their trail leads to the swamp. There first.",
-  "hy.10.pre.0": "The fog is so thick I can't see my own arrow. Shamans heal their wounded with sorcery; bring them down first.",
-  "hy.10.pre.1": "I've built the Alchemist Tower. Its brew softens armor, and when fire touches a poisoned foe, it explodes.",
-  "hy.10.post.0": "There was a sealed letter in the shaman's satchel. This time the seal wasn't scraped off: a red claw.",
+  "hy.10.pre.0": "The fog is so thick I can’t see my own arrow. Shamans heal their wounded with sorcery; bring them down first.",
+  "hy.10.pre.1": "I’ve built the Alchemist Tower. Its brew softens armor, and when fire touches a poisoned foe, it explodes.",
+  "hy.10.post.0": "There was a sealed letter in the shaman’s satchel. This time the seal wasn’t scraped off: a red claw.",
   "hy.10.post.1": "Redclaw. Garrik Redclaw. The old lord of the north... and the man who once saved my life.",
   "hy.10.post.2": "The letter has a single line: 'Open the gate. The crown will do the rest.'",
   "hy.11.pre.0": "The hill and the swamp are both burning. The bandits march with the wolves now.",
-  "hy.11.pre.1": "Garrik wants to split us in two. He'll get half, and never the other half. {yer} is ours.",
+  "hy.11.pre.1": "Garrik wants to split us in two. He’ll get half, and never the other half. {yer} is ours.",
   "hy.11.pre.2": "Mix your towers, {hitap}. Every castle that trusts a single tower falls one day.",
   "hy.11.post.0": "A bandit captain took the other place. His banner bears a red claw.",
   "hy.11.post.1": "The Great Wolf is with him. The captain holds its chain.",
-  "hy.12.pre.0": "Garrik's captain has raised his banner over {yer} and let the Great Wolf off its chain.",
-  "hy.12.pre.1": "The wolf hasn't forgotten the last fight. Whatever hurt it most, its hide is hard against it now.",
+  "hy.12.pre.0": "Garrik’s captain has raised his banner over {yer} and let the Great Wolf off its chain.",
+  "hy.12.pre.1": "The wolf hasn’t forgotten the last fight. Whatever hurt it most, its hide is hard against it now.",
   "hy.12.pre.2": "When the wolf falls, the captain will pull back. Let him go; he will lead us to Garrik.",
   "hy.12.post.0": "The Great Wolf has fallen. I took its fang; it will stay with us in the Hall of Glory.",
   "hy.12.post.1": "The captain fled to the Raider Camp. If Garrik is there, the reckoning starts there.",
-  "hy.13.pre.0": "Aldric! Still living in that crown's shadow? One day they'll send you into exile too.",
-  "hy.13.pre.1": "It wasn't the crown that exiled you, Garrik. It was your own betrayal.",
+  "hy.13.pre.0": "Aldric! Still living in that crown’s shadow? One day they’ll send you into exile too.",
+  "hy.13.pre.1": "It wasn’t the crown that exiled you, Garrik. It was your own betrayal.",
   "hy.13.pre.2": "I have woken the old Rune Stones. Towers you build beside them strike harder.",
-  "hy.13.pre.3": "Slime is spilling from the camp's pits. Cut it and it splits in two; finish it with fire.",
+  "hy.13.pre.3": "Slime is spilling from the camp’s pits. Cut it and it splits in two; finish it with fire.",
   "hy.13.post.0": "The camp has fallen, but Garrik is gone. His men withdrew to his castle.",
   "hy.13.post.1": "Then we go to his castle.",
-  "hy.14.pre.0": "Welcome to my castle, old friend. But you won't find me here.",
+  "hy.14.pre.0": "Welcome to my castle, old friend. But you won’t find me here.",
   "hy.14.pre.1": "Only his men are on the walls. Garrik is either running, or luring us somewhere.",
   "hy.14.pre.2": "Take his castle and he has nowhere left to run. Take the walls one by one.",
   "hy.14.post.0": "The castle is ours, but Garrik is not here.",
-  "hy.14.post.1": "My ravens are watching the camp. They'll come back with the captain; tonight, by two roads.",
+  "hy.14.post.1": "My ravens are watching the camp. They’ll come back with the captain; tonight, by two roads.",
   "hy.15.pre.0": "We thought the camp was ours. At night they surrounded it from two roads at once.",
-  "hy.15.pre.1": "Garrik's last move. Hold here and the road to his castle is clear.",
+  "hy.15.pre.1": "Garrik’s last move. Hold here and the road to his castle is clear.",
   "hy.15.pre.2": "Range shortens in the dark. Dragon Forges light the ground around them; line your archers beside them.",
-  "hy.15.post.0": "They fled, to the castle. Tonight a storm hangs over Redclaw's castle.",
+  "hy.15.post.0": "They fled, to the castle. Tonight a storm hangs over Redclaw Keep.",
   "hy.16.pre.0": "Aldric! Have you come to give me back my castle?",
   "hy.16.pre.1": "Surrender, Garrik. You once saved my life; let me save yours.",
   "hy.16.pre.2": "Life? Beside what is coming from the north, there will be no such thing as life.",
   "hy.16.pre.3": "In a storm, fire weakens and lightning grows stronger. Tonight the Storm Towers are your finest soldiers.",
-  "hy.16.post.0": "This isn't over, Aldric. I opened the gate... but I won't be the one who walks through it.",
+  "hy.16.post.0": "This isn’t over, Aldric. I opened the gate... but I won’t be the one who walks through it.",
   "hy.16.post.1": "He fled. North, beyond the border. To Varhol.",
   "hy.16.post.2": "And ash has begun to fall from the sky. This ash comes from no fire.",
   "hy.17.pre.0": "Ash is falling, but there is no fire. It comes from beyond the border, from Varhol.",
@@ -6463,48 +6461,48 @@ var Ls = {
   "hy.17.post.0": "The hand that raised these skeletons is very skilled. Only one so skilled... and I trained him.",
   "hy.17.post.1": "My ravens saw something at the old temple. The statues are moving.",
   "hy.18.pre.0": "The temple statues are not on their plinths. They are in the sky.",
-  "hy.18.pre.1": "The Stone Sentinels wake in the middle of battle. Don't leave the sky unguarded.",
-  "hy.18.pre.2": "And fire imps. They were born of flame; the Dragon Forge can't touch them. Meet them with ice and iron.",
+  "hy.18.pre.1": "The Stone Sentinels wake in the middle of battle. Don’t leave the sky unguarded.",
+  "hy.18.pre.2": "And fire imps. They were born of flame; the Dragon Forge can’t touch them. Meet them with ice and iron.",
   "hy.18.post.0": "Every plinth bears the same seal: a violet skull.",
-  "hy.18.post.1": "Iskar's seal. He was my student. I taught him to listen to the dead... and I had him exiled.",
+  "hy.18.post.1": "Iskar’s seal. He was my student. I taught him to listen to the dead... and I had him exiled.",
   "hy.18.post.2": "You should have told us this before, Velmora.",
   "hy.19.pre.0": "Iskar has sent the dead to two places at once. His old game: splitting his teacher in two.",
-  "hy.19.pre.1": "This time we won't be the ones divided. {yer} is ours.",
+  "hy.19.pre.1": "This time we won’t be the ones divided. {yer} is ours.",
   "hy.19.post.0": "The other place has fallen. I saw a man on the walls giving orders to the dead. A red claw on his cloak.",
   "hy.19.post.1": "Garrik.",
   "hy.20.pre.0": "We meet again, Aldric. This time the dead stand behind me, and none of them ever tire.",
-  "hy.20.pre.1": "What are you doing among the dead, Garrik? Weren't you a lord of the living?",
+  "hy.20.pre.1": "What are you doing among the dead, Garrik? Weren’t you a lord of the living?",
   "hy.20.pre.2": "Whatever wounded him most last time, he has come prepared for it. Mix your towers.",
   "hy.20.post.0": "I... only opened the gate, Aldric. The real enemy comes from Varhol. Guard your crown...",
   "hy.20.post.1": "How touching. Give my regards to my teacher; the lesson begins soon.",
   "hy.20.post.2": "Iskar. His retreat is an invitation, {hitap}. He is calling us to the graveyard.",
   "hy.21.pre.0": "Teacher. Years later, here we are in the same classroom. This time, I give the lesson.",
   "hy.21.pre.1": "Every corpse in this graveyard is a soldier. They march in crowds; send lightning among them.",
-  "hy.21.pre.2": "Gargoyles are waiting on the gravestones. Don't leave the sky unguarded again.",
-  "hy.21.post.0": "Still don't understand? The seal on the Bone King's tomb is not a stone. It is your crown, {hitap}.",
+  "hy.21.pre.2": "Gargoyles are waiting on the gravestones. Don’t leave the sky unguarded again.",
+  "hy.21.post.0": "Still don’t understand? The seal on the Bone King’s tomb is not a stone. It is your crown, {hitap}.",
   "hy.21.post.1": "If the crown falls, the seal breaks. I will begin with the North Keep.",
   "hy.21.post.2": "The North Keep... My home.",
   "hy.22.pre.0": "Your keep has already fallen. Whoever walks out of that gate, I will take to the Bone King.",
   "hy.22.pre.1": "The keep is falling! Women and children are still inside!",
-  "hy.22.pre.2": "My grandfather raised these walls. We can't save the keep, but we can save its people. Hold the road until the last one is out!",
+  "hy.22.pre.2": "My grandfather raised these walls. We can’t save the keep, but we can save its people. Hold the road until the last one is out!",
   "hy.22.pre.3": "Varhol knights march slowly but fall hard. Slow them first, then strike them all at once.",
   "hy.22.post.0": "We all made it out. We owe you our lives.",
   "hy.22.post.1": "I lowered our banner, but I never let it touch the ground. We will return. Thorgar, we need shields.",
   "hy.23.pre.0": "The graveyard and the ruins of the keep. Iskar wants them both.",
-  "hy.23.pre.1": "Choose one, {hitap}. The other burns tonight; but if you don't choose, both burn.",
+  "hy.23.pre.1": "Choose one, {hitap}. The other burns tonight; but if you don’t choose, both burn.",
   "hy.23.pre.2": "{yer}. No step back this time.",
   "hy.23.post.0": "The Varhol Commander took the other place. His shield protects the dead around him. And Iskar is with him.",
-  "hy.24.pre.0": "Commanders don't die, king. They only change orders. Today's order: not a single dead man turns back.",
-  "hy.24.pre.1": "The commander's shield protects the dead near him. Bring him down first; the rest will crumble on their own.",
+  "hy.24.pre.0": "Commanders don’t die, king. They only change orders. Today’s order: not a single dead man turns back.",
+  "hy.24.pre.1": "The commander’s shield protects the dead near him. Bring him down first; the rest will crumble on their own.",
   "hy.24.pre.2": "I remember what you struck me with last time, teacher. I never take the same lesson twice.",
   "hy.24.post.0": "You taught me to listen to the dead... I only... answered.",
   "hy.24.post.1": "And I never listened to you. We both paid for that, Iskar.",
-  "hy.24.post.2": "His staff is ours. But the Bone King's sleep no longer depends on a staff.",
-  "hy.25.pre.0": "I've set up my forge in the valley. Hold here until the shields are done. Tap my anvil: every strike empowers the towers nearby.",
+  "hy.24.post.2": "His staff is ours. But the Bone King’s sleep no longer depends on a staff.",
+  "hy.25.pre.0": "I’ve set up my forge in the valley. Hold here until the shields are done. Tap my anvil: every strike empowers the towers nearby.",
   "hy.25.pre.1": "Swords pass through ghosts, {hitap}. Fire, ice, lightning; use every spell you have.",
   "hy.25.pre.2": "Bring down the necromancers first. Each one raises fresh skeletons as it walks.",
   "hy.25.post.0": "The shields are ready. But there is something I must tell you: I know the iron of your crown. My ancestors forged it.",
-  "hy.25.post.1": "The first ruler who defeated the Bone King had the tomb's seal stone melted into the crown. As long as the crown is worn, the seal holds.",
+  "hy.25.post.1": "The first ruler who defeated the Bone King had the tomb’s seal stone melted into the crown. As long as the crown is worn, the seal holds.",
   "hy.25.post.2": "Then there is a way to strengthen the seal. In the north, a temple where four elements sleep.",
   "hy.26.pre.0": "Four shrines, four powers, but I can wake only one. Tap a shrine: towers of that element strike harder for this whole battle.",
   "hy.26.pre.1": "Ice does nothing to an ice troll, and its wounds close on their own. Burn it with fire, without pause.",
@@ -6520,12 +6518,12 @@ var Ls = {
   "hy.28.pre.2": "The Bone King himself... Hold fast! He can only have come with half his strength.",
   "hy.28.post.0": "Enough. We will finish this at my throne, crown-bearer.",
   "hy.28.post.1": "He withdrew; he was not defeated. He is returning to the Bone Throne, where his strength will be whole.",
-  "hy.28.post.2": "Then the North Keep first. I won't march on that throne before I take back my grandfather's walls.",
+  "hy.28.post.2": "Then the North Keep first. I won’t march on that throne before I take back my grandfather’s walls.",
   "hy.29.pre.0": "Dead banners fly on the battlements. Today they come down.",
-  "hy.29.pre.1": "Battering rams are coming! Soldiers can't stop them; they march straight to the gate. Bring them down with towers.",
-  "hy.29.pre.2": "The new shields are on our soldiers' backs. No step back this time.",
-  "hy.29.post.0": "Our banner flies on the battlements again. My grandfather's walls stand.",
-  "hy.29.post.1": "The Bone King's army is retreating to his throne. This time we follow.",
+  "hy.29.pre.1": "Battering rams are coming! Soldiers can’t stop them; they march straight to the gate. Bring them down with towers.",
+  "hy.29.pre.2": "The new shields are on our soldiers’ backs. No step back this time.",
+  "hy.29.post.0": "Our banner flies on the battlements again. My grandfather’s walls stand.",
+  "hy.29.post.1": "The Bone King’s army is retreating to his throne. This time we follow.",
   "hy.30.pre.0": "We stand at the gate of the Bone Throne. The king is not yet seated; bone giants hold the gate.",
   "hy.30.pre.1": "When a bone giant crumbles, skeletons pour out of it. Build your towers one behind another.",
   "hy.30.pre.2": "For {k}, for our people! Break the gate!",
@@ -6542,7 +6540,7 @@ var Ls = {
   "hy.32.post.1": "But there is a door behind the throne. It leads down, north, beneath the ice.",
   "hy.32.post.2": "Then the story is not over. Only an age has ended.",
   "olay.9": "Black ravens circle the hill; Velmora calls the mountain eagles.",
-  "olay.14": "Redclaw's castle. Garrik is nowhere to be seen.",
+  "olay.14": "Redclaw Keep. Garrik is nowhere to be seen.",
   "olay.30": "The gate of the Bone Throne. Bone giants hold the road.",
   // HIKAYE-EN-SON
   "takvim.baslik": "Daily Reward",
@@ -6560,12 +6558,12 @@ var Ls = {
   "tk.stok": "Owned {n}",
   "mey.kule": "Build at most {n} towers",
   "mey.hasarsiz": "Lose no castle lives",
-  "mey.yasak": "Don't build {kule}",
+  "mey.yasak": "Don’t build {kule}",
   "mey.buyusuz": "Cast no spells",
   "mey.tur": "Use at most {n} tower types",
   "mey.satir": "Challenge: {d} · +{o} treasure",
   "mey.tamam": "Challenge complete: {d}",
-  "mey.kilit": "3 stars unlock this stage's challenge.",
+  "mey.kilit": "3 stars unlock this stage’s challenge.",
   "mey.basla": "Challenge: {d}",
   "kart.can": "HP",
   "kart.hasar": "damage",
@@ -6599,10 +6597,10 @@ var Ls = {
   "yen.yukselt": "Most towers stayed at level 1: fewer towers, more upgrades.",
   "yen.hazine": "treasure",
   "yen.xp": "experience",
-  "taktik.genel": "Upgrade your towers and stack them at the bends of the road; that's where the enemy lingers longest.",
+  "taktik.genel": "Upgrade your towers and stack them at the bends of the road; that’s where the enemy lingers longest.",
   "taktik.boss": "The commander reached the castle. Save your spell for his arrival and upgrade the towers at the last bend.",
   "taktik.ucan": "Flyers pass over soldiers. Archers and eagles hold the sky.",
-  "taktik.durmaz": "Soldiers can't stop them. Stack towers along the last road to the gate.",
+  "taktik.durmaz": "Soldiers can’t stop them. Stack towers along the last road to the gate.",
   "taktik.zirh": "Armor swallows arrows. Ballistas and magic towers pierce it.",
   "taktik.buyu": "Magic barely touches them. Soldiers and ballistas do better work.",
   "taktik.hizli": "The fast ones slip past your towers. Slow them with the Frost Tower and catch them early.",
@@ -6654,7 +6652,7 @@ var Ls = {
   "run.sec": "Choose a rune",
   "run.envanter": "Rune Pouch ({n})",
   "run.ipucu": "Three runes of the same type and level merge into the next level. Tap a socketed rune to return it to the pouch.",
-  "run.bosEnv": "The pouch is empty. Runes drop from victories; a boss stage's first victory always gives one.",
+  "run.bosEnv": "The pouch is empty. Runes drop from victories; a boss stage’s first victory always gives one.",
   "run.kuleler": "Tower Slots",
   "run.birlesti": "{ad} rune reached level {s}!",
   "reward.run": "{ad} Rune {s}",
@@ -6702,9 +6700,9 @@ var Ls = {
   "ust.sarya": "Rain of Arrows!",
   "ust.thorgar": "Mountain Hammer!",
   "ust.velmora": "Elemental Doom!",
-  "hy.199.pre.0": "This is the moon from the letters. Red. And tonight the castle's oldest tower is burning by itself.",
+  "hy.199.pre.0": "This is the moon from the letters. Red. And tonight the castle’s oldest tower is burning by itself.",
   "hy.199.pre.1": "Crown-bearer. The Bone King was only a dog guarding the door. I am the door itself.",
-  "hy.199.pre.2": "Whoever you are, this castle is my grandfather's. We will hold until the moon sets.",
+  "hy.199.pre.2": "Whoever you are, this castle is my grandfather’s. We will hold until the moon sets.",
   "hy.199.post.0": "Not tonight... But the moon will rise again. A hundred years is the blink of an eye.",
   "hy.199.post.1": "It is gone. But it did not write the letters; it was only a herald.",
   "hy.199.post.2": "In the north, beneath the ice... that door is still ajar.",
@@ -6716,7 +6714,7 @@ var Ls = {
   "perde.1": "The Spark",
   "perde.2": "Wings and Stone",
   "perde.3": "The Mist Falls",
-  "perde.4": "The Claw's Mark",
+  "perde.4": "The Claw’s Mark",
   "perde.5": "Ash and Stone",
   "perde.6": "Whispers of the Dead",
   "perde.7": "Iron and Element",
@@ -6764,22 +6762,22 @@ var Ls = {
   "uyari.gargoyle": "Air raid",
   "uyari.gargoyle.d": "Stone wings are coming down on the walls.",
   "uyari.hayalet": "Ghost swarm",
-  "uyari.hayalet.d": "Swords don't cut them; soldiers can't hold them. Trust magic.",
+  "uyari.hayalet.d": "Swords don’t cut them; soldiers can’t hold them. Trust magic.",
   "uyari.pusu": "Ambush",
   "uyari.pusu.d": "A company is circling round by the other road!",
   "uyari.akin": "Great assault",
   "uyari.akin.d": "They are attacking down both roads at once.",
   "uyari.olu": "The dead rise",
-  "uyari.olu.d": "Old enemies who fell in the north now march under Varhol's banner.",
+  "uyari.olu.d": "Old enemies who fell in the north now march under Varhol’s banner.",
   "enemy.varholKomutani": "Varhol Commander",
   "enemy.varholKomutani.desc": "Shields the soldiers around him. Bring him down first.",
   "enemy.buzTroluReisi": "Ice Troll Chieftain",
-  "enemy.buzTroluReisi.desc": "Slams the ground and freezes nearby towers. Fire towers don't freeze.",
+  "enemy.buzTroluReisi.desc": "Slams the ground and freezes nearby towers. Fire towers don’t freeze.",
   "enemy.kemikDevAta": "Bone Giant Elder",
   "enemy.kemikDevAta.desc": "Sheds skeletons from its bones as it weakens.",
   "hud.donuk": "Frozen!",
-  "kacis.genel": "This isn't over!",
-  "kacis.goblinChief": "This isn't over, {hitap}!",
+  "kacis.genel": "This isn’t over!",
+  "kacis.goblinChief": "This isn’t over, {hitap}!",
   "kacis.alphaWolf": "A howl echoes in the forest… the wolf got away.",
   "kacis.banditCaptain": "You still owe the Captain!",
   "kacis.garrik": "See you in Varhol!",
@@ -6795,7 +6793,7 @@ var Ls = {
   "secim.baslik": "Counter-attack",
   "secim.soru": "The enemy strikes both at once. Which one will you defend?",
   "secim.savun": "Defend",
-  "secim.dusen": "The other falls: the act's commander moves in there.",
+  "secim.dusen": "The other falls: the act’s commander moves in there.",
   "secim.bonus": "If held: {b}",
   "secim.degistir": "Change choice",
   "bonus.can": "+{n} castle lives",
@@ -6805,7 +6803,7 @@ var Ls = {
   "map.donus": "Return",
   "etk.baslik": "Events",
   "etk.alt": "Each once a day. The rewards help on the campaign.",
-  "etk.ors": "Smith's Anvil",
+  "etk.ors": "Smith’s Anvil",
   "etk.ors.d1": "Forge with Thorgar",
   "etk.ors.d2": "Strike on gold",
   "etk.ors.d": "Forge with Thorgar: strike when the marker is in the gold.",
@@ -6909,9 +6907,9 @@ var Ls = {
   "sure.dk": "{d}m",
   "tk.hediye": "Gift",
   "tk.hediyeHazir": "Gift ready",
-  "tk.bedavaHazir": "The herald's gift is ready: it pays for your most valuable boost",
-  "tk.bedavaSec": "The herald brought a gift: pick a boost, it's on him",
-  "tk.demirYok": "Castle lives can't be raised on Iron difficulty",
+  "tk.bedavaHazir": "The herald’s gift is ready: it pays for your most valuable boost",
+  "tk.bedavaSec": "The herald brought a gift: pick a boost, it’s on him",
+  "tk.demirYok": "Castle lives can’t be raised on Iron difficulty",
   "tk.bombaBos": "No enemies on the field",
   "tk.bombaPatladi": "Royal Bomb!",
   "emanet.kd.sade": "Plain",
@@ -6936,7 +6934,7 @@ var Ls = {
   "mg.baslangicAlindi": "Starter Pack claimed. The Treasurer is grateful.",
   "mg.populer": "Most chosen",
   "mg.paket": "Diamond pack",
-  "mg.reklamsiz": "Herald's Pass",
+  "mg.reklamsiz": "Herald’s Pass",
   "mg.reklamsizIc": "No waiting for the herald: rewards at once. 1,000 diamonds now.",
   "mg.muhur": "Monthly Seal",
   "mg.muhurIc": "300 diamonds now, 150 a day for 30 days.",
@@ -6963,9 +6961,9 @@ var Ls = {
   "sandik.kazanc": "+{n} diamonds",
   "sandik.buyukAcildi": "Great chest!",
   "reklam.dinle": "Hear the herald",
-  "reklam.ilk": "The herald's first gift",
+  "reklam.ilk": "The herald’s first gift",
   "reklam.aldric": "A herald has come, {hitap}. From the capital. Hear him out and the King multiplies our spoils.",
-  "reklam.geliyor": "The Herald's Gift",
+  "reklam.geliyor": "The Herald’s Gift",
   "reklam.demo": "The herald brings a short message. Hear it out and the reward is yours.\n(Demo: a real ad plays here.)",
   "reklam.al": "Claim reward",
   "reklam.alKisa": "Claim",
@@ -6999,25 +6997,25 @@ var Ls = {
   "hitap.exiledHeir": "My lord",
   "rh.devam": "Tap to continue",
   "rh.hz.0": "The Royal Treasury is filling up, {hitap}. You can use it to train us: the Train button on our cards in the Hero hall, forty for fifty XP.",
-  "rh.el.0": "Don't squander your diamonds, {hitap}. When the castle falls, diamonds let me raise the walls once more. Once per battle.",
+  "rh.el.0": "Don’t squander your diamonds, {hitap}. When the castle falls, diamonds let me raise the walls once more. Once per battle.",
   "rh.gec": "Skip guide",
-  "rh.ilk.0": "{hitap}, the map of {k} lies before you. Every seal is a battlefield, and the enemy is burning them one by one, from the border to the capital.",
-  "rh.ilk.1": "The first fire was lit at the Border Outpost. Tap its seal: you will see who is coming, choose the hero at your side and march to battle.",
-  "rh.z1.0": "The outpost stands! Every victory earns stars: the less the castle bleeds, the more. Stars become Crown Points; they are all counted here.",
-  "rh.sandik": "The Herald's Chest is open: hear the herald out and there are diamonds inside. It refills every day.",
-  "rh.sandikH": "The Herald's Chest is open: tap it and take your diamonds. It refills every day.",
-  "rh.vaka": "I have written your victory into the Chronicle; read it whenever you wish.",
-  "rh.z1.1": "Every star is a Crown Point. In the Crown Tree I forge them into lasting power for your towers. Don't like it? Take the point back and spend it elsewhere.",
+  "rh.ilk.0": "{hitap}, the map of {k} lies before you. Every seal is a battlefield.",
+  "rh.ilk.1": "The first fire was lit at the Border Outpost. Tap its seal.",
+  "rh.z1.0": "The outpost stands! Stars become Crown Points: the less the castle bleeds, the more.",
+  "rh.sandik": "The Herald’s Chest is open: hear the herald out for diamonds.",
+  "rh.sandikH": "The Herald’s Chest is open: tap it for diamonds.",
+  "rh.vaka": "I wrote your victory into the Chronicle.",
+  "rh.z1.1": "Every star is a Crown Point. In the Crown Tree I forge them into lasting power for your towers. Don’t like it? Take the point back and spend it elsewhere.",
   "rh.z1.2": "My ravens will bring a new threat every dawn. The Daily Challenge: a different stage and a different rule each day. Keep the streak for seven days and the Undying Flame feat is yours.",
-  "rh.z1.3": "But first, the village. Wolves are prowling the mill; the next seal awaits you.",
+  "rh.z1.3": "The next seal awaits: wolves surround the mill.",
   "rh.z2.0": "Great foes leave relics behind when they fall. In the Hall of Glory you equip them and see your achievements and badges.",
-  "rh.z2.1": "The four of us are the kingdom's council. We grow stronger with every battle. Meet us in the Hero hall; before each battle you may bring a different one of us.",
+  "rh.z2.1": "The four of us are the kingdom’s council. We grow stronger with every battle. Meet us in the Hero hall; before each battle you may bring a different one of us.",
   "rh.z2.2": "I write every victory into the Chronicle. If you wonder what happened in a stage, you can read its story there again.",
   "rh.z3.0": "Each stage holds five stars: three from the campaign, one for a Heroic win and one for an Iron win. Both difficulties open in the battle plan of a stage you have won.",
   "rh.z8.0": "Garrik has fled, but the dead are waking in the north. Endless Siege is open: the waves never end, and every fifth brings a commander. The longer you hold, the higher your record.",
   "rh.z8.1": "A second relic slot has opened in the Hall of Glory. You can now wear two relics at once.",
   "daily.title": "Daily Challenge",
-  "daily.today": "Today's rule",
+  "daily.today": "Today’s rule",
   "daily.done": "Won today",
   "daily.locked": "Unlocks after the first stage",
   "daily.reward": "Daily Challenge reward: badge, treasure and diamonds",
@@ -7103,15 +7101,15 @@ var Ls = {
   "feat.odulElmas": "+{n}",
   "relic.kurt_disi": "Fang of the Great Wolf",
   "relic.kurt_disi.d": "Barracks soldiers strike {p}% faster.",
-  "relic.haydut_muhru": "Captain's Signet",
+  "relic.haydut_muhru": "Captain’s Signet",
   "relic.haydut_muhru.d": "Start each stage with {p}% more gold.",
   "relic.kuzgun_tuyu": "Raven Feather",
   "relic.kuzgun_tuyu.d": "Flying enemies take {p}% more damage.",
   "relic.ejder_kalbi": "Dragon Heart",
   "relic.ejder_kalbi.d": "Dragon Forge deals {p}% more damage.",
-  "relic.garrik_baltasi": "Garrik's Axe",
+  "relic.garrik_baltasi": "Garrik’s Axe",
   "relic.garrik_baltasi.d": "Your hero deals {p}% more damage.",
-  "relic.iskar_asasi": "Iskar's Staff",
+  "relic.iskar_asasi": "Iskar’s Staff",
   "relic.iskar_asasi.d": "Hero spells recharge {p}% faster.",
   "relic.buz_taci": "Crown of Ice",
   "relic.buz_taci.d": "Slowing effects last {p}% longer.",
@@ -7177,33 +7175,33 @@ var Ls = {
   "vaka.1.metin": "Before the morning mist had lifted, the forest by the border outpost filled with burning eyes. Never before had goblins marched in such order. That day the first towers rose and the first arrows flew. No one paid attention to the raven feathers around the dead goblins' necks. They should have.",
   "vaka.2": "While the Mill Burned",
   "vaka.2.metin": "The wolves came by night. As the mill burned, the villagers ran for the castle. Sarya told no one, but years ago her own village had burned like this, and no one had come. This time someone did. By morning everyone was asking the same question: who drove the wolves to the village?",
-  "vaka.3": "Pass of Ravens",
+  "vaka.3": "Raven Pass",
   "vaka.3.metin": "The raids came at the same hour, down the same road. The pass held; ballista bolts pierced the shields. With his last breath a dying bandit whispered: 'Bring down the crown.' No one understood that day. Thorgar, though, stared long at the bandits' steel.",
-  "vaka.4": "The Stone Bridge",
+  "vaka.4": "Stone Bridge",
   "vaka.4.metin": "On both banks of the Stone Bridge, the abandoned mines worked again. Armored bandits crowded the bridge but could not cross. On the back of a shield, the ghost of a scraped crest remained: a claw. Aldric recognized it, and pretended he did not.",
   "vaka.5": "Storm Hill",
   "vaka.5.metin": "On Storm Hill the sky went black with ravens; the mountain eagles brought them down one by one. Runes glowed in the ravens' eyes. Velmora recognized the spell, and for the first time, left a question unanswered.",
-  "vaka.6": "The Misty Swamp",
-  "vaka.6.metin": "In the misty swamp, shamans kept the fallen standing with sorcery. The alchemist's brews melted armor in the fog. The letter in the shaman's satchel bore a red claw seal and a single line: 'Open the gate. The crown will do the rest.' Aldric knew the seal: Garrik Redclaw, the man who once saved his life.",
-  "vaka.7": "The Raider Camp",
-  "vaka.7.metin": "Garrik's raider camp seethed behind its palisade. From the ramparts, Garrik called to his old friend: 'One day they will exile you too.' The waking rune stones empowered the towers, and the slimes melted in fire. The camp fell, but Garrik withdrew to his castle.",
-  "vaka.8": "Redclaw's Fortress",
-  "vaka.8.metin": "When the gates of Redclaw's castle broke, Garrik was not inside. Only an unfinished letter on his table and a claw carved into the wall. That night Sarya's ravens counted torches approaching by two roads. Garrik had not fled; he had withdrawn to return.",
+  "vaka.6": "Misty Marsh",
+  "vaka.6.metin": "In the misty marsh, shamans kept the fallen standing with sorcery. The alchemist’s brews melted armor in the fog. The letter in the shaman’s satchel bore a red claw seal and a single line: 'Open the gate. The crown will do the rest.' Aldric knew the seal: Garrik Redclaw, the man who once saved his life.",
+  "vaka.7": "Raider Camp",
+  "vaka.7.metin": "Garrik’s raider camp seethed behind its palisade. From the ramparts, Garrik called to his old friend: 'One day they will exile you too.' The waking rune stones empowered the towers, and the slimes melted in fire. The camp fell, but Garrik withdrew to his castle.",
+  "vaka.8": "Redclaw Keep",
+  "vaka.8.metin": "When the gates of Redclaw Keep broke, Garrik was not inside. Only an unfinished letter on his table and a claw carved into the wall. That night Sarya’s ravens counted torches approaching by two roads. Garrik had not fled; he had withdrawn to return.",
   "vaka.9": "Ash Rain",
   "vaka.9.metin": "Ash fell on the fields, though nothing burned. It drifted from Varhol, heavy with necromancy. Skeletons rose again each time they fell; only those that fell burning stayed down. When the battle ended, Velmora whispered: 'A master this skilled, only I could have trained.'",
-  "vaka.10": "The Stone Sentinels",
+  "vaka.10": "Stone Sentinels",
   "vaka.10.metin": "The statues of the old temple rose from their pedestals into the sky. After the battle, every pedestal bore the same seal: a purple skull. At last Velmora told them: Iskar had been her apprentice; she had taught him to listen to the dead, and she had him exiled.",
   "vaka.11": "Graveyard of Whispers",
-  "vaka.11.metin": "In the Graveyard of Whispers, the apprentice awaited his master. As Iskar withdrew, he laid the secret bare: the seal on the Bone King's tomb was not a stone but the kingdom's crown. If the crown fell, the seal would break. His first target was clear: Aldric's home, the North Keep.",
+  "vaka.11.metin": "In the Graveyard of Whispers, the apprentice awaited his master. As Iskar withdrew, he laid the secret bare: the seal on the Bone King’s tomb was not a stone but the kingdom’s crown. If the crown fell, the seal would break. His first target was clear: Aldric’s home, the North Keep.",
   "vaka.12": "Fall of the North Keep",
-  "vaka.12.metin": "Aldric's grandfather had raised the walls of the North Keep. That day Aldric knew he could not save the keep, but he could save its people. When the last villager passed the gate, he lowered his banner, but did not let it fall. 'We will return,' he said.",
+  "vaka.12.metin": "Aldric’s grandfather had raised the walls of the North Keep. That day Aldric knew he could not save the keep, but he could save its people. When the last villager passed the gate, he lowered his banner, but did not let it fall. 'We will return,' he said.",
   "vaka.13": "Ram and Shield",
-  "vaka.13.metin": "Thorgar set his forge in the valley and swung his hammer day and night. By dawn the shields were ready. Then he told the council his ancestors' secret: they had forged the crown, by melting down the Bone King's tomb seal. As long as the crown was worn, the seal would hold.",
+  "vaka.13.metin": "Thorgar set his forge in the valley and swung his hammer day and night. By dawn the shields were ready. Then he told the council his ancestors' secret: they had forged the crown, by melting down the Bone King’s tomb seal. As long as the crown was worn, the seal would hold.",
   "vaka.14": "Temple of Elements",
-  "vaka.14.metin": "Four powers slept in the Elemental Temple, but Velmora could wake only one. The choice decided the battle. The dead marching down three roads broke against the rune circle, and the crown's seal tightened once more. It was time to take back the North Keep.",
+  "vaka.14.metin": "Four powers slept in the Temple of Elements, but Velmora could wake only one. The choice decided the battle. The dead marching down three roads broke against the rune circle, and the crown’s seal tightened once more. It was time to take back the North Keep.",
   "vaka.15": "Retake the North Keep",
-  "vaka.15.metin": "They attacked at dawn. The rams marched on the gate, but the towers toppled them on the road; the new shields did not give a step. By noon the dead banners came down, and Aldric raised his own on his grandfather's battlements. The Bone King's army was already withdrawing toward his throne.",
-  "vaka.16": "The Bone Throne",
+  "vaka.15.metin": "They attacked at dawn. The rams marched on the gate, but the towers toppled them on the road; the new shields did not give a step. By noon the dead banners came down, and Aldric raised his own on his grandfather’s battlements. The Bone King’s army was already withdrawing toward his throne.",
+  "vaka.16": "Bone Throne",
   "vaka.16.metin": "Bone giants held the gate of the Bone Throne. Each one that fell spilled fresh dead from within, but at last the gate gave way. The road to the throne lay open, and its master was waiting.",
   "tac.okcu": "Archer Mastery",
   "tac.okcu.desc": "Archer towers deal +{x}% damage.",
@@ -7261,7 +7259,7 @@ var Ls = {
   "enemy.varholKnight": "Varhol Knight",
   "enemy.varholKnight.desc": "A heavily armored undead knight that mows down soldiers. Magic towers pierce the armor.",
   "enemy.ram": "Battering Ram",
-  "enemy.ram.desc": "Soldiers can't stop it; it takes 5 lives at the gate. Stack towers on the last stretch.",
+  "enemy.ram.desc": "Soldiers can’t stop it; it takes 5 lives at the gate. Stack towers on the last stretch.",
   "enemy.boneGiant": "Bone Giant",
   "enemy.boneGiant.desc": "Huge and tough. Releases 3 skeletons when it dies.",
   "enemy.iskar": "Iskar",
@@ -7339,6 +7337,15 @@ function sayiYaz(n) {
 function Ue() {
   return Jt;
 }
+// G1: yeni oyuncu açılıştan doğrudan ilk savaşa girer (kimlik/ad/kahraman seçimi İLK ZAFERDEN SONRA, Intro sahnesinde; ilk savaşta Aldric).
+// Eski kayıtlar (kimlik zaten seçilmiş) hep Harita'ya gider; ek kayıt alanı yok: "kimlik yok + 1. bölüm kazanılmış" = seçim bekliyor.
+function ilkSecimBekler() {
+  return !P().identity && (P().bestStars?.[1] ?? 0) > 0;
+}
+function acilisHedef() {
+  if (P().identity) return ["Map", { fade: !0 }];
+  return ilkSecimBekler() ? ["Intro", { fade: !0 }] : ["Battle", { stageId: 1 }];
+}
 function hk() {
   let t = P();
   return { hitap: m("hitap." + (t.identity || "commander")), k: t.kingdom || m("intro.kingdomDefault") };
@@ -7351,7 +7358,7 @@ function m(e, t) {
   return a;
 }
 // Türkçe büyük harfte yabancı özel isimler noktasız I ile yazılır (ALDRİC değil ALDRIC)
-var YABANCI_AD = ["Sir", "Aldric", "Ironshield", "Anvilfist", "Garrik", "Iskar", "Ravenseye"];
+var YABANCI_AD = ["Aldric", "Garrik", "Iskar"];
 function G(e) {
   if (Ue() !== "tr") return e.toLocaleUpperCase("en-US");
   let t = e.toLocaleUpperCase("tr-TR");
@@ -7974,7 +7981,7 @@ class Ze extends Phaser.Scene {
     return !!_e.giris || !!_e.yapimci;
   }
   static menuScene() {
-    return P().identity ? "Map" : "Intro";
+    return acilisHedef()[0];
   }
   preload() {
     geriYukle(this, ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf"]);
@@ -7993,7 +8000,8 @@ class Ze extends Phaser.Scene {
       (this.stage = this.add.container(T / 2, w / 2)),
       (this.burst = void 0));
     // dil değişince ana ekran videosuz, doğrudan bekleme hâlinde yeniden kurulur
-    if (d?.bekle) {
+    // video bir kez izlendiyse (acilisGoruldu) yeniden oynamaz: logo + BAŞLA doğrudan
+    if (d?.bekle || P().acilisGoruldu) {
       let lk = this.textures.exists("logo_seffaf") ? "logo_seffaf" : this.textures.exists("acilis_logo") ? "acilis_logo" : null;
       if (lk) {
         let lg = this.add.image(0, 0, lk);
@@ -8214,7 +8222,7 @@ class Ze extends Phaser.Scene {
       }),
       this.stage.add((this.kenarlar = this.softEdges())));
     let s = this.add
-      .text(T - Be - 48, 52, m("opening.skip"), {
+      .text(T - Be - 48, 52, m("opening.tap"), {
         fontFamily: D,
         fontStyle: "700",
         fontSize: "39px",
@@ -8226,9 +8234,10 @@ class Ze extends Phaser.Scene {
       .setInteractive({ useHandCursor: !0 });
     this.gecT = s;
     (s.input.hitArea.setTo(-30, -24, s.width + 60, s.height + 48),
-      this.tweens.add({ targets: s, alpha: 0.75, delay: 900, duration: 500 }),
+      this.tweens.add({ targets: s, alpha: 0.9, delay: 300, duration: 300, onComplete: () => (this.baslaGor = !0) }),
+      // G1: video TAM oynar (hız/kesme yok); BAŞLA istemi videonun üstünde ≈2 sn'de görünür, ilk dokunuşta doğrudan savaşa geçilir
       s.on("pointerup", () => {
-        (s.destroy(), e.setMute(!0), this.toWaiting());
+        (s.destroy(), e.setMute(!0), this.toWaiting(), this.baslaKap?.emit("pointerup"));
       }),
       e.once("complete", () => s.active && s.destroy()),
       this.time.delayedCall(15000, () => {
@@ -8264,6 +8273,8 @@ class Ze extends Phaser.Scene {
     gv ? videoHazirla(gv).finally(() => arkaBaslat(this)) : arkaBaslat(this);
     if (this.waiting || this.leaving) return;
     this.waiting = !0;
+    // acilis_goruldu: video bir kez izlenince sonraki açılışlarda hiç oynamaz, doğrudan BAŞLA (yeni yerel alan; kayıt biçimi aynı)
+    if (!P().acilisGoruldu) ((P().acilisGoruldu = !0), j());
     this.anaSahne(hemen);
     let e = this.intro;
     if (e && e.isPlaying()) {
@@ -8295,9 +8306,10 @@ class Ze extends Phaser.Scene {
       r = F(this, 0, 0, t, s, m(P().identity ? "opening.devam" : "opening.start"), () => {}, "gold", { size: 44 });
       (r.zone.disableInteractive(), (n = this.add.zone(0, 0, 1, 1)));
     }
+    this.baslaKap = a;
     (a.add([i, r, n]),
       a.setSize(t + 100, s + 40).setInteractive({ useHandCursor: !0 }),
-      this.tweens.add({ targets: a, alpha: 1, delay: 500, duration: 700 }),
+      this.tweens.add({ targets: a, alpha: 1, delay: 150, duration: 400 }),
       this.tweens.add({
         targets: a,
         scale: 1.06,
@@ -8451,7 +8463,7 @@ class Ze extends Phaser.Scene {
         let sil = (o) => (o.list && [...o.list].forEach(sil), gk.includes(o.texture?.key) && o.destroy());
         [...this.children.list].forEach(sil);
         sayfaBirak(this, gk);
-        this.scene.start(Ze.menuScene(), { fade: !0 });
+        this.scene.start(...acilisHedef());
       },
       yedek = setTimeout(gec, 1500);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => ((gecti = !0), clearTimeout(yedek)));
@@ -11727,7 +11739,7 @@ class ls extends Phaser.Scene {
     (seferKur(), it(e.lang),
       await Ua(),
       this.cameras.main.fadeOut(250, ...(uygulamaMi() ? [0, 0, 0] : [11, 9, 7])),
-      this.time.delayedCall(260, () => (Ze.available() ? this.scene.start("Opening", { fade: !0 }) : (arkaBaslat(this), arkaBekle(() => this.scene.start(Ze.menuScene(), { fade: !0 }))))));
+      this.time.delayedCall(260, () => (Ze.available() ? this.scene.start("Opening", { fade: !0 }) : (arkaBaslat(this), arkaBekle(() => this.scene.start(...acilisHedef()))))));
   }
 }
 async function Ua() {
@@ -12403,7 +12415,7 @@ class ms extends Phaser.Scene {
       t = null,
       s = Xt(this, T / 2, w - 74, 380, 86, m("common.continue"), () => {
         if (!t) return;
-        ((P().identity = t), j(), this.stepName());
+        ((this.kimlikSecim = t), this.stepName());
       });
     s.setAlpha(0).disableInteractive();
     let ipc = this.add.text(T / 2, w - 66, m("intro.kartSec"), z(32, "#e9e1cc", "800")).setOrigin(0.5).setShadow(0, 2, "#000", 6, !1, !0);
@@ -12622,9 +12634,11 @@ class ms extends Phaser.Scene {
       this.layer.add(this.add.text(T / 2, 234, m("intro.heroNote"), z(30, "#b9c2d6", "700")).setOrigin(0.5)));
     let e = [],
       t = null,
-      s = Xt(this, T / 2, w - 68, 420, 82, m("intro.toBattle"), () => {
+      s = Xt(this, T / 2, w - 68, 420, 82, m((P().bestStars?.[1] ?? 0) > 0 ? "common.continue" : "intro.toBattle"), () => {
         if (!t) return;
-        ((P().hero = t),
+        // kimlik seçimin SONUNDA yazılır: yarım kalırsa (uygulama kapanırsa) seçim baştan sorulur
+        ((P().identity = this.kimlikSecim ?? P().identity ?? "commander"),
+          (P().hero = t),
           (P().ilkKahraman = t),
           (P().katilan = [t]),
           j(),
@@ -15237,8 +15251,9 @@ function basarimGoster() {
   let W = 900,
     H = 260,
     sonuc = e.sys.settings.key === "Hud" && e.sonucEkrani,
-    SK = sonuc ? Phaser.Math.Clamp((O / 2 - 270) / W, 0.55, 0.92) : 1,
-    X0 = sonuc ? O - (W * SK) / 2 - 8 : e.sys.settings.key === "Hud" ? O / 2 : T / 2,
+    SK = sonuc ? Phaser.Math.Clamp((O / 2 - 215) / W, 0.55, 1) : 1,
+    X0 = sonuc ? (W * SK) / 2 + 8 : // N171: sonuç ekranında sol üst boşlukta (sağdaki Savaş Raporu başlığını örtmesin)
+       e.sys.settings.key === "Hud" ? O / 2 : T / 2,
     HY = sonuc ? (H * SK) / 2 + 6 : e.modalOpen ? H / 2 + 14 : 200,
     c = e.add.container(X0, -H).setDepth(9500).setScale(SK),
     g = e.add.graphics();
@@ -15809,6 +15824,8 @@ class _s extends Phaser.Scene {
     geriYukle(this, ["harita_cag1", "harita_cag2", "dunya_cag1_genis", "dunya_cag2_genis", "brf_brifing_harita_cercevesi"]);
   }
   create(e) {
+    // G1: ilk zaferden sonra, harita açılmadan önce krallık/kahraman seçimi (yalnız yeni oyuncu; eski kayıt etkilenmez)
+    if (ilkSecimBekler()) return void this.scene.start("Intro", { fade: !0 });
     this.time.delayedCall(6000, () => siradakiIndir(this));
     this.cameras.main.fadeIn(e?.fade ? 900 : 260, 0, 0, 0);
     (Ge(this),
@@ -17724,7 +17741,7 @@ class _s extends Phaser.Scene {
         );
       });
       t.add(Kutu(this, 0, PH / 2 - 92, m("secim.dusen"), "uyari", { boy: 24, hiza: "center", kok: [0.5, 0.5] }));
-      return (t.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [t]);
+      return (t.add(ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())), [t]);
     });
   }
   stagePanel(e) {
@@ -18246,7 +18263,7 @@ class _s extends Phaser.Scene {
       return (
         h(),
         t.add(sb),
-        t.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())),
+        t.add(ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())),
         // brifing büyük açılır: ekranın tüm yüksekliğini kullanır (pencere sığdırma gerekirse küçültür)
         // brifing tam boy açılır: üst çubuk gizlenir (yarım örtülmesin), pencere her şeyiyle birlikte büyür
         ((t.ustPay = 18), (t.ustGizle = !0)),
@@ -18369,7 +18386,8 @@ class _s extends Phaser.Scene {
             AD = (RW - S) / (KOL - 1),
             sayfaN = Math.max(1, Math.ceil(liste.length / (KOL * SAT)));
           sayfa = Math.min(sayfa, sayfaN - 1);
-          if (!liste.length) ic.add(this.add.text(RX0 + RW / 2, (UST + PH / 2) / 2, m("gan.bosK", { ad: m(he[hero].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0] }), { ...z(26, "#b9b29e", "700"), align: "center", wordWrap: { width: RW - 60, useAdvancedWrap: !0 } }).setOrigin(0.5));
+          if (!liste.length && M("ikon_hazine")) ic.add(wt(C(this, RX0 + RW / 2, (UST + PH / 2) / 2 - 120, "ikon_hazine", 1), 120).setAlpha(0.7)); // boş durum: simge metni dengeler
+          if (!liste.length) ic.add(this.add.text(RX0 + RW / 2, (UST + PH / 2) / 2 + 30, m("gan.bosK", { ad: m(he[hero].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0] }), { ...z(26, "#b9b29e", "700"), align: "center", wordWrap: { width: RW - 60, useAdvancedWrap: !0 } }).setOrigin(0.5));
           liste.slice(sayfa * KOL * SAT, (sayfa + 1) * KOL * SAT).forEach((g, i) => ic.add(kart(g, RX0 + S / 2 + (i % KOL) * AD, UST + S / 2 + Math.floor(i / KOL) * (S + 22), S)));
           if (sayfaN > 1) {
             let py = UST + 2 * (S + 22) + 10;
@@ -18448,7 +18466,7 @@ class _s extends Phaser.Scene {
       ((this.cantaSec = (id) => ((secili = id), ganimetBul(id) && (ganimetBul(id).yeni = !1), ciz())), ciz());
       // eşya çizimleri ilk açılışta arkadan gelir; gelince bir kez yeniden çiz
       sayfaIste(this, [...new Set(canta().map(ganimetCizimAnahtar))].filter(M), () => e.active && ciz());
-      return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
+      return (e.add(ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())), [e]);
     });
   }
   heroPanel() {
@@ -18561,56 +18579,56 @@ class _s extends Phaser.Scene {
             if (!n) k.setScale(0.96);
           }));
       };
-      return (t(), e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
+      return (t(), e.add(ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())), [e]);
     }));
   }
   // Krallık Gücü: kaynaklara göre döküm ve asalet unvanları (güç eşikleri)
   gucPanel() {
     this.openModal(() => {
-      let PW = 1600,
-        PH = 800,
+      // N151/A3: sayılar plakada (yazıya göre büyüyen Plaka), yazılar rol boyunda; pencere satır aralığı için uzadı
+      let PW = 1720,
+        PH = 860,
         e = this.add.container(T / 2, w / 2 + 10),
         kg = kralGucu(),
-        LX = -PW / 2 + 90;
+        LX = -PW / 2 + 90,
+        solda = (c, x) => ((c.x = x + c.getBounds().width / 2), c);
       (e.add(pe(this, 0, 0, PW, PH, m("guc.baslik"))), e.add(this.add.zone(0, 0, PW, PH).setInteractive()));
       let ik = M("guc_amblemi") ? "guc_amblemi" : "ikon_kilic";
-      e.add(wt(C(this, LX + 70, -PH / 2 + 200, ik, 1), 110));
-      e.add(this.add.text(LX + 150, -PH / 2 + 180, kg.toplam.toLocaleString(Ue()), { fontFamily: DD, fontStyle: "900", fontSize: "60px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0, 0.5));
-      e.add(this.add.text(LX + 152, -PH / 2 + 232, G(m("guc.krallik")), { ...rolStil("bolum_basligi") }).setOrigin(0, 0.5).setLetterSpacing(2));
+      e.add(wt(C(this, LX + 70, -PH / 2 + 190, ik, 1), 110));
+      e.add(solda(Plaka(this, 0, -PH / 2 + 190, "z_fiyat_plakasi", kg.toplam.toLocaleString(Ue()), "gucToplam", { enAz: 104 }), LX + 150));
+      e.add(Kutu(this, LX + 152, -PH / 2 + 268, G(m("guc.krallik")), "bolum", { boy: 26, harf: 2, kok: [0, 0.5] }));
       ["kahraman", "yetenek", "run", "emanet", "ganimet", "usta", "tac"].forEach((k, i) => {
-        let y = -PH / 2 + 310 + i * 58;
-        e.add(this.add.text(LX, y, m("guc.k." + k), z(26, "#e9e1cc", "800")).setOrigin(0, 0.5));
-        e.add(this.add.text(LX + 600, y, kg.d[k].toLocaleString(Ue()), z(26, "#f4dc90", "900")).setOrigin(1, 0.5));
-        let g = this.add.graphics();
-        (g.destroy(), e.add(this.add.image(LX + 300, y + 30, "ayrac").setDisplaySize(600, 20).setAlpha(0.6)));
+        let y = -PH / 2 + 340 + i * 66;
+        e.add(Kutu(this, LX, y, m("guc.k." + k), "gucSatirAd", { boy: 26, kok: [0, 0.5] }));
+        e.add(Plaka(this, LX + 725, y, "z_fiyat_plakasi", kg.d[k].toLocaleString(Ue()), "gucSatirDeger", { boy: 26, gen: 190, enAz: 58 }));
+        e.add(this.add.image(LX + 400, y + 33, "ayrac").setDisplaySize(800, 12).setAlpha(0.6));
       });
       // asalet unvanları: güç eşiklerine bağlı gerçek ilerleme; her yeni unvan bir kez elmas getirir
-      let RX = 80,
+      let RX = 130,
         ui = unvanNo(kg.toplam),
         sv = P();
       if (ui > (sv.unvanOdul ?? 0)) {
         let kaz = (ui - (sv.unvanOdul ?? 0)) * UNVAN_ELMAS;
         ((sv.unvanOdul = ui), (sv.diamonds += kaz), j(), this.time.delayedCall(500, () => this.toast(m("unvan.odul", { u: m("unvan." + ui), n: kaz }))), this.plakaYenile?.());
       }
-      e.add(this.add.text(RX, -PH / 2 + 150, G(m("unvan.baslik")), { ...rolStil("bolum_basligi") }).setLetterSpacing(3));
+      e.add(Kutu(this, RX, -PH / 2 + 150, G(m("unvan.baslik")), "bolum", { boy: 26, harf: 3, kok: [0, 0.5] }));
       let bas = Math.max(0, Math.min(UNVAN.length - 7, ui - 3));
       UNVAN.slice(bas, bas + 7).forEach((esik, i) => {
         let k = bas + i,
-          y = -PH / 2 + 232 + i * 62,
+          y = -PH / 2 + 240 + i * 66,
           ben = k === ui,
           gecti = k < ui,
-          g = this.add.graphics();
-        if (ben) e.add(this.add.nineslice(RX + 300, y, "z_fiyat_plakasi", void 0, 684 / 0.6, 66 / 0.6, 40, 40, 28, 28).setScale(0.6));
-        else if (k !== ui - 1) e.add(this.add.image(RX + 300, y + 30, "ayrac").setDisplaySize(600, 20).setAlpha(0.55));
-        e.add(g);
+          rol = ben ? "unvanBen" : gecti ? "unvanGecti" : "unvanKilit";
+        if (ben) e.add(this.add.nineslice(RX + 220, y, "z_fiyat_plakasi", void 0, 440 / 0.6, 62 / 0.6, 40, 40, 28, 28).setScale(0.6));
+        else if (k !== ui - 1) e.add(this.add.image(RX + 300, y + 33, "ayrac").setDisplaySize(600, 12).setAlpha(0.55));
         if (gecti || ben) e.add(muhur(this, RX + 28, y, 17));
         else e.add(M("muhur_bos") ? wt(this.add.image(RX + 28, y, "muhur_bos"), 36) : this.add.circle(RX + 28, y, 15).setStrokeStyle(2, 9074280, 0.8));
-        e.add(sigdir(this.add.text(RX + 70, y, m("unvan." + k), z(27, ben ? "#ffe6a0" : gecti ? "#e9e1cc" : "#8d8676", "900")).setOrigin(0, 0.5), 330));
-        e.add(this.add.text(RX + 590, y, esik.toLocaleString(Ue()), z(26, ben ? "#ffe6a0" : gecti ? "#c9c2ae" : "#8d8676", "900")).setOrigin(1, 0.5));
+        e.add(Kutu(this, RX + 70, y, m("unvan." + k), rol, { boy: 27, kok: [0, 0.5] }));
+        e.add(Plaka(this, RX + 495, y, "z_fiyat_plakasi", esik.toLocaleString(Ue()), rol + "Esik", { boy: 26, gen: 190, enAz: 58 }));
       });
       let son = UNVAN[ui + 1];
-      e.add(sigdir(this.add.text(RX + 300, PH / 2 - 112, son ? m("unvan.hedef", { u: m("unvan." + (ui + 1)), n: (son - kg.toplam).toLocaleString(Ue()), e: UNVAN_ELMAS }) : m("unvan.zirve"), { ...z(25, "#f2d98a", "900"), align: "center" }).setOrigin(0.5), 640));
-      return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
+      e.add(Kutu(this, RX + 300, PH / 2 - 112, son ? m("unvan.hedef", { u: m("unvan." + (ui + 1)), n: (son - kg.toplam).toLocaleString(Ue()), e: UNVAN_ELMAS }) : m("unvan.zirve"), "hedef", { boy: 25, hiza: "center", sar: 640, kok: [0.5, 0.5] }));
+      return (e.add(ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())), [e]);
     });
   }
   // Kahraman geliştirme: yıldız (elmas), yetenek ağacı (seviye puanı), rün yuvaları, eğitim (hazine)
@@ -18722,7 +18740,7 @@ class _s extends Phaser.Scene {
             ic.add(sigdir(this.add.text(RX + 84, yy + 23, !acik ? m("spell.unlockAt", { n: l.unlockStage }) : d === ULT_IDX[h] && y < 5 ? m("gel.ust5") : ust ? m("gel.ustAcik") : m("gel.hazir"), z(26, "#d8d0bc", "800")).setOrigin(0, 0.5), 368));
           });
         };
-      return (ciz(), e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.heroPanel())), [e]);
+      return (ciz(), e.add(ds(this, ...KapatYer(this, PW, PH), () => this.heroPanel())), [e]);
     }));
   }
   // bir hedefin (kule türü ya da kahraman) rün yuvaları: dokununca envanterden rün seçilir; dolu yuvaya dokununca çıkar
@@ -18946,7 +18964,7 @@ class _s extends Phaser.Scene {
             ic.add(!var_ && M("ikon_soru") ? wt(this.add.image(x, y + 30 - 18, "ikon_soru"), 72) : this.add.text(x, y + 30 + 64, var_ ? ("") : "?", { ...rolStil("baslik_altin") }).setOrigin(0.5));
             if (!var_ && M("ikon_kilit")) ic.add(wt(C(this, x, y + 30 + 0.335 * 208, "ikon_kilit", 1), 36));
               if (var_ && takili && M("ikon_tamam")) ic.add(this.add.image(x, y + 94, "ikon_tamam").setDisplaySize(30, 30));
-            ic.add(kutu(this.add.text(x, y + 136, var_ ? m("relic." + k) : m("glory.lockedRelic", { n: EMANET[k] }), { ...z(26, var_ ? "#f4dc90" : "#a39b8a", "800"), align: "center", lineSpacing: -4 }).setOrigin(0.5, 0), 200, 64, 22));
+            ic.add(kutu(this.add.text(x, y + 136, var_ ? m("relic." + k) : m("glory.lockedRelic", { n: EMANET[k] }), { ...z(26, var_ ? "#f4dc90" : "#a39b8a", "800"), align: "center", lineSpacing: -4 }).setOrigin(0.5, 0), 218, 104, 39));
             let zn = this.add.zone(x, y + 60, 200, 280).setInteractive({ useHandCursor: !0 });
             (zn.on("pointerup", () => {
               if (!var_) return;
@@ -19101,7 +19119,7 @@ class _s extends Phaser.Scene {
             }
           });
         };
-      return (ciz(sekme), e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
+      return (ciz(sekme), e.add(ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())), [e]);
     });
   }
   // ---- Kraliyet Hazinedarı (mağaza) ----
@@ -19258,7 +19276,7 @@ class _s extends Phaser.Scene {
         }
       }
       demoOdeme() && e.add(kutu(this.add.text(LX, PH / 2 - 150, m("mg.demo"), { ...z(28, "#9aa3b8", "700"), align: "center" }).setOrigin(0.5, 0), LW, 70, 24));
-      return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
+      return (e.add(ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())), [e]);
     }));
   }
   // N142: ilk boss zaferinin ardından bir kez açılan süreli Başlangıç Paketi teklifi
@@ -19269,7 +19287,7 @@ class _s extends Phaser.Scene {
     this.agirYeni = AG;
     this.openModal(() => {
       let PW = 1100,
-        PH = 760,
+        PH = 800,
         e = this.add.container(T / 2, w / 2 + 14),
         saat = Math.ceil(Gelir.teklifKalan(P(), Date.now()) / 3600e3),
         yazi = (y, s, stil) => {
@@ -19278,22 +19296,22 @@ class _s extends Phaser.Scene {
         };
       (e.add(pe(this, 0, 0, PW, PH, m("teklif.baslik"))), e.add(this.add.zone(0, 0, PW, PH).setInteractive()));
       if (this.textures.exists("baslangic_paketi_afisi")) {
-        let af = this.add.image(0, -130, "baslangic_paketi_afisi");
+        let af = this.add.image(0, -190, "baslangic_paketi_afisi");
         // afişin sağ yarısı yazı için boş bırakılmış: burada yalnız sandıklı sol bölümü ortalanır
         (af.setScale(250 / af.height).setCrop(0, 0, af.width * 0.52, af.height), af.setX(af.displayWidth * 0.24), e.add(af));
       }
-      yazi(50, m("teklif.soz"), z(30, "#e9e1cc", "700"));
-      yazi(146, m("mg.baslangic") + "\n" + m("mg.baslangicIc").replace("\n", " "), { ...z(34, "#ffe6a0", "800"), stroke: "#1a1206", strokeThickness: 5 });
-      yazi(222, m("teklif.sure", { n: saat }), z(28, "#ffb08f", "800"));
+      yazi(-10, m("teklif.soz"), z(30, "#e9e1cc", "700"));
+      yazi(86, m("mg.baslangic") + "\n" + m("mg.baslangicIc").replace("\n", " "), { ...z(34, "#ffe6a0", "800"), stroke: "#1a1206", strokeThickness: 5 });
+      yazi(162, m("teklif.sure", { n: saat }), z(28, "#ffb08f", "800"));
       let fiyat = magazaFiyati("baslangic");
-      e.add(F(this, -180, 300, 320, 92, fiyat, () => this.satinAl("baslangic", -180, 300, e), "gold", { size: 32 }));
-      e.add(F(this, 180, 300, 300, 92, m("teklif.sonra"), () => (V("ui_tik"), this.closeModal()), "stone", { size: 30 }));
+      e.add(F(this, -180, 250, 320, 92, fiyat, () => this.satinAl("baslangic", -180, 250, e), "gold", { size: 32 }));
+      e.add(F(this, 180, 250, 300, 92, m("teklif.sonra"), () => (V("ui_tik"), this.closeModal()), "stone", { size: 30 }));
       // pencere kapanınca (satın alınmadıysa) sıradaki bölümün brifingi açılır
       sonraki &&
         e.once("destroy", () => {
           this.time.delayedCall(200, () => this.scene.isActive() && !this.modal.length && !P().magaza?.baslangic && this.stagePanel(ce.find((q) => q.id === sonraki)));
         });
-      return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
+      return (e.add(ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())), [e]);
     });
     ((P().teklif.gosterildi = !0), j());
   }
@@ -19381,14 +19399,14 @@ class _s extends Phaser.Scene {
             (g.fillStyle(0, 0.45), g.fillRoundedRect(-KW / 2, -KH / 2, KW, KH, 26), g.lineStyle(3, o.hazir ? 14200904 : 6052956, 1), g.strokeRoundedRect(-KW / 2, -KH / 2, KW, KH, 26), c.add(g));
           }
           o.ust(c);
-          c.add(sigdir(this.add.text(0, -KH / 2 + 214, G(o.ad), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: o.acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2), KW - 124));
+          c.add(sigdir(this.add.text(0, -KH / 2 + 192, G(o.ad), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: o.acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2), KW - 124));
           // açıklama satır satır: her satır tek satır kalır, sığmazsa küçülür (satır kayması yok)
-          [].concat(o.d).forEach((sat, k) => c.add(sigdir(this.add.text(0, -KH / 2 + 268 + k * 42, sat, z(30, k ? "#ffcf7a" : "#e9e1cc", "800")).setOrigin(0.5), KW - 104)));
+          [].concat(o.d).forEach((sat, k) => c.add(sigdir(this.add.text(0, -KH / 2 + 238 + k * 40, sat, z(30, k ? "#ffcf7a" : "#e9e1cc", "800")).setOrigin(0.5), KW - 104)));
           if (o.odul) {
             // "40 hazine · 50 elmas": iki ayrı ödül iki satır, her satırın kendi simgesi (tek elmas simgesi hazineyi de elmas gibi gösteriyordu)
             let sat = o.odul.split(" \u00b7 ");
             sat.forEach((yazi, q) => {
-              let oy = sat.length > 1 ? KH / 2 - 218 + q * 44 : KH / 2 - 196,
+              let oy = sat.length > 1 ? KH / 2 - 246 + q * 44 : KH / 2 - 222,
                 ik = sat.length > 1 && q === 0 ? "ikon_hazine" : o.odulIk,
                 oyz = this.add.text(0, oy, yazi, z(30, "#ffd27a", "900")).setOrigin(0, 0.5),
                 ow = (M(ik) ? 54 : 0) + oyz.width;
@@ -19397,7 +19415,7 @@ class _s extends Phaser.Scene {
               c.add(oyz);
             });
           }
-          c.add(F(this, 0, KH / 2 - 96, 320, 84, o.dugme, () => (o.hazir ? (V("ui_tik"), o.git()) : this.toast(o.neden)), o.hazir ? "gold" : "stone", { size: 30 }));
+          c.add(F(this, 0, KH / 2 - 124, 320, 84, o.dugme, () => (o.hazir ? (V("ui_tik"), o.git()) : this.toast(o.neden)), o.hazir ? "gold" : "stone", { size: 30 }));
         };
       if (sekme === "sefer") {
         let rozetUst = (ad, acik, bitti) => (c) => {
@@ -19484,7 +19502,7 @@ class _s extends Phaser.Scene {
           });
         });
       }
-      return [t, ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())].map((o, i) => (i === 1 ? (o.setPosition(T / 2 + PW / 2 - 66, w / 2 + 30 - PH / 2 + 64), o) : o));
+      return [t, ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())].map((o, i) => (i === 1 ? (o.setPosition(...KapatYer(this, PW, PH, T / 2, w / 2 + 30)), o) : o));
     });
   }
   // mini oyun çerçevesi: arka plan resmi, başlık, kapatma; oyun alanı kabın içinde
@@ -19625,7 +19643,7 @@ class _s extends Phaser.Scene {
           this.time.delayedCall(260, () => (kilit = !1));
         });
       });
-      return [t, ds(this, T / 2 + PW / 2 - 66, w / 2 + 20 - PH / 2 + 64, () => this.closeModal())];
+      return [t, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 20), () => this.closeModal())];
     });
   }
   // OKÇU TALİMİ: 30 saniye; beliren hedeflere dokun, geçen kuzgun üç puan
@@ -19692,7 +19710,7 @@ class _s extends Phaser.Scene {
         });
       t.once("destroy", () => (saat.remove(), ks.remove(), sy.remove()));
       hedef();
-      return [t, ds(this, T / 2 + PW / 2 - 66, w / 2 + 20 - PH / 2 + 64, () => this.closeModal())];
+      return [t, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 20), () => this.closeModal())];
     });
   }
   // HAZİNE MAHZENİ: 12 kart, 6 eş; 18 açılışta bul. Her eş hazine, hepsi elmas
@@ -19747,56 +19765,34 @@ class _s extends Phaser.Scene {
           });
         });
       });
-      return [t, ds(this, T / 2 + PW / 2 - 66, w / 2 + 20 - PH / 2 + 64, () => this.closeModal())];
+      return [t, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 20), () => this.closeModal())];
     });
   }
   settings() {
+    // N171/A3: pencere iki sütun; ekrana sığar (ölçek 1), yazı küçülmez
     ((this._ambTur = "mum"), this.openModal(() => {
-      let e = this.add.container(T / 2, w / 2);
-      (e.add(pe(this, 0, 0, 880, 1000, m("settings.title"))),
-        e.add(this.add.zone(0, 0, 880, 1000).setInteractive()));
-      let a = sesAnahtari(this, -170, -332, "music"),
-        i = sesAnahtari(this, 170, -332, "sfx");
+      let PW = 1400,
+        PH = 780,
+        e = this.add.container(T / 2, w / 2);
+      (e.add(pe(this, 0, 0, PW, PH, m("settings.title"))), e.add(this.add.zone(0, 0, PW, PH).setInteractive()));
+      let a = sesAnahtari(this, -250, -215, "music"),
+        i = sesAnahtari(this, 250, -215, "sfx");
       (e.add([a, i]),
-        e.add(
-          F(
-            this,
-            0,
-            -164,
-            480,
-            100,
-            m("hud.language"),
-            () => {
-              (it(Ue() === "tr" ? "en" : "tr"), (P().lang = Ue()), j(), this.scene.restart());
-            },
-            "blue",
-            { size: 32 },
-          ),
-        ));
+        e.add(F(this, -350, -40, 480, 100, m("hud.language"), () => (it(Ue() === "tr" ? "en" : "tr"), (P().lang = Ue()), j(), this.scene.restart()), "blue", { size: 32 })));
       let t = !1,
-        s = F(
-          this,
-          0,
-          216,
-          480,
-          100,
-          m("settings.reset"),
-          () => {
-            if (!t) {
-              ((t = !0), s.setLabel(m("settings.resetConfirm")));
-              return;
-            }
-            (Zs(), this.scene.start("Intro"));
-          },
-          "red",
-          { size: 28 },
-        );
+        s = F(this, -350, 250, 480, 100, m("settings.reset"), () => {
+          if (!t) {
+            ((t = !0), s.setLabel(m("settings.resetConfirm")));
+            return;
+          }
+          (Zs(), this.scene.start(...acilisHedef()));
+        }, "red", { size: 28 });
       return (
         e.add(s),
-        e.add(F(this, 0, -18, 480, 100, m("destek.dugme"), () => destekAc(), "blue", { size: 28 })),
-        e.add(Kutu(this, 0, 70, DESTEK_EPOSTA, "eposta", { boy: 27, kok: [0.5, 0.5], sigdir: 540 })),
+        e.add(F(this, 270, -40, 540, 100, m("destek.dugme"), () => destekAc(), "blue", { size: 28 })),
+        e.add(Kutu(this, 0, 70, DESTEK_EPOSTA, "eposta", { boy: 27, kok: [0.5, 0.5] })),
         e.add(Kutu(this, 0, 116, m("opening.bilgi.3", { v: SURUM }), "soluk", { boy: 28, kok: [0.5, 0.5] })),
-        e.add(F(this, 0, 364, 300, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
+        e.add(F(this, 350, 250, 480, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
         [e]
       );
     }));
@@ -26020,7 +26016,7 @@ class Rs extends Phaser.Scene {
 // hikâye: yeni sefer sahneleri (HY) önce; yoksa haritanın ilk ziyaretindeki eski sahne
 var HY = {
   199: { pre: [{ speaker: "velmora", key: "hy.199.pre.0" }, { speaker: "kizilHaberci", key: "hy.199.pre.1" }, { speaker: "aldric", key: "hy.199.pre.2" }], post: [{ speaker: "kizilHaberci", key: "hy.199.post.0" }, { speaker: "velmora", key: "hy.199.post.1" }, { speaker: "sarya", key: "hy.199.post.2" }] },
-  1: { pre: [{ speaker: "aldric", key: "hy.1.pre.0" }, { speaker: "sarya", key: "hy.1.pre.1" }, { speaker: "thorgar", key: "hy.1.pre.2" }, { speaker: "velmora", key: "hy.1.pre.3" }], post: [{ speaker: "sarya", key: "hy.1.post.0" }, { speaker: "aldric", key: "hy.1.post.1" }] },
+  1: { pre: [{ speaker: "aldric", key: "hy.1.pre.0" }, { speaker: "sarya", key: "hy.1.pre.1" }], post: [{ speaker: "sarya", key: "hy.1.post.0" }, { speaker: "aldric", key: "hy.1.post.1" }] },
   2: { pre: [{ speaker: "villager", key: "hy.2.pre.0" }, { speaker: "sarya", key: "hy.2.pre.1" }, { speaker: "thorgar", key: "hy.2.pre.2" }], post: [{ speaker: "villager", key: "hy.2.post.0" }, { speaker: "aldric", key: "hy.2.post.1" }] },
   3: { pre: [{ speaker: "sarya", key: "hy.3.pre.0" }, { speaker: "aldric", key: "hy.3.pre.1" }, { speaker: "velmora", key: "hy.3.pre.2" }], post: [{ speaker: "thorgar", key: "hy.3.post.0" }, { speaker: "sarya", key: "hy.3.post.1" }] },
   4: { pre: [{ speaker: "aldric", key: "hy.4.pre.0" }, { speaker: "sarya", key: "hy.4.pre.1" }, { speaker: "thorgar", key: "hy.4.pre.2" }], post: [{ speaker: "sarya", key: "hy.4.post.0" }, { speaker: "velmora", key: "hy.4.post.1" }, { speaker: "aldric", key: "hy.4.post.2" }] },
@@ -27531,8 +27527,8 @@ class Os extends Phaser.Scene {
       },
       i = [
         { text: m("tut.1"), waitFor: "buildMenu", highlight: s },
-        { text: m("tut.2"), waitFor: "built:archer", highlight: () => this.tutSecenek("archer") },
-        { text: m("tut.3"), waitFor: "built:barracks", highlight: a },
+        { text: m("tut.2"), waitFor: "built:archer", highlight: () => this.tutSecenek("archer") ?? s() },
+        { text: m("tut.3"), waitFor: "built:barracks", highlight: () => this.tutSecenek("barracks") ?? a() },
         { text: m("tut.4"), waitFor: "next", auto: 7 },
         { text: m("tut.5"), waitFor: "waveStarted", auto: 14 },
         { text: m("tut.6"), waitFor: "next", auto: 7 },
@@ -27561,7 +27557,7 @@ class Os extends Phaser.Scene {
     if (M("panel_kucuk")) (r.destroy(), s.add(us(this, 952, i + 12)));
     else (r.fillStyle(0, 0.5), r.fillRoundedRect(-466, -i / 2 + 8, 940, i, 20), r.fillStyle(660528, 0.97), r.fillRoundedRect(-470, -i / 2, 940, i, 20), r.lineStyle(4, 14200904, 1), r.strokeRoundedRect(-470, -i / 2, 940, i, 20), s.add(r));
     (a.setY(-a.height / 2 + 24), a.setColor("#f1e7cd"), s.add(a));
-    // konuşan: Sir Aldric (krallığın kalkanı, oyuncunun sağ kolu)
+    // konuşan: Sör Aldric (krallığın kalkanı, oyuncunun sağ kolu)
     (s.add(Ae(this, -385, 0, 58, "kahraman_aldric_portre", he.aldric.color ?? 9075298)),
       M("brf_kahraman_yuva_secili") && s.add(this.add.image(-385, 0, "brf_kahraman_yuva_secili").setScale((58 * 2) / 0.6 / this.textures.get("brf_kahraman_yuva_secili").getSourceImage().width)),
       s.add(this.add.text(-284, -a.height / 2 - 10, G(m(he.aldric.nameKey)), { ...rolStil("baslik_altin") }).setOrigin(0, 0.5).setLetterSpacing(2)));
@@ -28279,7 +28275,7 @@ class Os extends Phaser.Scene {
       // kılıçlı düğme çerçevenin iç kenarını geçmez
       let sd = savasDugmesi(this, yanda !== null ? (hb ? 222 : 0) : hb ? 326 : 290, BYB - 6, yanda !== null ? 450 : hb ? 300 : 370, m("end.next"), () =>
         // bekleyen zafer teklifi haritada gösterilir, ardından sıradaki bölümün brifingi açılır
-        Gelir.teklifBekliyor(P(), Date.now()) ? this.b.scene.start("Map", { secimAc: h.id }) : this.b.scene.start("Battle", { stageId: h.id }),
+        Gelir.teklifBekliyor(P(), Date.now()) || ilkSecimBekler() ? this.b.scene.start("Map", { secimAc: h.id }) : this.b.scene.start("Battle", { stageId: h.id }),
       );
       (o.add(sd), this.tweens.add({ targets: sd, scale: 1.035, duration: 900, yoyo: !0, repeat: -1, ease: "Sine.InOut", delay: 2200 }));
     }
@@ -28467,12 +28463,12 @@ function reklamIzle(e, yer) {
       ac = e.add.text(0, 0, m("reklam.demo"), { ...z(26, "#e9e1cc", "700"), align: "center", lineSpacing: 4, wordWrap: { width: 740, useAdvancedWrap: !0 } }).setOrigin(0.5, 0);
     kutu(ac, 740, 250, 30);
     let MH = 120,
-      PH = 110 + MH + 16 + ac.displayHeight + 22 + 76 + 22 + 90 + 44,
+      PH = 110 + MH + 16 + ac.displayHeight + 22 + 76 + 22 + 96 + 96,
       top = -PH / 2,
       yM = top + 110 + MH / 2,
       yT = top + 110 + MH + 16,
       yS = yT + ac.displayHeight + 22 + 38,
-      yD = yS + 38 + 22 + 45;
+      yD = yS + 38 + 22 + 48;
     p.add(pe(e, 0, 0, 820, PH, m("reklam.geliyor")));
     M(rk) && p.add(wt(C(e, 0, yM, rk, 1), rk === "haberci_mektup" ? MH : 90));
     ac.setY(yT);

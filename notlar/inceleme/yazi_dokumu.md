@@ -2,10 +2,11 @@
 
 | rol | yazı sayısı | küçük (<39) | kontrast <4.5 | farklı boy sayısı |
 |---|---|---|---|---|
-| deger | 438 | 0 | 10 | 20 |
-| dugme | 274 | 12 | 0 | 17 |
-| etiket | 1271 | 45 | 0 | 28 |
-| govde | 177 | 18 | 0 | 20 |
+| deger | 375 | 0 | 10 | 20 |
+| dugme | 230 | 12 | 0 | 17 |
+| etiket | 1140 | 53 | 0 | 28 |
+| govde | 165 | 18 | 0 | 20 |
+| pencere_basligi | 2 | 0 | 0 | 1 |
 
 ## Kural dışı satırlar
 
@@ -89,10 +90,18 @@
 | tr_844x390 | murekkep | etiket | SONSUZ Rekor: 0 | 37 | None |
 | tr_844x390 | murekkep | etiket | GÜNÜN SAVAŞI Devler Yürüyor | 37 | None |
 | tr_844x390 | murekkep | etiket | HABERCİ Çift ödül · 3 | 36 | None |
-| tr_932x430 | ayarlar | etiket | Müzik | 38 | 19.06 |
-| tr_932x430 | ayarlar | etiket | Açık | 38 | 10.47 |
-| tr_932x430 | ayarlar | etiket | Efekt ve Konuşma | 38 | 19.1 |
-| tr_932x430 | ayarlar | etiket | Açık | 38 | 10.48 |
-| tr_932x430 | ayarlar | govde | dynastysiege.support@gmail.com | 37 | 18.7 |
-| tr_932x430 | ayarlar | etiket | Sürüm 0.9.0 | 38 | 8.83 |
+| tr_932x430 | emanet | etiket | Bölüm… | 35 | 6.72 |
+| tr_932x430 | emanet | etiket | Bölüm… | 35 | 6.98 |
+| tr_932x430 | emanet | etiket | Bölüm… | 35 | 6.98 |
+| tr_932x430 | emanet | etiket | Bölüm… | 35 | 6.87 |
+| tr_932x430 | emanet | etiket | Bölüm… | 35 | 6.87 |
+| tr_932x430 | emanet | etiket | Bölüm… | 35 | 6.94 |
+| tr_932x430 | emanet | etiket | Bölüm… | 35 | 6.98 |
+| tr_932x430 | emanet | etiket | Bölüm… | 35 | 6.86 |
+| tr_932x430 | ayarlar | etiket | Müzik | 38 | 16.64 |
+| tr_932x430 | ayarlar | etiket | Açık | 38 | 8.55 |
+| tr_932x430 | ayarlar | etiket | Efekt ve Konuşma | 38 | 16.4 |
+| tr_932x430 | ayarlar | etiket | Açık | 38 | 8.5 |
+| tr_932x430 | ayarlar | govde | dynastysiege.support@gmail.com | 37 | 14.71 |
+| tr_932x430 | ayarlar | etiket | Sürüm 0.9.0 | 38 | 7.21 |
 | tr_932x430 | brifing_32 | deger | 1 | 48 | 4.43 |

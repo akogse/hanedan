@@ -5,13 +5,13 @@
   "KARAR (çalışan): \"Banner/Sancak\" yalnız askerlerin toplanma bayrağı; sezon kartı Sefer Sancağı/Campaign Banner ayrı ad; \"Tek Sancak/One Banner\" ferman adı \"Tek Tür\" olarak yeniden adlanmalı; neden: EN banner 12 kullanımda 4 anlam.",
   "KARAR (çalışan): EN düşman = Enemy, \"foe\" yasak (24 metin düzeltilecek); kale = Castle, \"Keep/Fortress\" yalnız özel yer adlarında; neden: H3 bir kavram bir ad.",
   "KARAR (çalışan): Kızıl Ay EN = \"The Red Moon\" (fermanlar.js \"Blood Moon\" düzeltilecek); neden: kizilay.ad sözlükte ve hikâyede tek biçim.",
-  "KARAR (çalışan): Redclaw/Kızıl Pençe: H2 ad politikası ÖNERİSİ uygulandı (kişi soyadı aynı, lakap/yer çevrilir); neden: ANAYASA H2, ama dünya kitabı H2 tablosu kullanıcı onayı bekliyor (ANAYASA 15-2); bu kayıt onaydan önce sadece öneridir.",
+  "KARAR (çalışan): Redclaw/Kızıl Pençe: H2 ad tablosu (dünya kitabı §6) ONAYLI ve uygulandı: kişi adı aynı, lakap/yer çevrilir; TR 'Kızıl Pençe Kalesi', EN 'Redclaw Keep'; neden: ANAYASA H2.",
   "KARAR (çalışan): Mühür ve Taç Puanı/yetenek puanı: ikisinin de tek adı yazıldı; kule dalı mühürleri (Buz Mührü, Aslan Mührü) yetenek adı olduğundan para kavramı \"Mühür\" ile ayrı tutuldu; neden: 21 kullanımda 3 anlam."
  ],
  "kural": {
   "yon": "tr->en birebir",
   "arama": "kelime sınırında, büyük/küçük harf duyarsız, Türkçe i/İ ve ek ayrımı (kök + ek) yaklaşık",
-  "istisna": "yer ve kişi adları (Redclaw's Keep, North Keep) ad olarak kalır"
+  "istisna": "yer ve kişi adları (Redclaw Keep, North Keep) ad olarak kalır"
  },
  "terimler": [
   {
@@ -39,8 +39,8 @@
     "Keep (yer adı dışında)",
     "Fortress (yer adı dışında)"
    ],
-   "tanim": "Oyuncunun savunduğu yer. Yer adları (Redclaw'un Kalesi / Redclaw's Keep) ad olarak kalır.",
-   "sizinti": "EN \"Keep\" yer adlarında (stage.8, stage.12, stage.15) ve \"North Keep\"; \"Fortress\" vaka.8; ortak ad \"Castle\" olmalı"
+   "tanim": "Oyuncunun savunduğu yer. Yer adları (TR Kızıl Pençe Kalesi / EN Redclaw Keep) ad olarak kalır.",
+   "sizinti": "EN \"Keep\" yer adlarında (stage.8, stage.12, stage.15) ve \"North Keep\"; \"Fortress\" vaka.8 giderildi (Redclaw Keep); ortak ad \"Castle\" olmalı"
   },
   {
    "id": "dusman",
@@ -398,13 +398,13 @@
     "TR metinde \"Redclaw\"",
     "EN metinde \"Kızıl Pençe\""
    ],
-   "tanim": "H2: kişi adı Garrik Redclaw her dilde aynı (aile soyadı kalır); LAKAP/yer adı çevrilir: TR Kızıl Pençe, EN Redclaw. \"Redclaw'un Kalesi\" TR metinde yasak.",
-   "sizinti": "TR sözlük: donus.8 \"Kızıl Pençe Limanı\" ile stage.8 \"Redclaw'un Kalesi\", vaka.8, olay.14, hy.15, stage.7.event: aynı yer iki ad"
+   "tanim": "H2: kişi adı Garrik Redclaw her dilde aynı (aile soyadı kalır); LAKAP/yer adı çevrilir: TR Kızıl Pençe, EN Redclaw. \"Redclaw'un Kalesi\" TR metinde yasak (düzeltildi: Kızıl Pençe Kalesi).",
+   "sizinti": "ESKİ sızıntı (N171 Kol B'de giderildi): TR'de aynı yer iki ad. Bugün TR/EN tek ad; geçit ad_tutarliligi."
   }
  ],
  "sizinti_ozeti": {
   "TR": [
-   "Redclaw/Kızıl Pençe iki ad (7+ anahtar)",
+   "Redclaw/Kızıl Pençe iki ad: GİDERİLDİ (N171 Kol B)",
    "\"sefer\" 4 anlam (26 anahtar)",
    "\"destek\" 3 anlam (hero.role.support, destek.dugme, takviye)",
    "\"günlük\" Meydan + defter riski",

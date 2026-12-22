@@ -30,7 +30,7 @@ KULENİ KUR, STRATEJİNİ SEÇ
 10 kule türü: Gözcü Kulesi, Ejder Ocağı, Ayaz Kulesi, Kuşatma Balistası, Fırtına Kulesi, Simyacı, Kartal Yuvası, Kışla, Rün Taşı ve Krallık Madeni. Her kule üç seviye büyür, sonra iki uzmanlık dalından birini seçersin. Elementleri birleştir: yanan düşmana buz değince buhar her şeyi yavaşlatır.
 
 KAHRAMANINI SAVAŞA SÜR
-Sir Aldric, Sarya, Velmora ve Thorgar: her birinin kendi yetenekleri, büyüleri ve uzmanlığı var. Kahramanını parmağınla savaşın en sıcak yerine sürükle.
+Sör Aldric, Sarya, Velmora ve Thorgar: her birinin kendi yetenekleri, büyüleri ve uzmanlığı var. Kahramanını parmağınla savaşın en sıcak yerine sürükle.
 
 İKİ ÇAĞ, 32 BÖLÜM, DALLANAN BİR SEFER
 Karanlık Orman Akını ve Kara Kuşatma. Yol ayrımlarında hangi yeri kurtaracağına sen karar verirsin. Her bölümün kendi mekaniği var: kül fırtınası, uyanan heykeller, kemik devler, elementler tapınağı. Hikâye, Vakayiname'de sayfa sayfa yazılır.
@@ -67,7 +67,7 @@ Free to play. Contains optional rewarded ads (watching is your choice; no forced
 Doğrulama (kod): 10 kule (`tower.*` 10 anahtar); 4 kahraman (ses ve portre dosyaları); iki çağ ve 32 bölüm (G16 benzetimi); zorluklar Yıldız/Kahramanca/Demir (`end.yildizKahramanca/Demir`, `mode.demir`); Günlük/Haftalık ve Sonsuz (`map.endlessK` ve günlük/haftalık dizeleri); Taç Ağacı, Vakayiname (oyunda var); IAP: elmas paketleri (`mg.paket`), Başlangıç, Habercisiz Krallık (reklamsız), Aylık Mühür (`mg.muhur`, abonelik). Çevrimdışı: `cevrimdisi.json` temiz. "Zorunlu reklam yok" doğru: reklam yalnız `reklamIzle` ile oyuncu isteyince. "Elle boyanmış": görseller gerçek oyun varlıkları. Haritaların sayısı yazılmadı (34 ifadesi doğrulanamadığından kaldırıldı).
 
 ## 5. Data Safety (Veri güvenliği) yanıtları
-Genel: Veri topluyor musunuz? **Evet**. Aktarım sırasında şifreli mi? **Evet** (HTTPS/TLS). Kullanıcılar veri silme isteyebilir mi? **Hayır — hesap yok**; oyun verisi yalnız cihazda, kaldırınca silinir. Hesap oluşturma: **yok**. Play Families: hayır.
+Genel: Veri topluyor musunuz? **Evet**. Aktarım sırasında şifreli mi? **Evet** (HTTPS/TLS). Kullanıcılar veri silme isteyebilir mi? **Evet, e-posta ile** (hata raporları kurulum kimliğine bağlı; hesap yok); oyun verisi yalnız cihazda, kaldırınca silinir (`magaza/gizlilik.md`). Hesap oluşturma: **yok**. Play Families: hayır.
 
 | Veri türü (Play) | Topla­nıyor | Paylaşılıyor | Amaç | Zorunlu mu | Kod / belge kanıtı |
 |---|---|---|---|---|---|

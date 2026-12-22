@@ -182,6 +182,7 @@ var('boyut_takvim_perde', 'N90: Giriş Ödülü rehberin hemen ardından açıl�
 # ---------------------------------------------------------------- hukuk / mağaza / derleme
 var('lisans_font', 'T29: Crimson Text OFL bildirimi dağıtımda yoktu', r'SIL Open Font License', r'Crimson Text Project Authors', dosya='kaynak/sablon.html')
 var('lisans_phaser', 'T29: Phaser MIT bildirimi dağıtımda yoktu', r'MIT License \(MIT\)', r'Phaser Studio', dosya='kaynak/sablon.html')
+var('lisans_basis', 'T29/A5: Basis Universal (Apache-2.0) atfı dağıtımda yoktu', r'Basis Universal transcoder', r'Binomial LLC', r'Apache License, Version 2\.0', dosya='kaynak/sablon.html')
 var('lisans_dagitimda', 'Lisans bildirimi index.html\'e girmemiş', r'SIL Open Font License', r'Phaser Studio', dosya='index.html')
 var('ios_hedef', 'N65: iOS derleme hedefi', r"platform :ios, '15\.0'", dosya='codemagic.yaml')
 var('ios_sifreleme', 'N65-3: şifreleme beyanı', r'ITSAppUsesNonExemptEncryption bool false', dosya='codemagic.yaml')
@@ -388,6 +389,16 @@ def tavan(ad, kusur, desen, en_cok):
     STATIK.append((ad, kusur, fn))
 
 var('t_tween_yetim_sayac', 'N166: brifing kapanırken yetim tween temizliği düz hedefli sayaç tween\'ini (pencere açılış sayacı) öldürüp _aciliyor\'u takılı bırakıyordu', r'tw\.targets\?\.some\(\(x\) => x && "scene" in x && !x\.scene\)')
+@kontrol('sabit_fiyat_metni', 'N171: kodda/harness çiziminde sabit "$" ya da "₺" fiyat metni (fiyat HER ZAMAN mağazadan yerel gelir; ANAYASA 7)')
+def _sabit_fiyat_metni():
+    out = []
+    h = oku('araclar/kizilay_arayuz.py')
+    if re.search(r"Satın Al\s*·\s*\$", h) or 'taslakUsd.toFixed' in h: out.append("kizilay_arayuz.py: sabit dolar fiyatı çiziyor")
+    for d in ('kaynak/oyun.js', 'kaynak/arayuz.js', 'kaynak/kozmetik.js'):
+        m = re.search(r'["\']Satın Al\s*·\s*[$₺]', oku(d))
+        if m: out.append(f'{d}: sabit fiyatlı satın al metni: {m.group(0)}')
+    return out
+
 @kontrol('panel_zemini_var', 'N166: modal pencere yarı saydam (açılış hareketi sürerken) çekilmiş kare; panel zemini yok sanılıyor / harita yazı arkasından sızıyor')
 def _panel_zemini_var():
     g = oku('araclar/kalite_gecidi.py'); out = []
@@ -399,7 +410,7 @@ def _panel_zemini_var():
 
 # N134-2 arayüz takımı: ekranda yazı yalnız kaynak/arayuz.js bileşenleriyle kurulur. Hedef 0; o zamana kadar mandal:
 # sayı artarsa KIRMIZI, azalırsa tavan aynı işlemde indirilir (inmeyen tavan da KIRMIZI).
-ARAYUZ_TAVAN = 273
+ARAYUZ_TAVAN = 265
 
 def bilesen_disi_yazi():
     desen = re.compile(r'\badd\s*\.\s*(?:text|bitmapText)\s*\(|\bmake\s*\.\s*text\s*\(')
@@ -852,6 +863,37 @@ def b_kozmetik_guc(pg, o):
         pg.evaluate("()=>{ Kozmetik.ACIK = window.__kozAcik; window.Kozmetik = undefined; Math.random && localStorage.clear(); window.__game.loop.wake(); }")
     return out
 
+def b_g1_ilk_savas_oncesi(pg, o):
+    """G1: (a) acilisHedef durum tablosu; (b) temiz kayıtla açılış <=8 sn ve BAŞLA'dan sonra Intro görülmeden Battle; ilk savaştan önce görülen ekran <=1 (Opening)."""
+    out = []
+    r = pg.evaluate("""()=>{const s=P(), y={identity:s.identity, bs:{...s.bestStars}}, g=()=>acilisHedef()[0]; const o={};
+      s.identity=null; s.bestStars={}; o.yeni=g(); o.bekler0=ilkSecimBekler(); s.bestStars={1:3}; o.zafer=g(); o.bekler1=ilkSecimBekler(); s.identity='commander'; o.eski=g(); o.bekler2=ilkSecimBekler();
+      s.identity=y.identity; s.bestStars=y.bs; return o}""")
+    if r['yeni'] != 'Battle' or r['bekler0']: out.append(f"yeni oyuncu hedefi {r['yeni']} (Battle olmalı)")
+    if r['zafer'] != 'Intro' or not r['bekler1']: out.append(f"1. zaferden sonra hedef {r['zafer']} (Intro olmalı)")
+    if r['eski'] != 'Map' or r['bekler2']: out.append(f"kimlikli eski kayıt hedefi {r['eski']} (Map olmalı)")
+    ctx = pg.context.browser.new_context(viewport={'width': 932, 'height': 430}, service_workers='block'); p2 = ctx.new_page()
+    try:
+        p2.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.clear();localStorage.setItem('hk-dil','tr')}window.__sah=[];setInterval(()=>{const g=window.__game;if(g&&g.scene)for(const sc of g.scene.getScenes(true))if(!window.__sah.includes(sc.scene.key))window.__sah.push(sc.scene.key)},50)")
+        p2.goto(pg.url)
+        p2.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.baslaGor===true", timeout=90000)
+        t = p2.evaluate("performance.now()")
+        if t > 8000: out.append(f'ilk açılışta BAŞLA istemi {t/1000:.1f} sn > 8 sn')
+        xy = p2.evaluate("""()=>{const g=window.__game,o=g.scene.getScene('Opening'),b=o.gecT.getBounds(),r=document.querySelector('canvas').getBoundingClientRect(),k=r.width/g.scale.width;return [r.left+(b.x+b.width/2)*k,r.top+(b.y+b.height/2)*k]}""")
+        p2.mouse.click(*xy)
+        p2.wait_for_function("(()=>{const b=window.__game.scene.getScene('Battle'); return !!(b&&b.stage&&window.__game.scene.isActive('Battle'))})()", timeout=120000)
+        sah = [k for k in p2.evaluate("window.__sah") if k not in ('Arka', 'Hud', 'Battle', 'Boot')]
+        if sah != ['Opening']: out.append(f'ilk savaştan önce görülen ekranlar {sah}: yalnız Opening (<=1) olmalı')
+        if not p2.evaluate("()=>P().acilisGoruldu===true"): out.append('acilisGoruldu yazılmadı')
+        p2.reload()
+        p2.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=90000)
+        t2 = p2.evaluate("performance.now()")
+        if p2.evaluate("()=>!!window.__game.scene.getScene('Opening').intro"): out.append('ikinci açılışta video yine oynadı')
+        if t2 > 5000: out.append(f'ikinci açılışta BAŞLA {t2/1000:.1f} sn (video yok, <=5 beklenir)')
+    finally:
+        ctx.close()
+    return out
+
 TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_acilis', 'Açılışta hata paneli / eksik doku', b_acilis),
     ('t_yazi_boyu', 'N105: pencerelerde 39 punto altı yazı', b_yazi_boyu),
@@ -867,6 +909,7 @@ TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_kozmetik_guc', 'N143: rekabette kozmetik gücü sıfır, seferde en çok %8', b_kozmetik_guc),
     ('t_ogretici_kart', 'N99: öğretici kartında siyah kare', b_ogretici_kart),
     ('t_anlasilirlik_harita', 'N153-e/g: haritada kesik düğme, sıradaki bölüm nabzı (ilk kez oynayan)', lambda pg, o: __import__('ilk_kez_oynayan').harita(pg)),
+    ('t_g1_ilk_savas_oncesi', 'G1: ilk savaştan önce <=1 ekran, ilk açılışta BAŞLA <=8 sn, ikinci açılışta video yok', b_g1_ilk_savas_oncesi),
     ('t_anlasilirlik_savas', 'N153-a/c: yuva belirginliği, dalga düğmesi/sayaç durumu (ilk kez oynayan)', lambda pg, o: __import__('ilk_kez_oynayan').savas(pg)),
 ]
 
@@ -981,8 +1024,8 @@ yok('t3_pencere_golgesi', 'Pencere altında/sağında düz karartma dikdörtgeni
 var('t3_magaza_sekme', 'Mağazada seçili sekme ayırt edilmiyordu', r'b\.setAlpha\(k === sekme \? 1 : 0\.62\)')
 var('t3_konusma_ok', 'Konuşma devam oku metnin son harflerine biniyordu', r'ortaW = Math\.max\(240 \* S, gercekW \+ 140 - 30 \* S\)')
 var('t3_takvim_al', 'Giriş ödülünde "Al" pasif gri düğmeydi', r'm\("takvim\.al"\), \(\) => al\(!1\), "gold"\)')
-var('t3_ayarlar_duzen', 'Ayarlar düğme süsleri birbirine ve pencereye biniyordu', r'pe\(this, 0, 0, 880, 1000, m\("settings\.title"\)\)')
-var('t3_etkinlik_dugme', '"Başla/Oyna" düğmeleri kart çerçevesine biniyordu', r'KH / 2 - 96, 320, 84, o\.dugme')
+var('t3_ayarlar_duzen', 'Ayarlar düğme süsleri birbirine ve pencereye biniyordu', r'PW = 1400,\n        PH = 780')
+var('t3_etkinlik_dugme', '"Başla/Oyna" düğmeleri kart çerçevesine biniyordu', r'KH / 2 - 124, 320, 84, o\.dugme')
 var('t3_canta_muhur', 'Çantada "yeni" mührü boş kırmızı daireydi', r'bildirimMuhru\(this, S / 2 - 16, -S / 2 \+ 16, 17, "!"\)')
 var('t3_guc_ayrac', 'Seçili unvan plakası üstündeki ayıracı kesiyordu', r'else if \(k !== ui - 1\) e\.add')
 var('t3_run_sec_bilgi', 'Rün seçiminde rakamın anlamı ve etki yazmıyordu', r'm\("gan\.seviye", \{ n: q\.s \}\)', r'm\("run\." \+ q\.t \+ "\.d"')
@@ -994,19 +1037,38 @@ var('t3_demirci_unvan', 'Thorgar kartında öteki kahramanlar gibi "ustası" yok
 # ---------------------------------------------------------------- bağımsız göz tur 3 (tur3_g1/g2/g3.md): harita, brifing, menü ve pencereler
 var('t3_rozet_kilit', 'Açık/tamamlanmış bütün bölüm rozetlerinde rakamın üstünde asma kilit vardı (else zinciri kopmuştu)', r'"dugumNoDuz", \{ kok: \[0\.5, 0\.5\] \}\),\s*\);\s*else n\.add\(de\(this\.add\.image\(0, 0, "ikon_kilit"\)')
 
+# ---------------------------------------------------------------- G1 ilk 10 dakika (N171 Kol D): ilk savaştan önce <=1 ekran, açılış <=8 sn
+var('g1_yeni_oyuncu_dogrudan_savasa', 'G1: yeni oyuncu ilk savaştan önce kimlik/ad/kahraman ekranı görüyordu (açılıştan sonra 3 ekran)',
+    r'if \(P\(\)\.identity\) return \["Map", \{ fade: !0 \}\];', r'ilkSecimBekler\(\) \? \["Intro", \{ fade: !0 \}\] : \["Battle", \{ stageId: 1 \}\]', yer=r'function acilisHedef\(')
+var('g1_secim_zaferden_sonra', 'G1: kimlik/ad/kahraman seçimi 1. zaferden sonra, harita açılmadan önce sorulmalı (kimlik yoksa)', r'if \(ilkSecimBekler\(\)\) return void this\.scene\.start\("Intro"', yer=r'create\(e\) \{\n    // G1')
+var('g1_kimlik_sonda_yazilir', 'G1: kimlik seçimin başında yazılırsa yarım kalan seçim sonsuza dek atlanır (kimlik = seçim bitti işareti)', r'this\.kimlikSecim = t', r'P\(\)\.identity = this\.kimlikSecim')
+yok('g1_kimlik_erken_yazim', 'G1: kimlik adımında P().identity yazılmamalı', r'\(\(P\(\)\.identity = t\), j\(\), this\.stepName\(\)\)')
+var('g1_eski_kayit_haritaya', 'G1: kimliği olan eski kayıt Harita\'ya gider (seçim atlanır)', r'if \(P\(\)\.identity\) return \["Map"')
+var('g1_sonraki_bolum_kapisi', 'G1: zaferde "Sonraki" düğmesi seçimi atlayıp 2. savaşa geçmemeli', r'ilkSecimBekler\(\) \? this\.b\.scene\.start\("Map"')
+yok('g1_intro_eski_cagri', 'G1: reset/açılış doğrudan Intro başlatmamalı (acilisHedef kullanılır)', r'scene\.start\("Intro"\)')
+@kontrol('g1_acilis_8sn', 'G1: ilk açılışta BAŞLA istemi video üstünde erken (<=8 sn); video hızlandırılmaz/kesilmez; sonraki açılışlarda video oynamaz (acilisGoruldu)')
+def _():
+    o = oyun(); out = []
+    if 'ACILIS_HIZ' in o or 'setPlaybackRate' in govde(r'  playIntro\(\) \{'): out.append('açılış videosu hızlandırılıyor (sanat bütünlüğü: yasak)')
+    if re.search(r'getCurrentTime\(\) >= e\.getDuration\(\) - 1', o): out.append('açılış videosunun sonu atlanıyor (yasak)')
+    if not re.search(r'targets: s, alpha: 0\.9, delay: ([0-9]|[1-9]\d\d|1\d\d\d), duration: \d+, onComplete: \(\) => \(this\.baslaGor = !0\)', o): out.append('video üstü BAŞLA istemi (baslaGor) yok ya da gecikmesi 2 sn üstü')
+    if 'this.baslaKap?.emit("pointerup")' not in o: out.append('erken BAŞLA dokunuşu doğrudan savaşa geçmiyor')
+    if not re.search(r'if \(d\?\.bekle \|\| P\(\)\.acilisGoruldu\)', o) or 'P().acilisGoruldu = !0' not in o: out.append('video yalnız ilk açılışta oynamıyor (acilisGoruldu)')
+    return out
+
 # ---------------------------------------------------------------- ANAYASA kapsam kontrolleri (notlar/inceleme/anayasa_kapsam.md; A0)
 # BEKLEYEN: bugün GERÇEKTEN karşılanmayan ANAYASA maddeleri. Kontrol yazıldı, madde henüz karşılanmıyor: bekleyen sayılır (kırmızı değil).
 # Kurallar: (1) karşılanmaya başlayan madde bu listeden SİLİNİR (aksi halde kırmızı), (2) listeye yeni ad EKLENEMEZ (BEKLEYEN_TAVAN artamaz),
 # (3) hedef 0. Değer = ANAYASA aşaması (hangi aşamada kapanacağı).
 BEKLEYEN = {
     
-    'a1_dunya_kitabi': 'A1', 'a1_ilk10dk': 'A1', 'a1_ekonomi_tablosu': 'A1', 
+    'a1_ekonomi_tablosu': 'A1', 
     'a4_yeni_baslayan_bot': 'A4', 's4_ses_en_cok_3': 'A4',
-    'a5_kullanim_kosullari': 'A5', 'a5_uyum_listesi': 'A5', 'a5_marka': 'A5', 'a5_lisanslar': 'A5',
+    'a5_kullanim_kosullari': 'A5',
     'a5_hesap_silme_istemci': 'A5', 'a5_sohbet_istemci': 'A5', 'a5_uzaktan_kapatma_istemci': 'A5', 'a5_surum_tutarli': 'A5',
     'g7_yerel_kayit_imzasi': 'A5', 'b13_titresim_ayari': 'A3',
 }
-BEKLEYEN_TAVAN = 15
+BEKLEYEN_TAVAN = 10
 
 def ana(ad, kusur, fn):
     """fn() -> sorun listesi. ad BEKLEYEN'deyse sorun olması beklenir; sorun kalmadıysa kayıt silinmeli (kırmızı)."""
@@ -1072,13 +1134,85 @@ def _tablo(ad):
     m = re.search(r'(?m)^var ' + re.escape(ad) + r' = \{$', oyun()); s = re.compile(r'(?m)^\};?$').search(oyun(), m.end())
     return dict(re.findall(r'(?m)^  "([^"]+)": "((?:[^"\\]|\\.)*)",?$', oyun()[m.end():s.start()]))
 
-H2_TAVAN = 10  # kurulumda doldurulur
+H2_TAVAN = 0  # N171 Kol B: ad tablosu uygulandı, artık 0 (artamaz)
 @kontrol('h2_ad_politikasi', 'H2: lakap/yer adı dile göre ÇEVRİLİR ve her yerde aynı: TR metinde "Redclaw", EN metinde "Kızıl Pençe" yok (mandal)')
 def _():
     tr, en = _tablo('$t'), _tablo('Ls')
     n = sum(1 for v in tr.values() if re.search(r'Redclaw', v)) + sum(1 for v in en.values() if re.search(r'Kızıl Pençe|Kizil Pence', v))
     if n > H2_TAVAN: return [f'H2: yanlış dilde lakap/yer adı {n} > tavan {H2_TAVAN}']
     return [f'H2: {n} < tavan {H2_TAVAN}: gerileme.py H2_TAVAN = {n} yap'] if n < H2_TAVAN else []
+
+# --- H2 ad tutarlılığı (dünya kitabı §6 onaylı tablo): yasak biçimler + izinli adlar, TR ve EN
+AD_YASAK_TR = [  # TR metinde İngilizce lakap/yer adı, eski yazım, yanlış ek, I./II. Çağ
+    (r'Redclaw|Ironshield|Ravenseye|Anvilfist', 'EN lakap TR metinde'),
+    (r'\bSir\b|\bSor [A-ZİÇŞĞÜÖ]|\bSır [A-ZİÇŞĞÜÖ]', '"Sir"/"Sor" yerine "Sör" (TR)'),
+    (r'Kuzgunların Geçidi|Kuzgun Geçit\b', 'Kuzgun Geçidi tek ad'),
+    (r'\b(Misty|Swamp|Marsh|Fortress|Keep|Raven Pass|Pass of Ravens|Stone Bridge|Bone Throne|Raider Camp)\b', 'EN yer adı TR metinde'),
+    (r'\b(I|II|III)\. Çağ', 'Çağ "1./2./3." yazılır'),
+    (r'Kızıl Pençe(?:\'|nin|nun|ın|un)', 'Kızıl Pençe + ek: Kale adı ek almaz, "Kızıl Pençe Kalesi’nin" yazılır'),
+    (r'Kızıl Pençe [Kk]alesi\'', 'kesme ’ olmalı'),
+]
+AD_YASAK_EN = [
+    (r'Kızıl|Pençe|Demirkalkan|Kuzgungöz|Örsyumruk|Sör\b', 'TR lakap EN metinde'),
+    (r'\bSor [A-Z]|\bSır [A-Z]', '"Sor/Sır Aldric" yanlış: EN "Sir"'),
+    (r'Pass of Ravens|Raven\'?s Pass|Misty Swamp|Redclaw.s (Keep|Fortress|castle)|Redclaw Fortress|Redclaw Castle|Elemental Temple', 'yer adı tek biçim'),
+    (r'\bÇağ\b', 'Çağ EN metinde "Age"'),
+]
+AD_IZINLI = {  # anahtar -> (TR, EN) tam değer; kişi adı aynı, lakap/yer çevrilir
+    'stage.3': ('Kuzgun Geçidi', 'Raven Pass'), 'vaka.3': ('Kuzgun Geçidi', 'Raven Pass'),
+    'stage.6': ('Sisli Bataklık', 'Misty Marsh'), 'vaka.6': ('Sisli Bataklık', 'Misty Marsh'),
+    'stage.4': ('Taş Köprü', 'Stone Bridge'), 'vaka.4': ('Taş Köprü', 'Stone Bridge'),
+    'stage.7': ('Yağmacı Kampı', 'Raider Camp'), 'vaka.7': ('Yağmacı Kampı', 'Raider Camp'),
+    'stage.8': ('Kızıl Pençe Kalesi', 'Redclaw Keep'), 'vaka.8': ('Kızıl Pençe Kalesi', 'Redclaw Keep'),
+    'stage.10': ('Taş Bekçiler', 'Stone Sentinels'), 'vaka.10': ('Taş Bekçiler', 'Stone Sentinels'),
+    'stage.16': ('Kemik Taht', 'Bone Throne'), 'vaka.16': ('Kemik Taht', 'Bone Throne'),
+    'donus.8': ('Kızıl Pençe Limanı', 'Redclaw Harbor'), 'donus.13': ('Demirciler Kasabası', 'Smiths’ Town'),
+    'hero.aldric': ('Sör Aldric Demirkalkan', 'Sir Aldric Ironshield'),
+    'hero.sarya': ('Sarya Kuzgungöz', 'Sarya Ravenseye'),
+    'hero.thorgar': ('Thorgar Örsyumruk', 'Thorgar Anvilfist'),
+    'speaker.garrik': ('Garrik Kızıl Pençe', 'Garrik Redclaw'), 'enemy.garrik': ('Garrik Kızıl Pençe', 'Garrik Redclaw'),
+    'stage.7.event': ('Kızıl Pençe karargâhı kuşatılıyor.', 'Laying siege to Redclaw’s camp.'),
+    'map.eraLocked': ('2. Çağ için {n} yıldız gerekli.', '{n} stars are needed for Age II.'),
+}
+def _ad_tutarliligi():
+    out = []
+    tr, en = _tablo('$t'), _tablo('Ls')
+    for dil, tab, yasak in (('TR', tr, AD_YASAK_TR), ('EN', en, AD_YASAK_EN)):
+        for k, v in tab.items():
+            for d, ne in yasak:
+                if re.search(d, v): out.append(f'{dil} {k}: {ne} ({re.search(d, v).group(0)})')
+            if re.search(r"[A-Za-zÇĞİÖŞÜçğıöşü]'[A-Za-zÇĞİÖŞÜçğıöşü]", v): out.append(f'{dil} {k}: düz kesme (\'), ’ olmalı')
+            if re.match(r'(stage|vaka|donus)\.\d+$', k) and re.match(r'The\s', v): out.append(f'{dil} {k}: yer adı "The" ile başlamaz')
+    for k, (t, e) in AD_IZINLI.items():
+        if tr.get(k) != t: out.append(f'TR {k}: {tr.get(k)!r} != tablo {t!r}')
+        if en.get(k) != e: out.append(f'EN {k}: {en.get(k)!r} != tablo {e!r}')
+    # üç kaynak: hikaye32.py (hy/olay/vaka metinleri buradan üretilir), vakayiname.js, sunucu dunya.js
+    sys.path.insert(0, yol('araclar'))
+    try:
+        import importlib; h = importlib.import_module('hikaye32')
+        for n, v in h.H.items():
+            for kis in ('pre', 'post'):
+                for i, (_sp, t, e) in enumerate(v[kis]):
+                    for d, ne in AD_YASAK_TR:
+                        if re.search(d, t): out.append(f'hikaye32 TR hy.{n}.{kis}.{i}: {ne}')
+                    for d, ne in AD_YASAK_EN:
+                        if re.search(d, e): out.append(f'hikaye32 EN hy.{n}.{kis}.{i}: {ne}')
+        for kaynak in (h.OLAY, h.VAKA):
+            for n, (t, e) in kaynak.items():
+                for d, ne in AD_YASAK_TR:
+                    if re.search(d, t): out.append(f'hikaye32 TR {n}: {ne}')
+                for d, ne in AD_YASAK_EN:
+                    if re.search(d, e): out.append(f'hikaye32 EN {n}: {ne}')
+    except Exception as x: out.append(f'hikaye32 okunamadı: {x}')
+    for f in ('kaynak/vakayiname.js', 'sunucu/functions/cekirdek/dunya.js'):
+        t = oku(f)
+        for d, ne in AD_YASAK_TR[:2]:
+            if re.search(d, t): out.append(f'{f}: {ne}')
+    return out
+
+@kontrol('ad_tutarliligi', 'H2: ad tablosu (dünya kitabı §6): TR/EN yasak biçim (Redclaw TR, Kızıl Pençe EN, Sir, Kuzgunların Geçidi, Misty Swamp, baştaki The, II. Çağ, düz kesme) yok, izinli adlar tabloyla aynı')
+def _():
+    return _ad_tutarliligi()
 
 H7_TAVAN = 1
 H7_KELIME = r'\b(kanlı|kan\s+gölü|kana\s+bula|bağırsak|işkence|salak|aptal|gerizekalı|lanet\s+olsun|bok\b|siktir|blood-?soaked|gore\b|bloody|stupid|idiot|moron|damn|shit|fuck)'
