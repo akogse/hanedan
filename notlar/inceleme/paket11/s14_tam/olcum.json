@@ -2,17 +2,17 @@
  "g8": {
   "tur": "donus",
   "kol": 1,
-  "uzun_w": 1.58,
-  "kavis": 131,
+  "uzun_w": 2.04,
+  "kavis": 132,
   "giris": [
    [
-    8.0,
-    5.4
+    16.4,
+    7.1
    ]
   ],
   "kesisme": 0,
   "dugum": 0,
-  "alan": 103,
+  "alan": 86,
   "avlu": 4.4,
   "yuva": 0,
   "yuva_sayi": 12,
@@ -31,30 +31,30 @@
  "yuva_sayisi": 12,
  "yuva_gereksiz": 0,
  "yuva_cakisan": 0,
- "okcu_pay_min": 12.6,
- "okcu_pay_ort": 18.3,
+ "okcu_pay_min": 9.1,
+ "okcu_pay_ort": 16.9,
  "kollar": [
   {
    "kol": "ana",
-   "uzunluk": 3224,
-   "uzun_W": 1.68,
-   "ilk_menzile_birim": 722,
-   "sn_hizli135": 5.3,
-   "sn_yavas58": 12.4
+   "uzunluk": 4262,
+   "uzun_W": 2.22,
+   "ilk_menzile_birim": 1478,
+   "sn_hizli135": 10.9,
+   "sn_yavas58": 25.5
   }
  ],
  "yaklasma": {
   "ana": {
-   "uc_ankraj_mesafe": 2.0,
-   "aci": 30.8,
+   "uc_ankraj_mesafe": 0.8,
+   "aci": 20.7,
    "hedef": 23.3,
-   "sapma": 7.5
+   "sapma": 2.6
   }
  },
  "yapilabilirlik": {
   "1_yol_bosluk (engel kenarina; >=70)": {
    "ana": {
-    "element_platformu": 160
+    "element_platformu": 332
    }
   },
   "1_ihlal": [],
@@ -66,9 +66,9 @@
      "ana": {
       "ilk_gorunen": [
        290,
-       880
+       8
       ],
-      "gorunen_yol": 2646
+      "gorunen_yol": 3822
      }
     },
     "gor_x": [
@@ -81,10 +81,10 @@
     "giris": {
      "ana": {
       "ilk_gorunen": [
-       2,
-       880
+       290,
+       8
       ],
-      "gorunen_yol": 2934
+      "gorunen_yol": 3822
      }
     },
     "gor_x": [
@@ -97,10 +97,10 @@
     "giris": {
      "ana": {
       "ilk_gorunen": [
-       -241,
-       880
+       290,
+       14
       ],
-      "gorunen_yol": 3177
+      "gorunen_yol": 3816
      }
     },
     "gor_x": [
@@ -113,10 +113,10 @@
     "giris": {
      "ana": {
       "ilk_gorunen": [
-       -288,
-       880
+       290,
+       14
       ],
-      "gorunen_yol": 3224
+      "gorunen_yol": 3762
      }
     },
     "gor_x": [
@@ -129,7 +129,7 @@
   "5_olcek": "metin: istemde olcek cumlesi (goblin<insan<araba, kopru ~2 yol genisligi)",
   "6_okunurluk": "metin: istemde >=3:1 sarti; resim gelince olculur (harita_denetim)",
   "7_tint": "kale sprite: kale_buyuk; harita tint yok (resim kendi mevsimini tasir)",
-  "8_ucan_odak_yol_mesafe": 291,
+  "8_ucan_odak_yol_mesafe": 490,
   "8_ihlal": false
  },
  "merkez_bant": {
@@ -141,15 +141,12 @@
   "giris": "yol x=0 bant kenarindan girer (kuyruk x<0 seritte cizilmez)"
  },
  "on_olum": {
-  "a_plaka_marj_px_min": 61.9,
+  "a_plaka_marj_px_min": 67.7,
   "a_marj_tamam": true,
   "a_40px_yukari_kayma_guvenli": true,
   "b_kule_kutusu_odak_kesisen_plaka": [],
   "b_kule_kutusu_yol_ortulen_plaka": [
-   2,
-   3,
-   4,
-   10
+   5
   ],
   "c_kale_tint": "kale_hava yok (tint yok)",
   "i_g9b_cumle": "istem.md uretiminde FORBIDDEN bolumunde G9b cumlesi sabit (kontrol: zip_yap/uret sonrasi istem.md icinde aranir)",
@@ -158,18 +155,22 @@
   },
   "j_giris_kenar_tamam": true,
   "k_bos_zemin": {
-   "bos_hucre": 1,
+   "bos_hucre": 2,
    "toplam": 32,
-   "bos_oran": 0.03,
+   "bos_oran": 0.06,
    "bos_hucreler": [
     [
-     0,
+     900,
+     900
+    ],
+    [
+     1200,
      300
     ]
    ]
   },
   "d_video_dongu": "video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()",
-  "f_ortak_arazi": "5/5 katman ortak; odak ayni: True",
+  "f_ortak_arazi": "6/6 katman ortak; odak ayni: True",
   "h_yer_adi": {
    "oyun_donus_stage_N": [
     "Element Mabedi",
@@ -181,9 +182,9 @@
  },
  "ihlal": [],
  "sure_sn": {
-  "yol_arazi": 0.0,
+  "yol_arazi": 0.01,
   "yuva_yerlestirme": 0.01,
-  "olcum": 0.37,
+  "olcum": 0.65,
   "aday_yuva": -1
  }
 }
