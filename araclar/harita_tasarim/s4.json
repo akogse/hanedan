@@ -7,7 +7,7 @@
  ],
  "ankraj": [
   1880,
-  760
+  640
  ],
  "kale_g": 440,
  "yuva_n": 12,
@@ -16,67 +16,155 @@
   "ana": [
    [
     -100,
-    520
+    720
    ],
    [
-    220,
-    560
+    34,
+    720
    ],
    [
-    460,
-    700
+    168,
+    720
    ],
    [
-    680,
-    790
+    302,
+    720
    ],
    [
-    900,
-    760
+    437,
+    720
    ],
    [
-    1060,
-    600
+    571,
+    720
    ],
    [
-    1130,
-    420
+    705,
+    720
    ],
    [
-    1260,
-    300
+    750,
+    714
    ],
    [
-    1420,
-    310
+    792,
+    697
    ],
    [
-    1510,
-    440
+    829,
+    669
    ],
    [
-    1530,
-    600
+    857,
+    632
    ],
    [
-    1530,
-    730
+    874,
+    590
    ],
    [
-    1580,
-    830
+    880,
+    545
    ],
    [
-    1700,
-    860
+    880,
+    425
    ],
    [
-    1800,
-    820
+    886,
+    380
+   ],
+   [
+    903,
+    338
+   ],
+   [
+    931,
+    301
+   ],
+   [
+    967,
+    273
+   ],
+   [
+    1010,
+    256
+   ],
+   [
+    1055,
+    250
+   ],
+   [
+    1208,
+    250
+   ],
+   [
+    1360,
+    250
+   ],
+   [
+    1411,
+    258
+   ],
+   [
+    1458,
+    280
+   ],
+   [
+    1496,
+    314
+   ],
+   [
+    1522,
+    359
+   ],
+   [
+    1535,
+    409
+   ],
+   [
+    1540,
+    464
+   ],
+   [
+    1549,
+    512
+   ],
+   [
+    1569,
+    556
+   ],
+   [
+    1597,
+    595
+   ],
+   [
+    1634,
+    628
+   ],
+   [
+    1676,
+    652
+   ],
+   [
+    1722,
+    666
+   ],
+   [
+    1771,
+    670
+   ],
+   [
+    1819,
+    664
+   ],
+   [
+    1864,
+    648
    ],
    [
     1880,
-    760
+    640
    ]
   ]
  },
@@ -178,28 +266,28 @@
    "tip": "poly",
    "nokta": [
     [
-     1960,
-     100
+     1940,
+     208
     ],
     [
      2304,
-     100
+     208
     ],
     [
      2304,
-     1005
+     737
     ],
     [
-     2000,
-     1005
+     2020,
+     737
     ],
     [
-     2030,
-     700
+     1970,
+     540
     ],
     [
-     1960,
-     420
+     1940,
+     340
     ]
    ],
    "renk": [
@@ -208,55 +296,6 @@
     105
    ],
    "engel": "plaka"
-  },
-  {
-   "ad": "nehir",
-   "tip": "cizgi",
-   "nokta": [
-    [
-     200,
-     -240
-    ],
-    [
-     600,
-     100
-    ],
-    [
-     1050,
-     550
-    ],
-    [
-     1500,
-     1000
-    ],
-    [
-     1800,
-     1300
-    ]
-   ],
-   "en": 110,
-   "renk": [
-    50,
-    110,
-    160
-   ],
-   "engel": "gec"
-  },
-  {
-   "ad": "maden_agzi_sol",
-   "tip": "elips",
-   "nokta": [
-    300,
-    110,
-    80,
-    45
-   ],
-   "renk": [
-    100,
-    85,
-    70
-   ],
-   "engel": "kacin"
   },
   {
    "ad": "maden_agzi_sag",
@@ -273,16 +312,73 @@
     70
    ],
    "engel": "kacin"
+  },
+  {
+   "ad": "nehir",
+   "tip": "cizgi",
+   "nokta": [
+    [
+     -120,
+     885
+    ],
+    [
+     600,
+     895
+    ],
+    [
+     1100,
+     885
+    ],
+    [
+     1260,
+     845
+    ],
+    [
+     1330,
+     700
+    ],
+    [
+     1335,
+     300
+    ],
+    [
+     1340,
+     -240
+    ]
+   ],
+   "renk": [
+    90,
+    140,
+    200
+   ],
+   "engel": "gec",
+   "en": 70
+  },
+  {
+   "ad": "maden_agzi_sol",
+   "tip": "elips",
+   "nokta": [
+    300,
+    300,
+    80,
+    45
+   ],
+   "renk": [
+    100,
+    80,
+    60
+   ],
+   "engel": "kacin"
   }
  ],
- "arazi_en": "a river valley with a stone bridge: a clear river runs diagonally through the picture from the upper left to the lower right, with a dark pine forest along the top and bottom edges. The road enters at the left edge in the middle of the picture, dips along the lower left bank, climbs in a long soft curve to the one stone bridge a little left of the centre, crosses the river on the bridge, climbs the right bank over a low rise in the upper right, turns down the right-centre in a long soft curve and runs east along the bottom meadow to the castle courtyard on the right: ONE continuous road, no junctions, no crossings except the bridge. On the upper (north-east) bank, upstream of the bridge and clear of the water, an old half-ruined stone aqueduct stands on dry ground near the river (its first arches); an old mine shaft with ore carts sits in the far upper-left corner on the left bank; a second old mine shaft with ore carts sits on the upper right bank. The open meadows between the road and the river are calm grass with a few rocks: that is where the tower plates go. Right third: the bridgehead keep's low stone outer wall at the foot of a rise; the castle's courtyard is at its foot and the road arrives at it along the bottom meadow.",
- "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (middle height), dips along the lower left bank, climbs in a long soft curve to the stone bridge a little left of the centre, crosses the river on the bridge, climbs the right bank over a low rise, turns down the right-centre in a long soft curve and runs east along the bottom meadow to the courtyard on the right; no junctions, no forks; the road crosses the river only on the bridge",
+ "arazi_en": "a river valley with a stone bridge: a clear river runs in from the left edge along the bottom of the valley, turns north at the lower middle and runs straight up the middle-right of the picture to the top edge, with a dark pine forest along the top and bottom edges. The road enters at the left edge below the middle, runs east along the north bank close to the river (a river road), turns north up the west bank, runs east along the top of the valley to the ONE stone bridge in the upper right-centre, crosses the river on the bridge, turns down the east bank in a long soft curve and rises to the bridgehead keep on the upper right: ONE continuous road, no junctions, no crossings except the bridge. On the inside bank, in the middle of the valley between the river bend and the road, an old half-ruined stone aqueduct stands on dry ground by the water (its first arches); an old mine shaft with ore carts sits in the far upper-left corner and a second one on the upper right bank. The open meadows between the road legs are calm grass with a few rocks: that is where the tower plates go. Upper right third: the bridgehead keep's low stone outer wall at the foot of a rise; the castle's courtyard is at its foot and the road arrives at it from the lower left.",
+ "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (just below the middle), runs east along the north bank of the river close to the water, turns north up the west bank, runs east along the top of the valley to the stone bridge in the upper right-centre, crosses the river on the bridge, turns down the east bank in a long soft curve and rises to the courtyard on the upper right; no junctions, no forks; the road crosses the river only on the bridge",
  "tam": {
   "odak": [
-   800,
-   100,
-   1050,
-   240
+   980,
+   380,
+   1230,
+   520
   ],
   "odak_renk": [
    60,
@@ -296,7 +392,7 @@
   "an_en_kisa": "a bright day at a river crossing, busy and tense: armored bandits gathering at the bridge",
   "yer_en": "Stone Bridge",
   "hikaye_en": "The Stone Bridge, the river's only crossing, by day. Armored bandits mass at the bridge from the far bank while the old mine shafts on both banks are being worked again: ore carts, timber frames and thin smoke. Upstream a half-ruined old aqueduct stands over the water. The bridgehead keep's blue-and-gold banner flies at the right. On the road beside the bridge lie shields, one scraped bare of its crest.",
-  "odak_en": "the WORKING MINE SHAFT on the upper (north-east) bank beside the first broken arches of an old aqueduct upstream: a timber-framed shaft mouth with ore carts, a plume of dust-smoke and warm sunlight on the stone, the river sparkling beside it. It must be the brightest, largest readable thing in the picture.",
+  "odak_en": "the WORKING MINE SHAFT on the inner bank in the middle of the valley beside the first broken arches of an old aqueduct: a timber-framed shaft mouth with ore carts, a plume of dust-smoke and warm sunlight on the stone, the river sparkling beside it. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Yeniden işleyen maden ağzı ve yanında eski su kemerinin ilk kemerleri; kağnılar, toz-duman, nehir parıltısı.",
   "ikincil_en": [
    "ARMORED BANDITS massing on the far side of the bridge, small and in a loose crowd with large shields (no faces, no gore).",
@@ -308,7 +404,7 @@
    "sağ üst yakada ikinci maden ağzı, kağnılar, kereste",
    "köprübaşı kalesinin alçak dış suru; yolda kazınmış armalı haydut kalkanı"
   ],
-  "ozet_tr": "Taş Köprü: gündüz, nehrin tek geçidi. Odak: yeniden işleyen maden ağzı + eski su kemerinin ilk kemerleri (ışıklı). İkincil: köprüde yığılan zırhlı haydutlar, ikinci maden ağzı, kazınmış armalı kalkan. Yol soldan köprüye tırmanır, nehri geçer, sağdan kaleye iner. Kale = köprübaşı kalesi (G10; sağlam, maden dumanı).",
+  "ozet_tr": "Taş Köprü: gündüz, nehrin tek geçidi. Odak: yeniden işleyen maden ağzı + eski su kemerinin ilk kemerleri (ışıklı). İkincil: köprüde yığılan zırhlı haydutlar, ikinci maden ağzı, kazınmış armalı kalkan. Yol soldan girip nehri kıyıdan izler, batı yakada kuzeye döner, vadinin üstünde köprüye varır, nehri geçer, doğu yakadan inip sağ üstteki köprübaşı kalesine sol alttan çıkar. Kale = köprübaşı kalesi (G10; sağlam, maden dumanı).",
   "tek_cumle_tr": "Nehrin tek geçidinde zırhlı haydutlar köprüye yığılıyor; iki yakadaki madenler yeniden işliyor.",
   "isik_en": "One bright clear daylight from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle and tower sprites).",
   "video_en": [
@@ -328,10 +424,10 @@
  },
  "donus": {
   "odak": [
-   800,
-   100,
-   1050,
-   240
+   980,
+   380,
+   1230,
+   520
   ],
   "odak_renk": [
    60,
@@ -344,8 +440,8 @@
   "an_en": "night, moonlight, a storm gathering far away",
   "an_en_kisa": "a dark moonlit night at a river crossing with a storm gathering on a distant hill, grim and tense",
   "yer_en": "Broken Aqueduct",
-  "hikaye_en": "The same river crossing days later at night: the Broken Aqueduct. The old aqueduct upstream is now a row of collapsed arches with fallen stones in the shallows; the bridgehead keep's wall is scorched and patched. The Goblin Chief has returned for revenge with the Great Wolf's pack: goblin banners hung with raven feathers and totem poles stand on stakes by the road, and faint pale runes are carved into the stakes and stones. A storm gathers on a far hill, with a distant flash of lightning. This time the chief does not use the old bank track: the column marches in by a new trail from the upper left, down the left bank above the old road, and reaches the bridgehead by a different way.",
-  "odak_en": "the COLLAPSED STONE ARCHES OF THE BROKEN AQUEDUCT standing at the river on the upper (north-east) bank: a row of broken arches with fallen arch stones in the water and a dry cracked channel on top, one cold moonbeam breaking through the clouds onto the ruin. It must be the brightest, largest readable thing in the picture.",
+  "hikaye_en": "The same river crossing days later at night: the Broken Aqueduct. The old aqueduct upstream is now a row of collapsed arches with fallen stones in the shallows; the bridgehead keep's wall is scorched and patched. The Goblin Chief has returned for revenge with the Great Wolf's pack: goblin banners hung with raven feathers and totem poles stand on stakes by the road, and faint pale runes are carved into the stakes and stones. A storm gathers on a far hill, with a distant flash of lightning. This time the chief does not use the old bank track: the column marches in by a new trail from the upper left, along the high ground above the old river road, and joins the old road just before the bridge.",
+  "odak_en": "the COLLAPSED STONE ARCHES OF THE BROKEN AQUEDUCT standing on dry ground on the inner bank in the middle of the valley, at the water's edge: a row of broken arches with fallen arch stones in the water and a dry cracked channel on top, one cold moonbeam breaking through the clouds onto the ruin. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Yıkık su kemerinin çökmüş taş kemerleri, suya düşmüş kemer taşları; ay ışığı huzmesi.",
   "ikincil_en": [
    "GOBLIN CHIEF'S MARKS beside the road: goblin banners on stakes with black raven feathers, bone and feather totem poles, wolf paw prints and pack beds in the grass.",
@@ -357,7 +453,7 @@
    "kazık ve taşlarda soluk rünler, yerde kuzgun tüyü (az)",
    "uzak tepede toplanan fırtına ve şimşek ışığı"
   ],
-  "ozet_tr": "Yıkık Su Kemeri: aynı nehir geçidi, günler sonra, gece. Odak: çökmüş taş kemerler (ay ışığı huzmesi). İkincil: kuzgun tüylü goblin bayrakları ve totemler, rün ipi, uzakta fırtına. Yol, köprü ve arazi ilk ziyaretle AYNI. Kale = köprübaşı kalesi (G10; onarım izli, gece). YENİ GÜZERGÂH (G8e): sol yakada yol ilk ziyaretten farklı (sol üstten girer, farklı kıvrım); köprüden sonrası aynı.",
+  "ozet_tr": "Yıkık Su Kemeri: aynı nehir geçidi, günler sonra, gece. Odak: çökmüş taş kemerler (ay ışığı huzmesi). İkincil: kuzgun tüylü goblin bayrakları ve totemler, rün ipi, uzakta fırtına. Yol, köprü ve arazi ilk ziyaretle AYNI. Kale = köprübaşı kalesi (G10; onarım izli, gece). YENİ GÜZERGÂH (G8e): ikinci kol sol üst köşeden girer, vadinin üstünde köprü yaklaşımında ana yola katılır; ilk ziyaretin yolu aynı kalır.",
   "tek_cumle_tr": "Aynı nehir geçidi gece: su kemeri yıkık, goblin şefi kurtla geri döndü; sürü bu kez eski yoldan değil yeni bir izle iniyor.",
   "isik_en": "Cold moonlight from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle and tower sprites); warm firelight only at a few torches.",
   "video_en": [
@@ -374,84 +470,46 @@
    "kazıklardaki rünler soluk nabız atar",
    "nehir kıyısında alçak sis"
   ],
-  "kollar": {
-   "ana": [
-    [
-     -100,
-     250
+  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT: the MAIN arm enters just below the middle, runs east along the north bank close to the river, turns north up the west bank, runs east along the top of the valley to the stone bridge, crosses it, turns down the east bank and rises to the courtyard on the upper right; the SECOND arm (the new trail) enters at the upper-left corner, runs east along the high ground above the main road and merges softly into it just before the bridge; the road crosses the river only on the bridge; no other junctions, no forks",
+  "kollar_ek": {
+   "ust": {
+    "bas": [
+     [
+      -100,
+      150
+     ],
+     [
+      300,
+      160
+     ],
+     [
+      600,
+      170
+     ],
+     [
+      800,
+      200
+     ]
     ],
-    [
-     212,
-     271
-    ],
-    [
-     450,
-     475
-    ],
-    [
-     596,
-     772
-    ],
-    [
-     815,
-     805
-    ],
-    [
-     930,
-     756
-    ],
-    [
-     1060,
-     600
-    ],
-    [
-     1130,
-     420
-    ],
-    [
-     1260,
-     300
-    ],
-    [
-     1420,
-     310
-    ],
-    [
-     1510,
-     440
-    ],
-    [
-     1530,
-     600
-    ],
-    [
-     1530,
-     730
-    ],
-    [
-     1580,
-     830
-    ],
-    [
-     1700,
-     860
-    ],
-    [
-     1800,
-     820
-    ],
-    [
-     1880,
-     760
-    ]
-   ]
+    "katil": 19
+   }
   },
-  "yol_en": "ONE road arm enters from outside the picture at the LEFT edge, at the UPPER left (higher than before), and winds down the left bank by a NEW route: it runs south-east, bends down the lower-left slope, swings through the low ground near the bottom and climbs in a long soft curve to the stone bridge a little left of the centre; it crosses the river on the bridge, climbs the right bank over a low rise, turns down the right-centre in a long soft curve and runs east along the bottom meadow to the courtyard on the right; no junctions, no forks; the road crosses the river only on the bridge"
+  "yasak_daire": [
+   [
+    1060,
+    226,
+    252
+   ]
+  ]
  },
- "yuva_deneme": 3000,
+ "yuva_deneme": 1200,
  "kopru": {
-  "x": 1050,
-  "y": 590,
+  "x": 1335,
+  "y": 250,
   "not": "nehir (gec) yalniz bu kopruden gecilir"
- }
+ },
+ "kuyruk": [],
+ "sablon": "B",
+ "kale_konum": "sag ust",
+ "giris": "tam: sol; donus: sol + sol-ust kose (ikinci kol)"
 }

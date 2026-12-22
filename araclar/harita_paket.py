@@ -70,7 +70,7 @@ def kale_kutu(S):
     kb = (ax - 0.115 * G, ay - 0.915 * G, ax + 0.885 * G, ay + 0.085 * G); avlu = (kb[0], ay - 0.30 * G, kb[2], kb[3])
     return kb, avlu
 
-def yerlestir(S, V, kat, yol, kb):
+def yerlestir(S, V, kat, yol, kb, tohum=7):
     mr = Y.menziller(); R = max(v[0] for v in mr.values()); R1 = mr['archer'][0]
     cells = {}
     for c in yol.values():
@@ -114,7 +114,7 @@ def yerlestir(S, V, kat, yol, kb):
         return sec
     sec = dene(None, 1)
     if len(sec) < N and S.get('yuva_deneme'):   # N-yuva paketlemesi: tohumlu rastgele açgözlü yeniden denemeler (aynı girdi = aynı sonuç)
-        rng = random.Random(7)
+        rng = random.Random(tohum)
         for _ in range(S['yuva_deneme']):
             a = dene(rng, 6)
             if len(a) > len(sec): sec = a
@@ -177,7 +177,7 @@ def yapilabilirlik(S, V, kat, yol, spots, kb):
         r['8_ucan_odak_yol_mesafe'] = round(mind); r['8_ihlal'] = mind < 117
     return r
 
-def olc(S, V, kat, yol, spots, kb, tur='tam'):
+def olc(S, V, kat, yol, spots, kb, tur='tam', h_sablon=None):
     mr = Y.menziller(); dd = dd_yap(S, V, yol, spots); g = G8.olc('s', dd, mr); an = Y.analiz(dd, mr)
     pc = [s['okcu1_pct'] for s in an['yuvalar']]
     hiz = []
@@ -203,6 +203,12 @@ def olc(S, V, kat, yol, spots, kb, tur='tam'):
     if tur == 'donus':
         r['g8e'] = g8e_olc(S, V, yol)
         if not r['g8e']['uygun']: ihlal.append('G8e: donus yolu tam yolundan yeterince farkli degil (yeni kol yok, tam-disi oran < %25)')
+    if h_sablon is not None:   # G8f (N206): şablon/kale konumu/giriş alanları + çeşitlilik denetimi (atanmış haritalar arasında)
+        if not S.get('sablon') or not S.get('kale_konum'): ihlal.append('G8f: spec sablon/kale_konum alani eksik')
+        else:
+            import harita_sablon as HS
+            L = [x for x in HS.satirlar() if x['sablon']]; ih8f = [x for x in HS.denetle(L)[0] if 'eksik' not in x and 'kale konumu' not in x and 'giris turu' not in x and 'giriş türü' not in x]
+            ihlal += ['G8f: ' + x for x in ih8f]
     r['ihlal'] = ihlal
     return r
 
@@ -338,8 +344,12 @@ def uret(ad, olc_only=False, zorla=False):
     t1 = time.time()
     if os.path.exists(spots_dosya) and not S.get('yuva_yeniden'): spots = [tuple(s) for s in json.load(open(spots_dosya))]; nc = -1   # tam ve dönüş AYNI yuva: ilk üretim kilitlenir
     else:
-        spots, nc = yerlestir(S, V, kat, yol, kb); json.dump(spots, open(spots_dosya, 'w'))
-    t2 = time.time(); r = olc(S, V, kat, yol, spots, kb, tur); t3 = time.time()
+        for tohum in range(7, 7 + S.get('yuva_tohum_say', 8)):   # yuva kalitesi (G8c gereksiz/pay) tutmazsa sonraki tohum
+            spots, nc = yerlestir(S, V, kat, yol, kb, tohum); rr = olc(S, V, kat, yol, spots, kb, tur, h)
+            if not any(('yuva' in x or 'G8c' in x) for x in rr['ihlal']): break
+            print('yuva tohum', tohum, 'olmadi:', [x for x in rr['ihlal'] if 'yuva' in x or 'G8c' in x])
+        json.dump(spots, open(spots_dosya, 'w'))
+    t2 = time.time(); r = olc(S, V, kat, yol, spots, kb, tur, h); t3 = time.time()
     r['sure_sn'] = dict(yol_arazi=round(t1 - t0, 2), yuva_yerlestirme=round(t2 - t1, 2), olcum=round(t3 - t2, 2), aday_yuva=nc)
     print(ad, kroki_notu(r)); print('YOL:', json.dumps(r['kollar'], ensure_ascii=False)); print('YAKLASMA:', r['yaklasma']); print('YUVALAR:', spots)
     print('YAPILABILIRLIK:', json.dumps({k: v for k, v in r['yapilabilirlik'].items() if k.startswith(('1_ihlal', '2_', '8'))}, ensure_ascii=False))

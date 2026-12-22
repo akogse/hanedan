@@ -2,12 +2,12 @@
  "g8": {
   "tur": "donus",
   "kol": 1,
-  "uzun_w": 1.42,
-  "kavis": 122,
+  "uzun_w": 2.02,
+  "kavis": 166,
   "giris": [
    [
-    5.9,
-    4.5
+    6.7,
+    6.5
    ]
   ],
   "kesisme": 0,
@@ -31,30 +31,30 @@
  "yuva_sayisi": 12,
  "yuva_gereksiz": 0,
  "yuva_cakisan": 0,
- "okcu_pay_min": 14.6,
- "okcu_pay_ort": 22.9,
+ "okcu_pay_min": 8.5,
+ "okcu_pay_ort": 15.9,
  "kollar": [
   {
    "kol": "ana",
-   "uzunluk": 2730,
-   "uzun_W": 1.42,
-   "ilk_menzile_birim": 528,
-   "sn_hizli135": 3.9,
-   "sn_yavas58": 9.1
+   "uzunluk": 3877,
+   "uzun_W": 2.02,
+   "ilk_menzile_birim": 600,
+   "sn_hizli135": 4.4,
+   "sn_yavas58": 10.3
   }
  ],
  "yaklasma": {
   "ana": {
-   "uc_ankraj_mesafe": 4.2,
-   "aci": 35.7,
+   "uc_ankraj_mesafe": 4.4,
+   "aci": 10.3,
    "hedef": 23.3,
-   "sapma": 12.4
+   "sapma": 12.9
   }
  },
  "yapilabilirlik": {
   "1_yol_bosluk (engel kenarina; >=70)": {
    "ana": {
-    "kuzgun_kayaligi": 352
+    "kuzgun_kayaligi": 181
    }
   },
   "1_ihlal": [],
@@ -65,10 +65,10 @@
     "giris": {
      "ana": {
       "ilk_gorunen": [
-       292,
-       592
+       290,
+       115
       ],
-      "gorunen_yol": 2328
+      "gorunen_yol": 3487
      }
     },
     "gor_x": [
@@ -82,9 +82,9 @@
      "ana": {
       "ilk_gorunen": [
        2,
-       528
+       115
       ],
-      "gorunen_yol": 2628
+      "gorunen_yol": 3775
      }
     },
     "gor_x": [
@@ -98,9 +98,9 @@
      "ana": {
       "ilk_gorunen": [
        -100,
-       520
+       115
       ],
-      "gorunen_yol": 2730
+      "gorunen_yol": 3877
      }
     },
     "gor_x": [
@@ -114,9 +114,9 @@
      "ana": {
       "ilk_gorunen": [
        -100,
-       520
+       115
       ],
-      "gorunen_yol": 2730
+      "gorunen_yol": 3877
      }
     },
     "gor_x": [
@@ -129,14 +129,14 @@
   "5_olcek": "metin: istemde olcek cumlesi (goblin<insan<araba, kopru ~2 yol genisligi)",
   "6_okunurluk": "metin: istemde >=3:1 sarti; resim gelince olculur (harita_denetim)",
   "7_tint": "kale sprite: kale_buyuk; harita tint yok (resim kendi mevsimini tasir)",
-  "8_ucan_odak_yol_mesafe": 376,
+  "8_ucan_odak_yol_mesafe": 279,
   "8_ihlal": false
  },
  "ihlal": [],
  "sure_sn": {
-  "yol_arazi": 0.01,
+  "yol_arazi": 0.0,
   "yuva_yerlestirme": 0.0,
-  "olcum": 0.16,
+  "olcum": 0.23,
   "aday_yuva": -1
  }
 }
