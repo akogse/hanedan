@@ -10,7 +10,8 @@ SID = int(sys.argv[2]) if len(sys.argv) > 2 else 24
 CIK = os.path.join(K.KOK, *(sys.argv[3].split('/') if len(sys.argv) > 3 else ['notlar', 'inceleme', 'paket11', '11c1c', 'ekran']))
 os.makedirs(CIK, exist_ok=True)
 ON = sys.argv[1] if len(sys.argv) > 1 else 'yeni4'
-SINIF = {'844x390': (844, 390), '1024x768': (1024, 768), '934x400': (934, 400), '1024x439': (1024, 439)}
+SINIF = {'844x390': (844, 390), '1024x768': (1024, 768), '934x400': (934, 400), '1024x439': (1024, 439), '1050x450': (1050, 450)}
+if os.environ.get('OLC_SINIF'): SINIF = {k: v for k, v in SINIF.items() if k in os.environ['OLC_SINIF'].split(',')}   # N237: yalniz secilen boyutlar (ornek 844x390,1050x450,1024x768)
 TIP = ['archer', 'ballista', 'archer', 'frost', 'archer', 'ballista', 'archer', 'archer', 'frost', 'ballista', 'archer', 'archer']
 def main():
     from playwright.sync_api import sync_playwright
@@ -22,6 +23,7 @@ def main():
             ctx = br.new_context(viewport={'width': w, 'height': h}, device_scale_factor=2, service_workers='block'); pg = ctx.new_page(); pe = []
             pg.on('pageerror', lambda e: pe.append(str(e)[:200]))
             pg.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('hanedan-kusatmasi-save-v1',%s)}" % json.dumps(json.dumps(dict(kayit, lang='tr'))))
+            if os.environ.get('OLC_SECIM'): pg.add_init_script('window.__OLC_SECIM=' + os.environ['OLC_SECIM'])   # N220: dönüş haritası seçimi (resim_olc_hepsi dışında, derlenmiş oyunda)
             pg.goto((os.environ.get('OLC_URL') or f'http://127.0.0.1:{srv.server_address[1]}') + '/index.html')   # N209: OLC_URL = resim_olc_hepsi kaplama sunucusu
             pg.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=90000)
             pg.wait_for_function("window.__game.textures.exists('kule_zemin')&&!window.__game.scene.isActive('Arka')", timeout=150000)
@@ -32,7 +34,9 @@ def main():
             for k in range(3):
                 pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle'); b.startNextWave(!1)}")
                 if k < 2:
-                    pg.wait_for_function("(()=>{const b=window.__game.scene.getScene('Battle'); return !b.waves.spawning})()", timeout=90000); pg.wait_for_timeout(9000)
+                    try: pg.wait_for_function("(()=>{const b=window.__game.scene.getScene('Battle'); return !b.waves.spawning})()", timeout=150000)
+                    except Exception: print('uyari: dalga spawn bitmedi (uzun dalga), kare mevcut durumdan', flush=True)   # N220: bolum 28 ilk dalga >150 sn
+                    pg.wait_for_timeout(9000)
             # dalga 3: dusmanlar yola ciktiktan sonra
             pg.wait_for_timeout(7000)
             durum = pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle'); return {idx:b.waves.index, canli:b.enemies.filter(e=>e.alive).length, kale:b.castleHp??b.lives??null, kule:b.towers.filter(Boolean).length}}")
