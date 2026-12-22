@@ -2,16 +2,16 @@
  "g8": {
   "tur": "donus",
   "kol": 2,
-  "uzun_w": 1.41,
-  "kavis": 125,
+  "uzun_w": 1.9,
+  "kavis": 135,
   "giris": [
    [
-    5.8,
-    4.5
+    6.0,
+    5.2
    ],
    [
-    7.9,
-    4.1
+    12.2,
+    6.1
    ]
   ],
   "kesisme": 0,
@@ -35,49 +35,49 @@
  "yuva_sayisi": 12,
  "yuva_gereksiz": 0,
  "yuva_cakisan": 0,
- "okcu_pay_min": 11.0,
- "okcu_pay_ort": 15.7,
+ "okcu_pay_min": 10.1,
+ "okcu_pay_ort": 13.3,
  "kollar": [
   {
    "kol": "ana",
-   "uzunluk": 2706,
-   "uzun_W": 1.41,
-   "ilk_menzile_birim": 516,
-   "sn_hizli135": 3.8,
-   "sn_yavas58": 8.9
+   "uzunluk": 3096,
+   "uzun_W": 1.61,
+   "ilk_menzile_birim": 540,
+   "sn_hizli135": 4.0,
+   "sn_yavas58": 9.3
   },
   {
-   "kol": "ust",
-   "uzunluk": 2448,
-   "uzun_W": 1.27,
-   "ilk_menzile_birim": 708,
-   "sn_hizli135": 5.2,
-   "sn_yavas58": 12.2
+   "kol": "bati",
+   "uzunluk": 3654,
+   "uzun_W": 1.9,
+   "ilk_menzile_birim": 1092,
+   "sn_hizli135": 8.1,
+   "sn_yavas58": 18.8
   }
  ],
  "yaklasma": {
   "ana": {
-   "uc_ankraj_mesafe": 1.5,
-   "aci": 24.5,
+   "uc_ankraj_mesafe": 5.0,
+   "aci": 17.3,
    "hedef": 23.3,
-   "sapma": 1.3
+   "sapma": 6.0
   },
-  "ust": {
-   "uc_ankraj_mesafe": 3.7,
-   "aci": 24.6,
+  "bati": {
+   "uc_ankraj_mesafe": 0.7,
+   "aci": 17.3,
    "hedef": 23.3,
-   "sapma": 1.4
+   "sapma": 6.0
   }
  },
  "yapilabilirlik": {
   "1_yol_bosluk (engel kenarina; >=70)": {
    "ana": {
-    "gozcu_kulesi_tepesi": 130,
-    "dikili_taslar": 155
+    "dikili_taslar": 292,
+    "gozcu_kulesi_tepesi": 89
    },
-   "ust": {
-    "gozcu_kulesi_tepesi": 411,
-    "dikili_taslar": 154
+   "bati": {
+    "dikili_taslar": 292,
+    "gozcu_kulesi_tepesi": 89
    }
   },
   "1_ihlal": [],
@@ -88,17 +88,17 @@
     "giris": {
      "ana": {
       "ilk_gorunen": [
-       291,
-       784
-      ],
-      "gorunen_yol": 2298
-     },
-     "ust": {
-      "ilk_gorunen": [
        290,
-       140
+       890
       ],
-      "gorunen_yol": 2058
+      "gorunen_yol": 2706
+     },
+     "bati": {
+      "ilk_gorunen": [
+       289,
+       888
+      ],
+      "gorunen_yol": 2712
      }
     },
     "gor_x": [
@@ -111,17 +111,17 @@
     "giris": {
      "ana": {
       "ilk_gorunen": [
-       5,
-       743
+       2,
+       890
       ],
-      "gorunen_yol": 2592
+      "gorunen_yol": 2994
      },
-     "ust": {
+     "bati": {
       "ilk_gorunen": [
        2,
-       148
+       191
       ],
-      "gorunen_yol": 2346
+      "gorunen_yol": 3552
      }
     },
     "gor_x": [
@@ -135,16 +135,16 @@
      "ana": {
       "ilk_gorunen": [
        -100,
-       700
+       890
       ],
-      "gorunen_yol": 2706
+      "gorunen_yol": 3096
      },
-     "ust": {
+     "bati": {
       "ilk_gorunen": [
        -100,
-       150
+       190
       ],
-      "gorunen_yol": 2448
+      "gorunen_yol": 3654
      }
     },
     "gor_x": [
@@ -158,16 +158,16 @@
      "ana": {
       "ilk_gorunen": [
        -100,
-       700
+       890
       ],
-      "gorunen_yol": 2706
+      "gorunen_yol": 3096
      },
-     "ust": {
+     "bati": {
       "ilk_gorunen": [
        -100,
-       150
+       190
       ],
-      "gorunen_yol": 2448
+      "gorunen_yol": 3654
      }
     },
     "gor_x": [
@@ -180,24 +180,24 @@
   "5_olcek": "metin: istemde olcek cumlesi (goblin<insan<araba, kopru ~2 yol genisligi)",
   "6_okunurluk": "metin: istemde >=3:1 sarti; resim gelince olculur (harita_denetim)",
   "7_tint": "kale sprite: kale_buyuk_firtina; harita tint yok (resim kendi mevsimini tasir)",
-  "8_ucan_odak_yol_mesafe": 133,
+  "8_ucan_odak_yol_mesafe": 140,
   "8_ihlal": false
  },
  "g8e": {
   "yeni_kol": [
-   "ust"
+   "bati"
   ],
   "tam_disi_oran": {
    "ana": 0.0,
-   "ust": 0.4
+   "bati": 0.22
   },
   "uygun": true
  },
  "ihlal": [],
  "sure_sn": {
   "yol_arazi": 0.0,
-  "yuva_yerlestirme": 0.94,
-  "olcum": 0.3,
-  "aday_yuva": 1141
+  "yuva_yerlestirme": 0.0,
+  "olcum": 0.41,
+  "aday_yuva": -1
  }
 }

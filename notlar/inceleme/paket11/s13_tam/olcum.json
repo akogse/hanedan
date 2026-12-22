@@ -2,17 +2,17 @@
  "g8": {
   "tur": "donus",
   "kol": 1,
-  "uzun_w": 1.4,
-  "kavis": 146,
+  "uzun_w": 1.43,
+  "kavis": 142,
   "giris": [
    [
-    5.8,
-    4.5
+    5.9,
+    4.6
    ]
   ],
   "kesisme": 0,
   "dugum": 0,
-  "alan": 85,
+  "alan": 86,
   "avlu": 4.4,
   "yuva": 0,
   "yuva_sayi": 12,
@@ -31,13 +31,13 @@
  "yuva_sayisi": 12,
  "yuva_gereksiz": 0,
  "yuva_cakisan": 0,
- "okcu_pay_min": 14.3,
- "okcu_pay_ort": 21.4,
+ "okcu_pay_min": 11.6,
+ "okcu_pay_ort": 22.2,
  "kollar": [
   {
    "kol": "ana",
-   "uzunluk": 2700,
-   "uzun_W": 1.41,
+   "uzunluk": 2736,
+   "uzun_W": 1.42,
    "ilk_menzile_birim": 522,
    "sn_hizli135": 3.9,
    "sn_yavas58": 9.0
@@ -45,17 +45,17 @@
  ],
  "yaklasma": {
   "ana": {
-   "uc_ankraj_mesafe": 5.3,
-   "aci": 24.1,
+   "uc_ankraj_mesafe": 0.6,
+   "aci": 20.6,
    "hedef": 23.3,
-   "sapma": 0.9
+   "sapma": 2.6
   }
  },
  "yapilabilirlik": {
   "1_yol_bosluk (engel kenarina; >=70)": {
    "ana": {
-    "ocak_meydani": 182,
-    "demirci_evleri_sol": 188
+    "ocak_meydani": 105,
+    "demirci_evleri_sol": 368
    }
   },
   "1_ihlal": [],
@@ -67,9 +67,9 @@
      "ana": {
       "ilk_gorunen": [
        290,
-       884
+       130
       ],
-      "gorunen_yol": 2310
+      "gorunen_yol": 2346
      }
     },
     "gor_x": [
@@ -83,9 +83,9 @@
      "ana": {
       "ilk_gorunen": [
        2,
-       882
+       130
       ],
-      "gorunen_yol": 2598
+      "gorunen_yol": 2634
      }
     },
     "gor_x": [
@@ -99,9 +99,9 @@
      "ana": {
       "ilk_gorunen": [
        -100,
-       880
+       130
       ],
-      "gorunen_yol": 2700
+      "gorunen_yol": 2736
      }
     },
     "gor_x": [
@@ -115,9 +115,9 @@
      "ana": {
       "ilk_gorunen": [
        -100,
-       880
+       130
       ],
-      "gorunen_yol": 2700
+      "gorunen_yol": 2736
      }
     },
     "gor_x": [
@@ -130,14 +130,14 @@
   "5_olcek": "metin: istemde olcek cumlesi (goblin<insan<araba, kopru ~2 yol genisligi)",
   "6_okunurluk": "metin: istemde >=3:1 sarti; resim gelince olculur (harita_denetim)",
   "7_tint": "kale sprite: kale_buyuk; harita tint yok (resim kendi mevsimini tasir)",
-  "8_ucan_odak_yol_mesafe": 258,
+  "8_ucan_odak_yol_mesafe": 163,
   "8_ihlal": false
  },
  "ihlal": [],
  "sure_sn": {
   "yol_arazi": 0.0,
-  "yuva_yerlestirme": 0.71,
-  "olcum": 0.14,
-  "aday_yuva": 2261
+  "yuva_yerlestirme": 0.01,
+  "olcum": 0.17,
+  "aday_yuva": -1
  }
 }

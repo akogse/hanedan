@@ -40,7 +40,9 @@ def plaka_cakisir(s, k, pay=6):
     if t == 'poly': return any(nokta_poly(q, [tuple(r) for r in k['nokta']]) for q in pts)
     if t == 'rect': x0, y0, x1, y1 = k['nokta']; return DK.rect_cakis(pr, (x0, y0, x1, y1), pay)
     if t == 'elips': return any(katman_mesafe(q, k) < pay for q in pts + [(pr[0], s[1] + 24), (pr[2], s[1] + 24)])
-    if t == 'cizgi': return any(katman_mesafe(q, k) < pay for q in pts + [(pr[0], s[1] + 24), (pr[2], s[1] + 24), (s[0], pr[1]), (s[0], pr[3])])
+    if t == 'cizgi':   # ince seritin plakanin ICINDEN gecmesi de cakisma (yalniz kose noktalari yetmez)
+        m = k.get('en', 60) / 2 + pay
+        return any(pr[0] - m <= q[0] <= pr[2] + m and pr[1] - m <= q[1] <= pr[3] + m for q in DK.polyline_ince([tuple(q) for q in k['nokta']], 8))
 
 def spec_yukle(h, tur):
     S = json.load(open(os.path.join(TASARIM, f's{h}.json'), encoding='utf-8')); V = S[tur]
@@ -93,7 +95,7 @@ def yerlestir(S, V, kat, yol, kb, tohum=7):
             d = min(math.hypot(px - x, (py - y) * Y.HAT) for px, py in cl)
             if d < 125 or d > 300: continue
             cv = {Y._hucre(px, py) for px, py in cl if (px - x) ** 2 + ((py - y) * Y.HAT) ** 2 <= R1 ** 2}
-            if len(cv) / toplam < 0.08: continue
+            if len(cv) / toplam < S.get("yuva_cv_min", 0.095): continue
             if any(plaka_cakisir(s, k) for k in engel): continue
             if odak and DK.rect_cakis(DK.pl_rect(s), tuple(odak), 6): continue
             if any(math.hypot(x - q[0], y + 24 - q[1]) < q[2] for q in V.get('yasak_daire', [])): continue   # katilim/bukum noktasindan uzak tut (plaka merkezi)
@@ -207,7 +209,7 @@ def olc(S, V, kat, yol, spots, kb, tur='tam', h_sablon=None):
         if not S.get('sablon') or not S.get('kale_konum'): ihlal.append('G8f: spec sablon/kale_konum alani eksik')
         else:
             import harita_sablon as HS
-            L = [x for x in HS.satirlar() if x['sablon']]; ih8f = [x for x in HS.denetle(L)[0] if 'eksik' not in x and 'kale konumu' not in x and 'giris turu' not in x and 'giriş türü' not in x]
+            L = [x for x in HS.satirlar() if x['sablon'] and not x.get('plan')]; ih8f = [x for x in HS.denetle(L)[0] if 'eksik' not in x and 'kale konumu' not in x and 'giris turu' not in x and 'giriş türü' not in x]
             ihlal += ['G8f: ' + x for x in ih8f]
     r['ihlal'] = ihlal
     return r

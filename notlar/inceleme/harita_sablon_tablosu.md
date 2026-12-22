@@ -9,34 +9,34 @@ Giriş = yol başlangıcı (sol / sol-üst köşe / sol-alt köşe); dönüşte 
 | s1_donus | 3 | A kemer | sag orta | sol-alt, sol-üst |
 | s2_donus | 3 | H sokaklar/tarla sınırları | sag ust | sol, sol-alt |
 | s3_tam | 5 | D serpantin | sag orta | sol-üst |
-| s4_tam | 6 | B nehir boyu + köprü darboğazı | sag ust | sol |
+| s4_tam | 6 | B nehir boyu + köprü darboğazı | sag ust | sol-alt |
 | s3_donus | 7 | D serpantin | sag orta | sol-üst |
-| s4_donus | 7 | B nehir boyu + köprü darboğazı | sag ust | sol, sol-üst |
-| s5_tam | 9 | -  | - | sol |
-| s6_tam | 10 | -  | - |  |
-| s5_donus | 11 | -  | - | sol, sol-üst |
-| s6_donus | 11 | -  | - |  |
-| s7_tam | 13 | -  | - |  |
-| s8_tam | 14 | -  | - |  |
-| s7_donus | 15 | -  | - |  |
-| s8_donus | 16 | -  | - |  |
-| s9_tam | 17 | -  | - |  |
-| s10_tam | 18 | -  | - | sol-üst |
-| s9_donus | 19 | -  | - |  |
-| s10_donus | 19 | -  | - | sol-alt, sol-üst |
-| s11_tam | 21 | -  | - |  |
-| s12_tam | 22 | -  | - |  |
-| s11_donus | 23 | -  | - |  |
-| s12_donus | 23 | -  | - |  |
-| s13_tam | 25 | -  | - | sol-alt |
-| s14_tam | 26 | -  | - |  |
-| s13_donus | 27 | -  | - | sol-alt, sol-üst |
-| s14_donus | 27 | -  | - |  |
-| s15_tam | 29 | -  | - | sol |
-| s16_tam | 30 | -  | - | sol-alt |
-| s15_donus | 31 | -  | - | sol, sol-üst |
-| s16_donus | 32 | -  | - | sol-alt, sol-üst |
+| s4_donus | 7 | B nehir boyu + köprü darboğazı | sag ust | sol-alt, sol-üst |
+| s5_tam | 9 | L dikey zikzak (kolonlar) | sag orta | sol-alt |
+| s6_tam | 10 | J bataklık adaları (plan) | ust orta (plan) | - |
+| s5_donus | 11 | L dikey zikzak (kolonlar) | sag orta | sol-alt, sol-üst |
+| s6_donus | 11 | J bataklık adaları (plan) | ust orta (plan) | - |
+| s7_tam | 13 | G halka (plan) | sag orta (plan) | - |
+| s8_tam | 14 | F kıyı/uçurum kenarı (plan) | ust orta (plan) | - |
+| s7_donus | 15 | G halka (plan) | sag orta (plan) | - |
+| s8_donus | 16 | F kıyı/uçurum kenarı (plan) | ust orta (plan) | - |
+| s9_tam | 17 | I labirent bahçe/mezar sıraları (plan) | sag orta (plan) | - |
+| s10_tam | 18 | K vadi tabanı geniş S + yan kol (plan) | sag ust (plan) | - |
+| s9_donus | 19 | I labirent bahçe/mezar sıraları (plan) | sag orta (plan) | - |
+| s10_donus | 19 | K vadi tabanı geniş S + yan kol (plan) | sag ust (plan) | - |
+| s11_tam | 21 | E iki giriş Y birleşme (plan) | sag ust (plan) | - |
+| s12_tam | 22 | D serpantin (plan) | sag orta (plan) | - |
+| s11_donus | 23 | E iki giriş Y birleşme (plan) | sag ust (plan) | - |
+| s12_donus | 23 | D serpantin (plan) | sag orta (plan) | - |
+| s13_tam | 25 | H sokaklar/tarla sınırları | sag ust | sol-üst |
+| s14_tam | 26 | F kıyı/uçurum kenarı (plan) | merkez tepe (plan) | - |
+| s13_donus | 27 | H sokaklar/tarla sınırları | sag ust | sol-alt, sol-üst |
+| s14_donus | 27 | F kıyı/uçurum kenarı (plan) | merkez tepe (plan) | - |
+| s15_tam | 29 | I labirent bahçe/mezar sıraları (plan) | ust orta (plan) | - |
+| s16_tam | 30 | G halka (plan) | merkez tepe (plan) | - |
+| s15_donus | 31 | I labirent bahçe/mezar sıraları (plan) | ust orta (plan) | - |
+| s16_donus | 32 | G halka (plan) | merkez tepe (plan) | - |
 
-Şablon sayıları: A=2, B=2, D=2, H=2, -=24
+Şablon sayıları: A=2, B=2, D=4, E=2, F=4, G=4, H=4, I=4, J=2, K=2, L=2
 
-Denetim: sablon/kale_konum eksik: s10, s11, s12, s13, s14, s15, s16, s5, s6, s7, s8, s9; kale konumu 2 farklı (<4): ['sag orta', 'sag ust']
+Denetim: ihlal yok

@@ -2,17 +2,17 @@
  "g8": {
   "tur": "donus",
   "kol": 1,
-  "uzun_w": 1.42,
-  "kavis": 122,
+  "uzun_w": 1.43,
+  "kavis": 166,
   "giris": [
    [
-    5.9,
-    4.5
+    6.0,
+    4.6
    ]
   ],
   "kesisme": 0,
   "dugum": 0,
-  "alan": 85,
+  "alan": 86,
   "avlu": 4.4,
   "yuva": 0,
   "yuva_sayi": 12,
@@ -31,31 +31,31 @@
  "yuva_sayisi": 12,
  "yuva_gereksiz": 0,
  "yuva_cakisan": 0,
- "okcu_pay_min": 8.8,
- "okcu_pay_ort": 20.3,
+ "okcu_pay_min": 15.6,
+ "okcu_pay_ort": 19.2,
  "kollar": [
   {
    "kol": "ana",
-   "uzunluk": 2730,
-   "uzun_W": 1.42,
-   "ilk_menzile_birim": 528,
-   "sn_hizli135": 3.9,
-   "sn_yavas58": 9.1
+   "uzunluk": 2742,
+   "uzun_W": 1.43,
+   "ilk_menzile_birim": 534,
+   "sn_hizli135": 4.0,
+   "sn_yavas58": 9.2
   }
  ],
  "yaklasma": {
   "ana": {
-   "uc_ankraj_mesafe": 4.2,
-   "aci": 35.7,
+   "uc_ankraj_mesafe": 3.5,
+   "aci": 19.8,
    "hedef": 23.3,
-   "sapma": 12.4
+   "sapma": 3.5
   }
  },
  "yapilabilirlik": {
   "1_yol_bosluk (engel kenarina; >=70)": {
    "ana": {
-    "maden_agzi_sol": 396,
-    "maden_agzi_sag": 110,
+    "maden_agzi_sag": 164,
+    "maden_agzi_sol": 291,
     "nehir": 0
    }
   },
@@ -67,10 +67,10 @@
     "giris": {
      "ana": {
       "ilk_gorunen": [
-       292,
-       592
+       290,
+       800
       ],
-      "gorunen_yol": 2328
+      "gorunen_yol": 2352
      }
     },
     "gor_x": [
@@ -84,9 +84,9 @@
      "ana": {
       "ilk_gorunen": [
        2,
-       528
+       800
       ],
-      "gorunen_yol": 2628
+      "gorunen_yol": 2640
      }
     },
     "gor_x": [
@@ -100,9 +100,9 @@
      "ana": {
       "ilk_gorunen": [
        -100,
-       520
+       800
       ],
-      "gorunen_yol": 2730
+      "gorunen_yol": 2742
      }
     },
     "gor_x": [
@@ -116,9 +116,9 @@
      "ana": {
       "ilk_gorunen": [
        -100,
-       520
+       800
       ],
-      "gorunen_yol": 2730
+      "gorunen_yol": 2742
      }
     },
     "gor_x": [
@@ -131,14 +131,14 @@
   "5_olcek": "metin: istemde olcek cumlesi (goblin<insan<araba, kopru ~2 yol genisligi)",
   "6_okunurluk": "metin: istemde >=3:1 sarti; resim gelince olculur (harita_denetim)",
   "7_tint": "kale sprite: kale_buyuk; harita tint yok (resim kendi mevsimini tasir)",
-  "8_ucan_odak_yol_mesafe": 175,
+  "8_ucan_odak_yol_mesafe": 130,
   "8_ihlal": false
  },
  "ihlal": [],
  "sure_sn": {
   "yol_arazi": 0.0,
-  "yuva_yerlestirme": 7.9,
-  "olcum": 0.26,
-  "aday_yuva": 683
+  "yuva_yerlestirme": 1.1,
+  "olcum": 0.22,
+  "aday_yuva": 985
  }
 }

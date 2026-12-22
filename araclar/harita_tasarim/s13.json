@@ -7,85 +7,181 @@
  ],
  "ankraj": [
   1880,
-  760
+  480
  ],
  "kale_g": 440,
  "yuva_n": 12,
  "yuva_min": 12,
- "yuva_deneme": 600,
+ "yuva_deneme": 1500,
  "kollar": {
   "ana": [
    [
     -100,
-    880
+    130
    ],
    [
-    250,
-    885
+    56,
+    130
    ],
    [
-    480,
-    870
+    212,
+    130
    ],
    [
-    620,
-    790
+    368,
+    130
    ],
    [
-    700,
-    640
+    524,
+    130
    ],
    [
-    760,
-    470
+    680,
+    130
    ],
    [
-    850,
-    330
+    729,
+    138
    ],
    [
-    980,
-    260
+    774,
+    161
    ],
    [
-    1120,
-    270
+    809,
+    196
    ],
    [
-    1240,
-    360
+    832,
+    241
    ],
    [
-    1320,
-    500
+    840,
+    290
    ],
    [
-    1360,
-    640
+    840,
+    350
    ],
    [
-    1385,
-    760
+    848,
+    399
    ],
    [
-    1450,
-    850
+    871,
+    444
    ],
    [
-    1560,
-    875
+    906,
+    479
    ],
    [
-    1680,
-    845
+    951,
+    502
    ],
    [
-    1780,
-    805
+    1000,
+    510
+   ],
+   [
+    1050,
+    510
+   ],
+   [
+    1099,
+    518
+   ],
+   [
+    1144,
+    541
+   ],
+   [
+    1179,
+    576
+   ],
+   [
+    1202,
+    621
+   ],
+   [
+    1210,
+    670
+   ],
+   [
+    1210,
+    755
+   ],
+   [
+    1218,
+    804
+   ],
+   [
+    1241,
+    849
+   ],
+   [
+    1276,
+    884
+   ],
+   [
+    1321,
+    907
+   ],
+   [
+    1370,
+    915
+   ],
+   [
+    1430,
+    915
+   ],
+   [
+    1479,
+    907
+   ],
+   [
+    1524,
+    884
+   ],
+   [
+    1559,
+    849
+   ],
+   [
+    1582,
+    804
+   ],
+   [
+    1590,
+    755
+   ],
+   [
+    1590,
+    700
+   ],
+   [
+    1597,
+    653
+   ],
+   [
+    1618,
+    610
+   ],
+   [
+    1651,
+    574
+   ],
+   [
+    1693,
+    551
+   ],
+   [
+    1787,
+    515
    ],
    [
     1880,
-    760
+    480
    ]
   ]
  },
@@ -191,28 +287,28 @@
    "tip": "poly",
    "nokta": [
     [
-     1960,
-     100
+     1940,
+     48
     ],
     [
      2304,
-     100
+     48
     ],
     [
      2304,
-     985
+     577
     ],
     [
-     2000,
-     985
+     2020,
+     577
     ],
     [
-     2030,
-     700
+     1970,
+     380
     ],
     [
-     1960,
-     420
+     1940,
+     180
     ]
    ],
    "renk": [
@@ -226,7 +322,7 @@
    "ad": "ocak_meydani",
    "tip": "elips",
    "nokta": [
-    1580,
+    1130,
     185,
     130,
     75
@@ -243,7 +339,7 @@
    "tip": "elips",
    "nokta": [
     330,
-    560,
+    700,
     100,
     65
    ],
@@ -255,13 +351,13 @@
    "engel": "kacin"
   }
  ],
- "arazi_en": "a mountain valley where the dwarf-smith Thorgar has set up his forge: dark pine forest and rock fill the top edge and the bottom edge, a thin waterfall and stream in the far upper-left corner; in the upper right, above the castle road, stands the forge square (a stone-walled yard with a roaring furnace, an anvil, stacked round shields and a ram-headed battering ram on a cart), and in the left a few timber smith huts; the road enters at the left edge low in the picture, runs east along the valley floor, climbs in a long soft arc up the middle of the valley, arches over a high crest, comes down the other side and runs east along the bottom meadow to the castle courtyard on the right: ONE continuous road, no junctions, no crossings; the open meadow inside the arch and beside the climb is calm ground where the tower plates go. Right third: the castle's rise and courtyard.",
- "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (lower left), runs east along the valley floor, climbs in a long soft arc up the middle of the valley, arches over a high crest in the upper middle, comes down its far side in a long soft curve and runs east along the bottom meadow to the courtyard on the right; no junctions, no forks, no crossings",
+ "arazi_en": "a mountain valley where the dwarf-smith Thorgar has set up his forge: dark pine forest and rock fill the top edge and the bottom edge, a thin waterfall and stream in the far upper-left corner; in the upper middle, above the road, stands the forge square (a stone-walled yard with a roaring furnace, an anvil, stacked round shields and a ram-headed battering ram on a cart), and in the left a few timber smith huts; the road enters at the UPPER-LEFT corner high in the valley, runs east along a terrace, turns south down a field boundary, runs east along the middle terrace, turns south again and runs east along the lower meadow, then turns north and climbs to the castle courtyard on the upper right: right-angled terrace and field-edge turns, all rounded, ONE continuous road, no junctions, no crossings; the open meadow inside the turns and beside the road is calm ground where the tower plates go. Upper right: the castle's rise and courtyard; the road arrives at it from the lower left.",
+ "yol_en": "ONE road arm enters from outside the picture at the UPPER-LEFT corner, runs east along a high terrace, turns south down a field boundary, runs east along the middle terrace, turns south again, runs east along the bottom meadow, turns north and climbs to the courtyard on the upper right; every turn is a rounded right angle; no junctions, no forks, no crossings",
  "tam": {
   "odak": [
-   1480,
+   1000,
    120,
-   1740,
+   1260,
    250
   ],
   "odak_renk": [
@@ -275,7 +371,7 @@
   "an_en_kisa": "a cool mountain dusk with a roaring forge, shields stacked and rams coming, busy and determined",
   "yer_en": "Ram and Shield",
   "hikaye_en": "Thorgar's forge in the mountain valley at dusk, the day the shields are being made: the open-air forge square is the brightest place in the valley, a roaring furnace, the dwarf's great anvil with sparks flying, new round shields stacked in rows and a ram-headed battering ram on its cart waiting beside them. Beyond the forge the valley is cold and blue; pale ghosts drift at the far edge near the road and a few dark necromancer robes stand among them, a faint fear in the gathering dark.",
-  "odak_en": "THORGAR'S OPEN-AIR FORGE SQUARE in the upper right (above the castle road): a roaring orange furnace and a great anvil with flying sparks, rows of newly forged round shields stacked beside it and a ram-headed battering ram on a cart, the warmest, brightest thing in the picture. It must be the brightest, largest readable thing in the picture.",
+  "odak_en": "THORGAR'S OPEN-AIR FORGE SQUARE in the upper middle (above the road): a roaring orange furnace and a great anvil with flying sparks, rows of newly forged round shields stacked beside it and a ram-headed battering ram on a cart, the warmest, brightest thing in the picture. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Thorgar'ın açık hava ocak meydanı (üst sağ): gürleyen turuncu ocak, kıvılcımlı büyük örs, istiflenmiş yeni yuvarlak kalkanlar, arabada koç başlı koçbaşı.",
   "ikincil_en": [
    "THE SMITH HUTS in the left: two small timber huts with glowing windows, a quench barrel and tools, smoke from a chimney.",
@@ -287,7 +383,7 @@
    "vadinin karanlık ucunda yol kenarında soluk hayaletler ve ölü büyücü cüppeleri (silik)",
    "sol üst köşede ocağı besleyen dağ şelalesi ve taş kanallı dere"
   ],
-  "ozet_tr": "Koç ve Kalkan: akşam, vadide Thorgar'ın ocağı. Odak: açık hava ocak meydanı (gürleyen ocak, örs, kalkan istifi, koçbaşı arabası; üst sağ). İkincil: ışıklı demirci kulübeleri, yol kenarında hayalet ve büyücü cüppeleri, şelale. Yol sol alttan girer, vadi tabanından doğuya gider, ortada yükselip tepe yapar, sağ alttan kaleye iner. Kale = vadi ocağının karakol kalesi (G10).",
+  "ozet_tr": "Koç ve Kalkan: akşam, vadide Thorgar'ın ocağı. Odak: açık hava ocak meydanı (gürleyen ocak, örs, kalkan istifi, koçbaşı arabası; üst orta). İkincil: ışıklı demirci kulübeleri, yol kenarında hayalet ve büyücü cüppeleri, şelale. Yol sol üst köşeden girer, vadinin teraslarında yuvarlak dik dönüşlerle basamak basamak iner, alt çayırdan sağ alttaki kaleye sol alttan varır. Kale = vadi ocağının karakol kalesi (G10).",
   "tek_cumle_tr": "Thorgar ocağı vadiye kurdu: kalkanlar dövülüyor, koçbaşı hazır, hayaletler vadinin ucunda toplanıyor.",
   "isik_en": "Warm orange forge light mixed with a low cool dusk light from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite).",
   "video_en": [
@@ -307,9 +403,9 @@
  },
  "donus": {
   "odak": [
-   1480,
+   1000,
    120,
-   1740,
+   1260,
    250
   ],
   "odak_renk": [
@@ -323,19 +419,19 @@
   "an_en_kisa": "a frosty night in a besieged smith town, forge glow against cold blue, grim and determined",
   "yer_en": "Smiths Town",
   "hikaye_en": "The same valley, years of forging later: Thorgar's forge has grown into the Smiths' Town, timber and stone houses around the forge square, every chimney lit, at a frosty night. The Ice Trolls have come down from the north behind a giant ice chieftain and besiege the town; hoarfrost whitens the roofs and the road. The old road runs as before, but this time a second column of ice trolls comes down a new snowy trail out of the northern pass at the upper left and joins the road at the top of the crest. The Bone King himself watches from a ridge far to the north, a pale crowned figure at the edge of the light.",
-  "odak_en": "THE SMITHS' TOWN FORGE SQUARE in the upper right (above the castle road): the great forge with its furnace roaring orange, the town's anvil and the ring of frost-white timber houses around it, every window lit, defenders' blue-and-gold banners and Thorgar's anvil sign, hoarfrost on the roofs. It must be the brightest, largest readable thing in the picture.",
+  "odak_en": "THE SMITHS' TOWN FORGE SQUARE in the upper middle (above the road): the great forge with its furnace roaring orange, the town's anvil and the ring of frost-white timber houses around it, every window lit, defenders' blue-and-gold banners and Thorgar's anvil sign, hoarfrost on the roofs. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Demirciler Kasabası ocak meydanı (üst sağ): gürleyen turuncu ocak, kasabanın örsü, etrafında kırağılı ahşap evler, ışıklı pencereler, mavi-altın sancaklar.",
   "ikincil_en": [
-   "THE SECOND TROLL COLUMN coming down a new snowy trail out of the northern pass at the upper left: a line of huge pale ice trolls with a giant ice chieftain at its head, the trodden track clearly visible (the new road arm), no gore.",
+   "THE SECOND TROLL COLUMN coming down a new snowy trail out of the northern pass along the lower valley from the west: a line of huge pale ice trolls with a giant ice chieftain at its head, the trodden track clearly visible (the new road arm), no gore.",
    "FROSTED SMITH HOUSES in the left with smoking chimneys, frost on the roofs, a quench trough iced over.",
    "A PALE CROWNED FIGURE far to the north on a ridge at the edge of the picture, a small silhouette with a faint violet glint (the Bone King watching)."
   ],
   "ikincil_tr": [
-   "sol üst kuzey geçitten yeni karlı patikadan inen ikinci buz trolü hattı, başında dev buz reisi, çiğnenmiş iz (yeni yol kolu)",
+   "sol alttan vadi tabanındaki yeni karlı izle gelen ikinci buz trolü hattı, başında dev buz reisi, çiğnenmiş iz (yeni yol kolu)",
    "solda kırağılı demirci evleri, tüten bacalar, buz tutmuş su teknesi",
    "uzakta kuzey sırtta kenarda soluk taçlı bir siluet, hafif mor parıltı (izleyen Kemik Kral)"
   ],
-  "ozet_tr": "Demirciler Kasabası: aynı vadi, yıllar sonra ocak kasabaya dönmüş, kırağılı gece. Odak: ocak meydanı ve çevresindeki ışıklı evler (üst sağ). İkincil: kuzey geçitten inen ikinci buz trolü hattı (yeni yol kolu), kırağılı evler, uzakta izleyen Kemik Kral siluetü. YENİ KOL (G8e): ikinci kol sol üstten girer, tepenin üstünde ana yola katılır. Arazi ilk ziyaretle AYNI. Kale = gece sprite'ı.",
+  "ozet_tr": "Demirciler Kasabası: aynı vadi, yıllar sonra ocak kasabaya dönmüş, kırağılı gece. Odak: ocak meydanı ve çevresindeki ışıklı evler (üst orta). İkincil: vadi tabanından gelen ikinci buz trolü hattı (yeni yol kolu), kırağılı evler, uzakta izleyen Kemik Kral siluetü. YENİ KOL (G8e): ikinci kol sol alt köşeden girer, alt çayırda ana yola katılır. Arazi ilk ziyaretle AYNI. Kale = gece sprite'ı.",
   "tek_cumle_tr": "Ocak kasabaya dönüşmüş: buz trolleri kuzey geçitten ikinci bir hatla iniyor, Kemik Kral uzaktan izliyor.",
   "isik_en": "Warm orange forge and window light against one cold blue moonlight from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite).",
   "video_en": [
@@ -353,38 +449,43 @@
    "uzak sırtta mor parıltı"
   ],
   "kollar_ek": {
-   "ust": {
+   "alt": {
     "bas": [
      [
       -100,
-      160
+      925
      ],
      [
       300,
-      170
+      930
      ],
      [
-      620,
-      160
+      700,
+      935
      ],
      [
-      900,
-      175
+      1000,
+      935
      ],
      [
-      1030,
-      200
+      1250,
+      932
      ]
     ],
-    "katil": 9
+    "katil": 29
    }
   },
   "yasak_daire": [
    [
-    1160,
-    290,
+    1420,
+    891,
     252
    ]
-  ]
- }
+  ],
+  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT: the MAIN arm enters at the upper-left corner, runs east along a high terrace, turns south down a field boundary, runs east along the middle terrace, turns south again, runs east along the bottom meadow, turns north and climbs to the courtyard on the upper right; the SECOND arm (the new snowy track) enters at the lower-left corner, runs east along the very bottom of the valley and merges softly into the main road on the lower meadow; every turn is a rounded right angle; no other junctions, no forks, no crossings"
+ },
+ "kuyruk": [],
+ "sablon": "H",
+ "kale_konum": "sag ust",
+ "giris": "tam: sol-ust kose; donus: sol-ust kose + sol-alt kose"
 }

@@ -16,151 +16,155 @@
   "ana": [
    [
     -100,
-    720
+    800
    ],
    [
-    34,
-    720
+    38,
+    800
    ],
    [
-    168,
-    720
+    175,
+    800
    ],
    [
-    302,
-    720
+    312,
+    800
    ],
    [
-    437,
-    720
+    450,
+    800
    ],
    [
-    571,
-    720
+    588,
+    800
    ],
    [
-    705,
-    720
+    725,
+    800
    ],
    [
-    750,
-    714
+    770,
+    794
    ],
    [
-    792,
-    697
+    812,
+    777
    ],
    [
-    829,
-    669
+    849,
+    749
    ],
    [
-    857,
-    632
+    877,
+    712
    ],
    [
-    874,
-    590
-   ],
-   [
-    880,
-    545
-   ],
-   [
-    880,
-    425
-   ],
-   [
-    886,
-    380
-   ],
-   [
-    903,
-    338
-   ],
-   [
-    931,
-    301
-   ],
-   [
-    967,
-    273
-   ],
-   [
-    1010,
-    256
-   ],
-   [
-    1055,
-    250
-   ],
-   [
-    1208,
-    250
-   ],
-   [
-    1360,
-    250
-   ],
-   [
-    1411,
-    258
-   ],
-   [
-    1458,
-    280
-   ],
-   [
-    1496,
-    314
-   ],
-   [
-    1522,
-    359
-   ],
-   [
-    1535,
-    409
-   ],
-   [
-    1540,
-    464
-   ],
-   [
-    1549,
-    512
-   ],
-   [
-    1569,
-    556
-   ],
-   [
-    1597,
-    595
-   ],
-   [
-    1634,
-    628
-   ],
-   [
-    1676,
-    652
-   ],
-   [
-    1722,
-    666
-   ],
-   [
-    1771,
+    894,
     670
    ],
    [
-    1819,
-    664
+    900,
+    625
+   ],
+   [
+    900,
+    500
+   ],
+   [
+    900,
+    375
+   ],
+   [
+    906,
+    330
+   ],
+   [
+    923,
+    288
+   ],
+   [
+    951,
+    251
+   ],
+   [
+    987,
+    223
+   ],
+   [
+    1030,
+    206
+   ],
+   [
+    1075,
+    200
+   ],
+   [
+    1217,
+    200
+   ],
+   [
+    1358,
+    200
+   ],
+   [
+    1410,
+    208
+   ],
+   [
+    1457,
+    230
+   ],
+   [
+    1495,
+    266
+   ],
+   [
+    1521,
+    310
+   ],
+   [
+    1533,
+    361
+   ],
+   [
+    1543,
+    486
+   ],
+   [
+    1552,
+    533
+   ],
+   [
+    1571,
+    577
+   ],
+   [
+    1600,
+    615
+   ],
+   [
+    1637,
+    646
+   ],
+   [
+    1680,
+    667
+   ],
+   [
+    1726,
+    679
+   ],
+   [
+    1774,
+    680
+   ],
+   [
+    1821,
+    670
    ],
    [
     1864,
-    648
+    650
    ],
    [
     1880,
@@ -298,40 +302,24 @@
    "engel": "plaka"
   },
   {
-   "ad": "maden_agzi_sag",
-   "tip": "elips",
-   "nokta": [
-    1620,
-    190,
-    100,
-    60
-   ],
-   "renk": [
-    100,
-    85,
-    70
-   ],
-   "engel": "kacin"
-  },
-  {
    "ad": "nehir",
    "tip": "cizgi",
    "nokta": [
     [
      -120,
-     885
+     935
     ],
     [
      600,
-     895
+     945
     ],
     [
      1100,
-     885
+     935
     ],
     [
      1260,
-     845
+     890
     ],
     [
      1330,
@@ -355,12 +343,28 @@
    "en": 70
   },
   {
+   "ad": "maden_agzi_sag",
+   "tip": "elips",
+   "nokta": [
+    1800,
+    150,
+    90,
+    55
+   ],
+   "renk": [
+    100,
+    80,
+    60
+   ],
+   "engel": "kacin"
+  },
+  {
    "ad": "maden_agzi_sol",
    "tip": "elips",
    "nokta": [
-    300,
-    300,
-    80,
+    380,
+    330,
+    70,
     45
    ],
    "renk": [
@@ -375,10 +379,10 @@
  "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (just below the middle), runs east along the north bank of the river close to the water, turns north up the west bank, runs east along the top of the valley to the stone bridge in the upper right-centre, crosses the river on the bridge, turns down the east bank in a long soft curve and rises to the courtyard on the upper right; no junctions, no forks; the road crosses the river only on the bridge",
  "tam": {
   "odak": [
-   980,
-   380,
-   1230,
-   520
+   1030,
+   400,
+   1260,
+   530
   ],
   "odak_renk": [
    60,
@@ -424,10 +428,10 @@
  },
  "donus": {
   "odak": [
-   980,
-   380,
-   1230,
-   520
+   1030,
+   400,
+   1260,
+   530
   ],
   "odak_renk": [
    60,
@@ -470,7 +474,7 @@
    "kazıklardaki rünler soluk nabız atar",
    "nehir kıyısında alçak sis"
   ],
-  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT: the MAIN arm enters just below the middle, runs east along the north bank close to the river, turns north up the west bank, runs east along the top of the valley to the stone bridge, crosses it, turns down the east bank and rises to the courtyard on the upper right; the SECOND arm (the new trail) enters at the upper-left corner, runs east along the high ground above the main road and merges softly into it just before the bridge; the road crosses the river only on the bridge; no other junctions, no forks",
+  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT: the MAIN arm enters just below the middle, runs east along the north bank close to the river, turns north up the west bank, runs east along the top of the valley to the stone bridge, crosses it, turns down the east bank and rises to the courtyard on the upper right; the SECOND arm (the new trail) enters at the upper-left corner, runs down the far west edge of the valley along the left edge of the picture and merges softly into the main road on the bottom leg; the road crosses the river only on the bridge; no other junctions, no forks",
   "kollar_ek": {
    "ust": {
     "bas": [
@@ -479,33 +483,53 @@
       150
      ],
      [
-      300,
-      160
+      10,
+      152
      ],
      [
-      600,
-      170
+      85,
+      182
      ],
      [
-      800,
-      200
+      130,
+      260
+     ],
+     [
+      140,
+      420
+     ],
+     [
+      130,
+      580
+     ],
+     [
+      155,
+      700
+     ],
+     [
+      260,
+      782
+     ],
+     [
+      420,
+      800
      ]
     ],
-    "katil": 19
+    "katil": 5
    }
   },
   "yasak_daire": [
    [
-    1060,
-    226,
+    580,
+    776,
     252
    ]
   ]
  },
- "yuva_deneme": 1200,
+ "yuva_deneme": 2000,
  "kopru": {
   "x": 1335,
-  "y": 250,
+  "y": 200,
   "not": "nehir (gec) yalniz bu kopruden gecilir"
  },
  "kuyruk": [],
