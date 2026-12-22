@@ -1,8 +1,8 @@
-döngü: otomatik çapraz 0 kare, çıktı 239 kare (7.97 sn); dikiş p99 önce 0.00 -> sonra 0.39 (tipik ardışık 2.57)
+döngü: otomatik çapraz 0 kare, çıktı 239 kare (7.97 sn); dikiş p99 önce 0.00 -> sonra 0.88 (tipik ardışık 11.68)
 [TAMAM] s3t.mp4 -> cikti/s3t/s3t_arac_h264.mp4
-  kare 240 @ 30.0 fps | kaynak 1536x1024 30.0 fps 8.0 sn | durağan %35.8 hareketli %64.3
-  kayma (eşik 1.5 px): ort 0.0 maks 0.0 p95 0.0 | aşan 0/240 | çeyrek yayılım maks 0.005
-  durağan piksel farkı (video-resim): ort 0.0 p95(ort) 0.0 maks 17.0 | birleşik çıktıda durağan sapma maks 0
-  dikiş p99: 0.0 -> 0.387 (tipik ardışık 2.574) tamam=True
-  N167: {'h264_high': True, 'ses_yok': True, 'faststart': True, 'fps_24': False, 'boyut_resim': True, 'boyut_kb_mevcut_enbuyuk_alti': True, 'hedef_kb': True} | 843 KB
-  çıktı doğrulama: {'kare': 239, 'kayma_px': [0.002, 0.001, 0.002], 'durag_fark_p95': 7.0, 'dikis_p99': 2.222}
+  kare 240 @ 30.0 fps | kaynak 1536x1024 30.0 fps 8.0 sn | durağan %80.4 hareketli %19.8
+  kayma (eşik 1.5 px): ort 0.0 maks 0.001 p95 0.001 | aşan 0/240 | çeyrek yayılım maks 0.014
+  durağan piksel farkı (video-resim): ort 0.14 p95(ort) 0.0 maks 210.0 | birleşik çıktıda durağan sapma maks 0
+  dikiş p99: 0.0 -> 0.879 (tipik ardışık 11.685) tamam=True
+  N167: {'h264_high': True, 'ses_yok': True, 'faststart': True, 'fps_24': False, 'boyut_resim': True, 'boyut_kb_mevcut_enbuyuk_alti': True, 'hedef_kb': True} | 779 KB
+  çıktı doğrulama: {'kare': 239, 'kayma_px': [0.005, 0.006, 0.006], 'durag_fark_p95': 7.0, 'dikis_p99': 3.906}

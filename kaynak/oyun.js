@@ -13769,6 +13769,7 @@ var GENIS_ACIK = !1;
 var TABLO = {
   harita_stage1_donus: {
     img: "tablo_stage1_donus_yeni",
+    vOy: -128, // N236b: video 1536x1024 karesi bu resme 1,25x yakinlastirilmis orta kesit olarak oturur (resim 1920x1024 mantiksal; SIFT olcumu: olcek 1,25 ofset 0,-128)
     // DENEME (N220/N223, onaysiz): yeni donus resmi harita01_donus; yol/yuva/ankraj resimden (araclar/donus_deneme_uygula.py); canliya ALINMAZ.
     plakaBoyali: true,
     sw: 1536,
@@ -13916,6 +13917,7 @@ var TABLO = {
   },
   harita_stage2_donus: {
     img: "tablo_stage2_donus_yeni",
+    vOy: -128, // N236b: video 1536x1024 karesi bu resme 1,25x yakinlastirilmis orta kesit olarak oturur (resim 1920x1024 mantiksal; SIFT olcumu: olcek 1,25 ofset 0,-128)
     // DENEME (N220/N223, onaysiz): yeni donus resmi harita02_donus; yol/yuva/ankraj resimden (araclar/donus_deneme_uygula.py); canliya ALINMAZ.
     plakaBoyali: true,
     sw: 1536,
@@ -14102,6 +14104,7 @@ var TABLO = {
   },
   harita_stage10_donus: {
     img: "tablo_stage10_donus_yeni",
+    vOy: -128, // N236b: video 1536x1024 karesi bu resme 1,25x yakinlastirilmis orta kesit olarak oturur (resim 1920x1024 mantiksal; SIFT olcumu: olcek 1,25 ofset 0,-128)
     // DENEME (N220/N223, onaysiz): yeni donus resmi harita10_donus; yol/yuva/ankraj resimden (araclar/donus_deneme_uygula.py); canliya ALINMAZ.
     plakaBoyali: true,
     sw: 1536,
@@ -14264,6 +14267,7 @@ var TABLO = {
   },
   harita_stage13_donus: {
     img: "tablo_stage13_donus_yeni",
+    vOy: -128, // N236b: video 1536x1024 karesi bu resme 1,25x yakinlastirilmis orta kesit olarak oturur (resim 1920x1024 mantiksal; SIFT olcumu: olcek 1,25 ofset 0,-128)
     // DENEME (N220/N223, onaysiz): yeni donus resmi harita13_donus; yol/yuva/ankraj resimden (araclar/donus_deneme_uygula.py); canliya ALINMAZ.
     plakaBoyali: true,
     sw: 1536,
@@ -14305,6 +14309,16 @@ var TABLO_VIDEO = {
   stage1_tam_genis: ["canli/tablo_stage1_tam_genis.mp4", "canli/tablo_stage1_tam_genis_maske.png"],
   // N232 DENEME: stage12_donus_genis videosu (ChatGPT harita12_donus 1916x1277; birleştirme 1916x1278; başlangıç karesi oyundaki genis resimle ort. fark 1,5, kayma 0); onaysız
   stage12_donus_genis: ["canli/tablo_stage12_donus_genis.mp4", "canli/tablo_stage12_donus_genis_maske.png"],
+  // N236b DENEME: dönüş videoları (ChatGPT 1536x1024, 1,25x yakın orta kesit: TABLO.vOy) ve yeni boyalı tam tuval videoları; onaysız
+  stage1_donus_yeni: ["canli/tablo_stage1_donus_yeni.mp4", "canli/tablo_stage1_donus_yeni_maske.png"],
+  stage2_donus_yeni: ["canli/tablo_stage2_donus_yeni.mp4", "canli/tablo_stage2_donus_yeni_maske.png"],
+  stage10_donus_yeni: ["canli/tablo_stage10_donus_yeni.mp4", "canli/tablo_stage10_donus_yeni_maske.png"],
+  stage13_donus_yeni: ["canli/tablo_stage13_donus_yeni.mp4", "canli/tablo_stage13_donus_yeni_maske.png"],
+  stage2_tam_boyali: ["canli/tablo_stage2_tam_boyali.mp4", "canli/tablo_stage2_tam_boyali_maske.png"],
+  stage3_tam_boyali: ["canli/tablo_stage3_tam_boyali.mp4", "canli/tablo_stage3_tam_boyali_maske.png"],
+  stage4_tam_boyali: ["canli/tablo_stage4_tam_boyali.mp4", "canli/tablo_stage4_tam_boyali_maske.png"],
+  stage10_tam_boyali: ["canli/tablo_stage10_tam_boyali.mp4", "canli/tablo_stage10_tam_boyali_maske.png"],
+  stage13_tam_boyali: ["canli/tablo_stage13_tam_boyali.mp4", "canli/tablo_stage13_tam_boyali_maske.png"],
   stage4_tam: ["canli/tablo_stage4_tam.mp4", "canli/tablo_stage4_tam_maske.png"],
   stage8_tam: ["canli/tablo_stage8_tam.mp4", "canli/tablo_stage8_tam_maske.png"],
 };
@@ -23559,11 +23573,11 @@ class Rs extends Phaser.Scene {
       let tv = tabloVideo(TB);
       if (tv && this.textures.exists(tv.key)) {
         // N228: geniş resimli tabloda (ex/ey) video da GENİŞ resim boyundadır (stage1_tam_genis: 1918x1278): tüm genişletilmiş alanı kaplar; dar tabloda yalnız orta alan
-        let gv = !!(TB.ex || TB.ey),
+        let gv = !!(TB.ex || TB.ey) || TB.vOy != null,
           vx = gv ? G.x : G.x + exw,
-          vy = gv ? G.y : G.y + eyw,
+          vy = TB.vOy != null ? G.y + TB.vOy * k : gv ? G.y : G.y + eyw,
           vw = gv ? G.w : re,
-          vh = gv ? G.h : TB.sh * k,
+          vh = TB.vOy != null ? vw / 1.5 : gv ? G.h : TB.sh * k,
           v = this.add.video(vx, vy).setOrigin(0).setDepth(-1019).setVisible(!1),
           mk = this.make.image({ x: vx, y: vy, key: tv.key, add: !1 }).setOrigin(0).setDisplaySize(vw, vh);
         (v.setMask(mk.createBitmapMask()),
