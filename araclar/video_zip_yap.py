@@ -14,6 +14,7 @@ AVLU = {
  's6': [(1260, 520), (1300, 420), (1330, 380), (1450, 340), (1536, 330), (1536, 560), (1420, 590), (1330, 600), (1270, 590)],
  's7': [(130, 410), (150, 330), (120, 260), (160, 190), (250, 160), (380, 170), (500, 200), (570, 240), (570, 330), (450, 350), (350, 420), (250, 450), (170, 440)],
  's15': [(1190, 640), (1230, 540), (1290, 480), (1330, 420), (1430, 380), (1536, 360), (1536, 640), (1420, 650), (1300, 650)],
+ 's9': [(0, 295), (236, 284), (390, 266), (455, 313), (455, 402), (354, 496), (343, 555), (284, 591), (213, 656), (118, 644), (0, 579)],
  's4d': [(1140, 500), (1200, 400), (1230, 330), (1330, 300), (1400, 290), (1536, 300), (1536, 610), (1400, 600), (1300, 590), (1250, 570), (1150, 520)],
  's16': [(1100, 430), (1250, 385), (1450, 392), (1525, 470), (1505, 600), (1350, 648), (1220, 625), (1100, 545)],
 }
@@ -38,6 +39,10 @@ H = {
    ne='Yeşil balçık çukurlarından buhar ve kabarcık yükselir, kamp ateşi ve çadır önündeki ateş titreyip duman salar, yanık ormanın uzak közleri parlar ve dumanı kayar, mavi rün taşlarının parıltısı nefes alır; çadır, sandık, araba, ağaç, kaya, yol, plaka ve kale avlusu kımıldamaz.',
    en='thin steam and a few slow bubbles rise from the three green slime pits; the camp fire flickers as a painted flame with thin smoke rising; the smoke from the wrecked camp at the bottom drifts; the distant embers of the burnt forest glow and their smoke drifts slowly; the blue glow of the rune stones pulses softly',
    mood='a smouldering battlefield camp at sunset'),
+ 's9': dict(baslik='Harita 9 (Mezarlık Ovası, kül yağışı)', mp4='harita09_tam.mp4', n=('eleven', 11),
+   ne='Ortadaki yarıktan boyalı kül sütunu yükselir ve eğilir, yarığın altın ışığı nefes alır, boyalı kül ve kar tanesi yağışı yavaşça süzülür, uzak sis kayar; ortadaki yırtık sancağın kumaşı dalgalanır (direk sabit; kenardaki sancaklar sabit kalır); mezar taşı, lahit, kaya, ağaç, yıkık şapel, yol, plaka ve kale avlusu kımıldamaz.',
+   en='a thin column of painted ash and smoke rises from the glowing crack in the middle of the graveyard and bends slowly in the wind; the golden light inside the crack pulses softly; fine painted ash flakes fall slowly and diagonally over the graveyard and the distant mist drifts; the cloth of the large torn grey banner on the tall pole in the middle ripples gently (cloth only, the pole stays rigid; the banners along the picture borders stay still)',
+   mood='a bleak, ash-covered graveyard under a grey sky before the siege'),
  's14': dict(baslik='Harita 14 (Element Mabedi, karlı fırtına)', mp4='harita14_tam.mp4',
    ne='Mabet sunağının boyalı alevi, kıvılcımlar ve dumanı, buz havuzunun suyu, kıyıdaki dalgalar ve buz kırıntıları, süzülen kar ve boyalı kar sisi hareket eder; taş, rün, sancak, gemi, ağaç, kaya, yapı, yol, plaka ve kale avlusu kımıldamaz.',
    en='the flame of the altar fire flickers as a painted flame with a few rising sparks and thin smoke; the water of the small ice basin ripples softly; the waves at the icy shore rock gently and the painted floating ice chips drift slowly; light snow falls and the painted snow mist drifts slowly across the cliffs',

@@ -1,0 +1,35 @@
+{
+ "ad": "s9_tam",
+ "anahtar": "harita_stage9_tam",
+ "tuval": "21x9",
+ "sid": 17,
+ "adimlar": {
+  "1 resimden": "tamam (0s)",
+  "4b bos_zemin_oran": "tamam (0s)",
+  "1b giris_kenar_px": "tamam (0s)",
+  "3 yapilabilirlik": "tamam (0s)",
+  "4 resim denetimi": "tamam (0s)",
+  "5 fark": "tamam (0s)",
+  "8 kale tint": "tamam (14s)"
+ },
+ "bos_zemin_oran": {
+  "tum": 1.0,
+  "merkez": 1.1,
+  "yan": 0.3,
+  "uyari": false
+ },
+ "giris_kenar_px": {
+  "ust": {
+   "baslangic_px": [
+    0.0,
+    176.3
+   ],
+   "yol_ucu_px": [
+    0.0,
+    187.0
+   ],
+   "kenar_px": 0.0,
+   "red": false
+  }
+ }
+}
