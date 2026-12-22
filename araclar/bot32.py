@@ -113,6 +113,9 @@ JS = """async ([sid, st]) => {
   const sc = g.scene.getScene('Battle'); sc.ikinciSans = true;
   // N188 (yalnız ölçüm): st.yuva = [[x,y],...] verilirse bölümün yuvaları geçici bununla değiştirilir (oyun verisi değişmez; yeni yuva düzeni denge ölçümü)
   if (st.yuva) sc.stage.buildSpots = st.yuva.map(q => ({ x: q[0], y: q[1] }));
+  // N190 (yalnız ölçüm): st.yol = [[[x,y],...],...] verilirse bölümün yolları geçici bununla değiştirilir (düzen tasarımı denge/ilk vuruş ölçümü; oyun verisi değişmez)
+  if (st.yol) sc.paths = st.yol.map(p => new ks(p.map(q => ({ x: q[0], y: q[1] }))));
+  const ILK = {}, DOGUM = new WeakMap();
   // deneysel (yalnız ölçüm): --zorK ile bölümün düşman can katsayısı geçici olarak çarpılır; her denemede aslına döner
   { const tb = sc.stage.tablo; if (tb) { window.__zor0 ??= {}; window.__zor0[tb.img] ??= tb.zor ?? 1; tb.zor = window.__zor0[tb.img] * (st.zorK || 1); } }
   // açılıştaki süs zamanlayıcıları atılır; savaş içindekiler (füzyon, büyünün ikinci vuruşu) saatle birlikte işler
@@ -217,12 +220,13 @@ JS = """async ([sid, st]) => {
         // erken çağrı altın verir; "bekle" stratejisi büyü dolsun diye 12 sn bekler
         if (!st.bekle || ++bosluk > 240) { sc.startNextWave(); bosluk = 0; }
       }
+      for (const e of sc.enemies) { if (!DOGUM.has(e)) DOGUM.set(e, step); if (e.alive && !e.flying && e.hp < e.maxHp && !(e.pathIndex in ILK)) ILK[e.pathIndex] = { sn: +((step - DOGUM.get(e)) * 0.05).toFixed(1), dist: Math.round(e.dist), uz: Math.round(e.path.length), tur: e.def?.id || '' }; }
       const now = 1e7 + step * 50; sc.paused = false; sc.speed = 1 / (window.OYUN_TEMPO || 1);
       sc.time.preUpdate(now, 50); sc.time.update(now, 50); sc.update(now, 50); step++;
     }
   } catch (e) { return { hata: e.message + ' ' + (e.stack || '').split('\\n').slice(1, 4).join(' ') }; }
   return { gecti: sc.castleHp > 0 && (sc.victory === true || bitti() || (sc.ended && sc.waves.index + 1 >= sc.waves.total)), kale: Math.max(0, Math.round(sc.castleHp)) + '/' + sc.castleMax, dalga: (sc.waves.index + 1) + '/' + sc.waves.total, sure: Math.round(step / 20), kule: kurulu().length + '/' + sc.stage.buildSpots.length,
-    kahraman: h, sv: Ne(s.heroXp[h]), yildiz: s.heroYildiz[h], buyu: buyuSay, bomba: bombaSay };
+    ilk: ILK, yolUz: sc.paths.map(p => Math.round(p.length)), kahraman: h, sv: Ne(s.heroXp[h]), yildiz: s.heroYildiz[h], buyu: buyuSay, bomba: bombaSay };
 }"""
 
 class Sessiz(http.server.SimpleHTTPRequestHandler):
@@ -238,6 +242,7 @@ def main():
     orta = '--orta' in args
     sadece = {int(x) for x in next((a.split('=')[1] for a in args if a.startswith('--sadece=')), '').split(',') if x}  # yalnız bu deneme numaraları (ölçüm; örn. --sadece=2,6,10)
     yuva = json.load(open(args[args.index('--yuva') + 1], encoding='utf-8')) if '--yuva' in args else {}
+    yol = json.load(open(args[args.index('--yol') + 1], encoding='utf-8')) if '--yol' in args else {}
     zk = next((float(a.split('=')[1]) for a in args if a.startswith('--zorK=')), 1.0)
     nden = next((int(a.split('=')[1]) for a in args if a.startswith('--deneme=')), 3)
     ids = [int(x) for x in args[0].split(',')] if args and args[0][0].isdigit() else list(range(1, 9) if orta else range(1, 33))
@@ -262,7 +267,7 @@ def main():
             if n_ and n_ % 4 == 0:  # bellek: sayfa tazelenir
                 cx.close(); cx, pg = ac()
             den = []
-            for no, st in enumerate([dict(ORTA_DENEME[0], zorK=zk)] * nden if orta else [dict(q, zorK=zk, yuva=yuva.get(str(sid))) for q in STRATEJILER]):
+            for no, st in enumerate([dict(ORTA_DENEME[0], zorK=zk)] * nden if orta else [dict(q, zorK=zk, yuva=yuva.get(str(sid)), yol=yol.get(str(sid))) for q in STRATEJILER]):
                 if sadece and (no + 1) not in sadece: continue
                 r = pg.evaluate(JS, [sid, {**st, 'no': no}])
                 # HATA paneli: oku, say, kaldır (bir sonraki denemenin sayımı temiz başlasın)
