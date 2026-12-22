@@ -29277,7 +29277,12 @@ class Os extends Phaser.Scene {
         KWB = 150,
         bs = KUC(this.b.gunluk ? m(this.b.etk === "haftalik" ? "weekly.title" : this.b.etk === "akin" ? "akin.title" : "daily.title") : n.length ? m("end.rewards") : m("end.replayReward"));
       // başlık kartların hemen üstünde (kartın tacına binmez)
-      (bs.setPosition(CX, CY - ((NK0) => (NK0 > 3 ? 132 : KWB) * (4 / 3) / 2 + 22)(Math.min(r.length, 4))), bs.setX(Math.max(CX, -470 + bs.width / 2)), o.add(bs), bir.length || bs.setVisible(!1)); // uzun başlık çerçeveye değmez
+      (bs.setPosition(CX, CY - ((NK0) => (NK0 > 3 ? 132 : KWB) * (4 / 3) / 2 + 22)(Math.min(r.length, 4))), bs.setX(Math.max(CX, -440 + (bs.width + 50) / 2)), bs.setY(bs.y - 2), o.add(bs), bir.length || bs.setVisible(!1)); // uzun başlık çerçeveye değmez
+      // F22: ödül başlığı plakasız yüzüyordu; fiyat plakasıyla aynı boyalı plaka yazıya göre boylanır
+      if (bir.length && M("z_fiyat_plakasi")) {
+        let ppl = this.add.nineslice(bs.x + (0.5 - bs.originX) * bs.width, bs.y + (0.5 - bs.originY) * bs.height, "z_fiyat_plakasi", void 0, (bs.width + 50) / 0.6, 56 / 0.6, 40, 40, 28, 28).setScale(0.6);
+        o.addAt(ppl, o.getIndex(bs));
+      }
       let NK = Math.min(bir.length, 4),
         KA = NK > 3 ? 140 : NK === 2 ? 220 : 172;
       bir.slice(0, NK).forEach((g, k) => {
