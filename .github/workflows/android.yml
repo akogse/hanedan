@@ -5,7 +5,7 @@ name: Android derlemesi
 on:
   workflow_dispatch:
   push:
-    branches: [android-tetik-n173, android-tetik-n173k]
+    branches: [android-tetik-n173, android-tetik-n173k, android-tetik-n173w]
 permissions:
   contents: write
 jobs:
@@ -17,7 +17,9 @@ jobs:
       BT_VERSION: "1.18.1"
       # android-tetik-n173k = KONTROL kosusu: PAD ve webm ayiklama YOK (eski paket), ayni emulator akisi; HATA panelinin kaynagini ayirmak icin
       KONTROL: ${{ github.ref_name == 'android-tetik-n173k' && '1' || '' }}
-      HK_TAM_WWW: ${{ github.ref_name == 'android-tetik-n173k' && '1' || '' }}
+      # android-tetik-n173w = PAD var, webm ayiklama YOK
+      HK_TAM_WWW: ${{ (github.ref_name == 'android-tetik-n173k' || github.ref_name == 'android-tetik-n173w') && '1' || '' }}
+      DAL_EK: ${{ github.ref_name == 'android-tetik-n173k' && 'k' || github.ref_name == 'android-tetik-n173w' && 'w' || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -162,7 +164,7 @@ jobs:
           tail -c 200000 /tmp/rapor/gradle.log > /tmp/rapor/gradle_son.log 2>/dev/null || true
           rm -f /tmp/rapor/gradle.log /tmp/rapor/baslangic
           cd /tmp/rapor
-          git init -q -b android-cikti-n173${KONTROL:+k}
+          git init -q -b android-cikti-n173${DAL_EK}
           git config user.name "android-bot"; git config user.email "android-bot@users.noreply.github.com"
           git add -A && git commit -qm "android derleme raporu (${{ github.run_id }})"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" android-cikti-n173${KONTROL:+k}
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" android-cikti-n173${DAL_EK}

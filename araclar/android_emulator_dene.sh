@@ -16,6 +16,7 @@ mkdir -p $HOME/.android
   java -jar $BT install-apks --apks=/tmp/s.apks 2>&1 | head -6
   echo "--- pm path (gorsel_paket bolunmesi gorunmeli)"; adb shell pm path com.dynastysiege
   adb logcat -c
+  adb shell input keyevent KEYCODE_WAKEUP; adb shell input keyevent KEYCODE_HOME; sleep 20
   adb shell am start -n com.dynastysiege/.MainActivity
   sleep 75
   adb exec-out screencap -p > $R/emu_1_acilis.png
