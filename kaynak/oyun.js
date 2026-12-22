@@ -19260,7 +19260,7 @@ class _s extends Phaser.Scene {
     this.agirYeni = AG;
     this.openModal(() => {
       let PW = 1100,
-        PH = 760,
+        PH = 800,
         e = this.add.container(T / 2, w / 2 + 14),
         saat = Math.ceil(Gelir.teklifKalan(P(), Date.now()) / 3600e3),
         yazi = (y, s, stil) => {
@@ -19269,16 +19269,16 @@ class _s extends Phaser.Scene {
         };
       (e.add(pe(this, 0, 0, PW, PH, m("teklif.baslik"))), e.add(this.add.zone(0, 0, PW, PH).setInteractive()));
       if (this.textures.exists("baslangic_paketi_afisi")) {
-        let af = this.add.image(0, -130, "baslangic_paketi_afisi");
+        let af = this.add.image(0, -190, "baslangic_paketi_afisi");
         // afişin sağ yarısı yazı için boş bırakılmış: burada yalnız sandıklı sol bölümü ortalanır
         (af.setScale(250 / af.height).setCrop(0, 0, af.width * 0.52, af.height), af.setX(af.displayWidth * 0.24), e.add(af));
       }
-      yazi(50, m("teklif.soz"), z(30, "#e9e1cc", "700"));
-      yazi(146, m("mg.baslangic") + "\n" + m("mg.baslangicIc").replace("\n", " "), { ...z(34, "#ffe6a0", "800"), stroke: "#1a1206", strokeThickness: 5 });
-      yazi(222, m("teklif.sure", { n: saat }), z(28, "#ffb08f", "800"));
+      yazi(-10, m("teklif.soz"), z(30, "#e9e1cc", "700"));
+      yazi(86, m("mg.baslangic") + "\n" + m("mg.baslangicIc").replace("\n", " "), { ...z(34, "#ffe6a0", "800"), stroke: "#1a1206", strokeThickness: 5 });
+      yazi(162, m("teklif.sure", { n: saat }), z(28, "#ffb08f", "800"));
       let fiyat = magazaFiyati("baslangic");
-      e.add(F(this, -180, 300, 320, 92, fiyat, () => this.satinAl("baslangic", -180, 300, e), "gold", { size: 32 }));
-      e.add(F(this, 180, 300, 300, 92, m("teklif.sonra"), () => (V("ui_tik"), this.closeModal()), "stone", { size: 30 }));
+      e.add(F(this, -180, 250, 320, 92, fiyat, () => this.satinAl("baslangic", -180, 250, e), "gold", { size: 32 }));
+      e.add(F(this, 180, 250, 300, 92, m("teklif.sonra"), () => (V("ui_tik"), this.closeModal()), "stone", { size: 30 }));
       // pencere kapanınca (satın alınmadıysa) sıradaki bölümün brifingi açılır
       sonraki &&
         e.once("destroy", () => {
