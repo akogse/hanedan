@@ -2687,6 +2687,139 @@
 },
 {
 "aile": "A ekran×hâl",
+"durum": "na",
+"id": "A|etkinlik_kilit|acik",
+"neden": "kilit kavramı yok",
+"oncelik": 1,
+"satir": "etkinlik_kilit",
+"sutun": {
+"hal": "acik"
+}
+},
+{
+"aile": "A ekran×hâl",
+"durum": "bos",
+"id": "A|etkinlik_kilit|anim_orta",
+"kontrol": [],
+"oncelik": 1,
+"satir": "etkinlik_kilit",
+"sutun": {
+"hal": "anim_orta"
+}
+},
+{
+"aile": "A ekran×hâl",
+"durum": "bos",
+"id": "A|etkinlik_kilit|bos",
+"kontrol": [],
+"oncelik": 1,
+"satir": "etkinlik_kilit",
+"sutun": {
+"hal": "bos"
+}
+},
+{
+"aile": "A ekran×hâl",
+"durum": "bos",
+"id": "A|etkinlik_kilit|buyuk_sayi",
+"kontrol": [],
+"oncelik": 1,
+"satir": "etkinlik_kilit",
+"sutun": {
+"hal": "buyuk_sayi"
+}
+},
+{
+"aile": "A ekran×hâl",
+"durum": "kapsanan",
+"id": "A|etkinlik_kilit|dolu",
+"kontrol": [
+"g:*",
+"k:t_eksik_doku"
+],
+"oncelik": 1,
+"satir": "etkinlik_kilit",
+"sutun": {
+"hal": "dolu"
+},
+"tur": "olc"
+},
+{
+"aile": "A ekran×hâl",
+"durum": "na",
+"id": "A|etkinlik_kilit|kilitli",
+"neden": "kilit kavramı yok",
+"oncelik": 1,
+"satir": "etkinlik_kilit",
+"sutun": {
+"hal": "kilitli"
+}
+},
+{
+"aile": "A ekran×hâl",
+"durum": "kapsanan",
+"id": "A|etkinlik_kilit|kisa_en",
+"kontrol": [
+"g:tasma",
+"k:ceviri_esit"
+],
+"oncelik": 1,
+"satir": "etkinlik_kilit",
+"sutun": {
+"hal": "kisa_en"
+},
+"tur": "olc"
+},
+{
+"aile": "A ekran×hâl",
+"durum": "kapsanan",
+"id": "A|etkinlik_kilit|kisa_tr",
+"kontrol": [
+"g:tasma",
+"k:ceviri_esit"
+],
+"oncelik": 1,
+"satir": "etkinlik_kilit",
+"sutun": {
+"hal": "kisa_tr"
+},
+"tur": "olc"
+},
+{
+"aile": "A ekran×hâl",
+"durum": "bos",
+"id": "A|etkinlik_kilit|kucuk_sayi",
+"kontrol": [],
+"oncelik": 1,
+"satir": "etkinlik_kilit",
+"sutun": {
+"hal": "kucuk_sayi"
+}
+},
+{
+"aile": "A ekran×hâl",
+"durum": "bos",
+"id": "A|etkinlik_kilit|uzun_en",
+"kontrol": [],
+"oncelik": 1,
+"satir": "etkinlik_kilit",
+"sutun": {
+"hal": "uzun_en"
+}
+},
+{
+"aile": "A ekran×hâl",
+"durum": "bos",
+"id": "A|etkinlik_kilit|uzun_tr",
+"kontrol": [],
+"oncelik": 1,
+"satir": "etkinlik_kilit",
+"sutun": {
+"hal": "uzun_tr"
+}
+},
+{
+"aile": "A ekran×hâl",
 "durum": "kapsanan",
 "id": "A|etkinlik_talim|acik",
 "kontrol": [
@@ -13689,6 +13822,88 @@
 ],
 "oncelik": 1,
 "satir": "emanet",
+"sutun": {
+"oran": "centik_sol"
+},
+"tur": "imza"
+},
+{
+"aile": "B ekran×oran",
+"durum": "bos",
+"id": "B|etkinlik_kilit|1024x768",
+"kontrol": [],
+"oncelik": 1,
+"satir": "etkinlik_kilit",
+"sutun": {
+"oran": "1024x768"
+}
+},
+{
+"aile": "B ekran×oran",
+"durum": "bos",
+"id": "B|etkinlik_kilit|667x375",
+"kontrol": [],
+"oncelik": 1,
+"satir": "etkinlik_kilit",
+"sutun": {
+"oran": "667x375"
+}
+},
+{
+"aile": "B ekran×oran",
+"durum": "kapsanan",
+"id": "B|etkinlik_kilit|844x390",
+"kontrol": [
+"g:*",
+"k:b4_guvenli_alan"
+],
+"oncelik": 1,
+"satir": "etkinlik_kilit",
+"sutun": {
+"oran": "844x390"
+},
+"tur": "olc"
+},
+{
+"aile": "B ekran×oran",
+"durum": "kapsanan",
+"id": "B|etkinlik_kilit|932x430",
+"kontrol": [
+"g:*",
+"k:b4_guvenli_alan"
+],
+"oncelik": 1,
+"satir": "etkinlik_kilit",
+"sutun": {
+"oran": "932x430"
+},
+"tur": "olc"
+},
+{
+"aile": "B ekran×oran",
+"durum": "kapsanan",
+"id": "B|etkinlik_kilit|centik_sag",
+"kontrol": [
+"k:b4_guvenli_alan",
+"c:T13"
+],
+"oncelik": 1,
+"satir": "etkinlik_kilit",
+"sutun": {
+"oran": "centik_sag"
+},
+"tur": "imza"
+},
+{
+"aile": "B ekran×oran",
+"durum": "kapsanan",
+"id": "B|etkinlik_kilit|centik_sol",
+"kontrol": [
+"k:b4_guvenli_alan",
+"c:T13"
+],
+"oncelik": 1,
+"satir": "etkinlik_kilit",
 "sutun": {
 "oran": "centik_sol"
 },
@@ -43139,6 +43354,66 @@
 {
 "aile": "H düğme",
 "durum": "kapsanan",
+"id": "H|etkinlik_kilit|basis_ses_geri_bildirim",
+"kontrol": [
+"a:araclar/ek_denetim.py",
+"k:s4_ses_en_cok_3"
+],
+"oncelik": 1,
+"satir": "etkinlik_kilit",
+"sutun": {
+"ozellik": "basis_ses_geri_bildirim"
+},
+"tur": "imza"
+},
+{
+"aile": "H düğme",
+"durum": "kapsanan",
+"id": "H|etkinlik_kilit|cift_tetik_ve_basili_takilma",
+"kontrol": [
+"a:araclar/cokdokunus_denetimi.py",
+"a:araclar/ek_denetim.py"
+],
+"oncelik": 1,
+"satir": "etkinlik_kilit",
+"sutun": {
+"ozellik": "cift_tetik_ve_basili_takilma"
+},
+"tur": "arac"
+},
+{
+"aile": "H düğme",
+"durum": "kapsanan",
+"id": "H|etkinlik_kilit|hedef_boyu",
+"kontrol": [
+"a:araclar/dokunma_olcu.py",
+"a:araclar/ek_denetim.py"
+],
+"oncelik": 1,
+"satir": "etkinlik_kilit",
+"sutun": {
+"ozellik": "hedef_boyu"
+},
+"tur": "arac"
+},
+{
+"aile": "H düğme",
+"durum": "kapsanan",
+"id": "H|etkinlik_kilit|plaka_yazi_oturma",
+"kontrol": [
+"g:yuva",
+"g:dugme_cerceve"
+],
+"oncelik": 1,
+"satir": "etkinlik_kilit",
+"sutun": {
+"ozellik": "plaka_yazi_oturma"
+},
+"tur": "olc"
+},
+{
+"aile": "H düğme",
+"durum": "kapsanan",
 "id": "H|etkinlik_talim|basis_ses_geri_bildirim",
 "kontrol": [
 "a:araclar/ek_denetim.py",
@@ -46896,14 +47171,14 @@
 }
 ],
 "ozet": {
-"bos": 998,
+"bos": 1006,
 "bos_eski": 909,
-"bos_yeni": 89,
-"hucre_ham": 3518,
-"hucre_yeni": 234,
-"kapsanan": 2294,
-"na": 226,
-"toplam": 3292,
+"bos_yeni": 97,
+"hucre_ham": 3539,
+"hucre_yeni": 255,
+"kapsanan": 2305,
+"na": 228,
+"toplam": 3311,
 "zayif": 13
 },
 "satirlar": [
@@ -47089,6 +47364,15 @@
 "pencere": true,
 "sahne": "Map",
 "yontem": "etkinlikler"
+},
+{
+"dugme": null,
+"gecit": true,
+"id": "etkinlik_kilit",
+"ilk10": false,
+"pencere": false,
+"sahne": "?",
+"yontem": null
 },
 {
 "dugme": 3,
