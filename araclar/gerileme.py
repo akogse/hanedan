@@ -1159,6 +1159,11 @@ def _():
         elif n < t: out.append(f'harita denetimi {k}: {n} < mandal {t}: python -E araclar/harita_denetim.py --mandal ile mandalı indir')
     return out
 
+@kontrol('harita_baglama_sentetik', 'N184: dönen harita görselini oyuna bağlama betiği (3:2 oturt/kırp, plaka <=12 ve yol ekseni <=16 birim sapma ölçümü, tolerans dışında ayrı veri) sentetik testi')
+def _():
+    import harita_baglama as HB
+    return [] if HB.sentetik(True) == 0 else ['harita_baglama sentetik testi başarısız']
+
 @kontrol('harita_genislet_sentetik', 'N183: genişletme birleştirme betiği (orta alan piksel piksel aynı, dikiş yok) sentetik testi')
 def _():
     import harita_genislet as HG
