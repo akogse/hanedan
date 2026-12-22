@@ -45,7 +45,39 @@
    "(d) FIRTINA: uzak tepede toplanan fırtına bulutu/şimşek ışığı (atmosfer korunur)."
   ],
   "yok": "kan, ceset, yaralı, gore YOK (13+); yazı/logo yok. Yol, plaka ve kale kutusunun ÜSTÜNE nesne konmaz; yalnız boşluklar ve kenarlar (yoğunluk kenarlara doğru artar, merkez oyun alanı okunur).",
-  "atmosfer": "gelen/şimdiki sahnenin ışığı ve atmosferi KORUNUR."
+  "atmosfer": "gelen/şimdiki sahnenin ışığı ve atmosferi KORUNUR.",
+  "g9": {
+   "durum_g9": "taslak: inceleyen onaylar",
+   "harita": 4,
+   "not": "Mevcut '8' alanları (tr/en/nesneler) DEĞİŞTİRİLMEDİ; yalnız G9 alanları eklendi.",
+   "odak_sahne": "Yıkık Su Kemeri: çökmüş taş kemer sıraları (dönüş haritasının ODAK SAHNESİ; mevcut nesne (a) ile aynı).",
+   "ikincil": [
+    "kazığa çakılı goblin bayrakları ve kuzgun tüylü totemler (mevcut (b))",
+    "su yolu kanalında kuruyup çatlamış toprak ve devrik kemer taşları",
+    "uzak tepede toplanan fırtına (mevcut (d); Fırtına Tepesi'ne bakış)"
+   ],
+   "ilk_ziyaret": {
+    "yer_tr": "Taş Köprü",
+    "yer_en": "Stone Bridge",
+    "bolum": 6,
+    "hava": "gündüz",
+    "an": "Nehrin tek geçidinde zırhlı haydutlar köprüye yığılıyor; iki yakadaki terk edilmiş madenler yeniden işliyor (Krallık Madeni); kalkan arkasında kazınmış arma ve pençe izi bulunur.",
+    "olay": "Ölen haydutların silahlarında silinmiş bir arma."
+   },
+   "donus": {
+    "yer_tr": "Yıkık Su Kemeri",
+    "yer_en": "Broken Aqueduct",
+    "bolum": "7 (savunulan) veya 8 (düşen)",
+    "hava": "gece",
+    "an": "Aynı nehir bölgesi, günler sonra: köprünün yukarısındaki eski su kemeri yıkık; gece, hâlâ aynı nehir yolu; goblin şefi kuzgun gözlü Ulu Kurt'la geri döndü.",
+    "olay": "Köprü ve geçit aynı gece kuşatılır (ch7); şef intikam için döner (ch8)."
+   },
+   "fark": "İlk ziyaret: gündüz, köprü, maden ağızları, haydut kalkanı ve silinmiş arma. Dönüş: gece, yıkık su kemeri, goblin işaretleri, uzakta fırtına; nehir ve madenler aynı.",
+   "kale_gorunumu": "Yerin kalesi (G10): köprübaşı kalesi (köprü kapısı ve iki yandaki taş kule). İlk ziyarette sağlam, iki yakadan maden dumanı; dönüşte kemerin yıkığına doğru bakan, onarım izli; savunulan dalda sancak ayakta, düşen dalda (mevcut '8' anlatısı) goblin bayrağı dikili.",
+   "dal_savunulan": "ch7: sancak ayakta, kapıda nöbetçi ışığı.",
+   "dal_dusen": "ch8: goblin şefi bayrağı kule başında (mevcut anlatı).",
+   "dunya_kitabi": "Çelişki yok. Not: hy.8.pre.0 '{yer}' ve hy.7.pre.0 'köprü' ile ekrandaki 'Yıkık Su Kemeri' farkı kale_atif_tutarlilik.md S1 ve b7/b8 satırlarındadır."
+  }
  },
  "20": {
   "ad_tr": "Devlerin Vadisi",
@@ -94,5 +126,171 @@
   ],
   "yok": "kan, ceset, yaralı, gore YOK (13+); yazı/logo yok. Yol, plaka ve kale kutusunun ÜSTÜNE nesne konmaz; yalnız boşluklar ve kenarlar (yoğunluk kenarlara doğru artar, merkez oyun alanı okunur). Kemik yalnız o uzak taş ve Varhol işaretlerinde.",
   "atmosfer": "şimdiki sahnenin ışığı ve atmosferi KORUNUR."
+ },
+ "2": {
+  "ad_tr": "Gözcü Tepesi Harabesi",
+  "ad_en": "Watch Hill Ruins",
+  "durum": "TASLAK (inceleyen onaylar)",
+  "kaynak": "araclar/hikaye32.py bölüm 1 (pre/post), 3 (pre/post), 4 (pre/post); vaka.1; harita adı donus.1 (HAVA gece); dünya kitabı §4",
+  "tr": [
+   "Sınır Karakolu'nun gözcü tepesi, ilk akında yanıp harabeye döndü; goblinler ormandan yine meşaleli düzenle, bir sürücünün peşinde geliyor.",
+   "Karakolun kalesi şimdi bu tepenin dibindeki onarılmış taş kuledir; seçtiysen karakol ayakta ve şafağı bekler, seçmediysen goblin şefinin sancağı altındadır ve komutanı içeridedir.",
+   "Harita, harabe gözcü tepesinden karakola inen yoldur: sabah sisinin yerine gece, boynunda kuzgun tüyü taşıyan goblinler ve dumanı tüten kazık çit."
+  ],
+  "en": [
+   "The outpost's watch hill burned in the first raid and is now a ruin; the goblins come out of the forest again with torches in the same orderly ranks, following someone who drives them.",
+   "The outpost's keep is now the mended stone tower at the foot of this hill; if you chose it, the outpost still stands and waits for dawn, and if you did not, it flies the goblin chief's banner and its commander is inside.",
+   "This map is the road down from the ruined watch hill to the outpost: night instead of the morning mist, goblins with raven feathers at their necks, and a palisade still smoking."
+  ],
+  "nesneler": [
+   "(a) GÖZCÜ TEPESİ HARABESİ (adın kaynağı, ODAK SAHNE): yarı yıkık taş gözcü kulesi, çökmüş sur parçası, devrik gözcü ateşi çanağı; boşluklara ve kenarlara.",
+   "(b) İLK AKININ İZİ: yanık kazık çit parçaları, kararmış taşlar, tüten duman; ilk ziyaretteki sabah sisinin yerini gece alır.",
+   "(c) KUZGUN İŞARETİ: boynunda kuzgun tüyü olan terk edilmiş goblin işaret sırığı, yerde birkaç kuzgun tüyü; Sarya'nın kuzgunları uzak dalda (silüet, AZ).",
+   "(d) KALE (yerin kalesi, karakolunki): onarılmış küçük taş kule ve ahşap kapılı kale önü; seçilen dalda kule başında MAVİ zeminli ALTIN ASLAN sancağı, düşen dalda indirilmiş sancak ve kapıda goblin sırığı. Kuzey Kalesi'yle KARIŞTIRMA (o 12. haritanın kalesi)."
+  ],
+  "yok": "kan, ceset, yaralı, gore YOK (13+); yazı/logo yok. Yol, plaka ve kale kutusunun ÜSTÜNE nesne konmaz; yalnız boşluklar ve kenarlar (yoğunluk kenarlara doğru artar, merkez oyun alanı okunur). Kızıl Pençe armasının net hâli YOK (bu bölümde henüz görünmez).",
+  "atmosfer": "gece, soğuk mavi ay ışığı ve uzak meşale turuncusu; şimdiki sahnenin ışığı KORUNUR.",
+  "g9": {
+   "durum_g9": "taslak: inceleyen onaylar",
+   "harita": 1,
+   "odak_sahne": "Gözcü Tepesi Harabesi: yarı yıkık taş gözcü kulesi ve çökmüş sur parçası (harita üstünde tek büyük, okunur öğe, sol/üst kenarda).",
+   "ikincil": [
+    "yanık kazık çit ve tüten duman (ilk akının izi)",
+    "boynunda kuzgun tüyü olan goblin işaret sırığı ve yerdeki tüyler",
+    "uzak ormanda meşale hattı (düzenli yürüyüşün izi; yolu etkilemez)"
+   ],
+   "ilk_ziyaret": {
+    "yer_tr": "Sınır Karakolu",
+    "yer_en": "Border Outpost",
+    "bolum": 1,
+    "hava": "gündüz",
+    "an": "Sabah sisi dağılmadan orman ateş gözleriyle doldu; ilk kuleler kuruluyor, ilk oklar atılıyor; karakol sağlam ve sancaklı.",
+    "olay": "İlk goblin baskını, konseyle tanışma."
+   },
+   "donus": {
+    "yer_tr": "Gözcü Tepesi Harabesi",
+    "yer_en": "Watch Hill Ruins",
+    "bolum": "3 (savunulan) veya 4 (düşen)",
+    "hava": "gece",
+    "an": "Aynı bölge, ilk akından günler sonra: gözcü tepesi yanmış, karakolun çiti kararmış; ikinci, daha düzenli akın gece geliyor.",
+    "olay": "İki yere birden saldırı; karakol ya şafağa kadar dayanır ya da goblin şefinin eline geçer."
+   },
+   "fark": "İlk ziyaret: sabah sisi, sağlam karakol, taze sancaklar, ilk meşale. Dönüş: gece, yanık çit ve harabe gözcü tepesi, kuzgun tüylü işaret sırıkları; bölge aynı, zaman günler sonrası.",
+   "kale_gorunumu": "Yerin kalesi (G10): karakolun taş kulesi ve kazık çit kale önü. İlk ziyarette sağlam ve sancaklı; dönüşte onarım izli, seçilen dalda sancak ayakta, düşen dalda sancak inik ve kapıda goblin sırığı. Kuzey Kalesi değildir.",
+   "dal_savunulan": "ch3: karakol ayakta, kule başında ışık, şafağa saatler var.",
+   "dal_dusen": "ch4: goblin şefinin sırığı kapıda, yırtık sancak; yeri geri alma.",
+   "dunya_kitabi": "Çelişki yok: yer adı donus.1, kişi/lakap yok; kuzgun tüyü ve düzenli akın hy.1'den; Kızıl Pençe bu aşamada görünmez."
+  }
+ },
+ "4": {
+  "ad_tr": "Taşkın Çayırı",
+  "ad_en": "Flooded Meadow",
+  "durum": "TASLAK (inceleyen onaylar)",
+  "kaynak": "araclar/hikaye32.py bölüm 2 (pre/post), 3, 4; vaka.2; harita adı donus.2 (HAVA firtina); dünya kitabı §4",
+  "tr": [
+   "Yanık Değirmen'in aşağısındaki çayır fırtınanın yağmuruyla taştı; kurtlar yanık değirmenin külünden geçip ikinci kez sürüyle geliyor ve arkalarında yine biri onları sürüyor.",
+   "Köylülerin sığındığı taş ambar-kale hâlâ ayakta; seçtiysen çocuklarla birlikte şafağı bekliyor, seçmediysen goblin şefinin ve kurtların elindedir.",
+   "Harita, taşkın sulara dönmüş çayırı kesen yoldur: Thorgar'ın Ejder Ocağı ıslak zeminde bile yanar, kurtlar suyun içinden sıçrar."
+  ],
+  "en": [
+   "The meadow below the Burnt Mill has flooded in the storm rains; the wolves come through the ash of the mill a second time, and again someone is driving them.",
+   "The stone granary keep where the villagers took shelter still stands; if you chose it, it waits for dawn with the children inside, and if you did not, it is in the hands of the goblin chief and his wolves.",
+   "This map is the road cutting across the meadow turned floodwater: Thorgar's Dragon Forge burns even on wet ground, and the wolves leap out of the water."
+  ],
+  "nesneler": [
+   "(a) TAŞKIN ÇAYIR (adın kaynağı, ODAK SAHNE): suyla dolu çayır, sığ gölcükler, yarı batık çit ve kazıklar, yol kenarında su birikintileri; boşluklara ve kenarlara.",
+   "(b) YANIK DEĞİRMENİN KALINTISI: uzakta, çayırın ucunda kararmış değirmen çarkı ve duvarı; ilk ziyaretteki alev ve tüten değirmenin yerini külden iskelet alır.",
+   "(c) KURT İZLERİ: çamurda ve suda iri kurt ayak izleri, yatmış sürü yatakları, bir iki kemirilmiş ahşap parçası; Ulu Kurt'un kendisi YOK.",
+   "(d) KALE (yerin kalesi, köylülerin ambar-kalesi): kalın taş ambar kulesi, kemerli kapı, çevresinde alçak taş çit; seçilen dalda kapıda fener, düşen dalda kapı yarı kırık ve kurt izleri kapıya dönük."
+  ],
+  "yok": "kan, ceset, yaralı, gore YOK (13+); yazı/logo yok. Yol, plaka ve kale kutusunun ÜSTÜNE nesne konmaz; yalnız boşluklar ve kenarlar (yoğunluk kenarlara doğru artar, merkez oyun alanı okunur). Çocuk figürü YOK (yalnız terk edilmiş kızak/bohça gibi nesneler).",
+  "atmosfer": "fırtına: koyu bulut, yağmur çizgisi, uzak şimşek; şimdiki sahnenin ışığı KORUNUR.",
+  "g9": {
+   "durum_g9": "taslak: inceleyen onaylar",
+   "harita": 2,
+   "odak_sahne": "Taşkın Çayırı: suyla dolmuş çayır ve yarı batık çit hattı (harita üstünde tek büyük, okunur öğe).",
+   "ikincil": [
+    "uzakta kararmış değirmen çarkı ve duvarı (kül ve iskelet, alev yok)",
+    "çamurda iri kurt ayak izleri ve sürü yatakları",
+    "yol kenarında terk edilmiş kızak ve bohça"
+   ],
+   "ilk_ziyaret": {
+    "yer_tr": "Yanık Değirmen",
+    "yer_en": "Burnt Mill",
+    "bolum": 2,
+    "hava": "akşam/gece alevi",
+    "an": "Kurtlar köyün içinde, değirmen alev alev, çocuklar ambarda; Thorgar'ın Ejder Ocağı yolun ağzında; köylüler kaleye koşuyor.",
+    "olay": "Kurtlu baskın, köylüler kaleye sığınıyor."
+   },
+   "donus": {
+    "yer_tr": "Taşkın Çayırı",
+    "yer_en": "Flooded Meadow",
+    "bolum": "3 (savunulan) veya 4 (düşen)",
+    "hava": "fırtına",
+    "an": "Aynı bölge, günler sonra: değirmen yanıp bitmiş, çayır fırtınadan taşmış; sürü bu kez daha düzenli.",
+    "olay": "İki yere birden saldırı; ambar-kale ya şafağa kadar tutulur ya da düşer."
+   },
+   "fark": "İlk ziyaret: gece alevi, canlı yangın, panik ve ilk kurtlar. Dönüş: fırtına ve sel, yangın bitmiş külü kalmış, sürü düzenli; aynı çayır, aynı değirmenin kalıntısı.",
+   "kale_gorunumu": "Yerin kalesi (G10): köylülerin sığındığı taş ambar-kale ('kaleye sığınıyor' satırının adsız kalesine ad verir). İlk ziyarette alev ışığında kapısı açık, köylüler içeri akıyor; dönüşte kapı kapalı, fırtına altında. İlk ziyaret ile dönüşte aynı kale, aynı kule.",
+   "dal_savunulan": "ch3: fener yanıyor, kapı kapalı.",
+   "dal_dusen": "ch4: kapı yarı kırık, kurt izleri kapıya dönük, sancak yok.",
+   "dunya_kitabi": "Çelişki yok: Sarya'nın köyü ayrı bir anıdır (burası değil); kale adsız ambar-kale, 'Kuzey Kalesi' DEĞİL.",
+   "not_G10": "stage.2.event/hy.2.post.0/vaka.2.metin'deki 'kaleye' satırları bu kaleyi kastediyorsa kale_atif_tutarlilik.md satır 2'nin önerisiyle ad verilmeli."
+  }
+ },
+ "6": {
+  "ad_tr": "Donmuş Geçit",
+  "ad_en": "Frozen Pass",
+  "durum": "TASLAK (inceleyen onaylar)",
+  "kaynak": "araclar/hikaye32.py bölüm 5 (pre/post), 7 (pre/post), 8 (pre/post); vaka.3; harita adı donus.3 (HAVA kis); dünya kitabı §4",
+  "tr": [
+   "Kuzgun Geçidi kışa girdi ve dondu; haydutlar bu kez geçidi kalkanlarla değil, yeni bir sürücünün emriyle kuşatıyor; Velmora'nın uyandırdığı Fırtına Kulesi'nin rünleri buz altında parlıyor.",
+   "Geçidin kalesi, taş geçit kulesi ve demir kapı, donmuş kar altında ayakta; seçtiysen kule başında Sarya'nın kuzgunları nöbette, seçmediysen goblin şefi ve Ulu Kurt'un sürüsü orada bayrak dikmiştir.",
+   "Harita, buz tutmuş geçidin kıvrımlı yoludur: eğik kayalar, donmuş şelale, karla örtülü kuzgun yuvaları."
+  ],
+  "en": [
+   "Raven Pass has frozen into winter; the bandits besiege it not with shields this time but on a new driver's orders, and the runes of the Storm Tower that Velmora woke glow beneath the ice.",
+   "The keep of the pass, a stone pass tower with an iron gate, stands under frozen snow; if you chose it, Sarya's ravens keep watch on its top, and if you did not, the goblin chief and the Great Wolf's pack have planted a banner there.",
+   "This map is the winding road through the icebound pass: leaning rocks, a frozen waterfall, and snow-covered raven nests."
+  ],
+  "nesneler": [
+   "(a) DONMUŞ GEÇİT (adın kaynağı, ODAK SAHNE): buz tutmuş kaya duvarlar, donmuş şelale, kar yığınları, ince buz kaplı yol kenarı; boşluklara ve kenarlara.",
+   "(b) KUZGUN YUVALARI: kayalıklarda karla örtülü yuvalar ve birkaç siyah kuzgun silüeti (Kuzgun Geçidi adı), uçuşan tüyler.",
+   "(c) KUŞATMANIN İZİ: kar altında terk edilmiş haydut kalkanı yığını, kırık balista okları, sönmüş kamp ateşi; Kızıl Pençe armasının net hâli YOK.",
+   "(d) KALE (yerin kalesi, geçit kalesi): taş geçit kulesi ve demir kapı, kapı önünde kürek dolu kar; seçilen dalda kule başında kuzgun nöbeti, düşen dalda kapıda goblin sırığı ve kurt izleri."
+  ],
+  "yok": "kan, ceset, yaralı, gore YOK (13+); yazı/logo yok. Yol, plaka ve kale kutusunun ÜSTÜNE nesne konmaz; yalnız boşluklar ve kenarlar (yoğunluk kenarlara doğru artar, merkez oyun alanı okunur).",
+  "atmosfer": "kış: soğuk mavi-beyaz ışık, hafif kar; şimdiki sahnenin ışığı KORUNUR.",
+  "g9": {
+   "durum_g9": "taslak: inceleyen onaylar",
+   "harita": 3,
+   "odak_sahne": "Donmuş Geçit: buz tutmuş kaya duvarlar ve donmuş şelale (harita üstünde tek büyük, okunur öğe).",
+   "ikincil": [
+    "karla örtülü kuzgun yuvaları ve birkaç kuzgun silüeti",
+    "kar altında terk edilmiş haydut kalkanı ve kırık balista okları",
+    "buz altında soluk parlayan Fırtına Kulesi rünleri (AZ, uzak)"
+   ],
+   "ilk_ziyaret": {
+    "yer_tr": "Kuzgun Geçidi",
+    "yer_en": "Raven Pass",
+    "bolum": 5,
+    "hava": "gündüz",
+    "an": "Akınlar aynı saatte, aynı yoldan; kalkanlı haydutlar; Kuşatma Balistası ilk kez kuruluyor; ölen haydut 'Tacı düşürün' diye fısıldıyor.",
+    "olay": "Sarya'nın izcileri akınların düzenli olduğunu fark ediyor."
+   },
+   "donus": {
+    "yer_tr": "Donmuş Geçit",
+    "yer_en": "Frozen Pass",
+    "bolum": "7 (savunulan) veya 8 (düşen)",
+    "hava": "kış",
+    "an": "Aynı geçit, mevsimler sonra: kış, buz ve kar; Thorgar'ın çeliği ve haydut silahlarının sırrı artık bilinir, Velmora'nın rünleri uyanmış.",
+    "olay": "Geçit ve köprü aynı gece kuşatılır; geçit ya tutulur ya da düşer."
+   },
+   "fark": "İlk ziyaret: açık gün, çıplak kaya, kalkanlı haydut hattı. Dönüş: kış, donmuş şelale, karla örtülü yuvalar, kuşatma izleri; aynı geçit, aynı kıvrımlı yol.",
+   "kale_gorunumu": "Yerin kalesi (G10): geçidin taş kulesi ve demir kapısı. İlk ziyarette çıplak taş, kapı açık; dönüşte kar ve buz altında, kapı kapalı, kule başında kuzgun nöbeti (savunulan) ya da kapıda goblin sırığı (düşen).",
+   "dal_savunulan": "ch7: kule başında kuzgunlar, rünler buz altında parlıyor.",
+   "dal_dusen": "ch8: kapıda goblin sırığı, Ulu Kurt izleri (Ulu Kurt'un kendisi görünmez).",
+   "dunya_kitabi": "Çelişki yok: Fırtına Kulesi 5. haritada uyanan kuledir ('Fırtına Tepesi' ayrı yer); geçit ile köprü iki ayrı yerdir (hy.7.pre.0)."
+  }
  }
 }
