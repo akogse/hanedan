@@ -1,0 +1,5 @@
+# a3_kuyruk.md durumu (kol-takim)
+
+Yapildi (gecit 932x430 tr,en 0): F34, F50, F51 (P1); F08 takviye fiyat plakasi (simge-rakam boslugu +6, rakam +4); F21 SONRAKI BOLUM (14 birim yukari, kilic uclari cerceve cizgisinin ustunde); F16/F43/F35 dugme_cerceve mandali 0 (olcumle); F29/F38 (39 alti yazi) kucuk 0, 844x390 olcekli esikle 0; F06 ogretici Atla dugmesi cerceve ici + ogretici_1-6 gecitte; F31 yok degil: kahraman karti ad/pasif satirlari (giris) yapildi.
+Kismi: F07 brifing SAVASA BASLA: kilic uclari alt cerceve cizgisine hala degiyor. Dugmeyi yukari almak "Kisla ustasi..." satirina biniyor, komutan satirlari yukari alinca ad iki satiri ayraca biniyor (denendi, geri alindi). Cozum: panel PH buyumesi (alan yok) ya da dugme gorseli kucultme (karar gerekir): onay_bekleyen.
+Bekleyen (karar/gorsel gerekir): F20 zafer Tekrar/Harita rapor paneline tasinmasi (kompozisyon karari); F13 insa halkasi yuvaya yaklastirma (savas sahnesi kamera hesabi, ayri is); F17 magaza sekme/kurdele (gorsel); F18, F22-F28, F30, F32-F33, F36-F37, F39-F49, F56.

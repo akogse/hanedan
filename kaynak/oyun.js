@@ -18228,7 +18228,7 @@ class _s extends Phaser.Scene {
               // bedel kartın alt plakasında, okuma boyunda
               let by = y + KH * 0.235,
                 yz = Kutu(this, x, by, bedel, "bedel", { px: OKUMA_PX, kontur: ["#2a1503", 8], kok: [0.5, 0.5] }); // N151: bedel yazısı küçülmez; kart büyütüldü
-              if (bedelIk && M(bedelIk)) (yz.setX(x + 18), tkC.add(wt(C(this, yz.x - yz.displayWidth / 2 - 20, by, bedelIk, 1), 36))); // 34 px'te hazine yığını okunmuyordu
+              if (bedelIk && M(bedelIk)) (yz.setX(x + 22), tkC.add(wt(C(this, yz.x - yz.displayWidth / 2 - 26, by, bedelIk, 1), 36))); // 34 px'te hazine yığını okunmuyordu
               tkC.add(yz);
               // ad ve etki kartın altında ortalı iki satır
               let st = { px: Math.round(OKUMA_PX * 1.1), hiza: "center", kontur: ["#05070d", 4], kok: [0.5, 0], sigdir: SUT - 30 },
@@ -28321,7 +28321,7 @@ class Os extends Phaser.Scene {
         o.add(F(this, u ? -80 : 180, BYB, 280, 84, m("end.map"), () => this.b.scene.start("Map"), "stone")));
     if (u) {
       // kılıçlı düğme çerçevenin iç kenarını geçmez
-      let sd = savasDugmesi(this, yanda !== null ? (hb ? 222 : 0) : hb ? 326 : 290, BYB - 6, yanda !== null ? 450 : hb ? 300 : 370, m("end.next"), () =>
+      let sd = savasDugmesi(this, yanda !== null ? (hb ? 222 : 0) : hb ? 326 : 290, BYB - 16, yanda !== null ? 450 : hb ? 300 : 370, m("end.next"), () =>
         // bekleyen zafer teklifi haritada gösterilir, ardından sıradaki bölümün brifingi açılır
         Gelir.teklifBekliyor(P(), Date.now()) || ilkSecimBekler() ? this.b.scene.start("Map", { secimAc: h.id }) : this.b.scene.start("Battle", { stageId: h.id }),
       );
