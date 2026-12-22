@@ -1,0 +1,791 @@
+{
+ "_aciklama": "s14 (Element Mabedi, ilk ziyaret bolum 26; F kiyi: Γ kancali kiyi yolu). Donus bu kolda tasarlanmadi.",
+ "zemin": [
+  88,
+  92,
+  104
+ ],
+ "ankraj": [
+  1880,
+  760
+ ],
+ "kale_g": 440,
+ "yuva_n": 12,
+ "yuva_min": 12,
+ "yuva_deneme": 600,
+ "kollar": {
+  "ana": [
+   [
+    -100,
+    880
+   ],
+   [
+    -75,
+    880
+   ],
+   [
+    -50,
+    880
+   ],
+   [
+    -25,
+    880
+   ],
+   [
+    0,
+    880
+   ],
+   [
+    25,
+    880
+   ],
+   [
+    50,
+    880
+   ],
+   [
+    75,
+    880
+   ],
+   [
+    100,
+    880
+   ],
+   [
+    125,
+    880
+   ],
+   [
+    150,
+    880
+   ],
+   [
+    175,
+    880
+   ],
+   [
+    200,
+    880
+   ],
+   [
+    225,
+    880
+   ],
+   [
+    250,
+    880
+   ],
+   [
+    275,
+    880
+   ],
+   [
+    300,
+    880
+   ],
+   [
+    325,
+    880
+   ],
+   [
+    350,
+    880
+   ],
+   [
+    375,
+    880
+   ],
+   [
+    400,
+    880
+   ],
+   [
+    425,
+    880
+   ],
+   [
+    450,
+    880
+   ],
+   [
+    476,
+    878
+   ],
+   [
+    501,
+    871
+   ],
+   [
+    525,
+    860
+   ],
+   [
+    546,
+    845
+   ],
+   [
+    565,
+    826
+   ],
+   [
+    580,
+    805
+   ],
+   [
+    591,
+    781
+   ],
+   [
+    598,
+    756
+   ],
+   [
+    600,
+    730
+   ],
+   [
+    600,
+    705
+   ],
+   [
+    600,
+    679
+   ],
+   [
+    600,
+    654
+   ],
+   [
+    600,
+    628
+   ],
+   [
+    600,
+    603
+   ],
+   [
+    600,
+    578
+   ],
+   [
+    600,
+    552
+   ],
+   [
+    600,
+    527
+   ],
+   [
+    600,
+    502
+   ],
+   [
+    600,
+    476
+   ],
+   [
+    600,
+    451
+   ],
+   [
+    600,
+    425
+   ],
+   [
+    600,
+    400
+   ],
+   [
+    602,
+    374
+   ],
+   [
+    609,
+    349
+   ],
+   [
+    620,
+    325
+   ],
+   [
+    635,
+    304
+   ],
+   [
+    654,
+    285
+   ],
+   [
+    675,
+    270
+   ],
+   [
+    699,
+    259
+   ],
+   [
+    724,
+    252
+   ],
+   [
+    750,
+    250
+   ],
+   [
+    775,
+    250
+   ],
+   [
+    800,
+    250
+   ],
+   [
+    825,
+    250
+   ],
+   [
+    850,
+    250
+   ],
+   [
+    875,
+    250
+   ],
+   [
+    900,
+    250
+   ],
+   [
+    925,
+    250
+   ],
+   [
+    950,
+    250
+   ],
+   [
+    975,
+    250
+   ],
+   [
+    1000,
+    250
+   ],
+   [
+    1025,
+    250
+   ],
+   [
+    1050,
+    250
+   ],
+   [
+    1075,
+    250
+   ],
+   [
+    1100,
+    250
+   ],
+   [
+    1125,
+    250
+   ],
+   [
+    1150,
+    250
+   ],
+   [
+    1175,
+    250
+   ],
+   [
+    1200,
+    250
+   ],
+   [
+    1225,
+    250
+   ],
+   [
+    1250,
+    250
+   ],
+   [
+    1275,
+    250
+   ],
+   [
+    1300,
+    250
+   ],
+   [
+    1326,
+    252
+   ],
+   [
+    1351,
+    259
+   ],
+   [
+    1375,
+    270
+   ],
+   [
+    1396,
+    285
+   ],
+   [
+    1415,
+    304
+   ],
+   [
+    1430,
+    325
+   ],
+   [
+    1441,
+    349
+   ],
+   [
+    1448,
+    374
+   ],
+   [
+    1450,
+    400
+   ],
+   [
+    1450,
+    425
+   ],
+   [
+    1450,
+    450
+   ],
+   [
+    1450,
+    475
+   ],
+   [
+    1450,
+    500
+   ],
+   [
+    1450,
+    525
+   ],
+   [
+    1450,
+    550
+   ],
+   [
+    1450,
+    575
+   ],
+   [
+    1450,
+    600
+   ],
+   [
+    1450,
+    625
+   ],
+   [
+    1450,
+    650
+   ],
+   [
+    1450,
+    675
+   ],
+   [
+    1450,
+    700
+   ],
+   [
+    1450,
+    725
+   ],
+   [
+    1450,
+    750
+   ],
+   [
+    1452,
+    776
+   ],
+   [
+    1459,
+    801
+   ],
+   [
+    1470,
+    825
+   ],
+   [
+    1485,
+    846
+   ],
+   [
+    1504,
+    865
+   ],
+   [
+    1525,
+    880
+   ],
+   [
+    1549,
+    891
+   ],
+   [
+    1574,
+    898
+   ],
+   [
+    1600,
+    900
+   ],
+   [
+    1629,
+    893
+   ],
+   [
+    1658,
+    885
+   ],
+   [
+    1686,
+    875
+   ],
+   [
+    1713,
+    862
+   ],
+   [
+    1739,
+    846
+   ],
+   [
+    1764,
+    830
+   ],
+   [
+    1789,
+    814
+   ],
+   [
+    1815,
+    798
+   ],
+   [
+    1841,
+    783
+   ],
+   [
+    1867,
+    768
+   ],
+   [
+    1880,
+    760
+   ]
+  ]
+ },
+ "arazi": [
+  {
+   "ad": "orman_ust",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     -240
+    ],
+    [
+     2304,
+     -240
+    ],
+    [
+     2304,
+     30
+    ],
+    [
+     1700,
+     70
+    ],
+    [
+     1450,
+     80
+    ],
+    [
+     1200,
+     50
+    ],
+    [
+     900,
+     70
+    ],
+    [
+     500,
+     60
+    ],
+    [
+     200,
+     80
+    ],
+    [
+     0,
+     60
+    ]
+   ],
+   "renk": [
+    60,
+    74,
+    92
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "orman_alt",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     985
+    ],
+    [
+     500,
+     975
+    ],
+    [
+     1000,
+     995
+    ],
+    [
+     1500,
+     985
+    ],
+    [
+     1900,
+     995
+    ],
+    [
+     2304,
+     985
+    ],
+    [
+     2304,
+     1296
+    ],
+    [
+     0,
+     1296
+    ]
+   ],
+   "renk": [
+    60,
+    74,
+    92
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kale_tepesi_dis_sur",
+   "tip": "poly",
+   "nokta": [
+    [
+     1960,
+     100
+    ],
+    [
+     2304,
+     100
+    ],
+    [
+     2304,
+     985
+    ],
+    [
+     2000,
+     985
+    ],
+    [
+     2030,
+     700
+    ],
+    [
+     1960,
+     420
+    ]
+   ],
+   "renk": [
+    110,
+    100,
+    105
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kiyi_deniz",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     1000
+    ],
+    [
+     600,
+     990
+    ],
+    [
+     1200,
+     1000
+    ],
+    [
+     2304,
+     990
+    ],
+    [
+     2304,
+     1296
+    ],
+    [
+     0,
+     1296
+    ]
+   ],
+   "renk": [
+    78,
+    120,
+    170
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "element_platformu",
+   "tip": "elips",
+   "nokta": [
+    1030,
+    835,
+    150,
+    85
+   ],
+   "renk": [
+    130,
+    130,
+    140
+   ],
+   "engel": "kacin"
+  }
+ ],
+ "arazi_en": "a frozen cliff coast with a temple of four elements: dark pine forest and frost rock fill the top edge; along the bottom edge the sea cliff drops to pale blue sea-ice and cold water (the road runs above the cliff edge); in the lower middle a ring-shaped rune-stone platform with four small element shrines (fire, water, earth, wind), plates avoid it; the open frost meadow around is calm ground with a few rocks where the tower plates go; the road is a gravel coast track that runs along the northern slope, turns down the middle of the valley and runs along the clifftop; right third: the temple stronghold rise and courtyard at the foot of which the road arrives from the lower left.",
+ "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (upper-middle height), runs east along the slope, makes a wide round turn down in the middle of the valley, makes a second wide round turn at the clifftop and runs east along the cliff edge, rising at the end to the courtyard on the right; no junctions, no forks, no crossings",
+ "tam": {
+  "an_tr": "soğuk sabah, mabet güç veriyor (ilk ziyaret)",
+  "an_en": "cold bright morning on a frozen coast, pale gold light",
+  "an_en_kisa": "a cold bright morning at a cliff-top temple of four elements, awed and wary",
+  "yer_en": "Temple of Elements",
+  "odak": [
+   900,
+   775,
+   1160,
+   895
+  ],
+  "hikaye_en": "The Temple of Elements on its frozen sea cliffs, in a cold bright morning: four ancient shrines, one for each power, stand in a ring of rune stones and only one of them can be awakened for this war. The chosen shrine glows; the other three lie dim under frost. Blue-and-gold banners stand on the temple wall, and far to the north the ridge is dark with snow-drift trails where the ice raiders will come.",
+  "odak_en": "the RING OF FOUR ELEMENT SHRINES on a rune-stone platform (lower middle): a fire brazier, a stone water basin, a rough earth monolith and a carved wind spire, one of them glowing brightly with the others dim under frost, a shaft of pale gold light on the platform. It must be the brightest, largest readable thing in the picture.",
+  "ikincil_en": [
+   "THE FROZEN CLIFF EDGE along the bottom: broken ice plates and sea-ice against dark rock, a cold mist, a stranded wreck of a longship half in the ice (no people).",
+   "DRIFTED SNOW TRAILS and huge frozen footprints coming down from the dark northern ridge at the upper left, as marks only (no creatures visible).",
+   "THE TEMPLE'S OUTER WORKS around the castle on the right: low stone wall, rune-carved pillars with faint glow, blue-and-gold pennants."
+  ],
+  "odak_tr": "Dört element sunağının taş çemberi (alt orta): ateş mangalı, su havzası, toprak dikilitaşı, rüzgâr sütunu; biri parlak, üçü donla örtülü.",
+  "ikincil_tr": [
+   "alt kenarda kırık buz levhaları, kayalık uçurum ve buza saplanmış yarı gömülü bir uzun gemi enkazı, soğuk sis",
+   "kuzey sırttan inen kar izleri ve iri donmuş ayak izleri (yalnız iz, canlı yok)",
+   "mabedin dış duvarı, rünlü sütunlar, mavi-altın flamalar"
+  ],
+  "ozet_tr": "Element Mabedi: soğuk parlak sabah, buzlu kıyı uçurumu. Odak: dört element sunağı çemberi (biri parlıyor). İkincil: kıyıdaki buz ve gemi enkazı, kuzeyden inen kar izleri, mabedin rünlü dış duvarı. Yol soldan girer, kıyı uçurumunun kenarından doğuya gider, vadiye dönüp aşağı iner ve alt kıyı boyunca doğuya yürüyüp sağ alttaki mabet kalesine yükselerek varır. Kale = mabedin kalesi (G10).",
+  "tek_cumle_tr": "Dört kadim sunaktan yalnız biri uyanabilir: buzlu kıyıda mabet güç topluyor, kuzeyden kar izleri iniyor.",
+  "isik_en": "Cold bright pale-gold light from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle and tower sprites).",
+  "video_en": [
+   "sea-ice drifts slowly and mist rolls along the cliff edge",
+   "the chosen shrine's flame flickers",
+   "banners and pennants flutter",
+   "snow dust blows across the ridge",
+   "a few small seabirds cross the sky"
+  ],
+  "video_tr": [
+   "deniz buzu yavaşça sürüklenir, sis kıyıda yürür",
+   "seçilen sunağın alevi titrer",
+   "flamalar dalgalanır",
+   "sırtta kar tozu savrulur",
+   "gökte birkaç martı"
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": null
+ },
+ "donus": {
+  "an_tr": "dönüş (yer tutucu: dönüş henüz tasarlanmadı)",
+  "an_en": "cold bright morning on a frozen coast, pale gold light",
+  "an_en_kisa": "a cold bright morning at a cliff-top temple of four elements, awed and wary",
+  "yer_en": "Temple of Elements",
+  "odak": [
+   900,
+   775,
+   1160,
+   895
+  ],
+  "hikaye_en": "The Temple of Elements on its frozen sea cliffs, in a cold bright morning: four ancient shrines, one for each power, stand in a ring of rune stones and only one of them can be awakened for this war. The chosen shrine glows; the other three lie dim under frost. Blue-and-gold banners stand on the temple wall, and far to the north the ridge is dark with snow-drift trails where the ice raiders will come.",
+  "odak_en": "the RING OF FOUR ELEMENT SHRINES on a rune-stone platform (lower left of the centre): a fire brazier, a stone water basin, a rough earth monolith and a carved wind spire, one of them glowing brightly with the others dim under frost, a shaft of pale gold light on the platform. It must be the brightest, largest readable thing in the picture.",
+  "ikincil_en": [
+   "THE FROZEN CLIFF EDGE along the bottom: broken ice plates and sea-ice against dark rock, a cold mist, a stranded wreck of a longship half in the ice (no people).",
+   "DRIFTED SNOW TRAILS and huge frozen footprints coming down from the dark northern ridge at the upper left, as marks only (no creatures visible).",
+   "THE TEMPLE'S OUTER WORKS around the castle on the right: low stone wall, rune-carved pillars with faint glow, blue-and-gold pennants."
+  ],
+  "odak_tr": "Dört element sunağının taş çemberi (sol alt orta): ateş mangalı, su havzası, toprak dikilitaşı, rüzgâr sütunu; biri parlak, üçü donla örtülü.",
+  "ikincil_tr": [
+   "alt kenarda kırık buz levhaları, kayalık uçurum ve buza saplanmış yarı gömülü bir uzun gemi enkazı, soğuk sis",
+   "kuzey sırttan inen kar izleri ve iri donmuş ayak izleri (yalnız iz, canlı yok)",
+   "mabedin dış duvarı, rünlü sütunlar, mavi-altın flamalar"
+  ],
+  "ozet_tr": "Element Mabedi: soğuk parlak sabah, buzlu kıyı uçurumu. Odak: dört element sunağı çemberi (biri parlıyor). İkincil: kıyıdaki buz ve gemi enkazı, kuzeyden inen kar izleri, mabedin rünlü dış duvarı. Yol soldan girer, kıyı uçurumunun kenarından doğuya gider, vadiye dönüp aşağı iner ve alt kıyı boyunca doğuya yürüyüp sağ alttaki mabet kalesine yükselerek varır. Kale = mabedin kalesi (G10).",
+  "tek_cumle_tr": "Dört kadim sunaktan yalnız biri uyanabilir: buzlu kıyıda mabet güç topluyor, kuzeyden kar izleri iniyor.",
+  "isik_en": "Cold bright pale-gold light from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle and tower sprites).",
+  "video_en": [
+   "sea-ice drifts slowly and mist rolls along the cliff edge",
+   "the chosen shrine's flame flickers",
+   "banners and pennants flutter",
+   "snow dust blows across the ridge",
+   "a few small seabirds cross the sky"
+  ],
+  "video_tr": [
+   "deniz buzu yavaşça sürüklenir, sis kıyıda yürür",
+   "seçilen sunağın alevi titrer",
+   "flamalar dalgalanır",
+   "sırtta kar tozu savrulur",
+   "gökte birkaç martı"
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": null
+ },
+ "sablon": "F",
+ "kale_konum": "sag orta",
+ "giris": "sol-alt",
+ "plaka_marj": 116,
+ "plaka_marj_x": 116,
+ "bant_zorunlu": true,
+ "detay_kontrol": true,
+ "alan_kale_say": true,
+ "yuva_cv_min": 0.085,
+ "yuva_tohum_say": 6,
+ "giris_ust_alt_kabul": true
+}
