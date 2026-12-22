@@ -5,10 +5,20 @@
 ## ChatGPT'ye verilecek dosyalar (yükleme sırası)
 1. `s4d_simdiki.jpg` (şimdiki sahne: korunacak atmosfer)
 2. `s4d_duzen_temiz_1536.jpg` (sadece düzen: yol şeridi, plaka elipsleri, kale önü düzlüğü kutusu)
-3. `s4d_ref_duzen_1536.jpg` (numaralı düzen + 4 ekran oranının görüş bandı)
+3. `s4d_ref_duzen_1536.jpg` (numaralı düzen + 4 ekran oranının görüş bandı; TURUNCU numara = eski yerinden uzağa (>400 birim) taşınan yeni plaka yeri)
 4. `../../ortak/s8t_stil_plaka_yol.jpg` (ORTAK stil kesiti: s8 tam, boyalı yol + taş halkalı plaka; kesitteki kahraman, can barı ve kale kenarı yok sayılır)
 İsteğe bağlı: `s4d_oyun_alani_1536.jpg` (görüş dışı karartılmış).
 
+
+## Hikâye dolgusu (N189: istemin BAŞINA konur; inceleyen onayı: bkz. hikaye_dolgu.json durum)
+> BU HARİTANIN HİKÂYESİ: Goblin Şefi intikam için geri döndü ve Yıkık Su Kemeri'nin üstüne bayrağını dikti; geçen sefer onu en çok yakan güce karşı artık kalkanı var. Yanında kuzgun gözlü Ulu Kurt ve sürüsü var; kurdun boynundaki rün, kuzgunları, goblinleri ve kurtları aynı ipe bağlıyor. Harita, yıkık kemerlerin gölgesinde Aldric'in bu saldırıyı karşıladığı yoldur; uzaktaki tepede bir fırtına toplanıyor.
+>
+> - (a) YIKIK SU KEMERİ (adın kaynağı): çökmüş taş kemer sıraları, devrilmiş kemer taşları, kırık su yolu kanalı; boşluklara ve kenarlara.
+> - (b) GOBLİN ŞEFİNİN İŞARETLERİ: kazığa çakılı goblin bayrakları (kuzgun tüylü), kemik/kuzgun tüyü süslü totem direkleri, kurt izleri ve sürü yatakları.
+> - (c) RÜN İPİ: kazıklara ve taşlara oyulmuş soluk rünler, ince, az; kuzgun tüyleri yerde.
+> - (d) FIRTINA: uzak tepede toplanan fırtına bulutu/şimşek ışığı (atmosfer korunur).
+> - YOK: kan, ceset, yaralı, gore YOK (13+); yazı/logo yok. Yol, plaka ve kale kutusunun ÜSTÜNE nesne konmaz; yalnız boşluklar ve kenarlar (yoğunluk kenarlara doğru artar, merkez oyun alanı okunur).
+> - gelen/şimdiki sahnenin ışığı ve atmosferi KORUNUR.
 
 ## İstem (Türkçe)
 > Dört görsel ekledim. (1) Şimdiki gece savaş sahnesi: atmosferi, gökyüzünü, uzak plan ve ufku, dekoru (çit, ateş, duman, kaya, ağaç, kristal; sahnede ne varsa), ışığı ve rengi AYNEN koru. (2) Sadece düzen kılavuzu: kahverengi şerit yolun TAM konumu ve genişliğidir (2 yol kolu sol kenar, sol kenar kenarından girip birleşir ve sağdaki büyük düz kale önü düzlüğüne uzanır), gri elipsler 17 plakanın TAM yeridir, sağdaki büyük kutu yolun bittiği kale önü düzlüğüdür. (3) Aynı düzenin sahne üzerindeki numaralı hâli. (4) Yol ve plaka stil referansı (başka bir haritadan kesit): yolun zeminle kaynaşması ve taş halkalı plaka dili.
@@ -21,7 +31,11 @@
 >
 > Yeni yapı, insan, hayvan, yazı, logo, ek yol, ek plaka ekleme. Plaka sayısı tam 17. Kılavuz çizgileri, numaralar, kutu ya da renkli işaretler sahnede GÖRÜNMESİN. Ekranın kenarlarındaki %8'lik şeritte önemli detay (yol, plaka) olmasın; manzara kenarlara doğru kesintisiz sürsün. Çıktı: tek PNG, 3:2 (3072x2048 ya da verebildiğin en büyük 3:2), sıkıştırmasız.
 
-## Prompt (English)
+## Prompt (English; BAŞINA yukarıdaki 'THE STORY OF THIS MAP' eklenir)
+> THE STORY OF THIS MAP: The Goblin Chief has returned for revenge and planted his banner on the Broken Aqueduct; he now carries a shield against the very power that burned him last time. With him come the Great Wolf, whose eyes glow like a raven's, and its pack; the rune on the wolf's neck ties ravens, goblins and wolves to the same thread. This map is the road where Aldric meets that attack in the shadow of the broken arches, with a storm gathering on the distant hill.
+>
+> (Object list, TR: (a) YIKIK SU KEMERİ (adın kaynağı): çökmüş taş kemer sıraları, devrilmiş kemer taşları, kırık su yolu kanalı; boşluklara ve kenarlara. (b) GOBLİN ŞEFİNİN İŞARETLERİ: kazığa çakılı goblin bayrakları (kuzgun tüylü), kemik/kuzgun tüyü süslü totem direkleri, kurt izleri ve sürü yatakları. (c) RÜN İPİ: kazıklara ve taşlara oyulmuş soluk rünler, ince, az; kuzgun tüyleri yerde. (d) FIRTINA: uzak tepede toplanan fırtına bulutu/şimşek ışığı (atmosfer korunur). kan, ceset, yaralı, gore YOK (13+); yazı/logo yok. Yol, plaka ve kale kutusunun ÜSTÜNE nesne konmaz; yalnız boşluklar ve kenarlar (yoğunluk kenarlara doğru artar, merkez oyun alanı okunur).)
+>
 > I attached four images. (1) The current gece battle scene: keep its atmosphere, sky, background and horizon, decor (fences, fires, smoke, rocks, trees, crystals, whatever is there), lighting and colour EXACTLY. (2) A layout-only guide: the brown band is the EXACT position and width of the road (2 path(s) enter from the left edge, left edge and merge before running to the large flat forecourt on the right), the grey ellipses are the EXACT places of 17 plates, the large box on the right is the flat forecourt where the road ends in front of the castle. (3) The same layout numbered over the scene. (4) A style reference crop from another map: how the road blends with the ground, and the stone-ring plate language.
 >
 > REPAINT the current scene to follow this layout, as ONE single, whole painting: the road must be painted INTO the scene, not look like a texture or strip pasted on top. Road edges must blend with the surrounding ground (soil, mud, stone, snow or whatever is there) and with fences/roots (soft irregular edges, no sharp cut lines); the road surface should show wheel ruts, footprints, mud, gravel; its colour and texture detail must match the ground in the same light and the same level of detail (not a flat, blurry, textureless strip). NO tiling, NO mirrored or symmetric texture copies; road arms must not mirror each other and the junction must not look like a plus or star: make it a natural fork/crossing.

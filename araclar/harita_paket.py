@@ -59,7 +59,7 @@ def istem(no, d, pre, hava, N, alan_not):
 ## ChatGPT'ye verilecek dosyalar (yükleme sırası)
 1. `{pre}_simdiki.jpg` (şimdiki sahne: korunacak atmosfer)
 2. `{pre}_duzen_temiz_1536.jpg` (sadece düzen: yol şeridi, plaka elipsleri, kale önü düzlüğü kutusu)
-3. `{pre}_ref_duzen_1536.jpg` (numaralı düzen + 4 ekran oranının görüş bandı)
+3. `{pre}_ref_duzen_1536.jpg` (numaralı düzen + 4 ekran oranının görüş bandı; TURUNCU numara = eski yerinden uzağa (>400 birim) taşınan yeni plaka yeri)
 4. `../../ortak/s8t_stil_plaka_yol.jpg` (ORTAK stil kesiti: s8 tam, boyalı yol + taş halkalı plaka; kesitteki kahraman, can barı ve kale kenarı yok sayılır)
 İsteğe bağlı: `{pre}_oyun_alani_1536.jpg` (görüş dışı karartılmış).
 {('NOT (alan bandı): ' + alan_not) if alan_not else ''}
@@ -85,7 +85,11 @@ def uret(no, gun):
     k = f'harita_stage{no}_donus'; pre = f's{no}d'; V = HD.veri(); d = V[k]
     klasor = os.path.join(KOK, 'notlar', 'inceleme', 'paket11', '11c2', gun, pre)
     alan, alan_not = ALAN.get(no, (None, ''))
-    TV.uret(k, klasor, pre, alan)
+    yj = os.path.join(KOK, 'notlar', 'inceleme', 'yuva_yarar', f'yuva_yarar_{k}.json'); yo = json.load(open(yj, encoding='utf-8')) if os.path.exists(yj) else None
+    spots = [tuple(q) for q in yo['yeni_spots']] if yo else None; dikkat = [int(x) for x in (yo or {}).get('dikkat', [])]
+    TV.uret(k, klasor, pre, alan, spots=spots, isaret=dikkat)
+    if spots: d = dict(d, spots=spots)
+    open(os.path.join(klasor, 'yuva_notu.md'), 'w', encoding='utf-8').write(f"# Yuva düzeni (N189 yuva_yarar_oneri)\n\nBu paketteki düzen `notlar/inceleme/yuva_yarar/yuva_yarar_{k}.json` ({len(spots) if spots else len(d['spots'])} plaka). Eski yuva sayısı: {yo['eski_sayi'] if yo else '-'}. Turuncu halkalı numaralar ({', '.join(map(str, dikkat)) or 'yok'}) eskiden >{400} birim uzakta: yeni plaka yeri olarak verilir (dönüş yeniden boyandığı için zemin sorunu yok); yuva verisi onaydan sonra TABLO'ya yazılır.\n")
     hv = V[k]['kaleHava'] or HD.HAVA.get(no)
     open(os.path.join(klasor, 'istem.md'), 'w', encoding='utf-8').write(istem(no, d, pre, hv, len(d['spots']), alan_not))
     return klasor

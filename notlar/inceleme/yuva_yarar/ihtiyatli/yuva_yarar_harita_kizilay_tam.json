@@ -49,17 +49,20 @@
    1012
   ]
  ],
- "tasinan": {
-  "4": [
-   184,
-   283
-  ],
-  "7": [
-   508,
-   955
-  ]
- },
  "kaldirilan": [],
+ "kaydirilan": {
+  "6": 10
+ },
+ "cakisma_kalan": [
+  [
+   5,
+   7
+  ],
+  [
+   7,
+   8
+  ]
+ ],
  "yeni_spots": [
   [
    114,
@@ -74,20 +77,20 @@
    640
   ],
   [
-   184,
-   283
+   630,
+   988
   ],
   [
    750,
    760
   ],
   [
-   870,
+   880,
    1012
   ],
   [
-   508,
-   955
+   990,
+   784
   ],
   [
    1230,
@@ -110,21 +113,18 @@
    1012
   ]
  ],
- "yeni_sayi": 12,
  "eski_sayi": 12,
- "kale_kutusu_dunya": [
-  1525,
-  154,
-  2315,
-  944
- ],
+ "yeni_sayi": 12,
+ "mod": "ihtiyatli",
+ "tasima_ort": 0.0,
+ "dikkat": [],
  "onceki": {
   "gereksiz": 0,
   "cakisan": 5
  },
  "sonraki": {
   "gereksiz": 0,
-  "cakisan": 0
+  "cakisan": 3
  },
  "maden_indeks": []
 }

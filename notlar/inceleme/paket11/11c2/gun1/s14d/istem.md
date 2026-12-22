@@ -5,10 +5,20 @@
 ## ChatGPT'ye verilecek dosyalar (yükleme sırası)
 1. `s14d_simdiki.jpg` (şimdiki sahne: korunacak atmosfer)
 2. `s14d_duzen_temiz_1536.jpg` (sadece düzen: yol şeridi, plaka elipsleri, kale önü düzlüğü kutusu)
-3. `s14d_ref_duzen_1536.jpg` (numaralı düzen + 4 ekran oranının görüş bandı)
+3. `s14d_ref_duzen_1536.jpg` (numaralı düzen + 4 ekran oranının görüş bandı; TURUNCU numara = eski yerinden uzağa (>400 birim) taşınan yeni plaka yeri)
 4. `../../ortak/s8t_stil_plaka_yol.jpg` (ORTAK stil kesiti: s8 tam, boyalı yol + taş halkalı plaka; kesitteki kahraman, can barı ve kale kenarı yok sayılır)
 İsteğe bağlı: `s14d_oyun_alani_1536.jpg` (görüş dışı karartılmış).
 NOT (alan bandı): öneri A (onay_bekleyen "Tasarım kararı"): alan [60,1110]; alt kol girişi alt menünün arkasında başlar
+
+## Hikâye dolgusu (N189: istemin BAŞINA konur; inceleyen onayı: bkz. hikaye_dolgu.json durum)
+> BU HARİTANIN HİKÂYESİ: Ocak ve mabet aynı anda kuşatıldı: buz trolleri kuzeyden indi ve başlarında dev bir Buz Reisi var. Kristal Uçurumlar'da Kemik Kral'ın kendisi, taşı taşıyan Aldric'i yüz yıldır beklediğini söylüyor; kemikten bir taş tepede görünüyor. Harita, buz reisinin yoluna Ejder Ocaklarını dizdiğimiz, kristal kayalıkların arasından geçen son direniş yoludur.
+>
+> - (a) KRİSTAL UÇURUMLAR (adın kaynağı): yol boyunca buz mavisi kristal kayalıklar ve sivri kristal sütunlar, buz tutmuş kaya yüzleri; kenarlara ağırlık.
+> - (b) BUZ TROLLERİNİN İZİ: dev ayak izleri, kırılmış buz bloklar, trol sopaları ve donmuş kar yığınları.
+> - (c) EJDER OCAKLARI (savunma): yoldan uzak, kenarda sönmeye yüz tutmuş ocak ateşleri, Thorgar'ın örs/ocak izleri (az).
+> - (d) KEMİK TAŞ: tepede, uzakta ve küçük, kemikten bir taş/ilgi çekici bir işaret (yalnız uzak plan); Kemik Kral'ın soluk buz-mavisi büyü ışıltısı AZ.
+> - YOK: kan, ceset, yaralı, gore YOK (13+); yazı/logo yok. Yol, plaka ve kale kutusunun ÜSTÜNE nesne konmaz; yalnız boşluklar ve kenarlar (yoğunluk kenarlara doğru artar, merkez oyun alanı okunur). Kemik yalnız o uzak taş ve Varhol işaretlerinde.
+> - şimdiki sahnenin ışığı ve atmosferi KORUNUR.
 
 ## İstem (Türkçe)
 > Dört görsel ekledim. (1) Şimdiki fırtına savaş sahnesi: atmosferi, gökyüzünü, uzak plan ve ufku, dekoru (çit, ateş, duman, kaya, ağaç, kristal; sahnede ne varsa), ışığı ve rengi AYNEN koru. (2) Sadece düzen kılavuzu: kahverengi şerit yolun TAM konumu ve genişliğidir (3 yol kolu sol kenar, üst kenar, alt kenar kenarından girip birleşir ve sağdaki büyük düz kale önü düzlüğüne uzanır), gri elipsler 20 plakanın TAM yeridir, sağdaki büyük kutu yolun bittiği kale önü düzlüğüdür. (3) Aynı düzenin sahne üzerindeki numaralı hâli. (4) Yol ve plaka stil referansı (başka bir haritadan kesit): yolun zeminle kaynaşması ve taş halkalı plaka dili.
@@ -21,7 +31,11 @@ NOT (alan bandı): öneri A (onay_bekleyen "Tasarım kararı"): alan [60,1110]; 
 >
 > Yeni yapı, insan, hayvan, yazı, logo, ek yol, ek plaka ekleme. Plaka sayısı tam 20. Kılavuz çizgileri, numaralar, kutu ya da renkli işaretler sahnede GÖRÜNMESİN. Ekranın kenarlarındaki %8'lik şeritte önemli detay (yol, plaka) olmasın; manzara kenarlara doğru kesintisiz sürsün. Çıktı: tek PNG, 3:2 (3072x2048 ya da verebildiğin en büyük 3:2), sıkıştırmasız.
 
-## Prompt (English)
+## Prompt (English; BAŞINA yukarıdaki 'THE STORY OF THIS MAP' eklenir)
+> THE STORY OF THIS MAP: The forge and the temple were besieged at the same moment: ice trolls came down from the north, led by a giant Ice Chief. In the Crystal Cliffs the Bone King himself says he has waited a hundred years for the stone-bearer Aldric; a stone made of bone can be seen on the summit. This map is the last stand on the road between crystal rock walls, where the Dragon Forges are lined up against the Ice Chief's advance.
+>
+> (Object list, TR: (a) KRİSTAL UÇURUMLAR (adın kaynağı): yol boyunca buz mavisi kristal kayalıklar ve sivri kristal sütunlar, buz tutmuş kaya yüzleri; kenarlara ağırlık. (b) BUZ TROLLERİNİN İZİ: dev ayak izleri, kırılmış buz bloklar, trol sopaları ve donmuş kar yığınları. (c) EJDER OCAKLARI (savunma): yoldan uzak, kenarda sönmeye yüz tutmuş ocak ateşleri, Thorgar'ın örs/ocak izleri (az). (d) KEMİK TAŞ: tepede, uzakta ve küçük, kemikten bir taş/ilgi çekici bir işaret (yalnız uzak plan); Kemik Kral'ın soluk buz-mavisi büyü ışıltısı AZ. kan, ceset, yaralı, gore YOK (13+); yazı/logo yok. Yol, plaka ve kale kutusunun ÜSTÜNE nesne konmaz; yalnız boşluklar ve kenarlar (yoğunluk kenarlara doğru artar, merkez oyun alanı okunur). Kemik yalnız o uzak taş ve Varhol işaretlerinde.)
+>
 > I attached four images. (1) The current firtina battle scene: keep its atmosphere, sky, background and horizon, decor (fences, fires, smoke, rocks, trees, crystals, whatever is there), lighting and colour EXACTLY. (2) A layout-only guide: the brown band is the EXACT position and width of the road (3 path(s) enter from the left edge, top, bottom and merge before running to the large flat forecourt on the right), the grey ellipses are the EXACT places of 20 plates, the large box on the right is the flat forecourt where the road ends in front of the castle. (3) The same layout numbered over the scene. (4) A style reference crop from another map: how the road blends with the ground, and the stone-ring plate language.
 >
 > REPAINT the current scene to follow this layout, as ONE single, whole painting: the road must be painted INTO the scene, not look like a texture or strip pasted on top. Road edges must blend with the surrounding ground (soil, mud, stone, snow or whatever is there) and with fences/roots (soft irregular edges, no sharp cut lines); the road surface should show wheel ruts, footprints, mud, gravel; its colour and texture detail must match the ground in the same light and the same level of detail (not a flat, blurry, textureless strip). NO tiling, NO mirrored or symmetric texture copies; road arms must not mirror each other and the junction must not look like a plus or star: make it a natural fork/crossing.

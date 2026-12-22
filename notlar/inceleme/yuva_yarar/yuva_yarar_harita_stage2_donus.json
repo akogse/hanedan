@@ -47,8 +47,8 @@
  ],
  "tasinan": {
   "11": [
-   124,
-   624
+   1744,
+   852
   ]
  },
  "kaldirilan": [],
@@ -94,8 +94,8 @@
    860
   ],
   [
-   124,
-   624
+   1744,
+   852
   ]
  ],
  "yeni_sayi": 11,
@@ -106,6 +106,12 @@
   2289,
   774
  ],
+ "mod": "serbest",
+ "tasima_birim": {
+  "11": 84
+ },
+ "dikkat": [],
+ "tasima_ort": 84,
  "onceki": {
   "gereksiz": 1,
   "cakisan": 0

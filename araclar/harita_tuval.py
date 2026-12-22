@@ -58,7 +58,7 @@ def yazi(dr, xy, t, boy=40, renk=(255, 255, 255)):
 def plaka_elips(x, y, k=1.0):
     cx, cy = px(x, y + 24); return (cx - PLAKA[0] * F / 2 * k, cy - PLAKA[1] * F / 2 * k, cx + PLAKA[0] * F / 2 * k, cy + PLAKA[1] * F / 2 * k)
 
-def uret(anahtar, klasor, onek, alan=None, ex=None, spots=None, kale_pay=0, sahne_yol=None):
+def uret(anahtar, klasor, onek, alan=None, ex=None, spots=None, kale_pay=0, sahne_yol=None, isaret=()):
     V = HD.veri(); d = V[anahtar]; os.makedirs(klasor, exist_ok=True)
     if alan: d = dict(d, alan=list(alan))
     if ex is not None: d = dict(d, ex=ex)
@@ -71,7 +71,7 @@ def uret(anahtar, klasor, onek, alan=None, ex=None, spots=None, kale_pay=0, sahn
     im = sahne.copy().convert('RGBA'); ov = Image.new('RGBA', im.size, (0, 0, 0, 0)); dr = ImageDraw.Draw(ov)
     for c in yol: dr.line([tuple(q) for q in c], fill=(0, 255, 255, 190), width=10, joint='curve')
     for i, (x, y) in enumerate(d['spots'], 1):
-        e = plaka_elips(x, y); dr.ellipse(e, outline=(255, 0, 255, 255), width=8); yazi(dr, ((e[0] + e[2]) / 2 - 20, (e[1] + e[3]) / 2 - 24), str(i), 48)
+        e = plaka_elips(x, y); uz = i in isaret; dr.ellipse(e, outline=(255, 140, 0, 255) if uz else (255, 0, 255, 255), width=12 if uz else 8); yazi(dr, ((e[0] + e[2]) / 2 - 20, (e[1] + e[3]) / 2 - 24), str(i), 48, (255, 140, 0) if uz else (255, 255, 255))
     dr.rectangle(kk, outline=(255, 230, 0, 255), width=10); yazi(dr, (kk[0] + 12, kk[1] + 8), 'KALE KUTUSU (oyunda kale cizilir: bu kutu duz yol sonu avlusu)', 34, (255, 230, 0))
     for ad, sn, ren in SIN:
         b = bandlar[ad][1]; dr.rectangle(b, outline=ren + (255,), width=6); yazi(dr, (max(10, b[0]) + 10, max(10, b[1]) + 6 + 44 * [s[0] for s in SIN].index(ad)), ad + ' gorus', 38, ren)

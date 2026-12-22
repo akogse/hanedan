@@ -114,6 +114,14 @@
   2406,
   979
  ],
+ "mod": "serbest",
+ "tasima_birim": {
+  "12": 442
+ },
+ "dikkat": [
+  12
+ ],
+ "tasima_ort": 442,
  "onceki": {
   "gereksiz": 0,
   "cakisan": 0

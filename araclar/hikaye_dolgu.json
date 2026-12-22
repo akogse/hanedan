@@ -22,5 +22,77 @@
   ],
   "yok": "kan, ceset, yaralı, silah dışı gore YOK (13+). Kemik yalnız Varhol işaret direklerinde ve hendekte birkaç eski kemik. Yazı/logo yok. Yol, plaka ve kale kutusunun ÜSTÜNE nesne konmaz; yalnız boşluklar ve kenarlar (yoğunluk kenarlara doğru artar, merkez oyun alanı okunur).",
   "atmosfer": "kış alacakaranlığı, soğuk ışık KORUNUR (gelen prototipin ışığı)."
+ },
+ "8": {
+  "ad_tr": "Yıkık Su Kemeri",
+  "ad_en": "Broken Aqueduct",
+  "durum": "TASLAK (inceleyen onaylar)",
+  "kaynak": "araclar/hikaye32.py bölüm 7 (pre) ve 8 (pre/post); harita adı donus.4",
+  "tr": [
+   "Goblin Şefi intikam için geri döndü ve Yıkık Su Kemeri'nin üstüne bayrağını dikti; geçen sefer onu en çok yakan güce karşı artık kalkanı var.",
+   "Yanında kuzgun gözlü Ulu Kurt ve sürüsü var; kurdun boynundaki rün, kuzgunları, goblinleri ve kurtları aynı ipe bağlıyor.",
+   "Harita, yıkık kemerlerin gölgesinde Aldric'in bu saldırıyı karşıladığı yoldur; uzaktaki tepede bir fırtına toplanıyor."
+  ],
+  "en": [
+   "The Goblin Chief has returned for revenge and planted his banner on the Broken Aqueduct; he now carries a shield against the very power that burned him last time.",
+   "With him come the Great Wolf, whose eyes glow like a raven's, and its pack; the rune on the wolf's neck ties ravens, goblins and wolves to the same thread.",
+   "This map is the road where Aldric meets that attack in the shadow of the broken arches, with a storm gathering on the distant hill."
+  ],
+  "nesneler": [
+   "(a) YIKIK SU KEMERİ (adın kaynağı): çökmüş taş kemer sıraları, devrilmiş kemer taşları, kırık su yolu kanalı; boşluklara ve kenarlara.",
+   "(b) GOBLİN ŞEFİNİN İŞARETLERİ: kazığa çakılı goblin bayrakları (kuzgun tüylü), kemik/kuzgun tüyü süslü totem direkleri, kurt izleri ve sürü yatakları.",
+   "(c) RÜN İPİ: kazıklara ve taşlara oyulmuş soluk rünler, ince, az; kuzgun tüyleri yerde.",
+   "(d) FIRTINA: uzak tepede toplanan fırtına bulutu/şimşek ışığı (atmosfer korunur)."
+  ],
+  "yok": "kan, ceset, yaralı, gore YOK (13+); yazı/logo yok. Yol, plaka ve kale kutusunun ÜSTÜNE nesne konmaz; yalnız boşluklar ve kenarlar (yoğunluk kenarlara doğru artar, merkez oyun alanı okunur).",
+  "atmosfer": "gelen/şimdiki sahnenin ışığı ve atmosferi KORUNUR."
+ },
+ "20": {
+  "ad_tr": "Devlerin Vadisi",
+  "ad_en": "Valley of the Giants",
+  "durum": "TASLAK (inceleyen onaylar)",
+  "kaynak": "araclar/hikaye32.py bölüm 19 (post), 20 (pre/post); harita adı donus.10",
+  "tr": [
+   "Garrik, yaşayanların eski lordu, Kızıl Pençe pelerinli bir komutan olarak arkasında yorulmayan ölülerle Devlerin Vadisi'nde Aldric'in karşısına çıktı.",
+   "Kapıyı Varhol'a o açtı; Iskar iki yere birden ölü yollayıp hocasını ikiye bölmeye çalışıyor.",
+   "Harita, dev taş kalıntıların arasından geçen yoldur: Aldric burada bölünmeyeceğini, tuttuğu yeri sonuna kadar tutacağını söylüyor."
+  ],
+  "en": [
+   "Garrik, once lord of the living, now a commander in a Red Claw cloak, stands against Aldric in the Valley of the Giants with tireless dead behind him.",
+   "He opened the gate to Varhol; Iskar sends the dead to two places at once to split his old teacher in two.",
+   "This map is the road through the giant stone ruins, where Aldric swears not to be split and to hold what he holds to the end."
+  ],
+  "nesneler": [
+   "(a) DEVLERİN İZİ (adın kaynağı): vadide dev boyutunda eski taş kalıntılar, devrik dev heykel parçaları, dev ayak izi çukurları (ölçek duygusu için); boşluklara ve kenarlara.",
+   "(b) GARRİK'İN ORDUSU İŞARETLERİ: Kızıl Pençe sancakları (bu bölümde KIZIL DOĞRU: Garrik'in Kızıl Pençesi) ve yanında Varhol'un kara kalkanları, ölü askerlerin bıraktığı paslı silah yığınları.",
+   "(c) İKİYE BÖLÜNME: yolun iki yanında karşılıklı duran iki kuşatma kampı izi (söndürülmüş ateş çemberleri, çadır direkleri).",
+   "(d) ALDRIC'İN TUTTUĞU YER: krallık sancağı (mavi, altın aslan), barikat, kırık mızraklar."
+  ],
+  "yok": "kan, ceset, yaralı, gore YOK (13+); yazı/logo yok. Yol, plaka ve kale kutusunun ÜSTÜNE nesne konmaz; yalnız boşluklar ve kenarlar (yoğunluk kenarlara doğru artar, merkez oyun alanı okunur). Ölüler yalnız uzaktaki silüet/iskelet kalıntıları, ayrıntılı ceset YOK.",
+  "atmosfer": "şimdiki sahnenin ışığı ve atmosferi KORUNUR."
+ },
+ "28": {
+  "ad_tr": "Kristal Uçurumlar",
+  "ad_en": "Crystal Cliffs",
+  "durum": "TASLAK (inceleyen onaylar)",
+  "kaynak": "araclar/hikaye32.py bölüm 27 (pre/post), 28 (pre/post); harita adı donus.14",
+  "tr": [
+   "Ocak ve mabet aynı anda kuşatıldı: buz trolleri kuzeyden indi ve başlarında dev bir Buz Reisi var.",
+   "Kristal Uçurumlar'da Kemik Kral'ın kendisi, taşı taşıyan Aldric'i yüz yıldır beklediğini söylüyor; kemikten bir taş tepede görünüyor.",
+   "Harita, buz reisinin yoluna Ejder Ocaklarını dizdiğimiz, kristal kayalıkların arasından geçen son direniş yoludur."
+  ],
+  "en": [
+   "The forge and the temple were besieged at the same moment: ice trolls came down from the north, led by a giant Ice Chief.",
+   "In the Crystal Cliffs the Bone King himself says he has waited a hundred years for the stone-bearer Aldric; a stone made of bone can be seen on the summit.",
+   "This map is the last stand on the road between crystal rock walls, where the Dragon Forges are lined up against the Ice Chief's advance."
+  ],
+  "nesneler": [
+   "(a) KRİSTAL UÇURUMLAR (adın kaynağı): yol boyunca buz mavisi kristal kayalıklar ve sivri kristal sütunlar, buz tutmuş kaya yüzleri; kenarlara ağırlık.",
+   "(b) BUZ TROLLERİNİN İZİ: dev ayak izleri, kırılmış buz bloklar, trol sopaları ve donmuş kar yığınları.",
+   "(c) EJDER OCAKLARI (savunma): yoldan uzak, kenarda sönmeye yüz tutmuş ocak ateşleri, Thorgar'ın örs/ocak izleri (az).",
+   "(d) KEMİK TAŞ: tepede, uzakta ve küçük, kemikten bir taş/ilgi çekici bir işaret (yalnız uzak plan); Kemik Kral'ın soluk buz-mavisi büyü ışıltısı AZ."
+  ],
+  "yok": "kan, ceset, yaralı, gore YOK (13+); yazı/logo yok. Yol, plaka ve kale kutusunun ÜSTÜNE nesne konmaz; yalnız boşluklar ve kenarlar (yoğunluk kenarlara doğru artar, merkez oyun alanı okunur). Kemik yalnız o uzak taş ve Varhol işaretlerinde.",
+  "atmosfer": "şimdiki sahnenin ışığı ve atmosferi KORUNUR."
  }
 }

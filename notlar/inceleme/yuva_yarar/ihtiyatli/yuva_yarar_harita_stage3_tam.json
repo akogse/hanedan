@@ -53,13 +53,11 @@
    800
   ]
  ],
- "tasinan": {
-  "13": [
-   904,
-   672
-  ]
- },
- "kaldirilan": [],
+ "kaldirilan": [
+  13
+ ],
+ "kaydirilan": {},
+ "cakisma_kalan": [],
  "yeni_spots": [
   [
    162,
@@ -108,20 +106,13 @@
   [
    1662,
    476
-  ],
-  [
-   904,
-   672
   ]
  ],
- "yeni_sayi": 13,
  "eski_sayi": 13,
- "kale_kutusu_dunya": [
-  1713,
-  85,
-  2403,
-  775
- ],
+ "yeni_sayi": 12,
+ "mod": "ihtiyatli",
+ "tasima_ort": 0.0,
+ "dikkat": [],
  "onceki": {
   "gereksiz": 1,
   "cakisan": 0
