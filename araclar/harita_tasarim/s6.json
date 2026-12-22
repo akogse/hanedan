@@ -811,7 +811,8 @@
    330,
    1785,
    555
-  ]
+  ],
+  "yol_tr": "Yol sol kenarın üst kısmından girer, sazlıkta büyük bir S çizerek doğuya gider ve sazlık adalarının altından yükselip sağdaki kalenin taş köprüsüne varır."
  },
  "donus": {
   "odak": [
@@ -903,6 +904,7 @@
     "katil": 88
    }
   },
-  "yol_en": "TWO road arms: the MAIN boardwalk enters at the LEFT edge near the upper third, runs east, winds in a big S and rises to the castle's stone bridge; the SECOND arm (the old pier, now planked) enters at the BOTTOM-LEFT edge, climbs diagonally past the lantern post and merges softly into the boardwalk below the first reed island; no other junctions, no crossings"
+  "yol_en": "TWO road arms: the MAIN boardwalk enters at the LEFT edge near the upper third, runs east, winds in a big S and rises to the castle's stone bridge; the SECOND arm (the old pier, now planked) enters at the BOTTOM-LEFT edge, climbs diagonally past the lantern post and merges softly into the boardwalk below the first reed island; no other junctions, no crossings",
+  "yol_tr": "İki yol kolu girer: ana iskele yolu sol kenarın üst kısmından, ikinci kol alt kenarın sol kısmından (eski iskele). Ana yol büyük bir S ile doğuya gidip sağdaki kalenin taş köprüsüne varır; ikinci kol çapraz çıkıp S'nin alt ayağında ana yola katılır."
  }
 }

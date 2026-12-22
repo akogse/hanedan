@@ -354,8 +354,8 @@
    "engel": "kacin"
   }
  ],
- "arazi_en": "a high mountain slope in a pass between steep rock walls. Rock cliffs and scree fill the top edge and the bottom edge. The road enters at the UPPER LEFT corner high on the slope, runs east along the crest terrace, makes a hairpin and runs back west across the middle of the slope, makes a second hairpin and runs east along the foot of the slope to the castle courtyard on the right: a switchback road descending in two long hairpins, ONE continuous road, no junctions, no crossings. On the upper right, on the cliff wall above the first hairpin, stands the tall crag where the ravens nest, with a waterfall coming down its face; the open scree and boulder terraces between the legs of the road (a few dwarf pines) are calm ground where the tower plates go. Right third: the pass keep's low stone outer wall and gate works at the foot of a rise; the castle's courtyard is at its foot and the road arrives at it from the lower left along the foot of the slope.",
- "yol_en": "ONE road arm enters from outside the picture at the UPPER-LEFT corner high on the slope, runs east along the crest terrace, makes a wide hairpin turn and runs back west across the middle of the slope, makes a second wide hairpin turn and runs east along the foot of the slope, rising gently to the courtyard on the right; two switchback hairpins, no junctions, no forks, no crossings",
+ "arazi_en": "a high mountain slope in a pass between steep rock walls. Rock cliffs and scree fill the top edge and the bottom edge. The road enters at the LEFT edge (upper part) high on the slope, runs east along the crest terrace, makes a hairpin and runs back west across the middle of the slope, makes a second hairpin and runs east along the foot of the slope to the castle courtyard on the right: a switchback road descending in two long hairpins, ONE continuous road, no junctions, no crossings. On the upper right, on the cliff wall above the first hairpin, stands the tall crag where the ravens nest, with a waterfall coming down its face; the open scree and boulder terraces between the legs of the road (a few dwarf pines) are calm ground where the tower plates go. Right third: the pass keep's low stone outer wall and gate works at the foot of a rise; the castle's courtyard is at its foot and the road arrives at it from the lower left along the foot of the slope.",
+ "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (upper part) high on the slope, runs east along the crest terrace, makes a wide hairpin turn and runs back west across the middle of the slope, makes a second wide hairpin turn and runs east along the foot of the slope, rising gently to the courtyard on the right; two switchback hairpins, no junctions, no forks, no crossings",
  "tam": {
   "odak": [
    1480,
@@ -386,7 +386,7 @@
    "yol dönemecinde kurulmakta olan kuşatma balistası",
    "geçit kalesinin alçak taş dış suru, demir kapı, sancaklar"
   ],
-  "ozet_tr": "Kuzgun Geçidi: açık gün, çıplak kaya. Odak: kuzgun kayalığı (yuvalar, kuzgunlar, ışık huzmesi). İkincil: düzenli kalkanlı haydut hattı, kurulan balista, geçit kalesinin dış suru. Yol sol üst köşeden girer, yamaçta iki uzun keskin dönüşlü serpantinle iner, yamaç eteğinden sağ ortadaki kaleye sol alttan varır. Kale = geçidin taş kulesi ve demir kapısı (G10; ilk ziyarette çıplak taş, kapı açık).",
+  "ozet_tr": "Kuzgun Geçidi: açık gün, çıplak kaya. Odak: kuzgun kayalığı (yuvalar, kuzgunlar, ışık huzmesi). İkincil: düzenli kalkanlı haydut hattı, kurulan balista, geçit kalesinin dış suru. Yol sol kenarın üst kısmından girer, yamaçta iki uzun keskin dönüşlü serpantinle iner, yamaç eteğinden sağ ortadaki kaleye sol alttan varır. Kale = geçidin taş kulesi ve demir kapısı (G10; ilk ziyarette çıplak taş, kapı açık).",
   "tek_cumle_tr": "Akınların düzenli geldiği fark ediliyor: kuzgunlar geçidi gözlüyor, kalkanlı haydut hattı balistayı kuruyor.",
   "isik_en": "One hard clear daylight from the UPPER LEFT, short sharp shadows falling to the lower right (the same as the castle and tower sprites).",
   "video_en": [
@@ -434,7 +434,7 @@
    "kar altında terk edilmiş haydut kalkanları, kırık balista okları, sönmüş ateş",
    "yüksek kar yamacında düzenli ilerleyen ikinci kuşatma hattı (yeni yol kolu), çiğnenmiş iz"
   ],
-  "ozet_tr": "Donmuş Geçit: aynı geçit, mevsimler sonra, kış. Odak: donmuş şelale ve buz kaplı kaya (ışık huzmesi). İkincil: karlı kuzgun yuvaları, kar altında kuşatma izleri (kalkanlar, kırık oklar), uzakta soluk rünler. Yol ve arazi ilk ziyaretle AYNI. Kale = geçidin taş kulesi (G10; kar ve buz altında, kapı kapalı). YENİ YOL KOLU (G8e): ikinci kol sol üst köşeden girip geçidin batı yamacından iner ve yamaç eteğinde ana yola katılır; ilk ziyaretin yolu aynı kalır.",
+  "ozet_tr": "Donmuş Geçit: aynı geçit, mevsimler sonra, kış. Odak: donmuş şelale ve buz kaplı kaya (ışık huzmesi). İkincil: karlı kuzgun yuvaları, kar altında kuşatma izleri (kalkanlar, kırık oklar), uzakta soluk rünler. Yol ve arazi ilk ziyaretle AYNI. Kale = geçidin taş kulesi (G10; kar ve buz altında, kapı kapalı). YENİ YOL KOLU (G8e): ikinci kol sol kenarın üst kısmından girip geçidin batı yamacından iner ve yamaç eteğinde ana yola katılır; ilk ziyaretin yolu aynı kalır.",
   "tek_cumle_tr": "Aynı geçit kışa girmiş: şelale donmuş, kuşatma bu kez karlı sırttan da iniyor.",
   "isik_en": "Cold blue-white winter light from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle and tower sprites).",
   "video_en": [
@@ -498,18 +498,19 @@
     "katil": 37
    }
   },
-  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT: the MAIN arm enters at the upper-left corner high on the slope, runs east along the crest terrace, makes a wide hairpin turn, runs back west across the middle of the slope, makes a second wide hairpin and runs east along the foot of the slope to the courtyard on the right; the SECOND arm (the new west-flank trail) enters at the upper-left corner a little lower, runs down the far west flank of the pass along the left edge, curves east along the very foot of the slope and merges softly into the main road at the start of the last leg; no other junctions, no forks, no crossings",
+  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT: the MAIN arm enters at the left edge (upper part) high on the slope, runs east along the crest terrace, makes a wide hairpin turn, runs back west across the middle of the slope, makes a second wide hairpin and runs east along the foot of the slope to the courtyard on the right; the SECOND arm (the new west-flank trail) enters at the left edge (upper part) a little lower, runs down the far west flank of the pass along the left edge, curves east along the very foot of the slope and merges softly into the main road at the start of the last leg; no other junctions, no forks, no crossings",
   "yasak_daire": [
    [
     640,
     881,
     252
    ]
-  ]
+  ],
+  "yol_tr": "İki yol kolu sol kenarın üst kısmından girer: ana kol yamaçta iki serpantinle inip yamaç eteğinden sağ ortadaki kaleye sol alttan varır; ikinci kol biraz daha aşağıdan girer, batı yamacından inip son bacağın başında ana yola katılır."
  },
  "yuva_deneme": 1200,
  "kuyruk": [],
  "sablon": "D",
  "kale_konum": "sag orta",
- "giris": "tam: sol-ust kose; donus: sol-ust kose + sol-alt kose (ikinci kol)"
+ "giris": "tam: sol kenar ust kisim; donus: sol kenar ust kisim + sol kenar alt kisim (ikinci kol)"
 }

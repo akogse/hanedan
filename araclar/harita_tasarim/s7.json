@@ -1063,7 +1063,8 @@
    345,
    1770,
    735
-  ]
+  ],
+  "yol_tr": "Yol sol kenarın alt kısmından girer, açıklığın altında doğuya gider, sağ yandan yukarı dönüp üstten batıya kıvrılır ve sola inerek sol üstteki kale avlusunun taş köprüsüne varır."
  },
  "donus": {
   "odak": [
@@ -1147,6 +1148,7 @@
     "katil": 145
    }
   },
-  "yol_en": "TWO road arms: the MAIN arm enters at the LEFT edge near the bottom, loops clockwise around the camp and curls up to the castle's stone bridge at the upper left; the SECOND arm (a new rutted track) enters at the TOP edge of the picture, runs south and merges softly into the main road where it arcs over the top of the camp; no other junctions, no crossings"
+  "yol_en": "TWO road arms: the MAIN arm enters at the LEFT edge near the bottom, loops clockwise around the camp and curls up to the castle's stone bridge at the upper left; the SECOND arm (a new rutted track) enters at the TOP edge of the picture, runs south and merges softly into the main road where it arcs over the top of the camp; no other junctions, no crossings",
+  "yol_tr": "İki yol kolu girer: ana kol sol kenarın alt kısmından, ikinci kol üst kenardan. Ana kol kampın çevresinde saat yönünde dönüp sol üstteki kalenin taş köprüsüne varır; ikinci kol aşağı inip döngünün üst yayında ana yola katılır."
  }
 }

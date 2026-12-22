@@ -390,8 +390,8 @@
    "engel": "yok"
   }
  ],
- "arazi_en": "a low open farm country cut into rectangular fields by hedges and dirt lanes. A dark pine and oak tree line fills the top edge and the bottom edge. A farm lane enters at the LOWER LEFT corner, runs east along the bottom field edge, turns north at a field corner, runs east along a hedge, turns north again, runs east along the top hedge and turns south down the last field boundary, then curves east and rises to the castle courtyard on the upper right: right-angled field-edge turns, all rounded, ONE continuous road, no junctions, no crossings. In the upper left, on a low grassy rise, stands the mill with its waterwheel; the open stubble fields, hay ricks and boulders inside the lane's turns are calm ground where the tower plates go. Upper right third: the village granary-keep's low stone outer wall and fence on a rise; the castle's courtyard is at its foot and the road arrives at it from the lower left.",
- "yol_en": "ONE lane enters from outside the picture at the LOWER-LEFT corner, runs east along the bottom field edge, turns north at a field corner, runs east along a hedge, turns north again, runs east along the top hedge, turns south down the last field boundary, then curves east and rises to the courtyard on the upper right; every turn is a rounded right angle; no junctions, no forks, no crossings",
+ "arazi_en": "a low open farm country cut into rectangular fields by hedges and dirt lanes. A dark pine and oak tree line fills the top edge and the bottom edge. A farm lane enters at the LEFT edge (lower part), runs east along the bottom field edge, turns north at a field corner, runs east along a hedge, turns north again, runs east along the top hedge and turns south down the last field boundary, then curves east and rises to the castle courtyard on the upper right: right-angled field-edge turns, all rounded, ONE continuous road, no junctions, no crossings. In the upper left, on a low grassy rise, stands the mill with its waterwheel; the open stubble fields, hay ricks and boulders inside the lane's turns are calm ground where the tower plates go. Upper right third: the village granary-keep's low stone outer wall and fence on a rise; the castle's courtyard is at its foot and the road arrives at it from the lower left.",
+ "yol_en": "ONE lane enters from outside the picture at the LEFT edge (lower part), runs east along the bottom field edge, turns north at a field corner, runs east along a hedge, turns north again, runs east along the top hedge, turns south down the last field boundary, then curves east and rises to the courtyard on the upper right; every turn is a rounded right angle; no junctions, no forks, no crossings",
  "tam": {
   "odak": [
    430,
@@ -422,7 +422,7 @@
    "ambar-kalenin alçak taş dış suru ve çiti, açık kapıda fener, sancaklar",
    "orman kenarında goblin sürücünün meşaleleri ve ateş gözleri"
   ],
-  "ozet_tr": "Yanık Değirmen'e kurt baskını: gece, değirmen alev alev (odak); yolda kurt izleri ve kaçan köylüler; ormanda goblin sürücünün meşaleleri. Yol sol alt köşeden girer, tarla sınırlarında yuvarlak dik dönüşlerle basamak basamak yükselir, üst çitten sonra son tarla kenarından inip sağ üstteki ambar-kalenin avlusuna sol alttan varır. Kale = köylülerin taş ambar-kalesi (G10; ilk ziyarette kapı açık, fenerli).",
+  "ozet_tr": "Yanık Değirmen'e kurt baskını: gece, değirmen alev alev (odak); yolda kurt izleri ve kaçan köylüler; ormanda goblin sürücünün meşaleleri. Yol sol kenarın alt kısmından girer, tarla sınırlarında yuvarlak dik dönüşlerle basamak basamak yükselir, üst çitten sonra son tarla kenarından inip sağ üstteki ambar-kalenin avlusuna sol alttan varır. Kale = köylülerin taş ambar-kalesi (G10; ilk ziyarette kapı açık, fenerli).",
   "tek_cumle_tr": "Gece değirmen yanıyor, kurtlar köyde; köylüler ambar-kaleye koşuyor.",
   "isik_en": "Warm orange firelight from the burning mill in the upper left, deep cool night shadows elsewhere; shadows fall away from the fire (to the lower right, the same as the castle and tower sprites).",
   "video_en": [
@@ -487,7 +487,7 @@
    "kapıda fener titrer",
    "ıslak sancaklar dalgalanır"
   ],
-  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT: the MAIN lane enters at the lower-left corner, runs east along the bottom field edge, turns north at a field corner, runs east along a hedge, turns north again, runs east along the top hedge, turns south down the last field boundary and curves east and up to the courtyard on the upper right; the SECOND arm (the new flooded field lane) enters at the left edge lower in the middle, slopes gently down the left field and merges softly into the main lane on the bottom field edge; every turn is a rounded right angle; no other junctions, no forks, no crossings",
+  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT: the MAIN lane enters at the left edge (lower part), runs east along the bottom field edge, turns north at a field corner, runs east along a hedge, turns north again, runs east along the top hedge, turns south down the last field boundary and curves east and up to the courtyard on the upper right; the SECOND arm (the new flooded field lane) enters at the left edge lower in the middle, slopes gently down the left field and merges softly into the main lane on the bottom field edge; every turn is a rounded right angle; no other junctions, no forks, no crossings",
   "yasak_daire": [
    [
     640,
@@ -517,12 +517,13 @@
     ],
     "katil": 6
    }
-  }
+  },
+  "yol_tr": "İki yol kolu sol kenardan girer: ana kol sol kenarın alt kısmından, ikinci kol sol kenarın ortasından. Ana kol tarla sınırlarında dik yuvarlak dönüşlerle yükselir, son tarla kenarından inip sağ üstteki ambar-kalenin avlusuna sol alttan varır; ikinci kol alt tarla kenarında ana yola katılır."
  },
  "kopru": null,
  "yuva_deneme": 1500,
  "kuyruk": [],
  "sablon": "H",
  "kale_konum": "sag ust",
- "giris": "tam: sol-alt kose; donus: sol-alt kose + sol (ikinci kol)"
+ "giris": "tam: sol kenar alt kisim; donus: sol kenar alt kisim + sol (ikinci kol)"
 }

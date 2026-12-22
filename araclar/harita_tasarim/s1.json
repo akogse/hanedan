@@ -303,7 +303,7 @@
    "kuzgun tüylü goblin işaret sırıkları, yerde tüyler",
    "üst ormandan çıkıp yeni patikadan kemerin tepesine inen ikinci meşale hattı (yeni yol kolu)"
   ],
-  "ozet_tr": "Gözcü Tepesi Harabesi: aynı vadi, günler sonra, gece. Odak: yarı yıkık kararmış gözcü kulesi + çökmüş sur. İkincil: yanık çit, kuzgun tüylü işaret sırıkları, üst ormandan inen ikinci meşale hattı. YENİ YOL KOLU (G8e): ikinci kol üst ormandan (sol üst) girer, gözcü tepesinin üstünden geçip kemerin tepesinde ana yola katılır; ilk ziyaretin yolu aynı kalır. Arazi ilk ziyaretle AYNI. Kale = yerin kalesi (G10; onarım izli).",
+  "ozet_tr": "Gözcü Tepesi Harabesi: aynı vadi, günler sonra, gece. Odak: yarı yıkık kararmış gözcü kulesi + çökmüş sur. İkincil: yanık çit, kuzgun tüylü işaret sırıkları, üst ormandan inen ikinci meşale hattı. YENİ YOL KOLU (G8e): ikinci kol sol kenarın üst yarısından, üst ormandan girer, gözcü tepesinin üstünden geçip kemerin tepesinde ana yola katılır; ilk ziyaretin yolu aynı kalır. Arazi ilk ziyaretle AYNI. Kale = yerin kalesi (G10; onarım izli).",
   "tek_cumle_tr": "Aynı vadide günler sonra gece: gözcü kulesi yanıp çökmüş; bu kez ikinci akın ormanın içinden de iniyor.",
   "isik_en": "One soft cold moonlight from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle and tower sprites); warm firelight only at embers and torches.",
   "odak": [
@@ -373,6 +373,7 @@
     160,
     260
    ]
-  ]
+  ],
+  "yol_tr": "İki yol kolu sol kenardan girer: ana kol sol kenarın alt kısmından, ikinci kol sol kenarın üst yarısından (üst ormandan). Ana kol alt orman kenarında doğuya gider, vadinin ortasında tepeye tırmanıp kemerin tepesinde ikinci kolla birleşir; tek yol karşı yamaçtan inip alt çayırdan sağdaki kalenin avlusuna varır."
  }
 }

@@ -388,14 +388,14 @@
   "ikincil_en": [
    "GARRIK'S WAR SIGNS: red-claw banners on poles beside the black rusty shields and piles of rusty weapons of the dead, trampled snow (no gore).",
    "TWO ENCAMPMENT TRACES facing each other across the road: cold fire circles and tent poles under snow (the split attack).",
-   "THE SECOND TRAIL crossing the frozen valley floor from the lower left: a trodden track with dropped torches and faint torch glows far away (the new road arm); Aldric's blue-and-gold banner on a barricade of broken spears (no figures)."
+   "THE SECOND TRAIL crossing the frozen valley floor from the upper left along the high ground: a trodden track with dropped torches and faint torch glows far away (the new road arm); Aldric's blue-and-gold banner on a barricade of broken spears (no figures)."
   ],
   "ikincil_tr": [
    "Garrik'in kızıl pençe sancakları, Varhol kara kalkanları ve paslı silah yığınları, çiğnenmiş kar",
    "yolun iki yanında karşılıklı iki kamp izi: sönmüş ateş çemberleri, çadır direkleri (bölünmüş saldırı)",
-   "alt soldan donmuş vadi tabanını geçen ikinci hat (yeni yol kolu), çiğnenmiş iz; kale önünde kırık mızraklı barikatta mavi-altın sancak"
+   "sol üstten yüksek zemini geçen ikinci hat (yeni yol kolu), çiğnenmiş iz; kale önünde kırık mızraklı barikatta mavi-altın sancak"
   ],
-  "ozet_tr": "Devlerin Vadisi: aynı kalıntı vadisi, kış, kar. Odak: karlı dev heykel başı, alnında Garrik'in kızıl pençe sancağı. İkincil: Garrik'in savaş işaretleri, karşılıklı iki kamp izi (bölünme), donmuş vadi tabanından gelen ikinci hat. YENİ KOL (G8e): ikinci kol sol alttan girer, alt dönemecin dibinde ana yola katılır. Arazi ilk ziyaretle AYNI. Kale = kış sprite'ı.",
+  "ozet_tr": "Devlerin Vadisi: aynı kalıntı vadisi, kış, kar. Odak: karlı dev heykel başı, alnında Garrik'in kızıl pençe sancağı. İkincil: Garrik'in savaş işaretleri, karşılıklı iki kamp izi (bölünme), donmuş vadi tabanından gelen ikinci hat. YENİ KOL (G8e): ikinci kol sol kenarın üst kısmından girer, sol kenar boyunca inip yüksek zeminde doğuya gider ve üst ortadaki sırttan hemen önce ana yola katılır. Arazi ilk ziyaretle AYNI. Kale = kış sprite'ı.",
   "tek_cumle_tr": "Garrik ölüleriyle iki yönden saldırıyor: karlı dev başının altında, bu kez donmuş vadi tabanından da bir hat geliyor.",
   "isik_en": "One cold blue-white light from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); snow drifting.",
   "video_en": [
@@ -514,12 +514,13 @@
     252
    ]
   ],
-  "yol_en": "TWO road arms: the main S road enters at the LEFT edge (middle height) as before; a second arm enters at the UPPER-LEFT corner, runs down along the left edge, then east along the high ground and joins the main road just before the ridge in the upper middle in a soft Y; both continue as one road down to the castle; no crossings",
-  "kirmizi_sancak_izin": true
+  "yol_en": "TWO road arms: the main S road enters at the LEFT edge (middle height) as before; a second arm enters at the LEFT edge (upper part), runs down along the left edge, then east along the high ground and joins the main road just before the ridge in the upper middle in a soft Y; both continue as one road down to the castle; no crossings",
+  "kirmizi_sancak_izin": true,
+  "yol_tr": "İki yol kolu sol kenardan girer: ana kol ortadan, ikinci kol üst kısımdan. Ana kol vadi tabanında geniş bir S ile iner-çıkar ve sağ üstteki kale avlusuna varır; ikinci kol sol kenar boyunca inip yüksek zeminde doğuya gider, üst ortadaki sırttan hemen önce ana yola katılır."
  },
  "sablon": "K",
  "kale_konum": "sag ust",
- "giris": "tam: sol; donus: sol + sol-ust kose (yan kol)",
+ "giris": "tam: sol; donus: sol + sol kenar ust kisim (yan kol)",
  "plaka_marj": 116,
  "plaka_marj_x": 116,
  "bant_zorunlu": true,

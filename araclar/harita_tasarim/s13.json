@@ -351,8 +351,8 @@
    "engel": "kacin"
   }
  ],
- "arazi_en": "a mountain valley where the dwarf-smith Thorgar has set up his forge: dark pine forest and rock fill the top edge and the bottom edge, a thin waterfall and stream in the far upper-left corner; in the upper middle, above the road, stands the forge square (a stone-walled yard with a roaring furnace, an anvil, stacked round shields and a ram-headed battering ram on a cart), and in the left a few timber smith huts; the road enters at the UPPER-LEFT corner high in the valley, runs east along a terrace, turns south down a field boundary, runs east along the middle terrace, turns south again and runs east along the lower meadow, then turns north and climbs to the castle courtyard on the upper right: right-angled terrace and field-edge turns, all rounded, ONE continuous road, no junctions, no crossings; the open meadow inside the turns and beside the road is calm ground where the tower plates go. Upper right: the castle's rise and courtyard; the road arrives at it from the lower left.",
- "yol_en": "ONE road arm enters from outside the picture at the UPPER-LEFT corner, runs east along a high terrace, turns south down a field boundary, runs east along the middle terrace, turns south again, runs east along the bottom meadow, turns north and climbs to the courtyard on the upper right; every turn is a rounded right angle; no junctions, no forks, no crossings",
+ "arazi_en": "a mountain valley where the dwarf-smith Thorgar has set up his forge: dark pine forest and rock fill the top edge and the bottom edge, a thin waterfall and stream in the far left edge (upper part); in the upper middle, above the road, stands the forge square (a stone-walled yard with a roaring furnace, an anvil, stacked round shields and a ram-headed battering ram on a cart), and in the left a few timber smith huts; the road enters at the LEFT edge (upper part) high in the valley, runs east along a terrace, turns south down a field boundary, runs east along the middle terrace, turns south again and runs east along the lower meadow, then turns north and climbs to the castle courtyard on the upper right: right-angled terrace and field-edge turns, all rounded, ONE continuous road, no junctions, no crossings; the open meadow inside the turns and beside the road is calm ground where the tower plates go. Upper right: the castle's rise and courtyard; the road arrives at it from the lower left.",
+ "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (upper part), runs east along a high terrace, turns south down a field boundary, runs east along the middle terrace, turns south again, runs east along the bottom meadow, turns north and climbs to the courtyard on the upper right; every turn is a rounded right angle; no junctions, no forks, no crossings",
  "tam": {
   "odak": [
    1000,
@@ -376,14 +376,14 @@
   "ikincil_en": [
    "THE SMITH HUTS in the left: two small timber huts with glowing windows, a quench barrel and tools, smoke from a chimney.",
    "PALE MIST AND FAINT VIOLET LIGHTS far at the dark edge of the valley (light and mist only, no figures, no robes).",
-   "THE MOUNTAIN WATERFALL AND STREAM in the far upper-left corner feeding the forge, with a stone-lined millrace."
+   "THE MOUNTAIN WATERFALL AND STREAM in the far left edge (upper part) feeding the forge, with a stone-lined millrace."
   ],
   "ikincil_tr": [
    "solda ışıklı pencereli iki küçük ahşap demirci kulübesi, su varili, aletler, bacadan duman",
    "vadinin karanlık ucunda yol kenarında soluk hayaletler ve ölü büyücü cüppeleri (silik)",
    "sol üst köşede ocağı besleyen dağ şelalesi ve taş kanallı dere"
   ],
-  "ozet_tr": "Koç ve Kalkan: akşam, vadide Thorgar'ın ocağı. Odak: açık hava ocak meydanı (gürleyen ocak, örs, kalkan istifi, koçbaşı arabası; üst orta). İkincil: ışıklı demirci kulübeleri, yol kenarında hayalet ve büyücü cüppeleri, şelale. Yol sol üst köşeden girer, vadinin teraslarında yuvarlak dik dönüşlerle basamak basamak iner, alt çayırdan sağ alttaki kaleye sol alttan varır. Kale = vadi ocağının karakol kalesi (G10).",
+  "ozet_tr": "Koç ve Kalkan: akşam, vadide Thorgar'ın ocağı. Odak: açık hava ocak meydanı (gürleyen ocak, örs, kalkan istifi, koçbaşı arabası; üst orta). İkincil: ışıklı demirci kulübeleri, yol kenarında hayalet ve büyücü cüppeleri, şelale. Yol sol kenarın üst kısmından girer, vadinin teraslarında yuvarlak dik dönüşlerle basamak basamak iner, alt çayırdan sağ alttaki kaleye sol alttan varır. Kale = vadi ocağının karakol kalesi (G10).",
   "tek_cumle_tr": "Thorgar ocağı vadiye kurdu: kalkanlar dövülüyor, koçbaşı hazır, hayaletler vadinin ucunda toplanıyor.",
   "isik_en": "Warm orange forge light mixed with a low cool dusk light from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite).",
   "video_en": [
@@ -399,7 +399,8 @@
    "şelale parıldar, buğu",
    "karanlık uçta hayaletler süzülür",
    "ocakta flamalar dalgalanır"
-  ]
+  ],
+  "yol_tr": "Yol sol kenarın üst kısmından girer, vadi teraslarında yuvarlak dik dönüşlerle basamak basamak iner, alt çayırdan kuzeye çıkıp sağdaki kaleye sol alttan varır."
  },
  "donus": {
   "odak": [
@@ -431,7 +432,7 @@
    "solda kırağılı demirci evleri, tüten bacalar, buz tutmuş su teknesi",
    "uzakta kuzey sırtta kenarda soluk taçlı bir siluet, hafif mor parıltı (izleyen Kemik Kral)"
   ],
-  "ozet_tr": "Demirciler Kasabası: aynı vadi, yıllar sonra ocak kasabaya dönmüş, kırağılı gece. Odak: ocak meydanı ve çevresindeki ışıklı evler (üst orta). İkincil: vadi tabanından gelen ikinci buz trolü hattı (yeni yol kolu), kırağılı evler, uzakta izleyen Kemik Kral siluetü. YENİ KOL (G8e): ikinci kol sol alt köşeden girer, alt çayırda ana yola katılır. Arazi ilk ziyaretle AYNI. Kale = gece sprite'ı.",
+  "ozet_tr": "Demirciler Kasabası: aynı vadi, yıllar sonra ocak kasabaya dönmüş, kırağılı gece. Odak: ocak meydanı ve çevresindeki ışıklı evler (üst orta). İkincil: vadi tabanından gelen ikinci buz trolü hattı (yeni yol kolu), kırağılı evler, uzakta izleyen Kemik Kral siluetü. YENİ KOL (G8e): ikinci kol sol kenarın alt kısmından girer, alt çayırda ana yola katılır. Arazi ilk ziyaretle AYNI. Kale = gece sprite'ı.",
   "tek_cumle_tr": "Ocak kasabaya dönüşmüş: buz trolleri kuzey geçitten ikinci bir hatla iniyor, Kemik Kral uzaktan izliyor.",
   "isik_en": "Warm orange forge and window light against one cold blue moonlight from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite).",
   "video_en": [
@@ -482,10 +483,11 @@
     252
    ]
   ],
-  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT: the MAIN arm enters at the upper-left corner, runs east along a high terrace, turns south down a field boundary, runs east along the middle terrace, turns south again, runs east along the bottom meadow, turns north and climbs to the courtyard on the upper right; the SECOND arm (the new snowy track) enters at the lower-left corner, runs east along the very bottom of the valley and merges softly into the main road on the lower meadow; every turn is a rounded right angle; no other junctions, no forks, no crossings"
+  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT: the MAIN arm enters at the left edge (upper part), runs east along a high terrace, turns south down a field boundary, runs east along the middle terrace, turns south again, runs east along the bottom meadow, turns north and climbs to the courtyard on the upper right; the SECOND arm (the new snowy track) enters at the left edge (lower part), runs east along the very bottom of the valley and merges softly into the main road on the lower meadow; every turn is a rounded right angle; no other junctions, no forks, no crossings",
+  "yol_tr": "İki yol kolu sol kenardan girer: ana kol üst kısımdan, ikinci kol alt kısımdan. Ana kol vadi teraslarında yuvarlak dik dönüşlerle iner, alt çayırdan sağdaki kaleye sol alttan varır; ikinci kol vadi tabanından doğuya gidip alt çayırda ana yola katılır."
  },
  "kuyruk": [],
  "sablon": "H",
  "kale_konum": "sag ust",
- "giris": "tam: sol-ust kose; donus: sol-ust kose + sol-alt kose"
+ "giris": "tam: sol kenar ust kisim; donus: sol kenar ust kisim + sol kenar alt kisim"
 }

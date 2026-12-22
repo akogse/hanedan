@@ -539,7 +539,7 @@
    "en": 64
   }
  ],
- "arazi_en": "a river valley with a stone bridge: a clear river cuts the whole picture DIAGONALLY, entering at the top edge left of centre and flowing down and to the right to leave at the lower right corner, with dark pine forest along the top and bottom edges. The road enters from the TOP edge near the upper left, runs down the WEST (lower-left) bank of the river close to the water, then at the middle of the picture crosses the river on the ONE flat stone bridge, climbs the EAST bank in a curve to the upper right and arrives at the bridgehead keep on the upper right: ONE continuous road, no junctions, no crossings except the bridge. On the east bank at the top centre, an old mine shaft with ore carts stands beside the first arches of a half-ruined stone aqueduct; a second mine shaft sits in the lower left corner and a third on the upper right bank. The open meadows on both banks are calm grass with a few rocks: that is where the tower plates go. Upper right: the bridgehead keep's low stone outer wall at the foot of a rise; the castle's courtyard is at its foot and the road arrives at it from the lower left.",
+ "arazi_en": "a river valley with a stone bridge: a clear river cuts the whole picture DIAGONALLY, entering at the top edge left of centre and flowing down and to the right to leave at the lower right, with dark pine forest along the top and bottom edges. The road enters from the TOP edge near the upper left, runs down the WEST (lower-left) bank of the river close to the water, then at the middle of the picture crosses the river on the ONE flat stone bridge, climbs the EAST bank in a curve to the upper right and arrives at the bridgehead keep on the upper right: ONE continuous road, no junctions, no crossings except the bridge. On the east bank at the top centre, an old mine shaft with ore carts stands beside the first arches of a half-ruined stone aqueduct; a second mine shaft sits in the left edge (lower part) and a third on the upper right bank. The open meadows on both banks are calm grass with a few rocks: that is where the tower plates go. Upper right: the bridgehead keep's low stone outer wall at the foot of a rise; the castle's courtyard is at its foot and the road arrives at it from the lower left.",
  "yol_en": "ONE road arm enters from outside the picture at the TOP edge near the upper left, runs down the west bank of the diagonal river close to the water, crosses the river on the one stone bridge in the middle of the picture, climbs the east bank in a curve and rises to the courtyard on the upper right; no junctions, no forks; the road crosses the river only on the bridge",
  "tam": {
   "odak": [
@@ -760,7 +760,8 @@
     950,
     "terk edilmis cuval"
    ]
-  ]
+  ],
+  "yol_tr": "İki yol kolu girer: ana kol üst kenardan (sol üste yakın), ikinci kol sol kenardan (yaklaşık üçte bir yükseklikten). Ana kol nehrin batı kıyısından iner, ortadaki tek taş köprüden geçip doğu kıyısında kıvrılarak sağ üstteki köprübaşı kalesine varır; ikinci kol köprüden önce batı kıyısında ana yola katılır."
  },
  "yuva_deneme": 500,
  "kopru": {

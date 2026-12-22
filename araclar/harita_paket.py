@@ -733,7 +733,14 @@ def uret(ad, olc_only=False, zorla=False):
 
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
-    if '--zip' in sys.argv or '--video-zip' in sys.argv:
+    if '--kontrol' in sys.argv:   # N245: tum spec'lerde yol_satiri/kose/giris-metin assert'leri (ZIP uretmez)
+        kt = 0
+        for h in range(1, 17):
+            for tur in ('tam', 'donus'):
+                S, V, kat = spec_yukle(h, tur); y = yollar(S, V); ih = yol_satiri_kontrol(S, V, y) + kose_tutarli(S, V, y) + giris_metin_tutarli(S, V, y)
+                print(f's{h}_{tur}', 'OK' if not ih else ih); kt += bool(ih)
+        sys.exit(1 if kt else 0)
+    elif '--zip' in sys.argv or '--video-zip' in sys.argv:
         for ad in a: zip_yap(ad, '--video-zip' in sys.argv)
     elif '--video' in sys.argv:
         for ad in a: m = re.match(r's(\d+)_(tam|donus)$', ad); video(int(m.group(1)), m.group(2))
