@@ -1000,13 +1000,13 @@ var('t3_rozet_kilit', 'Açık/tamamlanmış bütün bölüm rozetlerinde rakamı
 # (3) hedef 0. Değer = ANAYASA aşaması (hangi aşamada kapanacağı).
 BEKLEYEN = {
     
-    'a1_dunya_kitabi': 'A1', 'a1_ilk10dk': 'A1', 'a1_ekonomi_tablosu': 'A1', 
+    'a1_ilk10dk': 'A1', 'a1_ekonomi_tablosu': 'A1', 
     'a4_yeni_baslayan_bot': 'A4', 's4_ses_en_cok_3': 'A4',
     'a5_kullanim_kosullari': 'A5', 'a5_uyum_listesi': 'A5', 'a5_marka': 'A5', 'a5_lisanslar': 'A5',
     'a5_hesap_silme_istemci': 'A5', 'a5_sohbet_istemci': 'A5', 'a5_uzaktan_kapatma_istemci': 'A5', 'a5_surum_tutarli': 'A5',
     'g7_yerel_kayit_imzasi': 'A5', 'b13_titresim_ayari': 'A3',
 }
-BEKLEYEN_TAVAN = 15
+BEKLEYEN_TAVAN = 14
 
 def ana(ad, kusur, fn):
     """fn() -> sorun listesi. ad BEKLEYEN'deyse sorun olması beklenir; sorun kalmadıysa kayıt silinmeli (kırmızı)."""
@@ -1072,13 +1072,84 @@ def _tablo(ad):
     m = re.search(r'(?m)^var ' + re.escape(ad) + r' = \{$', oyun()); s = re.compile(r'(?m)^\};?$').search(oyun(), m.end())
     return dict(re.findall(r'(?m)^  "([^"]+)": "((?:[^"\\]|\\.)*)",?$', oyun()[m.end():s.start()]))
 
-H2_TAVAN = 10  # kurulumda doldurulur
+H2_TAVAN = 0  # N171 Kol B: ad tablosu uygulandı, artık 0 (artamaz)
 @kontrol('h2_ad_politikasi', 'H2: lakap/yer adı dile göre ÇEVRİLİR ve her yerde aynı: TR metinde "Redclaw", EN metinde "Kızıl Pençe" yok (mandal)')
 def _():
     tr, en = _tablo('$t'), _tablo('Ls')
     n = sum(1 for v in tr.values() if re.search(r'Redclaw', v)) + sum(1 for v in en.values() if re.search(r'Kızıl Pençe|Kizil Pence', v))
     if n > H2_TAVAN: return [f'H2: yanlış dilde lakap/yer adı {n} > tavan {H2_TAVAN}']
     return [f'H2: {n} < tavan {H2_TAVAN}: gerileme.py H2_TAVAN = {n} yap'] if n < H2_TAVAN else []
+
+# --- H2 ad tutarlılığı (dünya kitabı §6 onaylı tablo): yasak biçimler + izinli adlar, TR ve EN
+AD_YASAK_TR = [  # TR metinde İngilizce lakap/yer adı, eski yazım, yanlış ek, I./II. Çağ
+    (r'Redclaw|Ironshield|Ravenseye|Anvilfist', 'EN lakap TR metinde'),
+    (r'\bSir\b', '"Sir" yerine "Sör"'),
+    (r'Kuzgunların Geçidi|Kuzgun Geçit\b', 'Kuzgun Geçidi tek ad'),
+    (r'\b(Misty|Swamp|Marsh|Fortress|Keep|Raven Pass|Pass of Ravens|Stone Bridge|Bone Throne|Raider Camp)\b', 'EN yer adı TR metinde'),
+    (r'\b(I|II|III)\. Çağ', 'Çağ "1./2./3." yazılır'),
+    (r'Kızıl Pençe(?:\'|nin|nun|ın|un)', 'Kızıl Pençe + ek: Kale adı ek almaz, "Kızıl Pençe Kalesi’nin" yazılır'),
+    (r'Kızıl Pençe [Kk]alesi\'', 'kesme ’ olmalı'),
+]
+AD_YASAK_EN = [
+    (r'Kızıl|Pençe|Demirkalkan|Kuzgungöz|Örsyumruk|Sör\b', 'TR lakap EN metinde'),
+    (r'Pass of Ravens|Raven\'?s Pass|Misty Swamp|Redclaw.s (Keep|Fortress|castle)|Redclaw Fortress|Redclaw Castle|Elemental Temple', 'yer adı tek biçim'),
+    (r'\bÇağ\b', 'Çağ EN metinde "Age"'),
+]
+AD_IZINLI = {  # anahtar -> (TR, EN) tam değer; kişi adı aynı, lakap/yer çevrilir
+    'stage.3': ('Kuzgun Geçidi', 'Raven Pass'), 'vaka.3': ('Kuzgun Geçidi', 'Raven Pass'),
+    'stage.6': ('Sisli Bataklık', 'Misty Marsh'), 'vaka.6': ('Sisli Bataklık', 'Misty Marsh'),
+    'stage.4': ('Taş Köprü', 'Stone Bridge'), 'vaka.4': ('Taş Köprü', 'Stone Bridge'),
+    'stage.7': ('Yağmacı Kampı', 'Raider Camp'), 'vaka.7': ('Yağmacı Kampı', 'Raider Camp'),
+    'stage.8': ('Kızıl Pençe Kalesi', 'Redclaw Keep'), 'vaka.8': ('Kızıl Pençe Kalesi', 'Redclaw Keep'),
+    'stage.10': ('Taş Bekçiler', 'Stone Sentinels'), 'vaka.10': ('Taş Bekçiler', 'Stone Sentinels'),
+    'stage.16': ('Kemik Taht', 'Bone Throne'), 'vaka.16': ('Kemik Taht', 'Bone Throne'),
+    'donus.8': ('Kızıl Pençe Limanı', 'Redclaw Harbor'), 'donus.13': ('Demirciler Kasabası', 'Smiths’ Town'),
+    'hero.aldric': ('Sör Aldric Demirkalkan', 'Sir Aldric Ironshield'),
+    'hero.sarya': ('Sarya Kuzgungöz', 'Sarya Ravenseye'),
+    'hero.thorgar': ('Thorgar Örsyumruk', 'Thorgar Anvilfist'),
+    'speaker.garrik': ('Garrik Kızıl Pençe', 'Garrik Redclaw'), 'enemy.garrik': ('Garrik Kızıl Pençe', 'Garrik Redclaw'),
+    'stage.7.event': ('Kızıl Pençe karargâhı kuşatılıyor.', 'Laying siege to Redclaw’s camp.'),
+    'map.eraLocked': ('2. Çağ için {n} yıldız gerekli.', '{n} stars are needed for Age II.'),
+}
+def _ad_tutarliligi():
+    out = []
+    tr, en = _tablo('$t'), _tablo('Ls')
+    for dil, tab, yasak in (('TR', tr, AD_YASAK_TR), ('EN', en, AD_YASAK_EN)):
+        for k, v in tab.items():
+            for d, ne in yasak:
+                if re.search(d, v): out.append(f'{dil} {k}: {ne} ({re.search(d, v).group(0)})')
+            if re.search(r"[A-Za-zÇĞİÖŞÜçğıöşü]'[A-Za-zÇĞİÖŞÜçğıöşü]", v): out.append(f'{dil} {k}: düz kesme (\'), ’ olmalı')
+            if re.match(r'(stage|vaka|donus)\.\d+$', k) and re.match(r'The\s', v): out.append(f'{dil} {k}: yer adı "The" ile başlamaz')
+    for k, (t, e) in AD_IZINLI.items():
+        if tr.get(k) != t: out.append(f'TR {k}: {tr.get(k)!r} != tablo {t!r}')
+        if en.get(k) != e: out.append(f'EN {k}: {en.get(k)!r} != tablo {e!r}')
+    # üç kaynak: hikaye32.py (hy/olay/vaka metinleri buradan üretilir), vakayiname.js, sunucu dunya.js
+    sys.path.insert(0, yol('araclar'))
+    try:
+        import importlib; h = importlib.import_module('hikaye32')
+        for n, v in h.H.items():
+            for kis in ('pre', 'post'):
+                for i, (_sp, t, e) in enumerate(v[kis]):
+                    for d, ne in AD_YASAK_TR:
+                        if re.search(d, t): out.append(f'hikaye32 TR hy.{n}.{kis}.{i}: {ne}')
+                    for d, ne in AD_YASAK_EN:
+                        if re.search(d, e): out.append(f'hikaye32 EN hy.{n}.{kis}.{i}: {ne}')
+        for kaynak in (h.OLAY, h.VAKA):
+            for n, (t, e) in kaynak.items():
+                for d, ne in AD_YASAK_TR:
+                    if re.search(d, t): out.append(f'hikaye32 TR {n}: {ne}')
+                for d, ne in AD_YASAK_EN:
+                    if re.search(d, e): out.append(f'hikaye32 EN {n}: {ne}')
+    except Exception as x: out.append(f'hikaye32 okunamadı: {x}')
+    for f in ('kaynak/vakayiname.js', 'sunucu/functions/cekirdek/dunya.js'):
+        t = oku(f)
+        for d, ne in AD_YASAK_TR[:2]:
+            if re.search(d, t): out.append(f'{f}: {ne}')
+    return out
+
+@kontrol('ad_tutarliligi', 'H2: ad tablosu (dünya kitabı §6): TR/EN yasak biçim (Redclaw TR, Kızıl Pençe EN, Sir, Kuzgunların Geçidi, Misty Swamp, baştaki The, II. Çağ, düz kesme) yok, izinli adlar tabloyla aynı')
+def _():
+    return _ad_tutarliligi()
 
 H7_TAVAN = 1
 H7_KELIME = r'\b(kanlı|kan\s+gölü|kana\s+bula|bağırsak|işkence|salak|aptal|gerizekalı|lanet\s+olsun|bok\b|siktir|blood-?soaked|gore\b|bloody|stupid|idiot|moron|damn|shit|fuck)'

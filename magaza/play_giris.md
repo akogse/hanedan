@@ -30,7 +30,7 @@ KULENİ KUR, STRATEJİNİ SEÇ
 10 kule türü: Gözcü Kulesi, Ejder Ocağı, Ayaz Kulesi, Kuşatma Balistası, Fırtına Kulesi, Simyacı, Kartal Yuvası, Kışla, Rün Taşı ve Krallık Madeni. Her kule üç seviye büyür, sonra iki uzmanlık dalından birini seçersin. Elementleri birleştir: yanan düşmana buz değince buhar her şeyi yavaşlatır.
 
 KAHRAMANINI SAVAŞA SÜR
-Sir Aldric, Sarya, Velmora ve Thorgar: her birinin kendi yetenekleri, büyüleri ve uzmanlığı var. Kahramanını parmağınla savaşın en sıcak yerine sürükle.
+Sör Aldric, Sarya, Velmora ve Thorgar: her birinin kendi yetenekleri, büyüleri ve uzmanlığı var. Kahramanını parmağınla savaşın en sıcak yerine sürükle.
 
 İKİ ÇAĞ, 32 BÖLÜM, DALLANAN BİR SEFER
 Karanlık Orman Akını ve Kara Kuşatma. Yol ayrımlarında hangi yeri kurtaracağına sen karar verirsin. Her bölümün kendi mekaniği var: kül fırtınası, uyanan heykeller, kemik devler, elementler tapınağı. Hikâye, Vakayiname'de sayfa sayfa yazılır.
