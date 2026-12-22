@@ -85,6 +85,14 @@ class Kaplama(K.Sessiz):
 
 def b_(pts): return '[' + ', '.join('b(%d, %d)' % (round(x), round(y)) for x, y in pts) + ']'
 
+def bos_zemin_oran(img, orta=(153.6, 1382.4), esik=5.5, pencere=15, uyari=15.0):
+    """N218: yerel varyansi dusuk (15x15 pencere luminans std < esik, 1536x1024 olcekte) piksel orani, % : tum / merkez bant / yan seritler (orta = tuval orta bant px). > uyari = UYARI: genis bos zemin."""
+    import cv2
+    g = np.asarray(img.convert('L').resize((1536, 1024), Image.LANCZOS), np.float32); m = cv2.blur(g, (pencere, pencere)); v = np.sqrt(np.maximum(cv2.blur(g * g, (pencere, pencere)) - m * m, 0))
+    d = (v < esik).astype(np.float32); a, b = int(orta[0]), int(orta[1])
+    r = dict(tum=100 * float(d.mean()), merkez=100 * float(d[:, a:b].mean()), yan=100 * float(np.concatenate([d[:, :a], d[:, b:]], 1).mean()))
+    r = {k: round(v_, 1) for k, v_ in r.items()}; r['uyari'] = bool(max(r['tum'], r['merkez'], r['yan']) > uyari); return r
+
 def yamala(html, anahtar, d, ex, img_ad, secim, alan=None):
     i = html.index('\n  %s: {\n' % anahtar); j = html.index('\n  },', i) + 5; seg = html[i:j]
     def degis(ad, yeni, seg):
@@ -210,6 +218,9 @@ def main():
           '', '```', 'spots: [' + ', '.join('b(%d, %d)' % q for q in d['spots']) + '],', 'ankraj: b(%d, %d), castle: b(%d, %d)' % (tuple(d['ankraj']) + tuple(d['castle'])), '```', '']
     json.dump(dict(paths=d['paths'], spots=d['spots'], ankraj=d['ankraj'], ex=d['ex_oneri'], ey=d['ey_oneri'], tuval=T.ad), open(os.path.join(cikti, 'resimden_%s.json' % ad), 'w', encoding='utf-8'))
     json.dump(R['rc'], open(os.path.join(cikti, 'recete_%s.json' % ad), 'w', encoding='utf-8'))
+    bz = adim('4b bos_zemin_oran', lambda: bos_zemin_oran(img, T.orta_bant_px(1536)))
+    sonuc['bos_zemin_oran'] = bz
+    L += ['### 4b. bos_zemin_oran (düşük yerel varyanslı düz zemin, ekranın %; eşik %15)', ''] + (['- tüm %s%%, merkez bant %s%%, yan şeritler %s%% -> %s' % (bz['tum'], bz['merkez'], bz['yan'], 'UYARI: geniş boş zemin' if bz['uyari'] else 'tamam')] if bz else ['(ölçülemedi)']) + ['']
     # N214: giris yolu ucu resim kenarina kac px (<= 8 olmali; degilse RED)
     gk = adim('1b giris_kenar_px', lambda: BG.giris_kenar_px(img, R['rc']))
     sonuc['giris_kenar_px'] = gk
