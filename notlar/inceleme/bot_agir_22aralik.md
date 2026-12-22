@@ -71,3 +71,8 @@ Z = zafer (kale cani), Y = yenilgi (kale 0, w = ulasilan dalga). Sure = duvar sa
 - Her hucre tek kosu (stratejiye gore bir deneme); bot yukle/zamanlamaya duyarli (bolum 32 d1 iki kosuda farkli sonuc). Makinede baska ajanlarin tarayicilari da aciktı.
 - `--sadece=1,3,5,7` (bolum 24'te +4,9). zorK 2,0 yalniz bolum 24 ve s1_tam icin.
 - Bolum 24 d4/d9 icin `--teshis` kaydi alinmadi (hava savunmasi nedeni hipotez).
+
+## N117 tam gecit durumu (22 Aralik, KALAN)
+- gerileme.py exit 0 (318 kontrol), kozmetik 12/12, habercisiz 6/6. kalite_gecidi (tr 932x430 ve 844x390) KIRMIZI, f224870 dahil onceden var: brifing_1/5/16/32 `tasma` 1 ("14. bolum" etiketi sag kenara tasiyor), `secim` yuva 2, ogretici_2-6 + yeni_dusman yuva 2 (her biri), harita_ilk binisme 4 (tr 932: tasma 4, binisme 4, yuva 14). 667x375 ve 1024x768 kosulmadi.
+- Duzeltilenler: z_fiyat_plakasi acilis setinde (62 eksik doku -> 0), kalite_gecidi'nde rehber karti sizintisi (binisme 143 -> 4), kalkan_duvari_testi negatif kontrol sizintisi.
+- hata-duzeltme'ye PUSH EDILMEDI (geçit exit 0 degil).
