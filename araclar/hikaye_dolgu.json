@@ -326,5 +326,39 @@
    "fark": "İlk ziyaret: gün batımı, yıkık dış kapı kulesinde ölü sancaklar ve yeni kalkan mavi-altın sancak, kırık kuşatma makineleri, koçbaşı hattı. Dönüş: gece yarısı, aynı bahçe yamacı ay ışığında; çatlak çeşme ve kapı kulesi odakta; YENİ KOL (G8e) çit labirentten çıkan ölü meşale hattı, kolun yükselişin tepesinde ana yola katılması.",
    "kale_gorunumu": "Yerin kalesi (G10): Kuzey Kalesi. İlk ziyarette hasarlı ama sur ayakta (hasar sprite'ı), sancak geri kalkıyor; dönüşte gece sprite'ı, surda meşaleler, onarım izli. Kraliyet Bahçeleri kalenin sur içi bahçesidir, ikinci bir kale yok."
   }
+ },
+ "32": {
+  "ad_tr": "Kemik Ormanı",
+  "ad_en": "Bone Forest",
+  "durum": "TASLAK (inceleyen onaylar)",
+  "g9": {
+   "durum_g9": "taslak: inceleyen onaylar",
+   "harita": 16,
+   "not_": "Kroki kolu taslağı (N184): araclar/harita_tasarim/s16.json ile birlikte; tr/en/nesneler alanları bu kolda yazılmadı (metin kolu).",
+   "odak_sahne": "Tahtta oturan Kemik Kral ve arkasında yükselen Kemik Dev Ata, taç üstüne düşen mor yıldırım, mangallarda gürleyen mor alev.",
+   "ikincil": [
+    "sol altta yıkılmış kapı devleri, kaburgalarından hâlâ iskeletler çıkıyor",
+    "sol üst kemik ormanından ve sırttan inen ikinci ölü hattı (yeni yol kolu), mor meşaleli iskelet dizisi",
+    "fırtına: kemik kaburgaların üstünde mor yıldırım, yan savrulan kül, yırtılan eski sancaklar"
+   ],
+   "ilk_ziyaret": {
+    "yer_tr": "Kemik Taht",
+    "yer_en": "Bone Throne",
+    "bolum": "30",
+    "hava": "mor alacakaranlık",
+    "an": "Kapı önü: Kral henüz tahtında değil, kemik devler kapıyı tutuyor.",
+    "olay": "Kapı düşer; arkadan haber gelir (Kuzey Kalesi yeniden kuşatılmış)."
+   },
+   "donus": {
+    "yer_tr": "Kemik Ormanı",
+    "yer_en": "Bone Forest",
+    "bolum": "32",
+    "hava": "fırtına",
+    "an": "Aynı plato, son savaş: Kemik Kral tahtında, Dev Ata arkasında yükseliyor, ölüler bu kez kemik ormanından da geliyor.",
+    "olay": "Kemik Kral düşer, ölüler toprağa döner, mühür tutar; tahtın arkasında kuzeye inen kapı görünür."
+   },
+   "fark": "İlk ziyaret: mor alacakaranlık, boş taht, kapıyı tutan iki dev kemik dev. Dönüş: fırtına, tahtta Kemik Kral ve Dev Ata, yıkılmış kapı devleri; YENİ KOL (G8e) sol üst kemik ormanından inen ikinci ölü hattı, platonun tepesinde ana yola katılır.",
+   "kale_gorunumu": "Yerin kalesi (G10): Kemik Taht'a bakan karakol kalesi (hanedanın o yeri kendi üslubuyla tahkimi). İlk ziyaret gece sprite'ı, dönüş fırtına sprite'ı; mühür tutan kale, ikinci kale yok."
+  }
  }
 }

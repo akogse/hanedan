@@ -1,0 +1,406 @@
+{
+ "_aciklama": "s16 (Kemik Taht / Kemik Ormanı): ortak arazi+yol+yuva, iki an (tam: Kemik Taht'ın kapısı, mor alacakaranlık; dönüş: Kemik Kral tahtında, fırtına). Hikâye: araclar/hikaye32.py (30, 32) + hikaye_dolgu.json '32' (taslak, inceleyen onaylar).",
+ "zemin": [
+  58,
+  42,
+  66
+ ],
+ "ankraj": [
+  1880,
+  760
+ ],
+ "kale_g": 440,
+ "yuva_n": 12,
+ "yuva_min": 12,
+ "yuva_deneme": 600,
+ "kollar": {
+  "ana": [
+   [
+    -100,
+    900
+   ],
+   [
+    200,
+    890
+   ],
+   [
+    430,
+    810
+   ],
+   [
+    580,
+    690
+   ],
+   [
+    660,
+    540
+   ],
+   [
+    730,
+    400
+   ],
+   [
+    820,
+    310
+   ],
+   [
+    940,
+    262
+   ],
+   [
+    1060,
+    250
+   ],
+   [
+    1200,
+    260
+   ],
+   [
+    1310,
+    310
+   ],
+   [
+    1390,
+    390
+   ],
+   [
+    1430,
+    500
+   ],
+   [
+    1430,
+    630
+   ],
+   [
+    1440,
+    730
+   ],
+   [
+    1475,
+    810
+   ],
+   [
+    1540,
+    865
+   ],
+   [
+    1620,
+    885
+   ],
+   [
+    1705,
+    855
+   ],
+   [
+    1780,
+    805
+   ],
+   [
+    1880,
+    760
+   ]
+  ]
+ },
+ "arazi": [
+  {
+   "ad": "kemik_orman_ust",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     -240
+    ],
+    [
+     2304,
+     -240
+    ],
+    [
+     2304,
+     30
+    ],
+    [
+     1700,
+     70
+    ],
+    [
+     1450,
+     80
+    ],
+    [
+     1200,
+     50
+    ],
+    [
+     900,
+     70
+    ],
+    [
+     500,
+     60
+    ],
+    [
+     200,
+     80
+    ],
+    [
+     0,
+     60
+    ]
+   ],
+   "renk": [
+    44,
+    30,
+    54
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kemik_orman_alt",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     985
+    ],
+    [
+     500,
+     975
+    ],
+    [
+     1000,
+     995
+    ],
+    [
+     1500,
+     985
+    ],
+    [
+     1900,
+     995
+    ],
+    [
+     2304,
+     985
+    ],
+    [
+     2304,
+     1296
+    ],
+    [
+     0,
+     1296
+    ]
+   ],
+   "renk": [
+    44,
+    30,
+    54
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kale_tepesi_dis_sur",
+   "tip": "poly",
+   "nokta": [
+    [
+     1960,
+     100
+    ],
+    [
+     2304,
+     100
+    ],
+    [
+     2304,
+     985
+    ],
+    [
+     2000,
+     985
+    ],
+    [
+     2030,
+     700
+    ],
+    [
+     1960,
+     420
+    ]
+   ],
+   "renk": [
+    110,
+    100,
+    105
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "dev_omurga",
+   "tip": "elips",
+   "nokta": [
+    1850,
+    450,
+    70,
+    40
+   ],
+   "renk": [
+    150,
+    140,
+    120
+   ],
+   "engel": "kacin"
+  },
+  {
+   "ad": "kemik_taht_sahanligi",
+   "tip": "elips",
+   "nokta": [
+    1640,
+    175,
+    120,
+    80
+   ],
+   "renk": [
+    90,
+    60,
+    100
+   ],
+   "engel": "kacin"
+  }
+ ],
+ "arazi_en": "a bleak violet wasteland plateau before the Bone Throne: a dense forest of giant bone ribs and twisted black thorns fills the top edge and the bottom edge; the open ground is dark ash-soil with scattered bones. In the upper right, above the castle road, at the foot of a stair of fused bone, stands the great Bone Throne (calm ground around it, plates avoid it); a few huge ribcages arch over the ground in the lower left and between the lines of the road. The road enters at the left edge at middle height, runs east then climbs in a long soft arc up the left slope to the upper middle, runs east along the top of the plateau, comes down the right-centre in a long soft curve and runs east along the bottom to the castle courtyard on the right: ONE continuous road, no junctions, no crossings; the open ground under the arch is calm ground where the tower plates go. Right third: the castle's rise and courtyard.",
+ "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (middle height), runs east and climbs in a long soft arc up the left slope to the upper middle, runs east along the top of the plateau, comes down the right-centre in a long soft curve and runs east along the bottom to the courtyard on the right; no junctions, no forks, no crossings",
+ "tam": {
+  "odak": [
+   1500,
+   110,
+   1760,
+   240
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": "gece",
+  "an_tr": "mor alacakaranlık, kapı önü (ilk ziyaret)",
+  "an_en": "violet dusk, cold purple glow on bone",
+  "an_en_kisa": "a violet dusk on a bone wasteland before the empty throne, ominous and still, bone giants standing like gate pillars",
+  "yer_en": "Bone Throne",
+  "hikaye_en": "The gate of the Bone Throne before the final battle: the Bone King is not yet seated. The great Bone Throne stands empty on its stair of fused bone, pale violet fire in its braziers, and the gate to it is held by two colossal bone giants standing like pillars, skeletons waiting in the cracks of their ribs. Aldric's army has marched up the ash road to the very gate; the sky is a violet dusk.",
+  "odak_en": "the EMPTY BONE THRONE on its stair of fused bone (upper right, above the castle road): a tall throne of ribs and skulls with pale violet flames in two braziers beside it, one cold shaft of light on the seat. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Boş Kemik Taht: kaynaşmış kemik merdivende kaburga ve kafatasından taht, iki mangalda soluk mor alev, koltuğa tek soğuk ışık huzmesi.",
+  "ikincil_en": [
+   "TWO COLOSSAL BONE GIANTS standing still like gate pillars at the lower left, half-hidden in ribs, skeletons packed into the cracks of their bodies (the wave to come), no gore.",
+   "A TRAIL OF OLD BANNERS: tattered grey banners of the ancestor's forgotten kingdom stuck in the ash along the road, the kingdom's old blue barely visible.",
+   "BONE-PILE BRAZIERS and thorny bone arches with violet fire along the edges, a few crows or ghost wisps drifting."
+  ],
+  "ikincil_tr": [
+   "sol altta kapı sütunu gibi duran iki dev kemik dev, gövdelerinin çatlaklarına doldurulmuş iskeletler",
+   "yol boyunca küle saplı eski, solmuş atalar krallığı sancakları (mavisi güçlükle seçilir)",
+   "kenarlarda mor ateşli kemik yığını mangallar ve dikenli kemik kemerler"
+  ],
+  "ozet_tr": "Kemik Taht: mor alacakaranlık, kapı önü. Odak: boş Kemik Taht (kemik merdiven, mor mangallar, ışık huzmesi). İkincil: kapıyı tutan iki dev kemik dev, solmuş eski sancaklar, kemik mangallar. Yol soldan girer, sol yamaçtan üst ortaya kıvrılır, üstte doğuya gider, sağ ortadan alta iner, kaleye varır. Kale = Kemik Taht'a bakan karakol kalesi (G10; gece sprite'ı).",
+  "tek_cumle_tr": "Kral henüz tahtında değil: kapıyı kemik devler tutuyor, ordu kapıya dayandı.",
+  "isik_en": "One cold violet light from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); pale violet flames only at braziers and the throne.",
+  "video_en": [
+   "violet flames flicker in the braziers beside the throne",
+   "thin violet mist and ash drift across the plateau",
+   "ghost wisps and a few crows drift between the bone ribs",
+   "tattered banners flutter",
+   "faint lightning flickers far in the violet sky"
+  ],
+  "video_tr": [
+   "mangallarda mor alev titrer",
+   "platoda ince mor sis ve kül",
+   "kemikler arasında hayalet ışıkları, birkaç karga",
+   "solmuş sancaklar dalgalanır",
+   "uzak mor gökte soluk şimşek"
+  ]
+ },
+ "donus": {
+  "odak": [
+   1500,
+   110,
+   1760,
+   240
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": "firtina",
+  "an_tr": "fırtına, son savaş",
+  "an_en": "violent storm, purple lightning, the final battle",
+  "an_en_kisa": "a violent purple storm over the Bone Forest, the Bone King seated on his throne, final and grim",
+  "yer_en": "Bone Forest",
+  "hikaye_en": "The same plateau in the final battle: the Bone Forest under a violent storm. The Bone King sits on the Bone Throne at last, a tall crowned skeleton lit by purple lightning, and the Bone Giant Elder, a mountain of bone, rises behind the throne; the gate giants have crumbled and the ribcage forest crackles with violet fire. Skeletons spill out as the Elder is wounded. This time the dead do not only march up the ash road: a second column pours out of the dense bone forest at the upper left and winds along the ridge to join the road at the top of the plateau.",
+  "odak_en": "the BONE KING SEATED on the Bone Throne (upper right) with the looming Bone Giant Elder behind it, a purple lightning bolt striking the throne's crown, violet fire roaring in the braziers. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Tahtta oturan Kemik Kral ve arkasında yükselen Kemik Dev Ata, taç üstüne düşen mor yıldırım, mangallarda gürleyen mor alev.",
+  "ikincil_en": [
+   "THE CRUMBLED GATE GIANTS: two huge collapsed bone-giant ruins at the lower left, skeletons still climbing out of their ribs.",
+   "THE SECOND DEAD COLUMN pouring out of the dense bone forest at the upper left and along the ridge: a thin winding line of skeletons with violet torches (the new road arm).",
+   "THE STORM: purple lightning forking over the bone ribs and thorn arches, ash whipping sideways, ghost wisps; the old grey banners torn in the wind."
+  ],
+  "ikincil_tr": [
+   "sol altta yıkılmış kapı devleri, kaburgalarından hâlâ iskeletler çıkıyor",
+   "sol üst kemik ormanından ve sırttan inen ikinci ölü hattı (yeni yol kolu), mor meşaleli iskelet dizisi",
+   "fırtına: kemik kaburgaların üstünde mor yıldırım, yan savrulan kül, yırtılan eski sancaklar"
+  ],
+  "ozet_tr": "Kemik Ormanı: aynı plato, son savaş, fırtına. Odak: tahttaki Kemik Kral ve arkasında Kemik Dev Ata (taca düşen yıldırım). İkincil: yıkılmış kapı devleri, kemik ormanından inen ikinci ölü hattı (yeni yol kolu), fırtına. YENİ KOL (G8e): ikinci kol sol üstten girer, platonun tepesinde ana yola katılır. Arazi ilk ziyaretle AYNI. Kale = gece/fırtına sprite'ı.",
+  "tek_cumle_tr": "Son savaş: Kemik Kral tahtında, Dev Ata arkasında yükseliyor; ölüler bu kez kemik ormanından da akıyor.",
+  "isik_en": "One violent cold purple light from the UPPER LEFT with lightning flashes, short hard shadows falling to the lower right (the same as the castle sprite).",
+  "video_en": [
+   "purple lightning flickers over the throne and the ribs",
+   "violet flames roar in the braziers",
+   "ash and ghost wisps whip across the plateau",
+   "the torn banners whip in the wind",
+   "the second column's torches flicker at the forest edge"
+  ],
+  "video_tr": [
+   "tahtın ve kaburgaların üstünde mor yıldırım",
+   "mangallarda mor alev gürler",
+   "platoda savrulan kül ve hayalet ışıkları",
+   "yırtık sancaklar rüzgârda",
+   "orman kenarında ikinci hattın meşaleleri titrer"
+  ],
+  "kollar_ek": {
+   "ust": {
+    "bas": [
+     [
+      -100,
+      170
+     ],
+     [
+      300,
+      165
+     ],
+     [
+      620,
+      160
+     ],
+     [
+      900,
+      175
+     ],
+     [
+      1040,
+      205
+     ],
+     [
+      1150,
+      235
+     ]
+    ],
+    "katil": 10
+   }
+  },
+  "yasak_daire": [
+   [
+    1190,
+    250,
+    252
+   ]
+  ]
+ }
+}
