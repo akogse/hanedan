@@ -1,8 +1,8 @@
 {
- "ekran_video_kapsam": 0.848,
- "durag(alfa<3) oran": 0.23,
- "durag piksel >1 sayisi": 2,
- "durag maks fark": 2,
- "durag >0 sayisi": 258,
+ "ekran_video_kapsam": 1.0,
+ "durag(alfa<3) oran": 0.696,
+ "durag piksel >1 sayisi": 53,
+ "durag maks fark": 3,
+ "durag >0 sayisi": 789,
  "hareketli(alfa>250) ort fark": 6.03
 }

@@ -1,6 +1,7 @@
-video {"var": true, "vis": true, "ct": 1.0739, "dur": 7.966667, "paused": false, "vw": 1536, "err": null, "bounds": [0, -240, 2304, 1536], "cam": [-16.5, 55.26829268292681, 0.859538784067086, 2337, 1080]}
-fps acik {'ort': 13.286000000002483, 'p50': 13.300000000745058, 'p95': 13.799999997019768, 'maks': 14.300000000745058, 'n': 300} 
-fps kapali {'ort': 13.321666666666667, 'p50': 13.300000000745058, 'p95': 13.799999997019768, 'maks': 17.899999998509884, 'n': 300} 
-fps acik2 {'ort': 13.316333333328366, 'p50': 13.300000000745058, 'p95': 14.199999999254942, 'maks': 20.5, 'n': 300}
+video {"var": true, "vis": true, "ct": 1.0659, "dur": 7.966016, "paused": false, "vw": 1536, "err": null, "bounds": [-288, -432, 2880, 1920], "cam": [-16.5, -233.35301668806164, 0.8114583333333333, 2337, 1080]}
+fps acik {'ort': 13.313333333333333, 'p50': 13.300000000745058, 'p95': 14, 'maks': 15, 'n': 300} 
+fps kapali {'ort': 13.286333333328367, 'p50': 13.300000000745058, 'p95': 13.600000001490116, 'maks': 16.5, 'n': 300} 
+fps acik2 {'ort': 13.30766666666915, 'p50': 13.300000000745058, 'p95': 14.200000002980232, 'maks': 15.700000002980232, 'n': 300}
 HATA paneli: '' pageerror: []
-{"don_acik_kapali(ort,p99,maks)": [2.968, 17, 83], "don_acik_acik2(ayni durum tekrar)": [0.002, 0, 65], "dikis son1->bas0": [0.558, 6, 77], "dikis son2->son1": [0.012, 0, 68], "bas0->bas1": [0.104, 2, 77], "ort1->ort2": [0.133, 2, 90], "acik_kapali >1 oran": 0.5187, "acik_kapali >8 oran": 0.0866}
+{"don_acik_kapali(ort,p99,maks)": [1.269, 12, 66], "don_acik_acik2(ayni durum tekrar)": [0.0, 0, 0], "dikis son1->bas0": [0.316, 5, 29], "dikis son2->son1": [0.004, 0, 4], "bas0->bas1": [0.032, 1, 8], "ort1->ort2": [0.045, 2, 12], "acik_kapali >1 oran": 0.2397, "acik_kapali >8 oran": 0.0304}
+{"ekran_video_kapsam": 1.0, "durag(alfa<3) oran": 0.696, "durag piksel >1 sayisi": 53, "durag maks fark": 3, "durag >0 sayisi": 789, "hareketli(alfa>250) ort fark": 6.03}
