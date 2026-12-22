@@ -301,7 +301,10 @@ def olc(S, V, kat, yol, spots, kb, tur='tam', h_sablon=None, yol0=None):
         if gv['ihlal']: ihlal.append(f'yapilabilirlik 3 ({ad}): {gv["ihlal"]}')
     if y.get('8_ihlal'): ihlal.append('yapilabilirlik 8: odak yola < 117 birim')
     if r['yuva_gereksiz'] or r['yuva_cakisan']: ihlal.append(f'G8c yuva: gereksiz {r["yuva_gereksiz"]}, cakisan {r["yuva_cakisan"]}')
-    if len(spots) < S.get('yuva_min', 12): ihlal.append(f'yuva sayisi {len(spots)} < {S.get("yuva_min", 12)} (zirh stratejisi dusuyor, baglama_sonuc.md)')
+    ymin = S.get('yuva_min', 12)   # N227: alt sinir 9; 9-11 yuva ancak spec 'yuva_bot_kanit' (bot32 normal+zorK 1.5 kisa kosu notu) varsa kabul
+    if ymin < 9: ihlal.append(f'yuva_min {ymin} < 9 (alt sinir 9, N227)')
+    if len(spots) < ymin: ihlal.append(f'yuva sayisi {len(spots)} < {ymin} (zirh stratejisi dusuyor, baglama_sonuc.md)')
+    elif len(spots) < 12 and not S.get('yuva_bot_kanit'): ihlal.append(f'yuva sayisi {len(spots)} < 12: spec yuva_bot_kanit (bot32 normal + zorK 1.5 kisa kosu sonucu) yok (N227)')
     if tur == 'donus':
         r['g8e'] = g8e_olc(S, V, yol)
         if not r['g8e']['uygun']: ihlal.append('G8e: donus yolu tam yolundan yeterince farkli degil (yeni kol yok, tam-disi oran < %25)')
@@ -499,6 +502,22 @@ def oku_kontrol(oku):
                 son = ln[m.end():m.end() + 12].lower()
                 if not re.match(r'\s*(bayrak|iz|işaret|totem|direk|tüy|sancak|kazık)', son): sor.append(('FIGUR', ln[max(0, m.start() - 20):m.end() + 20]))
     return sor
+def onayli_resim(h):
+    """N227: yerel gelen/ klasorleri + origin/paket11c1-gelen agacinda harita<NN>_tam*.png var mi (varsa ilk eslesme adi)"""
+    pat = re.compile(rf'harita{h:02d}_tam[^/]*\.png$')
+    for kd in (os.path.join(KOK, 'gelen'), os.path.join(CIKTI, 'gelen')):
+        if os.path.isdir(kd):
+            for f in os.listdir(kd):
+                if pat.match(f): return f
+    import subprocess
+    for ref in ('origin/paket11c1-gelen', 'FETCH_HEAD'):
+        try:
+            o = subprocess.run(['git', 'ls-tree', '-r', '--name-only', ref], cwd=KOK, capture_output=True, text=True, timeout=30).stdout
+        except Exception: continue
+        for ln in o.splitlines():
+            if '/gelen/' in ln and pat.search(ln): return ref + ':' + ln.rsplit('/', 1)[1]
+        if o: break
+    return None
 def zip_yap(ad, video_zip=False):
     """N209: kullaniciya gidecek ZIP'i TAMAMEN uretir -> teslim/<ad>.zip (video: teslim/<ad>_video.zip). Dosya adlari alfasayisal."""
     import zipfile
@@ -520,6 +539,8 @@ def zip_yap(ad, video_zip=False):
                 if os.path.exists(os.path.join(kd, nm)): ilk = os.path.join(kd, nm); break
             if ilk: break
         if not ilk: print(f'UYARI: {ad} ZIP URETILMEDI: ilk ziyaret resmi gelen/harita{h:02d}_tam.png yok (onayli tam resim gelince tekrar calistir)'); return None
+    if tur == 'tam':   # N227: gelen/'de onayli resmi olan haritanin krokisi BIR DAHA uretilmez
+        ov = onayli_resim(h); assert not ov, f'N227: harita{h:02d}_tam icin onayli resim var ({ov}): kroki/ZIP uretilmez'
     cl = celiski(S, V); assert not cl, 'CELISKI: ' + ' | '.join(f'<{a}> <-> <{b}>' for a, b in cl)
     assert DETAY in en, 'N218 detay yogunlugu cumlesi istemde yok: paketi yeniden uret'
     assert G9C in en, 'G9c (giris kenara) cumlesi istemde yok: paketi yeniden uret (harita_paket.py <ad>)'

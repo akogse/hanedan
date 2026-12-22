@@ -890,7 +890,7 @@
   "an_en": "midnight, cold moonlight with torch glow",
   "an_en_kisa": "a moonlit midnight garden under siege, torchlit and tense, the second siege from two roads",
   "yer_en": "Royal Gardens",
-  "hikaye_en": "The same slope at midnight, as the Bone King goes for Aldric's back: the Royal Gardens of the North Keep under a cold moon, the hedge maze black and the roses grey. The retaken keep is besieged a second time from two roads: along the old garden road, and down a new second road that comes out of the hedge maze in the upper middle, a column of dead torches winding between the clipped hedges, and joins the old road at the top of the rise. Aldric holds his grandfather's walls and will not lose them twice; the cracked fountain glows with a faint dragon-forge light set beside the archers.",
+  "hikaye_en": "The same slope at midnight, as the Bone King goes for Aldric's back: the Royal Gardens of the North Keep under a cold moon, the hedge maze black and the roses grey. The retaken keep is besieged a second time from two roads: along the old garden road, and down a new second road that comes out of the hedge maze in the upper middle, a column of dead torches winding between the clipped hedges, and joins the old road at the top of the rise. Aldric holds his grandfather's walls and will not lose them twice; the cracked fountain glows with a faint dragon-forge light set beside the archery butts and straw targets.",
   "odak_en": "the CRACKED ROYAL FOUNTAIN and ruined gatehouse of the garden court (lower left of the centre) in cold moonlight: a pale moonbeam on the broken fountain basin, the gatehouse's blue-and-gold banner held high beside it, the warm glow of a dragon forge nearby. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Çatlak kraliyet çeşmesi ve yıkık kapı kulesi: soğuk ay huzmesi, yanında yüksekte tutulan sancak, yakında ejder ocağının sıcak parıltısı.",
   "ikincil_en": [
@@ -960,5 +960,6 @@
  "yuva_tohum_say": 8,
  "yuva_cv_min": 0.09,
  "yuva_k": 6,
- "detay_kontrol": true
+ "detay_kontrol": true,
+ "giris_ust_alt_kabul": true
 }
