@@ -31,3 +31,14 @@ Bot: hata 0 (4 koşu), pageerror 0. Kare koşuları (2 sınıf): pageerror 0, HA
 YAZILMADI: G8a giriş ihlali (üst kol 3,4/3,8) ve yuva 1 (<%8) açık, bot d7 kaybediyor; "resim tutuyor" koşulu sağlanmıyor. İnceleyen yuva 1 + giriş eşiğini kabul ederse istem yazılır (araç: `git show kol-harita:araclar/harita_paket.py`).
 ## Dürüst sınırlar
 Plaka 8 skoru 0.44 (gözle doğrulandı); yol ekseni yalnız son 3 noktada yeniden izlendi, yeni3 kolları resimde değişmedi (fark haritası yalnız plakalar+sağ üst+barikat); kale_tint 'sonra' ölçümü kale_buyuk_kis dokusu üzerinden.
+
+## N206 kararı (yuva 1 + giriş + video)
+İnceleyen kararı: üst kol giriş 3,4 sn KABUL (G8a ihlali kabul edilmiş sayılır). Yuva 1 = (765,180) (resimde plaka (510,296)): menzil kapsaması `yuva_yarar.yol_kapsama` (elips, dy*1,15, benzersiz yol hücresi), oyun.js menzilleri:
+| Kule | hedef | menzil sev.1 / yükseltili (sev.3) | yol kapsama sev.1 / sev.3 |
+|---|---|---|---|
+| okçu | yer | 300 / 345 | %2,3 / %8,6 |
+| balista | yer | 330 / 365 | %7,2 / %11,7 |
+| kartal | YALNIZ HAVA | 380 / 410 | %14,4 / %18,0 |
+Eşik %15: balista sev.1 ve yükseltili de altında; kartal yükseltilide %18 ama yalnız hava hedefli (yer yürüyüşünü vurmaz) ve sev.1 %14,4 < %15. **KARAR: yuva 1 veriden DÜŞTÜ** (spots 12 -> 11; `kaynak/oyun.js` bölüm 24, index.html/sw.js derlendi). Boyalı plaka `plakaBoyali` ile resimde dekor kalır (yuvasız dekor: yuva işareti yok, sprite zaten çizilmiyor). G8 yuva ihlali 1 -> 0 (harita_g8 satırı: giriş 3,4 sn kabul, kalan araç ihlali yalnız resim kaynaklı uzunluk/kavis/kesişme artefaktı). Kartal yalnız-hava olduğu için yer yolunda kapsama sayılmadı; bölüm 24'te hava düşmanı varsa kartal sev.3 ile yuva dönüşü tartışılabilir (açık nokta, ölçülmedi).
+Bot (normal zorluk, 11 yuva, `bot32 24 --hepsi --sadece=3,7 --yuva` ile dünya koordinatlı 11 yuva): d3 zırh **GEÇTİ 30/30** (önce 20/30; 11/11 kule, dalga 12/12), d7 kışla **KAYBETTİ 0/30**, dalga 10/12 (önceki koşuyla aynı; kışla stratejisi sorunu yuva 1'den bağımsız, yol ucu/yuva düzeninden). d1/d5 bu turda yeniden koşulmadı. Hata/pageerror 0. Log: scratch `bot24_n206.log`.
+Video: `video_istem.md` + `video_maske.png` (+ `video_maske_kaplama.jpg`) yazıldı (başlangıç karesi resim 1536x1024; 4K sürüm elimizde yok).
