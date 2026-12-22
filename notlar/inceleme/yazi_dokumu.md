@@ -2,14 +2,11 @@
 
 | rol | yazı sayısı | küçük (<39) | kontrast <4.5 | farklı boy sayısı |
 |---|---|---|---|---|
-| deger | 500 | 29 | 11 | 22 |
-| dugme | 294 | 44 | 0 | 15 |
-| etiket | 1523 | 166 | 0 | 28 |
-| govde | 215 | 17 | 0 | 18 |
-| pencere_basligi | 14 | 0 | 0 | 1 |
-| dugme | 10 | 0 | 0 | 2 |
-| etiket | 12 | 0 | 0 | 4 |
-| govde | 2 | 0 | 0 | 2 |
+| deger | 594 | 29 | 11 | 22 |
+| dugme | 396 | 44 | 0 | 15 |
+| etiket | 1698 | 172 | 0 | 28 |
+| govde | 257 | 17 | 0 | 19 |
+| pencere_basligi | 44 | 0 | 0 | 3 |
 
 ## Kural dışı satırlar
 
@@ -17,7 +14,7 @@
 |---|---|---|---|---|---|
 | en_844x390 | harita | etiket | ENDLESS Record: 0 | 36 | None |
 | en_844x390 | harita | etiket | DAILY BATTLE Giants March | 37 | None |
-| en_844x390 | harita | etiket | HERALD Double today 3 left | 37 | None |
+| en_844x390 | harita | etiket | HERALD 2× today · 3 left | 37 | None |
 | en_844x390 | emanet | etiket | EQUIPPED RELICS | 38 | 18.46 |
 | en_844x390 | emanet | etiket | Empty slot | 38 | 9.01 |
 | en_844x390 | emanet | etiket | Empty slot | 38 | 9.11 |
@@ -56,28 +53,28 @@
 | en_844x390 | ustalik | etiket | 0 / 100 foes | 38 | 9.11 |
 | en_844x390 | ustalik | etiket | Barracks | 38 | 18.82 |
 | en_844x390 | ustalik | etiket | No rank yet | 38 | 11.36 |
-| en_844x390 | ustalik | etiket | 0 / 100 foes | 38 | 8.88 |
+| en_844x390 | ustalik | etiket | 0 / 100 foes | 38 | 9.0 |
 | en_844x390 | ustalik | etiket | Dragon Forge | 38 | 18.9 |
 | en_844x390 | ustalik | etiket | No rank yet | 38 | 11.49 |
-| en_844x390 | ustalik | etiket | 0 / 100 foes | 38 | 8.99 |
+| en_844x390 | ustalik | etiket | 0 / 100 foes | 38 | 9.09 |
 | en_844x390 | ustalik | etiket | Frost Tower | 38 | 19.27 |
 | en_844x390 | ustalik | etiket | No rank yet | 38 | 11.42 |
-| en_844x390 | ustalik | etiket | 0 / 100 foes | 38 | 8.93 |
-| en_844x390 | ustalik | etiket | Siege Ballista | 38 | 18.51 |
+| en_844x390 | ustalik | etiket | 0 / 100 foes | 38 | 8.99 |
+| en_844x390 | ustalik | etiket | Siege Ballista | 38 | 18.52 |
 | en_844x390 | ustalik | etiket | No rank yet | 38 | 11.25 |
-| en_844x390 | ustalik | etiket | 0 / 100 foes | 38 | 8.79 |
+| en_844x390 | ustalik | etiket | 0 / 100 foes | 38 | 8.9 |
 | en_844x390 | ustalik | etiket | Storm Tower | 38 | 19.23 |
 | en_844x390 | ustalik | etiket | No rank yet | 38 | 11.46 |
-| en_844x390 | ustalik | etiket | 0 / 100 foes | 38 | 8.94 |
+| en_844x390 | ustalik | etiket | 0 / 100 foes | 38 | 8.99 |
 | en_844x390 | ustalik | etiket | Eagle Aerie | 38 | 18.72 |
 | en_844x390 | ustalik | etiket | No rank yet | 38 | 11.37 |
-| en_844x390 | ustalik | etiket | 0 / 100 foes | 38 | 8.94 |
+| en_844x390 | ustalik | etiket | 0 / 100 foes | 38 | 8.99 |
 | en_844x390 | ustalik | etiket | Alchemist Tower | 38 | 18.73 |
 | en_844x390 | ustalik | etiket | No rank yet | 38 | 11.36 |
-| en_844x390 | ustalik | etiket | 0 / 100 foes | 38 | 8.9 |
+| en_844x390 | ustalik | etiket | 0 / 100 foes | 38 | 8.97 |
 | en_844x390 | ustalik | etiket | Rune Stone | 38 | 19.11 |
 | en_844x390 | ustalik | etiket | No rank yet | 38 | 11.56 |
-| en_844x390 | ustalik | etiket | 0 / 100 foes | 38 | 8.84 |
+| en_844x390 | ustalik | etiket | 0 / 100 foes | 38 | 8.97 |
 | en_844x390 | ustalik | dugme | Relics | 37 | 17.96 |
 | en_844x390 | ustalik | dugme | Runes | 37 | 17.96 |
 | en_844x390 | ustalik | dugme | Feats | 37 | 17.96 |
@@ -94,43 +91,43 @@
 | en_844x390 | basarim | dugme | Mastery | 37 | 17.96 |
 | en_844x390 | etkinlik | dugme | Drills | 36 | 17.96 |
 | en_844x390 | etkinlik | govde | Real battles: runes, stars, skills and r | 38 | 14.2 |
-| en_844x390 | etkinlik | etiket | DAILY BATTLE | 38 | 18.62 |
-| en_844x390 | etkinlik | etiket | Stage 10 · once a day | 38 | 14.48 |
+| en_844x390 | etkinlik | etiket | DAILY BATTLE | 38 | 18.71 |
+| en_844x390 | etkinlik | etiket | Stage 10 · once a day | 38 | 14.49 |
 | en_844x390 | etkinlik | etiket | Giants March | 38 | 18.89 |
-| en_844x390 | etkinlik | etiket | 40 treasure | 38 | 18.97 |
-| en_844x390 | etkinlik | etiket | 50 diamonds | 38 | 18.76 |
+| en_844x390 | etkinlik | etiket | 40 treasure | 38 | 18.87 |
+| en_844x390 | etkinlik | etiket | 50 diamonds | 38 | 18.77 |
 | en_844x390 | etkinlik | dugme | Start | 38 | 14.88 |
-| en_844x390 | etkinlik | etiket | WEEKLY EXPEDITION | 37 | 17.31 |
-| en_844x390 | etkinlik | etiket | Stage 32 · Glass Keep | 38 | 14.47 |
+| en_844x390 | etkinlik | etiket | WEEKLY EXPEDITION | 37 | 17.43 |
+| en_844x390 | etkinlik | etiket | Stage 32 · Glass Keep | 38 | 14.48 |
 | en_844x390 | etkinlik | etiket | + Gold Famine | 38 | 19.0 |
-| en_844x390 | etkinlik | etiket | 150 treasure | 38 | 18.98 |
+| en_844x390 | etkinlik | etiket | 150 treasure | 38 | 18.87 |
 | en_844x390 | etkinlik | etiket | 150 diamonds | 38 | 18.74 |
 | en_844x390 | etkinlik | dugme | Start | 38 | 14.88 |
-| en_844x390 | etkinlik | etiket | RAID | 38 | 18.71 |
-| en_844x390 | etkinlik | etiket | Stage 32 · six fast waves | 38 | 14.48 |
-| en_844x390 | etkinlik | etiket | Time left: 58m | 38 | 19.03 |
-| en_844x390 | etkinlik | etiket | 30 treasure | 38 | 18.92 |
-| en_844x390 | etkinlik | etiket | 20 diamonds | 38 | 18.74 |
+| en_844x390 | etkinlik | etiket | RAID | 38 | 18.86 |
+| en_844x390 | etkinlik | etiket | Stage 26 · six fast waves | 38 | 14.49 |
+| en_844x390 | etkinlik | etiket | Time left: 3h 22m | 38 | 18.88 |
+| en_844x390 | etkinlik | etiket | 30 treasure | 38 | 18.86 |
+| en_844x390 | etkinlik | etiket | 20 diamonds | 38 | 18.78 |
 | en_844x390 | etkinlik | dugme | Start | 38 | 14.88 |
 | en_844x390 | etkinlik_talim | dugme | Expeditions | 36 | 17.96 |
 | en_844x390 | etkinlik_talim | govde | Each once a day. The rewards help on the | 38 | 14.13 |
-| en_844x390 | etkinlik_talim | etiket | SMITH’S ANVIL | 38 | 9.64 |
-| en_844x390 | etkinlik_talim | etiket | Forge with Thorgar | 38 | 14.47 |
+| en_844x390 | etkinlik_talim | etiket | SMITH’S ANVIL | 38 | 18.59 |
+| en_844x390 | etkinlik_talim | etiket | Forge with Thorgar | 38 | 14.48 |
 | en_844x390 | etkinlik_talim | etiket | Strike on gold | 38 | 18.87 |
-| en_844x390 | etkinlik_talim | etiket | Iron dust | 38 | 18.75 |
+| en_844x390 | etkinlik_talim | etiket | Iron dust | 38 | 18.72 |
 | en_844x390 | etkinlik_talim | dugme | Play | 38 | 14.88 |
-| en_844x390 | etkinlik_talim | etiket | ARCHERY DRILL | 38 | 9.84 |
+| en_844x390 | etkinlik_talim | etiket | ARCHERY DRILL | 38 | 18.58 |
 | en_844x390 | etkinlik_talim | etiket | Train with Sarya | 38 | 14.5 |
-| en_844x390 | etkinlik_talim | etiket | Tap targets for 30 s | 38 | 19.0 |
+| en_844x390 | etkinlik_talim | etiket | Tap targets for 30 s | 38 | 19.01 |
 | en_844x390 | etkinlik_talim | etiket | Treasure | 38 | 18.74 |
 | en_844x390 | etkinlik_talim | dugme | Play | 38 | 14.88 |
-| en_844x390 | etkinlik_talim | etiket | TREASURE VAULT | 38 | 9.63 |
+| en_844x390 | etkinlik_talim | etiket | TREASURE VAULT | 38 | 18.38 |
 | en_844x390 | etkinlik_talim | etiket | Find the matching cards | 38 | 14.46 |
-| en_844x390 | etkinlik_talim | etiket | Find all for diamonds | 38 | 18.74 |
-| en_844x390 | etkinlik_talim | etiket | Treasure | 38 | 18.87 |
-| en_844x390 | etkinlik_talim | etiket | diamonds | 38 | 18.77 |
+| en_844x390 | etkinlik_talim | etiket | Find all for diamonds | 38 | 18.73 |
+| en_844x390 | etkinlik_talim | etiket | Treasure | 38 | 18.82 |
+| en_844x390 | etkinlik_talim | etiket | diamonds | 38 | 18.82 |
 | en_844x390 | etkinlik_talim | dugme | Play | 38 | 14.88 |
-| en_844x390 | brifing_5 | deger | 1 | 45 | 4.4 |
+| en_844x390 | brifing_5 | deger | 1 | 45 | 4.39 |
 | en_844x390 | brifing_32 | deger | 1 | 44 | 4.48 |
 | en_844x390 | brifing_32 | deger | 1 | 44 | 4.47 |
 | en_844x390 | guc | etiket | TOTAL POWER | 38 | 18.7 |
@@ -175,7 +172,7 @@
 | en_844x390 | secim | dugme | Defend | 35 | 14.88 |
 | en_844x390 | secim | govde | The other falls: the act’s commander mov | 35 | 8.99 |
 | en_844x390 | murekkep | etiket | ENDLESS Record: 0 | 37 | None |
-| en_844x390 | murekkep | etiket | DAILY BATTLE Giants March | 37 | None |
+| en_844x390 | murekkep | etiket | DAILY BATTLE Giants March | 36 | None |
 | en_844x390 | murekkep | etiket | HERALD Double today 3 left | 37 | None |
 | en_932x430 | brifing_5 | deger | 1 | 50 | 4.47 |
 | en_932x430 | brifing_16 | deger | 1 | 47 | 4.38 |
@@ -197,41 +194,41 @@
 | tr_844x390 | basarim | dugme | Ustalık | 37 | 17.96 |
 | tr_844x390 | etkinlik | dugme | Talimler | 36 | 17.96 |
 | tr_844x390 | etkinlik | govde | Gerçek savaşlar: rün, yıldız, yetenek ve | 37 | 14.08 |
-| tr_844x390 | etkinlik | etiket | GÜNÜN SAVAŞI | 37 | 18.42 |
-| tr_844x390 | etkinlik | etiket | 10. bölüm · günde bir | 37 | 14.42 |
-| tr_844x390 | etkinlik | etiket | Devler Yürüyor | 37 | 18.99 |
-| tr_844x390 | etkinlik | etiket | 40 hazine | 37 | 18.86 |
-| tr_844x390 | etkinlik | etiket | 50 elmas | 37 | 18.76 |
+| tr_844x390 | etkinlik | etiket | GÜNÜN SAVAŞI | 37 | 18.54 |
+| tr_844x390 | etkinlik | etiket | 10. bölüm · günde bir | 37 | 14.46 |
+| tr_844x390 | etkinlik | etiket | Devler Yürüyor | 37 | 19.01 |
+| tr_844x390 | etkinlik | etiket | 40 hazine | 37 | 18.85 |
+| tr_844x390 | etkinlik | etiket | 50 elmas | 37 | 18.83 |
 | tr_844x390 | etkinlik | dugme | Başla | 37 | 14.88 |
-| tr_844x390 | etkinlik | etiket | HAFTALIK SEFER | 37 | 18.55 |
+| tr_844x390 | etkinlik | etiket | HAFTALIK SEFER | 37 | 18.59 |
 | tr_844x390 | etkinlik | etiket | 32. bölüm · Cam Kale | 37 | 14.46 |
 | tr_844x390 | etkinlik | etiket | + Altın Kıtlığı | 37 | 19.03 |
-| tr_844x390 | etkinlik | etiket | 150 hazine | 37 | 18.88 |
-| tr_844x390 | etkinlik | etiket | 150 elmas | 37 | 18.81 |
+| tr_844x390 | etkinlik | etiket | 150 hazine | 37 | 18.81 |
+| tr_844x390 | etkinlik | etiket | 150 elmas | 37 | 18.83 |
 | tr_844x390 | etkinlik | dugme | Başla | 37 | 14.88 |
-| tr_844x390 | etkinlik | etiket | AKIN | 37 | 18.74 |
-| tr_844x390 | etkinlik | etiket | 32. bölüm · 6 hızlı dalga | 37 | 14.46 |
-| tr_844x390 | etkinlik | etiket | Kalan süre: 1 sa 29 dk | 37 | 19.0 |
-| tr_844x390 | etkinlik | etiket | 30 hazine | 37 | 18.85 |
-| tr_844x390 | etkinlik | etiket | 20 elmas | 37 | 18.77 |
+| tr_844x390 | etkinlik | etiket | AKIN | 37 | 18.87 |
+| tr_844x390 | etkinlik | etiket | 26. bölüm · 6 hızlı dalga | 37 | 14.46 |
+| tr_844x390 | etkinlik | etiket | Kalan süre: 3 sa 30 dk | 37 | 18.98 |
+| tr_844x390 | etkinlik | etiket | 30 hazine | 37 | 18.83 |
+| tr_844x390 | etkinlik | etiket | 20 elmas | 37 | 18.82 |
 | tr_844x390 | etkinlik | dugme | Başla | 37 | 14.88 |
 | tr_844x390 | etkinlik_talim | dugme | Seferler | 36 | 17.96 |
 | tr_844x390 | etkinlik_talim | govde | Her biri günde bir kez. Ödüller seferde  | 37 | 13.22 |
-| tr_844x390 | etkinlik_talim | etiket | DEMİRCİ ÖRSÜ | 37 | 8.54 |
-| tr_844x390 | etkinlik_talim | etiket | Thorgar’la demir döv | 37 | 14.45 |
+| tr_844x390 | etkinlik_talim | etiket | DEMİRCİ ÖRSÜ | 37 | 17.26 |
+| tr_844x390 | etkinlik_talim | etiket | Thorgar’la demir döv | 37 | 14.46 |
 | tr_844x390 | etkinlik_talim | etiket | İşaret altındayken vur | 37 | 18.91 |
-| tr_844x390 | etkinlik_talim | etiket | Demir tozu | 37 | 18.74 |
+| tr_844x390 | etkinlik_talim | etiket | Demir tozu | 37 | 18.75 |
 | tr_844x390 | etkinlik_talim | dugme | Oyna | 37 | 14.88 |
-| tr_844x390 | etkinlik_talim | etiket | OKÇU TALİMİ | 37 | 9.27 |
+| tr_844x390 | etkinlik_talim | etiket | OKÇU TALİMİ | 37 | 18.58 |
 | tr_844x390 | etkinlik_talim | etiket | Sarya’yla talim | 37 | 14.48 |
-| tr_844x390 | etkinlik_talim | etiket | 30 sn: hedeflere dokun | 37 | 18.94 |
-| tr_844x390 | etkinlik_talim | etiket | Hazine | 37 | 18.71 |
+| tr_844x390 | etkinlik_talim | etiket | 30 sn: hedeflere dokun | 37 | 18.91 |
+| tr_844x390 | etkinlik_talim | etiket | Hazine | 37 | 18.74 |
 | tr_844x390 | etkinlik_talim | dugme | Oyna | 37 | 14.88 |
-| tr_844x390 | etkinlik_talim | etiket | HAZİNE MAHZENİ | 37 | 8.62 |
-| tr_844x390 | etkinlik_talim | etiket | Eş kartları bul | 37 | 14.49 |
-| tr_844x390 | etkinlik_talim | etiket | Hepsini bulana elmas | 37 | 18.89 |
-| tr_844x390 | etkinlik_talim | etiket | Hazine | 37 | 18.84 |
-| tr_844x390 | etkinlik_talim | etiket | elmas | 37 | 18.78 |
+| tr_844x390 | etkinlik_talim | etiket | HAZİNE MAHZENİ | 37 | 17.43 |
+| tr_844x390 | etkinlik_talim | etiket | Eş kartları bul | 37 | 14.5 |
+| tr_844x390 | etkinlik_talim | etiket | Hepsini bulana elmas | 37 | 18.9 |
+| tr_844x390 | etkinlik_talim | etiket | Hazine | 37 | 18.82 |
+| tr_844x390 | etkinlik_talim | etiket | elmas | 37 | 18.83 |
 | tr_844x390 | etkinlik_talim | dugme | Oyna | 37 | 14.88 |
 | tr_844x390 | brifing_1 | deger | 1 | 43 | 4.43 |
 | tr_844x390 | brifing_5 | deger | 1 | 44 | 4.44 |
@@ -278,7 +275,13 @@
 | tr_844x390 | secim | govde | Kurtarılırsa: +20 başlangıç altını | 36 | 18.42 |
 | tr_844x390 | secim | dugme | Savun | 36 | 14.88 |
 | tr_844x390 | secim | govde | Öteki düşer: perdenin komutanı oraya yer | 36 | 8.95 |
-| tr_844x390 | murekkep | etiket | SONSUZ Rekor: 0 | 36 | None |
-| tr_844x390 | murekkep | etiket | GÜNÜN SAVAŞI Devler Yürüyor | 36 | None |
-| tr_844x390 | murekkep | etiket | HABERCİ Bugün çift · 3 kaldı | 36 | None |
+| tr_844x390 | murekkep | etiket | SONSUZ Rekor: 0 | 37 | None |
+| tr_844x390 | murekkep | etiket | GÜNÜN SAVAŞI Devler Yürüyor | 37 | None |
+| tr_844x390 | murekkep | etiket | HABERCİ Bugün çift · 3 kaldı | 37 | None |
+| tr_844x390 | harita_bas | etiket | SONSUZ Rekor: 0 | 37 | None |
+| tr_844x390 | harita_bas | etiket | GÜNÜN SAVAŞI Devler Yürüyor | 36 | None |
+| tr_844x390 | harita_bas | etiket | HABERCİ Bugün çift · 3 kaldı | 36 | None |
+| tr_844x390 | harita_dar | etiket | SONSUZ Rekor: 0 | 37 | None |
+| tr_844x390 | harita_dar | etiket | GÜNÜN SAVAŞI Devler Yürüyor | 37 | None |
+| tr_844x390 | harita_dar | etiket | HABERCİ Bugün çift · 3 kaldı | 37 | None |
 | tr_932x430 | brifing_32 | deger | 1 | 48 | 4.43 |
