@@ -7,129 +7,145 @@
  ],
  "ankraj": [
   1880,
-  760
+  640
  ],
  "kale_g": 440,
  "yuva_n": 12,
  "yuva_min": 12,
- "yuva_deneme": 600,
+ "yuva_deneme": 1500,
  "kollar": {
   "ana": [
    [
     -100,
-    190
+    400
    ],
    [
-    250,
-    220
+    -37,
+    413
    ],
    [
-    500,
-    300
+    27,
+    450
    ],
    [
-    680,
-    430
+    90,
+    508
+   ],
+   [
+    153,
+    578
+   ],
+   [
+    217,
+    652
+   ],
+   [
+    280,
+    722
+   ],
+   [
+    343,
+    780
+   ],
+   [
+    407,
+    817
+   ],
+   [
+    470,
+    830
+   ],
+   [
+    530,
+    818
+   ],
+   [
+    590,
+    782
+   ],
+   [
+    650,
+    726
+   ],
+   [
+    710,
+    653
    ],
    [
     770,
-    570
-   ],
-   [
-    820,
-    700
+    571
    ],
    [
     830,
-    760
+    484
    ],
    [
-    850,
-    835
+    890,
+    402
    ],
    [
-    905,
-    890
+    950,
+    329
    ],
    [
-    980,
-    910
+    1010,
+    273
    ],
    [
-    1055,
-    890
-   ],
-   [
-    1110,
-    835
+    1070,
+    237
    ],
    [
     1130,
-    760
+    225
    ],
    [
-    1130,
-    640
+    1194,
+    246
    ],
    [
-    1130,
-    520
+    1258,
+    305
    ],
    [
-    1150,
-    445
+    1321,
+    393
    ],
    [
-    1205,
-    390
+    1385,
+    497
    ],
    [
-    1280,
-    370
+    1449,
+    602
    ],
    [
-    1355,
-    390
+    1512,
+    690
    ],
    [
-    1410,
-    445
+    1576,
+    749
    ],
    [
-    1430,
-    520
-   ],
-   [
-    1430,
-    640
-   ],
-   [
-    1440,
-    730
-   ],
-   [
-    1475,
-    810
-   ],
-   [
-    1540,
-    865
-   ],
-   [
-    1620,
-    885
+    1640,
+    770
    ],
    [
     1705,
-    855
+    762
    ],
    [
-    1780,
-    805
+    1765,
+    738
+   ],
+   [
+    1825,
+    695
    ],
    [
     1880,
-    760
+    640
    ]
   ]
  },
@@ -192,27 +208,27 @@
    "nokta": [
     [
      0,
-     985
+     1010
     ],
     [
      500,
-     975
+     1000
     ],
     [
      1000,
-     995
+     1020
     ],
     [
      1500,
-     985
+     1005
     ],
     [
      1900,
-     995
+     1015
     ],
     [
      2304,
-     985
+     1005
     ],
     [
      2304,
@@ -235,28 +251,28 @@
    "tip": "poly",
    "nokta": [
     [
-     1960,
-     100
+     1940,
+     208
     ],
     [
      2304,
-     100
+     208
     ],
     [
      2304,
-     985
+     737
     ],
     [
-     2000,
-     985
+     2020,
+     737
     ],
     [
-     2030,
-     700
+     1970,
+     540
     ],
     [
-     1960,
-     420
+     1940,
+     340
     ]
    ],
    "renk": [
@@ -286,9 +302,9 @@
    "ad": "dev_ayak_cukuru",
    "tip": "elips",
    "nokta": [
-    400,
-    720,
-    95,
+    1010,
+    830,
+    100,
     60
    ],
    "renk": [
@@ -299,8 +315,8 @@
    "engel": "kacin"
   }
  ],
- "arazi_en": "an old stone-ruin valley of the forgotten giants and the temple of the Stone Sentinels: dark forest fills the top edge and the bottom edge; two weathered winged gargoyle statues stand on tall plinths among broken pillars, one near the road's first slope and one by the lower bend; in the upper right, above the castle road, lies the colossal fallen head of a giant statue half-buried in the earth (calm ground around it, plates avoid it); in the lower left a huge footprint hollow. The road enters at the left edge in the upper part of the picture, runs south-east down the valley slope, sweeps through the low ground at the bottom in a long soft curve, climbs north over a rise in the middle-right, comes down its far side and runs east along the bottom to the castle courtyard on the right: ONE continuous road, no junctions, no crossings; the open ground in the road's bends is calm ground where the tower plates go. Right third: the castle's rise and courtyard.",
- "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (upper part), runs south-east down the valley slope, sweeps through the low ground at the bottom in a long soft curve, climbs north over a rise in the middle-right, comes down its far side and runs east along the bottom to the courtyard on the right; no junctions, no forks, no crossings",
+ "arazi_en": "an old stone-ruin valley of the forgotten giants and the temple of the Stone Sentinels: dark forest fills the top edge and the bottom edge; weathered winged gargoyle statues stand on tall plinths among broken pillars on the open valley floor; in the upper right, above the castle road, lies the colossal fallen head of a giant statue half-buried in the earth (calm ground around it, plates avoid it); in the low centre a huge footprint hollow. The road enters at the left edge at middle height and runs through the valley floor in one wide soft S: down to the low ground at the lower left, up the long slope to a ridge in the upper middle, down again to the low ground at the lower right and up the last rise to the castle courtyard: ONE continuous road, no junctions, no crossings; the open ground in the road's bends is calm ground where the tower plates go. Right third: the castle's rise and courtyard.",
+ "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (middle height), sweeps in one wide soft S through the valley floor (down to the lower left, up to a ridge in the upper middle, down to the lower right) and rises to the courtyard on the upper right; no junctions, no forks, no crossings",
  "tam": {
   "odak": [
    1480,
@@ -397,38 +413,115 @@
    "donmuş derenin üstünde buğu"
   ],
   "kollar_ek": {
-   "ust": {
+   "yan": {
     "bas": [
      [
       -100,
-      880
+      110
      ],
      [
-      250,
-      890
+      0,
+      110
      ],
      [
-      550,
-      915
+      46,
+      117
      ],
      [
-      800,
-      920
+      88,
+      139
      ],
      [
-      900,
-      915
+      121,
+      172
+     ],
+     [
+      143,
+      214
+     ],
+     [
+      150,
+      260
+     ],
+     [
+      150,
+      320
+     ],
+     [
+      157,
+      366
+     ],
+     [
+      179,
+      408
+     ],
+     [
+      212,
+      441
+     ],
+     [
+      254,
+      463
+     ],
+     [
+      300,
+      470
+     ],
+     [
+      423,
+      470
+     ],
+     [
+      478,
+      462
+     ],
+     [
+      528,
+      440
+     ],
+     [
+      621,
+      383
+     ],
+     [
+      714,
+      325
+     ],
+     [
+      807,
+      268
+     ],
+     [
+      862,
+      243
+     ],
+     [
+      922,
+      232
+     ],
+     [
+      950,
+      231
      ]
     ],
-    "katil": 10
+    "katil": 19
    }
   },
   "yasak_daire": [
    [
-    950,
-    895,
+    1070,
+    237,
     252
    ]
-  ]
- }
+  ],
+  "yol_en": "TWO road arms: the main S road enters at the LEFT edge (middle height) as before; a second arm enters at the UPPER-LEFT corner, runs down along the left edge, then east along the high ground and joins the main road just before the ridge in the upper middle in a soft Y; both continue as one road down to the castle; no crossings"
+ },
+ "sablon": "K",
+ "kale_konum": "sag ust",
+ "giris": "tam: sol; donus: sol + sol-ust kose (yan kol)",
+ "plaka_marj": 116,
+ "plaka_marj_x": 116,
+ "bant_zorunlu": true,
+ "yuva_tohum_say": 10,
+ "yuva_cv_min": 0.05
 }

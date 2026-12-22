@@ -21,9 +21,9 @@ Giriş = yol başlangıcı (sol / sol-üst köşe / sol-alt köşe); dönüşte 
 | s7_donus | 15 | G halka (plan) | sag orta (plan) | - |
 | s8_donus | 16 | F kıyı/uçurum kenarı (plan) | ust orta (plan) | - |
 | s9_tam | 17 | I labirent bahçe/mezar sıraları (plan) | sag orta (plan) | - |
-| s10_tam | 18 | K vadi tabanı geniş S + yan kol (plan) | sag ust (plan) | - |
+| s10_tam | 18 | K vadi tabanı geniş S + yan kol | sag ust | sol |
 | s9_donus | 19 | I labirent bahçe/mezar sıraları (plan) | sag orta (plan) | - |
-| s10_donus | 19 | K vadi tabanı geniş S + yan kol (plan) | sag ust (plan) | - |
+| s10_donus | 19 | K vadi tabanı geniş S + yan kol | sag ust | sol, sol-üst |
 | s11_tam | 21 | E iki giriş Y birleşme (plan) | sag ust (plan) | - |
 | s12_tam | 22 | D serpantin (plan) | sag orta (plan) | - |
 | s11_donus | 23 | E iki giriş Y birleşme (plan) | sag ust (plan) | - |

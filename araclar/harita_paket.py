@@ -106,6 +106,7 @@ def yerlestir(S, V, kat, yol, kb, tohum=7):
             if len(cv) / toplam < S.get("yuva_cv_min", 0.095): continue
             if any(plaka_cakisir(s, k) for k in engel): continue
             if odak and DK.rect_cakis(DK.pl_rect(s), tuple(odak), 6): continue
+            if odak and S.get('bant_zorunlu') and DK.rect_cakis((x - KULE_KUTU[0] / 2, y - KULE_KUTU[1] + 30, x + KULE_KUTU[0] / 2, y + 30), tuple(odak), 0): continue   # N209(b)
             if any(math.hypot(x - q[0], y + 24 - q[1]) < q[2] for q in V.get('yasak_daire', [])): continue   # katilim/bukum noktasindan uzak tut (plaka merkezi)
             cand.append((x, y, cv))
     N = S.get('yuva_n', 12); import random
