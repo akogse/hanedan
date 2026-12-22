@@ -74,6 +74,21 @@ def _www_webp_ayikla():
     out += [f'doğrudan kullanılıyor: {w}' for w in liste if re.search(r'\.src = "' + re.escape(w) + '"', oyun())]
     return out
 
+@kontrol('www_ktx2_yetim', 'N186: mağaza paketine tablolarda adı geçmeyen .ktx2 girerse boyut boşa gider; www_hazirla.js yetimleri atmalı ve ayıklama yalnız index.html başvurusuna bakmalı')
+def _www_ktx2_yetim():
+    j = open(yol('araclar', 'www_hazirla.js'), encoding='utf-8').read()
+    out = []
+    if 'yetim ktx2' not in j or 'ih.includes(r)' not in j: out.append('www_hazirla.js yetim ktx2 ayıklaması yok')
+    # yetim sayısı sınırı: yeni sayfa eklenirken tablo güncellenmezse burada görünür
+    ktx = set()
+    for ad in ('KTX', 'KTXT'):
+        m = re.search(r'(?m)^var %s = (\{.*?\});' % ad, oyun())
+        for k, v in (json.loads(m.group(1)) if m else {}).items(): ktx.add((v[0] if isinstance(v, list) else v).split('?')[0])
+    import glob
+    yet = [f for f in glob.glob(yol('assets', 'ktx') + '/**/*.ktx2', recursive=True) if os.path.relpath(f, yol('')).replace(os.sep, '/') not in ktx]
+    if len(yet) > 4: out.append(f'tabloda olmayan ktx2 sayısı arttı: {len(yet)} (beklenen <= 4)')
+    return out
+
 var('t_video_yikim_yaris', 'N173-H: ilk kare gelmeden bırakılan açılış videosunun dokusu "__MISSING" idi, silinince TextureManager.get undefined döndü (HATA #1 reading key, Android emülatörü)',
     r'filter\(\(k\) => k && !k\.startsWith\("__"\) && this\.textures\.exists\(k\)\)', r'r\?\.key === "__MISSING"')
 var('brifing_tween_hedefsiz', 'Brifingde durdurulmuş tween (targets yok) hata paneli açıyordu', r'getTweens\(\)\.forEach\(\(tw\) => tw\.targets\?\.some\(')

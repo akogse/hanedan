@@ -18,6 +18,11 @@ if (!process.env.HK_TAM_WWW) {
   for (const f of gez(hedef)) if (f.endsWith(".webm") && fs.existsSync(f.slice(0, -5) + ".mp4")) { webmB += fs.statSync(f).size; webm++; fs.rmSync(f); }
   let wp = 0, wpB = 0;
   for (const w of JSON.parse(fs.readFileSync(path.join(kok, "araclar", "webp_ayikla.json"), "utf8"))) { const f = path.join(hedef, w); if (fs.existsSync(f)) { wpB += fs.statSync(f).size; wp++; fs.rmSync(f); } }
+  // N186: KTX/KTXT tablolarında (index.html'de dizge olarak geçen) adı olmayan yetim .ktx2 dosyaları (sayfa tanımı yok) pakete girmez
+  const ih = fs.readFileSync(path.join(hedef, "index.html"), "utf8");
+  let yt = 0, ytB = 0;
+  for (const f of gez(path.join(hedef, "assets", "ktx"))) if (f.endsWith(".ktx2")) { const r = path.relative(hedef, f).split(path.sep).join("/"); if (!ih.includes(r)) { ytB += fs.statSync(f).size; yt++; fs.rmSync(f); } }
+  console.log("ayiklandi: yetim ktx2 " + yt + " (" + (ytB / 1048576).toFixed(1) + " MB)");
   console.log("ayiklandi: webp " + wp + " (" + (wpB / 1048576).toFixed(1) + " MB), webm " + webm + " (" + (webmB / 1048576).toFixed(1) + " MB)");
 }
 // N113: hata raporlama DSN'si ve sürüm etiketi derleme ortamından gelir (kodda ve depoda yok). SENTRY_DSN boşsa raporlama kapalıdır.
