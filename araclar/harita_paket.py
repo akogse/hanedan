@@ -1,103 +1,346 @@
-# N186: Paket 11c-2.. yeniden boyama girdi paketleri (görsel çizmez). Her harita için: tuval/düzen/oyun alanı/maske (harita_tuval.uret), ortak stil kesiti (harita_stil: s8t), istem.md (TR+EN), çıktı adı kuralı.
-# Kullanım: python -E araclar/harita_paket.py gun1|gun2|<anahtar,anahtar>   -> notlar/inceleme/paket11/11c2/<gun>/<harita>/
-import json, os, shutil, sys
+# N201: harita yenileme TEK KOMUT paketi (kroki + arazi + yol + yuva + kale kılavuzu + EN istem). Görsel ÇİZMEZ (yalnız kılavuz); ChatGPT resmi çizer.
+# Kullanım:  python -X utf8 -E araclar/harita_paket.py s1_tam [s1_donus ...] [--olc] [--zorla]
+#            python -X utf8 -E araclar/harita_paket.py --video s1_tam      (resim onaylandıktan sonra: video istemi + maske)
+# Girdi: araclar/harita_tasarim/s<N>.json (insan-tasarımı noktalar: yol, ankraj, arazi katmanları, odak, hikâye; tam ve dönüş AYNI yer = ortak arazi/yol/yuva, farklı an).
+# Çıktı: notlar/inceleme/paket11/<harita>/  kroki_1536_arazi.png (ChatGPT kılavuzu, yazısız, kale yarı saydam gerçek ölçekte), kroki_aciklamali.png, kale_referans.png,
+#        stil_plaka_yol_s8t.jpg, atmosfer_1536.jpg (şimdiki sahne), istem.md (EN + TR özet), OKU.md, duzen.json, olcum.json, yol_/yuva_ (bot32 biçimi).
+# G8 ölçümü = araclar/harita_g8.olc (tek harita) + yapılabilirlik 8 madde; İHLALLİ kroki pakete GİRMEZ (çıkış 2, --zorla ile yine de yaz).
+# Ölçek: dünya = (resim_x*1.5, resim_y*1.5-240), tuval 1536x1024; W=1920; plaka 230x106 (spot y = plaka merkezi y-24); kale kutusu = ankraj + (-0.115G,-0.915G).. (+0.885G,+0.085G).
+import json, math, os, re, shutil, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import harita_denetim as HD, harita_tuval as TV
-KOK = HD.KOK
-GUN = {'gun1': [14, 10, 4], 'gun2': [16, 8, 7, 15, 1, 9, 11, 13]}
-ALAN = {14: ([60, 1110], 'öneri A (onay_bekleyen "Tasarım kararı"): alan [60,1110]; alt kol girişi alt menünün arkasında başlar')}   # onaya bağlı; onay gelmezse mevcut alan (-36,1320)
-def hikaye_bolumu(no, en=False):
-    """N189: dönüş haritasının bölüm anlatısı (araclar/hikaye_dolgu.json; anahtar = bölüm no = 2*harita). Yoksa 'ANLATI YOK' uyarısı: inceleyen onaylamadan paket gönderilmez."""
-    try: H = json.load(open(os.path.join(KOK, 'araclar', 'hikaye_dolgu.json'), encoding='utf-8'))
-    except Exception: H = {}
-    h = H.get(str(2 * no))
-    if not h: return f"> **ANLATI YOK**: bölüm {2 * no} için `araclar/hikaye_dolgu.json` girdisi yok (3 cümle + nesne listesi: hikaye32.py'den çıkarılıp inceleyen onayına sunulacak). Bu paket anlatısız GÖNDERİLMEZ."
-    if en: return '> THE STORY OF THIS MAP: ' + ' '.join(h['en']) + '\n>\n> (Object list, TR: ' + ' '.join(h['nesneler']) + ' ' + h['yok'] + ')'
-    return '> BU HARİTANIN HİKÂYESİ: ' + ' '.join(h['tr']) + '\n>\n' + '\n'.join('> - ' + n for n in h['nesneler']) + '\n> - YOK: ' + h['yok'] + '\n> - ' + h['atmosfer']
+import tablo_yerlesim as TY, yuva_yarar as Y, harita_denetim as HD, harita_g8 as G8, duzen_krokisi as DK
+from PIL import Image, ImageDraw
+KOK = HD.KOK; TASARIM = os.path.join(KOK, 'araclar', 'harita_tasarim'); CIKTI = os.path.join(KOK, 'notlar', 'inceleme', 'paket11')
+W = 1920.0; KT = 1 / 1.5; YOL_EN = 60.0; GIRIS_SN_HIZLI = 3.8; HIZLI = 135.0
+SAFE_X = (408, 1896); SAFE_Y = (10, 947)
+PL_W, PL_H = 230.0, 106.0
+def P(x, y): return (x * KT, (y + 240) * KT)
+def bolum_adi(h, tur): return f'harita_stage{h}_{tur}'
+EN_AD = {}   # yer adı (EN) oyun.js'den
+def yer_adlari(h, tur):
+    s = HD.oyun_metni(); k = ('donus.' if tur == 'donus' else 'stage.') + str(h)
+    m = re.findall(r'"' + re.escape(k) + r'": "([^"]+)"', s)
+    return (m[0], m[1] if len(m) > 1 else m[0])
 
-HAVA_TR = {'gece': 'gece', 'firtina': 'fırtına', 'kis': 'kış'}
+# ---- geometri
+def nokta_poly(p, poly): return DK.nokta_poligon(p, poly)
+def poly_kenar_mesafe(p, poly): return 0.0 if nokta_poly(p, poly) else min(DK.en_yakin_cizgi(p, DK.polyline_ince(poly + [poly[0]], 8)) for _ in [0])
+def katman_mesafe(p, k):
+    """noktanın katman KENARINA uzaklığı (içeride 0)"""
+    t = k['tip']
+    if t == 'poly': return poly_kenar_mesafe(p, [tuple(q) for q in k['nokta']])
+    if t == 'cizgi': return max(0.0, DK.en_yakin_cizgi(p, DK.polyline_ince([tuple(q) for q in k['nokta']], 8)) - k.get('en', 60) / 2)
+    if t == 'rect':
+        x0, y0, x1, y1 = k['nokta']; return math.hypot(max(x0 - p[0], 0, p[0] - x1), max(y0 - p[1], 0, p[1] - y1))
+    if t == 'elips':
+        cx, cy, rx, ry = k['nokta']; d = math.hypot((p[0] - cx) / rx, (p[1] - cy) / ry); return max(0.0, (d - 1) * min(rx, ry))
+def plaka_cakisir(s, k, pay=6):
+    pr = DK.pl_rect(s); t = k['tip']
+    pts = [(pr[0], pr[1]), (pr[2], pr[1]), (pr[0], pr[3]), (pr[2], pr[3]), (s[0], s[1]), (s[0], s[1] + 24)]
+    if t == 'poly': return any(nokta_poly(q, [tuple(r) for r in k['nokta']]) for q in pts)
+    if t == 'rect': x0, y0, x1, y1 = k['nokta']; return DK.rect_cakis(pr, (x0, y0, x1, y1), pay)
+    if t == 'elips': return any(katman_mesafe(q, k) < pay for q in pts + [(pr[0], s[1] + 24), (pr[2], s[1] + 24)])
+    if t == 'cizgi': return any(katman_mesafe(q, k) < pay for q in pts + [(pr[0], s[1] + 24), (pr[2], s[1] + 24), (s[0], pr[1]), (s[0], pr[3])])
 
-def kol_metni(d, en=False):
-    """yolun kenardan giren kolları (başlangıç noktasından): sol/üst/alt; hepsi ortak noktada birleşip sağdaki kale önü düzlüğüne"""
-    yon = []
-    for p in d['paths']:
-        x, y = p[0]
-        yon.append('sol' if x <= 10 else 'üst' if y < 120 else 'alt' if y > 1250 else 'sağ')
-    ad = {'sol': ('left edge', 'sol kenar'), 'üst': ('top', 'üst kenar'), 'alt': ('bottom', 'alt kenar'), 'sağ': ('right', 'sağ')}
-    tek = len(set(map(tuple, (p[-3:] for p in d['paths'])))) == 1
-    uniq = []
-    for y in yon:
-        if y not in uniq: uniq.append(y)
-    n = len(d['paths'])
-    if en: return f"{n} path(s) enter from the " + ', '.join(ad[y][0] for y in yon) + (' and merge before running' if n > 1 and tek else '') + " to the large flat forecourt on the right"
-    return f"{n} yol kolu " + ', '.join(ad[y][1] for y in yon) + (' kenarından girip birleşir ve' if n > 1 and tek else ' kenarından girer ve') + " sağdaki büyük düz kale önü düzlüğüne uzanır"
+def spec_yukle(h, tur):
+    S = json.load(open(os.path.join(TASARIM, f's{h}.json'), encoding='utf-8')); V = S[tur]
+    kat = [k for k in S['arazi'] if k.get('yalniz', tur) == tur] + [k for k in V.get('arazi_ek', [])]
+    return S, V, kat
 
-def istem(no, d, pre, hava, N, alan_not):
-    ad = f'tablo_stage{no}_donus_yeni.png'; hv = HAVA_TR.get(hava, hava)
-    tr = f"""> Dört görsel ekledim. (1) Şimdiki {hv} savaş sahnesi: atmosferi, gökyüzünü, uzak plan ve ufku, dekoru (çit, ateş, duman, kaya, ağaç, kristal; sahnede ne varsa), ışığı ve rengi AYNEN koru. (2) Sadece düzen kılavuzu: kahverengi şerit yolun TAM konumu ve genişliğidir ({kol_metni(d)}), gri elipsler {N} plakanın TAM yeridir, sağdaki büyük kutu yolun bittiği kale önü düzlüğüdür. (3) Aynı düzenin sahne üzerindeki numaralı hâli. (4) Yol ve plaka stil referansı (başka bir haritadan kesit): yolun zeminle kaynaşması ve taş halkalı plaka dili.
->
-> Şimdiki sahneyi bu düzene göre YENİDEN BOYA, tek bir bütün resim olarak: yol sahnenin içine boyanmış olsun, üzerine yapıştırılmış bir doku ya da şerit gibi görünmesin. Yolun kenarları çevre zeminle (toprak, çamur, taş, kar ya da sahnede ne varsa), çit/ağaç köküyle kaynaşsın (yumuşak, düzensiz kenar; keskin kesik çizgi yok); yol yüzeyinde tekerlek izi, ayak izi, çamur, çakıl olsun; yolun rengi ve doku inceliği çevre zeminle aynı ışıkta ve aynı ayrıntı düzeyinde olsun (düz, bulanık, dokusuz şerit olmasın). Dokuda TEKRAR, AYNA ya da simetri kopyası OLMASIN; yol kolları birbirinin aynası gibi görünmesin, birleşme/kesişme noktası artı ya da yıldız işareti gibi durmasın, doğal bir kavşak olsun.
->
-> {N} plakanın her birini kılavuzdaki gri elipsin yerine, 4. görseldeki taş halkalı plakalarla AYNI dilde boya: perspektifle yatık elips, çevresi taş çerçeveli, içi kaldırım taşı, kenarında zeminin taşa karışması, plakanın altında zemine oturan yumuşak gölge. Plakalar çevre zeminden net ayrılsın (koyu taş çerçeve ve gölge; koyu zeminde bile görünür), gri disk kopyası gibi birbirinin aynısı olmasın: her plakada taşların dizilişi farklı olsun, ama boy ve konum kılavuzdakiyle aynı kalsın (elips 307x141 piksel / 3072x2048 ölçeğinde).
->
-> Yol sağda, kale önü düzlüğünde (sağdaki büyük kutu) boyalı olarak BİTSİN: yol eriyip soluk bir daireye dönüşmesin; düzlük yolla aynı toprak/zemin malzemesinden, kenarları çevreyle kaynaşan düz bir avlu olsun, içinde ağaç, kaya, çit, plaka, yazı ya da yapı OLMASIN (oyun oraya kale çizer). Kutunun içini boş ve sakin bırak.
->
-> Yeni yapı, insan, hayvan, yazı, logo, ek yol, ek plaka ekleme. Plaka sayısı tam {N}. Kılavuz çizgileri, numaralar, kutu ya da renkli işaretler sahnede GÖRÜNMESİN. Ekranın kenarlarındaki %8'lik şeritte önemli detay (yol, plaka) olmasın; manzara kenarlara doğru kesintisiz sürsün. Çıktı: tek PNG, 3:2 (3072x2048 ya da verebildiğin en büyük 3:2), sıkıştırmasız."""
-    en = f"""> I attached four images. (1) The current {hava} battle scene: keep its atmosphere, sky, background and horizon, decor (fences, fires, smoke, rocks, trees, crystals, whatever is there), lighting and colour EXACTLY. (2) A layout-only guide: the brown band is the EXACT position and width of the road ({kol_metni(d, True)}), the grey ellipses are the EXACT places of {N} plates, the large box on the right is the flat forecourt where the road ends in front of the castle. (3) The same layout numbered over the scene. (4) A style reference crop from another map: how the road blends with the ground, and the stone-ring plate language.
->
-> REPAINT the current scene to follow this layout, as ONE single, whole painting: the road must be painted INTO the scene, not look like a texture or strip pasted on top. Road edges must blend with the surrounding ground (soil, mud, stone, snow or whatever is there) and with fences/roots (soft irregular edges, no sharp cut lines); the road surface should show wheel ruts, footprints, mud, gravel; its colour and texture detail must match the ground in the same light and the same level of detail (not a flat, blurry, textureless strip). NO tiling, NO mirrored or symmetric texture copies; road arms must not mirror each other and the junction must not look like a plus or star: make it a natural fork/crossing.
->
-> Paint each of the {N} plates at the guide ellipse's place in the SAME visual language as the plates in image 4: a perspective-tilted ellipse, stone-framed, cobblestone inside, ground blending into the stone at the rim, and a soft contact shadow so it sits on the ground. Plates must clearly separate from the ground (dark stone frame and shadow; visible even on dark ground) and must not be identical grey-disc copies: stone layout differs per plate, but size and position match the guide (ellipse 307x141 px at 3072x2048).
->
-> The road must END, painted, on the right in the castle forecourt (the large box): it must not fade into a pale circle; make the forecourt a flat yard of the same ground material as the road, blending at its edges, with NO trees, rocks, fences, plates, text or buildings inside (the game draws the castle there). Keep the box interior empty and calm.
->
-> Do not add buildings, people, animals, text, logos, extra roads or extra plates. Exactly {N} plates. Guide lines, numbers, boxes or coloured marks must NOT appear in the scene. Keep important details (road, plates) out of the outer 8% strip at the left and right edges; let the landscape continue to the edges. Output: a single PNG, 3:2 (3072x2048 or the largest 3:2 you can give), uncompressed."""
-    return f"""# Paket 11c-2 / {pre}: {no}. harita dönüş yeniden boyama (N186; şablon 11c-1 prototipi, `../../11c1/istem.md`)
+def yollar(S):
+    ku = [tuple(p) for p in S.get('kuyruk', [])]
+    return {k: [tuple(p) for p in TY.catmull([tuple(q) for q in v] + ku)] for k, v in S['kollar'].items()}
 
-Üretildi: `python -E araclar/harita_paket.py` (görsel çizilmedi). Anahtar: `harita_stage{no}_donus`, {N} plaka, hava: {hv}. Kale kutusu = kale görselinin kapladığı alan (oyun orada kale çizer).
+def kale_kutu(S):
+    ax, ay = S['ankraj']; G = S.get('kale_g', 440)
+    kb = (ax - 0.115 * G, ay - 0.915 * G, ax + 0.885 * G, ay + 0.085 * G); avlu = (kb[0], ay - 0.30 * G, kb[2], kb[3])
+    return kb, avlu
 
-## ChatGPT'ye verilecek dosyalar (yükleme sırası)
-1. `{pre}_simdiki.jpg` (şimdiki sahne: korunacak atmosfer)
-2. `{pre}_duzen_temiz_1536.jpg` (sadece düzen: yol şeridi, plaka elipsleri, kale önü düzlüğü kutusu)
-3. `{pre}_ref_duzen_1536.jpg` (numaralı düzen + 4 ekran oranının görüş bandı; TURUNCU numara = eski yerinden uzağa (>400 birim) taşınan yeni plaka yeri)
-4. `../../ortak/s8t_stil_plaka_yol.jpg` (ORTAK stil kesiti: s8 tam, boyalı yol + taş halkalı plaka; kesitteki kahraman, can barı ve kale kenarı yok sayılır)
-İsteğe bağlı: `{pre}_oyun_alani_1536.jpg` (görüş dışı karartılmış).
-{('NOT (alan bandı): ' + alan_not) if alan_not else ''}
+def yerlestir(S, V, kat, yol, kb):
+    mr = Y.menziller(); R = max(v[0] for v in mr.values()); R1 = mr['archer'][0]
+    cells = {}
+    for c in yol.values():
+        for x, y in c: cells.setdefault(Y._hucre(x, y), (x, y))
+    cl = list(cells.values()); toplam = len(cl)
+    gir = []
+    for c in yol.values():
+        L = DK.uzun(c); need = max(0.15 * L, GIRIS_SN_HIZLI * HIZLI); acc = 0
+        for a, b in zip(c, c[1:]):
+            acc += math.dist(a, b)
+            if acc > need: break
+            gir.append(b)
+    odak = V.get('odak'); engel = [k for k in kat if k.get('engel', 'kacin') != 'yok']
+    cand = []
+    for x in range(SAFE_X[0] + 115, SAFE_X[1] - 114, 12):
+        for y in range(SAFE_Y[0] + 29, SAFE_Y[1] - 77, 12):
+            s = (x, y)
+            if kb[0] - 125 <= x <= kb[2] + 125 and kb[1] - 60 <= y <= kb[3] + 60: continue
+            if any((x - p[0]) ** 2 + ((y - p[1]) * Y.HAT) ** 2 <= (R + 5) ** 2 for p in gir): continue
+            d = min(math.hypot(px - x, (py - y) * Y.HAT) for px, py in cl)
+            if d < 125 or d > 300: continue
+            cv = {Y._hucre(px, py) for px, py in cl if (px - x) ** 2 + ((py - y) * Y.HAT) ** 2 <= R1 ** 2}
+            if len(cv) / toplam < 0.08: continue
+            if any(plaka_cakisir(s, k) for k in engel): continue
+            if odak and DK.rect_cakis(DK.pl_rect(s), tuple(odak), 6): continue
+            cand.append((x, y, cv))
+    sec = []; tut = {}
+    N = S.get('yuva_n', 12)
+    while len(sec) < N:
+        best = None
+        for x, y, cv in cand:
+            if any(((x - qx) / 250.0) ** 2 + ((y - qy) / 126.0) ** 2 < 1 for qx, qy in sec): continue
+            g = sum(1.0 / (1 + tut.get(c, 0)) for c in cv)
+            if best is None or g > best[0]: best = (g, x, y, cv)
+        if not best or best[0] < 0.004 * toplam: break
+        sec.append((best[1], best[2]))
+        for c in best[3]: tut[c] = tut.get(c, 0) + 1
+    return sec, len(cand)
 
-## Hikâye dolgusu (N189: istemin BAŞINA konur; inceleyen onayı: {'bekliyor' if 'ANLATI YOK' in hikaye_bolumu(no) else 'bkz. hikaye_dolgu.json durum'})
-{hikaye_bolumu(no)}
+def dd_yap(S, V, yol, spots):
+    G = S.get('kale_g', 440)
+    return dict(tur='donus', paths=[[(round(x), round(y)) for x, y in c[::12]] + [tuple(map(round, c[-1]))] for c in yol.values()], spots=[tuple(s) for s in spots], mines=[], kale=G, ex=0)
 
-## İstem (Türkçe)
-{tr}
+def yaklasma_acisi(S, yol):
+    ax, ay = S['ankraj']; out = {}
+    for k, c in yol.items():
+        son = c[-1]; ara = [p for p in c if math.dist(p, son) >= 110][-1]; dx, dy = son[0] - ara[0], son[1] - ara[1]
+        a = math.degrees(math.atan2(-dy, dx)); hedef = math.degrees(math.atan2(0.43, 1.0))   # köprü ekseni: sol-aşağıdan sağ-yukarı, eğim ~0,43
+        out[k] = dict(uc_ankraj_mesafe=round(math.dist(son, (ax, ay)), 1), aci=round(a, 1), hedef=round(hedef, 1), sapma=round(abs(a - hedef), 1))
+    return out
 
-## Prompt (English; BAŞINA yukarıdaki 'THE STORY OF THIS MAP' eklenir)
-{hikaye_bolumu(no, True)}
+def yapilabilirlik(S, V, kat, yol, spots, kb):
+    r = {}; kac = [k for k in kat if k.get('engel', 'kacin') == 'kacin']; gec = [k for k in kat if k.get('engel') == 'gec']
+    d = {}
+    for kk, c in yol.items():
+        d[kk] = {k['ad']: round(min(katman_mesafe(p, k) for p in c[::3])) for k in kac + gec}
+    r['1_yol_bosluk (engel kenarina; >=70)'] = d
+    ih1 = [f'{kk}:{ad}={v}' for kk, dd in d.items() for ad, v in dd.items() if v < 70 and not any(k['ad'] == ad and k.get('engel') == 'gec' for k in kat)]
+    for k in gec:   # nehir vb.: yalnız spec'teki geçit/köprü noktasında geçilir
+        for kk, c in yol.items():
+            gc = [p for p in c[::3] if katman_mesafe(p, k) < 8]
+            if gc and not S.get('kopru'): ih1.append(f'{kk}:{k["ad"]} gecit/kopru tanimsiz')
+    r['1_ihlal'] = ih1
+    ck = []
+    for i, s in enumerate(spots):
+        for k in kat:
+            if k.get('engel', 'kacin') != 'yok' and plaka_cakisir(s, k): ck.append((i + 1, k['ad']))
+        if V.get('odak') and DK.rect_cakis(DK.pl_rect(s), tuple(V['odak']), 6): ck.append((i + 1, 'odak'))
+    r['2_plaka_engel_cakisma'] = ck
+    gu = {}
+    for ad, o in DK.ORANLAR:
+        k = DK.kamera(o); ih = []; sx0, sx1 = k['guvenli_x']; sy0, sy1 = k['guvenli_y']
+        for i, s in enumerate(spots):
+            pr = DK.pl_rect(s)
+            if pr[0] < sx0 or pr[2] > sx1 or pr[1] < sy0 or pr[3] > sy1: ih.append(f'plaka{i + 1}')
+        od = V.get('odak')
+        if od and not (od[0] >= sx0 and od[2] <= sx1 and od[1] >= sy0 and od[3] <= sy1): ih.append('ODAK')
+        gir = {}
+        for kk, c in yol.items():
+            gor = [i for i, p in enumerate(c) if k['gor_x'][0] <= p[0] <= k['gor_x'][1] and k['guvenli_y'][0] <= p[1] <= k['guvenli_y'][1]]
+            if gor and gor[0] > 0:
+                on = c[gor[0] - 1]
+                if k['gor_x'][0] <= on[0] <= k['gor_x'][1]: ih.append(f'GIRIS_HUD_{kk}')   # giriş üst/alt HUD bandından (N202): kenardan değil bandın altından görünür oluyor
+            if gor: gir[kk] = dict(ilk_gorunen=[round(c[gor[0]][0]), round(c[gor[0]][1])], gorunen_yol=round(sum(math.dist(c[i], c[i + 1]) for i in gor if i + 1 < len(c))))
+        gu[ad] = dict(ihlal=ih, giris=gir, gor_x=k['gor_x'])
+    r['3_guvenli_alan'] = gu
+    r['4_isik'] = 'metin: ust-sol yumusak isik (istemde, kale/kule sprite ile ayni)'
+    r['5_olcek'] = 'metin: istemde olcek cumlesi (goblin<insan<araba, kopru ~2 yol genisligi)'
+    r['6_okunurluk'] = 'metin: istemde >=3:1 sarti; resim gelince olculur (harita_denetim)'
+    kh = V.get('kale_hava'); r['7_tint'] = f'kale sprite: kale_buyuk{"_" + kh if kh else ""}; harita tint yok (resim kendi mevsimini tasir)'
+    if V.get('odak'):
+        od = V['odak']; mind = min(math.hypot(max(od[0] - p[0], 0, p[0] - od[2]), max(od[1] - p[1], 0, p[1] - od[3])) for c in yol.values() for p in c[::3])
+        r['8_ucan_odak_yol_mesafe'] = round(mind); r['8_ihlal'] = mind < 117
+    return r
+
+def olc(S, V, kat, yol, spots, kb):
+    mr = Y.menziller(); dd = dd_yap(S, V, yol, spots); g = G8.olc('s', dd, mr); an = Y.analiz(dd, mr)
+    pc = [s['okcu1_pct'] for s in an['yuvalar']]
+    hiz = []
+    for kk, c in yol.items():
+        R = max(v[0] for v in mr.values()); acc = 0; ilk = None
+        for a, b in zip(c, c[1:]):
+            acc += math.dist(a, b)
+            if any((b[0] - sx) ** 2 + ((b[1] - sy) * Y.HAT) ** 2 <= R * R for sx, sy in spots): ilk = acc; break
+        hiz.append(dict(kol=kk, uzunluk=round(DK.uzun(c)), uzun_W=round(DK.uzun(c) / W, 2), ilk_menzile_birim=None if ilk is None else round(ilk), sn_hizli135=None if ilk is None else round(ilk / HIZLI, 1), sn_yavas58=None if ilk is None else round(ilk / 58, 1)))
+    r = dict(g8=g, yuva_sayisi=len(spots), yuva_gereksiz=len(an['gereksiz']), yuva_cakisan=len(an['cakisan']), okcu_pay_min=min(pc), okcu_pay_ort=round(sum(pc) / len(pc), 1), kollar=hiz, yaklasma=yaklasma_acisi(S, yol), yapilabilirlik=yapilabilirlik(S, V, kat, yol, spots, kb))
+    ihlal = []
+    for c, v in g['ihlal'].items():
+        if v: ihlal.append(f'G8 {G8.KAT_AD[c]}: {v}')
+    if any(h['sn_hizli135'] is not None and h['sn_hizli135'] < GIRIS_SN_HIZLI for h in hiz): ihlal.append('G8a: ilk menzile giris < 3,8 sn (hizli birim)')
+    for kk, a in r['yaklasma'].items():
+        if a['uc_ankraj_mesafe'] > 12 or a['sapma'] > 25: ihlal.append(f'yol ucu kopru ayagina oturmuyor ({kk}: mesafe {a["uc_ankraj_mesafe"]}, aci sapma {a["sapma"]})')
+    y = r['yapilabilirlik']; ihlal += [f'yapilabilirlik 1: {x}' for x in y['1_ihlal']] + [f'yapilabilirlik 2: {x}' for x in y['2_plaka_engel_cakisma']]
+    for ad, gv in y['3_guvenli_alan'].items():
+        if gv['ihlal']: ihlal.append(f'yapilabilirlik 3 ({ad}): {gv["ihlal"]}')
+    if y.get('8_ihlal'): ihlal.append('yapilabilirlik 8: odak yola < 117 birim')
+    if r['yuva_gereksiz'] or r['yuva_cakisan']: ihlal.append(f'G8c yuva: gereksiz {r["yuva_gereksiz"]}, cakisan {r["yuva_cakisan"]}')
+    if len(spots) < S.get('yuva_min', 12): ihlal.append(f'yuva sayisi {len(spots)} < {S.get("yuva_min", 12)} (zirh stratejisi dusuyor, baglama_sonuc.md)')
+    r['ihlal'] = ihlal
+    return r
+
+# ---- çizim
+def kale_sprite(V, G):
+    kh = V.get('kale_hava'); f = os.path.join(KOK, 'assets', 'kale_buyuk' + ('_' + kh if kh else '') + '.webp')
+    return Image.open(f).convert('RGBA'), os.path.basename(f)
+def kroki_ciz(S, V, kat, yol, spots, kb, avlu, acikla=False):
+    im = Image.new('RGB', (1536, 1024), tuple(S.get('zemin', [70, 78, 66]))); d = ImageDraw.Draw(im)
+    for k in kat:
+        c = tuple(k['renk']); t = k['tip']
+        if t == 'poly': d.polygon([P(*q) for q in k['nokta']], fill=c)
+        elif t == 'rect': x0, y0, x1, y1 = k['nokta']; d.rectangle((*P(x0, y0), *P(x1, y1)), fill=c)
+        elif t == 'elips': cx, cy, rx, ry = k['nokta']; d.ellipse((*P(cx - rx, cy - ry), *P(cx + rx, cy + ry)), fill=c)
+        elif t == 'cizgi':
+            w = k.get('en', 60) * KT / 2
+            for q in DK.polyline_ince([tuple(q) for q in k['nokta']], 8): a = P(*q); d.ellipse((a[0] - w, a[1] - w, a[0] + w, a[1] + w), fill=c)
+    od = V.get('odak')
+    if od and acikla: d.rectangle((*P(od[0], od[1]), *P(od[2], od[3])), outline=(255, 255, 255), width=3, fill=(60, 110, 200))
+    elif od: d.rectangle((*P(od[0], od[1]), *P(od[2], od[3])), fill=tuple(V.get('odak_renk', [60, 110, 200])))
+    w = YOL_EN * KT / 2
+    for c in yol.values():
+        for x, y in c: a = P(x, y); d.ellipse((a[0] - w, a[1] - w, a[0] + w, a[1] + w), fill=(150, 110, 70))
+    rx, ry = PL_W * KT / 2, PL_H * KT / 2
+    for i, (x, y) in enumerate(spots):
+        a = P(x, y + 24); d.ellipse((a[0] - rx, a[1] - ry, a[0] + rx, a[1] + ry), fill=(165, 165, 165), outline=(20, 20, 20), width=2)
+        if acikla: d.text((a[0] - 6, a[1] - 5), str(i + 1), fill=(0, 0, 0))
+    a = P(avlu[0], avlu[1]); b = P(avlu[2], avlu[3]); d.ellipse((a[0], a[1], b[0], b[1]), outline=(240, 220, 40), width=2)
+    spr, _ = kale_sprite(V, S.get('kale_g', 440)); G = S.get('kale_g', 440)
+    sz = round(G * KT); spr = spr.resize((sz, sz), Image.LANCZOS); a = spr.getchannel('A').point(lambda v: int(v * 0.6)); spr.putalpha(a)
+    im = im.convert('RGBA'); im.alpha_composite(spr, (round(P(kb[0], kb[1])[0]), round(P(kb[0], kb[1])[1]))); im = im.convert('RGB'); d = ImageDraw.Draw(im)
+    if acikla:
+        for ad, o in [('16:9', 16 / 9), ('4:3', 4 / 3)]:
+            k = DK.kamera(o); g0, g1 = P(0, k['guvenli_y'][0]), P(2304, k['guvenli_y'][1])
+            if ad == '16:9': d.rectangle((g0[0], g0[1], g1[0], g1[1]), outline=(0, 220, 0), width=2)
+            else: d.line((*P(k['gor_x'][0], -60), *P(k['gor_x'][0], 1000)), fill=(255, 140, 0), width=2); d.line((*P(k['gor_x'][1], -60), *P(k['gor_x'][1], 1000)), fill=(255, 140, 0), width=2)
+        y0 = 12
+        for k in kat:
+            d.rectangle((12, y0, 28, y0 + 11), fill=tuple(k['renk'])); d.text((34, y0), k['ad'].replace('_', ' ') + (' (gecit: kopru)' if k.get('engel') == 'gec' else ''), fill=(255, 255, 255)); y0 += 15
+        for t, c in [('yol', (150, 110, 70)), ('plaka', (165, 165, 165)), ('kale (yari saydam)', (240, 220, 40)), ('ODAK', (60, 110, 200)), ('yesil cerceve: 16:9 guvenli y; turuncu: 4:3 gorus siniri', (0, 220, 0))]:
+            d.rectangle((12, y0, 28, y0 + 11), fill=c); d.text((34, y0), t, fill=(255, 255, 255)); y0 += 15
+    return im
+
+# ---- metin
+def kroki_notu(r):
+    g = r['g8']; return (f"G8: uzun/W {g['uzun_w']}, min yaricap {g['kavis']}, kesisme {g['kesisme']}, dugum {g['dugum']}, alan %{g['alan']}, avlu %{g['avlu']}, giris sn {g['giris']}, yuva {r['yuva_sayisi']} (gereksiz {r['yuva_gereksiz']}, okcu payi min %{r['okcu_pay_min']})")
+
+def istem_en(S, V, kat, h, tur, ad_en, kollar_en, N, onceki):
+    kale_ad = V['yer_en']
+    ost = [f'({i}) {t}' for i, t in zip(['i', 'ii', 'iii', 'iv'], V['ikincil_en'])]
+    return f"""# {h}. harita ({tur}) - ressam istemi (N201 akan teslim; onaydan sonra ChatGPT'ye)
+Yöntem (N190/N192): resmi kurala boğmuyoruz. Kroki YALNIZ yaklaşık güzergâh ve plaka yeri; ressam kompozisyonu serbestçe boyar, VERİ RESME UYAR (`harita_baglama.py --resimden`).
+
+## Dosyalar (sırayla)
+1. `kroki_1536_arazi.png` - TASARIM KILAVUZU (sahnede ÇİZİLMEZ): kahverengi şerit = yol(lar), gri elipsler = plakalar, renkli bölgeler = arazi planı, mavi kare = ODAK sahne, YARI SAYDAM KALE = oyunun kaleyi çizeceği yer ve ölçek.
+2. `kale_referans.png` - kale sprite'ı tek başına (oyun bunu resmin ÜSTÜNE çizer).
+3. `stil_plaka_yol_s8t.jpg` - plaka + yol STİL referansı.
+4. `atmosfer_1536.jpg` - şimdiki sahne (yalnız ışık/renk/doku referansı; kompozisyonu KOPYALAMA).
+{onceki}
+## PROMPT (English)
+> BEFORE ANYTHING ELSE, THE STORY OF THIS MAP, which the picture must tell at a glance: {V['hikaye_en']}
 >
-{en}
+> This castle is drawn by the game on top of the painting: do NOT paint any castle there; paint calm ground under its footprint; the road must arrive from the lower-left exactly at the foot of the castle's stone bridge, in the direction of the bridge.
+>
+> The castle that the game draws here IS this place's own stronghold (for this map: {kale_ad}). Do not paint another castle or keep; paint what surrounds it: its outer walls, the ground before its gate, the foot of its stone bridge and the courtyard, so that the castle sits naturally inside the painting.
+>
+> I attached a design guide (image 1), the castle reference (image 2), a style reference for the stone-ringed tower plates and the road (image 3) and an atmosphere reference (image 4). The guide shows only the APPROXIMATE route of the road and the APPROXIMATE places of the gray plates: paint a natural, beautiful landscape in the spirit of the guide, you may shift things by a hand's width if the painting needs it; do NOT copy the guide's colours or shapes literally, do not draw its flat shapes, and do not draw the translucent castle. The road must be a continuous, clearly readable, medium-tone track with gentle curves: {kollar_en}. It never goes under, behind or through anything: no tunnels, no arches, no tree crowns over the road{V.get('kopru_en', '')}.
+>
+> FOCAL SCENE (largest, brightest, readable at first glance): {V['odak_en']} Everything else is a little darker so the eye lands here.
+>
+> SECONDARY (2-3 story elements, each large enough to read, no confetti): {' '.join(ost)} Fences only where they mean something (a fence beside the road everywhere is forbidden).
+>
+> TERRAIN: {S['arazi_en']}{' ' + V['an_en']}
+>
+> LIGHT AND PERSPECTIVE: {V['isik_en']} 3/4 top-down view like the plates in image 3. Scale: a cart is about 1.3 times the length of a human, a banner pole about 1.5 times a human height; the goblin < human < cart order must hold. Objects on or beside the road must be low (no tall trees, poles or banners standing on the road or on the plates).
+>
+> READABILITY: the road must be a mid-tone with at least 3:1 contrast against the dark units that walk on it, and the plates at least 3:1 against the ground. No pure black or white blocks. Keep the top 8% and bottom 12% calmer (interface bars), nothing important there; keep important details (road, plates) out of the outer 8% strip at the left and right edges.
+>
+> FORBIDDEN: blood, corpses, wounded people, gore (13+); no red banners (the kingdom is BLUE and GOLD); no text, logos, extra roads, extra buildings, people or monsters beyond what the story names; do not paint the gray plate ellipses literally, paint {N} stone-ringed tower plates in the style of image 3 near those places, each beside the road at junctions and bends, never on the road, exactly {N} of them.
+>
+> Output: one PNG, 3:2 (1536x1024 composition or larger 3:2), full bleed, uncompressed.
 
-## Çıktı kuralı
-- Dosya adı: `{ad}`; klasör: `notlar/inceleme/paket11/11c2/gelen/`. 3:2; 3:2 değilse `harita_baglama.py` merkezden kırpar ve raporlar.
-- Bağlama: `python -E araclar/harita_baglama.py notlar/inceleme/paket11/11c2/gelen/{ad} harita_stage{no}_donus --yaz`; sonra `harita_ekran.py <bölüm> --etiket sonra`, `harita_denetim.py --mandal`.
-- Tolerans: plaka merkezi <=12, yol ekseni <=16 birim; dışındaysa dönüşe ayrı yol/yuva verisi + bot32 koşusu. Boyalı plaka onaylanınca TABLO `plakaBoyali: true`.
+## İstem (Türkçe özet)
+{V['ozet_tr']}
+
+## Kabul (resim gelince)
+- `harita_baglama.py --resimden` (yol ekseni + plakalar resimden), G8 + yapılabilirlik 8 madde + bot (bot32 <bölüm> --hepsi --sadece=1,3,5,7 --yol dosya --yuva dosya), oyun içi kareler.
+- G8 tutmazsa YALNIZ o madde için kısa düzeltme istemi.
 """
 
-def uret(no, gun):
-    k = f'harita_stage{no}_donus'; pre = f's{no}d'; V = HD.veri(); d = V[k]
-    klasor = os.path.join(KOK, 'notlar', 'inceleme', 'paket11', '11c2', gun, pre)
-    alan, alan_not = ALAN.get(no, (None, ''))
-    yj = os.path.join(KOK, 'notlar', 'inceleme', 'yuva_yarar', f'yuva_yarar_{k}.json'); yo = json.load(open(yj, encoding='utf-8')) if os.path.exists(yj) else None
-    spots = [tuple(q) for q in yo['yeni_spots']] if yo else None; dikkat = [int(x) for x in (yo or {}).get('dikkat', [])]
-    TV.uret(k, klasor, pre, alan, spots=spots, isaret=dikkat)
-    if spots: d = dict(d, spots=spots)
-    open(os.path.join(klasor, 'yuva_notu.md'), 'w', encoding='utf-8').write(f"# Yuva düzeni (N189 yuva_yarar_oneri)\n\nBu paketteki düzen `notlar/inceleme/yuva_yarar/yuva_yarar_{k}.json` ({len(spots) if spots else len(d['spots'])} plaka). Eski yuva sayısı: {yo['eski_sayi'] if yo else '-'}. Turuncu halkalı numaralar ({', '.join(map(str, dikkat)) or 'yok'}) eskiden >{400} birim uzakta: yeni plaka yeri olarak verilir (dönüş yeniden boyandığı için zemin sorunu yok); yuva verisi onaydan sonra TABLO'ya yazılır.\n")
-    hv = V[k]['kaleHava'] or HD.HAVA.get(no)
-    open(os.path.join(klasor, 'istem.md'), 'w', encoding='utf-8').write(istem(no, d, pre, hv, len(d['spots']), alan_not))
-    return klasor
+def oku_tr(S, V, h, tur, ad_tr, r, dosya_sprite):
+    g = r['g8']; return f"""# Paket {h}. harita ({tur}) - OKU
+Yer: **{ad_tr}** ({'ilk ziyaret' if tur == 'tam' else 'dönüş'}); hava/an: {V['an_tr']}. Kale sprite: `{dosya_sprite}` (G={S.get('kale_g', 440)}, ankraj {S['ankraj']}).
+- Hikâye (tek cümle): {V['tek_cumle_tr']}
+- ODAK: {V['odak_tr']}  İkincil: {' / '.join(V['ikincil_tr'])}
+- Dosyalar: `kroki_1536_arazi.png` (kılavuz), `kroki_aciklamali.png` (açıklamalı, insan için), `kale_referans.png`, `stil_plaka_yol_s8t.jpg`, `atmosfer_1536.jpg`, `istem.md` (EN istem + TR özet), `olcum.json`, `duzen.json`.
+- Ölçüm: {kroki_notu(r)}. İhlal: {'yok' if not r['ihlal'] else '; '.join(r['ihlal'])}.
+- Hikâye taslağı: ONAY BEKLİYOR (metin kolu g9 taslağı `araclar/hikaye_dolgu.json` + `araclar/hikaye32.py`; inceleyen onaylar). Dönüşte yer adı = ekrandaki `donus.N` adı.
+- Yapılabilirlik 8 madde: bkz. `olcum.json` (yapilabilirlik).
+- Sıra: inceleyen onayı -> resim (ChatGPT, 3:2) -> `harita_baglama.py --resimden` -> G8/bot -> video (`harita_paket.py --video {h and 's' + str(h)}_{tur}`).
+"""
+
+def video(h, tur):
+    ad = f's{h}_{tur}'; kl = os.path.join(CIKTI, ad); S, V, kat = spec_yukle(h, tur)
+    dj = json.load(open(os.path.join(kl, 'duzen.json'), encoding='utf-8')); yol = {k: [tuple(p) for p in v] for k, v in dj['yol'].items()}; spots = [tuple(s) for s in dj['yuvalar']]
+    kb, avlu = kale_kutu(S)
+    m = Image.new('L', (1536, 1024), 255); d = ImageDraw.Draw(m); w = 55 * KT
+    for c in yol.values():
+        for x, y in c[::2]: a = P(x, y); d.ellipse((a[0] - w, a[1] - w, a[0] + w, a[1] + w), fill=0)
+    for x, y in spots: a = P(x, y + 24); d.ellipse((a[0] - PL_W * KT * 0.62, a[1] - PL_H * KT * 0.7, a[0] + PL_W * KT * 0.62, a[1] + PL_H * KT * 0.7), fill=0)
+    a, b = P(kb[0], kb[1]), P(kb[2], kb[3]); d.rectangle((a[0], a[1] + (b[1] - a[1]) * 0.15, b[0], b[1]), fill=0)
+    m.save(os.path.join(kl, 'video_maske_1536.png'))
+    hr = '; '.join(V['video_en'])
+    txt = f"""# {ad} - CANLI VIDEO istemi (N196 örüntüsü; resim ONAYLANDIKTAN sonra, ChatGPT video)
+Girdi: başlangıç karesi = ONAYLI resim (4K/en büyük); maske = `video_maske_1536.png` (SİYAH = DURAĞAN: yol + plakalar + kale avlusu; BEYAZ = hareket edebilir). Resim bağlandıktan sonra maske yol/plaka verisinden (resimden) yeniden üretilir: `harita_paket.py --video {ad}`.
+
+## PROMPT (English, tek, vurgulu)
+> Animate this exact painting as a seamless 8-second loop. FIXED CAMERA, no zoom, no pan. Do NOT add any new object, person, creature or text; do not change the layout. The road, the stone tower plates and the courtyard in front of the castle stay perfectly still (no sliding, no flicker, nothing moving on them). Only these gentle motions: {hr}. Everything else stays still. The first and last frame must match so the loop is seamless. Mood: {V['an_en_kisa']}.
+
+## TR özet
+Sabit kamera; yeni nesne yok; yol/plaka/avlu durağan; yalnız: {' / '.join(V['video_tr'])}. 8 sn döngü, ilk=son kare. Bağlama: N167 (iOS mp4 H.264), döngü dikişi 0, bellek bütçesi.
+"""
+    open(os.path.join(kl, 'video_istem.md'), 'w', encoding='utf-8').write(txt); print('video istemi:', kl)
+
+def sefer_bolumleri(h, tur):
+    return {1: [1], 2: [2], 3: [5], 4: [6], 5: [9], 6: [10], 7: [13], 8: [14], 9: [17], 10: [18], 11: [21], 12: [22], 13: [25], 14: [26], 15: [29], 16: [30]}[h] if tur == 'tam' else {1: [3, 4], 2: [3, 4], 3: [7, 8], 4: [7, 8], 5: [11, 12], 6: [11, 12], 7: [15], 8: [16], 9: [19, 20], 10: [19, 20], 11: [23, 24], 12: [23, 24], 13: [27, 28], 14: [27, 28], 15: [31], 16: [32]}[h]
+
+def uret(ad, olc_only=False, zorla=False):
+    t0 = time.time(); m = re.match(r's(\d+)_(tam|donus)$', ad); h = int(m.group(1)); tur = m.group(2)
+    S, V, kat = spec_yukle(h, tur); yol = yollar(S); kb, avlu = kale_kutu(S)
+    spots_dosya = os.path.join(TASARIM, f's{h}_yuva.json')
+    t1 = time.time()
+    if os.path.exists(spots_dosya) and not S.get('yuva_yeniden'): spots = [tuple(s) for s in json.load(open(spots_dosya))]; nc = -1   # tam ve dönüş AYNI yuva: ilk üretim kilitlenir
+    else:
+        spots, nc = yerlestir(S, V, kat, yol, kb); json.dump(spots, open(spots_dosya, 'w'))
+    t2 = time.time(); r = olc(S, V, kat, yol, spots, kb); t3 = time.time()
+    r['sure_sn'] = dict(yol_arazi=round(t1 - t0, 2), yuva_yerlestirme=round(t2 - t1, 2), olcum=round(t3 - t2, 2), aday_yuva=nc)
+    print(ad, kroki_notu(r)); print('YOL:', json.dumps(r['kollar'], ensure_ascii=False)); print('YAKLASMA:', r['yaklasma']); print('YUVALAR:', spots)
+    print('YAPILABILIRLIK:', json.dumps({k: v for k, v in r['yapilabilirlik'].items() if k.startswith(('1_ihlal', '2_', '8'))}, ensure_ascii=False))
+    for k, v in r['yapilabilirlik']['3_guvenli_alan'].items(): print('  guvenli', k, v['ihlal'], {a: b['gorunen_yol'] for a, b in v['giris'].items()})
+    print('IHLAL:', r['ihlal'] or 'yok')
+    if olc_only: return r
+    if r['ihlal'] and not zorla: print('IHLALLI: pakete girmez (--zorla ile yaz)'); return r
+    kl = os.path.join(CIKTI, ad); os.makedirs(kl, exist_ok=True)
+    kroki_ciz(S, V, kat, yol, spots, kb, avlu).save(os.path.join(kl, 'kroki_1536_arazi.png'))
+    kroki_ciz(S, V, kat, yol, spots, kb, avlu, True).save(os.path.join(kl, 'kroki_aciklamali.png'))
+    spr, sf = kale_sprite(V, S.get('kale_g', 440)); spr.save(os.path.join(kl, 'kale_referans.png'))
+    shutil.copy(os.path.join(CIKTI, '11c1c', 'stil_plaka_yol_s8t.jpg'), os.path.join(kl, 'stil_plaka_yol_s8t.jpg'))
+    mevcut = os.path.join(KOK, 'assets', f'harita_stage{h}_{"donus" if tur == "donus" else "tam"}.webp')
+    Image.open(mevcut).convert('RGB').resize((1536, 1024), Image.LANCZOS).save(os.path.join(kl, 'atmosfer_1536.jpg'), quality=88)
+    ad_tr, ad_en = yer_adlari(h, tur)
+    kolen = {k: v for k, v in S['kollar_en'].items()} if 'kollar_en' in S else {}
+    onceki = '5. (isteğe bağlı) ' + ('aynı yerin ONAYLI ilk ziyaret resmi: aynı arazi, yalnız mevsim/zaman/olay değişir.\n' if tur == 'donus' else 'yok (bu ilk ziyaret; dönüş haritası bu resmi referans alacak).\n')
+    V = dict(V, yer_en=V.get('yer_en') or ad_en)
+    open(os.path.join(kl, 'istem.md'), 'w', encoding='utf-8').write(istem_en(S, V, kat, h, tur, ad_en, S['yol_en'], len(spots), onceki))
+    open(os.path.join(kl, 'OKU.md'), 'w', encoding='utf-8').write(oku_tr(S, V, h, tur, ad_tr, r, sf))
+    json.dump(dict(yol={k: [[round(x, 1), round(y, 1)] for x, y in c] for k, c in yol.items()}, yuvalar=spots, ankraj=S['ankraj'], kale=S.get('kale_g', 440), kale_sprite=sf), open(os.path.join(kl, 'duzen.json'), 'w'), ensure_ascii=False)
+    json.dump(r, open(os.path.join(kl, 'olcum.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    for b in sefer_bolumleri(h, tur):
+        json.dump({str(b): [[[round(x), round(y)] for x, y in c] for c in yol.values()]}, open(os.path.join(kl, f'yol_{b}.json'), 'w'))
+        json.dump({str(b): [list(s) for s in spots]}, open(os.path.join(kl, f'yuva_{b}.json'), 'w'))
+    print('YAZILDI:', kl, f'({round(time.time() - t0, 1)} sn)'); return r
 
 if __name__ == '__main__':
-    a = sys.argv[1] if len(sys.argv) > 1 else 'gun1'
-    liste = GUN.get(a) or [int(x) for x in a.split(',')]; gun = a if a in GUN else 'ek'
-    ortak = os.path.join(KOK, 'notlar', 'inceleme', 'paket11', '11c2', gun, '..', 'ortak'); os.makedirs(ortak, exist_ok=True)
-    for f in ('s8t_stil_plaka_yol.jpg', 's8t_stil_plaka_yol.json'):
-        shutil.copy(os.path.join(KOK, 'notlar', 'inceleme', 'paket11', '11c1', f), os.path.join(ortak, f))
-    for no in liste: print(uret(no, gun))
+    a = [x for x in sys.argv[1:] if not x.startswith('--')]
+    if '--video' in sys.argv:
+        for ad in a: m = re.match(r's(\d+)_(tam|donus)$', ad); video(int(m.group(1)), m.group(2))
+    else:
+        for ad in a: uret(ad, '--olc' in sys.argv, '--zorla' in sys.argv)
