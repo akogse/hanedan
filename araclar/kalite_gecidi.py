@@ -46,6 +46,8 @@ SAVAS = [
     ('kule_menu', 16, 'b.gold=9999; b.build(0,"archer"); setTimeout(()=>b.openTowerMenu(0),7000)', 10000), ('kur_menu', 16, 'b.gold=9999; b.openBuildMenu(0)', 1500), ('kur_secili', 16, 'b.gold=9999; b.openBuildMenu(0,"archer")', 1500),
 ]
 
+GIRIS = [('giris_kimlik', 'stepIdentity()'), ('giris_isim', 'stepName()'), ('giris_kahraman', 'stepHero()')]
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ek_denetim as E
 EK = os.environ.get('EK') == '1'
@@ -442,6 +444,15 @@ def main():
                         if EK: pg.evaluate(E.SES_KUR); pg.evaluate("()=>{window.__ses.length=0}")
                         if js: pg.evaluate(f"()=>{{const h={H}, b={B}; {js}}}")
                         cek(ad, bek)
+                    except Exception as e: print(dil, boy, ad, 'ACILMADI', str(e)[:120], flush=True); sonuc[ad] = {'acilmadi': str(e)[:200]}
+                # N174: giriş akışı (kimlik / isim / kahraman): Intro sahnesi doğrudan sürülür (taze kayıt gerekmez)
+                for ad, adim in GIRIS:
+                    if SEC and ad not in SEC: continue
+                    try:
+                        pg.evaluate("()=>{const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Intro',{fade:false})}")
+                        pg.wait_for_function("(()=>{const s=window.__game.scene.getScene('Intro'); return !!(s&&s.sys.isActive()&&s.layer&&s.layer.list.length>2)})()", timeout=60000); pg.wait_for_function("(()=>{const s=window.__game.scene.getScene('Intro'); return !s.load.isLoading() && ['kimlik_kart_cercevesi','kimlik_commander','kimlik_exiledHeir','kimlik_youngRuler','kimlik_metin_plakasi'].every(k=>s.textures.exists(k))})()", timeout=60000); pg.wait_for_timeout(2500)
+                        if adim: pg.evaluate(f"()=>{{const s=window.__game.scene.getScene('Intro'); s.{adim}}}"); pg.wait_for_timeout(2500)
+                        cek(ad, 1500)
                     except Exception as e: print(dil, boy, ad, 'ACILMADI', str(e)[:120], flush=True); sonuc[ad] = {'acilmadi': str(e)[:200]}
                 if SEC:  # kısmi koşu tam turun sonuçlarını ezmesin: üstüne işlenir
                     try: sonuc = {**json.load(open(os.path.join(klasor, 'ihlaller.json'), encoding='utf-8')), **sonuc}

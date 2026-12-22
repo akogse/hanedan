@@ -409,6 +409,13 @@ def _sabit_fiyat_metni():
         if m: out.append(f'{d}: sabit fiyatlı satın al metni: {m.group(0)}')
     return out
 
+@kontrol('metin_anlam_kaybi', 'N175/ANAYASA 4: kisaltilan oyun metni bilgi dusuremez (Thorgar pasifi: yukseltme indirimi; kap buyur, metin kisalmaz)')
+def _metin_anlam_kaybi():
+    o = oku('kaynak/oyun.js'); out = []
+    m = re.search(r'"hero\.thorgar\.passiveS": "([^"]*)"', o)
+    if not m or 'yükseltme' not in m.group(1) or '%10' not in m.group(1): out.append('hero.thorgar.passiveS: kurma/yükseltme %10 indirimi eksik (anlam kaybı)')
+    return out
+
 @kontrol('panel_zemini_var', 'N166: modal pencere yarı saydam (açılış hareketi sürerken) çekilmiş kare; panel zemini yok sanılıyor / harita yazı arkasından sızıyor')
 def _panel_zemini_var():
     g = oku('araclar/kalite_gecidi.py'); out = []
