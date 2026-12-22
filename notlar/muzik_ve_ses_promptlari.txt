@@ -591,19 +591,19 @@ The bandit captain's choked dying groan and his sword clattering. Painterly dark
 ---
 
 [96] ses_boss_garrik_saldiri.mp3   (SFX · 1.2 sn)
-Nerede: Boss: Garrik Redclaw saldırısı.
+Nerede: Boss: Garrik Kızıl Pençe saldırısı.
 ---
 A massive two-handed axe cleave with a warlord's roar. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
 ---
 
 [97] ses_boss_garrik_yetenek.mp3   (SFX · 2 sn)
-Nerede: Boss: Garrik Redclaw yeteneği (çağırma / kükreme).
+Nerede: Boss: Garrik Kızıl Pençe yeteneği (çağırma / kükreme).
 ---
 Garrik raising his axe: a commanding war bellow and soldiers' shields slamming in response. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
 ---
 
 [98] ses_boss_garrik_olum.mp3   (SFX · 2 sn)
-Nerede: Boss: Garrik Redclaw ölümü.
+Nerede: Boss: Garrik Kızıl Pençe ölümü.
 ---
 A proud warlord's final defiant roar breaking into a groan, heavy armor crashing. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
 ---

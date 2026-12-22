@@ -17,7 +17,7 @@ Sürgündeki Varis → "Lordum" (metinlerde {hitap}). Krallık adı {k}.
 - Thorgar — dağ demircisi. Tacı atalarının dövdüğünü bilen son demirci.
 
 ## Kötüler
-- Garrik Redclaw — sürgün kuzey lordu. Iskar'ın kapısını açtı ("Ben sadece kapıyı açtım").
+- Garrik Redclaw (TR ekranda: Garrik Kızıl Pençe) — sürgün kuzey lordu. Iskar'ın kapısını açtı ("Ben sadece kapıyı açtım").
 - Iskar — Velmora'nın eski öğrencisi, ölü büyücüsü. Amacı tacı düşürüp mührü kırmak.
 - Varhol Komutanı — Kemik Kral'ın ölü şövalyesi.
 - Kemik Kral — mezarı krallığın altında yatan eski hükümdar.
