@@ -19110,7 +19110,7 @@ class _s extends Phaser.Scene {
           // her kule: simge (kademe rozeti köşesinde), ad, kademe ve hasar, altında ilerleme çubuğu ve sayı
           kl.forEach((k, q) => {
             let x = -PW / 2 + 140 + (q % 3) * 520,
-              y = -PH / 2 + 300 + Math.floor(q / 3) * 176,
+              y = -PH / 2 + 296 + Math.floor(q / 3) * 190, // F37: sayı çubuğun hemen altında, satır aralığı 190 (sayı alttaki satıra ait görünmesin)
               n = sv.ustalik?.[k] ?? 0,
               kd = ustaKademe(k),
               son = USTA_ESIK[kd] ?? null,
@@ -19125,7 +19125,7 @@ class _s extends Phaser.Scene {
               oran = son ? (n - onc) / (son - onc) : 1;
             g.destroy();
             ic.add(gorselCubuk(this, x + 70, y + 30, BW, 58, oran, kd >= 4 ? "bar_dolgu_kalkan" : "bar_dolgu_altin"));
-            ic.add(this.add.text(x + 70 + BW * 0.92, y + 90, son ? m("usta.ilerle", { a: n.toLocaleString(Ue()), b: son.toLocaleString(Ue()) }) : m("usta.tavan", { a: n.toLocaleString(Ue()) }), z(22, "#b9b29e", "800")).setOrigin(1, 0.5));
+            ic.add(this.add.text(x + 70 + BW * 0.92, y + 68, son ? m("usta.ilerle", { a: n.toLocaleString(Ue()), b: son.toLocaleString(Ue()) }) : m("usta.tavan", { a: n.toLocaleString(Ue()) }), z(22, "#b9b29e", "800")).setOrigin(1, 0.5));
           });
         },
         basarimCiz = () => {
