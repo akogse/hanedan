@@ -176,6 +176,10 @@ workflows:
           sed -i 's#<application#<application android:appCategory="game"#' $M
           sed -i 's#</application>#<property android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY" android:value="true"/></application>#' $M
           grep -q 'appCategory="game"' $M && grep -q PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY $M || exit 1
+          # gereksiz izinler (reklam SDK'si ekler)
+          sed -i '0,/<manifest/s#<manifest#<manifest xmlns:tools="http://schemas.android.com/tools"#' $M
+          sed -i 's#</manifest>#<uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove"/><uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove"/><uses-permission android:name="android.permission.ACCESS_ADSERVICES_TOPICS" tools:node="remove"/></manifest>#' $M
+          grep -q 'tools:node="remove"' $M || exit 1
       - name: AAB ve imza
         script: |
           cd android

@@ -35,3 +35,30 @@ Kaynaklar (okuma 22 Ara 2026): developer.android.com/google/play/requirements/ta
 12. İlk kurulumdan sonra telefonda: açılış, geri tuşu (rün seçimi ve reklam penceresini kapatıyor mu), ödüllü reklam (deneme reklamı gelir), yatay ekran, kenar boşlukları. Sorunu yaz, düzeltilir.
 
 Not: kapalı test izinde yüklenen sürüm sonra üretim izine "yükseltilebilir"; 14 günlük sayaç bu yüzden oyunun son hâlini beklemeden başlatılır (N165).
+
+## Android derleme doğrulaması (22 Ara)
+
+İmzasız release AAB, GitHub Actions'ta (`android.yml`, `android-tetik-n173` dalına push ile tetiklenir; anahtar/secret yok). Rapor ve Gradle logunun sonu geçmişsiz `android-cikti-n173` dalındadır (`rapor.md`, `gradle_son.log`; AAB dışarı çıkmaz). Yamalar `codemagic.yaml` `android-aab` ile aynıdır.
+
+**Koşular.** Run 50959668031 (ilk): derleme geçti (`BUILD SUCCESSFUL in 2m 29s`, 259 görev, uyumsuzluk/manifest birleşme hatası YOK); doğrulama adımı yalnız bilinçli boyut kapısında ve bir `sort|head` SIGPIPE hatasında düştü, workflow düzeltildi. Run 50960402853 (ikinci): tamamı yeşil, toplam ~4 dk 6 sn (derleme+doğrulama ~3 dk).
+
+**Sonuç (ikinci koşu):**
+
+| denetim | sonuç |
+|---|---|
+| package / sürüm | `com.dynastysiege`, versionName 1.0, versionCode = run numarası (Codemagic'te PROJECT_BUILD_NUMBER) |
+| Hedef API | compileSdk 36, targetSdk 36, minSdk 23; AGP 8.13.0, Gradle 8.14.3 (Capacitor 7 + hedef 36 sorunsuz derlendi; B planı gerekmedi) |
+| Eklentiler | Play Billing 9.0.0, play-services-ads 24.7.0, UMP 3.2.0, androidx.core 1.15.0: çakışma yok |
+| 16 KB | AAB'de ve evrensel APK'da `.so` YOK (hepsi Java/Kotlin); `zipalign -c -P 16 -v 4` "Verification successful" |
+| Kenardan kenara | `assets/capacitor.config.json` içinde `adjustMarginsForEdgeToEdge: force` pakete girdi |
+| Android 16 | manifestte `appCategory=game` (aapt değeri 0), `PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY`, `sensorLandscape` (6) görüldü. Reklam etkinliğinde `enableOnBackInvokedCallback=false` SDK'dan geliyor; uygulama etkinliği için geri tuşu telefonda denenecek (adım 12) |
+| İzinler | İlk koşuda 10 izin vardı; `FOREGROUND_SERVICE`, `ACCESS_ADSERVICES_ATTRIBUTION`, `ACCESS_ADSERVICES_TOPICS` manifestte `tools:node="remove"` ile atıldı (hem `android.yml` hem `codemagic.yaml`). Kalan 7: INTERNET, ACCESS_NETWORK_STATE, BILLING, AD_ID, ACCESS_ADSERVICES_AD_ID, WAKE_LOCK (WorkManager/reklam), uygulamaya özel DYNAMIC_RECEIVER izni. Kaldırılan izinlerin reklam SDK'sını bozmadığı telefonda doğrulanacak |
+| Kaynak taraması | `aapt2 dump resources` hatasız; www 2444 dosya, APK'da 2447 varlık (3 fazlası Capacitor/Cordova), sıfır boyutlu dosya yok |
+
+**BULGU (engelleyici): AAB boyutu 775 MB (812 705 167 bayt), hedef <150 MB.** Dağılım: `assets/ktx` KTX2 dokular 463,8 MB (1109 dosya), WebP 207 MB (998), mp4 32 MB, webm 29 MB, ses mp3 29,6 MB. KTX2 ve WebP aynı görsellerin iki biçimi (örn. `anim_kh_zafer_*`); mobilde ikisi birden paketlenmesi boyutun ana nedeni. Play: temel modül sıkıştırılmış indirme sınırı ~200 MB; daha büyük oyunlar Play Asset Delivery (PAD) kullanmalı. Seçenekler (öncelik sırasıyla):
+1. Android paketine yalnız bir doku biçimi koymak (WebP ~207 MB + medya ~90 MB ≈ 300 MB; yalnız KTX2 ≈ 550 MB): `araclar/www_hazirla.js` hedefe göre ayıklayabilir; oyunun KTX2 yoksa WebP'ye düşen yolu doğrulanmalı.
+2. Kalanı PAD'e almak: `assets/` içeriğini install-time asset pack'e koymak (install-time paketler uygulamanın AssetManager'ından normal asset gibi okunur, Capacitor kodunu değiştirmez; ama kurulum için 2x boş alan ister, mağaza boyutuna sayılır). Daha küçük hâl için fast-follow/on-demand + oyunda indirme ekranı gerekir (kod işi).
+3. Güvenli hedef: temel modül <200 MB için doku sıkıştırmasını artırmak (WebP kalite/boyut, KTX2 seviye) ya da seviye başına isteğe bağlı paket.
+Bu ayrı bir tasarım kararıdır, bu turda uygulanmadı; ilk Play yüklemesinden önce çözülmeli (775 MB'lık AAB yükleme/yayın aşamasında reddedilir ya da PAD ister).
+
+Yan dallar: `android-tetik-n173` (tetik) ve `android-cikti-n173` (rapor) depoda bırakıldı; yeniden koşu için tetik dalına push yeterli, işi bitince `git push origin --delete android-tetik-n173 android-cikti-n173`.
