@@ -940,6 +940,10 @@ def b_kapi_yol(pg, o):
     try: return N.bulgular(N.olc_hepsi(pg))
     finally: N.hazirla(pg, 'normal')
 
+def b_plaka_boyali(pg, o):
+    import plaka_boyali_testi as PB
+    return PB.degerlendir(pg)
+
 TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_acilis', 'Açılışta hata paneli / eksik doku', b_acilis),
     ('t_yazi_boyu', 'N105: pencerelerde 39 punto altı yazı', b_yazi_boyu),
@@ -960,6 +964,7 @@ TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_zoom_uclari', 'N177: en uzakta harita dışı piksel 0 (ara zemin yoksa), en yakında ölçek <= doku 1:1', b_zoom_uclari),
 
     ('t_kapi_yol', 'N179: kapı-yol mesafesi >12 birim, kale yolun ucundan önce durmuş ya da yama geri gelmiş (34 harita x 2 kale görünümü)', b_kapi_yol),
+    ('t_plaka_boyali', 'N186: TABLO.plakaBoyali true iken kule_zemin plaka sprite çizilmez, yuva etkileşimi kalır; kapalıyken davranış aynı', b_plaka_boyali),
     ('t_anlasilirlik_savas', 'N153-a/c: yuva belirginliği, dalga düğmesi/sayaç durumu (ilk kez oynayan)', lambda pg, o: __import__('ilk_kez_oynayan').savas(pg)),
 ]
 
@@ -1158,6 +1163,11 @@ def _():
         if n > t: out.append(f'harita denetimi {k}: {n} > mandal {t} (yeni bozulma)')
         elif n < t: out.append(f'harita denetimi {k}: {n} < mandal {t}: python -E araclar/harita_denetim.py --mandal ile mandalı indir')
     return out
+
+@kontrol('plaka_boyali_kodu', 'N186: setupBattle yuva döngüsünde TABLO.plakaBoyali bayrağı kule_zemin sprite çizimini atlar (yuva işareti kalır)')
+def _():
+    o = oyun()
+    return [] if (re.search(r'if \(TB\?\.plakaBoyali\) y\.setAlpha\(0\.55\)', o) and re.search(r'if \(TB && !TB\.plakaBoyali && M\("kule_zemin"\)\)', o)) else ['plakaBoyali kod yolu yok/bozuk']
 
 @kontrol('harita_baglama_sentetik', 'N184: dönen harita görselini oyuna bağlama betiği (3:2 oturt/kırp, plaka <=12 ve yol ekseni <=16 birim sapma ölçümü, tolerans dışında ayrı veri) sentetik testi')
 def _():

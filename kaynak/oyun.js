@@ -23623,8 +23623,11 @@ class Rs extends Phaser.Scene {
               .setDepth(g.y - 40)
           : C(this, g.x, g.y + 22, "insa_noktasi").setDepth(g.y - 40);
         if (s) y.setAlpha(0);
+        // N186: plakalar yeni resimde BOYALIYSA (TABLO.plakaBoyali) kule_zemin sprite'ı çizilmez; yuva işareti (dokunma anim., seçim/belirginlik halkası,
+        // hitSpot alanı buildSpots'tan) aynen kalır, yalnız soluk halka olarak (boyalı plakanın üstüne düz disk binmesin)
+        if (TB?.plakaBoyali) y.setAlpha(0.55);
         // tek tabloda yuvalar resimde boyalı değil: kulenin oturduğu taş halkalı toprak, gecede ışığa göre kısılır
-        if (TB && M("kule_zemin")) {
+        if (TB && !TB.plakaBoyali && M("kule_zemin")) {
           y.destroy();
           let kh = kaleHavasi(e),
             kz = kh === "kis" && M("kule_zemin_kis") ? "kule_zemin_kis" : "kule_zemin";

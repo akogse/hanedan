@@ -5,7 +5,7 @@
 #   <p>_duzen_temiz.png    SADECE düzen: nötr zemin + yol şeridi + plaka elipsleri + kale düzlüğü kutusu (yazı yok)
 #   <p>_oyun_alani.png     şimdiki sahne, 16:9 ve 19,5:9 görüş bandı dışı karartılmış (oyun alanı ortada)
 #   <p>_simdiki.jpg        şimdiki sahne (kıyas)
-#   <p>_stil_plaka.jpg     plaka stil referansı: tam harita (s7) üzerine oyundaki `kule_zemin` plaka sprite'ı (tam haritalardaki hâli)
+#   (plaka stil referansı: araclar/harita_stil.py -> s8t_stil_plaka_yol.jpg)
 #   <p>_yol_maske.png / <p>_plaka_maske.png  ikili maskeler (bağlama ölçümü için); <p>_duzen.json  koordinatlar (piksel + dünya)
 import json, math, os, sys
 import numpy as np
@@ -91,7 +91,7 @@ def uret(anahtar, klasor, onek):
     for ad in ('ref_duzen', 'duzen_temiz', 'oyun_alani'):
         Image.open(os.path.join(klasor, f'{onek}_{ad}.png')).resize((1536, 1024), Image.LANCZOS).save(os.path.join(klasor, f'{onek}_{ad}_1536.jpg'), quality=90)
     # 5) stil referansı: tam harita üzerinde oyundaki plaka sprite'ı
-    stil_plaka(V, klasor, onek)
+    # N186: stil referansı artık harita_stil.py (s8 tam oyun içi kesiti); düz-disk bileşimi (stil_plaka) kullanılmaz
     # 6) maskeler + json
     ym = Image.new('L', (W_PX, H_PX), 0); dm = ImageDraw.Draw(ym)
     for c in yol: serit(dm, c, YOL_GEN, 255)
