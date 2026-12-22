@@ -140,3 +140,15 @@ Android SDK kurulumu lisans sözleşmesi kabulü istiyor. Sözleşmeyi sizin ad�
 - **Gizlilik/destek URL'si:** site deposu yarın; o zamana dek mağaza formunda yer tutucu. Depo gizliye alınırsa mevcut github.io gizlilik adresi düşer: önce site, sonra gizliye alma sırası korunmalı.
 - **Hedef kitle 13+** (çocuklara yönelik değil; AdMob çocuk işaretlemesi yok): onay?
 - **Telefon denemeleri:** ilk Android kurulumda geri tuşu, ödüllü reklam (deneme kimliği), lisans testçisiyle bir satın alma ve kenar boşlukları gözle bakılacak.
+
+## A5 hukuk kararları (N171 Kol C, 22 Ara) — kullanıcı onayı/kararı gerekenler
+Belgeler: `magaza/kosullar.md`, `magaza/gizlilik.md`, `magaza/uyum_listesi.md`, `lisanslar.md`, `magaza/marka.md`. Hepsi TASLAK; hukuk danışmanı bakmalı.
+1. **Yayıncı kimliği** (ad/adres; bireysel mi şirket mi) ve **destek e-postası** — belgelerde `<YER TUTUCU>`; Apple/Play ticari satıcı (trader) bilgisi de buradan.
+2. **Uygulanacak hukuk ve yetkili mahkeme** (`kosullar.md` madde 14).
+3. **Kullanım Koşulları metnini onayla**; özellikle iade/sanal para (4.1-4.2), sorumluluk sınırı (10), yaş 13+ (2).
+4. **Koşullar bağlantısı:** Apple standart EULA'da kalsın mı, özel koşullar (`kosullar.html`) mı? (oyun.js ~19245 şu an Apple EULA'ya gider.)
+5. **Sentry saklama süresi** (öneri 90 gün; Sentry panosundan ayarla) ve silme isteği yolu (e-posta) — `gizlilik.md`.
+6. **Hareketsiz çevrimiçi hesap saklama süresi** ve Firestore veri konumu (çevrimiçi açılırken).
+7. **OpenAI (ChatGPT görselleri) ve ElevenLabs ticari kullanım koşulları** güncel metninden doğrula, "doğrulandı + tarih" yaz (`lisanslar.md` §3-4).
+8. **Marka:** USPTO/EUIPO/TÜRKPATENT/mağaza adı sorgularını yap (`marka.md` §4); en yakın rakip "Dynasty War: Tower Defense". Ad değişir mi kararı sorgu sonucuna göre.
+9. **PrivacyInfo.xcprivacy / App Privacy:** Sentry kurulum kimliği (Identifiers) ve AdMob kalemleri formda nasıl işaretlenecek (`uyum_listesi.md` tutarsızlık 4).

@@ -182,6 +182,7 @@ var('boyut_takvim_perde', 'N90: Giriş Ödülü rehberin hemen ardından açıl�
 # ---------------------------------------------------------------- hukuk / mağaza / derleme
 var('lisans_font', 'T29: Crimson Text OFL bildirimi dağıtımda yoktu', r'SIL Open Font License', r'Crimson Text Project Authors', dosya='kaynak/sablon.html')
 var('lisans_phaser', 'T29: Phaser MIT bildirimi dağıtımda yoktu', r'MIT License \(MIT\)', r'Phaser Studio', dosya='kaynak/sablon.html')
+var('lisans_basis', 'T29/A5: Basis Universal (Apache-2.0) atfı dağıtımda yoktu', r'Basis Universal transcoder', r'Binomial LLC', r'Apache License, Version 2\.0', dosya='kaynak/sablon.html')
 var('lisans_dagitimda', 'Lisans bildirimi index.html\'e girmemiş', r'SIL Open Font License', r'Phaser Studio', dosya='index.html')
 var('ios_hedef', 'N65: iOS derleme hedefi', r"platform :ios, '15\.0'", dosya='codemagic.yaml')
 var('ios_sifreleme', 'N65-3: şifreleme beyanı', r'ITSAppUsesNonExemptEncryption bool false', dosya='codemagic.yaml')
@@ -1063,11 +1064,11 @@ BEKLEYEN = {
     
     'a1_ekonomi_tablosu': 'A1', 
     'a4_yeni_baslayan_bot': 'A4', 's4_ses_en_cok_3': 'A4',
-    'a5_kullanim_kosullari': 'A5', 'a5_uyum_listesi': 'A5', 'a5_marka': 'A5', 'a5_lisanslar': 'A5',
+    'a5_kullanim_kosullari': 'A5',
     'a5_hesap_silme_istemci': 'A5', 'a5_sohbet_istemci': 'A5', 'a5_uzaktan_kapatma_istemci': 'A5', 'a5_surum_tutarli': 'A5',
     'g7_yerel_kayit_imzasi': 'A5', 'b13_titresim_ayari': 'A3',
 }
-BEKLEYEN_TAVAN = 13
+BEKLEYEN_TAVAN = 10
 
 def ana(ad, kusur, fn):
     """fn() -> sorun listesi. ad BEKLEYEN'deyse sorun olması beklenir; sorun kalmadıysa kayıt silinmeli (kırmızı)."""
