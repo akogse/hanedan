@@ -14235,7 +14235,8 @@ var TABLO_VIDEO = {
   stage5_tam: ["canli/tablo_stage5_tam.mp4", "canli/tablo_stage5_tam_maske.png"],
   stage3_tam: ["canli/tablo_stage3_tam.mp4", "canli/tablo_stage3_tam_maske.png"],
   stage2_tam: ["canli/tablo_stage2_tam.mp4", "canli/tablo_stage2_tam_maske.png"],
-  // N205 DENEME: stage1_tam videosu eski resme aitti, yeni resimle kapalı
+  // N228 DENEME: stage1_tam_genis videosu (ChatGPT, 1918x1278, başlangıç karesi genis resimle hizalı); onaysız
+  stage1_tam_genis: ["canli/tablo_stage1_tam_genis.mp4", "canli/tablo_stage1_tam_genis_maske.png"],
   stage4_tam: ["canli/tablo_stage4_tam.mp4", "canli/tablo_stage4_tam_maske.png"],
   stage8_tam: ["canli/tablo_stage8_tam.mp4", "canli/tablo_stage8_tam_maske.png"],
 };
@@ -23489,10 +23490,16 @@ class Rs extends Phaser.Scene {
       this.add.image(G.x, G.y, TB.img).setOrigin(0).setDisplaySize(G.w, G.h).setDepth(-1020);
       let tv = tabloVideo(TB);
       if (tv && this.textures.exists(tv.key)) {
-        let v = this.add.video(G.x + exw, G.y + eyw).setOrigin(0).setDepth(-1019).setVisible(!1),
-          mk = this.make.image({ x: G.x + exw, y: G.y + eyw, key: tv.key, add: !1 }).setOrigin(0).setDisplaySize(re, TB.sh * k);
+        // N228: geniş resimli tabloda (ex/ey) video da GENİŞ resim boyundadır (stage1_tam_genis: 1918x1278): tüm genişletilmiş alanı kaplar; dar tabloda yalnız orta alan
+        let gv = !!(TB.ex || TB.ey),
+          vx = gv ? G.x : G.x + exw,
+          vy = gv ? G.y : G.y + eyw,
+          vw = gv ? G.w : re,
+          vh = gv ? G.h : TB.sh * k,
+          v = this.add.video(vx, vy).setOrigin(0).setDepth(-1019).setVisible(!1),
+          mk = this.make.image({ x: vx, y: vy, key: tv.key, add: !1 }).setOrigin(0).setDisplaySize(vw, vh);
         (v.setMask(mk.createBitmapMask()),
-          v.on("created", () => v.setDisplaySize(re, TB.sh * k).setVisible(!0)),
+          v.on("created", () => v.setDisplaySize(vw, vh).setVisible(!0)),
           v.on("error", () => (v.destroy(), this.tabloCanlandir(TB, G, k))),
           v.on("unsupported", () => (v.destroy(), this.tabloCanlandir(TB, G, k))),
           videoAdres(tv.video, 8000).then((u) => v.scene && (v.loadURL(u, !0), v.play(!0))));
