@@ -29015,7 +29015,7 @@ class Os extends Phaser.Scene {
       if (eski > 0) o.add(this.add.text(0, 110, m("end.rekorEski", { n: eski }), z(22, "#b9b29e", "800")).setOrigin(0.5));
     } else if (!hic) o.add(this.add.text(0, 70, m("end.rekor", { n: eski }), z(26, "#e9e1cc", "800")).setOrigin(0.5));
     o.add(this.add.text(0, 150, m("end.olduruldu", { n: this.b.kills }) + (xp > 0 ? "   ·   " + m("end.heroXp", { hero: m(he[s].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0], n: xp }) : ""), z(22, "#9fd0ff", "800")).setOrigin(0.5));
-    (o.add(F(this, -170, 272, 300, 76, m("end.retry"), () => this.restart(), "stone")), o.add(F(this, 170, 272, 300, 76, m("end.map"), () => this.b.scene.start("Map"), "stone")));
+    (o.add(F(this, -170, 272, 300, 76, m("end.retry"), () => this.restart(), e.victory ? "stone" : "gold")), o.add(F(this, 170, 272, 300, 76, m("end.map"), () => this.b.scene.start("Map"), "stone")));
     (o.setScale(0.7), this.tweens.add({ targets: o, scale: 1, duration: 260, ease: "Back.Out" }));
     this.time.delayedCall(2600, () => basarimKontrol(this, {}));
   }
@@ -29409,7 +29409,7 @@ class Os extends Phaser.Scene {
         let kul = ONER[1].filter((k) => (oe[k]?.unlockStage ?? 99) <= e.stageId).map((k) => m(oe[k].nameKey)),
           hk = ONER[0],
           hAd = m(he[hk].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0];
-        if (kul.length) satir(m("yen.oneri", { k: kul.join(", ") }) + (hk !== s && kahramanAcik(hk) ? "  ·  " + m("yen.kahraman", { h: hAd }) : ""), 32, "oneri", 980);
+        if (kul.length) satir(m("yen.oneri", { k: kul.join(", ") }) + (hk !== s && kahramanAcik(hk) ? "\n" + m("yen.kahraman", { h: hAd }) : ""), 32, "oneri", 860); // F23: kahraman önerisi kendi satırında, dar sütun: kenara dayanmaz, satır kırılımı dengeli
       }
       // savaş içi alışkanlık (harcanmayan altın ya da yükseltilmeyen kuleler) ve teselli ödülü aynı satırda
       let od = [];
@@ -29444,15 +29444,15 @@ class Os extends Phaser.Scene {
     if (yanda !== null) {
       // N186/F20: Tekrar ve Harita rapor panelinin altında ortak bir tabla üzerinde durur (havada yüzmez)
       M("panel_kucuk") && o.add(us(this, 490, 168).setPosition(yanda, BYB));
-      (o.add(F(this, yanda - 112, BYB, 196, 84, m("end.retry"), () => this.restart(), "stone")),
+      (o.add(F(this, yanda - 112, BYB, 196, 84, m("end.retry"), () => this.restart(), e.victory ? "stone" : "gold")),
         o.add(F(this, yanda + 112, BYB, 196, 84, m("end.map"), () => this.b.scene.start("Map"), "stone")));
       if (hb) ganimetHabercisi(this, o, u ? -240 : 0, BYB, e, hzToplam, hzYazi, ok);
     } else if (hb) {
-      (o.add(F(this, u ? -385 : -330, BYB, 176, 84, m("end.retry"), () => this.restart(), "stone")),
+      (o.add(F(this, u ? -385 : -330, BYB, 176, 84, m("end.retry"), () => this.restart(), e.victory ? "stone" : "gold")),
         o.add(F(this, u ? -201 : -100, BYB, 176, 84, m("end.map"), () => this.b.scene.start("Map"), "stone")));
       ganimetHabercisi(this, o, u ? 25 : 200, BYB, e, hzToplam, hzYazi, ok);
     } else
-      (o.add(F(this, u ? -380 : -180, BYB, 280, 84, m("end.retry"), () => this.restart(), "stone")),
+      (o.add(F(this, u ? -380 : -180, BYB, 280, 84, m("end.retry"), () => this.restart(), e.victory ? "stone" : "gold")),
         o.add(F(this, u ? -80 : 180, BYB, 280, 84, m("end.map"), () => this.b.scene.start("Map"), "stone")));
     if (u) {
       // kılıçlı düğme çerçevenin iç kenarını geçmez
