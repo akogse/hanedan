@@ -9,6 +9,8 @@ CIKTI = os.path.join(KOK, 'notlar', 'inceleme', 'gecit')
 DILLER = (sys.argv[1] if len(sys.argv) > 1 else 'tr,en').split(',')
 BOYLAR = (sys.argv[2] if len(sys.argv) > 2 else '932x430,844x390').split(',')
 SEC = sys.argv[3].split(',') if len(sys.argv) > 3 else None
+# N180: içerik varyantı (GECIT_VARYANT=uzun|kilitli): araclar/kalite_kayit_<v>.json temel kaydın üstüne biner; sonuç/mandal anahtarı '<dil>+<v>_<boy>'
+VARYANT = os.environ.get('GECIT_VARYANT', '')
 
 class Sessiz(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -366,12 +368,13 @@ def main():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     adres = f'http://127.0.0.1:{srv.server_address[1]}/index.html'
     kayit = json.load(open(os.path.join(KOK, 'araclar', 'kalite_kayit.json'), encoding='utf-8'))
+    if VARYANT: kayit = {**kayit, **json.load(open(os.path.join(KOK, 'araclar', f'kalite_kayit_{VARYANT}.json'), encoding='utf-8'))}
     toplam = {}; sayac = {}
     with sync_playwright() as p:
         br = p.chromium.launch(channel='chrome', headless=True, args=['--ignore-gpu-blocklist', '--enable-gpu-rasterization'])
         for dil in DILLER:
             for boy in BOYLAR:
-                cw, ch = map(int, boy.split('x')); klasor = os.path.join(CIKTI, f'{dil}_{boy}'); os.makedirs(klasor, exist_ok=True)
+                cw, ch = map(int, boy.split('x')); klasor = os.path.join(CIKTI, f'{dil}{"+" + VARYANT if VARYANT else ""}_{boy}'); os.makedirs(klasor, exist_ok=True)
                 sv = dict(kayit, lang=dil)
                 ctx = br.new_context(viewport={'width': cw, 'height': ch}, device_scale_factor=3, service_workers='block'); pg = ctx.new_page(); hata = []
                 pg.on('pageerror', lambda e: hata.append(str(e)[:200]))
@@ -440,7 +443,7 @@ def main():
                     try: sonuc = {**json.load(open(os.path.join(klasor, 'ihlaller.json'), encoding='utf-8')), **sonuc}
                     except Exception: pass
                 json.dump(sonuc, open(os.path.join(klasor, 'ihlaller.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-                sayac[f'{dil}_{boy}'] = siniflar(sonuc, SEC)
+                sayac[f'{dil}{"+" + VARYANT if VARYANT else ""}_{boy}'] = siniflar(sonuc, SEC)
                 print('SINIFLAR', dil, boy, sayac[f'{dil}_{boy}'], flush=True)
                 ctx.close()
         br.close()

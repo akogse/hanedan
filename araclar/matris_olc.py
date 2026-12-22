@@ -110,7 +110,9 @@ KAM = """(z)=>{const b=window.__game.scene.getScene('Battle'), c=b.cameras.main,
     const ix=Math.max(0,Math.min(v.right,bd.right)-Math.max(v.x,bd.x)), iy=Math.max(0,Math.min(v.bottom,bd.bottom)-Math.max(v.y,bd.y));
     out.push({sx,sy,disi:+(1-(ix*iy)/(v.width*v.height)).toFixed(3)});
   }
-  return {zoom:+c.zoom.toFixed(3), genis:gen, disi_en_kotu:Math.max(...out.map(o=>o.disi)), kose:out};
+  const Gm=b.genis||{x:0,y:0,w:2304,h:1296}, dw=W/c.zoom, dh=H/c.zoom;
+  const sy=Math.max(0,(dw-Gm.w)/2)*c.zoom, su=Math.max(0,(dh-Gm.h)/2)*c.zoom;
+  return {zoom:+c.zoom.toFixed(3), serit_yan_px:+sy.toFixed(1), serit_ustalt_px:+su.toFixed(1), genis:gen, disi_en_kotu:Math.max(...out.map(o=>o.disi)), kose:out};
  };
  const r={min:+b.minZoom.toFixed(3), max:+b.maxZoom.toFixed(3), acilis:+(b.acilisZoom||0).toFixed(3), W, H};
  r.tablo=(b.stage.tablo&&b.stage.tablo.img)||''; r.harita=b.stage.harita||b.stage.id;
@@ -130,7 +132,7 @@ KAM = """(z)=>{const b=window.__game.scene.getScene('Battle'), c=b.cameras.main,
  return r; }"""
 
 def bolum_listesi():
-    return list(range(1, 33)) + [99]
+    return list(range(1, 33)) + [99, 199]  # 199 = Kızıl Ay (KIZILAY_ID; kk4/n179_kale_yol.py ile aynı başlatma yolu: Battle {stageId:199})
 
 def kamera(sec_bolum, sec_oran):
     j = yukle().get('kamera', {}); bolumler = sec_bolum or bolum_listesi()
@@ -144,6 +146,8 @@ def kamera(sec_bolum, sec_oran):
                     if uz['yuva_gorunmeyen']: bulgu.append(f"uzak_uc_yuva_gorunmuyor:{uz['yuva_gorunmeyen']}/{uz['yuva_toplam']}")
                     if not uz['kapi_gorunur']: bulgu.append('uzak_uc_kapi_gorunmuyor')
                     if not uz['kale_gorunur']: bulgu.append('uzak_uc_kale_gorunmuyor')
+                    if uz.get('serit_yan_px', 0) > 1 or uz.get('serit_ustalt_px', 0) > 1: bulgu.append(f"uzak_uc_harita_disi_serit:{uz['serit_yan_px']}/{uz['serit_ustalt_px']}px")
+                    if yk.get('serit_yan_px', 0) > 1: bulgu.append(f"yakin_uc_harita_disi_serit:{yk['serit_yan_px']}px")
                     if r['acilis_yuva_gorunmeyen']: bulgu.append(f"acilis_yuva_gorunmuyor:{r['acilis_yuva_gorunmeyen']}")
                     y = r.get('yuva', {})
                     if y.get('en_yakin_ikili', 999) < 70: bulgu.append(f"yuvalar_ic_ice:{y['en_yakin_ikili']}")
@@ -186,37 +190,76 @@ def oran(sec_oran):
             pg.evaluate("()=>{const h=window.__game.scene.getScene('Hud'); h.openPause()}"); olc('Duraklat')
         oturum(ORANLAR[ad], calis); yaz('oran', j)
 
-GIRIS_DURUM = """()=>{const b=window.__game.scene.getScene('Battle'); return {kule:b.towers.filter(Boolean).length, altin:b.gold, menu:!!b.menu, durum:b.state, panel:(document.body.innerText.match(/HATA #\\d+[^\\n]*/g)||[]).length}}"""
+GIRIS_DURUM = """()=>{const g=window.__game, b=g.scene.getScene('Battle'), m=g.scene.getScene('Map'), h=g.scene.getScene('Hud'); const o={panel:(document.body.innerText.match(/HATA #\\d+[^\\n]*/g)||[]).length};
+ if(g.scene.isActive('Battle')&&b){o.kule=b.towers.filter(Boolean).length;o.altin=b.gold;o.menu=!!b.menu;o.durum=b.state;const c=b.cameras.main;o.kam=[Math.round(c.scrollX),Math.round(c.scrollY),+c.zoom.toFixed(2)];o.hudModal=!!(h&&h.modalOpen);}
+ if(g.scene.isActive('Map')&&m){const c=m.cameras.main;o.modal=(m.modal||[]).length;o.kam=[Math.round(c.scrollX),Math.round(c.scrollY),+c.zoom.toFixed(2)];}
+ return o}"""
 YUVA_EKRAN = """()=>{const b=window.__game.scene.getScene('Battle'), c=b.cameras.main; b.setZoom(b.acilisZoom||b.minZoom); const p=b.stage.buildSpots[0]; c.centerOn(p.x+40,p.y); c.preRender();
  const s=b.worldToScreen(p.x,p.y), cv=window.__game.canvas.getBoundingClientRect(), k=cv.width/window.__game.scale.width; return {x:cv.left+s.x*k, y:cv.top+s.y*k}}"""
+KAPAT = "()=>{const g=window.__game, b=g.scene.getScene('Battle'), m=g.scene.getScene('Map'), h=g.scene.getScene('Hud'); if(b&&b.closeMenu)b.closeMenu(); if(b&&b.setState&&b.state!=='idle')b.setState('idle'); if(m&&m.closeModal&&g.scene.isActive('Map'))m.closeModal(); if(h&&h.pencereGizle&&h.modalOpen)try{h.pencereGizle()}catch(e){} }"
 
 def giris():
+    """bağlam|eylem anahtarlı kayıt: savas_saha, harita_dunya, harita_pencere, hud_serit x cift_dokunma, uzun_basma, surukleme (+ hizli_art_arda)."""
     sonuc = {}
-    def calis(pg, hata):
+    def dene(pg, hata, ad, eylem):
+        once = pg.evaluate(GIRIS_DURUM); eylem(); pg.wait_for_timeout(900); sonra = pg.evaluate(GIRIS_DURUM); bulgu = []
+        if hata: bulgu.append('sayfa_hatasi:' + hata[0][:60]); hata.clear()
+        if sonra['panel']: bulgu.append('hata_paneli')
+        if sonra.get('kule', 0) - once.get('kule', 0) > 1: bulgu.append('cift_kule')
+        if sonra.get('altin', 0) < 0: bulgu.append('eksi_altin')
+        if sonra.get('modal', 0) > 1: bulgu.append(f"cift_pencere:{sonra['modal']}")
+        for ka in (sonra.get('kam') or []):
+            if ka != ka or abs(ka) > 1e6: bulgu.append('kamera_sayisi_bozuk'); break
+        sonuc[ad] = {'once': once, 'sonra': sonra, 'bulgu': bulgu}; print(ad, once, sonra, bulgu, flush=True)
+        try: pg.evaluate(KAPAT)
+        except Exception: pass
+    def uzun(pg, x, y, ms=1100):
+        pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(ms); pg.mouse.up()
+    def surukle(pg, x0, y0, x1, y1):
+        pg.mouse.move(x0, y0); pg.mouse.down(); pg.mouse.move((x0 + x1) / 2, (y0 + y1) / 2, steps=6); pg.mouse.move(x1, y1, steps=6); pg.mouse.up()
+    def savas(pg, hata):
         pg.evaluate(BATTLE, 1); pg.wait_for_function(HAZIR, timeout=60000); pg.wait_for_timeout(8000)
-        pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle'); b.gold=9999}")
-        def dene(ad, eylem):
-            once = pg.evaluate(GIRIS_DURUM); eylem(); pg.wait_for_timeout(900); sonra = pg.evaluate(GIRIS_DURUM); bulgu = []
-            if hata: bulgu.append('sayfa_hatasi:' + hata[0][:60]); hata.clear()
-            if sonra['panel']: bulgu.append('hata_paneli')
-            if sonra['kule'] - once['kule'] > 1: bulgu.append('cift_kule')
-            if sonra['altin'] < 0: bulgu.append('eksi_altin')
-            sonuc[ad] = {'once': once, 'sonra': sonra, 'bulgu': bulgu}; print(ad, once, sonra, bulgu, flush=True)
-            pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle'); b.closeMenu&&b.closeMenu(); b.setState&&b.setState('idle')}")
+        pg.evaluate("()=>{window.__game.scene.getScene('Battle').gold=9999}")
         pt = pg.evaluate(YUVA_EKRAN); pg.wait_for_timeout(300); pt = pg.evaluate(YUVA_EKRAN)
-        dene('cift_dokunma_yuva', lambda: pg.mouse.dblclick(pt['x'], pt['y']))
+        dene(pg, hata, 'savas_saha|cift_dokunma', lambda: pg.mouse.dblclick(pt['x'], pt['y']))
+        pt = pg.evaluate(YUVA_EKRAN); dene(pg, hata, 'savas_saha|uzun_basma', lambda: uzun(pg, pt['x'], pt['y']))
         pt = pg.evaluate(YUVA_EKRAN)
-        def uzun():
-            pg.mouse.move(pt['x'], pt['y']); pg.mouse.down(); pg.wait_for_timeout(1100); pg.mouse.up()
-        dene('uzun_basma_yuva', uzun)
         def hizli():
             for _ in range(8): pg.mouse.click(pt['x'], pt['y']); pg.wait_for_timeout(40)
-        dene('hizli_art_arda_yuva', hizli)
-        def uzun_bosluk():
-            pg.mouse.move(300, 200); pg.mouse.down(); pg.wait_for_timeout(1100); pg.mouse.up()
-        dene('uzun_basma_bos_zemin', uzun_bosluk)
-        dene('cift_dokunma_bos_zemin', lambda: pg.mouse.dblclick(300, 220))
-    oturum(ORANLAR['932x430'], calis); yaz('giris', sonuc)
+        dene(pg, hata, 'savas_saha|hizli_art_arda', hizli)
+        dene(pg, hata, 'savas_saha|uzun_basma_bos_zemin', lambda: uzun(pg, 300, 200))
+        dene(pg, hata, 'savas_saha|cift_dokunma_bos_zemin', lambda: pg.mouse.dblclick(300, 220))
+        dene(pg, hata, 'savas_saha|surukleme', lambda: surukle(pg, 600, 220, 100, 260))
+        # HUD şeridi: üst çubuk bölgesi (y=22) üç noktada
+        for n, x in (('sol', 60), ('orta', 466), ('sag', 870)):
+            dene(pg, hata, f'hud_serit|cift_dokunma_{n}', lambda x=x: pg.mouse.dblclick(x, 22))
+            dene(pg, hata, f'hud_serit|uzun_basma_{n}', lambda x=x: uzun(pg, x, 22))
+        dene(pg, hata, 'hud_serit|surukleme', lambda: surukle(pg, 466, 22, 466, 300))
+        pg.evaluate("()=>{window.__game.scene.getScene('Hud').openPause()}"); pg.wait_for_timeout(1500)
+        dene(pg, hata, 'hud_pencere|cift_dokunma', lambda: pg.mouse.dblclick(466, 215))
+        pg.evaluate("()=>{window.__game.scene.getScene('Hud').openPause()}"); pg.wait_for_timeout(1500)
+        dene(pg, hata, 'hud_pencere|uzun_basma', lambda: uzun(pg, 466, 215))
+        pg.evaluate("()=>{window.__game.scene.getScene('Hud').openPause()}"); pg.wait_for_timeout(1500)
+        dene(pg, hata, 'hud_pencere|surukleme', lambda: surukle(pg, 466, 300, 466, 100))
+    def harita(pg, hata):
+        pg.evaluate("()=>{const g=window.__game; window.basarimKontrol=()=>{}; window.takvimHazir=()=>false; P().rehber={ilk:1,z1:1,z2:1,z3:1,z4:1,z5:1,z6:1,z7:1,z8:1,hz:1,el:1,vaka:1}; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Map',{fade:false});}")
+        pg.wait_for_function("window.__game.scene.isActive('Map')&&!window.__game.scene.getScene('Map').load.isLoading()", timeout=60000); pg.wait_for_timeout(4000)
+        dene(pg, hata, 'harita_dunya|cift_dokunma', lambda: pg.mouse.dblclick(466, 215))
+        dene(pg, hata, 'harita_dunya|uzun_basma', lambda: uzun(pg, 466, 215))
+        dene(pg, hata, 'harita_dunya|surukleme', lambda: surukle(pg, 800, 215, 100, 215))
+        dene(pg, hata, 'harita_dunya|kaydirma_siniri', lambda: (surukle(pg, 900, 215, 20, 215), surukle(pg, 900, 215, 20, 215), surukle(pg, 20, 100, 20, 420), surukle(pg, 20, 100, 20, 420)))
+        pg.evaluate("()=>{window.__game.scene.getScene('Map').settings()}"); pg.wait_for_timeout(2500)
+        dene(pg, hata, 'harita_pencere|cift_dokunma', lambda: pg.mouse.dblclick(466, 215))
+        pg.evaluate("()=>{window.__game.scene.getScene('Map').settings()}"); pg.wait_for_timeout(2500)
+        dene(pg, hata, 'harita_pencere|uzun_basma', lambda: uzun(pg, 466, 215))
+        pg.evaluate("()=>{window.__game.scene.getScene('Map').magaza('hazine')}"); pg.wait_for_timeout(3500)
+        dene(pg, hata, 'harita_pencere|surukleme', lambda: surukle(pg, 466, 360, 466, 60))
+        pg.evaluate("()=>{window.__game.scene.getScene('Map').magaza('hazine')}"); pg.wait_for_timeout(3500)
+        dene(pg, hata, 'harita_pencere|kaydirma_siniri', lambda: (surukle(pg, 466, 360, 466, 20), surukle(pg, 466, 360, 466, 20), surukle(pg, 466, 60, 466, 400)))
+    oturum(ORANLAR['932x430'], savas); oturum(ORANLAR['932x430'], harita)
+    yaz('giris', sonuc)
+    kotu = {k: v['bulgu'] for k, v in sonuc.items() if v['bulgu']}
+    print(f'giris: {len(sonuc)} ölçüm, bulgulu {len(kotu)}', kotu)
 
 if __name__ == '__main__':
     try: sys.stdout.reconfigure(encoding='utf-8')

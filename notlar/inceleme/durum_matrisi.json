@@ -18502,17 +18502,14 @@
 },
 {
 "aile": "D bağlam×eylem",
-"durum": "kapsanan",
+"durum": "bos",
 "id": "D|savas_saha|cift_dokunma",
-"kontrol": [
-"m:giris"
-],
+"kontrol": [],
 "oncelik": 0,
 "satir": "savas_saha",
 "sutun": {
 "eylem": "cift_dokunma"
-},
-"tur": "olc"
+}
 },
 {
 "aile": "D bağlam×eylem",
@@ -18636,17 +18633,14 @@
 },
 {
 "aile": "D bağlam×eylem",
-"durum": "kapsanan",
+"durum": "bos",
 "id": "D|savas_saha|uzun_basma",
-"kontrol": [
-"m:giris"
-],
+"kontrol": [],
 "oncelik": 0,
 "satir": "savas_saha",
 "sutun": {
 "eylem": "uzun_basma"
-},
-"tur": "olc"
+}
 },
 {
 "aile": "E kamera ucu",
@@ -19727,6 +19721,102 @@
 "uc": "yakin"
 },
 "tur": "olc"
+},
+{
+"aile": "E kamera ucu",
+"durum": "bos",
+"id": "E|199|uzak|1024x768",
+"kontrol": [],
+"oncelik": 1,
+"satir": "bolum_199",
+"sutun": {
+"oran": "1024x768",
+"uc": "uzak"
+}
+},
+{
+"aile": "E kamera ucu",
+"durum": "bos",
+"id": "E|199|uzak|667x375",
+"kontrol": [],
+"oncelik": 1,
+"satir": "bolum_199",
+"sutun": {
+"oran": "667x375",
+"uc": "uzak"
+}
+},
+{
+"aile": "E kamera ucu",
+"durum": "bos",
+"id": "E|199|uzak|844x390",
+"kontrol": [],
+"oncelik": 1,
+"satir": "bolum_199",
+"sutun": {
+"oran": "844x390",
+"uc": "uzak"
+}
+},
+{
+"aile": "E kamera ucu",
+"durum": "bos",
+"id": "E|199|uzak|932x430",
+"kontrol": [],
+"oncelik": 1,
+"satir": "bolum_199",
+"sutun": {
+"oran": "932x430",
+"uc": "uzak"
+}
+},
+{
+"aile": "E kamera ucu",
+"durum": "bos",
+"id": "E|199|yakin|1024x768",
+"kontrol": [],
+"oncelik": 1,
+"satir": "bolum_199",
+"sutun": {
+"oran": "1024x768",
+"uc": "yakin"
+}
+},
+{
+"aile": "E kamera ucu",
+"durum": "bos",
+"id": "E|199|yakin|667x375",
+"kontrol": [],
+"oncelik": 1,
+"satir": "bolum_199",
+"sutun": {
+"oran": "667x375",
+"uc": "yakin"
+}
+},
+{
+"aile": "E kamera ucu",
+"durum": "bos",
+"id": "E|199|yakin|844x390",
+"kontrol": [],
+"oncelik": 1,
+"satir": "bolum_199",
+"sutun": {
+"oran": "844x390",
+"uc": "yakin"
+}
+},
+{
+"aile": "E kamera ucu",
+"durum": "bos",
+"id": "E|199|yakin|932x430",
+"kontrol": [],
+"oncelik": 1,
+"satir": "bolum_199",
+"sutun": {
+"oran": "932x430",
+"uc": "yakin"
+}
 },
 {
 "aile": "E kamera ucu",
@@ -43710,11 +43800,11 @@
 }
 ],
 "ozet": {
-"bos": 909,
-"hucre_ham": 3276,
-"kapsanan": 2163,
+"bos": 919,
+"hucre_ham": 3284,
+"kapsanan": 2161,
 "na": 204,
-"toplam": 3072,
+"toplam": 3080,
 "zayif": 13
 },
 "satirlar": [

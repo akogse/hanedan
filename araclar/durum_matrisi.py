@@ -75,6 +75,8 @@ def cikar():
     X['bolumler'] = sorted(int(x) for x in re.findall(r'\n    (\d+): \{', sefer)) + [99]
     X['hava_kale'] = sorted(re.findall(r'assets/(kale_buyuk_(?:gece|kis|firtina))\.webp', ' '.join(os.listdir(yol('assets'))) and ' '.join('assets/' + f for f in os.listdir(yol('assets')))))
     X['kizilay'] = 'KIZILAY_ID' in oy
+    kz = re.search(r'var KIZILAY_ID = (\d+)', oy)
+    if kz: X['bolumler'] = X['bolumler'] + [int(kz.group(1))]
     # --- varlıklar
     X['kule'] = sorted(re.findall(r'\n  ([A-Za-z0-9_]+): \{', blok(oy, 'var oe = {')))
     X['dusman'] = sorted(set(re.findall(r'"?id"?: "(\w+)",\s+"?nameKey"?: "enemy\.\1"', oy)))
@@ -233,6 +235,8 @@ KILIT_EKRAN = {'harita', 'brifing_1', 'brifing_5', 'brifing_16', 'brifing_32', '
 SAYI_YOK = {'ayarlar', 'konusma', 'perde_karti', 'yeni_dusman', 'acilis_ana', 'acilis_bilgi', 'acilis_video', 'intro_kimlik', 'intro_ad', 'intro_kahraman', 'harita_toast', 'savas_toast',
             'savas_duyuru', 'harita_rehber', 'harita_vaka_tomari', 'emanet_toreni', 'ikinci_sans', 'duraklat', 'murekkep', 'reklam'}
 
+PARA_VAR = lambda i: i in PARA_EKRAN
+
 def kural_hal(r, hal, X, mr):
     """hâl hücresi: (ctl, na_nedeni)"""
     i = r['id']; gec = r['gecit']; c = []
@@ -254,11 +258,11 @@ def kural_hal(r, hal, X, mr):
         if gec_dil(d): c += ['g:tasma', 'k:ceviri_esit']
         if r['sahne'] == 'Opening' or r['sahne'] == 'Intro': c += ['a:araclar/ilk10dk_olc.py'] if d == 'tr' else []
     elif hal in ('uzun_tr', 'uzun_en'):
-        e = mr.get('uzun_metin', {}).get(i)
-        if e is not None: c += ['m:uzun_metin']
+        if gec_dil(hal[-2:]) and varyant_var('uzun'): c += ['g:*', 'a:araclar/kalite_kayit_uzun.json']
     elif hal == 'kucuk_sayi':
         if i in SAYI_YOK: return [], 'ekranda sayı yok'
         if i == 'harita': c += ['a:araclar/kayit_denetimi.py']
+        if gec and varyant_var('kilitli'): c += ['g:*', 'a:araclar/kalite_kayit_kilitli.json']
         if i in ('savas', 'savas_ust_cubuk', 'savas_dalga_dugmesi', 'savas_kule_karti'): c += ['a:araclar/ilk10dk_olc.py']
     elif hal == 'buyuk_sayi':
         if i in SAYI_YOK: return [], 'ekranda sayı yok'
@@ -266,6 +270,7 @@ def kural_hal(r, hal, X, mr):
         if i in ('zafer', 'zafer_basarim'): c += ['g:tasma']
     elif hal == 'kilitli':
         if i not in KILIT_EKRAN: return [], 'kilit kavramı yok'
+        if gec and varyant_var('kilitli'): c += ['g:*', 'a:araclar/kalite_kayit_kilitli.json']
         if i == 'harita': c += ['k:t_anlasilirlik_harita']
         if i in ('kahraman', 'detay_aldric', 'detay_sarya', 'detay_thorgar', 'detay_velmora'): c += ['k:kahraman_rozet_kilitli']
         if i in ('harita', 'tac_agaci', 'brifing_1', 'kahraman'): c += ['k:kilit_acilis']
@@ -309,12 +314,14 @@ def kural_eylem(ctx, e, X):
     elif e == 'surukleme':
         if ctx == 'savas_saha': c += ['a:araclar/cokdokunus_denetimi.py', 'a:araclar/akis_perf.py']
         if ctx == 'harita_dunya': c += ['a:araclar/akis_perf.py']
+        if giris_var(ctx, 'surukleme'): c += ['m:giris']
     elif e == 'pinch_yakin_uc' or e == 'pinch_uzak_uc':
         c += ['k:uzaklasma', 'a:araclar/cokdokunus_denetimi.py']
     elif e == 'kaydirma_siniri':
         if ctx == 'savas_saha': c += ['a:araclar/cokdokunus_denetimi.py']
+        if giris_var(ctx, 'kaydirma_siniri'): c += ['m:giris']
     elif e in ('cift_dokunma', 'uzun_basma'):
-        if ctx == 'savas_saha': c += ['m:giris'] if X_giris_var(e) else []
+        if giris_var(ctx, e): c += ['m:giris']
     elif e == 'geri_tusu':
         c += ['k:geri_tusu_bagli', 'k:geri_ust_katman']
         if ctx in ('harita_pencere', 'hud_pencere'): c += ['k:t_geri_tusu']
@@ -328,13 +335,21 @@ def kural_eylem(ctx, e, X):
         c += ['k:b4_guvenli_alan', 'c:T13']
     return c, None
 
-_GIRIS = {}
-def X_giris_var(e):
-    j = _GIRIS.get('j')
-    if j is None: j = _GIRIS['j'] = joku('notlar/inceleme/matris_olc.json').get('giris', {})
-    return any(k.startswith('cift_dokunma' if e == 'cift_dokunma' else 'uzun_basma') for k in j)
+def giris_var(ctx, e):
+    """matris_olc.py giris kanıtında '<bağlam>|<eylem>...' anahtarı var mı (savas_menu, savas_saha ölçümünün içinde açılır)"""
+    ctx = 'savas_saha' if ctx == 'savas_menu' else ctx
+    j = joku('notlar/inceleme/matris_olc.json').get('giris', {})
+    return any(k.startswith(f'{ctx}|{e}') for k in j)
 
 # ============================================================== 6. MATRİS ÜRETİMİ
+def siluet_var(tur, id):
+    j = joku('notlar/inceleme/matris_olc.json').get('siluet', {})
+    return any(k.startswith(f'{tur}:{id}@') and 'olculemedi' not in ''.join(v.get('bulgu', [])) for k, v in j.items())
+
+def varyant_var(v):
+    """kalite_gecidi içerik varyantı koşulmuş mu (mandal dosyasında '<dil>+<v>_<boy>' anahtarı)"""
+    return any(('+' + v + '_') in k for k in joku('araclar/gecit_mandal.json'))
+
 def uret():
     X = cikar(); E = eksenler(); R = satirlar(X); K = Kanit(X); mr = K.olc; H = []
     ek = lambda *a, **k: H.append(hucre(K, *a, **k))
@@ -416,7 +431,7 @@ def uret():
         ek(f'G|kule|{k}|kozmetik_gorunum', 'G varlık', f'kule_{k}', {'kontrol': 'kozmetik_gorunum'}, ['k:kozmetik_kurallari', 'a:araclar/kule_siluet.py'], 1)
     for d in X['dusman']:
         o = 0 if d in ilkd else 1; sayfa = [a for a in anim if d.lower() in a.replace('_', '').lower() or d.lower() in a.lower()]
-        ek(f'G|dusman|{d}|siluet', 'G varlık', f'dusman_{d}', {'kontrol': 'siluet'}, [], o)
+        ek(f'G|dusman|{d}|siluet', 'G varlık', f'dusman_{d}', {'kontrol': 'siluet'}, ['m:siluet'] if siluet_var('dusman', d) else [], o)
         ek(f'G|dusman|{d}|ayak_noktasi', 'G varlık', f'dusman_{d}', {'kontrol': 'ayak_noktasi'}, ['k:anim_tanim_kilidi'], o)
         ek(f'G|dusman|{d}|kapi_noktasi', 'G varlık', f'dusman_{d}', {'kontrol': 'kapi_noktasi'}, ['m:kapi_yol'] if mr.get('kapi_yol') else [], o)
         ek(f'G|dusman|{d}|kenar_dolgusu', 'G varlık', f'dusman_{d}', {'kontrol': 'kenar_dolgusu'}, ['a:araclar/anim_denetimi.py'], o)
@@ -425,7 +440,7 @@ def uret():
         ek(f'G|dusman|{d}|vurus_ses_uyumu', 'G varlık', f'dusman_{d}', {'kontrol': 'vurus_ses_uyumu'}, ['k:ses_kahraman'] if False else [], o)
     for h in X['kahraman']:
         o = 0 if h in ('aldric', 'sarya') else 1
-        ek(f'G|kahraman|{h}|siluet', 'G varlık', f'kahraman_{h}', {'kontrol': 'siluet'}, [], o)
+        ek(f'G|kahraman|{h}|siluet', 'G varlık', f'kahraman_{h}', {'kontrol': 'siluet'}, ['m:siluet'] if siluet_var('kahraman', h) else [], o)
         ek(f'G|kahraman|{h}|ayak_noktasi', 'G varlık', f'kahraman_{h}', {'kontrol': 'ayak_noktasi'}, ['k:anim_tanim_kilidi'], o)
         ek(f'G|kahraman|{h}|dongu_dikisi', 'G varlık', f'kahraman_{h}', {'kontrol': 'dongu_dikisi'}, ['a:araclar/anim_denetimi.py'], o)
         ek(f'G|kahraman|{h}|ses_seviyesi', 'G varlık', f'kahraman_{h}', {'kontrol': 'ses_seviyesi'}, ['m:ses', 'k:ses_kahraman'], o)
