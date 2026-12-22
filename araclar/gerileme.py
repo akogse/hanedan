@@ -1083,7 +1083,7 @@ def _():
 # --- H2 ad tutarlılığı (dünya kitabı §6 onaylı tablo): yasak biçimler + izinli adlar, TR ve EN
 AD_YASAK_TR = [  # TR metinde İngilizce lakap/yer adı, eski yazım, yanlış ek, I./II. Çağ
     (r'Redclaw|Ironshield|Ravenseye|Anvilfist', 'EN lakap TR metinde'),
-    (r'\bSir\b', '"Sir" yerine "Sör"'),
+    (r'\bSir\b|\bSor [A-ZİÇŞĞÜÖ]|\bSır [A-ZİÇŞĞÜÖ]', '"Sir"/"Sor" yerine "Sör" (TR)'),
     (r'Kuzgunların Geçidi|Kuzgun Geçit\b', 'Kuzgun Geçidi tek ad'),
     (r'\b(Misty|Swamp|Marsh|Fortress|Keep|Raven Pass|Pass of Ravens|Stone Bridge|Bone Throne|Raider Camp)\b', 'EN yer adı TR metinde'),
     (r'\b(I|II|III)\. Çağ', 'Çağ "1./2./3." yazılır'),
@@ -1092,6 +1092,7 @@ AD_YASAK_TR = [  # TR metinde İngilizce lakap/yer adı, eski yazım, yanlış e
 ]
 AD_YASAK_EN = [
     (r'Kızıl|Pençe|Demirkalkan|Kuzgungöz|Örsyumruk|Sör\b', 'TR lakap EN metinde'),
+    (r'\bSor [A-Z]|\bSır [A-Z]', '"Sor/Sır Aldric" yanlış: EN "Sir"'),
     (r'Pass of Ravens|Raven\'?s Pass|Misty Swamp|Redclaw.s (Keep|Fortress|castle)|Redclaw Fortress|Redclaw Castle|Elemental Temple', 'yer adı tek biçim'),
     (r'\bÇağ\b', 'Çağ EN metinde "Age"'),
 ]
