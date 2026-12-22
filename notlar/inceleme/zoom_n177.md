@@ -48,6 +48,13 @@ Tablo (932x430@3, `zoom_olcum_tum_sonra.json`; px = tuval px; 'ara zemin' = düz
 Diğer oranlar (`zoom_olcum_sonra.json` ve ilk koşu): 844x390@3 kapla 1.099 (bölüm 1 şerit 0; 8/14/32 248 px ara zemin), 16:9 960x540@2 kapla 0.833 (bölüm 1/8/14/32 şerit 0; bölüm 28 192 px + 28 px üst/alt ara zemin), 4:3 1024x768@2 (letterbox 16:9, bölüm 1 şerit 0). En yakın hepsinde = doku 1:1 (tabloda max=1:1 sütunu).
 Kareler: `n177_b{1,14,28,32}_{932x430,16x9_960x540}_{uzak,varsayilan,yakin}_sonra.jpg` (+ `n177_b14_932x430_yakin_kirpik_sonra.jpg`, `n177_b14_932x430_uzak_kirpik_sol_sonra.jpg`). Bölüm 1 en uzak: harita ekranı tam dolduruyor, şerit/aynalama yok. Bölüm 14 en uzak (=varsayılan): yanlarda 246 px düz kahve zemin, sert dikiş var (geçici; hâlâ 'harita dışı' sayılır).
 
+## Bölüm 28 (ve 24) menüler arasına sığmıyor: ölçülü seçenekler (932x430, kullanılabilir yükseklik 1030 px)
+Açılış tabanı 0.8 x kapla = 0.971 → o ölçekte 1061 birimlik bant sığar. Bant (alanY): bölüm 24 = 1132 (%6 kesik), bölüm 28 = 1356 (%22 kesik); bölüm 28 tam sığması için ölçek 0.76 gerekir (yanlarda ~490 px düz zemin).
+- Seçenek 1 (ÖNERİLEN): bölüm 28 (ve 24) yerleşimini düzelt: yol girişi, kule yuvaları, kale bandı ≤ 1060 birim ve üst sınır ≥ 0 (`araclar/tablo_yerlesim.py`, `alanY` negatif = haritanın üstünden taşma). Ölçü: `zoom_olcum.py` alan bandı sütunu ≤ 1061. Sanat değişmez, kamera hep kapla'ya yakın kalır.
+- Seçenek 2: taban 0.8 → 0.65 x kapla (yalnız bu iki bölüm): 28'de bant sığar, yanlarda ~490 px düz geçici zemin; harita 'küçük' ve ara zemin ekranın %35'i: ürün olarak kötü, önerilmez.
+- Seçenek 3: kamera olduğu gibi (taban 0.971), %22 kesik pay kaydırılarak görülür: bugünkü uygulama; üst-alt hizalama kuralı düşmanın girişini üst çubuk altında tutar, taşan pay alt menü altında kalır (kale yakınındaki yuvalar çoğunlukla alt tarafta; erişilebilir).
+Karar: şimdilik 3 (uygulamada), 1'in Paket 11c'ye isteği yazıldı.
+
 ## Kararlar
 - KARAR (çalışan): bölüm 8,10,13,14,16,20,24,28,32 (932x430) açılışı bandı kesmemek için kapla'nın altında kalıyor; yanlarda düz ara zemin. Neden: kaplada oyun alanı %16-37 kesiliyor (kule yuvası/giriş menü altında); inceleyen onayı (nabız) ile.
 - KARAR (çalışan): en uzak ölçek bu bölümlerde açılış ölçeğidir (daha uzağa gidilemez); eskiden 0.6x'e kadar gidilebiliyordu.
@@ -62,3 +69,20 @@ Kareler: `n177_b{1,14,28,32}_{932x430,16x9_960x540}_{uzak,varsayilan,yakin}_sonr
 
 ## Tarayıcı hissi (ANAYASA T4/T9 ek, `anayasa_kapsam.md`)
 Ayrıntı `anayasa_kapsam.md` 'Tarayıcı hissi' bölümü.
+
+## Tam ölçüm (bölüm 1-32 x 4 ekran sınıfı = 128 satır, `zoom_olcum_tum_sonra.json`)
+- Hepsinde tablo var; en yakın ölçek > doku 1:1 olan satır yok; ara zemin olmadan dış şerit olan satır yok.
+- En uzakta yan şerit (geçici düz ara zemin) olan bölümler: 932x430 = 8,10,13,14,16,18,20,22,24,26,27,28,29,30,31,32; 844x390 = aynı + 12; 16:9 960x540 = 22,24,26,28; 4:3 1024x768 = 22,26,28. Üst/alt şerit: 16:9'da 22,26,28; 4:3'te 28. Bu bölümler Paket 11c önceliğine eklendi: 18,22,26,27,29,30,31 (932x430'da kapla'da sığmıyor).
+- `t_zoom_uclari` artık 932x430 (b1/14/28) + 844x390 ve 4:3 (b1/14) koşuyor: 0 bulgu.
+
+## Ayarlar > Titreşim / Vibration (B13.1) — YAPILDI
+`Ee.haptik` (varsayılan açık, `hk-ses` cihaz ayarı; kayıt dosyası biçimi değişmedi), `We()` kapalıyken çıkar, Ayarlar'da düğme (pencere 780 → 960 yüksek, yazı küçülmedi). Geçit `ayarlar` tr 932x430: ihlal 0 (ilk denemede 880'de dugme_cerceve 1 çıkmıştı, 960'a büyütüldü). BEKLEYEN'den `b13_titresim_ayari` çıktı, tavan 8; gerileme `titresim_anahtari_kodda`. Cihazda titreşimin gerçekten kesildiği doğrulanmalı. En (İngilizce) ayarlar karesi 880 sürümde alındı, 960 için yeniden alınmadı.
+
+## kol-kapi (kk4) çakışma kontrolü
+`git merge-tree HEAD kol-kapi`: temiz (kol-kapi'de henüz commit yok). kk4 çalışma dizininde oyun.js değişikliği yok (yalnız araclar/n179_*.py). Benim oyun.js bölgelerim: Ee/La/We (~7554-7845), settings() (~19806), setupCamera/setZoom/lastikOtur (~24070-24290), çeviri tabloları; kale konumu verisi/çizimi bunlarla örtüşmez.
+
+## KALAN İŞLER
+- Bölüm 33+ (varsa tablolu) ölçülmedi.
+- Bölüm 28/24 seçenek 1 (yerleşim düzeltme) Paket 11c'de; karar sende.
+- İngilizce Ayarlar karesi (960) geçitle yeniden alınmalı; Titreşim cihaz doğrulaması.
+- Cihaz: KTX2 1:1 görünümü, iOS jestleri, 60 fps.

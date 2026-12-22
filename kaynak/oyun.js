@@ -5948,6 +5948,7 @@ var $t = {
   "settings.language": "Dil",
   "settings.music": "Müzik",
   "settings.sfx": "Efekt ve Konuşma",
+  "settings.haptik": "Titreşim",
   "settings.on": "Açık",
   "settings.off": "Kapalı",
   "settings.reset": "İlerlemeyi sıfırla",
@@ -7322,6 +7323,7 @@ var Ls = {
   "settings.language": "Language",
   "settings.music": "Music",
   "settings.sfx": "Effects & Voice",
+  "settings.haptik": "Vibration",
   "settings.on": "On",
   "settings.off": "Off",
   "settings.reset": "Reset progress",
@@ -7551,7 +7553,7 @@ function cumleMi(v) {
   };
 })();
 var ke = null,
-  Ee = { music: 0.6, sfx: 0.8, muted: !1 },
+  Ee = { music: 0.6, sfx: 0.8, muted: !1, haptik: !0 },
   Ws = {},
   Ct = {},
   Qt = {},
@@ -7566,6 +7568,7 @@ function La() {
     if (typeof e.music === "number") Ee.music = e.music;
     if (typeof e.sfx === "number") Ee.sfx = e.sfx;
     if (typeof e.muted === "boolean") Ee.muted = e.muted;
+    if (typeof e.haptik === "boolean") Ee.haptik = e.haptik;
   } catch {}
 }
 function Fs(e) {
@@ -7833,6 +7836,8 @@ function muzikNefes(dt) {
   if (alt !== muzikNefesAlt) ((muzikNefesAlt = alt), yt(k, Ee.music * (alt ? 0.4 : 1), 4000));
 }
 function We(e = "light") {
+  // B13.1: Ayarlar > Titreşim kapalıysa hiçbir dokunuş titreşmez (cihaz ayarı hk-ses, kayıt dosyasından ayrı)
+  if (Ee.haptik === !1) return;
   let s = window.Capacitor?.Plugins?.Haptics;
   if (s) {
     s.impact({ style: e.toUpperCase() });
@@ -17797,7 +17802,7 @@ class _s extends Phaser.Scene {
       // geniş ekranda pencere yana büyür (E: her iki yana eklenen pay): metin sütunu ve komutan adları sıkışmaz
       let PW = Math.max(1880, Math.min(2080, O - 140)),
         E = (PW - 1880) / 2,
-        PH = 880,
+        PH = 960,
         t = this.add.container(T / 2, w / 2 + 14),
         pan = pe(this, 0, 0, PW, PH, m(e.nameKey));
       t.add(pan);
@@ -19807,15 +19812,19 @@ class _s extends Phaser.Scene {
     // N171/A3: pencere iki sütun; ekrana sığar (ölçek 1), yazı küçülmez
     ((this._ambTur = "mum"), (this._pen = "deri"), this.openModal(() => {
       let PW = 1400,
-        PH = 780,
+        PH = 960,
         e = this.add.container(T / 2, w / 2);
       (e.add(pe(this, 0, 0, PW, PH, m("settings.title"))), e.add(this.add.zone(0, 0, PW, PH).setInteractive()));
       let a = sesAnahtari(this, -250, -215, "music"),
         i = sesAnahtari(this, 250, -215, "sfx");
       (e.add([a, i]),
         e.add(F(this, -350, -40, 480, 100, m("hud.language"), () => (it(Ue() === "tr" ? "en" : "tr"), (P().lang = Ue()), j(), this.scene.restart()), "blue", { size: 32 })));
+      let hk = F(this, 0, 196, 620, 96, m("settings.haptik") + ": " + m(Ee.haptik ? "settings.on" : "settings.off"), () => {
+        ((Ee.haptik = !Ee.haptik), sesKaydet(), hk.setLabel(m("settings.haptik") + ": " + m(Ee.haptik ? "settings.on" : "settings.off")), Ee.haptik && We("medium"));
+      }, "blue", { size: 30 });
+      e.add(hk);
       let t = !1,
-        s = F(this, -350, 250, 480, 100, m("settings.reset"), () => {
+        s = F(this, -350, 310, 480, 100, m("settings.reset"), () => {
           if (!t) {
             ((t = !0), s.setLabel(m("settings.resetConfirm")));
             return;
@@ -19827,7 +19836,7 @@ class _s extends Phaser.Scene {
         e.add(F(this, 270, -40, 540, 100, m("destek.dugme"), () => destekAc(), "blue", { size: 28 })),
         e.add(Kutu(this, 0, 70, DESTEK_EPOSTA, "eposta", { boy: 27, kok: [0.5, 0.5] })),
         e.add(Kutu(this, 0, 116, m("opening.bilgi.3", { v: SURUM }), "soluk", { boy: 28, kok: [0.5, 0.5] })),
-        e.add(F(this, 350, 250, 480, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
+        e.add(F(this, 350, 310, 480, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
         [e]
       );
     }));

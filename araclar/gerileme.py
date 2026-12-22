@@ -645,6 +645,7 @@ var('brf_tam_boy', 'Brifing 0,92 ölçeğe küçültülüyordu; yazılar okuma b
 var('brf_komutan_ad_arasi', 'Yan yana komutan adları bitişiyordu', r'AG = ADIM - 24')
 var('halka_menu_hud', 'Kule menüsü HUD düğmelerinin altında kalıyordu; bağlantı düz çizgiydi', r'for \(let \[c0, d0, c1, d1\] of yasak\)', r'"nokta_dolu"\)\.setDisplaySize', yer=r'class Zt \{')
 yok('harita_disi_dikissiz', 'Harita dışı karartması/aynası dikey şeritler bırakıyordu (N177: tablo kamerasında gradyan dörtgen ve aynalı dolgu kaldırıldı)', r'k\.fillGradientStyle\(0, 0, 0, 0, \.\.\.al\)', r'ex = Math\.max\(60, \(W / uzak')
+var('titresim_anahtari_kodda', 'N177/B13.1: titreşim anahtarı: We() kapalıyken çıkmalı, ayar düğmesi hk-ses içine kaydetmeli', r'if \(Ee\.haptik === !1\) return;', r'Ee\.haptik = !Ee\.haptik\), sesKaydet\(\)', r'typeof e\.haptik === "boolean"')
 var('tarayici_hissi_css', 'N177: sablon.html tarayıcı hissi CSS/meta/jest engelleri eksik', r'overscroll-behavior: none', r'-webkit-touch-callout: none', r'-webkit-user-drag: none', r'-webkit-tap-highlight-color: transparent', r'user-select: none', r'touch-action: none', r'user-scalable=no', r'gesturestart', r'contextmenu', dosya='kaynak/sablon.html')
 var('zoom_uclari_kod', 'N177: en uzak = harita ekranı doldurur (kaplaZoom), en yakın = doku 1:1; sınırda lastik; ara zemin düz renk', r'this\.minZoom = Math\.min\(zc, z0\)', r'this\.maxZoom = Math\.max\(z0, bire\)', r'haritaKenarRengi\(key\)', r'lastikOtur\(\) \{', r'e > this\.maxZoom\) i = ')
 var('bilgi_karti_kapat', 'Kule bilgi kartında kapatma düğmesi yoktu', r'ds\(this, CW / 2 - 44', yer=r'towerInfo\(e\) \{')
@@ -908,18 +909,29 @@ def b_tarayici_hissi(pg, o):
     if not r['ctx']: out.append('contextmenu engellenmiyor')
     return out
 
+def _zoom_bulgu(r, ad):
+    out = []
+    sid = f'{ad} b{r["sid"]}'
+    if not r['tablo']: return [f'{sid}: tablo yok']
+    if r['uzak']['disYanPx'] > 0.5 and not r['araZemin']: out.append(f'{sid}: en uzakta harita dışı {r["uzak"]["disYanPx"]} px/yan, ara zemin yok')
+    if r['uzak']['disYanPx'] > 0.5 and r['minZoom'] >= r['kapla'] - 0.001: out.append(f'{sid}: kapla sınırında dış şerit var')
+    if r['maxZoom'] > max(r['birebirOlcek'], r['acilis']) + 0.002: out.append(f'{sid}: en yakın {r["maxZoom"]:.3f} > doku 1:1 {r["birebirOlcek"]:.3f}')
+    if r['uzak']['disUstAltPx'] > 0.5 and not r['araZemin']: out.append(f'{sid}: üst/alt dış şerit, ara zemin yok')
+    return out
+
 def b_zoom_uclari(pg, o):
+    # 932x430 (bu sayfa, bölüm 1/14/28) + 844x390 ve 4:3 1024x768 (yeni bağlam, bölüm 1/14)
     import zoom_olcum as Z
     out = []
     for sid in (1, 14, 28):
-        pg.evaluate("(sid)=>{const s=P(); s.snapshot=null; s.tutorialDone=new Proxy({},{get:()=>true,set:()=>true}); s.seenTowers=Object.keys(oe); s.seenEnemies=Object.keys(Te); const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Battle',{stageId:sid});}", sid)
-        pg.wait_for_function("(()=>{const b=window.__game.scene.getScene('Battle'); return !!(b&&b.stage&&b.stage.buildSpots&&!b.load.isLoading()&&b.cameras.main.alpha>0.99)})()", timeout=90000); pg.wait_for_timeout(2500)
-        r = pg.evaluate(Z.OLC, sid)
-        if not r['tablo']: out.append(f'b{sid}: tablo yok'); continue
-        if r['uzak']['disYanPx'] > 0.5 and not r['araZemin']: out.append(f'b{sid}: en uzakta harita dışı {r["uzak"]["disYanPx"]} px/yan, ara zemin yok')
-        if r['uzak']['disYanPx'] > 0.5 and r['minZoom'] >= r['kapla'] - 0.001: out.append(f'b{sid}: kapla sınırında dış şerit var')
-        if r['maxZoom'] > max(r['birebirOlcek'], r['acilis']) + 0.002: out.append(f'b{sid}: en yakın {r["maxZoom"]:.3f} > doku 1:1 {r["birebirOlcek"]:.3f}')
-        if r['uzak']['disUstAltPx'] > 0.5 and not r['araZemin']: out.append(f'b{sid}: üst/alt dış şerit, ara zemin yok')
+        pg.evaluate(Z.BASLAT, sid)
+        pg.wait_for_function(Z.BEKLE, timeout=90000); pg.wait_for_timeout(2500)
+        out += _zoom_bulgu(pg.evaluate(Z.OLC, sid), '932x430')
+    adres = pg.url.split('#')[0].split('?')[0]
+    kayit = json.load(open(yol('araclar', 'kalite_kayit.json'), encoding='utf-8'))
+    for ad in ('844x390', '4x3_1024x768'):
+        for r in Z.sinif_olc(pg.context.browser, adres, kayit, ad, (1, 14)):
+            out += _zoom_bulgu(r, ad)
     return out
 
 TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
@@ -1054,7 +1066,7 @@ yok('t3_pencere_golgesi', 'Pencere altında/sağında düz karartma dikdörtgeni
 var('t3_magaza_sekme', 'Mağazada seçili sekme ayırt edilmiyordu', r'b\.setAlpha\(k === sekme \? 1 : 0\.62\)')
 var('t3_konusma_ok', 'Konuşma devam oku metnin son harflerine biniyordu', r'ortaW = Math\.max\(240 \* S, gercekW \+ 140 - 30 \* S\)')
 var('t3_takvim_al', 'Giriş ödülünde "Al" pasif gri düğmeydi', r'm\("takvim\.al"\), \(\) => al\(!1\), "gold"\)')
-var('t3_ayarlar_duzen', 'Ayarlar düğme süsleri birbirine ve pencereye biniyordu', r'PW = 1400,\n        PH = 780')
+var('t3_ayarlar_duzen', 'Ayarlar düğme süsleri birbirine ve pencereye biniyordu', r'PW = 1400,\n        PH = 960')
 var('t3_etkinlik_dugme', '"Başla/Oyna" düğmeleri kart çerçevesine biniyordu', r'KH / 2 - 124, 320, 84, o\.dugme')
 var('t3_canta_muhur', 'Çantada "yeni" mührü boş kırmızı daireydi', r'bildirimMuhru\(this, S / 2 - 16, -S / 2 \+ 16, 17, "!"\)')
 var('t3_guc_ayrac', 'Seçili unvan plakası üstündeki ayıracı kesiyordu', r'else if \(k !== ui - 1\) e\.add')
@@ -1096,9 +1108,9 @@ BEKLEYEN = {
     'a4_yeni_baslayan_bot': 'A4',
     'a5_kullanim_kosullari': 'A5',
     'a5_hesap_silme_istemci': 'A5', 'a5_sohbet_istemci': 'A5', 'a5_uzaktan_kapatma_istemci': 'A5', 'a5_surum_tutarli': 'A5',
-    'g7_yerel_kayit_imzasi': 'A5', 'b13_titresim_ayari': 'A3',
+    'g7_yerel_kayit_imzasi': 'A5',
 }
-BEKLEYEN_TAVAN = 9  # N173 Kol F: s4_ses_en_cok_3 karşılandı (V() varsayılanı 3)
+BEKLEYEN_TAVAN = 8  # N177: b13_titresim_ayari karşılandı (Ayarlar > Titreşim, We() kapalıyken çıkar); N173 Kol F: s4_ses_en_cok_3 karşılandı (V() varsayılanı 3)
 
 def ana(ad, kusur, fn):
     """fn() -> sorun listesi. ad BEKLEYEN'deyse sorun olması beklenir; sorun kalmadıysa kayıt silinmeli (kırmızı)."""

@@ -8,7 +8,13 @@ import kalite_gecidi as K
 KOK = K.KOK
 ARG = [a for a in sys.argv[1:] if not a.startswith('--')] if __name__ == '__main__' else []
 KARE = '--kare' in sys.argv and __name__ == '__main__'
-BOLUM = [int(x) for x in ARG[0].split(',')] if ARG else [1, 14, 32]
+def _bolumler(t):
+    o = []
+    for x in t.split(','):
+        if '-' in x: a, b = x.split('-'); o += range(int(a), int(b) + 1)
+        else: o.append(int(x))
+    return o
+BOLUM = _bolumler(ARG[0]) if ARG else [1, 14, 32]
 SINIF = {'932x430': (932, 430, 3), '844x390': (844, 390, 3), '16x9_960x540': (960, 540, 2), '4x3_1024x768': (1024, 768, 2)}
 SEC = ARG[1].split(',') if len(ARG) > 1 else list(SINIF)
 CIK = os.path.join(KOK, 'notlar', 'inceleme', 'kullanici_gorsel')
@@ -25,6 +31,43 @@ OLC = """(sid)=>{const b=window.__game.scene.getScene('Battle'), c=b.cameras.mai
  r.docuBirebir = tx&&G ? tx.width/G.w : null;  // doku pikseli / dünya birimi = 1:1 ölçek (tuval pikseli = doku pikseli)
  r.uzak=gor(b.minZoom); r.varsayilan=gor(r.acilis??r.z0); r.yakin=gor(b.maxZoom);
  b.setZoom(r.z0); b.sinirKur(); c.centerOn(2304/2,1296/2); return r}"""
+BASLAT = "(sid)=>{const s=P(); s.snapshot=null; s.tutorialDone=new Proxy({},{get:()=>true,set:()=>true}); s.seenTowers=Object.keys(oe); s.seenEnemies=Object.keys(Te); const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Battle',{stageId:sid});}"
+BEKLE = "(()=>{const b=window.__game.scene.getScene('Battle'); return !!(b&&b.stage&&b.stage.buildSpots&&!b.load.isLoading()&&b.cameras.main.alpha>0.99)})()"
+
+def sinif_olc(br, adres, kayit, ad, sids, kare=False, etiket='once'):
+    """Bir ekran sınıfında verilen bölümleri ölçer (yeni bağlam açar/kapatır). Var olmayan bölüm atlanır."""
+    w, h, dpr = SINIF[ad]
+    out = []
+    ctx = br.new_context(viewport={'width': w, 'height': h}, device_scale_factor=dpr, service_workers='block'); pg = ctx.new_page()
+    pg.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('hanedan-kusatmasi-save-v1',%s)}" % json.dumps(json.dumps(dict(kayit, lang='tr'))))
+    pg.goto(adres)
+    pg.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=90000)
+    pg.wait_for_function("window.__game.textures.exists('kule_zemin')&&!window.__game.scene.isActive('Arka')", timeout=150000)
+    for sid in sids:
+        try:
+            pg.evaluate(BASLAT, sid)
+            pg.wait_for_function(BEKLE, timeout=60000); pg.wait_for_timeout(2500)
+        except Exception as e:
+            print(json.dumps({'sid': sid, 'sinif': ad, 'atlandi': str(e)[:80]}), flush=True); continue
+        r = pg.evaluate(OLC, sid); r['sinif'] = ad; out.append(r); print(json.dumps(r, ensure_ascii=False), flush=True)
+        if kare:
+            from PIL import Image
+            for ust in ('uzak', 'varsayilan', 'yakin'):
+                z = r[ust]['z']
+                pg.evaluate(f"()=>{{const b=window.__game.scene.getScene('Battle'); b.setZoom({z}); b.cameras.main.centerOn(1152,648)}}"); pg.wait_for_timeout(700)
+                png = os.path.join(CIK, '_z.png'); pg.locator('canvas').first.screenshot(path=png)
+                im = Image.open(png).convert('RGB')
+                yol = os.path.join(CIK, f'n177_b{sid}_{ad}_{ust}_{etiket}.jpg')
+                for sc in (1.0, 0.9, 0.8, 0.7):
+                    im2 = im if sc == 1 else im.resize((int(im.width * sc), int(im.height * sc)))
+                    for q in (80, 68, 56):
+                        im2.save(yol, 'JPEG', quality=q)
+                        if os.path.getsize(yol) <= 500_000: break
+                    if os.path.getsize(yol) <= 500_000: break
+                os.remove(png)
+    ctx.close()
+    return out
+
 def main():
     srv = K.Sunucu(('127.0.0.1', 0), functools.partial(K.Sessiz, directory=KOK))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -34,32 +77,7 @@ def main():
     with sync_playwright() as p:
         br = p.chromium.launch(channel='chrome', headless=True, args=['--ignore-gpu-blocklist', '--enable-gpu-rasterization'])
         for ad in SEC:
-            w, h, dpr = SINIF[ad]
-            ctx = br.new_context(viewport={'width': w, 'height': h}, device_scale_factor=dpr, service_workers='block'); pg = ctx.new_page()
-            pg.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('hanedan-kusatmasi-save-v1',%s)}" % json.dumps(json.dumps(dict(kayit, lang='tr'))))
-            pg.goto(adres)
-            pg.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=90000)
-            pg.wait_for_function("window.__game.textures.exists('kule_zemin')&&!window.__game.scene.isActive('Arka')", timeout=150000)
-            for sid in BOLUM:
-                pg.evaluate("(sid)=>{const s=P(); s.snapshot=null; s.tutorialDone=new Proxy({},{get:()=>true,set:()=>true}); s.seenTowers=Object.keys(oe); s.seenEnemies=Object.keys(Te); const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Battle',{stageId:sid});}", sid)
-                pg.wait_for_function("(()=>{const b=window.__game.scene.getScene('Battle'); return !!(b&&b.stage&&b.stage.buildSpots&&!b.load.isLoading()&&b.cameras.main.alpha>0.99)})()", timeout=90000); pg.wait_for_timeout(3000)
-                r = pg.evaluate(OLC, sid); r['sinif'] = ad; sonuc.append(r); print(json.dumps(r, ensure_ascii=False), flush=True)
-                if KARE:
-                    from PIL import Image
-                    for ust, anahtar in (('uzak', 'minZoom'), ('varsayilan', None), ('yakin', 'maxZoom')):
-                        z = r[ust]['z']
-                        pg.evaluate(f"()=>{{const b=window.__game.scene.getScene('Battle'); b.setZoom({z}); b.cameras.main.centerOn(1152,648)}}"); pg.wait_for_timeout(700)
-                        png = os.path.join(CIK, '_z.png'); pg.locator('canvas').first.screenshot(path=png)
-                        im = Image.open(png).convert('RGB')
-                        yol = os.path.join(CIK, f'n177_b{sid}_{ad}_{ust}_{ETIKET}.jpg')
-                        for sc in (1.0, 0.9, 0.8, 0.7):
-                            im2 = im if sc == 1 else im.resize((int(im.width * sc), int(im.height * sc)))
-                            for q in (80, 68, 56):
-                                im2.save(yol, 'JPEG', quality=q)
-                                if os.path.getsize(yol) <= 500_000: break
-                            if os.path.getsize(yol) <= 500_000: break
-                        os.remove(png)
-            ctx.close()
+            sonuc += sinif_olc(br, adres, kayit, ad, BOLUM, KARE, ETIKET)
         br.close()
     json.dump(sonuc, open(os.path.join(KOK, 'notlar', 'inceleme', f'zoom_olcum_{ETIKET}.json'), 'w'), ensure_ascii=False, indent=1)
 if __name__ == '__main__': main()

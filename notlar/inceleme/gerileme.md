@@ -184,6 +184,7 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `brf_komutan_ad_arasi` | Komutan adları bitişik | statik |
 | `halka_menu_hud` | Kule menüsü HUD altında, düz bağlantı çizgisi | statik |
 | `harita_disi_dikissiz` | Harita dışı karartmasında dikiş şeritleri; N177: tablo kamerasında aynalı/gradyan dolgu geri gelmemeli | statik |
+| `titresim_anahtari_kodda` (N177) | Titreşim anahtarı: We() kapalıyken çıkmazsa ya da düğme kaydetmezse kapatma çalışmaz; karşı ölçü: kod imzaları (Ayarlar düğmesi etiketi `settings.haptik`); gerçek titreşim cihaz | statik |
 | `tarayici_hissi_css` (N177) | Sablondan overscroll/touch-callout/user-drag/tap-highlight/user-select/touch-action/user-scalable/gesturestart/contextmenu biri düşerse oyun tarayıcı gibi hissettirir; karşı ölçü: kaynak imzası | statik |
 | `t_tarayici_hissi` (N177) | Aynı maddelerin computed style + contextmenu olayı ölçümü; iOS Safari'nin gerçek jest davranışı ve lastik kayma cihazda doğrulanır | davranış (tarayıcı) |
 | `zoom_uclari_kod` (N177) | Pinch sınırları: en uzak = `kaplaZoom` (harita ekranı doldurur), en yakın = doku 1:1 (`maxZoom = max(z0, bire)`), yakın uçta lastik + geri oturma, ara zemin düz renk; karşı ölçü: kod imzaları | statik |
