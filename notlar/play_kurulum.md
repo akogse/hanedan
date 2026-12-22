@@ -55,10 +55,27 @@ Not: kapalı test izinde yüklenen sürüm sonra üretim izine "yükseltilebilir
 | İzinler | İlk koşuda 10 izin vardı; `FOREGROUND_SERVICE`, `ACCESS_ADSERVICES_ATTRIBUTION`, `ACCESS_ADSERVICES_TOPICS` manifestte `tools:node="remove"` ile atıldı (hem `android.yml` hem `codemagic.yaml`). Kalan 7: INTERNET, ACCESS_NETWORK_STATE, BILLING, AD_ID, ACCESS_ADSERVICES_AD_ID, WAKE_LOCK (WorkManager/reklam), uygulamaya özel DYNAMIC_RECEIVER izni. Kaldırılan izinlerin reklam SDK'sını bozmadığı telefonda doğrulanacak |
 | Kaynak taraması | `aapt2 dump resources` hatasız; www 2444 dosya, APK'da 2447 varlık (3 fazlası Capacitor/Cordova), sıfır boyutlu dosya yok |
 
-**BULGU (engelleyici): AAB boyutu 775 MB (812 705 167 bayt), hedef <150 MB.** Dağılım: `assets/ktx` KTX2 dokular 463,8 MB (1109 dosya), WebP 207 MB (998), mp4 32 MB, webm 29 MB, ses mp3 29,6 MB. KTX2 ve WebP aynı görsellerin iki biçimi (örn. `anim_kh_zafer_*`); mobilde ikisi birden paketlenmesi boyutun ana nedeni. Play: temel modül sıkıştırılmış indirme sınırı ~200 MB; daha büyük oyunlar Play Asset Delivery (PAD) kullanmalı. Seçenekler (öncelik sırasıyla):
-1. Android paketine yalnız bir doku biçimi koymak (WebP ~207 MB + medya ~90 MB ≈ 300 MB; yalnız KTX2 ≈ 550 MB): `araclar/www_hazirla.js` hedefe göre ayıklayabilir; oyunun KTX2 yoksa WebP'ye düşen yolu doğrulanmalı.
-2. Kalanı PAD'e almak: `assets/` içeriğini install-time asset pack'e koymak (install-time paketler uygulamanın AssetManager'ından normal asset gibi okunur, Capacitor kodunu değiştirmez; ama kurulum için 2x boş alan ister, mağaza boyutuna sayılır). Daha küçük hâl için fast-follow/on-demand + oyunda indirme ekranı gerekir (kod işi).
-3. Güvenli hedef: temel modül <200 MB için doku sıkıştırmasını artırmak (WebP kalite/boyut, KTX2 seviye) ya da seviye başına isteğe bağlı paket.
-Bu ayrı bir tasarım kararıdır, bu turda uygulanmadı; ilk Play yüklemesinden önce çözülmeli (775 MB'lık AAB yükleme/yayın aşamasında reddedilir ya da PAD ister).
+**BULGU: ilk AAB 775 MB (812 705 167 bayt) idi; çözüldü, aşağıdaki "Boyut" bölümüne bak.**
+
+### Boyut (N173-H ikinci tur)
+
+KARAR (çalışan): assets/ktx (KTX2 GPU dokuları, 463,8 MB) Play Asset Delivery install-time paketine (`ktx_paket`) alınır; görsel kalite ve oyun kodu DEĞİŞMEZ. Gerekçe: Play'in güncel sınırları (support.google.com/googleplay/android-developer/answer/9859372, 22 Ara okuma): temel modül 500 MB (eski "200 MB" değil), asset pack 1,5 GB, modüller + install-time paketlerin toplamı 4 GB. Kalan 281 MB temel modülle sınırın çok altındayız; kalite kaybettirecek yeniden sıkıştırmaya gerek kalmadı. "AAB < 150 MB" hedefi Play sınırı değildir, tutmuyor (toplam 745 MB, kurulumda tamamı iner).
+
+| ölçü (MB, sıkıştırılmış, AAB içi) | önce | sonra |
+|---|---|---|
+| toplam AAB | 775 | 745 |
+| temel modül | 775 | **281** (sınır 500) |
+| `ktx_paket` (install-time) | yok | 463,8 (sınır 1500) |
+| webm (mp4 kardeşi olan 26 dosya) | 29,3 | 0 (mağaza paketinde yalnız mp4) |
+
+Nasıl: `araclar/android_pad.sh` (cap sync sonrası; `assets/ktx` klasörünü `android/ktx_paket/src/main/assets/public/assets/ktx`e taşır, `com.android.asset-pack` modülü, `settings.gradle` + `assetPacks`), hem `android.yml` hem `codemagic.yaml` çağırır. Install-time paket uygulamayla kurulur, AssetManager'dan normal asset gibi okunur: Capacitor yerel sunucusu ve oyun kodu aynen çalışır. Doğrulama (run 50962876729, Pixel 5 / API 34 emülatörü, bundletool `--connected-device`): `pm path` çıktısında `split_ktx_paket.apk` kurulu, uygulama açıldı, açılış ekranı (video + KTX2/webp arayüz) tam çizildi, logcatte "Unable to open asset" yok. Kurulumda ~2 kat boş alan gerekir (install-time paket kuralı).
+
+KTX2 / WebP kararı (ölçüm): oyun WebGL varken tablolardaki (`KTX`, `KTXT`) görselleri KTX2 olarak ister; webp yalnız WebGL'siz yedek yolda. Disk: tabloda 1105 giriş, KTX2 463,5 MB; diskte durup tabloda karşılığı olan webp 660 dosya / 69,3 MB. DENENDİ VE VAZGEÇİLDİ: bu 69 MB webp'yi mağaza paketinden atmak. Aynı görselleri oyun doğrudan webp yoluyla da ister (brf_zemin, efx_*, vurus_*, mermi_*, rakamlar_altin ... 20 dosya): ilk savaş koşusunda 1250 adet 404 + yeniden deneme döngüsü, savaş açılmadı (`araclar/www_hazirla.js` notuna yazıldı). Geri alındı; mp4 kardeşi olan webm'ler (29 MB) atılıyor, oyun mp4'ü önce dener; kalan www koşusunda (ilk10dk_olc benzeri, 200 sn) webm/webp 404 yok, savaş + HUD açıldı.
+
+Yeniden sıkıştırma (ölçülmedi, gerek kalmadı): KTX2 şu an UASTC seviye 4, RDO 0 (N42 eşik kararı); ETC1S tek sayfada ~3,3 kat küçük (271 KB, UASTC 885 KB; N34) ama kalite düşer ve 1109 dosyalık yeniden kodlama + PSNR/SSIM turu yarım günlük Actions işidir. Boyut sınırı sorun olmadığından yapılmadı; yalnız mağaza indirme boyutu istenirse (745 MB, Wi-Fi uyarısı çıkar) açılır: `ktx_uret.yml` + `araclar/ktx_olcum.py` (PSNR >= 32, SSIM >= 0,975) ile ETC1S denemesi.
+
+iOS: aynı `www_hazirla.js` besler (iOS hattı da `npm run www` kullanır), yani KTX2 ve WebP ikisi birden gider; webp atılamadığı için aynı israf kalır. www klasörü webm ayıklamadan sonra 750 MB, IPA da yaklaşık o boyutta olur (ses/video/KTX2 zaten sıkışık). App Store sınırı 4 GB; hücresel indirmede onay penceresi çıkar, başka kısıt yok. iOS'ta PAD karşılığı (On-Demand Resources) gerekmediği için yapılmadı; IPA boyutu Codemagic derlemesinde ölçülüp buraya yazılacak (bu turda iOS derlemesi yok).
+
+Ek bulgu (emülatör ekran görüntüsünden): Capacitor `adjustMarginsForEdgeToEdge: force` ile WebView çubukların dışında kalır, şablon pencere zemini BEYAZ olduğundan sol kenarda (delik/çentik bölgesi) beyaz bant görüldü. `araclar/android_tema.sh`: `AppTheme.NoActionBar` pencere zemini, durum ve gezinme çubuğu siyah.
 
 Yan dallar: `android-tetik-n173` (tetik) ve `android-cikti-n173` (rapor) depoda bırakıldı; yeniden koşu için tetik dalına push yeterli, işi bitince `git push origin --delete android-tetik-n173 android-cikti-n173`.
