@@ -148,6 +148,73 @@
  "mod": "ihtiyatli",
  "tasima_ort": 0.0,
  "dikkat": [],
+ "g8c_once": {
+  "yola_uzak": [
+   5,
+   10,
+   11,
+   17
+  ],
+  "onu_kesilen": [
+   [
+    1,
+    2
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    7,
+    9
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    14,
+    17
+   ],
+   [
+    14,
+    18
+   ]
+  ],
+  "giris_kosusu_ihlal": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "g8c_sonra": {
+  "yola_uzak": [],
+  "onu_kesilen": [
+   [
+    1,
+    2
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    11,
+    13
+   ]
+  ],
+  "giris_kosusu_ihlal": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
  "onceki": {
   "gereksiz": 6,
   "cakisan": 2
