@@ -465,6 +465,16 @@ Sabit kamera; yeni nesne yok; yol/plaka/avlu durağan; yalnız: {' / '.join(V['v
 """
     open(os.path.join(kl, 'video_istem.md'), 'w', encoding='utf-8').write(txt); print('video istemi:', kl)
 
+TR_FIG = re.compile(r'(haydut|asker|köylü|adam|insan|yığılıyor|yığılan|yürüyor|yürüyen|savaşçı|okçu|işçi|madenci|zırhlı|ordu\b|sürü|goblin|kurt|şef|canavar|yaratık|kuzgun sürü)\w*(?!\s*(bayrak|iz|işaret|totem|direk|tüy|sancak|kazık))', re.I)
+def oku_kontrol(oku):
+    """N222: OKU metninde (1) ardisik tekrarli ifade, (2) TR figur sozcugu (G9b: nesne, iz, isik, duman, sancak, siluet); [(tur, parca)]"""
+    sor = [('TEKRAR', m.group(0)) for m in re.finditer(r'(\([^)]{3,60}\))(?:\s*\1)+', oku)] + [('TEKRAR', m.group(0)) for m in re.finditer(r'\b(\w[\w ,]{8,60}?)(?: \1){1,}', oku)]
+    for ln in oku.splitlines():
+        if ln.startswith(('HİKÂYE:', 'ODAK:', 'YOL:')):
+            for m in TR_FIG.finditer(ln):
+                son = ln[m.end():m.end() + 12].lower()
+                if not re.match(r'\s*(bayrak|iz|işaret|totem|direk|tüy|sancak|kazık)', son): sor.append(('FIGUR', ln[max(0, m.start() - 20):m.end() + 20]))
+    return sor
 def zip_yap(ad, video_zip=False):
     """N209: kullaniciya gidecek ZIP'i TAMAMEN uretir -> teslim/<ad>.zip (video: teslim/<ad>_video.zip). Dosya adlari alfasayisal."""
     import zipfile
@@ -529,6 +539,7 @@ DOSYA ADI: resmi {dosya_adi} olarak kaydet.
 
 {en}
 """
+    ok_ = oku_kontrol(oku); assert not ok_, 'OKU HATASI: ' + str(ok_)
     hedef = os.path.join(KOK, 'teslim', f'{ad}.zip')
     with zipfile.ZipFile(hedef, 'w', zipfile.ZIP_DEFLATED) as z:
         for a_, b_ in dosyalar:
