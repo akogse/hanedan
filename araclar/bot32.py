@@ -236,6 +236,7 @@ def main():
     hepsi = '--hepsi' in args
     cikti = args[args.index('--json') + 1] if '--json' in args else None
     orta = '--orta' in args
+    sadece = {int(x) for x in next((a.split('=')[1] for a in args if a.startswith('--sadece=')), '').split(',') if x}  # yalnız bu deneme numaraları (ölçüm; örn. --sadece=2,6,10)
     yuva = json.load(open(args[args.index('--yuva') + 1], encoding='utf-8')) if '--yuva' in args else {}
     zk = next((float(a.split('=')[1]) for a in args if a.startswith('--zorK=')), 1.0)
     nden = next((int(a.split('=')[1]) for a in args if a.startswith('--deneme=')), 3)
@@ -262,6 +263,7 @@ def main():
                 cx.close(); cx, pg = ac()
             den = []
             for no, st in enumerate([dict(ORTA_DENEME[0], zorK=zk)] * nden if orta else [dict(q, zorK=zk, yuva=yuva.get(str(sid))) for q in STRATEJILER]):
+                if sadece and (no + 1) not in sadece: continue
                 r = pg.evaluate(JS, [sid, {**st, 'no': no}])
                 # HATA paneli: oku, say, kaldır (bir sonraki denemenin sayımı temiz başlasın)
                 panel = pg.evaluate("()=>{const d=document.getElementById('hataKutu'), t=d?.textContent||''; d?.remove(); return t}")
