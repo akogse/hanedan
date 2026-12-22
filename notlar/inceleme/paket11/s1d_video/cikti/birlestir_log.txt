@@ -1,0 +1,8 @@
+döngü: otomatik çapraz 0 kare, çıktı 236 kare (7.87 sn); dikiş p99 önce 0.00 -> sonra 0.00 (tipik ardışık 0.14)
+[TAMAM] s1d.mp4 -> cikti/s1d/s1d_arac_h264.mp4
+  kare 240 @ 30.0 fps | kaynak 1536x1024 30.0 fps 8.0 sn | durağan %72.0 hareketli %28.0
+  kayma (eşik 1.5 px): ort 0.0 maks 0.0 p95 0.0 | aşan 0/240 | çeyrek yayılım maks 0.002
+  durağan piksel farkı (video-resim): ort 0.0 p95(ort) 0.0 maks 2.0 | birleşik çıktıda durağan sapma maks 0
+  dikiş p99: 0.0 -> 0.0 (tipik ardışık 0.137) tamam=True
+  N167: {'h264_high': True, 'ses_yok': True, 'faststart': True, 'fps_24': False, 'boyut_resim': True, 'boyut_kb_mevcut_enbuyuk_alti': True, 'hedef_kb': True} | 422 KB
+  çıktı doğrulama: {'kare': 236, 'kayma_px': [0.001, 0.002, 0.002], 'durag_fark_p95': 5.0, 'dikis_p99': 1.584}

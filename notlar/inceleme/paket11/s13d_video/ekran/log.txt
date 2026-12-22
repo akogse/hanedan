@@ -1,0 +1,7 @@
+video {"var": true, "vis": true, "ct": 1.1342, "dur": 7.866667, "paused": false, "vw": 1536, "err": null, "bounds": [-288, -240, 2880, 1536], "cam": [-16.5, 90.53145057766346, 0.8114583333333333, 2337, 1080]}
+fps acik {'ort': 13.362333333343267, 'p50': 13.300000000745058, 'p95': 14.199999999254942, 'maks': 31.899999998509884, 'n': 300} 
+fps kapali {'ort': 13.354666666674117, 'p50': 13.300000000745058, 'p95': 14, 'maks': 26.5, 'n': 300} 
+fps acik2 {'ort': 13.353999999997516, 'p50': 13.300000000745058, 'p95': 14.100000001490116, 'maks': 27.199999999254942, 'n': 300}
+HATA paneli: '' pageerror: []
+{"don_acik_kapali(ort,p99,maks)": [1.166, 13, 66], "don_acik_acik2(ayni durum tekrar)": [0.004, 0, 105], "dikis son1->bas0": [0.365, 4, 22], "dikis son2->son1": [0.001, 0, 12], "bas0->bas1": [0.041, 1, 20], "ort1->ort2": [0.009, 0, 12], "acik_kapali >1 oran": 0.2175, "acik_kapali >8 oran": 0.0288}
+{"ekran_video_kapsam": 1.0, "durag(alfa<3) oran": 0.708, "durag piksel >1 sayisi": 0, "durag maks fark": 1, "durag >0 sayisi": 89, "hareketli(alfa>250) ort fark": 7.11}
