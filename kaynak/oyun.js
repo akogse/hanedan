@@ -16166,15 +16166,22 @@ class _s extends Phaser.Scene {
           let A = wt(C(this, 0, 0, "tac_" + l, 1), M("yetenek_dugum_bos") ? 112 : 128);
           (p || A.setTint(9474192), y.add(A));
           for (let v = 0; v < 3; v++) y.add(M("nokta_dolu") ? wt(this.add.image(-28 + v * 28, 71, v < p ? "nokta_dolu" : "nokta_bos"), 27) : this.add.circle(-26 + v * 26, 82, 9, v < p ? 16766032 : 2236962).setStrokeStyle(2, 14200904, 1));
-          // ad iki satıra sarılır (komşu dalın adına binmesin), arkasında koyu yuvarlatılmış şerit
-          let v = this.add.text(0, 100, m("tac." + l), { ...z(33, "#f4e6c4", "800"), align: "center", lineSpacing: -6, wordWrap: { width: VW.width * 0.095 } }).setOrigin(0.5, 0);
+          // F33: iki sözcüklü adlar hep iki satır (plakalar aynı boy, komşuya binmez). ad iki satıra sarılır (komşu dalın adına binmesin), arkasında koyu yuvarlatılmış şerit
+          let v = this.add.text(0, 100, ((ad2) => (ad2.split(" ").length === 2 ? ad2.replace(" ", "\n") : ad2))(m("tac." + l)), { ...z(33, "#f4e6c4", "800"), align: "center", lineSpacing: -6, wordWrap: { width: VW.width * 0.095 } }).setOrigin(0.5, 0);
           if (v.width > VW.width * 0.095) v.setScale((VW.width * 0.095) / v.width);
           let vz = this.add.graphics();
           (vz.destroy(), M("agac_ad_plakasi") && (() => {
             Ie("plaka_yerlesme", null, { volume: 0.6, minGapMs: 300, maxLive: 1 });
             // yaprak uçları sabit, yalnız orta uzar (yazıyı örtmesin)
-            let r2 = (v.displayHeight + 24) / 116;
-            y.add(this.add.nineslice(0, 96 + v.displayHeight / 2 + 4, "agac_ad_plakasi", void 0, (v.displayWidth + 8) / r2 + 176, 116, 92, 92, 0, 0).setScale(r2));
+            // F33: tüm plakalar aynı (iki satırlık) boyda ve aynı hizada; tek satırlık ad plakanın ortasında durur
+            let tm = this.add.text(0, 0, "A\nA", v.style),
+              IKI = tm.displayHeight;
+            tm.destroy();
+            v.setOrigin(0.5, 0.5).setY(100 + IKI / 2);
+            // yükseklik hep iki satırlık; GENİŞLİK eskisi gibi satır sayısına göre (komşu plakaya binmesin)
+            let r2 = (IKI + 24) / 116,
+              r0 = (v.displayHeight + 24) / 116;
+            y.add(this.add.nineslice(0, 96 + IKI / 2 + 4, "agac_ad_plakasi", void 0, ((v.displayWidth + 8) + 184 * r2) / r2, 116, 92, 92, 0, 0).setScale(r2));
           })());
           y.add(v);
           let E = this.add.zone(0, 30, 170, 230).setInteractive({ useHandCursor: !0 });
