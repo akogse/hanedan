@@ -81,7 +81,9 @@ Görüntüler "sonra" hâlidir (932x430 TR). "Önce" için 17 Ara akşamındaki 
 - Vakayiname çağ sonu illüstrasyonları (N140-5): 8 adet (her 4 bölümlük perdeye bir tane).
 - Zafer animasyonu videoları (`anim_kh_zafer_aldric`, `_velmora`; tur 2 bulgu 1): kılıç kalkık karelerde kabzanın çevresinde koyu kırmızı kutu, namlunun üstünde kahverengi ikinci kenar, pelerinde dikdörtgen yama; Velmora asa yatık karelerde dikey ek izi. Kusur 1280×720 kaynak videonun içinde (kesim değil). Gereken: aynı hareketin lekesiz, en az 1920×1080 yeniden üretimi. Eski sayfa daha kötüydü (elin altında bulanık şerit, mor saçak), yenisi kaldı; bulanıklık kesim ölçeğindendi ve giderildi (figür 346 → 640 px).
 - Geri sayım halkası (tur 2 bulgu 33): dalga borusu ve "ikinci şans" sayacının çevresindeki halka düz kod çizgisi. Gereken: süslü altın halka (boş yatak ve dolgu, saydam zemin, 512×512). Sayının plakası eklendi.
+- Kale kapısı ve yol (N179; ayrıntı `notlar/inceleme/kale_yol.md`, `paket11/11c_goz_bulgulari.md`), öncelik sırası: (1) `tablo_stage5_tam` (bölüm 9): üstteki belirgin boyalı yol kaleye varmıyor (~115 birim), düşman altta soluk yoldan geliyor; tek yol çizilmeli. (2) `tablo_stage1_donus` (bölüm 3): düzlük/yol sonu sağ kenara fazla yakın, ~250 birim sola. (3) `tablo_stage11_tam`, `tablo_stage13_tam`, `tablo_stage5_donus`, `tablo_stage99_tam`: kale alanı kenara yakın, ~60 birim içeri (düşük öncelik).
 - Savaş haritası tabloları (görsel denetim bulguları 24, 25): 932×430 gibi geniş ekranda görüş tablodan geniş kalıyor (2796 birim görüş, 2304 birim tablo; her yanda ~246 birim). Bu şerit tablonun aynalanmış kopyasıyla dolduruluyor; simetrik ağaç, ev, kemik, meşale çiftleri görünüyor. Gereken: aynı tabloların iki yana çizilerek genişletilmiş hâli (her yanda en az %12, toplam en boy ≈ 2800×1536 oranı); mevcut orta alan piksel piksel aynı kalmalı. Kodla yalnız karartmadaki dikiş şeritleri giderildi.
+- N177/N178 savaş haritası genişletme + yüksek doku: ayrıntı ve bölüm önceliği `notlar/inceleme/paket11/11c_goz_bulgulari.md` (yanlarda ≥%12, ~3600x2048, öncelik 8,13,14,16,32,24,28 sonra 1-8; en yakın zoom için 4096 genişlikli doku isteğe bağlı; 24/28 yerleşim bandı ayrı bulgu). Kodla aynalı/gradyan dolgu kaldırıldı, yerine GEÇİCİ düz ara zemin.
 - Ses anahtarının dolgusu (`kh_anahtar_yatak` için): açık ve kapalı iki iç dolgu (cam/mine dokulu). Şu an kodla çizilen düz yeşil/kömür kutu (ayarlar, duraklat; bulgu 34).
 - Takvim 7. gün kartı (`takvim_gun_karti_yedinci`): taç şeridin üstüne biniyor, "7. Gün" yazısı öteki günlerle aynı hizaya gelemiyor (bulgu 52).
 - Zafer/yenilgi sancakları (`z_yenilgi_sancagi`, `z_zafer_sancagi`): kenardaki mor hale temizlenmiş kesim (bulgu 63).
@@ -167,6 +169,71 @@ Karar bekliyor: yerleşim önerisi onaylanırsa brifing grubunda uygulanır (kom
 - F37 Şan Salonu > Ustalık: dokuz satır aynı boş durum. Öneri: boş kademeli satırlar tek "Henüz kademe yok" kartına birleşsin.
 - F48 açılış: TR dilinde logo/slogan İngilizce, "Hanedan Kuşatması" görünmüyor. Öneri: TR'de logo yine İngilizce marka görseli kalır, altına TR slogan metni; marka adı kararı sahibinde (T7).
 - F56 pencere sesleri: malzeme sesi yalnız bazı pencerelerde. Öneri: kalan pencerelere (etkinlik, takvim, çanta) mevcut ses setinden aynı aileyle atama; ses kolu kararı.
+## Tasarım kararı: s14 dönüş (bölüm 27/28) oyun alanı bandı 1356 birim (N186, ölçüler araclar/harita_genislet.sinif_hesap ile)
+Durum: `alan` [-36, 1320]. Gerçek içerik: yuvalar y 279..1047 (+120/-60 payla 159..1107 = 948 birim); bandı şişiren şey alt kolun yolu (yol 3, başlangıç y=1386, haritanın altından girer; 1110 altında kalan 276 birim) ve üst kol başlangıcı y=34. Yani 1356'nın ~400'ü yürüyüş yolunun harita dışı/kenar parçası.
+Yan yana ölçü (her hücre: yan düz şerit px / üst-alt kesik %; 4:3, 16:9, 19,5:9, 21:9):
+| seçenek | alan | ex | 4:3 | 16:9 | 19,5:9 | 21:9 | bedel |
+|---|---|---|---|---|---|---|---|
+| 0 mevcut | [-36,1320] | 0 | 273 / 20,6 | 192 / 27,4 | 253 / 38,9 | 300 / 41,7 | her ekranda şerit ve oyun alanı ekranın %20-40'ı kadar kesilir |
+| A band düzeltme (alanY) | [60,1110] | 0 | 0 / 0 | 60 / 6,3 | 253 / 21,1 | 300 / 24,7 | kod/veri: yalnız `alan`; alt kol girişinin ilk 276 birimi alt menünün arkasında kalır (düşman menü altından çıkar; yürüyüş/denge DEĞİŞMEZ) |
+| A2 | [120,1110] | 0 | 0 / 0 | 0 / 0,6 | 207 / 16,4 | 300 / 20,1 | üst kol başlangıcı (y=34..120) üst çubuğun altında kalır; üst çubuk altında düşman girişi görünmez |
+| C yeniden yerleşim (yol/yuva) | [100,1130] | 0 | 0 / 0 | 0 / 4,5 | 248 / 19,6 | 300 / 23,2 | alt kolun başlangıcı kısaltılır (y 1386 -> ~1150): yürüyüş ~%15 kısalır, bot32 denge koşusu ŞART; geniş ekran şeridi yine kalır |
+| B yalnız genişletme | [-36,1320] | 424 | 0 / 5,9 | 0 / 14,0 | 66 / 11,9 | 142 / 9,6 | görsel 4768x2048; oyun alanı yine kesik (%12-14): tek başına yetmez |
+| **A + ex 200** | [60,1110] | 200 | 0 / 0 | 0 / 0 | 0 / 0,6 | 76 / 5,0 | band düzeltme + hafif genişletme (3872x2048); 19,5:9'a kadar şeritsiz |
+ÖNERİ: A + ex 200. Neden: yürüyüş/denge verisine dokunmaz (C'nin tersine bot koşusu gerekmez), görsel isteği 424 yerine 200 (en küçük genişletme), 19,5:9'da şeritsiz. Karşı ölçü: alt kol girişi menü arkasından başlar; `harita_ekran.py` ile 19,5:9 karesinde girişin görünüp görünmediği 1:1 bakılır, gerekirse alan alt sınırı 1150'ye çekilir. Onay: inceleyen. Boyama (11c-2 Gün-1 #1) alanın bu kararına göre tuval bandı olarak hazırlandı (`paket11/11c2/s14d/`).
+## Tasarım kararı: oyun alanı bandı >1030 birim olan TÜM haritalar (N186, `python -E araclar/harita_alan_oneri.py --yaz-md`)
+Her hücre: yan düz şerit px / üst-alt kesik % (4:3, 16:9, 19,5:9, 21:9 sırasıyla; ölçü `harita_genislet.sinif_hesap`). **Karar (s14 dönüş): alan [60,1110] + ex 200**; aşağıdaki öneri aynı kuralla (A + en küçük ex ile 19,5:9 şeritsiz) her harita için hesaplandı. C = varsayımsal yeniden yerleşim bandı (bot32 gerektirir); yürüyüş/yuva/zor verisine hiçbir seçenek dokunmaz (C hariç, o önerilmedi).
+| harita | seçenek | alan | ex | 4:3 | 16:9 | 19,5:9 | 21:9 |
+|---|---|---|---|---|---|---|---|
+| stage12_donus | mevcut | [-92, 1040] | 0 | 0 / 4.9 | 126 / 13.1 | 253 / 26.9 | 300 / 30.1 |
+| stage12_donus | A alan daraltma | [10, 990] | 0 | 0 / 0 | 0 / 0 | 196 / 15.5 | 289 / 19.3 |
+| stage12_donus | C yerleşim <=1030 | [-41, 989] | 0 | 0 / 0 | 0 / 4.5 | 248 / 19.6 | 300 / 23.2 |
+| stage12_donus | B yalnız ex | [-92, 1040] | 232 | 0 / 0 | 0 / 0 | 0 / 4.8 | 135 / 9.0 |
+| stage12_donus | **A + ex (ÖNERİ)** | [10, 990] | 96 | 0 / 0 | 0 / 0 | 0 / 4.9 | 138 / 9.2 |
+| stage14_donus | mevcut | [-36, 1320] | 0 | 273 / 20.6 | 192 / 27.4 | 253 / 38.9 | 300 / 41.7 |
+| stage14_donus | A alan daraltma | [60, 1110] | 0 | 0 / 0 | 60 / 6.3 | 253 / 21.1 | 300 / 24.7 |
+| stage14_donus | C yerleşim <=1030 | [127, 1157] | 0 | 0 / 0 | 0 / 4.5 | 248 / 19.6 | 300 / 23.2 |
+| stage14_donus | B yalnız ex | [-36, 1320] | 496 | 0 / 5.9 | 0 / 14.0 | 0 / 11.9 | 60 / 9.6 |
+| stage14_donus | **A + ex (ÖNERİ)** | [60, 1110] | 200 | 0 / 0 | 0 / 0 | 0 / 0.6 | 76 / 5.0 |
+| stage12_tam | mevcut | [-92, 1104] | 0 | 136 / 10.0 | 170 / 17.7 | 253 / 30.8 | 300 / 33.9 |
+| stage12_tam | A alan daraltma | [90, 1050] | 0 | 0 / 0 | 0 / 0 | 174 / 13.7 | 264 / 17.6 |
+| stage12_tam | C yerleşim <=1030 | [-9, 1021] | 0 | 0 / 0 | 0 / 4.5 | 248 / 19.6 | 300 / 23.2 |
+| stage12_tam | B yalnız ex | [-92, 1104] | 288 | 0 / 0 | 0 / 2.5 | 0 / 4.8 | 136 / 9.1 |
+| stage12_tam | **A + ex (ÖNERİ)** | [90, 1050] | 80 | 0 / 0 | 0 / 0 | 0 / 4.8 | 135 / 9.0 |
+| stage14_tam | mevcut | [151, 1320] | 0 | 108 / 7.9 | 152 / 15.8 | 253 / 29.2 | 300 / 32.3 |
+| stage14_tam | A alan daraltma | [260, 1180] | 0 | 0 / 0 | 0 / 0 | 127 / 10.0 | 210 / 14.0 |
+| stage14_tam | C yerleşim <=1030 | [220, 1250] | 0 | 0 / 0 | 0 / 4.5 | 248 / 19.6 | 300 / 23.2 |
+| stage14_tam | B yalnız ex | [151, 1320] | 264 | 0 / 0 | 0 / 0.2 | 0 / 4.8 | 136 / 9.1 |
+| stage14_tam | **A + ex (ÖNERİ)** | [260, 1180] | 48 | 0 / 0 | 0 / 0 | 0 / 4.4 | 130 / 8.6 |
+| harita | öneri alan | öneri exHedef | bandın dışında kalan yol (birim) | uyarı |
+|---|---|---|---|---|
+| stage12_donus | [10, 990] | 96 | 240 | - |
+| stage14_donus | [60, 1110] | 200 | 276 | KARAR: koordinatör; A bandı 1050 (>1030) ama ex 200 ile 19,5:9 şeritsiz |
+| stage12_tam | [90, 1050] | 80 | 108 | - |
+| stage14_tam | [260, 1180] | 48 | 204 | - |
+Uygulama: öneri VERİ olarak TABLO girdisine yazılır: `alan` (kamera hemen kullanır) ve `exHedef` (planlanan genişletme; render değişmez, ex yalnız genişletilmiş görsel gelince `harita_genislet.py` ile yazılır). Eski davranış: `exHedef` yoksa hiçbir şey değişmez. Karşı ölçü: oyun içi 19,5:9 karesinde alt kol girişi 1:1 (bölüm 14, 24, 28: `notlar/inceleme/paket11/11c2/alan_kareleri/`).
+### Uygulama sonucu (N186, alan/exHedef verisi yazıldı)
+- Yazılan TABLO verisi: s12 dönüş alan [10,990] + exHedef 96; s14 dönüş [60,1110] + 200 (KARAR, koordinatör); s12 tam [90,1050] + 80; s14 tam [260,1180] + 48. Yürüyüş/yuva/`zor` verisi DEĞİŞMEDİ. `exHedef` render'ı değiştirmez (yan şerit, genişletilmiş görsel gelip `ex` yazılana dek sürer); gerileme `t_alan_ex` (alanY ve açılış ölçeği formülü), `tablo_alan_ex_veri` (ex>0 görsel genişliği uyumu, >1030 bantta exHedef kararı).
+- Oyun içi 19,5:9 kareleri (alt kol girişi 1:1): `paket11/11c2/alan_kareleri/{14,24,28}_844x390_sonra_hudsiz.jpg` (HUD gizli; bölüm 28'de tapınak seçimi penceresi haritayı kapattığı için). s14 dönüş (bölüm 28): alt kol haritanın alt kenarına kadar görünüyor, giriş alt menünün arkasında; yan düz şerit (253 px) ex gelene kadar duruyor (beklenen).
+- Denetim (`harita_denetim.py`): 4:3/16:9/19,5:9/21:9 yeniden koşuldu; mandal 94 değişmedi (şerit bulgusu 19,5:9'dan geldiği için ex gelene dek düşmez).
+## s7 "yüzen beyaz kule": KARE BEKLENİYOR
+İnceleyenin gördüğü karenin adı/oranı gelene kadar kapalı. Bilinen: 4:3/16:9 karesinde o nokta kale görselinin sağ burcu (kesin), 19,5:9'da düz şerit (kule yok); ayrıntı `harita_denetim.md` s7 tablosu ve `11c1/nokta/`. Kare gelirse `python -E araclar/harita_nokta.py 13 X Y` ile aynı noktaya bakılır.
+## Yuva yeniden düzeni s12 dönüş (bölüm 24) ve yuva yararlılık denetimi (N187/N188; ONAY BEKLİYOR)
+- Denetim: `python -E araclar/yuva_yarar.py --yaz` -> `notlar/inceleme/yuva_yarar.md` (34 harita; menzil kodtan; GEREKSIZ = okçu sev.1 menzilinde yolun <%8'i ya da kışla toplanma noktası yola ulaşamıyor). Ölçülen: dönüş/tam haritaların çoğunda 1-10 GEREKSIZ yuva ve plaka+20 çakışması (tabloda sütunlar). s12 dönüş: 6 GEREKSIZ + 6 çakışma çifti + 1 kale kutusuna binen yuva.
+- s12 dönüş ÖNERİSİ (`yuva_yarar_s12d.md`, `paket11/11c1b/yeni_yuva_s12d.json`): 20 -> 17 yuva (4 taşınır, 3 kalkar, 2 yana 12 birim); kural ihlali 0. Kaldırılan yuva numaraları SONDADIR (18, 19, 20): diğer yuva indeksleri değişmez (TABLO.spots sırası, 'canli', ates vb. etkilenmez). Uygulama = TABLO.spots değişimi + yeni boyalı görsel BİRLİKTE (görsel gelmeden uygulanırsa plaka ile yuva uyuşmaz): 11c-1b görseli gelince bağlanır.
+- Denge: bot32 bölüm 24, `--yuva` ölçüm seçeneği (oyun verisi değişmez): eski 20 yuva ve yeni 17 yuva ilk stratejide (dengeli) ZAFER, kale 30/30 (iki düzende de). Zorlaştırılmış koşular (zorK=1.5/2.0, --hepsi) bkz. yuva_yarar_s12d.md (akşam/KALAN işaretleri orada).
+- Serbest yerleştirme (ızgara): KULLANICI KARARI, bu işte ele alınmadı.
+## Yuva yararlılık: TÜM haritalar için veri önerisi (N189; ONAY BEKLİYOR, uygulanmadı)
+- Üretim: `python -E araclar/yuva_oner.py --yaz` -> `notlar/inceleme/yuva_yarar_oneri.md` (haritalar GEREKSİZ sayısına göre çoktan aza: s16 d 10, s13 d 8, s5 d 8, s10 d 7, s15 d 7, ...) + her harita için `notlar/inceleme/yuva_yarar/yuva_yarar_<harita>.json` (eski/yeni spots, taşınan, kaldırılan, maden indeksleri).
+- Sonuç: 34 haritada GEREKSİZ yuva toplamı ~145; öneri sonrası kural ihlali 0 (iki haritada (s4 tam/dönüş, s99) kalan "2 gereksiz" maden yuvasıdır, yoksayılır). Yuva sayısı: çoğunda aynı, s6 d 17->13, s13 tam 19->17, s12 tam 20->18, s12 d 20->17, s9 tam 17->16 vb.
+- DİKKAT (karar için): öneri yer arar, yaklaştırmaz: taşınan 193 yuvanın ortalama taşıma mesafesi ~730 birim (yeni yer = yola yakın en iyi boş nokta). Araç GÖRSEL ZEMİNİ BİLMEZ (su, ağaç, kaya, çit); tam haritalarda (plakalar kod sprite'ı, yalnız veri) yeni yerler 1:1 kontrol edilmeden uygulanmamalı; dönüşte yeniden boyamada kılavuz bu yerlerle üretilir. Tam haritalarda daha ihtiyatlı seçenek: yalnız GEREKSİZ yuvaları KALDIR (taşıma yok) ve çakışanları 10-20 birim kaydır; istenirse ayrı tur.
+- Bot denge koşusu (yuva sayısı değişen haritalar): AĞIR, AKŞAMA işaretli (KALAN: s6 d, s13 tam, s12 tam, s9 tam, s14 tam, s15 tam, s16 d, s13 d). Yalnız s12 d (bölüm 24) koşuldu: eski/yeni eşdeğer.
+- BEKLET bağlantısı: 11c-2 gün-1/2 paketleri bu tablodaki YENİ yuvalarla yeniden üretilecek (düzen kılavuzu), onaydan sonra. Hikâye dolgusu da (hikaye_dolgu.json) paket başına inceleyen onayı ister.
+### Güncelleme N189b: İHTİYATLI tur (tam haritalar) + dönüşte en az taşıma
+- `yuva_oner.py` artık tam haritalarda İHTİYATLI (yalnız GEREKSİZ yuvaları kaldır + çakışanı 10-20 birim kaydır; yeni yer yok): çıktılar `yuva_yarar/ihtiyatli/yuva_yarar_<harita>.json`; özet tablo `yuva_yarar_oneri.md` (eski/yeni yuva sayısı, kalan GEREKSİZ, kaydırma, kalan çakışma).
+- DİKKAT (denge): ihtiyatli mod tam haritalarda yuva SAYISINI belirgin düşürüyor (s5 17->11, s8 19->13, s14 20->14, s15 20->14, s16 21->15, s12 20->13, s13 19->13, s7 19->14, s2 11->7): çünkü bu haritalarda çok yuva yoldan uzak. Taşıma olmadığı için bu bedel kaçınılmaz; bot denge koşusu AKŞAMA (KALAN) ve gerekirse eşiği %8'den düşürmek ya da bazı yuvaları (kale yakını) tutmak ayrı karar.
+- Dönüşte (serbest yer): taşıma cezası eklendi, ortalama taşıma ~730 -> ~350-540 birim; >400 birim taşınanlar `dikkat` listesinde ve düzen kılavuzunda TURUNCU (11c-2 paketleri bunları yeni plaka yeri olarak verir).
+- 11c-2 gün-1 (s14d, s10d, s4d) yeni yuvalarla ve hikâye taslaklarıyla (bölüm 28, 20, 8) yeniden üretildi; BEKLET sürüyor (onay).
 
 ## A3 (c) ek — arayüz ekibi (N186 turu 3)
 - F26 EN harita sağ sütun: "HERALD / Double today / 3 left" 3 satıra sarılıyor (plaka yüksek), SONSUZ plakası Ayarlar düğmesine ~4 birim. TR 932/844 temiz. Dikey bütçe (üst çubuk ile alt şerit arası) 3 madalyon+plaka için bitti; sütun ölçeği (0.82) küçültmek yazıyı da küçültür (ANAYASA 4). Öneri: Sonsuz madalyonunu alt şeride (Ayarlar yanına) ya da Günün Savaşı plakasına birleştir; ya da Haberci plakasını tek satırlık kısa metne indir ("Çift: 3 kaldı" / "Double: 3 left", anlam kaybı yok). Karar bekliyor.

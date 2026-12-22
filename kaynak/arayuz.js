@@ -11,6 +11,7 @@ const ARAYUZ_ROL = {
   uyariBaslik: { dd: !0, px: 44, agirlik: "900", renk: "#ff9a6a", kontur: ["#1a0804", 6], harf: 2 },
   sayac: { dd: !0, px: 48, agirlik: "900", renk: "#f4dc90" },
   govde: { agirlik: "700", renk: "#f1e7cd" },
+  altYazi: { agirlik: "800", renk: "#e9e1cc" },
   eposta: { agirlik: "700", renk: "#e9d9ae" },
   soluk: { agirlik: "700", renk: "#b9b29e" },
   bilgi: { agirlik: "800", renk: "#9fd0ff" },
@@ -194,11 +195,15 @@ function bildirim(e, x, y, yazi, gen = 1000) {
   }
   return (c.add(t), c.setSize(W, H), c.setAlpha(0).setScale(0.92), e.tweens.add({ targets: c, alpha: 1, scale: 1, duration: 180, ease: "Back.Out" }), c);
 }
+// N182 (paket 11b): sade altın X'li kapat düğmesi (ikon_kapat_x); yoksa eski çapraz kılıçlı dugme_kapat
+function KAPAT_IKON() {
+  return M("ikon_kapat_x") ? "ikon_kapat_x" : "dugme_kapat";
+}
 function ds(e, t, s, a, i = 92) {
   // kapatma her yerde aynı: altın halkalı yuvarlak düğme içinde ✕ (çapraz kılıç "savaş" gibi okunuyordu)
-  if (M("ui_dugme_yuvarlak") || !M("dugme_kapat")) return yd(e, t, s, i / 2.2, "✕", a);
+  if (M("ui_dugme_yuvarlak") || !M(KAPAT_IKON())) return yd(e, t, s, i / 2.2, "✕", a);
   let r = e.add.container(t, s);
-  r.add(e.add.image(0, 0, "dugme_kapat").setDisplaySize(i, i));
+  r.add(e.add.image(0, 0, KAPAT_IKON()).setDisplaySize(i, i));
   let n = e.add.zone(0, 0, Math.max(i + 20, 120), Math.max(i + 20, 120)).setInteractive({ useHandCursor: !0 });
   return (
     r.add(n),
@@ -215,7 +220,7 @@ function yd(e, t, s, a, i, r) {
   let n = e.add.container(t, s),
     o = e.add.circle(0, 4, a, 0, 0.45),
     l = M("ui_dugme_yuvarlak") ? e.add.image(0, 0, "ui_dugme_yuvarlak").setDisplaySize(a * 2.3, a * 2.3) : e.add.circle(0, 0, a, 660528, 0.96).setStrokeStyle(Math.max(3, a * 0.09), 14200904, 1),
-    d = (i === "‹" || i === "›") && M("ikon_ok_sol") ? (l.setVisible?.(!1), wt(e.add.image(0, 0, i === "‹" ? "ikon_ok_sol" : "ikon_ok_sag"), a * 2.3)) : i === "✕" && M("dugme_kapat") ? (l.setVisible?.(!1), e.add.image(0, 0, "dugme_kapat").setDisplaySize(a * 2.3, a * 2.3)) : i === "‹" || i === "›" ? (e.add.image(i === "‹" ? -a * 0.06 : a * 0.06, 0, "ikon_oynat").setDisplaySize(a * 0.9, a * 1.05).setFlipX(i === "‹")) : e.add.text(0, -a * 0.06, i, { fontFamily: "Georgia, serif", fontStyle: "700", fontSize: Math.round(a * 1.1) + "px", color: "#f4dc90" }).setOrigin(0.5);
+    d = (i === "‹" || i === "›") && M("ikon_ok_sol") ? (l.setVisible?.(!1), wt(e.add.image(0, 0, i === "‹" ? "ikon_ok_sol" : "ikon_ok_sag"), a * 2.3)) : i === "✕" && M(KAPAT_IKON()) ? (l.setVisible?.(!1), e.add.image(0, 0, KAPAT_IKON()).setDisplaySize(a * 2.3, a * 2.3)) : i === "‹" || i === "›" ? (e.add.image(i === "‹" ? -a * 0.06 : a * 0.06, 0, "ikon_oynat").setDisplaySize(a * 0.9, a * 1.05).setFlipX(i === "‹")) : e.add.text(0, -a * 0.06, i, { fontFamily: "Georgia, serif", fontStyle: "700", fontSize: Math.round(a * 1.1) + "px", color: "#f4dc90" }).setOrigin(0.5);
   n.add([o, l, d]);
   let h = e.add.zone(0, 0, Math.max(a * 2.2, 120), Math.max(a * 2.2, 120)).setInteractive({ useHandCursor: !0 });
   return (
@@ -298,22 +303,25 @@ function bildirimMuhru(sc, x, y, r, sayi) {
 function sesAnahtari(e, x, y, tur) {
   let c = e.add.container(x, y),
     gorsel = M("kh_anahtar_yatak") && M("kh_anahtar_topuz"),
+    // N182 (paket 11b): hazır cam/mine dolgulu yuva (açık yeşil-turkuaz, kapalı kömür); kodla çizilen düz dolgu yerine
+    dolgu = gorsel && M("anahtar_dolgu_acik") && M("anahtar_dolgu_kapali"),
     TW = 170,
     TH = 58,
     et = e.add.text(0, -TH / 2 - 32, m(tur === "music" ? "settings.music" : "settings.sfx"), { fontFamily: MENU.yazi, fontStyle: MENU.metinAgirlik, fontSize: MENU.ayarPunto + "px", color: MENU.parsomen }).setOrigin(0.5),
     yol = e.add.graphics(),
-    yat = gorsel ? e.add.image(0, 0, "kh_anahtar_yatak") : null,
+    yat = gorsel ? e.add.image(0, 0, dolgu ? (Ee[tur] > 0 ? "anahtar_dolgu_acik" : "anahtar_dolgu_kapali") : "kh_anahtar_yatak") : null,
     golge = e.add.circle(0, 4, TH * 0.36, 0, 0.55),
     top = gorsel ? e.add.image(0, 0, "kh_anahtar_topuz") : e.add.circle(0, 0, TH / 2 - 8, 0xefe3c6),
     dr = e.add.text(0, TH / 2 + 28, "", { fontFamily: MENU.yazi, fontStyle: MENU.metinAgirlik, fontSize: MENU.durumPunto + "px", color: MENU.durumAcik }).setOrigin(0.5);
   if (yat) (yat.setScale(TW / yat.width), (TH = yat.displayHeight));
-  if (gorsel) top.setScale((TH * 0.72) / top.height);
+  if (gorsel) top.setScale((TH * (dolgu ? 0.62 : 0.72)) / top.height);
   let ciz = (anim) => {
     let on = Ee[tur] > 0,
-      tx = (on ? 1 : -1) * TW * 0.27;
+      tx = (on ? 1 : -1) * TW * (dolgu ? 0.24 : 0.27);
     yol.clear();
+    if (dolgu) yat.setTexture(on ? "anahtar_dolgu_acik" : "anahtar_dolgu_kapali");
     // iç yol: açıkken koyu orman yeşili, kapalıyken kömür; tutamak her iki durumda da yoldan ayrı okunur
-    (yol.fillStyle(on ? 0x2e5a35 : 0x1c1d21, 1), yol.fillRoundedRect(-TW * 0.4, -TH * 0.26, TW * 0.8, TH * 0.52, TH * 0.2));
+    if (!dolgu) (yol.fillStyle(on ? 0x2e5a35 : 0x1c1d21, 1), yol.fillRoundedRect(-TW * 0.4, -TH * 0.26, TW * 0.8, TH * 0.52, TH * 0.2));
     if (!yat) (yol.lineStyle(2.5, MENU.cerceve, 1), yol.strokeRoundedRect(-TW / 2, -TH / 2, TW, TH, TH / 2));
     (anim ? e.tweens.add({ targets: [top, golge], x: tx, duration: 150, ease: "Cubic.Out" }) : [top, golge].forEach((o) => o.setX(tx)));
     gorsel ? top.setTint(on ? 0xffffff : 0x7a7670) : top.setFillStyle(on ? 0xefe3c6 : 0x6c6a66);

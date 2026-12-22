@@ -184,7 +184,15 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `brf_tam_boy` | Brifing küçültülüyordu (0,92) | statik |
 | `brf_komutan_ad_arasi` | Komutan adları bitişik | statik |
 | `halka_menu_hud` | Kule menüsü HUD altında, düz bağlantı çizgisi | statik |
-| `harita_disi_dikissiz` | Harita dışı karartmasında dikiş şeritleri | statik |
+| `harita_disi_dikissiz` | Harita dışı karartmasında dikiş şeritleri; N177: tablo kamerasında aynalı/gradyan dolgu geri gelmemeli | statik |
+| `duz_ara_zemin` (N183) | Savaş haritasında geçici düz kenar-renk ara zemini oyuncuya gider; karşı ölçü: tablo/alan verisinden setupCamera'nın aynasıyla 4 ekran sınıfında yan şerit hesabı (`harita_genislet.py --durum`); BEKLEYEN 'B bekleniyor'; `--dagitim` / `HK_DAGITIM=1` ve `www_hazirla.js` kapısı KIRMIZI; hesap oyun içi ölçümle (zoom_olcum.py) doğrulandı, 21:9 yalnız uyarı | statik |
+| `ara_zemin_durumu_guncel` (N183) | `araclar/ara_zemin_durumu.json` (mağaza paketi kapısı) eski kalırsa kapı yanlış geçer; karşı ölçü: dosya == hesap | statik |
+| `harita_genislet_sentetik` (N183) | Birleştirme betiği orta alanı bozar ya da dikiş bırakır; karşı ölçü: sentetik orijinal+yeni görselle orta alan piksel piksel aynı, dikiş basamağı < 2/255; gerçek model çıktısı ve göz: 11c görselleri gelince | statik |
+| `titresim_anahtari_kodda` (N177) | Titreşim anahtarı: We() kapalıyken çıkmazsa ya da düğme kaydetmezse kapatma çalışmaz; karşı ölçü: kod imzaları (Ayarlar düğmesi etiketi `settings.haptik`); gerçek titreşim cihaz | statik |
+| `tarayici_hissi_css` (N177) | Sablondan overscroll/touch-callout/user-drag/tap-highlight/user-select/touch-action/user-scalable/gesturestart/contextmenu biri düşerse oyun tarayıcı gibi hissettirir; karşı ölçü: kaynak imzası | statik |
+| `t_tarayici_hissi` (N177) | Aynı maddelerin computed style + contextmenu olayı ölçümü; iOS Safari'nin gerçek jest davranışı ve lastik kayma cihazda doğrulanır | davranış (tarayıcı) |
+| `zoom_uclari_kod` (N177) | Pinch sınırları: en uzak = `kaplaZoom` (harita ekranı doldurur), en yakın = doku 1:1 (`maxZoom = max(z0, bire)`), yakın uçta lastik + geri oturma, ara zemin düz renk; karşı ölçü: kod imzaları | statik |
+| `t_zoom_uclari` (N177) | En uzakta harita dışı piksel > 0 ve ara zemin yok; kapla sınırında dış şerit; en yakın ölçek > doku 1:1; karşı ölçü: headless Chrome 932x430@3, bölüm 1/14/28 (`araclar/zoom_olcum.py` OLC); diğer ekran oranları ve KTX2 cihaz dokusu: `zoom_olcum.py` elle / cihaz | davranış (tarayıcı) |
 | `bilgi_karti_kapat` | Bilgi kartında kapatma yok | statik |
 | `kd_son_sans` | §12: "son şans" baskısı | statik |
 | `kd_cift_birim` | §12: çift para birimi | statik |
@@ -337,3 +345,20 @@ Kaynak: `notlar/inceleme/anayasa_kapsam.md`. Hepsi statik (tarayıcısız). `BEK
 | `s4_malzeme_sesleri` (N173 Kol F) | Malzeme sesi dosyası silinir/tabloya bağlanmaz ya da çağrı kaldırılırsa pencere sessiz kalır; `MALZEME_PENCERE` ve `V()` eşzamanlı sınırı (varsayılan 3) değişirse sesler üst üste biner/kesilir; karşı ölçü: 14 dosya var + tabloda + kodda çağrılıyor, `s4_ses_en_cok_3` (BEKLEYEN'den çıktı, tavan 9), `ses_lisansli`; kulakla seçim yapılmadı (v1 alındı, ölçüt LUFS/tepe), mum_citirti (döngü ambiyans) sonraki tura | statik |
 | `yuva_kapsami` | N174: yazı taşıyan görselin iç yuvası yuvalar.json'da yoksa geçit 'yuvasi_yok' kırmızısı verir (eskiden sessizce atlanıyordu) | gerileme.py `yuvalar.json` anahtarlarını ve geçit kaynağını doğrular; neyi bozabilir: dekor görselleri izin listesine (YUVASIZ_IZIN) girerse gerçek taşıyıcıyı saklar; karşı ölçü: izin listesi kısa ve regex ile gözden geçirilir |
 
+| `t_video_yikim_yaris` (N173-H) | Açılış videosu ilk kareyi vermeden sahne bırakılırsa Phaser ortak `__MISSING` dokusu silinir, sonraki video/doku sorgusu undefined döner ("HATA #1 ... reading key", yavaş cihaz/emülatör); karşı ölçü: bırakılan video dokuları süzgecinde `__` ön ekli sistem dokusu dışlanır + headless oturumda her adımda `__MISSING` var mı (gerileme oturumu) | statik+oturum |
+| `kale_yolu_yamasi` (N179) | Kale ile boyalı yol arasındaki boşluk doku yamasıyla kapatılırsa yama sınır yerlerinde görünür (P1/P8); karşı ölçü: `kaleYolu` çağrısı/dokusu kaynakta yok | statik |
+| `kale_ankraj_tablosu` (N179) | Ankrajsız harita kaleyi yolun sonundan 70 birim önceye koyar, kapı-yol boşluğu 100+ birim; karşı ölçü: oyun.js ankraj okur ve F = ankraj | statik |
+| `kale_ankraj_her_haritada` (N179) | Yeni/değişen haritada `ankraj` unutulursa eski boşluk geri gelir; karşı ölçü: 34 TABLO girişinin hepsinde `ankraj: b(` | statik |
+| `kale_kapi_yuvalar` (N179) | Kale kapı/köprü noktası yuvalar.json'dan sapar ya da iki görünümde ayrışırsa kale yolla tutmaz; karşı ölçü: iki anahtar var, fark <=0,02 | statik |
+| `t_kapi_yol` (N179) | Köprü ayağı yola >12 birim, kale yolun ucunu örtmüyor (>40 birim açık yol), yama geri gelmiş ya da yollar kapıda birleşmiyor; karşı ölçü: headless Chrome, 34 harita (32 bölüm, Sonsuz, Kızıl Ay) x normal/Kızıl Ay kale, yol çizgisine en yakın nokta | tarayıcı |
+
+## N184: harita denetimi ve 11c-1 hazırlığı
+- `harita_denetim`: 34 harita ölçümü (ayna/tekrar, sert yol kenarı, düz yol, plaka karşıtlığı, yol sonu, ekran kenarı) mandalı; sayı artamaz, bayat ölçüm kırmızı (`araclar/harita_denetim_mandal.json`).
+- `harita_baglama_sentetik`: dönen görseli 3:2/3072x2048'e oturtma ve yol (<=16) / plaka (<=12 birim) sapma ölçümü sentetik testi.
+- `t_plaka_boyali` / `plaka_boyali_kodu`: N186 TABLO.plakaBoyali true iken kule_zemin sprite çizilmez, yuva etkileşimi kalır; kapalıyken davranış aynı (araclar/plaka_boyali_testi.py).
+- `t_alan_ex` / `tablo_alan_ex_veri`: N186 alan bandı verisi kameraya aynen uygulanır, ex>0 görsel genişliği uyumu, >1030 bantta exHedef kararı.
+- `t_kalkan_duvari`: N189 Kalkan Duvarı (summons düz nesnesi) hasar alınca drawBars/figurUstu `reading 'texture'` TypeError atmaz (duvarın `img` çıpası); negatif kontrol: img silinince hata çıkar (araclar/kalkan_duvari_testi.py).
+| `www_webp_ayikla` (N173-H) | Mağaza paketinden atılan webp listesi (`araclar/webp_ayikla.json`, 416 dosya, 42,5 MB) tabloda karşılığı olmayan, ktx2 dosyası eksik ya da `Image.src` ile doğrudan kullanılan bir görseli içerirse oyun onu bulamaz; karşı ölçü: liste doğrulanır + 32 bölümlük doğrusal koşu 404 sayısı 0 (dogrusal.py akışı, www üzerinde) | statik |
+| `www_ktx2_yetim` (N186) | Tablolarda (KTX/KTXT) adı geçmeyen .ktx2 mağaza paketine girerse MB boşa gider (4 dosya, 2,6 MB bulundu); `www_hazirla.js` index.html'de adı geçmeyen ktx2'yi atar, kontrol ayıklamanın varlığını ve depodaki yetim sayısının artmadığını doğrular | statik |
+| `matris_bos_hucre_tavani` (N180) | Yeni ekran/harita/varlık/ANAYASA eksen değeri kontrolsüz eklenirse durum matrisinde boş hücre artar, kural kitabı sessizce eksik kalır; karşı ölçü: `araclar/matris_mandal.json` tavanı (azalınca iner), geçersiz kontrol adı ve bayat `durum_matrisi.json` kırmızı |
+| `matris_olc_bulgu_tavani` (N180) | `araclar/matris_olc.py` ölçümlerinde (kamera ucu, ekran oranı, giriş, ses, video) bulgu artarsa kamera/oran/ses kusuru geri gelir; karşı ölçü: `matris_mandal.json` olc_bulgu tavanı (bugün 2: `harita_stage1/3_canli.mp4` döngü dikişi) |

@@ -1,0 +1,22 @@
+{
+ "harita": "harita_stage8_tam (bölüm 14)",
+ "yuva_dunya": [
+  1434,
+  439,
+  13
+ ],
+ "yola_en_yakin_nokta": [
+  1428.7464771284644,
+  609.4569278959542
+ ],
+ "kesit_merkezi_dunya": [
+  1431.3732385642322,
+  524.2284639479772
+ ],
+ "yol_yuva_uzaklik": 170.53786608928903,
+ "kesit_px": [
+  1536,
+  1024
+ ],
+ "not_": "en yakın yakınlaştırma (maxZoom), HUD gizli"
+}

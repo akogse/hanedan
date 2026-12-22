@@ -35,3 +35,49 @@ Kaynaklar (okuma 22 Ara 2026): developer.android.com/google/play/requirements/ta
 12. İlk kurulumdan sonra telefonda: açılış, geri tuşu (rün seçimi ve reklam penceresini kapatıyor mu), ödüllü reklam (deneme reklamı gelir), yatay ekran, kenar boşlukları. Sorunu yaz, düzeltilir.
 
 Not: kapalı test izinde yüklenen sürüm sonra üretim izine "yükseltilebilir"; 14 günlük sayaç bu yüzden oyunun son hâlini beklemeden başlatılır (N165).
+
+## Android derleme doğrulaması (22 Ara)
+
+İmzasız release AAB, GitHub Actions'ta (`android.yml`, `android-tetik-n173` dalına push ile tetiklenir; anahtar/secret yok). Rapor ve Gradle logunun sonu geçmişsiz `android-cikti-n173` dalındadır (`rapor.md`, `gradle_son.log`; AAB dışarı çıkmaz). Yamalar `codemagic.yaml` `android-aab` ile aynıdır.
+
+**Koşular.** Run 50959668031 (ilk): derleme geçti (`BUILD SUCCESSFUL in 2m 29s`, 259 görev, uyumsuzluk/manifest birleşme hatası YOK); doğrulama adımı yalnız bilinçli boyut kapısında ve bir `sort|head` SIGPIPE hatasında düştü, workflow düzeltildi. Run 50960402853 (ikinci): tamamı yeşil, toplam ~4 dk 6 sn (derleme+doğrulama ~3 dk).
+
+**Sonuç (ikinci koşu):**
+
+| denetim | sonuç |
+|---|---|
+| package / sürüm | `com.dynastysiege`, versionName 1.0, versionCode = run numarası (Codemagic'te PROJECT_BUILD_NUMBER) |
+| Hedef API | compileSdk 36, targetSdk 36, minSdk 23; AGP 8.13.0, Gradle 8.14.3 (Capacitor 7 + hedef 36 sorunsuz derlendi; B planı gerekmedi) |
+| Eklentiler | Play Billing 9.0.0, play-services-ads 24.7.0, UMP 3.2.0, androidx.core 1.15.0: çakışma yok |
+| 16 KB | AAB'de ve evrensel APK'da `.so` YOK (hepsi Java/Kotlin); `zipalign -c -P 16 -v 4` "Verification successful" |
+| Kenardan kenara | `assets/capacitor.config.json` içinde `adjustMarginsForEdgeToEdge: force` pakete girdi |
+| Android 16 | manifestte `appCategory=game` (aapt değeri 0), `PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY`, `sensorLandscape` (6) görüldü. Reklam etkinliğinde `enableOnBackInvokedCallback=false` SDK'dan geliyor; uygulama etkinliği için geri tuşu telefonda denenecek (adım 12) |
+| İzinler | İlk koşuda 10 izin vardı; `FOREGROUND_SERVICE`, `ACCESS_ADSERVICES_ATTRIBUTION`, `ACCESS_ADSERVICES_TOPICS` manifestte `tools:node="remove"` ile atıldı (hem `android.yml` hem `codemagic.yaml`). Kalan 7: INTERNET, ACCESS_NETWORK_STATE, BILLING, AD_ID, ACCESS_ADSERVICES_AD_ID, WAKE_LOCK (WorkManager/reklam), uygulamaya özel DYNAMIC_RECEIVER izni. Kaldırılan izinlerin reklam SDK'sını bozmadığı telefonda doğrulanacak |
+| Kaynak taraması | `aapt2 dump resources` hatasız; www 2444 dosya, APK'da 2447 varlık (3 fazlası Capacitor/Cordova), sıfır boyutlu dosya yok |
+
+**BULGU: ilk AAB 775 MB (812 705 167 bayt) idi; çözüldü, aşağıdaki "Boyut" bölümüne bak.**
+
+### Boyut (N173-H ikinci tur)
+
+KARAR (çalışan): `public/assets` (KTX2 + webp görseller, 676 MB) Play Asset Delivery install-time paketine (`gorsel_paket`) alınır; temel modülde yalnız index.html, ses, video, kod kalır (69 MB, N174 hedefi <=150 MB tutuyor). Görsel kalite ve oyun kodu DEĞİŞMEZ. Gerekçe: Play'in güncel sınırları (support.google.com/googleplay/android-developer/answer/9859372, 22 Ara okuma): temel (base) modül 200 MB sıkıştırılmış indirme (N175 kararı; destek sayfası 500 MB'ı yalnız "tek feature modülü" için verir), asset pack 1,5 GB, modüller + install-time paketlerin toplamı 4 GB. Temel modül 69 MB ile sınırın çok altındayız. Play sınırı sorun değil; ASIL hedef kullanıcının koyduğu TOPLAM <= 150 MB (dar depolu cihazlar) ve o tutmuyor (toplam 745 MB, kurulumda tamamı iner).
+
+| ölçü (MB, sıkıştırılmış, AAB içi) | önce | sonra |
+|---|---|---|
+| toplam AAB | 775 | 745 |
+| temel modül | 775 | **69** (Play sınırı 200) |
+| `gorsel_paket` (install-time) | yok | 676 (sınır 1500) |
+| webm (mp4 kardeşi olan 26 dosya) | 29,3 | 0 (mağaza paketinde yalnız mp4) |
+
+Nasıl: `araclar/android_pad.sh` (cap sync sonrası; `public/assets` klasörünü `android/gorsel_paket/src/main/assets/public/assets`e taşır, `com.android.asset-pack` modülü, `settings.gradle` + `assetPacks`), hem `android.yml` hem `codemagic.yaml` çağırır. Install-time paket uygulamayla kurulur, AssetManager'dan normal asset gibi okunur: Capacitor yerel sunucusu ve oyun kodu aynen çalışır. Doğrulama (run 50962876729, Pixel 5 / API 34 emülatörü, bundletool `--connected-device`): `pm path` çıktısında `split_gorsel_paket.apk` kurulu, uygulama açıldı, açılış ekranı ve ilk savaş (KTX2/webp arayüz, kahraman, harita) tam çizildi (run 50971567099 ve kontrol koşuları; `android-cikti-n173*` dalındaki `emu_*.png`), logcatte "Unable to open asset" yok. Kurulumda ~2 kat boş alan gerekir (install-time paket kuralı).
+
+KTX2 / WebP kararı (ölçüm): oyun WebGL varken tablolardaki (`KTX`, `KTXT`) görselleri KTX2 olarak ister; webp yalnız WebGL'siz yedek yolda. Disk: tabloda 1105 giriş, KTX2 463,5 MB; diskte durup tabloda karşılığı olan webp 660 dosya / 69,3 MB. DENENDİ VE VAZGEÇİLDİ: bu 69 MB webp'yi mağaza paketinden atmak. Aynı görselleri oyun doğrudan webp yoluyla da ister (brf_zemin, efx_*, vurus_*, mermi_*, rakamlar_altin ... 20 dosya): ilk savaş koşusunda 1250 adet 404 + yeniden deneme döngüsü, savaş açılmadı (`araclar/www_hazirla.js` notuna yazıldı). Geri alındı; mp4 kardeşi olan webm'ler (29 MB) atılıyor, oyun mp4'ü önce dener; kalan www koşusunda (ilk10dk_olc benzeri, 200 sn) webm/webp 404 yok, savaş + HUD açıldı.
+
+Yeniden sıkıştırma (ölçülmedi, gerek kalmadı): KTX2 şu an UASTC seviye 4, RDO 0 (N42 eşik kararı); ETC1S tek sayfada ~3,3 kat küçük (271 KB, UASTC 885 KB; N34) ama kalite düşer ve 1109 dosyalık yeniden kodlama + PSNR/SSIM turu yarım günlük Actions işidir. Boyut sınırı sorun olmadığından yapılmadı; yalnız mağaza indirme boyutu istenirse (745 MB, Wi-Fi uyarısı çıkar) açılır: `ktx_uret.yml` + `araclar/ktx_olcum.py` (PSNR >= 32, SSIM >= 0,975) ile ETC1S denemesi.
+
+iOS: aynı `www_hazirla.js` besler (iOS hattı da `npm run www` kullanır), yani KTX2 ve WebP ikisi birden gider; webp atılamadığı için aynı israf kalır. www klasörü webm ayıklamadan sonra 750 MB, IPA da yaklaşık o boyutta olur (ses/video/KTX2 zaten sıkışık). App Store sınırı 4 GB; hücresel indirmede onay penceresi çıkar, başka kısıt yok. iOS'ta PAD karşılığı (On-Demand Resources) gerekmediği için yapılmadı; IPA boyutu Codemagic derlemesinde ölçülüp buraya yazılacak (bu turda iOS derlemesi yok).
+
+Ek bulgu (emülatör ekran görüntüsünden): Capacitor `adjustMarginsForEdgeToEdge: force` ile WebView çubukların dışında kalır, şablon pencere zemini BEYAZ olduğundan sol kenarda (delik/çentik bölgesi) beyaz bant görüldü. `araclar/android_tema.sh`: `AppTheme.NoActionBar` pencere zemini, durum ve gezinme çubuğu siyah.
+
+**Açık bulgu (oyun kodu, PAD ile ilgisiz): emülatörde ilk savaşta aralıklı "HATA #1: Cannot read properties of undefined (reading 'key')"** (`index.html` ~12407, N99 `TextureManager.get` denetim kancası: `r.key`, `r` undefined; çağıran Phaser `Video.loadURL → loadHandler`). Dört emülatör koşusu: kontrol (PAD yok, webm var) temiz; PAD + webm var HATALI; PAD + webm yok iki koşuda biri hatalı biri temiz (50971567099 temiz). Yani PAD'den ya da webm kaldırmadan bağımsız, zamanlamaya bağlı yarış (video dokusu sahne kapanırken). Önerilen düzeltme: kancada `r?.key` (belirtiyi örter; kök neden: video nesnesinin dokusu yok edilmişken `loadHandler` çağrılıyor, `Video` kaldırılırken `loadURL` iptal edilmeli). Gerçek cihazda sık görülürse mağaza öncesi kapatılmalı; bu turda dokunulmadı.
+
+Yan dallar: `android-tetik-n173`, `-k` (kontrol: PAD ve webm ayıklama yok), `-w` (PAD var, webm ayıklama yok) tetikleri ve `android-cikti-n173`, `-k`, `-w` rapor dalları depoda bırakıldı; yeniden koşu için tetik dalına push yeterli, işi bitince `git push origin --delete android-tetik-n173 android-tetik-n173k android-tetik-n173w android-cikti-n173 android-cikti-n173k android-cikti-n173w`.

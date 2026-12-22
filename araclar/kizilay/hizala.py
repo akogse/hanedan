@@ -27,7 +27,10 @@ def disc(al):
     return wd, float(np.median(cs)), int(y1), (x0, x1, y0, y1)
 
 def yukle_alfa(f):
-    return anahtarla(np.array(Image.open(f).convert('RGB')))
+    im = Image.open(f)
+    if im.mode == 'RGBA' and im.getchannel('A').getextrema()[0] < 255:   # N182: paket 11b ham dosyalari zaten SAYDAM (kullanici kesti): anahtarlama yok
+        return np.array(im)
+    return anahtarla(np.array(im.convert('RGB')))
 
 def yerlestir(raw, s, fx_raw, fy_raw, fx_ref, fy_ref, Wr, Hr):
     """raw rgba'yi s ile olcekle, ayak noktasini (fx_ref,fy_ref)'e koy; ref tuvaline gore (padL,padT,W,H) donder"""
@@ -51,6 +54,7 @@ rapor = {}
 for t in ['gozcu', 'kisla', 'ejder', 'ayaz', 'balista', 'firtina']:
     for n in (1, 2, 3):
         ad = f'kule_{t}_{n}'
+        if not os.path.isfile(os.path.join(HAM, ad + '_kizilay.png')): continue   # kismi paket (N182: yalniz gelenler)
         raw = yukle_alfa(os.path.join(HAM, ad + '_kizilay.png'))
         Image.fromarray(raw).save(os.path.join(ALFA, ad + '_kizilay.png'))
         ref = np.array(Image.open(os.path.join(KOK, 'assets', ad + '.webp')).convert('RGBA'))

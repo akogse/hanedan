@@ -7,6 +7,9 @@
 | etiket | 1523 | 166 | 0 | 28 |
 | govde | 215 | 17 | 0 | 18 |
 | pencere_basligi | 14 | 0 | 0 | 1 |
+| dugme | 10 | 0 | 0 | 2 |
+| etiket | 12 | 0 | 0 | 4 |
+| govde | 2 | 0 | 0 | 2 |
 
 ## Kural dışı satırlar
 
