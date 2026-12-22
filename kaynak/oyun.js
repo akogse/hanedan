@@ -4481,11 +4481,12 @@ function sutunSig() {
   return Math.min(330, (2 * (Be + SUTUN_X - 52)) / (SUTUN_K * 1.04));
 }
 function sutunY(i) {
-  let ust = 128,
+  // F26: SONSUZ plakası alttaki Ayarlar düğmesine biniyordu: sütun 20 birim yukarıda, madalyon aralığı aynı
+  let ust = 116,
     alt = w - 160,
     h = (alt - ust) / 3;
   // üçüncü madalyon biraz aşağıda: tacı, günün savaşı yazısının üstüne biniyordu
-  return ust + h * i + 104 * SUTUN_K + [-14, -2, 42][i];
+  return ust + h * i + 104 * SUTUN_K + [-18, -10, 26][i];
 }
 function sutunEtiket(ad, alt, y0, sig) {
   // başlık ve alt satır tek yazıdır (iki renk geçişle), altın kenarlı lacivert plakanın ortasında durur:
