@@ -1155,8 +1155,8 @@
  "plaka_marj": 0,
  "plaka_marj_x": 0,
  "bant_zorunlu": false,
- "yuva_tohum_say": 9,
- "yuva_cv_min": 0.07,
+ "yuva_tohum_say": 6,
+ "yuva_cv_min": 0.035,
  "detay_kontrol": true,
  "giris_ust_alt_kabul": true,
  "alan_kale_say": true,
@@ -1223,31 +1223,47 @@
       1500
      ],
      [
-      480,
+      485,
       1330
      ],
      [
-      490,
-      1190
+      500,
+      1150
+     ],
+     [
+      505,
+      1097
+     ],
+     [
+      512,
+      1050
      ],
      [
       520,
-      1060
+      1007
      ],
      [
-      570,
-      975
+      533,
+      970
      ],
      [
-      640,
-      928
+      551,
+      939
      ],
      [
-      700,
-      897
+      575,
+      913
+     ],
+     [
+      607,
+      894
+     ],
+     [
+      648,
+      882
      ]
     ],
-    "katil": 236
+    "katil": 234
    }
   },
   "yol_en": "TWO road arms: the MAIN arm enters at the BOTTOM edge near the lower left corner, climbs the left side, runs east along the crest, turns back west through the middle and curls down to the castle's stone bridge; the SECOND arm (a new rutted trail) enters at the BOTTOM edge near the lower centre-left, rises through the foothills and merges softly into the main road just before the stone bridge; no other junctions, no crossings"
