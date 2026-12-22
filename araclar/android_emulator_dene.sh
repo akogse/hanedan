@@ -14,7 +14,7 @@ mkdir -p $HOME/.android
   java -jar $BT build-apks --bundle=$AAB --output=/tmp/s.apks --connected-device --ks=$HOME/.android/debug.keystore --ks-pass=pass:android --ks-key-alias=androiddebugkey --key-pass=pass:android 2>&1 | head -6
   unzip -l /tmp/s.apks | tail -12
   java -jar $BT install-apks --apks=/tmp/s.apks 2>&1 | head -6
-  echo "--- pm path (ktx_paket bolunmesi gorunmeli)"; adb shell pm path com.dynastysiege
+  echo "--- pm path (gorsel_paket bolunmesi gorunmeli)"; adb shell pm path com.dynastysiege
   adb logcat -c
   adb shell am start -n com.dynastysiege/.MainActivity
   sleep 75
