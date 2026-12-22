@@ -12583,7 +12583,7 @@ function bolumSayfalari(e, t) {
 // N45: ilk açılış iki aşamalı. Boot yalnız açılış ekranının görsellerini indirir (≈1,6 MB); geri kalanı "Arka" sahnesi
 // öncelik sırasıyla indirir: (1) harita ve tanıtımın kullandıkları, (2) kalan görseller, (3) sesler. Haritaya / tanıtıma
 // geçiş görseller tamamlanmadan yapılmaz (eksik görsel ya da yedek çizim olmaz); yedek çizimler set bittikten sonra üretilir.
-var ACILIS_SETI = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo", "ana_kuzgun", "ana_kurdele", "menu_ad_plakasi", "ikon_bilgi", "ikon_dil", "dugme_ana", "dg_ana", "dg_ikincil", "dg_tehlike", "dg_pasif", "dg_k_ana", "dg_k_ikincil", "dg_k_tehlike", "dg_k_pasif", "kivilcim"];
+var ACILIS_SETI = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo", "ana_kuzgun", "ana_kurdele", "menu_ad_plakasi", "ikon_bilgi", "ikon_dil", "z_fiyat_plakasi", "dugme_ana", "dg_ana", "dg_ikincil", "dg_tehlike", "dg_pasif", "dg_k_ana", "dg_k_ikincil", "dg_k_tehlike", "dg_k_pasif", "kivilcim"];
 // N46-2: DEVAM yalnız haritanın kendi setini bekler; gerisi haritadayken arkada iner (pencere/savaş açılırsa o zaman beklenir)
 var HARITA_SETI = /^(ana_|logo|acilis|harita_(cag\d|zemin_|bayragi)|dunya|ikon|rozet|stage_|donus|takviye|baslik|hud_kaynak|ui_|z_|duman|guc_|haberci|yuk_muhur|panel_golge|panel_kucuk|plaka_|cerceve9_|rodaj_|golge_elips|vinyet_|anahtar_dolgu|geri_sayim|giris_sancagi|dugme_(kapat|yuvarlak|ikincil|tehlike)|sus_|brf_|asker$|dugum_|yol_iz|sv_el$|parcacik|kivilcim|kahraman_[A-Za-z]+_portre$|kahraman_(aldric|sarya|velmora|thorgar)$|dusman_(goblin|hayalet|haydut_zirhli|iskelet|kuzgun)$|boss_(kemik_krali|seridi)$)/;
 var ARKA = { hazir: !1, oran: 0, bekleyen: [], harita: !1, haritaBekleyen: [] };

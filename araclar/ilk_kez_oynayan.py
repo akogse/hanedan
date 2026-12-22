@@ -42,7 +42,7 @@ def harita(pg):
     kes = pg.evaluate(f"()=>{{const s={M}; const r=[]; for(const [id,n] of s.nodes){{ if(id>32||!n.visible) continue; const x=n.x*s.world.scaleX+s.world.x, hw=50*(n.taban||1)*s.world.scaleX; if(x-hw<-1&&x+hw>1) r.push(id)}} return r}}")
     if kes: out.append(f'sol kenarda kesik düğmeler: {kes}')
     # (g) sıradaki bölüm nabız atar: iki örnekte madalyon ölçeği farklı
-    ol = f"()=>{{const s={M}; const n=s.nodes.get(s.siradaki); if(!n) return -1; const im=n.list.find(o=>o.texture&&/^stage_madalyonu/.test(o.texture.key)); return im?im.scaleX:-2}}"
+    ol = f"()=>{{const s={M}; const n=s.nodes.get(s.siradaki); if(!n) return -1; const im=n.list.find(o=>o.texture&&/^(stage_madalyonu|dugum_sancak)/.test(o.texture.key)); return im?im.scaleX:-2}}"
     a = pg.evaluate(ol); pg.wait_for_timeout(450); b = pg.evaluate(ol); pg.wait_for_timeout(450); c = pg.evaluate(ol)
     if min(a, b, c) <= 0: out.append(f'sıradaki bölüm madalyonu bulunamadı ({a},{b},{c})')
     elif (max(a, b, c) - min(a, b, c)) / min(a, b, c) < 0.02: out.append(f'sıradaki bölüm nabız atmıyor ({a:.3f},{b:.3f},{c:.3f})')

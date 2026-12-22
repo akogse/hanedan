@@ -13,7 +13,7 @@ OLC = """()=>{const b=window.__game.scene.getScene('Battle'); const sp={id:'shie
  const p=b.paths[0].nearest(600,600); const n0=b.summons.length; b.castSpell(0,p.x,p.y); const w=b.summons[b.summons.length-1];
  const o={eklendi:b.summons.length-n0, imgVar:!!(w&&w.img&&w.img.texture)};
  let h1=null,h2=null; try{ w.takeHit(10); b.drawBars(); }catch(e){h1=String(e.message)}
- try{ const img=w.img; delete w.img; b.drawBars(); w.img=img; }catch(e){h2=String(e.message)}
+ const img=w.img; try{ delete w.img; b.drawBars(); }catch(e){h2=String(e.message)} finally{ w.img=img; }
  return {...o,hasarliCizim:h1,negatifKontrol:h2, hp:w&&[w.hp,w.maxHp]}}"""
 def degerlendir(pg, pe=()):
     hata = []
