@@ -1,0 +1,47 @@
+name: etc1s_olcum
+# N176: en buyuk KTX2 dosyalari icin ETC1S / UASTC ayar olcumu. Depo gecmisine YAZMAZ; cikti gecmissiz etc1s-cikti dali.
+on:
+  push:
+    branches: [etc1s-tetik]
+permissions:
+  contents: write
+jobs:
+  olc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: kaynak-gorseller
+          path: gorseller
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: basisu derle
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/BinomialLLC/basis_universal.git /tmp/bu
+          cmake -S /tmp/bu -B /tmp/bu/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/bu/build -j"$(nproc)"
+          B="$(find /tmp/bu -type f -name basisu -perm -u+x | head -1)"
+          test -x "$B"; echo "BASISU=$B" >> "$GITHUB_ENV"
+      - name: Olc
+        env:
+          KAYNAK: gorseller
+        run: |
+          set -euo pipefail
+          pip install pillow numpy scipy
+          python -u araclar/etc1s_olcum.py 2>&1 | tee /tmp/olc.log
+      - name: Ciktiyi gecmissiz etc1s-cikti dalina yaz
+        if: always()
+        run: |
+          mkdir -p cikti; cp /tmp/olc.log cikti/olc.log || true
+          cd cikti
+          git init -q -b etc1s-cikti
+          git config user.name "etc1s-bot"; git config user.email "etc1s-bot@users.noreply.github.com"
+          git add -A && git commit -qm "etc1s olcum (${{ github.run_id }})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" etc1s-cikti
