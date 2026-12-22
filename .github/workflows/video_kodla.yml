@@ -69,9 +69,26 @@ jobs:
           for crf in 34 40; do ffmpeg -v error -y $F -c:v libsvtav1 -preset 6 -crf $crf cikti/s1t/av1_crf$crf.mp4 2>>cikti/s1t/log.txt; done
           python3 -c "import glob,os; print('| dosya | MB |\n|---|---|'); [print('| %s | %.2f |' % (os.path.basename(f), os.path.getsize(f)/1048576)) for f in sorted(glob.glob('cikti/s1t/*.mp4'))]" | tee cikti/s1t/boyut_tablosu.md
       - name: N232 - 5 video (s3t s4t s10t s12d s13t) birlestir + H.264 araci + varyantlar
+        if: false
         run: |
           set +e
           for g in "s3t harita03_tam tablo_stage3_tam" "s4t harita04_tam tablo_stage4_tam" "s10t harita10_tam tablo_stage10_tam" "s12d harita12_donus tablo_stage12_donus_genis" "s13t harita13_tam tablo_stage13_tam"; do
+            set -- $g; id=$1; ham=$2; oy=$3
+            git show FETCH_HEAD:notlar/inceleme/paket11/gelen/video/$ham.mp4 > /tmp/g/$id.mp4
+            D=notlar/inceleme/paket11/${id}_video; O=cikti/$id; K=kare_$id; mkdir -p $O $K
+            python -X utf8 -E araclar/video_birlestir.py /tmp/g/$id.mp4 $D/1_baslangic_karesi.png $D/2_maske.png $O/${id}_arac_h264.mp4 \
+              --sure 8 --fps 30 --hedef-kb 3000 --yumusat 40 --oyun-maske $O/${oy}_maske.png --kare-dizini $K > $O/birlestir_log.txt 2>&1; echo "$id birlestir cikis $?"; tail -22 $O/birlestir_log.txt
+            F="-framerate 30 -i $K/k_%04d.png -an -pix_fmt yuv420p -movflags +faststart"
+            ffmpeg -v error -y $F -c:v libx264 -preset slow -crf 26 -profile:v high -level 4.2 $O/h264_crf26.mp4 2>>$O/log.txt
+            ffmpeg -v error -y $F -c:v libx265 -preset slow -crf 28 -tag:v hvc1 $O/h265_crf28.mp4 2>>$O/log.txt
+            ffmpeg -v error -y $F -c:v libsvtav1 -preset 6 -crf 34 $O/av1_crf34.mp4 2>>$O/log.txt
+            python3 -c "import glob,os; print('| dosya | MB |\n|---|---|'); [print('| %s | %.2f |' % (os.path.basename(f), os.path.getsize(f)/1048576)) for f in sorted(glob.glob('$O/*.mp4'))]" | tee $O/boyut_tablosu.md
+            rm -rf $K /tmp/g/$id.mp4
+          done
+      - name: N236 - 5 donus videosu (s1d s2d s3d s10d s13d) birlestir + H.264 araci + varyantlar
+        run: |
+          set +e
+          for g in "s1d harita01_donus tablo_stage1_donus_yeni" "s2d harita02_donus tablo_stage2_donus_yeni" "s3d harita03_donus tablo_stage3_donus" "s10d harita10_donus tablo_stage10_donus_yeni" "s13d harita13_donus tablo_stage13_donus_yeni"; do
             set -- $g; id=$1; ham=$2; oy=$3
             git show FETCH_HEAD:notlar/inceleme/paket11/gelen/video/$ham.mp4 > /tmp/g/$id.mp4
             D=notlar/inceleme/paket11/${id}_video; O=cikti/$id; K=kare_$id; mkdir -p $O $K
