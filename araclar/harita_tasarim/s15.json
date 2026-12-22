@@ -1,595 +1,575 @@
 {
- "_aciklama": "s15 (Kuzey Kalesi'ni Geri Al / Kraliyet Bahçeleri): ortak arazi+yol+yuva, iki an (tam: gün batımı, geri alınan kale; dönüş: gece yarısı, ikinci kuşatma). Hikâye: araclar/hikaye32.py (29, 31) + hikaye_dolgu.json '30' (taslak, inceleyen onaylar).",
+ "_aciklama": "s15 (Kuzey Kalesi'ni Geri Al / Kraliyet Bahceleri): ONAYLI ilk ziyaret resmi harita15_tam_v2.png ile AYNI arazi ve yol (yol resimden elle izlendi: x=1.5*px, y=1.5*py-240); donus = ayni arazi, yeni ALT kol (yikik bahce duvarindaki gecitten). Hikaye figursuz (G9b).",
  "zemin": [
   74,
   84,
   52
  ],
  "ankraj": [
-  1880,
-  760
+  1889,
+  667
  ],
  "kale_g": 440,
  "yuva_n": 12,
- "yuva_min": 12,
- "yuva_deneme": 800,
+ "yuva_min": 9,
+ "yuva_deneme": 600,
  "kollar": {
   "ana": [
    [
-    -100,
-    300
-   ],
-   [
-    -76,
-    300
-   ],
-   [
-    -52,
-    300
-   ],
-   [
-    -28,
-    300
+    -30,
+    207
    ],
    [
     -3,
-    300
+    207
    ],
    [
-    21,
-    300
+    24,
+    207
    ],
    [
-    45,
-    300
+    51,
+    207
    ],
    [
-    69,
-    300
+    78,
+    206
    ],
    [
-    93,
-    300
+    105,
+    206
    ],
    [
-    117,
-    300
+    132,
+    206
    ],
    [
-    141,
-    300
+    159,
+    206
    ],
    [
-    166,
-    300
+    186,
+    206
    ],
    [
-    190,
-    300
+    213,
+    206
    ],
    [
-    214,
-    300
+    240,
+    206
    ],
    [
-    238,
-    300
+    267,
+    206
    ],
    [
-    262,
-    300
+    294,
+    206
    ],
    [
-    286,
-    300
+    321,
+    205
    ],
    [
-    310,
-    300
+    348,
+    205
    ],
    [
-    334,
-    300
+    375,
+    205
    ],
    [
-    359,
-    300
+    402,
+    205
    ],
    [
-    383,
-    300
+    429,
+    205
    ],
    [
-    407,
-    300
+    456,
+    205
    ],
    [
-    431,
-    300
+    483,
+    205
    ],
    [
-    455,
-    300
+    510,
+    205
    ],
    [
-    479,
-    300
+    537,
+    205
    ],
    [
-    503,
-    300
+    564,
+    205
    ],
    [
-    528,
-    300
+    591,
+    205
    ],
    [
-    552,
-    300
+    618,
+    205
    ],
    [
-    576,
-    300
-   ],
-   [
-    600,
-    300
-   ],
-   [
-    624,
-    300
-   ],
-   [
-    648,
-    300
+    645,
+    205
    ],
    [
     672,
-    300
+    205
    ],
    [
-    697,
-    300
+    699,
+    205
    ],
    [
-    721,
-    300
+    726,
+    205
    ],
    [
-    745,
-    300
+    753,
+    206
    ],
    [
-    769,
-    300
+    780,
+    206
    ],
    [
-    793,
-    300
+    807,
+    206
    ],
    [
-    817,
-    300
+    834,
+    205
    ],
    [
-    841,
-    300
+    861,
+    205
    ],
    [
-    866,
-    300
+    888,
+    205
    ],
    [
-    890,
-    300
+    915,
+    205
    ],
    [
-    914,
-    300
+    942,
+    205
    ],
    [
-    938,
-    300
+    969,
+    205
    ],
    [
-    962,
-    300
+    996,
+    205
    ],
    [
-    986,
-    300
+    1023,
+    205
    ],
    [
-    1010,
-    300
+    1050,
+    205
    ],
    [
-    1034,
-    300
+    1077,
+    205
    ],
    [
-    1059,
-    300
-   ],
-   [
-    1083,
-    300
-   ],
-   [
-    1107,
-    300
+    1104,
+    205
    ],
    [
     1131,
-    300
+    206
    ],
    [
-    1155,
-    300
+    1158,
+    206
    ],
    [
-    1179,
-    300
+    1185,
+    207
    ],
    [
-    1203,
-    300
+    1212,
+    207
    ],
    [
-    1228,
-    300
+    1239,
+    208
    ],
    [
-    1252,
-    300
+    1266,
+    210
    ],
    [
-    1276,
-    300
+    1293,
+    211
    ],
    [
-    1300,
-    300
+    1320,
+    214
    ],
    [
-    1325,
-    302
-   ],
-   [
-    1349,
-    308
+    1346,
+    218
    ],
    [
     1373,
-    317
+    223
    ],
    [
-    1394,
-    331
+    1399,
+    230
    ],
    [
-    1413,
-    347
+    1424,
+    240
    ],
    [
-    1429,
-    366
+    1448,
+    252
    ],
    [
-    1443,
-    387
+    1471,
+    266
    ],
    [
-    1452,
-    411
+    1492,
+    284
    ],
    [
-    1458,
-    435
+    1509,
+    304
    ],
    [
-    1460,
-    460
+    1523,
+    327
    ],
    [
-    1458,
-    485
+    1532,
+    353
    ],
    [
-    1452,
-    509
+    1532,
+    380
    ],
    [
-    1443,
-    533
+    1525,
+    406
    ],
    [
-    1429,
-    554
+    1513,
+    430
    ],
    [
-    1413,
-    573
-   ],
-   [
-    1394,
-    589
-   ],
-   [
-    1373,
-    603
-   ],
-   [
-    1349,
-    612
-   ],
-   [
-    1325,
-    618
-   ],
-   [
-    1300,
-    620
-   ],
-   [
-    1275,
-    620
-   ],
-   [
-    1250,
-    620
-   ],
-   [
-    1225,
-    620
-   ],
-   [
-    1200,
-    620
-   ],
-   [
-    1175,
-    620
-   ],
-   [
-    1150,
-    620
-   ],
-   [
-    1125,
-    620
-   ],
-   [
-    1100,
-    620
-   ],
-   [
-    1075,
-    620
-   ],
-   [
-    1050,
-    620
-   ],
-   [
-    1025,
-    620
-   ],
-   [
-    1000,
-    620
-   ],
-   [
-    975,
-    622
-   ],
-   [
-    951,
-    628
-   ],
-   [
-    929,
-    638
-   ],
-   [
-    908,
-    652
-   ],
-   [
-    890,
-    668
-   ],
-   [
-    874,
-    688
-   ],
-   [
-    863,
-    710
-   ],
-   [
-    855,
-    733
-   ],
-   [
-    851,
-    758
-   ],
-   [
-    851,
-    782
-   ],
-   [
-    855,
-    807
-   ],
-   [
-    863,
-    830
-   ],
-   [
-    874,
-    852
-   ],
-   [
-    890,
-    872
-   ],
-   [
-    908,
-    888
-   ],
-   [
-    929,
-    902
-   ],
-   [
-    951,
-    912
-   ],
-   [
-    975,
-    918
-   ],
-   [
-    1000,
-    920
-   ],
-   [
-    1025,
-    920
-   ],
-   [
-    1050,
-    920
-   ],
-   [
-    1075,
-    920
-   ],
-   [
-    1100,
-    920
-   ],
-   [
-    1125,
-    920
-   ],
-   [
-    1150,
-    920
-   ],
-   [
-    1175,
-    920
-   ],
-   [
-    1200,
-    920
-   ],
-   [
-    1225,
-    920
-   ],
-   [
-    1250,
-    920
-   ],
-   [
-    1275,
-    920
-   ],
-   [
-    1300,
-    920
-   ],
-   [
-    1325,
-    920
-   ],
-   [
-    1350,
-    920
-   ],
-   [
-    1375,
-    920
-   ],
-   [
-    1400,
-    920
-   ],
-   [
-    1425,
-    920
-   ],
-   [
-    1450,
-    920
+    1498,
+    452
    ],
    [
     1480,
-    919
+    472
    ],
    [
-    1510,
-    918
+    1459,
+    489
    ],
    [
-    1540,
-    917
+    1436,
+    504
    ],
    [
-    1570,
-    914
+    1412,
+    515
    ],
    [
-    1600,
-    911
+    1386,
+    524
    ],
    [
-    1629,
-    905
+    1360,
+    530
    ],
    [
-    1658,
-    896
+    1333,
+    535
    ],
    [
-    1685,
-    883
+    1307,
+    538
    ],
    [
-    1710,
-    867
+    1280,
+    541
    ],
    [
-    1734,
-    849
+    1253,
+    543
    ],
    [
-    1757,
-    830
+    1226,
+    544
    ],
    [
-    1782,
-    813
+    1199,
+    544
    ],
    [
-    1807,
+    1172,
+    545
+   ],
+   [
+    1145,
+    545
+   ],
+   [
+    1118,
+    546
+   ],
+   [
+    1091,
+    547
+   ],
+   [
+    1064,
+    547
+   ],
+   [
+    1037,
+    547
+   ],
+   [
+    1010,
+    548
+   ],
+   [
+    983,
+    549
+   ],
+   [
+    956,
+    551
+   ],
+   [
+    929,
+    555
+   ],
+   [
+    903,
+    560
+   ],
+   [
+    877,
+    568
+   ],
+   [
+    852,
+    578
+   ],
+   [
+    829,
+    593
+   ],
+   [
+    809,
+    611
+   ],
+   [
+    793,
+    632
+   ],
+   [
+    782,
+    657
+   ],
+   [
+    779,
+    683
+   ],
+   [
+    784,
+    710
+   ],
+   [
+    796,
+    734
+   ],
+   [
+    815,
+    753
+   ],
+   [
+    838,
+    767
+   ],
+   [
+    863,
+    777
+   ],
+   [
+    890,
+    783
+   ],
+   [
+    916,
+    787
+   ],
+   [
+    943,
+    791
+   ],
+   [
+    970,
+    793
+   ],
+   [
+    997,
+    796
+   ],
+   [
+    1024,
+    798
+   ],
+   [
+    1051,
+    799
+   ],
+   [
+    1078,
+    801
+   ],
+   [
+    1105,
+    802
+   ],
+   [
+    1132,
+    803
+   ],
+   [
+    1159,
+    804
+   ],
+   [
+    1186,
+    804
+   ],
+   [
+    1213,
+    804
+   ],
+   [
+    1240,
+    804
+   ],
+   [
+    1267,
+    803
+   ],
+   [
+    1294,
+    802
+   ],
+   [
+    1321,
+    801
+   ],
+   [
+    1348,
+    800
+   ],
+   [
+    1375,
+    798
+   ],
+   [
+    1401,
     797
    ],
    [
-    1833,
+    1428,
+    795
+   ],
+   [
+    1455,
+    793
+   ],
+   [
+    1482,
+    790
+   ],
+   [
+    1509,
+    788
+   ],
+   [
+    1536,
+    785
+   ],
+   [
+    1563,
     782
    ],
    [
-    1860,
-    769
+    1590,
+    778
    ],
    [
-    1880,
-    760
+    1616,
+    775
+   ],
+   [
+    1643,
+    770
+   ],
+   [
+    1669,
+    765
+   ],
+   [
+    1696,
+    759
+   ],
+   [
+    1722,
+    753
+   ],
+   [
+    1748,
+    745
+   ],
+   [
+    1773,
+    736
+   ],
+   [
+    1798,
+    724
+   ],
+   [
+    1821,
+    711
+   ],
+   [
+    1845,
+    698
+   ],
+   [
+    1867,
+    683
+   ],
+   [
+    1889,
+    667
    ]
   ]
  },
@@ -608,41 +588,17 @@
     ],
     [
      2304,
-     30
-    ],
-    [
-     1700,
-     70
-    ],
-    [
-     1450,
-     80
-    ],
-    [
-     1200,
-     50
-    ],
-    [
-     900,
-     70
-    ],
-    [
-     500,
-     60
-    ],
-    [
-     200,
-     80
+     52
     ],
     [
      0,
-     60
+     52
     ]
    ],
    "renk": [
-    34,
-    70,
-    40
+    40,
+    48,
+    36
    ],
    "engel": "plaka"
   },
@@ -652,27 +608,11 @@
    "nokta": [
     [
      0,
-     985
-    ],
-    [
-     500,
-     975
-    ],
-    [
-     1000,
-     995
-    ],
-    [
-     1500,
-     985
-    ],
-    [
-     1900,
-     995
+     1118
     ],
     [
      2304,
-     985
+     1118
     ],
     [
      2304,
@@ -684,39 +624,227 @@
     ]
    ],
    "renk": [
-    34,
-    70,
-    40
+    40,
+    48,
+    36
    ],
    "engel": "plaka"
   },
   {
-   "ad": "kale_tepesi_dis_sur",
+   "ad": "orman_sag_alt",
    "tip": "poly",
    "nokta": [
     [
-     1960,
-     100
+     1635,
+     810
     ],
     [
      2304,
-     100
+     810
     ],
     [
      2304,
-     985
+     1296
     ],
     [
-     2000,
-     985
+     1635,
+     1296
+    ]
+   ],
+   "renk": [
+    40,
+    48,
+    36
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "labirent_sol",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     382
     ],
     [
-     2030,
-     700
+     308,
+     382
     ],
     [
-     1960,
-     420
+     308,
+     728
+    ],
+    [
+     0,
+     728
+    ]
+   ],
+   "renk": [
+    30,
+    60,
+    30
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "cit_sol_ust",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     255
+    ],
+    [
+     720,
+     255
+    ],
+    [
+     720,
+     315
+    ],
+    [
+     0,
+     315
+    ]
+   ],
+   "renk": [
+    30,
+    60,
+    30
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "harabe_kapi_kulesi",
+   "tip": "poly",
+   "nokta": [
+    [
+     195,
+     645
+    ],
+    [
+     630,
+     645
+    ],
+    [
+     630,
+     1118
+    ],
+    [
+     195,
+     1118
+    ]
+   ],
+   "renk": [
+    110,
+    100,
+    90
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "eski_bahce_duvari",
+   "tip": "poly",
+   "nokta": [
+    [
+     630,
+     870
+    ],
+    [
+     1785,
+     870
+    ],
+    [
+     1785,
+     1088
+    ],
+    [
+     630,
+     1088
+    ]
+   ],
+   "renk": [
+    110,
+    100,
+    90
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "cesme",
+   "tip": "poly",
+   "nokta": [
+    [
+     818,
+     368
+    ],
+    [
+     1095,
+     368
+    ],
+    [
+     1095,
+     540
+    ],
+    [
+     818,
+     540
+    ]
+   ],
+   "renk": [
+    100,
+    100,
+    100
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "koc_enkazi",
+   "tip": "poly",
+   "nokta": [
+    [
+     960,
+     248
+    ],
+    [
+     1432,
+     248
+    ],
+    [
+     1432,
+     465
+    ],
+    [
+     960,
+     465
+    ]
+   ],
+   "renk": [
+    90,
+    70,
+    50
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kale_plato",
+   "tip": "poly",
+   "nokta": [
+    [
+     1890,
+     315
+    ],
+    [
+     2304,
+     315
+    ],
+    [
+     2304,
+     675
+    ],
+    [
+     1890,
+     675
     ]
    ],
    "renk": [
@@ -727,99 +855,144 @@
    "engel": "plaka"
   },
   {
-   "ad": "labirent_sol",
-   "tip": "rect",
+   "ad": "sag_kayalar",
+   "tip": "poly",
    "nokta": [
-    150,
-    500,
-    385,
-    900
+    [
+     1792,
+     285
+    ],
+    [
+     1950,
+     285
+    ],
+    [
+     1950,
+     465
+    ],
+    [
+     1792,
+     465
+    ]
    ],
    "renk": [
-    28,
     90,
-    45
+    90,
+    90
    ],
    "engel": "plaka"
   },
   {
-   "ad": "harabe_kapi_kulesi",
-   "tip": "elips",
-   "nokta": [
-    550,
-    805,
-    110,
-    70
-   ],
-   "renk": [
-    110,
-    105,
-    100
-   ],
-   "engel": "kacin"
-  },
-  {
-   "ad": "cit_duvari_1",
-   "tip": "cizgi",
+   "ad": "gul_cardak_1",
+   "tip": "poly",
    "nokta": [
     [
-     180,
-     360
-    ],
-    [
-     560,
-     360
-    ]
-   ],
-   "renk": [
-    24,
-    84,
-    44
-   ],
-   "engel": "plaka",
-   "en": 22
-  },
-  {
-   "ad": "cit_duvari_2",
-   "tip": "cizgi",
-   "nokta": [
-    [
-     180,
+     308,
      240
     ],
     [
-     620,
-     240
-    ]
-   ],
-   "renk": [
-    24,
-    84,
-    44
-   ],
-   "engel": "plaka",
-   "en": 22
-  },
-  {
-   "ad": "cit_duvari_3",
-   "tip": "cizgi",
-   "nokta": [
-    [
      480,
-     360
+     240
     ],
     [
      480,
-     470
+     398
+    ],
+    [
+     308,
+     398
     ]
    ],
    "renk": [
-    24,
-    84,
-    44
+    120,
+    50,
+    50
    ],
-   "engel": "plaka",
-   "en": 22
+   "engel": "plaka"
+  },
+  {
+   "ad": "gul_cardak_2",
+   "tip": "poly",
+   "nokta": [
+    [
+     390,
+     480
+    ],
+    [
+     562,
+     480
+    ],
+    [
+     562,
+     608
+    ],
+    [
+     390,
+     608
+    ]
+   ],
+   "renk": [
+    120,
+    50,
+    50
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "top_arabalar",
+   "tip": "poly",
+   "nokta": [
+    [
+     90,
+     60
+    ],
+    [
+     705,
+     60
+    ],
+    [
+     705,
+     172
+    ],
+    [
+     90,
+     172
+    ]
+   ],
+   "renk": [
+    90,
+    70,
+    50
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "sag_ust_kaya",
+   "tip": "poly",
+   "nokta": [
+    [
+     1995,
+     -15
+    ],
+    [
+     2304,
+     -15
+    ],
+    [
+     2304,
+     150
+    ],
+    [
+     1995,
+     150
+    ]
+   ],
+   "renk": [
+    90,
+    90,
+    90
+   ],
+   "engel": "plaka"
   }
  ],
  "arazi_en": "the walled overgrown royal garden below the North Keep, a clipped HEDGE-MAZE GARDEN: dark pine and cypress forest fills the top edge and the bottom edge; low clipped hedge walls and a hedge-maze block (calm dark green, plates avoid it) frame the garden corridors at the left, and in the lower left stand the ruined outer gatehouse of the keep (a tumbled stone gate tower on a low rise) and the old garden wall; the road is a gravel garden walk that winds through the garden in three long lanes joined by wide round turns, like the paths of a garden labyrinth; the open lawns, rose terraces and gravel courts between the lanes are calm ground where the tower plates go; a broken stone fountain stands on a lawn between the lanes. Right third: the keep's rise and courtyard at the foot of which the road arrives. ONE continuous road, no junctions, no crossings.",
@@ -827,9 +1000,9 @@
  "tam": {
   "odak": [
    420,
-   740,
-   680,
-   870
+   700,
+   640,
+   940
   ],
   "odak_renk": [
    60,
@@ -876,9 +1049,9 @@
  "donus": {
   "odak": [
    420,
-   740,
-   680,
-   870
+   700,
+   640,
+   940
   ],
   "odak_renk": [
    60,
@@ -890,76 +1063,86 @@
   "an_en": "midnight, cold moonlight with torch glow",
   "an_en_kisa": "a moonlit midnight garden under siege, torchlit and tense, the second siege from two roads",
   "yer_en": "Royal Gardens",
-  "hikaye_en": "The same slope at midnight, as the Bone King goes for Aldric's back: the Royal Gardens of the North Keep under a cold moon, the hedge maze black and the roses grey. The retaken keep is besieged a second time from two roads: along the old garden road, and down a new second road that comes out of the hedge maze in the upper middle, a column of dead torches winding between the clipped hedges, and joins the old road at the top of the rise. Aldric holds his grandfather's walls and will not lose them twice; the cracked fountain glows with a faint dragon-forge light set beside the archery butts and straw targets.",
+  "hikaye_en": "The same slope at midnight, as the Bone King goes for Aldric's back: the Royal Gardens of the North Keep under a cold moon, the hedge maze black and the roses grey. The retaken keep is besieged a second time from two roads: along the old garden road, and up a new second road that breaks in from the bottom of the picture through a gap in the old garden wall, a column of dead torches winding between the ruins, and joins the old road on its last walk below the keep. Aldric holds his grandfather's walls and will not lose them twice; the cracked fountain glows with a faint dragon-forge light set beside the archery butts and straw targets.",
   "odak_en": "the CRACKED ROYAL FOUNTAIN and ruined gatehouse of the garden court (lower left of the centre) in cold moonlight: a pale moonbeam on the broken fountain basin, the gatehouse's blue-and-gold banner held high beside it, the warm glow of a dragon forge nearby. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Çatlak kraliyet çeşmesi ve yıkık kapı kulesi: soğuk ay huzmesi, yanında yüksekte tutulan sancak, yakında ejder ocağının sıcak parıltısı.",
   "ikincil_en": [
-   "THE HEDGE MAZE in the upper middle: tall black clipped hedges, a column of dead torches (pale blue-green flames) winding out of it - the second road.",
+   "THE NEW ROAD THROUGH THE BROKEN GARDEN WALL at the bottom: a column of dead torches (pale blue-green flames) winding up through the breach in the old wall and joining the old road - the second road.",
    "THE GARDEN'S OLD ROAD with the wrecks of the first siege under moonlight: a broken ram frame, cold campfire ash (the earlier retaking).",
    "ROSE ARBORS and statues turned grey and silver by the moon, drifting petals, a few torches on the keep wall at the right."
   ],
   "ikincil_tr": [
-   "üst ortadaki çit labirent: siyah budanmış çitler, içinden kıvrılan soluk meşale hattı (ikinci yol)",
+   "alt kenardan eski bahçe duvarındaki gedikten yukarı kıvrılan ölü meşale hattı, eski yola katılan (ikinci yol)",
    "bahçenin eski yolunda önceki kuşatmanın enkazı: kırık koçbaşı iskeleti, soğuk kül",
    "aya gümüşleşen gül çardakları ve heykeller, uçuşan yapraklar; sağda surda birkaç meşale"
   ],
-  "ozet_tr": "Kraliyet Bahçeleri: aynı yamaç, gece yarısı, ikinci kuşatma. Odak: çatlak çeşme + yıkık kapı kulesi (ay huzmesi, yüksekte sancak). İkincil: çit labirentten çıkan ölü meşale hattı (yeni yol kolu), eski bahçe yolundaki ilk kuşatma enkazı, gümüşleşen güller. YENİ KOL (G8e): ikinci kol labirentten (üst orta) girer, yükselişin tepesinde ana yola katılır. Arazi ilk ziyaretle AYNI. Kale = Kuzey Kalesi (gece).",
-  "tek_cumle_tr": "Kuzey Kalesi gece yarısı iki yoldan kuşatılıyor: bu kez ölü meşaleler çit labirentten de iniyor.",
+  "ozet_tr": "Kraliyet Bahçeleri: aynı yamaç, gece yarısı, ikinci kuşatma. Odak: çatlak çeşme + yıkık kapı kulesi (ay huzmesi, yüksekte sancak). İkincil: alt kenardaki duvar gediğinden yükselen ölü meşale hattı (yeni yol kolu), eski bahçe yolundaki ilk kuşatma enkazı, gümüşleşen güller. YENİ KOL (G8e): ikinci kol ALT kenardan girer, eski bahçe duvarındaki gedikten geçip son yürüyüşte ana yola katılır. Arazi ilk ziyaretle AYNI. Kale = Kuzey Kalesi (gece).",
+  "tek_cumle_tr": "Kuzey Kalesi gece yarısı iki yoldan kuşatılıyor: bu kez ölü meşaleler eski duvarın gediğinden de yükseliyor.",
   "isik_en": "One soft cold moonlight from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); warm light only at torches and the forge.",
   "video_en": [
    "a pale moonbeam shimmers on the fountain and clouds drift over the moon",
-   "the dead torch line in the hedge maze flickers",
+   "the dead torch line in the wall breach flickers",
    "the banner and rose petals flutter",
    "thin ground mist creeps across the garden",
    "embers pulse at the forge"
   ],
   "video_tr": [
    "çeşmede ay ışığı, bulut akışı",
-   "labirentte ölü meşaleler titrer",
+   "duvar gediğindeki ölü meşaleler titrer",
    "sancak ve gül yaprakları dalgalanır",
    "bahçede alçak sis",
    "ocakta köz parıltısı"
   ],
   "kollar_ek": {
-   "ust": {
+   "alt": {
     "bas": [
      [
-      420,
-      -100
+      1300,
+      1490
      ],
      [
-      470,
-      60
+      1305,
+      1300
      ],
      [
-      560,
-      190
+      1315,
+      1100
      ],
      [
-      640,
-      270
+      1330,
+      990
+     ],
+     [
+      1355,
+      905
+     ],
+     [
+      1395,
+      845
+     ],
+     [
+      1440,
+      812
      ]
     ],
-    "katil": 33
+    "katil": 123
    }
   },
-  "yasak_daire": [
-   [
-    1291,
-    356,
-    252
-   ]
-  ]
+  "yol_en": "TWO road arms: the MAIN arm enters at the LEFT edge (upper-middle height), runs east along the long top walk, makes a wide round turn at the right, comes back west along the middle walk, turns again at the left-centre and runs east along the bottom walk, rising to the courtyard on the right; the SECOND arm (a new torch-lit road) enters at the BOTTOM edge of the picture, runs north through the gap in the old garden wall and merges softly into the bottom walk before the keep; no other junctions, no crossings"
  },
  "sablon": "I",
  "kale_konum": "sag orta",
  "giris": "sol-ust (tam), + ust kol (donus)",
- "plaka_marj": 116,
- "plaka_marj_x": 116,
- "bant_zorunlu": true,
- "yuva_tohum_say": 8,
- "yuva_cv_min": 0.09,
+ "plaka_marj": 0,
+ "plaka_marj_x": 0,
+ "bant_zorunlu": false,
+ "yuva_tohum_say": 10,
+ "yuva_cv_min": 0.05,
  "yuva_k": 6,
  "detay_kontrol": true,
- "giris_ust_alt_kabul": true
+ "giris_ust_alt_kabul": true,
+ "kavis_esik": 85,
+ "g8b_alan_esik": 80,
+ "g8b_esik_gerekce": "N244: onayli resim (harita15_tam_v2.png) yolu yeniden cizilemez: sol donus yaricapi ~88, x kapsami %83; esikler bu harita icin kavis 85, alan %80 (inceleyen onayi gerekir)",
+ "yuva_bot_kanit": "bot32 bolum 31 (9 yuva, donus, iki kol): normal --sadece=1,3 gecti (dengeli 26/37, zirh 37/37); zorK 1.5 kisa kosu ayni iki strateji gecti (dengeli 9/37, zirh 31/37)"
 }

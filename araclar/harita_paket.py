@@ -70,7 +70,7 @@ def uzat(yol):
     out = {}
     for k, c in yol.items():
         p0 = c[0]; q = next((p for p in c if math.dist(p, p0) >= 40), c[min(1, len(c) - 1)]); dx, dy = p0[0] - q[0], p0[1] - q[1]; L = math.hypot(dx, dy)
-        if L < 1e-6: out[k] = c; continue
+        if L < 1e-6 or p0[1] >= 1488 or p0[1] <= -OY0 or p0[0] <= GORUS_X[0]: out[k] = c; continue   # zaten tuval kenarinda/disinda: dokunma (N243: yatay-sapmali dikey giris sonsuz uzamasin)
         dx, dy = dx / L, dy / L; ts = []
         if dx < -1e-9: ts.append((GORUS_X[0] - p0[0]) / dx)
         if dy < -1e-9: ts.append((-OY0 - p0[1]) / dy)
@@ -491,9 +491,10 @@ def yol_tutarli(S, V, yol, yol_cumle):
     t = yol_cumle.lower(); ih = []; c = list(yol.values())[0]; p0 = c[0]; son = c[-1]
     ad = lambda *k: [a for a in S['arazi'] if any(x in a['ad'] for x in k)]
     cy = lambda a: (sum(q[1] for q in a['nokta']) / len(a['nokta'])) if a['tip'] in ('poly', 'cizgi') else (a['nokta'][1] if a['tip'] == 'elips' else (a['nokta'][1] + a['nokta'][3]) / 2)
-    if 'üst kenardan' in t and p0[1] > -50: ih.append('metin: ust kenardan giris, kroki girisi ust kenar degil')
-    if re.search(r'\bsoldan\b|sol kenardan', t) and not (p0[0] <= 0 and -50 <= p0[1] <= 1000): ih.append('metin: soldan giris, kroki girisi sol kenar degil')
-    if 'alt kenardan' in t and p0[1] < 1000: ih.append('metin: alt kenardan giris, kroki girisi alt kenar degil')
+    bs = [q[0] for q in yol.values()]   # N244: cok kollu: giris cumlesi HERHANGI bir kolun girisiyle eslesmeli
+    if 'üst kenardan' in t and not any(q[1] <= -50 for q in bs): ih.append('metin: ust kenardan giris, kroki girisi ust kenar degil')
+    if re.search(r'\bsoldan\b|sol kenardan', t) and not any(q[0] <= 0 and -50 <= q[1] <= 1000 for q in bs): ih.append('metin: soldan giris, kroki girisi sol kenar degil')
+    if 'alt kenardan' in t and not any(q[1] >= 1000 for q in bs): ih.append('metin: alt kenardan giris, kroki girisi alt kenar degil')
     if 'kıyı' in t and not ad('kiyi', 'deniz', 'sahil', 'nehir'): ih.append('metin: kiyi, krokide kiyi/deniz katmani yok')
     if 'nehir' in t and not ad('nehir'): ih.append('metin: nehir, krokide nehir katmani yok')
     if 'köprü' in t and not (S.get('kopru') or ad('kopru')): ih.append('metin: kopru, krokide kopru yok')
