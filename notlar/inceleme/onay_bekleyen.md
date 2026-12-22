@@ -171,3 +171,47 @@ Yan yana ölçü (her hücre: yan düz şerit px / üst-alt kesik %; 4:3, 16:9, 
 | **A + ex 200** | [60,1110] | 200 | 0 / 0 | 0 / 0 | 0 / 0,6 | 76 / 5,0 | band düzeltme + hafif genişletme (3872x2048); 19,5:9'a kadar şeritsiz |
 
 ÖNERİ: A + ex 200. Neden: yürüyüş/denge verisine dokunmaz (C'nin tersine bot koşusu gerekmez), görsel isteği 424 yerine 200 (en küçük genişletme), 19,5:9'da şeritsiz. Karşı ölçü: alt kol girişi menü arkasından başlar; `harita_ekran.py` ile 19,5:9 karesinde girişin görünüp görünmediği 1:1 bakılır, gerekirse alan alt sınırı 1150'ye çekilir. Onay: inceleyen. Boyama (11c-2 Gün-1 #1) alanın bu kararına göre tuval bandı olarak hazırlandı (`paket11/11c2/s14d/`).
+
+## Tasarım kararı: oyun alanı bandı >1030 birim olan TÜM haritalar (N186, `python -E araclar/harita_alan_oneri.py --yaz-md`)
+
+Her hücre: yan düz şerit px / üst-alt kesik % (4:3, 16:9, 19,5:9, 21:9 sırasıyla; ölçü `harita_genislet.sinif_hesap`). **Karar (s14 dönüş): alan [60,1110] + ex 200**; aşağıdaki öneri aynı kuralla (A + en küçük ex ile 19,5:9 şeritsiz) her harita için hesaplandı. C = varsayımsal yeniden yerleşim bandı (bot32 gerektirir); yürüyüş/yuva/zor verisine hiçbir seçenek dokunmaz (C hariç, o önerilmedi).
+
+| harita | seçenek | alan | ex | 4:3 | 16:9 | 19,5:9 | 21:9 |
+|---|---|---|---|---|---|---|---|
+| stage12_donus | mevcut | [-92, 1040] | 0 | 0 / 4.9 | 126 / 13.1 | 253 / 26.9 | 300 / 30.1 |
+| stage12_donus | A alan daraltma | [10, 990] | 0 | 0 / 0 | 0 / 0 | 196 / 15.5 | 289 / 19.3 |
+| stage12_donus | C yerleşim <=1030 | [-41, 989] | 0 | 0 / 0 | 0 / 4.5 | 248 / 19.6 | 300 / 23.2 |
+| stage12_donus | B yalnız ex | [-92, 1040] | 232 | 0 / 0 | 0 / 0 | 0 / 4.8 | 135 / 9.0 |
+| stage12_donus | **A + ex (ÖNERİ)** | [10, 990] | 96 | 0 / 0 | 0 / 0 | 0 / 4.9 | 138 / 9.2 |
+| stage14_donus | mevcut | [-36, 1320] | 0 | 273 / 20.6 | 192 / 27.4 | 253 / 38.9 | 300 / 41.7 |
+| stage14_donus | A alan daraltma | [60, 1110] | 0 | 0 / 0 | 60 / 6.3 | 253 / 21.1 | 300 / 24.7 |
+| stage14_donus | C yerleşim <=1030 | [127, 1157] | 0 | 0 / 0 | 0 / 4.5 | 248 / 19.6 | 300 / 23.2 |
+| stage14_donus | B yalnız ex | [-36, 1320] | 496 | 0 / 5.9 | 0 / 14.0 | 0 / 11.9 | 60 / 9.6 |
+| stage14_donus | **A + ex (ÖNERİ)** | [60, 1110] | 200 | 0 / 0 | 0 / 0 | 0 / 0.6 | 76 / 5.0 |
+| stage12_tam | mevcut | [-92, 1104] | 0 | 136 / 10.0 | 170 / 17.7 | 253 / 30.8 | 300 / 33.9 |
+| stage12_tam | A alan daraltma | [90, 1050] | 0 | 0 / 0 | 0 / 0 | 174 / 13.7 | 264 / 17.6 |
+| stage12_tam | C yerleşim <=1030 | [-9, 1021] | 0 | 0 / 0 | 0 / 4.5 | 248 / 19.6 | 300 / 23.2 |
+| stage12_tam | B yalnız ex | [-92, 1104] | 288 | 0 / 0 | 0 / 2.5 | 0 / 4.8 | 136 / 9.1 |
+| stage12_tam | **A + ex (ÖNERİ)** | [90, 1050] | 80 | 0 / 0 | 0 / 0 | 0 / 4.8 | 135 / 9.0 |
+| stage14_tam | mevcut | [151, 1320] | 0 | 108 / 7.9 | 152 / 15.8 | 253 / 29.2 | 300 / 32.3 |
+| stage14_tam | A alan daraltma | [260, 1180] | 0 | 0 / 0 | 0 / 0 | 127 / 10.0 | 210 / 14.0 |
+| stage14_tam | C yerleşim <=1030 | [220, 1250] | 0 | 0 / 0 | 0 / 4.5 | 248 / 19.6 | 300 / 23.2 |
+| stage14_tam | B yalnız ex | [151, 1320] | 264 | 0 / 0 | 0 / 0.2 | 0 / 4.8 | 136 / 9.1 |
+| stage14_tam | **A + ex (ÖNERİ)** | [260, 1180] | 48 | 0 / 0 | 0 / 0 | 0 / 4.4 | 130 / 8.6 |
+
+| harita | öneri alan | öneri exHedef | bandın dışında kalan yol (birim) | uyarı |
+|---|---|---|---|---|
+| stage12_donus | [10, 990] | 96 | 240 | - |
+| stage14_donus | [60, 1110] | 200 | 276 | KARAR: koordinatör; A bandı 1050 (>1030) ama ex 200 ile 19,5:9 şeritsiz |
+| stage12_tam | [90, 1050] | 80 | 108 | - |
+| stage14_tam | [260, 1180] | 48 | 204 | - |
+
+Uygulama: öneri VERİ olarak TABLO girdisine yazılır: `alan` (kamera hemen kullanır) ve `exHedef` (planlanan genişletme; render değişmez, ex yalnız genişletilmiş görsel gelince `harita_genislet.py` ile yazılır). Eski davranış: `exHedef` yoksa hiçbir şey değişmez. Karşı ölçü: oyun içi 19,5:9 karesinde alt kol girişi 1:1 (bölüm 14, 24, 28: `notlar/inceleme/paket11/11c2/alan_kareleri/`).
+
+### Uygulama sonucu (N186, alan/exHedef verisi yazıldı)
+- Yazılan TABLO verisi: s12 dönüş alan [10,990] + exHedef 96; s14 dönüş [60,1110] + 200 (KARAR, koordinatör); s12 tam [90,1050] + 80; s14 tam [260,1180] + 48. Yürüyüş/yuva/`zor` verisi DEĞİŞMEDİ. `exHedef` render'ı değiştirmez (yan şerit, genişletilmiş görsel gelip `ex` yazılana dek sürer); gerileme `t_alan_ex` (alanY ve açılış ölçeği formülü), `tablo_alan_ex_veri` (ex>0 görsel genişliği uyumu, >1030 bantta exHedef kararı).
+- Oyun içi 19,5:9 kareleri (alt kol girişi 1:1): `paket11/11c2/alan_kareleri/{14,24,28}_844x390_sonra_hudsiz.jpg` (HUD gizli; bölüm 28'de tapınak seçimi penceresi haritayı kapattığı için). s14 dönüş (bölüm 28): alt kol haritanın alt kenarına kadar görünüyor, giriş alt menünün arkasında; yan düz şerit (253 px) ex gelene kadar duruyor (beklenen).
+- Denetim (`harita_denetim.py`): 4:3/16:9/19,5:9/21:9 yeniden koşuldu; mandal 94 değişmedi (şerit bulgusu 19,5:9'dan geldiği için ex gelene dek düşmez).
+
+## s7 "yüzen beyaz kule": KARE BEKLENİYOR
+İnceleyenin gördüğü karenin adı/oranı gelene kadar kapalı. Bilinen: 4:3/16:9 karesinde o nokta kale görselinin sağ burcu (kesin), 19,5:9'da düz şerit (kule yok); ayrıntı `harita_denetim.md` s7 tablosu ve `11c1/nokta/`. Kare gelirse `python -E araclar/harita_nokta.py 13 X Y` ile aynı noktaya bakılır.

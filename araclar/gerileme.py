@@ -944,6 +944,39 @@ def b_plaka_boyali(pg, o):
     import plaka_boyali_testi as PB
     return PB.degerlendir(pg)
 
+def _ex_uyum(ex, sw, genislik):
+    """ex (mantıksal px) > 0 ise tablo görseli (sw + 2*ex) * 2 doku pikseli genişliğinde olmalı; yoksa harita kayar/gerilir"""
+    return ex == 0 or genislik == 2 * (sw + 2 * ex)
+
+@kontrol('tablo_alan_ex_veri', 'N186: TABLO.ex>0 iken görsel genişliği (sw+2ex)*2 olmalı; alan bandı >1030 olan haritada exHedef kararı kayıtlı; exHedef render\'ı değiştirmez')
+def _():
+    import harita_genislet as HG
+    from PIL import Image
+    out = []
+    assert _ex_uyum(0, 1536, 3072) and _ex_uyum(200, 1536, 3872) and not _ex_uyum(200, 1536, 3072)
+    s = oku('kaynak/oyun.js')
+    for k, d in HG.tablolar().items():
+        w = Image.open(yol('assets', d['img'] + '.webp')).size[0]
+        if not _ex_uyum(d['ex'], d['sw'], w): out.append(f'{k}: ex={d["ex"]} ama görsel genişliği {w} (beklenen {2 * (d["sw"] + 2 * d["ex"])})')
+        a = d['alan']
+        if a and a[1] - a[0] > 1030 and not d['ex']:
+            m = re.search(r'\n  ' + k + r': \{\n.*?\n  \},', s, re.S)
+            if not (m and re.search(r'\n    exHedef: \d+,', m.group(0))): out.append(f'{k}: alan bandı {a[1] - a[0]} > 1030 ve exHedef kararı yok (harita_alan_oneri.py --yaz)')
+    return out
+
+def b_alan_ex(pg, o):
+    """alan bandı verisi kameraya aynen uygulanır: TABLO.alan = alanY ve açılış ölçeği setupCamera formülü (harita_genislet aynası) ile eşit; exHedef render'ı değiştirmez"""
+    import zoom_olcum as Z
+    out = []
+    for sid in (24, 28):
+        pg.evaluate(Z.BASLAT, sid); pg.wait_for_function(Z.BEKLE, timeout=90000); pg.wait_for_timeout(1500)
+        r = pg.evaluate("""()=>{const b=window.__game.scene.getScene('Battle'),c=b.cameras.main,TB=b.stage.tablo; return {W:c.width,H:c.height,alan:TB.alan,alanY:b.alanY,z0:b.acilisZoom,ex:TB.ex||0,exHedef:TB.exHedef??null,gw:b.genis.w,img:TB.img}}""")
+        if r['alanY'] != r['alan']: out.append(f'bölüm {sid}: alanY {r["alanY"]} != TABLO.alan {r["alan"]}')
+        zc = max(r['W'] / 2304, r['H'] / 1536); sig = (r['H'] - 260) / max(1, r['alan'][1] - r['alan'][0]); ke = 1 - sig / zc; z = zc if ke <= 0.05 else max(zc * 0.8, sig)
+        if abs(z - r['z0']) > 0.002: out.append(f'bölüm {sid}: açılış ölçeği {r["z0"]:.4f} != formül {z:.4f}')
+        if r['exHedef'] is not None and r['gw'] != 2304 + 2 * r['ex'] * 1.5: out.append(f'bölüm {sid}: exHedef var ama harita genişliği {r["gw"]} (ex={r["ex"]}) değişmiş')
+    return out
+
 TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_acilis', 'Açılışta hata paneli / eksik doku', b_acilis),
     ('t_yazi_boyu', 'N105: pencerelerde 39 punto altı yazı', b_yazi_boyu),
@@ -965,6 +998,7 @@ TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
 
     ('t_kapi_yol', 'N179: kapı-yol mesafesi >12 birim, kale yolun ucundan önce durmuş ya da yama geri gelmiş (34 harita x 2 kale görünümü)', b_kapi_yol),
     ('t_plaka_boyali', 'N186: TABLO.plakaBoyali true iken kule_zemin plaka sprite çizilmez, yuva etkileşimi kalır; kapalıyken davranış aynı', b_plaka_boyali),
+    ('t_alan_ex', 'N186: TABLO.alan kameraya aynen uygulanır (alanY, açılış ölçeği formülü); exHedef render\'ı değiştirmez', b_alan_ex),
     ('t_anlasilirlik_savas', 'N153-a/c: yuva belirginliği, dalga düğmesi/sayaç durumu (ilk kez oynayan)', lambda pg, o: __import__('ilk_kez_oynayan').savas(pg)),
 ]
 

@@ -1,6 +1,7 @@
 # N184 / Paket 11c-1: oyun içi ekran görüntüsü (yeni harita görseli bağlandıktan sonra ya da önce/sonra kıyası için). TEK başsız tarayıcı, BelowNormal.
 # Kullanım: python -E araclar/harita_ekran.py [bolum,bolum] [--sinif 844x390,4x3_1024x768,16x9_960x540,21x9_1000x430] [--etiket once|sonra] [--cikti klasor]
 # Varsayılan: bölüm 24 (s12 dönüş), sınıflar 844x390 (19,5:9) ve 4x3_1024x768. Her kare: açılış kamerası + ayrıca tam yakın (en uzak) görüntü yok; HUD dahil, oyuncunun gördüğü gibi.
+# --hudsiz: HUD kamerası gizli (bindirme pencereleri, ör. tapınak seçimi, harita karesini kapatıyorsa).
 # Çıktı: <klasor>/<bolum>_<sinif>_<etiket>.jpg (<=500 KB). Gerçek görsel gelince: önce 'once' (bu hâl), bağlayıp 'sonra' koşulur.
 import functools, json, os, sys, threading
 from playwright.sync_api import sync_playwright
@@ -35,6 +36,8 @@ def main():
             pg.wait_for_function("window.__game.textures.exists('kule_zemin')&&!window.__game.scene.isActive('Arka')", timeout=150000)
             for sid in bolumler:
                 pg.evaluate(Z.BASLAT, sid); pg.wait_for_function(Z.BEKLE, timeout=60000); pg.wait_for_timeout(2500)
+                pg.evaluate("()=>{const g=window.__game; g.scene.getScenes(true).forEach(x=>{if(!['Battle','Hud','Arka'].includes(x.scene.key)) g.scene.setVisible(false,x.scene.key)})}"); pg.wait_for_timeout(500)  # tapınak seçimi gibi bindirme pencerelerini gizle (harita karesi)
+                if '--hudsiz' in sys.argv: pg.evaluate("()=>{const h=window.__game.scene.getScene('Hud'); h&&h.cameras.main.setVisible(false)}"); pg.wait_for_timeout(400)
                 png = os.path.join(cik, '_e.png'); pg.locator('canvas').first.screenshot(path=png)
                 im = Image.open(png).convert('RGB'); yol = os.path.join(cik, f'{sid}_{sn}_{etiket}.jpg')
                 for sc in (1.0, 0.85, 0.7, 0.55):
