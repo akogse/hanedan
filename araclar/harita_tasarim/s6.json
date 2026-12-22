@@ -1,0 +1,804 @@
+{
+ "_aciklama": "s6 (Sisli Bataklik, ilk ziyaret bolum 10; J bataklik adalari). Donus bu kolda tasarlanmadi.",
+ "zemin": [
+  60,
+  78,
+  62
+ ],
+ "ankraj": [
+  1880,
+  700
+ ],
+ "kale_g": 440,
+ "yuva_n": 12,
+ "yuva_min": 10,
+ "yuva_deneme": 600,
+ "kollar": {
+  "ana": [
+   [
+    -100,
+    250
+   ],
+   [
+    -70,
+    249
+   ],
+   [
+    -40,
+    248
+   ],
+   [
+    -10,
+    247
+   ],
+   [
+    20,
+    246
+   ],
+   [
+    50,
+    245
+   ],
+   [
+    80,
+    244
+   ],
+   [
+    110,
+    243
+   ],
+   [
+    140,
+    242
+   ],
+   [
+    170,
+    242
+   ],
+   [
+    200,
+    242
+   ],
+   [
+    230,
+    242
+   ],
+   [
+    260,
+    242
+   ],
+   [
+    290,
+    242
+   ],
+   [
+    320,
+    242
+   ],
+   [
+    350,
+    243
+   ],
+   [
+    380,
+    244
+   ],
+   [
+    410,
+    245
+   ],
+   [
+    440,
+    246
+   ],
+   [
+    470,
+    247
+   ],
+   [
+    500,
+    248
+   ],
+   [
+    530,
+    250
+   ],
+   [
+    560,
+    251
+   ],
+   [
+    590,
+    252
+   ],
+   [
+    620,
+    253
+   ],
+   [
+    650,
+    253
+   ],
+   [
+    680,
+    254
+   ],
+   [
+    710,
+    254
+   ],
+   [
+    740,
+    254
+   ],
+   [
+    770,
+    253
+   ],
+   [
+    800,
+    252
+   ],
+   [
+    830,
+    251
+   ],
+   [
+    860,
+    250
+   ],
+   [
+    890,
+    249
+   ],
+   [
+    920,
+    248
+   ],
+   [
+    950,
+    247
+   ],
+   [
+    980,
+    246
+   ],
+   [
+    1010,
+    245
+   ],
+   [
+    1040,
+    245
+   ],
+   [
+    1070,
+    245
+   ],
+   [
+    1100,
+    245
+   ],
+   [
+    1130,
+    246
+   ],
+   [
+    1160,
+    247
+   ],
+   [
+    1189,
+    248
+   ],
+   [
+    1219,
+    249
+   ],
+   [
+    1249,
+    250
+   ],
+   [
+    1275,
+    252
+   ],
+   [
+    1299,
+    258
+   ],
+   [
+    1321,
+    268
+   ],
+   [
+    1342,
+    282
+   ],
+   [
+    1360,
+    298
+   ],
+   [
+    1376,
+    318
+   ],
+   [
+    1387,
+    340
+   ],
+   [
+    1395,
+    363
+   ],
+   [
+    1399,
+    388
+   ],
+   [
+    1399,
+    412
+   ],
+   [
+    1395,
+    437
+   ],
+   [
+    1387,
+    460
+   ],
+   [
+    1376,
+    482
+   ],
+   [
+    1360,
+    502
+   ],
+   [
+    1342,
+    518
+   ],
+   [
+    1321,
+    532
+   ],
+   [
+    1299,
+    542
+   ],
+   [
+    1275,
+    548
+   ],
+   [
+    1250,
+    550
+   ],
+   [
+    1220,
+    552
+   ],
+   [
+    1190,
+    554
+   ],
+   [
+    1160,
+    555
+   ],
+   [
+    1130,
+    556
+   ],
+   [
+    1100,
+    556
+   ],
+   [
+    1070,
+    554
+   ],
+   [
+    1040,
+    551
+   ],
+   [
+    1010,
+    548
+   ],
+   [
+    980,
+    548
+   ],
+   [
+    951,
+    550
+   ],
+   [
+    925,
+    552
+   ],
+   [
+    901,
+    558
+   ],
+   [
+    879,
+    568
+   ],
+   [
+    858,
+    582
+   ],
+   [
+    840,
+    598
+   ],
+   [
+    824,
+    618
+   ],
+   [
+    813,
+    640
+   ],
+   [
+    805,
+    663
+   ],
+   [
+    801,
+    688
+   ],
+   [
+    801,
+    712
+   ],
+   [
+    805,
+    737
+   ],
+   [
+    813,
+    760
+   ],
+   [
+    824,
+    782
+   ],
+   [
+    840,
+    802
+   ],
+   [
+    858,
+    818
+   ],
+   [
+    879,
+    832
+   ],
+   [
+    901,
+    842
+   ],
+   [
+    925,
+    848
+   ],
+   [
+    950,
+    850
+   ],
+   [
+    980,
+    852
+   ],
+   [
+    1010,
+    855
+   ],
+   [
+    1040,
+    856
+   ],
+   [
+    1070,
+    857
+   ],
+   [
+    1100,
+    858
+   ],
+   [
+    1130,
+    858
+   ],
+   [
+    1160,
+    857
+   ],
+   [
+    1190,
+    856
+   ],
+   [
+    1220,
+    855
+   ],
+   [
+    1250,
+    854
+   ],
+   [
+    1280,
+    854
+   ],
+   [
+    1310,
+    854
+   ],
+   [
+    1340,
+    854
+   ],
+   [
+    1370,
+    855
+   ],
+   [
+    1400,
+    857
+   ],
+   [
+    1430,
+    859
+   ],
+   [
+    1450,
+    860
+   ],
+   [
+    1480,
+    858
+   ],
+   [
+    1510,
+    856
+   ],
+   [
+    1540,
+    853
+   ],
+   [
+    1570,
+    850
+   ],
+   [
+    1599,
+    845
+   ],
+   [
+    1629,
+    839
+   ],
+   [
+    1657,
+    831
+   ],
+   [
+    1686,
+    821
+   ],
+   [
+    1713,
+    808
+   ],
+   [
+    1739,
+    793
+   ],
+   [
+    1764,
+    777
+   ],
+   [
+    1789,
+    761
+   ],
+   [
+    1814,
+    744
+   ],
+   [
+    1839,
+    727
+   ],
+   [
+    1864,
+    711
+   ],
+   [
+    1880,
+    700
+   ]
+  ]
+ },
+ "arazi": [
+  {
+   "ad": "orman_ust",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     -240
+    ],
+    [
+     2304,
+     -240
+    ],
+    [
+     2304,
+     30
+    ],
+    [
+     1700,
+     70
+    ],
+    [
+     1450,
+     80
+    ],
+    [
+     1200,
+     50
+    ],
+    [
+     900,
+     70
+    ],
+    [
+     500,
+     60
+    ],
+    [
+     200,
+     80
+    ],
+    [
+     0,
+     60
+    ]
+   ],
+   "renk": [
+    34,
+    62,
+    50
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "orman_alt",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     985
+    ],
+    [
+     500,
+     975
+    ],
+    [
+     1000,
+     995
+    ],
+    [
+     1500,
+     985
+    ],
+    [
+     1900,
+     995
+    ],
+    [
+     2304,
+     985
+    ],
+    [
+     2304,
+     1296
+    ],
+    [
+     0,
+     1296
+    ]
+   ],
+   "renk": [
+    34,
+    62,
+    50
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kale_tepesi_dis_sur",
+   "tip": "poly",
+   "nokta": [
+    [
+     1960,
+     100
+    ],
+    [
+     2304,
+     100
+    ],
+    [
+     2304,
+     985
+    ],
+    [
+     2000,
+     985
+    ],
+    [
+     2030,
+     700
+    ],
+    [
+     1960,
+     420
+    ]
+   ],
+   "renk": [
+    110,
+    100,
+    105
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "havuz_0",
+   "tip": "elips",
+   "nokta": [
+    420,
+    880,
+    160,
+    60
+   ],
+   "renk": [
+    56,
+    88,
+    92
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "havuz_1",
+   "tip": "elips",
+   "nokta": [
+    1150,
+    905,
+    180,
+    55
+   ],
+   "renk": [
+    56,
+    88,
+    92
+   ],
+   "engel": "plaka"
+  }
+ ],
+ "arazi_en": "a reed marsh of black water and reed islands in thick fog: dark dead trees and reeds fill the top edge and the bottom edge; scattered black pools and reed islands; right of the middle the largest reed island carries the shaman's healing camp on stilts (calm ground around it, plates avoid it); a half-built alchemist's tower stands near the road; the road is a plank causeway and a muddy raised track that winds between the islands; the open mud-grass and reed islets between the bends are calm ground where the tower plates go; right third: the keep's rise and courtyard, the outpost keep standing on a firm hill at the edge of the marsh, at the foot of which the road arrives from the lower left.",
+ "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (upper height), runs east along a plank causeway, winds between the reed islands in long soft curves and arrives at the courtyard on the upper right; no junctions, no forks, no crossings",
+ "tam": {
+  "an_tr": "sisli sabah, sis kalın (ilk ziyaret)",
+  "an_en": "thick pale fog at dawn, the water green-grey, a few lantern lights",
+  "an_en_kisa": "a thick fog over a reed marsh at dawn, eerie and quiet, with healing fires glowing in the mist",
+  "yer_en": "Misty Marsh",
+  "odak": [
+   1540,
+   380,
+   1800,
+   510
+  ],
+  "hikaye_en": "The Misty Marsh at dawn, the fog so thick that lanterns are needed at noon: reed islands joined by a wooden causeway over black water. On the largest island a shaman's healing camp stands on stilts, with warm fires, hanging herb bundles and a kettle of green steam, while the alchemist's half-built tower rises by the road. Beside the causeway a sealed letter is nailed to a post, its wax seal pressed with a claw mark; the blue-and-gold banner of the outpost hangs on the keep at the right.",
+  "odak_en": "the SHAMAN'S HEALING CAMP on stilts on the biggest reed island in the right of the middle: a raised wooden platform with three warm glowing fires, bundles of herbs hanging from poles, a large kettle venting green steam, lanterns in the fog around it, one shaft of pale light through the mist. It must be the brightest, largest readable thing in the picture; no people.",
+  "ikincil_en": [
+   "THE ALCHEMIST'S HALF-BUILT TOWER of timber and brick by the road with glass flasks and copper pipes (no people).",
+   "THE SEALED LETTER nailed to a wooden post beside the causeway, a wax seal with a claw mark, a lantern hanging above it.",
+   "SUNKEN BOARDWALKS, reed boats pulled onto mud banks and stakes with hanging lanterns across the marsh, fog drifting between the islands."
+  ],
+  "odak_tr": "Büyük sazlık adasında kazıklar üzerinde şifa kampı (orta sağ): üç sıcak ateş, asılı otlar, yeşil buharlı kazan, sisin içinde fenerler.",
+  "ikincil_tr": [
+   "yol kenarında yarım kalmış kereste-tuğla simyacı kulesi, cam şişeler ve bakır borular",
+   "kazığa çakılı mühürlü mektup, balmumu mührü pençe izli",
+   "batık iskeleler, çamura çekilmiş sazlık kayıkları, fenerli kazıklar, adalar arasında sis"
+  ],
+  "ozet_tr": "Sisli Bataklık: şafakta yoğun sis. Odak: sazlık adasında kazıklar üzerinde şifa kampı (ateşler, otlar, yeşil buhar). İkincil: simyacı kulesi, kazığa çakılı mühürlü mektup, batık iskeleler. Yol soldan girer, sazlık adaları arasında ahşap geçitle kıvrılarak ilerler ve sağ ortadaki karakol kalesine alttan yükselerek varır. Kale = bataklık karakolu (G10).",
+  "tek_cumle_tr": "Sis o kadar kalın ki fener gerekiyor: sazlık adasında şifa ateşleri yanıyor, kazığa mühürlü bir mektup çakılmış.",
+  "isik_en": "Soft diffuse pale light from the UPPER LEFT through thick fog, very short faint shadows falling to the lower right (the same as the castle and tower sprites), warm glow only at fires and lanterns.",
+  "video_en": [
+   "fog drifts slowly between the reed islands",
+   "the healing fires flicker and green steam rises from the kettle",
+   "lanterns sway on their stakes",
+   "reeds bend in the wind",
+   "ripples spread on the dark water"
+  ],
+  "video_tr": [
+   "sis adalar arasında yavaşça sürüklenir",
+   "şifa ateşleri titrer, kazandan yeşil buhar çıkar",
+   "fenerler kazıklarda sallanır",
+   "sazlıklar rüzgârda eğilir",
+   "karanlık suda halkalar yayılır"
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": null
+ },
+ "donus": {
+  "an_tr": "dönüş (yer tutucu: dönüş henüz tasarlanmadı)",
+  "an_en": "thick pale fog at dawn, the water green-grey, a few lantern lights",
+  "an_en_kisa": "a thick fog over a reed marsh at dawn, eerie and quiet, with healing fires glowing in the mist",
+  "yer_en": "Misty Marsh",
+  "odak": [
+   1540,
+   380,
+   1800,
+   510
+  ],
+  "hikaye_en": "The Misty Marsh at dawn, the fog so thick that lanterns are needed at noon: reed islands joined by a wooden causeway over black water. On the largest island a shaman's healing camp stands on stilts, with warm fires, hanging herb bundles and a kettle of green steam, while the alchemist's half-built tower rises by the road. Beside the causeway a sealed letter is nailed to a post, its wax seal pressed with a claw mark; the blue-and-gold banner of the outpost hangs on the keep at the right.",
+  "odak_en": "the SHAMAN'S HEALING CAMP on stilts on the biggest reed island in the upper middle: a raised wooden platform with three warm glowing fires, bundles of herbs hanging from poles, a large kettle venting green steam, lanterns in the fog around it, one shaft of pale light through the mist. It must be the brightest, largest readable thing in the picture; no people.",
+  "ikincil_en": [
+   "THE ALCHEMIST'S HALF-BUILT TOWER of timber and brick by the road with glass flasks and copper pipes (no people).",
+   "THE SEALED LETTER nailed to a wooden post beside the causeway, a wax seal with a claw mark, a lantern hanging above it.",
+   "SUNKEN BOARDWALKS, reed boats pulled onto mud banks and stakes with hanging lanterns across the marsh, fog drifting between the islands."
+  ],
+  "odak_tr": "Büyük sazlık adasında kazıklar üzerinde şifa kampı (üst orta): üç sıcak ateş, asılı otlar, yeşil buharlı kazan, sisin içinde fenerler.",
+  "ikincil_tr": [
+   "yol kenarında yarım kalmış kereste-tuğla simyacı kulesi, cam şişeler ve bakır borular",
+   "kazığa çakılı mühürlü mektup, balmumu mührü pençe izli",
+   "batık iskeleler, çamura çekilmiş sazlık kayıkları, fenerli kazıklar, adalar arasında sis"
+  ],
+  "ozet_tr": "Sisli Bataklık: şafakta yoğun sis. Odak: sazlık adasında kazıklar üzerinde şifa kampı (ateşler, otlar, yeşil buhar). İkincil: simyacı kulesi, kazığa çakılı mühürlü mektup, batık iskeleler. Yol soldan girer, sazlık adaları arasında ahşap geçitle kıvrılarak ilerler ve sağ ortadaki karakol kalesine alttan yükselerek varır. Kale = bataklık karakolu (G10).",
+  "tek_cumle_tr": "Sis o kadar kalın ki fener gerekiyor: sazlık adasında şifa ateşleri yanıyor, kazığa mühürlü bir mektup çakılmış.",
+  "isik_en": "Soft diffuse pale light from the UPPER LEFT through thick fog, very short faint shadows falling to the lower right (the same as the castle and tower sprites), warm glow only at fires and lanterns.",
+  "video_en": [
+   "fog drifts slowly between the reed islands",
+   "the healing fires flicker and green steam rises from the kettle",
+   "lanterns sway on their stakes",
+   "reeds bend in the wind",
+   "ripples spread on the dark water"
+  ],
+  "video_tr": [
+   "sis adalar arasında yavaşça sürüklenir",
+   "şifa ateşleri titrer, kazandan yeşil buhar çıkar",
+   "fenerler kazıklarda sallanır",
+   "sazlıklar rüzgârda eğilir",
+   "karanlık suda halkalar yayılır"
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": null
+ },
+ "sablon": "J",
+ "kale_konum": "sag orta",
+ "giris": "sol-ust",
+ "plaka_marj": 116,
+ "plaka_marj_x": 116,
+ "bant_zorunlu": true,
+ "detay_kontrol": true,
+ "alan_kale_say": true,
+ "yuva_cv_min": 0.085,
+ "yuva_tohum_say": 6,
+ "giris_ust_alt_kabul": true,
+ "yuva_bot_kanit": "bot32 bolum 10 (10 yuva): normal --sadece=1,3 gecti (dengeli 29/29, zirh 26/29); zorK 1.5 kisa kosu: dengeli gecti (29/29), zirh dustu (0/29, 6/8 dalga) -> bolum yine gecildi (1/1)"
+}

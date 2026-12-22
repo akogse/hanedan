@@ -514,7 +514,8 @@
     252
    ]
   ],
-  "yol_en": "TWO road arms: the main S road enters at the LEFT edge (middle height) as before; a second arm enters at the UPPER-LEFT corner, runs down along the left edge, then east along the high ground and joins the main road just before the ridge in the upper middle in a soft Y; both continue as one road down to the castle; no crossings"
+  "yol_en": "TWO road arms: the main S road enters at the LEFT edge (middle height) as before; a second arm enters at the UPPER-LEFT corner, runs down along the left edge, then east along the high ground and joins the main road just before the ridge in the upper middle in a soft Y; both continue as one road down to the castle; no crossings",
+  "kirmizi_sancak_izin": true
  },
  "sablon": "K",
  "kale_konum": "sag ust",

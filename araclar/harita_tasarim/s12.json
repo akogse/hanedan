@@ -1,0 +1,618 @@
+{
+ "_aciklama": "s12 (Kuzey Kalesi’nin Düşüşü, ilk ziyaret bölüm 22; D: serpantin, kale merkez tepe). Dönüş bu kolda tasarlanmadı. Hikâye: araclar/hikaye32.py (22).",
+ "zemin": [
+  84,
+  76,
+  72
+ ],
+ "ankraj": [
+  300,
+  642
+ ],
+ "kale_g": 440,
+ "yuva_n": 12,
+ "yuva_min": 9,
+ "yuva_deneme": 600,
+ "kollar": {
+  "ana": [
+   [
+    -100,
+    130
+   ],
+   [
+    50,
+    130
+   ],
+   [
+    200,
+    130
+   ],
+   [
+    350,
+    130
+   ],
+   [
+    500,
+    130
+   ],
+   [
+    650,
+    130
+   ],
+   [
+    696,
+    137
+   ],
+   [
+    738,
+    159
+   ],
+   [
+    771,
+    192
+   ],
+   [
+    793,
+    234
+   ],
+   [
+    800,
+    280
+   ],
+   [
+    800,
+    465
+   ],
+   [
+    800,
+    650
+   ],
+   [
+    807,
+    696
+   ],
+   [
+    829,
+    738
+   ],
+   [
+    862,
+    771
+   ],
+   [
+    904,
+    793
+   ],
+   [
+    950,
+    800
+   ],
+   [
+    980,
+    800
+   ],
+   [
+    1026,
+    793
+   ],
+   [
+    1068,
+    771
+   ],
+   [
+    1101,
+    738
+   ],
+   [
+    1123,
+    696
+   ],
+   [
+    1130,
+    650
+   ],
+   [
+    1130,
+    465
+   ],
+   [
+    1130,
+    280
+   ],
+   [
+    1137,
+    234
+   ],
+   [
+    1159,
+    192
+   ],
+   [
+    1192,
+    159
+   ],
+   [
+    1234,
+    137
+   ],
+   [
+    1280,
+    130
+   ],
+   [
+    1310,
+    130
+   ],
+   [
+    1356,
+    137
+   ],
+   [
+    1398,
+    159
+   ],
+   [
+    1431,
+    192
+   ],
+   [
+    1453,
+    234
+   ],
+   [
+    1460,
+    280
+   ],
+   [
+    1460,
+    465
+   ],
+   [
+    1460,
+    650
+   ],
+   [
+    1467,
+    696
+   ],
+   [
+    1489,
+    738
+   ],
+   [
+    1522,
+    771
+   ],
+   [
+    1564,
+    793
+   ],
+   [
+    1610,
+    800
+   ],
+   [
+    1640,
+    800
+   ],
+   [
+    1686,
+    793
+   ],
+   [
+    1728,
+    771
+   ],
+   [
+    1761,
+    738
+   ],
+   [
+    1783,
+    696
+   ],
+   [
+    1790,
+    650
+   ],
+   [
+    1790,
+    465
+   ],
+   [
+    1790,
+    280
+   ],
+   [
+    1797,
+    234
+   ],
+   [
+    1819,
+    192
+   ],
+   [
+    1852,
+    159
+   ],
+   [
+    1894,
+    137
+   ],
+   [
+    1940,
+    130
+   ],
+   [
+    1970,
+    130
+   ],
+   [
+    2016,
+    137
+   ],
+   [
+    2058,
+    159
+   ],
+   [
+    2091,
+    192
+   ],
+   [
+    2113,
+    234
+   ],
+   [
+    2120,
+    280
+   ],
+   [
+    2120,
+    447
+   ],
+   [
+    2120,
+    613
+   ],
+   [
+    2120,
+    780
+   ],
+   [
+    2113,
+    826
+   ],
+   [
+    2091,
+    868
+   ],
+   [
+    2058,
+    901
+   ],
+   [
+    2016,
+    923
+   ],
+   [
+    1970,
+    930
+   ],
+   [
+    1824,
+    930
+   ],
+   [
+    1679,
+    930
+   ],
+   [
+    1533,
+    930
+   ],
+   [
+    1387,
+    930
+   ],
+   [
+    1241,
+    930
+   ],
+   [
+    1096,
+    930
+   ],
+   [
+    950,
+    930
+   ],
+   [
+    804,
+    930
+   ],
+   [
+    488,
+    930
+   ],
+   [
+    358,
+    930
+   ],
+   [
+    301,
+    919
+   ],
+   [
+    253,
+    886
+   ],
+   [
+    220,
+    838
+   ],
+   [
+    209,
+    781
+   ],
+   [
+    220,
+    723
+   ],
+   [
+    252,
+    675
+   ],
+   [
+    300,
+    642
+   ]
+  ]
+ },
+ "arazi": [
+  {
+   "ad": "orman_ust",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     -240
+    ],
+    [
+     2304,
+     -240
+    ],
+    [
+     2304,
+     30
+    ],
+    [
+     0,
+     30
+    ]
+   ],
+   "renk": [
+    60,
+    56,
+    60
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "orman_alt",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     990
+    ],
+    [
+     2304,
+     990
+    ],
+    [
+     2304,
+     1296
+    ],
+    [
+     0,
+     1296
+    ]
+   ],
+   "renk": [
+    60,
+    56,
+    60
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kale_tepesi",
+   "tip": "poly",
+   "nokta": [
+    [
+     210,
+     219.39999999999998
+    ],
+    [
+     729.4,
+     219.39999999999998
+    ],
+    [
+     749.4,
+     719.4
+    ],
+    [
+     210,
+     719.4
+    ]
+   ],
+   "renk": [
+    112,
+    100,
+    96
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kirik_sur_gedigi",
+   "tip": "elips",
+   "nokta": [
+    560,
+    880,
+    150,
+    50
+   ],
+   "renk": [
+    80,
+    70,
+    66
+   ],
+   "engel": "yok"
+  },
+  {
+   "ad": "yanik_kule_kalintisi",
+   "tip": "elips",
+   "nokta": [
+    2150,
+    420,
+    110,
+    80
+   ],
+   "renk": [
+    56,
+    50,
+    50
+   ],
+   "engel": "yok"
+  },
+  {
+   "ad": "siper_hendek",
+   "tip": "rect",
+   "nokta": [
+    2050,
+    720,
+    2250,
+    900
+   ],
+   "renk": [
+    84,
+    70,
+    56
+   ],
+   "engel": "yok"
+  }
+ ],
+ "arazi_en": "a smoky mountain pass below the besieged North Keep: dark scree, dead pines and black rock fill the top edge and the bottom edge; the open ground is trodden grey earth with scattered boulders; a tall burning siege tower stands alone on the open ground between two legs of the road (calm ground around it, plates avoid it); a siege camp's dark ridge rises at the far right; the road is a rutted cart track that enters at the upper left, runs east along the top, then climbs and falls in four sharp hairpin switchbacks between steep rows of scree (long vertical legs), comes down on the far right and runs west along the bottom to the castle at the lower left: the North Keep on a low rise, at the foot of which the road arrives from the lower left.",
+ "yol_en": "ONE road arm enters from outside the picture at the LEFT edge near the top, runs east along the top of the pass, climbs and falls in four sharp hairpin switchbacks (long vertical legs), comes down on the far right, runs west along the bottom and hooks up to arrive at the foot of the castle's bridge at the lower left from the lower left; no junctions, no forks, no crossings",
+ "tam": {
+  "odak": [
+   920,
+   210,
+   1010,
+   590
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": "hasar_hafif",
+  "an_tr": "soluk duman, kuşatmanın son saati (ilk ziyaret)",
+  "an_en": "smoky early evening, low orange glow through drifting smoke, cold blue shadows in the pass",
+  "an_en_kisa": "a smoky evening in a mountain pass as a besieged keep falls, orange firelight, black smoke columns and abandoned carts on the road",
+  "yer_en": "Fall of the North Keep",
+  "hikaye_en": "The last hour of the North Keep: a tall siege tower of the besiegers stands burning on the open ground in front of the keep, flames pouring from its top, a battering ram with a charred head lies at its foot, the keep's own outer gate behind it is scorched and broken, black smoke columns rise into the evening sky, and along the winding road abandoned carts, dropped bundles and a dropped blue-and-gold banner lie where the villagers fled; black-and-violet banners of the besiegers are planted along the ridge above. No figures anywhere.",
+  "odak_en": "THE BURNING SIEGE TOWER: a tall narrow wooden siege tower on four wheels standing alone on the open ground, orange flames pouring from its upper floors and black smoke rolling up from it, a charred battering ram at its foot and a dropped blue-and-gold banner on the ground beside it, no figure of any kind. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Yanan kuşatma kulesi: açık zeminde tek başına duran, tekerlekli uzun dar tahta kule, üst katlarından fışkıran turuncu alev ve yükselen kara duman, dibinde kömürleşmiş koç başı ve yanında yere düşmüş mavi-altın sancak; üstünde hiçbir figür yok.",
+  "ikincil_en": [
+   "ABANDONED CARTS ALONG THE ROAD: overturned carts, dropped bundles, a spilled grain sack and a lost child's toy lying on the road's shoulder, trails of dust and ash showing the flight (objects only, no figures).",
+   "THE BESIEGERS' RIDGE: black-and-violet banners on tall poles and a line of dark siege engines (a catapult and a ram) on the ridge above the pass, drifting smoke, no people.",
+   "BLACK SMOKE COLUMNS from the burning outbuildings of the keep rising into the evening sky, ember sparks drifting over the pass."
+  ],
+  "ikincil_tr": [
+   "Yol boyunca terk edilmiş arabalar: devrik arabalar, düşmüş bohçalar, dökülmüş tahıl çuvalı ve yol kenarında kayıp bir çocuk oyuncağı, kaçışı gösteren toz ve kül izleri (yalnız nesne, figür yok)",
+   "Geçidin üstündeki sırtta uzun direklerde siyah-mor kuşatma sancakları ve koyu kuşatma makineleri (mancınık ve koç), sürüklenen duman",
+   "Kalenin yanan müştemilatından akşam göğüne yükselen kara duman sütunları, geçide savrulan kıvılcımlar"
+  ],
+  "ozet_tr": "Kuzey Kalesi’nin Düşüşü: dumanlı akşam, kuşatmanın son saati. Odak: açık zeminde yanan uzun kuşatma kulesi (kömürleşmiş koç başı, düşmüş mavi-altın sancak). İkincil: yol boyunca terk edilmiş arabalar, sırttaki siyah-mor sancaklar, kara duman sütunları. Yol sol kenardan (üst yükseklikte) girer, üst boyunca doğuya yürür, dikey sıralar halinde dört keskin dönüşle (serpantin) aşağı yukarı kıvrılır, en sağdan inip alt boyunca batıya yürür ve sol alttaki kaleye alttan varır. Kale = Kuzey Kalesi (G10).",
+  "tek_cumle_tr": "Kuşatma kulesi alev alev yanıyor; yolda terk edilmiş arabalar ve düşmüş mavi-altın sancak kuşatmanın son saatini anlatıyor.",
+  "isik_en": "Low orange firelight and dim evening light from the UPPER LEFT through smoke, short soft shadows falling to the lower right (the same as the castle and tower sprites); an orange glow only at the burning siege tower.",
+  "video_en": [
+   "black smoke rolls up from the burning siege tower and the outbuildings",
+   "embers and sparks drift across the pass",
+   "the black-and-violet banners and the dropped banner flutter",
+   "the glow in the gate timbers flickers",
+   "a few crows circle in the smoky sky"
+  ],
+  "video_tr": [
+   "yanan kapıdan ve müştemilattan kara duman yükselir",
+   "geçide kıvılcım ve köz savrulur",
+   "siyah-mor sancaklar ve düşmüş sancak dalgalanır",
+   "kapı kerestesindeki parıltı titrer",
+   "dumanlı gökte birkaç karga döner"
+  ],
+  "hikaye_nesne": []
+ },
+ "donus": {
+  "odak": [
+   920,
+   210,
+   1010,
+   590
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": "hasar_hafif",
+  "an_tr": "dönüş (yer tutucu: dönüş bu kolda tasarlanmadı)",
+  "an_en": "smoky early evening, low orange glow through drifting smoke, cold blue shadows in the pass",
+  "an_en_kisa": "a smoky evening in a mountain pass as a besieged keep falls, orange firelight, black smoke columns and abandoned carts on the road",
+  "yer_en": "Fall of the North Keep",
+  "hikaye_en": "The last hour of the North Keep: a tall siege tower of the besiegers stands burning on the open ground in front of the keep, flames pouring from its top, a battering ram with a charred head lies at its foot, the keep's own outer gate behind it is scorched and broken, black smoke columns rise into the evening sky, and along the winding road abandoned carts, dropped bundles and a dropped blue-and-gold banner lie where the villagers fled; black-and-violet banners of the besiegers are planted along the ridge above. No figures anywhere.",
+  "odak_en": "THE BURNING SIEGE TOWER: a tall narrow wooden siege tower on four wheels standing alone on the open ground, orange flames pouring from its upper floors and black smoke rolling up from it, a charred battering ram at its foot and a dropped blue-and-gold banner on the ground beside it, no figure of any kind. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Yanan kuşatma kulesi: açık zeminde tek başına duran, tekerlekli uzun dar tahta kule, üst katlarından fışkıran turuncu alev ve yükselen kara duman, dibinde kömürleşmiş koç başı ve yanında yere düşmüş mavi-altın sancak; üstünde hiçbir figür yok.",
+  "ikincil_en": [
+   "ABANDONED CARTS ALONG THE ROAD: overturned carts, dropped bundles, a spilled grain sack and a lost child's toy lying on the road's shoulder, trails of dust and ash showing the flight (objects only, no figures).",
+   "THE BESIEGERS' RIDGE: black-and-violet banners on tall poles and a line of dark siege engines (a catapult and a ram) on the ridge above the pass, drifting smoke, no people.",
+   "BLACK SMOKE COLUMNS from the burning outbuildings of the keep rising into the evening sky, ember sparks drifting over the pass."
+  ],
+  "ikincil_tr": [
+   "Yol boyunca terk edilmiş arabalar: devrik arabalar, düşmüş bohçalar, dökülmüş tahıl çuvalı ve yol kenarında kayıp bir çocuk oyuncağı, kaçışı gösteren toz ve kül izleri (yalnız nesne, figür yok)",
+   "Geçidin üstündeki sırtta uzun direklerde siyah-mor kuşatma sancakları ve koyu kuşatma makineleri (mancınık ve koç), sürüklenen duman",
+   "Kalenin yanan müştemilatından akşam göğüne yükselen kara duman sütunları, geçide savrulan kıvılcımlar"
+  ],
+  "ozet_tr": "Kuzey Kalesi’nin Düşüşü: dumanlı akşam, kuşatmanın son saati. Odak: açık zeminde yanan uzun kuşatma kulesi (kömürleşmiş koç başı, düşmüş mavi-altın sancak). İkincil: yol boyunca terk edilmiş arabalar, sırttaki siyah-mor sancaklar, kara duman sütunları. Yol sol kenardan (üst yükseklikte) girer, üst boyunca doğuya yürür, dikey sıralar halinde dört keskin dönüşle (serpantin) aşağı yukarı kıvrılır, en sağdan inip alt boyunca batıya yürür ve sol alttaki kaleye alttan varır. Kale = Kuzey Kalesi (G10).",
+  "tek_cumle_tr": "Kuşatma kulesi alev alev yanıyor; yolda terk edilmiş arabalar ve düşmüş mavi-altın sancak kuşatmanın son saatini anlatıyor.",
+  "isik_en": "Low orange firelight and dim evening light from the UPPER LEFT through smoke, short soft shadows falling to the lower right (the same as the castle and tower sprites); an orange glow only at the burning siege tower.",
+  "video_en": [
+   "black smoke rolls up from the burning siege tower and the outbuildings",
+   "embers and sparks drift across the pass",
+   "the black-and-violet banners and the dropped banner flutter",
+   "the glow in the gate timbers flickers",
+   "a few crows circle in the smoky sky"
+  ],
+  "video_tr": [
+   "yanan kapıdan ve müştemilattan kara duman yükselir",
+   "geçide kıvılcım ve köz savrulur",
+   "siyah-mor sancaklar ve düşmüş sancak dalgalanır",
+   "kapı kerestesindeki parıltı titrer",
+   "dumanlı gökte birkaç karga döner"
+  ],
+  "hikaye_nesne": []
+ },
+ "sablon": "D",
+ "kale_konum": "sol alt",
+ "giris": "sol-üst (sol kenar, üst yükseklik)",
+ "plaka_marj": 116,
+ "plaka_marj_x": 116,
+ "bant_zorunlu": true,
+ "detay_kontrol": true,
+ "alan_kale_say": true,
+ "yuva_cv_min": 0.085,
+ "yuva_tohum_say": 6,
+ "giris_ust_alt_kabul": true,
+ "yuva_bot_kanit": "bot32 bolum 22 (9 yuva): normal --sadece=1,3 gecti (dengeli 30/30, zirh 30/30); zorK 1.5 kisa kosu ayni iki strateji gecti (30/30)"
+}

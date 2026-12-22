@@ -149,7 +149,7 @@ def yerlestir(S, V, kat, yol, kb, tohum=7):
     if len(sec) < N and S.get('yuva_deneme'):   # N-yuva paketlemesi: tohumlu rastgele açgözlü yeniden denemeler (aynı girdi = aynı sonuç)
         rng = random.Random(tohum)
         for _ in range(S['yuva_deneme']):
-            a = dene(rng, 6)
+            a = dene(rng, S.get('yuva_k', 6))
             if len(a) > len(sec): sec = a
             if len(sec) >= N: break
     return sec, len(cand)
@@ -227,6 +227,18 @@ def bant_olc(S, V, kat, yol, spots, kb):
     if od and (od[0] < x0 or od[2] > x1): t.append('odak x dışı')
     if kb[2] > x1: t.append(f'kale kutusu x {kb[2]:.0f}>{x1:.0f}')
     return dict(bant_x=list(BANT), tasma=t, giris='yol x=0 bant kenarindan girer (kuyruk x<0 seritte cizilmez)')
+
+def celiski(S, V):
+    """N221: istem YASAK listesi (renk/figur/yapi/yazi) ile hikaye-odak-ikincil-arazi metni anahtar kelime cakismasi; [(yasak, cakisan cumle)]"""
+    metin = ' '.join([V.get('hikaye_en', ''), V.get('odak_en', ''), ' '.join(V.get('ikincil_en', [])), V.get('an_en', ''), S.get('arazi_en', ''), V.get('kopru_en', '')])
+    cum = [c.strip() for c in re.split(r'(?<=[.;!?])\s+', metin) if c.strip()]; out = []
+    for c in cum:
+        lc = c.lower()
+        if re.search(r'\b(red|crimson|scarlet)\b[^.;,]{0,25}\b(banners?|flags?|pennants?|standards?)\b|\b(banners?|flags?|pennants?)\b[^.;,]{0,12}\b(red|crimson|scarlet)\b', lc) and not V.get('kirmizi_sancak_izin') and not S.get('kirmizi_sancak_izin'): out.append(('no red banners (the kingdom is BLUE and GOLD)', c))
+        if re.search(r'\b(soldiers?|people|crowds?|villagers?|knights?|archers?|workers?|miners?|horses?|creatures?|figures?|troops?)\b', lc) and not re.search(r'\b(no|banners?|marks?|prints?|traces?|totems?|silhouettes?|far|distant|tracks?|abandoned|empty|left|camp|shields?|tents?|beds?)\b', lc): out.append(('No people, animals or creatures near the road/plates', c))
+        if re.search(r'\b(second castle|another castle|enemy castle|enemy keep|fortress)\b', lc) and 'far' not in lc and 'distant' not in lc and 'background' not in lc: out.append(('do not paint any castle/keep (G10)', c))
+        if re.search(r'\b(signboard|sign|inscriptions?|lettering|letters|logos?|writing|text)\b', lc): out.append(('no text, logos', c))
+    return out
 KULE_KUTU = (150, 210)   # kule sprite kutusu (genislik, yukseklik): plaka merkezinden yukari uzar
 def bos_zemin(S, V, kat, yol, spots, kb):
     """N218: kilavuzda her ~300x300 birimlik hucrede >=1 hikaye nesnesi / zemin farki (arazi katmani, yol, plaka, odak, kale, V['hikaye_nesne'] noktalari) var mi; bos hucre orani"""
@@ -289,7 +301,10 @@ def olc(S, V, kat, yol, spots, kb, tur='tam', h_sablon=None, yol0=None):
         if gv['ihlal']: ihlal.append(f'yapilabilirlik 3 ({ad}): {gv["ihlal"]}')
     if y.get('8_ihlal'): ihlal.append('yapilabilirlik 8: odak yola < 117 birim')
     if r['yuva_gereksiz'] or r['yuva_cakisan']: ihlal.append(f'G8c yuva: gereksiz {r["yuva_gereksiz"]}, cakisan {r["yuva_cakisan"]}')
-    if len(spots) < S.get('yuva_min', 12): ihlal.append(f'yuva sayisi {len(spots)} < {S.get("yuva_min", 12)} (zirh stratejisi dusuyor, baglama_sonuc.md)')
+    ymin = S.get('yuva_min', 12)   # N227: alt sinir 9; 9-11 yuva ancak spec 'yuva_bot_kanit' (bot32 normal+zorK 1.5 kisa kosu notu) varsa kabul
+    if ymin < 9: ihlal.append(f'yuva_min {ymin} < 9 (alt sinir 9, N227)')
+    if len(spots) < ymin: ihlal.append(f'yuva sayisi {len(spots)} < {ymin} (zirh stratejisi dusuyor, baglama_sonuc.md)')
+    elif len(spots) < 12 and not S.get('yuva_bot_kanit'): ihlal.append(f'yuva sayisi {len(spots)} < 12: spec yuva_bot_kanit (bot32 normal + zorK 1.5 kisa kosu sonucu) yok (N227)')
     if tur == 'donus':
         r['g8e'] = g8e_olc(S, V, yol)
         if not r['g8e']['uygun']: ihlal.append('G8e: donus yolu tam yolundan yeterince farkli degil (yeni kol yok, tam-disi oran < %25)')
@@ -403,7 +418,7 @@ Yöntem (N190/N192): resmi kurala boğmuyoruz. Kroki YALNIZ yaklaşık güzergâ
 >
 > READABILITY: the road must be a mid-tone with at least 3:1 contrast against the dark units that walk on it, and the plates at least 3:1 against the ground. No pure black or white blocks. Keep the top 8% and bottom 12% calmer (interface bars), nothing important there; keep important details (road, plates) out of the outer 8% strip at the left and right edges.
 >
-> FORBIDDEN: blood, corpses, wounded people, gore (13+); no red banners (the kingdom is BLUE and GOLD); no text, logos, extra roads, extra buildings; No people, animals or creatures anywhere near the road or plates, and nothing that could be mistaken for a game unit; tell the story with objects, traces, light, smoke, banners and silhouettes far in the background only. {G9C} do not paint the gray plate ellipses literally, paint {N} stone-ringed tower plates in the style of image 3 near those places, each beside the road at junctions and bends, never on the road, exactly {N} of them.
+> FORBIDDEN: blood, corpses, wounded people, gore (13+); no red banners of the kingdom (the kingdom is BLUE and GOLD){(' - the ONLY red banners allowed are the enemy red banners named in the story') if (V.get('kirmizi_sancak_izin') or S.get('kirmizi_sancak_izin')) else ''}; no text, logos, extra roads, extra buildings; No people, animals or creatures anywhere near the road or plates, and nothing that could be mistaken for a game unit; tell the story with objects, traces, light, smoke, banners and silhouettes far in the background only. {G9C} do not paint the gray plate ellipses literally, paint {N} stone-ringed tower plates in the style of image 3 near those places, each beside the road at junctions and bends, never on the road, exactly {N} of them.
 >
 > DETAIL DENSITY: The last attached image is the detail reference (a crop of an approved painting; no content to copy). {DETAY}
 >
@@ -453,6 +468,56 @@ Sabit kamera; yeni nesne yok; yol/plaka/avlu durağan; yalnız: {' / '.join(V['v
 """
     open(os.path.join(kl, 'video_istem.md'), 'w', encoding='utf-8').write(txt); print('video istemi:', kl)
 
+def yol_tutarli(S, V, yol, yol_cumle):
+    """N225: OKU YOL cumlesindeki yon/oge kelimeleri krokiyle tutarli mi; [aciklama]"""
+    t = yol_cumle.lower(); ih = []; c = list(yol.values())[0]; p0 = c[0]; son = c[-1]
+    ad = lambda *k: [a for a in S['arazi'] if any(x in a['ad'] for x in k)]
+    cy = lambda a: (sum(q[1] for q in a['nokta']) / len(a['nokta'])) if a['tip'] in ('poly', 'cizgi') else (a['nokta'][1] if a['tip'] == 'elips' else (a['nokta'][1] + a['nokta'][3]) / 2)
+    if 'üst kenardan' in t and p0[1] > -50: ih.append('metin: ust kenardan giris, kroki girisi ust kenar degil')
+    if re.search(r'\bsoldan\b|sol kenardan', t) and not (p0[0] <= 0 and -50 <= p0[1] <= 1000): ih.append('metin: soldan giris, kroki girisi sol kenar degil')
+    if 'alt kenardan' in t and p0[1] < 1000: ih.append('metin: alt kenardan giris, kroki girisi alt kenar degil')
+    if 'kıyı' in t and not ad('kiyi', 'deniz', 'sahil', 'nehir'): ih.append('metin: kiyi, krokide kiyi/deniz katmani yok')
+    if 'nehir' in t and not ad('nehir'): ih.append('metin: nehir, krokide nehir katmani yok')
+    if 'köprü' in t and not (S.get('kopru') or ad('kopru')): ih.append('metin: kopru, krokide kopru yok')
+    if 'vadi' in t and not ad('vadi'): ih.append('metin: vadi, krokide vadi katmani yok')
+    for kel, alt in (('alt kıyı', True), ('alt kıyıda', True), ('üst kıyı', False), ('üst uçurum', False)):
+        if kel in t:
+            k = ad('kiyi', 'deniz', 'ucurum', 'sahil')
+            if not k or not any((cy(a) > 600) == alt for a in k): ih.append(f'metin: {kel}, krokide o konumda kiyi/ucurum katmani yok')
+    ax, ay = S['ankraj']
+    for kel, lo, hi in (('sağ üst', -999, 600), ('sağ alt', 700, 999), ('sağ orta', 450, 800)):
+        if re.search(kel + r'\w*', t) and 'kale' in t and not (lo <= ay <= hi): ih.append(f'metin: {kel} kale, ankraj y={ay} bu konumda degil')
+    if 'halka' in t:
+        a = [math.atan2(b[1] - a_[1], b[0] - a_[0]) for a_, b in zip(c[::6], c[6::6])]; d = 0
+        for x, y in zip(a, a[1:]): d += (y - x + math.pi) % (2 * math.pi) - math.pi
+        if abs(math.degrees(d)) < 270: ih.append(f'metin: halka, kroki yolunun toplam donusu {round(abs(math.degrees(d)))} derece (<270)')
+    return ih
+TR_FIG = re.compile(r'(haydut|asker|köylü|adam|insan|yığılıyor|yığılan|yürüyor|yürüyen|savaşçı|okçu|işçi|madenci|zırhlı|ordu\b|sürü|goblin|kurt|şef|canavar|yaratık|kuzgun sürü)\w*(?!\s*(bayrak|iz|işaret|totem|direk|tüy|sancak|kazık))', re.I)
+def oku_kontrol(oku):
+    """N222: OKU metninde (1) ardisik tekrarli ifade, (2) TR figur sozcugu (G9b: nesne, iz, isik, duman, sancak, siluet); [(tur, parca)]"""
+    sor = [('TEKRAR', m.group(0)) for m in re.finditer(r'(\([^)]{3,60}\))(?:\s*\1)+', oku)] + [('TEKRAR', m.group(0)) for m in re.finditer(r'\b(\w[\w ,]{8,60}?)(?: \1){1,}', oku)]
+    for ln in oku.splitlines():
+        if ln.startswith(('HİKÂYE:', 'ODAK:', 'YOL:')):
+            for m in TR_FIG.finditer(ln):
+                son = ln[m.end():m.end() + 12].lower()
+                if not re.match(r'\s*(bayrak|iz|işaret|totem|direk|tüy|sancak|kazık)', son): sor.append(('FIGUR', ln[max(0, m.start() - 20):m.end() + 20]))
+    return sor
+def onayli_resim(h):
+    """N227: yerel gelen/ klasorleri + origin/paket11c1-gelen agacinda harita<NN>_tam*.png var mi (varsa ilk eslesme adi)"""
+    pat = re.compile(rf'harita{h:02d}_tam[^/]*\.png$')
+    for kd in (os.path.join(KOK, 'gelen'), os.path.join(CIKTI, 'gelen')):
+        if os.path.isdir(kd):
+            for f in os.listdir(kd):
+                if pat.match(f): return f
+    import subprocess
+    for ref in ('origin/paket11c1-gelen', 'FETCH_HEAD'):
+        try:
+            o = subprocess.run(['git', 'ls-tree', '-r', '--name-only', ref], cwd=KOK, capture_output=True, text=True, timeout=30).stdout
+        except Exception: continue
+        for ln in o.splitlines():
+            if '/gelen/' in ln and pat.search(ln): return ref + ':' + ln.rsplit('/', 1)[1]
+        if o: break
+    return None
 def zip_yap(ad, video_zip=False):
     """N209: kullaniciya gidecek ZIP'i TAMAMEN uretir -> teslim/<ad>.zip (video: teslim/<ad>_video.zip). Dosya adlari alfasayisal."""
     import zipfile
@@ -474,6 +539,9 @@ def zip_yap(ad, video_zip=False):
                 if os.path.exists(os.path.join(kd, nm)): ilk = os.path.join(kd, nm); break
             if ilk: break
         if not ilk: print(f'UYARI: {ad} ZIP URETILMEDI: ilk ziyaret resmi gelen/harita{h:02d}_tam.png yok (onayli tam resim gelince tekrar calistir)'); return None
+    if tur == 'tam':   # N227: gelen/'de onayli resmi olan haritanin krokisi BIR DAHA uretilmez
+        ov = onayli_resim(h); assert not ov, f'N227: harita{h:02d}_tam icin onayli resim var ({ov}): kroki/ZIP uretilmez'
+    cl = celiski(S, V); assert not cl, 'CELISKI: ' + ' | '.join(f'<{a}> <-> <{b}>' for a, b in cl)
     assert DETAY in en, 'N218 detay yogunlugu cumlesi istemde yok: paketi yeniden uret'
     assert G9C in en, 'G9c (giris kenara) cumlesi istemde yok: paketi yeniden uret (harita_paket.py <ad>)'
     oj = json.load(open(os.path.join(kl, 'olcum.json'), encoding='utf-8'))['on_olum']; assert oj.get('j_giris_kenar_tamam'), f'G9c: yol ucu tuval kenarina > 8 px: {oj.get("j_giris_kenar_px")} (paketi yeniden uret)'
@@ -516,6 +584,8 @@ DOSYA ADI: resmi {dosya_adi} olarak kaydet.
 
 {en}
 """
+    yt = yol_tutarli(S, V, yollar(S, V), yol_cumle); assert not yt, 'YOL TUTARSIZ: ' + str(yt)
+    ok_ = oku_kontrol(oku); assert not ok_, 'OKU HATASI: ' + str(ok_)
     hedef = os.path.join(KOK, 'teslim', f'{ad}.zip')
     with zipfile.ZipFile(hedef, 'w', zipfile.ZIP_DEFLATED) as z:
         for a_, b_ in dosyalar:
