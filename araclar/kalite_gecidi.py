@@ -442,6 +442,9 @@ def main():
                             try: pg.wait_for_function(f"(()=>{{const s={M}; return s.modal?.length>0 && !s._aciliyor}})()", timeout=8000)
                             except Exception: pass
                         cek(ad, 2500, bool(js) and not ad.startswith('harita_ilk'))  # N186: harita_ilk = ilk ziyaret rehber diyalogu (modal degil)
+                        if ad == 'harita':
+                            try: print(dil, boy, 'SUTUN_BOSLUK', pg.evaluate("()=>{const s=window.__game.scene.getScene('Map'); const cs=s.children.list.filter(o=>o.type==='Container'&&o.depth===61&&Math.abs(o.scaleX-0.82)<0.05&&o.y<900).sort((a,b)=>b.y-a.y); const c=cs[0]; const pl=c.list.find(o=>o.type==='NineSlice'&&o.texture.key==='z_fiyat_plakasi'); const ust=s.scale.height*0+1080-72-52, pa=c.y+(pl.y+pl.displayHeight/2)*c.scaleY; return {plaka_alt: Math.round(pa), ayarlar_ust: ust, bosluk: Math.round(ust-pa), n: s.altDugme.length}}"), flush=True)
+                            except Exception as e: print('sutun olcum hata', str(e)[:100])
                         # N176-2: ekranın sol kenarında yarım kalan bölüm düğümü (kesik düğüm)
                         try:
                             yarim = pg.evaluate("()=>{const s=window.__game.scene.getScene('Map'); if(!s||!s.nodes||s.modal?.length) return []; const o=[]; s.nodes.forEach((n,id)=>{if(n.alpha<0.95) return; let x0=1e9,x1=-1e9; const gez=(l)=>l.forEach(c=>{if(c.list&&c.visible!==false){gez(c.list);return} if(!c.visible||(c.alpha??1)<0.1||c.type==='Graphics') return; const b=c.getBounds(); if(b.width>0&&b.width<420){x0=Math.min(x0,b.x);x1=Math.max(x1,b.right)}}); gez(n.list); if(x0<-1&&x1>1) o.push(id)}); return o}")
