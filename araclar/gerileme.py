@@ -1432,7 +1432,7 @@ yok('ambiyans_etkilesimli', 'Ambiyans videosu etkileşimli yapılırsa pencereni
 yok('ambiyans_webm', 'Ambiyans webm/VP9 geri gelirse iOS WebView oynatamaz (KARAR N167-3: tek biçim mp4)', r'canli/amb_[a-z_]+\.webm')
 @kontrol('ambiyans_dosyalari', 'Ambiyans mp4 dosyaları (H.264, amb_uret.yml) eksik/yeniden adlanmış: video 404 olur, ekran ambiyanssız kalır (karşı ölçü: dosya var, döngü ilk-son kare farkı kaynakla aynı)')
 def _():
-    return [f'eksik: canli/{a}.mp4' for a in ('amb_altin_huzme', 'amb_kul', 'amb_mum_isigi', 'amb_toz') if not os.path.exists(yol('canli', a + '.mp4'))] + ([] if os.path.exists(yol('assets', 'ui', 'panel_golge.webp')) else ['eksik: assets/ui/panel_golge.webp'])
+    return [f'eksik: canli/{a}.mp4' for a in ('amb_altin_huzme', 'amb_kul', 'amb_mum_isigi', 'amb_toz', 'amb_koyu_toz_kul') if not os.path.exists(yol('canli', a + '.mp4'))] + ([] if os.path.exists(yol('assets', 'ui', 'panel_golge.webp')) else ['eksik: assets/ui/panel_golge.webp'])
 
 def calistir(yalniz_statik=False, sec=None):
     bulgu = statik(sec)
