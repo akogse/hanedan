@@ -6,7 +6,7 @@ Sıra ve gün (N197/N201): bölüm 1-4 haritaları önce (s1, s2, s3 tam; s1, s2
 
 Mevcut G8 = ESKİ resimli haritanın `harita_g8.py` ihlal sayısı (anlık görüntü `harita_yenileme_g8_anlik.json`; kategori: giris=G8a, uzunluk/kavis/kesisme/dugum/alan/avlu=G8b, yuva=G8c). Yeni krokiler (`paket11/s<N>_<tur>`) G8 + yapılabilirlik 8 madde + G8e (dönüş) ihlalsiz ölçülür. Canlı video: yalnız ilk ziyaretlerde var (eski sahne; yeni resim bağlanınca kalkar). Hikâye taslağı: metin kolu g9 (`araclar/hikaye_dolgu.json`, anahtar = 2 x harita), inceleyen onayı bekler.
 
-**harita yenileme %12.5 | kroki 19 onay 1 resim 1 baglama 0 video 0 bitti 0 yok 11 | 32 harita**
+**harita yenileme %13.0 | kroki 20 onay 1 resim 1 baglama 0 video 0 bitti 0 yok 10 | 32 harita**
 
 | sıra | gün | harita | bölüm | tür | yer (ekran adı) | mevcut G8 ihlal | canlı video | hikâye taslağı | durum |
 |---|---|---|---|---|---|---|---|---|---|
@@ -40,7 +40,7 @@ Mevcut G8 = ESKİ resimli haritanın `harita_g8.py` ihlal sayısı (anlık gör�
 | 28 | 27.12 | s5_tam | 9 | tam | Fırtına Tepesi | 9 (giris 1, uzunluk 1, kavis 1, yuva 6) | var (eski) | g9 taslak (onay bekliyor) | **kroki** |
 | 29 | 27.12 | s10_tam | 18 | tam | Taş Bekçiler | 9 (giris 2, uzunluk 1, kavis 1, alan 1, avlu 1, yuva 3) | var (eski) | g9 taslak (onay bekliyor) | **kroki** |
 | 30 | 27.12 | s13_tam | 25 | tam | Koç ve Kalkan | 9 (giris 1, uzunluk 1, kavis 1, yuva 6) | var (eski) | g9 taslak (onay bekliyor) | **kroki** |
-| 31 | 28.12 | s9_tam | 17 | tam | Kül Yağmuru | 8 (giris 1, uzunluk 1, kavis 1, alan 1, avlu 1, yuva 3) | var (eski) | yok | **yok** |
+| 31 | 28.12 | s9_tam | 17 | tam | Kül Yağmuru | 8 (giris 1, uzunluk 1, kavis 1, alan 1, avlu 1, yuva 3) | var (eski) | yok | **kroki** |
 | 32 | 28.12 | s11_tam | 21 | tam | Fısıltılar Mezarlığı | 5 (giris 1, kavis 1, yuva 3) | var (eski) | yok | **yok** |
 
 Notlar: s12 dönüş = N195 denemesi (canlıya DEĞİL, onaysız). Bölüm 3/4 ve seçimli dönüşler (aynı harita iki bölüm) için yol_<bölüm>.json/yuva_<bölüm>.json ayrı yazılır. Yeni dönüş krokileri G8e (tam yolundan yeni kol/değişmiş güzergâh ≥%25) ve dönüşe özel yuva (`s<N>_donus_yuva.json`) içerir.

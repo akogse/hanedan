@@ -1,0 +1,572 @@
+{
+ "_aciklama": "s9 (Kül Yağmuru, ilk ziyaret bölüm 17; I: mezar sıraları arasında iki dönüşlü yol, kale sol orta). Dönüş bu kolda tasarlanmadı. Hikâye: araclar/hikaye32.py (17).",
+ "zemin": [
+  88,
+  88,
+  92
+ ],
+ "ankraj": [
+  440,
+  587
+ ],
+ "kale_g": 440,
+ "yuva_n": 12,
+ "yuva_min": 11,
+ "yuva_deneme": 600,
+ "kollar": {
+  "ana": [
+   [
+    -100,
+    110
+   ],
+   [
+    49,
+    110
+   ],
+   [
+    198,
+    110
+   ],
+   [
+    347,
+    110
+   ],
+   [
+    495,
+    110
+   ],
+   [
+    644,
+    110
+   ],
+   [
+    793,
+    110
+   ],
+   [
+    942,
+    110
+   ],
+   [
+    1091,
+    110
+   ],
+   [
+    1240,
+    110
+   ],
+   [
+    1388,
+    110
+   ],
+   [
+    1537,
+    110
+   ],
+   [
+    1686,
+    110
+   ],
+   [
+    1835,
+    110
+   ],
+   [
+    1881,
+    117
+   ],
+   [
+    1923,
+    139
+   ],
+   [
+    1956,
+    172
+   ],
+   [
+    1978,
+    214
+   ],
+   [
+    1985,
+    260
+   ],
+   [
+    1985,
+    411
+   ],
+   [
+    1985,
+    561
+   ],
+   [
+    1985,
+    712
+   ],
+   [
+    1978,
+    758
+   ],
+   [
+    1956,
+    800
+   ],
+   [
+    1923,
+    833
+   ],
+   [
+    1881,
+    855
+   ],
+   [
+    1835,
+    862
+   ],
+   [
+    1680,
+    862
+   ],
+   [
+    1634,
+    855
+   ],
+   [
+    1592,
+    833
+   ],
+   [
+    1559,
+    800
+   ],
+   [
+    1537,
+    758
+   ],
+   [
+    1530,
+    712
+   ],
+   [
+    1530,
+    724
+   ],
+   [
+    1523,
+    678
+   ],
+   [
+    1501,
+    636
+   ],
+   [
+    1468,
+    603
+   ],
+   [
+    1426,
+    581
+   ],
+   [
+    1380,
+    574
+   ],
+   [
+    1276,
+    574
+   ],
+   [
+    1230,
+    581
+   ],
+   [
+    1188,
+    603
+   ],
+   [
+    1155,
+    636
+   ],
+   [
+    1133,
+    678
+   ],
+   [
+    1126,
+    724
+   ],
+   [
+    1126,
+    725
+   ],
+   [
+    1119,
+    771
+   ],
+   [
+    1097,
+    813
+   ],
+   [
+    1064,
+    846
+   ],
+   [
+    1022,
+    868
+   ],
+   [
+    976,
+    875
+   ],
+   [
+    628,
+    875
+   ],
+   [
+    498,
+    875
+   ],
+   [
+    441,
+    864
+   ],
+   [
+    393,
+    831
+   ],
+   [
+    360,
+    783
+   ],
+   [
+    349,
+    726
+   ],
+   [
+    360,
+    668
+   ],
+   [
+    392,
+    620
+   ],
+   [
+    440,
+    587
+   ]
+  ]
+ },
+ "arazi": [
+  {
+   "ad": "orman_ust",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     -240
+    ],
+    [
+     2304,
+     -240
+    ],
+    [
+     2304,
+     30
+    ],
+    [
+     0,
+     30
+    ]
+   ],
+   "renk": [
+    58,
+    58,
+    60
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "orman_alt",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     990
+    ],
+    [
+     2304,
+     990
+    ],
+    [
+     2304,
+     1296
+    ],
+    [
+     0,
+     1296
+    ]
+   ],
+   "renk": [
+    58,
+    58,
+    60
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kale_tepesi",
+   "tip": "poly",
+   "nokta": [
+    [
+     350,
+     164.39999999999998
+    ],
+    [
+     869.4,
+     164.39999999999998
+    ],
+    [
+     889.4,
+     664.4
+    ],
+    [
+     350,
+     664.4
+    ]
+   ],
+   "renk": [
+    104,
+    102,
+    98
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "olu_agac_ormani_sag",
+   "tip": "elips",
+   "nokta": [
+    2150,
+    520,
+    130,
+    260
+   ],
+   "renk": [
+    50,
+    52,
+    50
+   ],
+   "engel": "yok"
+  },
+  {
+   "ad": "mezar_sirasi_a",
+   "tip": "rect",
+   "nokta": [
+    1960,
+    150,
+    2090,
+    420
+   ],
+   "renk": [
+    92,
+    92,
+    96
+   ],
+   "engel": "yok"
+  },
+  {
+   "ad": "mezar_sirasi_b",
+   "tip": "rect",
+   "nokta": [
+    1960,
+    640,
+    2090,
+    900
+   ],
+   "renk": [
+    92,
+    92,
+    96
+   ],
+   "engel": "yok"
+  },
+  {
+   "ad": "harap_sapel",
+   "tip": "elips",
+   "nokta": [
+    1160,
+    250,
+    90,
+    55
+   ],
+   "renk": [
+    80,
+    78,
+    84
+   ],
+   "engel": "yok"
+  }
+ ],
+ "arazi_en": "an old border burial ground under falling ash: dead trees, ash drifts and low black rock fill the top edge and the bottom edge; the open ground is grey ash-soil laid out in long straight rows of low grave mounds and tilted grave markers (rows run between the legs of the road, never across it); in the middle of the field one burst grave mound with its slab thrown aside is the focal point (calm ground around it, plates avoid it); a ruined chapel and dead trees stand far off at the right edge; the road is a grey ash-dusted track that enters at the upper left, runs east along the top of the field, comes back west in two long wide turns between the grave rows and hooks up to the castle at the middle left: the burial ground's stronghold on a low rise, at the foot of which the road arrives from the lower left.",
+ "yol_en": "ONE road arm enters from outside the picture at the LEFT edge near the top, runs east along the top of the burial field, turns south and doubles back west along the lower field in two long wide turns between the rows of graves, then hooks up to arrive at the foot of the castle's bridge at the middle left from the lower left; no junctions, no forks, no crossings",
+ "tam": {
+  "odak": [
+   920,
+   235,
+   1180,
+   365
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": null,
+  "an_tr": "soluk gri öğleden sonra, yağan kül (ilk ziyaret)",
+  "an_en": "pale grey afternoon under falling ash, dim flat light, a faint cold glow in the cracks of the earth",
+  "an_en_kisa": "a dim ash-grey afternoon over an old burial ground where the earth is cracking open under falling ash, hushed and uneasy",
+  "yer_en": "Ash Rain",
+  "hikaye_en": "Ash falls like grey snow from a pale sky over an old border burial ground where no fire burns: the earth over the old graves is cracking and heaving, a burst grave mound in the middle of the field spills a pale glow and bone-dust, long rows of tilted grave markers are crowned with ash drifts, and black marker poles with ash-grey banners stand along the edges, all leaning the same way, toward the border the ash comes from. No figures anywhere.",
+  "odak_en": "THE BURST GRAVE MOUND in the middle of the burial field: the earth heaved up and split open, a cracked stone slab thrown aside, pale bone-dust glow and a thin column of grey ash swirling up out of the pit, tilted grave markers around the rim, a black marker pole with a torn ash-grey banner leaning over it, no figure of any kind. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Mezarlığın ortasında patlamış mezar höyüğü: kabarıp yarılmış toprak, kenara fırlamış çatlak taş levha, çukurdan yükselen soluk kemik tozu ışığı ve ince gri kül sütunu, çevresinde eğik mezar taşları, üstüne eğilmiş yırtık gri sancaklı kara direk; üstünde hiçbir figür yok.",
+  "ikincil_en": [
+   "LONG ROWS OF GRAVES: straight rows of low earth mounds and tilted stone markers, ash drifted against each one, several mounds freshly cracked open, running along the open ground between the legs of the road (never on the road).",
+   "THE BLACK MARKER POLES: tall black poles with ash-grey banners and white tally marks cut into them, leaning in the same direction along the edges of the field, as marks of the border power the ash comes from (poles, banners and marks only).",
+   "THE FAR RUINED CHAPEL AND DEAD TREES in the background at the edge of the field, half hidden in falling ash, with a faint pale glow in its empty window."
+  ],
+  "ikincil_tr": [
+   "Yolun kolları arasındaki açık zeminde uzun düz mezar sıraları: alçak toprak höyükler, eğik taş işaretler, her birine yığılmış kül, birkaçı taze çatlamış (yola asla değmez)",
+   "Tarlanın kenarlarında hep aynı yöne eğik, gri sancaklı ve beyaz sayım çizgili uzun kara direkler: külün geldiği sınır gücünün izi (yalnız direk, sancak, iz)",
+   "Arka planda, yağan külün içinde yarı gizli uzak yıkık şapel ve kuru ağaçlar; boş penceresinde soluk ışık"
+  ],
+  "ozet_tr": "Kül Yağmuru: soluk gri öğleden sonra, yağan kül. Odak: mezarlığın ortasında patlamış mezar höyüğü (çatlak levha, kemik tozu ışığı). İkincil: uzun mezar sıraları, hep aynı yöne eğik kara sınır direkleri, uzak yıkık şapel. Yol sol kenardan (üst yükseklikte) girer, üst kenar boyunca doğuya yürür, aşağı inip geri döner, mezar sıraları arasında iki kez dönerek batıya yürür ve sol ortadaki kaleye alttan varır. Kale = sınır mezarlığının kalesi (G10).",
+  "tek_cumle_tr": "Gökten kül yağıyor ama yangın yok; mezarlığın ortasındaki höyük yarılmış, kara direkler hep sınıra doğru eğik.",
+  "isik_en": "Dim flat pale-grey light from the UPPER LEFT through falling ash, short very soft shadows falling to the lower right (the same as the castle and tower sprites); only a faint cold glow in the cracked pit and the chapel window.",
+  "video_en": [
+   "grey ash falls slowly across the whole picture",
+   "pale bone-dust glow pulses in the burst grave",
+   "the ash-grey banners on the black poles flutter",
+   "thin ash swirls rise from the cracks in the earth",
+   "a few crows cross the grey sky"
+  ],
+  "video_tr": [
+   "gri kül tüm resim boyunca yavaşça yağar",
+   "patlamış mezarda soluk kemik tozu ışığı atar",
+   "kara direklerdeki gri sancaklar dalgalanır",
+   "toprak çatlaklarından ince kül girdapları yükselir",
+   "gri gökte birkaç karga"
+  ],
+  "hikaye_nesne": [
+   [
+    150,
+    450
+   ],
+   [
+    150,
+    750
+   ],
+   [
+    150,
+    950
+   ],
+   [
+    1350,
+    950
+   ],
+   [
+    2250,
+    150
+   ],
+   [
+    2250,
+    950
+   ]
+  ]
+ },
+ "donus": {
+  "odak": [
+   920,
+   235,
+   1180,
+   365
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": null,
+  "an_tr": "dönüş (yer tutucu: dönüş bu kolda tasarlanmadı)",
+  "an_en": "pale grey afternoon under falling ash, dim flat light, a faint cold glow in the cracks of the earth",
+  "an_en_kisa": "a dim ash-grey afternoon over an old burial ground where the earth is cracking open under falling ash, hushed and uneasy",
+  "yer_en": "Ash Rain",
+  "hikaye_en": "Ash falls like grey snow from a pale sky over an old border burial ground where no fire burns: the earth over the old graves is cracking and heaving, a burst grave mound in the middle of the field spills a pale glow and bone-dust, long rows of tilted grave markers are crowned with ash drifts, and black marker poles with ash-grey banners stand along the edges, all leaning the same way, toward the border the ash comes from. No figures anywhere.",
+  "odak_en": "THE BURST GRAVE MOUND in the middle of the burial field: the earth heaved up and split open, a cracked stone slab thrown aside, pale bone-dust glow and a thin column of grey ash swirling up out of the pit, tilted grave markers around the rim, a black marker pole with a torn ash-grey banner leaning over it, no figure of any kind. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Mezarlığın ortasında patlamış mezar höyüğü: kabarıp yarılmış toprak, kenara fırlamış çatlak taş levha, çukurdan yükselen soluk kemik tozu ışığı ve ince gri kül sütunu, çevresinde eğik mezar taşları, üstüne eğilmiş yırtık gri sancaklı kara direk; üstünde hiçbir figür yok.",
+  "ikincil_en": [
+   "LONG ROWS OF GRAVES: straight rows of low earth mounds and tilted stone markers, ash drifted against each one, several mounds freshly cracked open, running along the open ground between the legs of the road (never on the road).",
+   "THE BLACK MARKER POLES: tall black poles with ash-grey banners and white tally marks cut into them, leaning in the same direction along the edges of the field, as marks of the border power the ash comes from (poles, banners and marks only).",
+   "THE FAR RUINED CHAPEL AND DEAD TREES in the background at the edge of the field, half hidden in falling ash, with a faint pale glow in its empty window."
+  ],
+  "ikincil_tr": [
+   "Yolun kolları arasındaki açık zeminde uzun düz mezar sıraları: alçak toprak höyükler, eğik taş işaretler, her birine yığılmış kül, birkaçı taze çatlamış (yola asla değmez)",
+   "Tarlanın kenarlarında hep aynı yöne eğik, gri sancaklı ve beyaz sayım çizgili uzun kara direkler: külün geldiği sınır gücünün izi (yalnız direk, sancak, iz)",
+   "Arka planda, yağan külün içinde yarı gizli uzak yıkık şapel ve kuru ağaçlar; boş penceresinde soluk ışık"
+  ],
+  "ozet_tr": "Kül Yağmuru: soluk gri öğleden sonra, yağan kül. Odak: mezarlığın ortasında patlamış mezar höyüğü (çatlak levha, kemik tozu ışığı). İkincil: uzun mezar sıraları, hep aynı yöne eğik kara sınır direkleri, uzak yıkık şapel. Yol sol kenardan (üst yükseklikte) girer, üst kenar boyunca doğuya yürür, aşağı inip geri döner, mezar sıraları arasında iki kez dönerek batıya yürür ve sol ortadaki kaleye alttan varır. Kale = sınır mezarlığının kalesi (G10).",
+  "tek_cumle_tr": "Gökten kül yağıyor ama yangın yok; mezarlığın ortasındaki höyük yarılmış, kara direkler hep sınıra doğru eğik.",
+  "isik_en": "Dim flat pale-grey light from the UPPER LEFT through falling ash, short very soft shadows falling to the lower right (the same as the castle and tower sprites); only a faint cold glow in the cracked pit and the chapel window.",
+  "video_en": [
+   "grey ash falls slowly across the whole picture",
+   "pale bone-dust glow pulses in the burst grave",
+   "the ash-grey banners on the black poles flutter",
+   "thin ash swirls rise from the cracks in the earth",
+   "a few crows cross the grey sky"
+  ],
+  "video_tr": [
+   "gri kül tüm resim boyunca yavaşça yağar",
+   "patlamış mezarda soluk kemik tozu ışığı atar",
+   "kara direklerdeki gri sancaklar dalgalanır",
+   "toprak çatlaklarından ince kül girdapları yükselir",
+   "gri gökte birkaç karga"
+  ],
+  "hikaye_nesne": [
+   [
+    150,
+    450
+   ],
+   [
+    150,
+    750
+   ],
+   [
+    150,
+    950
+   ],
+   [
+    1350,
+    950
+   ],
+   [
+    2250,
+    150
+   ],
+   [
+    2250,
+    950
+   ]
+  ]
+ },
+ "sablon": "I",
+ "kale_konum": "sol orta",
+ "giris": "sol-üst (sol kenar, üst yükseklik)",
+ "plaka_marj": 116,
+ "plaka_marj_x": 116,
+ "bant_zorunlu": true,
+ "detay_kontrol": true,
+ "alan_kale_say": true,
+ "yuva_cv_min": 0.085,
+ "yuva_tohum_say": 6,
+ "giris_ust_alt_kabul": true,
+ "yuva_bot_kanit": "bot32 bolum 17 (11 yuva): normal --sadece=1,3 gecti (dengeli 28/28, zirh 28/28); zorK 1.5 kisa kosu ayni iki strateji gecti (28/28)"
+}

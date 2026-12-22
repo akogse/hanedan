@@ -1,0 +1,181 @@
+{
+ "g8": {
+  "tur": "donus",
+  "kol": 1,
+  "uzun_w": 2.57,
+  "kavis": 127,
+  "giris": [
+   [
+    14.0,
+    8.5
+   ]
+  ],
+  "kesisme": 0,
+  "dugum": 0,
+  "alan": 91,
+  "avlu": 4.4,
+  "yuva": 0,
+  "yuva_sayi": 11,
+  "ihlal": {
+   "giris": 0,
+   "uzunluk": 0,
+   "kavis": 0,
+   "kesisme": 0,
+   "dugum": 0,
+   "alan": 0,
+   "avlu": 0,
+   "yuva": 0
+  },
+  "toplam": 0
+ },
+ "yuva_sayisi": 11,
+ "yuva_gereksiz": 0,
+ "yuva_cakisan": 0,
+ "okcu_pay_min": 9.0,
+ "okcu_pay_ort": 12.4,
+ "kollar": [
+  {
+   "kol": "ana",
+   "uzunluk": 5136,
+   "uzun_W": 2.67,
+   "ilk_menzile_birim": 1250,
+   "sn_hizli135": 9.3,
+   "sn_yavas58": 21.6
+  }
+ ],
+ "yaklasma": {
+  "ana": {
+   "uc_ankraj_mesafe": 2.3,
+   "aci": 45.6,
+   "hedef": 23.3,
+   "sapma": 22.3
+  }
+ },
+ "yapilabilirlik": {
+  "1_yol_bosluk (engel kenarina; >=70)": {
+   "ana": {}
+  },
+  "1_ihlal": [],
+  "2_plaka_engel_cakisma": [],
+  "3_guvenli_alan": {
+   "4:3": {
+    "ihlal": [],
+    "giris": {
+     "ana": {
+      "ilk_gorunen": [
+       290,
+       110
+      ],
+      "gorunen_yol": 4558
+     }
+    },
+    "gor_x": [
+     288,
+     2016
+    ]
+   },
+   "16:9": {
+    "ihlal": [],
+    "giris": {
+     "ana": {
+      "ilk_gorunen": [
+       2,
+       110
+      ],
+      "gorunen_yol": 4846
+     }
+    },
+    "gor_x": [
+     0,
+     2304
+    ]
+   },
+   "19.5:9": {
+    "ihlal": [],
+    "giris": {
+     "ana": {
+      "ilk_gorunen": [
+       -241,
+       110
+      ],
+      "gorunen_yol": 5089
+     }
+    },
+    "gor_x": [
+     -246,
+     2550
+    ]
+   },
+   "21:9": {
+    "ihlal": [],
+    "giris": {
+     "ana": {
+      "ilk_gorunen": [
+       -288,
+       110
+      ],
+      "gorunen_yol": 5136
+     }
+    },
+    "gor_x": [
+     -288,
+     2592
+    ]
+   }
+  },
+  "4_isik": "metin: ust-sol yumusak isik (istemde, kale/kule sprite ile ayni)",
+  "5_olcek": "metin: istemde olcek cumlesi (goblin<insan<araba, kopru ~2 yol genisligi)",
+  "6_okunurluk": "metin: istemde >=3:1 sarti; resim gelince olculur (harita_denetim)",
+  "7_tint": "kale sprite: kale_buyuk; harita tint yok (resim kendi mevsimini tasir)",
+  "8_ucan_odak_yol_mesafe": 125,
+  "8_ihlal": false
+ },
+ "merkez_bant": {
+  "bant_x": [
+   0.0,
+   2304.0
+  ],
+  "tasma": [],
+  "giris": "yol x=0 bant kenarindan girer (kuyruk x<0 seritte cizilmez)"
+ },
+ "on_olum": {
+  "a_plaka_marj_px_min": 61.9,
+  "a_marj_tamam": true,
+  "a_40px_yukari_kayma_guvenli": true,
+  "b_kule_kutusu_odak_kesisen_plaka": [],
+  "b_kule_kutusu_yol_ortulen_plaka": [
+   1,
+   3,
+   6
+  ],
+  "c_kale_tint": "kale_hava yok (tint yok)",
+  "i_g9b_cumle": "istem.md uretiminde FORBIDDEN bolumunde G9b cumlesi sabit (kontrol: zip_yap/uret sonrasi istem.md icinde aranir)",
+  "j_giris_kenar_px": {
+   "ana": 0.0
+  },
+  "j_giris_kenar_tamam": true,
+  "k_bos_zemin": {
+   "bos_hucre": 0,
+   "toplam": 32,
+   "bos_oran": 0.0,
+   "bos_hucreler": []
+  },
+  "d_video_dongu": "video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()",
+  "f_ortak_arazi": "7/7 katman ortak; odak ayni: True",
+  "h_yer_adi": {
+   "oyun_donus_stage_N": [
+    "Kül Yağmuru",
+    "Ash Rain"
+   ],
+   "spec_yer_en": "Ash Rain",
+   "tutarli": true
+  }
+ },
+ "ihlal": [],
+ "sure_sn": {
+  "yol_arazi": 0.01,
+  "yuva_yerlestirme": 0.0,
+  "olcum": 0.49,
+  "aday_yuva": -1
+ }
+}

@@ -1,0 +1,9 @@
+# Paket 9. harita (tam) - OKU
+Yer: **Kül Yağmuru** (ilk ziyaret); hava/an: soluk gri öğleden sonra, yağan kül (ilk ziyaret). Kale sprite: `kale_buyuk.webp` (G=440, ankraj [440, 587]).
+- Hikâye (tek cümle): Gökten kül yağıyor ama yangın yok; mezarlığın ortasındaki höyük yarılmış, kara direkler hep sınıra doğru eğik.
+- ODAK: Mezarlığın ortasında patlamış mezar höyüğü: kabarıp yarılmış toprak, kenara fırlamış çatlak taş levha, çukurdan yükselen soluk kemik tozu ışığı ve ince gri kül sütunu, çevresinde eğik mezar taşları, üstüne eğilmiş yırtık gri sancaklı kara direk; üstünde hiçbir figür yok.  İkincil: Yolun kolları arasındaki açık zeminde uzun düz mezar sıraları: alçak toprak höyükler, eğik taş işaretler, her birine yığılmış kül, birkaçı taze çatlamış (yola asla değmez) / Tarlanın kenarlarında hep aynı yöne eğik, gri sancaklı ve beyaz sayım çizgili uzun kara direkler: külün geldiği sınır gücünün izi (yalnız direk, sancak, iz) / Arka planda, yağan külün içinde yarı gizli uzak yıkık şapel ve kuru ağaçlar; boş penceresinde soluk ışık
+- Dosyalar: `kroki_1536_arazi.png` (kılavuz), `kroki_aciklamali.png` (açıklamalı, insan için), `kale_referans.png`, `stil_plaka_yol_s8t.jpg`, `atmosfer_1536.jpg`, `istem.md` (EN istem + TR özet), `olcum.json`, `duzen.json`.
+- Ölçüm: G8: uzun/W 2.57, min yaricap 127, kesisme 0, dugum 0, alan %91, avlu %4.4, giris sn [(14.0, 8.5)], yuva 11 (gereksiz 0, okcu payi min %9.0). İhlal: yok.
+- Hikâye taslağı: ONAY BEKLİYOR (metin kolu g9 taslağı `araclar/hikaye_dolgu.json` + `araclar/hikaye32.py`; inceleyen onaylar). Dönüşte yer adı = ekrandaki `donus.N` adı.
+- Yapılabilirlik 8 madde: bkz. `olcum.json` (yapilabilirlik).
+- Sıra: inceleyen onayı -> resim (ChatGPT, 3:2) -> `harita_baglama.py --resimden` -> G8/bot -> video (`harita_paket.py --video s9_tam`).
