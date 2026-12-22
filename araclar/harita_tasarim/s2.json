@@ -7,7 +7,7 @@
  ],
  "ankraj": [
   1880,
-  760
+  600
  ],
  "kale_g": 440,
  "yuva_n": 12,
@@ -16,59 +16,183 @@
   "ana": [
    [
     -100,
-    930
+    905
    ],
    [
-    300,
-    890
+    42,
+    905
    ],
    [
-    560,
-    780
+    185,
+    905
    ],
    [
-    640,
+    328,
+    905
+   ],
+   [
+    470,
+    905
+   ],
+   [
+    612,
+    905
+   ],
+   [
+    755,
+    905
+   ],
+   [
+    800,
+    899
+   ],
+   [
+    842,
+    882
+   ],
+   [
+    879,
+    854
+   ],
+   [
+    907,
+    818
+   ],
+   [
+    924,
+    775
+   ],
+   [
+    930,
+    730
+   ],
+   [
+    930,
+    680
+   ],
+   [
+    937,
+    635
+   ],
+   [
+    956,
+    594
+   ],
+   [
+    986,
     560
    ],
    [
-    760,
-    380
+    1025,
+    537
    ],
    [
-    960,
-    270
+    1069,
+    525
    ],
    [
-    1200,
-    270
+    1176,
+    514
+   ],
+   [
+    1229,
+    499
+   ],
+   [
+    1273,
+    466
+   ],
+   [
+    1303,
+    419
+   ],
+   [
+    1314,
+    365
+   ],
+   [
+    1315,
+    350
+   ],
+   [
+    1324,
+    303
+   ],
+   [
+    1346,
+    261
    ],
    [
     1380,
-    380
+    228
    ],
    [
-    1440,
-    560
+    1423,
+    207
    ],
    [
-    1420,
-    720
+    1470,
+    200
    ],
    [
-    1500,
-    850
+    1465,
+    200
    ],
    [
-    1650,
-    880
+    1513,
+    208
    ],
    [
-    1760,
-    830
+    1556,
+    230
+   ],
+   [
+    1590,
+    264
+   ],
+   [
+    1612,
+    307
+   ],
+   [
+    1620,
+    355
+   ],
+   [
+    1620,
+    511
+   ],
+   [
+    1628,
+    558
+   ],
+   [
+    1652,
+    601
+   ],
+   [
+    1688,
+    633
+   ],
+   [
+    1732,
+    652
+   ],
+   [
+    1781,
+    654
+   ],
+   [
+    1827,
+    641
+   ],
+   [
+    1867,
+    613
    ],
    [
     1880,
-    760
+    600
    ]
   ]
  },
@@ -170,28 +294,28 @@
    "tip": "poly",
    "nokta": [
     [
-     1960,
-     100
+     1940,
+     168
     ],
     [
      2304,
-     100
+     168
     ],
     [
      2304,
-     1005
+     697
     ],
     [
-     2000,
-     1005
+     2020,
+     697
     ],
     [
-     2030,
-     700
+     1970,
+     500
     ],
     [
-     1960,
-     420
+     1940,
+     300
     ]
    ],
    "renk": [
@@ -216,10 +340,58 @@
     60
    ],
    "engel": "kacin"
+  },
+  {
+   "ad": "tarla_a",
+   "tip": "rect",
+   "nokta": [
+    760,
+    560,
+    1500,
+    900
+   ],
+   "renk": [
+    88,
+    96,
+    58
+   ],
+   "engel": "yok"
+  },
+  {
+   "ad": "tarla_b",
+   "tip": "rect",
+   "nokta": [
+    0,
+    420,
+    640,
+    860
+   ],
+   "renk": [
+    96,
+    92,
+    56
+   ],
+   "engel": "yok"
+  },
+  {
+   "ad": "tarla_c",
+   "tip": "rect",
+   "nokta": [
+    1240,
+    240,
+    1500,
+    430
+   ],
+   "renk": [
+    84,
+    98,
+    60
+   ],
+   "engel": "yok"
   }
  ],
- "arazi_en": "a low open farm meadow in a river plain. A dark pine and oak tree line fills the top edge and the bottom edge; a small stream runs behind the trees at the top. The road enters at the left edge low in the picture, climbs the left-centre, arches over a low grassy rise in the upper middle, comes down the right-centre in a long soft curve and runs east along the bottom meadow to the castle courtyard on the right: ONE continuous road, no junctions, no crossings. In the upper left, on a low grassy rise left of the climbing road, stands the mill with its waterwheel; the open fields under the arch and between the road and the mill (stubble, hay ricks, a few boulders) are calm ground where the tower plates go. Right third: the village granary-keep's low stone outer wall and fence at the foot of a rise; the castle's courtyard is at its foot and the road arrives at it along the bottom meadow.",
- "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (lower left), climbs the left-centre of the picture, arches over a low grassy rise in the upper middle, comes down the right-centre in a long soft curve and runs east along the bottom meadow to the courtyard on the right; no junctions, no forks, no crossings",
+ "arazi_en": "a low open farm country cut into rectangular fields by hedges and dirt lanes. A dark pine and oak tree line fills the top edge and the bottom edge. A farm lane enters at the LOWER LEFT corner, runs east along the bottom field edge, turns north at a field corner, runs east along a hedge, turns north again, runs east along the top hedge and turns south down the last field boundary, then curves east and rises to the castle courtyard on the upper right: right-angled field-edge turns, all rounded, ONE continuous road, no junctions, no crossings. In the upper left, on a low grassy rise, stands the mill with its waterwheel; the open stubble fields, hay ricks and boulders inside the lane's turns are calm ground where the tower plates go. Upper right third: the village granary-keep's low stone outer wall and fence on a rise; the castle's courtyard is at its foot and the road arrives at it from the lower left.",
+ "yol_en": "ONE lane enters from outside the picture at the LOWER-LEFT corner, runs east along the bottom field edge, turns north at a field corner, runs east along a hedge, turns north again, runs east along the top hedge, turns south down the last field boundary, then curves east and rises to the courtyard on the upper right; every turn is a rounded right angle; no junctions, no forks, no crossings",
  "tam": {
   "odak": [
    430,
@@ -250,7 +422,7 @@
    "ambar-kalenin alçak taş dış suru ve çiti, açık kapıda fener, sancaklar",
    "orman kenarında goblin sürücünün meşaleleri ve ateş gözleri"
   ],
-  "ozet_tr": "Yanık Değirmen'e kurt baskını: gece, değirmen alev alev (odak); yolda kurt izleri ve kaçan köylüler; ormanda goblin sürücünün meşaleleri. Yol sol alttan girer, çayırın üstünden yay çizip sağ alttan ambar-kalenin avlusuna iner. Kale = köylülerin taş ambar-kalesi (G10; ilk ziyarette kapı açık, fenerli).",
+  "ozet_tr": "Yanık Değirmen'e kurt baskını: gece, değirmen alev alev (odak); yolda kurt izleri ve kaçan köylüler; ormanda goblin sürücünün meşaleleri. Yol sol alt köşeden girer, tarla sınırlarında yuvarlak dik dönüşlerle basamak basamak yükselir, üst çitten sonra son tarla kenarından inip sağ üstteki ambar-kalenin avlusuna sol alttan varır. Kale = köylülerin taş ambar-kalesi (G10; ilk ziyarette kapı açık, fenerli).",
   "tek_cumle_tr": "Gece değirmen yanıyor, kurtlar köyde; köylüler ambar-kaleye koşuyor.",
   "isik_en": "Warm orange firelight from the burning mill in the upper left, deep cool night shadows elsewhere; shadows fall away from the fire (to the lower right, the same as the castle and tower sprites).",
   "video_en": [
@@ -285,20 +457,20 @@
   "an_en": "storm, flood",
   "an_en_kisa": "a stormy dusk over a flooded meadow, dark clouds, rain and distant lightning, grim and tense",
   "yer_en": "Flooded Meadow",
-  "hikaye_en": "The same farm meadow days after the wolf raid: the Flooded Meadow in a storm. The mill has burnt down to a blackened stone skeleton standing in water; the storm rains have flooded the meadow into shallow brown-green ponds with a half-sunken fence line leading across it. Wolves of the second, better organised pack leap through the shallows and a goblin driver's torches glow at the tree line. The village granary-keep's gate is shut under the storm. This time the wolves do not only follow the old road: the flood has washed out the track under the mill, and a second column of wolves and torch-bearing goblins comes splashing along the drowned fence line from the upper left and joins the old road at the foot of the rise.",
+  "hikaye_en": "The same farm meadow days after the wolf raid: the Flooded Meadow in a storm. The mill has burnt down to a blackened stone skeleton standing in water; the storm rains have flooded the meadow into shallow brown-green ponds with a half-sunken fence line leading across it. Wolves of the second, better organised pack leap through the shallows and a goblin driver's torches glow at the tree line. The village granary-keep's gate is shut under the storm. This time the wolves do not only follow the old road: the flood has washed out the track under the mill, and a second column of wolves and torch-bearing goblins comes splashing along a drowned field lane from the left edge and joins the old lane on the bottom field edge.",
   "odak_en": "the FLOODED MEADOW around the burnt mill ruin (upper left): wide shallow floodwater with a half-sunken fence line and fence posts leading to the blackened stone skeleton of the mill and its dead waterwheel, a break in the clouds sending one cold shaft of light on the water. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Taşkın çayır: suya gömülmüş yarı batık çit hattı, yanık değirmenin taş iskeleti ve ölü çarkı; bulut aralığından soğuk ışık huzmesi.",
   "ikincil_en": [
    "WOLF TRACKS IN THE MUD AND WATER: large paw prints and flattened beds of the pack along the road, a gnawed piece of timber (the Great Wolf itself is NOT shown).",
    "AN ABANDONED SLED AND BUNDLE beside the road bend, half in a puddle.",
-   "THE SECOND WOLF COLUMN splashing along the drowned fence line from the upper left (the new road arm): wolf shapes and goblin torches in the shallows, large paw prints."
+   "THE SECOND WOLF COLUMN splashing along the drowned fence line from the left edge along a flooded field lane (the new road arm): wolf shapes and goblin torches in the shallows, large paw prints."
   ],
   "ikincil_tr": [
    "çamurda ve suda iri kurt izleri, sürü yatakları",
    "yol dönemecinde terk edilmiş kızak ve bohça",
    "fark: ikinci kurt akını sel basmış çit hattından (yeni kol) geliyor"
   ],
-  "ozet_tr": "Taşkın Çayırı: aynı çayır, günler sonra, fırtına ve sel. Odak: suya gömülmüş çit hattı ve yanık değirmen iskeleti (ışık huzmesi). İkincil: çamurda kurt izleri, terk edilmiş kızak, kapalı kapılı ambar-kale. Yol ve arazi ilk ziyaretle AYNI. Kale = köylülerin ambar-kalesi (G10; kapı kapalı, fırtına altında). YENİ YOL KOLU (G8e): sel değirmenin altındaki patikayı yıkmış; ikinci kol sol üstten batık çit hattı boyunca girer, kemerin sol yamacında ana yola katılır; ilk ziyaretin yolu aynı kalır.",
+  "ozet_tr": "Taşkın Çayırı: aynı çayır, günler sonra, fırtına ve sel. Odak: suya gömülmüş çit hattı ve yanık değirmen iskeleti (ışık huzmesi). İkincil: çamurda kurt izleri, terk edilmiş kızak, kapalı kapılı ambar-kale. Yol ve arazi ilk ziyaretle AYNI. Kale = köylülerin ambar-kalesi (G10; kapı kapalı, fırtına altında). YENİ YOL KOLU (G8e): sel değirmenin altındaki patikayı yıkmış; ikinci kol sol kenardan taşkın tarla yolundan girer, alt tarla kenarında ana yola katılır; ilk ziyaretin yolu aynı kalır.",
   "tek_cumle_tr": "Aynı çayır günler sonra fırtınayla taşmış; bu kez kurtlar batık çit hattından da iniyor.",
   "isik_en": "Dim cold stormy light from the UPPER LEFT through a break in the clouds, short soft shadows falling to the lower right (the same as the castle and tower sprites); a faint warm glow only at the lantern.",
   "video_en": [
@@ -315,46 +487,42 @@
    "kapıda fener titrer",
    "ıslak sancaklar dalgalanır"
   ],
+  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT: the MAIN lane enters at the lower-left corner, runs east along the bottom field edge, turns north at a field corner, runs east along a hedge, turns north again, runs east along the top hedge, turns south down the last field boundary and curves east and up to the courtyard on the upper right; the SECOND arm (the new flooded field lane) enters at the left edge lower in the middle, slopes gently down the left field and merges softly into the main lane on the bottom field edge; every turn is a rounded right angle; no other junctions, no forks, no crossings",
+  "yasak_daire": [
+   [
+    640,
+    895,
+    252
+   ]
+  ],
   "kollar_ek": {
-   "ust": {
+   "sol": {
     "bas": [
      [
       -100,
-      335
+      690
      ],
      [
-      250,
-      355
+      200,
+      725
      ],
      [
-      480,
-      368
+      400,
+      790
      ],
      [
-      640,
-      352
-     ],
-     [
-      760,
-      326
-     ],
-     [
-      860,
-      298
+      520,
+      850
      ]
     ],
-    "katil": 5
+    "katil": 6
    }
-  },
-  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT edge: the MAIN arm enters low at the lower left, climbs the left-centre and arches over the low grassy rise in the upper middle; the SECOND arm enters at the upper left, runs east just below the mill ruin along the half-sunken fence line (the new flooded track) and merges with the main arm on the climbing slope at the left of the arch; from there the single road arches over the rise, comes down the right-centre in a long soft curve and runs east along the bottom meadow to the courtyard on the right; no other junctions, no forks, no crossings",
-  "yasak_daire": [
-   [
-    855,
-    296,
-    270
-   ]
-  ]
+  }
  },
  "kopru": null,
- "yuva_deneme": 400
+ "yuva_deneme": 1500,
+ "kuyruk": [],
+ "sablon": "H",
+ "kale_konum": "sag ust",
+ "giris": "tam: sol-alt kose; donus: sol-alt kose + sol (ikinci kol)"
 }
