@@ -1145,6 +1145,7 @@ def _():
 # --- H2 ad tutarlılığı (dünya kitabı §6 onaylı tablo): yasak biçimler + izinli adlar, TR ve EN
 AD_YASAK_TR = [  # TR metinde İngilizce lakap/yer adı, eski yazım, yanlış ek, I./II. Çağ
     (r'Redclaw|Ironshield|Ravenseye|Anvilfist', 'EN lakap TR metinde'),
+    (r'Aylık Mühür|Mühür etkin|Aylık Muhur', 'abonelik adı "Hanedan Üyeliği" (mühür = Ferman ödülü)'),
     (r'\bSir\b|\bSor [A-ZİÇŞĞÜÖ]|\bSır [A-ZİÇŞĞÜÖ]', '"Sir"/"Sor" yerine "Sör" (TR)'),
     (r'Kuzgunların Geçidi|Kuzgun Geçit\b', 'Kuzgun Geçidi tek ad'),
     (r'\b(Misty|Swamp|Marsh|Fortress|Keep|Raven Pass|Pass of Ravens|Stone Bridge|Bone Throne|Raider Camp)\b', 'EN yer adı TR metinde'),
@@ -1154,6 +1155,7 @@ AD_YASAK_TR = [  # TR metinde İngilizce lakap/yer adı, eski yazım, yanlış e
 ]
 AD_YASAK_EN = [
     (r'Kızıl|Pençe|Demirkalkan|Kuzgungöz|Örsyumruk|Sör\b', 'TR lakap EN metinde'),
+    (r'Monthly Seal|Seal active|Monthly Muhur', 'subscription name is "Dynasty Membership"'),
     (r'\bSor [A-Z]|\bSır [A-Z]', '"Sor/Sır Aldric" yanlış: EN "Sir"'),
     (r'Pass of Ravens|Raven\'?s Pass|Misty Swamp|Redclaw.s (Keep|Fortress|castle)|Redclaw Fortress|Redclaw Castle|Elemental Temple', 'yer adı tek biçim'),
     (r'\bÇağ\b', 'Çağ EN metinde "Age"'),
@@ -1167,6 +1169,7 @@ AD_IZINLI = {  # anahtar -> (TR, EN) tam değer; kişi adı aynı, lakap/yer çe
     'stage.10': ('Taş Bekçiler', 'Stone Sentinels'), 'vaka.10': ('Taş Bekçiler', 'Stone Sentinels'),
     'stage.16': ('Kemik Taht', 'Bone Throne'), 'vaka.16': ('Kemik Taht', 'Bone Throne'),
     'donus.8': ('Kızıl Pençe Limanı', 'Redclaw Harbor'), 'donus.13': ('Demirciler Kasabası', 'Smiths’ Town'),
+    'mg.muhur': ('Hanedan Üyeliği', 'Dynasty Membership'),
     'hero.aldric': ('Sör Aldric Demirkalkan', 'Sir Aldric Ironshield'),
     'hero.sarya': ('Sarya Kuzgungöz', 'Sarya Ravenseye'),
     'hero.thorgar': ('Thorgar Örsyumruk', 'Thorgar Anvilfist'),
@@ -1204,6 +1207,8 @@ def _ad_tutarliligi():
                 for d, ne in AD_YASAK_EN:
                     if re.search(d, e): out.append(f'hikaye32 EN {n}: {ne}')
     except Exception as x: out.append(f'hikaye32 okunamadı: {x}')
+    for f in sorted(os.listdir(yol('magaza'))):  # mağaza metinleri kullanıcıya görünür (ürün kimliği muhur serbest)
+        if f.endswith('.md') and re.search(r'Aylık Mühür|Monthly Seal', oku('magaza/' + f)): out.append(f'magaza/{f}: abonelik adı "Hanedan Üyeliği / Dynasty Membership"')
     for f in ('kaynak/vakayiname.js', 'sunucu/functions/cekirdek/dunya.js'):
         t = oku(f)
         for d, ne in AD_YASAK_TR[:2]:

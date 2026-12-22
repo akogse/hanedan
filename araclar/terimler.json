@@ -152,17 +152,34 @@
    "sizinti": "EN \"Gems\" kaçağı yok (0), kural olarak yazıldı"
   },
   {
+   "id": "hanedan_uyeligi",
+   "tr": "Hanedan Üyeliği",
+   "en": "Dynasty Membership",
+   "yasak_tr": [
+    "Aylık Mühür",
+    "Mühür etkin"
+   ],
+   "yasak_en": [
+    "Monthly Seal",
+    "Seal active"
+   ],
+   "tanim": "Abonelik ürünü (300 elmas + 30 gün x 150). N173 KARAR: \"mühür\" Ferman ödül birimi olduğu için abonelik adında geçmez; ürün kimliği com.dynastysiege.muhur ve kod adı muhur oyuncuya görünmez, değişmez.",
+   "sizinti": "ESKİ: abonelik \"Aylık Mühür/Monthly Seal\" ile Ferman ödülü \"Mühür\" tek kelime iki kavram (giderildi)"
+  },
+  {
    "id": "muhur",
    "tr": "Mühür",
    "en": "Seal",
    "yasak_tr": [
-    "Ferman mührü"
+    "Ferman mührü",
+    "Aylık Mühür"
    ],
    "yasak_en": [
     "Stamp",
-    "Sigil"
+    "Sigil",
+    "Monthly Seal"
    ],
-   "tanim": "Ferman (kural modu) ödülü. Kule dalı \"Buz Mührü/Ice Seal\" ve \"Aslan Mührü/Lion Seal\" ayrı ADDIR (yetenek adı), para değil.",
+   "tanim": "Ferman (kural modu) ödülü. Kule dalı \"Buz Mührü/Ice Seal\" ve \"Aslan Mührü/Lion Seal\" ayrı ADDIR (yetenek adı), para değil. Abonelik ürünü \"Mühür\" DEĞİL, \"Hanedan Üyeliği\" (N173).",
    "sizinti": "muhur 21 kullanım: ferman mührü ile kule dalı mührü ve hikâye mührü (mektup) üç anlam"
   },
   {
