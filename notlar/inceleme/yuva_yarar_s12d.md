@@ -47,3 +47,10 @@ Kavşak (601,645) 300 birimde yuvalar: 4, 5, 7, 9, 17; dönemeç (1657,604): 11 
 
 ## Bot denge ölçümü (bölüm 24; araclar/bot32.py yeni `--yuva dosya.json` ölçüm seçeneği, oyun verisi değişmez)
 
+| koşu (bölüm 24, kozmetiksiz bot) | eski 20 yuva | yeni 17 yuva |
+|---|---|---|
+| normal (zorK=1), ilk zafer | d1 dengeli ZAFER, kale 30/30, kule 20/20 | d1 dengeli ZAFER, kale 30/30, kule 17/17 |
+| zorK=1,5, 10 strateji (--hepsi) | 4 zafer (d1 30/30, d5 30/30, d7 14/30, d9 20/30); 3 yenilgi; 3 HATA | 4 zafer (d1 28/30, d5 4/30, d7 30/30, d9 29/30); 3 yenilgi; 3 HATA |
+| zorK=2,0 | KALAN (akşam; ağır, mesai dışı) | KALAN |
+
+Sonuç: 20 -> 17 yuva denge ölçüsünde fark yaratmadı (zafer sayısı aynı, kale canı dalgalanması gürültü düzeyinde; yeni düzende d5 sınırda 4/30). Not: bot her yuvayı doldurur (20/20, 17/17): "hiç seçilmeyen yuva" bu bot için bilgi vermez; yuva yararlılığı menzil ölçüsüyle (üstte) yapıldı. ESKİ HATA (düzenden bağımsız, her iki koşuda aynı): zorK=1,5'te HATA panelinde `Cannot read properties of undefined (reading 'texture')` (figurUstu/drawBars, d2/d6/d10): ayrı hata bulgusu, inceleyen/hata kolu bakmalı.
