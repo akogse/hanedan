@@ -6,6 +6,15 @@ import harita_denetim as HD, harita_tuval as TV
 KOK = HD.KOK
 GUN = {'gun1': [14, 10, 4], 'gun2': [16, 8, 7, 15, 1, 9, 11, 13]}
 ALAN = {14: ([60, 1110], 'öneri A (onay_bekleyen "Tasarım kararı"): alan [60,1110]; alt kol girişi alt menünün arkasında başlar')}   # onaya bağlı; onay gelmezse mevcut alan (-36,1320)
+def hikaye_bolumu(no, en=False):
+    """N189: dönüş haritasının bölüm anlatısı (araclar/hikaye_dolgu.json; anahtar = bölüm no = 2*harita). Yoksa 'ANLATI YOK' uyarısı: inceleyen onaylamadan paket gönderilmez."""
+    try: H = json.load(open(os.path.join(KOK, 'araclar', 'hikaye_dolgu.json'), encoding='utf-8'))
+    except Exception: H = {}
+    h = H.get(str(2 * no))
+    if not h: return f"> **ANLATI YOK**: bölüm {2 * no} için `araclar/hikaye_dolgu.json` girdisi yok (3 cümle + nesne listesi: hikaye32.py'den çıkarılıp inceleyen onayına sunulacak). Bu paket anlatısız GÖNDERİLMEZ."
+    if en: return '> THE STORY OF THIS MAP: ' + ' '.join(h['en']) + '\n>\n> (Object list, TR: ' + ' '.join(h['nesneler']) + ' ' + h['yok'] + ')'
+    return '> BU HARİTANIN HİKÂYESİ: ' + ' '.join(h['tr']) + '\n>\n' + '\n'.join('> - ' + n for n in h['nesneler']) + '\n> - YOK: ' + h['yok'] + '\n> - ' + h['atmosfer']
+
 HAVA_TR = {'gece': 'gece', 'firtina': 'fırtına', 'kis': 'kış'}
 
 def kol_metni(d, en=False):
@@ -55,10 +64,15 @@ def istem(no, d, pre, hava, N, alan_not):
 İsteğe bağlı: `{pre}_oyun_alani_1536.jpg` (görüş dışı karartılmış).
 {('NOT (alan bandı): ' + alan_not) if alan_not else ''}
 
+## Hikâye dolgusu (N189: istemin BAŞINA konur; inceleyen onayı: {'bekliyor' if 'ANLATI YOK' in hikaye_bolumu(no) else 'bkz. hikaye_dolgu.json durum'})
+{hikaye_bolumu(no)}
+
 ## İstem (Türkçe)
 {tr}
 
-## Prompt (English)
+## Prompt (English; BAŞINA yukarıdaki 'THE STORY OF THIS MAP' eklenir)
+{hikaye_bolumu(no, True)}
+>
 {en}
 
 ## Çıktı kuralı

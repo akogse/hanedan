@@ -215,3 +215,9 @@ Uygulama: öneri VERİ olarak TABLO girdisine yazılır: `alan` (kamera hemen ku
 
 ## s7 "yüzen beyaz kule": KARE BEKLENİYOR
 İnceleyenin gördüğü karenin adı/oranı gelene kadar kapalı. Bilinen: 4:3/16:9 karesinde o nokta kale görselinin sağ burcu (kesin), 19,5:9'da düz şerit (kule yok); ayrıntı `harita_denetim.md` s7 tablosu ve `11c1/nokta/`. Kare gelirse `python -E araclar/harita_nokta.py 13 X Y` ile aynı noktaya bakılır.
+
+## Yuva yeniden düzeni s12 dönüş (bölüm 24) ve yuva yararlılık denetimi (N187/N188; ONAY BEKLİYOR)
+- Denetim: `python -E araclar/yuva_yarar.py --yaz` -> `notlar/inceleme/yuva_yarar.md` (34 harita; menzil kodtan; GEREKSIZ = okçu sev.1 menzilinde yolun <%8'i ya da kışla toplanma noktası yola ulaşamıyor). Ölçülen: dönüş/tam haritaların çoğunda 1-10 GEREKSIZ yuva ve plaka+20 çakışması (tabloda sütunlar). s12 dönüş: 6 GEREKSIZ + 6 çakışma çifti + 1 kale kutusuna binen yuva.
+- s12 dönüş ÖNERİSİ (`yuva_yarar_s12d.md`, `paket11/11c1b/yeni_yuva_s12d.json`): 20 -> 17 yuva (4 taşınır, 3 kalkar, 2 yana 12 birim); kural ihlali 0. Kaldırılan yuva numaraları SONDADIR (18, 19, 20): diğer yuva indeksleri değişmez (TABLO.spots sırası, 'canli', ates vb. etkilenmez). Uygulama = TABLO.spots değişimi + yeni boyalı görsel BİRLİKTE (görsel gelmeden uygulanırsa plaka ile yuva uyuşmaz): 11c-1b görseli gelince bağlanır.
+- Denge: bot32 bölüm 24, `--yuva` ölçüm seçeneği (oyun verisi değişmez): eski 20 yuva ve yeni 17 yuva ilk stratejide (dengeli) ZAFER, kale 30/30 (iki düzende de). Zorlaştırılmış koşular (zorK=1.5/2.0, --hepsi) bkz. yuva_yarar_s12d.md (akşam/KALAN işaretleri orada).
+- Serbest yerleştirme (ızgara): KULLANICI KARARI, bu işte ele alınmadı.

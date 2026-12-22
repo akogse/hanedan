@@ -40,10 +40,10 @@ def gorus_bandi(d, sinif):
     x0, x1 = 1152 - gx, 1152 + gx
     return (max(0, x0) * F, (cy - gy - GY) * F if cy - gy > GY else 0, min(2304, x1) * F, (cy + gy - GY) * F if cy + gy < GY + 1536 else H_PX), (x0 * F, (cy - gy - GY) * F, x1 * F, (cy + gy - GY) * F)
 
-def kale_kutusu(d):
+def kale_kutusu(d, pay=0):
     """oyundaki kale görselinin kapladığı kutu (ankraj = köprü ayağı; yol soldan geldiği için ayna yok): (x0,y0,x1,y1) doku pikseli"""
     G = d['kale']; ax, ay = d['ankraj'] or d['castle']
-    return px(ax - KALE_KOP[0] * G, ay - KALE_KOP[1] * G) + px(ax + (1 - KALE_KOP[0]) * G, ay + (1 - KALE_KOP[1]) * G)
+    return px(ax - KALE_KOP[0] * G - pay, ay - KALE_KOP[1] * G - pay) + px(ax + (1 - KALE_KOP[0]) * G + pay, ay + (1 - KALE_KOP[1]) * G + pay)
 
 def serit(dr, c, genislik, renk):
     """kalın yol şeridi: yoğun noktalara daire basılır (PIL çizgi birleşimi dişli kalıyordu)"""
@@ -58,13 +58,14 @@ def yazi(dr, xy, t, boy=40, renk=(255, 255, 255)):
 def plaka_elips(x, y, k=1.0):
     cx, cy = px(x, y + 24); return (cx - PLAKA[0] * F / 2 * k, cy - PLAKA[1] * F / 2 * k, cx + PLAKA[0] * F / 2 * k, cy + PLAKA[1] * F / 2 * k)
 
-def uret(anahtar, klasor, onek, alan=None, ex=None):
+def uret(anahtar, klasor, onek, alan=None, ex=None, spots=None, kale_pay=0, sahne_yol=None):
     V = HD.veri(); d = V[anahtar]; os.makedirs(klasor, exist_ok=True)
     if alan: d = dict(d, alan=list(alan))
     if ex is not None: d = dict(d, ex=ex)
-    sahne = Image.open(os.path.join(KOK, 'assets', d['img'] + '.webp')).convert('RGB')
+    if spots is not None: d = dict(d, spots=[tuple(q) for q in spots])
+    sahne = Image.open(sahne_yol or os.path.join(KOK, 'assets', d['img'] + '.webp')).convert('RGB')
     if sahne.size != (W_PX, H_PX): sahne = sahne.resize((W_PX, H_PX), Image.LANCZOS)
-    yol = yol_noktalari(d); kk = kale_kutusu(d)
+    yol = yol_noktalari(d); kk = kale_kutusu(d, kale_pay)
     bandlar = {ad: gorus_bandi(d, sn) for ad, sn, _ in SIN}
     # 1) referans düzen
     im = sahne.copy().convert('RGBA'); ov = Image.new('RGBA', im.size, (0, 0, 0, 0)); dr = ImageDraw.Draw(ov)

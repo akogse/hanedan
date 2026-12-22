@@ -1,0 +1,26 @@
+{
+ "24": {
+  "ad_tr": "Kuşatma Hendekleri",
+  "ad_en": "Siege Trenches",
+  "durum": "ONAY BEKLİYOR (inceleyen)",
+  "kaynak": "araclar/hikaye32.py bölüm 22 (post), 23, 24 (pre); N189 inceleyen yönergesi",
+  "tr": [
+   "Kuzey Kalesi, Aldric'in dedesinin evi, 22. bölümde düştü: Aldric halkı tahliye ederken yolu tuttu, sancağı indirdi ama yere düşürmedi.",
+   "Şimdi kalenin enkazını Varhol Komutanı (Kemik Kral'ın ölü şövalyesi) ve Iskar tutuyor; sahne kış alacakaranlığı.",
+   "Ölü ordu karlı yamaçlara zikzak kuşatma hendekleri kazmış: bu harita, tahliye yolunu o hendeklerin gölgesinde geri almaya çalışan Aldric'in savunma hattıdır."
+  ],
+  "en": [
+   "The North Keep, home of Aldric's grandfather, fell in stage 22: Aldric held the road while the people were evacuated, and he lowered his banner but never let it touch the ground.",
+   "Now the Varhol Commander (the Bone King's dead knight) and Iskar hold the ruins of the keep, in a winter dusk.",
+   "The dead army has dug zigzag siege trenches into the snowy slopes: this map is Aldric's defence line on the evacuation road, in the shadow of those trenches."
+  ],
+  "nesneler": [
+   "(a) KUŞATMA HENDEKLERİ (adın kaynağı): zikzak hendek hatları, karla dolmuş, buz tutmuş ahşap destekli siperler, sivri kazık sıraları; hendek ağızlarında paslı KARA Varhol kalkanları ve kemikten işaret direkleri (soluk buz-mavisi büyü ışıltısı, AZ).",
+   "(b) TAHLİYENİN İZİ: yol kenarlarında terk edilmiş köylü arabaları ve el kızakları, düşmüş bohçalar, kırık fener, karda kalabalığın ayak izleri kaleden SOLA (geri) doğru.",
+   "(c) KALENİN DÜŞÜŞÜ (arka plan suru): yanık gedik, çökmüş burç, hâlâ tüten duman; surdaki sancaklar yırtık MAVİ zeminli ALTIN ASLAN (krallık rengi). KIZIL RENK YOK: gelen resimdeki kızıl sancaklar Kızıl Pençe'yi çağrıştırıyor, bu bölümün düşmanı Varhol, kızılı kaldır.",
+   "(d) ALDRIC'İN SAVUNMA ARTIĞI: devrik krallık barikatı, kırık mızrak ve ok kümeleri."
+  ],
+  "yok": "kan, ceset, yaralı, silah dışı gore YOK (13+). Kemik yalnız Varhol işaret direklerinde ve hendekte birkaç eski kemik. Yazı/logo yok. Yol, plaka ve kale kutusunun ÜSTÜNE nesne konmaz; yalnız boşluklar ve kenarlar (yoğunluk kenarlara doğru artar, merkez oyun alanı okunur).",
+  "atmosfer": "kış alacakaranlığı, soğuk ışık KORUNUR (gelen prototipin ışığı)."
+ }
+}
