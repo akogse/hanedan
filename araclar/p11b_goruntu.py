@@ -13,7 +13,7 @@ KOK = K.KOK
 HTML, ETIKET = sys.argv[1], sys.argv[2]
 SEC = sys.argv[3].split(',') if len(sys.argv) > 3 else ['harita']
 CIK = os.path.join(KOK, 'notlar', 'inceleme', 'kullanici_gorsel')
-BOY = (932, 430)
+BOY = tuple(int(v) for v in os.environ.get('EKRAN', '932x430').split('x'))
 KOZ_JS = open(os.path.join(KOK, 'kaynak', 'kozmetik.js'), encoding='utf-8').read().replace('var Kozmetik =', 'window.Kozmetik =', 1)
 KUCUK_PARCA = os.environ.get('KIRPIK')  # "x0,y0,x1,y1;..." oyun birimi (932x430)
 
@@ -26,9 +26,9 @@ def yaz(im, yol):
 
 def kaydet(png, ad, kirpik):
     im = Image.open(png).convert('RGB'); k = im.width / BOY[0]
-    yaz(im, os.path.join(CIK, f'p11b_{ad}_{ETIKET}.jpg'))
+    yaz(im, os.path.join(CIK, f'p11b_{ad}_{ETIKET}{"" if BOY[0] == 932 else "_" + str(BOY[0])}.jpg'))
     for i, (x0, y0, x1, y1) in enumerate(kirpik):
-        yaz(im.crop((int(x0 * k), int(y0 * k), int(x1 * k), int(y1 * k))), os.path.join(CIK, f'p11b_{ad}_{ETIKET}_kirpik{i + 1}.jpg'))
+        yaz(im.crop((int(x0 * k), int(y0 * k), int(x1 * k), int(y1 * k))), os.path.join(CIK, f'p11b_{ad}_{ETIKET}{"" if BOY[0] == 932 else "_" + str(BOY[0])}_kirpik{i + 1}.jpg'))
 
 def main():
     srv = K.Sunucu(('127.0.0.1', 0), functools.partial(K.Sessiz, directory=KOK))
@@ -96,18 +96,18 @@ def main():
             ctx.close()
         if 'menzil' in SEC:
             ctx, pg, hata = yeni()
-            pg.evaluate("(sid)=>{const s=P(); s.snapshot=null; s.tutorialDone=new Proxy({},{get:()=>true,set:()=>true}); s.seenTowers=Object.keys(oe); s.seenEnemies=Object.keys(Te); s.rehber={ilk:1,z1:1,z2:1,z3:1,z4:1,z5:1,z6:1,z7:1,z8:1,hz:1,el:1,vaka:1}; const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Battle',{stageId:sid});}", 16)
+            pg.evaluate("(sid)=>{window.basarimKontrol=()=>{}; const s=P(); s.snapshot=null; s.tutorialDone=new Proxy({},{get:()=>true,set:()=>true}); s.seenTowers=Object.keys(oe); s.seenEnemies=Object.keys(Te); s.rehber={ilk:1,z1:1,z2:1,z3:1,z4:1,z5:1,z6:1,z7:1,z8:1,hz:1,el:1,vaka:1}; const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Battle',{stageId:sid});}", 16)
             pg.wait_for_function("(()=>{const b=window.__game.scene.getScene('Battle'); return !!(b&&b.stage&&b.stage.buildSpots&&!b.load.isLoading()&&b.cameras.main.alpha>0.99)})()", timeout=90000); pg.wait_for_timeout(3500)
             pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle'); b.gold=9999; b.build(0,'archer'); setTimeout(()=>b.openTowerMenu(0),1500)}")
             pg.wait_for_timeout(5000)
             xy = pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle'),t=b.towers[0],cam=b.cameras.main;return {x:(t.x-cam.worldView.x)*cam.zoom,y:(t.y-cam.worldView.y)*cam.zoom,W:window.__game.scale.width}}")
             k = BOY[0] / xy['W']; x, y = xy['x'] * k, xy['y'] * k
-            cek(pg, hata, 'menzil', 300, [(max(0, x - 260), max(0, y - 190), min(932, x + 260), min(430, y + 150))])
+            cek(pg, hata, 'menzil', 300, [(max(0, x - 260), max(0, y - 190), min(932, x + 260), min(430, y + 150)), (500, 0, 700, 80)])
             ctx.close()
         if 'kizilay' in SEC:
             ctx, pg, hata = yeni(True)
             pg.evaluate("()=>{Kozmetik.satinAlindi(P(),'efsane_kizil_ay'); Kozmetik.setKusan(P(),'kizil_ay'); j()}")
-            pg.evaluate("(sid)=>{const s=P(); s.snapshot=null; s.tutorialDone=new Proxy({},{get:()=>true,set:()=>true}); s.seenTowers=Object.keys(oe); s.seenEnemies=Object.keys(Te); s.rehber={ilk:1,z1:1,z2:1,z3:1,z4:1,z5:1,z6:1,z7:1,z8:1,hz:1,el:1,vaka:1}; const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Battle',{stageId:sid});}", 5)
+            pg.evaluate("(sid)=>{window.basarimKontrol=()=>{}; const s=P(); s.snapshot=null; s.tutorialDone=new Proxy({},{get:()=>true,set:()=>true}); s.seenTowers=Object.keys(oe); s.seenEnemies=Object.keys(Te); s.rehber={ilk:1,z1:1,z2:1,z3:1,z4:1,z5:1,z6:1,z7:1,z8:1,hz:1,el:1,vaka:1}; const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Battle',{stageId:sid});}", 5)
             pg.wait_for_function("(()=>{const b=window.__game.scene.getScene('Battle'); return !!(b&&b.stage&&b.stage.buildSpots&&!b.load.isLoading()&&b.cameras.main.alpha>0.99)})()", timeout=90000); pg.wait_for_timeout(3000)
             pg.evaluate("""([T,S])=>{const b=window.__game.scene.getScene('Battle'); b.gold=999999; const k=b.castle; const sp=b.stage.buildSpots.map((s,i)=>({i,d:Math.hypot(s.x-k.x,s.y-k.y)})).sort((a,c)=>a.d-c.d).slice(0,6);
               sp.forEach((o,n)=>{ const t=b.placeTower(o.i,T[n],1); for(let l=1;l<S[n];l++){ t.level=l+1; } t.applyArt(); })}""", [['barracks', 'frost', 'storm', 'barracks', 'frost', 'storm'], [1, 2, 3, 3, 1, 2]])

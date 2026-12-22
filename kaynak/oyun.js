@@ -17987,7 +17987,9 @@ class _s extends Phaser.Scene {
       let dalgaY = Kutu(this, PX, GY + GH / 2 - 62, G(e.sonsuz ? m("map.endlessWaves", { n: P().sonsuzRekor ?? 0 }) : m("map.waves", { n: e.waves?.length ?? ya(e.id) })), "baslikAltin", { kok: [0.5, 0.5], harf: 3, golge: [0, 2, "#000", 5, !1, !0] });
       dalgaY.setStroke("#05070d", 8); // açık mavi plakada altın yazı okunsun
       {
-        if (M("z_fiyat_plakasi")) {
+        if (M("plaka_hap")) {
+          t.add([z3Dilim(this, dalgaY.x, dalgaY.y, Math.ceil(dalgaY.displayWidth + 2 * 30), 66, "plaka_hap"), dalgaY]);
+        } else if (M("z_fiyat_plakasi")) {
           let pw = Math.ceil(dalgaY.displayWidth / 0.62);
           t.add([this.add.nineslice(dalgaY.x, dalgaY.y, "z_fiyat_plakasi", void 0, pw, 84, 40, 40, 28, 28), dalgaY]);
         } else {
@@ -18113,8 +18115,11 @@ class _s extends Phaser.Scene {
               sigdir(et, 280);
               // yazı seçili madalyonun altında; önizlemenin dışına taşmaz
               et.setX(Phaser.Math.Clamp(x, PX - GW / 2 + et.displayWidth / 2 + 24, PX + GW / 2 - et.displayWidth / 2 - 24));
+              if (M("plaka_hap")) mk.add([z3Dilim(this, et.x, et.y, Math.ceil(et.displayWidth + 2 * 26), 52, "plaka_hap"), et]);
+              else {
               let lv = this.add.graphics();
               (lv.fillStyle(0, 0.62), lv.fillRoundedRect(et.x - et.displayWidth / 2 - 16, et.y - 19, et.displayWidth + 32, 38, 19), lv.lineStyle(1.5, 13081150, 0.7), lv.strokeRoundedRect(et.x - et.displayWidth / 2 - 16, et.y - 19, et.displayWidth + 32, 38, 19), mk.add([lv, et]));
+              }
             }
             let zn = this.add.zone(x, y + 10, 112, 124).setInteractive({ useHandCursor: !0 });
             (zn.on("pointerup", () => {
@@ -18395,11 +18400,20 @@ class _s extends Phaser.Scene {
       if (!e.sonsuz)
         for (let [ik, n, yon, renk] of [["ikon_hazine", P().treasure ?? 0, -1, "keseAltin"], ["ikon_elmas", P().diamonds ?? 0, 1, "keseElmas"]]) {
           // N151: sayı plakasız havada durmaz; plaka yazıya göre büyür, simge plakanın solunda
+          if (M("plaka_fiyat_uzun")) {
+            // N182 kalan: simge plakanin sol yuvarlak yuvasinda (uc parcali plaka)
+            let pl = Plaka(this, 0, 0, "plaka_fiyat_uzun", sayiYaz(n), renk, { px: Math.round(OKUMA_PX * YK), kontur: ["#05070d", 5], enAz: 80 }),
+              pw = pl.gen;
+            pl.x = LX + yon * 292 + (yon > 0 ? pw / 2 - 52 : -pw / 2 + 50 - 24);
+            pl.y = -7;
+            t.add([pl, wt(C(this, pl.x + pl.ikonX, pl.y, ik, 1), pl.ikonBoy * 0.86)]);
+          } else {
           let pl = Plaka(this, 0, 0, "z_fiyat_plakasi", sayiYaz(n), renk, { px: Math.round(OKUMA_PX * YK), kontur: ["#05070d", 5], enAz: 80 }),
             pw = pl.getBounds().width;
           pl.x = LX + yon * 292 + yon * (pw / 2 - (yon > 0 ? 20 : 50));
           let sim = wt(C(this, pl.x - pw / 2 - 28, 0, ik, 1), 48);
           t.add([pl, sim]);
+          }
         }
       if (M("brf_dugme_savas")) {
         sb = this.add.container(BX, BY);
@@ -26341,7 +26355,8 @@ class Os extends Phaser.Scene {
         }),
         rz = this.add.graphics(),
         t = this.add.text(38, 40, this.b.speed + "×", { ...rolStil("deger_altin") }).setOrigin(0.5);
-      (rz.fillStyle(0, 0.5), rz.fillRoundedRect(38 - 31, 40 - 17, 66, 38, 19), rz.fillStyle(526116, 1), rz.fillRoundedRect(38 - 33, 40 - 19, 66, 38, 19), rz.lineStyle(2.5, 14200904, 1), rz.strokeRoundedRect(38 - 33, 40 - 19, 66, 38, 19));
+      if (M("plaka_hap")) rz = z3Dilim(this, 38, 40, 78, 42, "plaka_hap");
+      else (rz.fillStyle(0, 0.5), rz.fillRoundedRect(38 - 31, 40 - 17, 66, 38, 19), rz.fillStyle(526116, 1), rz.fillRoundedRect(38 - 33, 40 - 19, 66, 38, 19), rz.lineStyle(2.5, 14200904, 1), rz.strokeRoundedRect(38 - 33, 40 - 19, 66, 38, 19));
       (e.add([rz, t]),
         (this.speedBtn = { setLabel: (s) => t.text !== s && t.setText(s) }),
         hs(this, HX[1], 78, 132, "ikon_duraklat", () => this.openPause()));

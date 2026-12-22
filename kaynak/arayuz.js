@@ -113,9 +113,61 @@ function TekSatirEni(sc, t) {
   ham.destroy();
   return en;
 }
+// N182 kalan: UC PARCALI (sol uc / orta / sag uc) plaka. 4:1 suslu uclu plakalar nineslice'ta bozulur: uclar sabit olcekte (olcek = yukseklik / kaynak yuksekligi),
+// yalniz araligi (orta) yatay uzar. Yalniz plaka_hap ve plaka_fiyat_uzun icin; z_fiyat_plakasi nineslice kullanimlari degismedi.
+// parca: [kaynakX0, kaynakX1, uzar?]. fiyat_uzun: sol uc+sus (0-300), uzar 300-340, ust/alt orta suslemesi sabit (340-545), uzar 545-700, sag uc (700-800).
+const Z3 = {
+  plaka_hap: { w: 800, h: 200, yuva: 0, parca: [[0, 100, 0], [100, 700, 1], [700, 800, 0]] },
+  plaka_fiyat_uzun: { w: 800, h: 200, yuva: 1, ik: 0, parca: [[0, 300, 0], [300, 340, 1], [340, 545, 0], [545, 700, 1], [700, 800, 0]] },
+};
+// (x, y) plakanin ortasi; w, h gorunen olcu. Parcalar 0.5 px ust uste biner (dikis cizgisi olmasin). Donus: container (.z3 = true)
+function z3Dilim(sc, x, y, w, h, key) {
+  let c = Z3[key],
+    k = h / c.h,
+    tx = sc.textures.get(key),
+    sabit = c.parca.reduce((a, p) => a + (p[2] ? 0 : p[1] - p[0]), 0) * k,
+    uzar = c.parca.reduce((a, p) => a + (p[2] ? p[1] - p[0] : 0), 0),
+    ek = Math.max(0, w - sabit),
+    kc = sc.add.container(x, y),
+    px = -Math.max(w, sabit) / 2;
+  c.parca.forEach((p, i) => {
+    let ad = "z3_" + i;
+    if (!tx.has(ad)) tx.add(ad, 0, p[0], 0, p[1] - p[0], c.h);
+    let pw = p[2] ? (ek * (p[1] - p[0])) / uzar : (p[1] - p[0]) * k;
+    kc.add(sc.add.image(px - 0.25, 0, key, ad).setOrigin(0, 0.5).setDisplaySize(pw + 0.5, h));
+    px += pw;
+  });
+  kc.z3 = !0;
+  return kc;
+}
+function Plaka3(sc, x, y, gorsel, metin, rol, o = {}) {
+  let cf = Z3[gorsel],
+    [x0, y0, x1, y1] = YUVALAR[gorsel][cf.yuva],
+    t = Kutu(sc, 0, 0, metin, rol, { ...o, kok: [0.5, 0.5], hiza: "center" }),
+    satir = t.height / t.getWrappedText().length,
+    H = Math.max(o.enAz ?? 0, Math.ceil((t.height - 0.44 * satir) / (y1 - y0)) + 8),
+    k = H / cf.h,
+    kapSol = x0 * cf.w * k,
+    kapSag = (1 - x1) * cf.w * k,
+    sabit = cf.parca.reduce((a, p) => a + (p[2] ? 0 : p[1] - p[0]), 0) * k,
+    W = Math.ceil(Math.max(o.gen ?? 0, kapSol + kapSag + t.width + H * 0.3, sabit)),
+    c = sc.add.container(x, y);
+  if (M(gorsel)) c.add(z3Dilim(sc, 0, 0, W, H, gorsel));
+  t.setPosition((o.dx ?? 0) + (kapSol - kapSag) / 2, ((y0 + y1) / 2 - 0.5) * H);
+  c.add(t);
+  c.yazi = t;
+  c.yuk = H;
+  c.gen = W;
+  if (cf.ik !== void 0) {
+    let [a0, , a1] = YUVALAR[gorsel][cf.ik];
+    ((c.ikonX = -W / 2 + ((a0 + a1) / 2) * cf.w * k), (c.ikonBoy = (YUVALAR[gorsel][cf.ik][2] - a0) * cf.w * k));
+  }
+  return c;
+}
 // içerik kadar görsel kutu: yazı görselin iç yuvasında ortalanır, kutu yazıya göre boyanır (enAz altına inmez).
 // Yükseklik geçidin ölçtüğü mürekkep kutusundan hesaplanır (satır boşluğu yuvaya sayılmaz). (x, y) görselin ortası.
 function Plaka(sc, x, y, gorsel, metin, rol, o = {}) {
+  if (Z3[gorsel] && M(gorsel)) return Plaka3(sc, x, y, gorsel, metin, rol, o);
   let [x0, y0, x1, y1] = YUVALAR[gorsel][o.yuva ?? 0],
     t = Kutu(sc, 0, 0, metin, rol, { ...o, kok: [0.5, 0.5], hiza: "center" }),
     satir = t.height / t.getWrappedText().length,
