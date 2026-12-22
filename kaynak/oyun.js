@@ -11992,7 +11992,7 @@ const DUGME_YAZI = "#fbe3a6";
 const DUGME_KONTUR = { blue: "#0a163e", red: "#3c0808", stone: "#111722", dark: "#111722", gold: "#3a2206" };
 function dugmeYazisi(t, plaka, renk) {
   t.__konturRenk = DUGME_KONTUR[renk];
-  let boy = Math.max(YAZI_TABAN, Math.round(plaka * 0.55));
+  let boy = YAZI_TABAN; // N171: dugme_yazisi rolü tek boy; boy plakadan türemez, plaka yazıya göre büyür
   t.setFontSize(boy);
   t.setFontStyle("800");
   t.setColor(DUGME_YAZI);
@@ -17906,10 +17906,8 @@ class _s extends Phaser.Scene {
         topH = () => satir.reduce((a, q) => a + q.height + 2, -2),
         sigar = () => topH() <= bAlt - bUst;
       // "Takviyeler" başlığının üstüne taşan satır olmaz: sığmazsa önce meydan, en son ganimet odağı satırı düşer
-      for (let q of [...satir].filter((q) => q.meyS || q.odS)) if (!sigar() && (bAlt - bUst) / (topH() + 2 * satir.length) < 0.74) (q.destroy(), satir.splice(satir.indexOf(q), 1)); // hafif küçültmeyle sığıyorsa bilgi düşmez
-      // kalanlar (olay, hava) yine sığmıyorsa hepsi aynı oranda küçülür: şeride binmez, bilgi düşmez
-      let oran = Math.min(1, (bAlt - bUst) / (topH() + 2 * satir.length));
-      oran < 1 && satir.forEach((q) => q.setScale(q.scaleX * oran));
+      // N171: yazı küçültülmez; sığmayana dek önce meydan, sonra ganimet odağı satırı düşer (bilgi brifingin başka yerinde de var)
+      for (let q of [...satir].filter((q) => q.meyS || q.odS)) if (!sigar()) (q.destroy(), satir.splice(satir.indexOf(q), 1));
       let yk = (bUst + bAlt) / 2 - satir.reduce((a, q) => a + q.displayHeight + 2, -2) / 2;
       for (let q of satir) (q.setY(yk), (yk += q.displayHeight + 2));
       let b0 = bUst;
@@ -19138,21 +19136,20 @@ class _s extends Phaser.Scene {
       let LX = -PW / 2 + 250,
         LW = 380;
       if (this.textures.exists("hazinedar_portre")) {
-        let hp = this.add.image(LX, -PH / 2 + 300, "hazinedar_portre");
+        let hp = this.add.image(LX, -PH / 2 + 245 + 40, "hazinedar_portre");
         hp.setScale(LW / hp.width);
         let mk = this.make.graphics({}, !1),
           sync = () => {
             let mx = e.getWorldTransformMatrix();
-            (mk.clear(), mk.fillStyle(16777215), mk.fillRoundedRect(mx.tx + (LX - LW / 2) * mx.scaleX, mx.ty + (-PH / 2 + 300 - 190) * mx.scaleY, LW * mx.scaleX, 380 * mx.scaleY, 18 * mx.scaleX));
+            (mk.clear(), mk.fillStyle(16777215), mk.fillRoundedRect(mx.tx + (LX - LW / 2) * mx.scaleX, mx.ty + (-PH / 2 + 110) * mx.scaleY, LW * mx.scaleX, 270 * mx.scaleY, 18 * mx.scaleX));
           };
         (sync(), this.events.on("postupdate", sync), hp.on("destroy", () => this.events.off("postupdate", sync)), hp.setMask(mk.createGeometryMask()), e.add(hp));
         let cer = this.add.graphics();
-        (cer.lineStyle(4, 14200904, 1), cer.strokeRoundedRect(LX - LW / 2, -PH / 2 + 110, LW, 380, 18), e.add(cer));
+        (cer.lineStyle(4, 14200904, 1), cer.strokeRoundedRect(LX - LW / 2, -PH / 2 + 110, LW, 270, 18), e.add(cer));
       }
-      e.add(this.add.text(LX, -PH / 2 + 520, G(m("mg.hazinedar")), { ...rolStil("baslik_altin") }).setOrigin(0.5).setLetterSpacing(2));
-      let soz = this.add.text(LX, -PH / 2 + 560, m("mg.soz", hk()), { ...z(28, "#e2dac6", "700"), fontStyle: "italic 700", align: "center", wordWrap: { width: LW, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0);
+      e.add(this.add.text(LX, -PH / 2 + 412, G(m("mg.hazinedar")), { ...rolStil("baslik_altin") }).setOrigin(0.5).setLetterSpacing(2));
+      let soz = this.add.text(LX, -PH / 2 + 452, m("mg.soz", hk()), { ...z(28, "#e2dac6", "700"), fontStyle: "italic 700", align: "center", wordWrap: { width: LW, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0);
       // web demosunda altta fiyat notu var: söz ona binmez
-      if (demoOdeme()) soz.setScale(Math.min(1, (PH - 718) / soz.height));
       e.add(soz);
       // sekmeler
       let RX = -PW / 2 + 480,
@@ -19164,15 +19161,15 @@ class _s extends Phaser.Scene {
         ["ayricalik", m("mg.sekAyricalik")],
       ];
       sek.forEach(([k, ad], i) => {
-        let b = F(this, RX + RW / 2 - 170 + i * 340, -PH / 2 + 112, 320, 76, ad, () => k !== sekme && (V("ui_tik"), this.closeModal(), this.magaza(k)), k === sekme ? "gold" : "stone", { size: 28 });
+        let b = F(this, RX + RW / 2 - 170 + i * 340, -PH / 2 + 132, 320, 76, ad, () => k !== sekme && (V("ui_tik"), this.closeModal(), this.magaza(k)), k === sekme ? "gold" : "stone", { size: 28 });
         b.setAlpha(k === sekme ? 1 : 0.62).setScale(k === sekme ? 1.04 : 0.96);
         e.add(b);
       });
       let fiyat = magazaFiyati;
       if (sekme === "hazine") {
         // başlangıç paketi afişi (bir kez)
-        let AY = -PH / 2 + 262,
-          AH = 210;
+        let AY = -PH / 2 + 272,
+          AH = 190;
         if (Gelir.baslangicSatista(P(), Date.now())) {
           if (this.textures.exists("baslangic_paketi_afisi")) {
             let af = this.add.image(RX + RW / 2, AY, "baslangic_paketi_afisi");
@@ -19275,7 +19272,7 @@ class _s extends Phaser.Scene {
           bag(RX + RW / 2 + 260, PH / 2 - 92, m("mg.abonelikYonet"), () => Odeme.yonet());
         }
       }
-      demoOdeme() && e.add(kutu(this.add.text(LX, PH / 2 - 150, m("mg.demo"), { ...z(28, "#9aa3b8", "700"), align: "center" }).setOrigin(0.5, 0), LW, 70, 24));
+      demoOdeme() && e.add(kutu(this.add.text(LX, PH / 2 - 172, m("mg.demo"), { ...z(28, "#9aa3b8", "700"), align: "center" }).setOrigin(0.5, 0), LW, 120, 39));
       return (e.add(ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())), [e]);
     }));
   }
