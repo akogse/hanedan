@@ -16239,29 +16239,44 @@ class _s extends Phaser.Scene {
   }
   minScroll() {
     // genişletilmiş haritada sola, krallığın dış ormanına doğru da kayılır
-    return this.dunyaGenis ? -380 : 0;
+    // N176-2: geniş harita yoksa (geç yüklenen doku) ilk düğüm sol kenarda yarım kalmasın: kaydırma sınırı en soldaki düğümün tam görüneceği yere uzar
+    if (this.dunyaGenis) return -380;
+    let k = this.dOlcek ?? 1,
+      sol = Math.min(...ce.filter((d) => d.playable).map((d) => d.mapPos.x)) * k - Ke - 140 * k;
+    return Math.min(0, Math.floor(sol - 8));
   }
   setScroll(e) {
     ((this.scroll = Phaser.Math.Clamp(e, this.minScroll(), this.maxScroll())), (this.world.x = -this.scroll - Ke), this.zum > 1 && this.dikeyKur());
     if (this.dunyaGenis) for (let f of this.dunyaMaske ?? []) f();
     this.dunyaOnGuncelle?.();
+    this.dugumSolSon();
+  }
+  // N176-2: ekranın sol kenarında düğüm yarım kesilmez: kenara yaklaşan düğüm yumuşakça söner (ya tam görünür ya tam dışarıda)
+  dugumSolSon() {
+    let sk = this.world.scaleX || 1,
+      hv = 100 * sk;
+    this.nodes?.forEach((n) => {
+      let cx = n.x * sk + this.world.x;
+      n.setAlpha(Phaser.Math.Clamp((cx - 0.35 * hv) / (0.9 * hv), 0, 1));
+    });
   }
   // N153-e: dinlenen harita sol kenarda yarım kalmış bölüm düğümü göstermez; kesik düğüm ya tamamen görünür ya tamamen dışarıda kalır
   dugumKesmesiz(sc) {
     if ((this.zum ?? 1) > 1.001) return sc;
     let sol = Math.min(Be, 120) + 8,
       k = this.dOlcek,
-      hw = 110 * k,
+      hw = 95 * k,
       xs = ce.filter((d) => d.playable && At(d.id)).map((d) => d.mapPos.x * k - Ke),
-      kesik = (c) => xs.filter((x) => x - c - hw < sol && x - c + hw > sol).length,
+      kesik = (c) => xs.filter((x) => x - c - hw < 0 && x - c + hw > 0).length, // N176-2: ekranın sol kenarında (0) yarım kalan düğüm de kesik sayılır
       aday = [sc];
-    for (let x of xs) aday.push(x - hw - sol, x + hw - sol); // kesik düğümü tam göster ya da tam sakla
+    for (let x of xs) aday.push(x - hw - sol, x + hw - sol, x + hw + 1, x - hw - 1);
+    for (let c = this.minScroll(); c <= this.maxScroll(); c += 12) aday.push(c); // N176-2: tarama: kesik düğümsüz en yakın konum
     let en = sc,
       ek = kesik(sc);
     for (let c of aday) {
       c = Phaser.Math.Clamp(c, this.minScroll(), this.maxScroll());
       let n = kesik(c);
-      if (Math.abs(c - sc) <= 420 && (n < ek || (n === ek && Math.abs(c - sc) < Math.abs(en - sc)))) ((en = c), (ek = n));
+      if (Math.abs(c - sc) <= 1000 && (n < ek || (n === ek && Math.abs(c - sc) < Math.abs(en - sc)))) ((en = c), (ek = n));
     }
     return en;
   }
