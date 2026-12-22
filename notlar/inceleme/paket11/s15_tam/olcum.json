@@ -2,17 +2,17 @@
  "g8": {
   "tur": "donus",
   "kol": 1,
-  "uzun_w": 1.58,
-  "kavis": 123,
+  "uzun_w": 1.87,
+  "kavis": 138,
   "giris": [
    [
-    7.9,
-    5.4
+    8.2,
+    6.3
    ]
   ],
   "kesisme": 0,
   "dugum": 0,
-  "alan": 86,
+  "alan": 85,
   "avlu": 4.4,
   "yuva": 0,
   "yuva_sayi": 12,
@@ -32,29 +32,29 @@
  "yuva_gereksiz": 0,
  "yuva_cakisan": 0,
  "okcu_pay_min": 9.3,
- "okcu_pay_ort": 20.1,
+ "okcu_pay_ort": 18.1,
  "kollar": [
   {
    "kol": "ana",
-   "uzunluk": 3230,
-   "uzun_W": 1.68,
-   "ilk_menzile_birim": 710,
-   "sn_hizli135": 5.3,
-   "sn_yavas58": 12.2
+   "uzunluk": 3782,
+   "uzun_W": 1.97,
+   "ilk_menzile_birim": 734,
+   "sn_hizli135": 5.4,
+   "sn_yavas58": 12.7
   }
  ],
  "yaklasma": {
   "ana": {
-   "uc_ankraj_mesafe": 0.6,
-   "aci": 24.5,
+   "uc_ankraj_mesafe": 1.2,
+   "aci": 28.6,
    "hedef": 23.3,
-   "sapma": 1.2
+   "sapma": 5.3
   }
  },
  "yapilabilirlik": {
   "1_yol_bosluk (engel kenarina; >=70)": {
    "ana": {
-    "harabe_kapi_kulesi": 113
+    "harabe_kapi_kulesi": 123
    }
   },
   "1_ihlal": [],
@@ -65,10 +65,10 @@
     "giris": {
      "ana": {
       "ilk_gorunen": [
-       289,
-       352
+       290,
+       300
       ],
-      "gorunen_yol": 2652
+      "gorunen_yol": 3204
      }
     },
     "gor_x": [
@@ -82,9 +82,9 @@
      "ana": {
       "ilk_gorunen": [
        2,
-       331
+       300
       ],
-      "gorunen_yol": 2940
+      "gorunen_yol": 3492
      }
     },
     "gor_x": [
@@ -98,9 +98,9 @@
      "ana": {
       "ilk_gorunen": [
        -241,
-       328
+       300
       ],
-      "gorunen_yol": 3183
+      "gorunen_yol": 3735
      }
     },
     "gor_x": [
@@ -114,9 +114,9 @@
      "ana": {
       "ilk_gorunen": [
        -288,
-       328
+       300
       ],
-      "gorunen_yol": 3230
+      "gorunen_yol": 3782
      }
     },
     "gor_x": [
@@ -129,7 +129,7 @@
   "5_olcek": "metin: istemde olcek cumlesi (goblin<insan<araba, kopru ~2 yol genisligi)",
   "6_okunurluk": "metin: istemde >=3:1 sarti; resim gelince olculur (harita_denetim)",
   "7_tint": "kale sprite: kale_buyuk_hasar; harita tint yok (resim kendi mevsimini tasir)",
-  "8_ucan_odak_yol_mesafe": 133,
+  "8_ucan_odak_yol_mesafe": 171,
   "8_ihlal": false
  },
  "merkez_bant": {
@@ -141,11 +141,13 @@
   "giris": "yol x=0 bant kenarindan girer (kuyruk x<0 seritte cizilmez)"
  },
  "on_olum": {
-  "a_plaka_marj_px_min": 90.7,
+  "a_plaka_marj_px_min": 67.7,
   "a_marj_tamam": true,
   "a_40px_yukari_kayma_guvenli": true,
   "b_kule_kutusu_odak_kesisen_plaka": [],
   "b_kule_kutusu_yol_ortulen_plaka": [
+   1,
+   2,
    4
   ],
   "c_kale_tint": "kale_hava=hasar: istemde castle will be tinted by the game",
@@ -154,8 +156,14 @@
    "ana": 0.0
   },
   "j_giris_kenar_tamam": true,
+  "k_bos_zemin": {
+   "bos_hucre": 0,
+   "toplam": 32,
+   "bos_oran": 0.0,
+   "bos_hucreler": []
+  },
   "d_video_dongu": "video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()",
-  "f_ortak_arazi": "5/5 katman ortak; odak ayni: True",
+  "f_ortak_arazi": "8/8 katman ortak; odak ayni: True",
   "h_yer_adi": {
    "oyun_donus_stage_N": [
     "Kuzey Kalesi’ni Geri Al",
@@ -167,9 +175,9 @@
  },
  "ihlal": [],
  "sure_sn": {
-  "yol_arazi": 0.0,
-  "yuva_yerlestirme": 0.01,
-  "olcum": 0.46,
+  "yol_arazi": 0.01,
+  "yuva_yerlestirme": 0.0,
+  "olcum": 0.39,
   "aday_yuva": -1
  }
 }

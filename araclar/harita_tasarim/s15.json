@@ -12,124 +12,580 @@
  "kale_g": 440,
  "yuva_n": 12,
  "yuva_min": 12,
- "yuva_deneme": 400,
+ "yuva_deneme": 800,
  "kollar": {
   "ana": [
    [
     -100,
-    330
+    300
    ],
    [
-    220,
-    340
+    -76,
+    300
    ],
    [
-    450,
-    400
+    -52,
+    300
    ],
    [
-    620,
-    480
+    -28,
+    300
    ],
    [
-    710,
-    570
+    -3,
+    300
    ],
    [
-    780,
-    650
+    21,
+    300
    ],
    [
-    820,
-    720
+    45,
+    300
    ],
    [
-    830,
-    760
+    69,
+    300
    ],
    [
-    850,
-    835
+    93,
+    300
    ],
    [
-    905,
-    890
+    117,
+    300
    ],
    [
-    980,
-    910
+    141,
+    300
    ],
    [
-    1055,
-    890
+    166,
+    300
    ],
    [
-    1110,
-    835
+    190,
+    300
    ],
    [
-    1130,
-    760
+    214,
+    300
    ],
    [
-    1130,
-    640
+    238,
+    300
    ],
    [
-    1130,
-    520
+    262,
+    300
+   ],
+   [
+    286,
+    300
+   ],
+   [
+    310,
+    300
+   ],
+   [
+    334,
+    300
+   ],
+   [
+    359,
+    300
+   ],
+   [
+    383,
+    300
+   ],
+   [
+    407,
+    300
+   ],
+   [
+    431,
+    300
+   ],
+   [
+    455,
+    300
+   ],
+   [
+    479,
+    300
+   ],
+   [
+    503,
+    300
+   ],
+   [
+    528,
+    300
+   ],
+   [
+    552,
+    300
+   ],
+   [
+    576,
+    300
+   ],
+   [
+    600,
+    300
+   ],
+   [
+    624,
+    300
+   ],
+   [
+    648,
+    300
+   ],
+   [
+    672,
+    300
+   ],
+   [
+    697,
+    300
+   ],
+   [
+    721,
+    300
+   ],
+   [
+    745,
+    300
+   ],
+   [
+    769,
+    300
+   ],
+   [
+    793,
+    300
+   ],
+   [
+    817,
+    300
+   ],
+   [
+    841,
+    300
+   ],
+   [
+    866,
+    300
+   ],
+   [
+    890,
+    300
+   ],
+   [
+    914,
+    300
+   ],
+   [
+    938,
+    300
+   ],
+   [
+    962,
+    300
+   ],
+   [
+    986,
+    300
+   ],
+   [
+    1010,
+    300
+   ],
+   [
+    1034,
+    300
+   ],
+   [
+    1059,
+    300
+   ],
+   [
+    1083,
+    300
+   ],
+   [
+    1107,
+    300
+   ],
+   [
+    1131,
+    300
+   ],
+   [
+    1155,
+    300
+   ],
+   [
+    1179,
+    300
+   ],
+   [
+    1203,
+    300
+   ],
+   [
+    1228,
+    300
+   ],
+   [
+    1252,
+    300
+   ],
+   [
+    1276,
+    300
+   ],
+   [
+    1300,
+    300
+   ],
+   [
+    1325,
+    302
+   ],
+   [
+    1349,
+    308
+   ],
+   [
+    1373,
+    317
+   ],
+   [
+    1394,
+    331
+   ],
+   [
+    1413,
+    347
+   ],
+   [
+    1429,
+    366
+   ],
+   [
+    1443,
+    387
+   ],
+   [
+    1452,
+    411
+   ],
+   [
+    1458,
+    435
+   ],
+   [
+    1460,
+    460
+   ],
+   [
+    1458,
+    485
+   ],
+   [
+    1452,
+    509
+   ],
+   [
+    1443,
+    533
+   ],
+   [
+    1429,
+    554
+   ],
+   [
+    1413,
+    573
+   ],
+   [
+    1394,
+    589
+   ],
+   [
+    1373,
+    603
+   ],
+   [
+    1349,
+    612
+   ],
+   [
+    1325,
+    618
+   ],
+   [
+    1300,
+    620
+   ],
+   [
+    1275,
+    620
+   ],
+   [
+    1250,
+    620
+   ],
+   [
+    1225,
+    620
+   ],
+   [
+    1200,
+    620
+   ],
+   [
+    1175,
+    620
    ],
    [
     1150,
-    445
+    620
    ],
    [
-    1205,
-    390
+    1125,
+    620
    ],
    [
-    1280,
-    370
+    1100,
+    620
    ],
    [
-    1355,
-    390
+    1075,
+    620
    ],
    [
-    1410,
-    445
+    1050,
+    620
    ],
    [
-    1430,
-    520
+    1025,
+    620
    ],
    [
-    1430,
-    640
+    1000,
+    620
    ],
    [
-    1440,
-    730
+    975,
+    622
    ],
    [
-    1475,
-    810
+    951,
+    628
+   ],
+   [
+    929,
+    638
+   ],
+   [
+    908,
+    652
+   ],
+   [
+    890,
+    668
+   ],
+   [
+    874,
+    688
+   ],
+   [
+    863,
+    710
+   ],
+   [
+    855,
+    733
+   ],
+   [
+    851,
+    758
+   ],
+   [
+    851,
+    782
+   ],
+   [
+    855,
+    807
+   ],
+   [
+    863,
+    830
+   ],
+   [
+    874,
+    852
+   ],
+   [
+    890,
+    872
+   ],
+   [
+    908,
+    888
+   ],
+   [
+    929,
+    902
+   ],
+   [
+    951,
+    912
+   ],
+   [
+    975,
+    918
+   ],
+   [
+    1000,
+    920
+   ],
+   [
+    1025,
+    920
+   ],
+   [
+    1050,
+    920
+   ],
+   [
+    1075,
+    920
+   ],
+   [
+    1100,
+    920
+   ],
+   [
+    1125,
+    920
+   ],
+   [
+    1150,
+    920
+   ],
+   [
+    1175,
+    920
+   ],
+   [
+    1200,
+    920
+   ],
+   [
+    1225,
+    920
+   ],
+   [
+    1250,
+    920
+   ],
+   [
+    1275,
+    920
+   ],
+   [
+    1300,
+    920
+   ],
+   [
+    1325,
+    920
+   ],
+   [
+    1350,
+    920
+   ],
+   [
+    1375,
+    920
+   ],
+   [
+    1400,
+    920
+   ],
+   [
+    1425,
+    920
+   ],
+   [
+    1450,
+    920
+   ],
+   [
+    1480,
+    919
+   ],
+   [
+    1510,
+    918
    ],
    [
     1540,
-    865
+    917
    ],
    [
-    1620,
-    885
+    1570,
+    914
    ],
    [
-    1705,
-    855
+    1600,
+    911
    ],
    [
-    1780,
-    805
+    1629,
+    905
+   ],
+   [
+    1658,
+    896
+   ],
+   [
+    1685,
+    883
+   ],
+   [
+    1710,
+    867
+   ],
+   [
+    1734,
+    849
+   ],
+   [
+    1757,
+    830
+   ],
+   [
+    1782,
+    813
+   ],
+   [
+    1807,
+    797
+   ],
+   [
+    1833,
+    782
+   ],
+   [
+    1860,
+    769
    ],
    [
     1880,
@@ -271,13 +727,13 @@
    "engel": "plaka"
   },
   {
-   "ad": "labirent_ust",
+   "ad": "labirent_sol",
    "tip": "rect",
    "nokta": [
-    1000,
-    90,
-    1330,
-    200
+    150,
+    500,
+    385,
+    900
    ],
    "renk": [
     28,
@@ -301,10 +757,73 @@
     100
    ],
    "engel": "kacin"
+  },
+  {
+   "ad": "cit_duvari_1",
+   "tip": "cizgi",
+   "nokta": [
+    [
+     180,
+     360
+    ],
+    [
+     560,
+     360
+    ]
+   ],
+   "renk": [
+    24,
+    84,
+    44
+   ],
+   "engel": "plaka",
+   "en": 22
+  },
+  {
+   "ad": "cit_duvari_2",
+   "tip": "cizgi",
+   "nokta": [
+    [
+     180,
+     240
+    ],
+    [
+     620,
+     240
+    ]
+   ],
+   "renk": [
+    24,
+    84,
+    44
+   ],
+   "engel": "plaka",
+   "en": 22
+  },
+  {
+   "ad": "cit_duvari_3",
+   "tip": "cizgi",
+   "nokta": [
+    [
+     480,
+     360
+    ],
+    [
+     480,
+     470
+    ]
+   ],
+   "renk": [
+    24,
+    84,
+    44
+   ],
+   "engel": "plaka",
+   "en": 22
   }
  ],
- "arazi_en": "the walled overgrown royal garden terraces below the North Keep, rolling hillside: dark pine and cypress forest fills the top edge and the bottom edge; in the upper middle a clipped hedge maze (calm dark green block, plates avoid it); in the lower left the ruined outer gatehouse of the keep (a tumbled stone gate tower on a low rise) beside the old garden wall; the open lawns and rose terraces inside the road's bends are calm ground where the tower plates go; a broken stone fountain stands on the lawn left of the road's lowest curve. Right third: the keep's rise and courtyard at the foot of which the road arrives. ONE continuous road, no junctions, no crossings.",
- "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (upper-middle height), runs south-east down the garden slope, sweeps through the low ground at the bottom in a long soft curve, climbs back north over a rise in the right-centre, comes down its far side and runs east along the bottom lawn to the courtyard on the right; no junctions, no forks, no crossings",
+ "arazi_en": "the walled overgrown royal garden below the North Keep, a clipped HEDGE-MAZE GARDEN: dark pine and cypress forest fills the top edge and the bottom edge; low clipped hedge walls and a hedge-maze block (calm dark green, plates avoid it) frame the garden corridors at the left, and in the lower left stand the ruined outer gatehouse of the keep (a tumbled stone gate tower on a low rise) and the old garden wall; the road is a gravel garden walk that winds through the garden in three long lanes joined by wide round turns, like the paths of a garden labyrinth; the open lawns, rose terraces and gravel courts between the lanes are calm ground where the tower plates go; a broken stone fountain stands on a lawn between the lanes. Right third: the keep's rise and courtyard at the foot of which the road arrives. ONE continuous road, no junctions, no crossings.",
+ "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (upper-middle height), runs east along a long garden walk at the top, makes a wide round turn at the right, comes back west along a middle walk, makes a second wide round turn at the left-centre and runs east along the long bottom walk, rising at the end to the courtyard on the right; like a garden labyrinth's winding path; no junctions, no forks, no crossings",
  "tam": {
   "odak": [
    420,
@@ -322,20 +841,20 @@
   "an_en": "golden sunset, long warm light, smoke on the horizon",
   "an_en_kisa": "a warm sunset over a battered keep and its overgrown gardens, the dead banners coming down, hopeful but weary",
   "yer_en": "North Keep",
-  "hikaye_en": "The day the North Keep is retaken: the keep that fell in the winter lies battered but its walls stand, and its overgrown royal gardens run down the slope below it at sunset. The Bone King's dead banners still hang on the ruined outer gatehouse, black pennants being cut down, while Aldric's blue-and-gold banner is raised on the broken wall beside them. Wrecked siege engines and cold campfires of the dead army lie scattered over the lawns; battering rams are coming up the garden road and the new shields are on the soldiers' backs.",
+  "hikaye_en": "The day the North Keep is retaken: the keep that fell in the winter lies battered but its walls stand, and its overgrown royal gardens run down the slope below it at sunset. The Bone King's dead banners still hang on the ruined outer gatehouse, black pennants hanging in rags, while Aldric's blue-and-gold banner is raised on the broken wall beside them. Wrecked siege engines and cold campfires of the dead army lie scattered over the lawns; battering rams stand in a line on the garden walk far at the left and new round shields lean stacked beside the road.",
   "odak_en": "the RUINED OUTER GATEHOUSE of the North Keep on its low rise (lower left of the centre): a tumbled stone gate tower with the Bone King's black dead banners hanging in rags and a blue-and-gold banner just being raised on the broken wall beside them, the last sun lighting it. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Kuzey Kalesi'nin yıkık dış kapı kulesi: paçavra ölü sancaklar, hemen yanında yeni kaldırılan mavi-altın sancak, batan güneş ışığı.",
   "ikincil_en": [
    "WRECKED SIEGE ENGINES of the dead army on the lawns near the road bend: a broken ram frame and a toppled siege tower, smoking embers, no gore.",
-   "BATTERING RAMS on the garden road far at the left, small, coming up in a line (the wave to come), with a few new round shields stacked beside the road.",
-   "THE OVERGROWN ROYAL GARDEN: clipped hedge maze block in the upper middle, a cracked stone fountain and rose arbors gone wild between the lawns."
+   "BATTERING RAMS on the garden road far at the left, small, standing in a line (the wave to come), with a few new round shields stacked beside the road.",
+   "THE OVERGROWN ROYAL GARDEN: low clipped hedge walls and a hedge-maze block at the left, a cracked stone fountain and rose arbors gone wild between the lanes of the garden walk."
   ],
   "ikincil_tr": [
-   "ölü ordunun kırık kuşatma makineleri, tüten közler (yol dönemecinde)",
-   "soldaki bahçe yolunda sıralanan koçbaşları ve yol kenarında yeni kalkanlar",
+   "ölü ordunun kırık kuşatma makineleri, sönmüş kamp ateşleri (yol dönemecinde)",
+   "soldaki bahçe yolunda dizili koçbaşları ve yol kenarında istiflenmiş yeni kalkanlar",
    "yabanıllaşmış kraliyet bahçesi: budanmış çit labirent, çatlak çeşme, vahşi gül çardakları"
   ],
-  "ozet_tr": "Kuzey Kalesi: gün batımı, kale geri alınıyor. Odak: yıkık dış kapı kulesi (ölü sancaklar inerken mavi-altın sancak kalkıyor). İkincil: kırık kuşatma makineleri ve közler, koçbaşı hattı, yabanıllaşmış kraliyet bahçesi (labirent, çeşme). Yol soldan girer, bahçe yamacından alta iner, sağ ortada yükselip kaleye iner. Kale = Kuzey Kalesi (G10; hasarlı sprite, sur ayakta).",
+  "ozet_tr": "Kuzey Kalesi: gün batımı, kale geri alınıyor. Odak: yıkık dış kapı kulesi (ölü sancaklar inerken mavi-altın sancak kalkıyor). İkincil: kırık kuşatma makineleri ve közler, koçbaşı hattı, yabanıllaşmış kraliyet bahçesi (labirent, çeşme). Yol soldan girer, labirent bahçenin üç uzun yürüyüş yolunda kıvrılarak (üst, orta, alt) ilerler ve sağ ortadaki kaleye alttan yükselerek varır. Kale = Kuzey Kalesi (G10; hasarlı sprite, sur ayakta).",
   "tek_cumle_tr": "Kuzey Kalesi geri alınıyor: ölü sancaklar iniyor, Aldric'in sancağı kırık surda kalkıyor, koçbaşları geliyor.",
   "isik_en": "One warm low sun from the UPPER LEFT, long soft shadows falling to the lower right (the same as the castle sprite).",
   "video_en": [
@@ -351,7 +870,8 @@
    "güneş huzmeleri, sıcak pus",
    "gül yaprakları rüzgârda",
    "gün batımında birkaç karga"
-  ]
+  ],
+  "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (upper-middle height), runs east along a long garden walk at the top, makes a wide round turn at the right, comes back west along a middle walk, makes a second wide round turn at the left-centre and runs east along the long bottom walk, rising at the end to the courtyard on the right; like a garden labyrinth's winding path; no junctions, no forks, no crossings"
  },
  "donus": {
   "odak": [
@@ -404,31 +924,23 @@
    "ust": {
     "bas": [
      [
-      -100,
-      140
+      420,
+      -100
      ],
      [
-      300,
-      165
+      470,
+      60
      ],
      [
-      700,
-      195
+      560,
+      190
      ],
      [
-      1000,
-      215
-     ],
-     [
-      1130,
-      265
-     ],
-     [
-      1230,
-      325
+      640,
+      270
      ]
     ],
-    "katil": 19
+    "katil": 33
    }
   },
   "yasak_daire": [
@@ -445,6 +957,8 @@
  "plaka_marj": 116,
  "plaka_marj_x": 116,
  "bant_zorunlu": true,
- "yuva_tohum_say": 6,
- "yuva_cv_min": 0.085
+ "yuva_tohum_say": 8,
+ "yuva_cv_min": 0.09,
+ "yuva_k": 6,
+ "detay_kontrol": true
 }

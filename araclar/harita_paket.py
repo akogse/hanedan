@@ -149,7 +149,7 @@ def yerlestir(S, V, kat, yol, kb, tohum=7):
     if len(sec) < N and S.get('yuva_deneme'):   # N-yuva paketlemesi: tohumlu rastgele açgözlü yeniden denemeler (aynı girdi = aynı sonuç)
         rng = random.Random(tohum)
         for _ in range(S['yuva_deneme']):
-            a = dene(rng, 6)
+            a = dene(rng, S.get('yuva_k', 6))
             if len(a) > len(sec): sec = a
             if len(sec) >= N: break
     return sec, len(cand)
