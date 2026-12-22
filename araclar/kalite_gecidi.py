@@ -21,7 +21,7 @@ H = "window.__game.scene.getScene('Hud')"
 
 # (ad, sahne grubu, js, bekleme ms)
 HARITA = [
-    ('harita', ''), ('takvim', 'window.takvimHazir=()=>!0; s.takvimAc()'), ('kahraman', 's.heroPanel()'),
+    ('harita', ''), ('takvim', 'window.takvimHazir=()=>!0; s.takvimAc()'), ('harita_devam', 'P().snapshot={stageId:16,wave:3}; s.drawResume()'), ('kahraman', 's.heroPanel()'),
     ('canta', 's.cantaPanel()'), ('emanet', 's.sanSalonu("emanet")'), ('run', 's.sanSalonu("run")'),
     ('ustalik', 's.sanSalonu("usta")'), ('basarim', 's.sanSalonu("basarim")'), ('magaza_hazine', 's.magaza("hazine")'),
     ('magaza_ayricalik', 's.magaza("ayricalik")'), ('zafer_teklifi', 'P().magaza={}; P().teklif={ilkAn:Date.now(),enGec:Date.now(),saat:48,gosterildi:!1}; s.zaferTeklifi()'), ('magaza_teklif', 'P().magaza={}; P().teklif={ilkAn:Date.now(),enGec:Date.now(),saat:48,gosterildi:!0}; s.magaza("hazine")'), ('magaza_teklif_doldu', 'P().magaza={}; P().teklif={ilkAn:1,enGec:1,saat:48,gosterildi:!0}; s.magaza("hazine")'), ('etkinlik', 's.etkinlikler()'), ('etkinlik_talim', 's.etkinlikler("mini")'),
@@ -344,16 +344,16 @@ def siniflar(sonuc, sec=None):
             roller.setdefault(y['rol'], []).append(y['punto'])
     izin = rol_izinli(); ayrinti = {}
     # N171: hedef araclar/yazi_rolleri.json gecit_sinifi tablosudur (ortanca degil); etkin boy (fs x olcek) izinli boylardan birine %5 icinde olmali
-    sayim = collections.Counter()
+    sayim = collections.Counter(); ekranlar = {}
     for ad, v in sonuc.items():
         if sec and ad not in sec: continue
         for y in v.get('yazi', []):
             iz = izin.get(y['rol'])
             if not iz: continue
             e = y['fs'] * y.get('osc', 1)
-            if not any(abs(e / a - 1) <= 0.05 for a in iz): sayim[(y['rol'], y['fs'])] += 1
+            if not any(abs(e / a - 1) <= 0.05 for a in iz): sayim[(y['rol'], y['fs'])] += 1; ekranlar.setdefault((y['rol'], y['fs']), []).append(ad)
     for (r, fs), n in sayim.items():
-        if n >= 3: ayrinti[r] = ayrinti.get(r, 0) + n; c['rol_boyutu'] += 1
+        if n >= 3: ayrinti[r] = ayrinti.get(r, 0) + n; c['rol_boyutu'] += 1; print('ROL_BOYUTU', r, 'fs', fs, 'x', n, 'ekranlar', sorted(set(ekranlar[(r, fs)])), flush=True)
     c['_rol_ayrinti'] = ayrinti
     return c
 

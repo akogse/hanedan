@@ -12715,7 +12715,7 @@ class ms extends Phaser.Scene {
         ((rk) => rk && M(rk) && d.add(wt(C(this, a / 2 - 52, -i / 2 + 62, rk, 1), 58)))({ "hero.role.tank": "kh_rol_tank", "hero.role.ranged": "kh_rol_menzil", "hero.role.magic": "kh_rol_buyu", "hero.role.support": "kh_rol_destek" }[o.roleKey]),
         d.add(cs(this, 0, 10, 220)), // ayraç unvanın altında (39px unvanın üstünden geçiyordu)
         // pasif sabit kutuda; altında iki büyü simgesi ve ilk büyünün adı (uzun açıklama kahraman ekranında)
-        d.add(kutu(this.add.text(0, 22, m(o.passiveKey.replace(/passive$/, "passiveS")), { ...z(39, "#eef1f8", "800"), align: "center", lineSpacing: 0 }).setOrigin(0.5, 0), a - 84, 250, 39)),
+        d.add(kutu(this.add.text(0, 22, m(o.passiveKey.replace(/passive$/, "passiveS")), { ...z(39, "#eef1f8", "800"), fontSize: "39px", align: "center", lineSpacing: 0 }).setOrigin(0.5, 0), a - 84, 250, 39)),
         o.spells.forEach((sp, si) => {
           let bk = Ra[sp.id];
           M(bk) && d.add(wt(C(this, (si - 0.5) * 104, i / 2 - 50, bk, 1), 60));
@@ -17560,18 +17560,21 @@ class _s extends Phaser.Scene {
     if (!e) return;
     let t = bolumBul(e.stageId);
     if (!t) return;
-    let s = this.add.container(T / 2, w - 228).setDepth(62),
-      a = Kutu(this, 0, 0, m("map.resume", { stage: m(t.nameKey), wave: e.wave + 1 }), "surdur", { boy: 32, kok: [0, 0.5] }),
-      i = Math.min(T - 120, a.width + 900),
-      r = this.add.graphics();
-    (M("panel_kucuk") ? (r.destroy(), s.add(us(this, i + 10, 128))) : (r.fillStyle(660528, 0.95), r.fillRoundedRect(-i / 2, -60, i, 120, 18), r.lineStyle(3, 14200904, 1), r.strokeRoundedRect(-i / 2, -60, i, 120, 18), s.add(r)),
-      a.setX(-i / 2 + 30),
+    // N176: şerit iki satır: üstte metin TAM (gerekirse sarılır, küçülmez), altta iki düğme şeridin içinde
+    let H = 280,
+      s = this.add.container(T / 2, w - 274).setDepth(62),
+      a = Kutu(this, 0, 0, m("map.resume", { stage: m(t.nameKey), wave: e.wave + 1 }), "surdur", { boy: 32, kok: [0.5, 0.5], hiza: "center" }),
+      i = Math.min(T - 120, Math.max(a.width + 140, 1100));
+    a.destroy();
+    a = Kutu(this, 0, -H / 2 + 64, m("map.resume", { stage: m(t.nameKey), wave: e.wave + 1 }), "surdur", { boy: 32, kok: [0.5, 0.5], hiza: "center", sar: i - 120 });
+    let r = this.add.graphics();
+    (M("panel_kucuk") ? (r.destroy(), s.add(us(this, i + 10, H))) : (r.fillStyle(660528, 0.95), r.fillRoundedRect(-i / 2, -H / 2, i, H, 18), r.lineStyle(3, 14200904, 1), r.strokeRoundedRect(-i / 2, -H / 2, i, H, 18), s.add(r)),
       s.add(a),
       s.add(
         F(
           this,
-          i / 2 - 560,
-          0,
+          -125,
+          H / 2 - 100,
           560,
           100,
           m("map.resumeBtn"),
@@ -17586,10 +17589,10 @@ class _s extends Phaser.Scene {
       s.add(
         F(
           this,
-          i / 2 - 140,
-          0,
+          397,
+          H / 2 - 100,
           220,
-          96,
+          100,
           m("map.discard"),
           () => {
             ((P().snapshot = null), j(), s.destroy());
@@ -27606,7 +27609,7 @@ class Os extends Phaser.Scene {
     // konuşan: Sör Aldric (krallığın kalkanı, oyuncunun sağ kolu)
     (s.add(Ae(this, -385, 0, 58, "kahraman_aldric_portre", he.aldric.color ?? 9075298)),
       M("brf_kahraman_yuva_secili") && s.add(this.add.image(-385, 0, "brf_kahraman_yuva_secili").setScale((58 * 2) / 0.6 / this.textures.get("brf_kahraman_yuva_secili").getSourceImage().width)),
-      s.add(this.add.text(-284, -a.height / 2 - 10, G(m(he.aldric.nameKey)), { ...rolStil("baslik_altin") }).setOrigin(0, 0.5).setLetterSpacing(2)));
+      s.add(this.add.text(-284, -a.height / 2 - 10, G(m(he.aldric.nameKey)), { ...rolStil("baslik_altin"), fontSize: "44px" }).setOrigin(0, 0.5).setLetterSpacing(2)));
     let n = F(this, 340, 0, 170, 72, m("common.skip"), () => this.endTut(), "stone", { size: 28 });
     if ((s.add(n), s.setAlpha(0), this.tweens.add({ targets: s, alpha: 1, duration: 200 }), (e.box = s), t.auto))
       this.time.delayedCall(t.auto * 1000, () => this.tut && this.tut.steps[this.tut.i] === t && this.nextTut());
