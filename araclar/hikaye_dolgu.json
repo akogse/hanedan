@@ -81,7 +81,7 @@
  },
  "20": {
   "ad_tr": "Devlerin Vadisi",
-  "ad_en": "Valley of the Giants",
+  "ad_en": "Giants' Valley",
   "durum": "TASLAK (inceleyen onaylar)",
   "kaynak": "araclar/hikaye32.py bölüm 19 (post), 20 (pre/post); harita adı donus.10",
   "tr": [
@@ -101,7 +101,36 @@
    "(d) ALDRIC'İN TUTTUĞU YER: krallık sancağı (mavi, altın aslan), barikat, kırık mızraklar."
   ],
   "yok": "kan, ceset, yaralı, gore YOK (13+); yazı/logo yok. Yol, plaka ve kale kutusunun ÜSTÜNE nesne konmaz; yalnız boşluklar ve kenarlar (yoğunluk kenarlara doğru artar, merkez oyun alanı okunur). Ölüler yalnız uzaktaki silüet/iskelet kalıntıları, ayrıntılı ceset YOK.",
-  "atmosfer": "şimdiki sahnenin ışığı ve atmosferi KORUNUR."
+  "atmosfer": "şimdiki sahnenin ışığı ve atmosferi KORUNUR.",
+  "g9": {
+   "durum_g9": "taslak: inceleyen onaylar",
+   "harita": 10,
+   "not_": "Kroki kolu taslağı (N184): araclar/harita_tasarim/s10.json ile birlikte; tr/en/nesneler alanları bu kolda yazılmadı (metin kolu).",
+   "odak_sahne": "Karla örtülü dev heykel başı (üst sağ): kararmış taş gözler, yüze soluk mavi-beyaz huzme, alnında Garrik'in kızıl pençe sancağı, yanında devrik gargoyle.",
+   "ikincil": [
+    "Garrik'in kızıl pençe sancakları, Varhol kara kalkanları ve paslı silah yığınları, çiğnenmiş kar",
+    "yolun iki yanında karşılıklı iki kamp izi: sönmüş ateş çemberleri, çadır direkleri (bölünmüş saldırı)",
+    "alt soldan donmuş vadi tabanını geçen ikinci hat (yeni yol kolu), çiğnenmiş iz; kale önünde kırık mızraklı barikatta mavi-altın sancak"
+   ],
+   "ilk_ziyaret": {
+    "yer_tr": "Taş Bekçiler",
+    "yer_en": "Stone Sentinels",
+    "bolum": "18",
+    "hava": "sonbahar alacakaranlığı",
+    "an": "Taş Bekçiler uyanmak üzere: kaidelerde mor kafatası mührü, mabet kalıntısında alacakaranlık.",
+    "olay": "Taş Bekçiler savaşın ortasında uyanır; kaidelerdeki mühür Iskar'ındır."
+   },
+   "donus": {
+    "yer_tr": "Devlerin Vadisi",
+    "yer_en": "Giants' Valley",
+    "bolum": "19, 20",
+    "hava": "kış, kar",
+    "an": "Aynı vadi kışın: Garrik ölülerle geldi, Iskar saldırıyı iki yere böldü; karlı dev başının altında iki yönden hat geliyor.",
+    "olay": "Iskar iki yere birden ölü yollar (hocasını bölmek); Garrik kapıyı açtığını söyler, asıl düşman Varhol'dandır."
+   },
+   "fark": "İlk ziyaret: sonbahar alacakaranlığı, ayakta taş bekçiler, yaprak yağmuru. Dönüş: kış, kar, devrik bekçiler, Garrik'in kızıl pençe sancakları; YENİ KOL (G8e) sol alttan donmuş vadi tabanını geçen ikinci hat, alt dönemecin dibinde ana yola katılır.",
+   "kale_gorunumu": "Yerin kalesi (G10): Taş Bekçiler mabedinin karakol kalesi. İlk ziyarette alacakaranlık ışıklı, dönüşte kış sprite'ı; ikinci kale yok."
+  }
  },
  "28": {
   "ad_tr": "Kristal Uçurumlar",

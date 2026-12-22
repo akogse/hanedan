@@ -1,0 +1,434 @@
+{
+ "_aciklama": "s10 (Taş Bekçiler / Devlerin Vadisi): ortak arazi+yol+yuva, iki an (tam: sonbahar alacakaranlığı, Taş Bekçiler mabedi; dönüş: kış, kar, Garrik'in ikiye böldüğü akın). Hikâye: araclar/hikaye32.py (18, 19, 20) + hikaye_dolgu.json '20' (G9 taslağı bu kolda eklendi, inceleyen onaylar).",
+ "zemin": [
+  66,
+  70,
+  50
+ ],
+ "ankraj": [
+  1880,
+  760
+ ],
+ "kale_g": 440,
+ "yuva_n": 12,
+ "yuva_min": 12,
+ "yuva_deneme": 600,
+ "kollar": {
+  "ana": [
+   [
+    -100,
+    190
+   ],
+   [
+    250,
+    220
+   ],
+   [
+    500,
+    300
+   ],
+   [
+    680,
+    430
+   ],
+   [
+    770,
+    570
+   ],
+   [
+    820,
+    700
+   ],
+   [
+    830,
+    760
+   ],
+   [
+    850,
+    835
+   ],
+   [
+    905,
+    890
+   ],
+   [
+    980,
+    910
+   ],
+   [
+    1055,
+    890
+   ],
+   [
+    1110,
+    835
+   ],
+   [
+    1130,
+    760
+   ],
+   [
+    1130,
+    640
+   ],
+   [
+    1130,
+    520
+   ],
+   [
+    1150,
+    445
+   ],
+   [
+    1205,
+    390
+   ],
+   [
+    1280,
+    370
+   ],
+   [
+    1355,
+    390
+   ],
+   [
+    1410,
+    445
+   ],
+   [
+    1430,
+    520
+   ],
+   [
+    1430,
+    640
+   ],
+   [
+    1440,
+    730
+   ],
+   [
+    1475,
+    810
+   ],
+   [
+    1540,
+    865
+   ],
+   [
+    1620,
+    885
+   ],
+   [
+    1705,
+    855
+   ],
+   [
+    1780,
+    805
+   ],
+   [
+    1880,
+    760
+   ]
+  ]
+ },
+ "arazi": [
+  {
+   "ad": "orman_ust",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     -240
+    ],
+    [
+     2304,
+     -240
+    ],
+    [
+     2304,
+     30
+    ],
+    [
+     1700,
+     70
+    ],
+    [
+     1450,
+     80
+    ],
+    [
+     1200,
+     50
+    ],
+    [
+     900,
+     70
+    ],
+    [
+     500,
+     60
+    ],
+    [
+     200,
+     80
+    ],
+    [
+     0,
+     60
+    ]
+   ],
+   "renk": [
+    40,
+    62,
+    40
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "orman_alt",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     985
+    ],
+    [
+     500,
+     975
+    ],
+    [
+     1000,
+     995
+    ],
+    [
+     1500,
+     985
+    ],
+    [
+     1900,
+     995
+    ],
+    [
+     2304,
+     985
+    ],
+    [
+     2304,
+     1296
+    ],
+    [
+     0,
+     1296
+    ]
+   ],
+   "renk": [
+    40,
+    62,
+    40
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kale_tepesi_dis_sur",
+   "tip": "poly",
+   "nokta": [
+    [
+     1960,
+     100
+    ],
+    [
+     2304,
+     100
+    ],
+    [
+     2304,
+     985
+    ],
+    [
+     2000,
+     985
+    ],
+    [
+     2030,
+     700
+    ],
+    [
+     1960,
+     420
+    ]
+   ],
+   "renk": [
+    110,
+    100,
+    105
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "dev_kalintisi_basi",
+   "tip": "elips",
+   "nokta": [
+    1610,
+    185,
+    130,
+    75
+   ],
+   "renk": [
+    120,
+    120,
+    115
+   ],
+   "engel": "kacin"
+  },
+  {
+   "ad": "dev_ayak_cukuru",
+   "tip": "elips",
+   "nokta": [
+    400,
+    720,
+    95,
+    60
+   ],
+   "renk": [
+    80,
+    84,
+    70
+   ],
+   "engel": "kacin"
+  }
+ ],
+ "arazi_en": "an old stone-ruin valley of the forgotten giants and the temple of the Stone Sentinels: dark forest fills the top edge and the bottom edge; two weathered winged gargoyle statues stand on tall plinths among broken pillars, one near the road's first slope and one by the lower bend; in the upper right, above the castle road, lies the colossal fallen head of a giant statue half-buried in the earth (calm ground around it, plates avoid it); in the lower left a huge footprint hollow. The road enters at the left edge in the upper part of the picture, runs south-east down the valley slope, sweeps through the low ground at the bottom in a long soft curve, climbs north over a rise in the middle-right, comes down its far side and runs east along the bottom to the castle courtyard on the right: ONE continuous road, no junctions, no crossings; the open ground in the road's bends is calm ground where the tower plates go. Right third: the castle's rise and courtyard.",
+ "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (upper part), runs south-east down the valley slope, sweeps through the low ground at the bottom in a long soft curve, climbs north over a rise in the middle-right, comes down its far side and runs east along the bottom to the courtyard on the right; no junctions, no forks, no crossings",
+ "tam": {
+  "odak": [
+   1480,
+   120,
+   1740,
+   250
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": null,
+  "an_tr": "sonbahar alacakaranlığı (ilk ziyaret)",
+  "an_en": "autumn dusk, low amber light through trees",
+  "an_en_kisa": "an amber autumn dusk in an old temple ruin, the statues about to wake, tense and watchful",
+  "yer_en": "Stone Sentinels",
+  "hikaye_en": "The valley of the Stone Sentinels at autumn dusk, just before the statues wake: the temple's winged gargoyle sentinels still stand on their plinths among broken pillars and fallen leaves, every plinth marked with a small violet skull seal; the colossal head of a giant statue lies half-buried above the road, a last amber shaft of light on it. The fire imps' scorch marks blacken the old flagstones near the road; the battle will lift the statues into the sky.",
+  "odak_en": "the COLOSSAL FALLEN GIANT HEAD half-buried in the earth in the upper right (above the castle road), mossy and cracked, with a ruined stone temple porch and a winged gargoyle on a plinth beside it, one amber shaft of dusk light on the face. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Yarı gömülü dev heykel başı (üst sağ): yosunlu, çatlak; yanında yıkık tapınak sundurması ve kaidede kanatlı gargoyle, yüze tek kehribar akşam huzmesi.",
+  "ikincil_en": [
+   "THE STONE SENTINELS: two winged gargoyle statues on tall plinths among broken pillars (one by the first slope, one by the lower bend), each plinth bearing a small violet skull seal.",
+   "FIRE IMP SCORCH MARKS: blackened flagstones and ember-red cracks beside the road, a few ashen leaves.",
+   "FALLEN LEAVES AND BROKEN COLUMNS: drifts of autumn leaves over a cracked temple pavement with a faded compass-rose carving."
+  ],
+  "ikincil_tr": [
+   "kaidelerde kanatlı iki gargoyle bekçi (ilk yamaçta ve alt dönemeçte), kaidelerde küçük mor kafatası mührü",
+   "yol kenarında ateş iblislerinin kararttığı taşlar, köz kırmızısı çatlaklar",
+   "çatlak tapınak kaldırımında sonbahar yaprakları ve kırık sütunlar"
+  ],
+  "ozet_tr": "Taş Bekçiler: sonbahar alacakaranlığı, mabet kalıntısı. Odak: yarı gömülü dev heykel başı (üst sağ, kehribar ışık huzmesi) ve yanında tapınak sundurması. İkincil: kaidelerinde mor kafatası mührü olan kanatlı taş bekçiler, ateş iblisi izleri, yapraklı kırık kaldırım. Yol soldan üstten girer, vadi yamacından alta iner, ortada yükselir, kaleye iner. Kale = Taş Bekçiler mabedinin karakol kalesi (G10).",
+  "tek_cumle_tr": "Taş Bekçiler uyanmak üzere: kaidelerde mor kafatası mührü, mabet kalıntısında alacakaranlık.",
+  "isik_en": "One low amber dusk light from the UPPER LEFT, long soft shadows falling to the lower right (the same as the castle sprite).",
+  "video_en": [
+   "leaves drift down and swirl along the pavement",
+   "ember cracks pulse faintly beside the road",
+   "the amber light shaft on the giant head slowly shifts",
+   "tree crowns sway slightly",
+   "a few birds cross the dusk sky"
+  ],
+  "video_tr": [
+   "yapraklar süzülür, kaldırımda döner",
+   "yol kenarında köz çatlakları hafif parlar",
+   "dev başındaki ışık huzmesi yavaşça kayar",
+   "ağaç tepeleri hafifçe sallanır",
+   "alacakaranlık gökte birkaç kuş"
+  ]
+ },
+ "donus": {
+  "odak": [
+   1480,
+   120,
+   1740,
+   250
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": "kis",
+  "an_tr": "kış, kar (Garrik, iki yere birden saldırı)",
+  "an_en": "deep winter, cold blue-white light, steady snowfall",
+  "an_en_kisa": "a cold blue-white winter valley of snow-covered giant ruins, grim and tense as the dead come from two sides",
+  "yer_en": "Giants' Valley",
+  "hikaye_en": "The same ruin valley in deep winter, now the Valley of the Giants: the colossal fallen head lies under snow, its stone eyes dark, and the toppled gargoyle sentinels are half-buried beside broken pillars. Garrik, the former lord of the living, has come with the dead behind him: red-claw banners on poles beside the black rusty shields of the Varhol dead, and the dead are sent from two sides at once, as Iskar splits his old teacher's defence in two: the old road down the slope, and a second column crossing the frozen valley floor from the lower left to join the road in its low curve. Aldric's blue-and-gold banner stands on a barricade of broken spears.",
+  "odak_en": "the COLOSSAL FALLEN GIANT HEAD under snow in the upper right (above the castle road), its stone eyes dark, a pale blue-white shaft of light on its face, and a red-claw banner of Garrik planted on its brow beside the toppled gargoyle. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Karla örtülü dev heykel başı (üst sağ): kararmış taş gözler, yüze soluk mavi-beyaz huzme, alnında Garrik'in kızıl pençe sancağı, yanında devrik gargoyle.",
+  "ikincil_en": [
+   "GARRIK'S WAR SIGNS: red-claw banners on poles beside the black rusty shields and piles of rusty weapons of the dead, trampled snow (no gore).",
+   "TWO ENCAMPMENT TRACES facing each other across the road: cold fire circles and tent poles under snow (the split attack).",
+   "THE SECOND COLUMN crossing the frozen valley floor from the lower left: a thin line of dark figures with torches, their trodden track clearly visible (the new road arm); Aldric's blue-and-gold banner on a barricade of broken spears near the castle."
+  ],
+  "ikincil_tr": [
+   "Garrik'in kızıl pençe sancakları, Varhol kara kalkanları ve paslı silah yığınları, çiğnenmiş kar",
+   "yolun iki yanında karşılıklı iki kamp izi: sönmüş ateş çemberleri, çadır direkleri (bölünmüş saldırı)",
+   "alt soldan donmuş vadi tabanını geçen ikinci hat (yeni yol kolu), çiğnenmiş iz; kale önünde kırık mızraklı barikatta mavi-altın sancak"
+  ],
+  "ozet_tr": "Devlerin Vadisi: aynı kalıntı vadisi, kış, kar. Odak: karlı dev heykel başı, alnında Garrik'in kızıl pençe sancağı. İkincil: Garrik'in savaş işaretleri, karşılıklı iki kamp izi (bölünme), donmuş vadi tabanından gelen ikinci hat. YENİ KOL (G8e): ikinci kol sol alttan girer, alt dönemecin dibinde ana yola katılır. Arazi ilk ziyaretle AYNI. Kale = kış sprite'ı.",
+  "tek_cumle_tr": "Garrik ölüleriyle iki yönden saldırıyor: karlı dev başının altında, bu kez donmuş vadi tabanından da bir hat geliyor.",
+  "isik_en": "One cold blue-white light from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); snow drifting.",
+  "video_en": [
+   "snow falls steadily and drifts across the valley",
+   "the pale shaft of light shimmers on the giant head",
+   "red-claw banners and rags flutter",
+   "torches of the second column flicker on the valley floor",
+   "breath-like mist rises from the frozen stream"
+  ],
+  "video_tr": [
+   "düzenli kar yağar, vadide savrulur",
+   "dev başında soluk ışık huzmesi parıldar",
+   "kızıl pençe sancakları ve bezler dalgalanır",
+   "vadi tabanında ikinci hattın meşaleleri titrer",
+   "donmuş derenin üstünde buğu"
+  ],
+  "kollar_ek": {
+   "ust": {
+    "bas": [
+     [
+      -100,
+      880
+     ],
+     [
+      250,
+      890
+     ],
+     [
+      550,
+      915
+     ],
+     [
+      800,
+      920
+     ],
+     [
+      900,
+      915
+     ]
+    ],
+    "katil": 10
+   }
+  },
+  "yasak_daire": [
+   [
+    950,
+    895,
+    252
+   ]
+  ]
+ }
+}
