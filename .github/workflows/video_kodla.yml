@@ -1,0 +1,62 @@
+# Video kodlama/boyut deneyi (N228 video-bağlama kolu): ham ChatGPT videosunu resim+maskeyle birleştirir (araclar/video_birlestir.py),
+# H.264 (iOS, N167), H.265 ve AV1 (Android) varyantlarını üretir, boyut tablosunu yazar. Çıktı main'e DEĞİL, 'video-kodlandi' dalına gider.
+# Tetik: video-tetik dalına push (gh yoksa da çalışır) ya da elle workflow_dispatch. Yerel makineye hiçbir şey indirilmez: runner kendi ortamında apt ile ffmpeg kurar.
+name: video_kodla
+on:
+  workflow_dispatch:
+  push:
+    branches: [video-tetik]
+permissions:
+  contents: write
+jobs:
+  kodla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ffmpeg ve opencv
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ffmpeg -hide_banner -encoders 2>/dev/null | grep -E "libx264|libx265|libsvtav1|libaom-av1" || true
+          pip install opencv-python-headless numpy
+      - name: Girdi (ham video paket11c1-gelen dalında, resim+maske bu dalda notlar/inceleme/paket11/s2t_video/)
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin paket11c1-gelen
+          mkdir -p /tmp/g cikti kare
+          git show FETCH_HEAD:notlar/inceleme/paket11/gelen/video/harita02_tam.mp4 > /tmp/g/ham.mp4
+          ls -l /tmp/g
+      - name: Birleştir + H.264 (N167 aracı) + kare dizisi
+        run: |
+          set -euo pipefail
+          D=notlar/inceleme/paket11/s2t_video
+          python -X utf8 -E araclar/video_birlestir.py /tmp/g/ham.mp4 $D/1_baslangic_karesi.png $D/2_maske.png cikti/s2t_arac_h264.mp4 \
+            --sure 8 --fps 30 --hedef-kb 3000 --oyun-maske cikti/tablo_stage2_tam_maske.png --kare-dizini kare || echo "birlestir cikis kodu $? (3 = uyari)"
+          ls -l cikti; ls kare | wc -l
+      - name: Varyantlar (kare dizisinden, 30 fps, 1536x1024)
+        run: |
+          set -euo pipefail
+          F="-framerate 30 -i kare/k_%04d.png -an -pix_fmt yuv420p -movflags +faststart"
+          for crf in 24 26 28; do
+            ffmpeg -v error -y $F -c:v libx264 -preset slow -crf $crf -profile:v high -level 4.0 cikti/h264_crf$crf.mp4
+          done
+          for crf in 26 28 30; do
+            ffmpeg -v error -y $F -c:v libx265 -preset slow -crf $crf -tag:v hvc1 -x265-params log-level=error cikti/h265_crf$crf.mp4
+          done
+          for crf in 34 40; do
+            ffmpeg -v error -y $F -c:v libsvtav1 -preset 6 -crf $crf cikti/av1_crf$crf.mp4 || echo "av1 crf$crf yok"
+          done
+          { echo "| dosya | MB |"; echo "|---|---|"; for f in cikti/*.mp4; do printf "| %s | %.2f |\n" "$(basename $f)" "$(echo "scale=2; $(stat -c%s $f)/1048576" | bc)"; done; } | tee cikti/boyut_tablosu.md
+          for f in cikti/h264_crf26.mp4 cikti/h265_crf28.mp4; do ffprobe -v error -show_entries stream=codec_name,profile,width,height,r_frame_rate,nb_frames,bit_rate -of csv=p=0 $f; done
+      - name: Çıktıyı geçmişsiz video-kodlandi dalına yaz
+        run: |
+          set -euo pipefail
+          cd cikti
+          git init -q -b video-kodlandi
+          git config user.name "video-bot"; git config user.email "video-bot@users.noreply.github.com"
+          git add -A && git commit -qm "video_kodla çıktısı (${{ github.run_id }})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" video-kodlandi
