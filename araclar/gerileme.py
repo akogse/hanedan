@@ -388,6 +388,16 @@ def tavan(ad, kusur, desen, en_cok):
     STATIK.append((ad, kusur, fn))
 
 var('t_tween_yetim_sayac', 'N166: brifing kapanırken yetim tween temizliği düz hedefli sayaç tween\'ini (pencere açılış sayacı) öldürüp _aciliyor\'u takılı bırakıyordu', r'tw\.targets\?\.some\(\(x\) => x && "scene" in x && !x\.scene\)')
+@kontrol('sabit_fiyat_metni', 'N171: kodda/harness çiziminde sabit "$" ya da "₺" fiyat metni (fiyat HER ZAMAN mağazadan yerel gelir; ANAYASA 7)')
+def _sabit_fiyat_metni():
+    out = []
+    h = oku('araclar/kizilay_arayuz.py')
+    if re.search(r"Satın Al\s*·\s*\$", h) or 'taslakUsd.toFixed' in h: out.append("kizilay_arayuz.py: sabit dolar fiyatı çiziyor")
+    for d in ('kaynak/oyun.js', 'kaynak/arayuz.js', 'kaynak/kozmetik.js'):
+        m = re.search(r'["\']Satın Al\s*·\s*[$₺]', oku(d))
+        if m: out.append(f'{d}: sabit fiyatlı satın al metni: {m.group(0)}')
+    return out
+
 @kontrol('panel_zemini_var', 'N166: modal pencere yarı saydam (açılış hareketi sürerken) çekilmiş kare; panel zemini yok sanılıyor / harita yazı arkasından sızıyor')
 def _panel_zemini_var():
     g = oku('araclar/kalite_gecidi.py'); out = []
@@ -399,7 +409,7 @@ def _panel_zemini_var():
 
 # N134-2 arayüz takımı: ekranda yazı yalnız kaynak/arayuz.js bileşenleriyle kurulur. Hedef 0; o zamana kadar mandal:
 # sayı artarsa KIRMIZI, azalırsa tavan aynı işlemde indirilir (inmeyen tavan da KIRMIZI).
-ARAYUZ_TAVAN = 273
+ARAYUZ_TAVAN = 265
 
 def bilesen_disi_yazi():
     desen = re.compile(r'\badd\s*\.\s*(?:text|bitmapText)\s*\(|\bmake\s*\.\s*text\s*\(')

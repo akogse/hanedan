@@ -163,6 +163,16 @@ const ARAYUZ_ROL = {
   soru: { dd: !0, px: 44, agirlik: "900", renk: "#ffd9a0" },
   unlem: { dd: !0, px: 39, agirlik: "900", renk: "#ffe6a0" },
   gucDeger: { agirlik: "900", renk: "#ffe6a0" },
+  gucToplam: { px: 60, agirlik: "900", renk: "#ffe6a0", kontur: ["#05070d", 6] },
+  gucSatirAd: { agirlik: "800", renk: "#e9e1cc" },
+  gucSatirDeger: { agirlik: "900", renk: "#f4dc90", kontur: ["#05070d", 5] },
+  unvanBen: { agirlik: "900", renk: "#ffe6a0" },
+  unvanBenEsik: { agirlik: "900", renk: "#ffe6a0", kontur: ["#05070d", 5] },
+  unvanGecti: { agirlik: "900", renk: "#e9e1cc" },
+  unvanGectiEsik: { agirlik: "900", renk: "#e9e1cc", kontur: ["#05070d", 5] },
+  unvanKilit: { agirlik: "900", renk: "#8d8676" },
+  unvanKilitEsik: { agirlik: "900", renk: "#d6cfb8", kontur: ["#05070d", 5] },
+  hedef: { agirlik: "900", renk: "#f2d98a" },
   sayacAltin: { agirlik: "700", renk: "#f4dc90", kontur: ["#1c140e", 3] },
   arti: { px: 44, agirlik: "900", renk: "#f4dc90" },
   sutunMavi: { px: 39, agirlik: "700", renk: "#bfe0ff" },
@@ -357,6 +367,16 @@ function savasDugmesi(e, x, y, gen, yazi, cb) {
   let z0 = e.add.zone(0, y0, gen * 0.92, Math.max(116, im.displayHeight * 0.7)).setInteractive({ useHandCursor: !0 });
   (z0.on("pointerdown", () => im.setTint(14737632)), z0.on("pointerout", () => im.clearTint()), z0.on("pointerup", () => (im.clearTint(), V("click", { volume: 0.7 }), cb())));
   return (c.add([im, t, z0]), c);
+}
+// kapat düğmesi: konumu panelin iç yuvasından (çerçeve çizgisinin 24 birim içi); N151-4 / N171
+function KapatYer(sc, PW, PH, ox = 0, oy = 0, R = 46) {
+  let a = sc.textures.get("panel_kucuk").getSourceImage(),
+    i = Math.round(a.width * 0.15),
+    t = PW + 24,
+    s = PH + 24,
+    r = Math.min(0.6, Math.max(0.22, Math.min(t, s) / 7 / i)),
+    k = Math.round(a.width * 0.112 * r);
+  return [ox + t / 2 - k - 24 - R, oy - s / 2 + k + 24 + R];
 }
 // eski kısa adlar: çağrı yerleri aynı bileşeni kullanır
 const F = Dugme,
@@ -16308,8 +16328,9 @@ function basarimGoster() {
   let W = 900,
     H = 260,
     sonuc = e.sys.settings.key === "Hud" && e.sonucEkrani,
-    SK = sonuc ? Phaser.Math.Clamp((O / 2 - 270) / W, 0.55, 0.92) : 1,
-    X0 = sonuc ? O - (W * SK) / 2 - 8 : e.sys.settings.key === "Hud" ? O / 2 : T / 2,
+    SK = sonuc ? Phaser.Math.Clamp((O / 2 - 215) / W, 0.55, 1) : 1,
+    X0 = sonuc ? (W * SK) / 2 + 8 : // N171: sonuç ekranında sol üst boşlukta (sağdaki Savaş Raporu başlığını örtmesin)
+       e.sys.settings.key === "Hud" ? O / 2 : T / 2,
     HY = sonuc ? (H * SK) / 2 + 6 : e.modalOpen ? H / 2 + 14 : 200,
     c = e.add.container(X0, -H).setDepth(9500).setScale(SK),
     g = e.add.graphics();
@@ -18791,7 +18812,7 @@ class _s extends Phaser.Scene {
         );
       });
       t.add(Kutu(this, 0, PH / 2 - 92, m("secim.dusen"), "uyari", { boy: 24, hiza: "center", kok: [0.5, 0.5] }));
-      return (t.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [t]);
+      return (t.add(ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())), [t]);
     });
   }
   stagePanel(e) {
@@ -19313,7 +19334,7 @@ class _s extends Phaser.Scene {
       return (
         h(),
         t.add(sb),
-        t.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())),
+        t.add(ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())),
         // brifing büyük açılır: ekranın tüm yüksekliğini kullanır (pencere sığdırma gerekirse küçültür)
         // brifing tam boy açılır: üst çubuk gizlenir (yarım örtülmesin), pencere her şeyiyle birlikte büyür
         ((t.ustPay = 18), (t.ustGizle = !0)),
@@ -19515,7 +19536,7 @@ class _s extends Phaser.Scene {
       ((this.cantaSec = (id) => ((secili = id), ganimetBul(id) && (ganimetBul(id).yeni = !1), ciz())), ciz());
       // eşya çizimleri ilk açılışta arkadan gelir; gelince bir kez yeniden çiz
       sayfaIste(this, [...new Set(canta().map(ganimetCizimAnahtar))].filter(M), () => e.active && ciz());
-      return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
+      return (e.add(ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())), [e]);
     });
   }
   heroPanel() {
@@ -19628,56 +19649,56 @@ class _s extends Phaser.Scene {
             if (!n) k.setScale(0.96);
           }));
       };
-      return (t(), e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
+      return (t(), e.add(ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())), [e]);
     }));
   }
   // Krallık Gücü: kaynaklara göre döküm ve asalet unvanları (güç eşikleri)
   gucPanel() {
     this.openModal(() => {
-      let PW = 1600,
-        PH = 800,
+      // N151/A3: sayılar plakada (yazıya göre büyüyen Plaka), yazılar rol boyunda; pencere satır aralığı için uzadı
+      let PW = 1720,
+        PH = 860,
         e = this.add.container(T / 2, w / 2 + 10),
         kg = kralGucu(),
-        LX = -PW / 2 + 90;
+        LX = -PW / 2 + 90,
+        solda = (c, x) => ((c.x = x + c.getBounds().width / 2), c);
       (e.add(pe(this, 0, 0, PW, PH, m("guc.baslik"))), e.add(this.add.zone(0, 0, PW, PH).setInteractive()));
       let ik = M("guc_amblemi") ? "guc_amblemi" : "ikon_kilic";
-      e.add(wt(C(this, LX + 70, -PH / 2 + 200, ik, 1), 110));
-      e.add(this.add.text(LX + 150, -PH / 2 + 180, kg.toplam.toLocaleString(Ue()), { fontFamily: DD, fontStyle: "900", fontSize: "60px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0, 0.5));
-      e.add(this.add.text(LX + 152, -PH / 2 + 232, G(m("guc.krallik")), { ...rolStil("bolum_basligi") }).setOrigin(0, 0.5).setLetterSpacing(2));
+      e.add(wt(C(this, LX + 70, -PH / 2 + 190, ik, 1), 110));
+      e.add(solda(Plaka(this, 0, -PH / 2 + 190, "z_fiyat_plakasi", kg.toplam.toLocaleString(Ue()), "gucToplam", { enAz: 104 }), LX + 150));
+      e.add(Kutu(this, LX + 152, -PH / 2 + 268, G(m("guc.krallik")), "bolum", { boy: 26, harf: 2, kok: [0, 0.5] }));
       ["kahraman", "yetenek", "run", "emanet", "ganimet", "usta", "tac"].forEach((k, i) => {
-        let y = -PH / 2 + 310 + i * 58;
-        e.add(this.add.text(LX, y, m("guc.k." + k), z(26, "#e9e1cc", "800")).setOrigin(0, 0.5));
-        e.add(this.add.text(LX + 600, y, kg.d[k].toLocaleString(Ue()), z(26, "#f4dc90", "900")).setOrigin(1, 0.5));
-        let g = this.add.graphics();
-        (g.destroy(), e.add(this.add.image(LX + 300, y + 30, "ayrac").setDisplaySize(600, 20).setAlpha(0.6)));
+        let y = -PH / 2 + 340 + i * 66;
+        e.add(Kutu(this, LX, y, m("guc.k." + k), "gucSatirAd", { boy: 26, kok: [0, 0.5] }));
+        e.add(Plaka(this, LX + 725, y, "z_fiyat_plakasi", kg.d[k].toLocaleString(Ue()), "gucSatirDeger", { boy: 26, gen: 190, enAz: 58 }));
+        e.add(this.add.image(LX + 400, y + 33, "ayrac").setDisplaySize(800, 12).setAlpha(0.6));
       });
       // asalet unvanları: güç eşiklerine bağlı gerçek ilerleme; her yeni unvan bir kez elmas getirir
-      let RX = 80,
+      let RX = 130,
         ui = unvanNo(kg.toplam),
         sv = P();
       if (ui > (sv.unvanOdul ?? 0)) {
         let kaz = (ui - (sv.unvanOdul ?? 0)) * UNVAN_ELMAS;
         ((sv.unvanOdul = ui), (sv.diamonds += kaz), j(), this.time.delayedCall(500, () => this.toast(m("unvan.odul", { u: m("unvan." + ui), n: kaz }))), this.plakaYenile?.());
       }
-      e.add(this.add.text(RX, -PH / 2 + 150, G(m("unvan.baslik")), { ...rolStil("bolum_basligi") }).setLetterSpacing(3));
+      e.add(Kutu(this, RX, -PH / 2 + 150, G(m("unvan.baslik")), "bolum", { boy: 26, harf: 3, kok: [0, 0.5] }));
       let bas = Math.max(0, Math.min(UNVAN.length - 7, ui - 3));
       UNVAN.slice(bas, bas + 7).forEach((esik, i) => {
         let k = bas + i,
-          y = -PH / 2 + 232 + i * 62,
+          y = -PH / 2 + 240 + i * 66,
           ben = k === ui,
           gecti = k < ui,
-          g = this.add.graphics();
-        if (ben) e.add(this.add.nineslice(RX + 300, y, "z_fiyat_plakasi", void 0, 684 / 0.6, 66 / 0.6, 40, 40, 28, 28).setScale(0.6));
-        else if (k !== ui - 1) e.add(this.add.image(RX + 300, y + 30, "ayrac").setDisplaySize(600, 20).setAlpha(0.55));
-        e.add(g);
+          rol = ben ? "unvanBen" : gecti ? "unvanGecti" : "unvanKilit";
+        if (ben) e.add(this.add.nineslice(RX + 220, y, "z_fiyat_plakasi", void 0, 440 / 0.6, 62 / 0.6, 40, 40, 28, 28).setScale(0.6));
+        else if (k !== ui - 1) e.add(this.add.image(RX + 300, y + 33, "ayrac").setDisplaySize(600, 12).setAlpha(0.55));
         if (gecti || ben) e.add(muhur(this, RX + 28, y, 17));
         else e.add(M("muhur_bos") ? wt(this.add.image(RX + 28, y, "muhur_bos"), 36) : this.add.circle(RX + 28, y, 15).setStrokeStyle(2, 9074280, 0.8));
-        e.add(sigdir(this.add.text(RX + 70, y, m("unvan." + k), z(27, ben ? "#ffe6a0" : gecti ? "#e9e1cc" : "#8d8676", "900")).setOrigin(0, 0.5), 330));
-        e.add(this.add.text(RX + 590, y, esik.toLocaleString(Ue()), z(26, ben ? "#ffe6a0" : gecti ? "#c9c2ae" : "#8d8676", "900")).setOrigin(1, 0.5));
+        e.add(Kutu(this, RX + 70, y, m("unvan." + k), rol, { boy: 27, kok: [0, 0.5] }));
+        e.add(Plaka(this, RX + 495, y, "z_fiyat_plakasi", esik.toLocaleString(Ue()), rol + "Esik", { boy: 26, gen: 190, enAz: 58 }));
       });
       let son = UNVAN[ui + 1];
-      e.add(sigdir(this.add.text(RX + 300, PH / 2 - 112, son ? m("unvan.hedef", { u: m("unvan." + (ui + 1)), n: (son - kg.toplam).toLocaleString(Ue()), e: UNVAN_ELMAS }) : m("unvan.zirve"), { ...z(25, "#f2d98a", "900"), align: "center" }).setOrigin(0.5), 640));
-      return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
+      e.add(Kutu(this, RX + 300, PH / 2 - 112, son ? m("unvan.hedef", { u: m("unvan." + (ui + 1)), n: (son - kg.toplam).toLocaleString(Ue()), e: UNVAN_ELMAS }) : m("unvan.zirve"), "hedef", { boy: 25, hiza: "center", sar: 640, kok: [0.5, 0.5] }));
+      return (e.add(ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())), [e]);
     });
   }
   // Kahraman geliştirme: yıldız (elmas), yetenek ağacı (seviye puanı), rün yuvaları, eğitim (hazine)
@@ -19789,7 +19810,7 @@ class _s extends Phaser.Scene {
             ic.add(sigdir(this.add.text(RX + 84, yy + 23, !acik ? m("spell.unlockAt", { n: l.unlockStage }) : d === ULT_IDX[h] && y < 5 ? m("gel.ust5") : ust ? m("gel.ustAcik") : m("gel.hazir"), z(26, "#d8d0bc", "800")).setOrigin(0, 0.5), 368));
           });
         };
-      return (ciz(), e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.heroPanel())), [e]);
+      return (ciz(), e.add(ds(this, ...KapatYer(this, PW, PH), () => this.heroPanel())), [e]);
     }));
   }
   // bir hedefin (kule türü ya da kahraman) rün yuvaları: dokununca envanterden rün seçilir; dolu yuvaya dokununca çıkar
@@ -20168,7 +20189,7 @@ class _s extends Phaser.Scene {
             }
           });
         };
-      return (ciz(sekme), e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
+      return (ciz(sekme), e.add(ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())), [e]);
     });
   }
   // ---- Kraliyet Hazinedarı (mağaza) ----
@@ -20325,7 +20346,7 @@ class _s extends Phaser.Scene {
         }
       }
       demoOdeme() && e.add(kutu(this.add.text(LX, PH / 2 - 150, m("mg.demo"), { ...z(28, "#9aa3b8", "700"), align: "center" }).setOrigin(0.5, 0), LW, 70, 24));
-      return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
+      return (e.add(ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())), [e]);
     }));
   }
   // N142: ilk boss zaferinin ardından bir kez açılan süreli Başlangıç Paketi teklifi
@@ -20360,7 +20381,7 @@ class _s extends Phaser.Scene {
         e.once("destroy", () => {
           this.time.delayedCall(200, () => this.scene.isActive() && !this.modal.length && !P().magaza?.baslangic && this.stagePanel(ce.find((q) => q.id === sonraki)));
         });
-      return (e.add(ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())), [e]);
+      return (e.add(ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())), [e]);
     });
     ((P().teklif.gosterildi = !0), j());
   }
@@ -20551,7 +20572,7 @@ class _s extends Phaser.Scene {
           });
         });
       }
-      return [t, ds(this, PW / 2 - 66, -PH / 2 + 64, () => this.closeModal())].map((o, i) => (i === 1 ? (o.setPosition(T / 2 + PW / 2 - 66, w / 2 + 30 - PH / 2 + 64), o) : o));
+      return [t, ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())].map((o, i) => (i === 1 ? (o.setPosition(...KapatYer(this, PW, PH, T / 2, w / 2 + 30)), o) : o));
     });
   }
   // mini oyun çerçevesi: arka plan resmi, başlık, kapatma; oyun alanı kabın içinde
@@ -20692,7 +20713,7 @@ class _s extends Phaser.Scene {
           this.time.delayedCall(260, () => (kilit = !1));
         });
       });
-      return [t, ds(this, T / 2 + PW / 2 - 66, w / 2 + 20 - PH / 2 + 64, () => this.closeModal())];
+      return [t, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 20), () => this.closeModal())];
     });
   }
   // OKÇU TALİMİ: 30 saniye; beliren hedeflere dokun, geçen kuzgun üç puan
@@ -20759,7 +20780,7 @@ class _s extends Phaser.Scene {
         });
       t.once("destroy", () => (saat.remove(), ks.remove(), sy.remove()));
       hedef();
-      return [t, ds(this, T / 2 + PW / 2 - 66, w / 2 + 20 - PH / 2 + 64, () => this.closeModal())];
+      return [t, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 20), () => this.closeModal())];
     });
   }
   // HAZİNE MAHZENİ: 12 kart, 6 eş; 18 açılışta bul. Her eş hazine, hepsi elmas
@@ -20814,7 +20835,7 @@ class _s extends Phaser.Scene {
           });
         });
       });
-      return [t, ds(this, T / 2 + PW / 2 - 66, w / 2 + 20 - PH / 2 + 64, () => this.closeModal())];
+      return [t, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 20), () => this.closeModal())];
     });
   }
   settings() {

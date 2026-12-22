@@ -37,6 +37,16 @@ const ARAYUZ_ROL = {
   soru: { dd: !0, px: 44, agirlik: "900", renk: "#ffd9a0" },
   unlem: { dd: !0, px: 39, agirlik: "900", renk: "#ffe6a0" },
   gucDeger: { agirlik: "900", renk: "#ffe6a0" },
+  gucToplam: { px: 60, agirlik: "900", renk: "#ffe6a0", kontur: ["#05070d", 6] },
+  gucSatirAd: { agirlik: "800", renk: "#e9e1cc" },
+  gucSatirDeger: { agirlik: "900", renk: "#f4dc90", kontur: ["#05070d", 5] },
+  unvanBen: { agirlik: "900", renk: "#ffe6a0" },
+  unvanBenEsik: { agirlik: "900", renk: "#ffe6a0", kontur: ["#05070d", 5] },
+  unvanGecti: { agirlik: "900", renk: "#e9e1cc" },
+  unvanGectiEsik: { agirlik: "900", renk: "#e9e1cc", kontur: ["#05070d", 5] },
+  unvanKilit: { agirlik: "900", renk: "#8d8676" },
+  unvanKilitEsik: { agirlik: "900", renk: "#d6cfb8", kontur: ["#05070d", 5] },
+  hedef: { agirlik: "900", renk: "#f2d98a" },
   sayacAltin: { agirlik: "700", renk: "#f4dc90", kontur: ["#1c140e", 3] },
   arti: { px: 44, agirlik: "900", renk: "#f4dc90" },
   sutunMavi: { px: 39, agirlik: "700", renk: "#bfe0ff" },
@@ -231,6 +241,16 @@ function savasDugmesi(e, x, y, gen, yazi, cb) {
   let z0 = e.add.zone(0, y0, gen * 0.92, Math.max(116, im.displayHeight * 0.7)).setInteractive({ useHandCursor: !0 });
   (z0.on("pointerdown", () => im.setTint(14737632)), z0.on("pointerout", () => im.clearTint()), z0.on("pointerup", () => (im.clearTint(), V("click", { volume: 0.7 }), cb())));
   return (c.add([im, t, z0]), c);
+}
+// kapat düğmesi: konumu panelin iç yuvasından (çerçeve çizgisinin 24 birim içi); N151-4 / N171
+function KapatYer(sc, PW, PH, ox = 0, oy = 0, R = 46) {
+  let a = sc.textures.get("panel_kucuk").getSourceImage(),
+    i = Math.round(a.width * 0.15),
+    t = PW + 24,
+    s = PH + 24,
+    r = Math.min(0.6, Math.max(0.22, Math.min(t, s) / 7 / i)),
+    k = Math.round(a.width * 0.112 * r);
+  return [ox + t / 2 - k - 24 - R, oy - s / 2 + k + 24 + R];
 }
 // eski kısa adlar: çağrı yerleri aynı bileşeni kullanır
 const F = Dugme,

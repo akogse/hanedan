@@ -405,7 +405,7 @@
    "baslikAltin": "bolum_basligi",
    "cagBaslik": "afis_basligi",
    "sisBaslik": "bolum_basligi",
-   "sisSayi": "sayi_plaka",
+   "sisSayi": "sayi_plaka", "gucSatirAd": "govde_metni", "gucSatirDeger": "sayi_plaka", "gucToplam": "sayi_buyuk", "hedef": "govde_bilgi", "unvanBen": "kart_adi", "unvanBenEsik": "sayi_plaka", "unvanGecti": "kart_adi", "unvanGectiEsik": "sayi_plaka", "unvanKilit": "kart_adi", "unvanKilitEsik": "sayi_plaka",
    "parsomenBaslik": "bolum_basligi",
    "dugumNo": "sayi_plaka",
    "dugumNoDuz": "sayi_plaka",

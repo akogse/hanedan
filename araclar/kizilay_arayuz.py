@@ -25,8 +25,8 @@ CARD = """async () => {
   const k = (cw - 84) / im.width; im.setScale(k);
   const ad = s.add.text(cx, im.y + im.displayHeight + 14, 'Kızıl Ay — Efsane Seti', { fontFamily: D, fontStyle: '700', fontSize: '46px', color: '#f4dc90' }).setOrigin(0.5, 0).setDepth(99992).setShadow(0, 3, '#000', 6, false, true);
   const ac = s.add.text(cx, ad.y + 56, 'Kale, 6 kule, sancak, arma ve zafer tepeliği; canlı hale ve ateş vuruşu', { fontFamily: D, fontSize: '30px', color: '#e9e1cc', align: 'center', wordWrap: { width: cw - 120 } }).setOrigin(0.5, 0).setDepth(99992);
-  const dg = s.add.image(cx, cy + ch / 2 - 118, 'dg_ana').setDepth(99992); dg.setScale((cw * 0.92) / dg.width);
-  const fy = s.add.text(cx, dg.y - 2, 'Satın Al · $' + u.taslakUsd.toFixed(2).replace('.', ','), { fontFamily: D, fontStyle: '800', fontSize: '29px', color: '#fbe3a6' }).setOrigin(0.5).setDepth(99993).setStroke('#3a2206', 5);
+  const dg = s.add.image(cx, 0, 'dg_ana').setDepth(99992); dg.setScale((cw * 0.66) / dg.width); dg.y = cy + ch / 2 - 64 - dg.displayHeight / 2;  // N171: düğme kartın iç dikdörtgeninde
+  const fy = s.add.text(cx, dg.y - 2, 'Satın Al · ' + fiyat('p3'), { fontFamily: D, fontStyle: '800', fontSize: '29px', color: '#fbe3a6' }).setOrigin(0.5).setDepth(99993).setStroke('#3a2206', 5);
   return [W, H, cw, ch];
 }"""
 with sync_playwright() as p:
