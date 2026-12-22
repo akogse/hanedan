@@ -370,12 +370,12 @@
   "an_en": "dusk with the forge glowing orange, cool blue mountain shadows",
   "an_en_kisa": "a cool mountain dusk with a roaring forge, shields stacked and rams coming, busy and determined",
   "yer_en": "Ram and Shield",
-  "hikaye_en": "Thorgar's forge in the mountain valley at dusk, the day the shields are being made: the open-air forge square is the brightest place in the valley, a roaring furnace, the dwarf's great anvil with sparks flying, new round shields stacked in rows and a ram-headed battering ram on its cart waiting beside them. Beyond the forge the valley is cold and blue; pale ghosts drift at the far edge near the road and a few dark necromancer robes stand among them, a faint fear in the gathering dark.",
+  "hikaye_en": "Thorgar's forge in the mountain valley at dusk, the day the shields are being made: the open-air forge square is the brightest place in the valley, a roaring furnace, the dwarf's great anvil with sparks flying, new round shields stacked in rows and a ram-headed battering ram on its cart waiting beside them. Beyond the forge the valley is cold and blue; a cold pale mist and a few faint violet lights hang far at the dark edge of the valley, a faint fear in the gathering dark (no figures).",
   "odak_en": "THORGAR'S OPEN-AIR FORGE SQUARE in the upper middle (above the road): a roaring orange furnace and a great anvil with flying sparks, rows of newly forged round shields stacked beside it and a ram-headed battering ram on a cart, the warmest, brightest thing in the picture. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Thorgar'ın açık hava ocak meydanı (üst sağ): gürleyen turuncu ocak, kıvılcımlı büyük örs, istiflenmiş yeni yuvarlak kalkanlar, arabada koç başlı koçbaşı.",
   "ikincil_en": [
    "THE SMITH HUTS in the left: two small timber huts with glowing windows, a quench barrel and tools, smoke from a chimney.",
-   "PALE GHOSTS AND NECROMANCER ROBES drifting at the far dark edge of the valley beside the road, faint, no gore.",
+   "PALE MIST AND FAINT VIOLET LIGHTS far at the dark edge of the valley (light and mist only, no figures, no robes).",
    "THE MOUNTAIN WATERFALL AND STREAM in the far upper-left corner feeding the forge, with a stone-lined millrace."
   ],
   "ikincil_tr": [
@@ -418,13 +418,13 @@
   "an_en": "frosty night, orange forge glow against cold blue moonlight",
   "an_en_kisa": "a frosty night in a besieged smith town, forge glow against cold blue, grim and determined",
   "yer_en": "Smiths’ Town",
-  "hikaye_en": "The same valley, years of forging later: Thorgar's forge has grown into the Smiths' Town, timber and stone houses around the forge square, every chimney lit, at a frosty night. The Ice Trolls have come down from the north behind a giant ice chieftain and besiege the town; hoarfrost whitens the roofs and the road. The old road runs as before, but this time a second column of ice trolls comes down a new snowy trail out of the northern pass at the upper left and joins the road at the top of the crest. The Bone King himself watches from a ridge far to the north, a pale crowned figure at the edge of the light.",
-  "odak_en": "THE SMITHS' TOWN FORGE SQUARE in the upper middle (above the road): the great forge with its furnace roaring orange, the town's anvil and the ring of frost-white timber houses around it, every window lit, defenders' blue-and-gold banners and Thorgar's anvil sign, hoarfrost on the roofs. It must be the brightest, largest readable thing in the picture.",
+  "hikaye_en": "The same valley, years of forging later: Thorgar's forge has grown into the Smiths' Town, timber and stone houses around the forge square, every chimney lit, at a frosty night. The Ice Trolls' siege of the town is shown by their marks; hoarfrost whitens the roofs and the road. The old road runs as before, but this time a second trodden snowy trail with huge footprints and ice chunks comes down out of the northern pass at the upper left and joins the road at the top of the crest. The Bone King himself watches from a ridge far to the north, a faint violet glint and a pale crown-shaped silhouette far at the edge of the light.",
+  "odak_en": "THE SMITHS' TOWN FORGE SQUARE in the upper middle (above the road): the great forge with its furnace roaring orange, the town's anvil and the ring of frost-white timber houses around it, every window lit, blue-and-gold banners and Thorgar's anvil sign, hoarfrost on the roofs. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Demirciler Kasabası ocak meydanı (üst sağ): gürleyen turuncu ocak, kasabanın örsü, etrafında kırağılı ahşap evler, ışıklı pencereler, mavi-altın sancaklar.",
   "ikincil_en": [
-   "THE SECOND TROLL COLUMN coming down a new snowy trail out of the northern pass along the lower valley from the west: a line of huge pale ice trolls with a giant ice chieftain at its head, the trodden track clearly visible (the new road arm), no gore.",
+   "THE SECOND TRAIL coming down a new snowy path out of the northern pass along the lower valley from the west: huge footprints, broken ice chunks and a toppled ice standard, the trodden track clearly visible (the new road arm), no creatures.",
    "FROSTED SMITH HOUSES in the left with smoking chimneys, frost on the roofs, a quench trough iced over.",
-   "A PALE CROWNED FIGURE far to the north on a ridge at the edge of the picture, a small silhouette with a faint violet glint (the Bone King watching)."
+   "A FAINT VIOLET GLINT and a tiny pale crown-shaped silhouette far to the north on a ridge at the edge of the picture (the Bone King watching), light only."
   ],
   "ikincil_tr": [
    "sol alttan vadi tabanındaki yeni karlı izle gelen ikinci buz trolü hattı, başında dev buz reisi, çiğnenmiş iz (yeni yol kolu)",

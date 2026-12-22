@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tablo_yerlesim as TY, yuva_yarar as Y, harita_denetim as HD, harita_g8 as G8, duzen_krokisi as DK
 from PIL import Image, ImageDraw
 KOK = HD.KOK; TASARIM = os.path.join(KOK, 'araclar', 'harita_tasarim'); CIKTI = os.path.join(KOK, 'notlar', 'inceleme', 'paket11')
-W = 1920.0; CW, CH = 1536, 1024; GORUS_X = (-288.0, 2592.0); OY0 = 432.0; BANT = (0.0, 2304.0); KT = CW / (GORUS_X[1] - GORUS_X[0]); YOL_EN = 60.0; GIRIS_SN_HIZLI = 3.8; HIZLI = 135.0
+W = 1920.0; CW, CH = 1536, 1024; GORUS_X = (-288.0, 2592.0); OY0 = 432.0; BANT = (0.0, 2304.0); KT = CW / (GORUS_X[1] - GORUS_X[0]); YOL_EN = 60.0; G9B = 'No people, animals or creatures anywhere near the road or plates, and nothing that could be mistaken for a game unit; tell the story with objects, traces, light, smoke, banners and silhouettes far in the background only.'; GIRIS_SN_HIZLI = 3.8; HIZLI = 135.0
 SAFE_X = (408, 1896); SAFE_Y = (10, 947)
 PL_W, PL_H = 230.0, 106.0
 def P(x, y): return ((x - GORUS_X[0]) * KT, (y + OY0) * KT)
@@ -133,8 +133,9 @@ def yerlestir(S, V, kat, yol, kb, tohum=7):
     return sec, len(cand)
 
 def dd_yap(S, V, yol, spots):
-    G = S.get('kale_g', 440)
-    return dict(tur='donus', paths=[[(round(x), round(y)) for x, y in c[::12]] + [tuple(map(round, c[-1]))] for c in yol.values()], spots=[tuple(s) for s in spots], mines=[], kale=G, ex=0)
+    G = S.get('kale_g', 440); kx = None
+    if S.get('alan_kale_say'): kb, _ = kale_kutu(S); kx = (kb[0], kb[2])   # N211: alan olcusu kale kutusu x-kapsamini da sayar
+    return dict(kale_x=kx, tur='donus', paths=[[(round(x), round(y)) for x, y in c[::12]] + [tuple(map(round, c[-1]))] for c in yol.values()], spots=[tuple(s) for s in spots], mines=[], kale=G, ex=0)
 
 def yaklasma_acisi(S, yol):
     ax, ay = S['ankraj']; out = {}
@@ -175,7 +176,7 @@ def yapilabilirlik(S, V, kat, yol, spots, kb):
             gor = [i for i, p in enumerate(c) if k['gor_x'][0] <= p[0] <= k['gor_x'][1] and k['guvenli_y'][0] <= p[1] <= k['guvenli_y'][1]]
             if gor and gor[0] > 0:
                 on = c[gor[0] - 1]
-                if k['gor_x'][0] <= on[0] <= k['gor_x'][1]: ih.append(f'GIRIS_HUD_{kk}')   # giriş üst/alt HUD bandından (N202): kenardan değil bandın altından görünür oluyor
+                if k['gor_x'][0] <= on[0] <= k['gor_x'][1] and not S.get('giris_ust_alt_kabul'): ih.append(f'GIRIS_HUD_{kk}')   # giriş üst/alt HUD bandından (N202): kenardan değil bandın altından görünür oluyor
             if gor: gir[kk] = dict(ilk_gorunen=[round(c[gor[0]][0]), round(c[gor[0]][1])], gorunen_yol=round(sum(math.dist(c[i], c[i + 1]) for i in gor if i + 1 < len(c))))
         gu[ad] = dict(ihlal=ih, giris=gir, gor_x=k['gor_x'])
     r['3_guvenli_alan'] = gu
@@ -193,7 +194,10 @@ def bant_olc(S, V, kat, yol, spots, kb):
     t = []; x0, x1 = BANT
     for kk, c in yol.items():
         if max(p[0] for p in c) > x1: t.append(f'yol {kk} x>{x1:.0f}')
-        if any(p[1] < 10 or p[1] > 990 for p in c if p[0] >= x0): t.append(f'yol {kk} y dışı (10..990)')
+        ic = [p for p in c if p[0] >= x0]
+        if S.get('giris_ust_alt_kabul'):   # N211: ust/alt kenardan giris kabul: ilk 10..990 icindeki noktadan SONRA y disina cikmaz; giris parcasi (y disi) serbest
+            i0 = next((i for i, p in enumerate(ic) if 10 <= p[1] <= 990), len(ic)); ic = ic[i0:]
+        if any(p[1] < 10 or p[1] > 990 for p in ic): t.append(f'yol {kk} y dışı (10..990)')
     for i, s in enumerate(spots):
         pr = DK.pl_rect(s)
         if pr[0] < x0 or pr[2] > x1: t.append(f'plaka{i + 1} x dışı')
@@ -217,6 +221,7 @@ def on_olum(S, V, tur, kat, yol, spots):
         if any(kb[0] - 30 <= p[0] <= kb[2] + 30 and kb[1] - 30 <= p[1] <= kb[3] + 30 for c in yol.values() for p in c[::3]): yo.append(i + 1)
     r['b_kule_kutusu_odak_kesisen_plaka'] = od_k; r['b_kule_kutusu_yol_ortulen_plaka'] = yo
     kh = V.get('kale_hava'); r['c_kale_tint'] = f'kale_hava={kh}: istemde castle will be tinted by the game' if kh else 'kale_hava yok (tint yok)'
+    r['i_g9b_cumle'] = 'istem.md uretiminde FORBIDDEN bolumunde G9b cumlesi sabit (kontrol: zip_yap/uret sonrasi istem.md icinde aranir)'
     r['d_video_dongu'] = 'video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()'
     tam_k = [k for k in S['arazi'] if not k.get('yalniz')]; r['f_ortak_arazi'] = f'{len(tam_k)}/{len(S["arazi"])} katman ortak; odak ayni: {S["tam"].get("odak") == S["donus"].get("odak")}'
     return r
@@ -355,7 +360,7 @@ Yöntem (N190/N192): resmi kurala boğmuyoruz. Kroki YALNIZ yaklaşık güzergâ
 >
 > READABILITY: the road must be a mid-tone with at least 3:1 contrast against the dark units that walk on it, and the plates at least 3:1 against the ground. No pure black or white blocks. Keep the top 8% and bottom 12% calmer (interface bars), nothing important there; keep important details (road, plates) out of the outer 8% strip at the left and right edges.
 >
-> FORBIDDEN: blood, corpses, wounded people, gore (13+); no red banners (the kingdom is BLUE and GOLD); no text, logos, extra roads, extra buildings, people or monsters beyond what the story names; do not paint the gray plate ellipses literally, paint {N} stone-ringed tower plates in the style of image 3 near those places, each beside the road at junctions and bends, never on the road, exactly {N} of them.
+> FORBIDDEN: blood, corpses, wounded people, gore (13+); no red banners (the kingdom is BLUE and GOLD); no text, logos, extra roads, extra buildings; No people, animals or creatures anywhere near the road or plates, and nothing that could be mistaken for a game unit; tell the story with objects, traces, light, smoke, banners and silhouettes far in the background only. do not paint the gray plate ellipses literally, paint {N} stone-ringed tower plates in the style of image 3 near those places, each beside the road at junctions and bends, never on the road, exactly {N} of them.
 >
 > {('CASTLE TINT: the game draws the castle on top of the painting and will tint it for the weather/time of day of this scene (' + V['kale_hava'] + '); the castle will be tinted by the game, so do not paint it and keep the ground under it calm and neutral.') if V.get('kale_hava') else 'CASTLE TINT: the castle will be tinted by the game only if the scene needs it; do not paint it.'}\n>\n> CANVAS: the picture is a 21:9 field of view painted on a 3:2 canvas. Keep road and plates inside the central area; let the landscape continue to the left and right edges. The two diagonally hatched side strips of the guide (about 10% of the width at each side) mean: the landscape simply continues there (same ground, forest, water, rock as the neighbouring terrain), with NO road, NO plates, NO castle, NO focal scene and no text in them; do not paint the hatching. The road enters exactly at the left edge of the central area; the castle stands inside the central area.
 >
@@ -422,6 +427,7 @@ def zip_yap(ad, video_zip=False):
         for kd in (os.path.join(KOK, 'gelen'), os.path.join(KOK, 'notlar', 'inceleme', 'paket11', 'gelen')):
             if os.path.exists(os.path.join(kd, f'harita{h:02d}_tam.png')): ilk = os.path.join(kd, f'harita{h:02d}_tam.png'); break
         if not ilk: print(f'UYARI: {ad} ZIP URETILMEDI: ilk ziyaret resmi gelen/harita{h:02d}_tam.png yok (onayli tam resim gelince tekrar calistir)'); return None
+    assert G9B in en, 'G9b cumlesi istemde yok: paketi yeniden uret (harita_paket.py <ad>)'
     ad_tr, ad_en = yer_adlari(h, tur)
     ozet = V.get('ozet_tr', ''); yol_c = [c.strip() for c in re.split(r'(?<=[.!?])\s+', ozet) if re.match(r'(Yol|YENİ YOL|Ana yol|İki yol|Yollar)', c.strip())]
     yol_cumle = ' '.join(yol_c[:2]) if yol_c else ozet

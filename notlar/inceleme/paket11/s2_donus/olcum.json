@@ -213,6 +213,7 @@
    10
   ],
   "c_kale_tint": "kale_hava=firtina: istemde castle will be tinted by the game",
+  "i_g9b_cumle": "istem.md uretiminde FORBIDDEN bolumunde G9b cumlesi sabit (kontrol: zip_yap/uret sonrasi istem.md icinde aranir)",
   "d_video_dongu": "video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()",
   "f_ortak_arazi": "7/7 katman ortak; odak ayni: False",
   "h_yer_adi": {
@@ -228,7 +229,7 @@
  "sure_sn": {
   "yol_arazi": 0.0,
   "yuva_yerlestirme": 0.0,
-  "olcum": 0.34,
+  "olcum": 0.33,
   "aday_yuva": -1
  }
 }

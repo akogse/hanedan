@@ -409,13 +409,13 @@
   "an_en": "night lit by fire, tense, smoke over the valley",
   "an_en_kisa": "a night of fire and smoke over a farm meadow, wolves loose in the village, frightened and urgent",
   "yer_en": "Burnt Mill",
-  "hikaye_en": "The wolf raid on the Burnt Mill. It is night and the mill is burning; flames roar from its roof and the waterwheel, sparks climb into a smoky sky, and the glow lights the whole meadow orange. Wolves are loose in the village and torches of the goblin driver show at the dark tree line; the villagers are running with bundles along the road toward the village granary-keep, whose gate is open and lit by lanterns, with the blue-and-gold banner on its wall.",
+  "hikaye_en": "The wolf raid on the Burnt Mill. It is night and the mill is burning; flames roar from its roof and the waterwheel, sparks climb into a smoky sky, and the glow lights the whole meadow orange. Paw prints and trampled earth show where wolves ran through the village, and a few distant torch-glows flicker deep in the dark tree line; dropped bundles and an overturned handcart lie along the road toward the village granary-keep, whose gate is open and lit by lanterns, with the blue-and-gold banner on its wall.",
   "odak_en": "the BURNING WATERMILL on its low grassy rise (upper left): roaring orange flames from its roof and its waterwheel, a tall column of fiery smoke and a rain of sparks, throwing warm orange light over the meadow. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Alev alev yanan değirmen ve su çarkı; turuncu ışık çayıra vuruyor, kıvılcım ve duman sütunu.",
   "ikincil_en": [
-   "WOLF TRACKS AND FLEEING VILLAGERS: big wolf paw prints in the mud and trampled earth along the road, an overturned handcart and dropped bundles at the road bend (small figures at most, far away, no children, no gore).",
+   "WOLF TRACKS AND DROPPED BUNDLES: big wolf paw prints in the mud and trampled earth along the road, an overturned handcart and dropped bundles at the road bend (no people or animals visible, no gore).",
    "THE GRANARY-KEEP'S OUTER WORKS around the castle on the right: low stone outer wall and fence, lantern light at the open gate, blue-and-gold pennants.",
-   "A GOBLIN DRIVER'S TORCH LINE at the dark tree line at the top and bottom edges: a ragged string of torches and glowing eyes."
+   "TORCH GLOWS AT THE TREE LINE: a ragged string of faint orange glows deep inside the dark tree line at the top and bottom edges (light only, no figures)."
   ],
   "ikincil_tr": [
    "yolda kurt izleri, devrik el arabası ve bohçalar (kaçan köylüler)",
@@ -457,13 +457,13 @@
   "an_en": "storm, flood",
   "an_en_kisa": "a stormy dusk over a flooded meadow, dark clouds, rain and distant lightning, grim and tense",
   "yer_en": "Flooded Meadow",
-  "hikaye_en": "The same farm meadow days after the wolf raid: the Flooded Meadow in a storm. The mill has burnt down to a blackened stone skeleton standing in water; the storm rains have flooded the meadow into shallow brown-green ponds with a half-sunken fence line leading across it. Wolves of the second, better organised pack leap through the shallows and a goblin driver's torches glow at the tree line. The village granary-keep's gate is shut under the storm. This time the wolves do not only follow the old road: the flood has washed out the track under the mill, and a second column of wolves and torch-bearing goblins comes splashing along a drowned field lane from the left edge and joins the old lane on the bottom field edge.",
+  "hikaye_en": "The same farm meadow days after the wolf raid: the Flooded Meadow in a storm. The mill has burnt down to a blackened stone skeleton standing in water; the storm rains have flooded the meadow into shallow brown-green ponds with a half-sunken fence line leading across it. Churned shallows and large paw prints show where a second, better organised pack passed, and faint torch glows show deep at the tree line. The village granary-keep's gate is shut under the storm. This time the wolves do not only follow the old road: the flood has washed out the track under the mill, and a second line of churned water, paw prints and scattered torch-glows runs along a drowned field lane from the left edge and joins the old lane on the bottom field edge.",
   "odak_en": "the FLOODED MEADOW around the burnt mill ruin (upper left): wide shallow floodwater with a half-sunken fence line and fence posts leading to the blackened stone skeleton of the mill and its dead waterwheel, a break in the clouds sending one cold shaft of light on the water. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Taşkın çayır: suya gömülmüş yarı batık çit hattı, yanık değirmenin taş iskeleti ve ölü çarkı; bulut aralığından soğuk ışık huzmesi.",
   "ikincil_en": [
    "WOLF TRACKS IN THE MUD AND WATER: large paw prints and flattened beds of the pack along the road, a gnawed piece of timber (the Great Wolf itself is NOT shown).",
    "AN ABANDONED SLED AND BUNDLE beside the road bend, half in a puddle.",
-   "THE SECOND WOLF COLUMN splashing along the drowned fence line from the left edge along a flooded field lane (the new road arm): wolf shapes and goblin torches in the shallows, large paw prints."
+   "THE SECOND TRAIL through the drowned fence line from the left edge along a flooded field lane (the new road arm): churned shallows, large paw prints and a few dropped torch stubs (no animals or people visible)."
   ],
   "ikincil_tr": [
    "çamurda ve suda iri kurt izleri, sürü yatakları",

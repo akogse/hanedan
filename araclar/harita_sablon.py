@@ -15,6 +15,8 @@ BOLUM = {'tam': {1: 1, 2: 2, 3: 5, 4: 6, 5: 9, 6: 10, 7: 13, 8: 14, 9: 17, 10: 1
          'donus': {1: 3, 2: 3, 3: 7, 4: 7, 5: 11, 6: 11, 7: 15, 8: 16, 9: 19, 10: 19, 11: 23, 12: 23, 13: 27, 14: 27, 15: 31, 16: 32}}
 def giris_turu(c):
     y = c[0][1]
+    if y < -50 and c[0][0] > 0: return 'üst kenar'   # N211: giris_ust_alt_kabul (s4/s5)
+    if y > 1000 and c[0][0] > 0: return 'alt kenar'
     return 'sol-üst' if y < 300 else 'sol-alt' if y > 780 else 'sol'
 def satirlar():
     out = []

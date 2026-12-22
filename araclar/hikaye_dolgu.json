@@ -52,7 +52,7 @@
    "not": "Mevcut '8' alanları (tr/en/nesneler) DEĞİŞTİRİLMEDİ; yalnız G9 alanları eklendi.",
    "odak_sahne": "Yıkık Su Kemeri: çökmüş taş kemer sıraları (dönüş haritasının ODAK SAHNESİ; mevcut nesne (a) ile aynı).",
    "ikincil": [
-    "kazığa çakılı goblin bayrakları ve kuzgun tüylü totemler (mevcut (b))",
+    "kazığa çakılı goblin bayrakları ve kuzgun tüylü totemler (yalnız işaretler; yaratık yok)",
     "su yolu kanalında kuruyup çatlamış toprak ve devrik kemer taşları",
     "uzak tepede toplanan fırtına (mevcut (d); Fırtına Tepesi'ne bakış)"
    ],
@@ -72,8 +72,8 @@
     "an": "Aynı nehir bölgesi, günler sonra: köprünün yukarısındaki eski su kemeri yıkık; gece, hâlâ aynı nehir yolu; goblin şefi kuzgun gözlü Ulu Kurt'la geri döndü; sürü bu kez eski kıyı yolunu bırakıp sol üstten yeni bir izle köprüye iniyor",
     "olay": "Köprü ve geçit aynı gece kuşatılır (ch7); şef intikam için döner (ch8); yol dönüşte yeni güzergâhla sol üstten gelir"
    },
-   "fark": "İlk ziyaret: gündüz, köprü, maden ağızları, haydut kalkanı ve silinmiş arma. Dönüş: gece, yıkık su kemeri, goblin işaretleri, uzakta fırtına; nehir ve madenler aynı Yol: dönüşte sol yaka güzergâhı değişir (tam yolunun dışında ≥%25, G8e).",
-   "kale_gorunumu": "Yerin kalesi (G10): köprübaşı kalesi (köprü kapısı ve iki yandaki taş kule). İlk ziyarette sağlam, iki yakadan maden dumanı; dönüşte kemerin yıkığına doğru bakan, onarım izli; savunulan dalda sancak ayakta, düşen dalda (mevcut '8' anlatısı) goblin bayrağı dikili.",
+   "fark": "İlk ziyaret: gündüz, köprü, maden ağızları, kalkan barikatı ve silinmiş arma. Dönüş: gece, yıkık su kemeri, goblin işaretleri, uzakta fırtına; nehir ve madenler aynı. Yol (yeni): ekranı çapraz kesen nehir; yol üst kenardan girer, batı kıyıdan iner, ortadaki tek taş köprüden geçer, doğu kıyıdan sağ üstteki kaleye varır; dönüşte soldan ikinci kol batı kıyıda ana yola katılır (G8e).",
+   "kale_gorunumu": "Yerin kalesi (G10): köprübaşı kalesi (sağ üst, doğu kıyıda; köprü kapısı ve iki yandaki taş kule). İlk ziyarette sağlam, iki yakadan maden dumanı; dönüşte kemerin yıkığına doğru bakan, onarım izli; savunulan dalda sancak ayakta, düşen dalda (mevcut '8' anlatısı) goblin bayrağı dikili.",
    "dal_savunulan": "ch7: sancak ayakta, kapıda nöbetçi ışığı.",
    "dal_dusen": "ch8: goblin şefi bayrağı kule başında (mevcut anlatı).",
    "dunya_kitabi": "Çelişki yok. Not: hy.8.pre.0 '{yer}' ve hy.7.pre.0 'köprü' ile ekrandaki 'Yıkık Su Kemeri' farkı kale_atif_tutarlilik.md S1 ve b7/b8 satırlarındadır."
@@ -110,7 +110,7 @@
    "ikincil": [
     "Garrik'in kızıl pençe sancakları, Varhol kara kalkanları ve paslı silah yığınları, çiğnenmiş kar",
     "yolun iki yanında karşılıklı iki kamp izi: sönmüş ateş çemberleri, çadır direkleri (bölünmüş saldırı)",
-    "alt soldan donmuş vadi tabanını geçen ikinci hat (yeni yol kolu), çiğnenmiş iz; kale önünde kırık mızraklı barikatta mavi-altın sancak"
+    "alt soldan donmuş vadi tabanına inen ikinci iz (yeni yol kolu), çiğnenmiş patika ve düşmüş meşaleler; kale önünde kırık mızraklı barikatta mavi-altın sancak (figür yok)"
    ],
    "ilk_ziyaret": {
     "yer_tr": "Taş Bekçiler",
@@ -186,7 +186,7 @@
    "ikincil": [
     "yanık kazık çit ve tüten duman (ilk akının izi)",
     "boynunda kuzgun tüyü olan goblin işaret sırığı ve yerdeki tüyler",
-    "uzak ormanda meşale hattı (düzenli yürüyüşün izi; yolu etkilemez)"
+    "uzak ormanda soluk meşale ışıkları (yalnız ışık, figür yok; yolu etkilemez)"
    ],
    "ilk_ziyaret": {
     "yer_tr": "Sınır Karakolu",
@@ -240,7 +240,7 @@
    "odak_sahne": "Taşkın Çayırı: suyla dolmuş çayır ve yarı batık çit hattı (harita üstünde tek büyük, okunur öğe).",
    "ikincil": [
     "uzakta kararmış değirmen çarkı ve duvarı (kül ve iskelet, alev yok)",
-    "çamurda iri kurt ayak izleri ve sürü yatakları",
+    "çamurda iri kurt ayak izleri ve ezilmiş yataklar (hayvan görünmez)",
     "yol kenarında terk edilmiş kızak ve bohça"
    ],
    "ilk_ziyaret": {
@@ -296,8 +296,9 @@
    "odak_sahne": "Donmuş Geçit: buz tutmuş kaya duvarlar ve donmuş şelale (harita üstünde tek büyük, okunur öğe).",
    "ikincil": [
     "karla örtülü kuzgun yuvaları ve birkaç kuzgun silüeti",
-    "kar altında terk edilmiş haydut kalkanı ve kırık balista okları",
-    "buz altında soluk parlayan Fırtına Kulesi rünleri (AZ, uzak)"
+    "kar altında terk edilmiş kalkanlar ve kırık balista okları (figür yok)",
+    "buz altında soluk parlayan Fırtına Kulesi rünleri (AZ, uzak)",
+    "ilk ziyarette geçit yolunun ucunda toprağa dikili düzenli yuvarlak kalkan sırası (insan yok)"
    ],
    "ilk_ziyaret": {
     "yer_tr": "Kuzgun Geçidi",
@@ -315,7 +316,7 @@
     "an": "Aynı geçit, mevsimler sonra: kış, buz ve kar; Thorgar'ın çeliği ve haydut silahlarının sırrı artık bilinir, Velmora'nın rünleri uyanmış; kuşatma yalnız eski yoldan değil, karla örtülü sırtın üstünden yeni bir izle de geliyor",
     "olay": "Geçit ve köprü aynı gece kuşatılır; geçit ya tutulur ya da düşer; ikinci kol sol üstten kar yamacından gelir"
    },
-   "fark": "İlk ziyaret: açık gün, çıplak kaya, kalkanlı haydut hattı. Dönüş: kış, donmuş şelale, karla örtülü yuvalar, kuşatma izleri; aynı geçit, aynı kıvrımlı yol Yol: dönüşte ikinci kol (kar yamacı) eklenir, ilk ziyaretin yolu aynı kalır (G8e).",
+   "fark": "İlk ziyaret: açık gün, çıplak kaya, toprağa dikili kalkan sırası. Dönüş: kış, donmuş şelale, karla örtülü yuvalar, kuşatma izleri; aynı geçit, aynı kıvrımlı yol. Yol: dönüşte ikinci kol (kar yamacı) eklenir, ilk ziyaretin yolu aynı kalır (G8e).",
    "kale_gorunumu": "Yerin kalesi (G10): geçidin taş kulesi ve demir kapısı. İlk ziyarette çıplak taş, kapı açık; dönüşte kar ve buz altında, kapı kapalı, kule başında kuzgun nöbeti (savunulan) ya da kapıda goblin sırığı (düşen).",
    "dal_savunulan": "ch7: kule başında kuzgunlar, rünler buz altında parlıyor.",
    "dal_dusen": "ch8: kapıda goblin sırığı, Ulu Kurt izleri (Ulu Kurt'un kendisi görünmez).",
@@ -367,7 +368,7 @@
    "odak_sahne": "Tahtta oturan Kemik Kral ve arkasında yükselen Kemik Dev Ata, taç üstüne düşen mor yıldırım, mangallarda gürleyen mor alev.",
    "ikincil": [
     "sol altta yıkılmış kapı devleri, kaburgalarından hâlâ iskeletler çıkıyor",
-    "sol üst kemik ormanından ve sırttan inen ikinci ölü hattı (yeni yol kolu), mor meşaleli iskelet dizisi",
+    "sol üst kemik ormanından ve sırttan inen ikinci iz (yeni yol kolu), mor meşale ışıkları ve düşmüş kemikler (figür yok)",
     "fırtına: kemik kaburgaların üstünde mor yıldırım, yan savrulan kül, yırtılan eski sancaklar"
    ],
    "ilk_ziyaret": {
@@ -400,7 +401,7 @@
    "not_": "Kroki kolu taslağı (N184): araclar/harita_tasarim/s13.json ile birlikte; tr/en/nesneler alanları bu kolda yazılmadı (metin kolu).",
    "odak_sahne": "Demirciler Kasabası ocak meydanı (üst sağ): gürleyen turuncu ocak, kasabanın örsü, etrafında kırağılı ahşap evler, ışıklı pencereler, mavi-altın sancaklar.",
    "ikincil": [
-    "sol üst kuzey geçitten yeni karlı patikadan inen ikinci buz trolü hattı, başında dev buz reisi, çiğnenmiş iz (yeni yol kolu)",
+    "sol üst kuzey geçitten inen yeni karlı patika (yeni yol kolu): dev ayak izleri, kırık buz parçaları, devrik buz sancağı; figür yok",
     "solda kırağılı demirci evleri, tüten bacalar, buz tutmuş su teknesi",
     "uzakta kuzey sırtta kenarda soluk taçlı bir siluet, hafif mor parıltı (izleyen Kemik Kral)"
    ],
@@ -420,7 +421,7 @@
     "an": "Ocak kasabaya dönüşmüş; buz trolleri kuzeyden iniyor, Kemik Kral uzaktan izliyor.",
     "olay": "Ocak ve mabet aynı anda kuşatılır (buz reisi); Kemik Kral'ın kendisi görünür ve tahtına çekilir."
    },
-   "fark": "İlk ziyaret: akşam, açık hava ocağı, kalkan istifi ve koçbaşı, hayaletler. Dönüş: kırağılı gece, kasabaya dönmüş ocak, buz trolleri; YENİ KOL (G8e) sol üst kuzey geçitten inen ikinci buz trolü hattı, tepenin üstünde ana yola katılır.",
+   "fark": "İlk ziyaret: akşam, açık hava ocağı, kalkan istifi ve koçbaşı, hayaletler. Dönüş: kırağılı gece, kasabaya dönmüş ocak, buz trollerinin izleri; YENİ KOL (G8e) sol üst kuzey geçitten inen ikinci buz patikası, tepenin üstünde ana yola katılır.",
    "kale_gorunumu": "Yerin kalesi (G10): vadi ocağının karakol kalesi (Thorgar'ın kalkanları sur boyunca). İlk ziyaret gündüz sprite'ı, dönüş gece sprite'ı; ikinci kale yok."
   }
  },
@@ -432,11 +433,11 @@
    "durum_g9": "taslak: inceleyen onaylar",
    "harita": 5,
    "not_": "Kroki kolu taslağı (N184): araclar/harita_tasarim/s5.json ile birlikte; tr/en/nesneler alanları bu kolda yazılmadı (metin kolu).",
-   "odak_sahne": "Yağmurda tepecikte yanan gözcü kulesi (sol alt): tepede alev, yanında haydut yüzbaşısının kızıl pençe sancağı ve zincirli dev Ulu Kurt, mor yıldırım ışığı.",
+   "odak_sahne": "Yağmurda tepecikte yanan gözcü kulesi (sol orta, sarmalın içinde): tepede alev, yanında kızıl pençe sancağı, demir kazığa bağlı boş zincir (Ulu Kurt GÖSTERİLMEZ), mor yıldırım ışığı.",
    "ikincil": [
     "sağ üstte dikili taşlara düşen mor yıldırım, yanık funda, buhar ve duman",
-    "sol üst karanlık sırttan çamurlu yeni patikadan inen haydut ve kurt hattı, çiğnenmiş iz (yeni yol kolu)",
-    "ilk akının geçtiği ezik funda, terk edilmiş haydut mızrakları, yırtık flama, yıldırımı yansıtan su birikintileri"
+    "sol üst karanlık sırttan inen çamurlu yeni patika (yeni yol kolu): düşmüş meşaleler, iri patiler, çiğnenmiş iz; figür yok",
+    "ilk akının geçtiği ezik funda, saplı kalmış mızraklar, yırtık flama, yıldırımı yansıtan su birikintileri (figür yok)"
    ],
    "ilk_ziyaret": {
     "yer_tr": "Fırtına Tepesi",
@@ -454,8 +455,8 @@
     "an": "Gözcü kulesi yanıyor: Garrik'in haydutları kurtlarla iki yönden, yıldırım altında geliyor.",
     "olay": "Tepe ve bataklık birlikte kuşatılır; Garrik'in yüzbaşısı yer alır ve Ulu Kurt'u zincirinden salar; kurt düşünce yüzbaşı Yağmacı Kampı'na kaçar."
    },
-   "fark": "İlk ziyaret: alacakaranlık, sağlam gözcü kulesi, kuzgun sürüsü ve kartal yuvası. Dönüş: fırtına gecesi, yanan kule, kızıl pençe sancağı ve Ulu Kurt, dikili taşlara yıldırım; YENİ KOL (G8e) sol üst sırttan inen ikinci haydut-kurt hattı, tepenin üstünde ana yola katılır.",
-   "kale_gorunumu": "Yerin kalesi (G10): tepenin gözcü kalesi. İlk ziyaret gündüz sprite'ı, dönüş fırtına sprite'ı; ikinci kale yok (gözcü kulesi kaleden ayrı, alt solda)."
+   "fark": "İlk ziyaret: alacakaranlık, sağlam gözcü kulesi, kuzgun silüetleri ve boş kartal yuvaları. Dönüş: fırtına gecesi, yanan kule, kızıl pençe sancağı ve boş zincir, dikili taşlara yıldırım. Yol (yeni): kale ÜST ORTADA; yol alt kenardan girer, tepeyi saat yönünde dolanıp yükselir ve kaleye sol alttan varır; dönüşte soldan ikinci kol ana yola katılır (G8e).",
+   "kale_gorunumu": "Yerin kalesi (G10): tepenin gözcü kalesi, üst ortada. İlk ziyaret gündüz sprite'ı, dönüş fırtına sprite'ı; ikinci kale yok (gözcü kulesi kaleden ayrı, sol ortada, sarmalın içinde)."
   }
  }
 }

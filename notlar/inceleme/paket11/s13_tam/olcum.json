@@ -158,6 +158,7 @@
    11
   ],
   "c_kale_tint": "kale_hava yok (tint yok)",
+  "i_g9b_cumle": "istem.md uretiminde FORBIDDEN bolumunde G9b cumlesi sabit (kontrol: zip_yap/uret sonrasi istem.md icinde aranir)",
   "d_video_dongu": "video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()",
   "f_ortak_arazi": "5/5 katman ortak; odak ayni: True",
   "h_yer_adi": {
@@ -172,7 +173,7 @@
  "ihlal": [],
  "sure_sn": {
   "yol_arazi": 0.0,
-  "yuva_yerlestirme": 0.0,
+  "yuva_yerlestirme": 0.01,
   "olcum": 0.17,
   "aday_yuva": -1
  }

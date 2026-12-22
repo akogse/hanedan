@@ -77,6 +77,7 @@ def olc(k, d, mr):
     kes_n = sum(enine_kesisme(cs[i], cs[j]) for i in range(len(cs)) for j in range(i + 1, len(cs)))
     dug = sum(kendi_dugum(c) for c in cs)
     pts = Y.yol_noktalari(d); xs = [x for x, _, _ in pts] + [s[0] for s in d['spots']]
+    if d.get('kale_x'): xs += list(d['kale_x'])
     dw = 2304 + (d.get('ex') or 0); alan = (max(xs) - min(xs)) / dw * 100
     kb = Y.kale_kutu if hasattr(Y, 'kale_kutu') else None
     G = d['kale']; avlu = G * G * 0.8 / (dw * 1536.0) * 100   # kale kutusu ~ G x 0.8G (yuva_oner KALE_KOP), dünya alanı dw x 1536

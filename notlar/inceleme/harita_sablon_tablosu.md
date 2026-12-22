@@ -9,12 +9,12 @@ Giriş = yol başlangıcı (sol / sol-üst köşe / sol-alt köşe); dönüşte 
 | s1_donus | 3 | A kemer | sag orta | sol-alt, sol-üst |
 | s2_donus | 3 | H sokaklar/tarla sınırları | sag ust | sol, sol-alt |
 | s3_tam | 5 | D serpantin | sag orta | sol-üst |
-| s4_tam | 6 | B nehir boyu + köprü darboğazı | sag ust | sol-alt |
+| s4_tam | 6 | B nehir boyu + köprü darboğazı | sag ust | üst kenar |
 | s3_donus | 7 | D serpantin | sag orta | sol-üst |
-| s4_donus | 7 | B nehir boyu + köprü darboğazı | sag ust | sol-alt, sol-üst |
-| s5_tam | 9 | L dikey zikzak (kolonlar) | sag orta | sol-alt |
+| s4_donus | 7 | B nehir boyu + köprü darboğazı | sag ust | sol-üst, üst kenar |
+| s5_tam | 9 | C sarmal | ust orta | alt kenar |
 | s6_tam | 10 | J bataklık adaları (plan) | ust orta (plan) | - |
-| s5_donus | 11 | L dikey zikzak (kolonlar) | sag orta | sol-alt, sol-üst |
+| s5_donus | 11 | C sarmal | ust orta | alt kenar, sol |
 | s6_donus | 11 | J bataklık adaları (plan) | ust orta (plan) | - |
 | s7_tam | 13 | G halka (plan) | sag orta (plan) | - |
 | s8_tam | 14 | F kıyı/uçurum kenarı (plan) | ust orta (plan) | - |
@@ -37,6 +37,6 @@ Giriş = yol başlangıcı (sol / sol-üst köşe / sol-alt köşe); dönüşte 
 | s15_donus | 31 | I labirent bahçe/mezar sıraları (plan) | ust orta (plan) | - |
 | s16_donus | 32 | G halka (plan) | merkez tepe (plan) | - |
 
-Şablon sayıları: A=2, B=2, D=4, E=2, F=4, G=4, H=4, I=4, J=2, K=2, L=2
+Şablon sayıları: A=2, B=2, C=2, D=4, E=2, F=4, G=4, H=4, I=4, J=2, K=2
 
 Denetim: ihlal yok
