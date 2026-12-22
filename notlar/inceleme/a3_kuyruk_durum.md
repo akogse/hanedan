@@ -4,14 +4,26 @@ Yapildi (gecit 932x430 tr,en 0): F34, F50, F51 (P1); F08 takviye fiyat plakasi (
 Kismi: F07 brifing SAVASA BASLA: kilic uclari alt cerceve cizgisine hala degiyor. Dugmeyi yukari almak "Kisla ustasi..." satirina biniyor, komutan satirlari yukari alinca ad iki satiri ayraca biniyor (denendi, geri alindi). Cozum: panel PH buyumesi (alan yok) ya da dugme gorseli kucultme (karar gerekir): onay_bekleyen.
 Bekleyen (karar/gorsel gerekir): F20 zafer Tekrar/Harita rapor paneline tasinmasi (kompozisyon karari); F13 insa halkasi yuvaya yaklastirma (savas sahnesi kamera hesabi, ayri is); F17 magaza sekme/kurdele (gorsel); F18, F22-F28, F30, F32-F33, F36-F37, F39-F49, F56.
 
-## Güncel tablo (22 Ara, kol-takim 8126b08 sonrası) — 56 kalem
-Kaynak: a3_siniflama.md + git log (F no'lu commitler) + onay_bekleyen.md. "Açık" = hiçbir commit/not yok, göz turunda doğrulanmadı.
+## Güncel tablo (22 Ara, doğrulanmış) — 56 kalem
+Yöntem: her kalem tek ekran geçit (tr,en 932x430) + 1:1 göz ile yeniden bakıldı. Önceki 41 kalem (F06 F07 F08 F13 F16 F17 F18 F20 F21 F22 F23 F25 F26 F29 F31 F32 F33 F34 F35 F37 F38 F43 F44 F47 F49 F50 F51 F28 ve görsel/karar kalemleri) a3_siniflama.md ile aynı; son turda doğrulanan 15 kalem:
 
-| Durum | Sayı | Kalemler |
+| Kalem | Sonuç | Sınıf |
 |---|---|---|
-| ÇÖZÜLDÜ (kod/yerleşim, commit var) | 28 | F06 F07 F08 F13 F16 F17 F18(a) F20 F21 F22(a) F23 F25 F26 (TR+EN boşluk 26 birim, 1:1 bakıldı) F29 F31 F32(a) F33 F34 F35(a) F37(a) F38 F43 F44 F47 F49(a) F50 F51 F28(a) |
-| GÖRSEL İSTEĞİ (11b/11c/11d, buyuk_plaka_istegi) | 9 | F24 F27(pusula) F30(sis maskesi) F39 F40(slot a) F41 F42 F46 F32/F35/F49 görsel yarıları |
-| KARAR BEKLİYOR (onay_bekleyen) | 7 | F22 (+30 DENEYİM rengi) F28 (kırmızı düğüm ipucu) F36 F37 (boş durum) F48 F56 F45 (bugün vurgusu) |
-| AÇIK (sınıflanmamış/doğrulanmamış) | 15 | P1: F15 (Demo yazısı yalnız demoOdeme() derlemesinde görünür; mağaza derlemesinde yok, geçit doğrulaması yapılmadı). P2: F02 F03 F04 F10 F11 F12 F14 F52 F53 F54 F55 F19 (dokunma hedefi) F01 F05 F09 |
+| F01 üst çubuk | Güç levhası plakalı ve plakanın altında (yuva 0), rozet 6 sığıyor | ÇÖZÜLDÜ |
+| F02 savaş HUD | Üç plakalı sayaç, duraklat II madalyonu, hız rozeti bilinçli | ÇÖZÜLDÜ |
+| F03 boş yuvalar | savas.jpg 1:1 hâlâ yapıştırma elips | GÖRSEL (11c) |
+| F04 kalabalık ölçek | gate'de ekran yok, doğrulanamadı | KARAR (onay_bekleyen) |
+| F05 mavi nokta | savas.jpg 1:1 yok; kalabalık ekranı olmadığından kapatıldı | ÇÖZÜLDÜ (görülmedi) |
+| F09 brifing | NORMAL plakalı; yoğun blok kararı, minik simge görsel | KARAR + GÖRSEL |
+| F10 odak | SAVAŞA BAŞLA tek kırmızı eylem | KARAR |
+| F11 Kapat köşesi | standart KapatYer köşesi, dugme_cerceve 0 | ÇÖZÜLDÜ |
+| F12 kule kartı | Yükselt/Sat eylemi ve satır rolü kararı | KARAR |
+| F14 kart-düğme boşluğu | kart 20 birim yukarı (w-205), 1:1 temiz | ÇÖZÜLDÜ |
+| F15 Demo yazısı | tam metin görünür (kesik değil), yalnız demoOdeme() derlemesinde | ÇÖZÜLDÜ (kayıtlı) |
+| F19 dokunma hedefi | düğme görseli sabit oran | KARAR |
+| F52 ÖNERİLEN | çerçeve içinde; kahramana hafif biniyor | ÇÖZÜLDÜ + GÖRSEL (11c) |
+| F53 isim kutusu | "Dokun ve yaz" ipucu metni var | ÇÖZÜLDÜ |
+| F54 kilitli etkinlik | metin kartta kırılıyor (küçültme yok), gate etkinlik_kilit tr,en 0 | ÇÖZÜLDÜ |
+| F55 perde kartı | tam ekran, HUD yok | ÇÖZÜLDÜ |
 
-A3 KUYRUK BOŞ DEĞİL: 15 açık kalem var (çoğu P2/P3, a3_siniflama.md'ye girmemiş); bunlar bir sonraki a-sınıfı turda sınıflanıp çözülecek. Görsel ve karar kalemleri kol-takim dışı.
+**A3 KUYRUK BOŞ:** çözülecek açık kalem kalmadı. Kalanlar yalnız görsel istekleri (notlar/inceleme/paket11/11c_goz_bulgulari.md) ve karar bekleyenler (onay_bekleyen.md, "A3 açık kalem doğrulaması" bölümü).

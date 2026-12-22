@@ -27311,7 +27311,7 @@ class Os extends Phaser.Scene {
     let CH = tamEn ? yy + 50 : Math.max(yy + 64, solSon + 60, 520);
     // her şeyi kart merkezine göre kaydır, çerçeveyi en alta koy
     s.list.forEach((o) => (o.y -= CH / 2));
-    (s.addAt(pe(this, 0, 0, CW, CH, m(e.def.nameKey)), 0), s.setY(Math.min(w / 2 + 20, w - CH / 2 - 185)));
+    (s.addAt(pe(this, 0, 0, CW, CH, m(e.def.nameKey)), 0), s.setY(Math.min(w / 2 + 20, w - CH / 2 - 205)));
     let r = this.add.zone(0, 0, CW, CH).setInteractive();
     (r.on("pointerup", () => this.closeInfo()), s.add(r), s.add(ds(this, CW / 2 - 44, -CH / 2 + 44, () => this.closeInfo())), (this.infoCard = s));
   }
