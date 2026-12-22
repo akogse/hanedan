@@ -238,3 +238,10 @@ Uygulama: öneri VERİ olarak TABLO girdisine yazılır: `alan` (kamera hemen ku
 ### N207 (22 Ara): Füzyon ekranında hava savunması uyarısı (ÖNERİ, inceleyen onaylar)
 - Bulgu (d7_teshis.md): füzyon ortak kuleyi YOK EDİYOR; hava ağırlıklı bölümlerde (bölüm 24: dalga 4'te 35 gargoyl, dalga 8'de 120 karga) oyuncu fırtına/kartal/okçu kulesini füzyonla yitirirse hava savunması kalmaz → kale 14 sn'de düşer. Botun düzeltmesi oyunu değiştirmez; gerçek oyuncu da aynı hatayı yapabilir.
 - Öneri: füzyon onay ekranında, füzyona giren kule o anki bölümün hava dalgalarına karşı tek/son hava savunmasıysa 'Bu kule hava savunmanı taşıyor' uyarısı (kırmızı şerit + Onayla/Vazgeç); eşik: füzyondan sonra hava hedefleyen kule sayısı ≤2 ve bölümde hava dalgası var. Metin TR/EN, ses yok. Karar: inceleyen (UI + metin işi, küçük).
+
+### EFEKT KÜTÜPHANESİ (B) (22 Ara, dal kol-efekt; TASLAK, karar: kullanıcı/inceleyen)
+- Bağlam: 7 video ChatGPT'nin kodla yaptığı prosedürel canlandırma (elips/dikdörtgen bükme; meşale hale, yangın leke, sis sert kenar, ağaç bükülmesi). Plan B: ~14 efekt bir kez + her haritada konum VERİSİ (ADD/SCREEN).
+- Belgeler: `efekt_kutuphanesi.md` (14 efekt, istemler, çizim yolu, bütçe, kusur önlemi, boyut), `efekt_noktalari.md` (13 harita: s1t,s2t,s3t,s4t,s10t,s13t,s15t / s1d,s2d,s3d,s10d,s12d,s13d; satır 4-8, dünya koordinatı, KAÇINILACAK).
+- Boyut (tahmin): kütüphane ~2-4 MB tek sefer (WebP) vs şimdiki canlı video: 8 ilgili harita ~10,5 MB mp4(+11 MB webm); varyant başına video ~90 MB mertebesine gider. Yeni 7 videonun gerçek boyutu depoda yok.
+- KARAR (ChatGPT'de gerçek video var mı?): EVET -> V yolu (5 sn döngü -> `araclar/efekt_ayikla.py` ile kare sayfası, kalite yüksek). HAYIR -> S+F yolu (tile + 3-16 kareli sayfalar; tutarlılık riski, eksik kare kodla tween). Her iki durumda `canli/` yanında başlar, kademeli yerini alır.
+- Dürüst sınırlar: koordinatlar gözle ±15 px; s15t resmi gelen/ altında yok (assets); s2/s3 v3, s10/s13 v2 alındı (onaylı sürüm farklıysa yer kayar); kare/MB/FPS rakamları ölçülmedi; ChatGPT ızgara tutarlılığı denenmedi; kod yazılmadı.
