@@ -19,7 +19,7 @@ Kaynak: oyunun kendisi (kaynak/oyun.js) okunarak. Mağaza formu doldurulurken bu
 Beklenen derece: **App Store 9+** (seyrek hafif fantastik şiddet, hafif korku), **Google Play / IARC: PEGI 7, ESRB Everyone 10+**.
 
 ## Para kazanma
-- **Uygulama içi satın alma: VAR** (Başlangıç Paketi, elmas paketleri, Habercisiz Krallık, Aylık Mühür). Şu an `DEMO_ODEME = true`: gerçek ödeme bağlanınca false yapılacak.
+- **Uygulama içi satın alma: VAR** (Başlangıç Paketi, elmas paketleri, Habercisiz Krallık, Hanedan Üyeliği). Şu an `DEMO_ODEME = true`: gerçek ödeme bağlanınca false yapılacak.
 - **Reklam: VAR** — isteğe bağlı ödüllü reklam ("Haberci", AdMob). Zorunlu reklam yok (N141). Ödüllü reklam olduğu için formda yine "reklam içerir" işaretlenir. "Habercisiz Krallık" sahibi ödülü reklam izlemeden alır.
 - **Rastgele ödül:** düşmanların bıraktığı ganimet ve rünler oyun içinde kazanılır, parayla satılmaz. ANCAK ganimet özelliklerini **elmasla yeniden zar atma** (`ganimetOzYenile`) var ve elmas gerçek parayla satın alınabiliyor. Apple 3.1.1 ve Google Play politikası, parayla (doğrudan ya da dolaylı) alınan rastgele ödüllerde **olasılıkların oyuncuya gösterilmesini** ister. **Yapılacak (inceleyen):** yeniden zar ekranına "olasılıklar" bilgisi eklenecek (her özellik değerinin olasılığı). Yayından önce şart.
 

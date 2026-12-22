@@ -11,6 +11,10 @@ SECIM = {
     'ses_kahraman_sarya_yetenek': (2, -16, 0), 'ses_kahraman_thorgar_yetenek': (2, -16, 0), 'ses_kahraman_velmora_yetenek': (2, -16, 0),
     'seviye_atlama': (1, -16, 0), 'vaka_yazildi': (1, -18, 0), 'yetersiz': (2, -20, 0), 'muhur_basma': (1, -18, 0),
     'sayac_tik': (2, -20, 0), 'kale_tehlikede': (1, -16, 0), 'boss_giris': (1, -16, 0), 'mabet_kutsama': (1, -16, 0), 'ikinci_sans': (1, -16, 0),
+    # N173 Kol F (S4 malzeme sesleri)
+    'parsomen_acilis': (1, -19, 0), 'parsomen_kapanis': (1, -19, 0), 'sandik_mentese_sikke': (1, -19, 0), 'sandik_kapak_kapanis': (1, -19, 0),
+    'sancak_acilis': (1, -18, 0), 'demir_levha_tik': (1, -19, 0), 'deri_hisirti': (1, -20, 0), 'ahsap_kazik': (1, -19, 0), 'tas_adim': (1, -19, 0),
+    'kadife_hisirti': (1, -20, 0), 'sikke_dokum': (1, -19, 0), 'elmas_cingirti': (1, -19, 0), 'plaka_yerlesme': (1, -19, 0), 'tas_kaydirma': (1, -19, 0),
     'muzik_final': (1, -18, 2.0), 'muzik_menu': (1, -18, 2.0),
     'ortam_orman': (1, -20, 1.5), 'ortam_bataklik': (2, -20, 1.5), 'ortam_kiyi': (1, -20, 1.5),
 }
@@ -37,6 +41,7 @@ def lufs(d, r):
 
 def main(ham):
     for ad, (v, hedef, gecis) in SECIM.items():
+        if not os.path.exists(os.path.join(ham, f'{ad}__v{v}.mp3')): continue  # bu ham klasörde yok (başka turun sesi)
         d, r = sf.read(os.path.join(ham, f'{ad}__v{v}.mp3'), always_2d=True)
         d = d[int(r * {'ses_kahraman_sarya_yetenek': 0.55}.get(ad, 0)):]  # yayın germe payı: patlama yetenek karesine denk gelsin (N109)
         d = kirp(d, r, -30 if gecis else -45)

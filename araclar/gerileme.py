@@ -1063,12 +1063,12 @@ def _():
 BEKLEYEN = {
     
     'a1_ekonomi_tablosu': 'A1', 
-    'a4_yeni_baslayan_bot': 'A4', 's4_ses_en_cok_3': 'A4',
+    'a4_yeni_baslayan_bot': 'A4',
     'a5_kullanim_kosullari': 'A5',
     'a5_hesap_silme_istemci': 'A5', 'a5_sohbet_istemci': 'A5', 'a5_uzaktan_kapatma_istemci': 'A5', 'a5_surum_tutarli': 'A5',
     'g7_yerel_kayit_imzasi': 'A5', 'b13_titresim_ayari': 'A3',
 }
-BEKLEYEN_TAVAN = 10
+BEKLEYEN_TAVAN = 9  # N173 Kol F: s4_ses_en_cok_3 karşılandı (V() varsayılanı 3)
 
 def ana(ad, kusur, fn):
     """fn() -> sorun listesi. ad BEKLEYEN'deyse sorun olması beklenir; sorun kalmadıysa kayıt silinmeli (kırmızı)."""
@@ -1129,6 +1129,17 @@ def _ses3():
     return out
 ana('s4_ses_en_cok_3', 'S4/T27: aynı anda aynı sesten en çok 3 örnek (varsayılan ve her çağrı)', _ses3)
 
+S4_MALZEME_SESLERI = ['parsomen_acilis', 'parsomen_kapanis', 'sandik_mentese_sikke', 'sandik_kapak_kapanis', 'sancak_acilis', 'demir_levha_tik', 'deri_hisirti',
+                      'ahsap_kazik', 'tas_adim', 'kadife_hisirti', 'sikke_dokum', 'elmas_cingirti', 'plaka_yerlesme', 'tas_kaydirma']
+@kontrol('s4_malzeme_sesleri', 'N173 S4: malzeme sesleri (parşömen, sandık, deri, taş, kadife, sikke...) dosyası var, tabloya bağlı, kodda çağrılıyor')
+def _():
+    o = oyun(); out = []
+    for a in S4_MALZEME_SESLERI:
+        if not os.path.exists(yol('ses', a + '.mp3')): out.append(f'ses/{a}.mp3 yok')
+        elif f'"ses/{a}.mp3"' not in o: out.append(f'{a}: ses tablosuna bağlı değil')
+        if o.count('"' + a + '"') < 1: out.append(f'{a}: çağrılmıyor')
+    return out
+
 # --- S2 / H2 / H7 / B7: metin kuralları (mandal: tavan = bugünkü sayı, artamaz, hedef 0)
 def _tablo(ad):
     m = re.search(r'(?m)^var ' + re.escape(ad) + r' = \{$', oyun()); s = re.compile(r'(?m)^\};?$').search(oyun(), m.end())
@@ -1145,6 +1156,7 @@ def _():
 # --- H2 ad tutarlılığı (dünya kitabı §6 onaylı tablo): yasak biçimler + izinli adlar, TR ve EN
 AD_YASAK_TR = [  # TR metinde İngilizce lakap/yer adı, eski yazım, yanlış ek, I./II. Çağ
     (r'Redclaw|Ironshield|Ravenseye|Anvilfist', 'EN lakap TR metinde'),
+    (r'Aylık Mühür|Mühür etkin|Aylık Muhur', 'abonelik adı "Hanedan Üyeliği" (mühür = Ferman ödülü)'),
     (r'\bSir\b|\bSor [A-ZİÇŞĞÜÖ]|\bSır [A-ZİÇŞĞÜÖ]', '"Sir"/"Sor" yerine "Sör" (TR)'),
     (r'Kuzgunların Geçidi|Kuzgun Geçit\b', 'Kuzgun Geçidi tek ad'),
     (r'\b(Misty|Swamp|Marsh|Fortress|Keep|Raven Pass|Pass of Ravens|Stone Bridge|Bone Throne|Raider Camp)\b', 'EN yer adı TR metinde'),
@@ -1154,6 +1166,7 @@ AD_YASAK_TR = [  # TR metinde İngilizce lakap/yer adı, eski yazım, yanlış e
 ]
 AD_YASAK_EN = [
     (r'Kızıl|Pençe|Demirkalkan|Kuzgungöz|Örsyumruk|Sör\b', 'TR lakap EN metinde'),
+    (r'Monthly Seal|Seal active|Monthly Muhur', 'subscription name is "Dynasty Membership"'),
     (r'\bSor [A-Z]|\bSır [A-Z]', '"Sor/Sır Aldric" yanlış: EN "Sir"'),
     (r'Pass of Ravens|Raven\'?s Pass|Misty Swamp|Redclaw.s (Keep|Fortress|castle)|Redclaw Fortress|Redclaw Castle|Elemental Temple', 'yer adı tek biçim'),
     (r'\bÇağ\b', 'Çağ EN metinde "Age"'),
@@ -1167,6 +1180,7 @@ AD_IZINLI = {  # anahtar -> (TR, EN) tam değer; kişi adı aynı, lakap/yer çe
     'stage.10': ('Taş Bekçiler', 'Stone Sentinels'), 'vaka.10': ('Taş Bekçiler', 'Stone Sentinels'),
     'stage.16': ('Kemik Taht', 'Bone Throne'), 'vaka.16': ('Kemik Taht', 'Bone Throne'),
     'donus.8': ('Kızıl Pençe Limanı', 'Redclaw Harbor'), 'donus.13': ('Demirciler Kasabası', 'Smiths’ Town'),
+    'mg.muhur': ('Hanedan Üyeliği', 'Dynasty Membership'),
     'hero.aldric': ('Sör Aldric Demirkalkan', 'Sir Aldric Ironshield'),
     'hero.sarya': ('Sarya Kuzgungöz', 'Sarya Ravenseye'),
     'hero.thorgar': ('Thorgar Örsyumruk', 'Thorgar Anvilfist'),
@@ -1204,6 +1218,8 @@ def _ad_tutarliligi():
                 for d, ne in AD_YASAK_EN:
                     if re.search(d, e): out.append(f'hikaye32 EN {n}: {ne}')
     except Exception as x: out.append(f'hikaye32 okunamadı: {x}')
+    for f in sorted(os.listdir(yol('magaza'))):  # mağaza metinleri kullanıcıya görünür (ürün kimliği muhur serbest)
+        if f.endswith('.md') and re.search(r'Aylık Mühür|Monthly Seal', oku('magaza/' + f)): out.append(f'magaza/{f}: abonelik adı "Hanedan Üyeliği / Dynasty Membership"')
     for f in ('kaynak/vakayiname.js', 'sunucu/functions/cekirdek/dunya.js'):
         t = oku(f)
         for d, ne in AD_YASAK_TR[:2]:
