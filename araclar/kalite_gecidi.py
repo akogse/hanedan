@@ -23,7 +23,7 @@ H = "window.__game.scene.getScene('Hud')"
 
 # (ad, sahne grubu, js, bekleme ms)
 HARITA = [
-    ('harita', ''), ('takvim', 'window.takvimHazir=()=>!0; s.takvimAc()'), ('harita_dar', 's.dunyaGenis=false; s.setScroll(-99999)'), ('harita_bas', 's.focusOn(ce[0].mapPos.x)'), ('harita_devam', 'P().snapshot={stageId:16,wave:3}; s.drawResume()'), ('harita_ilk2', 's.children.list.filter(o=>o.depth===940).forEach(o=>o.destroy()); P().rehber={}; P().bestStars={}; s.rehberAcik=false; s.rehberGosterildi=false; s.rehberKontrol(); const kk=s.children.list.filter(o=>o.depth===940).pop(); const zz=kk.list.find(o=>o.type==="Zone"); zz.emit("pointerup"); zz.emit("pointerup")'), ('harita_ilk', 'P().rehber={}; P().bestStars={}; s.rehberAcik=false; s.rehberGosterildi=false; s.rehberKontrol()'), ('kahraman', 's.heroPanel()'),
+    ('harita', ''), ('takvim', 'window.takvimHazir=()=>!0; s.takvimAc()'), ('harita_dar', 's.dunyaGenis=false; s.setScroll(-99999)'), ('harita_bas', 's.focusOn(ce[0].mapPos.x)'), ('harita_devam', 'P().snapshot={stageId:16,wave:3}; s.drawResume()'), ('kahraman', 's.heroPanel()'),
     ('canta', 's.cantaPanel()'), ('emanet', 's.sanSalonu("emanet")'), ('run', 's.sanSalonu("run")'),
     ('ustalik', 's.sanSalonu("usta")'), ('basarim', 's.sanSalonu("basarim")'), ('magaza_hazine', 's.magaza("hazine")'),
     ('magaza_ayricalik', 's.magaza("ayricalik")'), ('zafer_teklifi', 'P().magaza={}; P().teklif={ilkAn:Date.now(),enGec:Date.now(),saat:48,gosterildi:!1}; s.zaferTeklifi()'), ('magaza_teklif', 'P().magaza={}; P().teklif={ilkAn:Date.now(),enGec:Date.now(),saat:48,gosterildi:!0}; s.magaza("hazine")'), ('magaza_teklif_doldu', 'P().magaza={}; P().teklif={ilkAn:1,enGec:1,saat:48,gosterildi:!0}; s.magaza("hazine")'), ('etkinlik', 's.etkinlikler()'), ('etkinlik_kilit', 'P().bestStars={}; s.etkinlikler()'), ('etkinlik_talim', 's.etkinlikler("mini")'),
@@ -32,6 +32,7 @@ HARITA = [
     ('brifing_32', 's.stagePanel(ce.find(e=>e.id===32))'), ('vakayiname', 's.vakayiname()'),
     ('detay_aldric', 's.heroDetay("aldric")'), ('detay_sarya', 's.heroDetay("sarya")'), ('detay_thorgar', 's.heroDetay("thorgar")'), ('detay_velmora', 's.heroDetay("velmora")'),
     ('guc', 's.gucPanel()'), ('mini_ors', 'P().mini={}; s.miniOrs()'), ('mini_okcu', 'P().mini={}; s.miniOkcu()'), ('mini_mahzen', 'P().mini={}; s.miniMahzen()'), ('canta_dolu', 'P().canta=[0,1,2,3,4,5,6,7].map(i=>ganimetUret(i%3,"aldric")); s.cantaPanel("aldric")'), ('run_sec', 's.sanSalonu("run"); P().runler=[{t:"ates",s:1},{t:"ayaz",s:2},{t:"altin",s:3}]; s.runSec(()=>{})'), ('reklam', 'reklamIzle(s,"takvim")'), ('secim', 's.secimPanel(ce.find(e=>e.tur==="secim"))'), ('murekkep', 's.inkPanel(ce.find(e=>e.tur==="mabet")??ce.find(e=>e.id===8))'),
+    ('harita_ilk2', 's.children.list.filter(o=>o.depth===940).forEach(o=>o.destroy()); P().rehber={}; P().bestStars={}; s.rehberAcik=false; s.rehberGosterildi=false; s.rehberKontrol(); const kk=s.children.list.filter(o=>o.depth===940).pop(); const zz=kk.list.find(o=>o.type==="Zone"); zz.emit("pointerup"); zz.emit("pointerup")'), ('harita_ilk', 'P().rehber={}; P().bestStars={}; s.rehberAcik=false; s.rehberGosterildi=false; s.rehberKontrol()'),  # N219: rehber kartini sonraki ekranlara sizdirdigi icin listenin SONUNDA
 ]
 SONUC = "h.tut=null; b.ended=true; h.endSequence(%s)"
 SAVAS = [
