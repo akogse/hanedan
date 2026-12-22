@@ -15172,8 +15172,9 @@ var TABLO = {
     img: "tablo_stage12_donus",
     // DENEME (N195, onaysız): yeni resim tablo_stage12_donus_yeni4 (ChatGPT, 11c-1d); yol/yuva resimden çıkarıldı (araclar/harita_baglama.py --resimden); canlıya ALINMAZ.
     plakaBoyali: true,
-    // N202 DENEME: kale sprite tinti (araclar/kale_tint.py, hedef kale/cevre luminans orani 1.10); canliya ALINMAZ.
-    kaleTint: 0xe6ebf2,
+    // N208 DENEME: kale ~%33 koyultuldu + soguk mavi-gri (kale_tint.py --oran=0.67 --guc=0.8; kale/cevre lum 1.10 -> 0.67); canliya ALINMAZ.
+    kaleTint: 0x8b8f96,
+    zeminTint: 0xa0a8b4, // N208 DENEME: kale düzlüğü (parlak elips) soğuk mavi-gri, çevre kara karışır
     sw: 1536,
     sh: 1024,
     y0: 160,
@@ -26224,7 +26225,7 @@ class Rs extends Phaser.Scene {
       k = this.castle.texture.key;
     let c0 = hv && !k.endsWith("_" + hv) ? ({ gece: 9478336, kis: 14214384, firtina: 10135712 }[hv] ?? 16777215) : 16777215,
       // N202: TABLO.kaleTint (isteğe bağlı) kale sprite'ını tablonun kendi ışığına oturtur (araclar/kale_tint.py); yoksa bugünkü görünüm. Düzlük (kale_zemin) hariç.
-      kt = k.startsWith("kale_zemin") ? null : this.stage?.tablo?.kaleTint;
+      kt = k.startsWith("kale_zemin") ? this.stage?.tablo?.zeminTint : this.stage?.tablo?.kaleTint; // N208: zeminTint (isteğe bağlı) kale düzlüğünü (parlak elips) tablo ışığına çeker
     if (kt != null && kt !== 16777215) c0 = (Math.round((((c0 >> 16) & 255) * ((kt >> 16) & 255)) / 255) << 16) | (Math.round((((c0 >> 8) & 255) * ((kt >> 8) & 255)) / 255) << 8) | Math.round(((c0 & 255) * (kt & 255)) / 255);
     if (c0 !== 16777215) this.castle.setTint(c0);
     else this.castle.clearTint();

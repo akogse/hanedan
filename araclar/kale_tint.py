@@ -18,6 +18,7 @@ MD = os.path.join(KOK, 'notlar', 'inceleme', 'kale_tint.md')
 arg = lambda ad, vars_: next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--' + ad + '=')), vars_)
 ORAN = float(arg('oran', '1.10'))      # hedef: kale luminansi / cevre luminansi (1.0-1.5 araliginda)
 SID = arg('sid', '1-40')
+GUC = float(arg('guc', '0.5'))       # N208: cevre renk sicakligina cekme gucu (0=kale kendi tonu, 1=tam cevre rengi)
 LUM = np.array([0.2126, 0.7152, 0.0722])
 OLC = """()=>{const b=window.__game.scene.getScene('Battle'), TB=b.stage.tablo, G=b.genis; if(!TB||!b.castle) return null;
  const c=b.castle, bb=c.getBounds(), tx=b.textures.get(TB.img).source[0];
@@ -90,7 +91,7 @@ def analiz(g):
     # hedef: luminans = ORAN*Lr; renk: cevre renk sicakligi yarim guc (kalenin kendi tonu tamamen silinmesin)
     s = min(1.0, ORAN * Lr / Lk)
     wk = (ring / max(Lr, 1e-6)) / (krgb / max(Lk, 1e-6))           # kanal basina renk uyum carpani
-    wk = np.power(wk, 0.5)
+    wk = np.power(wk, GUC)
     t = s * wk
     t = t * (s / max(lum(krgb * t) / Lk, 1e-6))                     # luminans olcegini geri esitle
     if t.max() > 1: t = t / t.max()                                 # tint 1'i asamaz
