@@ -1,0 +1,8 @@
+döngü: otomatik çapraz 0 kare, çıktı 239 kare (7.97 sn); dikiş p99 önce 0.00 -> sonra 0.70 (tipik ardışık 2.31)
+[TAMAM] s13t.mp4 -> cikti/s13t/s13t_arac_h264.mp4
+  kare 240 @ 30.0 fps | kaynak 1536x1024 30.0 fps 8.0 sn | durağan %30.5 hareketli %70.0
+  kayma (eşik 1.5 px): ort 0.0 maks 0.0 p95 0.0 | aşan 0/240 | çeyrek yayılım maks 0.0
+  durağan piksel farkı (video-resim): ort 0.0 p95(ort) 0.0 maks 0.0 | birleşik çıktıda durağan sapma maks 0
+  dikiş p99: 0.0 -> 0.702 (tipik ardışık 2.309) tamam=True
+  N167: {'h264_high': True, 'ses_yok': True, 'faststart': True, 'fps_24': False, 'boyut_resim': True, 'boyut_kb_mevcut_enbuyuk_alti': True, 'hedef_kb': True} | 1187 KB
+  çıktı doğrulama: {'kare': 239, 'kayma_px': [0.002, 0.002, 0.002], 'durag_fark_p95': 6.0, 'dikis_p99': 3.745}
