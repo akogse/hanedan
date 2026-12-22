@@ -1,0 +1,154 @@
+{
+ "n": 12,
+ "en_zayif_secilen": 27.52,
+ "ilk_secilmeyen": 17.7,
+ "ayrim_orani": 1.55,
+ "plakalar": [
+  {
+   "yuva": 1,
+   "x": 872.0,
+   "y": 606.0,
+   "w": 120,
+   "skor": 27.99,
+   "kilavuz": [
+    886.9,
+    596.8
+   ],
+   "kilavuz_sapma_px": 17.5
+  },
+  {
+   "yuva": 2,
+   "x": 425.0,
+   "y": 376.0,
+   "w": 114,
+   "skor": 29.89,
+   "kilavuz": [
+    528.5,
+    430.4
+   ],
+   "kilavuz_sapma_px": 117.0
+  },
+  {
+   "yuva": 3,
+   "x": 875.0,
+   "y": 688.0,
+   "w": 120,
+   "skor": 30.02,
+   "kilavuz": [
+    893.3,
+    667.2
+   ],
+   "kilavuz_sapma_px": 27.7
+  },
+  {
+   "yuva": 4,
+   "x": 615.0,
+   "y": 407.0,
+   "w": 114,
+   "skor": 32.38,
+   "kilavuz": [
+    669.3,
+    411.2
+   ],
+   "kilavuz_sapma_px": 54.5
+  },
+  {
+   "yuva": 5,
+   "x": 1101.0,
+   "y": 619.0,
+   "w": 120,
+   "skor": 30.45,
+   "kilavuz": [
+    1078.9,
+    622.4
+   ],
+   "kilavuz_sapma_px": 22.3
+  },
+  {
+   "yuva": 6,
+   "x": 655.0,
+   "y": 591.0,
+   "w": 120,
+   "skor": 29.76,
+   "kilavuz": [
+    714.1,
+    603.2
+   ],
+   "kilavuz_sapma_px": 60.4
+  },
+  {
+   "yuva": 7,
+   "x": 990.0,
+   "y": 479.0,
+   "w": 114,
+   "skor": 35.19,
+   "kilavuz": [
+    995.7,
+    500.8
+   ],
+   "kilavuz_sapma_px": 22.5
+  },
+  {
+   "yuva": 8,
+   "x": 703.0,
+   "y": 463.0,
+   "w": 114,
+   "skor": 33.22,
+   "kilavuz": [
+    758.9,
+    462.4
+   ],
+   "kilavuz_sapma_px": 55.9
+  },
+  {
+   "yuva": 9,
+   "x": 1086.0,
+   "y": 716.0,
+   "w": 120,
+   "skor": 27.52,
+   "kilavuz": [
+    1059.7,
+    692.8
+   ],
+   "kilavuz_sapma_px": 35.0
+  },
+  {
+   "yuva": 10,
+   "x": 678.0,
+   "y": 715.0,
+   "w": 120,
+   "skor": 28.49,
+   "kilavuz": [
+    746.1,
+    705.6
+   ],
+   "kilavuz_sapma_px": 68.8
+  },
+  {
+   "yuva": 11,
+   "x": 442.0,
+   "y": 462.0,
+   "w": 114,
+   "skor": 31.4,
+   "kilavuz": [
+    547.7,
+    500.8
+   ],
+   "kilavuz_sapma_px": 112.6
+  },
+  {
+   "yuva": 12,
+   "x": 1042.0,
+   "y": 412.0,
+   "w": 114,
+   "skor": 30.0,
+   "kilavuz": [
+    1014.9,
+    430.4
+   ],
+   "kilavuz_sapma_px": 32.7
+  }
+ ],
+ "kilavuz_sapma_medyan_px": 44.8,
+ "kilavuz_sapma_azami_px": 117.0
+}

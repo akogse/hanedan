@@ -14,7 +14,7 @@ JS = """()=>{const b=window.__game.scene.getScene('Battle'),c=b.cameras.main,H=b
  for(let i=0;i<b.stage.buildSpots.length;i++){try{b.placeTower(i,'archer',1)}catch(e){}}
  const sy=(wy)=>(wy-c.midPoint.y)*c.zoom+c.height/2, sx=(wx)=>(wx-c.midPoint.x)*c.zoom+c.width/2;
  const r=[];b.towers.forEach((t,i)=>{if(!t)return; let bb=null; for(const k of ['container','sprite','body','img']){ if(t[k]?.getBounds){bb=t[k].getBounds();break} } if(!bb&&t.getBounds) bb=t.getBounds();
-   const sp=b.stage.buildSpots[i]; r.push({i, spot:[Math.round(sp.x),Math.round(sp.y)], tepe:bb?Math.round(sy(bb.top)):null, tepeUstMarj:bb?Math.round(sy(bb.top)-UST):null, kenarSol:bb?Math.round(sx(bb.left)):null, kenarSag:bb?Math.round(sx(bb.right)):null, anahtar: bb?null:Object.keys(t).slice(0,25)})});
+   const sp=b.stage.buildSpots[i]; r.push({i, spot:[Math.round(sp.x),Math.round(sp.y)], tepe:bb?Math.round(sy(bb.top)):null, tepeUstMarj:bb?Math.round(sy(bb.top)-UST):null, altMarj:Math.round((H-150)-sy(sp.y)), kenarSol:bb?Math.round(sx(bb.left)):null, kenarSag:bb?Math.round(sx(bb.right)):null, anahtar: bb?null:Object.keys(t).slice(0,25)})});
  const yb=(b.paths||[]).map(P=>{const q=P.pts[0];return {dunya:[Math.round(q.x),Math.round(q.y)],ekran:[Math.round(sx(q.x)),Math.round(sy(q.y))],gorunur:sx(q.x)>=0&&sx(q.x)<=c.width&&sy(q.y)>=0&&sy(q.y)<=H}});
  return {yolBasi:yb, zoom:c.zoom, H, W:c.width, alan:b.stage.tablo?.alan??null, yuva:b.stage.buildSpots.length, kule:r}}"""
 def main():
@@ -32,8 +32,8 @@ def main():
             pg.evaluate(Z.BASLAT, SID); pg.wait_for_function(Z.BEKLE, timeout=60000); pg.wait_for_timeout(2500)
             r = pg.evaluate(JS); pg.wait_for_timeout(500)
             ih = [k for k in r['kule'] if k['tepeUstMarj'] is not None and k['tepeUstMarj'] < 0]
-            r['ihlal'] = [(k['i'], k['spot'], k['tepeUstMarj']) for k in ih]; r['en_kotu_marj'] = min((k['tepeUstMarj'] for k in r['kule'] if k['tepeUstMarj'] is not None), default=None)
-            out[ad] = r; print(ad, 'yolBasi', [(y['ekran'], 'GORUNUR' if y['gorunur'] else 'gorunmez') for y in r['yolBasi']], 'zoom', round(r['zoom'], 3), 'alan', r['alan'], 'yuva', r['yuva'], 'ihlal', r['ihlal'], 'en kotu marj', r['en_kotu_marj'], flush=True); ctx.close()
+            r['ihlal'] = [(k['i'], k['spot'], k['tepeUstMarj']) for k in ih]; r['alt_ihlal'] = [(k['i'], k['spot'], k['altMarj']) for k in r['kule'] if k['altMarj'] < 0]; r['en_kotu_marj'] = min((k['tepeUstMarj'] for k in r['kule'] if k['tepeUstMarj'] is not None), default=None)
+            out[ad] = r; print(ad, 'yolBasi', [(y['ekran'], 'GORUNUR' if y['gorunur'] else 'gorunmez') for y in r['yolBasi']], 'zoom', round(r['zoom'], 3), 'alan', r['alan'], 'yuva', r['yuva'], 'ihlal', r['ihlal'], 'en kotu marj', r['en_kotu_marj'], 'ALT ihlal(MENU_ALT 150)', r['alt_ihlal'], flush=True); ctx.close()
         br.close()
     srv.shutdown()
     if YAZ: json.dump(out, open(YAZ, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

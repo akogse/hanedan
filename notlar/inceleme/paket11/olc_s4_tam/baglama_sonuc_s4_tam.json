@@ -4,16 +4,16 @@
  "tuval": "21x9",
  "sid": 6,
  "adimlar": {
-  "1 resimden": "tamam (0s)",
+  "1 resimden": "tamam (1s)",
   "4b bos_zemin_oran": "tamam (0s)",
   "1b giris_kenar_px": "tamam (0s)",
   "3 yapilabilirlik": "tamam (0s)",
   "4 resim denetimi": "tamam (0s)",
   "5 fark": "tamam (0s)",
-  "6 guvenli alan": "tamam (62s)",
-  "7 savas karesi": "tamam (218s)",
-  "8 kale tint": "tamam (14s)",
-  "9 bot": "tamam (14s)"
+  "6 guvenli alan": "tamam (69s)",
+  "7 savas karesi": "tamam (229s)",
+  "8 kale tint": "tamam (17s)",
+  "9 bot": "tamam (18s)"
  },
  "bos_zemin_oran": {
   "tum": 0.6,
@@ -24,26 +24,14 @@
  "giris_kenar_px": {
   "ust": {
    "baslangic_px": [
-    105.6,
-    464.3
+    160.2,
+    0.0
    ],
    "yol_ucu_px": [
-    421.2,
-    500.2
+    149.7,
+    40.5
    ],
-   "kenar_px": 421.2,
-   "red": true
-  },
-  "k1": {
-   "baslangic_px": [
-    105.7,
-    696.0
-   ],
-   "yol_ucu_px": [
-    419.1,
-    645.7
-   ],
-   "kenar_px": 377.3,
+   "kenar_px": 40.5,
    "red": true
   }
  }
