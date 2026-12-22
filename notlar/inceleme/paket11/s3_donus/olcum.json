@@ -191,10 +191,41 @@
   },
   "uygun": true
  },
+ "merkez_bant": {
+  "bant_x": [
+   0.0,
+   2304.0
+  ],
+  "tasma": [],
+  "giris": "yol x=0 bant kenarindan girer (kuyruk x<0 seritte cizilmez)"
+ },
+ "on_olum": {
+  "a_plaka_marj_px_min": 38.4,
+  "a_marj_tamam": false,
+  "a_40px_yukari_kayma_guvenli": false,
+  "b_kule_kutusu_odak_kesisen_plaka": [],
+  "b_kule_kutusu_yol_ortulen_plaka": [
+   1,
+   4,
+   11,
+   12
+  ],
+  "c_kale_tint": "kale_hava=kis: istemde castle will be tinted by the game",
+  "d_video_dongu": "video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()",
+  "f_ortak_arazi": "4/4 katman ortak; odak ayni: True",
+  "h_yer_adi": {
+   "oyun_donus_stage_N": [
+    "Donmuş Geçit",
+    "Frozen Pass"
+   ],
+   "spec_yer_en": "Frozen Pass",
+   "tutarli": true
+  }
+ },
  "ihlal": [],
  "sure_sn": {
   "yol_arazi": 0.0,
-  "yuva_yerlestirme": 0.01,
+  "yuva_yerlestirme": 0.0,
   "olcum": 0.41,
   "aday_yuva": -1
  }

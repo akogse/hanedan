@@ -193,11 +193,46 @@
   },
   "uygun": true
  },
+ "merkez_bant": {
+  "bant_x": [
+   0.0,
+   2304.0
+  ],
+  "tasma": [],
+  "giris": "yol x=0 bant kenarindan girer (kuyruk x<0 seritte cizilmez)"
+ },
+ "on_olum": {
+  "a_plaka_marj_px_min": 1.6,
+  "a_marj_tamam": false,
+  "a_40px_yukari_kayma_guvenli": false,
+  "b_kule_kutusu_odak_kesisen_plaka": [
+   6,
+   10
+  ],
+  "b_kule_kutusu_yol_ortulen_plaka": [
+   2,
+   3,
+   7,
+   8,
+   11
+  ],
+  "c_kale_tint": "kale_hava=gece: istemde castle will be tinted by the game",
+  "d_video_dongu": "video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()",
+  "f_ortak_arazi": "5/5 katman ortak; odak ayni: True",
+  "h_yer_adi": {
+   "oyun_donus_stage_N": [
+    "Demirciler Kasabası",
+    "Smiths’ Town"
+   ],
+   "spec_yer_en": "Smiths’ Town",
+   "tutarli": true
+  }
+ },
  "ihlal": [],
  "sure_sn": {
   "yol_arazi": 0.0,
   "yuva_yerlestirme": 0.0,
-  "olcum": 0.29,
+  "olcum": 0.31,
   "aday_yuva": -1
  }
 }

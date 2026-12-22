@@ -132,11 +132,44 @@
   "8_ucan_odak_yol_mesafe": 456,
   "8_ihlal": false
  },
+ "merkez_bant": {
+  "bant_x": [
+   0.0,
+   2304.0
+  ],
+  "tasma": [],
+  "giris": "yol x=0 bant kenarindan girer (kuyruk x<0 seritte cizilmez)"
+ },
+ "on_olum": {
+  "a_plaka_marj_px_min": 18.1,
+  "a_marj_tamam": false,
+  "a_40px_yukari_kayma_guvenli": false,
+  "b_kule_kutusu_odak_kesisen_plaka": [],
+  "b_kule_kutusu_yol_ortulen_plaka": [
+   1,
+   3,
+   4,
+   5,
+   7,
+   10
+  ],
+  "c_kale_tint": "kale_hava=gece: istemde castle will be tinted by the game",
+  "d_video_dongu": "video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()",
+  "f_ortak_arazi": "7/7 katman ortak; odak ayni: False",
+  "h_yer_adi": {
+   "oyun_donus_stage_N": [
+    "Yanık Değirmen",
+    "Burnt Mill"
+   ],
+   "spec_yer_en": "Burnt Mill",
+   "tutarli": true
+  }
+ },
  "ihlal": [],
  "sure_sn": {
-  "yol_arazi": 0.01,
-  "yuva_yerlestirme": 0.61,
-  "olcum": 0.15,
-  "aday_yuva": 1846
+  "yol_arazi": 0.0,
+  "yuva_yerlestirme": 0.0,
+  "olcum": 0.17,
+  "aday_yuva": -1
  }
 }

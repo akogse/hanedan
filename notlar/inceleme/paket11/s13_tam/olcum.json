@@ -133,10 +133,46 @@
   "8_ucan_odak_yol_mesafe": 163,
   "8_ihlal": false
  },
+ "merkez_bant": {
+  "bant_x": [
+   0.0,
+   2304.0
+  ],
+  "tasma": [],
+  "giris": "yol x=0 bant kenarindan girer (kuyruk x<0 seritte cizilmez)"
+ },
+ "on_olum": {
+  "a_plaka_marj_px_min": 1.6,
+  "a_marj_tamam": false,
+  "a_40px_yukari_kayma_guvenli": false,
+  "b_kule_kutusu_odak_kesisen_plaka": [
+   4,
+   8
+  ],
+  "b_kule_kutusu_yol_ortulen_plaka": [
+   2,
+   5,
+   6,
+   9,
+   10,
+   11
+  ],
+  "c_kale_tint": "kale_hava yok (tint yok)",
+  "d_video_dongu": "video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()",
+  "f_ortak_arazi": "5/5 katman ortak; odak ayni: True",
+  "h_yer_adi": {
+   "oyun_donus_stage_N": [
+    "Koç ve Kalkan",
+    "Ram and Shield"
+   ],
+   "spec_yer_en": "Ram and Shield",
+   "tutarli": true
+  }
+ },
  "ihlal": [],
  "sure_sn": {
   "yol_arazi": 0.0,
-  "yuva_yerlestirme": 0.01,
+  "yuva_yerlestirme": 0.0,
   "olcum": 0.17,
   "aday_yuva": -1
  }
