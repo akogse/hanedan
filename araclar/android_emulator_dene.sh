@@ -5,12 +5,15 @@ set -u
 AAB=$(ls android/app/build/outputs/bundle/release/*.aab | head -1)
 BT=/tmp/bundletool.jar
 R=/tmp/rapor; mkdir -p $R
+# AGP'nin olusturdugu standart debug anahtari yoksa ayni standart degerlerle (herkesce bilinen: androiddebugkey/android) olusturulur; yayin anahtari DEGILDIR
+mkdir -p $HOME/.android
+[ -f $HOME/.android/debug.keystore ] || keytool -genkeypair -keystore $HOME/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000 >/dev/null 2>&1
 {
   echo "# Emulator denemesi"
   adb shell getprop ro.build.version.sdk; adb shell wm size; adb shell getprop ro.product.cpu.abi
-  java -jar $BT build-apks --bundle=$AAB --output=/tmp/s.apks --connected-device --ks=$HOME/.android/debug.keystore --ks-pass=pass:android --ks-key-alias=androiddebugkey --key-pass=pass:android 2>&1 | tail -3
+  java -jar $BT build-apks --bundle=$AAB --output=/tmp/s.apks --connected-device --ks=$HOME/.android/debug.keystore --ks-pass=pass:android --ks-key-alias=androiddebugkey --key-pass=pass:android 2>&1 | head -6
   unzip -l /tmp/s.apks | tail -12
-  java -jar $BT install-apks --apks=/tmp/s.apks 2>&1 | tail -3
+  java -jar $BT install-apks --apks=/tmp/s.apks 2>&1 | head -6
   echo "--- pm path (ktx_paket bolunmesi gorunmeli)"; adb shell pm path com.dynastysiege
   adb logcat -c
   adb shell am start -n com.dynastysiege/.MainActivity
