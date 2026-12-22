@@ -284,7 +284,7 @@ def giris_kenar_px(img, rc, adim=2.0, tol=26.0):
         if len(P) < 60: continue
         if np.hypot(*(P[0] - an)) < np.hypot(*(P[-1] - an)): P = P[::-1]   # giris ucu = ankrajdan uzak uc, P[0] olsun
         dy = P[0] - P[min(len(P) - 1, 10)]; dn = float(np.hypot(*dy)) or 1.0; dy = dy / dn
-        ref = [yama(*P[i]) for i in range(min(len(P) - 1, 50), min(len(P), 110), 4)]; ref = [r for r in ref if r is not None]
+        ref = [yama(*P[i]) for i in range(min(len(P) - 1, 15), min(len(P), 70), 3)]; ref = [r for r in ref if r is not None]
         if not ref: continue
         ref = np.median(np.array(ref), 0)
         # tarama dizisi: kol noktalari (indeks 30 -> 0), sonra ayni dogrultuda resim kenarina kadar (2 px adim); en cok 3 yama (6 px) yol disi kalirsa yol bitti
