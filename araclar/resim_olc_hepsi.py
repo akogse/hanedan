@@ -261,7 +261,7 @@ def main():
             def kare():
                 kd = 'notlar/inceleme/paket11/olc_%s/ekran' % ad; rc_, o = alt([os.path.join(ARAC, 'yeni4_kare.py'), 'olc_' + ad, str(sid), kd], url, 900)
                 return o, kd
-            kr = adim('7 savas karesi', kare)
+            kr = None if 'kare' in atla else adim('7 savas karesi', kare)   # --atla=kare: yalniz guvenli alan (hizli alan denemesi)
             if kr:
                 o, kd = kr; L += ['### 7. Oyun içi savaş karesi (kuleler kurulu, dalga 3)', ''] + ['- ' + x.strip()[:300] for x in o.splitlines() if x.strip() and ('pageerror' in x or 'canli' in x)] + ['- Kareler: `%s/olc_%s_savas_dalga3_844x390.jpg`, `..._1024x768.jpg`, `olc_%s_kale_yakin_844x390.jpg`' % (kd, ad, ad), '']
         if 'tint' not in atla:

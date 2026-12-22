@@ -1,0 +1,515 @@
+{
+ "_aciklama": "s3 (Kuzgun Geçidi / Donmuş Geçit): ortak arazi+yol+yuva, iki an (tam: açık gün, çıplak kaya; dönüş: kış, buz, kar). Tek kıvrımlı geçit yolu. Hikâye: araclar/hikaye32.py (5,7,8) + kol-metin hikaye_dolgu.json '6' (g9 taslağı, onay bekliyor).",
+ "zemin": [
+  112,
+  104,
+  92
+ ],
+ "ankraj": [
+  1880,
+  760
+ ],
+ "kale_g": 440,
+ "yuva_n": 12,
+ "yuva_min": 12,
+ "kollar": {
+  "ana": [
+   [
+    -100,
+    115
+   ],
+   [
+    40,
+    115
+   ],
+   [
+    180,
+    115
+   ],
+   [
+    320,
+    115
+   ],
+   [
+    460,
+    115
+   ],
+   [
+    600,
+    115
+   ],
+   [
+    740,
+    115
+   ],
+   [
+    880,
+    115
+   ],
+   [
+    1020,
+    115
+   ],
+   [
+    1067,
+    121
+   ],
+   [
+    1110,
+    139
+   ],
+   [
+    1147,
+    168
+   ],
+   [
+    1176,
+    205
+   ],
+   [
+    1194,
+    248
+   ],
+   [
+    1200,
+    295
+   ],
+   [
+    1200,
+    335
+   ],
+   [
+    1194,
+    382
+   ],
+   [
+    1176,
+    425
+   ],
+   [
+    1147,
+    462
+   ],
+   [
+    1110,
+    491
+   ],
+   [
+    1067,
+    509
+   ],
+   [
+    1020,
+    515
+   ],
+   [
+    907,
+    515
+   ],
+   [
+    793,
+    515
+   ],
+   [
+    680,
+    515
+   ],
+   [
+    633,
+    521
+   ],
+   [
+    590,
+    539
+   ],
+   [
+    553,
+    568
+   ],
+   [
+    524,
+    605
+   ],
+   [
+    506,
+    648
+   ],
+   [
+    500,
+    695
+   ],
+   [
+    500,
+    732
+   ],
+   [
+    506,
+    779
+   ],
+   [
+    525,
+    823
+   ],
+   [
+    554,
+    860
+   ],
+   [
+    592,
+    889
+   ],
+   [
+    636,
+    906
+   ],
+   [
+    683,
+    912
+   ],
+   [
+    817,
+    910
+   ],
+   [
+    951,
+    907
+   ],
+   [
+    1085,
+    905
+   ],
+   [
+    1100,
+    904
+   ],
+   [
+    1115,
+    902
+   ],
+   [
+    1268,
+    874
+   ],
+   [
+    1421,
+    845
+   ],
+   [
+    1574,
+    817
+   ],
+   [
+    1727,
+    788
+   ],
+   [
+    1880,
+    760
+   ]
+  ]
+ },
+ "arazi": [
+  {
+   "ad": "kaya_duvar_ust",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     -240
+    ],
+    [
+     2304,
+     -240
+    ],
+    [
+     2304,
+     40
+    ],
+    [
+     1800,
+     80
+    ],
+    [
+     1400,
+     60
+    ],
+    [
+     1000,
+     90
+    ],
+    [
+     600,
+     60
+    ],
+    [
+     200,
+     90
+    ],
+    [
+     0,
+     70
+    ]
+   ],
+   "renk": [
+    58,
+    56,
+    62
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kaya_duvar_alt",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     1010
+    ],
+    [
+     500,
+     1000
+    ],
+    [
+     1000,
+     1020
+    ],
+    [
+     1500,
+     1005
+    ],
+    [
+     1900,
+     1015
+    ],
+    [
+     2304,
+     1005
+    ],
+    [
+     2304,
+     1296
+    ],
+    [
+     0,
+     1296
+    ]
+   ],
+   "renk": [
+    58,
+    56,
+    62
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kale_tepesi_dis_sur",
+   "tip": "poly",
+   "nokta": [
+    [
+     1960,
+     100
+    ],
+    [
+     2304,
+     100
+    ],
+    [
+     2304,
+     1005
+    ],
+    [
+     2000,
+     1005
+    ],
+    [
+     2030,
+     700
+    ],
+    [
+     1960,
+     420
+    ]
+   ],
+   "renk": [
+    110,
+    100,
+    105
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kuzgun_kayaligi",
+   "tip": "elips",
+   "nokta": [
+    1610,
+    320,
+    120,
+    75
+   ],
+   "renk": [
+    70,
+    70,
+    80
+   ],
+   "engel": "kacin"
+  }
+ ],
+ "arazi_en": "a high mountain slope in a pass between steep rock walls. Rock cliffs and scree fill the top edge and the bottom edge. The road enters at the UPPER LEFT corner high on the slope, runs east along the crest terrace, makes a hairpin and runs back west across the middle of the slope, makes a second hairpin and runs east along the foot of the slope to the castle courtyard on the right: a switchback road descending in two long hairpins, ONE continuous road, no junctions, no crossings. On the upper right, on the cliff wall above the first hairpin, stands the tall crag where the ravens nest, with a waterfall coming down its face; the open scree and boulder terraces between the legs of the road (a few dwarf pines) are calm ground where the tower plates go. Right third: the pass keep's low stone outer wall and gate works at the foot of a rise; the castle's courtyard is at its foot and the road arrives at it from the lower left along the foot of the slope.",
+ "yol_en": "ONE road arm enters from outside the picture at the UPPER-LEFT corner high on the slope, runs east along the crest terrace, makes a wide hairpin turn and runs back west across the middle of the slope, makes a second wide hairpin turn and runs east along the foot of the slope, rising gently to the courtyard on the right; two switchback hairpins, no junctions, no forks, no crossings",
+ "tam": {
+  "odak": [
+   1480,
+   250,
+   1740,
+   390
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": null,
+  "an_tr": "açık gün (ilk ziyaret)",
+  "an_en": "clear cold day, hard sunlight on bare rock",
+  "an_en_kisa": "a clear hard-lit day in a mountain pass, bare rock, quiet and watchful before the next raid",
+  "yer_en": "Raven Pass",
+  "hikaye_en": "Raven Pass on the day the raids are noticed to come in order. The pass lies under open sky, bare rock and thin grass, nothing frozen yet; a regular row of round shields stands planted in the ground at the far side of the pass road and a siege ballista is just being set up at the bend. On the crag above, ravens (Sarya's scouts) sit watching from their nests, and the pass keep's iron gate at the right stands open on a bare stone road.",
+  "odak_en": "the RAVEN CRAG: a tall bare rock spire on the upper-left cliff wall with a dozen black ravens perched and circling around its nests, one hard shaft of daylight on it, a thin waterfall behind. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Kuzgun kayalığı: çıplak kaya sütunu, etrafında kuzgunlar ve yuvalar, tek sert gün ışığı huzmesi. (sağ üst, ilk dönüşün üstünde)",
+  "ikincil_en": [
+   "A REGULAR ROW OF ROUND SHIELDS planted in the ground at the far end of the pass, evenly spaced (the raids keep time), no people.",
+   "A SIEGE BALLISTA being set up by the roadside at the bend, with timber and rope.",
+   "THE PASS KEEP'S OUTER WORKS around the castle on the right: low stone outer wall, iron gate works on a bare stone road, blue-and-gold pennants."
+  ],
+  "ikincil_tr": [
+   "geçidin ucunda düzenli kalkanlı haydut hattı (küçük, yüzsüz)",
+   "yol dönemecinde kurulmakta olan kuşatma balistası",
+   "geçit kalesinin alçak taş dış suru, demir kapı, sancaklar"
+  ],
+  "ozet_tr": "Kuzgun Geçidi: açık gün, çıplak kaya. Odak: kuzgun kayalığı (yuvalar, kuzgunlar, ışık huzmesi). İkincil: düzenli kalkanlı haydut hattı, kurulan balista, geçit kalesinin dış suru. Yol sol üst köşeden girer, yamaçta iki uzun keskin dönüşlü serpantinle iner, yamaç eteğinden sağ ortadaki kaleye sol alttan varır. Kale = geçidin taş kulesi ve demir kapısı (G10; ilk ziyarette çıplak taş, kapı açık).",
+  "tek_cumle_tr": "Akınların düzenli geldiği fark ediliyor: kuzgunlar geçidi gözlüyor, kalkanlı haydut hattı balistayı kuruyor.",
+  "isik_en": "One hard clear daylight from the UPPER LEFT, short sharp shadows falling to the lower right (the same as the castle and tower sprites).",
+  "video_en": [
+   "a few ravens circle slowly around the crag and one lands on a nest",
+   "the waterfall shimmers and mist rises at its foot",
+   "pennants and the gate banner flutter",
+   "dry grass and dwarf pines sway slightly",
+   "thin cloud shadows drift across the rock"
+  ],
+  "video_tr": [
+   "kuzgunlar kayalığın etrafında döner",
+   "şelale parıldar, dibinde buğu",
+   "sancaklar dalgalanır",
+   "kuru ot ve bodur çam sallanır",
+   "bulut gölgeleri akar"
+  ]
+ },
+ "donus": {
+  "odak": [
+   1480,
+   250,
+   1740,
+   390
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": "kis",
+  "an_tr": "kış, mevsimler sonra (kuşatma)",
+  "an_en": "deep winter, cold blue-white light, light snowfall",
+  "an_en_kisa": "a cold blue-white winter day in an icebound pass, light snowfall, grim and tense under siege",
+  "yer_en": "Frozen Pass",
+  "hikaye_en": "The same pass seasons later: Frozen Pass in deep winter, under siege. The waterfall on the raven crag has frozen into a wall of blue ice; snow lies over the cliffs, the scree and the raven nests, and the road is a trodden track through the snow with a thin ice crust at its edges. Under the snow near the bend lie the remains of the siege: abandoned bandit shields and broken ballista bolts, a cold dead campfire. Faint cold runes glow far away beneath the ice. The pass keep's gate is shut and snow-banked. This time the siege does not only come up the old road: a second trodden trail with torch stubs crosses the snow-covered ridge from the upper left and joins the road at the top of the saddle.",
+  "odak_en": "the FROZEN WATERFALL and ice-sheeted rock wall of the upper-left crag: a tall curtain of blue-white ice with snow-capped raven nests on the rock beside it and a few black ravens, one pale cold shaft of light on the ice. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Donmuş şelale ve buz kaplı kaya duvarı: mavi-beyaz buz perdesi, yanında karlı kuzgun yuvaları, tek soğuk ışık huzmesi. (sağ üst, ilk dönüşün üstünde)",
+  "ikincil_en": [
+   "SNOW-COVERED RAVEN NESTS and a few black raven silhouettes on the cliff edges, drifting feathers.",
+   "THE SIEGE LEFT BEHIND under the snow near the road bend: a heap of abandoned bandit shields, broken ballista bolts, a dead campfire (the Red Claw crest is NOT readable).",
+   "THE SECOND TRAIL on the high snow slope: a trodden track with a few dropped torches and faint torch glows far away on the west flank of the pass from the upper left (the new road arm), no figures."
+  ],
+  "ikincil_tr": [
+   "karla örtülü kuzgun yuvaları, kenarlarda birkaç kuzgun siluet",
+   "kar altında terk edilmiş haydut kalkanları, kırık balista okları, sönmüş ateş",
+   "yüksek kar yamacında düzenli ilerleyen ikinci kuşatma hattı (yeni yol kolu), çiğnenmiş iz"
+  ],
+  "ozet_tr": "Donmuş Geçit: aynı geçit, mevsimler sonra, kış. Odak: donmuş şelale ve buz kaplı kaya (ışık huzmesi). İkincil: karlı kuzgun yuvaları, kar altında kuşatma izleri (kalkanlar, kırık oklar), uzakta soluk rünler. Yol ve arazi ilk ziyaretle AYNI. Kale = geçidin taş kulesi (G10; kar ve buz altında, kapı kapalı). YENİ YOL KOLU (G8e): ikinci kol sol üst köşeden girip geçidin batı yamacından iner ve yamaç eteğinde ana yola katılır; ilk ziyaretin yolu aynı kalır.",
+  "tek_cumle_tr": "Aynı geçit kışa girmiş: şelale donmuş, kuşatma bu kez karlı sırttan da iniyor.",
+  "isik_en": "Cold blue-white winter light from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle and tower sprites).",
+  "video_en": [
+   "light snow falls and snow dust drifts along the ground",
+   "a faint glint travels across the frozen waterfall",
+   "ravens shift on the nests and one flies a short arc",
+   "thin cold mist at the foot of the cliffs",
+   "the pale runes under the ice pulse slowly"
+  ],
+  "video_tr": [
+   "hafif kar ve yerde kar tozu",
+   "donmuş şelalede parıltı",
+   "kuzgunlar yuvada kıpırdar",
+   "kayalık dibinde soğuk sis",
+   "buz altında rünler yavaş nabız atar"
+  ],
+  "kollar_ek": {
+   "bati": {
+    "bas": [
+     [
+      -100,
+      190
+     ],
+     [
+      10,
+      192
+     ],
+     [
+      85,
+      222
+     ],
+     [
+      130,
+      300
+     ],
+     [
+      140,
+      430
+     ],
+     [
+      130,
+      600
+     ],
+     [
+      155,
+      760
+     ],
+     [
+      250,
+      880
+     ],
+     [
+      380,
+      930
+     ],
+     [
+      500,
+      935
+     ]
+    ],
+    "katil": 37
+   }
+  },
+  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT: the MAIN arm enters at the upper-left corner high on the slope, runs east along the crest terrace, makes a wide hairpin turn, runs back west across the middle of the slope, makes a second wide hairpin and runs east along the foot of the slope to the courtyard on the right; the SECOND arm (the new west-flank trail) enters at the upper-left corner a little lower, runs down the far west flank of the pass along the left edge, curves east along the very foot of the slope and merges softly into the main road at the start of the last leg; no other junctions, no forks, no crossings",
+  "yasak_daire": [
+   [
+    640,
+    881,
+    252
+   ]
+  ]
+ },
+ "yuva_deneme": 1200,
+ "kuyruk": [],
+ "sablon": "D",
+ "kale_konum": "sag orta",
+ "giris": "tam: sol-ust kose; donus: sol-ust kose + sol-alt kose (ikinci kol)"
+}

@@ -1,0 +1,50 @@
+{
+ "ad": "s10d",
+ "anahtar": "harita_stage10_donus",
+ "tuval": "21x9",
+ "sid": 20,
+ "adimlar": {
+  "1 resimden": "tamam (0s)",
+  "4b bos_zemin_oran": "tamam (0s)",
+  "1b giris_kenar_px": "tamam (0s)",
+  "3 yapilabilirlik": "tamam (0s)",
+  "4 resim denetimi": "tamam (0s)",
+  "5 fark": "tamam (0s)",
+  "6 guvenli alan": "tamam (73s)",
+  "7 savas karesi": "tamam (388s)",
+  "8 kale tint": "tamam (16s)",
+  "9 bot": "tamam (32s)"
+ },
+ "bos_zemin_oran": {
+  "tum": 0.1,
+  "merkez": 0.0,
+  "yan": 0.1,
+  "uyari": false
+ },
+ "giris_kenar_px": {
+  "ust": {
+   "baslangic_px": [
+    -2.6,
+    252.0
+   ],
+   "yol_ucu_px": [
+    0.0,
+    249.0
+   ],
+   "kenar_px": 0.0,
+   "red": false
+  },
+  "alt": {
+   "baslangic_px": [
+    -3.0,
+    391.2
+   ],
+   "yol_ucu_px": [
+    0.0,
+    284.0
+   ],
+   "kenar_px": 0.0,
+   "red": false
+  }
+ }
+}
