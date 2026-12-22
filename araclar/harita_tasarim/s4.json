@@ -651,7 +651,7 @@
   "an_en": "night, moonlight, a storm gathering far away",
   "an_en_kisa": "a dark moonlit night at a river crossing with a storm gathering on a distant hill, grim and tense",
   "yer_en": "Broken Aqueduct",
-  "hikaye_en": "The same river crossing days later at night: the Broken Aqueduct. The old aqueduct upstream is now a row of collapsed arches with fallen stones in the shallows; the bridgehead keep's wall is scorched and patched. The Goblin Chief's revenge has arrived with the Great Wolf's pack, shown only by their marks: goblin banners hung with raven feathers and totem poles stand on stakes by the road, and faint pale runes are carved into the stakes and stones. A storm gathers on a far hill, with a distant flash of lightning. This time the pack does not use the old bank track: the column marches in by a new trail from the upper left, along the high ground above the old river road, and joins the old road just before the bridge.",
+  "hikaye_en": "The same river crossing days later at night: the Broken Aqueduct. The old aqueduct upstream is now a row of collapsed arches with fallen stones in the shallows; the bridgehead keep's wall is scorched and patched. The Goblin Chief's revenge has arrived with the Great Wolf's pack, shown only by their marks: goblin banners hung with raven feathers and totem poles stand on stakes by the road, and faint pale runes are carved into the stakes and stones. A storm gathers on a far hill, with a distant flash of lightning. This time the pack does not use the old bank track: the column marches in by a new trail from the left edge, along the west bank above the old river road, and joins the old road high on the west bank, well before the river bend.",
   "odak_en": "the COLLAPSED STONE ARCHES OF THE BROKEN AQUEDUCT standing on dry ground on the east bank at the top centre of the valley, at the water's edge: a row of broken arches with fallen arch stones in the water and a dry cracked channel on top, one cold moonbeam breaking through the clouds onto the ruin. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Yıkık su kemerinin çökmüş taş kemerleri, suya düşmüş kemer taşları; ay ışığı huzmesi. (üst orta, doğu kıyı)",
   "ikincil_en": [
@@ -664,8 +664,8 @@
    "kazık ve taşlarda soluk rünler, yerde kuzgun tüyü (az)",
    "uzak tepede toplanan fırtına ve şimşek ışığı"
   ],
-  "ozet_tr": "Yıkık Su Kemeri: aynı nehir geçidi, günler sonra, gece. Odak: çökmüş taş kemerler (ay ışığı huzmesi). İkincil: kuzgun tüylü goblin bayrakları ve totemler, rün ipi, uzakta fırtına. Yol, köprü ve arazi ilk ziyaretle AYNI. Kale = köprübaşı kalesi (G10; onarım izli, gece). YENİ GÜZERGÂH (G8e): ikinci kol sol üst köşeden girer, vadinin üstünde köprü yaklaşımında ana yola katılır; ilk ziyaretin yolu aynı kalır.",
-  "tek_cumle_tr": "Aynı nehir geçidi gece: su kemeri yıkık, goblin şefi kurtla geri döndü; sürü bu kez eski yoldan değil yeni bir izle iniyor.",
+  "ozet_tr": "Yıkık Su Kemeri: aynı nehir geçidi, günler sonra, gece. Odak: çökmüş taş kemerler (ay ışığı huzmesi). İkincil: kuzgun tüylü goblin bayrakları ve totemler, rün ipi, uzakta fırtına. Yol, köprü ve arazi ilk ziyaretle AYNI. Kale = köprübaşı kalesi (G10; onarım izli, gece). YENİ GÜZERGÂH (G8e): ikinci kol sol kenardan girer ve batı yakasında, nehir kıvrımından önce ana yola katılır; ilk ziyaretin yolu aynı kalır.",
+  "tek_cumle_tr": "Su kemeri yıkık: goblin bayrakları ve kurt izleri nehir geçidine bu kez iki yoldan uzanıyor.",
   "isik_en": "Cold moonlight from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle and tower sprites); warm firelight only at a few torches.",
   "video_en": [
    "clouds drift across the moon and a distant lightning flickers on the far hill",
@@ -681,30 +681,86 @@
    "kazıklardaki rünler soluk nabız atar",
    "nehir kıyısında alçak sis"
   ],
-  "yol_en": "TWO road arms: the MAIN arm enters at the TOP edge near the upper left and runs down the west bank, crosses the one stone bridge, climbs the east bank to the courtyard on the upper right; the SECOND arm (a new trail) enters at the LEFT edge a little above the middle, runs east across the high ground of the west bank and merges softly into the main road on the west bank before the bridge; no other junctions, no crossings except the bridge",
+  "yol_en": "TWO road arms: the MAIN arm enters at the TOP edge near the upper left and runs down the west bank, crosses the one stone bridge, climbs the east bank to the courtyard on the upper right; the SECOND arm (a new trail) enters at the LEFT edge about a third of the way down, runs a short way east across the high ground of the west bank and merges softly into the main road high on the west bank, well before the river bend and the bridge; no other junctions, no crossings except the bridge",
   "kollar_ek": {
    "bati": {
     "bas": [
      [
-      -100,
-      150
+      -120,
+      140
      ],
      [
-      60,
+      0,
       160
      ],
      [
-      200,
-      230
+      90,
+      215
      ],
      [
-      330,
-      330
+      170,
+      275
+     ],
+     [
+      230,
+      310
      ]
     ],
-    "katil": 10
+    "katil": 7
    }
-  }
+  },
+  "hikaye_nesne": [
+   [
+    150,
+    950,
+    "terk edilmis kagni"
+   ],
+   [
+    450,
+    750,
+    "nehir kiyisi ag ve kayik"
+   ],
+   [
+    450,
+    950,
+    "devrik kutuk"
+   ],
+   [
+    1050,
+    950,
+    "kiyiya cekilmis salcik"
+   ],
+   [
+    1350,
+    950,
+    "tas kume ve fener"
+   ],
+   [
+    1650,
+    950,
+    "kirik araba tekeri"
+   ],
+   [
+    1950,
+    950,
+    "kereste yigini"
+   ],
+   [
+    2200,
+    950,
+    "erzak sandiklari"
+   ],
+   [
+    150,
+    650,
+    "kirik kazik ve yanik mesale"
+   ],
+   [
+    350,
+    950,
+    "terk edilmis cuval"
+   ]
+  ]
  },
  "yuva_deneme": 500,
  "kopru": {
@@ -723,5 +779,6 @@
  "bant_zorunlu": true,
  "yuva_tohum_say": 2,
  "yuva_cv_min": 0.05,
- "detay_kontrol": true
+ "detay_kontrol": true,
+ "yuva_birlesik": true
 }
