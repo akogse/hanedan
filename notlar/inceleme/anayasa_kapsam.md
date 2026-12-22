@@ -123,3 +123,13 @@ Başlangıçta kontrol sütunu boş olan (yalnız göz ya da cihaz bırakılmı�
 ## Birleşik baz çizgisi (n117-yazi ile birleşme sonrası, tr/en 932x430)
 
 A0 ilk sayılarından farklar (tavan yükseltme değil; birleşen kolların getirdiği/giderdiği gerçek farklar): `dugme_cerceve` 24 → 9 (düzelten kollar), `kucuk` tr 5 → 6, en 6 → 8 (yeni: Emanet "Bölümü/Win" 34–35 px, Haber "HERALD ... 3 left" 38–39 px), yeni sınıf `zemin_yok` (N166, brifing_5/16/32 her dilde 3). `zemin_yok` tavanı 0 bırakıldı: bu 3 ekran yanlış kırmızı olabilir (arayüz kolu inceliyor), tavan olarak YAZILMADI; gerçek hâl belli olana dek geçit tam koşuda bu 3 bulguyla kırmızıdır. Bekleyen listeden `a1_*` tabloları ve `a2_paket11_listesi` çıktı (birleşen kollar yazdı), bekleyen 22 → 15.
+
+## Ekran oranında okunurluk (N171 kararı: 844x390)
+
+Okunurluk eşiği ekrana göre ölçülür: `kucuk` ve `kural dışı satır` eşiği = 39 × min(w/932, h/430), en çok 1. 932x430'da eşik değişmez (39); 844x390'da 35,3. Gerekçe: dünya birimi 0,905 küçülünce 39 birim 36-38 pt ölçülür, bu ihlal değil kabul. 844x390 için ayrı mandal anahtarı (tr_844x390, en_844x390) vardır; ilk kurulumda gerçek bulgular tavan yapıldı, artamaz.
+- Neyi bozabilir: ölçek yalnız küçülen ekranda eşiği düşürür; yazı kodda 39'un altına gerçekten indirilirse 844'te 35,3 üstünde kalan sapma gözden kaçabilir. Karşı ölçü: statik `yazi_en_kucuk_boy` (kaynakta 39 altı fontSize yasak) ve 932x430 geçidi ayrı çalışır.
+
+## N173/N174 göz bulguları: geçide yazılabilenler ve 'göz/cihaz' olanlar
+
+Geçide yazıldı: yuva kapsamı (yuvasız yazı taşıyıcı = kırmızı, `yuvasi_yok`), kesik '…' metin (`kesik`, zaten vardı; giriş ekranları geçit listesinde yok), düğme çerçeve içi (`dugme_cerceve`), rol boyutu (`gecit_sinifi` tablosu), okunurluk ölçekli eşik.
+Göz/cihaz (otomatik YAZILMADI): düz/pasif düğme algısı (S5 gri=pasif renk anlamı), 'odak/ana eylem hangisi' (F10, F12), simge dili tutarlılığı (F35), kompozisyon dengesi/boş yarım ekran (F32, F37, F39), animasyon ortası kare (F55), dokunma hedefi: görsel düğme yüksekliği 97-109 görünür ama `Dugme` etkileşim alanı en az 120 birimdir (Math.max(i+14,120)); gerçek parmakla ölçüm cihazda doğrulanır. Giriş ekranlarını (kimlik/kahraman/isim) geçit listesine eklemek için Intro sahnesi sürücüsü gerekir (bekliyor).

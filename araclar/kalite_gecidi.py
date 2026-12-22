@@ -33,6 +33,12 @@ HARITA = [
 ]
 SONUC = "h.tut=null; b.ended=true; h.endSequence(%s)"
 SAVAS = [
+    ('ogretici_1', 1, 'h.tut=null; h.startBasicsTutorial(); ', 1800),
+    ('ogretici_2', 1, 'h.tut=null; h.startBasicsTutorial(); h.tut.i=0; h.nextTut()', 1800),
+    ('ogretici_3', 1, 'h.tut=null; h.startBasicsTutorial(); h.tut.i=1; h.nextTut()', 1800),
+    ('ogretici_4', 1, 'h.tut=null; h.startBasicsTutorial(); h.tut.i=2; h.nextTut()', 1800),
+    ('ogretici_5', 1, 'h.tut=null; h.startBasicsTutorial(); h.tut.i=3; h.nextTut()', 1800),
+    ('ogretici_6', 1, 'h.tut=null; h.startBasicsTutorial(); h.tut.i=4; h.nextTut()', 1800),
     ('savas', 5, '', 1500), ('duraklat', 5, 'h.openPause()', 1500),
     ('yeni_dusman', 5, 'h.newEnemyCard("armoredBandit")', 1200),
     ('zafer', 5, SONUC % "{victory:true,stars:3,hpPct:100,stageId:5,rapor:{puan:999999,yeni:true,zMax:999}}", 9000),
@@ -45,6 +51,8 @@ SAVAS = [
     ('kule_bilgi', 16, 'b.gold=9999; b.build(0,"archer"); setTimeout(()=>h.towerInfo(b.towers[0]),6500)', 9000), ('ikinci_sans', 5, 'h.ikinciSansSor(()=>{})', 1500),
     ('kule_menu', 16, 'b.gold=9999; b.build(0,"archer"); setTimeout(()=>b.openTowerMenu(0),7000)', 10000), ('kur_menu', 16, 'b.gold=9999; b.openBuildMenu(0)', 1500), ('kur_secili', 16, 'b.gold=9999; b.openBuildMenu(0,"archer")', 1500),
 ]
+
+GIRIS = [('giris_kimlik', 'stepIdentity()'), ('giris_isim', 'stepName()'), ('giris_kahraman', 'stepHero()')]
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ek_denetim as E
@@ -162,6 +170,8 @@ def yazi_dok(png, d, k):
 
 YUVA = {k: v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'yuvalar.json'), encoding='utf-8')).items() if k[0] != '_'}
 
+YUVASIZ_IZIN = re.compile(r'(panel_|dg_|ikon_|ui_|brf_zemin|sahne_|harita_|arka|zemin|perde|z_isik|ganimet_|kahraman_[a-z]+_portre)')  # çerçeve/düğme/zemin: yuvası ic_alan'da ya da dekor
+
 def yuva_denetle(d, ekle):
     # N130-B: yazı/ikon, üstüne konduğu görselin iç yuvasında ve dikeyde ortada olmalı (yalnız çerçeve taşması yetmez)
     W, HH, u = d['W'], d['H'], d['ust']
@@ -173,7 +183,10 @@ def yuva_denetle(d, ekle):
         for o in reversed(u[:i]):
             if o['metin'] or o['key'] in ('', '__WHITE', '__DEFAULT') or o['key'].startswith('ikon_') or o['w'] * o['h'] > 0.6 * W * HH or o['alfa'] < 0.35: continue
             if not (o['x'] <= cx <= o['x'] + o['w'] and o['y'] <= cy <= o['y'] + o['h']): continue
-            if o['key'] not in YUVA: break
+            if o['key'] not in YUVA:
+                # N174: yazı taşıyan görselin iç yuvası yuvalar.json'da yoksa kırmızı (eskiden sessizce atlanıyordu); yuvasız izinli: dekor/zemin/ikon
+                if yazi and not YUVASIZ_IZIN.match(o['key']): ekle('yuva', t, f"{o['key']} yuvasi_yok (araclar/yuvalar.json'a iç yuva ekle)")
+                break
             # mürekkep kutusu: yazı kutusunun üst/alt iç boşluğu (satır yüksekliğinin ~%20'si) sayılmaz
             if yazi:
                 sh = t['h'] / (t['metin'].count('\n') + 1); x0, x1, y0, y1 = t['x'] + 3, t['x'] + t['w'] - 3, t['y'] + 0.22 * sh, t['y'] + t['h'] - (0.3 if re.fullmatch(r'[^a-zçğıöşüA-ZÇĞİÖŞÜ]+', t['metin']) else 0.22) * sh
@@ -266,7 +279,7 @@ def denetle(d):
     for o in u:
         if o['key'] == '__MISSING': ekle('eksik_doku', o)
     dugme_cerceve(d, ekle); plakasiz_sayi(d, ekle)
-    kucuk = sorted({(round(t['punto']), t['metin'][:40]) for _, t in yazilar if t['punto'] < d['okuma'] * 0.99})
+    kucuk = sorted({(round(t['punto']), t['metin'][:40]) for _, t in yazilar if t['punto'] < d['okuma'] * OLCEK * 0.99})
     cizim = sorted({o['yer'] for o in u if o['tur'] in ('Graphics', 'Rectangle', 'Arc', 'Ellipse', 'Triangle', 'Line', 'Star', 'Polygon') and o['yer']})
     return ihl, kucuk, cizim
 
@@ -287,7 +300,7 @@ def dokum_yaz():
         for ad, v in json.load(open(f, encoding='utf-8')).items():
             for y in v.get('yazi', []):
                 o = ozet[y['rol']]; o[0] += 1; o[3].add(y['punto'])
-                k = y['punto'] < 39; z = y['kontrast'] is not None and y['kontrast'] < 4.5
+                k = y['punto'] < 39 * OLCEK; z = y['kontrast'] is not None and y['kontrast'] < 4.5
                 o[1] += k; o[2] += z
                 if k or z: sat.append(f"| {yer} | {ad} | {y['rol']} | {y['metin'].replace('|', '/')} | {y['punto']} | {y['kontrast']} |")
     o = ['# N105 yazı dökümü (betikle: araclar/kalite_gecidi.py)', '', '| rol | yazı sayısı | küçük (<39) | kontrast <4.5 | farklı boy sayısı |', '|---|---|---|---|---|']
@@ -296,6 +309,7 @@ def dokum_yaz():
     open(os.path.join(KOK, 'notlar', 'inceleme', 'yazi_dokumu.md'), 'w', encoding='utf-8').write('\n'.join(o) + '\n')
 
 KONTRAST_ESIK = 4.25
+OLCEK = 1.0  # N171: okunurluk eşiği ekrana göre ölçülür: 39 x min(w/932, h/430) (<=1); 932x430'da değişmez
 SINIFLAR = ['tasma', 'binisme', 'kenar', 'yuva', 'eksik_doku', 'simge', 'kesik', 'kucuk', 'kontrast', 'dugme_cerceve', 'plakasiz_sayi', 'rol_boyutu', 'zemin_yok']
 MANDAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gecit_mandal.json')
 
@@ -362,6 +376,7 @@ def mandal_degerlendir(sayac, tam):
     return kirmizi
 
 def main():
+    global OLCEK
     srv = Sunucu(('127.0.0.1', 0), functools.partial(Sessiz, directory=KOK))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     adres = f'http://127.0.0.1:{srv.server_address[1]}/index.html'
@@ -371,7 +386,7 @@ def main():
         br = p.chromium.launch(channel='chrome', headless=True, args=['--ignore-gpu-blocklist', '--enable-gpu-rasterization'])
         for dil in DILLER:
             for boy in BOYLAR:
-                cw, ch = map(int, boy.split('x')); klasor = os.path.join(CIKTI, f'{dil}_{boy}'); os.makedirs(klasor, exist_ok=True)
+                cw, ch = map(int, boy.split('x')); OLCEK = min(1.0, cw / 932, ch / 430); klasor = os.path.join(CIKTI, f'{dil}_{boy}'); os.makedirs(klasor, exist_ok=True)
                 sv = dict(kayit, lang=dil)
                 ctx = br.new_context(viewport={'width': cw, 'height': ch}, device_scale_factor=3, service_workers='block'); pg = ctx.new_page(); hata = []
                 pg.on('pageerror', lambda e: hata.append(str(e)[:200]))
@@ -435,6 +450,15 @@ def main():
                         if EK: pg.evaluate(E.SES_KUR); pg.evaluate("()=>{window.__ses.length=0}")
                         if js: pg.evaluate(f"()=>{{const h={H}, b={B}; {js}}}")
                         cek(ad, bek)
+                    except Exception as e: print(dil, boy, ad, 'ACILMADI', str(e)[:120], flush=True); sonuc[ad] = {'acilmadi': str(e)[:200]}
+                # N174: giriş akışı (kimlik / isim / kahraman): Intro sahnesi doğrudan sürülür (taze kayıt gerekmez)
+                for ad, adim in GIRIS:
+                    if SEC and ad not in SEC: continue
+                    try:
+                        pg.evaluate("()=>{const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Intro',{fade:false})}")
+                        pg.wait_for_function("(()=>{const s=window.__game.scene.getScene('Intro'); return !!(s&&s.sys.isActive()&&s.layer&&s.layer.list.length>2)})()", timeout=60000); pg.wait_for_function("(()=>{const s=window.__game.scene.getScene('Intro'); return !s.load.isLoading() && ['kimlik_kart_cercevesi','kimlik_commander','kimlik_exiledHeir','kimlik_youngRuler','kimlik_metin_plakasi'].every(k=>s.textures.exists(k))})()", timeout=60000); pg.wait_for_timeout(2500)
+                        if adim: pg.evaluate(f"()=>{{const s=window.__game.scene.getScene('Intro'); s.{adim}}}"); pg.wait_for_timeout(2500)
+                        cek(ad, 1500)
                     except Exception as e: print(dil, boy, ad, 'ACILMADI', str(e)[:120], flush=True); sonuc[ad] = {'acilmadi': str(e)[:200]}
                 if SEC:  # kısmi koşu tam turun sonuçlarını ezmesin: üstüne işlenir
                     try: sonuc = {**json.load(open(os.path.join(klasor, 'ihlaller.json'), encoding='utf-8')), **sonuc}

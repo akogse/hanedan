@@ -389,6 +389,16 @@ def tavan(ad, kusur, desen, en_cok):
     STATIK.append((ad, kusur, fn))
 
 var('t_tween_yetim_sayac', 'N166: brifing kapanırken yetim tween temizliği düz hedefli sayaç tween\'ini (pencere açılış sayacı) öldürüp _aciliyor\'u takılı bırakıyordu', r'tw\.targets\?\.some\(\(x\) => x && "scene" in x && !x\.scene\)')
+@kontrol('yuva_kapsami', 'N174: yazı taşıyan görselin iç yuvası yuvalar.json\'da yoksa geçit kırmızı verir (yuvasi_yok); bilinen taşıyıcıların yuvası tanımlı')
+def _yuva_kapsami():
+    out = []
+    g = oku('araclar/kalite_gecidi.py')
+    if 'yuvasi_yok' not in g: out.append("kalite_gecidi.py: yuvasi_yok (yuvası olmayan plaka kırmızı) kontrolü yok")
+    y = json.loads(oku('araclar/yuvalar.json'))
+    for k in ('bar_cerceve_dost', 'brf_kahraman_yuva', 'karsi_saldiri_karti', 'dugme_yuvarlak'):
+        if k not in y: out.append(f"yuvalar.json: {k} yuvası yok")
+    return out
+
 @kontrol('sabit_fiyat_metni', 'N171: kodda/harness çiziminde sabit "$" ya da "₺" fiyat metni (fiyat HER ZAMAN mağazadan yerel gelir; ANAYASA 7)')
 def _sabit_fiyat_metni():
     out = []
@@ -397,6 +407,13 @@ def _sabit_fiyat_metni():
     for d in ('kaynak/oyun.js', 'kaynak/arayuz.js', 'kaynak/kozmetik.js'):
         m = re.search(r'["\']Satın Al\s*·\s*[$₺]', oku(d))
         if m: out.append(f'{d}: sabit fiyatlı satın al metni: {m.group(0)}')
+    return out
+
+@kontrol('metin_anlam_kaybi', 'N175/ANAYASA 4: kisaltilan oyun metni bilgi dusuremez (Thorgar pasifi: yukseltme indirimi; kap buyur, metin kisalmaz)')
+def _metin_anlam_kaybi():
+    o = oku('kaynak/oyun.js'); out = []
+    m = re.search(r'"hero\.thorgar\.passiveS": "([^"]*)"', o)
+    if not m or 'yükseltme' not in m.group(1) or '%10' not in m.group(1): out.append('hero.thorgar.passiveS: kurma/yükseltme %10 indirimi eksik (anlam kaybı)')
     return out
 
 @kontrol('panel_zemini_var', 'N166: modal pencere yarı saydam (açılış hareketi sürerken) çekilmiş kare; panel zemini yok sanılıyor / harita yazı arkasından sızıyor')
