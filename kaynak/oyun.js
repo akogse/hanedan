@@ -14237,6 +14237,8 @@ var TABLO_VIDEO = {
   stage2_tam: ["canli/tablo_stage2_tam.mp4", "canli/tablo_stage2_tam_maske.png"],
   // N228 DENEME: stage1_tam_genis videosu (ChatGPT, 1918x1278, başlangıç karesi genis resimle hizalı); onaysız
   stage1_tam_genis: ["canli/tablo_stage1_tam_genis.mp4", "canli/tablo_stage1_tam_genis_maske.png"],
+  // N232 DENEME: stage12_donus_genis videosu (ChatGPT harita12_donus 1916x1277; birleştirme 1916x1278; başlangıç karesi oyundaki genis resimle ort. fark 1,5, kayma 0); onaysız
+  stage12_donus_genis: ["canli/tablo_stage12_donus_genis.mp4", "canli/tablo_stage12_donus_genis_maske.png"],
   stage4_tam: ["canli/tablo_stage4_tam.mp4", "canli/tablo_stage4_tam_maske.png"],
   stage8_tam: ["canli/tablo_stage8_tam.mp4", "canli/tablo_stage8_tam_maske.png"],
 };
