@@ -1,0 +1,9 @@
+# Paket 11. harita (tam) - OKU
+Yer: **Fısıltılar Mezarlığı** (ilk ziyaret); hava/an: soğuk mavi gece, fısıldayan sis (ilk ziyaret). Kale sprite: `kale_buyuk_gece.webp` (G=440, ankraj [1880, 690]).
+- Hikâye (tek cümle): Mezarlığın ortasındaki mezar odasının kapısı aralık; sis fısıldıyor, açık mezarlar ve mavi fenerler bir çağrıyı anlatıyor.
+- ODAK: Fısıldayan mezar odası: mezarlığın ortasında, kapısı aralık duran yosunlu eski taş mezar odası; eşiğinden sızan soluk mavi-yeşil ışık ve ince soğuk sis sütunu, çevresinde eğik mezar taşları ve yeni açılmış mezarlar, lento üzerinde soluk parlayan kemik beyazı işaretler; üstünde hiçbir figür yok.  İkincil: Açık mezarlar ve taze toprak: yolun kolları arasındaki patikalar boyunca yeni açılmış mezarlar, koyu toprak yığınları, bırakılmış küreklerle eğik mezar taşları ve taş küller (yalnız nesne, yola asla değmez) / Alçakta süzülen soluk mavi fenerler ve mezarlar arasında kıvrılan soğuk sis, toprağa çizilmiş parlayan işaretler / Mezarlığın kenarlarında paslı demir kapı, kemik beyazı sivri uçlar ve çit direklerinde kara-kemik sancaklar, sisin içinde yarı gizli
+- Dosyalar: `kroki_1536_arazi.png` (kılavuz), `kroki_aciklamali.png` (açıklamalı, insan için), `kale_referans.png`, `stil_plaka_yol_s8t.jpg`, `atmosfer_1536.jpg`, `istem.md` (EN istem + TR özet), `olcum.json`, `duzen.json`.
+- Ölçüm: G8: uzun/W 1.42, min yaricap 104, kesisme 0, dugum 0, alan %103, avlu %4.4, giris sn [(8.0, 4.8), (8.4, 4.9)], yuva 11 (gereksiz 0, okcu payi min %9.5). İhlal: yok.
+- Hikâye taslağı: ONAY BEKLİYOR (metin kolu g9 taslağı `araclar/hikaye_dolgu.json` + `araclar/hikaye32.py`; inceleyen onaylar). Dönüşte yer adı = ekrandaki `donus.N` adı.
+- Yapılabilirlik 8 madde: bkz. `olcum.json` (yapilabilirlik).
+- Sıra: inceleyen onayı -> resim (ChatGPT, 3:2) -> `harita_baglama.py --resimden` -> G8/bot -> video (`harita_paket.py --video s11_tam`).
