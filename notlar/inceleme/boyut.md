@@ -62,13 +62,15 @@ Emülatör HATA paneli (aralıklı, PAD'den bağımsız) için `notlar/play_kuru
 
 ## Güncel durum (N174 devamı) ve 745 -> 150 MB bütçesi (N175)
 
+Ölçülü sonuç (run, commit ddcc12b, emülatör API 34): AAB 703 MB (temel modül 69,2 + gorsel_paket 633,7), ilk savaş çizildi, HATA paneli yok.
+
 Yapılanlar (ölçülü): kanıtlı webp ayıklama 416 dosya -42,5 MB (32 bölümlük doğrusal koşuda 404 sayısı 0, HATA paneli 0), webm -29,3 MB. Mağaza www: 779 -> 707 MB. Video yarışı (`HATA #1 ... reading 'key'`) kök nedeni bulundu ve düzeltildi: açılış videosu ilk kareyi vermeden sahne bırakılınca nesnenin dokusu Phaser'ın ortak `__MISSING` dokusuydu, `kaynak/oyun.js` bırakma kodu onu siliyordu; sonra her `textures.get` undefined döndü. Süzgeç artık `__` ön ekli sistem dokularını dışlar; gerileme: `t_video_yikim_yaris` (statik + her adımda `__MISSING` var mı), `www_webp_ayikla`.
 
 Bileşen dökümü (www, MB): KTX2 466,1; webp 164,6 (harita/tablo/dünya 3840 px: 121,0 [187 dosya]; diğer tekil 24,1; anim_* zafer vb. 16,6; kozmetik 1,8; k/ kl/ 1,1); mp4 32; mp3 30; png 4; html 3.
 
 | adım | durum | kazanç (MB) | kümülatif toplam |
 |---|---|---|---|
-| 0. bugün (webp+webm ayıklandı) | ölçüldü | | 703 |
+| 0. bugün (webp+webm ayıklandı) | ölçüldü: AAB 703 | | 703 |
 | 1. harita/tablo/dünya webp 3840x2160 -> 1920x1080 (oyun mantıksal çözünürlüğü 1080 yüksek; 4 kat piksel fazlası) | TAHMİN (yeniden kodlama yok): piksel 1/4, boyut ~0,28 | -87 | 616 |
 | 2. kalan webp (tekil 24, anim 17) kalite 80 -> 70 | ÖLÇÜLDÜ (12 en büyük dosya, Pillow): boyut 0,57 (q70, PSNR 35,0-37,1 dB), 0,74 (q80), 0,53 (q60); PSNR >= 32 sağlanır, SSIM ve 1:1 gözle kontrol YAPILMADI | -18 | 598 |
 | 3. KTX2 UASTC -> ETC1S | TEK ÖRNEK (N34: 271 KB / 885 KB = 0,31); PSNR/SSIM ölçülmedi, eşik tutmayabilir | -322 | 276 |
