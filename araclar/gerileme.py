@@ -1653,13 +1653,15 @@ def _():
     if E['bilinmeyen']: out.append(f"ANAYASA'da tanımsız eksen belirteci (matris tanımı yok): {E['bilinmeyen']}")
     j, s = _json_oku('araclar/matris_mandal.json')
     if s: return out + s
-    tavan = j.get('bos_hucre')
-    if not isinstance(tavan, int): return out + ['matris_mandal.json: bos_hucre yok']
-    if o['bos'] > tavan: out.append(f"boş hücre {o['bos']} > tavan {tavan} (yeni ekran/harita/varlık/eksen değeri için kontrol bağla ya da ölçüm araclar/matris_olc.py ile kanıtla)")
-    elif o['bos'] < tavan and os.environ.get('MATRIS_MANDAL_YAZMA') != '0':
-        j['bos_hucre'] = o['bos']; j['toplam_hucre'] = o['toplam']
+    # N117: eski hücre kümesi (matris_eski_kume.json) ve sonradan eklenen hücreler AYRI mandal; toplam tavan gevşetilmez
+    te, ty = j.get('bos_hucre_eski'), j.get('bos_hucre_yeni')
+    if not isinstance(te, int) or not isinstance(ty, int): return out + ['matris_mandal.json: bos_hucre_eski / bos_hucre_yeni yok']
+    if o['bos_eski'] > te: out.append(f"ESKİ küme boş hücre {o['bos_eski']} > tavan {te} (yeni değer için kontrol bağla ya da ölçüm araclar/matris_olc.py ile kanıtla)")
+    if o['bos_yeni'] > ty: out.append(f"YENİ hücre boş {o['bos_yeni']} > tavan {ty} (sonradan eklenen hücreler için kontrol bağla ya da ölçüm araclar/matris_olc.py ile kanıtla)")
+    if (o['bos_eski'] < te or o['bos_yeni'] < ty) and os.environ.get('MATRIS_MANDAL_YAZMA') != '0':
+        j['bos_hucre_eski'] = min(te, o['bos_eski']); j['bos_hucre_yeni'] = min(ty, o['bos_yeni']); j['toplam_hucre'] = o['toplam']
         with open(yol('araclar/matris_mandal.json'), 'w', encoding='utf-8') as f: json.dump(j, f, ensure_ascii=False, indent=1, sort_keys=True)
-        print(f"matris mandalı indi: {tavan} -> {o['bos']}")
+        print(f"matris mandalı indi: eski {te} -> {j['bos_hucre_eski']}, yeni {ty} -> {j['bos_hucre_yeni']}")
     gec = [c for h in H for c in h.get('gecersiz', [])]
     if gec: out.append(f'matriste geçersiz kontrol bağlantısı: {sorted(set(gec))[:6]}')
     kayit, s2 = _json_oku('notlar/inceleme/durum_matrisi.json')
@@ -1677,11 +1679,20 @@ def _():
     n = sum(len(v.get('bulgu', [])) for mod in olc.values() if isinstance(mod, dict) for v in mod.values() if isinstance(v, dict))
     t = j.get('olc_bulgu')
     if not isinstance(t, int): return ['matris_mandal.json: olc_bulgu yok']
-    if n > t: return [f'matris_olc bulgu {n} > tavan {t} (notlar/inceleme/matris_olc.json)']
+    # N117: düz ara zeminle örtülü uzak uç şeritleri (geçici, Paket 11c-3'e kadar) bulgu değil ama AYRI tavanla sayılır: yalnız düşebilir
+    nz = sum(1 for mod in olc.values() if isinstance(mod, dict) for v in mod.values() if isinstance(v, dict) for b in v.get('bilgi', []) if b.startswith('ara_zemin_serit'))
+    tz = j.get('olc_ara_zemin_serit')
+    if not isinstance(tz, int): return ['matris_mandal.json: olc_ara_zemin_serit yok']
+    out = []
+    if nz > tz: out.append(f'matris_olc ara zeminli uzak uç şerit {nz} > tavan {tz} (yeni şerit: genişletilmiş harita ya da kapla; notlar/inceleme/matris_olc.json)')
+    if nz < tz and os.environ.get('MATRIS_MANDAL_YAZMA') != '0':
+        j['olc_ara_zemin_serit'] = nz
+        with open(yol('araclar/matris_mandal.json'), 'w', encoding='utf-8') as f: json.dump(j, f, ensure_ascii=False, indent=1, sort_keys=True)
+    if n > t: out.append(f'matris_olc bulgu {n} > tavan {t} (notlar/inceleme/matris_olc.json)')
     if n < t and os.environ.get('MATRIS_MANDAL_YAZMA') != '0':
         j['olc_bulgu'] = n
         with open(yol('araclar/matris_mandal.json'), 'w', encoding='utf-8') as f: json.dump(j, f, ensure_ascii=False, indent=1, sort_keys=True)
-    return []
+    return out
 
 def calistir(yalniz_statik=False, sec=None):
     bulgu = statik(sec)

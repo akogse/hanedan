@@ -46897,7 +46897,10 @@
 ],
 "ozet": {
 "bos": 998,
+"bos_eski": 909,
+"bos_yeni": 89,
 "hucre_ham": 3518,
+"hucre_yeni": 234,
 "kapsanan": 2294,
 "na": 226,
 "toplam": 3292,

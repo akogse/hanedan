@@ -1,5 +1,7 @@
 {
- "bos_hucre": 909,
+ "bos_hucre_eski": 909,
+ "bos_hucre_yeni": 89,
+ "olc_ara_zemin_serit": 69,
  "olc_bulgu": 2,
- "toplam_hucre": 3072
+ "toplam_hucre": 3292
 }

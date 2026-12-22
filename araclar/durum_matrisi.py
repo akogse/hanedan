@@ -467,7 +467,11 @@ def uret():
 def ozet(H):
     t = collections.Counter(h['durum'] for h in H)
     zayif = sum(1 for h in H if h['durum'] == 'kapsanan' and h.get('tur') in ('goz', 'cihaz'))
-    return {'toplam': len(H) - t['na'], 'kapsanan': t['kapsanan'], 'bos': t['bos'], 'na': t['na'], 'zayif': zayif, 'hucre_ham': len(H)}
+    eski = (joku('araclar/matris_eski_kume.json') or {}).get('kimlikler', [])
+    es = set(eski)
+    return {'toplam': len(H) - t['na'], 'kapsanan': t['kapsanan'], 'bos': t['bos'], 'na': t['na'], 'zayif': zayif, 'hucre_ham': len(H),
+            'bos_eski': sum(1 for h in H if h['durum'] == 'bos' and h['id'] in es), 'bos_yeni': sum(1 for h in H if h['durum'] == 'bos' and h['id'] not in es),
+            'hucre_yeni': sum(1 for h in H if h['id'] not in es)}
 
 def bos_say(H=None):
     if H is None: H = uret()[3]
@@ -478,6 +482,8 @@ def md(X, E, R, H):
     o = ozet(H); L = []
     L.append('# Durum matrisi (ANAYASA §0b-1 / §0b-2) — OTOMATİK ÜRETİLDİ, elle düzenlenmez')
     L.append(f'\n**MATRİS: toplam hücre {o["toplam"]} / boş hücre {o["bos"]}**  (kapsanan {o["kapsanan"]}, bunun {o["zayif"]} tanesi yalnız göz/cihaz etiketi = zayıf; uygulanamaz {o["na"]}, ham {o["hucre_ham"]})')
+    L.append(f'\n**Ayrı mandal (N117):** eski küme (araclar/matris_eski_kume.json, {o["hucre_ham"] - o["hucre_yeni"]} ham hücre) boş {o["bos_eski"]}; sonradan eklenen {o["hucre_yeni"]} ham hücre boş {o["bos_yeni"]}. Toplam tavan gevşetilmez: iki sayı ayrı ayrı yalnız düşer (matris_mandal.json bos_hucre_eski / bos_hucre_yeni).')
+    L.append('Yeni hücrelerin kaynağı (n117 birleşik durum, eski küme = kol-matris b36c3f0): ogretici_1..6 ve harita_ilk/ilk2/bas/dar/devam ekranları (A hâl ×11, B oran ×6, H düğme ×4 = 231 ham hücre; N174 geçit sürücüsü + F30, kol-takim hattı) ve G|ambiyans|amb_koyu_toz_kul (3 hücre; kol-p11b N182). Boş yeni hücre: A ×66, B ×22 ekran hücreleri ve 1 ambiyans döngü dikişi = 89; kapsanan 123, uygulanamaz 22.')
     L.append('\nÜretici: `python -E araclar/durum_matrisi.py --yaz` (deterministik). Ölçüm kanıtı: `araclar/matris_olc.py` -> `matris_olc.json`. Tavan: `araclar/matris_mandal.json` (boş hücre sayısı artamaz; gerileme `matris_bos_hucre_tavani`).')
     L.append('\nKural: hücre ancak GEÇERLİ bir kontrole bağlıysa kapsanır; kontrol adı yoksa/dosya yoksa/ölçüm kaydı yoksa hücre BOŞ. `k:` kaynak imzası (kod duruyor mu), `k:t_` tarayıcı ölçümü, `g:` kalite geçidi, `a:` elle koşulan araç (geçide bağlı değil), `m:` matris_olc kanıtı, `z:` göz sorusu, `c:` cihaz.')
     L.append('\n## Eksenler (ANAYASA\'dan okundu)')

@@ -2,6 +2,9 @@
 
 **MATRİS: toplam hücre 3292 / boş hücre 998**  (kapsanan 2294, bunun 13 tanesi yalnız göz/cihaz etiketi = zayıf; uygulanamaz 226, ham 3518)
 
+**Ayrı mandal (N117):** eski küme (araclar/matris_eski_kume.json, 3284 ham hücre) boş 909; sonradan eklenen 234 ham hücre boş 89. Toplam tavan gevşetilmez: iki sayı ayrı ayrı yalnız düşer (matris_mandal.json bos_hucre_eski / bos_hucre_yeni).
+Yeni hücrelerin kaynağı (n117 birleşik durum, eski küme = kol-matris b36c3f0): ogretici_1..6 ve harita_ilk/ilk2/bas/dar/devam ekranları (A hâl ×11, B oran ×6, H düğme ×4 = 231 ham hücre; N174 geçit sürücüsü + F30, kol-takim hattı) ve G|ambiyans|amb_koyu_toz_kul (3 hücre; kol-p11b N182). Boş yeni hücre: A ×66, B ×22 ekran hücreleri ve 1 ambiyans döngü dikişi = 89; kapsanan 123, uygulanamaz 22.
+
 Üretici: `python -E araclar/durum_matrisi.py --yaz` (deterministik). Ölçüm kanıtı: `araclar/matris_olc.py` -> `matris_olc.json`. Tavan: `araclar/matris_mandal.json` (boş hücre sayısı artamaz; gerileme `matris_bos_hucre_tavani`).
 
 Kural: hücre ancak GEÇERLİ bir kontrole bağlıysa kapsanır; kontrol adı yoksa/dosya yoksa/ölçüm kaydı yoksa hücre BOŞ. `k:` kaynak imzası (kod duruyor mu), `k:t_` tarayıcı ölçümü, `g:` kalite geçidi, `a:` elle koşulan araç (geçide bağlı değil), `m:` matris_olc kanıtı, `z:` göz sorusu, `c:` cihaz.

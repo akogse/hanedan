@@ -112,7 +112,10 @@ KAM = """(z)=>{const b=window.__game.scene.getScene('Battle'), c=b.cameras.main,
   }
   const Gm=b.genis||{x:0,y:0,w:2304,h:1296}, dw=W/c.zoom, dh=H/c.zoom;
   const sy=Math.max(0,(dw-Gm.w)/2)*c.zoom, su=Math.max(0,(dh-Gm.h)/2)*c.zoom;
-  return {zoom:+c.zoom.toFixed(3), serit_yan_px:+sy.toFixed(1), serit_ustalt_px:+su.toFixed(1), genis:gen, disi_en_kotu:Math.max(...out.map(o=>o.disi)), kose:out};
+  // N117: şerit düz ara zemin dörtgeniyle (setupCamera tablo dalı, derinlik -1100) örtülü mü? örtülüyse 'geçici' (Paket 11c-3 genişletilmiş harita gelene dek), örtüsüzse gerçek kusur
+  const zr=b.children.list.find(o=>o.type==='Rectangle'&&o.depth===-1100);
+  const ort_yan=!!zr&&zr.width>=dw-1, ort_ust=!!zr&&zr.height>=dh-1;
+  return {zoom:+c.zoom.toFixed(3), serit_yan_px:+sy.toFixed(1), serit_ustalt_px:+su.toFixed(1), zemin_yan:ort_yan, zemin_ustalt:ort_ust, genis:gen, disi_en_kotu:Math.max(...out.map(o=>o.disi)), kose:out};
  };
  const r={min:+b.minZoom.toFixed(3), max:+b.maxZoom.toFixed(3), acilis:+(b.acilisZoom||0).toFixed(3), W, H};
  r.tablo=(b.stage.tablo&&b.stage.tablo.img)||''; r.harita=b.stage.harita||b.stage.id;
@@ -124,7 +127,9 @@ KAM = """(z)=>{const b=window.__game.scene.getScene('Battle'), c=b.cameras.main,
  // en uzak uçta: kale, kapı ve bütün yuvalar görünüm içinde mi (kamera haritaya ortalanmış)
  b.setZoom(b.minZoom); c.centerOn(b.stage.castle.x, b.stage.castle.y); c.centerOn((c.getBounds().centerX), (c.getBounds().centerY)); c.preRender();
  let v=c.worldView, k=c.zoom; const ic=(p,m=12)=>p.x>=v.x+m/k&&p.x<=v.right-m/k&&p.y>=v.y+m/k&&p.y<=v.bottom-m/k;
- r.uzak.yuva_gorunmeyen=b.stage.buildSpots.filter(p=>!ic(p)).length; r.uzak.yuva_toplam=b.stage.buildSpots.length;
+ // N117: en uzak uçta ölçüt = yuvaların tamamı menüler (üst 110 + alt 150) arasında kalan pencereye SIĞAR mı (pencere yuva kutusuna ortalı). Kamera haritayı doldurduğunda (N177 en uzak = kapla) harita merkezi pencereyi yuvalardan kaydırır; oyuncu kaydırarak her yere ulaşır, bu yüzden merkez konumu ölçüt olamaz.
+ {const sp=b.stage.buildSpots, k2=c.zoom, m=12/k2, dwv=c.width/k2, dhv=(c.height-260)/k2, xs=sp.map(p=>p.x), ys=sp.map(p=>p.y), cx2=(Math.min(...xs)+Math.max(...xs))/2, cy2=(Math.min(...ys)+Math.max(...ys))/2;
+  r.uzak.yuva_gorunmeyen=sp.filter(p=>Math.abs(p.x-cx2)>dwv/2-m||Math.abs(p.y-cy2)>dhv/2-m).length;} r.uzak.yuva_toplam=b.stage.buildSpots.length;
  const kp=b.kapi(0); r.uzak.kapi_gorunur=!!(kp&&ic(kp)); r.uzak.kale_gorunur=!!(b.stage.castle&&ic(b.stage.castle,0));
  r.yakin=ucz(b.maxZoom);
  b.setZoom(b.acilisZoom||b.minZoom); c.centerOn(b.stage.castle.x, b.stage.castle.y); c.preRender();
@@ -146,14 +151,17 @@ def kamera(sec_bolum, sec_oran):
                     if uz['yuva_gorunmeyen']: bulgu.append(f"uzak_uc_yuva_gorunmuyor:{uz['yuva_gorunmeyen']}/{uz['yuva_toplam']}")
                     if not uz['kapi_gorunur']: bulgu.append('uzak_uc_kapi_gorunmuyor')
                     if not uz['kale_gorunur']: bulgu.append('uzak_uc_kale_gorunmuyor')
-                    if uz.get('serit_yan_px', 0) > 1 or uz.get('serit_ustalt_px', 0) > 1: bulgu.append(f"uzak_uc_harita_disi_serit:{uz['serit_yan_px']}/{uz['serit_ustalt_px']}px")
+                    bilgi = []
+                    yan = uz.get('serit_yan_px', 0) > 1; ust = uz.get('serit_ustalt_px', 0) > 1
+                    if (yan and not uz.get('zemin_yan')) or (ust and not uz.get('zemin_ustalt')): bulgu.append(f"uzak_uc_harita_disi_serit:{uz['serit_yan_px']}/{uz['serit_ustalt_px']}px")  # ara zeminsiz şerit = gerçek kusur
+                    elif yan or ust: bilgi.append(f"ara_zemin_serit:{uz['serit_yan_px']}/{uz['serit_ustalt_px']}px")  # düz ara zeminle örtülü (geçici, 11c-3'e kadar); matris_mandal.json olc_ara_zemin_serit ayrı tavan
                     if yk.get('serit_yan_px', 0) > 1: bulgu.append(f"yakin_uc_harita_disi_serit:{yk['serit_yan_px']}px")
                     if r['acilis_yuva_gorunmeyen']: bulgu.append(f"acilis_yuva_gorunmuyor:{r['acilis_yuva_gorunmeyen']}")
                     y = r.get('yuva', {})
                     if y.get('en_yakin_ikili', 999) < 70: bulgu.append(f"yuvalar_ic_ice:{y['en_yakin_ikili']}")
                     if y.get('yola_en_yakin', 999) < 25: bulgu.append(f"yuva_yolun_ustunde:{y['yola_en_yakin']}")
                     if hata: bulgu.append('sayfa_hatasi:' + hata[0][:60]); hata.clear()
-                    r['bulgu'] = bulgu; j[f'{sid}@{ad}'] = r
+                    r['bulgu'] = bulgu; r['bilgi'] = bilgi; j[f'{sid}@{ad}'] = r
                     print(sid, ad, 'min', r['min'], 'max', r['max'], 'uzak.disi', uz['disi_en_kotu'], 'yakin.disi', yk['disi_en_kotu'], bulgu, flush=True)
                 except Exception as e:
                     j[f'{sid}@{ad}'] = {'bulgu': ['olculemedi:' + str(e)[:80]]}; print(sid, ad, 'OLCULEMEDI', str(e)[:100], flush=True)
