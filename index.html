@@ -20328,7 +20328,7 @@ class _s extends Phaser.Scene {
         ["ayricalik", m("mg.sekAyricalik")],
       ];
       sek.forEach(([k, ad], i) => {
-        let b = F(this, RX + RW / 2 - 170 + i * 340, -PH / 2 + 132, 320, 76, ad, () => k !== sekme && (V("ui_tik"), this.closeModal(), this.magaza(k)), k === sekme ? "gold" : "stone", { size: 28 });
+        let b = F(this, RX + RW / 2 - 340 + i * 340, -PH / 2 + 132, 320, 76, ad, () => k !== sekme && (V("ui_tik"), this.closeModal(), this.magaza(k)), k === sekme ? "gold" : "stone", { size: 28 });
         b.setAlpha(k === sekme ? 1 : 0.62).setScale(k === sekme ? 1.04 : 0.96);
         e.add(b);
       });
@@ -20398,7 +20398,12 @@ class _s extends Phaser.Scene {
             M("rozet_zemin_kirmizi") && e.add(this.add.image(x, KY - KH / 2 + 31, "rozet_zemin_kirmizi").setDisplaySize(Math.max(170, by.width + 90), 46));
             e.add(by);
           }
-          if (pop) e.add(this.add.text(x, KY - KH / 2 - 22, G(m("mg.populer")), { fontFamily: D, fontStyle: "900", fontSize: "39px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 5 }).setOrigin(0.5).setLetterSpacing(1));
+          if (pop) {
+            // F18: "en çok seçilen" plakasız yüzüyordu; fiyat plakasıyla aynı boyalı plaka, yazıya göre boylanır
+            let pt = this.add.text(x, KY - KH / 2 - 22, G(m("mg.populer")), { fontFamily: D, fontStyle: "900", fontSize: "39px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 5 }).setOrigin(0.5).setLetterSpacing(1);
+            if (M("z_fiyat_plakasi")) e.add(this.add.nineslice(x, pt.y, "z_fiyat_plakasi", void 0, (pt.width + 90) / 0.6, 76 / 0.6, 40, 40, 28, 28).setScale(0.6));
+            e.add(pt);
+          }
           e.add(F(this, x, KY + KH / 2 + 16, 240, 84, fiyat(k), () => this.satinAl(k, x, KY, e), pop ? "gold" : "blue", { size: 34 }));
         });
       } else {
