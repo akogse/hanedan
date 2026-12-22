@@ -1,0 +1,9 @@
+# Paket 14. harita (donus) - OKU
+Yer: **Kristal Uçurumlar** (dönüş); hava/an: kar fırtınası akşamı, ikinci kuşatma (dönüş). Kale sprite: `kale_buyuk_gece.webp` (G=440, ankraj [1747, 762]).
+- Hikâye (tek cümle): Fırtınada mabet iki yoldan kuşatılıyor: kuzey sırtından inen yeni iz, buzlu kara sancaklarla eski kıyı yoluna katılıyor.
+- ODAK: Fırtınada rün taşı platformundaki dört element mabedi halkası: kar fırtınasına karşı parlak altın yanan ocak, mavi kristale donmuş su havzası, kırağılı toprak dikilitaşı ve kar sarmalıyla sarılı rüzgâr kulesi, platformun çevresinde mavi buz kristalleri; üstünde hiçbir figür yok.  İkincil: Yeni kuzey yolu: kuzey sırtından çayırın üstüne inen geniş koyu çiğnenmiş iz, boyunca buzlu kara sancaklar ve soğuk mavi buz fenerleri, eski kıyı yoluna katılan (ikinci yol, yalnız nesne) / Uçurumun kenarında ve boyunca büyümüş mavi buz kristalleri, altta savrulan karda yarı gömülü donmuş gemi enkazı (insan yok) / Sağda fırtınada mabedin dış surları: buz tutmuş alçak taş duvar, hafif parlayan rün sütunları, rüzgârda çırpınan mavi-altın flamalar
+- Dosyalar: `kroki_1536_arazi.png` (kılavuz), `kroki_aciklamali.png` (açıklamalı, insan için), `kale_referans.png`, `stil_plaka_yol_s8t.jpg`, `atmosfer_1536.jpg`, `istem.md` (EN istem + TR özet), `olcum.json`, `duzen.json`.
+- Ölçüm: G8: uzun/W 1.87, min yaricap 80, kesisme 0, dugum 0, alan %82, avlu %4.4, giris sn [(12.3, 6.3), (8.0, 3.1)], yuva 11 (gereksiz 0, okcu payi min %8.7). İhlal: yok.
+- Hikâye taslağı: ONAY BEKLİYOR (metin kolu g9 taslağı `araclar/hikaye_dolgu.json` + `araclar/hikaye32.py`; inceleyen onaylar). Dönüşte yer adı = ekrandaki `donus.N` adı.
+- Yapılabilirlik 8 madde: bkz. `olcum.json` (yapilabilirlik).
+- Sıra: inceleyen onayı -> resim (ChatGPT, 3:2) -> `harita_baglama.py --resimden` -> G8/bot -> video (`harita_paket.py --video s14_donus`).
