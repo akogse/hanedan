@@ -53,6 +53,18 @@ jobs:
           for f in cikti/*.mp4; do ffprobe -v error -show_entries stream=codec_name,profile,width,height,r_frame_rate,nb_frames -of csv=p=0 $f | sed "s|^|$(basename $f): |" >> cikti/log.txt; done
           python3 -c "import glob,os; print('| dosya | MB |\n|---|---|'); [print('| %s | %.2f |' % (os.path.basename(f), os.path.getsize(f)/1048576)) for f in sorted(glob.glob('cikti/*.mp4'))]" | tee cikti/boyut_tablosu.md
           cat cikti/log.txt | tail -30
+      - name: s1t (genis 1918x1278) birlestir + varyantlar
+        run: |
+          set +e
+          git show FETCH_HEAD:notlar/inceleme/paket11/gelen/video/harita01_tam.mp4 > /tmp/g/ham1.mp4
+          D=notlar/inceleme/paket11/s1t_video; mkdir -p cikti/s1t kare1
+          python -X utf8 -E araclar/video_birlestir.py /tmp/g/ham1.mp4 $D/1_baslangic_karesi.png $D/2_maske.png cikti/s1t/s1t_arac_h264.mp4 \
+            --sure 8 --fps 30 --hedef-kb 3000 --yumusat 40 --oyun-maske cikti/s1t/tablo_stage1_tam_maske.png --kare-dizini kare1 > cikti/s1t/birlestir_log.txt 2>&1; tail -25 cikti/s1t/birlestir_log.txt
+          F="-framerate 30 -i kare1/k_%04d.png -an -pix_fmt yuv420p -movflags +faststart"
+          for crf in 24 26 28; do ffmpeg -v error -y $F -c:v libx264 -preset slow -crf $crf -profile:v high -level 4.2 cikti/s1t/h264_crf$crf.mp4 2>>cikti/s1t/log.txt; done
+          for crf in 26 28 30; do ffmpeg -v error -y $F -c:v libx265 -preset slow -crf $crf -tag:v hvc1 cikti/s1t/h265_crf$crf.mp4 2>>cikti/s1t/log.txt; done
+          for crf in 34 40; do ffmpeg -v error -y $F -c:v libsvtav1 -preset 6 -crf $crf cikti/s1t/av1_crf$crf.mp4 2>>cikti/s1t/log.txt; done
+          python3 -c "import glob,os; print('| dosya | MB |\n|---|---|'); [print('| %s | %.2f |' % (os.path.basename(f), os.path.getsize(f)/1048576)) for f in sorted(glob.glob('cikti/s1t/*.mp4'))]" | tee cikti/s1t/boyut_tablosu.md
       - name: Çıktıyı geçmişsiz video-kodlandi dalına yaz
         if: always()
         run: |
