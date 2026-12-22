@@ -286,21 +286,21 @@
   "an_en": "violet dusk, cold purple glow on bone",
   "an_en_kisa": "a violet dusk on a bone wasteland before the empty throne, ominous and still, bone giants standing like gate pillars",
   "yer_en": "Bone Throne",
-  "hikaye_en": "The gate of the Bone Throne before the final battle: the Bone King is not yet seated. The great Bone Throne stands empty on its stair of fused bone, pale violet fire in its braziers, and the gate to it is held by two colossal bone giants standing like pillars, skeletons waiting in the cracks of their ribs. Aldric's army has marched up the ash road to the very gate; the sky is a violet dusk.",
+  "hikaye_en": "The gate of the Bone Throne before the final battle: the Bone King is not yet seated. The great Bone Throne stands empty on its stair of fused bone, pale violet fire in its braziers, and the gate to it is flanked by two colossal gate pillars built of giant bones and ribcages, dark cracks between the ribs. Aldric's blue-and-gold banners and abandoned campfires line the ash road to the very gate; the sky is a violet dusk.",
   "odak_en": "the EMPTY BONE THRONE on its stair of fused bone (upper right, above the castle road): a tall throne of ribs and skulls with pale violet flames in two braziers beside it, one cold shaft of light on the seat. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Boş Kemik Taht: kaynaşmış kemik merdivende kaburga ve kafatasından taht, iki mangalda soluk mor alev, koltuğa tek soğuk ışık huzmesi.",
   "ikincil_en": [
-   "TWO COLOSSAL BONE GIANTS standing still like gate pillars at the lower left, half-hidden in ribs, skeletons packed into the cracks of their bodies (the wave to come), no gore.",
+   "TWO COLOSSAL GATE PILLARS built of giant bones and ribcages standing like columns at the lower left, dark cracks between the ribs (the gate to come), no creatures, no gore.",
    "A TRAIL OF OLD BANNERS: tattered grey banners of the ancestor's forgotten kingdom stuck in the ash along the road, the kingdom's old blue barely visible.",
-   "BONE-PILE BRAZIERS and thorny bone arches with violet fire along the edges, a few crows or ghost wisps drifting."
+   "BONE-PILE BRAZIERS and thorny bone arches with violet fire along the edges, ash and violet sparks drifting in the air."
   ],
   "ikincil_tr": [
-   "sol altta kapı sütunu gibi duran iki dev kemik dev, gövdelerinin çatlaklarına doldurulmuş iskeletler",
+   "sol altta kapı sütunu gibi duran dev kemik ve kaburga sütunları, aralarında karanlık çatlaklar",
    "yol boyunca küle saplı eski, solmuş atalar krallığı sancakları (mavisi güçlükle seçilir)",
    "kenarlarda mor ateşli kemik yığını mangallar ve dikenli kemik kemerler"
   ],
-  "ozet_tr": "Kemik Taht: mor alacakaranlık, kapı önü. Odak: boş Kemik Taht (kemik merdiven, mor mangallar, ışık huzmesi). İkincil: kapıyı tutan iki dev kemik dev, solmuş eski sancaklar, kemik mangallar. Yol soldan girer, sol yamaçtan üst ortaya kıvrılır, üstte doğuya gider, sağ ortadan alta iner, kaleye varır. Kale = Kemik Taht'a bakan karakol kalesi (G10; gece sprite'ı).",
-  "tek_cumle_tr": "Kral henüz tahtında değil: kapıyı kemik devler tutuyor, ordu kapıya dayandı.",
+  "ozet_tr": "Kemik Taht: mor alacakaranlık, kapı önü. Odak: boş Kemik Taht (kemik merdiven, mor mangallar, ışık huzmesi). İkincil: kapıyı çevreleyen iki dev kemik sütun, solmuş eski sancaklar, kemik mangallar. Yol soldan girer, sol yamaçtan üst ortaya kıvrılır, üstte doğuya gider, sağ ortadan alta iner, kaleye varır. Kale = Kemik Taht'a bakan karakol kalesi (G10; gece sprite'ı).",
+  "tek_cumle_tr": "Kral henüz tahtında değil: kapıyı dev kemiklerden sütunlar çevreliyor, kapı önünde sancaklar ve mangallar yanıyor.",
   "isik_en": "One cold violet light from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); pale violet flames only at braziers and the throne.",
   "video_en": [
    "violet flames flicker in the braziers beside the throne",
@@ -402,5 +402,15 @@
     252
    ]
   ]
- }
+ },
+ "sablon": "G",
+ "kale_konum": "sag orta",
+ "giris": "sol (orta yukseklik, alt sol)",
+ "plaka_marj": 116,
+ "plaka_marj_x": 116,
+ "bant_zorunlu": true,
+ "detay_kontrol": true,
+ "alan_kale_say": true,
+ "yuva_cv_min": 0.085,
+ "yuva_tohum_say": 6
 }
