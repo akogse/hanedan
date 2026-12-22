@@ -1,0 +1,480 @@
+{
+ "_aciklama": "s7 (Yağmacı Kampı, ilk ziyaret bölüm 13; G: kamp çevresinde daire yayı, kale sol üst). Dönüş bu kolda tasarlanmadı. Hikâye: araclar/hikaye32.py (13).",
+ "zemin": [
+  84,
+  70,
+  56
+ ],
+ "ankraj": [
+  439,
+  477
+ ],
+ "kale_g": 440,
+ "yuva_n": 12,
+ "yuva_min": 11,
+ "yuva_deneme": 600,
+ "kollar": {
+  "ana": [
+   [
+    -100,
+    930
+   ],
+   [
+    47,
+    930
+   ],
+   [
+    194,
+    930
+   ],
+   [
+    341,
+    930
+   ],
+   [
+    488,
+    930
+   ],
+   [
+    635,
+    930
+   ],
+   [
+    782,
+    930
+   ],
+   [
+    929,
+    930
+   ],
+   [
+    1076,
+    930
+   ],
+   [
+    1223,
+    930
+   ],
+   [
+    1370,
+    930
+   ],
+   [
+    1440,
+    930
+   ],
+   [
+    1500,
+    930
+   ],
+   [
+    1631,
+    916
+   ],
+   [
+    1751,
+    876
+   ],
+   [
+    1851,
+    813
+   ],
+   [
+    1921,
+    733
+   ],
+   [
+    1956,
+    641
+   ],
+   [
+    1954,
+    546
+   ],
+   [
+    1914,
+    456
+   ],
+   [
+    1839,
+    377
+   ],
+   [
+    1736,
+    317
+   ],
+   [
+    1614,
+    280
+   ],
+   [
+    1482,
+    270
+   ],
+   [
+    1352,
+    288
+   ],
+   [
+    1234,
+    331
+   ],
+   [
+    1138,
+    396
+   ],
+   [
+    1072,
+    479
+   ],
+   [
+    1042,
+    571
+   ],
+   [
+    1004,
+    670
+   ],
+   [
+    926,
+    739
+   ],
+   [
+    823,
+    765
+   ],
+   [
+    661,
+    765
+   ],
+   [
+    498,
+    765
+   ],
+   [
+    441,
+    753
+   ],
+   [
+    393,
+    721
+   ],
+   [
+    360,
+    673
+   ],
+   [
+    349,
+    616
+   ],
+   [
+    359,
+    559
+   ],
+   [
+    391,
+    510
+   ],
+   [
+    439,
+    477
+   ]
+  ]
+ },
+ "arazi": [
+  {
+   "ad": "orman_ust",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     -240
+    ],
+    [
+     2304,
+     -240
+    ],
+    [
+     2304,
+     30
+    ],
+    [
+     0,
+     30
+    ]
+   ],
+   "renk": [
+    48,
+    52,
+    40
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "orman_alt",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     990
+    ],
+    [
+     2304,
+     990
+    ],
+    [
+     2304,
+     1296
+    ],
+    [
+     0,
+     1296
+    ]
+   ],
+   "renk": [
+    48,
+    52,
+    40
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kale_tepesi",
+   "tip": "poly",
+   "nokta": [
+    [
+     349,
+     54.39999999999998
+    ],
+    [
+     868.4,
+     54.39999999999998
+    ],
+    [
+     888.4,
+     554.4
+    ],
+    [
+     349,
+     554.4
+    ]
+   ],
+   "renk": [
+    120,
+    104,
+    84
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kamp_alani",
+   "tip": "elips",
+   "nokta": [
+    1600,
+    600,
+    175,
+    95
+   ],
+   "renk": [
+    116,
+    92,
+    66
+   ],
+   "engel": "kacin"
+  },
+  {
+   "ad": "balcik_cukur_a",
+   "tip": "elips",
+   "nokta": [
+    1770,
+    450,
+    62,
+    36
+   ],
+   "renk": [
+    70,
+    120,
+    60
+   ],
+   "engel": "yok"
+  },
+  {
+   "ad": "balcik_cukur_b",
+   "tip": "elips",
+   "nokta": [
+    1815,
+    735,
+    56,
+    34
+   ],
+   "renk": [
+    70,
+    120,
+    60
+   ],
+   "engel": "yok"
+  },
+  {
+   "ad": "run_tepesi",
+   "tip": "elips",
+   "nokta": [
+    2060,
+    300,
+    105,
+    60
+   ],
+   "renk": [
+    100,
+    106,
+    120
+   ],
+   "engel": "yok"
+  }
+ ],
+ "arazi_en": "a scorched raider-camp clearing on trampled earth: dark burnt pine and stumps fill the top edge and the bottom edge; in the middle-right the camp ground, a wide round patch of trampled mud and ash, holds the raiders' great tent (calm ground around it, plates avoid it); two slime pits glisten in the upper middle and the old rune stones stand on a low rise above them; the open ground left of the camp and between the road's two legs is calm ground with a few rocks and stumps where the tower plates go; the road is a muddy cart track that enters at the lower left, runs east along the bottom, goes round the camp in a wide open circular arc of about three quarters of a turn, then turns back west through the middle and hooks up to the castle at the upper left: the captured border fort on a low rise, at the foot of which the road arrives from the lower left.",
+ "yol_en": "ONE road arm enters from outside the picture at the LEFT edge near the bottom, runs east along the bottom of the clearing, circles the raider camp counter-clockwise in a wide open arc of about three quarters of a turn (east side, top, west side), leaves the arc on the west side, runs west through the middle of the clearing and hooks round in a soft turn to arrive at the foot of the castle's bridge at the upper left from the lower left; no junctions, no forks, no crossings",
+ "tam": {
+  "odak": [
+   1470,
+   535,
+   1730,
+   665
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": null,
+  "an_tr": "dumanlı geç öğleden sonra, yağma kampı (ilk ziyaret)",
+  "an_en": "smoky late afternoon, low amber sun through camp smoke, cool blue glow on the rune stones",
+  "an_en_kisa": "a smoky late afternoon over a raider camp, dirty, defiant and restless, with old rune stones glowing blue at its edge",
+  "yer_en": "Raider Camp",
+  "hikaye_en": "Garrik's raider camp at the end of a day of looting: in the middle of a wide ring of trampled road stands the camp's great ragged tent with a smouldering fire pit before it, loot piled in heaps, and dark purple pennants hanging limp; green slime seeps from three pits at the edge of the camp and runs in sticky trails toward the road, and on a rise in the far upper right the old rune stones, woken by the war, glow cool blue. No figures anywhere.",
+  "odak_en": "THE RAIDERS' GREAT TENT in the middle of the ring of the road: a big patched hide-and-canvas war tent with dark purple pennants, a smouldering fire pit and a spit stand in front of it, stacks of looted crates, sacks and overturned barrels piled against it, a trail of green slime oozing from a pit beside it; warm amber light pools on it from the upper left, no figure of any kind. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Çevresinde yol daire yayı çizen kampın büyük, yamalı çadırı: koyu mor flamalar, önünde közlenen ateş çukuru, yığılmış yağma sandık ve çuvallar, yanından sızan yeşil balçık izi; üstünde hiçbir figür yok.",
+  "ikincil_en": [
+   "THE OLD RUNE STONES on a low rise in the far upper right, behind the arc of the road: three tall weathered standing stones glowing a cool blue, cracked ground and a few fresh sprigs around their feet; they must read as the only blue light in the scene (no figures).",
+   "THE SLIME PITS: two or three round pits at the edge of the camp, green sludge welling over their lips and flowing in sticky trails across the trampled ground, bubbles and a faint green steam.",
+   "LOOT AND WRECKAGE along the lower road: overturned wagons, split barrels, scattered grain sacks, a half-burned caravan canopy and sharpened stakes marking the camp's edge, thin smoke columns rising behind them."
+  ],
+  "ikincil_tr": [
+   "Sağ üstte, yolun yayının ardındaki alçak tepede soğuk mavi parlayan üç yüksek eski rün taşı (yalnız taş, figür yok)",
+   "Kamp kıyısındaki iki üç yuvarlak balçık çukuru: kenarından taşan yeşil çamur, yapışkan izler, kabarcıklar ve ince yeşil buhar",
+   "Alt yol boyunca devrik arabalar, yarılmış fıçılar, saçılmış tahıl çuvalları, yanmış kervan tentesi, sivri kazıklar ve arkada ince duman sütunları"
+  ],
+  "ozet_tr": "Yağmacı Kampı: dumanlı geç öğleden sonra. Odak: yolun daire yayıyla dolandığı kampın büyük yamalı çadırı ve balçık izi. İkincil: mavi parlayan eski rün taşları, yeşil balçık çukurları, yol boyunca yağma enkazı. Yol sol kenardan (alt yükseklikte) girer, alt kenar boyunca doğuya yürür, kampı geniş açık bir daire yayıyla dolanır, batıya dönüp sol üstteki kaleye alttan varır. Kale = kampın ele geçirilmiş sınır kalesi (G10).",
+  "tek_cumle_tr": "Kamp yağmayla dolu, çukurlardan yeşil balçık taşıyor; eski rün taşları mavi parlayarak uyanıyor.",
+  "isik_en": "Warm low amber light from the UPPER LEFT through drifting camp smoke, short soft shadows falling to the lower right (the same as the castle and tower sprites); a cool blue glow only on the rune stones and the slime pits glow faintly green.",
+  "video_en": [
+   "smoke drifts from the fire pit and from the thin columns behind the wreckage",
+   "green slime bubbles slowly and a faint steam rises from the pits",
+   "the rune stones pulse with a soft blue glow",
+   "purple pennants and the torn canopy flutter",
+   "a few crows cross the smoky sky"
+  ],
+  "video_tr": [
+   "ateş çukurundan ve enkaz ardından duman savrulur",
+   "balçık çukurlarında yeşil kabarcıklar ve ince buhar",
+   "rün taşları yumuşak mavi parlar",
+   "mor flamalar ve yırtık tente dalgalanır",
+   "dumanlı gökte birkaç karga"
+  ],
+  "hikaye_nesne": [
+   [
+    150,
+    150
+   ],
+   [
+    150,
+    450
+   ],
+   [
+    2200,
+    700
+   ],
+   [
+    2200,
+    950
+   ]
+  ]
+ },
+ "donus": {
+  "odak": [
+   1470,
+   535,
+   1730,
+   665
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": null,
+  "an_tr": "dönüş (yer tutucu: dönüş bu kolda tasarlanmadı)",
+  "an_en": "smoky late afternoon, low amber sun through camp smoke, cool blue glow on the rune stones",
+  "an_en_kisa": "a smoky late afternoon over a raider camp, dirty, defiant and restless, with old rune stones glowing blue at its edge",
+  "yer_en": "Raider Camp",
+  "hikaye_en": "Garrik's raider camp at the end of a day of looting: in the middle of a wide ring of trampled road stands the camp's great ragged tent with a smouldering fire pit before it, loot piled in heaps, and dark purple pennants hanging limp; green slime seeps from three pits at the edge of the camp and runs in sticky trails toward the road, and on a rise in the far upper right the old rune stones, woken by the war, glow cool blue. No figures anywhere.",
+  "odak_en": "THE RAIDERS' GREAT TENT in the middle of the ring of the road: a big patched hide-and-canvas war tent with dark purple pennants, a smouldering fire pit and a spit stand in front of it, stacks of looted crates, sacks and overturned barrels piled against it, a trail of green slime oozing from a pit beside it; warm amber light pools on it from the upper left, no figure of any kind. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Çevresinde yol daire yayı çizen kampın büyük, yamalı çadırı: koyu mor flamalar, önünde közlenen ateş çukuru, yığılmış yağma sandık ve çuvallar, yanından sızan yeşil balçık izi; üstünde hiçbir figür yok.",
+  "ikincil_en": [
+   "THE OLD RUNE STONES on a low rise in the far upper right, behind the arc of the road: three tall weathered standing stones glowing a cool blue, cracked ground and a few fresh sprigs around their feet; they must read as the only blue light in the scene (no figures).",
+   "THE SLIME PITS: two or three round pits at the edge of the camp, green sludge welling over their lips and flowing in sticky trails across the trampled ground, bubbles and a faint green steam.",
+   "LOOT AND WRECKAGE along the lower road: overturned wagons, split barrels, scattered grain sacks, a half-burned caravan canopy and sharpened stakes marking the camp's edge, thin smoke columns rising behind them."
+  ],
+  "ikincil_tr": [
+   "Sağ üstte, yolun yayının ardındaki alçak tepede soğuk mavi parlayan üç yüksek eski rün taşı (yalnız taş, figür yok)",
+   "Kamp kıyısındaki iki üç yuvarlak balçık çukuru: kenarından taşan yeşil çamur, yapışkan izler, kabarcıklar ve ince yeşil buhar",
+   "Alt yol boyunca devrik arabalar, yarılmış fıçılar, saçılmış tahıl çuvalları, yanmış kervan tentesi, sivri kazıklar ve arkada ince duman sütunları"
+  ],
+  "ozet_tr": "Yağmacı Kampı: dumanlı geç öğleden sonra. Odak: yolun daire yayıyla dolandığı kampın büyük yamalı çadırı ve balçık izi. İkincil: mavi parlayan eski rün taşları, yeşil balçık çukurları, yol boyunca yağma enkazı. Yol sol kenardan (alt yükseklikte) girer, alt kenar boyunca doğuya yürür, kampı geniş açık bir daire yayıyla dolanır, batıya dönüp sol üstteki kaleye alttan varır. Kale = kampın ele geçirilmiş sınır kalesi (G10).",
+  "tek_cumle_tr": "Kamp yağmayla dolu, çukurlardan yeşil balçık taşıyor; eski rün taşları mavi parlayarak uyanıyor.",
+  "isik_en": "Warm low amber light from the UPPER LEFT through drifting camp smoke, short soft shadows falling to the lower right (the same as the castle and tower sprites); a cool blue glow only on the rune stones and the slime pits glow faintly green.",
+  "video_en": [
+   "smoke drifts from the fire pit and from the thin columns behind the wreckage",
+   "green slime bubbles slowly and a faint steam rises from the pits",
+   "the rune stones pulse with a soft blue glow",
+   "purple pennants and the torn canopy flutter",
+   "a few crows cross the smoky sky"
+  ],
+  "video_tr": [
+   "ateş çukurundan ve enkaz ardından duman savrulur",
+   "balçık çukurlarında yeşil kabarcıklar ve ince buhar",
+   "rün taşları yumuşak mavi parlar",
+   "mor flamalar ve yırtık tente dalgalanır",
+   "dumanlı gökte birkaç karga"
+  ],
+  "hikaye_nesne": [
+   [
+    150,
+    150
+   ],
+   [
+    150,
+    450
+   ],
+   [
+    2200,
+    700
+   ],
+   [
+    2200,
+    950
+   ]
+  ]
+ },
+ "sablon": "G",
+ "kale_konum": "sol üst",
+ "giris": "sol-alt (sol kenar, alt yükseklik)",
+ "plaka_marj": 116,
+ "plaka_marj_x": 116,
+ "bant_zorunlu": true,
+ "detay_kontrol": true,
+ "alan_kale_say": true,
+ "yuva_cv_min": 0.085,
+ "yuva_tohum_say": 6,
+ "giris_ust_alt_kabul": true,
+ "yuva_bot_kanit": "bot32 bolum 13 (11 yuva): normal --sadece=1,3 gecti (dengeli 30/30, zirh 30/30); zorK 1.5 kisa kosu ayni iki strateji gecti (30/30)"
+}

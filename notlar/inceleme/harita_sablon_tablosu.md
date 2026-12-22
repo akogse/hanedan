@@ -16,10 +16,10 @@ Giriş = yol başlangıcı (sol / sol-üst köşe / sol-alt köşe); dönüşte 
 | s6_tam | 10 | J bataklık adaları | sag orta | sol-üst |
 | s5_donus | 11 | C sarmal | alt orta | alt kenar, sol |
 | s6_donus | 11 | J bataklık adaları | sag orta | sol-üst |
-| s7_tam | 13 | G halka (plan) | sag orta (plan) | - |
-| s8_tam | 14 | F kıyı/uçurum kenarı (plan) | ust orta (plan) | - |
-| s7_donus | 15 | G halka (plan) | sag orta (plan) | - |
-| s8_donus | 16 | F kıyı/uçurum kenarı (plan) | ust orta (plan) | - |
+| s7_tam | 13 | G halka | sol üst | sol-alt |
+| s8_tam | 14 | F kıyı/uçurum kenarı | sol alt | üst kenar |
+| s7_donus | 15 | G halka | sol üst | sol-alt |
+| s8_donus | 16 | F kıyı/uçurum kenarı | sol alt | üst kenar |
 | s9_tam | 17 | I labirent bahçe/mezar sıraları (plan) | sag orta (plan) | - |
 | s10_tam | 18 | K vadi tabanı geniş S + yan kol | sag ust | sol |
 | s9_donus | 19 | I labirent bahçe/mezar sıraları (plan) | sag orta (plan) | - |
