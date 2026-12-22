@@ -13758,6 +13758,8 @@ var TABLO = {
     alan: [222, 1092],
     spots: [b(186, 822), b(390, 546), b(498, 714), b(726, 990), b(786, 342), b(978, 558), b(1026, 738), b(1230, 894), b(1410, 582), b(1422, 1014), b(1590, 714), b(1830, 546)],
     castle: b(2193, 492),
+    ankraj: b(1892, 817),
+    kale: 440,
     // resimdeki canlanacak yerler (resim pikseli, 1536x1024): için için yanan kamp ateşi, ay, gökyüzü, vadi sisi
     canli: { ates: [[1142, 685, 1]], ay: [154, 45, 24], gok: [0, 0, 1536, 115], vadi: [170, 330], zemin: [560, 1000] },
   },
@@ -13770,6 +13772,7 @@ var TABLO = {
     alan: [65, 935],
     spots: [b(210, 581), b(390, 197), b(486, 437), b(546, 773), b(822, 581), b(1002, 833), b(1074, 521), b(1278, 821), b(1314, 581), b(1386, 401), b(1542, 833), b(1626, 461)],
     castle: b(1796, 856),
+    ankraj: b(1799, 573),
     canli: { vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage2_tam: {
@@ -13781,6 +13784,7 @@ var TABLO = {
     alan: [190, 1060],
     spots: [b(138, 322), b(210, 622), b(438, 790), b(522, 418), b(798, 322), b(870, 922), b(1230, 898), b(1362, 382), b(1362, 562), b(1434, 790), b(1554, 958)],
     castle: b(1683, 844),
+    ankraj: b(1709, 614),
     canli: { ates: [[994, 342, 0.8]], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage3_tam: {
@@ -13793,6 +13797,8 @@ var TABLO = {
     spots: [b(162, 728), b(294, 416), b(366, 836), b(654, 680), b(846, 548), b(942, 284), b(1062, 920), b(1098, 512), b(1386, 860), b(1506, 332), b(1650, 716), b(1662, 476), b(2022, 800)],
     zor: 0.81,
     castle: b(1840, 811),
+    ankraj: b(1889, 613),
+    kale: 440,
     canli: { vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage4_tam: {
@@ -13806,6 +13812,8 @@ var TABLO = {
     mines: [8, 11],
     zor: 0.94,
     castle: b(1796, 687),
+    ankraj: b(1845, 418),
+    kale: 470,
     canli: { vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage5_tam: {
@@ -13817,6 +13825,8 @@ var TABLO = {
     alan: [396, 1266],
     spots: [b(186, 876), b(198, 708), b(426, 828), b(654, 672), b(678, 840), b(726, 1116), b(918, 1020), b(1002, 756), b(1038, 1164), b(1158, 960), b(1230, 696), b(1290, 528), b(1374, 1032), b(1482, 624), b(1626, 1020), b(1770, 876), b(2010, 840)],
     castle: b(1773, 703),
+    ankraj: b(1797, 599),
+    kale: 500,
     canli: { simsek: !0, vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage6_tam: {
@@ -13829,6 +13839,7 @@ var TABLO = {
     spots: [b(150, 370), b(198, 202), b(378, 322), b(378, 490), b(534, 622), b(606, 442), b(834, 514), b(954, 730), b(978, 358), b(1134, 202), b(1182, 778), b(1326, 562), b(1350, 394), b(1482, 178), b(1578, 334), b(1578, 514), b(1578, 778)],
     zor: 1.11,
     castle: b(1818, 754),
+    ankraj: b(1756, 593),
     canli: { vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage7_tam: {
@@ -13841,6 +13852,7 @@ var TABLO = {
     spots: [b(90, 718), b(162, 310), b(330, 706), b(354, 466), b(510, 814), b(534, 358), b(750, 910), b(774, 274), b(870, 682), b(1002, 958), b(1014, 262), b(1242, 922), b(1290, 310), b(1446, 1006), b(1506, 238), b(1518, 466), b(1518, 718), b(1602, 874), b(1818, 946)],
     zor: 1.08,
     castle: b(1773, 811),
+    ankraj: b(1709, 603),
     canli: { ates: [[548, 522, 0.7], [642, 540, 0.8], [777, 567, 0.7]], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage8_tam: {
@@ -13853,6 +13865,7 @@ var TABLO = {
     spots: [b(102, 787), b(234, 631), b(414, 331), b(510, 631), b(630, 1075), b(654, 331), b(750, 811), b(774, 475), b(954, 727), b(1014, 331), b(1014, 895), b(1110, 487), b(1314, 727), b(1434, 439), b(1506, 907), b(1506, 1075), b(1638, 355), b(1650, 523), b(1794, 1099)],
     zor: 0.75,
     castle: b(1818, 980),
+    ankraj: b(1799, 850),
     canli: { ates: [[375, 738, 0.8], [453, 783, 0.8], [818, 723, 0.7], [867, 412, 0.6], [1102, 870, 0.6]], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage2_donus: {
@@ -13864,6 +13877,7 @@ var TABLO = {
     alan: [188, 1058],
     spots: [b(222, 740), b(294, 428), b(546, 860), b(594, 632), b(810, 872), b(870, 632), b(1146, 872), b(1218, 632), b(1482, 584), b(1494, 860), b(1806, 908)],
     castle: b(1773, 766),
+    ankraj: b(1686, 603),
     canli: { simsek: !0, vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage3_donus: {
@@ -13876,6 +13890,8 @@ var TABLO = {
     spots: [b(162, 728), b(186, 464), b(402, 992), b(438, 512), b(654, 740), b(846, 860), b(1038, 740), b(1038, 1088), b(1314, 524), b(1554, 716), b(1554, 896), b(1566, 440), b(1950, 848)],
     zor: 0.96,
     castle: b(1818, 777),
+    ankraj: b(1777, 512),
+    kale: 500,
     canli: { vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage5_donus: {
@@ -13888,6 +13904,8 @@ var TABLO = {
     spots: [b(102, 583), b(246, 715), b(426, 607), b(510, 883), b(702, 463), b(750, 883), b(762, 715), b(930, 367), b(1014, 751), b(1062, 583), b(1266, 499), b(1434, 631), b(1518, 475), b(1602, 763), b(1758, 631), b(1842, 787), b(2034, 631)],
     zor: 1.25,
     castle: b(1773, 496),
+    ankraj: b(1645, 283),
+    kale: 440,
     canli: { simsek: !0, vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage6_donus: {
@@ -13900,6 +13918,8 @@ var TABLO = {
     spots: [b(90, 153), b(90, 321), b(234, 621), b(330, 177), b(450, 321), b(522, 489), b(690, 621), b(774, 321), b(834, 489), b(918, 141), b(1014, 297), b(1158, 141), b(1290, 441), b(1290, 609), b(1458, 321), b(1554, 597), b(1638, 213)],
     zor: 1.04,
     castle: b(1773, 844),
+    ankraj: b(1618, 727),
+    kale: 470,
     canli: { vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage7_donus: {
@@ -13913,6 +13933,8 @@ var TABLO = {
     kaleHava: null,
     zor: 1.05,
     castle: b(1840, 698),
+    ankraj: b(1867, 519),
+    kale: 470,
     canli: { ates: [[790, 525, 0.8]], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage9_tam: {
@@ -13925,6 +13947,7 @@ var TABLO = {
     spots: [b(198, 813), b(294, 657), b(306, 417), b(534, 645), b(546, 405), b(582, 945), b(666, 789), b(786, 405), b(810, 993), b(978, 501), b(1026, 921), b(1134, 693), b(1194, 1041), b(1446, 921), b(1494, 693), b(1602, 537), b(1650, 1005)],
     zor: 0.96,
     castle: b(1773, 867),
+    ankraj: b(1707, 783),
     canli: { ates: [[112, 870, 0.9], [142, 360, 0.6], [645, 375, 0.6], [867, 480, 0.6], [1470, 435, 0.5], [1440, 810, 0.6]], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage10_tam: {
@@ -13936,6 +13959,7 @@ var TABLO = {
     alan: [95, 1049],
     spots: [b(90, 697), b(174, 313), b(246, 481), b(282, 805), b(546, 577), b(690, 925), b(774, 769), b(906, 625), b(918, 385), b(1146, 685), b(1158, 409), b(1362, 493), b(1542, 793), b(1602, 529), b(1626, 949)],
     castle: b(1773, 890),
+    ankraj: b(1710, 660),
     canli: { vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage11_tam: {
@@ -13948,6 +13972,8 @@ var TABLO = {
     spots: [b(114, 349), b(174, 637), b(330, 421), b(366, 817), b(450, 277), b(546, 601), b(570, 433), b(738, 697), b(738, 937), b(978, 925), b(1134, 625), b(1218, 349), b(1218, 865), b(1458, 829), b(1554, 673), b(1638, 517), b(1734, 265), b(1818, 865), b(2034, 661)],
     zor: 0.89,
     castle: b(1818, 754),
+    ankraj: b(1889, 460),
+    kale: 440,
     canli: { ay: [1197, 48, 33], gok: [0, 0, 1536, 150], isik: [[578, 518, 8257418], [678, 518, 8257418]], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage14_tam: {
@@ -13961,6 +13987,7 @@ var TABLO = {
     zor: 0.89,
     mabet: [["fire", 1305, 339], ["ice", 585, 323], ["poison", 597, 752], ["lightning", 1350, 740]],
     castle: b(1773, 754),
+    ankraj: b(1753, 547),
     canli: { isik: [[390, 382, 9425151], [870, 393, 16734778], [398, 668, 10354506], [900, 660, 12611839], [645, 528, 16765562]], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage15_tam: {
@@ -13973,6 +14000,7 @@ var TABLO = {
     spots: [b(114, 380), b(270, 524), b(270, 692), b(330, 188), b(450, 896), b(546, 260), b(606, 524), b(702, 812), b(762, 188), b(786, 968), b(906, 320), b(942, 764), b(1122, 248), b(1158, 416), b(1194, 848), b(1458, 704), b(1470, 356), b(1590, 872), b(1638, 476), b(1938, 932)],
     zor: 0.7,
     castle: b(1773, 800),
+    ankraj: b(1755, 610),
     canli: { ates: [[732, 615, 0.7], [510, 412, 0.6]], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage16_tam: {
@@ -13984,6 +14012,7 @@ var TABLO = {
     alan: [212, 1242],
     spots: [b(90, 633), b(210, 489), b(258, 897), b(462, 693), b(474, 525), b(630, 1065), b(774, 873), b(810, 705), b(870, 1029), b(882, 477), b(1050, 357), b(1086, 741), b(1098, 909), b(1170, 501), b(1302, 813), b(1350, 381), b(1482, 705), b(1494, 1005), b(1554, 465), b(1602, 849), b(1734, 1005)],
     castle: b(1773, 867),
+    ankraj: b(1755, 615),
     canli: { isik: [[1140, 60, 12611839], [90, 675, 12611839], [1470, 840, 12611839]], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage9_donus: {
@@ -13996,6 +14025,7 @@ var TABLO = {
     spots: [b(114, 369), b(150, 765), b(378, 357), b(630, 873), b(726, 645), b(774, 477), b(858, 933), b(954, 693), b(1062, 537), b(1098, 909), b(1206, 369), b(1278, 801), b(1386, 645), b(1446, 297), b(1542, 777), b(1782, 849), b(1854, 681)],
     zor: 0.96,
     castle: b(1773, 552),
+    ankraj: b(1732, 368),
     canli: { isik: [[300, 555, 16742938], [285, 690, 16742938], [975, 495, 16742938], [1140, 645, 16742938], [660, 900, 16742938], [1200, 840, 16742938], [375, 450, 16742938], [1148, 90, 16742938]], simsek: !0, vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage10_donus: {
@@ -14007,6 +14037,7 @@ var TABLO = {
     alan: [212, 1108],
     spots: [b(174, 503), b(234, 767), b(438, 851), b(606, 479), b(702, 1031), b(810, 395), b(894, 587), b(906, 827), b(942, 995), b(1146, 851), b(1170, 611), b(1302, 455), b(1314, 971), b(1446, 587), b(1446, 827), b(1590, 455), b(1590, 959), b(1830, 983)],
     castle: b(1750, 844),
+    ankraj: b(1664, 603),
     canli: { vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage11_donus: {
@@ -14018,6 +14049,8 @@ var TABLO = {
     alan: [277, 1147],
     spots: [b(90, 842), b(270, 734), b(318, 446), b(534, 830), b(546, 494), b(642, 986), b(702, 626), b(786, 470), b(822, 866), b(966, 626), b(978, 1010), b(1134, 506), b(1230, 890), b(1290, 1058), b(1350, 578), b(1542, 734), b(1566, 974), b(1662, 590), b(1806, 1010)],
     castle: b(1818, 890),
+    ankraj: b(1846, 807),
+    kale: 470,
     canli: { simsek: !0, vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage12_donus: {
@@ -14030,6 +14063,7 @@ var TABLO = {
     spots: [b(126, 586), b(210, 430), b(258, 178), b(318, 742), b(366, 562), b(606, 130), b(654, 814), b(666, 310), b(786, 502), b(930, 742), b(954, 346), b(1074, 502), b(1074, 886), b(1194, 742), b(1314, 418), b(1434, 742), b(1530, 898), b(1566, 298), b(1590, 466), b(1770, 922)],
     zor: 1.04,
     castle: b(1750, 777),
+    ankraj: b(1666, 611),
     canli: { ates: [[915, 818, 0.9], [960, 480, 0.6]], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage15_donus: {
@@ -14043,6 +14077,7 @@ var TABLO = {
     kaleHava: null,
     zor: 0.7,
     castle: b(1773, 800),
+    ankraj: b(1708, 568),
     canli: { vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage16_donus: {
@@ -14054,6 +14089,7 @@ var TABLO = {
     alan: [167, 1197],
     spots: [b(90, 768), b(210, 528), b(270, 876), b(330, 300), b(414, 684), b(702, 1104), b(738, 936), b(762, 360), b(798, 528), b(990, 300), b(1026, 480), b(1062, 840), b(1182, 696), b(1218, 348), b(1362, 888), b(1446, 492), b(1446, 732), b(1506, 324), b(1662, 840), b(1782, 984), b(1902, 840)],
     castle: b(1773, 698),
+    ankraj: b(1663, 558),
     canli: { vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage99_tam: {
@@ -14065,8 +14101,9 @@ var TABLO = {
     alan: [118, 1148],
     spots: [b(138, 707), b(246, 275), b(258, 515), b(390, 659), b(438, 959), b(534, 299), b(642, 563), b(654, 1079), b(774, 935), b(834, 323), b(882, 575), b(1014, 971), b(1194, 863), b(1206, 347), b(1254, 587), b(1338, 995), b(1470, 839), b(1494, 599), b(1578, 359), b(1590, 983), b(1698, 791), b(1758, 251), b(1830, 983), b(2082, 779)],
     mines: [19, 21],
-    kale: 440,
     castle: b(1916, 747),
+    ankraj: b(1892, 574),
+    kale: 440,
     canli: { ates: [[1155, 423, 0.4], [1275, 735, 0.5], [1500, 668, 0.5], [960, 345, 0.4], [615, 142, 0.7]], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_kizilay_tam: {
@@ -14078,6 +14115,7 @@ var TABLO = {
     alan: [111, 1141],
     spots: [b(114, 724), b(366, 484), b(450, 640), b(630, 988), b(750, 760), b(870, 1012), b(990, 784), b(1230, 772), b(1254, 1012), b(1482, 736), b(1494, 976), b(1734, 1012)],
     castle: b(1796, 867),
+    ankraj: b(1712, 773),
     canli: { ates: [[78, 360, 0.45], [368, 378, 0.45], [660, 420, 0.45], [920, 432, 0.45], [1239, 428, 0.45], [1500, 472, 0.45], [63, 518, 0.45], [232, 848, 0.45], [604, 945, 0.45], [1287, 878, 0.45], [1430, 806, 0.45], [1208, 128, 1.0]], ay: [308, 75, 78], gok: [0, 0, 1536, 150], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage4_donus: {
@@ -14091,6 +14129,7 @@ var TABLO = {
     mines: [5, 11],
     zor: 0.93,
     castle: b(1773, 676),
+    ankraj: b(1712, 532),
     canli: { ates: [[105, 650, 0.43], [114, 356, 0.35], [786, 510, 0.4], [1080, 524, 0.4]], ay: [218, 45, 30], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage8_donus: {
@@ -14103,6 +14142,7 @@ var TABLO = {
     spots: [b(90, 536), b(90, 716), b(258, 416), b(306, 788), b(342, 188), b(462, 584), b(558, 260), b(678, 728), b(798, 248), b(894, 404), b(918, 680), b(1110, 488), b(1170, 1016), b(1290, 380), b(1290, 596), b(1386, 896), b(1482, 476), b(1650, 320), b(1650, 776)],
     zor: 0.83,
     castle: b(1796, 710),
+    ankraj: b(1800, 435),
     canli: { ates: [[740, 744, 0.72], [1297, 777, 0.69], [240, 852, 0.65], [1003, 699, 0.61], [1006, 638, 0.58], [1124, 804, 0.56], [703, 272, 0.55], [546, 200, 0.35], [39, 247, 0.35], [136, 268, 0.35]], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage12_tam: {
@@ -14114,6 +14154,7 @@ var TABLO = {
     alan: [-92, 1104],
     spots: [b(90, 622), b(174, 478), b(270, 766), b(342, 610), b(606, 214), b(642, 814), b(726, 958), b(745, 526), b(762, 370), b(858, 766), b(966, 910), b(983, 538), b(1110, 790), b(1182, 454), b(1242, 922), b(1302, 586), b(1458, 862), b(1542, 634), b(1602, 982), b(1626, 490)],
     castle: b(1773, 957),
+    ankraj: b(1776, 788),
     canli: { ates: [[364, 536, 1.0], [82, 285, 0.99], [951, 221, 0.96], [568, 221, 0.95], [1011, 319, 0.83], [218, 229, 0.77], [1501, 496, 0.76], [806, 251, 0.72]], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage13_tam: {
@@ -14126,6 +14167,8 @@ var TABLO = {
     spots: [b(138, 877), b(162, 709), b(366, 829), b(378, 637), b(570, 733), b(726, 997), b(834, 673), b(942, 1069), b(1050, 913), b(1062, 565), b(1230, 1021), b(1290, 505), b(1302, 853), b(1470, 1009), b(1518, 445), b(1542, 841), b(1650, 685), b(1854, 769), b(1986, 613)],
     ors: [700, 430],
     castle: b(1818, 597),
+    ankraj: b(1786, 389),
+    kale: 440,
     canli: { ates: [[417, 404, 0.99], [325, 433, 0.61], [491, 363, 0.48], [243, 323, 0.46], [179, 237, 0.44], [154, 456, 0.43], [264, 445, 0.41]], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage13_donus: {
@@ -14138,6 +14181,7 @@ var TABLO = {
     spots: [b(270, 788), b(630, 980), b(630, 1148), b(714, 608), b(834, 1064), b(846, 752), b(1050, 992), b(1170, 1136), b(1206, 752), b(1266, 584), b(1290, 980), b(1398, 1184), b(1446, 740), b(1506, 572), b(1518, 1040), b(1566, 404), b(1698, 932), b(1782, 1088), b(1938, 908)],
     ors: [520, 560],
     castle: b(1773, 777),
+    ankraj: b(1732, 615),
     canli: { ates: [[304, 339, 1.0], [853, 425, 1.0], [285, 626, 1.0], [940, 396, 0.87], [172, 587, 0.74], [395, 497, 0.6], [531, 398, 0.55], [33, 752, 0.53], [56, 537, 0.5], [395, 323, 0.48]], ay: [202, 52, 27], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage14_donus: {
@@ -14150,6 +14194,7 @@ var TABLO = {
     spots: [b(90, 375), b(150, 663), b(305, 423), b(450, 663), b(544, 423), b(750, 663), b(750, 819), b(750, 1047), b(786, 435), b(810, 279), b(1098, 1047), b(1110, 831), b(1117, 675), b(1170, 279), b(1182, 435), b(1355, 675), b(1374, 351), b(1578, 423), b(1602, 711), b(1770, 819)],
     mabet: [["fire", 300, 220], ["ice", 1500, 220], ["lightning", 300, 860], ["poison", 1450, 900]],
     castle: b(1773, 687),
+    ankraj: b(1755, 548),
     canli: { isik: [[104, 232, 16734778], [1424, 172, 9425151], [94, 942, 8257418], [1414, 972, 10354506], [614, 532, 12611839]], vadi: [170, 330], zemin: [600, 1010] },
   },
 };
@@ -14197,9 +14242,8 @@ function kaleHavasi(e) {
 var BAR_KANAL = { bar_cerceve_dusman: [0.1348, 0.877, 0.4224, 0.5776], bar_cerceve_elit: [0.1387, 0.8652, 0.4, 0.6], bar_cerceve_boss: [0.1562, 0.916, 0.418, 0.5492], bar_cerceve_dost: [0.1602, 0.873, 0.4381, 0.5714] };
 var KALESIZ_HARITA = !0,
   KALE_GEN = 540,
-  // kale_buyuk görselinde köprü ayağı ve kapı eşiği (görsel kesirleri)
-  KOPRU_AYAK = [0.115, 0.915],
-  KALE_KAPI = [0.3, 0.77];
+  // kale görselinde kapı eşiği (x, y) ve köprü ayağı (x, y), görsel kesirleri: araclar/yuvalar.json kale_buyuk / kale_kizilay (tek kaynak; N179 görsel ölçümü, iki görünümde aynı)
+  kaleKapiYuva = (k) => YUVALAR[/kizilay/.test(k ?? "") ? "kale_kizilay" : "kale_buyuk"][0];
 // mağaza sürümünde gerçek ödeme bağlanınca false
 var DEMO_ODEME = !0; // yalnız WEB demosu; uygulamada (Capacitor) her zaman gerçek mağaza kullanılır
 // N148-3: demo (etiket, örnek fiyat, ücretsiz onay) yalnız geliştirme derlemesinde. Mağaza paketini www_hazirla.js HK_ORTAM.dagitim ile işaretler.
@@ -23250,54 +23294,6 @@ class Rs extends Phaser.Scene {
     (ekle(on[2], m0.x, T - 20, 0.5, 0, vw * 1.06, 0, !1, 0.25), ekle(on[3], m0.x, B + 30, 0.5, 1, vw * 1.06, 0, !1, 0.3));
     this.onM0 = m0;
   }
-  // tek tablo: resimde boyalı yol kale alanının kenarında biter, kalenin köprü ayağı ise biraz ileride durur; aradaki parça
-  // (düşmanın yürüdüğü yer) resmin kendi yol dokusundan kopyalanmış yumuşak kenarlı bir toprak yolla doldurulur (yol çimende kopmaz)
-  kaleYolu(TB, F, P0) {
-    let ham = TB.paths[0],
-      bit = ham[ham.length - 2],
-      en = (x, y) => {
-        let k0 = 0,
-          d0 = 1 / 0;
-        P0.pts.forEach((q, k) => {
-          let d = Math.hypot(q.x - x, q.y - y);
-          if (d < d0) ((d0 = d), (k0 = k));
-        });
-        return k0;
-      },
-      i0 = Math.max(0, en(bit.x, bit.y) - 8),
-      iF = en(F.x, F.y);
-    if (iF - i0 < 4) return;
-    let pts = P0.pts.slice(i0, iF + 1),
-      G = this.genis,
-      src = this.textures.get(TB.img).getSourceImage(),
-      kx = src.width / G.w,
-      ky = src.height / G.h,
-      YW = 64,
-      x0 = Math.min(...pts.map((q) => q.x)) - YW,
-      y0 = Math.min(...pts.map((q) => q.y)) - YW,
-      x1 = Math.max(...pts.map((q) => q.x)) + YW,
-      y1 = Math.max(...pts.map((q) => q.y)) + YW,
-      W = Math.ceil(x1 - x0),
-      H = Math.ceil(y1 - y0),
-      key = "kale_yolu_" + TB.img;
-    if (W > 900 || H > 900) return;
-    // yol dokusu: boyalı yolun bitişinden biraz önceki bir parçası
-    let o = P0.pts[Math.max(0, i0 - 10)],
-      PS = 72,
-      pc = document.createElement("canvas");
-    ((pc.width = PS), (pc.height = PS));
-    pc.getContext("2d").drawImage(src, (o.x - G.x) * kx - PS / 2, (o.y - G.y) * ky - PS / 2, PS, PS, 0, 0, PS, PS);
-    if (this.textures.exists(key)) this.textures.remove(key);
-    let cv = this.textures.createCanvas(key, W, H),
-      c = cv.getContext(),
-      pat = c.createPattern(pc, "repeat");
-    pat.setTransform && pat.setTransform(new DOMMatrix().scale(1 / kx, 1 / ky));
-    ((c.lineCap = c.lineJoin = "round"), (c.filter = "blur(6px)"), (c.strokeStyle = pat), (c.lineWidth = YW));
-    c.beginPath();
-    pts.forEach((q, k) => (k ? c.lineTo(q.x - x0, q.y - y0) : c.moveTo(q.x - x0, q.y - y0)));
-    (c.stroke(), (c.filter = "none"), (c.lineWidth = YW * 0.7), c.stroke(), cv.refresh());
-    this.add.image(x0, y0, key).setOrigin(0).setDepth(-1010);
-  }
   // ön plan paralaksı: kamera kaydıkça ve yakınlaştıkça kameraya yakın katman daha çok kayar
   onPlanGuncelle() {
     if (!this.onPlan?.length) return;
@@ -23545,17 +23541,34 @@ class Rs extends Phaser.Scene {
         G = TB?.kale ?? KALE_GEN,
         sag = this.genis ? this.genis.x + this.genis.w - 20 : re - 12,
         sol = this.genis ? this.genis.x + 20 : 12,
+        // N179: tek tabloda köprü ayağı (ankraj) yolun KENDİ üzerinde, haritanın boyalı yolunun bittiği yerdedir (araclar/n179_ankraj.py: kale görseli sığan en uç yol noktası);
+        // aradaki boşluğu dolduran doku yaması (kaleYolu) kalktı. Ankrajsız (eski) haritalar yolun sonundan 70 birim önce durur.
+        ank = TB?.ankraj,
         dF = P0.length - 70;
+      if (ank) {
+        let ek = 0,
+          ed = 1 / 0;
+        P0.pts.forEach((q, k) => {
+          let d = Math.hypot(q.x - ank.x, q.y - ank.y);
+          if (d < ed) ((ed = d), (ek = k));
+        });
+        dF = P0.cum[ek];
+      }
       // kapı yolun geldiği yöne bakar: yol kaleye sağdan (sola giderek) geliyorsa görsel aynalanır, köprü sağ-aşağı iner
-      let ya = P0.at(P0.length - 300),
-        yb = P0.at(P0.length - 70),
+      let ya = P0.at(Math.max(0, dF - 230)),
+        yb = P0.at(dF),
         ayna = yb.x - ya.x < -0.5 * Math.hypot(yb.x - ya.x, yb.y - ya.y),
+        ky = kaleKapiYuva(this.kozPl?.kale && this.textures.exists(this.kozPl.kale) ? this.kozPl.kale : null),
+        KOPRU_AYAK = [ky[2], ky[3]],
+        KALE_KAPI = [ky[0], ky[1]],
         KF = ayna ? [1 - KOPRU_AYAK[0], KOPRU_AYAK[1]] : KOPRU_AYAK,
         KK = ayna ? [1 - KALE_KAPI[0], KALE_KAPI[1]] : KALE_KAPI;
       // kale harita kenarından taşmasın: yol boyunca geri çekilir, yine sığmazsa biraz küçülür
-      if (ayna) while (dF > P0.length - 300 && P0.at(dF).x - KF[0] * G < sol) dF -= 10;
-      else while (dF > P0.length - 300 && P0.at(dF).x + (1 - KF[0]) * G > sag) dF -= 10;
-      let F = P0.at(Math.max(0, dF));
+      if (!ank) {
+        if (ayna) while (dF > P0.length - 300 && P0.at(dF).x - KF[0] * G < sol) dF -= 10;
+        else while (dF > P0.length - 300 && P0.at(dF).x + (1 - KF[0]) * G > sag) dF -= 10;
+      }
+      let F = ank ? { x: ank.x, y: ank.y } : P0.at(Math.max(0, dF));
       if (!ayna && F.x + (1 - KF[0]) * G > sag) G = Math.max(440, (sag - F.x) / (1 - KF[0]));
       if (ayna && F.x - KF[0] * G < sol) G = Math.max(440, (F.x - sol) / KF[0]);
       let D = { x: F.x + (KK[0] - KF[0]) * G, y: F.y + (KK[1] - KF[1]) * G };
@@ -23575,7 +23588,6 @@ class Rs extends Phaser.Scene {
           (z.setScale((G * 1.12) / z.width), (this.kaleZemin = z), this.kaleTint.call({ kaleSprite: !0, stage: this.stage, castle: z }));
         }
       }
-      TB && this.kaleYolu(TB, F, P0);
       this.paths = this.paths.map((P) => {
         // F'ye en yakın noktada kes (yan yollar ana yola birleştiği için hepsinin kuyruğu aynı), köprü boyunca kapıya uzat
         let en = -1,
