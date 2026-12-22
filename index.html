@@ -28698,7 +28698,7 @@ class Os extends Phaser.Scene {
     let t = e.steps[e.i],
       s = this.add.container(O / 2, w - 345),
       // metin portre çerçevesinden boşlukla başlar ve Atla düğmesine kadar uzanır
-      a = ne(this, -284, -50, t.text, 540, 30),
+      a = ne(this, -284, -50, t.text, 500, 30),
       i = Math.max(204, a.height + 122),
       r = this.add.graphics();
     if (M("panel_kucuk")) (r.destroy(), s.add(us(this, 952, i + 12)));
@@ -28708,7 +28708,7 @@ class Os extends Phaser.Scene {
     (s.add(Ae(this, -385, 0, 58, "kahraman_aldric_portre", he.aldric.color ?? 9075298)),
       M("brf_kahraman_yuva_secili") && s.add(this.add.image(-385, 0, "brf_kahraman_yuva_secili").setScale((58 * 2) / 0.6 / this.textures.get("brf_kahraman_yuva_secili").getSourceImage().width)),
       s.add(this.add.text(-284, -a.height / 2 - 10, G(m(he.aldric.nameKey)), { ...rolStil("baslik_altin") }).setOrigin(0, 0.5).setLetterSpacing(2)));
-    let n = F(this, 368, 0, 170, 72, m("common.skip"), () => this.endTut(), "stone", { size: 28 });
+    let n = F(this, 340, 0, 170, 72, m("common.skip"), () => this.endTut(), "stone", { size: 28 });
     if ((s.add(n), s.setAlpha(0), this.tweens.add({ targets: s, alpha: 1, duration: 200 }), (e.box = s), t.auto))
       this.time.delayedCall(t.auto * 1000, () => this.tut && this.tut.steps[this.tut.i] === t && this.nextTut());
     if (t.waitFor === "waveStarted") {

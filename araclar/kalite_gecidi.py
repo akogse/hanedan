@@ -33,6 +33,12 @@ HARITA = [
 ]
 SONUC = "h.tut=null; b.ended=true; h.endSequence(%s)"
 SAVAS = [
+    ('ogretici_1', 1, 'h.tut=null; h.startBasicsTutorial(); ', 1800),
+    ('ogretici_2', 1, 'h.tut=null; h.startBasicsTutorial(); h.tut.i=0; h.nextTut()', 1800),
+    ('ogretici_3', 1, 'h.tut=null; h.startBasicsTutorial(); h.tut.i=1; h.nextTut()', 1800),
+    ('ogretici_4', 1, 'h.tut=null; h.startBasicsTutorial(); h.tut.i=2; h.nextTut()', 1800),
+    ('ogretici_5', 1, 'h.tut=null; h.startBasicsTutorial(); h.tut.i=3; h.nextTut()', 1800),
+    ('ogretici_6', 1, 'h.tut=null; h.startBasicsTutorial(); h.tut.i=4; h.nextTut()', 1800),
     ('savas', 5, '', 1500), ('duraklat', 5, 'h.openPause()', 1500),
     ('yeni_dusman', 5, 'h.newEnemyCard("armoredBandit")', 1200),
     ('zafer', 5, SONUC % "{victory:true,stars:3,hpPct:100,stageId:5,rapor:{puan:999999,yeni:true,zMax:999}}", 9000),
