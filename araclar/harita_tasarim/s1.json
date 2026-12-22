@@ -348,24 +348,31 @@
      ],
      [
       800,
-      105
+      100
      ],
      [
-      1020,
-      130
+      1000,
+      110
      ],
      [
-      1110,
-      125
+      1120,
+      128
      ],
      [
-      1180,
-      170
+      1240,
+      172
      ]
     ],
     "katil": 8
    }
   },
-  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT edge: the MAIN arm enters low at the lower left, runs east along the bottom forest edge, turns up the middle of the picture around the foot of the low ridge and arches over its top; the SECOND arm enters high at the upper left, runs east just under the upper forest edge, above the Watch Hill knoll, and merges with the main arm exactly at the top of the arch; from the merge the single road comes down the other side in a long soft curve and runs east along the bottom meadow to the courtyard on the right; no other junctions, no forks, no crossings"
+  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT edge: the MAIN arm enters low at the lower left, runs east along the bottom forest edge, turns up the middle of the picture around the foot of the low ridge and arches over its top; the SECOND arm enters high at the upper left, runs east just under the upper forest edge, above the Watch Hill knoll, and merges with the main arm exactly at the top of the arch; from the merge the single road comes down the other side in a long soft curve and runs east along the bottom meadow to the courtyard on the right; no other junctions, no forks, no crossings",
+  "yasak_daire": [
+   [
+    1216,
+    160,
+    260
+   ]
+  ]
  }
 }

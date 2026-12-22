@@ -328,11 +328,11 @@
     "bas": [
      [
       -100,
-      330
+      335
      ],
      [
       300,
-      350
+      355
      ],
      [
       600,
@@ -343,18 +343,29 @@
       350
      ],
      [
-      1030,
-      318
+      1020,
+      322
      ],
      [
-      1150,
-      305
+      1140,
+      296
+     ],
+     [
+      1230,
+      285
      ]
     ],
-    "katil": 7
+    "katil": 8
    }
   },
-  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT edge: the MAIN arm enters at the middle left, dips down the lower left and climbs in a long soft S towards the pass saddle in the upper middle; the SECOND arm enters at the upper left, runs east across the high snow slope below the raven crag and merges with the main arm exactly at the crest of the saddle; from the merge the single road comes down the right-centre in a long soft curve and runs east along the bottom of the pass to the courtyard on the right; no other junctions, no forks, no crossings"
+  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT edge: the MAIN arm enters at the middle left, dips down the lower left and climbs in a long soft S towards the pass saddle in the upper middle; the SECOND arm enters at the upper left, runs east across the high snow slope below the raven crag and merges with the main arm exactly at the crest of the saddle; from the merge the single road comes down the right-centre in a long soft curve and runs east along the bottom of the pass to the courtyard on the right; no other junctions, no forks, no crossings",
+  "yasak_daire": [
+   [
+    1240,
+    300,
+    270
+   ]
+  ]
  },
  "yuva_deneme": 400
 }

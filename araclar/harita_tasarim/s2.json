@@ -320,29 +320,40 @@
     "bas": [
      [
       -100,
-      330
+      335
      ],
      [
       250,
-      345
+      355
      ],
      [
       480,
-      365
+      368
      ],
      [
       640,
-      380
+      352
      ],
      [
       760,
-      380
+      326
+     ],
+     [
+      860,
+      298
      ]
     ],
     "katil": 5
    }
   },
-  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT edge: the MAIN arm enters low at the lower left, climbs the left-centre and arches over the low grassy rise in the upper middle; the SECOND arm enters at the upper left, runs east just below the mill ruin along the half-sunken fence line (the new flooded track) and merges with the main arm on the climbing slope at the left of the arch; from there the single road arches over the rise, comes down the right-centre in a long soft curve and runs east along the bottom meadow to the courtyard on the right; no other junctions, no forks, no crossings"
+  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT edge: the MAIN arm enters low at the lower left, climbs the left-centre and arches over the low grassy rise in the upper middle; the SECOND arm enters at the upper left, runs east just below the mill ruin along the half-sunken fence line (the new flooded track) and merges with the main arm on the climbing slope at the left of the arch; from there the single road arches over the rise, comes down the right-centre in a long soft curve and runs east along the bottom meadow to the courtyard on the right; no other junctions, no forks, no crossings",
+  "yasak_daire": [
+   [
+    855,
+    296,
+    270
+   ]
+  ]
  },
  "kopru": null,
  "yuva_deneme": 400

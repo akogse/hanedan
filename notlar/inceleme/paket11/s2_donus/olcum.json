@@ -3,20 +3,20 @@
   "tur": "donus",
   "kol": 2,
   "uzun_w": 1.43,
-  "kavis": 128,
+  "kavis": 126,
   "giris": [
    [
-    5.9,
+    5.8,
     4.6
    ],
    [
-    6.0,
+    6.3,
     4.1
    ]
   ],
   "kesisme": 0,
   "dugum": 0,
-  "alan": 85,
+  "alan": 86,
   "avlu": 4.4,
   "yuva": 0,
   "yuva_sayi": 12,
@@ -35,24 +35,24 @@
  "yuva_sayisi": 12,
  "yuva_gereksiz": 0,
  "yuva_cakisan": 0,
- "okcu_pay_min": 11.2,
- "okcu_pay_ort": 17.0,
+ "okcu_pay_min": 9.1,
+ "okcu_pay_ort": 15.3,
  "kollar": [
   {
    "kol": "ana",
    "uzunluk": 2754,
    "uzun_W": 1.43,
-   "ilk_menzile_birim": 528,
+   "ilk_menzile_birim": 522,
    "sn_hizli135": 3.9,
-   "sn_yavas58": 9.1
+   "sn_yavas58": 9.0
   },
   {
    "kol": "ust",
-   "uzunluk": 2472,
-   "uzun_W": 1.29,
-   "ilk_menzile_birim": 540,
-   "sn_hizli135": 4.0,
-   "sn_yavas58": 9.3
+   "uzunluk": 2454,
+   "uzun_W": 1.28,
+   "ilk_menzile_birim": 570,
+   "sn_hizli135": 4.2,
+   "sn_yavas58": 9.8
   }
  ],
  "yaklasma": {
@@ -63,7 +63,7 @@
    "sapma": 7.3
   },
   "ust": {
-   "uc_ankraj_mesafe": 3.9,
+   "uc_ankraj_mesafe": 1.1,
    "aci": 30.6,
    "hedef": 23.3,
    "sapma": 7.3
@@ -75,7 +75,7 @@
     "yanik_degirmen": 158
    },
    "ust": {
-    "yanik_degirmen": 109
+    "yanik_degirmen": 102
    }
   },
   "1_ihlal": [],
@@ -93,10 +93,10 @@
      },
      "ust": {
       "ilk_gorunen": [
-       290,
-       348
+       289,
+       357
       ],
-      "gorunen_yol": 2082
+      "gorunen_yol": 2064
      }
     },
     "gor_x": [
@@ -117,9 +117,9 @@
      "ust": {
       "ilk_gorunen": [
        2,
-       334
+       341
       ],
-      "gorunen_yol": 2370
+      "gorunen_yol": 2352
      }
     },
     "gor_x": [
@@ -140,9 +140,9 @@
      "ust": {
       "ilk_gorunen": [
        -100,
-       330
+       335
       ],
-      "gorunen_yol": 2472
+      "gorunen_yol": 2454
      }
     },
     "gor_x": [
@@ -163,9 +163,9 @@
      "ust": {
       "ilk_gorunen": [
        -100,
-       330
+       335
       ],
-      "gorunen_yol": 2472
+      "gorunen_yol": 2454
      }
     },
     "gor_x": [
@@ -178,7 +178,7 @@
   "5_olcek": "metin: istemde olcek cumlesi (goblin<insan<araba, kopru ~2 yol genisligi)",
   "6_okunurluk": "metin: istemde >=3:1 sarti; resim gelince olculur (harita_denetim)",
   "7_tint": "kale sprite: kale_buyuk_firtina; harita tint yok (resim kendi mevsimini tasir)",
-  "8_ucan_odak_yol_mesafe": 133,
+  "8_ucan_odak_yol_mesafe": 125,
   "8_ihlal": false
  },
  "g8e": {
@@ -187,15 +187,15 @@
   ],
   "tam_disi_oran": {
    "ana": 0.0,
-   "ust": 0.3
+   "ust": 0.32
   },
   "uygun": true
  },
  "ihlal": [],
  "sure_sn": {
   "yol_arazi": 0.01,
-  "yuva_yerlestirme": 0.0,
-  "olcum": 0.29,
-  "aday_yuva": -1
+  "yuva_yerlestirme": 0.87,
+  "olcum": 0.27,
+  "aday_yuva": 1466
  }
 }

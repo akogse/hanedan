@@ -3,14 +3,14 @@
   "tur": "donus",
   "kol": 2,
   "uzun_w": 1.42,
-  "kavis": 121,
+  "kavis": 122,
   "giris": [
    [
-    5.8,
+    5.9,
     4.5
    ],
    [
-    6.0,
+    6.4,
     4.0
    ]
   ],
@@ -35,24 +35,24 @@
  "yuva_sayisi": 12,
  "yuva_gereksiz": 0,
  "yuva_cakisan": 0,
- "okcu_pay_min": 10.7,
- "okcu_pay_ort": 17.6,
+ "okcu_pay_min": 9.9,
+ "okcu_pay_ort": 17.0,
  "kollar": [
   {
    "kol": "ana",
    "uzunluk": 2730,
    "uzun_W": 1.42,
-   "ilk_menzile_birim": 522,
+   "ilk_menzile_birim": 528,
    "sn_hizli135": 3.9,
-   "sn_yavas58": 9.0
+   "sn_yavas58": 9.1
   },
   {
    "kol": "ust",
    "uzunluk": 2430,
    "uzun_W": 1.27,
-   "ilk_menzile_birim": 546,
-   "sn_hizli135": 4.0,
-   "sn_yavas58": 9.4
+   "ilk_menzile_birim": 570,
+   "sn_hizli135": 4.2,
+   "sn_yavas58": 9.8
   }
  ],
  "yaklasma": {
@@ -63,10 +63,10 @@
    "sapma": 12.4
   },
   "ust": {
-   "uc_ankraj_mesafe": 1.9,
-   "aci": 35.8,
+   "uc_ankraj_mesafe": 5.2,
+   "aci": 35.6,
    "hedef": 23.3,
-   "sapma": 12.6
+   "sapma": 12.3
   }
  },
  "yapilabilirlik": {
@@ -75,7 +75,7 @@
     "kuzgun_kayaligi": 352
    },
    "ust": {
-    "kuzgun_kayaligi": 127
+    "kuzgun_kayaligi": 128
    }
   },
   "1_ihlal": [],
@@ -94,7 +94,7 @@
      "ust": {
       "ilk_gorunen": [
        290,
-       349
+       354
       ],
       "gorunen_yol": 2040
      }
@@ -117,7 +117,7 @@
      "ust": {
       "ilk_gorunen": [
        2,
-       335
+       340
       ],
       "gorunen_yol": 2328
      }
@@ -140,7 +140,7 @@
      "ust": {
       "ilk_gorunen": [
        -100,
-       330
+       335
       ],
       "gorunen_yol": 2430
      }
@@ -163,7 +163,7 @@
      "ust": {
       "ilk_gorunen": [
        -100,
-       330
+       335
       ],
       "gorunen_yol": 2430
      }
@@ -178,7 +178,7 @@
   "5_olcek": "metin: istemde olcek cumlesi (goblin<insan<araba, kopru ~2 yol genisligi)",
   "6_okunurluk": "metin: istemde >=3:1 sarti; resim gelince olculur (harita_denetim)",
   "7_tint": "kale sprite: kale_buyuk_kis; harita tint yok (resim kendi mevsimini tasir)",
-  "8_ucan_odak_yol_mesafe": 123,
+  "8_ucan_odak_yol_mesafe": 127,
   "8_ihlal": false
  },
  "g8e": {
@@ -194,8 +194,8 @@
  "ihlal": [],
  "sure_sn": {
   "yol_arazi": 0.01,
-  "yuva_yerlestirme": 0.01,
-  "olcum": 0.29,
-  "aday_yuva": -1
+  "yuva_yerlestirme": 0.92,
+  "olcum": 0.3,
+  "aday_yuva": 1183
  }
 }
