@@ -5949,6 +5949,7 @@ var $t = {
   "settings.language": "Dil",
   "settings.music": "Müzik",
   "settings.sfx": "Efekt ve Konuşma",
+  "settings.haptik": "Titreşim",
   "settings.on": "Açık",
   "settings.off": "Kapalı",
   "settings.reset": "İlerlemeyi sıfırla",
@@ -7323,6 +7324,7 @@ var Ls = {
   "settings.language": "Language",
   "settings.music": "Music",
   "settings.sfx": "Effects & Voice",
+  "settings.haptik": "Vibration",
   "settings.on": "On",
   "settings.off": "Off",
   "settings.reset": "Reset progress",
@@ -7552,7 +7554,7 @@ function cumleMi(v) {
   };
 })();
 var ke = null,
-  Ee = { music: 0.6, sfx: 0.8, muted: !1 },
+  Ee = { music: 0.6, sfx: 0.8, muted: !1, haptik: !0 },
   Ws = {},
   Ct = {},
   Qt = {},
@@ -7567,6 +7569,7 @@ function La() {
     if (typeof e.music === "number") Ee.music = e.music;
     if (typeof e.sfx === "number") Ee.sfx = e.sfx;
     if (typeof e.muted === "boolean") Ee.muted = e.muted;
+    if (typeof e.haptik === "boolean") Ee.haptik = e.haptik;
   } catch {}
 }
 function Fs(e) {
@@ -7834,6 +7837,8 @@ function muzikNefes(dt) {
   if (alt !== muzikNefesAlt) ((muzikNefesAlt = alt), yt(k, Ee.music * (alt ? 0.4 : 1), 4000));
 }
 function We(e = "light") {
+  // B13.1: Ayarlar > Titreşim kapalıysa hiçbir dokunuş titreşmez (cihaz ayarı hk-ses, kayıt dosyasından ayrı)
+  if (Ee.haptik === !1) return;
   let s = window.Capacitor?.Plugins?.Haptics;
   if (s) {
     s.impact({ style: e.toUpperCase() });
@@ -17835,7 +17840,7 @@ class _s extends Phaser.Scene {
       // geniş ekranda pencere yana büyür (E: her iki yana eklenen pay): metin sütunu ve komutan adları sıkışmaz
       let PW = Math.max(1880, Math.min(2080, O - 140)),
         E = (PW - 1880) / 2,
-        PH = 880,
+        PH = 960,
         t = this.add.container(T / 2, w / 2 + 14),
         pan = pe(this, 0, 0, PW, PH, m(e.nameKey));
       t.add(pan);
@@ -19850,15 +19855,19 @@ class _s extends Phaser.Scene {
     // N171/A3: pencere iki sütun; ekrana sığar (ölçek 1), yazı küçülmez
     ((this._ambTur = "mum"), (this._pen = "deri"), this.openModal(() => {
       let PW = 1400,
-        PH = 780,
+        PH = 960,
         e = this.add.container(T / 2, w / 2);
       (e.add(pe(this, 0, 0, PW, PH, m("settings.title"))), e.add(this.add.zone(0, 0, PW, PH).setInteractive()));
       let a = sesAnahtari(this, -250, -215, "music"),
         i = sesAnahtari(this, 250, -215, "sfx");
       (e.add([a, i]),
         e.add(F(this, -350, -40, 480, 100, m("hud.language"), () => (it(Ue() === "tr" ? "en" : "tr"), (P().lang = Ue()), j(), this.scene.restart()), "blue", { size: 32 })));
+      let hk = F(this, 0, 196, 620, 96, m("settings.haptik") + ": " + m(Ee.haptik ? "settings.on" : "settings.off"), () => {
+        ((Ee.haptik = !Ee.haptik), sesKaydet(), hk.setLabel(m("settings.haptik") + ": " + m(Ee.haptik ? "settings.on" : "settings.off")), Ee.haptik && We("medium"));
+      }, "blue", { size: 30 });
+      e.add(hk);
       let t = !1,
-        s = F(this, -350, 226, 480, 100, m("settings.reset"), () => {
+        s = F(this, -350, 286, 480, 100, m("settings.reset"), () => {
           if (!t) {
             ((t = !0), s.setLabel(m("settings.resetConfirm")));
             return;
@@ -19870,7 +19879,7 @@ class _s extends Phaser.Scene {
         e.add(F(this, 270, -40, 540, 100, m("destek.dugme"), () => destekAc(), "blue", { size: 28 })),
         e.add(Kutu(this, 0, 70, DESTEK_EPOSTA, "eposta", { boy: 27, kok: [0.5, 0.5] })),
         e.add(Kutu(this, 0, 116, m("opening.bilgi.3", { v: SURUM }), "soluk", { boy: 28, kok: [0.5, 0.5] })),
-        e.add(F(this, 350, 226, 480, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
+        e.add(F(this, 350, 286, 480, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
         [e]
       );
     }));
@@ -23361,7 +23370,7 @@ class Rs extends Phaser.Scene {
   tabloCanlandir(TB, G, k) {
     let C0 = TB.canli;
     if (!C0) return;
-    let X = (x) => G.x + x * k,
+    let X = (x) => G.x + (x + (TB.ex || 0)) * k,
       Y = (y) => G.y + y * k,
       R = () => Math.random(),
       ADD = Phaser.BlendModes.ADD;
@@ -23503,15 +23512,18 @@ class Rs extends Phaser.Scene {
     let TB = e.tablo && this.textures.exists(e.tablo.img) ? e.tablo : null;
     if (TB) {
       // tek tablo: resmin tamamı dünya; oyun alanı (0..re, 0..ue) resmin y0 bandı
+      // N183: TB.ex (mantıksal piksel) = resmin her yana genişletilmiş payı (Paket 11c, araclar/harita_genislet.py); yuva/yol/kale
+      // koordinatları aynı kalır, resim x=-ex*k'dan başlar. Canlı video ve maske yalnız orta (orijinal) alana oturur.
       let k = re / TB.sw,
-        G = (this.genis = { x: 0, y: -TB.y0 * k, w: re, h: TB.sh * k, n: hN, tablo: !0 });
+        exw = (TB.ex || 0) * k,
+        G = (this.genis = { x: -exw, y: -TB.y0 * k, w: re + 2 * exw, h: TB.sh * k, n: hN, tablo: !0, exw });
       this.add.image(G.x, G.y, TB.img).setOrigin(0).setDisplaySize(G.w, G.h).setDepth(-1020);
       let tv = tabloVideo(TB);
       if (tv && this.textures.exists(tv.key)) {
-        let v = this.add.video(G.x, G.y).setOrigin(0).setDepth(-1019).setVisible(!1),
-          mk = this.make.image({ x: G.x, y: G.y, key: tv.key, add: !1 }).setOrigin(0).setDisplaySize(G.w, G.h);
+        let v = this.add.video(G.x + exw, G.y).setOrigin(0).setDepth(-1019).setVisible(!1),
+          mk = this.make.image({ x: G.x + exw, y: G.y, key: tv.key, add: !1 }).setOrigin(0).setDisplaySize(re, G.h);
         (v.setMask(mk.createBitmapMask()),
-          v.on("created", () => v.setDisplaySize(G.w, G.h).setVisible(!0)),
+          v.on("created", () => v.setDisplaySize(re, G.h).setVisible(!0)),
           v.on("error", () => (v.destroy(), this.tabloCanlandir(TB, G, k))),
           v.on("unsupported", () => (v.destroy(), this.tabloCanlandir(TB, G, k))),
           videoAdres(tv.video, 8000).then((u) => v.scene && (v.loadURL(u, !0), v.play(!0))));
@@ -24122,40 +24134,24 @@ class Rs extends Phaser.Scene {
       for (let q of this.stage.buildSpots) ((y0 = Math.min(y0, q.y - 120)), (y1 = Math.max(y1, q.y + 60)));
       // yerleşim aracının (araclar/tablo_yerlesim.py) yuvaları menülerden kaçırırken varsaydığı alan
       if (this.stage.tablo?.alan) [y0, y1] = this.stage.tablo.alan;
-      let z0 = Math.max(zc * 0.8, Math.min(zc, (H - MENU_UST - MENU_ALT) / Math.max(1, y1 - y0)));
-      // N73: açılış görünümü z0; oyuncu iki parmakla daha da uzaklaşabilir (resmin yüksekliği ekranı doldurduğu sürece)
-      let uzak = z0 * 0.6;
-      ((this.minZoom = uzak), (this.acilisZoom = z0), (this.kaplaZoom = zc), (this.alanY = [y0, y1]));
-      {
-        // haritanın dışı: resmin dört yana aynalanmış devamı, dışa doğru karanlığa gömülür (boş siyah kenar yok)
-        let TB = this.stage.tablo,
-          ex = Math.max(60, (W / uzak - G.w) / 2 + 60),
-          ey = Math.max(0, (H / uzak - G.h) / 2 + 60);
-        for (let sx of [-1, 0, 1])
-          for (let sy of [-1, 0, 1])
-            if (sx || sy)
-              this.add.image(G.x + (sx < 0 ? 0 : sx > 0 ? G.w : 0), G.y + (sy < 0 ? 0 : sy > 0 ? G.h : 0), TB.img)
-                .setOrigin(sx < 0 ? 1 : 0, sy < 0 ? 1 : 0).setDisplaySize(G.w, G.h).setFlip(sx !== 0, sy !== 0).setDepth(-1021);
-        // geçişli dörtgenler: düz tonlu şeritler dikey dikiş çizgileri gibi görünüyordu
-        let k = this.add.graphics().setDepth(-1018),
-          N = 8,
-          koyu = (f) => 0.9 * (1 - Math.pow(1 - f, 2.2)),
-          xs = [],
-          ys = [];
-        for (let i = -N; i <= N + 1; i++) {
-          xs.push(i <= 0 ? [G.x + (i * ex) / N, -i / N] : [G.x + G.w + ((i - 1) * ex) / N, (i - 1) / N]);
-          if (ey > 0 || i === 0 || i === 1) ys.push(i <= 0 ? [G.y + (i * ey) / N, -i / N] : [G.y + G.h + ((i - 1) * ey) / N, (i - 1) / N]);
-        }
-        for (let a = 0; a + 1 < xs.length; a++)
-          for (let b = 0; b + 1 < ys.length; b++) {
-            let [x0, fx0] = xs[a],
-              [x1, fx1] = xs[a + 1],
-              [y0b, fy0] = ys[b],
-              [y1b, fy1] = ys[b + 1],
-              al = [koyu(Math.max(fx0, fy0)), koyu(Math.max(fx1, fy0)), koyu(Math.max(fx0, fy1)), koyu(Math.max(fx1, fy1))];
-            if (x1 <= x0 || y1b <= y0b || !al.some((v) => v > 0)) continue;
-            (k.fillGradientStyle(0, 0, 0, 0, ...al), k.fillRect(x0, y0b, x1 - x0, y1b - y0b));
-          }
+      // N177: EN UZAK = haritanın tamamı ekranı doldurur (zc): harita dışı hiç görünmez. Açılış da zc'dir; yalnız oyun alanı bandı
+      // menülere sığmazsa (zc'de %5'ten fazla kesiliyorsa) açılış, bandı sığdıran z0'da kalır ve yanlarda düz ara zemin görünür.
+      let sigZ = (H - MENU_UST - MENU_ALT) / Math.max(1, y1 - y0),
+        kesik = 1 - sigZ / zc,
+        z0 = kesik <= 0.05 ? zc : Math.max(zc * 0.8, sigZ);
+      // EN YAKIN = doku 1:1 ölçeği: dokunun 1 pikseli = 1 cihaz pikseli (dünya birimi başına doku pikseli / ekran-cihaz piksel oranı)
+      let TB = this.stage.tablo,
+        dk = this.textures.get(TB.img)?.source?.[0],
+        cz = (this.scale.displaySize?.width || W) / W,
+        bire = (dk?.width || TB.sw * 2) / G.w / (cz * Math.max(1, window.devicePixelRatio || 1));
+      ((this.minZoom = Math.min(zc, z0)), (this.acilisZoom = z0), (this.kaplaZoom = zc), (this.birebirZoom = bire), (this.maxZoom = Math.max(z0, bire)), (this.alanY = [y0, y1]));
+      // GEÇİCİ (Paket 11c'de genişletilmiş harita gelene dek): görüş haritadan genişse yanlar haritanın kenar renginin düz zemini;
+      // aynalama, gradyan dörtgen, uzatma yok (dikey çizgi/ızgara/buğu yapıyordu)
+      if (z0 < zc - 0.001) {
+        let ex = (W / z0 - G.w) / 2 + 80,
+          ey = (H / z0 - G.h) / 2 + 80,
+          renk = this.haritaKenarRengi(TB.img);
+        this.add.rectangle(G.x + G.w / 2, G.y + G.h / 2, G.w + 2 * Math.max(ex, 0), G.h + 2 * Math.max(ey, 0), renk).setDepth(-1100);
       }
       // yine sığmazsa üst hizalanır: düşmanın girdiği yer üst çubuğun hemen altında görünür, taşan pay alt menünün boş ortasına düşer
       let cy = (y1 - y0) * z0 > H - MENU_UST - MENU_ALT + 1 ? y0 + (H / 2 - MENU_UST) / z0 : (y0 + y1) / 2 + (MENU_ALT - MENU_UST) / 2 / z0;
@@ -24209,6 +24205,28 @@ class Rs extends Phaser.Scene {
     }
     (e.setZoom(sig), this.sinirKur(), e.centerOn(re / 2, ue / 2), this.fx.setZoom(sig));
   }
+  // sol ve sağ kenar şeridinin (%3) ortalama rengi (düz ara zemin için); doku okunamazsa koyu kahve
+  haritaKenarRengi(key) {
+    try {
+      let src = this.textures.get(key).getSourceImage(),
+        cv = document.createElement("canvas"),
+        n = 32;
+      cv.width = n;
+      cv.height = n;
+      let cx = cv.getContext("2d");
+      cx.drawImage(src, 0, 0, src.width * 0.03, src.height, 0, 0, n / 2, n);
+      cx.drawImage(src, src.width * 0.97, 0, src.width * 0.03, src.height, n / 2, 0, n / 2, n);
+      let d = cx.getImageData(0, 0, n, n).data,
+        r = 0,
+        g = 0,
+        b = 0;
+      for (let i = 0; i < d.length; i += 4) ((r += d[i]), (g += d[i + 1]), (b += d[i + 2]));
+      let k = d.length / 4;
+      return ((Math.round(r / k) << 16) | (Math.round(g / k) << 8) | Math.round(b / k)) >>> 0;
+    } catch (e) {
+      return 0x1a1210;
+    }
+  }
   // kamera sınırı: görüş haritadan genişse harita ortada kalır (Phaser sola yaslardı)
   sinirKur() {
     let c = this.cameras.main,
@@ -24229,9 +24247,12 @@ class Rs extends Phaser.Scene {
     }
     c.setBounds(re / 2 - bw / 2, ue / 2 - bh / 2, bw, bh);
   }
-  setZoom(e, t, s) {
+  // lastik: yakın uçta parmak sınırı aşınca görüntü direnerek en çok %6 fazla yakınlaşır, parmak kalkınca yumuşakça geri oturur
+  // (uzak uçta taşma yok: harita dışı hiçbir zaman görünmez)
+  setZoom(e, t, s, lastik) {
     let a = this.cameras.main,
       i = Phaser.Math.Clamp(e, this.minZoom, this.maxZoom);
+    if (lastik && e > this.maxZoom) i = this.maxZoom * (1 + 0.06 * (1 - Math.exp(-(e / this.maxZoom - 1) * 3)));
     if (t !== void 0 && s !== void 0) {
       let r = a.getWorldPoint(t, s);
       (a.setZoom(i), this.sinirKur(), a.preRender());
@@ -24275,7 +24296,7 @@ class Rs extends Phaser.Scene {
           if (i.length >= 2) {
             let [r, n] = i,
               o = Math.hypot(r.x - n.x, r.y - n.y);
-            this.setZoom((this.pinch.z0 * o) / Math.max(1, this.pinch.d0), (r.x + n.x) / 2, (r.y + n.y) / 2);
+            this.setZoom((this.pinch.z0 * o) / Math.max(1, this.pinch.d0), (r.x + n.x) / 2, (r.y + n.y) / 2, !0);
           }
           return;
         }
@@ -24297,6 +24318,7 @@ class Rs extends Phaser.Scene {
         if (this.pinch.active) {
           if (this.activePointers().length < 2) this.pinch.active = !1;
           this.drag.active = !1;
+          this.lastikOtur();
           this.yakinlikSakla();
           return;
         }
@@ -24315,6 +24337,23 @@ class Rs extends Phaser.Scene {
       this.input.on("wheel", (e, t, s, a) => {
         (this.setZoom(this.cameras.main.zoom * (a > 0 ? 0.9 : 1.1), e.x, e.y), this.yakinlikSakla());
       }));
+  }
+  lastikOtur() {
+    let c = this.cameras.main;
+    if (c.zoom <= this.maxZoom + 0.001) return;
+    let z1 = c.zoom,
+      mx = c.midPoint.x,
+      my = c.midPoint.y;
+    this.tweens.addCounter({
+      from: 0,
+      to: 1,
+      duration: 220,
+      ease: "Sine.Out",
+      onUpdate: (tw) => {
+        let z = z1 + (this.maxZoom - z1) * tw.getValue();
+        (c.setZoom(z), this.sinirKur(), c.centerOn(mx, my), this.fx.setZoom(z), this.menu?.setZoom(z));
+      },
+    });
   }
   yakinlikSakla() {
     if (this.acilisZoom) localStorage.setItem("hanedan-yakinlik", (this.cameras.main.zoom / this.acilisZoom).toFixed(3));

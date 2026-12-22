@@ -320,7 +320,7 @@ def _():
 def _():
     return [] if re.search(r'mailto:|@', oku('gizlilik.html')) else ['gizlilik.html destek e-postası yok']
 
-var('uzaklasma', 'N73-2: savaşta iki parmakla uzaklaşılamıyordu', r'this\.minZoom = uzak')
+var('uzaklasma', 'N73-2: savaşta iki parmakla uzaklaşılamıyordu', r'this\.minZoom = Math\.min\(zc, z0\)')
 var('boru_menu_gizli', 'Dalga borusu açık kule menüsünün düğmelerini örtüyordu', r'Math\.hypot\(gx - mo\.x, gy - mo\.y\) < mr\) s\.c\.setVisible\(!1\)')
 var('fuzyon_kilidi', 'Birleşme sırasında ikinci füzyon/satış oyunu çökertiyordu', r's\.birlesiyor = p\.birlesiyor = !0', r'if \(this\.towers\[e\]\?\.birlesiyor\) return')
 var('brf_zemin_cerceve', 'N93: pencere zemini çerçeveye taşıyordu', r'a\.width \* 0\.112 \* r')
@@ -663,7 +663,10 @@ def statik(sec=None):
 var('brf_tam_boy', 'Brifing 0,92 ölçeğe küçültülüyordu; yazılar okuma boyunun altında', r'\(t\.ustPay = 18\), \(t\.ustGizle = !0\)', r'SG = TR - TL - 50')
 var('brf_komutan_ad_arasi', 'Yan yana komutan adları bitişiyordu', r'AG = ADIM - 24')
 var('halka_menu_hud', 'Kule menüsü HUD düğmelerinin altında kalıyordu; bağlantı düz çizgiydi', r'for \(let \[c0, d0, c1, d1\] of yasak\)', r'"nokta_dolu"\)\.setDisplaySize', yer=r'class Zt \{')
-var('harita_disi_dikissiz', 'Harita dışı karartması dikey şeritler bırakıyordu', r'k\.fillGradientStyle\(0, 0, 0, 0, \.\.\.al\)')
+yok('harita_disi_dikissiz', 'Harita dışı karartması/aynası dikey şeritler bırakıyordu (N177: tablo kamerasında gradyan dörtgen ve aynalı dolgu kaldırıldı)', r'k\.fillGradientStyle\(0, 0, 0, 0, \.\.\.al\)', r'ex = Math\.max\(60, \(W / uzak')
+var('titresim_anahtari_kodda', 'N177/B13.1: titreşim anahtarı: We() kapalıyken çıkmalı, ayar düğmesi hk-ses içine kaydetmeli', r'if \(Ee\.haptik === !1\) return;', r'Ee\.haptik = !Ee\.haptik\), sesKaydet\(\)', r'typeof e\.haptik === "boolean"')
+var('tarayici_hissi_css', 'N177: sablon.html tarayıcı hissi CSS/meta/jest engelleri eksik', r'overscroll-behavior: none', r'-webkit-touch-callout: none', r'-webkit-user-drag: none', r'-webkit-tap-highlight-color: transparent', r'user-select: none', r'touch-action: none', r'user-scalable=no', r'gesturestart', r'contextmenu', dosya='kaynak/sablon.html')
+var('zoom_uclari_kod', 'N177: en uzak = harita ekranı doldurur (kaplaZoom), en yakın = doku 1:1; sınırda lastik; ara zemin düz renk', r'this\.minZoom = Math\.min\(zc, z0\)', r'this\.maxZoom = Math\.max\(z0, bire\)', r'haritaKenarRengi\(key\)', r'lastikOtur\(\) \{', r'e > this\.maxZoom\) i = ')
 var('bilgi_karti_kapat', 'Kule bilgi kartında kapatma düğmesi yoktu', r'ds\(this, CW / 2 - 44', yer=r'towerInfo\(e\) \{')
 
 # ---------------------------------------------------------------- tarayıcı (tek headless oturum)
@@ -913,6 +916,43 @@ def b_g1_ilk_savas_oncesi(pg, o):
         ctx.close()
     return out
 
+def b_tarayici_hissi(pg, o):
+    r = pg.evaluate("""()=>{const b=getComputedStyle(document.body), h=getComputedStyle(document.documentElement), c=getComputedStyle(document.querySelector('canvas')); const v=document.querySelector('meta[name=viewport]').content;
+      return {ta:b.touchAction, us:b.userSelect, tc:b.webkitTouchCallout, th:b.webkitTapHighlightColor, ob:h.overscrollBehaviorY, ud:c.webkitUserDrag, v, ctx:(()=>{const e=new MouseEvent('contextmenu',{cancelable:true,bubbles:true}); document.querySelector('canvas').dispatchEvent(e); return e.defaultPrevented})()}}""")
+    out = []
+    if r['ta'] != 'none': out.append(f'touch-action {r["ta"]}')
+    if r['us'] != 'none': out.append(f'user-select {r["us"]}')
+    if r['ob'] != 'none': out.append(f'overscroll-behavior {r["ob"]}')
+    if 'rgba(0, 0, 0, 0)' not in r['th'] and 'transparent' not in r['th']: out.append(f'tap-highlight {r["th"]}')
+    if 'user-scalable=no' not in r['v'] or 'maximum-scale=1' not in r['v']: out.append('viewport yakınlaşmayı kapatmıyor')
+    if not r['ctx']: out.append('contextmenu engellenmiyor')
+    return out
+
+def _zoom_bulgu(r, ad):
+    out = []
+    sid = f'{ad} b{r["sid"]}'
+    if not r['tablo']: return [f'{sid}: tablo yok']
+    if r['uzak']['disYanPx'] > 0.5 and not r['araZemin']: out.append(f'{sid}: en uzakta harita dışı {r["uzak"]["disYanPx"]} px/yan, ara zemin yok')
+    if r['uzak']['disYanPx'] > 0.5 and r['minZoom'] >= r['kapla'] - 0.001: out.append(f'{sid}: kapla sınırında dış şerit var')
+    if r['maxZoom'] > max(r['birebirOlcek'], r['acilis']) + 0.002: out.append(f'{sid}: en yakın {r["maxZoom"]:.3f} > doku 1:1 {r["birebirOlcek"]:.3f}')
+    if r['uzak']['disUstAltPx'] > 0.5 and not r['araZemin']: out.append(f'{sid}: üst/alt dış şerit, ara zemin yok')
+    return out
+
+def b_zoom_uclari(pg, o):
+    # 932x430 (bu sayfa, bölüm 1/14/28) + 844x390 ve 4:3 1024x768 (yeni bağlam, bölüm 1/14)
+    import zoom_olcum as Z
+    out = []
+    for sid in (1, 14, 28):
+        pg.evaluate(Z.BASLAT, sid)
+        pg.wait_for_function(Z.BEKLE, timeout=90000); pg.wait_for_timeout(2500)
+        out += _zoom_bulgu(pg.evaluate(Z.OLC, sid), '932x430')
+    adres = pg.url.split('#')[0].split('?')[0]
+    kayit = json.load(open(yol('araclar', 'kalite_kayit.json'), encoding='utf-8'))
+    for ad in ('844x390', '4x3_1024x768'):
+        for r in Z.sinif_olc(pg.context.browser, adres, kayit, ad, (1, 14)):
+            out += _zoom_bulgu(r, ad)
+    return out
+
 TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_acilis', 'Açılışta hata paneli / eksik doku', b_acilis),
     ('t_yazi_boyu', 'N105: pencerelerde 39 punto altı yazı', b_yazi_boyu),
@@ -929,6 +969,8 @@ TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_ogretici_kart', 'N99: öğretici kartında siyah kare', b_ogretici_kart),
     ('t_anlasilirlik_harita', 'N153-e/g: haritada kesik düğme, sıradaki bölüm nabzı (ilk kez oynayan)', lambda pg, o: __import__('ilk_kez_oynayan').harita(pg)),
     ('t_g1_ilk_savas_oncesi', 'G1: ilk savaştan önce <=1 ekran, ilk açılışta BAŞLA <=8 sn, ikinci açılışta video yok', b_g1_ilk_savas_oncesi),
+    ('t_tarayici_hissi', 'N177: tarayıcı hissi (lastik kayma, uzun basış menüsü, mavi vurgu, çift dokunuş yakınlaşması, sağ tık) computed style', b_tarayici_hissi),
+    ('t_zoom_uclari', 'N177: en uzakta harita dışı piksel 0 (ara zemin yoksa), en yakında ölçek <= doku 1:1', b_zoom_uclari),
     ('t_anlasilirlik_savas', 'N153-a/c: yuva belirginliği, dalga düğmesi/sayaç durumu (ilk kez oynayan)', lambda pg, o: __import__('ilk_kez_oynayan').savas(pg)),
 ]
 
@@ -1044,7 +1086,7 @@ yok('t3_pencere_golgesi', 'Pencere altında/sağında düz karartma dikdörtgeni
 var('t3_magaza_sekme', 'Mağazada seçili sekme ayırt edilmiyordu', r'b\.setAlpha\(k === sekme \? 1 : 0\.62\)')
 var('t3_konusma_ok', 'Konuşma devam oku metnin son harflerine biniyordu', r'ortaW = Math\.max\(240 \* S, gercekW \+ 140 - 30 \* S\)')
 var('t3_takvim_al', 'Giriş ödülünde "Al" pasif gri düğmeydi', r'm\("takvim\.al"\), \(\) => al\(!1\), "gold"\)')
-var('t3_ayarlar_duzen', 'Ayarlar düğme süsleri birbirine ve pencereye biniyordu', r'PW = 1400,\n        PH = 780')
+var('t3_ayarlar_duzen', 'Ayarlar düğme süsleri birbirine ve pencereye biniyordu', r'PW = 1400,\n        PH = 960')
 var('t3_etkinlik_dugme', '"Başla/Oyna" düğmeleri kart çerçevesine biniyordu', r'KH / 2 - 124, 320, 84, o\.dugme')
 var('t3_canta_muhur', 'Çantada "yeni" mührü boş kırmızı daireydi', r'bildirimMuhru\(this, S / 2 - 16, -S / 2 \+ 16, 17, "!"\)')
 var('t3_guc_ayrac', 'Seçili unvan plakası üstündeki ayıracı kesiyordu', r'else if \(k !== ui - 1\) e\.add')
@@ -1086,18 +1128,41 @@ BEKLEYEN = {
     'a4_yeni_baslayan_bot': 'A4',
     'a5_kullanim_kosullari': 'A5',
     'a5_hesap_silme_istemci': 'A5', 'a5_sohbet_istemci': 'A5', 'a5_uzaktan_kapatma_istemci': 'A5', 'a5_surum_tutarli': 'A5',
-    'g7_yerel_kayit_imzasi': 'A5', 'b13_titresim_ayari': 'A3',
+    'g7_yerel_kayit_imzasi': 'A5', 'duz_ara_zemin': 'B bekleniyor (Paket 11c)',
 }
-BEKLEYEN_TAVAN = 9  # N173 Kol F: s4_ses_en_cok_3 karşılandı (V() varsayılanı 3)
+BEKLEYEN_TAVAN = 9  # N183: duz_ara_zemin eklendi (inceleyen kararı, B görselleri gelince silinir, tavan 8'e iner); N177: b13_titresim_ayari karşılandı (Ayarlar > Titreşim, We() kapalıyken çıkar); N173 Kol F: s4_ses_en_cok_3 karşılandı (V() varsayılanı 3)
+
+DAGITIM_KAPILI = {'duz_ara_zemin'}   # N183: mağaza/TestFlight modunda bekleyen sayılmaz, KIRMIZI
+DAGITIM = '--dagitim' in sys.argv or os.environ.get('HK_DAGITIM') == '1'
 
 def ana(ad, kusur, fn):
     """fn() -> sorun listesi. ad BEKLEYEN'deyse sorun olması beklenir; sorun kalmadıysa kayıt silinmeli (kırmızı)."""
     def sar():
         sorun = fn()
-        if ad in BEKLEYEN:
+        if ad in BEKLEYEN and not (DAGITIM and ad in DAGITIM_KAPILI):
             return [] if sorun else [f'artık karşılanıyor: gerileme.py BEKLEYEN listesinden {ad} satırını sil (tavan düşer)']
         return sorun
     STATIK.append((ad, kusur, sar))
+
+def _ara_zemin():
+    import harita_genislet as HG
+    rows, ara = HG.durum()
+    return [f'ara zemin kullanan: {x}' for x in ara]
+ana('duz_ara_zemin', 'N183: savaş haritasında kenar-renk düz ara zemin (geçici) görünüyor: B (genişletilmiş harita) gelmeden mağaza derlemesine girmemeli; `python araclar/gerileme.py --dagitim` KIRMIZI', _ara_zemin)
+
+@kontrol('ara_zemin_durumu_guncel', 'N183: araclar/ara_zemin_durumu.json (www_hazirla.js kapısı) tablo/alan verisinden eski kalmış')
+def _():
+    import harita_genislet as HG
+    rows, ara = HG.durum()
+    try: d = json.load(open(HG.OZEL_DOSYA, encoding='utf-8'))
+    except Exception: return ['ara_zemin_durumu.json yok: python araclar/harita_genislet.py --durum --yaz']
+    return [] if d.get('ara_zemin_kullanan') == ara else ['ara_zemin_durumu.json eski: python araclar/harita_genislet.py --durum --yaz']
+
+@kontrol('harita_genislet_sentetik', 'N183: genişletme birleştirme betiği (orta alan piksel piksel aynı, dikiş yok) sentetik testi')
+def _():
+    import harita_genislet as HG
+    return [] if HG.sentetik(True) == 0 else ['sentetik birleştirme testi başarısız']
+
 
 def _var(*d): return [f'yok: {x}' for x in d if not os.path.exists(yol(x))]
 

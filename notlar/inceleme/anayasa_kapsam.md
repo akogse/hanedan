@@ -133,3 +133,14 @@ Okunurluk eşiği ekrana göre ölçülür: `kucuk` ve `kural dışı satır` e�
 
 Geçide yazıldı: yuva kapsamı (yuvasız yazı taşıyıcı = kırmızı, `yuvasi_yok`), kesik '…' metin (`kesik`, zaten vardı; giriş ekranları geçit listesinde yok), düğme çerçeve içi (`dugme_cerceve`), rol boyutu (`gecit_sinifi` tablosu), okunurluk ölçekli eşik.
 Göz/cihaz (otomatik YAZILMADI): düz/pasif düğme algısı (S5 gri=pasif renk anlamı), 'odak/ana eylem hangisi' (F10, F12), simge dili tutarlılığı (F35), kompozisyon dengesi/boş yarım ekran (F32, F37, F39), animasyon ortası kare (F55), dokunma hedefi: görsel düğme yüksekliği 97-109 görünür ama `Dugme` etkileşim alanı en az 120 birimdir (Math.max(i+14,120)); gerçek parmakla ölçüm cihazda doğrulanır. Giriş ekranlarını (kimlik/kahraman/isim) geçit listesine eklemek için Intro sahnesi sürücüsü gerekir (bekliyor).
+## Tarayıcı hissi (N177; ANAYASA T4/T9'a ek) — durum
+| madde | durum | kontrol |
+|---|---|---|
+| dokunuşta hafif titreşim | VAR: `We()` Capacitor Haptics, yoksa `navigator.vibrate`; ayarlardan KAPATMA ANAHTARI YOK (B13.1 açık; ölçülmeden bekleyen) | statik `b13_titresim_ayari` (BEKLEYEN); cihaz: iOS Haptics doğrulaması. ÖNERİ: ayarlara 'Titreşim' anahtarı, `We()` başında kapalıysa çık |
+| lastik gibi kayma (overscroll/rubber band) | DÜZELTİLDİ: `html, body { overscroll-behavior: none }` | statik `tarayici_hissi_css`; davranış `t_tarayici_hissi`; iOS WebView gerçek jest: göz/cihaz |
+| çift dokunuşla yakınlaşma | VAR: `touch-action: none` + viewport `user-scalable=no, maximum-scale=1`; iOS 10+ viewport'u yok sayar: `gesturestart/change/end` preventDefault EKLENDİ | `tarayici_hissi_css`, `t_tarayici_hissi`; iOS Safari gerçek çift dokunuş: göz/cihaz |
+| uzun basışta yazı seçme | VAR: `user-select: none` | statik + computed style |
+| görsel sürükleme | EKLENDİ: `img, canvas, video { -webkit-user-drag: none }` | statik; Chrome computed `-webkit-user-drag` |
+| kopyala/yapıştır menüsü | EKLENDİ: `-webkit-touch-callout: none` (body ve medya) + `contextmenu` preventDefault | statik; contextmenu olayı headless; touch-callout yalnız WebKit (Chrome ölçmez): iOS göz/cihaz |
+| mavi dokunma vurgusu | VAR: `-webkit-tap-highlight-color: transparent` | statik + computed style |
+| kaydırma/geçişler 60 fps | ölçülmedi (headless GPU yok); `fps_olc.py` yerel | cihaz (göz/cihaz işareti) |

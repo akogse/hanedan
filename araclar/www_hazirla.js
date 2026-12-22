@@ -3,6 +3,16 @@ const fs = require("fs"), path = require("path");
 const kok = path.join(__dirname, ".."), hedef = path.join(kok, "www");
 fs.rmSync(hedef, { recursive: true, force: true });
 fs.mkdirSync(hedef);
+// N183 kapısı: savaş haritasında geçici düz ara zemin (kenar rengi) gösteren tablo varsa mağaza/TestFlight paketi HAZIRLANMAZ (P1/P8: yedek görüntü yok).
+// Liste `python araclar/harita_genislet.py --durum --yaz` ile üretilir (gerileme `ara_zemin_durumu_guncel` eskimesini yakalar). Paket 11c (genişletilmiş harita) gelince liste boşalır.
+{
+  const f = path.join(kok, "araclar", "ara_zemin_durumu.json");
+  const d = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : { ara_zemin_kullanan: ["durum dosyası yok"] };
+  if (d.ara_zemin_kullanan.length && process.env.HK_ARA_ZEMIN_IZIN !== "1") {
+    console.error("DURDU: " + d.ara_zemin_kullanan.length + " tablo/ekran sınıfı düz ara zemin kullanıyor (Paket 11c B bekleniyor): " + d.ara_zemin_kullanan.slice(0, 6).join(", ") + " ...");
+    process.exit(1);
+  }
+}
 const al = ["index.html", "sw.js", "manifest.webmanifest", "assets", "ses", "canli", "acilis", "simge_192.png", "simge_512.png", "simge_1024.png", "simge_180.png", "simge_48.png", "simge_maskable_512.png"];
 for (const a of al) {
   const k = path.join(kok, a);
