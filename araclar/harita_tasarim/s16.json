@@ -12,7 +12,7 @@
  "kale_g": 440,
  "yuva_n": 12,
  "yuva_min": 9,
- "yuva_deneme": 600,
+ "yuva_deneme": 800,
  "kollar": {
   "ana": [
    [
@@ -527,69 +527,13 @@
    "engel": "plaka"
   },
   {
-   "ad": "sag_kaburga_kemeri",
-   "tip": "poly",
-   "nokta": [
-    [
-     1440,
-     -135
-    ],
-    [
-     2040,
-     -135
-    ],
-    [
-     2040,
-     330
-    ],
-    [
-     1440,
-     330
-    ]
-   ],
-   "renk": [
-    140,
-    130,
-    115
-   ],
-   "engel": "plaka"
-  },
-  {
-   "ad": "sol_kaburga_kemeri",
-   "tip": "poly",
-   "nokta": [
-    [
-     390,
-     -150
-    ],
-    [
-     780,
-     -150
-    ],
-    [
-     780,
-     60
-    ],
-    [
-     390,
-     60
-    ]
-   ],
-   "renk": [
-    140,
-    130,
-    115
-   ],
-   "engel": "plaka"
-  },
-  {
    "ad": "kemik_taht_platformu",
    "tip": "elips",
    "nokta": [
-    938,
-    540,
-    300,
-    165
+    937,
+    500,
+    230,
+    110
    ],
    "renk": [
     90,
@@ -599,25 +543,13 @@
    "engel": "plaka"
   },
   {
-   "ad": "taht_govdesi",
-   "tip": "poly",
+   "ad": "kemer_sutun_sol",
+   "tip": "rect",
    "nokta": [
-    [
-     750,
-     142
-    ],
-    [
-     1140,
-     142
-    ],
-    [
-     1140,
-     480
-    ],
-    [
-     750,
-     480
-    ]
+    1425,
+    -45,
+    1530,
+    330
    ],
    "renk": [
     140,
@@ -627,53 +559,13 @@
    "engel": "plaka"
   },
   {
-   "ad": "alt_kaburgalar",
-   "tip": "poly",
+   "ad": "kemer_sutun_sag",
+   "tip": "rect",
    "nokta": [
-    [
-     810,
-     795
-    ],
-    [
-     1170,
-     795
-    ],
-    [
-     1170,
-     945
-    ],
-    [
-     810,
-     945
-    ]
-   ],
-   "renk": [
-    140,
-    130,
-    115
-   ],
-   "engel": "plaka"
-  },
-  {
-   "ad": "sag_ejder_kafatasi",
-   "tip": "poly",
-   "nokta": [
-    [
-     1950,
-     720
-    ],
-    [
-     2304,
-     720
-    ],
-    [
-     2304,
-     1110
-    ],
-    [
-     1950,
-     1110
-    ]
+    1980,
+    -45,
+    2070,
+    330
    ],
    "renk": [
     140,
@@ -687,10 +579,10 @@
  "yol_en": "ONE road arm enters from outside the picture at the BOTTOM edge near the lower left, climbs the left slope, circles the throne in a big open ring (west, north, east), leaves the ring on the east side, curves down in a wide bend and runs east and slightly up to the courtyard of the castle at the right-centre; no junctions, no forks, no crossings",
  "tam": {
   "odak": [
-   800,
-   330,
-   1100,
-   600
+   870,
+   390,
+   1010,
+   570
   ],
   "odak_renk": [
    60,
@@ -771,10 +663,10 @@
  },
  "donus": {
   "odak": [
-   800,
-   330,
-   1100,
-   600
+   870,
+   390,
+   1010,
+   570
   ],
   "odak_renk": [
    60,
@@ -786,18 +678,18 @@
   "an_en": "violent storm, purple lightning, the final battle",
   "an_en_kisa": "a violent purple storm over the Bone Forest, the Bone King seated on his throne, final and grim",
   "yer_en": "Bone Forest",
-  "hikaye_en": "The same plateau in the final battle, the Bone Forest under a violent purple storm: the empty Bone Throne in the middle of the ring is struck by lightning, braziers roar, bone columns are shattered. A second muddy trail with scorched stakes and dropped torches comes down from the top edge of the picture through the bone arch gate at the upper right and merges into the road on its last stretch before the castle. No figures anywhere.",
+  "hikaye_en": "The same plateau in the final battle, the Bone Forest under a violent purple storm: the empty Bone Throne in the middle of the ring is struck by lightning, braziers roar, bone columns are shattered. A second muddy trail with scorched stakes and dropped torches comes up from the bottom edge of the picture between the giant rib arches and merges into the road on its last stretch before the castle. No figures anywhere.",
   "odak_en": "the BONE THRONE in the centre of the plateau inside the open ring of the road, still EMPTY but now blazing: violet lightning striking its crown of ribs, braziers roaring with violet fire, shattered bone columns and a cracked bone staircase, a dark storm over it; NO figure of any kind is shown. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Fırtınada Kemik Taht (ortada, yolun halkasının içinde): kaburga tacına düşen mor yıldırım, gürleyen mor mangallar, kırık kemik sütunlar ve çatlak merdiven; üstünde hiçbir figür yok.",
   "ikincil_en": [
    "SHATTERED BONE COLUMNS AND COLLAPSED RIBCAGE ARCHES between the legs of the road, bone dust and sparks in the wind (architecture only, no figures).",
-   "A SECOND TRAIL: a muddy new trail of torn ash-soil, scorched stakes and dropped torches coming down from the TOP edge of the picture beside the giant bone arch gate at the upper right and merging into the road on its last stretch before the castle; the trodden track is clearly visible (the new road arm), no creatures or people."
+   "A SECOND TRAIL: a muddy new trail of torn ash-soil, scorched stakes and dropped torches coming up from the BOTTOM edge of the picture between the giant rib arches and merging into the road on its last stretch before the castle; the trodden track is clearly visible (the new road arm), no creatures or people."
   ],
   "ikincil_tr": [
    "yolun kolları arasında parçalanmış kemik sütunlar ve çökmüş kaburga kemerleri, rüzgârda kemik tozu ve kıvılcım (yalnız mimari)",
-   "üst kenardan, sağ üstteki dev kemik kemer kapısının yanından inen çamurlu yeni patika: yanık kazıklar, düşmüş meşaleler; kaleden önceki son yürüyüşte ana yola katılır (yeni yol kolu)"
+   "alt kenardan, dev kaburga kemerlerinin arasından yükselen çamurlu yeni patika: yanık kazıklar, düşmüş meşaleler; kaleden önceki son yürüyüşte ana yola katılır (yeni yol kolu)"
   ],
-  "ozet_tr": "Kemik Ormanı: aynı plato, son savaş, fırtına. Odak: yıldırım yiyen boş Kemik Taht (ortada). İkincil: parçalanmış kemik sütunlar, yeni patika. Yol alt kenardan girer ve tahtı geniş açık bir daire yayıyla dolanıp doğudan kaleye gider. YENİ KOL (G8e): ikinci kol ÜST kenardan, sağ üstteki kemik kemer kapısının yanından girip son yürüyüşte ana yola katılır. Arazi ilk ziyaretle AYNI. Kale = fırtına sprite'ı.",
+  "ozet_tr": "Kemik Ormanı: aynı plato, son savaş, fırtına. Odak: yıldırım yiyen boş Kemik Taht (ortada). İkincil: parçalanmış kemik sütunlar, yeni patika. Yol alt kenardan girer ve tahtı geniş açık bir daire yayıyla dolanıp doğudan kaleye gider. YENİ KOL (G8e): ikinci kol ALT kenardan, kaburga kemerlerinin arasından girip son yürüyüşte ana yola katılır. Arazi ilk ziyaretle AYNI. Kale = fırtına sprite'ı.",
   "tek_cumle_tr": "Son savaş: yıldırım boş tahtı vuruyor, ölüler bu kez kemik ormanından iki yönden geliyor.",
   "isik_en": "One violent cold purple light from the UPPER LEFT with lightning flashes, short hard shadows falling to the lower right (the same as the castle sprite).",
   "video_en": [
@@ -805,52 +697,52 @@
    "violet flames roar in the braziers",
    "ash and ghost wisps whip across the plateau",
    "the torn banners whip in the wind",
-   "the second column's torches flicker along the bone arch at the upper right"
+   "the second column's torches flicker between the rib arches at the bottom"
   ],
   "video_tr": [
    "tahtın ve kaburgaların üstünde mor yıldırım",
    "mangallarda mor alev gürler",
    "platoda savrulan kül ve hayalet ışıkları",
    "yırtık sancaklar rüzgârda",
-   "sağ üstteki kemik kemerin yanında ikinci hattın meşaleleri titrer"
+   "alttaki kaburga kemerlerinin arasında ikinci hattın meşaleleri titrer"
   ],
   "kollar_ek": {
-   "ust": {
+   "alt": {
     "bas": [
      [
-      1628,
-      -285
+      1335,
+      1320
      ],
      [
-      1632,
-      -105
+      1340,
+      1170
      ],
      [
-      1640,
-      105
+      1350,
+      1035
      ],
      [
-      1647,
-      300
+      1383,
+      900
      ],
      [
-      1641,
-      435
+      1432,
+      795
      ],
      [
-      1628,
-      518
+      1492,
+      720
      ],
      [
-      1650,
-      592
+      1552,
+      678
      ],
      [
-      1688,
-      645
+      1605,
+      664
      ]
     ],
-    "katil": 102
+    "katil": 99
    }
   },
   "hikaye_nesne": [
@@ -891,7 +783,8 @@
     950
    ]
   ],
-  "yol_en": "TWO road arms: the MAIN arm enters at the BOTTOM edge near the lower left, climbs the left slope, circles the throne in a big open ring (west, north, east), leaves the ring on the east side and runs east to the castle's courtyard at the right-centre; the SECOND arm (a new muddy trail) enters at the TOP edge at the upper right beside the bone arch gate, runs south down the east side of the plateau and merges softly into the main road on its last stretch before the castle; no other junctions, no crossings"
+  "yol_en": "TWO road arms: the MAIN arm enters at the BOTTOM edge near the lower left, climbs the left slope, circles the throne in a big open ring (west, north, east), leaves the ring on the east side and runs east to the castle's courtyard at the right-centre; the SECOND arm (a new muddy trail) enters at the BOTTOM edge in the lower middle between the rib arches, runs north-east up the plateau and merges softly into the main road on its last stretch before the castle; no other junctions, no crossings",
+  "yol_tr": "İki yol kolu vardır: ana kol alt kenardan (sol altta) girer, sol yamaçtan çıkıp tahtı batı-kuzey-doğu yönünde geniş açık bir daire yayıyla dolanır ve doğuya, kaleye varır; ikinci kol alt kenardan (ortaya yakın) girer, kaburga kemerlerinin arasından kuzeydoğuya yükselip son yürüyüşte ana yola katılır."
  },
  "sablon": "G",
  "kale_konum": "merkez-sag",
@@ -901,7 +794,9 @@
  "bant_zorunlu": false,
  "detay_kontrol": true,
  "alan_kale_say": true,
- "yuva_cv_min": 0.085,
- "yuva_tohum_say": 16,
- "giris_ust_alt_kabul": true
+ "yuva_cv_min": 0.078,
+ "yuva_tohum_say": 12,
+ "giris_ust_alt_kabul": true,
+ "kavis_esik": 100,
+ "g8b_esik_gerekce": "N245: onayli resim (harita16_tam.png) halka yolu yeniden cizilemez: kavis esigi 100 (resim yolu ~110-124)"
 }
