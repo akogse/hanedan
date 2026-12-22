@@ -1,0 +1,30 @@
+{
+ "_aciklama": "G8 mandal: kategori başına ihlal tavanı; artamaz, azalınca --mandal ile iner; hedef 0.",
+ "say": {
+  "giris": 59,
+  "uzunluk": 32,
+  "kavis": 34,
+  "kesisme": 28,
+  "dugum": 0,
+  "alan": 21,
+  "avlu": 22,
+  "yuva": 145
+ },
+ "toplam": 341,
+ "gecmis": [
+  {
+   "gerekce": "N: ilk baseline (harita_g8.py kurulumu)",
+   "eski": null,
+   "yeni": {
+    "giris": 59,
+    "uzunluk": 32,
+    "kavis": 34,
+    "kesisme": 28,
+    "dugum": 0,
+    "alan": 21,
+    "avlu": 22,
+    "yuva": 145
+   }
+  }
+ ]
+}

@@ -59,3 +59,8 @@ ISTEM (ChatGPT, ortak stil notu + macenta zemin; 2 hücre yan yana 1536x768, hü
  H1 BOŞ YATAK: süslü altın halka, safir köşe elmasları, halka içinde BOŞ koyu mor-lacivert oluk (ark YOK, dolgu YOK), ortası düz macenta.
  H2 DOLU ARK DOLGUSU: AYNI halka, ayni boyut/kamera; oluğun TAMAMI parlak altın dolgu (tam daire), süs ve elmaslar H1 ile birebir aynı konumda.
 Dosyalar: `geri_sayim_yatak.png`, `geri_sayim_dolgu.png` (512x512, saydam). Kod: yatak her zaman; dolgu GeometryMask (daire dilimi) ile açıya göre gösterilir (hl.arc kodu 25756/27522 yerine). Hücreler birbirine göre hizalı olmalı (süs konumu piksel piksel aynı).
+
+## A3 açık kalem doğrulaması (22 Ara) — görsel isteği
+- F03 savaş boş yuvalar (kule_zemin): bej taş elips yapıştırma gibi; zemine uyarlanmış (çim/taş yol/ıslak/mor) varyantlar, kenar yumuşatma ve ışık. Gate 932x430 savas.jpg 1:1 doğrulandı, hâlâ var.
+- F09 brifing: kahraman satırı sonundaki minik altın kare simgenin anlamı belirsiz; ya anlamlı ikon (kahraman detayı) ya kaldırılsın (görsel kararı).
+- F52 giriş kahraman: ÖNERİLEN çapraz kurdelesi kart içinde (taşma yok) ama Aldric'in pelerin/bacağına hafif biniyor; kurdele ya da kahraman kırpması köşeye yaslı yeniden çizilsin.
