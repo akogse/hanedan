@@ -1,0 +1,283 @@
+{
+ "g8": {
+  "tur": "donus",
+  "kol": 2,
+  "uzun_w": 1.41,
+  "kavis": 128,
+  "giris": [
+   [
+    10.2,
+    4.8
+   ],
+   [
+    8.8,
+    4.6
+   ]
+  ],
+  "kesisme": 0,
+  "dugum": 0,
+  "alan": 86,
+  "avlu": 4.4,
+  "yuva": 0,
+  "yuva_sayi": 12,
+  "ihlal": {
+   "giris": 0,
+   "uzunluk": 0,
+   "kavis": 0,
+   "kesisme": 0,
+   "dugum": 0,
+   "alan": 0,
+   "avlu": 0,
+   "yuva": 0
+  },
+  "toplam": 0
+ },
+ "yuva_sayisi": 12,
+ "yuva_gereksiz": 0,
+ "yuva_cakisan": 0,
+ "okcu_pay_min": 12.0,
+ "okcu_pay_ort": 17.9,
+ "kollar": [
+  {
+   "kol": "ana",
+   "uzunluk": 2902,
+   "uzun_W": 1.51,
+   "ilk_menzile_birim": 917,
+   "sn_hizli135": 6.8,
+   "sn_yavas58": 15.8
+  },
+  {
+   "kol": "yan",
+   "uzunluk": 2762,
+   "uzun_W": 1.44,
+   "ilk_menzile_birim": 788,
+   "sn_hizli135": 5.8,
+   "sn_yavas58": 13.6
+  }
+ ],
+ "yaklasma": {
+  "ana": {
+   "uc_ankraj_mesafe": 3.8,
+   "aci": 42.6,
+   "hedef": 23.3,
+   "sapma": 19.3
+  },
+  "yan": {
+   "uc_ankraj_mesafe": 4.5,
+   "aci": 42.5,
+   "hedef": 23.3,
+   "sapma": 19.2
+  }
+ },
+ "yapilabilirlik": {
+  "1_yol_bosluk (engel kenarina; >=70)": {
+   "ana": {
+    "dev_kalintisi_basi": 160,
+    "dev_ayak_cukuru": 179
+   },
+   "yan": {
+    "dev_kalintisi_basi": 160,
+    "dev_ayak_cukuru": 272
+   }
+  },
+  "1_ihlal": [],
+  "2_plaka_engel_cakisma": [],
+  "3_guvenli_alan": {
+   "4:3": {
+    "ihlal": [],
+    "giris": {
+     "ana": {
+      "ilk_gorunen": [
+       288,
+       730
+      ],
+      "gorunen_yol": 2190
+     },
+     "yan": {
+      "ilk_gorunen": [
+       293,
+       470
+      ],
+      "gorunen_yol": 1950
+     }
+    },
+    "gor_x": [
+     288,
+     2016
+    ]
+   },
+   "16:9": {
+    "ihlal": [],
+    "giris": {
+     "ana": {
+      "ilk_gorunen": [
+       2,
+       433
+      ],
+      "gorunen_yol": 2604
+     },
+     "yan": {
+      "ilk_gorunen": [
+       2,
+       110
+      ],
+      "gorunen_yol": 2472
+     }
+    },
+    "gor_x": [
+     0,
+     2304
+    ]
+   },
+   "19.5:9": {
+    "ihlal": [],
+    "giris": {
+     "ana": {
+      "ilk_gorunen": [
+       -241,
+       377
+      ],
+      "gorunen_yol": 2855
+     },
+     "yan": {
+      "ilk_gorunen": [
+       -241,
+       111
+      ],
+      "gorunen_yol": 2715
+     }
+    },
+    "gor_x": [
+     -246,
+     2550
+    ]
+   },
+   "21:9": {
+    "ihlal": [],
+    "giris": {
+     "ana": {
+      "ilk_gorunen": [
+       -288,
+       369
+      ],
+      "gorunen_yol": 2902
+     },
+     "yan": {
+      "ilk_gorunen": [
+       -288,
+       112
+      ],
+      "gorunen_yol": 2762
+     }
+    },
+    "gor_x": [
+     -288,
+     2592
+    ]
+   }
+  },
+  "4_isik": "metin: ust-sol yumusak isik (istemde, kale/kule sprite ile ayni)",
+  "5_olcek": "metin: istemde olcek cumlesi (goblin<insan<araba, kopru ~2 yol genisligi)",
+  "6_okunurluk": "metin: istemde >=3:1 sarti; resim gelince olculur (harita_denetim)",
+  "7_tint": "kale sprite: kale_buyuk_kis; harita tint yok (resim kendi mevsimini tasir)",
+  "8_ucan_odak_yol_mesafe": 212,
+  "8_ihlal": false
+ },
+ "g8e": {
+  "yeni_kol": [
+   "yan"
+  ],
+  "tam_disi_oran": {
+   "ana": 0.0,
+   "yan": 0.54
+  },
+  "uygun": true
+ },
+ "merkez_bant": {
+  "bant_x": [
+   0.0,
+   2304.0
+  ],
+  "tasma": [],
+  "giris": "yol x=0 bant kenarindan girer (kuyruk x<0 seritte cizilmez)"
+ },
+ "on_olum": {
+  "a_plaka_marj_px_min": 61.9,
+  "a_marj_tamam": true,
+  "a_40px_yukari_kayma_guvenli": true,
+  "b_kule_kutusu_odak_kesisen_plaka": [],
+  "b_kule_kutusu_yol_ortulen_plaka": [
+   1,
+   3,
+   4,
+   5,
+   6,
+   7,
+   9,
+   10
+  ],
+  "c_kale_tint": "kale_hava=kis: istemde castle will be tinted by the game",
+  "i_g9b_cumle": "istem.md uretiminde FORBIDDEN bolumunde G9b cumlesi sabit (kontrol: zip_yap/uret sonrasi istem.md icinde aranir)",
+  "j_giris_kenar_px": {
+   "ana": 0.0,
+   "yan": 0.0
+  },
+  "j_giris_kenar_tamam": true,
+  "k_bos_zemin": {
+   "bos_hucre": 8,
+   "toplam": 32,
+   "bos_oran": 0.25,
+   "bos_hucreler": [
+    [
+     0,
+     900
+    ],
+    [
+     300,
+     900
+    ],
+    [
+     600,
+     900
+    ],
+    [
+     900,
+     900
+    ],
+    [
+     1200,
+     900
+    ],
+    [
+     1500,
+     900
+    ],
+    [
+     1800,
+     900
+    ],
+    [
+     2100,
+     900
+    ]
+   ]
+  },
+  "d_video_dongu": "video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()",
+  "f_ortak_arazi": "5/5 katman ortak; odak ayni: True",
+  "h_yer_adi": {
+   "oyun_donus_stage_N": [
+    "Devlerin Vadisi",
+    "Valley of Giants"
+   ],
+   "spec_yer_en": "Giants' Valley",
+   "tutarli": false
+  }
+ },
+ "ihlal": [],
+ "sure_sn": {
+  "yol_arazi": 0.0,
+  "yuva_yerlestirme": 0.0,
+  "olcum": 0.61,
+  "aday_yuva": -1
+ }
+}

@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tablo_yerlesim as TY, yuva_yarar as Y, harita_denetim as HD, harita_g8 as G8, duzen_krokisi as DK
 from PIL import Image, ImageDraw
 KOK = HD.KOK; TASARIM = os.path.join(KOK, 'araclar', 'harita_tasarim'); CIKTI = os.path.join(KOK, 'notlar', 'inceleme', 'paket11')
-W = 1920.0; CW, CH = 1536, 1024; GORUS_X = (-288.0, 2592.0); OY0 = 432.0; BANT = (0.0, 2304.0); KT = CW / (GORUS_X[1] - GORUS_X[0]); YOL_EN = 60.0; G9B = 'No people, animals or creatures anywhere near the road or plates, and nothing that could be mistaken for a game unit; tell the story with objects, traces, light, smoke, banners and silhouettes far in the background only.'; G9C = 'Each road enters from the very edge of the picture (it must touch the image border); it does not start in the middle of a field.'; GIRIS_SN_HIZLI = 3.8; HIZLI = 135.0
+W = 1920.0; CW, CH = 1536, 1024; GORUS_X = (-288.0, 2592.0); OY0 = 432.0; BANT = (0.0, 2304.0); KT = CW / (GORUS_X[1] - GORUS_X[0]); YOL_EN = 60.0; G9B = 'No people, animals or creatures anywhere near the road or plates, and nothing that could be mistaken for a game unit; tell the story with objects, traces, light, smoke, banners and silhouettes far in the background only.'; G9C = 'Each road enters from the very edge of the picture (it must touch the image border); it does not start in the middle of a field.'; DETAY = 'Match the LEVEL OF DETAIL and storytelling density of the detail reference (small readable story objects across the ground, varied ground materials), NOT its content, season or colours.'; GIRIS_SN_HIZLI = 3.8; HIZLI = 135.0
 SAFE_X = (408, 1896); SAFE_Y = (10, 947)
 PL_W, PL_H = 230.0, 106.0
 def P(x, y): return ((x - GORUS_X[0]) * KT, (y + OY0) * KT)
@@ -228,6 +228,21 @@ def bant_olc(S, V, kat, yol, spots, kb):
     if kb[2] > x1: t.append(f'kale kutusu x {kb[2]:.0f}>{x1:.0f}')
     return dict(bant_x=list(BANT), tasma=t, giris='yol x=0 bant kenarindan girer (kuyruk x<0 seritte cizilmez)')
 KULE_KUTU = (150, 210)   # kule sprite kutusu (genislik, yukseklik): plaka merkezinden yukari uzar
+def bos_zemin(S, V, kat, yol, spots, kb):
+    """N218: kilavuzda her ~300x300 birimlik hucrede >=1 hikaye nesnesi / zemin farki (arazi katmani, yol, plaka, odak, kale, V['hikaye_nesne'] noktalari) var mi; bos hucre orani"""
+    od = V.get('odak'); nes = [tuple(q[:2]) for q in V.get('hikaye_nesne', [])]; bos = 0; top = 0; liste = []
+    for cx in range(0, 2304, 300):
+        for cy in range(0, 1000, 300):
+            top += 1; x1, y1 = min(cx + 300, 2304), min(cy + 300, 1000); dolu = False
+            pts = [(cx + (i + .5) * (x1 - cx) / 4, cy + (j + .5) * (y1 - cy) / 4) for i in range(4) for j in range(4)]
+            if any(cx <= q[0] < x1 and cy <= q[1] < y1 for q in nes): dolu = True
+            if not dolu and od and DK.rect_cakis((cx, cy, x1, y1), tuple(od), 0): dolu = True
+            if not dolu and DK.rect_cakis((cx, cy, x1, y1), (kb[0], kb[1], kb[2], kb[3]), 0): dolu = True
+            if not dolu and any(cx - 40 <= p[0] <= x1 + 40 and cy - 40 <= p[1] <= y1 + 40 for c in yol.values() for p in c[::4]): dolu = True
+            if not dolu and any(DK.rect_cakis(DK.pl_rect(sp), (cx, cy, x1, y1), 0) for sp in spots): dolu = True
+            if not dolu and any(katman_mesafe(p, k) == 0 for p in pts for k in kat): dolu = True
+            if not dolu: bos += 1; liste.append((cx, cy))
+    return dict(bos_hucre=bos, toplam=top, bos_oran=round(bos / top, 2), bos_hucreler=liste)
 def on_olum(S, V, tur, kat, yol, spots):
     """N209 on-olum kontrolleri (notlar/inceleme/harita_on_olum.md): (a) plaka marji + 40 px yukari kayma, (b) kule sprite kutusu yol/odak ortuyor mu, (f) donus-tam ortak arazi, (h) yer adi tutarliligi"""
     r = {}; mj = {}; mn = 1e9
@@ -245,6 +260,7 @@ def on_olum(S, V, tur, kat, yol, spots):
     kh = V.get('kale_hava'); r['c_kale_tint'] = f'kale_hava={kh}: istemde castle will be tinted by the game' if kh else 'kale_hava yok (tint yok)'
     r['i_g9b_cumle'] = 'istem.md uretiminde FORBIDDEN bolumunde G9b cumlesi sabit (kontrol: zip_yap/uret sonrasi istem.md icinde aranir)'
     ge = giris_kenar_px(yol); r['j_giris_kenar_px'] = ge; r['j_giris_kenar_tamam'] = max(ge.values()) <= 8   # N214 (G9c)
+    kb_, _ = kale_kutu(S); r['k_bos_zemin'] = bos_zemin(S, V, kat, yol, spots, kb_)   # N218 on-olum
     r['d_video_dongu'] = 'video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()'
     tam_k = [k for k in S['arazi'] if not k.get('yalniz')]; r['f_ortak_arazi'] = f'{len(tam_k)}/{len(S["arazi"])} katman ortak; odak ayni: {S["tam"].get("odak") == S["donus"].get("odak")}'
     return r
@@ -289,6 +305,7 @@ def olc(S, V, kat, yol, spots, kb, tur='tam', h_sablon=None, yol0=None):
         if not oo['a_marj_tamam']: ihlal.append(f"on-olum (a): plaka guvenli alan marji {oo['a_plaka_marj_px_min']} px < 60")
         if oo['b_kule_kutusu_odak_kesisen_plaka']: ihlal.append(f"on-olum (b): kule kutusu odaga biniyor: plaka {oo['b_kule_kutusu_odak_kesisen_plaka']}")
     if not r['on_olum']['j_giris_kenar_tamam']: ihlal.append(f"on-olum (j, G9c): yol ucu tuval kenarina > 8 px: {r['on_olum']['j_giris_kenar_px']}")
+    if S.get('detay_kontrol') and r['on_olum']['k_bos_zemin']['bos_oran'] > 0.15: ihlal.append(f"on-olum (k, N218): bos zemin hucre orani {r['on_olum']['k_bos_zemin']['bos_oran']} > 0.15 (hikaye_nesne/zemin farki ekle)")
     if S.get('bant_zorunlu') and r['merkez_bant']['tasma']: ihlal.append(f"merkez bant (N208): {r['merkez_bant']['tasma']}")
     r['ihlal'] = ihlal
     return r
@@ -388,6 +405,8 @@ Yöntem (N190/N192): resmi kurala boğmuyoruz. Kroki YALNIZ yaklaşık güzergâ
 >
 > FORBIDDEN: blood, corpses, wounded people, gore (13+); no red banners (the kingdom is BLUE and GOLD); no text, logos, extra roads, extra buildings; No people, animals or creatures anywhere near the road or plates, and nothing that could be mistaken for a game unit; tell the story with objects, traces, light, smoke, banners and silhouettes far in the background only. {G9C} do not paint the gray plate ellipses literally, paint {N} stone-ringed tower plates in the style of image 3 near those places, each beside the road at junctions and bends, never on the road, exactly {N} of them.
 >
+> DETAIL DENSITY: The last attached image is the detail reference (a crop of an approved painting; no content to copy). {DETAY}
+>
 > {('CASTLE TINT: the game draws the castle on top of the painting and will tint it for the weather/time of day of this scene (' + V['kale_hava'] + '); the castle will be tinted by the game, so do not paint it and keep the ground under it calm and neutral.') if V.get('kale_hava') else 'CASTLE TINT: the castle will be tinted by the game only if the scene needs it; do not paint it.'}\n>\n> CANVAS: the picture is a 21:9 field of view painted on a 3:2 canvas. Keep road and plates inside the central area; let the landscape continue to the left and right edges. The two diagonally hatched side strips of the guide (about 10% of the width at each side) mean: the landscape simply continues there (same ground, forest, water, rock as the neighbouring terrain), with NO plates, NO castle, NO focal scene and no text in them (the road itself simply continues through the strip to the image border, as drawn in the guide); do not paint the hatching. Every road runs all the way to the very edge of the picture; the castle stands inside the central area.
 >
 > Output: one PNG, 3:2 (1536x1024 composition or larger 3:2), full bleed, uncompressed.
@@ -455,6 +474,7 @@ def zip_yap(ad, video_zip=False):
                 if os.path.exists(os.path.join(kd, nm)): ilk = os.path.join(kd, nm); break
             if ilk: break
         if not ilk: print(f'UYARI: {ad} ZIP URETILMEDI: ilk ziyaret resmi gelen/harita{h:02d}_tam.png yok (onayli tam resim gelince tekrar calistir)'); return None
+    assert DETAY in en, 'N218 detay yogunlugu cumlesi istemde yok: paketi yeniden uret'
     assert G9C in en, 'G9c (giris kenara) cumlesi istemde yok: paketi yeniden uret (harita_paket.py <ad>)'
     oj = json.load(open(os.path.join(kl, 'olcum.json'), encoding='utf-8'))['on_olum']; assert oj.get('j_giris_kenar_tamam'), f'G9c: yol ucu tuval kenarina > 8 px: {oj.get("j_giris_kenar_px")} (paketi yeniden uret)'
     assert G9B in en, 'G9b cumlesi istemde yok: paketi yeniden uret (harita_paket.py <ad>)'
@@ -465,6 +485,8 @@ def zip_yap(ad, video_zip=False):
     dosya_adi = f'harita{h:02d}_{tur}.png'
     dosyalar = [('kroki_1536_arazi.png', '1_tasarim_kilavuzu.png'), ('kale_referans.png', '2_kale.png'), ('stil_plaka_yol_s8t.jpg', '3_plaka_ve_yol_stili.jpg'), ('atmosfer_1536.jpg', '4_atmosfer.jpg')]
     if ilk: dosyalar.append((ilk, '5_ilk_ziyaret_resmi.png'))
+    assert os.path.exists(os.path.join(CIKTI, 'detay_referansi.jpg')), 'N218: detay_referansi.jpg yok, ZIP uretilmez'
+    dosyalar.append((os.path.join(CIKTI, 'detay_referansi.jpg'), f'{len(dosyalar) + 1}_detay_referansi.jpg'))   # N218
     ilk_not = (f'\n   5. dosya = {os.path.basename(ilk)}: ilk ziyaretin onaylı resmi' + (' (21:9 genişletilmiş, HAM: hizalı sürüm değil; kroki 21:9 tuvalle aynı ölçekte, orta %80 özgün resim)' if 'genis' in os.path.basename(ilk) and 'hizali' not in os.path.basename(ilk) else '') + '; dönüşte arazi, yol ve plaka yerleri AYNI kalır, yalnız an/olay değişir.' if ilk else '')
     sira = '\n'.join(f'   {b.split("_")[0]}) {b}' for _, b in dosyalar)
     oku = f"""HARİTA {h} — {ad_tr.replace('i', 'İ').upper()} ({ad_en})
@@ -477,6 +499,7 @@ ADIMLAR
 1) Yeni bir sohbet aç.
 2) Bu klasördeki dosyaları numara sırasıyla yükle:
 {sira}{ilk_not}
+   (Son dosya = detay_referansi.jpg: yalnız DETAY YOĞUNLUĞU örneğidir; içeriğini, mevsimini, renklerini kopyalama.)
 3) En alttaki İSTEM metnini yapıştır ve gönder.
 4) Resim oranı 3:2, çıktı 1536x1024 (ya da daha büyük 3:2). Kılavuzdaki taralı yan şeritler 21:9 ekran içindir: orada yalnız manzara devam eder; plaka/kale olmaz, yol ise resmin kenarına dek sürer.
 
@@ -496,7 +519,7 @@ DOSYA ADI: resmi {dosya_adi} olarak kaydet.
     hedef = os.path.join(KOK, 'teslim', f'{ad}.zip')
     with zipfile.ZipFile(hedef, 'w', zipfile.ZIP_DEFLATED) as z:
         for a_, b_ in dosyalar:
-            if a_ == ilk: z.write(a_, b_)
+            if a_ == ilk or os.path.isabs(a_): z.write(a_, b_)
             else: z.write(os.path.join(kl, a_), b_)
         z.writestr(f'OKU_{ad}.txt', oku)
     print('ZIP HAZIR:', hedef, os.path.getsize(hedef) // 1024, 'KB'); return hedef
