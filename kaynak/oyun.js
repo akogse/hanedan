@@ -4486,7 +4486,7 @@ function sutunY(i) {
     alt = w - 160,
     h = (alt - ust) / 3;
   // üçüncü madalyon biraz aşağıda: tacı, günün savaşı yazısının üstüne biniyordu
-  return ust + h * i + 104 * SUTUN_K + [-18, -10, 26][i];
+  return ust + h * i + 104 * SUTUN_K + [-18, -10, 14][i];
 }
 function sutunEtiket(ad, alt, y0, sig) {
   // başlık ve alt satır tek yazıdır (iki renk geçişle), altın kenarlı lacivert plakanın ortasında durur:
@@ -4507,7 +4507,7 @@ function sutunEtiket(ad, alt, y0, sig) {
     [a0, a1] = ton(alt.style.color);
   (gr.addColorStop(0, u0), gr.addColorStop(0.5, u1), gr.addColorStop(0.5, a0), gr.addColorStop(1, a1), ad.setFill(gr));
   let pw = ad.displayWidth + 104,
-    ph = ad.displayHeight + 36,
+    ph = ad.displayHeight + 20,
     pl = (ad.__plaka ??= ad.scene.add.nineslice(0, 0, "z_fiyat_plakasi", void 0, pw, ph, 40, 40, 28, 28));
   (pl.setSize(pw, ph), pl.setPosition(0, y0 - 6 + ph / 2), ad.setY(y0 - 6 + (ph - ad.displayHeight) / 2));
   return pl;
@@ -6968,7 +6968,7 @@ var Ls = {
   "mg.al": "Buy",
   "mg.hata": "The purchase could not be completed",
   "mg.demo": "Demo: sample prices, no payment taken",
-  "sandik.cift": "Double today · {n} left",
+  "sandik.cift": "2× today · {n} left",
   "sandik.buyuk": "{n} to the great chest",
   "sandik.kilit": "Unlocks after the first victory",
   "sandik.yarin": "Come back tomorrow",
@@ -16181,7 +16181,8 @@ class _s extends Phaser.Scene {
             // yükseklik hep iki satırlık; GENİŞLİK eskisi gibi satır sayısına göre (komşu plakaya binmesin)
             let r2 = (IKI + 24) / 116,
               r0 = (v.displayHeight + 24) / 116;
-            y.add(this.add.nineslice(0, 96 + IKI / 2 + 4, "agac_ad_plakasi", void 0, ((v.displayWidth + 8) + 184 * r2) / r2, 116, 92, 92, 0, 0).setScale(r2));
+            // yaprak uçları %8 ince: komşu plakayla en az 12 birim aralık (F33, "Kahramanlık")
+            y.add(this.add.nineslice(0, 96 + IKI / 2 + 4, "agac_ad_plakasi", void 0, ((v.displayWidth + 8) + 184 * r2 * 0.88) / (r2 * 0.88), 116, 92, 92, 0, 0).setScale(r2 * 0.88, r2));
           })());
           y.add(v);
           let E = this.add.zone(0, 30, 170, 230).setInteractive({ useHandCursor: !0 });
