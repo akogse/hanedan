@@ -1,0 +1,772 @@
+{
+ "21:9 (1050x450)": {
+  "yolBasi": [
+   {
+    "dunya": [
+     12,
+     -432
+    ],
+    "ekran": [
+     263,
+     0
+    ],
+    "gorunur": true
+   }
+  ],
+  "zoom": 0.875,
+  "H": 1080,
+  "W": 2520,
+  "alan": [
+   -310,
+   872
+  ],
+  "yuva": 12,
+  "kule": [
+   {
+    "i": 0,
+    "spot": [
+     1533,
+     530
+    ],
+    "tepe": 604,
+    "tepeUstMarj": 494,
+    "altMarj": 88,
+    "kenarSol": 1511,
+    "kenarSag": 1676,
+    "anahtar": null
+   },
+   {
+    "i": 1,
+    "spot": [
+     1199,
+     412
+    ],
+    "tepe": 501,
+    "tepeUstMarj": 391,
+    "altMarj": 192,
+    "kenarSol": 1218,
+    "kenarSag": 1384,
+    "anahtar": null
+   },
+   {
+    "i": 2,
+    "spot": [
+     1006,
+     688
+    ],
+    "tepe": 743,
+    "tepeUstMarj": 633,
+    "altMarj": -50,
+    "kenarSol": 1049,
+    "kenarSag": 1215,
+    "anahtar": null
+   },
+   {
+    "i": 3,
+    "spot": [
+     638,
+     283
+    ],
+    "tepe": 388,
+    "tepeUstMarj": 278,
+    "altMarj": 304,
+    "kenarSol": 727,
+    "kenarSag": 893,
+    "anahtar": null
+   },
+   {
+    "i": 4,
+    "spot": [
+     1576,
+     363
+    ],
+    "tepe": 458,
+    "tepeUstMarj": 348,
+    "altMarj": 234,
+    "kenarSol": 1548,
+    "kenarSag": 1714,
+    "anahtar": null
+   },
+   {
+    "i": 5,
+    "spot": [
+     1647,
+     673
+    ],
+    "tepe": 729,
+    "tepeUstMarj": 619,
+    "altMarj": -37,
+    "kenarSol": 1610,
+    "kenarSag": 1776,
+    "anahtar": null
+   },
+   {
+    "i": 6,
+    "spot": [
+     1000,
+     538
+    ],
+    "tepe": 611,
+    "tepeUstMarj": 501,
+    "altMarj": 81,
+    "kenarSol": 1044,
+    "kenarSag": 1210,
+    "anahtar": null
+   },
+   {
+    "i": 7,
+    "spot": [
+     1868,
+     187
+    ],
+    "tepe": 304,
+    "tepeUstMarj": 194,
+    "altMarj": 388,
+    "kenarSol": 1804,
+    "kenarSag": 1969,
+    "anahtar": null
+   },
+   {
+    "i": 8,
+    "spot": [
+     1656,
+     123
+    ],
+    "tepe": 248,
+    "tepeUstMarj": 138,
+    "altMarj": 444,
+    "kenarSol": 1618,
+    "kenarSag": 1784,
+    "anahtar": null
+   },
+   {
+    "i": 9,
+    "spot": [
+     1383,
+     772
+    ],
+    "tepe": 816,
+    "tepeUstMarj": 706,
+    "altMarj": -123,
+    "kenarSol": 1379,
+    "kenarSag": 1545,
+    "anahtar": null
+   },
+   {
+    "i": 10,
+    "spot": [
+     1278,
+     245
+    ],
+    "tepe": 355,
+    "tepeUstMarj": 245,
+    "altMarj": 338,
+    "kenarSol": 1287,
+    "kenarSag": 1453,
+    "anahtar": null
+   },
+   {
+    "i": 11,
+    "spot": [
+     1375,
+     114
+    ],
+    "tepe": 240,
+    "tepeUstMarj": 130,
+    "altMarj": 452,
+    "kenarSol": 1372,
+    "kenarSag": 1538,
+    "anahtar": null
+   }
+  ],
+  "ihlal": [],
+  "alt_ihlal": [
+   [
+    2,
+    [
+     1006,
+     688
+    ],
+    -50
+   ],
+   [
+    5,
+    [
+     1647,
+     673
+    ],
+    -37
+   ],
+   [
+    9,
+    [
+     1383,
+     772
+    ],
+    -123
+   ]
+  ],
+  "en_kotu_marj": 130
+ },
+ "19,5:9 (844x390)": {
+  "yolBasi": [
+   {
+    "dunya": [
+     12,
+     -432
+    ],
+    "ekran": [
+     243,
+     0
+    ],
+    "gorunur": true
+   }
+  ],
+  "zoom": 0.8114583333333333,
+  "H": 1080,
+  "W": 2337,
+  "alan": [
+   -310,
+   872
+  ],
+  "yuva": 12,
+  "kule": [
+   {
+    "i": 0,
+    "spot": [
+     1533,
+     530
+    ],
+    "tepe": 560,
+    "tepeUstMarj": 450,
+    "altMarj": 149,
+    "kenarSol": 1401,
+    "kenarSag": 1554,
+    "anahtar": null
+   },
+   {
+    "i": 1,
+    "spot": [
+     1199,
+     412
+    ],
+    "tepe": 465,
+    "tepeUstMarj": 355,
+    "altMarj": 245,
+    "kenarSol": 1130,
+    "kenarSag": 1283,
+    "anahtar": null
+   },
+   {
+    "i": 2,
+    "spot": [
+     1006,
+     688
+    ],
+    "tepe": 689,
+    "tepeUstMarj": 579,
+    "altMarj": 21,
+    "kenarSol": 973,
+    "kenarSag": 1127,
+    "anahtar": null
+   },
+   {
+    "i": 3,
+    "spot": [
+     638,
+     283
+    ],
+    "tepe": 360,
+    "tepeUstMarj": 250,
+    "altMarj": 350,
+    "kenarSol": 675,
+    "kenarSag": 828,
+    "anahtar": null
+   },
+   {
+    "i": 4,
+    "spot": [
+     1576,
+     363
+    ],
+    "tepe": 425,
+    "tepeUstMarj": 315,
+    "altMarj": 285,
+    "kenarSol": 1436,
+    "kenarSag": 1589,
+    "anahtar": null
+   },
+   {
+    "i": 5,
+    "spot": [
+     1647,
+     673
+    ],
+    "tepe": 677,
+    "tepeUstMarj": 567,
+    "altMarj": 33,
+    "kenarSol": 1493,
+    "kenarSag": 1647,
+    "anahtar": null
+   },
+   {
+    "i": 6,
+    "spot": [
+     1000,
+     538
+    ],
+    "tepe": 567,
+    "tepeUstMarj": 457,
+    "altMarj": 143,
+    "kenarSol": 968,
+    "kenarSag": 1122,
+    "anahtar": null
+   },
+   {
+    "i": 7,
+    "spot": [
+     1868,
+     187
+    ],
+    "tepe": 282,
+    "tepeUstMarj": 172,
+    "altMarj": 428,
+    "kenarSol": 1673,
+    "kenarSag": 1826,
+    "anahtar": null
+   },
+   {
+    "i": 8,
+    "spot": [
+     1656,
+     123
+    ],
+    "tepe": 230,
+    "tepeUstMarj": 120,
+    "altMarj": 480,
+    "kenarSol": 1501,
+    "kenarSag": 1654,
+    "anahtar": null
+   },
+   {
+    "i": 9,
+    "spot": [
+     1383,
+     772
+    ],
+    "tepe": 757,
+    "tepeUstMarj": 647,
+    "altMarj": -47,
+    "kenarSol": 1279,
+    "kenarSag": 1433,
+    "anahtar": null
+   },
+   {
+    "i": 10,
+    "spot": [
+     1278,
+     245
+    ],
+    "tepe": 329,
+    "tepeUstMarj": 219,
+    "altMarj": 381,
+    "kenarSol": 1194,
+    "kenarSag": 1348,
+    "anahtar": null
+   },
+   {
+    "i": 11,
+    "spot": [
+     1375,
+     114
+    ],
+    "tepe": 223,
+    "tepeUstMarj": 113,
+    "altMarj": 487,
+    "kenarSol": 1273,
+    "kenarSag": 1426,
+    "anahtar": null
+   }
+  ],
+  "ihlal": [],
+  "alt_ihlal": [
+   [
+    9,
+    [
+     1383,
+     772
+    ],
+    -47
+   ]
+  ],
+  "en_kotu_marj": 113
+ },
+ "16:9 (1280x720)": {
+  "yolBasi": [
+   {
+    "dunya": [
+     12,
+     -432
+    ],
+    "ekran": [
+     200,
+     0
+    ],
+    "gorunur": true
+   }
+  ],
+  "zoom": 0.6666666666666666,
+  "H": 1080,
+  "W": 1920,
+  "alan": [
+   -310,
+   872
+  ],
+  "yuva": 12,
+  "kule": [
+   {
+    "i": 0,
+    "spot": [
+     1533,
+     530
+    ],
+    "tepe": 460,
+    "tepeUstMarj": 350,
+    "altMarj": 289,
+    "kenarSol": 1151,
+    "kenarSag": 1277,
+    "anahtar": null
+   },
+   {
+    "i": 1,
+    "spot": [
+     1199,
+     412
+    ],
+    "tepe": 382,
+    "tepeUstMarj": 272,
+    "altMarj": 367,
+    "kenarSol": 928,
+    "kenarSag": 1054,
+    "anahtar": null
+   },
+   {
+    "i": 2,
+    "spot": [
+     1006,
+     688
+    ],
+    "tepe": 566,
+    "tepeUstMarj": 456,
+    "altMarj": 183,
+    "kenarSol": 800,
+    "kenarSag": 926,
+    "anahtar": null
+   },
+   {
+    "i": 3,
+    "spot": [
+     638,
+     283
+    ],
+    "tepe": 296,
+    "tepeUstMarj": 186,
+    "altMarj": 453,
+    "kenarSol": 554,
+    "kenarSag": 680,
+    "anahtar": null
+   },
+   {
+    "i": 4,
+    "spot": [
+     1576,
+     363
+    ],
+    "tepe": 349,
+    "tepeUstMarj": 239,
+    "altMarj": 400,
+    "kenarSol": 1180,
+    "kenarSag": 1306,
+    "anahtar": null
+   },
+   {
+    "i": 5,
+    "spot": [
+     1647,
+     673
+    ],
+    "tepe": 556,
+    "tepeUstMarj": 446,
+    "altMarj": 193,
+    "kenarSol": 1227,
+    "kenarSag": 1353,
+    "anahtar": null
+   },
+   {
+    "i": 6,
+    "spot": [
+     1000,
+     538
+    ],
+    "tepe": 466,
+    "tepeUstMarj": 356,
+    "altMarj": 283,
+    "kenarSol": 796,
+    "kenarSag": 922,
+    "anahtar": null
+   },
+   {
+    "i": 7,
+    "spot": [
+     1868,
+     187
+    ],
+    "tepe": 232,
+    "tepeUstMarj": 122,
+    "altMarj": 517,
+    "kenarSol": 1374,
+    "kenarSag": 1500,
+    "anahtar": null
+   },
+   {
+    "i": 8,
+    "spot": [
+     1656,
+     123
+    ],
+    "tepe": 189,
+    "tepeUstMarj": 79,
+    "altMarj": 560,
+    "kenarSol": 1233,
+    "kenarSag": 1359,
+    "anahtar": null
+   },
+   {
+    "i": 9,
+    "spot": [
+     1383,
+     772
+    ],
+    "tepe": 622,
+    "tepeUstMarj": 512,
+    "altMarj": 127,
+    "kenarSol": 1051,
+    "kenarSag": 1177,
+    "anahtar": null
+   },
+   {
+    "i": 10,
+    "spot": [
+     1278,
+     245
+    ],
+    "tepe": 270,
+    "tepeUstMarj": 160,
+    "altMarj": 479,
+    "kenarSol": 981,
+    "kenarSag": 1107,
+    "anahtar": null
+   },
+   {
+    "i": 11,
+    "spot": [
+     1375,
+     114
+    ],
+    "tepe": 183,
+    "tepeUstMarj": 73,
+    "altMarj": 566,
+    "kenarSol": 1046,
+    "kenarSag": 1172,
+    "anahtar": null
+   }
+  ],
+  "ihlal": [],
+  "alt_ihlal": [],
+  "en_kotu_marj": 73
+ },
+ "4:3 (1024x768)": {
+  "yolBasi": [
+   {
+    "dunya": [
+     12,
+     -432
+    ],
+    "ekran": [
+     200,
+     0
+    ],
+    "gorunur": true
+   }
+  ],
+  "zoom": 0.6666666666666666,
+  "H": 1080,
+  "W": 1920,
+  "alan": [
+   -310,
+   872
+  ],
+  "yuva": 12,
+  "kule": [
+   {
+    "i": 0,
+    "spot": [
+     1533,
+     530
+    ],
+    "tepe": 460,
+    "tepeUstMarj": 350,
+    "altMarj": 289,
+    "kenarSol": 1151,
+    "kenarSag": 1277,
+    "anahtar": null
+   },
+   {
+    "i": 1,
+    "spot": [
+     1199,
+     412
+    ],
+    "tepe": 382,
+    "tepeUstMarj": 272,
+    "altMarj": 367,
+    "kenarSol": 928,
+    "kenarSag": 1054,
+    "anahtar": null
+   },
+   {
+    "i": 2,
+    "spot": [
+     1006,
+     688
+    ],
+    "tepe": 566,
+    "tepeUstMarj": 456,
+    "altMarj": 183,
+    "kenarSol": 800,
+    "kenarSag": 926,
+    "anahtar": null
+   },
+   {
+    "i": 3,
+    "spot": [
+     638,
+     283
+    ],
+    "tepe": 296,
+    "tepeUstMarj": 186,
+    "altMarj": 453,
+    "kenarSol": 554,
+    "kenarSag": 680,
+    "anahtar": null
+   },
+   {
+    "i": 4,
+    "spot": [
+     1576,
+     363
+    ],
+    "tepe": 349,
+    "tepeUstMarj": 239,
+    "altMarj": 400,
+    "kenarSol": 1180,
+    "kenarSag": 1306,
+    "anahtar": null
+   },
+   {
+    "i": 5,
+    "spot": [
+     1647,
+     673
+    ],
+    "tepe": 556,
+    "tepeUstMarj": 446,
+    "altMarj": 193,
+    "kenarSol": 1227,
+    "kenarSag": 1353,
+    "anahtar": null
+   },
+   {
+    "i": 6,
+    "spot": [
+     1000,
+     538
+    ],
+    "tepe": 466,
+    "tepeUstMarj": 356,
+    "altMarj": 283,
+    "kenarSol": 796,
+    "kenarSag": 922,
+    "anahtar": null
+   },
+   {
+    "i": 7,
+    "spot": [
+     1868,
+     187
+    ],
+    "tepe": 232,
+    "tepeUstMarj": 122,
+    "altMarj": 517,
+    "kenarSol": 1374,
+    "kenarSag": 1500,
+    "anahtar": null
+   },
+   {
+    "i": 8,
+    "spot": [
+     1656,
+     123
+    ],
+    "tepe": 189,
+    "tepeUstMarj": 79,
+    "altMarj": 560,
+    "kenarSol": 1233,
+    "kenarSag": 1359,
+    "anahtar": null
+   },
+   {
+    "i": 9,
+    "spot": [
+     1383,
+     772
+    ],
+    "tepe": 622,
+    "tepeUstMarj": 512,
+    "altMarj": 127,
+    "kenarSol": 1051,
+    "kenarSag": 1177,
+    "anahtar": null
+   },
+   {
+    "i": 10,
+    "spot": [
+     1278,
+     245
+    ],
+    "tepe": 270,
+    "tepeUstMarj": 160,
+    "altMarj": 479,
+    "kenarSol": 981,
+    "kenarSag": 1107,
+    "anahtar": null
+   },
+   {
+    "i": 11,
+    "spot": [
+     1375,
+     114
+    ],
+    "tepe": 183,
+    "tepeUstMarj": 73,
+    "altMarj": 566,
+    "kenarSol": 1046,
+    "kenarSag": 1172,
+    "anahtar": null
+   }
+  ],
+  "ihlal": [],
+  "alt_ihlal": [],
+  "en_kotu_marj": 73
+ }
+}

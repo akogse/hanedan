@@ -1,0 +1,38 @@
+{
+ "ad": "s14_tam",
+ "anahtar": "harita_stage14_tam",
+ "tuval": "21x9",
+ "sid": 26,
+ "adimlar": {
+  "1 resimden": "tamam (0s)",
+  "4b bos_zemin_oran": "tamam (0s)",
+  "1b giris_kenar_px": "tamam (0s)",
+  "3 yapilabilirlik": "tamam (0s)",
+  "4 resim denetimi": "tamam (0s)",
+  "5 fark": "tamam (0s)",
+  "6 guvenli alan": "tamam (64s)",
+  "7 savas karesi": "tamam (108s)",
+  "8 kale tint": "tamam (15s)",
+  "9 bot": "tamam (42s)"
+ },
+ "bos_zemin_oran": {
+  "tum": 0.7,
+  "merkez": 0.6,
+  "yan": 1.5,
+  "uyari": false
+ },
+ "giris_kenar_px": {
+  "ust": {
+   "baslangic_px": [
+    124.6,
+    0.0
+   ],
+   "yol_ucu_px": [
+    0.0,
+    36.0
+   ],
+   "kenar_px": 0.0,
+   "red": false
+  }
+ }
+}

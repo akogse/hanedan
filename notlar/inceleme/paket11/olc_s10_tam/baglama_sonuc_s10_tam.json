@@ -10,10 +10,10 @@
   "3 yapilabilirlik": "tamam (0s)",
   "4 resim denetimi": "tamam (0s)",
   "5 fark": "tamam (0s)",
-  "6 guvenli alan": "tamam (62s)",
-  "7 savas karesi": "tamam (368s)",
+  "6 guvenli alan": "tamam (64s)",
+  "7 savas karesi": "tamam (374s)",
   "8 kale tint": "tamam (15s)",
-  "9 bot": "tamam (20s)"
+  "9 bot": "tamam (21s)"
  },
  "bos_zemin_oran": {
   "tum": 7.1,
@@ -24,12 +24,12 @@
  "giris_kenar_px": {
   "ust": {
    "baslangic_px": [
-    100.1,
-    445.1
+    0.0,
+    389.5
    ],
    "yol_ucu_px": [
     0.0,
-    399.0
+    403.0
    ],
    "kenar_px": 0.0,
    "red": false
