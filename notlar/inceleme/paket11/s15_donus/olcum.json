@@ -6,12 +6,12 @@
   "kavis": 123,
   "giris": [
    [
-    5.8,
-    5.1
+    7.9,
+    5.4
    ],
    [
-    6.2,
-    4.0
+    8.4,
+    4.3
    ]
   ],
   "kesisme": 0,
@@ -35,24 +35,24 @@
  "yuva_sayisi": 12,
  "yuva_gereksiz": 0,
  "yuva_cakisan": 0,
- "okcu_pay_min": 10.1,
- "okcu_pay_ort": 17.7,
+ "okcu_pay_min": 10.6,
+ "okcu_pay_ort": 18.2,
  "kollar": [
   {
    "kol": "ana",
-   "uzunluk": 3042,
-   "uzun_W": 1.58,
-   "ilk_menzile_birim": 522,
-   "sn_hizli135": 3.9,
-   "sn_yavas58": 9.0
+   "uzunluk": 3230,
+   "uzun_W": 1.68,
+   "ilk_menzile_birim": 710,
+   "sn_hizli135": 5.3,
+   "sn_yavas58": 12.2
   },
   {
    "kol": "ust",
-   "uzunluk": 2412,
-   "uzun_W": 1.26,
-   "ilk_menzile_birim": 558,
-   "sn_hizli135": 4.1,
-   "sn_yavas58": 9.6
+   "uzunluk": 2600,
+   "uzun_W": 1.35,
+   "ilk_menzile_birim": 752,
+   "sn_hizli135": 5.6,
+   "sn_yavas58": 13.0
   }
  ],
  "yaklasma": {
@@ -132,17 +132,17 @@
     "giris": {
      "ana": {
       "ilk_gorunen": [
-       -100,
-       330
+       -241,
+       328
       ],
-      "gorunen_yol": 3042
+      "gorunen_yol": 3183
      },
      "ust": {
       "ilk_gorunen": [
-       -100,
-       140
+       -241,
+       131
       ],
-      "gorunen_yol": 2412
+      "gorunen_yol": 2553
      }
     },
     "gor_x": [
@@ -155,17 +155,17 @@
     "giris": {
      "ana": {
       "ilk_gorunen": [
-       -100,
-       330
+       -288,
+       328
       ],
-      "gorunen_yol": 3042
+      "gorunen_yol": 3230
      },
      "ust": {
       "ilk_gorunen": [
-       -100,
-       140
+       -288,
+       128
       ],
-      "gorunen_yol": 2412
+      "gorunen_yol": 2600
      }
     },
     "gor_x": [
@@ -187,15 +187,53 @@
   ],
   "tam_disi_oran": {
    "ana": 0.0,
-   "ust": 0.54
+   "ust": 0.58
   },
   "uygun": true
+ },
+ "merkez_bant": {
+  "bant_x": [
+   0.0,
+   2304.0
+  ],
+  "tasma": [],
+  "giris": "yol x=0 bant kenarindan girer (kuyruk x<0 seritte cizilmez)"
+ },
+ "on_olum": {
+  "a_plaka_marj_px_min": 90.7,
+  "a_marj_tamam": true,
+  "a_40px_yukari_kayma_guvenli": true,
+  "b_kule_kutusu_odak_kesisen_plaka": [],
+  "b_kule_kutusu_yol_ortulen_plaka": [
+   4,
+   7,
+   9,
+   10,
+   12
+  ],
+  "c_kale_tint": "kale_hava=gece: istemde castle will be tinted by the game",
+  "i_g9b_cumle": "istem.md uretiminde FORBIDDEN bolumunde G9b cumlesi sabit (kontrol: zip_yap/uret sonrasi istem.md icinde aranir)",
+  "j_giris_kenar_px": {
+   "ana": 0.0,
+   "ust": 0.0
+  },
+  "j_giris_kenar_tamam": true,
+  "d_video_dongu": "video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()",
+  "f_ortak_arazi": "5/5 katman ortak; odak ayni: True",
+  "h_yer_adi": {
+   "oyun_donus_stage_N": [
+    "Kraliyet Bahçeleri",
+    "Royal Gardens"
+   ],
+   "spec_yer_en": "Royal Gardens",
+   "tutarli": true
+  }
  },
  "ihlal": [],
  "sure_sn": {
   "yol_arazi": 0.0,
   "yuva_yerlestirme": 0.0,
-  "olcum": 0.33,
+  "olcum": 0.68,
   "aday_yuva": -1
  }
 }

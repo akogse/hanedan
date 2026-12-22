@@ -6,8 +6,8 @@
   "kavis": 123,
   "giris": [
    [
-    5.8,
-    5.1
+    7.9,
+    5.4
    ]
   ],
   "kesisme": 0,
@@ -31,16 +31,16 @@
  "yuva_sayisi": 12,
  "yuva_gereksiz": 0,
  "yuva_cakisan": 0,
- "okcu_pay_min": 10.0,
- "okcu_pay_ort": 22.0,
+ "okcu_pay_min": 9.3,
+ "okcu_pay_ort": 20.1,
  "kollar": [
   {
    "kol": "ana",
-   "uzunluk": 3042,
-   "uzun_W": 1.58,
-   "ilk_menzile_birim": 522,
-   "sn_hizli135": 3.9,
-   "sn_yavas58": 9.0
+   "uzunluk": 3230,
+   "uzun_W": 1.68,
+   "ilk_menzile_birim": 710,
+   "sn_hizli135": 5.3,
+   "sn_yavas58": 12.2
   }
  ],
  "yaklasma": {
@@ -97,10 +97,10 @@
     "giris": {
      "ana": {
       "ilk_gorunen": [
-       -100,
-       330
+       -241,
+       328
       ],
-      "gorunen_yol": 3042
+      "gorunen_yol": 3183
      }
     },
     "gor_x": [
@@ -113,10 +113,10 @@
     "giris": {
      "ana": {
       "ilk_gorunen": [
-       -100,
-       330
+       -288,
+       328
       ],
-      "gorunen_yol": 3042
+      "gorunen_yol": 3230
      }
     },
     "gor_x": [
@@ -132,11 +132,44 @@
   "8_ucan_odak_yol_mesafe": 133,
   "8_ihlal": false
  },
+ "merkez_bant": {
+  "bant_x": [
+   0.0,
+   2304.0
+  ],
+  "tasma": [],
+  "giris": "yol x=0 bant kenarindan girer (kuyruk x<0 seritte cizilmez)"
+ },
+ "on_olum": {
+  "a_plaka_marj_px_min": 90.7,
+  "a_marj_tamam": true,
+  "a_40px_yukari_kayma_guvenli": true,
+  "b_kule_kutusu_odak_kesisen_plaka": [],
+  "b_kule_kutusu_yol_ortulen_plaka": [
+   4
+  ],
+  "c_kale_tint": "kale_hava=hasar: istemde castle will be tinted by the game",
+  "i_g9b_cumle": "istem.md uretiminde FORBIDDEN bolumunde G9b cumlesi sabit (kontrol: zip_yap/uret sonrasi istem.md icinde aranir)",
+  "j_giris_kenar_px": {
+   "ana": 0.0
+  },
+  "j_giris_kenar_tamam": true,
+  "d_video_dongu": "video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()",
+  "f_ortak_arazi": "5/5 katman ortak; odak ayni: True",
+  "h_yer_adi": {
+   "oyun_donus_stage_N": [
+    "Kuzey Kalesi’ni Geri Al",
+    "Retake the North Keep"
+   ],
+   "spec_yer_en": "North Keep",
+   "tutarli": false
+  }
+ },
  "ihlal": [],
  "sure_sn": {
   "yol_arazi": 0.0,
   "yuva_yerlestirme": 0.01,
-  "olcum": 0.17,
+  "olcum": 0.46,
   "aday_yuva": -1
  }
 }

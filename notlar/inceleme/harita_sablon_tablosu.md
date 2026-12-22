@@ -32,9 +32,9 @@ Giriş = yol başlangıcı (sol / sol-üst köşe / sol-alt köşe); dönüşte 
 | s14_tam | 26 | F kıyı/uçurum kenarı (plan) | merkez tepe (plan) | - |
 | s13_donus | 27 | H sokaklar/tarla sınırları | sag ust | sol-alt, sol-üst |
 | s14_donus | 27 | F kıyı/uçurum kenarı (plan) | merkez tepe (plan) | - |
-| s15_tam | 29 | I labirent bahçe/mezar sıraları (plan) | ust orta (plan) | - |
+| s15_tam | 29 | I labirent bahçe/mezar sıraları | sag orta | sol |
 | s16_tam | 30 | G halka (plan) | merkez tepe (plan) | - |
-| s15_donus | 31 | I labirent bahçe/mezar sıraları (plan) | ust orta (plan) | - |
+| s15_donus | 31 | I labirent bahçe/mezar sıraları | sag orta | sol, sol-üst |
 | s16_donus | 32 | G halka (plan) | merkez tepe (plan) | - |
 
 Şablon sayıları: A=2, B=2, C=2, D=4, E=2, F=4, G=4, H=4, I=4, J=2, K=2

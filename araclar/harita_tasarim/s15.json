@@ -438,5 +438,13 @@
     252
    ]
   ]
- }
+ },
+ "sablon": "I",
+ "kale_konum": "sag orta",
+ "giris": "sol-ust (tam), + ust kol (donus)",
+ "plaka_marj": 116,
+ "plaka_marj_x": 116,
+ "bant_zorunlu": true,
+ "yuva_tohum_say": 6,
+ "yuva_cv_min": 0.085
 }
