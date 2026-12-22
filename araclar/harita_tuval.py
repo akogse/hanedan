@@ -1,9 +1,9 @@
 # N184 / Paket 11c-1: yeniden boyama için GİRDİ TUVALLERİ (görsel çizmez; yalnız düzen/kılavuz/maske üretir). SADECE python + PIL + numpy.
 # Kullanım: python -E araclar/harita_tuval.py [harita_anahtari=harita_stage12_donus] [cikti_klasoru=notlar/inceleme/paket11/11c1] [--oneki s12d]
 # Üretir (3072x2048, 3:2 = oyundaki tablo boyu; ChatGPT için 1536x1024 JPG kopyaları da):
-#   <p>_ref_duzen.png      şimdiki sahne + yol hattı (camgöbeği) + numaralı plaka yerleri (eflatun) + kale kutusu (sarı) + 4 ekran oranının görüş bandı
+#   <p>_ref_duzen.jpg      şimdiki sahne + yol hattı (camgöbeği) + numaralı plaka yerleri (eflatun) + kale kutusu (sarı) + 4 ekran oranının görüş bandı
 #   <p>_duzen_temiz.png    SADECE düzen: nötr zemin + yol şeridi + plaka elipsleri + kale düzlüğü kutusu (yazı yok)
-#   <p>_oyun_alani.png     şimdiki sahne, 16:9 ve 19,5:9 görüş bandı dışı karartılmış (oyun alanı ortada)
+#   <p>_oyun_alani.jpg     şimdiki sahne, 16:9 ve 19,5:9 görüş bandı dışı karartılmış (oyun alanı ortada)
 #   <p>_simdiki.jpg        şimdiki sahne (kıyas)
 #   (plaka stil referansı: araclar/harita_stil.py -> s8t_stil_plaka_yol.jpg)
 #   <p>_yol_maske.png / <p>_plaka_maske.png  ikili maskeler (bağlama ölçümü için); <p>_duzen.json  koordinatlar (piksel + dünya)
@@ -58,8 +58,10 @@ def yazi(dr, xy, t, boy=40, renk=(255, 255, 255)):
 def plaka_elips(x, y, k=1.0):
     cx, cy = px(x, y + 24); return (cx - PLAKA[0] * F / 2 * k, cy - PLAKA[1] * F / 2 * k, cx + PLAKA[0] * F / 2 * k, cy + PLAKA[1] * F / 2 * k)
 
-def uret(anahtar, klasor, onek):
+def uret(anahtar, klasor, onek, alan=None, ex=None):
     V = HD.veri(); d = V[anahtar]; os.makedirs(klasor, exist_ok=True)
+    if alan: d = dict(d, alan=list(alan))
+    if ex is not None: d = dict(d, ex=ex)
     sahne = Image.open(os.path.join(KOK, 'assets', d['img'] + '.webp')).convert('RGB')
     if sahne.size != (W_PX, H_PX): sahne = sahne.resize((W_PX, H_PX), Image.LANCZOS)
     yol = yol_noktalari(d); kk = kale_kutusu(d)
@@ -73,7 +75,7 @@ def uret(anahtar, klasor, onek):
     for ad, sn, ren in SIN:
         b = bandlar[ad][1]; dr.rectangle(b, outline=ren + (255,), width=6); yazi(dr, (max(10, b[0]) + 10, max(10, b[1]) + 6 + 44 * [s[0] for s in SIN].index(ad)), ad + ' gorus', 38, ren)
     ax, ay = d['ankraj'] or d['castle']; cx, cy = px(ax, ay); dr.ellipse((cx - 20, cy - 20, cx + 20, cy + 20), outline=(255, 230, 0, 255), width=8)
-    Image.alpha_composite(im, ov).convert('RGB').save(os.path.join(klasor, onek + '_ref_duzen.png'))
+    ref = Image.alpha_composite(im, ov).convert('RGB'); ref.resize((1536, 1024), Image.LANCZOS).save(os.path.join(klasor, onek + '_ref_duzen_1536.jpg'), quality=90)
     # 2) sadece düzen
     t = Image.new('RGB', (W_PX, H_PX), (58, 62, 66)); dt = ImageDraw.Draw(t)
     for c in yol: serit(dt, c, YOL_GEN, (176, 142, 100))
@@ -85,11 +87,10 @@ def uret(anahtar, klasor, onek):
     ia = np.asarray(sahne).astype(np.float32); m = np.full((H_PX, W_PX), 0.35, np.float32)
     for ad in ('16:9', '19,5:9'):
         b = bandlar[ad][0]; m[int(b[1]):int(b[3]), int(b[0]):int(b[2])] = 1.0
-    Image.fromarray((ia * m[..., None]).astype(np.uint8)).save(os.path.join(klasor, onek + '_oyun_alani.png'))
+    oa = Image.fromarray((ia * m[..., None]).astype(np.uint8)); oa.resize((1536, 1024), Image.LANCZOS).save(os.path.join(klasor, onek + '_oyun_alani_1536.jpg'), quality=90)
     # 4) şimdiki sahne ve ChatGPT için 1536x1024 kopyalar
     sahne.save(os.path.join(klasor, onek + '_simdiki.jpg'), quality=88)
-    for ad in ('ref_duzen', 'duzen_temiz', 'oyun_alani'):
-        Image.open(os.path.join(klasor, f'{onek}_{ad}.png')).resize((1536, 1024), Image.LANCZOS).save(os.path.join(klasor, f'{onek}_{ad}_1536.jpg'), quality=90)
+    Image.open(os.path.join(klasor, f'{onek}_duzen_temiz.png')).resize((1536, 1024), Image.LANCZOS).save(os.path.join(klasor, f'{onek}_duzen_temiz_1536.jpg'), quality=90)
     # 5) stil referansı: tam harita üzerinde oyundaki plaka sprite'ı
     # N186: stil referansı artık harita_stil.py (s8 tam oyun içi kesiti); düz-disk bileşimi (stil_plaka) kullanılmaz
     # 6) maskeler + json
@@ -116,7 +117,8 @@ def stil_plaka(V, klasor, onek, harita='harita_stage7_tam'):
     pl.save(os.path.join(klasor, onek + '_stil_plaka_sprite.png'))
 
 if __name__ == '__main__':
-    a = [x for x in sys.argv[1:] if not x.startswith('--')]
+    a = [x for i, x in enumerate(sys.argv[1:]) if not x.startswith('--') and sys.argv[i] not in ('--oneki', '--alan')]
     anahtar = a[0] if a else 'harita_stage12_donus'; klasor = a[1] if len(a) > 1 else os.path.join(KOK, 'notlar', 'inceleme', 'paket11', '11c1')
     onek = sys.argv[sys.argv.index('--oneki') + 1] if '--oneki' in sys.argv else 's12d'
-    b = uret(anahtar, klasor, onek); print({k: [round(v) for v in x[1]] for k, x in b.items()})
+    al = [int(x) for x in sys.argv[sys.argv.index('--alan') + 1].split(',')] if '--alan' in sys.argv else None
+    b = uret(anahtar, klasor, onek, al); print({k: [round(v) for v in x[1]] for k, x in b.items()})

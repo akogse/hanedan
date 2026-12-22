@@ -154,3 +154,20 @@ Belgeler: `magaza/kosullar.md`, `magaza/gizlilik.md`, `magaza/uyum_listesi.md`, 
 7. **OpenAI (ChatGPT görselleri) ve ElevenLabs ticari kullanım koşulları** güncel metninden doğrula, "doğrulandı + tarih" yaz (`lisanslar.md` §3-4).
 8. **Marka:** USPTO/EUIPO/TÜRKPATENT/mağaza adı sorgularını yap (`marka.md` §4); en yakın rakip "Dynasty War: Tower Defense". Ad değişir mi kararı sorgu sonucuna göre.
 9. **PrivacyInfo.xcprivacy / App Privacy:** Sentry kurulum kimliği (Identifiers) ve AdMob kalemleri formda nasıl işaretlenecek (`uyum_listesi.md` tutarsızlık 4).
+
+## Tasarım kararı: s14 dönüş (bölüm 27/28) oyun alanı bandı 1356 birim (N186, ölçüler araclar/harita_genislet.sinif_hesap ile)
+
+Durum: `alan` [-36, 1320]. Gerçek içerik: yuvalar y 279..1047 (+120/-60 payla 159..1107 = 948 birim); bandı şişiren şey alt kolun yolu (yol 3, başlangıç y=1386, haritanın altından girer; 1110 altında kalan 276 birim) ve üst kol başlangıcı y=34. Yani 1356'nın ~400'ü yürüyüş yolunun harita dışı/kenar parçası.
+
+Yan yana ölçü (her hücre: yan düz şerit px / üst-alt kesik %; 4:3, 16:9, 19,5:9, 21:9):
+
+| seçenek | alan | ex | 4:3 | 16:9 | 19,5:9 | 21:9 | bedel |
+|---|---|---|---|---|---|---|---|
+| 0 mevcut | [-36,1320] | 0 | 273 / 20,6 | 192 / 27,4 | 253 / 38,9 | 300 / 41,7 | her ekranda şerit ve oyun alanı ekranın %20-40'ı kadar kesilir |
+| A band düzeltme (alanY) | [60,1110] | 0 | 0 / 0 | 60 / 6,3 | 253 / 21,1 | 300 / 24,7 | kod/veri: yalnız `alan`; alt kol girişinin ilk 276 birimi alt menünün arkasında kalır (düşman menü altından çıkar; yürüyüş/denge DEĞİŞMEZ) |
+| A2 | [120,1110] | 0 | 0 / 0 | 0 / 0,6 | 207 / 16,4 | 300 / 20,1 | üst kol başlangıcı (y=34..120) üst çubuğun altında kalır; üst çubuk altında düşman girişi görünmez |
+| C yeniden yerleşim (yol/yuva) | [100,1130] | 0 | 0 / 0 | 0 / 4,5 | 248 / 19,6 | 300 / 23,2 | alt kolun başlangıcı kısaltılır (y 1386 -> ~1150): yürüyüş ~%15 kısalır, bot32 denge koşusu ŞART; geniş ekran şeridi yine kalır |
+| B yalnız genişletme | [-36,1320] | 424 | 0 / 5,9 | 0 / 14,0 | 66 / 11,9 | 142 / 9,6 | görsel 4768x2048; oyun alanı yine kesik (%12-14): tek başına yetmez |
+| **A + ex 200** | [60,1110] | 200 | 0 / 0 | 0 / 0 | 0 / 0,6 | 76 / 5,0 | band düzeltme + hafif genişletme (3872x2048); 19,5:9'a kadar şeritsiz |
+
+ÖNERİ: A + ex 200. Neden: yürüyüş/denge verisine dokunmaz (C'nin tersine bot koşusu gerekmez), görsel isteği 424 yerine 200 (en küçük genişletme), 19,5:9'da şeritsiz. Karşı ölçü: alt kol girişi menü arkasından başlar; `harita_ekran.py` ile 19,5:9 karesinde girişin görünüp görünmediği 1:1 bakılır, gerekirse alan alt sınırı 1150'ye çekilir. Onay: inceleyen. Boyama (11c-2 Gün-1 #1) alanın bu kararına göre tuval bandı olarak hazırlandı (`paket11/11c2/s14d/`).

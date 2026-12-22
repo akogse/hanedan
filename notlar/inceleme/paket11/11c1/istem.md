@@ -6,7 +6,7 @@ Tek görsel, tek amaç: "yol sahneye boyanmış tek resim" mümkün mü? TUTARSA
 1. **`s12d_simdiki.jpg`** (şimdiki sahne; atmosfer, kış, gökyüzü, uzaktaki sur, çit hatları KORUNACAK referanstır)
 2. **`s12d_duzen_temiz_1536.jpg`** (SADECE DÜZEN: kahverengi şerit = yol, gri elipsler = 20 taş plaka yeri, büyük kutu = yolun bittiği kale önü düzlüğü. Bu bir kılavuzdur, sahnede ÇİZİLMEZ: yalnız konumlar)
 3. **`s12d_ref_duzen_1536.jpg`** (aynı düzenin şimdiki sahne üzerinde numaralı hâli + 4 ekran oranının görüş bandı)
-4. **`s8t_stil_plaka_yol.jpg`** (stil referansı, N186: s8 tam haritanın (bölüm 14) oyun içi 1:1 kesiti: boyalı yol + taş halkalı plakalar; merkez = yola en yakın yuva (1434,439, 14. yuva) ile yolun orta noktası, dünya birimi; `s8t_stil_plaka_yol.json`. Kesitteki kahraman, can barı ve kale kenarı referansa dahil DEĞİL, yok say. Önceki düz-disk referans `s12d_stil_plaka.jpg` aynı kusuru öğrettiği için KULLANILMADI ve silindi)
+4. **`s8t_stil_plaka_yol.jpg`** (stil referansı, N186: s8 tam haritanın (bölüm 14) oyun içi 1:1 kesiti: boyalı yol + taş halkalı plakalar; merkez = yola en yakın yuva (1434,439, 14. yuva) ile yolun orta noktası, dünya birimi; `s8t_stil_plaka_yol.json`. Kesitteki kahraman, can barı ve kale kenarı referansa dahil DEĞİL, yok say.)
 İsteğe bağlı: `s12d_oyun_alani_1536.jpg` (16:9 ve 19,5:9 görüş dışı karartılmış: karartılan bant oyuncuya hiç görünmez).
 
 ## İstem (Türkçe)
