@@ -12,9 +12,9 @@ Giriş = yol başlangıcı (sol / sol-üst köşe / sol-alt köşe); dönüşte 
 | s4_tam | 6 | B nehir boyu + köprü darboğazı | sag ust | üst kenar |
 | s3_donus | 7 | D serpantin | sag orta | sol-üst |
 | s4_donus | 7 | B nehir boyu + köprü darboğazı | sag ust | sol-üst, üst kenar |
-| s5_tam | 9 | C sarmal | ust orta | alt kenar |
+| s5_tam | 9 | C sarmal | alt orta | alt kenar |
 | s6_tam | 10 | J bataklık adaları | sag orta | sol-üst |
-| s5_donus | 11 | C sarmal | ust orta | alt kenar, sol |
+| s5_donus | 11 | C sarmal | alt orta | alt kenar, sol |
 | s6_donus | 11 | J bataklık adaları | sag orta | sol-üst |
 | s7_tam | 13 | G halka (plan) | sag orta (plan) | - |
 | s8_tam | 14 | F kıyı/uçurum kenarı (plan) | ust orta (plan) | - |
@@ -29,14 +29,14 @@ Giriş = yol başlangıcı (sol / sol-üst köşe / sol-alt köşe); dönüşte 
 | s11_donus | 23 | E iki giriş Y birleşme (plan) | sag ust (plan) | - |
 | s12_donus | 23 | D serpantin (plan) | sag orta (plan) | - |
 | s13_tam | 25 | H sokaklar/tarla sınırları | sag ust | sol-üst |
-| s14_tam | 26 | F kıyı/uçurum kenarı | sag orta | üst kenar |
+| s14_tam | 26 | F kıyı/uçurum kenarı | sag alt | üst kenar |
 | s13_donus | 27 | H sokaklar/tarla sınırları | sag ust | sol-alt, sol-üst |
-| s14_donus | 27 | F kıyı/uçurum kenarı | sag orta | üst kenar |
+| s14_donus | 27 | F kıyı/uçurum kenarı | sag alt | üst kenar |
 | s15_tam | 29 | I labirent bahçe/mezar sıraları | sag orta | sol |
-| s16_tam | 30 | G halka | sag orta | sol-alt |
+| s16_tam | 30 | G halka | merkez-sag | alt kenar |
 | s15_donus | 31 | I labirent bahçe/mezar sıraları | sag orta | sol, üst kenar |
-| s16_donus | 32 | G halka | sag orta | sol-alt, sol-üst |
+| s16_donus | 32 | G halka | merkez-sag | alt kenar, sol |
 
 Şablon sayıları: A=2, B=2, C=2, D=4, E=2, F=4, G=4, H=4, I=4, J=2, K=2
 
-Denetim: kale konumu 3 farklı (<4): ['sag orta', 'sag ust', 'ust orta']
+Denetim: ihlal yok
