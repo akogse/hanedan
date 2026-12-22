@@ -29,3 +29,9 @@ Ham: origin/paket11b-gelen `paket11b_gelen/` (saydam png). Üretim: `araclar/pak
 
 # KALAN (18:00 sonrası)
 KTX2 üretimi (z_*, yeni ui dosyaları) Actions; amb_uret.yml eşdeğer doğrulama; GPU/perf ve 4 ekranlı geçit; savaş ekranında giriş sancağı çekimi; plaka/çerçeve/rödaj bağlama.
+
+# N182 kalan (kol-baglama)
+- plaka_hap: BAGLI (z3Dilim/Plaka3, kaynak/arayuz.js): brifing "N DALGA" ve zorluk adi hapi, savasta hiz "1x" rozeti. plaka_fiyat_uzun: BAGLI brifing hazine/elmas plakalari (simge sol yuvarlak yuvada). z_fiyat_plakasi kullanimlarina dokunulmadi. Kareler: p11b_brifing_bg2(.jpg, _844.jpg), p11b_menzil_bg2_kirpik2 (1x).
+- rodaj_kemer: BAGLI, MULTIPLY yerine siyah-alfa NORMAL bindirme (RodajNormal, canvas'ta bir kez); kare p11b_kahraman_kem.jpg, siyah dikdortgen yok. KTX2'ye cevrilirse kaynak cizilemez -> rodajsiz devam (null).
+- cerceve9_altin_demir, cerceve9_tas_altin, rozet_daire_buyuk: yer yok / ekran isi (kule karti ve kahraman galerisi kh_kart kullaniyor, rozet icin kalkan rozeti var): BAGLANMADI.
+- Ambiyans (Chrome H.264 cozumu, 8 kare, 320x180): kul %1,53 (hedef 1,5-2), toz %0,60 (0,6-1), koyu toz-kul %1,30 (1-1,5): hedefte; savas karesinde ust uste gorunurluk olcusu YAPILMADI.
