@@ -451,7 +451,7 @@ def zip_yap(ad, video_zip=False):
     ilk = None
     if tur == 'donus':   # N211: dönüş ZIP'i ilk ziyaret resmi (onaylı, gelen/haritaNN_tam.png) olmadan ÜRETİLMEZ
         for kd in (os.path.join(KOK, 'gelen'), os.path.join(KOK, 'notlar', 'inceleme', 'paket11', 'gelen')):
-            for nm in (f'harita{h:02d}_tam_genis_hizali.png', f'harita{h:02d}_tam_genis.png', f'harita{h:02d}_tam.png'):   # N213: 21:9 genisletilmis ilk ziyaret resmi (hizali > ham genis > eski)
+            for nm in (f'harita{h:02d}_tam_genis_hizali.png', f'harita{h:02d}_tam_genis.png', f'harita{h:02d}_tam_v3.png', f'harita{h:02d}_tam.png'):   # N213: 21:9 genisletilmis ilk ziyaret resmi (hizali > ham genis > eski)
                 if os.path.exists(os.path.join(kd, nm)): ilk = os.path.join(kd, nm); break
             if ilk: break
         if not ilk: print(f'UYARI: {ad} ZIP URETILMEDI: ilk ziyaret resmi gelen/harita{h:02d}_tam.png yok (onayli tam resim gelince tekrar calistir)'); return None
@@ -465,7 +465,7 @@ def zip_yap(ad, video_zip=False):
     dosya_adi = f'harita{h:02d}_{tur}.png'
     dosyalar = [('kroki_1536_arazi.png', '1_tasarim_kilavuzu.png'), ('kale_referans.png', '2_kale.png'), ('stil_plaka_yol_s8t.jpg', '3_plaka_ve_yol_stili.jpg'), ('atmosfer_1536.jpg', '4_atmosfer.jpg')]
     if ilk: dosyalar.append((ilk, '5_ilk_ziyaret_resmi.png'))
-    ilk_not = (f'\n   5. dosya = {os.path.basename(ilk)}: ilk ziyaretin 21:9 genişletilmiş onaylı resmi' + (' (HAM genişletme, hizalı sürüm değil; kroki 21:9 tuvalle aynı ölçekte, orta %80 özgün resim)' if 'hizali' not in os.path.basename(ilk) else '') + '; dönüşte arazi, yol ve plaka yerleri AYNI kalır, yalnız an/olay değişir.' if ilk else '')
+    ilk_not = (f'\n   5. dosya = {os.path.basename(ilk)}: ilk ziyaretin onaylı resmi' + (' (21:9 genişletilmiş, HAM: hizalı sürüm değil; kroki 21:9 tuvalle aynı ölçekte, orta %80 özgün resim)' if 'genis' in os.path.basename(ilk) and 'hizali' not in os.path.basename(ilk) else '') + '; dönüşte arazi, yol ve plaka yerleri AYNI kalır, yalnız an/olay değişir.' if ilk else '')
     sira = '\n'.join(f'   {b.split("_")[0]}) {b}' for _, b in dosyalar)
     oku = f"""HARİTA {h} — {ad_tr.replace('i', 'İ').upper()} ({ad_en})
 
@@ -507,13 +507,13 @@ def sefer_bolumleri(h, tur):
 def uret(ad, olc_only=False, zorla=False):
     t0 = time.time(); m = re.match(r's(\d+)_(tam|donus)$', ad); h = int(m.group(1)); tur = m.group(2)
     S, V, kat = spec_yukle(h, tur); yol0 = yollar(S, V); yol = uzat(yol0); kb, avlu = kale_kutu(S)
-    ozel = bool(V.get('kollar') or V.get('kollar_ek'))   # G8e: dönüşe özel yol -> dönüşe özel yuva (tam yuvası/yolu DOKUNULMAZ)
+    ozel = bool(V.get('kollar') or V.get('kollar_ek')) and not S.get('yuva_birlesik')   # yuva_birlesik: tam+donus yollarinin BIRLESIMINE gore tek yuva takimi (ikisi icin de gecerli)   # G8e: dönüşe özel yol -> dönüşe özel yuva (tam yuvası/yolu DOKUNULMAZ)
     spots_dosya = os.path.join(TASARIM, f's{h}_donus_yuva.json' if tur == 'donus' and ozel else f's{h}_yuva.json')
     t1 = time.time()
     if os.path.exists(spots_dosya) and not S.get('yuva_yeniden'): spots = [tuple(s) for s in json.load(open(spots_dosya))]; nc = -1   # tam ve dönüş AYNI yuva: ilk üretim kilitlenir
     else:
         for tohum in range(7, 7 + S.get('yuva_tohum_say', 8)):   # yuva kalitesi (G8c gereksiz/pay) tutmazsa sonraki tohum
-            spots, nc = yerlestir(S, V, kat, yol0, kb, tohum); rr = olc(S, V, kat, yol, spots, kb, tur, h, yol0)
+            spots, nc = yerlestir(S, V, kat, (dict(yol0, **yollar(S, S['donus'])) if S.get('yuva_birlesik') else yol0), kb, tohum); rr = olc(S, V, kat, yol, spots, kb, tur, h, yol0)
             if not any(('yuva' in x or 'G8c' in x) for x in rr['ihlal']): break
             print('yuva tohum', tohum, 'olmadi:', [x for x in rr['ihlal'] if 'yuva' in x or 'G8c' in x])
         json.dump(spots, open(spots_dosya, 'w'))
