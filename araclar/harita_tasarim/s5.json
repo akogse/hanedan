@@ -1,5 +1,5 @@
 {
- "_aciklama": "s5 (Firtina Tepesi / Simsek Sirti): ONAYLI ilk ziyaret resmi harita05_tam.png ile AYNI arazi ve yol (yol resimden elle izlendi: x=1.5*px, y=1.5*py-240; yaricap>=120 icin sag U-donusu tam yaricapli yay); donus = ayni arazi, yeni guney kolu. Hikaye figursuz (G9b).",
+ "_aciklama": "s5 (Firtina Tepesi / Simsek Sirti): ONAYLI ilk ziyaret resmi harita05_tam.png ile AYNI arazi ve yol (yol resimden elle izlendi: x=1.5*px, y=1.5*py-240; yaricap>=120 icin sag U-donusu tam yaricapli yay); donus = ayni arazi, yeni guney kolu. Hikaye figursuz (G9b). N246: donus yeni kol 'guney' = alt kenarin SAG kisminden girip kalenin altindan batiya uzun yol, sol alt kavis, kopru oncesi katilir; yuva elle (satir+ikinci sira; arazi katmanlari alt sagi kapatir); bot b12 zirh normalde dusuyor -> yuva_bot_kanit YOK (kroki_oneri_s5_donus.md).",
  "zemin": [
   70,
   66,
@@ -11,7 +11,7 @@
  ],
  "kale_g": 440,
  "yuva_n": 12,
- "yuva_min": 10,
+ "yuva_min": 9,
  "yuva_deneme": 400,
  "kollar": {
   "ana": [
@@ -1186,21 +1186,21 @@
   "an_en": "stormy night, purple lightning, driving rain",
   "an_en_kisa": "a violent stormy night on a moor ridge, purple lightning on the standing stones, the watchtower burning in the rain",
   "yer_en": "Thunder Ridge",
-  "hikaye_en": "The same moor ridge on a stormy night, now Thunder Ridge: the lone stone watchtower on its rocky rise burns in the rain, flames roaring in its beacon basket and thick smoke streaming sideways, while purple lightning forks into the ring of standing stones on the crest and sets the heather smouldering. The eagle nests below the tower are empty and scattered, feathers whirling in the wind. The old road still climbs the moor, but this time a second, deeply rutted trail with dropped torch stubs and broken spears comes up out of the dark foothills at the bottom edge and joins the road just before the castle's stone bridge.",
+  "hikaye_en": "The same moor ridge on a stormy night, now Thunder Ridge: the lone stone watchtower on its rocky rise burns in the rain, flames roaring in its beacon basket and thick smoke streaming sideways, while purple lightning forks into the ring of standing stones on the crest and sets the heather smouldering. The eagle nests below the tower are empty and scattered, feathers whirling in the wind. The old road still climbs the moor, but this time a second, deeply rutted trail with dropped torch stubs and broken spears enters at the bottom edge at the lower right, runs west along the foot of the eagle rocks below the castle, curls around the dark foothills at the lower left and joins the road just before the castle's stone bridge.",
   "odak_en": "THE BURNING WATCHTOWER on its rocky rise at the right of the middle of the moor, flames roaring from its beacon basket, smoke streaming sideways in the rain, a violet lightning flash lighting the stones and scattering rain across the scene. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Sag ortada kayalik yukseltide yanan gozcu kulesi: isaret sepetinde kukreyen alev, yana akan duman, yagmurda mor simsek isigi.",
   "ikincil_en": [
    "LIGHTNING ON THE STANDING STONES at the upper right: a purple fork striking the ring, scorched heather, steam and drifting smoke.",
-   "THE SECOND TRAIL: a muddy deeply rutted track coming up from the dark foothills at the bottom edge, dropped torch stubs, broken spears and puddles reflecting the lightning along it, clearly visible (the new road arm).",
+   "THE SECOND TRAIL: a muddy deeply rutted track entering at the bottom edge at the lower right, running west along the foot of the eagle rocks below the castle and curling around the dark foothills at the lower left, dropped torch stubs, broken spears and puddles reflecting the lightning along it, clearly visible (the new road arm).",
    "THE EMPTY EAGLE NESTS on the rocks below the tower, scattered twigs and feathers whirling in the gale, a torn blue-and-gold pennant on a pole beside the road."
   ],
   "ikincil_tr": [
    "sag ustte dikili taslara dusen mor simsek, yanik funda, buhar ve duman",
-   "alt kenardaki karanlik etekten gelen derin tekerlek izli camurlu yeni iz: dusmus mesale kutukleri, kirik mizraklar, simsegi yansitan su birikintileri (yeni yol kolu)",
+   "alt kenarin sag kisminden girip kalenin altindan batiya giden, sol alt eteklerde kivrilan derin tekerlek izli camurlu yeni iz: dusmus mesale kutukleri, kirik mizraklar, simsegi yansitan su birikintileri (yeni yol kolu)",
    "kulenin altinda bos kartal yuvalari, firtinada savrulan tuy ve dal, yol kenarinda yirtik mavi-altin flama"
   ],
-  "ozet_tr": "Simsek Sirti: ayni funda sirti, firtina gecesi. Odak: yagmurda yanan gozcu kulesi, yana akan duman, mor simsek. Ikincil: dikili taslara dusen simsek, alt kenardan gelen tekerlek izli yeni iz, bos kartal yuvalari. YENI KOL (G8e): ikinci kol alt kenardan girer, karanlik eteklerden cikip kalenin tas koprusunden hemen once ana yola katilir. Yol ilk ziyaretle AYNI. Kale = firtina sprite'i.",
-  "tek_cumle_tr": "Gozcu kulesi yaniyor, simsek dikili taslari vuruyor; bu kez kaleye alt kenardaki karanlik iz de cikiyor.",
+  "ozet_tr": "Simsek Sirti: ayni funda sirti, firtina gecesi. Odak: yagmurda yanan gozcu kulesi, yana akan duman, mor simsek. Ikincil: dikili taslara dusen simsek, alt kenardan gelen tekerlek izli yeni iz, bos kartal yuvalari. YENI KOL (G8e): ikinci kol alt kenarin sag kisminden girer, kalenin altindan batiya uzun bir yol izler, sol alt eteklerde genis bir kavisle donup kalenin tas koprusunden hemen once ana yola katilir. Yol ilk ziyaretle AYNI. Kale = firtina sprite'i.",
+  "tek_cumle_tr": "Gozcu kulesi yaniyor, simsek dikili taslari vuruyor; bu kez kaleye alt kenarin sagindan gelen karanlik iz de cikiyor.",
   "isik_en": "Purple lightning flashes and cold storm light from the UPPER LEFT, hard short shadows falling to the lower right (the same as the castle sprite); warm light only at flames.",
   "video_en": [
    "purple lightning flickers over the standing stones",
@@ -1220,53 +1220,82 @@
    "guney": {
     "bas": [
      [
-      470,
+      1950,
       1500
      ],
      [
-      485,
-      1330
+      1940,
+      1300
      ],
      [
-      500,
+      1880,
       1150
      ],
      [
-      505,
-      1097
+      1750,
+      1070
      ],
      [
-      512,
+      1550,
+      1042
+     ],
+     [
+      1300,
+      1048
+     ],
+     [
+      1100,
+      1100
+     ],
+     [
+      850,
+      1185
+     ],
+     [
+      620,
+      1218
+     ],
+     [
+      470,
+      1215
+     ],
+     [
+      380,
+      1190
+     ],
+     [
+      320,
+      1130
+     ],
+     [
+      305,
       1050
      ],
      [
-      520,
-      1007
-     ],
-     [
-      533,
+      330,
       970
      ],
      [
-      551,
-      939
+      390,
+      915
      ],
      [
-      575,
-      913
+      460,
+      885
      ],
      [
-      607,
-      894
+      550,
+      875
      ],
      [
-      648,
-      882
+      652,
+      872
      ]
     ],
-    "katil": 234
+    "katil": 233
    }
   },
-  "yol_en": "TWO road arms: the MAIN arm enters at the BOTTOM edge near the lower left corner, climbs the left side, runs east along the crest, turns back west through the middle and curls down to the castle's stone bridge; the SECOND arm (a new rutted trail) enters at the BOTTOM edge near the lower centre-left, rises through the foothills and merges softly into the main road just before the stone bridge; no other junctions, no crossings"
+  "yol_en": "TWO road arms: the MAIN arm enters at the BOTTOM edge near the lower left corner, climbs the left side, runs east along the crest, turns back west through the middle and curls down to the castle's stone bridge; the SECOND arm (a new rutted trail) enters at the BOTTOM edge at the lower right, climbs a little and runs west along the foot of the eagle rocks below the castle, sweeps in one wide round bend around the lower left foothills and comes back east and up to merge softly into the main road just before the castle's stone bridge; no other junctions, no crossings",
+  "yol_tr": "İki yol kolu alt kenardan girer: ana kol alt kenarın sol kısmından, ikinci kol alt kenarın sağ kısmından. Ana kol sol yanı çıkıp tepe sırtında doğuya gider, ortadan batıya dönüp kalenin taş köprüsüne varır; ikinci kol kalenin altından batıya uzun bir yol izler, sol alt eteklerde geniş bir kavisle dönüp köprüden hemen önce ana yola katılır."
  }
 }
