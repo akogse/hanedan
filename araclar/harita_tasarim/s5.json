@@ -1,5 +1,5 @@
 {
- "_aciklama": "s5 (Fırtına Tepesi / Şimşek Sırtı): ortak arazi+yol+yuva, iki an (tam: alacakaranlık, kuzgun sürüsü; dönüş: fırtına gecesi, haydut ve kurt akını). Hikâye: araclar/hikaye32.py (9, 11, 12) + hikaye_dolgu.json '10' (G9 taslağı bu kolda, inceleyen onaylar).",
+ "_aciklama": "s5 (Fırtına Tepesi / Şimşek Sırtı): ortak arazi+yol+yuva, iki an (tam: alacakaranlık, kuzgun siluetleri; dönüş: fırtına gecesi, haydut ve kurt akını). Hikâye: araclar/hikaye32.py (9, 11, 12) + hikaye_dolgu.json '10' (G9 taslağı bu kolda, inceleyen onaylar).",
  "zemin": [
   70,
   66,
@@ -7,11 +7,11 @@
  ],
  "ankraj": [
   1100,
-  540
+  820
  ],
  "kale_g": 440,
  "yuva_n": 12,
- "yuva_min": 12,
+ "yuva_min": 9,
  "yuva_deneme": 1500,
  "kollar": {
   "ana": [
@@ -20,196 +20,112 @@
     1100
    ],
    [
-    123,
-    981
+    110,
+    950
    ],
    [
-    165,
-    862
+    130,
+    700
    ],
    [
-    208,
-    743
+    190,
+    400
    ],
    [
-    250,
-    624
+    290,
+    160
    ],
    [
-    293,
-    505
+    520,
+    120
    ],
    [
-    335,
-    386
+    900,
+    115
    ],
    [
-    378,
-    267
+    1300,
+    120
    ],
    [
-    448,
-    152
+    1650,
+    125
    ],
    [
-    557,
-    74
+    1970,
+    120
    ],
    [
-    689,
-    47
+    2055,
+    140
    ],
    [
-    810,
-    47
+    2117,
+    195
    ],
    [
-    931,
-    47
+    2140,
+    270
    ],
    [
-    1052,
-    47
+    2117,
+    345
    ],
    [
-    1172,
-    47
+    2055,
+    400
    ],
    [
-    1293,
-    47
+    1970,
+    420
    ],
    [
-    1414,
-    46
+    1650,
+    420
    ],
    [
-    1535,
-    46
+    1300,
+    425
    ],
    [
-    1656,
-    46
+    900,
+    425
    ],
    [
-    1777,
-    46
+    520,
+    460
    ],
    [
-    1866,
-    60
+    380,
+    550
    ],
    [
-    1946,
-    101
+    330,
+    715
    ],
    [
-    2009,
-    165
+    400,
+    830
    ],
    [
-    2050,
-    245
+    580,
+    940
    ],
    [
-    2064,
-    334
+    760,
+    950
    ],
    [
-    2049,
-    423
+    900,
+    938
    ],
    [
-    2015,
-    529
-   ],
-   [
-    1980,
-    634
-   ],
-   [
-    1945,
-    739
-   ],
-   [
-    1920,
-    784
-   ],
-   [
-    1881,
-    816
-   ],
-   [
-    1832,
-    832
-   ],
-   [
-    1713,
-    846
-   ],
-   [
-    1594,
-    861
-   ],
-   [
-    1474,
-    875
-   ],
-   [
-    1355,
-    890
-   ],
-   [
-    1236,
-    905
-   ],
-   [
-    1116,
-    919
-   ],
-   [
-    997,
-    934
-   ],
-   [
-    944,
-    931
-   ],
-   [
-    895,
-    911
-   ],
-   [
-    856,
-    875
-   ],
-   [
-    832,
-    828
-   ],
-   [
-    824,
-    776
-   ],
-   [
-    835,
-    724
-   ],
-   [
-    863,
-    679
-   ],
-   [
-    905,
-    646
-   ],
-   [
-    1002,
-    593
+    1000,
+    863
    ],
    [
     1100,
-    540
+    820
    ]
   ]
  },
@@ -228,35 +144,11 @@
     ],
     [
      2304,
-     30
-    ],
-    [
-     1700,
-     70
-    ],
-    [
-     1450,
-     80
-    ],
-    [
-     1200,
-     50
-    ],
-    [
-     900,
-     70
-    ],
-    [
-     500,
-     60
-    ],
-    [
-     200,
-     80
+     0
     ],
     [
      0,
-     60
+     0
     ]
    ],
    "renk": [
@@ -272,27 +164,19 @@
    "nokta": [
     [
      0,
-     985
+     1000
     ],
     [
-     500,
-     975
-    ],
-    [
-     1000,
-     995
+     800,
+     1005
     ],
     [
      1500,
-     985
-    ],
-    [
-     1900,
-     995
+     1000
     ],
     [
      2304,
-     985
+     1000
     ],
     [
      2304,
@@ -315,160 +199,20 @@
    "tip": "poly",
    "nokta": [
     [
-     1000,
-     230
+     1040,
+     640
     ],
     [
-     1540,
-     230
+     1500,
+     640
     ],
     [
-     1580,
-     700
+     1520,
+     880
     ],
     [
-     1000,
-     700
-    ]
-   ],
-   "renk": [
-    110,
-    100,
-    105
-   ],
-   "engel": "plaka"
-  },
-  {
-   "ad": "kale_tepesi",
-   "tip": "poly",
-   "nokta": [
-    [
-     1000,
-     230
-    ],
-    [
-     1540,
-     230
-    ],
-    [
-     1580,
-     700
-    ],
-    [
-     1000,
-     700
-    ]
-   ],
-   "renk": [
-    110,
-    100,
-    105
-   ],
-   "engel": "plaka"
-  },
-  {
-   "ad": "kale_tepesi",
-   "tip": "poly",
-   "nokta": [
-    [
-     1000,
-     230
-    ],
-    [
-     1540,
-     230
-    ],
-    [
-     1580,
-     700
-    ],
-    [
-     1000,
-     700
-    ]
-   ],
-   "renk": [
-    110,
-    100,
-    105
-   ],
-   "engel": "plaka"
-  },
-  {
-   "ad": "kale_tepesi",
-   "tip": "poly",
-   "nokta": [
-    [
-     1000,
-     230
-    ],
-    [
-     1540,
-     230
-    ],
-    [
-     1580,
-     700
-    ],
-    [
-     1000,
-     700
-    ]
-   ],
-   "renk": [
-    110,
-    100,
-    105
-   ],
-   "engel": "plaka"
-  },
-  {
-   "ad": "kale_tepesi",
-   "tip": "poly",
-   "nokta": [
-    [
-     1300,
-     230
-    ],
-    [
-     1840,
-     230
-    ],
-    [
-     1880,
-     700
-    ],
-    [
-     1300,
-     700
-    ]
-   ],
-   "renk": [
-    110,
-    100,
-    105
-   ],
-   "engel": "plaka"
-  },
-  {
-   "ad": "kale_tepesi",
-   "tip": "poly",
-   "nokta": [
-    [
-     1000,
-     230
-    ],
-    [
-     1540,
-     230
-    ],
-    [
-     1580,
-     700
-    ],
-    [
-     1000,
-     700
+     1040,
+     880
     ]
    ],
    "renk": [
@@ -482,10 +226,10 @@
    "ad": "gozcu_kulesi_tepesi",
    "tip": "elips",
    "nokta": [
-    775,
-    395,
-    110,
-    65
+    1755,
+    705,
+    125,
+    75
    ],
    "renk": [
     100,
@@ -495,14 +239,14 @@
    "engel": "kacin"
   }
  ],
- "arazi_en": "a wind-swept heather moor hill: purple heather, grey rock outcrops and a few bent dead trees fill the top edge and the bottom edge. The castle stands at the top centre on the summit of a broad hill (the castle's courtyard is at the foot of the summit). ONE continuous road enters from the BOTTOM edge at the lower left, climbs the far left side of the moor, runs east along the high crest at the top, comes down the far right side, runs back west along the foot of the moor and then turns up-right onto the hill and winds up to the castle's courtyard from the lower left: a clockwise spiral that circles the whole hill and rises to the castle, no junctions, no crossings. On a low grassy knoll in the middle left, inside the spiral, stands a lone stone watchtower (Storm Hill's old watch post, calm ground around it, plates avoid it); a ring of tall standing stones on a rise to the right of the castle; the open heather inside the circle is calm ground where the tower plates go.",
- "yol_en": "ONE road arm enters from outside the picture at the BOTTOM edge near the lower left, climbs along the left side, runs east across the top of the moor, descends along the right side, runs west along the bottom and then turns up-right onto the hill and rises to the castle at the top centre; a clockwise spiral of about one and a quarter turns, no junctions, no forks, no crossings",
+ "arazi_en": "a wind-swept heather moor hill: purple heather, grey rock outcrops and a few bent dead trees fill the top edge and the bottom edge. The castle stands at the bottom centre on a low rise. ONE continuous road enters from the BOTTOM edge at the lower left, climbs the far left slope of the moor, runs east along the high crest at the top, loops around a broad hook at the far right (a wide U-turn), runs back west across the middle of the moor, loops around a second broad hook at the left, and then runs east along the foot of the moor and rises up-right to the castle's gate from the lower left: a serpentine with two wide hooks, no junctions, no forks, no crossings. On a low grassy knoll at the right inside the lower loop stands a lone stone watchtower (Storm Hill's old watch post, calm ground around it, plates avoid it); a ring of tall standing stones on a rise near the top right; the open heather between the legs of the road is calm ground where the tower plates go.",
+ "yol_en": "ONE road arm enters from outside the picture at the BOTTOM edge near the lower left, climbs along the left side, runs east across the top of the moor, turns back in a wide hook at the right, runs west across the middle, turns back in a wide hook at the left and runs east along the bottom to the castle's gate at the bottom centre, rising up-right at the end; a serpentine with two wide hooks, no junctions, no forks, no crossings",
  "tam": {
   "odak": [
-   660,
-   330,
-   890,
-   460
+   1640,
+   640,
+   1870,
+   770
   ],
   "odak_renk": [
    60,
@@ -510,16 +254,16 @@
    200
   ],
   "kale_hava": null,
-  "an_tr": "alacakaranlık, kuzgun sürüsü (ilk ziyaret)",
+  "an_tr": "alacakaranlık, kuzgun siluetleri (ilk ziyaret)",
   "an_en": "heavy dusk, storm clouds gathering, a last gold shaft low on the ridge",
   "an_en_kisa": "a heavy purple dusk on a heather moor with a lone watchtower and a gathering flock of ravens, uneasy and watchful",
   "yer_en": "Storm Hill",
   "hikaye_en": "Storm Hill at dusk, the day the ravens come: the lone stone watchtower of the hill stands on its knoll, its beacon basket lit, while a dark flock of ravens gathers in the clouds above it and circles in a spiral; a last gold shaft of light falls on the tower and the heather. The mountain eagles' aerie, a few big empty nests on the rocks, stands below the tower.",
-  "odak_en": "the LONE STONE WATCHTOWER on its grassy knoll in the middle left inside the spiral with its beacon basket burning, a huge dark flock of ravens spiralling above it in the storm clouds and one gold shaft of light on its stones. It must be the brightest, largest readable thing in the picture.",
-  "odak_tr": "Çimenli tepecikte yalnız taş gözcü kulesi (sol orta, sarmalın içinde): yanan işaret ateşi, üstünde fırtına bulutlarında spiral çizen kuzgun sürüsü, taşlara tek altın ışık huzmesi.",
+  "odak_en": "the LONE STONE WATCHTOWER on its grassy knoll at the lower right inside the loop of the road with its beacon basket burning, a huge dark flock of ravens spiralling above it in the storm clouds and one gold shaft of light on its stones. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Çimenli tepecikte yalnız taş gözcü kulesi (sağ alt, yol kıvrımının içinde): yanan işaret ateşi, üstünde fırtına bulutlarında spiral çizen kuzgun siluetleri, taşlara tek altın ışık huzmesi.",
   "ikincil_en": [
    "THE EAGLE AERIE: three big nests on rock ledges near the tower with a few feathers (nests only, no birds near the road).",
-   "THE RING OF STANDING STONES on the rise to the right of the castle, dark against the sky, a few ravens perched on them.",
+   "THE RING OF STANDING STONES on the rise near the top right, dark against the sky, a few ravens perched on them.",
    "BENT DEAD TREES AND HEATHER blown flat by the wind, a torn blue-and-gold pennant on a pole beside the road."
   ],
   "ikincil_tr": [
@@ -527,8 +271,8 @@
    "sağ üstte yükseltideki dikili taş halkası, üstünde birkaç kuzgun",
    "rüzgârda yatan bodur ölü ağaçlar ve funda, yol kenarında yırtık mavi-altın flama"
   ],
-  "ozet_tr": "Fırtına Tepesi: ağır alacakaranlık, kuzgun sürüsü. Odak: yalnız taş gözcü kulesi (yanan işaret ateşi, üstünde dönen kuzgunlar; sol orta). İkincil: kartal yuvası, dikili taşlar, rüzgârda yatan fundalar. Yol alt kenardan girer, tepeyi saat yönünde dolanarak (sol yan, üst sırt, sağ yan, alt etek) yükselir ve üst ortadaki kaleye sol alttan varır. Kale = tepenin gözcü kalesi (G10).",
-  "tek_cumle_tr": "Gökyüzü kararıyor: kuzgun sürüsü gözcü kulesinin üstünde dönüyor, kartallar yuvalarında bekliyor.",
+  "ozet_tr": "Fırtına Tepesi: ağır alacakaranlık, kuzgun siluetleri. Odak: yalnız taş gözcü kulesi (yanan işaret ateşi, üstünde dönen kuzgunlar; sağ alt). İkincil: kartal yuvası, dikili taşlar, rüzgârda yatan fundalar. Yol alt kenardan girer, sol yamaçtan çıkar, üst sırtta doğuya gider, sağda geniş çengelle döner, ortada batıya, solda ikinci çengelle döner ve alt etekten doğuya giderek alt ortadaki kaleye sol alttan varır. Kale = tepenin gözcü kalesi (G10).",
+  "tek_cumle_tr": "Gökyüzü kararıyor: uzak kuzgun siluetleri gözcü kulesinin üstünde dönüyor, kartallar yuvalarında bekliyor.",
   "isik_en": "One last low gold light from the UPPER LEFT under heavy storm clouds, long soft shadows falling to the lower right (the same as the castle sprite).",
   "video_en": [
    "ravens spiral slowly above the watchtower",
@@ -547,10 +291,10 @@
  },
  "donus": {
   "odak": [
-   660,
-   330,
-   890,
-   460
+   1640,
+   640,
+   1870,
+   770
   ],
   "odak_renk": [
    60,
@@ -562,20 +306,20 @@
   "an_en": "stormy night, purple lightning, rain",
   "an_en_kisa": "a violent stormy night on a burning moor ridge, lightning on the standing stones, paw prints and dropped torches on the trail",
   "yer_en": "Thunder Ridge",
-  "hikaye_en": "The same moor ridge on a stormy night, now Lightning Ridge: the watchtower on its knoll burns and smokes in the rain while purple lightning forks into the ring of standing stones in the upper right and sets the heather smouldering. Garrik's raid has left its marks: a red-claw banner is planted on the tower's knoll beside an empty chain and a huge iron ring, the Great Wolf's tether. The old road still climbs the moor, but this time a second trodden trail with torch stubs and paw prints comes down off the dark ridge at the upper left and joins the road at the top of the crest.",
-  "odak_en": "THE BURNING WATCHTOWER ON ITS KNOLL in the middle left inside the spiral, under the rain, flames in its top, a red-claw banner planted beside it and a heavy empty chain on an iron stake (the Great Wolf is NOT shown), a purple lightning flash lighting the scene. It must be the brightest, largest readable thing in the picture.",
-  "odak_tr": "Yağmurda tepecikte yanan gözcü kulesi (sol orta, sarmalın içinde): tepede alev, yanında haydut yüzbaşısının kızıl pençe sancağı ve zincirli dev Ulu Kurt, mor yıldırım ışığı.",
+  "hikaye_en": "The same moor ridge on a stormy night, now Lightning Ridge: the watchtower on its knoll burns and smokes in the rain while purple lightning forks into the ring of standing stones in the upper right and sets the heather smouldering. Garrik's raid has left its marks: a red-claw banner is planted on the tower's knoll beside an empty chain and a huge iron ring, the Great Wolf's tether. The old road still climbs the moor, but this time a second trodden trail with torch stubs and paw prints comes in from the left edge of the picture about half-way up the moor and merges into the road on the far left climb.",
+  "odak_en": "THE BURNING WATCHTOWER ON ITS KNOLL at the lower right inside the loop of the road, under the rain, flames in its top, a red-claw banner planted beside it and a heavy empty chain on an iron stake (the Great Wolf is NOT shown), a purple lightning flash lighting the scene. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Yağmurda tepecikte yanan gözcü kulesi (sağ alt, yol kıvrımının içinde): tepede alev, yanında haydut yüzbaşısının kızıl pençe sancağı ve zincirli dev Ulu Kurt, mor yıldırım ışığı.",
   "ikincil_en": [
-   "LIGHTNING ON THE STANDING STONES to the right of the castle: a purple fork striking the ring, scorched heather and steam, drifting smoke.",
-   "THE SECOND TRAIL: a muddy new trail down the dark west flank of the ridge from the upper left, a few dropped torches and large paw prints, the trodden track clearly visible (the new road arm), no creatures or people.",
+   "LIGHTNING ON THE STANDING STONES near the top right: a purple fork striking the ring, scorched heather and steam, drifting smoke.",
+   "THE SECOND TRAIL: a muddy new trail in from the left edge across the dark west flank of the moor, a few dropped torches and large paw prints, the trodden track clearly visible (the new road arm), no creatures or people.",
    "FLATTENED HEATHER AND BROKEN GROUND where the first raid passed: abandoned bandit spears, a torn blue-and-gold pennant, puddles reflecting lightning."
   ],
   "ikincil_tr": [
    "sağ üstte dikili taşlara düşen mor yıldırım, yanık funda, buhar ve duman",
-   "sol üst karanlık sırttan çamurlu yeni patikadan inen haydut ve kurt hattı, çiğnenmiş iz (yeni yol kolu)",
+   "sol kenardan, batı yamacından gelen çamurlu yeni patikadan giren haydut ve kurt hattı, çiğnenmiş iz (yeni yol kolu)",
    "ilk akının geçtiği ezik funda, terk edilmiş haydut mızrakları, yırtık flama, yıldırımı yansıtan su birikintileri"
   ],
-  "ozet_tr": "Şimşek Sırtı: aynı funda sırtı, fırtına gecesi. Odak: yanan gözcü kulesi, kızıl pençe sancağı ve zincirli Ulu Kurt (sol orta, sarmalın içinde). İkincil: dikili taşlara düşen yıldırım, sol üst sırttan inen ikinci haydut-kurt hattı (yeni yol kolu), ezik funda. YENİ KOL (G8e): ikinci kol sol üst köşeden girip batı yamacından iner, ilk köşeden önce ana yola katılır. Arazi ilk ziyaretle AYNI. Kale = fırtına sprite'ı.",
+  "ozet_tr": "Şimşek Sırtı: aynı funda sırtı, fırtına gecesi. Odak: yanan gözcü kulesi, kızıl pençe sancağı ve zincirli Ulu Kurt (sağ alt, yol kıvrımının içinde). İkincil: dikili taşlara düşen yıldırım, sol kenardan giren ikinci haydut-kurt hattı (yeni yol kolu), ezik funda. YENİ KOL (G8e): ikinci kol sol kenardan (yarı yükseklikte) girip sol yamaçta ana yola katılır. Arazi ilk ziyaretle AYNI. Kale = fırtına sprite'ı.",
   "tek_cumle_tr": "Gözcü kulesi yanıyor: Garrik'in haydutları kurtlarla iki yönden, yıldırım altında geliyor.",
   "isik_en": "Purple lightning flashes and cold storm light from the UPPER LEFT, hard short shadows falling to the lower right (the same as the castle sprite); warm light only at flames.",
   "video_en": [
@@ -597,18 +341,14 @@
     "bas": [
      [
       -100,
-      470
+      720
      ],
      [
-      60,
-      470
-     ],
-     [
-      150,
-      480
+      40,
+      720
      ]
     ],
-    "katil": 5
+    "katil": 2
    }
   },
   "yol_en": "TWO road arms: the MAIN arm enters at the BOTTOM edge near the lower left, circles the hill clockwise and rises to the castle at the top centre; the SECOND arm (a new trail) enters at the LEFT edge about half-way up and merges softly into the main road on the far left side of the moor; no other junctions, no crossings",
@@ -616,7 +356,7 @@
  },
  "kuyruk": [],
  "sablon": "C",
- "kale_konum": "ust orta",
+ "kale_konum": "alt orta",
  "giris": "tam: alt kenar (sol alt); donus: alt kenar + sol kenar (yan kol)",
  "giris_ust_alt_kabul": true,
  "alan_kale_say": true,
@@ -624,5 +364,6 @@
  "plaka_marj_x": 116,
  "bant_zorunlu": true,
  "yuva_tohum_say": 10,
- "yuva_cv_min": 0.05
+ "yuva_cv_min": 0.05,
+ "yuva_bot_kanit": "bot32 bolum 9 (9 yuva): normal --sadece=1,3 gecti (dengeli 29/29, zirh 29/29); zorK 1.5 kisa kosu ayni iki strateji gecti (29/29)"
 }
