@@ -51,8 +51,12 @@ def main():
                         pg.evaluate(f"()=>{{const b=window.__game.scene.getScene('Battle'); b.setZoom({z}); b.cameras.main.centerOn(1152,648)}}"); pg.wait_for_timeout(700)
                         png = os.path.join(CIK, '_z.png'); pg.locator('canvas').first.screenshot(path=png)
                         im = Image.open(png).convert('RGB')
-                        for q in (82, 70, 58):
-                            yol = os.path.join(CIK, f'n177_b{sid}_{ad}_{ust}_{ETIKET}.jpg'); im.save(yol, 'JPEG', quality=q)
+                        yol = os.path.join(CIK, f'n177_b{sid}_{ad}_{ust}_{ETIKET}.jpg')
+                        for sc in (1.0, 0.9, 0.8, 0.7):
+                            im2 = im if sc == 1 else im.resize((int(im.width * sc), int(im.height * sc)))
+                            for q in (80, 68, 56):
+                                im2.save(yol, 'JPEG', quality=q)
+                                if os.path.getsize(yol) <= 500_000: break
                             if os.path.getsize(yol) <= 500_000: break
                         os.remove(png)
             ctx.close()
