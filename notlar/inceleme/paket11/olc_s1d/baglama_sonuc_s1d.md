@@ -1,3 +1,7 @@
+> N220 EK (kol-donus): resim `harita01_donus.png`; bolum/secim 4 {3:2}; TABLO: BAGLI (DENEME); bot (bagli oyun): ZAFER 172 sn.
+> Recete OTOMATIK DEGIL: yol elle waypoint + yol rengi snap, plaka elips-halka sablonu (`araclar/donus_resimden/`, `notlar/inceleme/paket11/donus/yol_ov_s1d.png`, `plaka_ov_s1d.png`); `--recete` ile verildi. Asagidaki "Yol/ankraj kayma" (kroki-resim) tablosu krokiden gercek sapmayi gosterir.
+> Arac duzeltmesi: bu rapordaki oyun ici adimlar `seferKur()` ile dogru dönüs haritasinda kosuldu. Yan bant, ust_guvenli ve alan karari: `../donus_sonuc.md`.
+
 # Resim ölçüm raporu: s1d (harita_stage1_donus, tuval 21x9)
 
 Üreten: araclar/resim_olc_hepsi.py (salt okunur; oyun deposuna yazmaz). Resim: `../don/harita01_donus.png`. Oyun içi bölüm 4, dönüş seçimi {3: 2}.
