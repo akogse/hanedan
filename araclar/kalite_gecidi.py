@@ -23,7 +23,7 @@ H = "window.__game.scene.getScene('Hud')"
 
 # (ad, sahne grubu, js, bekleme ms)
 HARITA = [
-    ('harita', ''), ('takvim', 'window.takvimHazir=()=>!0; s.takvimAc()'), ('harita_dar', 's.dunyaGenis=false; s.setScroll(-99999)'), ('harita_bas', 's.focusOn(ce[0].mapPos.x)'), ('harita_devam', 'P().snapshot={stageId:16,wave:3}; s.drawResume()'), ('kahraman', 's.heroPanel()'),
+    ('harita', ''), ('takvim', 'window.takvimHazir=()=>!0; s.takvimAc()'), ('harita_dar', 's.dunyaGenis=false; s.setScroll(-99999)'), ('harita_bas', 's.focusOn(ce[0].mapPos.x)'), ('harita_devam', 'P().snapshot={stageId:16,wave:3}; s.drawResume()'), ('harita_ilk2', 's.children.list.filter(o=>o.depth===940).forEach(o=>o.destroy()); P().rehber={}; P().bestStars={}; s.rehberAcik=false; s.rehberGosterildi=false; s.rehberKontrol(); const kk=s.children.list.filter(o=>o.depth===940).pop(); const zz=kk.list.find(o=>o.type==="Zone"); zz.emit("pointerup"); zz.emit("pointerup")'), ('harita_ilk', 'P().rehber={}; P().bestStars={}; s.rehberAcik=false; s.rehberGosterildi=false; s.rehberKontrol()'), ('kahraman', 's.heroPanel()'),
     ('canta', 's.cantaPanel()'), ('emanet', 's.sanSalonu("emanet")'), ('run', 's.sanSalonu("run")'),
     ('ustalik', 's.sanSalonu("usta")'), ('basarim', 's.sanSalonu("basarim")'), ('magaza_hazine', 's.magaza("hazine")'),
     ('magaza_ayricalik', 's.magaza("ayricalik")'), ('zafer_teklifi', 'P().magaza={}; P().teklif={ilkAn:Date.now(),enGec:Date.now(),saat:48,gosterildi:!1}; s.zaferTeklifi()'), ('magaza_teklif', 'P().magaza={}; P().teklif={ilkAn:Date.now(),enGec:Date.now(),saat:48,gosterildi:!0}; s.magaza("hazine")'), ('magaza_teklif_doldu', 'P().magaza={}; P().teklif={ilkAn:1,enGec:1,saat:48,gosterildi:!0}; s.magaza("hazine")'), ('etkinlik', 's.etkinlikler()'), ('etkinlik_talim', 's.etkinlikler("mini")'),
@@ -54,7 +54,7 @@ SAVAS = [
     ('kule_menu', 16, 'b.gold=9999; b.build(0,"archer"); setTimeout(()=>b.openTowerMenu(0),7000)', 10000), ('kur_menu', 16, 'b.gold=9999; b.openBuildMenu(0)', 1500), ('kur_secili', 16, 'b.gold=9999; b.openBuildMenu(0,"archer")', 1500),
 ]
 
-GIRIS = [('giris_kimlik', 'stepIdentity()'), ('giris_isim', 'stepName()'), ('giris_kahraman', 'stepHero()')]
+GIRIS = [('acilis', None), ('giris_kimlik', 'stepIdentity()'), ('giris_isim', 'stepName()'), ('giris_kahraman', 'stepHero()')]
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ek_denetim as E
@@ -444,7 +444,7 @@ def main():
                         if js:
                             try: pg.wait_for_function(f"(()=>{{const s={M}; return s.modal?.length>0 && !s._aciliyor}})()", timeout=8000)
                             except Exception: pass
-                        cek(ad, 2500, bool(js))
+                        cek(ad, 2500, bool(js) and not ad.startswith('harita_ilk'))  # N186: harita_ilk = ilk ziyaret rehber diyalogu (modal degil)
                         # N176-2: ekranın sol kenarında yarım kalan bölüm düğümü (kesik düğüm)
                         try:
                             yarim = pg.evaluate("()=>{const s=window.__game.scene.getScene('Map'); if(!s||!s.nodes||s.modal?.length) return []; const o=[]; s.nodes.forEach((n,id)=>{if(n.alpha<0.95) return; let x0=1e9,x1=-1e9; const gez=(l)=>l.forEach(c=>{if(c.list&&c.visible!==false){gez(c.list);return} if(!c.visible||(c.alpha??1)<0.1||c.type==='Graphics') return; const b=c.getBounds(); if(b.width>0&&b.width<420){x0=Math.min(x0,b.x);x1=Math.max(x1,b.right)}}); gez(n.list); if(x0<-1&&x1>1) o.push(id)}); return o}")
@@ -463,6 +463,12 @@ def main():
                 # N174: giriş akışı (kimlik / isim / kahraman): Intro sahnesi doğrudan sürülür (taze kayıt gerekmez)
                 for ad, adim in GIRIS:
                     if SEC and ad not in SEC: continue
+                    if adim is None:  # N186/F49: açılış (Opening) ekranı
+                        try:
+                            pg.evaluate("()=>{const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Opening',{fade:false})}")
+                            pg.wait_for_timeout(6000); cek(ad, 1500)
+                        except Exception as e: print(dil, boy, ad, 'ACILMADI', str(e)[:120], flush=True); sonuc[ad] = {'acilmadi': str(e)[:200]}
+                        continue
                     try:
                         pg.evaluate("()=>{const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Intro',{fade:false})}")
                         pg.wait_for_function("(()=>{const s=window.__game.scene.getScene('Intro'); return !!(s&&s.sys.isActive()&&s.layer&&s.layer.list.length>2)})()", timeout=60000); pg.wait_for_function("(()=>{const s=window.__game.scene.getScene('Intro'); return !s.load.isLoading() && ['kimlik_kart_cercevesi','kimlik_commander','kimlik_exiledHeir','kimlik_youngRuler','kimlik_metin_plakasi'].every(k=>s.textures.exists(k))})()", timeout=60000); pg.wait_for_timeout(2500)
