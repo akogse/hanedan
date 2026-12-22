@@ -23923,21 +23923,29 @@ class Zt {
       let dx = en.gx * k,
         dy = en.gy * k;
       if (dx || dy) n.setPosition(t + dx, s + dy);
-      // bağlantı izi yalnız menü gözle görülür biçimde kaydıysa (küçük kaymada kule zaten menünün içinde)
-      if (Math.hypot(dx, dy) > 150 / i) {
-        // menü yerinden kaydıysa hangi yuvanın menüsü olduğu: yuvada altın halka, menüye doğru küçülen altın boncuklar
-        // (düz ince çizgi, ekran çiziği gibi okunuyordu)
-        let L = Math.hypot(dx, dy),
-          ux = dx / L,
-          uy = dy / L,
-          // iz menünün dış düğmelerinde biter (halkanın içine uzanmaz)
-          son = L - (1 / Math.hypot(ux / (RX + Pe), uy / (RY + Pe))) * (q / i),
-          g = e.add.container(0, 0).setDepth(5999);
-        for (let d = 90 / i; son > 160 / i && d < son; d += 34 / i) {
-          let boy = (26 - 10 * (d / L)) / i;
-          g.add(e.add.image(t + ux * d, s + uy * d, "nokta_dolu").setDisplaySize(boy, boy));
+      // bağlantı izi: yuva ile menünün EN YAKIN seçeneği arasında boşluk varsa (geniş elips halkada yuva halkanın kenarında kalıyordu,
+      // eski hesap merkezden uzaklığa bakıyordu ve iz çıkmıyordu: N186/F13) altın boncuklar yuvadan o seçeneğe uzanır
+      {
+        let sk = q / i,
+          en2 = null;
+        for (let b of this.buttons) {
+          let bx = n.x + b.x * sk,
+            by = n.y + b.y * sk,
+            dd = Math.hypot(bx - t, by - s) - Pe * 1.15 * sk;
+          if (!en2 || dd < en2.dd) en2 = { bx, by, dd };
         }
-        this.bag = g;
+        if (en2 && en2.dd > 110 / i) {
+          let L = Math.hypot(en2.bx - t, en2.by - s),
+            ux = (en2.bx - t) / L,
+            uy = (en2.by - s) / L,
+            son = L - Pe * 1.15 * sk,
+            g = e.add.container(0, 0).setDepth(5999);
+          for (let d = 70 / i; d < son; d += 34 / i) {
+            let boy = (26 - 10 * (d / L)) / i;
+            g.add(e.add.image(t + ux * d, s + uy * d, "nokta_dolu").setDisplaySize(boy, boy));
+          }
+          this.bag = g;
+        }
       }
     }
     (n.setScale((0.2 * q) / i), e.tweens.add({ targets: n, scale: q / i, duration: 160, ease: "Back.Out" }));
