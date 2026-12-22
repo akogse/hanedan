@@ -53,13 +53,13 @@ def main():
             pg.wait_for_timeout(bek); pg.locator('canvas').first.screenshot(path=png); kaydet(png, ad, kirpik); os.remove(png)
             panel = pg.evaluate("()=>(document.body.innerText.match(/HATA #\\d+[^\\n]*/g)||[]).slice(0,2)")
             print(ad, 'pageerror', hata[:3], 'HATA paneli', panel, flush=True); hata.clear()
-        HAR = [a for a in SEC if a in ('harita', 'ayarlar', 'brifing', 'secim', 'hud')]
+        HAR = [a for a in SEC if a in ('harita', 'ayarlar', 'brifing', 'secim', 'hud', 'kahraman')]
         if HAR:
             ctx, pg, hata = yeni()
             pg.evaluate("()=>{const g=window.__game; window.basarimKontrol=()=>{}; window.takvimHazir=()=>false; P().rehber={ilk:1,z1:1,z2:1,z3:1,z4:1,z5:1,z6:1,z7:1,z8:1,hz:1,el:1,vaka:1}; j(); g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Map');}")
             pg.wait_for_function("window.__game.scene.isActive('Map')&&!window.__game.scene.getScene('Map').load.isLoading()", timeout=60000); pg.wait_for_timeout(5000)
             for ad in HAR:
-                js = {'ayarlar': 's.settings()', 'brifing': 's.stagePanel(ce.find(e=>e.id===5))', 'secim': 's.stagePanel(ce.find(e=>e.secimsiz && e.tur==="secim"))'}.get(ad, '')
+                js = {'ayarlar': 's.settings()', 'brifing': 's.stagePanel(ce.find(e=>e.id===5))', 'kahraman': 's.heroPanel()', 'secim': 's.stagePanel(ce.find(e=>e.secimsiz && e.tur==="secim"))'}.get(ad, '')
                 if ad == 'harita':
                     pass
                 pg.evaluate(f"()=>{{const s={K.M}; if (typeof USTKAT !== 'undefined') USTKAT.splice(0).forEach(u => u.acik() && u.kapat()); s.closeModal(); {js}}}")
@@ -67,6 +67,7 @@ def main():
                     try: pg.wait_for_function(f"(()=>{{const s={K.M}; return s.modal?.length>0 && !s._aciliyor}})()", timeout=8000)
                     except Exception: pass
                 kirp = [(0, 0, 932, 430)] if ad != 'ayarlar' else [(150, 60, 600, 330)]
+                if ad == 'kahraman': kirp = [(120, 20, 500, 400)]
                 cek(pg, hata, ad, 3000, kirp)
             ctx.close()
         if 'harita' in SEC:

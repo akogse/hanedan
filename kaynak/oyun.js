@@ -11579,6 +11579,28 @@ function Cerceve9(sc, x, y, w, h, key, k = 0.5) {
 function Rodaj(sc, x, y, w, h, key, k = 0.5) {
   return sc.add.nineslice(x, y, key, void 0, w / k, h / k, 96, 96, 96, 96).setScale(k).setBlendMode(Phaser.BlendModes.MULTIPLY);
 }
+// N182 kalan: MULTIPLY'siz rodaj. Gri rodaj g ile carpmak = siyahi alfa (1-g) ile NORMAL ustune bindirmek (dst*g = dst*(1-a) + 0*a).
+// Gorsel bir kez canvas'ta siyah + alfa'ya cevrilir ve "<key>_n" dokusu olarak kaydedilir; kemer kartlarinda mask + MULTIPLY siyah dikdortgen veriyordu.
+// Kaynak sikistirilmis (KTX2) ise cizilemez: null doner, cagiran rodajsiz devam eder.
+function RodajNormal(sc, key) {
+  let ad = key + "_n";
+  if (sc.textures.exists(ad)) return ad;
+  let kay = sc.textures.exists(key) ? sc.textures.get(key).getSourceImage() : null;
+  if (!kay || !(kay instanceof HTMLImageElement || kay instanceof HTMLCanvasElement || kay instanceof ImageBitmap) || !kay.width) return null;
+  let cv = document.createElement("canvas");
+  ((cv.width = kay.width), (cv.height = kay.height));
+  let cx = cv.getContext("2d", { willReadFrequently: !0 });
+  cx.drawImage(kay, 0, 0);
+  let d = cx.getImageData(0, 0, cv.width, cv.height),
+    v = d.data;
+  for (let i = 0; i < v.length; i += 4) {
+    let g = (v[i] * 0.299 + v[i + 1] * 0.587 + v[i + 2] * 0.114) / 255;
+    ((v[i] = v[i + 1] = v[i + 2] = 0), (v[i + 3] = Math.round(255 * (1 - g) * (v[i + 3] / 255))));
+  }
+  cx.putImageData(d, 0, 0);
+  sc.textures.addCanvas(ad, cv);
+  return ad;
+}
 // N182 (paket 11b): HUD kaynak plakası. Yeni plaka 1200x400 (sol yuvarlak ikon yuvası x .233, geniş rakam yuvası x .362-.835 y .355-.70; araclar/yuvalar.json plaka_kaynak_buyuk);
 // ikon (0,24) ve rakam (0,6) ofsetleri eski plakayla aynı kaldı. Yoksa eski hud_kaynak_plakasi (1024x290).
 function KPL() {
@@ -18699,6 +18721,11 @@ class _s extends Phaser.Scene {
               (sync(), this.events.on("postupdate", sync), kh.on("destroy", () => this.events.off("postupdate", sync)), kh.setMask(mk.createGeometryMask()), k.add(kh));
               if (n) this.tweens.add({ targets: kh, scaleY: kh.scaleY * 1.012, duration: 1800, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
             } else k.add(Ae(this, 0, ay0 + ah / 2, 100, "kahraman_" + s + "_portre", i.color));
+            {
+              // kemer rodajı: figürün kenarı kemerin içine gömülür (NORMAL siyah-alfa bindirme; MULTIPLY değil)
+              let rn = M("rodaj_kemer") ? RodajNormal(this, "rodaj_kemer") : null;
+              if (rn) k.add(this.add.image(0, ay0 + (ah + 4) / 2, rn).setDisplaySize(aw, ah + 4));
+            }
             if (M("kh_kart")) k.add(this.add.image(0, 0, "kh_kart").setDisplaySize(KW, KH));
             // rol rozeti ve seviye
             let rk = ROL[i.roleKey];
