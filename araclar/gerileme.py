@@ -1146,6 +1146,19 @@ def _():
     except Exception: return ['ara_zemin_durumu.json yok: python araclar/harita_genislet.py --durum --yaz']
     return [] if d.get('ara_zemin_kullanan') == ara else ['ara_zemin_durumu.json eski: python araclar/harita_genislet.py --durum --yaz']
 
+@kontrol('harita_denetim', 'N184: harita denetimi (ayna/tekrar, yol kenarı, düz yol, plaka karşıtlığı, yol sonu, ekran kenarı) mandalı: bulgu sayısı artamaz, azalınca mandal iner; ölçüm bayatsa kırmızı')
+def _():
+    import harita_denetim as HD
+    try: o = json.load(open(HD.OLCUM, encoding='utf-8')); m = json.load(open(HD.MANDAL, encoding='utf-8'))
+    except Exception: return ['harita_denetim_olcum.json / mandal yok: python -E araclar/harita_denetim.py --mandal']
+    if o.get('damga') != HD.damga(): return ['harita denetim ölçümü BAYAT (görsel/TABLO/eşik değişti): python -E araclar/harita_denetim.py --mandal']
+    out = []
+    for k, n in o['say'].items():
+        t = m['say'].get(k, 0)
+        if n > t: out.append(f'harita denetimi {k}: {n} > mandal {t} (yeni bozulma)')
+        elif n < t: out.append(f'harita denetimi {k}: {n} < mandal {t}: python -E araclar/harita_denetim.py --mandal ile mandalı indir')
+    return out
+
 @kontrol('harita_genislet_sentetik', 'N183: genişletme birleştirme betiği (orta alan piksel piksel aynı, dikiş yok) sentetik testi')
 def _():
     import harita_genislet as HG
