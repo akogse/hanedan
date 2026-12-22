@@ -3,9 +3,9 @@
 | rol | yazı sayısı | küçük (<39) | kontrast <4.5 | farklı boy sayısı |
 |---|---|---|---|---|
 | deger | 586 | 29 | 14 | 21 |
-| dugme | 398 | 44 | 0 | 15 |
-| etiket | 1698 | 172 | 0 | 27 |
-| govde | 258 | 17 | 0 | 17 |
+| dugme | 408 | 44 | 0 | 15 |
+| etiket | 1723 | 172 | 0 | 27 |
+| govde | 261 | 17 | 0 | 17 |
 | pencere_basligi | 44 | 0 | 0 | 3 |
 
 ## Kural dışı satırlar

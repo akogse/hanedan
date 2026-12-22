@@ -19615,7 +19615,12 @@ class _s extends Phaser.Scene {
           o.ust(c);
           c.add(sigdir(this.add.text(0, -KH / 2 + 208, G(o.ad), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: o.acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2), KW - 124));
           // açıklama satır satır: her satır tek satır kalır, sığmazsa küçülür (satır kayması yok)
-          [].concat(o.d).forEach((sat, k) => c.add(sigdir(this.add.text(0, -KH / 2 + 252 + k * 38, sat, z(30, k ? "#ffcf7a" : "#e9e1cc", "800")).setOrigin(0.5), KW - 104)));
+          [].concat(o.d).forEach((sat, k) => {
+            let tx = this.add.text(0, -KH / 2 + 252 + k * 38, sat, z(30, k ? "#ffcf7a" : "#e9e1cc", "800")).setOrigin(0.5);
+            // F54: uzun satır küçülmez, kart genişliğinde kırılır (kilitli kart: "İlk bölümü geçince açılır")
+            if (tx.width > KW - 104) (tx.setWordWrapWidth(KW - 104), tx.setAlign("center"), tx.setY(tx.y + 19));
+            c.add(sigdir(tx, KW - 104));
+          });
           if (o.odul) {
             // "40 hazine · 50 elmas": iki ayrı ödül iki satır, her satırın kendi simgesi (tek elmas simgesi hazineyi de elmas gibi gösteriyordu)
             let sat = o.odul.split(" \u00b7 ");
