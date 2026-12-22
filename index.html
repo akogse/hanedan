@@ -29428,6 +29428,8 @@ class Os extends Phaser.Scene {
     // geniş ekranda (sağda rapor sütunu) Tekrar ve Harita raporun altına iner: pencerede ana eylem büyür, düğmeler birbirine değmez
     let yanda = e.victory && this.raporX ? (this.raporX - o.x) / ok : null;
     if (yanda !== null) {
+      // N186/F20: Tekrar ve Harita rapor panelinin altında ortak bir tabla üzerinde durur (havada yüzmez)
+      M("panel_kucuk") && o.add(us(this, 490, 168).setPosition(yanda, BYB));
       (o.add(F(this, yanda - 112, BYB, 196, 84, m("end.retry"), () => this.restart(), "stone")),
         o.add(F(this, yanda + 112, BYB, 196, 84, m("end.map"), () => this.b.scene.start("Map"), "stone")));
       if (hb) ganimetHabercisi(this, o, u ? -240 : 0, BYB, e, hzToplam, hzYazi, ok);

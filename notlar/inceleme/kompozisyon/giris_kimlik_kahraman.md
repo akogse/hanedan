@@ -14,3 +14,6 @@ Onceki turdaki (5f71816) Thorgar kisaltmasi da yukaridaki gibi geri alindi.
 ## Yerlesim
 Kart 690 yuksek (ust 281, alt 971), kahraman gorseli 190'a kuculdu (gorsel, yazi degil), ad/unvan/ayrac/pasif 40 birim yukari, buyu simgeleri 60. Kurdele 210, yazi 800 agirlik.
 Yuvalar: kimlik_kart_cercevesi, kimlik_metin_plakasi, oneri_kurdele eklendi.
+
+## F20 zafer Tekrar/Harita (N186)
+Eski: iki dugme rapor panelinin altinda havada yuzuyordu. Yeni: ortak panel tablasi (490x168) uzerinde, rapor paneliyle hizali; gecit zafer en 932x430 0, 1:1 baktim. F07 (SAVASA BASLA kilic uclari): dugme gorselini 404'e kucultmek etiketi plakaya sikistirdi, geri alindi; cozum PH buyumesi ya da yeni dugme gorseli (karar bekliyor).
