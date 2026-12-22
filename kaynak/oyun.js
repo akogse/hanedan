@@ -17155,7 +17155,7 @@ class _s extends Phaser.Scene {
     kap.add(pe(this, 0, 0, PW, PH, m("takvim.baslik")));
     kap.add(this.add.zone(0, 0, PW, PH).setInteractive());
     sayfaIste(this, ["efx_muhur_basma"], () => {});
-    kap.add(this.add.text(0, -PH / 2 + 118, m("takvim.alt"), { ...z(26, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5, 0));
+    kap.add(Kutu(this, 0, -PH / 2 + 118, m("takvim.alt"), "altYazi", { boy: 26, hiza: "center", kok: [0.5, 0] }));
     // kartlar 1.25 büyük, yazı aynı boyda: gün yazısı altın şeride sığsın (21 birimlik şerit 39 puntoyu taşırıyordu)
     let KW = 240,
       KH = 304,
@@ -19595,7 +19595,7 @@ class _s extends Phaser.Scene {
         d0.setAlpha(ak ? 1 : 0.62).setScale(ak ? 1.04 : 0.96);
         t.add(d0);
       });
-      t.add(this.add.text(0, -PH / 2 + 166, m(sekme === "sefer" ? "etk.alt.sefer" : "etk.alt"), { ...z(30, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5, 0));
+      t.add(Kutu(this, 0, -PH / 2 + 166, m(sekme === "sefer" ? "etk.alt.sefer" : "etk.alt"), "altYazi", { boy: 30, hiza: "center", kok: [0.5, 0] }));
       let KW = 520, // çerçeve kalınlığı kadar geniş: yazı küçülmeden içinde kalır
         KH = 604,
         kartCiz = (i, o) => {

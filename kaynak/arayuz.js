@@ -11,6 +11,7 @@ const ARAYUZ_ROL = {
   uyariBaslik: { dd: !0, px: 44, agirlik: "900", renk: "#ff9a6a", kontur: ["#1a0804", 6], harf: 2 },
   sayac: { dd: !0, px: 48, agirlik: "900", renk: "#f4dc90" },
   govde: { agirlik: "700", renk: "#f1e7cd" },
+  altYazi: { agirlik: "800", renk: "#e9e1cc" },
   eposta: { agirlik: "700", renk: "#e9d9ae" },
   soluk: { agirlik: "700", renk: "#b9b29e" },
   bilgi: { agirlik: "800", renk: "#9fd0ff" },
