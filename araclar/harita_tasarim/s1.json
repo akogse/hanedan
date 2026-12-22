@@ -243,7 +243,7 @@
   "an_en_kisa": "a cool morning with drifting mist in a forest valley, tense and quiet before the first raid",
   "yer_en": "Border Outpost",
   "hikaye_en": "The first goblin raid on the Border Outpost. At dawn the morning mist has not yet lifted and the forest fills with fiery eyes and torches; the first towers are being raised and the outpost is still whole, its stone watchtower flying the fresh blue-and-gold banner. A single thin plume of smoke rises from the forest edge where the first torches passed.",
-  "odak_en": "the stone watchtower of the Border Outpost standing whole on its low rocky knoll (upper left of the centre), a fresh blue-and-gold banner on its roof, with one warm shaft of sunrise light breaking through the mist onto it. It must be the brightest, largest readable thing in the picture.",
+  "odak_en": "the stone watchtower of the Border Outpost, a lone, tall and slender ancient signal tower with a wooden beacon-fire platform at its top (it must not look like the tower plates' towers that the player builds), standing whole on its low rocky knoll (upper left of the centre), a fresh blue-and-gold banner on its roof, with one warm shaft of sunrise light breaking through the mist onto it. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Sağlam taş gözcü kulesi, çatıda taze mavi-altın sancak, sis aralığından tek sıcak ışık huzmesi.",
   "ikincil_en": [
    "THE FIRST TORCHES: a ragged line of goblin torches and glowing eyes at the dark forest edge at the top and left, where the road enters; trampled undergrowth and a few felled saplings there.",
@@ -290,26 +290,26 @@
   "an_en": "night, moonlight",
   "an_en_kisa": "a dark moonlit night, scorched and tense, the second more organised raid",
   "yer_en": "Watch Hill Ruins",
-  "hikaye_en": "The same border valley, days after the first raid: the Watch Hill Ruins by night. The stone watchtower on the knoll is half-collapsed and blackened, its fallen wall lying across the hill; the outpost's stake fence is burnt black and still smoking. The second, better organised goblin raid is coming through the forest by night; goblin marker poles hung with raven feathers stand at the roadside. The blue-and-gold banner on the courtyard wall, lowered, is still held.",
+  "hikaye_en": "The same border valley, days after the first raid: the Watch Hill Ruins by night. The stone watchtower on the knoll is half-collapsed and blackened, its fallen wall lying across the hill; the outpost's stake fence is burnt black and still smoking. The second, better organised goblin raid is coming through the forest by night; goblin marker poles hung with raven feathers stand at the roadside. The blue-and-gold banner on the courtyard wall, lowered, is still held. This time the second raid does not only follow the old road: a second column of torches comes out of the upper forest itself and marches down a new trail under the tree line, joining the old road at the top of the ridge.",
   "odak_en": "the half-collapsed, blackened stone watchtower of the Watch Hill Ruins on its knoll (upper left of the centre), embers glowing in its broken top and a pale cold moonbeam falling on the ruin, with the fallen wall piece lying below it. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Yarı yıkık, kararmış taş gözcü kulesi ve çökmüş sur parçası; kırık tepede köz, aya ait soğuk ışık huzmesi.",
   "ikincil_en": [
    "THE BURNT OUTER FENCE: a blackened stake fence with smoke wisps beside the courtyard and the road's last stretch (trace of the first raid; the castle's outer wall).",
    "GOBLIN MARKER POLES: tall crooked poles hung with raven feathers and rags, feathers on the ground, at the roadside bend; pale dim glints, no gore.",
-   "A LONG LINE OF TORCHES far away in the dark forest at the top: the second raid marching in an orderly column."
+   "A SECOND COLUMN OF TORCHES coming out of the dark upper forest and along the new trail that runs under the tree line to the ridge top: the second raid marching in an orderly column (the new road arm)."
   ],
   "ikincil_tr": [
    "yanık kazık çit ve tüten duman (kalenin dış suru)",
    "kuzgun tüylü goblin işaret sırıkları, yerde tüyler",
-   "uzak ormanda düzenli meşale hattı (ikinci akın)"
+   "üst ormandan çıkıp yeni patikadan kemerin tepesine inen ikinci meşale hattı (yeni yol kolu)"
   ],
-  "ozet_tr": "Gözcü Tepesi Harabesi: aynı vadi, günler sonra, gece. Odak: yarı yıkık kararmış gözcü kulesi + çökmüş sur (aya ışık huzmesi). İkincil: yanık çit, kuzgun tüylü işaret sırıkları, ormanda düzenli meşale hattı. Yol ve arazi ilk ziyaretle AYNI, yalnız zaman/olay farklı. Kale = yerin kalesi (G10; dönüşte onarım izli).",
-  "tek_cumle_tr": "Aynı vadide günler sonra gece: gözcü kulesi yanıp çökmüş, ormandan ikinci düzenli akın geliyor.",
+  "ozet_tr": "Gözcü Tepesi Harabesi: aynı vadi, günler sonra, gece. Odak: yarı yıkık kararmış gözcü kulesi + çökmüş sur. İkincil: yanık çit, kuzgun tüylü işaret sırıkları, üst ormandan inen ikinci meşale hattı. YENİ YOL KOLU (G8e): ikinci kol üst ormandan (sol üst) girer, gözcü tepesinin üstünden geçip kemerin tepesinde ana yola katılır; ilk ziyaretin yolu aynı kalır. Arazi ilk ziyaretle AYNI. Kale = yerin kalesi (G10; onarım izli).",
+  "tek_cumle_tr": "Aynı vadide günler sonra gece: gözcü kulesi yanıp çökmüş; bu kez ikinci akın ormanın içinden de iniyor.",
   "isik_en": "One soft cold moonlight from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle and tower sprites); warm firelight only at embers and torches.",
   "odak": [
-   520,
-   200,
-   720,
+   540,
+   240,
+   700,
    370
   ],
   "odak_renk": [
@@ -330,6 +330,42 @@
    "orman kenarında meşale titremesi",
    "işaret sırıklarında tüy/bez dalgalanır",
    "yerde alçak sis"
-  ]
+  ],
+  "kollar_ek": {
+   "ust": {
+    "bas": [
+     [
+      -100,
+      210
+     ],
+     [
+      250,
+      170
+     ],
+     [
+      520,
+      115
+     ],
+     [
+      800,
+      105
+     ],
+     [
+      1020,
+      130
+     ],
+     [
+      1110,
+      125
+     ],
+     [
+      1180,
+      170
+     ]
+    ],
+    "katil": 8
+   }
+  },
+  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT edge: the MAIN arm enters low at the lower left, runs east along the bottom forest edge, turns up the middle of the picture around the foot of the low ridge and arches over its top; the SECOND arm enters high at the upper left, runs east just under the upper forest edge, above the Watch Hill knoll, and merges with the main arm exactly at the top of the arch; from the merge the single road comes down the other side in a long soft curve and runs east along the bottom meadow to the courtyard on the right; no other junctions, no forks, no crossings"
  }
 }

@@ -47,9 +47,23 @@ def spec_yukle(h, tur):
     kat = [k for k in S['arazi'] if k.get('yalniz', tur) == tur] + [k for k in V.get('arazi_ek', [])]
     return S, V, kat
 
-def yollar(S):
+def yollar(S, V=None):
+    """tam: S['kollar']. Dönüş (G8e): V['kollar'] tüm kolları değiştirir; V['kollar_ek'] = {ad: {'bas': [noktalar], 'katil': ana kol dizini}} yeni kol: bas + ana kolun katil'dan sonrası."""
     ku = [tuple(p) for p in S.get('kuyruk', [])]
-    return {k: [tuple(p) for p in TY.catmull([tuple(q) for q in v] + ku)] for k, v in S['kollar'].items()}
+    ham = {k: [tuple(q) for q in v] for k, v in (V.get('kollar') if V and V.get('kollar') else S['kollar']).items()}
+    if V:
+        for ad, e in V.get('kollar_ek', {}).items():
+            ana = ham[e.get('ana', 'ana')]; ham[ad] = [tuple(q) for q in e['bas']] + ana[e['katil']:]
+    return {k: [tuple(p) for p in TY.catmull(v + ku)] for k, v in ham.items()}
+
+def g8e_olc(S, V, yol):
+    """G8e: dönüş = aynı arazi, FARKLI tehdit: tam yolundan en az bir yeni kol ya da tam yolunun dışında kalan yol >= %25."""
+    tam = yollar(S); tp = [p for c in tam.values() for p in c[::2]]
+    yeni = [k for k in yol if k not in tam]; oran = {}
+    for k, c in yol.items():
+        dis = sum(math.dist(a, b) for a, b in zip(c, c[1:]) if min(math.dist(a, q) for q in tp) > 90)
+        oran[k] = round(dis / max(1, DK.uzun(c)), 2)
+    return dict(yeni_kol=yeni, tam_disi_oran=oran, uygun=bool(yeni) or max(oran.values()) >= 0.25)
 
 def kale_kutu(S):
     ax, ay = S['ankraj']; G = S.get('kale_g', 440)
@@ -162,7 +176,7 @@ def yapilabilirlik(S, V, kat, yol, spots, kb):
         r['8_ucan_odak_yol_mesafe'] = round(mind); r['8_ihlal'] = mind < 117
     return r
 
-def olc(S, V, kat, yol, spots, kb):
+def olc(S, V, kat, yol, spots, kb, tur='tam'):
     mr = Y.menziller(); dd = dd_yap(S, V, yol, spots); g = G8.olc('s', dd, mr); an = Y.analiz(dd, mr)
     pc = [s['okcu1_pct'] for s in an['yuvalar']]
     hiz = []
@@ -185,6 +199,9 @@ def olc(S, V, kat, yol, spots, kb):
     if y.get('8_ihlal'): ihlal.append('yapilabilirlik 8: odak yola < 117 birim')
     if r['yuva_gereksiz'] or r['yuva_cakisan']: ihlal.append(f'G8c yuva: gereksiz {r["yuva_gereksiz"]}, cakisan {r["yuva_cakisan"]}')
     if len(spots) < S.get('yuva_min', 12): ihlal.append(f'yuva sayisi {len(spots)} < {S.get("yuva_min", 12)} (zirh stratejisi dusuyor, baglama_sonuc.md)')
+    if tur == 'donus':
+        r['g8e'] = g8e_olc(S, V, yol)
+        if not r['g8e']['uygun']: ihlal.append('G8e: donus yolu tam yolundan yeterince farkli degil (yeni kol yok, tam-disi oran < %25)')
     r['ihlal'] = ihlal
     return r
 
@@ -314,18 +331,19 @@ def sefer_bolumleri(h, tur):
 
 def uret(ad, olc_only=False, zorla=False):
     t0 = time.time(); m = re.match(r's(\d+)_(tam|donus)$', ad); h = int(m.group(1)); tur = m.group(2)
-    S, V, kat = spec_yukle(h, tur); yol = yollar(S); kb, avlu = kale_kutu(S)
-    spots_dosya = os.path.join(TASARIM, f's{h}_yuva.json')
+    S, V, kat = spec_yukle(h, tur); yol = yollar(S, V); kb, avlu = kale_kutu(S)
+    ozel = bool(V.get('kollar') or V.get('kollar_ek'))   # G8e: dönüşe özel yol -> dönüşe özel yuva (tam yuvası/yolu DOKUNULMAZ)
+    spots_dosya = os.path.join(TASARIM, f's{h}_donus_yuva.json' if tur == 'donus' and ozel else f's{h}_yuva.json')
     t1 = time.time()
     if os.path.exists(spots_dosya) and not S.get('yuva_yeniden'): spots = [tuple(s) for s in json.load(open(spots_dosya))]; nc = -1   # tam ve dönüş AYNI yuva: ilk üretim kilitlenir
     else:
         spots, nc = yerlestir(S, V, kat, yol, kb); json.dump(spots, open(spots_dosya, 'w'))
-    t2 = time.time(); r = olc(S, V, kat, yol, spots, kb); t3 = time.time()
+    t2 = time.time(); r = olc(S, V, kat, yol, spots, kb, tur); t3 = time.time()
     r['sure_sn'] = dict(yol_arazi=round(t1 - t0, 2), yuva_yerlestirme=round(t2 - t1, 2), olcum=round(t3 - t2, 2), aday_yuva=nc)
     print(ad, kroki_notu(r)); print('YOL:', json.dumps(r['kollar'], ensure_ascii=False)); print('YAKLASMA:', r['yaklasma']); print('YUVALAR:', spots)
     print('YAPILABILIRLIK:', json.dumps({k: v for k, v in r['yapilabilirlik'].items() if k.startswith(('1_ihlal', '2_', '8'))}, ensure_ascii=False))
     for k, v in r['yapilabilirlik']['3_guvenli_alan'].items(): print('  guvenli', k, v['ihlal'], {a: b['gorunen_yol'] for a, b in v['giris'].items()})
-    print('IHLAL:', r['ihlal'] or 'yok')
+    print('G8e:', r.get('g8e')); print('IHLAL:', r['ihlal'] or 'yok')
     if olc_only: return r
     if r['ihlal'] and not zorla: print('IHLALLI: pakete girmez (--zorla ile yaz)'); return r
     kl = os.path.join(CIKTI, ad); os.makedirs(kl, exist_ok=True)
@@ -339,7 +357,7 @@ def uret(ad, olc_only=False, zorla=False):
     kolen = {k: v for k, v in S['kollar_en'].items()} if 'kollar_en' in S else {}
     onceki = '5. (isteğe bağlı) ' + ('aynı yerin ONAYLI ilk ziyaret resmi: aynı arazi, yalnız mevsim/zaman/olay değişir.\n' if tur == 'donus' else 'yok (bu ilk ziyaret; dönüş haritası bu resmi referans alacak).\n')
     V = dict(V, yer_en=V.get('yer_en') or ad_en)
-    open(os.path.join(kl, 'istem.md'), 'w', encoding='utf-8').write(istem_en(S, V, kat, h, tur, ad_en, S['yol_en'], len(spots), onceki))
+    open(os.path.join(kl, 'istem.md'), 'w', encoding='utf-8').write(istem_en(S, V, kat, h, tur, ad_en, V.get('yol_en', S['yol_en']), len(spots), onceki))
     open(os.path.join(kl, 'OKU.md'), 'w', encoding='utf-8').write(oku_tr(S, V, h, tur, ad_tr, r, sf))
     json.dump(dict(yol={k: [[round(x, 1), round(y, 1)] for x, y in c] for k, c in yol.items()}, yuvalar=spots, ankraj=S['ankraj'], kale=S.get('kale_g', 440), kale_sprite=sf), open(os.path.join(kl, 'duzen.json'), 'w'), ensure_ascii=False)
     json.dump(r, open(os.path.join(kl, 'olcum.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
