@@ -2,7 +2,7 @@ name: etc1s_olcum
 # N176: en buyuk KTX2 dosyalari icin ETC1S / UASTC ayar olcumu. Depo gecmisine YAZMAZ; cikti gecmissiz etc1s-cikti dali.
 on:
   push:
-    branches: [etc1s-tetik]
+    branches: [etc1s-tetik, etc1s2-tetik]
 permissions:
   contents: write
 jobs:
@@ -32,6 +32,7 @@ jobs:
       - name: Olc
         env:
           KAYNAK: gorseller
+          SINIR: ${{ github.ref_name == 'etc1s2-tetik' && '8' || '30' }}
         run: |
           set -euo pipefail
           pip install pillow numpy scipy
@@ -41,7 +42,7 @@ jobs:
         run: |
           mkdir -p cikti; cp /tmp/olc.log cikti/olc.log || true
           cd cikti
-          git init -q -b etc1s-cikti
+          git init -q -b etc1s-cikti${{ github.ref_name == 'etc1s2-tetik' && '2' || '' }}
           git config user.name "etc1s-bot"; git config user.email "etc1s-bot@users.noreply.github.com"
           git add -A && git commit -qm "etc1s olcum (${{ github.run_id }})"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" etc1s-cikti
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" etc1s-cikti${{ github.ref_name == 'etc1s2-tetik' && '2' || '' }}

@@ -14,7 +14,7 @@ AYAR = {
     'uastc_rdo1': ['-ktx2', '-uastc', '-uastc_level', '4', '-uastc_rdo_l', '1'],
 }
 def main():
-    bas = os.environ['BASISU']; liste = [l.split() for l in open('araclar/etc1s_liste.txt') if l.strip()]
+    bas = os.environ['BASISU']; liste = [l.split() for l in open('araclar/etc1s_liste.txt') if l.strip()][:int(os.environ.get('SINIR', '30'))]
     tab = kirp_tablosu(); p = K.coz_acik(); os.makedirs('cikti/kirpik', exist_ok=True)
     gec = tempfile.mkdtemp(); sat = []; toplam = {a: [0, 0] for a in ['uastc_baz'] + list(AYAR)}
     for asil, ktx in liste:
@@ -26,7 +26,7 @@ def main():
         var = {'uastc_baz': ktx}
         for a, arg in AYAR.items():
             od = os.path.join(gec, a); os.makedirs(od, exist_ok=True)
-            subprocess.run([bas, *arg, '-no_multithreading', png, '-output_path', od], check=True, stdout=subprocess.DEVNULL)
+            subprocess.run([bas, *arg, png, '-output_path', od], check=True, stdout=subprocess.DEVNULL)
             var[a] = os.path.join(od, ad + '.ktx2')
         for a, k in var.items():
             r = K.olc(asil, os.path.abspath(k), tab, p); sz = os.path.getsize(k)
