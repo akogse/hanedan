@@ -18100,7 +18100,7 @@ class _s extends Phaser.Scene {
     let t = P(),
       tk = (t.takvim ??= { gun: 0, son: null }),
       bugun = tk.gun % 7,
-      PW = 1840,
+      PW = 2040, // F44: kartlar çerçeve süsüne değmesin (7 kart 1740 + her yanda ~150 pay)
       PH = 780,
       alindi = !1,
       kap = this.add.container(T / 2, w / 2 + 20),
@@ -20950,7 +20950,7 @@ class _s extends Phaser.Scene {
       (e.add([a, i]),
         e.add(F(this, -350, -40, 480, 100, m("hud.language"), () => (it(Ue() === "tr" ? "en" : "tr"), (P().lang = Ue()), j(), this.scene.restart()), "blue", { size: 32 })));
       let t = !1,
-        s = F(this, -350, 250, 480, 100, m("settings.reset"), () => {
+        s = F(this, -350, 226, 480, 100, m("settings.reset"), () => {
           if (!t) {
             ((t = !0), s.setLabel(m("settings.resetConfirm")));
             return;
@@ -20962,7 +20962,7 @@ class _s extends Phaser.Scene {
         e.add(F(this, 270, -40, 540, 100, m("destek.dugme"), () => destekAc(), "blue", { size: 28 })),
         e.add(Kutu(this, 0, 70, DESTEK_EPOSTA, "eposta", { boy: 27, kok: [0.5, 0.5] })),
         e.add(Kutu(this, 0, 116, m("opening.bilgi.3", { v: SURUM }), "soluk", { boy: 28, kok: [0.5, 0.5] })),
-        e.add(F(this, 350, 250, 480, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
+        e.add(F(this, 350, 226, 480, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
         [e]
       );
     }));
