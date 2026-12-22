@@ -98,3 +98,20 @@ Not: "sonra bit→ayak" 5 haritada büyük (3: 380, 11: 67, 21: 39, 25: 33, 99: 
 4. Kapsam: Kızıl Ay, Sonsuz ve dönüş varyantları (33-34 dahil, toplam 34 harita) hiç bakılmadı; Kızıl Ay'da yeni kale görünümü yoktu.
 5. Yama = ölçü dışı: geçit kale ile yol arasındaki yama dokusunu "yol" saydı; boyalı yol ile kalenin ilişkisi ölçülmedi.
 Giderme: `t_kapi_yol` her yüklemede 34 x 2 ölçüm ve tavan 12; yeni harita/kale görünümü eklenince `kale_ankraj_her_haritada` ve ölçüm kırmızı yanar.
+
+## N186: kale VARYANTLARI için kapı-yol (ayak/kapı kayması)
+
+`python -E araclar/n186_kale_varyant.py --yaz`. Oyunun kullandığı kale dokuları: hava (`kale_buyuk_gece/kis/firtina`), hasar (`_hasar`, `_hasar_hafif`) ve Kızıl Ay (`kale_kizilay`). Ankraj ve kapı kesirleri (`yuvalar.json`) kale_buyuk ve kale_kizilay için ölçüldü; varyantlar için ÖLÇÜM yoktu. Burada her varyant kale_buyuk'a göre görsel olarak hizalanır (alfa maskesi ve parlaklık faz korelasyonu, 512 px) ve kayma G=540 birimde yazılır; ölçüt <= 12 birim (aynı ayak/kapı kesirleri geçerli kalır, ankraj aynı).
+
+| doku | boyut | alfa kutusu (x0,y0,x1,y1) | alfa kayması (birim) | görsel kayma (birim) | yan+alt kutu farkı (birim) | üst kenar farkı (birim, bilgi) | yuvalar.json girdisi | sonuç |
+|---|---|---|---|---|---|---|---|---|
+| kale_buyuk | 1200x1200 | [0.039, 0.037, 0.99, 0.959] | 0.0 | 0.0 | 0.0 | 0.0 | kale_buyuk | temel |
+| kale_buyuk_gece | 1200x1200 | [0.037, 0.033, 0.99, 0.959] | 0.5 | 0.2 | 1.1 | 2.2 | kale_buyuk | <=12 TAMAM |
+| kale_buyuk_kis | 1200x1200 | [0.033, 0.025, 0.99, 0.961] | 3.8 | 0.2 | 3.2 | 6.5 | kale_buyuk | <=12 TAMAM |
+| kale_buyuk_firtina | 1200x1200 | [0.035, 0.031, 0.996, 0.961] | 1.5 | 0.3 | 3.2 | 3.2 | kale_buyuk | <=12 TAMAM |
+| kale_buyuk_hasar | 1200x1200 | [0.031, 0.0, 0.992, 0.963] | 0.9 | 0.6 | 4.3 | 20.0 | kale_buyuk | <=12 TAMAM |
+| kale_buyuk_hasar_hafif | 1200x1200 | [0.033, 0.031, 0.992, 0.959] | 0.3 | 0.1 | 3.2 | 3.2 | kale_buyuk | <=12 TAMAM |
+| kozmetik/kale_kizilay | 1200x1200 | [0.037, 0.031, 0.986, 0.961] | 0.8 | 0.5 | 2.2 | 3.2 | kale_kizilay | ayrı girdi (N179 ölçtü) |
+
+Sapma: YOK (tüm hava/hasar varyantları temelle <=12 birimde: aynı ankraj ve kapı kesirleri geçerli).
+Hasarlı kale: `castleCracks` çatlakları kod grafiğidir (dokuya bağlı değil); köprü ayağı değişmez. Sınır: ölçü görsel hizalamadır; kapı eşiğinin PİKSEL-gözle yeri 1:1 kırpıkla (n179_kale_yol.py --kirpik) ayrıca doğrulanır (bu turda varyant başına kırpık alınmadı: KALAN).

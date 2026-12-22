@@ -86,3 +86,20 @@ Ayrıntı `anayasa_kapsam.md` 'Tarayıcı hissi' bölümü.
 - Bölüm 28/24 seçenek 1 (yerleşim düzeltme) Paket 11c'de; karar sende.
 - İngilizce Ayarlar karesi (960) geçitle yeniden alınmalı; Titreşim cihaz doğrulaması.
 - Cihaz: KTX2 1:1 görünümü, iOS jestleri, 60 fps.
+
+## N186: bölüm 33+ ve ek haritalar (zoom_olcum.py 33,34,99,199)
+
+Bölüm 33 ve 34 oyunda savaş bölümü DEĞİL (SEFER 1-32; başlatma `stage.sonsuz` hatası veriyor): N179 notundaki "33-34 dönüş varyantları" ayrı bölüm değil, dönüş tabloları (harita_stageN_donus) olup 16 dönüş + 16 tam + Kızıl Ay + Sonsuz = 34 TABLO girdisinin hepsi `harita_denetim.py` ile statik ölçüldü (kenar sütunları). Tarayıcıyla ölçülen ek bölümler: 99 (Sonsuz, `harita_stage99_tam`) ve 199 (Kızıl Ay, `harita_kizilay_tam`).
+
+| bölüm | sınıf | en uzak (minZoom) | açılış | en yakın | yan şerit px (en uzak) | alan bandı | kesik % (açılışta, kapla=zc) | ara zemin |
+|---|---|---|---|---|---|---|---|---|
+| 99 | 932x430 | 1.000 | 1.000 | 1.333 | 246 | [118, 1148] (1030) | 17.6 | var |
+| 199 | 932x430 | 1.000 | 1.000 | 1.333 | 246 | [111, 1141] (1030) | 17.6 | var |
+| 99 | 844x390 | 0.883 | 0.883 | 1.333 | 248.2 | [118, 1148] (1030) | 19.6 | var |
+| 199 | 844x390 | 0.883 | 0.883 | 1.333 | 248.2 | [111, 1141] (1030) | 19.6 | var |
+| 99 | 16x9_960x540 | 0.833 | 0.833 | 1.333 | 0 | [118, 1148] (1030) | 4.5 | yok |
+| 199 | 16x9_960x540 | 0.833 | 0.833 | 1.333 | 0 | [111, 1141] (1030) | 4.5 | yok |
+| 99 | 4x3_1024x768 | 1.185 | 1.185 | 1.778 | 0 | [118, 1148] (1030) | 0.0 | yok |
+| 199 | 4x3_1024x768 | 1.185 | 1.185 | 1.778 | 0 | [111, 1141] (1030) | 0.0 | yok |
+
+Yorum: 99 ve 199 bandı 1030; 4:3 ve 16:9'da kapla ile şeritsiz (kesik <=5), 19,5:9 (844x390) ve 932x430'da açılış zc'nin %88'inde -> yan düz ara zemin (21:9 daha fazla). Kesik >%5 olan: 99 ve 199 yalnız geniş ekranlarda (yan şerit, oyun alanı kesilmez). Bu iki harita 11c-3 yan şerit listesindedir (11c_plan.md Gün 5-6, "Sonsuz/Kızıl Ay").
