@@ -321,7 +321,9 @@ function sesAnahtari(e, x, y, tur) {
   };
   let z0 = e.add.zone(0, 0, Math.max(TW + 50, 230), TH + 120).setInteractive({ useHandCursor: !0 });
   z0.on("pointerup", () => (sesDegistir(tur), V("ui_tik"), ciz(!0)));
-  (c.add([et, yol, ...(yat ? [yat] : []), golge, top, dr, z0]), ciz(!1));
+  // F47: etiket plakasız yüzüyordu; fiyat plakasıyla aynı boyalı plaka, yazıya göre boylanır
+  let pl = M("z_fiyat_plakasi") ? e.add.nineslice(0, et.y, "z_fiyat_plakasi", void 0, (et.width + 60) / 0.6, 70 / 0.6, 40, 40, 28, 28).setScale(0.6) : null;
+  (c.add([...(pl ? [pl] : []), et, yol, ...(yat ? [yat] : []), golge, top, dr, z0]), ciz(!1));
   return c;
 }
 // düğme: levha yazıya göre büyür, yazı küçülmez

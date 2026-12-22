@@ -27753,7 +27753,7 @@ class Os extends Phaser.Scene {
         let ay = y0 + adim * 2 + B.dugmeY / 2 + 34,
           g = this.add.graphics();
         (g.lineStyle(1.5, B.cerceve, 0.45), g.lineBetween(-PW / 2 + 120, ay, PW / 2 - 120, ay), t.add(g));
-        t.add([sesAnahtari(this, -122, ay + 104, "music"), sesAnahtari(this, 108, ay + 104, "sfx")]); // sağdaki uzun etiket çerçeveye değmesin
+        t.add([sesAnahtari(this, -150, ay + 104, "music"), sesAnahtari(this, 158, ay + 104, "sfx")]); // sağdaki uzun etiket çerçeveye değmesin
         return [t];
       }));
   }
