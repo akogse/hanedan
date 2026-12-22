@@ -64,7 +64,7 @@ English and Turkish. Playable offline.
 
 Free to play. Contains optional rewarded ads (watching is your choice; no forced ads) and in-app purchases (diamond packs, a starter pack, an ad-free rewards pass and a monthly subscription).
 
-Doğrulama (kod): 10 kule (`tower.*` 10 anahtar); 4 kahraman (ses ve portre dosyaları); iki çağ ve 32 bölüm (G16 benzetimi); zorluklar Yıldız/Kahramanca/Demir (`end.yildizKahramanca/Demir`, `mode.demir`); Günlük/Haftalık ve Sonsuz (`map.endlessK` ve günlük/haftalık dizeleri); Taç Ağacı, Vakayiname (oyunda var); IAP: elmas paketleri (`mg.paket`), Başlangıç, Habercisiz Krallık (reklamsız), Aylık Mühür (`mg.muhur`, abonelik). Çevrimdışı: `cevrimdisi.json` temiz. "Zorunlu reklam yok" doğru: reklam yalnız `reklamIzle` ile oyuncu isteyince. "Elle boyanmış": görseller gerçek oyun varlıkları. Haritaların sayısı yazılmadı (34 ifadesi doğrulanamadığından kaldırıldı).
+Doğrulama (kod): 10 kule (`tower.*` 10 anahtar); 4 kahraman (ses ve portre dosyaları); iki çağ ve 32 bölüm (G16 benzetimi); zorluklar Yıldız/Kahramanca/Demir (`end.yildizKahramanca/Demir`, `mode.demir`); Günlük/Haftalık ve Sonsuz (`map.endlessK` ve günlük/haftalık dizeleri); Taç Ağacı, Vakayiname (oyunda var); IAP: elmas paketleri (`mg.paket`), Başlangıç, Habercisiz Krallık (reklamsız), Hanedan Üyeliği (`mg.muhur`, abonelik). Çevrimdışı: `cevrimdisi.json` temiz. "Zorunlu reklam yok" doğru: reklam yalnız `reklamIzle` ile oyuncu isteyince. "Elle boyanmış": görseller gerçek oyun varlıkları. Haritaların sayısı yazılmadı (34 ifadesi doğrulanamadığından kaldırıldı).
 
 ## 5. Data Safety (Veri güvenliği) yanıtları
 Genel: Veri topluyor musunuz? **Evet**. Aktarım sırasında şifreli mi? **Evet** (HTTPS/TLS). Kullanıcılar veri silme isteyebilir mi? **Evet, e-posta ile** (hata raporları kurulum kimliğine bağlı; hesap yok); oyun verisi yalnız cihazda, kaldırınca silinir (`magaza/gizlilik.md`). Hesap oluşturma: **yok**. Play Families: hayır.
@@ -96,7 +96,7 @@ Kategori: **Oyun**. Beklenen sonuç: PEGI 7 / ESRB Everyone 10+ / USK 6-12 aras�
 | Rastgele ödül (loot box) | Ganimet özelliklerini elmasla yeniden zarlama VAR; elmas parayla alınır → **"Evet, parayla alınabilen rastgele öğe" olarak işaretle** ve olasılıkları göster | `ganimetOzYenile`; olasılık bilgisi ekrana EKLENMELİ (yas_derecelendirme.md "yapılacak"; yayından önce şart) |
 | Kullanıcılar etkileşir / içerik paylaşır | **Hayır** | Sohbet, kullanıcı içeriği, mesajlaşma yok |
 | Konum paylaşımı | **Hayır** (uygulama konum izni istemez) | |
-| Dijital satın alma | **Evet** | Elmas paketleri, başlangıç paketi, Habercisiz Krallık, Aylık Mühür aboneliği |
+| Dijital satın alma | **Evet** | Elmas paketleri, başlangıç paketi, Habercisiz Krallık, Hanedan Üyeliği aboneliği |
 | Reklam içerir | **Evet** (isteğe bağlı ödüllü video) | `reklamIzle` |
 | Kontrollü ürün satışı (alkol, silah...) | Hayır | |
 | Sınırsız internet erişimi / web tarayıcı | Hayır | |

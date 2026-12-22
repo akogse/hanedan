@@ -85,7 +85,7 @@ const ARAYUZ_ROL = {
 // harf (harf aralığı), golge [x, y, renk, bulanık, kontur, dolgu], kontur [renk, kalınlık], italik, ic (iç boşluk)
 function Kutu(sc, x, y, metin, rol, o = {}) {
   let r = ARAYUZ_ROL[rol],
-    st = { fontFamily: r.dd ? DD : D, fontStyle: (o.italik ? "italic " : "") + r.agirlik, fontSize: (o.px ?? r.px ?? Math.max(YAZI_TABAN, Math.round(o.boy * YK))) + "px", color: r.renk },
+    st = { fontFamily: r.dd ? DD : D, fontStyle: (o.italik ? "italic " : "") + r.agirlik, fontSize: (o.px ?? r.px ?? (o.boy <= YAZI_TABAN ? YAZI_TABAN : Math.round(o.boy * YK))) + "px", color: r.renk },
     kontur = o.kontur ?? r.kontur;
   if (kontur) ((st.stroke = kontur[0]), (st.strokeThickness = kontur[1]));
   if (o.ic) st.padding = o.ic;
@@ -357,7 +357,7 @@ function Dugme(e, t, s, a, i, r, n, o = "gold", l = {}) {
     iw = Math.min(i * 0.56, 56);
     (E.setScale(E.scaleX * (iw / Math.max(E.displayWidth, E.displayHeight))), E.setFlipX?.(!!l.cevir), d.add(E));
   }
-  let J = Math.round(l.size ?? 34),
+  let J = YAZI_TABAN, // N171: dugme_yazisi rolü tek boy (39); düğme levhası yazıya göre büyür, l.size yok sayılır
     B = e.add.text(0, 0, basHarf(r), { fontFamily: D, fontStyle: "600", fontSize: J + "px", color: MENU.parsomen }).setOrigin(0.5).setShadow(0, 2, "#000000", 4, !1, !0),
     orta = () => {
       // ş, ç, ğ gibi alt uzantılar çerçeveye yaklaşmasın: büyük harf gövdesine göre ortala

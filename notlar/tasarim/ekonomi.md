@@ -40,7 +40,7 @@ Kalıcı (kayıttaki) kaynaklar: **hazine** (`treasure`), **elmas** (`diamonds`)
 | GİRİŞ takvim | 40, 300 (döngüde 340) | her giriş günü | `TAKVIM` |
 | GİRİŞ Kızıl Ay (3. Çağ girişi) | 500 + rün | bir kez | 27625 |
 | GİRİŞ haberci sandığı (reklam) | 20-40 (ilk 3 sandık günde çift), her 10. sandık 150 | **günde 5 sandık, HERKES için aynı** (N171; Habercisiz Krallık yalnız reklam izlemeyi atlar, sınırı artırmaz: N141) | `REKLAM.gunSandikSinir`, `sandikDoldu`, `sandikKazan` |
-| GİRİŞ IAP | Başlangıç 1.500 (₺99,99 / $2,99), p1 600 ($4,99), p2 1.400 ($9,99), p3 3.200 ($19,99), p4 7.000 ($39,99), Habercisiz 1.000 ($6,99), Aylık Mühür 300 + 30 gün × 150 ($4,99) | | `MAGAZA` 28001 |
+| GİRİŞ IAP | Başlangıç 1.500 (₺99,99 / $2,99), p1 600 ($4,99), p2 1.400 ($9,99), p3 3.200 ($19,99), p4 7.000 ($39,99), Habercisiz 1.000 ($6,99), Hanedan Üyeliği 300 + 30 gün × 150 ($4,99) | | `MAGAZA` 28001 |
 | ÇIKIŞ kahraman yıldızı | 800 / 2.000 / 4.500 / 9.000 (kahraman başına 16.300, dört kahraman 65.200) | isteğe bağlı | `YILDIZ_BEDEL` 15173 |
 | ÇIKIŞ emanet gümüş / altın kademe | 600 / 1.500 (8 emanet: 16.800) | | `KADEME_BEDEL` |
 | ÇIKIŞ 3. emanet yuvası | 800 | bir kez | `YUVA3_BEDEL` 14983 |
@@ -68,7 +68,7 @@ GİRİŞ: savaşta öldürülen düşman xp'si ve eğitim (1.1). Seviye üst sı
 GİRİŞ: düşman öldürme, Krallık Madeni, Hazine Sandığı takviyesi (+150). ÇIKIŞ: kule kurma/yükseltme (`kuleBedel`; Thorgar %10 ucuz). Savaş bitince sıfırlanır; kalıcı ekonomiyle bağı yalnız `ist("altin")` sayacıdır (başarım "zengin" 20.000). İlk savaş altını: 260 (ölçüldü, bkz. `notlar/tasarim/ilk10dk.md`).
 
 ### 1.8 "Mühür" (iki ayrı kavram: terim sözlüğünde ayrılmalı, H3)
-- **Aylık Mühür** = abonelik ürünü (300 elmas + günlük 150 × 30 gün; `MAGAZA.muhur`, `muhurAktif` 28010).
+- **Hanedan Üyeliği** (EN Dynasty Membership; eski ad "Aylık Mühür" kaldırıldı, ürün kimliği muhur kod adı olarak kalır) = abonelik ürünü (300 elmas + günlük 150 × 30 gün; `MAGAZA.muhur`, `muhurAktif` 28010).
 - **Ferman mührü** = Fermanlar'ın tek ödülü (bölüm × ferman başına 1-3 yıldız; hazine/elmas YOK; `kaynak/fermanlar.js`, OYUNCUYA KAPALI).
 - (Sezon "Sefer Sancağı" kademe ödülü hazine/elmas/kozmetik verir; `EkonomiSezon.ACIK=false`, kapalı.)
 Bu iki ad aynı kelimeyi taşıdığı için "mühür" kullanıcı metinlerinde çakışabilir; öneri §5-7.
@@ -140,7 +140,7 @@ Başarım/unvan gelişi profile bağlı sabit oranla modellenmiştir (kod bunlar
 4. Seviye 20'de eğitim düğmesini pasifleştir (kod işi; ayrı görev): bulgu 5.
 5. Elmas çıkış kalemleri: kozmetik mağaza (N143) ve Sefer Sancağı elmas fiyatlarını (`Kozmetik` FIYAT 300-7000) açılış sırasına koy; yıldız 4-5 için ara kademe ekle (ör. 800/2.000/4.500/9.000 arası yarım basamak) ki 4.500-9.000 elmaslık boşluk uzamasın (bulgu 7).
 6. Kapalı testte ölçülecekler (benzetimi kalibre eder): oyuncu başına günlük savaş sayısı, günlük reklam sandığı sayısı, 7. ve 30. gün hazine/elmas bakiyesi, ilk elmas harcama günü, başarım/unvan zamanları.
-7. Terim: "Mühür" abonelik için "Aylık Mühür", Ferman ödülü için "Ferman Mührü" (ya da "nişan") diye ayrılsın (bkz. H3, `araclar/terimler.json`).
+7. Terim (KARARLANDI, N173): abonelik "Hanedan Üyeliği", "Mühür" yalnız Ferman ödül birimi (bkz. H3, `araclar/terimler.json`).
 
 ## 6. Yeniden üretim
 ```

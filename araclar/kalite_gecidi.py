@@ -311,6 +311,11 @@ def rol_beklenen():
                 if isinstance(v.get(a), (int, float)): out[k] = float(v[a]); break
     return out
 
+def rol_izinli():
+    try: j = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'yazi_rolleri.json'), encoding='utf-8'))
+    except Exception: return {}
+    return {k: v['izinli_fs'] for k, v in j.get('gecit_sinifi', {}).items() if isinstance(v, dict) and 'izinli_fs' in v}
+
 def siniflar(sonuc, sec=None):
     """A0: bir dil_boy turunun sonuçlarından sınıf başına bulgu sayısı (mandalla karşılaştırılır)."""
     c = {k: 0 for k in SINIFLAR}; roller = {}
@@ -323,13 +328,18 @@ def siniflar(sonuc, sec=None):
             # kontrast: zemin rengi yazının çevresindeki görüntünün ortancasından örneklenir (ölçüm gürültüsü ~0,2); 4,25 altı sayılır, 4,25-4,5 arası yalnız dökümde (yazi_dokumu.md)
             if y['kontrast'] is not None and y['kontrast'] < KONTRAST_ESIK: c['kontrast'] += 1
             roller.setdefault(y['rol'], []).append(y['punto'])
-    hedef = rol_beklenen(); ayrinti = {}
-    for r, pl in roller.items():
-        med = hedef.get(r) or sorted(pl)[len(pl) // 2]
-        # rol boyutu: rolün hedef (ya da ortanca) puntosundan %5'ten fazla sapan KARARLI boy (rolün yazılarının en az %3'ü ve en az 3 yerde) varsa o rol ihlalli sayılır;
-        # tek tek yazı sayısı animasyon anına göre dalgalandığı için mandalda sayılmaz, yalnız ayrıntıda yazdırılır
-        sapan = {p: n for p, n in collections.Counter(pl).items() if n >= max(3, 0.03 * len(pl)) and med and abs(p / med - 1) > 0.05}
-        ayrinti[r] = sum(sapan.values()); c['rol_boyutu'] += 1 if sapan else 0
+    izin = rol_izinli(); ayrinti = {}
+    # N171: hedef araclar/yazi_rolleri.json gecit_sinifi tablosudur (ortanca degil); etkin boy (fs x olcek) izinli boylardan birine %5 icinde olmali
+    sayim = collections.Counter()
+    for ad, v in sonuc.items():
+        if sec and ad not in sec: continue
+        for y in v.get('yazi', []):
+            iz = izin.get(y['rol'])
+            if not iz: continue
+            e = y['fs'] * y.get('osc', 1)
+            if not any(abs(e / a - 1) <= 0.05 for a in iz): sayim[(y['rol'], y['fs'])] += 1
+    for (r, fs), n in sayim.items():
+        if n >= 3: ayrinti[r] = ayrinti.get(r, 0) + n; c['rol_boyutu'] += 1
     c['_rol_ayrinti'] = ayrinti
     return c
 
