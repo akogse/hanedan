@@ -57,6 +57,8 @@ var('can_bari_tepede', 'Can barı sabit yükseklikteydi; büyük figürlerin (Ga
 yok('can_bari_sabit_boy', 'Aynı kusur: bar yüksekliği birime göre elle yazılmış sayı', r's\.y - \(s\.boss \?', r's\.y - \(a \?', yer=r'drawBars\(\) \{')
 
 # ---------------------------------------------------------------- pencereler, tween, doku
+var('t_video_yikim_yaris', 'N173-H: ilk kare gelmeden bırakılan açılış videosunun dokusu "__MISSING" idi, silinince TextureManager.get undefined döndü (HATA #1 reading key, Android emülatörü)',
+    r'filter\(\(k\) => k && !k\.startsWith\("__"\) && this\.textures\.exists\(k\)\)', r'r\?\.key === "__MISSING"')
 var('brifing_tween_hedefsiz', 'Brifingde durdurulmuş tween (targets yok) hata paneli açıyordu', r'getTweens\(\)\.forEach\(\(tw\) => tw\.targets\?\.some\(')
 yok('brifing_tween_hedefsiz_2', 'Aynı kusur: hedefsiz tween korumasız geziliyor', r'tw\.targets\.(some|every|forEach|map)\(')
 var('solarak_sil_ic_tween', 'Kapanan pencerede iç nesnelerin döngülü tween\'i birikiyordu', r'o\.list\?\.slice\(\)\.forEach\(bitir\), sc\.tweens\.killTweensOf\(o\), o\.destroy\(\)', r'onComplete: \(\) => bitir\(o\)', yer=r'function solarakSil\(')
@@ -970,6 +972,7 @@ def tarayici(sec=None):
         def topla(ad, kusur):
             panel = pg.evaluate("()=>(document.body.innerText.match(/HATA #\\d+[^\\n]*/g)||[]).slice(0,2)")
             eksik = pg.evaluate("()=>(window.__eksikDoku||[]).splice(0).filter(k=>!/^[0-9a-f]{8}-/.test(k)).slice(0,3)")
+            if not pg.evaluate("()=>!!(window.__game&&window.__game.textures.list.__MISSING)"): bulgu.append((ad, kusur, 'sistem dokusu __MISSING silinmis (video yikim yarisi)'))
             for x in hata[:3]: bulgu.append((ad, kusur, 'sayfa hatası: ' + x))
             for x in panel: bulgu.append((ad, kusur, 'HATA paneli: ' + x))
             for x in eksik: bulgu.append((ad, kusur, 'eksik doku: ' + x))
