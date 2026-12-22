@@ -1,653 +1,561 @@
 {
- "_aciklama": "s14 (Element Mabedi, ilk ziyaret bolum 26; F kiyi: Γ kancali kiyi yolu). Donus bu kolda tasarlanmadi.",
+ "_aciklama": "s14 (Element Mabedi / Kristal Ucurumlar): ONAYLI ilk ziyaret resmi harita14_tam.png ile AYNI arazi ve yol (yol resimden elle izlendi: x=1.5*px, y=1.5*py-240); donus = ayni arazi, yeni KUZEY kolu (kar izi yolundan). Hikaye figursuz (G9b).",
  "zemin": [
   88,
   92,
   104
  ],
  "ankraj": [
-  1880,
-  760
+  1747,
+  762
  ],
  "kale_g": 440,
  "yuva_n": 12,
- "yuva_min": 12,
- "yuva_deneme": 1000,
+ "yuva_min": 9,
+ "yuva_deneme": 600,
  "kollar": {
   "ana": [
    [
-    290,
-    -100
+    240,
+    -240
    ],
    [
-    290,
-    -76
+    241,
+    -213
    ],
    [
-    290,
+    243,
+    -186
+   ],
+   [
+    244,
+    -159
+   ],
+   [
+    246,
+    -132
+   ],
+   [
+    247,
+    -105
+   ],
+   [
+    248,
+    -78
+   ],
+   [
+    249,
     -51
    ],
    [
-    290,
-    -27
+    250,
+    -24
    ],
    [
-    290,
-    -3
+    251,
+    3
    ],
    [
-    290,
-    22
+    252,
+    30
    ],
    [
-    290,
-    46
+    252,
+    57
    ],
    [
-    290,
-    70
+    253,
+    84
    ],
    [
-    290,
-    95
+    254,
+    111
    ],
    [
-    290,
-    119
+    255,
+    138
    ],
    [
-    290,
-    143
+    256,
+    165
    ],
    [
-    290,
-    168
-   ],
-   [
-    290,
+    257,
     192
    ],
    [
-    290,
-    216
+    258,
+    219
    ],
    [
-    290,
-    241
+    259,
+    246
    ],
    [
-    290,
-    265
+    261,
+    273
    ],
    [
-    290,
-    289
+    262,
+    300
    ],
    [
-    290,
-    314
+    263,
+    327
    ],
    [
-    290,
-    338
+    264,
+    354
    ],
    [
-    290,
-    362
+    265,
+    380
    ],
    [
-    290,
-    386
+    265,
+    407
    ],
    [
-    290,
-    411
+    266,
+    434
    ],
    [
-    290,
-    435
+    267,
+    461
    ],
    [
-    290,
-    459
+    268,
+    488
    ],
    [
-    290,
-    484
+    269,
+    515
    ],
    [
-    290,
-    508
+    270,
+    542
    ],
    [
-    290,
-    532
+    272,
+    569
    ],
    [
-    290,
-    557
+    274,
+    596
    ],
    [
-    290,
-    581
+    276,
+    623
    ],
    [
-    290,
-    605
+    279,
+    650
    ],
    [
-    290,
-    630
+    283,
+    677
    ],
    [
-    290,
-    654
-   ],
-   [
-    290,
-    678
-   ],
-   [
-    290,
+    288,
     703
    ],
    [
-    290,
-    727
+    294,
+    730
    ],
    [
-    290,
-    751
+    303,
+    755
    ],
    [
-    290,
-    776
+    317,
+    778
    ],
    [
-    290,
-    800
-   ],
-   [
-    292,
-    825
-   ],
-   [
-    298,
-    849
-   ],
-   [
-    308,
-    871
-   ],
-   [
-    322,
-    892
-   ],
-   [
-    338,
-    910
-   ],
-   [
-    358,
-    926
-   ],
-   [
-    380,
-    937
-   ],
-   [
-    403,
-    945
-   ],
-   [
-    428,
-    949
-   ],
-   [
-    452,
-    949
-   ],
-   [
-    477,
-    945
-   ],
-   [
-    500,
-    937
-   ],
-   [
-    522,
-    926
-   ],
-   [
-    542,
-    910
-   ],
-   [
-    558,
-    892
-   ],
-   [
-    572,
-    871
-   ],
-   [
-    582,
-    849
-   ],
-   [
-    588,
-    825
-   ],
-   [
-    590,
-    800
-   ],
-   [
-    590,
-    775
-   ],
-   [
-    590,
-    750
-   ],
-   [
-    590,
-    725
-   ],
-   [
-    590,
-    700
-   ],
-   [
-    590,
-    675
-   ],
-   [
-    590,
-    650
-   ],
-   [
-    590,
-    625
-   ],
-   [
-    590,
-    600
-   ],
-   [
-    590,
-    575
-   ],
-   [
-    590,
-    550
-   ],
-   [
-    590,
-    525
-   ],
-   [
-    590,
-    500
-   ],
-   [
-    590,
-    475
-   ],
-   [
-    590,
-    450
-   ],
-   [
-    590,
-    425
-   ],
-   [
-    590,
-    400
-   ],
-   [
-    590,
-    375
-   ],
-   [
-    590,
-    350
-   ],
-   [
-    590,
-    325
-   ],
-   [
-    590,
-    300
-   ],
-   [
-    590,
-    275
-   ],
-   [
-    590,
-    250
-   ],
-   [
-    592,
-    225
-   ],
-   [
-    598,
-    201
-   ],
-   [
-    608,
-    179
-   ],
-   [
-    622,
-    158
-   ],
-   [
-    638,
-    140
-   ],
-   [
-    658,
-    124
-   ],
-   [
-    680,
-    113
-   ],
-   [
-    703,
-    105
-   ],
-   [
-    728,
-    101
-   ],
-   [
-    752,
-    101
-   ],
-   [
-    777,
-    105
-   ],
-   [
-    800,
-    113
-   ],
-   [
-    822,
-    124
-   ],
-   [
-    842,
-    140
-   ],
-   [
-    858,
-    158
-   ],
-   [
-    872,
-    179
-   ],
-   [
-    882,
-    201
-   ],
-   [
-    888,
-    225
-   ],
-   [
-    890,
-    250
-   ],
-   [
-    890,
-    275
-   ],
-   [
-    890,
-    300
-   ],
-   [
-    890,
-    325
-   ],
-   [
-    890,
-    350
-   ],
-   [
-    890,
-    375
-   ],
-   [
-    890,
-    400
-   ],
-   [
-    890,
-    425
-   ],
-   [
-    890,
-    450
-   ],
-   [
-    890,
-    475
-   ],
-   [
-    890,
-    500
-   ],
-   [
-    890,
-    525
-   ],
-   [
-    890,
-    550
-   ],
-   [
-    890,
-    575
-   ],
-   [
-    890,
-    600
-   ],
-   [
-    890,
-    625
-   ],
-   [
-    890,
-    650
-   ],
-   [
-    890,
-    675
-   ],
-   [
-    890,
-    700
-   ],
-   [
-    892,
-    726
-   ],
-   [
-    899,
-    751
-   ],
-   [
-    910,
-    775
-   ],
-   [
-    925,
+    337,
     796
    ],
    [
-    944,
-    815
+    362,
+    807
    ],
    [
-    965,
-    830
+    388,
+    813
    ],
    [
-    989,
-    841
+    415,
+    813
    ],
    [
-    1014,
-    848
+    441,
+    809
    ],
    [
-    1040,
-    850
-   ],
-   [
-    1064,
-    850
-   ],
-   [
-    1088,
-    850
-   ],
-   [
-    1112,
-    850
-   ],
-   [
-    1136,
-    850
-   ],
-   [
-    1161,
-    850
-   ],
-   [
-    1185,
-    850
-   ],
-   [
-    1209,
-    850
-   ],
-   [
-    1233,
-    850
-   ],
-   [
-    1257,
-    850
-   ],
-   [
-    1281,
-    850
-   ],
-   [
-    1305,
-    850
-   ],
-   [
-    1329,
-    850
-   ],
-   [
-    1354,
-    850
-   ],
-   [
-    1378,
-    850
-   ],
-   [
-    1402,
-    850
-   ],
-   [
-    1426,
-    850
-   ],
-   [
-    1450,
-    850
-   ],
-   [
-    1480,
-    850
-   ],
-   [
-    1510,
-    850
-   ],
-   [
-    1540,
-    849
-   ],
-   [
-    1570,
-    847
-   ],
-   [
-    1600,
-    844
-   ],
-   [
-    1629,
-    840
-   ],
-   [
-    1659,
-    834
-   ],
-   [
-    1688,
-    827
-   ],
-   [
-    1717,
-    819
-   ],
-   [
-    1745,
-    810
-   ],
-   [
-    1774,
+    467,
     800
    ],
    [
-    1802,
+    491,
+    788
+   ],
+   [
+    512,
+    772
+   ],
+   [
+    531,
+    752
+   ],
+   [
+    544,
+    728
+   ],
+   [
+    553,
+    703
+   ],
+   [
+    559,
+    677
+   ],
+   [
+    563,
+    650
+   ],
+   [
+    566,
+    623
+   ],
+   [
+    568,
+    596
+   ],
+   [
+    568,
+    569
+   ],
+   [
+    569,
+    542
+   ],
+   [
+    569,
+    515
+   ],
+   [
+    568,
+    488
+   ],
+   [
+    567,
+    461
+   ],
+   [
+    566,
+    434
+   ],
+   [
+    565,
+    407
+   ],
+   [
+    563,
+    380
+   ],
+   [
+    562,
+    353
+   ],
+   [
+    560,
+    326
+   ],
+   [
+    558,
+    299
+   ],
+   [
+    557,
+    272
+   ],
+   [
+    558,
+    245
+   ],
+   [
+    561,
+    219
+   ],
+   [
+    568,
+    193
+   ],
+   [
+    578,
+    168
+   ],
+   [
+    595,
+    146
+   ],
+   [
+    617,
+    131
+   ],
+   [
+    641,
+    120
+   ],
+   [
+    667,
+    112
+   ],
+   [
+    694,
+    108
+   ],
+   [
+    721,
+    106
+   ],
+   [
+    748,
+    109
+   ],
+   [
+    774,
+    114
+   ],
+   [
+    800,
+    122
+   ],
+   [
+    823,
+    136
+   ],
+   [
+    841,
+    156
+   ],
+   [
+    856,
+    178
+   ],
+   [
+    867,
+    203
+   ],
+   [
+    876,
+    228
+   ],
+   [
+    881,
+    255
+   ],
+   [
+    884,
+    282
+   ],
+   [
+    885,
+    309
+   ],
+   [
+    886,
+    336
+   ],
+   [
+    886,
+    363
+   ],
+   [
+    886,
+    390
+   ],
+   [
+    885,
+    417
+   ],
+   [
+    885,
+    444
+   ],
+   [
+    885,
+    471
+   ],
+   [
+    884,
+    498
+   ],
+   [
+    883,
+    525
+   ],
+   [
+    882,
+    552
+   ],
+   [
+    882,
+    579
+   ],
+   [
+    882,
+    606
+   ],
+   [
+    883,
+    633
+   ],
+   [
+    885,
+    659
+   ],
+   [
+    890,
+    686
+   ],
+   [
+    902,
+    710
+   ],
+   [
+    922,
+    728
+   ],
+   [
+    946,
+    740
+   ],
+   [
+    971,
+    749
+   ],
+   [
+    998,
+    754
+   ],
+   [
+    1025,
+    758
+   ],
+   [
+    1052,
+    760
+   ],
+   [
+    1079,
+    762
+   ],
+   [
+    1105,
+    762
+   ],
+   [
+    1132,
+    763
+   ],
+   [
+    1159,
+    764
+   ],
+   [
+    1186,
+    765
+   ],
+   [
+    1213,
+    767
+   ],
+   [
+    1240,
+    769
+   ],
+   [
+    1267,
+    771
+   ],
+   [
+    1294,
+    773
+   ],
+   [
+    1321,
+    776
+   ],
+   [
+    1348,
+    778
+   ],
+   [
+    1375,
+    781
+   ],
+   [
+    1402,
+    784
+   ],
+   [
+    1428,
+    787
+   ],
+   [
+    1455,
     789
    ],
    [
-    1830,
-    779
+    1482,
+    791
    ],
    [
-    1858,
-    768
+    1509,
+    793
    ],
    [
-    1880,
-    760
+    1536,
+    794
+   ],
+   [
+    1563,
+    795
+   ],
+   [
+    1590,
+    795
+   ],
+   [
+    1617,
+    794
+   ],
+   [
+    1644,
+    793
+   ],
+   [
+    1671,
+    788
+   ],
+   [
+    1697,
+    781
+   ],
+   [
+    1722,
+    773
+   ],
+   [
+    1747,
+    762
    ]
   ]
  },
  "arazi": [
   {
-   "ad": "orman_ust",
+   "ad": "kiyi_buz_sol",
    "tip": "poly",
    "nokta": [
     [
@@ -655,79 +563,11 @@
      -240
     ],
     [
-     2304,
+     105,
      -240
     ],
     [
-     2304,
-     30
-    ],
-    [
-     1700,
-     70
-    ],
-    [
-     1450,
-     80
-    ],
-    [
-     1200,
-     50
-    ],
-    [
-     900,
-     70
-    ],
-    [
-     500,
-     60
-    ],
-    [
-     200,
-     80
-    ],
-    [
-     0,
-     60
-    ]
-   ],
-   "renk": [
-    60,
-    74,
-    92
-   ],
-   "engel": "plaka"
-  },
-  {
-   "ad": "kiyi_deniz_alt",
-   "tip": "poly",
-   "nokta": [
-    [
-     0,
-     985
-    ],
-    [
-     500,
-     975
-    ],
-    [
-     1000,
-     995
-    ],
-    [
-     1500,
-     985
-    ],
-    [
-     1900,
-     995
-    ],
-    [
-     2304,
-     985
-    ],
-    [
-     2304,
+     105,
      1296
     ],
     [
@@ -736,143 +576,179 @@
     ]
    ],
    "renk": [
-    78,
-    120,
-    170
-   ],
-   "engel": "plaka"
-  },
-  {
-   "ad": "kale_tepesi_dis_sur",
-   "tip": "poly",
-   "nokta": [
-    [
-     1960,
-     100
-    ],
-    [
-     2304,
-     100
-    ],
-    [
-     2304,
-     985
-    ],
-    [
-     2000,
-     985
-    ],
-    [
-     2030,
-     700
-    ],
-    [
-     1960,
-     420
-    ]
-   ],
-   "renk": [
-    110,
-    100,
-    105
-   ],
-   "engel": "plaka"
-  },
-  {
-   "ad": "ust_ucurum",
-   "tip": "poly",
-   "nokta": [
-    [
-     0,
-     -240
-    ],
-    [
-     2304,
-     -240
-    ],
-    [
-     2304,
-     40
-    ],
-    [
-     1700,
-     70
-    ],
-    [
-     1200,
-     60
-    ],
-    [
-     700,
-     75
-    ],
-    [
-     0,
-     60
-    ]
-   ],
-   "renk": [
-    96,
-    104,
+    70,
+    90,
     120
    ],
    "engel": "plaka"
   },
   {
-   "ad": "kiyi_deniz_sol",
+   "ad": "kiyi_klif_alt",
    "tip": "poly",
    "nokta": [
     [
-     -700,
-     -100
+     0,
+     945
     ],
     [
-     110,
-     -100
+     2304,
+     945
     ],
     [
-     140,
-     300
-    ],
-    [
-     140,
-     800
-    ],
-    [
-     210,
-     1010
-    ],
-    [
-     210,
+     2304,
      1296
     ],
     [
-     -700,
+     0,
      1296
     ]
    ],
    "renk": [
-    78,
-    120,
-    170
+    80,
+    90,
+    100
    ],
    "engel": "plaka"
   },
   {
-   "ad": "element_platformu",
-   "tip": "elips",
+   "ad": "orman_klif_ust",
+   "tip": "poly",
    "nokta": [
-    1610,
-    225,
-    140,
-    80
+    [
+     0,
+     -240
+    ],
+    [
+     1290,
+     -240
+    ],
+    [
+     1290,
+     -90
+    ],
+    [
+     0,
+     -90
+    ]
    ],
    "renk": [
-    130,
-    130,
-    140
+    50,
+    60,
+    60
    ],
-   "engel": "kacin"
+   "engel": "plaka"
+  },
+  {
+   "ad": "rune_platformu",
+   "tip": "poly",
+   "nokta": [
+    [
+     1275,
+     -150
+    ],
+    [
+     2175,
+     -150
+    ],
+    [
+     2175,
+     405
+    ],
+    [
+     1275,
+     405
+    ]
+   ],
+   "renk": [
+    120,
+    110,
+    100
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kale_avlusu",
+   "tip": "poly",
+   "nokta": [
+    [
+     1560,
+     420
+    ],
+    [
+     2304,
+     420
+    ],
+    [
+     2304,
+     855
+    ],
+    [
+     1560,
+     855
+    ]
+   ],
+   "renk": [
+    110,
+    105,
+    100
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kaya_1",
+   "tip": "poly",
+   "nokta": [
+    [
+     1185,
+     360
+    ],
+    [
+     1320,
+     360
+    ],
+    [
+     1320,
+     442
+    ],
+    [
+     1185,
+     442
+    ]
+   ],
+   "renk": [
+    90,
+    90,
+    90
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "orman_sag_ust",
+   "tip": "poly",
+   "nokta": [
+    [
+     2070,
+     -240
+    ],
+    [
+     2304,
+     -240
+    ],
+    [
+     2304,
+     390
+    ],
+    [
+     2070,
+     390
+    ]
+   ],
+   "renk": [
+    40,
+    60,
+    50
+   ],
+   "engel": "plaka"
   }
  ],
  "arazi_en": "a frozen sea-cliff coast with a temple of four elements: the sea and its sheer cliffs run down the whole left edge and along the bottom edge (pale blue sea-ice, cold water, dark rock), a cliff line and dark pine forest at the top edge; in the upper right a ring-shaped rune-stone platform with four small element shrines (fire, water, earth, wind), plates avoid it; the open frost meadow between the road's bends is calm ground with a few rocks where the tower plates go; the road is a gravel coast track that enters at the top cliff edge, follows the cliff line of the left coast down to the bottom, climbs and falls in two long soft U-turns through the meadow and then runs east along the bottom clifftop; right third: the temple stronghold's rise and courtyard on a headland in the lower right, at the foot of which the road arrives from the lower left.",
@@ -883,10 +759,10 @@
   "an_en_kisa": "a cold bright morning at a cliff-top temple of four elements, awed and wary",
   "yer_en": "Temple of Elements",
   "odak": [
-   1480,
-   160,
-   1740,
-   290
+   1540,
+   40,
+   1880,
+   330
   ],
   "hikaye_en": "The Temple of Elements on its frozen sea cliffs, in a cold bright morning: four ancient shrines, one for each power, stand in a ring of rune stones and only one of them can be awakened for this war. The chosen shrine glows; the other three lie dim under frost. Blue-and-gold banners stand on the temple wall, and far to the north the ridge is dark with snow-drift trails where the ice raiders will come.",
   "odak_en": "the RING OF FOUR ELEMENT SHRINES on a rune-stone platform (upper right): a fire brazier, a stone water basin, a rough earth monolith and a carved wind spire, one of them glowing brightly with the others dim under frost, a shaft of pale gold light on the platform. It must be the brightest, largest readable thing in the picture.",
@@ -927,62 +803,114 @@
   "yol_en": "ONE road arm enters from outside the picture at the TOP edge near the upper left (along the cliff line), runs south along the left coast, makes a wide round turn at the bottom, runs north through the meadow, makes a second wide round turn at the top, runs south again, turns east along the bottom clifftop and rises at the end to the courtyard on the headland in the lower right; no junctions, no forks, no crossings"
  },
  "donus": {
-  "an_tr": "dönüş (yer tutucu: dönüş henüz tasarlanmadı)",
-  "an_en": "cold bright morning on a frozen coast, pale gold light",
-  "an_en_kisa": "a cold bright morning at a cliff-top temple of four elements, awed and wary",
-  "yer_en": "Temple of Elements",
+  "an_tr": "kar fırtınası akşamı, ikinci kuşatma (dönüş)",
+  "an_en": "a blue blizzard dusk on the frozen coast, driving snow, cold blue light with a faint gold glow from the temple",
+  "an_en_kisa": "the same frozen coast in a blizzard at dusk: the temple under siege, a second road of dark ice-light and black frost banners coming down from the north",
+  "yer_en": "Crystal Cliffs",
   "odak": [
-   1480,
-   160,
-   1740,
-   290
+   1540,
+   40,
+   1880,
+   330
   ],
-  "hikaye_en": "The Temple of Elements on its frozen sea cliffs, in a cold bright morning: four ancient shrines, one for each power, stand in a ring of rune stones and only one of them can be awakened for this war. The chosen shrine glows; the other three lie dim under frost. Blue-and-gold banners stand on the temple wall, and far to the north the ridge is dark with snow-drift trails where the ice raiders will come.",
-  "odak_en": "the RING OF FOUR ELEMENT SHRINES on a rune-stone platform (lower left of the centre): a fire brazier, a stone water basin, a rough earth monolith and a carved wind spire, one of them glowing brightly with the others dim under frost, a shaft of pale gold light on the platform. It must be the brightest, largest readable thing in the picture.",
+  "hikaye_en": "The same frozen coast in a blizzard at blue dusk: the Crystal Cliffs. The ring of four element shrines glows hard against the storm, frost-white and gold, while blue ice crystals have grown over the cliffs and the snow is driving sideways. From the dark northern ridge a second road now runs down across the meadow: where the huge footprints once led, the snow is trampled into a broad dark track marked with black-iced banners on tall poles and a line of cold blue ice-lanterns, and it joins the old coast road on its last stretch before the temple's gate. The longship wreck at the bottom is frozen solid. No figures anywhere.",
+  "odak_en": "THE RING OF FOUR ELEMENT SHRINES on the rune-stone platform (upper right) in the storm: the fire brazier burning bright gold against the blizzard, the water basin frozen into blue crystal, the earth monolith rimed with frost and the wind spire wrapped in a spiral of snow, blue ice crystals growing around the platform, no figure of any kind. It must be the brightest, largest readable thing in the picture.",
   "ikincil_en": [
-   "THE FROZEN CLIFF EDGE along the bottom: broken ice plates and sea-ice against dark rock, a cold mist, a stranded wreck of a longship half in the ice (no people).",
-   "DRIFTED SNOW TRAILS and huge frozen footprints coming down from the dark northern ridge at the upper left, as marks only (no creatures visible).",
-   "THE TEMPLE'S OUTER WORKS around the castle on the right: low stone wall, rune-carved pillars with faint glow, blue-and-gold pennants."
+   "THE NEW NORTHERN ROAD: a broad dark trampled track coming down from the northern ridge across the meadow, black-iced banners on tall poles and a line of cold blue ice-lanterns along it, joining the old coast road (the second road, objects only).",
+   "BLUE ICE CRYSTALS grown over the cliff edge and along the cliffs, the frozen longship wreck at the bottom half buried in drifting snow (no people).",
+   "THE TEMPLE'S OUTER WORKS on the right in the storm: low stone wall rimed with ice, rune pillars glowing faintly, blue-and-gold pennants snapping in the wind."
   ],
-  "odak_tr": "Dört element sunağının taş çemberi (sol alt orta): ateş mangalı, su havzası, toprak dikilitaşı, rüzgâr sütunu; biri parlak, üçü donla örtülü.",
+  "odak_tr": "Fırtınada rün taşı platformundaki dört element mabedi halkası: kar fırtınasına karşı parlak altın yanan ocak, mavi kristale donmuş su havzası, kırağılı toprak dikilitaşı ve kar sarmalıyla sarılı rüzgâr kulesi, platformun çevresinde mavi buz kristalleri; üstünde hiçbir figür yok.",
   "ikincil_tr": [
-   "alt kenarda kırık buz levhaları, kayalık uçurum ve buza saplanmış yarı gömülü bir uzun gemi enkazı, soğuk sis",
-   "kuzey sırttan inen kar izleri ve iri donmuş ayak izleri (yalnız iz, canlı yok)",
-   "mabedin dış duvarı, rünlü sütunlar, mavi-altın flamalar"
+   "Yeni kuzey yolu: kuzey sırtından çayırın üstüne inen geniş koyu çiğnenmiş iz, boyunca buzlu kara sancaklar ve soğuk mavi buz fenerleri, eski kıyı yoluna katılan (ikinci yol, yalnız nesne)",
+   "Uçurumun kenarında ve boyunca büyümüş mavi buz kristalleri, altta savrulan karda yarı gömülü donmuş gemi enkazı (insan yok)",
+   "Sağda fırtınada mabedin dış surları: buz tutmuş alçak taş duvar, hafif parlayan rün sütunları, rüzgârda çırpınan mavi-altın flamalar"
   ],
-  "ozet_tr": "Element Mabedi: soğuk parlak sabah, buzlu kıyı uçurumu. Odak: dört element sunağı çemberi (biri parlıyor). İkincil: kıyıdaki buz ve gemi enkazı, kuzeyden inen kar izleri, mabedin rünlü dış duvarı. Yol soldan girer, kıyı uçurumunun kenarından doğuya gider, vadiye dönüp aşağı iner ve alt kıyı boyunca doğuya yürüyüp sağ alttaki mabet kalesine yükselerek varır. Kale = mabedin kalesi (G10).",
-  "tek_cumle_tr": "Dört kadim sunaktan yalnız biri uyanabilir: buzlu kıyıda mabet güç topluyor, kuzeyden kar izleri iniyor.",
-  "isik_en": "Cold bright pale-gold light from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle and tower sprites).",
+  "ozet_tr": "Kristal Uçurumlar: aynı donmuş kıyı, mavi kar fırtınası akşamı, ikinci kuşatma. Odak: fırtınada dört element mabedi halkası (altın ocak, donmuş havuz, karlı rüzgâr kulesi). İkincil: kuzey sırtından inen yeni koyu yol (buzlu kara sancaklar, mavi buz fenerleri), mavi buz kristalleri, mabedin buzlu dış surları. YENİ KOL (G8e): ikinci kol ÜST kenardan girer, kar izlerinin yolundan çayırı geçip son yürüyüşte ana kıyı yoluna katılır. Arazi ilk ziyaretle AYNI. Kale = mabedin kalesi (gece).",
+  "tek_cumle_tr": "Fırtınada mabet iki yoldan kuşatılıyor: kuzey sırtından inen yeni iz, buzlu kara sancaklarla eski kıyı yoluna katılıyor.",
+  "isik_en": "Cold blue blizzard dusk light from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); warm gold light only at the fire brazier and the temple windows.",
   "video_en": [
-   "sea-ice drifts slowly and mist rolls along the cliff edge",
-   "the chosen shrine's flame flickers",
-   "banners and pennants flutter",
-   "snow dust blows across the ridge",
-   "a few small seabirds cross the sky"
+   "driving snow and blowing snow dust across the whole picture",
+   "the brazier flame flickers gold against the storm",
+   "the black-iced banners and pennants flutter hard",
+   "the blue ice-lanterns pulse faintly",
+   "sea-ice grinds slowly at the cliff foot"
   ],
   "video_tr": [
-   "deniz buzu yavaşça sürüklenir, sis kıyıda yürür",
-   "seçilen sunağın alevi titrer",
-   "flamalar dalgalanır",
-   "sırtta kar tozu savrulur",
-   "gökte birkaç martı"
+   "tüm resim boyunca savrulan kar ve kar tozu",
+   "ocak alevi fırtınada altın titrer",
+   "buzlu kara sancaklar ve flamalar sert dalgalanır",
+   "mavi buz fenerleri hafifçe atar",
+   "uçurum dibinde deniz buzu yavaşça sürtünür"
   ],
   "odak_renk": [
    60,
    110,
    200
   ],
-  "kale_hava": null
+  "kale_hava": "gece",
+  "yol_en": "TWO road arms: the MAIN coast road enters at the TOP edge near the upper left, follows the left cliff line down, turns round at the bottom, climbs and falls in two long U-turns and runs east along the clifftop to the temple's gate; the SECOND arm (the new northern road) enters at the TOP edge a little to the right, runs south-east across the meadow and merges softly into the coast road on its last stretch before the gate; no other junctions, no crossings",
+  "kollar_ek": {
+   "kuzey": {
+    "bas": [
+     [
+      780,
+      -270
+     ],
+     [
+      840,
+      -180
+     ],
+     [
+      975,
+      -75
+     ],
+     [
+      1110,
+      45
+     ],
+     [
+      1185,
+      210
+     ],
+     [
+      1200,
+      390
+     ],
+     [
+      1196,
+      540
+     ],
+     [
+      1208,
+      638
+     ],
+     [
+      1245,
+      705
+     ],
+     [
+      1305,
+      742
+     ]
+    ],
+    "katil": 120
+   }
+  }
  },
  "sablon": "F",
  "kale_konum": "sag alt",
  "giris": "ust kenar (sol ust)",
- "plaka_marj": 116,
- "plaka_marj_x": 116,
- "bant_zorunlu": true,
+ "plaka_marj": 0,
+ "plaka_marj_x": 0,
+ "bant_zorunlu": false,
  "detay_kontrol": true,
  "alan_kale_say": true,
- "yuva_cv_min": 0.07,
- "yuva_tohum_say": 6,
- "giris_ust_alt_kabul": true
+ "yuva_cv_min": 0.085,
+ "yuva_tohum_say": 16,
+ "giris_ust_alt_kabul": true,
+ "g8b_alan_esik": 80,
+ "g8b_esik_gerekce": "N244: onayli resim (harita14_tam.png) yolu yeniden cizilemez: iki U donusu yaricapi ~84-97 (kavis esigi 75), yol uzantisi x>=240, x kapsami %82 (alan esigi %80); inceleyen onayi gerekir",
+ "kavis_esik": 75,
+ "yuva_bot_kanit": "bekliyor"
 }

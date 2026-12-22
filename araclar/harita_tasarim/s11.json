@@ -1,5 +1,5 @@
 {
- "_aciklama": "s11 (Fısıltılar Mezarlığı, ilk ziyaret bölüm 21; E: iki giriş sol köşelerden, x~900 Y birleşimi, tek geniş S, kale sağ orta). N242 kararı. Hikâye: araclar/hikaye32.py (21).",
+ "_aciklama": "s11 (Fısıltılar Mezarlığı, ilk ziyaret bölüm 21; E: iki giriş sol kenarın üst ve alt bölümlerinden, x~900 Y birleşimi, tek geniş S, kale sağ orta). N242 kararı. Hikâye: araclar/hikaye32.py (21).",
  "zemin": [
   60,
   62,
@@ -481,8 +481,8 @@
    "engel": "yok"
   }
  ],
- "arazi_en": "an old cemetery at night under cold blue-green moonlight: dead trees, black rock and low mist fill the top edge and the bottom edge; the open ground is dark damp earth laid out with long rows of leaning gravestones and freshly opened graves between the legs of the road; at the heart of the field stands the old stone crypt with its door ajar (the focal point, calm ground around it, plates avoid it); a rusted iron gate and fence posts with black-and-bone banners stand at the edges; two dirt paths enter from the upper left and lower left corners of the picture and join in the cemetery before a single wide S carries the road to the castle at the middle right: the cemetery's watch keep on a low rise, at the foot of which the road arrives from the lower left.",
- "yol_en": "TWO road arms: one enters from outside the picture at the upper left corner, the other at the lower left corner; they run east, join in a Y near the left-centre of the cemetery and continue as ONE wide road in a single wide S to the castle at the middle right, arriving at the foot of the castle's bridge from the lower left; no other junctions, no forks, no crossings",
+ "arazi_en": "an old cemetery at night under cold blue-green moonlight: dead trees, black rock and low mist fill the top edge and the bottom edge; the open ground is dark damp earth laid out with long rows of leaning gravestones and freshly opened graves between the legs of the road; at the heart of the field stands the old stone crypt with its door ajar (the focal point, calm ground around it, plates avoid it); a rusted iron gate and fence posts with black-and-bone banners stand at the edges; two dirt paths enter from the LEFT edge of the picture, one in its upper part and one in its lower part and join in the cemetery before a single wide S carries the road to the castle at the middle right: the cemetery's watch keep on a low rise, at the foot of which the road arrives from the lower left.",
+ "yol_en": "TWO road arms: one enters from outside the picture at the LEFT edge in its upper part (about a quarter of the way down), the other at the LEFT edge in its lower part (about two thirds of the way down); they run east, join in a Y near the left-centre of the cemetery and continue as ONE wide road in a single wide S to the castle at the middle right, arriving at the foot of the castle's bridge from the lower left; no other junctions, no forks, no crossings",
  "tam": {
   "odak": [
    1235,
@@ -513,7 +513,7 @@
    "Alçakta süzülen soluk mavi fenerler ve mezarlar arasında kıvrılan soğuk sis, toprağa çizilmiş parlayan işaretler",
    "Mezarlığın kenarlarında paslı demir kapı, kemik beyazı sivri uçlar ve çit direklerinde kara-kemik sancaklar, sisin içinde yarı gizli"
   ],
-  "ozet_tr": "Fısıltılar Mezarlığı: soğuk mavi gece, alçak sis. Odak: mezarlığın ortasında kapısı aralık, soluk ışık sızdıran eski taş mezar odası. İkincil: açık mezarlar ve taze toprak, süzülen mavi fenerler, paslı kapı ve kara-kemik sancaklar. İki yol kolu vardır: biri sol üst köşeden, öbürü sol alt köşeden girer; iki kol soldaki mezarlık yolunda birleşir (Y) ve tek geniş S ile sağ ortadaki kaleye alttan varır. Kale = mezarlığın bekçi kalesi (G10).",
+  "ozet_tr": "Fısıltılar Mezarlığı: soğuk mavi gece, alçak sis. Odak: mezarlığın ortasında kapısı aralık, soluk ışık sızdıran eski taş mezar odası. İkincil: açık mezarlar ve taze toprak, süzülen mavi fenerler, paslı kapı ve kara-kemik sancaklar. İki yol kolu vardır: biri sol kenarın üst bölümünden, öbürü sol kenarın alt bölümünden girer; iki kol soldaki mezarlık yolunda birleşir (Y) ve tek geniş S ile sağ ortadaki kaleye alttan varır. Kale = mezarlığın bekçi kalesi (G10).",
   "tek_cumle_tr": "Mezarlığın ortasındaki mezar odasının kapısı aralık; sis fısıldıyor, açık mezarlar ve mavi fenerler bir çağrıyı anlatıyor.",
   "isik_en": "One cold blue-green moonlight from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); pale glow only at the crypt doorway and the floating lanterns.",
   "video_en": [
@@ -547,7 +547,8 @@
     1650,
     950
    ]
-  ]
+  ],
+  "yol_tr": "İki yol kolu vardır: biri sol kenarın üst bölümünden, öbürü sol kenarın alt bölümünden girer; ikisi mezarlığın solunda Y ile birleşir ve tek geniş bir S ile sağ ortadaki kaleye sol alttan varır."
  },
  "donus": {
   "odak": [
@@ -579,7 +580,7 @@
    "Alçakta süzülen soluk mavi fenerler ve mezarlar arasında kıvrılan soğuk sis, toprağa çizilmiş parlayan işaretler",
    "Mezarlığın kenarlarında paslı demir kapı, kemik beyazı sivri uçlar ve çit direklerinde kara-kemik sancaklar, sisin içinde yarı gizli"
   ],
-  "ozet_tr": "Fısıltılar Mezarlığı: soğuk mavi gece, alçak sis. Odak: mezarlığın ortasında kapısı aralık, soluk ışık sızdıran eski taş mezar odası. İkincil: açık mezarlar ve taze toprak, süzülen mavi fenerler, paslı kapı ve kara-kemik sancaklar. İki yol kolu vardır: biri sol üst köşeden, öbürü sol alt köşeden girer; iki kol soldaki mezarlık yolunda birleşir (Y) ve tek geniş S ile sağ ortadaki kaleye alttan varır. Kale = mezarlığın bekçi kalesi (G10).",
+  "ozet_tr": "Fısıltılar Mezarlığı: soğuk mavi gece, alçak sis. Odak: mezarlığın ortasında kapısı aralık, soluk ışık sızdıran eski taş mezar odası. İkincil: açık mezarlar ve taze toprak, süzülen mavi fenerler, paslı kapı ve kara-kemik sancaklar. İki yol kolu vardır: biri sol kenarın üst bölümünden, öbürü sol kenarın alt bölümünden girer; iki kol soldaki mezarlık yolunda birleşir (Y) ve tek geniş S ile sağ ortadaki kaleye alttan varır. Kale = mezarlığın bekçi kalesi (G10).",
   "tek_cumle_tr": "Mezarlığın ortasındaki mezar odasının kapısı aralık; sis fısıldıyor, açık mezarlar ve mavi fenerler bir çağrıyı anlatıyor.",
   "isik_en": "One cold blue-green moonlight from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); pale glow only at the crypt doorway and the floating lanterns.",
   "video_en": [
@@ -613,11 +614,12 @@
     1650,
     950
    ]
-  ]
+  ],
+  "yol_tr": "İki yol kolu vardır: biri sol kenarın üst bölümünden, öbürü sol kenarın alt bölümünden girer; ikisi mezarlığın solunda Y ile birleşir ve tek geniş bir S ile sağ ortadaki kaleye sol alttan varır."
  },
  "sablon": "E",
  "kale_konum": "sag orta",
- "giris": "sol-üst köşe + sol-alt köşe (iki kol, Y birleşim)",
+ "giris": "sol kenar üst bölüm + sol kenar alt bölüm (iki kol, Y birleşim)",
  "plaka_marj": 116,
  "plaka_marj_x": 116,
  "bant_zorunlu": true,
@@ -627,6 +629,6 @@
  "yuva_tohum_say": 6,
  "giris_ust_alt_kabul": true,
  "kavis_esik": 100,
- "g8b_esik_gerekce": "N242: iki köşe girişi için (Y kolları) G8b kavis eşiği 100 (inceleyen kararı)",
+ "g8b_esik_gerekce": "N242: iki sol kenar girişi (Y kolları) için G8b kavis eşiği 100 (inceleyen kararı)",
  "yuva_bot_kanit": "bot32 bolum 21 (11 yuva, iki kol): normal --sadece=1,3 gecti (dengeli 30/30, zirh 30/30); zorK 1.5 kisa kosu ayni iki strateji gecti (30/30, 30/30)"
 }

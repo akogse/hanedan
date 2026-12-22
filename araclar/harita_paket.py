@@ -540,6 +540,50 @@ def giris_metin_tutarli(S, V, yol):
             elif re.search(r'enter|girer', c, re.I) and not re.search(r'\b(main|MAIN|ana)\b', c) and not (ed & hepsi):
                 ih.append(f'giris cumlesi {sorted(ed)} der, krokide girisler {sorted(hepsi)}: <{c[:90]}>')
     return ih
+
+def giris_konum(yol):
+    """N245: her kolun giris kenari + kenar boyunca konum orani (sol: y/(1920), ust/alt: x/2880 tuval): {kol: (kenar, oran)}"""
+    out = {}
+    for k, c in uzat(yol).items():
+        x, y = c[0]
+        if x <= GORUS_X[0] + 5: out[k] = ('sol', (y + OY0) / 1920.0)
+        elif y <= -OY0 + 5: out[k] = ('ust', (x - GORUS_X[0]) / 2880.0)
+        elif y >= 1488 - 5: out[k] = ('alt', (x - GORUS_X[0]) / 2880.0)
+        else: out[k] = ('?', 0.5)
+    return out
+def kose_tutarli(S, V, yol):
+    """N245: 'corner/kose' sozcugu YALNIZ giris noktasi gercekten koseyse (kenar boyunca <=%12 pay): ilgili metin cumlesindeki yon (ust/alt + sol) bir kolun gercek kosesiyle eslesmeli"""
+    gk = giris_konum(yol); kose = set()
+    for k, (e, f) in gk.items():
+        if e == 'sol': kose.add(('ust' if f <= 0.12 else 'alt' if f >= 0.88 else None, 'sol'))
+        elif e in ('ust', 'alt'):
+            kose.add((e, 'sol' if f <= 0.12 else 'sag' if f >= 0.88 else None))
+    kose = {q for q in kose if None not in q}
+    metin = [V.get('yol_en', S.get('yol_en', '')), V.get('yol_tr', ''), V.get('ozet_tr', ''), S.get('arazi_en', ''), S.get('giris', '')] + list(V.get('ikincil_en', [])) + list(V.get('ikincil_tr', []))
+    ih = []
+    for m in metin:
+        for c in re.split(r'(?<=[.;!?])\s+|[;,]\s*|: ', m):
+            if not re.search(r'corner|k[öo]şe|kose', c, re.I) or not re.search(r'enter|girer|giris|giriş|entry|iki kol|arms?', c, re.I): continue
+            dy = 'ust' if re.search(r'upper|top|üst|ust', c, re.I) else 'alt' if re.search(r'lower|bottom|\balt\b', c, re.I) else None
+            dx = 'sol' if re.search(r'left|\bsol', c, re.I) else 'sag' if re.search(r'right|\bsağ|\bsag', c, re.I) else None
+            if dy and dx and (dy, dx) not in kose: ih.append(f'metin "{dy}-{dx} kose" diyor, krokide giris kosesi {sorted(kose) or "yok"} (giris konumlari {({k: (e, round(f, 2)) for k, (e, f) in gk.items()})}): <{c[:80]}>')
+            elif not kose: ih.append(f'metin kose diyor, krokide hicbir giris kosede degil ({({k: (e, round(f, 2)) for k, (e, f) in gk.items()})}): <{c[:80]}>')
+    return ih
+TASARIM_NOTU = re.compile(r'\b(Odak|İkincil|Ikincil|Focus|Focal|Secondary|FOCAL|SECONDARY)\b')
+def yol_satiri(S, V):
+    """N245: OKU 'YOL:' satiri = V['yol_tr'] (varsa) ya da ozetteki yol cumleleri; tasarim notu (Odak/Ikincil...) ASLA"""
+    if V.get('yol_tr'): return V['yol_tr']
+    ozet = V.get('ozet_tr', ''); c = [x.strip() for x in re.split(r'(?<=[.!?])\s+', ozet) if re.match(r'(Yol|YENİ YOL|YENİ KOL|Ana yol|İki yol|Yollar|İkinci kol|Ana kol|Yol )', x.strip(), re.I)]
+    return ' '.join(c[:2])
+def yol_satiri_kontrol(S, V, yol):
+    t = yol_satiri(S, V); ih = []
+    if not t: return ['YOL satiri bos: spec V[yol_tr] (kolların giriş kenarı + gidiş + kaleye varış) yaz']
+    if TASARIM_NOTU.search(t) or re.search(r'(Kraliyet|Fısıltılar|Kızıl|Kristal|Kemik|Element) [^.]*: ', t): ih.append('YOL satirinda tasarim notu sozcuku (Odak/Ikincil/...): ' + t[:80])
+    if not re.search(r'kenar|köşe|soldan|sağdan|üstten|alttan|girer', t, re.I): ih.append('YOL satirinda giris kenari yok: ' + t[:80])
+    if not re.search(r'kale|köprü|avlu|mabed|kapı', t, re.I): ih.append('YOL satirinda kaleye varis yok: ' + t[:80])
+    en = V.get('yol_en', S.get('yol_en', ''))
+    if not re.search(r'enter', en, re.I) or not re.search(r'castle|courtyard|bridge|keep|gate|temple', en, re.I) or TASARIM_NOTU.search(en): ih.append('yol_en: giris (enter) + castle sart, tasarim notu olamaz')
+    return ih
 TR_FIG = re.compile(r'(haydut|asker|köylü|adam|insan|yığılıyor|yığılan|yürüyor|yürüyen|savaşçı|okçu|işçi|madenci|zırhlı|ordu\b|sürü|goblin|kurt|şef|canavar|yaratık|kuzgun sürü)\w*(?!\s*(bayrak|iz|işaret|totem|direk|tüy|sancak|kazık))', re.I)
 def oku_kontrol(oku):
     """N222: OKU metninde (1) ardisik tekrarli ifade, (2) TR figur sozcugu (G9b: nesne, iz, isik, duman, sancak, siluet); [(tur, parca)]"""
@@ -595,8 +639,8 @@ def zip_yap(ad, video_zip=False):
     oj = json.load(open(os.path.join(kl, 'olcum.json'), encoding='utf-8'))['on_olum']; assert oj.get('j_giris_kenar_tamam'), f'G9c: yol ucu tuval kenarina > 8 px: {oj.get("j_giris_kenar_px")} (paketi yeniden uret)'
     assert G9B in en, 'G9b cumlesi istemde yok: paketi yeniden uret (harita_paket.py <ad>)'
     ad_tr, ad_en = yer_adlari(h, tur)
-    ozet = V.get('ozet_tr', ''); yol_c = [c.strip() for c in re.split(r'(?<=[.!?])\s+', ozet) if re.match(r'(Yol|YENİ YOL|Ana yol|İki yol|Yollar)', c.strip())]
-    yol_cumle = ' '.join(yol_c[:2]) if yol_c else ozet
+    yol_cumle = yol_satiri(S, V); yk = yol_satiri_kontrol(S, V, yollar(S, V)); assert not yk, 'YOL SATIRI (N245): ' + ' | '.join(yk)
+    kt = kose_tutarli(S, V, yollar(S, V)); assert not kt, 'KOSE METNI TUTARSIZ (N245): ' + ' | '.join(kt)
     gen = 'ilk ziyaret' if tur == 'tam' else 'dönüş'
     dosya_adi = f'harita{h:02d}_{tur}.png'
     dosyalar = [('kroki_1536_arazi.png', '1_tasarim_kilavuzu.png'), ('kale_referans.png', '2_kale.png'), ('stil_plaka_yol_s8t.jpg', '3_plaka_ve_yol_stili.jpg'), ('atmosfer_1536.jpg', '4_atmosfer.jpg')]
