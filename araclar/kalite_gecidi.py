@@ -32,7 +32,7 @@ HARITA = [
     ('brifing_32', 's.stagePanel(ce.find(e=>e.id===32))'), ('vakayiname', 's.vakayiname()'),
     ('detay_aldric', 's.heroDetay("aldric")'), ('detay_sarya', 's.heroDetay("sarya")'), ('detay_thorgar', 's.heroDetay("thorgar")'), ('detay_velmora', 's.heroDetay("velmora")'),
     ('guc', 's.gucPanel()'), ('mini_ors', 'P().mini={}; s.miniOrs()'), ('mini_okcu', 'P().mini={}; s.miniOkcu()'), ('mini_mahzen', 'P().mini={}; s.miniMahzen()'), ('canta_dolu', 'P().canta=[0,1,2,3,4,5,6,7].map(i=>ganimetUret(i%3,"aldric")); s.cantaPanel("aldric")'), ('run_sec', 's.sanSalonu("run"); P().runler=[{t:"ates",s:1},{t:"ayaz",s:2},{t:"altin",s:3}]; s.runSec(()=>{})'), ('reklam', 'reklamIzle(s,"takvim")'), ('secim', 's.secimPanel(ce.find(e=>e.tur==="secim"))'), ('murekkep', 's.inkPanel(ce.find(e=>e.tur==="mabet")??ce.find(e=>e.id===8))'),
-    ('harita_ilk2', 's.children.list.filter(o=>o.depth===940).forEach(o=>o.destroy()); P().rehber={}; P().bestStars={}; s.rehberAcik=false; s.rehberGosterildi=false; s.rehberKontrol(); const kk=s.children.list.filter(o=>o.depth===940).pop(); const zz=kk.list.find(o=>o.type==="Zone"); zz.emit("pointerup"); zz.emit("pointerup")'), ('harita_ilk', 'P().rehber={}; P().bestStars={}; s.rehberAcik=false; s.rehberGosterildi=false; s.rehberKontrol()'),  # N219: rehber kartini sonraki ekranlara sizdirdigi icin listenin SONUNDA
+    ('harita_ilk2', 's.children.list.filter(o=>o.depth===940).forEach(o=>{const g=o.list.find(c=>c.type==="Text"&&c.input); g?g.emit("pointerup",{},0,0,{stopPropagation(){}}):o.destroy()}); P().rehber={}; P().bestStars={}; s.rehberAcik=false; s.rehberGosterildi=false; s.rehberKontrol(); const kk=s.children.list.filter(o=>o.depth===940).pop(); const zz=kk.list.find(o=>o.type==="Zone"); zz.emit("pointerup"); zz.emit("pointerup")'), ('harita_ilk', 's.children.list.filter(o=>o.depth===940).forEach(o=>{const g=o.list.find(c=>c.type==="Text"&&c.input); g?g.emit("pointerup",{},0,0,{stopPropagation(){}}):o.destroy()}); P().rehber={}; P().bestStars={}; s.rehberAcik=false; s.rehberGosterildi=false; s.rehberKontrol()'),  # N219: rehber kartini sonraki ekranlara sizdirdigi icin listenin SONUNDA
 ]
 SONUC = "h.tut=null; b.ended=true; h.endSequence(%s)"
 SAVAS = [
@@ -439,7 +439,7 @@ def main():
                     for ad, js in HARITA:
                         if SEC and ad not in SEC: continue
                         if EK: pg.evaluate(E.SES_KUR); pg.evaluate("()=>{window.__game.scene.getScene('Map').children.list.filter(o=>o.depth>=190&&o.active).forEach(o=>o.destroy()); window.__ses.length=0}")
-                        try: pg.evaluate(f"()=>{{const s={M}; if (typeof USTKAT !== 'undefined') USTKAT.splice(0).forEach(u => u.acik() && u.kapat()); s.closeModal(); {js}}}")
+                        try: pg.evaluate(f"()=>{{const s={M}; if (typeof USTKAT !== 'undefined') USTKAT.splice(0).forEach(u => u.acik() && u.kapat()); s.closeModal(); s.devamKap?.destroy?.(); {js}}}")
                         except Exception as e: print(dil, boy, ad, 'ACILMADI', str(e)[:120], flush=True); sonuc[ad] = {'acilmadi': str(e)[:200]}; continue
                         # brifing gibi görseli sonradan yüklenen pencere açılış hareketinin ortasında (yarı saydam) çekilmesin
                         if js:
