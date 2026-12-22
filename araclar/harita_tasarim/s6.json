@@ -11,7 +11,7 @@
  ],
  "kale_g": 440,
  "yuva_n": 12,
- "yuva_min": 12,
+ "yuva_min": 10,
  "yuva_deneme": 600,
  "kollar": {
   "ana": [
@@ -717,7 +717,7 @@
    "kazığa çakılı mühürlü mektup, balmumu mührü pençe izli",
    "batık iskeleler, çamura çekilmiş sazlık kayıkları, fenerli kazıklar, adalar arasında sis"
   ],
-  "ozet_tr": "Sisli Bataklık: şafakta yoğun sis. Odak: sazlık adasında kazıklar üzerinde şifa kampı (ateşler, otlar, yeşil buhar). İkincil: simyacı kulesi, kazığa çakılı mühürlü mektup, batık iskeleler. Yol soldan girer, sazlık adaları arasında ahşap geçitle kıvrılarak ilerler ve sağ üstteki karakol kalesine alttan yükselerek varır. Kale = bataklık karakolu (G10).",
+  "ozet_tr": "Sisli Bataklık: şafakta yoğun sis. Odak: sazlık adasında kazıklar üzerinde şifa kampı (ateşler, otlar, yeşil buhar). İkincil: simyacı kulesi, kazığa çakılı mühürlü mektup, batık iskeleler. Yol soldan girer, sazlık adaları arasında ahşap geçitle kıvrılarak ilerler ve sağ ortadaki karakol kalesine alttan yükselerek varır. Kale = bataklık karakolu (G10).",
   "tek_cumle_tr": "Sis o kadar kalın ki fener gerekiyor: sazlık adasında şifa ateşleri yanıyor, kazığa mühürlü bir mektup çakılmış.",
   "isik_en": "Soft diffuse pale light from the UPPER LEFT through thick fog, very short faint shadows falling to the lower right (the same as the castle and tower sprites), warm glow only at fires and lanterns.",
   "video_en": [
@@ -765,7 +765,7 @@
    "kazığa çakılı mühürlü mektup, balmumu mührü pençe izli",
    "batık iskeleler, çamura çekilmiş sazlık kayıkları, fenerli kazıklar, adalar arasında sis"
   ],
-  "ozet_tr": "Sisli Bataklık: şafakta yoğun sis. Odak: sazlık adasında kazıklar üzerinde şifa kampı (ateşler, otlar, yeşil buhar). İkincil: simyacı kulesi, kazığa çakılı mühürlü mektup, batık iskeleler. Yol soldan girer, sazlık adaları arasında ahşap geçitle kıvrılarak ilerler ve sağ üstteki karakol kalesine alttan yükselerek varır. Kale = bataklık karakolu (G10).",
+  "ozet_tr": "Sisli Bataklık: şafakta yoğun sis. Odak: sazlık adasında kazıklar üzerinde şifa kampı (ateşler, otlar, yeşil buhar). İkincil: simyacı kulesi, kazığa çakılı mühürlü mektup, batık iskeleler. Yol soldan girer, sazlık adaları arasında ahşap geçitle kıvrılarak ilerler ve sağ ortadaki karakol kalesine alttan yükselerek varır. Kale = bataklık karakolu (G10).",
   "tek_cumle_tr": "Sis o kadar kalın ki fener gerekiyor: sazlık adasında şifa ateşleri yanıyor, kazığa mühürlü bir mektup çakılmış.",
   "isik_en": "Soft diffuse pale light from the UPPER LEFT through thick fog, very short faint shadows falling to the lower right (the same as the castle and tower sprites), warm glow only at fires and lanterns.",
   "video_en": [
@@ -799,5 +799,6 @@
  "alan_kale_say": true,
  "yuva_cv_min": 0.085,
  "yuva_tohum_say": 6,
- "giris_ust_alt_kabul": true
+ "giris_ust_alt_kabul": true,
+ "yuva_bot_kanit": "bot32 bolum 10 (10 yuva): normal --sadece=1,3 gecti (dengeli 29/29, zirh 26/29); zorK 1.5 kisa kosu: dengeli gecti (29/29), zirh dustu (0/29, 6/8 dalga) -> bolum yine gecildi (1/1)"
 }
