@@ -159,3 +159,11 @@ Durum: bölüm brifinginin orta sütunundaki durum bloğu (olay/hikâye, ganimet
 Neden: kullanıcı kuralı yazı küçültmeme; kutu 660 geniş ve 'Takviyeler' başlığına kadar ~200 birim yükseklik.
 Öneri (yerleşim): meydan satırını orta sütundan çıkarıp haritanın altındaki yıldız tepsisinin yanına ya da 'Önerilen' bloğunun altına tek satırlık plaka olarak taşımak (rozet + kısa metin, yazıdan büyür); orta sütunda hikâye, ganimet, hava, kin kalır. Alternatif: hikâye cümlesini ilk açılışta göstermek, tekrar oynamada gizlemek.
 Karar bekliyor: yerleşim önerisi onaylanırsa brifing grubunda uygulanır (kompozisyon notu kompozisyon/brifing.md yazılacak).
+
+## A3 (c) karar kalemleri — arayüz ekibi (N186)
+- F22 zafer: "+30 DENEYİM" açık mavi (renk anlamı dışı). Öneri: kahraman XP rengi altın (#f4dc90) olsun; mavi yalnız elmas/büyü için kalsın.
+- F28 harita: kırmızı düğümler (20/24/28/32) ve "?" rozetleri açıklamasız. Öneri: ilk görülüşte tek seferlik kısa ipucu ("Kırmızı: patron bölümü", "?: gizli ödül"); metin onayı gerekli.
+- F36 Şan Salonu > Başarımlar: tamamlanmış ama ödül alınmamış kartta "Tamamlandı/Al" işareti ve "Kazanılan 0/20" çelişkisi. Öneri: tamamlanan kartta Al düğmesi, sayaç alınmış sayısını göstersin.
+- F37 Şan Salonu > Ustalık: dokuz satır aynı boş durum. Öneri: boş kademeli satırlar tek "Henüz kademe yok" kartına birleşsin.
+- F48 açılış: TR dilinde logo/slogan İngilizce, "Hanedan Kuşatması" görünmüyor. Öneri: TR'de logo yine İngilizce marka görseli kalır, altına TR slogan metni; marka adı kararı sahibinde (T7).
+- F56 pencere sesleri: malzeme sesi yalnız bazı pencerelerde. Öneri: kalan pencerelere (etkinlik, takvim, çanta) mevcut ses setinden aynı aileyle atama; ses kolu kararı.

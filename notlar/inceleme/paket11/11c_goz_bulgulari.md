@@ -22,3 +22,16 @@ Bu liste yalnız KODLA çözülemeyen, yeni/yenilenmiş görsel isteyen bulgular
 | F29 | 844x390 | 844'te okuma ölçüsünün altında (<39) yazı | Görsel değil; 844 için plaka boyu yeniden ölçü (A1 tabloları) — görsel isteği yalnız harita sağ plakalar ve Şan Salonu sekmelerinin 844 boy sürümü |
 
 **Bu bulgularda yeni görsel gerekmez (yalnız kod/ölçü):** F01, F02 (simge yerine ikon yeniden seçimi hariç), F04-F06, F08-F12, F14-F17, F19, F22, F24, F25, F28, F31, F34, F35, F37, F38, F43, F46, F47, F51-F55, F56.
+
+## A3 (b) görsel istekleri — arayüz ekibi (N186 sınıflaması, a3_siniflama.md)
+- F24 yenilgi: yırtık sancak kenarında mor hale / dekupe artığı: sancak görselinin kenar temizliği.
+- F18 mağaza: arka plandaki "SINIR KARAKOLU" kurdelesinin pencere kenarından sızması: boş kayıt görselinin kırpılması.
+- F27 harita: pusula-güneş madalyonu koyu/soluk, ne olduğu anlaşılmıyor: aktif durum madalyon görseli.
+- F30 harita (rehber açık): sağdaki sis maskesinin dikey düz kenarı: yumuşak kenarlı sis maskesi görseli.
+- F32 çanta: Silah/Zırh/Tılsım yuvaları ve eşya zeminleri düz mavi yüz: boyalı yuva ve eşya zemini görselleri.
+- F35 etkinlik > Seferler: Günün Savaşı simgesi ince çizgi güneş, diğerleri boyalı madalyon: boyalı güneş madalyonu.
+- F39 vakayiname: kitap tam ekran değil (iki yanda siyah bant): 11d kitap masası/geniş kitap zemini.
+- F41 ayarlar, duraklat: anahtar_dolgu görseli (11b H4/H5): düz yeşil dikdörtgen yerine.
+- F42 ayarlar, duraklat: Kapat/Yeniden Başla için pasif görünmeyen (gri değil) düğme yüzü; üç düğme tek malzeme.
+- F46 duraklat: panel gövdesi lacivert (diğer pencerelerle aynı malzeme).
+- F49 açılış: "English" ve "Bilgi" madalyonlarında belirgin ikonlar.
