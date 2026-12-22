@@ -145,7 +145,7 @@ GEC_YONTEM = {  # geçit ekran adı -> (sahne, yöntem)
     'harita': ('Map', 'create'), 'takvim': ('Map', 'takvimAc'), 'kahraman': ('Map', 'heroPanel'), 'canta': ('Map', 'cantaPanel'), 'canta_dolu': ('Map', 'cantaPanel'),
     'emanet': ('Map', 'sanSalonu'), 'run': ('Map', 'sanSalonu'), 'ustalik': ('Map', 'sanSalonu'), 'basarim': ('Map', 'sanSalonu'), 'run_sec': ('Map', 'sanSalonu'),
     'magaza_hazine': ('Map', 'magaza'), 'magaza_ayricalik': ('Map', 'magaza'), 'magaza_teklif': ('Map', 'magaza'), 'magaza_teklif_doldu': ('Map', 'magaza'),
-    'zafer_teklifi': ('Map', 'zaferTeklifi'), 'etkinlik': ('Map', 'etkinlikler'), 'etkinlik_talim': ('Map', 'etkinlikler'), 'ayarlar': ('Map', 'settings'),
+    'zafer_teklifi': ('Map', 'zaferTeklifi'), 'etkinlik': ('Map', 'etkinlikler'), 'etkinlik_kilit': ('Map', 'etkinlikler'), 'etkinlik_talim': ('Map', 'etkinlikler'), 'ayarlar': ('Map', 'settings'),
     'tac_agaci': ('Map', 'tacAgaci'), 'brifing_1': ('Map', 'stagePanel'), 'brifing_5': ('Map', 'stagePanel'), 'brifing_16': ('Map', 'stagePanel'), 'brifing_32': ('Map', 'stagePanel'),
     'vakayiname': ('Map', 'vakayiname'), 'detay_aldric': ('Map', 'heroDetay'), 'detay_sarya': ('Map', 'heroDetay'), 'detay_thorgar': ('Map', 'heroDetay'), 'detay_velmora': ('Map', 'heroDetay'),
     'guc': ('Map', 'gucPanel'), 'mini_ors': ('Map', 'miniOrs'), 'mini_okcu': ('Map', 'miniOkcu'), 'mini_mahzen': ('Map', 'miniMahzen'), 'secim': ('Map', 'secimPanel'),
@@ -224,13 +224,13 @@ def hucre(K, id, aile, satir, sutun, ctl, oncelik, na=None, not_=''):
 
 # ============================================================== 5. KURALLAR (hücre -> kontrol)
 PARA_EKRAN = {'harita', 'kahraman', 'canta', 'canta_dolu', 'guc', 'tac_agaci', 'takvim', 'emanet', 'run', 'ustalik', 'basarim', 'run_sec', 'magaza_hazine', 'magaza_ayricalik', 'magaza_teklif',
-              'magaza_teklif_doldu', 'zafer_teklifi', 'zafer', 'zafer_basarim', 'yenilgi', 'etkinlik', 'etkinlik_talim', 'savas', 'sonsuz', 'sonsuz_son'}
-LISTE_EKRAN = {'canta', 'canta_dolu', 'emanet', 'run', 'ustalik', 'basarim', 'run_sec', 'magaza_hazine', 'magaza_ayricalik', 'magaza_teklif', 'magaza_teklif_doldu', 'vakayiname', 'etkinlik',
+              'magaza_teklif_doldu', 'zafer_teklifi', 'zafer', 'zafer_basarim', 'yenilgi', 'etkinlik', 'etkinlik_kilit', 'etkinlik_talim', 'savas', 'sonsuz', 'sonsuz_son'}
+LISTE_EKRAN = {'canta', 'canta_dolu', 'emanet', 'run', 'ustalik', 'basarim', 'run_sec', 'magaza_hazine', 'magaza_ayricalik', 'magaza_teklif', 'magaza_teklif_doldu', 'vakayiname', 'etkinlik', 'etkinlik_kilit',
                'etkinlik_talim', 'takvim', 'kahraman', 'tac_agaci', 'secim', 'harita', 'mini_ors', 'mini_okcu', 'mini_mahzen', 'zafer_teklifi'}
 BOS_VARYANT = {'canta': 'canta (boş) ↔ canta_dolu', 'canta_dolu': 'canta_dolu', 'magaza_teklif': 'magaza_teklif ↔ magaza_teklif_doldu', 'magaza_teklif_doldu': 'magaza_teklif_doldu',
                'zafer_teklifi': 'P().magaza={} (teklif yok)', 'mini_ors': 'P().mini={}', 'mini_okcu': 'P().mini={}', 'mini_mahzen': 'P().mini={}'}
 KILIT_EKRAN = {'harita', 'brifing_1', 'brifing_5', 'brifing_16', 'brifing_32', 'kahraman', 'detay_aldric', 'detay_sarya', 'detay_thorgar', 'detay_velmora', 'tac_agaci', 'emanet', 'run', 'ustalik',
-               'basarim', 'run_sec', 'magaza_ayricalik', 'etkinlik', 'etkinlik_talim', 'mini_ors', 'mini_okcu', 'mini_mahzen', 'vakayiname', 'kur_menu', 'kule_menu', 'kur_secili', 'takvim', 'guc',
+               'basarim', 'run_sec', 'magaza_ayricalik', 'etkinlik', 'etkinlik_kilit', 'etkinlik_talim', 'mini_ors', 'mini_okcu', 'mini_mahzen', 'vakayiname', 'kur_menu', 'kule_menu', 'kur_secili', 'takvim', 'guc',
                'savas_kule_karti', 'savas_mabet_secimi', 'secim', 'intro_kahraman'}
 SAYI_YOK = {'ayarlar', 'konusma', 'perde_karti', 'yeni_dusman', 'acilis_ana', 'acilis_bilgi', 'acilis_video', 'intro_kimlik', 'intro_ad', 'intro_kahraman', 'harita_toast', 'savas_toast',
             'savas_duyuru', 'harita_rehber', 'harita_vaka_tomari', 'emanet_toreni', 'ikinci_sans', 'duraklat', 'murekkep', 'reklam'}
@@ -271,6 +271,7 @@ def kural_hal(r, hal, X, mr):
     elif hal == 'kilitli':
         if i not in KILIT_EKRAN: return [], 'kilit kavramı yok'
         if gec and varyant_var('kilitli'): c += ['g:*', 'a:araclar/kalite_kayit_kilitli.json']
+        if i == 'etkinlik_kilit' and gec: c += ['g:*']  # F54: gate ekranı kilitli kartları (progress yok) koşar
         if i == 'harita': c += ['k:t_anlasilirlik_harita']
         if i in ('kahraman', 'detay_aldric', 'detay_sarya', 'detay_thorgar', 'detay_velmora'): c += ['k:kahraman_rozet_kilitli']
         if i in ('harita', 'tac_agaci', 'brifing_1', 'kahraman'): c += ['k:kilit_acilis']
@@ -468,10 +469,13 @@ def ozet(H):
     t = collections.Counter(h['durum'] for h in H)
     zayif = sum(1 for h in H if h['durum'] == 'kapsanan' and h.get('tur') in ('goz', 'cihaz'))
     eski = (joku('araclar/matris_eski_kume.json') or {}).get('kimlikler', [])
-    es = set(eski)
+    es = set(eski); ys = set((joku('araclar/matris_yeni_kume.json') or {}).get('kimlikler', []))
     return {'toplam': len(H) - t['na'], 'kapsanan': t['kapsanan'], 'bos': t['bos'], 'na': t['na'], 'zayif': zayif, 'hucre_ham': len(H),
-            'bos_eski': sum(1 for h in H if h['durum'] == 'bos' and h['id'] in es), 'bos_yeni': sum(1 for h in H if h['durum'] == 'bos' and h['id'] not in es),
-            'hucre_yeni': sum(1 for h in H if h['id'] not in es)}
+            'bos_eski': sum(1 for h in H if h['durum'] == 'bos' and h['id'] in es), 'bos_yeni': sum(1 for h in H if h['durum'] == 'bos' and h['id'] in ys),
+            'hucre_yeni': sum(1 for h in H if h['id'] not in es and h['id'] in ys),
+            # N193: yeni küme DONDURULDU (matris_yeni_kume.json); bundan sonra eklenen hücreler 3. küme (ek)
+            'bos_yeni_k': sum(1 for h in H if h['durum'] == 'bos' and h['id'] in ys), 'bos_ek': sum(1 for h in H if h['durum'] == 'bos' and h['id'] not in es and h['id'] not in ys),
+            'hucre_ek': sum(1 for h in H if h['id'] not in es and h['id'] not in ys)}
 
 def bos_say(H=None):
     if H is None: H = uret()[3]
@@ -482,7 +486,7 @@ def md(X, E, R, H):
     o = ozet(H); L = []
     L.append('# Durum matrisi (ANAYASA §0b-1 / §0b-2) — OTOMATİK ÜRETİLDİ, elle düzenlenmez')
     L.append(f'\n**MATRİS: toplam hücre {o["toplam"]} / boş hücre {o["bos"]}**  (kapsanan {o["kapsanan"]}, bunun {o["zayif"]} tanesi yalnız göz/cihaz etiketi = zayıf; uygulanamaz {o["na"]}, ham {o["hucre_ham"]})')
-    L.append(f'\n**Ayrı mandal (N117):** eski küme (araclar/matris_eski_kume.json, {o["hucre_ham"] - o["hucre_yeni"]} ham hücre) boş {o["bos_eski"]}; sonradan eklenen {o["hucre_yeni"]} ham hücre boş {o["bos_yeni"]}. Toplam tavan gevşetilmez: iki sayı ayrı ayrı yalnız düşer (matris_mandal.json bos_hucre_eski / bos_hucre_yeni).')
+    L.append(f'\n**Ayrı mandal (N117):** eski küme (araclar/matris_eski_kume.json, {o["hucre_ham"] - o["hucre_yeni"]} ham hücre) boş {o["bos_eski"]}; sonradan eklenen {o["hucre_yeni"]} ham hücre boş {o["bos_yeni"]}. Toplam tavan gevşetilmez: üç sayı ayrı ayrı yalnız düşer (matris_mandal.json bos_hucre_eski / bos_hucre_yeni / bos_hucre_ek). Yeni küme dondu (matris_yeni_kume.json, 234 ham); sonradan eklenen {o["hucre_ek"]} ham hücre (etkinlik_kilit, F54 ekranı) boş {o["bos_ek"]}.')
     L.append('Yeni hücrelerin kaynağı (n117 birleşik durum, eski küme = kol-matris b36c3f0): ogretici_1..6 ve harita_ilk/ilk2/bas/dar/devam ekranları (A hâl ×11, B oran ×6, H düğme ×4 = 231 ham hücre; N174 geçit sürücüsü + F30, kol-takim hattı) ve G|ambiyans|amb_koyu_toz_kul (3 hücre; kol-p11b N182). Boş yeni hücre: A ×66, B ×22 ekran hücreleri ve 1 ambiyans döngü dikişi = 89; kapsanan 123, uygulanamaz 22.')
     L.append('\nÜretici: `python -E araclar/durum_matrisi.py --yaz` (deterministik). Ölçüm kanıtı: `araclar/matris_olc.py` -> `matris_olc.json`. Tavan: `araclar/matris_mandal.json` (boş hücre sayısı artamaz; gerileme `matris_bos_hucre_tavani`).')
     L.append('\nKural: hücre ancak GEÇERLİ bir kontrole bağlıysa kapsanır; kontrol adı yoksa/dosya yoksa/ölçüm kaydı yoksa hücre BOŞ. `k:` kaynak imzası (kod duruyor mu), `k:t_` tarayıcı ölçümü, `g:` kalite geçidi, `a:` elle koşulan araç (geçide bağlı değil), `m:` matris_olc kanıtı, `z:` göz sorusu, `c:` cihaz.')

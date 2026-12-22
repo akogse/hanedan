@@ -1666,8 +1666,12 @@ def _():
     if not isinstance(te, int) or not isinstance(ty, int): return out + ['matris_mandal.json: bos_hucre_eski / bos_hucre_yeni yok']
     if o['bos_eski'] > te: out.append(f"ESKİ küme boş hücre {o['bos_eski']} > tavan {te} (yeni değer için kontrol bağla ya da ölçüm araclar/matris_olc.py ile kanıtla)")
     if o['bos_yeni'] > ty: out.append(f"YENİ hücre boş {o['bos_yeni']} > tavan {ty} (sonradan eklenen hücreler için kontrol bağla ya da ölçüm araclar/matris_olc.py ile kanıtla)")
-    if (o['bos_eski'] < te or o['bos_yeni'] < ty) and os.environ.get('MATRIS_MANDAL_YAZMA') != '0':
-        j['bos_hucre_eski'] = min(te, o['bos_eski']); j['bos_hucre_yeni'] = min(ty, o['bos_yeni']); j['toplam_hucre'] = o['toplam']
+    # N193: üçüncü küme = yeni kümeden SONRA eklenen hücreler (bos_hucre_ek); yeni küme araclar/matris_yeni_kume.json ile dondu
+    tk = j.get('bos_hucre_ek')
+    if not isinstance(tk, int): return out + ['matris_mandal.json: bos_hucre_ek yok']
+    if o['bos_ek'] > tk: out.append(f"EK hücre (yeni kümeden sonra eklenen) boş {o['bos_ek']} > tavan {tk} (her yeni hücre eklenince kapsam ölçümü kapsamı: kontrol bağla ya da araclar/matris_olc.py ile kanıtla)")
+    if (o['bos_eski'] < te or o['bos_yeni'] < ty or o['bos_ek'] < tk) and os.environ.get('MATRIS_MANDAL_YAZMA') != '0':
+        j['bos_hucre_eski'] = min(te, o['bos_eski']); j['bos_hucre_yeni'] = min(ty, o['bos_yeni']); j['bos_hucre_ek'] = min(tk, o['bos_ek']); j['toplam_hucre'] = o['toplam']
         with open(yol('araclar/matris_mandal.json'), 'w', encoding='utf-8') as f: json.dump(j, f, ensure_ascii=False, indent=1, sort_keys=True)
         print(f"matris mandalı indi: eski {te} -> {j['bos_hucre_eski']}, yeni {ty} -> {j['bos_hucre_yeni']}")
     gec = [c for h in H for c in h.get('gecersiz', [])]

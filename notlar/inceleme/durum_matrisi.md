@@ -1,8 +1,8 @@
 # Durum matrisi (ANAYASA §0b-1 / §0b-2) — OTOMATİK ÜRETİLDİ, elle düzenlenmez
 
-**MATRİS: toplam hücre 3311 / boş hücre 1006**  (kapsanan 2305, bunun 13 tanesi yalnız göz/cihaz etiketi = zayıf; uygulanamaz 228, ham 3539)
+**MATRİS: toplam hücre 3313 / boş hücre 1004**  (kapsanan 2309, bunun 13 tanesi yalnız göz/cihaz etiketi = zayıf; uygulanamaz 226, ham 3539)
 
-**Ayrı mandal (N117):** eski küme (araclar/matris_eski_kume.json, 3284 ham hücre) boş 909; sonradan eklenen 255 ham hücre boş 97. Toplam tavan gevşetilmez: iki sayı ayrı ayrı yalnız düşer (matris_mandal.json bos_hucre_eski / bos_hucre_yeni).
+**Ayrı mandal (N117):** eski küme (araclar/matris_eski_kume.json, 3305 ham hücre) boş 909; sonradan eklenen 234 ham hücre boş 89. Toplam tavan gevşetilmez: üç sayı ayrı ayrı yalnız düşer (matris_mandal.json bos_hucre_eski / bos_hucre_yeni / bos_hucre_ek). Yeni küme dondu (matris_yeni_kume.json, 234 ham); sonradan eklenen 21 ham hücre (etkinlik_kilit, F54 ekranı) boş 6.
 Yeni hücrelerin kaynağı (n117 birleşik durum, eski küme = kol-matris b36c3f0): ogretici_1..6 ve harita_ilk/ilk2/bas/dar/devam ekranları (A hâl ×11, B oran ×6, H düğme ×4 = 231 ham hücre; N174 geçit sürücüsü + F30, kol-takim hattı) ve G|ambiyans|amb_koyu_toz_kul (3 hücre; kol-p11b N182). Boş yeni hücre: A ×66, B ×22 ekran hücreleri ve 1 ambiyans döngü dikişi = 89; kapsanan 123, uygulanamaz 22.
 
 Üretici: `python -E araclar/durum_matrisi.py --yaz` (deterministik). Ölçüm kanıtı: `araclar/matris_olc.py` -> `matris_olc.json`. Tavan: `araclar/matris_mandal.json` (boş hücre sayısı artamaz; gerileme `matris_bos_hucre_tavani`).
@@ -17,7 +17,7 @@ Kural: hücre ancak GEÇERLİ bir kontrole bağlıysa kapsanır; kontrol adı yo
 
 ## Koddan çıkarılanlar
 - sahneler (7): Arka, Battle, Boot, Hud, Intro, Map, Opening
-- ekran/pencere satırı: 90 (geçitte 69, geçitte karşılığı olmayan kod ekranı 21); düğme çağrısı sayılan satır: 55, toplam düğme çağrısı 220
+- ekran/pencere satırı: 90 (geçitte 69, geçitte karşılığı olmayan kod ekranı 21); düğme çağrısı sayılan satır: 56, toplam düğme çağrısı 223
 - girdi işleyicileri (sahne: sayı): drag={'Map': 26, 'Battle': 25, '(sahne dışı)': 1}; geri_tusu={'Boot': 1}; gorunurluk={'Hud': 2, '(sahne dışı)': 5}; pinch={'Battle': 7}; pointerdown={'Opening': 2, 'Boot': 2, 'Map': 7, 'Battle': 1, 'Hud': 3, '(sahne dışı)': 2}; pointermove={'Map': 3, 'Battle': 1, 'Hud': 2}; pointerup={'Opening': 7, 'Boot': 5, 'Intro': 2, 'Map': 30, 'Battle': 2, 'Hud': 11}; wheel={'Map': 1, 'Battle': 1}; yeniden_boyut={'Intro': 2, '(sahne dışı)': 1}; zoom={'Map': 2, 'Battle': 21, '(sahne dışı)': 2}
 - haritalar: bölüm 34 (+Kızıl Ay: True), tablo görseli 34 (harita_kizilay_tam, 10_donus, 10_tam, 11_donus, 11_tam, 12_donus…), kale hava görünümü ['kale_buyuk_firtina', 'kale_buyuk_gece', 'kale_buyuk_kis']
 - varlık: kule 10, düşman 25, kahraman 4, ganimet görseli 121, ambiyans 5, video 39, ses 226, animasyon sayfası 27
@@ -31,7 +31,7 @@ Kural: hücre ancak GEÇERLİ bir kontrole bağlıysa kapsanır; kontrol adı yo
 | D bağlam×eylem | 72 | 51 | 21 | 24 | 0 | 4/38/9 |
 | I yaşam döngüsü | 18 | 16 | 2 | 0 | 1 | 0/12/3 |
 | B ekran×oran | 540 | 326 | 214 | 0 | 0 | 146/180/0 |
-| A ekran×hâl | 786 | 353 | 433 | 204 | 0 | 303/7/43 |
+| A ekran×hâl | 788 | 357 | 431 | 202 | 0 | 307/7/43 |
 | C sahne×cihaz | 30 | 27 | 3 | 0 | 12 | 0/2/13 |
 | H düğme | 316 | 286 | 30 | 0 | 0 | 69/69/148 |
 | G varlık | 1137 | 906 | 231 | 0 | 0 | 268/539/99 |
@@ -119,7 +119,7 @@ Kural: hücre ancak GEÇERLİ bir kontrole bağlıysa kapsanır; kontrol adı yo
 - F harita: 64 boş hücre, 31 satır
 - I yaşam döngüsü: 1 boş hücre, 1 satır
 - B ekran×oran: 148 boş hücre, 64 satır
-- A ekran×hâl: 326 boş hücre, 66 satır
+- A ekran×hâl: 324 boş hücre, 66 satır
 - H düğme: 15 boş hücre, 5 satır
 - G varlık: 214 boş hücre, 154 satır
 
@@ -131,7 +131,6 @@ Kural: hücre ancak GEÇERLİ bir kontrole bağlıysa kapsanır; kontrol adı yo
 - [A ekran×hâl] savas_bomba_dugmesi: 8
 - [A ekran×hâl] savas_boss_seridi: 8
 - [A ekran×hâl] savas_dal_seridi: 8
-- [A ekran×hâl] etkinlik_kilit: 6
 - [A ekran×hâl] harita_bas: 6
 - [A ekran×hâl] harita_dar: 6
 - [A ekran×hâl] harita_devam: 6
@@ -149,12 +148,13 @@ Kural: hücre ancak GEÇERLİ bir kontrole bağlıysa kapsanır; kontrol adı yo
 - [A ekran×hâl] secim: 6
 - [A ekran×hâl] vakayiname: 6
 - [A ekran×hâl] basarim: 5
+- [A ekran×hâl] brifing_16: 5
 
 ## Zayıf kapsam (yalnız göz/cihaz etiketi; otomatik ölçüm yok)
 C sahne×cihaz: 12, I yaşam döngüsü: 1
 
 ## Uygulanamaz hücrelerin nedenleri (denetlenebilir; yeni neden = elle gözden geçir)
-- 116× kilit kavramı yok
+- 114× kilit kavramı yok
 - 40× ekranda sayı yok
 - 39× tek durumlu (boş durum yok)
 - 9× tek durumlu (liste/boş durum yok)
