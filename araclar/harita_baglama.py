@@ -1,5 +1,6 @@
 # N184 / Paket 11c-1: ChatGPT'den dönen yeniden boyanmış harita PNG'sini oyuna bağlama hazırlığı. SADECE python + PIL + numpy + cv2 (tarayıcı açmaz).
 # Kullanım:
+#   python -E araclar/harita_baglama.py --resimden RECETE.json [anahtar]   'resimden çıkar' kipi (N195): resimden ölçülmüş yol/plaka/ankraj (1536x1024 px; sabit 1,5 birim/px, y + GY) -> dünya birimi paths/spots + G8 ölçümü (harita_g8.olc)
 #   python -E araclar/harita_baglama.py --sentetik                          gerçek görsel olmadan uçtan uca test (çıkış 1 = başarısız)
 #   python -E araclar/harita_baglama.py --taban [anahtar]                   şimdiki görselin yol ekseni/plaka sapması (taban ölçüm)
 #   python -E araclar/harita_baglama.py GELEN.png [anahtar] [--yaz]         dönen PNG'yi 3072x2048'e oturt/kırp, sapmayı ölç, TABLO girdisi + plan yaz
@@ -212,8 +213,48 @@ def sentetik(sessiz=False):
     yaz('sentetik:', 'BAŞARILI' if not hata else f'{len(hata)} hata')
     return len(hata)
 
+BIRIM_PX = 1.5   # 1536x1024 resim -> dünya birimi (3072x2048 doku = 2304x1536 birim)
+def _kes(p1, p2, p3, p4):
+    d = (p2[0] - p1[0]) * (p4[1] - p3[1]) - (p2[1] - p1[1]) * (p4[0] - p3[0])
+    if abs(d) < 1e-9: return None
+    t = ((p3[0] - p1[0]) * (p4[1] - p3[1]) - (p3[1] - p1[1]) * (p4[0] - p3[0])) / d; u = ((p3[0] - p1[0]) * (p2[1] - p1[1]) - (p3[1] - p1[1]) * (p2[0] - p1[0])) / d
+    return (t, u, (p1[0] + t * (p2[0] - p1[0]), p1[1] + t * (p2[1] - p1[1]))) if 0 <= t <= 1 and 0 <= u <= 1 else None
+
+def duzelt(c, sig=1.6):
+    """yol noktalarını yumuşat (uç noktalar sabit): el/kenar izleme gürültüsü kavis ölçüsünü bozmasın"""
+    from scipy.ndimage import gaussian_filter1d
+    P = np.array(c, float); Q = np.c_[gaussian_filter1d(P[:, 0], sig, mode='nearest'), gaussian_filter1d(P[:, 1], sig, mode='nearest')]; Q[0], Q[-1] = P[0], P[-1]; return Q.tolist()
+
+def birlestir(ana, kol):
+    """kol, anayla (son %70'lik bölümünde) ilk kesiştiği yerde ana gövdeye katılır: kol[:i] + kesişme + ana[j+1:]"""
+    t = np.array(kol[-1]) - np.array(kol[-4]); t = t / (np.hypot(*t) or 1.0)
+    kol = kol + [(np.array(kol[-1]) + t * 60).tolist()]     # kol ana gövdeye değerek biter: son yönde uzat, kesişim bulunsun
+    for i in range(len(kol) - 1):
+        for j in range(len(ana) - 1):
+            k = _kes(kol[i], kol[i + 1], ana[j], ana[j + 1])
+            if k:
+                bas = kol[:i + 1] + [list(k[2])]; w = 8                       # katılma köşesi yumuşar: bas + ana'nın ilk w noktası birlikte pürüzsüzlenir, kuyruk ana ile ortak kalır
+                m = duzelt(bas + ana[j + 1:j + 1 + w], 3.5); return m[:len(bas) + w // 2] + ana[j + 1 + w // 2:]
+    return None
+
+def resimden(recete, anahtar='harita_stage12_donus'):
+    """recete (json): kollar_px {ad: [[x,y]..]} (yol ekseni: kılavuz + kenar izleyerek rafine, yarı elle), plakalar_px [[cx,cy,w,h,skor]..] (halka şablon eşleme), ankraj_px.
+    Dönüş: d (HD.veri girdisi kopyası, paths/spots resimden) + harita_g8 ölçümü. spot y = plaka merkezi y - 24 (oyun plakayı y+24'e çizer)."""
+    import copy, harita_g8 as G8, yuva_yarar as Y
+    r = json.load(open(recete, encoding='utf-8')); d = copy.deepcopy(HD.veri()[anahtar]); gy = HD.GY
+    cv = lambda x, y: (round(x * BIRIM_PX), round(y * BIRIM_PX + gy))
+    K = {k: duzelt(v) for k, v in r['kollar_px'].items()}; ana = K['ust']
+    kollar = [ana] + [birlestir(ana, v) or v for k, v in K.items() if k != 'ust']
+    d['paths'] = [[cv(x, y) for x, y in c] for c in kollar]
+    d['spots'] = [(round(p[0] * BIRIM_PX), round(p[1] * BIRIM_PX + gy - 24)) for p in r['plakalar_px']]
+    ax, ay = cv(*r['ankraj_px']); d['ankraj'] = (ax, ay); d['castle'] = (ax, ay); d['mines'] = []
+    return d, G8.olc(anahtar, d, Y.menziller())
+
 def main():
     a = [x for x in sys.argv[1:]]
+    if '--resimden' in a:
+        i = a.index('--resimden'); d, o = resimden(a[i + 1], a[i + 2] if len(a) > i + 2 and not a[i + 2].startswith('--') else 'harita_stage12_donus')
+        print(json.dumps(dict(paths=d['paths'], spots=d['spots'], ankraj=d['ankraj'], g8=o), ensure_ascii=False, default=str)); return
     if '--sentetik' in a: sys.exit(1 if sentetik() else 0)
     if '--taban' in a:
         i = a.index('--taban'); anahtar = a[i + 1] if len(a) > i + 1 else 'harita_stage12_donus'
