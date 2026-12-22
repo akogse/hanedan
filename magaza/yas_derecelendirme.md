@@ -14,7 +14,7 @@ Kaynak: oyunun kendisi (kaynak/oyun.js) okunarak. Mağaza formu doldurulurken bu
 | Kumar / benzetimli kumar | **Yok** | Kart, rulet, bahis yok. |
 | Rastgele ödül (loot box) | **Dikkat — aşağıya bak** | |
 | Kullanıcı içeriği, sohbet | Yok | Çevrimiçi etkileşim yok. |
-| Konum, kişisel veri | Yok (reklam kimliği hariç) | gizlilik.html |
+| Konum, kişisel veri | Yok (reklam kimliği ve AdMob'un IP'den yaklaşık konumu hariç) | magaza/gizlilik.md |
 
 Beklenen derece: **App Store 9+** (seyrek hafif fantastik şiddet, hafif korku), **Google Play / IARC: PEGI 7, ESRB Everyone 10+**.
 
@@ -30,7 +30,7 @@ Beklenen derece: **App Store 9+** (seyrek hafif fantastik şiddet, hafif korku),
 | Kaba konum (IP'den, AdMob) | Evet (AdMob) | Reklam | Hayır | — |
 | Satın alma geçmişi | Evet (Apple/Google işler) | Uygulama işlevi | Hayır | Hayır |
 | Oyun ilerlemesi | Hayır (yalnız cihazda, localStorage) | — | — | — |
-| Çökme verisi | Şu an yok | — | — | — |
+| Çökme verisi (Sentry hata raporu: hata metni, sürüm, dil, platform, rastgele kurulum kimliği) | Evet (DSN doluysa) | Uygulama işlevi | Hayır | Hayır |
 Veri satışı yok. Veri şifreli aktarılıyor (AdMob HTTPS). Kullanıcı verisini silme: oyun içi "İlerlemeyi sıfırla" (yalnız cihazdaki veri).
 
 ## Hedef kitle

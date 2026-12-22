@@ -1002,11 +1002,11 @@ BEKLEYEN = {
     
     'a1_dunya_kitabi': 'A1', 'a1_ilk10dk': 'A1', 'a1_ekonomi_tablosu': 'A1', 
     'a4_yeni_baslayan_bot': 'A4', 's4_ses_en_cok_3': 'A4',
-    'a5_kullanim_kosullari': 'A5', 'a5_uyum_listesi': 'A5', 'a5_marka': 'A5', 'a5_lisanslar': 'A5',
+    'a5_kullanim_kosullari': 'A5',
     'a5_hesap_silme_istemci': 'A5', 'a5_sohbet_istemci': 'A5', 'a5_uzaktan_kapatma_istemci': 'A5', 'a5_surum_tutarli': 'A5',
     'g7_yerel_kayit_imzasi': 'A5', 'b13_titresim_ayari': 'A3',
 }
-BEKLEYEN_TAVAN = 15
+BEKLEYEN_TAVAN = 12
 
 def ana(ad, kusur, fn):
     """fn() -> sorun listesi. ad BEKLEYEN'deyse sorun olması beklenir; sorun kalmadıysa kayıt silinmeli (kırmızı)."""

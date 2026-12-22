@@ -67,7 +67,7 @@ Free to play. Contains optional rewarded ads (watching is your choice; no forced
 Doğrulama (kod): 10 kule (`tower.*` 10 anahtar); 4 kahraman (ses ve portre dosyaları); iki çağ ve 32 bölüm (G16 benzetimi); zorluklar Yıldız/Kahramanca/Demir (`end.yildizKahramanca/Demir`, `mode.demir`); Günlük/Haftalık ve Sonsuz (`map.endlessK` ve günlük/haftalık dizeleri); Taç Ağacı, Vakayiname (oyunda var); IAP: elmas paketleri (`mg.paket`), Başlangıç, Habercisiz Krallık (reklamsız), Aylık Mühür (`mg.muhur`, abonelik). Çevrimdışı: `cevrimdisi.json` temiz. "Zorunlu reklam yok" doğru: reklam yalnız `reklamIzle` ile oyuncu isteyince. "Elle boyanmış": görseller gerçek oyun varlıkları. Haritaların sayısı yazılmadı (34 ifadesi doğrulanamadığından kaldırıldı).
 
 ## 5. Data Safety (Veri güvenliği) yanıtları
-Genel: Veri topluyor musunuz? **Evet**. Aktarım sırasında şifreli mi? **Evet** (HTTPS/TLS). Kullanıcılar veri silme isteyebilir mi? **Hayır — hesap yok**; oyun verisi yalnız cihazda, kaldırınca silinir. Hesap oluşturma: **yok**. Play Families: hayır.
+Genel: Veri topluyor musunuz? **Evet**. Aktarım sırasında şifreli mi? **Evet** (HTTPS/TLS). Kullanıcılar veri silme isteyebilir mi? **Evet, e-posta ile** (hata raporları kurulum kimliğine bağlı; hesap yok); oyun verisi yalnız cihazda, kaldırınca silinir (`magaza/gizlilik.md`). Hesap oluşturma: **yok**. Play Families: hayır.
 
 | Veri türü (Play) | Topla­nıyor | Paylaşılıyor | Amaç | Zorunlu mu | Kod / belge kanıtı |
 |---|---|---|---|---|---|
