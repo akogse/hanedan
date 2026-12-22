@@ -293,21 +293,21 @@
   "an_en": "deep winter, cold blue-white light, light snowfall",
   "an_en_kisa": "a cold blue-white winter day in an icebound pass, light snowfall, grim and tense under siege",
   "yer_en": "Frozen Pass",
-  "hikaye_en": "The same pass seasons later: Frozen Pass in deep winter, under siege. The waterfall on the raven crag has frozen into a wall of blue ice; snow lies over the cliffs, the scree and the raven nests, and the road is a trodden track through the snow with a thin ice crust at its edges. Under the snow near the bend lie the remains of the siege: abandoned bandit shields and broken ballista bolts, a cold dead campfire. Faint cold runes glow far away beneath the ice. The pass keep's gate is shut and snow-banked.",
+  "hikaye_en": "The same pass seasons later: Frozen Pass in deep winter, under siege. The waterfall on the raven crag has frozen into a wall of blue ice; snow lies over the cliffs, the scree and the raven nests, and the road is a trodden track through the snow with a thin ice crust at its edges. Under the snow near the bend lie the remains of the siege: abandoned bandit shields and broken ballista bolts, a cold dead campfire. Faint cold runes glow far away beneath the ice. The pass keep's gate is shut and snow-banked. This time the siege does not only come up the old road: a second bandit and goblin column crosses the snow-covered ridge from the upper left on a trodden new trail and joins the road at the top of the saddle.",
   "odak_en": "the FROZEN WATERFALL and ice-sheeted rock wall of the upper-left crag: a tall curtain of blue-white ice with snow-capped raven nests on the rock beside it and a few black ravens, one pale cold shaft of light on the ice. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Donmuş şelale ve buz kaplı kaya duvarı: mavi-beyaz buz perdesi, yanında karlı kuzgun yuvaları, tek soğuk ışık huzmesi.",
   "ikincil_en": [
    "SNOW-COVERED RAVEN NESTS and a few black raven silhouettes on the cliff edges, drifting feathers.",
    "THE SIEGE LEFT BEHIND under the snow near the road bend: a heap of abandoned bandit shields, broken ballista bolts, a dead campfire (the Red Claw crest is NOT readable).",
-   "FAINT STORM TOWER RUNES glowing pale blue far away under the ice (very small and few)."
+   "THE SECOND SIEGE COLUMN on the high snow trail: a thin line of dark figures and torches trudging across the snow slope from the upper left (the new road arm), their trodden track clearly visible."
   ],
   "ikincil_tr": [
    "karla örtülü kuzgun yuvaları, kenarlarda birkaç kuzgun siluet",
    "kar altında terk edilmiş haydut kalkanları, kırık balista okları, sönmüş ateş",
-   "uzakta buz altında soluk parlayan rünler (az)"
+   "yüksek kar yamacında düzenli ilerleyen ikinci kuşatma hattı (yeni yol kolu), çiğnenmiş iz"
   ],
-  "ozet_tr": "Donmuş Geçit: aynı geçit, mevsimler sonra, kış. Odak: donmuş şelale ve buz kaplı kaya (ışık huzmesi). İkincil: karlı kuzgun yuvaları, kar altında kuşatma izleri (kalkanlar, kırık oklar), uzakta soluk rünler. Yol ve arazi ilk ziyaretle AYNI. Kale = geçidin taş kulesi (G10; kar ve buz altında, kapı kapalı).",
-  "tek_cumle_tr": "Aynı geçit kışa girmiş: şelale donmuş, kar altında kuşatma izleri, rünler buz altında parlıyor.",
+  "ozet_tr": "Donmuş Geçit: aynı geçit, mevsimler sonra, kış. Odak: donmuş şelale ve buz kaplı kaya (ışık huzmesi). İkincil: karlı kuzgun yuvaları, kar altında kuşatma izleri (kalkanlar, kırık oklar), uzakta soluk rünler. Yol ve arazi ilk ziyaretle AYNI. Kale = geçidin taş kulesi (G10; kar ve buz altında, kapı kapalı). YENİ YOL KOLU (G8e): ikinci kol sol üstten kar yamacından girer ve eyerin tepesinde ana yola katılır; ilk ziyaretin yolu aynı kalır.",
+  "tek_cumle_tr": "Aynı geçit kışa girmiş: şelale donmuş, kuşatma bu kez karlı sırttan da iniyor.",
   "isik_en": "Cold blue-white winter light from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle and tower sprites).",
   "video_en": [
    "light snow falls and snow dust drifts along the ground",
@@ -322,7 +322,39 @@
    "kuzgunlar yuvada kıpırdar",
    "kayalık dibinde soğuk sis",
    "buz altında rünler yavaş nabız atar"
-  ]
+  ],
+  "kollar_ek": {
+   "ust": {
+    "bas": [
+     [
+      -100,
+      330
+     ],
+     [
+      300,
+      350
+     ],
+     [
+      600,
+      380
+     ],
+     [
+      850,
+      350
+     ],
+     [
+      1030,
+      318
+     ],
+     [
+      1150,
+      305
+     ]
+    ],
+    "katil": 7
+   }
+  },
+  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT edge: the MAIN arm enters at the middle left, dips down the lower left and climbs in a long soft S towards the pass saddle in the upper middle; the SECOND arm enters at the upper left, runs east across the high snow slope below the raven crag and merges with the main arm exactly at the crest of the saddle; from the merge the single road comes down the right-centre in a long soft curve and runs east along the bottom of the pass to the courtyard on the right; no other junctions, no forks, no crossings"
  },
  "yuva_deneme": 400
 }

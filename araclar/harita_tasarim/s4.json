@@ -344,7 +344,7 @@
   "an_en": "night, moonlight, a storm gathering far away",
   "an_en_kisa": "a dark moonlit night at a river crossing with a storm gathering on a distant hill, grim and tense",
   "yer_en": "Broken Aqueduct",
-  "hikaye_en": "The same river crossing days later at night: the Broken Aqueduct. The old aqueduct upstream is now a row of collapsed arches with fallen stones in the shallows; the bridgehead keep's wall is scorched and patched. The Goblin Chief has returned for revenge with the Great Wolf's pack: goblin banners hung with raven feathers and totem poles stand on stakes by the road, and faint pale runes are carved into the stakes and stones. A storm gathers on a far hill, with a distant flash of lightning.",
+  "hikaye_en": "The same river crossing days later at night: the Broken Aqueduct. The old aqueduct upstream is now a row of collapsed arches with fallen stones in the shallows; the bridgehead keep's wall is scorched and patched. The Goblin Chief has returned for revenge with the Great Wolf's pack: goblin banners hung with raven feathers and totem poles stand on stakes by the road, and faint pale runes are carved into the stakes and stones. A storm gathers on a far hill, with a distant flash of lightning. This time the chief does not use the old bank track: the column marches in by a new trail from the upper left, down the left bank above the old road, and reaches the bridgehead by a different way.",
   "odak_en": "the COLLAPSED STONE ARCHES OF THE BROKEN AQUEDUCT standing at the river on the upper left bank: a row of broken arches with fallen arch stones in the water and a dry cracked channel on top, one cold moonbeam breaking through the clouds onto the ruin. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Yıkık su kemerinin çökmüş taş kemerleri, suya düşmüş kemer taşları; ay ışığı huzmesi.",
   "ikincil_en": [
@@ -357,8 +357,8 @@
    "kazık ve taşlarda soluk rünler, yerde kuzgun tüyü (az)",
    "uzak tepede toplanan fırtına ve şimşek ışığı"
   ],
-  "ozet_tr": "Yıkık Su Kemeri: aynı nehir geçidi, günler sonra, gece. Odak: çökmüş taş kemerler (ay ışığı huzmesi). İkincil: kuzgun tüylü goblin bayrakları ve totemler, rün ipi, uzakta fırtına. Yol, köprü ve arazi ilk ziyaretle AYNI. Kale = köprübaşı kalesi (G10; onarım izli, gece).",
-  "tek_cumle_tr": "Aynı nehir geçidi gece: su kemeri yıkık, goblin şefi kurtla geri döndü, uzakta fırtına toplanıyor.",
+  "ozet_tr": "Yıkık Su Kemeri: aynı nehir geçidi, günler sonra, gece. Odak: çökmüş taş kemerler (ay ışığı huzmesi). İkincil: kuzgun tüylü goblin bayrakları ve totemler, rün ipi, uzakta fırtına. Yol, köprü ve arazi ilk ziyaretle AYNI. Kale = köprübaşı kalesi (G10; onarım izli, gece). YENİ GÜZERGÂH (G8e): sol yakada yol ilk ziyaretten farklı (sol üstten girer, farklı kıvrım); köprüden sonrası aynı.",
+  "tek_cumle_tr": "Aynı nehir geçidi gece: su kemeri yıkık, goblin şefi kurtla geri döndü; sürü bu kez eski yoldan değil yeni bir izle iniyor.",
   "isik_en": "Cold moonlight from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle and tower sprites); warm firelight only at a few torches.",
   "video_en": [
    "clouds drift across the moon and a distant lightning flickers on the far hill",
@@ -373,9 +373,82 @@
    "goblin bayrakları ve tüyler dalgalanır",
    "kazıklardaki rünler soluk nabız atar",
    "nehir kıyısında alçak sis"
-  ]
+  ],
+  "kollar": {
+   "ana": [
+    [
+     -100,
+     250
+    ],
+    [
+     212,
+     271
+    ],
+    [
+     450,
+     475
+    ],
+    [
+     596,
+     772
+    ],
+    [
+     815,
+     805
+    ],
+    [
+     930,
+     756
+    ],
+    [
+     1060,
+     600
+    ],
+    [
+     1130,
+     420
+    ],
+    [
+     1260,
+     300
+    ],
+    [
+     1420,
+     310
+    ],
+    [
+     1510,
+     440
+    ],
+    [
+     1530,
+     600
+    ],
+    [
+     1530,
+     730
+    ],
+    [
+     1580,
+     830
+    ],
+    [
+     1700,
+     860
+    ],
+    [
+     1800,
+     820
+    ],
+    [
+     1880,
+     760
+    ]
+   ]
+  },
+  "yol_en": "ONE road arm enters from outside the picture at the LEFT edge, at the UPPER left (higher than before), and winds down the left bank by a NEW route: it runs south-east, bends down the lower-left slope, swings through the low ground near the bottom and climbs in a long soft curve to the stone bridge a little left of the centre; it crosses the river on the bridge, climbs the right bank over a low rise, turns down the right-centre in a long soft curve and runs east along the bottom meadow to the courtyard on the right; no junctions, no forks; the road crosses the river only on the bridge"
  },
- "yuva_deneme": 400,
+ "yuva_deneme": 300,
  "kopru": {
   "x": 1050,
   "y": 590,

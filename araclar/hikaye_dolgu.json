@@ -69,10 +69,10 @@
     "yer_en": "Broken Aqueduct",
     "bolum": "7 (savunulan) veya 8 (düşen)",
     "hava": "gece",
-    "an": "Aynı nehir bölgesi, günler sonra: köprünün yukarısındaki eski su kemeri yıkık; gece, hâlâ aynı nehir yolu; goblin şefi kuzgun gözlü Ulu Kurt'la geri döndü.",
-    "olay": "Köprü ve geçit aynı gece kuşatılır (ch7); şef intikam için döner (ch8)."
+    "an": "Aynı nehir bölgesi, günler sonra: köprünün yukarısındaki eski su kemeri yıkık; gece, hâlâ aynı nehir yolu; goblin şefi kuzgun gözlü Ulu Kurt'la geri döndü; sürü bu kez eski kıyı yolunu bırakıp sol üstten yeni bir izle köprüye iniyor",
+    "olay": "Köprü ve geçit aynı gece kuşatılır (ch7); şef intikam için döner (ch8); yol dönüşte yeni güzergâhla sol üstten gelir"
    },
-   "fark": "İlk ziyaret: gündüz, köprü, maden ağızları, haydut kalkanı ve silinmiş arma. Dönüş: gece, yıkık su kemeri, goblin işaretleri, uzakta fırtına; nehir ve madenler aynı.",
+   "fark": "İlk ziyaret: gündüz, köprü, maden ağızları, haydut kalkanı ve silinmiş arma. Dönüş: gece, yıkık su kemeri, goblin işaretleri, uzakta fırtına; nehir ve madenler aynı Yol: dönüşte sol yaka güzergâhı değişir (tam yolunun dışında ≥%25, G8e).",
    "kale_gorunumu": "Yerin kalesi (G10): köprübaşı kalesi (köprü kapısı ve iki yandaki taş kule). İlk ziyarette sağlam, iki yakadan maden dumanı; dönüşte kemerin yıkığına doğru bakan, onarım izli; savunulan dalda sancak ayakta, düşen dalda (mevcut '8' anlatısı) goblin bayrağı dikili.",
    "dal_savunulan": "ch7: sancak ayakta, kapıda nöbetçi ışığı.",
    "dal_dusen": "ch8: goblin şefi bayrağı kule başında (mevcut anlatı).",
@@ -227,10 +227,10 @@
     "yer_en": "Flooded Meadow",
     "bolum": "3 (savunulan) veya 4 (düşen)",
     "hava": "fırtına",
-    "an": "Aynı bölge, günler sonra: değirmen yanıp bitmiş, çayır fırtınadan taşmış; sürü bu kez daha düzenli.",
-    "olay": "İki yere birden saldırı; ambar-kale ya şafağa kadar tutulur ya da düşer."
+    "an": "Aynı bölge, günler sonra: değirmen yanıp bitmiş, çayır fırtınadan taşmış; sürü bu kez daha düzenli; bu kez kurtlar yalnız eski yoldan değil, selin yıkıp açtığı batık çit hattından da (sol üst) iniyor",
+    "olay": "İki yere birden saldırı; ambar-kale ya şafağa kadar tutulur ya da düşer; ikinci kol sol üstten batık çit boyunca gelir"
    },
-   "fark": "İlk ziyaret: gece alevi, canlı yangın, panik ve ilk kurtlar. Dönüş: fırtına ve sel, yangın bitmiş külü kalmış, sürü düzenli; aynı çayır, aynı değirmenin kalıntısı.",
+   "fark": "İlk ziyaret: gece alevi, canlı yangın, panik ve ilk kurtlar. Dönüş: fırtına ve sel, yangın bitmiş külü kalmış, sürü düzenli; aynı çayır, aynı değirmenin kalıntısı Yol: dönüşte ikinci kol (batık çit hattı) eklenir, ilk ziyaretin yolu aynı kalır (G8e).",
    "kale_gorunumu": "Yerin kalesi (G10): köylülerin sığındığı taş ambar-kale ('kaleye sığınıyor' satırının adsız kalesine ad verir). İlk ziyarette alev ışığında kapısı açık, köylüler içeri akıyor; dönüşte kapı kapalı, fırtına altında. İlk ziyaret ile dönüşte aynı kale, aynı kule.",
    "dal_savunulan": "ch3: fener yanıyor, kapı kapalı.",
    "dal_dusen": "ch4: kapı yarı kırık, kurt izleri kapıya dönük, sancak yok.",
@@ -283,10 +283,10 @@
     "yer_en": "Frozen Pass",
     "bolum": "7 (savunulan) veya 8 (düşen)",
     "hava": "kış",
-    "an": "Aynı geçit, mevsimler sonra: kış, buz ve kar; Thorgar'ın çeliği ve haydut silahlarının sırrı artık bilinir, Velmora'nın rünleri uyanmış.",
-    "olay": "Geçit ve köprü aynı gece kuşatılır; geçit ya tutulur ya da düşer."
+    "an": "Aynı geçit, mevsimler sonra: kış, buz ve kar; Thorgar'ın çeliği ve haydut silahlarının sırrı artık bilinir, Velmora'nın rünleri uyanmış; kuşatma yalnız eski yoldan değil, karla örtülü sırtın üstünden yeni bir izle de geliyor",
+    "olay": "Geçit ve köprü aynı gece kuşatılır; geçit ya tutulur ya da düşer; ikinci kol sol üstten kar yamacından gelir"
    },
-   "fark": "İlk ziyaret: açık gün, çıplak kaya, kalkanlı haydut hattı. Dönüş: kış, donmuş şelale, karla örtülü yuvalar, kuşatma izleri; aynı geçit, aynı kıvrımlı yol.",
+   "fark": "İlk ziyaret: açık gün, çıplak kaya, kalkanlı haydut hattı. Dönüş: kış, donmuş şelale, karla örtülü yuvalar, kuşatma izleri; aynı geçit, aynı kıvrımlı yol Yol: dönüşte ikinci kol (kar yamacı) eklenir, ilk ziyaretin yolu aynı kalır (G8e).",
    "kale_gorunumu": "Yerin kalesi (G10): geçidin taş kulesi ve demir kapısı. İlk ziyarette çıplak taş, kapı açık; dönüşte kar ve buz altında, kapı kapalı, kule başında kuzgun nöbeti (savunulan) ya da kapıda goblin sırığı (düşen).",
    "dal_savunulan": "ch7: kule başında kuzgunlar, rünler buz altında parlıyor.",
    "dal_dusen": "ch8: kapıda goblin sırığı, Ulu Kurt izleri (Ulu Kurt'un kendisi görünmez).",

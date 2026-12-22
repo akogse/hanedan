@@ -1,13 +1,17 @@
 {
  "g8": {
   "tur": "donus",
-  "kol": 1,
+  "kol": 2,
   "uzun_w": 1.43,
   "kavis": 128,
   "giris": [
    [
     5.9,
     4.6
+   ],
+   [
+    6.0,
+    4.1
    ]
   ],
   "kesisme": 0,
@@ -31,8 +35,8 @@
  "yuva_sayisi": 12,
  "yuva_gereksiz": 0,
  "yuva_cakisan": 0,
- "okcu_pay_min": 14.7,
- "okcu_pay_ort": 20.0,
+ "okcu_pay_min": 11.2,
+ "okcu_pay_ort": 17.0,
  "kollar": [
   {
    "kol": "ana",
@@ -41,11 +45,25 @@
    "ilk_menzile_birim": 528,
    "sn_hizli135": 3.9,
    "sn_yavas58": 9.1
+  },
+  {
+   "kol": "ust",
+   "uzunluk": 2472,
+   "uzun_W": 1.29,
+   "ilk_menzile_birim": 540,
+   "sn_hizli135": 4.0,
+   "sn_yavas58": 9.3
   }
  ],
  "yaklasma": {
   "ana": {
    "uc_ankraj_mesafe": 2.1,
+   "aci": 30.6,
+   "hedef": 23.3,
+   "sapma": 7.3
+  },
+  "ust": {
+   "uc_ankraj_mesafe": 3.9,
    "aci": 30.6,
    "hedef": 23.3,
    "sapma": 7.3
@@ -55,6 +73,9 @@
   "1_yol_bosluk (engel kenarina; >=70)": {
    "ana": {
     "yanik_degirmen": 158
+   },
+   "ust": {
+    "yanik_degirmen": 109
    }
   },
   "1_ihlal": [],
@@ -69,6 +90,13 @@
        891
       ],
       "gorunen_yol": 2358
+     },
+     "ust": {
+      "ilk_gorunen": [
+       290,
+       348
+      ],
+      "gorunen_yol": 2082
      }
     },
     "gor_x": [
@@ -85,6 +113,13 @@
        923
       ],
       "gorunen_yol": 2652
+     },
+     "ust": {
+      "ilk_gorunen": [
+       2,
+       334
+      ],
+      "gorunen_yol": 2370
      }
     },
     "gor_x": [
@@ -101,6 +136,13 @@
        930
       ],
       "gorunen_yol": 2754
+     },
+     "ust": {
+      "ilk_gorunen": [
+       -100,
+       330
+      ],
+      "gorunen_yol": 2472
      }
     },
     "gor_x": [
@@ -117,6 +159,13 @@
        930
       ],
       "gorunen_yol": 2754
+     },
+     "ust": {
+      "ilk_gorunen": [
+       -100,
+       330
+      ],
+      "gorunen_yol": 2472
      }
     },
     "gor_x": [
@@ -129,14 +178,24 @@
   "5_olcek": "metin: istemde olcek cumlesi (goblin<insan<araba, kopru ~2 yol genisligi)",
   "6_okunurluk": "metin: istemde >=3:1 sarti; resim gelince olculur (harita_denetim)",
   "7_tint": "kale sprite: kale_buyuk_firtina; harita tint yok (resim kendi mevsimini tasir)",
-  "8_ucan_odak_yol_mesafe": 170,
+  "8_ucan_odak_yol_mesafe": 133,
   "8_ihlal": false
+ },
+ "g8e": {
+  "yeni_kol": [
+   "ust"
+  ],
+  "tam_disi_oran": {
+   "ana": 0.0,
+   "ust": 0.3
+  },
+  "uygun": true
  },
  "ihlal": [],
  "sure_sn": {
-  "yol_arazi": 0.0,
+  "yol_arazi": 0.01,
   "yuva_yerlestirme": 0.0,
-  "olcum": 0.15,
+  "olcum": 0.29,
   "aday_yuva": -1
  }
 }
