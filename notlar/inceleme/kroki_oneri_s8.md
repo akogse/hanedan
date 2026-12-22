@@ -15,3 +15,6 @@ Taslak: `araclar/harita_tasarim/s8.json` (paketlenmedi). Tasarım: soldan (üst 
 ## Hangi kural gevşemeli
 - G8b alan (>=%85) kuralının kale x kapsamı ve yuva x aralığı (SAFE_X 408..1896 - plaka marjı 116): sol kale + sağ uç yol birleşimi için marj x'i 116 -> 60 ya da alan eşiği %80 (kullanıcı kararı).
 - ya da gec (koy) katmanında yolun yalnız iskele noktasında su içinde olması kuralı gevşetilip koy dar ve kısa tutulabilir.
+
+## G8g notu (N241)
+Yol kale sprite kutusunun HER yerinden >= 60 px (113 birim) uzak durmalı (yalniz kapi koprusunde birlesir; kale ankrajinin 220 birimlik yaricapi serbest). Bu oneriyi uygularken ust/yan bacaklari kale kutusundan en az 113 birim uzak tut (`harita_paket.py --olc` g8g). Bkz. anayasa_G8g_onerisi.md.

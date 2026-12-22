@@ -58,16 +58,25 @@ def ozet(rows):
     pct = 100.0 * sum(ASAMA.index(r['durum']) for r in rows) / (len(rows) * (len(ASAMA) - 1))
     return f"harita yenileme %{pct:.1f} | " + ' '.join(f'{a} {n[a]}' for a in ASAMA[1:] + ASAMA[:1]) + f' | {len(rows)} harita'
 
+def g8g_sutun(ad):
+    """G8g (N241): yol kale kutusundan >= 60 px; spec yoksa '-'"""
+    import re, harita_paket as HP
+    m = re.match(r's(\d+)_(tam|donus)$', ad)
+    try:
+        S, V, kat = HP.spec_yukle(int(m.group(1)), m.group(2)); r = HP.g8g_olc(S, HP.yollar(S, V))
+        return f"{r['min_px']} px {'OK' if r['uygun'] else 'IHLAL'}"
+    except Exception: return '-'
+
 def md(rows):
     L = ['# Harita yenileme planı (N197/N200/N201: 32 harita; durum sütunu)', '',
          '`python -X utf8 -E araclar/harita_yenileme_durum.py` = nabız satırı; `--yaz` bu tabloyu üretir. Durum: `notlar/inceleme/harita_yenileme_durum.json` (elle: onay/resim/baglama/video/bitti); kroki paketi (ihlalsiz `olcum.json`) varsa otomatik `kroki`. Aşamalar: yok < kroki < onay < resim < baglama < video < bitti.', '',
          'Sıra ve gün (N197/N201): bölüm 1-4 haritaları önce (s1, s2, s3 tam; s1, s2, s3, s4 dönüş; s4 tam), sonra kalan dönüşler (mevcut G8 ihlali çok olan önce), sonra kalan ilk ziyaretler; günde ≤5 resim (kullanıcının ChatGPT kotası); kroki her zaman ≥1 gün önde, resim onaylanınca video aynı gün. Gün sütunu = en erken resim günü (22.12 başlangıç).', '',
          'Mevcut G8 = ESKİ resimli haritanın `harita_g8.py` ihlal sayısı (anlık görüntü `harita_yenileme_g8_anlik.json`; kategori: giris=G8a, uzunluk/kavis/kesisme/dugum/alan/avlu=G8b, yuva=G8c). Yeni krokiler (`paket11/s<N>_<tur>`) G8 + yapılabilirlik 8 madde + G8e (dönüş) ihlalsiz ölçülür. Canlı video: yalnız ilk ziyaretlerde var (eski sahne; yeni resim bağlanınca kalkar). Hikâye taslağı: metin kolu g9 (`araclar/hikaye_dolgu.json`, anahtar = 2 x harita), inceleyen onayı bekler.', '',
          '**' + ozet(rows) + '**', '',
-         '| sıra | gün | harita | bölüm | tür | yer (ekran adı) | mevcut G8 ihlal | canlı video | hikâye taslağı | durum |', '|---|---|---|---|---|---|---|---|---|---|']
+         '| sıra | gün | harita | bölüm | tür | yer (ekran adı) | mevcut G8 ihlal | canlı video | hikâye taslağı | G8g (yol-kale ≥60 px) | durum |', '|---|---|---|---|---|---|---|---|---|---|---|']
     for r in rows:
         k = ', '.join(f'{c} {n}' for c, n in r['g8k'].items()) if r['g8k'] else ''
-        L.append(f"| {r['sira']} | {r['gun']} | {r['ad']} | {', '.join(map(str, r['bolum']))} | {r['tur']} | {r['yer']} | {r['g8'] if r['g8'] is not None else '?'}{' (' + k + ')' if k else ''} | {'var (eski)' if r['canli'] else 'yok'} | {r['hikaye']} | **{r['durum']}** |")
+        L.append(f"| {r['sira']} | {r['gun']} | {r['ad']} | {', '.join(map(str, r['bolum']))} | {r['tur']} | {r['yer']} | {r['g8'] if r['g8'] is not None else '?'}{' (' + k + ')' if k else ''} | {'var (eski)' if r['canli'] else 'yok'} | {r['hikaye']} | {g8g_sutun(r['ad'])} | **{r['durum']}** |")
     L += ['', 'Notlar: s12 dönüş = N195 denemesi (canlıya DEĞİL, onaysız). Bölüm 3/4 ve seçimli dönüşler (aynı harita iki bölüm) için yol_<bölüm>.json/yuva_<bölüm>.json ayrı yazılır. Yeni dönüş krokileri G8e (tam yolundan yeni kol/değişmiş güzergâh ≥%25) ve dönüşe özel yuva (`s<N>_donus_yuva.json`) içerir.']
     return '\n'.join(L) + '\n'
 

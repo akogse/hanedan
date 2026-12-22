@@ -1046,7 +1046,7 @@
  ],
  "arazi_en": "a scorched, burnt-out forest clearing in warm brown earth under a smoky orange dusk: the bare dark ground is scattered with ash, embers and charred stumps; a ring-walled stone courtyard on a rocky knoll at the upper left (the castle's), a big ragged camp of crates, barrels and a patched tent in the middle, three bubbling green acid pits with thin acid streams on its right, a standing-stone trio with glowing blue runes at the upper right, a row of broken carts and a lean-to along the bottom. One broad dirt road makes a big loop around the camp.",
  "yol_en": "ONE road arm enters from outside the picture at the LEFT edge near the bottom, runs east along the bottom of the clearing, turns up the right side, arcs back west across the top and then curls down and around to the lower-left to reach the stone bridge of the castle courtyard at the upper left; no junctions, no forks, no crossings",
- "sablon": "J",
+ "sablon": "G",
  "kale_konum": "sol ust",
  "giris": "sol-alt (tam), + sol-alt ikinci kol (donus)",
  "plaka_marj": 0,
@@ -1055,6 +1055,7 @@
  "yuva_tohum_say": 6,
  "yuva_cv_min": 0.07,
  "detay_kontrol": true,
+ "yuva_bot_kanit": "bot32 bolum 15 (10 yuva): normal --sadece=1,3 gecti (dengeli 33/33, zirh 33/33); zorK 1.5 kisa kosu ayni iki strateji gecti (33/33)",
  "giris_ust_alt_kabul": true,
  "tam": {
   "odak": [
@@ -1079,9 +1080,9 @@
   "kale_hava": "gece",
   "an_tr": "soguk gece, terk edilmis kamp (gunler sonra)",
   "an_en": "cold night, a thin silver moonlight through smoke, embers nearly dead",
-  "an_en_kisa": "a cold, smoky night over the abandoned raider camp that has turned into a graveyard of wrecked caravans",
+  "an_en_kisa": "a cold, smoky night over the abandoned camp that has turned into a graveyard of wrecked caravans",
   "yer_en": "Caravan Graveyard",
-  "hikaye_en": "The same burnt clearing, days later, at night: the Caravan Graveyard. The raider camp has been abandoned and the ragged tent has collapsed into a heap of cloth and poles. Around the loop of the road lie the wrecks of the plundered caravans: overturned wagons, broken wheels, split barrels and crates, torn awnings, spilled coins and rolls of cloth in the ash. The fire pit is cold, the acid pits have crusted over and glow only faintly, the runestones at the upper right pulse blue. A thin trail of dropped lanterns and wheel ruts leads in from the lower left and joins the old road under the camp.",
+  "hikaye_en": "The same burnt clearing, days later, at night: the Caravan Graveyard. The camp has been abandoned and the ragged tent has collapsed into a heap of cloth and poles. Around the loop of the road lie the wrecks of the plundered caravans: overturned wagons, broken wheels, split barrels and crates, torn awnings, spilled coins and rolls of cloth in the ash. The fire pit is cold, the acid pits have crusted over and glow only faintly, the runestones at the upper right pulse blue. A thin trail of dropped lanterns and wheel ruts leads in from the lower left and joins the old road under the camp.",
   "odak_en": "THE COLLAPSED CAMP in the middle of the loop: the fallen tent cloth over splintered poles, wrecked wagons stacked against it, spilled crates and coins, a faint ember glow and one pale shaft of moonlight on the pile. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Dongunun ortasinda coken kamp cadiri: direk ve bez yigini, yan yatmis vagonlar, dokulmus sandik ve sikkeler, silik kor isigi ve yigina dusen soluk ay isigi.",
   "ikincil_en": [

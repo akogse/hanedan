@@ -183,6 +183,16 @@
   "8_ucan_odak_yol_mesafe": 142,
   "8_ihlal": false
  },
+ "g8g": {
+  "min_birim": 168,
+  "min_px": 89.8,
+  "yer": [
+   "bati",
+   188,
+   605
+  ],
+  "uygun": true
+ },
  "g8e": {
   "yeni_kol": [
    "bati"
@@ -240,8 +250,8 @@
  "ihlal": [],
  "sure_sn": {
   "yol_arazi": 0.01,
-  "yuva_yerlestirme": 0.01,
-  "olcum": 0.69,
+  "yuva_yerlestirme": 0.0,
+  "olcum": 0.94,
   "aday_yuva": -1
  }
 }

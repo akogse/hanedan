@@ -15,3 +15,6 @@ Taslak: `araclar/harita_tasarim/s11.json` (paketlenmedi). Tasarım: sol alttan g
 ## Hangi kural gevşemeli
 - G8b kavis eşiği 120 -> 100 (yalnız iki köşe için) ya da yol y üst sınırı 990 -> 1010 (alt kenar bandı).
 - ya da 'kale konumu çeşitliliği' tercihi (üst orta yerine kullanılmış sağ orta).
+
+## G8g notu (N241)
+Yol kale sprite kutusunun HER yerinden >= 60 px (113 birim) uzak durmalı (yalniz kapi koprusunde birlesir; kale ankrajinin 220 birimlik yaricapi serbest). Bu oneriyi uygularken ust/yan bacaklari kale kutusundan en az 113 birim uzak tut (`harita_paket.py --olc` g8g). Bkz. anayasa_G8g_onerisi.md.

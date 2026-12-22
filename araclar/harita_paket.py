@@ -159,6 +159,18 @@ def dd_yap(S, V, yol, spots):
     if S.get('alan_kale_say'): kb, _ = kale_kutu(S); kx = (kb[0], kb[2])   # N211: alan olcusu kale kutusu x-kapsamini da sayar
     return dict(kale_x=kx, tur='donus', paths=[[(round(x), round(y)) for x, y in c[::12]] + [tuple(map(round, c[-1]))] for c in yol.values()], spots=[tuple(s) for s in spots], mines=[], kale=G, ex=0)
 
+G8G_PX = 60.0; G8G_BIRIM = G8G_PX / KT   # G8g (N241): 60 px / 0,5333 px-birim = 112,5 birim; kontrol 113
+G8G_KOPRU = 220.0   # kapi koprusu bolgesi: ankrajin bu yaricapi icinde yol kale kutusuna yaklasabilir (kopru ayagi)
+def g8g_olc(S, yol):
+    """G8g: yol kale ayak izinin (sprite sinir kutusu) HER YERINDEN >= 60 px (113 birim) uzak; yalniz kapi koprusunde (ankraj yaricapi 220 birim) birlesir"""
+    kb, _ = kale_kutu(S); ax, ay = S['ankraj']; en = 1e9; yer = None
+    for k, c in yol.items():
+        for p in c:
+            if math.dist(p, (ax, ay)) <= G8G_KOPRU: continue
+            d = math.hypot(max(kb[0] - p[0], 0, p[0] - kb[2]), max(kb[1] - p[1], 0, p[1] - kb[3]))
+            if d < en: en = d; yer = (k, round(p[0]), round(p[1]))
+    return dict(min_birim=round(en), min_px=round(en * KT, 1), yer=yer, uygun=en >= math.ceil(G8G_BIRIM))
+
 def yaklasma_acisi(S, yol):
     ax, ay = S['ankraj']; out = {}
     for k, c in yol.items():
@@ -305,6 +317,8 @@ def olc(S, V, kat, yol, spots, kb, tur='tam', h_sablon=None, yol0=None):
     if ymin < 9: ihlal.append(f'yuva_min {ymin} < 9 (alt sinir 9, N227)')
     if len(spots) < ymin: ihlal.append(f'yuva sayisi {len(spots)} < {ymin} (zirh stratejisi dusuyor, baglama_sonuc.md)')
     elif len(spots) < 12 and not S.get('yuva_bot_kanit'): ihlal.append(f'yuva sayisi {len(spots)} < 12: spec yuva_bot_kanit (bot32 normal + zorK 1.5 kisa kosu sonucu) yok (N227)')
+    r['g8g'] = g8g_olc(S, yol0 or yol)
+    if not r['g8g']['uygun']: ihlal.append(f"G8g: yol kale kutusuna {r['g8g']['min_px']} px < 60 ({r['g8g']['yer']})")
     if tur == 'donus':
         r['g8e'] = g8e_olc(S, V, yol)
         if not r['g8e']['uygun']: ihlal.append('G8e: donus yolu tam yolundan yeterince farkli degil (yeni kol yok, tam-disi oran < %25)')
