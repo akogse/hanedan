@@ -9,6 +9,13 @@ Yazan: inceleyen, 22 Ara 2026 01:10. Kullanıcının isteği: "A'dan Z'ye bütü
 4. **Çatışma sırası:** (1) oyuncunun güvenliği, hukuk ve mağaza kuralları → (2) çökme/veri kaybı yok → (3) okunurluk ve anlaşılırlık → (4) sanat ve ambiyans → (5) gelir → (6) hız.
 5. **Gör, algıla, sonra çöz.** Kullanıcının ya da gözün bildirdiği her şey önce 1:1 kırpıkla doğrulanır, kökü yazılır, sonra çözülür. Kanıt her zaman OYUN İÇİ görüntüdür (kare tablosu değil).
 
+## 0b. TAMLIK YÖNTEMİ (kullanıcı, 22 Ara 08:50: 'en önemli kusur, hiçbir eksik kalmayan bir kural kitabının olmayışı')
+Kural kitabı aklımızdan konu sayarak yazıldığı için eksik kaldı (kamera uçları, kapı-yol gibi). Bundan sonra kapsam OYUNUN KENDİSİNDEN türetilir, akıldan değil:
+1. **Durum matrisi (otomatik):** koddan çıkarılan her sahne × her pencere × her öğe grubu × her hâl (boş/dolu, kısa/uzun TR-EN, küçük/büyük sayı, kilitli/açık, animasyon ortası) × her oyuncu eylemi (dokunma, sürükleme, iki parmak yakın/uzak UÇLARI, kaydırma sınırları, çift dokunma, uzun basma, geri tuşu, arka plan/ön plan, bildirim, ekran çevirme) × her cihaz koşulu (4 ekran oranı, çentik iki yanda, 30/60/120 Hz, düşük bellek, çevrimdışı). Her hücre: otomatik kontrol ya da göz sorusu. Boş hücre = geçit geçmedi. `notlar/inceleme/durum_matrisi.md` (üretici betik: `araclar/durum_matrisi.py`).
+2. **Varlık matrisi:** her görsel/animasyon/ses × kendi kontrolleri (siluet, ayak noktası, kapı noktası, kenar dolgusu, sıkıştırma izi, döngü dikişi, ses seviyesi). Her harita × (kapı-yol, kenar/harita dışı, yuva düzeni, iki kale görünümü).
+3. **Sınıf genellemesi:** kullanıcının bulduğu HER kusur önce sınıfa çevrilir, sınıf matrisin bütün hücrelerinde aranır, sonra kural+test olur.
+4. **Kırmızı takım:** her hafta bu belgeyi görmemiş temiz bir oturum yalnız 'ANAYASA neyi kapsamıyor?' sorusuyla türün en iyi oyunları, mağaza kuralları ve oyuncu yorumlarıyla karşılaştırır; bulduğu her boşluk DEĞİŞİKLİK KAYDI'na.
+
 ## 1. Geriye dönüşsüz yol haritası (sıra kesin; bir aşama bitmeden sonraki başlamaz, bitmiş aşamaya geri dönülmez)
 - **A0 — Geçidin kendisi (ilk iş, bugün).** `kalite_gecidi.py` şu an yalnız gerileme bulgusunda başarısız oluyor; taşma, binişme, kenar, yuva, eksik doku, küçük yazı, kontrast yalnız YAZDIRILIYOR. "Geçit temiz" kararlarının çoğunun yanlış çıkmasının kök nedeni bu. Her bulgu sınıfı çıkış kodu 1 verir; mandal (tavan) kullanılan yerlerde tavan sıfıra doğru düşürülür, artamaz.
 - **A1 — Tasarım sistemi (yazı rolleri, plaka türleri, süs seviyeleri, kompozisyon kuralları, derinlik katmanları, malzemeler).** Tablolar: `araclar/yazi_rolleri.json`, `susleme_seviyeleri.json`, `malzemeler.json`. Önce bunlar, sonra ekran.
@@ -123,6 +130,7 @@ Eklenen (önceden yazılmamış):
 | tarih | madde | değişiklik | neden | neyi bozabilir / karşı ölçü | test |
 |---|---|---|---|---|---|
 | 22.12 | — | Belge oluşturuldu | Kullanıcı isteği | — | anayasa_kapsam.md |
+| 22.12 | §0b | Tamlık yöntemi: kapsam oyundan türetilir (durum/varlık matrisi, sınıf genellemesi, kırmızı takım) | Kullanıcı: kitap eksik (kamera uçları, kapı-yol) | Matris çok büyür → öncelik: oyuncunun ilk 10 dk'da gördüğü hücreler önce | durum_matrisi.md boş hücre sayısı |
 | 22.12 | §1 A2 | Görsel paketi parça parça teslim | Kullanıcı: günlük kota | Kararı kesinleşmemiş görsel erken istenirse yeniden üretim → parça yalnız kararları kesin görsellerle | parça listesinde 'karar kesin' sütunu |
 | 22.12 | 14b | Maliyet ve kullanıcı emeği kuralı | Kullanıcı: ücretli yeni servis yok | Izgara isteklerde stil tutarsızlığı → kesimden sonra referansla renk/ölçek eşleme testi | paket başına istek sayısı + eşleme testi |
 | 22.12 | H2, §15 | Ad politikası ve depo gizliliği onaylandı | Kullanıcı kararı | Çeviri seslendirilmiş satırlarla çelişebilir → yeniden seslendirme listesi; gizlilik URL'si bozulabilir → önce ayrı site deposu | ad_tutarliligi (geçit), URL canlılık kontrolü |
