@@ -152,3 +152,10 @@ Belgeler: `magaza/kosullar.md`, `magaza/gizlilik.md`, `magaza/uyum_listesi.md`, 
 7. **OpenAI (ChatGPT görselleri) ve ElevenLabs ticari kullanım koşulları** güncel metninden doğrula, "doğrulandı + tarih" yaz (`lisanslar.md` §3-4).
 8. **Marka:** USPTO/EUIPO/TÜRKPATENT/mağaza adı sorgularını yap (`marka.md` §4); en yakın rakip "Dynasty War: Tower Defense". Ad değişir mi kararı sorgu sonucuna göre.
 9. **PrivacyInfo.xcprivacy / App Privacy:** Sentry kurulum kimliği (Identifiers) ve AdMob kalemleri formda nasıl işaretlenecek (`uyum_listesi.md` tutarsızlık 4).
+
+## Tasarım kararı: brifing orta sütun, 'Meydan' ödül satırı düşebilir (N171, 22 Ara)
+
+Durum: bölüm brifinginin orta sütunundaki durum bloğu (olay/hikâye, ganimet odağı, hava, meydan, kin) yazı küçültülmeden sığmıyorsa meydan, sonra ganimet odağı satırı bloktan düşer. Zor bölümlerde (örn. 16, 32) beş satır birden olunca meydan 'En fazla 4 kule türü + hazine ödülü' satırı görünmez.
+Neden: kullanıcı kuralı yazı küçültmeme; kutu 660 geniş ve 'Takviyeler' başlığına kadar ~200 birim yükseklik.
+Öneri (yerleşim): meydan satırını orta sütundan çıkarıp haritanın altındaki yıldız tepsisinin yanına ya da 'Önerilen' bloğunun altına tek satırlık plaka olarak taşımak (rozet + kısa metin, yazıdan büyür); orta sütunda hikâye, ganimet, hava, kin kalır. Alternatif: hikâye cümlesini ilk açılışta göstermek, tekrar oynamada gizlemek.
+Karar bekliyor: yerleşim önerisi onaylanırsa brifing grubunda uygulanır (kompozisyon notu kompozisyon/brifing.md yazılacak).

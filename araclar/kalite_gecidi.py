@@ -266,7 +266,7 @@ def denetle(d):
     for o in u:
         if o['key'] == '__MISSING': ekle('eksik_doku', o)
     dugme_cerceve(d, ekle); plakasiz_sayi(d, ekle)
-    kucuk = sorted({(round(t['punto']), t['metin'][:40]) for _, t in yazilar if t['punto'] < d['okuma'] * 0.99})
+    kucuk = sorted({(round(t['punto']), t['metin'][:40]) for _, t in yazilar if t['punto'] < d['okuma'] * OLCEK * 0.99})
     cizim = sorted({o['yer'] for o in u if o['tur'] in ('Graphics', 'Rectangle', 'Arc', 'Ellipse', 'Triangle', 'Line', 'Star', 'Polygon') and o['yer']})
     return ihl, kucuk, cizim
 
@@ -287,7 +287,7 @@ def dokum_yaz():
         for ad, v in json.load(open(f, encoding='utf-8')).items():
             for y in v.get('yazi', []):
                 o = ozet[y['rol']]; o[0] += 1; o[3].add(y['punto'])
-                k = y['punto'] < 39; z = y['kontrast'] is not None and y['kontrast'] < 4.5
+                k = y['punto'] < 39 * OLCEK; z = y['kontrast'] is not None and y['kontrast'] < 4.5
                 o[1] += k; o[2] += z
                 if k or z: sat.append(f"| {yer} | {ad} | {y['rol']} | {y['metin'].replace('|', '/')} | {y['punto']} | {y['kontrast']} |")
     o = ['# N105 yazı dökümü (betikle: araclar/kalite_gecidi.py)', '', '| rol | yazı sayısı | küçük (<39) | kontrast <4.5 | farklı boy sayısı |', '|---|---|---|---|---|']
@@ -296,6 +296,7 @@ def dokum_yaz():
     open(os.path.join(KOK, 'notlar', 'inceleme', 'yazi_dokumu.md'), 'w', encoding='utf-8').write('\n'.join(o) + '\n')
 
 KONTRAST_ESIK = 4.25
+OLCEK = 1.0  # N171: okunurluk eşiği ekrana göre ölçülür: 39 x min(w/932, h/430) (<=1); 932x430'da değişmez
 SINIFLAR = ['tasma', 'binisme', 'kenar', 'yuva', 'eksik_doku', 'simge', 'kesik', 'kucuk', 'kontrast', 'dugme_cerceve', 'plakasiz_sayi', 'rol_boyutu', 'zemin_yok']
 MANDAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gecit_mandal.json')
 
@@ -362,6 +363,7 @@ def mandal_degerlendir(sayac, tam):
     return kirmizi
 
 def main():
+    global OLCEK
     srv = Sunucu(('127.0.0.1', 0), functools.partial(Sessiz, directory=KOK))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     adres = f'http://127.0.0.1:{srv.server_address[1]}/index.html'
@@ -371,7 +373,7 @@ def main():
         br = p.chromium.launch(channel='chrome', headless=True, args=['--ignore-gpu-blocklist', '--enable-gpu-rasterization'])
         for dil in DILLER:
             for boy in BOYLAR:
-                cw, ch = map(int, boy.split('x')); klasor = os.path.join(CIKTI, f'{dil}_{boy}'); os.makedirs(klasor, exist_ok=True)
+                cw, ch = map(int, boy.split('x')); OLCEK = min(1.0, cw / 932, ch / 430); klasor = os.path.join(CIKTI, f'{dil}_{boy}'); os.makedirs(klasor, exist_ok=True)
                 sv = dict(kayit, lang=dil)
                 ctx = br.new_context(viewport={'width': cw, 'height': ch}, device_scale_factor=3, service_workers='block'); pg = ctx.new_page(); hata = []
                 pg.on('pageerror', lambda e: hata.append(str(e)[:200]))
