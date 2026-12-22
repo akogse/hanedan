@@ -318,7 +318,7 @@ def _():
 def _():
     return [] if re.search(r'mailto:|@', oku('gizlilik.html')) else ['gizlilik.html destek e-postası yok']
 
-var('uzaklasma', 'N73-2: savaşta iki parmakla uzaklaşılamıyordu', r'this\.minZoom = uzak')
+var('uzaklasma', 'N73-2: savaşta iki parmakla uzaklaşılamıyordu', r'this\.minZoom = Math\.min\(zc, z0\)')
 var('boru_menu_gizli', 'Dalga borusu açık kule menüsünün düğmelerini örtüyordu', r'Math\.hypot\(gx - mo\.x, gy - mo\.y\) < mr\) s\.c\.setVisible\(!1\)')
 var('fuzyon_kilidi', 'Birleşme sırasında ikinci füzyon/satış oyunu çökertiyordu', r's\.birlesiyor = p\.birlesiyor = !0', r'if \(this\.towers\[e\]\?\.birlesiyor\) return')
 var('brf_zemin_cerceve', 'N93: pencere zemini çerçeveye taşıyordu', r'a\.width \* 0\.112 \* r')
@@ -644,7 +644,9 @@ def statik(sec=None):
 var('brf_tam_boy', 'Brifing 0,92 ölçeğe küçültülüyordu; yazılar okuma boyunun altında', r'\(t\.ustPay = 18\), \(t\.ustGizle = !0\)', r'SG = TR - TL - 50')
 var('brf_komutan_ad_arasi', 'Yan yana komutan adları bitişiyordu', r'AG = ADIM - 24')
 var('halka_menu_hud', 'Kule menüsü HUD düğmelerinin altında kalıyordu; bağlantı düz çizgiydi', r'for \(let \[c0, d0, c1, d1\] of yasak\)', r'"nokta_dolu"\)\.setDisplaySize', yer=r'class Zt \{')
-var('harita_disi_dikissiz', 'Harita dışı karartması dikey şeritler bırakıyordu', r'k\.fillGradientStyle\(0, 0, 0, 0, \.\.\.al\)')
+yok('harita_disi_dikissiz', 'Harita dışı karartması/aynası dikey şeritler bırakıyordu (N177: tablo kamerasında gradyan dörtgen ve aynalı dolgu kaldırıldı)', r'k\.fillGradientStyle\(0, 0, 0, 0, \.\.\.al\)', r'ex = Math\.max\(60, \(W / uzak')
+var('tarayici_hissi_css', 'N177: sablon.html tarayıcı hissi CSS/meta/jest engelleri eksik', r'overscroll-behavior: none', r'-webkit-touch-callout: none', r'-webkit-user-drag: none', r'-webkit-tap-highlight-color: transparent', r'user-select: none', r'touch-action: none', r'user-scalable=no', r'gesturestart', r'contextmenu', dosya='kaynak/sablon.html')
+var('zoom_uclari_kod', 'N177: en uzak = harita ekranı doldurur (kaplaZoom), en yakın = doku 1:1; sınırda lastik; ara zemin düz renk', r'this\.minZoom = Math\.min\(zc, z0\)', r'this\.maxZoom = Math\.max\(z0, bire\)', r'haritaKenarRengi\(key\)', r'lastikOtur\(\) \{', r'e > this\.maxZoom\) i = ')
 var('bilgi_karti_kapat', 'Kule bilgi kartında kapatma düğmesi yoktu', r'ds\(this, CW / 2 - 44', yer=r'towerInfo\(e\) \{')
 
 # ---------------------------------------------------------------- tarayıcı (tek headless oturum)
@@ -894,6 +896,32 @@ def b_g1_ilk_savas_oncesi(pg, o):
         ctx.close()
     return out
 
+def b_tarayici_hissi(pg, o):
+    r = pg.evaluate("""()=>{const b=getComputedStyle(document.body), h=getComputedStyle(document.documentElement), c=getComputedStyle(document.querySelector('canvas')); const v=document.querySelector('meta[name=viewport]').content;
+      return {ta:b.touchAction, us:b.userSelect, tc:b.webkitTouchCallout, th:b.webkitTapHighlightColor, ob:h.overscrollBehaviorY, ud:c.webkitUserDrag, v, ctx:(()=>{const e=new MouseEvent('contextmenu',{cancelable:true,bubbles:true}); document.querySelector('canvas').dispatchEvent(e); return e.defaultPrevented})()}}""")
+    out = []
+    if r['ta'] != 'none': out.append(f'touch-action {r["ta"]}')
+    if r['us'] != 'none': out.append(f'user-select {r["us"]}')
+    if r['ob'] != 'none': out.append(f'overscroll-behavior {r["ob"]}')
+    if 'rgba(0, 0, 0, 0)' not in r['th'] and 'transparent' not in r['th']: out.append(f'tap-highlight {r["th"]}')
+    if 'user-scalable=no' not in r['v'] or 'maximum-scale=1' not in r['v']: out.append('viewport yakınlaşmayı kapatmıyor')
+    if not r['ctx']: out.append('contextmenu engellenmiyor')
+    return out
+
+def b_zoom_uclari(pg, o):
+    import zoom_olcum as Z
+    out = []
+    for sid in (1, 14, 28):
+        pg.evaluate("(sid)=>{const s=P(); s.snapshot=null; s.tutorialDone=new Proxy({},{get:()=>true,set:()=>true}); s.seenTowers=Object.keys(oe); s.seenEnemies=Object.keys(Te); const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Battle',{stageId:sid});}", sid)
+        pg.wait_for_function("(()=>{const b=window.__game.scene.getScene('Battle'); return !!(b&&b.stage&&b.stage.buildSpots&&!b.load.isLoading()&&b.cameras.main.alpha>0.99)})()", timeout=90000); pg.wait_for_timeout(2500)
+        r = pg.evaluate(Z.OLC, sid)
+        if not r['tablo']: out.append(f'b{sid}: tablo yok'); continue
+        if r['uzak']['disYanPx'] > 0.5 and not r['araZemin']: out.append(f'b{sid}: en uzakta harita dışı {r["uzak"]["disYanPx"]} px/yan, ara zemin yok')
+        if r['uzak']['disYanPx'] > 0.5 and r['minZoom'] >= r['kapla'] - 0.001: out.append(f'b{sid}: kapla sınırında dış şerit var')
+        if r['maxZoom'] > max(r['birebirOlcek'], r['acilis']) + 0.002: out.append(f'b{sid}: en yakın {r["maxZoom"]:.3f} > doku 1:1 {r["birebirOlcek"]:.3f}')
+        if r['uzak']['disUstAltPx'] > 0.5 and not r['araZemin']: out.append(f'b{sid}: üst/alt dış şerit, ara zemin yok')
+    return out
+
 TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_acilis', 'Açılışta hata paneli / eksik doku', b_acilis),
     ('t_yazi_boyu', 'N105: pencerelerde 39 punto altı yazı', b_yazi_boyu),
@@ -910,6 +938,8 @@ TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_ogretici_kart', 'N99: öğretici kartında siyah kare', b_ogretici_kart),
     ('t_anlasilirlik_harita', 'N153-e/g: haritada kesik düğme, sıradaki bölüm nabzı (ilk kez oynayan)', lambda pg, o: __import__('ilk_kez_oynayan').harita(pg)),
     ('t_g1_ilk_savas_oncesi', 'G1: ilk savaştan önce <=1 ekran, ilk açılışta BAŞLA <=8 sn, ikinci açılışta video yok', b_g1_ilk_savas_oncesi),
+    ('t_tarayici_hissi', 'N177: tarayıcı hissi (lastik kayma, uzun basış menüsü, mavi vurgu, çift dokunuş yakınlaşması, sağ tık) computed style', b_tarayici_hissi),
+    ('t_zoom_uclari', 'N177: en uzakta harita dışı piksel 0 (ara zemin yoksa), en yakında ölçek <= doku 1:1', b_zoom_uclari),
     ('t_anlasilirlik_savas', 'N153-a/c: yuva belirginliği, dalga düğmesi/sayaç durumu (ilk kez oynayan)', lambda pg, o: __import__('ilk_kez_oynayan').savas(pg)),
 ]
 

@@ -123,3 +123,16 @@ Başlangıçta kontrol sütunu boş olan (yalnız göz ya da cihaz bırakılmı�
 ## Birleşik baz çizgisi (n117-yazi ile birleşme sonrası, tr/en 932x430)
 
 A0 ilk sayılarından farklar (tavan yükseltme değil; birleşen kolların getirdiği/giderdiği gerçek farklar): `dugme_cerceve` 24 → 9 (düzelten kollar), `kucuk` tr 5 → 6, en 6 → 8 (yeni: Emanet "Bölümü/Win" 34–35 px, Haber "HERALD ... 3 left" 38–39 px), yeni sınıf `zemin_yok` (N166, brifing_5/16/32 her dilde 3). `zemin_yok` tavanı 0 bırakıldı: bu 3 ekran yanlış kırmızı olabilir (arayüz kolu inceliyor), tavan olarak YAZILMADI; gerçek hâl belli olana dek geçit tam koşuda bu 3 bulguyla kırmızıdır. Bekleyen listeden `a1_*` tabloları ve `a2_paket11_listesi` çıktı (birleşen kollar yazdı), bekleyen 22 → 15.
+
+
+## Tarayıcı hissi (N177; ANAYASA T4/T9'a ek) — durum
+| madde | durum | kontrol |
+|---|---|---|
+| dokunuşta hafif titreşim | VAR: `We()` Capacitor Haptics, yoksa `navigator.vibrate`; ayarlardan KAPATMA ANAHTARI YOK (B13.1 açık; ölçülmeden bekleyen) | statik `b13_titresim_ayari` (BEKLEYEN); cihaz: iOS Haptics doğrulaması. ÖNERİ: ayarlara 'Titreşim' anahtarı, `We()` başında kapalıysa çık |
+| lastik gibi kayma (overscroll/rubber band) | DÜZELTİLDİ: `html, body { overscroll-behavior: none }` | statik `tarayici_hissi_css`; davranış `t_tarayici_hissi`; iOS WebView gerçek jest: göz/cihaz |
+| çift dokunuşla yakınlaşma | VAR: `touch-action: none` + viewport `user-scalable=no, maximum-scale=1`; iOS 10+ viewport'u yok sayar: `gesturestart/change/end` preventDefault EKLENDİ | `tarayici_hissi_css`, `t_tarayici_hissi`; iOS Safari gerçek çift dokunuş: göz/cihaz |
+| uzun basışta yazı seçme | VAR: `user-select: none` | statik + computed style |
+| görsel sürükleme | EKLENDİ: `img, canvas, video { -webkit-user-drag: none }` | statik; Chrome computed `-webkit-user-drag` |
+| kopyala/yapıştır menüsü | EKLENDİ: `-webkit-touch-callout: none` (body ve medya) + `contextmenu` preventDefault | statik; contextmenu olayı headless; touch-callout yalnız WebKit (Chrome ölçmez): iOS göz/cihaz |
+| mavi dokunma vurgusu | VAR: `-webkit-tap-highlight-color: transparent` | statik + computed style |
+| kaydırma/geçişler 60 fps | ölçülmedi (headless GPU yok); `fps_olc.py` yerel | cihaz (göz/cihaz işareti) |

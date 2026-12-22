@@ -183,7 +183,11 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `brf_tam_boy` | Brifing küçültülüyordu (0,92) | statik |
 | `brf_komutan_ad_arasi` | Komutan adları bitişik | statik |
 | `halka_menu_hud` | Kule menüsü HUD altında, düz bağlantı çizgisi | statik |
-| `harita_disi_dikissiz` | Harita dışı karartmasında dikiş şeritleri | statik |
+| `harita_disi_dikissiz` | Harita dışı karartmasında dikiş şeritleri; N177: tablo kamerasında aynalı/gradyan dolgu geri gelmemeli | statik |
+| `tarayici_hissi_css` (N177) | Sablondan overscroll/touch-callout/user-drag/tap-highlight/user-select/touch-action/user-scalable/gesturestart/contextmenu biri düşerse oyun tarayıcı gibi hissettirir; karşı ölçü: kaynak imzası | statik |
+| `t_tarayici_hissi` (N177) | Aynı maddelerin computed style + contextmenu olayı ölçümü; iOS Safari'nin gerçek jest davranışı ve lastik kayma cihazda doğrulanır | davranış (tarayıcı) |
+| `zoom_uclari_kod` (N177) | Pinch sınırları: en uzak = `kaplaZoom` (harita ekranı doldurur), en yakın = doku 1:1 (`maxZoom = max(z0, bire)`), yakın uçta lastik + geri oturma, ara zemin düz renk; karşı ölçü: kod imzaları | statik |
+| `t_zoom_uclari` (N177) | En uzakta harita dışı piksel > 0 ve ara zemin yok; kapla sınırında dış şerit; en yakın ölçek > doku 1:1; karşı ölçü: headless Chrome 932x430@3, bölüm 1/14/28 (`araclar/zoom_olcum.py` OLC); diğer ekran oranları ve KTX2 cihaz dokusu: `zoom_olcum.py` elle / cihaz | davranış (tarayıcı) |
 | `bilgi_karti_kapat` | Bilgi kartında kapatma yok | statik |
 | `kd_son_sans` | §12: "son şans" baskısı | statik |
 | `kd_cift_birim` | §12: çift para birimi | statik |

@@ -1,0 +1,61 @@
+# N177: savaş kamerası yakınlaştırma uçları ölçümü (headless). Kullanım: python araclar/zoom_olcum.py [bolumler] [--kare]
+# Her ekran sınıfı x bölüm için: en uzak/varsayılan/en yakın ölçek, harita dışı taşma (dünya birimi ve ekran px), doku 1:1 ölçeği.
+# Çıktı: JSON satırları (stdout) + notlar/inceleme/zoom_olcum.json; --kare ile n177_*.jpg kareleri.
+import json, os, sys, functools, threading
+from playwright.sync_api import sync_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kalite_gecidi as K
+KOK = K.KOK
+ARG = [a for a in sys.argv[1:] if not a.startswith('--')] if __name__ == '__main__' else []
+KARE = '--kare' in sys.argv and __name__ == '__main__'
+BOLUM = [int(x) for x in ARG[0].split(',')] if ARG else [1, 14, 32]
+SINIF = {'932x430': (932, 430, 3), '844x390': (844, 390, 3), '16x9_960x540': (960, 540, 2), '4x3_1024x768': (1024, 768, 2)}
+SEC = ARG[1].split(',') if len(ARG) > 1 else list(SINIF)
+CIK = os.path.join(KOK, 'notlar', 'inceleme', 'kullanici_gorsel')
+ETIKET = next((a.split('=')[1] for a in sys.argv if a.startswith('--etiket=')), 'once')
+OLC = """(sid)=>{const b=window.__game.scene.getScene('Battle'), c=b.cameras.main, G=b.genis, TB=b.stage.tablo;
+ const tx=TB&&b.textures.exists(TB.img)?b.textures.get(TB.img).source[0]:null;
+ const W=c.width,H=c.height;
+ const gor=(z)=>{const Gm=G||{x:0,y:0,w:2304,h:1296};
+ const dw=W/z, dh=H/z, ox=Math.max(0,(dw-Gm.w)/2), oy=Math.max(0,(dh-Gm.h)/2);
+   // kamera sınırı görüşü haritaya kenetler; görüş haritadan genişse/uzunsa her yanda ox/oy dünya birimi harita dışı görünür
+   return {z:+z.toFixed(4), gorus:[+dw.toFixed(0),+dh.toFixed(0)], disYanDunya:+ox.toFixed(1), disYanPx:+(ox*z).toFixed(1), disYanOran:+(ox*z/W).toFixed(3), disUstAltPx:+(oy*z).toFixed(1)}};
+ const r={sid,W,H,dpr:window.devicePixelRatio,tablo:!!TB,G:G&&{x:G.x,y:G.y,w:G.w,h:G.h},tex:tx&&[tx.width,tx.height],texSw:TB&&TB.sw,minZoom:b.minZoom,acilis:b.acilisZoom??null,kapla:b.kaplaZoom,maxZoom:b.maxZoom,z0:c.zoom,alanY:b.alanY??null,menu:[typeof MENU_UST!=='undefined'?MENU_UST:null,typeof MENU_ALT!=='undefined'?MENU_ALT:null],re:2304,ue:1296,araZemin:b.children.list.some(o=>o.type==='Rectangle'&&o.depth===-1100),dsw:b.scale.displaySize.width};
+ r.birebirOlcek = tx&&G ? tx.width/G.w/((b.scale.displaySize.width/W)*Math.max(1,window.devicePixelRatio||1)) : null;
+ r.docuBirebir = tx&&G ? tx.width/G.w : null;  // doku pikseli / dünya birimi = 1:1 ölçek (tuval pikseli = doku pikseli)
+ r.uzak=gor(b.minZoom); r.varsayilan=gor(r.acilis??r.z0); r.yakin=gor(b.maxZoom);
+ b.setZoom(r.z0); b.sinirKur(); c.centerOn(2304/2,1296/2); return r}"""
+def main():
+    srv = K.Sunucu(('127.0.0.1', 0), functools.partial(K.Sessiz, directory=KOK))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    adres = f'http://127.0.0.1:{srv.server_address[1]}/index.html'
+    kayit = json.load(open(os.path.join(KOK, 'araclar', 'kalite_kayit.json'), encoding='utf-8'))
+    sonuc = []
+    with sync_playwright() as p:
+        br = p.chromium.launch(channel='chrome', headless=True, args=['--ignore-gpu-blocklist', '--enable-gpu-rasterization'])
+        for ad in SEC:
+            w, h, dpr = SINIF[ad]
+            ctx = br.new_context(viewport={'width': w, 'height': h}, device_scale_factor=dpr, service_workers='block'); pg = ctx.new_page()
+            pg.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('hanedan-kusatmasi-save-v1',%s)}" % json.dumps(json.dumps(dict(kayit, lang='tr'))))
+            pg.goto(adres)
+            pg.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=90000)
+            pg.wait_for_function("window.__game.textures.exists('kule_zemin')&&!window.__game.scene.isActive('Arka')", timeout=150000)
+            for sid in BOLUM:
+                pg.evaluate("(sid)=>{const s=P(); s.snapshot=null; s.tutorialDone=new Proxy({},{get:()=>true,set:()=>true}); s.seenTowers=Object.keys(oe); s.seenEnemies=Object.keys(Te); const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Battle',{stageId:sid});}", sid)
+                pg.wait_for_function("(()=>{const b=window.__game.scene.getScene('Battle'); return !!(b&&b.stage&&b.stage.buildSpots&&!b.load.isLoading()&&b.cameras.main.alpha>0.99)})()", timeout=90000); pg.wait_for_timeout(3000)
+                r = pg.evaluate(OLC, sid); r['sinif'] = ad; sonuc.append(r); print(json.dumps(r, ensure_ascii=False), flush=True)
+                if KARE:
+                    from PIL import Image
+                    for ust, anahtar in (('uzak', 'minZoom'), ('varsayilan', None), ('yakin', 'maxZoom')):
+                        z = r[ust]['z']
+                        pg.evaluate(f"()=>{{const b=window.__game.scene.getScene('Battle'); b.setZoom({z}); b.cameras.main.centerOn(1152,648)}}"); pg.wait_for_timeout(700)
+                        png = os.path.join(CIK, '_z.png'); pg.locator('canvas').first.screenshot(path=png)
+                        im = Image.open(png).convert('RGB')
+                        for q in (82, 70, 58):
+                            yol = os.path.join(CIK, f'n177_b{sid}_{ad}_{ust}_{ETIKET}.jpg'); im.save(yol, 'JPEG', quality=q)
+                            if os.path.getsize(yol) <= 500_000: break
+                        os.remove(png)
+            ctx.close()
+        br.close()
+    json.dump(sonuc, open(os.path.join(KOK, 'notlar', 'inceleme', f'zoom_olcum_{ETIKET}.json'), 'w'), ensure_ascii=False, indent=1)
+if __name__ == '__main__': main()
