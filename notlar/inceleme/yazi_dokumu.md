@@ -2,10 +2,10 @@
 
 | rol | yazı sayısı | küçük (<39) | kontrast <4.5 | farklı boy sayısı |
 |---|---|---|---|---|
-| deger | 594 | 29 | 11 | 22 |
-| dugme | 396 | 44 | 0 | 15 |
-| etiket | 1698 | 172 | 0 | 28 |
-| govde | 257 | 17 | 0 | 19 |
+| deger | 586 | 29 | 14 | 21 |
+| dugme | 398 | 44 | 0 | 15 |
+| etiket | 1698 | 172 | 0 | 27 |
+| govde | 258 | 17 | 0 | 17 |
 | pencere_basligi | 44 | 0 | 0 | 3 |
 
 ## Kural dışı satırlar
@@ -174,9 +174,9 @@
 | en_844x390 | murekkep | etiket | ENDLESS Record: 0 | 37 | None |
 | en_844x390 | murekkep | etiket | DAILY BATTLE Giants March | 36 | None |
 | en_844x390 | murekkep | etiket | HERALD Double today 3 left | 37 | None |
-| en_932x430 | brifing_5 | deger | 1 | 50 | 4.47 |
+| en_932x430 | brifing_5 | deger | 1 | 46 | 4.49 |
 | en_932x430 | brifing_16 | deger | 1 | 47 | 4.38 |
-| en_932x430 | brifing_32 | deger | 1 | 49 | 4.48 |
+| en_932x430 | brifing_32 | deger | 1 | 45 | 4.37 |
 | tr_844x390 | harita | etiket | SONSUZ Rekor: 0 | 36 | None |
 | tr_844x390 | harita | etiket | GÜNÜN SAVAŞI Devler Yürüyor | 37 | None |
 | tr_844x390 | harita | etiket | HABERCİ Bugün çift · 3 kaldı | 37 | None |
@@ -284,4 +284,7 @@
 | tr_844x390 | harita_dar | etiket | SONSUZ Rekor: 0 | 37 | None |
 | tr_844x390 | harita_dar | etiket | GÜNÜN SAVAŞI Devler Yürüyor | 37 | None |
 | tr_844x390 | harita_dar | etiket | HABERCİ Bugün çift · 3 kaldı | 37 | None |
-| tr_932x430 | brifing_32 | deger | 1 | 48 | 4.43 |
+| tr_932x430 | brifing_1 | deger | 1 | 44 | 4.47 |
+| tr_932x430 | brifing_5 | deger | 1 | 45 | 4.48 |
+| tr_932x430 | brifing_5 | deger | 1 | 45 | 4.43 |
+| tr_932x430 | brifing_32 | deger | 1 | 45 | 4.46 |

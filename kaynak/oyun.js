@@ -17975,14 +17975,14 @@ class _s extends Phaser.Scene {
           let im = this.add.image(x, y, k);
           return (im.setScale(gw / im.width), im);
         },
-        baslik = (x, y, metin, gen, ortala) => {
+        baslik = (x, y, metin, gen, ortala, sag) => {
           // altın uçlu lacivert kurdele üstünde başlık; kurdele yoksa ince çizgi
           let sus = { kontur: ["#05070d", 4], harf: 3, golge: [0, 2, "#000", 4, !1, !0] };
           if (M("brf_baslik_kurdelesi")) {
             let kw,
               kr = Kurdele(this, x, y, "brf_baslik_kurdelesi", G(metin), "baslikAltin", { ...sus, gen: (yg) => (kw = gen > 0 ? gen : Math.max(250, yg / 0.64)), yuk: (g) => Math.max(62, g / 6), merkez: 0.5, genOran: 9 }),
               k = kr.yazi,
-              cx = ortala ? x : x + kw / 2;
+              cx = ortala ? (sag != null ? Math.min(x, sag - kw / 2) : x) : x + kw / 2; // sag: Kapat madalyonuna binmesin (kurdele sola kayar)
             if (gen > 0 && k.width > kw * 0.74) k.setLetterSpacing(1);
             if (gen > 0 && k.width > kw * 0.8) k.setScale((kw * 0.8) / k.width);
             // yan yana iki kurdelede yazı boyu ve yükseklik eşit olsun
@@ -18233,10 +18233,10 @@ class _s extends Phaser.Scene {
         // kurdele grup genişliğini aşmasın (tek kule + tek düşmanda iki başlık üst üste biniyordu)
         // kule ve düşman birlikte yeniyse iki küçük kurdele yerine tek başlık (iki dar kurdelede yazı okunmuyordu)
         ((this._brfOlcek = 1), (this._brfYazi = []));
-        if (bosslar.length) baslik(RC, HY - 14, m("map.komutanlar"), 0, !0);
-        else if (tk && dk) baslik(RC, HY - 14, m("map.newHere"), 0, !0);
-        else if (tk) baslik(RC, HY - 14, m("map.newTowers"), 0, !0);
-        else baslik(RC, HY - 14, m("map.newEnemies"), 0, !0);
+        if (bosslar.length) baslik(RC, HY - 14, m("map.komutanlar"), 0, !0, KapatYer(this, PW, PH)[0] - 46 - 30);
+        else if (tk && dk) baslik(RC, HY - 14, m("map.newHere"), 0, !0, KapatYer(this, PW, PH)[0] - 46 - 30);
+        else if (tk) baslik(RC, HY - 14, m("map.newTowers"), 0, !0, KapatYer(this, PW, PH)[0] - 46 - 30);
+        else baslik(RC, HY - 14, m("map.newEnemies"), 0, !0, KapatYer(this, PW, PH)[0] - 46 - 30);
         e.newTowers.forEach((u, f) => madalyon(x0 + 92 + f * ADIM, HY + 112, ii[u] ?? "ikon_kilit", m(oe[u].nameKey), !1, !1, !1, AG));
         (bosslar.length ? bosslar : e.newEnemies).forEach((u, f) => {
           let gr = gorulduMu(u);
