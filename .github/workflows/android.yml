@@ -58,6 +58,7 @@ jobs:
           grep -q 'appCategory="game"' $M && grep -q PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY $M
           # 750 MB'lık oyun: assets/ktx install-time asset pack'e (temel modül <500 MB; notlar/play_kurulum.md 'Boyut')
           sh araclar/android_pad.sh
+          sh araclar/android_tema.sh
           # gereksiz izinler (reklam SDK'sı ekler): ön plan hizmeti, Privacy Sandbox atıf/konu
           sed -i '0,/<manifest/s#<manifest#<manifest xmlns:tools="http://schemas.android.com/tools"#' $M
           sed -i 's#</manifest>#<uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove"/><uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove"/><uses-permission android:name="android.permission.ACCESS_ADSERVICES_TOPICS" tools:node="remove"/></manifest>#' $M

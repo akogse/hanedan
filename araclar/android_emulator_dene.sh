@@ -20,11 +20,13 @@ mkdir -p $HOME/.android
   sleep 75
   adb exec-out screencap -p > $R/emu_1_acilis.png
   adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | head -2
-  # kullaniciya ait dokunus: BASLA; ardindan ilk sahne
-  adb shell input tap 1170 540; sleep 8; adb shell input tap 1170 540; sleep 60
-  adb exec-out screencap -p > $R/emu_2_sonra.png
-  adb shell input tap 1170 540; sleep 40
-  adb exec-out screencap -p > $R/emu_3_sonra.png
+  # dokunuslar: START (1240,905) ardindan konusma/ilerletme dokunuslari; ilk savasta KTX2 dokulari gorunmeli
+  adb shell input tap 1240 905; sleep 10
+  adb exec-out screencap -p > $R/emu_2_baslat.png
+  for k in 1 2 3 4 5 6 7 8; do adb shell input tap 1170 540; sleep 5; done
+  adb exec-out screencap -p > $R/emu_3_ilerle.png
+  for k in 1 2 3 4 5 6 7 8; do adb shell input tap 1170 540; sleep 5; done; sleep 30
+  adb exec-out screencap -p > $R/emu_4_sonra.png
   echo "--- uygulama canli mi"; adb shell pidof com.dynastysiege || echo "SUREC YOK (cokmus olabilir)"
   adb logcat -d > $R/emu_logcat_tam.txt
   echo "--- logcat: asset acilamadi / FATAL / console hatalari"
