@@ -292,5 +292,39 @@
    "dal_dusen": "ch8: kapıda goblin sırığı, Ulu Kurt izleri (Ulu Kurt'un kendisi görünmez).",
    "dunya_kitabi": "Çelişki yok: Fırtına Kulesi 5. haritada uyanan kuledir ('Fırtına Tepesi' ayrı yer); geçit ile köprü iki ayrı yerdir (hy.7.pre.0)."
   }
+ },
+ "30": {
+  "ad_tr": "Kraliyet Bahçeleri",
+  "ad_en": "Royal Gardens",
+  "durum": "TASLAK (inceleyen onaylar)",
+  "g9": {
+   "durum_g9": "taslak: inceleyen onaylar",
+   "harita": 15,
+   "not_": "Kroki kolu taslağı (N184): araclar/harita_tasarim/s15.json ile birlikte; tr/en/nesneler alanları bu kolda yazılmadı (metin kolu).",
+   "odak_sahne": "Çatlak kraliyet çeşmesi ve yıkık kapı kulesi: soğuk ay huzmesi, yanında yüksekte tutulan sancak, yakında ejder ocağının sıcak parıltısı.",
+   "ikincil": [
+    "üst ortadaki çit labirent: siyah budanmış çitler, içinden kıvrılan soluk meşale hattı (ikinci yol)",
+    "bahçenin eski yolunda önceki kuşatmanın enkazı: kırık koçbaşı iskeleti, soğuk kül",
+    "aya gümüşleşen gül çardakları ve heykeller, uçuşan yapraklar; sağda surda birkaç meşale"
+   ],
+   "ilk_ziyaret": {
+    "yer_tr": "Kuzey Kalesi",
+    "yer_en": "North Keep",
+    "bolum": "29",
+    "hava": "gün batımı",
+    "an": "Kuzey Kalesi geri alınıyor: ölü sancaklar iniyor, mavi-altın sancak kırık surda kalkıyor, koçbaşları geliyor.",
+    "olay": "Kale geri alınır, Aldric dedesinin duvarlarını yeniden görür; ölü ordu tahtına çekilir."
+   },
+   "donus": {
+    "yer_tr": "Kraliyet Bahçeleri",
+    "yer_en": "Royal Gardens",
+    "bolum": "31",
+    "hava": "gece yarısı",
+    "an": "Aynı yamaç, gece yarısı: Kemik Kral Aldric'in arkasına vurdu; kale ikinci kez kuşatıldı, bu kez iki yoldan.",
+    "olay": "Kuzey Kalesi gece yarısı iki yoldan kuşatılır; Aldric 'ikinci kez kaybetmeyeceğim' der; Ejder Ocakları okçuların yanına kurulur."
+   },
+   "fark": "İlk ziyaret: gün batımı, yıkık dış kapı kulesinde ölü sancaklar ve yeni kalkan mavi-altın sancak, kırık kuşatma makineleri, koçbaşı hattı. Dönüş: gece yarısı, aynı bahçe yamacı ay ışığında; çatlak çeşme ve kapı kulesi odakta; YENİ KOL (G8e) çit labirentten çıkan ölü meşale hattı, kolun yükselişin tepesinde ana yola katılması.",
+   "kale_gorunumu": "Yerin kalesi (G10): Kuzey Kalesi. İlk ziyarette hasarlı ama sur ayakta (hasar sprite'ı), sancak geri kalkıyor; dönüşte gece sprite'ı, surda meşaleler, onarım izli. Kraliyet Bahçeleri kalenin sur içi bahçesidir, ikinci bir kale yok."
+  }
  }
 }
