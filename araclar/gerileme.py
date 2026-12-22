@@ -1063,12 +1063,12 @@ def _():
 BEKLEYEN = {
     
     'a1_ekonomi_tablosu': 'A1', 
-    'a4_yeni_baslayan_bot': 'A4', 's4_ses_en_cok_3': 'A4',
+    'a4_yeni_baslayan_bot': 'A4',
     'a5_kullanim_kosullari': 'A5',
     'a5_hesap_silme_istemci': 'A5', 'a5_sohbet_istemci': 'A5', 'a5_uzaktan_kapatma_istemci': 'A5', 'a5_surum_tutarli': 'A5',
     'g7_yerel_kayit_imzasi': 'A5', 'b13_titresim_ayari': 'A3',
 }
-BEKLEYEN_TAVAN = 10
+BEKLEYEN_TAVAN = 9  # N173 Kol F: s4_ses_en_cok_3 karşılandı (V() varsayılanı 3)
 
 def ana(ad, kusur, fn):
     """fn() -> sorun listesi. ad BEKLEYEN'deyse sorun olması beklenir; sorun kalmadıysa kayıt silinmeli (kırmızı)."""
@@ -1128,6 +1128,17 @@ def _ses3():
     out += [f'maxLive {x} > 3' for x in sorted(set(re.findall(r'maxLive: *(\d+)', o)), key=int) if int(x) > 3]
     return out
 ana('s4_ses_en_cok_3', 'S4/T27: aynı anda aynı sesten en çok 3 örnek (varsayılan ve her çağrı)', _ses3)
+
+S4_MALZEME_SESLERI = ['parsomen_acilis', 'parsomen_kapanis', 'sandik_mentese_sikke', 'sandik_kapak_kapanis', 'sancak_acilis', 'demir_levha_tik', 'deri_hisirti',
+                      'ahsap_kazik', 'tas_adim', 'kadife_hisirti', 'sikke_dokum', 'elmas_cingirti', 'plaka_yerlesme', 'tas_kaydirma']
+@kontrol('s4_malzeme_sesleri', 'N173 S4: malzeme sesleri (parşömen, sandık, deri, taş, kadife, sikke...) dosyası var, tabloya bağlı, kodda çağrılıyor')
+def _():
+    o = oyun(); out = []
+    for a in S4_MALZEME_SESLERI:
+        if not os.path.exists(yol('ses', a + '.mp3')): out.append(f'ses/{a}.mp3 yok')
+        elif f'"ses/{a}.mp3"' not in o: out.append(f'{a}: ses tablosuna bağlı değil')
+        if o.count('"' + a + '"') < 1: out.append(f'{a}: çağrılmıyor')
+    return out
 
 # --- S2 / H2 / H7 / B7: metin kuralları (mandal: tavan = bugünkü sayı, artamaz, hedef 0)
 def _tablo(ad):
