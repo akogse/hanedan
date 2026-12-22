@@ -1,0 +1,20 @@
+# 11c-1 İKİNCİ TUR istemi (N187): kale önü düzlüğünü daralt, kenarları kar ve kayayla kır
+
+Neden (ölçüldü, `notlar/inceleme/paket11/11c1/ikinci_tur/BULGU.md`): ilk görselde kale önü düzlüğü 144 bin px = görüntünün %9,2'si; yerel doku enerjisi 8,8 (plakalı zeminde 25,9: yaklaşık 3 kat düz); oyunda kale çizilince de karenin %6,1-6,7'si (4:3 ve 19,5:9) hâlâ düz tarla olarak görünüyor (kale yalnız ~üçte birini örtüyor). Diğer her şey (plakalar, yol, atmosfer) BEĞENİLDİ ve AYNEN kalacak.
+
+## ChatGPT'ye verilecek 4 dosya (sırayla)
+1. `../gelen/tablo_stage12_donus_yeni.png` (ilk sonuç: bu temel, plaka/yol/gökyüzü/sur/çit/ağaç AYNEN korunur)
+2. `duzen_dar_avlu_1536.jpg` (kılavuz: PEMBE = şimdiki büyük düz alan, DOLDURULACAK; YEŞİL elips = kale ayak izi + avlu, düz toprak olarak KALACAK tek yer; SARI çizgi = yolun şimdiki ekseni, AYNEN sürer. Kılavuz çizgileri sahnede GÖRÜNMEZ)
+3. `ilk_gorsel_kale_onu_1to1.jpg` (ilk görselin sağ yarısı 1:1: sorunlu düz tarla)
+4. `ref_kar_kaya_1to1.jpg` (aynı görselden kayalı karlı bölgeler: üstte sağ sırt, altta sağ alt kayalık. Düz alanın kenarları ve içi böyle bir dille kırılacak)
+
+## İstem (Türkçe)
+> İlk görseldeki sahneyi AYNEN koru (gökyüzü, sur, dağlar, çam ormanı, çitler, ateşler ve dumanlar, yol, 20 plakanın hepsi, renk ve ışık). Tek değişiklik sağ taraftaki büyük düz kahverengi tarla: o alan çok büyük ve boş, kenarı da düz bir çizgi gibi. 2. görselde pembe işaretli alanı DOLDUR: karlı yamaçlar, kaya çıkıntıları, sürüklenmiş kar, çalılar, birkaç çam, çit parçası ve kırık kayalarla (4. görseldeki kayalık-kar diliyle) kapat. Yalnız yeşil elipsin içi düz toprak avlu olarak kalsın (oyun oraya kaleyi çizer): avlu yolla aynı toprak-çamur olsun, kenarları karla ve taşla yumuşak, düzensiz kaynaşsın, keskin ya da düz kesik çizgi OLMASIN, içinde bina, plaka, yazı ya da ağaç olmasın. Sarı çizgideki yol aynen sürsün ve avluya boyalı olarak ulaşsın (eriyip bitmesin). Yeni plaka, yol, bina, insan, yazı ekleme; plaka sayısı 20 kalsın; kılavuz renkleri sahnede görünmesin. Sağ ve sol kenardaki %8'lik şeritte önemli detay olmasın. Çıktı: tek PNG, 3:2 (3072x2048 ya da en büyük 3:2), sıkıştırmasız.
+
+## Prompt (English)
+> Keep the scene of the first image EXACTLY (sky, wall, mountains, pine forest, fences, fires and smoke, road, all 20 plates, colour and light). The only change is the large flat brown field on the right: it is too big and empty, and its edge is a straight line. Fill the area marked pink in image 2 with snowy slopes, rock outcrops, snow drifts, bushes, a few pines, fence pieces and broken rocks (in the rocky-snow language of image 4). Only the inside of the green ellipse stays as a flat dirt yard (the game draws the castle there): the same earth-mud as the road, edges blending softly and irregularly into snow and stone, NO sharp or straight cut lines, with no buildings, plates, text or trees inside. The road along the yellow line continues exactly and must reach the yard painted (it must not fade out). Do not add plates, roads, buildings, people or text; keep exactly 20 plates; guide colours must not appear in the scene. Keep the outer 8% strips at the left and right free of important detail. Output: a single PNG, 3:2 (3072x2048 or the largest 3:2 you can give), uncompressed.
+
+## Çıktı ve bağlama
+- Dosya: `tablo_stage12_donus_yeni2.png` -> `../gelen/`; `python -E araclar/harita_baglama.py notlar/inceleme/paket11/11c1/gelen/tablo_stage12_donus_yeni2.png harita_stage12_donus --yaz`.
+- Kabul (ölçülür): kale çizilince görünen düz alan < %3 kare (şimdi %6,1-6,7; yeşil avlunun kale altında kalan kısmı sayılmaz) ve düz alanın yerel doku enerjisi > 15 (şimdi 8,8); plaka/yol sapması ilk tur ölçüsünden kötüleşmeyecek (plaka ~6 birim, yol p90 17,9; ilk tur yol ekseni tolerans dışında DEĞİL kalmak için hedef <=16); denetim: yapıştırma/sertlik/dokusuz bulguları düşmeli.
+- Ek: plaka+yol+atmosfer aynı kalmazsa (ChatGPT tüm sahneyi yeniden çizerse) kabul edilmez: ilk görsele dönülür ve düzeltme yalnız kale önü kırpığına (3. görsel) yaptırılıp elle birleştirilir (araclar/harita_genislet.py orta alan birleştirmesi).

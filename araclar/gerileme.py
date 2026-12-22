@@ -952,11 +952,53 @@ def b_zoom_uclari(pg, o):
         for r in Z.sinif_olc(pg.context.browser, adres, kayit, ad, (1, 14)):
             out += _zoom_bulgu(r, ad)
     return out
+
 def b_kapi_yol(pg, o):
     """N179: 34 harita x iki kale görünümü: köprü ayağı yol çizgisine <=12 birim, kale yolun ucunu örter, yama yok, yürüme çizgisi kapıdan geçer"""
     import n179_kale_yol as N
     try: return N.bulgular(N.olc_hepsi(pg))
     finally: N.hazirla(pg, 'normal')
+
+def b_plaka_boyali(pg, o):
+    import plaka_boyali_testi as PB
+    return PB.degerlendir(pg)
+
+def _ex_uyum(ex, sw, genislik):
+    """ex (mantıksal px) > 0 ise tablo görseli (sw + 2*ex) * 2 doku pikseli genişliğinde olmalı; yoksa harita kayar/gerilir"""
+    return ex == 0 or genislik == 2 * (sw + 2 * ex)
+
+@kontrol('tablo_alan_ex_veri', 'N186: TABLO.ex>0 iken görsel genişliği (sw+2ex)*2 olmalı; alan bandı >1030 olan haritada exHedef kararı kayıtlı; exHedef render\'ı değiştirmez')
+def _():
+    import harita_genislet as HG
+    from PIL import Image
+    out = []
+    assert _ex_uyum(0, 1536, 3072) and _ex_uyum(200, 1536, 3872) and not _ex_uyum(200, 1536, 3072)
+    s = oku('kaynak/oyun.js')
+    for k, d in HG.tablolar().items():
+        w = Image.open(yol('assets', d['img'] + '.webp')).size[0]
+        if not _ex_uyum(d['ex'], d['sw'], w): out.append(f'{k}: ex={d["ex"]} ama görsel genişliği {w} (beklenen {2 * (d["sw"] + 2 * d["ex"])})')
+        a = d['alan']
+        if a and a[1] - a[0] > 1030 and not d['ex']:
+            m = re.search(r'\n  ' + k + r': \{\n.*?\n  \},', s, re.S)
+            if not (m and re.search(r'\n    exHedef: \d+,', m.group(0))): out.append(f'{k}: alan bandı {a[1] - a[0]} > 1030 ve exHedef kararı yok (harita_alan_oneri.py --yaz)')
+    return out
+
+def b_kalkan_duvari(pg, o):
+    import kalkan_duvari_testi as KD
+    return KD.degerlendir(pg)
+
+def b_alan_ex(pg, o):
+    """alan bandı verisi kameraya aynen uygulanır: TABLO.alan = alanY ve açılış ölçeği setupCamera formülü (harita_genislet aynası) ile eşit; exHedef render'ı değiştirmez"""
+    import zoom_olcum as Z
+    out = []
+    for sid in (24, 28):
+        pg.evaluate(Z.BASLAT, sid); pg.wait_for_function(Z.BEKLE, timeout=90000); pg.wait_for_timeout(1500)
+        r = pg.evaluate("""()=>{const b=window.__game.scene.getScene('Battle'),c=b.cameras.main,TB=b.stage.tablo; return {W:c.width,H:c.height,alan:TB.alan,alanY:b.alanY,z0:b.acilisZoom,ex:TB.ex||0,exHedef:TB.exHedef??null,gw:b.genis.w,img:TB.img}}""")
+        if r['alanY'] != r['alan']: out.append(f'bölüm {sid}: alanY {r["alanY"]} != TABLO.alan {r["alan"]}')
+        zc = max(r['W'] / 2304, r['H'] / 1536); sig = (r['H'] - 260) / max(1, r['alan'][1] - r['alan'][0]); ke = 1 - sig / zc; z = zc if ke <= 0.05 else max(zc * 0.8, sig)
+        if abs(z - r['z0']) > 0.002: out.append(f'bölüm {sid}: açılış ölçeği {r["z0"]:.4f} != formül {z:.4f}')
+        if r['exHedef'] is not None and r['gw'] != 2304 + 2 * r['ex'] * 1.5: out.append(f'bölüm {sid}: exHedef var ama harita genişliği {r["gw"]} (ex={r["ex"]}) değişmiş')
+    return out
 
 TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_acilis', 'Açılışta hata paneli / eksik doku', b_acilis),
@@ -977,6 +1019,10 @@ TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_tarayici_hissi', 'N177: tarayıcı hissi (lastik kayma, uzun basış menüsü, mavi vurgu, çift dokunuş yakınlaşması, sağ tık) computed style', b_tarayici_hissi),
     ('t_zoom_uclari', 'N177: en uzakta harita dışı piksel 0 (ara zemin yoksa), en yakında ölçek <= doku 1:1', b_zoom_uclari),
     ('t_kapi_yol', 'N179: kapı-yol mesafesi >12 birim, kale yolun ucundan önce durmuş ya da yama geri gelmiş (34 harita x 2 kale görünümü)', b_kapi_yol),
+
+    ('t_plaka_boyali', 'N186: TABLO.plakaBoyali true iken kule_zemin plaka sprite çizilmez, yuva etkileşimi kalır; kapalıyken davranış aynı', b_plaka_boyali),
+    ('t_kalkan_duvari', 'N189: Kalkan Duvarı hasar alınca can barı çizimi (drawBars/figurUstu) çökmez: duvarın img çıpası var', b_kalkan_duvari),
+    ('t_alan_ex', 'N186: TABLO.alan kameraya aynen uygulanır (alanY, açılış ölçeği formülü); exHedef render\'ı değiştirmez', b_alan_ex),
     ('t_anlasilirlik_savas', 'N153-a/c: yuva belirginliği, dalga düğmesi/sayaç durumu (ilk kez oynayan)', lambda pg, o: __import__('ilk_kez_oynayan').savas(pg)),
 ]
 
@@ -1163,6 +1209,29 @@ def _():
     try: d = json.load(open(HG.OZEL_DOSYA, encoding='utf-8'))
     except Exception: return ['ara_zemin_durumu.json yok: python araclar/harita_genislet.py --durum --yaz']
     return [] if d.get('ara_zemin_kullanan') == ara else ['ara_zemin_durumu.json eski: python araclar/harita_genislet.py --durum --yaz']
+
+@kontrol('harita_denetim', 'N184: harita denetimi (ayna/tekrar, yol kenarı, düz yol, plaka karşıtlığı, yol sonu, ekran kenarı) mandalı: bulgu sayısı artamaz, azalınca mandal iner; ölçüm bayatsa kırmızı')
+def _():
+    import harita_denetim as HD
+    try: o = json.load(open(HD.OLCUM, encoding='utf-8')); m = json.load(open(HD.MANDAL, encoding='utf-8'))
+    except Exception: return ['harita_denetim_olcum.json / mandal yok: python -E araclar/harita_denetim.py --mandal']
+    if o.get('damga') != HD.damga(): return ['harita denetim ölçümü BAYAT (görsel/TABLO/eşik değişti): python -E araclar/harita_denetim.py --mandal']
+    out = []
+    for k, n in o['say'].items():
+        t = m['say'].get(k, 0)
+        if n > t: out.append(f'harita denetimi {k}: {n} > mandal {t} (yeni bozulma)')
+        elif n < t: out.append(f'harita denetimi {k}: {n} < mandal {t}: python -E araclar/harita_denetim.py --mandal ile mandalı indir')
+    return out
+
+@kontrol('plaka_boyali_kodu', 'N186: setupBattle yuva döngüsünde TABLO.plakaBoyali bayrağı kule_zemin sprite çizimini atlar (yuva işareti kalır)')
+def _():
+    o = oyun()
+    return [] if (re.search(r'if \(TB\?\.plakaBoyali\) y\.setAlpha\(0\.55\)', o) and re.search(r'if \(TB && !TB\.plakaBoyali && M\("kule_zemin"\)\)', o)) else ['plakaBoyali kod yolu yok/bozuk']
+
+@kontrol('harita_baglama_sentetik', 'N184: dönen harita görselini oyuna bağlama betiği (3:2 oturt/kırp, plaka <=12 ve yol ekseni <=16 birim sapma ölçümü, tolerans dışında ayrı veri) sentetik testi')
+def _():
+    import harita_baglama as HB
+    return [] if HB.sentetik(True) == 0 else ['harita_baglama sentetik testi başarısız']
 
 @kontrol('harita_genislet_sentetik', 'N183: genişletme birleştirme betiği (orta alan piksel piksel aynı, dikiş yok) sentetik testi')
 def _():

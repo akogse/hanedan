@@ -1,0 +1,34 @@
+{
+ "say": {
+  "ayna": 1,
+  "sertlik": 4,
+  "dokusuz": 6,
+  "yapistirma": 10,
+  "plaka": 34,
+  "yol_sonu": 20,
+  "kenar": 19
+ },
+ "toplam": 94,
+ "gecmis": [
+  {
+   "gerekce": "N186: gözün yakaladığı kör noktalar için DoG doku uyumu (yapistirma) ve sahne simetrisi eklendi; sayı artışı bilinçli kalibrasyon",
+   "eski": {
+    "ayna": 1,
+    "sertlik": 4,
+    "dokusuz": 6,
+    "plaka": 34,
+    "yol_sonu": 20,
+    "kenar": 19
+   },
+   "yeni": {
+    "ayna": 1,
+    "sertlik": 4,
+    "dokusuz": 6,
+    "yapistirma": 10,
+    "plaka": 34,
+    "yol_sonu": 20,
+    "kenar": 19
+   }
+  }
+ ]
+}

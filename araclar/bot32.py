@@ -11,6 +11,9 @@ dal yalnız 6. bölümden sonra, kahramanı yönlendirmez. Bölüm başına 3 de
 Çıkış 0 = ilk 8 bölümün hepsi (en çok 3 denemede) geçildi.
 --deneme=N deneme sayısı; --zorK=0.9 YALNIZ ÖLÇÜM için bölümün düşman canını geçici çarpar (oyun verisi değişmez)."""
 import functools, http.server, json, os, socketserver, sys, threading
+try:
+    import ctypes; ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)  # BELOW_NORMAL (N181)
+except Exception: pass
 from playwright.sync_api import sync_playwright
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.stdout.reconfigure(encoding='utf-8')
@@ -108,6 +111,8 @@ JS = """async ([sid, st]) => {
   P0.create = create;
   if (!hazir) return { hata: 'savaş açılmadı' };
   const sc = g.scene.getScene('Battle'); sc.ikinciSans = true;
+  // N188 (yalnız ölçüm): st.yuva = [[x,y],...] verilirse bölümün yuvaları geçici bununla değiştirilir (oyun verisi değişmez; yeni yuva düzeni denge ölçümü)
+  if (st.yuva) sc.stage.buildSpots = st.yuva.map(q => ({ x: q[0], y: q[1] }));
   // deneysel (yalnız ölçüm): --zorK ile bölümün düşman can katsayısı geçici olarak çarpılır; her denemede aslına döner
   { const tb = sc.stage.tablo; if (tb) { window.__zor0 ??= {}; window.__zor0[tb.img] ??= tb.zor ?? 1; tb.zor = window.__zor0[tb.img] * (st.zorK || 1); } }
   // açılıştaki süs zamanlayıcıları atılır; savaş içindekiler (füzyon, büyünün ikinci vuruşu) saatle birlikte işler
@@ -231,6 +236,8 @@ def main():
     hepsi = '--hepsi' in args
     cikti = args[args.index('--json') + 1] if '--json' in args else None
     orta = '--orta' in args
+    sadece = {int(x) for x in next((a.split('=')[1] for a in args if a.startswith('--sadece=')), '').split(',') if x}  # yalnız bu deneme numaraları (ölçüm; örn. --sadece=2,6,10)
+    yuva = json.load(open(args[args.index('--yuva') + 1], encoding='utf-8')) if '--yuva' in args else {}
     zk = next((float(a.split('=')[1]) for a in args if a.startswith('--zorK=')), 1.0)
     nden = next((int(a.split('=')[1]) for a in args if a.startswith('--deneme=')), 3)
     ids = [int(x) for x in args[0].split(',')] if args and args[0][0].isdigit() else list(range(1, 9) if orta else range(1, 33))
@@ -255,7 +262,8 @@ def main():
             if n_ and n_ % 4 == 0:  # bellek: sayfa tazelenir
                 cx.close(); cx, pg = ac()
             den = []
-            for no, st in enumerate([dict(ORTA_DENEME[0], zorK=zk)] * nden if orta else [dict(q, zorK=zk) for q in STRATEJILER]):
+            for no, st in enumerate([dict(ORTA_DENEME[0], zorK=zk)] * nden if orta else [dict(q, zorK=zk, yuva=yuva.get(str(sid))) for q in STRATEJILER]):
+                if sadece and (no + 1) not in sadece: continue
                 r = pg.evaluate(JS, [sid, {**st, 'no': no}])
                 # HATA paneli: oku, say, kaldır (bir sonraki denemenin sayımı temiz başlasın)
                 panel = pg.evaluate("()=>{const d=document.getElementById('hataKutu'), t=d?.textContent||''; d?.remove(); return t}")

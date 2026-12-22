@@ -1,4 +1,5 @@
 # Paket 11c — göz bulguları: yeni görsel gerektirenler (N173)
+# Paket 11c — görsel istekleri (N177/N178)
 
 Bu liste yalnız KODLA çözülemeyen, yeni/yenilenmiş görsel isteyen bulguları içerir. Üretim istemi yazımı ve ölçüler Paket 11 sahibine ait; burada ekran, eksik/yanlış görsel ve istem önerisi var. Bulgu numaraları `../bagimsiz/tur_N173.md` ile aynı.
 
@@ -44,6 +45,7 @@ Kod tarafı (N177) yanlardaki aynalı/gradyan dolguyu kaldırdı; geniş ekranda
 - En yakın zoom doku 1:1'e indirildi (1.333 dünya/ekran birimi, 932x430@3). Daha yakın yakınlaşma isteniyorsa doku çözünürlüğü yükselmeli: 4096x2731 (dünya birimi başına 1.78 piksel) → 1:1 ölçek 1.78'e çıkar. İstek: bölüm başına 4096 genişlikli tablo (bellek/KTX2 etkisi önce ölçülmeli: tablo başına ~+%78 doku belleği).
 ## Ayrı bulgu: bölüm 24 ve 28 oyun alanı bandı
 `alanY` (yerleşim bandı) bölüm 24'te [-92, 1040], bölüm 28'de [-36, 1320] (bölüm 10: [-92, 880], 12: [-2, 890]). Negatif üst sınır = yol/kule yuvası haritanın üst kenarından taşıyor ya da kenara değiyor; bölüm 28'in bandı 1356 birim (öteki bölümler 870-1030): hiçbir ölçekte menüler arasına sığmıyor (932x430'da zc'de %37 kesik). İstek: bölüm 24 ve 28 yerleşimini (araclar/tablo_yerlesim.py) bandı ≤ 1030 birim ve üst sınırı ≥ 0 olacak şekilde yeniden düzenle; kod alanı (kamera) bunları kendiliğinden çözemez.
+
 # Paket 11c göz bulguları (N179: kale kapısı ve yol)
 Ölçü ve kareler: `notlar/inceleme/kale_yol.md`, `kullanici_gorsel/n179_*.jpg`.
 ## Harita görseli istekleri (konum kaydırmakla kapanmayanlar; öncelik sırası)

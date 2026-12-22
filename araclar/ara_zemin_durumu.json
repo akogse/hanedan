@@ -6,21 +6,15 @@
   "harita_stage10_donus:932x430",
   "harita_stage10_tam:844x390",
   "harita_stage10_tam:932x430",
-  "harita_stage12_donus:16x9_960x540",
   "harita_stage12_donus:844x390",
   "harita_stage12_donus:932x430",
-  "harita_stage12_tam:16x9_960x540",
-  "harita_stage12_tam:4x3_1024x768",
   "harita_stage12_tam:844x390",
   "harita_stage12_tam:932x430",
   "harita_stage13_donus:844x390",
   "harita_stage13_donus:932x430",
   "harita_stage14_donus:16x9_960x540",
-  "harita_stage14_donus:4x3_1024x768",
   "harita_stage14_donus:844x390",
   "harita_stage14_donus:932x430",
-  "harita_stage14_tam:16x9_960x540",
-  "harita_stage14_tam:4x3_1024x768",
   "harita_stage14_tam:844x390",
   "harita_stage14_tam:932x430",
   "harita_stage15_donus:844x390",
@@ -68,11 +62,11 @@
   },
   "harita_stage12_donus": {
    "ex": 0,
-   "gerekli_ex": 331.0
+   "gerekli_ex": 183.5
   },
   "harita_stage12_tam": {
    "ex": 0,
-   "gerekli_ex": 393.2
+   "gerekli_ex": 164.0
   },
   "harita_stage13_donus": {
    "ex": 0,
@@ -84,11 +78,11 @@
   },
   "harita_stage14_donus": {
    "ex": 0,
-   "gerekli_ex": 422.7
+   "gerekli_ex": 251.4
   },
   "harita_stage14_tam": {
    "ex": 0,
-   "gerekli_ex": 367.0
+   "gerekli_ex": 125.2
   },
   "harita_stage15_donus": {
    "ex": 0,

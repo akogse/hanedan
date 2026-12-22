@@ -351,3 +351,10 @@ Kaynak: `notlar/inceleme/anayasa_kapsam.md`. Hepsi statik (tarayıcısız). `BEK
 | `kale_ankraj_her_haritada` (N179) | Yeni/değişen haritada `ankraj` unutulursa eski boşluk geri gelir; karşı ölçü: 34 TABLO girişinin hepsinde `ankraj: b(` | statik |
 | `kale_kapi_yuvalar` (N179) | Kale kapı/köprü noktası yuvalar.json'dan sapar ya da iki görünümde ayrışırsa kale yolla tutmaz; karşı ölçü: iki anahtar var, fark <=0,02 | statik |
 | `t_kapi_yol` (N179) | Köprü ayağı yola >12 birim, kale yolun ucunu örtmüyor (>40 birim açık yol), yama geri gelmiş ya da yollar kapıda birleşmiyor; karşı ölçü: headless Chrome, 34 harita (32 bölüm, Sonsuz, Kızıl Ay) x normal/Kızıl Ay kale, yol çizgisine en yakın nokta | tarayıcı |
+
+## N184: harita denetimi ve 11c-1 hazırlığı
+- `harita_denetim`: 34 harita ölçümü (ayna/tekrar, sert yol kenarı, düz yol, plaka karşıtlığı, yol sonu, ekran kenarı) mandalı; sayı artamaz, bayat ölçüm kırmızı (`araclar/harita_denetim_mandal.json`).
+- `harita_baglama_sentetik`: dönen görseli 3:2/3072x2048'e oturtma ve yol (<=16) / plaka (<=12 birim) sapma ölçümü sentetik testi.
+- `t_plaka_boyali` / `plaka_boyali_kodu`: N186 TABLO.plakaBoyali true iken kule_zemin sprite çizilmez, yuva etkileşimi kalır; kapalıyken davranış aynı (araclar/plaka_boyali_testi.py).
+- `t_alan_ex` / `tablo_alan_ex_veri`: N186 alan bandı verisi kameraya aynen uygulanır, ex>0 görsel genişliği uyumu, >1030 bantta exHedef kararı.
+- `t_kalkan_duvari`: N189 Kalkan Duvarı (summons düz nesnesi) hasar alınca drawBars/figurUstu `reading 'texture'` TypeError atmaz (duvarın `img` çıpası); negatif kontrol: img silinince hata çıkar (araclar/kalkan_duvari_testi.py).
