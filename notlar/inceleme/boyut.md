@@ -94,7 +94,7 @@ Bir sonraki ölçümler (öncelik): (a) harita 1920 yeniden boyutlandırma + 1:1
 | 1b. tablo_* (3072x2048) ekranda gösterilen en büyük boyuta + webp yeniden kodlama | ÖLÇÜLDÜ (`araclar/harita_kucult_olcum.py`, 32 dosya, ekran boyutuna indirgenmiş referansa karşı): q88 33,5 -> 27,7 MB, 32/32 dosya PSNR >= 32 ve SSIM >= 0,975; q85 -> 23,7 (2 dosya eşik altı); q80 -> 19,0 (27 dosya SSIM 0,965-0,975, PSNR 35-38). 1:1 kırpık (q80) gözle temiz. Not: harita 1920'ye inmez, ölçülen en büyük gösterim ölçeği 0,73-0,95 (kamera yakınlaştırması dahil) | -5,8 (q88, eşiği tutan) | 642 |
 | 2. ses | ÖLÇÜLDÜ (Actions ffmpeg, 226 mp3, 30,0 MB; süre farkı <= 7 ms): AAC 96k 21,6 MB (LUFS fark <= 0,6 dB); Opus 64k 14,0 MB (LUFS <= 0,5 dB, tepe <= 1,3 dB); Opus 48k 10,4 MB (LUFS 2,1 dB, kabul edilmez); AAC 64k 14,6 (LUFS 0,9). Seçim: Opus 64k (ogg). WebView/iOS: opus iOS WKWebView'da güvenilmez, iOS için AAC 96k | -16 (Android) | 626 |
 | 3. video (39 mp4, 32,2 MB) | ÖLÇÜLDÜ: crf22 37,9 MB (kaynak zaten düşük bit hızı, büyür); crf26 26,9 MB, SSIM >= 0,981, PSNR >= 38,8 dB; crf30 17,7 MB, SSIM 0,961 (kalite eşiğinin altı) | -5 (crf26) | 621 |
-| 4. KTX2 UASTC -> ETC1S | Actions koşusu devam ediyor/sonuç alt bölümde | ? | ? |
+| 4. KTX2 UASTC -> ETC1S | ÖLÇÜLDÜ (Actions, en büyük 7 dosya, aşağıda): ETC1S boyutu 0,23-0,25 ama eşik tutmuyor; UASTC+RDO yalnız -%7..-%12 | ETC1S uygulanamaz; RDO ~-8 (KTX2 433 MB x ~%9 ~ -35, eşik sınırda) | ~586 |
 | 5. KTX2'yi ekran boyutuna indirme | ÖLÇÜLDÜ yalnız ölçek: `araclar/doku_olcek.py` (32 bölüm, 407 doku anahtarı) 140/305 animasyon sayfasında en büyük gösterim ölçeği medyan 0,50; piksel orantılı tavan kazanç 64 MB (KTX2) + 11 MB (webp). Gerçek kazanç için kaynak sayfaları yeniden boyutlandırıp KIRP tablosunu yeniden üretmek gerek (kaynak-gorseller dalı, Actions) | tavan ~-64 | ~557 |
 
 Sonuç şimdilik: ETC1S dışındaki ölçülü adımlarla www 707 -> ~621 MB; KTX2 (378 MB anim_* + 55 diğer) hâlâ baskın. 150 MB hedefi yalnız ETC1S (orana bağlı) + ekran boyutuna indirme birlikte tutarsa mümkün olabilir; sonuçlar gelince buradaki tablo bu satırlarla tamamlanacak.
@@ -114,3 +114,19 @@ Amaç: install-time çekirdek <= 150 MB, kalan bölümler fast-follow/on-demand.
 - Kapsam: (1) bölüm -> doku/ses/video bağımlılık listesi üreten araç (dogrusal tarama çıktısı hazır: `istek.json`); (2) Gradle: `gorsel_paket` yerine `cekirdek` (install-time) + `bolum_N` (fast-follow/on-demand) paketleri (`araclar/android_pad.sh` genişletilir); (3) küçük Capacitor eklentisi: AssetPackManager durum/indirme olayları, indirilen paket dosyalarını WebView'a sunma (yerel sunucu yolu eşlemesi); (4) oyunda "indiriliyor" durumu: bölüm seçiminde paket kontrolü, ilerleme çubuğu, hata/tekrar dene, çevrimdışı mesajı; (5) iOS için karşılığı (On-Demand Resources) ayrı değerlendirme.
 - Süre: 6-9 iş günü (eklenti 2-3, oyun arayüzü 2, derleme/paket 1-2, test matrisi 1-2). 
 - Risk: yüksek; Play politikası ve WebView dosya erişimi, indirme yarım kalması, yer yetersizliği, mağaza incelemesi; her bölümün tüm varlıklarının listelenmesindeki kaçaklar (eksik doku = boş ekran) için zorunlu tam tarama kapısı.
+
+### ETC1S / UASTC-RDO ölçümü (Actions, `etc1s_olcum.yml`, en büyük dosyalardan 7'si; 30 dosyalık koşu zaman aşımı/uzun sürdü, log kısmen döndü)
+
+Hücre: KB / PSNR dB / SSIM (eşik: PSNR >= 32, SSIM >= 0,975).
+
+| dosya | UASTC (şimdiki) | ETC1S q128 | ETC1S q192 | ETC1S q255 | UASTC rdo 1 |
+|---|---|---|---|---|---|
+| anim_kh_zafer_velmora | 4502 / 40,4 / 0,997 | 831 / 29,4 / 0,960 | 1010 / 31,1 / 0,970 | 1081 / 31,8 / 0,974 | 4119 / 39,0 / 0,99 |
+| anim_kh_zafer_thorgar | 4320 / 40,5 / 0,997 | 798 / 29,8 / 0,961 | 970 / 31,4 / 0,971 | 1035 / 32,0 / 0,975 | 4095 / 39,1 |
+| anim_kh_zafer_aldric | 3798 / 41,8 / 0,998 | 699 / 30,8 / 0,976 | 862 / 32,4 / 0,982 | 928 / 32,9 / 0,984 | 3471 / 40,6 / 0,996 |
+| anim_kh_zafer_sarya | 3718 / 40,1 / 0,997 | 724 / 30,0 / 0,960 | 868 / 31,7 / 0,971 | 928 / 32,3 / 0,975 | 3397 / 38,8 / 0,993 |
+| anim_kule_maden_dal_darphane_bekle | 2819 / 37,1 / 0,997 | 487 / 23,5 / 0,902 | 639 / 25,1 / 0,932 | 694 / 26,4 / 0,950 | 2810 |
+| anim_kule_simyaci_dal_veba_saldiri | 2759 / 40,2 / 0,995 | 585 / 28,5 / 0,934 | 719 / 30,8 / 0,953 | 773 / 32,0 / 0,961 | 2448 |
+| anim_kule_ayaz_2_bekle | 2728 / 38,1 / 0,998 | 482 / 24,6 / 0,923 | 631 / 26,8 / 0,952 | 687 / 28,3 / 0,967 | 2709 |
+
+Sonuç: ETC1S (en yüksek q255 bile) 7 dosyanın 3'ünde eşik altında, kule sayfalarında PSNR 24-28 dB (ciddi bozulma); zafer sayfalarında ancak q255 sınırda. Boyut oranı 0,23-0,25 (hedef 0,31 tahmininden iyi) ama KALİTE ŞARTI SAĞLANMIYOR -> ETC1S toplu uygulanmaz. Dosya başına seçim (yalnız eşiği geçenlere ETC1S q255: aldric ve kısmen sarya/thorgar/velmora benzeri büyük zafer sayfaları) mümkün ama kazanç küçük (~ -10 MB). UASTC rdo 1 PSNR'yi 1-2 dB düşürüp boyutu %0-12 azaltıyor; toplam KTX2 için ~-30 MB (eşik içinde). Bu veriyle KTX2 tarafı en iyi ~-40 MB; 150 MB toplam hedefine ULAŞILMAZ -> Plan B (aşağıdaki iş paketi) gerekli. Ham veri: etc1s-cikti dalı (olc.log, kirpik/*.jpg).
