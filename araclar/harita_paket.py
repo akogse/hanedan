@@ -465,6 +465,30 @@ Sabit kamera; yeni nesne yok; yol/plaka/avlu durağan; yalnız: {' / '.join(V['v
 """
     open(os.path.join(kl, 'video_istem.md'), 'w', encoding='utf-8').write(txt); print('video istemi:', kl)
 
+def yol_tutarli(S, V, yol, yol_cumle):
+    """N225: OKU YOL cumlesindeki yon/oge kelimeleri krokiyle tutarli mi; [aciklama]"""
+    t = yol_cumle.lower(); ih = []; c = list(yol.values())[0]; p0 = c[0]; son = c[-1]
+    ad = lambda *k: [a for a in S['arazi'] if any(x in a['ad'] for x in k)]
+    cy = lambda a: (sum(q[1] for q in a['nokta']) / len(a['nokta'])) if a['tip'] in ('poly', 'cizgi') else (a['nokta'][1] if a['tip'] == 'elips' else (a['nokta'][1] + a['nokta'][3]) / 2)
+    if 'üst kenardan' in t and p0[1] > -50: ih.append('metin: ust kenardan giris, kroki girisi ust kenar degil')
+    if re.search(r'\bsoldan\b|sol kenardan', t) and not (p0[0] <= 0 and -50 <= p0[1] <= 1000): ih.append('metin: soldan giris, kroki girisi sol kenar degil')
+    if 'alt kenardan' in t and p0[1] < 1000: ih.append('metin: alt kenardan giris, kroki girisi alt kenar degil')
+    if 'kıyı' in t and not ad('kiyi', 'deniz', 'sahil', 'nehir'): ih.append('metin: kiyi, krokide kiyi/deniz katmani yok')
+    if 'nehir' in t and not ad('nehir'): ih.append('metin: nehir, krokide nehir katmani yok')
+    if 'köprü' in t and not (S.get('kopru') or ad('kopru')): ih.append('metin: kopru, krokide kopru yok')
+    if 'vadi' in t and not ad('vadi'): ih.append('metin: vadi, krokide vadi katmani yok')
+    for kel, alt in (('alt kıyı', True), ('alt kıyıda', True), ('üst kıyı', False), ('üst uçurum', False)):
+        if kel in t:
+            k = ad('kiyi', 'deniz', 'ucurum', 'sahil')
+            if not k or not any((cy(a) > 600) == alt for a in k): ih.append(f'metin: {kel}, krokide o konumda kiyi/ucurum katmani yok')
+    ax, ay = S['ankraj']
+    for kel, lo, hi in (('sağ üst', -999, 600), ('sağ alt', 700, 999), ('sağ orta', 450, 800)):
+        if re.search(kel + r'\w*', t) and 'kale' in t and not (lo <= ay <= hi): ih.append(f'metin: {kel} kale, ankraj y={ay} bu konumda degil')
+    if 'halka' in t:
+        a = [math.atan2(b[1] - a_[1], b[0] - a_[0]) for a_, b in zip(c[::6], c[6::6])]; d = 0
+        for x, y in zip(a, a[1:]): d += (y - x + math.pi) % (2 * math.pi) - math.pi
+        if abs(math.degrees(d)) < 270: ih.append(f'metin: halka, kroki yolunun toplam donusu {round(abs(math.degrees(d)))} derece (<270)')
+    return ih
 TR_FIG = re.compile(r'(haydut|asker|köylü|adam|insan|yığılıyor|yığılan|yürüyor|yürüyen|savaşçı|okçu|işçi|madenci|zırhlı|ordu\b|sürü|goblin|kurt|şef|canavar|yaratık|kuzgun sürü)\w*(?!\s*(bayrak|iz|işaret|totem|direk|tüy|sancak|kazık))', re.I)
 def oku_kontrol(oku):
     """N222: OKU metninde (1) ardisik tekrarli ifade, (2) TR figur sozcugu (G9b: nesne, iz, isik, duman, sancak, siluet); [(tur, parca)]"""
@@ -539,6 +563,7 @@ DOSYA ADI: resmi {dosya_adi} olarak kaydet.
 
 {en}
 """
+    yt = yol_tutarli(S, V, yollar(S, V), yol_cumle); assert not yt, 'YOL TUTARSIZ: ' + str(yt)
     ok_ = oku_kontrol(oku); assert not ok_, 'OKU HATASI: ' + str(ok_)
     hedef = os.path.join(KOK, 'teslim', f'{ad}.zip')
     with zipfile.ZipFile(hedef, 'w', zipfile.ZIP_DEFLATED) as z:
