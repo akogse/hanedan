@@ -1,10 +1,25 @@
 name: Android derlemesi
-# Elle başlatılır (Actions > Android derlemesi > Run workflow). Hata ayıklama APK'sı yapıt olarak indirilir.
+# Elle (Actions > Android derlemesi > Run workflow) ya da android-tetik-n173 dalına push ile başlar.
+# N173-H: imzasız release AAB (codemagic.yaml android-aab ile aynı yamalar) + AAB içi doğrulama.
+# Rapor ve log geçmişsiz android-cikti-n173 dalına yazılır (AAB'nin kendisi dışarı çıkmaz). Anahtar/secret kullanılmaz.
 on:
   workflow_dispatch:
+  push:
+    branches: [android-tetik-n173, android-tetik-n173k, android-tetik-n173w]
+permissions:
+  contents: write
 jobs:
   android:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ADMOB_APP_ID: ca-app-pub-3940256099942544~3347511713
+      BT_VERSION: "1.18.1"
+      # android-tetik-n173k = KONTROL kosusu: PAD ve webm ayiklama YOK (eski paket), ayni emulator akisi; HATA panelinin kaynagini ayirmak icin
+      KONTROL: ${{ github.ref_name == 'android-tetik-n173k' && '1' || '' }}
+      # android-tetik-n173w = PAD var, webm ayiklama YOK
+      HK_TAM_WWW: ${{ (github.ref_name == 'android-tetik-n173k' || github.ref_name == 'android-tetik-n173w') && '1' || '' }}
+      DAL_EK: ${{ github.ref_name == 'android-tetik-n173k' && 'k' || github.ref_name == 'android-tetik-n173w' && 'w' || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,20 +31,140 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - name: Bağımlılıklar
-        run: npm install
-      - name: www klasörü
-        run: npm run www
-      - name: Android projesi
-        run: npx cap add android && npx cap sync android
-      - name: Yatay ekran ve tam ekran
+      - name: Bağımlılıklar ve www
         run: |
-          sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
-          sed -i 's#</application>#<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/></application>#' android/app/src/main/AndroidManifest.xml
-      - name: APK
+          mkdir -p /tmp/rapor
+          date +%s > /tmp/rapor/baslangic
+          npm install
+          npm run www
+      - name: Android projesi ve yamalar
+        run: |
+          set -euo pipefail
+          npx cap add android
+          npx cap sync android
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' $M
+          sed -i "s#</application>#<meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB_APP_ID\"/></application>#" $M
+          cp -r araclar/android_simge/. android/app/src/main/res/
+          grep -q "@mipmap/ic_launcher_foreground" android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          find android/app/src/main/res -name splash.png -exec cp araclar/siyah.png {} \;
+          sed -i 's#<style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">#&<item name="windowSplashScreenBackground">\#000000</item><item name="windowSplashScreenAnimatedIcon">@android:color/transparent</item>#' android/app/src/main/res/values/styles.xml
+          grep -q windowSplashScreenBackground android/app/src/main/res/values/styles.xml
+          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"1.0\"/" android/app/build.gradle
+          V=android/variables.gradle
+          sed -i -E "s/compileSdkVersion = [0-9]+/compileSdkVersion = 36/; s/targetSdkVersion = [0-9]+/targetSdkVersion = 36/" $V
+          grep -q "compileSdkVersion = 36" $V && grep -q "targetSdkVersion = 36" $V
+          sed -i "s#com.android.tools.build:gradle:[0-9.]*#com.android.tools.build:gradle:8.13.0#" android/build.gradle
+          grep -q "gradle:8.13.0" android/build.gradle
+          sed -i -E "s#gradle-[0-9.]+-(all|bin).zip#gradle-8.14.3-\1.zip#" android/gradle/wrapper/gradle-wrapper.properties
+          grep -q "gradle-8.14.3" android/gradle/wrapper/gradle-wrapper.properties
+          sed -i 's#<application#<application android:appCategory="game"#' $M
+          sed -i 's#</application>#<property android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY" android:value="true"/></application>#' $M
+          grep -q 'appCategory="game"' $M && grep -q PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY $M
+          # 750 MB'lık oyun: public/assets (gorsel) install-time asset pack'e (temel modül <500 MB; notlar/play_kurulum.md 'Boyut')
+          [ -n "$KONTROL" ] || sh araclar/android_pad.sh
+          sh araclar/android_tema.sh
+          # gereksiz izinler (reklam SDK'sı ekler): ön plan hizmeti, Privacy Sandbox atıf/konu
+          sed -i '0,/<manifest/s#<manifest#<manifest xmlns:tools="http://schemas.android.com/tools"#' $M
+          sed -i 's#</manifest>#<uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove"/><uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove"/><uses-permission android:name="android.permission.ACCESS_ADSERVICES_TOPICS" tools:node="remove"/></manifest>#' $M
+          grep -q 'tools:node="remove"' $M
+          cp $M /tmp/rapor/manifest_kaynak.xml
+          cp android/variables.gradle android/build.gradle android/gradle/wrapper/gradle-wrapper.properties /tmp/rapor/
+      - name: AAB (imzasız release)
         working-directory: android
-        run: ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+        run: |
+          set -o pipefail
+          ./gradlew bundleRelease --stacktrace 2>&1 | tee /tmp/rapor/gradle.log
+      - name: AAB doğrulama
+        run: |
+          set -uo pipefail
+          R=/tmp/rapor/rapor.md
+          AAB=$(ls android/app/build/outputs/bundle/release/*.aab | head -1)
+          BT=/tmp/bundletool.jar
+          curl -sL -o $BT https://github.com/google/bundletool/releases/download/$BT_VERSION/bundletool-all-$BT_VERSION.jar
+          BTR() { java -jar $BT "$@"; }
+          BTOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          {
+            echo "# Android derleme doğrulaması (run ${{ github.run_id }}, #${{ github.run_number }})"
+            echo; echo "## Dosya"; ls -l $AAB | awk '{print $5" bayt"}'
+            echo "boyut MB: $(( $(stat -c %s $AAB) / 1048576 ))"
+            echo; echo "## Sürümler"; grep -E "compileSdkVersion|targetSdkVersion|minSdkVersion" /tmp/rapor/variables.gradle
+            grep "com.android.tools.build:gradle" /tmp/rapor/build.gradle; grep distributionUrl /tmp/rapor/gradle-wrapper.properties
+            echo; echo "## package / versionCode / targetSdk (bundletool dump manifest)"
+            BTR dump manifest --bundle=$AAB | grep -E "package=|versionCode|versionName|targetSdkVersion|minSdkVersion|compileSdk"
+            echo; echo "## İzinler"; BTR dump manifest --bundle=$AAB | grep -E "uses-permission" 
+            echo; echo "## Manifest ayarları"
+            BTR dump manifest --bundle=$AAB | grep -E "screenOrientation|appCategory|enableOnBackInvokedCallback|RESTRICTED_RESIZABILITY|APPLICATION_ID|windowSoftInputMode|exported|<activity|<service|<provider|<receiver"
+            echo; echo "## Kenardan kenara (assets/capacitor.config.json)"
+            unzip -p $AAB base/assets/capacitor.config.json
+            echo; echo "## .so listesi (AAB)"; unzip -l $AAB | grep "\.so$" || echo "yerel .so yok"
+            echo; echo "## AAB girdi sayısı / assets özeti"; unzip -l $AAB | tail -1
+            unzip -l $AAB | awk '{print $4}' | grep -E "^base/assets/public/" | sed -E 's#(base/assets/public/[^/]+).*#\1#' | sort | uniq -c | sort -rn 2>/dev/null | head -25 || true
+            echo; echo "## Modül boyutları (AAB içi, sıkıştırılmış MB; Play sınırı: temel modül 500 MB, asset pack 1,5 GB, toplam 4 GB)"
+            unzip -v $AAB | awk 'NR>3 && $1 ~ /^[0-9]+$/ {split($NF,a,"/"); s[a[1]]+=$3} END{for(k in s) printf "%10.1f MB  %s\n", s[k]/1048576, k}' | sort -rn
+            echo "--- gorsel_paket giriş sayısı: $(unzip -l $AAB | grep -c ' gorsel_paket/assets/public/assets/') ; base'te kalan görsel: $(unzip -l $AAB | grep -c ' base/assets/public/assets/')"
+            echo; echo "## Boyut dağılımı (AAB girdileri, sıkıştırılmış bayt)"
+            unzip -v $AAB | awk 'NR>3 && $1 ~ /^[0-9]+$/ {n=$NF; e=n; sub(/.*\./,"",e); if (n ~ /assets\/public\/assets\/ktx/) e="ktx2(assets/ktx)"; s[e]+=$3; c[e]++} END{for(e in s) printf "%10.1f MB %6d dosya  .%s\n", s[e]/1048576, c[e], e}' | sort -rn | head -15
+            echo "--- klasör bazında (assets/public/*)"
+            unzip -v $AAB | awk 'NR>3 && $1 ~ /^[0-9]+$/ && $NF ~ /^(base|gorsel_paket)\/assets\/public\// {split($NF,a,"/"); k=a[4]; if (a[4]=="assets") k="assets/" a[5]; s[k]+=$3} END{for(k in s) printf "%10.1f MB  %s\n", s[k]/1048576, k}' | sort -rn | head -15
+            echo; echo "## En büyük 15 girdi"; unzip -l $AAB | sort -rn 2>/dev/null | head -16 || true
+            echo; echo "## Bağımlılık sürümleri (play-billing, ads, ump)"
+            (cd android && ./gradlew :app:dependencies --configuration releaseRuntimeClasspath -q 2>/dev/null | grep -E "billing|play-services-ads|user-messaging|androidx.core:core:|webkit|splashscreen" | sed 's/^[| +\\-]*//' | sort -u | head -20)
+          } > $R 2>&1
+          # evrensel APK: 16 KB hizalama + aapt2 rozet + kaynak taraması
+          {
+            echo; echo "## Evrensel APK (bundletool, imzasız) ve 16 KB denetimi"
+            BTR build-apks --bundle=$AAB --output=/tmp/u.apks --mode=universal 2>&1 | tail -3
+            mkdir -p /tmp/u && unzip -oq /tmp/u.apks -d /tmp/u && ls -l /tmp/u/universal.apk | awk '{print "universal.apk "$5" bayt"}'
+            echo "--- zipalign -c -P 16 -v 4 (özet)"
+            $BTOOLS/zipalign -c -P 16 -v 4 /tmp/u/universal.apk | tail -4; echo "zipalign çıkış kodu: ${PIPESTATUS[0]}"
+            echo "--- aapt2 dump badging"
+            $BTOOLS/aapt2 dump badging /tmp/u/universal.apk | grep -E "^package|sdkVersion|targetSdk|uses-permission|native-code|application-label:|launchable" 
+            echo "--- APK içi .so"; unzip -l /tmp/u/universal.apk | grep "\.so$" || echo "yok"
+            echo "--- kaynak/dex: aapt2 dump resources hata sayısı"; $BTOOLS/aapt2 dump resources /tmp/u/universal.apk >/dev/null 2>/tmp/aapt_err.txt; echo "aapt2 çıkış: $? ; stderr satırı: $(wc -l < /tmp/aapt_err.txt)"
+            echo "--- www dosyaları APK'da"; unzip -l /tmp/u/universal.apk | grep -c "assets/public/" 
+            echo "--- www kaynak dosya sayısı"; find www -type f | wc -l
+            echo "--- sıfır boyutlu www dosyası"; find www -type f -size 0 | head
+          } >> $R 2>&1
+          echo "## Süre" >> $R
+          echo "$(( $(date +%s) - $(cat /tmp/rapor/baslangic) )) sn (derleme adımları dahil, kurulum hariç)" >> $R
+          cat $R >> $GITHUB_STEP_SUMMARY
+          cat $R
+          # sert kapılar
+          BZ=$(unzip -v $AAB | awk 'NR>3 && $NF ~ /^base\// {s+=$3} END{print s+0}')
+          [ $BZ -lt 157286400 ] || [ -n "$KONTROL" ] || { echo "HATA: temel modul 150 MB ustu ($BZ bayt)" | tee -a $R; exit 1; }
+          echo "temel modul $((BZ/1048576)) MB (<150)" | tee -a $R
+          BTR dump manifest --bundle=$AAB | grep -q 'targetSdkVersion.*36'
+      - name: Debug anahtarı (yalnız emülatör denemesi için AGP standardı)
+        working-directory: android
+        run: ./gradlew :app:validateSigningDebug -q || true; ls -l ~/.android/debug.keystore || true
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Emülatörde kur ve aç
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
         with:
-          name: hanedan-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          ram-size: 4096M
+          disk-size: 8G
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: bash araclar/android_emulator_dene.sh
+      - name: Rapor dalına yaz
+        if: always()
+        run: |
+          set -e
+          mkdir -p /tmp/rapor
+          tail -c 200000 /tmp/rapor/gradle.log > /tmp/rapor/gradle_son.log 2>/dev/null || true
+          rm -f /tmp/rapor/gradle.log /tmp/rapor/baslangic
+          cd /tmp/rapor
+          git init -q -b android-cikti-n173${DAL_EK}
+          git config user.name "android-bot"; git config user.email "android-bot@users.noreply.github.com"
+          git add -A && git commit -qm "android derleme raporu (${{ github.run_id }})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" android-cikti-n173${DAL_EK}

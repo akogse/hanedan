@@ -69,6 +69,8 @@ _GEC = tempfile.mkdtemp(prefix='ktx_asil_')
 def asil_yol(asil):
     """N85'te webp'ler depodan kalktı (yalnız KTX2 kaldı): silindikleri işlemden bir önceki sürümden alınır"""
     if os.path.exists(asil): return asil
+    ek = os.path.join(os.environ.get('KAYNAK', ''), asil)  # Actions: kaynak-gorseller dali (etc1s_olcum.yml)
+    if os.environ.get('KAYNAK') and os.path.exists(ek): return ek
     c = subprocess.run(['git', 'log', '--diff-filter=D', '--format=%H', '-1', '--', asil], capture_output=True, text=True).stdout.strip()
     if not c: return None
     b = subprocess.run(['git', 'show', f'{c}^:{asil}'], capture_output=True).stdout
@@ -139,4 +141,4 @@ def main():
         for n, r in enumerate(sira[:10]): kirpik(r, os.path.join(yaz, 'ktx_en_kotu_%02d_%s.jpg' % (n + 1, os.path.basename(r['ad']).replace('.webp', ''))))
         json.dump([{k: (v if isinstance(v, (str, int)) else float(v)) for k, v in r.items() if k != 'zo'} for r in sira], open(os.path.join(yaz, 'ktx_olcum.json'), 'w'), ensure_ascii=False)
     sys.exit(1 if asan else 0)
-main()
+if __name__ == '__main__': main()
