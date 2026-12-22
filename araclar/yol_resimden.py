@@ -8,6 +8,8 @@ from scipy.sparse.csgraph import dijkstra
 
 LSL = 30.0
 SERBEST = False
+ARA = []
+KORIDOR = 281   # N236: kilavuz cizgisi etrafinda izin verilen maske genisligi (px); renk maskesi zemini de yakaladiginda (mor/kar) dar tutulur
 def yol_cikar(im, kol, ankraj, tol=16.0, png=None, ref_px=None):
     lab = cv2.cvtColor(im, cv2.COLOR_RGB2LAB).astype(np.float32); H, W = lab.shape[:2]
     P = np.array(kol, float); S = []
@@ -23,7 +25,7 @@ def yol_cikar(im, kol, ankraj, tol=16.0, png=None, ref_px=None):
     # kilavuza <= 90 px yakin olmayan bilesenleri at
     yakin = np.zeros((H, W), np.uint8)
     for a, b in zip(P[:-1], P[1:]): cv2.line(yakin, tuple(int(v) for v in a), tuple(int(v) for v in b), 1, 1)
-    yakin = cv2.dilate(yakin, np.ones((281, 281), np.uint8)); m = m if SERBEST else m * yakin
+    yakin = cv2.dilate(yakin, np.ones((KORIDOR, KORIDOR), np.uint8)); m = m if SERBEST else m * yakin
     n, lb, st, _ = cv2.connectedComponentsWithStats(m, 8)
     keep = np.zeros_like(m)
     for k in range(1, n):
@@ -51,11 +53,15 @@ def yol_cikar(im, kol, ankraj, tol=16.0, png=None, ref_px=None):
     dg = np.hypot(pts_m[:, 0] - giris[0], pts_m[:, 1] - giris[1]); aday = np.nonzero(dg < 260)[0]
     kd = np.minimum.reduce([pts_m[aday, 0], W - 1 - pts_m[aday, 0], pts_m[aday, 1], H - 1 - pts_m[aday, 1]]); s = int(mk[aday[np.argmin(kd)]])
     e = int(mk[np.argmin(np.hypot(pts_m[:, 0] - an[0], pts_m[:, 1] - an[1]))])
-    dd, pr = dijkstra(G, indices=s, return_predecessors=True)
-    if not np.isfinite(dd[e]): return None
-    yol = []; k = e
-    while k != s and k >= 0: yol.append(pts[k]); k = pr[k]
-    yol.append(pts[s]); yol = np.array(yol[::-1])
+    # N236: ara noktalar (--ara x,y;x,y): yol maskesi iki parcayi baglarsa kisa yol kestirmesi olmasin diye sirayla bu noktalardan gecilir (en yakin maske pikseline oturur)
+    dugum = [s] + [int(mk[np.argmin(np.hypot(pts_m[:, 0] - q[0], pts_m[:, 1] - q[1]))]) for q in ARA] + [e]; yol = []
+    for u, v in zip(dugum[:-1], dugum[1:]):
+        dd, pr = dijkstra(G, indices=u, return_predecessors=True)
+        if not np.isfinite(dd[v]): return None
+        par = []; k = v
+        while k != u and k >= 0: par.append(pts[k]); k = pr[k]
+        par.append(pts[u]); yol += par[::-1][(1 if yol else 0):]
+    yol = np.array(yol)
     # yumusat + 6 px aralik
     from scipy.ndimage import gaussian_filter1d
     yol = np.stack([gaussian_filter1d(yol[:, 0], 6, mode='nearest'), gaussian_filter1d(yol[:, 1], 6, mode='nearest')], 1)
@@ -82,7 +88,7 @@ def yol_cikar(im, kol, ankraj, tol=16.0, png=None, ref_px=None):
 
 if __name__ == '__main__':
     a = sys.argv[1:]; im = np.asarray(Image.open(a[0]).convert('RGB').resize((1536, 1024), Image.LANCZOS)); rc = json.load(open(a[1], encoding='utf-8'))
-    tol = float(a[a.index('--tol') + 1]) if '--tol' in a else 16.0; LSL = float(a[a.index('--lsl') + 1]) if '--lsl' in a else 30.0; SERBEST = '--serbest' in a; png = a[a.index('--png') + 1] if '--png' in a else None
+    tol = float(a[a.index('--tol') + 1]) if '--tol' in a else 16.0; LSL = float(a[a.index('--lsl') + 1]) if '--lsl' in a else 30.0; SERBEST = '--serbest' in a; KORIDOR = int(a[a.index('--koridor') + 1]) if '--koridor' in a else 281; ARA = [[int(v) for v in q.split(',')] for q in a[a.index('--ara') + 1].split(';')] if '--ara' in a else []; png = a[a.index('--png') + 1] if '--png' in a else None
     rp = [[int(v) for v in q.split(',')] for q in a[a.index('--ref') + 1].split(';')] if '--ref' in a else None
     r = yol_cikar(im, rc['kollar_px']['ust'], rc['ankraj_px'], tol, png, rp)
     if r is None: print('YOL BULUNAMADI'); sys.exit(1)
