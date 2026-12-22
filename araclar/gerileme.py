@@ -64,7 +64,11 @@ def _www_webp_ayikla():
     for ad in ('KTX', 'KTXT'):
         m = re.search(r'(?m)^var %s = (\{.*?\});' % ad, oyun())
         for k, v in (json.loads(m.group(1)) if m else {}).items(): ktx[k.split('?')[0]] = (v[0] if isinstance(v, list) else v).split('?')[0]
-    out = [f'tabloda karşılığı yok: {w}' for w in liste if w not in ktx]
+    # N176: 3840 px harita webp'leri (hava/tam/donus): her bölümün TABLO girdisi (tam + donus) varsa oyun bunları istemez (32 bölüm taramasında 0 istek)
+    def olu(w):
+        m = re.match(r'assets/harita_stage(\d+)_(tam|donus|gece|kis|firtina)\.webp$', w)
+        return bool(m) and ('harita_stage%s_tam: {' % m.group(1)) in oyun() and ('harita_stage%s_donus: {' % m.group(1)) in oyun()
+    out = [f'tabloda karşılığı yok: {w}' for w in liste if w not in ktx and not olu(w)]
     out += [f'ktx2 dosyası yok: {ktx[w]}' for w in liste if w in ktx and not os.path.exists(yol(ktx[w]))]
     # doğrudan adres kullanan yollar (Image.src, spritesheet) listeye girmemeli
     out += [f'doğrudan kullanılıyor: {w}' for w in liste if re.search(r'\.src = "' + re.escape(w) + '"', oyun())]
