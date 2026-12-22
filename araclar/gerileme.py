@@ -1255,6 +1255,14 @@ def _():
         elif n < t: out.append(f'harita denetimi {k}: {n} < mandal {t}: python -E araclar/harita_denetim.py --mandal ile mandalı indir')
     return out
 
+@kontrol('harita_g8', 'ANAYASA G8: 34 haritanın yol ölçüleri (giriş koşusu, yol/W, kavis, kesişme, alan/avlu, yuva kapsama; araclar/harita_g8.py) mandalı: kategori başına ihlal ARTAMAZ (azalma/bayat ölçüm kırmızı değil)')
+def _():
+    import harita_g8 as G8
+    try: m = json.load(open(G8.MANDAL, encoding='utf-8'))
+    except Exception: return ['harita_g8_mandal.json yok: python -E araclar/harita_g8.py --mandal --yeniden "gerekçe"']
+    n = G8.say(G8.hepsi())
+    return [f'G8 {G8.KAT_AD[c]}: {n[c]} > mandal {m["say"].get(c, 0)} (yeni bozulma; araclar/harita_g8.py)' for c in G8.KAT if n[c] > m['say'].get(c, 0)]
+
 @kontrol('plaka_boyali_kodu', 'N186: setupBattle yuva döngüsünde TABLO.plakaBoyali bayrağı kule_zemin sprite çizimini atlar (yuva işareti kalır)')
 def _():
     o = oyun()
