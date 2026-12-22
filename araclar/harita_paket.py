@@ -414,23 +414,53 @@ def zip_yap(ad, video_zip=False):
         with zipfile.ZipFile(hedef, 'w', zipfile.ZIP_DEFLATED) as z:
             z.write(os.path.join(kl, 'video_maske_1536.png'), '2_video_maske.png'); z.write(os.path.join(kl, 'video_istem.md'), '3_video_istemi.md'); z.writestr(f'OKU_{ad}_video.txt', oku)
         print('ZIP HAZIR:', hedef); return hedef
-    ist = open(os.path.join(kl, 'istem.md'), encoding='utf-8').read(); oku_md = open(os.path.join(kl, 'OKU.md'), encoding='utf-8').read()
-    en = ist[ist.index('## PROMPT (English)'):ist.index('## İstem (Türkçe özet)')] if '## PROMPT (English)' in ist else ist
-    kontrol = '''KONTROL LISTESI (resim gelince)
-- Yol, plaka ve kale ORTA BANTTA (kilavuzda taralı yan seritler bos: sadece manzara devam eder).
-- Yol sol kenardan (orta bant sol kenari) girer; kale sagda; yol kaleye sol-alttan, kopru ayagindan varir.
-- Plakalar kilavuzdaki yerlerinde (+-40 px yukari kayma payi var); ustteki plaka ust cubugun altinda kalmaz.
-- Kale RESME CIZILMEZ (oyun cizer; mevsime gore tonlar); ODAK sahne en parlak ve okunur.
-- Donus ise ilk ziyaret resmiyle ayni arazi (ayni yol/plaka/kale yeri), yalniz an/mevsim/olay degisir.
-'''
-    hedef = os.path.join(KOK, 'teslim', f'{ad}.zip')
+    ist = open(os.path.join(kl, 'istem.md'), encoding='utf-8').read()
+    en = ist[ist.index('## PROMPT (English)') + len('## PROMPT (English)'):ist.index('## İstem (Türkçe özet)')] if '## PROMPT (English)' in ist else ist
+    en = '\n'.join(re.sub(r'^> ?', '', ln) for ln in en.strip().splitlines()).strip()
+    ilk = None
+    if tur == 'donus':   # N211: dönüş ZIP'i ilk ziyaret resmi (onaylı, gelen/haritaNN_tam.png) olmadan ÜRETİLMEZ
+        for kd in (os.path.join(KOK, 'gelen'), os.path.join(KOK, 'notlar', 'inceleme', 'paket11', 'gelen')):
+            if os.path.exists(os.path.join(kd, f'harita{h:02d}_tam.png')): ilk = os.path.join(kd, f'harita{h:02d}_tam.png'); break
+        if not ilk: print(f'UYARI: {ad} ZIP URETILMEDI: ilk ziyaret resmi gelen/harita{h:02d}_tam.png yok (onayli tam resim gelince tekrar calistir)'); return None
+    ad_tr, ad_en = yer_adlari(h, tur)
+    ozet = V.get('ozet_tr', ''); yol_c = [c.strip() for c in re.split(r'(?<=[.!?])\s+', ozet) if re.match(r'(Yol|YENİ YOL|Ana yol|İki yol|Yollar)', c.strip())]
+    yol_cumle = ' '.join(yol_c[:2]) if yol_c else ozet
+    gen = 'ilk ziyaret' if tur == 'tam' else 'dönüş'
+    dosya_adi = f'harita{h:02d}_{tur}.png'
     dosyalar = [('kroki_1536_arazi.png', '1_tasarim_kilavuzu.png'), ('kale_referans.png', '2_kale.png'), ('stil_plaka_yol_s8t.jpg', '3_plaka_ve_yol_stili.jpg'), ('atmosfer_1536.jpg', '4_atmosfer.jpg')]
-    ilk = os.path.join(KOK, 'assets', f'harita_stage{h}_tam.webp')
+    if ilk: dosyalar.append((ilk, '5_ilk_ziyaret_resmi.png'))
+    sira = '\n'.join(f'   {b.split("_")[0]}) {b}' for _, b in dosyalar)
+    oku = f"""HARİTA {h} — {ad_tr.replace('i', 'İ').upper()} ({ad_en})
+
+HİKÂYE: {V['tek_cumle_tr']}
+ODAK: {V['odak_tr']}
+YOL: {yol_cumle}
+
+ADIMLAR
+1) Yeni bir sohbet aç.
+2) Bu klasördeki dosyaları numara sırasıyla yükle:
+{sira}
+3) En alttaki İSTEM metnini yapıştır ve gönder.
+4) Resim oranı 3:2, çıktı 1536x1024 (ya da daha büyük 3:2). Kılavuzdaki taralı yan şeritler 21:9 ekran içindir: orada yalnız manzara devam eder, yol/plaka/kale olmaz.
+
+KONTROL (resim gelince bak)
+- Kale resme boyanmadı mı? (oyun çizer; kalenin altındaki zemin sakin olmalı)
+- Yol ve plakalar kılavuzdaki orta bantta mı?
+- Yol kaleye sol-alttan, köprünün ayağından mı varıyor?
+- Odak sahne var mı, en parlak ve okunur mu?
+
+DOSYA ADI: resmi {dosya_adi} olarak kaydet.
+
+İSTEM (İngilizce, olduğu gibi yapıştır)
+
+{en}
+"""
+    hedef = os.path.join(KOK, 'teslim', f'{ad}.zip')
     with zipfile.ZipFile(hedef, 'w', zipfile.ZIP_DEFLATED) as z:
-        for a, b in dosyalar: z.write(os.path.join(kl, a), b)
-        if tur == 'donus' and os.path.exists(ilk):
-            import io; bf = io.BytesIO(); Image.open(ilk).convert('RGB').resize((1536, 1024), Image.LANCZOS).save(bf, 'JPEG', quality=88); z.writestr('5_ilk_ziyaret_resmi.jpg', bf.getvalue())
-        z.writestr(f'OKU_{ad}.txt', f'HARITA PAKETI {ad}\n\n' + oku_md + '\n' + kontrol + '\n' + en)
+        for a_, b_ in dosyalar:
+            if a_ == ilk: z.write(a_, b_)
+            else: z.write(os.path.join(kl, a_), b_)
+        z.writestr(f'OKU_{ad}.txt', oku)
     print('ZIP HAZIR:', hedef, os.path.getsize(hedef) // 1024, 'KB'); return hedef
 
 def sefer_bolumleri(h, tur):
