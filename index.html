@@ -13234,7 +13234,9 @@ function rehber(e, adimlar, bitti, x0 = -Ke, x1 = T + Ke) {
         for (let k = 0; k < adimlar.length; k++) kutu.add(M("nokta_dolu") ? wt(e.add.image(tx + k * 24, KH / 2 - 52, k === i ? "nokta_dolu" : "nokta_bos"), 20) : e.add.circle(tx + k * 22, KH / 2 - 52, 6, k === i ? 16047248 : 5263440));
       (kutu.setAlpha(0).setScale(0.96), e.tweens.add({ targets: kutu, alpha: 1, scale: 1, duration: 220, ease: "Back.Out" }));
     };
-  let gec = e.add.text(x0 + Ke + Be + 40, 200, m("rh.gec"), z(28, "#e2dac6", "800")).setOrigin(0, 0).setShadow(0, 2, "#000", 4, !1, !0).setInteractive({ useHandCursor: !0 });
+  // F30: "Rehberi geç" plakasız ve küçüktü: altın kenarlı plaka üstünde 40 punto, plaka metne göre büyür
+  let gec = e.add.text(x0 + Ke + Be + 40 + 40, 200 + 30, m("rh.gec"), z(40, "#f4ecd6", "800")).setOrigin(0, 0.5).setShadow(0, 2, "#000", 4, !1, !0).setInteractive({ useHandCursor: !0 });
+  if (M("z_fiyat_plakasi")) kok.add(e.add.nineslice(gec.x - 40, gec.y, "z_fiyat_plakasi", void 0, (gec.width + 80) / 0.6, 76 / 0.6, 40, 40, 28, 28).setOrigin(0, 0.5).setScale(0.6));
   (gec.on("pointerup", (q, a, b, ev) => (ev?.stopPropagation?.(), bitir())), kok.add(gec));
   (girdi.on("pointerup", () => ileri()), kok.setAlpha(0), e.tweens.add({ targets: kok, alpha: 1, duration: 300 }), ileri());
   return kok;
