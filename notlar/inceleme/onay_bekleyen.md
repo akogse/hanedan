@@ -167,3 +167,8 @@ Karar bekliyor: yerleşim önerisi onaylanırsa brifing grubunda uygulanır (kom
 - F37 Şan Salonu > Ustalık: dokuz satır aynı boş durum. Öneri: boş kademeli satırlar tek "Henüz kademe yok" kartına birleşsin.
 - F48 açılış: TR dilinde logo/slogan İngilizce, "Hanedan Kuşatması" görünmüyor. Öneri: TR'de logo yine İngilizce marka görseli kalır, altına TR slogan metni; marka adı kararı sahibinde (T7).
 - F56 pencere sesleri: malzeme sesi yalnız bazı pencerelerde. Öneri: kalan pencerelere (etkinlik, takvim, çanta) mevcut ses setinden aynı aileyle atama; ses kolu kararı.
+
+## A3 (c) ek — arayüz ekibi (N186 turu 3)
+- F26 EN harita sağ sütun: "HERALD / Double today / 3 left" 3 satıra sarılıyor (plaka yüksek), SONSUZ plakası Ayarlar düğmesine ~4 birim. TR 932/844 temiz. Dikey bütçe (üst çubuk ile alt şerit arası) 3 madalyon+plaka için bitti; sütun ölçeği (0.82) küçültmek yazıyı da küçültür (ANAYASA 4). Öneri: Sonsuz madalyonunu alt şeride (Ayarlar yanına) ya da Günün Savaşı plakasına birleştir; ya da Haberci plakasını tek satırlık kısa metne indir ("Çift: 3 kaldı" / "Double: 3 left", anlam kaybı yok). Karar bekliyor.
+- F45 takvim: bugünün kartı ayrı görselle (takvim_gun_karti_bugun, parlama ışığı + nabız) zaten işaretli; "Al" tek ana eylem olarak pencerede ortada. Ek işaret koyulmadı (gerekçe: görsel kimlik zaten var; ikinci işaret karmaşa yaratır). Bugün etiketi istenirse metin onayı gerekir.
+- F27/F30 harita: pusula madalyonu soluk ve sis maskesi kenarı görsel (11c'de). Rehber diyaloğunun bölüm 1 düğümünü örtmesi için rehber konumu: tek ekran gate harita_ilk yok; sürücü eklenmeden yapılmadı (KALAN).

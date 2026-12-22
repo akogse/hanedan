@@ -19468,7 +19468,7 @@ class _s extends Phaser.Scene {
         LX = -PW / 2 + 320,
         RX0 = -PW / 2 + 640,
         RW = PW / 2 - 70 - RX0,
-        UST = -PH / 2 + 150,
+        UST = -PH / 2 + 190, // F32: sağ üst Kapat madalyonu altıncı eşyanın "!" rozetine binmesin
         bedelYaz = (b) => [b.treasure ? b.treasure.toLocaleString(Ue()) : "", b.diamonds ? b.diamonds.toLocaleString(Ue()) : ""],
         // ganimet kartı: kalite renginde çerçeve, ikon, seviye rozeti; yeni ise kızıl nokta
         kart = (g, x, y, S, tik) => {
@@ -20594,7 +20594,7 @@ class _s extends Phaser.Scene {
               c.add(oyz);
             });
           }
-          c.add(F(this, 0, KH / 2 - 124, 320, 84, o.dugme, () => (o.hazir ? (V("ui_tik"), o.git()) : this.toast(o.neden)), o.hazir ? "gold" : "stone", { size: 30 }));
+          c.add(F(this, 0, KH / 2 - 130, 320, 84, o.dugme, () => (o.hazir ? (V("ui_tik"), o.git()) : this.toast(o.neden)), o.hazir ? "gold" : "stone", { size: 30 }));
         };
       if (sekme === "sefer") {
         let rozetUst = (ad, acik, bitti) => (c) => {
