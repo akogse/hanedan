@@ -138,6 +138,7 @@ def yerlestir(S, V, kat, yol, kb, tohum=7):
     for x in range(SAFE_X[0] + 115 + mx, SAFE_X[1] - 114 - mx, 12):
         for y in range(SAFE_Y[0] + 29 + my, SAFE_Y[1] - 77 - my, 12):
             s = (x, y)
+            if S.get('yuva_y_min') is not None and y < S['yuva_y_min']: continue   # N267: B+ kafa/HUD (ust satir cok yukarida olmasin)
             if S.get('yuva_y_max') is not None and y > S['yuva_y_max']: continue   # N255: bant-guvenli (plaka y siniri)
             if kb[0] - 125 <= x <= kb[2] + 125 and kb[1] - 60 <= y <= kb[3] + 60:
                 if not gevsek_px or gevsek_f(DK.pl_rect(s)) < gevsek_px: continue   # N246 (5b): kale kutusu icine ancak sprite'tan >= gevsek_px uzakta

@@ -18,3 +18,6 @@ G8e %35 (yeni ALT kol: alt kenardan, mezar sirasi arasindan kuzeybatiya, alt yur
 
 ## N246 sonucu (23 Ara): COZULDU, ZIP URETILDI (teslim/s9_donus.zip)
 Yeni kol uzatildi: alt kenarin SAG kisminden (x~2150) girer, tarlanin sag yanindan kuzeye yukselip batiya donerek ana yolun alt donus yuruyusune (idx 110) katilir: uzunluk 1972 -> 3072. Yuva 9 -> 11 (arac yeniden yerlestirdi; G8c gereksiz 0, okcu payi min %8,2), G8g 86,9 px, G8h temiz, kavis 78 (esik 65), G8e: yeni kol var, tam-disi oran %23 (N246'daki >=%50 hedefi TUTMADI; kol uzunlugu bot icin yeterli oldu). Bot32 bolum 19+20: normal ve zorK 1.5, 3 tohum (0,1,2), dengeli+zirh 24/24 gecti (kale 28/28).
+
+## N267: B+ (0,8) + E genisletme kontrolu ve yuva kaldirma listesi
+Listedeki "yuva 14 kaldir" TABLO (oyundaki stage9_donus, 17 yuva) icindir; kroki spec'imde 10 yuva var, ayni numara yok. B+ modeli (bplus_model.py, TABLO kamera verisi + benim yuvalarim, gx=397): s9d 844x390 ve 667x375 temiz, 1050x450'de yuva 3, 5, 7 (ust satir y 135-159, kafa HUD'a giriyor) kotu; cozum yuva y >= 200. yuva_y_min:200 ile yeniden yerlestirme: yalniz 8 yuva (<9); statik bant yasak alani (buyu dugmeleri x301..775) y_max 775 ile 7 yuva. Yani s9d bu kol geometrisiyle B+ 1050x450 + N260 yasak alan + yuva>=9 birlikte saglanamiyor: karar gerek (N260 yasak alan statik modeli B+ ile degisiyor mu / 8 yuva N246 ile).

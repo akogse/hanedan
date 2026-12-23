@@ -10,3 +10,6 @@ Karar: bot kuyrugu (sira_bot.sh) BASLATILMADI. Bellek %65 altina inince `python 
 
 ## Deneme 3 (sistem %61'de basladi)
 Kosu 4 sn icinde kendi PID agaci 11 surec, calisma kumesi tepe >= 827 MB (ort 566 MB, 3 ornek), sistem %62,1 -> %65,0: kural (%65) geregi KENDI PID agaci durduruldu. Yani tek bot kosusu en az ~0,8 GB, hala buyuyordu (tarayici + oyun yuklenirken); kosu basinda %61 icin yer yetmiyor. Gercek tepe bilinmiyor (kesildi); tahmin 1-1,5 GB. Karar: %65 siniriyla bot calistirilamaz; sira_bot.sh baslatilmadi. Seceneker: sinir gevsetilir (orn. %75) ya da baska bellek tuketicileri kapatilir, sonra bellek.py tam kosuyla tepe olculur.
+
+## Deneme 4 (N262/N263: sinir %85, tam olcum)
+s9d bolum 19 dengeli tohum 0: kendi PID agaci 11 surec, tepe 2314 MB, ortalama 1349 MB, sure 32 sn (20 ornek); sistem %59,5 -> %70,9 (tepe). Durdurulmadi. Yani bot kosusu ~2,3 GB tepe: %65 sinirinda (~%14 bos) sigmaz, %85'te sigar. Kuyruk basladi (k5/sira_bot.sh, sinir %85).
