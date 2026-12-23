@@ -17,3 +17,9 @@ E: grup 5 (21 h13t) kullanıcıya VERİLDİ; resim bekleniyor/üretimde; bağlam
 Orta değişmez: video yeniden GEREKMEZ.
 
 Kaynak: n280/NIHAI.md (resim kolu, 9ed265b8), <harita>.hesap.json (okçu sev.1 elips 300, dy*1,15), kol B nabız hükümleri. G_hedef: kol C n277/g_hedef.md gelince doldurulacak; G_max resim kolunun avlu ölçümü.
+
+## GEÇERLİ YEŞİL (kol B doğrulaması, güncel TABLO 1a8d2a10; kural: yola 70-150, plaka/N249 çakışması yok, avlu/kale/yasak alan dışı, x 115-2208, B+ 3 ekran temiz hem E'siz hem E dikey pay 264,9)
+Çıkarılan plaka: -. Resim kolunun yeşilleri: (192,168) GEÇERLİ; (672,72) GEÇERSİZ: yola binmis; (1560,1032) GEÇERLİ.
+Geçerli adaylar (kazanç sırası): (331,158) +27 hücre; (211,158) +24 hücre; (691,62) +12 hücre; (763,158) +9 hücre.
+Not: zemin (resimde düz boş yer) gözle doğrulanmadı; ChatGPT istemi öncesi kol A resimde kontrol etmeli.
+

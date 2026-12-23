@@ -17,3 +17,9 @@ E paketi KAPSAMDA (grup 3, ZIP hazır; kullanıcıya verilmedi). Bağlama durumu
 Orta alan değişmiyorsa (TEMİZ) video yeniden GEREKMEZ; SORUNLU seçilir ve plaka zemini çizilirse orta değişir.
 
 Kaynak: n280/NIHAI.md (resim kolu, 9ed265b8), <harita>.hesap.json (okçu sev.1 elips 300, dy*1,15), kol B nabız hükümleri. G_hedef: kol C n277/g_hedef.md gelince doldurulacak; G_max resim kolunun avlu ölçümü.
+
+## GEÇERLİ YEŞİL (kol B doğrulaması, güncel TABLO 1a8d2a10; kural: yola 70-150, plaka/N249 çakışması yok, avlu/kale/yasak alan dışı, x 115-2208, B+ 3 ekran temiz hem E'siz hem E dikey pay 264,9)
+Çıkarılan plaka: [1]. Resim kolunun yeşilleri: (0,552) GEÇERSİZ: x<115 kenar; (168,744) GEÇERLİ; (432,816) GEÇERLİ.
+Geçerli adaylar (kazanç sırası): (259,566) +32 hücre; (115,662) +28 hücre; (187,470) +26 hücre; (379,614) +25 hücre.
+Not: zemin (resimde düz boş yer) gözle doğrulanmadı; ChatGPT istemi öncesi kol A resimde kontrol etmeli.
+

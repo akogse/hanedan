@@ -17,3 +17,9 @@ HAYIR, yapılmadı: genişletilmemiş harita. E ZIP: e_paketi_v2/stage9_tam_e_du
 Orta alan değişiyor (plaka zemini/duzeltme): video YENİDEN (düzeltilmiş orta resimden).
 
 Kaynak: n280/NIHAI.md (resim kolu, 9ed265b8), <harita>.hesap.json (okçu sev.1 elips 300, dy*1,15), kol B nabız hükümleri. G_hedef: kol C n277/g_hedef.md gelince doldurulacak; G_max resim kolunun avlu ölçümü.
+
+## GEÇERLİ YEŞİL (kol B doğrulaması, güncel TABLO 1a8d2a10; kural: yola 70-150, plaka/N249 çakışması yok, avlu/kale/yasak alan dışı, x 115-2208, B+ 3 ekran temiz hem E'siz hem E dikey pay 264,9)
+Çıkarılan plaka: [3]. Resim kolunun yeşilleri: (1320,792) GEÇERLİ; (2232,744) GEÇERSİZ: x>tuval, yola binmis; (1752,0) GEÇERSİZ: y kenar.
+Geçerli adaylar (kazanç sırası): (1291,782) +32 hücre; (1195,854) +32 hücre; (2107,110) +28 hücre; (1411,758) +28 hücre.
+Not: zemin (resimde düz boş yer) gözle doğrulanmadı; ChatGPT istemi öncesi kol A resimde kontrol etmeli.
+

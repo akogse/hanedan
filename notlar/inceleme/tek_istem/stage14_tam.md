@@ -17,3 +17,9 @@ HAYIR, yapılmadı (E ZIP: stage14_tam_e_duzeltme.zip, birleşik).
 Orta alan değişiyor: video yeniden.
 
 Kaynak: n280/NIHAI.md (resim kolu, 9ed265b8), <harita>.hesap.json (okçu sev.1 elips 300, dy*1,15), kol B nabız hükümleri. G_hedef: kol C n277/g_hedef.md gelince doldurulacak; G_max resim kolunun avlu ölçümü.
+
+## GEÇERLİ YEŞİL (kol B doğrulaması, güncel TABLO 1a8d2a10; kural: yola 70-150, plaka/N249 çakışması yok, avlu/kale/yasak alan dışı, x 115-2208, B+ 3 ekran temiz hem E'siz hem E dikey pay 264,9)
+Çıkarılan plaka: [5]. Resim kolunun yeşilleri: (168,648) GEÇERLİ; (1224,744) GEÇERSİZ: yasak alan, yola binmis; (384,912) GEÇERSİZ: B+ ['yasak:buyu'].
+Geçerli adaylar (kazanç sırası): (187,638) +42 hücre; (307,614) +39 hücre.
+Not: zemin (resimde düz boş yer) gözle doğrulanmadı; ChatGPT istemi öncesi kol A resimde kontrol etmeli.
+

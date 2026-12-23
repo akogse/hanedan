@@ -17,3 +17,9 @@ E kapsamda (stage99_tam_e.zip). YAN ŞERİT 85 px sol+sağ (G11, genis_resim yok
 Orta değişmez (kod düzeltmesi): video yeniden GEREKMEZ.
 
 Kaynak: n280/NIHAI.md (resim kolu, 9ed265b8), <harita>.hesap.json (okçu sev.1 elips 300, dy*1,15), kol B nabız hükümleri. G_hedef: kol C n277/g_hedef.md gelince doldurulacak; G_max resim kolunun avlu ölçümü.
+
+## GEÇERLİ YEŞİL (kol B doğrulaması, güncel TABLO 1a8d2a10; kural: yola 70-150, plaka/N249 çakışması yok, avlu/kale/yasak alan dışı, x 115-2208, B+ 3 ekran temiz hem E'siz hem E dikey pay 264,9)
+Çıkarılan plaka: [8]. Resim kolunun yeşilleri: -.
+Geçerli adaylar (kazanç sırası): (2059,494) +15 hücre; (1963,422) +15 hücre; (1843,446) +15 hücre.
+Not: zemin (resimde düz boş yer) gözle doğrulanmadı; ChatGPT istemi öncesi kol A resimde kontrol etmeli.
+

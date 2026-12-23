@@ -17,3 +17,9 @@ E: grup 4 (h16t onaylı), ZIP hazır/bağlama resim kolunda. Düzeltme normal bo
 Orta alan değişiyor: video yeniden.
 
 Kaynak: n280/NIHAI.md (resim kolu, 9ed265b8), <harita>.hesap.json (okçu sev.1 elips 300, dy*1,15), kol B nabız hükümleri. G_hedef: kol C n277/g_hedef.md gelince doldurulacak; G_max resim kolunun avlu ölçümü.
+
+## GEÇERLİ YEŞİL (kol B doğrulaması, güncel TABLO 1a8d2a10; kural: yola 70-150, plaka/N249 çakışması yok, avlu/kale/yasak alan dışı, x 115-2208, B+ 3 ekran temiz hem E'siz hem E dikey pay 264,9)
+Çıkarılan plaka: [5]. Resim kolunun yeşilleri: (192,960) GEÇERSİZ: B+ ['yasak:buyu']; (-96,1008) GEÇERSİZ: x<115 kenar; (888,72) GEÇERLİ.
+Geçerli adaylar (kazanç sırası): (163,710) +24 hücre; (931,38) +23 hücre; (835,110) +23 hücre; (307,662) +23 hücre.
+Not: zemin (resimde düz boş yer) gözle doğrulanmadı; ChatGPT istemi öncesi kol A resimde kontrol etmeli.
+
