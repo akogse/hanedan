@@ -1,0 +1,6 @@
+h11 21:9 UYARI T=316: asan 0 px yasak [(11, 'buyu_dugmeleri')]
+h11 19,5:9 UYARI T=316: uygun
+h11 21:9 SERT UYGUN
+h11 19,5:9 SERT UYGUN
+G8H bos gecerli aday (yeni): 7 (IHLAL), ornek [(1387, 543), (1411, 567), (1435, 567)]; eski plakalarla: 64
+yuva dunya (birim): [(252, -31), (471, 119), (1032, 22), (1655, 140), (1373, 273), (620, 305), (316, 402), (1720, 466), (1765, 256), (1420, 406), (640, 451)]
