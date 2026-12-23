@@ -669,3 +669,4 @@
 24.12 02:11 | KOL A: HARITA HAZIR h07d a9b473a7 (ZIP teslim/tek/h07d.zip yalniz png/jpg+istem.txt; tool 8/8 madde 1 ISTISNA kol C bot son yerlesim; kol C --zip ile dogrulasin)
 24.12 02:11 | KOL A: HARITA HAZIR h09t a9b473a7 (ZIP teslim/tek/h09t.zip yalniz png/jpg+istem.txt; tool 8/8 madde 1 ISTISNA kol C bot son yerlesim; kol C --zip ile dogrulasin)
 24.12 02:11 | KOL A: HARITA HAZIR h15t a9b473a7 (ZIP teslim/tek/h15t.zip yalniz png/jpg+istem.txt; tool 8/8 madde 1 ISTISNA kol C bot son yerlesim; kol C --zip ile dogrulasin)
+24.12 02:11 | KOL A: HARITA HAZIR h11t a9b473a7 (ZIP teslim/tek/h11t.zip yalniz png/jpg+istem.txt; tool 8/8 madde 1 ISTISNA kol C bot son yerlesim; kol C --zip ile dogrulasin)
