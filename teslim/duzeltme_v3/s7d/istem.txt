@@ -1,0 +1,6 @@
+TASK: Edit image 1 (1536x1024) minimally. Change ONLY the build-plate (stone tower pedestal) positions listed below; everything else must stay pixel-identical (same style, lighting, roads, castle, walls, UI-free).
+- Build plate at pixel (849, 183): MOVE it to pixel (785, 322) (green ellipse in image 2).
+- Build plate at pixel (994, 180): REMOVE it; paint plain natural ground there.
+Red X marks in image 2 = existing plates to erase (restore natural ground); green ellipses = where the new plate goes (same size/style as the other plates). Do NOT draw the markings, arrows or the blue box from image 2: the blue box is only the planned castle footprint, keep that area unchanged.
+FORBIDDEN: changing roads, adding text/logos/watermarks, resizing, cropping, or moving any other object.
+OUTPUT FILE NAME: s7d_v3.png (1536x1024 PNG).

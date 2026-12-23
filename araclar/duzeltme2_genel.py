@@ -20,8 +20,8 @@ def sik(c):
     c = np.array(c, float); L = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(c, axis=0).T))]); t = np.arange(0, L[-1], 12.0); return np.stack([np.interp(t, L, c[:, 0]), np.interp(t, L, c[:, 1])], 1)
 def degerlendir(T, key, spots, castle, gx):
     r = M.tum(T, 'harita_' + key, spots=spots, castle=castle, gx=gx); bad = sorted({i for v in r.values() for i in v['bad']}); m3 = max(v['m3px'] for v in r.values()); return r, bad, m3
-def calistir(key, yasak_px=(), gx=None, cikti=None, maske=None):
-    T = E.tablo(); tb = T['harita_' + key]; v = M.veri(T, 'harita_' + key); spots = list(v['spots']); castle = v['castle']
+def calistir(key, yasak_px=(), gx=None, cikti=None, maske=None, castle_ov=None, kale_cak=None, zorunlu=(), ad_ek='', spots_ov=None):
+    T = E.tablo(); tb = T['harita_' + key]; v = M.veri(T, 'harita_' + key); spots = list(spots_ov) if spots_ov else list(v['spots']); castle = castle_ov or v['castle']
     ad = key; gx = gx if gx is not None else json.load(open(os.path.join(KOK, 'notlar/inceleme/e_paketi', ad, 'genislesme.json'), encoding='utf-8'))['yan_dunya_birimi']
     src = os.path.join(KOK, 'assets', tb['img'] + '.webp'); I = Image.open(src).convert('RGB'); Wi = I.size[0] // 2; k, Gx, Gy, Gw, s = geom(tb, Wi)
     P = lambda p: ((p[0] - Gx) * s, (p[1] - Gy) * s)
@@ -39,6 +39,7 @@ def calistir(key, yasak_px=(), gx=None, cikti=None, maske=None):
         return bool(e.any() and MK[e].mean() > 0.05)
     def uygun(c, digerler):
         if maskede(c): return False
+        if kale_cak and kale_cak(c): return False
         if not (115 <= c[0] <= E.RE_ - 115 + (0 if tb['ex'] == 0 else 288 * 0)): return False
         if kb and kb[0] <= c[0] <= kb[2] and kb[1] <= c[1] <= kb[3]: return False
         if any(a[0] <= c[0] <= a[2] and a[1] <= c[1] <= a[3] for a in yasak): return False
@@ -46,6 +47,17 @@ def calistir(key, yasak_px=(), gx=None, cikti=None, maske=None):
         if not (72 * px <= d <= 125 * px): return False
         return not any(H.yakin_mi(c[0], c[1], q[0], q[1]) for q in digerler)
     guard = 0
+    for i0 in zorunlu:
+        o = cur[i0 - 1]; dig = [q for j, q in enumerate(cur) if j != i0 - 1]; en = None
+        for d in range(0, 700, 20):
+            for dx in (0, -60, 60, -120, 120, -200, 200, -300, 300, -450, 450):
+                for dy in ((d, -d) if d else (0,)):
+                    c = (o[0] + dx, o[1] + dy)
+                    if uygun(c, dig): en = c; break
+                if en: break
+            if en: break
+        log.append(dict(no=i0, eski=[round(o[0]), round(o[1])], yeni=[round(en[0]), round(en[1])] if en else None, neden='kale kutusu'))
+        if en: cur[i0 - 1] = en
     def tasi(i, ymin_izin):
         o = cur[i - 1]; dig = [q for j, q in enumerate(cur) if j != i - 1]
         for d in range(0, 900, 20):
