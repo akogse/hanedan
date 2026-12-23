@@ -3,7 +3,7 @@
 DURUM: yalnız ANALİTİK kısım (tarayıcı yok, RAM %65). B ve C için gerçek oyun karesi önce/sonra ölçümü ve h09/h07/h11 karelerini 18:00 sonrası (ya da RAM ≤%55) yapacağım; bu belgede kare yok. Kod: `notlar/inceleme/n260/model.js`, `secenek.js`, `zoom.js` (node, `n260/tablo_x.js` = oyun.js içindeki TABLO'nun kopyası: yeniden üretmek için `sed -n 13779,14353p kaynak/oyun.js`).
 
 ## KÖK NEDEN (ölçüldü, model ile doğrulandı)
-Açılış zoom'u z0 = harita genişliğini ekrana doldurma (zc = W/G.w), yalnız yuva bandı çok taşarsa en çok %20 kısılıyor (`setupCamera`, satır ~24291-24310). Ekran genişledikçe zc büyür, görünen dünya yüksekliği (H/z0) küçülür: 3:2 resim, 21:9 ekranda dikeyde ~%63'e kırpılıyor. Yuva açıklığı (en üst kule tepesi ile en alt plaka arası) çoğu haritada 900-1100 dünya birimi; 844x390'da menü bantları çıkınca bant yüksekliği ~820/z0. Sonuç: 844x390'da 34 haritanın yalnız 2'sinde madde 1 geçer, 1050x450'de 0'ında. Sistemik; tek tek harita hatası değil.
+Açılış zoom'u z0 = harita genişliğini ekrana doldurma (zc = W/G.w), yalnız yuva bandı çok taşarsa en çok %20 kısılıyor (`setupCamera`, satır ~24291-24310). Ekran genişledikçe zc büyür, görünen dünya yüksekliği (H/z0) küçülür: 21:9 ekranda zoom, 3:2 resme göre daha büyük (görünen dünya yüksekliği azalır; oran haritaya bağlı, ölçülmedi). Yuva açıklığı (en üst kule tepesi ile en alt plaka arası) çoğu haritada 900-1100 dünya birimi; 844x390'da menü bantları çıkınca bant yüksekliği ~820/z0. Sonuç: 844x390'da 34 haritanın yalnız 2'sinde madde 1 geçer, 1050x450'de 0'ında. Sistemik; tek tek harita hatası değil.
 
 Model gerçek kareye karşı: h09t/h07t/h11t 844 ve 1050'de madde 1 yuva listeleri birebir; kale girişi gerçekten 6-7 px aşağıda hesaplıyor (ankraj+58 uydurması), ±7 px.
 
@@ -105,7 +105,7 @@ Açılış zoom'unu sığdırma zoom'una (yuva açıklığı bant içine) çekme
 - Okunurluk uyarısı: rakamlar şimdi 46 tasarım birimi; üst plaka %64'e inerse 844x390'da yazı ~10 px (okunur sınırın altında). Yeni daha ince plaka ASSET'i istenmeli (kod çizimi değil): üst çubuk 70 birim, alt çubuk 100 birim, portre ve büyü düğmeleri kenara toplu.
 
 ### A) Resim/video
-Yuva dikey açıklığı 21:9 (1050x450) için banta sığmayan harita 32/34, 844x390 için 26/34; bunların videolu olanı 19. Sıkıştırma oranı yaklaşık 0,70-0,85 (tabloda harita bazında); N249'un SERT dikey aralık kuralı (≥156 birim) ile bu sıkıştırma çelişir: 11 yuvalı haritalarda 21:9 için yuva sayısını azaltmak gerekir. A tek başına uygulanamaz ve en pahalı seçenek (32 resim, 19 video + yuva/yol/kale yeniden). Önermiyorum.
+Yuva dikey açıklığı 21:9 (1050x450) için banta sığmayan harita 32/34, 844x390 için 26/34; bunların videolu olanı 19. Sıkıştırma oranı 0,69 (en kötü), medyan 0,85, en iyi 0,98 (tabloda harita bazında); N249'un SERT dikey aralık kuralı (≥156 birim) ile bu sıkıştırma çelişir: 11 yuvalı haritalarda 21:9 için yuva sayısını azaltmak gerekir. A tek başına uygulanamaz ve en pahalı seçenek (32 resim, 19 video + yuva/yol/kale yeniden). Önermiyorum.
 
 ### D) Karışım (en az resim değişikliği ile yeşile çeken)
 Model sayımına göre (844x390, madde 1): B+ (zoom gevşet ≥0.8) + C1 → 28/34, B+ + C2 → 32/34; 1050x450: 24/34 ve 28/34. Kalan 2-10 harita için küçük resim/yuva düzeltmesi (A'nın yalnız o haritalar için uygulanması). Madde 2, 3 B dinamik kamera ile. Önerilen D: (1) HUD C1 (yeni ince plaka asset'i), (2) açılış zoom'u zc*0.8'e kadar gevşet (karar kullanıcıda), (3) dalga başlarken kamera giriş, süzülme kale; (4) kalan ≤10 haritada yuva düzeltmesi.
