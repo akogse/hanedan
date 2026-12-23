@@ -31,7 +31,7 @@ def norm(h):
     paras = []
     if Rs: paras.append(('REMOVE A BUILD PLATE. ' if len(Rs) == 1 else 'REMOVE BUILD PLATES. ') + ' '.join(Rs))
     if Gs: paras.append('ADD BUILD PLATES. ' + ' '.join(Gs))
-    for s in bridge: paras.append(re.sub(r'^BRIDGE FOOT TRANSITION[:.] ?', 'BRIDGE FOOT TRANSITION. ', s))
+    for s in bridge: paras.append(re.sub(r'^BRIDGE FOOT TRANSITION[:.] ?', 'BRIDGE FOOT TRANSITION. ', s).replace(' and do not move or reshape the road.', ' and do not move or reshape the road (the only road change allowed is this paving texture on its last 60-100 px).'))
     out = ['%d. %s' % (n, s) for n, s in enumerate(rest, 1)]
     njob = len(out) + len(paras)
     yeni_task = 'TASK (%s in ONE pass, output ONE image)\n' % SAY[njob] + '\n'.join(out) + '\n' + '\n'.join(other) + '\n\n' + '\n\n'.join(paras) + '\n\n'
@@ -56,7 +56,7 @@ def norm(h):
     if has['yellow']: leg.append('thin YELLOW outline (and arrows, if present) = the current castle courtyard (the paved floor enclosed by the stone wall)')
     if has['blue']: leg.append('translucent GHOST + BLUE frame = the fixed castle; the BLUE frame marks only the ground footprint (floor, wall base, bridge ends), the towers and wall tops of the ghost rise ABOVE the frame and are NOT inside it, so do not treat the frame as the inside of the wall')
     if has['orange']: leg.append('ORANGE rectangle (letter F) = the road end where the castle bridge or stairs meets the ground')
-    legtxt = '- Image 3 (3_duzeltme_isaretli.png, 1536x1024): the same illustration at full size with ' + ' ; '.join(leg[:1]) + ' ' + ', '.join(leg[1:]) + '. The markings only show positions; they must NOT appear in the result.' + mp
+    legtxt = '- Image 3 (3_duzeltme_isaretli.png, 1536x1024): the same illustration at full size with ' + leg[0] + ' ' + '; '.join(leg[1:]) + '. The markings only show positions; they must NOT appear in the result.' + mp
     if m: pre2 = pre.replace(m.group(1), legtxt)
     else: pre2 = pre; sorun.append('Image 3 satiri bulunamadi')
     post2 = re.sub(r'leftover [^;]*marks[^;]*;', 'leftover %s marks, ghost, outlines or text;' % ', '.join(c for c, k in (('red', 'red'), ('green', 'green'), ('yellow', 'yellow'), ('blue', 'blue'), ('orange', 'orange')) if has[k]), post, count=1)

@@ -14,7 +14,7 @@ for d in sorted(glob.glob(os.path.join(TEK, 'h*'))):
     n_red = len(re.findall(r'Plate R\d+ \(RED X', t)); n_fill = t.count(ADD.strip()[:-1])
     ok = n_red == n_fill; open(p, 'w', encoding='utf-8').write(t)
     r = os.path.join(d, 'kontrol_raporu.md')
-    if os.path.exists(r): os.replace(r, os.path.join(d, 'kol_a_olcum_notu.md'))
+    if os.path.exists(r) and not open(r, encoding='utf-8').read().startswith('# N303 kontrol'): os.replace(r, os.path.join(d, 'kol_a_olcum_notu.md'))   # kol C raporu (N303 kontrol) yerinde kalir
     r = os.path.join(d, 'kol_a_olcum_notu.md'); m = open(r, encoding='utf-8').read(); m = re.sub(r'\n\nDoldur kuralı.*', '', m, flags=re.S)
     m += '\n\nDoldur kuralı (N303 madde 8): kırmızı X sayısı %d, istemde "repaint that plate pad as plain ground" cümlesi %d -> %s\n' % (n_red, n_fill, 'YESIL' if ok else 'KIRMIZI'); open(r, 'w', encoding='utf-8').write(m)
     z = zipfile.ZipFile(os.path.join(TEK, h + '.zip'), 'w', zipfile.ZIP_DEFLATED)

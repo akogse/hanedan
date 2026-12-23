@@ -1,14 +1,18 @@
 {
  "harita": "stage14_tam",
  "kopru_ayagi_resim_px": [
-  1013,
-  689
+  1080,
+  693
  ],
  "tolerans_px": 15,
- "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 22.1",
+ "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 22.1; h14t: otomatik olcum yol rengi koyulasinca 80 px erken kesti, tam boy kirpmada boyali yol ucu merdiven basinda (~1080-1093,695): gozle (1080,693) +-15",
  "tablo_yol_sonu_px": [
   1057,
   689
  ],
- "resim": "assets/tablo_stage14_tam_boyali"
+ "resim": "assets/tablo_stage14_tam_boyali",
+ "olcum_otomatik_px": [
+  1013,
+  689
+ ]
 }

@@ -5,10 +5,11 @@ ENGEL = {'h09t': {1: 'gravestone'}, 'h03d': {5: 'wrecked catapult and cart debri
          'h04d': {1: 'river-bank rocks', 2: 'river-bank rocks', 3: 'river-bank rocks and stones', 5: 'river-bank rocks and stones'}}
 for h, gs in ENGEL.items():
     p = os.path.join(TEK, h, 'istem.txt'); t = open(p, encoding='utf-8').read(); sayi = 0
+    t = re.sub(r' At Image 3 \(\d+,\d+\) (?:first )?CLEAR the [^\n]*?keep the rest of the scene unchanged\.', '', t)
     for g, obj in gs.items():
         m = re.search(r'(NEW plate G%d: inside the GREEN (?:RING|ELLIPSE) at Image 3 \((\d+),(\d+)\)[^\n]*?)( NEW plate G|  Plate R|\n)' % g, t)
         if not m: print(h, 'G%d bulunamadi' % g); continue
-        ek = ' At Image 3 (%s,%s) CLEAR the %s and paint a flat bare-earth build plate pad (about 132 px wide) matching the surrounding ground; keep the rest of the scene unchanged.' % (m.group(2), m.group(3), obj)
+        ek = ' At Image 3 (%s,%s) first CLEAR the %s and level the ground there into a flat bare-earth patch about 132 px wide matching the surrounding ground, then paint the round stone platform on it; keep the rest of the scene unchanged.' % (m.group(2), m.group(3), obj)
         if ek in t: continue
         t = t[:m.end(1)] + ek + t[m.end(1):]; sayi += 1
     open(p, 'w', encoding='utf-8').write(t)

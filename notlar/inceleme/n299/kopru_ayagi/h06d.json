@@ -1,0 +1,16 @@
+{
+ "harita": "stage6_donus",
+ "kopru_ayagi_resim_px": [
+  1186,
+  635
+ ],
+ "tolerans_px": 15,
+ "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 44.8",
+ "tablo_yol_sonu_px": [
+  1320,
+  571
+ ],
+ "resim": "assets/tablo_stage6_donus_boyali",
+ "guven": "dusuk",
+ "not": "nokta ahsap iskele uzerinde; kopru ayagi merdivenin dibinde (kirpmada ust sag) olabilir: gozle yeniden bak"
+}

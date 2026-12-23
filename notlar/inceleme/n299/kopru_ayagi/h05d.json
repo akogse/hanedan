@@ -1,0 +1,16 @@
+{
+ "harita": "stage5_donus",
+ "kopru_ayagi_resim_px": [
+  1180,
+  484
+ ],
+ "tolerans_px": 15,
+ "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 39.6",
+ "tablo_yol_sonu_px": [
+  1180,
+  484
+ ],
+ "resim": "assets/tablo_stage5_donus",
+ "guven": "dusuk",
+ "not": "kirpmada yol gorunmuyor"
+}

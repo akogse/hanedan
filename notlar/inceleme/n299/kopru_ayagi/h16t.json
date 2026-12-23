@@ -1,0 +1,16 @@
+{
+ "harita": "stage16_tam",
+ "kopru_ayagi_resim_px": [
+  1258,
+  576
+ ],
+ "tolerans_px": 15,
+ "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 48.0",
+ "tablo_yol_sonu_px": [
+  1258,
+  576
+ ],
+ "resim": "assets/tablo_stage16_tam_boyali",
+ "guven": "orta",
+ "not": "yol sade zemine giriyor, kale resmi yeni"
+}

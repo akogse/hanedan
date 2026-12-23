@@ -1,0 +1,16 @@
+{
+ "harita": "stage6_tam",
+ "kopru_ayagi_resim_px": [
+  1289,
+  595
+ ],
+ "tolerans_px": 15,
+ "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 33.7",
+ "tablo_yol_sonu_px": [
+  1289,
+  595
+ ],
+ "resim": "assets/tablo_stage6_tam_boyali",
+ "guven": "orta",
+ "not": "yol ahsap iskele yaninda; merdiven ayagi dot'un ust-sagi"
+}

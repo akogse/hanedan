@@ -8,5 +8,5 @@
 | 4. kopru ayagi (N298) | YESIL | F=(1135,765) tol 25 px (ko10/notlar/inceleme/n299/kopru_ayagi/h03d.json); F-yol sonu 22 px; dE yol(70 br geri)-F zemini 8.8 (esik 12; resim kirpmasi, kale sprite yok) |
 | 5. bant + HUD (N260/N257) | KIRMIZI | 844x390 kale alt HUD girdisi 132.1px; 667x375 kale alt HUD girdisi 35.6px; 1050x450 kale alt HUD girdisi 133.4px |
 | 6. G8h | YESIL | iki kol arasinda bos yuva yeri yok |
-| 7. E kenar uzatma | KIRMIZI | TABLO.genis_resim yok/0 (E bagli degil) |
-| 8. istek/isaretli resim + istem.txt | KIRMIZI | [ko10/teslim/tek/h03d] KIRMIZI: kirmizi X sayisi (resim) 5 != istemdeki REMOVE koordinati 6 |
+| 7. E kenar uzatma | ZIP_ONCESI | MOD ZIP ONCESI: E genisletme resim dondukten sonra (TABLO.genis_resim yok beklenen). Plan var: istemde EXTEND THE FRAME isi + 1_sablon.png + 2_kenar_referansi.png; SIFT kok testi (e_sablon_kok.py) ve 3:2/genis_resim kontrolu RESIM SONRASI (--e-modu=sonra). KARAR: inceleyen |
+| 8. istek/isaretli resim + istem.txt | YESIL | [ko10/teslim/tek/h03d] YESIL: istem 8 bolum, renk katmanlari {'kirmizi': 13884, 'yesil': 9812, 'turuncu': 2500}, kirmizi X 6 (hepsi eslesti + doldur), FORBIDDEN en sonda |
