@@ -26634,6 +26634,13 @@ class Os extends Phaser.Scene {
         120,
         m("hud.startWave"),
         () => {
+          // N249/N255: düğmenin dokunma alanı yuva/kule dokunmasıyla çakışıyorsa (h09 yuva 6) yuva/kule öncelikli: menü açılır, dalga başlamaz
+          let ip = this.input.activePointer,
+            b = this.b;
+          if (ip && b?.cameras?.main && !b.state?.startsWith?.("rally")) {
+            let wp = b.cameras.main.getWorldPoint(ip.x, ip.y);
+            if (b.hitTower(wp.x, wp.y) >= 0 || b.hitSpot(wp.x, wp.y) >= 0) return void b.tap(wp.x, wp.y);
+          }
           if (this.b.canCallWave()) this.b.startNextWave();
         },
         "red",
