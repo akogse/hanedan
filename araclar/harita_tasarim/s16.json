@@ -11,7 +11,7 @@
  ],
  "kale_g": 440,
  "yuva_n": 12,
- "yuva_min": 8,
+ "yuva_min": 9,
  "yuva_deneme": 800,
  "kollar": {
   "ana": [
@@ -710,39 +710,43 @@
    "alt": {
     "bas": [
      [
-      1335,
+      400,
+      1500
+     ],
+     [
+      470,
       1320
      ],
      [
-      1340,
-      1170
+      640,
+      1180
      ],
      [
-      1350,
-      1035
+      820,
+      1080
      ],
      [
-      1383,
-      900
+      900,
+      930
      ],
      [
-      1432,
-      795
+      1000,
+      800
      ],
      [
-      1492,
+      1130,
       720
      ],
      [
-      1552,
-      678
+      1300,
+      690
      ],
      [
-      1605,
-      664
+      1470,
+      668
      ]
     ],
-    "katil": 99
+    "katil": 95
    }
   },
   "hikaye_nesne": [
@@ -797,6 +801,8 @@
  "yuva_cv_min": 0.078,
  "yuva_tohum_say": 12,
  "giris_ust_alt_kabul": true,
- "kavis_esik": 100, "resimden_yol": true, "yuva_min_gerekce": "N246 karari (4): halka yol + taht ortada, ikinci kol hucre sayisini %40 artirir, 9. yuva cv_min altinda; bu harita icin alt sinir 8, SART bolum 32 normal+zorK1.5 dengeli+zirh 3 tohum gecer (kroki_oneri_s16_donus.md)",
- "g8b_esik_gerekce": "N245: onayli resim (harita16_tam.png) halka yolu yeniden cizilemez: kavis esigi 100 (resim yolu ~110-124)"
+ "kavis_esik": 100,
+ "resimden_yol": true,
+ "g8b_esik_gerekce": "N245: onayli resim (harita16_tam.png) halka yolu yeniden cizilemez: kavis esigi 100 (resim yolu ~110-124)",
+ "yuva_y_max": 830
 }

@@ -21,3 +21,6 @@ Kontrol: ayni bolum 12, onayli tam yolu + tam yuvasi (s5_yuva.json, 9 yuva) = de
 - (a) 9 yuva (G8c/G8g/G8h temiz), bot32 normal 3 tohum: bolum 11 dengeli+zirh 29/29 (3/3); bolum 12 dengeli 29/29 (3/3), bolum 12 zirh 0/29 (3/3 dustu: muaf).
   zorK 1.5 3 tohum: bolum 11 dengeli+zirh 29/29 (3/3); bolum 12 dengeli: tohum 0 14/29, tohum 1 13/29 GECTI, **tohum 2 0/29 DUSTU**; zirh 0/29 (3/3).
 - (a)'nin ŞARTI (dengeli normal + zorK 1.5, 3 tohum hepsi) tohum 2'de tutmadi -> ZIP URETILMEDI. Kalan: (1) sart gevsetme (zorK 1.5'te 2/3) ya da (2) yuva yerlesimi/yol (kale yaninda okcu payi icin yol kisaltma, ornegin guney kol 6000 -> ~4500 birim) ile G8c'yi tutan daha fazla yuva.
+
+## N254 karari uygulandi: (a) KABUL, ZIP URETILDI (teslim/s5_donus.zip, N249 kuralina kadar TUTULUR)
+Bolum 12 zirh muaf; sart normal dengeli 3/3 tohum gecti; zorK 1.5 dengeli 2/3 kabul (zor mod stres testi). 9 yuva, G8c gereksiz 0 (okcu payi min %9,2), G8e %84 (yeni kol guney), G8g 62 px, G8h temiz, kavis 124. Spec: yuva_bot_kanit + zirh_muaf; `kopru` alani (krokiya kopru metni icin) eklendi.

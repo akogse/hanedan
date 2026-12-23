@@ -138,6 +138,7 @@ def yerlestir(S, V, kat, yol, kb, tohum=7):
     for x in range(SAFE_X[0] + 115 + mx, SAFE_X[1] - 114 - mx, 12):
         for y in range(SAFE_Y[0] + 29 + my, SAFE_Y[1] - 77 - my, 12):
             s = (x, y)
+            if S.get('yuva_y_max') is not None and y > S['yuva_y_max']: continue   # N255: bant-guvenli (plaka y siniri)
             if kb[0] - 125 <= x <= kb[2] + 125 and kb[1] - 60 <= y <= kb[3] + 60:
                 if not gevsek_px or gevsek_f(DK.pl_rect(s)) < gevsek_px: continue   # N246 (5b): kale kutusu icine ancak sprite'tan >= gevsek_px uzakta
             if any((x - p[0]) ** 2 + ((y - p[1]) * Y.HAT) ** 2 <= (R + 5) ** 2 for p in gir): continue
@@ -233,13 +234,14 @@ def g8h_olc(S, V, kat, yol0, spots, kb):
 
 BANT_KULE_T = 120.0   # N255: kule gorseli plaka merkezinin ~120 birim ustune uzanir (n249 olcumu yoksa varsayim)
 BANT_MENU_UST, BANT_MENU_ALT, BANT_H = 110.0, 150.0, 1080.0   # mantiksal px (oyun HUD); 21:9 mantiksal tuval 2520x1080, zoom 0,875; 19,5:9 2340x1080, zoom 0,8125 (W/G.w, G.w=2880)
+BANT_PAY = 40.0   # N256: guvenlik payi (mantiksal px): oyunda resim plakalari krokiden asagi kayiyor (h09: 150 px)
 BANT_ZOOM = {'21:9': 2520 / 2880.0, '19,5:9': 2340 / 2880.0}
 def bant_guvenli(spots, T=BANT_KULE_T):
     """N255: acilis kamerasi UST hizali (alan ust y0 = ekranda MENU_UST). Tum plakalarin kule gorseli (plaka y-T .. plaka y) MENU_UST..(H-MENU_ALT) icinde kalmali: en iyi y0 = en ust plaka y - T secildiginde bile (en alt y - en ust y) + T <= (H-MENU_UST-MENU_ALT)/zoom. 21:9 ve 19,5:9; muafiyet YOK. Donus: asilan px (mantiksal) ve en alttaki yuva."""
     if not spots: return dict(uygun=True)
     ys = [s[1] for s in spots]; ymin, ymax = min(ys), max(ys); alt_i = ys.index(ymax); r = {}; ok = True
     for ad, z in BANT_ZOOM.items():
-        izin = (BANT_H - BANT_MENU_UST - BANT_MENU_ALT) / z; asan = (ymax - ymin + T) - izin; px = round(asan * z, 1)
+        izin = (BANT_H - BANT_MENU_UST - BANT_MENU_ALT - BANT_PAY) / z; asan = (ymax - ymin + T) - izin; px = round(asan * z, 1)
         r[ad] = dict(izin_birim=round(izin), span_birim=round(ymax - ymin + T), asan_px=px if px > 0 else 0, uygun=asan <= 0, en_alt_yuva=alt_i + 1, en_alt_xy=list(spots[alt_i]))
         ok = ok and asan <= 0
     return dict(uygun=ok, ymin=ymin, ymax=ymax, T=T, oran=r)
@@ -807,8 +809,13 @@ if __name__ == '__main__':
                 S, V, kat = spec_yukle(h, tur); y = yollar(S, V); ih = yol_satiri_kontrol(S, V, y) + kose_tutarli(S, V, y) + giris_metin_tutarli(S, V, y)
                 print(f's{h}_{tur}', 'OK' if not ih else ih); kt += bool(ih)
         sys.exit(1 if kt else 0)
+    if '--bant-resim' in sys.argv:   # N256: resimden cikan plaka y'leri icin bant kapisi: --bant-resim <harita_adi> <yuva.json>
+        i = sys.argv.index('--bant-resim'); ad_, f_ = sys.argv[i + 1], sys.argv[i + 2]
+        sp = [tuple(q) for q in json.load(open(f_))]; b = bant_guvenli(sp)
+        for k, v in b['oran'].items(): print(ad_, k, 'UYGUN' if v['uygun'] else f"IHLAL asan {v['asan_px']} px (en alt yuva {v['en_alt_yuva']} {v['en_alt_xy']})")
+        sys.exit(0 if b['uygun'] else 1)
     if '--bant' in sys.argv:   # N255: 32 spec bant-guvenli taramasi -> notlar/inceleme/bant_guvenli_32.md
-        L = ['# Bant-guvenli taramasi (N255): 21:9 ve 19,5:9 acilis kamerasi, MENU_UST 110 / MENU_ALT 150, kule gorseli plaka y-120', '', 'Her yuva takimi icin en iyi UST hizali kamera (y0 = en ust plaka y - 120) bile en alt plakayi menu bandina sokuyorsa IHLAL. Asan px = mantiksal px (1080 yuksek tuval). Yuva dosyalari: mevcut kroki yuvalari (kroki asamasi, resim yok).', '', '| harita | yuva | y aralik | 21:9 asan px | 19,5:9 asan px | en alt yuva (no, x, y) |', '|---|---|---|---|---|---|']; n = 0
+        L = ['# Bant-guvenli taramasi (N255): 21:9 ve 19,5:9 acilis kamerasi, MENU_UST 110 / MENU_ALT 150, kule gorseli plaka y-120, +40 px guvenlik payi (N256)', '', 'Her yuva takimi icin en iyi UST hizali kamera (y0 = en ust plaka y - 120) bile en alt plakayi menu bandina sokuyorsa IHLAL. Asan px = mantiksal px (1080 yuksek tuval). Yuva dosyalari: mevcut kroki yuvalari (kroki asamasi, resim yok).', '', '| harita | yuva | y aralik | 21:9 asan px | 19,5:9 asan px | en alt yuva (no, x, y) |', '|---|---|---|---|---|---|']; n = 0
         for h in range(1, 17):
             for tur in ('tam', 'donus'):
                 try:
