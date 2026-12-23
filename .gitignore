@@ -7,3 +7,11 @@ __pycache__/
 ekran/
 araclar/fps_cikti/
 notlar/inceleme/gecit/
+
+# N312: buyuk ara PNG (scratchpad)
+notlar/inceleme/n312/*/*_e_tam.png
+notlar/inceleme/n312/*/orj_duzeltilmis_merkez.png
+notlar/inceleme/n312/*/*_birlesik.png
+notlar/inceleme/n311/*/*_e_tam.png
+notlar/inceleme/n311/*/orj_duzeltilmis_merkez.png
+notlar/inceleme/n311/*/*_birlesik.png
