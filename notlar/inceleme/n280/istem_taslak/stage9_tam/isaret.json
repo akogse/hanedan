@@ -12,20 +12,44 @@
     1045,
     418
    ]
+  },
+  {
+   "no": "R2",
+   "yuva": 10,
+   "image2_px": [
+    919,
+    733
+   ],
+   "sablon_px": [
+    886,
+    684
+   ]
   }
  ],
  "yesil": [
   {
    "no": "G1",
    "image2_px": [
-    1088,
-    242
+    842,
+    659
    ],
    "sablon_px": [
-    1018,
-    300
+    826,
+    627
    ],
-   "kazanc_pct": 9.1
+   "kazanc_pct": 32
+  },
+  {
+   "no": "G2",
+   "image2_px": [
+    1277,
+    301
+   ],
+   "sablon_px": [
+    1167,
+    346
+   ],
+   "kazanc_pct": 28
   }
  ],
  "avlu_poligon_image2_px": [

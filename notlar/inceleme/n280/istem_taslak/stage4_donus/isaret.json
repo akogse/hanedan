@@ -36,44 +36,92 @@
     705,
     525
    ]
+  },
+  {
+   "no": "R4",
+   "yuva": 2,
+   "image2_px": [
+    834,
+    373
+   ],
+   "sablon_px": [
+    820,
+    403
+   ]
+  },
+  {
+   "no": "R5",
+   "yuva": 4,
+   "image2_px": [
+    1036,
+    308
+   ],
+   "sablon_px": [
+    977,
+    352
+   ]
   }
  ],
  "yesil": [
   {
    "no": "G1",
    "image2_px": [
-    230,
-    370
+    240,
+    365
    ],
    "sablon_px": [
-    347,
-    401
+    355,
+    396
    ],
-   "kazanc_pct": 28.6
+   "kazanc_pct": 53
   },
   {
    "no": "G2",
    "image2_px": [
-    154,
-    485
+    215,
+    480
    ],
    "sablon_px": [
-    287,
-    491
+    335,
+    487
    ],
-   "kazanc_pct": 22.3
+   "kazanc_pct": 45
   },
   {
    "no": "G3",
    "image2_px": [
-    115,
-    293
+    509,
+    582
    ],
    "sablon_px": [
-    257,
-    341
+    566,
+    567
    ],
-   "kazanc_pct": 20.8
+   "kazanc_pct": 32
+  },
+  {
+   "no": "G4",
+   "image2_px": [
+    215,
+    237
+   ],
+   "sablon_px": [
+    335,
+    296
+   ],
+   "kazanc_pct": 20
+  },
+  {
+   "no": "G5",
+   "image2_px": [
+    1136,
+    429
+   ],
+   "sablon_px": [
+    1056,
+    447
+   ],
+   "kazanc_pct": 12
   }
  ],
  "avlu_poligon_image2_px": [
@@ -110,8 +158,8 @@
    490.0
   ]
  ],
- "avlu_genis_dunya": 174,
- "avlu_derin_dunya": 31,
+ "avlu_genis_dunya": 0,
+ "avlu_derin_dunya": 0,
  "avlu_hedef_G": 815,
  "sablon_orta": [
   1202,

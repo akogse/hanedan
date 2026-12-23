@@ -1,0 +1,23 @@
+{
+ "stage3_donus": {
+  "once": {
+   "yol_ge1": 64.3,
+   "yol_ge2": 14.6,
+   "yol_ge4": 0.0,
+   "min_plaka": 0.0,
+   "n": 12,
+   "menzil_disi": [
+    3,
+    5
+   ]
+  },
+  "sonra": {
+   "yol_ge1": 87.3,
+   "yol_ge2": 44.6,
+   "yol_ge4": 0.0,
+   "min_plaka": 6.5,
+   "n": 12,
+   "menzil_disi": []
+  }
+ }
+}

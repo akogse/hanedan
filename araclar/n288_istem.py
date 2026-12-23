@@ -17,12 +17,16 @@ SAHNE = {'stage3_tam': 'Harita 3 (mountain pass with a waterfall and a ballista,
 ELE = json.load(open(os.path.join(N280, 'yesil_ele.json'), encoding='utf-8'))
 GREEN_SEC = {}   # anahtar -> yesil indeksleri (hesap.json yesil listesinde)
 EKSTRA_SIL = {'stage12_donus': [('unlabeled plate (top left, above the 12%/13% plates)', (966, 606))]}   # E2 tuval px (456,304.5 kutu ofseti cikarilir)
-AVLU_EL = {'stage3_donus': dict(poly=[(1250, 520), (1420, 470), (1536, 500), (1536, 740), (1400, 745), (1300, 705)], gen=150, der=0, yon='RIGHT')}   # goz kontrollu; gen: 1536 px'te en az +150 (G700 ic gen 337 px)
+AVLU_EL = {}   # N294: avlu genisletme yalniz h13t/h13d (n286); 3d icin kaldirildi (G_hedef 760 < G_max)
+_AVLU_ESKI = {'stage3_donus': dict(poly=[(1250, 520), (1420, 470), (1536, 500), (1536, 740), (1400, 745), (1300, 705)], gen=150, der=0, yon='RIGHT')}   # goz kontrollu; gen: 1536 px'te en az +150 (G700 ic gen 337 px)
 def hesap(key): return json.load(open(os.path.join(N280, key + '.hesap.json'), encoding='utf-8'))
 def veri(key):
     h = hesap(key); T = E.tablo(); tb = T['harita_' + key]; v = M.veri(T, 'harita_' + key); spots = v['spots']; kap = h['yuva_kapsama_pct']
     kir = sorted(h['kirmizi'], key=lambda i: kap[i - 1]); yes = [g for i, g in enumerate(h['yesil']) if i not in ELE.get(key, [])]
     if key in GREEN_SEC: yes = [yes[i] for i in GREEN_SEC[key]]
+    _f = os.path.join(N280, 'yesil_tasima.json')
+    if os.path.exists(_f) and key in json.load(open(_f, encoding='utf-8')):
+        mv = json.load(open(_f, encoding='utf-8'))[key]['tasi']; kir = [m['yuva'] for m in mv]; yes = [dict(x=m['yeni'][0], y=m['yeni'][1], kazanc_pct=m['yeni_hucre']) for m in mv]
     return h, tb, spots, kir, yes
 def kutu_resim(key, tb, mode):
     """(kutu 1536x1024 BGR, harita dunya->kutu px fonksiyonu)"""
@@ -87,7 +91,7 @@ OUTPUT FILE NAME: {P.haritaNN(key)}_duzeltilmis.png
         kutu = 'orta 1536x1024 kutu (onayli genisletilmis resmin ortasi = onayli orijinal)'
     else:
         T = E.tablo(); P.uret(T, key, sira=90, zip_yaz=False)
-        kd = [x for x in os.listdir(os.path.join(GB2, 'teslim', 'e_paketi_v2', 'kullanici')) if x.startswith('90_')][0]; shutil.copy(os.path.join(GB2, 'teslim', 'e_paketi_v2', 'kullanici', kd, '1_sablon.png'), os.path.join(d, '1_sablon.png')); shutil.rmtree(os.path.join(GB2, 'teslim', 'e_paketi_v2', 'kullanici', kd))
+        kd = [x for x in os.listdir(os.path.join(GB2, 'teslim', 'e_paketi_v2', 'kullanici')) if x.startswith('90_')][0]; shutil.copy(os.path.join(GB2, 'teslim', 'e_paketi_v2', 'kullanici', kd, '1_sablon.png'), os.path.join(d, '1_sablon.png')); shutil.copy(os.path.join(GB2, 'teslim', 'e_paketi_v2', 'kullanici', kd, '2_kenar_referansi.png'), os.path.join(d, '2_kenar_referansi.png')); shutil.rmtree(os.path.join(GB2, 'teslim', 'e_paketi_v2', 'kullanici', kd))
         js = json.load(open(os.path.join(GB2, 'notlar', 'inceleme', 'e_paketi_v2', key, 'genislesme.json'), encoding='utf-8')); ic_w, ic_h = js['onayli_sablonda_px']; ox, oy = js['onayli_sablonda_ofset']; f = ic_w / 1536.0
         T_ = lambda p: (round(ox + p[0] * f), round(oy + p[1] * f))
         for r in red: r['sablon_px'] = T_(r['image2_px'])

@@ -1,0 +1,157 @@
+{
+ "stage9_tam": {
+  "once": {
+   "yol_ge1": 69.0,
+   "yol_ge2": 15.1,
+   "yol_ge4": 0.0,
+   "min_plaka": 0.0,
+   "n": 11,
+   "menzil_disi": [
+    3,
+    10
+   ]
+  },
+  "sonra": {
+   "yol_ge1": 76.2,
+   "yol_ge2": 27.2,
+   "yol_ge4": 0.0,
+   "min_plaka": 6.0,
+   "n": 11,
+   "menzil_disi": []
+  }
+ },
+ "stage7_tam": {
+  "once": {
+   "yol_ge1": 51.9,
+   "yol_ge2": 24.1,
+   "yol_ge4": 1.0,
+   "min_plaka": 0.0,
+   "n": 11,
+   "menzil_disi": [
+    6
+   ]
+  },
+  "sonra": {
+   "yol_ge1": 56.8,
+   "yol_ge2": 29.2,
+   "yol_ge4": 1.0,
+   "min_plaka": 6.8,
+   "n": 11,
+   "menzil_disi": []
+  }
+ },
+ "stage15_donus": {
+  "once": {
+   "yol_ge1": 65.9,
+   "yol_ge2": 31.4,
+   "yol_ge4": 0.0,
+   "min_plaka": 5.3,
+   "n": 9,
+   "menzil_disi": []
+  },
+  "sonra": {
+   "yol_ge1": 68.6,
+   "yol_ge2": 51.6,
+   "yol_ge4": 0.0,
+   "min_plaka": 8.2,
+   "n": 9,
+   "menzil_disi": []
+  }
+ },
+ "stage4_donus": {
+  "once": {
+   "yol_ge1": 52.4,
+   "yol_ge2": 34.8,
+   "yol_ge4": 13.7,
+   "min_plaka": 2.7,
+   "n": 12,
+   "menzil_disi": [
+    11
+   ]
+  },
+  "sonra": {
+   "yol_ge1": 90.2,
+   "yol_ge2": 67.0,
+   "yol_ge4": 6.2,
+   "min_plaka": 7.7,
+   "n": 12,
+   "menzil_disi": []
+  }
+ },
+ "stage14_tam": {
+  "once": {
+   "yol_ge1": 77.1,
+   "yol_ge2": 47.0,
+   "yol_ge4": 12.8,
+   "min_plaka": 0.0,
+   "n": 12,
+   "menzil_disi": [
+    10
+   ]
+  },
+  "sonra": {
+   "yol_ge1": 89.9,
+   "yol_ge2": 63.2,
+   "yol_ge4": 4.3,
+   "min_plaka": 7.5,
+   "n": 12,
+   "menzil_disi": []
+  }
+ },
+ "stage7_donus": {
+  "once": {
+   "yol_ge1": 55.5,
+   "yol_ge2": 29.5,
+   "yol_ge4": 0.0,
+   "min_plaka": 0.0,
+   "n": 10,
+   "menzil_disi": [
+    6
+   ]
+  },
+  "sonra": {
+   "yol_ge1": 67.0,
+   "yol_ge2": 36.3,
+   "yol_ge4": 0.0,
+   "min_plaka": 5.9,
+   "n": 10,
+   "menzil_disi": []
+  }
+ },
+ "stage13_tam": {
+  "once": {
+   "yol_ge1": 80.2,
+   "yol_ge2": 62.1,
+   "yol_ge4": 15.4,
+   "min_plaka": 7.9,
+   "n": 12,
+   "menzil_disi": []
+  },
+  "sonra": {
+   "yol_ge1": 80.2,
+   "yol_ge2": 62.1,
+   "yol_ge4": 15.4,
+   "min_plaka": 7.9,
+   "n": 12,
+   "menzil_disi": []
+  }
+ },
+ "stage13_donus": {
+  "once": {
+   "yol_ge1": 69.4,
+   "yol_ge2": 46.8,
+   "yol_ge4": 11.4,
+   "min_plaka": 6.8,
+   "n": 12,
+   "menzil_disi": []
+  },
+  "sonra": {
+   "yol_ge1": 69.4,
+   "yol_ge2": 46.8,
+   "yol_ge4": 11.4,
+   "min_plaka": 6.8,
+   "n": 12,
+   "menzil_disi": []
+  }
+ }
+}

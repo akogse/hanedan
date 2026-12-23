@@ -42,38 +42,38 @@
   {
    "no": "G1",
    "image2_px": [
-    1126,
-    562
+    1111,
+    582
    ],
    "sablon_px": [
-    1048,
-    551
+    1036,
+    567
    ],
-   "kazanc_pct": 17.8
+   "kazanc_pct": 38
   },
   {
    "no": "G2",
    "image2_px": [
-    947,
-    575
+    586,
+    314
    ],
    "sablon_px": [
-    908,
-    561
+    626,
+    356
    ],
-   "kazanc_pct": 12.4
+   "kazanc_pct": 29
   },
   {
    "no": "G3",
    "image2_px": [
-    448,
-    255
+    855,
+    314
    ],
    "sablon_px": [
-    518,
-    310
+    836,
+    356
    ],
-   "kazanc_pct": 9.8
+   "kazanc_pct": 28
   }
  ],
  "avlu_poligon_image2_px": [
