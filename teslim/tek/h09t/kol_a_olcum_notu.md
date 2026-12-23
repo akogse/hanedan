@@ -2,8 +2,8 @@
 
 | madde | sonuc | ayrinti |
 |---|---|---|
-| 1 yuva (N280) | YESIL | once {'yol_ge1': 69.0, 'yol_ge2': 15.1, 'yol_ge4': 0.0, 'min_plaka': 0.0, 'n': 11, 'menzil_disi': [3, 10]} -> sonra {'yol_ge1': 76.2, 'yol_ge2': 27.2, 'yol_ge4': 0.0, 'min_plaka': 6.0, 'n': 11, 'menzil_disi': []} |
-| 2 SERT+UYARI (N300) | YESIL | SERT once [] sonra []; UYARI once [] sonra [(4, 10, 23, 160)] |
+| 1 yuva (N280) | YESIL | once {'yol_ge1': 69.0, 'yol_ge2': 15.1, 'yol_ge4': 0.0, 'min_plaka': 0.0, 'n': 11, 'menzil_disi': [3, 10]} -> sonra {'yol_ge1': 79.4, 'yol_ge2': 22.9, 'yol_ge4': 0.0, 'min_plaka': 6.0, 'n': 11, 'menzil_disi': []} |
+| 2 SERT+UYARI (N300) | YESIL | SERT once [] sonra []; UYARI once [] sonra [] |
 | 3 avlu + hayalet (N299) | YESIL | avlu genisletme gerekmiyor (G700 yeterli) ya da istemde ikinci is; sabit hayalet bu harita icin gerekmiyor |
 | 4 kopru ayagi (N298) | YESIL | BRIDGE FOOT TRANSITION istemde + turuncu F cercevesi 3_duzeltme_isaretli.png; 2x kirpma 4_kopru_ayagi_2x.png; F = avlu.json kapi dis noktasi |
 | 5 bant ve HUD | YESIL | bant once {'21:9': (False, 329.7), '19,5:9': (False, 250.4)} sonra {'21:9': (False, 329.7), '19,5:9': (False, 250.4)} (HUD: kol C N303 kontrol araci bekleniyor) |

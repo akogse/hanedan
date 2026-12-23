@@ -52,7 +52,7 @@ def norm(h):
     if has['red']: leg.append('RED X/ellipse = a build plate to remove')
     if has['green']: leg.append('GREEN ellipse = where a new build plate must be painted')
     if has['yellow']: leg.append('thin YELLOW outline (and arrows, if present) = the current castle courtyard (the paved floor enclosed by the stone wall)')
-    if has['blue']: leg.append('translucent GHOST + BLUE frame = the fixed castle and the area the new courtyard must cover')
+    if has['blue']: leg.append('translucent GHOST + BLUE frame = the fixed castle; the BLUE frame marks only the ground footprint (floor, wall base, bridge ends), the towers and wall tops of the ghost rise ABOVE the frame and are NOT inside it, so do not treat the frame as the inside of the wall')
     if has['orange']: leg.append('ORANGE rectangle (letter F) = the road end where the castle bridge or stairs meets the ground')
     legtxt = '- Image 3 (3_duzeltme_isaretli.png, 1536x1024): the same illustration at full size with ' + ' ; '.join(leg[:1]) + ' ' + ', '.join(leg[1:]) + '. The markings only show positions; they must NOT appear in the result.' + mp
     if m: pre2 = pre.replace(m.group(1), legtxt)

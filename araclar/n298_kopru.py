@@ -3,6 +3,7 @@ import os, sys, json, re, glob, zipfile
 import cv2, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); KO = os.path.dirname(HERE); SP = os.path.dirname(KO); KUL = os.path.join(KO, 'teslim', 'e_paketi_v2', 'kullanici')
 MARK = 'BRIDGE FOOT TRANSITION'
+F_OVR = {'stage10_donus': (1040, 582, (900, 545, 1060, 615))}
 def F_avlu4(d):
     k = re.match(r'\d+_harita(\d+)_(tam|donus)_avlu', os.path.basename(d)); key = 'stage%d_%s' % (int(k.group(1)), k.group(2))
     sys.path.insert(0, os.path.join(SP, 'gb2', 'araclar')); import e_paketi_uret as E, duzeltme2_genel as D
@@ -48,6 +49,7 @@ def yap(d, F, n3, key=None):
         x, y = gh[0]; r = (int(x - 140), int(y - 8), int(x + 20), int(y + 72)); r = (max(r[0], 0), max(r[1], 0), min(r[2], 1535), min(r[3], 1023))
         cd = os.path.join(KO, 'notlar', 'inceleme', 'n299', 'cerceve'); os.makedirs(cd, exist_ok=True)
         json.dump(dict(harita=key, resim_px=gh[5], cerceve_resim_px=[[round(a, 1), round(b, 1)] for a, b in gh[4]], resim_3_duzeltme='3_duzeltme_isaretli.png (E tuval 1536x1024)', cerceve_3_duzeltme_px=[[round(a, 1), round(b, 1)] for a, b in gh[1]], hayalet_ayak_izi_poligon_px=[[round(a, 1), round(b, 1)] for a, b in gh[2]], F_px=[round(x, 1), round(y, 1)], donusum='boyali 3072x2048 px -> dunya (avlu.json sol_ust, 1.875/px) -> E tuval px; kol C orijinal koordinatlari hayalet/%s.json (avlu_cercevesi_resim_px)' % key), open(os.path.join(cd, key + '.json'), 'w', encoding='utf-8'), indent=1)
+    if key in F_OVR: x, y, r = F_OVR[key][0], F_OVR[key][1], tuple(F_OVR[key][2])   # N306: F = yol ucu (kol C F/hayalet donusumu bu harita icin 80 px sapiyordu)
     cv2.rectangle(im, r[:2], r[2:], (0, 140, 255), 4, cv2.LINE_AA); cv2.putText(im, 'F', (r[0] + 4, r[1] - 8), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 140, 255), 3, cv2.LINE_AA)
     tasi = tasi_oku(key) if key else []; TT = ''
     if tasi:

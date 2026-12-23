@@ -39,3 +39,10 @@ Sag ortada hayalet+mavi cerceve; sari avlu eski. SORUN (KIRMIZI/SARI): turuncu F
 - h15t (6,7): adaylar gul kemeri uzerine (211,206) ya da mancinik uzerine (187,38): reddedildi, UYARI KALDI -> kol C.
 - h10d (9,11): tek aday kirik sutun ustune (115,326): reddedildi, UYARI KALDI -> kol C.
 - h13t (1,3), h13d (6,11): hic gecerli aday yok; h13d (3,9): aday (595,854) gorsel dogrulanmadi (h13 beklemede) -> kol C.
+
+## N306 karar uygulamasi (2. tur)
+- h11t: F kutusundaki plaka (yuva 11) KALDIRILDI (kirmizi X + REMOVE/doldur cumlesi, yesil yok). Gecerli temiz yesil yok: adaylar kale duvarina/yola/kemere dusuyor. Plaka 11->10 (min 9), benzersiz kapsama kaybi 9 hucre. Yeni sahne: X plakanin ustunde, F kutusu yol ucunda.
+- h10d F: kol C hayalet donusumu F'yi 80 px asagi veriyordu (F y=598); yol ucu TABLO yolundan (1037,586) ile yeniden turetildi, kutu (900,545)-(1060,615): yol ucunu sariyor, heykel disarida. n298_kopru.py F_OVR.
+- h14t G1 (187,638) -> (307,614): yol kenarindan cep icine alindi (doku 51 -> 45), kazanc 39.
+- h09t G2 (2107,110) -> (1771,38) (doku 41): mezar tasi ustunden bos zemine. G1 (1291,782) mezar tasi ustunde KALDI: temiz aday yok (adaylar catlak kaya/mezar tasi/ust sira).
+- h03d G5, h07d G2, h04d G1/G2/G3/G5: doku/engel vetosu ile YENI temiz aday bulunamadi (3d: tek aday doku 79.9; 7d: aday yok; 4d: nehir kayaligi yani yogun, adaylar kayalik/koprubasi/stake ustu). Yesil bu haritalarda DEGISMEDI, engel ustunde: inceleyen karari (G'yi dusurup menzil_disi plakayi birakmak ya da elle konum).
