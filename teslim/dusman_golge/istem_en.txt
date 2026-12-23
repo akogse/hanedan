@@ -1,0 +1,21 @@
+TASK
+Create ONE soft ground shadow sprite for a top-down-angled (isometric-style) fantasy tower defense game. It will be placed under the feet of enemy units walking on dark roads so that they read clearly. The game scales it per enemy size, so this single image must work at small, medium and large sizes.
+
+IMAGE
+- Output a single PNG with a fully TRANSPARENT background (real alpha channel, not a checkerboard, not white, not black), 1024 x 512 pixels (2:1).
+- Centered in the canvas: one horizontal ellipse shadow, about 760 px wide and 300 px tall (aspect roughly 2.5:1), exact center of the canvas.
+- Color: pure black. Opacity: strongest at the center (about 60% opaque), falling off smoothly and softly to 0% at the outer edge (gaussian-like soft falloff, no hard rim, no visible outline, no banding). The outer 35% of the radius must be a very gentle gradient so the edge disappears into the ground.
+- Slightly denser core (a smaller darker ellipse about 45% of the size at about 70% opacity) blended smoothly into the soft outer falloff, so it looks like a contact shadow under a standing creature.
+- Margins: at least 80 px of fully transparent space on every side. Nothing may touch the canvas edge.
+
+STYLE
+Soft, painterly, matches a dark atmospheric fantasy game. Smooth, no texture, no noise, no grain.
+
+OUTPUT FILE NAME: dusman_golge.png
+
+FORBIDDEN (none of this may appear)
+- any background color, ground, floor, road, grass, stones, checkerboard transparency pattern, vignette over the whole canvas
+- any character, enemy, creature, soldier, weapon, object, footprint, text, letters, numbers, watermark, logo, frame, border, outline
+- any colored tint (shadow must be neutral black only), glow, highlight, light spot
+- hard edges, visible ellipse outline, multiple shadows, a shadow that is cut off by the canvas
+- any change of canvas size: exactly 1024 x 512, transparent PNG
