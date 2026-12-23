@@ -17,9 +17,9 @@ def kapi():
         if len(q) == 2 and int(q[0]) < 85 and int(q[1]) == 0: return
         time.sleep(20)
 
-def kos(k, z, t, yfile=None):
+def kos(k, z, t, yfile=None, strat=None, et=''):
     kapi()
-    args = ['python', '-X', 'utf8', '-E', BOT, str(sid), f'--sadece={STR}', f'--zorK={z}', f'--tohum={t}', '--tel', out, '--etiket', f'k{k}{ET}']
+    args = ['python', '-X', 'utf8', '-E', BOT, str(sid), f'--sadece={strat or STR}', f'--zorK={z}', f'--tohum={t}', '--tel', out, '--etiket', f'k{k}{ET}{et}']
     if yfile: args += ['--yuva', yfile]
     r = subprocess.run(args, capture_output=True, text=True, encoding='utf-8')
     m = re.search(r'"gecti": (true|false), "kale": "(\d+)/(\d+)"', r.stdout)
@@ -57,16 +57,16 @@ def yfile(k):
     json.dump({str(sid): [S[i] for i in l] + [S[i] + [1] for i in sorted(mine)]}, open(f, 'w'))
     return f
 N = len(pool)
-res = {'bolum': sid, 'yuva': n, 'maden': len(mine), 'havuz': N, 'normal': {}, 'zor': {}, 'sira_atilan': [], 'probe_gecti': r and r[0]}
+res = {'bolum': sid, 'yuva': n, 'maden': len(mine), 'havuz': N, 'normal': {}, 'zor': {}, 'zirh': {}, 'sira_atilan': [], 'probe_gecti': r and r[0]}
 cache = {}
-def gec(k, z):
-    key = (k, z)
+def gec(k, z, strat=None):
+    key = (k, z, strat)
     if key in cache: return cache[key]
     f = yfile(k); sonuc = []
     for t in range(3):
-        q = kos(k, z, t, f); sonuc.append(q)
+        q = kos(k, z, t, f, strat, '_zirh' if strat else ''); sonuc.append(q)
     ok = all(x and x[0] for x in sonuc)
-    (res['normal'] if z == 1.0 else res['zor'])[str(k)] = {'gecti': sum(1 for x in sonuc if x and x[0]), 'kale': [x[1] if x else None for x in sonuc]}
+    (res['zirh'] if strat else (res['normal'] if z == 1.0 else res['zor']))[str(k)] = {'gecti': sum(1 for x in sonuc if x and x[0]), 'kale': [x[1] if x else None for x in sonuc]}
     cache[key] = ok; json.dump(res, open(os.path.join(out, f'b{sid}_sonuc.json'), 'w'), ensure_ascii=False)
     return ok
 def min_k(z, hi, lo_known_fail=0):
@@ -82,9 +82,15 @@ def min_k(z, hi, lo_known_fail=0):
 esik = [N] + [max(1, round(N * p)) for p in (0.8, 0.6, 0.45)]
 esik = sorted(set(esik), reverse=True)
 hi, lo = None, 0
-for k in esik:
+for i, k in enumerate(esik):
     if gec(k, 1.0): hi = k
     else: lo = k; break
+else:
+    # ilk uc esik (%100/80/60) ve %45 hep gecti: kolay bolum, ikili arama yerine k=2 ve k=1
+    for k in (2, 1):
+        if k < hi:
+            if gec(k, 1.0): hi = k
+            else: lo = k; break
 if hi is None:
     res['min_normal'] = None; res['not'] = 'tam yuvada bile gecmedi'
 else:
@@ -93,6 +99,9 @@ else:
     zh = res['min_normal'] + 1
     if gec(min(N, zh), 1.5): res['min_zor'] = min_k(1.5, min(N, zh), max(0, res['min_normal'] - 1))
     else: res['min_zor'] = '>' + str(min(N, zh))
+if res.get('min_normal'):
+    for kk in (res['min_normal'] - 1, res['min_normal'] - 2):
+        if kk >= 1: gec(kk, 1.0, '3')   # zirhli dogrulamasi: stratejiye bagimlilik kaniti
 res['pay'] = (N - res['min_normal']) if res.get('min_normal') else None
 json.dump(res, open(os.path.join(out, f'b{sid}_sonuc.json'), 'w'), ensure_ascii=False)
 print(json.dumps(res, ensure_ascii=False))
