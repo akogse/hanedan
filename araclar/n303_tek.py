@@ -76,7 +76,8 @@ def tek(key):
     md = '# KONTROL RAPORU %s (%s)\n\n| madde | sonuc | ayrinti |\n|---|---|---|\n' % (h, key) + '\n'.join('| %s | %s | %s |' % (k, v[0], v[1]) for k, v in R.items()) + '\n\nOncekinden fark: ' + fark + '\n'
     open(os.path.join(d, 'kontrol_raporu.md'), 'w', encoding='utf-8').write(md)
     zp = os.path.join(TEK, h + '.zip'); z = zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED)
-    for f in sorted(os.listdir(d)): z.write(os.path.join(d, f), h + '/' + f)
+    for f in sorted(os.listdir(d)):
+        if f.lower().endswith(('.png', '.jpg', '.jpeg')) or f == 'istem.txt': z.write(os.path.join(d, f), h + '/' + f)
     z.close(); kir = [k for k, v in R.items() if v[0] == 'KIRMIZI']
     print(h, 'ZIP', zp, 'KIRMIZI' if kir else 'yesil/sari', kir, [(k, v[0]) for k, v in R.items()], flush=True)
 if __name__ == '__main__':

@@ -42,5 +42,6 @@ for key, (h, fn) in MAP.items():
     md = '# KONTROL RAPORU %s (%s)\n\n| madde | sonuc | ayrinti |\n|---|---|---|\n' % (h, key) + '\n'.join('| %s | %s | %s |' % r for r in R) + '\n\nOncekinden fark: bu harita daha once kullaniciya verilmedi (avlu-4 grup ZIP iptal); N298+N299+N300 eklendi.\n'
     open(os.path.join(d, 'kontrol_raporu.md'), 'w', encoding='utf-8').write(md)
     z = zipfile.ZipFile(os.path.join(TEK, h + '.zip'), 'w', zipfile.ZIP_DEFLATED)
-    for f in sorted(os.listdir(d)): z.write(os.path.join(d, f), h + '/' + f)
+    for f in sorted(os.listdir(d)):
+        if f.lower().endswith(('.png', '.jpg', '.jpeg')) or f == 'istem.txt': z.write(os.path.join(d, f), h + '/' + f)
     z.close(); print(h, [(r[0], r[1]) for r in R if r[1] != 'YESIL'], flush=True)

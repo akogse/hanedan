@@ -18,10 +18,12 @@ for i, p in enumerate(d['paths']):
 kb = None
 if d.get('ankraj'):
     G = d.get('kale') or 440; ax, ay = d['ankraj']; kb = (ax - 0.115 * G, ay - 0.915 * G, ax + 0.885 * G, ay + 0.085 * G)
+VETO = {'stage7_tam': [(1326, 138, 230), (1720, 129, 230), (2122, 457, 230), (1498, 580, 430), (1700, 700, 300), (1100, 560, 260), (227, 282, 260), (150, 100, 300)]}
 def need(dx, d0, dxe): return d0 - (d0 - 126.0) * dx / dxe if dx < dxe else 0.0
-def sert(pl):
+def sert(pl, only=None):
     for i in range(len(pl)):
         for j in range(i + 1, len(pl)):
+            if only is not None and only not in (i, j): continue
             dx, dy = abs(pl[i][0] - pl[j][0]), abs(pl[i][1] - pl[j][1])
             if (dx < 60 and dy < need(dx, 150, 60)) or (dx < 80 and dy < need(dx, 180, 80)): return (i+1,j+1,round(dx),round(dy))
     return False
@@ -45,18 +47,19 @@ for it in range(8):
         base = [p for k, p in enumerate(pl) if k != b - 1]
         # aday: g8h bos yerleri + dar izgara
         cand = list(bos) if bos else []
-        if not cand:
+        if True:
             ally = [q for c in yol.values() for q in c[::3]]
             for gx in range(int(min(p[0] for p in sp)) - 200, int(max(p[0] for p in sp)) + 200, 48):
                 for gy in range(int(min(p[1] for p in sp)) - 200, int(max(p[1] for p in sp)) + 200, 48):
                     dm = min(math.hypot(gx - a, gy - b2_) for a, b2_ in ally)
-                    if 70 < dm < 210 and all(math.hypot(gx - q[0], gy - q[1]) >= 100 for k2, q in enumerate(pl) if k2 != b - 1): cand.append((gx, gy))
+                    if 110 < dm < 200 and all(math.hypot(gx - q[0], gy - q[1]) >= 100 for k2, q in enumerate(pl) if k2 != b - 1): cand.append((gx, gy))
             cand.sort(key=lambda c: math.hypot(c[0] - pl[b - 1][0], c[1] - pl[b - 1][1])); cand = cand[:150]
         if not cand: continue
         for (x, y) in cand:
+            if any(math.hypot(x - a, y - b_) < r for a, b_, r in VETO.get(key, [])): continue
             if math.hypot(x - pl[b - 1][0], y - pl[b - 1][1]) < 120: continue
             t = list(pl); t[b - 1] = (x, y)
-            if sert(t): continue
+            if sert(t, b - 1) or any(math.hypot((x - q[0]) / 250.0, (y - q[1]) / 126.0) < 1.2 for k2, q in enumerate(pl) if k2 != b - 1): continue
             b2, h2, o2 = olc(t); e2 = olc.exc
             sk = (len(b2) * 1000 + (h2 > 0) * 500 + len(o2), e2)
             if best is None or sk < best[0]: best = (sk, b, (x, y), b2, h2, len(o2))

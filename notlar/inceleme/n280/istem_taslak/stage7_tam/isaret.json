@@ -12,6 +12,42 @@
     905,
     414
    ]
+  },
+  {
+   "no": "R2",
+   "yuva": 1,
+   "image2_px": [
+    842,
+    193
+   ],
+   "sablon_px": [
+    826,
+    262
+   ]
+  },
+  {
+   "no": "R3",
+   "yuva": 2,
+   "image2_px": [
+    993,
+    192
+   ],
+   "sablon_px": [
+    944,
+    261
+   ]
+  },
+  {
+   "no": "R4",
+   "yuva": 3,
+   "image2_px": [
+    709,
+    234
+   ],
+   "sablon_px": [
+    722,
+    294
+   ]
   }
  ],
  "yesil": [
@@ -26,6 +62,42 @@
     557
    ],
    "kazanc_pct": 39
+  },
+  {
+   "no": "G2",
+   "image2_px": [
+    582,
+    392
+   ],
+   "sablon_px": [
+    622,
+    418
+   ],
+   "kazanc_pct": 20
+  },
+  {
+   "no": "G3",
+   "image2_px": [
+    445,
+    698
+   ],
+   "sablon_px": [
+    515,
+    657
+   ],
+   "kazanc_pct": 20
+  },
+  {
+   "no": "G4",
+   "image2_px": [
+    275,
+    700
+   ],
+   "sablon_px": [
+    382,
+    659
+   ],
+   "kazanc_pct": 20
   }
  ],
  "avlu_poligon_image2_px": [

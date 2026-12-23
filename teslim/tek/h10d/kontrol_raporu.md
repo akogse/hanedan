@@ -2,7 +2,7 @@
 
 | madde | durum | neden |
 |---|---|---|
-| 1. plakalar (N280) | ISTISNA | madde 1 istisna: bot sizinti 0, k_min=n301 yok (3 tohum normal gecti, kale ['24/28', '26/28', '26/28'], yer kacak 0, yer-duskani kale hasari 0, ucan (kapi/yol disi) kacak 4 hasar 8); yerlesim bulgusu: korumasiz yol parcasi (-293,40)->(305,311): 928 br, ekran ici ~473 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); korumasiz yol parcasi (1821,693)->(1935,596): 208 br, ekran ici ~208 br (G8a giris payi 270 br; ilk plakaya kadar giris k |
+| 1. plakalar (N280) | KIRMIZI | korumasiz yol parcasi (-293,40)->(305,311): 928 br, ekran ici ~473 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); korumasiz yol parcasi (1821,693)->(1935,596): 208 br, ekran ici ~208 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); korumasiz yol parcasi (-294,302)->(527,750): 1360 br, ekran ici ~872 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); korumasiz yol parcasi (1818,696)->(1932,599): 208 br, ekran ici ~208 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); bilgi: yedekli/ortusen aday [2, 3, 4, 5, 6, 8, 9, 11, 12] (kirmizi sayilmaz) |
 | 2. SERT+UYARI (N300) | YESIL | SERT 0; UYARI 1 cift [(9, 11, 54, 129)] |
 | 3. avlu + hayalet kilidi (N299) | YESIL | avlu_kilit temiz; hayalet kilidi temiz (sentetik cerceve: tautoloji, kol A gercek cerceve JSON verene kadar kesin degil) |
 | 4. kopru ayagi (N298) | YESIL | F=(1072,560) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h10d.json); F-yol sonu 28 px; dE yol(70 br geri)-F zemini 2.0 (esik 12; resim kirpmasi, kale sprite yok) |

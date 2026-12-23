@@ -17,5 +17,6 @@ for h in sys.argv[1:]:
     print(h, 'cikis', r.returncode); print((r.stdout + r.stderr)[-1800:])
     if os.path.exists(rap):
         z = zipfile.ZipFile(os.path.join(TEK, h + '.zip'), 'w', zipfile.ZIP_DEFLATED)
-        for f in sorted(os.listdir(d)): z.write(os.path.join(d, f), h + '/' + f)
+        for f in sorted(os.listdir(d)):
+            if f.lower().endswith(('.png', '.jpg', '.jpeg')) or f == 'istem.txt': z.write(os.path.join(d, f), h + '/' + f)
         z.close()

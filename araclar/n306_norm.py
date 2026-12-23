@@ -67,7 +67,8 @@ def norm(h):
     if YAZ and not sorun:
         open(p, 'w', encoding='utf-8').write(yeni)
         z = zipfile.ZipFile(os.path.join(TEK, h + '.zip'), 'w', zipfile.ZIP_DEFLATED)
-        for f in sorted(os.listdir(d)): z.write(os.path.join(d, f), h + '/' + f)
+        for f in sorted(os.listdir(d)):
+            if f.lower().endswith(('.png', '.jpg', '.jpeg')) or f == 'istem.txt': z.write(os.path.join(d, f), h + '/' + f)
         z.close()
     return n_is, sorun, has
 if __name__ == '__main__':

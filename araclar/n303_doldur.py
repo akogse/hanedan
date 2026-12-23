@@ -18,6 +18,7 @@ for d in sorted(glob.glob(os.path.join(TEK, 'h*'))):
     r = os.path.join(d, 'kol_a_olcum_notu.md'); m = open(r, encoding='utf-8').read(); m = re.sub(r'\n\nDoldur kuralı.*', '', m, flags=re.S)
     m += '\n\nDoldur kuralı (N303 madde 8): kırmızı X sayısı %d, istemde "repaint that plate pad as plain ground" cümlesi %d -> %s\n' % (n_red, n_fill, 'YESIL' if ok else 'KIRMIZI'); open(r, 'w', encoding='utf-8').write(m)
     z = zipfile.ZipFile(os.path.join(TEK, h + '.zip'), 'w', zipfile.ZIP_DEFLATED)
-    for f in sorted(os.listdir(d)): z.write(os.path.join(d, f), h + '/' + f)
+    for f in sorted(os.listdir(d)):
+        if f.lower().endswith(('.png', '.jpg', '.jpeg')) or f == 'istem.txt': z.write(os.path.join(d, f), h + '/' + f)
     z.close(); print(h, n_red, n_fill, 'YESIL' if ok else 'KIRMIZI'); tot += (not ok)
 print('kirmizi', tot)
