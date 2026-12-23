@@ -2,13 +2,13 @@
 
 SAHNE OKUMASI: bu kart, haritanın N280 sayfası (notlar/inceleme/n280/stage9_tam.jpg) ve oyuncu gözüyle yazıldı; ölçüm değil önce görünen: aşağıdaki yuva satırı oyuncunun "kule nereye konur" sezgisini yansıtır.
 
-## SONUÇ: BİRLEŞİK TEK İSTEM (yuva taşıma + E 3:2 şablon + avlu derinliği +21). İstem taslağı n280/istem_taslak/stage9_tam/.
+## SONUÇ: BİRLEŞİK TEK İSTEM: yalnız yuva 3 ve 10 taşıma + E (3:2 şablon). Avlu genişletme yok. Video yeniden (orta alan değişiyor).
 
 ## (1) Yuva
 N280 SORUNLU. Taşınacak: 3 (krater yanı %0) ve 10 (alt, %4). Hedef (yeşil, resim kolu hesabı): (1320,792) +10,6; (2232,744) +9,5; (1752,0) +9,1 (üst yatay yol korumasız). Silinecek yok; yuva sayısı 11 (alt sınır korunur). UYARI: aday koordinatlar kenarda (y=0, x=2232): B+ güvenli bölge filtresiyle kesinleşmeli; istemden ÖNCE kol A + ben doğrularız.
 
 ## (2) Avlu / kale boyu
-G_max 640. G_hedef: kol C tablosu bekleniyor (n277/g_hedef.md). Karar kuralı: G_max < G_hedef x 0,9 ise AVLU GENİŞLETME. G_hedef >= 711 ise genişletme gerekir: ölçü +0 genişlik, +21 derinlik (resim kolu). Yön/sur-kapı: derinlik yönünde (kale arkası), kapı yolu tarafı değişmez.
+G_max 1000 (avlu poligonu düzeltildi; kaleMax 1000). Avlu yeterli: AVLU GENİŞLETME GEREKMEZ (eski +21 derinlik kalktı). G_hedef (kol C) 1000'e kadar yeterli (G_max >= G_hedef x 0,9 => G_hedef <= 1111).
 
 ## (3) Kenar genişletme (E)
 HAYIR, yapılmadı: genişletilmemiş harita. E ZIP: e_paketi_v2/stage9_tam_e_duzeltme.zip (birleşik düzeltme+E).
@@ -23,3 +23,7 @@ Kaynak: n280/NIHAI.md (resim kolu, 9ed265b8), <harita>.hesap.json (okçu sev.1 e
 Geçerli adaylar (kazanç sırası): (1291,782) +32 hücre; (1195,854) +32 hücre; (2107,110) +28 hücre; (1411,758) +28 hücre.
 Not: zemin (resimde düz boş yer) gözle doğrulanmadı; ChatGPT istemi öncesi kol A resimde kontrol etmeli.
 
+
+
+## G_max güncellemesi (N289)
+Kaynak: resim kolu n270_kale_sinir.py çıktısı, n270-avlu-olcum 9274a3f6 (avlu poligonu göz düzeltmesi, 20:31). Önceki G_max (NIHAI.md 9ed265b8) buna göre değişti/doğrulandı; bu kart güncel.

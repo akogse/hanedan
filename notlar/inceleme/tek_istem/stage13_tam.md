@@ -2,13 +2,13 @@
 
 SAHNE OKUMASI: bu kart, haritanın N280 sayfası (notlar/inceleme/n280/stage13_tam.jpg) ve oyuncu gözüyle yazıldı; ölçüm değil önce görünen: aşağıdaki yuva satırı oyuncunun "kule nereye konur" sezgisini yansıtır.
 
-## SONUÇ: YALNIZ GENİŞLETME (avlu G_max 500 < hedef x 0,9 ise; kesin hüküm G_hedef gelince). Yuva TEMİZ.
+## SONUÇ: GENİŞLETME (E) + AVLU GENİŞLETME AYNI İSTEMDE (yuva TEMİZ, yuva taşıma yok). Avlu yön/ölçü: G_hedef gelince.
 
 ## (1) Yuva
 N280: inceleyen TEMİZ (h13t_v2). Yuva değişmez (sol-üst giriş kabul).
 
 ## (2) Avlu / kale boyu
-G_max 500. G_hedef: kol C tablosu bekleniyor (n277/g_hedef.md). Karar kuralı: G_max < G_hedef x 0,9 ise AVLU GENİŞLETME. G_hedef >= 556 ise genişletme: +201 genişlik, +34 derinlik (resim kolu).
+G_max 380 (eski 500, poligon düzeltildi; meydan dahil 620). G_hedef kol C gelince: G_max < G_hedef x 0,9 ise (G_hedef > 422) AVLU GENİŞLETME GEREKİR; yön ve ölçü (sur/kapı yeri) G_hedef gelince, resim kolunun yeni poligonuyla hesaplanır (eski +201/+34 ölçüsü 500 içindi, GEÇERSİZ).
 
 ## (3) Kenar genişletme (E)
 E: grup 5 (21 h13t) kullanıcıya VERİLDİ; resim bekleniyor/üretimde; bağlama resim kolunda.
@@ -23,3 +23,7 @@ Kaynak: n280/NIHAI.md (resim kolu, 9ed265b8), <harita>.hesap.json (okçu sev.1 e
 Geçerli adaylar (kazanç sırası): (331,158) +27 hücre; (211,158) +24 hücre; (691,62) +12 hücre; (763,158) +9 hücre.
 Not: zemin (resimde düz boş yer) gözle doğrulanmadı; ChatGPT istemi öncesi kol A resimde kontrol etmeli.
 
+
+
+## G_max güncellemesi (N289)
+Kaynak: resim kolu n270_kale_sinir.py çıktısı, n270-avlu-olcum 9274a3f6 (avlu poligonu göz düzeltmesi, 20:31). Önceki G_max (NIHAI.md 9ed265b8) buna göre değişti/doğrulandı; bu kart güncel.

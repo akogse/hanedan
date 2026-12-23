@@ -23,3 +23,7 @@ Kaynak: n280/NIHAI.md (resim kolu, 9ed265b8), <harita>.hesap.json (okçu sev.1 e
 Geçerli adaylar (kazanç sırası): (259,566) +32 hücre; (115,662) +28 hücre; (187,470) +26 hücre; (379,614) +25 hücre.
 Not: zemin (resimde düz boş yer) gözle doğrulanmadı; ChatGPT istemi öncesi kol A resimde kontrol etmeli.
 
+
+
+## G_max doğrulaması (N289)
+kale_sinir (n270-avlu-olcum 9274a3f6) ile uyumlu: kartta yazan G_max aynı.

@@ -8,7 +8,7 @@ SAHNE OKUMASI: bu kart, haritanın N280 sayfası (notlar/inceleme/n280/stage16_t
 N280 SORUNLU: kırmızı 5, 11 (iki %0; sağ-üst kemik kapı yanı ve taht önü); sol-alt giriş + kale önü viraj eksik: yeşil (192,960) +16,1; (-96,1008) +14,4 (x<0 GEÇERSİZ); (888,72) +13. Taşı: 5 -> (192,960), 11 -> kale önü viraj. Yuva sayısı 12. Yeşil kemik/moloz üstünde: plaka zemini elle çizdirilecek.
 
 ## (2) Avlu / kale boyu
-G_max 880. G_hedef: kol C tablosu bekleniyor (n277/g_hedef.md). Karar kuralı: G_max < G_hedef x 0,9 ise AVLU GENİŞLETME. G_hedef <= 977 ise genişletme gerekmez.
+G_max (avlu): avlu yok; kaleMax 1000 (açık meydan, G1000'de 5 numaralı yuva kale kutusuna çakışır: yuva 5 zaten taşınacak). Eski 880 geçersiz. Avlu genişletme GEREKMEZ.
 
 ## (3) Kenar genişletme (E)
 E: grup 4 (h16t onaylı), ZIP hazır/bağlama resim kolunda. Düzeltme normal boy (orta kutu 1536x1024) olduğundan E ile ayrı üretim; kullanıcı kuralı: tek istem — birleşik yapılmalı.
@@ -23,3 +23,7 @@ Kaynak: n280/NIHAI.md (resim kolu, 9ed265b8), <harita>.hesap.json (okçu sev.1 e
 Geçerli adaylar (kazanç sırası): (163,710) +24 hücre; (931,38) +23 hücre; (835,110) +23 hücre; (307,662) +23 hücre.
 Not: zemin (resimde düz boş yer) gözle doğrulanmadı; ChatGPT istemi öncesi kol A resimde kontrol etmeli.
 
+
+
+## G_max güncellemesi (N289)
+Kaynak: resim kolu n270_kale_sinir.py çıktısı, n270-avlu-olcum 9274a3f6 (avlu poligonu göz düzeltmesi, 20:31). Önceki G_max (NIHAI.md 9ed265b8) buna göre değişti/doğrulandı; bu kart güncel.

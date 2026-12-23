@@ -8,7 +8,7 @@ SAHNE OKUMASI: bu kart, haritanın N280 sayfası (notlar/inceleme/n280/kizilay_t
 N280 SORUNLU (KOD, resim hakkı gitmez): plaka 7,8,9/10 yola binmiş; sol-üst girişe plaka yok: yeşil (144,312) +15,2. Kod düzeltmesi hazır (n287/kizilay_tam.jpg): yuva 10 -> (144,312). Yuva 12.
 
 ## (2) Avlu / kale boyu
-G_max: ölçülmedi (resim kolu tablosunda '-'); G_hedef kol C. G_hedef: kol C tablosu bekleniyor (n277/g_hedef.md). Karar kuralı: G_max < G_hedef x 0,9 ise AVLU GENİŞLETME.
+avlu yok; kaleMax 1000 (çakışan yuva yok). Avlu genişletme GEREKMEZ.
 
 ## (3) Kenar genişletme (E)
 E kapsamda (kizilay_tam_e.zip). YAN ŞERİT 85 px (G11): E resmi gerekir.
@@ -23,3 +23,7 @@ Kaynak: n280/NIHAI.md (resim kolu, 9ed265b8), <harita>.hesap.json (okçu sev.1 e
 Geçerli adaylar (kazanç sırası): (115,518) +17 hücre; (235,374) +15 hücre.
 Not: zemin (resimde düz boş yer) gözle doğrulanmadı; ChatGPT istemi öncesi kol A resimde kontrol etmeli.
 
+
+
+## G_max güncellemesi (N289)
+Kaynak: resim kolu n270_kale_sinir.py çıktısı, n270-avlu-olcum 9274a3f6 (avlu poligonu göz düzeltmesi, 20:31). Önceki G_max (NIHAI.md 9ed265b8) buna göre değişti/doğrulandı; bu kart güncel.

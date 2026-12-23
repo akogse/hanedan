@@ -8,7 +8,7 @@ SAHNE OKUMASI: bu kart, haritanın N280 sayfası (notlar/inceleme/n280/stage99_t
 N280 SORUNLU (KOD): plaka 8,16,20,23 menzil dışı, 22 kale kutusunda. Kod düzeltmesi hazır (n287/stage99_tam.jpg): 8,16,23 yola alındı; 22 kale kutusundan çıkarılır. Yuva sayısı 24; resim hakkı gitmez.
 
 ## (2) Avlu / kale boyu
-G_max 580. G_hedef: kol C tablosu bekleniyor (n277/g_hedef.md). Karar kuralı: G_max < G_hedef x 0,9 ise AVLU GENİŞLETME. G_hedef >= 644 ise genişletme (ölçü 0/0 resim kolu hesabı: gerek yok).
+avlu yok; kaleMax 1000 (açık meydan; G1000'de yuva 19 ve 22 kale kutusuna çakışır: 22 zaten çıkarılıyor, 19 da kontrol edilmeli). Eski 580 geçersiz (avlu yokken G_max). Avlu genişletme GEREKMEZ.
 
 ## (3) Kenar genişletme (E)
 E kapsamda (stage99_tam_e.zip). YAN ŞERİT 85 px sol+sağ (G11, genis_resim yok): şerit kod ile dolmaz tam; E resmi bu şeridi kapatır -> E RESMİ GEREKİR (yoksa şerit kalır).
@@ -23,3 +23,7 @@ Kaynak: n280/NIHAI.md (resim kolu, 9ed265b8), <harita>.hesap.json (okçu sev.1 e
 Geçerli adaylar (kazanç sırası): (2059,494) +15 hücre; (1963,422) +15 hücre; (1843,446) +15 hücre.
 Not: zemin (resimde düz boş yer) gözle doğrulanmadı; ChatGPT istemi öncesi kol A resimde kontrol etmeli.
 
+
+
+## G_max güncellemesi (N289)
+Kaynak: resim kolu n270_kale_sinir.py çıktısı, n270-avlu-olcum 9274a3f6 (avlu poligonu göz düzeltmesi, 20:31). Önceki G_max (NIHAI.md 9ed265b8) buna göre değişti/doğrulandı; bu kart güncel.
