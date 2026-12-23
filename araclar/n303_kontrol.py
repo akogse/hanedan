@@ -103,7 +103,19 @@ def kontrol(k, paket=None, yuva_dosya=None):
             if pk and os.path.exists(os.path.join(pk, 'istem.txt')):
                 tt = open(os.path.join(pk, 'istem.txt'), encoding='utf-8').read()
                 has_job = bool(re.search(r'EXTEND THE FRAME', tt)); has_ref = os.path.exists(os.path.join(pk, '2_kenar_referansi.png')) and os.path.exists(os.path.join(pk, '1_sablon.png'))
-                if has_job and has_ref: R[7] = dict(durum='ZIP_ONCESI', neden='MOD ZIP ONCESI: E genisletme resim dondukten sonra (TABLO.genis_resim yok beklenen). Plan var: istemde EXTEND THE FRAME isi + 1_sablon.png + 2_kenar_referansi.png; SIFT kok testi (e_sablon_kok.py) ve 3:2/genis_resim kontrolu RESIM SONRASI (--e-modu=sonra). KARAR: inceleyen')
+                sift = None
+                if has_job and has_ref:   # N307: sablon ortasi (1202x802 @167,111) <-> TABLO asset SIFT kok assert (e_sablon_kok.esle_rapor)
+                    try:
+                        import e_sablon_kok as ESK
+                        Aa = ESK.yukle_asset(dict(img=tx['img'])); sb = Image.open(os.path.join(pk, '1_sablon.png')).convert('RGBA'); bg = Image.new('RGBA', sb.size, (0, 0, 0, 255)); bg.alpha_composite(sb)
+                        r_ = ESK.esle_rapor(Aa, np.array(bg.convert('RGB'))); bek = 1202.0 / Aa.shape[1]
+                        ok_ = r_['oran'] >= 0.90 and abs(r_['olcek'] - bek) <= 0.02 and abs(r_['donme']) < 0.1 and abs(r_['kayma'][0] - 167) <= 4 and (abs(r_['kayma'][1] - 111) <= 4 or abs(Aa.shape[0] * bek - 802) > 6)
+                        sift = (ok_, r_, bek)
+                    except SystemExit as e_: sift = (False, str(e_), None)
+                    except Exception as e_: sift = (False, repr(e_)[:120], None)
+                if has_job and has_ref and sift and sift[0]: R[7] = dict(durum='YESIL', neden='E ayni istemde (ZIP ONCESI modu): EXTEND THE FRAME + 1_sablon + 2_kenar_referansi var; SIFT kok assert GECTI: oran %s olcek %s (beklenen %.3f) kayma %s; genis_resim/3:2 kontrolu RESIM SONRASI (--e-modu=sonra)' % (sift[1]['oran'], sift[1]['olcek'], sift[2], sift[1]['kayma']))
+                elif has_job and has_ref: R[7] = dict(durum='KIRMIZI', neden='E plani var ama SIFT kok assert BASARISIZ: %s' % (sift[1] if sift else '?'))
+                elif False: R[7] = dict(durum='ZIP_ONCESI', neden='MOD ZIP ONCESI: E genisletme resim dondukten sonra (TABLO.genis_resim yok beklenen). Plan var: istemde EXTEND THE FRAME isi + 1_sablon.png + 2_kenar_referansi.png; SIFT kok testi (e_sablon_kok.py) ve 3:2/genis_resim kontrolu RESIM SONRASI (--e-modu=sonra). KARAR: inceleyen')
                 else: R[7] = dict(durum='KIRMIZI', neden='TABLO.genis_resim yok ve paket E plani eksik (EXTEND THE FRAME %s, sablon+kenar referansi %s): ZIP ONCESI sayilamaz' % ('var' if has_job else 'YOK', 'var' if has_ref else 'YOK'))
             else: R[7] = dict(durum='ZIP_ONCESI', neden='MOD ZIP ONCESI: TABLO.genis_resim yok; kol A paketi (istem) bulunamadi, plan kontrol edilemedi. KARAR: inceleyen')
             raise StopIteration
