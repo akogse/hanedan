@@ -7,11 +7,10 @@ SORUNLU (A+B/C): plaka 8 (%0, mancınık yanı, yolu görmüyor) kaldır; sol-ü
 Yuva kapsamaları (%): [8, 18, 5, 9, 10, 6, 16, 0, 10, 6, 6, 7]; yol >=1 kule %71.3, >=2 kule %24.7; sayfa: n280/stage3_tam.jpg
 
 ## (2) Avlu / kale boyu
-G_max 760 (avlu sağ kenarda kesik). G_hedef: kol C tablosu bekleniyor; geçici hedefler G700 (eşik 0,9×700=630) ve G815 (eşik 733).
-- G700: G_max >= 630: **gerekmez**
-- G815: G_max >= 733: **gerekmez**
-- Yön/ölçü: genişlik resim kenarına (E marjına) doğru, derinlik arka sur yukarı; sur ve kapı yeri DEĞİŞMEZ (kapı + yol ucu sabit). 
-- "Kale avluya göre biraz küçük kalsın" seçeneği: beklenen G = 760 (G_hedef yerine).
+G_hedef 860 (kol C, n277/g_hedef.md; ekranın dar kamerası 844x390/1050x450) | G_max 760 | oran 0.88 | avlu genişletme: **EVET (küçük, eşikte 0,88)**
+- G_hedef için avlu iç ölçü: genişlik 777, derinlik 287 dünya br (şimdi 574/324) -> fark +203 gen, +0 der (resim px: +108 / +0).
+- Yön: avlu resim kenarında KESİK (E marjına devam): avlu zemin ve surunu marja doğru uzat; kapı + yol ucu SABİT.
+- 'Kale avluya göre biraz küçük kalsın' seçeneği: kale G = 760 (avlu değişmez, yeni üretim YOK).
 
 ## (3) Genişletme (E) yapıldı mı
 EVET (E grup 1, bağlı)

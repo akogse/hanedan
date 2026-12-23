@@ -7,11 +7,11 @@ SORUNLU: plaka 2,3 (sağ-üst alchemist kulesi yanı %0) + 7 (sol su üstü %6);
 Yuva kapsamaları (%): [12, 0, 0, 17, 25, 12, 6, 8, 21, 11]; yol >=1 kule %66.5, >=2 kule %33.5; sayfa: n280/stage6_tam.jpg
 
 ## (2) Avlu / kale boyu
-G_max 480 (avlu sağda kesik, plaza köşesi). G_hedef: kol C tablosu bekleniyor; geçici hedefler G700 (eşik 0,9×700=630) ve G815 (eşik 733).
-- G700: G_max < 630: **GENİŞLET** (+257 dünya br genişlik = ~137 px, +5 dünya br derinlik = ~3 px, 1536 px resimde)
-- G815: G_max < 733: **GENİŞLET** (+361 dünya br = ~193 px genişlik, +44 dünya br = ~23 px derinlik)
-- Yön/ölçü: genişlik resim kenarına (E marjına) doğru, derinlik arka sur yukarı; sur ve kapı yeri DEĞİŞMEZ (kapı + yol ucu sabit). 
-- "Kale avluya göre biraz küçük kalsın" seçeneği: beklenen G = 480 (G_hedef yerine).
+G_hedef 930 (kol C, n277/g_hedef.md; ekranın dar kamerası 844x390/1050x450) | G_max 480 | oran 0.52 | avlu genişletme: **EVET**
+- G_hedef için avlu iç ölçü: genişlik 840, derinlik 310 dünya br (şimdi 375/228) -> fark +465 gen, +82 der (resim px: +248 / +44).
+- Yön: avlu resim kenarında KESİK (E marjına devam): avlu zemin ve surunu marja doğru uzat; kapı + yol ucu SABİT.
+- 'Kale avluya göre biraz küçük kalsın' seçeneği: kale G = 480 (avlu değişmez, yeni üretim YOK).
+- NOT: G_hedef çok büyük (üst sınır); pratik hedef G700 için ayrıca sigma tablosundaki ölçüler yeter.
 
 ## (3) Genişletme (E) yapıldı mı
 EVET (E grup 2, bağlı)
