@@ -92,3 +92,16 @@ def main():
     Image.fromarray(out).save(a[2]); json.dump(rap, open(a[2] + '.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     goz_karesi(out, rap['yan'], rap['ust'], O.shape[0], O.shape[1], a[2] + '_dikis.jpg'); print(json.dumps(rap, ensure_ascii=False, indent=1))
 if __name__ == '__main__': main()
+
+def tam_cozunurluk(O2, out1, yan, ust, feather=32, azami=4096):
+    """out1 (mantiksal cozunurluk birlesik tuval) 2x buyutulur; ONAYLI ORIJINALIN gercek (2x) pikselleri ortaya geri konur (dikis 2*feather).
+    azami: doku genisligi siniri (GPU 4096); asarsa butun tuval orantili kucultulur (orta alan o kadar cozunurluk kaybeder). Doner: (resim, olcek)"""
+    h2, w2 = O2.shape[:2]; f = w2 / (out1.shape[1] - 2 * yan)   # orijinal 2x ise 2.0
+    W, H = int(round(out1.shape[1] * f)), int(round(out1.shape[0] * f)); yan2, ust2 = int(round(yan * f)), int(round(ust * f))
+    big = cv2.resize(out1, (W, H), interpolation=cv2.INTER_LANCZOS4).astype(np.float32)
+    ay = np.minimum(np.arange(h2), np.arange(h2)[::-1]).astype(np.float32); ax = np.minimum(np.arange(w2), np.arange(w2)[::-1]).astype(np.float32)
+    d = np.minimum(ay[:, None], ax[None, :]) - 4.0 * f; al = np.clip(d / (feather * f), 0, 1); al = al * al * (3 - 2 * al)
+    reg = big[ust2:ust2 + h2, yan2:yan2 + w2]; big[ust2:ust2 + h2, yan2:yan2 + w2] = O2.astype(np.float32) * al[..., None] + reg * (1 - al[..., None])
+    out = np.clip(big + 0.5, 0, 255).astype(np.uint8); s = 1.0
+    if W > azami: s = azami / W; out = cv2.resize(out, (azami, int(round(H * s))), interpolation=cv2.INTER_AREA)
+    return out, s
