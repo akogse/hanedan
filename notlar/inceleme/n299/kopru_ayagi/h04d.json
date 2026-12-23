@@ -1,14 +1,14 @@
 {
  "harita": "stage4_donus",
  "kopru_ayagi_resim_px": [
-  1241,
-  521
+  1232,
+  520
  ],
  "tolerans_px": 15,
- "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 27.5",
+ "yontem": "N311: YENI duzeltilmis resimde 3x kirpimla gozle olculdu (boyali toprak yol, kapi sutunu yaninda asinmis taslara karisiyor); F_yeni_kirp.jpg",
  "tablo_yol_sonu_px": [
-  1241,
-  521
+  1232,
+  520
  ],
- "resim": "assets/tablo_stage4_donus_boyali"
+ "resim": "assets/tablo_stage4_donus_e (orijinal-merkez px)"
 }
