@@ -504,3 +504,4 @@
 23.12 20:12 | N280 stage12_donus SORUNLU: alt 2 giris kolu plakasiz, oyunda 11 plaka vs resim kolu 12 (TABLO uyumsuz): n280/stage12_donus.jpg
 23.12 20:12 | N280 stage15_tam TEMIZ (kucuk: sag sira 2 plaka yola uzak): n280/stage15_tam.jpg
 23.12 20:12 | N280 stage16_tam SORUNLU: plaka 5,11 + ust-sag kume yola uzak: n280/stage16_tam.jpg
+23.12 20:13 | N281 h02 kale TAVSIYE: 844/1050'de bagli kural UST HUD (621/576), taban kurali degil (623); tabani %97->%90 gevsetmek 844/1050'de G kazandirmaz (yalniz 667: 623->709). Gevsetme YOK; h02 icin avlu TABANI asagi genislesin (dy +40 satiri: HUD-G 726@844,681@1050): notlar/inceleme/n277/h02_secenek.md
