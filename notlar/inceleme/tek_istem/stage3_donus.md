@@ -1,0 +1,19 @@
+# TEK ISTEM KARTI: stage3_donus (kol C)
+
+SAHNE OKUMASI: kart N280 sayfasi (notlar/inceleme/n280/stage3_donus.jpg), NIHAI.md ve G_hedef olcumuyle yazildi; oyuncu gozuyle: avlu sağ kenara kesik: genişletme istemde; yeşil zemin elle.
+
+## SONUC: BIRLESIK TEK ISTEM: yuva duzeltme + KENAR GENISLETME (E)
+
+## (1) Yuva
+N280 nihai hukum: **SORUNLU**; duzeltme turu: kod + birleşik düzelt+genişlet; istem taslagi: n280/istem_taslak/stage3_donus/.
+
+## (2) Avlu / kale boyu
+G_hedef: 760 (sag); G_max: 1000; oran: 1.32. Karar: genisletme gerekmez. Resim kolu notu: hayır (G_max 880).
+
+## (3) Kenar genisletme
+E kenar genisletme YAPILMADI: ayni istemde.
+
+## (4) Video
+Orta degismezse video yeniden GEREKMEZ.
+
+Kaynak: n280/NIHAI.md (9ed265b8), n277/g_hedef.md (kol C: 844/1050 olcum).
