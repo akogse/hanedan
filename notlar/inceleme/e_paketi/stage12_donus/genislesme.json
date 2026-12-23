@@ -1,0 +1,57 @@
+{
+ "harita": "stage12_donus",
+ "img": "tablo_stage12_donus_genis",
+ "onayli_resim_px": [
+  1916,
+  1277
+ ],
+ "yeni_tuval_px": [
+  2444,
+  1277
+ ],
+ "yan_px": 264,
+ "yan_dunya_birimi": 396,
+ "yeni_G_w_dunya": 3666.0,
+ "eski_G_w_dunya": 2874.0,
+ "ekranlar": {
+  "844x390": {
+   "gorunen_dunya_genisligi": 3592.5,
+   "gerekli_yan": 359.2
+  },
+  "667x375": {
+   "gorunen_dunya_genisligi": 3592.5,
+   "gerekli_yan": 359.2
+  },
+  "1050x450": {
+   "gorunen_dunya_genisligi": 3592.5,
+   "gerekli_yan": 359.2
+  },
+  "21x9_1000x430": {
+   "gorunen_dunya_genisligi": 3592.5,
+   "gerekli_yan": 359.2
+  },
+  "en_genis_2.33": {
+   "gorunen_dunya_genisligi": 3592.5,
+   "gerekli_yan": 359.2
+  }
+ },
+ "gorunen_dunya_Vmax": 3592.5,
+ "kapi_kontrol": {
+  "tuval_g_w_ge_Vmax_plus_40": true,
+  "yeniG": 3666.0,
+  "gereken": 3632.5
+ },
+ "orta_alan_max_piksel_farki": 0,
+ "video_var": true,
+ "video_gv_kipi": true,
+ "video_maske": {
+  "yeniden_yapilmaz": true,
+  "not_": "canli katman ortada kalir: video+maske TB.eGen kadar kaydirilir; oyun.js tabloVideo: vx = G.x + pad_dunya, vw = eski G.w (kod degisikligi E paketi uygulamasinda); G.x, G.w yeni tuvale gore",
+  "video_x_kayma_dunya": 396.0,
+  "video_genislik_dunya": 2874.0,
+  "video_x_kayma_px_mantiksal": 264
+ },
+ "kenar_gozle": "GOZLE: iki kenarda yol/yapi kenara degmiyor (patika ve duvar parcasi ic tarafta): kar ve orman dogal devam.",
+ "yol_dis_kenar": [],
+ "dikey_pay_dunya_1050x450": 0
+}
