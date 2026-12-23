@@ -48,5 +48,5 @@ with sync_playwright() as p:
     adv(60)
     print('kare',fr[0],'sure',round(fr[0]/30,1),'hata',errs[:2])
     br.close()
-cmd=[FF,'-y','-loglevel','error','-framerate','30','-i',D+'f%05d.jpg','-c:v','libx264','-pix_fmt','yuv420p','-crf','24','-preset','medium','-movflags','+faststart',SP+f'n290/{ad}.mp4']
+cmd=[FF,'-y','-loglevel','error','-framerate','30','-i',D+'f%05d.jpg','-vf','scale=trunc(iw/2)*2:trunc(ih/2)*2','-c:v','libx264','-pix_fmt','yuv420p','-crf','24','-preset','medium','-movflags','+faststart',SP+f'n290/{ad}.mp4']
 subprocess.run(cmd); print(os.path.getsize(SP+f'n290/{ad}.mp4')//1024,'KB')

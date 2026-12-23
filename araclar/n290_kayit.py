@@ -32,5 +32,5 @@ with sync_playwright() as p:
         if os.environ.get('DBG') and i%30==0: print(i,pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle');return [b.enemies.filter(e=>e.alive).map(e=>[e.def.id,Math.round(e.dist),+e.view.alpha.toFixed(2)]),b.waves.index,b.castleHp, b.enemies.filter(e=>e.alive).slice(0,2).map(e=>[e.view.visible,e.view.texture&&e.view.texture.key,Math.round(e.view.x),Math.round(e.view.y),e.view.depth,e.view.scale]), b.towers.filter(Boolean).slice(0,2).map(t=>[t.def.id,t.insa,t.cd,t.target&&t.target.def.id,t.level])]}"))
     print('kare',N,'sure',round(time.time()-t0),'s','hata',errs[:2])
     br.close()
-cmd=[FF,'-y','-loglevel','error','-framerate','30','-i',D+'f%05d.jpg','-c:v','libx264','-pix_fmt','yuv420p','-crf','24','-preset','medium','-movflags','+faststart',SP+f'n290/{ad}.mp4']
+cmd=[FF,'-y','-loglevel','error','-framerate','30','-i',D+'f%05d.jpg','-vf','scale=trunc(iw/2)*2:trunc(ih/2)*2','-c:v','libx264','-pix_fmt','yuv420p','-crf','24','-preset','medium','-movflags','+faststart',SP+f'n290/{ad}.mp4']
 subprocess.run(cmd); print(os.path.getsize(SP+f'n290/{ad}.mp4')//1024,'KB')
