@@ -1144,6 +1144,6 @@
  "giris_ust_alt_kabul": true,
  "kavis_esik": 85,
  "g8b_alan_esik": 80,
- "g8b_esik_gerekce": "N244: onayli resim (harita15_tam_v2.png) yolu yeniden cizilemez: sol donus yaricapi ~88, x kapsami %83; esikler bu harita icin kavis 85, alan %80 (inceleyen onayi gerekir)",
+ "resimden_yol": true, "g8b_esik_gerekce": "N244: onayli resim (harita15_tam_v2.png) yolu yeniden cizilemez: sol donus yaricapi ~88, x kapsami %83; esikler bu harita icin kavis 85, alan %80 (inceleyen onayi gerekir)",
  "yuva_bot_kanit": "bot32 bolum 31 (9 yuva, donus, iki kol): normal --sadece=1,3 gecti (dengeli 26/37, zirh 37/37); zorK 1.5 kisa kosu ayni iki strateji gecti (dengeli 9/37, zirh 31/37)"
 }

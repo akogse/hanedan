@@ -101,6 +101,23 @@ def kale_kutu(S):
     kb = (ax - 0.115 * G, ay - 0.915 * G, ax + 0.885 * G, ay + 0.085 * G); avlu = (kb[0], ay - 0.30 * G, kb[2], kb[3])
     return kb, avlu
 
+_KALE_DT = {}
+def kale_mesafe_fn(S, V):
+    """N246 (5b): kale sprite'inin OPAK piksellerine uzaklik (px) haritasi; plaka dikdortgeni icin en kucuk uzaklik. spec kale_kutu_gevsek_px ile kullanilir."""
+    import numpy as np
+    from scipy import ndimage
+    kb, _ = kale_kutu(S); G = S.get('kale_g', 440); anahtar = (S.get('kale_g', 440), V.get('kale_hava'), tuple(S['ankraj']))
+    if anahtar not in _KALE_DT:
+        spr, _n = kale_sprite(V, G); sz = round(G * KT); a = np.array(spr.resize((sz, sz), Image.LANCZOS).getchannel('A')) > 40
+        ox, oy = P(kb[0], kb[1]); m = np.zeros((CH, CW), bool); x0, y0 = round(ox), round(oy)
+        ys, xs = max(0, y0), max(0, x0); ye, xe = min(CH, y0 + sz), min(CW, x0 + sz); m[ys:ye, xs:xe] = a[ys - y0:ye - y0, xs - x0:xe - x0]
+        _KALE_DT[anahtar] = ndimage.distance_transform_edt(~m)
+    dt = _KALE_DT[anahtar]
+    def f(pr):
+        x0, y0 = P(pr[0], pr[1]); x1, y1 = P(pr[2], pr[3]); xs = np.clip(np.linspace(x0, x1, 12).round().astype(int), 0, CW - 1); ys = np.clip(np.linspace(y0, y1, 8).round().astype(int), 0, CH - 1)
+        return float(min(dt[ys[0], xs].min(), dt[ys[-1], xs].min(), dt[ys, xs[0]].min(), dt[ys, xs[-1]].min()))
+    return f
+
 def yerlestir(S, V, kat, yol, kb, tohum=7):
     mr = Y.menziller(); R = max(v[0] for v in mr.values()); R1 = mr['archer'][0]
     cells = {}
@@ -115,12 +132,14 @@ def yerlestir(S, V, kat, yol, kb, tohum=7):
             if acc > need: break
             gir.append(b)
     odak = V.get('odak'); engel = [k for k in kat if k.get('engel', 'kacin') != 'yok']
+    gevsek_px = S.get('kale_kutu_gevsek_px', 0); gevsek_f = kale_mesafe_fn(S, V) if gevsek_px else None
     cand = []
     mx, my = S.get('plaka_marj_x', 0), S.get('plaka_marj', 0)   # N209(a): güvenli alandan marj (birim; 60 px = 112 birim)
     for x in range(SAFE_X[0] + 115 + mx, SAFE_X[1] - 114 - mx, 12):
         for y in range(SAFE_Y[0] + 29 + my, SAFE_Y[1] - 77 - my, 12):
             s = (x, y)
-            if kb[0] - 125 <= x <= kb[2] + 125 and kb[1] - 60 <= y <= kb[3] + 60: continue
+            if kb[0] - 125 <= x <= kb[2] + 125 and kb[1] - 60 <= y <= kb[3] + 60:
+                if not gevsek_px or gevsek_f(DK.pl_rect(s)) < gevsek_px: continue   # N246 (5b): kale kutusu icine ancak sprite'tan >= gevsek_px uzakta
             if any((x - p[0]) ** 2 + ((y - p[1]) * Y.HAT) ** 2 <= (R + 5) ** 2 for p in gir): continue
             d = min(math.hypot(px - x, (py - y) * Y.HAT) for px, py in cl)
             if d < 125 or d > 300: continue
@@ -131,6 +150,7 @@ def yerlestir(S, V, kat, yol, kb, tohum=7):
             if odak and S.get('bant_zorunlu') and DK.rect_cakis((x - KULE_KUTU[0] / 2, y - KULE_KUTU[1] + 30, x + KULE_KUTU[0] / 2, y + 30), tuple(odak), 0): continue   # N209(b)
             if any(math.hypot(x - q[0], y + 24 - q[1]) < q[2] for q in V.get('yasak_daire', [])): continue   # katilim/bukum noktasindan uzak tut (plaka merkezi)
             cand.append((x, y, cv))
+    global SON_ADAY; SON_ADAY = (cand, cells, toplam)
     N = S.get('yuva_n', 12); import random
     def dene(rng, k):
         sec = []; tut = {}
@@ -161,6 +181,9 @@ def dd_yap(S, V, yol, spots):
     if S.get('g8b_alan_esik') is not None: esik['alan'] = S['g8b_alan_esik']
     if S.get('kavis_esik') is not None: esik['kavis'] = S['kavis_esik']
     if esik: assert S.get('g8b_esik_gerekce'), 'g8b_alan_esik/kavis_esik icin spec g8b_esik_gerekce (gerekce metni) zorunlu'
+    if esik:   # N246 (2): ANAYASA G8 istisnasi (notlar/inceleme/anayasa_G8_istisna_onerisi.md): yalniz ONAYLI RESIMDEN izlenen yol icin, kavis >= 65 ve alan >= %80
+        assert S.get('resimden_yol') or S.get('esik_onay'), 'N246 G8 istisnasi: esik gevsetmesi icin spec resimden_yol:true (yol onayli resimden izlendi) ya da onceki inceleyen karari (esik_onay: N242) zorunlu'
+        assert esik.get('kavis', 120) >= 65 and esik.get('alan', 85) >= 80, f'N246 G8 istisnasi tabani: kavis >= 65 ve alan >= %80 (verilen {esik})'
     return dict(esik=esik, kale_x=kx, tur='donus', paths=[[(round(x), round(y)) for x, y in c[::12]] + [tuple(map(round, c[-1]))] for c in yol.values()], spots=[tuple(s) for s in spots], mines=[], kale=G, ex=0)
 
 G8G_PX = 60.0; G8G_BIRIM = G8G_PX / KT   # G8g (N241): 60 px / 0,5333 px-birim = 112,5 birim; kontrol 113
@@ -318,7 +341,7 @@ def olc(S, V, kat, yol, spots, kb, tur='tam', h_sablon=None, yol0=None):
     if y.get('8_ihlal'): ihlal.append('yapilabilirlik 8: odak yola < 117 birim')
     if r['yuva_gereksiz'] or r['yuva_cakisan']: ihlal.append(f'G8c yuva: gereksiz {r["yuva_gereksiz"]}, cakisan {r["yuva_cakisan"]}')
     ymin = S.get('yuva_min', 12)   # N227: alt sinir 9; 9-11 yuva ancak spec 'yuva_bot_kanit' (bot32 normal+zorK 1.5 kisa kosu notu) varsa kabul
-    if ymin < 9: ihlal.append(f'yuva_min {ymin} < 9 (alt sinir 9, N227)')
+    if ymin < 8 or (ymin < 9 and not (S.get('yuva_min_gerekce') and S.get('yuva_bot_kanit'))): ihlal.append(f'yuva_min {ymin} < 9 (alt sinir 9, N227; 8 yalniz N246 karariyla: spec yuva_min_gerekce + yuva_bot_kanit)')
     if len(spots) < ymin: ihlal.append(f'yuva sayisi {len(spots)} < {ymin} (zirh stratejisi dusuyor, baglama_sonuc.md)')
     elif len(spots) < 12 and not S.get('yuva_bot_kanit'): ihlal.append(f'yuva sayisi {len(spots)} < 12: spec yuva_bot_kanit (bot32 normal + zorK 1.5 kisa kosu sonucu) yok (N227)')
     r['g8g'] = g8g_olc(S, yol0 or yol)

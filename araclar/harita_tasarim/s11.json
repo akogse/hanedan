@@ -629,6 +629,6 @@
  "yuva_tohum_say": 6,
  "giris_ust_alt_kabul": true,
  "kavis_esik": 100,
- "g8b_esik_gerekce": "N242: iki sol kenar girişi (Y kolları) için G8b kavis eşiği 100 (inceleyen kararı)",
+ "esik_onay": "N242", "g8b_esik_gerekce": "N242: iki sol kenar girişi (Y kolları) için G8b kavis eşiği 100 (inceleyen kararı)",
  "yuva_bot_kanit": "bot32 bolum 21 (11 yuva, iki kol): normal --sadece=1,3 gecti (dengeli 30/30, zirh 30/30); zorK 1.5 kisa kosu ayni iki strateji gecti (30/30, 30/30)"
 }

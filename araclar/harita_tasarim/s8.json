@@ -498,6 +498,6 @@
  "giris_ust_alt_kabul": true,
  "kirmizi_sancak_izin": true,
  "g8b_alan_esik": 80,
- "g8b_esik_gerekce": "N242: kıyı/koy alanı oyun dışı; bu harita için G8b alan eşiği %80 (inceleyen kararı)",
+ "esik_onay": "N242", "g8b_esik_gerekce": "N242: kıyı/koy alanı oyun dışı; bu harita için G8b alan eşiği %80 (inceleyen kararı)",
  "yuva_bot_kanit": "bot32 bolum 14 (9 yuva): normal --sadece=1,3 gecti (dengeli 30/30, zirh 30/30); zorK 1.5 kisa kosu ayni iki strateji gecti (dengeli 24/30, zirh 30/30)"
 }

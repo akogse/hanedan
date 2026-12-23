@@ -46,7 +46,7 @@ JS = """async ([sid, st]) => {
   s.rehber = { ilk: 1, z1: 1, z2: 1, z3: 1, z8: 1, hz: 1, el: 1 }; s.seenTowers = Object.keys(oe); s.seenEnemies = Object.keys(Te);
   s.tutorialDone = { basics: 1, hero: 1, spell: 1, rally: 1, branch: 1, combo: 1, burn: 1, mine: 1, flying: 1, fusion: 1 };
   s.perdeGor = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1 };
-  let t = 12345 + (st.no || 0) * 7919; Math.random = () => ((t = (t * 1664525 + 1013904223) >>> 0) / 4294967296);
+  let t = 12345 + (st.no || 0) * 7919 + (st.tohum || 0) * 104729; Math.random = () => ((t = (t * 1664525 + 1013904223) >>> 0) / 4294967296);
   j(); seferKur();
 
   // ---- ilerleme: önceki bölümlerin ücretsiz kazanımları ----
@@ -244,6 +244,7 @@ def main():
     yuva = json.load(open(args[args.index('--yuva') + 1], encoding='utf-8')) if '--yuva' in args else {}
     yol = json.load(open(args[args.index('--yol') + 1], encoding='utf-8')) if '--yol' in args else {}
     zk = next((float(a.split('=')[1]) for a in args if a.startswith('--zorK=')), 1.0)
+    tohum = next((int(a.split('=')[1]) for a in args if a.startswith('--tohum=')), 0)   # N246: rastgele tohum kaydirma (3 tohum kaniti: --tohum=0,1,2 ayri kosular)
     nden = next((int(a.split('=')[1]) for a in args if a.startswith('--deneme=')), 3)
     ids = [int(x) for x in args[0].split(',')] if args and args[0][0].isdigit() else list(range(1, 9) if orta else range(1, 33))
     srv = Srv(('127.0.0.1', 0), functools.partial(Sessiz, directory=KOK))
@@ -267,7 +268,7 @@ def main():
             if n_ and n_ % 4 == 0:  # bellek: sayfa tazelenir
                 cx.close(); cx, pg = ac()
             den = []
-            for no, st in enumerate([dict(ORTA_DENEME[0], zorK=zk)] * nden if orta else [dict(q, zorK=zk, yuva=yuva.get(str(sid)), yol=yol.get(str(sid))) for q in STRATEJILER]):
+            for no, st in enumerate([dict(ORTA_DENEME[0], zorK=zk)] * nden if orta else [dict(q, zorK=zk, tohum=tohum, yuva=yuva.get(str(sid)), yol=yol.get(str(sid))) for q in STRATEJILER]):
                 if sadece and (no + 1) not in sadece: continue
                 r = pg.evaluate(JS, [sid, {**st, 'no': no}])
                 # HATA paneli: oku, say, kaldır (bir sonraki denemenin sayımı temiz başlasın)

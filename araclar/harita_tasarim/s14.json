@@ -911,7 +911,7 @@
  "yuva_tohum_say": 16,
  "giris_ust_alt_kabul": true,
  "g8b_alan_esik": 80,
- "g8b_esik_gerekce": "N244: onayli resim (harita14_tam.png) yolu yeniden cizilemez: iki U donusu yaricapi ~84-97 (kavis esigi 75), yol uzantisi x>=240, x kapsami %82 (alan esigi %80); inceleyen onayi gerekir",
+ "resimden_yol": true, "g8b_esik_gerekce": "N244: onayli resim (harita14_tam.png) yolu yeniden cizilemez: iki U donusu yaricapi ~84-97 (kavis esigi 75), yol uzantisi x>=240, x kapsami %82 (alan esigi %80); inceleyen onayi gerekir",
  "kavis_esik": 75,
  "yuva_bot_kanit": "bot32 bolum 27+28 (11 yuva, donus, iki kol): normal --sadece=1,3 gecti (27: dengeli 32/32, zirh 32/32; 28: dengeli 32/32, zirh 32/32); zorK 1.5 kisa kosu: dengeli gecti (27: 26/32, 28: 10/32), zirh GECMEDI (0/32 ve 0/32) ama bolum dengeli ile gecildi"
 }

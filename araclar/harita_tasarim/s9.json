@@ -1151,5 +1151,5 @@
  "giris_ust_alt_kabul": true,
  "yuva_bot_kanit": "bekliyor",
  "kavis_esik": 65,
- "g8b_esik_gerekce": "N245: onayli resim (harita09_tam.png) yolu yeniden cizilemez: sol alt kanca donusu resimde yaricap ~74 birim; kavis esigi bu harita icin 65 (inceleyen onayi gerekir)"
+ "resimden_yol": true, "g8b_esik_gerekce": "N245: onayli resim (harita09_tam.png) yolu yeniden cizilemez: sol alt kanca donusu resimde yaricap ~74 birim; kavis esigi bu harita icin 65 (inceleyen onayi gerekir)"
 }
