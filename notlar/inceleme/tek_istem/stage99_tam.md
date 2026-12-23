@@ -1,0 +1,19 @@
+# TEK İSTEM KARTI: stage99_tam (h99) — kol B
+
+SAHNE OKUMASI: bu kart, haritanın N280 sayfası (notlar/inceleme/n280/stage99_tam.jpg) ve oyuncu gözüyle yazıldı; ölçüm değil önce görünen: aşağıdaki yuva satırı oyuncunun "kule nereye konur" sezgisini yansıtır.
+
+## SONUÇ: YALNIZ GENİŞLETME (E, yan şerit G11) + kod yuva düzeltmesi (resim hakkı gitmez).
+
+## (1) Yuva
+N280 SORUNLU (KOD): plaka 8,16,20,23 menzil dışı, 22 kale kutusunda. Kod düzeltmesi hazır (n287/stage99_tam.jpg): 8,16,23 yola alındı; 22 kale kutusundan çıkarılır. Yuva sayısı 24; resim hakkı gitmez.
+
+## (2) Avlu / kale boyu
+G_max 580. G_hedef: kol C tablosu bekleniyor (n277/g_hedef.md). Karar kuralı: G_max < G_hedef x 0,9 ise AVLU GENİŞLETME. G_hedef >= 644 ise genişletme (ölçü 0/0 resim kolu hesabı: gerek yok).
+
+## (3) Kenar genişletme (E)
+E kapsamda (stage99_tam_e.zip). YAN ŞERİT 85 px sol+sağ (G11, genis_resim yok): şerit kod ile dolmaz tam; E resmi bu şeridi kapatır -> E RESMİ GEREKİR (yoksa şerit kalır).
+
+## (4) Video
+Orta değişmez (kod düzeltmesi): video yeniden GEREKMEZ.
+
+Kaynak: n280/NIHAI.md (resim kolu, 9ed265b8), <harita>.hesap.json (okçu sev.1 elips 300, dy*1,15), kol B nabız hükümleri. G_hedef: kol C n277/g_hedef.md gelince doldurulacak; G_max resim kolunun avlu ölçümü.

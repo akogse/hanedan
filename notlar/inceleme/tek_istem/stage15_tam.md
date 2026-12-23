@@ -1,0 +1,19 @@
+# TEK İSTEM KARTI: stage15_tam (h15t) — kol B
+
+SAHNE OKUMASI: bu kart, haritanın N280 sayfası (notlar/inceleme/n280/stage15_tam.jpg) ve oyuncu gözüyle yazıldı; ölçüm değil önce görünen: aşağıdaki yuva satırı oyuncunun "kule nereye konur" sezgisini yansıtır.
+
+## SONUÇ: TEMİZ hiçbir şey gerekmez (yuva); avlu/E G_hedef sonrası: 'yalnız genişletme' çıkabilir.
+
+## (1) Yuva
+N280 TEMİZ (küçük: sağ sıra 2 plaka yola uzak %6). Taşıma gerekmez; isteğe bağlı: sağ sıradaki 2 plaka (1104,792) +12,7 / (1800,912) +11,9 yola yaklaşır (zorunlu değil).
+
+## (2) Avlu / kale boyu
+G_max 800. G_hedef: kol C tablosu bekleniyor (n277/g_hedef.md). Karar kuralı: G_max < G_hedef x 0,9 ise AVLU GENİŞLETME. G_hedef >= 889 ise avlu genişletme (ölçü resim kolunda yok).
+
+## (3) Kenar genişletme (E)
+E paketi kapsamda (grup 4, onay).
+
+## (4) Video
+Orta değişmez: video yeniden GEREKMEZ.
+
+Kaynak: n280/NIHAI.md (resim kolu, 9ed265b8), <harita>.hesap.json (okçu sev.1 elips 300, dy*1,15), kol B nabız hükümleri. G_hedef: kol C n277/g_hedef.md gelince doldurulacak; G_max resim kolunun avlu ölçümü.
