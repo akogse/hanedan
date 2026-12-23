@@ -67,3 +67,8 @@ Cekinceler: stage5_tam ve stage6_tam on sur poligonlari kaba (alcak direk+duvar,
 
 Not: skor = Lab ortalama farki + parlak uc (p95 L) + soguk piksel orani; >20 belirgin, >35 cok belirgin yapistirilmis. Kale sprite tint yalniz karartir; gece sprite soguk-mavi, sicak turuncu gece sahnelerinde (stage2_tam) kale_buyuk + sicak tint daha iyi (oneri alani). kenar hatasi px resmin kendi Canny kenarina mesafe; elle kontrol onsur_kontrol.jpg.
 Maske notu: stage7_tam/7_donus/5/6 sol-sag ayak/sancak duvarlari sikilastirildi, rampa zemini maskeden cikarildi; stage2_donus kapi kanatlari maskeden CIKARILDI (kapi acik gorunsun diye; resimde kapali cizili, dusman girisi kapida): karar yazili.
+
+## Goz kontrolu (2. tur, 1:1 onsur_kontrol.jpg)
+tamam: stage2_tam, stage3_tam, stage4_tam, stage7_tam, stage7_donus, stage6_donus, stage9_tam, stage10_donus, stage13_tam, stage13_donus, stage14_tam
+duzeltildi (sag kuyruk kirpildi, kaya/agac disarida): stage11_tam, stage10_tam (kirmizi agac), stage15_tam
+sorunlu (kenar >3 px olabilir, ince elle cizim gerek): stage5_tam (alcak duvar seridi gevsek), stage6_tam (kaba), stage2_donus (sol ust lob), stage15_donus (avlu zemininde leke), stage4_donus (sag kuyruk)
