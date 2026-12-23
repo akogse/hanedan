@@ -1,0 +1,5 @@
+# stage7_tam: birlesik tek istem taslagi (N286; ZIP YOK, inceleyen onayi bekler)
+Hukum: SORUNLU. Kirmizi plaka(lar) (yuva no): [6]; yesil yer(ler): [[294, 690]] (image2 px; kazanc %[13.2]). Avlu: G700 icin +0 dunya gen, +4 dunya derinlik (g10c_sigma.md; G815 secenegi daha buyuk).
+Dosyalar: 1_sablon.png (3:2, orta onayli orijinal kucuk, kenarlar bos), 2_isaretli.png (1536x1024 onayli resim + kirmizi/yesil/cyan isaret), istem.txt (EN), isaret.json (koordinatlar), isaretli_onizleme.jpg.
+BIRLESTIRME NOTU: ChatGPT ciktisinda ORTA DUZELTILMIS orta olur (onayli orijinal DEGIL): birlestirmede orta ChatGPT'den alinir (e_birlestir 'orta birebir' kontrolu bu harita icin degisir: yalniz hizalama + dikis + isaret kalintisi 1:1 kontrol), duzeltme disi alanlarin onayliyla farki olculur.
+Not (stage7_tam): avlu G700 icin +0 gen +4 der (ihmal edilebilir); G815 secenegi +80 gen +43 der dunya birimi (~+43 px gen, +23 px der) gerektirir. Yesil yer (sol-alt cep) tas/kutuk dolu: 'duz zemin yama' istemde acik.
