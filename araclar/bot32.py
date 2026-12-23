@@ -33,7 +33,7 @@ STRATEJILER = [
     dict(k=1, plan='zirh', dal=0, maden=1, fz=1, bekle=1, nobet=1),
 ]
 
-JS = """async ([sid, st]) => {
+JS_ = """async ([sid, st]) => {
   const g = window.__game, O = !!st.orta;
   g.loop.wake(); g.scene.getScenes(true).forEach(x => x.scene.key !== 'Arka' && g.scene.stop(x.scene.key));
   await new Promise(r => setTimeout(r, 300));
@@ -46,7 +46,7 @@ JS = """async ([sid, st]) => {
   s.rehber = { ilk: 1, z1: 1, z2: 1, z3: 1, z8: 1, hz: 1, el: 1 }; s.seenTowers = Object.keys(oe); s.seenEnemies = Object.keys(Te);
   s.tutorialDone = { basics: 1, hero: 1, spell: 1, rally: 1, branch: 1, combo: 1, burn: 1, mine: 1, flying: 1, fusion: 1 };
   s.perdeGor = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1 };
-  let t = 12345 + (st.no || 0) * 7919; Math.random = () => ((t = (t * 1664525 + 1013904223) >>> 0) / 4294967296);
+  let t = 12345 + (st.no || 0) * 7919 + (st.tohum || 0) * 104729; Math.random = () => ((t = (t * 1664525 + 1013904223) >>> 0) / 4294967296);
   j(); seferKur();
 
   // ---- ilerleme: önceki bölümlerin ücretsiz kazanımları ----
@@ -214,6 +214,7 @@ JS = """async ([sid, st]) => {
   };
   const bitti = () => sc.waves.index + 1 >= sc.waves.total && !sc.waves.spawning && !sc.enemies.length && step > 200;
   let bosluk = 0;
+/*TELE*/
   // N207 (yalniz olcum): st.teshis=1 -> dalga basina kule/kisla/asker dokumu, dusman isi haritasi, kale hasar olaylari, dalga basina dusman turleri
   const TS = st.teshis ? { waves: sc.stage.waves.map(w => w.groups.map(g => g.enemy + 'x' + g.count + (g.delay ? '@' + g.delay : '') + (g.boss ? '!' : ''))), dalga: [], isi: {}, hasar: [], oldu: {}, uzak: {} } : null; let tsW = -1, tsHp = sc.castleHp;
   const tsKaydet = () => { const bar = kurulu().filter(t_ => t_.def.id === 'barracks').map(t_ => ({ spot: t_.spot, lv: t_.level, rally: t_.rally && [Math.round(t_.rally.x), Math.round(t_.rally.y)], canli: t_.soldiers.filter(a => a.alive).length + '/' + t_.soldiers.length }));
@@ -221,8 +222,11 @@ JS = """async ([sid, st]) => {
       dusman: (() => { const o = {}; for (const e of canli()) o[e.def.id] = (o[e.def.id] || 0) + 1; return o; })() }); };
   try {
     while (step < 120000 && !sc.ended && sc.castleHp > 0 && !bitti()) {
+      if (TEL) TEL.g0();
       if (step % 10 === 0) { hamle(); buyu(); bomba(); }
+      if (TEL) TEL.g1();
       if (step % 20 === 0) kahraman();
+      if (TEL) TEL.adim(step);
       if (TS) {
         if (sc.waves.index !== tsW) { tsW = sc.waves.index; tsKaydet(); }
         if (step % 10 === 0) for (const e of canli()) { const k = Math.round(e.x / 80) + ',' + Math.round(e.y / 80), H = e.flying ? 'hava' : 'isi'; (TS[H] ??= {})[k] = (TS[H][k] || 0) + 1; }
@@ -238,7 +242,7 @@ JS = """async ([sid, st]) => {
     }
   } catch (e) { return { hata: e.message + ' ' + (e.stack || '').split('\\n').slice(1, 4).join(' ') }; }
   return { gecti: sc.castleHp > 0 && (sc.victory === true || bitti() || (sc.ended && sc.waves.index + 1 >= sc.waves.total)), kale: Math.max(0, Math.round(sc.castleHp)) + '/' + sc.castleMax, dalga: (sc.waves.index + 1) + '/' + sc.waves.total, sure: Math.round(step / 20), kule: kurulu().length + '/' + sc.stage.buildSpots.length,
-    ilk: ILK, yolUz: sc.paths.map(p => Math.round(p.length)), kahraman: h, sv: Ne(s.heroXp[h]), yildiz: s.heroYildiz[h], buyu: buyuSay, bomba: bombaSay, teshis: TS && (tsKaydet(), TS) };
+    ilk: ILK, yolUz: sc.paths.map(p => Math.round(p.length)), kahraman: h, sv: Ne(s.heroXp[h]), yildiz: s.heroYildiz[h], buyu: buyuSay, bomba: bombaSay, teshis: TS && (tsKaydet(), TS), tel: TEL && TEL.bitir() };
 }"""
 
 class Sessiz(http.server.SimpleHTTPRequestHandler):
@@ -248,6 +252,8 @@ class Srv(socketserver.ThreadingMixIn, socketserver.TCPServer):
     def handle_error(self, *a): pass
 
 TESHIS = None
+TELE_JS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'n302_telemetri.js'), encoding='utf-8').read()
+TELEDIR = None
 def main():
     args = sys.argv[1:]
     hepsi = '--hepsi' in args
@@ -256,9 +262,13 @@ def main():
     sadece = {int(x) for x in next((a.split('=')[1] for a in args if a.startswith('--sadece=')), '').split(',') if x}  # yalnız bu deneme numaraları (ölçüm; örn. --sadece=2,6,10)
     yuva = json.load(open(args[args.index('--yuva') + 1], encoding='utf-8')) if '--yuva' in args else {}
     yol = json.load(open(args[args.index('--yol') + 1], encoding='utf-8')) if '--yol' in args else {}
-    global TESHIS
+    global TESHIS, TELEDIR, JS
+    JS = JS_.replace('/*TELE*/', TELE_JS)
+    TELEDIR = args[args.index('--tel') + 1] if '--tel' in args else None   # N302: tam telemetri klasoru
+    etiket = args[args.index('--etiket') + 1] if '--etiket' in args else ''
     TESHIS = args[args.index('--teshis') + 1] if '--teshis' in args else None  # N207: telemetri dosya öneki
     ov = dict(q.split('=') for q in args[args.index('--ov') + 1].split(',')) if '--ov' in args else {}  # N207 (yalnız ölçüm): strateji anahtarlarını geçersiz kıl, örn. --ov fz=0,maden=0
+    tohum = next((int(a.split('=')[1]) for a in args if a.startswith('--tohum=')), 0)
     zk = next((float(a.split('=')[1]) for a in args if a.startswith('--zorK=')), 1.0)
     nden = next((int(a.split('=')[1]) for a in args if a.startswith('--deneme=')), 3)
     ids = [int(x) for x in args[0].split(',')] if args and args[0][0].isdigit() else list(range(1, 9) if orta else range(1, 33))
@@ -284,10 +294,12 @@ def main():
             if n_ and n_ % 4 == 0:  # bellek: sayfa tazelenir
                 cx.close(); cx, pg = ac()
             den = []
-            for no, st in enumerate([dict(ORTA_DENEME[0], zorK=zk)] * nden if orta else [dict(q, zorK=zk, yuva=yuva.get(str(sid)), yol=yol.get(str(sid))) for q in STRATEJILER]):
+            for no, st in enumerate([dict(ORTA_DENEME[0], zorK=zk)] * nden if orta else [dict(q, zorK=zk, tohum=tohum, yuva=yuva.get(str(sid)), yol=yol.get(str(sid))) for q in STRATEJILER]):
                 st = {**st, **{k_: (int(v_) if v_.lstrip('-').isdigit() else v_) for k_, v_ in ov.items()}}
                 if sadece and (no + 1) not in sadece: continue
-                r = pg.evaluate(JS, [sid, {**st, 'no': no, 'teshis': TESHIS}])
+                r = pg.evaluate(JS, [sid, {**st, 'no': no, 'teshis': TESHIS, 'telemetri': 1 if TELEDIR else 0, 'etiket': etiket}])
+                if r.get('tel'):
+                    os.makedirs(TELEDIR, exist_ok=True); json.dump(r.pop('tel'), open(os.path.join(TELEDIR, f'{etiket}_b{sid}_z{zk}_t{tohum}_d{no + 1}.json'), 'w', encoding='utf-8'), ensure_ascii=False)
                 if r.get('teshis'): json.dump(r.pop('teshis'), open(f'{TESHIS}_{sid}_d{no + 1}.json', 'w', encoding='utf-8'), ensure_ascii=False)
                 # HATA paneli: oku, say, kaldır (bir sonraki denemenin sayımı temiz başlasın)
                 panel = pg.evaluate("()=>{const d=document.getElementById('hataKutu'), t=d?.textContent||''; d?.remove(); return t}")
