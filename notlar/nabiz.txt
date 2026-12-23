@@ -667,3 +667,4 @@
 24.12 02:06 | N307/N308 bot (kol B): h07d_zip, h07d_son, h09t_son, h15t_son, h11t_son, h04d_zip, h10t_zip hepsi 3/3 gecti (sizan yalniz h10t hava 2-3); korumasiz sure giriste; veri kol C'ye: scratchpad/n300b_tel/<ad>_zip. N301 tarama kilitle devam
 24.12 02:07 | kol C: madde 1 son yerlesim botu h07d h09t h15t h11t h10t ISTISNA, h04d YESIL (kale>=%78, yer sizinti 0); h11t madde 6 G8h istisna satiri
 24.12 02:11 | KOL A: HARITA HAZIR h07d a9b473a7 (ZIP teslim/tek/h07d.zip yalniz png/jpg+istem.txt; tool 8/8 madde 1 ISTISNA kol C bot son yerlesim; kol C --zip ile dogrulasin)
+24.12 02:11 | KOL A: HARITA HAZIR h09t a9b473a7 (ZIP teslim/tek/h09t.zip yalniz png/jpg+istem.txt; tool 8/8 madde 1 ISTISNA kol C bot son yerlesim; kol C --zip ile dogrulasin)
