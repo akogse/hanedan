@@ -260,12 +260,17 @@ def dd_yap(S, V, yol, spots):
 
 G8G_PX = 60.0; G8G_BIRIM = G8G_PX / KT0   # G8g (N241): 60 px / 0,5333 px-birim = 112,5 birim; kontrol 113
 G8G_KOPRU = 220.0   # kapi koprusu bolgesi: ankrajin bu yaricapi icinde yol kale kutusuna yaklasabilir (kopru ayagi)
-def g8g_olc(S, yol):
-    """G8g: yol kale ayak izinin (sprite sinir kutusu) HER YERINDEN >= 60 px (113 birim) uzak; yalniz kapi koprusunde (ankraj yaricapi 220 birim) birlesir"""
+AYAK_H = 0.40   # N274/G10c ayak izi: sprite kutusunun alt %40'i (kale yuksekligi arka sur ustune tasar; yol-kale mesafesi tabanla olculur)
+def g8g_olc(S, yol, tanim='tam'):
+    """G8g: yol kale kutusunun HER YERINDEN >= 60 px (113 birim) uzak; yalniz kapi koprusunde (ankraj yaricapi 220 birim) birlesir.
+    tanim='tam' (varsayilan, yururlukteki): sprite sinir kutusunun tamami. tanim='ayak' (N274 ONERI, anayasa degisikligi inceleyenin): yalniz AYAK IZI (alt AYAK_H*G); yolun kapi ucu (son 60 birim) muaf."""
     kb, _ = kale_kutu(S); ax, ay = S['ankraj']; en = 1e9; yer = None
+    if tanim == 'ayak': kb = (kb[0], kb[3] - AYAK_H * KG(S), kb[2], kb[3])
     for k, c in yol.items():
-        for p in c:
-            if math.dist(p, (ax, ay)) <= G8G_KOPRU: continue
+        for n, p in enumerate(c):
+            if tanim == 'ayak':
+                if math.dist(p, c[-1]) <= 60: continue
+            elif math.dist(p, (ax, ay)) <= G8G_KOPRU: continue
             d = math.hypot(max(kb[0] - p[0], 0, p[0] - kb[2]), max(kb[1] - p[1], 0, p[1] - kb[3]))
             if d < en: en = d; yer = (k, round(p[0]), round(p[1]))
     return dict(min_birim=round(en), min_px=round(en * KT0, 1), yer=yer, uygun=en >= math.ceil(G8G_BIRIM))

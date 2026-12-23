@@ -16,7 +16,7 @@ def kamera(tb, spots, castle, alan, W, H, gx, bplus=0.8):
     cy = (a + b) / 2 + (MA - MU) / 2 / z0 if (b - a) * z0 <= H - MU - MA + 1 else b - (H - MA) / z0 + H / 2 / z0
     return z0, cy - H / 2 / z0, RE_ / 2 - W / 2 / z0
 _T = None
-def kontrol(key, spots, gx=397.0, dikey=None):
+def kontrol(key, spots, gx=397.0, dikey=None, kale_ust=None):
     global _T
     if '_T' not in globals() or _T is None: _T = E.tablo()
     T = _T; v = M.veri(T, 'harita_' + key); tb = dict(v['tb']); out = {}
@@ -36,6 +36,7 @@ def kontrol(key, spots, gx=397.0, dikey=None):
                 if any(r[0] < c and r[2] > a and r[1] < d and r[3] > b for r in rect): nedenler.append('yasak:' + yn)
             if nedenler: bad.append((i + 1, [round(x), round(y)], nedenler))
         out[ad] = dict(zoom=round(z, 3), bad=bad)
+        if kale_ust is not None: out[ad]['kale_ust_ekran'] = round((kale_ust - vt) * z, 1)   # N277: kale en ust noktasi ekran y (mantiksal 1080); ust HUD alt kenari 110
     return out
 if __name__ == '__main__':
     sp = [tuple(q) for q in json.load(open(sys.argv[2]))]; gx = float(sys.argv[3]) if len(sys.argv) > 3 else 397.0
