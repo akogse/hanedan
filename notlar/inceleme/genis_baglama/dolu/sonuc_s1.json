@@ -1,0 +1,327 @@
+{
+ "h02t_844x390": {
+  "m1": {
+   "plaka_hud_alt": [],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [],
+   "hud_dugme": [],
+   "yan_tasma": []
+  },
+  "ram": 70,
+  "acilis_gercek": {
+   "bplus": true,
+   "zoom": 0.635,
+   "kale_alt_girdi": 0
+  },
+  "bant_kal": [
+   {
+    "i": 1,
+    "tepe_fark": 0.5,
+    "taban_fark": 0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 2,
+    "tepe_fark": 3.2,
+    "taban_fark": 2.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 3,
+    "tepe_fark": -4.1,
+    "taban_fark": 0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 4,
+    "tepe_fark": -6.4,
+    "taban_fark": -0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 5,
+    "tepe_fark": -21.6,
+    "taban_fark": -0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 6,
+    "tepe_fark": 0.7,
+    "taban_fark": 0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 7,
+    "tepe_fark": 3.2,
+    "taban_fark": 2.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 8,
+    "tepe_fark": -3.4,
+    "taban_fark": 0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 9,
+    "tepe_fark": -6.7,
+    "taban_fark": 0.0,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 10,
+    "tepe_fark": -21.6,
+    "taban_fark": -0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 11,
+    "tepe_fark": 0.5,
+    "taban_fark": 0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 12,
+    "tepe_fark": 3.0,
+    "taban_fark": 2.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   }
+  ],
+  "tur": {
+   "MU": 39.7,
+   "MA": 54.2,
+   "h": 390,
+   "w": 843.90625,
+   "seri": [
+    [
+     250,
+     589,
+     218,
+     172,
+     283
+    ],
+    [
+     500,
+     589,
+     150,
+     172,
+     216
+    ],
+    [
+     750,
+     589,
+     139,
+     172,
+     204
+    ],
+    [
+     1000,
+     589,
+     139,
+     172,
+     204
+    ],
+    [
+     1250,
+     589,
+     165,
+     172,
+     230
+    ],
+    [
+     1500,
+     589,
+     198,
+     172,
+     264
+    ],
+    [
+     1750,
+     589,
+     223,
+     172,
+     288
+    ],
+    [
+     2000,
+     589,
+     229,
+     172,
+     294
+    ],
+    [
+     2250,
+     589,
+     229,
+     172,
+     294
+    ],
+    [
+     2500,
+     589,
+     233,
+     172,
+     298
+    ],
+    [
+     2750,
+     589,
+     256,
+     172,
+     321
+    ],
+    [
+     3000,
+     589,
+     262,
+     172,
+     328
+    ],
+    [
+     3250,
+     589,
+     262,
+     172,
+     328
+    ],
+    [
+     3500,
+     589,
+     262,
+     172,
+     328
+    ],
+    [
+     3750,
+     589,
+     262,
+     172,
+     328
+    ],
+    [
+     4000,
+     589,
+     262,
+     172,
+     328
+    ],
+    [
+     4250,
+     589,
+     262,
+     172,
+     328
+    ],
+    [
+     4500,
+     589,
+     262,
+     172,
+     328
+    ],
+    [
+     4750,
+     589,
+     262,
+     172,
+     328
+    ],
+    [
+     5000,
+     589,
+     262,
+     172,
+     328
+    ],
+    [
+     5250,
+     589,
+     262,
+     172,
+     328
+    ],
+    [
+     5500,
+     589,
+     262,
+     172,
+     328
+    ],
+    [
+     5750,
+     589,
+     262,
+     172,
+     328
+    ],
+    [
+     6000,
+     589,
+     262,
+     172,
+     328
+    ]
+   ]
+  },
+  "savas_orta": {
+   "dusman_sayisi": 0,
+   "kale_y": 262,
+   "giris_xy": [
+    172,
+    328
+   ],
+   "bant": [
+    40,
+    336
+   ],
+   "m1": {
+    "plaka_hud_alt": [],
+    "plaka_hud_ust": [],
+    "plaka_ekran_disi": [],
+    "kafa_ekran_disi": [],
+    "kafa_hud_ust": [],
+    "hud_dugme": [],
+    "yan_tasma": []
+   }
+  },
+  "hata": []
+ }
+}
