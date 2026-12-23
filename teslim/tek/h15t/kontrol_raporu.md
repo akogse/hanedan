@@ -12,3 +12,6 @@
 | 8 tek istem + isaretli | YESIL | istem.txt (EN), 1_resim.png, 2_referans_B.jpg, 3_duzeltme_isaretli.png (hayalet+mavi+turuncu) |
 
 Oncekinden fark: bu harita daha once kullaniciya verilmedi (avlu-4 grup ZIP iptal); N298+N299+N300 eklendi.
+
+
+Doldur kuralı (N303 madde 8): kırmızı X sayısı 0, istemde "repaint that plate pad as plain ground" cümlesi 0 -> YESIL

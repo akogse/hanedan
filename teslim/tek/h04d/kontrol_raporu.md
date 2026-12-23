@@ -12,3 +12,6 @@
 | 8 tek istem + isaretli | YESIL | istem.txt (EN) FORBIDDEN sona yakin, OUTPUT FILE NAME son; 3_duzeltme_isaretli.png kirmizi X / yesil daire / turuncu F |
 
 Oncekinden fark: Bu harita daha once kullaniciya verilmedi (birlesik-2/avlu-4 grup ZIP'i iptal); N298 maddesi + N300 kontrolu eklendi.
+
+
+Doldur kuralı (N303 madde 8): kırmızı X sayısı 5, istemde "repaint that plate pad as plain ground" cümlesi 5 -> YESIL
