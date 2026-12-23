@@ -646,3 +646,4 @@
 24.12 01:39 | ALDIM N308 (h07d madde 1 istisna onayli; genel kural 3 tohum+yer sizintisi 0+kale>=%70 = istisna; h14t HUD cevabina kadar bekler, G kucultme yok; h04d/h10t yalniz madde 8; h10d madde 4 istisna teyidi): KOL A: h07d madde 8 yesilse HARITA HAZIR hemen, sonra h04d, h10t; kol C araci ile; kol B: h10d bot kuyrukta
 24.12 01:44 | KOL A: HARITA HAZIR h07d 1aa6b4f7 (ZIP teslim/tek/h07d.zip, n270-avlu-olcum; tool 8/8, madde 1 ISTISNA bot 3/3 sizinti 0 kale 33/33)
 24.12 01:44 | KOL A: HARITA HAZIR h04d 1aa6b4f7 (tool 8/8 YESIL, UYARI 1 cift tool YESIL)
+24.12 01:44 | KOL A: HARITA HAZIR h10t 1aa6b4f7 (madde 2-8 YESIL, madde 1 ISTISNA onayli; sari avlu cizgisi basildi)
