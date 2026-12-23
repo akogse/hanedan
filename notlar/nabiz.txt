@@ -608,3 +608,4 @@
 24.12 00:25 | HARITA HAZIR h07d: ZIP /tmp/claude/s/046920413632/scratchpad/ko10/teslim/tek/h07d.zip (kontrol_raporu.md: 1-8 yesil, 6 G8h SARI = kol C N303 araci bekleniyor); push ad0bcb8c n270-avlu-olcum
 24.12 00:25 | HARITA HAZIR h03d: ZIP /tmp/claude/s/046920413632/scratchpad/ko10/teslim/tek/h03d.zip (kontrol_raporu.md: 1-8 yesil, 6 G8h SARI = kol C N303 araci bekleniyor); push ad0bcb8c n270-avlu-olcum
 24.12 00:25 | HARITA HAZIR h14t: ZIP /tmp/claude/s/046920413632/scratchpad/ko10/teslim/tek/h14t.zip (kontrol_raporu.md: 1-8 yesil, 6 G8h SARI = kol C N303 araci bekleniyor); push ad0bcb8c n270-avlu-olcum
+24.12 00:25 | HARITA HAZIR h15d: ZIP /tmp/claude/s/046920413632/scratchpad/ko10/teslim/tek/h15d.zip (kontrol_raporu.md: 1-8 yesil, 6 G8h SARI = kol C N303 araci bekleniyor); push ad0bcb8c n270-avlu-olcum
