@@ -50,7 +50,9 @@ def main():
                 from PIL import Image
                 im = Image.open(os.path.join(KOK, 'assets', O['img'] + '.webp')).convert('RGBA'); sx = im.width / O['w']; sy = im.height / O['h']
                 px = int((a['kapi']['x'] - O['x']) * sx); py = int((a['kapi']['y'] - O['y']) * sy)
-                if 0 <= px < im.width and 0 <= py < im.height and im.getpixel((px, py))[3] > 40: bulgu.append(f'{k}: kapi agzi on sur parcasi tarafindan ortuluyor')
+                import numpy as np
+                al = np.asarray(im)[:, :, 3] > 40; yy, xx = np.ogrid[:im.height, :im.width]; r = 24 * sx; dsk = (xx - px) ** 2 + (yy - py) ** 2 <= r * r
+                if 0 <= px < im.width and 0 <= py < im.height and dsk.sum() and al[dsk].mean() > 0.5: bulgu.append(f'{k}: kapi agzi on sur parcasi tarafindan ortuluyor (24 birim yaricapta %{100*al[dsk].mean():.0f} dolu)')
             except ImportError: pass
     for b in bulgu: print('BULGU', b)
     print(f'avlu kilidi: {len(d)} harita, {len(bulgu)} bulgu'); return 1 if bulgu else 0

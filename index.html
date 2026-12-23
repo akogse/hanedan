@@ -1498,6 +1498,22 @@ var zt = {
     tablo_stage2_tam_boyali: "assets/tablo_stage2_tam_boyali.webp?v=eb864320",
     tablo_stage2_tam_e: "assets/tablo_stage2_tam_e.webp?v=5e498966",
     tablo_stage2_tam_onsur: "assets/tablo_stage2_tam_onsur.webp?v=85701b7c",
+    tablo_stage10_donus_onsur: "assets/tablo_stage10_donus_onsur.webp?v=138673e4",
+    tablo_stage10_tam_onsur: "assets/tablo_stage10_tam_onsur.webp?v=ac111b02",
+    tablo_stage11_tam_onsur: "assets/tablo_stage11_tam_onsur.webp?v=b485c62c",
+    tablo_stage13_donus_onsur: "assets/tablo_stage13_donus_onsur.webp?v=461cb07f",
+    tablo_stage13_tam_onsur: "assets/tablo_stage13_tam_onsur.webp?v=d17d2914",
+    tablo_stage14_tam_onsur: "assets/tablo_stage14_tam_onsur.webp?v=fd8d259c",
+    tablo_stage15_donus_onsur: "assets/tablo_stage15_donus_onsur.webp?v=2ef75592",
+    tablo_stage15_tam_onsur: "assets/tablo_stage15_tam_onsur.webp?v=a90ebd9a",
+    tablo_stage2_donus_onsur: "assets/tablo_stage2_donus_onsur.webp?v=df1f9b65",
+    tablo_stage4_donus_onsur: "assets/tablo_stage4_donus_onsur.webp?v=d8b15c48",
+    tablo_stage5_tam_onsur: "assets/tablo_stage5_tam_onsur.webp?v=19c71950",
+    tablo_stage6_donus_onsur: "assets/tablo_stage6_donus_onsur.webp?v=e7823b90",
+    tablo_stage6_tam_onsur: "assets/tablo_stage6_tam_onsur.webp?v=ce4ecae2",
+    tablo_stage7_donus_onsur: "assets/tablo_stage7_donus_onsur.webp?v=7f7357e1",
+    tablo_stage7_tam_onsur: "assets/tablo_stage7_tam_onsur.webp?v=08acf926",
+    tablo_stage9_tam_onsur: "assets/tablo_stage9_tam_onsur.webp?v=78dc1420",
     tablo_stage3_tam_onsur: "assets/tablo_stage3_tam_onsur.webp?v=3fd2bfaf",
     tablo_stage4_tam_onsur: "assets/tablo_stage4_tam_onsur.webp?v=b7cf3632",
     tablo_stage3_tam: "assets/tablo_stage3_tam.webp?v=f53fa982",
@@ -14932,6 +14948,9 @@ var GENIS_ACIK = !1;
 var TABLO = {
   harita_stage1_donus: {
     img: "tablo_stage1_donus_yeni",
+    kaleHava: "gece",
+    kaleTint: 0xffffff,
+    kaleIsik: { doy: -0.14, kontrast: -0.12 },
     vOy: -128, // N236b: video 1536x1024 karesi bu resme 1,25x yakinlastirilmis orta kesit olarak oturur (resim 1920x1024 mantiksal; SIFT olcumu: olcek 1,25 ofset 0,-128)
     // DENEME (N220/N223, onaysiz): yeni donus resmi harita01_donus; yol/yuva/ankraj resimden (araclar/donus_deneme_uygula.py); canliya ALINMAZ.
     plakaBoyali: true,
@@ -14948,11 +14967,13 @@ var TABLO = {
   },
   harita_stage1_tam: {
     img: "tablo_stage1_tam_e",
+    kaleHava: null,
+    kaleTint: 0xeef6cd,
+    kaleIsik: { doy: 0.44, kontrast: -0.13 },
     // N212 DENEME: genis resim (harita01_tam_genis hizali; orta alan ORIJINAL piksel): ex=191 yan, ey=127 ust/alt (resim px); canliya ALINMAZ.
     // DENEME (N205, onaysız): yeni resim harita01_tam (ChatGPT, sabah sisi); yol/yuva resimden çıkarıldı (araclar/harita_baglama.py --resimden); canlıya ALINMAZ.
     plakaBoyali: true,
     // N205 DENEME: kale sprite tinti (araclar/kale_tint.py); canliya ALINMAZ.
-    kaleTint: 0xe5edd9,
     sw: 1536,
     sh: 1024,
     // N268 E v2: genisletilmis (3:2) tuval, orta alan ONAYLI ORIJINAL; ex/ey = genislesme.json TABLO_oneri; genis_resim/_y = her yana/ust-alta eklenen dunya birimi (kapi + video pad)
@@ -14983,7 +15004,8 @@ var TABLO = {
     y0: 160,
     // N270 (G10b): boyali avlu (resim kolunun avlu.json olcumu). ankraj = kopru ayagi (kapi ic yuzu), poli = avlu poligonu (dunya), kale = sprite genisligi, kapi = boyali kapi agzi (yol sonu, dusman hedefi),
     // yol = ankrajdan kapiya boyali dosemeli yaklasim noktalari, onsur = on sur/sutun resim parcasi (resmin kendi pikselleri; kale ve dusmanin USTUNE cizilir)
-    avlu: { ankraj: { x: 2158.9, y: 327.4 }, kale: 545, golge: { dx: 0.04, dy: 0, a: 0.5 }, kapi: { x: 2149.5, y: 364.9 }, yol: [{ x: 1905, y: 545 }, { x: 1990, y: 480 }, { x: 2027.6, y: 449.2 }], poli: [[1783.9, 70.5], [1868.2, 59.2], [2592, 36.8], [2592, 265.5], [2322, 265.5], [2233.9, 224.2], [2130.8, 196.1], [2046.4, 183], [1943.2, 149.2], [1830.8, 102.4]], onsur: { img: "tablo_stage2_tam_onsur", x: 1763.2, y: 63, w: 828.8, h: 348.8 } },
+    // dxOneri: 150 = B secenegi (kale avlu ortasinda); inceleyen secince dx: 150 yazilir (?avlu_dx= ile denenir)
+    avlu: { dxOneri: 150, ankraj: { x: 2158.9, y: 327.4 }, kale: 545, golge: { dx: 0.04, dy: 0, a: 0.5 }, kapi: { x: 2149.5, y: 364.9 }, yol: [{ x: 1905, y: 545 }, { x: 1990, y: 480 }, { x: 2027.6, y: 449.2 }], poli: [[1783.9, 70.5], [1868.2, 59.2], [2592, 36.8], [2592, 265.5], [2322, 265.5], [2233.9, 224.2], [2130.8, 196.1], [2046.4, 183], [1943.2, 149.2], [1830.8, 102.4]], onsur: { img: "tablo_stage2_tam_onsur", x: 1763.2, y: 63, w: 828.8, h: 348.8 } },
     // N272: gece varyanti (mavi) sahnede yapisik durdu; sicak gunduz sprite + isik.json onerisi tint (0x94919b) birlikte denendi, tablo ile uyumlu
     kaleHava: null,
     kaleIsik: { doy: -0.15, kontrast: -0.08 }, // N272: isik.json oneri doygunluk 0,79 kontrast 0,73; kontrast tam uygulaninca detay kayboldu (kareyle), yarisi alindi
@@ -15044,11 +15066,12 @@ var TABLO = {
   },
   harita_stage5_tam: {
     img: "tablo_stage5_tam_boyali",
+    kaleHava: null,
+    kaleTint: 0xddccc1,
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     sw: 1536,
     sh: 1024,
     y0: 160,
-    kaleTint: 0xcdc5c3,
     ey: 128,
     ex: 192,
     plakaBoyali: true,
@@ -15061,11 +15084,14 @@ var TABLO = {
   },
   harita_stage6_tam: {
     img: "tablo_stage6_tam_boyali",
+    avlu: { ankraj: { x: 2308.9, y: 393.0 }, kale: 336, kapi: { x: 2252.6, y: 449.2 }, yol: [{ x: 2140.1, y: 618.0 }], poli: [[2205.8, 243.0], [2374.5, 224.2], [2592.0, 224.2], [2592.0, 468.0], [2430.8, 486.8], [2346.4, 449.2], [2224.5, 393.0]], onsur: { img: "tablo_stage6_tam_onsur", x: 2100.8, y: 402.4, w: 455.6, h: 225.0 } },
+    kaleHava: "firtina",
+    kaleTint: 0xffffff,
+    kaleIsik: { doy: 0.03, kontrast: -0.12 },
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     sw: 1536,
     sh: 1024,
     y0: 160,
-    kaleTint: 0xd2e4e2,
     ey: 128,
     eyUst: 100,
     ex: 192,
@@ -15080,11 +15106,12 @@ var TABLO = {
   },
   harita_stage7_tam: {
     img: "tablo_stage7_tam_boyali",
+    kaleHava: null,
+    kaleTint: 0xecd2ca,
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     sw: 1536,
     sh: 1024,
     y0: 160,
-    kaleTint: 0xf9e4da,
     ey: 128,
     eyUst: 100,
     ex: 192,
@@ -15112,6 +15139,10 @@ var TABLO = {
   },
   harita_stage2_donus: {
     img: "tablo_stage2_donus_yeni",
+    avlu: { ankraj: { x: 2149.5, y: 243.9 }, kale: 554, kapi: { x: 2140.1, y: 294.5 }, yol: [{ x: 2121.4, y: 453.9 }], poli: [[1812.0, -24.3], [1924.5, -52.5], [2592.0, -52.5], [2592.0, 238.2], [2412.0, 251.4], [2243.2, 266.4], [2205.8, 251.4], [2074.5, 187.6], [1924.5, 135.1]], onsur: { img: "tablo_stage2_donus_onsur", x: 1774.5, y: 65.7, w: 817.5, h: 352.6 } },
+    kaleHava: "firtina",
+    kaleTint: 0xf6e9ff,
+    kaleIsik: { doy: -0.09, kontrast: -0.13 },
     vOy: -128, // N236b: video 1536x1024 karesi bu resme 1,25x yakinlastirilmis orta kesit olarak oturur (resim 1920x1024 mantiksal; SIFT olcumu: olcek 1,25 ofset 0,-128)
     // DENEME (N220/N223, onaysiz): yeni donus resmi harita02_donus; yol/yuva/ankraj resimden (araclar/donus_deneme_uygula.py); canliya ALINMAZ.
     plakaBoyali: true,
@@ -15128,6 +15159,9 @@ var TABLO = {
   },
   harita_stage3_donus: {
     img: "tablo_stage3_donus",
+    kaleHava: "kis",
+    kaleTint: 0xcaf3ff,
+    kaleIsik: { doy: 0.21, kontrast: -0.13 },
     sw: 1536,
     sh: 1024,
     y0: 160,
@@ -15156,11 +15190,14 @@ var TABLO = {
   },
   harita_stage6_donus: {
     img: "tablo_stage6_donus_boyali",
+    avlu: { ankraj: { x: 2337.0, y: 449.2 }, kale: 319, kapi: { x: 2280.8, y: 486.8 }, yol: [{ x: 2149.5, y: 589.9 }], poli: [[2224.5, 318.0], [2412.0, 308.6], [2592.0, 308.6], [2592.0, 514.9], [2468.2, 514.9], [2374.5, 468.0], [2243.2, 421.1]], onsur: { img: "tablo_stage6_donus_onsur", x: 2110.1, y: 396.8, w: 481.9, h: 232.5 } },
+    kaleHava: "kis",
+    kaleTint: 0xbdc1c3,
+    kaleIsik: { doy: -0.14, kontrast: -0.10 },
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     sw: 1536,
     sh: 1024,
     y0: 160,
-    kaleTint: 0xbfc5c8,
     ey: 128,
     ex: 192,
     plakaBoyali: true,
@@ -15175,6 +15212,8 @@ var TABLO = {
   },
   harita_stage7_donus: {
     img: "tablo_stage7_donus_boyali",
+    kaleHava: "gece",
+    kaleTint: 0xffffca,
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     sw: 1536,
     sh: 1024,
@@ -15186,7 +15225,6 @@ var TABLO = {
     alan: [-369, 979],
     eyUst: 100,
     spots: [b(976, -25), b(1304, -88), b(1576, -94), b(818, 110), b(1034, 328), b(1484, 290), b(267, 455), b(586, 526), b(749, 766), b(1038, 879)],
-    kaleHava: null,
     zor: 1.05,
     castle: b(89, 333),
     ankraj: b(89, 333),
@@ -15194,11 +15232,12 @@ var TABLO = {
   },
   harita_stage9_tam: {
     img: "tablo_stage9_tam_boyali",
+    kaleHava: null,
+    kaleTint: 0xdce8ff,
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     sw: 1536,
     sh: 1024,
     y0: 160,
-    kaleTint: 0xe2e9ff,
     ey: 128,
     ex: 192,
     kale: 440,
@@ -15214,13 +15253,16 @@ var TABLO = {
   },
   harita_stage10_tam: {
     img: "tablo_stage10_tam_boyali",
+    avlu: { ankraj: { x: 2055.8, y: 439.9 }, kale: 336, kapi: { x: 2037.0, y: 458.6 }, yol: [{ x: 1905.8, y: 618.0 }], poli: [[2018.2, 224.2], [2149.5, 186.8], [2299.5, 224.2], [2355.8, 318.0], [2318.2, 449.2], [2205.8, 505.5], [2074.5, 468.0], [1999.5, 393.0]], onsur: { img: "tablo_stage10_tam_onsur", x: 1787.6, y: 351.8, w: 534.4, h: 286.9 } },
+    kaleHava: null,
+    kaleTint: 0xddc6b4,
+    kaleIsik: { doy: 0.11, kontrast: -0.02 },
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     sw: 1536,
     sh: 1024,
     y0: 160,
     ey: 128,
-    kaleTint: 0xd7c7b3,
     ex: 192,
     kale: 440,
     plakaBoyali: true,
@@ -15232,11 +15274,14 @@ var TABLO = {
   },
   harita_stage11_tam: {
     img: "tablo_stage11_tam_boyali",
+    avlu: { ankraj: { x: 2074.5, y: 599.2 }, kale: 560, kapi: { x: 2031.4, y: 646.1 }, yol: [{ x: 1924.5, y: 768.0 }], poli: [[1868.2, 318.0], [2149.5, 289.9], [2487.0, 280.5], [2592.0, 318.0], [2592.0, 674.2], [2412.0, 683.6], [2149.5, 678.0], [2027.6, 618.0], [1943.2, 552.4]], onsur: { img: "tablo_stage11_tam_onsur", x: 1763.2, y: 516.8, w: 631.9, h: 271.9 } },
+    kaleHava: "gece",
+    kaleTint: 0xffffd7,
+    kaleIsik: { doy: 0.04, kontrast: -0.12 },
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     sw: 1536,
     sh: 1024,
     y0: 160,
-    kaleTint: 0xa1c3d2,
     ey: 128,
     ex: 192,
     plakaBoyali: true,
@@ -15252,12 +15297,13 @@ var TABLO = {
   },
   harita_stage14_tam: {
     img: "tablo_stage14_tam_boyali",
+    kaleHava: null,
+    kaleTint: 0xf6ffff,
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     sw: 1536,
     sh: 1024,
     y0: 160,
-    kaleTint: 0xd2e1ff,
     ey: 128,
     eyUst: 100,
     ex: 192,
@@ -15274,11 +15320,12 @@ var TABLO = {
   },
   harita_stage15_tam: {
     img: "tablo_stage15_tam_boyali",
+    kaleHava: null,
+    kaleTint: 0xf0ebb1,
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     sw: 1536,
     sh: 1024,
     y0: 160,
-    kaleTint: 0xdfe2ba,
     ey: 128,
     eyUst: 100,
     ex: 192,
@@ -15293,12 +15340,14 @@ var TABLO = {
   },
   harita_stage16_tam: {
     img: "tablo_stage16_tam_boyali",
+    kaleHava: "gece",
+    kaleTint: 0xffffff,
+    kaleIsik: { doy: 0.09, kontrast: -0.16 },
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     sw: 1536,
     sh: 1024,
     y0: 160,
-    kaleTint: 0xceb9fa,
     ey: 128,
     eyUst: 100,
     ex: 192,
@@ -15325,6 +15374,10 @@ var TABLO = {
   },
   harita_stage10_donus: {
     img: "tablo_stage10_donus_yeni",
+    avlu: { ankraj: { x: 2055.8, y: 500.8 }, kale: 420, kapi: { x: 1933.9, y: 557.1 }, yol: [{ x: 1830.8, y: 641.5 }], poli: [[1943.2, 228.9], [2074.5, 200.7], [2243.2, 210.1], [2374.5, 257.0], [2412.0, 360.1], [2355.8, 482.1], [2205.8, 547.7], [2074.5, 538.3], [1962.0, 510.2], [1905.8, 378.9]], onsur: { img: "tablo_stage10_donus_onsur", x: 1789.5, y: 255.1, w: 643.1, h: 397.6 } },
+    kaleHava: "kis",
+    kaleTint: 0xfbf6f6,
+    kaleIsik: { doy: -0.27, kontrast: -0.02 },
     vOy: -128, // N236b: video 1536x1024 karesi bu resme 1,25x yakinlastirilmis orta kesit olarak oturur (resim 1920x1024 mantiksal; SIFT olcumu: olcek 1,25 ofset 0,-128)
     // DENEME (N220/N223, onaysiz): yeni donus resmi harita10_donus; yol/yuva/ankraj resimden (araclar/donus_deneme_uygula.py); canliya ALINMAZ.
     plakaBoyali: true,
@@ -15353,11 +15406,13 @@ var TABLO = {
   },
   harita_stage12_donus: {
     img: "tablo_stage12_donus_genis",
+    kaleHava: "kis",
+    kaleTint: 0xf5faff,
+    kaleIsik: { doy: -0.11, kontrast: -0.10 },
     // N212 DENEME: genis resim (harita12_donus_genis hizali): ex=190, ey=126 ust, eyb=127 alt; canliya ALINMAZ.
     // DENEME (N195, onaysız): yeni resim tablo_stage12_donus_yeni4 (ChatGPT, 11c-1d); yol/yuva resimden çıkarıldı (araclar/harita_baglama.py --resimden); canlıya ALINMAZ.
     plakaBoyali: true,
     // N208 DENEME: kale ~%33 koyultuldu + soguk mavi-gri (kale_tint.py --oran=0.67 --guc=0.8; kale/cevre lum 1.10 -> 0.67); canliya ALINMAZ.
-    kaleTint: 0x8b8f96,
     zeminTint: 0xa0a8b4, // N208 DENEME: kale düzlüğü (parlak elips) soğuk mavi-gri, çevre kara karışır
     sw: 1536,
     sh: 1024,
@@ -15377,6 +15432,8 @@ var TABLO = {
   },
   harita_stage15_donus: {
     img: "tablo_stage15_donus_boyali",
+    kaleHava: "gece",
+    kaleTint: 0xffffe6,
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     sw: 1536,
     sh: 1024,
@@ -15389,7 +15446,6 @@ var TABLO = {
     alan: [-452, 600],
     eyUst: 100,
     spots: [b(794, -177), b(1111, -177), b(1405, -167), b(1696, -45), b(1776, 140), b(591, 281), b(1038, 401), b(1360, 416), b(1668, 375)],
-    kaleHava: null,
     zor: 0.7,
     castle: b(2093, 399),
     ankraj: b(2093, 399),
@@ -15408,6 +15464,9 @@ var TABLO = {
   },
   harita_stage99_tam: {
     img: "tablo_stage99_tam",
+    kaleHava: null,
+    kaleTint: 0xffffe0,
+    kaleIsik: { doy: 0.50, kontrast: -0.18 },
     sw: 1536,
     sh: 1024,
     y0: 160,
@@ -15422,6 +15481,9 @@ var TABLO = {
   },
   harita_kizilay_tam: {
     img: "tablo_kizilay_tam",
+    kaleHava: "gece",
+    kaleTint: 0xffff99,
+    kaleIsik: { doy: 0.50, kontrast: -0.19 },
     sw: 1536,
     sh: 1024,
     y0: 160,
@@ -15434,11 +15496,14 @@ var TABLO = {
   },
   harita_stage4_donus: {
     img: "tablo_stage4_donus_boyali",
+    avlu: { ankraj: { x: 2121.4, y: 464.2 }, kale: 503, kapi: { x: 2046.4, y: 520.5 }, yol: [{ x: 1952.6, y: 552.4 }], poli: [[2055.8, 318.0], [2130.8, 271.1], [2299.5, 224.2], [2592.0, 214.9], [2592.0, 524.2], [2468.2, 514.9], [2224.5, 496.1], [2130.8, 486.8]], onsur: { img: "tablo_stage4_donus_onsur", x: 1875.8, y: 235.5, w: 716.2, h: 421.9 } },
+    kaleHava: "gece",
+    kaleTint: 0xffffff,
+    kaleIsik: { doy: -0.13, kontrast: -0.05 },
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     sw: 1536,
     sh: 1024,
     y0: 160,
-    kaleTint: 0xf6ffd9,
     ey: 128,
     ex: 192,
     kale: 440,
@@ -15478,13 +15543,16 @@ var TABLO = {
   },
   harita_stage13_tam: {
     img: "tablo_stage13_tam_boyali",
+    avlu: { ankraj: { x: 2074.5, y: 280.5 }, kale: 306, kapi: { x: 1990.1, y: 364.9 }, yol: [{ x: 1868.2, y: 486.8 }], poli: [[1924.5, 55.5], [2074.5, 36.8], [2243.2, 64.9], [2337.0, 130.5], [2299.5, 261.8], [2187.0, 299.2], [2074.5, 308.6], [1999.5, 280.5], [1943.2, 186.8]], onsur: { img: "tablo_stage13_tam_onsur", x: 1819.5, y: 181.1, w: 491.2, h: 288.8 } },
+    kaleHava: "gece",
+    kaleTint: 0xffffbd,
+    kaleIsik: { doy: -0.17, kontrast: -0.04 },
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     sw: 1536,
     sh: 1024,
     y0: 160,
     ey: 128,
-    kaleTint: 0xbabab5,
     ex: 192,
     plakaBoyali: true,
     paths: [[b(-288, 49), b(-280, 51), b(-273, 52), b(-263, 53), b(-252, 54), b(-241, 56), b(-230, 57), b(-219, 58), b(-208, 59), b(-197, 60), b(-185, 61), b(-174, 62), b(-163, 63), b(-152, 65), b(-141, 66), b(-130, 68), b(-119, 69), b(-107, 71), b(-96, 72), b(-85, 73), b(-74, 74), b(-63, 75), b(-51, 76), b(-40, 77), b(-29, 77), b(-18, 77), b(-6, 78), b(5, 78), b(16, 77), b(27, 77), b(39, 77), b(50, 77), b(61, 77), b(72, 77), b(83, 78), b(95, 79), b(106, 80), b(117, 81), b(128, 81), b(140, 81), b(151, 82), b(162, 82), b(173, 82), b(185, 82), b(196, 82), b(207, 81), b(218, 81), b(230, 81), b(241, 80), b(252, 80), b(263, 79), b(275, 79), b(286, 78), b(297, 78), b(308, 78), b(320, 78), b(331, 78), b(342, 78), b(353, 78), b(365, 77), b(376, 77), b(387, 77), b(398, 76), b(409, 76), b(421, 76), b(432, 77), b(443, 77), b(454, 77), b(466, 78), b(477, 78), b(488, 79), b(499, 79), b(511, 80), b(522, 82), b(532, 85), b(543, 88), b(554, 92), b(564, 96), b(574, 101), b(584, 106), b(594, 111), b(604, 117), b(613, 123), b(622, 130), b(630, 138), b(638, 145), b(646, 154), b(652, 163), b(658, 172), b(664, 182), b(668, 192), b(672, 203), b(676, 213), b(678, 224), b(680, 235), b(681, 246), b(682, 258), b(683, 269), b(683, 280), b(683, 291), b(683, 303), b(683, 314), b(684, 325), b(685, 336), b(686, 347), b(687, 358), b(690, 369), b(693, 380), b(696, 391), b(700, 401), b(705, 412), b(710, 422), b(715, 432), b(721, 441), b(727, 450), b(734, 459), b(741, 468), b(749, 476), b(758, 483), b(767, 490), b(776, 496), b(786, 501), b(796, 506), b(806, 510), b(817, 514), b(827, 518), b(838, 521), b(849, 524), b(860, 526), b(871, 528), b(882, 529), b(893, 531), b(904, 532), b(916, 534), b(927, 536), b(938, 537), b(949, 539), b(960, 541), b(971, 543), b(982, 545), b(993, 547), b(1004, 549), b(1015, 552), b(1026, 555), b(1037, 559), b(1047, 563), b(1057, 568), b(1067, 573), b(1076, 579), b(1085, 586), b(1094, 593), b(1101, 601), b(1108, 610), b(1114, 619), b(1119, 629), b(1123, 639), b(1127, 650), b(1129, 661), b(1131, 672), b(1132, 683), b(1133, 694), b(1133, 705), b(1133, 717), b(1133, 728), b(1133, 739), b(1132, 750), b(1131, 762), b(1131, 773), b(1130, 784), b(1129, 795), b(1129, 806), b(1130, 818), b(1131, 829), b(1133, 840), b(1136, 850), b(1140, 861), b(1144, 871), b(1149, 882), b(1154, 891), b(1160, 901), b(1167, 910), b(1174, 918), b(1182, 926), b(1190, 934), b(1199, 941), b(1208, 948), b(1217, 954), b(1227, 959), b(1237, 965), b(1247, 969), b(1257, 973), b(1268, 977), b(1279, 981), b(1290, 983), b(1301, 986), b(1312, 987), b(1323, 988), b(1334, 989), b(1345, 989), b(1357, 989), b(1368, 989), b(1379, 989), b(1390, 989), b(1401, 989), b(1413, 988), b(1424, 987), b(1435, 986), b(1446, 984), b(1457, 981), b(1468, 978), b(1478, 974), b(1488, 970), b(1498, 965), b(1508, 959), b(1517, 953), b(1526, 946), b(1535, 939), b(1543, 931), b(1550, 923), b(1557, 914), b(1563, 905), b(1569, 895), b(1573, 885), b(1577, 874), b(1579, 863), b(1581, 852), b(1582, 841), b(1583, 830), b(1583, 819), b(1583, 807), b(1583, 796), b(1583, 785), b(1583, 774), b(1583, 762), b(1583, 751), b(1584, 740), b(1584, 729), b(1585, 718), b(1587, 706), b(1588, 695), b(1591, 684), b(1594, 674), b(1598, 663), b(1602, 653), b(1607, 643), b(1613, 633), b(1619, 624), b(1626, 615), b(1634, 607), b(1642, 599), b(1650, 591), b(1658, 584), b(1667, 577), b(1676, 570), b(1685, 564), b(1695, 558), b(1705, 553), b(1715, 548), b(1725, 543), b(1735, 539), b(1746, 534), b(1756, 530), b(1767, 526), b(1777, 522), b(1788, 519), b(1799, 515), b(1809, 511), b(1820, 508), b(1830, 504), b(1840, 500), b(1849, 497), b(1862, 491)]],
@@ -15496,6 +15564,10 @@ var TABLO = {
   },
   harita_stage13_donus: {
     img: "tablo_stage13_donus_yeni",
+    avlu: { ankraj: { x: 2059.5, y: 277.6 }, kale: 326, kapi: { x: 1975.1, y: 362.0 }, yol: [{ x: 1853.2, y: 483.9 }], poli: [[1909.5, 52.6], [2059.5, 33.8], [2228.2, 61.9], [2322.0, 127.6], [2284.5, 258.9], [2172.0, 296.4], [2059.5, 305.8], [1984.5, 277.6], [1928.2, 183.9]], onsur: { img: "tablo_stage13_donus_onsur", x: 1819.5, y: 180.1, w: 481.9, h: 286.9 } },
+    kaleHava: "gece",
+    kaleTint: 0xffffff,
+    kaleIsik: { doy: -0.32, kontrast: 0.02 },
     vOy: -128, // N236b: video 1536x1024 karesi bu resme 1,25x yakinlastirilmis orta kesit olarak oturur (resim 1920x1024 mantiksal; SIFT olcumu: olcek 1,25 ofset 0,-128)
     // DENEME (N220/N223, onaysiz): yeni donus resmi harita13_donus; yol/yuva/ankraj resimden (araclar/donus_deneme_uygula.py); canliya ALINMAZ.
     plakaBoyali: true,
@@ -24964,7 +25036,7 @@ class Rs extends Phaser.Scene {
       }
       let F = ank ? { x: ank.x, y: ank.y } : P0.at(Math.max(0, dF)),
         AV = TB?.avlu && !N270AVLU.kapali ? TB.avlu : null;
-      if (AV) ((ayna = !1), (KF = KOPRU_AYAK), (KK = KALE_KAPI), (G = N270AVLU.g || AV.kale), (F = { x: AV.ankraj.x + N270AVLU.dx, y: AV.ankraj.y }));
+      if (AV) ((ayna = !1), (KF = KOPRU_AYAK), (KK = KALE_KAPI), (G = N270AVLU.g || AV.kale), (F = { x: AV.ankraj.x + (N270AVLU.dx || AV.dx || 0), y: AV.ankraj.y }));
       if (!AV && !ayna && F.x + (1 - KF[0]) * G > sag) G = Math.max(440, (sag - F.x) / (1 - KF[0]));
       if (!AV && ayna && F.x - KF[0] * G < sol) G = Math.max(440, (F.x - sol) / KF[0]);
       let D = AV ? { x: AV.kapi.x, y: AV.kapi.y } : { x: F.x + (KK[0] - KF[0]) * G, y: F.y + (KK[1] - KF[1]) * G },
