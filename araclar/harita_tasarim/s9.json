@@ -1156,5 +1156,6 @@
  "yuva_bot_kanit": "bot32 bolum 19+20 (11 yuva, donus, iki kol; yeni alt kol 3072 birim sag alttan): normal --sadece=1,3 --hepsi 3 tohum (0,1,2) 4/4 gecti (dengeli 28/28, zirh 28/28); zorK 1.5 ayni 3 tohum 4/4 gecti (kale 28/28)",
  "kavis_esik": 65,
  "resimden_yol": true,
- "g8b_esik_gerekce": "N245: onayli resim (harita09_tam.png) yolu yeniden cizilemez: sol alt kanca donusu resimde yaricap ~74 birim; kavis esigi bu harita icin 65 (inceleyen onayi gerekir)"
+ "g8b_esik_gerekce": "N245: onayli resim (harita09_tam.png) yolu yeniden cizilemez: sol alt kanca donusu resimde yaricap ~74 birim; kavis esigi bu harita icin 65 (inceleyen onayi gerekir)",
+ "yuva_y_max": 820
 }

@@ -276,30 +276,91 @@
  "bant_guvenli": {
   "uygun": true,
   "ymin": 63,
-  "ymax": 819,
-  "T": 120.0,
+  "ymax": 747,
+  "T": 200.0,
   "oran": {
    "21:9": {
     "izin_birim": 891,
-    "span_birim": 876,
+    "span_birim": 884,
     "asan_px": 0,
     "uygun": true,
-    "en_alt_yuva": 10,
+    "yasak_uyari": true,
+    "en_alt_yuva": 2,
     "en_alt_xy": [
-     1615,
-     819
+     571,
+     747
+    ],
+    "yasak_alan": [
+     {
+      "yuva": 2,
+      "xy": [
+       571,
+       747
+      ],
+      "alan": "buyu_dugmeleri"
+     }
     ]
    },
    "19,5:9": {
     "izin_birim": 960,
-    "span_birim": 876,
+    "span_birim": 884,
     "asan_px": 0,
     "uygun": true,
-    "en_alt_yuva": 10,
+    "yasak_uyari": true,
+    "en_alt_yuva": 2,
     "en_alt_xy": [
-     1615,
-     819
+     571,
+     747
+    ],
+    "yasak_alan": [
+     {
+      "yuva": 2,
+      "xy": [
+       571,
+       747
+      ],
+      "alan": "buyu_dugmeleri"
+     }
     ]
+   }
+  },
+  "uyari_T316": {
+   "uygun": false,
+   "oran": {
+    "21:9": {
+     "asan_px": 95.2,
+     "yasak_alan": [
+      {
+       "yuva": 2,
+       "xy": [
+        571,
+        747
+       ],
+       "alan": "buyu_dugmeleri"
+      },
+      {
+       "yuva": 7,
+       "xy": [
+        571,
+        591
+       ],
+       "alan": "buyu_dugmeleri"
+      }
+     ]
+    },
+    "19,5:9": {
+     "asan_px": 32.7,
+     "yasak_alan": [
+      {
+       "yuva": 2,
+       "xy": [
+        571,
+        747
+       ],
+       "alan": "buyu_dugmeleri"
+      }
+     ]
+    }
    }
   }
  },
@@ -383,9 +444,9 @@
  },
  "ihlal": [],
  "sure_sn": {
-  "yol_arazi": 0.02,
-  "yuva_yerlestirme": 3.76,
-  "olcum": 2.38,
-  "aday_yuva": 1232
+  "yol_arazi": 0.0,
+  "yuva_yerlestirme": 3.52,
+  "olcum": 2.83,
+  "aday_yuva": 1140
  }
 }
