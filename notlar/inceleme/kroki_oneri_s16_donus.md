@@ -28,3 +28,6 @@ Yol halkasi (x 540..1450) ve tahtin ortada olmasi: plaka alani (x 523..1781) ici
 
 ## N254(3) / secenek 2 sonucu (deneme 6-8, halka ICINDEN kisa kol)
 Kol alt tabandan baslayip halka ic bosluğundan tahta (1470,668) dogru girer; G8e alt %73-77, G8g/G8h/bant temiz, yuva 11-12. Bot bolum 32 NORMAL (tohum 0, dengeli/zirh): d6 (11 yuva) 13/16 + 13/16; d7 (12 yuva) 15/16 + 14/16; d8 (12 yuva) 13/16 + 15/16. Hicbiri gecmedi (kale 0/37). Alt kenar kolu: 4/16'dan iyilesti ama sart (3 tohum normal+zorK1.5 gecis) saglanmadi. 8 deneme kullanildi (2 kaldi); N256 geregi agir islem durduruldu. Spec/yuva son hali: d8 (kayitlar k5/s16_*_d6/d7). ZIP yok.
+
+## N267: B+ + yasak alan uyumlu yeniden yerlestirme (deneme 9/10)
+Kol: d8 gecisi (halka ici). Yuva B+ (0,8, gx=397) + yasak alanlar (ekran uzayi, araclar/bplus_bant.py) 3 ekranda temiz, yuva_y_max kalkti (spec bplus_anahtar:stage16_donus). 11 yuva: (523,183),(1459,819),(907,663),(835,231),(1087,207),(655,615),(1267,315),(1711,771),(727,783),(1291,579),(1195,819); G8c okcu payi min %8.8, G8e alt %77, G8g/G8h/SERT mesafe temiz (--olc IHLAL yok). Bot (bolum 32 normal+zorK1.5, 3 tohum) kuyrukta (s16_donus, sira sonunda). Onceki bot (d8 12 yuva, eski yerlesim): 13-15/16 dalga, kale 0/37.

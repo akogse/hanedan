@@ -804,5 +804,6 @@
  "kavis_esik": 100,
  "resimden_yol": true,
  "g8b_esik_gerekce": "N245: onayli resim (harita16_tam.png) halka yolu yeniden cizilemez: kavis esigi 100 (resim yolu ~110-124)",
- "yuva_y_max": 830
+ "bplus_anahtar": "stage16_donus",
+ "yuva_bot_kanit": "BEKLIYOR: B+ layout (11 yuva) bolum 32 bot"
 }

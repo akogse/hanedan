@@ -6,7 +6,7 @@
   "kavis": 111,
   "giris": [
    [
-    8.5,
+    8.7,
     5.1
    ],
    [
@@ -19,7 +19,7 @@
   "alan": 94,
   "avlu": 4.4,
   "yuva": 0,
-  "yuva_sayi": 12,
+  "yuva_sayi": 11,
   "ihlal": {
    "giris": 0,
    "uzunluk": 0,
@@ -32,27 +32,27 @@
   },
   "toplam": 0
  },
- "yuva_sayisi": 12,
+ "yuva_sayisi": 11,
  "yuva_gereksiz": 0,
  "yuva_cakisan": 0,
- "okcu_pay_min": 10.2,
- "okcu_pay_ort": 14.0,
+ "okcu_pay_min": 8.8,
+ "okcu_pay_ort": 13.0,
  "kollar": [
   {
    "kol": "ana",
    "uzunluk": 3073,
    "uzun_W": 1.6,
-   "ilk_menzile_birim": 769,
-   "sn_hizli135": 5.7,
-   "sn_yavas58": 13.3
+   "ilk_menzile_birim": 781,
+   "sn_hizli135": 5.8,
+   "sn_yavas58": 13.5
   },
   {
    "kol": "alt",
    "uzunluk": 1806,
    "uzun_W": 0.94,
-   "ilk_menzile_birim": 576,
-   "sn_hizli135": 4.3,
-   "sn_yavas58": 9.9
+   "ilk_menzile_birim": 570,
+   "sn_hizli135": 4.2,
+   "sn_yavas58": 9.8
   }
  ],
  "yaklasma": {
@@ -177,6 +177,26 @@
   "8_ucan_odak_yol_mesafe": 186,
   "8_ihlal": false
  },
+ "kule_komsu": {
+  "uygun": true,
+  "ihlal": [],
+  "uyari_gorunurluk": [],
+  "tepe_tasma": [
+   {
+    "yuva": 1,
+    "y": 183
+   },
+   {
+    "yuva": 4,
+    "y": 231
+   },
+   {
+    "yuva": 5,
+    "y": 207
+   }
+  ],
+  "kural": "|dx|<60 ise |dy|>=150-24*|dx|/60"
+ },
  "g8g": {
   "min_birim": 163,
   "min_px": 86.9,
@@ -189,33 +209,21 @@
  },
  "bant_guvenli": {
   "uygun": true,
-  "ymin": 39,
-  "ymax": 819,
-  "T": 120.0,
-  "oran": {
-   "21:9": {
-    "izin_birim": 937,
-    "span_birim": 900,
-    "asan_px": 0,
-    "uygun": true,
-    "en_alt_yuva": 7,
-    "en_alt_xy": [
-     1207,
-     819
-    ]
+  "bplus": {
+   "844x390": {
+    "zoom": 0.754,
+    "bad": []
    },
-   "19,5:9": {
-    "izin_birim": 1009,
-    "span_birim": 900,
-    "asan_px": 0,
-    "uygun": true,
-    "en_alt_yuva": 7,
-    "en_alt_xy": [
-     1207,
-     819
-    ]
+   "667x375": {
+    "zoom": 0.703,
+    "bad": []
+   },
+   "1050x450": {
+    "zoom": 0.813,
+    "bad": []
    }
-  }
+  },
+  "oran": {}
  },
  "g8h": {
   "uygun": true,
@@ -246,16 +254,16 @@
   "a_marj_tamam": false,
   "a_40px_yukari_kayma_guvenli": false,
   "b_kule_kutusu_odak_kesisen_plaka": [
-   11
+   3
   ],
   "b_kule_kutusu_yol_ortulen_plaka": [
    2,
-   3,
+   4,
    5,
    6,
    7,
    8,
-   9
+   11
   ],
   "c_kale_tint": "kale_hava=firtina: istemde castle will be tinted by the game",
   "i_g9b_cumle": "istem.md uretiminde FORBIDDEN bolumunde G9b cumlesi sabit (kontrol: zip_yap/uret sonrasi istem.md icinde aranir)",
@@ -283,9 +291,9 @@
  },
  "ihlal": [],
  "sure_sn": {
-  "yol_arazi": 0.01,
-  "yuva_yerlestirme": 2.3,
-  "olcum": 1.72,
-  "aday_yuva": 903
+  "yol_arazi": 0.0,
+  "yuva_yerlestirme": 0.0,
+  "olcum": 1.46,
+  "aday_yuva": -1
  }
 }
