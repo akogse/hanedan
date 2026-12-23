@@ -108,15 +108,15 @@
  "avlu_kesik": "tam tam ile ayni yerlesim; isaretli kareden dogrula",
  "kapi": {
   "merkez_px": [
-   286,
-   341
+   280,
+   334
   ],
   "merkez_dunya": [
-   248.2,
-   207.4
+   237.0,
+   194.2
   ],
-  "genislik_px": 52,
-  "genislik_dunya": 98,
+  "genislik_px": 44,
+  "genislik_dunya": 82,
   "yon_disari": "sol-asagi",
   "dis_nokta_px": [
    230,
@@ -189,11 +189,11 @@
  ],
  "oneri": {
   "ankraj_px": [
-   284,
+   280,
    307
   ],
   "ankraj_dunya": [
-   244.2,
+   236.2,
    142.8
   ],
   "kale_G_dunya": 440,
@@ -251,16 +251,16 @@
    "ayak_izi_poligon_icinde": 0.75
   },
   "kale_oneri": {
-   "x": 244.2,
+   "x": 236.2,
    "y": 142.8,
    "G": 440,
    "ankraj_dunya": [
-    244.2,
+    236.2,
     142.8
    ],
    "ayak_izi_taban": 0.99,
    "ayak_izi_genis": 0.98,
-   "kapiya_uzaklik": 65.0,
+   "kapiya_uzaklik": 51.0,
    "resim_icinde": true,
    "bant_a_b_oneri": [
     -388,

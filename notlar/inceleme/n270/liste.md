@@ -90,7 +90,7 @@ Kapi agzi merkezi bu turda resimde 1:1 yeniden olculdu (koordinat izgarali kirpm
 |---|---|---|---|---|---|---|---|
 | stage5_tam | [684, 676] | 44 | 1 | 992.0,834.0,440 | 0.99/0.8 | [-189, 892.0] | True |
 | stage7_tam | [293, 343] | 52 | 11 | 284.2,150.8,440 | 0.99/0.99 | [-388, 956] | False |
-| stage7_donus | [286, 341] | 52 | 23 | 244.2,142.8,440 | 0.99/0.98 | [-388, 954] | False |
+| stage7_donus | [280, 334] | 44 | 11 | 244.2,142.8,440 | 0.99/0.98 | [-388, 954] | False |
 | stage14_tam | [1088, 668] | 44 | 14 | 1878.8,694.2,440 | 0.98/0.99 | [-336, 752.2] | True |
 | stage15_tam | [1268, 566] | 44 | 9 | 2149.2,578.8,440 | 0.98/0.99 | [-313, 761] | False |
 | stage15_donus | [1287, 402] | 40 | 1 | 2224.2,279.8,400 | 0.97/0.67 | [-471, 491] | False |
@@ -103,3 +103,4 @@ Kapi agzi merkezi bu turda resimde 1:1 yeniden olculdu (koordinat izgarali kirpm
 
 Ayak izi: kale sprite alt %38 (taban) ve alt %65 (genis) alfa piksellerinin avlu_poligon_dunya icinde orani; ikisi >=0.60, sprite tamami resim icinde (12 dunya pay), kapiya uzaklik <=0.6 G. Isaretli kareler: notlar/inceleme/n270/<harita>/kale_oneri_isaretli.jpg (yesil=avlu poligonu, camgobegi=kapi, kirmizi=kopru ayagi, yari seffaf=onerilen kale).
 Not: avlu.json kale_oneri_olcum alani araclar/n270_kale.py ile yazilir; n270_avlu.py yeniden calisirsa n270_kale.py de yeniden calistirilmali.
+stage7_donus kapi merkezi (280,334) w44: maske doluluk 11 %.

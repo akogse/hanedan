@@ -204,3 +204,5 @@ for _k, _c, _w in (('stage5_tam', (686, 684), 60), ('stage7_tam', (282, 335), 70
 
 for _k, _c, _w in (('stage5_tam', (684, 676), 44), ('stage7_tam', (293, 343), 52), ('stage7_donus', (286, 341), 52), ('stage14_tam', (1088, 668), 44), ('stage15_tam', (1268, 566), 44), ('stage15_donus', (1287, 402), 40)):
     SPEC[_k]['kapi']['c'] = _c; SPEC[_k]['kapi']['w'] = _w
+
+SPEC['stage7_donus']['kapi']['c'] = (280, 334); SPEC['stage7_donus']['kapi']['w'] = 44
