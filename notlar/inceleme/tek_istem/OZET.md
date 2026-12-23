@@ -17,7 +17,7 @@ Avlu ihtiyacı (kol B formülü): G = 0,9 x G_hedef; ayak izi 0,90G x derinlik 0
 | kategori | haritalar | sayı |
 |---|---|---|
 | TEMİZ, hiçbir şey gerekmez | h01t, h02t (yuva karar inceleyende; avlu artık G_max 685 = G_hedef 685), h01d, h02d | 4 |
-| KOD-YALNIZ | h99, kızılay (kol C: yan şerit seritYok bayrağıyla çözüldü, E resmi gerekmez; kol B kartı 'E gerekir' diyor: ÇELİŞKİ, inceleyen karar; E hakkı gerekmezse E_grup5'ten 2 resim düşer) | 2 |
+| KOD-YALNIZ | h99, kızılay (kol C: yan şerit seritYok bayrağıyla çözüldü, yan şerit seritYok ile çözüldü ama h99 için ÜST BANT >=45 dünya br dikey E gerekir (n289/h99_dikey_E.md: 1050x450'de plaka HUD'a taşıyor) -> h99 E hakkı GEREKİR; kızılay için yan şerit E'si kol B kartında; kızılay seritYok ile çözülebilirse E düşer: inceleyen karar) | 2 |
 | YENİ RESİM BEKLİYOR | h08t, h12t, h05d, h08d, h09d, h11d, h14d, h16d | 8 |
 | BİRLEŞİK TEK İSTEM, E HENÜZ YOK (İLK üretim) | h03d (yuva+E), h07d (yuva+E), h07t (yuva+E), h09t (yuva+E), h14t (yuva+E) | 5 |
 | YUVA/AVLU DÜZELTMESİ, E zaten üretilmiş/yolda (İKİNCİ ÜRETİM) | h03t (yuva+avlu küçük), h05t (yuva+avlu), h06t (yuva+avlu), h06d (yuva+avlu), h12d (yuva), h16t (yuva+zemin), h04d (yuva, E yolda), h15d (yuva, E yolda), h10t, h11t, h15t, h10d, h13t, h13d (bu 6: YALNIZ avlu/konum), h04t (yuva TEMİZ, avlu küçük 0,88: opsiyonel) | 15 |
