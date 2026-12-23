@@ -1,0 +1,200 @@
+{
+ "h09t_844x390": {
+  "ad": "h09t_844x390",
+  "sid": 17,
+  "m1_acilis": {
+   "plaka_hud_alt": [
+    [
+     6,
+     30.7
+    ],
+    [
+     7,
+     73.5
+    ],
+    [
+     8,
+     85.5
+    ],
+    [
+     9,
+     73.5
+    ],
+    [
+     10,
+     81.7
+    ],
+    [
+     11,
+     77.9
+    ]
+   ],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [
+    [
+     1,
+     2.2
+    ],
+    [
+     2,
+     5.4
+    ]
+   ],
+   "hud_dugme": [
+    [
+     6,
+     [
+      642,
+      333,
+      823,
+      381
+     ]
+    ],
+    [
+     7,
+     [
+      110,
+      330,
+      164,
+      384
+     ]
+    ]
+   ],
+   "yan_tasma": []
+  },
+  "G": {
+   "w": 843.90625,
+   "h": 390,
+   "castle": [
+    103.3081814236111,
+    235.41468098958336,
+    232.23830295138887,
+    364.34480251736113
+   ],
+   "paths": [
+    [
+     [
+      0.046875,
+      96.4045681423611
+     ],
+     [
+      145.33440326618202,
+      332.0674049404887
+     ]
+    ]
+   ],
+   "boss": false,
+   "hudz": [
+    [
+     468,
+     1,
+     521,
+     55
+    ],
+    [
+     522,
+     1,
+     576,
+     55
+    ],
+    [
+     25,
+     305,
+     86,
+     367
+    ],
+    [
+     110,
+     330,
+     164,
+     384
+    ],
+    [
+     167,
+     330,
+     221,
+     384
+    ],
+    [
+     642,
+     333,
+     823,
+     381
+    ],
+    [
+     20,
+     74,
+     60,
+     114
+    ]
+   ]
+  },
+  "m3_kale": {
+   "kutu": [
+    103,
+    235,
+    232,
+    364
+   ],
+   "hud_alt_girdi": 28.5,
+   "hud_ust_girdi": 0,
+   "ekran_disi": false
+  },
+  "m2_yol_uclari": [
+   {
+    "giris": [
+     0,
+     96
+    ],
+    "cikis": [
+     145,
+     332
+    ],
+    "giris_gorunur": true,
+    "giris_hud": false
+   }
+  ],
+  "m1_gorunen": {
+   "ort": 0.997,
+   "min": 0.968,
+   "tepe_min": 1
+  },
+  "m6_dokunma": {
+   "n": 11,
+   "plaka_gorunen_dogru": 6,
+   "tepe_gecerli": 11,
+   "tepe_dogru": 9
+  },
+  "m4_menu_tasma": {
+   "en_cok": 0,
+   "taşan": [],
+   "not_": "[sol,ust,sag,alt] px; menu bileşenlerinin sınırı, ekran dışına çıkan px"
+  },
+  "m278": {
+   "ornek": 5293,
+   "hud": 466,
+   "band": 488,
+   "boss_ornek": 0,
+   "boss_arkada": 0,
+   "kahraman_plakada": 0,
+   "asker_plakada": 0,
+   "asker_ornek": 24,
+   "boss_gorundu": false,
+   "son": {
+    "idx": 8,
+    "tot": 9,
+    "kalan": 136,
+    "bitti": false
+   }
+  },
+  "hata": []
+ }
+}

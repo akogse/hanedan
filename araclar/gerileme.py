@@ -56,6 +56,11 @@ var('reklam_demo_magazada_yok', 'N165: magaza derlemesinde Demo reklam penceresi
 var('can_bari_tepede', 'Can barı sabit yükseklikteydi; büyük figürlerin (Garrik, askerler) kafasını örtüyordu', r'figurUstu\(s\.view, s\.body', r'figurUstu\(s\.view, s\.img', yer=r'drawBars\(\) \{')
 yok('can_bari_sabit_boy', 'Aynı kusur: bar yüksekliği birime göre elle yazılmış sayı', r's\.y - \(s\.boss \?', r's\.y - \(a \?', yer=r'drawBars\(\) \{')
 
+var('kule_dokunma_resme_gore', 'N249: kule dokunma bölgesi sabit kutuydu (±80 x -172..+70) ve ilk dizin kazanıyordu; sık yuvada üstteki kule alttakinin dokunuşunu çalıyor, 370 birimlik kulenin tepesi dokunulmuyordu. Şimdi resim boyuna göre, en öndeki (en büyük y) aday seçilir',
+    r'Math\.min\(0\.46 \* sp\.displayWidth, 105\)', r'sp\.originY \* sp\.displayHeight', r'let p = s\.y \* 1000 \+ i', yer=r'hitTower\(e, t\) \{')
+yok('kule_dokunma_ilk_dizin', 'N249: hitTower findIndex ile ilk dizini seçmemeli (üstteki yuvanın kulesi alttakinin dokunuşunu çalar)', r'findIndex\(\(s\) => s && Math\.abs\(s\.x - e\)', yer=r'hitTower\(e, t\) \{')
+
+var('dalga_dugmesi_yuva_oncelik', 'N255: Dalgayı Başlat düğmesinin dokunma alanı altındaki yuva/kule dokunmasını yutuyordu (h09 yuva 6: menü yerine dalga başlıyordu); çakışmada yuva/kule öncelikli', r'b\.hitTower\(wp\.x, wp\.y\) >= 0 \|\| b\.hitSpot\(wp\.x, wp\.y\) >= 0\) return void b\.tap', yer=r'buildWaveButton\(\) \{')
 # ---------------------------------------------------------------- pencereler, tween, doku
 var('brifing_tween_hedefsiz', 'Brifingde durdurulmuş tween (targets yok) hata paneli açıyordu', r'getTweens\(\)\.forEach\(\(tw\) => tw\.targets\?\.some\(')
 yok('brifing_tween_hedefsiz_2', 'Aynı kusur: hedefsiz tween korumasız geziliyor', r'tw\.targets\.(some|every|forEach|map)\(')
