@@ -1,3 +1,5 @@
+# Bot kaniti (NOT N268: _dp_* satirlari (h14d_v2, h12t_v1, h08t_v1) duzeltme PAKETI 1 oneri yuvalariyla kosuldu, YANLIS dizi; dogru dizi = paket 2 karari (resmin gercek plakalari, h09/s7 paket 2 hareketi): yeniden kosulacak, satirlar _dp2_*)
+
 # Bot kaniti: duzeltme paketi 1 (otomatik, k5/kanit.py; RAM sinir %85, tek kosu sirayla)
 
 Hucre: GECTI/KALDI kale dalga. Mod z1.0 normal, z1.5 zorK 1.5; tohum 0/1/2; strateji dengeli/zirh.
