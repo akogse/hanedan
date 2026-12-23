@@ -484,3 +484,4 @@
 23.12 20:02 | N280 h11t TEMIZ: plakalar %7-23 yolda, yol %84: n280/stage11_tam.jpg
 23.12 20:02 | N280 h12d SORUNLU: resimde ust-solda ETIKETSIZ 12. plaka (TABLO'da yok; yola 244 br, yuva 2'ye cakisik): resim duzeltmesine SIL; TABLO'ya eklenmez: n280/stage12_donus.jpg
 23.12 20:02 | N280 h15t TEMIZ: yol %80 kapsanir, plakalar %6-25, sol-ust giris kosusu kabul: n280/stage15_tam.jpg
+23.12 20:02 | N280 h16t SORUNLU: iki plaka 0% (sag-ust kemik kapi yani ve taht onu) yolu gormuyor; sol-alt giris + kale onu viraj yesil +14/+16/+13: n280/stage16_tam.jpg
