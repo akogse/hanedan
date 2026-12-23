@@ -86,4 +86,4 @@ ENGLISH: Complete image 2 ({canvas_w}x{Hi}). Paint ONLY the left and right edges
     print(ad, 'yan', h['yan_dunya'], 'dunya', px, 'px; tuval', canvas_w, 'x', Hi, '; Vmax', h['Vmax'], 'yeniG', round(yeniG), 'kapi', js['kapi_kontrol']['tuval_g_w_ge_Vmax_plus_40'], 'orta_fark', fark, 'video', bool(vid), 'zip', round(os.path.getsize(zp) / 1e6, 1), 'MB')
 if __name__ == '__main__':
     T = tablo(); VID = video_anahtarlari()
-    for k in sys.argv[1:]: uret(T, VID, k if k.startswith('harita_') or k.startswith('kizilay') else 'harita_' + k)
+    for k in sys.argv[1:]: uret(T, VID, k if k.startswith('harita_') else 'harita_' + k)

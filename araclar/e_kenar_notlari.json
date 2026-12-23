@@ -22,5 +22,9 @@
  "stage9_donus": "GOZLE: sol kenarda gri yol (y~%48) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda yapi yok (duz zemin).",
  "stage10_donus": "GOZLE: sol kenarda iki yol (y~%20 ve %37) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda tas halka/duvar kenara degiyor: dogal devam/bitis, yeni yapi yok.",
  "stage11_donus": "GOZLE: sol kenarda kisa yol (y~%52) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda yapi yok (duz zemin).",
- "stage12_donus": "GOZLE: iki kenarda yol/yapi kenara degmiyor (patika ve duvar parcasi ic tarafta): kar ve orman dogal devam."
+ "stage12_donus": "GOZLE: iki kenarda yol/yapi kenara degmiyor (patika ve duvar parcasi ic tarafta): kar ve orman dogal devam.",
+ "stage15_donus": "GOZLE: sol kenarda ust yol (y~%17) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda yapi yok (orman).",
+ "stage16_donus": "GOZLE: sol kenarda iki yol (y~%37 ve %82) kenara dayaniyor, sag kenarda da soluk yol (y~%38) kenara dayaniyor: ikisi de dis kenara kadar surmeli.",
+ "stage99_tam": "GOZLE: sol kenarda iki yol (y~%40 ve %77) kenara dayaniyor: dis kenara kadar surmeli. DIKKAT: sag serit referansinin atmosferi solundan cok farkli (sol soluk gri-mor, sag altin gun batimi): yeni seritlerde ortadaki resmin renk/atmosferi korunmali, her yan kendi kenarini surdurmeli.",
+ "kizilay_tam": "GOZLE: iki kenarda yol/yapi kenara degmiyor (yol ic tarafta): orman ve kirmizi zemin dogal devam."
 }
