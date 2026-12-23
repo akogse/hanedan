@@ -1,6 +1,6 @@
-h14d_v1 21:9 UYARI T=316: asan 0 px yasak [(7, 'kahraman_portresi'), (8, 'buyu_dugmeleri')]
-h14d_v1 19,5:9 UYARI T=316: uygun
-h14d_v1 21:9 SERT UYGUN
-h14d_v1 19,5:9 SERT UYGUN
+h14d_v2 21:9 UYARI T=316: asan 0 px yasak [(6, 'kahraman_portresi')]
+h14d_v2 19,5:9 UYARI T=316: uygun
+h14d_v2 21:9 SERT UYGUN
+h14d_v2 19,5:9 SERT UYGUN
 G8H bos gecerli aday (yeni): 1 (IHLAL), ornek [(571, 735)]; eski plakalarla: 22
-yuva dunya (birim): [(473, 127), (483, 281), (160, 322), (841, 374), (498, 444), (1169, 451), (164, 519), (505, 607), (914, 575), (1343, 607), (865, 129), (955, 249)]
+yuva dunya (birim): [(483, 281), (160, 322), (841, 374), (498, 444), (1169, 451), (164, 519), (505, 607), (914, 575), (1343, 607), (850, 140), (955, 260), (145, 140)]

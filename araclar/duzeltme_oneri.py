@@ -99,4 +99,4 @@ def main():
     for q in yeni: cv2.ellipse(k_, (int(q[0]), int(q[1])), (54, 30), 0, 0, 360, (0, 255, 0), 3)
     for i in kalkan: cv2.circle(k_, (int(P[i][0]), int(P[i][1])), 10, (0, 0, 255), -1)
     cv2.imwrite(os.path.join(cik, cfg['ad'] + '_kontrol.jpg'), cv2.resize(k_, (1300, 867)), [cv2.IMWRITE_JPEG_QUALITY, 70])
-main()
+if __name__ == "__main__": main()

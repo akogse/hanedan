@@ -28,24 +28,25 @@ def yol_uclari(t):
         q = [(float(x), float(y)) for x, y in re.findall(r'b\((-?[\d.]+), ?(-?[\d.]+)\)', p)]
         if q: out.append((q[0], q[-1]))
     return out
-def hesap(T, key):
-    tb = T[key]; k = RE_ / tb['sw']; exw = tb['ex'] * k; ey = tb['ey']; eyb = float(tb['eyb']) if tb['eyb'] is not None else ey
+def hesap(T, key, tbo=None):
+    tb = tbo or T[key]; k = RE_ / tb['sw']; exw = tb['ex'] * k; ey = tb['ey']; eyb = float(tb['eyb']) if tb['eyb'] is not None else ey
     Gw = RE_ + 2 * exw; Gh = (tb['sh'] + ey + eyb) * k; r = {}
     for ad, w, h in SC:
         W = 1080.0 * w / h; H = 1080.0; zc = max(W / Gw, H / Gh); V = W / (zc * TABAN); r[ad] = dict(gorunen_dunya_genisligi=round(V, 1), gerekli_yan=round(max(0, (V - Gw) / 2), 1))
     Vmax = max(v['gorunen_dunya_genisligi'] for v in r.values()); yan = max(max(v['gerekli_yan'] for v in r.values()) * PAY, (Vmax + KAPI - Gw) / 2)
     return dict(G_w=Gw, G_h=Gh, k=k, ekranlar=r, Vmax=Vmax, yan_dunya=math.ceil(yan))
-def uret(T, VID, key):
-    tb = T[key]; h = hesap(T, key); img = tb['img']; src = os.path.join(KOK, 'assets', img + '.webp')
-    I = Image.open(src).convert('RGB'); tw, th = I.size
-    L = I.resize((tw // 2, th // 2), Image.LANCZOS) if tw >= 2400 else I   # mantiksal olcek (onayli resim 1536 / genis 1918 genisliginde)
+def uret(T, VID, key, src=None, tbo=None, adx=None, ek=None, ek_istem='', zipad=None):
+    # src: dis PNG (bekleyen/yeni resim, mantiksal olcekte), tbo: TABLO benzeri sozluk (ex/ey/sw/sh), adx: cikti adi, ek: {zip_ici_ad: dosya_yolu}, ek_istem: istem basina eklenecek metin
+    tb = tbo or T[key]; h = hesap(T, key, tbo); img = tb['img']; src_f = src or os.path.join(KOK, 'assets', img + '.webp')
+    I = Image.open(src_f).convert('RGB'); tw, th = I.size
+    L = I.resize((tw // 2, th // 2), Image.LANCZOS) if (tw >= 2400 and not src) else I   # mantiksal olcek (onayli resim 1536 / genis 1918 genisliginde)
     Wi, Hi = L.size; px = math.ceil(h['yan_dunya'] * Wi / h['G_w']); canvas_w = Wi + 2 * px
     if canvas_w % 2: px += 1; canvas_w += 2   # cift genislik
     sab = Image.new('RGBA', (canvas_w, Hi), (0, 0, 0, 0)); sab.paste(L.convert('RGBA'), (px, 0))
     isar = Image.new('RGB', (canvas_w, Hi), (255, 0, 255)); isar.paste(L, (px, 0))
     a = np.asarray(sab)[:, px:px + Wi, :3]; fark = int(np.abs(a.astype(int) - np.asarray(L).astype(int)).max())
     seritW = int(Wi * 0.15); ref = Image.new('RGB', (seritW * 2 + 8, Hi), (255, 255, 255)); ref.paste(L.crop((0, 0, seritW, Hi)), (0, 0)); ref.paste(L.crop((Wi - seritW, 0, Wi, Hi)), (seritW + 8, 0))
-    ad = key.replace('harita_', ''); d = os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi', ad); os.makedirs(d, exist_ok=True)
+    ad = adx or key.replace('harita_', ''); d = os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi', ad); os.makedirs(d, exist_ok=True)
     GX = -tb['ex'] * h['k']; sol = sag = None; kenar = []
     for (a0, a1) in yol_uclari(tb['t']):
         for nm, p in (('giris', a0), ('cikis', a1)):
@@ -55,10 +56,10 @@ def uret(T, VID, key):
     for taraf, nm, p in kenar:
         yp = round((p[1] + (tb['ey'] * h['k'] if tb['ey'] else 0) + 0) / h['G_h'] * Hi) if False else round(((p[1] + 160 * h['k'] * 0) ) / 1.0)
         kenar_txt += f"- Yol {taraf} kenara dayaniyor ({nm}, dunya y~{round(p[1])}): yeni seritte yol DIS KENARA KADAR ayni genislik ve renkte surmeli, kesilmemeli.\n"
-    vid = img.replace('tablo_', '', 1) in VID or key.replace('harita_', '') in VID; gv = bool(tb['ex'] or tb['ey'] or tb['vOy'] is not None)
+    vid = (img.replace('tablo_', '', 1) in VID or key.replace('harita_', '') in VID) and not src; gv = bool(tb['ex'] or tb['ey'] or tb['vOy'] is not None)
     notf = os.path.join(KOK, 'araclar', 'e_kenar_notlari.json'); nt = json.load(open(notf, encoding='utf-8')).get(ad, '') if os.path.exists(notf) else ''
     if nt: kenar_txt += '- ' + nt + '\n'
-    istem = f"""{ad} - GENISLETME ISTEMI
+    istem = ek_istem + f"""{ad} - GENISLETME ISTEMI
 Eklenen resim 1 (1_onayli_resim.png, {Wi}x{Hi}) bir mobil kule savunma oyununun ONAYLI savas haritasidir. Resim 2 (2_sablon_yeni_tuval.png, {canvas_w}x{Hi}) ayni resmin yeni tuvalde ORTALANMIS halidir; sol ve sag {px} px SEFFAF/BOS (2b_sablon_isaretli.png: bos yanlar magenta). Resim 3 (3_yan_kirpma_referansi.png) onayli resmin sol (solda) ve sag (sagda) kenar seritleridir: doku ve renk referansi.
 GOREV: Resim 2'yi {canvas_w}x{Hi} px tek PNG olarak tamamla. YALNIZ SOL VE SAG KENAR boyanir. ORTA ALAN (onayli resim) PIKSEL PIKSEL AYNI kalir: orada hicbir sey degistirilmez, yeniden cizilmez, kaydirilmaz, olceklenmez. Ust ve alt kenara dokunma.
 Yeni yan seritler mevcut arazinin dogal devami olsun: ayni isik yonu, ayni renk paleti, ayni firca dokusu, ayni ufuk cizgisi, ayni sis/duman/kar/yagmur yogunlugu ve atmosfer. Kenardaki kaya, agac, cit, su, bina duvari gibi seyler dista dogal sekilde surer.
@@ -76,11 +77,12 @@ ENGLISH: Complete image 2 ({canvas_w}x{Hi}). Paint ONLY the left and right edges
               video_maske=dict(yeniden_yapilmaz=True, not_='canli katman ortada kalir: video+maske TB.eGen kadar kaydirilir; oyun.js tabloVideo: vx = G.x + pad_dunya, vw = eski G.w (kod degisikligi E paketi uygulamasinda); G.x, G.w yeni tuvale gore' if vid else 'video yok', video_x_kayma_dunya=round(pad_w, 1), video_genislik_dunya=w_old, video_x_kayma_px_mantiksal=px) if vid else None,
               kenar_gozle=nt, yol_dis_kenar=[dict(taraf=a, tur=b, dunya_xy=c) for a, b, c in kenar], dikey_pay_dunya_1050x450=round(max(0, (1080 / (max(2520 / h['G_w'], 1080 / h['G_h']) * TABAN) - h['G_h']) / 2), 1))
     json.dump(js, open(os.path.join(d, 'genislesme.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    zd = os.path.join(KOK, 'teslim', 'e_paketi'); os.makedirs(zd, exist_ok=True); zp = os.path.join(zd, ad + '_e.zip')
+    zd = os.path.join(KOK, 'teslim', 'e_paketi'); os.makedirs(zd, exist_ok=True); zp = os.path.join(zd, (zipad or ad + '_e') + '.zip')
     tmp = {'1_onayli_resim.png': L, '2_sablon_yeni_tuval.png': sab, '2b_sablon_isaretli.png': isar, '3_yan_kirpma_referansi.png': ref}
     with zipfile.ZipFile(zp, 'w', zipfile.ZIP_STORED) as z:
         for n, im in tmp.items():
             p = os.path.join(d, '_' + n); im.save(p, optimize=False); z.write(p, n); os.remove(p)
+        for n_, f_ in (ek or {}).items(): z.write(f_, n_)
         z.write(os.path.join(d, 'istem.txt'), '4_istem.txt'); z.write(os.path.join(d, 'genislesme.json'), 'genislesme.json')
     isar.resize((canvas_w // 3, Hi // 3)).save(os.path.join(d, 'sablon_onizleme.jpg'), quality=60)
     print(ad, 'yan', h['yan_dunya'], 'dunya', px, 'px; tuval', canvas_w, 'x', Hi, '; Vmax', h['Vmax'], 'yeniG', round(yeniG), 'kapi', js['kapi_kontrol']['tuval_g_w_ge_Vmax_plus_40'], 'orta_fark', fark, 'video', bool(vid), 'zip', round(os.path.getsize(zp) / 1e6, 1), 'MB')

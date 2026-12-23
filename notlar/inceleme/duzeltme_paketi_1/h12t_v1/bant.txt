@@ -2,5 +2,5 @@ h12t_v1 21:9 UYARI T=316: uygun
 h12t_v1 19,5:9 UYARI T=316: uygun
 h12t_v1 21:9 SERT UYGUN
 h12t_v1 19,5:9 SERT UYGUN
-G8H bos gecerli aday (yeni): 0 (uygun), ornek []; eski plakalarla: 9
-yuva dunya (birim): [(1250, 204), (1649, 252), (1227, 382), (1655, 436), (1248, 629), (1623, 596), (925, 140), (2050, 245), (2140, 590)]
+G8H bos gecerli aday (yeni): 12 (IHLAL), ornek [(907, 135), (931, 135), (931, 159)]; eski plakalarla: 9
+yuva dunya (birim): [(1227, 382), (1655, 436), (1248, 629), (1623, 596), (1647, 779), (2140, 822), (2110, 357), (1105, 822), (2095, 507)]

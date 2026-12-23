@@ -1,26 +1,12 @@
 {
  "harita": "h12t_v1",
  "bant_px": [
-  300,
-  570
+  400,
+  670
  ],
- "bant_birim_span": 861.4,
+ "bant_birim_span": 837.0,
  "izin_birim_21_9": 891.4,
  "kalan": [
-  {
-   "no": 2,
-   "xy": [
-    820,
-    339
-   ]
-  },
-  {
-   "no": 3,
-   "xy": [
-    1033,
-    365
-   ]
-  },
   {
    "no": 4,
    "xy": [
@@ -48,6 +34,13 @@
     1019,
     548
    ]
+  },
+  {
+   "no": 9,
+   "xy": [
+    1032,
+    646
+   ]
   }
  ],
  "kalkan": [
@@ -59,32 +52,43 @@
    ]
   },
   {
+   "no": 2,
+   "xy": [
+    820,
+    339
+   ]
+  },
+  {
+   "no": 3,
+   "xy": [
+    1033,
+    365
+   ]
+  },
+  {
    "no": 8,
    "xy": [
     816,
     672
    ]
-  },
-  {
-   "no": 9,
-   "xy": [
-    1032,
-    646
-   ]
   }
  ],
  "yeni": [
   [
-   647,
-   305
-  ],
-  [
-   1247,
-   361
-  ],
-  [
    1295,
-   545
+   669
+  ],
+  [
+   1279,
+   421
+  ],
+  [
+   743,
+   669
+  ],
+  [
+   1271,
+   501
   ]
  ],
  "esleme": [
@@ -95,8 +99,30 @@
     272
    ],
    "yeni": [
-    1247,
-    361
+    1279,
+    421
+   ]
+  },
+  {
+   "eski_no": 2,
+   "eski": [
+    820,
+    339
+   ],
+   "yeni": [
+    1295,
+    669
+   ]
+  },
+  {
+   "eski_no": 3,
+   "eski": [
+    1033,
+    365
+   ],
+   "yeni": [
+    1271,
+    501
    ]
   },
   {
@@ -106,19 +132,8 @@
     672
    ],
    "yeni": [
-    647,
-    305
-   ]
-  },
-  {
-   "eski_no": 9,
-   "eski": [
-    1032,
-    646
-   ],
-   "yeni": [
-    1295,
-    545
+    743,
+    669
    ]
   }
  ],
@@ -129,8 +144,28 @@
     272
    ],
    [
-    1247,
-    361
+    1279,
+    421
+   ]
+  ],
+  [
+   [
+    820,
+    339
+   ],
+   [
+    1295,
+    669
+   ]
+  ],
+  [
+   [
+    1033,
+    365
+   ],
+   [
+    1271,
+    501
    ]
   ],
   [
@@ -139,45 +174,82 @@
     672
    ],
    [
-    647,
-    305
-   ]
-  ],
-  [
-   [
-    1032,
-    646
-   ],
-   [
-    1295,
-    545
+    743,
+    669
    ]
   ]
  ],
  "toplam_yuva": 9,
  "hedef": 9,
  "yuva_yol_px": [
-  65,
-  91,
   87,
   86,
   104,
   86,
-  75,
-  80,
-  76
+  66,
+  79,
+  72,
+  77,
+  93
  ],
- "kapsama_yol_orani": 0.433,
+ "kapsama_yol_orani": 0.388,
  "sert_ihlal_yeni": [],
  "eski_kural_ihlal_kalan": [],
  "g8h": {
-  "bos_aday_yeni": 0,
+  "bos_aday_yeni": 12,
   "bos_aday_eski": 9,
-  "uygun": true
+  "uygun": false
  },
  "secenekler": {
   "onerilen": {
-   "aciklama": "bant y0=300: 3 yuva tasinir",
+   "aciklama": "B+ ile madde1+3 temiz: bant y0=400; kale HUD disinda. G8h: ustte bant disi 12 bos aday kalir (kale alt HUD sigmasi icin)",
+   "yuvalar_eski_yeni": [
+    [
+     [
+      981,
+      272
+     ],
+     [
+      1279,
+      421
+     ]
+    ],
+    [
+     [
+      820,
+      339
+     ],
+     [
+      1295,
+      669
+     ]
+    ],
+    [
+     [
+      1033,
+      365
+     ],
+     [
+      1271,
+      501
+     ]
+    ],
+    [
+     [
+      816,
+      672
+     ],
+     [
+      743,
+      669
+     ]
+    ]
+   ],
+   "kapsama": 0.388,
+   "g8h_bos_aday": 12
+  },
+  "alternatif_y300": {
+   "aciklama": "G8h 0, kapsama 0,433; ama B+ 21:9 / 844x390 acilista kale alt kenari alt HUD arkasina ~48-84 tasarim px girer (madde 3)",
    "yuvalar_eski_yeni": [
     [
      [
@@ -211,56 +283,8 @@
     ]
    ],
    "kapsama": 0.433,
-   "g8h_bos_aday": 0
-  },
-  "yedek": {
-   "aciklama": "bant y0=272: 4 yuva tasinir (isaretli: h12t_v1_isaretli_yedek.jpg)",
-   "yuvalar_eski_yeni": [
-    [
-     [
-      819,
-      566
-     ],
-     [
-      647,
-      309
-     ]
-    ],
-    [
-     [
-      1019,
-      548
-     ],
-     [
-      1023,
-      541
-     ]
-    ],
-    [
-     [
-      816,
-      672
-     ],
-     [
-      1247,
-      357
-     ]
-    ],
-    [
-     [
-      1032,
-      646
-     ],
-     [
-      1295,
-      533
-     ]
-    ]
-   ],
-   "kapsama": 0.413,
-   "g8h_bos_aday": 0
-  },
-  "not_": "kapsama 0,45 esigine ulasilamadi (0,433 / 0,413): onayli resimde alt yol (y>600) hicbir bant icinde menzile alinamiyor; ilk oneri (0,355, G8h 9 ihlal) bunlarla degistirildi"
- },
- "kaldirilacak_nesne": "Yeni yuva (1247,361) altinda kaya/tas parcalari ve (1295,545) civarinda kuru dal/tas var: kaldirilsin, duz zemin olsun; (647,305) duman/yanik zemin: duzlestirilsin."
+   "g8h_bos_aday": 0,
+   "isaretli": "h12t_v1_isaretli_alt300.jpg"
+  }
+ }
 }

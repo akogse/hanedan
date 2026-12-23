@@ -1,19 +1,12 @@
 {
  "harita": "h14d_v2",
  "bant_px": [
-  294,
-  564
+  300,
+  570
  ],
- "bant_birim_span": 852.0,
+ "bant_birim_span": 838.9,
  "izin_birim_21_9": 891.4,
  "kalan": [
-  {
-   "no": 2,
-   "xy": [
-    406,
-    298
-   ]
-  },
   {
    "no": 3,
    "xy": [
@@ -87,6 +80,13 @@
    ]
   },
   {
+   "no": 2,
+   "xy": [
+    406,
+    298
+   ]
+  },
+  {
    "no": 12,
    "xy": [
     500,
@@ -103,12 +103,16 @@
  ],
  "yeni": [
   [
-   615,
-   299
+   607,
+   305
   ],
   [
    663,
-   363
+   369
+  ],
+  [
+   231,
+   305
   ]
  ],
  "esleme": [
@@ -119,8 +123,19 @@
     251
    ],
    "yeni": [
-    615,
-    299
+    607,
+    305
+   ]
+  },
+  {
+   "eski_no": 2,
+   "eski": [
+    406,
+    298
+   ],
+   "yeni": [
+    231,
+    305
    ]
   },
   {
@@ -131,7 +146,7 @@
    ],
    "yeni": [
     663,
-    363
+    369
    ]
   }
  ],
@@ -142,8 +157,18 @@
     251
    ],
    [
-    615,
-    299
+    607,
+    305
+   ]
+  ],
+  [
+   [
+    406,
+    298
+   ],
+   [
+    231,
+    305
    ]
   ],
   [
@@ -153,14 +178,13 @@
    ],
    [
     663,
-    363
+    369
    ]
   ]
  ],
  "toplam_yuva": 12,
  "hedef": 12,
  "yuva_yol_px": [
-  65,
   98,
   76,
   87,
@@ -170,17 +194,16 @@
   87,
   77,
   84,
-  74,
-  73
+  84,
+  77,
+  77
  ],
- "kapsama_yol_orani": 0.682,
+ "kapsama_yol_orani": 0.659,
  "sert_ihlal_yeni": [],
  "eski_kural_ihlal_kalan": [],
  "g8h": {
   "bos_aday_yeni": 1,
   "bos_aday_eski": 22,
   "uygun": false
- },
- "kaldirilacak_nesne": "Yeni yuvalar (615,299) ve (663,363) icin altinda engel yok: yalniz kar/ot zemin, plaka yeri bos (kaya yok).",
- "onceki_ad": "h14d_v1"
+ }
 }
