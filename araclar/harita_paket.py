@@ -206,6 +206,31 @@ def yaklasma_acisi(S, yol):
         out[k] = dict(uc_ankraj_mesafe=round(math.dist(son, (ax, ay)), 1), aci=round(a, 1), hedef=round(hedef, 1), sapma=round(abs(a - hedef), 1))
     return out
 
+def g8h_olc(S, V, kat, yol0, spots, kb):
+    """G8h (N248): iki kol arasinda plaka sigacak serit (yola >=125 birim, plaka elipsi bos) kaliyor ve oradaki yuva iki kolun KENDI (ortak olmayan) hucrelerinden en az 6'sini okcu menzilinde goruyorsa orada yuva OLMALI. Ihlal = bos ama gecerli aday yer. Muafiyet: spec g8h_engel {gerekce, kroki isareti}."""
+    pos = {}   # hucre -> (kol, yay konumu): ortak hucre ilk kola yazilir; ayni kolun farkli bacaklari (U donusu) ayri bacak sayilir
+    for k, c in yol0.items():
+        acc = 0.0
+        for i, p in enumerate(c):
+            if i: acc += math.dist(p, c[i - 1])
+            pos.setdefault(Y._hucre(*p), (k, acc))
+    S2 = dict(S, yuva_deneme=0, yuva_n=1, kale_kutu_gevsek_px=S.get('kale_kutu_gevsek_px', 0))
+    yerlestir(S2, V, kat, yol0, kb, 7); cand = SON_ADAY[0]
+    bos = []
+    for x, y, cv in cand:
+        if any(((x - qx) / 250.0) ** 2 + ((y - qy) / 126.0) ** 2 < 1 for qx, qy in spots): continue
+        bac = []   # bacaklar: (kol, ort. konum, hucre sayisi); ayni kolda 600 birimden uzak konumlar ayri bacak
+        for k in yol0:
+            ps = sorted(pos[c][1] for c in cv if c in pos and pos[c][0] == k)
+            grp = []
+            for q in ps:
+                if grp and q - grp[-1][-1] <= 600: grp[-1].append(q)
+                else: grp.append([q])
+            bac += [(k, sum(g) / len(g), len(g)) for g in grp if len(g) >= 6]
+        if len(bac) >= 2: bos.append((x, y, [(b[0], round(b[1]), b[2]) for b in bac]))
+    muaf = S.get('g8h_engel')
+    return dict(uygun=(not bos) or bool(muaf), bos_yer_sayisi=len(bos), bos_yer_ornek=[(b[0], b[1], b[2]) for b in bos[::max(1, len(bos) // 4)][:3]], muaf=muaf if bos else None)
+
 def yapilabilirlik(S, V, kat, yol, spots, kb):
     r = {}; kac = [k for k in kat if k.get('engel', 'kacin') == 'kacin']; gec = [k for k in kat if k.get('engel') == 'gec']
     d = {}
@@ -345,6 +370,8 @@ def olc(S, V, kat, yol, spots, kb, tur='tam', h_sablon=None, yol0=None):
     if len(spots) < ymin: ihlal.append(f'yuva sayisi {len(spots)} < {ymin} (zirh stratejisi dusuyor, baglama_sonuc.md)')
     elif len(spots) < 12 and not S.get('yuva_bot_kanit'): ihlal.append(f'yuva sayisi {len(spots)} < 12: spec yuva_bot_kanit (bot32 normal + zorK 1.5 kisa kosu sonucu) yok (N227)')
     r['g8g'] = g8g_olc(S, yol0 or yol)
+    r['g8h'] = g8h_olc(S, V, kat, yol0 or yol, spots, kb)
+    if not r['g8h']['uygun']: ihlal.append(f"G8h: kollar arasinda bos yuva yeri ({r['g8h']['bos_yer_sayisi']} aday, ornek {r['g8h']['bos_yer_ornek'][:2]}); yuva ekle ya da spec g8h_engel (gerekce+kroki isareti)")
     if not r['g8g']['uygun']: ihlal.append(f"G8g: yol kale kutusuna {r['g8g']['min_px']} px < 60 ({r['g8g']['yer']})")
     if tur == 'donus':
         r['g8e'] = g8e_olc(S, V, yol)
@@ -659,6 +686,7 @@ def zip_yap(ad, video_zip=False):
     cl = celiski(S, V); assert not cl, 'CELISKI: ' + ' | '.join(f'<{a}> <-> <{b}>' for a, b in cl)
     assert DETAY in en, 'N218 detay yogunlugu cumlesi istemde yok: paketi yeniden uret'
     assert G9C in en, 'G9c (giris kenara) cumlesi istemde yok: paketi yeniden uret (harita_paket.py <ad>)'
+    gh = json.load(open(os.path.join(kl, 'olcum.json'), encoding='utf-8')).get('g8h'); assert gh and gh['uygun'], f'G8h (N248): kollar/bacaklar arasi bos yuva yeri var ya da olcum yok: {gh} (yuva ekle ya da spec g8h_engel)'
     oj = json.load(open(os.path.join(kl, 'olcum.json'), encoding='utf-8'))['on_olum']; assert oj.get('j_giris_kenar_tamam'), f'G9c: yol ucu tuval kenarina > 8 px: {oj.get("j_giris_kenar_px")} (paketi yeniden uret)'
     assert G9B in en, 'G9b cumlesi istemde yok: paketi yeniden uret (harita_paket.py <ad>)'
     ad_tr, ad_en = yer_adlari(h, tur)
@@ -763,6 +791,18 @@ if __name__ == '__main__':
                 S, V, kat = spec_yukle(h, tur); y = yollar(S, V); ih = yol_satiri_kontrol(S, V, y) + kose_tutarli(S, V, y) + giris_metin_tutarli(S, V, y)
                 print(f's{h}_{tur}', 'OK' if not ih else ih); kt += bool(ih)
         sys.exit(1 if kt else 0)
+    if '--g8h' in sys.argv:   # N248: tum spec'lerde G8h taramasi (mevcut yuva dosyalariyla)
+        for h in range(1, 17):
+            for tur in ('tam', 'donus'):
+                try:
+                    S, V, kat = spec_yukle(h, tur); y0 = yollar(S, V); kb, _ = kale_kutu(S)
+                    ozel = bool(V.get('kollar') or V.get('kollar_ek')) and not S.get('yuva_birlesik')
+                    f = os.path.join(TASARIM, f's{h}_donus_yuva.json' if tur == 'donus' and ozel else f's{h}_yuva.json')
+                    if not os.path.exists(f): print(f's{h}_{tur}', 'yuva dosyasi yok'); continue
+                    sp = [tuple(q) for q in json.load(open(f))]; g = g8h_olc(S, V, kat, y0, sp, kb)
+                    print(f's{h}_{tur}', 'kol', len(y0), 'yuva', len(sp), 'UYGUN' if g['uygun'] else 'IHLAL', g.get('bos_yer_sayisi', ''), g.get('bos_yer_ornek', ''), 'muaf' if g.get('muaf') else '')
+                except Exception as e: print(f's{h}_{tur}', 'HATA', repr(e)[:100])
+        sys.exit(0)
     elif '--zip' in sys.argv or '--video-zip' in sys.argv:
         for ad in a: zip_yap(ad, '--video-zip' in sys.argv)
     elif '--video' in sys.argv:

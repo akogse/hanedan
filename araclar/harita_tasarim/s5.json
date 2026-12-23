@@ -1159,7 +1159,7 @@
  "yuva_cv_min": 0.035,
  "detay_kontrol": true,
  "giris_ust_alt_kabul": true,
- "alan_kale_say": true,
+ "alan_kale_say": true, "kale_kutu_gevsek_px": 40, "kale_kutu_gevsek_gerekce": "N246 karari (5b): bu harita icin kale kutusu kurali gevser: yuva kale sprite opak pikselinden >= 40 px uzakta olmak sartiyla kutu (+-125/60) icine girebilir (ilk ziyaret duzeni gibi: yuva kale yaninda); G8g (yol-kale 60 px) DEGISMEZ",
  "tam": {
   "odak": [
    1740,
