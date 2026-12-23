@@ -1,0 +1,250 @@
+{
+ "kizilay_tam": {
+  "G_sabit": 470,
+  "kaynak": "1050x450",
+  "sinirlayici": "ust",
+  "G_max_mevcut": 1000,
+  "oran": 2.13,
+  "avlu_istemi": false,
+  "bagli": false,
+  "mevcut_kaleMax": null
+ },
+ "stage10_donus": {
+  "G_sabit": 940,
+  "kaynak": "1050x450",
+  "sinirlayici": "ust",
+  "G_max_mevcut": 680,
+  "oran": 0.72,
+  "avlu_istemi": true,
+  "bagli": true,
+  "mevcut_kaleMax": 842
+ },
+ "stage10_tam": {
+  "G_sabit": 815,
+  "kaynak": "1050x450",
+  "sinirlayici": "ust",
+  "G_max_mevcut": 500,
+  "oran": 0.61,
+  "avlu_istemi": true,
+  "bagli": false,
+  "mevcut_kaleMax": null
+ },
+ "stage11_tam": {
+  "G_sabit": 1030,
+  "kaynak": "1050x450",
+  "sinirlayici": "ust",
+  "G_max_mevcut": 840,
+  "oran": 0.82,
+  "avlu_istemi": true,
+  "bagli": false,
+  "mevcut_kaleMax": null
+ },
+ "stage12_donus": {
+  "G_sabit": 935,
+  "kaynak": "1050x450",
+  "sinirlayici": "ust",
+  "G_max_mevcut": 1000,
+  "oran": 1.07,
+  "avlu_istemi": false,
+  "bagli": false,
+  "mevcut_kaleMax": null
+ },
+ "stage13_donus": {
+  "G_sabit": null,
+  "neden": "YOK: G=300 bile sigmiyor (F ust cubuga/yasak alana cok yakin; avlu harita ustunde)"
+ },
+ "stage13_tam": {
+  "G_sabit": null,
+  "neden": "YOK: G=300 bile sigmiyor (F ust cubuga/yasak alana cok yakin; avlu harita ustunde)"
+ },
+ "stage14_tam": {
+  "G_sabit": 640,
+  "kaynak": "G_hedef (1050x450 yok)",
+  "sinirlayici": "sag",
+  "G_max_mevcut": 900,
+  "oran": 1.41,
+  "avlu_istemi": false,
+  "bagli": false,
+  "mevcut_kaleMax": null
+ },
+ "stage15_donus": {
+  "G_sabit": 300,
+  "kaynak": "1050x450",
+  "sinirlayici": "sag",
+  "G_max_mevcut": 440,
+  "oran": 1.47,
+  "avlu_istemi": false,
+  "bagli": false,
+  "mevcut_kaleMax": null
+ },
+ "stage15_tam": {
+  "G_sabit": 960,
+  "kaynak": "1050x450",
+  "sinirlayici": "ust",
+  "G_max_mevcut": 800,
+  "oran": 0.83,
+  "avlu_istemi": true,
+  "bagli": false,
+  "mevcut_kaleMax": null
+ },
+ "stage16_tam": {
+  "G_sabit": 985,
+  "kaynak": "1050x450",
+  "sinirlayici": "sag",
+  "G_max_mevcut": 1000,
+  "oran": 1.02,
+  "avlu_istemi": false,
+  "bagli": false,
+  "mevcut_kaleMax": null
+ },
+ "stage1_donus": {
+  "G_sabit": 980,
+  "kaynak": "1050x450",
+  "sinirlayici": "ust",
+  "G_max_mevcut": 1000,
+  "oran": 1.02,
+  "avlu_istemi": false,
+  "bagli": false,
+  "mevcut_kaleMax": null
+ },
+ "stage1_tam": {
+  "G_sabit": 960,
+  "kaynak": "1050x450",
+  "sinirlayici": "ust",
+  "G_max_mevcut": 1000,
+  "oran": 1.04,
+  "avlu_istemi": false,
+  "bagli": false,
+  "mevcut_kaleMax": null
+ },
+ "stage2_donus": {
+  "G_sabit": 415,
+  "kaynak": "1050x450",
+  "sinirlayici": "ust",
+  "G_max_mevcut": 700,
+  "oran": 1.69,
+  "avlu_istemi": false,
+  "bagli": false,
+  "mevcut_kaleMax": null
+ },
+ "stage2_tam": {
+  "G_sabit": 685,
+  "kaynak": "1050x450",
+  "sinirlayici": "ust",
+  "G_max_mevcut": 500,
+  "oran": 0.73,
+  "avlu_istemi": true,
+  "bagli": true,
+  "mevcut_kaleMax": 666
+ },
+ "stage3_donus": {
+  "G_sabit": 765,
+  "kaynak": "1050x450",
+  "sinirlayici": "sag",
+  "G_max_mevcut": 1000,
+  "oran": 1.31,
+  "avlu_istemi": false,
+  "bagli": false,
+  "mevcut_kaleMax": null
+ },
+ "stage3_tam": {
+  "G_sabit": 860,
+  "kaynak": "1050x450",
+  "sinirlayici": "ust",
+  "G_max_mevcut": 760,
+  "oran": 0.88,
+  "avlu_istemi": true,
+  "bagli": true,
+  "mevcut_kaleMax": 645
+ },
+ "stage4_donus": {
+  "G_sabit": 600,
+  "kaynak": "1050x450",
+  "sinirlayici": "sag",
+  "G_max_mevcut": 640,
+  "oran": 1.07,
+  "avlu_istemi": false,
+  "bagli": true,
+  "mevcut_kaleMax": 615
+ },
+ "stage4_tam": {
+  "G_sabit": 760,
+  "kaynak": "1050x450",
+  "sinirlayici": "ust",
+  "G_max_mevcut": 700,
+  "oran": 0.92,
+  "avlu_istemi": false,
+  "bagli": true,
+  "mevcut_kaleMax": 665
+ },
+ "stage5_tam": {
+  "G_sabit": 1195,
+  "kaynak": "1050x450",
+  "sinirlayici": "ust",
+  "G_max_mevcut": 680,
+  "oran": 0.57,
+  "avlu_istemi": true,
+  "bagli": false,
+  "mevcut_kaleMax": null
+ },
+ "stage6_donus": {
+  "G_sabit": 985,
+  "kaynak": "1050x450",
+  "sinirlayici": "ust",
+  "G_max_mevcut": 380,
+  "oran": 0.39,
+  "avlu_istemi": true,
+  "bagli": false,
+  "mevcut_kaleMax": null
+ },
+ "stage6_tam": {
+  "G_sabit": 930,
+  "kaynak": "1050x450",
+  "sinirlayici": "ust",
+  "G_max_mevcut": 480,
+  "oran": 0.52,
+  "avlu_istemi": true,
+  "bagli": false,
+  "mevcut_kaleMax": null
+ },
+ "stage7_donus": {
+  "G_sabit": 500,
+  "kaynak": "1050x450",
+  "sinirlayici": "ust",
+  "G_max_mevcut": 660,
+  "oran": 1.32,
+  "avlu_istemi": false,
+  "bagli": false,
+  "mevcut_kaleMax": null
+ },
+ "stage7_tam": {
+  "G_sabit": 500,
+  "kaynak": "1050x450",
+  "sinirlayici": "ust",
+  "G_max_mevcut": 660,
+  "oran": 1.32,
+  "avlu_istemi": false,
+  "bagli": false,
+  "mevcut_kaleMax": null
+ },
+ "stage99_tam": {
+  "G_sabit": 340,
+  "kaynak": "G_hedef (1050x450 yok)",
+  "sinirlayici": "ust",
+  "G_max_mevcut": 1000,
+  "oran": 2.94,
+  "avlu_istemi": false,
+  "bagli": false,
+  "mevcut_kaleMax": null
+ },
+ "stage9_tam": {
+  "G_sabit": 885,
+  "kaynak": "1050x450",
+  "sinirlayici": "alt",
+  "G_max_mevcut": 1000,
+  "oran": 1.13,
+  "avlu_istemi": false,
+  "bagli": false,
+  "mevcut_kaleMax": null
+ }
+}
