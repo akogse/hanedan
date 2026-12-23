@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 import e_paketi_uret as E, bplus_model as M, duzeltme2_genel as D, harita_paket_f78 as H
-KOK = E.KOK; MENZIL = 300; OUT = os.path.join(KOK, 'notlar', 'inceleme', 'n280')
+KOK = E.KOK; MENZIL = 300; ZD, ZE = 1.0, 0.16; OUT = os.path.join(KOK, 'notlar', 'inceleme', 'n280')
 FONT = ImageFont.truetype('C:/Windows/Fonts/arial.ttf', 22); FB = ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf', 24)
 def gorunum(T, key, spots, castle):
     v = M.veri(T, 'harita_' + key); tb = v['tb']; gx = 0.0
@@ -25,7 +25,7 @@ def sayfa(key, sahne=''):
     u = ow / vw; P = lambda p: (int((p[0] - vl) * u), int((p[1] - vt) * u))
     yol = [D.sik(c) for c in D.yollar(tb['t'])]; sp = np.array(spots, float)
     cnt = []; tot = sum(len(y) for y in yol)
-    for y in yol: cnt.append(np.array([int(np.sum(np.hypot(sp[:, 0] - p[0], sp[:, 1] - p[1]) <= MENZIL)) for p in y]))
+    for y in yol: cnt.append(np.array([int(np.sum(np.hypot(sp[:, 0] - p[0], (sp[:, 1] - p[1]) * 1.15) <= MENZIL)) for p in y]))
     renk = lambda c: (60, 60, 230) if c == 0 else (40, 160, 255) if c == 1 else (60, 230, 230) if c == 2 else (80, 220, 80)
     ov = im.copy()
     for y, c in zip(yol, cnt):
@@ -33,15 +33,15 @@ def sayfa(key, sahne=''):
     im = cv2.addWeighted(ov, 0.75, im, 0.25, 0)
     cov = []
     for i, q in enumerate(spots):
-        n = sum(int(np.sum(np.hypot(y[:, 0] - q[0], y[:, 1] - q[1]) <= MENZIL)) for y in yol); cov.append(100.0 * n / max(1, tot))
+        n = sum(int(np.sum(np.hypot(y[:, 0] - q[0], (y[:, 1] - q[1]) * 1.15) <= MENZIL)) for y in yol); cov.append(100.0 * n / max(1, tot))
     allc = np.concatenate(cnt) if cnt else np.array([0]); ally = np.concatenate(yol)
     # gereksiz: kapsama dusuk (<%12) ya da katkisi (yalniz onun kapsadigi nokta) ~0 ve kapsama <%25
     uniq = []
     for i, q in enumerate(spots):
-        m = np.array([np.hypot(p[0] - q[0], p[1] - q[1]) <= MENZIL for p in ally]); uniq.append(100.0 * float(np.sum(m & (allc <= 1))) / max(1, tot))
+        m = np.array([np.hypot(p[0] - q[0], (p[1] - q[1]) * 1.15) <= MENZIL for p in ally]); uniq.append(100.0 * float(np.sum(m & (allc <= 1))) / max(1, tot))
     kirmizi = []
     for i, q in enumerate(spots):
-        m = np.array([np.hypot(p[0] - q[0], p[1] - q[1]) <= MENZIL for p in ally]); yog = float(np.mean(allc[m] >= 4)) if m.any() else 0
+        m = np.array([np.hypot(p[0] - q[0], (p[1] - q[1]) * 1.15) <= MENZIL for p in ally]); yog = float(np.mean(allc[m] >= 4)) if m.any() else 0
         if cov[i] < 6 or yog > 0.8: kirmizi.append(i)
     # eksik: kapsami <=1 olan yol noktalarini en cok kazandiracak (yola 72-125 px-esdeger) zemin; imaj siniri icinde
     eks = []; cand = []
@@ -50,13 +50,32 @@ def sayfa(key, sahne=''):
         for yy in np.arange(sy_, ey_, 24):
             d = float(np.min(np.hypot(ally[:, 0] - xx, ally[:, 1] - yy)))
             if 70 <= d <= 130 and not any(H.yakin_mi(xx, yy, q[0], q[1]) for q in spots) and not (castle and abs(xx - castle[0]) < 250 and abs(yy - castle[1]) < 250):
-                g = float(np.sum((np.hypot(ally[:, 0] - xx, ally[:, 1] - yy) <= MENZIL) & (allc <= 1)))
+                g = float(np.sum((np.hypot(ally[:, 0] - xx, (ally[:, 1] - yy) * 1.15) <= MENZIL) & (allc <= 1)))
                 cand.append((g, xx, yy))
+    arr = np.asarray(I); gry = cv2.cvtColor(arr, cv2.COLOR_RGB2GRAY); kenar = cv2.Canny(gry, 60, 140) > 0; lab = cv2.cvtColor(arr, cv2.COLOR_RGB2LAB).astype(float)
+    def yama(xx, yy, rx_, ry_):
+        a, b = int((xx - Gx) * sc), int((yy - Gy) * sc); rx, ry = int(rx_ * sc), int(ry_ * sc)
+        if a - rx < 0 or b - ry < 0 or a + rx >= arr.shape[1] or b + ry >= arr.shape[0]: return None
+        return lab[b - ry:b + ry, a - rx:a + rx].reshape(-1, 3), kenar[b - ry:b + ry, a - rx:a + rx]
+    refs = []
+    for q in spots:   # zemin referansi: plakalarin cevresindeki halka (plaka disi) medyan Lab
+        r1 = yama(q[0], q[1] + 22, 210, 110); r2 = yama(q[0], q[1] + 22, 130, 70)
+        if r1 is not None: refs.append(np.median(r1[0], 0))
+    ref = np.median(np.array(refs), 0) if refs else np.array([128., 128., 128.]); sd = np.array([18., 10., 12.])
+    def zemin(xx, yy):
+        y_ = yama(xx, yy, 70, 40)
+        if y_ is None: return 9.0, 9.0
+        return float(np.abs((np.median(y_[0], 0) - ref) / sd).max()), float(y_[1].mean())
+    if os.environ.get('N280_DEBUG'): print(key, 'ref', ref.round(), 'aday', [(round(a), round(b), tuple(round(v, 2) for v in zemin(a, b))) for g, a, b in cand[:6]])
+    cand = [c for c in cand if vl - 40 <= c[1] <= vl + vw + 40 and vt - 40 <= c[2] <= vt + vh + 40 and (lambda z: z[0] <= ZD and z[1] <= ZE)(zemin(c[1], c[2]))]
     cand.sort(reverse=True); secili = []
+    if os.environ.get('N280_DEBUG'): print(key, 'ZEMIN', [(round(a), round(b), tuple(round(v, 2) for v in zemin(a, b))) for g, a, b in cand[:8]])
     for g, xx, yy in cand:
         if g < 14: break
         if all(math.hypot(xx - a, yy - b) > 250 for _, a, b in secili): secili.append((g, xx, yy))
         if len(secili) >= 3: break
+    ELE = json.load(open(os.path.join(OUT, 'yesil_ele.json'), encoding='utf-8')).get(key, []) if os.path.exists(os.path.join(OUT, 'yesil_ele.json')) else []
+    secili = [c for i, c in enumerate(secili) if i not in ELE]
     for i, q in enumerate(spots):
         c = P((q[0], q[1] + 22)); col = (0, 0, 255) if i in kirmizi else (255, 255, 255)
         cv2.ellipse(im, c, (int(115 * u), int(53 * u)), 0, 0, 360, col, 4 if i in kirmizi else 2)

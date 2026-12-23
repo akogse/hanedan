@@ -1,8 +1,8 @@
 {
  "stage2_tam": [
-  "SAHNE OKUMASI: oyuncu kuleleri yolun iki kivrimi arasindaki yesil adaya ve virajlarin ic yaninlara koyar; 12 plaka da bu adada toplu, KALE KAPISI onunde ve yolun ilk yarisinda hic yok.",
-  "Soldaki uzun duz yol (bugday tarlasi) tamamen korumasiz (kirmizi); orada kule yeri bos kalmis, oyuncu 'dusman buraya kadar bos geliyor' der. Sagdaki 3 plaka (alt-sag 6-14%) yoldan uzak, saçma.",
-  "Eksik: sol-alt tarla kenari (yesil daireler, her biri +%20 yol kapsami). Fazla: 3 kirmizi plaka (kart/arabanin yani ve en sag-alt). Resim duzeltmesi GEREKIR (plaka tasima, harita basina tek istem)."
+  "SAHNE OKUMASI: oyuncu kuleleri yolun iki kivrimi arasindaki yesil adaya ve virajlarin ic yaninlara koyar; plakalar bu adada ve kapi onunde toplu.",
+  "Soldaki uzun duz yol (bugday tarlasi) korumasiz, tarlada bos zemin var (yesil +%21/+%21/+%17). Fazla: 2 kirmizi plaka (sag-alt 4% ve bir komsusu).",
+  "Resim duzeltmesi GEREKIR: 2 kirmizi plaka sol tarla kenarina tasinsin (tek istem)."
  ],
  "stage3_tam": [
   "SAHNE OKUMASI: yol iki keskin S ile dagi dolasiyor; oyuncu kuleleri S'lerin ic kivrimlarina ve kale kapisinin onundeki duz yola koyar. Plakalar tam bunlarin orta-ic bolgesinde, makul.",
@@ -10,29 +10,29 @@
   "Kirmizi: mancinik yanindaki sag-ust plaka 0% (yolu hic gormuyor). Eksik: sol-ust giris, sol viraj dis tarafi (yesil +12/+14/+17). Resim duzeltmesi GEREKIR: 1 plaka tasi (sag-uste -> sol viraj), 1-2 yeni."
  ],
  "stage4_tam": [
-  "SAHNE OKUMASI: yol nehir kiyisindan koprudan gecip madene dogru S yapiyor; oyuncu kuleleri kopru sonrasindaki ic kivrima ve madenin onune koyar. 12 plakanin 9'u sag-ust madene yigilmis.",
-  "Yolun ilk %35'i (nehir kiyisi, sol-ust) tamamen korumasiz: kirmizi uzun parca. Sagdaki ust sira 4 plaka (%10-13) birbirinin menzilini ortuyor, fazla; ust-ortadaki 12% ve 25% de yigin icinde.",
-  "Eksik: nehir kiyisinin sag yakasi ve kopru oncesi (yesil +18/+22/+19); ama aday noktalar nehir/ayrik tas uzerinde: gercek duz zemin resimde YOK. Resim duzeltmesi GEREKIR: nehir kiyisinda 2-3 plaka zemini cizdir, ust siradan 3 plaka kaldir (tek istem)."
+  "SAHNE OKUMASI: yol nehir kiyisindan koprudan gecip madene dogru S yapiyor; oyuncu kuleleri kopru sonrasindaki ic kivrima ve madenin onune koyar. Plakalarin cogu sag-ust maden bolgesinde.",
+  "Yolun ilk ~%35'i (nehir kiyisi) korumasiz; otomatik yesil adaylarin 3'u de elendi: orada duz zemin yok (nehir/ayrik tas). Kirmizi 3 plaka sag-ustte (yola uzak/yigin).",
+  "Resim duzeltmesi GEREKIR: nehir kiyisina 2 plaka zemini cizdir, sag-ust fazla plakalardan 2-3'unu kaldir (tek istem)."
  ],
  "stage1_donus": [
-  "SAHNE OKUMASI: iki dusman kolu sol kenardan girip kivrimli S'de birlesiyor; oyuncu kuleleri iki kolun arasina ve S'in ic cebine koyar. Plakalar S'in ic cebinde ve kapi onunde toplanmis, gayet dogal.",
-  "Eksik: iki giris kolu (ust meşale yolu ve alt yol) tamamen korumasiz, yesil daireler +%10'ar; sol yikik kulenin yani bos. Fazla: S cebindeki 3 plaka (10/18/8%) birbirinin ustune biniyor (kirmizi).",
-  "Resim duzeltmesi GEREKIR: 3 kirmizi plakadan 2'si iki giris koluna tasinsin (tek istem)."
+  "SAHNE OKUMASI: iki dusman kolu sol kenardan girip kivrimli S'de birlesiyor; oyuncu kuleleri iki kolun arasina ve S'in ic cebine koyar. Plakalar S'in ic cebinde ve kapi onunde toplu; yerleri dogal.",
+  "Eksik: iki giris kolu (ust mesale yolu ve alt yol) korumasiz. Fazla: S cebinin solundaki 2 plaka (%7-8) kirmizi. Otomatik yesil adaylardan 2'si elendi (yikik sur ustu, orman).",
+  "Resim duzeltmesi GEREKIR: 2 kirmizi plaka iki giris koluna tasinsin (tek istem; zemin gozle secilecek)."
  ],
  "stage2_donus": [
-  "SAHNE OKUMASI: iki yol (sol-ust ve sol-alt) bataklikta birlesip kapiya iner; oyuncu kuleleri birlesme noktasinin saginda ve S'in ic cebinde ister. Plakalar tam oraya dizilmis.",
-  "Eksik: sol kenardaki iki giris kolu ve birlesme oncesi (yesil +19/+19/+17); kapi onundeki son duz yol da kisa korumasiz (kirmizi-sari). Fazla: bataklik kenarindaki 15% ve 21% plaka (kirmizi), yola uzak ve komsulariyla ortusuyor.",
-  "Resim duzeltmesi GEREKIR (2 plaka sol girise tasinsin); plaka sayisi 12 kalir."
+  "SAHNE OKUMASI: iki yol bataklikta birlesip kapiya iner; oyuncu kuleleri birlesme noktasinin saginda ve S ic cebinde ister; plakalar oraya dizilmis.",
+  "Eksik: sol kenardaki iki giris kolu (yesil +%18/+%17/+%17) ve kapi onunun son kisa parcasi. Fazla: 1 kirmizi plaka (sag-alt 5%).",
+  "Resim duzeltmesi GEREKIR (1-2 plaka sol girise)."
  ],
  "stage5_tam": [
-  "SAHNE OKUMASI: uzun U-kivrimli yol, 9 plaka iki seridin icinde ve kapi onunde; oyuncu kuleleri seritlerin arasina koyar, yer var. Ama yolun dis kenarlari (sol dikey kol, sag U-donusu, kapi onu) korumasiz: kirmizi parcalar.",
-  "En kotusu: kapiya inen son duz yol ve sol dikey kol hic kule gormuyor; tek yol %56 kapsanir (en dusuk haritalardan). Kapi yanindaki 2% plaka (kirmizi) yolu gormuyor, ve 6-8% alt sira plakalar uzak.",
-  "Eksik: yesil +17 (sag U), +15/+13 (sol dikey kol). Resim duzeltmesi GEREKIR; plaka sayisi 9 (alt sinir), yeni plaka eklenemez: 2% plaka sol dikey kola tasinsin, 6% plaka sag U'ya."
+  "SAHNE OKUMASI: uzun U-kivrimli yol, 9 plaka iki seridin icinde ve kapi onunde; oyuncu kuleleri seritlerin arasina koyar. Yolun dis kenarlari (sol dikey kol, sag U-donusu, kapi onu) korumasiz.",
+  "Yol kapsami %52 (en dusuk haritalardan); kapiya inen son duz yol ve sol dikey kol hic kule gormuyor. Kirmizi: kapi yanindaki 0% ve 5% plaka.",
+  "Resim duzeltmesi GEREKIR; plaka sayisi 9 (alt sinir): 2 kirmizi plaka sol dikey kola ve sag U'ya tasinsin."
  ],
  "stage6_tam": [
-  "SAHNE OKUMASI: bataklikta tahta yol iki S ile kapiya iner; oyuncu kuleleri S'lerin ic cebine (19/26/23%) koyar, iyi. Ama sag-ustte alchemist kulesi yanindaki iki plaka (0%) yola 300+ birim uzak: 'buraya niye koymuslar' dedirtir.",
-  "Eksik: yolun baslangici (sol), kapi onundeki alt duz tahta yol (yesil +14 uc yerde). Sol-alttaki 6% plaka su ustunde, yola uzak.",
-  "Kirmizi 3 plaka (iki ust-sag 0% + sol 6%). Resim duzeltmesi GEREKIR: bu 3 plaka yolun baslangicina ve alt duz yola tasinsin (tek istem; kale boyu/avlu genisletme ile birlikte)."
+  "SAHNE OKUMASI: bataklikta tahta yol iki S ile kapiya iner; oyuncu kuleleri S'lerin ic cebine koyar; plakalar orada. Sag-ustte alchemist kulesi yanindaki iki plaka (0%) yoldan uzak.",
+  "Eksik: yolun baslangici (sol), kapi onundeki alt duz tahta yol. Fazla: 3 kirmizi plaka.",
+  "Resim duzeltmesi GEREKIR: bu 3 plaka yola tasinsin (tek istem; avlu genisletme ile)."
  ],
  "stage3_donus": [
   "SAHNE OKUMASI: donmus golun kenarindan dolanan yol; oyuncu kuleleri kolun ic cebine ve yolun iki yanina ister. 13 plakanin 4'u gol buzunun USTUNDE (24/23/21/20%): 'buzun ustune kule' saçma gorunur; 4'u karli ormanda (10-11%).",
@@ -40,39 +40,39 @@
   "Eksik: yok (kapsam tam). Fazla: buz ustundeki plakalar ve ormandaki 10-11% plakalar kirmizi sayilmadi ama gozle supheli. Resim duzeltmesi: plaka zemini cizilmeli ya da plakalar karli duzluge tasinmali (oneri: EVET, kapi/yol sonu da duzeltilsin)."
  ],
  "stage4_donus": [
-  "SAHNE OKUMASI: iki yol nehrin solunda birlesip kopruden gecer ve kapiya S yapar; oyuncu kuleleri kopru sonrasi ic kivrima ve madenin onune koyar. Plakalarin yarisi sag-ust madene yigilmis (6 kirmizi), yola yan taraftan uzak.",
-  "Eksik: nehrin solundaki iki giris yolu ve kopru oncesi tamamen korumasiz (yesil +24/+30/+25), yol kapsami sadece %53. Kapi onundeki 20 birimlik son parca da korumasiz.",
-  "Resim duzeltmesi GEREKIR: sag-ust madendeki 5-6 plaka sol girise (nehir solu duz zemin) tasinmali; yeni plaka zemini cizilmeli (tek istem)."
+  "SAHNE OKUMASI: iki yol nehrin solunda birlesip koprudan gecer ve kapiya S yapar; oyuncu kuleleri kopru sonrasi ic kivrima ve madenin onune koyar. Plakalarin cogu sag-ust maden yaninda.",
+  "Eksik: nehrin solundaki iki giris yolu ve kopru oncesi korumasiz (yol kapsami %52); otomatik yesiller elendi (nehir yamaci). Fazla: 5 kirmizi plaka sag-ust madende.",
+  "Resim duzeltmesi GEREKIR: maden yanindaki plakalarin yarisi sol girise (zemin cizdir)."
  ],
  "stage6_donus": [
-  "SAHNE OKUMASI: donmus bataklikta tahta yol iki S ve alttan gelen ikinci kolla kapiya; oyuncu kuleleri S'lerin ic cebine ve kapi onundeki duz yola ister. Alt-ortadaki kavsak (iki kolun birlestigi yer) korumasiz.",
-  "Fazla: sag-ust 2 plaka (alchemist kulesi yani, 0%) ve sol 5% plaka (su ustu, kayik yani) yoldan uzak. Eksik: sol giris, kavsak ve alt duz tahta yol (yesil +15/+17/+17).",
-  "Resim duzeltmesi GEREKIR: 3 kirmizi plaka alt yola/kavsaga tasinsin (tek istem). Dikkat: kapi onu merdiven koridoru dar (16-19 birim), yeni plaka oraya sigmaz."
+  "SAHNE OKUMASI: donmus bataklikta tahta yol iki S ve alttan ikinci kolla kapiya; oyuncu kuleleri S'lerin ic cebine ve kapi onundeki duz yola ister. Kavsak ve alt yol korumasiz.",
+  "Fazla: sag-ust 2 plaka (0%) ve sol su ustu plaka + 1 (kirmizi 4). Eksik: kavsak ve alt duz yol (yesil).",
+  "Resim duzeltmesi GEREKIR (4 kirmizi plaka alt yola/kavsaga); kapi onu merdiven koridoru dar."
  ],
  "stage7_tam": [
-  "SAHNE OKUMASI: yol kampi buyuk bir halka ile dolaniyor; oyuncu kuleleri halkanin ic ortasina (kamp onu) ve kale kapisinin onundeki cebe ister. 11 plaka da yol kapsami %6-11; hepsi sol-ust kolun iki yaninda, halkanin doguya acilan yarisi tamamen bos.",
-  "Yolun dogu yayi (sag) ve alt duz yol korumasiz (kirmizi), asit havuzlarinin yanina hic plaka konmamis. Kale kapisi onundeki cep iyi (8-11%).",
-  "Eksik: sol-alt giris cebi (yesil +13/+12/+15). Fazla: ust sira 3 plaka (8-9%) halka disinda. Resim duzeltmesi GEREKIR; ayrica avlu genisletme (G_max 660) -> tek istem."
+  "SAHNE OKUMASI: yol kampi buyuk bir halka ile dolaniyor; oyuncu kuleleri halkanin ic ortasina ve kale kapisinin onundeki cebe ister. Plakalar (%3-11) sol-ust kolun iki yaninda ve ust sirada; halkanin dogu yarisi ve alt duz yol korumasiz.",
+  "Yol kapsami %49 (>=2 kule %23): kampin dogu yayi bos, asit havuzu yanina plaka yok. Fazla: asit havuzu yanindaki 3% plaka.",
+  "Eksik: sol-alt giris cebi (yesil). Resim duzeltmesi GEREKIR; avlu genisletme (G_max 660) ile tek istem."
  ],
  "stage7_donus": [
-  "SAHNE OKUMASI: ust kol ve sol-alt kol kampi cevreleyen halkada birlesiyor; oyuncu kuleleri iki kolun arasina ve halkanin icine ister. Plakalar kale girisi ve sol-ust kolda toplu (12-16%); halkanin dogu yayi ve alt duz yol bos.",
-  "Eksik: sol-alt cep ve dogu yayi (yesil +19/+14/+14). Fazla: asit havuzu yanindaki 3% ve alt 6% plaka (kirmizi).",
-  "Resim duzeltmesi GEREKIR (2 kirmizi plaka sol-alt cebe tasinsin); h07d zaten duzeltme listesinde (video 4 bekler)."
+  "SAHNE OKUMASI: ust kol ve sol-alt kol kampi cevreleyen halkada birlesiyor; oyuncu kuleleri iki kolun arasina ve halkanin icine ister. Plakalar kale girisi ve sol-ust kolda toplu; dogu yay ve alt duz yol korumasiz (yol kapsami %46).",
+  "Eksik: sol-alt cep ve dogu yayi (yesil). Fazla: asit havuzu yanindaki ve alt plakalar (4 kirmizi).",
+  "Resim duzeltmesi GEREKIR; h07d zaten duzeltme listesinde (video 4 bekler)."
  ],
  "stage9_tam": [
-  "SAHNE OKUMASI: mezarlikta yol buyuk bir S ile kapiya iner; oyuncu kuleleri S'in ic cebine ve kirik yuzey (merkez) etrafina ister. Ust yatay yolun tamami (kirmizi, ~%25) korumasiz, 11 plaka %6-12; yol ancak tek kuleden gorunuyor (>=2 kule sadece %20).",
-  "Fazla: merkez kraterin yanindaki 0% plaka (yola menzil disi). Eksik: ust yatay yol (yesil +9/+9) ve alt kivrim ici (+11).",
+  "SAHNE OKUMASI: mezarlikta yol buyuk bir S ile kapiya iner; oyuncu kuleleri S'in ic cebine ve kirik yuzey etrafina ister. Ust yatay yolun tamami korumasiz, plakalar S cebinde; yol ancak tek kuleden gorunuyor (>=2 kule sadece %13).",
+  "Fazla: merkez krater yanindaki 0% plaka ve 1 daha (kirmizi 2). Eksik: ust yatay yol ve alt kivrim ici (yesil).",
   "Resim duzeltmesi GEREKIR: kratere yakin plaka ust yatay yola tasinsin; avlu genisletme (G_max 640) ile tek istem."
  ],
  "stage10_tam": [
-  "SAHNE OKUMASI: yol tek buyuk S yapip kapiya iniyor; oyuncu kuleleri S'in ic cebine koyar. 12 plakanin 8'i bu cepte ust uste yigilmis (kirmizi: komsu plakalarla ortusme >%80), kulelerin menzilleri ayni yolu 4-5 kez kapsiyor.",
-  "Sol giris yolu (S'e girmeden once) tamamen korumasiz, yesil +16/+21/+22; boylece oyuncu 'bos yer var ama koyamiyorum' der.",
-  "Resim duzeltmesi GEREKIR: orta yigindan 3-4 plaka sol girise tasinmali (tek istem); avlu genisletme (G_max 500) ile birlikte."
+  "SAHNE OKUMASI: yol tek buyuk S yapip kapiya iniyor; oyuncu kuleleri S'in ic cebine koyar. 12 plakanin 9'u S cebinde (%14-27), komsularla ortusuyor ama hepsi yola menzilde; kirmizi 2.",
+  "Sol giris yolu (S'e girmeden once) korumasiz (yesil +%20/+%17/+%11, harabe zemini); yol >=1 kule %64.",
+  "Resim duzeltmesi GEREKIR (orta): 2-3 plaka sol girise tasinsin (tek istem); avlu genisletme (G_max 500) ile birlikte."
  ],
  "stage10_donus": [
-  "SAHNE OKUMASI: iki yol soldan girip S'te birlesir; oyuncu kuleleri iki kolun arasina ve S cebine koyar. Orta 6 plaka birbirinin ustunde (kirmizi), kolun giris kismi sol-ust ve sol-alt tamamen bos.",
-  "Eksik: iki giris kolu (yesil +20/+17/+11); yol kapsami %68, ama ortada 4-5 kule ayni yolu goruyor.",
-  "Resim duzeltmesi GEREKIR: 3-4 plaka giris kollarina tasinsin; avlu genisletme (G_max 680) ile tek istem."
+  "SAHNE OKUMASI: iki yol soldan girip S'te birlesir; oyuncu kuleleri iki kolun arasina ve S cebine koyar. Orta plakalar (%9-25) komsularla ortusuyor (kirmizi 3), iki giris kolu (sol-ust, sol-alt) bos.",
+  "Eksik: iki giris kolu (yesil +%13/+%10/+%9); yol >=1 kule %64, >=2 %57.",
+  "Resim duzeltmesi GEREKIR (2-3 plaka giris kollarina); avlu genisletme (G_max 680) ile tek istem."
  ],
  "stage11_tam": [
   "SAHNE OKUMASI: mezarlikta soldan iki kol Y ile birlesip kapiya kivrimli iner; oyuncu kuleleri Y kavsagina, mezarlik kriptinin yanina ve kapi onundeki virajlara koyar: plakalar tam oralarda, 11 plaka %8-24 ile dengeli, kirmizi yok.",
@@ -110,9 +110,9 @@
   "Resim duzeltmesi GEREKIR (2 plaka tasi); avlu: acik meydan, G_max 1000."
  ],
  "stage12_donus": [
-  "SAHNE OKUMASI: iki yol (ust-sol kopruden, sol-alt vadiden) ortada birlesip kale cukuruna iner; oyuncu kuleleri iki kolun birlesme noktasi etrafina koyar: 11 plaka orada %14-35, ama 3 plaka siperlerin hemen yaninda yigilmis (kirmizi 4).",
-  "Resimde UST-SOLDA etiketsiz bir 12. plaka var (TABLO yuvasi yok): resim-TABLO uyumsuzlugu, plaka ya silinmeli ya da yuva eklenmeli. Eksik: sol-ust kol (+9/+14) ve sol-alt kol (+11).",
-  "Resim duzeltmesi GEREKIR (fazla plaka + sol kollar)."
+  "SAHNE OKUMASI: iki yol (ust-sol kopruden, sol-alt vadiden) ortada birlesip kale cukuruna iner; oyuncu kuleleri iki kolun birlesme noktasi etrafina koyar: 11 plaka orada %12-34; kirmizi 2 (siper yanindaki).",
+  "Resimde UST-SOLDA etiketsiz 12. bir plaka var (TABLO'da yok): yola 244 birim uzak ve yuva 2'ye cok yakin: yuva OLAMAZ; resim duzeltmesine SIL (not: stage12_donus_not.md). Eksik: sol-alt kol ve alt-sag (yesil), buzul dere yesili elendi.",
+  "Resim duzeltmesi GEREKIR (etiketsiz plakayi sil + 1-2 plaka sol kollara)."
  ],
  "kizilay_tam": [
   "SAHNE OKUMASI: acik kizil ova, yol soldan girip kapi-kale aciklina cekiyor; resimde plaka cizimi YOK (plakalar oyunda cikar). Plakalar yolun iki yaninda sirayla, kapsam %91, %17-28: duzenli.",
