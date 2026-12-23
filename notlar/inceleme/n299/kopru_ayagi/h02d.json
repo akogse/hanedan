@@ -2,15 +2,19 @@
  "harita": "stage2_donus",
  "kopru_ayagi_resim_px": [
   1187,
-  415
+  418
  ],
  "tolerans_px": 15,
- "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 42.8",
+ "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 42.8; N310 gozle: 3x kirpma: kaldirim yolu tas zemine/kapi basamagina birlesiyor (1184-1190,415-425); yol zaten tas",
  "tablo_yol_sonu_px": [
   1213,
   387
  ],
  "resim": "assets/tablo_stage2_donus_yeni",
- "guven": "dusuk",
- "not": "kapi/duvar dibi, yol yok"
+ "guven": "yuksek",
+ "not": "3x kirpma: kaldirim yolu tas zemine/kapi basamagina birlesiyor (1184-1190,415-425); yol zaten tas",
+ "olcum_oncesi_px": [
+  1187,
+  415
+ ]
 }

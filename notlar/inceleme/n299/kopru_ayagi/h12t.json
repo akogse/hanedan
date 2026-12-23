@@ -1,16 +1,20 @@
 {
  "harita": "stage12_tam",
  "kopru_ayagi_resim_px": [
-  1189,
-  697
+  1205,
+  683
  ],
  "tolerans_px": 15,
- "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 21.6",
+ "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 21.6; N310 gozle: 600x400: yol soldan geliyor, (1200-1210,680-685) civarinda zeminde eriyor; eski (1189,697) yolun alt kenarindaydi",
  "tablo_yol_sonu_px": [
   1182,
   793
  ],
  "resim": "assets/tablo_stage12_tam",
- "guven": "dusuk",
- "not": "kirpmada yol gorunmuyor"
+ "guven": "orta",
+ "not": "600x400: yol soldan geliyor, (1200-1210,680-685) civarinda zeminde eriyor; eski (1189,697) yolun alt kenarindaydi",
+ "olcum_oncesi_px": [
+  1189,
+  697
+ ]
 }

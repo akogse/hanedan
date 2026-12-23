@@ -51,3 +51,7 @@ Sag ortada hayalet+mavi cerceve; sari avlu eski. SORUN (KIRMIZI/SARI): turuncu F
 - h09t: G2 (1222,314), G3 (522,312), G4 (801,314) px mezar tasi alaninda, bayrak/kale duvarina degmiyor; istem gravestones temizletiyor. Mezar tasi yan yana oldugu icin yatay aralik >=250 dunya br (yigilma kurali).
 - h11t: G8h bosluk kripta/yol catalinin ici; elle aday (547,467) px plakayla ve yol kenariyla ortusuyor, kripta cati (726,416) yesil olamaz: yerlesimle cozulmedi, inceleyen karari gerekir. Plaka 11 kaldirilmis (F kutusu icinde) olarak kaldi.
 - h15t: G1 (735,447) px bahce, cesme ile yanan mancinik enkazi arasi cimen; enkaz temizletiliyor (CLEAR), plaka 6 sag koldan (1021,446) buraya tasindi, G8h 0.
+
+## N310 kopru ayagi (6 harita, gozle 3x + 600x400 kirpma; n306/f3_*.jpg, f_genis.jpg)
+- h06d: buzlu su uzerinde ahsap iskele yolu sag ustte tas merdivene baglaniyor; F (1316,598) orta. h02d: kaldirim yolu kapi onundeki tas zemine birlesiyor, yol zaten tas; F (1187,418) yuksek.
+- h05d, h16d: yol kirpmada soluk iz olarak zeminde eriyor, kale resmi yok; F (1105,345), (1090,558) dusuk. h08t: yol dikey inip saga donuyor ve kirik cit arasinda soluyor, F (1215,742) dusuk. h12t: yol soldan gelip bozkirda eriyor, F (1205,683) orta.

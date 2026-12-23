@@ -1,16 +1,20 @@
 {
  "harita": "stage6_donus",
  "kopru_ayagi_resim_px": [
-  1186,
-  635
+  1316,
+  598
  ],
  "tolerans_px": 15,
- "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 44.8",
+ "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 44.8; N310 gozle: 3x ve 600x400 kirpma: ahsap iskele yol tas merdiven ayagina (sag ust) baglaniyor (1316,598)+-15; eski (1186,635) iskele ortasindaydi",
  "tablo_yol_sonu_px": [
   1320,
   571
  ],
  "resim": "assets/tablo_stage6_donus_boyali",
- "guven": "dusuk",
- "not": "nokta ahsap iskele uzerinde; kopru ayagi merdivenin dibinde (kirpmada ust sag) olabilir: gozle yeniden bak"
+ "guven": "orta",
+ "not": "3x ve 600x400 kirpma: ahsap iskele yol tas merdiven ayagina (sag ust) baglaniyor (1316,598)+-15; eski (1186,635) iskele ortasindaydi",
+ "olcum_oncesi_px": [
+  1186,
+  635
+ ]
 }
