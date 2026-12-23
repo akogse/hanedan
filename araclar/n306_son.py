@@ -13,7 +13,7 @@ for h in sys.argv[1:]:
         else: sp[t['yuva'] - 1] = tuple(t['yeni'])
     sp = [s for i, s in enumerate(sp) if i not in rm]; yf = os.path.join(tempfile.gettempdir(), 'n306_yuva_%s.json' % h); json.dump([list(s) for s in sp], open(yf, 'w'))
     d = os.path.join(TEK, h); rap = os.path.join(d, 'kontrol_raporu.md')
-    r = subprocess.run([sys.executable, '-X', 'utf8', '-E', os.path.join(T270, 'araclar', 'n303_kontrol.py'), h, '--paket', d, '--yuva', yf, '--rapor', rap], cwd=T270, capture_output=True, text=True, timeout=900)
+    r = subprocess.run([sys.executable, '-X', 'utf8', '-E', os.path.join(T270, 'araclar', 'n303_kontrol.py'), h, '--paket', d, '--yuva', yf, '--rapor', rap] + (['--bot'] + os.environ['BOT'].split() if os.environ.get('BOT') and h in os.environ.get('BOTH', '').split() else []), cwd=T270, capture_output=True, text=True, timeout=900)
     print(h, 'cikis', r.returncode); print((r.stdout + r.stderr)[-1800:])
     if os.path.exists(rap):
         z = zipfile.ZipFile(os.path.join(TEK, h + '.zip'), 'w', zipfile.ZIP_DEFLATED)
