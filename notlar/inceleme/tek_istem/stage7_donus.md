@@ -20,3 +20,6 @@ Kaynak: n280/NIHAI.md (9ed265b8), n277/g_hedef.md (kol C: 844/1050 olcum).
 
 ## AVLU SATIRI KESİN (kol A, N289 tek ölçü: taban >=%97, gerçek ayak)
 G_hedef 490; G_max 655 (eski ölçü 660); oran 1.34: avlu genişletme **hayır**. İhtiyaç G = 0,9 x 490 = 441; ayak izi 0,90G = 397, derinlik 0,33G = 146; mevcut avlu iç 656 x 229 -> eksik genişlik +0, derinlik +0 (resim px +0 / +0). 'Kale avluya göre küçük kalsın' seçeneğinde kale G = 655.
+
+## AVLU BAĞLAMA NOTU (N296, hafif)
+Ön sur maskesi kapı geçidini kapatıyor (7d %61, 15d %66 opak; olmalı <%15). Avlu bağlamak için maskenin kapı geçidini açması gerekir (kod işi, ZIP dışı).
