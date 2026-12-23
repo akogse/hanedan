@@ -512,5 +512,6 @@
  "kuyruk": [],
  "sablon": "D",
  "kale_konum": "sag orta",
- "giris": "tam: sol kenar ust kisim; donus: sol kenar ust kisim + sol kenar alt kisim (ikinci kol)"
+ "giris": "tam: sol kenar ust kisim; donus: sol kenar ust kisim + sol kenar alt kisim (ikinci kol)",
+ "bplus_anahtar": "stage3_donus"
 }

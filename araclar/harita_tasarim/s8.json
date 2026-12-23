@@ -529,7 +529,8 @@
  "g8b_alan_esik": 80,
  "esik_onay": "N242",
  "g8b_esik_gerekce": "N242: kıyı/koy alanı oyun dışı; bu harita için G8b alan eşiği %80 (inceleyen kararı)",
- "yuva_bot_kanit": "bot32 bolum 16 (8 yuva, donus, iki kol: yeni alt kol 1854 birim alt-sagdan): normal --sadece=1,3 --hepsi 3 tohum dengeli+zirh 6/6 gecti (kale 33/33); zorK 1.5 3 tohum: dengeli 31/30/33, zirh 27/33/33 (kale /33) 6/6 gecti. Tam (bolum 14) 9 yuva kaniti ayri",
+ "yuva_bot_kanit": "BEKLIYOR: B+ layout (8 yuva, SERT mesafe uyumlu) bolum 16 bot",
  "resimden_yol": false,
- "yuva_min_gerekce": "N252 karari: 9. yuva okcu payi %7,1 < G8c %8 (arazi/plaka aralik kurali 8 yuvaya sigdiriyor); bu harita donusu icin alt sinir 8, SART bot32 bolum 16 normal+zorK1.5 dengeli+zirh 3 tohum gecer"
+ "yuva_min_gerekce": "N252 karari: 9. yuva okcu payi %7,1 < G8c %8 (arazi/plaka aralik kurali 8 yuvaya sigdiriyor); bu harita donusu icin alt sinir 8, SART bot32 bolum 16 normal+zorK1.5 dengeli+zirh 3 tohum gecer",
+ "bplus_anahtar": "stage8_donus"
 }

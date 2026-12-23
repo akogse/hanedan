@@ -181,6 +181,71 @@
   "8_ucan_odak_yol_mesafe": 279,
   "8_ihlal": false
  },
+ "kule_komsu": {
+  "uygun": true,
+  "ihlal": [],
+  "uyari_gorunurluk": [
+   {
+    "a": 7,
+    "b": 9,
+    "dx": 60,
+    "dy": 126,
+    "gereken_dy": 140
+   },
+   {
+    "a": 9,
+    "b": 10,
+    "dx": 0,
+    "dy": 150,
+    "gereken_dy": 180
+   }
+  ],
+  "tepe_tasma": [
+   {
+    "yuva": 7,
+    "y": 111
+   },
+   {
+    "yuva": 9,
+    "y": 237
+   }
+  ],
+  "kural": "|dx|<60 ise |dy|>=150-24*|dx|/60"
+ },
+ "g8g": {
+  "min_birim": 166,
+  "min_px": 88.6,
+  "yer": [
+   "ana",
+   1663,
+   800
+  ],
+  "uygun": true
+ },
+ "bant_guvenli": {
+  "uygun": true,
+  "bplus": {
+   "844x390": {
+    "zoom": 0.754,
+    "bad": []
+   },
+   "667x375": {
+    "zoom": 0.703,
+    "bad": []
+   },
+   "1050x450": {
+    "zoom": 0.813,
+    "bad": []
+   }
+  },
+  "oran": {}
+ },
+ "g8h": {
+  "uygun": true,
+  "bos_yer_sayisi": 0,
+  "bos_yer_ornek": [],
+  "muaf": null
+ },
  "g8e": {
   "yeni_kol": [
    "bati"
@@ -217,6 +282,17 @@
    "bati": 0.0
   },
   "j_giris_kenar_tamam": true,
+  "k_bos_zemin": {
+   "bos_hucre": 1,
+   "toplam": 32,
+   "bos_oran": 0.03,
+   "bos_hucreler": [
+    [
+     1500,
+     900
+    ]
+   ]
+  },
   "d_video_dongu": "video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()",
   "f_ortak_arazi": "4/4 katman ortak; odak ayni: True",
   "h_yer_adi": {
@@ -232,7 +308,7 @@
  "sure_sn": {
   "yol_arazi": 0.0,
   "yuva_yerlestirme": 0.01,
-  "olcum": 0.66,
+  "olcum": 1.83,
   "aday_yuva": -1
  }
 }
