@@ -26,7 +26,7 @@ for j, idx in enumerate(tas):
     others = [q for i, q in enumerate(yeni) if i != idx - 1]; best = None
     cand = [hedef[j]] if j in hedef else [(x, y) for x in range(100, 2250, 12) for y in range(int(y0) + 60, int(y1) - 60, 12)]
     for q in cand:
-        if ic(q) or any(math.hypot(q[0] - o[0], q[1] - o[1]) < 190 for o in others) or min(math.hypot(q[0] - p[0], q[1] - p[1]) for p in S) < (70 if j in hedef else 110): continue
+        if ic(q) or any(math.hypot(q[0] - o[0], q[1] - o[1]) < 190 for o in others) or not (70 if j in hedef else 110) <= min(math.hypot(q[0] - p[0], q[1] - p[1]) for p in S) <= 150: continue   # N287: yola 70-150 (kol B 'gecerli yesil' kurali)
         c = cov(q)
         if best is None or c > best[0]: best = (c, q)
     print(f'yuva {idx}: {sp[idx-1]} (%{cov(sp[idx-1]):.0f}) -> {best[1] if best else None} (%{best[0]:.0f})' if best else f'yuva {idx}: aday yok')
