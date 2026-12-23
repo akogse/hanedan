@@ -468,3 +468,4 @@
 23.12 20:00 | N280 stage3_donus SORUNLU: plaka 12,10 ust HUD'a giriyor (kod), alt yol plakasi eksik + resim duzeltme GEREKIR (resim kolu hukmu): n280/stage3_donus.jpg | onayli resim artik oyunda
 23.12 20:01 | N280 stage99_tam SORUNLU (kod): plaka 8,16,20,23 menzil disi, 22 kale kutusunda; YAN SERIT 85px sol+sag (G11, genis_resim yok): n280/stage99_tam.jpg
 23.12 20:01 | N280 kizilay_tam SORUNLU (kod, resim hakki gitmez): plaka 7,8,10 yola binmis, sol-ust girise plaka yok (144,312); YAN SERIT 85px (G11): n280/kizilay_tam.jpg
+23.12 20:01 | N280 kizilay_tam SORUNLU (kod, resim hakki gitmez): plaka 7,8,10 yola binmis, sol-ust girise plaka yok (144,312); YAN SERIT 85px (G11): n280/kizilay_tam.jpg
