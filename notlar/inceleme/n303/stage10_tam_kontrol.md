@@ -9,4 +9,4 @@
 | 5. bant + HUD (N260/N257) | YESIL | B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.635, '667x375': 0.522, '1050x450': 0.685}) |
 | 6. G8h | YESIL | iki kol arasinda bos yuva yeri yok |
 | 7. E kenar uzatma | YESIL | E bagli: 3:2, genis_resim 399.4; e_sablon_kok stage10_tam ATLA None KAYNAK YOK: gelen/ icinde onayli resim yok; TABLO asset onayli kabul edildi (kok dogrulanamaz) |
-| 8. istek/isaretli resim + istem.txt | KIRMIZI | istek resmi yok; isaretli resim yok; istem.txt yok |
+| 8. istek/isaretli resim + istem.txt | KIRMIZI | [ko10/teslim/tek/h10t] KIRMIZI: istem avlu cizgisini turuncu/cyan diye tanimliyor; SARI ince cizgi olmali / turuncu katmanin 126 px F/rampa dikdortgeninin (931,550)-(1091,630) DISINDA (turuncu YALNIZ F/rampa) / TASK 2 is diyor, listelenen is 3 (numarali 1 + REMOVE/ADD/BRIDGE FOOT paragraflari) |

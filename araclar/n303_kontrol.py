@@ -1,5 +1,5 @@
 # N303: TEK HARITA KONTROL ARACI. 8 maddeyi tek komutla olcer (tarayicisiz, statik; RAM hafif).
-# Kullanim: python -X utf8 -E araclar/n303_kontrol.py <harita> [--paket KLASOR] [--yuva dosya.json]
+# Kullanim: python -X utf8 -E araclar/n303_kontrol.py <harita> [--paket KLASOR] [--yuva dosya.json] [--rapor kontrol_raporu.md]
 #   <harita>: stage10_tam | harita_stage10_tam | h10t (kisa ad). --yuva: yuva listesini deneme icin degistirir ([[x,y],...] dunya birimi; kalici TABLO YAZMAZ).
 #   --paket: madde 8 icin istek/isaretli resim + istem.txt klasoru (yoksa n303/<harita>/, e_paketi_v2/<harita>/, e_paketi/<kisa>/ aranir).
 # Cikti: notlar/inceleme/n303/<harita>_kontrol.json + _kontrol.md ; satir: "N. madde -> YESIL/KIRMIZI/OLCULEMEDI + neden". Cikis 0 = hepsi YESIL.
@@ -112,43 +112,119 @@ def kontrol(k, paket=None, yuva_dosya=None):
             if c != 0: sor.append('e_sablon_kok: ' + kk)
         R[7] = dict(durum='KIRMIZI' if sor else 'YESIL', neden='; '.join(sor) or 'E bagli: 3:2, genis_resim %s; e_sablon_kok %s' % (gr.group(1), kk or 'gecti'))
     except Exception as e: R[7] = dict(durum='OLCULEMEDI', neden=repr(e)[:160])
-    # 8 istek/isaretli resim + istem.txt
-    adaylar = [paket] if paket else [os.path.join(CIKTI, k), os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi_v2', k), os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi', kisa(k)), os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi', k)]
-    kl = next((a for a in adaylar if a and os.path.isdir(a)), None)
-    if not kl: R[8] = dict(durum='KIRMIZI', neden='paket klasoru yok (aranan: %s)' % ', '.join(os.path.relpath(a, KOK) for a in adaylar if a))
-    else:
-        sor = []; png = glob.glob(os.path.join(kl, '*.png')) + glob.glob(os.path.join(kl, '*.jpg')); isr = [f for f in png if re.search(r'isaret|marked|duzelt', fold(os.path.basename(f)))]; ist = [f for f in png if f not in isr and re.search(r'istek|request|resim|stage|harita', fold(os.path.basename(f)))]
-        if not ist: sor.append('istek resmi yok')
-        ren = {}
-        if not isr: sor.append('isaretli resim yok')
-        else:
-            a = np.asarray(Image.open(isr[0]).convert('RGB')).astype(int); R_, G_, B_ = a[..., 0], a[..., 1], a[..., 2]
-            ren = {'kirmizi': int(((R_ > 200) & (G_ < 70) & (B_ < 70)).sum()), 'yesil': int(((G_ > 170) & (R_ < 90) & (B_ < 90)).sum()), 'mavi': int(((B_ > 200) & (R_ < 70) & (G_ < 120)).sum()), 'turuncu': int(((R_ > 220) & (G_ > 110) & (G_ < 180) & (B_ < 60)).sum())}
-            for kr, n in ren.items():
-                if n < 200: sor.append('%s katman yok/zayif (%d px)' % (kr, n))
-        it = os.path.join(kl, 'istem.txt'); bol = {}
-        if not os.path.exists(it): sor.append('istem.txt yok')
-        else:
-            s = fold(open(it, encoding='utf-8').read()); yas_i = s.rfind('yasak')
-            bol = {'duzeltmeler': bool(re.search(r'duzeltme|duzelt', s)), 'E': bool(re.search(r'kenar|genislet|tamamla', s)), 'kopru ayagi': 'kopru' in s, 'hayalet': 'hayalet' in s, 'YASAK': yas_i >= 0}
-            for b, v in bol.items():
-                if not v: sor.append('istem.txt: %s bolumu yok' % b)
-            if yas_i >= 0:
-                son = s[yas_i:]
-                # YASAK en sonda: ondan sonra baska bolum basligi (GOREV/DUZELTME/KOPRU/HAYALET) olmamali (ENGLISH kopyasi hariç)
-                if re.search(r'\n(gorev|duzeltme|kopru ayagi|hayalet)\b', son.split('english')[0]): sor.append('YASAK bolumu en sonda degil')
-        R[8] = dict(durum='KIRMIZI' if sor else 'YESIL', neden='; '.join(sor) or 'istek+isaretli resim, 4 renk katmani %s, istem.txt 5 bolum tamam (%s)' % (ren, os.path.relpath(kl, KOK)))
+    # 8 istek/isaretli resim + istem.txt (N306: sertlestirildi; tek kaynak = kol A paketleri)
+    R[8] = madde8(k, paket)
     return R
+
+RENK = {'kirmizi': (255, 0, 0), 'yesil': (0, 220, 0), 'mavi': (0, 90, 255), 'sari': (255, 255, 0), 'turuncu': (255, 140, 0)}
+ESKI_RENK = {'camgobegi': (0, 220, 255), 'camgobegi2': (15, 216, 255)}
+KATMAN_MIN = 150
+SAY = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6}
+def paketler(k, paket=None):
+    """kol A paketleri: ko10/teslim/tek/<kisa> + e_paketi_v2/kullanici/*harita<NN>_<tur>*. --paket ile tek klasor."""
+    if paket: return [paket]
+    m = re.fullmatch(r'stage(\d+)_(tam|donus)', k); out = []
+    ko = os.environ.get('KOL_A', os.path.join(os.path.dirname(KOK), 'ko10'))
+    tek = os.path.join(ko, 'teslim', 'tek', kisa(k))
+    if os.path.isdir(tek): return [tek]
+    if m:   # tek yoksa kullanici paketlerinin EN YENISI (en buyuk numara)
+        g = sorted(glob.glob(os.path.join(ko, 'teslim', 'e_paketi_v2', 'kullanici', '*_harita%02d_%s*' % (int(m.group(1)), m.group(2)))), key=lambda x: int(re.match(r'\d+', os.path.basename(x)).group()))
+        if g: return [g[-1]]
+    return []
+def madde8_paket(kl):
+    sor = []; ok = []; png = glob.glob(os.path.join(kl, '*.png')) + glob.glob(os.path.join(kl, '*.jpg'))
+    isr = [f for f in png if re.search(r'isaret', fold(os.path.basename(f))) and not f.endswith('.oncesi')]
+    ist_r = [f for f in png if f not in isr and re.match(r'(1_|2_)', os.path.basename(f))]
+    if not ist_r: sor.append('istek resmi (1_*) yok')
+    it = os.path.join(kl, 'istem.txt')
+    if not os.path.exists(it): sor.append('istem.txt yok'); return sor, ok
+    t = open(it, encoding='utf-8').read(); tf = fold(t)
+    # bolumler
+    ana = re.split(r'\n(?=(?:INPUTS|TASK|REMOVE\b|ADD\b|BRIDGE FOOT|FORBIDDEN|OUTPUT FILE NAME|GHOST|EXTEND)[^\n]*)', '\n' + t)
+    bol = [b.strip('\n') for b in ana if b.strip()]
+    bas = [re.match(r'([A-Z ]+)', b).group(1).strip() for b in bol]
+    # FORBIDDEN en sonda (yalniz OUTPUT FILE NAME ondan sonra olabilir)
+    if 'FORBIDDEN' not in bas: sor.append('FORBIDDEN bolumu yok')
+    else:
+        i = bas.index('FORBIDDEN'); son = [x for x in bas[i + 1:] if x != 'OUTPUT FILE NAME']
+        if son: sor.append('FORBIDDEN en sonda degil (sonra: %s)' % son)
+    # isaretli resim: renk katmanlari
+    rg = {}; kirmizi_xy = []
+    if not isr: sor.append('isaretli resim (3_*isaretli*) yok')
+    else:
+        a = np.asarray(Image.open(isr[0]).convert('RGB')).astype(int)
+        for ad, c in list(RENK.items()) + list(ESKI_RENK.items()):
+            mk = (np.abs(a - np.array(c)) <= 12).all(2); rg[ad] = int(mk.sum())
+            if ad == 'kirmizi' and rg[ad] >= KATMAN_MIN:
+                import cv2
+                n, lab, st, cen = cv2.connectedComponentsWithStats(cv2.dilate(mk.astype(np.uint8), np.ones((9, 9), np.uint8)))
+                kirmizi_xy = [tuple(map(int, cen[i])) for i in range(1, n) if st[i, 4] >= 150]
+            if ad == 'turuncu' and rg[ad] >= KATMAN_MIN:
+                ys, xs = np.nonzero(mk); tur_bb = (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())); tur_mask = mk
+        # renk sozlugu: istemde anlatilan renk <-> resimdeki katman
+        sozluk = [('kirmizi', r'\bred\b', 'kirmizi X = kaldirilacak plaka'), ('yesil', r'\bgreen\b', 'yesil daire = yeni plaka'), ('mavi', r'\bblue\b', 'mavi cerceve = hayalet/alan'), ('sari', r'\byellow\b', 'SARI ince cizgi = mevcut avlu cizgisi'), ('turuncu', r'\borange\b', 'turuncu = YALNIZ F/rampa')]
+        for ad, rx, anl in sozluk:
+            var = rg.get(ad, 0) >= (60 if ad == 'sari' else KATMAN_MIN); an = bool(re.search(rx, t, re.I))
+            if var and not an: sor.append('resimde %s katman var (%d px) ama istemde anlatilmiyor (%s)' % (ad, rg[ad], anl))
+            if an and not var and ad in ('mavi', 'sari', 'turuncu'): sor.append('istem %s katmanini anlatiyor ama resimde yok (%s)' % (ad, anl))
+        for ad in ESKI_RENK:
+            if rg.get(ad, 0) >= KATMAN_MIN: sor.append('sozluk disi renk: cam gobegi katman %d px (avlu cizgisi SARI olmali)' % rg[ad]); break
+        if re.search(r'(thin )?orange outline\s*=\s*the current', t, re.I) or re.search(r'cyan outline', t, re.I) and rg.get('sari', 0) < KATMAN_MIN: sor.append('istem avlu cizgisini turuncu/cyan diye tanimliyor; SARI ince cizgi olmali')
+        if rg.get('turuncu', 0) >= KATMAN_MIN:
+            m = re.search(r'ORANGE rectangle[^(]*\((\d+), ?(\d+)\)\s*to\s*\((\d+), ?(\d+)\)', t)
+            if not m: sor.append('turuncu katman var ama istemde F dikdortgeni koordinati yok')
+            else:
+                x0, y0, x1, y1 = map(int, m.groups()); ys, xs = np.nonzero(tur_mask); dis = int((~((xs >= x0 - 6) & (xs <= x1 + 6) & (ys >= y0 - 6) & (ys <= y1 + 6))).sum())
+                if dis > 40: sor.append('turuncu katmanin %d px F/rampa dikdortgeninin (%d,%d)-(%d,%d) DISINDA (turuncu YALNIZ F/rampa)' % (dis, x0, y0, x1, y1))
+    # REMOVE paragraflari
+    rem = [b for b in bol if b.startswith('REMOVE')]
+    for b in rem:
+        xy = re.findall(r'\((\d+), ?(\d+)\)', b)
+        if not xy: sor.append('REMOVE basligi koordinatsiz: "%s"' % b[:60])
+        if not re.search(r'repaint|plain ground|natural ground', b, re.I): sor.append('REMOVE paragrafinda doldur (repaint ... plain ground) cumlesi yok: "%s"' % b[:60])
+        if not re.search(r'removed|remove', b, re.I): sor.append('REMOVE paragrafinda kaldirma cumlesi yok')
+    ref = [(int(x), int(y)) for b in rem for x, y in re.findall(r'RED X at Image 3 \((\d+), ?(\d+)\)', b)]
+    if isr:
+        if len(kirmizi_xy) != len(ref): sor.append('kirmizi X sayisi (resim) %d != istemdeki REMOVE koordinati %d' % (len(kirmizi_xy), len(ref)))
+        else:
+            for q in ref:
+                if not any(math.hypot(q[0] - c[0], q[1] - c[1]) <= 30 for c in kirmizi_xy): sor.append('REMOVE (%d,%d) resimdeki hicbir kirmizi X ile 30 px icinde eslesmiyor' % q)
+    # TASK is sayisi
+    tk = next((b for b in bol if b.startswith('TASK')), None)
+    if not tk: sor.append('TASK bolumu yok')
+    else:
+        mm = re.match(r'TASK \(([a-z]+) jobs?', tk, re.I); ilan = SAY.get(mm.group(1).lower()) if mm else None
+        liste = len(re.findall(r'(?m)^\d+\.', tk)) + sum(1 for b in bol if re.match(r'(REMOVE|ADD|BRIDGE FOOT|GHOST)', b))
+        if ilan is None: sor.append('TASK baslikta is sayisi (one/two/three jobs) yok')
+        elif ilan != liste: sor.append('TASK %d is diyor, listelenen is %d (numarali %d + REMOVE/ADD/BRIDGE FOOT paragraflari)' % (ilan, liste, len(re.findall(r'(?m)^\d+\.', tk))))
+    # kopru ayagi / hayalet / E
+    if not re.search(r'BRIDGE FOOT', t): sor.append('BRIDGE FOOT bolumu yok')
+    if re.search(r'GHOST', t, re.I) is None and os.path.exists(os.path.join(KOK, 'notlar', 'inceleme', 'n299', 'cerceve', os.path.basename(kl) + '.json')): sor.append('hayalet bolumu yok')
+    if os.path.exists(os.path.join(kl, '2_kenar_referansi.png')) and not re.search(r'EXTEND THE FRAME', t): sor.append('E: kenar referansi var ama "EXTEND THE FRAME" isi yok')
+    if not sor: ok.append('istem %d bolum, renk katmanlari %s, kirmizi X %d (hepsi eslesti + doldur), FORBIDDEN en sonda' % (len(bol), {a: n for a, n in rg.items() if n >= KATMAN_MIN}, len(kirmizi_xy)))
+    return sor, ok
+def madde8(k, paket=None):
+    pk = paketler(k, paket)
+    if not pk: return dict(durum='KIRMIZI', neden='kol A paketi bulunamadi (aranan: ko10/teslim/tek/%s, teslim/e_paketi_v2/kullanici/*harita*)' % kisa(k))
+    tum = []; kirmizi = False
+    for kl in pk:
+        sor, ok = madde8_paket(kl); ad = os.path.relpath(kl, os.path.dirname(KOK)).replace('\\', '/')
+        tum.append('[%s] %s' % (ad, ('KIRMIZI: ' + ' | '.join(sor)) if sor else 'YESIL: ' + ' '.join(ok)))
+        kirmizi |= bool(sor)
+    return dict(durum='KIRMIZI' if kirmizi else 'YESIL', neden=' ;; '.join(tum))
 AD = {1: 'plakalar (N280)', 2: 'SERT+UYARI (N300)', 3: 'avlu + hayalet kilidi (N299)', 4: 'kopru ayagi (N298)', 5: 'bant + HUD (N260/N257)', 6: 'G8h', 7: 'E kenar uzatma', 8: 'istek/isaretli resim + istem.txt'}
 def main():
     a = [x for x in sys.argv[1:]]; paket = yuva = None
     if '--paket' in a: i = a.index('--paket'); paket = a[i + 1]; del a[i:i + 2]
+    rapor = None
+    if '--rapor' in a: i = a.index('--rapor'); rapor = a[i + 1]; del a[i:i + 2]
     if '--yuva' in a: i = a.index('--yuva'); yuva = a[i + 1]; del a[i:i + 2]
     if not a: raise SystemExit(__doc__)
     k = ad_coz(a[0]); R = kontrol(k, paket, yuva); os.makedirs(CIKTI, exist_ok=True)
     json.dump(dict(harita=k, yuva_override=yuva, maddeler={str(i): dict(ad=AD[i], **R[i]) for i in R}), open(os.path.join(CIKTI, k + '_kontrol.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
     L = ['# N303 kontrol: %s%s' % (k, ' (yuva deneme: %s)' % yuva if yuva else ''), '', '| madde | durum | neden |', '|---|---|---|'] + ['| %d. %s | %s | %s |' % (i, AD[i], R[i]['durum'], R[i]['neden'].replace('|', '/')) for i in sorted(R)]
     open(os.path.join(CIKTI, k + '_kontrol.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    if rapor: open(rapor, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     for i in sorted(R): print('%d. %s -> %s: %s' % (i, AD[i], R[i]['durum'], R[i]['neden']))
     sys.exit(0 if all(R[i]['durum'] == 'YESIL' for i in R) else 1)
 if __name__ == '__main__': main()

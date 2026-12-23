@@ -78,7 +78,7 @@
   "8": {
    "ad": "istek/isaretli resim + istem.txt",
    "durum": "KIRMIZI",
-   "neden": "istek resmi yok; isaretli resim yok; istem.txt yok"
+   "neden": "[ko10/teslim/tek/h10t] KIRMIZI: istem avlu cizgisini turuncu/cyan diye tanimliyor; SARI ince cizgi olmali | turuncu katmanin 126 px F/rampa dikdortgeninin (931,550)-(1091,630) DISINDA (turuncu YALNIZ F/rampa) | TASK 2 is diyor, listelenen is 3 (numarali 1 + REMOVE/ADD/BRIDGE FOOT paragraflari)"
   }
  }
 }
