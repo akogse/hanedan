@@ -1,0 +1,6 @@
+s7 21:9 UYARI T=316: asan 0 px yasak [(7, 'kahraman_portresi')]
+s7 19,5:9 UYARI T=316: asan 0 px yasak [(7, 'kahraman_portresi')]
+s7 21:9 SERT UYGUN
+s7 19,5:9 SERT UYGUN
+G8H bos gecerli aday (yeni): 0 (uygun), ornek []; eski plakalarla: 5
+yuva dunya (birim): [(635, 566), (800, 792), (1105, 897), (1523, 905), (460, 875), (115, 575), (55, 920), (2260, 980), (340, 515)]
