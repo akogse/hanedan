@@ -11,7 +11,7 @@ GEO="""()=>{const g=window.__game,b=g.scene.getScene('Battle'),cam=b.cameras.mai
  const hud=g.scene.getScene('Hud'); const z=[]; const gez=(o)=>{ if(!o.visible||(o.alpha??1)<0.05)return; if(o.type==='Container')o.list.forEach(gez); if(o.input&&o.input.enabled){const r=o.getBounds(); const sx=c.width/g.scale.width,sy=c.height/g.scale.height; if(r.width*sx>20&&r.width*sx<w*0.9) z.push([Math.round(r.x*sx),Math.round(r.y*sy),Math.round((r.x+r.width)*sx),Math.round((r.y+r.height)*sy)])}}; hud.children.list.forEach(gez);
  const cs=b.castle? (()=>{const r=b.castle.getBounds(); const a=S(r.x,r.y),d=S(r.right,r.bottom); return [a[0],a[1],d[0],d[1]]})():null;
  const paths=b.paths.map(P=>{const p0=P.at(0),p1=P.at(P.length-1); return [S(p0.x,p0.y),S(p1.x,p1.y)]});
- return {w,h,k,MU:110*h/1080,MA:150*h/1080,sp,hudz:z,castle:cs,paths,boss:!!(b.stage.bossName||b.stage.boss)}}"""
+ return {w,h,k,MU:MENU_UST*h/1080,MA:MENU_ALT*h/1080,sp,hudz:z,castle:cs,paths,boss:!!(b.stage.bossName||b.stage.boss)}}"""
 def olc1(G,mix_top=316,mix_bot=75):
     w,h,k,MU,MA=G['w'],G['h'],G['k'],G['MU'],G['MA']; r=dict(plaka_hud_alt=[],plaka_hud_ust=[],plaka_ekran_disi=[],kafa_ekran_disi=[],kafa_hud_ust=[],hud_dugme=[],yan_tasma=[])
     for i,x,y in G['sp']:
