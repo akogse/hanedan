@@ -23,3 +23,6 @@ resim değişir -> video YENİDEN (inceleyen karar)
 istem_taslak/stage6_tam/
 
 (N289: avlu poligonu 1:1 kirpmayla dogrulandi, ic zemin dogru; G_max gecerli.)
+
+## AVLU SATIRI KESİN (kol A, N289)
+G_hedef 930; ihtiyaç G = 0,9 x 930 = 837; ayak izi 0,90G = 753 genişlik, derinlik 0,33G = 276. Mevcut avlu iç 375 x 228. EKSİK: genişlik +378, derinlik +48 (resim px: +202 / +26). G_max 480; G_max < 0,9 G_hedef: **EVET**. Yön: avlu resim kenarında KESİK (avlu sagda resim kenarinda kesiliyor; mevcut resimde sadece plaza kose) -> E bandına doğru uzat; kapı ve yol ucu SABİT, sur/zemin aynı stil. 'Kale avluya göre küçük kalsın' seçeneğinde kale G = 480.

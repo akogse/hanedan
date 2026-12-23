@@ -17,3 +17,6 @@ yuva değişmezse video AYNI
 
 ## (5) İstem taslağı
 -
+
+## AVLU SATIRI KESİN (kol A, N289)
+G_hedef 760; ihtiyaç G = 0,9 x 760 = 684; ayak izi 0,90G = 616 genişlik, derinlik 0,33G = 226. Mevcut avlu iç 611 x 256. EKSİK: genişlik +5, derinlik +0 (resim px: +3 / +0). G_max 700; G_max < 0,9 G_hedef: **hayır**. Yön: avlu resim kenarında KESİK (avlu sag resim kenarinda kesiliyor) -> E bandına doğru uzat; kapı ve yol ucu SABİT, sur/zemin aynı stil. 'Kale avluya göre küçük kalsın' seçeneğinde kale G = 700.
