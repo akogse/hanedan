@@ -102,3 +102,11 @@ Karar: avlu disi meydan KULLANILMAZ; "avlu+meydan" sutunu yalniz bilgi. kale_sin
 | stage9_tam | 675 | 212 | 640 | 736 / 272 | evet: +61 gen, +60 der | 632 / 233 | evet: +0 gen, +21 der |
 
 Not: derinlik = avlu poligon alani / ic genislik (ortalama); gerekli olcu ayak izinin TAMAMI avluda olsun diye; yatay genisleme E genislemesine eklenir (resim kenari); dikey genisleme ustte arka sur ile sinirli. Duzeltme istemi: harita basina TEK istem (avlu genislet + yuva yeri).
+
+## N289 poligon goz duzeltmesi (1:1 kirpma ile dogrulandi; yukaridaki satirlari BUNLAR gecersiz kilar)
+Kontrol edilen avlu poligonlari: stage2_tam, 6_tam, 7_tam, 10_tam, 15_donus, 6_donus = ic zemin DOGRU (G_max degisti degil: stage2_tam 500, stage6_tam 480 gercek). Yanlis bulunanlar:
+| harita | eski poligon | duzeltme | ic gen / derinlik (dunya) | kaleMin / G_max | G815 gerekli | G700 gerekli |
+|---|---|---|---|---|---|---|
+| stage9_tam | kapi/sur seridi (y 440-560 px) | ic zemin (sol kenardan sura, y 209-458 px) | 825 / 396 | 460 / 1000 (tavan) | genislet GEREKMEZ | GEREKMEZ |
+| stage13_tam | sur ustu + dis zemin dahil (cok genis) | yalniz ic oval zemin | 356 / 125 | 200 / 380 | evet: +380 gen, +147 der | evet: +276 gen, +108 der |
+| stage13_donus | ayni (-8,-104 kayik) | ayni duzeltme | 356 / 125 | 200 / 360 | evet: +380 gen, +147 der | evet: +276 gen, +108 der |

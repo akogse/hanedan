@@ -21,3 +21,5 @@ yuva değişmezse video AYNI
 
 ## (5) İstem taslağı
 - (gerekirse n288_istem.py ile)
+
+(N289: avlu poligonu 1:1 kirpmayla dogrulandi, ic zemin dogru; G_max gecerli.)

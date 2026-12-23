@@ -21,3 +21,5 @@ video var; resim + tuval değişir -> video YENİDEN
 
 ## (5) İstem taslağı
 istem_taslak/stage7_tam/
+
+(N289: avlu poligonu 1:1 kirpmayla dogrulandi, ic zemin dogru; G_max gecerli.)

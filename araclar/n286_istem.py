@@ -25,7 +25,7 @@ def avlu(key):
     # g10c_sigma.md tablosu (G700): +gen/+der dunya birimi -> 1536 px
     POLY_EL = {'stage9_tam': [(0, 209), (321, 223), (419, 300), (440, 420), (300, 445), (100, 450), (0, 458)]}   # goz: stage9_tam avlu ic zemini (kapi onu degil)
     if key in POLY_EL: poly = np.array(POLY_EL[key], float)
-    gerek = {'stage9_tam': (61, 60), 'stage7_tam': (80, 43), 'stage15_donus': (305, 90), 'stage4_donus': (174, 31)}[key]; return a, poly, gerek   # G815 (g10c_sigma.md); G_hedef kol C tablosu gelince guncellenir; return a, poly, gerek
+    gerek = {'stage9_tam': (0, 0), 'stage7_tam': (80, 43), 'stage15_donus': (305, 90), 'stage4_donus': (174, 31)}[key]; return a, poly, gerek   # G815 (g10c_sigma.md); G_hedef kol C tablosu gelince guncellenir; return a, poly, gerek
 def uret(key):
     h, tb, kir, kirpx, yes, yespx = sec(key); a, poly, (gen, der) = avlu(key)
     T = E.tablo(); P.uret(T, key, sira=90, zip_yaz=False)

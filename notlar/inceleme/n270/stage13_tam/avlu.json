@@ -21,82 +21,82 @@
  "mevcut_kale_G": 440,
  "avlu_poligon_px": [
   [
-   1180,
-   260
+   1195,
+   336
   ],
   [
-   1260,
-   250
+   1205,
+   308
   ],
   [
-   1350,
-   265
+   1263,
+   295
   ],
   [
-   1400,
-   300
+   1336,
+   302
   ],
   [
-   1380,
-   370
+   1369,
+   324
   ],
   [
-   1320,
-   390
+   1361,
+   353
   ],
   [
-   1260,
-   395
+   1332,
+   381
   ],
   [
-   1220,
-   380
+   1279,
+   392
   ],
   [
-   1190,
-   330
+   1226,
+   381
   ]
  ],
  "avlu_poligon_dunya": [
   [
-   1924.5,
-   55.5
+   1952.6,
+   198.0
   ],
   [
-   2074.5,
-   36.8
+   1971.4,
+   145.5
   ],
   [
-   2243.2,
-   64.9
+   2080.1,
+   121.1
   ],
   [
-   2337.0,
-   130.5
+   2217.0,
+   134.2
   ],
   [
-   2299.5,
-   261.8
+   2278.9,
+   175.5
   ],
   [
-   2187.0,
-   299.2
+   2263.9,
+   229.9
   ],
   [
-   2074.5,
-   308.6
+   2209.5,
+   282.4
   ],
   [
-   1999.5,
-   280.5
+   2110.1,
+   303.0
   ],
   [
-   1943.2,
-   186.8
+   2010.8,
+   282.4
   ]
  ],
- "avlu_ic_genislik_px": 230,
- "avlu_ic_genislik_dunya": 431,
+ "avlu_ic_genislik_px": 190,
+ "avlu_ic_genislik_dunya": 356,
  "avlu_kesik": "",
  "kapi": {
   "merkez_px": [
@@ -181,15 +181,15 @@
  ],
  "oneri": {
   "ankraj_px": [
-   1227,
-   382
+   1260,
+   380
   ],
   "ankraj_dunya": [
-   2012.5,
-   284.8
+   2074.5,
+   280.5
   ],
-  "kale_G_dunya": 440,
-  "ayak_izi_orani_ic_genislik": 1.02,
+  "kale_G_dunya": 250,
+  "ayak_izi_orani_ic_genislik": 0.7,
   "kopru_kapiya_bakiyor": "evet",
   "ayna": false,
   "not_": "dairesel avlu ic ~230 px: kale_G ~320"
@@ -225,88 +225,44 @@
   "derinlik_not": "kale ve dusmanin USTUNE (depth > kale), video maskesinin ALTINA/USTUNE gore arka planla ayni konum",
   "kapi_agzi": "maskeden cikarilmis (kapi acik)"
  },
- "kale_oneri_olcum": {
-  "mevcut": {
-   "ankraj": [
-    1880,
-    480
-   ],
-   "G": 440,
-   "ayak_izi_poligon_icinde": 0.0
-  },
-  "onerilen_simdi": {
-   "ankraj": [
-    2074.5,
-    280.5
-   ],
-   "G": 300,
-   "ayak_izi_poligon_icinde": 0.97
-  },
-  "kale_oneri": {
-   "x": 2012.5,
-   "y": 284.8,
-   "G": 440,
-   "ankraj_dunya": [
-    2012.5,
-    284.8
-   ],
-   "ayak_izi_taban": 0.87,
-   "ayak_izi_genis": 0.79,
-   "kapiya_uzaklik": 83.0,
-   "resim_icinde": true,
-   "bant_a_b_oneri": [
-    -45,
-    961
-   ],
-   "bant_a_b_yuva_yalniz": [
-    -45,
-    961
-   ],
-   "kale_bandi_genisletiyor": false,
-   "bant_a_b_mevcut": [
-    -45,
-    961
-   ]
-  }
- },
  "kale_sinir": {
   "aciklama": "N277 kale_sinir: kale ankraji (kopru ayagi) dunya koordinati; sprite sol-ust = ankraj - (0.115G, 0.915G). Ayak izi = sprite alfa alt %38 (taban) ve alt %65 (genis); ikisi de >=%60 (avlu ∪ meydan) icinde olmali.",
   "avlu_poligon_ic": [
    [
-    1924.5,
-    55.5
+    1952.6,
+    198.0
    ],
    [
-    2074.5,
-    36.8
+    1971.4,
+    145.5
    ],
    [
-    2243.2,
-    64.9
+    2080.1,
+    121.1
    ],
    [
-    2337.0,
-    130.5
+    2217.0,
+    134.2
    ],
    [
-    2299.5,
-    261.8
+    2278.9,
+    175.5
    ],
    [
-    2187.0,
-    299.2
+    2263.9,
+    229.9
    ],
    [
-    2074.5,
-    308.6
+    2209.5,
+    282.4
    ],
    [
-    1999.5,
-    280.5
+    2110.1,
+    303.0
    ],
    [
-    1943.2,
-    186.8
+    2010.8,
+    282.4
    ]
   ],
   "ayak_izi_oran_kural": {
@@ -322,80 +278,84 @@
   },
   "meydan_poligonu": [
    [
-    1851,
-    16
+    1869,
+    172
    ],
    [
-    1857,
-    178
+    1875,
+    232
    ],
    [
-    1917,
-    304
+    1923,
+    298
    ],
    [
-    2067,
-    304
+    2103,
+    298
    ],
    [
-    1983,
+    1995,
     274
    ],
    [
-    1935,
-    184
+    1941,
+    196
    ],
    [
-    1917,
-    52
-   ],
-   [
-    2073,
-    28
-   ],
-   [
-    2241,
-    58
-   ],
-   [
-    2343,
-    130
-   ],
-   [
-    2295,
-    262
-   ],
-   [
-    2187,
-    304
+    1971,
+    136
    ],
    [
     2079,
-    304
-   ],
-   [
-    2367,
-    292
-   ],
-   [
-    2415,
     112
    ],
    [
-    2373,
-    58
+    2217,
+    124
    ],
    [
     2283,
-    -2
+    172
    ],
    [
-    2073,
-    -44
+    2265,
+    226
    ],
    [
-    1893,
-    -20
+    2205,
+    286
+   ],
+   [
+    2115,
+    298
+   ],
+   [
+    2295,
+    298
+   ],
+   [
+    2331,
+    262
+   ],
+   [
+    2355,
+    196
+   ],
+   [
+    2349,
+    136
+   ],
+   [
+    2259,
+    64
+   ],
+   [
+    2079,
+    40
+   ],
+   [
+    1929,
+    76
    ]
   ],
   "meydan_poligonu_not": "avlu_poligon_ic disinda kalan halka (ic delik yok: avlu_poligon_ic ile birlikte kullan)",
@@ -1565,28 +1525,28 @@
    ],
    "hud_ust_alt_px": 8
   },
-  "G_max_avlu": 500,
+  "G_max_avlu": 380,
   "G_max_avlu_ankraj": [
-   2001.0,
+   2015.0,
    282.0
   ],
-  "G_max_avlu_meydan": 740,
+  "G_max_avlu_meydan": 620,
   "G_max_avlu_meydan_sonuc": {
    "anc": [
-    1945.0,
+    1917.0,
     296.0
    ],
-   "taban_toplam": 0.8,
-   "genis_toplam": 0.61,
-   "taban_avluda": 0.59,
-   "genis_avluda": 0.34
+   "taban_toplam": 0.88,
+   "genis_toplam": 0.6,
+   "taban_avluda": 0.5,
+   "genis_avluda": 0.28
   },
   "G_max_avlu_meydan_cakisan_yuva": [],
   "kapi_mesafe_kurali": "<=0.9G",
-  "G_max_avlu_meydan_bilgi_kullanma": 740,
-  "kaleMin": 240,
-  "kaleMax": 500,
-  "kaleMax_yalniz_avlu": 500,
+  "G_max_avlu_meydan_bilgi_kullanma": 620,
+  "kaleMin": 200,
+  "kaleMax": 380,
+  "kaleMax_yalniz_avlu": 380,
   "kaleMin_kural": "avlu: ayak izi genisligi (0.90 G) >= %50 avlu ic genisligi -> G >= 0.5*ic/0.90 (10 adim); acik meydan: 440 (bugunku oyun boyu)",
   "kenar_kural": {
    "sprite_sag_G": 0.885,
@@ -1597,8 +1557,8 @@
    "aciklama": "ankraj + sag*G + pay <= resim_siniri_E_sonrasi.sag; ankraj - sol*G - pay >= .sol; ankraj - ust*G >= .ust (E sonrasi; ustte tasma arka sur icin serbest, HUD siniri arama aracinda); ankraj + alt*G + pay <= .alt. Cok genis ekranlarda (21:9, 2.33:1, katlanir) resim E payiyla yan yana genisler; kale ankraji dunya sabitidir, ek kisit yok."
   },
   "on_sur_maske_kapsama": {
-   "G_max": 0.051,
-   "G_min": 0.091,
+   "G_max": 0.073,
+   "G_min": 0.194,
    "aciklama": "kale alfa piksellerinin on sur maskesiyle (opak) orani; maske kalenin ustune cizilir, kapsama >0 kalenin alt kismi sur arkasinda kalir (beklenen); buyuk deger = kale alt kismi gomulu"
   }
  }
