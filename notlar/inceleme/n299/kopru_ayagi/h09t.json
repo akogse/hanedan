@@ -1,0 +1,14 @@
+{
+ "harita": "stage9_tam",
+ "kopru_ayagi_resim_px": [
+  189,
+  649
+ ],
+ "tolerans_px": 15,
+ "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 18.8",
+ "tablo_yol_sonu_px": [
+  205,
+  646
+ ],
+ "resim": "assets/tablo_stage9_tam_boyali"
+}

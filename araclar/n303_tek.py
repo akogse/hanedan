@@ -32,7 +32,10 @@ def tek(key):
     for m in mv: sp1[m['yuva'] - 1] = tuple(m['yeni'])
     # 4) kopru ayagi
     a = json.load(open(os.path.join(KO, 'notlar', 'inceleme', 'n270', key, 'avlu.json'), encoding='utf-8')); KAPI = bool(a.get('kapi')); F = None
-    if KAPI: pp = a['kapi']['dis_nokta_px']; F = (pp[0], pp[1] * 1024.0 / a['resim_mantiksal_px'][1]); K.yap(d, F, 3, None)
+    if KAPI: pp = a['kapi']['dis_nokta_px']; F = (pp[0], pp[1] * 1024.0 / a['resim_mantiksal_px'][1])
+    fj = K.F_json(d, None)
+    if fj: F = fj; KAPI = True
+    if F: K.yap(d, F, 3, None)
     for f in glob.glob(os.path.join(d, '*.oncesi')): os.remove(f)
     # 2x kirpma (F cevresi) sahne okumasi icin
     im = cv2.imread(os.path.join(d, '3_duzeltme_isaretli.png'))

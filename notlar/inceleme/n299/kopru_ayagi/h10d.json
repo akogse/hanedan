@@ -1,0 +1,18 @@
+{
+ "harita": "stage10_donus",
+ "kopru_ayagi_resim_px": [
+  1116,
+  553
+ ],
+ "tolerans_px": 15,
+ "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 27.0; h10d: kol C gozle (1116,553) +-15 kabul edildi (kar yolu uca dogru soluk, renk testi 1030,589 dedi)",
+ "tablo_yol_sonu_px": [
+  1094,
+  542
+ ],
+ "resim": "1_resim.png (avlu)",
+ "olcum_otomatik_px": [
+  1030,
+  589
+ ]
+}

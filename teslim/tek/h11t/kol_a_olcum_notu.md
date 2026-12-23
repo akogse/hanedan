@@ -2,7 +2,7 @@
 
 | madde | sonuc | ayrinti |
 |---|---|---|
-| 1 yuva (N280) | YESIL | N306: yuva 11 plakasi F kutusunun icinde: kirmizi X ile KALDIRILIR, yesil yok (temiz yeni yer bulunamadi: adaylar kemer/duvar/yol uzerine dusuyor); plaka 11->10 (min 9), benzersiz kapsama kaybi 9 hucre (%5) |
+| 1 yuva (N280) | YESIL | N306: yuva 11 plakasi F kutusunun icinde: kirmizi X ile KALDIRILIR, yesil yok (gecerli, temiz yeni yer bulunamadi: adaylar kemer/duvar/yol uzerine dusuyor); plaka 11->10 (min 9), benzersiz kapsama kaybi 9 hucre (%5) |
 | 2 SERT+UYARI (N300) | YESIL | SERT once [] sonra []; UYARI once [] sonra [] |
 | 3 avlu + hayalet (N299) | YESIL | hayalet (kol C, G sabit) + mavi cerceve = ayak izi+kopru uclari zarfi; cerceve/stage11_tam.json; kol C kilidi: ayak izi %100 ortusme, tasma 0 |
 | 4 kopru ayagi (N298) | YESIL | BRIDGE FOOT TRANSITION istemde + turuncu F cercevesi |

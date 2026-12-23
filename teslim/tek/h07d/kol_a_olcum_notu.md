@@ -15,3 +15,6 @@ Oncekinden fark: Birlesik-1 ZIP'i kullaniciya VERILMISTI: bu ZIP ayni yuva/yesil
 
 
 Doldur kuralı (N303 madde 8): kırmızı X sayısı 4, istemde "repaint that plate pad as plain ground" cümlesi 4 -> YESIL
+
+
+YESIL ENGEL USTU: istem temizletiyor (inceleyen onayi bekler): G2=dirt road edge (the road course and width stay exactly as they are, clear only the roadside ground next to it)
