@@ -213,20 +213,22 @@
  "yol_uzunluk_degisimi_dunya": 74.2,
  "yol_not": "son waypoint kapi dis noktasina tasinir/eklenir; kale yeri degisince yol uzunlugu degisir -> bot kanitu gerekir",
  "on_sur_maske": {
+  "kenar_hatasi_px": 0.48,
+  "kenar_hatasi_px_elle_poligon": 1.37,
   "dosya": "assets/tablo_stage7_donus_onsur.webp",
   "px_kutu": [
-   144,
-   254,
-   418,
-   192
+   135,
+   258,
+   410,
+   198
   ],
-  "dunya_x": -18.0,
-  "dunya_y": 44.2,
-  "dunya_w": 783.8,
-  "dunya_h": 360.0,
+  "dunya_x": -34.9,
+  "dunya_y": 51.8,
+  "dunya_w": 768.8,
+  "dunya_h": 371.2,
   "doku_px": [
-   836,
-   384
+   820,
+   396
   ],
   "derinlik_not": "kale ve dusmanin USTUNE (depth > kale), video maskesinin ALTINA/USTUNE gore arka planla ayni konum",
   "kapi_agzi": "maskeden cikarilmis (kapi acik)"

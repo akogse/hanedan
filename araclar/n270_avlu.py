@@ -16,6 +16,37 @@ def dunya_donusum(T, key, imgw, imgh, js=None):
     gw, gh = h['G_w'], h['G_h']; k = h['k']; y0 = tb.get('y0', 160)
     x0 = -(gw - 2304) / 2; yy0 = -y0 * k - (gh - tb['sh'] * k) / 2
     return x0, yy0, gw / imgw, gh / imgh, tb
+def sinir_inceltme(Irgb, M0, sc, sp, kutu, od):
+    """Elle cizilen poligonu GrabCut ile resim piksellerine oturtur (belirsiz bant +-14 mantiksal px), kapi agzi/rampa (bg_poly) kesin arka plan; kenar-hatasi proxy'si: maske siniri ile en yakin Canny kenari arasi medyan mesafe (mantiksal px). Kontrol: onsur_kontrol.jpg (1:1 kirpma, cyan = yeni kenar, kirmizi = elle poligon)."""
+    import cv2
+    x0, y0, x1, y1 = [int(v * sc) for v in kutu]; x0 = max(0, x0 - int(20 * sc)); y0 = max(0, y0 - int(20 * sc)); x1 = min(Irgb.shape[1], x1 + int(20 * sc)); y1 = min(Irgb.shape[0], y1 + int(20 * sc))
+    img = cv2.cvtColor(Irgb[y0:y1, x0:x1], cv2.COLOR_RGB2BGR); m = (M0[y0:y1, x0:x1] > 127).astype(np.uint8)
+    r = int(round(sp.get('band', 8) * sc)); k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+    fg = cv2.erode(m, k); bg = 1 - cv2.dilate(m, k)
+    bgp = np.zeros_like(m)
+    for P in sp.get('bg_poly', []) + sp.get('kapi_agzi_cikar', []):
+        tmp = Image.new('L', (x1 - x0, y1 - y0), 0); ImageDraw.Draw(tmp).polygon([(q[0] * sc - x0, q[1] * sc - y0) for q in P], fill=255); bgp |= (np.array(tmp) > 0).astype(np.uint8)
+    gc = np.full(m.shape, cv2.GC_PR_BGD, np.uint8); gc[m > 0] = cv2.GC_PR_FGD; gc[fg > 0] = cv2.GC_FGD; gc[bg > 0] = cv2.GC_BGD; gc[bgp > 0] = cv2.GC_BGD
+    sm = cv2.resize(img, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA); gs = cv2.resize(gc, (sm.shape[1], sm.shape[0]), interpolation=cv2.INTER_NEAREST)
+    bgd = np.zeros((1, 65)); fgd = np.zeros((1, 65)); cv2.grabCut(sm, gs, None, bgd, fgd, 6, cv2.GC_INIT_WITH_MASK)
+    res = cv2.resize(((gs == 1) | (gs == 3)).astype(np.uint8), (m.shape[1], m.shape[0]), interpolation=cv2.INTER_NEAREST)
+    res[bgp > 0] = 0; res &= cv2.dilate(m, k)
+    ks = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * int(2 * sc) + 1, 2 * int(2 * sc) + 1)); res = cv2.morphologyEx(cv2.morphologyEx(res, cv2.MORPH_CLOSE, ks), cv2.MORPH_OPEN, ks)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(res); keep = np.zeros_like(res)
+    for i in range(1, n):
+        if st[i, cv2.CC_STAT_AREA] > 0.04 * max(1, st[1:, cv2.CC_STAT_AREA].max()): keep[lab == i] = 1
+    res = keep
+    out = np.zeros_like(M0); out[y0:y1, x0:x1] = res * 255
+    # kenar hatasi proxy
+    g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY); e = cv2.Canny(cv2.GaussianBlur(g, (0, 0), 1.2 * sc / 2), 40, 110); dt = cv2.distanceTransform((e == 0).astype(np.uint8), cv2.DIST_L2, 3)
+    bd = (cv2.morphologyEx(res, cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)) > 0); kenar = float(np.median(dt[bd]) / sc) if bd.any() else -1.0
+    eski = (m > 0).astype(np.uint8); bd0 = (cv2.morphologyEx(eski, cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)) > 0); kenar0 = float(np.median(dt[bd0]) / sc) if bd0.any() else -1.0
+    # kontrol karesi
+    vis = img.copy(); c1, _ = cv2.findContours(res, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE); c0, _ = cv2.findContours(eski, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
+    cv2.drawContours(vis, c0, -1, (0, 0, 255), 1); cv2.drawContours(vis, c1, -1, (255, 255, 0), 1)
+    sp['_kenar_px'] = round(kenar, 2); sp['_kenar_px_elle'] = round(kenar0, 2)
+    cv2.imwrite(os.path.join(od, 'onsur_kontrol.jpg'), vis, [cv2.IMWRITE_JPEG_QUALITY, 80])
+    return out, dict(kenar=kenar, kenar_elle=kenar0)
 def poligon_alan(P): return abs(sum(P[i][0] * P[(i + 1) % len(P)][1] - P[(i + 1) % len(P)][0] * P[i][1] for i in range(len(P)))) / 2
 def uret(T, key):
     sp = SPEC[key]; js = json.load(open(os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi_v2', key, 'genislesme.json'), encoding='utf-8')) if os.path.exists(os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi_v2', key, 'genislesme.json')) else None
@@ -50,10 +81,13 @@ def uret(T, key):
         M = Image.new('L', (I.width, I.height), 0); d = ImageDraw.Draw(M)
         for P in polys: d.polygon([(p[0] * sc, p[1] * sc) for p in P], fill=255)
         for kk in sp.get('kapi_agzi_cikar', []): d.polygon([(p[0] * sc, p[1] * sc) for p in kk], fill=0)
-        M = M.filter(ImageFilter.GaussianBlur(1.3 * sc))
+        M0 = np.array(M)
+        if sp.get('hassas', True): M0, kontrol = sinir_inceltme(np.array(I), M0, sc, sp, (x0, y0, x1, y1), od)
+        else: kontrol = None
+        M = Image.fromarray(M0).filter(ImageFilter.GaussianBlur(1.3 * sc))
         box = (int(x0 * sc), int(y0 * sc), int(x1 * sc), int(y1 * sc)); R = I.crop(box).convert('RGBA'); R.putalpha(M.crop(box))
         on = 'tablo_%s_onsur' % key; R.save(os.path.join(KOK, 'assets', on + '.webp'), 'WEBP', quality=90, method=4)
-        out['on_sur_maske'] = dict(dosya='assets/%s.webp' % on, px_kutu=[x0, y0, x1 - x0, y1 - y0], dunya_x=w((x0, y0))[0], dunya_y=w((x0, y0))[1], dunya_w=round((x1 - x0) * wx, 1), dunya_h=round((y1 - y0) * wy, 1), doku_px=list(R.size), derinlik_not='kale ve dusmanin USTUNE (depth > kale), video maskesinin ALTINA/USTUNE gore arka planla ayni konum', kapi_agzi='maskeden cikarilmis (kapi acik)')
+        out['on_sur_maske'] = dict(kenar_hatasi_px=sp.get('_kenar_px'), kenar_hatasi_px_elle_poligon=sp.get('_kenar_px_elle'), dosya='assets/%s.webp' % on, px_kutu=[x0, y0, x1 - x0, y1 - y0], dunya_x=w((x0, y0))[0], dunya_y=w((x0, y0))[1], dunya_w=round((x1 - x0) * wx, 1), dunya_h=round((y1 - y0) * wy, 1), doku_px=list(R.size), derinlik_not='kale ve dusmanin USTUNE (depth > kale), video maskesinin ALTINA/USTUNE gore arka planla ayni konum', kapi_agzi='maskeden cikarilmis (kapi acik)')
     json.dump(out, open(os.path.join(od, 'avlu.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     # isaretli kare
     S = I.resize((lw, lh)); X = ImageDraw.Draw(S, 'RGBA')

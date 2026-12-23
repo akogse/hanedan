@@ -34,3 +34,36 @@ Olcum: goz ile 1:1 kirpma uzerinde (poligonlar +-10-15 px; isaretli kareler `<ha
 Olcumu YAPILMAYANLAR (yeni resim gelecek / bekleyen): stage8_tam (h08t), stage12_tam (h12t), stage14_donus (h14d_v2), stage5_donus, stage8_donus, stage9_donus, stage11_donus, stage16_donus: resimler degisecegi icin yeni resimle olculur.
 
 Cekinceler: stage5_tam ve stage6_tam on sur poligonlari kaba (alcak direk+duvar, kapi cok kucuk); stage7_tam/stage7_donus sol parcasi rampa zeminini de kapsiyor (kopru ustune binebilir): kareden bak. stage2_donus kapi kanatlari resimde KAPALI cizili (kapi agzi maskeden cikarildi ama kanatlar resim pikselinde duruyor). stage6_tam/stage6_donus/stage10_tam/stage10_donus/stage13_*: avlu kucuk, kale_G 250-330.
+## Kenar hatasi ve isik uyumsuzlugu (N270/N271/N272)
+
+| harita | kenar hatasi px (maske-Canny medyan) | isik sinifi | isik uyumsuzluk skoru (dE) | sinif varyanti + kaleTint |
+|---|---|---|---|---|
+| kizilay_tam | - | gece | 40.1 | kale_buyuk_gece 0xffff99 |
+| stage10_donus | 0.48 | kis | 7.0 | kale_buyuk_kis 0xfbf6f6 |
+| stage10_tam | 0.48 | gun | 5.5 | kale_buyuk 0xddc6b4 |
+| stage11_tam | 0.48 | gece | 8.6 | kale_buyuk_gece 0xffffd7 |
+| stage12_donus | - | kis | 30.8 | kale_buyuk_kis 0xf5faff |
+| stage13_donus | 0.48 | gece | 10.1 | kale_buyuk_gece 0xffffff |
+| stage13_tam | 0.48 | gece | 5.7 | kale_buyuk_gece 0xffffbd |
+| stage14_tam | 0.48 | gun | 16.2 | kale_buyuk 0xf6ffff |
+| stage15_donus | 0.48 | gece | 34.9 | kale_buyuk_gece 0xffffe6 |
+| stage15_tam | 0.48 | gun | 9.7 | kale_buyuk 0xf0ebb1 |
+| stage16_tam | - | gece | 20.6 | kale_buyuk_gece 0xffffff |
+| stage1_donus | - | gece | 29.6 | kale_buyuk_gece 0xffffff |
+| stage1_tam | - | gun | 11.6 | kale_buyuk 0xeef6cd |
+| stage2_donus | 0.48 | firtina | 17.9 | kale_buyuk_firtina 0xf6e9ff |
+| stage2_tam | 0.48 | gece | 9.1 | kale_buyuk_gece 0xfffe9d |
+| stage3_donus | - | kis | 24.7 | kale_buyuk_kis 0xcaf3ff |
+| stage3_tam | 0.48 | gun | 6.2 | kale_buyuk 0xfaffff |
+| stage4_donus | 0.48 | gece | 8.2 | kale_buyuk_gece 0xffffff |
+| stage4_tam | 0.48 | gun | 10.4 | kale_buyuk 0xffffff |
+| stage5_tam | 0.48 | gun | 7.1 | kale_buyuk 0xddccc1 |
+| stage6_donus | 0.48 | kis | 2.1 | kale_buyuk_kis 0xbdc1c3 |
+| stage6_tam | 0.48 | firtina | 9.4 | kale_buyuk_firtina 0xffffff |
+| stage7_donus | 0.48 | gece | 35.3 | kale_buyuk_gece 0xffffca |
+| stage7_tam | 0.48 | gun | 10.1 | kale_buyuk 0xecd2ca |
+| stage99_tam | - | gun | 24.2 | kale_buyuk 0xffffe0 |
+| stage9_tam | 0.48 | gun | 11.5 | kale_buyuk 0xdce8ff |
+
+Not: skor = Lab ortalama farki + parlak uc (p95 L) + soguk piksel orani; >20 belirgin, >35 cok belirgin yapistirilmis. Kale sprite tint yalniz karartir; gece sprite soguk-mavi, sicak turuncu gece sahnelerinde (stage2_tam) kale_buyuk + sicak tint daha iyi (oneri alani). kenar hatasi px resmin kendi Canny kenarina mesafe; elle kontrol onsur_kontrol.jpg.
+Maske notu: stage7_tam/7_donus/5/6 sol-sag ayak/sancak duvarlari sikilastirildi, rampa zemini maskeden cikarildi; stage2_donus kapi kanatlari maskeden CIKARILDI (kapi acik gorunsun diye; resimde kapali cizili, dusman girisi kapida): karar yazili.

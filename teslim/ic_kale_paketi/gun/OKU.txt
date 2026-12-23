@@ -1,0 +1,5 @@
+IC KALE / ANAHTAR KULE - gun (TASLAK, kullaniciya verilmez; inceleyen karar verince)
+1) 1_referans.png mevcut kale (kale_buyuk.webp) ile 2_istem.txt (INGILIZCE) ChatGPT'ye birlikte verilir.
+2) Donusler: keep_gun_intact.png, keep_gun_light.png, keep_gun_heavy.png (3 adet, 1200x1200, duz #00FF00 arka plan).
+3) Ad bicimi: ickale_gun_{intact|light|heavy}.png -> repoda assets/kale_ic_gun[_hasar_hafif|_hasar].webp
+4) Alfa temizleme kontrol listesi (e_birlestir benzeri): [ ] 1200x1200 tam; [ ] #00FF00 anahtari + 2 px erozyon, yesil tasma (despill) yok; [ ] kose alfalari 0, bbox altta (taban y~1150), yatay merkez x=600 +-10; [ ] taban ayak izi mevcut kale sprite'i ile ayni oran (genislik <=900); [ ] su/sur/kopru/yol/golge yok (alfa disinda kalan parca = 0); [ ] kenar piksel genisligi 1-2 px yumusak; [ ] 3 hasar hali ayni siluet (IoU >= 0.9) ve ayni taban; [ ] ortalama renk/parlaklik isik.json'daki sinif hedefi ile dE<=10; [ ] webp kalite 90 ve boyut <= 350 KB.

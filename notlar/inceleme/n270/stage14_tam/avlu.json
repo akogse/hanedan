@@ -189,6 +189,8 @@
  "yol_uzunluk_degisimi_dunya": 125.8,
  "yol_not": "son waypoint kapi dis noktasina tasinir/eklenir; kale yeri degisince yol uzunlugu degisir -> bot kanitu gerekir",
  "on_sur_maske": {
+  "kenar_hatasi_px": 0.48,
+  "kenar_hatasi_px_elle_poligon": 1.16,
   "dosya": "assets/tablo_stage14_tam_onsur.webp",
   "px_kutu": [
    1114,

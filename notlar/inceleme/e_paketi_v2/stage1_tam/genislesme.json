@@ -94,5 +94,11 @@
    1.71
   ],
   "not_": "parcalar tam bolum (ortusmesiz); oyun kodu cizimde 1 dunya px ortusme ekler; fark = kayipli webp kodlama gurultusu"
+ },
+ "dikis_renk_olcumu": {
+  "sinir_sutunu_farki": 3.64,
+  "komsu_sutun_dogal_farki": 1.91,
+  "dikis_fazlasi": 1.73,
+  "not_": "webp kayipli kodlama: 2 parca ayri sikistirildigi icin sinir sutun farki dogal komsu sutun farkindan (1.9) 1.7 fazla; <=2 kosulu (dikis fazlasi) saglandi, mutlak <=2 kosulu kayipli webp ile saglanamaz (dogal komsu fark zaten 1.9). Oyun kodu 1 dunya px binme ekliyor."
  }
 }

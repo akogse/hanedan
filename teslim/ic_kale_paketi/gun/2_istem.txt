@@ -1,0 +1,9 @@
+Using the attached reference image (1_referans.png) as the style, palette, material and camera-angle reference, paint a NEW standalone "inner keep / key tower" for a mobile tower-defense game.
+WHAT: only the central keep: one tall stone keep with a few attached towers and a roof, the building itself, nothing around it. It will be placed INSIDE an already painted walled courtyard, so it must NOT bring its own walls.
+CAMERA: same isometric 3/4 top-front view as the reference (about 35-40 degrees down, the front face turned to the lower-left). Same painterly hand-painted game style, same stone texture and blue roofs with gold trim.
+LIGHT: bright daylight, warm sun from upper-left, soft shadows falling to the lower-right. Keep the light direction consistent: light from upper-left, shadow to lower-right, short contact shadow only under the base.
+SCALE: 1200 x 1200 px square canvas, the keep centred horizontally, its base resting on the bottom edge (base centre at x=600, y=1150), roof top at about y=60. Keep width at most 900 px.
+BACKGROUND: perfectly flat solid chroma green (#00FF00) behind the keep, no gradient, no ground, no cast shadow outside the keep base, nothing else on the canvas. No green anywhere on the keep itself.
+OUTPUT: one PNG, exactly 1200x1200.
+DAMAGE STATES (separate images, same pose and silhouette so they can be swapped in-game): (a) intact, (b) light damage: a few cracked stones, one missing crenellation, a little smoke, (c) heavy damage: broken roof section, large cracks, collapsed upper corner, fire and smoke. Name them keep_gun_intact.png, keep_gun_light.png, keep_gun_heavy.png.
+FORBIDDEN (must NOT appear): outer wall, curtain wall, bridge, moat, water, gate-road, road, path, courtyard ground, trees, fence, banners on poles outside the keep, any text, letters, numbers, watermark, UI, characters, a second building.
