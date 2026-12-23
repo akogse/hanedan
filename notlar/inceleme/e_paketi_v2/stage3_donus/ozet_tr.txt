@@ -3,4 +3,4 @@ stage3_donus - E paketi v2 (Türkçe özet)
 Bu ZIP'te ChatGPT'ye verilecek 3:2 şablon var (1536x1024). Onaylı resim ortada 1202x802 px duruyor, kenarlar boş.
 ChatGPT'den yalnızca kenarlar alınır: dönüşte araclar/e_birlestir.py gelen resmi hizalar, ONAYLI ORİJİNAL tam çözünürlükte ortaya geri konur (dikiş 32 px yumuşak geçiş).
 Yeni tuval (orijinal çözünürlük): 1962x1308; yanlara 213 px, üst ve alta 142 px eklenir.
-İstem İngilizce (4_prompt_en.txt). Kenarda yola/yapıya dair özel not: GOZLE: sol kenarda soluk kar yolu (y~%55) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda selale/kar, yapi yok.
+İstem İngilizce (4_prompt_en.txt). Kenarda yola/yapıya dair özel not: SOL kenar: iki toprak yol kenara değiyor (üstte ~%25 yükseklikte yatay, altta ~%37'de aşağı-sağa kıvrılan): ikisi de aynı genişlikte yeni kenara kadar sürsün. SAĞ kenar: kale avlusu (taş zemin), surlar ve banner'lar sağ kenara değiyor: sur ve zemin aynı yönde/perspektifte sürsün (yeni kule/kapı yok); sağ üstte donmuş şelale ve kayalık dışarı sürsün.

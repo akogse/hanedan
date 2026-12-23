@@ -35,8 +35,18 @@ def haritaNN(ad):
     import re
     m = re.match(r'stage(\d+)_(tam|donus)$', ad)
     return 'harita%02d_%s' % (int(m.group(1)), m.group(2)) if m else 'harita_' + ad
+def kok_kontrol(key, img, src):
+    # N282 KOK KONTROL: sablon ortasi = gelen/ SON ONAYLI resim (SIFT inlier/eslesme >= %90, olcek 1, kayma kaydi); basarisizsa ZIP/sablon URETME
+    import e_sablon_kok as KK
+    if os.environ.get('E_KOK_ATLA'): return
+    if src:
+        ad = KK.adaylar(key)
+        if ad and os.path.abspath(src) != os.path.abspath(ad[-1][1]): raise SystemExit('KOK KONTROL: src son onayli degil: %s != %s' % (src, ad[-1][1]))
+        return
+    return KK.ASSERT(key, img)
 def uret(T, key, ek=None, ek_prompt='', zipad=None, sira=None, zip_yaz=True, src=None):
     tb = T['harita_' + key]; h = E.hesap(T, 'harita_' + key); ad = key
+    kok_kontrol(key, tb['img'], src)
     I = Image.open(src or os.path.join(KOK, 'assets', tb['img'] + '.webp')).convert('RGB'); tw, th = I.size
     L = I.resize((tw // 2, th // 2), Image.LANCZOS) if tw >= 2400 else I; Wi, Hi = L.size
     px = math.ceil(h['yan_dunya'] * Wi / h['G_w'])
