@@ -280,19 +280,46 @@ def madde4(k, d):
             if de > 12: sor.append('dE yol-F zemini %.1f > 12 (yol ile kopru ayagi zemini renk/doku olarak uyumsuz: tas gecis boyanmali)' % de)
     except Exception as e: bil.append('dE olculemedi: %r' % e)
     return dict(durum='KIRMIZI' if sor else 'YESIL', neden=('; '.join(sor) + ' | ' if sor else '') + 'F=(%d,%d) tol %s px (%s); %s' % (F[0], F[1], tol, os.path.relpath(f, os.path.dirname(KOK)).replace('\\', '/') , '; '.join(bil)))
+
+def bot_ozet(klasor, sid):
+    """N307 (c2): bot telemetrisi (bot32 --tel): 3 tohum normal; giris sizmasi = kacak (kaleye varan yer duskani) toplami; k_min = kol B n301 min_normal (varsa)."""
+    fs = sorted(glob.glob(os.path.join(klasor, '*_b%d_z1.0_t*_d1.json' % sid)))
+    if not fs: return None
+    ucan = set(re.findall(r'"id": "([a-zA-Z0-9]+)"[^\n]*?"flying": ?(?:!0|true)', open(os.path.join(KOK, 'kaynak', 'oyun.js'), encoding='utf-8').read()))
+    o = dict(kosu=len(fs), gecti=0, kale=[], kacak=0, kacak_hava=0, kale_hasar_yer=0, kale_hasar_hava=0, sizan_dalga=0)
+    for f in fs:
+        d = json.load(open(f, encoding='utf-8')); sn = d.get('sonuc', {}); o['kale'].append('%s/%s' % (sn.get('kale'), sn.get('kaleMax'))); o['gecti'] += int(sn.get('kale', 0) > 0 and sn.get('dalga', 0) >= len(d.get('dalga', [])) - 1)
+        for tur, v in (d.get('dusman') or {}).items():
+            o['kacak_hava' if tur in ucan else 'kacak'] += v.get('kacak', 0)
+            if v.get('kaleHasar', 0): o['kale_hasar_hava' if tur in ucan else 'kale_hasar_yer'] += v['kaleHasar']
+        o['sizan_dalga'] += sum(w.get('sizan', 0) for w in d.get('dalga', []))
+    kmin = None
+    for f in glob.glob(os.path.join(os.path.dirname(klasor), '..', 'n301', 'b%d_sonuc.json' % sid)) + glob.glob(os.path.join(os.path.dirname(klasor), 'n301', 'b%d_sonuc.json' % sid)):
+        kmin = json.load(open(f, encoding='utf-8')).get('min_normal'); break
+    o['k_min'] = kmin; return o
 AD = {1: 'plakalar (N280)', 2: 'SERT+UYARI (N300)', 3: 'avlu + hayalet kilidi (N299)', 4: 'kopru ayagi (N298)', 5: 'bant + HUD (N260/N257)', 6: 'G8h', 7: 'E kenar uzatma', 8: 'istek/isaretli resim + istem.txt'}
 def main():
     a = [x for x in sys.argv[1:]]; paket = yuva = None
     if '--paket' in a: i = a.index('--paket'); paket = a[i + 1]; del a[i:i + 2]
-    rapor = None
+    rapor = None; bot = None
+    if '--bot' in a: i = a.index('--bot'); bot = (a[i + 1], int(a[i + 2])); del a[i:i + 3]
     if '--rapor' in a: i = a.index('--rapor'); rapor = a[i + 1]; del a[i:i + 2]
     if '--yuva' in a: i = a.index('--yuva'); yuva = a[i + 1]; del a[i:i + 2]
     if not a: raise SystemExit(__doc__)
     k = ad_coz(a[0]); R = kontrol(k, paket, yuva); os.makedirs(CIKTI, exist_ok=True)
+    if bot:
+        bo = bot_ozet(*bot)
+        if bo is None: R[1]['neden'] += ' | bot verisi yok (%s)' % bot[0]
+        else:
+            ok_b = bo['kosu'] >= 3 and bo['gecti'] == bo['kosu'] and bo['kacak'] == 0 and bo['kale_hasar_yer'] == 0
+            R[1]['bot'] = bo
+            if R[1]['durum'] == 'KIRMIZI' and ok_b:
+                R[1]['durum'] = 'ISTISNA'; R[1]['neden'] = 'madde 1 istisna: bot sizinti 0, k_min=%s (%d tohum normal gecti, kale %s, yer kacak %d, yer-duskani kale hasari %d, ucan (kapi/yol disi) kacak %d hasar %d); yerlesim bulgusu: %s' % (bo['k_min'] if bo['k_min'] is not None else 'n301 yok', bo['kosu'], bo['kale'], bo['kacak'], bo['kale_hasar_yer'], bo['kacak_hava'], bo['kale_hasar_hava'], R[1]['neden'][:260])
+            else: R[1]['neden'] += ' | bot: %d tohum, gecti %d, kacak %d, yer hasari %d (istisna KOSULU YOK)' % (bo['kosu'], bo['gecti'], bo['kacak'], bo['kale_hasar_yer'])
     json.dump(dict(harita=k, yuva_override=yuva, maddeler={str(i): dict(ad=AD[i], **R[i]) for i in R}), open(os.path.join(CIKTI, k + '_kontrol.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
     L = ['# N303 kontrol: %s%s' % (k, ' (yuva deneme: %s)' % yuva if yuva else ''), '', '| madde | durum | neden |', '|---|---|---|'] + ['| %d. %s | %s | %s |' % (i, AD[i], R[i]['durum'], R[i]['neden'].replace('|', '/')) for i in sorted(R)]
     open(os.path.join(CIKTI, k + '_kontrol.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     if rapor: open(rapor, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     for i in sorted(R): print('%d. %s -> %s: %s' % (i, AD[i], R[i]['durum'], R[i]['neden']))
-    sys.exit(0 if all(R[i]['durum'] in ('YESIL', 'ZIP_ONCESI') for i in R) else 1)
+    sys.exit(0 if all(R[i]['durum'] in ('YESIL', 'ZIP_ONCESI', 'ISTISNA') for i in R) else 1)
 if __name__ == '__main__': main()
