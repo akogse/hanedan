@@ -14869,12 +14869,46 @@ var DUNYA_G = { sw: 1536, sh: 1024, cw: 1180, ch: 664, y: 210, x: [356, 0] },
   // dünya haritası menülerin arasına küçülür (yukarıda gökyüzü, aşağıda bulutlar görünür)
   DUNYA_OLCEK = 0.88;
 // derinlikli harita: ChatGPT şablonunda (1536x1024) oyun alanı 900x506, (318,330) konumunda
+// N260 DENEME bayraklari (varsayilan KAPALI = davranis aynen): ?bplus=0.8 (acilis zoom tabani, zc orani; yuva acikligini banda sigdirir + dalga basi kamera turu),
+// ?c1=1 (ince HUD: ust 70, alt 100). localStorage n260-bplus / n260-c1 ile de verilir. n260-secenek dali, onaysiz.
+var N260 = (() => {
+  if (typeof location === "undefined") return { bplus: 0, force: !1, c1: 0 };
+  let q = new URLSearchParams(location.search),
+    ls = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  let bp = q.get("bplus") ?? ls("n260-bplus") ?? "0.8";
+  return { bplus: bp === "force" ? 0.8 : +bp || 0, force: bp === "force", c1: +(q.get("c1") ?? ls("n260-c1") ?? 0) || 0 };
+})();
+// N264 (ANAYASA G11): hicbir ekran oraninda/zoomda harita resminin DISI gorunmez. B+ yalniz TABLO.genis_resim (= resme orijinalin her yanina eklenen
+// dunya birimi, genisletilmis resim baglandi) olan haritada acilir; zoom, ORIJINAL genislige gore (G.w - 2*genis_resim) hesaplanir; en genis ekranda
+// (21:9 = 1050x450 = 2520 tasarim genisligi) ve gercek ekranda gorunen dunya genisligi + 40 pay resmin icinde kalmali, yoksa B+ o haritada kapanir (eski zoom).
+function n260Kapi(TB, G, W, H) {
+  if (!N260.bplus) return null;
+  if (N260.force) return { gx: 0, gy: 0, force: !0 };
+  let gx = +(TB?.genis_resim ?? TB?.eGen) || 0,
+    gy = +(TB?.genis_resim_y ?? TB?.eGenY) || 0; // N265: 3:2 tuvalde ekstra dikey pay (ust/alt her biri, dunya birimi); yoksa 0
+  if (!(gx > 0)) return null;
+  for (let Wx of [W, (H * 21) / 9, (H * 1050) / 450]) {
+    let zt = N260.bplus * Math.max(Wx / (G.w - 2 * gx), H / (G.h - 2 * gy));
+    if (Wx / zt + 40 > G.w || H / zt > G.h) return null;
+  }
+  return { gx, gy };
+}
+function n260HudOlcekle(liste, s, alt) {
+  let ay = alt ? w : 0;
+  for (let o of liste) {
+    if (!o || !o.active || o.texture?.key === "vinyet") continue;
+    let ax = o.x > O / 2 ? O : 0;
+    ((o.x = ax + (o.x - ax) * s), (o.y = ay + (o.y - ay) * s));
+    if (o.type === "Zone") o.setSize(o.width * s, o.height * s);
+    else if (o.setScale) o.setScale(o.scaleX * s, o.scaleY * s);
+  }
+}
 var GENIS = { sw: 1536, sh: 1024, cw: 900, ch: 506, x: 318, y: 330 },
   // haritaya göre ön plan seti (sol, sağ, üst, alt)
   GENIS_ON = { 1: ["on_orman_sol", "on_orman_sag", "on_orman_ust", "on_orman_alt"], 2: ["on_orman_sol", "on_orman_sag", "on_orman_ust", "on_orman_alt"], 3: ["on_orman_sol", "on_orman_sag", "on_orman_ust", "on_orman_alt"], 4: ["on_orman_sol", "on_orman_sag", "on_orman_ust", "on_orman_alt"] },
   // ekranda menülerin kapladığı şeritler (oyun alanı aralarına sığar)
-  MENU_UST = 110,
-  MENU_ALT = 150;
+  MENU_UST = N260.c1 ? 70 : 110,
+  MENU_ALT = N260.c1 ? 100 : 150;
 // TEK TABLO harita: oyun alanı, çevresi ve ufku tek resim (yapıştırma, ayna, dolgu yok).
 // Resmin tamamı oyun dünyası; oyun alanı resmin y0..(y0 + sw*9/16) bandı (2304x1296 birim). Yol ve yuvalar bu resme göre ölçüldü.
 // Açılışta resim ekran genişliğini doldurur, oyun alanı menülerin arasına oturur; yukarı kaydırınca ufuk, aşağı kaydırınca ön plan.
@@ -24751,10 +24785,13 @@ class Rs extends Phaser.Scene {
       if (tv && this.textures.exists(tv.key)) {
         // N228: geniş resimli tabloda (ex/ey) video da GENİŞ resim boyundadır (stage1_tam_genis: 1918x1278): tüm genişletilmiş alanı kaplar; dar tabloda yalnız orta alan
         let gv = !!(TB.ex || TB.ey) || TB.vOy != null,
-          vx = gv ? G.x : G.x + exw,
-          vy = TB.vOy != null ? G.y + TB.vOy * k : gv ? G.y : G.y + eyw,
-          vw = gv ? G.w : re,
-          vh = TB.vOy != null ? vw / 1.5 : gv ? G.h : TB.sh * k,
+          // N264/E paketi: genisletilmis resimde (genis_resim/eGen = her yana eklenen dunya birimi) video+maske eski orta alanda kalir (pad kadar iceri, eski genislik)
+          vp = gv ? +(TB.genis_resim ?? TB.eGen) || 0 : 0,
+          vx = gv ? G.x + vp : G.x + exw,
+          vpy = gv ? +(TB.genis_resim_y ?? TB.eGenY) || 0 : 0, // N265: 3:2 tuvalde ust/alt ekstra pay kadar video da iceri
+          vy = (TB.vOy != null ? G.y + TB.vOy * k : gv ? G.y : G.y + eyw) + vpy,
+          vw = gv ? G.w - 2 * vp : re,
+          vh = TB.vOy != null ? vw / 1.5 : gv ? G.h - 2 * vpy : TB.sh * k,
           v = this.add.video(vx, vy).setOrigin(0).setDepth(-1019).setVisible(!1),
           mk = this.make.image({ x: vx, y: vy, key: tv.key, add: !1 }).setOrigin(0).setDisplaySize(vw, vh);
         (v.setMask(mk.createBitmapMask()),
@@ -25384,7 +25421,8 @@ class Rs extends Phaser.Scene {
       // resmin aynalanmış, kenara doğru karanlığa gömülen devamıdır
       let G = this.genis,
         zc = Math.max(W / G.w, H / G.h);
-      let y0 = 1 / 0,
+      let n260K = n260Kapi(this.stage.tablo, G, W, H),
+        y0 = 1 / 0,
         y1 = -1 / 0;
       for (let P of this.paths) for (let q of P.pts) if (q.x > 0 && q.x < re && q.y > -90 && q.y < ue + 60) ((y0 = Math.min(y0, q.y - 70)), (y1 = Math.max(y1, q.y + 30)));
       for (let q of this.stage.buildSpots) ((y0 = Math.min(y0, q.y - 120)), (y1 = Math.max(y1, q.y + 60)));
@@ -25396,7 +25434,18 @@ class Rs extends Phaser.Scene {
         sigZ = (H - MENU_UST - MENU_ALT) / Math.max(1, y1 - y0),
         kesik = 1 - sigZ / zc,
         // N225: resim yan manzara payli (TB.ex) ise EN UZAK zoom resmin genisligini doldurur (zoom >= ekranGenisligi / (resimGenisligi + 2*ex)): yan duz serit olmaz; ex yoksa eski davranis aynen
-        z0 = kesik <= 0.05 ? zc : Math.max(zc * 0.8, sigZ, TB0?.ex ? W / G.w : 0);
+        z0 = kesik <= 0.05 ? zc : Math.max(zc * 0.8, sigZ, TB0?.ex && !n260K ? W / G.w : 0);
+      // N260 B+: yuva aciklig (en ust kule tepesi T=316 .. en alt plaka +53) banta sigsin diye acilis zoom'u zc*taban'a kadar gevser
+      if (n260K) {
+        let a = 1 / 0,
+          b = -1 / 0;
+        for (let q of this.stage.buildSpots) ((a = Math.min(a, q.y + 22 - 316)), (b = Math.max(b, q.y + 22 + 53)));
+        // N265: kale tabani (ankraj + 58) da bant icinde kalsin (alt HUD'a girmesin): cy tum yuvalari + kaleyi kapsayacak sekilde secilir
+        if (this.stage.tablo?.castle) b = Math.max(b, this.stage.tablo.castle.y + 58);
+        let zr = (H - MENU_UST - MENU_ALT) / Math.max(1, b - a);
+        let zk = n260K.force ? zc * N260.bplus : N260.bplus * Math.max(W / (G.w - 2 * n260K.gx), H / (G.h - 2 * n260K.gy));
+        ((z0 = Math.min(z0, Math.max(zk, Math.min(zc, zr)))), (this.n260Bant = [a, b]));
+      }
       // EN YAKIN = doku 1:1 ölçeği: dokunun 1 pikseli = 1 cihaz pikseli (dünya birimi başına doku pikseli / ekran-cihaz piksel oranı)
       let TB = this.stage.tablo,
         dk = this.textures.get(TB.img)?.source?.[0],
@@ -25413,6 +25462,11 @@ class Rs extends Phaser.Scene {
       }
       // yine sığmazsa üst hizalanır: düşmanın girdiği yer üst çubuğun hemen altında görünür, taşan pay alt menünün boş ortasına düşer
       let cy = (y1 - y0) * z0 > H - MENU_UST - MENU_ALT + 1 ? y0 + (H / 2 - MENU_UST) / z0 : (y0 + y1) / 2 + (MENU_ALT - MENU_UST) / 2 / z0;
+      // N260 B+: aciklik banta sigiyorsa bant ortasi; sigmiyorsa en alt plaka alt menunun hemen ustunde (plakalar erisilebilir, ust kafalar ust cubuga girebilir)
+      if (this.n260Bant) {
+        let [a, b] = this.n260Bant;
+        cy = (b - a) * z0 <= H - MENU_UST - MENU_ALT + 1 ? (a + b) / 2 + (MENU_ALT - MENU_UST) / 2 / z0 : b - (H - MENU_ALT) / z0 + H / 2 / z0;
+      }
       (e.setZoom(z0), this.sinirKur(), e.centerOn(re / 2, cy), this.fx.setZoom(z0));
       this.derinlikKur();
       // oyuncunun son seçtiği yakınlık (kayıttan ayrı bir cihaz ayarı)
@@ -25737,8 +25791,22 @@ class Rs extends Phaser.Scene {
       (this.rallyArea?.destroy(), (this.rallyArea = null));
     this.events.emit("state", e);
   }
+  // N249: dokunma bölgesi kule RESMİNE göre (eni: yarı en = 0,46 x resim eni, en çok 105 birim; boyu: resmin tepesinden plaka altına kadar).
+  // Eski kutu sabitti (±80 x -172..+70) ve ilk dizin kazanıyordu: sık yuvada üstteki kule alttakinin dokunuşunu çalıyor, 370 birimlik kulenin tepesi hiç dokunulmuyordu.
+  // Şimdi adaylar arasında EN ÖNDEKİ (en büyük y; eşitse sonraki dizin) seçilir: ekranda üstte çizilen kule (derinlik = y) dokunuşu alır.
   hitTower(e, t) {
-    return this.towers.findIndex((s) => s && Math.abs(s.x - e) < 70 * KULE_OLCEK && t > s.y - 150 * KULE_OLCEK && t < s.y + 70);
+    let en = -1,
+      puan = -Infinity;
+    this.towers.forEach((s, i) => {
+      if (!s) return;
+      let sp = s.sprite?.active ? s.sprite : null,
+        yari = sp ? Math.min(0.46 * sp.displayWidth, 105) : 70 * KULE_OLCEK,
+        ust = sp ? sp.y - sp.originY * sp.displayHeight + 0.06 * sp.displayHeight : s.y - 150 * KULE_OLCEK;
+      if (Math.abs(s.x - e) >= yari || t <= ust || t >= s.y + 70) return;
+      let p = s.y * 1000 + i;
+      if (p > puan) ((puan = p), (en = i));
+    });
+    return en;
   }
   hitSpot(e, t) {
     return this.stage.buildSpots.findIndex((s, a) => !this.towers[a] && Math.hypot(s.x - e, (s.y + 20 - t) * 1.3) < 100);
@@ -27050,8 +27118,25 @@ class Rs extends Phaser.Scene {
     if (t >= this.waves.total) return;
     (this.saveSnapshot(t), this.waves.start(t), this.events.emit("waveStarted", t), this.sfx("wave"));
     if (t === 0 && this.ilkDalgaT == null) this.ilkDalgaT = this.time.now;
+    if (t === 0) this.n260GirisKale();
     if (t === 0 && this.mey && !this.meyDuyuru) ((this.meyDuyuru = !0), this.events.emit("toast", m("mey.basla", { d: meydanYazi(this.stage.id) })));
     if (t === this.mektupDalga && !this.mektupCikti) ((this.mektupCikti = !0), this.time.delayedCall(Phaser.Math.Between(3000, 7000), () => this.mektupGoster()));
+  }
+  // N260 B+: ilk dalga baslarken kamera girisi gosterir, kaleye sulunur, acilis konumuna doner (oyuncu parmagi ekrandaysa atlanir)
+  n260GirisKale() {
+    if (!this.n260Bant || !this.genis?.tablo || this.n260Tur || this.input.activePointer?.isDown) return;
+    this.n260Tur = !0;
+    let c = this.cameras.main,
+      z = c.zoom,
+      of = (MENU_ALT - MENU_UST) / 2 / z,
+      home = [c.midPoint.x, c.midPoint.y],
+      P = this.paths[0],
+      gr = (P.pts || []).find((q) => q.x > 60) || P.at(0),
+      ka = this.stage.tablo?.castle || (this.castle ? { x: this.castle.x, y: this.castle.y } : null);
+    if (!gr || !ka) return;
+    c.pan(gr.x + 200, gr.y + of, 650, "Sine.easeInOut", !0);
+    this.time.delayedCall(1000, () => c.pan(ka.x - 200, ka.y - 120 + of, 1100, "Sine.easeInOut", !0));
+    this.time.delayedCall(2500, () => c.pan(home[0], home[1], 800, "Sine.easeInOut", !0));
   }
   canCallWave() {
     return !this.ended && !this.waves.spawning && this.waves.index + 1 < this.waves.total;
@@ -27531,14 +27616,17 @@ class Os extends Phaser.Scene {
     let gizlenince = () => this.scene.isActive() && !this.sonucEkrani && this.openPause();
     this.game.events.on("hidden", gizlenince);
     this.events.once("shutdown", () => this.game.events.off("hidden", gizlenince));
-    (As(this),
-      (this.gates = []),
-      this.buildTopBar(),
-      this.buildGates(),
-      this.buildHeroPanel(),
-      this.buildWaveButton(),
-      this.bindEvents(),
-      this.time.delayedCall(50, () => this.preBattle()));
+    (As(this), (this.gates = []));
+    let h0 = this.children.list.length;
+    this.buildTopBar();
+    let hUst = this.children.list.slice(h0);
+    this.buildGates();
+    h0 = this.children.list.length;
+    (this.buildHeroPanel(), this.buildWaveButton());
+    let hAlt = this.children.list.slice(h0);
+    // N260 C1 (DENEME): mevcut HUD nesneleri ust 70/110, alt 100/150 oraninda kenara dogru olceklenir (yeni asset gelene dek)
+    if (N260.c1) (n260HudOlcekle(hUst, 70 / 110, !1), n260HudOlcekle(hAlt, 100 / 150, !0));
+    (this.bindEvents(), this.time.delayedCall(50, () => this.preBattle()));
   }
   buildTopBar() {
     if (
@@ -27751,6 +27839,13 @@ class Os extends Phaser.Scene {
         120,
         m("hud.startWave"),
         () => {
+          // N249/N255: düğmenin dokunma alanı yuva/kule dokunmasıyla çakışıyorsa (h09 yuva 6) yuva/kule öncelikli: menü açılır, dalga başlamaz
+          let ip = this.input.activePointer,
+            b = this.b;
+          if (ip && b?.cameras?.main && !b.state?.startsWith?.("rally")) {
+            let wp = b.cameras.main.getWorldPoint(ip.x, ip.y);
+            if (b.hitTower(wp.x, wp.y) >= 0 || b.hitSpot(wp.x, wp.y) >= 0) return void b.tap(wp.x, wp.y);
+          }
           if (this.b.canCallWave()) this.b.startNextWave();
         },
         "red",

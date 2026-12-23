@@ -1,0 +1,401 @@
+{
+ "h09t_844x390_mevcut": {
+  "ram_basi": 50,
+  "m1": {
+   "plaka_hud_alt": [
+    [
+     6,
+     30.7
+    ],
+    [
+     7,
+     73.5
+    ],
+    [
+     8,
+     85.5
+    ],
+    [
+     9,
+     73.5
+    ],
+    [
+     10,
+     81.7
+    ],
+    [
+     11,
+     77.9
+    ]
+   ],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [
+    [
+     1,
+     2.2
+    ],
+    [
+     2,
+     5.4
+    ]
+   ],
+   "hud_dugme": [
+    [
+     6,
+     [
+      642,
+      333,
+      823,
+      381
+     ]
+    ],
+    [
+     7,
+     [
+      110,
+      330,
+      164,
+      384
+     ]
+    ]
+   ],
+   "yan_tasma": []
+  },
+  "hudz_min_css": [
+   40,
+   48,
+   53,
+   54,
+   54,
+   54
+  ],
+  "kale_alt_girdi": 28.5,
+  "kale_ust_girdi": 0,
+  "giris_gorunur": [
+   true
+  ],
+  "olcu": {
+   "zoom": 0.811,
+   "k": 0.293,
+   "kule_px_ort": 102,
+   "kule_px_max": 110,
+   "dusman_px": 29,
+   "boss_px": 53,
+   "dusman_id": "goblin",
+   "boss_id": "goblinChief",
+   "kahraman_px": 87,
+   "hud_rakam_px": [
+    23,
+    23,
+    23
+   ]
+  },
+  "dalga_kamera": [
+   {
+    "t": 0.3,
+    "kale_alt_hud": 28.5,
+    "giris": [
+     true
+    ]
+   },
+   {
+    "t": 1.2,
+    "kale_alt_hud": 28.5,
+    "giris": [
+     true
+    ]
+   },
+   {
+    "t": 2.7,
+    "kale_alt_hud": 28.5,
+    "giris": [
+     true
+    ]
+   },
+   {
+    "t": 4.2,
+    "kale_alt_hud": 28.5,
+    "giris": [
+     true
+    ]
+   },
+   {
+    "t": 5.7,
+    "kale_alt_hud": 28.5,
+    "giris": [
+     true
+    ]
+   }
+  ],
+  "hata": [],
+  "ram_sonu": 58
+ },
+ "h09t_844x390_bplus": {
+  "ram_basi": 49,
+  "m1": {
+   "plaka_hud_alt": [
+    [
+     8,
+     0.1
+    ]
+   ],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [
+    [
+     1,
+     10.9
+    ],
+    [
+     2,
+     13.5
+    ]
+   ],
+   "hud_dugme": [],
+   "yan_tasma": []
+  },
+  "hudz_min_css": [
+   39,
+   48,
+   53,
+   54,
+   54,
+   54
+  ],
+  "kale_alt_girdi": 0,
+  "kale_ust_girdi": 0,
+  "giris_gorunur": [
+   true
+  ],
+  "olcu": {
+   "zoom": 0.649,
+   "k": 0.234,
+   "kule_px_ort": 81,
+   "kule_px_max": 88,
+   "dusman_px": 23,
+   "boss_px": 42,
+   "dusman_id": "goblin",
+   "boss_id": "goblinChief",
+   "kahraman_px": 69,
+   "hud_rakam_px": [
+    23,
+    23,
+    23
+   ]
+  },
+  "dalga_kamera": [
+   {
+    "t": 0.3,
+    "kale_alt_hud": 0,
+    "giris": [
+     true
+    ]
+   },
+   {
+    "t": 1.2,
+    "kale_alt_hud": 0,
+    "giris": [
+     true
+    ]
+   },
+   {
+    "t": 2.7,
+    "kale_alt_hud": 0,
+    "giris": [
+     true
+    ]
+   },
+   {
+    "t": 4.2,
+    "kale_alt_hud": 0,
+    "giris": [
+     true
+    ]
+   },
+   {
+    "t": 5.7,
+    "kale_alt_hud": 0,
+    "giris": [
+     true
+    ]
+   }
+  ],
+  "hata": [],
+  "ram_sonu": 58
+ },
+ "h09t_844x390_bplusc1": {
+  "ram_basi": 49,
+  "m1": {
+   "plaka_hud_alt": [],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [],
+   "hud_dugme": [],
+   "yan_tasma": []
+  },
+  "hudz_min_css": [
+   32,
+   34,
+   34,
+   36,
+   36,
+   40
+  ],
+  "kale_alt_girdi": 0,
+  "kale_ust_girdi": 0,
+  "giris_gorunur": [
+   true
+  ],
+  "olcu": {
+   "zoom": 0.682,
+   "k": 0.246,
+   "kule_px_ort": 86,
+   "kule_px_max": 93,
+   "dusman_px": 24,
+   "boss_px": 44,
+   "dusman_id": "goblin",
+   "boss_id": "goblinChief",
+   "kahraman_px": 72,
+   "hud_rakam_px": [
+    23,
+    23,
+    23
+   ]
+  },
+  "dalga_kamera": [
+   {
+    "t": 0.3,
+    "kale_alt_hud": 0,
+    "giris": [
+     true
+    ]
+   },
+   {
+    "t": 1.2,
+    "kale_alt_hud": 0,
+    "giris": [
+     true
+    ]
+   },
+   {
+    "t": 2.7,
+    "kale_alt_hud": 0,
+    "giris": [
+     true
+    ]
+   },
+   {
+    "t": 4.2,
+    "kale_alt_hud": 0,
+    "giris": [
+     true
+    ]
+   },
+   {
+    "t": 5.7,
+    "kale_alt_hud": 0,
+    "giris": [
+     true
+    ]
+   }
+  ],
+  "hata": [],
+  "ram_sonu": 57
+ },
+ "h09t_844x390_bplusc1e": {
+  "ram_basi": 49,
+  "ayna": [
+   -288,
+   -432,
+   2880,
+   1920
+  ],
+  "m1": {
+   "plaka_hud_alt": [],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [],
+   "hud_dugme": [],
+   "yan_tasma": []
+  },
+  "hudz_min_css": [
+   32,
+   34,
+   34,
+   36,
+   36,
+   40
+  ],
+  "kale_alt_girdi": 0,
+  "kale_ust_girdi": 0,
+  "giris_gorunur": [
+   true
+  ],
+  "olcu": {
+   "zoom": 0.682,
+   "k": 0.246,
+   "kule_px_ort": 86,
+   "kule_px_max": 93,
+   "dusman_px": 24,
+   "boss_px": 44,
+   "dusman_id": "goblin",
+   "boss_id": "goblinChief",
+   "kahraman_px": 72,
+   "hud_rakam_px": [
+    23,
+    23,
+    23
+   ]
+  },
+  "dalga_kamera": [
+   {
+    "t": 0.3,
+    "kale_alt_hud": 0,
+    "giris": [
+     true
+    ]
+   },
+   {
+    "t": 1.2,
+    "kale_alt_hud": 0,
+    "giris": [
+     true
+    ]
+   },
+   {
+    "t": 2.7,
+    "kale_alt_hud": 0,
+    "giris": [
+     true
+    ]
+   },
+   {
+    "t": 4.2,
+    "kale_alt_hud": 0,
+    "giris": [
+     true
+    ]
+   },
+   {
+    "t": 5.7,
+    "kale_alt_hud": 0,
+    "giris": [
+     true
+    ]
+   }
+  ],
+  "hata": [],
+  "ram_sonu": 58
+ }
+}

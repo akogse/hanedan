@@ -353,3 +353,9 @@ Kaynak: `notlar/inceleme/anayasa_kapsam.md`. Hepsi statik (tarayıcısız). `BEK
 - `t_plaka_boyali` / `plaka_boyali_kodu`: N186 TABLO.plakaBoyali true iken kule_zemin sprite çizilmez, yuva etkileşimi kalır; kapalıyken davranış aynı (araclar/plaka_boyali_testi.py).
 - `t_alan_ex` / `tablo_alan_ex_veri`: N186 alan bandı verisi kameraya aynen uygulanır, ex>0 görsel genişliği uyumu, >1030 bantta exHedef kararı.
 - `t_kalkan_duvari`: N189 Kalkan Duvarı (summons düz nesnesi) hasar alınca drawBars/figurUstu `reading 'texture'` TypeError atmaz (duvarın `img` çıpası); negatif kontrol: img silinince hata çıkar (araclar/kalkan_duvari_testi.py).
+| `kule_dokunma_resme_gore` (N249) | hitTower resim boyuna göre bölge kurar ve en öndeki adayı seçer (sabit kutu + ilk dizin kusuru) |
+| `kule_dokunma_ilk_dizin` (N249) | hitTower findIndex ile ilk dizini seçerse aynı kusur geri gelir |
+| `dalga_dugmesi_yuva_oncelik` (N255) | Dalgayı Başlat düğmesi altındaki yuva/kule dokunmasını yutmasın; çakışmada yuva/kule öncelikli |
+| `genis_resim_kapisi` (N264) | B+ zoom gevşetme yalnız `genis_resim`/`eGen` bayrağı olan haritada açılır; kapı en geniş ekranda görünen dünya + 40 resmin içinde değilse kapanır |
+| `genis_resim_video_pad` (N264) | genişletilmiş resimde video ve maske eski orta alanda kalır (vx = G.x + pad, vw = G.w - 2 pad) |
+| `genis_resim_serit_yok` (N264) | bayraklı haritada 3 ekran + 21:9'da resim dışı alan 0 (araclar/serit_olc.py --analitik --kapi) |
