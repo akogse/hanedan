@@ -31,3 +31,10 @@ F (ayak): TABLO baglisinda TABLO konumu, degilse avlu poligonu merkezi (n270_tab
 | stage7_tam | 490 (ust) | 490 / 500 | 660 | 1.35 | hayir | poligon merkezi |
 | stage99_tam | 340 (ust) | 340 / - | 1000 (meydan: tavan 1000) | 2.94 | hayir | poligon merkezi |
 | stage9_tam | 885 (alt) | 990 / 885 | 1000 | 1.13 | hayir | poligon merkezi |
+
+## Notlar / sinirlar
+- F (ayak) bagli olmayan avlu haritalarda avlu poligonu merkezinden TAHMIN (n270_tablo_bagla kurali), nihai el ayari degil; G_hedef ust sinir bilgisi. TABLO F baglilarda (stage2, 3, 4t, 4d, 10d) gercek konum.
+- 'YOK (G=300 bile sigmiyor)': F ust cubuga/yasak alana cok yakin (stage13_tam/donus: avlu harita ustunde) ya da kale kutusu yuva plakasiyla ortusur (stage99: 8 nolu plaka (yeni konum 1888,850 kale disi; ek: 22 maden plakasi kale kutusunda)). Konum/avlu duzeltmesi gerekir.
+- meydan (avlu yok): kale F = TABLO ankraj; G_max = arama tavani 1000; kizilay G_hedef 470 (ust HUD; yuva 12 kale kutusunda degil).
+- stage4_tam oran 0,92 (>=0,9: genisletme gerekmez); stage2_tam 0,87 ve stage3_tam 0,88: esikte, genisletme EVET (kucuk).
+- Kamera: 844x390 ve 1050x450 acilis kamerasi gercek oyundan (n249_w/n288_kamera.py -> kamera_b.json); 667x375 alinmadi (daha genis tolerans).
