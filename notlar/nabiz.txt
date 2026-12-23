@@ -482,3 +482,4 @@
 23.12 20:01 | N280 h10t TEMIZ: 12 plaka %14-27 hepsi yola menzilde, sol giris kosusu kabul (S cebinde yigilma var ama oyuncu 'yer var' gorur): n280/stage10_tam.jpg
 23.12 20:02 | N280 h10d TEMIZ: plakalar %9-25 yola menzilde, iki giris kolu kabul: n280/stage10_donus.jpg
 23.12 20:02 | N280 h11t TEMIZ: plakalar %7-23 yolda, yol %84: n280/stage11_tam.jpg
+23.12 20:02 | N280 h12d SORUNLU: resimde ust-solda ETIKETSIZ 12. plaka (TABLO'da yok; yola 244 br, yuva 2'ye cakisik): resim duzeltmesine SIL; TABLO'ya eklenmez: n280/stage12_donus.jpg
