@@ -1,0 +1,1339 @@
+{
+ "_aciklama": "s9 (Kül Yağmuru / Lav Yarığı): ONAYLI ilk ziyaret resmi harita09_tam.png ile AYNI arazi ve yol (yol resimden elle izlendi: x=1.5*px, y=1.5*py-240); dönüş = aynı arazi, yeni ALT kol. Hikâye figürsüz (G9b).",
+ "zemin": [
+  88,
+  88,
+  92
+ ],
+ "ankraj": [
+  99,
+  760
+ ],
+ "kale_g": 440,
+ "yuva_n": 12,
+ "yuva_min": 8,
+ "yuva_deneme": 900,
+ "kollar": {
+  "ana": [
+   [
+    0,
+    38
+   ],
+   [
+    27,
+    37
+   ],
+   [
+    54,
+    37
+   ],
+   [
+    81,
+    36
+   ],
+   [
+    108,
+    36
+   ],
+   [
+    135,
+    36
+   ],
+   [
+    162,
+    35
+   ],
+   [
+    189,
+    35
+   ],
+   [
+    216,
+    35
+   ],
+   [
+    243,
+    34
+   ],
+   [
+    270,
+    34
+   ],
+   [
+    297,
+    34
+   ],
+   [
+    324,
+    33
+   ],
+   [
+    351,
+    33
+   ],
+   [
+    378,
+    33
+   ],
+   [
+    405,
+    32
+   ],
+   [
+    432,
+    32
+   ],
+   [
+    459,
+    32
+   ],
+   [
+    486,
+    31
+   ],
+   [
+    513,
+    31
+   ],
+   [
+    540,
+    31
+   ],
+   [
+    567,
+    30
+   ],
+   [
+    594,
+    30
+   ],
+   [
+    621,
+    30
+   ],
+   [
+    648,
+    30
+   ],
+   [
+    675,
+    29
+   ],
+   [
+    702,
+    29
+   ],
+   [
+    729,
+    29
+   ],
+   [
+    756,
+    29
+   ],
+   [
+    783,
+    29
+   ],
+   [
+    810,
+    28
+   ],
+   [
+    837,
+    28
+   ],
+   [
+    864,
+    28
+   ],
+   [
+    891,
+    28
+   ],
+   [
+    918,
+    28
+   ],
+   [
+    945,
+    28
+   ],
+   [
+    972,
+    27
+   ],
+   [
+    999,
+    27
+   ],
+   [
+    1026,
+    27
+   ],
+   [
+    1053,
+    27
+   ],
+   [
+    1080,
+    27
+   ],
+   [
+    1107,
+    27
+   ],
+   [
+    1134,
+    26
+   ],
+   [
+    1161,
+    26
+   ],
+   [
+    1188,
+    26
+   ],
+   [
+    1215,
+    26
+   ],
+   [
+    1242,
+    26
+   ],
+   [
+    1269,
+    25
+   ],
+   [
+    1296,
+    25
+   ],
+   [
+    1323,
+    25
+   ],
+   [
+    1350,
+    25
+   ],
+   [
+    1377,
+    25
+   ],
+   [
+    1404,
+    25
+   ],
+   [
+    1431,
+    26
+   ],
+   [
+    1458,
+    26
+   ],
+   [
+    1485,
+    26
+   ],
+   [
+    1512,
+    27
+   ],
+   [
+    1539,
+    27
+   ],
+   [
+    1566,
+    28
+   ],
+   [
+    1593,
+    28
+   ],
+   [
+    1620,
+    29
+   ],
+   [
+    1647,
+    30
+   ],
+   [
+    1674,
+    31
+   ],
+   [
+    1701,
+    33
+   ],
+   [
+    1728,
+    35
+   ],
+   [
+    1755,
+    37
+   ],
+   [
+    1782,
+    40
+   ],
+   [
+    1808,
+    43
+   ],
+   [
+    1835,
+    47
+   ],
+   [
+    1861,
+    53
+   ],
+   [
+    1888,
+    59
+   ],
+   [
+    1913,
+    67
+   ],
+   [
+    1939,
+    76
+   ],
+   [
+    1964,
+    86
+   ],
+   [
+    1988,
+    99
+   ],
+   [
+    2011,
+    113
+   ],
+   [
+    2032,
+    129
+   ],
+   [
+    2052,
+    148
+   ],
+   [
+    2069,
+    169
+   ],
+   [
+    2083,
+    192
+   ],
+   [
+    2094,
+    217
+   ],
+   [
+    2101,
+    243
+   ],
+   [
+    2107,
+    269
+   ],
+   [
+    2111,
+    296
+   ],
+   [
+    2116,
+    322
+   ],
+   [
+    2121,
+    349
+   ],
+   [
+    2124,
+    376
+   ],
+   [
+    2129,
+    402
+   ],
+   [
+    2138,
+    428
+   ],
+   [
+    2148,
+    453
+   ],
+   [
+    2158,
+    478
+   ],
+   [
+    2166,
+    503
+   ],
+   [
+    2169,
+    530
+   ],
+   [
+    2169,
+    557
+   ],
+   [
+    2164,
+    584
+   ],
+   [
+    2157,
+    610
+   ],
+   [
+    2145,
+    634
+   ],
+   [
+    2131,
+    657
+   ],
+   [
+    2113,
+    677
+   ],
+   [
+    2093,
+    695
+   ],
+   [
+    2071,
+    710
+   ],
+   [
+    2047,
+    724
+   ],
+   [
+    2023,
+    736
+   ],
+   [
+    1998,
+    746
+   ],
+   [
+    1972,
+    754
+   ],
+   [
+    1946,
+    760
+   ],
+   [
+    1919,
+    766
+   ],
+   [
+    1893,
+    770
+   ],
+   [
+    1866,
+    772
+   ],
+   [
+    1839,
+    774
+   ],
+   [
+    1812,
+    774
+   ],
+   [
+    1785,
+    773
+   ],
+   [
+    1758,
+    771
+   ],
+   [
+    1731,
+    768
+   ],
+   [
+    1705,
+    762
+   ],
+   [
+    1679,
+    755
+   ],
+   [
+    1653,
+    746
+   ],
+   [
+    1629,
+    734
+   ],
+   [
+    1605,
+    721
+   ],
+   [
+    1582,
+    708
+   ],
+   [
+    1558,
+    696
+   ],
+   [
+    1534,
+    682
+   ],
+   [
+    1510,
+    671
+   ],
+   [
+    1484,
+    664
+   ],
+   [
+    1457,
+    660
+   ],
+   [
+    1430,
+    658
+   ],
+   [
+    1403,
+    657
+   ],
+   [
+    1376,
+    656
+   ],
+   [
+    1349,
+    656
+   ],
+   [
+    1322,
+    657
+   ],
+   [
+    1295,
+    657
+   ],
+   [
+    1268,
+    656
+   ],
+   [
+    1241,
+    658
+   ],
+   [
+    1215,
+    665
+   ],
+   [
+    1191,
+    677
+   ],
+   [
+    1169,
+    692
+   ],
+   [
+    1150,
+    711
+   ],
+   [
+    1134,
+    733
+   ],
+   [
+    1119,
+    755
+   ],
+   [
+    1104,
+    778
+   ],
+   [
+    1090,
+    801
+   ],
+   [
+    1074,
+    823
+   ],
+   [
+    1056,
+    843
+   ],
+   [
+    1036,
+    861
+   ],
+   [
+    1014,
+    876
+   ],
+   [
+    990,
+    890
+   ],
+   [
+    966,
+    900
+   ],
+   [
+    940,
+    910
+   ],
+   [
+    915,
+    918
+   ],
+   [
+    889,
+    926
+   ],
+   [
+    863,
+    932
+   ],
+   [
+    836,
+    938
+   ],
+   [
+    810,
+    943
+   ],
+   [
+    783,
+    948
+   ],
+   [
+    756,
+    951
+   ],
+   [
+    729,
+    954
+   ],
+   [
+    703,
+    957
+   ],
+   [
+    676,
+    958
+   ],
+   [
+    649,
+    960
+   ],
+   [
+    622,
+    961
+   ],
+   [
+    595,
+    961
+   ],
+   [
+    568,
+    961
+   ],
+   [
+    541,
+    961
+   ],
+   [
+    514,
+    960
+   ],
+   [
+    487,
+    960
+   ],
+   [
+    460,
+    960
+   ],
+   [
+    433,
+    960
+   ],
+   [
+    406,
+    960
+   ],
+   [
+    379,
+    959
+   ],
+   [
+    352,
+    956
+   ],
+   [
+    325,
+    953
+   ],
+   [
+    298,
+    948
+   ],
+   [
+    272,
+    943
+   ],
+   [
+    246,
+    937
+   ],
+   [
+    220,
+    928
+   ],
+   [
+    195,
+    917
+   ],
+   [
+    172,
+    903
+   ],
+   [
+    151,
+    887
+   ],
+   [
+    135,
+    865
+   ],
+   [
+    127,
+    839
+   ],
+   [
+    127,
+    813
+   ],
+   [
+    138,
+    788
+   ],
+   [
+    157,
+    769
+   ],
+   [
+    179,
+    753
+   ],
+   [
+    203,
+    740
+   ],
+   [
+    227,
+    729
+   ],
+   [
+    251,
+    718
+   ],
+   [
+    276,
+    707
+   ],
+   [
+    301,
+    696
+   ],
+   [
+    325,
+    685
+   ],
+   [
+    350,
+    673
+   ],
+   [
+    358,
+    669
+   ]
+  ]
+ },
+ "arazi": [
+  {
+   "ad": "orman_ust",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     -240
+    ],
+    [
+     2304,
+     -240
+    ],
+    [
+     2304,
+     -60
+    ],
+    [
+     0,
+     -60
+    ]
+   ],
+   "renk": [
+    58,
+    58,
+    60
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "orman_alt",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     1110
+    ],
+    [
+     2304,
+     1110
+    ],
+    [
+     2304,
+     1296
+    ],
+    [
+     0,
+     1296
+    ]
+   ],
+   "renk": [
+    58,
+    58,
+    60
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kale_plato_sur",
+   "tip": "poly",
+   "nokta": [
+    [
+     -288,
+     200
+    ],
+    [
+     910,
+     200
+    ],
+    [
+     910,
+     1010
+    ],
+    [
+     -288,
+     1010
+    ]
+   ],
+   "renk": [
+    104,
+    102,
+    98
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "sag_olu_agaclar",
+   "tip": "poly",
+   "nokta": [
+    [
+     2160,
+     -60
+    ],
+    [
+     2304,
+     -60
+    ],
+    [
+     2304,
+     690
+    ],
+    [
+     2160,
+     690
+    ]
+   ],
+   "renk": [
+    50,
+    52,
+    50
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "harap_sapel",
+   "tip": "poly",
+   "nokta": [
+    [
+     1800,
+     -225
+    ],
+    [
+     2205,
+     -225
+    ],
+    [
+     2205,
+     -68
+    ],
+    [
+     1800,
+     -68
+    ]
+   ],
+   "renk": [
+    80,
+    78,
+    84
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "yikik_sutun",
+   "tip": "poly",
+   "nokta": [
+    [
+     435,
+     1110
+    ],
+    [
+     570,
+     1110
+    ],
+    [
+     570,
+     1260
+    ],
+    [
+     435,
+     1260
+    ]
+   ],
+   "renk": [
+    96,
+    96,
+    100
+   ],
+   "engel": "plaka"
+  }
+ ],
+ "arazi_en": "an old border burial ground under falling ash: dead trees, ash drifts and low black rock fill the top edge and the bottom edge; the open ground is grey ash-soil laid out in long straight rows of low grave mounds and tilted grave markers (rows run between the legs of the road, never across it); in the middle of the field one burst grave mound with its slab thrown aside is the focal point (calm ground around it, plates avoid it); a ruined chapel and dead trees stand far off at the right edge; the road is a grey ash-dusted track that enters at the upper left, runs east along the top of the field, comes back west in two long wide turns between the grave rows and hooks up to the castle at the middle left: the burial ground's stronghold on a low rise, at the foot of which the road arrives from the lower left.",
+ "yol_en": "ONE road arm enters from outside the picture at the LEFT edge near the top, runs east along the top of the burial field, turns south and doubles back west along the lower field in two long wide turns between the rows of graves, then hooks up to arrive at the foot of the castle's bridge at the middle left from the lower left; no junctions, no forks, no crossings",
+ "tam": {
+  "odak": [
+   1120,
+   390,
+   1480,
+   530
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": null,
+  "an_tr": "soluk gri öğleden sonra, yağan kül (ilk ziyaret)",
+  "an_en": "pale grey afternoon under falling ash, dim flat light, a faint cold glow in the cracks of the earth",
+  "an_en_kisa": "a dim ash-grey afternoon over an old burial ground where the earth is cracking open under falling ash, hushed and uneasy",
+  "yer_en": "Ash Rain",
+  "hikaye_en": "Ash falls like grey snow from a pale sky over an old border burial ground where no fire burns: the earth over the old graves is cracking and heaving, a burst grave mound in the middle of the field spills a pale glow and bone-dust, long rows of tilted grave markers are crowned with ash drifts, and black marker poles with ash-grey banners stand along the edges, all leaning the same way, toward the border the ash comes from. No figures anywhere.",
+  "odak_en": "THE BURST GRAVE MOUND in the middle of the burial field: the earth heaved up and split open, a cracked stone slab thrown aside, pale bone-dust glow and a thin column of grey ash swirling up out of the pit, tilted grave markers around the rim, a black marker pole with a torn ash-grey banner leaning over it, no figure of any kind. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Mezarlığın ortasında patlamış mezar höyüğü: kabarıp yarılmış toprak, kenara fırlamış çatlak taş levha, çukurdan yükselen soluk kemik tozu ışığı ve ince gri kül sütunu, çevresinde eğik mezar taşları, üstüne eğilmiş yırtık gri sancaklı kara direk; üstünde hiçbir figür yok.",
+  "ikincil_en": [
+   "LONG ROWS OF GRAVES: straight rows of low earth mounds and tilted stone markers, ash drifted against each one, several mounds freshly cracked open, running along the open ground between the legs of the road (never on the road).",
+   "THE BLACK MARKER POLES: tall black poles with ash-grey banners and white tally marks cut into them, leaning in the same direction along the edges of the field, as marks of the border power the ash comes from (poles, banners and marks only).",
+   "THE FAR RUINED CHAPEL AND DEAD TREES in the background at the edge of the field, half hidden in falling ash, with a faint pale glow in its empty window."
+  ],
+  "ikincil_tr": [
+   "Yolun kolları arasındaki açık zeminde uzun düz mezar sıraları: alçak toprak höyükler, eğik taş işaretler, her birine yığılmış kül, birkaçı taze çatlamış (yola asla değmez)",
+   "Tarlanın kenarlarında hep aynı yöne eğik, gri sancaklı ve beyaz sayım çizgili uzun kara direkler: külün geldiği sınır gücünün izi (yalnız direk, sancak, iz)",
+   "Arka planda, yağan külün içinde yarı gizli uzak yıkık şapel ve kuru ağaçlar; boş penceresinde soluk ışık"
+  ],
+  "ozet_tr": "Kül Yağmuru: soluk gri öğleden sonra, yağan kül. Odak: mezarlığın ortasında patlamış mezar höyüğü (çatlak levha, kemik tozu ışığı). İkincil: uzun mezar sıraları, hep aynı yöne eğik kara sınır direkleri, uzak yıkık şapel. Yol sol kenardan (üst yükseklikte) girer, üst kenar boyunca doğuya yürür, aşağı inip geri döner, mezar sıraları arasında iki kez dönerek batıya yürür ve sol ortadaki kaleye alttan varır. Kale = sınır mezarlığının kalesi (G10).",
+  "tek_cumle_tr": "Gökten kül yağıyor ama yangın yok; mezarlığın ortasındaki höyük yarılmış, kara direkler hep sınıra doğru eğik.",
+  "isik_en": "Dim flat pale-grey light from the UPPER LEFT through falling ash, short very soft shadows falling to the lower right (the same as the castle and tower sprites); only a faint cold glow in the cracked pit and the chapel window.",
+  "video_en": [
+   "grey ash falls slowly across the whole picture",
+   "pale bone-dust glow pulses in the burst grave",
+   "the ash-grey banners on the black poles flutter",
+   "thin ash swirls rise from the cracks in the earth",
+   "a few crows cross the grey sky"
+  ],
+  "video_tr": [
+   "gri kül tüm resim boyunca yavaşça yağar",
+   "patlamış mezarda soluk kemik tozu ışığı atar",
+   "kara direklerdeki gri sancaklar dalgalanır",
+   "toprak çatlaklarından ince kül girdapları yükselir",
+   "gri gökte birkaç karga"
+  ],
+  "hikaye_nesne": [
+   [
+    150,
+    450
+   ],
+   [
+    150,
+    750
+   ],
+   [
+    150,
+    950
+   ],
+   [
+    1350,
+    950
+   ],
+   [
+    2250,
+    150
+   ],
+   [
+    2250,
+    950
+   ]
+  ]
+ },
+ "donus": {
+  "odak": [
+   1500,
+   520,
+   1860,
+   620
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": null,
+  "an_tr": "kızıl alacakaranlık, yarılan toprak (dönüş)",
+  "an_en": "a smoky red-orange dusk, ash still falling, a deep glow from the cracks in the earth",
+  "an_en_kisa": "the same burial ground at dusk, split by a glowing lava rift that runs through the middle of the field, ash falling through red-orange light",
+  "yer_en": "Lava Rift",
+  "hikaye_en": "The same burial ground at dusk, days later: the Lava Rift. The earth in the middle of the field has split wide open along a jagged rift, glowing molten orange from below, with cooled black crust, steaming cracks and showers of sparks; the old grave rows on either side lean into the rift and several markers burn like torches. Ash still falls, now lit red-orange from beneath. From the bottom edge of the picture on the right a second scorched track runs up along the right side of the field, its ground baked black and glowing at the seams, and joins the old road on its lower walk back toward the castle. No figures anywhere.",
+  "odak_en": "THE LAVA RIFT in the middle of the burial field: a wide jagged crack in the earth glowing molten orange, cooled black crust floating in it, a tall plume of steam and sparks rising, the burst grave slab tilted over the rim, tilted grave markers burning like torches around it, no figure of any kind. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Mezarlığın ortasında lav yarığı: toprakta geniş, tırtıklı, alttan turuncu parlayan çatlak, içinde yüzen soğumuş kara kabuk, yükselen buhar ve kıvılcım sütunu, kenara devrilmiş mezar levhası, çevresinde meşale gibi yanan eğik mezar taşları; üstünde hiçbir figür yok.",
+  "ikincil_en": [
+   "THE SECOND SCORCHED TRACK from the bottom edge: a baked black strip of ground glowing at its seams, running up along the right side of the field and joining the old road on its lower walk (the new road arm), cooled lava crust beside it, no creatures or people.",
+   "BURNING GRAVE MARKERS AND LAVA VEINS: thin glowing lava veins crossing the grave rows, several tilted markers alight like torches, sparks drifting up with the falling ash.",
+   "THE FAR RUINED CHAPEL AND DEAD TREES at the right edge, lit orange from the rift, half hidden in the ash."
+  ],
+  "ikincil_tr": [
+   "Alt kenardan (sağ kısım) gelen ikinci yanık iz: dikişlerinden parlayan, pişmiş kara toprak şeridi; tarlanın sağ yanından yükselip eski yola katılır (yeni yol kolu), yanında soğumuş lav kabuğu, canlı ya da insan yok",
+   "Yanan mezar taşları ve lav damarları: mezar sıralarını kesen ince parlak damarlar, meşale gibi yanan eğik taşlar, düşen külle yükselen kıvılcımlar",
+   "Sağ kenarda yarıktan turuncu aydınlanan uzak yıkık şapel ve kuru ağaçlar, külün içinde yarı gizli"
+  ],
+  "ozet_tr": "Lav Yarığı: aynı mezarlık, kızıl alacakaranlık, ortadan yarılmış toprak. Odak: tarlanın ortasındaki parlayan lav yarığı (kara kabuk, buhar ve kıvılcım sütunu, meşale gibi yanan mezar taşları). İkincil: alt kenardan yükselen yanık iz (yeni yol kolu), lav damarları ve yanan taşlar, uzak yıkık şapel. YENİ KOL (G8e): ikinci kol ALT kenardan (sağ kısım) girer, tarlanın sağ yanından yükselip batıya dönerek ana yolun alt dönüş yürüyüşüne katılır. Arazi ilk ziyaretle AYNI. Kale = sınır mezarlığının kalesi.",
+  "tek_cumle_tr": "Mezarlığın ortası yarıldı, lav yarığı kızıl ışık saçıyor; bu kez alt kenardan (sağdan) yanık bir iz de eski yola katılıyor.",
+  "isik_en": "Low red-orange glow from the rift in the middle and dim dusk light from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); the brightest light is at the lava rift.",
+  "video_en": [
+   "molten orange light pulses in the rift and sparks rise",
+   "steam and ash drift across the whole field",
+   "the burning grave markers flicker like torches",
+   "the black crust on the lava shifts slowly",
+   "a few crows cross the red-orange sky"
+  ],
+  "video_tr": [
+   "yarıkta turuncu lav ışığı atar, kıvılcımlar yükselir",
+   "tüm tarlada buhar ve kül sürüklenir",
+   "yanan mezar taşları meşale gibi titrer",
+   "lavın kara kabuğu yavaşça kayar",
+   "kızıl gökte birkaç karga"
+  ],
+  "hikaye_nesne": [
+   [
+    150,
+    450
+   ],
+   [
+    150,
+    750
+   ],
+   [
+    150,
+    950
+   ],
+   [
+    1350,
+    950
+   ],
+   [
+    2250,
+    150
+   ],
+   [
+    2250,
+    950
+   ]
+  ],
+  "yol_tr": "İki yol kolu vardır: ana kol sol kenardan (üst yükseklikte) girer, üst kenar boyunca doğuya yürür, sağda aşağı inip geri döner, mezar sıraları arasında iki dönüşle batıya yürür ve sol ortadaki kaleye alttan varır; ikinci kol alt kenarın sağ kısmından girer, tarlanın sağ yanından kuzeye yükselip batıya dönerek ana yolun alt dönüş yürüyüşüne katılır.",
+  "kollar_ek": {
+   "alt": {
+    "bas": [
+     [
+      2200,
+      1480
+     ],
+     [
+      2200,
+      1200
+     ],
+     [
+      2170,
+      1010
+     ],
+     [
+      2060,
+      890
+     ],
+     [
+      1880,
+      830
+     ],
+     [
+      1650,
+      800
+     ],
+     [
+      1470,
+      780
+     ]
+    ],
+    "katil": 39
+   }
+  },
+  "yol_en": "TWO road arms: the MAIN arm enters at the LEFT edge near the top, runs east along the top of the burial field, turns south and doubles back west along the lower field in two long wide turns between the rows of graves, then hooks up to arrive at the foot of the castle's bridge at the middle left from the lower left; the SECOND arm (a new scorched track) enters at the BOTTOM edge in the lower right, runs north up along the right side of the burial field and curves west to merge softly into the main road on its lower walk back west; no other junctions, no crossings",
+  "kollar": {
+   "ana": [
+    [
+     2600,
+     60
+    ],
+    [
+     2300,
+     60
+    ],
+    [
+     2150,
+     60
+    ],
+    [
+     2000,
+     60
+    ],
+    [
+     1850,
+     60
+    ],
+    [
+     1700,
+     60
+    ],
+    [
+     1550,
+     60
+    ],
+    [
+     1400,
+     60
+    ],
+    [
+     1250,
+     60
+    ],
+    [
+     1100,
+     60
+    ],
+    [
+     1039,
+     70
+    ],
+    [
+     991,
+     97
+    ],
+    [
+     955,
+     140
+    ],
+    [
+     936,
+     192
+    ],
+    [
+     936,
+     248
+    ],
+    [
+     955,
+     300
+    ],
+    [
+     991,
+     343
+    ],
+    [
+     1039,
+     370
+    ],
+    [
+     1094,
+     380
+    ],
+    [
+     1244,
+     380
+    ],
+    [
+     1394,
+     380
+    ],
+    [
+     1544,
+     380
+    ],
+    [
+     1694,
+     380
+    ],
+    [
+     1844,
+     380
+    ],
+    [
+     1994,
+     380
+    ],
+    [
+     2182,
+     391
+    ],
+    [
+     2236,
+     422
+    ],
+    [
+     2276,
+     470
+    ],
+    [
+     2297,
+     529
+    ],
+    [
+     2297,
+     591
+    ],
+    [
+     2276,
+     650
+    ],
+    [
+     2236,
+     698
+    ],
+    [
+     2182,
+     729
+    ],
+    [
+     2120,
+     740
+    ],
+    [
+     1970,
+     740
+    ],
+    [
+     1820,
+     740
+    ],
+    [
+     1670,
+     740
+    ],
+    [
+     1520,
+     740
+    ],
+    [
+     1370,
+     740
+    ],
+    [
+     1220,
+     740
+    ],
+    [
+     974,
+     740
+    ],
+    [
+     854,
+     740
+    ],
+    [
+     387,
+     740
+    ]
+   ]
+  }
+ },
+ "sablon": "I",
+ "kale_konum": "sol orta",
+ "giris": "sol-üst (sol kenar, üst yükseklik)",
+ "plaka_marj": 0,
+ "plaka_marj_x": 0,
+ "bant_zorunlu": false,
+ "detay_kontrol": true,
+ "alan_kale_say": true,
+ "yuva_cv_min": 0.078,
+ "yuva_tohum_say": 20,
+ "giris_ust_alt_kabul": true,
+ "yuva_bot_kanit": "BEKLIYOR: B+ layout (8 yuva) icin bot32 bolum 19+20 normal ve zorK 1.5, 3 tohum kosulacak (k5/sira2.sh)",
+ "bplus_anahtar": "stage9_donus",
+ "avlu_yasak": true,
+ "yuva_min_gerekce": "N267: B+ (0,8) + E genisletme kamerasi + yasak alanlar (portre/buyu/dalga, ekran uzayi) 3 ekranda 9 yuvayla saglanamadi (2500+1500 rastgele paketleme; en iyi 8); N246 8 yuva istisnasi",
+ "kale_buyutme": 1.7,
+ "avlu_arka": 0.25,
+ "g10c_not": "N277/N282: s9d yolu 1.7x kaleye gore bastan tasarlandi (k5/g10c_yol.py); kale solda, kapi sag duvarda, yol sag yarida yilan"
+}
