@@ -20,10 +20,14 @@ Kaynak: n280/NIHAI.md (resim kolu, 9ed265b8), <harita>.hesap.json (okçu sev.1 e
 
 ## GEÇERLİ YEŞİL (kol B doğrulaması, güncel TABLO 1a8d2a10; kural: yola 70-150, plaka/N249 çakışması yok, avlu/kale/yasak alan dışı, x 115-2208, B+ 3 ekran temiz hem E'siz hem E dikey pay 264,9)
 Çıkarılan plaka: [8]. Resim kolunun yeşilleri: -.
-Geçerli adaylar (kazanç sırası): (2059,494) +15 hücre; (1963,422) +15 hücre; (1843,446) +15 hücre.
+Geçerli adaylar: YOK. (2059,494), (1963,422), (1843,446) kale sprite alanında (kale ayak ~1892,574, G340): KULLANMA. Yuva 8 için kol C konumu (1888,850) kullanılır.
 Not: zemin (resimde düz boş yer) gözle doğrulanmadı; ChatGPT istemi öncesi kol A resimde kontrol etmeli.
 
 
 
 ## G_max güncellemesi (N289)
 Kaynak: resim kolu n270_kale_sinir.py çıktısı, n270-avlu-olcum 9274a3f6 (avlu poligonu göz düzeltmesi, 20:31). Önceki G_max (NIHAI.md 9ed265b8) buna göre değişti/doğrulandı; bu kart güncel.
+
+
+## G_hedef (kol C n277/g_hedef.md, n270-avlu e18cc5f1)
+G_hedef 340 (üst); G_max/G_hedef 1000/340=2,94: AVLU GENİŞLETME GEREKMEZ. Yuva 8 yeni konumu (1888,850) kale kutusu dışı (kol C). Maden plakaları 20 ve 22 (mines 0 tabanlı [19,21]) kale kutusunda, yerinde bırakıldı.

@@ -2,7 +2,7 @@
 
 SAHNE OKUMASI: bu kart, haritanın N280 sayfası (notlar/inceleme/n280/stage13_tam.jpg) ve oyuncu gözüyle yazıldı; ölçüm değil önce görünen: aşağıdaki yuva satırı oyuncunun "kule nereye konur" sezgisini yansıtır.
 
-## SONUÇ: GENİŞLETME (E) + AVLU GENİŞLETME AYNI İSTEMDE (yuva TEMİZ, yuva taşıma yok). Avlu yön/ölçü: G_hedef gelince.
+## SONUÇ: E + AVLU GENİŞLETME + kale konumu/avlu düzeltmesi aynı istemde (yuva TEMİZ)
 
 ## (1) Yuva
 N280: inceleyen TEMİZ (h13t_v2). Yuva değişmez (sol-üst giriş kabul).
@@ -27,3 +27,7 @@ Not: zemin (resimde düz boş yer) gözle doğrulanmadı; ChatGPT istemi öncesi
 
 ## G_max güncellemesi (N289)
 Kaynak: resim kolu n270_kale_sinir.py çıktısı, n270-avlu-olcum 9274a3f6 (avlu poligonu göz düzeltmesi, 20:31). Önceki G_max (NIHAI.md 9ed265b8) buna göre değişti/doğrulandı; bu kart güncel.
+
+
+## G_hedef (kol C n277/g_hedef.md, n270-avlu e18cc5f1)
+G_hedef YOK (G=300 bile sığmıyor: F üst/kenar/plaka sınırında); G_max/G_hedef -: AVLU GENİŞLETME EVET (konum/avlu). Avlu harita üstünde; konum düzeltmesi resim kolu/kol C ile karara bağlanacak.

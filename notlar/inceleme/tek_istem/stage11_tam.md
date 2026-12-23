@@ -2,7 +2,7 @@
 
 SAHNE OKUMASI: bu kart, haritanın N280 sayfası (notlar/inceleme/n280/stage11_tam.jpg) ve oyuncu gözüyle yazıldı; ölçüm değil önce görünen: aşağıdaki yuva satırı oyuncunun "kule nereye konur" sezgisini yansıtır.
 
-## SONUÇ: TEMİZ hiçbir şey gerekmez (yuva+avlu); kenar E yalnız zaten hazır paketle.
+## SONUÇ: yuva TEMİZ; E + AVLU GENİŞLETME aynı istemde (hiçbir şey gerekmez DEĞİL: avlu genişletme eklendi; video yeniden gerekmez, orta alan avlu için değişirse yeniden)
 
 ## (1) Yuva
 N280 TEMİZ: 11 plaka %7-23, yol %84 kapsanır. Yuva değişmez (sol-alt giriş, kripta üstü küçük eksik: gerekmez).
@@ -27,3 +27,7 @@ Not: zemin (resimde düz boş yer) gözle doğrulanmadı; ChatGPT istemi öncesi
 
 ## G_max doğrulaması (N289)
 kale_sinir (n270-avlu-olcum 9274a3f6) ile uyumlu: kartta yazan G_max aynı.
+
+
+## G_hedef (kol C n277/g_hedef.md, n270-avlu e18cc5f1)
+G_hedef 1030 (üst); G_max/G_hedef 840/1030=0,82: AVLU GENİŞLETME EVET. Ölçü/yön (sur, kapı yeri) resim kolunun avlu poligonundan G_hedef için hesaplanacak (önceki +N ölçüleri G700 içindi).

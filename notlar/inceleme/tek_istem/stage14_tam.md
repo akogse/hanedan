@@ -27,3 +27,7 @@ Not: zemin (resimde düz boş yer) gözle doğrulanmadı; ChatGPT istemi öncesi
 
 ## G_max doğrulaması (N289)
 kale_sinir (n270-avlu-olcum 9274a3f6) ile uyumlu: kartta yazan G_max aynı.
+
+
+## G_hedef (kol C n277/g_hedef.md, n270-avlu e18cc5f1)
+G_hedef 640 (sağ); G_max/G_hedef 900/640=1,41: AVLU GENİŞLETME GEREKMEZ. 
