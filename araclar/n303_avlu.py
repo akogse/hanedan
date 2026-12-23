@@ -21,14 +21,17 @@ for key, (h, fn) in MAP.items():
     if os.path.exists(d): shutil.rmtree(d)
     shutil.copytree(os.path.join(KUL, fn), d)
     for f in glob.glob(os.path.join(d, '*.oncesi')): os.remove(f)
-    sp0 = [tuple(s) for s in M.veri(E.tablo(), 'harita_' + key)['spots']]; sp1 = [s for i, s in enumerate(sp0) if not (key == 'stage10_tam' and i == 0)]
+    sp0 = [tuple(s) for s in M.veri(E.tablo(), 'harita_' + key)['spots']]; _mv = json.load(open(os.path.join(SP, 'yd', 'yesil_n300.json'))).get(key, {}).get('tasi', []); sp1 = list(sp0)
+    for _m in _mv:
+        if _m['yeni'] is not None: sp1[_m['yuva'] - 1] = tuple(_m['yeni'])
+    sp1 = [s for i, s in enumerate(sp1) if not any(_m['yuva'] - 1 == i and _m['yeni'] is None for _m in _mv)]
     ih0, uy0 = T0.sert(sp0); ih1, uy1 = T0.sert(sp1)
     tf = os.path.join(SP, 'yd', 'yesil_n300.json'); mv = json.load(open(tf)).get(key, {}).get('tasi', [])
-    code = "import sys,json;sys.path.insert(0,'araclar');import harita_denetim as HD,harita_paket as H;sp=[tuple(s) for s in HD.veri()['harita_%s']['spots']];rm=%s\nsp2=[s for i,s in enumerate(sp) if i not in rm]\nf=lambda q:{k:[bool(v['uygun']),v['asan_px']] for k,v in H.bant_guvenli(q)['oran'].items()}\nprint(json.dumps([f(sp),f(sp2)]))" % (key, [m['yuva'] - 1 for m in mv])
+    code = "import sys,json;sys.path.insert(0,'araclar');import harita_denetim as HD,harita_paket as H;sp=[tuple(s) for s in HD.veri()['harita_%s']['spots']];J=%s\nsp2=list(sp)\nfor i,y in J:\n    if y: sp2[i]=tuple(y)\nsp2=[s for i,s in enumerate(sp2) if not any(i==a and y is None for a,y in J)]\nf=lambda q:{k:[bool(v['uygun']),v['asan_px']] for k,v in H.bant_guvenli(q)['oran'].items()}\nprint(json.dumps([f(sp),f(sp2)]))" % (key, [[m['yuva'] - 1, m['yeni']] for m in mv])
     out = subprocess.run([sys.executable, '-X', 'utf8', '-E', '-c', code], cwd=os.path.join(SP, 'yd'), capture_output=True, text=True).stdout.strip().splitlines()[-1]; B0, B1 = json.loads(out)
     bant_ok = all(B1[k][1] <= B0[k][1] + 0.01 for k in B0)
     kil = os.path.exists(os.path.join(KO, 'notlar', 'inceleme', 'n299', 'cerceve', key + '.json'))
-    R = [('1 yuva (N280)', 'YESIL', 'yuva 1 (S donemeci ust kivrim okcu) KALDIRILIR (N300b); yuva 9 yaklastirma ZIP disi (50 birim, silinen plakayla cakisir): inceleyen karari bekliyor' if key == 'stage10_tam' else 'N280 TEMIZ: yuva degismez (12 plaka)'),
+    R = [('1 yuva (N280)', 'YESIL', 'yuva 1 (S donemeci ust kivrim okcu) KALDIRILIR (N300b); yuva 9 TASINMAZ (inceleyen N306c: kaldirma ortusmeyi cozdu, UYARI 0); madde 1 (ilk plakaya kadar korumasiz giris) ve madde 4 (dE 12.6, rampa istemi cozer) h10t icin ISTISNA ONAYLI (inceleyen)' if key == 'stage10_tam' else ('N306 UYARI cozumu: yuva %d plakasi kirmizi X ile kaldirilir, yesil daire %s (kapsama kaybi 0, SERT/UYARI yok, bant asilmaz)' % (mv[0]['yuva'], mv[0]['yeni']) if mv else 'N280 TEMIZ: yuva degismez (12 plaka)')),
          ('2 SERT+UYARI (N300)', 'YESIL' if not ih1 else 'KIRMIZI', 'SERT once %s sonra %s; UYARI once %s sonra %s' % (ih0, ih1, uy0, uy1)),
          ('3 avlu + hayalet (N299)', 'YESIL' if kil else 'KIRMIZI', 'hayalet (kol C, G sabit) + mavi cerceve = ayak izi+kopru uclari zarfi; cerceve/%s.json; kol C kilidi: ayak izi %%100 ortusme, tasma 0' % key),
          ('4 kopru ayagi (N298)', 'YESIL', 'BRIDGE FOOT TRANSITION istemde + turuncu F cercevesi'),

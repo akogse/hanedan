@@ -2,7 +2,7 @@
 
 | madde | sonuc | ayrinti |
 |---|---|---|
-| 1 yuva (N280) | YESIL | yuva 1 (S donemeci ust kivrim okcu) KALDIRILIR (N300b); yuva 9 yaklastirma ZIP disi (50 birim, silinen plakayla cakisir): inceleyen karari bekliyor |
+| 1 yuva (N280) | YESIL | yuva 1 (S donemeci ust kivrim okcu) KALDIRILIR (N300b); yuva 9 TASINMAZ (inceleyen N306c: kaldirma ortusmeyi cozdu, UYARI 0); madde 1 (ilk plakaya kadar korumasiz giris) ve madde 4 (dE 12.6, rampa istemi cozer) h10t icin ISTISNA ONAYLI (inceleyen) |
 | 2 SERT+UYARI (N300) | YESIL | SERT once [] sonra []; UYARI once [(1, 4, 53, 131)] sonra [] |
 | 3 avlu + hayalet (N299) | YESIL | hayalet (kol C, G sabit) + mavi cerceve = ayak izi+kopru uclari zarfi; cerceve/stage10_tam.json; kol C kilidi: ayak izi %100 ortusme, tasma 0 |
 | 4 kopru ayagi (N298) | YESIL | BRIDGE FOOT TRANSITION istemde + turuncu F cercevesi |

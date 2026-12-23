@@ -8,9 +8,14 @@ for d in sorted(glob.glob(os.path.join(TEK, 'h*'))):
     p = os.path.join(d, 'istem.txt'); t = open(p, encoding='utf-8').read(); h = os.path.basename(d)
     n = len(re.findall(r'is REMOVED completely: paint natural ground in its place', t)) + t.count(ADD) * 0
     if ADD not in t: t = re.sub(r'(Plate R\d+ \(RED X.{0,120}?is REMOVED completely: )', lambda m: m.group(1) + ADD, t)
-    n_red = len(re.findall(r'Plate R\d+ \(RED X', t)); n_fill = t.count(ADD)
+    t = re.sub(r'(is left\.) paint natural ground in its place, matching the surroundings[^.;]*?(\.|;)', lambda m: m.group(1) + (' ' if m.group(2) == '.' else '; '), t)
+    t = t.replace('left.;  it gets', 'left; it gets'); _a = ADD.strip()[:-1]
+    while (_a + '. ' + _a) in t: t = t.replace(_a + '. ' + _a, _a)
+    n_red = len(re.findall(r'Plate R\d+ \(RED X', t)); n_fill = t.count(ADD.strip()[:-1])
     ok = n_red == n_fill; open(p, 'w', encoding='utf-8').write(t)
-    r = os.path.join(d, 'kontrol_raporu.md'); m = open(r, encoding='utf-8').read(); m = re.sub(r'\n\nDoldur kuralı.*', '', m, flags=re.S)
+    r = os.path.join(d, 'kontrol_raporu.md')
+    if os.path.exists(r): os.replace(r, os.path.join(d, 'kol_a_olcum_notu.md'))
+    r = os.path.join(d, 'kol_a_olcum_notu.md'); m = open(r, encoding='utf-8').read(); m = re.sub(r'\n\nDoldur kuralı.*', '', m, flags=re.S)
     m += '\n\nDoldur kuralı (N303 madde 8): kırmızı X sayısı %d, istemde "repaint that plate pad as plain ground" cümlesi %d -> %s\n' % (n_red, n_fill, 'YESIL' if ok else 'KIRMIZI'); open(r, 'w', encoding='utf-8').write(m)
     z = zipfile.ZipFile(os.path.join(TEK, h + '.zip'), 'w', zipfile.ZIP_DEFLATED)
     for f in sorted(os.listdir(d)): z.write(os.path.join(d, f), h + '/' + f)
