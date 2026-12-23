@@ -198,3 +198,9 @@ SPEC['stage2_tam']['on_sur'] = [_L2, _R2]; SPEC['stage2_tam']['hassas'] = True; 
 _P = SPEC['stage2_donus']['on_sur']; _o = _P[0]
 _new = [(1113.3,170),(1115.8,169.3),(1125.5,169.5),(1126,180),(1124.5,181),(1124.5,190.5),(1125.5,192),(1125.5,201),(1130,202),(1135,203),(1137,210),(1142,210)]
 SPEC['stage2_donus']['on_sur'] = [_new + _o[4:]] + _P[1:]; SPEC['stage2_donus']['band'] = 2
+
+for _k, _c, _w in (('stage5_tam', (686, 684), 60), ('stage7_tam', (282, 335), 70), ('stage7_donus', (275, 333), 70), ('stage14_tam', (1129, 694), 60), ('stage15_tam', (1257, 569), 60), ('stage15_donus', (1289, 374), 60)):
+    SPEC[_k]['kapi']['c'] = _c; SPEC[_k]['kapi']['w'] = _w
+
+for _k, _c, _w in (('stage5_tam', (684, 676), 44), ('stage7_tam', (293, 343), 52), ('stage7_donus', (286, 341), 52), ('stage14_tam', (1088, 668), 44), ('stage15_tam', (1268, 566), 44), ('stage15_donus', (1287, 402), 40)):
+    SPEC[_k]['kapi']['c'] = _c; SPEC[_k]['kapi']['w'] = _w

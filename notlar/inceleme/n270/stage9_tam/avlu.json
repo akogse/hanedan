@@ -181,12 +181,12 @@
  ],
  "oneri": {
   "ankraj_px": [
-   235,
-   545
+   192,
+   547
   ],
   "ankraj_dunya": [
-   152.6,
-   589.9
+   72.5,
+   593.0
   ],
   "kale_G_dunya": 440,
   "ayak_izi_orani_ic_genislik": 0.65,
@@ -224,5 +224,49 @@
   ],
   "derinlik_not": "kale ve dusmanin USTUNE (depth > kale), video maskesinin ALTINA/USTUNE gore arka planla ayni konum",
   "kapi_agzi": "maskeden cikarilmis (kapi acik)"
+ },
+ "kale_oneri_olcum": {
+  "mevcut": {
+   "ankraj": [
+    115,
+    776
+   ],
+   "G": 440,
+   "ayak_izi_poligon_icinde": 0.0
+  },
+  "onerilen_simdi": {
+   "ankraj": [
+    152.6,
+    589.9
+   ],
+   "G": 440,
+   "ayak_izi_poligon_icinde": 1.0
+  },
+  "kale_oneri": {
+   "x": 72.5,
+   "y": 593.0,
+   "G": 440,
+   "ankraj_dunya": [
+    72.5,
+    593.0
+   ],
+   "ayak_izi_taban": 0.99,
+   "ayak_izi_genis": 0.82,
+   "kapiya_uzaklik": 119.0,
+   "resim_icinde": true,
+   "bant_a_b_oneri": [
+    -313,
+    1008
+   ],
+   "bant_a_b_yuva_yalniz": [
+    -313,
+    1008
+   ],
+   "kale_bandi_genisletiyor": false,
+   "bant_a_b_mevcut": [
+    -313,
+    1008
+   ]
+  }
  }
 }
