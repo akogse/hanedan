@@ -28,7 +28,8 @@ def hull(P):
         up.append(p)
     return lo[:-1] + up[:-1]
 for m in sys.argv[1].split(','):
-    G = GS[m]['G_sabit']; t = TB['harita_' + m]; F = t['ank']
+    m, _, gov = m.partition(':')   # harita:G  -> G'yi elle ver (G_sabit yok olan haritalarda hayalet onerisi)
+    G = float(gov) if gov else GS[m]['G_sabit']; t = TB['harita_' + m]; F = t['ank']
     aj = json.load(open(os.path.join(KOK, 'notlar/inceleme/n270', m, 'avlu.json'), encoding='utf-8'))
     ayna = bool((aj.get('oneri') or {}).get('ayna'))
     if not t['avlu'] and t['yol']:   # oyun kodundaki kural (setup): yol kaleye saga dogru degil de sola giderek geliyorsa ayna (ham poligon yaklasimi)

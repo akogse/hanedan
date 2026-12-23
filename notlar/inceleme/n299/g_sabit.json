@@ -17,7 +17,8 @@
   "oran": 0.72,
   "avlu_istemi": true,
   "bagli": true,
-  "mevcut_kaleMax": 842
+  "mevcut_kaleMax": 842,
+  "kaleG_uygulanan": 842
  },
  "stage10_tam": {
   "G_sabit": 815,
@@ -51,11 +52,13 @@
  },
  "stage13_donus": {
   "G_sabit": null,
-  "neden": "YOK: G=300 bile sigmiyor (F ust cubuga/yasak alana cok yakin; avlu harita ustunde)"
+  "neden": "YOK: G=300 bile sigmiyor (F ust cubuga/yasak alana cok yakin; avlu harita ustunde)",
+  "G_hayalet_oneri": 700
  },
  "stage13_tam": {
   "G_sabit": null,
-  "neden": "YOK: G=300 bile sigmiyor (F ust cubuga/yasak alana cok yakin; avlu harita ustunde)"
+  "neden": "YOK: G=300 bile sigmiyor (F ust cubuga/yasak alana cok yakin; avlu harita ustunde)",
+  "G_hayalet_oneri": 700
  },
  "stage14_tam": {
   "G_sabit": 640,
@@ -135,7 +138,8 @@
   "oran": 0.73,
   "avlu_istemi": true,
   "bagli": true,
-  "mevcut_kaleMax": 666
+  "mevcut_kaleMax": 666,
+  "kaleG_uygulanan": 666
  },
  "stage3_donus": {
   "G_sabit": 765,
@@ -155,7 +159,8 @@
   "oran": 0.88,
   "avlu_istemi": true,
   "bagli": true,
-  "mevcut_kaleMax": 645
+  "mevcut_kaleMax": 645,
+  "kaleG_uygulanan": 645
  },
  "stage4_donus": {
   "G_sabit": 600,
@@ -165,7 +170,8 @@
   "oran": 1.07,
   "avlu_istemi": false,
   "bagli": true,
-  "mevcut_kaleMax": 615
+  "mevcut_kaleMax": 615,
+  "kaleG_uygulanan": 600
  },
  "stage4_tam": {
   "G_sabit": 760,
@@ -175,7 +181,8 @@
   "oran": 0.92,
   "avlu_istemi": false,
   "bagli": true,
-  "mevcut_kaleMax": 665
+  "mevcut_kaleMax": 665,
+  "kaleG_uygulanan": 665
  },
  "stage5_tam": {
   "G_sabit": 1195,

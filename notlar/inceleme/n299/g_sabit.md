@@ -31,3 +31,20 @@ G_max_mevcut = bugunku avlu siniri (ayak izi >= %97 kurali, N289/g_hedef). oran 
 | stage7_tam | **500** | 1050x450 / ust | 660 | 1.32 | hayir | hayir | - |
 | stage99_tam | **340** | G_hedef (1050x450 yok) / ust | 1000 | 2.94 | hayir | hayir | - |
 | stage9_tam | **885** | 1050x450 / alt | 1000 | 1.13 | hayir | hayir | - |
+
+## Uygulanan kaleG ve kaleGSabit (N299 karari)
+Oyunda UYGULANAN `TABLO.avlu.kaleG = min(G_sabit, bugunku G_max)` (bugunku avluya SIGAR, eski avlu tasmaz); hedef `TABLO.avlu.kaleGSabit` = G_sabit (yeni avlu resmi gelince kaleG = kaleGSabit tek satir).
+| harita | kaleG (uygulanan) | kaleGSabit |
+|---|---|---|
+| stage2_tam | 666 | 685 |
+| stage3_tam | 645 | 860 |
+| stage4_tam | 665 | 760 |
+| stage4_donus | 600 | 600 |
+| stage10_donus | 842 | 940 |
+(avlu bagli olmayan haritalarda kaleG oyunda yok; G_sabit yalniz tablo/hayalet/istem icin.)
+
+## stage13_tam / stage13_donus (G_sabit YOK)
+G=300 bile sigmiyor (F ust cubuga/yasak alana cok yakin: avlu harita ustunde). ONCE konum/yuva duzeltmesi gerekir. Kol A'ya not: "G_sabit yok: avlu istemi G700 STANDARDI". Hayalet icin G=700 ONERISI (yalniz hayalet; oyun G'si degil): G10c kale/kule orani genislik kosulu (0,95G >= 2,5 x 235 = 588 -> G >= 619) 700'de saglanir; yukseklik kosulu (0,92G >= 2 x 374 -> G >= 813) saglanmaz (644 < 748): avlu istemi icin 700 ALT STANDART, F ust HUD sorunu cozulunce G_hedef yeniden olculur. Hayalet: n299/hayalet/stage13_tam.png, stage13_donus.png (G=700, F TABLO ankraj; F'nin konumu konum duzeltmesinde degisebilir, hayalet o zaman yeniden uretilir: `python araclar/n299_hayalet.py stage13_tam:700`).
+
+## stage15_donus G=300 (sag sinir) NEDENI
+Kale F'si (2224,280 ankraj) kamera gorus alaninin SAG kenarina cok yakin (G.w=2304 icinde ~80 birim); sprite F'den saga 0,88G uzandigi icin sag kenar siniri G'yi 300'e indiriyor. Ayna (kapi yonu) bu degil: kapi sol-asagi, yol soldan geliyor, kale sagda kalmak zorunda. Kok neden: avlu 15d resminde harita sagina dayali; boyali avlu de resim kenarinda kirpik. Cozum kod degil: ankraj/avlu sola alinmali (7d gibi) ya da kale yukari alinmali; yeni avlu isteminde 15d avlusu sola ~250 birim kaydirilmali; o zaman G_sabit yeniden olculur. Simdilik 15d icin G_sabit=300 GECERSIZ SAYILMALI (tabloda 'sag sinir, yerlesim sorunu').
