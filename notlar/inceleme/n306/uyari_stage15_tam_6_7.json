@@ -1,0 +1,32 @@
+{
+ "harita": "stage15_tam",
+ "cift": [
+  6,
+  7
+ ],
+ "ust": 6,
+ "alt": 7,
+ "ust_xy": [
+  1758,
+  348
+ ],
+ "alt_xy": [
+  1758,
+  526
+ ],
+ "gorunur_yuzde": 78.0,
+ "ust_piksel": 8621,
+ "ortulen_piksel": 1896,
+ "tik_nokta": [
+  534,
+  191
+ ],
+ "dokunma_towerInfo": {
+  "x": 1720,
+  "y": 120,
+  "yanlis_kule": true
+ },
+ "zoom": 0.6357701325178389,
+ "hukum": "TASINIR",
+ "tasi": null
+}
