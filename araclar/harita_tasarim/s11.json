@@ -535,7 +535,7 @@
   "an_en": "a cold blue-green night, low mist, a faint pale glow from the old crypts",
   "an_en_kisa": "a cold blue night in an old cemetery where whispering mist drifts between leaning gravestones and a crypt door stands ajar",
   "yer_en": "Graveyard of Whispers",
-  "hikaye_en": "A cemetery at night where the dead are being called: low cold mist drifts between long rows of leaning gravestones, open graves with fresh heaps of earth line the paths, pale ghost-lamps float over the stones, and at the heart of the field an old stone crypt has its iron door ajar with a pale blue-green light seeping out; carved black-and-bone banners of the necromancer hang from the cemetery gate and fence posts. No figures anywhere. A third, freshly beaten track comes in from the bottom edge on the right, crosses the lower field and joins the old road on its last straight walk.",
+  "hikaye_en": "A cemetery at night where the dead are being called: low cold mist drifts between long rows of leaning gravestones, open graves with fresh heaps of earth line the paths, pale ghost-lamps float over the stones, and at the heart of the field an old stone crypt has its iron door ajar with a pale blue-green light seeping out; carved black-and-bone banners of the necromancer hang from the cemetery gate and fence posts. No figures anywhere. A third, freshly beaten track comes in from the bottom edge on the left, winds up through the lower field and joins the old lower road before the fork.",
   "odak_en": "THE WHISPERING CRYPT: an old moss-covered stone crypt in the middle of the cemetery with its heavy iron door standing ajar, a pale blue-green light and a thin column of cold mist seeping out of the doorway, a ring of leaning gravestones and freshly opened graves around it, carved bone-white runes glowing faintly on the lintel (abstract marks only), no figure of any kind. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Fısıldayan mezar odası: mezarlığın ortasında, kapısı aralık duran yosunlu eski taş mezar odası; eşiğinden sızan soluk mavi-yeşil ışık ve ince soğuk sis sütunu, çevresinde eğik mezar taşları ve yeni açılmış mezarlar, lento üzerinde soluk parlayan kemik beyazı işaretler; üstünde hiçbir figür yok.",
   "ikincil_en": [
@@ -548,7 +548,7 @@
    "Alçakta süzülen soluk mavi fenerler ve mezarlar arasında kıvrılan soğuk sis, toprağa çizilmiş parlayan işaretler",
    "Mezarlığın kenarlarında paslı demir kapı, kemik beyazı sivri uçlar ve çit direklerinde kara-kemik sancaklar, sisin içinde yarı gizli"
   ],
-  "ozet_tr": "Fısıltılar Mezarlığı: soğuk mavi gece, alçak sis. Odak: mezarlığın ortasında kapısı aralık, soluk ışık sızdıran eski taş mezar odası. İkincil: açık mezarlar ve taze toprak, süzülen mavi fenerler, paslı kapı ve kara-kemik sancaklar. Eski iki yol kolu: biri sol kenarın üst bölümünden, öbürü sol kenarın alt bölümünden girer; iki kol soldaki mezarlık yolunda birleşir (Y) ve tek geniş S ile sağ ortadaki kaleye alttan varır. Kale = mezarlığın bekçi kalesi (G10). YENİ KOL (G8e): üçüncü kol ALT kenardan (sağ kısım) girer, alt tarlayı kuzeydoğuya keserek son düzlükte eski yola katılır.",
+  "ozet_tr": "Fısıltılar Mezarlığı: soğuk mavi gece, alçak sis. Odak: mezarlığın ortasında kapısı aralık, soluk ışık sızdıran eski taş mezar odası. İkincil: açık mezarlar ve taze toprak, süzülen mavi fenerler, paslı kapı ve kara-kemik sancaklar. Eski iki yol kolu: biri sol kenarın üst bölümünden, öbürü sol kenarın alt bölümünden girer; iki kol soldaki mezarlık yolunda birleşir (Y) ve tek geniş S ile sağ ortadaki kaleye alttan varır. Kale = mezarlığın bekçi kalesi (G10). YENİ KOL (G8e): üçüncü kol ALT kenardan (sol kısım) girer, alt tarlada kavisle yükselip Y'den önce alt eski kola katılır.",
   "tek_cumle_tr": "Mezarlığın ortasındaki mezar odasının kapısı aralık; sis fısıldıyor, açık mezarlar ve mavi fenerler bir çağrıyı anlatıyor.",
   "isik_en": "One cold blue-green moonlight from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); pale glow only at the crypt doorway and the floating lanterns.",
   "video_en": [
@@ -583,39 +583,52 @@
     950
    ]
   ],
-  "yol_tr": "Üç yol kolu vardır: iki eski kol sol kenardan (biri üst, biri alt bölümden) girer, doğuya yürür, mezarlığın solunda Y ile birleşir ve tek geniş bir S ile kaleye gider; YENİ üçüncü kol alt kenarın sağ kısmından girer, alt tarlayı kuzeydoğuya keserek eski yola son düzlükte katılır ve sağ ortadaki kaleye köprünün ayağından sol alttan varır.",
+  "yol_tr": "Üç yol kolu vardır: iki eski kol sol kenardan (biri üst, biri alt bölümden) girer, doğuya yürür, mezarlığın solunda Y ile birleşir ve tek geniş bir S ile sağ ortadaki kaleye gider; YENİ üçüncü kol alt kenarın sol kısmından girer, alt tarlada geniş bir kavisle yükselip Y'den hemen önce alt eski kola katılır ve kaleye köprünün ayağından sol alttan varır.",
   "kollar_ek": {
    "alt": {
     "bas": [
      [
-      1350,
+      150,
       1500
      ],
      [
-      1360,
+      190,
+      1390
+     ],
+     [
+      290,
       1300
      ],
      [
-      1420,
-      1130
+      450,
+      1240
      ],
      [
-      1530,
-      1000
+      570,
+      1140
      ],
      [
-      1650,
-      880
+      560,
+      1020
      ],
      [
-      1770,
-      800
+      470,
+      940
+     ],
+     [
+      400,
+      860
+     ],
+     [
+      395,
+      770
      ]
     ],
-    "katil": 31
+    "katil": 10,
+    "ana": "ikinci"
    }
   },
-  "yol_en": "THREE road arms: the two OLD arms enter at the LEFT edge, one in its upper part and one in its lower part, run east, join in a Y near the left-centre of the cemetery and continue as ONE road in a single wide S toward the castle; the THIRD arm (new) enters at the BOTTOM edge in the lower right, runs north-east across the lower field and merges softly into the old road on its last straight walk to the castle at the middle right, arriving at the foot of the castle's bridge from the lower left; no other junctions, no crossings"
+  "yol_en": "THREE road arms: the two OLD arms enter at the LEFT edge, one in its upper part and one in its lower part, run east, join in a Y near the left-centre of the cemetery and continue as ONE road in a single wide S toward the castle at the middle right; the THIRD arm (new) enters at the BOTTOM edge in the lower left, winds up through the lower field in a wide curve and merges softly into the lower old arm just before the Y, arriving with the others at the foot of the castle's bridge from the lower left; no other junctions, no crossings"
  },
  "sablon": "E",
  "kale_konum": "sag orta",
@@ -631,5 +644,10 @@
  "kavis_esik": 90,
  "g8b_esik_gerekce": "N250/N252: onayli resim (harita11_tam.png) iki kol yolu resimden izlendi (kol 1 kavis ~92); kavis esigi bu harita icin 90 (resimden_yol istisnasi, kavis>=65)",
  "resimden_yol": true,
- "yuva_birlesik": false
+ "yuva_birlesik": false,
+ "yuva_bot_kanit": "bot32 bolum 23+24 (12 yuva, donus, 3 kol: yeni alt kol 3317 birim sol alttan): normal --sadece=1,3 3 tohum: bolum 23 dengeli+zirh 30/30 (3/3), bolum 24 dengeli 15/20/4 (/30) ve zirh 30/30 (3/3 gecti). zorK 1.5 (kisa kosu): bolum 23 dengeli 30/30, zirh 2/30 ve 30/30 gecti; bolum 24 dengeli+zirh 0/30 DUSTU (boss, tohum 0 ve 1) - stres modu gecmiyor, normal mod gecer (12 yuva oldugu icin kanit sart degil, dogruluk icin kaydedildi)",
+ "kopru": [
+  1949,
+  753
+ ]
 }

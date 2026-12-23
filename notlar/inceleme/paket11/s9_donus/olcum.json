@@ -187,6 +187,36 @@
   ],
   "uygun": true
  },
+ "bant_guvenli": {
+  "uygun": true,
+  "ymin": 135,
+  "ymax": 867,
+  "T": 120.0,
+  "oran": {
+   "21:9": {
+    "izin_birim": 937,
+    "span_birim": 852,
+    "asan_px": 0,
+    "uygun": true,
+    "en_alt_yuva": 7,
+    "en_alt_xy": [
+     1663,
+     867
+    ]
+   },
+   "19,5:9": {
+    "izin_birim": 1009,
+    "span_birim": 852,
+    "asan_px": 0,
+    "uygun": true,
+    "en_alt_yuva": 7,
+    "en_alt_xy": [
+     1663,
+     867
+    ]
+   }
+  }
+ },
  "g8h": {
   "uygun": true,
   "bos_yer_sayisi": 0,
@@ -252,9 +282,9 @@
  },
  "ihlal": [],
  "sure_sn": {
-  "yol_arazi": 0.02,
+  "yol_arazi": 0.0,
   "yuva_yerlestirme": 0.0,
-  "olcum": 2.3,
+  "olcum": 1.79,
   "aday_yuva": -1
  }
 }

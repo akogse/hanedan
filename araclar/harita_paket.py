@@ -231,6 +231,19 @@ def g8h_olc(S, V, kat, yol0, spots, kb):
     muaf = S.get('g8h_engel')
     return dict(uygun=(not bos) or bool(muaf), bos_yer_sayisi=len(bos), bos_yer_ornek=[(b[0], b[1], b[2]) for b in bos[::max(1, len(bos) // 4)][:3]], muaf=muaf if bos else None)
 
+BANT_KULE_T = 120.0   # N255: kule gorseli plaka merkezinin ~120 birim ustune uzanir (n249 olcumu yoksa varsayim)
+BANT_MENU_UST, BANT_MENU_ALT, BANT_H = 110.0, 150.0, 1080.0   # mantiksal px (oyun HUD); 21:9 mantiksal tuval 2520x1080, zoom 0,875; 19,5:9 2340x1080, zoom 0,8125 (W/G.w, G.w=2880)
+BANT_ZOOM = {'21:9': 2520 / 2880.0, '19,5:9': 2340 / 2880.0}
+def bant_guvenli(spots, T=BANT_KULE_T):
+    """N255: acilis kamerasi UST hizali (alan ust y0 = ekranda MENU_UST). Tum plakalarin kule gorseli (plaka y-T .. plaka y) MENU_UST..(H-MENU_ALT) icinde kalmali: en iyi y0 = en ust plaka y - T secildiginde bile (en alt y - en ust y) + T <= (H-MENU_UST-MENU_ALT)/zoom. 21:9 ve 19,5:9; muafiyet YOK. Donus: asilan px (mantiksal) ve en alttaki yuva."""
+    if not spots: return dict(uygun=True)
+    ys = [s[1] for s in spots]; ymin, ymax = min(ys), max(ys); alt_i = ys.index(ymax); r = {}; ok = True
+    for ad, z in BANT_ZOOM.items():
+        izin = (BANT_H - BANT_MENU_UST - BANT_MENU_ALT) / z; asan = (ymax - ymin + T) - izin; px = round(asan * z, 1)
+        r[ad] = dict(izin_birim=round(izin), span_birim=round(ymax - ymin + T), asan_px=px if px > 0 else 0, uygun=asan <= 0, en_alt_yuva=alt_i + 1, en_alt_xy=list(spots[alt_i]))
+        ok = ok and asan <= 0
+    return dict(uygun=ok, ymin=ymin, ymax=ymax, T=T, oran=r)
+
 def yapilabilirlik(S, V, kat, yol, spots, kb):
     r = {}; kac = [k for k in kat if k.get('engel', 'kacin') == 'kacin']; gec = [k for k in kat if k.get('engel') == 'gec']
     d = {}
@@ -370,6 +383,8 @@ def olc(S, V, kat, yol, spots, kb, tur='tam', h_sablon=None, yol0=None):
     if len(spots) < ymin: ihlal.append(f'yuva sayisi {len(spots)} < {ymin} (zirh stratejisi dusuyor, baglama_sonuc.md)')
     elif len(spots) < 12 and not S.get('yuva_bot_kanit'): ihlal.append(f'yuva sayisi {len(spots)} < 12: spec yuva_bot_kanit (bot32 normal + zorK 1.5 kisa kosu sonucu) yok (N227)')
     r['g8g'] = g8g_olc(S, yol0 or yol)
+    r['bant_guvenli'] = bant_guvenli(spots)
+    if not r['bant_guvenli']['uygun']: ihlal.append('BANT (N255): ' + '; '.join(f"{k}: asan {v['asan_px']} px (en alt yuva {v['en_alt_yuva']} {v['en_alt_xy']})" for k, v in r['bant_guvenli']['oran'].items() if not v['uygun']) + ' -> yuvalari yukari al (yuva_y_max)')
     r['g8h'] = g8h_olc(S, V, kat, yol0 or yol, spots, kb)
     if not r['g8h']['uygun']: ihlal.append(f"G8h: kollar arasinda bos yuva yeri ({r['g8h']['bos_yer_sayisi']} aday, ornek {r['g8h']['bos_yer_ornek'][:2]}); yuva ekle ya da spec g8h_engel (gerekce+kroki isareti)")
     if not r['g8g']['uygun']: ihlal.append(f"G8g: yol kale kutusuna {r['g8g']['min_px']} px < 60 ({r['g8g']['yer']})")
@@ -686,6 +701,7 @@ def zip_yap(ad, video_zip=False):
     cl = celiski(S, V); assert not cl, 'CELISKI: ' + ' | '.join(f'<{a}> <-> <{b}>' for a, b in cl)
     assert DETAY in en, 'N218 detay yogunlugu cumlesi istemde yok: paketi yeniden uret'
     assert G9C in en, 'G9c (giris kenara) cumlesi istemde yok: paketi yeniden uret (harita_paket.py <ad>)'
+    bg = json.load(open(os.path.join(kl, 'olcum.json'), encoding='utf-8')).get('bant_guvenli'); assert bg and bg['uygun'], f'BANT-GUVENLI (N255): menu bandi disinda plaka/kule var ya da olcum yok: {bg}'
     gh = json.load(open(os.path.join(kl, 'olcum.json'), encoding='utf-8')).get('g8h'); assert gh and gh['uygun'], f'G8h (N248): kollar/bacaklar arasi bos yuva yeri var ya da olcum yok: {gh} (yuva ekle ya da spec g8h_engel)'
     oj = json.load(open(os.path.join(kl, 'olcum.json'), encoding='utf-8'))['on_olum']; assert oj.get('j_giris_kenar_tamam'), f'G9c: yol ucu tuval kenarina > 8 px: {oj.get("j_giris_kenar_px")} (paketi yeniden uret)'
     assert G9B in en, 'G9b cumlesi istemde yok: paketi yeniden uret (harita_paket.py <ad>)'
@@ -791,6 +807,18 @@ if __name__ == '__main__':
                 S, V, kat = spec_yukle(h, tur); y = yollar(S, V); ih = yol_satiri_kontrol(S, V, y) + kose_tutarli(S, V, y) + giris_metin_tutarli(S, V, y)
                 print(f's{h}_{tur}', 'OK' if not ih else ih); kt += bool(ih)
         sys.exit(1 if kt else 0)
+    if '--bant' in sys.argv:   # N255: 32 spec bant-guvenli taramasi -> notlar/inceleme/bant_guvenli_32.md
+        L = ['# Bant-guvenli taramasi (N255): 21:9 ve 19,5:9 acilis kamerasi, MENU_UST 110 / MENU_ALT 150, kule gorseli plaka y-120', '', 'Her yuva takimi icin en iyi UST hizali kamera (y0 = en ust plaka y - 120) bile en alt plakayi menu bandina sokuyorsa IHLAL. Asan px = mantiksal px (1080 yuksek tuval). Yuva dosyalari: mevcut kroki yuvalari (kroki asamasi, resim yok).', '', '| harita | yuva | y aralik | 21:9 asan px | 19,5:9 asan px | en alt yuva (no, x, y) |', '|---|---|---|---|---|---|']; n = 0
+        for h in range(1, 17):
+            for tur in ('tam', 'donus'):
+                try:
+                    S, V, kat = spec_yukle(h, tur); ozel = bool(V.get('kollar') or V.get('kollar_ek')) and not S.get('yuva_birlesik')
+                    f = os.path.join(TASARIM, f's{h}_donus_yuva.json' if tur == 'donus' and ozel else f's{h}_yuva.json')
+                    if not os.path.exists(f): L.append(f'| s{h}_{tur} | - | yuva dosyasi yok | | | |'); continue
+                    sp = [tuple(q) for q in json.load(open(f))]; b = bant_guvenli(sp); o = b['oran']; n += not b['uygun']
+                    L.append(f"| s{h}_{tur} | {len(sp)} | {b['ymin']}..{b['ymax']} | {o['21:9']['asan_px'] or 'OK'} | {o['19,5:9']['asan_px'] or 'OK'} | {o['21:9']['en_alt_yuva']}: {o['21:9']['en_alt_xy']} |")
+                except Exception as e: L.append(f's{h}_{tur} | HATA {e!r}'[:120])
+        L += ['', f'IHLALLI: {n} yuva takimi.']; open(os.path.join(KOK, 'notlar', 'inceleme', 'bant_guvenli_32.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n'); print('\n'.join(L)); sys.exit(0)
     if '--g8h' in sys.argv:   # N248: tum spec'lerde G8h taramasi (mevcut yuva dosyalariyla)
         for h in range(1, 17):
             for tur in ('tam', 'donus'):
