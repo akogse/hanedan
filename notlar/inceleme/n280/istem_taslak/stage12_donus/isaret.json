@@ -1,0 +1,33 @@
+{
+ "harita": "stage12_donus",
+ "mod": "normal",
+ "kirmizi": [
+  {
+   "no": "R1",
+   "yuva": 4,
+   "image2_px": [
+    999,
+    417
+   ]
+  },
+  {
+   "no": "R2",
+   "yuva": null,
+   "image2_px": [
+    510,
+    302
+   ]
+  }
+ ],
+ "yesil": [
+  {
+   "no": "G1",
+   "image2_px": [
+    1170,
+    769
+   ],
+   "kazanc_pct": 8.3
+  }
+ ],
+ "avlu_el": null
+}

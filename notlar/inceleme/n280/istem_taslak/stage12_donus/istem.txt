@@ -1,0 +1,18 @@
+You are correcting the artwork of a mobile tower-defense battle map (painted fantasy illustration, top-down 3/4 view). Scene: Harita 12 return (snowy valley with frozen trenches, two roads from the top-left bridge and the lower-left valley merging, castle wall on the right).
+
+INPUTS
+- Image 1 (1_resim.png, 1536x1024, 3:2): the approved map illustration.
+- Image 2 (2_isaretli.png): the same illustration with markings: RED X/ellipse = a build plate to remove, GREEN ellipse = where a new build plate must be painted. The marks only show positions; they must not appear in the result.
+
+TASK
+Plate R1 (RED X at Image 2 (999,417)) is REMOVED completely: paint natural ground in its place, matching the surroundings (no ring, no shadow, no stone, no leftover outline).  Plate R2 (RED X at Image 2 (510,302)) is REMOVED completely: paint natural ground in its place, matching the surroundings (no ring, no shadow, no stone, no leftover outline). R2 is an unlabeled plate that does not belong to the map (unlabeled plate (top left, above the 12%/13% plates)): delete it and its stone ring completely. NEW plate G1: inside the GREEN ELLIPSE at Image 2 (1170,769) paint ONE new round stone tower platform centred on the ellipse. If the ground under a green ring is not flat and clear (rubble, rocks, graves, stumps, thick grass, water edge, ice), first paint a small flat cleared patch of the same ground type around it (same colour, texture and lighting, edges blended) and put the plate on it, so it sits naturally like the other plates do. The flat ground has to be painted by hand into the picture there: do not leave the plate floating over rough ground. Each new plate must match the existing plates exactly: the same round stone platform, the same size and perspective, the same light and weathering as its neighbours.
+
+KEEP EVERYTHING ELSE IDENTICAL
+- Composition and framing, camera angle, horizon and sky, roads and paths (not one pixel of their course changes), the castle and its courtyard, every other plate, props, vegetation, water, fog, smoke, snow. Repaint only the small areas around the marks and blend them seamlessly (same brush style, grain and detail level). The whole outer margin of the picture stays pixel-identical in character: it is continued by other artwork.
+- Light direction, colour temperature, palette, shadows, contrast and atmosphere stay exactly as in Image 1.
+- Output exactly 1536x1024 pixels (3:2), one PNG, no transparency, no borders.
+
+FORBIDDEN
+- Any change to the roads or the castle; new plates anywhere other than the green ellipses; leaving or painting over a plate that has a red X; leftover red X or green marks, outlines, glows or text; new characters, soldiers, enemies, animals; new buildings, towers or structures; text, numbers, logos, watermarks, frames, vignettes; re-lighting, re-colouring, sharpening or restyling of the rest; zooming, cropping or moving the picture.
+
+OUTPUT FILE NAME: harita12_donus_duzeltilmis.png

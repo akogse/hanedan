@@ -1,0 +1,57 @@
+{
+ "harita": "stage3_tam",
+ "mod": "normal",
+ "kirmizi": [
+  {
+   "no": "R1",
+   "yuva": 8,
+   "image2_px": [
+    1074,
+    509
+   ]
+  },
+  {
+   "no": "R2",
+   "yuva": 3,
+   "image2_px": [
+    1006,
+    629
+   ]
+  },
+  {
+   "no": "R3",
+   "yuva": 6,
+   "image2_px": [
+    856,
+    309
+   ]
+  }
+ ],
+ "yesil": [
+  {
+   "no": "G1",
+   "image2_px": [
+    222,
+    651
+   ],
+   "kazanc_pct": 13.5
+  },
+  {
+   "no": "G2",
+   "image2_px": [
+    158,
+    241
+   ],
+   "kazanc_pct": 12.1
+  },
+  {
+   "no": "G3",
+   "image2_px": [
+    453,
+    740
+   ],
+   "kazanc_pct": 11.6
+  }
+ ],
+ "avlu_el": null
+}

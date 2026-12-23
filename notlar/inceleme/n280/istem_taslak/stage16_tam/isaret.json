@@ -1,0 +1,41 @@
+{
+ "harita": "stage16_tam",
+ "mod": "normal",
+ "kirmizi": [
+  {
+   "no": "R1",
+   "yuva": 5,
+   "image2_px": [
+    1164,
+    315
+   ]
+  },
+  {
+   "no": "R2",
+   "yuva": 11,
+   "image2_px": [
+    663,
+    635
+   ]
+  }
+ ],
+ "yesil": [
+  {
+   "no": "G1",
+   "image2_px": [
+    256,
+    754
+   ],
+   "kazanc_pct": 16.1
+  },
+  {
+   "no": "G2",
+   "image2_px": [
+    102,
+    780
+   ],
+   "kazanc_pct": 14.4
+  }
+ ],
+ "avlu_el": null
+}
