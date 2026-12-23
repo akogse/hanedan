@@ -150,3 +150,11 @@ Hucre: GECTI/KALDI kale dalga. Mod z1.0 normal, z1.5 zorK 1.5; tohum 0/1/2; stra
 | s9dY | 20 | dengeli | z1.5 | GECTI 25/28 10/10 | GECTI 28/28 10/10 | GECTI 28/28 10/10 |
 | s9dY | 20 | zirh | z1.0 | GECTI 28/28 10/10 | GECTI 28/28 10/10 | GECTI 28/28 10/10 |
 | s9dY | 20 | zirh | z1.5 | GECTI 28/28 10/10 | GECTI 28/28 10/10 | GECTI 28/28 10/10 |
+| s9d_v4 | 19 | dengeli | z1.0 | GECTI 28/28 10/10 | GECTI 28/28 10/10 | GECTI 28/28 10/10 |
+| s9d_v4 | 19 | dengeli | z1.5 | GECTI 28/28 10/10 | GECTI 28/28 10/10 | - |
+| s9d_v4 | 19 | zirh | z1.0 | GECTI 28/28 10/10 | GECTI 28/28 10/10 | GECTI 28/28 10/10 |
+| s9d_v4 | 19 | zirh | z1.5 | GECTI 28/28 10/10 | GECTI 28/28 10/10 | - |
+| s9d_v4 | 20 | dengeli | z1.0 | GECTI 23/28 10/10 | GECTI 15/28 10/10 | GECTI 16/28 10/10 |
+| s9d_v4 | 20 | dengeli | z1.5 | GECTI 9/28 10/10 | GECTI 2/28 10/10 | - |
+| s9d_v4 | 20 | zirh | z1.0 | GECTI 26/28 10/10 | GECTI 24/28 10/10 | GECTI 22/28 10/10 |
+| s9d_v4 | 20 | zirh | z1.5 | GECTI 21/28 10/10 | GECTI 13/28 10/10 | - |
