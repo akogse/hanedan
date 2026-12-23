@@ -1158,5 +1158,6 @@
  "resimden_yol": true,
  "g8b_esik_gerekce": "N245: onayli resim (harita09_tam.png) yolu yeniden cizilemez: sol alt kanca donusu resimde yaricap ~74 birim; kavis esigi bu harita icin 65 (inceleyen onayi gerekir)",
  "bplus_anahtar": "stage9_donus",
+ "avlu_yasak": true,
  "yuva_min_gerekce": "N267: B+ (0,8) + E genisletme kamerasi + yasak alanlar (portre/buyu/dalga, ekran uzayi) 3 ekranda 9 yuvayla saglanamadi (2500+1500 rastgele paketleme; en iyi 8); N246 8 yuva istisnasi"
 }

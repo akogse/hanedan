@@ -69,7 +69,8 @@ def yollar(S, V=None):
     if V:
         for ad, e in V.get('kollar_ek', {}).items():
             ana = ham[e.get('ana', 'ana')]; ham[ad] = [tuple(q) for q in e['bas']] + ana[e['katil']:]
-    return {k: [tuple(p) for p in TY.catmull(v + ku)] for k, v in ham.items()}
+    out = {k: [tuple(p) for p in TY.catmull(v + ku)] for k, v in ham.items()}
+    return avlu_kes(S, out) if S.get('avlu_yasak') else out   # N270(7) G10b: yol ucu avlu kapisinda biter (flag'li pilot)
 
 def uzat(yol):
     """N214 (G9c): her giris kolu tuval kenarina (dunya x=-288, y=-432 ya da y=1488) dek DOGRU uzatilir (kenar yolu); ucu zaten kenardaysa dokunulmaz"""
@@ -115,6 +116,11 @@ def avlu_poligon(S, yol):
     cx = (kb[0] + kb[2]) / 2; iw = G / AVLU_DOLULUK; x0, x1 = cx - iw / 2, cx + iw / 2
     y0 = kb[1] + 0.30 * G; y1 = kb[3] + 0.18 * G   # arka sur: sprite govdesinin ustu; on sur: sprite tabaninin biraz onu
     poly = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    ic = lambda e: x0 - 2 <= e[0] <= x1 + 2 and y0 - 2 <= e[1] <= y1 + 2 and min(abs(e[0] - x0), abs(e[0] - x1), abs(e[1] - y0), abs(e[1] - y1)) < 2
+    if yol and all(ic(c[-1]) for c in yol.values()):   # yol zaten kapiya cekilmis
+        kapi = (sum(c[-1][0] for c in yol.values()) / len(yol), sum(c[-1][1] for c in yol.values()) / len(yol))
+        kenar = {'sol': abs(kapi[0] - x0), 'sag': abs(kapi[0] - x1), 'ust': abs(kapi[1] - y0), 'alt': abs(kapi[1] - y1)}
+        return dict(poly=poly, kapi=kapi, yon=min(kenar, key=kenar.get), ic_genislik=round(iw), ayak_orani=round(G / iw, 3), kutu=(x0, y0, x1, y1))
     # kapi: yolun SON YAKLASMA dogrusu (uctan geriye) ile avlu dikdortgeninin kesistigi nokta (tum kollarin ortalamasi)
     kes = []
     for c in (yol.values() if yol else []):
@@ -130,6 +136,18 @@ def avlu_poligon(S, yol):
     kapi = (min(max(kapi[0], x0), x1), min(max(kapi[1], y0), y1))
     kenar = {'sol': abs(kapi[0] - x0), 'sag': abs(kapi[0] - x1), 'ust': abs(kapi[1] - y0), 'alt': abs(kapi[1] - y1)}; yon = min(kenar, key=kenar.get)
     return dict(poly=poly, kapi=kapi, yon=yon, ic_genislik=round(iw), ayak_orani=round(G / iw, 3), kutu=(x0, y0, x1, y1))
+def avlu_kes(S, yol):
+    """yollar(): her yol avlu dikdortgenine ilk girdigi yerde kesilir, uc = kapi agzi (tum kollar ayni kapiya biter)"""
+    av = avlu_poligon(S, yol); x0, y0, x1, y1 = av['kutu']; kx, ky = av['kapi']; out = {}
+    for k, c in yol.items():
+        i = next((j for j, q in enumerate(c) if x0 < q[0] < x1 and y0 < q[1] < y1), None)
+        out[k] = c if i is None else c[:i] + [(kx, ky)]
+    return out
+AVLU_DUVAR_YARI = 20.0   # duvar bandi yari kalinligi (birim); yuva plaka dikdortgeni avlu+bu pay ile kesismemeli
+def avlu_yasak_mi(S, yol, x, y):
+    """plaka (merkez x, y+24; 230x106) avlu dikdortgeni(+duvar payi) ile kesisiyor mu"""
+    x0, y0, x1, y1 = avlu_poligon(S, yol)['kutu']; m = AVLU_DUVAR_YARI
+    return not (x + 115 < x0 - m or x - 115 > x1 + m or y + 24 + 53 < y0 - m or y + 24 - 53 > y1 + m)
 def avlu_olc(S, yol, e=None):
     """G10b assert: avlu poligonu tuval (E acikken E cercevesi) icinde; HER yolun ucu kapi agzina <= 20 px (= 20/KT0 birim)."""
     e = E_PAYI if e is None else e
@@ -175,12 +193,13 @@ def yerlestir(S, V, kat, yol, kb, tohum=7):
             gir.append(b)
     odak = V.get('odak'); engel = [k for k in kat if k.get('engel', 'kacin') != 'yok']
     gevsek_px = S.get('kale_kutu_gevsek_px', 0); gevsek_f = kale_mesafe_fn(S, V) if gevsek_px else None
-    cand = []
+    cand = []; AVLU_YOL = yol
     mx, my = S.get('plaka_marj_x', 0), S.get('plaka_marj', 0)   # N209(a): güvenli alandan marj (birim; 60 px = 112 birim)
     for x in range(SAFE_X[0] + 115 + mx, SAFE_X[1] - 114 - mx, 12):
         for y in range(SAFE_Y[0] + 29 + my, SAFE_Y[1] - 77 - my, 12):
             s = (x, y)
             if S.get('yuva_y_min') is not None and y < S['yuva_y_min']: continue   # N267: B+ kafa/HUD (ust satir cok yukarida olmasin)
+            if S.get('avlu_yasak') and avlu_yasak_mi(S, AVLU_YOL, x, y): continue   # N270(7) G10b
             if S.get('yuva_y_max') is not None and y > S['yuva_y_max']: continue   # N255: bant-guvenli (plaka y siniri)
             if kb[0] - 125 <= x <= kb[2] + 125 and kb[1] - 60 <= y <= kb[3] + 60:
                 if not gevsek_px or gevsek_f(DK.pl_rect(s)) < gevsek_px: continue   # N246 (5b): kale kutusu icine ancak sprite'tan >= gevsek_px uzakta
@@ -462,7 +481,7 @@ def olc(S, V, kat, yol, spots, kb, tur='tam', h_sablon=None, yol0=None):
         if v: ihlal.append(f'G8 {G8.KAT_AD[c]}: {v}')
     if any(h['sn_hizli135'] is not None and h['sn_hizli135'] < GIRIS_SN_HIZLI for h in hiz): ihlal.append('G8a: ilk menzile giris < 3,8 sn (hizli birim)')
     for kk, a in r['yaklasma'].items():
-        if a['uc_ankraj_mesafe'] > 12 or a['sapma'] > 25: ihlal.append(f'yol ucu kopru ayagina oturmuyor ({kk}: mesafe {a["uc_ankraj_mesafe"]}, aci sapma {a["sapma"]})')
+        if not S.get('avlu_yasak') and (a['uc_ankraj_mesafe'] > 12 or a['sapma'] > 25): ihlal.append(f'yol ucu kopru ayagina oturmuyor ({kk}: mesafe {a["uc_ankraj_mesafe"]}, aci sapma {a["sapma"]})')
     y = r['yapilabilirlik']; ihlal += [f'yapilabilirlik 1: {x}' for x in y['1_ihlal']] + [f'yapilabilirlik 2: {x}' for x in y['2_plaka_engel_cakisma']]
     for ad, gv in y['3_guvenli_alan'].items():
         if gv['ihlal']: ihlal.append(f'yapilabilirlik 3 ({ad}): {gv["ihlal"]}')
@@ -499,6 +518,10 @@ def olc(S, V, kat, yol, spots, kb, tur='tam', h_sablon=None, yol0=None):
     if not r['on_olum']['j_giris_kenar_tamam']: ihlal.append(f"on-olum (j, G9c): yol ucu tuval kenarina > 8 px: {r['on_olum']['j_giris_kenar_px']}")
     if S.get('detay_kontrol') and r['on_olum']['k_bos_zemin']['bos_oran'] > 0.15: ihlal.append(f"on-olum (k, N218): bos zemin hucre orani {r['on_olum']['k_bos_zemin']['bos_oran']} > 0.15 (hikaye_nesne/zemin farki ekle)")
     if S.get('bant_zorunlu') and r['merkez_bant']['tasma']: ihlal.append(f"merkez bant (N208): {r['merkez_bant']['tasma']}")
+    if S.get('avlu_yasak'):
+        r['avlu'] = avlu_olc(S, yol0 or yol); ihlal.extend(r['avlu']['ihlal'])
+        for i, q in enumerate(spots):
+            if avlu_yasak_mi(S, yol0 or yol, q[0], q[1]): ihlal.append(f'G10b yuva {i + 1} avlu duvar bandina degiyor')
     r['ihlal'] = ihlal
     return r
 
