@@ -2,16 +2,16 @@
  "g8": {
   "tur": "donus",
   "kol": 2,
-  "uzun_w": 2.59,
-  "kavis": 75,
+  "uzun_w": 2.61,
+  "kavis": 78,
   "giris": [
    [
-    19.5,
+    11.6,
     8.8
    ],
    [
-    7.1,
-    4.8
+    7.3,
+    4.9
    ]
   ],
   "kesisme": 0,
@@ -35,38 +35,38 @@
  "yuva_sayisi": 8,
  "yuva_gereksiz": 0,
  "yuva_cakisan": 0,
- "okcu_pay_min": 8.8,
- "okcu_pay_ort": 10.5,
+ "okcu_pay_min": 8.3,
+ "okcu_pay_ort": 9.7,
  "kollar": [
   {
    "kol": "ana",
-   "uzunluk": 5263,
-   "uzun_W": 2.74,
-   "ilk_menzile_birim": 1752,
-   "sn_hizli135": 13.0,
-   "sn_yavas58": 30.2
+   "uzunluk": 5311,
+   "uzun_W": 2.77,
+   "ilk_menzile_birim": 1050,
+   "sn_hizli135": 7.8,
+   "sn_yavas58": 18.1
   },
   {
    "kol": "alt",
-   "uzunluk": 2910,
-   "uzun_W": 1.52,
-   "ilk_menzile_birim": 642,
+   "uzunluk": 2959,
+   "uzun_W": 1.54,
+   "ilk_menzile_birim": 654,
    "sn_hizli135": 4.8,
-   "sn_yavas58": 11.1
+   "sn_yavas58": 11.3
   }
  ],
  "yaklasma": {
   "ana": {
-   "uc_ankraj_mesafe": 168.6,
-   "aci": 47.7,
+   "uc_ankraj_mesafe": 116.1,
+   "aci": 29.1,
    "hedef": 23.3,
-   "sapma": 24.4
+   "sapma": 5.9
   },
   "alt": {
-   "uc_ankraj_mesafe": 168.6,
-   "aci": 47.5,
+   "uc_ankraj_mesafe": 116.1,
+   "aci": 29.1,
    "hedef": 23.3,
-   "sapma": 24.2
+   "sapma": 5.8
   }
  },
  "yapilabilirlik": {
@@ -108,14 +108,14 @@
        0,
        38
       ],
-      "gorunen_yol": 4974
+      "gorunen_yol": 5023
      },
      "alt": {
       "ilk_gorunen": [
        2112,
        987
       ],
-      "gorunen_yol": 2394
+      "gorunen_yol": 2443
      }
     },
     "gor_x": [
@@ -131,14 +131,14 @@
        -241,
        44
       ],
-      "gorunen_yol": 5216
+      "gorunen_yol": 5264
      },
      "alt": {
       "ilk_gorunen": [
        2112,
        987
       ],
-      "gorunen_yol": 2394
+      "gorunen_yol": 2443
      }
     },
     "gor_x": [
@@ -154,14 +154,14 @@
        -288,
        45
       ],
-      "gorunen_yol": 4765
+      "gorunen_yol": 4813
      },
      "alt": {
       "ilk_gorunen": [
        2095,
        943
       ],
-      "gorunen_yol": 1848
+      "gorunen_yol": 1897
      }
     },
     "gor_x": [
@@ -183,8 +183,16 @@
   "uyari_gorunurluk": [],
   "tepe_tasma": [
    {
+    "yuva": 3,
+    "y": 171
+   },
+   {
     "yuva": 5,
-    "y": 231
+    "y": 147
+   },
+   {
+    "yuva": 6,
+    "y": 147
    }
   ],
   "kural": "|dx|<60 ise |dy|>=150-24*|dx|/60"
@@ -245,12 +253,14 @@
   "a_plaka_marj_px_min": 5.3,
   "a_marj_tamam": false,
   "a_40px_yukari_kayma_guvenli": false,
-  "b_kule_kutusu_odak_kesisen_plaka": [],
+  "b_kule_kutusu_odak_kesisen_plaka": [
+   7
+  ],
   "b_kule_kutusu_yol_ortulen_plaka": [
    1,
+   3,
    5,
-   6,
-   8
+   6
   ],
   "c_kale_tint": "kale_hava yok (tint yok)",
   "i_g9b_cumle": "istem.md uretiminde FORBIDDEN bolumunde G9b cumlesi sabit (kontrol: zip_yap/uret sonrasi istem.md icinde aranir)",
@@ -260,10 +270,15 @@
   },
   "j_giris_kenar_tamam": true,
   "k_bos_zemin": {
-   "bos_hucre": 0,
+   "bos_hucre": 1,
    "toplam": 32,
-   "bos_oran": 0.0,
-   "bos_hucreler": []
+   "bos_oran": 0.03,
+   "bos_hucreler": [
+    [
+     1500,
+     900
+    ]
+   ]
   },
   "d_video_dongu": "video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()",
   "f_ortak_arazi": "6/6 katman ortak; odak ayni: True",
@@ -280,48 +295,48 @@
   "avlu": {
    "poly": [
     [
-     201.47407407407405,
+     252.39999999999998,
      253.2
     ],
     [
-     853.325925925926,
+     802.4,
      253.2
     ],
     [
-     853.325925925926,
+     802.4,
      785.6
     ],
     [
-     201.47407407407405,
+     252.39999999999998,
      785.6
     ]
    ],
    "kapi": [
-    201.47407407407405,
-    731.6
+    252.39999999999998,
+    717.3639941290381
    ],
    "yon": "sol",
-   "ic_genislik": 652,
-   "ayak_orani": 0.675,
+   "ic_genislik": 550,
+   "ayak_orani": 0.8,
    "kutu": [
-    201.47407407407405,
+    252.39999999999998,
     253.2,
-    853.325925925926,
+    802.4,
     785.6
    ]
   },
   "yollar": {
    "ana": {
     "uc": [
-     201,
-     732
+     252,
+     717
     ],
     "mesafe_px": 0.0
    },
    "alt": {
     "uc": [
-     201,
-     732
+     252,
+     717
     ],
     "mesafe_px": 0.0
    }
@@ -333,7 +348,7 @@
  "sure_sn": {
   "yol_arazi": 0.0,
   "yuva_yerlestirme": 0.0,
-  "olcum": 1.62,
+  "olcum": 2.26,
   "aday_yuva": -1
  }
 }

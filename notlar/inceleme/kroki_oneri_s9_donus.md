@@ -1,3 +1,9 @@
+## SAHNE OKUMASI v3 (N272: kale avluyu %80 doldurur; k5/avlu_s9d_v3.png)
+Ilk bakista: sol-ortada kucuk bir sur dikdortgeni, kale iceride neredeyse duvardan duvara (genislikte ~%75-80 dolu), kule ortada; yol alt-soldan genis bir U ile dolanip sol surdaki kapiya variyor ve son 120 birimde kapi bandina daralarak bitiyor (artik 'top' degil, ucu hala yuvarlak kapak). Sag tarafta yuvalar yolun iki yakasinda, ust sirada 3 plaka yatay dizilmis.
+Garip/izlenecek: (1) avlu artik dar (iç genislik 550 birim); kapi alt-sol kosede kalenin kendi kapisina ~100 px yakin, yol avlu icinde kaleye kisa gidiyor: istemde 'yol avlu icinde kaleye devam' cumlesi eklendi (EN). (2) Ust sirada yuva 5-6-3 ayni yukseklikte, dizilmis gorunuyor (G8c/SERT temiz, gozlem). (3) Yuva 2 ve 8 hala yolun alt-ic kivriminda yola cok yakin ve sikisik (gozlem, yeni kural eklenmedi; N272-d).
+Paketleme: AVLU_DOLULUK 0.675 -> 0.80; 8 yuva korundu (9 yine olmuyor: maks 8 ... B+ ve avlu yasagiyla); 7'ye DUSULMEDI. Yeni 8 yuva: [[1423,771],[1027,663],[1723,171],[1771,639],[1375,147],[1111,147],[1555,567],[943,783]]; --olc IHLAL yok, B+ 3 ekran UYGUN (0.754/0.703/0.813). Yol: ana 5136->5023, alt 3072->2959 (113 birim kisalir, uc (252,717) kapi).
+Bot: s9d_avlu (sira6) v3 paketle kosulacak (_avlu/s9d); v2 kosusu baslamamisti.
+
 ## SAHNE OKUMASI (N271, avlu pilotu; k5/avlu_s9d.png ilk hali, k5/avlu_s9d_v2.png son hali)
 Ilk bakista bir oyuncu: sol ortada sur dikdortgeni icinde kale, yol alt-soldan dolanip sol surdaki kapiya variyor; sag tarafta yuvalar yolun iki yakasinda dagilmis.
 Ilk halde garip bulunanlar ve duzeltmeler:

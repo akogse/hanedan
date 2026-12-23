@@ -110,7 +110,8 @@ def kale_kutu(S):
 
 # N270(7) G10b: AVLU POLIGONU. Kale sprite'i boyali SURLU AVLUNUN ICINDE, on duvarin onunde durur; yol boyali KAPIDA biter.
 # Avlu ic genisligi = kale_g / AVLU_DOLULUK (kale ayak izi ic genisligin %60-75'i -> %67,5); kapi agzi = avlunun yola bakan kenarinda, yol uclarinin ortalamasina en yakin nokta.
-AVLU_DOLULUK, AVLU_KAPI_W, AVLU_KAPI_TOL_PX = 0.675, 90.0, 20.0
+AVLU_DOLULUK, AVLU_KAPI_W, AVLU_KAPI_TOL_PX = 0.80, 90.0, 20.0   # N272: kale avluyu doldurur (%80-90)
+AVLU_DARALMA = 120.0   # yol son 120 birimde kapi bandina (AVLU_KAPI_W) lineer daralir (yalniz kroki cizimi)
 AVLU_ARKA, AVLU_ON = -0.03, 0.18   # arka sur = kutu ustu + ARKA*G ; on sur = kutu tabani + ON*G
 def avlu_poligon(S, yol):
     kb, _ = kale_kutu(S); G = S.get('kale_g', 440); ax, ay = S['ankraj']
@@ -565,8 +566,13 @@ def kroki_ciz(S, V, kat, yol, spots, kb, avlu, acikla=False):
     elif od: d.rectangle((*P(od[0], od[1]), *P(od[2], od[3])), fill=tuple(V.get('odak_renk', [60, 110, 200])))
     w = YOL_EN * KT / 2
     for c in yol.values():
-        for x, y in c:
-            a = P(x, y); d.ellipse((a[0] - w, a[1] - w, a[0] + w, a[1] + w), fill=(150, 110, 70))
+        kalan = 0.0; ws = []
+        for j in range(len(c) - 1, -1, -1):   # uctan geriye: son AVLU_DARALMA birimde genislik kapi bandina daralir
+            if j < len(c) - 1: kalan += math.dist(c[j], c[j + 1])
+            ws.append(w if not S.get('avlu_yasak') or kalan >= AVLU_DARALMA else (AVLU_KAPI_W * KT / 2) + (w - AVLU_KAPI_W * KT / 2) * kalan / AVLU_DARALMA)
+        ws.reverse()
+        for (x, y), wi in zip(c, ws):
+            a = P(x, y); d.ellipse((a[0] - wi, a[1] - wi, a[0] + wi, a[1] + wi), fill=(150, 110, 70))
     rx, ry = PL_W * KT / 2, PL_H * KT / 2
     for i, (x, y) in enumerate(spots):
         a = P(x, y + 24); d.ellipse((a[0] - rx, a[1] - ry, a[0] + rx, a[1] + ry), fill=(165, 165, 165), outline=(20, 20, 20), width=2)
@@ -632,7 +638,7 @@ Yöntem (N190/N192): resmi kurala boğmuyoruz. Kroki YALNIZ yaklaşık güzergâ
 >
 > DETAIL DENSITY: The last attached image is the detail reference (a crop of an approved painting; no content to copy). {DETAY}
 >
-> {('CASTLE TINT: the game draws the castle on top of the painting and will tint it for the weather/time of day of this scene (' + V['kale_hava'] + '); the castle will be tinted by the game, so do not paint it and keep the ground under it calm and neutral.') if V.get('kale_hava') else 'CASTLE TINT: the castle will be tinted by the game only if the scene needs it; do not paint it.'}\n>\n> CANVAS: the picture is a 21:9 field of view painted on a 3:2 canvas. Keep road and plates inside the central area; let the landscape continue to the left and right edges. The two diagonally hatched side strips of the guide (about 10% of the width at each side) mean: the landscape simply continues there (same ground, forest, water, rock as the neighbouring terrain), with NO plates, NO castle, NO focal scene and no text in them (the road itself simply continues through the strip to the image border, as drawn in the guide); do not paint the hatching. Every road runs all the way to the very edge of the picture; the castle stands inside the central area. COURTYARD: the castle stands INSIDE a walled courtyard drawn in the guide as a yellow rectangle (the castle fills about 60-75% of the inner width, in front of the back wall); the gate in the front wall faces the road and is marked by the brown bar with a red dot; the road ends AT the painted gate. FORBIDDEN: the castle outside the walls, a gate that does not meet the road.
+> {('CASTLE TINT: the game draws the castle on top of the painting and will tint it for the weather/time of day of this scene (' + V['kale_hava'] + '); the castle will be tinted by the game, so do not paint it and keep the ground under it calm and neutral.') if V.get('kale_hava') else 'CASTLE TINT: the castle will be tinted by the game only if the scene needs it; do not paint it.'}\n>\n> CANVAS: the picture is a 21:9 field of view painted on a 3:2 canvas. Keep road and plates inside the central area; let the landscape continue to the left and right edges. The two diagonally hatched side strips of the guide (about 10% of the width at each side) mean: the landscape simply continues there (same ground, forest, water, rock as the neighbouring terrain), with NO plates, NO castle, NO focal scene and no text in them (the road itself simply continues through the strip to the image border, as drawn in the guide); do not paint the hatching. Every road runs all the way to the very edge of the picture; the castle stands inside the central area. COURTYARD: the castle stands INSIDE a walled courtyard drawn in the guide as a yellow rectangle (the castle fills about 60-75% of the inner width, in front of the back wall); the gate in the front wall faces the road and is marked by the brown bar with a red dot; the road ends AT the painted gate and narrows to the gate width over its last stretch; the road continues INSIDE the courtyard from the gate toward the keep (paved/dirt path of about 115 px), the courtyard interior is drawn as ground, the keep is centered in the courtyard. FORBIDDEN: the castle outside the walls, a gate that does not meet the road.
 >
 > Output: one PNG, 3:2 (1536x1024 composition or larger 3:2), full bleed, uncompressed.
 
