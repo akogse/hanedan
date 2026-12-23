@@ -605,3 +605,4 @@
 24.12 00:23 | N305 (1)(2): statik araclar <=0,2 GB WS; TARAYICI hucre tepe 1,7 GB WS / ort 1,1 GB / commit ~2,5 GB; bot ve SIFT olculmedi (kosan bot yok); bosta yuk ~5,5-6 GB (claude 1,8, svchost 0,8, webview2 0,6, Defender 0,4); llama-server/Opera su an kapali; (3) icin n305_ornek.csv bekliyorum. notlar/inceleme/n305/is_tipi_bellek.md
 24.12 00:25 | HARITA HAZIR h09t: ZIP /tmp/claude/s/046920413632/scratchpad/ko10/teslim/tek/h09t.zip (kontrol_raporu.md: 1-8 yesil, 6 G8h SARI = kol C N303 araci bekleniyor); push ad0bcb8c n270-avlu-olcum
 24.12 00:25 | HARITA HAZIR h07t: ZIP /tmp/claude/s/046920413632/scratchpad/ko10/teslim/tek/h07t.zip (kontrol_raporu.md: 1-8 yesil, 6 G8h SARI = kol C N303 araci bekleniyor); push ad0bcb8c n270-avlu-olcum
+24.12 00:25 | HARITA HAZIR h07d: ZIP /tmp/claude/s/046920413632/scratchpad/ko10/teslim/tek/h07d.zip (kontrol_raporu.md: 1-8 yesil, 6 G8h SARI = kol C N303 araci bekleniyor); push ad0bcb8c n270-avlu-olcum
