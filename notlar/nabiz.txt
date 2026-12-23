@@ -477,3 +477,4 @@
 23.12 20:01 | N280 h01d TEMIZ: S cebi %7-30, iki giris kolu kabul; S cebinde 3 plaka ust uste (8/10/7%) gorunur ama yola menzilde: n280/stage1_donus.jpg
 23.12 20:01 | N280 h02d TEMIZ: plakalar %5-27 yola menzilde, sol giris kosusu kabul: n280/stage2_donus.jpg
 23.12 20:01 | N280 h05t SORUNLU: kapi yani 0% plaka yolu gormuyor + 5% plaka (kirmizi 2), sol dikey kol ve sag U korumasiz (yesil +16/+13/+12); 9 plaka alt sinir, 2 plaka tasi: n280/stage5_tam.jpg
+23.12 20:01 | N280 h06t SORUNLU: iki plaka 0% (sag-ust alchemist kulesi yani, yoldan uzak) + 1 su ustu plaka, alt duz tahta yol korumasiz; 2-3 plaka tasi: n280/stage6_tam.jpg
