@@ -470,3 +470,4 @@
 23.12 20:01 | N280 kizilay_tam SORUNLU (kod, resim hakki gitmez): plaka 7,8,10 yola binmis, sol-ust girise plaka yok (144,312); YAN SERIT 85px (G11): n280/kizilay_tam.jpg
 23.12 20:01 | N280 kizilay_tam SORUNLU (kod, resim hakki gitmez): plaka 7,8,10 yola binmis, sol-ust girise plaka yok (144,312); YAN SERIT 85px (G11): n280/kizilay_tam.jpg
 23.12 20:01 | N280 stage2_tam SORUNLU: kirmizi plaka 3 (%16 kart yani), 7 (%23), 12 (%17 arabanin yani) fazla; sol tarla yolu korumasiz (kirmizi) -> 3->(249,838) +20,6%, 7->(465,982) +21% (y 982 alt HUD siniri B+ ile dogrula, gerekirse (465,900)), 12 kaldir/(9,1006) kenar seridi disinda degil, kullanma: n280/stage2_tam.jpg
+23.12 20:01 | N280 stage3_tam SORUNLU: kirmizi plaka 8 (%0, mancinik yani sag-ust); sol-ust giris + sol viraj dis tarafi korumasiz -> 8->(201,670) +17%, ust orta %6 plaka -> (273,214) +14,5% (3. yesil (9,-2) kenar, kullanma): n280/stage3_tam.jpg
