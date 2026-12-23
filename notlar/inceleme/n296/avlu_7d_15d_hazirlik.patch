@@ -1,0 +1,20 @@
+diff --git a/kaynak/oyun.js b/kaynak/oyun.js
+index 88f5da41..885efead 100644
+--- a/kaynak/oyun.js
++++ b/kaynak/oyun.js
+@@ -14160,6 +14160,7 @@ var TABLO = {
+   },
+   harita_stage7_donus: {
+     img: "tablo_stage7_donus_boyali",
++    avlu: { dx: 26, dy: -51, ankraj: { x: 236.2, y: 142.8 }, kale: 440, kapi: { x: 237.0, y: 194.2, gen: 82 }, yol: [{ x: 143.2, y: 374.2 }], poli: [[68.2, 55.5], [180.8, -57.0], [462.0, -113.2], [687.0, -75.8], [762.0, 55.5], [649.5, 168.0], [518.2, 186.8], [405.8, 186.8], [274.5, 149.2], [143.2, 130.5]], onsur: { img: "tablo_stage7_donus_onsur", x: -34.9, y: 51.8, w: 768.8, h: 371.2 } },
+     kaleHava: "gece",
+     kaleTint: 0xffffca,
+     kaleIsik: { doy: -0.15, kontrast: -0.10 },
+@@ -14403,6 +14404,7 @@ var TABLO = {
+   },
+   harita_stage15_donus: {
+     img: "tablo_stage15_donus_boyali",
++    avlu: { dx: 42, dy: 1, ankraj: { x: 2224.2, y: 279.8 }, kale: 400, kapi: { x: 2125.1, y: 321.8, gen: 75 }, yol: [{ x: 2112.0, y: 449.2 }], poli: [[2168.2, 186.8], [2374.5, 130.5], [2592.0, 111.8], [2592.0, 355.5], [2430.8, 364.9], [2327.6, 318.0], [2224.5, 280.5]], onsur: { img: "tablo_stage15_donus_onsur", x: 2063.2, y: 291.8, w: 528.8, h: 215.6 } },
+     kaleHava: "gece",
+     kaleTint: 0xffffe6,
+     kaleIsik: { doy: -0.20, kontrast: -0.14 },
