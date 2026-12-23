@@ -49,6 +49,14 @@ def analitik(kapi):
     bul = [x for x in bay if not x['acik'] or x['disi_x_oran'] > 0 or x['disi_y_oran'] > 0]
     for x in bul: print('  BULGU', x)
     return 1 if (kapi and bul) else 0
+def ram():
+    r = subprocess.run(['powershell', '-NoProfile', '-c', '$o=Get-CimInstance Win32_OperatingSystem; [math]::Round(100*(1-$o.FreePhysicalMemory/$o.TotalVisibleMemorySize))'], capture_output=True, text=True).stdout.strip()
+    return int(r or 0)
+def bellek_kapisi(lim=90, bekle=60, en_cok=600):
+    t = 0
+    while ram() > lim:
+        if t >= en_cok: print('RAM > %d, 10 dk beklendi: durdum' % lim, flush=True); sys.exit(3)
+        import time; time.sleep(bekle); t += bekle
 def kare(url, haritalar, ekranlar, gen=0):
     from playwright.sync_api import sync_playwright
     from PIL import Image
@@ -56,6 +64,7 @@ def kare(url, haritalar, ekranlar, gen=0):
     with sync_playwright() as p:
         for hm in haritalar:
             for ad, w, h in ekranlar:
+                bellek_kapisi(); r0 = ram()
                 br = p.chromium.launch(channel='chrome', headless=True); pg = br.new_context(viewport={'width': w, 'height': h}, service_workers='block').new_page()
                 pg.add_init_script("localStorage.setItem('hanedan-kusatmasi-save-v1',%s)" % json.dumps(json.dumps(SAVE)))
                 pg.goto(url); pg.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=120000)
@@ -67,7 +76,7 @@ def kare(url, haritalar, ekranlar, gen=0):
                 pg.wait_for_timeout(400); yol = os.path.join(KOK, 'notlar', 'inceleme', 'serit', f'{hm}_{ad}{"_sent" if gen else ""}.png'); pg.screenshot(path=yol)
                 im = Image.open(yol).convert('RGB'); px = im.load(); n = sum(1 for x in range(w) for y in range(h) if px[x, y][0] > 120 and px[x, y][2] > 120 and px[x, y][1] < 0.5 * min(px[x, y][0], px[x, y][2]))
                 im.save(yol.replace('.png', '.jpg'), quality=70); os.remove(yol)
-                sonuc[f'{hm}_{ad}'] = round(n / (w * h), 4); print(hm, ad, 'resim disi piksel orani', sonuc[f'{hm}_{ad}'], bilgi, flush=True); br.close()
+                sonuc[f'{hm}_{ad}'] = round(n / (w * h), 4); print(hm, ad, 'resim disi piksel orani', sonuc[f'{hm}_{ad}'], 'ram_basi', r0, 'ram_tepe', ram(), bilgi, flush=True); br.close()
     return 1 if any(v > 0 for v in sonuc.values()) else 0
 if __name__ == '__main__':
     a = sys.argv[1:]
