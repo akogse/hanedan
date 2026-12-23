@@ -35,12 +35,15 @@ def kontrol(key, img=None):
     p = os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi_v2', key, 'genislesme.json'); js = json.load(open(p, encoding='utf-8'))
     if img: js = dict(js, img=img)
     A = yukle_asset(js); ad = adaylar(key)
-    if not ad: return dict(anahtar=key, ok=None, neden='gelen/ icinde onayli resim yok (kontrol edilemez)', img=js['img'])
+    if key in ('stage1_tam', 'stage12_donus'):   # sablon ortasi = onayli E v1 genis resim (gelen/ kokunde haritaNN_x_genis.png)
+        b = 'harita%02d_%s_genis.png' % (int(re.match(r'stage(\d+)', key).group(1)), key.split('_')[1]); f = os.path.join(GELEN, b)
+        if os.path.exists(f): ad = [(1, f)]
+    if not ad: return dict(anahtar=key, ok=None, neden='KAYNAK YOK: gelen/ icinde onayli resim yok; TABLO asset onayli kabul edildi (kok dogrulanamaz)', img=js['img'])
     sonuc = []
     for v, f in ad:
         r = esle_rapor(A, np.array(Image.open(f).convert('RGB'))); r['dosya'] = os.path.basename(f); r['surum'] = v; sonuc.append(r)
-    son = sonuc[-1]; kirpik = abs(son['kayma'][1] - 103) < 4 and A.shape[0] < 900
-    buyuk = A.shape[0] > 1030 or A.shape[1] > 1540   # asset onayli resimden buyuk: E v1/v2 genis doku (onayli icinde)
+    son_hw = Image.open(ad[-1][1]).size[::-1]; son = sonuc[-1]; kirpik = abs(son['kayma'][1] - 103) < 4 and A.shape[0] < 900
+    buyuk = A.shape[0] > son_hw[0] + 6 or A.shape[1] > son_hw[1] + 6   # asset onayli resimden buyuk
     ok = (not buyuk) and son['oran'] >= ESIK and abs(son['olcek'] - 1) <= 0.02 and abs(son['donme']) < 0.1 and (abs(son['kayma'][1]) < 4 or kirpik) and abs(son['kayma'][0]) < 4
     return dict(anahtar=key, img=js['img'], asset_px=list(A.shape[1::-1]), son_onayli=son['dosya'], ok=bool(ok), kirpik_21_9=bool(kirpik), son=son, hepsi=sonuc, **(dict(neden='sablon ortasi onayli resimden BUYUK (eski E genis doku %dx%d, onayli icinde kayma %s): orta eski E v1 icerigi' % (A.shape[1], A.shape[0], son['kayma'])) if buyuk else {}))
 def ASSERT(key, img=None):

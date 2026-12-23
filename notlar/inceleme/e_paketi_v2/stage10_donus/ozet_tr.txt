@@ -1,6 +1,6 @@
 stage10_donus - E paketi v2 (Türkçe özet)
 
-Bu ZIP'te ChatGPT'ye verilecek 3:2 şablon var (1536x1024). Onaylı resim ortada 1202x641 px duruyor, kenarlar boş.
+Bu ZIP'te ChatGPT'ye verilecek 3:2 şablon var (1536x1024). Onaylı resim ortada 1202x802 px duruyor, kenarlar boş.
 ChatGPT'den yalnızca kenarlar alınır: dönüşte araclar/e_birlestir.py gelen resmi hizalar, ONAYLI ORİJİNAL tam çözünürlükte ortaya geri konur (dikiş 32 px yumuşak geçiş).
-Yeni tuval (orijinal çözünürlük): 1962x1309; yanlara 213 px, üst ve alta 245 px eklenir.
+Yeni tuval (orijinal çözünürlük): 1962x1309; yanlara 213 px, üst ve alta 142 px eklenir.
 İstem İngilizce (4_prompt_en.txt). Kenarda yola/yapıya dair özel not: GOZLE: sol kenarda iki yol (y~%20 ve %37) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda tas halka/duvar kenara degiyor: dogal devam/bitis, yeni yapi yok.

@@ -51,5 +51,48 @@
   "vh": 1915.5,
   "not_": "canli katman ve maske eski G alanina oturur; plaka/yol verisi (dunya koordinati) DEGISMEZ. Yalniz G.x/G.y yeni ex/ey ile kayar."
  },
- "yol_dis_kenar": []
+ "yol_dis_kenar": [],
+ "parcalar": [
+  {
+   "img": "tablo_stage12_donus_e_a",
+   "px_w": 2432,
+   "px_h": 3266,
+   "w": 1216.0
+  },
+  {
+   "img": "tablo_stage12_donus_e_b",
+   "px_w": 2464,
+   "px_h": 3266,
+   "w": 1232.0
+  }
+ ],
+ "genis_parcalar_test": {
+  "parca_sayisi": 2,
+  "tuval_px": [
+   4896,
+   3266
+  ],
+  "parcalar": [
+   {
+    "img": "tablo_stage12_donus_e_a",
+    "x0": 0,
+    "px_w": 2432,
+    "px_h": 3266,
+    "w": 1216.0
+   },
+   {
+    "img": "tablo_stage12_donus_e_b",
+    "x0": 2432,
+    "px_w": 2464,
+    "px_h": 3266,
+    "w": 1232.0
+   }
+  ],
+  "kaynakla_ort_fark": 1.175,
+  "kaynakla_maks_fark": 21,
+  "sinir_sutunu_ort_fark": [
+   1.406
+  ],
+  "not_": "parcalar tam bolum (ortusmesiz); oyun kodu cizimde 1 dunya px ortusme ekler; fark = kayipli webp kodlama gurultusu"
+ }
 }

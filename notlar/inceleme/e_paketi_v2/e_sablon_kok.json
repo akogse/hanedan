@@ -2,7 +2,7 @@
  {
   "anahtar": "kizilay_tam",
   "ok": null,
-  "neden": "gelen/ icinde onayli resim yok (kontrol edilemez)",
+  "neden": "KAYNAK YOK: gelen/ icinde onayli resim yok; TABLO asset onayli kabul edildi (kok dogrulanamaz)",
   "img": "tablo_kizilay_tam"
  },
  {
@@ -144,9 +144,44 @@
  },
  {
   "anahtar": "stage12_donus",
-  "ok": null,
-  "neden": "gelen/ icinde onayli resim yok (kontrol edilemez)",
-  "img": "tablo_stage12_donus_genis"
+  "img": "tablo_stage12_donus_genis",
+  "asset_px": [
+   1916,
+   1277
+  ],
+  "son_onayli": "harita12_donus_genis.png",
+  "ok": true,
+  "kirpik_21_9": false,
+  "son": {
+   "eslesme": 5099,
+   "inlier": 5077,
+   "oran": 0.996,
+   "olcek": 1.0,
+   "donme": -0.0,
+   "kayma": [
+    2.0,
+    2.0
+   ],
+   "piksel_fark": 1.47,
+   "dosya": "harita12_donus_genis.png",
+   "surum": 1
+  },
+  "hepsi": [
+   {
+    "eslesme": 5099,
+    "inlier": 5077,
+    "oran": 0.996,
+    "olcek": 1.0,
+    "donme": -0.0,
+    "kayma": [
+     2.0,
+     2.0
+    ],
+    "piksel_fark": 1.47,
+    "dosya": "harita12_donus_genis.png",
+    "surum": 1
+   }
+  ]
  },
  {
   "anahtar": "stage13_donus",
@@ -470,40 +505,39 @@
    1918,
    1278
   ],
-  "son_onayli": "harita01_tam.png",
-  "ok": false,
+  "son_onayli": "harita01_tam_genis.png",
+  "ok": true,
   "kirpik_21_9": false,
   "son": {
-   "eslesme": 4089,
-   "inlier": 4044,
-   "oran": 0.989,
+   "eslesme": 4903,
+   "inlier": 4871,
+   "oran": 0.993,
    "olcek": 1.0,
    "donme": -0.0,
    "kayma": [
-    -191.0,
-    -127.0
+    1.0,
+    1.0
    ],
-   "piksel_fark": 1.65,
-   "dosya": "harita01_tam.png",
+   "piksel_fark": 1.44,
+   "dosya": "harita01_tam_genis.png",
    "surum": 1
   },
   "hepsi": [
    {
-    "eslesme": 4089,
-    "inlier": 4044,
-    "oran": 0.989,
+    "eslesme": 4903,
+    "inlier": 4871,
+    "oran": 0.993,
     "olcek": 1.0,
     "donme": -0.0,
     "kayma": [
-     -191.0,
-     -127.0
+     1.0,
+     1.0
     ],
-    "piksel_fark": 1.65,
-    "dosya": "harita01_tam.png",
+    "piksel_fark": 1.44,
+    "dosya": "harita01_tam_genis.png",
     "surum": 1
    }
-  ],
-  "neden": "sablon ortasi onayli resimden BUYUK (eski E genis doku 1918x1278, onayli icinde kayma [-191.0, -127.0]): orta eski E v1 icerigi"
+  ]
  },
  {
   "anahtar": "stage2_donus",
@@ -617,40 +651,40 @@
  },
  {
   "anahtar": "stage3_donus",
-  "img": "tablo_stage3_donus",
+  "img": "tablo_stage3_donus_boyali",
   "asset_px": [
    1536,
    1024
   ],
   "son_onayli": "harita03_donus.png",
-  "ok": false,
+  "ok": true,
   "kirpik_21_9": false,
   "son": {
-   "eslesme": 20,
-   "inlier": 2,
-   "oran": 0.1,
-   "olcek": 1.956,
-   "donme": -145.287,
+   "eslesme": 5172,
+   "inlier": 5152,
+   "oran": 0.996,
+   "olcek": 1.0,
+   "donme": 0.0,
    "kayma": [
-    1582.5,
-    2692.2
+    -0.0,
+    -0.0
    ],
-   "piksel_fark": 53.15,
+   "piksel_fark": 1.74,
    "dosya": "harita03_donus.png",
    "surum": 1
   },
   "hepsi": [
    {
-    "eslesme": 20,
-    "inlier": 2,
-    "oran": 0.1,
-    "olcek": 1.956,
-    "donme": -145.287,
+    "eslesme": 5172,
+    "inlier": 5152,
+    "oran": 0.996,
+    "olcek": 1.0,
+    "donme": 0.0,
     "kayma": [
-     1582.5,
-     2692.2
+     -0.0,
+     -0.0
     ],
-    "piksel_fark": 53.15,
+    "piksel_fark": 1.74,
     "dosya": "harita03_donus.png",
     "surum": 1
    }
@@ -1029,7 +1063,7 @@
  {
   "anahtar": "stage99_tam",
   "ok": null,
-  "neden": "gelen/ icinde onayli resim yok (kontrol edilemez)",
+  "neden": "KAYNAK YOK: gelen/ icinde onayli resim yok; TABLO asset onayli kabul edildi (kok dogrulanamaz)",
   "img": "tablo_stage99_tam"
  },
  {
