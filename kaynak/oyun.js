@@ -20760,6 +20760,10 @@ class ws {
     if (((this.x = a.x - (a.dy / i) * r), (this.y = a.y + (a.dx / i) * r * 0.7), s && Math.abs(a.dx) > 0.5))
       this.facing = a.dx >= 0 ? 1 : -1;
     let n = this.view;
+    if (this.scene.n275Solma && this.alive !== !1) {
+      let f = this.dist < 150 ? Math.max(0, Math.min(1, (this.dist - 15) / 120)) : 1;
+      if (f !== this.n275f) ((this.n275f = f), n.setAlpha(f));
+    }
     if (
       (n.setPosition(this.x, this.y - (this.def.flying ? 70 : 0)),
       n.setDepth(this.y + (this.def.flying ? 400 : 0)),
@@ -26151,6 +26155,19 @@ class Rs extends Phaser.Scene {
   }
   startNextWave(e = !0) {
     if (this.ended || this.waves.spawning) return;
+    // N275: yolun girisi sol-alt HUD kosesinde (portre / buyu dugmeleri arkasinda) ise dusmanin ilk ~150 birimi solukca belirir (portre cercevesinin dibinden cikmasin); yol verisi/zor degismez
+    {
+      let cm = this.cameras.main,
+        v = cm.worldView,
+        z = cm.zoom,
+        H0 = this.scale.height;
+      this.n275Solma = this.paths.some((P) => {
+        let q = P.at(0),
+          xd = (q.x - v.x) * z,
+          yd = (q.y - v.y) * z;
+        return xd < 620 && yd > H0 - 390 && xd > -200;
+      });
+    }
     muzikDurum("savas");
     if (e && this.waves.countdown > 0 && this.waves.index >= 0) {
       let s = Math.ceil(this.waves.countdown * Ut);
