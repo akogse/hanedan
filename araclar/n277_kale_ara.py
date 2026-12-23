@@ -28,7 +28,7 @@ def ekran_G(F, vx, vy, z, W, H, MU, MA, pay_px, canvas_h, bb=BB, kf=KF):
 def main():
     d = json.load(open(os.path.join(KOK, 'notlar/inceleme/n277/dok.json'))); out = {}; satir = []
     sp = np.asarray(Image.open(os.path.join(KOK, 'assets/kale_buyuk.webp')).convert('RGBA'))[:, :, 3] > 40
-    sp[:int(1200 * 0.62)] = False; ys, xs = np.nonzero(sp); ys = ys[::37]; xs = xs[::37]
+    sp[:int(1200 * 0.80)] = False; ys, xs = np.nonzero(sp); ys = ys[::37]; xs = xs[::37]   # N281: TABAN (alt %20) opak pikselleri
     for k, e in d.items():
         a = e['av']; F = (a['ank']['x'], a['ank']['y']); O = a['onsur']; kapi = a['kapi']
         iw = json.load(open(os.path.join(KOK, f'notlar/inceleme/n270/{k}/avlu.json'), encoding='utf-8'))['avlu_ic_genislik_dunya']
@@ -36,12 +36,13 @@ def main():
         def kontrol(G):
             L = F[0] - KF[0] * G; T0 = F[1] - KF[1] * G
             n = sum(1 for yy, xx in zip(ys, xs) if (lambda q: ic(q, a['poli']) or (O['x'] <= q[0] <= O['x'] + O['w'] and O['y'] <= q[1] <= O['y'] + O['h']))((L + xx / 1200 * G, T0 + yy / 1200 * G)))
-            if n / len(ys) < 0.60: return 'ayak izi avlu disi'
+            if n / len(ys) < 0.97: return 'taban avlu disi (<%97)'
             bx0, by0, bx1, by1 = L + BB[0] * G, T0 + BB[1] * G, L + BB[2] * G, T0 + BB[3] * G
             for (sx, sy) in e['spots']:
                 if bx0 < sx + 120 and bx1 > sx - 120 and by0 < sy + 75 and by1 > sy - 352: return 'yuva ortusmesi'
             fx0, fy0, fx1, fy1 = bx0, T0 + 0.62 * G, bx1, by1
             for (qx, qy) in yol:
+                if bx0 <= qx <= bx1 and qy >= fy0 and qy <= by1: return 'yol kalenin onunde/altinda (kale yolu ortuyor)'   # N281 G8g: yol sprite'in ARKASINDA kalabilir, onunde/icinde degil
                 dx = max(fx0 - qx, 0, qx - fx1); dy = max(fy0 - qy, 0, qy - fy1)
                 if (dx * dx + dy * dy) ** 0.5 < 113: return 'G8g yol mesafesi'
             return None

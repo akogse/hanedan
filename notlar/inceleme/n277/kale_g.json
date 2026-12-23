@@ -1,32 +1,32 @@
 {
  "stage2_tam": {
-  "kaleMax": 967,
+  "kaleMax": 623,
   "kaleMin": 543,
   "bagli": 815,
-  "sinirlayici": "ayak izi avlu disi"
+  "sinirlayici": "taban avlu disi (<%97)"
  },
  "stage3_tam": {
-  "kaleMax": 1037,
+  "kaleMax": 663,
   "kaleMin": 543,
   "bagli": 514,
-  "sinirlayici": "ayak izi avlu disi"
+  "sinirlayici": "taban avlu disi (<%97)"
  },
  "stage4_tam": {
-  "kaleMax": 829,
+  "kaleMax": 771,
   "kaleMin": 578,
   "bagli": 547,
-  "sinirlayici": "yuva ortusmesi"
+  "sinirlayici": "taban avlu disi (<%97)"
  },
  "stage4_donus": {
-  "kaleMax": 927,
+  "kaleMax": 676,
   "kaleMin": 532,
   "bagli": 503,
-  "sinirlayici": "ayak izi avlu disi"
+  "sinirlayici": "taban avlu disi (<%97)"
  },
  "stage10_donus": {
-  "kaleMax": 844,
+  "kaleMax": 542,
   "kaleMin": 444,
   "bagli": 420,
-  "sinirlayici": "ayak izi avlu disi"
+  "sinirlayici": "taban avlu disi (<%97)"
  }
 }

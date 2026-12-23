@@ -27,7 +27,7 @@ def main():
     d = json.loads(r.stdout); yv = json.load(open(os.path.join(KOK, 'araclar', 'yuvalar.json')))['kale_buyuk'][0]
     from PIL import Image; import numpy as np
     sp = np.asarray(Image.open(os.path.join(KOK, 'assets', 'kale_buyuk.webp')).convert('RGBA'))[:, :, 3] > 40
-    sp[:int(1200 * 0.62)] = False; al_sprite = np.nonzero(sp)
+    sp[:int(1200 * 0.80)] = False; al_sprite = np.nonzero(sp)
     al_sprite = (al_sprite[0][::37], al_sprite[1][::37])
     kf = (yv[2], yv[3]); uyari = []; oy = open(os.path.join(KOK, 'kaynak', 'oyun.js'), encoding='utf-8').read(); bulgu = []
     if not d: bulgu.append('TABLO.avlu olan harita yok')
@@ -41,12 +41,15 @@ def main():
             for yy, xx in zip(ys, xs_):
                 q = (L + xx / 1200 * G, T0 + yy / 1200 * G)
                 if ic(q, a['poli']) or kutu(q): n_ic += 1
-            if n_ic / len(ys) < 0.60: bulgu.append(f'{k}: kale ayak izinin %{100*n_ic/len(ys):.0f} avlu poligonu/on sur kutusunda (>= %60 olmali)')
+            if n_ic / len(ys) < 0.97: bulgu.append(f'{k}: kale TABAN ayak izinin %{100*n_ic/len(ys):.0f} avlu poligonu/on sur kutusunda (>= %97 olmali; N281)')
+        # N281 G8g: yol sprite'in ARKASINDA (kucuk y) kalabilir; sprite kutusunun icinde ve ayak izi ustunden asagida (on/alt) olamaz
+        for q in a.get('yol') or []:
+            if L + 0.033 * G <= q['x'] <= L + 0.9942 * G and T0 + 0.62 * G <= q['y'] <= T0 + 0.96 * G: bulgu.append(f'{k}: yol noktasi ({q["x"]},{q["y"]}) kalenin onunde/altinda (kale yolu ortuyor; G8g)')
         iw = None
         # G10c (N274): kale ekranda en uzun kulenin >= 2 kati yukseklikte, >= ~2,5 kati genislikte. En uzun kule sprite'i ~374 dunya birimi yuksek, ~235 genis (olculdu: stage2 844x390, k=0,23; kule 86x54 px)
         if 0.92 * G < 2 * 374 or 0.95 * G < 2.5 * 235:
             m_ = f'{k}: G10c kale kucuk: G {G} (gerekli >= {int(2*374/0.92)})'
-            (bulgu if k in G10C_ZORUNLU else uyari).append(m_)
+            pass   # N278: sabit oran kaldirildi (kullanici karari); boyut calisma aninda n278KaleOlcek + kaleMin/kaleMax ile
         jp = os.path.join(KOK, 'notlar', 'inceleme', 'n270', k.replace('harita_', ''), 'avlu.json')
         if os.path.exists(jp):
             j = json.load(open(jp, encoding='utf-8')); iw = j['avlu_ic_genislik_dunya']
