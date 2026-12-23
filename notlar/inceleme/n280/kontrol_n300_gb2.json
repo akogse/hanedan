@@ -1,0 +1,20 @@
+{
+ "stage10_tam": {
+  "once": {
+   "yol_ge1": 69.1,
+   "yol_ge2": 61.7,
+   "yol_ge4": 26.7,
+   "min_plaka": 14.4,
+   "n": 12,
+   "menzil_disi": []
+  },
+  "sonra": {
+   "yol_ge1": 88.5,
+   "yol_ge2": 79.8,
+   "yol_ge4": 9.9,
+   "min_plaka": 14.8,
+   "n": 12,
+   "menzil_disi": []
+  }
+ }
+}

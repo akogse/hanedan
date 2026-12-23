@@ -102,18 +102,6 @@
   {
    "no": "G4",
    "image2_px": [
-    215,
-    237
-   ],
-   "sablon_px": [
-    335,
-    296
-   ],
-   "kazanc_pct": 20
-  },
-  {
-   "no": "G5",
-   "image2_px": [
     1136,
     429
    ],
@@ -121,7 +109,19 @@
     1056,
     447
    ],
-   "kazanc_pct": 12
+   "kazanc_pct": 11
+  },
+  {
+   "no": "G5",
+   "image2_px": [
+    573,
+    672
+   ],
+   "sablon_px": [
+    616,
+    637
+   ],
+   "kazanc_pct": 11
   }
  ],
  "avlu_poligon_image2_px": [

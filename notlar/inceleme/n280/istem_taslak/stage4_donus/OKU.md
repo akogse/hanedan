@@ -1,4 +1,4 @@
 # stage4_donus: birlesik tek istem taslagi (N286; ZIP YOK, inceleyen onayi bekler)
-Hukum: SORUNLU. Kirmizi plaka(lar) (yuva no): [11, 3, 8, 2, 4]; yesil yer(ler): [[240, 365], [215, 480], [509, 582], [215, 237], [1136, 429]] (image2 px; kazanc %[53, 45, 32, 20, 12]). Avlu: G815 icin +0 dunya gen, +0 dunya derinlik (g10c_sigma.md; G815 secenegi daha buyuk).
+Hukum: SORUNLU. Kirmizi plaka(lar) (yuva no): [11, 3, 8, 2, 4]; yesil yer(ler): [[240, 365], [215, 480], [509, 582], [1136, 429], [573, 672]] (image2 px; kazanc %[53, 45, 32, 11, 11]). Avlu: G815 icin +0 dunya gen, +0 dunya derinlik (g10c_sigma.md; G815 secenegi daha buyuk).
 Dosyalar: 1_sablon.png (3:2, orta onayli orijinal kucuk, kenarlar bos), 2_isaretli.png (1536x1024 onayli resim + kirmizi/yesil/cyan isaret), istem.txt (EN), isaret.json (koordinatlar), isaretli_onizleme.jpg.
 BIRLESTIRME NOTU: ChatGPT ciktisinda ORTA DUZELTILMIS orta olur (onayli orijinal DEGIL): birlestirmede orta ChatGPT'den alinir (e_birlestir 'orta birebir' kontrolu bu harita icin degisir: yalniz hizalama + dikis + isaret kalintisi 1:1 kontrol), duzeltme disi alanlarin onayliyla farki olculur.

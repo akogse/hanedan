@@ -50,8 +50,8 @@
    "menzil_disi": []
   },
   "sonra": {
-   "yol_ge1": 68.6,
-   "yol_ge2": 51.6,
+   "yol_ge1": 73.3,
+   "yol_ge2": 39.2,
    "yol_ge4": 0.0,
    "min_plaka": 8.2,
    "n": 9,
@@ -70,51 +70,11 @@
    ]
   },
   "sonra": {
-   "yol_ge1": 90.2,
-   "yol_ge2": 67.0,
+   "yol_ge1": 83.9,
+   "yol_ge2": 67.9,
    "yol_ge4": 6.2,
    "min_plaka": 7.7,
    "n": 12,
-   "menzil_disi": []
-  }
- },
- "stage14_tam": {
-  "once": {
-   "yol_ge1": 77.1,
-   "yol_ge2": 47.0,
-   "yol_ge4": 12.8,
-   "min_plaka": 0.0,
-   "n": 12,
-   "menzil_disi": [
-    10
-   ]
-  },
-  "sonra": {
-   "yol_ge1": 89.9,
-   "yol_ge2": 63.2,
-   "yol_ge4": 4.3,
-   "min_plaka": 7.5,
-   "n": 12,
-   "menzil_disi": []
-  }
- },
- "stage7_donus": {
-  "once": {
-   "yol_ge1": 55.5,
-   "yol_ge2": 29.5,
-   "yol_ge4": 0.0,
-   "min_plaka": 0.0,
-   "n": 10,
-   "menzil_disi": [
-    6
-   ]
-  },
-  "sonra": {
-   "yol_ge1": 67.0,
-   "yol_ge2": 36.3,
-   "yol_ge4": 0.0,
-   "min_plaka": 5.9,
-   "n": 10,
    "menzil_disi": []
   }
  },

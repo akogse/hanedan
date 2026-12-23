@@ -11,8 +11,6 @@ TASK (two jobs in ONE pass, output ONE image)
 The corrected illustration stays in the middle of the frame at the same size and position as in Image 1; everything outside the jobs (every other plate, the roads, props, vegetation) stays identical to Image 1/3, repainted only where the jobs require and blended seamlessly.
 Output exactly 1536x1024 pixels (3:2), one PNG, no transparency anywhere, no flat-colour bands.
 
-BRIDGE FOOT TRANSITION: at the road end F (about Image 3 (1150,490), inside the ORANGE rectangle in Image 3 from (1010,482) to (1170,562)) the castle bridge or stairs will meet the ground. Paint the last 60-100 px of the dirt road before F as worn, eroded flagstone paving: soil mixed with stone, ragged scattered edges, the same stone colour and texture as the castle bridge and gate stones; the dirt road must blend softly into this stone (no hard seam, no two different textures meeting along a straight line); the bridge foot will stand ON this paving, so it must look grounded, not stuck on top of the road. Paint ONLY this road-end ground. Do NOT draw any castle, bridge, stairs or gate sprite, and do not move or reshape the road. The orange rectangle is a marking only and must not appear in the result.
-
 FORBIDDEN
 - Any change to the course or width of the roads; leaving any plate that has a red X; plates anywhere except the green rings; leftover red/green/cyan marks, outlines or text; new characters, soldiers, enemies, animals; new buildings or towers other than the courtyard enlargement; text, numbers, logos, watermarks, frames, vignettes; re-lighting, re-colouring or restyling the picture; zooming, cropping or moving the illustration.
 

@@ -36,18 +36,18 @@
    {
     "yuva": 7,
     "yeni": [
-     619,
-     926
+     1267,
+     302
     ],
-    "yeni_hucre": 26
+    "yeni_hucre": 24
    },
    {
     "yuva": 9,
     "yeni": [
-     1195,
-     350
+     211,
+     638
     ],
-    "yeni_hucre": 25
+    "yeni_hucre": 15
    }
   ],
   "kalan_kirmizi": []
@@ -94,18 +94,18 @@
    {
     "yuva": 5,
     "yeni": [
-     1795,
-     638
+     571,
+     38
     ],
-    "yeni_hucre": 38
+    "yeni_hucre": 24
    },
    {
     "yuva": 6,
     "yeni": [
-     811,
-     134
+     235,
+     14
     ],
-    "yeni_hucre": 29
+    "yeni_hucre": 24
    },
    {
     "yuva": 4,
@@ -147,18 +147,18 @@
    {
     "yuva": 2,
     "yeni": [
-     115,
-     -10
+     1843,
+     350
     ],
-    "yeni_hucre": 20
+    "yeni_hucre": 11
    },
    {
     "yuva": 4,
     "yeni": [
-     1843,
-     350
+     787,
+     806
     ],
-    "yeni_hucre": 12
+    "yeni_hucre": 11
    }
   ],
   "kalan_kirmizi": []
@@ -193,17 +193,11 @@
      638
     ],
     "yeni_hucre": 42
-   },
-   {
-    "yuva": 5,
-    "yeni": [
-     1243,
-     926
-    ],
-    "yeni_hucre": 20
    }
   ],
-  "kalan_kirmizi": []
+  "kalan_kirmizi": [
+   5
+  ]
  },
  "stage7_tam": {
   "tasi": [
