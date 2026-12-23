@@ -1,0 +1,497 @@
+{
+ "_aciklama": "s5 (Firtina Tepesi / Simsek Sirti): ONAYLI ilk ziyaret resmi harita05_tam.png ile AYNI arazi ve yol (yol resimden elle izlendi: x=1.5*px, y=1.5*py-240; yaricap>=120 icin sag U-donusu tam yaricapli yay); donus = ayni arazi, yeni guney kolu. Hikaye figursuz (G9b). N246: donus yeni kol 'guney' = alt kenarin SAG kisminden girip kalenin altindan batiya uzun yol, sol alt kavis, kopru oncesi katilir; yuva elle (satir+ikinci sira; arazi katmanlari alt sagi kapatir); bot b12 zirh normalde dusuyor -> yuva_bot_kanit YOK (kroki_oneri_s5_donus.md).",
+ "zemin": [
+  70,
+  66,
+  52
+ ],
+ "ankraj": [
+  -100.0,
+  600.0
+ ],
+ "kale_g": 440,
+ "yuva_n": 12,
+ "yuva_min": 9,
+ "yuva_deneme": 400,
+ "kollar": {
+  "ana": [
+   [
+    2800,
+    950
+   ],
+   [
+    2400,
+    950
+   ],
+   [
+    2250,
+    950
+   ],
+   [
+    2100,
+    950
+   ],
+   [
+    1900,
+    950
+   ],
+   [
+    1700,
+    950
+   ],
+   [
+    1500,
+    950
+   ],
+   [
+    1300,
+    950
+   ],
+   [
+    1125,
+    950
+   ],
+   [
+    992,
+    946
+   ],
+   [
+    960,
+    935
+   ],
+   [
+    932,
+    917
+   ],
+   [
+    908,
+    894
+   ],
+   [
+    890,
+    865
+   ],
+   [
+    879,
+    833
+   ],
+   [
+    875,
+    800
+   ],
+   [
+    879,
+    767
+   ],
+   [
+    890,
+    735
+   ],
+   [
+    908,
+    706
+   ],
+   [
+    932,
+    683
+   ],
+   [
+    960,
+    665
+   ],
+   [
+    992,
+    654
+   ],
+   [
+    1125,
+    650
+   ],
+   [
+    1325,
+    650
+   ],
+   [
+    1340,
+    650
+   ],
+   [
+    1473,
+    646
+   ],
+   [
+    1505,
+    635
+   ],
+   [
+    1534,
+    617
+   ],
+   [
+    1557,
+    594
+   ],
+   [
+    1575,
+    565
+   ],
+   [
+    1586,
+    533
+   ],
+   [
+    1590,
+    500
+   ],
+   [
+    1586,
+    467
+   ],
+   [
+    1575,
+    435
+   ],
+   [
+    1557,
+    406
+   ],
+   [
+    1534,
+    383
+   ],
+   [
+    1505,
+    365
+   ],
+   [
+    1473,
+    354
+   ],
+   [
+    1340,
+    350
+   ],
+   [
+    1140,
+    350
+   ],
+   [
+    940,
+    350
+   ],
+   [
+    715,
+    350
+   ],
+   [
+    655,
+    350
+   ],
+   [
+    188,
+    350
+   ]
+  ]
+ },
+ "arazi": [
+  {
+   "ad": "kale_plato",
+   "tip": "poly",
+   "nokta": [
+    [
+     -288,
+     60
+    ],
+    [
+     715,
+     60
+    ],
+    [
+     715,
+     800
+    ],
+    [
+     -288,
+     800
+    ]
+   ],
+   "renk": [
+    110,
+    100,
+    105
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "dag_ve_gok_ust",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     -240
+    ],
+    [
+     2304,
+     -240
+    ],
+    [
+     2304,
+     45
+    ],
+    [
+     0,
+     45
+    ]
+   ],
+   "renk": [
+    58,
+    50,
+    70
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kaya_alt",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     1005
+    ],
+    [
+     2304,
+     1005
+    ],
+    [
+     2304,
+     1296
+    ],
+    [
+     0,
+     1296
+    ]
+   ],
+   "renk": [
+    62,
+    52,
+    66
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kartal_yuvasi_kayalari",
+   "tip": "poly",
+   "nokta": [
+    [
+     1560,
+     720
+    ],
+    [
+     2304,
+     630
+    ],
+    [
+     2304,
+     1005
+    ],
+    [
+     1560,
+     1005
+    ]
+   ],
+   "renk": [
+    96,
+    90,
+    92
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "gozcu_kulesi_tepesi",
+   "tip": "elips",
+   "nokta": [
+    1842,
+    600,
+    105,
+    93
+   ],
+   "renk": [
+    100,
+    96,
+    90
+   ],
+   "engel": "kacin"
+  },
+  {
+   "ad": "dikili_taslar",
+   "tip": "poly",
+   "nokta": [
+    [
+     1500,
+     -165
+    ],
+    [
+     2055,
+     -165
+    ],
+    [
+     2055,
+     22
+    ],
+    [
+     1500,
+     22
+    ]
+   ],
+   "renk": [
+    90,
+    96,
+    120
+   ],
+   "engel": "plaka"
+  }
+ ],
+ "arazi_en": "a wind-swept heather moor hill under a heavy storm sky: purple heather and grey rock outcrops, a few bent dead trees at the corners, a high mountain horizon, a row of standing stones on the crest at the upper right, and a rocky rise at the lower right with a lone stone watchtower (beacon basket) and eagle nests. The castle's paved courtyard with its stone bridge lies at the lower centre. One broad dirt road climbs the far left side, runs east along the high crest, turns back west through the middle of the moor and curls down and east to the castle's stone bridge.",
+ "yol_en": "ONE road arm enters from outside the picture at the BOTTOM edge near the lower left corner, climbs the far left side of the moor, runs east along the high crest, makes a wide U-turn at the right, runs back west through the middle, curls down around the left and runs east along the bottom of the moor to reach the castle's stone bridge at the lower centre; no junctions, no forks, no crossings",
+ "sablon": "C",
+ "kale_konum": "sol orta",
+ "giris": "sag-alt (donus ana kol), alt kenar sag ikinci kol (donus)",
+ "plaka_marj": 0,
+ "plaka_marj_x": 0,
+ "bant_zorunlu": false,
+ "yuva_tohum_say": 6,
+ "yuva_cv_min": 0.035,
+ "detay_kontrol": true,
+ "giris_ust_alt_kabul": true,
+ "alan_kale_say": true,
+ "kale_kutu_gevsek_px": 40,
+ "kale_kutu_gevsek_gerekce": "N246 karari (5b): bu harita icin kale kutusu kurali gevser: yuva kale sprite opak pikselinden >= 40 px uzakta olmak sartiyla kutu (+-125/60) icine girebilir (ilk ziyaret duzeni gibi: yuva kale yaninda); G8g (yol-kale 60 px) DEGISMEZ",
+ "tam": {
+  "odak": [
+   1740,
+   495,
+   1885,
+   690
+  ],
+  "yol_tr": "Yol alt kenarın sol kısmından girer, sol yandan çıkıp tepe sırtında doğuya gider, sağda U dönüşü yapıp ortadan batıya döner, sola kıvrılıp alt kenarda doğuya akarak alt ortadaki kalenin taş köprüsüne varır."
+ },
+ "donus": {
+  "odak": [
+   1740,
+   495,
+   1885,
+   690
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": "firtina",
+  "an_tr": "firtina gecesi, yangin ve simsek",
+  "an_en": "stormy night, purple lightning, driving rain",
+  "an_en_kisa": "a violent stormy night on a moor ridge, purple lightning on the standing stones, the watchtower burning in the rain",
+  "yer_en": "Thunder Ridge",
+  "hikaye_en": "The same moor ridge on a stormy night, now Thunder Ridge: the lone stone watchtower on its rocky rise burns in the rain, flames roaring in its beacon basket and thick smoke streaming sideways, while purple lightning forks into the ring of standing stones on the crest and sets the heather smouldering. The eagle nests below the tower are empty and scattered, feathers whirling in the wind. The old road still climbs the moor, but this time a second, deeply rutted trail with dropped torch stubs and broken spears enters at the bottom edge at the lower right, climbs a little and bends west to join the bottom run of the road as it zigzags toward the castle's courtyard gate.",
+  "odak_en": "THE BURNING WATCHTOWER on its rocky rise at the right of the middle of the moor, flames roaring from its beacon basket, smoke streaming sideways in the rain, a violet lightning flash lighting the stones and scattering rain across the scene. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Sag ortada kayalik yukseltide yanan gozcu kulesi: isaret sepetinde kukreyen alev, yana akan duman, yagmurda mor simsek isigi.",
+  "ikincil_en": [
+   "LIGHTNING ON THE STANDING STONES at the upper right: a purple fork striking the ring, scorched heather, steam and drifting smoke.",
+   "THE SECOND TRAIL: a muddy deeply rutted track entering at the bottom edge at the lower right, climbing a little and bending west to merge into the bottom run of the road, dropped torch stubs, broken spears and puddles reflecting the lightning along it, clearly visible (the new road arm).",
+   "THE EMPTY EAGLE NESTS on the rocks below the tower, scattered twigs and feathers whirling in the gale, a torn blue-and-gold pennant on a pole beside the road."
+  ],
+  "ikincil_tr": [
+   "sag ustte dikili taslara dusen mor simsek, yanik funda, buhar ve duman",
+   "alt kenarin sag kisminden girip hafif yukselen ve batiya donup ana yolun alt yuruyusune katilan derin tekerlek izli camurlu yeni iz: dusmus mesale kutukleri, kirik mizraklar, simsegi yansitan su birikintileri (yeni yol kolu)",
+   "kulenin altinda bos kartal yuvalari, firtinada savrulan tuy ve dal, yol kenarinda yirtik mavi-altin flama"
+  ],
+  "ozet_tr": "Simsek Sirti: ayni funda sirti, firtina gecesi. Odak: yagmurda yanan gozcu kulesi, yana akan duman, mor simsek. Ikincil: dikili taslara dusen simsek, alt kenardan gelen tekerlek izli yeni iz, bos kartal yuvalari. YENI KOL (G8e): ikinci kol alt kenarin sag kisminden girer, hafif yukselip batiya donerek ana yolun alt yuruyusune katilir. Yol ilk ziyarete gore YILAN (kale solda, kapi sag duvarda). Kale = firtina sprite'i.",
+  "tek_cumle_tr": "Gozcu kulesi yaniyor, simsek dikili taslari vuruyor; bu kez kaleye alt kenarin sagindan gelen karanlik iz de cikiyor.",
+  "isik_en": "Purple lightning flashes and cold storm light from the UPPER LEFT, hard short shadows falling to the lower right (the same as the castle sprite); warm light only at flames.",
+  "video_en": [
+   "purple lightning flickers over the standing stones",
+   "rain falls and heather whips in the wind",
+   "flames flicker in the tower's beacon basket and smoke streams sideways",
+   "the torch stubs on the second trail flicker",
+   "puddles ripple and flash with lightning"
+  ],
+  "video_tr": [
+   "dikili taslarda mor simsek",
+   "yagmur yagar, funda ruzgarda savrulur",
+   "kule sepetinde alev titrer, duman yana akar",
+   "ikinci izdeki mesale kutukleri titrer",
+   "su birikintileri simsekle parlar"
+  ],
+  "kollar_ek": {
+   "guney": {
+    "bas": [
+     [
+      1950,
+      1500
+     ],
+     [
+      1950,
+      1350
+     ],
+     [
+      1950,
+      1190
+     ],
+     [
+      1950,
+      1150
+     ],
+     [
+      1950,
+      1130
+     ],
+     [
+      1947,
+      1095
+     ],
+     [
+      1936,
+      1061
+     ],
+     [
+      1920,
+      1030
+     ],
+     [
+      1897,
+      1003
+     ],
+     [
+      1870,
+      980
+     ],
+     [
+      1839,
+      964
+     ],
+     [
+      1805,
+      953
+     ]
+    ],
+    "katil": 6
+   }
+  },
+  "yol_en": "TWO road arms: the MAIN arm enters at the RIGHT edge near the bottom and zigzags across the moor, west along the bottom, east through the middle (wide U-turn on the left, another on the right) and west along the upper part to the castle courtyard's right gate at the left; the road continues INSIDE the courtyard from the gate toward the keep for about 115 px; the SECOND arm (a new rutted trail) enters at the BOTTOM edge at the lower right, climbs a little and bends west to merge softly into the bottom run of the main road; no other junctions, no crossings",
+  "yol_tr": "İki yol kolu girer: ana kol sağ kenarın alt kısmından girip bozkırda batıya, doğuya, batıya yılan gibi (iki geniş U dönüşüyle) giderek soldaki kale avlusunun sağ kapısına varır; yol kapıdan avlunun içinde kaleye doğru ~115 px devam eder; ikinci kol alt kenarın sağ kısmından girip yükselir ve batıya dönerek ana yolun alt yürüyüşüne katılır."
+ },
+ "yuva_bot_kanit": "bot32 bolum 11+12 (9 yuva, donus, iki kol), 3 tohum: normal --sadece=1,3: bolum 11 dengeli+zirh 29/29 (3/3), bolum 12 dengeli 29/29 (3/3); zorK 1.5: bolum 11 dengeli+zirh 29/29 (3/3), bolum 12 dengeli tohum0 14/29, tohum1 13/29 gecti, tohum2 0/29 dustu (2/3, N254 kabul: zor mod stres testi). Bolum 12 ZIRH stratejisi 0/29 (normal ve zorK, 3/3 dustu): N254 (a) muafiyeti",
+ "zirh_muaf": {
+  "12": "N254 (a): bolum 12 zirh stratejisi muaf; sart normal dengeli 3/3 tohum gecti; zorK1.5 dengeli 2/3 kabul (kroki_oneri_s5_donus.md)"
+ },
+ "kopru": [
+  867,
+  884
+ ],
+ "kale_buyutme": 1.7,
+ "avlu_yasak": true,
+ "avlu_arka": 0.25,
+ "yuva_y_min": 215.0,
+ "yuva_y_max": 770.0,
+ "g10c_not": "N290: s5d.json: donus icin kale_buyutme 1.7, ankraj (-100,600), yilan yol (3 gecis), avlu_yasak, 9 yuva (zirh min 9), avlu% G8b yeniden tanim bekliyor; s5.json (tam) degismedi"
+}
