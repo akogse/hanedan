@@ -90,35 +90,42 @@ GRUPLAR = ['stage1_tam', 'stage2_tam', 'stage3_tam', 'stage4_tam',
            'stage15_tam', 'stage16_tam', 'stage10_donus', 'stage12_donus',
            'stage15_donus', 'stage99_tam', 'kizilay_tam', 'stage4_donus',
            'stage13_tam', 'stage13_donus']
-DUZELTME = {'stage9_tam': ('h09', 'Two build plates move. Each RED X marks an old plate position: remove that plate completely and leave natural ground. Each GREEN RING marks the new position: paint one tower build plate there, the same round stone platform style, size and perspective as the existing plates. The new positions are close to a gravestone/dirt mound: remove the individual gravestones that overlap the ring so the plate sits on flat ground.'),
-            'stage7_tam': ('s7', 'Two build plates are removed. Each RED X marks a plate to delete: remove that plate completely and paint natural ground in its place. No new plate is added anywhere.'),
-            'stage7_donus': ('stage7_donus', 'Two build plates move. Each RED X marks an old plate position: remove that plate completely and leave natural ground. Each GREEN RING marks the new position: paint one tower build plate there, the same round stone platform style, size and perspective as the existing plates. The new positions fall on two green poison pools: remove those pools, leave flat ground, and paint the plate there.'),
-            'stage14_tam': ('stage14_tam', 'Two build plates move and one is removed. Each RED X marks an old plate position: remove that plate completely and leave natural terrain. Each GREEN RING marks a new position: paint one tower build plate there, the same round stone platform style, size and perspective as the existing plates. The new positions sit next to rocks and dry grass: remove the stones and plant pieces under the ring so the plate sits on flat ground. The plate with a red X and no ring is simply deleted.')}
-DUZ_PROMPT = """You are correcting the artwork of a mobile tower-defense battle map (painted fantasy illustration, top-down 3/4 view).
+DUZELTME = {
+ 'stage9_tam': ('h09', 'Harita 9 (graveyard plain under a grey ash sky, before the siege)', 'Two build plates move.', 'Old plate 1 (about x480,y239 in the 1536x1024 image) moves down to about (480,257); old plate 2 (about x1226,y233) moves down to about (1226,259). Remove each RED X plate completely and paint plain natural ground in its place. Paint one new plate inside each GREEN RING.', 'The two new places are close to gravestones and dirt mounds: remove the individual gravestones and loose earth piles that overlap each green ring so every new plate sits on flat ground; do not remove any other gravestone.'),
+ 'stage7_tam': ('s7', 'Harita 7 (burnt forest, looted camp, sunset)', 'Two build plates are removed.', 'The plates under the two RED X marks (about x842,y194 and x993,y193 in the 1536x1024 image) are deleted. Paint natural ground (the same scorched earth, stones and grass as around them) where they stood. NO new plate is added anywhere: the map ends with nine plates.', 'Nothing else is removed; the places of the old plates simply become natural ground.'),
+ 'stage7_donus': ('stage7_donus', 'Harita 7 return (burnt forest, looted camp, moonlight)', 'Two build plates move.', 'Remove each RED X plate completely and paint natural ground in its place. Paint one new plate inside each GREEN RING. The map keeps ten plates.', 'The two green rings fall on two green poison pools: remove those pools from the picture, paint flat ground there, and paint the plates on it. Do not touch the third green pool.'),
+ 'stage14_tam': ('stage14_tam', 'Harita 14 (frozen northern coast, castle on the right)', 'Two build plates move and one is removed.', 'Remove each RED X plate completely and paint natural terrain in its place. Paint one new plate inside each GREEN RING. The red X without a ring is a plate that is simply deleted: paint natural terrain there and add no plate. The map keeps eleven plates.', 'The two new places sit next to rocks and dry grass: remove the stones and plant pieces under each green ring so the plate sits on flat ground.')}
+DUZ_PROMPT = """You are correcting the artwork of a mobile tower-defense battle map (painted fantasy illustration, top-down 3/4 view). Scene: {sahne}.
 
 INPUTS
-- Image 1 (1_resim.png, 1536x1024): the approved map illustration.
-- Image 2 (2_isaretli.png): the same illustration with markings: RED X = a build plate to remove, GREEN RING = where a new build plate must be painted.
+- Image 1 (1_resim.png, 1536x1024, 3:2): the approved map illustration.
+- Image 2 (2_isaretli.png): the same illustration with markings: RED X = a build plate to remove, GREEN RING = where a new build plate must be painted. The marks only show positions; they must not appear in the result.
 
 TASK
-{gorev}
+{ozet}
+{plaka}
+{nesne}
+Each new plate must match the existing plates exactly: the same round stone platform, the same size, the same perspective and top-down 3/4 angle, lit by the same light, with the same shadow direction and weathering as its neighbours.
 
-STRICT RULES
-- Change ONLY the marked places. Everything else must stay identical: composition, camera, roads, castle, props, colours, lighting, atmosphere, resolution (1536x1024, 3:2).
-- Do not add or remove anything that is not marked. Do not leave the red X or green ring marks, or any text, in the result.
-- Result: one PNG, 1536x1024, no transparency.
-- Output file name: {cikti_ad}
+KEEP EVERYTHING ELSE IDENTICAL
+- Composition and framing, camera angle, horizon and sky, roads and paths (not one pixel of their course changes), the castle and its courtyard, every other plate, props, vegetation, water, fog and smoke.
+- Light direction, colour temperature, palette, shadows, contrast and atmosphere stay exactly as in Image 1. Repaint only the small areas around the marks and blend them seamlessly (same brush style, grain and detail level).
+- Output exactly 1536x1024 pixels (3:2), one PNG, no transparency, no borders.
 
-FORBIDDEN: any change to the roads or the castle; new characters, enemies or animals; text, numbers, logos, watermarks; changing the style, colours or lighting of the rest of the picture.
+FORBIDDEN
+- Any change to the roads or the castle; new plates anywhere other than the green rings; leaving or painting over any plate that has a red X; leftover red X or green ring marks, or any outline, glow or text from the markings.
+- New characters, soldiers, enemies, animals; new buildings, towers or structures; text, numbers, logos, watermarks, frames, vignettes; re-lighting, re-colouring, sharpening or restyling of the rest of the picture; zooming, cropping, shifting or re-composing.
+
+OUTPUT FILE NAME: {cikti_ad}
 """
 def duzeltme_uret(T, key, sira):
-    d_ad, gorev = DUZELTME[key]; dd = os.path.join(KOK, 'notlar', 'inceleme', 'duzeltme_paketi_2', d_ad); png = [f for f in os.listdir(dd) if f.endswith('isaretli.png')][0]
+    d_ad, sahne, ozet, plaka, nesne = DUZELTME[key]; dd = os.path.join(KOK, 'notlar', 'inceleme', 'duzeltme_paketi_2', d_ad); png = [f for f in os.listdir(dd) if f.endswith('isaretli.png')][0]
     tb = T['harita_' + key]; I = Image.open(os.path.join(KOK, 'assets', tb['img'] + '.webp')).convert('RGB'); L = I.resize((I.width // 2, I.height // 2), Image.LANCZOS) if I.width >= 2400 else I
     ad = haritaNN(key); ud = os.path.join(KOK, 'teslim', 'e_paketi_v2', 'kullanici', '%02d_%s_duzeltme' % (sira, ad)); os.makedirs(ud, exist_ok=True)
     L.save(os.path.join(ud, '1_resim.png')); M = Image.open(os.path.join(dd, png)).convert('RGB')
     if M.size != L.size: M = M.resize(L.size, Image.LANCZOS)
     M.save(os.path.join(ud, '2_isaretli.png'))
-    open(os.path.join(ud, 'istem.txt'), 'w', encoding='utf-8').write(DUZ_PROMPT.format(gorev=gorev, cikti_ad=ad + '_duzeltilmis.png')); print(key, 'duzeltme', sira, L.size, M.size)
+    open(os.path.join(ud, 'istem.txt'), 'w', encoding='utf-8').write(DUZ_PROMPT.format(sahne=sahne, ozet=ozet, plaka=plaka, nesne=nesne, cikti_ad=ad + '_duzeltilmis.png')); print(key, 'duzeltme', sira, L.size, M.size)
 if __name__ == '__main__':
     T = E.tablo(); ks = [x for x in sys.argv[1:] if not x.startswith('--')]
     if '--duzeltilmis' in sys.argv:   # E, duzeltme ONAYLANDIKTAN sonra: --duzeltilmis ANAHTAR ONAYLI_DUZELTILMIS_1536x1024.png SIRA

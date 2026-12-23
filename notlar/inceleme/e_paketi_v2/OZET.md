@@ -64,3 +64,10 @@ Tek istemde hem duzeltme hem genisletme istenirse ChatGPT ortayi yeniden cizer; 
 
 ## ZIP HAZIR grup 1
 stage1_tam, stage2_tam, stage3_tam, stage4_tam (onizleme: `notlar/inceleme/e_paketi_v2/<harita>/sablon_onizleme.jpg`).
+
+## ZIP HAZIR video 4 (N267)
+`teslim/video_paketi_4.zip` (12,6 MB): klasorler `01_harita11_tam`, `02_harita06_donus`, `03_harita07_donus`, `04_harita15_donus`; her birinde `1_baslangic_karesi.png` (onayli boyali 1536x1024 ORIJINAL, genisletilmemis; video orta alanda kalir), `2_maske.png`, `OKU.txt` (adimlar, kurallar, kontrol listesi, EN istem, "Videoyu su adla kaydet: haritaNN_..._video" satiri; donus adlari harita11_tam.mp4, harita06_donus.mp4, harita07_donus.mp4, harita15_donus.mp4) + `BENI_OKU.txt`. Eski `teslim/video_s11t|s6d|s7d|s15d.zip` iceriklerinden (N228/N231 kurallari, video_zip_yap.py ile uretilmis) yeniden paketlendi.
+UYARI: h07d (stage7_donus) duzeltme (paket 25) ile resmi degisecek: duzeltme onaylaninca bu videonun baslangic karesi yenilenip video yeniden alinmali; videoyu duzeltmeden ONCE uretmek bosa gidebilir (o zaman 03 klasorunu atla).
+
+## Duzeltme istemleri (paket 23-26) guncellendi
+`istem.txt`: Ingilizce, tam: sahne, girdiler, gorev, plaka tasima/kaldirma ayrintisi, kaldirilacak nesne (`kaldirilacak_nesne`), yeni plaka halkasi, ayni isik/perspektif, "geri kalan her sey ayni kalsin" listesi, YASAK listesi (yol/kale degisimi, isaret kalintisi, yeni karakter/yapi, yeniden isiklandirma vb.), cikti adi `<harita>_duzeltilmis.png`. Uretim: `araclar/e_paketi_v2.py --kullanici 6`.
