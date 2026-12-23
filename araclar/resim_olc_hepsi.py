@@ -58,6 +58,7 @@ def sid_secim(no, tur):
         if v['s'] and no in v['s']:
             for k, w in S.items():
                 if w['d'] == f: return k, {f: [x for x in v['s'] if x != no][0]}
+    if os.environ.get('OLC_SID_ZORLA'): return int(os.environ['OLC_SID_ZORLA']), {}   # N250: cataldan donmeyen donus resmi (s7d/s15d): olcum icin tam harita sid'i
     raise SystemExit('dönüş harita %d için çatal yok (yalnız çatal haritalarının dönüşü olur)' % no)
 
 # ---------- kılavuz (kroki) ----------

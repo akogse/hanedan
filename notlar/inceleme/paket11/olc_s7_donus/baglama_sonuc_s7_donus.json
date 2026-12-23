@@ -1,0 +1,47 @@
+{
+ "ad": "s7_donus",
+ "anahtar": "harita_stage7_donus",
+ "tuval": "21x9",
+ "sid": 13,
+ "adimlar": {
+  "1 resimden": "tamam (0s)",
+  "4b bos_zemin_oran": "tamam (0s)",
+  "1b giris_kenar_px": "tamam (0s)",
+  "3 yapilabilirlik": "tamam (0s)",
+  "4 resim denetimi": "tamam (0s)",
+  "5 fark": "tamam (0s)",
+  "8 kale tint": "tamam (14s)"
+ },
+ "bos_zemin_oran": {
+  "tum": 3.4,
+  "merkez": 3.0,
+  "yan": 4.8,
+  "uyari": false
+ },
+ "giris_kenar_px": {
+  "ust": {
+   "baslangic_px": [
+    0.0,
+    782.0
+   ],
+   "yol_ucu_px": [
+    0.0,
+    792.0
+   ],
+   "kenar_px": 0.0,
+   "red": false
+  },
+  "alt": {
+   "baslangic_px": [
+    900.0,
+    -15.0
+   ],
+   "yol_ucu_px": [
+    883.3,
+    38.6
+   ],
+   "kenar_px": 38.6,
+   "red": true
+  }
+ }
+}
