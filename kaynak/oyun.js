@@ -13806,6 +13806,7 @@ var DUNYA_G = { sw: 1536, sh: 1024, cw: 1180, ch: 664, y: 210, x: [356, 0] },
 // N270 (G10b): kale sprite'i boyali avlunun ICINDE; ?avlu=0 eski (yol ucu = kopru ayagi) yerlesim
 // N278: kale GORSELININ boyu calisma aninda o ekranin gercek sinirlarindan hesaplanir (oyun mantigi degismez: kapi, yol, can, hedef sabit; yalniz sprite olcegi).
 // Saf fonksiyon (node birim testi + araclar/n277_kale_ara.py ayni formulu dogrular). Tasarim birimi (H=1080). ?kale_dyn=0 kapatir.
+var N291 = { giris40Kapali: new URLSearchParams(location.search).get("giris40") === "0", giris: +(new URLSearchParams(location.search).get("giris_px") || 40), kapali: new URLSearchParams(location.search).get("dusman_oku") === "0", alfa: +(new URLSearchParams(location.search).get("do_a") || 0.9), dy: +(new URLSearchParams(location.search).get("do_y") || 4) };
 var N278 = { kapali: new URLSearchParams(location.search).get("kale_dyn") === "0", seritEski: new URLSearchParams(location.search).has("serit_eski") };
 function n278KaleOlcek(F, KF, W, H, z, vx, vy, MU, MA, canvasH, kmin, kmax) {
   // kale sprite opak sinir kutusu (bayrak dahil, 4 hava varyantinin birlesimi), 1200 tuvale oranli
@@ -20689,7 +20690,26 @@ class ws {
     ((this.x = l.x),
       (this.y = l.y),
       (this.scale = t.scale ?? (t.boss ? 1 : t.id === "wolf" ? 0.78 : 0.8)),
-      (this.view = this.buildView()));
+      (this.view = this.buildView()),
+      this.n291Kur());
+  }
+  // N291: dusman okunurlugu: govdenin arkasinda ince koyu siluet (preFX glow degil: 60 dusmanda fps 75->50 dustu); ?dusman_oku=0 kapatir
+  n291Kur() {
+    if (N291.kapali || !this.body || !this.body.texture || !this.walkAnim) return;
+    let b = this.body;
+    this.kontur = [[-1, 0], [1, 0], [0, -1], [0, 1]].map((d) => {
+      let k = this.scene.add.sprite(0, 0, b.texture.key, b.frame.name);
+      (k.setTintFill(0x000000).setAlpha(N291.alfa), (k.n291d = d), this.view.addAt(k, this.view.getIndex(b)));
+      return k;
+    });
+  }
+  n291Esle() {
+    let b = this.body;
+    if (!b) return;
+    for (let k of this.kontur) {
+      if (k.texture.key !== b.texture.key || k.frame.name !== b.frame.name) k.setTexture(b.texture.key, b.frame.name);
+      (k.setOrigin(b.originX, b.originY), k.setScale(b.scaleX, b.scaleY), k.setPosition(b.x + k.n291d[0] * N291.dy, b.y + k.n291d[1] * N291.dy), k.setAngle(b.angle));
+    }
   }
   get boss() {
     return !!this.def.boss;
@@ -20844,6 +20864,17 @@ class ws {
     let n = this.view;
     if (this.scene.n275Solma && this.alive !== !1) {
       let f = this.dist < 150 ? Math.max(0, Math.min(1, (this.dist - 15) / 120)) : 1;
+      // N291: giris portre halkasindan en az 40 ekran px uzakta gorunmeye baslasin (alpha ekran uzakligina gore; ?giris40=0 kapatir)
+      if (!N291.giris40Kapali && this.dist < 600) {
+        let sc = this.scene,
+          cm = sc.cameras.main,
+          v = cm.worldView,
+          cv = sc.game.canvas,
+          kk = (cm.zoom * cv.clientWidth) / sc.scale.width,
+          hk = cv.clientHeight / 1080,
+          sd = Math.hypot((this.x - v.x) * kk - 153 * hk, (this.y - v.y) * kk - 930 * hk) - 140 * hk;
+        f = Math.min(f, Math.max(0, Math.min(1, (sd - N291.giris) / 50)));
+      }
       if (f !== this.n275f) ((this.n275f = f), n.setAlpha(f));
     }
     if (
@@ -20894,6 +20925,7 @@ class ws {
             : 16777215;
     let beyaz = !t.frozen && this.hitFlash > 0.1;
     if (this.body) beyaz ? this.body.setTintFill(16774368) : this.body.setTint(o === 16777215 ? this.baseTint : o);
+    this.kontur && this.n291Esle();
     if ((this.legs.forEach((l) => (beyaz ? l.setTintFill(16774368) : l.setTint(o))), this.eliteRing))
       this.eliteRing.setAlpha(0.6 + Math.sin(this.walkT * 0.7) * 0.3);
   }
