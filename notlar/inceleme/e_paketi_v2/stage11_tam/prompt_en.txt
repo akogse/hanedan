@@ -14,7 +14,7 @@ HOW TO CONTINUE
 - Horizon: the horizon line continues at the same height; the sky gradient continues upward; far hills keep the same scale.
 - Brush and texture: same painterly style, same level of detail, same grain; no blur, no smeared fill, no mirrored or repeated copies of existing objects.
 - Perspective: same camera angle and scale as the illustration; objects further out do not get bigger.
-- Edge specifics for this map: LEFT edge: two roads (about 21% and 70% down) touch the edge: continue both. RIGHT edge: the cobblestone plaza with its low stone wall (about 38-58% down) touches the edge: continue the paving naturally, no new buildings; dark forest elsewhere.
+- Edge specifics for this map: LEFT edge: two roads (about 21% and 70% down) touch the edge: continue both; tombstones and a large bare dead tree (about 30-55% down) also touch the edge: continue the graveyard and the tree naturally. RIGHT edge: the cobblestone plaza with its low stone wall (about 38-60% down) touches the edge: continue the paving naturally, no new buildings; a large bare dead tree and dark forest, fog elsewhere.
 
 OUTPUT FILE NAME: harita11_tam_genis.png
 

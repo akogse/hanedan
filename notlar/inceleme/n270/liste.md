@@ -104,3 +104,22 @@ Kapi agzi merkezi bu turda resimde 1:1 yeniden olculdu (koordinat izgarali kirpm
 Ayak izi: kale sprite alt %38 (taban) ve alt %65 (genis) alfa piksellerinin avlu_poligon_dunya icinde orani; ikisi >=0.60, sprite tamami resim icinde (12 dunya pay), kapiya uzaklik <=0.6 G. Isaretli kareler: notlar/inceleme/n270/<harita>/kale_oneri_isaretli.jpg (yesil=avlu poligonu, camgobegi=kapi, kirmizi=kopru ayagi, yari seffaf=onerilen kale).
 Not: avlu.json kale_oneri_olcum alani araclar/n270_kale.py ile yazilir; n270_avlu.py yeniden calisirsa n270_kale.py de yeniden calistirilmali.
 stage7_donus kapi merkezi (280,334) w44: maske doluluk 11 %.
+
+## N274 kapi gecidi seridi (oyun-testi tanimi: son yol noktasi -> kapi merkezi, 8 birim yaricapli serit, maske opak orani <%15)
+Oyun-testi sayilari aynen yeniden uretildi (40/36/47/88/61/25/61/79/31/66): ../serit.py avlu_kilit.py ile ayni hesap. NEDEN: maske gecidi ORTMUYOR (gecit zemini acik); eski yol son noktasi on sur/pilonun OTE tarafindaydi, kapi merkezine giden dogru pilon+sura carpiyordu. Kapi merkezi dogru (+-5 birim).
+| harita | eski serit % | yeni serit % | yeni yol son noktasi (dunya) | ara nokta onerisi (mevcut yol ucundan sonra) | mevcut yol ucundan yeni uca dogru opak % |
+|---|---|---|---|---|---|
+| stage5_tam | 40 | 5 | [881.9, 900.5] | [[931.9, 1010.5], [891.9, 1000.5], [881.9, 980.5]] | 72 |
+| stage6_tam | 36 | 7 | [2208.1, 571.4] | [[2160.0, 591.4], [2170.0, 571.4], [2190.0, 561.4]] | 63 |
+| stage7_tam | 47 | 0 | [148.8, 276.1] | - | 0 |
+| stage6_donus | 88 | 7 | [2251.2, 550.2] | - | 52 |
+| stage7_donus | 61 | 7 | [137.4, 277.8] | - | 0 |
+| stage10_tam | 25 | 0 | [1937.4, 542.2] | - | 0 |
+| stage11_tam | 61 | 6 | [1905.8, 679.7] | [[1915.8, 699.7]] | 33 |
+| stage14_tam | 79 | 0 | [1642.0, 820.5] | - | 0 |
+| stage15_tam | 31 | 6 | [2005.9, 728.8] | [] | 34 |
+| stage15_donus | 66 | 0 | [2018.6, 396.4] | [] | 82 |
+
+1:1 kirpmalar: notlar/inceleme/n270/<harita>/serit_kontrol.jpg (serit camgobegi=yeni, turuncu=eski; kirmizi=kapi merkezi, yesil=yeni yol ucu, beyaz cizgi = mevcut yol ucundan yeni uca onerilen yol).
+Uyari: stage5/6/11 mevcut yol ucu zaten yanlis yerde (stage5_tam: on pilonun saginda cimde, gercek toprak yol solda); ara noktalarla zemin uzerinden gecit onerildi. stage6_donus: merdiven koridoru ~16-19 birim genis (serit 16 birim), yeni uca giden ikinci ayak %41 opak: yeni yol ucu merdiven kovasinda tek nokta olarak kullanilmali, dusman kisa bir kisimda pilon arkasinda gorunmeyebilir. stage14_tam: giris duvarin SOL ucu acik (yol soldan duz gelir), yeni uc kapinin 110 birim solunda.
+Maske DEGISMEDI (gecit zaten acik); yalniz yol ucu/ara nokta onerisi.

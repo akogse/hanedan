@@ -14,7 +14,7 @@ HOW TO CONTINUE
 - Horizon: the horizon line continues at the same height; the sky gradient continues upward; far hills keep the same scale.
 - Brush and texture: same painterly style, same level of detail, same grain; no blur, no smeared fill, no mirrored or repeated copies of existing objects.
 - Perspective: same camera angle and scale as the illustration; objects further out do not get bigger.
-- Edge specifics for this map: LEFT edge: a faint snow path (about 55% down) touches the edge: continue it. RIGHT edge: waterfall and snow, no structures.
+- Edge specifics for this map: LEFT edge: a faint brown snow path (about 52% down, curving away from the edge) touches the edge: continue it. RIGHT edge: an icy waterfall cliff (top, about 0-40% down) and a wide flat brown gravel clearing (about 41-73% down) touch the edge: continue the clearing and the cliff naturally; snowy pines and rocks below; no structures.
 
 OUTPUT FILE NAME: harita03_donus_genis.png
 

@@ -191,8 +191,8 @@
   654
  ],
  "yol_son_waypoint_oneri": [
-  1905.8,
-  618.0
+  1937.4,
+  542.2
  ],
  "yol_uzunluk_degisimi_dunya": 45.5,
  "yol_not": "son waypoint kapi dis noktasina tasinir/eklenir; kale yeri degisince yol uzunlugu degisir -> bot kanitu gerekir",
@@ -216,5 +216,21 @@
   ],
   "derinlik_not": "kale ve dusmanin USTUNE (depth > kale), video maskesinin ALTINA/USTUNE gore arka planla ayni konum",
   "kapi_agzi": "maskeden cikarilmis (kapi acik)"
+ },
+ "yol_son_waypoint_oneri_serit": [
+  1937.4,
+  542.2
+ ],
+ "yol_son_waypoint_oneri_eski": [
+  1905.8,
+  618.0
+ ],
+ "serit_olcum": {
+  "tanim": "son yol noktasi->kapi merkezi, 8 birim yaricapli serit, maske opak orani (araclar/avlu_kilit.py ile ayni)",
+  "eski_opak_pct": 25,
+  "yeni_opak_pct": 0,
+  "mevcut_yol_ucundan_yeni_uca_opak_pct": 0,
+  "neden": "eski yol ucu on surun/pilonun OTE tarafindaydi: dogru kapi merkezine giden dogru pilon+sura carpiyordu; gecit zemini maskede zaten acik",
+  "duzeltme": "yol son noktasi gecit zemininde (yeni_yol_son) ve kapi merkezine acik dogru; maske degismedi"
  }
 }
