@@ -51,6 +51,7 @@
   "video_genislik_dunya": 2880.0,
   "video_x_kayma_px_mantiksal": 212
  },
+ "kenar_gozle": "GOZLE: sol kenarda yatay yol (y~%70) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda kale duvari/kapi kenara degiyor: dogal devam/bitis, yeni yapi yok.",
  "yol_dis_kenar": [
   {
    "taraf": "sol",

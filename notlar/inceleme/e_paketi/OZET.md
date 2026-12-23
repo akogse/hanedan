@@ -1,0 +1,27 @@
+# E paketi OZET (B+ zoom 0,8: yan serit ASLA gorunmesin; N264)
+
+DUZELTME (e_hesap.md N261): oradaki "1050 resim px = 240" YANLIS. Resim px = dunya birimi x resim_genisligi / G.w (resim G.w kadar gerilir). 1536 px genisligindeki boyali resimlerde 12,5 % = 192 px; ex/genis resimlerde (stage1_tam_genis 1918 px) 240 px. Asagida her haritanin kendi px degeri var.
+
+Olcu: B+ acilis zoom = zc*0,8 (zc = max(W/G.w, H/G.h)); gorunen dunya genisligi V = W/zoom; ekranlar 844x390, 667x375, 1050x450, 21:9 (1000x430), en genis 2,33:1. Yan genisleme = max(gerekli*1,10; (Vmax+40-G.w)/2). Kod kapisi: yeni G.w >= Vmax+40.
+
+| harita | video | yan dunya | yan px | yeni tuval px | 844x390 gerekli yan | 667x375 | 1050x450 | 21:9 | Vmax | yeni G.w | kapi | orta fark | yol/yapi kenara dayanir (gozle) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| stage1_tam | var | 396 | 264 | 2446x1278 | 359.6 | 359.6 | 359.6 | 359.6 | 3596.2 | 3669.0 | OK | 0 | GOZLE: sol kenarda alt yol (y~%69) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda kale duvari/kapi ke |
+| stage2_tam | var | 397 | 212 | 1960x1024 | 360.0 | 360.0 | 360.0 | 360.0 | 3600.0 | 3675.0 | OK | 0 | GOZLE: sol kenarda yatay yol (y~%70) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda kale duvari/kapi  |
+| stage3_tam | var | 397 | 212 | 1960x1024 | 360.0 | 360.0 | 360.0 | 360.0 | 3600.0 | 3675.0 | OK | 0 | GOZLE: sol kenarda yol (y~%26) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda kale kenara degiyor: do |
+| stage4_tam | var | 397 | 212 | 1960x1024 | 360.0 | 360.0 | 360.0 | 360.0 | 3600.0 | 3675.0 | OK | 0 | GOZLE: sol kenarda yol yok (orman, dere ic tarafta). Sag kenarda kale duvari/meydan kenara degiyor: dogal deva |
+| stage5_tam | var | 397 | 212 | 1960x1024 | 360.0 | 360.0 | 360.0 | 360.0 | 3600.0 | 3675.0 | OK | 0 | GOZLE: sol kenarda yol alt kosede (y~%90) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda yol yok. |
+| stage6_tam | var | 397 | 212 | 1960x1024 | 360.0 | 360.0 | 360.0 | 360.0 | 3600.0 | 3675.0 | OK | 0 | GOZLE: sol kenarda ahsap iskele/koprü (y~%27) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda tas meyd |
+| stage7_tam | var | 397 | 212 | 1960x1024 | 360.0 | 360.0 | 360.0 | 360.0 | 3600.0 | 3675.0 | OK | 0 | GOZLE: sol kenarda alt yol (y~%78) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda yol ic tarafta (ken |
+| stage8_tam | var | 317 | 212 | 1960x1024 | 288.0 | 288.0 | 288.0 | 288.0 | 2880.0 | 2940.0 | OK | 0 | GOZLE: sol kenarda iki yol (y~%44 ve %75) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda genis meydan |
+
+Toplam 8 harita. Hicbir haritada genisleme gereksiz degil (en dar: ex=0 haritalar 317 dunya birimi, digerleri ~397).
+
+## Video / maske
+Videolu haritalarda canli katman orta alanda kalir; video YENIDEN YAPILMAZ. Ama kod (ex/ey/vOy'li haritalarda tabloVideo: vx=G.x, vw=G.w) videoyu tum G'ye gerer: genisleyince bozulur. Kural: video ve maske `vx = G.x + pad_dunya`, `vw = eski G.w` (pad_dunya: her haritanin genislesme.json > video_maske.video_x_kayma_dunya). ex/ey/vOy'siz haritalarda video zaten yalniz orta alana oturur (etkilenmez). Kod degisikligini oyun-testi kolu yapacak.
+
+## Dikey pay
+Genisleme yalniz yatay: tuval yuksekligi onayli resimle ayni. 1050x450 / 0,8'de dikey pay en cok 3 dunya birimi (stage1_donus, stage2_donus, stage10_donus, stage13_donus), kabul.
+
+## Donus kontrolu
+`araclar/e_orta_kontrol.py <gelen.png> <onayli.png> <yan_px>`: kayma <= 0,5 px, orta ort. fark <= 2, yanlar bos/duz renk degil, seffaf degil.

@@ -4,6 +4,7 @@ GOREV: Resim 2'yi 1960x1024 px tek PNG olarak tamamla. YALNIZ SOL VE SAG KENAR b
 Yeni yan seritler mevcut arazinin dogal devami olsun: ayni isik yonu, ayni renk paleti, ayni firca dokusu, ayni ufuk cizgisi, ayni sis/duman/kar/yagmur yogunlugu ve atmosfer. Kenardaki kaya, agac, cit, su, bina duvari gibi seyler dista dogal sekilde surer.
 YASAK: yeni yol, kule plakasi, yuva, kale, bina, figur, karakter, yazi, logo, cerceve, vinyet, simetri aynalama; bos yan bant, beyaz/seffaf serit.
 - Yol sol kenara dayaniyor (giris, dunya y~-18): yeni seritte yol DIS KENARA KADAR ayni genislik ve renkte surmeli, kesilmemeli.
+- GOZLE: sol kenarda yol (y~%26) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda kale kenara degiyor: dogal devam/bitis, yeni yapi yok.
 - Onayli resimde bir yol/su/ucurum sol veya sag kenara degiyorsa, o yapi yeni seritte dis kenara kadar ayni genislikte surmeli (kesilmemeli).
 Cikti: 1960x1024 px, tek PNG, kenarda seffaflik ya da duz renk bant yok.
 

@@ -56,6 +56,8 @@ def uret(T, VID, key):
         yp = round((p[1] + (tb['ey'] * h['k'] if tb['ey'] else 0) + 0) / h['G_h'] * Hi) if False else round(((p[1] + 160 * h['k'] * 0) ) / 1.0)
         kenar_txt += f"- Yol {taraf} kenara dayaniyor ({nm}, dunya y~{round(p[1])}): yeni seritte yol DIS KENARA KADAR ayni genislik ve renkte surmeli, kesilmemeli.\n"
     vid = img.replace('tablo_', '', 1) in VID or key.replace('harita_', '') in VID; gv = bool(tb['ex'] or tb['ey'] or tb['vOy'] is not None)
+    notf = os.path.join(KOK, 'araclar', 'e_kenar_notlari.json'); nt = json.load(open(notf, encoding='utf-8')).get(ad, '') if os.path.exists(notf) else ''
+    if nt: kenar_txt += '- ' + nt + '\n'
     istem = f"""{ad} - GENISLETME ISTEMI
 Eklenen resim 1 (1_onayli_resim.png, {Wi}x{Hi}) bir mobil kule savunma oyununun ONAYLI savas haritasidir. Resim 2 (2_sablon_yeni_tuval.png, {canvas_w}x{Hi}) ayni resmin yeni tuvalde ORTALANMIS halidir; sol ve sag {px} px SEFFAF/BOS (2b_sablon_isaretli.png: bos yanlar magenta). Resim 3 (3_yan_kirpma_referansi.png) onayli resmin sol (solda) ve sag (sagda) kenar seritleridir: doku ve renk referansi.
 GOREV: Resim 2'yi {canvas_w}x{Hi} px tek PNG olarak tamamla. YALNIZ SOL VE SAG KENAR boyanir. ORTA ALAN (onayli resim) PIKSEL PIKSEL AYNI kalir: orada hicbir sey degistirilmez, yeniden cizilmez, kaydirilmaz, olceklenmez. Ust ve alt kenara dokunma.
@@ -72,7 +74,7 @@ ENGLISH: Complete image 2 ({canvas_w}x{Hi}). Paint ONLY the left and right edges
               ekranlar=h['ekranlar'], gorunen_dunya_Vmax=h['Vmax'], kapi_kontrol=dict(tuval_g_w_ge_Vmax_plus_40=bool(yeniG >= h['Vmax'] + KAPI), yeniG=round(yeniG, 1), gereken=h['Vmax'] + KAPI),
               orta_alan_max_piksel_farki=fark, video_var=bool(vid), video_gv_kipi=gv,
               video_maske=dict(yeniden_yapilmaz=True, not_='canli katman ortada kalir: video+maske TB.eGen kadar kaydirilir; oyun.js tabloVideo: vx = G.x + pad_dunya, vw = eski G.w (kod degisikligi E paketi uygulamasinda); G.x, G.w yeni tuvale gore' if vid else 'video yok', video_x_kayma_dunya=round(pad_w, 1), video_genislik_dunya=w_old, video_x_kayma_px_mantiksal=px) if vid else None,
-              yol_dis_kenar=[dict(taraf=a, tur=b, dunya_xy=c) for a, b, c in kenar], dikey_pay_dunya_1050x450=round(max(0, (1080 / (max(2520 / h['G_w'], 1080 / h['G_h']) * TABAN) - h['G_h']) / 2), 1))
+              kenar_gozle=nt, yol_dis_kenar=[dict(taraf=a, tur=b, dunya_xy=c) for a, b, c in kenar], dikey_pay_dunya_1050x450=round(max(0, (1080 / (max(2520 / h['G_w'], 1080 / h['G_h']) * TABAN) - h['G_h']) / 2), 1))
     json.dump(js, open(os.path.join(d, 'genislesme.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     zd = os.path.join(KOK, 'teslim', 'e_paketi'); os.makedirs(zd, exist_ok=True); zp = os.path.join(zd, ad + '_e.zip')
     tmp = {'1_onayli_resim.png': L, '2_sablon_yeni_tuval.png': sab, '2b_sablon_isaretli.png': isar, '3_yan_kirpma_referansi.png': ref}
