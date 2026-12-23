@@ -31,3 +31,7 @@ Kaynak: resim kolu n270_kale_sinir.py çıktısı, n270-avlu-olcum 9274a3f6 (avl
 
 ## G_hedef (kol C n277/g_hedef.md, n270-avlu e18cc5f1)
 G_hedef 340 (üst); G_max/G_hedef 1000/340=2,94: AVLU GENİŞLETME GEREKMEZ. Yuva 8 yeni konumu (1888,850) kale kutusu dışı (kol C). Maden plakaları 20 ve 22 (mines 0 tabanlı [19,21]) kale kutusunda, yerinde bırakıldı.
+
+
+## AVLU SATIRI KESİN (kol B, N288 final)
+G_hedef YOK/340 (üst) ve avlu yok, tavan 1000 -> avlu genişletme GEREKMEZ. (2059,494) ve diğer eski yeşiller kale sprite alanında (ankraj 1892,574): geçerli yeşil listesinden ÇIKARILDI; yuva 8 -> (1888,850).

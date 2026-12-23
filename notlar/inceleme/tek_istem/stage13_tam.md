@@ -31,3 +31,7 @@ Kaynak: resim kolu n270_kale_sinir.py çıktısı, n270-avlu-olcum 9274a3f6 (avl
 
 ## G_hedef (kol C n277/g_hedef.md, n270-avlu e18cc5f1)
 G_hedef YOK (G=300 bile sığmıyor: F üst/kenar/plaka sınırında); G_max/G_hedef -: AVLU GENİŞLETME EVET (konum/avlu). Avlu harita üstünde; konum düzeltmesi resim kolu/kol C ile karara bağlanacak.
+
+
+## AVLU SATIRI KESİN (kol B, N288 final)
+G_hedef YOK (G=300 bile sığmıyor: kale F harita üst sınırında/kenarda/plaka sınırında). Mevcut avlu iç 356 x 125 (G300 için 270 x 99 yeter) ama konum yanlış: avlu harita üstünde, kale ayak noktası ve yasak üst HUD pay (8 px) yüzünden G tavanı düşük. Ölçü hesaplanamaz; KONUM düzeltmesi gerekir (avlu aşağı ya da kale F aşağı); karar resim kolu + kol C. Kart sonucu: E + avlu genişletme/konum aynı istemde. h13d (360) aynı durum.

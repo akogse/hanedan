@@ -31,3 +31,7 @@ Kaynak: resim kolu n270_kale_sinir.py çıktısı, n270-avlu-olcum 9274a3f6 (avl
 
 ## G_hedef (kol C n277/g_hedef.md, n270-avlu e18cc5f1)
 G_hedef 885 (alt); G_max/G_hedef 1000/885=1,13: AVLU GENİŞLETME GEREKMEZ. 
+
+
+## AVLU SATIRI KESİN (kol B, N288 final)
+G_hedef 885 (alt), G_max 1000: oran 1,13 -> avlu genişletme GEREKMEZ.

@@ -31,3 +31,7 @@ kale_sinir (n270-avlu-olcum 9274a3f6) ile uyumlu: kartta yazan G_max aynı.
 
 ## G_hedef (kol C n277/g_hedef.md, n270-avlu e18cc5f1)
 G_hedef 1030 (üst); G_max/G_hedef 840/1030=0,82: AVLU GENİŞLETME EVET. Ölçü/yön (sur, kapı yeri) resim kolunun avlu poligonundan G_hedef için hesaplanacak (önceki +N ölçüleri G700 içindi).
+
+
+## AVLU SATIRI KESİN (kol B, N288 final)
+G_hedef 1030; ihtiyaç G = 0,9 x 1030 = 927; ayak izi 0,90G = 834 genişlik, derinlik 0,33G = 306. Mevcut avlu iç 638 x 390. EKSİK: genişlik +196, derinlik +0. yön: avlu sağ resim kenarında kesik -> E sağ bandı (288 birim) avluyu sağa taşır; +196 genişlik E bandı içinde kalır; derinlik yeterli (390 >= 306).
