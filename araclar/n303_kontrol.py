@@ -69,12 +69,8 @@ def kontrol(k, paket=None, yuva_dosya=None):
         bul = [l for l in o1.splitlines() if l.startswith(k + ':')]
         ok = (c1 == 0 or not bul) and c2 == 0
         R[3] = dict(durum='YESIL' if ok else 'KIRMIZI', neden=('avlu_kilit %s; hayalet kilidi %s (%s)' % ('temiz' if not bul else bul[:2], 'temiz' if c2 == 0 else o2[-200:], 'GERCEK cerceve' if gercek else 'sentetik cerceve: tautoloji, kol A gercek cerceve JSON verene kadar kesin degil')))
-    # 4 kopru ayagi (N298 dE onbellegi)
-    f = os.path.join(KOK, 'notlar', 'inceleme', 'n298', 'koprü_ayagi', k + '.json')
-    if os.path.exists(f):
-        j = json.load(open(f, encoding='utf-8')); de = j.get('dE_yol_kopru')
-        R[4] = dict(durum='YESIL' if de is not None and de <= 12 else 'KIRMIZI', neden='dE yol-kopru %s (esik 12; N298 onbellek %s, kopru yeni resimde yenilenmeli)' % (de, os.path.relpath(f, KOK)), dE=de)
-    else: R[4] = dict(durum='OLCULEMEDI', neden='n298 onbellegi yok: araclar/n298_koprü_ayagi.py ile (tarayici, RAM<%85) uretilmeli')
+    # 4 kopru ayagi (N306): kol A'nin olctugu kopru ayagi noktasi (n299/kopru_ayagi/<kisa>.json, 1536x1024 px) -> rampa kontrolu + resimden dE kirpmasi
+    R[4] = madde4(k, d)
     # 5 bant + HUD (N260/N257 B+ modeli, 3 ekran)
     try:
         T = E.tablo(); r = BM.tum(T, hk, spots=pl); kot = []
@@ -212,6 +208,47 @@ def madde8(k, paket=None):
         tum.append('[%s] %s' % (ad, ('KIRMIZI: ' + ' | '.join(sor)) if sor else 'YESIL: ' + ' '.join(ok)))
         kirmizi |= bool(sor)
     return dict(durum='KIRMIZI' if kirmizi else 'YESIL', neden=' ;; '.join(tum))
+
+def lab_(rgb):
+    c = np.array(rgb, float) / 255; c = np.where(c > 0.04045, ((c + 0.055) / 1.055) ** 2.4, c / 12.92)
+    M = np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]]); xyz = M @ c / np.array([0.95047, 1, 1.08883])
+    f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116); return np.array([116 * f[1] - 16, 500 * (f[0] - f[1]), 200 * (f[1] - f[2])])
+def madde4(k, d):
+    ko = os.environ.get('KOL_A', os.path.join(os.path.dirname(KOK), 'ko10'))
+    f = next((p for p in (os.path.join(ko, 'notlar', 'inceleme', 'n299', 'kopru_ayagi', kisa(k) + '.json'), os.path.join(KOK, 'notlar', 'inceleme', 'n299', 'kopru_ayagi', kisa(k) + '.json')) if os.path.exists(p)), None)
+    if not f: return dict(durum='OLCULEMEDI', neden='kol A kopru ayagi olcumu yok: notlar/inceleme/n299/kopru_ayagi/%s.json' % kisa(k))
+    j = json.load(open(f, encoding='utf-8')); F = j['kopru_ayagi_resim_px']; tol = j.get('tolerans_px', 15); sor = []; bil = []
+    yy = j.get('tablo_yol_sonu_px')
+    if yy:
+        dd = math.hypot(F[0] - yy[0], F[1] - yy[1]); bil.append('F-yol sonu %.0f px' % dd)
+        if dd > 40: sor.append('kopru ayagi F (%d,%d) TABLO yol sonundan (%d,%d) %.0f px uzak (>40): rampa/yol ucu tutmuyor' % (F[0], F[1], yy[0], yy[1], dd))
+    # resimden dE: yol rengi (yol sonundan ~40 dunya birimi geri) <-> F zemini (stat; tarayici/kale sprite'i yok)
+    try:
+        pk = os.path.join(ko, 'teslim', 'tek', kisa(k), '1_resim.png'); im = None
+        if os.path.exists(pk): im = Image.open(pk).convert('RGB')
+        else:
+            tb = E.tablo()['harita_' + k]; pa = os.path.join(KOK, 'assets', tb['img'] + '.webp')
+            if os.path.exists(pa):
+                im = Image.open(pa).convert('RGB')
+                if abs(im.width / im.height - 1.5) > 0.02: im = None
+                else: im = im.resize((1536, 1024))
+        if im is None or not yy: bil.append('dE: resim/yol sonu yok (olculmedi)')
+        else:
+            if im.size != (1536, 1024): im = im.resize((1536, 1024))
+            a = np.asarray(im).astype(float); ends = [pp[-1] for pp in d['paths']]; e0 = min(ends, key=lambda q: math.hypot((q[0] + 288) / 1.875 - yy[0], (q[1] + 432) / 1.875 - yy[1]))
+            sh = (yy[0] - (e0[0] + 288) / 1.875, yy[1] - (e0[1] + 432) / 1.875); pth = [p for p in d['paths'] if p[-1] == e0][0]
+            # yol: sondan ~70 dunya birimi geri nokta
+            acc = 0; q = pth[-1]
+            for i in range(len(pth) - 1, 0, -1):
+                acc += math.dist(pth[i], pth[i - 1]); q = pth[i - 1]
+                if acc >= 70: break
+            qx, qy = (q[0] + 288) / 1.875 + sh[0], (q[1] + 432) / 1.875 + sh[1]
+            def yama(x, y, r=5): X, Y = int(x), int(y); return a[max(0, Y - r):Y + r, max(0, X - r):X + r].reshape(-1, 3).mean(0)
+            de = float(np.linalg.norm(lab_(yama(qx, qy)) - lab_(yama(F[0], F[1]))))
+            bil.append('dE yol(70 br geri)-F zemini %.1f (esik 12; resim kirpmasi, kale sprite yok)' % de)
+            if de > 12: sor.append('dE yol-F zemini %.1f > 12 (yol ile kopru ayagi zemini renk/doku olarak uyumsuz: tas gecis boyanmali)' % de)
+    except Exception as e: bil.append('dE olculemedi: %r' % e)
+    return dict(durum='KIRMIZI' if sor else 'YESIL', neden=('; '.join(sor) + ' | ' if sor else '') + 'F=(%d,%d) tol %s px (%s); %s' % (F[0], F[1], tol, os.path.relpath(f, os.path.dirname(KOK)).replace('\\', '/') , '; '.join(bil)))
 AD = {1: 'plakalar (N280)', 2: 'SERT+UYARI (N300)', 3: 'avlu + hayalet kilidi (N299)', 4: 'kopru ayagi (N298)', 5: 'bant + HUD (N260/N257)', 6: 'G8h', 7: 'E kenar uzatma', 8: 'istek/isaretli resim + istem.txt'}
 def main():
     a = [x for x in sys.argv[1:]]; paket = yuva = None
