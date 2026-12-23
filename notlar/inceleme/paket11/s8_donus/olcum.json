@@ -6,12 +6,12 @@
   "kavis": 129,
   "giris": [
    [
-    16.1,
-    6.7
+    20.5,
+    7.3
    ],
    [
-    6.7,
-    3.1
+    9.5,
+    3.5
    ]
   ],
   "kesisme": 0,
@@ -40,19 +40,19 @@
  "kollar": [
   {
    "kol": "ana",
-   "uzunluk": 4010,
-   "uzun_W": 2.09,
-   "ilk_menzile_birim": 1448,
-   "sn_hizli135": 10.7,
-   "sn_yavas58": 25.0
+   "uzunluk": 4407,
+   "uzun_W": 2.3,
+   "ilk_menzile_birim": 1845,
+   "sn_hizli135": 13.7,
+   "sn_yavas58": 31.8
   },
   {
    "kol": "alt",
-   "uzunluk": 1854,
-   "uzun_W": 0.97,
-   "ilk_menzile_birim": 600,
-   "sn_hizli135": 4.4,
-   "sn_yavas58": 10.3
+   "uzunluk": 2107,
+   "uzun_W": 1.1,
+   "ilk_menzile_birim": 853,
+   "sn_hizli135": 6.3,
+   "sn_yavas58": 14.7
   }
  ],
  "yaklasma": {
@@ -132,10 +132,10 @@
     "giris": {
      "ana": {
       "ilk_gorunen": [
-       -241,
+       -243,
        58
       ],
-      "gorunen_yol": 3963
+      "gorunen_yol": 3965
      },
      "alt": {
       "ilk_gorunen": [
@@ -155,10 +155,10 @@
     "giris": {
      "ana": {
       "ilk_gorunen": [
-       -288,
+       -285,
        58
       ],
-      "gorunen_yol": 4010
+      "gorunen_yol": 4007
      },
      "alt": {
       "ilk_gorunen": [
@@ -241,7 +241,7 @@
   ],
   "tam_disi_oran": {
    "ana": 0.0,
-   "alt": 0.31
+   "alt": 0.4
   },
   "uygun": true
  },
@@ -300,7 +300,7 @@
  "sure_sn": {
   "yol_arazi": 0.0,
   "yuva_yerlestirme": 0.0,
-  "olcum": 0.85,
+  "olcum": 0.8,
   "aday_yuva": -1
  }
 }

@@ -11,7 +11,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tablo_yerlesim as TY, yuva_yarar as Y, harita_denetim as HD, harita_g8 as G8, duzen_krokisi as DK
 from PIL import Image, ImageDraw
 KOK = HD.KOK; TASARIM = os.path.join(KOK, 'araclar', 'harita_tasarim'); CIKTI = os.path.join(KOK, 'notlar', 'inceleme', 'paket11')
-W = 1920.0; CW, CH = 1536, 1024; GORUS_X = (-288.0, 2592.0); OY0 = 432.0; BANT = (0.0, 2304.0); KT = CW / (GORUS_X[1] - GORUS_X[0]); YOL_EN = 60.0; G9B = 'No people, animals or creatures anywhere near the road or plates, and nothing that could be mistaken for a game unit; tell the story with objects, traces, light, smoke, banners and silhouettes far in the background only.'; G9C = 'Each road enters from the very edge of the picture (it must touch the image border); it does not start in the middle of a field.'; DETAY = 'Match the LEVEL OF DETAIL and storytelling density of the detail reference (small readable story objects across the ground, varied ground materials), NOT its content, season or colours.'; GIRIS_SN_HIZLI = 3.8; HIZLI = 135.0
+W = 1920.0; CW, CH = 1536, 1024; GORUS_X = (-288.0, 2592.0); OY0 = 432.0; BANT = (0.0, 2304.0); KT = CW / (GORUS_X[1] - GORUS_X[0]); KT0 = KT; WY1 = 1488.0
+# N265: E PAYI (3:2 tuval, orta alan onayli kroki olcusunde, yan %10,8 ve ust/alt %10,8 bos pay; dunya birimi AYNI): HARITA_E=1 ya da --e. Cerceve: x -685,7..2989,7 (gx=397), y -697..1753.
+E_PAYI = os.environ.get('HARITA_E') == '1' or '--e' in sys.argv
+if E_PAYI:
+    _ES = 1536 / 1960.0; _GW = (GORUS_X[1] - GORUS_X[0]) / _ES; _GX = (_GW - (GORUS_X[1] - GORUS_X[0])) / 2; _GY = (_GW * 1024 / 1536 - 1920.0) / 2
+    GORUS_X = (GORUS_X[0] - _GX, GORUS_X[1] + _GX); OY0 = 432.0 + _GY; WY1 = 1488.0 + _GY; KT = CW / (GORUS_X[1] - GORUS_X[0])
+YOL_EN = 60.0; G9B = 'No people, animals or creatures anywhere near the road or plates, and nothing that could be mistaken for a game unit; tell the story with objects, traces, light, smoke, banners and silhouettes far in the background only.'; G9C = 'Each road enters from the very edge of the picture (it must touch the image border); it does not start in the middle of a field.'; DETAY = 'Match the LEVEL OF DETAIL and storytelling density of the detail reference (small readable story objects across the ground, varied ground materials), NOT its content, season or colours.'; GIRIS_SN_HIZLI = 3.8; HIZLI = 135.0
 SAFE_X = (408, 1896); SAFE_Y = (10, 947)
 PL_W, PL_H = 230.0, 106.0
 def P(x, y): return ((x - GORUS_X[0]) * KT, (y + OY0) * KT)
@@ -70,11 +76,11 @@ def uzat(yol):
     out = {}
     for k, c in yol.items():
         p0 = c[0]; q = next((p for p in c if math.dist(p, p0) >= 40), c[min(1, len(c) - 1)]); dx, dy = p0[0] - q[0], p0[1] - q[1]; L = math.hypot(dx, dy)
-        if L < 1e-6 or p0[1] >= 1488 or p0[1] <= -OY0 or p0[0] <= GORUS_X[0]: out[k] = c; continue   # zaten tuval kenarinda/disinda: dokunma (N243: yatay-sapmali dikey giris sonsuz uzamasin)
+        if L < 1e-6 or p0[1] >= WY1 or p0[1] <= -OY0 or p0[0] <= GORUS_X[0]: out[k] = c; continue   # zaten tuval kenarinda/disinda: dokunma (N243: yatay-sapmali dikey giris sonsuz uzamasin)
         dx, dy = dx / L, dy / L; ts = []
         if dx < -1e-9: ts.append((GORUS_X[0] - p0[0]) / dx)
         if dy < -1e-9: ts.append((-OY0 - p0[1]) / dy)
-        if dy > 1e-9: ts.append((1488.0 - p0[1]) / dy)
+        if dy > 1e-9: ts.append((WY1 - p0[1]) / dy)
         t = min([x for x in ts if x > 0], default=0)
         if t <= 0: out[k] = c; continue
         n = max(1, int(math.ceil(t / 6))); ek = [(p0[0] + dx * t * (n - j) / n, p0[1] + dy * t * (n - j) / n) for j in range(n)]
@@ -108,7 +114,7 @@ def kale_mesafe_fn(S, V):
     from scipy import ndimage
     kb, _ = kale_kutu(S); G = S.get('kale_g', 440); anahtar = (S.get('kale_g', 440), V.get('kale_hava'), tuple(S['ankraj']))
     if anahtar not in _KALE_DT:
-        spr, _n = kale_sprite(V, G); sz = round(G * KT); a = np.array(spr.resize((sz, sz), Image.LANCZOS).getchannel('A')) > 40
+        spr, _n = kale_sprite(V, G); sz = round(G * KT0); a = np.array(spr.resize((sz, sz), Image.LANCZOS).getchannel('A')) > 40
         ox, oy = P(kb[0], kb[1]); m = np.zeros((CH, CW), bool); x0, y0 = round(ox), round(oy)
         ys, xs = max(0, y0), max(0, x0); ye, xe = min(CH, y0 + sz), min(CW, x0 + sz); m[ys:ye, xs:xe] = a[ys - y0:ye - y0, xs - x0:xe - x0]
         _KALE_DT[anahtar] = ndimage.distance_transform_edt(~m)
@@ -188,7 +194,7 @@ def dd_yap(S, V, yol, spots):
         assert esik.get('kavis', 120) >= 65 and esik.get('alan', 85) >= 80, f'N246 G8 istisnasi tabani: kavis >= 65 ve alan >= %80 (verilen {esik})'
     return dict(esik=esik, kale_x=kx, tur='donus', paths=[[(round(x), round(y)) for x, y in c[::12]] + [tuple(map(round, c[-1]))] for c in yol.values()], spots=[tuple(s) for s in spots], mines=[], kale=G, ex=0)
 
-G8G_PX = 60.0; G8G_BIRIM = G8G_PX / KT   # G8g (N241): 60 px / 0,5333 px-birim = 112,5 birim; kontrol 113
+G8G_PX = 60.0; G8G_BIRIM = G8G_PX / KT0   # G8g (N241): 60 px / 0,5333 px-birim = 112,5 birim; kontrol 113
 G8G_KOPRU = 220.0   # kapi koprusu bolgesi: ankrajin bu yaricapi icinde yol kale kutusuna yaklasabilir (kopru ayagi)
 def g8g_olc(S, yol):
     """G8g: yol kale ayak izinin (sprite sinir kutusu) HER YERINDEN >= 60 px (113 birim) uzak; yalniz kapi koprusunde (ankraj yaricapi 220 birim) birlesir"""
@@ -198,7 +204,7 @@ def g8g_olc(S, yol):
             if math.dist(p, (ax, ay)) <= G8G_KOPRU: continue
             d = math.hypot(max(kb[0] - p[0], 0, p[0] - kb[2]), max(kb[1] - p[1], 0, p[1] - kb[3]))
             if d < en: en = d; yer = (k, round(p[0]), round(p[1]))
-    return dict(min_birim=round(en), min_px=round(en * KT, 1), yer=yer, uygun=en >= math.ceil(G8G_BIRIM))
+    return dict(min_birim=round(en), min_px=round(en * KT0, 1), yer=yer, uygun=en >= math.ceil(G8G_BIRIM))
 
 def yaklasma_acisi(S, yol):
     ax, ay = S['ankraj']; out = {}
@@ -386,7 +392,7 @@ def on_olum(S, V, tur, kat, yol, spots):
     for ad, o in DK.ORANLAR:
         k = DK.kamera(o); sx0, sx1 = k['guvenli_x']; sy0, sy1 = k['guvenli_y']
         for s in spots:
-            pr = DK.pl_rect(s); mn = min(mn, (pr[1] - sy0) * KT, (sy1 - pr[3]) * KT, (pr[0] - sx0) * KT, (sx1 - pr[2]) * KT)
+            pr = DK.pl_rect(s); mn = min(mn, (pr[1] - sy0) * KT0, (sy1 - pr[3]) * KT0, (pr[0] - sx0) * KT0, (sx1 - pr[2]) * KT0)
     r['a_plaka_marj_px_min'] = round(mn, 1); r['a_marj_tamam'] = mn >= 60; r['a_40px_yukari_kayma_guvenli'] = mn >= 40
     odak = V.get('odak'); yo = []; od_k = []
     for i, (x, y) in enumerate(spots):
@@ -468,6 +474,7 @@ def serit_tara(im, yazi):
     """N208: yan şeritleri (dünya x<0 ve x>2304) çapraz taramayla işaretle: manzara devam eder, yol/plaka YOK"""
     ov = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov); b0, b1 = P(BANT[0], 0)[0], P(BANT[1], 0)[0]
     mk = Image.new('L', im.size, 0); dm = ImageDraw.Draw(mk); dm.rectangle((0, 0, b0, CH), fill=255); dm.rectangle((b1, 0, CW, CH), fill=255)
+    if E_PAYI: dm.rectangle((0, 0, CW, P(0, -432.0)[1]), fill=255); dm.rectangle((0, P(0, 1488.0)[1], CW, CH), fill=255)
     d.rectangle((0, 0, CW, CH), fill=(255, 255, 255, 40))
     x = -CH
     while x < CW: d.line((x, CH, x + CH, 0), fill=(255, 255, 255, 150), width=2); x += 22
@@ -636,7 +643,7 @@ def giris_kenarlari(yol):
         x, y = c[0]; e = set()
         if x <= GORUS_X[0] + 250: e.add('sol')
         if y <= -OY0 + 250: e.add('ust')
-        if y >= 1488 - 250: e.add('alt')
+        if y >= WY1 - 250: e.add('alt')
         out[k] = e or {'?'}
     return out
 _KEN = [({'ust'}, r'top edge|upper edge|top of the picture|top border|üst kenar|üstten'), ({'alt'}, r'bottom edge|bottom border|alt kenar|alttan giren'), ({'alt', 'sol'}, r'lower[- ]left|bottom[- ]left|sol alt|alt-sol'),
@@ -664,8 +671,8 @@ def giris_konum(yol):
     for k, c in uzat(yol).items():
         x, y = c[0]
         if x <= GORUS_X[0] + 5: out[k] = ('sol', (y + OY0) / 1920.0)
-        elif y <= -OY0 + 5: out[k] = ('ust', (x - GORUS_X[0]) / 2880.0)
-        elif y >= 1488 - 5: out[k] = ('alt', (x - GORUS_X[0]) / 2880.0)
+        elif y <= -OY0 + 5: out[k] = ('ust', (x - GORUS_X[0]) / (GORUS_X[1] - GORUS_X[0]))
+        elif y >= WY1 - 5: out[k] = ('alt', (x - GORUS_X[0]) / (GORUS_X[1] - GORUS_X[0]))
         else: out[k] = ('?', 0.5)
     return out
 def kose_tutarli(S, V, yol):

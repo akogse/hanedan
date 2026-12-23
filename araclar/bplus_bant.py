@@ -16,10 +16,13 @@ def kamera(tb, spots, castle, alan, W, H, gx, bplus=0.8):
     cy = (a + b) / 2 + (MA - MU) / 2 / z0 if (b - a) * z0 <= H - MU - MA + 1 else b - (H - MA) / z0 + H / 2 / z0
     return z0, cy - H / 2 / z0, RE_ / 2 - W / 2 / z0
 _T = None
-def kontrol(key, spots, gx=397.0):
+def kontrol(key, spots, gx=397.0, dikey=None):
     global _T
     if '_T' not in globals() or _T is None: _T = E.tablo()
-    T = _T; v = M.veri(T, 'harita_' + key); tb = v['tb']; out = {}
+    T = _T; v = M.veri(T, 'harita_' + key); tb = dict(v['tb']); out = {}
+    dikey = float(os.environ.get('BPLUS_DIKEY', '0')) if dikey is None else dikey   # N265: E dikey pay (dunya birimi, ust ve alt ayri; 3:2 E tuvali 264,9)
+    if dikey:
+        kk = M.RE_ / tb['sw']; tb['ey'] = tb['ey'] + dikey / kk; tb['eyb'] = (float(tb['eyb']) if tb['eyb'] is not None else v['tb']['ey']) + dikey / kk
     for ad, w, h in M.SC:
         W = 1080.0 * w / h; z, vt, vl = kamera(tb, spots, v['castle'], v['alan'], W, 1080.0, gx); bad = []
         for i, (x, y) in enumerate(spots):
