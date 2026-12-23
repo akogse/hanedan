@@ -24,8 +24,8 @@ for k in sys.argv[1:]:
             if math.hypot(max(bx0 - qx, 0, qx - bx1), max(T0 + 0.62 * G - qy, 0, qy - by1)) < 113: return 'G8g'
         return None
     best = None; mevcut = None
-    for ddx in range(-150, 151, 25):
-        for ddy in range(-150, 151, 25):
+    for ddx in range(-250, 251, 25):
+        for ddy in range(-250, 251, 25):
             F = (ank[0] + ddx, ank[1] + ddy); lims = []
             for ekr in ('844x390', '1050x450'):
                 c = cam[f'{k}_{ekr}']; z, W, H = c['z'], c['W'], c['H']; lims.append(ekran_G(F, c['mx'] - W / z / 2, c['my'] - H / z / 2, z, W, H, c['MU'], c['MA'], 8, c['ch'])[0])

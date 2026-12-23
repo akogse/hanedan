@@ -13936,7 +13936,7 @@ var TABLO = {
     // N270 (G10b): boyali avlu (resim kolunun avlu.json olcumu). ankraj = kopru ayagi (kapi ic yuzu), poli = avlu poligonu (dunya), kale = sprite genisligi, kapi = boyali kapi agzi (yol sonu, dusman hedefi),
     // yol = ankrajdan kapiya boyali dosemeli yaklasim noktalari, onsur = on sur/sutun resim parcasi (resmin kendi pikselleri; kale ve dusmanin USTUNE cizilir)
     // N274 (G10c): kale en uzun kulenin 2 kati yukseklikte (815 = 2,0x; 1019 = 2,5x cok buyuk, ust cubuga tasti), avlu ortasinda; ?avlu_g=&avlu_dx=&avlu_dy= ile denenir
-    avlu: { dx: 7, dy: -53, ankraj: { x: 2158.9, y: 327.4 }, kale: 623, kaleMin: 543, kaleMax: 623, golge: { dx: 0.04, dy: 0, a: 0.5 }, kapi: { x: 2149.5, y: 364.9 }, yol: [{ x: 1905, y: 545 }, { x: 1990, y: 480 }, { x: 2027.6, y: 449.2 }], poli: [[1783.9, 70.5], [1868.2, 59.2], [2592, 36.8], [2592, 265.5], [2322, 265.5], [2233.9, 224.2], [2130.8, 196.1], [2046.4, 183], [1943.2, 149.2], [1830.8, 102.4]], onsur: { img: "tablo_stage2_tam_onsur", x: 1763.2, y: 63, w: 828.8, h: 348.8 } },
+    avlu: { dx: -43, dy: 47, ankraj: { x: 2158.9, y: 327.4 }, kale: 623, kaleMin: 543, kaleMax: 685, golge: { dx: 0.04, dy: 0, a: 0.5 }, kapi: { x: 2149.5, y: 364.9 }, yol: [{ x: 1905, y: 545 }, { x: 1990, y: 480 }, { x: 2027.6, y: 449.2 }], poli: [[1783.9, 70.5], [1868.2, 59.2], [2592, 36.8], [2592, 265.5], [2322, 265.5], [2233.9, 224.2], [2130.8, 196.1], [2046.4, 183], [1943.2, 149.2], [1830.8, 102.4]], onsur: { img: "tablo_stage2_tam_onsur", x: 1763.2, y: 63, w: 828.8, h: 348.8 } },
     // N272: gece varyanti (mavi) sahnede yapisik durdu; sicak gunduz sprite + isik.json onerisi tint (0x94919b) birlikte denendi, tablo ile uyumlu
     kaleHava: null,
     kaleIsik: { doy: -0.15, kontrast: -0.08 }, // N272: isik.json oneri doygunluk 0,79 kontrast 0,73; kontrast tam uygulaninca detay kayboldu (kareyle), yarisi alindi
@@ -14335,7 +14335,7 @@ var TABLO = {
   },
   harita_stage10_donus: {
     img: "tablo_stage10_donus_e",
-    avlu: { dx: -66, dy: -83, ankraj: { x: 2055.8, y: 500.8 }, kale: 420, kaleMin: 444, kaleMax: 542, kapi: { x: 1933.9, y: 557.1, gen: 112 }, yol: [{ x: 1830.8, y: 641.5 }], poli: [[1943.2, 228.9], [2074.5, 200.7], [2243.2, 210.1], [2374.5, 257.0], [2412.0, 360.1], [2355.8, 482.1], [2205.8, 547.7], [2074.5, 538.3], [1962.0, 510.2], [1905.8, 378.9]], onsur: { img: "tablo_stage10_donus_onsur", x: 1789.5, y: 255.1, w: 643.1, h: 397.6 } },
+    avlu: { dx: -216, dy: 42, ankraj: { x: 2055.8, y: 500.8 }, kale: 420, kaleMin: 444, kaleMax: 842, kapi: { x: 1933.9, y: 557.1, gen: 112 }, yol: [{ x: 1830.8, y: 641.5 }], poli: [[1943.2, 228.9], [2074.5, 200.7], [2243.2, 210.1], [2374.5, 257.0], [2412.0, 360.1], [2355.8, 482.1], [2205.8, 547.7], [2074.5, 538.3], [1962.0, 510.2], [1905.8, 378.9]], onsur: { img: "tablo_stage10_donus_onsur", x: 1789.5, y: 255.1, w: 643.1, h: 397.6 } },
     kaleHava: "kis",
     kaleTint: 0xfbf6f6,
     kaleIsik: { doy: -0.27, kontrast: -0.02 },
@@ -14468,7 +14468,7 @@ var TABLO = {
   },
   harita_stage4_donus: {
     img: "tablo_stage4_donus_boyali",
-    avlu: { dx: 42, dy: -39, ankraj: { x: 2121.4, y: 464.2 }, kale: 503, kaleMin: 532, kaleMax: 676, kapi: { x: 2046.4, y: 520.5, gen: 131 }, yol: [{ x: 1952.6, y: 552.4 }], poli: [[2055.8, 318.0], [2130.8, 271.1], [2299.5, 224.2], [2592.0, 214.9], [2592.0, 524.2], [2468.2, 514.9], [2224.5, 496.1], [2130.8, 486.8]], onsur: { img: "tablo_stage4_donus_onsur", x: 1875.8, y: 235.5, w: 716.2, h: 421.9 } },
+    avlu: { dx: -83, dy: 161, ankraj: { x: 2121.4, y: 464.2 }, kale: 503, kaleMin: 532, kaleMax: 615, kapi: { x: 2046.4, y: 520.5, gen: 131 }, yol: [{ x: 1952.6, y: 552.4 }], poli: [[2055.8, 318.0], [2130.8, 271.1], [2299.5, 224.2], [2592.0, 214.9], [2592.0, 524.2], [2468.2, 514.9], [2224.5, 496.1], [2130.8, 486.8]], onsur: { img: "tablo_stage4_donus_onsur", x: 1875.8, y: 235.5, w: 716.2, h: 421.9 } },
     kaleHava: "gece",
     kaleTint: 0xffffff,
     kaleIsik: { doy: -0.13, kontrast: -0.05 },

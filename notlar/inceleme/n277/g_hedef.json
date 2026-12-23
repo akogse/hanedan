@@ -17,17 +17,17 @@
   "bagli_tablo": false
  },
  "stage10_donus": {
-  "G_hedef": 800,
+  "G_hedef": 940,
   "bagli": "ust",
   "G_max": 680,
-  "oran": 0.85,
+  "oran": 0.723404255319149,
   "ekran": {
    "844x390": [
-    845,
+    985,
     "ust"
    ],
    "1050x450": [
-    800,
+    940,
     "ust"
    ]
   },
@@ -204,17 +204,17 @@
   "bagli_tablo": false
  },
  "stage2_tam": {
-  "G_hedef": 575,
+  "G_hedef": 685,
   "bagli": "ust",
   "G_max": 500,
-  "oran": 0.8695652173913043,
+  "oran": 0.7299270072992701,
   "ekran": {
    "844x390": [
-    620,
+    730,
     "ust"
    ],
    "1050x450": [
-    575,
+    685,
     "ust"
    ]
   },
@@ -255,17 +255,17 @@
   "bagli_tablo": true
  },
  "stage4_donus": {
-  "G_hedef": 455,
+  "G_hedef": 595,
   "bagli": "sag",
   "G_max": 640,
-  "oran": 1.4065934065934067,
+  "oran": 1.0756302521008403,
   "ekran": {
    "844x390": [
-    455,
+    595,
     "sag"
    ],
    "1050x450": [
-    460,
+    600,
     "sag"
    ]
   },

@@ -1,6 +1,6 @@
 {
  "stage2_tam": {
-  "kaleMax": 613,
+  "kaleMax": 685,
   "kaleMin": 543,
   "bagli": 815,
   "sinirlayici": "taban avlu disi (<%97)"
@@ -18,13 +18,13 @@
   "sinirlayici": "taban avlu disi (<%97)"
  },
  "stage4_donus": {
-  "kaleMax": 617,
+  "kaleMax": 615,
   "kaleMin": 532,
   "bagli": 503,
-  "sinirlayici": "taban avlu disi (<%97)"
+  "sinirlayici": "yuva ortusmesi"
  },
  "stage10_donus": {
-  "kaleMax": 637,
+  "kaleMax": 842,
   "kaleMin": 444,
   "bagli": 420,
   "sinirlayici": "taban avlu disi (<%97)"
