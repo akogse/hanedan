@@ -25,7 +25,8 @@ yuva 10, G8 8 ihlal (giris 2 [alt kol ust kenara kirpildi], kavis 1, yuva 5), yu
 ## s15d (resim olcumu; oyun ici YOK) BAGLI
 yuva 9, G8 4 ihlal (kavis 1, yuva 3), yuva-yol 98/169 TAMAM, kenar payi 11,1-13,2 %; G8g K=150 51, K=220 87 TAMAM; video: teslim/video_s15d.zip (duragan %55). alan [-452,600] (en uzak alt kol girisi bandin disinda), eyUst 100.
 ## Not: resim_olc_hepsi s6d/s7d icin 21:9 'yan serit 300 px' yazdi (ex yamasi kaplama sunucusunda eksik olabilir); oyunda s6d zoom 0,875 (yan serit 0 beklenir), yan_bant_olc ile OLCULMEDI.
-## KALAN
-1. s9t video (gelen/video/harita09_tam.mp4): Actions kodlama (video_kodla.yml), maske, hizalama, 844x390 8 sn, ortamYok cift efekt.
-2. N246 alt yuva bandi (bagli DENEME dallarinda): h09, s7, s16, s6, s14, s15 + h11 (yuva 8/9/10: ~120 px 21:9) + s6d (yuva 9: -294 @21:9 ~180 px 1536).
-3. s7d/s15d oyun ici olcum: SEFER'e donus catali eklenince (sid yok).
+## DURUST SINIR: s6d/s7d/s15d yol resimden OLCULMEDI (kilavuz spline'i)
+`yol_resimden.py --ara` (waypoint dijkstra) denemesi (kilavuz noktalari ara nokta, koridor 70, renk ornegi): kilavuza sapma medyan/p90/azami px: s7d ust 44/141/227, s7d alt 31/55/68 (yol basi kenara 162 px: kenara ulasmiyor), s15d ust 36/88/148, s15d alt 26/47/65; s6d (ref+ara, onceki deneme) medyan 42-52, yol cogu zaman tahta/yol kenarindan kesiyor. maske_oran %2-11 (yolun cogu maskede yok). TUTMADI: veri GUNCELLENMEDI, yol kilavuz spline'i (+-8 px, overlay yol_kontrol.png) olarak kaldi. Resimden olcum icin renk degil yapi tabanli (kenar/doku) arac gerekir.
+## s9t video: Actions kodlama
+girdi s9t_video/{1_baslangic_karesi.png,2_maske.png}, workflow N250 adimi (onceki adim kapali); tetik: `git push origin kol-baglama-n250:video-tetik` (FF 5a7a7af5..3d94b909). Sonuc video-kodlandi dalinda; baglama sonucu asagida (yoksa bekliyor).
+## N246 alt yuva bandi: notlar/inceleme/alt_yuva_bandi.md (secenek tablosu + resim duzeltme listesi). Kod cozumu yok (kanitli).
