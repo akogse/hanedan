@@ -17,7 +17,7 @@ def calis(p,build,tag):
     savas(pg,sid); pg.wait_for_timeout(2000)
     pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle');b.gold=99999;b.basarimSay=()=>{}}")
     for i in build: pg.evaluate("([i,t])=>{const b=window.__game.scene.getScene('Battle');b.build(i,t)}",[i[0],i[1]])
-    pg.wait_for_timeout(2500)
+    pg.wait_for_timeout(5500)
     pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle'); for(const e of (b.enemies||[])) e.sprite&&e.sprite.setVisible&&0}")
     info=pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle'),c=b.cameras.main,k=window.__game.canvas.clientWidth/window.__game.scale.width;return {zoom:c.zoom,sp:b.stage.buildSpots.map(q=>({x:q.x,y:q.y,sx:(q.x-c.worldView.x)*c.zoom*k,sy:(q.y-c.worldView.y)*c.zoom*k}))}}")
     pg.screenshot(path=os.path.join(OUT,f'_{tag}.png')); return br,pg,info
@@ -33,7 +33,7 @@ with sync_playwright() as p:
     tum=[(i,['archer','fire','ballista','frost','storm'][i%5]) for i in range(len(sp))]; tum=[t for t in tum if t[0] not in (ust-1,alt-1)]+[(ust-1,tur_u),(alt-1,tur_a)]
     br,pg,info=calis(p,tum,'dolu')
     A=lambda t:np.asarray(Image.open(os.path.join(OUT,f'_{t}.png')).convert('RGB')).astype(int)
-    T,U,L=A('taban'),A('u'),A('a'); mu=(np.abs(U-T).sum(2)>40); ml=(np.abs(L-T).sum(2)>40)
+    T,U,L=A('taban'),A('u'),A('a'); mu=(np.abs(U-T).sum(2)>90); ml=(np.abs(L-T).sum(2)>90)
     # yalniz ust/alt plaka cevresi (+-130 px) ile sinirla
     def pencere(m,s,r=130):
         o=np.zeros_like(m); x0,y0=int(s['sx']),int(s['sy']); o[max(0,y0-r*2):y0+r,max(0,x0-r):x0+r]=m[max(0,y0-r*2):y0+r,max(0,x0-r):x0+r]; return o
