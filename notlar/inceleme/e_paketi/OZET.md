@@ -12,6 +12,8 @@ Olcu: B+ acilis zoom = zc*0,8 (zc = max(W/G.w, H/G.h)); gorunen dunya genisligi 
 | stage11_donus | - | 317 | 212 | 1960x1024 | 288.0 | 288.0 | 288.0 | 288.0 | 2880.0 | 2940.0 | OK | 0 | GOZLE: sol kenarda kisa yol (y~%52) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda yapi yok (duz zemi |
 | stage11_tam | - | 397 | 212 | 1960x1024 | 360.0 | 360.0 | 360.0 | 360.0 | 3600.0 | 3675.0 | OK | 0 | GOZLE: sol kenarda iki yol (y~%22 ve %72) kenara dayaniyor: dis kenara kadar surmeli. Sag kenara yakin tas mey |
 | stage12_donus | var | 396 | 264 | 2444x1277 | 359.2 | 359.2 | 359.2 | 359.2 | 3592.5 | 3666.0 | OK | 0 | GOZLE: iki kenarda yol/yapi kenara degmiyor (patika ve duvar parcasi ic tarafta): kar ve orman dogal devam. |
+| stage12_tam | - | 317 | 212 | 1960x1024 | 288.0 | 288.0 | 288.0 | 288.0 | 2880.0 | 2940.0 | OK | 0 | GOZLE: sol kenarda iki yol (y~%35 ve %80) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda yol yok. |
+| stage13_tam | var | 397 | 212 | 1960x1024 | 360.0 | 360.0 | 360.0 | 360.0 | 3600.0 | 3675.0 | OK | 0 | GOZLE: sol kenarda yol (y~%25) kenara dayaniyor: dis kenara kadar surmeli. Sag kenara yakin kisa duvar parcasi |
 | stage14_tam | var | 397 | 212 | 1960x1024 | 360.0 | 360.0 | 360.0 | 360.0 | 3600.0 | 3675.0 | OK | 0 | GOZLE: sol kenar buz/deniz (yol yok; kayalik yolun yaninda ic tarafta). Sag kenarda kale duvari/meydan kenara  |
 | stage15_donus | - | 397 | 212 | 1960x1024 | 360.0 | 360.0 | 360.0 | 360.0 | 3600.0 | 3675.0 | OK | 0 | GOZLE: sol kenarda ust yol (y~%17) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda yapi yok (orman). |
 | stage15_tam | var | 397 | 212 | 1960x1024 | 360.0 | 360.0 | 360.0 | 360.0 | 3600.0 | 3675.0 | OK | 0 | GOZLE: sol kenarda yatay yol (y~%29) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda duvar/meydan kena |
@@ -23,6 +25,7 @@ Olcu: B+ acilis zoom = zc*0,8 (zc = max(W/G.w, H/G.h)); gorunen dunya genisligi 
 | stage2_tam | var | 397 | 212 | 1960x1024 | 360.0 | 360.0 | 360.0 | 360.0 | 3600.0 | 3675.0 | OK | 0 | GOZLE: sol kenarda yatay yol (y~%70) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda kale duvari/kapi  |
 | stage3_donus | - | 317 | 212 | 1960x1024 | 288.0 | 288.0 | 288.0 | 288.0 | 2880.0 | 2940.0 | OK | 0 | GOZLE: sol kenarda soluk kar yolu (y~%55) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda selale/kar,  |
 | stage3_tam | var | 397 | 212 | 1960x1024 | 360.0 | 360.0 | 360.0 | 360.0 | 3600.0 | 3675.0 | OK | 0 | GOZLE: sol kenarda yol (y~%26) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda kale kenara degiyor: do |
+| stage4_donus | var | 397 | 212 | 1960x1024 | 360.0 | 360.0 | 360.0 | 360.0 | 3600.0 | 3675.0 | OK | 0 | GOZLE: sol kenarda yol (y~%38) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda kale duvari/meydan kena |
 | stage4_tam | var | 397 | 212 | 1960x1024 | 360.0 | 360.0 | 360.0 | 360.0 | 3600.0 | 3675.0 | OK | 0 | GOZLE: sol kenarda yol yok (orman, dere ic tarafta). Sag kenarda kale duvari/meydan kenara degiyor: dogal deva |
 | stage5_donus | - | 317 | 212 | 1960x1024 | 288.0 | 288.0 | 288.0 | 288.0 | 2880.0 | 2940.0 | OK | 0 | GOZLE: sol kenarda yol yok. Sag kenarda soluk patika (y~%35) kenara degiyor: dis kenara kadar surmeli. |
 | stage5_tam | var | 397 | 212 | 1960x1024 | 360.0 | 360.0 | 360.0 | 360.0 | 3600.0 | 3675.0 | OK | 0 | GOZLE: sol kenarda yol alt kosede (y~%90) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda yol yok. |
@@ -30,12 +33,13 @@ Olcu: B+ acilis zoom = zc*0,8 (zc = max(W/G.w, H/G.h)); gorunen dunya genisligi 
 | stage6_tam | var | 397 | 212 | 1960x1024 | 360.0 | 360.0 | 360.0 | 360.0 | 3600.0 | 3675.0 | OK | 0 | GOZLE: sol kenarda ahsap iskele/koprü (y~%27) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda tas meyd |
 | stage7_donus | - | 397 | 212 | 1960x1024 | 360.0 | 360.0 | 360.0 | 360.0 | 3600.0 | 3675.0 | OK | 0 | GOZLE: sol kenarda alt yol (y~%77) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda yol ic tarafta, ken |
 | stage7_tam | var | 397 | 212 | 1960x1024 | 360.0 | 360.0 | 360.0 | 360.0 | 3600.0 | 3675.0 | OK | 0 | GOZLE: sol kenarda alt yol (y~%78) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda yol ic tarafta (ken |
+| stage8_donus | - | 317 | 212 | 1960x1024 | 288.0 | 288.0 | 288.0 | 288.0 | 2880.0 | 2940.0 | OK | 0 | GOZLE: sol kenarda yol (y~%30) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda alt kosede iskele/deniz |
 | stage8_tam | var | 317 | 212 | 1960x1024 | 288.0 | 288.0 | 288.0 | 288.0 | 2880.0 | 2940.0 | OK | 0 | GOZLE: sol kenarda iki yol (y~%44 ve %75) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda genis meydan |
 | stage99_tam | - | 317 | 212 | 1960x1024 | 288.0 | 288.0 | 288.0 | 288.0 | 2880.0 | 2940.0 | OK | 0 | GOZLE: sol kenarda iki yol (y~%40 ve %77) kenara dayaniyor: dis kenara kadar surmeli. DIKKAT: sag serit refera |
 | stage9_donus | - | 317 | 212 | 1960x1024 | 288.0 | 288.0 | 288.0 | 288.0 | 2880.0 | 2940.0 | OK | 0 | GOZLE: sol kenarda gri yol (y~%48) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda yapi yok (duz zemin |
 | stage9_tam | var | 397 | 212 | 1960x1024 | 360.0 | 360.0 | 360.0 | 360.0 | 3600.0 | 3675.0 | OK | 0 | GOZLE: sol kenarda ust yol (y~%17) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda yol ic tarafta, yap |
 
-Toplam 28 harita. Hicbir haritada genisleme gereksiz degil (en dar: ex=0 haritalar 317 dunya birimi, digerleri ~397).
+Toplam 32 harita. Hicbir haritada genisleme gereksiz degil (en dar: ex=0 haritalar 317 dunya birimi, digerleri ~397).
 
 ## Video / maske
 Videolu haritalarda canli katman orta alanda kalir; video YENIDEN YAPILMAZ. Ama kod (ex/ey/vOy'li haritalarda tabloVideo: vx=G.x, vw=G.w) videoyu tum G'ye gerer: genisleyince bozulur. Kural: video ve maske `vx = G.x + pad_dunya`, `vw = eski G.w` (pad_dunya: her haritanin genislesme.json > video_maske.video_x_kayma_dunya). ex/ey/vOy'siz haritalarda video zaten yalniz orta alana oturur (etkilenmez). Kod degisikligini oyun-testi kolu yapacak.
