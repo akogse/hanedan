@@ -5,7 +5,7 @@ KD='C:/Users/User/AppData/Local/Temp/claude/s/046920413632/scratchpad/n258/notla
 LIM=int(os.environ.get('RAMLIM','85'))
 TUR="""()=>{const g=window.__game,b=g.scene.getScene('Battle'),c=g.canvas.getBoundingClientRect(),cam=b.cameras.main,v=cam.worldView,k=cam.zoom*c.width/g.scale.width,h=c.height;
  const S=(x,y)=>[c.x+(x-v.x)*k,c.y+(y-v.y)*k]; const tb=b.stage.tablo,ka=tb.castle; const P=b.paths[0]; const gr=(P.pts||[]).find(q=>q.x>60)||P.at(0);
- const kp=S(ka.x,ka.y+58),gp=S(gr.x,gr.y); return {ky:Math.round(kp[1]),kx:Math.round(kp[0]),gx:Math.round(gp[0]),gy:Math.round(gp[1]),MU:110*h/1080,MA:150*h/1080,h,w:c.width}}"""
+ const kp=S(ka.x,ka.y+58),gp=S(gr.x,gr.y); return {ky:Math.round(kp[1]),kx:Math.round(kp[0]),gx:Math.round(gp[0]),gy:Math.round(gp[1]),MU:MENU_UST*h/1080,MA:MENU_ALT*h/1080,h,w:c.width,n:b.enemies.filter(e=>e.alive).length}}"""
 BOSS="""()=>{const g=window.__game,b=g.scene.getScene('Battle'),c=g.canvas.getBoundingClientRect(),k=b.cameras.main.zoom*c.width/g.scale.width,v=b.cameras.main.worldView;
  const S=(x,y)=>[c.x+(x-v.x)*k,c.y+(y-v.y)*k]; const bo=b.enemies.find(e=>e.alive&&e.boss); if(!bo) return null; const r=bo.view.getBounds(); const a=S(r.x,r.y),d=S(r.right,r.bottom);
  let oran=0,kim=null; const ba=Math.max(1,(d[0]-a[0])*(d[1]-a[1]));
@@ -38,10 +38,11 @@ def hucre(p,hm,e,ad,sid,spots,tag):
     pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle'); b.closeMenu(); try{window.__D.alive=false;window.__D.view.destroy()}catch(e){}; b.enemies.length=0}")
     # tur zaman serisi
     pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle'); b.waves.index=-1; b.n260Tur=false; b.startNextWave(true)}")
-    ser=[]
-    for i in range(24):
-        pg.wait_for_timeout(250); q=pg.evaluate(TUR); ser.append([i*250+250,q['kx'],q['ky'],q['gx'],q['gy']])
-        if i in (3,9,16): shot(f'd_tur{i}')
+    ser=[]; yolda=0
+    for i in range(40):
+        pg.wait_for_timeout(250); q=pg.evaluate(TUR); ser.append([i*250+250,q['kx'],q['ky'],q['gx'],q['gy'],q['n']])
+        if q['n']>0 and yolda<2 and i%8==0: yolda+=1; shot(f'd_savas_yolda{yolda}')
+        if i in (3,9): shot(f'd_tur{i}')
     R['tur']=dict(MU=round(q['MU'],1),MA=round(q['MA'],1),h=q['h'],w=q['w'],seri=ser)
     pg.wait_for_timeout(4000); shot('d_savas_orta'); q=pg.evaluate(TUR); G2=pg.evaluate(GEO); R['savas_orta']=dict(dusman_sayisi=pg.evaluate("()=>window.__game.scene.getScene('Battle').enemies.filter(e=>e.alive).length"),kale_y=q['ky'],giris_xy=[q['gx'],q['gy']],bant=[round(q['MU']),round(q['h']-q['MA'])],m1=olc1(G2))
     R['hata']=errs[:2]; br.close(); return R

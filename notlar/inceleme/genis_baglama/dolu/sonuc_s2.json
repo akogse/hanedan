@@ -1,0 +1,5726 @@
+{
+ "h02t_844x390": {
+  "m1": {
+   "plaka_hud_alt": [],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [],
+   "hud_dugme": [],
+   "yan_tasma": []
+  },
+  "ram": 70,
+  "acilis_gercek": {
+   "bplus": true,
+   "zoom": 0.635,
+   "kale_alt_girdi": 0
+  },
+  "bant_kal": [
+   {
+    "i": 1,
+    "tepe_fark": 0.5,
+    "taban_fark": 0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 2,
+    "tepe_fark": 3.2,
+    "taban_fark": 2.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 3,
+    "tepe_fark": -4.1,
+    "taban_fark": 0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 4,
+    "tepe_fark": -6.4,
+    "taban_fark": -0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 5,
+    "tepe_fark": -21.6,
+    "taban_fark": -0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 6,
+    "tepe_fark": 0.7,
+    "taban_fark": 0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 7,
+    "tepe_fark": 3.2,
+    "taban_fark": 2.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 8,
+    "tepe_fark": -3.4,
+    "taban_fark": 0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 9,
+    "tepe_fark": -6.7,
+    "taban_fark": 0.0,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 10,
+    "tepe_fark": -21.6,
+    "taban_fark": -0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 11,
+    "tepe_fark": 0.5,
+    "taban_fark": 0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 12,
+    "tepe_fark": 3.0,
+    "taban_fark": 2.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   }
+  ],
+  "tur": {
+   "MU": 39.7,
+   "MA": 54.2,
+   "h": 390,
+   "w": 843.90625,
+   "seri": [
+    [
+     250,
+     589,
+     218,
+     172,
+     283,
+     0
+    ],
+    [
+     500,
+     589,
+     148,
+     172,
+     214,
+     0
+    ],
+    [
+     750,
+     589,
+     139,
+     172,
+     204,
+     0
+    ],
+    [
+     1000,
+     589,
+     139,
+     172,
+     204,
+     0
+    ],
+    [
+     1250,
+     589,
+     168,
+     172,
+     233,
+     0
+    ],
+    [
+     1500,
+     589,
+     200,
+     172,
+     265,
+     0
+    ],
+    [
+     1750,
+     589,
+     223,
+     172,
+     289,
+     0
+    ],
+    [
+     2000,
+     589,
+     229,
+     172,
+     294,
+     0
+    ],
+    [
+     2250,
+     589,
+     229,
+     172,
+     294,
+     0
+    ],
+    [
+     2500,
+     589,
+     235,
+     172,
+     300,
+     0
+    ],
+    [
+     2750,
+     589,
+     257,
+     172,
+     322,
+     0
+    ],
+    [
+     3000,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     3250,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     3500,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     3750,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     4000,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     4250,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     4500,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     4750,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     5000,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     5250,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     5500,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     5750,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     6000,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     6250,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     6500,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     6750,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     7000,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     7250,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     7500,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     7750,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     8000,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     8250,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     8500,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     8750,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     9000,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     9250,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     9500,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     9750,
+     589,
+     262,
+     172,
+     328,
+     0
+    ],
+    [
+     10000,
+     589,
+     262,
+     172,
+     328,
+     0
+    ]
+   ]
+  },
+  "savas_orta": {
+   "dusman_sayisi": 0,
+   "kale_y": 262,
+   "giris_xy": [
+    172,
+    328
+   ],
+   "bant": [
+    40,
+    336
+   ],
+   "m1": {
+    "plaka_hud_alt": [],
+    "plaka_hud_ust": [],
+    "plaka_ekran_disi": [],
+    "kafa_ekran_disi": [],
+    "kafa_hud_ust": [],
+    "hud_dugme": [],
+    "yan_tasma": []
+   }
+  },
+  "hata": []
+ },
+ "h02t_1050x450": {
+  "m1": {
+   "plaka_hud_alt": [],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [],
+   "hud_dugme": [],
+   "yan_tasma": []
+  },
+  "ram": 69,
+  "acilis_gercek": {
+   "bplus": true,
+   "zoom": 0.685,
+   "kale_alt_girdi": 0
+  },
+  "bant_kal": [
+   {
+    "i": 1,
+    "tepe_fark": 0.6,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 2,
+    "tepe_fark": 4.0,
+    "taban_fark": 2.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 3,
+    "tepe_fark": -5.1,
+    "taban_fark": 0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 4,
+    "tepe_fark": -8.0,
+    "taban_fark": -0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 5,
+    "tepe_fark": -26.8,
+    "taban_fark": -0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 6,
+    "tepe_fark": 0.9,
+    "taban_fark": 0.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 7,
+    "tepe_fark": 4.0,
+    "taban_fark": 2.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 8,
+    "tepe_fark": -4.3,
+    "taban_fark": 0.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 9,
+    "tepe_fark": -8.3,
+    "taban_fark": 0.0,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 10,
+    "tepe_fark": -26.8,
+    "taban_fark": -0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 11,
+    "tepe_fark": 0.6,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 12,
+    "tepe_fark": 3.7,
+    "taban_fark": 2.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   }
+  ],
+  "tur": {
+   "MU": 45.8,
+   "MA": 62.5,
+   "h": 450,
+   "w": 1050,
+   "seri": [
+    [
+     250,
+     733,
+     247,
+     214,
+     329,
+     0
+    ],
+    [
+     500,
+     733,
+     154,
+     214,
+     235,
+     0
+    ],
+    [
+     750,
+     733,
+     137,
+     214,
+     219,
+     0
+    ],
+    [
+     1000,
+     733,
+     137,
+     214,
+     219,
+     0
+    ],
+    [
+     1250,
+     733,
+     184,
+     214,
+     266,
+     0
+    ],
+    [
+     1500,
+     733,
+     230,
+     214,
+     312,
+     0
+    ],
+    [
+     1750,
+     733,
+     263,
+     214,
+     344,
+     0
+    ],
+    [
+     2000,
+     733,
+     267,
+     214,
+     349,
+     0
+    ],
+    [
+     2250,
+     733,
+     267,
+     214,
+     349,
+     0
+    ],
+    [
+     2500,
+     733,
+     278,
+     214,
+     359,
+     0
+    ],
+    [
+     2750,
+     733,
+     308,
+     214,
+     389,
+     0
+    ],
+    [
+     3000,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     3250,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     3500,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     3750,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     4000,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     4250,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     4500,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     4750,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     5000,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     5250,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     5500,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     5750,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     6000,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     6250,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     6500,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     6750,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     7000,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     7250,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     7500,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     7750,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     8000,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     8250,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     8500,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     8750,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     9000,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     9250,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     9500,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     9750,
+     733,
+     310,
+     214,
+     391,
+     0
+    ],
+    [
+     10000,
+     733,
+     310,
+     214,
+     391,
+     0
+    ]
+   ]
+  },
+  "savas_orta": {
+   "dusman_sayisi": 0,
+   "kale_y": 310,
+   "giris_xy": [
+    214,
+    391
+   ],
+   "bant": [
+    46,
+    388
+   ],
+   "m1": {
+    "plaka_hud_alt": [],
+    "plaka_hud_ust": [],
+    "plaka_ekran_disi": [],
+    "kafa_ekran_disi": [],
+    "kafa_hud_ust": [],
+    "hud_dugme": [],
+    "yan_tasma": []
+   }
+  },
+  "hata": []
+ },
+ "h02t_667x375": {
+  "m1": {
+   "plaka_hud_alt": [],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [],
+   "hud_dugme": [],
+   "yan_tasma": []
+  },
+  "ram": 69,
+  "acilis_gercek": {
+   "bplus": true,
+   "zoom": 0.522,
+   "kale_alt_girdi": 0
+  },
+  "bant_kal": [
+   {
+    "i": 1,
+    "tepe_fark": 0.4,
+    "taban_fark": 0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 2,
+    "tepe_fark": 2.5,
+    "taban_fark": 1.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 3,
+    "tepe_fark": -3.3,
+    "taban_fark": 0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 4,
+    "tepe_fark": -5.1,
+    "taban_fark": -0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 5,
+    "tepe_fark": -17.0,
+    "taban_fark": -0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 6,
+    "tepe_fark": 0.5,
+    "taban_fark": 0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 7,
+    "tepe_fark": 2.5,
+    "taban_fark": 1.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 8,
+    "tepe_fark": -2.7,
+    "taban_fark": 0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 9,
+    "tepe_fark": -5.3,
+    "taban_fark": 0.0,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 10,
+    "tepe_fark": -17.0,
+    "taban_fark": -0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 11,
+    "tepe_fark": 0.4,
+    "taban_fark": 0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 12,
+    "tepe_fark": 2.4,
+    "taban_fark": 1.8,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   }
+  ],
+  "tur": {
+   "MU": 38.2,
+   "MA": 52.1,
+   "h": 374.984375,
+   "w": 667,
+   "seri": [
+    [
+     250,
+     465,
+     217,
+     136,
+     268,
+     0
+    ],
+    [
+     500,
+     465,
+     182,
+     136,
+     234,
+     0
+    ],
+    [
+     750,
+     465,
+     176,
+     136,
+     228,
+     0
+    ],
+    [
+     1000,
+     465,
+     176,
+     136,
+     228,
+     0
+    ],
+    [
+     1250,
+     465,
+     186,
+     136,
+     238,
+     0
+    ],
+    [
+     1500,
+     465,
+     199,
+     136,
+     251,
+     0
+    ],
+    [
+     1750,
+     465,
+     210,
+     136,
+     261,
+     0
+    ],
+    [
+     2000,
+     465,
+     213,
+     136,
+     265,
+     0
+    ],
+    [
+     2250,
+     465,
+     213,
+     136,
+     265,
+     0
+    ],
+    [
+     2500,
+     465,
+     217,
+     136,
+     268,
+     0
+    ],
+    [
+     2750,
+     465,
+     234,
+     136,
+     286,
+     0
+    ],
+    [
+     3000,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     3250,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     3500,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     3750,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     4000,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     4250,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     4500,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     4750,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     5000,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     5250,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     5500,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     5750,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     6000,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     6250,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     6500,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     6750,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     7000,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     7250,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     7500,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     7750,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     8000,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     8250,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     8500,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     8750,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     9000,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     9250,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     9500,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     9750,
+     465,
+     240,
+     136,
+     291,
+     0
+    ],
+    [
+     10000,
+     465,
+     240,
+     136,
+     291,
+     0
+    ]
+   ]
+  },
+  "savas_orta": {
+   "dusman_sayisi": 0,
+   "kale_y": 240,
+   "giris_xy": [
+    136,
+    291
+   ],
+   "bant": [
+    38,
+    323
+   ],
+   "m1": {
+    "plaka_hud_alt": [],
+    "plaka_hud_ust": [],
+    "plaka_ekran_disi": [],
+    "kafa_ekran_disi": [],
+    "kafa_hud_ust": [],
+    "hud_dugme": [],
+    "yan_tasma": []
+   }
+  },
+  "hata": []
+ },
+ "h01t_844x390": {
+  "m1": {
+   "plaka_hud_alt": [],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [],
+   "hud_dugme": [],
+   "yan_tasma": []
+  },
+  "ram": 70,
+  "acilis_gercek": {
+   "bplus": true,
+   "zoom": 0.636,
+   "kale_alt_girdi": 0
+  },
+  "bant_kal": [
+   {
+    "i": 1,
+    "tepe_fark": 0.5,
+    "taban_fark": 0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 2,
+    "tepe_fark": 2.8,
+    "taban_fark": 2.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 3,
+    "tepe_fark": -4.1,
+    "taban_fark": 0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 4,
+    "tepe_fark": -6.4,
+    "taban_fark": -0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 5,
+    "tepe_fark": -21.6,
+    "taban_fark": -0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 6,
+    "tepe_fark": 0.5,
+    "taban_fark": 0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 7,
+    "tepe_fark": 2.5,
+    "taban_fark": 2.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 8,
+    "tepe_fark": -4.1,
+    "taban_fark": 0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 9,
+    "tepe_fark": -6.7,
+    "taban_fark": 0.0,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 10,
+    "tepe_fark": -21.6,
+    "taban_fark": -0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 11,
+    "tepe_fark": 0.5,
+    "taban_fark": 0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 12,
+    "tepe_fark": 3.0,
+    "taban_fark": 2.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   }
+  ],
+  "tur": {
+   "MU": 39.7,
+   "MA": 54.2,
+   "h": 390,
+   "w": 843.90625,
+   "seri": [
+    [
+     250,
+     626,
+     208,
+     172,
+     271,
+     0
+    ],
+    [
+     500,
+     626,
+     143,
+     172,
+     206,
+     0
+    ],
+    [
+     750,
+     626,
+     131,
+     172,
+     194,
+     0
+    ],
+    [
+     1000,
+     626,
+     131,
+     172,
+     194,
+     0
+    ],
+    [
+     1250,
+     626,
+     162,
+     172,
+     224,
+     0
+    ],
+    [
+     1500,
+     626,
+     196,
+     172,
+     259,
+     0
+    ],
+    [
+     1750,
+     626,
+     223,
+     172,
+     286,
+     0
+    ],
+    [
+     2000,
+     626,
+     229,
+     172,
+     291,
+     0
+    ],
+    [
+     2250,
+     626,
+     229,
+     172,
+     291,
+     0
+    ],
+    [
+     2500,
+     626,
+     232,
+     172,
+     295,
+     0
+    ],
+    [
+     2750,
+     626,
+     248,
+     172,
+     311,
+     0
+    ],
+    [
+     3000,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     3250,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     3500,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     3750,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     4000,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     4250,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     4500,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     4750,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     5000,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     5250,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     5500,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     5750,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     6000,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     6250,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     6500,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     6750,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     7000,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     7250,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     7500,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     7750,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     8000,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     8250,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     8500,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     8750,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     9000,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     9250,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     9500,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     9750,
+     626,
+     252,
+     172,
+     315,
+     0
+    ],
+    [
+     10000,
+     626,
+     252,
+     172,
+     315,
+     0
+    ]
+   ]
+  },
+  "savas_orta": {
+   "dusman_sayisi": 0,
+   "kale_y": 252,
+   "giris_xy": [
+    172,
+    315
+   ],
+   "bant": [
+    40,
+    336
+   ],
+   "m1": {
+    "plaka_hud_alt": [],
+    "plaka_hud_ust": [],
+    "plaka_ekran_disi": [],
+    "kafa_ekran_disi": [],
+    "kafa_hud_ust": [],
+    "hud_dugme": [],
+    "yan_tasma": []
+   }
+  },
+  "hata": []
+ },
+ "h01t_1050x450": {
+  "m1": {
+   "plaka_hud_alt": [],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [],
+   "hud_dugme": [],
+   "yan_tasma": []
+  },
+  "ram": 71,
+  "acilis_gercek": {
+   "bplus": true,
+   "zoom": 0.686,
+   "kale_alt_girdi": 0
+  },
+  "bant_kal": [
+   {
+    "i": 1,
+    "tepe_fark": 0.6,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 2,
+    "tepe_fark": 3.4,
+    "taban_fark": 2.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 3,
+    "tepe_fark": -5.1,
+    "taban_fark": 0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 4,
+    "tepe_fark": -8.0,
+    "taban_fark": -0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 5,
+    "tepe_fark": -26.9,
+    "taban_fark": -0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 6,
+    "tepe_fark": 0.6,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 7,
+    "tepe_fark": 3.1,
+    "taban_fark": 2.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 8,
+    "tepe_fark": -5.1,
+    "taban_fark": 0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 9,
+    "tepe_fark": -8.3,
+    "taban_fark": -0.0,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 10,
+    "tepe_fark": -26.9,
+    "taban_fark": -0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 11,
+    "tepe_fark": 0.6,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 12,
+    "tepe_fark": 3.7,
+    "taban_fark": 2.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   }
+  ],
+  "tur": {
+   "MU": 45.8,
+   "MA": 62.5,
+   "h": 450,
+   "w": 1050,
+   "seri": [
+    [
+     250,
+     779,
+     240,
+     214,
+     318,
+     0
+    ],
+    [
+     500,
+     779,
+     154,
+     214,
+     232,
+     0
+    ],
+    [
+     750,
+     779,
+     139,
+     214,
+     217,
+     0
+    ],
+    [
+     1000,
+     779,
+     139,
+     214,
+     217,
+     0
+    ],
+    [
+     1250,
+     779,
+     193,
+     214,
+     271,
+     0
+    ],
+    [
+     1500,
+     779,
+     237,
+     214,
+     315,
+     0
+    ],
+    [
+     1750,
+     779,
+     266,
+     214,
+     344,
+     0
+    ],
+    [
+     2000,
+     779,
+     268,
+     214,
+     346,
+     0
+    ],
+    [
+     2250,
+     779,
+     268,
+     214,
+     346,
+     0
+    ],
+    [
+     2500,
+     779,
+     276,
+     214,
+     354,
+     0
+    ],
+    [
+     2750,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     3000,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     3250,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     3500,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     3750,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     4000,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     4250,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     4500,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     4750,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     5000,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     5250,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     5500,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     5750,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     6000,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     6250,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     6500,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     6750,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     7000,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     7250,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     7500,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     7750,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     8000,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     8250,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     8500,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     8750,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     9000,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     9250,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     9500,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     9750,
+     779,
+     297,
+     214,
+     375,
+     0
+    ],
+    [
+     10000,
+     779,
+     297,
+     214,
+     375,
+     0
+    ]
+   ]
+  },
+  "savas_orta": {
+   "dusman_sayisi": 0,
+   "kale_y": 297,
+   "giris_xy": [
+    214,
+    375
+   ],
+   "bant": [
+    46,
+    388
+   ],
+   "m1": {
+    "plaka_hud_alt": [],
+    "plaka_hud_ust": [],
+    "plaka_ekran_disi": [],
+    "kafa_ekran_disi": [],
+    "kafa_hud_ust": [],
+    "hud_dugme": [],
+    "yan_tasma": []
+   }
+  },
+  "hata": []
+ },
+ "h01t_667x375": {
+  "m1": {
+   "plaka_hud_alt": [],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [],
+   "hud_dugme": [],
+   "yan_tasma": []
+  },
+  "ram": 71,
+  "acilis_gercek": {
+   "bplus": true,
+   "zoom": 0.523,
+   "kale_alt_girdi": 0
+  },
+  "bant_kal": [
+   {
+    "i": 1,
+    "tepe_fark": 0.4,
+    "taban_fark": 0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 2,
+    "tepe_fark": 2.2,
+    "taban_fark": 1.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 3,
+    "tepe_fark": -3.3,
+    "taban_fark": 0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 4,
+    "tepe_fark": -5.1,
+    "taban_fark": -0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 5,
+    "tepe_fark": -17.1,
+    "taban_fark": -0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 6,
+    "tepe_fark": 0.4,
+    "taban_fark": 0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 7,
+    "tepe_fark": 2.0,
+    "taban_fark": 1.8,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 8,
+    "tepe_fark": -3.3,
+    "taban_fark": 0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 9,
+    "tepe_fark": -5.3,
+    "taban_fark": 0.0,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 10,
+    "tepe_fark": -17.1,
+    "taban_fark": -0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 11,
+    "tepe_fark": 0.4,
+    "taban_fark": 0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 12,
+    "tepe_fark": 2.4,
+    "taban_fark": 1.8,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   }
+  ],
+  "tur": {
+   "MU": 38.2,
+   "MA": 52.1,
+   "h": 374.984375,
+   "w": 667,
+   "seri": [
+    [
+     250,
+     495,
+     209,
+     136,
+     259,
+     0
+    ],
+    [
+     500,
+     495,
+     176,
+     136,
+     226,
+     0
+    ],
+    [
+     750,
+     495,
+     171,
+     136,
+     220,
+     0
+    ],
+    [
+     1000,
+     495,
+     171,
+     136,
+     220,
+     0
+    ],
+    [
+     1250,
+     495,
+     184,
+     136,
+     233,
+     0
+    ],
+    [
+     1500,
+     495,
+     199,
+     136,
+     249,
+     0
+    ],
+    [
+     1750,
+     495,
+     211,
+     136,
+     260,
+     0
+    ],
+    [
+     2000,
+     495,
+     213,
+     136,
+     262,
+     0
+    ],
+    [
+     2250,
+     495,
+     213,
+     136,
+     262,
+     0
+    ],
+    [
+     2500,
+     495,
+     216,
+     136,
+     266,
+     0
+    ],
+    [
+     2750,
+     495,
+     229,
+     136,
+     278,
+     0
+    ],
+    [
+     3000,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     3250,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     3500,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     3750,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     4000,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     4250,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     4500,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     4750,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     5000,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     5250,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     5500,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     5750,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     6000,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     6250,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     6500,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     6750,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     7000,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     7250,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     7500,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     7750,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     8000,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     8250,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     8500,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     8750,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     9000,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     9250,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     9500,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     9750,
+     495,
+     231,
+     136,
+     281,
+     0
+    ],
+    [
+     10000,
+     495,
+     231,
+     136,
+     281,
+     0
+    ]
+   ]
+  },
+  "savas_orta": {
+   "dusman_sayisi": 0,
+   "kale_y": 231,
+   "giris_xy": [
+    136,
+    281
+   ],
+   "bant": [
+    38,
+    323
+   ],
+   "m1": {
+    "plaka_hud_alt": [],
+    "plaka_hud_ust": [],
+    "plaka_ekran_disi": [],
+    "kafa_ekran_disi": [],
+    "kafa_hud_ust": [],
+    "hud_dugme": [],
+    "yan_tasma": []
+   }
+  },
+  "hata": []
+ },
+ "h03t_844x390": {
+  "m1": {
+   "plaka_hud_alt": [],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [],
+   "hud_dugme": [],
+   "yan_tasma": []
+  },
+  "ram": 70,
+  "acilis_gercek": {
+   "bplus": true,
+   "zoom": 0.635,
+   "kale_alt_girdi": 0
+  },
+  "bant_kal": [
+   {
+    "i": 1,
+    "tepe_fark": 0.5,
+    "taban_fark": 0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 2,
+    "tepe_fark": 2.5,
+    "taban_fark": 2.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 3,
+    "tepe_fark": -3.2,
+    "taban_fark": 0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 4,
+    "tepe_fark": -6.7,
+    "taban_fark": 0.0,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 5,
+    "tepe_fark": -21.8,
+    "taban_fark": -0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 6,
+    "tepe_fark": 0.5,
+    "taban_fark": 0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 7,
+    "tepe_fark": 2.5,
+    "taban_fark": 2.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 8,
+    "tepe_fark": -3.4,
+    "taban_fark": 0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 9,
+    "tepe_fark": -6.4,
+    "taban_fark": -0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 10,
+    "tepe_fark": -21.8,
+    "taban_fark": -0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 11,
+    "tepe_fark": 0.5,
+    "taban_fark": 0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 12,
+    "tepe_fark": 3.0,
+    "taban_fark": 2.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   }
+  ],
+  "tur": {
+   "MU": 39.7,
+   "MA": 54.2,
+   "h": 390,
+   "w": 843.90625,
+   "seri": [
+    [
+     250,
+     589,
+     310,
+     172,
+     144,
+     0
+    ],
+    [
+     500,
+     589,
+     342,
+     172,
+     176,
+     0
+    ],
+    [
+     750,
+     589,
+     348,
+     172,
+     181,
+     0
+    ],
+    [
+     1000,
+     589,
+     348,
+     172,
+     181,
+     0
+    ],
+    [
+     1250,
+     589,
+     317,
+     172,
+     151,
+     0
+    ],
+    [
+     1500,
+     589,
+     273,
+     172,
+     107,
+     0
+    ],
+    [
+     1750,
+     589,
+     237,
+     172,
+     71,
+     0
+    ],
+    [
+     2000,
+     589,
+     229,
+     172,
+     62,
+     0
+    ],
+    [
+     2250,
+     589,
+     229,
+     172,
+     62,
+     0
+    ],
+    [
+     2500,
+     589,
+     236,
+     172,
+     70,
+     0
+    ],
+    [
+     2750,
+     589,
+     276,
+     172,
+     109,
+     0
+    ],
+    [
+     3000,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     3250,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     3500,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     3750,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     4000,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     4250,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     4500,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     4750,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     5000,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     5250,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     5500,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     5750,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     6000,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     6250,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     6500,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     6750,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     7000,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     7250,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     7500,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     7750,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     8000,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     8250,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     8500,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     8750,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     9000,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     9250,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     9500,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     9750,
+     589,
+     289,
+     172,
+     123,
+     0
+    ],
+    [
+     10000,
+     589,
+     289,
+     172,
+     123,
+     0
+    ]
+   ]
+  },
+  "savas_orta": {
+   "dusman_sayisi": 0,
+   "kale_y": 289,
+   "giris_xy": [
+    172,
+    123
+   ],
+   "bant": [
+    40,
+    336
+   ],
+   "m1": {
+    "plaka_hud_alt": [],
+    "plaka_hud_ust": [],
+    "plaka_ekran_disi": [],
+    "kafa_ekran_disi": [],
+    "kafa_hud_ust": [],
+    "hud_dugme": [],
+    "yan_tasma": []
+   }
+  },
+  "hata": []
+ },
+ "h03t_1050x450": {
+  "m1": {
+   "plaka_hud_alt": [],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [],
+   "hud_dugme": [],
+   "yan_tasma": []
+  },
+  "ram": 71,
+  "acilis_gercek": {
+   "bplus": true,
+   "zoom": 0.685,
+   "kale_alt_girdi": 0
+  },
+  "bant_kal": [
+   {
+    "i": 1,
+    "tepe_fark": 0.6,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 2,
+    "tepe_fark": 3.1,
+    "taban_fark": 2.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 3,
+    "tepe_fark": -4.0,
+    "taban_fark": 0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 4,
+    "tepe_fark": -8.3,
+    "taban_fark": 0.0,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 5,
+    "tepe_fark": -27.1,
+    "taban_fark": -0.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 6,
+    "tepe_fark": 0.6,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 7,
+    "tepe_fark": 3.1,
+    "taban_fark": 2.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 8,
+    "tepe_fark": -4.3,
+    "taban_fark": 0.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 9,
+    "tepe_fark": -8.0,
+    "taban_fark": -0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 10,
+    "tepe_fark": -27.1,
+    "taban_fark": -0.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 11,
+    "tepe_fark": 0.6,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 12,
+    "tepe_fark": 3.7,
+    "taban_fark": 2.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   }
+  ],
+  "tur": {
+   "MU": 45.8,
+   "MA": 62.5,
+   "h": 450,
+   "w": 1050,
+   "seri": [
+    [
+     250,
+     733,
+     370,
+     214,
+     163,
+     0
+    ],
+    [
+     500,
+     733,
+     414,
+     214,
+     208,
+     0
+    ],
+    [
+     750,
+     733,
+     424,
+     214,
+     217,
+     0
+    ],
+    [
+     1000,
+     733,
+     424,
+     214,
+     217,
+     0
+    ],
+    [
+     1250,
+     733,
+     375,
+     214,
+     168,
+     0
+    ],
+    [
+     1500,
+     733,
+     320,
+     214,
+     113,
+     0
+    ],
+    [
+     1750,
+     733,
+     276,
+     214,
+     69,
+     0
+    ],
+    [
+     2000,
+     733,
+     267,
+     214,
+     61,
+     0
+    ],
+    [
+     2250,
+     733,
+     267,
+     214,
+     61,
+     0
+    ],
+    [
+     2500,
+     733,
+     281,
+     214,
+     74,
+     0
+    ],
+    [
+     2750,
+     733,
+     332,
+     214,
+     125,
+     0
+    ],
+    [
+     3000,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     3250,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     3500,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     3750,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     4000,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     4250,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     4500,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     4750,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     5000,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     5250,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     5500,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     5750,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     6000,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     6250,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     6500,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     6750,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     7000,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     7250,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     7500,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     7750,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     8000,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     8250,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     8500,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     8750,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     9000,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     9250,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     9500,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     9750,
+     733,
+     343,
+     214,
+     136,
+     0
+    ],
+    [
+     10000,
+     733,
+     343,
+     214,
+     136,
+     0
+    ]
+   ]
+  },
+  "savas_orta": {
+   "dusman_sayisi": 0,
+   "kale_y": 343,
+   "giris_xy": [
+    214,
+    136
+   ],
+   "bant": [
+    46,
+    388
+   ],
+   "m1": {
+    "plaka_hud_alt": [],
+    "plaka_hud_ust": [],
+    "plaka_ekran_disi": [],
+    "kafa_ekran_disi": [],
+    "kafa_hud_ust": [],
+    "hud_dugme": [],
+    "yan_tasma": []
+   }
+  },
+  "hata": []
+ },
+ "h03t_667x375": {
+  "m1": {
+   "plaka_hud_alt": [],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [],
+   "hud_dugme": [],
+   "yan_tasma": []
+  },
+  "ram": 72,
+  "acilis_gercek": {
+   "bplus": true,
+   "zoom": 0.522,
+   "kale_alt_girdi": 0
+  },
+  "bant_kal": [
+   {
+    "i": 1,
+    "tepe_fark": 0.4,
+    "taban_fark": 0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 2,
+    "tepe_fark": 2.0,
+    "taban_fark": 1.8,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 3,
+    "tepe_fark": -2.5,
+    "taban_fark": 0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 4,
+    "tepe_fark": -5.3,
+    "taban_fark": 0.0,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 5,
+    "tepe_fark": -17.2,
+    "taban_fark": -0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 6,
+    "tepe_fark": 0.4,
+    "taban_fark": 0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 7,
+    "tepe_fark": 2.0,
+    "taban_fark": 1.8,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 8,
+    "tepe_fark": -2.7,
+    "taban_fark": 0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 9,
+    "tepe_fark": -5.1,
+    "taban_fark": -0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 10,
+    "tepe_fark": -17.2,
+    "taban_fark": -0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 11,
+    "tepe_fark": 0.4,
+    "taban_fark": 0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 12,
+    "tepe_fark": 2.4,
+    "taban_fark": 1.8,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   }
+  ],
+  "tur": {
+   "MU": 38.2,
+   "MA": 52.1,
+   "h": 374.984375,
+   "w": 667,
+   "seri": [
+    [
+     250,
+     465,
+     265,
+     136,
+     134,
+     0
+    ],
+    [
+     500,
+     465,
+     274,
+     136,
+     142,
+     0
+    ],
+    [
+     750,
+     465,
+     275,
+     136,
+     143,
+     0
+    ],
+    [
+     1000,
+     465,
+     275,
+     136,
+     143,
+     0
+    ],
+    [
+     1250,
+     465,
+     259,
+     136,
+     127,
+     0
+    ],
+    [
+     1500,
+     465,
+     237,
+     136,
+     106,
+     0
+    ],
+    [
+     1750,
+     465,
+     219,
+     136,
+     87,
+     0
+    ],
+    [
+     2000,
+     465,
+     213,
+     136,
+     81,
+     0
+    ],
+    [
+     2250,
+     465,
+     213,
+     136,
+     81,
+     0
+    ],
+    [
+     2500,
+     465,
+     218,
+     136,
+     87,
+     0
+    ],
+    [
+     2750,
+     465,
+     248,
+     136,
+     116,
+     0
+    ],
+    [
+     3000,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     3250,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     3500,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     3750,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     4000,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     4250,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     4500,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     4750,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     5000,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     5250,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     5500,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     5750,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     6000,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     6250,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     6500,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     6750,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     7000,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     7250,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     7500,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     7750,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     8000,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     8250,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     8500,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     8750,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     9000,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     9250,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     9500,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     9750,
+     465,
+     261,
+     136,
+     129,
+     0
+    ],
+    [
+     10000,
+     465,
+     261,
+     136,
+     129,
+     0
+    ]
+   ]
+  },
+  "savas_orta": {
+   "dusman_sayisi": 0,
+   "kale_y": 261,
+   "giris_xy": [
+    136,
+    129
+   ],
+   "bant": [
+    38,
+    323
+   ],
+   "m1": {
+    "plaka_hud_alt": [],
+    "plaka_hud_ust": [],
+    "plaka_ekran_disi": [],
+    "kafa_ekran_disi": [],
+    "kafa_hud_ust": [],
+    "hud_dugme": [],
+    "yan_tasma": []
+   }
+  },
+  "hata": []
+ },
+ "h04t_844x390": {
+  "m1": {
+   "plaka_hud_alt": [],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [],
+   "hud_dugme": [],
+   "yan_tasma": []
+  },
+  "ram": 72,
+  "acilis_gercek": {
+   "bplus": true,
+   "zoom": 0.635,
+   "kale_alt_girdi": 0
+  },
+  "bant_kal": [
+   {
+    "i": 1,
+    "tepe_fark": 0.7,
+    "taban_fark": 0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 2,
+    "tepe_fark": 2.5,
+    "taban_fark": 2.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 3,
+    "tepe_fark": -3.4,
+    "taban_fark": 0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 4,
+    "tepe_fark": -6.4,
+    "taban_fark": -0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 5,
+    "tepe_fark": -21.6,
+    "taban_fark": -0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 6,
+    "tepe_fark": 0.5,
+    "taban_fark": 0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 7,
+    "tepe_fark": 3.0,
+    "taban_fark": 2.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 8,
+    "tepe_fark": -3.2,
+    "taban_fark": 0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 9,
+    "tepe_fark": -6.4,
+    "taban_fark": -0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 10,
+    "tepe_fark": -21.8,
+    "taban_fark": -0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 11,
+    "tepe_fark": 0.5,
+    "taban_fark": 0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 12,
+    "tepe_fark": 2.5,
+    "taban_fark": 2.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   }
+  ],
+  "tur": {
+   "MU": 39.7,
+   "MA": 54.2,
+   "h": 390,
+   "w": 843.90625,
+   "seri": [
+    [
+     250,
+     589,
+     254,
+     172,
+     186,
+     0
+    ],
+    [
+     500,
+     589,
+     256,
+     172,
+     188,
+     0
+    ],
+    [
+     750,
+     589,
+     256,
+     172,
+     188,
+     0
+    ],
+    [
+     1000,
+     589,
+     256,
+     172,
+     188,
+     0
+    ],
+    [
+     1250,
+     589,
+     249,
+     172,
+     181,
+     0
+    ],
+    [
+     1500,
+     589,
+     239,
+     172,
+     171,
+     0
+    ],
+    [
+     1750,
+     589,
+     231,
+     172,
+     163,
+     0
+    ],
+    [
+     2000,
+     589,
+     229,
+     172,
+     160,
+     0
+    ],
+    [
+     2250,
+     589,
+     229,
+     172,
+     160,
+     0
+    ],
+    [
+     2500,
+     589,
+     232,
+     172,
+     163,
+     0
+    ],
+    [
+     2750,
+     589,
+     247,
+     172,
+     178,
+     0
+    ],
+    [
+     3000,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     3250,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     3500,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     3750,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     4000,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     4250,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     4500,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     4750,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     5000,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     5250,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     5500,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     5750,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     6000,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     6250,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     6500,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     6750,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     7000,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     7250,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     7500,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     7750,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     8000,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     8250,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     8500,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     8750,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     9000,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     9250,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     9500,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     9750,
+     589,
+     253,
+     172,
+     185,
+     0
+    ],
+    [
+     10000,
+     589,
+     253,
+     172,
+     185,
+     0
+    ]
+   ]
+  },
+  "savas_orta": {
+   "dusman_sayisi": 0,
+   "kale_y": 253,
+   "giris_xy": [
+    172,
+    185
+   ],
+   "bant": [
+    40,
+    336
+   ],
+   "m1": {
+    "plaka_hud_alt": [],
+    "plaka_hud_ust": [],
+    "plaka_ekran_disi": [],
+    "kafa_ekran_disi": [],
+    "kafa_hud_ust": [],
+    "hud_dugme": [],
+    "yan_tasma": []
+   }
+  },
+  "hata": []
+ },
+ "h04t_1050x450": {
+  "m1": {
+   "plaka_hud_alt": [],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [],
+   "hud_dugme": [],
+   "yan_tasma": []
+  },
+  "ram": 72,
+  "acilis_gercek": {
+   "bplus": true,
+   "zoom": 0.685,
+   "kale_alt_girdi": 0
+  },
+  "bant_kal": [
+   {
+    "i": 1,
+    "tepe_fark": 0.9,
+    "taban_fark": 0.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 2,
+    "tepe_fark": 3.1,
+    "taban_fark": 2.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 3,
+    "tepe_fark": -4.3,
+    "taban_fark": 0.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 4,
+    "tepe_fark": -8.0,
+    "taban_fark": -0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 5,
+    "tepe_fark": -26.8,
+    "taban_fark": -0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 6,
+    "tepe_fark": 0.6,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 7,
+    "tepe_fark": 3.7,
+    "taban_fark": 2.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 8,
+    "tepe_fark": -4.0,
+    "taban_fark": 0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 9,
+    "tepe_fark": -8.0,
+    "taban_fark": -0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 10,
+    "tepe_fark": -27.1,
+    "taban_fark": -0.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 11,
+    "tepe_fark": 0.6,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 12,
+    "tepe_fark": 3.1,
+    "taban_fark": 2.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   }
+  ],
+  "tur": {
+   "MU": 45.8,
+   "MA": 62.5,
+   "h": 450,
+   "w": 1050,
+   "seri": [
+    [
+     250,
+     733,
+     299,
+     214,
+     214,
+     0
+    ],
+    [
+     500,
+     733,
+     302,
+     214,
+     217,
+     0
+    ],
+    [
+     750,
+     733,
+     302,
+     214,
+     217,
+     0
+    ],
+    [
+     1000,
+     733,
+     302,
+     214,
+     217,
+     0
+    ],
+    [
+     1250,
+     733,
+     290,
+     214,
+     205,
+     0
+    ],
+    [
+     1500,
+     733,
+     278,
+     214,
+     193,
+     0
+    ],
+    [
+     1750,
+     733,
+     269,
+     214,
+     184,
+     0
+    ],
+    [
+     2000,
+     733,
+     267,
+     214,
+     182,
+     0
+    ],
+    [
+     2250,
+     733,
+     267,
+     214,
+     182,
+     0
+    ],
+    [
+     2500,
+     733,
+     274,
+     214,
+     189,
+     0
+    ],
+    [
+     2750,
+     733,
+     295,
+     214,
+     210,
+     0
+    ],
+    [
+     3000,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     3250,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     3500,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     3750,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     4000,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     4250,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     4500,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     4750,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     5000,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     5250,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     5500,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     5750,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     6000,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     6250,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     6500,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     6750,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     7000,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     7250,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     7500,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     7750,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     8000,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     8250,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     8500,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     8750,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     9000,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     9250,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     9500,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     9750,
+     733,
+     298,
+     214,
+     213,
+     0
+    ],
+    [
+     10000,
+     733,
+     298,
+     214,
+     213,
+     0
+    ]
+   ]
+  },
+  "savas_orta": {
+   "dusman_sayisi": 0,
+   "kale_y": 298,
+   "giris_xy": [
+    214,
+    213
+   ],
+   "bant": [
+    46,
+    388
+   ],
+   "m1": {
+    "plaka_hud_alt": [],
+    "plaka_hud_ust": [],
+    "plaka_ekran_disi": [],
+    "kafa_ekran_disi": [],
+    "kafa_hud_ust": [],
+    "hud_dugme": [],
+    "yan_tasma": []
+   }
+  },
+  "hata": []
+ },
+ "h04t_667x375": {
+  "m1": {
+   "plaka_hud_alt": [],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [],
+   "hud_dugme": [],
+   "yan_tasma": []
+  },
+  "ram": 74,
+  "acilis_gercek": {
+   "bplus": true,
+   "zoom": 0.522,
+   "kale_alt_girdi": 0
+  },
+  "bant_kal": [
+   {
+    "i": 1,
+    "tepe_fark": 0.5,
+    "taban_fark": 0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 2,
+    "tepe_fark": 2.0,
+    "taban_fark": 1.8,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 3,
+    "tepe_fark": -2.7,
+    "taban_fark": 0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 4,
+    "tepe_fark": -5.1,
+    "taban_fark": -0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 5,
+    "tepe_fark": -17.0,
+    "taban_fark": -0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 6,
+    "tepe_fark": 0.4,
+    "taban_fark": 0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 7,
+    "tepe_fark": 2.4,
+    "taban_fark": 1.8,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 8,
+    "tepe_fark": -2.5,
+    "taban_fark": 0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 9,
+    "tepe_fark": -5.1,
+    "taban_fark": -0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 10,
+    "tepe_fark": -17.2,
+    "taban_fark": -0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 11,
+    "tepe_fark": 0.4,
+    "taban_fark": 0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 12,
+    "tepe_fark": 2.0,
+    "taban_fark": 1.8,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   }
+  ],
+  "tur": {
+   "MU": 38.2,
+   "MA": 52.1,
+   "h": 374.984375,
+   "w": 667,
+   "seri": [
+    [
+     250,
+     465,
+     233,
+     136,
+     179,
+     0
+    ],
+    [
+     500,
+     465,
+     234,
+     136,
+     180,
+     0
+    ],
+    [
+     750,
+     465,
+     235,
+     136,
+     181,
+     0
+    ],
+    [
+     1000,
+     465,
+     235,
+     136,
+     181,
+     0
+    ],
+    [
+     1250,
+     465,
+     229,
+     136,
+     175,
+     0
+    ],
+    [
+     1500,
+     465,
+     222,
+     136,
+     168,
+     0
+    ],
+    [
+     1750,
+     465,
+     215,
+     136,
+     161,
+     0
+    ],
+    [
+     2000,
+     465,
+     213,
+     136,
+     159,
+     0
+    ],
+    [
+     2250,
+     465,
+     213,
+     136,
+     159,
+     0
+    ],
+    [
+     2500,
+     465,
+     214,
+     136,
+     160,
+     0
+    ],
+    [
+     2750,
+     465,
+     225,
+     136,
+     171,
+     0
+    ],
+    [
+     3000,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     3250,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     3500,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     3750,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     4000,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     4250,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     4500,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     4750,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     5000,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     5250,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     5500,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     5750,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     6000,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     6250,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     6500,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     6750,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     7000,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     7250,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     7500,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     7750,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     8000,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     8250,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     8500,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     8750,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     9000,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     9250,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     9500,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     9750,
+     465,
+     232,
+     136,
+     178,
+     0
+    ],
+    [
+     10000,
+     465,
+     232,
+     136,
+     178,
+     0
+    ]
+   ]
+  },
+  "savas_orta": {
+   "dusman_sayisi": 0,
+   "kale_y": 232,
+   "giris_xy": [
+    136,
+    178
+   ],
+   "bant": [
+    38,
+    323
+   ],
+   "m1": {
+    "plaka_hud_alt": [],
+    "plaka_hud_ust": [],
+    "plaka_ekran_disi": [],
+    "kafa_ekran_disi": [],
+    "kafa_hud_ust": [],
+    "hud_dugme": [],
+    "yan_tasma": []
+   }
+  },
+  "hata": []
+ }
+}
