@@ -1,0 +1,234 @@
+{
+ "harita": "stage10_donus",
+ "resim": "tablo_stage10_donus_yeni",
+ "resim_mantiksal_px": [
+  1536,
+  819
+ ],
+ "px_dunya_olcek": [
+  1.875,
+  1.8755
+ ],
+ "resim_dunya_sol_ust": [
+  -288.0,
+  -240.0
+ ],
+ "avlu_var": true,
+ "mevcut_kale_dunya": [
+  1943,
+  588
+ ],
+ "mevcut_kale_G": 440,
+ "avlu_poligon_px": [
+  [
+   1190,
+   250
+  ],
+  [
+   1260,
+   235
+  ],
+  [
+   1350,
+   240
+  ],
+  [
+   1420,
+   265
+  ],
+  [
+   1440,
+   320
+  ],
+  [
+   1410,
+   385
+  ],
+  [
+   1330,
+   420
+  ],
+  [
+   1260,
+   415
+  ],
+  [
+   1200,
+   400
+  ],
+  [
+   1170,
+   330
+  ]
+ ],
+ "avlu_poligon_dunya": [
+  [
+   1943.2,
+   228.9
+  ],
+  [
+   2074.5,
+   200.7
+  ],
+  [
+   2243.2,
+   210.1
+  ],
+  [
+   2374.5,
+   257.0
+  ],
+  [
+   2412.0,
+   360.1
+  ],
+  [
+   2355.8,
+   482.1
+  ],
+  [
+   2205.8,
+   547.7
+  ],
+  [
+   2074.5,
+   538.3
+  ],
+  [
+   1962.0,
+   510.2
+  ],
+  [
+   1905.8,
+   378.9
+  ]
+ ],
+ "avlu_ic_genislik_px": 250,
+ "avlu_ic_genislik_dunya": 469,
+ "avlu_kesik": "",
+ "kapi": {
+  "merkez_px": [
+   1185,
+   425
+  ],
+  "merkez_dunya": [
+   1933.9,
+   557.1
+  ],
+  "genislik_px": 60,
+  "genislik_dunya": 112,
+  "yon_disari": "sol-asagi",
+  "dis_nokta_px": [
+   1130,
+   470
+  ],
+  "dis_nokta_dunya": [
+   1830.8,
+   641.5
+  ]
+ },
+ "on_sur_cizgi_px": [
+  [
+   [
+    1120,
+    400
+   ],
+   [
+    1175,
+    325
+   ],
+   [
+    1205,
+    290
+   ]
+  ],
+  [
+   [
+    1215,
+    430
+   ],
+   [
+    1340,
+    430
+   ],
+   [
+    1430,
+    380
+   ]
+  ]
+ ],
+ "on_sur_cizgi_dunya": [
+  [
+   [
+    1812.0,
+    510.2
+   ],
+   [
+    1915.1,
+    369.5
+   ],
+   [
+    1971.4,
+    303.9
+   ]
+  ],
+  [
+   [
+    1990.1,
+    566.4
+   ],
+   [
+    2224.5,
+    566.4
+   ],
+   [
+    2393.2,
+    472.7
+   ]
+  ]
+ ],
+ "oneri": {
+  "ankraj_px": [
+   1250,
+   395
+  ],
+  "ankraj_dunya": [
+   2055.8,
+   500.8
+  ],
+  "kale_G_dunya": 330,
+  "ayak_izi_orani_ic_genislik": 0.7,
+  "kopru_kapiya_bakiyor": "evet",
+  "ayna": false,
+  "not_": "dairesel avlu ic ~250 px: kale_G ~330"
+ },
+ "yol_son_waypoint_mevcut": [
+  1940,
+  591
+ ],
+ "yol_son_waypoint_oneri": [
+  1830.8,
+  641.5
+ ],
+ "yol_uzunluk_degisimi_dunya": 120.3,
+ "yol_not": "son waypoint kapi dis noktasina tasinir/eklenir; kale yeri degisince yol uzunlugu degisir -> bot kanitu gerekir",
+ "on_sur_maske": {
+  "dosya": "assets/tablo_stage10_donus_onsur.webp",
+  "px_kutu": [
+   1114,
+   284,
+   347,
+   177
+  ],
+  "dunya_x": 1800.8,
+  "dunya_y": 292.6,
+  "dunya_w": 650.6,
+  "dunya_h": 332.0,
+  "doku_px": [
+   694,
+   354
+  ],
+  "derinlik_not": "kale ve dusmanin USTUNE (depth > kale), video maskesinin ALTINA/USTUNE gore arka planla ayni konum",
+  "kapi_agzi": "maskeden cikarilmis (kapi acik)"
+ }
+}

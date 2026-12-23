@@ -25,11 +25,13 @@ def uret(T, key):
     w = lambda p: [round(gx0 + p[0] * wx, 1), round(gy0 + p[1] * wy, 1)]
     od = os.path.join(KOK, 'notlar', 'inceleme', 'n270', key); os.makedirs(od, exist_ok=True)
     out = dict(harita=key, resim=imgname, resim_mantiksal_px=[lw, lh], px_dunya_olcek=[round(wx, 4), round(wy, 4)], resim_dunya_sol_ust=[round(gx0, 1), round(gy0, 1)], avlu_var=bool(sp.get('avlu_var', True)))
-    t = tb['t']; mm = re.search(r'ankraj: b\((-?\d+), (-?\d+)\)', t) or re.search(r'castle: b\((-?\d+), (-?\d+)\)', t)
-    out['mevcut_kale_dunya'] = [int(mm.group(1)), int(mm.group(2))] if mm else None; mk = re.search(r'\n    kale: (\d+)', t); out['mevcut_kale_G'] = int(mk.group(1)) if mk else 440
-    pm = re.search(r'paths: \[\[(.*?)\]\],', t, re.S); pts = [(int(a), int(b_)) for a, b_ in re.findall(r'b\((-?\d+), (-?\d+)\)', pm.group(1))] if pm else []
+    t = tb['t']; mm = (re.findall(r'ankraj: b\((-?\d+), (-?\d+)\)', t) or re.findall(r'castle: b\((-?\d+), (-?\d+)\)', t) or [None])[-1]
+    out['mevcut_kale_dunya'] = [int(mm[0]), int(mm[1])] if mm else None; mk = re.findall(r'\n    kale: (\d+)', t); out['mevcut_kale_G'] = int(mk[-1]) if mk else 440
+    pm = re.findall(r'paths: \[\[(.*?)\]\],', t, re.S); subs = [[(int(a), int(b_)) for a, b_ in re.findall(r'b\((-?\d+), (-?\d+)\)', x)] for x in re.split(r'\],\s*\[', pm[-1])] if pm else []
+    import math as _m; pts = min(subs, key=lambda L: _m.hypot(L[-1][0] - out['mevcut_kale_dunya'][0], L[-1][1] - out['mevcut_kale_dunya'][1])) if subs and out['mevcut_kale_dunya'] else []   # kaleye en yakin biten yol   # JS'te tekrarlanan anahtarda SON gecerli
     if not out['avlu_var']:
-        out['meydan_merkez_px'] = sp['meydan']; out['meydan_merkez_dunya'] = w(sp['meydan']); out['not'] = sp.get('not', '')
+        out['kale_oneri'] = 'mevcut kale yeri uygun (avlu/kapi yok)'
+        out['meydan_merkez_px'] = sp['meydan']; out['meydan_merkez_dunya'] = w(sp['meydan']); out['aciklama'] = sp.get('aciklama', '')
     else:
         av = sp['avlu']; kp = sp['kapi']
         out['avlu_poligon_px'] = av; out['avlu_poligon_dunya'] = [w(p) for p in av]; out['avlu_ic_genislik_px'] = sp['ic_gen']; out['avlu_ic_genislik_dunya'] = round(sp['ic_gen'] * wx)

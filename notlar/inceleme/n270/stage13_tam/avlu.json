@@ -1,0 +1,226 @@
+{
+ "harita": "stage13_tam",
+ "resim": "tablo_stage13_tam_boyali",
+ "resim_mantiksal_px": [
+  1536,
+  1024
+ ],
+ "px_dunya_olcek": [
+  1.875,
+  1.875
+ ],
+ "resim_dunya_sol_ust": [
+  -288.0,
+  -432.0
+ ],
+ "avlu_var": true,
+ "mevcut_kale_dunya": [
+  1880,
+  480
+ ],
+ "mevcut_kale_G": 440,
+ "avlu_poligon_px": [
+  [
+   1180,
+   260
+  ],
+  [
+   1260,
+   250
+  ],
+  [
+   1350,
+   265
+  ],
+  [
+   1400,
+   300
+  ],
+  [
+   1380,
+   370
+  ],
+  [
+   1320,
+   390
+  ],
+  [
+   1260,
+   395
+  ],
+  [
+   1220,
+   380
+  ],
+  [
+   1190,
+   330
+  ]
+ ],
+ "avlu_poligon_dunya": [
+  [
+   1924.5,
+   55.5
+  ],
+  [
+   2074.5,
+   36.8
+  ],
+  [
+   2243.2,
+   64.9
+  ],
+  [
+   2337.0,
+   130.5
+  ],
+  [
+   2299.5,
+   261.8
+  ],
+  [
+   2187.0,
+   299.2
+  ],
+  [
+   2074.5,
+   308.6
+  ],
+  [
+   1999.5,
+   280.5
+  ],
+  [
+   1943.2,
+   186.8
+  ]
+ ],
+ "avlu_ic_genislik_px": 230,
+ "avlu_ic_genislik_dunya": 431,
+ "avlu_kesik": "",
+ "kapi": {
+  "merkez_px": [
+   1215,
+   425
+  ],
+  "merkez_dunya": [
+   1990.1,
+   364.9
+  ],
+  "genislik_px": 70,
+  "genislik_dunya": 131,
+  "yon_disari": "sol-asagi (merdiven)",
+  "dis_nokta_px": [
+   1150,
+   490
+  ],
+  "dis_nokta_dunya": [
+   1868.2,
+   486.8
+  ]
+ },
+ "on_sur_cizgi_px": [
+  [
+   [
+    1135,
+    440
+   ],
+   [
+    1190,
+    380
+   ],
+   [
+    1205,
+    350
+   ]
+  ],
+  [
+   [
+    1225,
+    430
+   ],
+   [
+    1320,
+    395
+   ],
+   [
+    1395,
+    355
+   ]
+  ]
+ ],
+ "on_sur_cizgi_dunya": [
+  [
+   [
+    1840.1,
+    393.0
+   ],
+   [
+    1943.2,
+    280.5
+   ],
+   [
+    1971.4,
+    224.2
+   ]
+  ],
+  [
+   [
+    2008.9,
+    374.2
+   ],
+   [
+    2187.0,
+    308.6
+   ],
+   [
+    2327.6,
+    233.6
+   ]
+  ]
+ ],
+ "oneri": {
+  "ankraj_px": [
+   1260,
+   380
+  ],
+  "ankraj_dunya": [
+   2074.5,
+   280.5
+  ],
+  "kale_G_dunya": 300,
+  "ayak_izi_orani_ic_genislik": 0.7,
+  "kopru_kapiya_bakiyor": "evet",
+  "ayna": false,
+  "not_": "dairesel avlu ic ~230 px: kale_G ~320"
+ },
+ "yol_son_waypoint_mevcut": [
+  1862,
+  491
+ ],
+ "yol_son_waypoint_oneri": [
+  1868.2,
+  486.8
+ ],
+ "yol_uzunluk_degisimi_dunya": 7.5,
+ "yol_not": "son waypoint kapi dis noktasina tasinir/eklenir; kale yeri degisince yol uzunlugu degisir -> bot kanitu gerekir",
+ "on_sur_maske": {
+  "dosya": "assets/tablo_stage13_tam_onsur.webp",
+  "px_kutu": [
+   1129,
+   344,
+   287,
+   122
+  ],
+  "dunya_x": 1828.9,
+  "dunya_y": 213.0,
+  "dunya_w": 538.1,
+  "dunya_h": 228.8,
+  "doku_px": [
+   574,
+   244
+  ],
+  "derinlik_not": "kale ve dusmanin USTUNE (depth > kale), video maskesinin ALTINA/USTUNE gore arka planla ayni konum",
+  "kapi_agzi": "maskeden cikarilmis (kapi acik)"
+ }
+}

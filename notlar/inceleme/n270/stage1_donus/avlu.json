@@ -1,0 +1,32 @@
+{
+ "harita": "stage1_donus",
+ "resim": "tablo_stage1_donus_yeni",
+ "resim_mantiksal_px": [
+  1536,
+  819
+ ],
+ "px_dunya_olcek": [
+  1.875,
+  1.8755
+ ],
+ "resim_dunya_sol_ust": [
+  -288.0,
+  -240.0
+ ],
+ "avlu_var": false,
+ "mevcut_kale_dunya": [
+  1940,
+  645
+ ],
+ "mevcut_kale_G": 440,
+ "kale_oneri": "mevcut kale yeri uygun (avlu/kapi yok)",
+ "meydan_merkez_px": [
+  1300,
+  420
+ ],
+ "meydan_merkez_dunya": [
+  2149.5,
+  547.7
+ ],
+ "aciklama": "ACIK toprak meydan: palisade + arka sur, kapi/on sur YOK; kale zaten meydanin ic kenarinda (yol ucu = meydan agzi); maske gerekmez"
+}

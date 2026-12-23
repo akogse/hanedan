@@ -1,0 +1,32 @@
+{
+ "harita": "stage99_tam",
+ "resim": "tablo_stage99_tam",
+ "resim_mantiksal_px": [
+  1536,
+  1024
+ ],
+ "px_dunya_olcek": [
+  1.5,
+  1.5
+ ],
+ "resim_dunya_sol_ust": [
+  -0.0,
+  -240.0
+ ],
+ "avlu_var": false,
+ "mevcut_kale_dunya": [
+  1892,
+  574
+ ],
+ "mevcut_kale_G": 440,
+ "kale_oneri": "mevcut kale yeri uygun (avlu/kapi yok)",
+ "meydan_merkez_px": [
+  1380,
+  520
+ ],
+ "meydan_merkez_dunya": [
+  2070.0,
+  540.0
+ ],
+ "aciklama": "ACIK toprak alan, yapi yok; kale yeri uygun"
+}

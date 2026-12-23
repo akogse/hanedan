@@ -1,0 +1,36 @@
+# N270 avlu / kapi / on sur listesi
+
+Olcum: goz ile 1:1 kirpma uzerinde (poligonlar +-10-15 px; isaretli kareler `<harita>/avlu_isaretli.jpg`). px = onayli orijinal resmin mantiksal pikseli (1536 genislik); dunya koordinati genisletmeden etkilenmez. Maske: `assets/tablo_<harita>_onsur.webp` (alfa'li, kenar ~2-3 px yumusak, kapi agzi maskeden cikarilmis). Kale onerisi: kopru ayagi (ankraj) kapi ic yuzunde, kale_G = min(mevcut, ic genisligin %70'i) -> kale ayak izi ~%60-75, ON SURUN ARKASINDA (maske kale govdesinin alt kismini orter). Sprite (kale_buyuk 1200x1200) kopruyu sol-altta tasir; kapi sol-alt/asagi bakan tum haritalarda ayna gerekmez (yol kaleye soldan gelir). Resmin sag kenarinda kesilen avlular E genislemesinde devam eder (yeniden olc). Tum yol uzunluk degisimleri icin bot kanitu gerekir; TABLO.zor ve kayit bicimi degismez.
+
+| harita | avlu | ic gen. (dunya) | kapi merkez (dunya) / genislik / yon | mevcut kale (G) | oneri ankraj (dunya) / G / oran | yol uzunluk degisimi | maske |
+|---|---|---|---|---|---|---|---|
+| kizilay_tam | YOK (acik meydan, merkez [1725.0, 720.0]) | - | - | [1712, 773] (440) | mevcut yer uygun | 0 | gerekmez |
+| stage10_donus | var | 469 | [1933.9, 557.1] / 112 / sol-asagi | [1943, 588] (440) | [2055.8, 500.8] / 330 / 0.7 | +120.3 | assets/tablo_stage10_donus_onsur.webp |
+| stage10_tam | var | 375 | [2037.0, 458.6] / 131 / sol-asagi (rampa) | [1880, 640] (440) | [2055.8, 439.9] / 260 / 0.69 | +45.5 | assets/tablo_stage10_tam_onsur.webp |
+| stage11_tam | var | 638 | [2031.4, 646.1] / 131 / asagi-sol | [1949, 753] (440) | [2074.5, 599.2] / 440 / 0.69 | +28.7 | assets/tablo_stage11_tam_onsur.webp |
+| stage12_donus | YOK (acik meydan, merkez [1904.2, 505.6]) | - | - | [1928, 772] (440) | mevcut yer uygun | 0 | gerekmez |
+| stage13_donus | var | 431 | [1975.1, 362.0] / 131 / sol-asagi (merdiven) | [1968, 476] (440) | [2059.5, 277.6] / 300 / 0.7 | +114.1 | assets/tablo_stage13_donus_onsur.webp |
+| stage13_tam | var | 431 | [1990.1, 364.9] / 131 / sol-asagi (merdiven) | [1880, 480] (440) | [2074.5, 280.5] / 300 / 0.7 | +7.5 | assets/tablo_stage13_tam_onsur.webp |
+| stage14_tam | var | 712 | [1980.8, 805.5] / 150 / sol (yol soldan duz gelir) | [1718, 858] (440) | [2027.6, 749.2] / 440 / 0.62 | +125.8 | assets/tablo_stage14_tam_onsur.webp |
+| stage15_donus | var | 431 | [2233.9, 346.1] / 131 / sol-asagi | [2093, 399] (440) | [2243.2, 289.9] / 300 / 0.7 | +55.4 | assets/tablo_stage15_donus_onsur.webp |
+| stage15_tam | var | 488 | [2140.1, 655.5] / 112 / asagi-sol | [2065, 702] (440) | [2149.5, 589.9] / 340 / 0.7 | +47.1 | assets/tablo_stage15_tam_onsur.webp |
+| stage16_tam | YOK (acik meydan, merkez [2093.2, 505.5]) | - | - | [2093, 652] (440) | mevcut yer uygun | 0 | gerekmez |
+| stage1_donus | YOK (acik meydan, merkez [2149.5, 547.7]) | - | - | [1940, 645] (440) | mevcut yer uygun | 0 | gerekmez |
+| stage1_tam | YOK (acik meydan, merkez [2073.5, 543.9]) | - | - | [1958, 633] (440) | mevcut yer uygun | 0 | gerekmez |
+| stage2_donus | var | 619 | [2140.1, 294.5] / 178 / asagi (rampa asagidan, yol soldan) | [1996, 476] (440) | [2149.5, 243.9] / 430 / 0.69 | +130.8 | assets/tablo_stage2_donus_onsur.webp |
+| stage2_tam | var | 574 | [2149.5, 364.9] / 131 / sol-alt (yol sol-alttan gelir) | [1880, 600] (440) | [2158.9, 327.4] / 400 / 0.7 | +217.1 | assets/tablo_stage2_tam_onsur.webp |
+| stage3_donus | YOK (acik meydan, merkez [1800.0, 435.0]) | - | - | [1777, 512] (500) | mevcut yer uygun | 0 | gerekmez |
+| stage3_tam | var | 574 | [2121.4, 768.0] / 150 / asagi/sol-alt (yol soldan gelir) | [1880, 760] (440) | [2130.8, 726.8] / 400 / 0.7 | +192.6 | assets/tablo_stage3_tam_onsur.webp |
+| stage4_donus | var | 562 | [2046.4, 520.5] / 131 / sol (kanatsiz aralik) | [2046, 543] (440) | [2121.4, 464.2] / 390 / 0.69 | +93.9 | assets/tablo_stage4_donus_onsur.webp |
+| stage4_tam | var | 611 | [2008.9, 528.0] / 112 / sol (yol soldan/yukaridan gelip kapi aralığına girer; kapi kanadi yok, acik aralik) | [1880, 560] (440) | [2055.8, 477.4] / 430 / 0.7 | +76.5 | assets/tablo_stage4_tam_onsur.webp |
+| stage5_tam | var | 619 | [996.4, 880.5] / 94 / asagi/sol (yol soldan gelir) | [1010, 950] (480) | [1033.9, 824.2] / 430 / 0.69 | +119.0 | assets/tablo_stage5_tam_onsur.webp |
+| stage6_donus | var | 356 | [2280.8, 486.8] / 150 / sol-asagi (rampa) | [2193, 631] (440) | [2337.0, 449.2] / 250 / 0.7 | +59.8 | assets/tablo_stage6_donus_onsur.webp |
+| stage6_tam | var | 375 | [2252.6, 449.2] / 150 / sol-asagi (rampa sol-alttan cikar) | [2140, 684] (440) | [2308.9, 393.0] / 260 / 0.69 | +66.0 | assets/tablo_stage6_tam_onsur.webp |
+| stage7_donus | var | 656 | [283.9, 252.4] / 169 / sol-asagi | [89, 333] (440) | [274.5, 214.9] / 440 / 0.67 | +74.2 | assets/tablo_stage7_donus_onsur.webp |
+| stage7_tam | var | 656 | [283.9, 252.4] / 169 / sol-asagi (yol soldan gelir) | [87, 365] (440) | [274.5, 214.9] / 440 / 0.67 | +62.2 | assets/tablo_stage7_tam_onsur.webp |
+| stage99_tam | YOK (acik meydan, merkez [2070.0, 540.0]) | - | - | [1892, 574] (440) | mevcut yer uygun | 0 | gerekmez |
+| stage9_tam | var | 675 | [77.6, 711.8] / 169 / asagi-sol (yol asagidan gelir) | [115, 776] (440) | [152.6, 589.9] / 440 / 0.65 | +113.2 | assets/tablo_stage9_tam_onsur.webp |
+
+Olcumu YAPILMAYANLAR (yeni resim gelecek / bekleyen): stage8_tam (h08t), stage12_tam (h12t), stage14_donus (h14d_v2), stage5_donus, stage8_donus, stage9_donus, stage11_donus, stage16_donus: resimler degisecegi icin yeni resimle olculur.
+
+Cekinceler: stage5_tam ve stage6_tam on sur poligonlari kaba (alcak direk+duvar, kapi cok kucuk); stage7_tam/stage7_donus sol parcasi rampa zeminini de kapsiyor (kopru ustune binebilir): kareden bak. stage2_donus kapi kanatlari resimde KAPALI cizili (kapi agzi maskeden cikarildi ama kanatlar resim pikselinde duruyor). stage6_tam/stage6_donus/stage10_tam/stage10_donus/stage13_*: avlu kucuk, kale_G 250-330.
