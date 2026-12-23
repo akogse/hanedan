@@ -74,3 +74,31 @@ Kurallar: kaleMin = ayak izi genisligi (0,90 G) >= %50 avlu ic genisligi (acik m
 | stage9_tam | 370 | 900 | 640 | 0.68 | [1] |
 
 Notlar: (1) kaleMin 200-330 olan dar avlularda (stage6/10/13/15) formul bugunku 440'tan kucuk; 440 alt tavani istenirse kaleMin=min(440,kaleMax). (2) kaleMax 1000 = arama tavani (harici HUD siniri oyun-testi aracinda). (3) Ust HUD / dugme / portre yasak alani oyun-testi aracinda. (4) On sur maske kapsamasi (kale alfasinin opak maskeyle ortusme orani) kaleMax'ta %0-6: kale taban kismi sur arkasinda kaliyor, sur kaleyi ortmuyor (4 haritada olculdu: stage9_tam, 7_tam, 7_donus, 14_tam); diger haritalar avlu.json icinde. (5) Kenar kurali: ankraj + 0,885 G + 12 <= resim sagi (E sonrasi), ankraj - 0,115 G - 12 >= sol, ankraj + 0,085 G + 12 <= alt; ust serbest (arka sur). 21:9/2.33:1/katlanirda resim E payiyla yatay genisler, ankraj dunya sabiti: ek kisit yok.
+
+## N281: kaleMax = YALNIZ avlu siniri; AVLU GENISLETME onerisi
+
+Karar: avlu disi meydan KULLANILMAZ; "avlu+meydan" sutunu yalniz bilgi. kale_sinir.kaleMax = G_max_avlu (acik meydan haritalarinda meydan dikdortgeni). Avlu genisletme ihtiyaci: G_hedef icin ayak izi genisligi 0.90 G, derinligi ~0.33 G (alt %38 alfa); ayak izi tamami avluda olsun diye iki olcu de >= bu degerler, %60 kuralinda alt sinir %60 yani en az 0.54 G x 0.20 G.
+
+| harita | avlu ic gen. | derinlik | G_max (avlu, E sonrasi) | G_hedef 815: gerekli ic gen./derinlik (tam) | G_hedef 815: genislet? | G_hedef 700: gerekli ic gen./derinlik | genislet? |
+|---|---|---|---|---|---|---|---|
+| stage10_donus | 469 | 298 | 680 | 736 / 272 | evet: +267 gen, +0 der | 632 / 233 | evet: +163 gen, +0 der |
+| stage10_tam | 375 | 228 | 500 | 736 / 272 | evet: +361 gen, +44 der | 632 / 233 | evet: +257 gen, +5 der |
+| stage11_tam | 638 | 390 | 840 | 736 / 272 | hayir | 632 / 233 | hayir |
+| stage13_donus | 431 | 200 | 500 | 736 / 272 | evet: +305 gen, +72 der | 632 / 233 | evet: +201 gen, +33 der |
+| stage13_tam | 431 | 199 | 500 | 736 / 272 | evet: +305 gen, +73 der | 632 / 233 | evet: +201 gen, +34 der |
+| stage14_tam | 712 | 367 | 900 | 736 / 272 | hayir | 632 / 233 | hayir |
+| stage15_donus | 431 | 182 | 440 | 736 / 272 | evet: +305 gen, +90 der | 632 / 233 | evet: +201 gen, +51 der |
+| stage15_tam | 488 | 386 | 800 | 736 / 272 | evet: +248 gen, +0 der | 632 / 233 | hayir |
+| stage2_donus | 619 | 317 | 700 | 736 / 272 | evet: +117 gen, +0 der | 632 / 233 | hayir |
+| stage2_tam | 574 | 220 | 500 | 736 / 272 | evet: +162 gen, +52 der | 632 / 233 | evet: +58 gen, +13 der |
+| stage3_tam | 574 | 324 | 760 | 736 / 272 | evet: +162 gen, +0 der | 632 / 233 | hayir |
+| stage4_donus | 562 | 241 | 640 | 736 / 272 | evet: +174 gen, +31 der | 632 / 233 | evet: +70 gen, +0 der |
+| stage4_tam | 611 | 256 | 700 | 736 / 272 | evet: +125 gen, +16 der | 632 / 233 | hayir |
+| stage5_tam | 619 | 238 | 680 | 736 / 272 | evet: +117 gen, +34 der | 632 / 233 | evet: +13 gen, +0 der |
+| stage6_donus | 356 | 171 | 380 | 736 / 272 | evet: +380 gen, +101 der | 632 / 233 | evet: +276 gen, +62 der |
+| stage6_tam | 375 | 228 | 480 | 736 / 272 | evet: +361 gen, +44 der | 632 / 233 | evet: +257 gen, +5 der |
+| stage7_donus | 656 | 229 | 660 | 736 / 272 | evet: +80 gen, +43 der | 632 / 233 | evet: +0 gen, +4 der |
+| stage7_tam | 656 | 229 | 660 | 736 / 272 | evet: +80 gen, +43 der | 632 / 233 | evet: +0 gen, +4 der |
+| stage9_tam | 675 | 212 | 640 | 736 / 272 | evet: +61 gen, +60 der | 632 / 233 | evet: +0 gen, +21 der |
+
+Not: derinlik = avlu poligon alani / ic genislik (ortalama); gerekli olcu ayak izinin TAMAMI avluda olsun diye; yatay genisleme E genislemesine eklenir (resim kenari); dikey genisleme ustte arka sur ile sinirli. Duzeltme istemi: harita basina TEK istem (avlu genislet + yuva yeri).

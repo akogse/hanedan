@@ -1619,8 +1619,9 @@
   },
   "G_max_avlu_meydan_cakisan_yuva": [],
   "kapi_mesafe_kurali": "<=0.9G",
+  "G_max_avlu_meydan_bilgi_kullanma": 980,
   "kaleMin": 340,
-  "kaleMax": 980,
+  "kaleMax": 700,
   "kaleMax_yalniz_avlu": 700,
   "kaleMin_kural": "avlu: ayak izi genisligi (0.90 G) >= %50 avlu ic genisligi -> G >= 0.5*ic/0.90 (10 adim); acik meydan: 440 (bugunku oyun boyu)",
   "kenar_kural": {

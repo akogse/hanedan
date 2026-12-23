@@ -129,7 +129,7 @@
    266
   ],
   "kaleMin": 260,
-  "kaleMax": 920,
+  "kaleMax": 680,
   "G_max_avlu_meydan": 920,
   "G_max_avlu_E": 680,
   "avlu_meydan_sonuc": {
@@ -203,7 +203,7 @@
    266
   ],
   "kaleMin": 210,
-  "kaleMax": 740,
+  "kaleMax": 500,
   "G_max_avlu_meydan": 740,
   "G_max_avlu_E": 500,
   "avlu_meydan_sonuc": {
@@ -282,7 +282,7 @@
    266
   ],
   "kaleMin": 350,
-  "kaleMax": 1000,
+  "kaleMax": 840,
   "G_max_avlu_meydan": 1000,
   "G_max_avlu_E": 840,
   "avlu_meydan_sonuc": {
@@ -424,7 +424,7 @@
    266
   ],
   "kaleMin": 240,
-  "kaleMax": 760,
+  "kaleMax": 500,
   "G_max_avlu_meydan": 760,
   "G_max_avlu_E": 500,
   "avlu_meydan_sonuc": {
@@ -498,7 +498,7 @@
    266
   ],
   "kaleMin": 240,
-  "kaleMax": 740,
+  "kaleMax": 500,
   "G_max_avlu_meydan": 740,
   "G_max_avlu_E": 500,
   "avlu_meydan_sonuc": {
@@ -577,7 +577,7 @@
    266
   ],
   "kaleMin": 390,
-  "kaleMax": 1000,
+  "kaleMax": 900,
   "G_max_avlu_meydan": 1000,
   "G_max_avlu_E": 900,
   "avlu_meydan_sonuc": {
@@ -651,7 +651,7 @@
    266
   ],
   "kaleMin": 240,
-  "kaleMax": 740,
+  "kaleMax": 440,
   "G_max_avlu_meydan": 740,
   "G_max_avlu_E": 440,
   "avlu_meydan_sonuc": {
@@ -725,7 +725,7 @@
    266
   ],
   "kaleMin": 270,
-  "kaleMax": 1000,
+  "kaleMax": 800,
   "G_max_avlu_meydan": 1000,
   "G_max_avlu_E": 800,
   "avlu_meydan_sonuc": {
@@ -1012,7 +1012,7 @@
    266
   ],
   "kaleMin": 340,
-  "kaleMax": 980,
+  "kaleMax": 700,
   "G_max_avlu_meydan": 980,
   "G_max_avlu_E": 700,
   "avlu_meydan_sonuc": {
@@ -1109,7 +1109,7 @@
   },
   "avlu_meydan_cakisan_yuva": [],
   "kaleMin": 320,
-  "kaleMax": 820
+  "kaleMax": 500
  },
  "stage3_donus": {
   "harita": "stage3_donus",
@@ -1259,7 +1259,7 @@
   },
   "avlu_meydan_cakisan_yuva": [],
   "kaleMin": 320,
-  "kaleMax": 1000
+  "kaleMax": 760
  },
  "stage4_donus": {
   "harita": "stage4_donus",
@@ -1320,7 +1320,7 @@
    266
   ],
   "kaleMin": 310,
-  "kaleMax": 920,
+  "kaleMax": 640,
   "G_max_avlu_meydan": 920,
   "G_max_avlu_E": 640,
   "avlu_meydan_sonuc": {
@@ -1407,7 +1407,7 @@
   },
   "avlu_meydan_cakisan_yuva": [],
   "kaleMin": 340,
-  "kaleMax": 980
+  "kaleMax": 700
  },
  "stage5_tam": {
   "harita": "stage5_tam",
@@ -1498,7 +1498,7 @@
    266
   ],
   "kaleMin": 340,
-  "kaleMax": 920,
+  "kaleMax": 680,
   "G_max_avlu_meydan": 920,
   "G_max_avlu_E": 680,
   "avlu_meydan_sonuc": {
@@ -1569,7 +1569,7 @@
    266
   ],
   "kaleMin": 200,
-  "kaleMax": 660,
+  "kaleMax": 380,
   "G_max_avlu_meydan": 660,
   "G_max_avlu_E": 380,
   "avlu_meydan_sonuc": {
@@ -1643,7 +1643,7 @@
    266
   ],
   "kaleMin": 210,
-  "kaleMax": 760,
+  "kaleMax": 480,
   "G_max_avlu_meydan": 760,
   "G_max_avlu_E": 480,
   "avlu_meydan_sonuc": {
@@ -1727,7 +1727,7 @@
    266
   ],
   "kaleMin": 360,
-  "kaleMax": 960,
+  "kaleMax": 660,
   "G_max_avlu_meydan": 960,
   "G_max_avlu_E": 660,
   "avlu_meydan_sonuc": {
@@ -1814,7 +1814,7 @@
    266
   ],
   "kaleMin": 360,
-  "kaleMax": 960,
+  "kaleMax": 660,
   "G_max_avlu_meydan": 960,
   "G_max_avlu_E": 660,
   "avlu_meydan_sonuc": {
@@ -1957,7 +1957,7 @@
    266
   ],
   "kaleMin": 370,
-  "kaleMax": 900,
+  "kaleMax": 640,
   "G_max_avlu_meydan": 900,
   "G_max_avlu_E": 640,
   "avlu_meydan_sonuc": {

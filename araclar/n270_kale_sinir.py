@@ -83,7 +83,7 @@ def main(sec=None):
                 if g_: a_ = g_[1]['anc']; cv2.rectangle(im, Pp((a_[0] - G.FOOT[0] * g_[0], a_[1] - G.FOOT[1] * g_[0])), Pp((a_[0] + (1 - G.FOOT[0]) * g_[0], a_[1] + (1 - G.FOOT[1]) * g_[0])), col, 3)
             cv2.imwrite(f'{KOK}/notlar/inceleme/n270/{k}/kale_sinir_isaretli.jpg', cv2.resize(im, (1300, int(1300 * im.shape[0] / im.shape[1]))), [cv2.IMWRITE_JPEG_QUALITY, 72])
         # N278: kaleMin/kaleMax, kenar kurali, on sur maske kapsamasi
-        ic = d.get('avlu_ic_genislik_dunya'); gmx = ks['G_max_avlu_meydan'] or ks['G_max_avlu']; gmn = int(round((0.5 * ic / G.tb_w) / 10.0) * 10) if ic else 440
+        ic = d.get('avlu_ic_genislik_dunya'); gmx = (ks['G_max_avlu'] if poly else ks['G_max_avlu_meydan']); ks['G_max_avlu_meydan_bilgi_kullanma'] = ks['G_max_avlu_meydan']; gmn = int(round((0.5 * ic / G.tb_w) / 10.0) * 10) if ic else 440
         gmn = min(gmn, gmx) if gmx else gmn; ks['kaleMin'] = gmn; ks['kaleMax'] = gmx; ks['kaleMax_yalniz_avlu'] = ks['G_max_avlu']
         ks['kaleMin_kural'] = 'avlu: ayak izi genisligi (0.90 G) >= %50 avlu ic genisligi -> G >= 0.5*ic/0.90 (10 adim); acik meydan: 440 (bugunku oyun boyu)'
         ks['kenar_kural'] = dict(sprite_sag_G=round(1 - G.FOOT[0], 3), sprite_sol_G=G.FOOT[0], sprite_ust_G=G.FOOT[1], sprite_alt_G=round(1 - G.FOOT[1], 3), pay_dunya=PAY, aciklama='ankraj + sag*G + pay <= resim_siniri_E_sonrasi.sag; ankraj - sol*G - pay >= .sol; ankraj - ust*G >= .ust (E sonrasi; ustte tasma arka sur icin serbest, HUD siniri arama aracinda); ankraj + alt*G + pay <= .alt. Cok genis ekranlarda (21:9, 2.33:1, katlanir) resim E payiyla yan yana genisler; kale ankraji dunya sabitidir, ek kisit yok.')

@@ -348,6 +348,7 @@
    22
   ],
   "kapi_mesafe_kurali": "yok (acik meydan)",
+  "G_max_avlu_meydan_bilgi_kullanma": 1000,
   "kaleMin": 440,
   "kaleMax": 1000,
   "kaleMax_yalniz_avlu": null,

@@ -1,0 +1,17 @@
+{
+ "stage2_tam": [
+  "SAHNE OKUMASI: oyuncu kuleleri yolun iki kivrimi arasindaki yesil adaya ve virajlarin ic yaninlara koyar; 12 plaka da bu adada toplu, KALE KAPISI onunde ve yolun ilk yarisinda hic yok.",
+  "Soldaki uzun duz yol (bugday tarlasi) tamamen korumasiz (kirmizi); orada kule yeri bos kalmis, oyuncu 'dusman buraya kadar bos geliyor' der. Sagdaki 3 plaka (alt-sag 6-14%) yoldan uzak, saçma.",
+  "Eksik: sol-alt tarla kenari (yesil daireler, her biri +%20 yol kapsami). Fazla: 3 kirmizi plaka (kart/arabanin yani ve en sag-alt). Resim duzeltmesi GEREKIR (plaka tasima, harita basina tek istem)."
+ ],
+ "stage3_tam": [
+  "SAHNE OKUMASI: yol iki keskin S ile dagi dolasiyor; oyuncu kuleleri S'lerin ic kivrimlarina ve kale kapisinin onundeki duz yola koyar. Plakalar tam bunlarin orta-ic bolgesinde, makul.",
+  "Sorun: yolun ilk yarisi (sol-ust giris) ve soldaki dis viraj korumasiz (kirmizi), plakalarin cogu yola uzak (%6-10). Kapi onundeki duz yolda 4 plaka yan yana %10: kapi onu iyi, ama yigin.",
+  "Kirmizi: mancinik yanindaki sag-ust plaka 0% (yolu hic gormuyor). Eksik: sol-ust giris, sol viraj dis tarafi (yesil +12/+14/+17). Resim duzeltmesi GEREKIR: 1 plaka tasi (sag-uste -> sol viraj), 1-2 yeni."
+ ],
+ "stage4_tam": [
+  "SAHNE OKUMASI: yol nehir kiyisindan koprudan gecip madene dogru S yapiyor; oyuncu kuleleri kopru sonrasindaki ic kivrima ve madenin onune koyar. 12 plakanin 9'u sag-ust madene yigilmis.",
+  "Yolun ilk %35'i (nehir kiyisi, sol-ust) tamamen korumasiz: kirmizi uzun parca. Sagdaki ust sira 4 plaka (%10-13) birbirinin menzilini ortuyor, fazla; ust-ortadaki 12% ve 25% de yigin icinde.",
+  "Eksik: nehir kiyisinin sag yakasi ve kopru oncesi (yesil +18/+22/+19); ama aday noktalar nehir/ayrik tas uzerinde: gercek duz zemin resimde YOK. Resim duzeltmesi GEREKIR: nehir kiyisinda 2-3 plaka zemini cizdir, ust siradan 3 plaka kaldir (tek istem)."
+ ]
+}
