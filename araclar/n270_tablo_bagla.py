@@ -26,8 +26,14 @@ for f in sorted(glob.glob(os.path.join(KOK, 'notlar/inceleme/n270/*/avlu.json'))
     if not acik:
       o = j['oneri']; k = j['kapi']; mk = j['on_sur_maske']
       img = os.path.basename(mk['dosya'])[:-5]
-    av = '' if acik else '    avlu: { ankraj: { x: %s, y: %s }, kale: %d, kapi: { x: %s, y: %s, gen: %s }, yol: [{ x: %s, y: %s }], poli: %s, onsur: { img: "%s", x: %s, y: %s, w: %s, h: %s } },\n' % (
-        r1(o['ankraj_dunya'][0]), r1(o['ankraj_dunya'][1]), G, r1(k['merkez_dunya'][0]), r1(k['merkez_dunya'][1]), r1(k.get('genislik_dunya', 48)), r1(k['dis_nokta_dunya'][0]), r1(k['dis_nokta_dunya'][1]),
+    if not acik:
+        pl = j['avlu_poligon_dunya']; A = cx = cy = 0
+        for i in range(len(pl)):
+            x0, y0 = pl[i]; x1, y1 = pl[(i + 1) % len(pl)]; c = x0 * y1 - x1 * y0; A += c; cx += (x0 + x1) * c; cy += (y0 + y1) * c
+        A /= 2; cx /= 6 * A; cy /= 6 * A   # N273: kale ayak izi avlu poligonunun merkezine (dx,dy); KF=(0.115,0.915)
+        DX = int(max(-250, min(250, cx - (o['ankraj_dunya'][0] + 0.385 * G)))); DY = int(max(-200, min(200, cy - (o['ankraj_dunya'][1] - 0.115 * G))))
+    av = '' if acik else '    avlu: { dx: %d, dy: %d, ankraj: { x: %s, y: %s }, kale: %d, kapi: { x: %s, y: %s, gen: %s }, yol: [{ x: %s, y: %s }], poli: %s, onsur: { img: "%s", x: %s, y: %s, w: %s, h: %s } },\n' % (
+        DX, DY, r1(o['ankraj_dunya'][0]), r1(o['ankraj_dunya'][1]), G, r1(k['merkez_dunya'][0]), r1(k['merkez_dunya'][1]), r1(k.get('genislik_dunya', 48)), r1(k['dis_nokta_dunya'][0]), r1(k['dis_nokta_dunya'][1]),
         json.dumps([[r1(x), r1(y)] for x, y in j['avlu_poligon_dunya']]), img, r1(mk['dunya_x']), r1(mk['dunya_y']), r1(mk['dunya_w']), r1(mk['dunya_h']))
     ip = os.path.join(os.path.dirname(f), 'isik.json'); ex = ''
     if os.path.exists(ip):
