@@ -7,7 +7,7 @@ lib.URL='http://127.0.0.1:8796/index.html'
 with sync_playwright() as p:
   for w,h in ((844,390),(667,375),(1050,450)):
     br,pg,errs=acik(p,w,h)
-    if lang!='tr': pg.evaluate("(l)=>{const s=P(); s.lang=l; j();}",lang)
+    if lang!='tr': pg.evaluate("(l)=>{it(l); P().lang=l; j();}",lang)
     sid=pg.evaluate("(key)=>{for(let i=1;i<=200;i++){try{const e=bolumBul(i); if(haritaTam(e)===key) return i}catch(x){}} return null}",'harita_'+hm)
     savas(pg,sid); pg.wait_for_timeout(1500)
     pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle'); b.basarimSay=()=>{}; b.castleHp=Math.round(b.castleMax*0.96); b.finish(true)}")
