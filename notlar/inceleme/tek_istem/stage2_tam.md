@@ -23,6 +23,5 @@ yuva değişmezse video AYNI
 
 (N289: avlu poligonu 1:1 kirpmayla dogrulandi, ic zemin dogru; G_max gecerli.)
 
-## AVLU SATIRI KESİN (kol A, N289)
-G_hedef 575; ihtiyaç G = 0,9 x 575 = 518; ayak izi 0,90G = 466 genişlik, derinlik 0,33G = 171. Mevcut avlu iç 574 x 220. EKSİK: genişlik +0, derinlik +0 (resim px: +0 / +0). G_max 500; G_max < 0,9 G_hedef: **EVET**. Yön: avlu resim kenarında KESİK (avlu sag tarafta resim kenarinda kesiliyor (E genislemesinde devam ede) -> E bandına doğru uzat; kapı ve yol ucu SABİT, sur/zemin aynı stil. 'Kale avluya göre küçük kalsın' seçeneğinde kale G = 500.
-Not: eksik boyut 0: G_max 500 < 518 farkı avlunun resim kenarında KESİK olmasından (ayak izi %60 kuralı); E marjına küçük devam yeter, kritik değil (opsiyonel).
+## AVLU SATIRI KESİN (kol A, N289 tek ölçü: taban >=%97, gerçek ayak)
+G_hedef 685; G_max 685 (eski ölçü 500); oran 1.00: avlu genişletme **hayır**. İhtiyaç G = 0,9 x 685 = 616; ayak izi 0,90G = 554, derinlik 0,33G = 203; mevcut avlu iç 574 x 220 -> eksik genişlik +0, derinlik +0 (resim px +0 / +0). 'Kale avluya göre küçük kalsın' seçeneğinde kale G = 685.

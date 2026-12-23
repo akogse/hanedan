@@ -18,5 +18,5 @@ video var: E v2 pad ile bağlı; resim değişmediği için video AYNI
 ## (5) İstem taslağı
 -
 
-## AVLU SATIRI KESİN (kol A, N289)
+## AVLU SATIRI KESİN (kol A, N289 tek ölçü)
 Avlu yok (açık meydan/kale ankrajı): avlu genişletme YOK. G_hedef 960, kale G_max 1000 (tavan).

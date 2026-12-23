@@ -2556,7 +2556,7 @@
   "kapi_mesafe_kurali": "<=0.9G",
   "G_max_avlu_meydan_bilgi_kullanma": 740,
   "kaleMin": 240,
-  "kaleMax": 440,
+  "kaleMax": 685,
   "kaleMax_yalniz_avlu": 440,
   "kaleMin_kural": "avlu: ayak izi genisligi (0.90 G) >= %50 avlu ic genisligi -> G >= 0.5*ic/0.90 (10 adim); acik meydan: 440 (bugunku oyun boyu)",
   "kenar_kural": {
@@ -2571,6 +2571,13 @@
    "G_max": 0.019,
    "G_min": 0.112,
    "aciklama": "kale alfa piksellerinin on sur maskesiyle (opak) orani; maske kalenin ustune cizilir, kapsama >0 kalenin alt kismi sur arkasinda kalir (beklenen); buyuk deger = kale alt kismi gomulu"
-  }
+  },
+  "kaleMax_eski": 440,
+  "kaleMax_serbest_ankraj": 685,
+  "kaleMax_serbest_ankraj_pos": [
+   2118.2,
+   381.8
+  ],
+  "kaleMax_kaynak": "n289_kale_sinir.py (serbest ankraj, ayni kural: taban>=%97 avlu U on sur kutusu, yuva ortusmesi, G8g)"
  }
 }

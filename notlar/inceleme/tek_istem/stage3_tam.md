@@ -21,5 +21,5 @@ resim değişir -> video YENİDEN gerekir (plaka bölgeleri; inceleyen karar)
 ## (5) İstem taslağı
 istem_taslak/stage3_tam/
 
-## AVLU SATIRI KESİN (kol A, N289)
-G_hedef 860; ihtiyaç G = 0,9 x 860 = 774; ayak izi 0,90G = 697 genişlik, derinlik 0,33G = 255. Mevcut avlu iç 574 x 324. EKSİK: genişlik +123, derinlik +0 (resim px: +66 / +0). G_max 760; G_max < 0,9 G_hedef: **EVET**. Yön: avlu resim kenarında KESİK (avlu sag resim kenarinda kesiliyor) -> E bandına doğru uzat; kapı ve yol ucu SABİT, sur/zemin aynı stil. 'Kale avluya göre küçük kalsın' seçeneğinde kale G = 760.
+## AVLU SATIRI KESİN (kol A, N289 tek ölçü: taban >=%97, gerçek ayak)
+G_hedef 860; G_max 645 (eski ölçü 760); oran 0.75: avlu genişletme **EVET**. İhtiyaç G = 0,9 x 860 = 774; ayak izi 0,90G = 697, derinlik 0,33G = 255; mevcut avlu iç 574 x 324 -> eksik genişlik +123, derinlik +0 (resim px +66 / +0). Yön: avlu resim kenarında KESİK (avlu sag resim kenarinda kesiliyor) -> E bandına doğru uzat; kapı ve yol ucu SABİT. 'Kale avluya göre küçük kalsın' seçeneğinde kale G = 645.

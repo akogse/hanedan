@@ -110,3 +110,5 @@ Kontrol edilen avlu poligonlari: stage2_tam, 6_tam, 7_tam, 10_tam, 15_donus, 6_d
 | stage9_tam | kapi/sur seridi (y 440-560 px) | ic zemin (sol kenardan sura, y 209-458 px) | 825 / 396 | 460 / 1000 (tavan) | genislet GEREKMEZ | GEREKMEZ |
 | stage13_tam | sur ustu + dis zemin dahil (cok genis) | yalniz ic oval zemin | 356 / 125 | 200 / 380 | evet: +380 gen, +147 der | evet: +276 gen, +108 der |
 | stage13_donus | ayni (-8,-104 kayik) | ayni duzeltme | 356 / 125 | 200 / 360 | evet: +380 gen, +147 der | evet: +276 gen, +108 der |
+
+## N289 TEK OLCU (gecerli): G_max artik kol C kurali (taban >=%97 avlu U on sur kutusu, yuva ortusmesi, G8g; TABLO bagli 5 haritada kale_g.json). Eski %60 olcusu `kale_sinir.kaleMax_eski`. Yukaridaki G_max sutunlari ESKI.

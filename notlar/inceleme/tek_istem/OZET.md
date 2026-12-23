@@ -1,4 +1,4 @@
-# TEK İSTEM ÖZET TABLO (N289, 3 kolun kartları + G_hedef n277 + E gerçek durumu)
+# TEK İSTEM ÖZET TABLO (N289, 3 kolun kartları + G_hedef n277 + E gerçek durumu; G_max = TEK ÖLÇÜ: taban >=%97, gerçek ayak, n289_kale_sinir.py)
 
 Avlu ihtiyacı (kol B formülü): G = 0,9 x G_hedef; ayak izi 0,90G x derinlik 0,33G. Eşik G_max < 0,9 G_hedef. 34 harita.
 
@@ -16,11 +16,11 @@ Avlu ihtiyacı (kol B formülü): G = 0,9 x G_hedef; ayak izi 0,90G x derinlik 0
 ## Kategoriler (34 harita)
 | kategori | haritalar | sayı |
 |---|---|---|
-| TEMİZ, hiçbir şey gerekmez | h01t, h04t (yuva karar inceleyende), h01d, h02d | 4 |
+| TEMİZ, hiçbir şey gerekmez | h01t, h02t (yuva karar inceleyende; avlu artık G_max 685 = G_hedef 685), h01d, h02d | 4 |
 | KOD-YALNIZ | h99, kızılay (kol C: yan şerit seritYok bayrağıyla çözüldü, E resmi gerekmez; kol B kartı 'E gerekir' diyor: ÇELİŞKİ, inceleyen karar; E hakkı gerekmezse E_grup5'ten 2 resim düşer) | 2 |
 | YENİ RESİM BEKLİYOR | h08t, h12t, h05d, h08d, h09d, h11d, h14d, h16d | 8 |
 | BİRLEŞİK TEK İSTEM, E HENÜZ YOK (İLK üretim) | h03d (yuva+E), h07d (yuva+E), h07t (yuva+E), h09t (yuva+E), h14t (yuva+E) | 5 |
-| YUVA/AVLU DÜZELTMESİ, E zaten üretilmiş/yolda (İKİNCİ ÜRETİM) | h03t (yuva+avlu küçük), h05t (yuva+avlu), h06t (yuva+avlu), h06d (yuva+avlu), h12d (yuva), h16t (yuva+zemin), h04d (yuva, E yolda), h15d (yuva, E yolda), h10t, h11t, h15t, h10d, h13t, h13d (bu 6: YALNIZ avlu/konum), h02t (avlu küçük, opsiyonel) | 15 |
+| YUVA/AVLU DÜZELTMESİ, E zaten üretilmiş/yolda (İKİNCİ ÜRETİM) | h03t (yuva+avlu küçük), h05t (yuva+avlu), h06t (yuva+avlu), h06d (yuva+avlu), h12d (yuva), h16t (yuva+zemin), h04d (yuva, E yolda), h15d (yuva, E yolda), h10t, h11t, h15t, h10d, h13t, h13d (bu 6: YALNIZ avlu/konum), h04t (yuva TEMİZ, avlu küçük 0,88: opsiyonel) | 15 |
 
 ## TOPLAM ChatGPT ÜRETİMİ
 - İLK üretim (düzeltme + E tek istemde): 5.
@@ -28,8 +28,10 @@ Avlu ihtiyacı (kol B formülü): G = 0,9 x G_hedef; ayak izi 0,90G x derinlik 0
 - Toplam = 5 + 14 = 19 (h02t dahil 20). Yeni resim bekleyen 8 haritada resmin kendisi üretim (sayıya dahil değil); gelince N280 + E + avlu ayrıca değerlendirilir.
 
 ## Yalnız KALE BÜYÜKLÜĞÜ için avlu genişletme (yeni üretim yaratanlar)
-h02t, h10t, h11t, h13t, h15t, h10d, h13d: yuva düzeltmesi YOK; yalnız avlu için ikinci üretim isteniyor. 'Kale avluya göre biraz küçük kalsın' seçeneğinde bu 7 üretim ORTADAN KALKAR (zorunlu 14 -> 8; toplam 19 -> 13). Beklenen G (= G_max): h02t 500 (hedef 575), h10t 500 (815), h11t 840 (1030), h13t 380 (konum sorunu, hedef yok), h15t 800 (960), h10d 680 (800), h13d 360 (hedef yok). Birleşiklerde avlu ek maliyetsiz kalır (zaten üretiliyor): h03t 760 (860), h05t 680 (1195), h06t 480 (930), h06d 380 (975): küçük kalırsa kale G = G_max.
-h13t/h13d: G_hedef yok (G=300 bile sığmıyor): önce kale/avlu KONUMU düzeltilmeli; bu 'küçük kalsın' ile çözülmez.
+h04t, h10t, h11t, h13t, h15t, h10d, h13d: yuva düzeltmesi YOK; yalnız avlu/konum için ikinci üretim isteniyor. 'Kale avluya göre biraz küçük kalsın' seçeneğinde bu 7 üretim ORTADAN KALKAR (zorunlu 14 -> 8; toplam 19 -> 13). Beklenen G (= TEK ÖLÇÜ G_max, G_hedef parantezde): h04t 665 (760, oran 0,88), h10t 730 (815, 0,90 sınırda), h11t 920 (1030, 0,89 sınırda), h15t 705 (960, 0,73), h10d 842 (940, 0,90 sınırda), h13t 645 / h13d 635 (G_hedef yok: konum sorunu).
+Birleşiklerde avlu ek üretim yaratmaz: h03t 645 (860), h05t 585 (1195), h06t 650 (930), h06d 630 (975).
+G_hedef'e oranı >=0,9 olanlar (genişletme GEREKMEZ): h02t 1,00 (685), h09t 0,96, h04d 1,03, h07t/h07d 1,4, h15d 2,3, h14t 1,6, h02d 2,2.
+h13t/h13d: G_hedef yok (G=300 bile sığmıyor): önce kale/avlu KONUMU düzeltilmeli; 'küçük kalsın' ile çözülmez.
 
 ## Not
-N289: h09t avlu poligonu düzeltildi (G_max 1000, genişletme yok); h13t/h13d G_max 500 -> 380/360.
+N289: h09t ve h13t/h13d avlu poligonları düzeltildi; G_max artık TEK ÖLÇÜ (kol C kuralı, `araclar/n289_kale_sinir.py`; TABLO bağlı 5 haritada kol C kale_g.json; eski ölçü `kale_sinir.kaleMax_eski`). Serbest ankrajlı haritalarda (özellikle h13t/h13d 635/645) on sur kutusu avluya sayıldığı için değer iyimser olabilir: kol C ile göz kontrolü.
