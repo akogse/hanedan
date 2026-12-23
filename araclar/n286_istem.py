@@ -6,13 +6,16 @@ import numpy as np, cv2
 from PIL import Image
 import e_paketi_uret as E, e_paketi_v2 as P, duzeltme2_genel as D, bplus_model as M
 KOK = E.KOK; OUT = os.path.join(KOK, 'notlar', 'inceleme', 'n280', 'istem_taslak')
-SAHNE = {'stage9_tam': 'Harita 9 (graveyard plain under a grey ash sky, castle courtyard on the left, before the siege)',
+SAHNE = {'stage15_donus': 'Harita 15 return (garden maze at night, moonlight, burning mountains, castle courtyard on the right)', 'stage4_donus': 'Harita 4 return (river valley with a mine and a stone bridge, castle courtyard on the right)', 'stage9_tam': 'Harita 9 (graveyard plain under a grey ash sky, castle courtyard on the left, before the siege)',
          'stage7_tam': 'Harita 7 (burnt forest, looted camp with a tent, sunset, castle courtyard at the top left)'}
+GREEN_MAN = {'stage4_donus': [(144, 240, 28.6), (0, 456, 22.3), (-72, 96, 20.8)]}   # otomatik yesiller elenmisti (nehir yamaci): zemin ELLE cizdirilecek
 GREEN_SEC = {'stage9_tam': [2]}   # yalniz R1 (krater 0%) -> ust yatay yol yesili; R2 (4%) yerinde kalir (alt kivrim yesili R2'ye 25 px: anlamsiz tasima)
-HEDEF_G = 700   # avlu genisletme hedefi: kale boyu 700 (g10c_sigma.md); 815 secenegi OKU.md'de
+EXTRA_AV = {'stage9_tam': ' The courtyard must not reach the horizontal road above it: keep at least 30 px of plain ground between the courtyard and that road (so the extra depth is only possible where there is room; widen to the left first).'}
+HEDEF_G = 815   # avlu genisletme hedefi: kale boyu 700 (g10c_sigma.md); 815 secenegi OKU.md'de
 def sec(key):
     h = json.load(open(os.path.join(OUT, '..', key + '.hesap.json'), encoding='utf-8')); T = E.tablo(); tb = T['harita_' + key]; v = M.veri(T, 'harita_' + key)
     k, Gx, Gy, Gw, s = D.geom(tb, 1536); spots = v['spots']; kap = h['yuva_kapsama_pct']; kir = sorted(h['kirmizi'], key=lambda i: kap[i - 1]); yes = h['yesil']
+    if key in GREEN_MAN: yes = [dict(x=a, y=b, kazanc_pct=c) for a, b, c in GREEN_MAN[key]]
     yes = [yes[i] for i in GREEN_SEC.get(key, range(len(yes)))]; n = min(len(kir), len(yes)); kir = kir[:n]; yes = yes[:n]
     Pp = lambda x, y: (round((x - Gx) * s, 1), round((y - Gy) * s, 1))
     kirpx = [Pp(spots[i - 1][0], spots[i - 1][1] + 22) for i in kir]; yespx = [Pp(g['x'], g['y'] + 22) for g in yes]
@@ -20,13 +23,15 @@ def sec(key):
 def avlu(key):
     a = json.load(open(os.path.join(KOK, 'notlar', 'inceleme', 'n270', key, 'avlu.json'), encoding='utf-8')); poly = np.array(a['avlu_poligon_px'], float)
     # g10c_sigma.md tablosu (G700): +gen/+der dunya birimi -> 1536 px
-    gerek = {'stage9_tam': (0, 21), 'stage7_tam': (0, 4)}[key]; return a, poly, gerek
+    POLY_EL = {'stage9_tam': [(0, 209), (321, 223), (419, 300), (440, 420), (300, 445), (100, 450), (0, 458)]}   # goz: stage9_tam avlu ic zemini (kapi onu degil)
+    if key in POLY_EL: poly = np.array(POLY_EL[key], float)
+    gerek = {'stage9_tam': (61, 60), 'stage7_tam': (80, 43), 'stage15_donus': (305, 90), 'stage4_donus': (174, 31)}[key]; return a, poly, gerek   # G815 (g10c_sigma.md); G_hedef kol C tablosu gelince guncellenir; return a, poly, gerek
 def uret(key):
     h, tb, kir, kirpx, yes, yespx = sec(key); a, poly, (gen, der) = avlu(key)
     T = E.tablo(); P.uret(T, key, sira=90, zip_yaz=False)
     kd = [d for d in os.listdir(os.path.join(KOK, 'teslim', 'e_paketi_v2', 'kullanici')) if d.startswith('90_')][0]; ud = os.path.join(KOK, 'teslim', 'e_paketi_v2', 'kullanici', kd)
     js = json.load(open(os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi_v2', key, 'genislesme.json'), encoding='utf-8')); ic_w, ic_h = js['onayli_sablonda_px']; ox, oy = js['onayli_sablonda_ofset']; f = ic_w / 1536.0
-    d = os.path.join(OUT, key); os.makedirs(d, exist_ok=True); shutil.copy(os.path.join(ud, '1_sablon.png'), os.path.join(d, '1_sablon.png')); shutil.rmtree(os.path.join(KOK, 'teslim', 'e_paketi_v2', 'kullanici'))
+    d = os.path.join(OUT, key); os.makedirs(d, exist_ok=True); shutil.copy(os.path.join(ud, '1_sablon.png'), os.path.join(d, '1_sablon.png')); shutil.rmtree(ud)
     I = Image.open(os.path.join(KOK, 'assets', tb['img'] + '.webp')).convert('RGB').resize((1536, 1024), Image.LANCZOS); im = cv2.cvtColor(np.asarray(I), cv2.COLOR_RGB2BGR)
     RX, RY = 66, 30
     for n_, (x, y) in enumerate(kirpx, 1):
@@ -50,7 +55,7 @@ def uret(key):
     grn = [dict(no='G%d' % n_, image2_px=[round(p[0]), round(p[1])], sablon_px=T_(p), kazanc_pct=g['kazanc_pct']) for n_, (g, p) in enumerate(zip(yes, yespx), 1)]
     json.dump(dict(harita=key, kirmizi=red, yesil=grn, avlu_poligon_image2_px=poly.tolist(), avlu_genis_dunya=gen, avlu_derin_dunya=der, avlu_hedef_G=HEDEF_G, sablon_orta=[ic_w, ic_h, ox, oy]), open(os.path.join(d, 'isaret.json'), 'w', encoding='utf-8'), indent=1)
     gpx, dpx = round(gen / 1.875), round(der / 1.875); yan = 'LEFT' if sol else 'RIGHT'
-    avl = ('COURTYARD ENLARGEMENT: the castle courtyard (the paved floor enclosed by the stone wall, outlined in CYAN in Image 2) is slightly too small. ' + ('Make it about %d px wider (in the 1536-px-wide Image 2) by extending the paved floor and its wall toward the %s image edge, into the margin, in the same style and perspective; ' % (gpx, yan) if gpx else '') + ('make it about %d px deeper toward the back wall (up in the picture: move the back wall up and extend the floor to it). ' % dpx if dpx else '') + 'The gate, the bridge/road end in front of the gate and the road itself do NOT move; only the courtyard floor and the walls around it grow. Wall height, banners and stone texture match the existing wall.') if (gen / 1.875 > 15 or der / 1.875 > 15) else 'COURTYARD: the existing courtyard is already large enough for the game (G700 needs only +%d px wide / +%d px deep in this 1536-px picture): keep it exactly as it is; only continue its wall and floor into the margin where it touches the edge of the illustration.' % (round(gen / 1.875), round(der / 1.875))
+    avl = ('COURTYARD ENLARGEMENT: the castle courtyard (the paved floor enclosed by the stone wall, outlined in CYAN in Image 2) is slightly too small. ' + ('Make it about %d px wider (in the 1536-px-wide Image 2) by extending the paved floor and its wall toward the %s image edge, into the margin, in the same style and perspective; ' % (gpx, yan) if gpx else '') + ('make it about %d px deeper toward the back wall (up in the picture: move the back wall up and extend the floor to it). ' % dpx if dpx else '') + 'The gate, the bridge/road end in front of the gate and the road itself do NOT move; only the courtyard floor and the walls around it grow. Wall height, banners and stone texture match the existing wall.' + EXTRA_AV.get(key, '')) if (gen / 1.875 > 15 or der / 1.875 > 15) else 'COURTYARD: the existing courtyard is already large enough for the game (G700 needs only +%d px wide / +%d px deep in this 1536-px picture): keep it exactly as it is; only continue its wall and floor into the margin where it touches the edge of the illustration.' % (round(gen / 1.875), round(der / 1.875))
     ctx = {}
     plaka = ' '.join('Plate R%d (RED X at Image 2 (%d,%d); in Image 1 about (%d,%d)) is REMOVED completely: paint natural ground in its place, matching the surroundings, no ring, no shadow, no stone remains. ' % (n_ + 1, *r['image2_px'], *r['sablon_px']) for n_, r in enumerate(red))
     yeni = ' '.join('NEW plate G%d: inside the GREEN RING at Image 2 (%d,%d) (Image 1 about (%d,%d)) paint ONE new round stone tower platform; centre it on the ring. ' % (n_ + 1, *g['image2_px'], *g['sablon_px']) for n_, g in enumerate(grn))

@@ -86,8 +86,8 @@ OUTPUT FILE NAME: {P.haritaNN(key)}_duzeltilmis.png
         Image.fromarray(cv2.cvtColor(box, cv2.COLOR_BGR2RGB)).save(os.path.join(d, '1_resim.png'))
         kutu = 'orta 1536x1024 kutu (onayli genisletilmis resmin ortasi = onayli orijinal)'
     else:
-        shutil.rmtree(os.path.join(GB2, 'teslim', 'e_paketi_v2', 'kullanici'), ignore_errors=True); T = E.tablo(); P.uret(T, key, sira=90, zip_yaz=False)
-        kd = [x for x in os.listdir(os.path.join(GB2, 'teslim', 'e_paketi_v2', 'kullanici')) if x.startswith('90_')][0]; shutil.copy(os.path.join(GB2, 'teslim', 'e_paketi_v2', 'kullanici', kd, '1_sablon.png'), os.path.join(d, '1_sablon.png')); shutil.rmtree(os.path.join(GB2, 'teslim', 'e_paketi_v2', 'kullanici'))
+        T = E.tablo(); P.uret(T, key, sira=90, zip_yaz=False)
+        kd = [x for x in os.listdir(os.path.join(GB2, 'teslim', 'e_paketi_v2', 'kullanici')) if x.startswith('90_')][0]; shutil.copy(os.path.join(GB2, 'teslim', 'e_paketi_v2', 'kullanici', kd, '1_sablon.png'), os.path.join(d, '1_sablon.png')); shutil.rmtree(os.path.join(GB2, 'teslim', 'e_paketi_v2', 'kullanici', kd))
         js = json.load(open(os.path.join(GB2, 'notlar', 'inceleme', 'e_paketi_v2', key, 'genislesme.json'), encoding='utf-8')); ic_w, ic_h = js['onayli_sablonda_px']; ox, oy = js['onayli_sablonda_ofset']; f = ic_w / 1536.0
         T_ = lambda p: (round(ox + p[0] * f), round(oy + p[1] * f))
         for r in red: r['sablon_px'] = T_(r['image2_px'])

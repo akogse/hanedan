@@ -10,7 +10,7 @@
 | h02t (stage2_tam) | TEMİZ | B/C: SORUNLU (sol tarla yolu + 3 kart/araba yanı plaka) | **KARAR İNCELEYENDE (öneri TEMİZ: tarla yolu giriş koşusu, min plaka %4)** | yok (SORUNLU seçilirse normal boy düzeltme) | - | - | EVET (G_max 500; evet: +58 gen, +13 der) |  |
 | h03d (stage3_donus) | SORUNLU (resim: 6 kırmızı) | C: SORUNLU (kod: plaka 12,10 HUD; alt yol plakası yok) | **SORUNLU** | kod + birleşik düzelt+genişlet | n280/istem_taslak/stage3_donus/ | - | hayır (G_max 880) | avlu sağ kenara kesik: genişletme istemde; yeşil zemin elle |
 | h03t (stage3_tam) | SORUNLU (%0 plaka) | B/C: SORUNLU | **SORUNLU** | normal boy düzeltme | n280/istem_taslak/stage3_tam/ | - | hayır (G_max 760) | R: 3 plaka kaldır, 3 yeşil |
-| h04d (stage4_donus) | SORUNLU (5 kırmızı) | inceleyen: TEMİZ (h04d_v2) | **TEMİZ (inceleyen geçersiz kıldı)** | yok | - | - | EVET (G_max 640; evet: +70 gen, +0 der) | taslak durduruldu |
+| h04d (stage4_donus) | SORUNLU (5 kırmızı) | inceleyen N287 TEMİZ dedi, GERİ ALINDI (N288) | **SORUNLU** | birleşik düzelt+genişlet | n280/istem_taslak/stage4_donus/ | - | EVET (G_max 640; G815 +174/+31, G700 +70/+0) | yeşil adaylar nehir yamacında: düz zemin ELLE çizdirilecek |
 | h04t (stage4_tam) | TEMİZ | B/C: SORUNLU (sağ-üst 4-5 plaka madende yığılma; nehir kıyısı korumasız) | **KARAR İNCELEYENDE (öneri TEMİZ: giriş koşusu nehir, yeşil adayların hepsi nehirde: taşınacak düz zemin yok)** | yok (SORUNLU seçilirse: 3 plaka kaldır + nehir kıyısına zemin çizdir) | - | - | hayır (G_max 700) | ≥4 yığılma ölçütü sınırda |
 | h05d (stage5_donus) | - | - | **YENİ RESİM BEKLENİYOR (eski TABLO verisi geçersiz)** | - | - | - | - | resim gelince N280 tekrar |
 | h05t (stage5_tam) | SORUNLU (%0 plaka) | B/C: SORUNLU | **SORUNLU** | normal boy düzeltme | n280/istem_taslak/stage5_tam/ | - | EVET (G_max 680; evet: +13 gen, +0 der) | plaka sayısı 9 (alt sınır) |
@@ -32,7 +32,7 @@
 | h13t (stage13_tam) | - | inceleyen: TEMİZ (h13t_v2) | **TEMİZ** | yok | - | - | EVET (G_max 500; evet: +201 gen, +34 der) |  |
 | h14d (stage14_donus) | - | - | **YENİ RESİM BEKLENİYOR (eski TABLO verisi geçersiz)** | - | - | - | - | resim gelince N280 tekrar |
 | h14t (stage14_tam) | SORUNLU (%0 plaka) | kol B hükmü bekleniyor | **SORUNLU (geçici)** | birleşik düzelt+genişlet | n280/istem_taslak/stage14_tam/ | - | hayır (G_max 900) | avlu sığar |
-| h15d (stage15_donus) | SORUNLU (3 kırmızı) | inceleyen: TEMİZ (alttan meşaleli kol giriş koşusu) | **TEMİZ (inceleyen geçersiz kıldı)** | yok | - | h15d BEKLER | EVET (G_max 440; evet: +201 gen, +51 der) | taslak durduruldu |
+| h15d (stage15_donus) | SORUNLU (3 kırmızı) | inceleyen N287 TEMİZ dedi, GERİ ALINDI (N288) | **SORUNLU** (kullanıcı kuralı: A hükmü geçerli) | birleşik düzelt+genişlet | n280/istem_taslak/stage15_donus/ | h15d BEKLER | EVET (G_max 440; G815 +305/+90, G700 +201/+51) | alttan meşaleli kolun alt yarısı giriş koşusu; 3 plaka sağ/sol -> yeşil |
 | h15t (stage15_tam) | TEMİZ | - | **TEMİZ** | yok | - | - | hayır (G_max 800) |  |
 | h16d (stage16_donus) | - | - | **YENİ RESİM BEKLENİYOR (eski TABLO verisi geçersiz)** | - | - | - | - | resim gelince N280 tekrar |
 | h16t (stage16_tam) | SORUNLU (iki %0) | - | **SORUNLU** | normal boy düzeltme | n280/istem_taslak/stage16_tam/ | - | hayır (G_max 880) | yeşil kemik/molozda: zemin elle |
