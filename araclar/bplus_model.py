@@ -28,7 +28,7 @@ def acilis(tb, spots, castle, alan, W, H, gx=0.0, bplus=0.8):
         xo = s[0] - 115 < vl or s[0] + 115 > vr
         if pb > bot or pt < top or hd < top or pb > H or hd < 0 or xo: bad.append(i + 1)
     ka = (castle[1] + KALE_ALT - vt) * z if castle else None; m3 = max(0.0, ka - bot) if ka is not None else 0.0
-    return dict(z0=round(z0, 3), bad=bad, m3px=round(m3 * H / 1080 * 0 + m3 * 1.0, 1), span=round(b - a), band=round((H - MU - MA) / z0))
+    return dict(vl=vl, vt=vt, z0r=z0, z0=round(z0, 3), bad=bad, m3px=round(m3 * H / 1080 * 0 + m3 * 1.0, 1), span=round(b - a), band=round((H - MU - MA) / z0))
 def tum(T, anahtar, spots=None, castle=None, alan=None, gx=0.0, tb=None):
     v = veri(T, anahtar)
     if tb: v['tb'] = tb

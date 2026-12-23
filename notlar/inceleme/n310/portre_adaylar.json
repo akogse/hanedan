@@ -1,0 +1,2722 @@
+{
+ "harita_kizilay_tam": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 5,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 5,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage10_donus": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage10_tam": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage11_donus": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 4,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 3,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 3,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 4,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 4,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 4,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage11_tam": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": true
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": true
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": true
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": true
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage12_donus": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage12_tam": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 5,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 3,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 6,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 5,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage13_donus": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage13_tam": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage14_donus": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 5,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 5,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage14_tam": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": true
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": true
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": true
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": true
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": true
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": true
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage15_donus": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": true
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage15_tam": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": true
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage16_donus": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 4,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 4,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage16_tam": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage1_donus": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage1_tam": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage2_donus": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage2_tam": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage3_donus": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 4,
+    "kale": true
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": true
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": true
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": true
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage3_tam": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 4,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 4,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage4_donus": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage4_tam": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage5_donus": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage5_tam": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": true
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": true
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": true
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": true
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage6_donus": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage6_tam": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": true
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage7_donus": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": true
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": true
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": true
+   }
+  }
+ },
+ "harita_stage7_tam": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": true
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": true
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": true
+   }
+  }
+ },
+ "harita_stage8_donus": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 5,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 4,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage8_tam": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 3,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage99_tam": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 3,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 5,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 4,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 5,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 3,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 4,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 3,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage9_donus": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 5,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 3,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 5,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 4,
+    "kale": false
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false
+   }
+  }
+ },
+ "harita_stage9_tam": {
+  "844x390": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": true
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 4,
+    "kale": true
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": true
+   }
+  },
+  "667x375": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": true
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 4,
+    "kale": true
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": true
+   }
+  },
+  "1050x450": {
+   "BL mevcut (sol-alt)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": true
+   },
+   "BR (sag-alt, aynalama)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false
+   },
+   "BM (alt-orta)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 4,
+    "kale": true
+   },
+   "SU (sol-ust, ust cubugun alti)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": true
+   }
+  }
+ }
+}
