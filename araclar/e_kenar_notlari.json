@@ -30,5 +30,7 @@
  "stage4_donus": "GOZLE: sol kenarda yol (y~%38) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda kale duvari/meydan kenara degiyor: dogal devam/bitis, yeni yapi yok.",
  "stage8_donus": "GOZLE: sol kenarda yol (y~%30) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda alt kosede iskele/deniz kenara degiyor: dogal devam, yeni yapi yok.",
  "stage12_tam": "GOZLE: sol kenarda iki yol (y~%35 ve %80) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda yol yok.",
- "stage13_tam": "GOZLE: sol kenarda yol (y~%25) kenara dayaniyor: dis kenara kadar surmeli. Sag kenara yakin kisa duvar parcasi var: dogal devam/bitis, yeni yapi yok."
+ "stage13_tam": "GOZLE: sol kenarda yol (y~%25) kenara dayaniyor: dis kenara kadar surmeli. Sag kenara yakin kisa duvar parcasi var: dogal devam/bitis, yeni yapi yok.",
+ "stage13_donus": "GOZLE: sol kenarda ust yol (y~%17) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda yapi yok (kayalik; ic tarafta duvar parcasi).",
+ "stage14_donus": "GOZLE: sol ve sag kenarda yol kenara degmiyor (soluk patika ic tarafta). Kenar serit referansinda 4 renkli kristal kumesi var: yeni kristal EKLEME, mor zemin dogal devam."
 }
