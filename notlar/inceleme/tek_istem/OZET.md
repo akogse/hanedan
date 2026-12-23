@@ -2,7 +2,21 @@
 
 Avlu ihtiyacı (kol B formülü): G = 0,9 x G_hedef; ayak izi 0,90G x derinlik 0,33G. Eşik G_max < 0,9 G_hedef. 34 harita.
 
-## E (kenar genişletme) GERÇEK DURUM (resim kolu, genis-baglama2 3775518d + ZIP içerikleri)
+# N294 GÜNCELLEME (kullanıcı: grup 5'ten HİÇBİRİ üretilmedi)
+h15d, h04d, h13t, h13d (E_grup5/6'dan) artık İLK ÜRETİM: ikinci üretim listesinden çıktı. h99 ve kızılay E ZIP'leri de kullanıcıda, üretilmedi.
+
+## ÜRETİM SAYILARI (N294)
+| grup | haritalar | sayı |
+|---|---|---|
+| BİRLEŞİK TEK İSTEM ZIP, İLK üretim | h03d, h07t, h07d, h09t, h14t, h15d, h04d, h13t, h13d | 9 |
+| İKİNCİ ÜRETİM (E üretilmiş + yuva düzeltmesi: kullanıcıya sorulacak) | h03t, h05t, h06t, h06d, h12d, h16t | 6 |
+| YALNIZ AVLU/kale boyu (ZIP'lenmez, kullanıcı kararı bekler) | h02t (temiz), h04t (opsiyonel), h10t, h11t, h15t, h10d | 4 (h02t/h04t opsiyonel) |
+| KOD-YALNIZ / E ZIP kullanıcıda | h99, kızılay | 2 |
+| TEMİZ | h01t, h02t, h01d, h02d | 4 |
+| YENİ RESİM BEKLİYOR | h08t, h12t, h05d, h08d, h09d, h11d, h14d, h16d | 8 |
+Toplam zorunlu ChatGPT üretimi: 9 (ilk) + 6 (ikinci) = 15; yalnız-avlu 4 (h10t, h11t, h15t, h10d) kullanıcı kabul ederse 19. 'Kale avluya göre küçük kalsın' seçeneğinde 15.
+
+## E (kenar genişletme) GERÇEK DURUM (ESKİ tablo; N294: grup 5/6 hiç üretilmedi)
 | durum | haritalar |
 |---|---|
 | E ÜRETİLDİ ve TABLO'ya BAĞLI | h01t h02t h03t h04t h05t h06t (grup 1-2), h10t h11t (grup 3), h15t h16t h10d h12d (grup 4), h01d h02d h06d |
