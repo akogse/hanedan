@@ -25718,8 +25718,22 @@ class Rs extends Phaser.Scene {
       (this.rallyArea?.destroy(), (this.rallyArea = null));
     this.events.emit("state", e);
   }
+  // N249: dokunma bölgesi kule RESMİNE göre (eni: yarı en = 0,46 x resim eni, en çok 105 birim; boyu: resmin tepesinden plaka altına kadar).
+  // Eski kutu sabitti (±80 x -172..+70) ve ilk dizin kazanıyordu: sık yuvada üstteki kule alttakinin dokunuşunu çalıyor, 370 birimlik kulenin tepesi hiç dokunulmuyordu.
+  // Şimdi adaylar arasında EN ÖNDEKİ (en büyük y; eşitse sonraki dizin) seçilir: ekranda üstte çizilen kule (derinlik = y) dokunuşu alır.
   hitTower(e, t) {
-    return this.towers.findIndex((s) => s && Math.abs(s.x - e) < 70 * KULE_OLCEK && t > s.y - 150 * KULE_OLCEK && t < s.y + 70);
+    let en = -1,
+      puan = -Infinity;
+    this.towers.forEach((s, i) => {
+      if (!s) return;
+      let sp = s.sprite?.active ? s.sprite : null,
+        yari = sp ? Math.min(0.46 * sp.displayWidth, 105) : 70 * KULE_OLCEK,
+        ust = sp ? sp.y - sp.originY * sp.displayHeight + 0.06 * sp.displayHeight : s.y - 150 * KULE_OLCEK;
+      if (Math.abs(s.x - e) >= yari || t <= ust || t >= s.y + 70) return;
+      let p = s.y * 1000 + i;
+      if (p > puan) ((puan = p), (en = i));
+    });
+    return en;
   }
   hitSpot(e, t) {
     return this.stage.buildSpots.findIndex((s, a) => !this.towers[a] && Math.hypot(s.x - e, (s.y + 20 - t) * 1.3) < 100);
