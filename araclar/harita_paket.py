@@ -268,23 +268,31 @@ BANT_KULE_UST = 0.85 * 372   # 316,2
 # Yasak ekran alanlari (mantiksal 1080 yuksek tuval; kaynak/oyun.js UI yerlesimi: waveBtn (O-282, 988) 490x120; kahraman portresi merkez (153, 930) 286x283; buyu dugmeleri merkez x=380+158*o, y=988, r~79):
 BANT_YASAK = {'kahraman_portresi': lambda O: (10, 789, 296, 1072), 'buyu_dugmeleri': lambda O: (301, 909, 775, 1067), 'dalga_baslat_dugmesi': lambda O: (O - 527, 928, O - 37, 1048)}
 BANT_ASPECT_O = {'21:9': 2520.0, '19,5:9': 2340.0}
-def bant_guvenli(spots, T=None, pay=None):
+def _bant(spots, T, pay):
     """N257: tepe = y-316 MENU_UST'e, taban = y MENU_ALT'a girmesin (toplam pay BANT_PAY px) + YASAK alanlar (portre, buyu dugmeleri, dalga dugmesi): kule govdesi (x+-60, y-316..y) pay kadar buyutulmus yasak dikdortgenle kesismesin. Acilis kamerasi UST hizali; en iyi y0 secilir (tepe pay icinde). Donus: uygun, asan_px (dikey), yasak alan ihlalleri."""
     if not spots: return dict(uygun=True)
-    T = BANT_KULE_UST if T is None else T; pay = BANT_PAY if pay is None else pay
     ys = [s[1] for s in spots]; ymin, ymax = min(ys), max(ys); alt_i = ys.index(ymax); r = {}; ok = True
     for ad, z in BANT_ZOOM.items():
         O = BANT_ASPECT_O[ad]; izin = (BANT_H - BANT_MENU_UST - BANT_MENU_ALT - pay) / z; asan = (ymax - ymin + T) - izin; px = round(asan * z, 1)
         y0 = ymin - T - (pay / 2.0) / z   # tepe MENU_UST + pay/2
         yas = []
         for i, (x, y) in enumerate(spots):
-            sx0, sx1 = (x - 60 + 288) * z, (x + 60 + 288) * z; sy0, sy1 = BANT_MENU_UST + (y - T - y0) * z, BANT_MENU_UST + (y - y0) * z
+            kutu = [((x - 60 + 288) * z, BANT_MENU_UST + (y - T - y0) * z, (x + 60 + 288) * z, BANT_MENU_UST + (y - y0) * z), ((x - 115 + 288) * z, BANT_MENU_UST + (y - 29 - y0) * z, (x + 115 + 288) * z, BANT_MENU_UST + (y + 77 - y0) * z)]   # kule govdesi + plaka
             for yad, f in BANT_YASAK.items():
                 a, b, c, d = f(O); a -= pay / 2; b -= pay / 2; c += pay / 2; d += pay / 2
-                if sx0 < c and sx1 > a and sy0 < d and sy1 > b: yas.append(dict(yuva=i + 1, xy=[x, y], alan=yad))
+                if any(sx0 < c and sx1 > a and sy0 < d and sy1 > b for sx0, sy0, sx1, sy1 in kutu): yas.append(dict(yuva=i + 1, xy=[x, y], alan=yad))
         r[ad] = dict(izin_birim=round(izin), span_birim=round(ymax - ymin + T), asan_px=px if px > 0 else 0, uygun=asan <= 0 and not yas, en_alt_yuva=alt_i + 1, en_alt_xy=list(spots[alt_i]), yasak_alan=yas)
         ok = ok and r[ad]['uygun']
     return dict(uygun=ok, ymin=ymin, ymax=ymax, T=T, oran=r)
+
+BANT_T_SERT, BANT_T_UYARI = 200.0, 316.2
+def bant_guvenli(spots, T=None, pay=None, T_uyari=None):
+    """N257 karar: IKI KATMAN. SERT (assert): taban MENU_ALT'a girmez, yasak alanlar, tepe (en ust satir) T=200 ile, pay 40. UYARI (assert degil): T=316 (en uzun kule, oyuncu elle secer). Donus: SERT sonucu + ['uyari_T316']."""
+    if not spots: return dict(uygun=True)
+    T = BANT_T_SERT if T is None else T; pay = BANT_PAY if pay is None else pay
+    r = _bant(spots, T, pay); u = _bant(spots, BANT_T_UYARI if T_uyari is None else T_uyari, pay)
+    r['uyari_T316'] = dict(uygun=u['uygun'], oran={k: dict(asan_px=v['asan_px'], yasak_alan=v['yasak_alan']) for k, v in u['oran'].items()})
+    return r
 
 def yapilabilirlik(S, V, kat, yol, spots, kb):
     r = {}; kac = [k for k in kat if k.get('engel', 'kacin') == 'kacin']; gec = [k for k in kat if k.get('engel') == 'gec']
@@ -854,15 +862,18 @@ if __name__ == '__main__':
         sys.exit(1 if kt else 0)
     if '--bant-resim' in sys.argv:   # N256/N257: resimden cikan plaka y'leri icin bant kapisi: --bant-resim <harita_adi> <yuva.json>
         i = sys.argv.index('--bant-resim'); ad_, f_ = sys.argv[i + 1], sys.argv[i + 2]
-        sp = [tuple(q) for q in json.load(open(f_))]; b = bant_guvenli(sp)
-        for k, v in b['oran'].items(): print(ad_, k, 'UYGUN' if v['uygun'] else f"IHLAL asan {v['asan_px']} px (en alt yuva {v['en_alt_yuva']} {v['en_alt_xy']}) yasak {[(q['yuva'], q['alan']) for q in v['yasak_alan']]}")
+        tT = float(sys.argv[sys.argv.index('--T') + 1]) if '--T' in sys.argv else None; tp = float(sys.argv[sys.argv.index('--pay') + 1]) if '--pay' in sys.argv else None
+        sp = [tuple(q) for q in json.load(open(f_))]; b = bant_guvenli(sp, tT, tp)
+        for k, v in b['uyari_T316']['oran'].items(): print(ad_, k, 'UYARI T=316:', 'uygun' if not v['asan_px'] and not v['yasak_alan'] else f"asan {v['asan_px']} px yasak {[(q['yuva'], q['alan']) for q in v['yasak_alan']]}")
+        for k, v in b['oran'].items(): print(ad_, k, 'SERT',  'UYGUN' if v['uygun'] else f"IHLAL asan {v['asan_px']} px (en alt yuva {v['en_alt_yuva']} {v['en_alt_xy']}) yasak {[(q['yuva'], q['alan']) for q in v['yasak_alan']]}")
         sys.exit(0 if b['uygun'] else 1)
-    if '--bant' in sys.argv:   # N257: gercek kule boyu + yasak alanlar; 32 spec + onayli TABLO + resim verisi -> notlar/inceleme/bant_guvenli_32.md
-        L = ['# Bant-guvenli taramasi (N257): gercek kule boyu 372 (tepe = y-316), taban = y, pay 40 px (toplam), yasak alanlar', '', 'Model: acilis kamerasi UST hizali, en iyi y0 (tepe pay/2 icinde). Mantiksal tuval 1080 yuksek; MENU_UST 110, MENU_ALT 150; 21:9 (2520 genis, zoom 0,875) ve 19,5:9 (2340, zoom 0,8125). Yasak alanlar (kaynak/oyun.js): kahraman portresi x10..296 y789..1072; buyu dugmeleri x301..775 y909..1067; dalga dugmesi (O-527..O-37) x 928..1048. Kule govdesi x+-60. Taban=yuva y (n255 kalibrasyonu).', 'Dikey asim px: yalniz span (en alt - en ust + 316) izin verilenden (menu araligi - pay) buyukse. Yasak: yuva no [alan].', '', '| kaynak | harita | yuva | y aralik | 21:9 asan px | 19,5:9 asan px | yasak alan (21:9) | yasak alan (19,5:9) |', '|---|---|---|---|---|---|---|---|']; n = {}
+    if '--bant' in sys.argv:   # N257 karar: IKI KATMAN tablosu (SERT T=200, UYARI T=316; pay 40) -> notlar/inceleme/bant_guvenli_32.md
+        L = ['# Bant-guvenli taramasi: T KALIBRASYON TABLOSU (N257 karari)', '', 'Model: tepe = yuva y - T, taban = yuva y, pay 40 px (toplam), acilis kamerasi UST hizali (en iyi y0). Mantiksal tuval 1080; MENU_UST 110, MENU_ALT 150; 21:9 (zoom 0,875) ve 19,5:9 (0,8125). Yasak alanlar (kaynak/oyun.js): kahraman portresi x10..296 y789..1072; buyu dugmeleri x301..775 y909..1067; dalga dugmesi (O-527..O-37) y928..1048; kule govdesi x+-60 + plaka x+-115.', 'SERT = T 200 (assert, ZIP durur). UYARI = T 316 (en uzun kule; oyuncu elle secer). Hucre: dikey asim px / yasak alan (yuva no, alan). "-" = temiz.', '', '| kaynak | harita | yuva | y aralik | SERT 21:9 | SERT 19,5:9 | UYARI316 21:9 | UYARI316 19,5:9 | durum |', '|---|---|---|---|---|---|---|---|---|']; n = {}
+        def hu(v): return (f"{v['asan_px']} px" if v['asan_px'] else '') + (' ' if v['asan_px'] and v['yasak_alan'] else '') + (','.join(f"{q['yuva']}[{q['alan'][:5]}]" for q in v['yasak_alan']) if v['yasak_alan'] else '') or '-'
         def sat(kay, ad, sp):
-            b = bant_guvenli(sp); o = b['oran']; n.setdefault(kay, [0, 0]); n[kay][0] += 1; n[kay][1] += (not b['uygun'])
-            fy = lambda v: ', '.join(f"{q['yuva']}[{q['alan']}]" for q in v['yasak_alan']) or '-'
-            L.append(f"| {kay} | {ad} | {len(sp)} | {b['ymin']}..{b['ymax']} | {o['21:9']['asan_px'] or 'OK'} | {o['19,5:9']['asan_px'] or 'OK'} | {fy(o['21:9'])} | {fy(o['19,5:9'])} |")
+            b = bant_guvenli(sp); o = b['oran']; u = b['uyari_T316']['oran']; ik = not b['uygun']; iu = not b['uyari_T316']['uygun']
+            c = n.setdefault(kay, [0, 0, 0, 0]); c[0] += 1; c[1] += ik; c[2] += iu; c[3] += (ik and iu)
+            L.append(f"| {kay} | {ad} | {len(sp)} | {b['ymin']}..{b['ymax']} | {hu(o['21:9'])} | {hu(o['19,5:9'])} | {hu(u['21:9'])} | {hu(u['19,5:9'])} | {'IKISI DE' if ik else ('yalniz T316' if iu else 'temiz')} |")
         for h in range(1, 17):
             for tur in ('tam', 'donus'):
                 try:
@@ -873,8 +884,9 @@ if __name__ == '__main__':
         ek = [x for x in sys.argv[sys.argv.index('--bant') + 1:] if x.endswith('.json')]
         if ek:
             for k, sp in json.load(open(ek[0], encoding='utf-8')).items(): sat('ONAYLI TABLO (oyun)', k, [tuple(q) for q in sp])
-        for kay, (m, k) in n.items(): L.append(f'\nIHLALLI {kay}: {k} / {m}')
-        open(os.path.join(KOK, 'notlar', 'inceleme', 'bant_guvenli_32.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n'); print('\n'.join(L[-12:])); sys.exit(0)
+        L.append('')
+        for kay, (m, k, u, ik) in n.items(): L.append(f'- {kay}: {m} takim; SERT(T200) ihlalli {k}; UYARI(T316) ihlalli {u}; ikisi de {ik}')
+        open(os.path.join(KOK, 'notlar', 'inceleme', 'bant_guvenli_32.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n'); print('\n'.join(L[-4:])); sys.exit(0)
     if '--n249' in sys.argv:   # N249: tum yuva duzenlerinde kule-ust-uste taramasi. kullanim: --n249 [tablo_yuvalar.json (oyundaki onayli TABLO)] [--md cikti.md]
         tj = [x for x in sys.argv[sys.argv.index('--n249') + 1:] if x.endswith('.json')]; sat = []
         if tj:
