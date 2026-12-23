@@ -79,3 +79,7 @@ tamam (1:1 baktim): stage3_tam, stage4_tam, stage5_tam, stage6_tam, stage7_tam, 
 sorunlu: stage2_tam (sag ve sol sur tepelerinde dis dis (merlon) yer yer 6-8 px kesik/tasma; polygon yukari cekince bosluk birakiyor, dis dis elle kontur gerek)
 Sonuc: 18 / 19 tamam, 1 sorunlu. Maske kapi kanatlari: stage2_donus kanatlar maskede yok (giris acik gorunur); stage2_tam kanat maskede (resimde aralik).
 Not: "tamam" = gozle +-3 mantiksal px (+-6 doku px) icinde; kenar hatasi px sutunu Canny proxy'sidir, 1:1 goz kontrolu yerine gecmez.
+
+## stage2_tam / stage2_donus ince kontrol (4. tur)
+stage2_tam: sol ve sag sur konturu merlon merlon elle cizildi (5.5x ve 5x kirpmada; her dis ayri), banner/direk dahil; onsur_kontrol_ince.jpg (4 parca, 4x buyutme, kenar bindirilmis). 1:1 baktim: dis tepeleri ~+-2 px, TAMAM. Not: sol surun alt tabani ve kapi kanadi yumusak.
+stage2_donus: ust sol kose (cit diregi taşması) merlon silueti ile kapatildi, tamam. KALAN: sag sur ust kenari duz cizgi, dis aralari (notch) ~5 px dolu; onsur_kontrol_ince.jpg'de goruluyor, istenirse merlon merlon cizilir.
