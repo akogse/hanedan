@@ -14437,6 +14437,7 @@ var TABLO = {
     kaleHava: null,
     kaleTint: 0xffffe0,
     kaleIsik: { doy: 0.50, kontrast: -0.18 },
+    seritYok: true, // N287/G11: acilis zoom = kaplama (yan serit yok); dikey kaydirma ile ust/alt yuvalara ulasilir
     sw: 1536,
     sh: 1024,
     y0: 160,
@@ -14454,6 +14455,7 @@ var TABLO = {
     kaleHava: "gece",
     kaleTint: 0xffa080,
     kaleIsik: { doy: 0.15, kontrast: -0.05 },
+    seritYok: true, // N287/G11: acilis zoom = kaplama (yan serit yok); dikey kaydirma ile ust/alt yuvalara ulasilir
     sw: 1536,
     sh: 1024,
     y0: 160,
@@ -24565,7 +24567,7 @@ class Rs extends Phaser.Scene {
         sigZ = (H - MENU_UST - MENU_ALT) / Math.max(1, y1 - y0),
         kesik = 1 - sigZ / zc,
         // N225: resim yan manzara payli (TB.ex) ise EN UZAK zoom resmin genisligini doldurur (zoom >= ekranGenisligi / (resimGenisligi + 2*ex)): yan duz serit olmaz; ex yoksa eski davranis aynen
-        z0 = kesik <= 0.05 ? zc : Math.max(zc * 0.8, sigZ, TB0?.ex && !n260K ? W / G.w : 0);
+        z0 = kesik <= 0.05 || TB0?.seritYok ? zc : Math.max(zc * 0.8, sigZ, TB0?.ex && !n260K ? W / G.w : 0);
       // N260 B+: yuva aciklig (en ust kule tepesi T=316 .. en alt plaka +53) banta sigsin diye acilis zoom'u zc*taban'a kadar gevser
       if (n260K) {
         let a = 1 / 0,
@@ -24596,6 +24598,13 @@ class Rs extends Phaser.Scene {
       // N260 B+: aciklik banta sigiyorsa bant ortasi; sigmiyorsa en alt plaka alt menunun hemen ustunde (plakalar erisilebilir, ust kafalar ust cubuga girebilir)
       if (this.n260Bant) {
         let [a, b] = this.n260Bant;
+        cy = (b - a) * z0 <= H - MENU_UST - MENU_ALT + 1 ? (a + b) / 2 + (MENU_ALT - MENU_UST) / 2 / z0 : b - (H - MENU_ALT) / z0 + H / 2 / z0;
+      }
+      // N287 seritYok: yuva acikligi (en ust kule tepesi .. en alt plaka) banta sigiyorsa bant ortasi, sigmiyorsa en alt plaka alt menunun hemen ustunde
+      if (TB.seritYok && !this.n260Bant) {
+        let a = 1 / 0,
+          b = -1 / 0;
+        for (let q of this.stage.buildSpots) ((a = Math.min(a, q.y + 22 - 316)), (b = Math.max(b, q.y + 22 + 53)));
         cy = (b - a) * z0 <= H - MENU_UST - MENU_ALT + 1 ? (a + b) / 2 + (MENU_ALT - MENU_UST) / 2 / z0 : b - (H - MENU_ALT) / z0 + H / 2 / z0;
       }
       (e.setZoom(z0), this.sinirKur(), e.centerOn(re / 2, cy), this.fx.setZoom(z0));
