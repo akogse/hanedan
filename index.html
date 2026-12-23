@@ -14912,7 +14912,7 @@ var DUNYA_G = { sw: 1536, sh: 1024, cw: 1180, ch: 664, y: 210, x: [356, 0] },
 // N278: kale GORSELININ boyu calisma aninda o ekranin gercek sinirlarindan hesaplanir (oyun mantigi degismez: kapi, yol, can, hedef sabit; yalniz sprite olcegi).
 // Saf fonksiyon (node birim testi + araclar/n277_kale_ara.py ayni formulu dogrular). Tasarim birimi (H=1080). ?kale_dyn=0 kapatir.
 var N291 = { giris40Kapali: new URLSearchParams(location.search).get("giris40") === "0", giris: +(new URLSearchParams(location.search).get("giris_px") || 40), kapali: new URLSearchParams(location.search).get("dusman_oku") === "0", alfa: +(new URLSearchParams(location.search).get("do_a") || 0.9), dy: +(new URLSearchParams(location.search).get("do_y") || 4) };
-var N278 = { kapali: new URLSearchParams(location.search).get("kale_dyn") === "0", seritEski: new URLSearchParams(location.search).has("serit_eski") };
+var N278 = { g11Kapali: new URLSearchParams(location.search).get("g11kilit") === "0", kapali: new URLSearchParams(location.search).get("kale_dyn") === "0", seritEski: new URLSearchParams(location.search).has("serit_eski") };
 function n278KaleOlcek(F, KF, W, H, z, vx, vy, MU, MA, canvasH, kmin, kmax) {
   // kale sprite opak sinir kutusu (bayrak dahil, 4 hava varyantinin birlesimi), 1200 tuvale oranli
   const BB = [0.0333, 0.0258, 0.9942, 0.96], pay = (8 * H) / canvasH, sx = (F.x - vx) * z, sy = (F.y - vy) * z;
@@ -25718,6 +25718,8 @@ class Rs extends Phaser.Scene {
         let zk = n260K.force ? zc * N260.bplus : N260.bplus * Math.max(W / (G.w - 2 * n260K.gx), H / (G.h - 2 * n260K.gy));
         ((z0 = Math.min(z0, Math.max(zk, Math.min(zc, zr)))), (this.n260Bant = [a, b]));
       }
+      // N292 (G11): yuva bandi zoom'u dusururken gorunen genislik E resminin gercek genisligini (G.w, genisletilmis tuval) asmasin; ?g11kilit=0 kapatir
+      if (n260K && !N278.g11Kapali) z0 = Math.max(z0, W / G.w + 0.0005);
       // EN YAKIN = doku 1:1 ölçeği: dokunun 1 pikseli = 1 cihaz pikseli (dünya birimi başına doku pikseli / ekran-cihaz piksel oranı)
       let TB = this.stage.tablo,
         dk = TB.genis_parcalar?.length > 1 ? { width: TB.genis_parcalar.reduce((a, q) => a + (this.textures.get(q.img)?.source?.[0]?.width || 0), 0) } : this.textures.get(TB.img)?.source?.[0],
