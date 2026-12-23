@@ -3,14 +3,14 @@
   "tur": "donus",
   "kol": 2,
   "uzun_w": 2.59,
-  "kavis": 76,
+  "kavis": 75,
   "giris": [
    [
-    19.4,
-    8.7
+    19.5,
+    8.8
    ],
    [
-    7.3,
+    7.1,
     4.8
    ]
   ],
@@ -35,38 +35,38 @@
  "yuva_sayisi": 8,
  "yuva_gereksiz": 0,
  "yuva_cakisan": 0,
- "okcu_pay_min": 8.4,
- "okcu_pay_ort": 10.4,
+ "okcu_pay_min": 8.8,
+ "okcu_pay_ort": 10.5,
  "kollar": [
   {
    "kol": "ana",
-   "uzunluk": 5256,
+   "uzunluk": 5263,
    "uzun_W": 2.74,
-   "ilk_menzile_birim": 1740,
-   "sn_hizli135": 12.9,
-   "sn_yavas58": 30.0
+   "ilk_menzile_birim": 1752,
+   "sn_hizli135": 13.0,
+   "sn_yavas58": 30.2
   },
   {
    "kol": "alt",
-   "uzunluk": 2903,
-   "uzun_W": 1.51,
-   "ilk_menzile_birim": 654,
+   "uzunluk": 2910,
+   "uzun_W": 1.52,
+   "ilk_menzile_birim": 642,
    "sn_hizli135": 4.8,
-   "sn_yavas58": 11.3
+   "sn_yavas58": 11.1
   }
  ],
  "yaklasma": {
   "ana": {
-   "uc_ankraj_mesafe": 172.1,
-   "aci": 48.2,
+   "uc_ankraj_mesafe": 168.6,
+   "aci": 47.7,
    "hedef": 23.3,
-   "sapma": 25.0
+   "sapma": 24.4
   },
   "alt": {
-   "uc_ankraj_mesafe": 172.1,
-   "aci": 48.0,
+   "uc_ankraj_mesafe": 168.6,
+   "aci": 47.5,
    "hedef": 23.3,
-   "sapma": 24.7
+   "sapma": 24.2
   }
  },
  "yapilabilirlik": {
@@ -108,14 +108,14 @@
        0,
        38
       ],
-      "gorunen_yol": 4967
+      "gorunen_yol": 4974
      },
      "alt": {
       "ilk_gorunen": [
        2112,
        987
       ],
-      "gorunen_yol": 2387
+      "gorunen_yol": 2394
      }
     },
     "gor_x": [
@@ -131,14 +131,14 @@
        -241,
        44
       ],
-      "gorunen_yol": 5208
+      "gorunen_yol": 5216
      },
      "alt": {
       "ilk_gorunen": [
        2112,
        987
       ],
-      "gorunen_yol": 2387
+      "gorunen_yol": 2394
      }
     },
     "gor_x": [
@@ -154,14 +154,14 @@
        -288,
        45
       ],
-      "gorunen_yol": 4758
+      "gorunen_yol": 4765
      },
      "alt": {
       "ilk_gorunen": [
        2095,
        943
       ],
-      "gorunen_yol": 1841
+      "gorunen_yol": 1848
      }
     },
     "gor_x": [
@@ -184,7 +184,7 @@
   "tepe_tasma": [
    {
     "yuva": 5,
-    "y": 219
+    "y": 231
    }
   ],
   "kural": "|dx|<60 ise |dy|>=150-24*|dx|/60"
@@ -245,9 +245,7 @@
   "a_plaka_marj_px_min": 5.3,
   "a_marj_tamam": false,
   "a_40px_yukari_kayma_guvenli": false,
-  "b_kule_kutusu_odak_kesisen_plaka": [
-   7
-  ],
+  "b_kule_kutusu_odak_kesisen_plaka": [],
   "b_kule_kutusu_yol_ortulen_plaka": [
    1,
    5,
@@ -283,11 +281,11 @@
    "poly": [
     [
      201.47407407407405,
-     398.4
+     253.2
     ],
     [
      853.325925925926,
-     398.4
+     253.2
     ],
     [
      853.325925925926,
@@ -300,14 +298,14 @@
    ],
    "kapi": [
     201.47407407407405,
-    740.6072113092357
+    731.6
    ],
    "yon": "sol",
    "ic_genislik": 652,
    "ayak_orani": 0.675,
    "kutu": [
     201.47407407407405,
-    398.4,
+    253.2,
     853.325925925926,
     785.6
    ]
@@ -316,14 +314,14 @@
    "ana": {
     "uc": [
      201,
-     741
+     732
     ],
     "mesafe_px": 0.0
    },
    "alt": {
     "uc": [
      201,
-     741
+     732
     ],
     "mesafe_px": 0.0
    }
@@ -335,7 +333,7 @@
  "sure_sn": {
   "yol_arazi": 0.0,
   "yuva_yerlestirme": 0.0,
-  "olcum": 1.63,
+  "olcum": 1.62,
   "aday_yuva": -1
  }
 }

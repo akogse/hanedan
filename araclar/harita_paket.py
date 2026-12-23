@@ -111,10 +111,11 @@ def kale_kutu(S):
 # N270(7) G10b: AVLU POLIGONU. Kale sprite'i boyali SURLU AVLUNUN ICINDE, on duvarin onunde durur; yol boyali KAPIDA biter.
 # Avlu ic genisligi = kale_g / AVLU_DOLULUK (kale ayak izi ic genisligin %60-75'i -> %67,5); kapi agzi = avlunun yola bakan kenarinda, yol uclarinin ortalamasina en yakin nokta.
 AVLU_DOLULUK, AVLU_KAPI_W, AVLU_KAPI_TOL_PX = 0.675, 90.0, 20.0
+AVLU_ARKA, AVLU_ON = -0.03, 0.18   # arka sur = kutu ustu + ARKA*G ; on sur = kutu tabani + ON*G
 def avlu_poligon(S, yol):
     kb, _ = kale_kutu(S); G = S.get('kale_g', 440); ax, ay = S['ankraj']
     cx = (kb[0] + kb[2]) / 2; iw = G / AVLU_DOLULUK; x0, x1 = cx - iw / 2, cx + iw / 2
-    y0 = kb[1] + 0.30 * G; y1 = kb[3] + 0.18 * G   # arka sur: sprite govdesinin ustu; on sur: sprite tabaninin biraz onu
+    y0 = kb[1] + AVLU_ARKA * G; y1 = kb[3] + AVLU_ON * G   # N271 sahne okumasi: arka sur sprite kulelerinin USTUNDE (kule duvara girmesin), on sur tabanin onunde; kapi kose yakininda kalmasin
     poly = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
     ic = lambda e: x0 - 2 <= e[0] <= x1 + 2 and y0 - 2 <= e[1] <= y1 + 2 and min(abs(e[0] - x0), abs(e[0] - x1), abs(e[1] - y0), abs(e[1] - y1)) < 2
     if yol and all(ic(c[-1]) for c in yol.values()):   # yol zaten kapiya cekilmis
@@ -134,6 +135,9 @@ def avlu_poligon(S, yol):
     if kes: kapi = (sum(q[0] for q in kes) / len(kes), sum(q[1] for q in kes) / len(kes))
     else: kapi = (ax, y1)
     kapi = (min(max(kapi[0], x0), x1), min(max(kapi[1], y0), y1))
+    km = 0.6 * AVLU_KAPI_W   # kapi bandi koseye tasmasin (N271): duvar boyunca kosadan en az 0,6 kapi genisligi
+    if min(abs(kapi[0] - x0), abs(kapi[0] - x1)) < 1e-6 + 2: kapi = (kapi[0], min(max(kapi[1], y0 + km), y1 - km))
+    else: kapi = (min(max(kapi[0], x0 + km), x1 - km), kapi[1])
     kenar = {'sol': abs(kapi[0] - x0), 'sag': abs(kapi[0] - x1), 'ust': abs(kapi[1] - y0), 'alt': abs(kapi[1] - y1)}; yon = min(kenar, key=kenar.get)
     return dict(poly=poly, kapi=kapi, yon=yon, ic_genislik=round(iw), ayak_orani=round(G / iw, 3), kutu=(x0, y0, x1, y1))
 def avlu_kes(S, yol):

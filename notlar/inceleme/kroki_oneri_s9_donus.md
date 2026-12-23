@@ -1,3 +1,12 @@
+## SAHNE OKUMASI (N271, avlu pilotu; k5/avlu_s9d.png ilk hali, k5/avlu_s9d_v2.png son hali)
+Ilk bakista bir oyuncu: sol ortada sur dikdortgeni icinde kale, yol alt-soldan dolanip sol surdaki kapiya variyor; sag tarafta yuvalar yolun iki yakasinda dagilmis.
+Ilk halde garip bulunanlar ve duzeltmeler:
+1. Arka sur kalenin kulelerini kesiyordu (kale surun DISINA tasiyordu) -> arka sur kutu ustunun 0,03G USTUNE alindi (AVLU_ARKA=-0,03): kuleler artik avlunun icinde.
+2. Kapi on-sol kosede, bandin yarisi kosenin disinda kaliyordu -> kapi duvar boyunca kosedan >=0,6 kapi genisligi iceride (54 birim).
+3. Yuva 1 ve 4 (eski) kale plakasi/sur bandinin ustune biniyordu -> avlu yasak alan; yeniden paketlendi (8 yuva: [[1435,771],[679,843],[991,723],[1579,579],[1759,231],[1207,855],[1771,663],[1627,855]], B+ 3 ekran/G8c/SERT/N249/avlu temiz).
+Hala dikkat: (a) kale avlunun sol-ust yarisinda, sagda/altta bos avlu zemini var (kale ayak izi %67,5; ic genislik biraz genis gorunuyor, %72-75'e cikarmak dengeyi duzeltir ama yuva paketini yeniden acar); (b) kapi sol surda ama kalenin kendi kapisi/koprusu alt-solda: yol kapidan sonra ~115 px avlu icinde yuruyecek, resim kolu avlu zeminini cizmeli; (c) yol sonu kapida kisa bir "top" gibi bitiyor (yol genisligi 60 px > kapi bandi 48 px): yol ucunu kapi bandina daraltmak gerekebilir; (d) yuva 3 kapiya ~80 px, yol kivrimina yakin ama tikamiyor; yuva 2 ve 6 yolun alt-ic kivriminda sikisik.
+Yol: ana 5136->4974, alt 3072->2910 birim (kapiya cekilince ~162 kisalir). Eski yuvalara gore okcu1 kapsama ve G8c temiz (olc IHLAL yok). Bot (s9d_avlu) bu v2 paketle kosulacak (_avlu/s9d).
+
 # s9_donus (Lav Yarigi, bolum 19-20) kroki onerisi: bot kaniti tutmadi (ZIP URETILMEDI)
 
 Spec: `araclar/harita_tasarim/s9.json` (yol onayli resim harita09_tam.png'den izlendi: x=1.5*px, y=1.5*py-240; ana yol uzunlugu 5424 = 2,8 W). Paket klasoru: `notlar/inceleme/paket11/s9_donus/` (G8 ihlalsiz, ZIP yok).
