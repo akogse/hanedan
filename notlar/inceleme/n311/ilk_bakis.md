@@ -1,0 +1,4 @@
+# N311 ilk bakis (kol C) - harita10_tam/donus_avlu_duzeltilmis.png (ef2e07d3, paket11c1-gelen), 1536x1024
+SAHNE OKUMASI h10t (sonbahar): 11 plaka halkasi (R1 yok), yol soldan S kivrimla sag-ortadaki avluya iner; avlu sag-ortada genis taş zemin, duvar ve mavi sancaklar etrafinda, kuzey-bati kosede yola acik tas gecit (yol ucu duvar boslugu), kale sprite'i icin avlu yer var; sag altta kor kor ates/kul yamasi. Isik/palet onceki resimle uyumlu (sicak sonbahar).
+SAHNE OKUMASI h10d (kis/firtina): iki ust uste yol, 12 plaka, avlu sag-ortada, sol on kenarda tas gecis, avlu geniş; kar/mavi isik uyumlu.
+Baglama (avlu.json + on sur maskesi + kapi gecidi + kaleG + F/kopru ayagi + hayalet kilit + dolu kule karesi + 8 madde + bot): n270_spec.py'de goz/kutu ile avlu/kapi/on sur poligonu olcumu gerekiyor (resim kolu araci n270_avlu.py); yeni resim icin SPEC yok -> BAGLANDI demedim.
