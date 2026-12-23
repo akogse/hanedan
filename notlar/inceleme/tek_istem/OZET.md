@@ -2,6 +2,10 @@
 
 Avlu ihtiyacı (kol B formülü): G = 0,9 x G_hedef; ayak izi 0,90G x derinlik 0,33G. Eşik G_max < 0,9 G_hedef. 34 harita.
 
+# N296 GÜNCELLEME (KULLANICI KARARI: h10t B GÜZEL -> AVLU GENİŞLETME YAPILACAK)
+h10t, h11t, h15t, h10d artık 'yalnız avlu' DEĞİL: ÜRETİM listesinde (E_avlu-4.zip; 4 ayrı resim). Toplam ChatGPT üretimi: 9 (ilk) + 6 (ikinci) + 4 (avlu) = 19.
+Her istem: yeni sur + kapı + avlu zemini kalenin boyuna göre (0,90G x 0,33G, G = G_hedef: h10t 815, h11t 1030, h15t 960, h10d 940); KALE ÇİZDİRİLMEZ (sprite), avlu zemini BOŞ (FORBIDDEN'da). Girdi E'li onaylı resim (3:2, 1536x1024). h10t B referansı ZIP'te; h11t/h15t/h10d B önizlemesi (kol C) gelince 2_referans_B.jpg olarak eklenecek (RAM/kol C bekliyor). h02t: avlu genişletme YOK, kart 'TEMİZ' (A: G666, sıcak ışık kalır; kullanıcı teyidi bekleniyor).
+
 # N294 GÜNCELLEME (kullanıcı: grup 5'ten HİÇBİRİ üretilmedi)
 h15d, h04d, h13t, h13d (E_grup5/6'dan) artık İLK ÜRETİM: ikinci üretim listesinden çıktı. h99 ve kızılay E ZIP'leri de kullanıcıda, üretilmedi.
 
