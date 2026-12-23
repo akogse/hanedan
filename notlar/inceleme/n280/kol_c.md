@@ -16,3 +16,19 @@ HUKUM: SORUNLU: kod ile cozulur (resim hakki gitmez): 8, 16, 20, 23 yolun orta-a
 SAHNE OKUMASI: kizil geceli ova, yol sol-ustten girip genis yay ile kaleye iniyor; plakalar yolun iki yaninda duzenli. Garip: (a) 7, 8 ve 10 numarali plakalar YOLUN USTUNDE/uzerine biniyor (10 kalenin kapi onunde, kahramanin durdugu noktada); (b) sol-ust girise plaka yok (yesil (144,312) +%15); (c) SOL VE SAG YAN SERIT: ~85 px koyu serit iki yanda (G11 IHLALI; kizilay genis_resim ile bagli degil); (d) kale gece sprite'i kirmizi isikta koyu siluet (isik eslesmesi zayif).
 Hesap: yol>=1 kule %91, >=2 kule %81; kirmizi [7,8,9] (resim kolu indeksi; oyunda 7,8,10 bindirenler); yesil 1.
 HUKUM: SORUNLU ama 'resim duzeltmesi GEREKMEZ': yuva koordinatlari kodla (7,8,10 yoldan 40+ birim uzaklastir; birini sol-ust girise); yan serit icin genis_resim/E gerekir (resim hakki degil, genisletme).
+
+## Birlesen E baglari (oyun ici kare = oyun_kare/<harita>.jpg; hukum resim kolunun ozet.md hesabi + kendi gozle okumam)
+
+### stage10_donus (h10d) — SORUNLU
+SAHNE OKUMASI: karli antik kalinti, iki yol soldan girip ortada birlesiyor, dev heykel basi ve gargoyl sahneyi kuruyor; 12 plaka ortadaki kar alaninda kumelenmis. Garip: iki giris borusu sol kenarda ust uste; giris kollarinin SOL yarisinda yalniz 2 plaka (5, 10), ilk 300 birimde menzil bos; kale avlusu sagda sur icinde fakat kale kucuk.
+Hukum: SORUNLU (resim kolu: kirmizi [2,3,4,9,11,12], giris kollarina 3-4 plaka; avlu genislet G_max 680). Kod tasimaz mi? Plakalar oyunda cizilir mi plakaBoyali mi bilinmiyor: resim kolu 'EVET (resim)' dedi.
+### stage11_tam (h11t) — TEMIZ
+SAHNE OKUMASI: gece mezarligi, yol soldan girip kriptayi dolasarak mavi kaleye iniyor; 11 plaka yolun iki yaninda dengeli. Garip bir sey yok; sol-alt giris ve krip ustu kucuk bosluk. Resim kolu hesabi: duzeltme yok, avlu 840 sigar. Hukum: TEMIZ.
+### stage12_donus (h12d) — SORUNLU
+SAHNE OKUMASI: karli arazi, uc giris kolu sol kenarda; plakalar ust-orta siper yaninda kumelenmis, alt iki kolda (kuzey cam ormani) neredeyse yok. Garip: oyunda 11 plaka sayiyorum, resim kolu 12. plakayi 'etiketsiz' bulmustu (TABLO uyumsuz); kale sag-ustte surda kucuk.
+Hukum: SORUNLU: resim kolu kirmizi [3,4,9,10] -> sol kollara tasi; 11/12 yuva uyumsuzlugu duzeltilmeli.
+### stage15_tam (h15t) — TEMIZ (kucuk not)
+SAHNE OKUMASI: gunbatimi bahce-labirent sahnesi, yol soldan girip genis S ile kaleye iniyor; 12 plaka yolun iki yaninda sirali. Garip: sag sirada 2 plaka yoldan biraz uzak, labirent tarafi bos ama plaka konacak yer degil. Hukum: TEMIZ (resim kolu 'KUCUK': sag sira 2 plaka yola yaklassin; avlu 800).
+### stage16_tam (h16t) — SORUNLU
+SAHNE OKUMASI: mor kemik-tahtlik sahnesi; yol alttan girip tahtin etrafinda yay cizerek sagdaki mavi kaleye gidiyor; plakalarin yarisi ust-sagda yol disindaki duz alanda. Garip: giris borusu alt-solda, plaka 10-12 girise yakin; ust-sag plakalar (3,4,5,6,7) yola uzak gorunuyor.
+Hukum: SORUNLU (resim kolu kirmizi [5,11]; benim gozle okumam ust-sag kumeyi de supheli sayiyor, sayisal dogrulama resim kolunda).
