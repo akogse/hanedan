@@ -83,3 +83,24 @@ Not: "tamam" = gozle +-3 mantiksal px (+-6 doku px) icinde; kenar hatasi px sutu
 ## stage2_tam / stage2_donus ince kontrol (4. tur)
 stage2_tam: sol ve sag sur konturu merlon merlon elle cizildi (5.5x ve 5x kirpmada; her dis ayri), banner/direk dahil; onsur_kontrol_ince.jpg (4 parca, 4x buyutme, kenar bindirilmis). 1:1 baktim: dis tepeleri ~+-2 px, TAMAM. Not: sol surun alt tabani ve kapi kanadi yumusak.
 stage2_donus: ust sol kose (cit diregi taşması) merlon silueti ile kapatildi, tamam. KALAN: sag sur ust kenari duz cizgi, dis aralari (notch) ~5 px dolu; onsur_kontrol_ince.jpg'de goruluyor, istenirse merlon merlon cizilir.
+
+## N270 kilit duzeltmesi (kapi agzi + kale onerisi)
+Kapi agzi merkezi bu turda resimde 1:1 yeniden olculdu (koordinat izgarali kirpma, kapg): onceki merkezler sur uzerine dusuyordu. Doluluk = kapi dairesi (yaricap = genislik/2) icinde on sur maskesi alfa orani.
+| harita | kapi merkez px | genislik px | maske doluluk % | kale_oneri x,y,G (dunya) | ayak izi taban/genis | bant uzunlugu (a..b) | kale bandi genisletiyor |
+|---|---|---|---|---|---|---|---|
+| stage5_tam | [684, 676] | 44 | 1 | 992.0,834.0,440 | 0.99/0.8 | [-189, 892.0] | True |
+| stage7_tam | [293, 343] | 52 | 11 | 284.2,150.8,440 | 0.99/0.99 | [-388, 956] | False |
+| stage7_donus | [280, 334] | 44 | 11 | 244.2,142.8,440 | 0.99/0.98 | [-388, 954] | False |
+| stage14_tam | [1088, 668] | 44 | 14 | 1878.8,694.2,440 | 0.98/0.99 | [-336, 752.2] | True |
+| stage15_tam | [1268, 566] | 44 | 9 | 2149.2,578.8,440 | 0.98/0.99 | [-313, 761] | False |
+| stage15_donus | [1287, 402] | 40 | 1 | 2224.2,279.8,400 | 0.97/0.67 | [-471, 491] | False |
+| stage9_tam | [195, 610] | 90 | - | 72.5,593.0,440 | 0.99/0.82 | [-313, 1008] | False |
+| stage13_tam | [1215, 425] | 70 | - | 2012.5,284.8,440 | 0.87/0.79 | [-45, 961] | False |
+| stage13_donus | [1207, 321] | 70 | - | 1997.5,281.8,440 | 0.87/0.79 | [-45, 961] | False |
+| stage2_donus | [1295, 285] | 95 | - | 2164.0,227.5,440 | 0.99/1.0 | [-244, 913] | False |
+| stage6_tam | [1355, 470] | 80 | - | 2221.8,368.2,400 | 0.98/0.64 | [-362, 744] | False |
+| stage6_donus | [1370, 490] | 80 | - | 2272.5,428.6,340 | 0.99/0.65 | [-394, 973] | False |
+
+Ayak izi: kale sprite alt %38 (taban) ve alt %65 (genis) alfa piksellerinin avlu_poligon_dunya icinde orani; ikisi >=0.60, sprite tamami resim icinde (12 dunya pay), kapiya uzaklik <=0.6 G. Isaretli kareler: notlar/inceleme/n270/<harita>/kale_oneri_isaretli.jpg (yesil=avlu poligonu, camgobegi=kapi, kirmizi=kopru ayagi, yari seffaf=onerilen kale).
+Not: avlu.json kale_oneri_olcum alani araclar/n270_kale.py ile yazilir; n270_avlu.py yeniden calisirsa n270_kale.py de yeniden calistirilmali.
+stage7_donus kapi merkezi (280,334) w44: maske doluluk 11 %.

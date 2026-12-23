@@ -3,6 +3,8 @@ import json, os, re, sys, glob
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(KOK, 'kaynak', 'oyun.js'); s = open(P, encoding='utf-8').read()
 SEC = sys.argv[1].split(',') if len(sys.argv) > 1 else None
+YENILE = '--yenile' in sys.argv   # varolan avlu/kaleIsik satirlarini yeniden yaz
+SEC = [x for x in (SEC or []) if not x.startswith('--')] or None
 r1 = lambda v: round(v, 1)
 HAVA = {'kale_buyuk': 'null', 'kale_buyuk_gece': '"gece"', 'kale_buyuk_kis': '"kis"', 'kale_buyuk_firtina': '"firtina"'}
 yapilan = []
@@ -15,14 +17,17 @@ for f in sorted(glob.glob(os.path.join(KOK, 'notlar/inceleme/n270/*/avlu.json'))
     if not m: print('TABLO yok', key); continue
     e = s.index('\n  },\n', m.end()) if '\n  },\n' in s[m.end():] else None
     blok = s[m.end():e]
-    if '    avlu:' in blok or '    kaleIsik:' in blok: print('zaten', key); continue
+    if ('    avlu:' in blok or '    kaleIsik:' in blok) and not YENILE: print('zaten', key); continue
+    if YENILE: blok = re.sub(r'    avlu: \{[^\n]*\n', '', blok); blok = re.sub(r'    kaleIsik: [^\n]*\n', '', blok)
     if acik: iw = 574; G = 0
-    else: iw = j['avlu_ic_genislik_dunya']; G = int(max(250, min(560, round(0.85 * iw / 0.95))))
+    else:
+        iw = j['avlu_ic_genislik_dunya']; ko = (j.get('kale_oneri_olcum') or {}).get('kale_oneri')
+        G = int(ko['G']) if ko else int(max(250, min(560, round(0.85 * iw / 0.95))))
     if not acik:
       o = j['oneri']; k = j['kapi']; mk = j['on_sur_maske']
       img = os.path.basename(mk['dosya'])[:-5]
-    av = '' if acik else '    avlu: { ankraj: { x: %s, y: %s }, kale: %d, kapi: { x: %s, y: %s }, yol: [{ x: %s, y: %s }], poli: %s, onsur: { img: "%s", x: %s, y: %s, w: %s, h: %s } },\n' % (
-        r1(o['ankraj_dunya'][0]), r1(o['ankraj_dunya'][1]), G, r1(k['merkez_dunya'][0]), r1(k['merkez_dunya'][1]), r1(k['dis_nokta_dunya'][0]), r1(k['dis_nokta_dunya'][1]),
+    av = '' if acik else '    avlu: { ankraj: { x: %s, y: %s }, kale: %d, kapi: { x: %s, y: %s, gen: %s }, yol: [{ x: %s, y: %s }], poli: %s, onsur: { img: "%s", x: %s, y: %s, w: %s, h: %s } },\n' % (
+        r1(o['ankraj_dunya'][0]), r1(o['ankraj_dunya'][1]), G, r1(k['merkez_dunya'][0]), r1(k['merkez_dunya'][1]), r1(k.get('genislik_dunya', 48)), r1(k['dis_nokta_dunya'][0]), r1(k['dis_nokta_dunya'][1]),
         json.dumps([[r1(x), r1(y)] for x, y in j['avlu_poligon_dunya']]), img, r1(mk['dunya_x']), r1(mk['dunya_y']), r1(mk['dunya_w']), r1(mk['dunya_h']))
     ip = os.path.join(os.path.dirname(f), 'isik.json'); ex = ''
     if os.path.exists(ip):

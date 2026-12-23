@@ -92,15 +92,15 @@
  "avlu_kesik": "sag resim kenarinda kesiliyor",
  "kapi": {
   "merkez_px": [
-   1210,
-   660
+   1088,
+   668
   ],
   "merkez_dunya": [
-   1980.8,
-   805.5
+   1752.0,
+   820.5
   ],
-  "genislik_px": 80,
-  "genislik_dunya": 150,
+  "genislik_px": 44,
+  "genislik_dunya": 82,
   "yon_disari": "sol (yol soldan duz gelir)",
   "dis_nokta_px": [
    1130,
@@ -165,12 +165,12 @@
  ],
  "oneri": {
   "ankraj_px": [
-   1235,
-   630
+   1156,
+   601
   ],
   "ankraj_dunya": [
-   2027.6,
-   749.2
+   1878.8,
+   694.2
   ],
   "kale_G_dunya": 440,
   "ayak_izi_orani_ic_genislik": 0.62,
@@ -208,5 +208,49 @@
   ],
   "derinlik_not": "kale ve dusmanin USTUNE (depth > kale), video maskesinin ALTINA/USTUNE gore arka planla ayni konum",
   "kapi_agzi": "maskeden cikarilmis (kapi acik)"
+ },
+ "kale_oneri_olcum": {
+  "mevcut": {
+   "ankraj": [
+    1718,
+    858
+   ],
+   "G": 440,
+   "ayak_izi_poligon_icinde": 0.05
+  },
+  "onerilen_simdi": {
+   "ankraj": [
+    2027.6,
+    749.2
+   ],
+   "G": 440,
+   "ayak_izi_poligon_icinde": 0.98
+  },
+  "kale_oneri": {
+   "x": 1878.8,
+   "y": 694.2,
+   "G": 440,
+   "ankraj_dunya": [
+    1878.8,
+    694.2
+   ],
+   "ayak_izi_taban": 0.98,
+   "ayak_izi_genis": 0.99,
+   "kapiya_uzaklik": 179.0,
+   "resim_icinde": true,
+   "bant_a_b_oneri": [
+    -336,
+    752.2
+   ],
+   "bant_a_b_yuva_yalniz": [
+    -336,
+    737
+   ],
+   "kale_bandi_genisletiyor": true,
+   "bant_a_b_mevcut": [
+    -336,
+    916
+   ]
+  }
  }
 }

@@ -157,15 +157,15 @@
  ],
  "oneri": {
   "ankraj_px": [
-   1400,
-   470
+   1366,
+   459
   ],
   "ankraj_dunya": [
-   2337.0,
-   449.2
+   2272.5,
+   428.6
   ],
-  "kale_G_dunya": 250,
-  "ayak_izi_orani_ic_genislik": 0.7,
+  "kale_G_dunya": 340,
+  "ayak_izi_orani_ic_genislik": 0.96,
   "kopru_kapiya_bakiyor": "belirsiz",
   "ayna": false,
   "not_": "plaza resimde cok kucuk; E sonrasi yeniden olc"
@@ -200,5 +200,49 @@
   ],
   "derinlik_not": "kale ve dusmanin USTUNE (depth > kale), video maskesinin ALTINA/USTUNE gore arka planla ayni konum",
   "kapi_agzi": "maskeden cikarilmis (kapi acik)"
+ },
+ "kale_oneri_olcum": {
+  "mevcut": {
+   "ankraj": [
+    2193,
+    631
+   ],
+   "G": 440,
+   "ayak_izi_poligon_icinde": 0.03
+  },
+  "onerilen_simdi": {
+   "ankraj": [
+    2337.0,
+    449.2
+   ],
+   "G": 250,
+   "ayak_izi_poligon_icinde": 1.0
+  },
+  "kale_oneri": {
+   "x": 2272.5,
+   "y": 428.6,
+   "G": 340,
+   "ankraj_dunya": [
+    2272.5,
+    428.6
+   ],
+   "ayak_izi_taban": 0.99,
+   "ayak_izi_genis": 0.65,
+   "kapiya_uzaklik": 59.0,
+   "resim_icinde": true,
+   "bant_a_b_oneri": [
+    -394,
+    973
+   ],
+   "bant_a_b_yuva_yalniz": [
+    -394,
+    973
+   ],
+   "kale_bandi_genisletiyor": false,
+   "bant_a_b_mevcut": [
+    -394,
+    973
+   ]
+  }
  }
 }
