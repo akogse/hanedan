@@ -473,3 +473,4 @@
 23.12 20:01 | N280 stage3_tam SORUNLU: kirmizi plaka 8 (%0, mancinik yani sag-ust); sol-ust giris + sol viraj dis tarafi korumasiz -> 8->(201,670) +17%, ust orta %6 plaka -> (273,214) +14,5% (3. yesil (9,-2) kenar, kullanma): n280/stage3_tam.jpg
 23.12 20:01 | N280 h03t SORUNLU: sag-ust kale yani 0% plaka yolu gormuyor (+ 6%/5% komsulari), sol viraj dis korumasiz (yesil +12/+14/+12); 1 plaka sol viraja tasi: n280/stage3_tam.jpg
 23.12 20:01 | N280 h04t TEMIZ: S cebi plakalari %7-23, nehir kiyisi giris kosusu kabul (duz zemin yok, otomatik yesil elendi): n280/stage4_tam.jpg
+23.12 20:01 | N280 h01t TEMIZ: yol %76, plakalar %12-33 dengeli, sol giris kosusu kabul: n280/stage1_tam.jpg
