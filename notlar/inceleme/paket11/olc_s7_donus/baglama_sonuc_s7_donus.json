@@ -10,7 +10,7 @@
   "3 yapilabilirlik": "tamam (0s)",
   "4 resim denetimi": "tamam (0s)",
   "5 fark": "tamam (0s)",
-  "8 kale tint": "tamam (14s)"
+  "8 kale tint": "tamam (15s)"
  },
  "bos_zemin_oran": {
   "tum": 3.4,
@@ -22,11 +22,11 @@
   "ust": {
    "baslangic_px": [
     0.0,
-    782.0
+    781.9
    ],
    "yol_ucu_px": [
     0.0,
-    792.0
+    793.0
    ],
    "kenar_px": 0.0,
    "red": false
@@ -37,11 +37,11 @@
     -15.0
    ],
    "yol_ucu_px": [
-    883.3,
-    38.6
+    898.4,
+    0.0
    ],
-   "kenar_px": 38.6,
-   "red": true
+   "kenar_px": 0.0,
+   "red": false
   }
  }
 }
