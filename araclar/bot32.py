@@ -113,6 +113,7 @@ JS_ = """async ([sid, st]) => {
   const sc = g.scene.getScene('Battle'); sc.ikinciSans = true;
   // N188 (yalnız ölçüm): st.yuva = [[x,y],...] verilirse bölümün yuvaları geçici bununla değiştirilir (oyun verisi değişmez; yeni yuva düzeni denge ölçümü)
   if (st.yuva) sc.stage.buildSpots = st.yuva.map(q => ({ x: q[0], y: q[1] }));
+  if (st.yuva && st.yuva.some(q => q[2])) sc.stage.mineSpots = st.yuva.map((q, i) => q[2] ? i : -1).filter(i => i >= 0);   // N301: maden yuvasi [x,y,1] ile isaretlenir
   // N190 (yalnız ölçüm): st.yol = [[[x,y],...],...] verilirse bölümün yolları geçici bununla değiştirilir (düzen tasarımı denge/ilk vuruş ölçümü; oyun verisi değişmez)
   if (st.yol) sc.paths = st.yol.map(p => new ks(p.map(q => ({ x: q[0], y: q[1] }))));
   const ILK = {}, DOGUM = new WeakMap();

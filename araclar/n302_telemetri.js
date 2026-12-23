@@ -4,7 +4,7 @@
     const W = window, r1 = v => Math.round(v * 10) / 10, kh = (x, y) => Math.round(x / 40) + ',' + Math.round(y / 40);
     const T = {
       meta: { sid, zorK: st.zorK || 1, tohum: st.tohum || 0, plan: st.plan, etiket: st.etiket || null, yuvaSayisi: sc.stage.buildSpots.length, yuvalar: sc.stage.buildSpots.map(q => [Math.round(q.x), Math.round(q.y)]), mineSpots: sc.stage.mineSpots || [], kaleMax: sc.castleMax, dalgaToplam: sc.waves.total, harita: sc.stage.tablo?.img || null, kahraman: h,
-        dalgaTanim: sc.stage.waves.map(w => w.groups.map(g => g.enemy + 'x' + g.count + (g.boss ? '!' : ''))), yolUz: sc.paths.map(p => Math.round(p.length)) },
+        dalgaTanim: sc.stage.waves.map(w => w.groups.map(g => g.enemy + 'x' + g.count + (g.boss ? '!' : ''))), yolUz: sc.paths.map(p => Math.round(p.length)), yolNokta: sc.paths.map(p => p.pts.filter((_, i) => i % 3 === 0).map(q => [Math.round(q.x), Math.round(q.y)])) },
       kale: [], kaleDarbe: [], dalga: [], eko: { olaylar: [], dalgaGelir: {}, killGelir: 0, digerGelir: 0, harcama: 0 }, kule: {}, kaynak: {}, dusman: {}, isi: { konum: {}, hava: {}, olum: {}, korumasiz: {}, yogun: {}, kacakYol: {}, hasarKonum: {} },
       buyu: [], bomba: [], erken: [], kahramanHasar: 0, nabiz: [],
     };
