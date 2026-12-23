@@ -137,9 +137,26 @@ jobs:
             rm -rf $K /tmp/g/$id.mp4
           done
       - name: N247 - s5t s6t s7t s15t s4d birlestir + H.264 araci + varyantlar
+        if: false
         run: |
           set +e
           for g in "s5t harita05_tam tablo_stage5_tam_boyali" "s6t harita06_tam tablo_stage6_tam_boyali" "s7t harita07_tam tablo_stage7_tam_boyali" "s15t harita15_tam tablo_stage15_tam_boyali" "s4d harita04_donus tablo_stage4_donus_boyali"; do
+            set -- $g; id=$1; ham=$2; oy=$3
+            git show FETCH_HEAD:notlar/inceleme/paket11/gelen/video/$ham.mp4 > /tmp/g/$id.mp4
+            D=notlar/inceleme/paket11/${id}_video; O=cikti/$id; K=kare_$id; mkdir -p $O $K
+            python -X utf8 -E araclar/video_birlestir.py /tmp/g/$id.mp4 $D/1_baslangic_karesi.png $D/2_maske.png $O/${id}_arac_h264.mp4 \
+              --sure 8 --fps 30 --hedef-kb 3000 --yumusat 40 --oyun-maske $O/${oy}_maske.png --kare-dizini $K > $O/birlestir_log.txt 2>&1; echo "$id birlestir cikis $?"; tail -22 $O/birlestir_log.txt
+            F="-framerate 30 -i $K/k_%04d.png -an -pix_fmt yuv420p -movflags +faststart"
+            ffmpeg -v error -y $F -c:v libx264 -preset slow -crf 26 -profile:v high -level 4.2 $O/h264_crf26.mp4 2>>$O/log.txt
+            ffmpeg -v error -y $F -c:v libx265 -preset slow -crf 28 -tag:v hvc1 $O/h265_crf28.mp4 2>>$O/log.txt
+            ffmpeg -v error -y $F -c:v libsvtav1 -preset 6 -crf 34 $O/av1_crf34.mp4 2>>$O/log.txt
+            python3 -c "import glob,os; print('| dosya | MB |\n|---|---|'); [print('| %s | %.2f |' % (os.path.basename(f), os.path.getsize(f)/1048576)) for f in sorted(glob.glob('$O/*.mp4'))]" | tee $O/boyut_tablosu.md
+            rm -rf $K /tmp/g/$id.mp4
+          done
+      - name: N250 - s9t birlestir + H.264 araci + varyantlar
+        run: |
+          set +e
+          for g in "s9t harita09_tam tablo_stage9_tam_boyali"; do
             set -- $g; id=$1; ham=$2; oy=$3
             git show FETCH_HEAD:notlar/inceleme/paket11/gelen/video/$ham.mp4 > /tmp/g/$id.mp4
             D=notlar/inceleme/paket11/${id}_video; O=cikti/$id; K=kare_$id; mkdir -p $O $K
