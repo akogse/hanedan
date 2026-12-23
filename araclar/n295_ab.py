@@ -11,6 +11,12 @@ FR_JS="""()=>{const b=window.__game.scene.getScene('Battle'),c=b.castle,G=c.disp
  const cx=c.x+(0.514-KF[0])*G, yb=c.y+(0.96-KF[1])*G; const g=b.add.graphics().setDepth(5000); g.lineStyle(2/b.cameras.main.zoom,0x3aa0ff,1);
  g.strokeRect(cx-0.45*G,yb-0.33*G,0.9*G,0.33*G); b.__fr=g; return {G:G,cx:cx,yb:yb}}"""
 B_JS=B_JS.replace('%GH%',str(GH))
+ISIK_JS="""()=>{const b=window.__game.scene.getScene('Battle'),c=b.castle,T=b.stage.tablo,G=c.displayWidth,KF=[c.originX,c.originY],BB=[0.0333,0.0258,0.9942,0.96];
+ const ky=kaleKapiYuva(c.texture.key); const bx0=c.x+(BB[0]-KF[0])*G,bx1=c.x+(BB[2]-KF[0])*G,by0=c.y+(BB[1]-KF[1])*G,by1=c.y+(BB[3]-KF[1])*G;
+ const ic=b.stage.buildSpots.filter(q=>q.x>bx0&&q.x<bx1&&q.y>by0&&q.y<by1).length;
+ let dmin=1e9; for(const q of b.stage.buildSpots){const dx=Math.max(bx0-q.x,0,q.x-bx1),dy=Math.max(by0-q.y,0,q.y-by1);dmin=Math.min(dmin,Math.hypot(dx,dy))}
+ const P0=b.paths[0].pts,D=P0[P0.length-2];
+ return {tint:c.tintTopLeft,tablo_kaleTint:T.kaleTint??null,kiOk:!!c.kiOk,pre:c.preFX&&c.preFX.list.length,kaleIsik:T.kaleIsik||null,G:Math.round(G),F:[Math.round(c.x),Math.round(c.y)],kapiMerkez:[Math.round(c.x+(ky[0]-KF[0])*G*(c.flipX?-1:1)),Math.round(c.y+(ky[1]-KF[1])*G)],yolSon:[Math.round(D.x),Math.round(D.y)],plaka_kale_kutusu_ici:ic,plaka_en_yakin:Math.round(dmin)}}"""
 SON={}
 with sync_playwright() as p:
   for var in ('A','B'):
@@ -31,6 +37,7 @@ with sync_playwright() as p:
     if var=='B': SON['fr']=pg.evaluate(FR_JS)
     else: SON['A']=pg.evaluate("()=>window.__game.scene.getScene('Battle').n278Log||null"); SON['A_G']=pg.evaluate("()=>window.__game.scene.getScene('Battle').castle.displayWidth")
     pg.evaluate("()=>{const g=window.__game; window.__T+=1000/30; g.step(window.__T,1000/30)}")
+    SON[var+'_isik']=pg.evaluate(ISIK_JS)
     pg.screenshot(path=os.path.join(OUT,f'_{hm}_{var}.png'))
     SON[var+'_n']=pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle');return [b.towers.length,b.enemies.filter(e=>e.alive).length,b.castle.displayWidth]}")
     SON[var+'_err']=errs[:2]
@@ -38,4 +45,4 @@ with sync_playwright() as p:
 a=Image.open(os.path.join(OUT,f'_{hm}_A.png')).convert('RGB'); b=Image.open(os.path.join(OUT,f'_{hm}_B.png')).convert('RGB')
 bar=26; im=Image.new('RGB',(a.width+b.width+6,a.height+bar),(20,20,20)); im.paste(a,(0,bar)); im.paste(b,(a.width+6,bar))
 d=ImageDraw.Draw(im); d.text((6,6),f'A: bugunku (kale G={SON["A_n"][2]:.0f})',fill=(255,230,150)); d.text((a.width+12,6),f'B: ekran siniri onizleme (kale G={SON["B_n"][2]:.0f}); mavi = yeni avlu tabani 0.90G x 0.33G (onizleme, avlu genislemedi)',fill=(120,190,255))
-im.save(os.path.join(OUT,f'{hm}_AB.jpg'),quality=92); print(hm,json.dumps(SON)[:900]); os.remove(os.path.join(OUT,f'_{hm}_A.png')); os.remove(os.path.join(OUT,f'_{hm}_B.png'))
+im.save(os.path.join(OUT,f'{hm}_AB.jpg'),quality=92); b.save(os.path.join(OUT,f'{hm}_B.jpg'),quality=92); json.dump(SON,open(os.path.join(OUT,f'{hm}_olcum.json'),'w'),ensure_ascii=False,indent=1); print(hm,json.dumps({k:SON[k] for k in ('A_isik','B_isik')})[:1100]); os.remove(os.path.join(OUT,f'_{hm}_A.png')); os.remove(os.path.join(OUT,f'_{hm}_B.png'))

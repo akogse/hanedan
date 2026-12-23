@@ -1,0 +1,82 @@
+{
+ "A": null,
+ "A_G": 439.99999999999994,
+ "A_isik": {
+  "tint": 14141363,
+  "tablo_kaleTint": 14141363,
+  "kiOk": true,
+  "pre": 1,
+  "kaleIsik": {
+   "doy": 0.11,
+   "kontrast": -0.02
+  },
+  "G": 440,
+  "F": [
+   1880,
+   640
+  ],
+  "kapiMerkez": [
+   1961,
+   576
+  ],
+  "yolSon": [
+   1973,
+   567
+  ],
+  "plaka_kale_kutusu_ici": 0,
+  "plaka_en_yakin": 216
+ },
+ "A_n": [
+  12,
+  20,
+  439.99999999999994
+ ],
+ "A_err": [],
+ "B": {
+  "G": 865,
+  "bagli": "maks",
+  "altAsim": false,
+  "tepeY": 94,
+  "z": 0.6357701325178389,
+  "W": 2337,
+  "H": 1080,
+  "vx": -685.9284276415949,
+  "vy": -537.9056759722973
+ },
+ "fr": {
+  "G": 865,
+  "cx": 2225.135,
+  "yb": 678.925
+ },
+ "B_isik": {
+  "tint": 14141363,
+  "tablo_kaleTint": 14141363,
+  "kiOk": true,
+  "pre": 1,
+  "kaleIsik": {
+   "doy": 0.11,
+   "kontrast": -0.02
+  },
+  "G": 865,
+  "F": [
+   1880,
+   640
+  ],
+  "kapiMerkez": [
+   2040,
+   515
+  ],
+  "yolSon": [
+   1973,
+   567
+  ],
+  "plaka_kale_kutusu_ici": 0,
+  "plaka_en_yakin": 181
+ },
+ "B_n": [
+  12,
+  20,
+  865
+ ],
+ "B_err": []
+}
