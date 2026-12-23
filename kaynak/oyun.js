@@ -392,6 +392,7 @@ var zt = {
     tablo_stage2_tam: "assets/tablo_stage2_tam.webp",
     tablo_stage2_tam_boyali: "assets/tablo_stage2_tam_boyali.webp",
     tablo_stage2_tam_e: "assets/tablo_stage2_tam_e.webp",
+    tablo_stage2_onsur: "assets/tablo_stage2_onsur.webp",
     tablo_stage3_tam: "assets/tablo_stage3_tam.webp",
     tablo_stage3_tam_boyali: "assets/tablo_stage3_tam_boyali.webp",
     tablo_stage3_tam_e: "assets/tablo_stage3_tam_e.webp",
@@ -11455,7 +11456,7 @@ function bolumSayfalari(e, t) {
   if (tb) {
     // tek tablo: eski harita, genişletilmiş dolgu ve ön plan dalları yüklenmez
     // (tek tabloda zemin bulut gölgesi yok: dokusu da yüklenmez)
-    i.push(tb.img, ...(tb.genis_parcalar || []).map((q) => q.img), "sis_seridi", "isik_huzmesi");
+    i.push(tb.img, ...(tb.genis_parcalar || []).map((q) => q.img), ...(tb.avlu?.onsur && !N270AVLU.kapali ? [tb.avlu.onsur.img] : []), "sis_seridi", "isik_huzmesi");
     return [...new Set(i)].filter((k) => zt[k] || k in et);
   }
   for (let r of [haritaTam(e), "harita_stage" + (e.harita ?? e.id) + "_arka", GENIS_ACIK ? "harita_genis" + (e.harita ?? e.id) : ""]) if (zt[r]) i.push(r);
@@ -13771,6 +13772,8 @@ var DUNYA_G = { sw: 1536, sh: 1024, cw: 1180, ch: 664, y: 210, x: [356, 0] },
 // derinlikli harita: ChatGPT şablonunda (1536x1024) oyun alanı 900x506, (318,330) konumunda
 // N260 DENEME bayraklari (varsayilan KAPALI = davranis aynen): ?bplus=0.8 (acilis zoom tabani, zc orani; yuva acikligini banda sigdirir + dalga basi kamera turu),
 // ?c1=1 (ince HUD: ust 70, alt 100). localStorage n260-bplus / n260-c1 ile de verilir. n260-secenek dali, onaysiz.
+// N270 (G10b): kale sprite'i boyali avlunun ICINDE; ?avlu=0 eski (yol ucu = kopru ayagi) yerlesim
+var N270AVLU = { kapali: new URLSearchParams(location.search).get("avlu") === "0" };
 var N260 = (() => {
   if (typeof location === "undefined") return { bplus: 0, force: !1, c1: 0 };
   let q = new URLSearchParams(location.search),
@@ -13871,6 +13874,9 @@ var TABLO = {
     genis_resim: 399.4,
     genis_resim_y: 266.2,
     y0: 160,
+    // N270 (G10b): boyali avlu. x,y = kale ayak izinin merkezi (dunya birimi), kale = sprite genisligi, kapi = boyali kapi agzi (yol sonu, dusman hedefi),
+    // yol = ankrajdan kapiya boyali dosemeli yaklasim noktalari, onsur = on sur/sutun resim parcasi (resmin kendi pikselleri; kale ve dusmanin USTUNE cizilir)
+    avlu: { x: 2480, y: 150, kale: 500, kapi: { x: 2135, y: 365 }, yol: [{ x: 1905, y: 545 }, { x: 1990, y: 480 }, { x: 2070, y: 415 }], onsur: { img: "tablo_stage2_onsur", x: 2185, y: 150, w: 450, h: 270 } },
     kaleTint: 0xb6b0af,
     kale: 440,
     plakaBoyali: true,
@@ -23704,6 +23710,11 @@ class Rs extends Phaser.Scene {
           cx += pw;
         });
       } else this.add.image(G.x, G.y, TB.img).setOrigin(0).setDisplaySize(G.w, G.h).setDepth(-1020);
+      // N270 (G10b): on sur/sutun resim parcasi (resmin kendi pikselleri) kale ve dusmanin ustune; kapi agzi parcanin disinda, acik
+      if (TB.avlu?.onsur && !N270AVLU.kapali && this.textures.exists(TB.avlu.onsur.img)) {
+        let O = TB.avlu.onsur;
+        this.add.image(O.x, O.y, O.img).setOrigin(0).setDisplaySize(O.w, O.h).setDepth(700);
+      }
       // N237 DENEME: eyUst (dunya birimi) = kamera ust siniri resmin ustunden bu kadar yukari acilir; aradaki serit resmin ust kenarinin AYNALANMASI (menu cubugunun arkasinda kalir); en ust yuvalar menu cubugunun altina sigar
       if (TB.eyUst && !(TB.genis_parcalar?.length > 1)) {
         let tx = this.textures.get(TB.img),
@@ -23839,10 +23850,13 @@ class Rs extends Phaser.Scene {
         if (ayna) while (dF > P0.length - 300 && P0.at(dF).x - KF[0] * G < sol) dF -= 10;
         else while (dF > P0.length - 300 && P0.at(dF).x + (1 - KF[0]) * G > sag) dF -= 10;
       }
-      let F = ank ? { x: ank.x, y: ank.y } : P0.at(Math.max(0, dF));
-      if (!ayna && F.x + (1 - KF[0]) * G > sag) G = Math.max(440, (sag - F.x) / (1 - KF[0]));
-      if (ayna && F.x - KF[0] * G < sol) G = Math.max(440, (F.x - sol) / KF[0]);
-      let D = { x: F.x + (KK[0] - KF[0]) * G, y: F.y + (KK[1] - KF[1]) * G };
+      let F = ank ? { x: ank.x, y: ank.y } : P0.at(Math.max(0, dF)),
+        AV = TB?.avlu && !N270AVLU.kapali ? TB.avlu : null;
+      if (AV) ((ayna = !1), (KF = KOPRU_AYAK), (KK = KALE_KAPI), (G = AV.kale), (F = { x: AV.x + (KF[0] - 0.5) * G, y: AV.y + (KF[1] - 0.7) * G }));
+      if (!AV && !ayna && F.x + (1 - KF[0]) * G > sag) G = Math.max(440, (sag - F.x) / (1 - KF[0]));
+      if (!AV && ayna && F.x - KF[0] * G < sol) G = Math.max(440, (F.x - sol) / KF[0]);
+      let D = AV ? { x: AV.kapi.x, y: AV.kapi.y } : { x: F.x + (KK[0] - KF[0]) * G, y: F.y + (KK[1] - KF[1]) * G },
+        Fy = AV ? { x: ank.x, y: ank.y } : F;
       let kh = kaleHavasi(e);
       this.kaleHava = kh && M("kale_buyuk_" + kh) ? "kale_buyuk_" + kh : "kale_buyuk";
       // N156: giyilmiş kale görünümü (aynı tuval, aynı köprü ayağı / kapı kesirleri)
@@ -23854,7 +23868,7 @@ class Rs extends Phaser.Scene {
       // kalenin oturduğu düzlük: arkasında devam eden toprak yolu örter, kale havada durmaz
       {
         let zk = e.hava === "kis" && M("kale_zemin_kis") ? "kale_zemin_kis" : M("kale_zemin") ? "kale_zemin" : null;
-        if (zk) {
+        if (zk && !AV) {
           let z = this.add.image(F.x + ((ayna ? 0.44 : 0.56) - KF[0]) * G, F.y + (0.7 - KF[1]) * G, zk).setDepth(-880).setFlipX(ayna);
           (z.setScale((G * 1.12) / z.width), (this.kaleZemin = z), this.kaleTint.call({ kaleSprite: !0, stage: this.stage, castle: z }));
         }
@@ -23864,11 +23878,13 @@ class Rs extends Phaser.Scene {
         let en = -1,
           ed = 1 / 0;
         for (let k = 0; k < P.pts.length; k++) {
-          let d = Math.hypot(P.pts[k].x - F.x, P.pts[k].y - F.y);
+          let d = Math.hypot(P.pts[k].x - Fy.x, P.pts[k].y - Fy.y);
           if (d < ed) ((ed = d), (en = k));
         }
         if (ed > 60) return P;
         let yeni = P.pts.slice(0, en + 1).filter((_, k) => k % 3 === 0 || k === en);
+        // N270: kapi agzi yol sonu; kale avlunun icinde (yol boyali dosemeyi izleyip kapida biter)
+        if (AV) return new ks([...yeni, ...AV.yol, D]);
         return new ks([...yeni, { x: F.x + (D.x - F.x) * 0.5, y: F.y + (D.y - F.y) * 0.5 }, D, { x: D.x + (D.x - F.x) * 0.15, y: D.y + (D.y - F.y) * 0.15 }]);
       });
     }
@@ -26064,7 +26080,7 @@ class Rs extends Phaser.Scene {
       home = [c.midPoint.x, c.midPoint.y],
       P = this.paths[0],
       gr = (P.pts || []).find((q) => q.x > 60) || P.at(0),
-      ka = this.stage.tablo?.castle || (this.castle ? { x: this.castle.x, y: this.castle.y } : null);
+      ka = (this.stage.tablo?.avlu && !N270AVLU.kapali ? { x: this.stage.tablo.avlu.x, y: this.stage.tablo.avlu.y + 100 } : null) || this.stage.tablo?.castle || (this.castle ? { x: this.castle.x, y: this.castle.y } : null);
     if (!gr || !ka) return;
     c.pan(gr.x + 200, gr.y + of, 650, "Sine.easeInOut", !0);
     this.time.delayedCall(1000, () => c.pan(ka.x - 200, ka.y - 120 + of, 1100, "Sine.easeInOut", !0));
