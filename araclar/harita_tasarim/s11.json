@@ -645,10 +645,14 @@
  "g8b_esik_gerekce": "N250/N252: onayli resim (harita11_tam.png) iki kol yolu resimden izlendi (kol 1 kavis ~92); kavis esigi bu harita icin 90 (resimden_yol istisnasi, kavis>=65)",
  "resimden_yol": true,
  "yuva_birlesik": false,
- "yuva_bot_kanit": "bot32 bolum 23+24 (12 yuva, donus, 3 kol: yeni alt kol 3317 birim sol alttan): normal --sadece=1,3 3 tohum: bolum 23 dengeli+zirh 30/30 (3/3), bolum 24 dengeli 15/20/4 (/30) ve zirh 30/30 (3/3 gecti). zorK 1.5 (kisa kosu): bolum 23 dengeli 30/30, zirh 2/30 ve 30/30 gecti; bolum 24 dengeli+zirh 0/30 DUSTU (boss, tohum 0 ve 1) - stres modu gecmiyor, normal mod gecer (12 yuva oldugu icin kanit sart degil, dogruluk icin kaydedildi)",
+ "yuva_bot_kanit": "BEKLIYOR: B+ layout (10 yuva) icin bot32 bolum 23+24 normal ve zorK 1.5, 3 tohum kosulacak (k5/sira2.sh)",
  "kopru": [
   1949,
   753
  ],
- "yuva_y_max": 750
+ "bplus_anahtar": "stage11_donus",
+ "g8h_engel": {
+  "gerekce": "N259: G8h ile bant cakisirsa bant oncelikli. Bos yer adaylari (595,831),(607,843) B+ kamerasinda (844x390 ve 1050x450) buyu dugmeleri yasak alanina biner (bplus_bant.py kontrolu); orada plaka olamaz.",
+  "kroki_isareti": "sol alt (595,831) bolgesi"
+ }
 }

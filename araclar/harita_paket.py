@@ -434,7 +434,9 @@ def olc(S, V, kat, yol, spots, kb, tur='tam', h_sablon=None, yol0=None):
     if not r['kule_komsu']['uygun']: ihlal.append(f"N249 kule ust uste: {len(r['kule_komsu']['ihlal'])} cift (ornek {r['kule_komsu']['ihlal'][:2]}); dikey komsu araligini ac ya da spec kule_komsu_muaf (cift+gerekce)")
     r['g8g'] = g8g_olc(S, yol0 or yol)
     r['bant_guvenli'] = bant_guvenli(spots)
-    if not r['bant_guvenli']['uygun']: ihlal.append('BANT (N257): ' + '; '.join(f"{k}: asan {v['asan_px']} px (en alt yuva {v['en_alt_yuva']} {v['en_alt_xy']}) yasak {[(q['yuva'], q['alan']) for q in v['yasak_alan']]}" for k, v in r['bant_guvenli']['oran'].items() if not v['uygun']) + ' -> yuvalari yukari al (yuva_y_max)')
+    if S.get('bplus_anahtar'):   # N267: B+ (0,8) + E genisletme kamerasi, yasak alanlar ekran uzayinda (araclar/bplus_bant.py); statik bant bu kipte yerini B+'a birakir
+        import bplus_bant as BB; bk = BB.kontrol(S['bplus_anahtar'], [tuple(q) for q in spots], S.get('bplus_gx', 397.0)); r['bant_guvenli'] = dict(uygun=all(not v['bad'] for v in bk.values()), bplus=bk, oran={})
+    if not r['bant_guvenli']['uygun']: ihlal.append('BANT (B+/N257): ' + str({k: v['bad'] for k, v in r['bant_guvenli'].get('bplus', {}).items() if v['bad']})) if r['bant_guvenli'].get('bplus') else ihlal.append('BANT (N257): ' + '; '.join(f"{k}: asan {v['asan_px']} px (en alt yuva {v['en_alt_yuva']} {v['en_alt_xy']}) yasak {[(q['yuva'], q['alan']) for q in v['yasak_alan']]}" for k, v in r['bant_guvenli']['oran'].items() if not v['uygun']) + ' -> yuvalari yukari al (yuva_y_max)')
     r['g8h'] = g8h_olc(S, V, kat, yol0 or yol, spots, kb)
     if not r['g8h']['uygun']: ihlal.append(f"G8h: kollar arasinda bos yuva yeri ({r['g8h']['bos_yer_sayisi']} aday, ornek {r['g8h']['bos_yer_ornek'][:2]}); yuva ekle ya da spec g8h_engel (gerekce+kroki isareti)")
     if not r['g8g']['uygun']: ihlal.append(f"G8g: yol kale kutusuna {r['g8g']['min_px']} px < 60 ({r['g8g']['yer']})")

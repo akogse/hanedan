@@ -6,7 +6,7 @@
   "kavis": 78,
   "giris": [
    [
-    11.8,
+    13.2,
     9.0
    ],
    [
@@ -19,7 +19,7 @@
   "alan": 94,
   "avlu": 4.4,
   "yuva": 0,
-  "yuva_sayi": 10,
+  "yuva_sayi": 8,
   "ihlal": {
    "giris": 0,
    "uzunluk": 0,
@@ -32,19 +32,19 @@
   },
   "toplam": 0
  },
- "yuva_sayisi": 10,
+ "yuva_sayisi": 8,
  "yuva_gereksiz": 0,
  "yuva_cakisan": 0,
  "okcu_pay_min": 8.2,
- "okcu_pay_ort": 10.2,
+ "okcu_pay_ort": 9.8,
  "kollar": [
   {
    "kol": "ana",
    "uzunluk": 5424,
    "uzun_W": 2.82,
-   "ilk_menzile_birim": 1068,
-   "sn_hizli135": 7.9,
-   "sn_yavas58": 18.4
+   "ilk_menzile_birim": 1194,
+   "sn_hizli135": 8.8,
+   "sn_yavas58": 20.6
   },
   {
    "kol": "alt",
@@ -184,15 +184,15 @@
   "tepe_tasma": [
    {
     "yuva": 3,
-    "y": 159
+    "y": 195
    },
    {
-    "yuva": 5,
-    "y": 135
+    "yuva": 6,
+    "y": 147
    },
    {
-    "yuva": 7,
-    "y": 135
+    "yuva": 8,
+    "y": 147
    }
   ],
   "kural": "|dx|<60 ise |dy|>=150-24*|dx|/60"
@@ -209,86 +209,21 @@
  },
  "bant_guvenli": {
   "uygun": true,
-  "ymin": 135,
-  "ymax": 819,
-  "T": 200.0,
-  "oran": {
-   "21:9": {
-    "izin_birim": 891,
-    "span_birim": 884,
-    "asan_px": 0,
-    "uygun": true,
-    "yasak_uyari": true,
-    "en_alt_yuva": 2,
-    "en_alt_xy": [
-     523,
-     819
-    ],
-    "yasak_alan": [
-     {
-      "yuva": 2,
-      "xy": [
-       523,
-       819
-      ],
-      "alan": "buyu_dugmeleri"
-     }
-    ]
+  "bplus": {
+   "844x390": {
+    "zoom": 0.754,
+    "bad": []
    },
-   "19,5:9": {
-    "izin_birim": 960,
-    "span_birim": 884,
-    "asan_px": 0,
-    "uygun": true,
-    "yasak_uyari": true,
-    "en_alt_yuva": 2,
-    "en_alt_xy": [
-     523,
-     819
-    ],
-    "yasak_alan": [
-     {
-      "yuva": 2,
-      "xy": [
-       523,
-       819
-      ],
-      "alan": "buyu_dugmeleri"
-     }
-    ]
+   "667x375": {
+    "zoom": 0.703,
+    "bad": []
+   },
+   "1050x450": {
+    "zoom": 0.813,
+    "bad": []
    }
   },
-  "uyari_T316": {
-   "uygun": false,
-   "oran": {
-    "21:9": {
-     "asan_px": 95.2,
-     "yasak_alan": [
-      {
-       "yuva": 2,
-       "xy": [
-        523,
-        819
-       ],
-       "alan": "buyu_dugmeleri"
-      }
-     ]
-    },
-    "19,5:9": {
-     "asan_px": 32.7,
-     "yasak_alan": [
-      {
-       "yuva": 2,
-       "xy": [
-        523,
-        819
-       ],
-       "alan": "buyu_dugmeleri"
-      }
-     ]
-    }
-   }
-  }
+  "oran": {}
  },
  "g8h": {
   "uygun": true,
@@ -315,15 +250,14 @@
   "giris": "yol x=0 bant kenarindan girer (kuyruk x<0 seritte cizilmez)"
  },
  "on_olum": {
-  "a_plaka_marj_px_min": 0.0,
+  "a_plaka_marj_px_min": 5.3,
   "a_marj_tamam": false,
   "a_40px_yukari_kayma_guvenli": false,
   "b_kule_kutusu_odak_kesisen_plaka": [],
   "b_kule_kutusu_yol_ortulen_plaka": [
+   2,
    3,
-   4,
-   5,
-   7,
+   6,
    8
   ],
   "c_kale_tint": "kale_hava yok (tint yok)",
@@ -357,9 +291,9 @@
  },
  "ihlal": [],
  "sure_sn": {
-  "yol_arazi": 0.0,
-  "yuva_yerlestirme": 18.77,
-  "olcum": 1.83,
-  "aday_yuva": 677
+  "yol_arazi": 0.01,
+  "yuva_yerlestirme": 0.0,
+  "olcum": 1.58,
+  "aday_yuva": -1
  }
 }
