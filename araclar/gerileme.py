@@ -67,6 +67,11 @@ var('genis_resim_video_pad', 'N264/E paketi: genisletilmis resimde video+maske e
 def _():
     r = subprocess.run([sys.executable, '-X', 'utf8', yol('araclar', 'serit_olc.py'), '--analitik', '--kapi'], capture_output=True, text=True, encoding='utf-8')
     return [] if r.returncode == 0 else [l for l in (r.stdout + r.stderr).splitlines() if 'BULGU' in l or 'Error' in l][:6] or ['serit_olc cikis ' + str(r.returncode)]
+var('avlu_kapali_bayrak', 'N270/G10b: TABLO.avlu bayrakli haritada kale boyali avlunun icinde (ankraj = TABLO.avlu.ankraj), on sur parcasi kale ustune, yol kapida biter; ?avlu=0 eski yerlesim', r'var N270AVLU = ', r'AV = TB\?\.avlu && !N270AVLU\.kapali', r'if \(AV\) return new ks\(\[\.\.\.yeni, \.\.\.AV\.yol, D\]\)', r'\.setDepth\(700\)')
+@kontrol('avlu_kilidi', 'N270/G10b: kale ayak izi avlu poligonu icinde / on surun arkasinda, kapi-yol ucu <=20 (avlu.json ile), on sur parcasi kapiyi ortmuyor (araclar/avlu_kilit.py)')
+def _():
+    r = subprocess.run([sys.executable, '-X', 'utf8', yol('araclar', 'avlu_kilit.py')], capture_output=True, text=True, encoding='utf-8')
+    return [] if r.returncode == 0 else [l for l in (r.stdout + r.stderr).splitlines() if 'BULGU' in l or 'Error' in l][:6] or ['avlu_kilit cikis ' + str(r.returncode)]
 # ---------------------------------------------------------------- pencereler, tween, doku
 var('brifing_tween_hedefsiz', 'Brifingde durdurulmuş tween (targets yok) hata paneli açıyordu', r'getTweens\(\)\.forEach\(\(tw\) => tw\.targets\?\.some\(')
 yok('brifing_tween_hedefsiz_2', 'Aynı kusur: hedefsiz tween korumasız geziliyor', r'tw\.targets\.(some|every|forEach|map)\(')
