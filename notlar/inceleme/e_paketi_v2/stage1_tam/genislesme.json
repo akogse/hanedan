@@ -1,0 +1,98 @@
+{
+ "harita": "stage1_tam",
+ "img": "tablo_stage1_tam_genis",
+ "onayli_resim_px": [
+  1918,
+  1278
+ ],
+ "yeni_tuval_px": [
+  2448,
+  1632
+ ],
+ "yan_px": 265,
+ "ust_alt_px": 177,
+ "chatgpt_sablon_px": [
+  1536,
+  1024
+ ],
+ "onayli_sablonda_px": [
+  1203,
+  802
+ ],
+ "onayli_sablonda_ofset": [
+  166,
+  111
+ ],
+ "dunya_birimi_per_px": 1.5,
+ "yan_dunya": 397.5,
+ "dikey_dunya": 265.5,
+ "eski_G": [
+  2877.0,
+  1917.0
+ ],
+ "yeni_G": [
+  3672.0,
+  2448.0
+ ],
+ "gorunen_dunya_Vmax": 3596.2,
+ "kapi_yeniG_ge_Vmax_plus_40": true,
+ "TABLO_oneri": {
+  "ex": 456.0,
+  "ey": 304.0,
+  "sw": 1536.0,
+  "sh": 1024.0,
+  "not_": "ex/ey mantiksal px (k=2304/sw); G.x=-ex*k, G.y=-y0*k-ey*k"
+ },
+ "video_var": true,
+ "video_maske_yerinde": {
+  "vx_dunya": "G.x + yan_dunya",
+  "vy_dunya": "G.y + dikey_dunya",
+  "vw": 2877.0,
+  "vh": 1917.0,
+  "not_": "canli katman ve maske eski G alanina oturur; plaka/yol verisi (dunya koordinati) DEGISMEZ. Yalniz G.x/G.y yeni ex/ey ile kayar."
+ },
+ "yol_dis_kenar": [],
+ "parcalar": [
+  {
+   "img": "tablo_stage1_tam_e_a",
+   "px_w": 2432,
+   "px_h": 3264,
+   "w": 1216.0
+  },
+  {
+   "img": "tablo_stage1_tam_e_b",
+   "px_w": 2464,
+   "px_h": 3264,
+   "w": 1232.0
+  }
+ ],
+ "genis_parcalar_test": {
+  "parca_sayisi": 2,
+  "tuval_px": [
+   4896,
+   3264
+  ],
+  "parcalar": [
+   {
+    "img": "tablo_stage1_tam_e_a",
+    "x0": 0,
+    "px_w": 2432,
+    "px_h": 3264,
+    "w": 1216.0
+   },
+   {
+    "img": "tablo_stage1_tam_e_b",
+    "x0": 2432,
+    "px_w": 2464,
+    "px_h": 3264,
+    "w": 1232.0
+   }
+  ],
+  "kaynakla_ort_fark": 1.358,
+  "kaynakla_maks_fark": 27,
+  "sinir_sutunu_ort_fark": [
+   1.71
+  ],
+  "not_": "parcalar tam bolum (ortusmesiz); oyun kodu cizimde 1 dunya px ortusme ekler; fark = kayipli webp kodlama gurultusu"
+ }
+}

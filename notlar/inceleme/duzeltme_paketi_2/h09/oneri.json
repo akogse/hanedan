@@ -1,0 +1,75 @@
+{
+ "harita": "h09",
+ "karar": "DUZELTME GEREKLI (B+ 0,8 + E): 844x390 acilista yuva 1 ve 2 kafasi ust cubuga girer",
+ "hareket": [
+  {
+   "no": 1,
+   "eski": [
+    480,
+    239
+   ],
+   "yeni": [
+    480,
+    257
+   ]
+  },
+  {
+   "no": 2,
+   "eski": [
+    1226,
+    233
+   ],
+   "yeni": [
+    1226,
+    259
+   ]
+  }
+ ],
+ "yuvalar_eski_yeni": [
+  [
+   [
+    480,
+    239
+   ],
+   [
+    480,
+    257
+   ]
+  ],
+  [
+   [
+    1226,
+    233
+   ],
+   [
+    1226,
+    259
+   ]
+  ]
+ ],
+ "yuva_sayisi": 11,
+ "b_plus_sonuc_sonra": {
+  "844x390": {
+   "bad": [],
+   "m3": 0.0,
+   "z": 0.636
+  },
+  "667x375": {
+   "bad": [],
+   "m3": 0.0,
+   "z": 0.562
+  },
+  "1050x450": {
+   "bad": [],
+   "m3": 0.0,
+   "z": 0.615
+  }
+ },
+ "kural": "yalniz kalan yuvalar; SERT mesafe yeni-vs-komsu, yola >=72 px",
+ "kaldirilacak_nesne": "Yeni yerler (480,257) ve (1226,259) mezar tasi/toprak yiginina yakin: ustteki tek tek mezar taslari kaldirilsin, duz zemin olsun.",
+ "g8h": {
+  "bos_aday_mevcut": 0,
+  "bos_aday_yeni": 0,
+  "ornek_yeni": []
+ }
+}

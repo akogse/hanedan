@@ -1,0 +1,136 @@
+{
+ "harita": "stage5_tam",
+ "yuva_mevcut": 9,
+ "yuva_yeni": 9,
+ "mevcut": {
+  "bad": {
+   "844x390": [],
+   "667x375": [],
+   "1050x450": []
+  },
+  "m3": {
+   "844x390": 55.3,
+   "667x375": 1.5,
+   "1050x450": 91.7
+  }
+ },
+ "yeni": {
+  "bad": {
+   "844x390": [],
+   "667x375": [],
+   "1050x450": []
+  },
+  "m3": {
+   "844x390": 0.0,
+   "667x375": 0.0,
+   "1050x450": 0.0
+  }
+ },
+ "hareket": [
+  {
+   "no": 4,
+   "eski": [
+    1730,
+    105
+   ],
+   "yeni": [
+    2180,
+    425
+   ]
+  },
+  {
+   "no": 1,
+   "eski": [
+    599,
+    112
+   ],
+   "yeni": [
+    149,
+    298
+   ]
+  },
+  {
+   "no": 2,
+   "eski": [
+    925,
+    133
+   ],
+   "yeni": [
+    1125,
+    473
+   ]
+  },
+  {
+   "no": 3,
+   "eski": [
+    1304,
+    152
+   ],
+   "yeni": [
+    1364,
+    512
+   ]
+  },
+  {
+   "no": 1,
+   "eski": [
+    149,
+    298
+   ],
+   "yeni": [
+    599,
+    778
+   ]
+  }
+ ],
+ "g8h_bos_aday": {
+  "mevcut": 3,
+  "yeni": 236
+ },
+ "kapsama": {
+  "mevcut": 0.415,
+  "yeni": 0.322
+ },
+ "yuvalar_yeni_dunya": [
+  [
+   599,
+   778
+  ],
+  [
+   1125,
+   473
+  ],
+  [
+   1364,
+   512
+  ],
+  [
+   2180,
+   425
+  ],
+  [
+   494,
+   482
+  ],
+  [
+   818,
+   506
+  ],
+  [
+   1640,
+   457
+  ],
+  [
+   473,
+   667
+  ],
+  [
+   790,
+   667
+  ]
+ ],
+ "gx": 397,
+ "asama": "ONAYLI resim (h05t, boyali), VIDEOLU",
+ "karar": "YUVA TASIMAYLA COZULMEZ",
+ "aciklama": "Kale alt kenari alt HUD a 34 (844x390) / 68 (1050x450) tasarim px giriyor. En ust 4 plaka (y 105-152) assagiya inmedikce kamera kaleye inmez; asagi inen plakalar dagilim ve kapsamayi bozar (G8h 3->236, kapsama 0,415->0,32). Oneri: yuva tasima DEGIL; kaleyi/yolu yukari cizmek ya da kale HUD payi (kod) ; bu hareket listesi UYGULANMAMALI."
+}

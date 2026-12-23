@@ -1,0 +1,55 @@
+{
+ "harita": "stage99_tam",
+ "img": "tablo_stage99_tam",
+ "onayli_resim_px": [
+  1536,
+  1024
+ ],
+ "yeni_tuval_px": [
+  1962,
+  1308
+ ],
+ "yan_px": 213,
+ "ust_alt_px": 142,
+ "chatgpt_sablon_px": [
+  1536,
+  1024
+ ],
+ "onayli_sablonda_px": [
+  1202,
+  802
+ ],
+ "onayli_sablonda_ofset": [
+  167,
+  111
+ ],
+ "dunya_birimi_per_px": 1.5,
+ "yan_dunya": 319.5,
+ "dikey_dunya": 213.0,
+ "eski_G": [
+  2304.0,
+  1536.0
+ ],
+ "yeni_G": [
+  2943.0,
+  1962.0
+ ],
+ "gorunen_dunya_Vmax": 2880.0,
+ "kapi_yeniG_ge_Vmax_plus_40": true,
+ "TABLO_oneri": {
+  "ex": 213.0,
+  "ey": 142.0,
+  "sw": 1536.0,
+  "sh": 1024.0,
+  "not_": "ex/ey mantiksal px (k=2304/sw); G.x=-ex*k, G.y=-y0*k-ey*k"
+ },
+ "video_var": false,
+ "video_maske_yerinde": {
+  "vx_dunya": "G.x + yan_dunya",
+  "vy_dunya": "G.y + dikey_dunya",
+  "vw": 2304.0,
+  "vh": 1536.0,
+  "not_": "canli katman ve maske eski G alanina oturur; plaka/yol verisi (dunya koordinati) DEGISMEZ. Yalniz G.x/G.y yeni ex/ey ile kayar."
+ },
+ "yol_dis_kenar": []
+}

@@ -1,0 +1,6 @@
+h11 21:9 UYARI T=316: uygun
+h11 19,5:9 UYARI T=316: uygun
+h11 21:9 SERT UYGUN
+h11 19,5:9 SERT UYGUN
+G8H bos gecerli aday (yeni): 5 (IHLAL), ornek [(523, 111), (1555, 783), (1555, 807)]; eski plakalarla: 64
+yuva dunya (birim): [(1373, 273), (620, 305), (316, 402), (278, 564), (1765, 552), (1675, 192), (1765, 312), (1435, 402), (640, 447), (1360, 537), (1105, 282)]

@@ -1,0 +1,290 @@
+{
+ "harita": "h12t_v1",
+ "bant_px": [
+  400,
+  670
+ ],
+ "bant_birim_span": 837.0,
+ "izin_birim_21_9": 891.4,
+ "kalan": [
+  {
+   "no": 4,
+   "xy": [
+    808,
+    434
+   ]
+  },
+  {
+   "no": 5,
+   "xy": [
+    1036,
+    463
+   ]
+  },
+  {
+   "no": 6,
+   "xy": [
+    819,
+    566
+   ]
+  },
+  {
+   "no": 7,
+   "xy": [
+    1019,
+    548
+   ]
+  },
+  {
+   "no": 9,
+   "xy": [
+    1032,
+    646
+   ]
+  }
+ ],
+ "kalkan": [
+  {
+   "no": 1,
+   "xy": [
+    981,
+    272
+   ]
+  },
+  {
+   "no": 2,
+   "xy": [
+    820,
+    339
+   ]
+  },
+  {
+   "no": 3,
+   "xy": [
+    1033,
+    365
+   ]
+  },
+  {
+   "no": 8,
+   "xy": [
+    816,
+    672
+   ]
+  }
+ ],
+ "yeni": [
+  [
+   1295,
+   669
+  ],
+  [
+   1279,
+   421
+  ],
+  [
+   743,
+   669
+  ],
+  [
+   1271,
+   501
+  ]
+ ],
+ "esleme": [
+  {
+   "eski_no": 1,
+   "eski": [
+    981,
+    272
+   ],
+   "yeni": [
+    1279,
+    421
+   ]
+  },
+  {
+   "eski_no": 2,
+   "eski": [
+    820,
+    339
+   ],
+   "yeni": [
+    1295,
+    669
+   ]
+  },
+  {
+   "eski_no": 3,
+   "eski": [
+    1033,
+    365
+   ],
+   "yeni": [
+    1271,
+    501
+   ]
+  },
+  {
+   "eski_no": 8,
+   "eski": [
+    816,
+    672
+   ],
+   "yeni": [
+    743,
+    669
+   ]
+  }
+ ],
+ "yuvalar_eski_yeni": [
+  [
+   [
+    981,
+    272
+   ],
+   [
+    1279,
+    421
+   ]
+  ],
+  [
+   [
+    820,
+    339
+   ],
+   [
+    1295,
+    669
+   ]
+  ],
+  [
+   [
+    1033,
+    365
+   ],
+   [
+    1271,
+    501
+   ]
+  ],
+  [
+   [
+    816,
+    672
+   ],
+   [
+    743,
+    669
+   ]
+  ]
+ ],
+ "toplam_yuva": 9,
+ "hedef": 9,
+ "yuva_yol_px": [
+  87,
+  86,
+  104,
+  86,
+  66,
+  79,
+  72,
+  77,
+  93
+ ],
+ "kapsama_yol_orani": 0.388,
+ "sert_ihlal_yeni": [],
+ "eski_kural_ihlal_kalan": [],
+ "g8h": {
+  "bos_aday_yeni": 12,
+  "bos_aday_eski": 9,
+  "uygun": false
+ },
+ "secenekler": {
+  "onerilen": {
+   "aciklama": "B+ ile madde1+3 temiz: bant y0=400; kale HUD disinda. G8h: ustte bant disi 12 bos aday kalir (kale alt HUD sigmasi icin)",
+   "yuvalar_eski_yeni": [
+    [
+     [
+      981,
+      272
+     ],
+     [
+      1279,
+      421
+     ]
+    ],
+    [
+     [
+      820,
+      339
+     ],
+     [
+      1295,
+      669
+     ]
+    ],
+    [
+     [
+      1033,
+      365
+     ],
+     [
+      1271,
+      501
+     ]
+    ],
+    [
+     [
+      816,
+      672
+     ],
+     [
+      743,
+      669
+     ]
+    ]
+   ],
+   "kapsama": 0.388,
+   "g8h_bos_aday": 12
+  },
+  "alternatif_y300": {
+   "aciklama": "G8h 0, kapsama 0,433; ama B+ 21:9 / 844x390 acilista kale alt kenari alt HUD arkasina ~48-84 tasarim px girer (madde 3)",
+   "yuvalar_eski_yeni": [
+    [
+     [
+      981,
+      272
+     ],
+     [
+      1247,
+      361
+     ]
+    ],
+    [
+     [
+      816,
+      672
+     ],
+     [
+      647,
+      305
+     ]
+    ],
+    [
+     [
+      1032,
+      646
+     ],
+     [
+      1295,
+      545
+     ]
+    ]
+   ],
+   "kapsama": 0.433,
+   "g8h_bos_aday": 0,
+   "isaretli": "h12t_v1_isaretli_alt300.jpg"
+  }
+ }
+}

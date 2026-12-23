@@ -1,0 +1,220 @@
+{
+ "harita": "h09",
+ "bant_px": [
+  474,
+  744
+ ],
+ "bant_birim_span": 863.2,
+ "izin_birim_21_9": 891.4,
+ "kalan": [
+  {
+   "no": 5,
+   "xy": [
+    1331,
+    562
+   ]
+  },
+  {
+   "no": 6,
+   "xy": [
+    1210,
+    641
+   ]
+  },
+  {
+   "no": 7,
+   "xy": [
+    225,
+    719
+   ]
+  },
+  {
+   "no": 8,
+   "xy": [
+    481,
+    741
+   ]
+  },
+  {
+   "no": 9,
+   "xy": [
+    616,
+    719
+   ]
+  },
+  {
+   "no": 10,
+   "xy": [
+    919,
+    734
+   ]
+  },
+  {
+   "no": 11,
+   "xy": [
+    1062,
+    727
+   ]
+  }
+ ],
+ "kalkan": [
+  {
+   "no": 1,
+   "xy": [
+    480,
+    239
+   ]
+  },
+  {
+   "no": 2,
+   "xy": [
+    1226,
+    233
+   ]
+  },
+  {
+   "no": 3,
+   "xy": [
+    1122,
+    393
+   ]
+  },
+  {
+   "no": 4,
+   "xy": [
+    1265,
+    387
+   ]
+  }
+ ],
+ "yeni": [
+  [
+   855,
+   671
+  ],
+  [
+   1311,
+   479
+  ],
+  [
+   999,
+   487
+  ],
+  [
+   351,
+   679
+  ]
+ ],
+ "esleme": [
+  {
+   "eski_no": 1,
+   "eski": [
+    480,
+    239
+   ],
+   "yeni": [
+    351,
+    679
+   ]
+  },
+  {
+   "eski_no": 2,
+   "eski": [
+    1226,
+    233
+   ],
+   "yeni": [
+    999,
+    487
+   ]
+  },
+  {
+   "eski_no": 3,
+   "eski": [
+    1122,
+    393
+   ],
+   "yeni": [
+    855,
+    671
+   ]
+  },
+  {
+   "eski_no": 4,
+   "eski": [
+    1265,
+    387
+   ],
+   "yeni": [
+    1311,
+    479
+   ]
+  }
+ ],
+ "yuvalar_eski_yeni": [
+  [
+   [
+    480,
+    239
+   ],
+   [
+    351,
+    679
+   ]
+  ],
+  [
+   [
+    1226,
+    233
+   ],
+   [
+    999,
+    487
+   ]
+  ],
+  [
+   [
+    1122,
+    393
+   ],
+   [
+    855,
+    671
+   ]
+  ],
+  [
+   [
+    1265,
+    387
+   ],
+   [
+    1311,
+    479
+   ]
+  ]
+ ],
+ "toplam_yuva": 11,
+ "hedef": 11,
+ "yuva_yol_px": [
+  96,
+  66,
+  74,
+  62,
+  76,
+  142,
+  79,
+  76,
+  81,
+  108,
+  121
+ ],
+ "kapsama_yol_orani": 0.554,
+ "sert_ihlal_yeni": [],
+ "eski_kural_ihlal_kalan": [],
+ "g8h": {
+  "bos_aday_yeni": 0,
+  "bos_aday_eski": 0,
+  "uygun": true
+ },
+ "kaldirilacak_nesne": "(855,671)-civari kirik mezar levhasi/mezar taslari yeni yuvalarin altinda: kaldirilsin, duz zemin olsun; diger yeni yerlerdeki tek tek mezar taslari da temizlensin."
+}
