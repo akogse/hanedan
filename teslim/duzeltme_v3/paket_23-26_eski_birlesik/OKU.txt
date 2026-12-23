@@ -1,0 +1,1 @@
+N279: E grup 6 artik yalniz 21-22 (teslim/e_paketi_v2/E_grup6_21-22.zip). 23-26 (duzeltme+E birlesik) KULLANICIYA GITMEZ: N276 iki adim (once duzeltme v3, sonra E) + kale boyu kararindan sonra yeniden uretilecek. Bu klasor eski birlesik taslaklari tutar.
