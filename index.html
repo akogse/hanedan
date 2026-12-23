@@ -25146,6 +25146,7 @@ class Rs extends Phaser.Scene {
       if (AV) this.n278AV = { F, KF, G0: G, kmin: AV.kaleMin, kmax: AV.kaleMax, GL: AV.golge };
       // N272: avluda kale ayagina yumusak golge (golge_yumusak, kodla cizim yok): TABLO.avlu.golge = {dx, dy, a}: kale genisligi cinsinden kayma, alfa
       let GL = AV?.golge ?? (TB?.kaleGolge && !N270AVLU.kapali ? TB.kaleGolge : null);
+      if (this.n278AV) this.n278AV.GL = GL;   // N278: yeniden olcekte gercek golge ayari (AV.golge yoksa TB.kaleGolge) — onceden A.GL.dx undefined hatasi veriyordu
       if (GL) {
         if (!this.textures.exists("golge_yumusak")) {
           let c = this.textures.createCanvas("golge_yumusak", 128, 128),
@@ -26713,7 +26714,7 @@ class Rs extends Phaser.Scene {
       KF = A.KF,
       k = G / A.G0;
     this.castle.setScale(G / this.castle.width).setDepth(F.y - G * 0.55);
-    if (this.kaleGolge) this.kaleGolge.setPosition(F.x + (0.5 - KF[0] + A.GL.dx) * G, F.y + (0.84 - KF[1] + A.GL.dy) * G).setDisplaySize(G * 1.15, G * 0.42).setDepth(this.castle.depth - 1);
+    if (this.kaleGolge && A.GL) this.kaleGolge.setPosition(F.x + (0.5 - KF[0] + A.GL.dx) * G, F.y + (0.84 - KF[1] + A.GL.dy) * G).setDisplaySize(G * 1.15, G * 0.42).setDepth(this.castle.depth - 1);
     if (this.kozHale) this.kozHale.setScale(this.kozHale.scale * (G / (A.Gs || A.G0)));
     A.Gs = G;
     this.n278Log = { G: Math.round(G), bagli: r.bagli, altAsim: r.altAsim, tepeY: Math.round(r.tepeEkranY * (this.scale.displaySize?.height || H) / H), z, W, H, vx, vy };
