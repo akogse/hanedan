@@ -1,0 +1,7 @@
+# h09t (stage9_tam) N312 sahne okumasi ve olcum
+SAHNE: Yagmurlu gri mezarlik; sol uste kale duvari ve kopru, yol soldan kivrilip sagda dis dola yukselir. 11 plaka gorunuyor: ust sirada 2 (sol 522,313 / orta 801,314), sag ustte 2, sag ortada 2-3 (yolun ic yani), altta 4 + 1 yolun ici. Dusen mezar taslari plaka yerlerinde yok, yerlerinde bos zemin; yeni plakalar dogal oturuyor. Kale onu kopru bitisi boyali tas doseme.
+Olcum: ChatGPT resmi onayli orijinale SIFT hizali (2083 inlier, olcek 1.2773, kayma -212.9,-141.9). E birlestirme hiza 0.09 px, dikis kanal farki 0.01, sureklilik <=0.51 (esik 1.8), orta birebir, hepsi_ok true. Cikti 3924x2616 (tablo_stage9_tam_e.webp 1.17 MB, tek parca, genis_parcalar yok).
+Fark haritasi (7 bolge): 4 kalkan plaka (480,238) (1226,232) (1122,392) (919,733) + 4 yeni (522,313) (801,314) (842,659) (1222,314) + kopru ayagi tas doseme (134,654). ISTENMEYEN DEGISIKLIK YOK (k1.jpg, k4.jpg).
+Yuva: 11, yuva_son ile ayni kume; sablon esleme sacilimi <=8.6 px (plaka 10 ~8 px asagida tahmin), gorsel dogrulama h09t_yuva_olcum.jpg.
+F: yeni resimde (189,649) boyali tas doseme icinde; toprak yol dosemeye ~(172,671)'de baglaniyor ama TABLO yol sonuna 41 px (>40) oldugundan F doseme icinde tutuldu (F-yol sonu 16 px, dE 5.0, madde 4 YESIL). kopru_ayagi/h09t.json etiket 'yeni resimde'.
+Yama: h09t_tablo.patch (git apply --check OK): img->tablo_stage9_tam_e, ex 458.25 ey 305.5 genis_resim 399.4 genis_resim_y 266.2, 11 yuva, varlik kaydi, video anahtari stage9_tam_e. oyun.js DEGISTIRILMEDI.

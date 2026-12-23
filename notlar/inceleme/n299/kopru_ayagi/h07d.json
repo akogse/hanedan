@@ -5,10 +5,12 @@
   418
  ],
  "tolerans_px": 15,
- "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 31.5",
+ "yontem": "N312: YENI duzeltilmis resimde (orj_duzeltilmis_merkez, orijinal 1536 px) 3x kirpimla gozle olculdu: boyali toprak yolun tas merdiven tabanina eristigi nokta (degismedi); F_yeni_kirp.jpg",
  "tablo_yol_sonu_px": [
-  192,
-  412
+  180,
+  418
  ],
- "resim": "assets/tablo_stage7_donus_boyali"
+ "resim": "assets/tablo_stage7_donus_boyali",
+ "etiket": "yeni resimde",
+ "guven": "yuksek"
 }

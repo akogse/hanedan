@@ -5,10 +5,12 @@
   649
  ],
  "tolerans_px": 15,
- "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 18.8",
+ "yontem": "N312: YENI resimde kontrol: F (189,649) boyali tas dosemenin icinde (TABLO yol sonu (205,646)); toprak yol dosemeye ~(172,671)te baglaniyor ama o nokta TABLO yol sonuna 41 px (>40) oldugundan F dosemede tutuldu; F_yeni_kirp.jpg",
  "tablo_yol_sonu_px": [
   205,
   646
  ],
- "resim": "assets/tablo_stage9_tam_boyali"
+ "resim": "assets/tablo_stage9_tam_boyali",
+ "etiket": "yeni resimde",
+ "guven": "yuksek"
 }
