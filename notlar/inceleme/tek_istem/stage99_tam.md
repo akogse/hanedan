@@ -35,3 +35,10 @@ G_hedef 340 (üst); G_max/G_hedef 1000/340=2,94: AVLU GENİŞLETME GEREKMEZ. Yuv
 
 ## AVLU SATIRI KESİN (kol B, N288 final)
 G_hedef YOK/340 (üst) ve avlu yok, tavan 1000 -> avlu genişletme GEREKMEZ. (2059,494) ve diğer eski yeşiller kale sprite alanında (ankraj 1892,574): geçerli yeşil listesinden ÇIKARILDI; yuva 8 -> (1888,850).
+
+## EK (kol A, N289; kaynak kol C n289/h99_dikey_E.md): DİKEY E ÜST BANT
+Yalnız yan şerit değil: üst plaka ekranda HUD sınırının üstüne taşıyor (844x390 z=1,0: ~12 dünya br eksik; 1050x450 z=1,1: ~44; 667x375: gerekmez). Gerekli UST BANT >= 45 dünya birimi (~%3,5 yükseklik; güvenli 60): plaka/yol/maden koordinatları aynı kadar aşağı kayar (y0 += bant). Maden plakası 22 resimde boyalı, kodla oynatılamaz: bu yüzden resim genişlemesi tek çözüm (kod-yalnız seçeneği: kol C seritYok ile çözdü ama dikey bant için YETMEZ). E hakkı GEREKİR.
+
+
+## GÜNCELLEME (N290, kol A OZET.md n270-avlu-olcum b5f0b058; G_max TEK ÖLÇÜ: taban >=%97 gerçek ayak, n289_kale_sinir.py)
+E ZIP'i kullanıcıda (E_grup5), resim dönmedi. Kol C: yan şerit seritYok bayrağıyla çözüldü; AMA h99 için ÜST BANT >=45 dünya br dikey E gerekir (n289/h99_dikey_E.md): E hakkı GEREKİR. Kol A'nın eklediği DİKEY E satırı gözden geçirildi, kart tutarlı.

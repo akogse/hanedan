@@ -35,3 +35,7 @@ G_hedef 815 (üst); G_max/G_hedef 500/815=0,61: AVLU GENİŞLETME EVET. Ölçü/
 
 ## AVLU SATIRI KESİN (kol B, N288 final)
 G_hedef 815; ihtiyaç G = 0,9 x 815 = 734; ayak izi 0,90G = 660 genişlik, derinlik 0,33G = 242. Mevcut avlu iç 375 x 228. EKSİK: genişlik +285, derinlik +14. yön: avlu sağ bölümü 2592 tuval kenarına 236 birim kalır; +285 genişlik sağa (E bandına, ~236) + sola ~50; derinlik ~+14 (ihmal edilebilir); kapı/yol tarafı değişmez (sur uzar, kapı yerinde).
+
+
+## GÜNCELLEME (N290, kol A OZET.md n270-avlu-olcum b5f0b058; G_max TEK ÖLÇÜ: taban >=%97 gerçek ayak, n289_kale_sinir.py)
+E düzeltmesi: E ÜRETİLMİŞ ve TABLO'YA BAĞLI (grup 3); kartta önceki 'ZIP hazır, verilmedi' satırı YANLIŞTI. Bu yüzden yeni üretim İKİNCİ ÜRETİM sayılır (kullanıcıya sorulacak). G_max (tek ölçü) 730, G_hedef 815, oran 0,90 SINIRDA: eksik genişlik ~+10 (ihtiyaç G 734'e karşı 730): 'kale biraz küçük kalsın' seçeneğinde bu üretim ortadan kalkar. Yuva kararı inceleyende.

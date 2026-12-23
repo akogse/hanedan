@@ -35,3 +35,7 @@ G_hedef 960 (üst); G_max/G_hedef 800/960=0,83: AVLU GENİŞLETME EVET. Ölçü/
 
 ## AVLU SATIRI KESİN (kol B, N288 final)
 G_hedef 960; ihtiyaç G = 0,9 x 960 = 864; ayak izi 0,90G = 778 genişlik, derinlik 0,33G = 285. Mevcut avlu iç 488 x 386. EKSİK: genişlik +290, derinlik +0. yön: avlu sağ resim kenarında kesik -> E sağ bandı (288 birim) avluyu sağa taşır; +290 genişlik E bandı sınırında (288): sol ucu da biraz (~+10) uzat; derinlik yeterli (386 >= 285).
+
+
+## GÜNCELLEME (N290, kol A OZET.md n270-avlu-olcum b5f0b058; G_max TEK ÖLÇÜ: taban >=%97 gerçek ayak, n289_kale_sinir.py)
+E düzeltmesi: E ÜRETİLMİŞ ve TABLO'YA BAĞLI (grup 4); önceki 'onay' satırı eksikti. Avlu: G_max (tek ölçü) 705, G_hedef 960, oran 0,73: avlu genişletme EVET (önceki +290 genişlik formülü: ihtiyaç G 864 -> güncel G_max 705: eksik ~+190 genişlik, derinlik yeterli). Yalnız avlu için İKİNCİ ÜRETİM.

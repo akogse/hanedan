@@ -35,3 +35,7 @@ G_hedef 885 (alt); G_max/G_hedef 1000/885=1,13: AVLU GENİŞLETME GEREKMEZ.
 
 ## AVLU SATIRI KESİN (kol B, N288 final)
 G_hedef 885 (alt), G_max 1000: oran 1,13 -> avlu genişletme GEREKMEZ.
+
+
+## GÜNCELLEME (N290, kol A OZET.md n270-avlu-olcum b5f0b058; G_max TEK ÖLÇÜ: taban >=%97 gerçek ayak, n289_kale_sinir.py)
+G_max/G_hedef 0,96: avlu genişletme GEREKMEZ (G_max 1000 -> tek ölçüde oran 0,96, yine gerekmez). E: üretilmedi, düzeltmeyle aynı istemde (İLK üretim). Birleşik tek istem: yuva 3,10 + E.

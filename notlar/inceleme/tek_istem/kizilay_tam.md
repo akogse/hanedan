@@ -35,3 +35,7 @@ G_hedef 470 (üst HUD); G_max/G_hedef 1000/470=2,13: AVLU GENİŞLETME GEREKMEZ.
 
 ## AVLU SATIRI KESİN (kol B, N288 final)
 G_hedef 470 (üst HUD), avlu yok, G_max 1000: oran 2,13 -> GEREKMEZ.
+
+
+## GÜNCELLEME (N290, kol A OZET.md n270-avlu-olcum b5f0b058; G_max TEK ÖLÇÜ: taban >=%97 gerçek ayak, n289_kale_sinir.py)
+E ZIP'i kullanıcıda (E_grup5), resim dönmedi. Yan şerit kol C'de seritYok ile çözüldü; yan şerit için E'ye gerek kalmayabilir: inceleyen karar (E düşebilir). Yuva: kod düzeltmesi (7->(235,374)/(115,518) önerim; kol C (144,312) yola binmiş uyarısı geçerli).
