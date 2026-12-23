@@ -1,3 +1,5 @@
+SAHNE OKUMASI (v4 N280): kapi yonu KABUL (sprite degismez, N273). N280 SORUNLU: U sag ucu yuvasiz (4:3 siniri x<=1771); tek yuva tasima (1->(1051,627)) kazanc getirmedi, 8 yuva korundu. Sayfa: n280/kroki_s9_donus_v4.jpg
+
 ## SAHNE OKUMASI v4 (N277/N282: kale buyuk, yol bastan tasarlandi; k5/avlu_s9d_v4.png, paket _avlu/s9d_v4)
 Ilk bakista bir oyuncu: solda dev bir kale, etrafinda sur dikdortgeni (kule bayragi arka surun ustune tasiyor: istenen G10c); yol sag taraftan (ust ve alt-sag kenar) iki kolla girip yilan gibi iki U-donusle kaleye, SAG surdaki kapiya variyor; yuvalar kapi onunde (1,2,5) ve ust/alt U-donusunun icinde (6,3,8 / 7,4). Garip: (1) kalenin kendi kapisi/koprusu sprite'ta SOL-ALT'ta, yol ise SAG surdan giriyor: kale arkasindan girilmis gibi; sprite yonu (ayna) ya da kapinin on surda olmasi (yolun kalenin altindan dolanmasi) karari gerek; (2) sag yarida (x>~1771) yol var, yuva yok: giris yolu korumasiz uzun parca (yuva siniri SAFE_X); (3) yuva 1-2-5 kapiya cok yakin, kale onunde kalabalik; (4) ODAK dikdortgeni ust-orta yolun icinde, yola ~120 birim.
 Olcum (kale_buyutme 1.7 = G748; ankraj (99,760); avlu x -81..854, y 263..958; kapi sag duvar):
