@@ -8,11 +8,12 @@ import e_birlestir as B
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 p = os.path.join(KOK, 'kaynak', 'oyun.js'); s = open(p, encoding='utf-8').read()
 for n in sys.argv[1:]:
-    key = 'stage%s_tam' % n; js = json.load(open(os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi_v2', key, 'genislesme.json'), encoding='utf-8'))
-    out1 = np.array(Image.open(os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi_v2', 'birlestirme', 'harita%02d' % int(n), key + '_birlesik.png')).convert('RGB'))
+    n, sfx = (n[:-1], 'donus') if n.endswith('d') else (n, 'tam')   # N279: '1d' -> stage1_donus
+    key = 'stage%s_%s' % (n, sfx); js = json.load(open(os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi_v2', key, 'genislesme.json'), encoding='utf-8'))
+    out1 = np.array(Image.open(os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi_v2', 'birlestirme', 'harita%02d' % int(n) + ('' if sfx == 'tam' else '_donus') if (sfx == 'donus' or not os.path.isdir(os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi_v2', 'birlestirme', 'harita%02d_tam' % int(n)))) else 'harita%02d_tam' % int(n), key + '_birlesik.png')).convert('RGB'))
     O2 = np.array(Image.open(os.path.join(KOK, 'assets', js['img'] + '.webp')).convert('RGB'))
     out, sc = B.tam_cozunurluk(O2, out1, js['yan_px'], js['ust_alt_px'], azami=10 ** 6)   # N269: kucultme YOK; genislik >4096 ise yan yana parcalanir
-    yeni = 'tablo_stage%s_tam_e' % n; H, W = out.shape[:2]; LIM = 4096; F = O2.shape[1] / js['onayli_resim_px'][0]   # F: doku px / mantiksal px (2.0)
+    yeni = 'tablo_stage%s_%s_e' % (n, sfx); H, W = out.shape[:2]; LIM = 4096; F = O2.shape[1] / js['onayli_resim_px'][0]   # F: doku px / mantiksal px (2.0)
     assert H <= LIM, 'yukseklik >4096: satir bolme gerekir'
     nx = -(-W // LIM); q32 = int(2 * F * 8)   # sinirlar 32 px (webp blok ve mantiksal tam sayi) hizali
     bx = [0] + [(W * i // nx) // q32 * q32 for i in range(1, nx)] + [W]
