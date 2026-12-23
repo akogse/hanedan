@@ -14,7 +14,7 @@ HOW TO CONTINUE
 - Horizon: the horizon line continues at the same height; the sky gradient continues upward; far hills keep the same scale.
 - Brush and texture: same painterly style, same level of detail, same grain; no blur, no smeared fill, no mirrored or repeated copies of existing objects.
 - Perspective: same camera angle and scale as the illustration; objects further out do not get bigger.
-- Edge specifics for this map: LEFT edge: the horizontal road (about 28% down) touches the edge: continue it; the hedge maze (about 30-60% down) and the ruined wall with roses (about 60-85% down) also touch the edge: continue hedges and wall naturally, no new structures. RIGHT edge: the cobblestone plaza with a low wall (about 35-55% down) touches the edge: continue the paving naturally, no new buildings.
+- Edge specifics for this map: LEFT edge: the horizontal road (about 28% down) touches the edge: continue it; the hedge maze (about 30-60% down) and the ruined wall with roses (about 60-85% down) also touch the edge: continue hedges and wall naturally, no new structures. RIGHT edge: the cobblestone plaza with a low wall (about 35-60% down) touches the edge: continue the paving naturally, no new buildings.
 
 OUTPUT FILE NAME: harita15_tam_genis.png
 

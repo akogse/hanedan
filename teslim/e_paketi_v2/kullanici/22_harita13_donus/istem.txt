@@ -14,7 +14,7 @@ HOW TO CONTINUE
 - Horizon: the horizon line continues at the same height; the sky gradient continues upward; far hills keep the same scale.
 - Brush and texture: same painterly style, same level of detail, same grain; no blur, no smeared fill, no mirrored or repeated copies of existing objects.
 - Perspective: same camera angle and scale as the illustration; objects further out do not get bigger.
-- Edge specifics for this map: LEFT edge: the upper road (about 17% down) touches the edge: continue it. RIGHT edge: rocky terrain only.
+- Edge specifics for this map: LEFT edge: the upper road (about 17-21% down) and a second road near the bottom (about 79-84% down) touch the edge: continue both; frozen ground and pines elsewhere. RIGHT edge: rocky snowy terrain only; a short stone wall piece with a banner stands 150+ px inside the edge (does not touch it): do not extend it.
 
 OUTPUT FILE NAME: harita13_donus_genis.png
 
