@@ -1,7 +1,7 @@
 # N299: HAYALET PNG: kalenin G_sabit'teki sprite silueti + AYAK IZI poligonu + kopru ayagi F + kapi merkezi, avlu isteminin resim koordinatlarinda (referans, resme BOYANMAZ).
 # Kullanim: python -X utf8 -E araclar/n299_hayalet.py stage10_tam[,stage11_tam,...]
 # Cikti: notlar/inceleme/n299/hayalet/<harita>.png (resim_mantiksal_px x2 tuval, RGBA) + <harita>.json (resim px: ayak izi poligonu, F, kapi, G, kapsayan kutu, avlu cercevesi 0.90G x 0.33G)
-# F: TABLO ankraj (+ avlu dx,dy varsa); G: n299/g_sabit.json; kale yonu: avlu.json oneri.ayna (yol sagdan geliyorsa kale aynalanir)
+# env F_DX/F_DY: ankraji (dunya birimi) kaydirir (deneme/oneri). F: TABLO ankraj (+ avlu dx,dy varsa); G: n299/g_sabit.json; kale yonu: avlu.json oneri.ayna (yol sagdan geliyorsa kale aynalanir)
 import sys, os, json, re, subprocess, numpy as np
 from PIL import Image, ImageDraw
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -29,7 +29,7 @@ def hull(P):
     return lo[:-1] + up[:-1]
 for m in sys.argv[1].split(','):
     m, _, gov = m.partition(':')   # harita:G  -> G'yi elle ver (G_sabit yok olan haritalarda hayalet onerisi)
-    G = float(gov) if gov else GS[m]['G_sabit']; t = TB['harita_' + m]; F = t['ank']
+    G = float(gov) if gov else GS[m]['G_sabit']; t = TB['harita_' + m]; F = dict(t['ank']); F['x'] += float(os.environ.get('F_DX', 0)); F['y'] += float(os.environ.get('F_DY', 0))   # F_DX/F_DY: avlu kaydirma onerisi (N306 h15d)
     aj = json.load(open(os.path.join(KOK, 'notlar/inceleme/n270', m, 'avlu.json'), encoding='utf-8'))
     ayna = bool((aj.get('oneri') or {}).get('ayna'))
     if not t['avlu'] and t['yol']:   # oyun kodundaki kural (setup): yol kaleye saga dogru degil de sola giderek geliyorsa ayna (ham poligon yaklasimi)

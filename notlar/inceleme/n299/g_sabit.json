@@ -71,14 +71,16 @@
   "mevcut_kaleMax": null
  },
  "stage15_donus": {
-  "G_sabit": 300,
-  "kaynak": "1050x450",
+  "G_sabit": 670,
+  "kaynak": "844x390 670 / 1050x450 675 (n306: avlu ankraji (2224,280)->(1974,280), 250 sola)",
   "sinirlayici": "sag",
   "G_max_mevcut": 440,
   "oran": 1.47,
   "avlu_istemi": false,
   "bagli": false,
-  "mevcut_kaleMax": null
+  "mevcut_kaleMax": null,
+  "avlu_kaydirma_dx": -250,
+  "G10c_yukseklik_icin": "G>=813: F>=(-380,+80) gerekir (F=(1844,360)); o konumda plaka 5 kale kutusuna girer (1,6 birim)"
  },
  "stage15_tam": {
   "G_sabit": 960,
