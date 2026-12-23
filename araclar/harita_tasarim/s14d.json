@@ -1,0 +1,588 @@
+{
+ "_aciklama": "s14 (Element Mabedi / Kristal Ucurumlar): ONAYLI ilk ziyaret resmi harita14_tam.png ile AYNI arazi ve yol (yol resimden elle izlendi: x=1.5*px, y=1.5*py-240); donus = ayni arazi, yeni KUZEY kolu (kar izi yolundan). Hikaye figursuz (G9b).",
+ "zemin": [
+  88,
+  92,
+  104
+ ],
+ "ankraj": [
+  1830.0,
+  600.0
+ ],
+ "kale_g": 440,
+ "yuva_n": 12,
+ "yuva_min": 9,
+ "yuva_deneme": 600,
+ "kollar": {
+  "ana": [
+   [
+    -288,
+    950
+   ],
+   [
+    -100,
+    950
+   ],
+   [
+    100,
+    950
+   ],
+   [
+    300,
+    950
+   ],
+   [
+    500,
+    950
+   ],
+   [
+    700,
+    950
+   ],
+   [
+    900,
+    950
+   ],
+   [
+    1100,
+    950
+   ],
+   [
+    1300,
+    950
+   ],
+   [
+    1430,
+    950
+   ],
+   [
+    1463,
+    946
+   ],
+   [
+    1495,
+    935
+   ],
+   [
+    1524,
+    917
+   ],
+   [
+    1547,
+    894
+   ],
+   [
+    1565,
+    865
+   ],
+   [
+    1576,
+    833
+   ],
+   [
+    1580,
+    800
+   ],
+   [
+    1576,
+    767
+   ],
+   [
+    1565,
+    735
+   ],
+   [
+    1547,
+    706
+   ],
+   [
+    1524,
+    683
+   ],
+   [
+    1495,
+    665
+   ],
+   [
+    1463,
+    654
+   ],
+   [
+    1430,
+    650
+   ],
+   [
+    1230,
+    650
+   ],
+   [
+    1030,
+    650
+   ],
+   [
+    870,
+    650
+   ],
+   [
+    837,
+    646
+   ],
+   [
+    805,
+    635
+   ],
+   [
+    776,
+    617
+   ],
+   [
+    753,
+    594
+   ],
+   [
+    735,
+    565
+   ],
+   [
+    724,
+    533
+   ],
+   [
+    720,
+    500
+   ],
+   [
+    724,
+    467
+   ],
+   [
+    735,
+    435
+   ],
+   [
+    753,
+    406
+   ],
+   [
+    776,
+    383
+   ],
+   [
+    805,
+    365
+   ],
+   [
+    837,
+    354
+   ],
+   [
+    870,
+    350
+   ],
+   [
+    1070,
+    350
+   ],
+   [
+    1170,
+    350
+   ],
+   [
+    1270,
+    350
+   ],
+   [
+    1470,
+    350
+   ],
+   [
+    1590,
+    350
+   ],
+   [
+    1650,
+    350
+   ],
+   [
+    2118,
+    350
+   ]
+  ]
+ },
+ "arazi": [
+  {
+   "ad": "kiyi_buz_sol",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     -240
+    ],
+    [
+     105,
+     -240
+    ],
+    [
+     105,
+     1296
+    ],
+    [
+     0,
+     1296
+    ]
+   ],
+   "renk": [
+    70,
+    90,
+    120
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kiyi_klif_alt",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     945
+    ],
+    [
+     2304,
+     945
+    ],
+    [
+     2304,
+     1296
+    ],
+    [
+     0,
+     1296
+    ]
+   ],
+   "renk": [
+    80,
+    90,
+    100
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "orman_klif_ust",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     -240
+    ],
+    [
+     1290,
+     -240
+    ],
+    [
+     1290,
+     -90
+    ],
+    [
+     0,
+     -90
+    ]
+   ],
+   "renk": [
+    50,
+    60,
+    60
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "rune_platformu",
+   "tip": "poly",
+   "nokta": [
+    [
+     580,
+     -60
+    ],
+    [
+     880,
+     -60
+    ],
+    [
+     880,
+     250
+    ],
+    [
+     580,
+     250
+    ]
+   ],
+   "renk": [
+    120,
+    110,
+    100
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kale_avlusu",
+   "tip": "poly",
+   "nokta": [
+    [
+     1610,
+     -124
+    ],
+    [
+     2592,
+     -124
+    ],
+    [
+     2592,
+     800
+    ],
+    [
+     1610,
+     800
+    ]
+   ],
+   "renk": [
+    110,
+    105,
+    100
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kaya_1",
+   "tip": "poly",
+   "nokta": [
+    [
+     1000,
+     470
+    ],
+    [
+     1135,
+     470
+    ],
+    [
+     1135,
+     552
+    ],
+    [
+     1000,
+     552
+    ]
+   ],
+   "renk": [
+    90,
+    90,
+    90
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "orman_sag_ust",
+   "tip": "poly",
+   "nokta": [
+    [
+     2070,
+     -240
+    ],
+    [
+     2304,
+     -240
+    ],
+    [
+     2304,
+     390
+    ],
+    [
+     2070,
+     390
+    ]
+   ],
+   "renk": [
+    40,
+    60,
+    50
+   ],
+   "engel": "plaka"
+  }
+ ],
+ "arazi_en": "a frozen sea-cliff coast with a temple of four elements: the sea and its sheer cliffs run down the whole left edge and along the bottom edge (pale blue sea-ice, cold water, dark rock), a cliff line and dark pine forest at the top edge; in the upper left a ring-shaped rune-stone platform with four small element shrines (fire, water, earth, wind), plates avoid it; the open frost meadow between the road's bends is calm ground with a few rocks where the tower plates go; the road is a gravel coast track that enters at the left edge near the bottom, runs east along the bottom of the meadow, climbs and falls in two wide U-turns through the meadow and then runs east along the upper part to the temple courtyard's left gate; right third: the temple stronghold's rise and courtyard on the headland at the right of the picture.",
+ "yol_en": "ONE road arm enters from outside the picture at the LEFT edge near the bottom, runs east along the bottom of the meadow, turns up in a wide U-turn on the right, runs west through the middle, turns up in a second wide U-turn on the left and runs east along the upper part of the meadow to the temple courtyard's left gate on the right of the picture; no junctions, no forks, no crossings",
+ "tam": {
+  "an_tr": "soğuk sabah, mabet güç veriyor (ilk ziyaret)",
+  "an_en": "cold bright morning on a frozen coast, pale gold light",
+  "an_en_kisa": "a cold bright morning at a cliff-top temple of four elements, awed and wary",
+  "yer_en": "Temple of Elements",
+  "odak": [
+   620.0,
+   62.0,
+   840.0,
+   232.0
+  ],
+  "hikaye_en": "The Temple of Elements on its frozen sea cliffs, in a cold bright morning: four ancient shrines, one for each power, stand in a ring of rune stones and only one of them can be awakened for this war. The chosen shrine glows; the other three lie dim under frost. Blue-and-gold banners stand on the temple wall, and far to the north the ridge is dark with snow-drift trails where the ice raiders will come.",
+  "odak_en": "the RING OF FOUR ELEMENT SHRINES on a rune-stone platform (upper left): a fire brazier, a stone water basin, a rough earth monolith and a carved wind spire, one of them glowing brightly with the others dim under frost, a shaft of pale gold light on the platform. It must be the brightest, largest readable thing in the picture.",
+  "ikincil_en": [
+   "THE FROZEN CLIFF EDGE along the bottom: broken ice plates and sea-ice against dark rock, a cold mist, a stranded wreck of a longship half in the ice (no people).",
+   "DRIFTED SNOW TRAILS and huge frozen footprints coming down from the dark northern ridge at the upper left, as marks only (no creatures visible).",
+   "THE TEMPLE'S OUTER WORKS around the castle on the right: low stone wall, rune-carved pillars with faint glow, blue-and-gold pennants."
+  ],
+  "odak_tr": "Dört element sunağının taş çemberi (sağ üst): ateş mangalı, su havzası, toprak dikilitaşı, rüzgâr sütunu; biri parlak, üçü donla örtülü.",
+  "ikincil_tr": [
+   "alt kenarda kırık buz levhaları, kayalık uçurum ve buza saplanmış yarı gömülü bir uzun gemi enkazı, soğuk sis",
+   "kuzey sırttan inen kar izleri ve iri donmuş ayak izleri (yalnız iz, canlı yok)",
+   "mabedin dış duvarı, rünlü sütunlar, mavi-altın flamalar"
+  ],
+  "ozet_tr": "Element Mabedi: soğuk parlak sabah, buzlu kıyı uçurumu. Odak: dört element sunağı çemberi (sağ üst; biri parlıyor). İkincil: kıyıdaki buz ve gemi enkazı, kuzeyden inen kar izleri, mabedin rünlü dış duvarı. Yol üst kenardan girer, sol kıyının uçurum kenarından aşağı iner, iki kez dönerek (alt, üst) kıvrılır ve alt kıyı boyunca doğuya yürüyüp sağ alttaki mabet kalesine yükselerek varır. Kale = mabedin kalesi (G10).",
+  "tek_cumle_tr": "Dört kadim sunaktan yalnız biri uyanabilir: buzlu kıyıda mabet güç topluyor, kuzeyden kar izleri iniyor.",
+  "isik_en": "Cold bright pale-gold light from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle and tower sprites).",
+  "video_en": [
+   "sea-ice drifts slowly and mist rolls along the cliff edge",
+   "the chosen shrine's flame flickers",
+   "banners and pennants flutter",
+   "snow dust blows across the ridge",
+   "a few small seabirds cross the sky"
+  ],
+  "video_tr": [
+   "deniz buzu yavaşça sürüklenir, sis kıyıda yürür",
+   "seçilen sunağın alevi titrer",
+   "flamalar dalgalanır",
+   "sırtta kar tozu savrulur",
+   "gökte birkaç martı"
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": null,
+  "yol_en": "ONE road arm enters from outside the picture at the TOP edge near the upper left (along the cliff line), runs south along the left coast, makes a wide round turn at the bottom, runs north through the meadow, makes a second wide round turn at the top, runs south again, turns east along the bottom clifftop and rises at the end to the courtyard on the headland in the lower right; no junctions, no forks, no crossings"
+ },
+ "donus": {
+  "an_tr": "kar fırtınası akşamı, ikinci kuşatma (dönüş)",
+  "an_en": "a blue blizzard dusk on the frozen coast, driving snow, cold blue light with a faint gold glow from the temple",
+  "an_en_kisa": "the same frozen coast in a blizzard at dusk: the temple under siege, a second road of dark ice-light and black frost banners coming down from the north",
+  "yer_en": "Crystal Cliffs",
+  "odak": [
+   620.0,
+   62.0,
+   840.0,
+   232.0
+  ],
+  "hikaye_en": "The same frozen coast in a blizzard at blue dusk: the Crystal Cliffs. The ring of four element shrines glows hard against the storm, frost-white and gold, while blue ice crystals have grown over the cliffs and the snow is driving sideways. From the dark northern ridge a second road now runs down into the upper meadow: where the huge footprints once led, the snow is trampled into a broad dark track marked with black-iced banners on tall poles and a line of cold blue ice-lanterns, and it joins the main road on its upper run before the temple's gate. The longship wreck at the bottom is frozen solid. No figures anywhere.",
+  "odak_en": "THE RING OF FOUR ELEMENT SHRINES on the rune-stone platform (upper left) in the storm: the fire brazier burning bright gold against the blizzard, the water basin frozen into blue crystal, the earth monolith rimed with frost and the wind spire wrapped in a spiral of snow, blue ice crystals growing around the platform, no figure of any kind. It must be the brightest, largest readable thing in the picture.",
+  "ikincil_en": [
+   "THE NEW NORTHERN ROAD: a broad dark trampled track coming down from the northern ridge across the meadow, black-iced banners on tall poles and a line of cold blue ice-lanterns along it, joining the old coast road (the second road, objects only).",
+   "BLUE ICE CRYSTALS grown over the cliff edge and along the cliffs, the frozen longship wreck at the bottom half buried in drifting snow (no people).",
+   "THE TEMPLE'S OUTER WORKS on the right in the storm: low stone wall rimed with ice, rune pillars glowing faintly, blue-and-gold pennants snapping in the wind."
+  ],
+  "odak_tr": "Fırtınada rün taşı platformundaki dört element mabedi halkası: kar fırtınasına karşı parlak altın yanan ocak, mavi kristale donmuş su havzası, kırağılı toprak dikilitaşı ve kar sarmalıyla sarılı rüzgâr kulesi, platformun çevresinde mavi buz kristalleri; üstünde hiçbir figür yok.",
+  "ikincil_tr": [
+   "Yeni kuzey yolu: kuzey sırtından çayırın üstüne inen geniş koyu çiğnenmiş iz, boyunca buzlu kara sancaklar ve soğuk mavi buz fenerleri, eski kıyı yoluna katılan (ikinci yol, yalnız nesne)",
+   "Uçurumun kenarında ve boyunca büyümüş mavi buz kristalleri, altta savrulan karda yarı gömülü donmuş gemi enkazı (insan yok)",
+   "Sağda fırtınada mabedin dış surları: buz tutmuş alçak taş duvar, hafif parlayan rün sütunları, rüzgârda çırpınan mavi-altın flamalar"
+  ],
+  "ozet_tr": "Kristal Uçurumlar: aynı donmuş kıyı, mavi kar fırtınası akşamı, ikinci kuşatma. Odak: üst solda fırtınada dört element mabedi halkası (altın ocak, donmuş havuz, karlı rüzgâr kulesi). İkincil: kuzey sırtından inen yeni koyu yol (buzlu kara sancaklar, mavi buz fenerleri), mavi buz kristalleri, mabedin buzlu dış surları. YENİ KOL (G8e): ikinci kol ÜST kenarın ortasından girer, üst çayırdan inip doğuya dönerek kapıdan önce ana yolun üst yürüyüşüne katılır. Ana yol sol kenarın altından girip yılan gibi (iki geniş U) sağdaki mabedin sol kapısına varır. Kale = mabedin kalesi (gece).",
+  "tek_cumle_tr": "Fırtınada mabet iki yoldan kuşatılıyor: kuzey sırtından inen yeni iz, buzlu kara sancaklarla eski kıyı yoluna katılıyor.",
+  "isik_en": "Cold blue blizzard dusk light from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); warm gold light only at the fire brazier and the temple windows.",
+  "video_en": [
+   "driving snow and blowing snow dust across the whole picture",
+   "the brazier flame flickers gold against the storm",
+   "the black-iced banners and pennants flutter hard",
+   "the blue ice-lanterns pulse faintly",
+   "sea-ice grinds slowly at the cliff foot"
+  ],
+  "video_tr": [
+   "tüm resim boyunca savrulan kar ve kar tozu",
+   "ocak alevi fırtınada altın titrer",
+   "buzlu kara sancaklar ve flamalar sert dalgalanır",
+   "mavi buz fenerleri hafifçe atar",
+   "uçurum dibinde deniz buzu yavaşça sürtünür"
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": "gece",
+  "yol_en": "TWO road arms: the MAIN coast road enters at the LEFT edge near the bottom, runs east along the bottom of the meadow, turns up in a wide U-turn on the right, runs west through the middle, turns up in a second wide U-turn on the left and runs east along the upper part to the temple courtyard's left gate at the right of the picture; the SECOND arm (new) enters at the TOP edge in the middle, runs down across the upper meadow and bends east to join the upper run before the gate; no other junctions, no crossings",
+  "kollar_ek": {
+   "kuzey": {
+    "bas": [
+     [
+      1250,
+      -432
+     ],
+     [
+      1250,
+      -300
+     ],
+     [
+      1250,
+      140
+     ],
+     [
+      1250,
+      180
+     ],
+     [
+      1250,
+      200
+     ],
+     [
+      1253,
+      229
+     ],
+     [
+      1261,
+      257
+     ],
+     [
+      1275,
+      283
+     ],
+     [
+      1294,
+      306
+     ],
+     [
+      1317,
+      325
+     ],
+     [
+      1343,
+      339
+     ],
+     [
+      1371,
+      347
+     ]
+    ],
+    "katil": 45
+   }
+  },
+  "yol_tr": "İki yol kolu vardır: ana kol üst kenardan (sol üstte) girer, sol kıyı boyunca aşağı iner, altta dönüp iki uzun U dönüşüyle çayırdan geçer ve kıyı yamacında doğuya, mabedin kalesine varır; ikinci kol üst kenardan (biraz sağda) girer, kar izlerinin yolundan güneydoğuya çayırı geçip son yürüyüşte ana yola katılır."
+ },
+ "sablon": "F",
+ "kale_konum": "sag orta",
+ "giris": "sol kenar alt (ana); donus + ust kenar (ikinci kol)",
+ "plaka_marj": 0,
+ "plaka_marj_x": 0,
+ "bant_zorunlu": false,
+ "detay_kontrol": true,
+ "alan_kale_say": true,
+ "yuva_cv_min": 0.085,
+ "yuva_tohum_say": 16,
+ "giris_ust_alt_kabul": true,
+ "g8b_alan_esik": 80,
+ "resimden_yol": true,
+ "g8b_esik_gerekce": "N244: onayli resim (harita14_tam.png) yolu yeniden cizilemez: iki U donusu yaricapi ~84-97 (kavis esigi 75), yol uzantisi x>=240, x kapsami %82 (alan esigi %80); inceleyen onayi gerekir",
+ "kavis_esik": 75,
+ "yuva_bot_kanit": "bot32 bolum 27+28 (11 yuva, donus, iki kol): normal --sadece=1,3 gecti (27: dengeli 32/32, zirh 32/32; 28: dengeli 32/32, zirh 32/32); zorK 1.5 kisa kosu: dengeli gecti (27: 26/32, 28: 10/32), zirh GECMEDI (0/32 ve 0/32) ama bolum dengeli ile gecildi",
+ "kale_buyutme": 1.7,
+ "avlu_yasak": true,
+ "avlu_arka": 0.25,
+ "yuva_y_min": 215.0,
+ "yuva_y_max": 770.0,
+ "g10c_not": "N290: s14d.json: donus kale_buyutme 1.7, ankraj (1830,600), yilan yol, kapi sol sur, odak 220x170 ust sola tasindi, 9 yuva (min 9); s14.json (tam) degismedi; avlu% G8b yeniden tanim bekliyor"
+}
