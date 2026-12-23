@@ -204,7 +204,8 @@ def yerlestir(S, V, kat, yol, kb, tohum=7):
     gevsek_px = S.get('kale_kutu_gevsek_px', 0); gevsek_f = kale_mesafe_fn(S, V) if gevsek_px else None
     cand = []; AVLU_YOL = yol
     mx, my = S.get('plaka_marj_x', 0), S.get('plaka_marj', 0)   # N209(a): güvenli alandan marj (birim; 60 px = 112 birim)
-    for x in range(SAFE_X[0] + 115 + mx, SAFE_X[1] - 114 - mx, 12):
+    sx_ = tuple(S.get('safe_x', SAFE_X))   # N283: spec'e ozel yuva bandi (B+ 'yatay' kontrolu asil siniri koyar; orta alan dis seridi 8% bos)
+    for x in range(sx_[0] + 115 + mx, sx_[1] - 114 - mx, 12):
         for y in range(SAFE_Y[0] + 29 + my, SAFE_Y[1] - 77 - my, 12):
             s = (x, y)
             if S.get('yuva_y_min') is not None and y < S['yuva_y_min']: continue   # N267: B+ kafa/HUD (ust satir cok yukarida olmasin)
