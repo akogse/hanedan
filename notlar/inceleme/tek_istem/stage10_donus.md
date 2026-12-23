@@ -23,3 +23,6 @@ G_hedef 940; G_max 842 (eski ölçü 680); oran 0.90: avlu genişletme **EVET**.
 
 ## AVLU GENİŞLET (N296, kullanıcı kararı)
 h10d (G_hedef 940): avlu genişletme YAPILACAK. Yeni sur, kapı ve avlu zemini kalenin boyuna göre boyanır (0,90G x 0,33G); KALE ÇİZDİRİLMEZ, zemin boş. Tek ZIP: E_avlu-4.zip (teslim/e_paketi_v2/kullanici/5x_*_avlu). Üretim sayısına dahil.
+
+## KÖPRÜ AYAĞI / HAYALET (N298-N300)
+KÖPRÜ AYAĞI: TEMİZ (kar/yol aynı renk ailesi), ama avlu genişlediği için istemde BRIDGE FOOT TRANSITION + turuncu F var. N299: hayalet G 940 + mavi çerçeve.

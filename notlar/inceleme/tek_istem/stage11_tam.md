@@ -42,3 +42,6 @@ E düzeltmesi: E ÜRETİLMİŞ ve TABLO'YA BAĞLI (grup 3); önceki 'ZIP hazır'
 
 ## AVLU GENİŞLET (N296, kullanıcı kararı)
 h11t (G_hedef 1030): avlu genişletme YAPILACAK. Yeni sur, kapı ve avlu zemini kalenin boyuna göre boyanır (0,90G x 0,33G); KALE ÇİZDİRİLMEZ, zemin boş. Tek ZIP: E_avlu-4.zip (teslim/e_paketi_v2/kullanici/5x_*_avlu). Üretim sayısına dahil.
+
+## KÖPRÜ AYAĞI / HAYALET (N298-N300)
+KÖPRÜ AYAĞI: HAFİF (yol sol-alta sıkışır, plaka kenarı keskin). İstemde BRIDGE FOOT TRANSITION + turuncu F. N299: hayalet G 1030 + mavi çerçeve.

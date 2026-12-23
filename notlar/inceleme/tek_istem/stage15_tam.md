@@ -42,3 +42,6 @@ E düzeltmesi: E ÜRETİLMİŞ ve TABLO'YA BAĞLI (grup 4); önceki 'onay' satı
 
 ## AVLU GENİŞLET (N296, kullanıcı kararı)
 h15t (G_hedef 960): avlu genişletme YAPILACAK. Yeni sur, kapı ve avlu zemini kalenin boyuna göre boyanır (0,90G x 0,33G); KALE ÇİZDİRİLMEZ, zemin boş. Tek ZIP: E_avlu-4.zip (teslim/e_paketi_v2/kullanici/5x_*_avlu). Üretim sayısına dahil.
+
+## KÖPRÜ AYAĞI / HAYALET (N298-N300)
+KÖPRÜ AYAĞI: HAFİF (taş yol kale ayağına kadar, ton farkı). İstemde BRIDGE FOOT TRANSITION + turuncu F. N299: hayalet G 960 + mavi çerçeve.

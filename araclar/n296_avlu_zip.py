@@ -25,8 +25,9 @@ def hazirla(key, sira):
     rect = (cx - wp / 2, yb - dp, cx + wp / 2, yb)
     im = cv2.cvtColor(np.asarray(base), cv2.COLOR_RGB2BGR); mk = im.copy()
     cv2.polylines(mk, [poly.astype(np.int32).reshape(-1, 1, 2)], True, (0, 200, 255), 2, cv2.LINE_AA)   # mevcut avlu (sari-turuncu ince)
-    cv2.rectangle(mk, (int(rect[0]), int(rect[1])), (int(rect[2]), int(rect[3])), (255, 220, 0), 4, cv2.LINE_AA)
-    cv2.putText(mk, 'NEW FLOOR >= %dx%d px' % (round(wp), round(dp)), (int(rect[0]) + 8, int(rect[1]) - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 220, 0), 2, cv2.LINE_AA)
+    HAY = os.path.exists(os.path.join(SP, 't270', 'notlar', 'inceleme', 'n299', 'hayalet', key + '.json'))
+    if not HAY: cv2.rectangle(mk, (int(rect[0]), int(rect[1])), (int(rect[2]), int(rect[3])), (255, 220, 0), 4, cv2.LINE_AA)
+    if not HAY: cv2.putText(mk, 'NEW FLOOR >= %dx%d px' % (round(wp), round(dp)), (int(rect[0]) + 8, int(rect[1]) - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 220, 0), 2, cv2.LINE_AA)
     d = os.path.join(KO10, 'teslim', 'e_paketi_v2', 'kullanici', '%02d_%s_avlu' % (sira, hnn(key))); os.makedirs(d, exist_ok=True)
     cv2.imwrite(os.path.join(d, '1_resim.png'), im); cv2.imwrite(os.path.join(d, '3_duzeltme_isaretli.png'), mk)
     ref = os.path.join(SP, 't270', 'notlar', 'inceleme', 'n295', key + '_AB.jpg'); refvar = os.path.exists(ref)
@@ -51,6 +52,10 @@ FORBIDDEN
 
 OUTPUT FILE NAME: {hnn(key)}_avlu_duzeltilmis.png
 """
+    if HAY:
+        hj = json.load(open(os.path.join(SP, 't270', 'notlar', 'inceleme', 'n299', 'hayalet', key + '.json'), encoding='utf-8'))
+        prompt = re.sub(r"the CYAN rectangle = the MINIMUM paved floor area.*?The markings only show positions", "the translucent GHOST = the fixed castle (its ground footprint, its bridge and the direction its gate faces; ghost footprint roughly %d x %d px in the 1536-px-wide image) and the BLUE frame = the area around the ghost that the new courtyard must cover completely (today's courtyard is only about %d x %d px). The translucent ghost is a placement guide only: paint NO castle, NO ghost, NO outline in the final image. The markings only show positions" % (round(wp), round(dp), round(mevcut_w), round(mevcut_d)), prompt, flags=re.S)
+        prompt = prompt.replace("covers the cyan rectangle completely", "covers the whole BLUE frame and the ghost with a margin: the paved floor spreads under the whole ghost footprint, the new wall, gate and the bridge-foot ramp wrap tightly around the ghost, in the exact size the ghost needs (the size is FIXED: not smaller, not larger)")
     open(os.path.join(d, 'istem.txt'), 'w', encoding='utf-8').write(prompt)
     assert Image.open(os.path.join(d, '1_resim.png')).size == (1536, 1024) and rect[0] >= 0 and rect[2] <= 1536 and rect[1] >= 0, (key, rect)
     print(key, 'G_hedef', gh, 'yeni zemin px %dx%d' % (wp, dp), 'mevcut %dx%d' % (mevcut_w, mevcut_d), 'rect', [round(v) for v in rect], 'ref', refvar, flush=True)
