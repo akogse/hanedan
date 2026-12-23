@@ -1048,21 +1048,21 @@
   "an_en": "a smoky red-orange dusk, ash still falling, a deep glow from the cracks in the earth",
   "an_en_kisa": "the same burial ground at dusk, split by a glowing lava rift that runs through the middle of the field, ash falling through red-orange light",
   "yer_en": "Lava Rift",
-  "hikaye_en": "The same burial ground at dusk, days later: the Lava Rift. The earth in the middle of the field has split wide open along a jagged rift, glowing molten orange from below, with cooled black crust, steaming cracks and showers of sparks; the old grave rows on either side lean into the rift and several markers burn like torches. Ash still falls, now lit red-orange from beneath. From the bottom edge of the picture a second scorched track runs up through the grave rows, its ground baked black and glowing at the seams, and joins the old road on its last long walk to the castle. No figures anywhere.",
+  "hikaye_en": "The same burial ground at dusk, days later: the Lava Rift. The earth in the middle of the field has split wide open along a jagged rift, glowing molten orange from below, with cooled black crust, steaming cracks and showers of sparks; the old grave rows on either side lean into the rift and several markers burn like torches. Ash still falls, now lit red-orange from beneath. From the bottom edge of the picture on the right a second scorched track runs up along the right side of the field, its ground baked black and glowing at the seams, and joins the old road on its lower walk back toward the castle. No figures anywhere.",
   "odak_en": "THE LAVA RIFT in the middle of the burial field: a wide jagged crack in the earth glowing molten orange, cooled black crust floating in it, a tall plume of steam and sparks rising, the burst grave slab tilted over the rim, tilted grave markers burning like torches around it, no figure of any kind. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Mezarlığın ortasında lav yarığı: toprakta geniş, tırtıklı, alttan turuncu parlayan çatlak, içinde yüzen soğumuş kara kabuk, yükselen buhar ve kıvılcım sütunu, kenara devrilmiş mezar levhası, çevresinde meşale gibi yanan eğik mezar taşları; üstünde hiçbir figür yok.",
   "ikincil_en": [
-   "THE SECOND SCORCHED TRACK from the bottom edge: a baked black strip of ground glowing at its seams, running up between the grave rows and joining the old road (the new road arm), cooled lava crust beside it, no creatures or people.",
+   "THE SECOND SCORCHED TRACK from the bottom edge: a baked black strip of ground glowing at its seams, running up along the right side of the field and joining the old road on its lower walk (the new road arm), cooled lava crust beside it, no creatures or people.",
    "BURNING GRAVE MARKERS AND LAVA VEINS: thin glowing lava veins crossing the grave rows, several tilted markers alight like torches, sparks drifting up with the falling ash.",
    "THE FAR RUINED CHAPEL AND DEAD TREES at the right edge, lit orange from the rift, half hidden in the ash."
   ],
   "ikincil_tr": [
-   "Alt kenardan gelen ikinci yanık iz: dikişlerinden parlayan, pişmiş kara toprak şeridi; mezar sıraları arasından yükselip eski yola katılır (yeni yol kolu), yanında soğumuş lav kabuğu, canlı ya da insan yok",
+   "Alt kenardan (sağ kısım) gelen ikinci yanık iz: dikişlerinden parlayan, pişmiş kara toprak şeridi; tarlanın sağ yanından yükselip eski yola katılır (yeni yol kolu), yanında soğumuş lav kabuğu, canlı ya da insan yok",
    "Yanan mezar taşları ve lav damarları: mezar sıralarını kesen ince parlak damarlar, meşale gibi yanan eğik taşlar, düşen külle yükselen kıvılcımlar",
    "Sağ kenarda yarıktan turuncu aydınlanan uzak yıkık şapel ve kuru ağaçlar, külün içinde yarı gizli"
   ],
-  "ozet_tr": "Lav Yarığı: aynı mezarlık, kızıl alacakaranlık, ortadan yarılmış toprak. Odak: tarlanın ortasındaki parlayan lav yarığı (kara kabuk, buhar ve kıvılcım sütunu, meşale gibi yanan mezar taşları). İkincil: alt kenardan yükselen yanık iz (yeni yol kolu), lav damarları ve yanan taşlar, uzak yıkık şapel. YENİ KOL (G8e): ikinci kol ALT kenardan girer, mezar sıraları arasından yükselip alt yürüyüşte ana yola katılır. Arazi ilk ziyaretle AYNI. Kale = sınır mezarlığının kalesi.",
-  "tek_cumle_tr": "Mezarlığın ortası yarıldı, lav yarığı kızıl ışık saçıyor; bu kez alt kenardan yanık bir iz de eski yola katılıyor.",
+  "ozet_tr": "Lav Yarığı: aynı mezarlık, kızıl alacakaranlık, ortadan yarılmış toprak. Odak: tarlanın ortasındaki parlayan lav yarığı (kara kabuk, buhar ve kıvılcım sütunu, meşale gibi yanan mezar taşları). İkincil: alt kenardan yükselen yanık iz (yeni yol kolu), lav damarları ve yanan taşlar, uzak yıkık şapel. YENİ KOL (G8e): ikinci kol ALT kenardan (sağ kısım) girer, tarlanın sağ yanından yükselip batıya dönerek ana yolun alt dönüş yürüyüşüne katılır. Arazi ilk ziyaretle AYNI. Kale = sınır mezarlığının kalesi.",
+  "tek_cumle_tr": "Mezarlığın ortası yarıldı, lav yarığı kızıl ışık saçıyor; bu kez alt kenardan (sağdan) yanık bir iz de eski yola katılıyor.",
   "isik_en": "Low red-orange glow from the rift in the middle and dim dusk light from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); the brightest light is at the lava rift.",
   "video_en": [
    "molten orange light pulses in the rift and sparks rise",
@@ -1104,39 +1104,43 @@
     950
    ]
   ],
-  "yol_tr": "İki yol kolu vardır: ana kol sol kenardan (üst yükseklikte) girer, üst kenar boyunca doğuya yürür, sağda aşağı inip geri döner, mezar sıraları arasında iki dönüşle batıya yürür ve sol ortadaki kaleye alttan varır; ikinci kol alt kenardan girer, mezar sıraları arasından kuzeybatıya yükselip alt yürüyüşte ana yola katılır.",
+  "yol_tr": "İki yol kolu vardır: ana kol sol kenardan (üst yükseklikte) girer, üst kenar boyunca doğuya yürür, sağda aşağı inip geri döner, mezar sıraları arasında iki dönüşle batıya yürür ve sol ortadaki kaleye alttan varır; ikinci kol alt kenarın sağ kısmından girer, tarlanın sağ yanından kuzeye yükselip batıya dönerek ana yolun alt dönüş yürüyüşüne katılır.",
   "kollar_ek": {
    "alt": {
     "bas": [
      [
-      1350,
-      1320
+      2150,
+      1500
      ],
      [
-      1342,
-      1185
+      2150,
+      1300
      ],
      [
-      1290,
-      1095
+      2140,
+      1120
      ],
      [
-      1200,
-      1035
+      2110,
+      980
      ],
      [
-      1110,
-      982
+      2060,
+      890
      ],
      [
-      1035,
-      948
+      1990,
+      835
+     ],
+     [
+      1920,
+      805
      ]
     ],
-    "katil": 149
+    "katil": 110
    }
   },
-  "yol_en": "TWO road arms: the MAIN arm enters at the LEFT edge near the top, runs east along the top of the burial field, turns south and doubles back west along the lower field in two long wide turns between the rows of graves, then hooks up to arrive at the foot of the castle's bridge at the middle left from the lower left; the SECOND arm (a new scorched track) enters at the BOTTOM edge in the lower middle, runs north-west up through the grave rows and merges softly into the main road on its last long walk; no other junctions, no crossings"
+  "yol_en": "TWO road arms: the MAIN arm enters at the LEFT edge near the top, runs east along the top of the burial field, turns south and doubles back west along the lower field in two long wide turns between the rows of graves, then hooks up to arrive at the foot of the castle's bridge at the middle left from the lower left; the SECOND arm (a new scorched track) enters at the BOTTOM edge in the lower right, runs north up along the right side of the burial field and curves west to merge softly into the main road on its lower walk back west; no other junctions, no crossings"
  },
  "sablon": "I",
  "kale_konum": "sol orta",
@@ -1149,7 +1153,8 @@
  "yuva_cv_min": 0.078,
  "yuva_tohum_say": 20,
  "giris_ust_alt_kabul": true,
- "yuva_bot_kanit": "bekliyor",
+ "yuva_bot_kanit": "bot32 bolum 19+20 (11 yuva, donus, iki kol; yeni alt kol 3072 birim sag alttan): normal --sadece=1,3 --hepsi 3 tohum (0,1,2) 4/4 gecti (dengeli 28/28, zirh 28/28); zorK 1.5 ayni 3 tohum 4/4 gecti (kale 28/28)",
  "kavis_esik": 65,
- "resimden_yol": true, "g8b_esik_gerekce": "N245: onayli resim (harita09_tam.png) yolu yeniden cizilemez: sol alt kanca donusu resimde yaricap ~74 birim; kavis esigi bu harita icin 65 (inceleyen onayi gerekir)"
+ "resimden_yol": true,
+ "g8b_esik_gerekce": "N245: onayli resim (harita09_tam.png) yolu yeniden cizilemez: sol alt kanca donusu resimde yaricap ~74 birim; kavis esigi bu harita icin 65 (inceleyen onayi gerekir)"
 }

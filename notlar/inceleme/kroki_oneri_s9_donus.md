@@ -15,3 +15,6 @@ G8e %35 (yeni ALT kol: alt kenardan, mezar sirasi arasindan kuzeybatiya, alt yur
 1. Yeni kolu UZAT: alt kenardan degil sag alt kosegeden girip alt yuruyusu uzun kat ettir (>=3000 birim) ya da kolu ana yolun ORTA bacagina katilacak sekilde (alt yuruyus yerine) yeniden ciz; ilk menzile >=900 birim.
 2. veya yuva_min 9 + bolum 20 icin ek yuva (11-12) ve G8c 'gereksiz' esigini tek yuva icin gevset.
 3. veya ikinci kolu yalniz bolum 19 icin kullan (bolum 20 ana yola dusur): sefer_bolumleri(9,'donus') = [19,20] oldugundan yol_19/yol_20 ayri verilebilir.
+
+## N246 sonucu (23 Ara): COZULDU, ZIP URETILDI (teslim/s9_donus.zip)
+Yeni kol uzatildi: alt kenarin SAG kisminden (x~2150) girer, tarlanin sag yanindan kuzeye yukselip batiya donerek ana yolun alt donus yuruyusune (idx 110) katilir: uzunluk 1972 -> 3072. Yuva 9 -> 11 (arac yeniden yerlestirdi; G8c gereksiz 0, okcu payi min %8,2), G8g 86,9 px, G8h temiz, kavis 78 (esik 65), G8e: yeni kol var, tam-disi oran %23 (N246'daki >=%50 hedefi TUTMADI; kol uzunlugu bot icin yeterli oldu). Bot32 bolum 19+20: normal ve zorK 1.5, 3 tohum (0,1,2), dengeli+zirh 24/24 gecti (kale 28/28).
