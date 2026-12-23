@@ -137,6 +137,482 @@
     ]
    ]
   },
+  "kamera_tara": {
+   "x0": -16.5,
+   "y0": -304.08985879332477,
+   "zoom": 0.8114583333333333,
+   "tara": [
+    {
+     "dy": -400,
+     "scrollY": -406.5,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": -360,
+     "scrollY": -406.5,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": -320,
+     "scrollY": -406.5,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": -280,
+     "scrollY": -406.5,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": -240,
+     "scrollY": -406.5,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": -200,
+     "scrollY": -406.5,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": -160,
+     "scrollY": -406.5,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": -120,
+     "scrollY": -406.5,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": -80,
+     "scrollY": -384.1,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": -40,
+     "scrollY": -344.1,
+     "alt_hud": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": 0,
+     "scrollY": -304.1,
+     "alt_hud": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      6,
+      7
+     ]
+    },
+    {
+     "dy": 40,
+     "scrollY": -264.1,
+     "alt_hud": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      6,
+      7
+     ]
+    },
+    {
+     "dy": 80,
+     "scrollY": -224.1,
+     "alt_hud": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      8,
+      10,
+      11
+     ],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      6,
+      7
+     ]
+    },
+    {
+     "dy": 120,
+     "scrollY": -184.1,
+     "alt_hud": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      7
+     ]
+    },
+    {
+     "dy": 160,
+     "scrollY": -144.1,
+     "alt_hud": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      7
+     ]
+    },
+    {
+     "dy": 200,
+     "scrollY": -104.1,
+     "alt_hud": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      7
+     ]
+    },
+    {
+     "dy": 240,
+     "scrollY": -64.1,
+     "alt_hud": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      7
+     ]
+    },
+    {
+     "dy": 280,
+     "scrollY": -24.1,
+     "alt_hud": [
+      8
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      4,
+      1,
+      2
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 320,
+     "scrollY": 15.9,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      3,
+      4,
+      1,
+      2
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 360,
+     "scrollY": 55.9,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      3,
+      4,
+      1,
+      2
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 400,
+     "scrollY": 95.9,
+     "alt_hud": [],
+     "ekran_disi": [
+      1,
+      2
+     ],
+     "kafa_ust": [
+      3,
+      4,
+      1,
+      2
+     ],
+     "hud_dugme": []
+    }
+   ]
+  },
   "m3_kale": {
    "kutu": [
     103,
@@ -167,6 +643,213 @@
    "min": 0.968,
    "tepe_min": 1
   },
+  "bant_kal": [
+   {
+    "i": 1,
+    "model_tepe": 37.5,
+    "gercek_tepe": 36.9,
+    "tepe_fark": 0.6,
+    "model_taban": 145.6,
+    "gercek_taban": 144.8,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 2.8,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 2.2,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 263.8
+   },
+   {
+    "i": 2,
+    "model_tepe": 34.3,
+    "gercek_tepe": 31.1,
+    "tepe_fark": 3.2,
+    "model_taban": 142.4,
+    "gercek_taban": 139.5,
+    "taban_fark": 2.9,
+    "gercek_ust_girdi": 8.7,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 5.4,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 673.7
+   },
+   {
+    "i": 3,
+    "model_tepe": 122.2,
+    "gercek_tepe": 126.6,
+    "tepe_fark": -4.4,
+    "model_taban": 230.3,
+    "gercek_taban": 229.7,
+    "taban_fark": 0.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 616.6
+   },
+   {
+    "i": 4,
+    "model_tepe": 119.0,
+    "gercek_tepe": 127.2,
+    "tepe_fark": -8.2,
+    "model_taban": 227.1,
+    "gercek_taban": 227.4,
+    "taban_fark": -0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 695.1
+   },
+   {
+    "i": 5,
+    "model_tepe": 215.1,
+    "gercek_tepe": 242.6,
+    "tepe_fark": -27.5,
+    "model_taban": 323.2,
+    "gercek_taban": 324.1,
+    "taban_fark": -0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 731.4
+   },
+   {
+    "i": 6,
+    "model_tepe": 258.4,
+    "gercek_tepe": 257.9,
+    "tepe_fark": 0.6,
+    "model_taban": 366.6,
+    "gercek_taban": 365.7,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 29.9,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 30.7,
+    "gercek_hud_zon": true,
+    "px_bas": 664.9
+   },
+   {
+    "i": 7,
+    "model_tepe": 301.2,
+    "gercek_tepe": 297.1,
+    "tepe_fark": 4.1,
+    "model_taban": 409.4,
+    "gercek_taban": 406.7,
+    "taban_fark": 2.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 70.9,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 73.5,
+    "gercek_hud_zon": true,
+    "px_bas": 123.7
+   },
+   {
+    "i": 8,
+    "model_tepe": 313.2,
+    "gercek_tepe": 317.6,
+    "tepe_fark": -4.4,
+    "model_taban": 421.4,
+    "gercek_taban": 420.8,
+    "taban_fark": 0.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 84.9,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 85.5,
+    "gercek_hud_zon": false,
+    "px_bas": 264.4
+   },
+   {
+    "i": 9,
+    "model_tepe": 301.2,
+    "gercek_tepe": 309.4,
+    "tepe_fark": -8.2,
+    "model_taban": 409.4,
+    "gercek_taban": 409.6,
+    "taban_fark": -0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 73.8,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 73.5,
+    "gercek_hud_zon": false,
+    "px_bas": 338.5
+   },
+   {
+    "i": 10,
+    "model_tepe": 309.4,
+    "gercek_tepe": 337.0,
+    "tepe_fark": -27.5,
+    "model_taban": 417.6,
+    "gercek_taban": 418.4,
+    "taban_fark": -0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 82.6,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 81.7,
+    "gercek_hud_zon": false,
+    "px_bas": 504.9
+   },
+   {
+    "i": 11,
+    "model_tepe": 305.6,
+    "gercek_tepe": 304.7,
+    "tepe_fark": 0.9,
+    "model_taban": 413.7,
+    "gercek_taban": 413.2,
+    "taban_fark": 0.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 77.3,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 77.9,
+    "gercek_hud_zon": false,
+    "px_bas": 583.5
+   }
+  ],
+  "m4_uc": [
+   {
+    "slot": 2,
+    "cember": [
+     576,
+     29,
+     771,
+     224
+    ],
+    "menu": [
+     554,
+     13,
+     736,
+     221
+    ],
+    "ekran": [
+     844,
+     390
+    ]
+   },
+   {
+    "slot": 5,
+    "cember": [
+     634,
+     210,
+     829,
+     405
+    ],
+    "menu": [
+     546,
+     114,
+     728,
+     323
+    ],
+    "ekran": [
+     844,
+     390
+    ]
+   }
+  ],
   "m6_dokunma": {
    "n": 11,
    "plaka_gorunen_dogru": 6,
@@ -179,20 +862,26 @@
    "not_": "[sol,ust,sag,alt] px; menu bileşenlerinin sınırı, ekran dışına çıkan px"
   },
   "m278": {
-   "ornek": 5293,
-   "hud": 466,
-   "band": 488,
+   "ornek": 7568,
+   "hud": 602,
+   "band": 2566,
    "boss_ornek": 0,
    "boss_arkada": 0,
    "kahraman_plakada": 0,
    "asker_plakada": 0,
-   "asker_ornek": 24,
+   "asker_ornek": 12,
    "boss_gorundu": false,
+   "hud_bolge": {
+    "[20, 74, 60, 114]": 204,
+    "[642, 333, 823, 381]": 284,
+    "[110, 330, 164, 384]": 112,
+    "[25, 305, 86, 367]": 2
+   },
    "son": {
     "idx": 8,
     "tot": 9,
-    "kalan": 136,
-    "bitti": false
+    "kalan": 119,
+    "bitti": true
    }
   },
   "hata": []
