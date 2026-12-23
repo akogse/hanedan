@@ -1,11 +1,11 @@
 {
  "harita": "stage10_donus",
  "kopru_ayagi_resim_px": [
-  1116,
-  553
+  1072,
+  560
  ],
  "tolerans_px": 15,
- "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 27.0; h10d: kol C gozle (1116,553) +-15 kabul edildi (kar yolu uca dogru soluk, renk testi 1030,589 dedi)",
+ "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 27.0; h10d: kol C gozle (1116,553) +-15 kabul edildi (kar yolu uca dogru soluk, renk testi 1030,589 dedi); N308 TAM BOY temiz resim kirpmasi (n306/h10d_F_kirp.jpg x3): boyali yol tas zemine (merdiven ayagi) (1070-1075,558-562) de birleşiyor; (1116,553) tas sutun ustu, (1040,582) yol ortasi: F=(1072,560) +-15",
  "tablo_yol_sonu_px": [
   1094,
   542
