@@ -1,0 +1,32 @@
+{
+ "harita": "kizilay_tam",
+ "resim": "tablo_kizilay_tam",
+ "resim_mantiksal_px": [
+  1536,
+  1024
+ ],
+ "px_dunya_olcek": [
+  1.5,
+  1.5
+ ],
+ "resim_dunya_sol_ust": [
+  -0.0,
+  -240.0
+ ],
+ "avlu_var": false,
+ "mevcut_kale_dunya": [
+  1712,
+  773
+ ],
+ "mevcut_kale_G": 440,
+ "kale_oneri": "mevcut kale yeri uygun (avlu/kapi yok)",
+ "meydan_merkez_px": [
+  1150,
+  640
+ ],
+ "meydan_merkez_dunya": [
+  1725.0,
+  720.0
+ ],
+ "aciklama": "ACIK kirmizi toprak alan, yapi yok; kale yeri uygun"
+}

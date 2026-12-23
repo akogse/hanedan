@@ -1,0 +1,403 @@
+{
+ "harita": "stage14_tam",
+ "oneri_sinif_varyanti": {
+  "varyant": "kale_buyuk",
+  "kaleTint": "0xf6ffff",
+  "sonra_skor": 20.0,
+  "not_": "SINIF VARYANTI icin tint (oyun-testi bunu kullan); alttaki oneri tum varyantlar arasinda en iyi"
+ },
+ "isik_sinifi": {
+  "sinif": "gun",
+  "resim_tahmini": "gun",
+  "ozellikler": {
+   "L_ortalama": 49.6,
+   "beyaz_kar_orani": 0.075,
+   "mavi_orani": 0.515,
+   "ates_orani": 0.0016,
+   "doygunluk": 0.281,
+   "gri_orta_ton_orani": 0.294,
+   "b_ortalama": -2.7
+  },
+  "donus_HAVA": null,
+  "capraz_kontrol": "uyumlu",
+  "TABLO_ortam_alanlari": [],
+  "kale_varyanti_onerisi": "kale_buyuk",
+  "not_": "sinif resim ortalamasindan; yaygin ince ayar kaleTint ile (oneri alani). Ates/sicak ortam gece sinifinda turuncu yuz ile birlikte."
+ },
+ "sahne_okumasi": "BUZ KIYISI, altin isik, kayalik; sagda kale duvari ve genis avlu. Garip: kale duvarin altinda yol ucunda.",
+ "sahne": {
+  "rgb": [
+   119.2,
+   118.4,
+   124.1
+  ],
+  "lab": [
+   49.6,
+   2.8,
+   -2.7
+  ],
+  "L": 49.6,
+  "kontrast_Lstd": 18.5,
+  "doygunluk": 0.281,
+  "sicak_soguk_b": -2.7,
+  "RB_orani": 0.96
+ },
+ "avlu": {
+  "rgb": [
+   118.8,
+   110.1,
+   108.6
+  ],
+  "lab": [
+   46.6,
+   3.6,
+   2.1
+  ],
+  "L": 46.6,
+  "kontrast_Lstd": 17.9,
+  "doygunluk": 0.198,
+  "sicak_soguk_b": 2.1,
+  "RB_orani": 1.09
+ },
+ "cevre": {
+  "rgb": [
+   108.8,
+   104.2,
+   105.4
+  ],
+  "lab": [
+   43.9,
+   2.8,
+   -0.0
+  ],
+  "L": 43.9,
+  "kontrast_Lstd": 17.4,
+  "doygunluk": 0.203,
+  "sicak_soguk_b": -0.0,
+  "RB_orani": 1.03
+ },
+ "yerel": {
+  "rgb": [
+   114.3,
+   107.4,
+   107.2
+  ],
+  "lab": [
+   45.4,
+   3.2,
+   1.1
+  ],
+  "L": 45.4,
+  "kontrast_Lstd": 17.7,
+  "doygunluk": 0.201,
+  "sicak_soguk_b": 1.1,
+  "RB_orani": 1.07
+ },
+ "ates_kaynaklari": [
+  {
+   "px": [
+    1157,
+    88
+   ],
+   "yaricap_px": 14.8,
+   "alan": 684,
+   "renk": [
+    242,
+    169,
+    78
+   ],
+   "avluya_mesafe_px": 503,
+   "agirlik": 0.0027087906569724643
+  },
+  {
+   "px": [
+    1136,
+    125
+   ],
+   "yaricap_px": 12.5,
+   "alan": 492,
+   "renk": [
+    236,
+    166,
+    68
+   ],
+   "avluya_mesafe_px": 476,
+   "agirlik": 0.002174707124535472
+  },
+  {
+   "px": [
+    1190,
+    166
+   ],
+   "yaricap_px": 8.9,
+   "alan": 248,
+   "renk": [
+    236,
+    163,
+    85
+   ],
+   "avluya_mesafe_px": 418,
+   "agirlik": 0.0014203025406429764
+  },
+  {
+   "px": [
+    1189,
+    224
+   ],
+   "yaricap_px": 7.8,
+   "alan": 191,
+   "renk": [
+    237,
+    175,
+    95
+   ],
+   "avluya_mesafe_px": 364,
+   "agirlik": 0.0014414508000022308
+  },
+  {
+   "px": [
+    1246,
+    146
+   ],
+   "yaricap_px": 6.4,
+   "alan": 127,
+   "renk": [
+    234,
+    177,
+    90
+   ],
+   "avluya_mesafe_px": 424,
+   "agirlik": 0.0007091621001315444
+  },
+  {
+   "px": [
+    1128,
+    177
+   ],
+   "yaricap_px": 6.3,
+   "alan": 124,
+   "renk": [
+    228,
+    158,
+    75
+   ],
+   "avluya_mesafe_px": 432,
+   "agirlik": 0.0006651886983150982
+  },
+  {
+   "px": [
+    1149,
+    245
+   ],
+   "yaricap_px": 4.3,
+   "alan": 59,
+   "renk": [
+    235,
+    177,
+    98
+   ],
+   "avluya_mesafe_px": 362,
+   "agirlik": 0.00044967424495414345
+  },
+  {
+   "px": [
+    1138,
+    93
+   ],
+   "yaricap_px": 3.8,
+   "alan": 46,
+   "renk": [
+    243,
+    181,
+    75
+   ],
+   "avluya_mesafe_px": 505,
+   "agirlik": 0.0001805926821582551
+  },
+  {
+   "px": [
+    1095,
+    220
+   ],
+   "yaricap_px": 3.8,
+   "alan": 45,
+   "renk": [
+    238,
+    176,
+    97
+   ],
+   "avluya_mesafe_px": 412,
+   "agirlik": 0.0002701280688447828
+  },
+  {
+   "px": [
+    1114,
+    224
+   ],
+   "yaricap_px": 3.7,
+   "alan": 42,
+   "renk": [
+    234,
+    173,
+    99
+   ],
+   "avluya_mesafe_px": 398,
+   "agirlik": 0.0002685557770105701
+  }
+ ],
+ "ates_gucu_avluda_0_1": 1.0,
+ "isik_yonu": {
+  "parlak_tarafa_vektor_ekran": [
+   -0.96,
+   0.29
+  ],
+  "aci_derece_0sag_90yukari": -163.0,
+  "gradyan_L_per_px": 0.0349,
+  "net": true
+ },
+ "ates_yonu_vektor": [
+  -0.36,
+  -0.93
+ ],
+ "golge_yonu_vektor": [
+  0.96,
+  -0.29
+ ],
+ "golge_uzunlugu": "olculmedi (sur/kule golgesi resimde ince bant: ayri olcum gerekir)",
+ "kale_hava": null,
+ "kale_varyanti": "kale_buyuk",
+ "kale_mevcut_tint": "0xd2e1ff",
+ "kale_efektif_carpan": [
+  0.824,
+  0.882,
+  1.0
+ ],
+ "kale_sprite_varyantlari": {
+  "kale_buyuk": {
+   "rgb": [
+    118.4,
+    96.1,
+    73.6
+   ],
+   "lab": [
+    41.8,
+    7.1,
+    15.1
+   ],
+   "L": 41.8,
+   "kontrast_Lstd": 19.8,
+   "doygunluk": 0.444,
+   "sicak_soguk_b": 15.1,
+   "RB_orani": 1.61
+  },
+  "kale_buyuk_firtina": {
+   "rgb": [
+    61.2,
+    63.5,
+    49.7
+   ],
+   "lab": [
+    25.6,
+    -2.9,
+    7.7
+   ],
+   "L": 25.6,
+   "kontrast_Lstd": 18.2,
+   "doygunluk": 0.358,
+   "sicak_soguk_b": 7.7,
+   "RB_orani": 1.23
+  },
+  "kale_buyuk_gece": {
+   "rgb": [
+    51.4,
+    54.7,
+    72.4
+   ],
+   "lab": [
+    23.4,
+    6.6,
+    -10.6
+   ],
+   "L": 23.4,
+   "kontrast_Lstd": 17.9,
+   "doygunluk": 0.588,
+   "sicak_soguk_b": -10.6,
+   "RB_orani": 0.71
+  },
+  "kale_buyuk_kis": {
+   "rgb": [
+    130.9,
+    138.2,
+    155.6
+   ],
+   "lab": [
+    56.7,
+    2.5,
+    -10.1
+   ],
+   "L": 56.7,
+   "kontrast_Lstd": 23.4,
+   "doygunluk": 0.284,
+   "sicak_soguk_b": -10.1,
+   "RB_orani": 0.84
+  }
+ },
+ "kale_simdi_gorunen": {
+  "rgb": [
+   97.5,
+   84.8,
+   73.6
+  ],
+  "lab": [
+   36.5,
+   5.0,
+   7.8
+  ],
+  "L": 36.5,
+  "kontrast_Lstd": 17.6,
+  "doygunluk": 0.373,
+  "sicak_soguk_b": 7.8,
+  "RB_orani": 1.33
+ },
+ "uyumsuzluk": {
+  "ayrintilar": {
+   "kale_p95_L": 67.7,
+   "yerel_p95_L": 76.1,
+   "kale_soguk_piksel": 0.21,
+   "yerel_soguk_piksel": 0.34,
+   "kale_p05_L": 11.1,
+   "yerel_p05_L": 18.7
+  },
+  "skor_dE_kale_vs_avlu_cevresi": 16.2,
+  "skor_dE_kale_vs_tum_sahne": 16.9,
+  "L_farki": -8.9,
+  "yorum": "yuksek = yapistirilmis gorunur (dE>20 belirgin, >35 cok belirgin)"
+ },
+ "oneri": {
+  "varyant": "kale_buyuk_kis",
+  "kaleTint": "0xdfc6b0",
+  "kaleTint_carpan": [
+   0.873,
+   0.777,
+   0.689
+  ],
+  "yetmeyen_parlaklik_carpani": 1.0,
+  "doygunluk_carpani": 0.71,
+  "kontrast_carpani": 0.76,
+  "sicak_yuz": {
+   "yon_vektor": [
+    -0.36,
+    -0.93
+   ],
+   "renk": [
+    242,
+    169,
+    78
+   ],
+   "siddet_0_1": 0.35,
+   "not_": "kalenin ates tarafindaki yuzune additive/rim; siddet 0=gerekmez"
+  },
+  "sonra_dE": 5.8,
+  "not_": "tint yalniz karartir (<=1): yetmeyen_parlaklik_carpani>1 ise sprite sahneden KOYU, parlaklik kodla artirilmali"
+ }
+}

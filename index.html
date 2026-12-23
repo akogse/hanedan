@@ -1497,9 +1497,9 @@ var zt = {
     tablo_stage2_tam: "assets/tablo_stage2_tam.webp?v=0b4eabfe",
     tablo_stage2_tam_boyali: "assets/tablo_stage2_tam_boyali.webp?v=eb864320",
     tablo_stage2_tam_e: "assets/tablo_stage2_tam_e.webp?v=5e498966",
-    tablo_stage2_tam_onsur: "assets/tablo_stage2_tam_onsur.webp?v=5cbdd2b1",
-    tablo_stage3_tam_onsur: "assets/tablo_stage3_tam_onsur.webp?v=183420d8",
-    tablo_stage4_tam_onsur: "assets/tablo_stage4_tam_onsur.webp?v=1d5380df",
+    tablo_stage2_tam_onsur: "assets/tablo_stage2_tam_onsur.webp?v=85701b7c",
+    tablo_stage3_tam_onsur: "assets/tablo_stage3_tam_onsur.webp?v=3fd2bfaf",
+    tablo_stage4_tam_onsur: "assets/tablo_stage4_tam_onsur.webp?v=b7cf3632",
     tablo_stage3_tam: "assets/tablo_stage3_tam.webp?v=f53fa982",
     tablo_stage3_tam_boyali: "assets/tablo_stage3_tam_boyali.webp?v=9b9db311",
     tablo_stage3_tam_e: "assets/tablo_stage3_tam_e.webp?v=8eda271f",
@@ -14880,7 +14880,7 @@ var DUNYA_G = { sw: 1536, sh: 1024, cw: 1180, ch: 664, y: 210, x: [356, 0] },
 // N260 DENEME bayraklari (varsayilan KAPALI = davranis aynen): ?bplus=0.8 (acilis zoom tabani, zc orani; yuva acikligini banda sigdirir + dalga basi kamera turu),
 // ?c1=1 (ince HUD: ust 70, alt 100). localStorage n260-bplus / n260-c1 ile de verilir. n260-secenek dali, onaysiz.
 // N270 (G10b): kale sprite'i boyali avlunun ICINDE; ?avlu=0 eski (yol ucu = kopru ayagi) yerlesim
-var N270AVLU = { kapali: new URLSearchParams(location.search).get("avlu") === "0", g: +new URLSearchParams(location.search).get("avlu_g") || 0, hava: new URLSearchParams(location.search).get("avlu_hava") };
+var N270AVLU = { kapali: new URLSearchParams(location.search).get("avlu") === "0", g: +new URLSearchParams(location.search).get("avlu_g") || 0, dx: +new URLSearchParams(location.search).get("avlu_dx") || 0, hava: new URLSearchParams(location.search).get("avlu_hava") };
 var N260 = (() => {
   if (typeof location === "undefined") return { bplus: 0, force: !1, c1: 0 };
   let q = new URLSearchParams(location.search),
@@ -14983,9 +14983,10 @@ var TABLO = {
     y0: 160,
     // N270 (G10b): boyali avlu (resim kolunun avlu.json olcumu). ankraj = kopru ayagi (kapi ic yuzu), poli = avlu poligonu (dunya), kale = sprite genisligi, kapi = boyali kapi agzi (yol sonu, dusman hedefi),
     // yol = ankrajdan kapiya boyali dosemeli yaklasim noktalari, onsur = on sur/sutun resim parcasi (resmin kendi pikselleri; kale ve dusmanin USTUNE cizilir)
-    avlu: { ankraj: { x: 2158.9, y: 327.4 }, kale: 545, kapi: { x: 2149.5, y: 364.9 }, yol: [{ x: 1905, y: 545 }, { x: 1990, y: 480 }, { x: 2027.6, y: 449.2 }], poli: [[1783.9, 70.5], [1868.2, 59.2], [2592, 36.8], [2592, 265.5], [2322, 265.5], [2233.9, 224.2], [2130.8, 196.1], [2046.4, 183], [1943.2, 149.2], [1830.8, 102.4]], onsur: { img: "tablo_stage2_tam_onsur", x: 1759.5, y: 29.2, w: 832.5, h: 393.8 } },
+    avlu: { ankraj: { x: 2158.9, y: 327.4 }, kale: 545, golge: { dx: 0.04, dy: 0, a: 0.5 }, kapi: { x: 2149.5, y: 364.9 }, yol: [{ x: 1905, y: 545 }, { x: 1990, y: 480 }, { x: 2027.6, y: 449.2 }], poli: [[1783.9, 70.5], [1868.2, 59.2], [2592, 36.8], [2592, 265.5], [2322, 265.5], [2233.9, 224.2], [2130.8, 196.1], [2046.4, 183], [1943.2, 149.2], [1830.8, 102.4]], onsur: { img: "tablo_stage2_tam_onsur", x: 1763.2, y: 63, w: 828.8, h: 348.8 } },
     // N272: gece varyanti (mavi) sahnede yapisik durdu; sicak gunduz sprite + isik.json onerisi tint (0x94919b) birlikte denendi, tablo ile uyumlu
     kaleHava: null,
+    kaleIsik: { doy: -0.15, kontrast: -0.08 }, // N272: isik.json oneri doygunluk 0,79 kontrast 0,73; kontrast tam uygulaninca detay kayboldu (kareyle), yarisi alindi
     kaleTint: 0x94919b,
     kale: 440,
     plakaBoyali: true,
@@ -15030,7 +15031,7 @@ var TABLO = {
     genis_resim: 399.4,
     genis_resim_y: 266.2,
     y0: 160,
-    avlu: { ankraj: { x: 2055.8, y: 477.4 }, kale: 547, kapi: { x: 2008.9, y: 528 }, yol: [{ x: 1943.2, y: 558 }], poli: [[2008.9, 355.5], [2074.5, 289.9], [2224.5, 243], [2592, 196.1], [2592, 552.4], [2468.2, 533.6], [2205.8, 505.5], [2065.1, 496.1]], onsur: { img: "tablo_stage4_tam_onsur", x: 1853.2, y: 254.2, w: 738.8, h: 393.8 } },
+    avlu: { ankraj: { x: 2055.8, y: 477.4 }, kale: 547, kapi: { x: 2008.9, y: 528 }, yol: [{ x: 1943.2, y: 558 }], poli: [[2008.9, 355.5], [2074.5, 289.9], [2224.5, 243], [2592, 196.1], [2592, 552.4], [2468.2, 533.6], [2205.8, 505.5], [2065.1, 496.1]], onsur: { img: "tablo_stage4_tam_onsur", x: 1851.4, y: 299.2, w: 740.6, h: 382.5 } },
     kaleTint: 0xf3ffec,
     plakaBoyali: true,
     paths: [[b(12, -432), b(9, -422), b(7, -414), b(4, -405), b(2, -394), b(-1, -383), b(-3, -372), b(-6, -362), b(-9, -351), b(-11, -340), b(-14, -329), b(-16, -318), b(-19, -307), b(-22, -296), b(-25, -285), b(-28, -274), b(-31, -263), b(-34, -253), b(-36, -242), b(-38, -231), b(-39, -219), b(-40, -208), b(-40, -197), b(-40, -186), b(-40, -175), b(-40, -163), b(-40, -152), b(-39, -141), b(-37, -130), b(-34, -119), b(-31, -108), b(-27, -98), b(-23, -87), b(-19, -77), b(-16, -66), b(-13, -55), b(-11, -44), b(-11, -33), b(-12, -22), b(-13, -11), b(-15, 0), b(-18, 11), b(-19, 22), b(-20, 33), b(-21, 44), b(-21, 55), b(-21, 67), b(-21, 78), b(-21, 89), b(-20, 100), b(-19, 111), b(-17, 123), b(-15, 134), b(-13, 145), b(-10, 156), b(-7, 166), b(-4, 177), b(0, 188), b(4, 198), b(8, 209), b(12, 219), b(16, 230), b(20, 240), b(25, 250), b(29, 261), b(34, 271), b(39, 281), b(44, 291), b(50, 301), b(56, 310), b(62, 319), b(69, 328), b(76, 337), b(83, 346), b(90, 355), b(97, 363), b(104, 372), b(112, 380), b(120, 389), b(127, 397), b(135, 405), b(143, 412), b(152, 419), b(161, 425), b(171, 430), b(182, 434), b(192, 437), b(203, 440), b(214, 443), b(225, 446), b(235, 449), b(246, 453), b(257, 456), b(268, 457), b(278, 457), b(289, 454), b(299, 451), b(310, 447), b(320, 443), b(331, 439), b(342, 437), b(353, 436), b(364, 435), b(375, 434), b(386, 434), b(398, 434), b(409, 434), b(420, 434), b(431, 434), b(443, 434), b(454, 434), b(465, 434), b(476, 434), b(488, 434), b(499, 434), b(510, 434), b(521, 435), b(533, 435), b(544, 436), b(555, 437), b(566, 439), b(577, 442), b(588, 444), b(599, 448), b(609, 451), b(619, 455), b(629, 460), b(638, 467), b(647, 474), b(654, 482), b(662, 491), b(668, 499), b(675, 509), b(682, 518), b(688, 527), b(695, 536), b(701, 545), b(707, 554), b(713, 564), b(719, 574), b(725, 584), b(730, 593), b(736, 603), b(741, 613), b(746, 623), b(752, 633), b(757, 643), b(762, 653), b(767, 663), b(772, 673), b(777, 683), b(782, 693), b(788, 703), b(794, 712), b(800, 722), b(806, 731), b(812, 740), b(819, 749), b(826, 758), b(834, 766), b(842, 774), b(850, 782), b(858, 790), b(867, 797), b(876, 803), b(885, 809), b(895, 815), b(905, 819), b(916, 824), b(926, 828), b(937, 832), b(947, 835), b(958, 837), b(969, 839), b(980, 841), b(992, 842), b(1003, 842), b(1014, 842), b(1025, 842), b(1036, 841), b(1048, 840), b(1059, 838), b(1070, 835), b(1081, 833), b(1091, 829), b(1102, 826), b(1112, 821), b(1122, 817), b(1132, 811), b(1142, 806), b(1151, 800), b(1161, 793), b(1169, 786), b(1178, 779), b(1186, 772), b(1195, 764), b(1203, 756), b(1210, 748), b(1218, 739), b(1225, 731), b(1233, 722), b(1240, 714), b(1247, 705), b(1254, 697), b(1261, 688), b(1268, 679), b(1275, 670), b(1282, 661), b(1288, 652), b(1294, 642), b(1300, 633), b(1305, 623), b(1311, 613), b(1316, 603), b(1321, 593), b(1326, 583), b(1331, 573), b(1336, 562), b(1341, 552), b(1345, 542), b(1350, 532), b(1354, 522), b(1359, 511), b(1363, 501), b(1366, 490), b(1370, 479), b(1373, 469), b(1376, 458), b(1379, 447), b(1382, 436), b(1385, 425), b(1388, 414), b(1391, 404), b(1395, 393), b(1399, 383), b(1404, 372), b(1409, 362), b(1414, 352), b(1420, 343), b(1426, 334), b(1433, 325), b(1440, 316), b(1448, 308), b(1456, 300), b(1464, 292), b(1473, 286), b(1482, 280), b(1492, 274), b(1502, 270), b(1513, 266), b(1524, 263), b(1535, 261), b(1546, 260), b(1557, 259), b(1568, 259), b(1579, 259), b(1591, 259), b(1602, 260), b(1613, 261), b(1624, 264), b(1635, 267), b(1645, 271), b(1655, 276), b(1665, 281), b(1674, 288), b(1683, 294), b(1691, 302), b(1700, 309), b(1707, 317), b(1715, 326), b(1722, 335), b(1728, 344), b(1734, 353), b(1739, 363), b(1744, 373), b(1748, 384), b(1751, 395), b(1755, 405), b(1758, 416), b(1760, 427), b(1763, 438), b(1765, 449), b(1768, 460), b(1771, 471), b(1774, 482), b(1778, 492), b(1782, 502), b(1787, 512), b(1794, 521), b(1800, 530), b(1808, 538), b(1816, 546), b(1825, 552), b(1835, 557), b(1844, 561), b(1853, 564), b(1867, 565)]],
@@ -24963,7 +24964,7 @@ class Rs extends Phaser.Scene {
       }
       let F = ank ? { x: ank.x, y: ank.y } : P0.at(Math.max(0, dF)),
         AV = TB?.avlu && !N270AVLU.kapali ? TB.avlu : null;
-      if (AV) ((ayna = !1), (KF = KOPRU_AYAK), (KK = KALE_KAPI), (G = N270AVLU.g || AV.kale), (F = { x: AV.ankraj.x, y: AV.ankraj.y }));
+      if (AV) ((ayna = !1), (KF = KOPRU_AYAK), (KK = KALE_KAPI), (G = N270AVLU.g || AV.kale), (F = { x: AV.ankraj.x + N270AVLU.dx, y: AV.ankraj.y }));
       if (!AV && !ayna && F.x + (1 - KF[0]) * G > sag) G = Math.max(440, (sag - F.x) / (1 - KF[0]));
       if (!AV && ayna && F.x - KF[0] * G < sol) G = Math.max(440, (F.x - sol) / KF[0]);
       let D = AV ? { x: AV.kapi.x, y: AV.kapi.y } : { x: F.x + (KK[0] - KF[0]) * G, y: F.y + (KK[1] - KF[1]) * G },
@@ -24976,6 +24977,16 @@ class Rs extends Phaser.Scene {
       this.kaleAyna = ayna;
       (this.castle.setScale(G / this.castle.width).setDepth(F.y - G * 0.55), (this.castleInBg = !1), (this.kaleSprite = !0), this.kaleTint());
       this.kozHaleKur(F, KF, G, ayna);
+      // N272: avluda kale ayagina yumusak golge (golge_yumusak, kodla cizim yok): TABLO.avlu.golge = {dx, dy, a}: kale genisligi cinsinden kayma, alfa
+      if (AV?.golge) {
+        if (!this.textures.exists("golge_yumusak")) {
+          let c = this.textures.createCanvas("golge_yumusak", 128, 128),
+            x2 = c.getContext(),
+            gr = x2.createRadialGradient(64, 64, 0, 64, 64, 64);
+          (gr.addColorStop(0, "rgba(8,6,4,1)"), gr.addColorStop(0.45, "rgba(8,6,4,0.75)"), gr.addColorStop(1, "rgba(8,6,4,0)"), (x2.fillStyle = gr), x2.fillRect(0, 0, 128, 128), c.refresh());
+        }
+        this.kaleGolge = this.add.image(F.x + (0.5 - KF[0] + AV.golge.dx) * G, F.y + (0.84 - KF[1] + AV.golge.dy) * G, "golge_yumusak").setDisplaySize(G * 1.15, G * 0.42).setAlpha(AV.golge.a).setDepth(this.castle.depth - 1);
+      }
       // kalenin oturduğu düzlük: arkasında devam eden toprak yolu örter, kale havada durmaz
       {
         let zk = e.hava === "kis" && M("kale_zemin_kis") ? "kale_zemin_kis" : M("kale_zemin") ? "kale_zemin" : null;
@@ -26533,6 +26544,13 @@ class Rs extends Phaser.Scene {
     if (kt != null && kt !== 16777215) c0 = (Math.round((((c0 >> 16) & 255) * ((kt >> 16) & 255)) / 255) << 16) | (Math.round((((c0 >> 8) & 255) * ((kt >> 8) & 255)) / 255) << 8) | Math.round(((c0 & 255) * (kt & 255)) / 255);
     if (c0 !== 16777215) this.castle.setTint(c0);
     else this.castle.clearTint();
+    // N272: TABLO.kaleIsik {doy, kontrast}: tint yalniz karartir; doygunluk/kontrast kale sprite'ina renk matrisiyle (preFX, yoksa atlanir) sahne isigina cekilir (n271_isik.py onerisi)
+    let ki = this.stage?.tablo?.kaleIsik;
+    if (ki && !N270AVLU.kapali && !this.castle.kiOk && this.castle.preFX) {
+      this.castle.kiOk = !0;
+      let cm = this.castle.preFX.addColorMatrix();
+      (ki.doy && cm.saturate(ki.doy), ki.kontrast && cm.contrast(ki.kontrast));
+    }
   }
   kapi(e = 0) {
     let t = this.paths[e % this.paths.length];

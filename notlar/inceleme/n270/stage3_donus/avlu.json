@@ -1,0 +1,32 @@
+{
+ "harita": "stage3_donus",
+ "resim": "tablo_stage3_donus",
+ "resim_mantiksal_px": [
+  1536,
+  1024
+ ],
+ "px_dunya_olcek": [
+  1.5,
+  1.5
+ ],
+ "resim_dunya_sol_ust": [
+  -0.0,
+  -240.0
+ ],
+ "avlu_var": false,
+ "mevcut_kale_dunya": [
+  1777,
+  512
+ ],
+ "mevcut_kale_G": 500,
+ "kale_oneri": "mevcut kale yeri uygun (avlu/kapi yok)",
+ "meydan_merkez_px": [
+  1200,
+  450
+ ],
+ "meydan_merkez_dunya": [
+  1800.0,
+  435.0
+ ],
+ "aciklama": "karli ACIK duzluk, sur/kapi yok; kale yeri uygun"
+}

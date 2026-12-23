@@ -1,0 +1,32 @@
+{
+ "harita": "stage16_tam",
+ "resim": "tablo_stage16_tam_boyali",
+ "resim_mantiksal_px": [
+  1536,
+  1024
+ ],
+ "px_dunya_olcek": [
+  1.875,
+  1.875
+ ],
+ "resim_dunya_sol_ust": [
+  -288.0,
+  -432.0
+ ],
+ "avlu_var": false,
+ "mevcut_kale_dunya": [
+  2093,
+  652
+ ],
+ "mevcut_kale_G": 440,
+ "kale_oneri": "mevcut kale yeri uygun (avlu/kapi yok)",
+ "meydan_merkez_px": [
+  1270,
+  500
+ ],
+ "meydan_merkez_dunya": [
+  2093.2,
+  505.5
+ ],
+ "aciklama": "catlak tas meydan + kemik sutunlar, sur/kapi yok; kale yeri uygun"
+}

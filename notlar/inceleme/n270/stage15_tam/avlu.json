@@ -1,0 +1,212 @@
+{
+ "harita": "stage15_tam",
+ "resim": "tablo_stage15_tam_boyali",
+ "resim_mantiksal_px": [
+  1536,
+  1024
+ ],
+ "px_dunya_olcek": [
+  1.875,
+  1.875
+ ],
+ "resim_dunya_sol_ust": [
+  -288.0,
+  -432.0
+ ],
+ "avlu_var": true,
+ "mevcut_kale_dunya": [
+  2065,
+  702
+ ],
+ "mevcut_kale_G": 440,
+ "avlu_poligon_px": [
+  [
+   1270,
+   360
+  ],
+  [
+   1400,
+   340
+  ],
+  [
+   1536,
+   330
+  ],
+  [
+   1536,
+   545
+  ],
+  [
+   1440,
+   550
+  ],
+  [
+   1340,
+   545
+  ],
+  [
+   1300,
+   540
+  ],
+  [
+   1270,
+   500
+  ]
+ ],
+ "avlu_poligon_dunya": [
+  [
+   2093.2,
+   243.0
+  ],
+  [
+   2337.0,
+   205.5
+  ],
+  [
+   2592.0,
+   186.8
+  ],
+  [
+   2592.0,
+   589.9
+  ],
+  [
+   2412.0,
+   599.2
+  ],
+  [
+   2224.5,
+   589.9
+  ],
+  [
+   2149.5,
+   580.5
+  ],
+  [
+   2093.2,
+   505.5
+  ]
+ ],
+ "avlu_ic_genislik_px": 260,
+ "avlu_ic_genislik_dunya": 488,
+ "avlu_kesik": "sag resim kenarinda kesiliyor",
+ "kapi": {
+  "merkez_px": [
+   1295,
+   580
+  ],
+  "merkez_dunya": [
+   2140.1,
+   655.5
+  ],
+  "genislik_px": 60,
+  "genislik_dunya": 112,
+  "yon_disari": "asagi-sol",
+  "dis_nokta_px": [
+   1240,
+   625
+  ],
+  "dis_nokta_dunya": [
+   2037.0,
+   739.9
+  ]
+ },
+ "on_sur_cizgi_px": [
+  [
+   [
+    1243,
+    545
+   ],
+   [
+    1285,
+    540
+   ]
+  ],
+  [
+   [
+    1320,
+    545
+   ],
+   [
+    1440,
+    548
+   ],
+   [
+    1536,
+    545
+   ]
+  ]
+ ],
+ "on_sur_cizgi_dunya": [
+  [
+   [
+    2042.6,
+    589.9
+   ],
+   [
+    2121.4,
+    580.5
+   ]
+  ],
+  [
+   [
+    2187.0,
+    589.9
+   ],
+   [
+    2412.0,
+    595.5
+   ],
+   [
+    2592.0,
+    589.9
+   ]
+  ]
+ ],
+ "oneri": {
+  "ankraj_px": [
+   1300,
+   545
+  ],
+  "ankraj_dunya": [
+   2149.5,
+   589.9
+  ],
+  "kale_G_dunya": 340,
+  "ayak_izi_orani_ic_genislik": 0.7,
+  "kopru_kapiya_bakiyor": "evet",
+  "ayna": false,
+  "not_": "alcak duvar + direk"
+ },
+ "yol_son_waypoint_mevcut": [
+  2065,
+  702
+ ],
+ "yol_son_waypoint_oneri": [
+  2037.0,
+  739.9
+ ],
+ "yol_uzunluk_degisimi_dunya": 47.1,
+ "yol_not": "son waypoint kapi dis noktasina tasinir/eklenir; kale yeri degisince yol uzunlugu degisir -> bot kanitu gerekir",
+ "on_sur_maske": {
+  "kenar_hatasi_px": 0.48,
+  "kenar_hatasi_px_elle_poligon": 0.95,
+  "dosya": "assets/tablo_stage15_tam_onsur.webp",
+  "px_kutu": [
+   1247,
+   508,
+   289,
+   128
+  ],
+  "dunya_x": 2050.1,
+  "dunya_y": 520.5,
+  "dunya_w": 541.9,
+  "dunya_h": 240.0,
+  "doku_px": [
+   578,
+   256
+  ],
+  "derinlik_not": "kale ve dusmanin USTUNE (depth > kale), video maskesinin ALTINA/USTUNE gore arka planla ayni konum",
+  "kapi_agzi": "maskeden cikarilmis (kapi acik)"
+ }
+}

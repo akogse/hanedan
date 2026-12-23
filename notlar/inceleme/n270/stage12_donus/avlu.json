@@ -1,0 +1,32 @@
+{
+ "harita": "stage12_donus",
+ "resim": "tablo_stage12_donus_genis",
+ "resim_mantiksal_px": [
+  1536,
+  1024
+ ],
+ "px_dunya_olcek": [
+  1.8711,
+  1.8706
+ ],
+ "resim_dunya_sol_ust": [
+  -285.0,
+  -429.8
+ ],
+ "avlu_var": false,
+ "mevcut_kale_dunya": [
+  1928,
+  772
+ ],
+ "mevcut_kale_G": 440,
+ "kale_oneri": "mevcut kale yeri uygun (avlu/kapi yok)",
+ "meydan_merkez_px": [
+  1170,
+  500
+ ],
+ "meydan_merkez_dunya": [
+  1904.2,
+  505.6
+ ],
+ "aciklama": "karli ACIK plato, sur/kapi yok (barikat ve uzak sur parcasi); kale yeri uygun"
+}

@@ -1,0 +1,204 @@
+{
+ "harita": "stage6_tam",
+ "resim": "tablo_stage6_tam_boyali",
+ "resim_mantiksal_px": [
+  1536,
+  1024
+ ],
+ "px_dunya_olcek": [
+  1.875,
+  1.875
+ ],
+ "resim_dunya_sol_ust": [
+  -288.0,
+  -432.0
+ ],
+ "avlu_var": true,
+ "mevcut_kale_dunya": [
+  2140,
+  684
+ ],
+ "mevcut_kale_G": 440,
+ "avlu_poligon_px": [
+  [
+   1330,
+   360
+  ],
+  [
+   1420,
+   350
+  ],
+  [
+   1536,
+   350
+  ],
+  [
+   1536,
+   480
+  ],
+  [
+   1450,
+   490
+  ],
+  [
+   1405,
+   470
+  ],
+  [
+   1340,
+   440
+  ]
+ ],
+ "avlu_poligon_dunya": [
+  [
+   2205.8,
+   243.0
+  ],
+  [
+   2374.5,
+   224.2
+  ],
+  [
+   2592.0,
+   224.2
+  ],
+  [
+   2592.0,
+   468.0
+  ],
+  [
+   2430.8,
+   486.8
+  ],
+  [
+   2346.4,
+   449.2
+  ],
+  [
+   2224.5,
+   393.0
+  ]
+ ],
+ "avlu_ic_genislik_px": 200,
+ "avlu_ic_genislik_dunya": 375,
+ "avlu_kesik": "avlu sagda resim kenarinda kesiliyor; mevcut resimde sadece plaza kosesi gorunur",
+ "kapi": {
+  "merkez_px": [
+   1355,
+   470
+  ],
+  "merkez_dunya": [
+   2252.6,
+   449.2
+  ],
+  "genislik_px": 80,
+  "genislik_dunya": 150,
+  "yon_disari": "sol-asagi (rampa sol-alttan cikar)",
+  "dis_nokta_px": [
+   1295,
+   560
+  ],
+  "dis_nokta_dunya": [
+   2140.1,
+   618.0
+  ]
+ },
+ "on_sur_cizgi_px": [
+  [
+   [
+    1300,
+    520
+   ],
+   [
+    1315,
+    462
+   ]
+  ],
+  [
+   [
+    1385,
+    470
+   ],
+   [
+    1425,
+    452
+   ],
+   [
+    1536,
+    500
+   ]
+  ]
+ ],
+ "on_sur_cizgi_dunya": [
+  [
+   [
+    2149.5,
+    543.0
+   ],
+   [
+    2177.6,
+    434.2
+   ]
+  ],
+  [
+   [
+    2308.9,
+    449.2
+   ],
+   [
+    2383.9,
+    415.5
+   ],
+   [
+    2592.0,
+    505.5
+   ]
+  ]
+ ],
+ "oneri": {
+  "ankraj_px": [
+   1385,
+   440
+  ],
+  "ankraj_dunya": [
+   2308.9,
+   393.0
+  ],
+  "kale_G_dunya": 260,
+  "ayak_izi_orani_ic_genislik": 0.69,
+  "kopru_kapiya_bakiyor": "belirsiz (ramp diyagonal)",
+  "ayna": false,
+  "not_": "plaza resimde cok kucuk; E genislemesinden sonra yeniden olc"
+ },
+ "yol_son_waypoint_mevcut": [
+  2140,
+  684
+ ],
+ "yol_son_waypoint_oneri": [
+  2140.1,
+  618.0
+ ],
+ "yol_uzunluk_degisimi_dunya": 66.0,
+ "yol_not": "son waypoint kapi dis noktasina tasinir/eklenir; kale yeri degisince yol uzunlugu degisir -> bot kanitu gerekir",
+ "on_sur_maske": {
+  "kenar_hatasi_px": 0.48,
+  "kenar_hatasi_px_elle_poligon": 0.68,
+  "dosya": "assets/tablo_stage6_tam_onsur.webp",
+  "px_kutu": [
+   1274,
+   445,
+   243,
+   120
+  ],
+  "dunya_x": 2100.8,
+  "dunya_y": 402.4,
+  "dunya_w": 455.6,
+  "dunya_h": 225.0,
+  "doku_px": [
+   486,
+   240
+  ],
+  "derinlik_not": "kale ve dusmanin USTUNE (depth > kale), video maskesinin ALTINA/USTUNE gore arka planla ayni konum",
+  "kapi_agzi": "maskeden cikarilmis (kapi acik)"
+ }
+}
