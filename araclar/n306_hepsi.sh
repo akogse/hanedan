@@ -19,3 +19,6 @@ flip ko10
 $PYX araclar/n303_doldur.py | tail -1
 $PYX araclar/n306_engel.py
 $PYX araclar/n306_norm.py --yaz | grep -v " ok \[\]"
+
+# e_paketi_v2 ara uretim; eski paketler uzerine yazilmaz: taban 504ed507 durumuna geri al
+cd $SP/ko10; git checkout 504ed507 -- teslim/e_paketi_v2 notlar/inceleme/e_paketi_v2 2>/dev/null
