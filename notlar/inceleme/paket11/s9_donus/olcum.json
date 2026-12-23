@@ -177,6 +177,26 @@
   "8_ucan_odak_yol_mesafe": 126,
   "8_ihlal": false
  },
+ "kule_komsu": {
+  "uygun": true,
+  "ihlal": [],
+  "uyari_gorunurluk": [],
+  "tepe_tasma": [
+   {
+    "yuva": 4,
+    "y": 147
+   },
+   {
+    "yuva": 5,
+    "y": 135
+   },
+   {
+    "yuva": 8,
+    "y": 135
+   }
+  ],
+  "kural": "|dx|<60 ise |dy|>=150-24*|dx|/60"
+ },
  "g8g": {
   "min_birim": 163,
   "min_px": 86.9,
@@ -194,7 +214,7 @@
   "T": 120.0,
   "oran": {
    "21:9": {
-    "izin_birim": 937,
+    "izin_birim": 891,
     "span_birim": 852,
     "asan_px": 0,
     "uygun": true,
@@ -205,7 +225,7 @@
     ]
    },
    "19,5:9": {
-    "izin_birim": 1009,
+    "izin_birim": 960,
     "span_birim": 852,
     "asan_px": 0,
     "uygun": true,
@@ -284,7 +304,7 @@
  "sure_sn": {
   "yol_arazi": 0.0,
   "yuva_yerlestirme": 0.0,
-  "olcum": 1.79,
+  "olcum": 1.69,
   "aday_yuva": -1
  }
 }

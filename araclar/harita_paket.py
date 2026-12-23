@@ -158,7 +158,7 @@ def yerlestir(S, V, kat, yol, kb, tohum=7):
         while len(sec) < N:
             adaylar = []
             for x, y, cv in cand:
-                if any(((x - qx) / 250.0) ** 2 + ((y - qy) / 126.0) ** 2 < 1 for qx, qy in sec): continue
+                if any(yakin_mi(x, y, qx, qy) for qx, qy in sec): continue
                 adaylar.append((sum(1.0 / (1 + tut.get(c, 0)) for c in cv), x, y, cv))
             if not adaylar: break
             adaylar.sort(key=lambda a: -a[0]); best = adaylar[0] if k == 1 else rng.choice(adaylar[:k])
@@ -207,6 +207,33 @@ def yaklasma_acisi(S, yol):
         out[k] = dict(uc_ankraj_mesafe=round(math.dist(son, (ax, ay)), 1), aci=round(a, 1), hedef=round(hedef, 1), sapma=round(abs(a - hedef), 1))
     return out
 
+# N249: KULE UST USTE KURALI. yuva_yarar yalniz plaka elipslerinin (250x126) cakismasina bakiyordu; kule sprite'i (en uzun: firtina/simyaci sev.3 = 372 birim) ustteki yuvaya tasar.
+# Olcum (gercek oyun, headless, notlar/inceleme/n249/): koddaki dokunma duzeltmesinden SONRA ayni x'te ustteki kulenin gorunen orani / dokunma dogrulugu:
+#   dy=126: %44-49 / %68-75 · dy=150: %49-52 / %77-81 · dy=180: %58-60 / %82-84 · dy=225: %66 / %85 · dx=60'ta dy=126 yeter (%60+ / %78+) · dx>=160'ta orttusme yok.
+# SERT (assert): |dx| < KULE_DX_ESIK ise |dy| >= KULE_DY0 - (KULE_DY0-126) * |dx| / KULE_DX_ESIK  (dx=0: 150, dx=60: 126). Esik: ust kule ~%50 gorunur, dokunma ~%78-80 dogru (en kotu kabul). Oyundaki 34 onayli TABLO'nun hepsi gecer (en siki 156).
+# UYARI (assert degil, ONERILEN): |dx| < 80 ise dy >= 180 - 54*dx/80 (hedef: >=%58 gorunur, >=%83 dogru dokunma). Kule tepesi dunya ustune tasar: yuva y < 294 (372 birimlik kule, resim orijini 0,85) -> 'tepe_tasma' uyarisi.
+# Muafiyet (yalniz SERT): spec kule_komsu_muaf {cift: [[a,b]], gerekce}.
+KULE_DY0, KULE_DX_ESIK = 150.0, 60.0
+KULE_DY0_UYARI, KULE_DX_UYARI, KULE_TEPE_Y = 180.0, 80.0, 294.0
+def kule_dikey_min(dx, dy0=None, dxe=None):
+    dy0 = KULE_DY0 if dy0 is None else dy0; dxe = KULE_DX_ESIK if dxe is None else dxe
+    return dy0 - (dy0 - 126.0) * dx / dxe if dx < dxe else 0.0
+def kule_komsu_olc(spots, S=None):
+    m = (S or {}).get('kule_komsu_muaf'); muaf = {tuple(sorted(q)) for q in m.get('cift', [])} if isinstance(m, dict) else set()
+    ih, uy = [], []
+    for i, (x1, y1) in enumerate(spots):
+        for j in range(i + 1, len(spots)):
+            x2, y2 = spots[j]; dx, dy = abs(x1 - x2), abs(y1 - y2); need = kule_dikey_min(dx); need_u = kule_dikey_min(dx, KULE_DY0_UYARI, KULE_DX_UYARI)
+            if dx < KULE_DX_ESIK and dy < need and tuple(sorted((i + 1, j + 1))) not in muaf: ih.append(dict(a=i + 1, b=j + 1, dx=round(dx), dy=round(dy), gereken_dy=round(need), eksik=round(need - dy)))
+            elif dx < KULE_DX_UYARI and dy < need_u: uy.append(dict(a=i + 1, b=j + 1, dx=round(dx), dy=round(dy), gereken_dy=round(need_u)))
+    tepe = [dict(yuva=i + 1, y=round(y)) for i, (x, y) in enumerate(spots) if y < KULE_TEPE_Y]
+    return dict(uygun=not ih, ihlal=ih, uyari_gorunurluk=uy, tepe_tasma=tepe, kural=f'|dx|<{KULE_DX_ESIK:g} ise |dy|>={KULE_DY0:g}-{KULE_DY0 - 126:g}*|dx|/{KULE_DX_ESIK:g}')
+
+def yakin_mi(x, y, qx, qy):
+    """Yuva yerlestirici komsuluk: plaka elipsi (250x126) VEYA N249 kule ust uste SERT kurali (|dx|<60 -> dikey >=150-24*dx/60) ihlali."""
+    if ((x - qx) / 250.0) ** 2 + ((y - qy) / 126.0) ** 2 < 1: return True
+    return abs(x - qx) < KULE_DX_ESIK and abs(y - qy) < kule_dikey_min(abs(x - qx))
+
 def g8h_olc(S, V, kat, yol0, spots, kb):
     """G8h (N248): iki kol arasinda plaka sigacak serit (yola >=125 birim, plaka elipsi bos) kaliyor ve oradaki yuva iki kolun KENDI (ortak olmayan) hucrelerinden en az 6'sini okcu menzilinde goruyorsa orada yuva OLMALI. Ihlal = bos ama gecerli aday yer. Muafiyet: spec g8h_engel {gerekce, kroki isareti}."""
     pos = {}   # hucre -> (kol, yay konumu): ortak hucre ilk kola yazilir; ayni kolun farkli bacaklari (U donusu) ayri bacak sayilir
@@ -219,7 +246,7 @@ def g8h_olc(S, V, kat, yol0, spots, kb):
     yerlestir(S2, V, kat, yol0, kb, 7); cand = SON_ADAY[0]
     bos = []
     for x, y, cv in cand:
-        if any(((x - qx) / 250.0) ** 2 + ((y - qy) / 126.0) ** 2 < 1 for qx, qy in spots): continue
+        if any(yakin_mi(x, y, qx, qy) for qx, qy in spots): continue
         bac = []   # bacaklar: (kol, ort. konum, hucre sayisi); ayni kolda 600 birimden uzak konumlar ayri bacak
         for k in yol0:
             ps = sorted(pos[c][1] for c in cv if c in pos and pos[c][0] == k)
@@ -384,6 +411,8 @@ def olc(S, V, kat, yol, spots, kb, tur='tam', h_sablon=None, yol0=None):
     if ymin < 8 or (ymin < 9 and not (S.get('yuva_min_gerekce') and S.get('yuva_bot_kanit'))): ihlal.append(f'yuva_min {ymin} < 9 (alt sinir 9, N227; 8 yalniz N246 karariyla: spec yuva_min_gerekce + yuva_bot_kanit)')
     if len(spots) < ymin: ihlal.append(f'yuva sayisi {len(spots)} < {ymin} (zirh stratejisi dusuyor, baglama_sonuc.md)')
     elif len(spots) < 12 and not S.get('yuva_bot_kanit'): ihlal.append(f'yuva sayisi {len(spots)} < 12: spec yuva_bot_kanit (bot32 normal + zorK 1.5 kisa kosu sonucu) yok (N227)')
+    r['kule_komsu'] = kule_komsu_olc(spots, S)
+    if not r['kule_komsu']['uygun']: ihlal.append(f"N249 kule ust uste: {len(r['kule_komsu']['ihlal'])} cift (ornek {r['kule_komsu']['ihlal'][:2]}); dikey komsu araligini ac ya da spec kule_komsu_muaf (cift+gerekce)")
     r['g8g'] = g8g_olc(S, yol0 or yol)
     r['bant_guvenli'] = bant_guvenli(spots)
     if not r['bant_guvenli']['uygun']: ihlal.append('BANT (N255): ' + '; '.join(f"{k}: asan {v['asan_px']} px (en alt yuva {v['en_alt_yuva']} {v['en_alt_xy']})" for k, v in r['bant_guvenli']['oran'].items() if not v['uygun']) + ' -> yuvalari yukari al (yuva_y_max)')
@@ -705,6 +734,7 @@ def zip_yap(ad, video_zip=False):
     assert G9C in en, 'G9c (giris kenara) cumlesi istemde yok: paketi yeniden uret (harita_paket.py <ad>)'
     bg = json.load(open(os.path.join(kl, 'olcum.json'), encoding='utf-8')).get('bant_guvenli'); assert bg and bg['uygun'], f'BANT-GUVENLI (N255): menu bandi disinda plaka/kule var ya da olcum yok: {bg}'
     gh = json.load(open(os.path.join(kl, 'olcum.json'), encoding='utf-8')).get('g8h'); assert gh and gh['uygun'], f'G8h (N248): kollar/bacaklar arasi bos yuva yeri var ya da olcum yok: {gh} (yuva ekle ya da spec g8h_engel)'
+    kk_ = json.load(open(os.path.join(kl, 'olcum.json'), encoding='utf-8')).get('kule_komsu'); assert kk_ and kk_['uygun'], f'N249 kule ust uste (dikey komsu < {KULE_DY0:g} birim (dx=0)): {kk_} (yuva araligini ac ya da spec kule_komsu_muaf)'
     oj = json.load(open(os.path.join(kl, 'olcum.json'), encoding='utf-8'))['on_olum']; assert oj.get('j_giris_kenar_tamam'), f'G9c: yol ucu tuval kenarina > 8 px: {oj.get("j_giris_kenar_px")} (paketi yeniden uret)'
     assert G9B in en, 'G9b cumlesi istemde yok: paketi yeniden uret (harita_paket.py <ad>)'
     ad_tr, ad_en = yer_adlari(h, tur)
@@ -826,6 +856,23 @@ if __name__ == '__main__':
                     L.append(f"| s{h}_{tur} | {len(sp)} | {b['ymin']}..{b['ymax']} | {o['21:9']['asan_px'] or 'OK'} | {o['19,5:9']['asan_px'] or 'OK'} | {o['21:9']['en_alt_yuva']}: {o['21:9']['en_alt_xy']} |")
                 except Exception as e: L.append(f's{h}_{tur} | HATA {e!r}'[:120])
         L += ['', f'IHLALLI: {n} yuva takimi.']; open(os.path.join(KOK, 'notlar', 'inceleme', 'bant_guvenli_32.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n'); print('\n'.join(L)); sys.exit(0)
+    if '--n249' in sys.argv:   # N249: tum yuva duzenlerinde kule-ust-uste taramasi. kullanim: --n249 [tablo_yuvalar.json (oyundaki onayli TABLO)] [--md cikti.md]
+        tj = [x for x in sys.argv[sys.argv.index('--n249') + 1:] if x.endswith('.json')]; sat = []
+        if tj:
+            for k, sp in json.load(open(tj[0], encoding='utf-8')).items(): sat.append(('ONAYLI (oyunda TABLO)', k, [tuple(q) for q in sp], {}))
+        for h in range(1, 17):
+            for tur in ('tam', 'donus'):
+                try:
+                    S, V, kat = spec_yukle(h, tur); y0 = yollar(S, V)
+                    ozel = bool(V.get('kollar') or V.get('kollar_ek')) and not S.get('yuva_birlesik')
+                    f = os.path.join(TASARIM, f's{h}_donus_yuva.json' if tur == 'donus' and ozel else f's{h}_yuva.json')
+                    if os.path.exists(f): sat.append(('TASARIM/BEKLEYEN (harita_tasarim)', f'harita_stage{h}_{tur}', [tuple(q) for q in json.load(open(f))], S))
+                except Exception as e: print(f's{h}_{tur}', 'HATA', repr(e)[:100])
+        kt = 0
+        for kaynak, ad, sp, S in sat:
+            g = kule_komsu_olc(sp, S); kt += not g['uygun']
+            print(kaynak, ad, 'yuva', len(sp), 'UYGUN' if g['uygun'] else f"IHLAL {len(g['ihlal'])} cift", [(q['a'], q['b'], q['dx'], q['dy'], q['gereken_dy']) for q in g['ihlal']][:6], f"| uyari(gorunurluk) {len(g['uyari_gorunurluk'])} cift, tepe_tasma {[q['yuva'] for q in g['tepe_tasma']]}")
+        sys.exit(1 if kt else 0)
     if '--g8h' in sys.argv:   # N248: tum spec'lerde G8h taramasi (mevcut yuva dosyalariyla)
         for h in range(1, 17):
             for tur in ('tam', 'donus'):

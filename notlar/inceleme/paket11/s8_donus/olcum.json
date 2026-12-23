@@ -6,11 +6,11 @@
   "kavis": 129,
   "giris": [
    [
-    15.9,
+    16.2,
     6.7
    ],
    [
-    6.0,
+    6.2,
     3.1
    ]
   ],
@@ -19,7 +19,7 @@
   "alan": 89,
   "avlu": 4.4,
   "yuva": 0,
-  "yuva_sayi": 8,
+  "yuva_sayi": 7,
   "ihlal": {
    "giris": 0,
    "uzunluk": 0,
@@ -32,27 +32,27 @@
   },
   "toplam": 0
  },
- "yuva_sayisi": 8,
+ "yuva_sayisi": 7,
  "yuva_gereksiz": 0,
  "yuva_cakisan": 0,
- "okcu_pay_min": 9.0,
- "okcu_pay_ort": 14.7,
+ "okcu_pay_min": 8.5,
+ "okcu_pay_ort": 14.2,
  "kollar": [
   {
    "kol": "ana",
    "uzunluk": 4010,
    "uzun_W": 2.09,
-   "ilk_menzile_birim": 1430,
-   "sn_hizli135": 10.6,
-   "sn_yavas58": 24.7
+   "ilk_menzile_birim": 1454,
+   "sn_hizli135": 10.8,
+   "sn_yavas58": 25.1
   },
   {
    "kol": "alt",
    "uzunluk": 1854,
    "uzun_W": 0.97,
-   "ilk_menzile_birim": 540,
-   "sn_hizli135": 4.0,
-   "sn_yavas58": 9.3
+   "ilk_menzile_birim": 558,
+   "sn_hizli135": 4.1,
+   "sn_yavas58": 9.6
   }
  ],
  "yaklasma": {
@@ -181,6 +181,26 @@
   "8_ucan_odak_yol_mesafe": 277,
   "8_ihlal": false
  },
+ "kule_komsu": {
+  "uygun": true,
+  "ihlal": [],
+  "uyari_gorunurluk": [
+   {
+    "a": 3,
+    "b": 6,
+    "dx": 12,
+    "dy": 156,
+    "gereken_dy": 172
+   }
+  ],
+  "tepe_tasma": [
+   {
+    "yuva": 6,
+    "y": 155
+   }
+  ],
+  "kural": "|dx|<60 ise |dy|>=150-24*|dx|/60"
+ },
  "g8g": {
   "min_birim": 137,
   "min_px": 73.2,
@@ -190,6 +210,36 @@
    327
   ],
   "uygun": true
+ },
+ "bant_guvenli": {
+  "uygun": true,
+  "ymin": 155,
+  "ymax": 743,
+  "T": 120.0,
+  "oran": {
+   "21:9": {
+    "izin_birim": 891,
+    "span_birim": 708,
+    "asan_px": 0,
+    "uygun": true,
+    "en_alt_yuva": 2,
+    "en_alt_xy": [
+     1011,
+     743
+    ]
+   },
+   "19,5:9": {
+    "izin_birim": 960,
+    "span_birim": 708,
+    "asan_px": 0,
+    "uygun": true,
+    "en_alt_yuva": 2,
+    "en_alt_xy": [
+     1011,
+     743
+    ]
+   }
+  }
  },
  "g8h": {
   "uygun": true,
@@ -221,7 +271,7 @@
   "a_40px_yukari_kayma_guvenli": true,
   "b_kule_kutusu_odak_kesisen_plaka": [],
   "b_kule_kutusu_yol_ortulen_plaka": [
-   4
+   7
   ],
   "c_kale_tint": "kale_hava=hasar_hafif: istemde castle will be tinted by the game",
   "i_g9b_cumle": "istem.md uretiminde FORBIDDEN bolumunde G9b cumlesi sabit (kontrol: zip_yap/uret sonrasi istem.md icinde aranir)",
@@ -256,11 +306,13 @@
    "tutarli": false
   }
  },
- "ihlal": [],
+ "ihlal": [
+  "yuva sayisi 7 < 8 (zirh stratejisi dusuyor, baglama_sonuc.md)"
+ ],
  "sure_sn": {
-  "yol_arazi": 0.01,
-  "yuva_yerlestirme": 0.0,
-  "olcum": 0.74,
-  "aday_yuva": -1
+  "yol_arazi": 0.0,
+  "yuva_yerlestirme": 24.07,
+  "olcum": 0.76,
+  "aday_yuva": 407
  }
 }
