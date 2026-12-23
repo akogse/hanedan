@@ -226,6 +226,7 @@ JS = """async ([sid, st]) => {
     }
   } catch (e) { return { hata: e.message + ' ' + (e.stack || '').split('\\n').slice(1, 4).join(' ') }; }
   return { gecti: sc.castleHp > 0 && (sc.victory === true || bitti() || (sc.ended && sc.waves.index + 1 >= sc.waves.total)), kale: Math.max(0, Math.round(sc.castleHp)) + '/' + sc.castleMax, dalga: (sc.waves.index + 1) + '/' + sc.waves.total, sure: Math.round(step / 20), kule: kurulu().length + '/' + sc.stage.buildSpots.length,
+    takili: sc.enemies.slice(0, 6).map(e => ({ tur: e.def?.id || '', x: Math.round(e.x), y: Math.round(e.y), hp: Math.round(e.hp), alive: !!e.alive, fly: !!e.flying, dist: Math.round(e.dist || 0), yol: e.pathIndex })),
     ilk: ILK, yolUz: sc.paths.map(p => Math.round(p.length)), kahraman: h, sv: Ne(s.heroXp[h]), yildiz: s.heroYildiz[h], buyu: buyuSay, bomba: bombaSay };
 }"""
 
