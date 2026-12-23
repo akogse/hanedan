@@ -9,19 +9,25 @@ STR = next((a.split('=')[1] for a in sys.argv if a.startswith('--sadece=')), '1'
 ET = next((a.split('=')[1] for a in sys.argv if a.startswith('--ek=')), '')   # etiket eki (strateji adi)
 ONLY = [int(x) for x in next((a.split('=')[1] for a in sys.argv if a.startswith('--k=')), '').split(',') if x]
 
+KILIT = 'C:/Users/User/AppData/Local/Temp/claude/s/046920413632/scratchpad'
 def kapi():
-    # tek bot isi + RAM %85 kapisi: baska bir bot32 python sureci varsa ya da RAM >= 85 ise bekle
+    # ORTAK BOT KILIDI (N307) + RAM %85 kapisi; bitince birak() cagrilmali
     import time
     while True:
-        q = subprocess.run(['powershell', '-c', "$o=Get-CimInstance Win32_OperatingSystem; $b=@(Get-CimInstance Win32_Process | ?{$_.Name -match 'python' -and $_.CommandLine -match 'bot32'}).Count; \"$([int](100-100*$o.FreePhysicalMemory/$o.TotalVisibleMemorySize)) $b\""], capture_output=True, text=True).stdout.split()
-        if len(q) == 2 and int(q[0]) < 85 and int(q[1]) == 0: return
-        time.sleep(20)
+        subprocess.run(['sh', KILIT + '/bot_kilit_al.sh', 'kol-b'])
+        q = subprocess.run(['powershell', '-c', "$o=Get-CimInstance Win32_OperatingSystem; [int](100-100*$o.FreePhysicalMemory/$o.TotalVisibleMemorySize)"], capture_output=True, text=True).stdout.split()
+        if q and int(q[0]) < 85: return
+        subprocess.run(['sh', KILIT + '/bot_kilit_birak.sh', 'kol-b']); time.sleep(30)
+
+def birak():
+    subprocess.run(['sh', KILIT + '/bot_kilit_birak.sh', 'kol-b'])
 
 def kos(k, z, t, yfile=None, strat=None, et=''):
     kapi()
     args = ['python', '-X', 'utf8', '-E', BOT, str(sid), f'--sadece={strat or STR}', f'--zorK={z}', f'--tohum={t}', '--tel', out, '--etiket', f'k{k}{ET}{et}']
     if yfile: args += ['--yuva', yfile]
-    r = subprocess.run(args, capture_output=True, text=True, encoding='utf-8')
+    try: r = subprocess.run(args, capture_output=True, text=True, encoding='utf-8')
+    finally: birak()
     m = re.search(r'"gecti": (true|false), "kale": "(\d+)/(\d+)"', r.stdout)
     if not m: return None
     return m.group(1) == 'true', int(m.group(2)), int(m.group(3))
