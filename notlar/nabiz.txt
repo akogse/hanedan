@@ -466,3 +466,4 @@
 23.12 19:57 | N280 h07t SORUNLU: asit havuzu yani 3% plaka kirmizi, dogu yay + alt duz yol korumasiz (yol %49, >=2 kule %23), sol-alt cep yesil +13/+12/+11; duzeltme + avlu genisletme (G_max 660) tek istem: n280/stage7_tam.jpg
 23.12 20:00 | N280 stage7_donus SORUNLU: kirmizi plaka 6 (%3, asit havuzu yani) ve 10 (%6, alt kenar) -> sol-alt cebe: 6->(192,600) +19%, 10->(264,840) +14% (3. yesil (0,768) +14% kenarda, kullanma); sol-alt cep + dogu yayi korumasiz: n280/stage7_donus.jpg
 23.12 20:00 | N280 stage3_donus SORUNLU: plaka 12,10 ust HUD'a giriyor (kod), alt yol plakasi eksik + resim duzeltme GEREKIR (resim kolu hukmu): n280/stage3_donus.jpg | onayli resim artik oyunda
+23.12 20:01 | N280 stage99_tam SORUNLU (kod): plaka 8,16,20,23 menzil disi, 22 kale kutusunda; YAN SERIT 85px sol+sag (G11, genis_resim yok): n280/stage99_tam.jpg
