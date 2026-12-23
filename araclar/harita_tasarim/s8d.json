@@ -1,0 +1,602 @@
+{
+ "_aciklama": "s8 (Kızıl Pençe Kalesi, ilk ziyaret bölüm 14; F kıyı: kısa dar koy, yol koyun güneyinde, iskele yan öğe; kale merkez tepe). N242 kararı. Hikâye: araclar/hikaye32.py (14).",
+ "zemin": [
+  78,
+  84,
+  88
+ ],
+ "ankraj": [
+  -100.0,
+  600.0
+ ],
+ "kale_g": 440,
+ "yuva_n": 12,
+ "yuva_min": 8,
+ "yuva_deneme": 600,
+ "kollar": {
+  "ana": [
+   [
+    2250,
+    1500
+   ],
+   [
+    2250,
+    1400
+   ],
+   [
+    2250,
+    1190
+   ],
+   [
+    2250,
+    1150
+   ],
+   [
+    2250,
+    1130
+   ],
+   [
+    2247,
+    1095
+   ],
+   [
+    2236,
+    1061
+   ],
+   [
+    2220,
+    1030
+   ],
+   [
+    2197,
+    1003
+   ],
+   [
+    2170,
+    980
+   ],
+   [
+    2139,
+    964
+   ],
+   [
+    2105,
+    953
+   ],
+   [
+    1970,
+    950
+   ],
+   [
+    1770,
+    950
+   ],
+   [
+    1570,
+    950
+   ],
+   [
+    1370,
+    950
+   ],
+   [
+    1170,
+    950
+   ],
+   [
+    1125,
+    950
+   ],
+   [
+    992,
+    946
+   ],
+   [
+    960,
+    935
+   ],
+   [
+    932,
+    917
+   ],
+   [
+    908,
+    894
+   ],
+   [
+    890,
+    865
+   ],
+   [
+    879,
+    833
+   ],
+   [
+    875,
+    800
+   ],
+   [
+    879,
+    767
+   ],
+   [
+    890,
+    735
+   ],
+   [
+    908,
+    706
+   ],
+   [
+    932,
+    683
+   ],
+   [
+    960,
+    665
+   ],
+   [
+    992,
+    654
+   ],
+   [
+    1125,
+    650
+   ],
+   [
+    1250,
+    650
+   ],
+   [
+    1383,
+    646
+   ],
+   [
+    1415,
+    635
+   ],
+   [
+    1444,
+    617
+   ],
+   [
+    1467,
+    594
+   ],
+   [
+    1485,
+    565
+   ],
+   [
+    1496,
+    533
+   ],
+   [
+    1500,
+    500
+   ],
+   [
+    1496,
+    467
+   ],
+   [
+    1485,
+    435
+   ],
+   [
+    1467,
+    406
+   ],
+   [
+    1444,
+    383
+   ],
+   [
+    1415,
+    365
+   ],
+   [
+    1383,
+    354
+   ],
+   [
+    1250,
+    350
+   ],
+   [
+    1050,
+    350
+   ],
+   [
+    850,
+    350
+   ],
+   [
+    715,
+    350
+   ],
+   [
+    655,
+    350
+   ],
+   [
+    188,
+    350
+   ]
+  ]
+ },
+ "arazi": [
+  {
+   "ad": "kiyi_deniz_ust",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     -240
+    ],
+    [
+     2304,
+     -240
+    ],
+    [
+     2304,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "renk": [
+    62,
+    92,
+    110
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "nehir_agzi_koyu",
+   "tip": "elips",
+   "nokta": [
+    1990,
+    60,
+    85,
+    200
+   ],
+   "renk": [
+    62,
+    92,
+    110
+   ],
+   "engel": "kacin"
+  },
+  {
+   "ad": "orman_alt",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     990
+    ],
+    [
+     2304,
+     990
+    ],
+    [
+     2304,
+     1296
+    ],
+    [
+     0,
+     1296
+    ]
+   ],
+   "renk": [
+    66,
+    56,
+    50
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kale_tepesi",
+   "tip": "poly",
+   "nokta": [
+    [
+     -288,
+     100
+    ],
+    [
+     715,
+     100
+    ],
+    [
+     715,
+     800
+    ],
+    [
+     -288,
+     800
+    ]
+   ],
+   "renk": [
+    112,
+    100,
+    92
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "iskele",
+   "tip": "rect",
+   "nokta": [
+    1775,
+    200,
+    1895,
+    236
+   ],
+   "renk": [
+    96,
+    76,
+    56
+   ],
+   "engel": "yok"
+  },
+  {
+   "ad": "kiyi_kayaliklari",
+   "tip": "elips",
+   "nokta": [
+    2150,
+    820,
+    120,
+    70
+   ],
+   "renk": [
+    84,
+    78,
+    74
+   ],
+   "engel": "yok"
+  },
+  {
+   "ad": "yikik_gozcu_kulesi",
+   "tip": "rect",
+   "nokta": [
+    300,
+    820,
+    420,
+    930
+   ],
+   "renk": [
+    88,
+    78,
+    70
+   ],
+   "engel": "yok"
+  }
+ ],
+ "arazi_en": "a rocky northern coast under a red-gold sunset: the sea fills the top edge with a short narrow inlet like a river mouth cutting down into the upper middle of the picture; the forest-scrub and black rocks fill the bottom edge; the open ground is windswept grey-brown turf with scattered boulders; the keep's low rise stands at the left of the picture (the castle will be drawn there by the game, calm ground around it, plates avoid it); a short wooden pier on the shore of the inlet is a side detail, not a part of the road; weathered red claw banners stand along the headland; the road is a salt-stained dirt track that enters at the upper left, runs east along the top north of the keep, turns south in the middle of the picture, runs east, turns down at the right side, runs west along the bottom of the shore and hooks up to the castle: the Redclaw Keep on its hill, at the foot of which the road arrives from the lower left.",
+ "yol_en": "ONE road arm enters from outside the picture at the BOTTOM edge near the lower right, climbs and bends west along the bottom of the open ground, makes a wide U-turn on the left, runs east through the middle, makes another wide U-turn on the right and runs west along the upper part to reach the castle courtyard's right gate on the left side of the picture; the road never enters the water; no junctions, no forks, no crossings",
+ "tam": {
+  "odak": [
+   1657,
+   47,
+   1877,
+   187
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": "hasar_hafif",
+  "an_tr": "kızıl gün batımı, deniz rüzgârı (ilk ziyaret)",
+  "an_en": "a red-gold sunset over a rocky coast, salt wind, long shadows",
+  "an_en_kisa": "a red-gold sunset on a rocky northern coast below the Redclaw Keep, banners snapping in the sea wind",
+  "yer_en": "Redclaw Keep",
+  "hikaye_en": "The Redclaw Keep's outer walls stand on the hill in the middle of a rocky coast; the keep's captain has fled, and the signs of a hurried departure lie everywhere: a dark raider longship dragged onto the shore beside a wooden pier beside a narrow inlet, its crimson claw-sail torn and half furled, crates, barrels and coils of rope spilled across the pier, red claw banners snapping on poles along the cliff above, cold campfires and abandoned tents on the headland, and the tide-line littered with oars. No figures anywhere.",
+  "odak_en": "THE BEACHED RAIDER LONGSHIP at the pier: a dark long ship with a carved beast head, hauled half out of the water onto the shore beside the narrow inlet and a short wooden pier, a torn crimson claw-sail on its mast, spilled crates, barrels and coils of rope on the pier, one red claw banner on a pole at the bow, no figure of any kind. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Kıyıya çekilmiş kızıl yelkenli uzun gemi: dar koyun ucunda, kısa bir iskelenin yanında, oyma pruvalı koyu uzun gemi; direğinde yırtık kızıl pençe yelkeni, iskelede dökülmüş sandıklar, fıçılar ve halat yumakları, burnunda direkte tek kızıl pençe sancağı; üstünde hiçbir figür yok.",
+  "ikincil_en": [
+   "RED CLAW BANNERS on tall poles along the cliff edge and the headland, snapping in the sea wind, beside cold campfires, abandoned tents and stacked crates (objects only, no figures).",
+   "THE TIDE-LINE: oars, broken planks, torn nets and a few overturned small boats scattered along the shore and the narrow inlet, foam and wet rocks.",
+   "THE KEEP'S OUTER WALL: a stretch of weathered stone wall with a scorched gate and ladders left leaning against it, in the background around the castle hill, calm ground under the castle itself."
+  ],
+  "ikincil_tr": [
+   "Kayalık ve burun boyunca uzun direklerde deniz rüzgârında çırpınan kızıl pençe sancakları, yanında sönmüş kamp ateşleri, terk edilmiş çadırlar ve istiflenmiş sandıklar (yalnız nesne, figür yok)",
+   "Kıyı şeridinde ve dar koyda dağılmış kürekler, kırık tahtalar, yırtık ağlar, devrik küçük tekneler, köpük ve ıslak kayalar",
+   "Kale tepesinin çevresinde, arka planda yıpranmış taş sur parçası, kararmış kapı ve duvara yaslı bırakılmış merdivenler; kalenin kendi altındaki zemin sakin"
+  ],
+  "ozet_tr": "Kızıl Pençe Kalesi: kızıl gün batımı, kayalık kuzey kıyısı. Odak: dar koyun ucunda iskele yanına çekilmiş kızıl yelkenli uzun gemi (yırtık kızıl yelken, dökülmüş sandıklar). İkincil: burunda kızıl pençe sancakları ve sönmüş kamplar, kıyıdaki kürek ve ağ kalıntıları, kalenin dış surları. Yol sol kenardan (üst yükseklikte) girer, kalenin kuzeyinden doğuya yürür, ortada güneye dönüp doğuya yürür, sağda aşağı iner, alt kıyıda batıya döner ve ortadaki kaleye soldan alttan varır. Kale = Kızıl Pençe Kalesi (G10).",
+  "tek_cumle_tr": "Kaptan kaçmış: kıyıya çekilmiş kızıl yelkenli uzun gemi, dökülmüş sandıklar ve çırpınan kızıl sancaklar acele bir terki anlatıyor.",
+  "isik_en": "Low red-gold sunset light from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); a warm glow on the water and on the torn crimson sail.",
+  "video_en": [
+   "waves lap the shore and the sea foam drifts",
+   "the torn crimson sail and the red claw banners flutter in the wind",
+   "the surface of the inlet glitters in the low sun",
+   "smoke curls up from the cold campfires on the headland",
+   "a few gulls drift far out over the sea"
+  ],
+  "video_tr": [
+   "dalgalar kıyıya vurur, köpük sürüklenir",
+   "yırtık kızıl yelken ve kızıl pençe sancakları rüzgârda dalgalanır",
+   "koyun yüzeyi alçak güneşte parıldar",
+   "burundaki sönmüş ateşlerden ince duman",
+   "uzak denizde birkaç martı"
+  ],
+  "hikaye_nesne": [
+   [
+    150,
+    450
+   ],
+   [
+    150,
+    750
+   ],
+   [
+    150,
+    950
+   ],
+   [
+    2250,
+    450
+   ],
+   [
+    2250,
+    950
+   ]
+  ]
+ },
+ "donus": {
+  "odak": [
+   1657,
+   47,
+   1877,
+   187
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": "hasar_hafif",
+  "an_tr": "dönüş (yer tutucu: dönüş bu kolda tasarlanmadı)",
+  "an_en": "a red-gold sunset over a rocky coast, salt wind, long shadows",
+  "an_en_kisa": "a red-gold sunset on a rocky northern coast below the Redclaw Keep, banners snapping in the sea wind",
+  "yer_en": "Redclaw Keep",
+  "hikaye_en": "The Redclaw Keep's outer walls stand on the hill in the middle of a rocky coast; the keep's captain has fled, and the signs of a hurried departure lie everywhere: a dark raider longship dragged onto the shore beside a wooden pier beside a narrow inlet, its crimson claw-sail torn and half furled, crates, barrels and coils of rope spilled across the pier, red claw banners snapping on poles along the cliff above, cold campfires and abandoned tents on the headland, and the tide-line littered with oars. No figures anywhere.",
+  "odak_en": "THE BEACHED RAIDER LONGSHIP at the pier: a dark long ship with a carved beast head, hauled half out of the water onto the shore beside the narrow inlet and a short wooden pier, a torn crimson claw-sail on its mast, spilled crates, barrels and coils of rope on the pier, one red claw banner on a pole at the bow, no figure of any kind. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Kıyıya çekilmiş kızıl yelkenli uzun gemi: dar koyun ucunda, kısa bir iskelenin yanında, oyma pruvalı koyu uzun gemi; direğinde yırtık kızıl pençe yelkeni, iskelede dökülmüş sandıklar, fıçılar ve halat yumakları, burnunda direkte tek kızıl pençe sancağı; üstünde hiçbir figür yok.",
+  "ikincil_en": [
+   "RED CLAW BANNERS on tall poles along the cliff edge and the headland, snapping in the sea wind, beside cold campfires, abandoned tents and stacked crates (objects only, no figures).",
+   "THE TIDE-LINE: oars, broken planks, torn nets and a few overturned small boats scattered along the shore and the narrow inlet, foam and wet rocks.",
+   "THE KEEP'S OUTER WALL: a stretch of weathered stone wall with a scorched gate and ladders left leaning against it, in the background around the castle hill, calm ground under the castle itself."
+  ],
+  "ikincil_tr": [
+   "Kayalık ve burun boyunca uzun direklerde deniz rüzgârında çırpınan kızıl pençe sancakları, yanında sönmüş kamp ateşleri, terk edilmiş çadırlar ve istiflenmiş sandıklar (yalnız nesne, figür yok)",
+   "Kıyı şeridinde ve dar koyda dağılmış kürekler, kırık tahtalar, yırtık ağlar, devrik küçük tekneler, köpük ve ıslak kayalar",
+   "Kale tepesinin çevresinde, arka planda yıpranmış taş sur parçası, kararmış kapı ve duvara yaslı bırakılmış merdivenler; kalenin kendi altındaki zemin sakin"
+  ],
+  "ozet_tr": "Kızıl Pençe Kalesi: kızıl gün batımı, kayalık kuzey kıyısı. Odak: dar koyun ucunda iskele yanına çekilmiş kızıl yelkenli uzun gemi (yırtık kızıl yelken, dökülmüş sandıklar). İkincil: burunda kızıl pençe sancakları ve sönmüş kamplar, kıyıdaki kürek ve ağ kalıntıları, kalenin dış surları. Yol alt kenarın sağ kısmından girip yılan gibi (iki geniş U) soldaki kalenin sağ kapısına varır; ikinci kol alt kenardan girip ana yola katılır. Kale = Kızıl Pençe Kalesi (G10).",
+  "tek_cumle_tr": "Kaptan kaçmış: kıyıya çekilmiş kızıl yelkenli uzun gemi, dökülmüş sandıklar ve çırpınan kızıl sancaklar acele bir terki anlatıyor.",
+  "isik_en": "Low red-gold sunset light from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); a warm glow on the water and on the torn crimson sail.",
+  "video_en": [
+   "waves lap the shore and the sea foam drifts",
+   "the torn crimson sail and the red claw banners flutter in the wind",
+   "the surface of the inlet glitters in the low sun",
+   "smoke curls up from the cold campfires on the headland",
+   "a few gulls drift far out over the sea"
+  ],
+  "video_tr": [
+   "dalgalar kıyıya vurur, köpük sürüklenir",
+   "yırtık kızıl yelken ve kızıl pençe sancakları rüzgârda dalgalanır",
+   "koyun yüzeyi alçak güneşte parıldar",
+   "burundaki sönmüş ateşlerden ince duman",
+   "uzak denizde birkaç martı"
+  ],
+  "hikaye_nesne": [
+   [
+    150,
+    450
+   ],
+   [
+    150,
+    750
+   ],
+   [
+    150,
+    950
+   ],
+   [
+    2250,
+    450
+   ],
+   [
+    2250,
+    950
+   ]
+  ],
+  "kollar_ek": {
+   "alt": {
+    "bas": [
+     [
+      1850,
+      1500
+     ],
+     [
+      1850,
+      1350
+     ],
+     [
+      1850,
+      1190
+     ],
+     [
+      1850,
+      1150
+     ],
+     [
+      1850,
+      1130
+     ],
+     [
+      1847,
+      1095
+     ],
+     [
+      1836,
+      1061
+     ],
+     [
+      1820,
+      1030
+     ],
+     [
+      1797,
+      1003
+     ],
+     [
+      1770,
+      980
+     ],
+     [
+      1739,
+      964
+     ],
+     [
+      1705,
+      953
+     ]
+    ],
+    "katil": 14
+   }
+  },
+  "yol_en": "TWO road arms: the MAIN arm enters at the BOTTOM edge near the lower right, bends west along the bottom and zigzags (U-turn on the left, U-turn on the right) across the open ground to the castle courtyard's right gate at the left; the SECOND arm (new) enters at the BOTTOM edge a little further left, climbs and bends west to merge softly into the bottom run of the main road; the road never enters the water; no other junctions, no crossings",
+  "yol_tr": "İki yol kolu vardır: ana kol alt kenarın sağ kısmından girip batıya döner, açık arazide yılan gibi (solda ve sağda geniş U dönüşleriyle) giderek soldaki kale avlusunun sağ kapısına varır; ikinci kol (yeni) alt kenardan biraz daha solda girip yükselir ve batıya dönerek ana yolun alt yürüyüşüne yumuşakça katılır."
+ },
+ "sablon": "F",
+ "kale_konum": "sol orta",
+ "giris": "alt kenar (sag kisim; donus ana + ikinci kol)",
+ "plaka_marj": 116,
+ "plaka_marj_x": 116,
+ "bant_zorunlu": true,
+ "detay_kontrol": true,
+ "alan_kale_say": true,
+ "yuva_cv_min": 0.07,
+ "yuva_tohum_say": 6,
+ "giris_ust_alt_kabul": true,
+ "kirmizi_sancak_izin": true,
+ "g8b_alan_esik": 80,
+ "esik_onay": "N242",
+ "g8b_esik_gerekce": "N242: kıyı/koy alanı oyun dışı; bu harita için G8b alan eşiği %80 (inceleyen kararı)",
+ "yuva_bot_kanit": "BEKLIYOR: B+ layout (8 yuva, SERT mesafe uyumlu) bolum 16 bot",
+ "resimden_yol": false,
+ "yuva_min_gerekce": "N252 karari: 9. yuva okcu payi %7,1 < G8c %8 (arazi/plaka aralik kurali 8 yuvaya sigdiriyor); bu harita donusu icin alt sinir 8, SART bot32 bolum 16 normal+zorK1.5 dengeli+zirh 3 tohum gecer",
+ "bplus_anahtar": "stage8_donus",
+ "kale_buyutme": 1.7,
+ "avlu_yasak": true,
+ "avlu_arka": 0.25,
+ "yuva_y_min": 215.0,
+ "yuva_y_max": 770.0,
+ "g10c_not": "N290: s8d.json: donus icin kale_buyutme 1.7, ankraj (-100,600), yilan yol, avlu_yasak, 9 yuva (min 8), tam s8.json degismedi; avlu% G8b yeniden tanim bekliyor"
+}
