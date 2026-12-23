@@ -1,7 +1,7 @@
 # N270 / ANAYASA G10b: kale sprite'i boyali avlunun ICINDE, on surun ARKASINDA; yol boyali KAPIDA biter.
 # Statik kilit (tarayicisiz): TABLO.avlu olan her harita icin
 #  1) kale ayak izi arka noktasi avlu poligonu (poli) icinde; yan/on noktalar poligon ya da on sur parcasi kutusu icinde (sur arkasinda kalir)
-#  2) ayak izi genisligi / avlu ic genisligi 0,45-0,80
+#  2) kale sprite govde genisligi (0,95 G) / avlu ic genisligi 0,60-0,95 (N272: kale surlari boyali surun hemen icinde, %80-90 denemesi)
 #  3) kapi ile yol ucu (yol son noktasi veya kapi) <=20 dunya birimi; kapi resim kolunun avlu.json kapi merkeziyle (notlar/inceleme/n270/<harita>/avlu.json) <=20
 #  4) onsur dokusu dosyasi var, assets'te kayitli, kutu kapi agzini ORTMUYOR (kapi noktasi kutunun maske pikselinde saydam)
 # Cikis 0 = temiz.  Kullanim: python araclar/avlu_kilit.py
@@ -40,7 +40,7 @@ def main():
             j = json.load(open(jp, encoding='utf-8')); iw = j['avlu_ic_genislik_dunya']
             if abs(j['kapi']['merkez_dunya'][0] - a['kapi']['x']) > 20 or abs(j['kapi']['merkez_dunya'][1] - a['kapi']['y']) > 20: bulgu.append(f'{k}: kapi avlu.json kapi merkezinden >20 birim')
         else: bulgu.append(f'{k}: avlu.json yok ({jp})')
-        if iw and not 0.45 <= 0.75 * G / iw <= 0.80: bulgu.append(f'{k}: ayak izi/avlu ic genislik {0.75*G/iw:.2f} (0,45-0,80 disinda)')
+        if iw and not 0.60 <= 0.95 * G / iw <= 0.95: bulgu.append(f'{k}: ayak izi/avlu ic genislik {0.95*G/iw:.2f} (0,60-0,95 disinda)')
         yol = a['yol'][-1] if a.get('yol') else None
         if yol and ((yol['x'] - a['kapi']['x']) ** 2 + (yol['y'] - a['kapi']['y']) ** 2) ** 0.5 > 400: bulgu.append(f'{k}: yol ucu kapidan cok uzak')
         if f'{O["img"]}: "assets/{O["img"]}.webp"' not in oy: bulgu.append(f'{k}: {O["img"]} asset listesinde yok')
