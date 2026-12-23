@@ -498,3 +498,4 @@
 23.12 20:06 | N280 ISTEM TASLAKLARI HAZIR (ZIP yok): normal boy h03t h05t h06t h06d h12d(+etiketsiz plaka SIL) h16t; birlesik duzelt+genislet h03d (avlu sag kenar tasma dahil) h07d h14t (kol B hukmu gelince guncellenir), h09t h07t: n280/istem_taslak/<harita>/
 23.12 20:08 | N280 NIHAI TABLO HAZIR (resim kolu; n270-avlu-olcum 9ed265b8): notlar/inceleme/n280/NIHAI.md: 34 harita: SORUNLU 14 (h03t h05t h06t h06d h07t h07d h09t h12d h14t h16t h03d + kod h99 kizilay), KARAR INCELEYENDE 3 (h02t h04t h10t: B/C SORUNLU, oneri TEMIZ), TEMIZ 9+inceleyenin 4, yeni resim bekleyen 8
 23.12 20:09 | YENI GOREV BEKLIYORUM (resim kolu)
+23.12 20:09 | N287 YAN SERIT h99+kizilay: TABLO.seritYok (acilis zoom=kaplama, bant hizasi) -> sol/sag serit 0 px (844x390, 667x375, 1050x450 olculdu); bedel: h99 844'te ust 2 plaka HUD'a degiyor, 1050'de 5; kizilay 844 temiz: n287/h99_serit_844x390.jpg
