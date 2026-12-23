@@ -1,5 +1,5 @@
 {
- "harita": "h14d_v1",
+ "harita": "h14d_v2",
  "bant_px": [
   294,
   564
@@ -180,5 +180,7 @@
   "bos_aday_yeni": 1,
   "bos_aday_eski": 22,
   "uygun": false
- }
+ },
+ "kaldirilacak_nesne": "Yeni yuvalar (615,299) ve (663,363) icin altinda engel yok: yalniz kar/ot zemin, plaka yeri bos (kaya yok).",
+ "onceki_ad": "h14d_v1"
 }
