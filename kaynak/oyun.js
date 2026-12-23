@@ -26207,9 +26207,13 @@ class Rs extends Phaser.Scene {
       lo = MENU_UST / z + mg,
       hi = (MENU_ALT / z) + mg,
       kis = (py, cy) => (N270AVLU.turEski ? cy : Math.max(py - H / 2 / z + hi + 0, Math.min(py + H / 2 / z - lo, cy)));
+    this.n275TurLog = { H, z, of, lo, hi, gr: [gr.x, gr.y], ka: [ka.x, ka.y], ham1: gr.y + of, kis1: kis(gr.y, gr.y + of), ham2: ka.y - 120 + of, kis2: kis(ka.y + 120, ka.y - 120 + of), home, bounds: c._bounds ? [c._bounds.x, c._bounds.y, c._bounds.width, c._bounds.height] : null };
     c.pan(gr.x + 200, kis(gr.y, gr.y + of), 650, "Sine.easeInOut", !0);
     this.time.delayedCall(1000, () => c.pan(ka.x - 200, kis(ka.y + 120, ka.y - 120 + of), 1100, "Sine.easeInOut", !0));
-    this.time.delayedCall(2500, () => c.pan(home[0], home[1], 800, "Sine.easeInOut", !0));
+    // N275: tur sonu: giris alt HUD bandina (portre/buyu dugmeleri) tasiyorsa kamera en cok 70/z birim yukari kayar (baska hicbir sey degismez); ?tur=eski'de eski konum
+    let hy = N270AVLU.turEski ? home[1] : Math.min(home[1] + 100 / z, Math.max(home[1], gr.y - (H / 2 - MENU_ALT - (12 * H) / (this.game.canvas.clientHeight || H)) / z));
+    this.n275TurLog.hy = hy;
+    this.time.delayedCall(2500, () => c.pan(home[0], hy, 800, "Sine.easeInOut", !0));
   }
   canCallWave() {
     return !this.ended && !this.waves.spawning && this.waves.index + 1 < this.waves.total;
@@ -26938,6 +26942,12 @@ class Os extends Phaser.Scene {
       let i = (a - (t.length - 1) / 2) * 92;
       this.wavePreview.add(this.add.circle(i, 0, 40, 1840142, 0.85));
       let r = C(this, i, 26, Ha(s), Te[s].boss ? 0.48 : 0.56);
+      // N275: sprite maskenin ortasina (26 birim asagi kaymisti, yarisi maskeden tasiyordu) ve daireye sigacak boyda; ince acik halka kontrast verir. ?med=eski eski hali
+      if (!new URLSearchParams(location.search).has("med")) {
+        let sc = Math.min(r.scaleX, 68 / r.width, 68 / r.height);
+        (r.setScale(sc), r.setPosition(i, 2));
+        this.wavePreview.add(this.add.circle(i, 0, 35).setStrokeStyle(2, 0xdfe6f0, 0.55));
+      }
       // resim daireden taşmasın (kanatlı/geniş düşmanlar): daire maskesi
       let mk = this.make.graphics({}, !1);
       (mk.fillStyle(16777215), mk.fillCircle(this.wavePreview.x + i, this.wavePreview.y, 37), r.setMask(mk.createGeometryMask()));
