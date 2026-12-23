@@ -503,3 +503,4 @@
 23.12 20:12 | N280 stage11_tam TEMIZ: n280/stage11_tam.jpg
 23.12 20:12 | N280 stage12_donus SORUNLU: alt 2 giris kolu plakasiz, oyunda 11 plaka vs resim kolu 12 (TABLO uyumsuz): n280/stage12_donus.jpg
 23.12 20:12 | N280 stage15_tam TEMIZ (kucuk: sag sira 2 plaka yola uzak): n280/stage15_tam.jpg
+23.12 20:12 | N280 stage16_tam SORUNLU: plaka 5,11 + ust-sag kume yola uzak: n280/stage16_tam.jpg
