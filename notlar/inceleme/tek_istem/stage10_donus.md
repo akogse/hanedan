@@ -17,3 +17,6 @@ E bagli (genis_resim).
 Orta degismezse video yeniden GEREKMEZ.
 
 Kaynak: n280/NIHAI.md (9ed265b8), n277/g_hedef.md (kol C: 844/1050 olcum).
+
+## AVLU SATIRI KESİN (kol A, N289)
+G_hedef 800; ihtiyaç G = 0,9 x 800 = 720; ayak izi 0,90G = 648 genişlik, derinlik 0,33G = 238. Mevcut avlu iç 469 x 298. EKSİK: genişlik +179, derinlik +0 (resim px: +95 / +0). G_max 680; G_max < 0,9 G_hedef: **EVET**. Yön: avlu poligonu içinde; sur dışa doğru (resim kenarı yönünde) ve arka sur yukarı; kapı ve yol ucu SABİT, sur/zemin aynı stil. 'Kale avluya göre küçük kalsın' seçeneğinde kale G = 680.

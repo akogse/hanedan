@@ -17,3 +17,6 @@ E bagli (genis_resim).
 h06d BEKLER
 
 Kaynak: n280/NIHAI.md (9ed265b8), n277/g_hedef.md (kol C: 844/1050 olcum).
+
+## AVLU SATIRI KESİN (kol A, N289)
+G_hedef 975; ihtiyaç G = 0,9 x 975 = 878; ayak izi 0,90G = 790 genişlik, derinlik 0,33G = 290. Mevcut avlu iç 356 x 171. EKSİK: genişlik +434, derinlik +119 (resim px: +231 / +63). G_max 380; G_max < 0,9 G_hedef: **EVET**. Yön: avlu resim kenarında KESİK (avlu sagda resim kenarinda kesiliyor) -> E bandına doğru uzat; kapı ve yol ucu SABİT, sur/zemin aynı stil. 'Kale avluya göre küçük kalsın' seçeneğinde kale G = 380.
