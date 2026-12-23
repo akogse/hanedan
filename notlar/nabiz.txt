@@ -479,3 +479,4 @@
 23.12 20:01 | N280 h05t SORUNLU: kapi yani 0% plaka yolu gormuyor + 5% plaka (kirmizi 2), sol dikey kol ve sag U korumasiz (yesil +16/+13/+12); 9 plaka alt sinir, 2 plaka tasi: n280/stage5_tam.jpg
 23.12 20:01 | N280 h06t SORUNLU: iki plaka 0% (sag-ust alchemist kulesi yani, yoldan uzak) + 1 su ustu plaka, alt duz tahta yol korumasiz; 2-3 plaka tasi: n280/stage6_tam.jpg
 23.12 20:01 | N280 stage5_tam SORUNLU: kirmizi plaka 9 (%2, kapi yani, yolu gormuyor) ve alt sol %6 plaka; kapiya inen son duz yol + sol dikey kol + sag U korumasiz (yol %56 kapsanir) -> 9->(72,528) +15% sol dikey kol, %6 plaka->(2088,96) +16,7% sag U; plaka sayisi 9 (alt sinir), eklenemez: n280/stage5_tam.jpg
+23.12 20:01 | N280 h10t TEMIZ: 12 plaka %14-27 hepsi yola menzilde, sol giris kosusu kabul (S cebinde yigilma var ama oyuncu 'yer var' gorur): n280/stage10_tam.jpg
