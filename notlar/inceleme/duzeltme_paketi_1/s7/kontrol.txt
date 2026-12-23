@@ -1,0 +1,10 @@
+# s7 kontrol (bot yok): yuva 9 (kalan 4 + yeni 5); spot = plaka merkezi - 24, dunya birimi
+G8c: okcu payi min %5.4 ort %9.3; gereksiz [2, 3, 4, 8, 9]; cakisan [] -> IHLAL
+  yuva okcu %: 1:10.8, 2:7.1, 3:6.8, 4:7.5, 5:13.6, 6:11.9, 7:12.5, 8:7.8, 9:5.4
+G8g (ankraj = yol ucu, K=220): min 8 birim = 4.3 px -> IHLAL
+SERT mesafe (N249): UYGUN; ihlal []; yeni plaka ihlali []; uyari 0 cift
+bant SERT 21:9: UYGUN
+bant SERT 19,5:9: UYGUN
+bant UYARI T316 21:9: asan 0 px yasak [(7, 'kahraman_portresi')]
+bant UYARI T316 19,5:9: asan 0 px yasak [(7, 'kahraman_portresi')]
+G8h (resim kolu duzeltme_olc): {'bos_aday_yeni': 0, 'bos_aday_eski': 5, 'uygun': True}; kapsama_yol_orani 0.501

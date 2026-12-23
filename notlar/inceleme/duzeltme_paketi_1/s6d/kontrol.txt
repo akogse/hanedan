@@ -1,0 +1,10 @@
+# s6d kontrol (bot yok): yuva 10 (kalan 6 + yeni 4); spot = plaka merkezi - 24, dunya birimi
+G8c: okcu payi min %4.7 ort %10.7; gereksiz [3, 4, 6]; cakisan [] -> IHLAL
+  yuva okcu %: 1:12.7, 2:17.5, 3:4.7, 4:5.5, 5:15.3, 6:7.6, 7:15.3, 8:9.5, 9:9.5, 10:9.1
+G8g (ankraj = yol ucu, K=220): min 0 birim = 0.0 px -> IHLAL
+SERT mesafe (N249): UYGUN; ihlal []; yeni plaka ihlali []; uyari 0 cift
+bant SERT 21:9: UYGUN
+bant SERT 19,5:9: UYGUN
+bant UYARI T316 21:9: temiz
+bant UYARI T316 19,5:9: temiz
+G8h (resim kolu duzeltme_olc): {'bos_aday_yeni': 19, 'bos_aday_eski': 20, 'uygun': False}; kapsama_yol_orani 0.696
