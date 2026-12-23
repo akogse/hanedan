@@ -29,3 +29,10 @@ Sonuc: statik araclar (kontrol, derle, denetim, kilit) <= 0,2 GB: bellek kapisi 
 | explorer | 1 | 201 | 475 |
 | ollama + ollama app | 2 | 78 | - |
 NOT: o anda llama-server ve Opera calismiyor (listede yok); yalniz ollama (78 MB, model yuklu degil). Yani "kullanici programlari acik" senaryosu simdilik olculemedi; acilinca ayni sorgu tekrarlanmali. Sabit yuk ~ 5,5-6 GB WS (claude+svchost+webview2+Defender+powershell+pythonw+edge+explorer).
+
+## Ek (N305 son istek): bot32 + SIFT
+| is | tepe WS MB | ort WS MB | tepe Private MB | sure | not |
+|---|---|---|---|---|---|
+| bot32 h10t (kol B k7, tohum 1 ve 2; YALNIZ IZLENDI, PID agaci) | 2051 / 1908 | 1296 / 1342 | 2639 / 2366 | 2 sn / 15 sn gorulen (kosunun sonu) | 11 surec (python + chromium agaci). Kosu sonuna denk geldigi icin tepe alt sinir; n305_ornek.csv python_mb (400-500) YALNIZ python surecidir, chromium cocuklari ayri sayilir: bot = tarayici hucresi kadar (~1,7-2 GB WS, ~2,5 GB commit). |
+| e_sablon_kok.py (SIFT, 1 resim stage6_donus) | 407 | 206 | 879 | 2 | tek kucuk koşu; buyuk resimde artar. |
+| tarayici h10t once/sonra (2 ardisik chromium) | 1705 | 1076 | 2423 | 42 | n300b kareleri |

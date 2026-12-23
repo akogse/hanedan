@@ -1,0 +1,39 @@
+{
+ "harita": "stage10_tam",
+ "not": "N300b: h10t. Plaka merkezi = spot y+22. Resim px = 1536x1024 onayli E-bagli resim (avlu-4 3_duzeltme_isaretli.png). Kontrol: SERT yeni ihlal yok, UYARI 0 (once (1,4)), n 12->11, yol>=1 %69.1->69.1, >=2 %61.7->61.7, >=4 %26.7->21.4, min plaka %14.4->14.8, menzil_disi bos, bant 21:9 asan 61.1 / 19.5:9 asan 1.0 (once ayni; onceden IHLAL).",
+ "kaldir": {
+  "yuva": 1,
+  "dunya": [
+   1124.0,
+   397.0
+  ],
+  "resim_px": [
+   756,
+   466
+  ],
+  "tur": "okcu, S donemeci ust kivrim"
+ },
+ "tasi": {
+  "yuva": 9,
+  "eski_dunya": [
+   1296.0,
+   575.0
+  ],
+  "eski_resim_px": [
+   828,
+   541
+  ],
+  "yeni_dunya": [
+   1272,
+   511
+  ],
+  "yeni_resim_px": [
+   818,
+   514
+  ],
+  "yon": "alevli kuleye (yuva 4, dunya 1071,266) ~65 birim yaklasti: mesafe 382 -> 316"
+ },
+ "yuva_sirasi_not": "TABLO spots indeksi 1-tabanli; 1 silinince 9 -> 8 olur (kol C TABLO denemesinde dikkat)",
+ "UYGULANAN_ZIP": "yalniz kaldir (yuva 1). Yesil tasima (yuva 9 -> 1272,511) kullanici mantigina uyan EN YAKIN gecerli yer ama eski yere yalniz ~27 resim px (50 dunya birimi); ressam icin silinen plakayla cakisiyor (boyanamaz): ZIP'e KONMADI; inceleyen karar verecek (alternatif: yuva 9 kalsin).",
+ "kontrol_yalniz_kaldir": "n 12->11, yol>=1 %69.1 ayni, >=2 %61.7 ayni, >=4 %26.7->18.9, min plaka %14.4->14.8, menzil_disi bos, SERT/UYARI ihlal yok (once UYARI (1,4)), bant ayni (onceden IHLAL)"
+}

@@ -29,4 +29,4 @@ def main():
         t = tablo(); a = [mem(p) for p in agac(pr.pid, t)]; ws_l.append(sum(x[0] for x in a) / 2**20); pv_l.append(sum(x[1] for x in a) / 2**20); time.sleep(1)
     sure = time.time() - t0; r = dict(is_=ad, tepe_ws_mb=round(max(ws_l or [0])), ort_ws_mb=round(sum(ws_l) / max(1, len(ws_l))), tepe_private_mb=round(max(pv_l or [0])), sure_sn=round(sure), kod=pr.returncode, ornek=len(ws_l))
     print(json.dumps(r, ensure_ascii=False)); open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'notlar', 'inceleme', 'n305', 'is_olcumleri.jsonl'), 'a', encoding='utf-8').write(json.dumps(r, ensure_ascii=False) + '\n')
-main()
+if __name__ == "__main__": main()
