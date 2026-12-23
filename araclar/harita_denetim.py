@@ -46,7 +46,8 @@ def veri():
         seg = blk[blk.index('\n  ' + k + ': {'):]; seg = seg[:seg.index('\n  },') + 5]
         a = re.search(r'ankraj: b\((-?\d+), (-?\d+)\)', seg); kh = re.search(r'kaleHava: (?:"(\w+)"|(null|!1|false))', seg)
         d = dict(d); d['ankraj'] = (int(a.group(1)), int(a.group(2))) if a else None
-        d['alan'] = g[k]['alan'] or [-100, 1300]; d['sw'] = g[k]['sw']; d['ex'] = g[k]['ex']
+        gk = g.get(k) or dict(alan=None, sw=1536, ex=0)   # N250: kol-video dalinda bazi donus anahtarlari genislet tablosunda yok
+        d['alan'] = gk['alan'] or [-100, 1300]; d['sw'] = gk['sw']; d['ex'] = gk['ex']
         h = re.match(r'harita_stage(\d+)_(tam|donus)', k)
         d['tur'] = 'donus' if h and h.group(2) == 'donus' else 'tam'
         d['no'] = int(h.group(1)) if h else (0 if 'kizilay' in k else 99)
