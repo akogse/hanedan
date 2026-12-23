@@ -13264,7 +13264,7 @@ function rehber(e, adimlar, bitti, x0 = -Ke, x1 = T + Ke) {
       // konuşma kutusu: hedefin karşı yarısında
       kutu.removeAll(!0);
       let KW = Math.min(1320, x1 - x0 - 80),
-        stil = { ...z(OKUMA_PX / YK, "#f4ecd6", "700"), wordWrap: { width: KW - 300 - 56, useAdvancedWrap: !0 }, lineSpacing: 8 },
+        stil = { ...z(OKUMA_PX, "#f4ecd6", "700"), wordWrap: { width: KW - 300 - 56, useAdvancedWrap: !0 }, lineSpacing: 8 },
         olc = e.add.text(0, 0, a.metin, stil),
         KH = Math.max(270, Math.ceil(olc.height) + 178),
         ky = h && h.y > w * 0.5 ? 70 + KH / 2 + 60 : w - KH / 2 - 170,
