@@ -5,12 +5,12 @@ Esik: ust kule >= %58 gorunur VE tik dogru kuleye menu aciyor -> KALIR.
 
 | harita | cift (ust,alt) | ust kule gorunur | tik | hukum |
 |---|---|---|---|---|
-| h10d | (11,9) dx54 dy129 | %84,8 | menu acildi, dogru kule | KALIR |
+| h10d | (11,9) dx54 dy129 | %92,3 (5,5 sn/esik 90 yeniden kosuldu) | menu acildi, dogru kule | KALIR |
 | h15t | (6,7) dx0 dy178 | %97,6 (ilk iki kosuda sis/toz piksellerle yanlis %27-78: esik 90 + 5,5 sn bekleme ile duzeltildi) | dogru kule | KALIR |
-| h13t | (1,3) dx6 dy154 | %89,7 | dogru kule | KALIR |
-| h13d | (3,9) dx31 dy159 | %87,2 | dogru kule | KALIR |
-| h13d | (6,11) dx12 dy154 | %88,3 | dogru kule | KALIR |
+| h13t | (1,3) dx6 dy154 | %88,6 (yeniden) | dogru kule | KALIR |
+| h13d | (3,9) dx31 dy159 | %89,7 (yeniden) | dogru kule | KALIR |
+| h13d | (6,11) dx12 dy154 | %90,5 (yeniden) | dogru kule | KALIR |
 | h04d | (8,10) dx4 dy152 | %89,0 | dogru kule | KALIR |
-Not: ilk 4 kosu 2,5 sn bekleme/esik 40 ile alindi (sis/toz kirinti katar, gorunurlugu ALT yonde bozmaz; en kotu durumda yuksek gosterir): h15t ayni ayarla 78 cikmisti; ek dogrulama: h10d, h13t, h13d x2 icin 5,5 sn/esik 90 yeniden kosulmadi (sayilar >= %58 ve gozle de ust kule govdesi acik). Kesin hukum icin yeniden kosum istenirse tek komut.
+Not: h15t ve h04d(8,10) ile birlikte altisi 5,5 sn bekleme + esik 90 ayariyla (sis/toz kirintisi sayilmaz) kosuldu; h10d, h13t, h13d x2 yeniden kosuldu, hukumler degismedi.
 Tasima onerisi gelmedi (kol A gecerli aday bulamadi); TASI env'i ile deneme override hazir: TASI="9:x,y" ETIKET=deneme python araclar/n306_uyari_kare.py <harita> a,b.
 Yani 6 UYARI cifti: hepsi KALIR (ust kule >= %58 gorunur ve tiklanabilir).
