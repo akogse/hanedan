@@ -6,8 +6,8 @@
   48
  ],
  "ankraj": [
-  -100.0,
-  600.0
+  292,
+  408
  ],
  "kale_g": 440,
  "yuva_n": 12,
@@ -16,200 +16,788 @@
  "kollar": {
   "ana": [
    [
-    2800,
-    950
+    0,
+    945
    ],
    [
-    2400,
-    950
+    60,
+    947
    ],
    [
-    2250,
-    950
+    120,
+    949
    ],
    [
-    2100,
-    950
+    180,
+    949
    ],
    [
-    1900,
-    950
+    253,
+    952
    ],
    [
-    1700,
-    950
+    277,
+    954
    ],
    [
-    1500,
-    950
+    301,
+    953
    ],
    [
-    1300,
-    950
+    325,
+    952
    ],
    [
-    1125,
-    950
+    349,
+    951
    ],
    [
-    992,
+    373,
+    951
+   ],
+   [
+    397,
+    951
+   ],
+   [
+    421,
+    949
+   ],
+   [
+    445,
+    948
+   ],
+   [
+    469,
+    948
+   ],
+   [
+    493,
     946
    ],
    [
-    960,
-    935
+    516,
+    941
    ],
    [
-    932,
-    917
+    540,
+    939
    ],
    [
-    908,
-    894
+    564,
+    942
    ],
    [
-    890,
-    865
+    588,
+    944
    ],
    [
-    879,
-    833
+    612,
+    945
+   ],
+   [
+    636,
+    943
+   ],
+   [
+    660,
+    940
+   ],
+   [
+    684,
+    938
+   ],
+   [
+    708,
+    937
+   ],
+   [
+    731,
+    940
+   ],
+   [
+    755,
+    942
+   ],
+   [
+    779,
+    945
+   ],
+   [
+    803,
+    947
+   ],
+   [
+    827,
+    946
+   ],
+   [
+    851,
+    945
    ],
    [
     875,
-    800
+    947
    ],
    [
-    879,
-    767
+    899,
+    949
    ],
    [
-    890,
-    735
+    923,
+    948
    ],
    [
-    908,
-    706
+    947,
+    946
    ],
    [
-    932,
-    683
+    971,
+    946
    ],
    [
-    960,
-    665
+    995,
+    947
    ],
    [
-    992,
-    654
+    1019,
+    948
    ],
    [
-    1125,
-    650
+    1043,
+    948
    ],
    [
-    1325,
-    650
+    1067,
+    948
    ],
    [
-    1525,
-    650
+    1091,
+    948
    ],
    [
-    1725,
-    650
+    1115,
+    948
    ],
    [
-    1800,
-    650
+    1139,
+    949
+   ],
+   [
+    1163,
+    950
+   ],
+   [
+    1187,
+    949
+   ],
+   [
+    1211,
+    948
+   ],
+   [
+    1235,
+    948
+   ],
+   [
+    1259,
+    949
+   ],
+   [
+    1283,
+    951
+   ],
+   [
+    1307,
+    951
+   ],
+   [
+    1331,
+    951
+   ],
+   [
+    1355,
+    951
+   ],
+   [
+    1379,
+    951
+   ],
+   [
+    1403,
+    951
+   ],
+   [
+    1427,
+    951
+   ],
+   [
+    1451,
+    951
+   ],
+   [
+    1475,
+    951
+   ],
+   [
+    1499,
+    949
+   ],
+   [
+    1523,
+    948
+   ],
+   [
+    1547,
+    948
+   ],
+   [
+    1571,
+    947
+   ],
+   [
+    1594,
+    944
+   ],
+   [
+    1618,
+    940
+   ],
+   [
+    1642,
+    937
+   ],
+   [
+    1666,
+    933
+   ],
+   [
+    1689,
+    930
+   ],
+   [
+    1713,
+    926
+   ],
+   [
+    1737,
+    922
+   ],
+   [
+    1760,
+    918
+   ],
+   [
+    1783,
+    912
+   ],
+   [
+    1806,
+    903
+   ],
+   [
+    1828,
+    893
+   ],
+   [
+    1850,
+    884
+   ],
+   [
+    1872,
+    874
+   ],
+   [
+    1893,
+    863
+   ],
+   [
+    1913,
+    850
    ],
    [
     1933,
-    646
+    837
    ],
    [
-    1965,
-    635
+    1953,
+    823
    ],
    [
-    1994,
-    617
+    1972,
+    808
    ],
    [
-    2017,
-    594
+    1990,
+    792
    ],
    [
-    2035,
-    565
+    2007,
+    775
    ],
    [
-    2046,
-    533
+    2023,
+    757
    ],
    [
-    2050,
-    500
+    2037,
+    739
    ],
    [
-    2046,
-    467
+    2051,
+    719
    ],
    [
-    2035,
-    435
+    2062,
+    698
    ],
    [
-    2017,
+    2071,
+    675
+   ],
+   [
+    2077,
+    652
+   ],
+   [
+    2084,
+    629
+   ],
+   [
+    2089,
+    605
+   ],
+   [
+    2093,
+    582
+   ],
+   [
+    2094,
+    558
+   ],
+   [
+    2092,
+    534
+   ],
+   [
+    2088,
+    510
+   ],
+   [
+    2081,
+    487
+   ],
+   [
+    2072,
+    465
+   ],
+   [
+    2062,
+    443
+   ],
+   [
+    2051,
+    422
+   ],
+   [
+    2040,
+    401
+   ],
+   [
+    2026,
+    381
+   ],
+   [
+    2012,
+    362
+   ],
+   [
+    1996,
+    344
+   ],
+   [
+    1979,
+    326
+   ],
+   [
+    1962,
+    310
+   ],
+   [
+    1944,
+    294
+   ],
+   [
+    1925,
+    280
+   ],
+   [
+    1905,
+    265
+   ],
+   [
+    1886,
+    251
+   ],
+   [
+    1866,
+    238
+   ],
+   [
+    1846,
+    225
+   ],
+   [
+    1825,
+    213
+   ],
+   [
+    1804,
+    202
+   ],
+   [
+    1782,
+    192
+   ],
+   [
+    1759,
+    185
+   ],
+   [
+    1736,
+    178
+   ],
+   [
+    1713,
+    171
+   ],
+   [
+    1690,
+    164
+   ],
+   [
+    1667,
+    157
+   ],
+   [
+    1644,
+    150
+   ],
+   [
+    1621,
+    145
+   ],
+   [
+    1597,
+    140
+   ],
+   [
+    1574,
+    136
+   ],
+   [
+    1550,
+    133
+   ],
+   [
+    1526,
+    131
+   ],
+   [
+    1502,
+    129
+   ],
+   [
+    1478,
+    127
+   ],
+   [
+    1454,
+    125
+   ],
+   [
+    1430,
+    124
+   ],
+   [
+    1406,
+    123
+   ],
+   [
+    1382,
+    124
+   ],
+   [
+    1358,
+    127
+   ],
+   [
+    1334,
+    130
+   ],
+   [
+    1311,
+    133
+   ],
+   [
+    1287,
+    137
+   ],
+   [
+    1263,
+    141
+   ],
+   [
+    1240,
+    147
+   ],
+   [
+    1217,
+    153
+   ],
+   [
+    1194,
+    160
+   ],
+   [
+    1171,
+    168
+   ],
+   [
+    1149,
+    178
+   ],
+   [
+    1128,
+    190
+   ],
+   [
+    1108,
+    203
+   ],
+   [
+    1089,
+    217
+   ],
+   [
+    1070,
+    232
+   ],
+   [
+    1052,
+    248
+   ],
+   [
+    1035,
+    265
+   ],
+   [
+    1019,
+    282
+   ],
+   [
+    1003,
+    301
+   ],
+   [
+    990,
+    320
+   ],
+   [
+    978,
+    341
+   ],
+   [
+    967,
+    363
+   ],
+   [
+    956,
+    384
+   ],
+   [
+    947,
     406
    ],
    [
-    1994,
-    383
+    938,
+    428
    ],
    [
-    1965,
-    365
+    929,
+    451
    ],
    [
-    1933,
-    354
+    918,
+    472
    ],
    [
-    1800,
-    350
+    908,
+    494
    ],
    [
-    1600,
-    350
+    899,
+    516
    ],
    [
-    1400,
-    350
+    891,
+    539
    ],
    [
-    1200,
-    350
+    884,
+    562
    ],
    [
-    1000,
-    350
+    874,
+    584
    ],
    [
-    800,
-    350
+    861,
+    603
    ],
    [
-    715,
-    350
+    844,
+    621
    ],
    [
-    655,
-    350
+    825,
+    635
    ],
    [
-    188,
-    350
+    804,
+    646
+   ],
+   [
+    782,
+    656
+   ],
+   [
+    759,
+    665
+   ],
+   [
+    736,
+    671
+   ],
+   [
+    712,
+    674
+   ],
+   [
+    689,
+    678
+   ],
+   [
+    665,
+    681
+   ],
+   [
+    641,
+    682
+   ],
+   [
+    617,
+    684
+   ],
+   [
+    593,
+    684
+   ],
+   [
+    569,
+    684
+   ],
+   [
+    545,
+    682
+   ],
+   [
+    521,
+    680
+   ],
+   [
+    497,
+    679
+   ],
+   [
+    473,
+    680
+   ],
+   [
+    449,
+    681
+   ],
+   [
+    425,
+    681
+   ],
+   [
+    312,
+    683
+   ],
+   [
+    288,
+    681
+   ],
+   [
+    264,
+    674
+   ],
+   [
+    242,
+    664
+   ],
+   [
+    222,
+    650
+   ],
+   [
+    205,
+    632
+   ],
+   [
+    191,
+    612
+   ],
+   [
+    182,
+    590
+   ],
+   [
+    176,
+    566
+   ],
+   [
+    174,
+    542
+   ],
+   [
+    177,
+    518
+   ],
+   [
+    184,
+    494
+   ],
+   [
+    195,
+    472
+   ],
+   [
+    209,
+    453
+   ],
+   [
+    227,
+    436
+   ],
+   [
+    269,
+    412
+   ],
+   [
+    292,
+    408
    ]
   ]
  },
@@ -219,20 +807,28 @@
    "tip": "poly",
    "nokta": [
     [
-     -288,
-     -120
+     180,
+     15
     ],
     [
-     715,
-     -120
+     870,
+     15
     ],
     [
-     715,
-     800
+     870,
+     255
     ],
     [
-     -288,
-     800
+     630,
+     390
+    ],
+    [
+     390,
+     435
+    ],
+    [
+     210,
+     390
     ]
    ],
    "renk": [
@@ -303,28 +899,32 @@
    "tip": "poly",
    "nokta": [
     [
+     1170,
+     570
+    ],
+    [
+     1260,
+     420
+    ],
+    [
      1500,
-     190
+     308
     ],
     [
-     1560,
-     90
+     1710,
+     348
     ],
     [
-     1650,
-     50
+     1845,
+     465
     ],
     [
-     1740,
-     90
+     1845,
+     758
     ],
     [
-     1770,
-     160
-    ],
-    [
-     1770,
-     200
+     1170,
+     758
     ]
    ],
    "renk": [
@@ -339,7 +939,7 @@
    "tip": "elips",
    "nokta": [
     1298,
-    412,
+    232,
     112,
     57
    ],
@@ -355,7 +955,7 @@
    "tip": "elips",
    "nokta": [
     1605,
-    368,
+    218,
     105,
     52
    ],
@@ -386,10 +986,10 @@
    "ad": "ruhtasi_halkasi",
    "tip": "rect",
    "nokta": [
-    2060,
-    -330,
-    2300,
-    -70
+    1852,
+    -180,
+    2182,
+    68
    ],
    "renk": [
     90,
@@ -445,10 +1045,10 @@
   }
  ],
  "arazi_en": "a scorched, burnt-out forest clearing in warm brown earth under a smoky orange dusk: the bare dark ground is scattered with ash, embers and charred stumps; a ring-walled stone courtyard on a rocky knoll at the upper left (the castle's), a big ragged camp of crates, barrels and a patched tent in the middle, three bubbling green acid pits with thin acid streams on its right, a standing-stone trio with glowing blue runes at the upper right, a row of broken carts and a lean-to along the bottom. One broad dirt road makes a big loop around the camp.",
- "yol_en": "ONE road arm enters from outside the picture at the RIGHT edge near the bottom and zigzags: it runs west along the bottom of the clearing, makes a wide U-turn up at the west end, runs east across the middle, makes a second wide U-turn up at the east end and then runs west along the upper part to the castle courtyard's right gate at the upper left; the road continues INSIDE the courtyard from the gate toward the keep for about 115 px; no junctions, no forks, no crossings",
+ "yol_en": "ONE road arm enters from outside the picture at the LEFT edge near the bottom, runs east along the bottom of the clearing, turns up the right side, arcs back west across the top and then curls down and around to the lower-left to reach the stone bridge of the castle courtyard at the upper left; no junctions, no forks, no crossings",
  "sablon": "G",
  "kale_konum": "sol ust",
- "giris": "sag-alt (tam ve donus ana kol), + ust kenar ikinci kol (donus)",
+ "giris": "sol-alt (tam), + sol-alt ikinci kol (donus)",
  "plaka_marj": 0,
  "plaka_marj_x": 0,
  "bant_zorunlu": false,
@@ -464,14 +1064,14 @@
    1770,
    735
   ],
-  "yol_tr": "Yol sağ kenarın alt kısmından girer; batıya, doğuya, batıya yılan gibi (iki geniş U dönüşüyle) kıvrılıp sol üstteki kale avlusunun sağ kapısına varır; yol kapıdan avlu içinde ~115 px devam eder."
+  "yol_tr": "Yol sol kenarın alt kısmından girer, açıklığın altında doğuya gider, sağ yandan yukarı dönüp üstten batıya kıvrılır ve sola inerek sol üstteki kale avlusunun taş köprüsüne varır."
  },
  "donus": {
   "odak": [
-   1500,
-   40,
+   1260,
+   345,
    1770,
-   200
+   735
   ],
   "odak_renk": [
    60,
@@ -483,20 +1083,20 @@
   "an_en": "cold night, a thin silver moonlight through smoke, embers nearly dead",
   "an_en_kisa": "a cold, smoky night over the abandoned camp that has turned into a graveyard of wrecked caravans",
   "yer_en": "Caravan Graveyard",
-  "hikaye_en": "The same burnt clearing, days later, at night: the Caravan Graveyard. The camp has been abandoned and the ragged tent has collapsed into a heap of cloth and poles. Along the zigzag of the road lie the wrecks of the plundered caravans: overturned wagons, broken wheels, split barrels and crates, torn awnings, spilled coins and rolls of cloth in the ash. The fire pit is cold, the acid pits have crusted over and glow only faintly, the runestones at the upper right pulse blue. A thin trail of dropped lanterns and wheel ruts comes down from the top edge of the picture and joins the old road at the top run of the road above the camp.",
-  "odak_en": "THE COLLAPSED CAMP at the upper right, above the top run of the road: the fallen tent cloth over splintered poles, wrecked wagons stacked against it, spilled crates and coins, a faint ember glow and one pale shaft of moonlight on the pile. It must be the brightest, largest readable thing in the picture.",
-  "odak_tr": "Sag ustte, yolun ust yuruyusunun ustunde coken kamp cadiri: direk ve bez yigini, yan yatmis vagonlar, dokulmus sandik ve sikkeler, silik kor isigi ve yigina dusen soluk ay isigi.",
+  "hikaye_en": "The same burnt clearing, days later, at night: the Caravan Graveyard. The camp has been abandoned and the ragged tent has collapsed into a heap of cloth and poles. Around the loop of the road lie the wrecks of the plundered caravans: overturned wagons, broken wheels, split barrels and crates, torn awnings, spilled coins and rolls of cloth in the ash. The fire pit is cold, the acid pits have crusted over and glow only faintly, the runestones at the upper right pulse blue. A thin trail of dropped lanterns and wheel ruts comes down from the top edge of the picture and joins the old road where it arcs over the top of the camp.",
+  "odak_en": "THE COLLAPSED CAMP in the middle of the loop: the fallen tent cloth over splintered poles, wrecked wagons stacked against it, spilled crates and coins, a faint ember glow and one pale shaft of moonlight on the pile. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Dongunun ortasinda coken kamp cadiri: direk ve bez yigini, yan yatmis vagonlar, dokulmus sandik ve sikkeler, silik kor isigi ve yigina dusen soluk ay isigi.",
   "ikincil_en": [
    "A ROW OF WRECKED CARAVAN WAGONS along the bottom of the clearing: overturned beds, broken wheels, torn striped awnings, split barrels and rolls of cloth in the ash (only objects, nothing alive).",
    "THE RUNESTONES at the upper right pulsing blue, a faint blue glow on the wet stones and moss around them, thin mist.",
-   "THE SECOND TRAIL: a muddy track of deep wheel ruts and dropped lanterns coming down from the TOP edge of the picture past the runestones' side and joining the old road at the top run of the road, the ruts clearly visible (the new road arm)."
+   "THE SECOND TRAIL: a muddy track of deep wheel ruts and dropped lanterns coming down from the TOP edge of the picture past the runestones' side and joining the old road at the top of the loop, the ruts clearly visible (the new road arm)."
   ],
   "ikincil_tr": [
    "alt kenarda sira sira devrik kervan vagonlari: kirik tekerlek, yirtik cadir bezi, yarilmis fici, kul icinde kumas topari",
    "sag ustte mavi nabiz atan ruhtaslari, islak tas ve yosun uzerinde soluk mavi isik, ince sis",
-   "ust kenardan inip yolun ust yuruyusunde eski yola katilan derin tekerlek izli, dusmus fenerli camurlu yeni iz (yeni yol kolu)"
+   "ust kenardan inip dongunun ust yayinda eski yola katilan derin tekerlek izli, dusmus fenerli camurlu yeni iz (yeni yol kolu)"
   ],
-  "ozet_tr": "Kervan Mezarligi: ayni yanik aciklik, gunler sonra gece. Odak: sag ustte, yolun ustunde coken kamp cadiri, devrik vagonlar, dokulmus sandik ve sikkeler. Ikincil: alt kenarda devrik kervan vagonlari, sag ustte mavi nabiz atan ruhtaslari, ust kenardan inen tekerlek izli yeni iz. YENI KOL (G8e): ikinci kol UST kenardan girer, asagi inip yolun ust yuruyusunde ana yola katilir. Yol ilk ziyaretle AYNI (yilan). Kale = gece sprite'i.",
+  "ozet_tr": "Kervan Mezarligi: ayni yanik aciklik, gunler sonra gece. Odak: dongunun ortasinda coken kamp cadiri, devrik vagonlar, dokulmus sandik ve sikkeler. Ikincil: alt kenarda devrik kervan vagonlari, sag ustte mavi nabiz atan ruhtaslari, ust kenardan inen tekerlek izli yeni iz. YENI KOL (G8e): ikinci kol UST kenardan girer, asagi inip dongunun ust yayinda ana yola katilir. Yol ilk ziyaretle AYNI. Kale = gece sprite'i.",
   "tek_cumle_tr": "Yagmaci kampi coktu, yagmalanan kervanlarin enkazi kalmis; bu kez ust kenardan inen ikinci bir iz de eski yola katiliyor.",
   "isik_en": "One cold silver moonlight from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); warm light only at dying embers and the faint acid glow.",
   "video_en": [
@@ -517,64 +1117,38 @@
    "bati": {
     "bas": [
      [
-      1950,
+      1050,
       -432
      ],
      [
-      1950,
+      1050,
       -300
      ],
      [
-      1950,
-      -100
+      1050,
+      -150
      ],
      [
-      1950,
-      130
+      1054,
+      0
      ],
      [
-      1950,
+      1062,
+      100
+     ],
+     [
+      1060,
       170
      ],
      [
-      1947,
-      205
-     ],
-     [
-      1936,
-      239
-     ],
-     [
-      1920,
-      270
-     ],
-     [
-      1897,
-      297
-     ],
-     [
-      1870,
-      320
-     ],
-     [
-      1839,
-      336
-     ],
-     [
-      1805,
-      347
+      1040,
+      232
      ]
     ],
-    "katil": 41
+    "katil": 145
    }
   },
-  "yol_en": "TWO road arms: the MAIN arm enters at the RIGHT edge near the bottom and zigzags west, east, west (two wide U-turns) up to the castle courtyard's right gate at the upper left; the road continues INSIDE the courtyard from the gate toward the keep for about 115 px; the SECOND arm (a new rutted track) enters at the TOP edge of the picture, runs south and bends west to merge softly into the top run of the main road; no other junctions, no crossings",
-  "yol_tr": "İki yol kolu girer: ana kol sağ kenarın alt kısmından girip batıya, doğuya, batıya yılan gibi (iki geniş U dönüşüyle) giderek sol üstteki kale avlusunun sağ kapısına varır; yol kapıdan avlunun içinde kaleye doğru ~115 px devam eder; ikinci kol üst kenardan inip batıya dönerek ana yolun üst yürüyüşüne katılır."
- },
- "kale_buyutme": 1.7,
- "avlu_yasak": true,
- "avlu_arka": 0.25,
- "yuva_y_min": 215.0,
- "yuva_y_max": 770.0,
- "g10c_not": "N290: kale_buyutme 1.7, ankraj (-100,600), yilan yol (3 gecis, kapi sag duvar orta), avlu_yasak, avlu% G8b yeniden tanim bekliyor"
+  "yol_en": "TWO road arms: the MAIN arm enters at the LEFT edge near the bottom, loops clockwise around the camp and curls up to the castle's stone bridge at the upper left; the SECOND arm (a new rutted track) enters at the TOP edge of the picture, runs south and merges softly into the main road where it arcs over the top of the camp; no other junctions, no crossings",
+  "yol_tr": "İki yol kolu girer: ana kol sol kenarın alt kısmından, ikinci kol üst kenardan. Ana kol kampın çevresinde saat yönünde dönüp sol üstteki kalenin taş köprüsüne varır; ikinci kol aşağı inip döngünün üst yayında ana yola katılır."
+ }
 }

@@ -1,0 +1,580 @@
+{
+ "_aciklama": "s7 (Yagmaci Kampi / Kervan Mezarligi): ONAYLI ilk ziyaret resmi harita07_tam.png ile AYNI arazi ve yol (yol resimden olculdu: yol_resimden.py, x=1.5*px, y=1.5*py-240); donus = ayni arazi, yeni bati kolu. Hikaye figursuz (G9b).",
+ "zemin": [
+  78,
+  60,
+  48
+ ],
+ "ankraj": [
+  -100.0,
+  600.0
+ ],
+ "kale_g": 440,
+ "yuva_n": 12,
+ "yuva_min": 10,
+ "yuva_deneme": 400,
+ "kollar": {
+  "ana": [
+   [
+    2800,
+    950
+   ],
+   [
+    2400,
+    950
+   ],
+   [
+    2250,
+    950
+   ],
+   [
+    2100,
+    950
+   ],
+   [
+    1900,
+    950
+   ],
+   [
+    1700,
+    950
+   ],
+   [
+    1500,
+    950
+   ],
+   [
+    1300,
+    950
+   ],
+   [
+    1125,
+    950
+   ],
+   [
+    992,
+    946
+   ],
+   [
+    960,
+    935
+   ],
+   [
+    932,
+    917
+   ],
+   [
+    908,
+    894
+   ],
+   [
+    890,
+    865
+   ],
+   [
+    879,
+    833
+   ],
+   [
+    875,
+    800
+   ],
+   [
+    879,
+    767
+   ],
+   [
+    890,
+    735
+   ],
+   [
+    908,
+    706
+   ],
+   [
+    932,
+    683
+   ],
+   [
+    960,
+    665
+   ],
+   [
+    992,
+    654
+   ],
+   [
+    1125,
+    650
+   ],
+   [
+    1325,
+    650
+   ],
+   [
+    1525,
+    650
+   ],
+   [
+    1725,
+    650
+   ],
+   [
+    1800,
+    650
+   ],
+   [
+    1933,
+    646
+   ],
+   [
+    1965,
+    635
+   ],
+   [
+    1994,
+    617
+   ],
+   [
+    2017,
+    594
+   ],
+   [
+    2035,
+    565
+   ],
+   [
+    2046,
+    533
+   ],
+   [
+    2050,
+    500
+   ],
+   [
+    2046,
+    467
+   ],
+   [
+    2035,
+    435
+   ],
+   [
+    2017,
+    406
+   ],
+   [
+    1994,
+    383
+   ],
+   [
+    1965,
+    365
+   ],
+   [
+    1933,
+    354
+   ],
+   [
+    1800,
+    350
+   ],
+   [
+    1600,
+    350
+   ],
+   [
+    1400,
+    350
+   ],
+   [
+    1200,
+    350
+   ],
+   [
+    1000,
+    350
+   ],
+   [
+    800,
+    350
+   ],
+   [
+    715,
+    350
+   ],
+   [
+    655,
+    350
+   ],
+   [
+    188,
+    350
+   ]
+  ]
+ },
+ "arazi": [
+  {
+   "ad": "kale_plato",
+   "tip": "poly",
+   "nokta": [
+    [
+     -288,
+     -120
+    ],
+    [
+     715,
+     -120
+    ],
+    [
+     715,
+     800
+    ],
+    [
+     -288,
+     800
+    ]
+   ],
+   "renk": [
+    110,
+    100,
+    105
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "olu_orman_ust",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     -240
+    ],
+    [
+     2304,
+     -240
+    ],
+    [
+     2304,
+     -15
+    ],
+    [
+     0,
+     -15
+    ]
+   ],
+   "renk": [
+    48,
+    36,
+    34
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kamp_alti_enkaz",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     1028
+    ],
+    [
+     2304,
+     1028
+    ],
+    [
+     2304,
+     1296
+    ],
+    [
+     0,
+     1296
+    ]
+   ],
+   "renk": [
+    56,
+    44,
+    38
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "yagma_cadiri_kampi",
+   "tip": "poly",
+   "nokta": [
+    [
+     1500,
+     190
+    ],
+    [
+     1560,
+     90
+    ],
+    [
+     1650,
+     50
+    ],
+    [
+     1740,
+     90
+    ],
+    [
+     1770,
+     160
+    ],
+    [
+     1770,
+     200
+    ]
+   ],
+   "renk": [
+    110,
+    84,
+    58
+   ],
+   "engel": "kacin"
+  },
+  {
+   "ad": "asit_havuzu_1",
+   "tip": "elips",
+   "nokta": [
+    1298,
+    412,
+    112,
+    57
+   ],
+   "renk": [
+    120,
+    150,
+    40
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "asit_havuzu_2",
+   "tip": "elips",
+   "nokta": [
+    1605,
+    368,
+    105,
+    52
+   ],
+   "renk": [
+    120,
+    150,
+    40
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "asit_havuzu_3",
+   "tip": "elips",
+   "nokta": [
+    1928,
+    488,
+    105,
+    57
+   ],
+   "renk": [
+    120,
+    150,
+    40
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "ruhtasi_halkasi",
+   "tip": "rect",
+   "nokta": [
+    2060,
+    -330,
+    2300,
+    -70
+   ],
+   "renk": [
+    90,
+    96,
+    120
+   ],
+   "engel": "kacin"
+  },
+  {
+   "ad": "sag_yanik_orman",
+   "tip": "rect",
+   "nokta": [
+    2168,
+    -90,
+    2304,
+    1005
+   ],
+   "renk": [
+    48,
+    36,
+    34
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "asit_deresi",
+   "tip": "cizgi",
+   "nokta": [
+    [
+     1635,
+     255
+    ],
+    [
+     1875,
+     390
+    ],
+    [
+     1995,
+     570
+    ],
+    [
+     1875,
+     795
+    ]
+   ],
+   "en": 45,
+   "renk": [
+    120,
+    150,
+    40
+   ],
+   "engel": "plaka"
+  }
+ ],
+ "arazi_en": "a scorched, burnt-out forest clearing in warm brown earth under a smoky orange dusk: the bare dark ground is scattered with ash, embers and charred stumps; a ring-walled stone courtyard on a rocky knoll at the upper left (the castle's), a big ragged camp of crates, barrels and a patched tent in the middle, three bubbling green acid pits with thin acid streams on its right, a standing-stone trio with glowing blue runes at the upper right, a row of broken carts and a lean-to along the bottom. One broad dirt road makes a big loop around the camp.",
+ "yol_en": "ONE road arm enters from outside the picture at the RIGHT edge near the bottom and zigzags: it runs west along the bottom of the clearing, makes a wide U-turn up at the west end, runs east across the middle, makes a second wide U-turn up at the east end and then runs west along the upper part to the castle courtyard's right gate at the upper left; the road continues INSIDE the courtyard from the gate toward the keep for about 115 px; no junctions, no forks, no crossings",
+ "sablon": "G",
+ "kale_konum": "sol ust",
+ "giris": "sag-alt (tam ve donus ana kol), + ust kenar ikinci kol (donus)",
+ "plaka_marj": 0,
+ "plaka_marj_x": 0,
+ "bant_zorunlu": false,
+ "yuva_tohum_say": 6,
+ "yuva_cv_min": 0.07,
+ "detay_kontrol": true,
+ "yuva_bot_kanit": "bot32 bolum 15 (10 yuva): normal --sadece=1,3 gecti (dengeli 33/33, zirh 33/33); zorK 1.5 kisa kosu ayni iki strateji gecti (33/33)",
+ "giris_ust_alt_kabul": true,
+ "tam": {
+  "odak": [
+   1260,
+   345,
+   1770,
+   735
+  ],
+  "yol_tr": "Yol sağ kenarın alt kısmından girer; batıya, doğuya, batıya yılan gibi (iki geniş U dönüşüyle) kıvrılıp sol üstteki kale avlusunun sağ kapısına varır; yol kapıdan avlu içinde ~115 px devam eder."
+ },
+ "donus": {
+  "odak": [
+   1500,
+   40,
+   1770,
+   200
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": "gece",
+  "an_tr": "soguk gece, terk edilmis kamp (gunler sonra)",
+  "an_en": "cold night, a thin silver moonlight through smoke, embers nearly dead",
+  "an_en_kisa": "a cold, smoky night over the abandoned camp that has turned into a graveyard of wrecked caravans",
+  "yer_en": "Caravan Graveyard",
+  "hikaye_en": "The same burnt clearing, days later, at night: the Caravan Graveyard. The camp has been abandoned and the ragged tent has collapsed into a heap of cloth and poles. Along the zigzag of the road lie the wrecks of the plundered caravans: overturned wagons, broken wheels, split barrels and crates, torn awnings, spilled coins and rolls of cloth in the ash. The fire pit is cold, the acid pits have crusted over and glow only faintly, the runestones at the upper right pulse blue. A thin trail of dropped lanterns and wheel ruts comes down from the top edge of the picture and joins the old road at the top run of the road above the camp.",
+  "odak_en": "THE COLLAPSED CAMP at the upper right, above the top run of the road: the fallen tent cloth over splintered poles, wrecked wagons stacked against it, spilled crates and coins, a faint ember glow and one pale shaft of moonlight on the pile. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Sag ustte, yolun ust yuruyusunun ustunde coken kamp cadiri: direk ve bez yigini, yan yatmis vagonlar, dokulmus sandik ve sikkeler, silik kor isigi ve yigina dusen soluk ay isigi.",
+  "ikincil_en": [
+   "A ROW OF WRECKED CARAVAN WAGONS along the bottom of the clearing: overturned beds, broken wheels, torn striped awnings, split barrels and rolls of cloth in the ash (only objects, nothing alive).",
+   "THE RUNESTONES at the upper right pulsing blue, a faint blue glow on the wet stones and moss around them, thin mist.",
+   "THE SECOND TRAIL: a muddy track of deep wheel ruts and dropped lanterns coming down from the TOP edge of the picture past the runestones' side and joining the old road at the top run of the road, the ruts clearly visible (the new road arm)."
+  ],
+  "ikincil_tr": [
+   "alt kenarda sira sira devrik kervan vagonlari: kirik tekerlek, yirtik cadir bezi, yarilmis fici, kul icinde kumas topari",
+   "sag ustte mavi nabiz atan ruhtaslari, islak tas ve yosun uzerinde soluk mavi isik, ince sis",
+   "ust kenardan inip yolun ust yuruyusunde eski yola katilan derin tekerlek izli, dusmus fenerli camurlu yeni iz (yeni yol kolu)"
+  ],
+  "ozet_tr": "Kervan Mezarligi: ayni yanik aciklik, gunler sonra gece. Odak: sag ustte, yolun ustunde coken kamp cadiri, devrik vagonlar, dokulmus sandik ve sikkeler. Ikincil: alt kenarda devrik kervan vagonlari, sag ustte mavi nabiz atan ruhtaslari, ust kenardan inen tekerlek izli yeni iz. YENI KOL (G8e): ikinci kol UST kenardan girer, asagi inip yolun ust yuruyusunde ana yola katilir. Yol ilk ziyaretle AYNI (yilan). Kale = gece sprite'i.",
+  "tek_cumle_tr": "Yagmaci kampi coktu, yagmalanan kervanlarin enkazi kalmis; bu kez ust kenardan inen ikinci bir iz de eski yola katiliyor.",
+  "isik_en": "One cold silver moonlight from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); warm light only at dying embers and the faint acid glow.",
+  "video_en": [
+   "thin smoke curls up from the cold fire pit and the collapsed tent",
+   "embers pulse faintly in the ash",
+   "the runestones pulse blue",
+   "torn awnings and cloth ripple in the night wind",
+   "the acid pits shimmer faintly"
+  ],
+  "video_tr": [
+   "sonmus ates cukurundan ve coken cadirdan ince duman",
+   "kulde soluk kor nabzi",
+   "ruhtaslari mavi nabiz",
+   "yirtik cadir bezleri ruzgarda",
+   "asit havuzlari hafif parlar"
+  ],
+  "kollar_ek": {
+   "bati": {
+    "bas": [
+     [
+      1950,
+      -432
+     ],
+     [
+      1950,
+      -300
+     ],
+     [
+      1950,
+      -100
+     ],
+     [
+      1950,
+      130
+     ],
+     [
+      1950,
+      170
+     ],
+     [
+      1947,
+      205
+     ],
+     [
+      1936,
+      239
+     ],
+     [
+      1920,
+      270
+     ],
+     [
+      1897,
+      297
+     ],
+     [
+      1870,
+      320
+     ],
+     [
+      1839,
+      336
+     ],
+     [
+      1805,
+      347
+     ]
+    ],
+    "katil": 41
+   }
+  },
+  "yol_en": "TWO road arms: the MAIN arm enters at the RIGHT edge near the bottom and zigzags west, east, west (two wide U-turns) up to the castle courtyard's right gate at the upper left; the road continues INSIDE the courtyard from the gate toward the keep for about 115 px; the SECOND arm (a new rutted track) enters at the TOP edge of the picture, runs south and bends west to merge softly into the top run of the main road; no other junctions, no crossings",
+  "yol_tr": "İki yol kolu girer: ana kol sağ kenarın alt kısmından girip batıya, doğuya, batıya yılan gibi (iki geniş U dönüşüyle) giderek sol üstteki kale avlusunun sağ kapısına varır; yol kapıdan avlunun içinde kaleye doğru ~115 px devam eder; ikinci kol üst kenardan inip batıya dönerek ana yolun üst yürüyüşüne katılır."
+ },
+ "kale_buyutme": 1.7,
+ "avlu_yasak": true,
+ "avlu_arka": 0.25,
+ "yuva_y_min": 215.0,
+ "yuva_y_max": 770.0,
+ "g10c_not": "N290: kale_buyutme 1.7, ankraj (-100,600), yilan yol (3 gecis, kapi sag duvar orta), avlu_yasak, avlu% G8b yeniden tanim bekliyor"
+}

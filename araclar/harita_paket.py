@@ -58,7 +58,8 @@ def plaka_cakisir(s, k, pay=6):
         return any(pr[0] - m <= q[0] <= pr[2] + m and pr[1] - m <= q[1] <= pr[3] + m for q in DK.polyline_ince([tuple(q) for q in k['nokta']], 8))
 
 def spec_yukle(h, tur):
-    S = json.load(open(os.path.join(TASARIM, f's{h}.json'), encoding='utf-8')); V = S[tur]
+    _f = os.path.join(TASARIM, f's{h}d.json')   # N290: donus icin ayri spec (s<N>d.json) varsa o okunur; tam spec'i (s<N>.json) bozulmaz
+    S = json.load(open(_f if tur == 'donus' and os.path.exists(_f) else os.path.join(TASARIM, f's{h}.json'), encoding='utf-8')); V = S[tur]
     kat = [k for k in S['arazi'] if k.get('yalniz', tur) == tur] + [k for k in V.get('arazi_ek', [])]
     return S, V, kat
 
