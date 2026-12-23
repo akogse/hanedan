@@ -9,8 +9,9 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from resim_genislet_hizala import esle
 ESIK_HIZA = 1.0; ESIK_RENK = 6.0; ESIK_SUREKLI = 1.8
-def birlestir(O, N, yan, ust, feather=32):
-    h, w = O.shape[:2]; W, H = w + 2 * yan, h + 2 * ust
+def birlestir(O, N, yan, ust, feather=32, alt=None):
+    alt = ust if alt is None else alt   # N282: kirpik haritalarda ust/alt farkli (142/143)
+    h, w = O.shape[:2]; W, H = w + 2 * yan, h + ust + alt
     M, nes, inl = esle(O, N, 'sift')               # N -> O koordinati (benzerlik)
     T = M.copy(); T[0, 2] += yan; T[1, 2] += ust     # N -> tuval
     Nw = cv2.warpAffine(N, T, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
@@ -73,9 +74,32 @@ def anahtar(dosya):
     m = re.match(r'harita_(.+?)_genis', b)
     if m: return m.group(1)
     raise SystemExit('dosya adi haritaNN_tam_genis.png / haritaNN_donus_genis.png / harita_kizilay_tam_genis.png olmali')
+def kirpik_tam(js, k, kok=None):
+    """N282: 21:9 kirpik harita (oyundaki asset 1536x819: onayli resmin ust/alt ~102.5 px kirpilmis). Ortada TAM 1536x1024 ONAYLI orijinal (gelen/ son surum);
+    kirpilan ust/alt serit ChatGPT degil ONAYLI orijinalden gelir. Doner: (O1 1536x1024, O2 3072x2048 [serit gelen 2x + oyun asseti 2x gercek pikseller, dikis 16 px karistirma], ust, alt) veya None (kirpik degil)."""
+    kok = kok or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if js['onayli_resim_px'][1] >= 900: return None
+    import e_sablon_kok as KK
+    ad = KK.adaylar(k); assert ad, 'gelen/ onayli resim yok: ' + k
+    G = np.array(Image.open(ad[-1][1]).convert('RGB')); assert G.shape[:2] == (1024, 1536), G.shape
+    A = np.array(Image.open(os.path.join(kok, 'assets', js['img'] + '.webp')).convert('RGB')); ha = A.shape[0]
+    G2 = cv2.resize(G, (A.shape[1], 2 * 1024), interpolation=cv2.INTER_LANCZOS4); top2 = (G2.shape[0] - ha) // 2   # 205 (2x)
+    O2 = G2.astype(np.float32); f = 16
+    al = np.ones(ha, np.float32); r = np.clip(np.arange(ha) / f, 0, 1); al = np.minimum(r, r[::-1]); al = al * al * (3 - 2 * al)
+    O2[top2:top2 + ha] = A.astype(np.float32) * al[:, None, None] + O2[top2:top2 + ha] * (1 - al[:, None, None])
+    ust_alt = js['ust_alt_px']; top1 = top2 / 2.0; ust = int(np.floor(ust_alt - top1)); alt = 2 * ust_alt + js['onayli_resim_px'][1] - 1024 - ust   # tuval yuksekligi eskisiyle ayni (819+2*245)
+    return G, np.clip(O2 + 0.5, 0, 255).astype(np.uint8), ust, alt
 def otomatik(dosya, cikti=None):
     kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); k = anahtar(dosya)
     js = json.load(open(os.path.join(kok, 'notlar', 'inceleme', 'e_paketi_v2', k, 'genislesme.json'), encoding='utf-8'))
+    kt = kirpik_tam(js, k, kok)
+    if kt:
+        G, O2, ust, alt = kt; Hi = 1024; Wi = 1536
+        out, rap = birlestir(G, np.array(Image.open(dosya).convert('RGB')), js['yan_px'], ust, alt=alt)
+        rap['kirpik_serit_onayli_orijinalden'] = True; rap['ust_px'] = ust; rap['alt_px'] = alt
+        cikti = cikti or os.path.join(os.path.dirname(os.path.abspath(dosya)), k + '_birlesik.png'); Image.fromarray(out).save(cikti)
+        json.dump(rap, open(cikti + '.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); goz_karesi(out, js['yan_px'], ust, Hi, Wi, cikti + '_dikis.jpg')
+        print(k, json.dumps(rap, ensure_ascii=False)); return rap
     I = Image.open(os.path.join(kok, 'assets', js['img'] + '.webp')).convert('RGB'); Wi, Hi = js['onayli_resim_px']
     if I.size != (Wi, Hi): I = I.resize((Wi, Hi), Image.LANCZOS)
     out, rap = birlestir(np.array(I), np.array(Image.open(dosya).convert('RGB')), js['yan_px'], js['ust_alt_px'])

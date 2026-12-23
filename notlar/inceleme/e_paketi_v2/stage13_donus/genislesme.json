@@ -11,17 +11,18 @@
  ],
  "yan_px": 213,
  "ust_alt_px": 245,
+ "kirpik_orta_tam_1536x1024": true,
  "chatgpt_sablon_px": [
   1536,
   1024
  ],
  "onayli_sablonda_px": [
   1202,
-  641
+  802
  ],
  "onayli_sablonda_ofset": [
   167,
-  192
+  111
  ],
  "dunya_birimi_per_px": 1.875,
  "yan_dunya": 399.4,

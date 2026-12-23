@@ -35,8 +35,18 @@ def haritaNN(ad):
     import re
     m = re.match(r'stage(\d+)_(tam|donus)$', ad)
     return 'harita%02d_%s' % (int(m.group(1)), m.group(2)) if m else 'harita_' + ad
+def kok_kontrol(key, img, src):
+    # N282 KOK KONTROL: sablon ortasi = gelen/ SON ONAYLI resim (SIFT inlier/eslesme >= %90, olcek 1, kayma kaydi); basarisizsa ZIP/sablon URETME
+    import e_sablon_kok as KK
+    if os.environ.get('E_KOK_ATLA'): return
+    if src:
+        ad = KK.adaylar(key)
+        if ad and os.path.abspath(src) != os.path.abspath(ad[-1][1]): raise SystemExit('KOK KONTROL: src son onayli degil: %s != %s' % (src, ad[-1][1]))
+        return
+    return KK.ASSERT(key, img)
 def uret(T, key, ek=None, ek_prompt='', zipad=None, sira=None, zip_yaz=True, src=None):
     tb = T['harita_' + key]; h = E.hesap(T, 'harita_' + key); ad = key
+    kok_kontrol(key, tb['img'], src)
     I = Image.open(src or os.path.join(KOK, 'assets', tb['img'] + '.webp')).convert('RGB'); tw, th = I.size
     L = I.resize((tw // 2, th // 2), Image.LANCZOS) if tw >= 2400 else I; Wi, Hi = L.size
     px = math.ceil(h['yan_dunya'] * Wi / h['G_w'])
@@ -51,6 +61,14 @@ def uret(T, key, ek=None, ek_prompt='', zipad=None, sira=None, zip_yaz=True, src
     ex_yeni = (yeniGw - E.RE_) / (2 * k); ey_yeni = (yeniGh / k - tb['sh']) / 2
     kapi = yeniGw >= h['Vmax'] + E.KAPI
     sc = 1536.0 / Wc; ic_w, ic_h = round(Wi * sc), round(Hi * sc); ox, oy = round(px * sc), round(pv * sc)
+    # N282: 21:9 kirpik harita (asset 1536x819): ortaya TAM 1536x1024 ONAYLI orijinal (gelen/ son surum) konur, kirpilan ust/alt serit ChatGPT'ye birakilmaz
+    kirpik = Hi < 900; Hi_js, pv_js = Hi, pv
+    if kirpik:
+        import e_sablon_kok as KK
+        ad_ = KK.adaylar(key); assert ad_, 'gelen/ onayli resim yok: ' + key
+        L = Image.open(ad_[-1][1]).convert('RGB'); assert L.size == (1536, 1024), L.size
+        Hi_c = Hi; Hi = 1024; pv = int(math.floor(pv - (1024 - Hi_c) / 2.0))   # tuval yuksekligi Hc ayni kalir (ust 142, alt 143)
+        ic_h = round(Hi * sc); oy = round(pv * sc)
     can = Image.new('RGBA', (Wc, Hc), (0, 0, 0, 0)); can.paste(L.convert('RGBA'), (px, pv))
     sab = can.resize((1536, 1024), Image.LANCZOS)
     mag = Image.new('RGB', (Wc, Hc), (255, 0, 255)); mag.paste(L, (px, pv)); mag = mag.resize((1536, 1024), Image.LANCZOS)
@@ -60,7 +78,7 @@ def uret(T, key, ek=None, ek_prompt='', zipad=None, sira=None, zip_yaz=True, src
     prompt = PROMPT.format(ic_w=ic_w, ic_h=ic_h, yan=ox, ust=oy, kenar='- Edge specifics for this map: ' + kenar + '\n', cikti_ad=haritaNN(ad) + '_genis.png') + ek_prompt
     tr = f"{ad} - E paketi v2 (Türkçe özet)\n\nBu ZIP'te ChatGPT'ye verilecek 3:2 şablon var (1536x1024). Onaylı resim ortada {ic_w}x{ic_h} px duruyor, kenarlar boş.\nChatGPT'den yalnızca kenarlar alınır: dönüşte araclar/e_birlestir.py gelen resmi hizalar, ONAYLI ORİJİNAL tam çözünürlükte ortaya geri konur (dikiş 32 px yumuşak geçiş).\nYeni tuval (orijinal çözünürlük): {Wc}x{Hc}; yanlara {px} px, üst ve alta {pv} px eklenir.\nİstem İngilizce (4_prompt_en.txt). Kenarda yola/yapıya dair özel not: {NOT_TR.get(ad, '-')}\n"
     if ek: tr += '\nBU ZIP BIRLESIK: 5_correction_marked.png ve 5_correction_oneri.json plaka DUZELTME isaretidir (ayri is, ChatGPT istemine girmez; yalniz 4_prompt_en.txt + 2_template ChatGPT icin). Duzeltme resim cizerken uygulanir, E ise kenar genisletmedir.\n'
-    js = dict(harita=ad, img=tb['img'], onayli_resim_px=[Wi, Hi], yeni_tuval_px=[Wc, Hc], yan_px=px, ust_alt_px=pv, chatgpt_sablon_px=[1536, 1024], onayli_sablonda_px=[ic_w, ic_h], onayli_sablonda_ofset=[ox, oy],
+    js = dict(harita=ad, img=tb['img'], onayli_resim_px=[Wi, Hi_js], yeni_tuval_px=[Wc, Hc], yan_px=px, ust_alt_px=pv_js, kirpik_orta_tam_1536x1024=bool(kirpik), chatgpt_sablon_px=[1536, 1024], onayli_sablonda_px=[ic_w, ic_h], onayli_sablonda_ofset=[ox, oy],
               dunya_birimi_per_px=round(wpp, 4), yan_dunya=round(pad_w, 1), dikey_dunya=round(padv_w, 1), eski_G=[round(h['G_w'], 1), round(h['G_h'], 1)], yeni_G=[round(yeniGw, 1), round(yeniGh, 1)], gorunen_dunya_Vmax=h['Vmax'],
               kapi_yeniG_ge_Vmax_plus_40=bool(kapi), TABLO_oneri=dict(ex=round(ex_yeni, 2), ey=round(ey_yeni, 2), sw=tb['sw'], sh=tb['sh'], not_='ex/ey mantiksal px (k=2304/sw); G.x=-ex*k, G.y=-y0*k-ey*k'),
               video_var=bool(E.video_anahtarlari() and (tb['img'].replace('tablo_', '', 1) in E.video_anahtarlari())),

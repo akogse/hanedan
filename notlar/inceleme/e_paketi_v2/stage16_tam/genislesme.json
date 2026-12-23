@@ -51,5 +51,7 @@
   "vh": 1920.0,
   "not_": "canli katman ve maske eski G alanina oturur; plaka/yol verisi (dunya koordinati) DEGISMEZ. Yalniz G.x/G.y yeni ex/ey ile kayar."
  },
- "yol_dis_kenar": []
+ "yol_dis_kenar": [],
+ "parcalar": null,
+ "genis_parcalar_test": null
 }

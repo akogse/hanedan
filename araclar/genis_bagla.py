@@ -7,12 +7,17 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import e_birlestir as B
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 p = os.path.join(KOK, 'kaynak', 'oyun.js'); s = open(p, encoding='utf-8').read()
-for n in sys.argv[1:]:
-    key = 'stage%s_tam' % n; js = json.load(open(os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi_v2', key, 'genislesme.json'), encoding='utf-8'))
-    out1 = np.array(Image.open(os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi_v2', 'birlestirme', 'harita%02d' % int(n), key + '_birlesik.png')).convert('RGB'))
+YEN = '--yenile' in sys.argv   # N282: yalniz doku+json yeniden yaz (TABLO'ya dokunma)
+for n in [x for x in sys.argv[1:] if not x.startswith('--')]:
+    n, sfx = (n[:-1], 'donus') if n.endswith('d') else (n, 'tam')   # N279: '1d' -> stage1_donus
+    key = 'stage%s_%s' % (n, sfx); js = json.load(open(os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi_v2', key, 'genislesme.json'), encoding='utf-8'))
+    out1 = np.array(Image.open(os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi_v2', 'birlestirme', 'harita%02d' % int(n) + ('' if sfx == 'tam' else '_donus') if (sfx == 'donus' or not os.path.isdir(os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi_v2', 'birlestirme', 'harita%02d_tam' % int(n)))) else 'harita%02d_tam' % int(n), key + '_birlesik.png')).convert('RGB'))
     O2 = np.array(Image.open(os.path.join(KOK, 'assets', js['img'] + '.webp')).convert('RGB'))
-    out, sc = B.tam_cozunurluk(O2, out1, js['yan_px'], js['ust_alt_px'], azami=10 ** 6)   # N269: kucultme YOK; genislik >4096 ise yan yana parcalanir
-    yeni = 'tablo_stage%s_tam_e' % n; H, W = out.shape[:2]; LIM = 4096; F = O2.shape[1] / js['onayli_resim_px'][0]   # F: doku px / mantiksal px (2.0)
+    kt = B.kirpik_tam(js, key)   # N282: 21:9 kirpik harita: ortada TAM onayli orijinal, serit gelen/ orijinalinden
+    ust_ = js['ust_alt_px']
+    if kt: O2, ust_ = kt[1], kt[2]
+    out, sc = B.tam_cozunurluk(O2, out1, js['yan_px'], ust_, azami=10 ** 6)   # N269: kucultme YOK; genislik >4096 ise yan yana parcalanir
+    yeni = 'tablo_stage%s_%s_e' % (n, sfx); H, W = out.shape[:2]; LIM = 4096; F = O2.shape[1] / js['onayli_resim_px'][0]   # F: doku px / mantiksal px (2.0)
     assert H <= LIM, 'yukseklik >4096: satir bolme gerekir'
     nx = -(-W // LIM); q32 = int(2 * F * 8)   # sinirlar 32 px (webp blok ve mantiksal tam sayi) hizali
     bx = [0] + [(W * i // nx) // q32 * q32 for i in range(1, nx)] + [W]
@@ -31,6 +36,7 @@ for n in sys.argv[1:]:
     js['parcalar'] = [dict(img=q['img'], px_w=q['px_w'], px_h=q['px_h'], w=q['w']) for q in parcalar] if nx > 1 else None; js['genis_parcalar_test'] = sonuc if nx > 1 else None
     json.dump(js, open(os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi_v2', key, 'genislesme.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(yeni, W, 'x', H, 'parca', nx, 'kaynak fark ort/maks', sonuc['kaynakla_ort_fark'], sonuc['kaynakla_maks_fark'], 'sinir', sinir)
+    if YEN: continue
     eski = js['img']
     # kayit satiri
     satir = '    %s: "assets/%s.webp",' % (eski, eski); assert satir in s, satir
@@ -49,4 +55,4 @@ for n in sys.argv[1:]:
         m = re.search(r'\n  %s: (\[[^\]]+\]),' % re.escape(ek), s)
         if m and ('\n  %s_e: ' % key) not in s: s = s.replace(m.group(0), m.group(0) + '\n  %s_e: %s, // N268: E v2 (video+maske eski orta alanda, pad kadar iceri)' % (key, m.group(1).replace(ek, key + '_e') if False else m.group(1)), 1)
         print(key, 'video', bool(m))
-open(p, 'w', encoding='utf-8').write(s)
+if not YEN: open(p, 'w', encoding='utf-8').write(s)

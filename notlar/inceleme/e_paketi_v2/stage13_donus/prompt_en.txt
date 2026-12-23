@@ -1,7 +1,7 @@
 You are extending the artwork of a mobile tower-defense battle map (painted fantasy illustration, top-down 3/4 view).
 
 INPUTS
-- Image 1 (1_sablon.png, 1536x1024, 3:2): the approved map illustration sits in the middle of the frame at reduced size (1202x641 px, centred). The margins around it (167px left and right, 192px top and bottom in this frame) are EMPTY (transparent).
+- Image 1 (1_sablon.png, 1536x1024, 3:2): the approved map illustration sits in the middle of the frame at reduced size (1202x802 px, centred). The margins around it (167px left and right, 111px top and bottom in this frame) are EMPTY (transparent).
 - Image 2 (2_kenar_referansi.png): crops of the left edge (left half) and the right edge (right half) of the approved illustration at full resolution: use them as the reference for texture, colour and brush style.
 
 TASK
