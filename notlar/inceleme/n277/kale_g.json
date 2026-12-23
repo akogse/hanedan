@@ -1,0 +1,32 @@
+{
+ "stage2_tam": {
+  "kaleMax": 967,
+  "kaleMin": 543,
+  "bagli": 815,
+  "sinirlayici": "ayak izi avlu disi"
+ },
+ "stage3_tam": {
+  "kaleMax": 1037,
+  "kaleMin": 543,
+  "bagli": 514,
+  "sinirlayici": "ayak izi avlu disi"
+ },
+ "stage4_tam": {
+  "kaleMax": 829,
+  "kaleMin": 578,
+  "bagli": 547,
+  "sinirlayici": "yuva ortusmesi"
+ },
+ "stage4_donus": {
+  "kaleMax": 927,
+  "kaleMin": 532,
+  "bagli": 503,
+  "sinirlayici": "ayak izi avlu disi"
+ },
+ "stage10_donus": {
+  "kaleMax": 844,
+  "kaleMin": 444,
+  "bagli": 420,
+  "sinirlayici": "ayak izi avlu disi"
+ }
+}

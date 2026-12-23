@@ -72,6 +72,11 @@ var('avlu_kapali_bayrak', 'N270/G10b: TABLO.avlu bayrakli haritada kale boyali a
 def _():
     r = subprocess.run([sys.executable, '-X', 'utf8', yol('araclar', 'avlu_kilit.py')], capture_output=True, text=True, encoding='utf-8')
     return [] if r.returncode == 0 else [l for l in (r.stdout + r.stderr).splitlines() if 'BULGU' in l or 'Error' in l][:6] or ['avlu_kilit cikis ' + str(r.returncode)]
+var('kale_dyn_bayrak', 'N278: kale gorseli boyu calisma aninda ekrandan hesaplanir (n278KaleOlcek; ?kale_dyn=0 kapatir; oyun mantigi sabit)', r'function n278KaleOlcek\(', r'kale_dyn', r'this\.n278Kale\(\)')
+@kontrol('kale_dyn_birim', 'N278: n278KaleOlcek tepe HUD alti >= 8 px, kenar icinde, kmax ustune cikmaz; 10 ekran orani (araclar/n278_kale_test.js)')
+def _():
+    r = subprocess.run(['node', yol('araclar', 'n278_kale_test.js')], capture_output=True, text=True, encoding='utf-8')
+    return [] if r.returncode == 0 else [l for l in (r.stdout + r.stderr).splitlines() if 'BULGU' in l][:6] or ['n278 test cikis ' + str(r.returncode)]
 # ---------------------------------------------------------------- pencereler, tween, doku
 var('brifing_tween_hedefsiz', 'Brifingde durdurulmuş tween (targets yok) hata paneli açıyordu', r'getTweens\(\)\.forEach\(\(tw\) => tw\.targets\?\.some\(')
 yok('brifing_tween_hedefsiz_2', 'Aynı kusur: hedefsiz tween korumasız geziliyor', r'tw\.targets\.(some|every|forEach|map)\(')
