@@ -6,8 +6,8 @@
   92
  ],
  "ankraj": [
-  358,
-  669
+  99,
+  760
  ],
  "kale_g": 440,
  "yuva_n": 12,
@@ -847,20 +847,20 @@
    "tip": "poly",
    "nokta": [
     [
-     0,
-     60
+     -288,
+     200
     ],
     [
-     705,
-     60
+     910,
+     200
     ],
     [
-     705,
-     720
+     910,
+     1010
     ],
     [
-     0,
-     720
+     -288,
+     1010
     ]
    ],
    "renk": [
@@ -1033,10 +1033,10 @@
  },
  "donus": {
   "odak": [
-   1120,
-   390,
-   1480,
-   530
+   1500,
+   520,
+   1860,
+   620
   ],
   "odak_renk": [
    60,
@@ -1109,38 +1109,214 @@
    "alt": {
     "bas": [
      [
-      2150,
-      1500
+      2200,
+      1480
      ],
      [
-      2150,
-      1300
+      2200,
+      1200
      ],
      [
-      2140,
-      1120
-     ],
-     [
-      2110,
-      980
+      2170,
+      1010
      ],
      [
       2060,
       890
      ],
      [
-      1990,
-      835
+      1880,
+      830
      ],
      [
-      1920,
-      805
+      1650,
+      800
+     ],
+     [
+      1470,
+      780
      ]
     ],
-    "katil": 110
+    "katil": 39
    }
   },
-  "yol_en": "TWO road arms: the MAIN arm enters at the LEFT edge near the top, runs east along the top of the burial field, turns south and doubles back west along the lower field in two long wide turns between the rows of graves, then hooks up to arrive at the foot of the castle's bridge at the middle left from the lower left; the SECOND arm (a new scorched track) enters at the BOTTOM edge in the lower right, runs north up along the right side of the burial field and curves west to merge softly into the main road on its lower walk back west; no other junctions, no crossings"
+  "yol_en": "TWO road arms: the MAIN arm enters at the LEFT edge near the top, runs east along the top of the burial field, turns south and doubles back west along the lower field in two long wide turns between the rows of graves, then hooks up to arrive at the foot of the castle's bridge at the middle left from the lower left; the SECOND arm (a new scorched track) enters at the BOTTOM edge in the lower right, runs north up along the right side of the burial field and curves west to merge softly into the main road on its lower walk back west; no other junctions, no crossings",
+  "kollar": {
+   "ana": [
+    [
+     2600,
+     60
+    ],
+    [
+     2300,
+     60
+    ],
+    [
+     2150,
+     60
+    ],
+    [
+     2000,
+     60
+    ],
+    [
+     1850,
+     60
+    ],
+    [
+     1700,
+     60
+    ],
+    [
+     1550,
+     60
+    ],
+    [
+     1400,
+     60
+    ],
+    [
+     1250,
+     60
+    ],
+    [
+     1100,
+     60
+    ],
+    [
+     1039,
+     70
+    ],
+    [
+     991,
+     97
+    ],
+    [
+     955,
+     140
+    ],
+    [
+     936,
+     192
+    ],
+    [
+     936,
+     248
+    ],
+    [
+     955,
+     300
+    ],
+    [
+     991,
+     343
+    ],
+    [
+     1039,
+     370
+    ],
+    [
+     1094,
+     380
+    ],
+    [
+     1244,
+     380
+    ],
+    [
+     1394,
+     380
+    ],
+    [
+     1544,
+     380
+    ],
+    [
+     1694,
+     380
+    ],
+    [
+     1844,
+     380
+    ],
+    [
+     1994,
+     380
+    ],
+    [
+     2182,
+     391
+    ],
+    [
+     2236,
+     422
+    ],
+    [
+     2276,
+     470
+    ],
+    [
+     2297,
+     529
+    ],
+    [
+     2297,
+     591
+    ],
+    [
+     2276,
+     650
+    ],
+    [
+     2236,
+     698
+    ],
+    [
+     2182,
+     729
+    ],
+    [
+     2120,
+     740
+    ],
+    [
+     1970,
+     740
+    ],
+    [
+     1820,
+     740
+    ],
+    [
+     1670,
+     740
+    ],
+    [
+     1520,
+     740
+    ],
+    [
+     1370,
+     740
+    ],
+    [
+     1220,
+     740
+    ],
+    [
+     974,
+     740
+    ],
+    [
+     854,
+     740
+    ],
+    [
+     387,
+     740
+    ]
+   ]
+  }
  },
  "sablon": "I",
  "kale_konum": "sol orta",
@@ -1154,10 +1330,10 @@
  "yuva_tohum_say": 20,
  "giris_ust_alt_kabul": true,
  "yuva_bot_kanit": "BEKLIYOR: B+ layout (8 yuva) icin bot32 bolum 19+20 normal ve zorK 1.5, 3 tohum kosulacak (k5/sira2.sh)",
- "kavis_esik": 65,
- "resimden_yol": true,
- "g8b_esik_gerekce": "N245: onayli resim (harita09_tam.png) yolu yeniden cizilemez: sol alt kanca donusu resimde yaricap ~74 birim; kavis esigi bu harita icin 65 (inceleyen onayi gerekir)",
  "bplus_anahtar": "stage9_donus",
  "avlu_yasak": true,
- "yuva_min_gerekce": "N267: B+ (0,8) + E genisletme kamerasi + yasak alanlar (portre/buyu/dalga, ekran uzayi) 3 ekranda 9 yuvayla saglanamadi (2500+1500 rastgele paketleme; en iyi 8); N246 8 yuva istisnasi"
+ "yuva_min_gerekce": "N267: B+ (0,8) + E genisletme kamerasi + yasak alanlar (portre/buyu/dalga, ekran uzayi) 3 ekranda 9 yuvayla saglanamadi (2500+1500 rastgele paketleme; en iyi 8); N246 8 yuva istisnasi",
+ "kale_buyutme": 1.7,
+ "avlu_arka": 0.25,
+ "g10c_not": "N277/N282: s9d yolu 1.7x kaleye gore bastan tasarlandi (k5/g10c_yol.py); kale solda, kapi sag duvarda, yol sag yarida yilan"
 }

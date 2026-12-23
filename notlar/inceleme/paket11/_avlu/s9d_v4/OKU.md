@@ -1,0 +1,9 @@
+# Paket 9. harita (donus) - OKU
+Yer: **Lav Yarığı** (dönüş); hava/an: kızıl alacakaranlık, yarılan toprak (dönüş). Kale sprite: `kale_buyuk.webp` (G=748.0, ankraj [99, 760]).
+- Hikâye (tek cümle): Mezarlığın ortası yarıldı, lav yarığı kızıl ışık saçıyor; bu kez alt kenardan (sağdan) yanık bir iz de eski yola katılıyor.
+- ODAK: Mezarlığın ortasında lav yarığı: toprakta geniş, tırtıklı, alttan turuncu parlayan çatlak, içinde yüzen soğumuş kara kabuk, yükselen buhar ve kıvılcım sütunu, kenara devrilmiş mezar levhası, çevresinde meşale gibi yanan eğik mezar taşları; üstünde hiçbir figür yok.  İkincil: Alt kenardan (sağ kısım) gelen ikinci yanık iz: dikişlerinden parlayan, pişmiş kara toprak şeridi; tarlanın sağ yanından yükselip eski yola katılır (yeni yol kolu), yanında soğumuş lav kabuğu, canlı ya da insan yok / Yanan mezar taşları ve lav damarları: mezar sıralarını kesen ince parlak damarlar, meşale gibi yanan eğik taşlar, düşen külle yükselen kıvılcımlar / Sağ kenarda yarıktan turuncu aydınlanan uzak yıkık şapel ve kuru ağaçlar, külün içinde yarı gizli
+- Dosyalar: `kroki_1536_arazi.png` (kılavuz), `kroki_aciklamali.png` (açıklamalı, insan için), `kale_referans.png`, `stil_plaka_yol_s8t.jpg`, `atmosfer_1536.jpg`, `istem.md` (EN istem + TR özet), `olcum.json`, `duzen.json`.
+- Ölçüm: G8: uzun/W 2.53, min yaricap 145, kesisme 0, dugum 0, alan %112, avlu %12.6, giris sn [(8.3, 8.1), (11.5, 3.1)], yuva 8 (gereksiz 0, okcu payi min %8.8). İhlal: G8 G8b avlu >%6: 1.
+- Hikâye taslağı: ONAY BEKLİYOR (metin kolu g9 taslağı `araclar/hikaye_dolgu.json` + `araclar/hikaye32.py`; inceleyen onaylar). Dönüşte yer adı = ekrandaki `donus.N` adı.
+- Yapılabilirlik 8 madde: bkz. `olcum.json` (yapilabilirlik).
+- Sıra: inceleyen onayı -> resim (ChatGPT, 3:2) -> `harita_baglama.py --resimden` -> G8/bot -> video (`harita_paket.py --video s9_donus`).

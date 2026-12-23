@@ -1,3 +1,14 @@
+## SAHNE OKUMASI v4 (N277/N282: kale buyuk, yol bastan tasarlandi; k5/avlu_s9d_v4.png, paket _avlu/s9d_v4)
+Ilk bakista bir oyuncu: solda dev bir kale, etrafinda sur dikdortgeni (kule bayragi arka surun ustune tasiyor: istenen G10c); yol sag taraftan (ust ve alt-sag kenar) iki kolla girip yilan gibi iki U-donusle kaleye, SAG surdaki kapiya variyor; yuvalar kapi onunde (1,2,5) ve ust/alt U-donusunun icinde (6,3,8 / 7,4). Garip: (1) kalenin kendi kapisi/koprusu sprite'ta SOL-ALT'ta, yol ise SAG surdan giriyor: kale arkasindan girilmis gibi; sprite yonu (ayna) ya da kapinin on surda olmasi (yolun kalenin altindan dolanmasi) karari gerek; (2) sag yarida (x>~1771) yol var, yuva yok: giris yolu korumasiz uzun parca (yuva siniri SAFE_X); (3) yuva 1-2-5 kapiya cok yakin, kale onunde kalabalik; (4) ODAK dikdortgeni ust-orta yolun icinde, yola ~120 birim.
+Olcum (kale_buyutme 1.7 = G748; ankraj (99,760); avlu x -81..854, y 263..958; kapi sag duvar):
+- G8g ayak izi >= 60: 154 birim (112 de tamam); tam kutu: 94 (bilgi).
+- G8b: kavis 145 (>=120), kesisme 0, dugum 0, alan %99, uzun/W 2.53; avlu% 12.6 (ihlal: kural yeniden tanimlanacak).
+- 8 yuva: B+ 3 ekran temiz (zoom 0.754/0.703/0.813), kale tepesi ekranda y=250-286 (HUD alt kenari 110: ~140-176 px pay), G8c/SERT/N249/avlu yasak temiz, --olc yalniz 'avlu >%6'.
+- Yuvalar: [[1147,615],[1363,531],[1315,255],[1315,867],[1027,483],[1063,243],[1063,855],[1567,267]].
+Tablo (kale_buyutme: ayak/tam G8g birim, kavis, avlu%, ham yuva maks, 8 yuva B+ temiz):
+1.4: 141/77, 147, 8.6, 8, EVET (R=160) · 1.7: 154/94, 145, 12.6, 8, EVET · 1.85: 162/102, 127-151, 15.0, 8, HAYIR (B+ ust HUD + aday havuzu; 0.9 doluluk ile ayak 107, ham 8 yine 0) · 2.0: 172/110, 140, 17.5, 7-8, HAYIR.
+Oneri: kale_buyutme 1.7 (en buyuk 8-yuvali). 1.85-2.0 icin yuva bandi (SAFE_X 408..1896, B+ ust HUD y>=230) 8 yuvayi kuramiyor: ek yol/yuva alani (SAFE genisletme) ya da yuva_min_gerekce (7) gerekir (inceleyen onayi; once yazildi, uygulanmadi). Fallback 1.15x ayri.
+
 ## SAHNE OKUMASI v3 (N272: kale avluyu %80 doldurur; k5/avlu_s9d_v3.png)
 Ilk bakista: sol-ortada kucuk bir sur dikdortgeni, kale iceride neredeyse duvardan duvara (genislikte ~%75-80 dolu), kule ortada; yol alt-soldan genis bir U ile dolanip sol surdaki kapiya variyor ve son 120 birimde kapi bandina daralarak bitiyor (artik 'top' degil, ucu hala yuvarlak kapak). Sag tarafta yuvalar yolun iki yakasinda, ust sirada 3 plaka yatay dizilmis.
 Garip/izlenecek: (1) avlu artik dar (iç genislik 550 birim); kapi alt-sol kosede kalenin kendi kapisina ~100 px yakin, yol avlu icinde kaleye kisa gidiyor: istemde 'yol avlu icinde kaleye devam' cumlesi eklendi (EN). (2) Ust sirada yuva 5-6-3 ayni yukseklikte, dizilmis gorunuyor (G8c/SERT temiz, gozlem). (3) Yuva 2 ve 8 hala yolun alt-ic kivriminda yola cok yakin ve sikisik (gozlem, yeni kural eklenmedi; N272-d).
