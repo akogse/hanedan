@@ -263,14 +263,27 @@ BANT_KULE_T = 120.0   # N255: kule gorseli plaka merkezinin ~120 birim ustune uz
 BANT_MENU_UST, BANT_MENU_ALT, BANT_H = 110.0, 150.0, 1080.0   # mantiksal px (oyun HUD); 21:9 mantiksal tuval 2520x1080, zoom 0,875; 19,5:9 2340x1080, zoom 0,8125 (W/G.w, G.w=2880)
 BANT_PAY = 40.0   # N256: guvenlik payi (mantiksal px): oyunda resim plakalari krokiden asagi kayiyor (h09: 150 px)
 BANT_ZOOM = {'21:9': 2520 / 2880.0, '19,5:9': 2340 / 2880.0}
-def bant_guvenli(spots, T=BANT_KULE_T):
-    """N255: acilis kamerasi UST hizali (alan ust y0 = ekranda MENU_UST). Tum plakalarin kule gorseli (plaka y-T .. plaka y) MENU_UST..(H-MENU_ALT) icinde kalmali: en iyi y0 = en ust plaka y - T secildiginde bile (en alt y - en ust y) + T <= (H-MENU_UST-MENU_ALT)/zoom. 21:9 ve 19,5:9; muafiyet YOK. Donus: asilan px (mantiksal) ve en alttaki yuva."""
+# N257: GERCEK KULE BOYU: en uzun kule 372 birim, resim orijini 0,85 -> tepe = yuva y - 316 (ust para/HUD cubuguna girer). Taban = yuva y (n255 kalibrasyonu: h11 (1750,834) -> -198 px).
+BANT_KULE_UST = 0.85 * 372   # 316,2
+# Yasak ekran alanlari (mantiksal 1080 yuksek tuval; kaynak/oyun.js UI yerlesimi: waveBtn (O-282, 988) 490x120; kahraman portresi merkez (153, 930) 286x283; buyu dugmeleri merkez x=380+158*o, y=988, r~79):
+BANT_YASAK = {'kahraman_portresi': lambda O: (10, 789, 296, 1072), 'buyu_dugmeleri': lambda O: (301, 909, 775, 1067), 'dalga_baslat_dugmesi': lambda O: (O - 527, 928, O - 37, 1048)}
+BANT_ASPECT_O = {'21:9': 2520.0, '19,5:9': 2340.0}
+def bant_guvenli(spots, T=None, pay=None):
+    """N257: tepe = y-316 MENU_UST'e, taban = y MENU_ALT'a girmesin (toplam pay BANT_PAY px) + YASAK alanlar (portre, buyu dugmeleri, dalga dugmesi): kule govdesi (x+-60, y-316..y) pay kadar buyutulmus yasak dikdortgenle kesismesin. Acilis kamerasi UST hizali; en iyi y0 secilir (tepe pay icinde). Donus: uygun, asan_px (dikey), yasak alan ihlalleri."""
     if not spots: return dict(uygun=True)
+    T = BANT_KULE_UST if T is None else T; pay = BANT_PAY if pay is None else pay
     ys = [s[1] for s in spots]; ymin, ymax = min(ys), max(ys); alt_i = ys.index(ymax); r = {}; ok = True
     for ad, z in BANT_ZOOM.items():
-        izin = (BANT_H - BANT_MENU_UST - BANT_MENU_ALT - BANT_PAY) / z; asan = (ymax - ymin + T) - izin; px = round(asan * z, 1)
-        r[ad] = dict(izin_birim=round(izin), span_birim=round(ymax - ymin + T), asan_px=px if px > 0 else 0, uygun=asan <= 0, en_alt_yuva=alt_i + 1, en_alt_xy=list(spots[alt_i]))
-        ok = ok and asan <= 0
+        O = BANT_ASPECT_O[ad]; izin = (BANT_H - BANT_MENU_UST - BANT_MENU_ALT - pay) / z; asan = (ymax - ymin + T) - izin; px = round(asan * z, 1)
+        y0 = ymin - T - (pay / 2.0) / z   # tepe MENU_UST + pay/2
+        yas = []
+        for i, (x, y) in enumerate(spots):
+            sx0, sx1 = (x - 60 + 288) * z, (x + 60 + 288) * z; sy0, sy1 = BANT_MENU_UST + (y - T - y0) * z, BANT_MENU_UST + (y - y0) * z
+            for yad, f in BANT_YASAK.items():
+                a, b, c, d = f(O); a -= pay / 2; b -= pay / 2; c += pay / 2; d += pay / 2
+                if sx0 < c and sx1 > a and sy0 < d and sy1 > b: yas.append(dict(yuva=i + 1, xy=[x, y], alan=yad))
+        r[ad] = dict(izin_birim=round(izin), span_birim=round(ymax - ymin + T), asan_px=px if px > 0 else 0, uygun=asan <= 0 and not yas, en_alt_yuva=alt_i + 1, en_alt_xy=list(spots[alt_i]), yasak_alan=yas)
+        ok = ok and r[ad]['uygun']
     return dict(uygun=ok, ymin=ymin, ymax=ymax, T=T, oran=r)
 
 def yapilabilirlik(S, V, kat, yol, spots, kb):
@@ -415,7 +428,7 @@ def olc(S, V, kat, yol, spots, kb, tur='tam', h_sablon=None, yol0=None):
     if not r['kule_komsu']['uygun']: ihlal.append(f"N249 kule ust uste: {len(r['kule_komsu']['ihlal'])} cift (ornek {r['kule_komsu']['ihlal'][:2]}); dikey komsu araligini ac ya da spec kule_komsu_muaf (cift+gerekce)")
     r['g8g'] = g8g_olc(S, yol0 or yol)
     r['bant_guvenli'] = bant_guvenli(spots)
-    if not r['bant_guvenli']['uygun']: ihlal.append('BANT (N255): ' + '; '.join(f"{k}: asan {v['asan_px']} px (en alt yuva {v['en_alt_yuva']} {v['en_alt_xy']})" for k, v in r['bant_guvenli']['oran'].items() if not v['uygun']) + ' -> yuvalari yukari al (yuva_y_max)')
+    if not r['bant_guvenli']['uygun']: ihlal.append('BANT (N257): ' + '; '.join(f"{k}: asan {v['asan_px']} px (en alt yuva {v['en_alt_yuva']} {v['en_alt_xy']}) yasak {[(q['yuva'], q['alan']) for q in v['yasak_alan']]}" for k, v in r['bant_guvenli']['oran'].items() if not v['uygun']) + ' -> yuvalari yukari al (yuva_y_max)')
     r['g8h'] = g8h_olc(S, V, kat, yol0 or yol, spots, kb)
     if not r['g8h']['uygun']: ihlal.append(f"G8h: kollar arasinda bos yuva yeri ({r['g8h']['bos_yer_sayisi']} aday, ornek {r['g8h']['bos_yer_ornek'][:2]}); yuva ekle ya da spec g8h_engel (gerekce+kroki isareti)")
     if not r['g8g']['uygun']: ihlal.append(f"G8g: yol kale kutusuna {r['g8g']['min_px']} px < 60 ({r['g8g']['yer']})")
@@ -839,23 +852,29 @@ if __name__ == '__main__':
                 S, V, kat = spec_yukle(h, tur); y = yollar(S, V); ih = yol_satiri_kontrol(S, V, y) + kose_tutarli(S, V, y) + giris_metin_tutarli(S, V, y)
                 print(f's{h}_{tur}', 'OK' if not ih else ih); kt += bool(ih)
         sys.exit(1 if kt else 0)
-    if '--bant-resim' in sys.argv:   # N256: resimden cikan plaka y'leri icin bant kapisi: --bant-resim <harita_adi> <yuva.json>
+    if '--bant-resim' in sys.argv:   # N256/N257: resimden cikan plaka y'leri icin bant kapisi: --bant-resim <harita_adi> <yuva.json>
         i = sys.argv.index('--bant-resim'); ad_, f_ = sys.argv[i + 1], sys.argv[i + 2]
         sp = [tuple(q) for q in json.load(open(f_))]; b = bant_guvenli(sp)
-        for k, v in b['oran'].items(): print(ad_, k, 'UYGUN' if v['uygun'] else f"IHLAL asan {v['asan_px']} px (en alt yuva {v['en_alt_yuva']} {v['en_alt_xy']})")
+        for k, v in b['oran'].items(): print(ad_, k, 'UYGUN' if v['uygun'] else f"IHLAL asan {v['asan_px']} px (en alt yuva {v['en_alt_yuva']} {v['en_alt_xy']}) yasak {[(q['yuva'], q['alan']) for q in v['yasak_alan']]}")
         sys.exit(0 if b['uygun'] else 1)
-    if '--bant' in sys.argv:   # N255: 32 spec bant-guvenli taramasi -> notlar/inceleme/bant_guvenli_32.md
-        L = ['# Bant-guvenli taramasi (N255): 21:9 ve 19,5:9 acilis kamerasi, MENU_UST 110 / MENU_ALT 150, kule gorseli plaka y-120, +40 px guvenlik payi (N256)', '', 'Her yuva takimi icin en iyi UST hizali kamera (y0 = en ust plaka y - 120) bile en alt plakayi menu bandina sokuyorsa IHLAL. Asan px = mantiksal px (1080 yuksek tuval). Yuva dosyalari: mevcut kroki yuvalari (kroki asamasi, resim yok).', '', '| harita | yuva | y aralik | 21:9 asan px | 19,5:9 asan px | en alt yuva (no, x, y) |', '|---|---|---|---|---|---|']; n = 0
+    if '--bant' in sys.argv:   # N257: gercek kule boyu + yasak alanlar; 32 spec + onayli TABLO + resim verisi -> notlar/inceleme/bant_guvenli_32.md
+        L = ['# Bant-guvenli taramasi (N257): gercek kule boyu 372 (tepe = y-316), taban = y, pay 40 px (toplam), yasak alanlar', '', 'Model: acilis kamerasi UST hizali, en iyi y0 (tepe pay/2 icinde). Mantiksal tuval 1080 yuksek; MENU_UST 110, MENU_ALT 150; 21:9 (2520 genis, zoom 0,875) ve 19,5:9 (2340, zoom 0,8125). Yasak alanlar (kaynak/oyun.js): kahraman portresi x10..296 y789..1072; buyu dugmeleri x301..775 y909..1067; dalga dugmesi (O-527..O-37) x 928..1048. Kule govdesi x+-60. Taban=yuva y (n255 kalibrasyonu).', 'Dikey asim px: yalniz span (en alt - en ust + 316) izin verilenden (menu araligi - pay) buyukse. Yasak: yuva no [alan].', '', '| kaynak | harita | yuva | y aralik | 21:9 asan px | 19,5:9 asan px | yasak alan (21:9) | yasak alan (19,5:9) |', '|---|---|---|---|---|---|---|---|']; n = {}
+        def sat(kay, ad, sp):
+            b = bant_guvenli(sp); o = b['oran']; n.setdefault(kay, [0, 0]); n[kay][0] += 1; n[kay][1] += (not b['uygun'])
+            fy = lambda v: ', '.join(f"{q['yuva']}[{q['alan']}]" for q in v['yasak_alan']) or '-'
+            L.append(f"| {kay} | {ad} | {len(sp)} | {b['ymin']}..{b['ymax']} | {o['21:9']['asan_px'] or 'OK'} | {o['19,5:9']['asan_px'] or 'OK'} | {fy(o['21:9'])} | {fy(o['19,5:9'])} |")
         for h in range(1, 17):
             for tur in ('tam', 'donus'):
                 try:
                     S, V, kat = spec_yukle(h, tur); ozel = bool(V.get('kollar') or V.get('kollar_ek')) and not S.get('yuva_birlesik')
                     f = os.path.join(TASARIM, f's{h}_donus_yuva.json' if tur == 'donus' and ozel else f's{h}_yuva.json')
-                    if not os.path.exists(f): L.append(f'| s{h}_{tur} | - | yuva dosyasi yok | | | |'); continue
-                    sp = [tuple(q) for q in json.load(open(f))]; b = bant_guvenli(sp); o = b['oran']; n += not b['uygun']
-                    L.append(f"| s{h}_{tur} | {len(sp)} | {b['ymin']}..{b['ymax']} | {o['21:9']['asan_px'] or 'OK'} | {o['19,5:9']['asan_px'] or 'OK'} | {o['21:9']['en_alt_yuva']}: {o['21:9']['en_alt_xy']} |")
-                except Exception as e: L.append(f's{h}_{tur} | HATA {e!r}'[:120])
-        L += ['', f'IHLALLI: {n} yuva takimi.']; open(os.path.join(KOK, 'notlar', 'inceleme', 'bant_guvenli_32.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n'); print('\n'.join(L)); sys.exit(0)
+                    if os.path.exists(f): sat('kroki-spec', f's{h}_{tur}', [tuple(q) for q in json.load(open(f))])
+                except Exception as e: L.append(f'| kroki-spec | s{h}_{tur} | HATA {e!r} |'[:140])
+        ek = [x for x in sys.argv[sys.argv.index('--bant') + 1:] if x.endswith('.json')]
+        if ek:
+            for k, sp in json.load(open(ek[0], encoding='utf-8')).items(): sat('ONAYLI TABLO (oyun)', k, [tuple(q) for q in sp])
+        for kay, (m, k) in n.items(): L.append(f'\nIHLALLI {kay}: {k} / {m}')
+        open(os.path.join(KOK, 'notlar', 'inceleme', 'bant_guvenli_32.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n'); print('\n'.join(L[-12:])); sys.exit(0)
     if '--n249' in sys.argv:   # N249: tum yuva duzenlerinde kule-ust-uste taramasi. kullanim: --n249 [tablo_yuvalar.json (oyundaki onayli TABLO)] [--md cikti.md]
         tj = [x for x in sys.argv[sys.argv.index('--n249') + 1:] if x.endswith('.json')]; sat = []
         if tj:
