@@ -14979,9 +14979,10 @@ var GENIS_ACIK = !1;
 var TABLO = {
   harita_stage1_donus: {
     img: "tablo_stage1_donus_e",
-    kaleHava: null, // N273: gece sprite mavi yapisik duruyordu: gunduz sprite + sicak tint + golge
-    kaleTint: 0xb0a498,
-    kaleIsik: { doy: -0.14, kontrast: -0.08 },
+    kaleHava: "gece", // N289: gunduz sprite+sicak tint sari kaliyordu (zemin elipsi dahil): gece sprite + soguk tint + soguk zemin
+    kaleTint: 0xd8d4c4,
+    zeminTint: 0x606c7c,
+    kaleIsik: { doy: -0.25, kontrast: -0.05 },
     kaleGolge: { dx: 0.04, dy: 0, a: 0.5 },
     vOy: -128, // N236b: video 1536x1024 karesi bu resme 1,25x yakinlastirilmis orta kesit olarak oturur (resim 1920x1024 mantiksal; SIFT olcumu: olcek 1,25 ofset 0,-128)
     // DENEME (N220/N223, onaysiz): yeni donus resmi harita01_donus; yol/yuva/ankraj resimden (araclar/donus_deneme_uygula.py); canliya ALINMAZ.
@@ -15478,7 +15479,7 @@ var TABLO = {
     img: "tablo_stage12_donus_e",
     kaleHava: "kis",
     kaleTint: 0xf5faff,
-    kaleIsik: { doy: -0.11, kontrast: -0.10 },
+    kaleIsik: { doy: -0.25, kontrast: -0.05 },
     // N212 DENEME: genis resim (harita12_donus_genis hizali): ex=190, ey=126 ust, eyb=127 alt; canliya ALINMAZ.
     // DENEME (N195, onaysız): yeni resim tablo_stage12_donus_yeni4 (ChatGPT, 11c-1d); yol/yuva resimden çıkarıldı (araclar/harita_baglama.py --resimden); canlıya ALINMAZ.
     plakaBoyali: true,
@@ -15540,8 +15541,8 @@ var TABLO = {
   harita_stage99_tam: {
     img: "tablo_stage99_tam",
     kaleHava: null,
-    kaleTint: 0xffffe0,
-    kaleIsik: { doy: 0.50, kontrast: -0.18 },
+    kaleTint: 0xffd890,
+    kaleIsik: { doy: 0.30, kontrast: -0.10 },
     seritYok: true, // N287/G11: acilis zoom = kaplama (yan serit yok); dikey kaydirma ile ust/alt yuvalara ulasilir
     sw: 1536,
     sh: 1024,
@@ -15558,8 +15559,8 @@ var TABLO = {
   harita_kizilay_tam: {
     img: "tablo_kizilay_tam",
     kaleHava: "gece",
-    kaleTint: 0xffa080,
-    kaleIsik: { doy: 0.15, kontrast: -0.05 },
+    kaleTint: 0xff8080,
+    kaleIsik: { doy: 0.4, kontrast: 0.12, rim: [0xff3a1a, 2.5] },
     seritYok: true, // N287/G11: acilis zoom = kaplama (yan serit yok); dikey kaydirma ile ust/alt yuvalara ulasilir
     sw: 1536,
     sh: 1024,
@@ -26748,6 +26749,8 @@ class Rs extends Phaser.Scene {
       this.castle.kiOk = !0;
       let cm = this.castle.preFX.addColorMatrix();
       (ki.doy && cm.saturate(ki.doy), ki.kontrast && cm.contrast(ki.kontrast));
+      // N289: kaleIsik.rim [renk, guc]: sahnenin isik renginde ince dis hale (kizil gece kalesi koyu siluet olmasin)
+      if (ki.rim) this.castle.preFX.addGlow(ki.rim[0], ki.rim[1], 0, !1, 0.12, 8);
     }
   }
   kapi(e = 0) {
