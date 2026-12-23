@@ -645,7 +645,7 @@
  "g8b_esik_gerekce": "N250/N252: onayli resim (harita11_tam.png) iki kol yolu resimden izlendi (kol 1 kavis ~92); kavis esigi bu harita icin 90 (resimden_yol istisnasi, kavis>=65)",
  "resimden_yol": true,
  "yuva_birlesik": false,
- "yuva_bot_kanit": "BEKLIYOR: B+ layout (10 yuva) icin bot32 bolum 23+24 normal ve zorK 1.5, 3 tohum kosulacak (k5/sira2.sh)",
+ "yuva_bot_kanit": "bot32 B+ layout (10 yuva) bolum 23+24, 3 tohum, dengeli+zirh: normal 12/12 hucre GECTI (b23 kale 30/30; b24 dengeli 20-27/30, zirh 29-30/30); zorK 1.5: b23 dengeli 30/30, zirh 8-26/30 (gecti); b24 dengeli+zirh 0/30 (dalga 10/12) KALDI: eski (oyundaki) duzenle ayni stres sonucu, zorK 1.5 stres sinirina bakiniz (n258/bot_kaniti_paket1.md)",
  "kopru": [
   1949,
   753
