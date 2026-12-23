@@ -5057,6 +5057,10 @@ var $t = {
   "end.victory": "ZAFER",
   "end.defeat": "KALE DÜŞTÜ",
   "end.castleLeft": "Kalan kale canı: %{n}",
+  "end.castleStars": "Kalan kale canı %{n} → {s} yıldız",
+  "end.canStars": "Can %{n} → {s} yıldız",
+  "end.starOne": "yıldız",
+  "end.starMany": "yıldız",
   "end.newStar": "Yeni yıldız!",
   "end.newStars": "{n} yeni yıldız!",
   "end.rewards": "Ödüller",
@@ -6432,6 +6436,10 @@ var Ls = {
   "end.victory": "VICTORY",
   "end.defeat": "DEFEAT",
   "end.castleLeft": "Castle health left: {n}%",
+  "end.castleStars": "Castle health {n}% → {s} {w}",
+  "end.canStars": "Health {n}% → {s} {w}",
+  "end.starOne": "star",
+  "end.starMany": "stars",
   "end.newStar": "New star!",
   "end.newStars": "{n} new stars!",
   "end.rewards": "Rewards",
@@ -28767,9 +28775,24 @@ class Os extends Phaser.Scene {
         // N153-k: iki ayrı bilgi tek satırda ama ayrı öğe: her biri kendi simgesiyle, aralarında boşluk (1: kale canı, 2: sonraki yıldızın şartı)
         let ipucu = gerek ? m("end.yildizFark", { n: e.stars + 1, c: gerek }) : e.stars >= 3 && !this.b.gunluk && !(dolu(3) && dolu(4)) ? m(dolu(3) ? "end.yildizDemir" : "end.yildizKahramanca") : "",
           ipIk = gerek ? "ikon_yildiz" : "rozet_" + (dolu(3) ? "demir" : "kahramanca"),
-          sat = yeniYildiz + m("end.castleLeft", { n: e.hpPct }) + (!this.genisSonuc && e.rapor?.puan ? " · " + m("rapor.puan") + " " + e.rapor.puan.toLocaleString(Ue()) : ""),
+          yildizYz = e.stars > 0 ? m("end.castleStars", { n: e.hpPct, s: e.stars, w: e.stars === 1 ? m("end.starOne") : m("end.starMany") }) : m("end.castleLeft", { n: e.hpPct }),
+          puanYz = !this.genisSonuc && e.rapor?.puan ? " · " + m("rapor.puan") + " " + e.rapor.puan.toLocaleString(Ue()) : "",
+          sat = yeniYildiz + yildizYz + puanYz,
           ogeler = [[M("ikon_can") ? "ikon_can" : "ikon_kalp", sat, yeniYildiz ? "#ffe6a0" : "#cfc6ae", "700"]];
         if (ipucu) ogeler.push([ipIk, ipucu, "#f0c870", "800"]);
+        // N297: yildiz nedeni satiri uzadigi icin: iki oge tek satira sigmiyorsa sirayla: puani birak, "Kalan kale cani" yerine kisa "Can", ikisi birden (ikinci oge altina inip basligi ezmesin)
+        if (ipucu && e.stars > 0) {
+          let olc = (yz) => {
+              let t0 = this.add.text(0, -999, yz, z(24, "#fff", "700")),
+                w0 = t0.width;
+              return (t0.destroy(), w0);
+            },
+            sw = m("end.starMany"),
+            kisa = m("end.canStars", { n: e.hpPct, s: e.stars, w: e.stars === 1 ? m("end.starOne") : sw }),
+            adaylar = [yeniYildiz + yildizYz + puanYz, yeniYildiz + yildizYz, yeniYildiz + kisa + puanYz, yeniYildiz + kisa],
+            sec = adaylar.find((c) => olc(c) + 46 + olc(ipucu) + 46 + 56 <= 960) ?? adaylar[3];
+          ogeler[0][1] = sec;
+        }
         let yy = SY + 94,
           parca = ogeler.map(([ik, yz, renk, ag]) => {
             let tx = this.add.text(0, yy, yz, z(24, renk, ag)).setOrigin(0, 0.5),
