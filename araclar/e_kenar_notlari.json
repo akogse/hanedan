@@ -10,5 +10,9 @@
  "stage1_donus": "GOZLE: sol kenarda iki yol (y~%24 ve %70) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda yapi yok (orman).",
  "stage2_donus": "GOZLE: sol kenarda iki yol (y~%72 ve %83) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda kale duvari kenara degiyor: dogal devam/bitis, yeni yapi yok.",
  "stage3_donus": "GOZLE: sol kenarda soluk kar yolu (y~%55) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda selale/kar, yapi yok.",
- "stage5_donus": "GOZLE: sol kenarda yol yok. Sag kenarda soluk patika (y~%35) kenara degiyor: dis kenara kadar surmeli."
+ "stage5_donus": "GOZLE: sol kenarda yol yok. Sag kenarda soluk patika (y~%35) kenara degiyor: dis kenara kadar surmeli.",
+ "stage6_donus": "GOZLE: sol kenarda iki ahsap iskele (y~%22 ve alt kose %95) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda yapi yok (buzlu su, kamis).",
+ "stage7_donus": "GOZLE: sol kenarda alt yol (y~%77) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda yol ic tarafta, kenara degmiyor.",
+ "stage9_tam": "GOZLE: sol kenarda ust yol (y~%17) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda yol ic tarafta, yapi yok.",
+ "stage10_tam": "GOZLE: sol kenarda yol (y~%40) kenara dayaniyor: dis kenara kadar surmeli. Sag kenara yakin duvar/sutun halkasi var: dogal devam/bitis, yeni yapi yok."
 }
