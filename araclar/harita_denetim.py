@@ -256,7 +256,9 @@ def olc_hepsi(anahtarlar=None, log=print):
     V = veri(); sonuc = {}
     for k, d in V.items():
         if anahtarlar and k not in anahtarlar: continue
-        a = yukle(d['img']); gri = a.mean(2); cz = yol_cizgisi(d); ym = yol_maskesi(cz, a.shape, 28)
+        try: a = yukle(d['img'])
+        except FileNotFoundError: log(f"UYARI: eksik asset atlandi: {k} ({d['img']})"); continue   # N287: baska haritanin eksik asset'i tum denetimi dusurmesin
+        gri = a.mean(2); cz = yol_cizgisi(d); ym = yol_maskesi(cz, a.shape, 28)
         hp = hp_gri(a)
         ay, ay_yer = ayna_olc(hp, ym); tk, tk_ayna = tekrar_olc(hp, cz)
         sert, dok, ys = profil_olc(gri, cz, None)

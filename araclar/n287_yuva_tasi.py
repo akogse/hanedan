@@ -22,6 +22,7 @@ print('yuva sayisi', len(sp), 'kale kutusu', [round(v) for v in kut]); print('me
 tas = [int(x) for x in sys.argv[2].split(',')] if len(sys.argv) > 2 else []; hedef = {}
 for a in sys.argv[3:]: x, y = a.split(','); hedef[len(hedef)] = (float(x), float(y))
 y0, y1 = T['alan']; yeni = list(sp)
+YMIN = float(os.environ.get('YMIN', 0)); y0 = max(y0, YMIN - 60)   # N287: ust plakalar HUD altina: YMIN ortam degiskeni (dunya y alt siniri)
 for j, idx in enumerate(tas):
     others = [q for i, q in enumerate(yeni) if i != idx - 1]; best = None
     cand = [hedef[j]] if j in hedef else [(x, y) for x in range(100, 2250, 12) for y in range(int(y0) + 60, int(y1) - 60, 12)]

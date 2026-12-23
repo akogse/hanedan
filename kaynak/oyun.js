@@ -13806,7 +13806,7 @@ var DUNYA_G = { sw: 1536, sh: 1024, cw: 1180, ch: 664, y: 210, x: [356, 0] },
 // N270 (G10b): kale sprite'i boyali avlunun ICINDE; ?avlu=0 eski (yol ucu = kopru ayagi) yerlesim
 // N278: kale GORSELININ boyu calisma aninda o ekranin gercek sinirlarindan hesaplanir (oyun mantigi degismez: kapi, yol, can, hedef sabit; yalniz sprite olcegi).
 // Saf fonksiyon (node birim testi + araclar/n277_kale_ara.py ayni formulu dogrular). Tasarim birimi (H=1080). ?kale_dyn=0 kapatir.
-var N278 = { kapali: new URLSearchParams(location.search).get("kale_dyn") === "0" };
+var N278 = { kapali: new URLSearchParams(location.search).get("kale_dyn") === "0", seritEski: new URLSearchParams(location.search).has("serit_eski") };
 function n278KaleOlcek(F, KF, W, H, z, vx, vy, MU, MA, canvasH, kmin, kmax) {
   // kale sprite opak sinir kutusu (bayrak dahil, 4 hava varyantinin birlesimi), 1200 tuvale oranli
   const BB = [0.0333, 0.0258, 0.9942, 0.96], pay = (8 * H) / canvasH, sx = (F.x - vx) * z, sy = (F.y - vy) * z;
@@ -24568,7 +24568,7 @@ class Rs extends Phaser.Scene {
         sigZ = (H - MENU_UST - MENU_ALT) / Math.max(1, y1 - y0),
         kesik = 1 - sigZ / zc,
         // N225: resim yan manzara payli (TB.ex) ise EN UZAK zoom resmin genisligini doldurur (zoom >= ekranGenisligi / (resimGenisligi + 2*ex)): yan duz serit olmaz; ex yoksa eski davranis aynen
-        z0 = kesik <= 0.05 || TB0?.seritYok ? zc : Math.max(zc * 0.8, sigZ, TB0?.ex && !n260K ? W / G.w : 0);
+        z0 = kesik <= 0.05 || (TB0?.seritYok && !N278.seritEski) ? zc : Math.max(zc * 0.8, sigZ, TB0?.ex && !n260K ? W / G.w : 0);
       // N260 B+: yuva aciklig (en ust kule tepesi T=316 .. en alt plaka +53) banta sigsin diye acilis zoom'u zc*taban'a kadar gevser
       if (n260K) {
         let a = 1 / 0,
@@ -24602,7 +24602,7 @@ class Rs extends Phaser.Scene {
         cy = (b - a) * z0 <= H - MENU_UST - MENU_ALT + 1 ? (a + b) / 2 + (MENU_ALT - MENU_UST) / 2 / z0 : b - (H - MENU_ALT) / z0 + H / 2 / z0;
       }
       // N287 seritYok: yuva acikligi (en ust kule tepesi .. en alt plaka) banta sigiyorsa bant ortasi, sigmiyorsa en alt plaka alt menunun hemen ustunde
-      if (TB.seritYok && !this.n260Bant) {
+      if (TB.seritYok && !N278.seritEski && !this.n260Bant) {
         let a = 1 / 0,
           b = -1 / 0;
         for (let q of this.stage.buildSpots) ((a = Math.min(a, q.y + 22 - 316)), (b = Math.max(b, q.y + 22 + 53)));
