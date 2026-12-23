@@ -23,3 +23,6 @@ Avlu yok (açık meydan/kale ankrajı): avlu genişletme YOK. G_hedef 935, kale 
 
 ## s12 YENİ YOL NOTU (N290, kol B; s12.json, kroki_s12_donus_v1.jpg)
 Kol B s12 yolunu sıfırdan çizdi: ana kol alt-sağ kenardan girer, iki geniş yatay U, kale sol-ortada büyütme 1,7, kapı kalenin sağ duvarında, yanan kule U'nun sağında (EN yol metni stage12_tam kartında). Dikkat: s12.json "Dönüş bu kolda tasarlanmadı" diyor (dönüş = yer tutucu; giriş alt kenar sağ kısım ana kol + ikinci kol). Bu kart ONAYLI h12d resmi içindir ve bu yeni yoldan ETKİLENMEZ (yeni yol h12t = stage12_tam yeni resmi için). Yeni yol dönüşe de uygulanacaksa h12d'nin onaylı resmi + TABLO yolu değişir: bu karardaki 'birleşik tek istem' kapsamının dışıdır, inceleyen kararı. Kale büyütme 1,7 h12d için G_hedef/G_max hesabını değiştirmez (h12d kale ayrı).
+
+## KÖPRÜ AYAĞI (N298)
+KÖPRÜ AYAĞI SORUNLU (kol C n298/N293): boyalı yol kalenin arkasına gidiyor, 66 birim boşluk. Zaten YENİ RESİM BEKLİYOR kapsamında: kroki bu bağı çözer, ek üretim yok.
