@@ -525,5 +525,6 @@
  "plaka_marj_x": 116,
  "bant_zorunlu": true,
  "yuva_tohum_say": 10,
- "yuva_cv_min": 0.05
+ "yuva_cv_min": 0.05,
+ "g8h_engel": "N254: aday (711,191) ana kolu yalniz 8 hucre goruyor (esik 6, sinirda); bot b20 zorK1.5 3 tohum plaka var/yok fark anlamsiz (kale cani +-2); odak/bosluk gerekcesi, resim/video onayli, yeniden yapilmaz (g8h_ihlal_s15_s10d.md)"
 }
