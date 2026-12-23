@@ -73,5 +73,95 @@
   "SAHNE OKUMASI: iki yol soldan girip S'te birlesir; oyuncu kuleleri iki kolun arasina ve S cebine koyar. Orta 6 plaka birbirinin ustunde (kirmizi), kolun giris kismi sol-ust ve sol-alt tamamen bos.",
   "Eksik: iki giris kolu (yesil +20/+17/+11); yol kapsami %68, ama ortada 4-5 kule ayni yolu goruyor.",
   "Resim duzeltmesi GEREKIR: 3-4 plaka giris kollarina tasinsin; avlu genisletme (G_max 680) ile tek istem."
+ ],
+ "stage11_tam": [
+  "SAHNE OKUMASI: mezarlikta soldan iki kol Y ile birlesip kapiya kivrimli iner; oyuncu kuleleri Y kavsagina, mezarlik kriptinin yanina ve kapi onundeki virajlara koyar: plakalar tam oralarda, 11 plaka %8-24 ile dengeli, kirmizi yok.",
+  "Kucuk eksikler: sol-alt giris kolu (+10), kripta ustu (+9) ve kapi oncesi dis viraj (+12). Yol kapsami %86 (en iyilerden).",
+  "Resim duzeltmesi GEREKMEZ (yuva acisindan); avlu G_max 840 >= 815 sigar. h11t video 4 gidebilir."
+ ],
+ "stage13_tam": [
+  "SAHNE OKUMASI: demirci avlusunun onunden gecen yol U yapip kapiya dolaniyor; oyuncu kuleleri U'nun ic cebine ve yol boyuna ister; 12 plaka bunlari kapsiyor (%9-32), kirmizi yok.",
+  "Tek eksik: sol-ust giris yolu (degirmen yani) korumasiz (yesil +17/+19/+19), ama orada duz zemin dar. Plaka yerlesimi gayet dogal.",
+  "Yuva acisindan resim duzeltmesi GEREKMEZ; ama avlu cok dar (G_max 500, avlu ic gen. 431): AVLU GENISLETME gerekir (tek istem)."
+ ],
+ "stage13_donus": [
+  "SAHNE OKUMASI: ayni demirci haritasi karli; yol soldan girip U yapar, ayrica sol-alttan ikinci bir kol alttaki kavsakta birlesir. Plakalar U ic cebinde ve sagda, makul; 12 plaka %9-28.",
+  "Eksik: sol-ust giris (+11/+11) ve alt kavsak (+14). Yol kapsami %72, kavsak civari iyi degil. Fazla: kirmizi yok.",
+  "Yuva acisindan duzeltme gerekmez; avlu dar (G_max 500): AVLU GENISLETME gerekir."
+ ],
+ "stage14_tam": [
+  "SAHNE OKUMASI: yol iki uzun kolla S'e iniyor, kale sagda buyuk avluda; oyuncu kuleleri kollarin arasina ve S ic cebine koyar. Plakalar tam oralarda (20-28%), saglam duzen.",
+  "Fazla: kapi yanindaki 0% plaka (yolu gormez, 'kapiya sirtini donmus') ve 11% plaka (S dis yani). Eksik: sol-alt kose ve kivrim dibi (+20/+13/+12). Sol kenarda ilk kol uzun, 20% civari plakalar iyi.",
+  "Resim duzeltmesi: KUCUK (2 plaka tasi); avlu G_max 900 >= 815 sigar (paket 2'deki tasima gereksizdi, kale yukari kayinca)."
+ ],
+ "stage15_tam": [
+  "SAHNE OKUMASI: bahceli sur onunden gecen yol S yapip kapiya doluyor; oyuncu kuleleri S ic cebine ve kapi onunde. Plakalar ust sirada (11%) ve sag sirada (8%) yoldan uzak, ic ceplerdeki 25/21/19% iyi.",
+  "Eksik: sol-ust giris (+13/+12) ve alt viraj (+14). Fazla: sag sirada 3 plaka 8%, ust sirada 3 plaka 11% (kirmizi sayilmadi ama zayif).",
+  "Resim duzeltmesi GEREKIR (kucuk): sag sira 2 plaka yola yaklastirilsin; avlu G_max 800 (815 icin kucuk fark) -> avlu genisletme opsiyonel."
+ ],
+ "stage15_donus": [
+  "SAHNE OKUMASI: ayni bahce haritasi gece; 9 plaka (alt sinir) sol-ust yola uzak, alttaki 3 plaka (20/18/22%) iyi. Sol giris ve kapi onundeki alt yol sapagi korumasiz (yesil +14/+19).",
+  "Fazla: sag 6% ve sol 6% plaka (yola uzak). Plaka sayisi zaten 9 (alt sinir): yeni plaka eklenemez, 2 kirmizi plaka yeni yere tasinmali.",
+  "Resim duzeltmesi GEREKIR; avlu cok dar (G_max 440): AVLU GENISLETME gerekir (tek istem). h15d video 4 BEKLER."
+ ],
+ "stage16_tam": [
+  "SAHNE OKUMASI: kemik taht etrafindan dolanan yol, sagda kale avlusu; oyuncu kuleleri tahtin iki yanina ve kivrim iclerine koyar: 12 plaka bunlari dolduruyor (%11-18). Sag-ust kemik kapi yanindaki 0% plaka ve taht onundeki 0% plaka yolu gormuyor.",
+  "Eksik: sol-alt giris (+17) ve kale onu dis viraj (+12). Fazla: iki 0% plaka (kirmizi).",
+  "Resim duzeltmesi GEREKIR (2 plaka tasi); avlu: acik meydan, G_max 1000."
+ ],
+ "stage12_donus": [
+  "SAHNE OKUMASI: iki yol (ust-sol kopruden, sol-alt vadiden) ortada birlesip kale cukuruna iner; oyuncu kuleleri iki kolun birlesme noktasi etrafina koyar: 11 plaka orada %14-35, ama 3 plaka siperlerin hemen yaninda yigilmis (kirmizi 4).",
+  "Resimde UST-SOLDA etiketsiz bir 12. plaka var (TABLO yuvasi yok): resim-TABLO uyumsuzlugu, plaka ya silinmeli ya da yuva eklenmeli. Eksik: sol-ust kol (+9/+14) ve sol-alt kol (+11).",
+  "Resim duzeltmesi GEREKIR (fazla plaka + sol kollar)."
+ ],
+ "kizilay_tam": [
+  "SAHNE OKUMASI: acik kizil ova, yol soldan girip kapi-kale aciklina cekiyor; resimde plaka cizimi YOK (plakalar oyunda cikar). Plakalar yolun iki yaninda sirayla, kapsam %91, %17-28: duzenli.",
+  "Fazla: ortadaki 3 plaka (26/26/24%) komsulariyla ortusuyor (kirmizi). Eksik: sol-ust giris ve sol kivrim (+13/+12). Resmi duzeltmek gerekmez; yuva listesi duzeltilir.",
+  "Resim duzeltmesi GEREKMEZ (plaka oyunda cizilir); yuva koordinati duzeltilir (kod)."
+ ],
+ "stage5_donus": [
+  "SAHNE OKUMASI: bu harita icin onayli YENI resim henuz baglanmadi (N249 bekleyen v1 / yeni resim); sayfa eski TABLO yuvalariyla (17-24 plaka, eski kroki) uretildi, bu veri yeni resimde gecerli degil.",
+  "Yeni resim gelince yuva ve yol yeniden cikarilir; simdilik gozle yorum yazilmadi (kroki avlu kurali yeterli, yuva sayisi 9-12 olacak).",
+  "Resim duzeltmesi: yeni resim sonrasi N280 taramasi tekrar."
+ ],
+ "stage8_tam": [
+  "SAHNE OKUMASI: bu harita icin onayli YENI resim henuz baglanmadi (N249 bekleyen v1 / yeni resim); sayfa eski TABLO yuvalariyla (17-24 plaka, eski kroki) uretildi, bu veri yeni resimde gecerli degil.",
+  "Yeni resim gelince yuva ve yol yeniden cikarilir; simdilik gozle yorum yazilmadi (kroki avlu kurali yeterli, yuva sayisi 9-12 olacak).",
+  "Resim duzeltmesi: yeni resim sonrasi N280 taramasi tekrar."
+ ],
+ "stage8_donus": [
+  "SAHNE OKUMASI: bu harita icin onayli YENI resim henuz baglanmadi (N249 bekleyen v1 / yeni resim); sayfa eski TABLO yuvalariyla (17-24 plaka, eski kroki) uretildi, bu veri yeni resimde gecerli degil.",
+  "Yeni resim gelince yuva ve yol yeniden cikarilir; simdilik gozle yorum yazilmadi (kroki avlu kurali yeterli, yuva sayisi 9-12 olacak).",
+  "Resim duzeltmesi: yeni resim sonrasi N280 taramasi tekrar."
+ ],
+ "stage9_donus": [
+  "SAHNE OKUMASI: bu harita icin onayli YENI resim henuz baglanmadi (N249 bekleyen v1 / yeni resim); sayfa eski TABLO yuvalariyla (17-24 plaka, eski kroki) uretildi, bu veri yeni resimde gecerli degil.",
+  "Yeni resim gelince yuva ve yol yeniden cikarilir; simdilik gozle yorum yazilmadi (kroki avlu kurali yeterli, yuva sayisi 9-12 olacak).",
+  "Resim duzeltmesi: yeni resim sonrasi N280 taramasi tekrar."
+ ],
+ "stage11_donus": [
+  "SAHNE OKUMASI: bu harita icin onayli YENI resim henuz baglanmadi (N249 bekleyen v1 / yeni resim); sayfa eski TABLO yuvalariyla (17-24 plaka, eski kroki) uretildi, bu veri yeni resimde gecerli degil.",
+  "Yeni resim gelince yuva ve yol yeniden cikarilir; simdilik gozle yorum yazilmadi (kroki avlu kurali yeterli, yuva sayisi 9-12 olacak).",
+  "Resim duzeltmesi: yeni resim sonrasi N280 taramasi tekrar."
+ ],
+ "stage12_tam": [
+  "SAHNE OKUMASI: bu harita icin onayli YENI resim henuz baglanmadi (N249 bekleyen v1 / yeni resim); sayfa eski TABLO yuvalariyla (17-24 plaka, eski kroki) uretildi, bu veri yeni resimde gecerli degil.",
+  "Yeni resim gelince yuva ve yol yeniden cikarilir; simdilik gozle yorum yazilmadi (kroki avlu kurali yeterli, yuva sayisi 9-12 olacak).",
+  "Resim duzeltmesi: yeni resim sonrasi N280 taramasi tekrar."
+ ],
+ "stage14_donus": [
+  "SAHNE OKUMASI: bu harita icin onayli YENI resim henuz baglanmadi (N249 bekleyen v1 / yeni resim); sayfa eski TABLO yuvalariyla (17-24 plaka, eski kroki) uretildi, bu veri yeni resimde gecerli degil.",
+  "Yeni resim gelince yuva ve yol yeniden cikarilir; simdilik gozle yorum yazilmadi (kroki avlu kurali yeterli, yuva sayisi 9-12 olacak).",
+  "Resim duzeltmesi: yeni resim sonrasi N280 taramasi tekrar."
+ ],
+ "stage16_donus": [
+  "SAHNE OKUMASI: bu harita icin onayli YENI resim henuz baglanmadi (N249 bekleyen v1 / yeni resim); sayfa eski TABLO yuvalariyla (17-24 plaka, eski kroki) uretildi, bu veri yeni resimde gecerli degil.",
+  "Yeni resim gelince yuva ve yol yeniden cikarilir; simdilik gozle yorum yazilmadi (kroki avlu kurali yeterli, yuva sayisi 9-12 olacak).",
+  "Resim duzeltmesi: yeni resim sonrasi N280 taramasi tekrar."
+ ],
+ "stage99_tam": [
+  "SAHNE OKUMASI: bu harita icin onayli YENI resim henuz baglanmadi (N249 bekleyen v1 / yeni resim); sayfa eski TABLO yuvalariyla (17-24 plaka, eski kroki) uretildi, bu veri yeni resimde gecerli degil.",
+  "Yeni resim gelince yuva ve yol yeniden cikarilir; simdilik gozle yorum yazilmadi (kroki avlu kurali yeterli, yuva sayisi 9-12 olacak).",
+  "Resim duzeltmesi: yeni resim sonrasi N280 taramasi tekrar."
  ]
 }
