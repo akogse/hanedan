@@ -28442,13 +28442,26 @@ class Os extends Phaser.Scene {
       t = e.canCallWave() && !e.ended;
     for (let s of this.gates) {
       if ((s.c.setVisible(t && !this.modalOpen && !this.sansAcik && !this.infoCard && !(this.pencereSay > 0)), !t)) continue;
-      let a = e.paths[s.path].at(this.boruYeri(s)),
+      let d0 = this.boruYeri(s),
+        a = e.paths[s.path].at(d0),
         i = e.worldToScreen(a.x, a.y - 30),
         r = Ot(i.x, i.y);
       let gx = Phaser.Math.Clamp(r.x, 70, O - 70),
         gy = Phaser.Math.Clamp(r.y, 196, w - 220);
       // köşelerdeki arayüzün (sol alt kahraman ve büyüler, sağ alt dalga düğmesi) üstüne binmesin; sayı yazısı dahil arada boşluk kalır
-      if ((gx < 620 || gx > O - 600) && gy > w - 390) gy = w - 390;
+      // N275: köşe çakışırsa boru yukarı KALDIRILMAZ (girişi yanlış gösteriyordu); yolun devamında köşe dışında kalan ilk noktaya kayar (hâlâ yolun üstünde)
+      if ((gx < 620 || gx > O - 600) && gy > w - 390) {
+        let bulundu = !1;
+        for (let dd = d0 + 40; dd < d0 + 900 && !bulundu; dd += 40) {
+          let q2 = e.paths[s.path].at(dd),
+            p2 = e.worldToScreen(q2.x, q2.y - 30),
+            r2 = Ot(p2.x, p2.y),
+            x2 = Phaser.Math.Clamp(r2.x, 70, O - 70),
+            y2 = Phaser.Math.Clamp(r2.y, 196, w - 220);
+          if (!((x2 < 620 || x2 > O - 600) && y2 > w - 390)) ((gx = x2), (gy = y2), (bulundu = !0));
+        }
+        if (!bulundu) gy = w - 390;
+      }
       // açık kule/inşa menüsünün üstüne binen boru menü kapanana dek gizlenir (düğmeleri örtüyordu)
       let mn = e.menu?.container;
       if (mn?.active) {
