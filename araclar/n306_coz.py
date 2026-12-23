@@ -35,7 +35,7 @@ if '--ver' in sys.argv:
     for a in sys.argv[sys.argv.index('--ver') + 1:]:
         if a.startswith('--'): break
         i, x, y = a.split(','); pl[int(i) - 1] = (float(x), float(y))
-    b2, h2, o2 = olc(pl); kum = [(i + 1, j + 1) for i in range(len(pl)) for j in range(i + 1, len(pl)) if math.hypot((pl[i][0] - pl[j][0]) / 250.0, (pl[i][1] - pl[j][1]) / 126.0) < 1.0]; print('kum', kum); print('VER bad', b2, 'hud', h2, 'g8h', len(o2), o2[:3], 'exc', olc.exc, 'sert', sert(pl)); sys.exit(0)
+    b2, h2, o2 = olc(pl); kum = [(i + 1, j + 1) for i in range(len(pl)) for j in range(i + 1, len(pl)) if math.hypot((pl[i][0] - pl[j][0]) / 250.0, (pl[i][1] - pl[j][1]) / 126.0) < 1.0]; print('kum', kum); print('BOS', o2); print('VER bad', b2, 'hud', h2, 'g8h', len(o2), o2[:3], 'exc', olc.exc, 'sert', sert(pl)); sys.exit(0)
 for it in range(8):
     if not bad and hud == 0 and not bos and exc <= 0: break
     hedef = bad[:] if bad else list(range(1, len(pl) + 1))

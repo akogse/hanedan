@@ -46,3 +46,8 @@ Sag ortada hayalet+mavi cerceve; sari avlu eski. SORUN (KIRMIZI/SARI): turuncu F
 - h14t G1 (187,638) -> (307,614): yol kenarindan cep icine alindi (doku 51 -> 45), kazanc 39.
 - h09t G2 (2107,110) -> (1771,38) (doku 41): mezar tasi ustunden bos zemine. G1 (1291,782) mezar tasi ustunde KALDI: temiz aday yok (adaylar catlak kaya/mezar tasi/ust sira).
 - h03d G5, h07d G2, h04d G1/G2/G3/G5: doku/engel vetosu ile YENI temiz aday bulunamadi (3d: tek aday doku 79.9; 7d: aday yok; 4d: nehir kayaligi yani yogun, adaylar kayalik/koprubasi/stake ustu). Yesil bu haritalarda DEGISMEDI, engel ustunde: inceleyen karari (G'yi dusurup menzil_disi plakayi birakmak ya da elle konum).
+
+## N308 (h09t, h11t, h15t) sahne okumasi
+- h09t: G2 (1222,314), G3 (522,312), G4 (801,314) px mezar tasi alaninda, bayrak/kale duvarina degmiyor; istem gravestones temizletiyor. Mezar tasi yan yana oldugu icin yatay aralik >=250 dunya br (yigilma kurali).
+- h11t: G8h bosluk kripta/yol catalinin ici; elle aday (547,467) px plakayla ve yol kenariyla ortusuyor, kripta cati (726,416) yesil olamaz: yerlesimle cozulmedi, inceleyen karari gerekir. Plaka 11 kaldirilmis (F kutusu icinde) olarak kaldi.
+- h15t: G1 (735,447) px bahce, cesme ile yanan mancinik enkazi arasi cimen; enkaz temizletiliyor (CLEAR), plaka 6 sag koldan (1021,446) buraya tasindi, G8h 0.

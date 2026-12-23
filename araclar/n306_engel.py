@@ -1,7 +1,7 @@
 # N306: engel ustune dusen yesil daireler icin istemde 'CLEAR' cumlesi (inceleyen karari). Idempotent. Kullanim: python araclar/n306_engel.py
 import os, re, glob, json
 KO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TEK = os.path.join(KO, 'teslim', 'tek')
-ENGEL = {'h09t': {1: 'gravestone'}, 'h03d': {5: 'wrecked catapult and cart debris'}, 'h07d': {1: 'rock and ember debris', 5: 'rim of the green acid pool (the pool itself stays unchanged)', 2: 'dirt road edge (the road course and width stay exactly as they are, clear only the roadside ground next to it)'},
+ENGEL = {'h15t': {1: 'burning catapult wreck debris and charred timbers'}, 'h09t': {1: 'gravestone', 2: 'gravestones', 3: 'gravestones', 4: 'gravestones'}, 'h03d': {5: 'wrecked catapult and cart debris'}, 'h07d': {1: 'rock and ember debris', 5: 'rim of the green acid pool (the pool itself stays unchanged)', 2: 'dirt road edge (the road course and width stay exactly as they are, clear only the roadside ground next to it)'},
          'h04d': {1: 'river-bank rocks', 2: 'river-bank rocks', 3: 'river-bank rocks and stones', 5: 'river-bank rocks and stones'}}
 for h, gs in ENGEL.items():
     p = os.path.join(TEK, h, 'istem.txt'); t = open(p, encoding='utf-8').read(); sayi = 0
