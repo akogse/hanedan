@@ -1,0 +1,14 @@
+{
+ "video": "canli/tablo_stage9_tam_boyali.mp4",
+ "resim": "notlar/inceleme/paket11/s9t_video/1_baslangic_karesi.png",
+ "esik_px": 0.9,
+ "kenar_esik": 0.06,
+ "hucre_px": 48,
+ "kenarli_hucre": 621,
+ "ihlal_hucre": 0,
+ "ihlal_orani": 0.0,
+ "akis_p90_maks_kenarli": 0.839,
+ "akis_p90_ort_kenarli": 0.063,
+ "kutular": [],
+ "durum": "GECTI"
+}
