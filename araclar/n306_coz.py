@@ -27,28 +27,37 @@ def sert(pl):
     return False
 def olc(pl):
     r = BM.tum(T, hk, spots=pl); bad = sorted({b for v in r.values() for b in v['bad']}); hud = sum(v['m3px'] for v in r.values()); bos = DO.g8h(pl, yol, kb, ())
+    olc.exc = sum(max(0, v['span'] - v['band']) for v in r.values())
     return bad, hud, bos
-pl = [sp[i] for i in idx]; bad, hud, bos = olc(pl); print('baslangic: bad', bad, 'hud', hud, 'g8h', len(bos), 'ornek', bos[:3])
+pl = [sp[i] for i in idx]; bad, hud, bos = olc(pl); exc = olc.exc; print('baslangic: bad', bad, 'hud', hud, 'g8h', len(bos), 'ornek', bos[:3])
 log = []
 for it in range(8):
-    if not bad and hud == 0 and not bos: break
+    if not bad and hud == 0 and not bos and exc <= 0: break
     hedef = bad[:] if bad else list(range(1, len(pl) + 1))
+    if bad and exc > 0: pass
     best = None
     for b in hedef:
         base = [p for k, p in enumerate(pl) if k != b - 1]
         # aday: g8h bos yerleri + dar izgara
         cand = list(bos) if bos else []
+        if not cand:
+            ally = [q for c in yol.values() for q in c[::3]]
+            for gx in range(int(min(p[0] for p in sp)) - 200, int(max(p[0] for p in sp)) + 200, 48):
+                for gy in range(int(min(p[1] for p in sp)) - 200, int(max(p[1] for p in sp)) + 200, 48):
+                    dm = min(math.hypot(gx - a, gy - b2_) for a, b2_ in ally)
+                    if 70 < dm < 210 and all(math.hypot(gx - q[0], gy - q[1]) >= 100 for k2, q in enumerate(pl) if k2 != b - 1): cand.append((gx, gy))
+            cand.sort(key=lambda c: math.hypot(c[0] - pl[b - 1][0], c[1] - pl[b - 1][1])); cand = cand[:150]
         if not cand: continue
         for (x, y) in cand:
             if math.hypot(x - pl[b - 1][0], y - pl[b - 1][1]) < 120: continue
-            t = base + [(x, y)]
+            t = list(pl); t[b - 1] = (x, y)
             if sert(t): continue
-            b2, h2, o2 = olc(t)
-            sk = (len(b2) * 1000 + (h2 > 0) * 500 + len(o2), -len(o2))
+            b2, h2, o2 = olc(t); e2 = olc.exc
+            sk = (len(b2) * 1000 + (h2 > 0) * 500 + len(o2), e2)
             if best is None or sk < best[0]: best = (sk, b, (x, y), b2, h2, len(o2))
     if best is None: print('aday yok'); break
     sk, b, xy, b2, h2, no = best
-    if sk[0] >= (len(bad) * 1000 + (hud > 0) * 500 + len(bos)): print('iyilesme yok', best); break
-    pl[b - 1] = xy; log.append((b, xy)); bad, hud, bos = olc(pl); print('adim', it, 'plaka', b, '->', xy, ': bad', bad, 'hud', hud, 'g8h', len(bos))
+    if sk >= (len(bad) * 1000 + (hud > 0) * 500 + len(bos), exc): print('iyilesme yok', best); break
+    pl[b - 1] = xy; log.append((b, xy)); bad, hud, bos = olc(pl); exc = olc.exc; print('adim', it, 'plaka', b, '->', xy, ': bad', bad, 'hud', hud, 'g8h', len(bos))
 print('SONUC bad', bad, 'hud', hud, 'g8h', len(bos), 'hamle', log)
 json.dump(dict(key=key, hamle=[(idx[b - 1] + 1, list(xy)) for b, xy in log], bad=bad, hud=hud, g8h=len(bos)), open(os.path.join(KO, 'notlar', 'inceleme', 'n306', 'coz_%s.json' % key), 'w'))
