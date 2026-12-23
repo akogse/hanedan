@@ -14869,12 +14869,30 @@ var DUNYA_G = { sw: 1536, sh: 1024, cw: 1180, ch: 664, y: 210, x: [356, 0] },
   // dünya haritası menülerin arasına küçülür (yukarıda gökyüzü, aşağıda bulutlar görünür)
   DUNYA_OLCEK = 0.88;
 // derinlikli harita: ChatGPT şablonunda (1536x1024) oyun alanı 900x506, (318,330) konumunda
+// N260 DENEME bayraklari (varsayilan KAPALI = davranis aynen): ?bplus=0.8 (acilis zoom tabani, zc orani; yuva acikligini banda sigdirir + dalga basi kamera turu),
+// ?c1=1 (ince HUD: ust 70, alt 100). localStorage n260-bplus / n260-c1 ile de verilir. n260-secenek dali, onaysiz.
+var N260 = (() => {
+  if (typeof location === "undefined") return { bplus: 0, c1: 0 };
+  let q = new URLSearchParams(location.search),
+    ls = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  return { bplus: +(q.get("bplus") ?? ls("n260-bplus") ?? 0) || 0, c1: +(q.get("c1") ?? ls("n260-c1") ?? 0) || 0 };
+})();
+function n260HudOlcekle(liste, s, alt) {
+  let ay = alt ? w : 0;
+  for (let o of liste) {
+    if (!o || !o.active || o.texture?.key === "vinyet") continue;
+    let ax = o.x > O / 2 ? O : 0;
+    ((o.x = ax + (o.x - ax) * s), (o.y = ay + (o.y - ay) * s));
+    if (o.type === "Zone") o.setSize(o.width * s, o.height * s);
+    else if (o.setScale) o.setScale(o.scaleX * s, o.scaleY * s);
+  }
+}
 var GENIS = { sw: 1536, sh: 1024, cw: 900, ch: 506, x: 318, y: 330 },
   // haritaya göre ön plan seti (sol, sağ, üst, alt)
   GENIS_ON = { 1: ["on_orman_sol", "on_orman_sag", "on_orman_ust", "on_orman_alt"], 2: ["on_orman_sol", "on_orman_sag", "on_orman_ust", "on_orman_alt"], 3: ["on_orman_sol", "on_orman_sag", "on_orman_ust", "on_orman_alt"], 4: ["on_orman_sol", "on_orman_sag", "on_orman_ust", "on_orman_alt"] },
   // ekranda menülerin kapladığı şeritler (oyun alanı aralarına sığar)
-  MENU_UST = 110,
-  MENU_ALT = 150;
+  MENU_UST = N260.c1 ? 70 : 110,
+  MENU_ALT = N260.c1 ? 100 : 150;
 // TEK TABLO harita: oyun alanı, çevresi ve ufku tek resim (yapıştırma, ayna, dolgu yok).
 // Resmin tamamı oyun dünyası; oyun alanı resmin y0..(y0 + sw*9/16) bandı (2304x1296 birim). Yol ve yuvalar bu resme göre ölçüldü.
 // Açılışta resim ekran genişliğini doldurur, oyun alanı menülerin arasına oturur; yukarı kaydırınca ufuk, aşağı kaydırınca ön plan.
@@ -25396,7 +25414,15 @@ class Rs extends Phaser.Scene {
         sigZ = (H - MENU_UST - MENU_ALT) / Math.max(1, y1 - y0),
         kesik = 1 - sigZ / zc,
         // N225: resim yan manzara payli (TB.ex) ise EN UZAK zoom resmin genisligini doldurur (zoom >= ekranGenisligi / (resimGenisligi + 2*ex)): yan duz serit olmaz; ex yoksa eski davranis aynen
-        z0 = kesik <= 0.05 ? zc : Math.max(zc * 0.8, sigZ, TB0?.ex ? W / G.w : 0);
+        z0 = kesik <= 0.05 ? zc : Math.max(zc * 0.8, sigZ, TB0?.ex && !N260.bplus ? W / G.w : 0);
+      // N260 B+: yuva aciklig (en ust kule tepesi T=316 .. en alt plaka +53) banta sigsin diye acilis zoom'u zc*taban'a kadar gevser
+      if (N260.bplus) {
+        let a = 1 / 0,
+          b = -1 / 0;
+        for (let q of this.stage.buildSpots) ((a = Math.min(a, q.y + 22 - 316)), (b = Math.max(b, q.y + 22 + 53)));
+        let zr = (H - MENU_UST - MENU_ALT) / Math.max(1, b - a);
+        ((z0 = Math.min(z0, Math.max(zc * N260.bplus, Math.min(zc, zr)))), (this.n260Bant = [a, b]));
+      }
       // EN YAKIN = doku 1:1 ölçeği: dokunun 1 pikseli = 1 cihaz pikseli (dünya birimi başına doku pikseli / ekran-cihaz piksel oranı)
       let TB = this.stage.tablo,
         dk = this.textures.get(TB.img)?.source?.[0],
@@ -25413,6 +25439,11 @@ class Rs extends Phaser.Scene {
       }
       // yine sığmazsa üst hizalanır: düşmanın girdiği yer üst çubuğun hemen altında görünür, taşan pay alt menünün boş ortasına düşer
       let cy = (y1 - y0) * z0 > H - MENU_UST - MENU_ALT + 1 ? y0 + (H / 2 - MENU_UST) / z0 : (y0 + y1) / 2 + (MENU_ALT - MENU_UST) / 2 / z0;
+      // N260 B+: aciklik banta sigiyorsa bant ortasi; sigmiyorsa en alt plaka alt menunun hemen ustunde (plakalar erisilebilir, ust kafalar ust cubuga girebilir)
+      if (this.n260Bant) {
+        let [a, b] = this.n260Bant;
+        cy = (b - a) * z0 <= H - MENU_UST - MENU_ALT + 1 ? (a + b) / 2 + (MENU_ALT - MENU_UST) / 2 / z0 : b - (H - MENU_ALT) / z0 + H / 2 / z0;
+      }
       (e.setZoom(z0), this.sinirKur(), e.centerOn(re / 2, cy), this.fx.setZoom(z0));
       this.derinlikKur();
       // oyuncunun son seçtiği yakınlık (kayıttan ayrı bir cihaz ayarı)
@@ -27064,8 +27095,25 @@ class Rs extends Phaser.Scene {
     if (t >= this.waves.total) return;
     (this.saveSnapshot(t), this.waves.start(t), this.events.emit("waveStarted", t), this.sfx("wave"));
     if (t === 0 && this.ilkDalgaT == null) this.ilkDalgaT = this.time.now;
+    if (t === 0) this.n260GirisKale();
     if (t === 0 && this.mey && !this.meyDuyuru) ((this.meyDuyuru = !0), this.events.emit("toast", m("mey.basla", { d: meydanYazi(this.stage.id) })));
     if (t === this.mektupDalga && !this.mektupCikti) ((this.mektupCikti = !0), this.time.delayedCall(Phaser.Math.Between(3000, 7000), () => this.mektupGoster()));
+  }
+  // N260 B+: ilk dalga baslarken kamera girisi gosterir, kaleye sulunur, acilis konumuna doner (oyuncu parmagi ekrandaysa atlanir)
+  n260GirisKale() {
+    if (!N260.bplus || !this.genis?.tablo || this.n260Tur || this.input.activePointer?.isDown) return;
+    this.n260Tur = !0;
+    let c = this.cameras.main,
+      z = c.zoom,
+      of = (MENU_ALT - MENU_UST) / 2 / z,
+      home = [c.midPoint.x, c.midPoint.y],
+      P = this.paths[0],
+      gr = (P.pts || []).find((q) => q.x > 60) || P.at(0),
+      ka = this.stage.tablo?.castle || (this.castle ? { x: this.castle.x, y: this.castle.y } : null);
+    if (!gr || !ka) return;
+    c.pan(gr.x + 200, gr.y + of, 650, "Sine.easeInOut", !0);
+    this.time.delayedCall(1000, () => c.pan(ka.x - 200, ka.y - 120 + of, 1100, "Sine.easeInOut", !0));
+    this.time.delayedCall(2500, () => c.pan(home[0], home[1], 800, "Sine.easeInOut", !0));
   }
   canCallWave() {
     return !this.ended && !this.waves.spawning && this.waves.index + 1 < this.waves.total;
@@ -27545,14 +27593,17 @@ class Os extends Phaser.Scene {
     let gizlenince = () => this.scene.isActive() && !this.sonucEkrani && this.openPause();
     this.game.events.on("hidden", gizlenince);
     this.events.once("shutdown", () => this.game.events.off("hidden", gizlenince));
-    (As(this),
-      (this.gates = []),
-      this.buildTopBar(),
-      this.buildGates(),
-      this.buildHeroPanel(),
-      this.buildWaveButton(),
-      this.bindEvents(),
-      this.time.delayedCall(50, () => this.preBattle()));
+    (As(this), (this.gates = []));
+    let h0 = this.children.list.length;
+    this.buildTopBar();
+    let hUst = this.children.list.slice(h0);
+    this.buildGates();
+    h0 = this.children.list.length;
+    (this.buildHeroPanel(), this.buildWaveButton());
+    let hAlt = this.children.list.slice(h0);
+    // N260 C1 (DENEME): mevcut HUD nesneleri ust 70/110, alt 100/150 oraninda kenara dogru olceklenir (yeni asset gelene dek)
+    if (N260.c1) (n260HudOlcekle(hUst, 70 / 110, !1), n260HudOlcekle(hAlt, 100 / 150, !0));
+    (this.bindEvents(), this.time.delayedCall(50, () => this.preBattle()));
   }
   buildTopBar() {
     if (
