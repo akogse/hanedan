@@ -1,3 +1,7 @@
+DUZELTME KURALI (TEK, bu haritada): yalniz asagidaki yuvalar degisir, geri kalan her sey ayni. yuva 2: [1304, -88] -> [1304, 152]; yuva 3: [1576, -94] -> [1576, 166]. Yeni yerler (1304,152) ve (1576,166) iki yesil zehir havuzunun USTUNE denk gelir: havuzlar resimden kaldirilsin, duz zemin olsun, yerlerine plaka cizilsin. Kaldirilan plakalarin eski yerleri (1304,-88), (1576,-94) dogal zemin. Plaka: mevcut plakalarla ayni boyut ve stil. Isaretli: 5_duzeltme_isaretli.png (kirmizi X kaldir, yesil halka yeni yer).
+
+SONRA GENISLETME: duzeltilmis resmi yeni tuvale ortalayip yan kenarlari asagidaki istemle genislet; orta alan duzeltmeden sonraki haliyle pikselpiksel ayni kalir.
+
 stage7_donus - GENISLETME ISTEMI
 Eklenen resim 1 (1_onayli_resim.png, 1536x1024) bir mobil kule savunma oyununun ONAYLI savas haritasidir. Resim 2 (2_sablon_yeni_tuval.png, 1960x1024) ayni resmin yeni tuvalde ORTALANMIS halidir; sol ve sag 212 px SEFFAF/BOS (2b_sablon_isaretli.png: bos yanlar magenta). Resim 3 (3_yan_kirpma_referansi.png) onayli resmin sol (solda) ve sag (sagda) kenar seritleridir: doku ve renk referansi.
 GOREV: Resim 2'yi 1960x1024 px tek PNG olarak tamamla. YALNIZ SOL VE SAG KENAR boyanir. ORTA ALAN (onayli resim) PIKSEL PIKSEL AYNI kalir: orada hicbir sey degistirilmez, yeniden cizilmez, kaydirilmaz, olceklenmez. Ust ve alt kenara dokunma.

@@ -1,0 +1,119 @@
+{
+ "harita": "stage14_tam",
+ "yuva_mevcut": 12,
+ "yuva_yeni": 11,
+ "mevcut": {
+  "bad": {
+   "844x390": [],
+   "667x375": [],
+   "1050x450": []
+  },
+  "m3": {
+   "844x390": 45.2,
+   "667x375": 0.0,
+   "1050x450": 80.8
+  }
+ },
+ "yeni": {
+  "bad": {
+   "844x390": [],
+   "667x375": [],
+   "1050x450": []
+  },
+  "m3": {
+   "844x390": 0.0,
+   "667x375": 0.0,
+   "1050x450": 0.0
+  }
+ },
+ "hareket": [
+  {
+   "no": 1,
+   "eski": [
+    186,
+    -42
+   ],
+   "yeni": [
+    246,
+    578
+   ]
+  },
+  {
+   "no": 2,
+   "eski": [
+    931,
+    15
+   ],
+   "yeni": [
+    631,
+    695
+   ]
+  },
+  {
+   "no": 3,
+   "eski": [
+    604,
+    108
+   ],
+   "yeni": null
+  }
+ ],
+ "g8h_bos_aday": {
+  "mevcut": 33,
+  "yeni": 0
+ },
+ "kapsama": {
+  "mevcut": 0.701,
+  "yeni": 0.641
+ },
+ "yuvalar_yeni_dunya": [
+  [
+   246,
+   578
+  ],
+  [
+   631,
+   695
+  ],
+  [
+   237,
+   187
+  ],
+  [
+   957,
+   226
+  ],
+  [
+   616,
+   281
+  ],
+  [
+   243,
+   418
+  ],
+  [
+   978,
+   425
+  ],
+  [
+   616,
+   538
+  ],
+  [
+   1593,
+   532
+  ],
+  [
+   1310,
+   615
+  ],
+  [
+   1032,
+   662
+  ]
+ ],
+ "gx": 397,
+ "asama": "ONAYLI resim (h14t, tablo_stage14_tam_boyali), VIDEOLU",
+ "karar": "DUZELTME + E (birlesik ZIP)",
+ "kaldirilacak_nesne": "Yeni yerler (246,578), (631,695) kaya/kuru ot kenarinda: tas ve bitki parcalari kaldirilsin, duz zemin olsun. Yuva 3 (604,108) kaldirilir (yeri dogal zemin). Video maskesi yeni yerlerle ortusmez (<%1)."
+}

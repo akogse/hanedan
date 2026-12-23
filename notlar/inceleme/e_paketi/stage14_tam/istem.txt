@@ -1,3 +1,7 @@
+DUZELTME KURALI (TEK, bu haritada): yalniz asagidaki yuvalar degisir, geri kalan her sey ayni. yuva 1: [186, -42] -> [246, 578]; yuva 2: [931, 15] -> [631, 695]; yuva 3: [604, 108] -> KALDIR (yeri dogal zemin). Yeni yerler (246,578), (631,695) kaya/kuru ot kenarinda: tas ve bitki parcalari kaldirilsin, duz zemin olsun. Yuva 3 (604,108) kaldirilir (yeri dogal zemin). Video maskesi yeni yerlerle ortusmez (<%1). Plaka: mevcut plakalarla ayni boyut ve stil. Isaretli: 5_duzeltme_isaretli.png (kirmizi X kaldir, yesil halka yeni yer).
+
+SONRA GENISLETME: duzeltilmis resmi yeni tuvale ortalayip yan kenarlari asagidaki istemle genislet; orta alan duzeltmeden sonraki haliyle pikselpiksel ayni kalir.
+
 stage14_tam - GENISLETME ISTEMI
 Eklenen resim 1 (1_onayli_resim.png, 1536x1024) bir mobil kule savunma oyununun ONAYLI savas haritasidir. Resim 2 (2_sablon_yeni_tuval.png, 1960x1024) ayni resmin yeni tuvalde ORTALANMIS halidir; sol ve sag 212 px SEFFAF/BOS (2b_sablon_isaretli.png: bos yanlar magenta). Resim 3 (3_yan_kirpma_referansi.png) onayli resmin sol (solda) ve sag (sagda) kenar seritleridir: doku ve renk referansi.
 GOREV: Resim 2'yi 1960x1024 px tek PNG olarak tamamla. YALNIZ SOL VE SAG KENAR boyanir. ORTA ALAN (onayli resim) PIKSEL PIKSEL AYNI kalir: orada hicbir sey degistirilmez, yeniden cizilmez, kaydirilmaz, olceklenmez. Ust ve alt kenara dokunma.

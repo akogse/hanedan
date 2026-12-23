@@ -47,3 +47,54 @@ h09 (stage9_tam) ve s7 (stage7_tam) videolu: plaka tasinir/kaldirilirsa canli vi
 
 ## Birlesik ZIP icerigi
 `h09_e_duzeltme.zip`, `s7_e_duzeltme.zip`: 1 onayli resim, 2 sablon (orta duzeltilmemis), 2b isaretli sablon, 3 yan kirpma referansi, 5_duzeltme_isaretli.png (kirmizi X, yesil halka), 4_istem.txt (ustte TEK duzeltme kurali, altta genisletme istemi). Donus kontrolu: `e_orta_kontrol.py` plaka tasinan bolgelerde fark verir; esigi o yerler icin elle degerlendirin.
+
+# N266 GUNCELLEME: kalan yuvalar icin duzeltme onerisi (B+ 0,8 + E)
+
+Arac: `araclar/duzeltme2_genel.py <anahtar> [--yasak "x0,y0,x1,y1;..."] [--maske canli/..._maske.png]` (TABLO spots/paths/castle; en kucuk tasima; kurallar: B+ madde 1 (3 ekran) + madde 3 (kale alt HUD), yakin_mi (SERT N249 dikey + elips), yola >=72 px, kale kutusu/yasak/video maskesi disinda, yuva >= 9, G8h olcumu). Her harita `duzeltme_paketi_2/<harita>/oneri.json` (+ isaretli resim).
+
+| harita | asama | karar | yuva (mevcut -> yeni) | madde 1 sonra (844/667/1050) | madde 3 sonra | G8h bos aday (mevcut -> yeni) | kapsama (mevcut -> yeni) |
+|---|---|---|---|---|---|---|---|
+| stage7_donus | ONAYLI resim (s7d, gelen/harita07_donus.png), videosuz | DUZELTME + E (birlesik ZIP) | 10 -> 10 | - / - / - | 0.0 | 15 -> 4 | 0.389 -> 0.366 |
+| stage14_tam | ONAYLI resim (h14t, tablo_stage14_tam_boyali), VIDEOLU | DUZELTME + E (birlesik ZIP) | 12 -> 11 | - / - / - | 0.0 | 33 -> 0 | 0.701 -> 0.641 |
+| stage5_tam | ONAYLI resim (h05t, boyali), VIDEOLU | YUVA TASIMAYLA COZULMEZ | 9 -> 9 | - / - / - | 0.0 | 3 -> 236 | 0.415 -> 0.322 |
+| stage3_donus | KROKI (plakaBoyali degil; kroki spec) | KROKI KOLU SPEC DEGISIKLIGI (ZIP degil) | 13 -> 13 | - / - / - | 0.0 | 0 -> 0 | 0.704 -> 0.701 |
+| stage9_donus | KROKI (plakaBoyali degil; kroki spec) | KROKI KOLU SPEC DEGISIKLIGI (ZIP degil) | 17 -> 16 | - / - / - | 0.0 | 0 -> 0 | 0.686 -> 0.597 |
+| stage11_donus | KROKI (plakaBoyali degil; kroki spec) | KROKI KOLU SPEC DEGISIKLIGI (ZIP degil) | 19 -> 17 | - / - / - | 0.0 | 0 -> 0 | 0.809 -> 0.792 |
+| stage16_donus | KROKI (plakaBoyali degil; kroki spec) | KROKI KOLU SPEC DEGISIKLIGI (ZIP degil) | 21 -> 19 | - / - / - | 0.0 | 0 -> 0 | 0.697 -> 0.821 |
+| stage99_tam | KROKI (plakaBoyali degil; kroki spec) | KROKI KOLU SPEC DEGISIKLIGI (ZIP degil) | 24 -> 21 | - / - / - | 0.0 | 0 -> 0 | 0.724 -> 0.743 |
+| stage8_donus | KROKI (plakaBoyali degil; kroki spec) | KROKI KOLU SPEC DEGISIKLIGI (ZIP degil) | 19 -> 18 | - / - / - | 0.0 | 0 -> 0 | 0.738 -> 0.695 |
+
+Not (stage5_tam): tablo yalniz bilgi icin; hareket listesi UYGULANMAMALI (karar: yuva tasimayla cozulmez).
+
+## Boyali (ONAYLI) haritalar: birlesik ZIP
+- `stage7_donus_e_duzeltme.zip` (s7d, videosuz): yuva 2 (1304,-88)->(1304,152), yuva 3 (1576,-94)->(1576,166): iki yesil havuzun ustu; ressama "havuzlar kaldirilsin, duz zemin, plaka cizilsin". G8h bos aday 15 -> 4, kapsama 0,389 -> 0,366.
+- `stage14_tam_e_duzeltme.zip` (h14t, VIDEOLU): yuva 1 (186,-42)->(246,578), yuva 2 (931,15)->(631,695), yuva 3 (604,108) KALDIR -> 11 yuva. Yeni yerler video maskesiyle ortusmez.
+- `h09_e_duzeltme.zip`, `s7_e_duzeltme.zip`: onceki rapor.
+- `stage5_tam`: duzeltme ZIP YOK (cozum yuva tasima degil); standart E ZIP kullanilabilir ama madde 3 acik: karar bekliyor.
+
+## Kroki asamasindaki haritalar: kroki kolu SPEC DEGISIKLIGI listesi (ZIP degil)
+Bu haritalar `plakaBoyali` degil (kroki yuva spec`i). Degisiklik dunya koordinatinda (1536 px degil), eski -> yeni. Yuva sayisi 13-24 (N227 12 sinirinin ustu: kroki asamasi, spec yeniden tasarlanirken gozetilmeli).
+- **stage3_donus** (13 -> 13; B+ sonrasi kalan yuva yok): yuva 2: [186, 464] -> [246, 864]; yuva 12: [1566, 440] -> [1366, 980]
+- **stage9_donus** (17 -> 16; B+ sonrasi kalan yuva yok): yuva 14: [1446, 297] -> KALDIR
+- **stage11_donus** (19 -> 17; B+ sonrasi kalan yuva yok): yuva 3: [318, 446] -> KALDIR; yuva 7: [786, 470] -> KALDIR
+- **stage16_donus** (21 -> 19; B+ sonrasi kalan yuva yok): yuva 4: [330, 300] -> KALDIR; yuva 5: [702, 1104] -> [582, 1084]; yuva 7: [762, 360] -> [562, 440]; yuva 9: [990, 300] -> [790, 780]; yuva 13: [1218, 348] -> KALDIR; yuva 16: [1506, 324] -> [1706, 424]
+- **stage99_tam** (24 -> 21; B+ sonrasi kalan yuva yok): yuva 2: [246, 275] -> KALDIR; yuva 5: [534, 299] -> [734, 699]; yuva 9: [834, 323] -> KALDIR; yuva 12: [1206, 347] -> KALDIR; yuva 16: [1578, 359] -> [1778, 419]; yuva 19: [1758, 251] -> [2058, 451]
+- **stage8_donus** (19 -> 18; B+ sonrasi kalan yuva yok): yuva 5: [342, 188] -> KALDIR; yuva 6: [558, 260] -> [858, 940]; yuva 8: [798, 248] -> [1098, 888]; yuva 17: [1650, 320] -> [1590, 360]
+
+s9d ([14] @1050) ve s11d ([3,8] @1050) onerileri yukarida: kroki koluna aktarilacak (s9d: yuva 14 kaldir; s11d: yuva 3 ve 7 kaldir, kapsama 0,81 -> 0,79).
+
+## Yeni resimler baglaninca kapananlar (h08t, h12t, h14d_v2)
+stage8_tam / stage12_tam / stage14_donus eski yuvalari yerine bekleyen v1/v2 resimleri baglaninca B+ + E ile mevcut (duzeltmesiz) plaka setiyle ve duzeltme_paketi_1 setiyle madde 1 ve 3 TEMIZ (3 ekran): teyit edildi (yukaridaki ilk tablo). Duzeltme gerekmez, standart E ZIP.
+
+## Video / maske kontrolu (plaka bolgesi videoyla cakisir mi)
+Yontem: `canli/tablo_<img>_maske.png` alfa kanali (>128 = canli katman gorunur), harita dunyasina (G) oturtulur, plaka elipsi (135x70 birim) icinde canli alan orani. Maske statiktir (video kareleri degisir ama maske degismez): cakisma varsa TUM karelerde plaka bolgesinde video gorunur.
+
+| harita (videolu) | maske canli alan | MEVCUT plaka elipslerinde canli oran | duzeltme sonrasi yeni yerlerde | sonuc |
+|---|---|---|---|---|
+| stage9_tam (h09) | %14 | 0 (11 yuvanin hepsi) | 0, 0 | SORUN YOK: plaka bolgeleri maske disinda; video yeniden yapilmaz |
+| stage7_tam (s7) | %9 | 0 (11 yuvanin hepsi) | yeni yer yok (yuva 1,2 kaldirilir) | SORUN YOK |
+| stage14_tam (h14t) | %18 | 0 (12 yuvanin hepsi) | 0,0 (yeni yerler 246,578 ve 631,695); ilk aday (724,828) %64 cakisiyordu: araca maske kapisi eklendi, elendi | SORUN YOK (yalniz maskeli aday secimi) |
+| stage5_tam (h05t) | %11 | 0 (9 yuvanin hepsi) | duzeltme yok | SORUN YOK |
+
+Sonuc: videolu 4 haritada (h09, s7, h14t, h05t) plaka bolgeleri video maskesinin DISINDA; plaka tasima/kaldirma videoyu yeniden yapmayi gerektirmez. (stage7_tam eski kayit `stage7_tam` degil `stage7_tam_boyali` maskesi kullanildi.)
+

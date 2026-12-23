@@ -1,0 +1,110 @@
+{
+ "harita": "stage7_donus",
+ "yuva_mevcut": 10,
+ "yuva_yeni": 10,
+ "mevcut": {
+  "bad": {
+   "844x390": [
+    2,
+    3
+   ],
+   "667x375": [],
+   "1050x450": []
+  },
+  "m3": {
+   "844x390": 0.0,
+   "667x375": 0.0,
+   "1050x450": 0.0
+  }
+ },
+ "yeni": {
+  "bad": {
+   "844x390": [],
+   "667x375": [],
+   "1050x450": []
+  },
+  "m3": {
+   "844x390": 0.0,
+   "667x375": 0.0,
+   "1050x450": 0.0
+  }
+ },
+ "hareket": [
+  {
+   "no": 2,
+   "eski": [
+    1304,
+    -88
+   ],
+   "yeni": [
+    1304,
+    152
+   ]
+  },
+  {
+   "no": 3,
+   "eski": [
+    1576,
+    -94
+   ],
+   "yeni": [
+    1576,
+    166
+   ]
+  }
+ ],
+ "g8h_bos_aday": {
+  "mevcut": 15,
+  "yeni": 4
+ },
+ "kapsama": {
+  "mevcut": 0.389,
+  "yeni": 0.366
+ },
+ "yuvalar_yeni_dunya": [
+  [
+   976,
+   -25
+  ],
+  [
+   1304,
+   152
+  ],
+  [
+   1576,
+   166
+  ],
+  [
+   818,
+   110
+  ],
+  [
+   1034,
+   328
+  ],
+  [
+   1484,
+   290
+  ],
+  [
+   267,
+   455
+  ],
+  [
+   586,
+   526
+  ],
+  [
+   749,
+   766
+  ],
+  [
+   1038,
+   879
+  ]
+ ],
+ "gx": 397,
+ "asama": "ONAYLI resim (s7d, gelen/harita07_donus.png), videosuz",
+ "karar": "DUZELTME + E (birlesik ZIP)",
+ "kaldirilacak_nesne": "Yeni yerler (1304,152) ve (1576,166) iki yesil zehir havuzunun USTUNE denk gelir: havuzlar resimden kaldirilsin, duz zemin olsun, yerlerine plaka cizilsin. Kaldirilan plakalarin eski yerleri (1304,-88), (1576,-94) dogal zemin."
+}
