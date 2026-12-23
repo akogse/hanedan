@@ -103,8 +103,12 @@ def g8e_olc(S, V, yol):
         oran[k] = round(dis / max(1, DK.uzun(c)), 2)
     return dict(yeni_kol=yeni, tam_disi_oran=oran, uygun=bool(yeni) or max(oran.values()) >= 0.25)
 
+def KG(S):
+    """N274 G10c: etkin kale boyu = kale_g * kale_buyutme (spec; kesin deger oyun-testi h02 olcumunden)"""
+    return S.get('kale_g', 440) * S.get('kale_buyutme', 1.0)
+
 def kale_kutu(S):
-    ax, ay = S['ankraj']; G = S.get('kale_g', 440)
+    ax, ay = S['ankraj']; G = KG(S)
     kb = (ax - 0.115 * G, ay - 0.915 * G, ax + 0.885 * G, ay + 0.085 * G); avlu = (kb[0], ay - 0.30 * G, kb[2], kb[3])
     return kb, avlu
 
@@ -114,9 +118,9 @@ AVLU_DOLULUK, AVLU_KAPI_W, AVLU_KAPI_TOL_PX = 0.80, 90.0, 20.0   # N272: kale av
 AVLU_DARALMA = 120.0   # yol son 120 birimde kapi bandina (AVLU_KAPI_W) lineer daralir (yalniz kroki cizimi)
 AVLU_ARKA, AVLU_ON = -0.03, 0.18   # arka sur = kutu ustu + ARKA*G ; on sur = kutu tabani + ON*G
 def avlu_poligon(S, yol):
-    kb, _ = kale_kutu(S); G = S.get('kale_g', 440); ax, ay = S['ankraj']
+    kb, _ = kale_kutu(S); G = KG(S); ax, ay = S['ankraj']
     cx = (kb[0] + kb[2]) / 2; iw = G / AVLU_DOLULUK; x0, x1 = cx - iw / 2, cx + iw / 2
-    y0 = kb[1] + AVLU_ARKA * G; y1 = kb[3] + AVLU_ON * G   # N271 sahne okumasi: arka sur sprite kulelerinin USTUNDE (kule duvara girmesin), on sur tabanin onunde; kapi kose yakininda kalmasin
+    y0 = kb[1] + S.get('avlu_arka', AVLU_ARKA) * G; y1 = kb[3] + AVLU_ON * G   # N271 sahne okumasi: arka sur sprite kulelerinin USTUNDE (kule duvara girmesin), on sur tabanin onunde; kapi kose yakininda kalmasin
     poly = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
     ic = lambda e: x0 - 2 <= e[0] <= x1 + 2 and y0 - 2 <= e[1] <= y1 + 2 and min(abs(e[0] - x0), abs(e[0] - x1), abs(e[1] - y0), abs(e[1] - y1)) < 2
     if yol and all(ic(c[-1]) for c in yol.values()):   # yol zaten kapiya cekilmis
@@ -171,7 +175,7 @@ def kale_mesafe_fn(S, V):
     """N246 (5b): kale sprite'inin OPAK piksellerine uzaklik (px) haritasi; plaka dikdortgeni icin en kucuk uzaklik. spec kale_kutu_gevsek_px ile kullanilir."""
     import numpy as np
     from scipy import ndimage
-    kb, _ = kale_kutu(S); G = S.get('kale_g', 440); anahtar = (S.get('kale_g', 440), V.get('kale_hava'), tuple(S['ankraj']))
+    kb, _ = kale_kutu(S); G = KG(S); anahtar = (KG(S), V.get('kale_hava'), tuple(S['ankraj']))
     if anahtar not in _KALE_DT:
         spr, _n = kale_sprite(V, G); sz = round(G * KT0); a = np.array(spr.resize((sz, sz), Image.LANCZOS).getchannel('A')) > 40
         ox, oy = P(kb[0], kb[1]); m = np.zeros((CH, CW), bool); x0, y0 = round(ox), round(oy)
@@ -243,7 +247,7 @@ def yerlestir(S, V, kat, yol, kb, tohum=7):
     return sec, len(cand)
 
 def dd_yap(S, V, yol, spots):
-    G = S.get('kale_g', 440); kx = None
+    G = KG(S); kx = None
     if S.get('alan_kale_say'): kb, _ = kale_kutu(S); kx = (kb[0], kb[2])   # N211: alan olcusu kale kutusu x-kapsamini da sayar
     esik = {}
     if S.get('g8b_alan_esik') is not None: esik['alan'] = S['g8b_alan_esik']
@@ -583,7 +587,7 @@ def kroki_ciz(S, V, kat, yol, spots, kb, avlu, acikla=False):
     if av['yon'] in ('sol', 'sag'): d.line((kx, ky - kw, kx, ky + kw), fill=(120, 80, 40), width=7)
     else: d.line((kx - kw, ky, kx + kw, ky), fill=(120, 80, 40), width=7)
     d.ellipse((kx - 5, ky - 5, kx + 5, ky + 5), fill=(255, 40, 40))
-    spr, _ = kale_sprite(V, S.get('kale_g', 440)); G = S.get('kale_g', 440)
+    spr, _ = kale_sprite(V, KG(S)); G = KG(S)
     sz = round(G * KT); spr = spr.resize((sz, sz), Image.LANCZOS); a = spr.getchannel('A').point(lambda v: int(v * 0.6)); spr.putalpha(a)
     im = im.convert('RGBA'); im.alpha_composite(spr, (round(P(kb[0], kb[1])[0]), round(P(kb[0], kb[1])[1]))); im = im.convert('RGB'); d = ImageDraw.Draw(im)
     im = serit_tara(im, acikla); d = ImageDraw.Draw(im)
@@ -652,7 +656,7 @@ Yöntem (N190/N192): resmi kurala boğmuyoruz. Kroki YALNIZ yaklaşık güzergâ
 
 def oku_tr(S, V, h, tur, ad_tr, r, dosya_sprite):
     g = r['g8']; return f"""# Paket {h}. harita ({tur}) - OKU
-Yer: **{ad_tr}** ({'ilk ziyaret' if tur == 'tam' else 'dönüş'}); hava/an: {V['an_tr']}. Kale sprite: `{dosya_sprite}` (G={S.get('kale_g', 440)}, ankraj {S['ankraj']}).
+Yer: **{ad_tr}** ({'ilk ziyaret' if tur == 'tam' else 'dönüş'}); hava/an: {V['an_tr']}. Kale sprite: `{dosya_sprite}` (G={KG(S)}, ankraj {S['ankraj']}).
 - Hikâye (tek cümle): {V['tek_cumle_tr']}
 - ODAK: {V['odak_tr']}  İkincil: {' / '.join(V['ikincil_tr'])}
 - Dosyalar: `kroki_1536_arazi.png` (kılavuz), `kroki_aciklamali.png` (açıklamalı, insan için), `kale_referans.png`, `stil_plaka_yol_s8t.jpg`, `atmosfer_1536.jpg`, `istem.md` (EN istem + TR özet), `olcum.json`, `duzen.json`.
@@ -915,7 +919,7 @@ def uret(ad, olc_only=False, zorla=False):
     kl = os.path.join(CIKTI, ad); os.makedirs(kl, exist_ok=True)
     kroki_ciz(S, V, kat, yol, spots, kb, avlu).save(os.path.join(kl, 'kroki_1536_arazi.png'))
     kroki_ciz(S, V, kat, yol, spots, kb, avlu, True).save(os.path.join(kl, 'kroki_aciklamali.png'))
-    spr, sf = kale_sprite(V, S.get('kale_g', 440)); spr.save(os.path.join(kl, 'kale_referans.png'))
+    spr, sf = kale_sprite(V, KG(S)); spr.save(os.path.join(kl, 'kale_referans.png'))
     shutil.copy(os.path.join(CIKTI, '11c1c', 'stil_plaka_yol_s8t.jpg'), os.path.join(kl, 'stil_plaka_yol_s8t.jpg'))
     mevcut = os.path.join(KOK, 'assets', f'harita_stage{h}_{"donus" if tur == "donus" else "tam"}.webp')
     Image.open(mevcut).convert('RGB').resize((1536, 1024), Image.LANCZOS).save(os.path.join(kl, 'atmosfer_1536.jpg'), quality=88)
@@ -925,7 +929,7 @@ def uret(ad, olc_only=False, zorla=False):
     V = dict(V, yer_en=V.get('yer_en') or ad_en)
     open(os.path.join(kl, 'istem.md'), 'w', encoding='utf-8').write(istem_en(S, V, kat, h, tur, ad_en, V.get('yol_en', S['yol_en']), len(spots), onceki))
     open(os.path.join(kl, 'OKU.md'), 'w', encoding='utf-8').write(oku_tr(S, V, h, tur, ad_tr, r, sf))
-    json.dump(dict(yol={k: [[round(x, 1), round(y, 1)] for x, y in c] for k, c in yol.items()}, yuvalar=spots, ankraj=S['ankraj'], kale=S.get('kale_g', 440), kale_sprite=sf, tuval=TUVAL), open(os.path.join(kl, 'duzen.json'), 'w'), ensure_ascii=False)
+    json.dump(dict(yol={k: [[round(x, 1), round(y, 1)] for x, y in c] for k, c in yol.items()}, yuvalar=spots, ankraj=S['ankraj'], kale=KG(S), kale_sprite=sf, tuval=TUVAL), open(os.path.join(kl, 'duzen.json'), 'w'), ensure_ascii=False)
     json.dump(r, open(os.path.join(kl, 'olcum.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for b in sefer_bolumleri(h, tur):
         json.dump({str(b): [[[round(x), round(y)] for x, y in c] for c in yol.values()]}, open(os.path.join(kl, f'yol_{b}.json'), 'w'))
