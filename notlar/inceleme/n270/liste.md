@@ -72,3 +72,10 @@ Maske notu: stage7_tam/7_donus/5/6 sol-sag ayak/sancak duvarlari sikilastirildi,
 tamam: stage2_tam, stage3_tam, stage4_tam, stage7_tam, stage7_donus, stage6_donus, stage9_tam, stage10_donus, stage13_tam, stage13_donus, stage14_tam
 duzeltildi (sag kuyruk kirpildi, kaya/agac disarida): stage11_tam, stage10_tam (kirmizi agac), stage15_tam
 sorunlu (kenar >3 px olabilir, ince elle cizim gerek): stage5_tam (alcak duvar seridi gevsek), stage6_tam (kaba), stage2_donus (sol ust lob), stage15_donus (avlu zemininde leke), stage4_donus (sag kuyruk)
+
+## Goz kontrolu (3. tur, 1:1 baktim: onsur_kontrol.jpg = 2x doku 1:1 kirpma, cizgi bindirilmis)
+Ikinci turdaki "tamam" yargisi kucuk montajdan verilmisti, gecersiz. Bu turda 5 sorunlu + 8 gevsek harita (5,6,2d,15d,4d,10d,10t,11,14,15t,13t,13d,9,6d,4t) elle cokgen (sur kenarina yakin noktalar, 1:1 kirpma) + GrabCut +-4 px bant ile yeniden cizildi; sonra her harita 1:1 acilip bakildi.
+tamam (1:1 baktim): stage3_tam, stage4_tam, stage5_tam, stage6_tam, stage7_tam, stage7_donus, stage6_donus, stage9_tam, stage10_tam, stage10_donus, stage11_tam, stage14_tam, stage15_tam, stage15_donus, stage4_donus, stage13_tam, stage13_donus, stage2_donus (ust sol kose ~4 px tasma)
+sorunlu: stage2_tam (sag ve sol sur tepelerinde dis dis (merlon) yer yer 6-8 px kesik/tasma; polygon yukari cekince bosluk birakiyor, dis dis elle kontur gerek)
+Sonuc: 18 / 19 tamam, 1 sorunlu. Maske kapi kanatlari: stage2_donus kanatlar maskede yok (giris acik gorunur); stage2_tam kanat maskede (resimde aralik).
+Not: "tamam" = gozle +-3 mantiksal px (+-6 doku px) icinde; kenar hatasi px sutunu Canny proxy'sidir, 1:1 goz kontrolu yerine gecmez.

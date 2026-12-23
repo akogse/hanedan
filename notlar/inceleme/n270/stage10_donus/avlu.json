@@ -217,18 +217,18 @@
   "kenar_hatasi_px_elle_poligon": 0.95,
   "dosya": "assets/tablo_stage10_donus_onsur.webp",
   "px_kutu": [
-   1114,
-   284,
-   347,
-   177
+   1108,
+   264,
+   343,
+   212
   ],
-  "dunya_x": 1800.8,
-  "dunya_y": 292.6,
-  "dunya_w": 650.6,
-  "dunya_h": 332.0,
+  "dunya_x": 1789.5,
+  "dunya_y": 255.1,
+  "dunya_w": 643.1,
+  "dunya_h": 397.6,
   "doku_px": [
-   694,
-   354
+   686,
+   424
   ],
   "derinlik_not": "kale ve dusmanin USTUNE (depth > kale), video maskesinin ALTINA/USTUNE gore arka planla ayni konum",
   "kapi_agzi": "maskeden cikarilmis (kapi acik)"
