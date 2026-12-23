@@ -10,3 +10,7 @@
 | 6. G8h | ISTISNA | madde 6 G8h istisna ONAYLI: kripta catisi yuva alamaz (G8h bos yer kripta catisinda); bot 3/3 kale 30/30 / ham bulgu: iki kol arasi bos yuva yeri 37 aday, ornek [(619, 447), (619, 471), (643, 423)] |
 | 7. E kenar uzatma | YESIL | E bagli: 3:2, genis_resim 399.4; e_sablon_kok stage11_tam OK 0.989 |
 | 8. istek/isaretli resim + istem.txt | YESIL | [ko10/teslim/tek/h11t] YESIL: istem 7 bolum, renk katmanlari {'kirmizi': 2324, 'mavi': 5313, 'sari': 1928, 'turuncu': 2147}, kirmizi X 1 (hepsi eslesti + doldur), FORBIDDEN en sonda |
+
+## Istisna / gerekce notlari (N309)
+- Madde 1 (kol C n303 --bot, kol B son yerlesim botu): 3 tohum normal gecti, kale 30/30 x3, yer kacagi 0, yer kaynakli kale hasari 0; madde 6 G8h ISTISNA onayli: kripta catisi yuva alamaz. Kural: 3 tohum normal + yer sizintisi 0 + kale >=%70.
+- ZIP yalniz ChatGPT girdileri (png/jpg + istem.txt); bu rapor ZIP disinda.

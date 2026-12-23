@@ -16,6 +16,10 @@ for h in sys.argv[1:]:
     r = subprocess.run([sys.executable, '-X', 'utf8', '-E', os.path.join(T270, 'araclar', 'n303_kontrol.py'), h, '--paket', d, '--yuva', yf, '--rapor', rap] + (['--bot'] + os.environ['BOT'].split() if os.environ.get('BOT') and h in os.environ.get('BOTH', '').split() else []), cwd=T270, capture_output=True, text=True, timeout=900)
     print(h, 'cikis', r.returncode); print((r.stdout + r.stderr)[-1800:])
     if os.path.exists(rap):
+        try:
+            _n = json.load(open(os.path.join(KO, 'notlar', 'inceleme', 'n306', 'istisna_notlari.json'), encoding='utf-8')).get(h)
+            if _n: open(rap, 'a', encoding='utf-8').write('\n## Istisna / gerekce notlari (N309)\n- Madde 1 (kol C n303 --bot, kol B son yerlesim botu): %s. Kural: 3 tohum normal + yer sizintisi 0 + kale >=%%70.\n- ZIP yalniz ChatGPT girdileri (png/jpg + istem.txt); bu rapor ZIP disinda.\n' % _n)
+        except Exception as _e: print('not eklenemedi', _e)
         z = zipfile.ZipFile(os.path.join(TEK, h + '.zip'), 'w', zipfile.ZIP_DEFLATED)
         for f in sorted(os.listdir(d)):
             if f.lower().endswith(('.png', '.jpg', '.jpeg')) or f == 'istem.txt': z.write(os.path.join(d, f), h + '/' + f)

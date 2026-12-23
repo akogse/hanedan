@@ -10,3 +10,7 @@
 | 6. G8h | YESIL | iki kol arasinda bos yuva yeri yok |
 | 7. E kenar uzatma | YESIL | E bagli: 3:2, genis_resim 399.4; e_sablon_kok stage10_donus ATLA None KAYNAK YOK: gelen/ icinde onayli resim yok; TABLO asset onayli kabul edildi (kok dogrulanamaz) |
 | 8. istek/isaretli resim + istem.txt | YESIL | [ko10/teslim/tek/h10d] YESIL: istem 6 bolum, renk katmanlari {'mavi': 5198, 'sari': 1354, 'turuncu': 2495}, kirmizi X 0 (hepsi eslesti + doldur), FORBIDDEN en sonda |
+
+## Istisna / gerekce notlari (N309)
+- Madde 1 (kol C n303 --bot, kol B son yerlesim botu): 3 tohum normal gecti, kale 24/26/26 of 28, yer kacagi 0, yer kaynakli kale hasari 0, ucan kacak 4; madde 4 F-yol sonu 28 px dE 2.0 YESIL. Kural: 3 tohum normal + yer sizintisi 0 + kale >=%70.
+- ZIP yalniz ChatGPT girdileri (png/jpg + istem.txt); bu rapor ZIP disinda.

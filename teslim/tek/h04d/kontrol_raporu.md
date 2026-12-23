@@ -10,3 +10,7 @@
 | 6. G8h | YESIL | iki kol arasinda bos yuva yeri yok |
 | 7. E kenar uzatma | YESIL | E ayni istemde (ZIP ONCESI modu): EXTEND THE FRAME + 1_sablon + 2_kenar_referansi var; SIFT kok assert GECTI: oran 0.976 olcek 0.7829 (beklenen 0.783) kayma [166.7, 111.1]; genis_resim/3:2 kontrolu RESIM SONRASI (--e-modu=sonra) |
 | 8. istek/isaretli resim + istem.txt | YESIL | [ko10/teslim/tek/h04d] YESIL: istem 8 bolum, renk katmanlari {'kirmizi': 11581, 'yesil': 8251, 'turuncu': 2517}, kirmizi X 5 (hepsi eslesti + doldur), FORBIDDEN en sonda |
+
+## Istisna / gerekce notlari (N309)
+- Madde 1 (kol C n303 --bot, kol B son yerlesim botu): madde 1 tool YESIL; madde 2 UYARI 1 cift (2,5) tool YESIL; G4 kapiyi kapatmiyor (kol C n306/h04d_G4.md). Kural: 3 tohum normal + yer sizintisi 0 + kale >=%70.
+- ZIP yalniz ChatGPT girdileri (png/jpg + istem.txt); bu rapor ZIP disinda.

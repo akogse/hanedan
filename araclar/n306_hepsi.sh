@@ -22,5 +22,6 @@ $PYX araclar/n306_norm.py --yaz | grep -v " ok \[\]"
 
 # e_paketi_v2 ara uretim; eski paketler uzerine yazilmaz: taban 504ed507 durumuna geri al
 cd $SP/ko10; git checkout 504ed507 -- teslim/e_paketi_v2 notlar/inceleme/e_paketi_v2 2>/dev/null
+python -X utf8 -E -c "import zipfile,os;d='teslim/tek/h10t';z=zipfile.ZipFile('teslim/tek/h10t_v2.zip','w',zipfile.ZIP_DEFLATED);[z.write(d+'/'+f,'h10t/'+f) for f in sorted(os.listdir(d)) if f.lower().endswith(('.png','.jpg','.jpeg')) or f=='istem.txt']"
 # teslim edilmis harita h10t: 2e992d48 surumunde sabit (kullaniciya verilen)
 git checkout 2e992d48 -- teslim/tek/h10t teslim/tek/h10t.zip 2>/dev/null
