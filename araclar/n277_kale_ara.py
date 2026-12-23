@@ -8,6 +8,10 @@ import numpy as np
 from PIL import Image
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KF = (0.115, 0.915)
+def dxdy(k):
+    """TABLO.avlu.dx/dy (oyunun gercek ayak konumu = ankraj + dx,dy; N287 duzeltme: onceki surum ankraji ham aliyordu)"""
+    src = open(os.path.join(KOK, 'kaynak', 'oyun.js'), encoding='utf-8').read(); i = src.index(f'  harita_{k}: {{'); m = __import__('re').search(r'avlu: \{ dx: (-?\d+), dy: (-?\d+)', src[i:i + 6000])
+    return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
 BB = (0.0333, 0.0258, 0.9942, 0.96)   # sprite opak sinir kutusu (4 hava varyantinin birlesimi, bayrak dahil), 1200'e oranli
 def ic(p, poly):
     x, y = p; n = len(poly); c = False; j = n - 1
@@ -30,7 +34,7 @@ def main():
     sp = np.asarray(Image.open(os.path.join(KOK, 'assets/kale_buyuk.webp')).convert('RGBA'))[:, :, 3] > 40
     sp[:int(1200 * 0.80)] = False; ys, xs = np.nonzero(sp); ys = ys[::37]; xs = xs[::37]   # N281: TABAN (alt %20) opak pikselleri
     for k, e in d.items():
-        a = e['av']; F = (a['ank']['x'], a['ank']['y']); O = a['onsur']; kapi = a['kapi']
+        a = e['av']; _dx, _dy = dxdy(k); F = (a['ank']['x'] + _dx, a['ank']['y'] + _dy); O = a['onsur']; kapi = a['kapi']
         iw = json.load(open(os.path.join(KOK, f'notlar/inceleme/n270/{k}/avlu.json'), encoding='utf-8'))['avlu_ic_genislik_dunya']
         yol = [q for P in e['paths'] for q in P if ((q[0] - kapi['x']) ** 2 + (q[1] - kapi['y']) ** 2) ** 0.5 > 220]
         def kontrol(G):

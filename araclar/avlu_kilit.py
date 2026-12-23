@@ -32,7 +32,7 @@ def main():
     kf = (yv[2], yv[3]); uyari = []; oy = open(os.path.join(KOK, 'kaynak', 'oyun.js'), encoding='utf-8').read(); bulgu = []
     if not d: bulgu.append('TABLO.avlu olan harita yok')
     for k, e in d.items():
-        a = e['av']; G = a['kale']; F = a['ankraj']; L = F['x'] - kf[0] * G; T0 = F['y'] - kf[1] * G
+        a = e['av']; G = a['kale']; F = {'x': a['ankraj']['x'] + (a.get('dx') or 0), 'y': a['ankraj']['y'] + (a.get('dy') or 0)}; L = F['x'] - kf[0] * G; T0 = F['y'] - kf[1] * G   # N287: oyundaki gercek ayak konumu (ankraj + dx,dy)
         P = lambda fx, fy: (L + fx * G, T0 + fy * G)
         O = a['onsur']; kutu = lambda p: O['x'] <= p[0] <= O['x'] + O['w'] and O['y'] <= p[1] <= O['y'] + O['h']
         # AYAK IZI (N272 uzlasmasi, resim kolu tanimi): kale sprite'inin alt %38'indeki opak pikselleri; >= %60'i avlu poligonunda ya da on sur parcasi kutusunda (surun arkasinda)
