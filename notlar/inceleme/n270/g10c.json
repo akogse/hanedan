@@ -53,7 +53,22 @@
   "E_pad_dunya": [
    399,
    266
-  ]
+  ],
+  "kaleMin": 440,
+  "kaleMax": 1000,
+  "G_max_avlu_meydan": 1000,
+  "G_max_avlu_E": null,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    1127.0,
+    600.0
+   ],
+   "taban_toplam": 0.97,
+   "genis_toplam": 0.61,
+   "taban_avluda": 0.0,
+   "genis_avluda": 0.0
+  },
+  "avlu_meydan_cakisan_yuva": []
  },
  "stage10_donus": {
   "harita": "stage10_donus",
@@ -112,7 +127,22 @@
   "E_pad_dunya": [
    399,
    266
-  ]
+  ],
+  "kaleMin": 260,
+  "kaleMax": 920,
+  "G_max_avlu_meydan": 920,
+  "G_max_avlu_E": 680,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    1903.0,
+    544.0
+   ],
+   "taban_toplam": 0.78,
+   "genis_toplam": 0.62,
+   "taban_avluda": 0.57,
+   "genis_avluda": 0.39
+  },
+  "avlu_meydan_cakisan_yuva": []
  },
  "stage10_tam": {
   "harita": "stage10_tam",
@@ -171,7 +201,22 @@
   "E_pad_dunya": [
    399,
    266
-  ]
+  ],
+  "kaleMin": 210,
+  "kaleMax": 740,
+  "G_max_avlu_meydan": 740,
+  "G_max_avlu_E": 500,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    2015.0,
+    492.0
+   ],
+   "taban_toplam": 0.72,
+   "genis_toplam": 0.6,
+   "taban_avluda": 0.5,
+   "genis_avluda": 0.35
+  },
+  "avlu_meydan_cakisan_yuva": []
  },
  "stage11_tam": {
   "harita": "stage11_tam",
@@ -235,7 +280,22 @@
   "E_pad_dunya": [
    399,
    266
-  ]
+  ],
+  "kaleMin": 350,
+  "kaleMax": 1000,
+  "G_max_avlu_meydan": 1000,
+  "G_max_avlu_E": 840,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    2029.0,
+    646.0
+   ],
+   "taban_toplam": 0.83,
+   "genis_toplam": 0.67,
+   "taban_avluda": 0.71,
+   "genis_avluda": 0.46
+  },
+  "avlu_meydan_cakisan_yuva": []
  },
  "stage12_donus": {
   "harita": "stage12_donus",
@@ -286,6 +346,23 @@
   "E_pad_dunya": [
    399,
    266
+  ],
+  "kaleMin": 440,
+  "kaleMax": 1000,
+  "G_max_avlu_meydan": 1000,
+  "G_max_avlu_E": null,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    1626.0,
+    382.2
+   ],
+   "taban_toplam": 0.99,
+   "genis_toplam": 0.6,
+   "taban_avluda": 0.0,
+   "genis_avluda": 0.0
+  },
+  "avlu_meydan_cakisan_yuva": [
+   4
   ]
  },
  "stage13_donus": {
@@ -345,7 +422,22 @@
   "E_pad_dunya": [
    399,
    266
-  ]
+  ],
+  "kaleMin": 240,
+  "kaleMax": 760,
+  "G_max_avlu_meydan": 760,
+  "G_max_avlu_E": 500,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    1903.0,
+    292.0
+   ],
+   "taban_toplam": 0.8,
+   "genis_toplam": 0.6,
+   "taban_avluda": 0.58,
+   "genis_avluda": 0.36
+  },
+  "avlu_meydan_cakisan_yuva": []
  },
  "stage13_tam": {
   "harita": "stage13_tam",
@@ -404,7 +496,22 @@
   "E_pad_dunya": [
    399,
    266
-  ]
+  ],
+  "kaleMin": 240,
+  "kaleMax": 740,
+  "G_max_avlu_meydan": 740,
+  "G_max_avlu_E": 500,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    1945.0,
+    296.0
+   ],
+   "taban_toplam": 0.8,
+   "genis_toplam": 0.61,
+   "taban_avluda": 0.59,
+   "genis_avluda": 0.34
+  },
+  "avlu_meydan_cakisan_yuva": []
  },
  "stage14_tam": {
   "harita": "stage14_tam",
@@ -468,7 +575,22 @@
   "E_pad_dunya": [
    399,
    266
-  ]
+  ],
+  "kaleMin": 390,
+  "kaleMax": 1000,
+  "G_max_avlu_meydan": 1000,
+  "G_max_avlu_E": 900,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    1819.0,
+    744.0
+   ],
+   "taban_toplam": 0.98,
+   "genis_toplam": 0.77,
+   "taban_avluda": 0.85,
+   "genis_avluda": 0.56
+  },
+  "avlu_meydan_cakisan_yuva": []
  },
  "stage15_donus": {
   "harita": "stage15_donus",
@@ -527,7 +649,22 @@
   "E_pad_dunya": [
    399,
    266
-  ]
+  ],
+  "kaleMin": 240,
+  "kaleMax": 740,
+  "G_max_avlu_meydan": 740,
+  "G_max_avlu_E": 440,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    2197.0,
+    352.0
+   ],
+   "taban_toplam": 0.81,
+   "genis_toplam": 0.6,
+   "taban_avluda": 0.57,
+   "genis_avluda": 0.31
+  },
+  "avlu_meydan_cakisan_yuva": []
  },
  "stage15_tam": {
   "harita": "stage15_tam",
@@ -586,7 +723,22 @@
   "E_pad_dunya": [
    399,
    266
-  ]
+  ],
+  "kaleMin": 270,
+  "kaleMax": 1000,
+  "G_max_avlu_meydan": 1000,
+  "G_max_avlu_E": 800,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    2085.0,
+    590.0
+   ],
+   "taban_toplam": 0.77,
+   "genis_toplam": 0.63,
+   "taban_avluda": 0.62,
+   "genis_avluda": 0.42
+  },
+  "avlu_meydan_cakisan_yuva": []
  },
  "stage16_tam": {
   "harita": "stage16_tam",
@@ -642,6 +794,23 @@
   "E_pad_dunya": [
    399,
    266
+  ],
+  "kaleMin": 440,
+  "kaleMax": 1000,
+  "G_max_avlu_meydan": 1000,
+  "G_max_avlu_E": null,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    1539.0,
+    394.0
+   ],
+   "taban_toplam": 0.89,
+   "genis_toplam": 0.6,
+   "taban_avluda": 0.0,
+   "genis_avluda": 0.0
+  },
+  "avlu_meydan_cakisan_yuva": [
+   5
   ]
  },
  "stage1_donus": {
@@ -687,6 +856,23 @@
   "E_pad_dunya": [
    399,
    266
+  ],
+  "kaleMin": 440,
+  "kaleMax": 1000,
+  "G_max_avlu_meydan": 1000,
+  "G_max_avlu_E": null,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    1623.0,
+    418.0
+   ],
+   "taban_toplam": 0.98,
+   "genis_toplam": 0.61,
+   "taban_avluda": 0.0,
+   "genis_avluda": 0.0
+  },
+  "avlu_meydan_cakisan_yuva": [
+   12
   ]
  },
  "stage1_tam": {
@@ -738,6 +924,23 @@
   "E_pad_dunya": [
    399,
    266
+  ],
+  "kaleMin": 440,
+  "kaleMax": 1000,
+  "G_max_avlu_meydan": 1000,
+  "G_max_avlu_E": null,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    1624.5,
+    409.5
+   ],
+   "taban_toplam": 0.98,
+   "genis_toplam": 0.6,
+   "taban_avluda": 0.0,
+   "genis_avluda": 0.0
+  },
+  "avlu_meydan_cakisan_yuva": [
+   11
   ]
  },
  "stage2_donus": {
@@ -807,7 +1010,22 @@
   "E_pad_dunya": [
    399,
    266
-  ]
+  ],
+  "kaleMin": 340,
+  "kaleMax": 980,
+  "G_max_avlu_meydan": 980,
+  "G_max_avlu_E": 700,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    2029.0,
+    250.0
+   ],
+   "taban_toplam": 0.82,
+   "genis_toplam": 0.6,
+   "taban_avluda": 0.68,
+   "genis_avluda": 0.39
+  },
+  "avlu_meydan_cakisan_yuva": []
  },
  "stage2_tam": {
   "harita": "stage2_tam",
@@ -876,7 +1094,22 @@
   "E_pad_dunya": [
    399,
    266
-  ]
+  ],
+  "G_max_avlu_meydan": 820,
+  "G_max_avlu_E": 500,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    2043.0,
+    254.0
+   ],
+   "taban_toplam": 0.93,
+   "genis_toplam": 0.61,
+   "taban_avluda": 0.64,
+   "genis_avluda": 0.34
+  },
+  "avlu_meydan_cakisan_yuva": [],
+  "kaleMin": 320,
+  "kaleMax": 820
  },
  "stage3_donus": {
   "harita": "stage3_donus",
@@ -937,7 +1170,22 @@
   "E_pad_dunya": [
    399,
    266
-  ]
+  ],
+  "kaleMin": 440,
+  "kaleMax": 1000,
+  "G_max_avlu_meydan": 1000,
+  "G_max_avlu_E": null,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    1211.0,
+    306.0
+   ],
+   "taban_toplam": 0.97,
+   "genis_toplam": 0.6,
+   "taban_avluda": 0.0,
+   "genis_avluda": 0.0
+  },
+  "avlu_meydan_cakisan_yuva": []
  },
  "stage3_tam": {
   "harita": "stage3_tam",
@@ -996,7 +1244,22 @@
   "E_pad_dunya": [
    399,
    266
-  ]
+  ],
+  "G_max_avlu_meydan": 1000,
+  "G_max_avlu_E": 760,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    2085.0,
+    702.0
+   ],
+   "taban_toplam": 0.77,
+   "genis_toplam": 0.6,
+   "taban_avluda": 0.6,
+   "genis_avluda": 0.39
+  },
+  "avlu_meydan_cakisan_yuva": [],
+  "kaleMin": 320,
+  "kaleMax": 1000
  },
  "stage4_donus": {
   "harita": "stage4_donus",
@@ -1055,7 +1318,22 @@
   "E_pad_dunya": [
    399,
    266
-  ]
+  ],
+  "kaleMin": 310,
+  "kaleMax": 920,
+  "G_max_avlu_meydan": 920,
+  "G_max_avlu_E": 640,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    2085.0,
+    520.0
+   ],
+   "taban_toplam": 0.8,
+   "genis_toplam": 0.6,
+   "taban_avluda": 0.6,
+   "genis_avluda": 0.37
+  },
+  "avlu_meydan_cakisan_yuva": []
  },
  "stage4_tam": {
   "harita": "stage4_tam",
@@ -1114,7 +1392,22 @@
   "E_pad_dunya": [
    399,
    266
-  ]
+  ],
+  "G_max_avlu_meydan": 980,
+  "G_max_avlu_E": 700,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    2015.0,
+    534.0
+   ],
+   "taban_toplam": 0.84,
+   "genis_toplam": 0.6,
+   "taban_avluda": 0.66,
+   "genis_avluda": 0.37
+  },
+  "avlu_meydan_cakisan_yuva": [],
+  "kaleMin": 340,
+  "kaleMax": 980
  },
  "stage5_tam": {
   "harita": "stage5_tam",
@@ -1203,6 +1496,23 @@
   "E_pad_dunya": [
    399,
    266
+  ],
+  "kaleMin": 340,
+  "kaleMax": 920,
+  "G_max_avlu_meydan": 920,
+  "G_max_avlu_E": 680,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    951.0,
+    884.0
+   ],
+   "taban_toplam": 0.93,
+   "genis_toplam": 0.6,
+   "taban_avluda": 0.71,
+   "genis_avluda": 0.36
+  },
+  "avlu_meydan_cakisan_yuva": [
+   7
   ]
  },
  "stage6_donus": {
@@ -1257,7 +1567,22 @@
   "E_pad_dunya": [
    399,
    266
-  ]
+  ],
+  "kaleMin": 200,
+  "kaleMax": 660,
+  "G_max_avlu_meydan": 660,
+  "G_max_avlu_E": 380,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    2267.0,
+    506.0
+   ],
+   "taban_toplam": 0.8,
+   "genis_toplam": 0.61,
+   "taban_avluda": 0.54,
+   "genis_avluda": 0.31
+  },
+  "avlu_meydan_cakisan_yuva": []
  },
  "stage6_tam": {
   "harita": "stage6_tam",
@@ -1316,7 +1641,22 @@
   "E_pad_dunya": [
    399,
    266
-  ]
+  ],
+  "kaleMin": 210,
+  "kaleMax": 760,
+  "G_max_avlu_meydan": 760,
+  "G_max_avlu_E": 480,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    2211.0,
+    464.0
+   ],
+   "taban_toplam": 0.78,
+   "genis_toplam": 0.61,
+   "taban_avluda": 0.58,
+   "genis_avluda": 0.33
+  },
+  "avlu_meydan_cakisan_yuva": []
  },
  "stage7_donus": {
   "harita": "stage7_donus",
@@ -1385,6 +1725,24 @@
   "E_pad_dunya": [
    399,
    266
+  ],
+  "kaleMin": 360,
+  "kaleMax": 960,
+  "G_max_avlu_meydan": 960,
+  "G_max_avlu_E": 660,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    97.0,
+    184.0
+   ],
+   "taban_toplam": 0.88,
+   "genis_toplam": 0.6,
+   "taban_avluda": 0.7,
+   "genis_avluda": 0.38
+  },
+  "avlu_meydan_cakisan_yuva": [
+   1,
+   4
   ]
  },
  "stage7_tam": {
@@ -1454,6 +1812,23 @@
   "E_pad_dunya": [
    399,
    266
+  ],
+  "kaleMin": 360,
+  "kaleMax": 960,
+  "G_max_avlu_meydan": 960,
+  "G_max_avlu_E": 660,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    97.0,
+    184.0
+   ],
+   "taban_toplam": 0.9,
+   "genis_toplam": 0.6,
+   "taban_avluda": 0.7,
+   "genis_avluda": 0.38
+  },
+  "avlu_meydan_cakisan_yuva": [
+   4
   ]
  },
  "stage99_tam": {
@@ -1493,6 +1868,24 @@
   "E_pad_dunya": [
    399,
    266
+  ],
+  "kaleMin": 440,
+  "kaleMax": 1000,
+  "G_max_avlu_meydan": 1000,
+  "G_max_avlu_E": null,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    1743.0,
+    418.0
+   ],
+   "taban_toplam": 0.94,
+   "genis_toplam": 0.6,
+   "taban_avluda": 0.0,
+   "genis_avluda": 0.0
+  },
+  "avlu_meydan_cakisan_yuva": [
+   19,
+   22
   ]
  },
  "stage9_tam": {
@@ -1562,6 +1955,23 @@
   "E_pad_dunya": [
    399,
    266
+  ],
+  "kaleMin": 370,
+  "kaleMax": 900,
+  "G_max_avlu_meydan": 900,
+  "G_max_avlu_E": 640,
+  "avlu_meydan_sonuc": {
+   "anc": [
+    -57.0,
+    618.0
+   ],
+   "taban_toplam": 0.97,
+   "genis_toplam": 0.6,
+   "taban_avluda": 0.68,
+   "genis_avluda": 0.38
+  },
+  "avlu_meydan_cakisan_yuva": [
+   1
   ]
  }
 }

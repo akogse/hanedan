@@ -28,5 +28,337 @@
   2070.0,
   540.0
  ],
- "aciklama": "ACIK toprak alan, yapi yok; kale yeri uygun"
+ "aciklama": "ACIK toprak alan, yapi yok; kale yeri uygun",
+ "kale_sinir": {
+  "aciklama": "N277 kale_sinir: kale ankraji (kopru ayagi) dunya koordinati; sprite sol-ust = ankraj - (0.115G, 0.915G). Ayak izi = sprite alfa alt %38 (taban) ve alt %65 (genis); ikisi de >=%60 (avlu ∪ meydan) icinde olmali.",
+  "avlu_poligon_ic": null,
+  "ayak_izi_oran_kural": {
+   "min": 0.6,
+   "taban_alt_oran": 0.62,
+   "genis_alt_oran": 0.35,
+   "foot": [
+    0.115,
+    0.915
+   ],
+   "taban_genislik_G": 0.9,
+   "govde_genislik_G": 0.94
+  },
+  "meydan_poligonu": [
+   [
+    1470.0,
+    90.0
+   ],
+   [
+    2670.0,
+    90.0
+   ],
+   [
+    2670.0,
+    890.0
+   ],
+   [
+    1470.0,
+    890.0
+   ]
+  ],
+  "meydan_poligonu_not": "avlu_poligon_ic disinda kalan halka (ic delik yok: avlu_poligon_ic ile birlikte kullan)",
+  "meydan_kalite": "YAKLASIK GUVENLI: avlu poligonu +80 birim (sol/sag/yukari), on sur alt siniri arkasi, yol ve yuva elipsi cikarilmis; ya da acik meydanda merkez +-600/450 dikdortgen. Gercek acik zemin icin elle poligon gerekir; gozle dogrulanmadi",
+  "yasak": {
+   "yol_koridor_yaricap": 60,
+   "yol_polyline": [
+    [
+     [
+      -90,
+      372
+     ],
+     [
+      0,
+      372
+     ],
+     [
+      135,
+      386
+     ],
+     [
+      270,
+      401
+     ],
+     [
+      450,
+      417
+     ],
+     [
+      630,
+      430
+     ],
+     [
+      810,
+      440
+     ],
+     [
+      990,
+      440
+     ],
+     [
+      1125,
+      453
+     ],
+     [
+      1260,
+      469
+     ],
+     [
+      1395,
+      476
+     ],
+     [
+      1530,
+      476
+     ],
+     [
+      1642,
+      491
+     ],
+     [
+      1732,
+      520
+     ],
+     [
+      1800,
+      548
+     ],
+     [
+      1863,
+      574
+     ],
+     [
+      1935,
+      588
+     ],
+     [
+      1916,
+      747
+     ]
+    ],
+    [
+     [
+      -90,
+      896
+     ],
+     [
+      0,
+      896
+     ],
+     [
+      180,
+      874
+     ],
+     [
+      360,
+      851
+     ],
+     [
+      540,
+      836
+     ],
+     [
+      720,
+      818
+     ],
+     [
+      900,
+      795
+     ],
+     [
+      1035,
+      768
+     ],
+     [
+      1170,
+      750
+     ],
+     [
+      1350,
+      732
+     ],
+     [
+      1530,
+      710
+     ],
+     [
+      1642,
+      682
+     ],
+     [
+      1732,
+      649
+     ],
+     [
+      1800,
+      610
+     ],
+     [
+      1863,
+      581
+     ],
+     [
+      1935,
+      588
+     ],
+     [
+      1916,
+      747
+     ]
+    ]
+   ],
+   "yuva_elips_yari_eksen": [
+    115,
+    53
+   ],
+   "yuva_merkezleri_y_artı": 22,
+   "yuva_listesi": [
+    [
+     138,
+     707
+    ],
+    [
+     246,
+     275
+    ],
+    [
+     258,
+     515
+    ],
+    [
+     390,
+     659
+    ],
+    [
+     438,
+     959
+    ],
+    [
+     534,
+     299
+    ],
+    [
+     642,
+     563
+    ],
+    [
+     654,
+     1079
+    ],
+    [
+     774,
+     935
+    ],
+    [
+     834,
+     323
+    ],
+    [
+     882,
+     575
+    ],
+    [
+     1014,
+     971
+    ],
+    [
+     1194,
+     863
+    ],
+    [
+     1206,
+     347
+    ],
+    [
+     1254,
+     587
+    ],
+    [
+     1338,
+     995
+    ],
+    [
+     1470,
+     839
+    ],
+    [
+     1494,
+     599
+    ],
+    [
+     1578,
+     359
+    ],
+    [
+     1590,
+     983
+    ],
+    [
+     1698,
+     791
+    ],
+    [
+     1758,
+     251
+    ],
+    [
+     1830,
+     983
+    ],
+    [
+     2082,
+     779
+    ]
+   ],
+   "G8g_notu": "G8g mesafesi oyun-testi kolunun aracinda uygulanir (burada yalniz yol r=60 ve yuva elipsi disarida)"
+  },
+  "kenar_pay": {
+   "resim_kenar_dunya": 12,
+   "E_pay_dunya": [
+    399,
+    266
+   ],
+   "resim_siniri_E_sonrasi": [
+    -399,
+    -506,
+    2703,
+    1562
+   ],
+   "hud_ust_alt_px": 8
+  },
+  "G_max_avlu": null,
+  "G_max_avlu_ankraj": null,
+  "G_max_avlu_meydan": 1000,
+  "G_max_avlu_meydan_sonuc": {
+   "anc": [
+    1743.0,
+    418.0
+   ],
+   "taban_toplam": 0.94,
+   "genis_toplam": 0.6,
+   "taban_avluda": 0.0,
+   "genis_avluda": 0.0
+  },
+  "G_max_avlu_meydan_cakisan_yuva": [
+   19,
+   22
+  ],
+  "kapi_mesafe_kurali": "yok (acik meydan)",
+  "kaleMin": 440,
+  "kaleMax": 1000,
+  "kaleMax_yalniz_avlu": null,
+  "kaleMin_kural": "avlu: ayak izi genisligi (0.90 G) >= %50 avlu ic genisligi -> G >= 0.5*ic/0.90 (10 adim); acik meydan: 440 (bugunku oyun boyu)",
+  "kenar_kural": {
+   "sprite_sag_G": 0.885,
+   "sprite_sol_G": 0.115,
+   "sprite_ust_G": 0.915,
+   "sprite_alt_G": 0.085,
+   "pay_dunya": 12,
+   "aciklama": "ankraj + sag*G + pay <= resim_siniri_E_sonrasi.sag; ankraj - sol*G - pay >= .sol; ankraj - ust*G >= .ust (E sonrasi; ustte tasma arka sur icin serbest, HUD siniri arama aracinda); ankraj + alt*G + pay <= .alt. Cok genis ekranlarda (21:9, 2.33:1, katlanir) resim E payiyla yan yana genisler; kale ankraji dunya sabitidir, ek kisit yok."
+  }
+ }
 }

@@ -1,0 +1,85 @@
+{
+ "stage9_tam": {
+  "kaleMin": 370,
+  "kaleMax": 900,
+  "G_max_yalniz_avlu": 640,
+  "anc": [
+   -57.0,
+   618.0
+  ],
+  "kapsama": {
+   "G_max": 0.006,
+   "G_min": 0.044,
+   "aciklama": "kale alfa piksellerinin on sur maskesiyle (opak) orani; maske kalenin ustune cizilir, kapsama >0 kalenin alt kismi sur arkasinda kalir (beklenen); buyuk deger = kale alt kismi gomulu"
+  },
+  "yuva_cakisan_Gmin": [],
+  "yuva_cakisan_Gmax": [
+   [
+    612,
+    -8
+   ]
+  ]
+ },
+ "stage7_tam": {
+  "kaleMin": 360,
+  "kaleMax": 960,
+  "G_max_yalniz_avlu": 660,
+  "anc": [
+   97.0,
+   184.0
+  ],
+  "kapsama": {
+   "G_max": 0.05,
+   "G_min": 0.105,
+   "aciklama": "kale alfa piksellerinin on sur maskesiyle (opak) orani; maske kalenin ustune cizilir, kapsama >0 kalenin alt kismi sur arkasinda kalir (beklenen); buyuk deger = kale alt kismi gomulu"
+  },
+  "yuva_cakisan_Gmin": [],
+  "yuva_cakisan_Gmax": [
+   [
+    858,
+    120
+   ]
+  ]
+ },
+ "stage7_donus": {
+  "kaleMin": 360,
+  "kaleMax": 960,
+  "G_max_yalniz_avlu": 660,
+  "anc": [
+   97.0,
+   184.0
+  ],
+  "kapsama": {
+   "G_max": 0.059,
+   "G_min": 0.144,
+   "aciklama": "kale alfa piksellerinin on sur maskesiyle (opak) orani; maske kalenin ustune cizilir, kapsama >0 kalenin alt kismi sur arkasinda kalir (beklenen); buyuk deger = kale alt kismi gomulu"
+  },
+  "yuva_cakisan_Gmin": [],
+  "yuva_cakisan_Gmax": [
+   [
+    976,
+    -25
+   ],
+   [
+    818,
+    110
+   ]
+  ]
+ },
+ "stage14_tam": {
+  "kaleMin": 390,
+  "kaleMax": 1000,
+  "G_max_yalniz_avlu": 900,
+  "anc": [
+   1819.0,
+   744.0
+  ],
+  "kapsama": {
+   "G_max": 0.003,
+   "G_min": 0.018,
+   "aciklama": "kale alfa piksellerinin on sur maskesiyle (opak) orani; maske kalenin ustune cizilir, kapsama >0 kalenin alt kismi sur arkasinda kalir (beklenen); buyuk deger = kale alt kismi gomulu"
+  },
+  "yuva_cakisan_Gmin": [],
+  "yuva_cakisan_Gmax": []
+ }
+}

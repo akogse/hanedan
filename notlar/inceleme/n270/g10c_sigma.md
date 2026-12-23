@@ -37,3 +37,40 @@ Yuva cakismasi: kale sprite alfa maskesi (G750/G850 ankraji; sigmayan haritalard
 Not: G_max simdi stage2_tam 460 (derinlik 220 dar), stage13/15d/6d 340-500; ayak izi poligonu (avlu zemini) dar oldugundan avlu icinde 750 sigmaz; yalniz stage14_tam, stage11_tam (E sonrasi), stage15_tam (E sonrasi) G750 sigar.
 
 Ozet: 19 avlulu haritada E genisletme SONRASI G750 sigan: stage11_tam, stage14_tam, stage15_tam (G850: yalniz stage14_tam). Diger 16 avlu G750 sigmaz; G_max 340-740. 7 acik meydanin 6'si E sonrasi G850 sigar (stage99_tam simdi sigmaz). Ana kisit resim siniri ve dar avlu zemini: kale sag-alta 0,885 G / 0,085 G tasiyor.
+
+## N277/N278: kaleMin / kaleMax (calisma-ani araligi) ve avlu+meydan
+
+SAHNE OKUMASI: kale artik sabit boy degil; oyun her ekranda G'yi [kaleMin, kaleMax] icinde secer. Avlu icinde (G_max avlu) kale duvardan duvara; avlu +80 birim halkasi (meydan, yaklasik guvenli) ile G_max 660-1000 arasi. stage2_tam'de avlu disi dogrudan orman: halka sadece 80 birim, daha fazlasi guvenli degil. Acik meydanlarda ust sinir 1000 (arama tavani).
+
+Kurallar: kaleMin = ayak izi genisligi (0,90 G) >= %50 avlu ic genisligi (acik meydan 440); kaleMax(avlu+meydan) = taban ve genis ayak izi >=%60 (avlu U meydan) icinde, ankraj icinde, sprite E sonrasi resim icinde (12 pay), kapi mesafesi <=0,9 G (avlu), yol koridoru (r 60) ve yuva elipsleri (115x53) meydandan cikarilmis. Meydan = avlu poligonu +80 (sol/sag/yukari, on sur alt sinirini asmaz) YAKLASIK; stage2/3/4_tam gozle bakildi, digerleri bakilmadi. Veri: avlu.json "kale_sinir" (avlu_poligon_ic, ayak_izi_oran_kural, meydan_poligonu, yasak{yol,yuva}, kenar_pay, kenar_kural, kaleMin, kaleMax, on_sur_maske_kapsama). Arac: araclar/n270_kale_sinir.py.
+
+| harita | kaleMin | kaleMax (avlu+meydan) | G_max yalniz avlu (E sonrasi) | taban avluda (kaleMax) | cakisan yuva (kaleMax, alfa) |
+|---|---|---|---|---|---|
+| kizilay_tam | 440 | 1000 | None | 0.0 | [] |
+| stage10_donus | 260 | 920 | 680 | 0.57 | [] |
+| stage10_tam | 210 | 740 | 500 | 0.5 | [] |
+| stage11_tam | 350 | 1000 | 840 | 0.71 | [] |
+| stage12_donus | 440 | 1000 | None | 0.0 | [4] |
+| stage13_donus | 240 | 760 | 500 | 0.58 | [] |
+| stage13_tam | 240 | 740 | 500 | 0.59 | [] |
+| stage14_tam | 390 | 1000 | 900 | 0.85 | [] |
+| stage15_donus | 240 | 740 | 440 | 0.57 | [] |
+| stage15_tam | 270 | 1000 | 800 | 0.62 | [] |
+| stage16_tam | 440 | 1000 | None | 0.0 | [5] |
+| stage1_donus | 440 | 1000 | None | 0.0 | [12] |
+| stage1_tam | 440 | 1000 | None | 0.0 | [11] |
+| stage2_donus | 340 | 980 | 700 | 0.68 | [] |
+| stage2_tam | 320 | 820 | 500 | 0.64 | [] |
+| stage3_donus | 440 | 1000 | None | 0.0 | [] |
+| stage3_tam | 320 | 1000 | 760 | 0.6 | [] |
+| stage4_donus | 310 | 920 | 640 | 0.6 | [] |
+| stage4_tam | 340 | 980 | 700 | 0.66 | [] |
+| stage5_tam | 340 | 920 | 680 | 0.71 | [7] |
+| stage6_donus | 200 | 660 | 380 | 0.54 | [] |
+| stage6_tam | 210 | 760 | 480 | 0.58 | [] |
+| stage7_donus | 360 | 960 | 660 | 0.7 | [1, 4] |
+| stage7_tam | 360 | 960 | 660 | 0.7 | [4] |
+| stage99_tam | 440 | 1000 | None | 0.0 | [19, 22] |
+| stage9_tam | 370 | 900 | 640 | 0.68 | [1] |
+
+Notlar: (1) kaleMin 200-330 olan dar avlularda (stage6/10/13/15) formul bugunku 440'tan kucuk; 440 alt tavani istenirse kaleMin=min(440,kaleMax). (2) kaleMax 1000 = arama tavani (harici HUD siniri oyun-testi aracinda). (3) Ust HUD / dugme / portre yasak alani oyun-testi aracinda. (4) On sur maske kapsamasi (kale alfasinin opak maskeyle ortusme orani) kaleMax'ta %0-6: kale taban kismi sur arkasinda kaliyor, sur kaleyi ortmuyor (4 haritada olculdu: stage9_tam, 7_tam, 7_donus, 14_tam); diger haritalar avlu.json icinde. (5) Kenar kurali: ankraj + 0,885 G + 12 <= resim sagi (E sonrasi), ankraj - 0,115 G - 12 >= sol, ankraj + 0,085 G + 12 <= alt; ust serbest (arka sur). 21:9/2.33:1/katlanirda resim E payiyla yatay genisler, ankraj dunya sabiti: ek kisit yok.
