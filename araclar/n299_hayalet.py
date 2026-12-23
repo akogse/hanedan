@@ -9,7 +9,7 @@ KF = (0.115, 0.915); KK = (0.3, 0.77)
 JS = r"""const fs=require('fs');const src=fs.readFileSync(process.argv[1],'utf8').split('\n');
 let i0=src.findIndex(l=>l.startsWith('var TABLO = {')),i1=src.findIndex((l,i)=>i>i0&&l.startsWith('};'));
 const b=(x,y)=>({x,y});const T=eval('('+src.slice(i0,i1+1).join('\n').replace('var TABLO = ','').replace(/;\s*$/,'')+')');
-const o={};for(const [k,t] of Object.entries(T)) o[k]={ank:t.avlu?{x:t.avlu.ankraj.x+(t.avlu.dx||0),y:t.avlu.ankraj.y+(t.avlu.dy||0)}:(t.ankraj||t.castle||null),avlu:!!t.avlu};
+const o={};for(const [k,t] of Object.entries(T)) o[k]={ank:t.avlu?{x:t.avlu.ankraj.x+(t.avlu.dx||0),y:t.avlu.ankraj.y+(t.avlu.dy||0)}:(t.ankraj||t.castle||null),avlu:!!t.avlu,yol:(t.paths&&t.paths[0]||[]).map(q=>[q.x,q.y])};
 console.log(JSON.stringify(o));"""
 TB = json.loads(subprocess.run(['node', '-e', JS, os.path.join(KOK, 'kaynak/oyun.js')], capture_output=True, text=True).stdout)
 GS = json.load(open(os.path.join(KOK, 'notlar/inceleme/n299/g_sabit.json'), encoding='utf-8'))
@@ -31,6 +31,13 @@ for m in sys.argv[1].split(','):
     G = GS[m]['G_sabit']; t = TB['harita_' + m]; F = t['ank']
     aj = json.load(open(os.path.join(KOK, 'notlar/inceleme/n270', m, 'avlu.json'), encoding='utf-8'))
     ayna = bool((aj.get('oneri') or {}).get('ayna'))
+    if not t['avlu'] and t['yol']:   # oyun kodundaki kural (setup): yol kaleye saga dogru degil de sola giderek geliyorsa ayna (ham poligon yaklasimi)
+        Y = t['yol']; cum = [0]
+        for i in range(1, len(Y)): cum.append(cum[-1] + ((Y[i][0] - Y[i-1][0]) ** 2 + (Y[i][1] - Y[i-1][1]) ** 2) ** 0.5)
+        ek = min(range(len(Y)), key=lambda i: (Y[i][0] - F['x']) ** 2 + (Y[i][1] - F['y']) ** 2)
+        def at(dd):
+            i = min(range(len(Y)), key=lambda i: abs(cum[i] - dd)); return Y[i]
+        ya, yb = at(max(0, cum[ek] - 230)), at(cum[ek]); ayna = (yb[0] - ya[0]) < -0.5 * ((yb[0] - ya[0]) ** 2 + (yb[1] - ya[1]) ** 2) ** 0.5
     sol_ust = aj['resim_dunya_sol_ust']; ol = aj['px_dunya_olcek'][0]; lw, lh = aj['resim_mantiksal_px']
     pf = os.path.join(KOK, 'assets', aj['resim'] + '.webp'); fz = Image.open(pf).size[0] / lw if os.path.exists(pf) else 2.0
     W, Hh = int(lw * fz), int(lh * fz)

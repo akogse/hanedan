@@ -73,6 +73,11 @@ def _():
     r = subprocess.run([sys.executable, '-X', 'utf8', yol('araclar', 'avlu_kilit.py')], capture_output=True, text=True, encoding='utf-8')
     return [] if r.returncode == 0 else [l for l in (r.stdout + r.stderr).splitlines() if 'BULGU' in l or 'Error' in l][:6] or ['avlu_kilit cikis ' + str(r.returncode)]
 var('kale_dyn_bayrak', 'N278: kale gorseli boyu calisma aninda ekrandan hesaplanir (n278KaleOlcek; ?kale_dyn=0 kapatir; oyun mantigi sabit)', r'function n278KaleOlcek\(', r'kale_dyn', r'this\.n278Kale\(\)')
+var('kale_sabit_bayrak', 'N299: kale boyu harita basina SABIT (TABLO.avlu.kaleG); n278KaleOlcek yalniz guvenlik kiskaci min(kaleG, ekran siniri); ?kale_sabit=0 eski kaleMax', r'kaleSabitKapali', r'kale_sabit', r'AV\.kaleG')
+@kontrol('hayalet_kilidi', 'N299: hayaletin ayak izi avlu istemi cercevesinde >= %90 (araclar/n299_hayalet_kilit.py)')
+def _():
+    r = subprocess.run([sys.executable, '-X', 'utf8', yol('araclar', 'n299_hayalet_kilit.py')], capture_output=True, text=True, encoding='utf-8')
+    return [] if r.returncode == 0 else [l for l in (r.stdout + r.stderr).splitlines() if 'BULGU' in l][:6] or ['hayalet kilidi cikis ' + str(r.returncode)]
 @kontrol('kale_dyn_birim', 'N278: n278KaleOlcek tepe HUD alti >= 8 px, kenar icinde, kmax ustune cikmaz; 10 ekran orani (araclar/n278_kale_test.js)')
 def _():
     r = subprocess.run(['node', yol('araclar', 'n278_kale_test.js')], capture_output=True, text=True, encoding='utf-8')
