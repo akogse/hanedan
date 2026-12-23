@@ -18,32 +18,49 @@ Birlesik (duzeltme + E) ZIP: stage9_tam (h09), stage7_tam (s7), stage7_donus (s7
 ## Tablo
 | harita | onayli px | yeni tuval px | yan px | ust/alt px | eski G | yeni G | ex/ey oneri | ZIP |
 |---|---|---|---|---|---|---|---|---|
-| stage1_tam | 1918x1278 | 2448x1632 | 265 | 177 | 2877x1917 | 3672x2448 | 456.0/304.0 | teslim/e_paketi_v2/stage1_tam_e.zip |
-| stage2_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | teslim/e_paketi_v2/stage2_tam_e.zip |
-| stage3_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | teslim/e_paketi_v2/stage3_tam_e.zip |
-| stage4_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | teslim/e_paketi_v2/stage4_tam_e.zip |
-| kizilay_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2304x1536 | 2943x1962 | 213.0/142.0 | teslim/e_paketi_v2/kizilay_tam_e.zip |
-| stage10_donus | 1536x819 | 1962x1309 | 213 | 245 | 2880x1536 | 3679x2455 | 458.25/306.25 | teslim/e_paketi_v2/stage10_donus_e.zip |
-| stage10_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | teslim/e_paketi_v2/stage10_tam_e.zip |
-| stage11_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | teslim/e_paketi_v2/stage11_tam_e.zip |
-| stage12_donus | 1916x1277 | 2448x1633 | 266 | 178 | 2874x1916 | 3672x2450 | 456.0/304.5 | teslim/e_paketi_v2/stage12_donus_e.zip |
-| stage13_donus | 1536x819 | 1962x1309 | 213 | 245 | 2880x1536 | 3679x2455 | 458.25/306.25 | teslim/e_paketi_v2/stage13_donus_e.zip |
-| stage13_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | teslim/e_paketi_v2/stage13_tam_e.zip |
-| stage14_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | teslim/e_paketi_v2/stage14_tam_e_duzeltme.zip |
-| stage15_donus | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | teslim/e_paketi_v2/stage15_donus_e.zip |
-| stage15_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | teslim/e_paketi_v2/stage15_tam_e.zip |
-| stage16_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | teslim/e_paketi_v2/stage16_tam_e.zip |
-| stage1_donus | 1536x819 | 1962x1309 | 213 | 245 | 2880x1536 | 3679x2455 | 458.25/306.25 | teslim/e_paketi_v2/stage1_donus_e.zip |
-| stage2_donus | 1536x819 | 1962x1309 | 213 | 245 | 2880x1536 | 3679x2455 | 458.25/306.25 | teslim/e_paketi_v2/stage2_donus_e.zip |
-| stage3_donus | 1536x1024 | 1962x1308 | 213 | 142 | 2304x1536 | 2943x1962 | 213.0/142.0 | teslim/e_paketi_v2/stage3_donus_e.zip |
-| stage4_donus | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | teslim/e_paketi_v2/stage4_donus_e.zip |
-| stage5_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | teslim/e_paketi_v2/stage5_tam_e.zip |
-| stage6_donus | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | teslim/e_paketi_v2/stage6_donus_e.zip |
-| stage6_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | teslim/e_paketi_v2/stage6_tam_e.zip |
-| stage7_donus | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | teslim/e_paketi_v2/stage7_donus_e_duzeltme.zip |
-| stage7_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | teslim/e_paketi_v2/stage7_tam_e_duzeltme.zip |
-| stage99_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2304x1536 | 2943x1962 | 213.0/142.0 | teslim/e_paketi_v2/stage99_tam_e.zip |
-| stage9_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | teslim/e_paketi_v2/stage9_tam_e_duzeltme.zip |
+| stage1_tam | 1918x1278 | 2448x1632 | 265 | 177 | 2877x1917 | 3672x2448 | 456.0/304.0 | (eski zip, kaldirildi) stage1_tam_e.zip |
+| stage2_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | (eski zip, kaldirildi) stage2_tam_e.zip |
+| stage3_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | (eski zip, kaldirildi) stage3_tam_e.zip |
+| stage4_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | (eski zip, kaldirildi) stage4_tam_e.zip |
+| kizilay_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2304x1536 | 2943x1962 | 213.0/142.0 | (eski zip, kaldirildi) kizilay_tam_e.zip |
+| stage10_donus | 1536x819 | 1962x1309 | 213 | 245 | 2880x1536 | 3679x2455 | 458.25/306.25 | (eski zip, kaldirildi) stage10_donus_e.zip |
+| stage10_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | (eski zip, kaldirildi) stage10_tam_e.zip |
+| stage11_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | (eski zip, kaldirildi) stage11_tam_e.zip |
+| stage12_donus | 1916x1277 | 2448x1633 | 266 | 178 | 2874x1916 | 3672x2450 | 456.0/304.5 | (eski zip, kaldirildi) stage12_donus_e.zip |
+| stage13_donus | 1536x819 | 1962x1309 | 213 | 245 | 2880x1536 | 3679x2455 | 458.25/306.25 | (eski zip, kaldirildi) stage13_donus_e.zip |
+| stage13_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | (eski zip, kaldirildi) stage13_tam_e.zip |
+| stage14_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | (eski zip, kaldirildi) stage14_tam_e_duzeltme.zip |
+| stage15_donus | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | (eski zip, kaldirildi) stage15_donus_e.zip |
+| stage15_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | (eski zip, kaldirildi) stage15_tam_e.zip |
+| stage16_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | (eski zip, kaldirildi) stage16_tam_e.zip |
+| stage1_donus | 1536x819 | 1962x1309 | 213 | 245 | 2880x1536 | 3679x2455 | 458.25/306.25 | (eski zip, kaldirildi) stage1_donus_e.zip |
+| stage2_donus | 1536x819 | 1962x1309 | 213 | 245 | 2880x1536 | 3679x2455 | 458.25/306.25 | (eski zip, kaldirildi) stage2_donus_e.zip |
+| stage3_donus | 1536x1024 | 1962x1308 | 213 | 142 | 2304x1536 | 2943x1962 | 213.0/142.0 | (eski zip, kaldirildi) stage3_donus_e.zip |
+| stage4_donus | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | (eski zip, kaldirildi) stage4_donus_e.zip |
+| stage5_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | (eski zip, kaldirildi) stage5_tam_e.zip |
+| stage6_donus | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | (eski zip, kaldirildi) stage6_donus_e.zip |
+| stage6_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | (eski zip, kaldirildi) stage6_tam_e.zip |
+| stage7_donus | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | (eski zip, kaldirildi) stage7_donus_e_duzeltme.zip |
+| stage7_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | (eski zip, kaldirildi) stage7_tam_e_duzeltme.zip |
+| stage99_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2304x1536 | 2943x1962 | 213.0/142.0 | (eski zip, kaldirildi) stage99_tam_e.zip |
+| stage9_tam | 1536x1024 | 1962x1308 | 213 | 142 | 2880x1920 | 3679x2452 | 458.25/305.5 | (eski zip, kaldirildi) stage9_tam_e_duzeltme.zip |
+
+## Kullanici paketi (N266)
+Klasor: `teslim/e_paketi_v2/kullanici/<sira>_<haritaNN_tam|donus>/{1_sablon.png, 2_kenar_referansi.png, istem.txt}`; ZIP yok. Donus adi: `haritaNN_tam_genis.png` / `haritaNN_donus_genis.png` (kizilay: `harita_kizilay_tam_genis.png`); `e_birlestir.py haritaNN_tam_genis.png` adi genislesme.json'a esler. Uretim: `python -X utf8 -E araclar/e_paketi_v2.py --kullanici [grup...]`.
+
+Kenar notlari 22 harita icin sol/sag kenar kirpmalarina BAKILARAK dogrulandi; duzeltilenler (`e_kenar_notlari_en.json`): stage5_tam (sag: firtina bulutu/kaya, yuva yok), stage6_tam (sag tas meydan kenara degiyor), stage2_donus (sol yollar ~%50 ve ~%74; sag duvar+kaldirim), stage6_donus (sag tas meydan kenara degiyor), stage11_tam (sag meydan kenara degiyor), stage15_tam (sol cit labirenti+duvar kenara degiyor, sag meydan), stage10_donus (sag kenarda duvar YOK; tas halka iceride), stage15_donus (sag meydan kenara degiyor), stage99_tam (sol yollar ~%40 ve ~%72; sag genis toprak alan kenara degiyor), kizilay_tam (sol yol kenara degiyor, sag genis kirmizi toprak alan kenara degiyor), stage4_donus (sol yol ~%34, sag duvar+meydan). Digerleri dogru.
+
+### Gruplar (4'er)
+- ZIP HAZIR grup 1: 01 stage1_tam, 02 stage2_tam, 03 stage3_tam, 04 stage4_tam (verildi)
+- ZIP HAZIR grup 2: 05 harita01_donus, 06 harita05_tam, 07 harita06_tam, 08 harita02_donus
+- ZIP HAZIR grup 3: 09 harita03_donus, 10 harita06_donus, 11 harita10_tam, 12 harita11_tam
+- ZIP HAZIR grup 4: 13 harita15_tam, 14 harita16_tam, 15 harita10_donus, 16 harita12_donus
+- ZIP HAZIR grup 5: 17 harita15_donus, 18 harita99_tam, 19 harita_kizilay_tam, 20 harita04_donus
+- ZIP HAZIR grup 6: 21 harita13_tam, 22 harita13_donus
+- Duzeltme paketleri (E'den ONCE): 23 harita09_tam_duzeltme, 24 harita07_tam_duzeltme, 25 harita07_donus_duzeltme, 26 harita14_tam_duzeltme: `{1_resim.png, 2_isaretli.png, istem.txt}` (isaret: kirmizi X sil, yesil halka yeni plaka). Donus adi `<harita>_duzeltilmis.png`.
+
+### Birlesik duzeltme+E: IKI ADIM (karar)
+Tek istemde hem duzeltme hem genisletme istenirse ChatGPT ortayi yeniden cizer; ONAYLI ORIJINAL ortaya konamaz. Bu yuzden h09, s7, s7d, h14t: (1) once duzeltme (1536x1024), kullanici ciktisi onaylanir = yeni onayli resim (videolular h09/s7/h14t icin video de bu resimden yeniden); (2) sonra E, yeni onayli ortayla `e_birlestir`. E sablonu ONAYDAN SONRA uretilir (simdi uretilmedi). Hazir komut: `python -X utf8 -E araclar/e_paketi_v2.py --duzeltilmis <anahtar> <onayli_duzeltilmis_1536x1024.png> <sira>` (e_birlestir girdisi icin onayli resim assets'e konup genislesme.json yeniden uretilmeli). E video etkilemez (pad). stage5_tam: duzeltmesiz standart E (06).
 
 ## ZIP HAZIR grup 1
 stage1_tam, stage2_tam, stage3_tam, stage4_tam (onizleme: `notlar/inceleme/e_paketi_v2/<harita>/sablon_onizleme.jpg`).

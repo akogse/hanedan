@@ -12,8 +12,8 @@ NOT_TR = json.load(open(os.path.join(KOK, 'araclar', 'e_kenar_notlari.json'), en
 PROMPT = """You are extending the artwork of a mobile tower-defense battle map (painted fantasy illustration, top-down 3/4 view).
 
 INPUTS
-- Image 1 (2_template_1536x1024.png, 1536x1024, 3:2): the approved map illustration sits in the middle of the frame at reduced size ({ic_w}x{ic_h} px, centred). The margins around it ({yan}px left and right, {ust}px top and bottom in this frame) are EMPTY (transparent).
-- Image 2 (3_edge_reference.png): crops of the left edge (left half) and the right edge (right half) of the approved illustration at full resolution: use them as the reference for texture, colour and brush style.
+- Image 1 (1_sablon.png, 1536x1024, 3:2): the approved map illustration sits in the middle of the frame at reduced size ({ic_w}x{ic_h} px, centred). The margins around it ({yan}px left and right, {ust}px top and bottom in this frame) are EMPTY (transparent).
+- Image 2 (2_kenar_referansi.png): crops of the left edge (left half) and the right edge (right half) of the approved illustration at full resolution: use them as the reference for texture, colour and brush style.
 
 TASK
 Fill ONLY the empty margins so that the whole frame becomes one continuous painting. Output exactly 1536x1024 pixels (3:2), one PNG, no transparency anywhere, no white or flat-colour bands.
@@ -26,12 +26,18 @@ HOW TO CONTINUE
 - Brush and texture: same painterly style, same level of detail, same grain; no blur, no smeared fill, no mirrored or repeated copies of existing objects.
 - Perspective: same camera angle and scale as the illustration; objects further out do not get bigger.
 {kenar}
+OUTPUT FILE NAME: {cikti_ad}
+
 FORBIDDEN (nothing of this may appear in the margins)
 - new roads or paths that do not already touch the edge; new tower plates / build spots / round stone platforms; castles, gates, towers or any new buildings; characters, soldiers, enemies, animals, figures; text, numbers, logos, watermarks, frames, borders, vignettes, black bars; a seam line, a visible rectangle, or any change of style at the border of the middle illustration.
 """
-def uret(T, key, ek=None, ek_prompt='', zipad=None, ek_ad='5_correction_marked.png'):
+def haritaNN(ad):
+    import re
+    m = re.match(r'stage(\d+)_(tam|donus)$', ad)
+    return 'harita%02d_%s' % (int(m.group(1)), m.group(2)) if m else 'harita_' + ad
+def uret(T, key, ek=None, ek_prompt='', zipad=None, sira=None, zip_yaz=True, src=None):
     tb = T['harita_' + key]; h = E.hesap(T, 'harita_' + key); ad = key
-    I = Image.open(os.path.join(KOK, 'assets', tb['img'] + '.webp')).convert('RGB'); tw, th = I.size
+    I = Image.open(src or os.path.join(KOK, 'assets', tb['img'] + '.webp')).convert('RGB'); tw, th = I.size
     L = I.resize((tw // 2, th // 2), Image.LANCZOS) if tw >= 2400 else I; Wi, Hi = L.size
     px = math.ceil(h['yan_dunya'] * Wi / h['G_w'])
     Wc = Wi + 2 * px
@@ -51,7 +57,7 @@ def uret(T, key, ek=None, ek_prompt='', zipad=None, ek_ad='5_correction_marked.p
     sw_ = int(Wi * 0.15); ref = Image.new('RGB', (sw_ * 2 + 8, Hi), (255, 255, 255)); ref.paste(L.crop((0, 0, sw_, Hi)), (0, 0)); ref.paste(L.crop((Wi - sw_, 0, Wi, Hi)), (sw_ + 8, 0))
     d = os.path.join(KOK, 'notlar', 'inceleme', 'e_paketi_v2', ad); os.makedirs(d, exist_ok=True)
     kenar = NOT_EN.get(ad, 'Check the edges of the illustration: any road, pier, river or structure touching the left or right edge must continue to the new outer edge at the same width.')
-    prompt = PROMPT.format(ic_w=ic_w, ic_h=ic_h, yan=ox, ust=oy, kenar='- Edge specifics for this map: ' + kenar + '\n') + ek_prompt
+    prompt = PROMPT.format(ic_w=ic_w, ic_h=ic_h, yan=ox, ust=oy, kenar='- Edge specifics for this map: ' + kenar + '\n', cikti_ad=haritaNN(ad) + '_genis.png') + ek_prompt
     tr = f"{ad} - E paketi v2 (Türkçe özet)\n\nBu ZIP'te ChatGPT'ye verilecek 3:2 şablon var (1536x1024). Onaylı resim ortada {ic_w}x{ic_h} px duruyor, kenarlar boş.\nChatGPT'den yalnızca kenarlar alınır: dönüşte araclar/e_birlestir.py gelen resmi hizalar, ONAYLI ORİJİNAL tam çözünürlükte ortaya geri konur (dikiş 32 px yumuşak geçiş).\nYeni tuval (orijinal çözünürlük): {Wc}x{Hc}; yanlara {px} px, üst ve alta {pv} px eklenir.\nİstem İngilizce (4_prompt_en.txt). Kenarda yola/yapıya dair özel not: {NOT_TR.get(ad, '-')}\n"
     if ek: tr += '\nBU ZIP BIRLESIK: 5_correction_marked.png ve 5_correction_oneri.json plaka DUZELTME isaretidir (ayri is, ChatGPT istemine girmez; yalniz 4_prompt_en.txt + 2_template ChatGPT icin). Duzeltme resim cizerken uygulanir, E ise kenar genisletmedir.\n'
     js = dict(harita=ad, img=tb['img'], onayli_resim_px=[Wi, Hi], yeni_tuval_px=[Wc, Hc], yan_px=px, ust_alt_px=pv, chatgpt_sablon_px=[1536, 1024], onayli_sablonda_px=[ic_w, ic_h], onayli_sablonda_ofset=[ox, oy],
@@ -61,9 +67,15 @@ def uret(T, key, ek=None, ek_prompt='', zipad=None, ek_ad='5_correction_marked.p
               video_maske_yerinde=dict(vx_dunya='G.x + yan_dunya', vy_dunya='G.y + dikey_dunya', vw=h['G_w'], vh=h['G_h'], not_='canli katman ve maske eski G alanina oturur; plaka/yol verisi (dunya koordinati) DEGISMEZ. Yalniz G.x/G.y yeni ex/ey ile kayar.'),
               yol_dis_kenar=[dict(taraf=a, tur=b, dunya_xy=c) for a, b, c in []])
     json.dump(js, open(os.path.join(d, 'genislesme.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    if sira is not None:
+        ud = os.path.join(KOK, 'teslim', 'e_paketi_v2', 'kullanici', '%02d_%s' % (sira, haritaNN(ad))); os.makedirs(ud, exist_ok=True)
+        sab.save(os.path.join(ud, '1_sablon.png')); ref.save(os.path.join(ud, '2_kenar_referansi.png')); open(os.path.join(ud, 'istem.txt'), 'w', encoding='utf-8').write(prompt)
+        open(os.path.join(d, 'ozet_tr.txt'), 'w', encoding='utf-8').write(tr)
+    if not zip_yaz:
+        open(os.path.join(d, 'prompt_en.txt'), 'w', encoding='utf-8').write(prompt); mag.resize((512, 341)).save(os.path.join(d, 'sablon_onizleme.jpg'), quality=60); print(ad, 'kullanici', sira); return js
     zd = os.path.join(KOK, 'teslim', 'e_paketi_v2'); os.makedirs(zd, exist_ok=True); zp = os.path.join(zd, (zipad or ad + '_e') + '.zip')
     with zipfile.ZipFile(zp, 'w', zipfile.ZIP_STORED) as z:
-        for n, im in {'1_approved_original.png': L, '2_template_1536x1024.png': sab, '2b_template_marked_1536x1024.png': mag, '3_edge_reference.png': ref}.items():
+        for n, im in {'1_sablon.png': sab, '2_kenar_referansi.png': ref}.items():
             p = os.path.join(d, '_' + n); im.save(p); z.write(p, n); os.remove(p)
         if ek:
             for n_, f_ in ek.items(): z.write(f_, n_)
@@ -72,12 +84,51 @@ def uret(T, key, ek=None, ek_prompt='', zipad=None, ek_ad='5_correction_marked.p
     mag.resize((512, 341)).save(os.path.join(d, 'sablon_onizleme.jpg'), quality=60)
     print(ad, 'yan', px, 'ust/alt', pv, 'tuval', Wc, 'x', Hc, 'yeniG', round(yeniGw), 'x', round(yeniGh), 'kapi', kapi, 'ex/ey', round(ex_yeni, 1), round(ey_yeni, 1), 'zip', round(os.path.getsize(zp) / 1e6, 1), 'MB')
     return js
+GRUPLAR = ['stage1_tam', 'stage2_tam', 'stage3_tam', 'stage4_tam',
+           'stage1_donus', 'stage5_tam', 'stage6_tam', 'stage2_donus',
+           'stage3_donus', 'stage6_donus', 'stage10_tam', 'stage11_tam',
+           'stage15_tam', 'stage16_tam', 'stage10_donus', 'stage12_donus',
+           'stage15_donus', 'stage99_tam', 'kizilay_tam', 'stage4_donus',
+           'stage13_tam', 'stage13_donus']
+DUZELTME = {'stage9_tam': ('h09', 'Two build plates move. Each RED X marks an old plate position: remove that plate completely and leave natural ground. Each GREEN RING marks the new position: paint one tower build plate there, the same round stone platform style, size and perspective as the existing plates. The new positions are close to a gravestone/dirt mound: remove the individual gravestones that overlap the ring so the plate sits on flat ground.'),
+            'stage7_tam': ('s7', 'Two build plates are removed. Each RED X marks a plate to delete: remove that plate completely and paint natural ground in its place. No new plate is added anywhere.'),
+            'stage7_donus': ('stage7_donus', 'Two build plates move. Each RED X marks an old plate position: remove that plate completely and leave natural ground. Each GREEN RING marks the new position: paint one tower build plate there, the same round stone platform style, size and perspective as the existing plates. The new positions fall on two green poison pools: remove those pools, leave flat ground, and paint the plate there.'),
+            'stage14_tam': ('stage14_tam', 'Two build plates move and one is removed. Each RED X marks an old plate position: remove that plate completely and leave natural terrain. Each GREEN RING marks a new position: paint one tower build plate there, the same round stone platform style, size and perspective as the existing plates. The new positions sit next to rocks and dry grass: remove the stones and plant pieces under the ring so the plate sits on flat ground. The plate with a red X and no ring is simply deleted.')}
+DUZ_PROMPT = """You are correcting the artwork of a mobile tower-defense battle map (painted fantasy illustration, top-down 3/4 view).
+
+INPUTS
+- Image 1 (1_resim.png, 1536x1024): the approved map illustration.
+- Image 2 (2_isaretli.png): the same illustration with markings: RED X = a build plate to remove, GREEN RING = where a new build plate must be painted.
+
+TASK
+{gorev}
+
+STRICT RULES
+- Change ONLY the marked places. Everything else must stay identical: composition, camera, roads, castle, props, colours, lighting, atmosphere, resolution (1536x1024, 3:2).
+- Do not add or remove anything that is not marked. Do not leave the red X or green ring marks, or any text, in the result.
+- Result: one PNG, 1536x1024, no transparency.
+- Output file name: {cikti_ad}
+
+FORBIDDEN: any change to the roads or the castle; new characters, enemies or animals; text, numbers, logos, watermarks; changing the style, colours or lighting of the rest of the picture.
+"""
+def duzeltme_uret(T, key, sira):
+    d_ad, gorev = DUZELTME[key]; dd = os.path.join(KOK, 'notlar', 'inceleme', 'duzeltme_paketi_2', d_ad); png = [f for f in os.listdir(dd) if f.endswith('isaretli.png')][0]
+    tb = T['harita_' + key]; I = Image.open(os.path.join(KOK, 'assets', tb['img'] + '.webp')).convert('RGB'); L = I.resize((I.width // 2, I.height // 2), Image.LANCZOS) if I.width >= 2400 else I
+    ad = haritaNN(key); ud = os.path.join(KOK, 'teslim', 'e_paketi_v2', 'kullanici', '%02d_%s_duzeltme' % (sira, ad)); os.makedirs(ud, exist_ok=True)
+    L.save(os.path.join(ud, '1_resim.png')); M = Image.open(os.path.join(dd, png)).convert('RGB')
+    if M.size != L.size: M = M.resize(L.size, Image.LANCZOS)
+    M.save(os.path.join(ud, '2_isaretli.png'))
+    open(os.path.join(ud, 'istem.txt'), 'w', encoding='utf-8').write(DUZ_PROMPT.format(gorev=gorev, cikti_ad=ad + '_duzeltilmis.png')); print(key, 'duzeltme', sira, L.size, M.size)
 if __name__ == '__main__':
-    T = E.tablo(); ks = [x for x in sys.argv[1:] if not x.startswith('--') or x=='--hepsi']
+    T = E.tablo(); ks = [x for x in sys.argv[1:] if not x.startswith('--')]
+    if '--duzeltilmis' in sys.argv:   # E, duzeltme ONAYLANDIKTAN sonra: --duzeltilmis ANAHTAR ONAYLI_DUZELTILMIS_1536x1024.png SIRA
+        uret(T, ks[0], sira=int(ks[2]), zip_yaz=False, src=ks[1]); sys.exit(0)
+    if '--kullanici' in sys.argv:   # --kullanici [grup...]: GRUPLAR sirasiyla 4'er; yalniz verilen gruplar
+        gr = [int(x) for x in ks] or list(range(1, 7))
+        for g in gr:
+            for i, k in enumerate(GRUPLAR[(g - 1) * 4:g * 4]): uret(T, k, sira=(g - 1) * 4 + i + 1, zip_yaz=False)
+        if 6 in gr or not ks:
+            for i, k in enumerate(DUZELTME): duzeltme_uret(T, k, 23 + i)
+        sys.exit(0)
     if ks == ['--hepsi']: ks = [k.replace('harita_', '') for k in T if k.replace('harita_', '') not in HARIC]
-    BIRL = {'stage9_tam': 'h09', 'stage7_tam': 's7', 'stage7_donus': 'stage7_donus', 'stage14_tam': 'stage14_tam'}
-    for k in ks:
-        if k in BIRL and '--tek' not in sys.argv:
-            dd = os.path.join(KOK, 'notlar', 'inceleme', 'duzeltme_paketi_2', BIRL[k]); png = [f for f in os.listdir(dd) if f.endswith('isaretli.png')][0]
-            uret(T, k, ek={'5_correction_marked.png': os.path.join(dd, png), '5_correction_oneri.json': os.path.join(dd, 'oneri.json')}, zipad=k + '_e_duzeltme')
-        else: uret(T, k)
+    for k in ks: uret(T, k)

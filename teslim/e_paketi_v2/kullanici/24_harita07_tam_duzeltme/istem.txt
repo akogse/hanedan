@@ -1,0 +1,16 @@
+You are correcting the artwork of a mobile tower-defense battle map (painted fantasy illustration, top-down 3/4 view).
+
+INPUTS
+- Image 1 (1_resim.png, 1536x1024): the approved map illustration.
+- Image 2 (2_isaretli.png): the same illustration with markings: RED X = a build plate to remove, GREEN RING = where a new build plate must be painted.
+
+TASK
+Two build plates are removed. Each RED X marks a plate to delete: remove that plate completely and paint natural ground in its place. No new plate is added anywhere.
+
+STRICT RULES
+- Change ONLY the marked places. Everything else must stay identical: composition, camera, roads, castle, props, colours, lighting, atmosphere, resolution (1536x1024, 3:2).
+- Do not add or remove anything that is not marked. Do not leave the red X or green ring marks, or any text, in the result.
+- Result: one PNG, 1536x1024, no transparency.
+- Output file name: harita07_tam_duzeltilmis.png
+
+FORBIDDEN: any change to the roads or the castle; new characters, enemies or animals; text, numbers, logos, watermarks; changing the style, colours or lighting of the rest of the picture.

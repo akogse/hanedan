@@ -1,5 +1,6 @@
 """E paketi v2 birlestirme: ChatGPT'den donen 3:2 resmi onayli ORIJINALE hizalar (olcek+kayma), ONAYLI ORIJINAL tam cozunurlukte ortaya geri konur, yalniz kenarlar ChatGPT'den alinir.
-Kullanim: python -X utf8 -E araclar/e_birlestir.py ORJ DONEN CIKTI [--yan PX --ust PX] [--feather 32]   (yan/ust: genislesme.json yan_px, ust_alt_px)
+Kullanim: python -X utf8 -E araclar/e_birlestir.py haritaNN_tam_genis.png [CIKTI]   (ad -> genislesme.json otomatik)
+          python -X utf8 -E araclar/e_birlestir.py ORJ DONEN CIKTI [--yan PX --ust PX] [--feather 32]   (yan/ust: genislesme.json yan_px, ust_alt_px)
           python -X utf8 -E araclar/e_birlestir.py --sentetik ORJ   (kendi kendine sinama: sahte donus uretir, olcer)
 Kontroller: (a) hizalama hatasi <=1 px, (b) dikis renk/parlaklik farki esik alti, (c) dikis kenar surekliligi (yol/su/duvar kopmasi) + goz kontrol karesi."""
 import os, sys, json
@@ -64,9 +65,27 @@ def sentetik(orj):
     R = cv2.resize(B, (1536, 1024), interpolation=cv2.INTER_AREA); Mx = np.float32([[1.012, 0, 3.4], [0, 1.012, -2.7]]); R = cv2.warpAffine(R, Mx, (1536, 1024), borderMode=cv2.BORDER_REFLECT)
     R = np.clip(R.astype(np.float32) * [1.03, 1.0, .97] + 4, 0, 255).astype(np.uint8)
     out, rap = birlestir(O, R, yan, ust); print(json.dumps(rap, ensure_ascii=False, indent=1)); return rap
+def anahtar(dosya):
+    # haritaNN_tam_genis.png -> stage{N}_tam ; haritaNN_donus_genis.png -> stage{N}_donus ; harita_kizilay_tam_genis.png -> kizilay_tam
+    import re
+    b = os.path.basename(dosya); m = re.match(r'harita(\d+)_(tam|donus)_genis', b)
+    if m: return 'stage%d_%s' % (int(m.group(1)), m.group(2))
+    m = re.match(r'harita_(.+?)_genis', b)
+    if m: return m.group(1)
+    raise SystemExit('dosya adi haritaNN_tam_genis.png / haritaNN_donus_genis.png / harita_kizilay_tam_genis.png olmali')
+def otomatik(dosya, cikti=None):
+    kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); k = anahtar(dosya)
+    js = json.load(open(os.path.join(kok, 'notlar', 'inceleme', 'e_paketi_v2', k, 'genislesme.json'), encoding='utf-8'))
+    I = Image.open(os.path.join(kok, 'assets', js['img'] + '.webp')).convert('RGB'); Wi, Hi = js['onayli_resim_px']
+    if I.size != (Wi, Hi): I = I.resize((Wi, Hi), Image.LANCZOS)
+    out, rap = birlestir(np.array(I), np.array(Image.open(dosya).convert('RGB')), js['yan_px'], js['ust_alt_px'])
+    cikti = cikti or os.path.join(os.path.dirname(os.path.abspath(dosya)), k + '_birlesik.png'); Image.fromarray(out).save(cikti)
+    json.dump(rap, open(cikti + '.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); goz_karesi(out, js['yan_px'], js['ust_alt_px'], Hi, Wi, cikti + '_dikis.jpg')
+    print(k, json.dumps(rap, ensure_ascii=False)); return rap
 def main():
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
     if '--sentetik' in sys.argv: return sentetik(a[0])
+    if len(a) in (1, 2) and a[0].endswith('_genis.png'): return otomatik(a[0], a[1] if len(a) > 1 else None)   # dosya adi eslemesi
     def arg(n, d=None): return sys.argv[sys.argv.index('--' + n) + 1] if '--' + n in sys.argv else d
     O = np.array(Image.open(a[0]).convert('RGB')); N = np.array(Image.open(a[1]).convert('RGB'))
     out, rap = birlestir(O, N, int(arg('yan')), int(arg('ust')), int(arg('feather', 32)))

@@ -1,8 +1,8 @@
 You are extending the artwork of a mobile tower-defense battle map (painted fantasy illustration, top-down 3/4 view).
 
 INPUTS
-- Image 1 (2_template_1536x1024.png, 1536x1024, 3:2): the approved map illustration sits in the middle of the frame at reduced size (1202x801 px, centred). The margins around it (167px left and right, 112px top and bottom in this frame) are EMPTY (transparent).
-- Image 2 (3_edge_reference.png): crops of the left edge (left half) and the right edge (right half) of the approved illustration at full resolution: use them as the reference for texture, colour and brush style.
+- Image 1 (1_sablon.png, 1536x1024, 3:2): the approved map illustration sits in the middle of the frame at reduced size (1202x801 px, centred). The margins around it (167px left and right, 112px top and bottom in this frame) are EMPTY (transparent).
+- Image 2 (2_kenar_referansi.png): crops of the left edge (left half) and the right edge (right half) of the approved illustration at full resolution: use them as the reference for texture, colour and brush style.
 
 TASK
 Fill ONLY the empty margins so that the whole frame becomes one continuous painting. Output exactly 1536x1024 pixels (3:2), one PNG, no transparency anywhere, no white or flat-colour bands.
@@ -15,6 +15,8 @@ HOW TO CONTINUE
 - Brush and texture: same painterly style, same level of detail, same grain; no blur, no smeared fill, no mirrored or repeated copies of existing objects.
 - Perspective: same camera angle and scale as the illustration; objects further out do not get bigger.
 - Edge specifics for this map: LEFT and RIGHT edge: no road or structure touches the edges (a faint path and a wall piece stay inside): snow and forest continue naturally.
+
+OUTPUT FILE NAME: harita12_donus_genis.png
 
 FORBIDDEN (nothing of this may appear in the margins)
 - new roads or paths that do not already touch the edge; new tower plates / build spots / round stone platforms; castles, gates, towers or any new buildings; characters, soldiers, enemies, animals, figures; text, numbers, logos, watermarks, frames, borders, vignettes, black bars; a seam line, a visible rectangle, or any change of style at the border of the middle illustration.
