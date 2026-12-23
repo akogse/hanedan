@@ -14883,14 +14883,15 @@ var N260 = (() => {
 // (21:9 = 1050x450 = 2520 tasarim genisligi) ve gercek ekranda gorunen dunya genisligi + 40 pay resmin icinde kalmali, yoksa B+ o haritada kapanir (eski zoom).
 function n260Kapi(TB, G, W, H) {
   if (!N260.bplus) return null;
-  if (N260.force) return { gx: 0, force: !0 };
-  let gx = +(TB?.genis_resim ?? TB?.eGen) || 0;
+  if (N260.force) return { gx: 0, gy: 0, force: !0 };
+  let gx = +(TB?.genis_resim ?? TB?.eGen) || 0,
+    gy = +(TB?.genis_resim_y ?? TB?.eGenY) || 0; // N265: 3:2 tuvalde ekstra dikey pay (ust/alt her biri, dunya birimi); yoksa 0
   if (!(gx > 0)) return null;
   for (let Wx of [W, (H * 21) / 9, (H * 1050) / 450]) {
-    let zt = N260.bplus * Math.max(Wx / (G.w - 2 * gx), H / G.h);
+    let zt = N260.bplus * Math.max(Wx / (G.w - 2 * gx), H / (G.h - 2 * gy));
     if (Wx / zt + 40 > G.w || H / zt > G.h) return null;
   }
-  return { gx };
+  return { gx, gy };
 }
 function n260HudOlcekle(liste, s, alt) {
   let ay = alt ? w : 0;
@@ -24787,9 +24788,10 @@ class Rs extends Phaser.Scene {
           // N264/E paketi: genisletilmis resimde (genis_resim/eGen = her yana eklenen dunya birimi) video+maske eski orta alanda kalir (pad kadar iceri, eski genislik)
           vp = gv ? +(TB.genis_resim ?? TB.eGen) || 0 : 0,
           vx = gv ? G.x + vp : G.x + exw,
-          vy = TB.vOy != null ? G.y + TB.vOy * k : gv ? G.y : G.y + eyw,
+          vpy = gv ? +(TB.genis_resim_y ?? TB.eGenY) || 0 : 0, // N265: 3:2 tuvalde ust/alt ekstra pay kadar video da iceri
+          vy = (TB.vOy != null ? G.y + TB.vOy * k : gv ? G.y : G.y + eyw) + vpy,
           vw = gv ? G.w - 2 * vp : re,
-          vh = TB.vOy != null ? vw / 1.5 : gv ? G.h : TB.sh * k,
+          vh = TB.vOy != null ? vw / 1.5 : gv ? G.h - 2 * vpy : TB.sh * k,
           v = this.add.video(vx, vy).setOrigin(0).setDepth(-1019).setVisible(!1),
           mk = this.make.image({ x: vx, y: vy, key: tv.key, add: !1 }).setOrigin(0).setDisplaySize(vw, vh);
         (v.setMask(mk.createBitmapMask()),
@@ -25438,8 +25440,10 @@ class Rs extends Phaser.Scene {
         let a = 1 / 0,
           b = -1 / 0;
         for (let q of this.stage.buildSpots) ((a = Math.min(a, q.y + 22 - 316)), (b = Math.max(b, q.y + 22 + 53)));
+        // N265: kale tabani (ankraj + 58) da bant icinde kalsin (alt HUD'a girmesin): cy tum yuvalari + kaleyi kapsayacak sekilde secilir
+        if (this.stage.tablo?.castle) b = Math.max(b, this.stage.tablo.castle.y + 58);
         let zr = (H - MENU_UST - MENU_ALT) / Math.max(1, b - a);
-        let zk = n260K.force ? zc * N260.bplus : N260.bplus * Math.max(W / (G.w - 2 * n260K.gx), H / G.h);
+        let zk = n260K.force ? zc * N260.bplus : N260.bplus * Math.max(W / (G.w - 2 * n260K.gx), H / (G.h - 2 * n260K.gy));
         ((z0 = Math.min(z0, Math.max(zk, Math.min(zc, zr)))), (this.n260Bant = [a, b]));
       }
       // EN YAKIN = doku 1:1 ölçeği: dokunun 1 pikseli = 1 cihaz pikseli (dünya birimi başına doku pikseli / ekran-cihaz piksel oranı)

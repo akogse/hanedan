@@ -24,12 +24,12 @@ function cam(tb,W,H,bp){const MU=110,MA=150,k=re/tb.sw,exw=(tb.ex||0)*k;
  const G={w:re+2*exw,h:(tb.sh+(tb.ey||0)+(tb.eyb??tb.ey??0))*k};const zc=Math.max(W/G.w,H/G.h);
  let y0=1/0,y1=-1/0;for(const P of tb.paths)for(const q of P)if(q.x>0&&q.x<re&&q.y>-90&&q.y<ue+60){y0=Math.min(y0,q.y-70);y1=Math.max(y1,q.y+30)}
  for(const q of tb.spots){y0=Math.min(y0,q.y-120);y1=Math.max(y1,q.y+60)} if(tb.alan)[y0,y1]=tb.alan;
- let acik=false;const gx=+(tb.genis_resim??tb.eGen)||0;
- if(bp&&gx>0){acik=true;for(const Wx of [W,H*21/9,H*1050/450]){const zt=BP*Math.max(Wx/(G.w-2*gx),H/G.h);if(Wx/zt+40>G.w||H/zt>G.h)acik=false}}
+ let acik=false;const gx=+(tb.genis_resim??tb.eGen)||0,gy=+(tb.genis_resim_y??tb.eGenY)||0;
+ if(bp&&gx>0){acik=true;for(const Wx of [W,H*21/9,H*1050/450]){const zt=BP*Math.max(Wx/(G.w-2*gx),H/(G.h-2*gy));if(Wx/zt+40>G.w||H/zt>G.h)acik=false}}
  const sigZ=(H-MU-MA)/Math.max(1,y1-y0),kesik=1-sigZ/zc;
  let z0=kesik<=0.05?zc:Math.max(zc*0.8,sigZ,(tb.ex&&!acik)?W/G.w:0);
  if(acik){let a=1/0,bb=-1/0;for(const q of tb.spots){a=Math.min(a,q.y+22-316);bb=Math.max(bb,q.y+22+53)}
-  const zr=(H-MU-MA)/Math.max(1,bb-a);z0=Math.min(z0,Math.max(BP*Math.max(W/(G.w-2*gx),H/G.h),Math.min(zc,zr)))}
+  const zr=(H-MU-MA)/Math.max(1,bb-a);z0=Math.min(z0,Math.max(BP*Math.max(W/(G.w-2*gx),H/(G.h-2*gy)),Math.min(zc,zr)))}
  return {z0,G,acik,gx}}
 const out=[];
 for(const [k,tb] of Object.entries(TABLO))for(const [sn,w,h] of [['844x390',844,390],['667x375',667,375],['1050x450',1050,450]]){
@@ -60,10 +60,10 @@ def kare(url, haritalar, ekranlar, gen=0):
                 pg.add_init_script("localStorage.setItem('hanedan-kusatmasi-save-v1',%s)" % json.dumps(json.dumps(SAVE)))
                 pg.goto(url); pg.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=120000)
                 pg.wait_for_function("window.__game.textures.exists('kule_zemin')&&!window.__game.scene.isActive('Arka')", timeout=200000)
-                if gen: pg.evaluate("([k,g])=>{const T=TABLO[k]; T.genis_resim=g; T.ex=(T.ex||0)+g/(2304/T.sw)}", [hm, gen])
+                if gen: pg.evaluate("([k,g])=>{const T=TABLO[k],q=2304/T.sw,gy=0.665*g; T.genis_resim=g; T.genis_resim_y=gy; T.ex=(T.ex||0)+g/q; T.ey=(T.ey||0)+gy/q; if(T.eyb!=null)T.eyb+=gy/q}", [hm, gen])
                 pg.evaluate(BASLAT, hm)
                 pg.wait_for_function("(()=>{const b=window.__game.scene.getScene('Battle'); return !!(b&&b.stage&&b.stage.buildSpots&&!b.load.isLoading()&&b.cameras.main.alpha>0.99)})()", timeout=120000); pg.wait_for_timeout(2500)
-                bilgi = pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle'); b.children.list.filter(o=>o.type==='Rectangle'&&o.depth<=-1090).forEach(o=>o.setFillStyle(0xff00ff,1)); const v=b.tabloVideoObj,G=b.genis; return {bplus_acik:!!b.n260Bant,zoom:b.cameras.main.zoom,G:G&&[G.x,G.w],video:v?[v.x,v.displayWidth]:null}}")
+                bilgi = pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle'); b.children.list.filter(o=>o.type==='Rectangle'&&o.depth<=-1090).forEach(o=>o.setFillStyle(0xff00ff,1)); const v=b.tabloVideoObj,G=b.genis; const cm=b.cameras.main,c=window.__game.canvas.getBoundingClientRect(),vw=cm.worldView,k=cm.zoom*c.width/window.__game.scale.width,Sy=y=>(y-vw.y)*k,MA=MENU_ALT*c.height/1080,MU=MENU_UST*c.height/1080,kr=b.castle?b.castle.getBounds():null,sp=b.stage.buildSpots;  const alt=Math.max(...sp.map(q=>Sy(q.y+22+53))),ust=Math.min(...sp.map(q=>Sy(q.y+22-316)));  return {bplus_acik:!!b.n260Bant,zoom:+cm.zoom.toFixed(3),G:G&&[G.x,G.w,G.h],video:v?[v.x,v.y,v.displayWidth,v.displayHeight]:null,kale_alt_girdi:kr?+Math.max(0,Sy(kr.bottom)-(c.height-MA)).toFixed(1):null,plaka_alt_girdi:+Math.max(0,alt-(c.height-MA)).toFixed(1),kafa_ust_girdi:+Math.max(0,MU-ust).toFixed(1)}}")
                 pg.wait_for_timeout(400); yol = os.path.join(KOK, 'notlar', 'inceleme', 'serit', f'{hm}_{ad}{"_sent" if gen else ""}.png'); pg.screenshot(path=yol)
                 im = Image.open(yol).convert('RGB'); px = im.load(); n = sum(1 for x in range(w) for y in range(h) if px[x, y][0] > 120 and px[x, y][2] > 120 and px[x, y][1] < 0.5 * min(px[x, y][0], px[x, y][2]))
                 im.save(yol.replace('.png', '.jpg'), quality=70); os.remove(yol)
