@@ -7,7 +7,7 @@
  ],
  "ankraj": [
   -100.0,
-  600.0
+  580.0
  ],
  "kale_g": 440,
  "yuva_n": 12,
@@ -25,203 +25,203 @@
    ],
    [
     2250,
-    1190
+    995
    ],
    [
     2250,
-    1150
+    955
    ],
    [
     2250,
-    1130
-   ],
-   [
-    2247,
-    1095
-   ],
-   [
-    2236,
-    1061
-   ],
-   [
-    2220,
-    1030
-   ],
-   [
-    2197,
-    1003
-   ],
-   [
-    2170,
-    980
-   ],
-   [
-    2139,
-    964
-   ],
-   [
-    2105,
-    953
-   ],
-   [
-    1970,
-    950
-   ],
-   [
-    1770,
-    950
-   ],
-   [
-    1570,
-    950
-   ],
-   [
-    1370,
-    950
-   ],
-   [
-    1170,
-    950
-   ],
-   [
-    1125,
-    950
-   ],
-   [
-    992,
-    946
-   ],
-   [
-    960,
     935
    ],
    [
-    932,
-    917
+    2247,
+    906
    ],
    [
-    908,
-    894
+    2239,
+    878
    ],
    [
-    890,
-    865
+    2225,
+    852
    ],
    [
-    879,
-    833
+    2206,
+    829
    ],
    [
-    875,
-    800
+    2183,
+    810
    ],
    [
-    879,
-    767
+    2157,
+    796
    ],
    [
-    890,
-    735
+    2129,
+    788
    ],
    [
-    908,
-    706
+    2000,
+    785
    ],
    [
-    932,
-    683
+    1800,
+    785
    ],
    [
-    960,
-    665
+    1600,
+    785
    ],
    [
-    992,
-    654
+    1400,
+    785
    ],
    [
-    1125,
-    650
+    1200,
+    785
    ],
    [
-    1250,
-    650
+    1110,
+    785
    ],
    [
-    1383,
-    646
+    979,
+    781
    ],
    [
-    1415,
-    635
+    949,
+    771
    ],
    [
-    1444,
-    617
+    922,
+    754
    ],
    [
-    1467,
-    594
+    899,
+    731
    ],
    [
-    1485,
-    565
+    882,
+    704
    ],
    [
-    1496,
-    533
+    872,
+    674
    ],
    [
-    1500,
+    868,
+    642
+   ],
+   [
+    872,
+    611
+   ],
+   [
+    882,
+    581
+   ],
+   [
+    899,
+    554
+   ],
+   [
+    922,
+    531
+   ],
+   [
+    949,
+    514
+   ],
+   [
+    979,
+    504
+   ],
+   [
+    1110,
     500
    ],
    [
-    1496,
-    467
+    1208,
+    500
    ],
    [
-    1485,
-    435
+    1339,
+    496
    ],
    [
-    1467,
-    406
+    1369,
+    486
    ],
    [
-    1444,
-    383
+    1396,
+    469
    ],
    [
-    1415,
-    365
+    1419,
+    446
    ],
    [
-    1383,
-    354
+    1436,
+    419
    ],
    [
-    1250,
-    350
+    1446,
+    389
    ],
    [
-    1050,
-    350
+    1450,
+    358
    ],
    [
-    850,
-    350
+    1446,
+    326
+   ],
+   [
+    1436,
+    296
+   ],
+   [
+    1419,
+    269
+   ],
+   [
+    1396,
+    246
+   ],
+   [
+    1369,
+    229
+   ],
+   [
+    1339,
+    219
+   ],
+   [
+    1208,
+    215
+   ],
+   [
+    1007,
+    215
+   ],
+   [
+    807,
+    215
    ],
    [
     715,
-    350
+    215
    ],
    [
     655,
-    350
+    215
    ],
    [
     188,
-    350
+    215
    ]
   ]
  },
@@ -312,11 +312,11 @@
     ],
     [
      715,
-     800
+     780
     ],
     [
      -288,
-     800
+     780
     ]
    ],
    "renk": [
@@ -375,8 +375,8 @@
    "engel": "yok"
   }
  ],
- "arazi_en": "a rocky northern coast under a red-gold sunset: the sea fills the top edge with a short narrow inlet like a river mouth cutting down into the upper middle of the picture; the forest-scrub and black rocks fill the bottom edge; the open ground is windswept grey-brown turf with scattered boulders; the keep's low rise stands at the left of the picture (the castle will be drawn there by the game, calm ground around it, plates avoid it); a short wooden pier on the shore of the inlet is a side detail, not a part of the road; weathered red claw banners stand along the headland; the road is a salt-stained dirt track that enters at the upper left, runs east along the top north of the keep, turns south in the middle of the picture, runs east, turns down at the right side, runs west along the bottom of the shore and hooks up to the castle: the Redclaw Keep on its hill, at the foot of which the road arrives from the lower left.",
- "yol_en": "ONE road arm enters from outside the picture at the BOTTOM edge near the lower right, climbs and bends west along the bottom of the open ground, makes a wide U-turn on the left, runs east through the middle, makes another wide U-turn on the right and runs west along the upper part to reach the castle courtyard's right gate on the left side of the picture; the road never enters the water; no junctions, no forks, no crossings",
+ "arazi_en": "a rocky northern coast under a red-gold sunset: the sea fills the top edge with a short narrow inlet like a river mouth cutting down into the upper middle of the picture; the forest-scrub and black rocks fill the bottom edge; the open ground is windswept grey-brown turf with scattered boulders; the keep's low rise stands in the middle of the picture (the castle will be drawn there by the game, calm ground around it, plates avoid it); a short wooden pier on the shore of the inlet is a side detail, not a part of the road; weathered red claw banners stand along the headland; the road is a salt-stained dirt track that enters at the upper left, runs east along the top north of the keep, turns south in the middle of the picture, runs east, turns down at the right side, runs west along the bottom of the shore and hooks up to the castle: the Redclaw Keep on its hill, at the foot of which the road arrives from the lower left.",
+ "yol_en": "ONE road arm enters from outside the picture at the LEFT edge near the top, runs east along the top above the keep, turns south in the middle of the picture and runs east, turns down at the right side, runs west along the bottom and hooks up to arrive at the foot of the castle's bridge in the middle of the picture from the lower left; the road never enters the water; no junctions, no forks, no crossings",
  "tam": {
   "odak": [
    1657,
@@ -477,7 +477,7 @@
    "Kıyı şeridinde ve dar koyda dağılmış kürekler, kırık tahtalar, yırtık ağlar, devrik küçük tekneler, köpük ve ıslak kayalar",
    "Kale tepesinin çevresinde, arka planda yıpranmış taş sur parçası, kararmış kapı ve duvara yaslı bırakılmış merdivenler; kalenin kendi altındaki zemin sakin"
   ],
-  "ozet_tr": "Kızıl Pençe Kalesi: kızıl gün batımı, kayalık kuzey kıyısı. Odak: dar koyun ucunda iskele yanına çekilmiş kızıl yelkenli uzun gemi (yırtık kızıl yelken, dökülmüş sandıklar). İkincil: burunda kızıl pençe sancakları ve sönmüş kamplar, kıyıdaki kürek ve ağ kalıntıları, kalenin dış surları. Yol alt kenarın sağ kısmından girip yılan gibi (iki geniş U) soldaki kalenin sağ kapısına varır; ikinci kol alt kenardan girip ana yola katılır. Kale = Kızıl Pençe Kalesi (G10).",
+  "ozet_tr": "Kızıl Pençe Kalesi: kızıl gün batımı, kayalık kuzey kıyısı. Odak: dar koyun ucunda iskele yanına çekilmiş kızıl yelkenli uzun gemi (yırtık kızıl yelken, dökülmüş sandıklar). İkincil: burunda kızıl pençe sancakları ve sönmüş kamplar, kıyıdaki kürek ve ağ kalıntıları, kalenin dış surları. Yol sol kenardan (üst yükseklikte) girer, kalenin kuzeyinden doğuya yürür, ortada güneye dönüp doğuya yürür, sağda aşağı iner, alt kıyıda batıya döner ve ortadaki kaleye soldan alttan varır. Kale = Kızıl Pençe Kalesi (G10).",
   "tek_cumle_tr": "Kaptan kaçmış: kıyıya çekilmiş kızıl yelkenli uzun gemi, dökülmüş sandıklar ve çırpınan kızıl sancaklar acele bir terki anlatıyor.",
   "isik_en": "Low red-gold sunset light from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); a warm glow on the water and on the torn crimson sail.",
   "video_en": [
@@ -514,6 +514,30 @@
    [
     2250,
     950
+   ],
+   [
+    750,
+    1000
+   ],
+   [
+    1050,
+    1010
+   ],
+   [
+    1350,
+    1000
+   ],
+   [
+    1650,
+    1010
+   ],
+   [
+    1950,
+    420
+   ],
+   [
+    2250,
+    150
    ]
   ],
   "kollar_ek": {
@@ -529,54 +553,54 @@
      ],
      [
       1850,
-      1190
+      995
      ],
      [
       1850,
-      1150
+      955
      ],
      [
       1850,
-      1130
+      935
      ],
      [
       1847,
-      1095
+      906
      ],
      [
-      1836,
-      1061
+      1839,
+      878
      ],
      [
-      1820,
-      1030
+      1825,
+      852
      ],
      [
-      1797,
-      1003
+      1806,
+      829
      ],
      [
-      1770,
-      980
+      1783,
+      810
      ],
      [
-      1739,
-      964
+      1757,
+      796
      ],
      [
-      1705,
-      953
+      1729,
+      788
      ]
     ],
     "katil": 14
    }
   },
-  "yol_en": "TWO road arms: the MAIN arm enters at the BOTTOM edge near the lower right, bends west along the bottom and zigzags (U-turn on the left, U-turn on the right) across the open ground to the castle courtyard's right gate at the left; the SECOND arm (new) enters at the BOTTOM edge a little further left, climbs and bends west to merge softly into the bottom run of the main road; the road never enters the water; no other junctions, no crossings",
-  "yol_tr": "İki yol kolu vardır: ana kol alt kenarın sağ kısmından girip batıya döner, açık arazide yılan gibi (solda ve sağda geniş U dönüşleriyle) giderek soldaki kale avlusunun sağ kapısına varır; ikinci kol (yeni) alt kenardan biraz daha solda girip yükselir ve batıya dönerek ana yolun alt yürüyüşüne yumuşakça katılır."
+  "yol_en": "TWO road arms: the MAIN arm enters at the LEFT edge near the top, runs east along the coast, turns south down the east side and doubles back west along the bottom to hook up to the castle gate from the lower left; the SECOND arm (new) enters at the BOTTOM edge in the lower right, runs north and curves west to merge into the main road on its bottom run; no other junctions, no crossings",
+  "yol_tr": "İki yol kolu vardır: ana kol sol kenardan (üst yükseklikte) girer, kıyı boyunca doğuya yürür, doğuda güneye inip alttan batıya dönerek kalenin kapısına sol alttan varır; ikinci kol alt kenarın sağ kısmından girer, kuzeye yükselip batıya dönerek ana yolun alt yürüyüşüne katılır."
  },
  "sablon": "F",
- "kale_konum": "sol orta",
- "giris": "alt kenar (sag kisim; donus ana + ikinci kol)",
+ "kale_konum": "merkez tepe",
+ "giris": "sol-üst (sol kenar, üst yükseklik)",
  "plaka_marj": 116,
  "plaka_marj_x": 116,
  "bant_zorunlu": true,
@@ -597,6 +621,5 @@
  "avlu_yasak": true,
  "avlu_arka": 0.25,
  "yuva_y_min": 215.0,
- "yuva_y_max": 770.0,
- "g10c_not": "N290: s8d.json: donus icin kale_buyutme 1.7, ankraj (-100,600), yilan yol, avlu_yasak, 9 yuva (min 8), tam s8.json degismedi; avlu% G8b yeniden tanim bekliyor"
+ "yuva_y_max": 770.0
 }
