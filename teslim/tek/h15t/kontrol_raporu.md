@@ -9,8 +9,4 @@
 | 5. bant + HUD (N260/N257) | YESIL | B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.635, '667x375': 0.522, '1050x450': 0.685}) |
 | 6. G8h | YESIL | iki kol arasinda bos yuva yeri yok |
 | 7. E kenar uzatma | YESIL | E bagli: 3:2, genis_resim 399.4; e_sablon_kok stage15_tam ATLA None KAYNAK YOK: gelen/ icinde onayli resim yok; TABLO asset onayli kabul edildi (kok dogrulanamaz) |
-| 8. istek/isaretli resim + istem.txt | YESIL | [ko10/teslim/tek/h15t] YESIL: istem 8 bolum, renk katmanlari {'kirmizi': 2352, 'yesil': 1641, 'mavi': 4978, 'sari': 1830, 'turuncu': 2499}, kirmizi X 1 (hepsi eslesti + doldur), FORBIDDEN en sonda |
-
-## N309 madde 1 istisna (kol C n303 --bot, kol B son yerlesim botu)
-- 3 tohum normal gecti, kale 34/34 x3, yer kacagi 0, yer kaynakli kale hasari 0, k_min n301 yok. Kural: 3 tohum + yer sizintisi 0 + kale >=%70.
-- ZIP yalniz ChatGPT girdileri (png/jpg + istem.txt); bu rapor ZIP disinda.
+| 8. istek/isaretli resim + istem.txt | YESIL | [ko10/teslim/tek/h15t] YESIL: istem 8 bolum, renk katmanlari {'kirmizi': 2353, 'yesil': 1641, 'mavi': 4978, 'sari': 1830, 'turuncu': 2499}, kirmizi X 1 (hepsi eslesti + doldur), FORBIDDEN en sonda |

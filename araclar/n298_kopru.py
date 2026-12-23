@@ -60,6 +60,18 @@ def yap(d, F, n3, key=None):
         json.dump(dict(harita=key, resim_px=gh[5], cerceve_resim_px=[[round(a, 1), round(b, 1)] for a, b in gh[4]], resim_3_duzeltme='3_duzeltme_isaretli.png (E tuval 1536x1024)', cerceve_3_duzeltme_px=[[round(a, 1), round(b, 1)] for a, b in gh[1]], hayalet_ayak_izi_poligon_px=[[round(a, 1), round(b, 1)] for a, b in gh[2]], F_px=[round(x, 1), round(y, 1)], donusum='boyali 3072x2048 px -> dunya (avlu.json sol_ust, 1.875/px) -> E tuval px; kol C orijinal koordinatlari hayalet/%s.json (avlu_cercevesi_resim_px)' % key), open(os.path.join(cd, key + '.json'), 'w', encoding='utf-8'), indent=1)
     fj = F_json(d, key)   # N306: F = BOYALI yol ucu (olculmus, kopru_ayagi/<h>.json); kutu F merkezli
     if fj: x, y = fj; r = (max(int(x - 120), 0), max(int(y - 40), 0), min(int(x + 40), 1535), min(int(y + 40), 1023))
+    try:   # N309: kirmizi X halkasi ile F kutusu arasinda >=10 px bosluk: kutu F'yi icinde tutarak kisaltilir
+        t0 = tasi_oku(key) if key else []
+        if t0:
+            sys.path.insert(0, os.path.join(SP, 'gb2', 'araclar')); import e_paketi_uret as E0, bplus_model as M0
+            sp0_ = M0.veri(E0.tablo(), 'harita_' + key)['spots']; Pw0 = Pw_avlu4(key)
+            for m in t0:
+                q = Pw0((sp0_[m['yuva'] - 1][0], sp0_[m['yuva'] - 1][1] + 22)); cx_, cy_ = int(q[0]), int(q[1])
+                for (gx_, gy_) in ([(int(w[0]), int(w[1])) for w in [Pw0((m['yeni'][0], m['yeni'][1] + 22))]] if m['yeni'] else []) + [(cx_, cy_)]:
+                    if gx_ + 66 + 10 > r[0] and gx_ - 66 - 10 < r[2] and gy_ + 30 + 10 > r[1] and gy_ - 30 - 10 < r[3]:
+                        if gy_ - 30 - 10 > y: r = (r[0], r[1], r[2], min(r[3], gy_ - 40))
+                        elif gy_ + 30 + 10 < y: r = (r[0], max(r[1], gy_ + 40), r[2], r[3])
+    except Exception as e0: print('F kutu kisaltma atlandi', repr(e0)[:80])
     cv2.rectangle(im, r[:2], r[2:], (0, 140, 255), 4, cv2.LINE_AA); cv2.putText(im, 'F', (r[0] + 8, r[1] + 32), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 140, 255), 3, cv2.LINE_AA)
     tasi = tasi_oku(key) if key else []; TT = ''
     if tasi:
@@ -67,7 +79,7 @@ def yap(d, F, n3, key=None):
         sp = M.veri(E.tablo(), 'harita_' + key)['spots']; Pw = Pw_avlu4(key); RX, RY = 66, 30
         for n_, m in enumerate(tasi, 1):
             a = Pw((sp[m['yuva'] - 1][0], sp[m['yuva'] - 1][1] + 22)); c = (int(a[0]), int(a[1])); b = Pw((m['yeni'][0], m['yeni'][1] + 22)) if m['yeni'] else None; g = (int(b[0]), int(b[1])) if b else None
-            cv2.ellipse(im, c, (RX, RY), 0, 0, 360, (0, 0, 255), 3, cv2.LINE_AA); cv2.line(im, (c[0] - 22, c[1] - 14), (c[0] + 22, c[1] + 14), (0, 0, 255), 6, cv2.LINE_AA); cv2.line(im, (c[0] - 22, c[1] + 14), (c[0] + 22, c[1] - 14), (0, 0, 255), 6, cv2.LINE_AA); cv2.putText(im, 'R%d' % n_, (c[0] - 14, c[1] - RY - 6), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255), 2, cv2.LINE_AA)
+            cv2.ellipse(im, c, (RX, RY), 0, 0, 360, (0, 0, 255), 3, cv2.LINE_AA); cv2.line(im, (c[0] - 22, c[1] - 14), (c[0] + 22, c[1] + 14), (0, 0, 255), 6, cv2.LINE_AA); cv2.line(im, (c[0] - 22, c[1] + 14), (c[0] + 22, c[1] - 14), (0, 0, 255), 6, cv2.LINE_AA); cv2.putText(im, 'R%d' % n_, (c[0] - 14, c[1] + RY + 28), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255), 2, cv2.LINE_AA)
             if g is None:
                 TT += ('Plate R%d (RED X at Image %d (%d,%d)) is REMOVED completely: paint natural ground in its place, matching the surroundings, no ring, no shadow, no stone remains; it gets NO replacement. ' % (n_, n3, c[0], c[1])); continue
             cv2.ellipse(im, g, (RX, RY), 0, 0, 360, (0, 220, 0), 4, cv2.LINE_AA); cv2.putText(im, 'G%d' % n_, (g[0] - 14, g[1] - RY - 6), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 220, 0), 2, cv2.LINE_AA)

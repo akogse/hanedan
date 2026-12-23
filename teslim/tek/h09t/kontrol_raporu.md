@@ -10,7 +10,3 @@
 | 6. G8h | YESIL | iki kol arasinda bos yuva yeri yok |
 | 7. E kenar uzatma | YESIL | E ayni istemde (ZIP ONCESI modu): EXTEND THE FRAME + 1_sablon + 2_kenar_referansi var; SIFT kok assert GECTI: oran 0.962 olcek 0.7829 (beklenen 0.783) kayma [166.7, 111.1]; genis_resim/3:2 kontrolu RESIM SONRASI (--e-modu=sonra) |
 | 8. istek/isaretli resim + istem.txt | YESIL | [ko10/teslim/tek/h09t] YESIL: istem 8 bolum, renk katmanlari {'kirmizi': 9264, 'yesil': 6627, 'turuncu': 2496}, kirmizi X 4 (hepsi eslesti + doldur), FORBIDDEN en sonda |
-
-## N309 madde 1 istisna (kol C n303 --bot, kol B son yerlesim botu)
-- 3 tohum normal gecti, kale 28/28 x3, yer kacagi 0, yer kaynakli kale hasari 0, k_min n301 yok. Kural: 3 tohum + yer sizintisi 0 + kale >=%70.
-- ZIP yalniz ChatGPT girdileri (png/jpg + istem.txt); bu rapor ZIP disinda.
