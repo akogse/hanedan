@@ -10,17 +10,26 @@ ET = next((a.split('=')[1] for a in sys.argv if a.startswith('--ek=')), '')   # 
 ONLY = [int(x) for x in next((a.split('=')[1] for a in sys.argv if a.startswith('--k=')), '').split(',') if x]
 
 KILIT = 'C:/Users/User/AppData/Local/Temp/claude/s/046920413632/scratchpad'
+import atexit, time
+HELD = [False, 0]   # [tutuluyor mu, blokta kosu sayisi]
+def _rel():
+    subprocess.run(['sh', KILIT + '/bot_kilit_birak.sh', 'kol-b']); HELD[0] = False; HELD[1] = 0
+atexit.register(lambda: HELD[0] and _rel())
+def ram():
+    q = subprocess.run(['powershell', '-c', "$o=Get-CimInstance Win32_OperatingSystem; [int](100-100*$o.FreePhysicalMemory/$o.TotalVisibleMemorySize)"], capture_output=True, text=True).stdout.split()
+    return int(q[0]) if q else 99
 def kapi():
-    # ORTAK BOT KILIDI (N307) + RAM %85 kapisi; bitince birak() cagrilmali
-    import time
+    # ORTAK BOT KILIDI (N307): 8 kosuluk bloklar halinde tutulur (kol C kilit_bekle.txt yazarsa blok biter); RAM %85 kapisi
     while True:
-        subprocess.run(['sh', KILIT + '/bot_kilit_al.sh', 'kol-b'])
-        q = subprocess.run(['powershell', '-c', "$o=Get-CimInstance Win32_OperatingSystem; [int](100-100*$o.FreePhysicalMemory/$o.TotalVisibleMemorySize)"], capture_output=True, text=True).stdout.split()
-        if q and int(q[0]) < 85: return
-        subprocess.run(['sh', KILIT + '/bot_kilit_birak.sh', 'kol-b']); time.sleep(30)
+        if not HELD[0]:
+            subprocess.run(['sh', KILIT + '/bot_kilit_al.sh', 'kol-b']); HELD[0] = True; HELD[1] = 0
+        else:
+            open(KILIT + '/bot_kilit.txt', 'w').write(f'kol-b {int(time.time())}')
+        if ram() < 85: HELD[1] += 1; return
+        _rel(); time.sleep(30)
 
 def birak():
-    subprocess.run(['sh', KILIT + '/bot_kilit_birak.sh', 'kol-b'])
+    if HELD[1] >= 8 or os.path.exists(KILIT + '/kilit_bekle.txt'): _rel()
 
 def kos(k, z, t, yfile=None, strat=None, et=''):
     kapi()
@@ -63,51 +72,53 @@ def yfile(k):
     json.dump({str(sid): [S[i] for i in l] + [S[i] + [1] for i in sorted(mine)]}, open(f, 'w'))
     return f
 N = len(pool)
-res = {'bolum': sid, 'yuva': n, 'maden': len(mine), 'havuz': N, 'normal': {}, 'zor': {}, 'zirh': {}, 'sira_atilan': [], 'probe_gecti': r and r[0]}
+res = {'bolum': sid, 'yuva': n, 'maden': len(mine), 'havuz': N, 'normal': {}, 'zor': {}, 'zirh': {}, 'tek_tohum_ilk_gecis': True, 'probe_gecti': bool(r and r[0])}
 cache = {}
-def gec(k, z, strat=None):
-    key = (k, z, strat)
-    if key in cache: return cache[key]
-    f = yfile(k); sonuc = []
-    for t in range(3):
-        q = kos(k, z, t, f, strat, '_zirh' if strat else ''); sonuc.append(q)
-    ok = all(x and x[0] for x in sonuc)
-    (res['zirh'] if strat else (res['normal'] if z == 1.0 else res['zor']))[str(k)] = {'gecti': sum(1 for x in sonuc if x and x[0]), 'kale': [x[1] if x else None for x in sonuc]}
-    cache[key] = ok; json.dump(res, open(os.path.join(out, f'b{sid}_sonuc.json'), 'w'), ensure_ascii=False)
+def gec(k, z, tohumlar, strat=None):
+    """tohumlar: kullanilacak tohum listesi; hepsi gecerse True. Sonuc cache'i tohum basina tutulur."""
+    ok = True
+    for t in tohumlar:
+        key = (k, z, strat, t)
+        if key not in cache:
+            q = kos(k, z, t, yfile(k), strat, '_zirh' if strat else '')
+            cache[key] = bool(q and q[0])
+            h = (res['zirh'] if strat else (res['normal'] if z == 1.0 else res['zor'])).setdefault(str(k), {'gecti': 0, 'tohum': 0, 'kale': []})
+            h['tohum'] += 1; h['gecti'] += 1 if cache[key] else 0; h['kale'].append(q[1] if q else None)
+            json.dump(res, open(os.path.join(out, f'b{sid}_sonuc.json'), 'w'), ensure_ascii=False)
+        ok = ok and cache[key]
+        if not ok: break
     return ok
-def min_k(z, hi, lo_known_fail=0):
-    # hi gecer varsayilir; asagi dogru ikili arama
-    lo = lo_known_fail  # lo gecmez
+def bitir():
+    json.dump(res, open(os.path.join(out, f'b{sid}_sonuc.json'), 'w'), ensure_ascii=False)
+    print(json.dumps(res, ensure_ascii=False)); sys.exit(0)
+if not res['probe_gecti']:
+    res['min_normal'] = None; res['not'] = 'tam yuvada bile gecmedi (tohum 0)'; bitir()
+k45 = max(1, round(N * 0.45))
+# 1) ilk gecis: tek tohum, yalniz k=2 ve k=%45
+p2 = gec(2, 1.0, [0]) if N > 2 else True
+p45 = gec(k45, 1.0, [0]) if k45 > 2 else p2
+if p2 and p45:
+    res['not'] = 'kolay: k=2 ve %45 tek tohumla gecti'
+    res['min_normal'] = 1 if gec(1, 1.0, [0]) else 2
+    res['hizli'] = True
+else:
+    hi = k45 if p45 else N   # N probe ile gecti
+    lo = 2 if p45 else k45   # lo: gecmeyen
+    if p45 and p2: lo = 1
+    # ikili arama (tek tohum)
     while hi - lo > 1:
         mid = (hi + lo) // 2
-        if mid < 1: break
-        if gec(mid, z): hi = mid
+        if gec(mid, 1.0, [0]): hi = mid
         else: lo = mid
-    return hi
-# kaba tarama
-esik = [N] + [max(1, round(N * p)) for p in (0.8, 0.6, 0.45)]
-esik = sorted(set(esik), reverse=True)
-hi, lo = None, 0
-for i, k in enumerate(esik):
-    if gec(k, 1.0): hi = k
-    else: lo = k; break
-else:
-    # ilk uc esik (%100/80/60) ve %45 hep gecti: kolay bolum, ikili arama yerine k=2 ve k=1
-    for k in (2, 1):
-        if k < hi:
-            if gec(k, 1.0): hi = k
-            else: lo = k; break
-if hi is None:
-    res['min_normal'] = None; res['not'] = 'tam yuvada bile gecmedi'
-else:
-    res['min_normal'] = min_k(1.0, hi, lo)
-    # zor: normal alt sinir civari + hi ile dogrula
-    zh = res['min_normal'] + 1
-    if gec(min(N, zh), 1.5): res['min_zor'] = min_k(1.5, min(N, zh), max(0, res['min_normal'] - 1))
-    else: res['min_zor'] = '>' + str(min(N, zh))
-if res.get('min_normal'):
-    for kk in (res['min_normal'] - 1, res['min_normal'] - 2):
-        if kk >= 1: gec(kk, 1.0, '3')   # zirhli dogrulamasi: stratejiye bagimlilik kaniti
-res['pay'] = (N - res['min_normal']) if res.get('min_normal') else None
-json.dump(res, open(os.path.join(out, f'b{sid}_sonuc.json'), 'w'), ensure_ascii=False)
-print(json.dumps(res, ensure_ascii=False))
+    k = hi
+    # sinirda 3 tohum dogrulama: k 3/3 gecmeli, k-1 3/3 gecmemeli
+    while k < N and not gec(k, 1.0, [0, 1, 2]): k += 1
+    while k > 1 and gec(k - 1, 1.0, [0, 1, 2]): k -= 1
+    res['min_normal'] = k
+mk = res['min_normal']
+# zirhli (min k-1, tek tohum) ve zorK1.5 (min k ve k-1, tek tohum)
+if mk > 1: gec(mk - 1, 1.0, [0], '3')
+res['min_zor'] = mk if gec(mk, 1.5, [0]) else '>' + str(mk)
+if mk > 1 and gec(mk - 1, 1.5, [0]): res['min_zor'] = mk - 1
+res['pay'] = N - mk
+bitir()
