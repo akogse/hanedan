@@ -1,0 +1,639 @@
+{
+ "_aciklama": "s11 (Fısıltılar Mezarlığı, ilk ziyaret bölüm 21; E: iki giriş sol kenarın üst ve alt bölümlerinden, x~900 Y birleşimi, tek geniş S, kale sağ orta). N242 kararı. Hikâye: araclar/hikaye32.py (21).",
+ "zemin": [
+  60,
+  62,
+  66
+ ],
+ "ankraj": [
+  1830.0,
+  600.0
+ ],
+ "kale_g": 440,
+ "yuva_n": 12,
+ "yuva_min": 9,
+ "yuva_deneme": 700,
+ "kollar": {
+  "ana": [
+   [
+    -288,
+    950
+   ],
+   [
+    -100,
+    950
+   ],
+   [
+    100,
+    950
+   ],
+   [
+    300,
+    950
+   ],
+   [
+    500,
+    950
+   ],
+   [
+    700,
+    950
+   ],
+   [
+    900,
+    950
+   ],
+   [
+    1100,
+    950
+   ],
+   [
+    1300,
+    950
+   ],
+   [
+    1350,
+    950
+   ],
+   [
+    1383,
+    946
+   ],
+   [
+    1415,
+    935
+   ],
+   [
+    1444,
+    917
+   ],
+   [
+    1467,
+    894
+   ],
+   [
+    1485,
+    865
+   ],
+   [
+    1496,
+    833
+   ],
+   [
+    1500,
+    800
+   ],
+   [
+    1496,
+    767
+   ],
+   [
+    1485,
+    735
+   ],
+   [
+    1467,
+    706
+   ],
+   [
+    1444,
+    683
+   ],
+   [
+    1415,
+    665
+   ],
+   [
+    1383,
+    654
+   ],
+   [
+    1350,
+    650
+   ],
+   [
+    1150,
+    650
+   ],
+   [
+    950,
+    650
+   ],
+   [
+    750,
+    650
+   ],
+   [
+    717,
+    646
+   ],
+   [
+    685,
+    635
+   ],
+   [
+    656,
+    617
+   ],
+   [
+    633,
+    594
+   ],
+   [
+    615,
+    565
+   ],
+   [
+    604,
+    533
+   ],
+   [
+    600,
+    500
+   ],
+   [
+    604,
+    467
+   ],
+   [
+    615,
+    435
+   ],
+   [
+    633,
+    406
+   ],
+   [
+    656,
+    383
+   ],
+   [
+    685,
+    365
+   ],
+   [
+    717,
+    354
+   ],
+   [
+    750,
+    350
+   ],
+   [
+    950,
+    350
+   ],
+   [
+    1050,
+    350
+   ],
+   [
+    1150,
+    350
+   ],
+   [
+    1350,
+    350
+   ],
+   [
+    1550,
+    350
+   ],
+   [
+    1590,
+    350
+   ],
+   [
+    1650,
+    350
+   ],
+   [
+    2118,
+    350
+   ]
+  ],
+  "ikinci": [
+   [
+    -288,
+    170
+   ],
+   [
+    -100,
+    170
+   ],
+   [
+    700,
+    170
+   ],
+   [
+    850,
+    200
+   ],
+   [
+    930,
+    290
+   ],
+   [
+    1050,
+    350
+   ],
+   [
+    1150,
+    350
+   ],
+   [
+    1350,
+    350
+   ],
+   [
+    1550,
+    350
+   ],
+   [
+    1590,
+    350
+   ],
+   [
+    1650,
+    350
+   ],
+   [
+    2118,
+    350
+   ]
+  ]
+ },
+ "arazi": [
+  {
+   "ad": "orman_ust",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     -240
+    ],
+    [
+     2304,
+     -240
+    ],
+    [
+     2304,
+     30
+    ],
+    [
+     0,
+     30
+    ]
+   ],
+   "renk": [
+    56,
+    60,
+    64
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "orman_alt",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     990
+    ],
+    [
+     2304,
+     990
+    ],
+    [
+     2304,
+     1296
+    ],
+    [
+     0,
+     1296
+    ]
+   ],
+   "renk": [
+    56,
+    60,
+    64
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kale_tepesi",
+   "tip": "poly",
+   "nokta": [
+    [
+     1610,
+     -124
+    ],
+    [
+     2592,
+     -124
+    ],
+    [
+     2592,
+     800
+    ],
+    [
+     1610,
+     800
+    ]
+   ],
+   "renk": [
+    100,
+    100,
+    104
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "mezar_sirasi_a",
+   "tip": "rect",
+   "nokta": [
+    1000,
+    100,
+    1100,
+    300
+   ],
+   "renk": [
+    88,
+    92,
+    96
+   ],
+   "engel": "yok"
+  },
+  {
+   "ad": "mezar_sirasi_b",
+   "tip": "rect",
+   "nokta": [
+    380,
+    420,
+    560,
+    520
+   ],
+   "renk": [
+    88,
+    92,
+    96
+   ],
+   "engel": "yok"
+  },
+  {
+   "ad": "harap_kapi_kemeri",
+   "tip": "elips",
+   "nokta": [
+    1300,
+    880,
+    90,
+    45
+   ],
+   "renk": [
+    80,
+    82,
+    90
+   ],
+   "engel": "yok"
+  },
+  {
+   "ad": "sis_cukuru",
+   "tip": "elips",
+   "nokta": [
+    2150,
+    900,
+    120,
+    60
+   ],
+   "renk": [
+    70,
+    80,
+    86
+   ],
+   "engel": "yok"
+  }
+ ],
+ "arazi_en": "an old cemetery at night under cold blue-green moonlight: dead trees, black rock and low mist fill the top edge and the bottom edge; the open ground is dark damp earth laid out with long rows of leaning gravestones and freshly opened graves between the legs of the road; at the heart of the field stands the old stone crypt with its door ajar (the focal point, calm ground around it, plates avoid it); a rusted iron gate and fence posts with black-and-bone banners stand at the edges; the road is a dirt track that enters at the LEFT edge in its lower part and zigzags in two wide U-turns up through the cemetery to the castle at the right of the picture, a second dirt path from the upper left joins it before the castle gate.",
+ "yol_en": "TWO road arms: one enters from outside the picture at the LEFT edge in its lower part and runs east along the lower field, the other at the LEFT edge in its upper part; they join before the castle's courtyard gate; after a wide U-turn on the right and a second U-turn on the left the road zigzags up through the cemetery and finally runs east along the upper part to the castle's left-wall gate at the right of the picture; no junctions other than the join, no crossings",
+ "tam": {
+  "odak": [
+   1250.0,
+   60.0,
+   1490.0,
+   190.0
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": "gece",
+  "an_tr": "soğuk mavi gece, fısıldayan sis (ilk ziyaret)",
+  "an_en": "a cold blue-green night, low mist, a faint pale glow from the old crypts",
+  "an_en_kisa": "a cold blue night in an old cemetery where whispering mist drifts between leaning gravestones and a crypt door stands ajar",
+  "yer_en": "Graveyard of Whispers",
+  "hikaye_en": "A cemetery at night where the dead are being called: low cold mist drifts between long rows of leaning gravestones, open graves with fresh heaps of earth line the paths, pale ghost-lamps float over the stones, and at the heart of the field an old stone crypt has its iron door ajar with a pale blue-green light seeping out; carved black-and-bone banners of the necromancer hang from the cemetery gate and fence posts. No figures anywhere.",
+  "odak_en": "THE WHISPERING CRYPT: an old moss-covered stone crypt in the upper part of the cemetery with its heavy iron door standing ajar, a pale blue-green light and a thin column of cold mist seeping out of the doorway, a ring of leaning gravestones and freshly opened graves around it, carved bone-white runes glowing faintly on the lintel (abstract marks only), no figure of any kind. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Fısıldayan mezar odası: mezarlığın ortasında, kapısı aralık duran yosunlu eski taş mezar odası; eşiğinden sızan soluk mavi-yeşil ışık ve ince soğuk sis sütunu, çevresinde eğik mezar taşları ve yeni açılmış mezarlar, lento üzerinde soluk parlayan kemik beyazı işaretler; üstünde hiçbir figür yok.",
+  "ikincil_en": [
+   "OPEN GRAVES AND FRESH EARTH: rows of freshly opened graves with heaps of dark earth and dropped spades along the paths between the legs of the road, tilted gravestones and stone urns around them (objects only, never on the road).",
+   "GHOST-LAMPS AND MIST: pale blue lanterns floating low over the stones and cold mist curling between the graves, glowing marks drawn in the earth.",
+   "THE CEMETERY GATE AND FENCE: a rusted iron gate with bone-white finials and black-and-bone banners on fence posts at the edges of the field, half lost in the mist."
+  ],
+  "ikincil_tr": [
+   "Açık mezarlar ve taze toprak: yolun kolları arasındaki patikalar boyunca yeni açılmış mezarlar, koyu toprak yığınları, bırakılmış küreklerle eğik mezar taşları ve taş küller (yalnız nesne, yola asla değmez)",
+   "Alçakta süzülen soluk mavi fenerler ve mezarlar arasında kıvrılan soğuk sis, toprağa çizilmiş parlayan işaretler",
+   "Mezarlığın kenarlarında paslı demir kapı, kemik beyazı sivri uçlar ve çit direklerinde kara-kemik sancaklar, sisin içinde yarı gizli"
+  ],
+  "ozet_tr": "Fısıltılar Mezarlığı: soğuk mavi gece, alçak sis. Odak: mezarlığın ortasında kapısı aralık, soluk ışık sızdıran eski taş mezar odası. İkincil: açık mezarlar ve taze toprak, süzülen mavi fenerler, paslı kapı ve kara-kemik sancaklar. İki yol kolu vardır: biri sol kenarın üst bölümünden, öbürü sol kenarın alt bölümünden girer; iki kol soldaki mezarlık yolunda birleşir (Y) ve tek geniş S ile sağ ortadaki kaleye alttan varır. Kale = mezarlığın bekçi kalesi (G10).",
+  "tek_cumle_tr": "Mezarlığın ortasındaki mezar odasının kapısı aralık; sis fısıldıyor, açık mezarlar ve mavi fenerler bir çağrıyı anlatıyor.",
+  "isik_en": "One cold blue-green moonlight from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); pale glow only at the crypt doorway and the floating lanterns.",
+  "video_en": [
+   "cold mist curls slowly between the graves and out of the crypt doorway",
+   "the pale blue lanterns bob and flicker",
+   "the black-and-bone banners flutter",
+   "faint glowing marks pulse in the earth",
+   "a few bats cross the dark sky"
+  ],
+  "video_tr": [
+   "mezarlar arasında ve mezar odasının kapısından soğuk sis kıvrılır",
+   "soluk mavi fenerler sallanır ve titrer",
+   "kara-kemik sancaklar dalgalanır",
+   "toprakta silik parlayan işaretler atar",
+   "karanlık gökte birkaç yarasa"
+  ],
+  "hikaye_nesne": [
+   [
+    150,
+    450
+   ],
+   [
+    750,
+    950
+   ],
+   [
+    1050,
+    950
+   ],
+   [
+    1650,
+    950
+   ]
+  ],
+  "yol_tr": "İki yol kolu vardır: biri sol kenarın üst bölümünden, öbürü sol kenarın alt bölümünden girer; ikisi mezarlığın solunda Y ile birleşir ve tek geniş bir S ile sağ ortadaki kaleye sol alttan varır."
+ },
+ "donus": {
+  "odak": [
+   1250.0,
+   60.0,
+   1490.0,
+   190.0
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": "gece",
+  "an_tr": "dönüş (yer tutucu: dönüş bu kolda tasarlanmadı)",
+  "an_en": "a cold blue-green night, low mist, a faint pale glow from the old crypts",
+  "an_en_kisa": "a cold blue night in an old cemetery where whispering mist drifts between leaning gravestones and a crypt door stands ajar",
+  "yer_en": "Graveyard of Whispers",
+  "hikaye_en": "A cemetery at night where the dead are being called: low cold mist drifts between long rows of leaning gravestones, open graves with fresh heaps of earth line the paths, pale ghost-lamps float over the stones, and in the upper part of the field an old stone crypt has its iron door ajar with a pale blue-green light seeping out; carved black-and-bone banners of the necromancer hang from the cemetery gate and fence posts. No figures anywhere. A freshly beaten track comes in from the bottom edge, bends east and joins the lower run of the road as it zigzags up to the castle.",
+  "odak_en": "THE WHISPERING CRYPT: an old moss-covered stone crypt in the upper part of the cemetery with its heavy iron door standing ajar, a pale blue-green light and a thin column of cold mist seeping out of the doorway, a ring of leaning gravestones and freshly opened graves around it, carved bone-white runes glowing faintly on the lintel (abstract marks only), no figure of any kind. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Fısıldayan mezar odası: mezarlığın ortasında, kapısı aralık duran yosunlu eski taş mezar odası; eşiğinden sızan soluk mavi-yeşil ışık ve ince soğuk sis sütunu, çevresinde eğik mezar taşları ve yeni açılmış mezarlar, lento üzerinde soluk parlayan kemik beyazı işaretler; üstünde hiçbir figür yok.",
+  "ikincil_en": [
+   "OPEN GRAVES AND FRESH EARTH: rows of freshly opened graves with heaps of dark earth and dropped spades along the paths between the legs of the road, tilted gravestones and stone urns around them (objects only, never on the road).",
+   "GHOST-LAMPS AND MIST: pale blue lanterns floating low over the stones and cold mist curling between the graves, glowing marks drawn in the earth.",
+   "THE CEMETERY GATE AND FENCE: a rusted iron gate with bone-white finials and black-and-bone banners on fence posts at the edges of the field, half lost in the mist."
+  ],
+  "ikincil_tr": [
+   "Açık mezarlar ve taze toprak: yolun kolları arasındaki patikalar boyunca yeni açılmış mezarlar, koyu toprak yığınları, bırakılmış küreklerle eğik mezar taşları ve taş küller (yalnız nesne, yola asla değmez)",
+   "Alçakta süzülen soluk mavi fenerler ve mezarlar arasında kıvrılan soğuk sis, toprağa çizilmiş parlayan işaretler",
+   "Mezarlığın kenarlarında paslı demir kapı, kemik beyazı sivri uçlar ve çit direklerinde kara-kemik sancaklar, sisin içinde yarı gizli"
+  ],
+  "ozet_tr": "Fısıltılar Mezarlığı: soğuk mavi gece, alçak sis. Odak: mezarlığın üst kısmında kapısı aralık, soluk ışık sızdıran eski taş mezar odası. İkincil: açık mezarlar ve taze toprak, süzülen mavi fenerler, paslı kapı ve kara-kemik sancaklar. Yol sol kenarın alt kısmından girip yılan gibi (iki geniş U) sağdaki kalenin sol kapısına varır; ikinci kol sol üstten girip üst yürüyüşe katılır. Kale = mezarlığın bekçi kalesi (G10). YENİ KOL (G8e): üçüncü kol alt kenardan girip kavisle alt yürüyüşe katılır.",
+  "tek_cumle_tr": "Mezarlığın ortasındaki mezar odasının kapısı aralık; sis fısıldıyor, açık mezarlar ve mavi fenerler bir çağrıyı anlatıyor.",
+  "isik_en": "One cold blue-green moonlight from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); pale glow only at the crypt doorway and the floating lanterns.",
+  "video_en": [
+   "cold mist curls slowly between the graves and out of the crypt doorway",
+   "the pale blue lanterns bob and flicker",
+   "the black-and-bone banners flutter",
+   "faint glowing marks pulse in the earth",
+   "a few bats cross the dark sky"
+  ],
+  "video_tr": [
+   "mezarlar arasında ve mezar odasının kapısından soğuk sis kıvrılır",
+   "soluk mavi fenerler sallanır ve titrer",
+   "kara-kemik sancaklar dalgalanır",
+   "toprakta silik parlayan işaretler atar",
+   "karanlık gökte birkaç yarasa"
+  ],
+  "hikaye_nesne": [
+   [
+    150,
+    450
+   ],
+   [
+    750,
+    950
+   ],
+   [
+    1050,
+    950
+   ],
+   [
+    1650,
+    950
+   ]
+  ],
+  "yol_tr": "Üç yol kolu vardır: ana kol sol kenarın alt kısmından girer, alt tarlada doğuya yürür, sağda geniş U ile yukarı döner, ortadan batıya gider, solda ikinci U ile yukarı döner ve üst boyunca doğuya yürüyüp sağdaki kale avlusunun sol kapısına varır; ikinci kol sol kenarın üst kısmından girip kapıdan önce üst yürüyüşe katılır; üçüncü kol (yeni) alt kenardan girip doğuya dönerek alt yürüyüşe katılır.",
+  "kollar_ek": {
+   "alt": {
+    "bas": [
+     [
+      1000,
+      1500
+     ],
+     [
+      1000,
+      1350
+     ],
+     [
+      1000,
+      1160
+     ],
+     [
+      1000,
+      1120
+     ],
+     [
+      1000,
+      1100
+     ],
+     [
+      1003,
+      1071
+     ],
+     [
+      1011,
+      1043
+     ],
+     [
+      1025,
+      1017
+     ],
+     [
+      1044,
+      994
+     ],
+     [
+      1067,
+      975
+     ],
+     [
+      1093,
+      961
+     ],
+     [
+      1121,
+      953
+     ]
+    ],
+    "katil": 8
+   }
+  },
+  "yol_en": "THREE road arms: the MAIN arm enters at the LEFT edge in its lower part, runs east along the lower field, turns up in a wide U-turn on the right, runs west through the middle, turns up in a second wide U-turn on the left and runs east along the upper part to the castle courtyard's left gate at the right of the picture; the SECOND arm enters at the LEFT edge in its upper part and merges into the upper run before the gate; the THIRD arm (new) enters at the BOTTOM edge and bends east to merge softly into the lower run; no other junctions, no crossings"
+ },
+ "sablon": "E",
+ "kale_konum": "sag orta",
+ "giris": "sol kenar alt + sol kenar ust (iki kol); donus + alt kenar (ucuncu kol)",
+ "plaka_marj": 0,
+ "plaka_marj_x": 0,
+ "bant_zorunlu": false,
+ "detay_kontrol": true,
+ "alan_kale_say": true,
+ "yuva_cv_min": 0.07,
+ "yuva_tohum_say": 10,
+ "giris_ust_alt_kabul": true,
+ "kavis_esik": 90,
+ "g8b_esik_gerekce": "N250/N252: onayli resim (harita11_tam.png) iki kol yolu resimden izlendi (kol 1 kavis ~92); kavis esigi bu harita icin 90 (resimden_yol istisnasi, kavis>=65)",
+ "resimden_yol": true,
+ "yuva_birlesik": false,
+ "yuva_bot_kanit": "bot32 B+ layout (10 yuva) bolum 23+24, 3 tohum, dengeli+zirh: normal 12/12 hucre GECTI (b23 kale 30/30; b24 dengeli 20-27/30, zirh 29-30/30); zorK 1.5: b23 dengeli 30/30, zirh 8-26/30 (gecti); b24 dengeli+zirh 0/30 (dalga 10/12) KALDI: eski (oyundaki) duzenle ayni stres sonucu, zorK 1.5 stres sinirina bakiniz (n258/bot_kaniti_paket1.md)",
+ "kopru": [
+  1949,
+  753
+ ],
+ "bplus_anahtar": "stage11_donus",
+ "g8h_engel": {
+  "gerekce": "N259: G8h ile bant cakisirsa bant oncelikli. Bos yer adaylari (595,831),(607,843) B+ kamerasinda (844x390 ve 1050x450) buyu dugmeleri yasak alanina biner (bplus_bant.py kontrolu); orada plaka olamaz.",
+  "kroki_isareti": "sol alt (595,831) bolgesi"
+ },
+ "kale_buyutme": 1.7,
+ "avlu_yasak": true,
+ "avlu_arka": 0.25,
+ "yuva_y_min": 215.0,
+ "yuva_y_max": 770.0,
+ "g10c_not": "N290: s11d.json: donus kale_buyutme 1.7, ankraj (1830,600), yilan yol, kapi sol sur, 9 yuva (min 9); s11.json (tam) degismedi; avlu% G8b yeniden tanim bekliyor"
+}
