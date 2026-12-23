@@ -301,12 +301,28 @@ AD = {1: 'plakalar (N280)', 2: 'SERT+UYARI (N300)', 3: 'avlu + hayalet kilidi (N
 def main():
     a = [x for x in sys.argv[1:]]; paket = yuva = None
     if '--paket' in a: i = a.index('--paket'); paket = a[i + 1]; del a[i:i + 2]
-    rapor = None; bot = None
+    rapor = None; bot = None; zipf = None
+    if '--zip' in a: i = a.index('--zip'); zipf = a[i + 1]; del a[i:i + 2]
     if '--bot' in a: i = a.index('--bot'); bot = (a[i + 1], int(a[i + 2])); del a[i:i + 3]
     if '--rapor' in a: i = a.index('--rapor'); rapor = a[i + 1]; del a[i:i + 2]
     if '--yuva' in a: i = a.index('--yuva'); yuva = a[i + 1]; del a[i:i + 2]
     if not a: raise SystemExit(__doc__)
-    k = ad_coz(a[0]); R = kontrol(k, paket, yuva); os.makedirs(CIKTI, exist_ok=True)
+    k = ad_coz(a[0]); zip_sor = []
+    if zipf:   # N309 kural: kullanici ZIP'ine yalniz ChatGPT girdileri (png/jpg + istem.txt); kontrol_raporu.md / kol_a_olcum_notu.md ZIP'e girmez (klasorde ayri)
+        import zipfile, tempfile
+        z = zipfile.ZipFile(zipf); ad_ = [os.path.basename(n) for n in z.namelist() if not n.endswith('/')]
+        yasak = [n for n in ad_ if not re.search(r'\.(png|jpg|jpeg)$', n, re.I) and n != 'istem.txt']
+        if yasak: zip_sor.append('ZIP icinde ChatGPT girdisi olmayan dosya: %s (yalniz png/jpg + istem.txt)' % yasak)
+        if paket is None:
+            tmp = tempfile.mkdtemp(prefix='n303zip_'); z.extractall(tmp); paket = tmp
+            alt = [d for d in os.listdir(tmp) if os.path.isdir(os.path.join(tmp, d))]
+            if alt and not os.path.exists(os.path.join(tmp, 'istem.txt')): paket = os.path.join(tmp, alt[0])
+    R = kontrol(k, paket, yuva); os.makedirs(CIKTI, exist_ok=True)
+    if zip_sor: R[8] = dict(durum='KIRMIZI', neden=' | '.join(zip_sor) + ' | ' + R[8]['neden'])
+    elif zipf: R[8]['neden'] += ' | ZIP icerigi yalniz ChatGPT girdileri (png/jpg + istem.txt)'
+    # N309: onayli G8h istisnasi (inceleyen/kullanici karari; arac yalniz gerekce satirini yazar)
+    G8H_IST = {'stage11_tam': 'kripta catisi yuva alamaz (G8h bos yer kripta catisinda); bot 3/3 kale 30/30'}
+    if R.get(6, {}).get('durum') == 'KIRMIZI' and k in G8H_IST: R[6] = dict(durum='ISTISNA', neden='madde 6 G8h istisna ONAYLI: %s | ham bulgu: %s' % (G8H_IST[k], R[6]['neden']))
     if bot:
         bo = bot_ozet(*bot)
         if bo is None: R[1]['neden'] += ' | bot verisi yok (%s)' % bot[0]
