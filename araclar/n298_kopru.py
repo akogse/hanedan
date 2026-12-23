@@ -37,8 +37,10 @@ def hayalet_uygula(im, key):
     a0 = g((0, 0)); a1 = g((W0, H0)); ax = (a1[0] - a0[0]) / W0; ay = (a1[1] - a0[1]) / H0
     ov = cv2.imdecode(np.fromfile(hp + '.png', np.uint8), cv2.IMREAD_UNCHANGED)
     M = np.float32([[ax, 0, a0[0]], [0, ay, a0[1]]]); w = cv2.warpAffine(ov, M, (1536, 1024), flags=cv2.INTER_AREA)
+    sari = np.abs(im.astype(int) - np.array([0, 255, 255])).sum(2) < 90   # avlu cizgisi (sari) hayaletin altinda altina donmesin
     if w.shape[2] == 4:
         al = (w[:, :, 3:4].astype(np.float32) / 255.0) * 0.55; im[:] = (im * (1 - al) + w[:, :, :3] * al).astype(np.uint8)
+    im[sari] = (0, 255, 255)
     fo = np.array(hj['ayak_izi_poligon_resim_px']); fr = np.array(hj['avlu_cercevesi_resim_px']); x0, y0 = min(fo[:, 0].min() - 6, fr[:, 0].min()), min(fo[:, 1].min() - 6, fr[:, 1].min()); x1, y1 = max(fo[:, 0].max() + 6, fr[:, 0].max()), max(fo[:, 1].max() + 6, fr[:, 1].max())
     cer3072 = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
     cer = [list(g(q)) for q in cer3072]; ayak = [list(g(q)) for q in hj['ayak_izi_poligon_resim_px']]

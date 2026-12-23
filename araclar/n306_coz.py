@@ -23,7 +23,7 @@ def sert(pl):
     for i in range(len(pl)):
         for j in range(i + 1, len(pl)):
             dx, dy = abs(pl[i][0] - pl[j][0]), abs(pl[i][1] - pl[j][1])
-            if (dx < 60 and dy < need(dx, 150, 60)) or (dx < 80 and dy < need(dx, 180, 80)): return True
+            if (dx < 60 and dy < need(dx, 150, 60)) or (dx < 80 and dy < need(dx, 180, 80)): return (i+1,j+1,round(dx),round(dy))
     return False
 def olc(pl):
     r = BM.tum(T, hk, spots=pl); bad = sorted({b for v in r.values() for b in v['bad']}); hud = sum(v['m3px'] for v in r.values()); bos = DO.g8h(pl, yol, kb, ())
@@ -31,6 +31,11 @@ def olc(pl):
     return bad, hud, bos
 pl = [sp[i] for i in idx]; bad, hud, bos = olc(pl); exc = olc.exc; print('baslangic: bad', bad, 'hud', hud, 'g8h', len(bos), 'ornek', bos[:3])
 log = []
+if '--ver' in sys.argv:
+    for a in sys.argv[sys.argv.index('--ver') + 1:]:
+        if a.startswith('--'): break
+        i, x, y = a.split(','); pl[int(i) - 1] = (float(x), float(y))
+    b2, h2, o2 = olc(pl); kum = [(i + 1, j + 1) for i in range(len(pl)) for j in range(i + 1, len(pl)) if math.hypot((pl[i][0] - pl[j][0]) / 250.0, (pl[i][1] - pl[j][1]) / 126.0) < 1.0]; print('kum', kum); print('VER bad', b2, 'hud', h2, 'g8h', len(o2), o2[:3], 'exc', olc.exc, 'sert', sert(pl)); sys.exit(0)
 for it in range(8):
     if not bad and hud == 0 and not bos and exc <= 0: break
     hedef = bad[:] if bad else list(range(1, len(pl) + 1))
