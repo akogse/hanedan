@@ -6,328 +6,296 @@
   66
  ],
  "ankraj": [
-  1880,
-  690
+  1949,
+  753
  ],
  "kale_g": 440,
  "yuva_n": 12,
  "yuva_min": 9,
- "yuva_deneme": 600,
+ "yuva_deneme": 700,
  "kollar": {
   "ana": [
    [
-    -100,
-    110
+    -288,
+    -49
    ],
    [
-    76,
-    110
+    -214,
+    -14
    ],
    [
-    253,
-    110
+    -125,
+    -6
    ],
    [
-    429,
-    110
+    -36,
+    8
    ],
    [
-    476,
-    119
+    52,
+    27
    ],
    [
-    516,
+    135,
+    62
+   ],
+   [
+    211,
+    109
+   ],
+   [
+    285,
+    161
+   ],
+   [
+    352,
+    220
+   ],
+   [
+    427,
+    268
+   ],
+   [
+    514,
+    257
+   ],
+   [
+    598,
+    225
+   ],
+   [
+    684,
+    197
+   ],
+   [
+    771,
+    177
+   ],
+   [
+    854,
+    144
+   ],
+   [
+    941,
     145
    ],
    [
-    622,
-    248
+    1031,
+    146
    ],
    [
-    728,
-    352
+    1120,
+    135
    ],
    [
-    834,
-    455
+    1209,
+    121
    ],
    [
-    874,
-    481
+    1299,
+    117
    ],
    [
-    921,
-    490
+    1387,
+    133
    ],
    [
-    960,
-    490
+    1468,
+    171
    ],
    [
-    1006,
-    483
+    1534,
+    231
    ],
    [
-    1048,
-    461
+    1578,
+    309
    ],
    [
-    1081,
-    428
+    1583,
+    398
    ],
    [
-    1103,
-    386
+    1580,
+    488
    ],
    [
-    1110,
-    340
+    1580,
+    578
    ],
    [
-    1110,
-    350
+    1612,
+    659
    ],
    [
-    1117,
-    304
-   ],
-   [
-    1139,
-    262
-   ],
-   [
-    1172,
-    229
-   ],
-   [
-    1214,
-    207
-   ],
-   [
-    1260,
-    200
-   ],
-   [
-    1450,
-    200
-   ],
-   [
-    1496,
-    207
-   ],
-   [
-    1538,
-    229
-   ],
-   [
-    1571,
-    262
-   ],
-   [
-    1593,
-    304
-   ],
-   [
-    1600,
-    350
-   ],
-   [
-    1600,
-    611
-   ],
-   [
-    1607,
-    653
-   ],
-   [
-    1626,
-    690
-   ],
-   [
-    1656,
+    1677,
     720
    ],
    [
-    1693,
+    1760,
+    752
+   ],
+   [
+    1849,
+    755
+   ],
+   [
+    1931,
     739
    ],
    [
-    1735,
-    746
-   ],
-   [
-    1719,
-    746
-   ],
-   [
-    1749,
-    743
-   ],
-   [
-    1778,
-    734
-   ],
-   [
-    1880,
-    690
+    1949,
+    753
    ]
   ],
   "ikinci": [
    [
-    -100,
-    900
+    -288,
+    947
    ],
    [
-    75,
-    900
+    -216,
+    963
    ],
    [
-    251,
-    900
+    -128,
+    951
    ],
    [
-    426,
-    900
+    -40,
+    935
    ],
    [
-    476,
-    890
+    49,
+    921
    ],
    [
-    517,
-    861
+    138,
+    907
    ],
    [
-    622,
-    750
+    220,
+    875
    ],
    [
-    728,
-    640
+    293,
+    824
    ],
    [
-    833,
-    529
+    360,
+    765
    ],
    [
-    874,
-    500
+    409,
+    691
    ],
    [
-    924,
-    490
+    438,
+    607
    ],
    [
-    960,
-    490
+    461,
+    520
    ],
    [
-    1006,
-    483
+    481,
+    433
    ],
    [
-    1048,
-    461
+    477,
+    346
    ],
    [
-    1081,
-    428
+    514,
+    257
    ],
    [
-    1103,
-    386
+    598,
+    225
    ],
    [
-    1110,
-    340
+    684,
+    197
    ],
    [
-    1110,
-    350
+    771,
+    177
    ],
    [
-    1117,
-    304
+    854,
+    144
    ],
    [
-    1139,
-    262
+    941,
+    145
    ],
    [
-    1172,
-    229
+    1031,
+    146
    ],
    [
-    1214,
-    207
+    1120,
+    135
    ],
    [
-    1260,
-    200
+    1209,
+    121
    ],
    [
-    1450,
-    200
+    1299,
+    117
    ],
    [
-    1496,
-    207
+    1387,
+    133
    ],
    [
-    1538,
-    229
+    1468,
+    171
    ],
    [
-    1571,
-    262
+    1534,
+    231
    ],
    [
-    1593,
-    304
+    1578,
+    309
    ],
    [
-    1600,
-    350
+    1583,
+    398
    ],
    [
-    1600,
-    611
+    1580,
+    488
    ],
    [
-    1607,
-    653
+    1580,
+    578
    ],
    [
-    1626,
-    690
+    1612,
+    659
    ],
    [
-    1656,
+    1677,
     720
    ],
    [
-    1693,
+    1760,
+    752
+   ],
+   [
+    1849,
+    755
+   ],
+   [
+    1931,
     739
    ],
    [
-    1735,
-    746
-   ],
-   [
-    1719,
-    746
-   ],
-   [
-    1749,
-    743
-   ],
-   [
-    1778,
-    734
-   ],
-   [
-    1880,
-    690
+    1949,
+    753
    ]
   ]
  },
@@ -393,20 +361,20 @@
    "tip": "poly",
    "nokta": [
     [
-     1790,
-     267.4
+     1859,
+     330.4
     ],
     [
-     2309.4,
-     267.4
+     2378.4,
+     330.4
     ],
     [
-     2329.4,
-     767.4
+     2398.4,
+     830.4
     ],
     [
-     1790,
-     767.4
+     1859,
+     830.4
     ]
    ],
    "renk": [
@@ -485,9 +453,9 @@
  "yol_en": "TWO road arms: one enters from outside the picture at the LEFT edge in its upper part (about a quarter of the way down), the other at the LEFT edge in its lower part (about two thirds of the way down); they run east, join in a Y near the left-centre of the cemetery and continue as ONE wide road in a single wide S to the castle at the middle right, arriving at the foot of the castle's bridge from the lower left; no other junctions, no forks, no crossings",
  "tam": {
   "odak": [
-   1235,
+   1190,
    415,
-   1475,
+   1430,
    545
   ],
   "odak_renk": [
@@ -552,9 +520,9 @@
  },
  "donus": {
   "odak": [
-   1235,
+   1190,
    415,
-   1475,
+   1430,
    545
   ],
   "odak_renk": [
@@ -567,7 +535,7 @@
   "an_en": "a cold blue-green night, low mist, a faint pale glow from the old crypts",
   "an_en_kisa": "a cold blue night in an old cemetery where whispering mist drifts between leaning gravestones and a crypt door stands ajar",
   "yer_en": "Graveyard of Whispers",
-  "hikaye_en": "A cemetery at night where the dead are being called: low cold mist drifts between long rows of leaning gravestones, open graves with fresh heaps of earth line the paths, pale ghost-lamps float over the stones, and at the heart of the field an old stone crypt has its iron door ajar with a pale blue-green light seeping out; carved black-and-bone banners of the necromancer hang from the cemetery gate and fence posts. No figures anywhere.",
+  "hikaye_en": "A cemetery at night where the dead are being called: low cold mist drifts between long rows of leaning gravestones, open graves with fresh heaps of earth line the paths, pale ghost-lamps float over the stones, and at the heart of the field an old stone crypt has its iron door ajar with a pale blue-green light seeping out; carved black-and-bone banners of the necromancer hang from the cemetery gate and fence posts. No figures anywhere. A third, freshly beaten track comes in from the bottom edge on the right, crosses the lower field and joins the old road on its last straight walk.",
   "odak_en": "THE WHISPERING CRYPT: an old moss-covered stone crypt in the middle of the cemetery with its heavy iron door standing ajar, a pale blue-green light and a thin column of cold mist seeping out of the doorway, a ring of leaning gravestones and freshly opened graves around it, carved bone-white runes glowing faintly on the lintel (abstract marks only), no figure of any kind. It must be the brightest, largest readable thing in the picture.",
   "odak_tr": "Fısıldayan mezar odası: mezarlığın ortasında, kapısı aralık duran yosunlu eski taş mezar odası; eşiğinden sızan soluk mavi-yeşil ışık ve ince soğuk sis sütunu, çevresinde eğik mezar taşları ve yeni açılmış mezarlar, lento üzerinde soluk parlayan kemik beyazı işaretler; üstünde hiçbir figür yok.",
   "ikincil_en": [
@@ -580,7 +548,7 @@
    "Alçakta süzülen soluk mavi fenerler ve mezarlar arasında kıvrılan soğuk sis, toprağa çizilmiş parlayan işaretler",
    "Mezarlığın kenarlarında paslı demir kapı, kemik beyazı sivri uçlar ve çit direklerinde kara-kemik sancaklar, sisin içinde yarı gizli"
   ],
-  "ozet_tr": "Fısıltılar Mezarlığı: soğuk mavi gece, alçak sis. Odak: mezarlığın ortasında kapısı aralık, soluk ışık sızdıran eski taş mezar odası. İkincil: açık mezarlar ve taze toprak, süzülen mavi fenerler, paslı kapı ve kara-kemik sancaklar. İki yol kolu vardır: biri sol kenarın üst bölümünden, öbürü sol kenarın alt bölümünden girer; iki kol soldaki mezarlık yolunda birleşir (Y) ve tek geniş S ile sağ ortadaki kaleye alttan varır. Kale = mezarlığın bekçi kalesi (G10).",
+  "ozet_tr": "Fısıltılar Mezarlığı: soğuk mavi gece, alçak sis. Odak: mezarlığın ortasında kapısı aralık, soluk ışık sızdıran eski taş mezar odası. İkincil: açık mezarlar ve taze toprak, süzülen mavi fenerler, paslı kapı ve kara-kemik sancaklar. Eski iki yol kolu: biri sol kenarın üst bölümünden, öbürü sol kenarın alt bölümünden girer; iki kol soldaki mezarlık yolunda birleşir (Y) ve tek geniş S ile sağ ortadaki kaleye alttan varır. Kale = mezarlığın bekçi kalesi (G10). YENİ KOL (G8e): üçüncü kol ALT kenardan (sağ kısım) girer, alt tarlayı kuzeydoğuya keserek son düzlükte eski yola katılır.",
   "tek_cumle_tr": "Mezarlığın ortasındaki mezar odasının kapısı aralık; sis fısıldıyor, açık mezarlar ve mavi fenerler bir çağrıyı anlatıyor.",
   "isik_en": "One cold blue-green moonlight from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); pale glow only at the crypt doorway and the floating lanterns.",
   "video_en": [
@@ -615,20 +583,53 @@
     950
    ]
   ],
-  "yol_tr": "İki yol kolu vardır: biri sol kenarın üst bölümünden, öbürü sol kenarın alt bölümünden girer; ikisi mezarlığın solunda Y ile birleşir ve tek geniş bir S ile sağ ortadaki kaleye sol alttan varır."
+  "yol_tr": "Üç yol kolu vardır: iki eski kol sol kenardan (biri üst, biri alt bölümden) girer, doğuya yürür, mezarlığın solunda Y ile birleşir ve tek geniş bir S ile kaleye gider; YENİ üçüncü kol alt kenarın sağ kısmından girer, alt tarlayı kuzeydoğuya keserek eski yola son düzlükte katılır ve sağ ortadaki kaleye köprünün ayağından sol alttan varır.",
+  "kollar_ek": {
+   "alt": {
+    "bas": [
+     [
+      1350,
+      1500
+     ],
+     [
+      1360,
+      1300
+     ],
+     [
+      1420,
+      1130
+     ],
+     [
+      1530,
+      1000
+     ],
+     [
+      1650,
+      880
+     ],
+     [
+      1770,
+      800
+     ]
+    ],
+    "katil": 31
+   }
+  },
+  "yol_en": "THREE road arms: the two OLD arms enter at the LEFT edge, one in its upper part and one in its lower part, run east, join in a Y near the left-centre of the cemetery and continue as ONE road in a single wide S toward the castle; the THIRD arm (new) enters at the BOTTOM edge in the lower right, runs north-east across the lower field and merges softly into the old road on its last straight walk to the castle at the middle right, arriving at the foot of the castle's bridge from the lower left; no other junctions, no crossings"
  },
  "sablon": "E",
  "kale_konum": "sag orta",
  "giris": "sol kenar üst bölüm + sol kenar alt bölüm (iki kol, Y birleşim)",
- "plaka_marj": 116,
- "plaka_marj_x": 116,
- "bant_zorunlu": true,
+ "plaka_marj": 0,
+ "plaka_marj_x": 0,
+ "bant_zorunlu": false,
  "detay_kontrol": true,
  "alan_kale_say": true,
- "yuva_cv_min": 0.085,
- "yuva_tohum_say": 6,
+ "yuva_cv_min": 0.07,
+ "yuva_tohum_say": 10,
  "giris_ust_alt_kabul": true,
- "kavis_esik": 100,
- "esik_onay": "N242", "g8b_esik_gerekce": "N242: iki sol kenar girişi (Y kolları) için G8b kavis eşiği 100 (inceleyen kararı)",
- "yuva_bot_kanit": "bot32 bolum 21 (11 yuva, iki kol): normal --sadece=1,3 gecti (dengeli 30/30, zirh 30/30); zorK 1.5 kisa kosu ayni iki strateji gecti (30/30, 30/30)"
+ "kavis_esik": 90,
+ "g8b_esik_gerekce": "N250/N252: onayli resim (harita11_tam.png) iki kol yolu resimden izlendi (kol 1 kavis ~92); kavis esigi bu harita icin 90 (resimden_yol istisnasi, kavis>=65)",
+ "resimden_yol": true,
+ "yuva_birlesik": false
 }

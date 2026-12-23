@@ -1159,7 +1159,9 @@
  "yuva_cv_min": 0.035,
  "detay_kontrol": true,
  "giris_ust_alt_kabul": true,
- "alan_kale_say": true, "kale_kutu_gevsek_px": 40, "kale_kutu_gevsek_gerekce": "N246 karari (5b): bu harita icin kale kutusu kurali gevser: yuva kale sprite opak pikselinden >= 40 px uzakta olmak sartiyla kutu (+-125/60) icine girebilir (ilk ziyaret duzeni gibi: yuva kale yaninda); G8g (yol-kale 60 px) DEGISMEZ",
+ "alan_kale_say": true,
+ "kale_kutu_gevsek_px": 40,
+ "kale_kutu_gevsek_gerekce": "N246 karari (5b): bu harita icin kale kutusu kurali gevser: yuva kale sprite opak pikselinden >= 40 px uzakta olmak sartiyla kutu (+-125/60) icine girebilir (ilk ziyaret duzeni gibi: yuva kale yaninda); G8g (yol-kale 60 px) DEGISMEZ",
  "tam": {
   "odak": [
    1740,
@@ -1297,5 +1299,13 @@
   },
   "yol_en": "TWO road arms: the MAIN arm enters at the BOTTOM edge near the lower left corner, climbs the left side, runs east along the crest, turns back west through the middle and curls down to the castle's stone bridge; the SECOND arm (a new rutted trail) enters at the BOTTOM edge at the lower right, climbs a little and runs west along the foot of the eagle rocks below the castle, sweeps in one wide round bend around the lower left foothills and comes back east and up to merge softly into the main road just before the castle's stone bridge; no other junctions, no crossings",
   "yol_tr": "İki yol kolu alt kenardan girer: ana kol alt kenarın sol kısmından, ikinci kol alt kenarın sağ kısmından. Ana kol sol yanı çıkıp tepe sırtında doğuya gider, ortadan batıya dönüp kalenin taş köprüsüne varır; ikinci kol kalenin altından batıya uzun bir yol izler, sol alt eteklerde geniş bir kavisle dönüp köprüden hemen önce ana yola katılır."
- }
+ },
+ "yuva_bot_kanit": "bot32 bolum 11+12 (9 yuva, donus, iki kol), 3 tohum: normal --sadece=1,3: bolum 11 dengeli+zirh 29/29 (3/3), bolum 12 dengeli 29/29 (3/3); zorK 1.5: bolum 11 dengeli+zirh 29/29 (3/3), bolum 12 dengeli tohum0 14/29, tohum1 13/29 gecti, tohum2 0/29 dustu (2/3, N254 kabul: zor mod stres testi). Bolum 12 ZIRH stratejisi 0/29 (normal ve zorK, 3/3 dustu): N254 (a) muafiyeti",
+ "zirh_muaf": {
+  "12": "N254 (a): bolum 12 zirh stratejisi muaf; sart normal dengeli 3/3 tohum gecti; zorK1.5 dengeli 2/3 kabul (kroki_oneri_s5_donus.md)"
+ },
+ "kopru": [
+  867,
+  884
+ ]
 }
