@@ -3,8 +3,6 @@ G8c: okcu payi min %0.0 ort %9.6; gereksiz [7, 8]; cakisan [] -> IHLAL
   yuva okcu %: 1:9.1, 2:9.4, 3:9.1, 4:10.4, 5:16.1, 6:17.1, 7:0.0, 8:0.0, 9:15.4
 G8g (ankraj = yol ucu, K=220): min 44 birim = 23.6 px -> IHLAL
 SERT mesafe (N249): UYGUN; ihlal []; yeni plaka ihlali []; uyari 0 cift
-bant SERT 21:9: UYGUN
-bant SERT 19,5:9: UYGUN
-bant UYARI T316 21:9: temiz
-bant UYARI T316 19,5:9: temiz
+bant SERT (T316) 21:9: UYGUN
+bant SERT (T316) 19,5:9: UYGUN
 G8h (resim kolu duzeltme_olc): {'bos_aday_yeni': 0, 'bos_aday_eski': 9, 'uygun': True}; kapsama_yol_orani 0.433
