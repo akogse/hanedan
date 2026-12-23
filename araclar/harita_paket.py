@@ -107,6 +107,42 @@ def kale_kutu(S):
     kb = (ax - 0.115 * G, ay - 0.915 * G, ax + 0.885 * G, ay + 0.085 * G); avlu = (kb[0], ay - 0.30 * G, kb[2], kb[3])
     return kb, avlu
 
+# N270(7) G10b: AVLU POLIGONU. Kale sprite'i boyali SURLU AVLUNUN ICINDE, on duvarin onunde durur; yol boyali KAPIDA biter.
+# Avlu ic genisligi = kale_g / AVLU_DOLULUK (kale ayak izi ic genisligin %60-75'i -> %67,5); kapi agzi = avlunun yola bakan kenarinda, yol uclarinin ortalamasina en yakin nokta.
+AVLU_DOLULUK, AVLU_KAPI_W, AVLU_KAPI_TOL_PX = 0.675, 90.0, 20.0
+def avlu_poligon(S, yol):
+    kb, _ = kale_kutu(S); G = S.get('kale_g', 440); ax, ay = S['ankraj']
+    cx = (kb[0] + kb[2]) / 2; iw = G / AVLU_DOLULUK; x0, x1 = cx - iw / 2, cx + iw / 2
+    y0 = kb[1] + 0.30 * G; y1 = kb[3] + 0.18 * G   # arka sur: sprite govdesinin ustu; on sur: sprite tabaninin biraz onu
+    poly = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    # kapi: yolun SON YAKLASMA dogrusu (uctan geriye) ile avlu dikdortgeninin kesistigi nokta (tum kollarin ortalamasi)
+    kes = []
+    for c in (yol.values() if yol else []):
+        son = c[-1]; ara = next((q for q in reversed(c) if math.dist(q, son) >= 110), c[0]); dx, dy = ara[0] - son[0], ara[1] - son[1]; L = math.hypot(dx, dy)
+        if L < 1e-6: continue
+        dx, dy = dx / L, dy / L; ts = []
+        for t in ([(x0 - son[0]) / dx, (x1 - son[0]) / dx] if abs(dx) > 1e-9 else []) + ([(y0 - son[1]) / dy, (y1 - son[1]) / dy] if abs(dy) > 1e-9 else []):
+            q = (son[0] + dx * t, son[1] + dy * t)
+            if t > 0 and x0 - 1 <= q[0] <= x1 + 1 and y0 - 1 <= q[1] <= y1 + 1: ts.append(t)
+        if ts: t = min(ts); kes.append((son[0] + dx * t, son[1] + dy * t))   # ucun icinden cikis noktasi
+    if kes: kapi = (sum(q[0] for q in kes) / len(kes), sum(q[1] for q in kes) / len(kes))
+    else: kapi = (ax, y1)
+    kapi = (min(max(kapi[0], x0), x1), min(max(kapi[1], y0), y1))
+    kenar = {'sol': abs(kapi[0] - x0), 'sag': abs(kapi[0] - x1), 'ust': abs(kapi[1] - y0), 'alt': abs(kapi[1] - y1)}; yon = min(kenar, key=kenar.get)
+    return dict(poly=poly, kapi=kapi, yon=yon, ic_genislik=round(iw), ayak_orani=round(G / iw, 3), kutu=(x0, y0, x1, y1))
+def avlu_olc(S, yol, e=None):
+    """G10b assert: avlu poligonu tuval (E acikken E cercevesi) icinde; HER yolun ucu kapi agzina <= 20 px (= 20/KT0 birim)."""
+    e = E_PAYI if e is None else e
+    av = avlu_poligon(S, yol); x0, y0, x1, y1 = av['kutu']; kx, ky = av['kapi']
+    fr = (GORUS_X[0], -OY0, GORUS_X[1], WY1) if e else (-288, -432, 2592, 1488)
+    ih = []
+    if x0 < fr[0] or y0 < fr[1] or x1 > fr[2] or y1 > fr[3]: ih.append(f'G10b avlu tuval/E disinda {tuple(round(v) for v in av["kutu"])} cerceve {fr}')
+    tol = AVLU_KAPI_TOL_PX / KT0; uzak = {}
+    for k, c in yol.items():
+        dd = math.dist(c[-1], (kx, ky)); uzak[k] = dict(uc=(round(c[-1][0]), round(c[-1][1])), mesafe_px=round(dd * KT0, 1))
+        if dd > tol: ih.append(f'G10b yol {k} ucu kapi agzindan {round(dd * KT0)} px (>20)')
+    return dict(avlu=av, yollar=uzak, ihlal=ih, uygun=not ih)
+
 _KALE_DT = {}
 def kale_mesafe_fn(S, V):
     """N246 (5b): kale sprite'inin OPAK piksellerine uzaklik (px) haritasi; plaka dikdortgeni icin en kucuk uzaklik. spec kale_kutu_gevsek_px ile kullanilir."""
@@ -508,7 +544,12 @@ def kroki_ciz(S, V, kat, yol, spots, kb, avlu, acikla=False):
     for i, (x, y) in enumerate(spots):
         a = P(x, y + 24); d.ellipse((a[0] - rx, a[1] - ry, a[0] + rx, a[1] + ry), fill=(165, 165, 165), outline=(20, 20, 20), width=2)
         if acikla: d.text((a[0] - 6, a[1] - 5), str(i + 1), fill=(0, 0, 0))
-    a = P(avlu[0], avlu[1]); b = P(avlu[2], avlu[3]); d.ellipse((a[0], a[1], b[0], b[1]), outline=(240, 220, 40), width=2)
+    av = avlu_poligon(S, yol); pp = [P(*q) for q in av['poly']]
+    d.polygon(pp, outline=(240, 220, 40)); d.line(pp + [pp[0]], fill=(240, 220, 40), width=4)
+    kx, ky = P(*av['kapi']); kw = AVLU_KAPI_W * KT / 2
+    if av['yon'] in ('sol', 'sag'): d.line((kx, ky - kw, kx, ky + kw), fill=(120, 80, 40), width=7)
+    else: d.line((kx - kw, ky, kx + kw, ky), fill=(120, 80, 40), width=7)
+    d.ellipse((kx - 5, ky - 5, kx + 5, ky + 5), fill=(255, 40, 40))
     spr, _ = kale_sprite(V, S.get('kale_g', 440)); G = S.get('kale_g', 440)
     sz = round(G * KT); spr = spr.resize((sz, sz), Image.LANCZOS); a = spr.getchannel('A').point(lambda v: int(v * 0.6)); spr.putalpha(a)
     im = im.convert('RGBA'); im.alpha_composite(spr, (round(P(kb[0], kb[1])[0]), round(P(kb[0], kb[1])[1]))); im = im.convert('RGB'); d = ImageDraw.Draw(im)
@@ -564,7 +605,7 @@ Yöntem (N190/N192): resmi kurala boğmuyoruz. Kroki YALNIZ yaklaşık güzergâ
 >
 > DETAIL DENSITY: The last attached image is the detail reference (a crop of an approved painting; no content to copy). {DETAY}
 >
-> {('CASTLE TINT: the game draws the castle on top of the painting and will tint it for the weather/time of day of this scene (' + V['kale_hava'] + '); the castle will be tinted by the game, so do not paint it and keep the ground under it calm and neutral.') if V.get('kale_hava') else 'CASTLE TINT: the castle will be tinted by the game only if the scene needs it; do not paint it.'}\n>\n> CANVAS: the picture is a 21:9 field of view painted on a 3:2 canvas. Keep road and plates inside the central area; let the landscape continue to the left and right edges. The two diagonally hatched side strips of the guide (about 10% of the width at each side) mean: the landscape simply continues there (same ground, forest, water, rock as the neighbouring terrain), with NO plates, NO castle, NO focal scene and no text in them (the road itself simply continues through the strip to the image border, as drawn in the guide); do not paint the hatching. Every road runs all the way to the very edge of the picture; the castle stands inside the central area.
+> {('CASTLE TINT: the game draws the castle on top of the painting and will tint it for the weather/time of day of this scene (' + V['kale_hava'] + '); the castle will be tinted by the game, so do not paint it and keep the ground under it calm and neutral.') if V.get('kale_hava') else 'CASTLE TINT: the castle will be tinted by the game only if the scene needs it; do not paint it.'}\n>\n> CANVAS: the picture is a 21:9 field of view painted on a 3:2 canvas. Keep road and plates inside the central area; let the landscape continue to the left and right edges. The two diagonally hatched side strips of the guide (about 10% of the width at each side) mean: the landscape simply continues there (same ground, forest, water, rock as the neighbouring terrain), with NO plates, NO castle, NO focal scene and no text in them (the road itself simply continues through the strip to the image border, as drawn in the guide); do not paint the hatching. Every road runs all the way to the very edge of the picture; the castle stands inside the central area. COURTYARD: the castle stands INSIDE a walled courtyard drawn in the guide as a yellow rectangle (the castle fills about 60-75% of the inner width, in front of the back wall); the gate in the front wall faces the road and is marked by the brown bar with a red dot; the road ends AT the painted gate. FORBIDDEN: the castle outside the walls, a gate that does not meet the road.
 >
 > Output: one PNG, 3:2 (1536x1024 composition or larger 3:2), full bleed, uncompressed.
 
@@ -910,6 +951,21 @@ if __name__ == '__main__':
             g = kule_komsu_olc(sp, S); kt += not g['uygun']
             print(kaynak, ad, 'yuva', len(sp), 'UYGUN' if g['uygun'] else f"IHLAL {len(g['ihlal'])} cift", [(q['a'], q['b'], q['dx'], q['dy'], q['gereken_dy']) for q in g['ihlal']][:6], f"| uyari(gorunurluk) {len(g['uyari_gorunurluk'])} cift, tepe_tasma {[q['yuva'] for q in g['tepe_tasma']]}")
         sys.exit(1 if kt else 0)
+    if '--avlu' in sys.argv:   # N270(7) G10b: tum spec'lerde avlu/kapi taramasi -> notlar/inceleme/n258/kroki_avlu_listesi.md (ZIP uretmez)
+        sat = ['# G10b kroki avlu listesi (otomatik: `harita_paket.py --avlu`)', '', f'Avlu ic genisligi = kale_g/{AVLU_DOLULUK} (ayak izi %{AVLU_DOLULUK*100:.1f}); kapi agzi tol {AVLU_KAPI_TOL_PX:.0f} px (= {AVLU_KAPI_TOL_PX / KT0:.0f} birim); E cercevesi: kapali/acik ikisi de.', '',
+               '| set | ankraj | kapi (yon) | yol ucu -> kapi px | tuval | E | yol uzunlugu degisir? |', '|---|---|---|---|---|---|---|']
+        for h in range(1, 17):
+            for tur in ('tam', 'donus'):
+                try:
+                    S, V, kat = spec_yukle(h, tur); y0 = yollar(S, V)
+                    if not y0: continue
+                    r0 = avlu_olc(S, y0, False); r1 = avlu_olc(S, y0, True); av = r0['avlu']
+                    ux = '; '.join(f"{k}:{v['mesafe_px']}" for k, v in r0['yollar'].items())
+                    kb, _ = kale_kutu(S); mx = max(v['mesafe_px'] for v in r0['yollar'].values())
+                    degisir = f'EVET: yol ~{round(mx / KT0)} birim kisalir (uc ankrajdan kapiya)' if mx > AVLU_KAPI_TOL_PX else 'hayir'
+                    sat.append(f"| s{h}_{tur} | {S['ankraj']} | ({round(av['kapi'][0])},{round(av['kapi'][1])}) {av['yon']} | {ux} | {'ok' if not any('disinda' in x for x in r0['ihlal']) else 'IHLAL'} | {'ok' if not any('disinda' in x for x in r1['ihlal']) else 'IHLAL'} | {degisir} |")
+                except Exception as e: sat.append(f's{h}_{tur} | HATA {repr(e)[:80]}')
+        open(os.path.join(KOK, 'notlar', 'inceleme', 'n258', 'kroki_avlu_listesi.md'), 'w', encoding='utf8').write('\n'.join(sat) + '\n'); print('\n'.join(sat)); sys.exit(0)
     if '--g8h' in sys.argv:   # N248: tum spec'lerde G8h taramasi (mevcut yuva dosyalariyla)
         for h in range(1, 17):
             for tur in ('tam', 'donus'):
