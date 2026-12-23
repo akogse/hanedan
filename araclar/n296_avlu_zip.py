@@ -24,7 +24,7 @@ def hazirla(key, sira):
     wp, dp = 0.90 * gh * s * fx, 0.33 * gh * s * fy; cx = float(poly[:, 0].mean()); yb = float(poly[:, 1].max()); cx = min(max(cx, wp / 2 + 30), 1536 - wp / 2 - 30)
     rect = (cx - wp / 2, yb - dp, cx + wp / 2, yb)
     im = cv2.cvtColor(np.asarray(base), cv2.COLOR_RGB2BGR); mk = im.copy()
-    cv2.polylines(mk, [poly.astype(np.int32).reshape(-1, 1, 2)], True, (0, 200, 255), 2, cv2.LINE_AA)   # mevcut avlu (sari-turuncu ince)
+    cv2.polylines(mk, [poly.astype(np.int32).reshape(-1, 1, 2)], True, (0, 255, 255), 2, cv2.LINE_AA)   # mevcut avlu (sari-turuncu ince)
     HAY = os.path.exists(os.path.join(SP, 't270', 'notlar', 'inceleme', 'n299', 'hayalet', key + '.json'))
     if not HAY: cv2.rectangle(mk, (int(rect[0]), int(rect[1])), (int(rect[2]), int(rect[3])), (255, 220, 0), 4, cv2.LINE_AA)
     if not HAY: cv2.putText(mk, 'NEW FLOOR >= %dx%d px' % (round(wp), round(dp)), (int(rect[0]) + 8, int(rect[1]) - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 220, 0), 2, cv2.LINE_AA)
@@ -40,7 +40,7 @@ def hazirla(key, sira):
 
 INPUTS
 - Image 1 (1_resim.png, 1536x1024, 3:2): the approved full illustration. Everything in it stays exactly as it is except the courtyard job below.
-{ref_txt}- Image {n3} (3_duzeltme_isaretli.png, 1536x1024): the same illustration with MARKINGS: the thin orange outline = the current castle courtyard (floor enclosed by the stone wall); the CYAN rectangle = the MINIMUM paved floor area the new courtyard must cover (about {round(wp)} px wide and {round(dp)} px deep in the 1536-px-wide image; today's courtyard is only about {round(mevcut_w)} x {round(mevcut_d)} px). The markings only show positions; they must NOT appear in the result.
+{ref_txt}- Image {n3} (3_duzeltme_isaretli.png, 1536x1024): the same illustration with MARKINGS: the thin YELLOW outline = the current castle courtyard (floor enclosed by the stone wall); the CYAN rectangle = the MINIMUM paved floor area the new courtyard must cover (about {round(wp)} px wide and {round(dp)} px deep in the 1536-px-wide image; today's courtyard is only about {round(mevcut_w)} x {round(mevcut_d)} px). The markings only show positions; they must NOT appear in the result.
 
 TASK (one job, output ONE image)
 1. COURTYARD ENLARGEMENT. Replace the current small courtyard by a larger one that covers the cyan rectangle completely: paint the larger paved courtyard floor, the new surrounding stone wall with crenellations, banners and the courtyard gate, in exactly the same style, height, stone texture, weathering and perspective as the existing wall and gate. ROAD CONNECTION: the road itself must NOT be redrawn or moved. The new gate sits further from the road end than the old one (the castle becomes bigger), so the new gate threshold and the new courtyard floor must be joined to the END of the road by a short stone bridge or a few steps: the road ends right in front of the gate and the paved floor/gate threshold touches the bridge at the road end, no gap, no grass strip between road end and gate. The new gate threshold sits about {round(uz)} px (world units, about {upct:.0f}% of the image width) further from the road end than the old one; extend the bridge/stairs naturally so the road end meets the new gate (do not redraw the road). The new wall may push outward (away from the road, toward the picture edge and the back) and the old wall pieces that are now inside are removed. Everything outside the enlarged courtyard (every build plate, every road, terrain, props, vegetation, sky, fog, light, colours) stays identical and is repainted only where the enlarged courtyard and its wall need it, blended seamlessly.
@@ -48,7 +48,7 @@ The courtyard floor must stay completely EMPTY: do NOT draw a castle, keep, towe
 Output exactly 1536x1024 pixels (3:2), one PNG, no transparency, no flat-colour bands, same framing as Image 1 (no zooming, cropping or shifting).
 
 FORBIDDEN
-- Any castle, keep, fortress building or tower inside or on the courtyard; any new build plates, round stone platforms, characters, soldiers, enemies, animals; any change to the course or width of the roads; moving, adding or removing any build plate; leftover cyan, orange, text or outline marks; text, numbers, logos, watermarks, frames, vignettes; re-lighting, re-colouring or restyling the picture; zooming, cropping or moving the illustration.
+- Any castle, keep, fortress building or tower inside or on the courtyard; any new build plates, round stone platforms, characters, soldiers, enemies, animals; any change to the course or width of the roads; moving, adding or removing any build plate; leftover yellow, blue, orange, red or green marks, ghost, text or outline marks; text, numbers, logos, watermarks, frames, vignettes; re-lighting, re-colouring or restyling the picture; zooming, cropping or moving the illustration.
 
 OUTPUT FILE NAME: {hnn(key)}_avlu_duzeltilmis.png
 """

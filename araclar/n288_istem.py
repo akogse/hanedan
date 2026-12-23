@@ -49,9 +49,9 @@ def isaretle(im, kirpx, yespx, extra=(), poly=None, ok=None):
     for n_, (x, y) in enumerate(yespx, 1):
         c = (int(x), int(y)); cv2.ellipse(im, c, (RX, RY), 0, 0, 360, (0, 220, 0), 4, cv2.LINE_AA); cv2.putText(im, 'G%d' % n_, (c[0] - 14, c[1] - RY - 6), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 220, 0), 2, cv2.LINE_AA)
     if poly is not None:
-        cv2.polylines(im, [np.array(poly, np.int32).reshape(-1, 1, 2)], True, (255, 220, 0), 3, cv2.LINE_AA)
-        pts = np.array(poly, float); cx = pts[:, 0].mean(); cv2.arrowedLine(im, (int(pts[:, 0].max()) - 4, int(pts[:, 1].mean())), (int(pts[:, 0].max()) - 4 + 0, int(pts[:, 1].mean())), (255, 220, 0), 1)
-        cv2.arrowedLine(im, (1440, int(pts[:, 1].mean())), (1530, int(pts[:, 1].mean())), (255, 220, 0), 5, cv2.LINE_AA, tipLength=0.4)
+        cv2.polylines(im, [np.array(poly, np.int32).reshape(-1, 1, 2)], True, (0, 255, 255), 3, cv2.LINE_AA)
+        pts = np.array(poly, float); cx = pts[:, 0].mean(); cv2.arrowedLine(im, (int(pts[:, 0].max()) - 4, int(pts[:, 1].mean())), (int(pts[:, 0].max()) - 4 + 0, int(pts[:, 1].mean())), (0, 255, 255), 1)
+        cv2.arrowedLine(im, (1440, int(pts[:, 1].mean())), (1530, int(pts[:, 1].mean())), (0, 255, 255), 5, cv2.LINE_AA, tipLength=0.4)
 ZEM = 'If the ground under a green ring is not flat and clear (rubble, rocks, graves, stumps, thick grass, water edge, ice), first paint a small flat cleared patch of the same ground type around it (same colour, texture and lighting, edges blended) and put the plate on it, so it sits naturally like the other plates do. The flat ground has to be painted by hand into the picture there: do not leave the plate floating over rough ground.'
 YENI = 'Each new plate must match the existing plates exactly: the same round stone platform, the same size and perspective, the same light and weathering as its neighbours.'
 def uret(key, mode):
@@ -99,13 +99,13 @@ OUTPUT FILE NAME: {P.haritaNN(key)}_duzeltilmis.png
         plaka = ' '.join('Plate R%d (RED X at Image 2 (%d,%d); in Image 1 about (%d,%d)) is REMOVED completely: paint natural ground in its place, matching the surroundings (no ring, no shadow, no stone remains). ' % (j + 1, *r['image2_px'], *r['sablon_px']) for j, r in enumerate(red))
         yeni = ' '.join('NEW plate G%d: inside the GREEN ELLIPSE at Image 2 (%d,%d) (Image 1 about (%d,%d)) paint ONE new round stone tower platform centred on the ellipse. ' % (j + 1, *g['image2_px'], *g['sablon_px']) for j, g in enumerate(grn))
         if av:
-            avl = ('COURTYARD: the castle courtyard (the paved floor enclosed by the stone wall behind the gate, outlined in CYAN in Image 2) is cut by the right edge of the illustration and is too small for the castle that stands on it in the game. Continue and ENLARGE it into the right margin: the paved floor inside the wall must become at least about 340 px wide and 125 px deep (measured in the 1536-px-wide Image 2), i.e. extend the floor and the stone wall at least %d px beyond the current right edge of the illustration, in the same style, perspective and wall height (battlements, banners, stone texture). The gate, the road in front of the gate and the road itself do NOT move.' % av['gen'])
+            avl = ('COURTYARD: the castle courtyard (the paved floor enclosed by the stone wall behind the gate, outlined in YELLOW in Image 2) is cut by the right edge of the illustration and is too small for the castle that stands on it in the game. Continue and ENLARGE it into the right margin: the paved floor inside the wall must become at least about 340 px wide and 125 px deep (measured in the 1536-px-wide Image 2), i.e. extend the floor and the stone wall at least %d px beyond the current right edge of the illustration, in the same style, perspective and wall height (battlements, banners, stone texture). The gate, the road in front of the gate and the road itself do NOT move.' % av['gen'])
         else: avl = 'COURTYARD: the courtyard is already large enough for the game at the target castle size (G700); keep it exactly as it is, only continue its wall and floor into the margin where it touches the edge of the illustration.'
         tmpl = f"""You are correcting AND extending the artwork of a mobile tower-defense battle map (painted fantasy illustration, top-down 3/4 view). Scene: {SAHNE[key]}.
 
 INPUTS
 - Image 1 (1_sablon.png, 1536x1024, 3:2): the approved illustration sits in the middle of the frame at reduced size ({ic_w}x{ic_h} px, centred, left edge x={ox}, top edge y={oy}). The margins around it are EMPTY (transparent).
-- Image 2 (2_isaretli.png, 1536x1024): the same illustration at full size with MARKINGS: RED X/ellipse = a build plate to remove, GREEN ellipse = where a new build plate must be painted, CYAN outline + arrow (only if present) = the castle courtyard to enlarge. The marks only show positions; they must NOT appear in the result. To map a position from Image 2 to Image 1: x1 = {ox} + x2*{f:.4f}, y1 = {oy} + y2*{f:.4f}.
+- Image 2 (2_isaretli.png, 1536x1024): the same illustration at full size with MARKINGS: RED X/ellipse = a build plate to remove, GREEN ellipse = where a new build plate must be painted, YELLOW outline + arrow (only if present) = the castle courtyard to enlarge. The marks only show positions; they must NOT appear in the result. To map a position from Image 2 to Image 1: x1 = {ox} + x2*{f:.4f}, y1 = {oy} + y2*{f:.4f}.
 
 TASK (all jobs in ONE pass, output ONE image)
 1. MOVE BUILD PLATES. {plaka}{yeni}{ZEM if grn else ''} {YENI}
@@ -115,7 +115,7 @@ The corrected illustration stays in the middle of the frame at the same size and
 Output exactly 1536x1024 pixels (3:2), one PNG, no transparency anywhere, no flat-colour bands.
 
 FORBIDDEN
-- Any change to the course or width of the roads; leaving any plate that has a red X; plates anywhere except the green ellipses; leftover red/green/cyan marks, outlines or text; new characters, soldiers, enemies, animals; new buildings or towers other than the courtyard enlargement; text, numbers, logos, watermarks, frames, vignettes; re-lighting, re-colouring or restyling the picture; zooming, cropping or moving the illustration.
+- Any change to the course or width of the roads; leaving any plate that has a red X; plates anywhere except the green ellipses; leftover red/green/yellow/blue/orange marks, outlines or text; new characters, soldiers, enemies, animals; new buildings or towers other than the courtyard enlargement; text, numbers, logos, watermarks, frames, vignettes; re-lighting, re-colouring or restyling the picture; zooming, cropping or moving the illustration.
 
 OUTPUT FILE NAME: {P.haritaNN(key)}_duzeltilmis_genis.png
 """
