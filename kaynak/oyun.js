@@ -11450,7 +11450,7 @@ function bolumSayfalari(e, t) {
   if (tb) {
     // tek tablo: eski harita, genişletilmiş dolgu ve ön plan dalları yüklenmez
     // (tek tabloda zemin bulut gölgesi yok: dokusu da yüklenmez)
-    i.push(tb.img, "sis_seridi", "isik_huzmesi");
+    i.push(tb.img, ...(tb.genis_parcalar || []).map((q) => q.img), "sis_seridi", "isik_huzmesi");
     return [...new Set(i)].filter((k) => zt[k] || k in et);
   }
   for (let r of [haritaTam(e), "harita_stage" + (e.harita ?? e.id) + "_arka", GENIS_ACIK ? "harita_genis" + (e.harita ?? e.id) : ""]) if (zt[r]) i.push(r);
@@ -13787,6 +13787,10 @@ function n260Kapi(TB, G, W, H) {
     if (Wx / zt + 40 > G.w || H / zt > G.h) return null;
   }
   return { gx, gy };
+}
+// N269: tablo dokusu hazir mi (parcali tuvalde hepsi)
+function tabloDokuVar(TB, tx) {
+  return TB.genis_parcalar?.length > 1 ? TB.genis_parcalar.every((q) => tx.exists(q.img)) : tx.exists(TB.img);
 }
 function n260HudOlcekle(liste, s, alt) {
   let ay = alt ? w : 0;
@@ -23657,7 +23661,7 @@ class Rs extends Phaser.Scene {
     let hN = e.harita ?? e.id,
       gk = "harita_genis" + hN;
     this.genis = null;
-    let TB = e.tablo && this.textures.exists(e.tablo.img) ? e.tablo : null;
+    let TB = e.tablo && tabloDokuVar(e.tablo, this.textures) ? e.tablo : null;
     if (TB) {
       // tek tablo: resmin tamamı dünya; oyun alanı (0..re, 0..ue) resmin y0 bandı
       // N183: TB.ex (mantıksal piksel) = resmin her yana genişletilmiş payı (Paket 11c, araclar/harita_genislet.py); yuva/yol/kale
@@ -23666,9 +23670,20 @@ class Rs extends Phaser.Scene {
         exw = (TB.ex || 0) * k,
         eyw = (TB.ey || 0) * k, // N212: dikey pay (üst ey, alt eyb||ey; resim pikseli); yoksa eski davranış aynı
         G = (this.genis = { x: -exw, y: -TB.y0 * k - eyw, w: re + 2 * exw, h: (TB.sh + (TB.ey || 0) + (TB.eyb ?? TB.ey ?? 0)) * k, n: hN, tablo: !0, exw });
-      this.add.image(G.x, G.y, TB.img).setOrigin(0).setDisplaySize(G.w, G.h).setDepth(-1020);
+      if (TB.genis_parcalar?.length > 1) {
+        // N269: GPU dokusu 4096 siniri: genisletilmis tuval yan yana parcalardan cizilir (parca w = mantiksal tuval genisligi, resim px); her parca saga 1 dunya birimi
+        // tasar (dikis ortusmesi, filtre kaymasi gorunmez); son parca tam biter. Yukseklik hepsinde G.h.
+        let P = TB.genis_parcalar,
+          tw = P.reduce((a, q) => a + q.w, 0),
+          cx = 0;
+        P.forEach((q, i) => {
+          let pw = (G.w * q.w) / tw;
+          this.add.image(G.x + cx, G.y, q.img).setOrigin(0).setDisplaySize(pw + (i < P.length - 1 ? 1 : 0), G.h).setDepth(-1020);
+          cx += pw;
+        });
+      } else this.add.image(G.x, G.y, TB.img).setOrigin(0).setDisplaySize(G.w, G.h).setDepth(-1020);
       // N237 DENEME: eyUst (dunya birimi) = kamera ust siniri resmin ustunden bu kadar yukari acilir; aradaki serit resmin ust kenarinin AYNALANMASI (menu cubugunun arkasinda kalir); en ust yuvalar menu cubugunun altina sigar
-      if (TB.eyUst) {
+      if (TB.eyUst && !(TB.genis_parcalar?.length > 1)) {
         let tx = this.textures.get(TB.img),
           src = tx.getSourceImage(),
           kk = src.height / G.h,
@@ -24343,7 +24358,7 @@ class Rs extends Phaser.Scene {
       }
       // EN YAKIN = doku 1:1 ölçeği: dokunun 1 pikseli = 1 cihaz pikseli (dünya birimi başına doku pikseli / ekran-cihaz piksel oranı)
       let TB = this.stage.tablo,
-        dk = this.textures.get(TB.img)?.source?.[0],
+        dk = TB.genis_parcalar?.length > 1 ? { width: TB.genis_parcalar.reduce((a, q) => a + (this.textures.get(q.img)?.source?.[0]?.width || 0), 0) } : this.textures.get(TB.img)?.source?.[0],
         cz = (this.scale.displaySize?.width || W) / W,
         bire = (dk?.width || TB.sw * 2) / G.w / (cz * Math.max(1, window.devicePixelRatio || 1));
       ((this.minZoom = Math.min(zc, z0)), (this.acilisZoom = z0), (this.kaplaZoom = zc), (this.birebirZoom = bire), (this.maxZoom = Math.max(z0, bire)), (this.alanY = [y0, y1]));
@@ -24352,7 +24367,7 @@ class Rs extends Phaser.Scene {
       if (z0 < zc - 0.001) {
         let ex = (W / z0 - G.w) / 2 + 80,
           ey = (H / z0 - G.h) / 2 + 80,
-          renk = this.haritaKenarRengi(TB.img);
+          renk = this.haritaKenarRengi(TB.genis_parcalar?.[0]?.img ?? TB.img);
         this.add.rectangle(G.x + G.w / 2, G.y + G.h / 2, G.w + 2 * Math.max(ex, 0), G.h + 2 * Math.max(ey, 0), renk).setDepth(-1100);
       }
       // yine sığmazsa üst hizalanır: düşmanın girdiği yer üst çubuğun hemen altında görünür, taşan pay alt menünün boş ortasına düşer
