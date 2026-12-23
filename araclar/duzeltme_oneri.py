@@ -5,6 +5,7 @@
 # Kullanim: python -X utf8 -E araclar/duzeltme_oneri.py <config.json> <cikti_klasoru>
 # config: {ad, png, plakalar:[[x,y],..], yollar:{kol:[[x,y],..]}, kale_kutu:[x0,y0,x1,y1], yasak:[[x0,y0,x1,y1],..], bant_y0:null|px, hedef:N, kal:[plaka no (1 tabanli)] (zorla kalir), ek_aday:[[x,y]..] (elle onerilen)}
 import sys, json, math, os, numpy as np, cv2
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
 U = 1.875   # birim / px
 BANT_PX = 270.0; X0, X1 = 175, 1360; YOL_MIN = 72.0; YOL_MAX = 125.0
@@ -57,12 +58,19 @@ def main():
     else:
         for yy in range(int(y0) + 5, int(y1), 8):
             for xx in range(X0, X1, 8): cand.append((xx, yy))
+    if not aday:
+        import duzeltme_olc as DO
     for _ in range(gerekli):
-        bs = None
-        for c in cand:
-            if not uygun(c, sabit + yeni): continue
-            sk = kapsam(sabit + yeni + [c]) - 0.0001 * c[1]
-            if bs is None or sk > bs[0]: bs = (sk, c)
+        bs = None; cc = cand
+        if not aday:   # G8h (N248): bos ama gecerli aday yerler varsa yeni yuvayi oraya koy (kapsama en iyi olan)
+            bp = DO.px_g8h(sabit + yeni, dict(yollar=cfg['yollar'], kale_kutu=cfg.get('kale_kutu'), yasak=cfg.get('yasak', [])))
+            if bp: cc = [c for c in cand if any(math.hypot(c[0] - b[0], c[1] - b[1]) <= 36 for b in bp)] or cand
+        for liste in (cc, cand):
+            for c in liste:
+                if not uygun(c, sabit + yeni): continue
+                sk = kapsam(sabit + yeni + [c]) - 0.0001 * c[1]
+                if bs is None or sk > bs[0]: bs = (sk, c)
+            if bs is not None: break
         if bs is None: break
         yeni.append(bs[1])
     # tasima eslesmesi (kalkan -> yeni) en yakin

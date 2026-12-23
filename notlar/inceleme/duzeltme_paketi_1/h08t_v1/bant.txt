@@ -1,0 +1,6 @@
+h08t_v1 21:9 UYARI T=316: uygun
+h08t_v1 19,5:9 UYARI T=316: uygun
+h08t_v1 21:9 SERT UYGUN
+h08t_v1 19,5:9 SERT UYGUN
+G8H bos gecerli aday (yeni): 0 (uygun), ornek []; eski plakalarla: 0
+yuva dunya (birim): [(1728, 620), (1762, 933), (1452, 982), (1107, 987), (730, 987), (239, 642), (245, 897), (1750, 787), (2056, 581)]

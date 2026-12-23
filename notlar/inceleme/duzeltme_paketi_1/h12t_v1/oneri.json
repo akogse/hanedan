@@ -1,10 +1,10 @@
 {
  "harita": "h12t_v1",
  "bant_px": [
-  324,
-  594
+  300,
+  570
  ],
- "bant_birim_span": 797.6,
+ "bant_birim_span": 861.4,
  "izin_birim_21_9": 891.4,
  "kalan": [
   {
@@ -75,16 +75,16 @@
  ],
  "yeni": [
   [
-   1240,
-   375
+   647,
+   305
   ],
   [
-   1240,
-   465
+   1247,
+   361
   ],
   [
-   1240,
-   555
+   1295,
+   545
   ]
  ],
  "esleme": [
@@ -95,8 +95,8 @@
     272
    ],
    "yeni": [
-    1240,
-    375
+    1247,
+    361
    ]
   },
   {
@@ -106,8 +106,8 @@
     672
    ],
    "yeni": [
-    1240,
-    465
+    647,
+    305
    ]
   },
   {
@@ -117,8 +117,8 @@
     646
    ],
    "yeni": [
-    1240,
-    555
+    1295,
+    545
    ]
   }
  ],
@@ -129,8 +129,8 @@
     272
    ],
    [
-    1240,
-    375
+    1247,
+    361
    ]
   ],
   [
@@ -139,8 +139,8 @@
     672
    ],
    [
-    1240,
-    465
+    647,
+    305
    ]
   ],
   [
@@ -149,8 +149,8 @@
     646
    ],
    [
-    1240,
-    555
+    1295,
+    545
    ]
   ]
  ],
@@ -163,11 +163,103 @@
   86,
   104,
   86,
-  92,
-  118,
-  118
+  75,
+  80,
+  76
  ],
- "kapsama_yol_orani": 0.355,
+ "kapsama_yol_orani": 0.433,
  "sert_ihlal_yeni": [],
- "eski_kural_ihlal_kalan": []
+ "eski_kural_ihlal_kalan": [],
+ "g8h": {
+  "bos_aday_yeni": 0,
+  "bos_aday_eski": 9,
+  "uygun": true
+ },
+ "secenekler": {
+  "onerilen": {
+   "aciklama": "bant y0=300: 3 yuva tasinir",
+   "yuvalar_eski_yeni": [
+    [
+     [
+      981,
+      272
+     ],
+     [
+      1247,
+      361
+     ]
+    ],
+    [
+     [
+      816,
+      672
+     ],
+     [
+      647,
+      305
+     ]
+    ],
+    [
+     [
+      1032,
+      646
+     ],
+     [
+      1295,
+      545
+     ]
+    ]
+   ],
+   "kapsama": 0.433,
+   "g8h_bos_aday": 0
+  },
+  "yedek": {
+   "aciklama": "bant y0=272: 4 yuva tasinir (isaretli: h12t_v1_isaretli_yedek.jpg)",
+   "yuvalar_eski_yeni": [
+    [
+     [
+      819,
+      566
+     ],
+     [
+      647,
+      309
+     ]
+    ],
+    [
+     [
+      1019,
+      548
+     ],
+     [
+      1023,
+      541
+     ]
+    ],
+    [
+     [
+      816,
+      672
+     ],
+     [
+      1247,
+      357
+     ]
+    ],
+    [
+     [
+      1032,
+      646
+     ],
+     [
+      1295,
+      533
+     ]
+    ]
+   ],
+   "kapsama": 0.413,
+   "g8h_bos_aday": 0
+  },
+  "not_": "kapsama 0,45 esigine ulasilamadi (0,433 / 0,413): onayli resimde alt yol (y>600) hicbir bant icinde menzile alinamiyor; ilk oneri (0,355, G8h 9 ihlal) bunlarla degistirildi"
+ }
 }

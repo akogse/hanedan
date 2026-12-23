@@ -107,8 +107,8 @@
    299
   ],
   [
-   231,
-   299
+   663,
+   363
   ]
  ],
  "esleme": [
@@ -124,14 +124,14 @@
    ]
   },
   {
-   "eski_no": 12,
+   "eski_no": 13,
    "eski": [
-    500,
-    648
+    638,
+    685
    ],
    "yeni": [
-    231,
-    299
+    663,
+    363
    ]
   }
  ],
@@ -148,12 +148,12 @@
   ],
   [
    [
-    500,
-    648
+    638,
+    685
    ],
    [
-    231,
-    299
+    663,
+    363
    ]
   ]
  ],
@@ -171,9 +171,14 @@
   77,
   84,
   74,
-  77
+  73
  ],
- "kapsama_yol_orani": 0.71,
+ "kapsama_yol_orani": 0.682,
  "sert_ihlal_yeni": [],
- "eski_kural_ihlal_kalan": []
+ "eski_kural_ihlal_kalan": [],
+ "g8h": {
+  "bos_aday_yeni": 1,
+  "bos_aday_eski": 22,
+  "uygun": false
+ }
 }

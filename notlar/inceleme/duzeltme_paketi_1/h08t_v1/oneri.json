@@ -169,5 +169,10 @@
  ],
  "kapsama_yol_orani": 0.508,
  "sert_ihlal_yeni": [],
- "eski_kural_ihlal_kalan": []
+ "eski_kural_ihlal_kalan": [],
+ "g8h": {
+  "bos_aday_yeni": 0,
+  "bos_aday_eski": 0,
+  "uygun": true
+ }
 }
