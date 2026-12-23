@@ -6,6 +6,7 @@
 #  4) onsur dokusu dosyasi var, assets'te kayitli, kapi gecidi (son yol noktasi -> kapi merkezi, 8 birim serit) maskede opak orani < %15
 # Cikis 0 = temiz.  Kullanim: python araclar/avlu_kilit.py
 import json, os, subprocess, sys, re
+G10C_ZORUNLU = {'harita_stage2_tam'}   # G10c oran kilidi bu haritalarda zorunlu; digerlerinde UYARI (olcek karari sonrasi yeniden baglanacak)
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JS = r"""
 const fs=require('fs');const src=fs.readFileSync(process.argv[1],'utf8').split('\n');
@@ -28,7 +29,7 @@ def main():
     sp = np.asarray(Image.open(os.path.join(KOK, 'assets', 'kale_buyuk.webp')).convert('RGBA'))[:, :, 3] > 40
     sp[:int(1200 * 0.62)] = False; al_sprite = np.nonzero(sp)
     al_sprite = (al_sprite[0][::37], al_sprite[1][::37])
-    kf = (yv[2], yv[3]); oy = open(os.path.join(KOK, 'kaynak', 'oyun.js'), encoding='utf-8').read(); bulgu = []
+    kf = (yv[2], yv[3]); uyari = []; oy = open(os.path.join(KOK, 'kaynak', 'oyun.js'), encoding='utf-8').read(); bulgu = []
     if not d: bulgu.append('TABLO.avlu olan harita yok')
     for k, e in d.items():
         a = e['av']; G = a['kale']; F = a['ankraj']; L = F['x'] - kf[0] * G; T0 = F['y'] - kf[1] * G
@@ -42,6 +43,10 @@ def main():
                 if ic(q, a['poli']) or kutu(q): n_ic += 1
             if n_ic / len(ys) < 0.60: bulgu.append(f'{k}: kale ayak izinin %{100*n_ic/len(ys):.0f} avlu poligonu/on sur kutusunda (>= %60 olmali)')
         iw = None
+        # G10c (N274): kale ekranda en uzun kulenin >= 2 kati yukseklikte, >= ~2,5 kati genislikte. En uzun kule sprite'i ~374 dunya birimi yuksek, ~235 genis (olculdu: stage2 844x390, k=0,23; kule 86x54 px)
+        if 0.92 * G < 2 * 374 or 0.95 * G < 2.5 * 235:
+            m_ = f'{k}: G10c kale kucuk: G {G} (gerekli >= {int(2*374/0.92)})'
+            (bulgu if k in G10C_ZORUNLU else uyari).append(m_)
         jp = os.path.join(KOK, 'notlar', 'inceleme', 'n270', k.replace('harita_', ''), 'avlu.json')
         if os.path.exists(jp):
             j = json.load(open(jp, encoding='utf-8')); iw = j['avlu_ic_genislik_dunya']
@@ -64,6 +69,7 @@ def main():
                     cx = ((ax + (bx - ax) * t) - O['x']) * sx; cy = ((ay + (by - ay) * t) - O['y']) * sy; dsk |= (xx - cx) ** 2 + (yy - cy) ** 2 <= (8 * sx) ** 2
                 if dsk.sum() and al[dsk].mean() >= 0.15: bulgu.append(f'{k}: kapi agzi on sur parcasi tarafindan ortuluyor (dusman gecidi seridinde %{100*al[dsk].mean():.0f} opak; <%15 olmali)')
             except ImportError: pass
+    for u in uyari: print('UYARI', u)
     for b in bulgu: print('BULGU', b)
     print(f'avlu kilidi: {len(d)} harita, {len(bulgu)} bulgu'); return 1 if bulgu else 0
 if __name__ == '__main__': sys.exit(main())

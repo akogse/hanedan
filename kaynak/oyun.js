@@ -13791,7 +13791,7 @@ var DUNYA_G = { sw: 1536, sh: 1024, cw: 1180, ch: 664, y: 210, x: [356, 0] },
 // N260 DENEME bayraklari (varsayilan KAPALI = davranis aynen): ?bplus=0.8 (acilis zoom tabani, zc orani; yuva acikligini banda sigdirir + dalga basi kamera turu),
 // ?c1=1 (ince HUD: ust 70, alt 100). localStorage n260-bplus / n260-c1 ile de verilir. n260-secenek dali, onaysiz.
 // N270 (G10b): kale sprite'i boyali avlunun ICINDE; ?avlu=0 eski (yol ucu = kopru ayagi) yerlesim
-var N270AVLU = { kapali: new URLSearchParams(location.search).get("avlu") === "0", g: +new URLSearchParams(location.search).get("avlu_g") || 0, turEski: new URLSearchParams(location.search).get("tur") === "eski", dx: new URLSearchParams(location.search).get("avlu_dx") === null ? null : +new URLSearchParams(location.search).get("avlu_dx"), hava: new URLSearchParams(location.search).get("avlu_hava") };
+var N270AVLU = { kapali: new URLSearchParams(location.search).get("avlu") === "0", g: +new URLSearchParams(location.search).get("avlu_g") || 0, turEski: new URLSearchParams(location.search).get("tur") === "eski", dy: new URLSearchParams(location.search).has("avlu_dy") ? +new URLSearchParams(location.search).get("avlu_dy") : null, dx: new URLSearchParams(location.search).get("avlu_dx") === null ? null : +new URLSearchParams(location.search).get("avlu_dx"), hava: new URLSearchParams(location.search).get("avlu_hava") };
 var N260 = (() => {
   if (typeof location === "undefined") return { bplus: 0, force: !1, c1: 0 };
   let q = new URLSearchParams(location.search),
@@ -13900,8 +13900,8 @@ var TABLO = {
     y0: 160,
     // N270 (G10b): boyali avlu (resim kolunun avlu.json olcumu). ankraj = kopru ayagi (kapi ic yuzu), poli = avlu poligonu (dunya), kale = sprite genisligi, kapi = boyali kapi agzi (yol sonu, dusman hedefi),
     // yol = ankrajdan kapiya boyali dosemeli yaklasim noktalari, onsur = on sur/sutun resim parcasi (resmin kendi pikselleri; kale ve dusmanin USTUNE cizilir)
-    // dx: 150 = B secenegi (kale avlu ortasinda), N273: varsayilan; ?avlu_dx=0 eski A yerlesimi
-    avlu: { dx: 150, ankraj: { x: 2158.9, y: 327.4 }, kale: 545, golge: { dx: 0.04, dy: 0, a: 0.5 }, kapi: { x: 2149.5, y: 364.9 }, yol: [{ x: 1905, y: 545 }, { x: 1990, y: 480 }, { x: 2027.6, y: 449.2 }], poli: [[1783.9, 70.5], [1868.2, 59.2], [2592, 36.8], [2592, 265.5], [2322, 265.5], [2233.9, 224.2], [2130.8, 196.1], [2046.4, 183], [1943.2, 149.2], [1830.8, 102.4]], onsur: { img: "tablo_stage2_tam_onsur", x: 1763.2, y: 63, w: 828.8, h: 348.8 } },
+    // N274 (G10c): kale en uzun kulenin 2 kati yukseklikte (815 = 2,0x; 1019 = 2,5x cok buyuk, ust cubuga tasti), avlu ortasinda; ?avlu_g=&avlu_dx=&avlu_dy= ile denenir
+    avlu: { dx: 7, dy: -53, ankraj: { x: 2158.9, y: 327.4 }, kale: 815, golge: { dx: 0.04, dy: 0, a: 0.5 }, kapi: { x: 2149.5, y: 364.9 }, yol: [{ x: 1905, y: 545 }, { x: 1990, y: 480 }, { x: 2027.6, y: 449.2 }], poli: [[1783.9, 70.5], [1868.2, 59.2], [2592, 36.8], [2592, 265.5], [2322, 265.5], [2233.9, 224.2], [2130.8, 196.1], [2046.4, 183], [1943.2, 149.2], [1830.8, 102.4]], onsur: { img: "tablo_stage2_tam_onsur", x: 1763.2, y: 63, w: 828.8, h: 348.8 } },
     // N272: gece varyanti (mavi) sahnede yapisik durdu; sicak gunduz sprite + isik.json onerisi tint (0x94919b) birlikte denendi, tablo ile uyumlu
     kaleHava: null,
     kaleIsik: { doy: -0.15, kontrast: -0.08 }, // N272: isik.json oneri doygunluk 0,79 kontrast 0,73; kontrast tam uygulaninca detay kayboldu (kareyle), yarisi alindi
@@ -23936,7 +23936,7 @@ class Rs extends Phaser.Scene {
       }
       let F = ank ? { x: ank.x, y: ank.y } : P0.at(Math.max(0, dF)),
         AV = TB?.avlu && !N270AVLU.kapali ? TB.avlu : null;
-      if (AV) ((ayna = !1), (KF = KOPRU_AYAK), (KK = KALE_KAPI), (G = N270AVLU.g || AV.kale), (F = { x: AV.ankraj.x + (N270AVLU.dx ?? AV.dx ?? 0), y: AV.ankraj.y + (N270AVLU.dx != null ? 0 : AV.dy ?? 0) }));
+      if (AV) ((ayna = !1), (KF = KOPRU_AYAK), (KK = KALE_KAPI), (G = N270AVLU.g || AV.kale), (F = { x: AV.ankraj.x + (N270AVLU.dx ?? AV.dx ?? 0), y: AV.ankraj.y + (N270AVLU.dy ?? (N270AVLU.dx != null ? 0 : AV.dy ?? 0)) }));
       if (!AV && !ayna && F.x + (1 - KF[0]) * G > sag) G = Math.max(440, (sag - F.x) / (1 - KF[0]));
       if (!AV && ayna && F.x - KF[0] * G < sol) G = Math.max(440, (F.x - sol) / KF[0]);
       let D = AV ? { x: AV.kapi.x, y: AV.kapi.y } : { x: F.x + (KK[0] - KF[0]) * G, y: F.y + (KK[1] - KF[1]) * G },
