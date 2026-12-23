@@ -6,8 +6,8 @@
   72
  ],
  "ankraj": [
-  250,
-  642
+  -100.0,
+  580.0
  ],
  "kale_g": 440,
  "yuva_n": 12,
@@ -16,356 +16,212 @@
  "kollar": {
   "ana": [
    [
-    -100,
-    106
+    2250,
+    1500
    ],
    [
-    50,
-    106
+    2250,
+    1400
    ],
    [
-    200,
-    106
+    2250,
+    995
    ],
    [
-    350,
-    106
+    2250,
+    955
    ],
    [
-    500,
-    106
+    2250,
+    935
    ],
    [
-    650,
-    106
+    2247,
+    906
    ],
    [
-    696,
-    113
+    2239,
+    878
    ],
    [
-    738,
-    139
+    2225,
+    852
    ],
    [
-    771,
-    177
+    2206,
+    829
    ],
    [
-    793,
-    226
+    2183,
+    810
    ],
    [
-    800,
-    280
+    2157,
+    796
    ],
    [
-    800,
-    465
+    2129,
+    788
    ],
    [
-    800,
-    650
+    2000,
+    785
    ],
    [
-    807,
-    696
+    1800,
+    785
    ],
    [
-    829,
-    738
+    1600,
+    785
    ],
    [
-    862,
-    771
+    1400,
+    785
    ],
    [
-    904,
-    793
+    1200,
+    785
    ],
    [
-    950,
-    800
+    1110,
+    785
    ],
    [
-    980,
-    800
-   ],
-   [
-    1026,
-    793
-   ],
-   [
-    1068,
-    771
-   ],
-   [
-    1101,
-    738
-   ],
-   [
-    1123,
-    696
-   ],
-   [
-    1130,
-    650
-   ],
-   [
-    1130,
-    465
-   ],
-   [
-    1130,
-    280
-   ],
-   [
-    1137,
-    234
-   ],
-   [
-    1159,
-    192
-   ],
-   [
-    1192,
-    159
-   ],
-   [
-    1234,
-    137
-   ],
-   [
-    1280,
-    130
-   ],
-   [
-    1310,
-    130
-   ],
-   [
-    1356,
-    137
-   ],
-   [
-    1398,
-    159
-   ],
-   [
-    1431,
-    192
-   ],
-   [
-    1453,
-    234
-   ],
-   [
-    1460,
-    280
-   ],
-   [
-    1460,
-    465
-   ],
-   [
-    1460,
-    650
-   ],
-   [
-    1467,
-    696
-   ],
-   [
-    1489,
-    738
-   ],
-   [
-    1522,
-    771
-   ],
-   [
-    1564,
-    793
-   ],
-   [
-    1610,
-    800
-   ],
-   [
-    1640,
-    800
-   ],
-   [
-    1686,
-    793
-   ],
-   [
-    1728,
-    771
-   ],
-   [
-    1761,
-    738
-   ],
-   [
-    1783,
-    696
-   ],
-   [
-    1790,
-    650
-   ],
-   [
-    1790,
-    465
-   ],
-   [
-    1790,
-    280
-   ],
-   [
-    1797,
-    234
-   ],
-   [
-    1819,
-    192
-   ],
-   [
-    1852,
-    159
-   ],
-   [
-    1894,
-    137
-   ],
-   [
-    1940,
-    130
-   ],
-   [
-    1970,
-    130
-   ],
-   [
-    2016,
-    137
-   ],
-   [
-    2058,
-    159
-   ],
-   [
-    2091,
-    192
-   ],
-   [
-    2113,
-    234
-   ],
-   [
-    2120,
-    280
-   ],
-   [
-    2120,
-    447
-   ],
-   [
-    2120,
-    613
-   ],
-   [
-    2120,
-    780
-   ],
-   [
-    2113,
-    826
-   ],
-   [
-    2091,
-    868
-   ],
-   [
-    2058,
-    901
-   ],
-   [
-    2016,
-    923
-   ],
-   [
-    1970,
-    930
-   ],
-   [
-    1824,
-    930
-   ],
-   [
-    1679,
-    930
-   ],
-   [
-    1533,
-    930
-   ],
-   [
-    1387,
-    930
-   ],
-   [
-    1241,
-    930
-   ],
-   [
-    1096,
-    930
-   ],
-   [
-    950,
-    930
-   ],
-   [
-    804,
-    930
-   ],
-   [
-    488,
-    930
-   ],
-   [
-    308,
-    930
-   ],
-   [
-    251,
-    919
-   ],
-   [
-    203,
-    886
-   ],
-   [
-    170,
-    838
-   ],
-   [
-    159,
+    979,
     781
    ],
    [
-    170,
-    723
+    949,
+    771
    ],
    [
-    202,
-    675
+    922,
+    754
    ],
    [
-    250,
+    899,
+    731
+   ],
+   [
+    882,
+    704
+   ],
+   [
+    872,
+    674
+   ],
+   [
+    868,
     642
+   ],
+   [
+    872,
+    611
+   ],
+   [
+    882,
+    581
+   ],
+   [
+    899,
+    554
+   ],
+   [
+    922,
+    531
+   ],
+   [
+    949,
+    514
+   ],
+   [
+    979,
+    504
+   ],
+   [
+    1110,
+    500
+   ],
+   [
+    1208,
+    500
+   ],
+   [
+    1339,
+    496
+   ],
+   [
+    1369,
+    486
+   ],
+   [
+    1396,
+    469
+   ],
+   [
+    1419,
+    446
+   ],
+   [
+    1436,
+    419
+   ],
+   [
+    1446,
+    389
+   ],
+   [
+    1450,
+    358
+   ],
+   [
+    1446,
+    326
+   ],
+   [
+    1436,
+    296
+   ],
+   [
+    1419,
+    269
+   ],
+   [
+    1396,
+    246
+   ],
+   [
+    1369,
+    229
+   ],
+   [
+    1339,
+    219
+   ],
+   [
+    1208,
+    215
+   ],
+   [
+    1007,
+    215
+   ],
+   [
+    807,
+    215
+   ],
+   [
+    715,
+    215
+   ],
+   [
+    655,
+    215
+   ],
+   [
+    188,
+    215
    ]
   ]
  },
@@ -431,20 +287,20 @@
    "tip": "poly",
    "nokta": [
     [
-     160,
-     219.39999999999998
+     -288,
+     100
     ],
     [
-     679.4,
-     219.39999999999998
+     715,
+     100
     ],
     [
-     699.4,
-     719.4
+     715,
+     780
     ],
     [
-     160,
-     719.4
+     -288,
+     780
     ]
    ],
    "renk": [
@@ -503,14 +359,14 @@
    "engel": "yok"
   }
  ],
- "arazi_en": "a smoky mountain pass below the besieged North Keep: dark scree, dead pines and black rock fill the top edge and the bottom edge; the open ground is trodden grey earth with scattered boulders; a tall burning siege tower stands alone on the open ground between two legs of the road (calm ground around it, plates avoid it); a siege camp's dark ridge rises at the far right; the road is a rutted cart track that enters at the upper left, runs east along the top, then climbs and falls in four sharp hairpin switchbacks between steep rows of scree (long vertical legs), comes down on the far right and runs west along the bottom to the castle at the lower left: the North Keep on a low rise, at the foot of which the road arrives from the lower left.",
- "yol_en": "ONE road arm enters from outside the picture at the LEFT edge near the top, runs east along the top of the pass, climbs and falls in four sharp hairpin switchbacks (long vertical legs), comes down on the far right, runs west along the bottom and hooks up to arrive at the foot of the castle's bridge at the lower left from the lower left; no junctions, no forks, no crossings",
+ "arazi_en": "a smoky mountain pass below the besieged North Keep: dark scree, dead pines and black rock fill the top edge and the bottom edge; the open ground is trodden grey earth with scattered boulders; a tall burning siege tower stands alone on the open ground between two legs of the road (calm ground around it, plates avoid it); a siege camp's dark ridge rises at the far right; the road is a rutted cart track that enters at the bottom edge at the lower right, bends west along the lower part of the pass, turns in two wide hairpins between rows of scree and runs west along the upper part of the pass to the keep's courtyard gate on the right wall of the castle at the left of the picture.",
+ "yol_en": "ONE road arm enters from outside the picture at the BOTTOM edge near the lower right, bends west along the lower part of the pass, turns in a wide hairpin on the left, runs east through the middle, turns in a second wide hairpin on the right and runs west along the upper part of the pass to reach the keep's courtyard gate on the right wall of the castle at the left of the picture; no junctions, no forks, no crossings",
  "tam": {
   "odak": [
-   920,
-   210,
-   1010,
-   590
+   1670.0,
+   40.0,
+   1760.0,
+   330.0
   ],
   "odak_renk": [
    60,
@@ -535,7 +391,7 @@
    "Geçidin üstündeki sırtta uzun direklerde siyah-mor kuşatma sancakları ve koyu kuşatma makineleri (mancınık ve koç), sürüklenen duman",
    "Kalenin yanan müştemilatından akşam göğüne yükselen kara duman sütunları, geçide savrulan kıvılcımlar"
   ],
-  "ozet_tr": "Kuzey Kalesi’nin Düşüşü: dumanlı akşam, kuşatmanın son saati. Odak: açık zeminde yanan uzun kuşatma kulesi (kömürleşmiş koç başı, düşmüş mavi-altın sancak). İkincil: yol boyunca terk edilmiş arabalar, sırttaki siyah-mor sancaklar, kara duman sütunları. Yol sol kenardan (üst yükseklikte) girer, üst boyunca doğuya yürür, dikey sıralar halinde dört keskin dönüşle (serpantin) aşağı yukarı kıvrılır, en sağdan inip alt boyunca batıya yürür ve sol alttaki kaleye alttan varır. Kale = Kuzey Kalesi (G10).",
+  "ozet_tr": "Kuzey Kalesi’nin Düşüşü: dumanlı akşam, kuşatmanın son saati. Odak: açık zeminde yanan uzun kuşatma kulesi (kömürleşmiş koç başı, düşmüş mavi-altın sancak). İkincil: yol boyunca terk edilmiş arabalar, sırttaki siyah-mor sancaklar, kara duman sütunları. Yol alt kenarın sağ kısmından girer, alt boyunca batıya yürür, solda ve sağda iki geniş keskin dönüşle (serpantin) kıvrılıp üst boyunca batıya giderek soldaki kalenin sağ kapısına varır. Kale = Kuzey Kalesi (G10).",
   "tek_cumle_tr": "Kuşatma kulesi alev alev yanıyor; yolda terk edilmiş arabalar ve düşmüş mavi-altın sancak kuşatmanın son saatini anlatıyor.",
   "isik_en": "Low orange firelight and dim evening light from the UPPER LEFT through smoke, short soft shadows falling to the lower right (the same as the castle and tower sprites); an orange glow only at the burning siege tower.",
   "video_en": [
@@ -552,14 +408,39 @@
    "kapı kerestesindeki parıltı titrer",
    "dumanlı gökte birkaç karga döner"
   ],
-  "hikaye_nesne": []
+  "hikaye_nesne": [
+   [
+    150,
+    950
+   ],
+   [
+    1050,
+    950
+   ],
+   [
+    1350,
+    950
+   ],
+   [
+    1650,
+    950
+   ],
+   [
+    1950,
+    150
+   ],
+   [
+    2250,
+    150
+   ]
+  ]
  },
  "donus": {
   "odak": [
-   920,
-   210,
-   1010,
-   590
+   1670.0,
+   40.0,
+   1760.0,
+   330.0
   ],
   "odak_renk": [
    60,
@@ -584,7 +465,7 @@
    "Geçidin üstündeki sırtta uzun direklerde siyah-mor kuşatma sancakları ve koyu kuşatma makineleri (mancınık ve koç), sürüklenen duman",
    "Kalenin yanan müştemilatından akşam göğüne yükselen kara duman sütunları, geçide savrulan kıvılcımlar"
   ],
-  "ozet_tr": "Kuzey Kalesi’nin Düşüşü: dumanlı akşam, kuşatmanın son saati. Odak: açık zeminde yanan uzun kuşatma kulesi (kömürleşmiş koç başı, düşmüş mavi-altın sancak). İkincil: yol boyunca terk edilmiş arabalar, sırttaki siyah-mor sancaklar, kara duman sütunları. Yol sol kenardan (üst yükseklikte) girer, üst boyunca doğuya yürür, dikey sıralar halinde dört keskin dönüşle (serpantin) aşağı yukarı kıvrılır, en sağdan inip alt boyunca batıya yürür ve sol alttaki kaleye alttan varır. Kale = Kuzey Kalesi (G10).",
+  "ozet_tr": "Kuzey Kalesi’nin Düşüşü: dumanlı akşam, kuşatmanın son saati. Odak: açık zeminde yanan uzun kuşatma kulesi (kömürleşmiş koç başı, düşmüş mavi-altın sancak). İkincil: yol boyunca terk edilmiş arabalar, sırttaki siyah-mor sancaklar, kara duman sütunları. Yol alt kenarın sağ kısmından girer, alt boyunca batıya yürür, solda ve sağda iki geniş keskin dönüşle (serpantin) kıvrılıp üst boyunca batıya giderek soldaki kalenin sağ kapısına varır. İkinci kol (G8e) alt kenardan biraz solda girip ana yolun alt yürüyüşüne katılır. Kale = Kuzey Kalesi (G10).",
   "tek_cumle_tr": "Kuşatma kulesi alev alev yanıyor; yolda terk edilmiş arabalar ve düşmüş mavi-altın sancak kuşatmanın son saatini anlatıyor.",
   "isik_en": "Low orange firelight and dim evening light from the UPPER LEFT through smoke, short soft shadows falling to the lower right (the same as the castle and tower sprites); an orange glow only at the burning siege tower.",
   "video_en": [
@@ -601,11 +482,91 @@
    "kapı kerestesindeki parıltı titrer",
    "dumanlı gökte birkaç karga döner"
   ],
-  "hikaye_nesne": []
+  "hikaye_nesne": [
+   [
+    150,
+    950
+   ],
+   [
+    1050,
+    950
+   ],
+   [
+    1350,
+    950
+   ],
+   [
+    1650,
+    950
+   ],
+   [
+    1950,
+    150
+   ],
+   [
+    2250,
+    150
+   ]
+  ],
+  "kollar_ek": {
+   "alt": {
+    "bas": [
+     [
+      1850,
+      1500
+     ],
+     [
+      1850,
+      1350
+     ],
+     [
+      1850,
+      995
+     ],
+     [
+      1850,
+      955
+     ],
+     [
+      1850,
+      935
+     ],
+     [
+      1847,
+      906
+     ],
+     [
+      1839,
+      878
+     ],
+     [
+      1825,
+      852
+     ],
+     [
+      1806,
+      829
+     ],
+     [
+      1783,
+      810
+     ],
+     [
+      1757,
+      796
+     ],
+     [
+      1729,
+      788
+     ]
+    ],
+    "katil": 14
+   }
+  }
  },
  "sablon": "D",
- "kale_konum": "sol alt",
- "giris": "sol-üst (sol kenar, üst yükseklik)",
+ "kale_konum": "sol orta",
+ "giris": "alt kenar (sag kisim; ana kol; donus: + ikinci kol)",
  "plaka_marj": 116,
  "plaka_marj_x": 116,
  "bant_zorunlu": true,
@@ -614,5 +575,11 @@
  "yuva_cv_min": 0.085,
  "yuva_tohum_say": 6,
  "giris_ust_alt_kabul": true,
- "yuva_bot_kanit": "bot32 bolum 22 (9 yuva): normal --sadece=1,3 gecti (dengeli 30/30, zirh 30/30); zorK 1.5 kisa kosu ayni iki strateji gecti (30/30)"
+ "yuva_bot_kanit": "bot32 bolum 22 (9 yuva): normal --sadece=1,3 gecti (dengeli 30/30, zirh 30/30); zorK 1.5 kisa kosu ayni iki strateji gecti (30/30)",
+ "kale_buyutme": 1.7,
+ "avlu_yasak": true,
+ "avlu_arka": 0.25,
+ "yuva_y_min": 215.0,
+ "yuva_y_max": 770.0,
+ "g10c_not": "N290: s12.json yeniden cizildi: kale_buyutme 1.7, ankraj (-100,580), yilan yol (3 gecis), odak sag ustte, 9 yuva; eski yol 5475 br avlu icinden geciyordu"
 }
