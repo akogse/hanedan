@@ -24,3 +24,5 @@ Kaynak: n280/NIHAI.md (resim kolu, 9ed265b8), <harita>.hesap.json (okçu sev.1 e
 - Kale: sol orta, büyütme 1,7 (kale G 440 x 1,7), ankraj (-100,580); avlu YASAK alan (yol avludan geçmez), avlu arkası 0,25. Yanan kuşatma kulesi artık U'nun SAĞINDA (odak sağ üstte, kule kalıntısı (2150,420)).
 - Yuva: kroki 9 yuva, kapsama min %10,3 / ort %17,6, korumasız 2 parça (2168 br); hedef yuva_n 12 (3 eksik aday): yuva sayısı resim gelince N280 ile kesinleşir. Giriş alt-sağdan: giriş koşusu korumasız kabul (G8 giriş).
 - Bu kart hâlâ YENİ RESİM BEKLİYOR: eski resim/TABLO verisi geçersiz; yeni resim istemi bu yol metnini kullanır.
+
+## KROKİ GÜNCEL (N299 yanı): s12 yeni yol = iki yatay U; yanan kuşatma kulesi U'nun SAĞINDA (odak sağ üstte). Kaynak s12.json arazi_en hâlâ 'between two legs of the road' diyor; üretimde 'to the right of the upper U-turn' olmalı (kol B teyidi). ZIP YOK.
