@@ -356,3 +356,6 @@ Kaynak: `notlar/inceleme/anayasa_kapsam.md`. Hepsi statik (tarayıcısız). `BEK
 | `kule_dokunma_resme_gore` (N249) | hitTower resim boyuna göre bölge kurar ve en öndeki adayı seçer (sabit kutu + ilk dizin kusuru) |
 | `kule_dokunma_ilk_dizin` (N249) | hitTower findIndex ile ilk dizini seçerse aynı kusur geri gelir |
 | `dalga_dugmesi_yuva_oncelik` (N255) | Dalgayı Başlat düğmesi altındaki yuva/kule dokunmasını yutmasın; çakışmada yuva/kule öncelikli |
+| `genis_resim_kapisi` (N264) | B+ zoom gevşetme yalnız `genis_resim`/`eGen` bayrağı olan haritada açılır; kapı en geniş ekranda görünen dünya + 40 resmin içinde değilse kapanır |
+| `genis_resim_video_pad` (N264) | genişletilmiş resimde video ve maske eski orta alanda kalır (vx = G.x + pad, vw = G.w - 2 pad) |
+| `genis_resim_serit_yok` (N264) | bayraklı haritada 3 ekran + 21:9'da resim dışı alan 0 (araclar/serit_olc.py --analitik --kapi) |

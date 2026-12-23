@@ -14872,11 +14872,26 @@ var DUNYA_G = { sw: 1536, sh: 1024, cw: 1180, ch: 664, y: 210, x: [356, 0] },
 // N260 DENEME bayraklari (varsayilan KAPALI = davranis aynen): ?bplus=0.8 (acilis zoom tabani, zc orani; yuva acikligini banda sigdirir + dalga basi kamera turu),
 // ?c1=1 (ince HUD: ust 70, alt 100). localStorage n260-bplus / n260-c1 ile de verilir. n260-secenek dali, onaysiz.
 var N260 = (() => {
-  if (typeof location === "undefined") return { bplus: 0, c1: 0 };
+  if (typeof location === "undefined") return { bplus: 0, force: !1, c1: 0 };
   let q = new URLSearchParams(location.search),
     ls = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-  return { bplus: +(q.get("bplus") ?? ls("n260-bplus") ?? 0) || 0, c1: +(q.get("c1") ?? ls("n260-c1") ?? 0) || 0 };
+  let bp = q.get("bplus") ?? ls("n260-bplus") ?? "0.8";
+  return { bplus: bp === "force" ? 0.8 : +bp || 0, force: bp === "force", c1: +(q.get("c1") ?? ls("n260-c1") ?? 0) || 0 };
 })();
+// N264 (ANAYASA G11): hicbir ekran oraninda/zoomda harita resminin DISI gorunmez. B+ yalniz TABLO.genis_resim (= resme orijinalin her yanina eklenen
+// dunya birimi, genisletilmis resim baglandi) olan haritada acilir; zoom, ORIJINAL genislige gore (G.w - 2*genis_resim) hesaplanir; en genis ekranda
+// (21:9 = 1050x450 = 2520 tasarim genisligi) ve gercek ekranda gorunen dunya genisligi + 40 pay resmin icinde kalmali, yoksa B+ o haritada kapanir (eski zoom).
+function n260Kapi(TB, G, W, H) {
+  if (!N260.bplus) return null;
+  if (N260.force) return { gx: 0, force: !0 };
+  let gx = +(TB?.genis_resim ?? TB?.eGen) || 0;
+  if (!(gx > 0)) return null;
+  for (let Wx of [W, (H * 21) / 9, (H * 1050) / 450]) {
+    let zt = N260.bplus * Math.max(Wx / (G.w - 2 * gx), H / G.h);
+    if (Wx / zt + 40 > G.w || H / zt > G.h) return null;
+  }
+  return { gx };
+}
 function n260HudOlcekle(liste, s, alt) {
   let ay = alt ? w : 0;
   for (let o of liste) {
@@ -24769,9 +24784,11 @@ class Rs extends Phaser.Scene {
       if (tv && this.textures.exists(tv.key)) {
         // N228: geniş resimli tabloda (ex/ey) video da GENİŞ resim boyundadır (stage1_tam_genis: 1918x1278): tüm genişletilmiş alanı kaplar; dar tabloda yalnız orta alan
         let gv = !!(TB.ex || TB.ey) || TB.vOy != null,
-          vx = gv ? G.x : G.x + exw,
+          // N264/E paketi: genisletilmis resimde (genis_resim/eGen = her yana eklenen dunya birimi) video+maske eski orta alanda kalir (pad kadar iceri, eski genislik)
+          vp = gv ? +(TB.genis_resim ?? TB.eGen) || 0 : 0,
+          vx = gv ? G.x + vp : G.x + exw,
           vy = TB.vOy != null ? G.y + TB.vOy * k : gv ? G.y : G.y + eyw,
-          vw = gv ? G.w : re,
+          vw = gv ? G.w - 2 * vp : re,
           vh = TB.vOy != null ? vw / 1.5 : gv ? G.h : TB.sh * k,
           v = this.add.video(vx, vy).setOrigin(0).setDepth(-1019).setVisible(!1),
           mk = this.make.image({ x: vx, y: vy, key: tv.key, add: !1 }).setOrigin(0).setDisplaySize(vw, vh);
@@ -25402,7 +25419,8 @@ class Rs extends Phaser.Scene {
       // resmin aynalanmış, kenara doğru karanlığa gömülen devamıdır
       let G = this.genis,
         zc = Math.max(W / G.w, H / G.h);
-      let y0 = 1 / 0,
+      let n260K = n260Kapi(this.stage.tablo, G, W, H),
+        y0 = 1 / 0,
         y1 = -1 / 0;
       for (let P of this.paths) for (let q of P.pts) if (q.x > 0 && q.x < re && q.y > -90 && q.y < ue + 60) ((y0 = Math.min(y0, q.y - 70)), (y1 = Math.max(y1, q.y + 30)));
       for (let q of this.stage.buildSpots) ((y0 = Math.min(y0, q.y - 120)), (y1 = Math.max(y1, q.y + 60)));
@@ -25414,14 +25432,15 @@ class Rs extends Phaser.Scene {
         sigZ = (H - MENU_UST - MENU_ALT) / Math.max(1, y1 - y0),
         kesik = 1 - sigZ / zc,
         // N225: resim yan manzara payli (TB.ex) ise EN UZAK zoom resmin genisligini doldurur (zoom >= ekranGenisligi / (resimGenisligi + 2*ex)): yan duz serit olmaz; ex yoksa eski davranis aynen
-        z0 = kesik <= 0.05 ? zc : Math.max(zc * 0.8, sigZ, TB0?.ex && !N260.bplus ? W / G.w : 0);
+        z0 = kesik <= 0.05 ? zc : Math.max(zc * 0.8, sigZ, TB0?.ex && !n260K ? W / G.w : 0);
       // N260 B+: yuva aciklig (en ust kule tepesi T=316 .. en alt plaka +53) banta sigsin diye acilis zoom'u zc*taban'a kadar gevser
-      if (N260.bplus) {
+      if (n260K) {
         let a = 1 / 0,
           b = -1 / 0;
         for (let q of this.stage.buildSpots) ((a = Math.min(a, q.y + 22 - 316)), (b = Math.max(b, q.y + 22 + 53)));
         let zr = (H - MENU_UST - MENU_ALT) / Math.max(1, b - a);
-        ((z0 = Math.min(z0, Math.max(zc * N260.bplus, Math.min(zc, zr)))), (this.n260Bant = [a, b]));
+        let zk = n260K.force ? zc * N260.bplus : N260.bplus * Math.max(W / (G.w - 2 * n260K.gx), H / G.h);
+        ((z0 = Math.min(z0, Math.max(zk, Math.min(zc, zr)))), (this.n260Bant = [a, b]));
       }
       // EN YAKIN = doku 1:1 ölçeği: dokunun 1 pikseli = 1 cihaz pikseli (dünya birimi başına doku pikseli / ekran-cihaz piksel oranı)
       let TB = this.stage.tablo,
@@ -27101,7 +27120,7 @@ class Rs extends Phaser.Scene {
   }
   // N260 B+: ilk dalga baslarken kamera girisi gosterir, kaleye sulunur, acilis konumuna doner (oyuncu parmagi ekrandaysa atlanir)
   n260GirisKale() {
-    if (!N260.bplus || !this.genis?.tablo || this.n260Tur || this.input.activePointer?.isDown) return;
+    if (!this.n260Bant || !this.genis?.tablo || this.n260Tur || this.input.activePointer?.isDown) return;
     this.n260Tur = !0;
     let c = this.cameras.main,
       z = c.zoom,

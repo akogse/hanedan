@@ -1,7 +1,7 @@
 import sys,os,subprocess,time; sys.path.insert(0,'C:/Users/User/AppData/Local/Temp/claude/s/046920413632/scratchpad/n249_w')
 import lib; from n258 import *
 KD='C:/Users/User/AppData/Local/Temp/claude/s/046920413632/scratchpad/n258/notlar/inceleme/n260/kareler/'
-OPT={'mevcut':'','bplus':'?bplus=0.8','bplusc1':'?bplus=0.8&c1=1','bplusc1e':'?bplus=0.8&c1=1'}
+OPT={'mevcut':'','bplus':'?bplus=force','bplusc1':'?bplus=force&c1=1','bplusc1e':'?bplus=force&c1=1'}
 LIM=int(os.environ.get('RAMLIM','85'))
 def ram():
     r=subprocess.run(['powershell','-NoProfile','-c','$o=Get-CimInstance Win32_OperatingSystem; [math]::Round(100*(1-$o.FreePhysicalMemory/$o.TotalVisibleMemorySize))'],capture_output=True,text=True).stdout.strip(); return int(r or 0)
