@@ -269,11 +269,11 @@ def g8g_olc(S, yol, tanim='tam'):
     for k, c in yol.items():
         for n, p in enumerate(c):
             if tanim == 'ayak':
-                if math.dist(p, c[-1]) <= 60: continue
+                if math.dist(p, c[-1]) <= 60 or (not S.get('avlu_yasak') and math.dist(p, (ax, ay)) <= G8G_KOPRU): continue
             elif math.dist(p, (ax, ay)) <= G8G_KOPRU: continue
             d = math.hypot(max(kb[0] - p[0], 0, p[0] - kb[2]), max(kb[1] - p[1], 0, p[1] - kb[3]))
             if d < en: en = d; yer = (k, round(p[0]), round(p[1]))
-    return dict(min_birim=round(en), min_px=round(en * KT0, 1), yer=yer, uygun=en >= math.ceil(G8G_BIRIM))
+    return dict(min_birim=round(en), min_px=round(en * KT0, 1), yer=yer, uygun=en >= math.ceil(G8G_BIRIM), uygun60=en >= 60, uygun112=en >= 112)
 
 def yaklasma_acisi(S, yol):
     ax, ay = S['ankraj']; out = {}
@@ -507,14 +507,14 @@ def olc(S, V, kat, yol, spots, kb, tur='tam', h_sablon=None, yol0=None):
     elif len(spots) < 12 and not S.get('yuva_bot_kanit'): ihlal.append(f'yuva sayisi {len(spots)} < 12: spec yuva_bot_kanit (bot32 normal + zorK 1.5 kisa kosu sonucu) yok (N227)')
     r['kule_komsu'] = kule_komsu_olc(spots, S)
     if not r['kule_komsu']['uygun']: ihlal.append(f"N249 kule ust uste: {len(r['kule_komsu']['ihlal'])} cift (ornek {r['kule_komsu']['ihlal'][:2]}); dikey komsu araligini ac ya da spec kule_komsu_muaf (cift+gerekce)")
-    r['g8g'] = g8g_olc(S, yol0 or yol)
+    r['g8g_tam'] = g8g_olc(S, yol0 or yol, 'tam'); r['g8g_ayak'] = g8g_olc(S, yol0 or yol, 'ayak'); r['g8g'] = dict(r['g8g_ayak'], uygun=r['g8g_ayak']['uygun60'])   # N281: G8g = AYAK IZI (dunya birimi >=60; 112 ile de raporlanir); tam kutu sadece bilgi
     r['bant_guvenli'] = bant_guvenli(spots)
     if S.get('bplus_anahtar'):   # N267: B+ (0,8) + E genisletme kamerasi, yasak alanlar ekran uzayinda (araclar/bplus_bant.py); statik bant bu kipte yerini B+'a birakir
         import bplus_bant as BB; bk = BB.kontrol(S['bplus_anahtar'], [tuple(q) for q in spots], S.get('bplus_gx', 397.0)); r['bant_guvenli'] = dict(uygun=all(not v['bad'] for v in bk.values()), bplus=bk, oran={})
     if not r['bant_guvenli']['uygun']: ihlal.append('BANT (B+/N257): ' + str({k: v['bad'] for k, v in r['bant_guvenli'].get('bplus', {}).items() if v['bad']})) if r['bant_guvenli'].get('bplus') else ihlal.append('BANT (N257): ' + '; '.join(f"{k}: asan {v['asan_px']} px (en alt yuva {v['en_alt_yuva']} {v['en_alt_xy']}) yasak {[(q['yuva'], q['alan']) for q in v['yasak_alan']]}" for k, v in r['bant_guvenli']['oran'].items() if not v['uygun']) + ' -> yuvalari yukari al (yuva_y_max)')
     r['g8h'] = g8h_olc(S, V, kat, yol0 or yol, spots, kb)
     if not r['g8h']['uygun']: ihlal.append(f"G8h: kollar arasinda bos yuva yeri ({r['g8h']['bos_yer_sayisi']} aday, ornek {r['g8h']['bos_yer_ornek'][:2]}); yuva ekle ya da spec g8h_engel (gerekce+kroki isareti)")
-    if not r['g8g']['uygun']: ihlal.append(f"G8g: yol kale kutusuna {r['g8g']['min_px']} px < 60 ({r['g8g']['yer']})")
+    if not r['g8g']['uygun']: ihlal.append(f"G8g (ayak izi, N281): yol kale AYAK IZINE {r['g8g']['min_birim']} birim < 60 ({r['g8g']['yer']}); 112: {'tamam' if r['g8g_ayak']['uygun112'] else 'ihlal'}, tam kutu: {r['g8g_tam']['min_birim']} birim (bilgi)")
     if tur == 'donus':
         r['g8e'] = g8e_olc(S, V, yol)
         if not r['g8e']['uygun']: ihlal.append('G8e: donus yolu tam yolundan yeterince farkli degil (yeni kol yok, tam-disi oran < %25)')
@@ -821,6 +821,11 @@ def zip_yap(ad, video_zip=False):
     """N209: kullaniciya gidecek ZIP'i TAMAMEN uretir -> teslim/<ad>.zip (video: teslim/<ad>_video.zip). Dosya adlari alfasayisal."""
     import zipfile
     m = re.match(r's(\d+)_(tam|donus)$', ad); h = int(m.group(1)); tur = m.group(2); kl = os.path.join(CIKTI, ad); S, V, kat = spec_yukle(h, tur)
+    # N281 (5) KAPI: N280 sayfasi (isi haritasi + isaretler + SAHNE OKUMASI) uretilip inceleyen onaylamadan ZIP cikmaz
+    n280 = os.path.join(KOK, 'notlar', 'inceleme', 'n280'); onay = os.path.join(n280, 'n280_onay.json')
+    try: ok = os.path.exists(os.path.join(n280, f'{ad}.jpg')) and bool(json.load(open(onay, encoding='utf-8')).get(ad))
+    except Exception: ok = False
+    if not ok: print(f'ZIP DURDU (N281): notlar/inceleme/n280/{ad}.jpg ve n280_onay.json ({{"{ad}": true}}) yok; N280 sayfasi inceleyen onayi olmadan ZIP uretilmez'); return None
     os.makedirs(os.path.join(KOK, 'teslim'), exist_ok=True)
     if video_zip:
         video(h, tur); hedef = os.path.join(KOK, 'teslim', f'{ad}_video.zip')
