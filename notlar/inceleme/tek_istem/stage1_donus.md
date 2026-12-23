@@ -18,5 +18,5 @@ Orta degismezse video yeniden GEREKMEZ.
 
 Kaynak: n280/NIHAI.md (9ed265b8), n277/g_hedef.md (kol C: 844/1050 olcum).
 
-## AVLU SATIRI KESİN (kol A, N289)
+## AVLU SATIRI KESİN (kol A, N289 tek ölçü)
 Avlu yok (açık meydan/kale ankrajı): avlu genişletme YOK. G_hedef 980, kale G_max 1000 (tavan).

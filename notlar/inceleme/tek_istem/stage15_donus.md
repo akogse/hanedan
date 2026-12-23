@@ -18,5 +18,5 @@ h15d BEKLER
 
 Kaynak: n280/NIHAI.md (9ed265b8), n277/g_hedef.md (kol C: 844/1050 olcum).
 
-## AVLU SATIRI KESİN (kol A, N289)
-G_hedef 300; ihtiyaç G = 0,9 x 300 = 270; ayak izi 0,90G = 243 genişlik, derinlik 0,33G = 89. Mevcut avlu iç 431 x 182. EKSİK: genişlik +0, derinlik +0 (resim px: +0 / +0). G_max 440; G_max < 0,9 G_hedef: **hayır**. Yön: avlu resim kenarında KESİK (sag resim kenarinda kesiliyor) -> E bandına doğru uzat; kapı ve yol ucu SABİT, sur/zemin aynı stil. 'Kale avluya göre küçük kalsın' seçeneğinde kale G = 440.
+## AVLU SATIRI KESİN (kol A, N289 tek ölçü: taban >=%97, gerçek ayak)
+G_hedef 300; G_max 685 (eski ölçü 440); oran 2.28: avlu genişletme **hayır**. İhtiyaç G = 0,9 x 300 = 270; ayak izi 0,90G = 243, derinlik 0,33G = 89; mevcut avlu iç 431 x 182 -> eksik genişlik +0, derinlik +0 (resim px +0 / +0). 'Kale avluya göre küçük kalsın' seçeneğinde kale G = 685.

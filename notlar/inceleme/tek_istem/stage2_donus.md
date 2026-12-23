@@ -18,5 +18,5 @@ Orta degismezse video yeniden GEREKMEZ.
 
 Kaynak: n280/NIHAI.md (9ed265b8), n277/g_hedef.md (kol C: 844/1050 olcum).
 
-## AVLU SATIRI KESİN (kol A, N289)
-G_hedef 415; ihtiyaç G = 0,9 x 415 = 374; ayak izi 0,90G = 337 genişlik, derinlik 0,33G = 123. Mevcut avlu iç 619 x 317. EKSİK: genişlik +0, derinlik +0 (resim px: +0 / +0). G_max 700; G_max < 0,9 G_hedef: **hayır**. Yön: avlu resim kenarında KESİK (sag resim kenarinda kesiliyor) -> E bandına doğru uzat; kapı ve yol ucu SABİT, sur/zemin aynı stil. 'Kale avluya göre küçük kalsın' seçeneğinde kale G = 700.
+## AVLU SATIRI KESİN (kol A, N289 tek ölçü: taban >=%97, gerçek ayak)
+G_hedef 415; G_max 900 (eski ölçü 700); oran 2.17: avlu genişletme **hayır**. İhtiyaç G = 0,9 x 415 = 374; ayak izi 0,90G = 337, derinlik 0,33G = 123; mevcut avlu iç 619 x 317 -> eksik genişlik +0, derinlik +0 (resim px +0 / +0). 'Kale avluya göre küçük kalsın' seçeneğinde kale G = 900.

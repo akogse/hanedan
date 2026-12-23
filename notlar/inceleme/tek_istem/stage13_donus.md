@@ -18,5 +18,5 @@ Orta degismezse video yeniden GEREKMEZ.
 
 Kaynak: n280/NIHAI.md (9ed265b8), n277/g_hedef.md (kol C: 844/1050 olcum).
 
-## AVLU SATIRI KESİN (kol A, N289)
-G_hedef YOK (G=300 bile sığmıyor: kale konumu/avlu sınırda); G_max 360; avlu iç 356 x 125. Konum/avlu düzeltmesi + avlu genişletme aynı istemde: ihtiyaç hesabı için G=300 alınırsa ayak izi 270 x 99 (mevcut yeter); asıl sorun KONUM: avlu/kale ayağı yukarı HUD sınırına dayalı -> kale/avlu orta alana (yola doğru) çekilmeli, resim kolu el çizimi.
+## AVLU SATIRI KESİN (kol A, N289 tek ölçü)
+G_hedef YOK (G=300 bile sığmıyor: kale/avlu ayağı HUD sınırında); G_max 635 (tek ölçü; eski 360); avlu iç 356 x 125. KONUM düzeltmesi gerekir: kale/avluyu yola/orta alana çek (resim kolu el çizimi), sonra G_hedef yeniden.
