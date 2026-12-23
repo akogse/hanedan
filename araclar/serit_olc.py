@@ -7,6 +7,12 @@
 #         --sentetik GEN: gercek genisletilmis resim yokken TABLO'ya genis_resim=GEN ve ex payi eklenir (resim gerilir, yalniz geometri/kapi/video pad dogrulanir)
 # Yeni genisletilmis resim baglaninca: TABLO girdisine `genis_resim: <her yana eklenen dunya birimi>` (= e_paketi genislesme.json yan_dunya = video pad) yazilir.
 import json, os, subprocess, sys
+SAVE = {"version": 1, "lang": "tr", "identity": "commander", "kingdom": "Kuzeyhan", "hero": "aldric", "ilkKahraman": "aldric", "katilan": ["aldric", "sarya", "velmora", "thorgar"],
+        "bestStars": {str(i): 3 for i in range(1, 33)}, "tutorialDone": {k: True for k in ["basics", "burn", "combo", "spell", "hero", "mine", "flying", "branch", "rally", "fusion"]}, "introDone": True, "mapSeen": 40,
+        "rehber": {"ilk": 1, "z1": 1, "z2": 1, "z3": 1, "z4": 1, "z8": 1, "hz": 1, "el": 1, "z5": 1, "z6": 1, "z7": 1, "z9": 1}, "sefer": 2, "yildiz3": 1, "seenTowers": [], "perdeGor": {str(i): 1 for i in range(1, 9)}}
+BASLAT = """(k)=>{const s=P(); s.rehber={ilk:1,z1:1,z2:1,z3:1,z8:1,hz:1,el:1}; s.seenTowers=Object.keys(oe); s.seenEnemies=s.seenEnemies||[]; Object.defineProperty(s.seenEnemies,"includes",{value:()=>true,enumerable:false}); j(); seferKur();
+ const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); Object.getPrototypeOf(g.scene.getScene('Hud')).modal=function(){return Promise.resolve();};
+ for(let i=1;i<=32;i++){const e=bolumBul(i); if(haritaTam(e)===k){g.scene.start('Battle',{stageId:i}); return i}} return 0}"""
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EKRANLAR = [('844x390', 844, 390), ('667x375', 667, 375), ('1050x450', 1050, 450)]
 JS = r"""
@@ -51,14 +57,15 @@ def kare(url, haritalar, ekranlar, gen=0):
         for hm in haritalar:
             for ad, w, h in ekranlar:
                 br = p.chromium.launch(channel='chrome', headless=True); pg = br.new_context(viewport={'width': w, 'height': h}, service_workers='block').new_page()
+                pg.add_init_script("localStorage.setItem('hanedan-kusatmasi-save-v1',%s)" % json.dumps(json.dumps(SAVE)))
                 pg.goto(url); pg.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=120000)
                 pg.wait_for_function("window.__game.textures.exists('kule_zemin')&&!window.__game.scene.isActive('Arka')", timeout=200000)
                 if gen: pg.evaluate("([k,g])=>{const T=TABLO[k]; T.genis_resim=g; T.ex=(T.ex||0)+g/(2304/T.sw)}", [hm, gen])
-                pg.evaluate("(k)=>{const s=P(); s.rehber={ilk:1,z1:1,z2:1,z3:1,z8:1,hz:1,el:1}; for(let i=1;i<=32;i++){const e=bolumBul(i); if(haritaTam(e)===k){window.__game.scene.start('Battle',{stageId:i}); return}}}", hm)
-                pg.wait_for_timeout(5000)
+                pg.evaluate(BASLAT, hm)
+                pg.wait_for_function("(()=>{const b=window.__game.scene.getScene('Battle'); return !!(b&&b.stage&&b.stage.buildSpots&&!b.load.isLoading()&&b.cameras.main.alpha>0.99)})()", timeout=120000); pg.wait_for_timeout(2500)
                 bilgi = pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle'); b.children.list.filter(o=>o.type==='Rectangle'&&o.depth<=-1090).forEach(o=>o.setFillStyle(0xff00ff,1)); const v=b.tabloVideoObj,G=b.genis; return {bplus_acik:!!b.n260Bant,zoom:b.cameras.main.zoom,G:G&&[G.x,G.w],video:v?[v.x,v.displayWidth]:null}}")
                 pg.wait_for_timeout(400); yol = os.path.join(KOK, 'notlar', 'inceleme', 'serit', f'{hm}_{ad}{"_sent" if gen else ""}.png'); pg.screenshot(path=yol)
-                im = Image.open(yol).convert('RGB'); px = im.load(); n = sum(1 for x in range(w) for y in range(h) if px[x, y][0] > 235 and px[x, y][1] < 40 and px[x, y][2] > 235)
+                im = Image.open(yol).convert('RGB'); px = im.load(); n = sum(1 for x in range(w) for y in range(h) if px[x, y][0] > 120 and px[x, y][2] > 120 and px[x, y][1] < 0.5 * min(px[x, y][0], px[x, y][2]))
                 im.save(yol.replace('.png', '.jpg'), quality=70); os.remove(yol)
                 sonuc[f'{hm}_{ad}'] = round(n / (w * h), 4); print(hm, ad, 'resim disi piksel orani', sonuc[f'{hm}_{ad}'], bilgi, flush=True); br.close()
     return 1 if any(v > 0 for v in sonuc.values()) else 0
