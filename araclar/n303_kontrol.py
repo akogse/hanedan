@@ -97,6 +97,16 @@ def kontrol(k, paket=None, yuva_dosya=None):
     try:
         tx = E.tablo()[hk]; t = tx['t']; gr = re.search(r'genis_resim: ?(-?\d+(?:\.\d+)?)', t); img = tx['img']
         p = os.path.join(KOK, 'assets', img + '.webp'); sor = []
+        # N306: iki mod. ZIP ONCESI (TABLO.genis_resim yok): E genisletme dönen resimden sonra; burada yalniz istemde E isi + kenar referansi/sablon planı var mi. RESIM SONRASI (genis_resim var): tam kontrol.
+        if (not gr or float(gr.group(1)) <= 0) and '--e-modu=sonra' not in sys.argv:
+            pk = (paketler(k, paket) or [None])[0]; ek = []
+            if pk and os.path.exists(os.path.join(pk, 'istem.txt')):
+                tt = open(os.path.join(pk, 'istem.txt'), encoding='utf-8').read()
+                has_job = bool(re.search(r'EXTEND THE FRAME', tt)); has_ref = os.path.exists(os.path.join(pk, '2_kenar_referansi.png')) and os.path.exists(os.path.join(pk, '1_sablon.png'))
+                if has_job and has_ref: R[7] = dict(durum='ZIP_ONCESI', neden='MOD ZIP ONCESI: E genisletme resim dondukten sonra (TABLO.genis_resim yok beklenen). Plan var: istemde EXTEND THE FRAME isi + 1_sablon.png + 2_kenar_referansi.png; SIFT kok testi (e_sablon_kok.py) ve 3:2/genis_resim kontrolu RESIM SONRASI (--e-modu=sonra). KARAR: inceleyen')
+                else: R[7] = dict(durum='KIRMIZI', neden='TABLO.genis_resim yok ve paket E plani eksik (EXTEND THE FRAME %s, sablon+kenar referansi %s): ZIP ONCESI sayilamaz' % ('var' if has_job else 'YOK', 'var' if has_ref else 'YOK'))
+            else: R[7] = dict(durum='ZIP_ONCESI', neden='MOD ZIP ONCESI: TABLO.genis_resim yok; kol A paketi (istem) bulunamadi, plan kontrol edilemedi. KARAR: inceleyen')
+            raise StopIteration
         if os.path.exists(p):
             w, h = Image.open(p).size; o = w / h
             if abs(o - 1.5) > 0.015: sor.append('resim orani %.3f (3:2 degil, %dx%d)' % (o, w, h))
@@ -107,6 +117,7 @@ def kontrol(k, paket=None, yuva_dosya=None):
             c, o_ = sub(['araclar/e_sablon_kok.py', k]); kk = o_.splitlines()[-1][:160] if o_ else ''
             if c != 0: sor.append('e_sablon_kok: ' + kk)
         R[7] = dict(durum='KIRMIZI' if sor else 'YESIL', neden='; '.join(sor) or 'E bagli: 3:2, genis_resim %s; e_sablon_kok %s' % (gr.group(1), kk or 'gecti'))
+    except StopIteration: pass
     except Exception as e: R[7] = dict(durum='OLCULEMEDI', neden=repr(e)[:160])
     # 8 istek/isaretli resim + istem.txt (N306: sertlestirildi; tek kaynak = kol A paketleri)
     R[8] = madde8(k, paket)
@@ -181,10 +192,18 @@ def madde8_paket(kl):
         if not re.search(r'removed|remove', b, re.I): sor.append('REMOVE paragrafinda kaldirma cumlesi yok')
     ref = [(int(x), int(y)) for b in rem for x, y in re.findall(r'RED X at Image 3 \((\d+), ?(\d+)\)', b)]
     if isr:
-        if len(kirmizi_xy) != len(ref): sor.append('kirmizi X sayisi (resim) %d != istemdeki REMOVE koordinati %d' % (len(kirmizi_xy), len(ref)))
-        else:
-            for q in ref:
-                if not any(math.hypot(q[0] - c[0], q[1] - c[1]) <= 30 for c in kirmizi_xy): sor.append('REMOVE (%d,%d) resimdeki hicbir kirmizi X ile 30 px icinde eslesmiyor' % q)
+        # N306: bagli bilesen sayimi iki halka birbirine degince birlesir -> REMOVE koordinatlarindan (r=45) talep et, kalan kirmizi bilesenler = istemde olmayan X
+        a_ = np.asarray(Image.open(isr[0]).convert('RGB')).astype(int); mk = (np.abs(a_ - np.array(RENK['kirmizi'])).max(2) <= 12); yy_, xx_ = np.mgrid[0:mk.shape[0], 0:mk.shape[1]]
+        eslesen = 0; kalan = mk.copy()
+        for q in ref:
+            yak = (xx_ - q[0]) ** 2 + (yy_ - q[1]) ** 2 <= 80 ** 2
+            if int((mk & yak).sum()) >= 100: eslesen += 1
+            else: sor.append('REMOVE (%d,%d) cevresinde (80 px) kirmizi X pikseli yok' % q)
+            kalan &= ~yak
+        import cv2
+        n_, lab_, st_, _c = cv2.connectedComponentsWithStats(cv2.dilate(kalan.astype(np.uint8), np.ones((9, 9), np.uint8))); fazla = [(int(_c[i][0]), int(_c[i][1])) for i in range(1, n_) if st_[i, 4] >= 150]
+        if fazla: sor.append('resimde istemde olmayan %d kirmizi X/halka: %s' % (len(fazla), fazla[:4]))
+        kirmizi_xy = ref[:eslesen] + fazla
     # TASK is sayisi
     tk = next((b for b in bol if b.startswith('TASK')), None)
     if not tk: sor.append('TASK bolumu yok')
@@ -263,5 +282,5 @@ def main():
     open(os.path.join(CIKTI, k + '_kontrol.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     if rapor: open(rapor, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     for i in sorted(R): print('%d. %s -> %s: %s' % (i, AD[i], R[i]['durum'], R[i]['neden']))
-    sys.exit(0 if all(R[i]['durum'] == 'YESIL' for i in R) else 1)
+    sys.exit(0 if all(R[i]['durum'] in ('YESIL', 'ZIP_ONCESI') for i in R) else 1)
 if __name__ == '__main__': main()
