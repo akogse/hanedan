@@ -35,9 +35,9 @@
   "Resim duzeltmesi GEREKIR: bu 3 plaka yola tasinsin (tek istem; avlu genisletme ile)."
  ],
  "stage3_donus": [
-  "SAHNE OKUMASI: donmus golun kenarindan dolanan yol; oyuncu kuleleri kolun ic cebine ve yolun iki yanina ister. 13 plakanin 4'u gol buzunun USTUNDE (24/23/21/20%): 'buzun ustune kule' saçma gorunur; 4'u karli ormanda (10-11%).",
-  "Yol kapsami %100 (tum plakalar menzilde) ama bu resimde boyali plaka YOK, plakalar oyunda cizilir: yer secimi zemine bagli. Yolun sag-ust dik kosesi (kapiya inis) dogal degil: duz zemin yok, kapi/kale yeri belirsiz.",
-  "Eksik: yok (kapsam tam). Fazla: buz ustundeki plakalar ve ormandaki 10-11% plakalar kirmizi sayilmadi ama gozle supheli. Resim duzeltmesi: plaka zemini cizilmeli ya da plakalar karli duzluge tasinmali (oneri: EVET, kapi/yol sonu da duzeltilsin)."
+  "SAHNE OKUMASI (ONAYLI resme baglanmis hal): iki dolambacli yol sol kenardan girip ortada birlesir ve kale kapisina iner; oyuncu kuleleri iki kolun arasina ve kapi onundeki kar alanina koyar. 12 plakanin 6'si yoldan uzak, kapi yakinindaki acik karda (%0-5): oyuncu 'buraya kule koysam ne olacak' der.",
+  "Eksik: alt yolun sol parcasi ve ilk giris kolu (yesil +%16/+%15/+%15, alt kenar zemini). Yol >=2 kule sadece %13. (Eski buz golu plakalari sorunu bu resimde yok: yeni resim kullaniliyor.)",
+  "Resim duzeltmesi GEREKIR: kirmizi 4-5 plaka alt yola ve ust kola tasinsin (tek istem); G8/kale boyu notlari ayri."
  ],
  "stage4_donus": [
   "SAHNE OKUMASI: iki yol nehrin solunda birlesip koprudan gecer ve kapiya S yapar; oyuncu kuleleri kopru sonrasi ic kivrima ve madenin onune koyar. Plakalarin cogu sag-ust maden yaninda.",
