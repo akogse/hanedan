@@ -1,0 +1,65 @@
+{
+ "harita": "stage3_tam",
+ "img": "tablo_stage3_tam_boyali",
+ "onayli_resim_px": [
+  1536,
+  1024
+ ],
+ "yeni_tuval_px": [
+  1960,
+  1024
+ ],
+ "yan_px": 212,
+ "yan_dunya_birimi": 397,
+ "yeni_G_w_dunya": 3675.0,
+ "eski_G_w_dunya": 2880.0,
+ "ekranlar": {
+  "844x390": {
+   "gorunen_dunya_genisligi": 3600.0,
+   "gerekli_yan": 360.0
+  },
+  "667x375": {
+   "gorunen_dunya_genisligi": 3600.0,
+   "gerekli_yan": 360.0
+  },
+  "1050x450": {
+   "gorunen_dunya_genisligi": 3600.0,
+   "gerekli_yan": 360.0
+  },
+  "21x9_1000x430": {
+   "gorunen_dunya_genisligi": 3600.0,
+   "gerekli_yan": 360.0
+  },
+  "en_genis_2.33": {
+   "gorunen_dunya_genisligi": 3600.0,
+   "gerekli_yan": 360.0
+  }
+ },
+ "gorunen_dunya_Vmax": 3600.0,
+ "kapi_kontrol": {
+  "tuval_g_w_ge_Vmax_plus_40": true,
+  "yeniG": 3675.0,
+  "gereken": 3640.0
+ },
+ "orta_alan_max_piksel_farki": 0,
+ "video_var": true,
+ "video_gv_kipi": true,
+ "video_maske": {
+  "yeniden_yapilmaz": true,
+  "not_": "canli katman ortada kalir: video+maske TB.eGen kadar kaydirilir; oyun.js tabloVideo: vx = G.x + pad_dunya, vw = eski G.w (kod degisikligi E paketi uygulamasinda); G.x, G.w yeni tuvale gore",
+  "video_x_kayma_dunya": 397.5,
+  "video_genislik_dunya": 2880.0,
+  "video_x_kayma_px_mantiksal": 212
+ },
+ "yol_dis_kenar": [
+  {
+   "taraf": "sol",
+   "tur": "giris",
+   "dunya_xy": [
+    -288.0,
+    -18.0
+   ]
+  }
+ ],
+ "dikey_pay_dunya_1050x450": 0
+}
