@@ -21,7 +21,7 @@ for dx in range(-800, 101, 30):
         P2 = []; dist = 0
         for p in paths:
             q, dd_ = yeni_yol2(p, F); P2.append(q); dist = max(dist, dd_)
-        if dist > 130: continue
+        if dist > float(os.environ.get("N318_DMAX", 130)): continue
         scr = []; ok = True
         for ad, w, h in BM.SC:
             W = 1080.0 * w / h
