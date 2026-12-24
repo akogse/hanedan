@@ -1,0 +1,92 @@
+{
+ "harita": "stage4_donus",
+ "yuva_override": null,
+ "maddeler": {
+  "1": {
+   "ad": "plakalar (N280)",
+   "durum": "YESIL",
+   "neden": "plaka 12, kapsama min %7.5 ort %16.3, korumasiz 0, yigilma 0; bilgi: yedekli/ortusen aday [3, 4, 5, 6, 7, 8, 9, 10, 12] (kirmizi sayilmaz)",
+   "olcum": {
+    "yuva": 12,
+    "kapsama_min": 7.5,
+    "kapsama_ort": 16.3
+   }
+  },
+  "2": {
+   "ad": "SERT+UYARI (N300)",
+   "durum": "YESIL",
+   "neden": "SERT 0; UYARI 1 cift [(2, 5, 25, 163)]",
+   "sert": [],
+   "uyari": [
+    [
+     2,
+     5,
+     25,
+     163
+    ]
+   ]
+  },
+  "3": {
+   "ad": "avlu + hayalet kilidi (N299)",
+   "durum": "YESIL",
+   "neden": "avlu_kilit temiz; hayalet kilidi temiz (sentetik cerceve: tautoloji, kol A gercek cerceve JSON verene kadar kesin degil) | 3b boyali zemin: G880 ic %90 dolu %74; F-zemin siniri 9 br, F-kapi 84 br TEMIZ"
+  },
+  "4": {
+   "ad": "kopru ayagi (N298)",
+   "durum": "YESIL",
+   "neden": "F=(1232,520) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h04d.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 8.2 (esik 12; resim kirpmasi, kale sprite yok)"
+  },
+  "5": {
+   "ad": "bant + HUD (N260/N257)",
+   "durum": "YESIL",
+   "neden": "B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.635, '667x375': 0.522, '1050x450': 0.685})",
+   "olcum": {
+    "844x390": {
+     "vl": -687.375,
+     "vt": -431.4686018957346,
+     "z0r": 0.6353328628557986,
+     "z0": 0.635,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 988,
+     "band": 1291
+    },
+    "667x375": {
+     "vl": -687.375,
+     "vt": -608.8302098950526,
+     "z0r": 0.5221773700305811,
+     "z0": 0.522,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 988,
+     "band": 1570
+    },
+    "1050x450": {
+     "vl": -687.375,
+     "vt": -372.1071428571429,
+     "z0r": 0.6850152905198776,
+     "z0": 0.685,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 988,
+     "band": 1197
+    }
+   }
+  },
+  "6": {
+   "ad": "G8h",
+   "durum": "YESIL",
+   "neden": "iki kol arasinda bos yuva yeri yok"
+  },
+  "7": {
+   "ad": "E kenar uzatma",
+   "durum": "YESIL",
+   "neden": "E bagli: 3:2, genis_resim 399.4; e_sablon_kok stage4_donus ATLA None KAYNAK YOK: gelen/ icinde onayli resim yok; TABLO asset onayli kabul edildi (kok dogrulanamaz)"
+  },
+  "8": {
+   "ad": "istek/isaretli resim + istem.txt",
+   "durum": "YESIL",
+   "neden": "[../../../../n303zip_74rtidr0/h04d] YESIL: N327: TESLIM EDILDI (kural oncesi): yeni kural uygulanmaz istem 8 bolum, renk katmanlari {'kirmizi': 11581, 'yesil': 8251, 'turuncu': 2517}, kirmizi X 5 (hepsi eslesti + doldur), FORBIDDEN en sonda | ZIP icerigi yalniz ChatGPT girdileri (png/jpg + istem.txt)"
+  }
+ }
+}

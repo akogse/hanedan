@@ -1,0 +1,95 @@
+{
+ "harita": "stage9_donus",
+ "yuva_override": "C:/Users/User/AppData/Local/Temp/claude/s/046920413632/scratchpad/ko10/teslim/tek/h09d_onhazirlik/yuva_dunya.json",
+ "maddeler": {
+  "1": {
+   "ad": "plakalar (N280)",
+   "durum": "KIRMIZI",
+   "neden": "korumasiz yol parcasi (-90,476)->(212,545): 432 br, ekran ici ~303 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); korumasiz yol parcasi (1442,421)->(1771,543): 672 br, ekran ici ~672 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); bilgi: yedekli/ortusen aday [1, 2, 3, 4, 5, 8, 9] (kirmizi sayilmaz)",
+   "olcum": {
+    "yuva": 9,
+    "kapsama_min": 8.3,
+    "kapsama_ort": 19.0
+   }
+  },
+  "2": {
+   "ad": "SERT+UYARI (N300)",
+   "durum": "YESIL",
+   "neden": "SERT 0; UYARI 0",
+   "sert": [],
+   "uyari": []
+  },
+  "3": {
+   "ad": "avlu + hayalet kilidi (N299)",
+   "durum": "YESIL",
+   "neden": "avlu bagli degil (kapsam disi); hayalet kilidi uygulanmaz"
+  },
+  "4": {
+   "ad": "kopru ayagi (N298)",
+   "durum": "YESIL",
+   "neden": "F=(869,541) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h09d.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 6.4 (esik 12; resim kirpmasi, kale sprite yok)"
+  },
+  "5": {
+   "ad": "bant + HUD (N260/N257)",
+   "durum": "YESIL",
+   "neden": "B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.9, '667x375': 0.834, '1050x450': 0.9}). HUD kutulari (portre/buyu/dalga dugmesi+rozeti) x plaka+kule: 0 carpisma.",
+   "olcum": {
+    "844x390": {
+     "vl": -146.30318949343336,
+     "vt": 3.7926829268292295,
+     "z0r": 0.9001097694840834,
+     "z0": 0.9,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 911,
+     "band": 911
+    },
+    "667x375": {
+     "vl": 0.0,
+     "vt": -42.18815592203896,
+     "z0r": 0.83375,
+     "z0": 0.834,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 911,
+     "band": 984
+    },
+    "1050x450": {
+     "vl": -247.82926829268308,
+     "vt": 3.7926829268292295,
+     "z0r": 0.9001097694840834,
+     "z0": 0.9,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 911,
+     "band": 911
+    }
+   }
+  },
+  "6": {
+   "ad": "G8h",
+   "durum": "YESIL",
+   "neden": "iki kol arasinda bos yuva yeri yok"
+  },
+  "7": {
+   "ad": "E kenar uzatma",
+   "durum": "ZIP_ONCESI",
+   "neden": "MOD ZIP ONCESI: TABLO.genis_resim yok; kol A paketi (istem) bulunamadi, plan kontrol edilemedi. KARAR: inceleyen"
+  },
+  "8": {
+   "ad": "istek/isaretli resim + istem.txt",
+   "durum": "KIRMIZI",
+   "neden": "kol A paketi bulunamadi (aranan: ko10/teslim/tek/h09d, teslim/e_paketi_v2/kullanici/*harita*)"
+  },
+  "9": {
+   "ad": "plaka yerlesimi (N330 oyuncu gozu)",
+   "durum": "YESIL",
+   "neden": "9 plaka: yola >=yarim plaka, kale halkasina >=20 br, kule silueti halkayi ortmuyor"
+  },
+  "10": {
+   "ad": "dogus noktasi kadraj disi (N333)",
+   "durum": "YESIL",
+   "neden": "(a) 1 yol basi oyun alani disinda | (b) 844x390 yol 1 basi gorunen alanda, kenardan 190 br icerde; (b) 1050x450 yol 1 basi gorunen alanda, kenardan 198 br icerde"
+  }
+ }
+}

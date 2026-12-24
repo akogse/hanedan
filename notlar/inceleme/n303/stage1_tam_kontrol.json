@@ -1,0 +1,120 @@
+{
+ "harita": "stage1_tam",
+ "yuva_override": null,
+ "maddeler": {
+  "1": {
+   "ad": "plakalar (N280)",
+   "durum": "KIRMIZI",
+   "neden": "korumasiz yol parcasi (-90,903)->(622,868): 960 br, ekran ici ~838 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); bilgi: yedekli/ortusen aday [1, 2, 4, 5, 6, 8, 9, 10, 11, 12] (kirmizi sayilmaz)",
+   "olcum": {
+    "yuva": 12,
+    "kapsama_min": 11.6,
+    "kapsama_ort": 20.2
+   }
+  },
+  "2": {
+   "ad": "SERT+UYARI (N300)",
+   "durum": "KIRMIZI",
+   "neden": "SERT [(1, 3, 46, 126), (6, 7, 28, 131), (8, 9, 22, 139), (9, 10, 14, 135)]; UYARI 0",
+   "sert": [
+    [
+     1,
+     3,
+     46,
+     126
+    ],
+    [
+     6,
+     7,
+     28,
+     131
+    ],
+    [
+     8,
+     9,
+     22,
+     139
+    ],
+    [
+     9,
+     10,
+     14,
+     135
+    ]
+   ],
+   "uyari": []
+  },
+  "3": {
+   "ad": "avlu + hayalet kilidi (N299)",
+   "durum": "YESIL",
+   "neden": "avlu bagli degil (kapsam disi); hayalet kilidi uygulanmaz"
+  },
+  "4": {
+   "ad": "kopru ayagi (N298)",
+   "durum": "OLCULEMEDI",
+   "neden": "kol A kopru ayagi olcumu yok: notlar/inceleme/n299/kopru_ayagi/h01t.json"
+  },
+  "5": {
+   "ad": "bant + HUD (N260/N257)",
+   "durum": "YESIL",
+   "neden": "B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.637, '667x375': 0.523, '1050x450': 0.686})",
+   "olcum": {
+    "844x390": {
+     "vl": -684.0,
+     "vt": -468.96682464454983,
+     "z0r": 0.6365007541478129,
+     "z0": 0.637,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 1110,
+     "band": 1288
+    },
+    "667x375": {
+     "vl": -683.9999999999998,
+     "vt": -646.0029985007495,
+     "z0r": 0.5231372549019608,
+     "z0": 0.523,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 1110,
+     "band": 1567
+    },
+    "1050x450": {
+     "vl": -684.0,
+     "vt": -409.7142857142857,
+     "z0r": 0.6862745098039216,
+     "z0": 0.686,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 1110,
+     "band": 1195
+    }
+   }
+  },
+  "6": {
+   "ad": "G8h",
+   "durum": "YESIL",
+   "neden": "iki kol arasinda bos yuva yeri yok"
+  },
+  "7": {
+   "ad": "E kenar uzatma",
+   "durum": "KIRMIZI",
+   "neden": "asset yok: tablo_stage1_tam_e"
+  },
+  "8": {
+   "ad": "istek/isaretli resim + istem.txt",
+   "durum": "KIRMIZI",
+   "neden": "[ko10/teslim/e_paketi_v2/kullanici/01_harita01_tam] KIRMIZI: isaretli resim (3_*isaretli*) yok | TASK baslikta is sayisi (one/two/three jobs) yok | BRIDGE FOOT bolumu yok | E: kenar referansi var ama \"EXTEND THE FRAME\" isi yok | N327: \"YOUR ARTISTIC JUDGEMENT\" bolumu yok"
+  },
+  "9": {
+   "ad": "plaka yerlesimi (N330 oyuncu gozu)",
+   "durum": "YESIL",
+   "neden": "12 plaka: yola >=yarim plaka, kale halkasina >=20 br, kule silueti halkayi ortmuyor"
+  },
+  "10": {
+   "ad": "dogus noktasi kadraj disi (N333)",
+   "durum": "YESIL",
+   "neden": "(a) 1 yol basi oyun alani disinda | (b) 844x390 yol 1 basi gorunen alanda, kenardan 89 br icerde; (b) 667x375 yol 1 basi gorunen alanda, kenardan 229 br icerde; (b) 1050x450 yol 1 basi gorunen alanda, kenardan 42 br icerde"
+  }
+ }
+}

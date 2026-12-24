@@ -1,0 +1,85 @@
+{
+ "harita": "stage15_tam",
+ "yuva_override": null,
+ "maddeler": {
+  "1": {
+   "ad": "plakalar (N280)",
+   "durum": "KIRMIZI",
+   "neden": "korumasiz yol parcasi (-288,112)->(428,138): 968 br, ekran ici ~578 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); korumasiz yol parcasi (1898,791)->(2055,705): 248 br, ekran ici ~248 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); bilgi: yedekli/ortusen aday [1, 2, 4, 6, 9] (kirmizi sayilmaz)",
+   "olcum": {
+    "yuva": 12,
+    "kapsama_min": 6.8,
+    "kapsama_ort": 12.2
+   }
+  },
+  "2": {
+   "ad": "SERT+UYARI (N300)",
+   "durum": "YESIL",
+   "neden": "SERT 0; UYARI 0",
+   "sert": [],
+   "uyari": []
+  },
+  "3": {
+   "ad": "avlu + hayalet kilidi (N299)",
+   "durum": "YESIL",
+   "neden": "avlu_kilit temiz; hayalet kilidi temiz (sentetik cerceve: tautoloji, kol A gercek cerceve JSON verene kadar kesin degil) | 3b boyali zemin: G1040 ic %91 dolu %84; F-zemin siniri 9 br, F-kapi 129 br TEMIZ"
+  },
+  "4": {
+   "ad": "kopru ayagi (N298)",
+   "durum": "YESIL",
+   "neden": "F=(1145,586) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h15t.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 8.4 (esik 12; resim kirpmasi, kale sprite yok)"
+  },
+  "5": {
+   "ad": "bant + HUD (N260/N257)",
+   "durum": "YESIL",
+   "neden": "B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.635, '667x375': 0.522, '1050x450': 0.685})",
+   "olcum": {
+    "844x390": {
+     "vl": -687.375,
+     "vt": -594.4686018957347,
+     "z0r": 0.6353328628557986,
+     "z0": 0.635,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 1074,
+     "band": 1291
+    },
+    "667x375": {
+     "vl": -687.375,
+     "vt": -771.8302098950526,
+     "z0r": 0.5221773700305811,
+     "z0": 0.522,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 1074,
+     "band": 1570
+    },
+    "1050x450": {
+     "vl": -687.375,
+     "vt": -535.1071428571429,
+     "z0r": 0.6850152905198776,
+     "z0": 0.685,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 1074,
+     "band": 1197
+    }
+   }
+  },
+  "6": {
+   "ad": "G8h",
+   "durum": "YESIL",
+   "neden": "iki kol arasinda bos yuva yeri yok"
+  },
+  "7": {
+   "ad": "E kenar uzatma",
+   "durum": "YESIL",
+   "neden": "E bagli: 3:2, genis_resim 399.4; e_sablon_kok stage15_tam ATLA None KAYNAK YOK: gelen/ icinde onayli resim yok; TABLO asset onayli kabul edildi (kok dogrulanamaz)"
+  },
+  "8": {
+   "ad": "istek/isaretli resim + istem.txt",
+   "durum": "KIRMIZI",
+   "neden": "[../../../../n303zip_garatsx3/h15t] KIRMIZI: N327: \"YOUR ARTISTIC JUDGEMENT\" bolumu yok | ZIP icerigi yalniz ChatGPT girdileri (png/jpg + istem.txt)"
+  }
+ }
+}
