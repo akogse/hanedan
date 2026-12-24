@@ -764,3 +764,4 @@
 24.12 04:18 | 04:18 yeni N yok (son N329); RAM %71-81, commit 25 GB; kollar: A (h12t/h14d yol duzeni, h99, N327 12 harita), C (B grubu arama, avlu KTX2 Actions, sis, N313(1), h07t), D (h10t v2/h10d kareleri, goz v2), B N301 kilit_bekle bitince devam
 24.12 04:19 | ON HAZIRLIK h12t v2: ust kol baslangici (390,-22)->(400,140) (G8a gevsetilmeden madde 1 YESIL), F->(1363,707) takim G946, 11 yuva, yama OK, n303 8/8. Siradaki h14d
 24.12 04:20 | ON HAZIRLIK h14d v2: alt kol baslangici (911,1386)->(918,1155) (madde 1 YESIL), F->(1363,557) takim G946, 10 yuva, istemde REMOVE OLD ROAD+DRAW ROAD ALONG, yama OK, n303 8/8. Siradaki h99 yuva
+24.12 04:22 | h99 N329: F=(1536,707) takim G946 icin 21/24 yuva kalir; ust sira 6 yuva 1050x450 bantta tasiyor; n303 g8h kutusu kale G=440 varsayiyor (halka G946'yi bilmiyor) -> (1675,639..711) 10 aday. ikisi birden olmuyor: karar kol C (g8h halkadan) / dikey E. Not: ko10 notlar/inceleme/n318/h99_notu.md. Siradaki: N327 12 harita
