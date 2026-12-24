@@ -1,1 +1,2 @@
-# n316_kare.yml tetigi: her satir bir harita anahtari (ornek: stage10_tam); bos birakilirsa 5 varsayilan harita. Degistirip actions-kare dalina push et.
+stage10_tam
+stage4_donus
