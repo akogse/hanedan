@@ -895,3 +895,4 @@
 24.12 11:58 | KOL A ab33cd01: h04t eki + h10d_plakasiz SEAM eklendi. URETIM BEKLEYEN PAKETLER HAZIR (n270-avlu-olcum teslim/tek): E 8 paket, h16d h14d h11d, hasar 3, kaide_lav, h10d_plakasiz. KOL A YENI GOREV BEKLIYORUM
 24.12 12:00 | KOL D b3cbbbcd: h99t h08t h05d GOZE HAZIR (goz cagrildi; BAGLANDI degil, botlar sirada). Kale darbe aninda sahne tonu kaybi bulundu, kaynakta duzeldi. h12t hasarli kale siyah kontur/ton farki hasar resminden
 24.12 12:04 | GOZ: h99t GECER, h08t GECER (bot sonucu bekliyor); h05d KALIR: can %66 altinda firtina kalesi yerine gunduz hasar resmi (firtina hasar cizimi paketi kol A'da hazir: hasar_firtina_onhazirlik; gelene kadar kod gecici cozumu kol D'de)
+24.12 12:17 | yeni N yok. KOL D 6b4b4dae: h05d/gece hasarli kale hava tonunda (gecici), goze yeniden gidecek. BULUT: 80 dk'da push/nabiz yok -> N338(2) 41 bulgu listesini KOL C yapiyor (bulut acilirsa bu ise baslamasin)
