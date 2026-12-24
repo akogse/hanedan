@@ -903,3 +903,4 @@
 24.12 12:29 | KOL D: h05d GOZE HAZIR (%33 alti gercek kare var; bot usta 3/3 %100, orta fark 6 puan: sinir icinde); goz cagrildi
 24.12 12:30 | GOZ h05d v2 GECER (Z1 gecici cozumle kapandi). h05d: goz temiz + bot sinirda -> BAGLANDI (inceleyen onayli, KULLANICI TAMAM BEKLER). Hafif: agir hasar dumani duz cizgiyle kesiliyor; gece haritalarinda hasar tonu karesi gorulmedi
 24.12 12:39 | KOL D: h08t orta 10 tohum eski 6/10 %42, 13 yuva 5/10 %30 (sinirda; yuva tutuluyor, zor'a dokunulmadi). h99t usta hala dusuk (eski 24 yuva, resme en cok 15 sigiyor): KARAR (calisan) farki kabul et; aksini istersen yaz (zor ile oynamak gerekir). Bosta ucan kalkan simgesi kaynakta duzeldi
+24.12 12:47 | yeni N yok; KOL D botlari ve KOL B N301 b32 suruyor; bulut dalindan hala ses yok
