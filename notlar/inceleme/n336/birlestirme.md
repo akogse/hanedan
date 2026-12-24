@@ -12,3 +12,7 @@ Diger catismalar: TABLO satirlari: temiz (farkli haritalar); derle.py: degismedi
 - n303 (h10t --takim): 1 kirmizi plakalar N280 korumasiz yol parcasi 1256 br (onceden), digerleri YESIL. h10d: m1 korumasiz yol 928 br, m5 HUD kule G9 plaka G11 (n335 m5 ek, YENI kilit; gercek yuva), m9 G3 yola degiyor 0.86 (onceden). n315_kilit stage10_tam/donus TEMIZ.
 - kalite_gecidi tr 844x390 (mrg): kucuk 96, diger siniflar 0 (tasma/binisme/kenar/yuva/kesik 0). 900 s zaman asimi (rc 124) sonunda; taban kosusu sonucu asagida.
 - kalite_gecidi taban (n323-kold 069fdb0c): kucuk 96, diger siniflar 0 => birlestirmede fark yok (ikisi de SINIFLAR satirini yazdi; surec sonunda takildi/zaman asimi, sonuc satiri gecerli). N337 notu: kol D E asset hazir deyince ktx-e-tetik dalina notlar/ktx_e_liste.txt push (ktx_e.yml, PSNR>=38).
+## Karar (inceleyen): birlesik dal = n323-kold + n270-avlu + n316-kod + secili araclar
+n270-avlu-olcum (kol A) paket/teslim/not deposu, oyun derlemesine girmez; tam merge YAPILMAZ, yalniz gereken araclar (n335_hud_*, n337_yol.py, n337_video.py vb.) alinir; asset catismasi yok.
+h10d: m5 HUD kule G9/plaka G11 ve m9 G3 yola degiyor = gercek yuva sorunu; kol D'ye iletildi (yerlesim duzeltmesi, resim yok).
+## Video istem paketleri denetimi (h12t h99t h08t h05d): 4'u KIRMIZI (JUDGEMENT/LOCKED/AFTER yok; maske kenar seridi istemle celisiyor); kol A'ya yazildi.
