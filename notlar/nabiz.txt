@@ -912,3 +912,4 @@
 24.12 13:54 | KOL D: h08t (13 yuva) h99t (13+2) GOZE HAZIR, goz cagrildi. Bot: h99t usta -9,7% icinde, orta +11% (oyuncu lehine 1 puan disi); h08t orta kale 42->30 (sinirin az disi). KARAR (calisan): ikisi de boyle kalsin. Genel 2 kusur bulundu ve kaynakta duzeldi (olu dusman kontur artigi, rozet konumu), kare sirada
 24.12 13:56 | GOZ: h08t GECER, h99t GECER (zorunlu 0). h12t h99t h08t h05d: 4'u de BAGLANDI (inceleyen onayli, KULLANICI TAMAM BEKLER), n323-kold. Hafif acik: durum rozeti yatay kayik (kol D duzeltiyor), kaide/kilic ucu
 24.12 14:07 | KOL D: rozet duzeldi (koruma simgesi kosu boyuna gore), dolu yuvali gercek dalga kareleri hazir (h05d kareleri henuz bakilmadi). h12t orta yeni yerlesim 10 tohum 1/10 kale %10; eski duzen olcumu sirada, karsilastirma sonra
+24.12 14:17 | yeni N yok. KOL D olum karesi + h12t karsilastirmasi suruyor, KOL B H1 regresyon suruyor
