@@ -89,8 +89,12 @@ def kontrol(k, paket=None, yuva_dosya=None):
         # N335 m5 ek kosul: portre/buyu/hizlandir-duraklat/dalga dugmesi+rozeti kutulari x yuva plakasi (+-125x63) ve kule silueti (200x300, %10) - cevrimdisi kutu tablosu araclar/n335_hud_kutu.json
         try:
             _hk = json.load(open(os.path.join(KOK, 'araclar', 'n335_hud_kutu.json'), encoding='utf-8')); _hud = []
+            _m = re.search(r'stage(\d+)_(tam|donus)', k); _kisa = ('h%02d%s' % (int(_m.group(1)), 't' if _m.group(2) == 'tam' else 'd')) if _m else ''
+            _cam = os.path.join(KOK, 'araclar', 'hud_cam', 'hud_cam_%s.json' % _kisa); _C = json.load(open(_cam, encoding='utf-8')) if os.path.exists(_cam) else None   # kol A kaydi: gercek oyun kamerasi + gercek Hud kutulari (varsa B+ modeli yerine)
             for ad, v in r.items():
                 hd = _hk[ad]; s_ = hd['H'] / 1080.0; z = v['z0r'] * s_
+                if _C and ad in _C:   # gercek kamera: css px; z = c.zoom*s, nokta = (x-vx)*cz*s
+                    _c = _C[ad]; hd = dict(_c['hud'], o=[tuple(o_) for o_ in _c['hud']['o'] if not (o_[0] == 'container' and abs(o_[3] - o_[4]) < 3 and 0.163 < o_[3] / _c['hud']['H'] < 0.186)]); v = dict(v, vl=_c['v']['vx'], vt=_c['v']['vy'], z0r=_c['v']['cz']); s_ = _c['v']['s']; z = v['z0r'] * s_
                 for i, q in enumerate(pl):
                     px, py = (q[0] - v['vl']) * v['z0r'] * s_, (q[1] + 22 - v['vt']) * v['z0r'] * s_
                     sil = (px - 100 * z, py - 260 * z, px + 100 * z, py + 40 * z); plk = (px - 125 * z, py - 63 * z, px + 125 * z, py + 63 * z)
