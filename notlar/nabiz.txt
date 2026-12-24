@@ -741,3 +741,4 @@
 24.12 03:47 | ON HAZIRLIK h14d: n303 --paket 6/8: madde1 KIRMIZI (alt kol korumasiz 416 br, plaka koyunca bant tasiyor), madde4 KIRMIZI dE 19.9 (TABLO yolu boyali yol ucundan 90 px asagi). 20->11 yuva. Siradaki h11d
 24.12 03:48 | 03:48 yeni N yok (son N326, dagitildi); RAM %71 bos 4.6 GB; kollar: A 9 harita on hazirlik (h12t sirada), C sis kosesi + N325 tablosu + N313(1), D h10t katmanli avlu takimi oyunda, B N316 kareleri (ilerleme soruldu)
 24.12 03:48 | ON HAZIRLIK h11d: n303 --paket 8/8 YESIL (madde7 zip-oncesi). 19->10 yuva (harabe/mezarlik), F=(1212,753) yol sonu=boyali yol ucu. Siradaki h05d
+24.12 03:49 | ON HAZIRLIK h05d: n303 --paket 8/8 YESIL (madde7 zip-oncesi). 17->10 yuva, F=(1182,491) (TABLO yolu platoda 140 px iniyor, istem tas yola cevirir). Siradaki h99
