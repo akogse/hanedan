@@ -1,1 +1,1 @@
-@sis stage1_donus stage1_tam stage2_tam stage3_tam
+@sis stage4_tam stage5_tam stage6_tam stage2_donus stage6_donus stage10_tam
