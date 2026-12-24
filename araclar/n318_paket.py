@@ -42,7 +42,7 @@ TASK ({S.get('njob','three')} jobs in ONE pass, output ONE image)
 Output exactly 1536x1024 pixels (3:2), one PNG, no transparency anywhere, no flat-colour bands.
 
 FORBIDDEN
-- Any change to the course or width of the roads; plates anywhere except the green ellipses; leftover green/orange marks, outlines or text; new characters, soldiers, enemies, animals; new buildings, walls, towers or courtyard; text, numbers, logos, watermarks, frames, vignettes; re-lighting, re-colouring or restyling; zooming, cropping or moving the illustration.
+- Any change to the course or width of the roads (except the road stretch you paint in job 3); plates anywhere except the green ellipses; leftover green/orange marks, outlines or text; new characters, soldiers, enemies, animals; new buildings, walls, towers or courtyard; text, numbers, logos, watermarks, frames, vignettes; re-lighting, re-colouring or restyling; zooming, cropping or moving the illustration.
 
 YOUR ARTISTIC JUDGEMENT (important)
 You are the art director of this map, not only its painter. Before painting, look at all inputs and ask yourself what would make this look better in the game: richer colour, light, material, texture, atmosphere, a more convincing continuation of the edges, more natural ground around the plates. If you have a better idea than the text above, USE IT.

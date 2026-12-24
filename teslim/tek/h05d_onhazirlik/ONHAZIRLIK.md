@@ -8,3 +8,7 @@ n303 --paket (TABLO yolu yamali gecici ko10 kopyasi): 1,2,3,5,6,7,8 YESIL; madde
 ## N330 (B) guncelleme (gece)
 SAHNE OKUMASI (onizleme tam boy): kale + takim sag duzluge alindi (F (1003,606)->(1443,606), G916; yol (1350,379)'dan F'ye iniyor, istemde yol uzatma); sol-orta artik bos degil. Kopru/kapi acik; G9 ve G10 kale sol duvarina yakin (silueti duvarin onunde, kapiyi ortmuyor), G6 duvar kenari. G7/G8 yol ustunde ve dikili tas/agac yaninda, G3 ve G11 dikili tas tabaninda (G11 (200,880) yola -26 px). 11 yuva. n303 8/8 --takim=916; kural ihlalleri: G5/G9/G10/G11 yola 3-27 px temas (elips). Zemin: dikili tas/funda, ates yok.
 Onizleme: notlar/inceleme/n330/h05d_onizleme.jpg (takim + dolu kule siluetleri, yari saydam). Yuva: teslim/tek/h05d_onhazirlik/yuva_dunya.json.
+
+## N330 (B) guncelleme (gece)
+SAHNE OKUMASI (h05d, N334, 2x kirpim + tam boy bakildi): firtinali funda yamaci, kale sagda toprak duzlukte. Yol artik F'ye onden (alt-soldan) geliyor, sol on kuleyi siyirmiyor (yeni yol parcasi istemde). 9 plaka: G1 G2 G3 G4 G5 G6 acik funda/cimen zeminde; G7 (380,620), G8 (190,720), G9 (1160,330) yaninda dikili tas/kaya ucu elipse giriyor: istemde 'STONES UNDER PLATES' temizleme cumlesi; G8 yola 24 px (30 istenen). Sol kenar yol yuzdesi 93->78. n303 8/8.
+Onizleme: notlar/inceleme/n330/h05d_onizleme.jpg (takim + dolu kule siluetleri, yari saydam). Yuva: teslim/tek/h05d_onhazirlik/yuva_dunya.json.
