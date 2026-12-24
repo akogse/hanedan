@@ -15372,7 +15372,7 @@ var TABLO = {
     sw: 1536,
     sh: 1024,
     y0: 160,
-    kamera: { z: 0.9 }, // N316(3) taslak: ?kamera=1; onayda acik: 1
+    kamera: { z: 0.85 }, // N316(3) taslak: ?kamera=1; onayda acik: 1
     paths: [[b(-90, 941), b(0, 941), b(68, 930), b(180, 885), b(292, 836), b(405, 790), b(495, 739), b(562, 682), b(652, 626), b(765, 581), b(855, 536), b(945, 498), b(1035, 458), b(1125, 412), b(1215, 390), b(1350, 379), b(1462, 363), b(1552, 334), b(1620, 300), b(1710, 266), b(1773, 496)]],
     alan: [163, 1033],
     spots: [b(102, 583), b(246, 715), b(426, 607), b(510, 883), b(702, 463), b(750, 883), b(762, 715), b(930, 367), b(1014, 751), b(1062, 583), b(1266, 499), b(1434, 631), b(1518, 475), b(1602, 763), b(1758, 631), b(1842, 787), b(2034, 631)],
@@ -15584,7 +15584,7 @@ var TABLO = {
     sw: 1536,
     sh: 1024,
     y0: 160,
-    kamera: { z: 0.9 }, // N316(3) taslak: ?kamera=1; onayda acik: 1
+    kamera: { z: 0.8 }, // N316(3) taslak: ?kamera=1; onayda acik: 1
     paths: [[b(-90, 476), b(0, 476), b(112, 491), b(202, 536), b(248, 592), b(292, 649), b(382, 682), b(472, 705), b(562, 728), b(675, 761), b(788, 795), b(900, 813), b(1012, 800), b(1102, 761), b(1170, 694), b(1215, 615), b(1249, 536), b(1305, 469), b(1395, 430), b(1508, 417), b(1598, 430), b(1676, 412), b(1732, 368), b(1773, 552)]],
     alan: [153, 1023],
     spots: [b(114, 369), b(150, 765), b(378, 357), b(630, 873), b(726, 645), b(774, 477), b(858, 933), b(954, 693), b(1062, 537), b(1098, 909), b(1206, 369), b(1278, 801), b(1386, 645), b(1446, 297), b(1542, 777), b(1782, 849), b(1854, 681)],
@@ -25960,7 +25960,24 @@ class Rs extends Phaser.Scene {
         let ex = (W / z0 - G.w) / 2 + 80,
           ey = (H / z0 - G.h) / 2 + 80,
           renk = this.haritaKenarRengi(TB.genis_parcalar?.[0]?.img ?? TB.img);
-        this.add.rectangle(G.x + G.w / 2, G.y + G.h / 2, G.w + 2 * Math.max(ex, 0), G.h + 2 * Math.max(ey, 0), renk).setDepth(-1100);
+        this.add.rectangle(G.x + G.w / 2, G.y + G.h / 2, G.w + 2 * Math.max(ex, 0), G.h + 2 * Math.max(ey, 0), renk).setDepth(-1103);
+      // N316(3) DENEME (?kenar=1, varsayilan KAPALI): yan seritte resmin kenari aynalanir (ek yeri piksel piksel ayni), dista yumusakca karanliga gomulur; yalniz tek dokulu haritada
+      if (z0 < zc - 0.001 && new URLSearchParams(location.search).get("kenar") === "1" && !TB.genis_parcalar && this.textures.exists(TB.img)) {
+        let ex2 = Math.max((W / z0 - G.w) / 2 + 40, 0),
+          ay = (x, ox) => this.add.image(x, G.y, TB.img).setOrigin(ox, 0).setDisplaySize(G.w, G.h).setFlipX(!0).setDepth(-1102),
+          kg = this.add.graphics().setDepth(-1101),
+          N = 32;
+        (ay(G.x, 1), ay(G.x + G.w, 0));
+        // sis seritleri (TileSprite) yalniz resim genisliginde kalirsa kenarda sert bir acik dikdortgen kenari cikar: ayna seridine kadar uzatilir
+        this.time.delayedCall(300, () => { for (let o of this.children.list) if (o.type === "TileSprite" && o.depth === -1008) (o.setSize(G.w + 2 * ex2, o.height), o.setX(G.x - ex2)); });
+        for (let i = 0; i < N; i++) {
+          let f = (i + 0.5) / N,
+            a = 0.9 * (1 - Math.pow(1 - f, 2.4)),
+            dx = ex2 / N;
+          kg.fillStyle(0, a);
+          (kg.fillRect(G.x + G.w + i * dx, G.y - 80, dx + 0.5, G.h + 160), kg.fillRect(G.x - (i + 1) * dx, G.y - 80, dx + 0.5, G.h + 160));
+        }
+      }
       }
       // yine sığmazsa üst hizalanır: düşmanın girdiği yer üst çubuğun hemen altında görünür, taşan pay alt menünün boş ortasına düşer
       let cy = (y1 - y0) * z0 > H - MENU_UST - MENU_ALT + 1 ? y0 + (H / 2 - MENU_UST) / z0 : (y0 + y1) / 2 + (MENU_ALT - MENU_UST) / 2 / z0;
