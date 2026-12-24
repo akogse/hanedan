@@ -9,10 +9,16 @@ pl = json.load(open(os.path.join(KO, 'teslim/tek/%s_onhazirlik/yuva_dunya.json' 
 KB = 99; HB = None
 def hud(a):
     m = re.search(r'hud_m3 (\{.*?\}) g8h', a); return m.group(1) if m else '{}'
+def g8h_ok(a):
+    import cv2, numpy as np
+    m = re.search(r'g8h (\d+) (\[.*?\])(?: \||$)', a)
+    if not m or m.group(1) == '0': return True
+    gaps = eval(m.group(2)); Hn = np.array(HP, np.float32).reshape(-1, 1, 2)
+    return all(cv2.pointPolygonTest(Hn, (float(K.W2(x, y)[0]), float(K.W2(x, y)[1])), False) >= 0 for x, y in gaps) and len(gaps) <= int(m.group(1))
 def yuva(P):
     r = subprocess.run([sys.executable, '-X', 'utf8', '-E', 'araclar/n318_yuva.py', key, ';'.join('%d,%d' % tuple(p) for p in P)], cwd=KO, capture_output=True, text=True, env=dict(os.environ, N318_YOL=yf, PYTHONDONTWRITEBYTECODE='1'))
     o = r.stdout.strip().splitlines(); a = o[-2]; b = o[-1]
-    temiz = 'SERT []' in a and 'kum250 []' in a and 'bant {}' in a and "g8h 0" in a and int(re.search(r'korumasiz (\d+)', b).group(1)) <= KB and 'uzak []' in b and (HB is None or HB != '{}' or hud(a) == '{}')
+    temiz = 'SERT []' in a and 'kum250 []' in a and 'bant {}' in a and g8h_ok(a) and int(re.search(r'korumasiz (\d+)', b).group(1)) <= KB and 'uzak []' in b and (HB is None or HB != '{}' or hud(a) == '{}')
     return temiz, a + ' | ' + b
 def kum(P, i):
     return all(math.hypot((P[i][0] - q[0]) / 250, (P[i][1] - q[1]) / 126) >= 1.0 for j, q in enumerate(P) if j != i)
