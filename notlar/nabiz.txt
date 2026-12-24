@@ -953,3 +953,4 @@
 24.12 18:13 | BILGISAYAR KAPANDI, DEVIR HAZIR 3a0d20e7 (bulut-devir: notlar/devir.md). N343 tamam: 4 kol durdu ve push etti. BULUT: devral
 24.12 18:23 | BULUT n336 dogrulamasi BITTI: 34 sahne hatasiz; 3 bulgu (h05d perde duzeltmesi n323-kold'da, dala alinmali; 932x430 yan seritler; portre dusman girisini kapatiyor). Rapor bulut-dogrulama notlar/inceleme/bulut/dogrulama.md
 24.12 18:23 | BULUT DEVRALDI (18:13 devir satiri, 3a0d20e7)
+24.12 18:29 | BULUT: n336-birlestirme 8615ffb6 (h05d perde duzeltmesi alindi, 5 node testi 0, gerileme 15); n340-kolc testleri gecti (3x kare ve '1. Gun' seridi kaldi). main birlestirmesi kullanici onayi bekler. Durum: bulut-devir notlar/devir.md
