@@ -9,3 +9,7 @@ n303 --paket (TABLO yolu yamali gecici ko10 kopyasi): 8/8 YESIL (madde 7 ZIP-onc
 ## N330 (B) guncelleme (gece)
 SAHNE OKUMASI (onizleme tam boy, N333 geri bildirimiyle): G11 (1350,830)->(1310,870) kaydirildi, kule siluet F kutusunun sol-alt kosesine hafif temas ediyor (daha uzaga alinca yola uzak/menzil disi); G1-G10 acik cayirda, G1/G4/G10 yol seridine yakin (arac -26 px: elips yola degiyor) ama kapsama icin yola yakin tutuldu; yanan kulube dumani G4 yaninda. Ust kol baslangici madde 10 geregi ORIJINAL (390,-22) (oyun alani disi); boyali yol zaten ormana giriyor, SILME YOK. ACIK CATISMA: madde 1 KIRMIZI korumasiz giris koridoru 224 br (esik 150): ust kola yaklasan plaka (y<350) 1050x450 bantta tasiyor; madde 10 (dogus alan disi) ile ikisi birden olmuyor -> inceleyen istisnasi gerekir. n303 madde 1 KIRMIZI, 5,6 yesil, 4 yesil.
 Onizleme: notlar/inceleme/n330/h12t_onizleme.jpg (takim + dolu kule siluetleri, yari saydam). Yuva: teslim/tek/h12t_onhazirlik/yuva_dunya.json.
+
+## N330 (B) guncelleme (gece)
+SAHNE OKUMASI (h12t, N334, 2x plaka kirpimi tek tek bakildi): sonbahar cayirlik, yanan kulubeler, sagda kale. G1,G2,G3,G5,G6,G7,G8,G9,G10(yeni 11->10) acik cimen zemin, yola degmiyor; G5 yola 29 px (30 istenen); G4 yanan kulube dumaninin yaninda: istemde 'PLATE G4 smoke clear' cumlesi. G11 (1206,930) kopru onunden alinip temiz. n303 madde 1 KIRMIZI (alt kol 239 br) + istisna; diger 7 yesil.
+Onizleme: notlar/inceleme/n330/h12t_onizleme.jpg (takim + dolu kule siluetleri, yari saydam). Yuva: teslim/tek/h12t_onhazirlik/yuva_dunya.json.
