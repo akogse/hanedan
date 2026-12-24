@@ -1,0 +1,4 @@
+# h07d bot (N308 kural, a3ed9291 yerlesimi; kod agaci = n270-avlu-olcum ab40bfd8 detached, n334_bot.py 3 tohum x 2 kip)
+Usta (bot32 ana strateji) kipi 3 tohum: gecti 3/3, kale 33/33, 10/10 dalga, yer sizintisi 0, ucan sizinti 0 => N308 kurali (3 tohum normal gecti + yer sizintisi 0 + kale >=%70) SAGLANDI: h07d madde 1 ISTISNA TEYIT.
+Orta oyuncu kipi (N152-8) (rastgele kule turu/yeri, sistemleri gec kesfeden; 3 tohum): 0/3 gecti (kale 0/25, 5/10 dalga; kuzgun/ucan sizintisi ve yer sizintisi). N308 kurali yalniz normal oyuncuyu ister; orta kip sonucu BILGI: yerlesimden degil bot stratejisi/denge (zor 1.05) kaynakli olabilir, h07d yerlesimine ozgu oldugu SOYLENEMEZ (ayni kip baska haritalarda kosulmadi).
+Sonuc JSON: h07d_bot_3tohum.json. h07t bot: N313(3) 'b13 gelince' - h07t E resmi/yerlesimi bu turda yok, kosulmadi.
