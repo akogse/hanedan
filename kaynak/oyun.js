@@ -14675,6 +14675,9 @@ var TABLO = {
     ey: 142,
     kaide: { acik: 1, tint: 0xb49cc8 },
     takim: { acik: 1, x: 1465, y: 647, g: 980, ust: 1, eski: [], kahraman: { x: 1400, y: 665 } },
+    altin: 1.4, // N356 denge: kisalan yol + az yuva (kule hasari sabit)
+    aralik: 1.35,
+    can: 0.86,
     seritYok: true,
     atesYok: 1,
     sw: 1536,
@@ -14845,6 +14848,8 @@ var TABLO = {
     ey: 142,
     kaide: { acik: 1, tint: 0xb09cc4 },
     takim: { acik: 1, x: 1491, y: 730, g: 1050, ust: 1, eski: [], kahraman: { x: 1426, y: 748 } },
+    altin: 1.06, // N356 denge: kisalan yol + az yuva (kule hasari sabit)
+    aralik: 1.06,
     seritYok: true,
     atesYok: 1,
     sw: 1536,
@@ -23449,7 +23454,7 @@ class zs {
       let gp = ozel && !dw.akin ? (dw.pusu && i === dw.groups[dw.groups.length - 1] && !i.boss ? t - 1 : 0) : null;
       for (let r = 0; r < i.count; r++) {
         let n = i.elite && r < i.elite ? fs[Math.floor(Math.random() * fs.length)] : null;
-        a.push({ t: i.delay + r * i.interval, enemy: i.enemy, path: i.path ?? gp ?? s++ % t, elite: n, ek: i.hp || i.olu || i.boss || i.altin ? i : null });
+        a.push({ t: (i.delay + r * i.interval) * (this.stage.tablo?.aralik ?? 1), enemy: i.enemy, path: i.path ?? gp ?? s++ % t, elite: n, ek: i.hp || i.olu || i.boss || i.altin ? i : null });
       }
     }
     (a.sort((i, r) => i.t - r.t), (this.queue = a));
@@ -23975,7 +23980,7 @@ class Rs extends Phaser.Scene {
       altinK = (this.kural("kitlik") ? 0.6 : 1) * (this.kural("devler") ? 1.5 : 1) * (this.etk === "akin" ? 1.35 : 1);
     // aşağı yuvarlanır: yüzde tavanı hiç aşılmaz
     if (this.koz?.kale) kaleCan = Math.floor((kaleCan * (100 + this.koz.kale)) / 100);
-    ((this.gold = t?.gold ?? Math.round((e.startGold + tac("ekonomi") * 30) * (1 + 0.2 * emanetGuc("haydut_muhru")) * altinK) + (tk.includes("sandik") ? TAKVIYE.sandik.altin : 0) + yb.altin),
+    ((this.gold = t?.gold ?? Math.round((e.startGold + tac("ekonomi") * 30) * (1 + 0.2 * emanetGuc("haydut_muhru")) * altinK * (e.tablo?.altin ?? 1)) + (tk.includes("sandik") ? TAKVIYE.sandik.altin : 0) + yb.altin),
       (this.castleMax = kaleCan),
       (this.castleHp = t?.castleHp ?? kaleCan),
       (this.speed = P().speed ?? 1),
@@ -25908,7 +25913,7 @@ class Rs extends Phaser.Scene {
       l = this.paths[t % this.paths.length],
       zm = { kahramanca: [1.5, 1.1], demir: [1.25, 1] }[this.mod] ?? [(this.kural("devler") ? 1.5 : 1) * (this.etk === "akin" ? 1.15 : 1), this.kural("akin") ? 1.3 : 1],
       // tek tablo dengesi (14 Ara): yeni yol eskisinden kısa/uzun olunca düşman canı eski zorluğa denkleşir (araclar/denge_ab.js ile ölçüldü)
-      zr = this.stage.sonsuz ? 1 : this.stage.tablo?.zor ?? 1,
+      zr = this.stage.sonsuz ? 1 : (this.stage.tablo?.zor ?? 1) * (this.stage.tablo?.can ?? 1), // N356: can = yerlesim degisen haritada dusman cani dengesi
       d = new ws(this, n, l, t, o.hp * zm[0] * zr, o.speed * zm[1], s ?? (this.kural("elit") && !n.boss && (this.elitSay = (this.elitSay ?? 0) + 1) % 5 === 0 ? fs[Math.floor(Math.random() * fs.length)] : s), i);
     if (n.boss) muzikDurum("boss");
     if (ek?.boss) ((d.durum = ek.boss), ek.boss === "kinli" && (d.kin = KIN_DIRENC[e] ?? null));
