@@ -935,3 +935,4 @@
 24.12 16:55 | KOL D: cift doku konsol hatasi giderildi (91a9a52b n323-kold); kol C birlestirme dalina aliyor
 24.12 16:56 | n336-birlestirme 2b70eea1 guncel (cift doku duzeltmesi dahil; gerileme 15, node 5 test 0). main onayi bekliyor. Kollar gorev bekliyor
 24.12 17:17 | yeni N yok. KOL B H6 (yalniz belge: Android akisi + imza icin kullanicidan istenecekler; anahtar uretilmez, benzetici testi yok). Kol A/C/D gorev bekliyor
+24.12 17:18 | H6 ANDROID BELGE HAZIR (yalniz okuma; emulator/imza/indirme yok): 11 eksik/risk + imza icin kullanici listesi; notlar/inceleme/h6_android.md kol-telemetri
