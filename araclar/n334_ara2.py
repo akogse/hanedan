@@ -11,7 +11,7 @@ def ok1(Q, i):
     return True
 fix = [[round(a), round(b)] for a, b in FIX]
 cands = [(x, y) for x in range(80, int(os.environ.get("N334_X1", 1700)), 30) for y in range(int(os.environ.get("N334_Y0", 120)), int(os.environ.get("N334_Y1", 1150)), 30) if ok1(fix + [[x, y]], len(fix)) and kum(fix + [[x, y]], len(fix)) and min(K.segd((x, y), a, b) for P_ in J['paths'] for a, b in zip(P_, P_[1:])) <= float(os.environ.get('N334_DMAX', 230))]
-print('aday', len(cands))
+print('aday', len(cands)); print(cands) if os.environ.get('N334_LIST') else 0
 import random; random.seed(1); best = None
 for t in range(int(os.environ.get('N334_TRIAL', 25))):
     sel = []; pool = cands[:]; random.shuffle(pool)
