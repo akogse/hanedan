@@ -2,7 +2,7 @@
 
 ## SAHNE OKUMASI
 
-Bot gozuyle 32 bolumun 30/31'i dengeli stratejiyle geciliyor; oyun cogu haritada FAZLA yuva veriyor: 17 bolumde yuvalarin %70'inden fazlasi gerekli degil (min kule yuvanin %30'undan az). Eksik/zorlayan: sizan olan bolumler h10t, h10d, h13d, h15d. Hasarin %45'inden fazlasini kule degil kahraman+buyu yapan bolumler (kuleler gorece zayif): h01t, h02t, h01d, h03t, h04t, h04d, h05t, h06t, h05d, h06d, h07t, h07d, h10t, h13t, h14t, h15t, h15d. 'Olu yuva' = hasar payi <%2 olan yuva: ortalama 58% yuva isleve girmiyor. Min kule siniri botun dengeli stratejisinden: insan degil, zirhli strateji daha az kuleyle geciyor.
+Bot gozuyle 32 bolumun 31/32'i dengeli stratejiyle geciliyor; oyun cogu haritada FAZLA yuva veriyor: 17 bolumde yuvalarin %70'inden fazlasi gerekli degil (min kule yuvanin %30'undan az). Eksik/zorlayan: sizan olan bolumler h10t, h10d, h13d, h15d. Hasarin %45'inden fazlasini kule degil kahraman+buyu yapan bolumler (kuleler gorece zayif): h01t, h02t, h01d, h03t, h04t, h04d, h05t, h06t, h05d, h06d, h07t, h07d, h10t, h13t, h14t, h15t, h15d. 'Olu yuva' = hasar payi <%2 olan yuva: ortalama 58% yuva isleve girmiyor. Min kule siniri botun dengeli stratejisinden: insan degil, zirhli strateji daha az kuleyle geciyor.
 
 | bolum | harita | yuva | gecti | kale | sizan | en zor dalga | olu yuva | en iyi yuva payi % | kahraman+buyu % | korumasiz yol % | bitis altin | min kule normal | min kule zor | pay |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -37,6 +37,6 @@ Bot gozuyle 32 bolumun 30/31'i dengeli stratejiyle geciliyor; oyun cogu haritada
 | 29 | h15t | 12 | evet | 34/34 | 0 | 0 | 8 | 65 | 55 | 60 | 8498 | 5 | >5 | 7 |
 | 30 | h16t | 12 | evet | 34/34 | 0 | 0 | 5 | 38 | 36 | 39 | 19088 | 9 | >9 | 3 |
 | 31 | h15d | 9 | HAYIR | 0/37 | 24 | 15 | 3 | 41 | 56 | 83 | 15916 | None | None | None |
-| 32 | h16d | - | veri yok | | | | | | | | | | | |
+| 32 | h16d | 21 | evet | 37/37 | 0 | 0 | 11 | 18 | 21 | 7 | 13469 | 13 | >13 | 8 |
 
 Not: bolum 18 icin tam yuva = 11 (TABLO 12 eksi #1), veri h10t olcumunden. Ayrinti: harita basina notlar/inceleme/n302/<harita>.md, sema SEMA.md. Yontem: notlar/inceleme/n301/YONTEM.md.

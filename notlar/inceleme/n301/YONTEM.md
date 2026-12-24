@@ -12,3 +12,7 @@ Hizlandirilmis kural (koordinator karari):
 Uyari: tek tohumlu ilk gecis gurultuludur; sinir 3 tohumla dogrulandigi icin min k guvenilirdir, "min <= 2" satirlari tek tohumluktur.
 
 Not (kilit carpismasi): ~07:20-07:22 arasi kol D ile 1-2 dk kilit cakismasi oldu (bolum 30 olculurken). Bot simulasyonu adim tabanli (oyun zamani sanal, saat/kare hizina bagli degil) oldugu icin sonuc etkilenmez; tum n301 kosularinda basarisiz/None kosu yok (b*_sonuc.json kale alanlari dolu), bu yuzden tekrar kosulmadi.
+
+## Bolum 31 (h15d) diger stratejiler (tam 9 yuva, tohum 0, normal)
+Dengeli (--sadece=1) 0/37 kaybediyor. Digerleri: alan(2) GECTI 9/39; zirhli(3) GECTI 37/37; alan-derin(5) 0/37; dengeli-derin(6) 0/39; kisla-bekle(7) GECTI 37/37; zirh-derin(8) 0/37; kisla-nobet(9) GECTI 26/37; zirh(10) 0/39; (4: 0/37).
+Sonuc: bolum 31 gecilebilir, ama dengeli strateji ile degil; "min kule" burada strateji bagimli. Dengeli alt siniri tanimsiz, zirhli/kisla ile 9 yuvada rahat geciyor; min k bu stratejilerle olculmedi. Bolum 32: min 13 (zor 13 gecmedi, havuz 21).

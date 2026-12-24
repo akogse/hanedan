@@ -2,7 +2,7 @@
 
 ## SAHNE OKUMASI
 
-Bolum 32 (h16d): bot (dengeli, tam 21 yuva) geciyor, kale 37/37, sizan 0; 11/21 yuva islevsiz (hasar payi <%2), yer dusmaninin yolda korumasiz kaldigi sure %7, bitiste harcanmayan altin 13469. Min kule (dengeli): None (zor None): yuvalar makul kullaniliyor.
+Bolum 32 (h16d): bot (dengeli, tam 21 yuva) geciyor, kale 37/37, sizan 0; 11/21 yuva islevsiz (hasar payi <%2), yer dusmaninin yolda korumasiz kaldigi sure %7, bitiste harcanmayan altin 13469. Min kule (dengeli): 13 (zor >13): yuvalar makul kullaniliyor.
 
 ## Olcum ozeti (1 kosu)
 

@@ -34,3 +34,4 @@ Yontem: bot alt siniri, insan degil. Strateji "dengeli", 3 tohum, gecti = 3/3. Y
 | 29 | 12 (12) | 5 | >5 | 7  | 5:3/3 4:0/1 3:0/1 2:0/1 | 4:0/1 |
 | 30 | 12 (12) | 9 | >9 | 3  | 10:1/1 9:3/3 8:0/1 5:0/1 2:0/1 | 8:0/1 |
 | 31 | 9 (9) | None | None | None tam yuvada bile gecmedi (tohum 0) |  | - |
+| 32 | 21 (21) | 13 | >13 | 8  | 15:1/1 13:3/3 12:1/2 11:1/2 10:0/1 9:0/1 2:0/1 | 12:0/1 |
