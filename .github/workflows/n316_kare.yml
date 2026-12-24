@@ -39,6 +39,25 @@ jobs:
         run: |
           set -uo pipefail
           KEYS=$(grep -vE '^\s*(#|$)' notlar/tetik/n316.txt 2>/dev/null | tr -d '\r' | tr '\n' ' ')
+          if [ "${KEYS%% *}" = "@sis" ]; then
+            # N326: E bagli tum haritalarda video/sis katmani kenari: ?sis_bulanik=0 (eski) ve varsayilan (yumusak) iki tur
+            EK=$(python - <<'PY'
+          import re
+          s=open('kaynak/oyun.js',encoding='utf-8').read()
+          ks=re.findall(r'^  harita_(\w+): \{',s,re.M); out=[]
+          for k in ks:
+              i=s.index('  harita_%s: {'%k); b=s[i:s.index('\n  },\n',i)]
+              m=re.search(r'img: "(\w+)"',b)
+              if m and m.group(1).endswith('_e'): out.append(k)
+          print(' '.join(out))
+          PY
+          )
+            OUT="notlar/inceleme/n326/ci_${GITHUB_RUN_ID}"; mkdir -p "$OUT/eski" "$OUT/yeni"
+            echo "E bagli haritalar: $EK" | tee "$OUT/log.txt"
+            SIS=1 SIS_QS="?sis_bulanik=0" python araclar/n316_kare_ci.py "$OUT/eski" 8796 $EK 2>&1 | tee -a "$OUT/log.txt" || true
+            SIS=1 python araclar/n316_kare_ci.py "$OUT/yeni" 8796 $EK 2>&1 | tee -a "$OUT/log.txt" || true
+            exit 0
+          fi
           if [ -z "$KEYS" ]; then KEYS="stage4_donus stage10_tam stage10_donus stage11_tam stage15_tam"; fi
           OUT="notlar/inceleme/n316/ci_${GITHUB_RUN_ID}"
           mkdir -p "$OUT"
@@ -50,7 +69,7 @@ jobs:
           set -euo pipefail
           git config user.name "kare-bot"
           git config user.email "kare-bot@users.noreply.github.com"
-          git add -f notlar/inceleme/n316
+          git add -f notlar/inceleme/n316 notlar/inceleme/n326 2>/dev/null || git add -f notlar/inceleme/n316
           git commit -m "n316 kare: ci_${GITHUB_RUN_ID} [skip ci]" || exit 0
           git pull --rebase origin actions-kare || true
           git push origin HEAD:actions-kare
