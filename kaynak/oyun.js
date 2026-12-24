@@ -24815,7 +24815,22 @@ class Rs extends Phaser.Scene {
         let ex = (W / z0 - G.w) / 2 + 80,
           ey = (H / z0 - G.h) / 2 + 80,
           renk = this.haritaKenarRengi(TB.genis_parcalar?.[0]?.img ?? TB.img);
-        this.add.rectangle(G.x + G.w / 2, G.y + G.h / 2, G.w + 2 * Math.max(ex, 0), G.h + 2 * Math.max(ey, 0), renk).setDepth(-1100);
+        this.add.rectangle(G.x + G.w / 2, G.y + G.h / 2, G.w + 2 * Math.max(ex, 0), G.h + 2 * Math.max(ey, 0), renk).setDepth(-1101);
+      // N316(3) DENEME (?kenar=1, varsayilan KAPALI): yan seritte resmin kenari aynalanir (ek yeri piksel piksel ayni), dista yumusakca karanliga gomulur; yalniz tek dokulu haritada
+      if (z0 < zc - 0.001 && new URLSearchParams(location.search).get("kenar") === "1" && !TB.genis_parcalar && this.textures.exists(TB.img)) {
+        let ex2 = Math.max((W / z0 - G.w) / 2 + 40, 0),
+          ay = (x, ox) => this.add.image(x, G.y, TB.img).setOrigin(ox, 0).setDisplaySize(G.w, G.h).setFlipX(!0).setDepth(-1100),
+          kg = this.add.graphics().setDepth(-1099),
+          N = 32;
+        (ay(G.x, 1), ay(G.x + G.w, 0));
+        for (let i = 0; i < N; i++) {
+          let f = (i + 0.5) / N,
+            a = 0.9 * (1 - Math.pow(1 - f, 2.4)),
+            dx = ex2 / N;
+          kg.fillStyle(0, a);
+          (kg.fillRect(G.x + G.w + i * dx, G.y - 80, dx + 0.5, G.h + 160), kg.fillRect(G.x - (i + 1) * dx, G.y - 80, dx + 0.5, G.h + 160));
+        }
+      }
       }
       // yine sığmazsa üst hizalanır: düşmanın girdiği yer üst çubuğun hemen altında görünür, taşan pay alt menünün boş ortasına düşer
       let cy = (y1 - y0) * z0 > H - MENU_UST - MENU_ALT + 1 ? y0 + (H / 2 - MENU_UST) / z0 : (y0 + y1) / 2 + (MENU_ALT - MENU_UST) / 2 / z0;
