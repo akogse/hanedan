@@ -70,7 +70,7 @@
   "8": {
    "ad": "istek/isaretli resim + istem.txt",
    "durum": "YESIL",
-   "neden": "[ko10/teslim/tek/h14t_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 3230, 'mavi': 6940, 'turuncu': 2388}, kirmizi X 5 (hepsi eslesti + doldur), FORBIDDEN en sonda"
+   "neden": "[ko10/teslim/tek/h14t_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 3230, 'mavi': 6940, 'sari': 691, 'turuncu': 2388}, kirmizi X 5 (hepsi eslesti + doldur), FORBIDDEN en sonda"
   }
  }
 }

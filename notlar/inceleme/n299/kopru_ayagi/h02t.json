@@ -2,13 +2,13 @@
  "harita": "stage2_tam",
  "kopru_ayagi_resim_px": [
   1072,
-  552
+  542
  ],
  "tolerans_px": 15,
- "yontem": "N336: E tuval F -> E modeli",
+ "yontem": "N336: E tuval F -> E modeli | N339 goz8: y=(Y+698)/2.395",
  "tablo_yol_sonu_px": [
   1072,
-  552
+  542
  ],
  "resim": "assets/tablo_stage2_tam_e",
  "guven": "orta"

@@ -30,7 +30,7 @@ def calis(k):
     scr=[]
     for ad,w,h in BM.SC:
         W=1080.0*w/h; a=BM.acilis(v['tb'],spots,v['castle'],v['alan'],W,1080.0); scr.append((ad,W,a['vl'],a['vt'],a['z0r']))
-    lim=(-687.4,-722.0,2991.3,1730.6)   # E resmi dunya sinirlari (X=2.395x-687.4, Y=2.395y-722; 1536x1024 px)
+    lim=(-687.4,-698.0,2991.3,1754.5)   # E resmi dunya sinirlari (X=2.395x-687.4, Y=2.395y-698 (N339 goz8: oyun kodu y0 160+ey 305.5 x1.5 = 698.25); 1536x1024 px)
     c0=old.mean(0); sonuc=None; ned={}
     for G in range(1100,300,-20):
         for dx in range(-240,241,20):

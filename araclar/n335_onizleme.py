@@ -4,13 +4,13 @@ import sys, os, json, math
 import numpy as np
 from PIL import Image, ImageDraw
 KO = os.environ.get('KO10', 'C:/Users/User/AppData/Local/Temp/claude/s/046920413632/scratchpad/ko10'); h = sys.argv[1]
-# N335 DUZELTME (kol C): E tuvali (1536x1024 = tam E resmi) icin dunya->resim px: x=(X+687.4)/2.395, y=(Y+722)/2.395 (E: X=2.395x-687.4, Y=2.395y-722). Eski S=2/3, y+240 modeli 3:2 'orta alan + kenar' paketine aitti: E resminde yuvalar %60 kayiyor ve kale 1,6x buyuk cikiyordu. --e kapaliysa eski model.
+# N335 DUZELTME (kol C): E tuvali (1536x1024 = tam E resmi) icin dunya->resim px: x=(X+687.4)/2.395, y=(Y+698)/2.395 (E: X=2.395x-687.4, Y=2.395y-722). Eski S=2/3, y+240 modeli 3:2 'orta alan + kenar' paketine aitti: E resminde yuvalar %60 kayiyor ve kale 1,6x buyuk cikiyordu. --e kapaliysa eski model.
 ESKI = '--eski' in sys.argv
 J = json.load(open(os.path.join(KO, 'notlar/inceleme/n318/yol_duzeni_%s.json' % h), encoding='utf-8')); key = J['harita']
 T = json.load(open(os.path.join(KO, 'notlar/inceleme/n328/%s_takim.json' % key), encoding='utf-8')); G = T['G']; F = J['castle']
 D = os.path.join(KO, 'teslim/tek/%s_onhazirlik' % h); pl = json.load(open(os.path.join(D, 'yuva_dunya.json'), encoding='utf-8'))
 base = Image.open(os.path.join(D, '3_duzeltme_isaretli.png')).convert('RGBA'); S = 2 / 3 if ESKI else 1 / 2.395
-W2 = (lambda x, y: (x * S, (y + 240) * S)) if ESKI else (lambda x, y: ((x + 687.4) * S, (y + 722) * S))  # dunya -> resim px
+W2 = (lambda x, y: (x * S, (y + 240) * S)) if ESKI else (lambda x, y: ((x + 687.4) * S, (y + 698) * S))  # dunya -> resim px
 TX = os.path.join(KO, 'notlar/inceleme/n330'); OUTD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'notlar/inceleme/n335')
 tx = lambda n: Image.open(os.path.join(TX, 't_%s.webp' % n)).convert('RGBA')
 KF = (0.115, 0.915); kg, s0, ox, oy = 1200, 0.76, 262, 14; k = G / (kg * s0); ux = KF[0] * kg * s0 + ox; uy = KF[1] * kg * s0 + oy

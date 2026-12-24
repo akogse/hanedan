@@ -2,11 +2,11 @@
 
 | madde | durum | neden |
 |---|---|---|
-| 1. plakalar (N280) | KIRMIZI | korumasiz yol parcasi (12,-432)->(403,434): 1576 br, ekran ici ~1576 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); yigilma [(2, 6), (8, 11)]; bilgi: yedekli/ortusen aday [1, 2, 6, 7, 8, 9, 10, 11] (kirmizi sayilmaz) |
+| 1. plakalar (N280) | KIRMIZI | korumasiz yol parcasi (12,-432)->(331,439): 1480 br, ekran ici ~1480 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); yigilma [(8, 9)]; gereksiz (dusuk kapsama/yol disi) [6, 11]; bilgi: yedekli/ortusen aday [7, 8, 9, 10] (kirmizi sayilmaz) |
 | 2. SERT+UYARI (N300) | YESIL | SERT 0; UYARI 0 |
 | 3. avlu + hayalet kilidi (N299) | YESIL | avlu bagli degil (kapsam disi); hayalet kilidi uygulanmaz |
-| 4. kopru ayagi (N298) | YESIL | F=(1072,535) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h04t.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 6.3 (esik 12; resim kirpmasi, kale sprite yok) |
+| 4. kopru ayagi (N298) | YESIL | F=(1072,525) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h04t.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 2.2 (esik 12; resim kirpmasi, kale sprite yok) |
 | 5. bant + HUD (N260/N257) | YESIL | B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.635, '667x375': 0.522, '1050x450': 0.685}) |
 | 6. G8h | YESIL | iki kol arasinda bos yuva yeri yok |
 | 7. E kenar uzatma | YESIL | E bagli: 3:2, genis_resim 399.4; e_sablon_kok stage4_tam ATLA None KAYNAK YOK: gelen/ icinde onayli resim yok; TABLO asset onayli kabul edildi (kok dogrulanamaz) |
-| 8. istek/isaretli resim + istem.txt | YESIL | [ko10/teslim/tek/h04t_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 3325, 'mavi': 5517, 'sari': 7808, 'turuncu': 1582}, kirmizi X 5 (hepsi eslesti + doldur), FORBIDDEN en sonda |
+| 8. istek/isaretli resim + istem.txt | YESIL | [ko10/teslim/tek/h04t_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 3325, 'mavi': 6780, 'sari': 9830, 'turuncu': 2038}, kirmizi X 5 (hepsi eslesti + doldur), FORBIDDEN en sonda |

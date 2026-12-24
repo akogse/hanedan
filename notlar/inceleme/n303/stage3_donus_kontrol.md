@@ -9,4 +9,4 @@
 | 5. bant + HUD (N260/N257) | KIRMIZI | 1050x450 plaka [10] tasiyor |
 | 6. G8h | YESIL | iki kol arasinda bos yuva yeri yok |
 | 7. E kenar uzatma | YESIL | E ayni istemde (ZIP ONCESI modu): EXTEND THE FRAME + 1_sablon + 2_kenar_referansi var; SIFT kok assert GECTI: oran 0.979 olcek 0.7832 (beklenen 0.783) kayma [166.0, 110.9]; genis_resim/3:2 kontrolu RESIM SONRASI (--e-modu=sonra) |
-| 8. istek/isaretli resim + istem.txt | YESIL | [ko10/teslim/tek/h03d_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 3161, 'mavi': 6977, 'turuncu': 2388}, kirmizi X 5 (hepsi eslesti + doldur), FORBIDDEN en sonda |
+| 8. istek/isaretli resim + istem.txt | YESIL | [ko10/teslim/tek/h03d_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 3826, 'mavi': 6977, 'sari': 1222, 'turuncu': 2388}, kirmizi X 6 (hepsi eslesti + doldur), FORBIDDEN en sonda |

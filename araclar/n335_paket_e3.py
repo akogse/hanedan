@@ -4,7 +4,7 @@ from PIL import Image
 SPEC = json.load(open(sys.argv[1], encoding='utf-8'))
 KO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); key = SPEC['key']; h = SPEC['h']
 d = os.path.join(KO, 'teslim/tek/%s_onhazirlik' % SPEC.get('dir', h)); os.makedirs(d, exist_ok=True)
-S = 1 / 2.395; W2 = lambda x, y: ((x + 687.4) * S, (y + 722) * S)
+S = 1 / 2.395; W2 = lambda x, y: ((x + 687.4) * S, (y + 698) * S)
 yd = json.load(open(os.path.join(KO, 'notlar/inceleme/n318/yol_duzeni_%s.json' % h))); spots = yd['spots']; F = yd['castle']
 T = json.load(open(os.path.join(KO, 'notlar/inceleme/n328/%s_takim.json' % key))); import sys; sys.path.insert(0, os.path.join(KO, '..', 't270', 'araclar')); import n325_tablo as N325; _H = N325.halka(tuple(F), T['G']); halka = np.array([W2(a, b) for a, b in _H], np.int32)  # N335 duzeltme: E halkasi dunya halkasindan E modeliyle
 im0 = Image.open(os.path.join(KO, 'assets/%s.webp' % SPEC['asset'])).convert('RGB').resize((1536, 1024), Image.LANCZOS); im0.save(os.path.join(d, '1_sablon.png'))
@@ -12,10 +12,10 @@ im = cv2.cvtColor(np.array(im0), cv2.COLOR_RGB2BGR); sp = [tuple(round(v) for v 
 for i, (x, y) in enumerate(sp): cv2.ellipse(im, (x, y), (46, 24), 0, 0, 360, (0, 200, 0), 4); cv2.putText(im, 'G%d' % (i + 1), (x - 16, y + 7), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
 cv2.polylines(im, [halka.reshape(-1, 1, 2)], True, (255, 90, 0), 3, cv2.LINE_AA); c = halka.mean(0).astype(int); cv2.putText(im, 'KEEP BARE FLAT GROUND', (int(c[0]) - 150, int(c[1])), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 90, 0), 2, cv2.LINE_AA)
 Fp = tuple(round(v) for v in W2(*F)); fb = (Fp[0] - 70, Fp[1] - 35, Fp[0] + 70, Fp[1] + 35); cv2.rectangle(im, fb[:2], fb[2:], (0, 140, 255), 4)
-GX = 946; cx0 = round((F[0] - 0.115 * GX + 687.4) * S); cx1 = round((F[0] + 0.885 * GX + 687.4) * S); cy0 = round((F[1] - 0.915 * GX + 722) * S); cy1 = round((F[1] + 0.085 * GX + 722) * S); cv2.rectangle(im, (cx0, cy0), (cx1, cy1), (0, 255, 255), 3)
+GX = T['G']; cx0 = round((F[0] - 0.115 * GX + 687.4) * S); cx1 = round((F[0] + 0.885 * GX + 687.4) * S); cy0 = round((F[1] - 0.915 * GX + 698) * S); cy1 = round((F[1] + 0.085 * GX + 698) * S); cv2.rectangle(im, (cx0, cy0), (cx1, cy1), (0, 255, 255), 3)
 X = [tuple(q) for q in SPEC['X']]
 for a, b in X: cv2.line(im, (a-18, b-18), (a+18, b+18), (0, 0, 255), 6); cv2.line(im, (a-18, b+18), (a+18, b-18), (0, 0, 255), 6)
-cv2.imwrite(os.path.join(d, '3_duzeltme_isaretli.png'), im); json.dump(spots, open(os.path.join(d, 'yuva_dunya.json'), 'w')); json.dump(dict(yuva_px=sp, yuva_dunya=spots, F=list(Fp), model='E: x=(X+687.4)/2.395,y=(Y+722)/2.395'), open(os.path.join(d, 'yuva.json'), 'w'))
+cv2.imwrite(os.path.join(d, '3_duzeltme_isaretli.png'), im); json.dump(spots, open(os.path.join(d, 'yuva_dunya.json'), 'w')); json.dump(dict(yuva_px=sp, yuva_dunya=spots, F=list(Fp), model='E: x=(X+687.4)/2.395,y=(Y+698)/2.395'), open(os.path.join(d, 'yuva.json'), 'w'))
 sl = ' '.join('Tower spot G%d: the GREEN ELLIPSE at Image 3 (%d,%d).' % (i + 1, x, y) for i, (x, y) in enumerate(sp)); N = len(sp)
 XS = ', '.join('the RED X at Image 3 (%d,%d)' % q for q in X[:-1]) + ' and ' + 'the RED X at Image 3 (%d,%d)' % X[-1]
 t = f"""You are correcting the artwork of a mobile tower-defense battle map (painted fantasy illustration, top-down 3/4 view). Scene: {SPEC['sahne']}

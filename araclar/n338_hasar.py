@@ -56,13 +56,13 @@ def hasar():
         t = GEN.format(ad=d['ad'], tr_en=d['ad'].lower(), f1=f1, o1=o1, o2=o2, hafif=d['hafif'], agir=d['agir'], kuralsiz=(', rain streaks, fog, a veil over the castle' if k == 'firtina' else ''))
         open(os.path.join(pk, 'istem.txt'), 'w', encoding='utf-8').write(t)
         open(os.path.join(pk, 'OKU_%s.txt' % os.path.basename(pk)), 'w', encoding='utf-8').write(
-            "HASAR KALESI %s (N338): ChatGPT'ye 4 resmi (1-4) ekleyip istem.txt'yi yapistir. Tek istem, tek sefer: iki resim ayni cevapta gelir.\nCikti: %s ve %s (1200x1200, saydam). Bu dosyalar kale_buyuk_hasar_hafif_<hava>.png / kale_buyuk_hasar_<hava>.png adiyla oyunda kale_buyuk_<hava> ile ayni yere konur.\nKilitli: dis hat, konum, olcek, kapi/kopru yeri, saydamlik. Firtinada perde (yagmur/sis) YOK.\n" % (d['ad'], o1, o2))
+            "HASAR KALESI %s (N338): ChatGPT'ye 4 resmi (1-4) ekleyip istem.txt'yi yapistir. Tek istem, tek sefer: iki resim ayni cevapta gelir.\nCikti: %s ve %s (1200x1200, saydam). Bu dosyalar kale_buyuk_hasar_hafif_<hava>.png / kale_buyuk_hasar_<hava>.png adiyla oyunda kale_buyuk_<hava> ile ayni yere konur.\nKilitli: dis hat, konum, olcek, kapi/kopru yeri, saydamlik.\n" % (d['ad'], o1, o2) + ('Firtinada perde (yagmur/sis) YOK.\n' if k == 'firtina' else ''))
 LAV = """Paint ONE small game asset: a tower base plate (a flat round stone pad on which a defence tower will stand later) in a LAVA version. Make exactly ONE image.
 
 INPUTS
 - Image 1 (1_kaide_gece.png, 288x176, transparent background): the approved night version of the tower base plate. Its outline, position and scale are FINAL.
 - Image 2 (2_kaide_normal.png, 288x176, transparent background): the normal day version of the same plate, for the shape and the stone pattern only.
-- Image 3 (3_lav_zemin_referans.png): a piece of the ground of the lava map (cracked dark volcanic rock with thin glowing orange lava cracks and ash). Use it ONLY as reference for the colour of the rock, the ash and the glow.
+- Image 3 (3_lav_zemin_referans.png): a piece of the ground of the lava map (cracked dark volcanic rock with thin glowing orange lava cracks and ash). Use it ONLY as reference for the colour of the rock, the ash and the glow; IGNORE the lava river, the smoke and the cliffs in Image 3, paint none of them.
 
 TASK: repaint Image 1 as a plate that belongs to that lava ground: dark charred basalt stone with the same stone pattern and the same rim as Image 1, a thin glowing orange crack or two in the joints between the stones, ash dust on the rim, a faint warm orange glow on the rim edge facing the lava. No flames, no smoke, no lava pool, no lava river. The plate must stay readable and calm, because a tower stands on it; keep the middle of the top face a plain flat dark surface for the tower to sit on.
 
@@ -73,7 +73,7 @@ If your better idea would need a LOCKED item to change, do not apply it: paint t
 After the image, write in Turkish, in at most 5 short lines: what you improved on your own, and any idea you did not apply and why.
 
 OUTPUT: one PNG file, exactly 288x176 px with real alpha transparency, same framing as Image 1.
-FORBIDDEN: a tower, flames, smoke, lava pool, lava river, text, logos, people, animals, a coloured, white, grey or checkerboard background, shadow painted outside the plate, green/orange/blue/red marks painted as markings, collage.
+FORBIDDEN: a tower, flames, smoke, lava pool, lava river, text, logos, people, animals, a coloured, white, grey or checkerboard background, shadow painted outside the plate, painted green/blue/red marks or any orange marking, label, outline or arrow (the thin glowing orange CRACKS inside the stone joints that the task asks for are allowed and are not marks), collage.
 
 OUTPUT FILE NAME: kaide_lav.png
 """

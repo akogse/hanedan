@@ -9,7 +9,7 @@ sys.path.insert(0, SP + '/t270/araclar'); cw = os.getcwd(); os.chdir(SP + '/t270
 import harita_denetim as HD
 v = HD.veri()['harita_' + key]; os.chdir(cw)
 d = os.path.join(KO, 'teslim/tek/%s_onhazirlik' % h); os.makedirs(d, exist_ok=True)
-S = 1 / 2.395; W2 = lambda x, y: ((x + 687.4) * S, (y + 722) * S)
+S = 1 / 2.395; W2 = lambda x, y: ((x + 687.4) * S, (y + 698) * S)
 spots = [[round(a), round(b)] for a, b in v['spots']]; F = v['paths'][0][-1]
 T = json.load(open(os.path.join(KO, 'notlar/inceleme/n328/%s_takim.json' % key))); halka = np.array(T['halka_E_tuval_px'], np.int32)
 im0 = Image.open(os.path.join(KO, 'assets/%s.webp' % asset)).convert('RGB').resize((1536, 1024), Image.LANCZOS); im0.save(os.path.join(d, '1_sablon.png'))

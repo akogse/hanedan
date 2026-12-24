@@ -27,7 +27,7 @@
   "4": {
    "ad": "kopru ayagi (N298)",
    "durum": "YESIL",
-   "neden": "F=(1149,595) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h15t.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 6.3 (esik 12; resim kirpmasi, kale sprite yok)"
+   "neden": "F=(1149,585) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h15t.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 2.8 (esik 12; resim kirpmasi, kale sprite yok)"
   },
   "5": {
    "ad": "bant + HUD (N260/N257)",
@@ -70,7 +70,7 @@
   "8": {
    "ad": "istek/isaretli resim + istem.txt",
    "durum": "YESIL",
-   "neden": "[ko10/teslim/tek/h15t_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 1995, 'mavi': 5656, 'sari': 7888, 'turuncu': 1696}, kirmizi X 3 (hepsi eslesti + doldur), FORBIDDEN en sonda"
+   "neden": "[ko10/teslim/tek/h15t_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 1995, 'mavi': 5714, 'sari': 7888, 'turuncu': 1696}, kirmizi X 3 (hepsi eslesti + doldur), FORBIDDEN en sonda"
   }
  }
 }
