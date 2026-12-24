@@ -15175,6 +15175,12 @@ function sureYaz(dk) {
   return dk >= 60 ? m("sure.sa", { s: Math.floor(dk / 60), d: dk % 60 }) : m("sure.dk", { d: dk });
 }
 // Kızıl Ay: on kızıl mühürlü mektubun hepsini bulana açılan gizli bölüm (Sınır Karakolu, kızıl ay gecesi)
+var HUDV = (typeof location !== "undefined" && new URLSearchParams(location.search).get("hud")) || "";
+function hudBuyuYer(o, t, FW) {
+  if (HUDV === "A") return [O - 282 - 245 - 20 - 79 - o * 158, w - 92]; // buyuler dalga dugmesinin soluna
+  if (HUDV === "C") return [O - 92, w - 290 - o * 160]; // sag kenarda dikey sira, dalga dugmesinin ustunde
+  return [t + FW / 2 + 84 + o * 158, w - 92]; // mevcut ve B (kucuk portre)
+}
 var KIZILAY_ID = 199;
 function kizilAyAcik() {
   return (P().mektup ?? []).length >= MEKTUP_BOLUM.length;
@@ -27335,9 +27341,10 @@ class Os extends Phaser.Scene {
         F(this, O - 82, 64, 100, 88, "II", () => this.openPause(), "stone", { size: 40 }));
   }
   buildHeroPanel() {
+    // N340 DENEME (yalniz yerel): ?hud=A|B|C
     // portre, seviye rozeti ve büyüler tek grup: çerçevenin en dış süsü dahil ekranın güvenli alanında kalır
     let e = this.b.hero,
-      HK = 0.9,
+      HK = HUDV === "B" ? 0.62 : 0.9,
       FW = 318 * HK,
       FH = 314 * HK,
       t = 10 + FW / 2,
@@ -27404,8 +27411,7 @@ class Os extends Phaser.Scene {
             this.toast(m("hero.tapToMove"));
         }),
       e.def.spells.forEach((n, o) => {
-        let l = t + FW / 2 + 84 + o * 158,
-          d = w - 92,
+        let [l, d] = hudBuyuYer(o, t, FW),
           h = this.add.container(l, d),
           u = this.b.spellUnlocked(o);
         // kilitli yuva: büyünün kendi simgesi ve çerçeve gri, sönük; köşede küçük kilit ve açılacağı bölüm (kilitli olduğu bir bakışta okunur)
@@ -27440,11 +27446,11 @@ class Os extends Phaser.Scene {
           }),
           this.spellBtns.push({ c: h, cd: _, unlocked: u, label: g }));
       }));
-    if (this.b.bomba) this.bombaDugmesi(t + FW / 2 + 84 + e.def.spells.length * 158);
+    if (this.b.bomba) this.bombaDugmesi(...hudBuyuYer(e.def.spells.length, t, FW));
   }
-  bombaDugmesi(x) {
+  bombaDugmesi(x, y0) {
     // Kraliyet Bombası: bir kez; sahadaki tüm düşmanlara büyük hasar (komutanlara az)
-    let y = w - 92,
+    let y = y0 ?? w - 92,
       h = this.add.container(x, y);
     (h.add(this.add.circle(0, 0, 60, 4204560)), M("hud_buyu_cercevesi") && h.add(this.add.image(0, 0, "hud_buyu_cercevesi").setDisplaySize(158, 159)));
     M("takviye_kraliyet_bombasi") && h.add(wt(C(this, 0, -4, "takviye_kraliyet_bombasi", 1), 92));
