@@ -8,3 +8,4 @@ KARAR (calisan, N335): plaka cizdiren istem kalibi KALDIRILDI: n318_paket sablon
 KARAR (calisan): h11t_e yuva G3 (1032,-40) G5 (1360,260 ex-G5) G9 (560,744) yola>=30 icin tasindi (try.py ihlal bos).
 KARAR (calisan): h08d 9 plaka (G11/G12 cikti), zemin turu kurali N335 ile istemde cozulur (COVER sentence G3,G7,G8).
 KARAR (calisan): h14d yol sonu isaretli resimde SARI cizgi (yol_cizgi) ile gosterildi, istemde legend + ROAD END metni; m8 yesil.
+KARAR (calisan): h99t ust kol yolu halka disindan (x~1100-1178) alt yola birlesir, yeni yol istemde 4. is; 9 plaka; kilic/sancak COVER cumlesi tum G1-G9.

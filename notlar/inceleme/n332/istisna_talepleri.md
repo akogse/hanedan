@@ -30,3 +30,5 @@
 ISTISNA TALEBI h11t_e: madde 1 giris kolu 401 br (G9 530,770 ile 364 ama madde 5 kirmizi) (esik 270): 11. plaka (130,1040) eklenince madde 1 yesil ama madde 5 kirmizi (G1,G2,G3,G8 bant tasar); yapisal catisma, 10 plakali duzen secildi. Yuvalar yola>=30 px (G3,G5,G9 tasindi).
 
 ISTISNA TALEBI h08d: madde 6 G8h 7 bos aday (1195-1243,543-591) iki kol arasi: o bolgede plaka yola 2-25 px (kural 30) oldugundan yuva konamaz; 9 plaka. Zemin: G3/G7 direk, G8 rihtim+sandal 'cover' cumlesiyle (N335).
+
+ISTISNA TALEBI h99t: madde 6 G8h 6 bos aday (715-787,687) iki kol arasi, yeni ust kol baglantisi (1150-1178,500-690) ve alt yol arasinda: o noktada plaka yola 11-23 px; 9 plaka. madde 4 dE 28.0: yol sonu zemini istemde tas-toprak gecisle boyatiliyor, resim sonrasi olculecek.

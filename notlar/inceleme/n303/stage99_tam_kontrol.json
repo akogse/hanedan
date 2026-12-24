@@ -5,11 +5,11 @@
   "1": {
    "ad": "plakalar (N280)",
    "durum": "YESIL",
-   "neden": "plaka 11, kapsama min %11.2 ort %18.5, korumasiz 0, yigilma 0; bilgi: yedekli/ortusen aday [3, 4, 6, 8, 9, 11] (kirmizi sayilmaz)",
+   "neden": "plaka 9, kapsama min %11.7 ort %18.7, korumasiz 0, yigilma 0; bilgi: yedekli/ortusen aday [3, 4, 8] (kirmizi sayilmaz)",
    "olcum": {
-    "yuva": 11,
-    "kapsama_min": 11.2,
-    "kapsama_ort": 18.5
+    "yuva": 9,
+    "kapsama_min": 11.7,
+    "kapsama_ort": 18.7
    }
   },
   "2": {
@@ -27,7 +27,7 @@
   "4": {
    "ad": "kopru ayagi (N298)",
    "durum": "KIRMIZI",
-   "neden": "dE yol-F zemini 17.4 > 12 (yol ile kopru ayagi zemini renk/doku olarak uyumsuz: tas gecis boyanmali) | F=(924,631) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h99t.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 17.4 (esik 12; resim kirpmasi, kale sprite yok)"
+   "neden": "dE yol-F zemini 28.0 > 12 (yol ile kopru ayagi zemini renk/doku olarak uyumsuz: tas gecis boyanmali) | F=(924,631) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h99t.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 28.0 (esik 12; resim kirpmasi, kale sprite yok)"
   },
   "5": {
    "ad": "bant + HUD (N260/N257)",
@@ -60,7 +60,7 @@
   "6": {
    "ad": "G8h",
    "durum": "KIRMIZI",
-   "neden": "iki kol arasi bos yuva yeri 15 aday, ornek [(1459, 807), (1459, 831), (1459, 855)]"
+   "neden": "iki kol arasi bos yuva yeri 6 aday, ornek [(715, 687), (739, 687), (763, 687)]"
   },
   "7": {
    "ad": "E kenar uzatma",
@@ -70,7 +70,7 @@
   "8": {
    "ad": "istek/isaretli resim + istem.txt",
    "durum": "YESIL",
-   "neden": "[ko10/teslim/tek/h99t_onhazirlik] YESIL: istem 5 bolum, renk katmanlari {'mavi': 8196, 'turuncu': 2392}, kirmizi X 0 (hepsi eslesti + doldur), FORBIDDEN en sonda"
+   "neden": "[ko10/teslim/tek/h99t_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 1289, 'mavi': 8196, 'turuncu': 2392}, kirmizi X 2 (hepsi eslesti + doldur), FORBIDDEN en sonda"
   }
  }
 }
