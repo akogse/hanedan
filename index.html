@@ -22289,7 +22289,7 @@ class ws {
     let e = this.walkAnim?.replace(/_yuru$/, "_olum");
     if (!e || !Q(e) || !this.body) return !1;
     let t = this.body;
-    (be(t, e, this.animFit, this.animScale), t.setTint(this.baseTint), this.eliteRing?.setVisible(!1));
+    (be(t, e, this.animFit, this.animScale), t.setTint(this.baseTint), this.eliteRing?.setVisible(!1), this.kontur && this.n291Esle());
     let s = this.scene,
       a = this.view;
     a.setDepth(s.onsurDerinlik(this.x, this.y - 40));
@@ -22300,7 +22300,8 @@ class ws {
         targets: r,
         f: i - 0.001,
         duration: 1000,
-        onUpdate: () => t.setFrame(Math.floor(r.f)),
+        // N338: kontur da olum karesini izler; izlemezse son yuruyus karesinde donup cesedin arkasinda kara siluet kaliyordu
+        onUpdate: () => (t.setFrame(Math.floor(r.f)), this.kontur && this.n291Esle()),
         onComplete: () => {
           s.tweens.add({ targets: a, alpha: 0, delay: 1400, duration: 700, onComplete: () => this.destroy() });
         },
