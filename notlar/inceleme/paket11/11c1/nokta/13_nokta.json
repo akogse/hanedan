@@ -1,0 +1,152 @@
+{
+ "844x390": {
+  "W": 2532,
+  "H": 1170,
+  "nokta": [
+   2374,
+   386
+  ],
+  "nesneler": [
+   {
+    "tur": "Rectangle",
+    "doku": null,
+    "derinlik": -1100,
+    "alfa": 1,
+    "kutu": [
+     -71,
+     -185,
+     2603,
+     1172
+    ],
+    "genis": 2673
+   },
+   {
+    "tur": "Image",
+    "doku": "efekt_duman_bulutu",
+    "derinlik": 4350,
+    "alfa": 0.25,
+    "kutu": [
+     2047,
+     43,
+     2541,
+     565
+    ],
+    "genis": 494
+   },
+   {
+    "tur": "Image",
+    "doku": "efekt_duman_bulutu",
+    "derinlik": 4350,
+    "alfa": 0.35,
+    "kutu": [
+     2017,
+     206,
+     2698,
+     925
+    ],
+    "genis": 680
+   }
+  ],
+  "kale": {
+   "doku": "kale_buyuk",
+   "kutu": [
+    1703,
+    124,
+    2180,
+    601
+   ]
+  },
+  "kare_px": [
+   2532,
+   1170
+  ]
+ },
+ "4x3_1024x768": {
+  "W": 2731,
+  "H": 1536,
+  "nokta": [
+   2560,
+   416
+  ],
+  "nesneler": [
+   {
+    "tur": "Image",
+    "doku": "tablo_stage7_tam",
+    "derinlik": -1020,
+    "alfa": 1,
+    "kutu": [
+     -0.0,
+     -257,
+     2731,
+     1563
+    ],
+    "genis": 2731
+   },
+   {
+    "tur": "Video",
+    "doku": "ddfc69bf-5558-457c-bb2f-6ac7ce0695e9",
+    "derinlik": -1019,
+    "alfa": 1,
+    "kutu": [
+     0,
+     -257,
+     2731,
+     1563
+    ],
+    "genis": 2731
+   },
+   {
+    "tur": "Image",
+    "doku": "kale_buyuk",
+    "derinlik": 306,
+    "alfa": 1,
+    "kutu": [
+     1952,
+     156,
+     2592,
+     796
+    ],
+    "genis": 640
+   },
+   {
+    "tur": "Image",
+    "doku": "efekt_duman_bulutu",
+    "derinlik": 4350,
+    "alfa": 0.35,
+    "kutu": [
+     2070,
+     109,
+     2687,
+     761
+    ],
+    "genis": 617
+   },
+   {
+    "tur": "Image",
+    "doku": "isik",
+    "derinlik": 4400,
+    "alfa": 0.3,
+    "kutu": [
+     0,
+     27,
+     2731,
+     1563
+    ],
+    "genis": 2731
+   }
+  ],
+  "kale": {
+   "doku": "kale_buyuk",
+   "kutu": [
+    1952,
+    156,
+    2592,
+    796
+   ]
+  },
+  "kare_px": [
+   2048,
+   1152
+  ]
+ }
+}

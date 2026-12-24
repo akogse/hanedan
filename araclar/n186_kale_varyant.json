@@ -1,0 +1,135 @@
+{
+ "kale_buyuk": {
+  "boyut": [
+   1200,
+   1200
+  ],
+  "oran": 1.0,
+  "kutu": [
+   0.039,
+   0.037,
+   0.99,
+   0.959
+  ],
+  "alfa_kayma_birim": 0.0,
+  "gorsel_kayma_birim": 0.0,
+  "kutu_fark_birim": 0.0,
+  "ust_fark_birim": 0.0,
+  "eslesme": 0.99,
+  "yuvalar_kaydi": "kale_buyuk"
+ },
+ "kale_buyuk_gece": {
+  "boyut": [
+   1200,
+   1200
+  ],
+  "oran": 1.0,
+  "kutu": [
+   0.037,
+   0.033,
+   0.99,
+   0.959
+  ],
+  "alfa_kayma_birim": 0.5,
+  "gorsel_kayma_birim": 0.2,
+  "kutu_fark_birim": 1.1,
+  "ust_fark_birim": 2.2,
+  "eslesme": 0.73,
+  "yuvalar_kaydi": "kale_buyuk"
+ },
+ "kale_buyuk_kis": {
+  "boyut": [
+   1200,
+   1200
+  ],
+  "oran": 1.0,
+  "kutu": [
+   0.033,
+   0.025,
+   0.99,
+   0.961
+  ],
+  "alfa_kayma_birim": 3.8,
+  "gorsel_kayma_birim": 0.2,
+  "kutu_fark_birim": 3.2,
+  "ust_fark_birim": 6.5,
+  "eslesme": 0.39,
+  "yuvalar_kaydi": "kale_buyuk"
+ },
+ "kale_buyuk_firtina": {
+  "boyut": [
+   1200,
+   1200
+  ],
+  "oran": 1.0,
+  "kutu": [
+   0.035,
+   0.031,
+   0.996,
+   0.961
+  ],
+  "alfa_kayma_birim": 1.5,
+  "gorsel_kayma_birim": 0.3,
+  "kutu_fark_birim": 3.2,
+  "ust_fark_birim": 3.2,
+  "eslesme": 0.55,
+  "yuvalar_kaydi": "kale_buyuk"
+ },
+ "kale_buyuk_hasar": {
+  "boyut": [
+   1200,
+   1200
+  ],
+  "oran": 1.0,
+  "kutu": [
+   0.031,
+   0.0,
+   0.992,
+   0.963
+  ],
+  "alfa_kayma_birim": 0.9,
+  "gorsel_kayma_birim": 0.6,
+  "kutu_fark_birim": 4.3,
+  "ust_fark_birim": 20.0,
+  "eslesme": 0.43,
+  "yuvalar_kaydi": "kale_buyuk"
+ },
+ "kale_buyuk_hasar_hafif": {
+  "boyut": [
+   1200,
+   1200
+  ],
+  "oran": 1.0,
+  "kutu": [
+   0.033,
+   0.031,
+   0.992,
+   0.959
+  ],
+  "alfa_kayma_birim": 0.3,
+  "gorsel_kayma_birim": 0.1,
+  "kutu_fark_birim": 3.2,
+  "ust_fark_birim": 3.2,
+  "eslesme": 0.86,
+  "yuvalar_kaydi": "kale_buyuk"
+ },
+ "kozmetik/kale_kizilay": {
+  "boyut": [
+   1200,
+   1200
+  ],
+  "oran": 1.0,
+  "kutu": [
+   0.037,
+   0.031,
+   0.986,
+   0.961
+  ],
+  "alfa_kayma_birim": 0.8,
+  "gorsel_kayma_birim": 0.5,
+  "kutu_fark_birim": 2.2,
+  "ust_fark_birim": 3.2,
+  "eslesme": 0.56,
+  "yuvalar_kaydi": "kale_kizilay"
+ }
+}

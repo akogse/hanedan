@@ -1,0 +1,209 @@
+{
+ "nehri_kesen_kollar": {
+  "ust": true,
+  "sol": false,
+  "alt": false
+ },
+ "kopru_merkezi": [
+  475,
+  247
+ ],
+ "kopru_uzunluk_yol_boyu": 108,
+ "yol_engel_bosluk(yol ekseni - engel kenari; >= yol yarisi 30 + 40 pay = 70 olmali)": {
+  "ust": {
+   "hendek": 132,
+   "orman": 333,
+   "kervan": 322,
+   "kaya": 134,
+   "nehir": 70,
+   "odak": 117
+  },
+  "sol": {
+   "hendek": 132,
+   "orman": 232,
+   "kervan": 308,
+   "kaya": 135,
+   "nehir": 60,
+   "odak": 117
+  },
+  "alt": {
+   "hendek": 132,
+   "orman": 96,
+   "kervan": 71,
+   "kaya": 138,
+   "nehir": 643,
+   "odak": 117
+  }
+ },
+ "plaka_engel_cakisma(yuva_no, katman)": [],
+ "guvenli_alan": {
+  "4:3": {
+   "kamera": {
+    "z": 0.833,
+    "gor_x": [
+     288,
+     2016
+    ],
+    "guvenli_y": [
+     8,
+     992
+    ],
+    "guvenli_x": [
+     408,
+     1896
+    ],
+    "duz_zemin_serit": false
+   },
+   "ihlal": [],
+   "giris": {
+    "ust": {
+     "ilk_gorunen": [
+      371,
+      11
+     ],
+     "gorunen_yol_uzunlugu": 2340
+    },
+    "sol": {
+     "ilk_gorunen": [
+      290,
+      309
+     ],
+     "gorunen_yol_uzunlugu": 2225
+    },
+    "alt": {
+     "ilk_gorunen": [
+      292,
+      960
+     ],
+     "gorunen_yol_uzunlugu": 2088
+    }
+   }
+  },
+  "16:9": {
+   "kamera": {
+    "z": 0.833,
+    "gor_x": [
+     0,
+     2304
+    ],
+    "guvenli_y": [
+     8,
+     992
+    ],
+    "guvenli_x": [
+     120,
+     2184
+    ],
+    "duz_zemin_serit": false
+   },
+   "ihlal": [],
+   "giris": {
+    "ust": {
+     "ilk_gorunen": [
+      371,
+      11
+     ],
+     "gorunen_yol_uzunlugu": 2340
+    },
+    "sol": {
+     "ilk_gorunen": [
+      5,
+      319
+     ],
+     "gorunen_yol_uzunlugu": 2513
+    },
+    "alt": {
+     "ilk_gorunen": [
+      6,
+      938
+     ],
+     "gorunen_yol_uzunlugu": 2376
+    }
+   }
+  },
+  "19.5:9": {
+   "kamera": {
+    "z": 0.837,
+    "gor_x": [
+     -246,
+     2550
+    ],
+    "guvenli_y": [
+     10,
+     990
+    ],
+    "guvenli_x": [
+     120,
+     2184
+    ],
+    "duz_zemin_serit": true
+   },
+   "ihlal": [],
+   "giris": {
+    "ust": {
+     "ilk_gorunen": [
+      371,
+      11
+     ],
+     "gorunen_yol_uzunlugu": 2340
+    },
+    "sol": {
+     "ilk_gorunen": [
+      -60,
+      330
+     ],
+     "gorunen_yol_uzunlugu": 2579
+    },
+    "alt": {
+     "ilk_gorunen": [
+      -60,
+      930
+     ],
+     "gorunen_yol_uzunlugu": 2442
+    }
+   }
+  },
+  "21:9": {
+   "kamera": {
+    "z": 0.875,
+    "gor_x": [
+     -288,
+     2592
+    ],
+    "guvenli_y": [
+     10,
+     947
+    ],
+    "guvenli_x": [
+     114,
+     2190
+    ],
+    "duz_zemin_serit": true
+   },
+   "ihlal": [],
+   "giris": {
+    "ust": {
+     "ilk_gorunen": [
+      371,
+      11
+     ],
+     "gorunen_yol_uzunlugu": 2340
+    },
+    "sol": {
+     "ilk_gorunen": [
+      -60,
+      330
+     ],
+     "gorunen_yol_uzunlugu": 2579
+    },
+    "alt": {
+     "ilk_gorunen": [
+      -60,
+      930
+     ],
+     "gorunen_yol_uzunlugu": 2082
+    }
+   }
+  }
+ }
+}

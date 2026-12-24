@@ -1,0 +1,8 @@
+döngü: otomatik çapraz 0 kare, çıktı 237 kare (7.9 sn); dikiş p99 önce 0.00 -> sonra 0.00 (tipik ardışık 0.15)
+[TAMAM] s7t.mp4 -> cikti/s7t/s7t_arac_h264.mp4
+  kare 240 @ 30.0 fps | kaynak 1536x1024 30.0 fps 8.0 sn | durağan %85.2 hareketli %15.4
+  kayma (eşik 1.5 px): ort 0.0 maks 0.0 p95 0.0 | aşan 0/240 | çeyrek yayılım maks 0.001
+  durağan piksel farkı (video-resim): ort 0.0 p95(ort) 0.0 maks 5.0 | birleşik çıktıda durağan sapma maks 0
+  dikiş p99: 0.0 -> 0.0 (tipik ardışık 0.151) tamam=True
+  N167: {'h264_high': True, 'ses_yok': True, 'faststart': True, 'fps_24': False, 'boyut_resim': True, 'boyut_kb_mevcut_enbuyuk_alti': True, 'hedef_kb': True} | 631 KB
+  çıktı doğrulama: {'kare': 237, 'kayma_px': [0.005, 0.006, 0.005], 'durag_fark_p95': 6.0, 'dikis_p99': 1.532}

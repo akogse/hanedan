@@ -1,0 +1,450 @@
+{
+ "_aciklama": "s15 (Kuzey Kalesi'ni Geri Al / Kraliyet Bahçeleri): ortak arazi+yol+yuva, iki an (tam: gün batımı, geri alınan kale; dönüş: gece yarısı, ikinci kuşatma). Hikâye: araclar/hikaye32.py (29, 31) + hikaye_dolgu.json '30' (taslak, inceleyen onaylar).",
+ "zemin": [
+  74,
+  84,
+  52
+ ],
+ "ankraj": [
+  1880,
+  760
+ ],
+ "kale_g": 440,
+ "yuva_n": 12,
+ "yuva_min": 12,
+ "yuva_deneme": 400,
+ "kollar": {
+  "ana": [
+   [
+    -100,
+    330
+   ],
+   [
+    220,
+    340
+   ],
+   [
+    450,
+    400
+   ],
+   [
+    620,
+    480
+   ],
+   [
+    710,
+    570
+   ],
+   [
+    780,
+    650
+   ],
+   [
+    820,
+    720
+   ],
+   [
+    830,
+    760
+   ],
+   [
+    850,
+    835
+   ],
+   [
+    905,
+    890
+   ],
+   [
+    980,
+    910
+   ],
+   [
+    1055,
+    890
+   ],
+   [
+    1110,
+    835
+   ],
+   [
+    1130,
+    760
+   ],
+   [
+    1130,
+    640
+   ],
+   [
+    1130,
+    520
+   ],
+   [
+    1150,
+    445
+   ],
+   [
+    1205,
+    390
+   ],
+   [
+    1280,
+    370
+   ],
+   [
+    1355,
+    390
+   ],
+   [
+    1410,
+    445
+   ],
+   [
+    1430,
+    520
+   ],
+   [
+    1430,
+    640
+   ],
+   [
+    1440,
+    730
+   ],
+   [
+    1475,
+    810
+   ],
+   [
+    1540,
+    865
+   ],
+   [
+    1620,
+    885
+   ],
+   [
+    1705,
+    855
+   ],
+   [
+    1780,
+    805
+   ],
+   [
+    1880,
+    760
+   ]
+  ]
+ },
+ "arazi": [
+  {
+   "ad": "orman_ust",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     -240
+    ],
+    [
+     2304,
+     -240
+    ],
+    [
+     2304,
+     30
+    ],
+    [
+     1700,
+     70
+    ],
+    [
+     1450,
+     80
+    ],
+    [
+     1200,
+     50
+    ],
+    [
+     900,
+     70
+    ],
+    [
+     500,
+     60
+    ],
+    [
+     200,
+     80
+    ],
+    [
+     0,
+     60
+    ]
+   ],
+   "renk": [
+    34,
+    70,
+    40
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "orman_alt",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     985
+    ],
+    [
+     500,
+     975
+    ],
+    [
+     1000,
+     995
+    ],
+    [
+     1500,
+     985
+    ],
+    [
+     1900,
+     995
+    ],
+    [
+     2304,
+     985
+    ],
+    [
+     2304,
+     1296
+    ],
+    [
+     0,
+     1296
+    ]
+   ],
+   "renk": [
+    34,
+    70,
+    40
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kale_tepesi_dis_sur",
+   "tip": "poly",
+   "nokta": [
+    [
+     1960,
+     100
+    ],
+    [
+     2304,
+     100
+    ],
+    [
+     2304,
+     985
+    ],
+    [
+     2000,
+     985
+    ],
+    [
+     2030,
+     700
+    ],
+    [
+     1960,
+     420
+    ]
+   ],
+   "renk": [
+    110,
+    100,
+    105
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "labirent_ust",
+   "tip": "rect",
+   "nokta": [
+    1000,
+    90,
+    1330,
+    200
+   ],
+   "renk": [
+    28,
+    90,
+    45
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "harabe_kapi_kulesi",
+   "tip": "elips",
+   "nokta": [
+    550,
+    805,
+    110,
+    70
+   ],
+   "renk": [
+    110,
+    105,
+    100
+   ],
+   "engel": "kacin"
+  }
+ ],
+ "arazi_en": "the walled overgrown royal garden terraces below the North Keep, rolling hillside: dark pine and cypress forest fills the top edge and the bottom edge; in the upper middle a clipped hedge maze (calm dark green block, plates avoid it); in the lower left the ruined outer gatehouse of the keep (a tumbled stone gate tower on a low rise) beside the old garden wall; the open lawns and rose terraces inside the road's bends are calm ground where the tower plates go; a broken stone fountain stands on the lawn left of the road's lowest curve. Right third: the keep's rise and courtyard at the foot of which the road arrives. ONE continuous road, no junctions, no crossings.",
+ "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (upper-middle height), runs south-east down the garden slope, sweeps through the low ground at the bottom in a long soft curve, climbs back north over a rise in the right-centre, comes down its far side and runs east along the bottom lawn to the courtyard on the right; no junctions, no forks, no crossings",
+ "tam": {
+  "odak": [
+   420,
+   740,
+   680,
+   870
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": "hasar",
+  "an_tr": "gün batımı, kale geri alınırken (ilk ziyaret)",
+  "an_en": "golden sunset, long warm light, smoke on the horizon",
+  "an_en_kisa": "a warm sunset over a battered keep and its overgrown gardens, the dead banners coming down, hopeful but weary",
+  "yer_en": "North Keep",
+  "hikaye_en": "The day the North Keep is retaken: the keep that fell in the winter lies battered but its walls stand, and its overgrown royal gardens run down the slope below it at sunset. The Bone King's dead banners still hang on the ruined outer gatehouse, black pennants being cut down, while Aldric's blue-and-gold banner is raised on the broken wall beside them. Wrecked siege engines and cold campfires of the dead army lie scattered over the lawns; battering rams are coming up the garden road and the new shields are on the soldiers' backs.",
+  "odak_en": "the RUINED OUTER GATEHOUSE of the North Keep on its low rise (lower left of the centre): a tumbled stone gate tower with the Bone King's black dead banners hanging in rags and a blue-and-gold banner just being raised on the broken wall beside them, the last sun lighting it. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Kuzey Kalesi'nin yıkık dış kapı kulesi: paçavra ölü sancaklar, hemen yanında yeni kaldırılan mavi-altın sancak, batan güneş ışığı.",
+  "ikincil_en": [
+   "WRECKED SIEGE ENGINES of the dead army on the lawns near the road bend: a broken ram frame and a toppled siege tower, smoking embers, no gore.",
+   "BATTERING RAMS on the garden road far at the left, small, coming up in a line (the wave to come), with a few new round shields stacked beside the road.",
+   "THE OVERGROWN ROYAL GARDEN: clipped hedge maze block in the upper middle, a cracked stone fountain and rose arbors gone wild between the lawns."
+  ],
+  "ikincil_tr": [
+   "ölü ordunun kırık kuşatma makineleri, tüten közler (yol dönemecinde)",
+   "soldaki bahçe yolunda sıralanan koçbaşları ve yol kenarında yeni kalkanlar",
+   "yabanıllaşmış kraliyet bahçesi: budanmış çit labirent, çatlak çeşme, vahşi gül çardakları"
+  ],
+  "ozet_tr": "Kuzey Kalesi: gün batımı, kale geri alınıyor. Odak: yıkık dış kapı kulesi (ölü sancaklar inerken mavi-altın sancak kalkıyor). İkincil: kırık kuşatma makineleri ve közler, koçbaşı hattı, yabanıllaşmış kraliyet bahçesi (labirent, çeşme). Yol soldan girer, bahçe yamacından alta iner, sağ ortada yükselip kaleye iner. Kale = Kuzey Kalesi (G10; hasarlı sprite, sur ayakta).",
+  "tek_cumle_tr": "Kuzey Kalesi geri alınıyor: ölü sancaklar iniyor, Aldric'in sancağı kırık surda kalkıyor, koçbaşları geliyor.",
+  "isik_en": "One warm low sun from the UPPER LEFT, long soft shadows falling to the lower right (the same as the castle sprite).",
+  "video_en": [
+   "the blue-and-gold banner and the black rags flutter on the gatehouse",
+   "embers glow and thin smoke rises from the wrecked siege engines",
+   "sun rays and warm haze drift across the lawns",
+   "rose petals and leaves drift in the breeze",
+   "a few crows cross the sunset sky"
+  ],
+  "video_tr": [
+   "kapı kulesinde sancak ve paçavralar dalgalanır",
+   "kırık makinelerden köz ve duman",
+   "güneş huzmeleri, sıcak pus",
+   "gül yaprakları rüzgârda",
+   "gün batımında birkaç karga"
+  ]
+ },
+ "donus": {
+  "odak": [
+   420,
+   740,
+   680,
+   870
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "kale_hava": "gece",
+  "an_tr": "gece yarısı, ikinci kuşatma",
+  "an_en": "midnight, cold moonlight with torch glow",
+  "an_en_kisa": "a moonlit midnight garden under siege, torchlit and tense, the second siege from two roads",
+  "yer_en": "Royal Gardens",
+  "hikaye_en": "The same slope at midnight, as the Bone King goes for Aldric's back: the Royal Gardens of the North Keep under a cold moon, the hedge maze black and the roses grey. The retaken keep is besieged a second time from two roads: along the old garden road, and down a new second road that comes out of the hedge maze in the upper middle, a column of dead torches winding between the clipped hedges, and joins the old road at the top of the rise. Aldric holds his grandfather's walls and will not lose them twice; the cracked fountain glows with a faint dragon-forge light set beside the archers.",
+  "odak_en": "the CRACKED ROYAL FOUNTAIN and ruined gatehouse of the garden court (lower left of the centre) in cold moonlight: a pale moonbeam on the broken fountain basin, the gatehouse's blue-and-gold banner held high beside it, the warm glow of a dragon forge nearby. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Çatlak kraliyet çeşmesi ve yıkık kapı kulesi: soğuk ay huzmesi, yanında yüksekte tutulan sancak, yakında ejder ocağının sıcak parıltısı.",
+  "ikincil_en": [
+   "THE HEDGE MAZE in the upper middle: tall black clipped hedges, a column of dead torches (pale blue-green flames) winding out of it - the second road.",
+   "THE GARDEN'S OLD ROAD with the wrecks of the first siege under moonlight: a broken ram frame, cold campfire ash (the earlier retaking).",
+   "ROSE ARBORS and statues turned grey and silver by the moon, drifting petals, a few torches on the keep wall at the right."
+  ],
+  "ikincil_tr": [
+   "üst ortadaki çit labirent: siyah budanmış çitler, içinden kıvrılan soluk meşale hattı (ikinci yol)",
+   "bahçenin eski yolunda önceki kuşatmanın enkazı: kırık koçbaşı iskeleti, soğuk kül",
+   "aya gümüşleşen gül çardakları ve heykeller, uçuşan yapraklar; sağda surda birkaç meşale"
+  ],
+  "ozet_tr": "Kraliyet Bahçeleri: aynı yamaç, gece yarısı, ikinci kuşatma. Odak: çatlak çeşme + yıkık kapı kulesi (ay huzmesi, yüksekte sancak). İkincil: çit labirentten çıkan ölü meşale hattı (yeni yol kolu), eski bahçe yolundaki ilk kuşatma enkazı, gümüşleşen güller. YENİ KOL (G8e): ikinci kol labirentten (üst orta) girer, yükselişin tepesinde ana yola katılır. Arazi ilk ziyaretle AYNI. Kale = Kuzey Kalesi (gece).",
+  "tek_cumle_tr": "Kuzey Kalesi gece yarısı iki yoldan kuşatılıyor: bu kez ölü meşaleler çit labirentten de iniyor.",
+  "isik_en": "One soft cold moonlight from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle sprite); warm light only at torches and the forge.",
+  "video_en": [
+   "a pale moonbeam shimmers on the fountain and clouds drift over the moon",
+   "the dead torch line in the hedge maze flickers",
+   "the banner and rose petals flutter",
+   "thin ground mist creeps across the garden",
+   "embers pulse at the forge"
+  ],
+  "video_tr": [
+   "çeşmede ay ışığı, bulut akışı",
+   "labirentte ölü meşaleler titrer",
+   "sancak ve gül yaprakları dalgalanır",
+   "bahçede alçak sis",
+   "ocakta köz parıltısı"
+  ],
+  "kollar_ek": {
+   "ust": {
+    "bas": [
+     [
+      -100,
+      140
+     ],
+     [
+      300,
+      165
+     ],
+     [
+      700,
+      195
+     ],
+     [
+      1000,
+      215
+     ],
+     [
+      1130,
+      265
+     ],
+     [
+      1230,
+      325
+     ]
+    ],
+    "katil": 19
+   }
+  },
+  "yasak_daire": [
+   [
+    1291,
+    356,
+    252
+   ]
+  ]
+ },
+ "sablon": "I",
+ "kale_konum": "sag orta",
+ "giris": "sol-ust (tam), + ust kol (donus)",
+ "plaka_marj": 116,
+ "plaka_marj_x": 116,
+ "bant_zorunlu": true,
+ "yuva_tohum_say": 6,
+ "yuva_cv_min": 0.085
+}

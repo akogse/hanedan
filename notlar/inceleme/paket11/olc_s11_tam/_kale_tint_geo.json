@@ -1,0 +1,32 @@
+[
+ {
+  "sid": 21,
+  "hava": null,
+  "img": "tablo_stage11_tam",
+  "kaleHavaTB": "__yok",
+  "kaleTexKey": "kale_buyuk",
+  "ayna": false,
+  "tint": 16777215,
+  "isTint": false,
+  "kaleTintTB": null,
+  "G": {
+   "x": -288,
+   "y": -240,
+   "w": 2880,
+   "h": 1536
+  },
+  "tex": [
+   3072,
+   1638
+  ],
+  "bounds": [
+   1898.4,
+   350.40000000000003,
+   440,
+   439.99999999999994
+  ],
+  "dispW": 439.99999999999994,
+  "dispH": 439.99999999999994,
+  "bolum": 21
+ }
+]

@@ -1,0 +1,54 @@
+{
+ "844x390": {
+  "q": {
+   "maxTex": null,
+   "parca": [
+    "tablo_stage1_tam_e_a",
+    "tablo_stage1_tam_e_b"
+   ],
+   "dokuPx": [
+    [
+     2432,
+     3264
+    ],
+    [
+     2464,
+     3264
+    ]
+   ],
+   "sx": 419.1952614379084,
+   "zoom": 0.636437908496732,
+   "gl": 2
+  },
+  "dikis_x": 419,
+  "dikis_sutun_fark": 11.58,
+  "komsu_medyan": 10.48,
+  "hata": []
+ },
+ "1050x450": {
+  "q": {
+   "maxTex": null,
+   "parca": [
+    "tablo_stage1_tam_e_a",
+    "tablo_stage1_tam_e_b"
+   ],
+   "dokuPx": [
+    [
+     2432,
+     3264
+    ],
+    [
+     2464,
+     3264
+    ]
+   ],
+   "sx": 521.5686274509804,
+   "zoom": 0.6862745098039216,
+   "gl": 2
+  },
+  "dikis_x": 522,
+  "dikis_sutun_fark": 9.82,
+  "komsu_medyan": 9.49,
+  "hata": []
+ }
+}

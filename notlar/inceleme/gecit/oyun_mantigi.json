@@ -1,0 +1,89 @@
+{
+ "ham": {
+  "1": {
+   "bitti": true,
+   "sure": 36,
+   "bitis_sayisi": 1,
+   "dalga": 2,
+   "kale": 22,
+   "sonuc": {
+    "v": true,
+    "y": 3,
+    "p": 100
+   }
+  },
+  "3": {
+   "bitti": true,
+   "sure": 49,
+   "bitis_sayisi": 1,
+   "dalga": 3,
+   "kale": 23,
+   "sonuc": {
+    "v": true,
+    "y": 3,
+    "p": 100
+   }
+  },
+  "5": {
+   "bitti": true,
+   "sure": 72,
+   "bitis_sayisi": 1,
+   "dalga": 4,
+   "kale": 18,
+   "sonuc": {
+    "v": true,
+    "y": 2,
+    "p": 78
+   }
+  },
+  "9": {
+   "bitti": true,
+   "sure": 44,
+   "bitis_sayisi": 1,
+   "dalga": 1,
+   "kale": 0,
+   "sonuc": {
+    "v": false,
+    "y": 0,
+    "p": 0
+   }
+  },
+  "16": {
+   "bitti": true,
+   "sure": 106,
+   "bitis_sayisi": 1,
+   "dalga": 3,
+   "kale": 0,
+   "sonuc": {
+    "v": false,
+    "y": 0,
+    "p": 0
+   }
+  },
+  "24": {
+   "bitti": true,
+   "sure": 76,
+   "bitis_sayisi": 1,
+   "dalga": 2,
+   "kale": 0,
+   "sonuc": {
+    "v": false,
+    "y": 0,
+    "p": 0
+   }
+  },
+  "32": {
+   "bitti": true,
+   "sure": 66,
+   "bitis_sayisi": 1,
+   "dalga": 2,
+   "kale": 0,
+   "sonuc": {
+    "v": false,
+    "y": 0,
+    "p": 0
+   }
+  }
+ },
+ "sorun": []
+}

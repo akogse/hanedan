@@ -1,0 +1,42 @@
+# N167-3: ambiyans videolarını H.264 mp4'e kodlar (iOS webm/VP9'u güvenilir oynatmaz; tek biçim mp4). Depo geçmişine YAZMAZ.
+# Kaynak mp4'ler paket11a-gelen dalındadır; çıktı geçmişsiz amb-cikti dalına konur (çalışan hesap git fetch ile alır).
+name: amb_uret
+on:
+  push:
+    branches: [amb-tetik]
+permissions:
+  contents: write
+jobs:
+  kodla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@v4
+        with:
+          ref: paket11a-gelen
+          path: gelen
+      - name: Kaynakları al
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/ham
+          cp gelen/paket11a_gelen/amb_*.mp4 /tmp/ham/
+          ls -l /tmp/ham
+          (command -v ffmpeg >/dev/null) || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
+          ffmpeg -version > /tmp/ffv.txt
+          ffmpeg -hide_banner -encoders 2>/dev/null | grep -c libx264 || true
+      - name: Kodla ve döngü dikişini doğrula
+        run: |
+          set -euo pipefail
+          pip install opencv-python-headless numpy
+          python araclar/amb_mp4.py /tmp/ham cikti
+      - name: Çıktıyı geçmişsiz amb-cikti dalına yaz
+        run: |
+          set -euo pipefail
+          cd cikti
+          git init -q -b amb-cikti
+          git config user.name "amb-bot"; git config user.email "amb-bot@users.noreply.github.com"
+          git add -A && git commit -qm "amb_uret çıktısı (${{ github.run_id }})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" amb-cikti

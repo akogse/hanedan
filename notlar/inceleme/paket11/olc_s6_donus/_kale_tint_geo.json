@@ -1,0 +1,32 @@
+[
+ {
+  "sid": 12,
+  "hava": "kis",
+  "img": "tablo_stage6_donus_boyali",
+  "kaleHavaTB": "__yok",
+  "kaleTexKey": "kale_buyuk_kis",
+  "ayna": false,
+  "tint": 12568008,
+  "isTint": true,
+  "kaleTintTB": 12568008,
+  "G": {
+   "x": -288,
+   "y": -432,
+   "w": 2880,
+   "h": 1920
+  },
+  "tex": [
+   3072,
+   1638
+  ],
+  "bounds": [
+   2142.4,
+   228.40000000000003,
+   440,
+   439.99999999999994
+  ],
+  "dispW": 439.99999999999994,
+  "dispH": 439.99999999999994,
+  "bolum": 12
+ }
+]

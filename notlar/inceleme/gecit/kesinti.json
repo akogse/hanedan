@@ -1,0 +1,152 @@
+{
+ "ham": {
+  "dondur_5sn": {
+   "once": {
+    "t": 22.22,
+    "dalga": 0,
+    "kale": 99,
+    "dusman": 5,
+    "yol": 313,
+    "toplamYol": 833,
+    "altin": 330,
+    "duraklat": false,
+    "modal": false,
+    "ses": "running"
+   },
+   "hemen": {
+    "t": 27.54,
+    "dalga": 0,
+    "kale": 99,
+    "dusman": 5,
+    "yol": 326,
+    "toplamYol": 898,
+    "altin": 330,
+    "duraklat": false,
+    "modal": false,
+    "ses": "running"
+   },
+   "sonra": {
+    "t": 29.55,
+    "dalga": 0,
+    "kale": 99,
+    "dusman": 5,
+    "yol": 405,
+    "toplamYol": 1293,
+    "altin": 330,
+    "duraklat": false,
+    "modal": false,
+    "ses": "running"
+   },
+   "hata": []
+  },
+  "dondur_20sn": {
+   "once": {
+    "t": 22.05,
+    "dalga": 0,
+    "kale": 99,
+    "dusman": 5,
+    "yol": 313,
+    "toplamYol": 833,
+    "altin": 330,
+    "duraklat": false,
+    "modal": false,
+    "ses": "running"
+   },
+   "hemen": {
+    "t": 42.36,
+    "dalga": 0,
+    "kale": 99,
+    "dusman": 5,
+    "yol": 326,
+    "toplamYol": 898,
+    "altin": 330,
+    "duraklat": false,
+    "modal": false,
+    "ses": "running"
+   },
+   "sonra": {
+    "t": 44.37,
+    "dalga": 0,
+    "kale": 99,
+    "dusman": 5,
+    "yol": 405,
+    "toplamYol": 1293,
+    "altin": 330,
+    "duraklat": false,
+    "modal": false,
+    "ses": "running"
+   },
+   "hata": []
+  },
+  "gizle": {
+   "once": {
+    "t": 21.94,
+    "dalga": 0,
+    "kale": 99,
+    "dusman": 5,
+    "yol": 313,
+    "toplamYol": 833,
+    "altin": 330,
+    "duraklat": false,
+    "modal": false,
+    "ses": "running"
+   },
+   "gizli": {
+    "t": 23.51,
+    "dalga": 0,
+    "kale": 99,
+    "dusman": 5,
+    "yol": 313,
+    "toplamYol": 833,
+    "altin": 330,
+    "duraklat": true,
+    "modal": true,
+    "ses": "running"
+   },
+   "sonra": {
+    "t": 26.52,
+    "dalga": 0,
+    "kale": 99,
+    "dusman": 5,
+    "yol": 313,
+    "toplamYol": 833,
+    "altin": 330,
+    "duraklat": true,
+    "modal": true,
+    "ses": "running"
+   }
+  },
+  "yon": {
+   "once": {
+    "t": 21.79,
+    "dalga": 0,
+    "kale": 99,
+    "dusman": 5,
+    "yol": 313,
+    "toplamYol": 830,
+    "altin": 330,
+    "duraklat": false,
+    "modal": false,
+    "ses": "running"
+   },
+   "sonra": {
+    "t": 27.87,
+    "dalga": 0,
+    "kale": 99,
+    "dusman": 5,
+    "yol": 551,
+    "toplamYol": 2019,
+    "altin": 330,
+    "duraklat": false,
+    "modal": false,
+    "ses": "running"
+   },
+   "tuval": [
+    932,
+    430
+   ],
+   "hata": []
+  }
+ },
+ "sorun": []
+}

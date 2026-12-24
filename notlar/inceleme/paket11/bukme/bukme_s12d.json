@@ -1,0 +1,143 @@
+{
+ "video": "vs2t/harita12_donus.mp4",
+ "resim": "vs2t/z_s12d/1_baslangic_karesi.png",
+ "esik_px": 0.9,
+ "kenar_esik": 0.06,
+ "hucre_px": 48,
+ "kenarli_hucre": 775,
+ "ihlal_hucre": 130,
+ "ihlal_orani": 0.1677,
+ "akis_p90_maks_kenarli": 6.646,
+ "akis_p90_ort_kenarli": 0.512,
+ "kutular": [
+  {
+   "x": 432,
+   "y": 48,
+   "w": 1056,
+   "h": 336,
+   "hucre": 70,
+   "akis_maks_px": 6.65
+  },
+  {
+   "x": 0,
+   "y": 144,
+   "w": 240,
+   "h": 144,
+   "hucre": 7,
+   "akis_maks_px": 1.79
+  },
+  {
+   "x": 1632,
+   "y": 960,
+   "w": 192,
+   "h": 192,
+   "hucre": 5,
+   "akis_maks_px": 1.27
+  },
+  {
+   "x": 1200,
+   "y": 0,
+   "w": 144,
+   "h": 96,
+   "hucre": 4,
+   "akis_maks_px": 1.38
+  },
+  {
+   "x": 144,
+   "y": 1104,
+   "w": 144,
+   "h": 96,
+   "hucre": 4,
+   "akis_maks_px": 1.63
+  },
+  {
+   "x": 1536,
+   "y": 1104,
+   "w": 144,
+   "h": 144,
+   "hucre": 4,
+   "akis_maks_px": 1.11
+  },
+  {
+   "x": 480,
+   "y": 1152,
+   "w": 144,
+   "h": 96,
+   "hucre": 4,
+   "akis_maks_px": 2.1
+  },
+  {
+   "x": 1776,
+   "y": 192,
+   "w": 96,
+   "h": 96,
+   "hucre": 3,
+   "akis_maks_px": 1.13
+  },
+  {
+   "x": 1104,
+   "y": 1104,
+   "w": 144,
+   "h": 96,
+   "hucre": 3,
+   "akis_maks_px": 1.35
+  },
+  {
+   "x": 96,
+   "y": 288,
+   "w": 96,
+   "h": 48,
+   "hucre": 2,
+   "akis_maks_px": 1.05
+  },
+  {
+   "x": 1584,
+   "y": 288,
+   "w": 48,
+   "h": 96,
+   "hucre": 2,
+   "akis_maks_px": 3.64
+  },
+  {
+   "x": 0,
+   "y": 432,
+   "w": 48,
+   "h": 96,
+   "hucre": 2,
+   "akis_maks_px": 2.16
+  },
+  {
+   "x": 1200,
+   "y": 960,
+   "w": 96,
+   "h": 96,
+   "hucre": 2,
+   "akis_maks_px": 1.12
+  },
+  {
+   "x": 0,
+   "y": 1056,
+   "w": 96,
+   "h": 96,
+   "hucre": 2,
+   "akis_maks_px": 1.19
+  },
+  {
+   "x": 336,
+   "y": 1152,
+   "w": 96,
+   "h": 48,
+   "hucre": 2,
+   "akis_maks_px": 1.31
+  },
+  {
+   "x": 816,
+   "y": 1200,
+   "w": 96,
+   "h": 48,
+   "hucre": 2,
+   "akis_maks_px": 1.07
+  }
+ ],
+ "durum": "BUKME IHLALI"
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "sid": 24,
+  "hava": "kis",
+  "img": "tablo_stage12_donus",
+  "kaleHavaTB": "__yok",
+  "kaleTexKey": "kale_buyuk_kis",
+  "ayna": false,
+  "tint": 15133682,
+  "isTint": true,
+  "kaleTintTB": 15133682,
+  "G": {
+   "x": -0.0,
+   "y": -240,
+   "w": 2304,
+   "h": 1536
+  },
+  "tex": [
+   3072,
+   2048
+  ],
+  "bounds": [
+   1877.4,
+   369.40000000000003,
+   440,
+   439.99999999999994
+  ],
+  "dispW": 439.99999999999994,
+  "dispH": 439.99999999999994,
+  "bolum": 24
+ }
+]

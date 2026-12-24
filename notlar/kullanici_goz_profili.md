@@ -72,6 +72,7 @@ Kusurları kullanıcı tek tek söylemek zorunda kalmayacak. Oyun bir pencerede 
 
 ## Nasıl kullanılır
 1. Ekranı aç, önce 1 saniye "ilk bakış": göze batan ilk şey ne? (Kullanıcı tam böyle bakar.)
+   (N154 sınaması: iki bağımsız göz P14 olmadan 6 ekranda derinlik/yapıştırılmış kusurunu YAKALAMADI; "ilk bakış"ta P14 sorusu ayrıca, açıkça sorulur: düz baskı mı, yapıştırılmış mı?)
 2. P1–P11'i sırayla uygula.
 3. Bulgu: ekran | P no | ne | öneri | tür (kod/görsel/animasyon/ses).
 4. Kod olanı düzelt; görsel/animasyon olanı `notlar/oneriler.md`'ye "Paket 10" etiketiyle yaz (inceleyen ZIP'e koyar).
@@ -136,3 +137,19 @@ T29 Hukuk ve lisans: yazı tipleri, sesler, müzik (ElevenLabs ticari koşullar�
 T30 Yayın sonrası görünürlük: çökme/hata kaydı yayında da görülebiliyor mu (şu an yok: oyuncunun yaşadığı hatayı hiç bilmeyeceğiz), kaydın cihaz değişiminde/silip yüklemede korunması (bulut kayıt yok: ilerleme kaybolur). Bunlar KULLANICI KARARI: seçenekleri ve gizlilik etkisini yaz, uygulama.
 
 YÖNTEM: her sınıf için otomatik denetim (kalite_gecidi.py + kare_izci.py) + oyuncu gibi oynarken göz. Hangi sınıfın hangi ekranda nasıl denetlendiği `notlar/inceleme/kapsam.md` tablosunda; boş hücre = denetlenmemiş = geçit geçmedi.
+
+## Sık kaçan denetimler (kalibrasyon sonrası eklendi; her ekranda ayrı ayrı yap)
+- **Yuvaya oturma:** kule, yapı, kahraman, rozet kendi taban/yuva dairesinin tam ortasında mı? Her birini 1:1 kırpıp taban merkeziyle karşılaştır (10 px kayma bile kusur).
+- **Yazı sanata ait mi:** yazı ve rakamlar plakaya işlenmiş gibi mi (kabartma, mürekkep, ışık yönü), yoksa üstüne yapıştırılmış düz dolgu + aynı kalın kontur mu? Her rol için sor.
+- **Düğme ve sekme derinliği:** plaka hacimli mi (cam/metal ışığı, gölge, kenar pahı) yoksa düz boyanmış renk alanı mı? Süslü çerçevenin içindeki düz mavi/kırmızı yüzey kusurdur.
+- **Harita mantığı:** her yol kesintisiz olarak kalenin kapısına/köprü ayağına ulaşıyor mu? Başlangıçtan kapıya parmakla izle; arada çimen, su, boşluk kalıyorsa kusur.
+- **Yüzey testi (her düğme ve sekme için zorunlu):** yüzün ortasından 4 kat büyütülmüş kırpık al; ışık yansıması, ton geçişi, doku ya da kabarıklık yoksa (tek renk ya da neredeyse tek renk alan) bunu AYRI bir bulgu olarak "düz boyalı yüz" diye yaz; hizalama ve yazı bulguları bunun yerine geçmez.
+- **Yüzey/yuva testi — yazı yuvası (N151; yazı veya rakam taşıyan HER plaka, hap, rozet, kurdele, sekme, fiyat plakası, HUD yuvası için zorunlu):** yazının yanındaki iç yuvayı 1:1 kırp ve üç şeyi ayrı ayrı ölç/yaz: (a) yazı yuvadan büyük mü: harf yüksekliği yuva iç yüksekliğinin %70'inden fazlaysa, ya da soldaki/sağdaki boşluk yuva genişliğinin %8'inden azsa, ya da yazı yuvanın kenarına/çerçevesine değiyor veya dışına taşıyorsa = 'yazı yuvaya sığmıyor' bulgusu; (b) yuvanın içinde boşluk var mı: yazı bir yana yaslı, ikon ile yazı sıkışık/bitişik, yazının bir ucu kesik ya da yuvanın diğer yarısı boş ise = 'yuva içi dengesiz' bulgusu (örn. 'İzle' kesik, '11 DALGA' kenara değiyor); (c) plakasız sayı var mı: kaynak/fiyat/miktar sayısı (örn. 1.000.010, 20 Mn) bir plaka/yuva bileşeninin içinde değil, havada duruyorsa = 'plakasız sayı' bulgusu. 'Yazı iyi okunuyor' bu üçünün yerine geçmez; her biri ayrı bulgu satırıdır.
+
+## P14 — Düz baskı gibi mi, resimler yapıştırılmış gibi mi? (N154/N155, kullanıcı gözlemi 22 Ara)
+Kullanıcı: "ekranlar A4 kâğıda basılmış gibi; içteki resimler Paint'le kesilip yapıştırılmış gibi, rödaj yok." Her ekranda şunları sor:
+1. **Düz baskı mı (aynı düzlem, gölge/derinlik yok)?** Ölçülebilir ipuçları: (a) panelin alt/sağ kenarından 10-60 piksel ötede parlaklık profili düz mü (gölge geçişi yok = kusur; panel altı gölge ≥%15 koyulaşma ve yumuşak eğim beklenir); (b) arka plan Laplace-varyans/ortalama² oranı perdesiz kareye göre düşmüyorsa arka plan netliği korunuyor (bulanık değil); yalnız karartma = kusur; (c) panel içi yüzey tek ton mu (merkez ile köşe parlaklık farkı <%10 = ışık/vinyet yok); (d) hiçbir canlı ayrıntı (dalgalanma, titreme, toz, parıltı) yok, iki ardışık kare arası fark sıfır.
+2. **Resimler yapıştırılmış gibi mi (çıplak dikdörtgen, rödajsız kenar)?** İpuçları: resim kenarında 1-2 piksellik keskin geçiş (kenar boyunca parlaklık sıçraması >%30, yumuşak geçiş yok); resim ile çerçeve arasında iç gölge/koyulaşma yok; figür zemine basmıyor (ayağın altında gölge yok); iç içe resim ve plaka aynı ışık yönünü almıyor; harita düğümleri aynı boy ve gölgesiz.
+Tam ekran kareyi 1:1 kırp: resim kenarını, paneli ve altını ayrı bak. Bulgu P14 + (a/b/c/d) ya da 2 ile yazılır. Ölçüt cümlesi (N155): "Bu ekran oyunun dünyasının içinde mi, yoksa dünyanın üstüne konmuş bir form mu?" — ikincisiyse KIRMIZI.
+
+- **Yakınlaştırma uçları (N177/N178; her savaş ekran sınıfı için ZORUNLU, 3 durum: en uzak, varsayılan, en yakın):** savaş ekranında iki parmakla en uzağa ve en yakına getirilmiş kareye bak. (a) En uzak: harita kenarının dışında aynalı/gerilmiş/karartılmış şerit, dikey çizgi veya ızgara, baş aşağı sarkan dağ/ağaç var mı; çıkarsa BULGU (ölçüt: harita dışı piksel 0, ya da düz tek renk geçici zemin işaretli). (b) En yakın: sanat 1:1 kırpıkta bulanık/pikselli mi (doku 1:1 ölçeğinden fazla büyütülmüş mü), kale/kule HUD ile çakışıyor ya da kenardan kesik mi. (c) Varsayılan: oyun alanı (yol girişi, kule yuvaları, kale kapısı) üst-alt menüden kesik mi. Ölçüm: `python araclar/zoom_olcum.py <bölümler> <sınıflar> --kare`.

@@ -1,0 +1,180 @@
+# Video kodlama/boyut deneyi (N228 video-bağlama kolu): ham ChatGPT videosunu resim+maskeyle birleştirir (araclar/video_birlestir.py),
+# H.264 (iOS, N167), H.265 ve AV1 (Android) varyantlarını üretir, boyut tablosunu yazar. Çıktı main'e DEĞİL, 'video-kodlandi' dalına gider.
+# Tetik: video-tetik dalına push (gh yoksa da çalışır) ya da elle workflow_dispatch. Yerel makineye hiçbir şey indirilmez: runner kendi ortamında apt ile ffmpeg kurar.
+name: video_kodla
+on:
+  workflow_dispatch:
+  push:
+    branches: [video-tetik]
+permissions:
+  contents: write
+jobs:
+  kodla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ffmpeg ve opencv
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ffmpeg -hide_banner -encoders 2>/dev/null | grep -E "libx264|libx265|libsvtav1|libaom-av1" || true
+          pip install opencv-python-headless numpy scipy
+      - name: Girdi (ham video paket11c1-gelen dalında, resim+maske bu dalda notlar/inceleme/paket11/s2t_video/)
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin paket11c1-gelen
+          mkdir -p /tmp/g cikti kare
+          git show FETCH_HEAD:notlar/inceleme/paket11/gelen/video/harita02_tam.mp4 > /tmp/g/ham.mp4
+          ls -l /tmp/g
+      - name: Birleştir + H.264 (N167 aracı) + kare dizisi
+        if: false
+        run: |
+          set -euo pipefail
+          D=notlar/inceleme/paket11/s2t_video
+          python -X utf8 -E araclar/video_birlestir.py /tmp/g/ham.mp4 $D/1_baslangic_karesi.png $D/2_maske.png cikti/s2t_arac_h264.mp4 \
+            --sure 8 --fps 30 --hedef-kb 3000 --yumusat 40 --oyun-maske cikti/tablo_stage2_tam_maske.png --kare-dizini kare > cikti/birlestir_log.txt 2>&1 || echo "birlestir cikis kodu $? (3 = uyari)"; tail -25 cikti/birlestir_log.txt
+          ls -l cikti; ls kare | wc -l
+      - name: Varyantlar (kare dizisinden, 30 fps, 1536x1024)
+        if: false
+        run: |
+          set +e
+          F="-framerate 30 -i kare/k_%04d.png -an -pix_fmt yuv420p -movflags +faststart"
+          for crf in 24 26 28; do
+            ffmpeg -v error -y $F -c:v libx264 -preset slow -crf $crf -profile:v high -level 4.0 cikti/h264_crf$crf.mp4 2>>cikti/log.txt || echo "h264 crf$crf basarisiz" >> cikti/log.txt
+          done
+          for crf in 26 28 30; do
+            ffmpeg -v error -y $F -c:v libx265 -preset slow -crf $crf -tag:v hvc1 cikti/h265_crf$crf.mp4 2>>cikti/log.txt || echo "h265 crf$crf basarisiz" >> cikti/log.txt
+          done
+          for crf in 34 40; do
+            ffmpeg -v error -y $F -c:v libsvtav1 -preset 6 -crf $crf cikti/av1_crf$crf.mp4 2>>cikti/log.txt || echo "av1 crf$crf basarisiz" >> cikti/log.txt
+          done
+          for f in cikti/*.mp4; do ffprobe -v error -show_entries stream=codec_name,profile,width,height,r_frame_rate,nb_frames -of csv=p=0 $f | sed "s|^|$(basename $f): |" >> cikti/log.txt; done
+          python3 -c "import glob,os; print('| dosya | MB |\n|---|---|'); [print('| %s | %.2f |' % (os.path.basename(f), os.path.getsize(f)/1048576)) for f in sorted(glob.glob('cikti/*.mp4'))]" | tee cikti/boyut_tablosu.md
+          cat cikti/log.txt | tail -30
+      - name: s1t (genis 1918x1278) birlestir + varyantlar
+        if: false
+        run: |
+          set +e
+          git show FETCH_HEAD:notlar/inceleme/paket11/gelen/video/harita01_tam.mp4 > /tmp/g/ham1.mp4
+          D=notlar/inceleme/paket11/s1t_video; mkdir -p cikti/s1t kare1
+          python -X utf8 -E araclar/video_birlestir.py /tmp/g/ham1.mp4 $D/1_baslangic_karesi.png $D/2_maske.png cikti/s1t/s1t_arac_h264.mp4 \
+            --sure 8 --fps 30 --hedef-kb 3000 --yumusat 40 --oyun-maske cikti/s1t/tablo_stage1_tam_maske.png --kare-dizini kare1 > cikti/s1t/birlestir_log.txt 2>&1; tail -25 cikti/s1t/birlestir_log.txt
+          F="-framerate 30 -i kare1/k_%04d.png -an -pix_fmt yuv420p -movflags +faststart"
+          for crf in 24 26 28; do ffmpeg -v error -y $F -c:v libx264 -preset slow -crf $crf -profile:v high -level 4.2 cikti/s1t/h264_crf$crf.mp4 2>>cikti/s1t/log.txt; done
+          for crf in 26 28 30; do ffmpeg -v error -y $F -c:v libx265 -preset slow -crf $crf -tag:v hvc1 cikti/s1t/h265_crf$crf.mp4 2>>cikti/s1t/log.txt; done
+          for crf in 34 40; do ffmpeg -v error -y $F -c:v libsvtav1 -preset 6 -crf $crf cikti/s1t/av1_crf$crf.mp4 2>>cikti/s1t/log.txt; done
+          python3 -c "import glob,os; print('| dosya | MB |\n|---|---|'); [print('| %s | %.2f |' % (os.path.basename(f), os.path.getsize(f)/1048576)) for f in sorted(glob.glob('cikti/s1t/*.mp4'))]" | tee cikti/s1t/boyut_tablosu.md
+      - name: N232 - 5 video (s3t s4t s10t s12d s13t) birlestir + H.264 araci + varyantlar
+        if: false
+        run: |
+          set +e
+          for g in "s3t harita03_tam tablo_stage3_tam" "s4t harita04_tam tablo_stage4_tam" "s10t harita10_tam tablo_stage10_tam" "s12d harita12_donus tablo_stage12_donus_genis" "s13t harita13_tam tablo_stage13_tam"; do
+            set -- $g; id=$1; ham=$2; oy=$3
+            git show FETCH_HEAD:notlar/inceleme/paket11/gelen/video/$ham.mp4 > /tmp/g/$id.mp4
+            D=notlar/inceleme/paket11/${id}_video; O=cikti/$id; K=kare_$id; mkdir -p $O $K
+            python -X utf8 -E araclar/video_birlestir.py /tmp/g/$id.mp4 $D/1_baslangic_karesi.png $D/2_maske.png $O/${id}_arac_h264.mp4 \
+              --sure 8 --fps 30 --hedef-kb 3000 --yumusat 40 --oyun-maske $O/${oy}_maske.png --kare-dizini $K > $O/birlestir_log.txt 2>&1; echo "$id birlestir cikis $?"; tail -22 $O/birlestir_log.txt
+            F="-framerate 30 -i $K/k_%04d.png -an -pix_fmt yuv420p -movflags +faststart"
+            ffmpeg -v error -y $F -c:v libx264 -preset slow -crf 26 -profile:v high -level 4.2 $O/h264_crf26.mp4 2>>$O/log.txt
+            ffmpeg -v error -y $F -c:v libx265 -preset slow -crf 28 -tag:v hvc1 $O/h265_crf28.mp4 2>>$O/log.txt
+            ffmpeg -v error -y $F -c:v libsvtav1 -preset 6 -crf 34 $O/av1_crf34.mp4 2>>$O/log.txt
+            python3 -c "import glob,os; print('| dosya | MB |\n|---|---|'); [print('| %s | %.2f |' % (os.path.basename(f), os.path.getsize(f)/1048576)) for f in sorted(glob.glob('$O/*.mp4'))]" | tee $O/boyut_tablosu.md
+            rm -rf $K /tmp/g/$id.mp4
+          done
+      - name: N236 - 5 donus videosu (s1d s2d s3d s10d s13d) birlestir + H.264 araci + varyantlar
+        if: false
+        run: |
+          set +e
+          for g in "s1d harita01_donus tablo_stage1_donus_yeni" "s2d harita02_donus tablo_stage2_donus_yeni" "s3d harita03_donus tablo_stage3_donus" "s10d harita10_donus tablo_stage10_donus_yeni" "s13d harita13_donus tablo_stage13_donus_yeni"; do
+            set -- $g; id=$1; ham=$2; oy=$3
+            git show FETCH_HEAD:notlar/inceleme/paket11/gelen/video/$ham.mp4 > /tmp/g/$id.mp4
+            D=notlar/inceleme/paket11/${id}_video; O=cikti/$id; K=kare_$id; mkdir -p $O $K
+            python -X utf8 -E araclar/video_birlestir.py /tmp/g/$id.mp4 $D/1_baslangic_karesi.png $D/2_maske.png $O/${id}_arac_h264.mp4 \
+              --sure 8 --fps 30 --hedef-kb 3000 --yumusat 40 --oyun-maske $O/${oy}_maske.png --kare-dizini $K > $O/birlestir_log.txt 2>&1; echo "$id birlestir cikis $?"; tail -22 $O/birlestir_log.txt
+            F="-framerate 30 -i $K/k_%04d.png -an -pix_fmt yuv420p -movflags +faststart"
+            ffmpeg -v error -y $F -c:v libx264 -preset slow -crf 26 -profile:v high -level 4.2 $O/h264_crf26.mp4 2>>$O/log.txt
+            ffmpeg -v error -y $F -c:v libx265 -preset slow -crf 28 -tag:v hvc1 $O/h265_crf28.mp4 2>>$O/log.txt
+            ffmpeg -v error -y $F -c:v libsvtav1 -preset 6 -crf 34 $O/av1_crf34.mp4 2>>$O/log.txt
+            python3 -c "import glob,os; print('| dosya | MB |\n|---|---|'); [print('| %s | %.2f |' % (os.path.basename(f), os.path.getsize(f)/1048576)) for f in sorted(glob.glob('$O/*.mp4'))]" | tee $O/boyut_tablosu.md
+            rm -rf $K /tmp/g/$id.mp4
+          done
+      - name: N236b - yeni maske (s3t s4t s10t s13t) birlestir + H.264 araci + varyantlar
+        if: false
+        run: |
+          set +e
+          for g in "s3t harita03_tam tablo_stage3_tam_boyali" "s4t harita04_tam tablo_stage4_tam_boyali" "s10t harita10_tam tablo_stage10_tam_boyali" "s13t harita13_tam tablo_stage13_tam_boyali"; do
+            set -- $g; id=$1; ham=$2; oy=$3
+            git show FETCH_HEAD:notlar/inceleme/paket11/gelen/video/$ham.mp4 > /tmp/g/$id.mp4
+            D=notlar/inceleme/paket11/${id}_video; O=cikti/$id; K=kare_$id; mkdir -p $O $K
+            python -X utf8 -E araclar/video_birlestir.py /tmp/g/$id.mp4 $D/1_baslangic_karesi.png $D/2_maske.png $O/${id}_arac_h264.mp4 \
+              --sure 8 --fps 30 --hedef-kb 3000 --yumusat 40 --oyun-maske $O/${oy}_maske.png --kare-dizini $K > $O/birlestir_log.txt 2>&1; echo "$id birlestir cikis $?"; tail -22 $O/birlestir_log.txt
+            F="-framerate 30 -i $K/k_%04d.png -an -pix_fmt yuv420p -movflags +faststart"
+            ffmpeg -v error -y $F -c:v libx264 -preset slow -crf 26 -profile:v high -level 4.2 $O/h264_crf26.mp4 2>>$O/log.txt
+            ffmpeg -v error -y $F -c:v libx265 -preset slow -crf 28 -tag:v hvc1 $O/h265_crf28.mp4 2>>$O/log.txt
+            ffmpeg -v error -y $F -c:v libsvtav1 -preset 6 -crf 34 $O/av1_crf34.mp4 2>>$O/log.txt
+            python3 -c "import glob,os; print('| dosya | MB |\n|---|---|'); [print('| %s | %.2f |' % (os.path.basename(f), os.path.getsize(f)/1048576)) for f in sorted(glob.glob('$O/*.mp4'))]" | tee $O/boyut_tablosu.md
+            rm -rf $K /tmp/g/$id.mp4
+          done
+      - name: N240 - s14t s16t birlestir + H.264 araci + varyantlar
+        if: false
+        run: |
+          set +e
+          for g in "s14t harita14_tam tablo_stage14_tam_boyali" "s16t harita16_tam tablo_stage16_tam_boyali"; do
+            set -- $g; id=$1; ham=$2; oy=$3
+            git show FETCH_HEAD:notlar/inceleme/paket11/gelen/video/$ham.mp4 > /tmp/g/$id.mp4
+            D=notlar/inceleme/paket11/${id}_video; O=cikti/$id; K=kare_$id; mkdir -p $O $K
+            python -X utf8 -E araclar/video_birlestir.py /tmp/g/$id.mp4 $D/1_baslangic_karesi.png $D/2_maske.png $O/${id}_arac_h264.mp4 \
+              --sure 8 --fps 30 --hedef-kb 3000 --yumusat 40 --oyun-maske $O/${oy}_maske.png --kare-dizini $K > $O/birlestir_log.txt 2>&1; echo "$id birlestir cikis $?"; tail -22 $O/birlestir_log.txt
+            F="-framerate 30 -i $K/k_%04d.png -an -pix_fmt yuv420p -movflags +faststart"
+            ffmpeg -v error -y $F -c:v libx264 -preset slow -crf 26 -profile:v high -level 4.2 $O/h264_crf26.mp4 2>>$O/log.txt
+            ffmpeg -v error -y $F -c:v libx265 -preset slow -crf 28 -tag:v hvc1 $O/h265_crf28.mp4 2>>$O/log.txt
+            ffmpeg -v error -y $F -c:v libsvtav1 -preset 6 -crf 34 $O/av1_crf34.mp4 2>>$O/log.txt
+            python3 -c "import glob,os; print('| dosya | MB |\n|---|---|'); [print('| %s | %.2f |' % (os.path.basename(f), os.path.getsize(f)/1048576)) for f in sorted(glob.glob('$O/*.mp4'))]" | tee $O/boyut_tablosu.md
+            rm -rf $K /tmp/g/$id.mp4
+          done
+      - name: N247 - s5t s6t s7t s15t s4d birlestir + H.264 araci + varyantlar
+        if: false
+        run: |
+          set +e
+          for g in "s5t harita05_tam tablo_stage5_tam_boyali" "s6t harita06_tam tablo_stage6_tam_boyali" "s7t harita07_tam tablo_stage7_tam_boyali" "s15t harita15_tam tablo_stage15_tam_boyali" "s4d harita04_donus tablo_stage4_donus_boyali"; do
+            set -- $g; id=$1; ham=$2; oy=$3
+            git show FETCH_HEAD:notlar/inceleme/paket11/gelen/video/$ham.mp4 > /tmp/g/$id.mp4
+            D=notlar/inceleme/paket11/${id}_video; O=cikti/$id; K=kare_$id; mkdir -p $O $K
+            python -X utf8 -E araclar/video_birlestir.py /tmp/g/$id.mp4 $D/1_baslangic_karesi.png $D/2_maske.png $O/${id}_arac_h264.mp4 \
+              --sure 8 --fps 30 --hedef-kb 3000 --yumusat 40 --oyun-maske $O/${oy}_maske.png --kare-dizini $K > $O/birlestir_log.txt 2>&1; echo "$id birlestir cikis $?"; tail -22 $O/birlestir_log.txt
+            F="-framerate 30 -i $K/k_%04d.png -an -pix_fmt yuv420p -movflags +faststart"
+            ffmpeg -v error -y $F -c:v libx264 -preset slow -crf 26 -profile:v high -level 4.2 $O/h264_crf26.mp4 2>>$O/log.txt
+            ffmpeg -v error -y $F -c:v libx265 -preset slow -crf 28 -tag:v hvc1 $O/h265_crf28.mp4 2>>$O/log.txt
+            ffmpeg -v error -y $F -c:v libsvtav1 -preset 6 -crf 34 $O/av1_crf34.mp4 2>>$O/log.txt
+            python3 -c "import glob,os; print('| dosya | MB |\n|---|---|'); [print('| %s | %.2f |' % (os.path.basename(f), os.path.getsize(f)/1048576)) for f in sorted(glob.glob('$O/*.mp4'))]" | tee $O/boyut_tablosu.md
+            rm -rf $K /tmp/g/$id.mp4
+          done
+      - name: N250 - s9t birlestir + H.264 araci + varyantlar
+        run: |
+          set +e
+          for g in "s9t harita09_tam tablo_stage9_tam_boyali"; do
+            set -- $g; id=$1; ham=$2; oy=$3
+            git show FETCH_HEAD:notlar/inceleme/paket11/gelen/video/$ham.mp4 > /tmp/g/$id.mp4
+            D=notlar/inceleme/paket11/${id}_video; O=cikti/$id; K=kare_$id; mkdir -p $O $K
+            python -X utf8 -E araclar/video_birlestir.py /tmp/g/$id.mp4 $D/1_baslangic_karesi.png $D/2_maske.png $O/${id}_arac_h264.mp4 \
+              --sure 8 --fps 30 --hedef-kb 3000 --yumusat 40 --oyun-maske $O/${oy}_maske.png --kare-dizini $K > $O/birlestir_log.txt 2>&1; echo "$id birlestir cikis $?"; tail -22 $O/birlestir_log.txt
+            F="-framerate 30 -i $K/k_%04d.png -an -pix_fmt yuv420p -movflags +faststart"
+            ffmpeg -v error -y $F -c:v libx264 -preset slow -crf 26 -profile:v high -level 4.2 $O/h264_crf26.mp4 2>>$O/log.txt
+            ffmpeg -v error -y $F -c:v libx265 -preset slow -crf 28 -tag:v hvc1 $O/h265_crf28.mp4 2>>$O/log.txt
+            ffmpeg -v error -y $F -c:v libsvtav1 -preset 6 -crf 34 $O/av1_crf34.mp4 2>>$O/log.txt
+            python3 -c "import glob,os; print('| dosya | MB |\n|---|---|'); [print('| %s | %.2f |' % (os.path.basename(f), os.path.getsize(f)/1048576)) for f in sorted(glob.glob('$O/*.mp4'))]" | tee $O/boyut_tablosu.md
+            rm -rf $K /tmp/g/$id.mp4
+          done
+      - name: Çıktıyı geçmişsiz video-kodlandi dalına yaz
+        if: always()
+        run: |
+          set -euo pipefail
+          cd cikti
+          git init -q -b video-kodlandi
+          git config user.name "video-bot"; git config user.email "video-bot@users.noreply.github.com"
+          git add -A && git commit -qm "video_kodla çıktısı (${{ github.run_id }})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" video-kodlandi

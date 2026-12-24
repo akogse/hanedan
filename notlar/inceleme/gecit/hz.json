@@ -1,0 +1,112 @@
+{
+ "sonuc": {
+  "30": {
+   "sure": 20.010199999988078,
+   "fps": 26.23661932416032,
+   "oyun": 19.99569999998808,
+   "dusman": 6,
+   "yol": 781.7212169998365,
+   "kale": 22,
+   "anahtar": [
+    "pathIndex",
+    "id",
+    "hp",
+    "maxHp",
+    "shieldHp",
+    "dist",
+    "x",
+    "y",
+    "attackCd",
+    "abilityCd",
+    "speed",
+    "facing",
+    "walkT",
+    "baseTint",
+    "hitFlash",
+    "lane",
+    "skillT",
+    "animScale",
+    "walkPhase",
+    "scale"
+   ],
+   "hata": []
+  },
+  "60": {
+   "sure": 20.01,
+   "fps": 59.07046476761619,
+   "oyun": 20.005600000023843,
+   "dusman": 6,
+   "yol": 782.0926670000691,
+   "kale": 22,
+   "anahtar": [
+    "pathIndex",
+    "id",
+    "hp",
+    "maxHp",
+    "shieldHp",
+    "dist",
+    "x",
+    "y",
+    "attackCd",
+    "abilityCd",
+    "speed",
+    "facing",
+    "walkT",
+    "baseTint",
+    "hitFlash",
+    "lane",
+    "skillT",
+    "animScale",
+    "walkPhase",
+    "scale"
+   ],
+   "hata": []
+  },
+  "120": {
+   "sure": 20.01159999999404,
+   "fps": 114.63351256274777,
+   "oyun": 20.01830000001192,
+   "dusman": 6,
+   "yol": 782.7096650001164,
+   "kale": 22,
+   "anahtar": [
+    "pathIndex",
+    "id",
+    "hp",
+    "maxHp",
+    "shieldHp",
+    "dist",
+    "x",
+    "y",
+    "attackCd",
+    "abilityCd",
+    "speed",
+    "facing",
+    "walkT",
+    "baseTint",
+    "hitFlash",
+    "lane",
+    "skillT",
+    "animScale",
+    "walkPhase",
+    "scale"
+   ],
+   "hata": []
+  }
+ },
+ "fark": {
+  "30": {
+   "yol": 0.0
+  },
+  "60": {
+   "yol": 0.0
+  },
+  "120": {
+   "yol": 0.001
+  }
+ },
+ "gecti": true,
+ "ekranlar": [
+  "savas"
+ ]
+}

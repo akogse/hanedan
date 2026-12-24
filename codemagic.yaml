@@ -3,6 +3,8 @@
 #         yuklenir. "Code signing identities" altinda iOS dagitim sertifikasi uretilir (Generate) ve com.dynastysiege
 #         App Store profili cekilir (Fetch profiles). Ortam degiskeni grubu gerekmez.
 #  - Android: Codemagic "Code signing identities > Android keystores" altinda "hanedan_keystore" adli anahtar
+#  - Hata raporlama (Sentry): DSN depoya YAZILMAZ. Codemagic > Environment variables: SENTRY_DSN (gizli), istege bagli SENTRY_ENV.
+#    araclar/www_hazirla.js bunlari index.html'e yazar; SENTRY_DSN bos ise raporlama sessizce kapali kalir.
 workflows:
   ios-testflight:
     name: iOS TestFlight
@@ -14,6 +16,8 @@ workflows:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.dynastysiege
+      groups:
+        - sentry
       vars:
         # AdMob uygulama kimligi: simdilik Google'in DENEME kimligi; yayindan once gercegiyle degistirilecek
         ADMOB_APP_ID: ca-app-pub-3940256099942544~1458002511
@@ -89,6 +93,18 @@ workflows:
           # App Store simgesinde saydamlik olamaz: JPEG'e gidip gelerek duzlestirilir
           sips -s format jpeg -s formatOptions best simge_1024.png --out /tmp/simge.jpg
           sips -s format png /tmp/simge.jpg --out ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
+      - name: Siyah acilis ekrani
+        script: |
+          # Capacitor'in varsayilan acilis gorseli yerine duz siyah: simgeden videoya kesintisiz
+          D=ios/App/App/Assets.xcassets/Splash.imageset
+          ls $D/*.png >/dev/null || exit 1
+          for F in $D/*.png; do cp araclar/siyah.png "$F"; done
+      - name: Gizlilik bildirimi (PrivacyInfo.xcprivacy)
+        script: |
+          # Basarisiz olursa derleme DURMAZ; yalniz uyari yazilir (magaza gonderiminden once kayitta 'PrivacyInfo eklendi' gorulmeli)
+          cp magaza/PrivacyInfo.xcprivacy ios/App/App/PrivacyInfo.xcprivacy && \
+          ruby -e 'require "xcodeproj"; p = Xcodeproj::Project.open("ios/App/App.xcodeproj"); t = p.targets.find { |x| x.name == "App" }; g = p.main_group["App"]; unless t.resources_build_phase.files_references.any? { |f| f.path == "PrivacyInfo.xcprivacy" }; t.resources_build_phase.add_file_reference(g.new_file("PrivacyInfo.xcprivacy")); p.save; end; puts "PrivacyInfo eklendi"' \
+          || echo "UYARI: PrivacyInfo Xcode hedefine eklenemedi"
       - name: Imzalama
         script: |
           xcode-project use-profiles
@@ -115,6 +131,8 @@ workflows:
     environment:
       android_signing:
         - hanedan_keystore
+      groups:
+        - sentry
       vars:
         ADMOB_APP_ID: ca-app-pub-3940256099942544~3347511713
       node: 22
@@ -131,12 +149,42 @@ workflows:
           sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
           # AdMob kimligi manifestte yoksa uygulama acilista kapanir
           sed -i "s#</application>#<meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB_APP_ID\"/></application>#" android/app/src/main/AndroidManifest.xml
+          # oyunun simgesi (yoksa Capacitor varsayilani kalir)
+          cp -r araclar/android_simge/. android/app/src/main/res/
+          grep -q "@mipmap/ic_launcher_foreground" android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml || exit 1
+          # acilis ekrani duz siyah (Android 12+ sistem acilisinda zemin siyah)
+          find android/app/src/main/res -name splash.png -exec cp araclar/siyah.png {} \;
+          sed -i 's#<style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">#&<item name="windowSplashScreenBackground">\#000000</item><item name="windowSplashScreenAnimatedIcon">@android:color/transparent</item>#' android/app/src/main/res/values/styles.xml
+          grep -q windowSplashScreenBackground android/app/src/main/res/values/styles.xml || exit 1
           sed -i "s/versionCode [0-9]*/versionCode $PROJECT_BUILD_NUMBER/; s/versionName \"[^\"]*\"/versionName \"1.0\"/" android/app/build.gradle
+      - name: Hedef API 36, 16 KB, kenardan kenara (N165)
+        script: |
+          # Play, 31 Agu 2026'dan beri yeni uygulama ve guncellemelerde targetSdk 36 ister; Capacitor 7 sablonu 35 kurar.
+          # Capacitor 8 sablonunun degerleri (compileSdk/targetSdk 36, AGP 8.13.0, Gradle 8.14.3) yalniz bu Android derlemesinde uygulanir;
+          # iOS hatti Capacitor 7'de kalir. Sablon degisirse sessizce gecmesin: her adim dogrulanir.
+          V=android/variables.gradle
+          sed -i -E "s/compileSdkVersion = [0-9]+/compileSdkVersion = 36/; s/targetSdkVersion = [0-9]+/targetSdkVersion = 36/" $V
+          grep -q "compileSdkVersion = 36" $V && grep -q "targetSdkVersion = 36" $V || exit 1
+          sed -i "s#com.android.tools.build:gradle:[0-9.]*#com.android.tools.build:gradle:8.13.0#" android/build.gradle
+          grep -q "gradle:8.13.0" android/build.gradle || exit 1
+          sed -i -E "s#gradle-[0-9.]+-(all|bin).zip#gradle-8.14.3-\1.zip#" android/gradle/wrapper/gradle-wrapper.properties
+          grep -q "gradle-8.14.3" android/gradle/wrapper/gradle-wrapper.properties || exit 1
+          # 16 KB: projede kendi yerel (NDK) kutuphanesi yok; AGP >= 8.5.1 ile .so dosyalari 16 KB hizali paketlenir. Asagida AAB'de dogrulanir.
+          # Android 15+ kenardan kenara: Capacitor kenar bosluklarini WebView'e verir (oyun eskisi gibi siyah cerceve icinde kalir)
+          M=android/app/src/main/AndroidManifest.xml
+          # Android 16 (hedef 36): buyuk ekranlarda yon kilidi yok sayilir; oyun kategorisi muaf, ayrica gecici muafiyet
+          sed -i 's#<application#<application android:appCategory="game"#' $M
+          sed -i 's#</application>#<property android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY" android:value="true"/></application>#' $M
+          grep -q 'appCategory="game"' $M && grep -q PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY $M || exit 1
       - name: AAB ve imza
         script: |
           cd android
           ./gradlew bundleRelease
-          jarsigner -keystore "$CM_KEYSTORE_PATH" -storepass "$CM_KEYSTORE_PASSWORD" -keypass "$CM_KEY_PASSWORD" \
-            app/build/outputs/bundle/release/app-release.aab "$CM_KEY_ALIAS"
+          AAB=app/build/outputs/bundle/release/app-release.aab
+          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore "$CM_KEYSTORE_PATH" -storepass "$CM_KEYSTORE_PASSWORD" -keypass "$CM_KEY_PASSWORD" \
+            $AAB "$CM_KEY_ALIAS"
+          jarsigner -verify $AAB | head -3
+          # 16 KB denetimi (kayitta gorulur; yerel .so varsa listelenir)
+          unzip -l $AAB | grep "\.so$" || echo "yerel kutuphane (.so) yok: 16 KB sorunu yok"
     artifacts:
       - android/app/build/outputs/bundle/release/*.aab

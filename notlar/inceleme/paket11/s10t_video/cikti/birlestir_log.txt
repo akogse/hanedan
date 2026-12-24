@@ -1,0 +1,8 @@
+döngü: otomatik çapraz 0 kare, çıktı 239 kare (7.97 sn); dikiş p99 önce 0.00 -> sonra 0.77 (tipik ardışık 0.76)
+[TAMAM] s10t.mp4 -> cikti/s10t/s10t_arac_h264.mp4
+  kare 240 @ 30.0 fps | kaynak 1536x1024 30.0 fps 8.0 sn | durağan %68.5 hareketli %31.5
+  kayma (eşik 1.5 px): ort 0.0 maks 0.001 p95 0.001 | aşan 0/240 | çeyrek yayılım maks 0.005
+  durağan piksel farkı (video-resim): ort 0.13 p95(ort) 0.77 maks 22.0 | birleşik çıktıda durağan sapma maks 0
+  dikiş p99: 0.0 -> 0.77 (tipik ardışık 0.763) tamam=True
+  N167: {'h264_high': True, 'ses_yok': True, 'faststart': True, 'fps_24': False, 'boyut_resim': True, 'boyut_kb_mevcut_enbuyuk_alti': True, 'hedef_kb': True} | 729 KB
+  çıktı doğrulama: {'kare': 239, 'kayma_px': [0.004, 0.005, 0.005], 'durag_fark_p95': 6.0, 'dikis_p99': 3.841}

@@ -1,0 +1,442 @@
+{
+ "_aciklama": "A1 (ANAYASA H3 + H2): bir kavram = bir ad (TR/EN). Geçit (sonraki tur) yasak_tr/yasak_en ifadelerini oyun metinlerinde arar; \"sizinti\" alanı bu turdaki statik taramanın bulgusudur (kaynak/oyun.js TR sözlüğü $t, EN sözlüğü Ls: 1355 anahtar, fermanlar.js, ekonomi_sezon.js).",
+ "_kararlar": [
+  "KARAR (çalışan): \"Sefer\" yalnız ana kampanya; Haftalık Sefer ve \"Sefer nişanı\" yeniden adlanmalı (öneri: Haftalık Meydan Okuma ile karışmasın diye \"Haftalık Kuşatma / Weekly Siege\" ya da dünya kitabında karar); neden: \"sefer\" TR'de 4 anlamda (kampanya, haftalık mod, nişan, \"bu sefer\"=kez) ve Sefer Sancağı sezon kartıyla da çakışıyor.",
+  "KARAR (çalışan): \"Banner/Sancak\" yalnız askerlerin toplanma bayrağı; sezon kartı Sefer Sancağı/Campaign Banner ayrı ad; \"Tek Sancak/One Banner\" ferman adı \"Tek Tür\" olarak yeniden adlanmalı; neden: EN banner 12 kullanımda 4 anlam.",
+  "KARAR (çalışan): EN düşman = Enemy, \"foe\" yasak (24 metin düzeltilecek); kale = Castle, \"Keep/Fortress\" yalnız özel yer adlarında; neden: H3 bir kavram bir ad.",
+  "KARAR (çalışan): Kızıl Ay EN = \"The Red Moon\" (fermanlar.js \"Blood Moon\" düzeltilecek); neden: kizilay.ad sözlükte ve hikâyede tek biçim.",
+  "KARAR (çalışan): Redclaw/Kızıl Pençe: H2 ad tablosu (dünya kitabı §6) ONAYLI ve uygulandı: kişi adı aynı, lakap/yer çevrilir; TR 'Kızıl Pençe Kalesi', EN 'Redclaw Keep'; neden: ANAYASA H2.",
+  "KARAR (çalışan): Mühür ve Taç Puanı/yetenek puanı: ikisinin de tek adı yazıldı; kule dalı mühürleri (Buz Mührü, Aslan Mührü) yetenek adı olduğundan para kavramı \"Mühür\" ile ayrı tutuldu; neden: 21 kullanımda 3 anlam."
+ ],
+ "kural": {
+  "yon": "tr->en birebir",
+  "arama": "kelime sınırında, büyük/küçük harf duyarsız, Türkçe i/İ ve ek ayrımı (kök + ek) yaklaşık",
+  "istisna": "yer ve kişi adları (Redclaw Keep, North Keep) ad olarak kalır"
+ },
+ "terimler": [
+  {
+   "id": "kule",
+   "tr": "Kule",
+   "en": "Tower",
+   "yasak_tr": [
+    "Burç"
+   ],
+   "yasak_en": [
+    "Turret",
+    "Tower Keep"
+   ],
+   "tanim": "Savunma yapısı. Burç yalnız kale surundaki yapı (hikâye) için ve metin içinde.",
+   "sizinti": "kule/tower: 91/94 kullanım, tutarlı"
+  },
+  {
+   "id": "kale",
+   "tr": "Kale",
+   "en": "Castle",
+   "yasak_tr": [
+    "Hisar"
+   ],
+   "yasak_en": [
+    "Keep (yer adı dışında)",
+    "Fortress (yer adı dışında)"
+   ],
+   "tanim": "Oyuncunun savunduğu yer. Yer adları (TR Kızıl Pençe Kalesi / EN Redclaw Keep) ad olarak kalır.",
+   "sizinti": "EN \"Keep\" yer adlarında (stage.8, stage.12, stage.15) ve \"North Keep\"; \"Fortress\" vaka.8 giderildi (Redclaw Keep); ortak ad \"Castle\" olmalı"
+  },
+  {
+   "id": "dusman",
+   "tr": "Düşman",
+   "en": "Enemy",
+   "yasak_tr": [
+    "Hasım"
+   ],
+   "yasak_en": [
+    "Foe"
+   ],
+   "tanim": "Savaştaki saldırgan. EN \"foe\" 24 metinde \"enemy\" 45 metinde: tek ad enemy.",
+   "sizinti": "EN foe/enemy karışık"
+  },
+  {
+   "id": "bolum",
+   "tr": "Bölüm",
+   "en": "Stage",
+   "yasak_tr": [
+    "Seviye",
+    "Level",
+    "Chapter"
+   ],
+   "yasak_en": [
+    "Level (bölüm anlamında)",
+    "Chapter"
+   ],
+   "tanim": "Haritadaki tek savaş. \"Seviye/Level\" yalnız kule ve kahraman seviyesi.",
+   "sizinti": "EN stage 43, level 16 (tower/hero); TR bölüm 43, seviye 18: ayrım korunuyor, kaçak yok ama kural olarak yazıldı"
+  },
+  {
+   "id": "dalga",
+   "tr": "Dalga",
+   "en": "Wave",
+   "yasak_tr": [
+    "Akın"
+   ],
+   "yasak_en": [
+    "Assault",
+    "Raid (dalga anlamında)"
+   ],
+   "tanim": "Bölüm içindeki düşman grubu. \"Akın\" bir oyun MODU adıdır (mode.akin / Raid) ve \"Büyük akın\" uyarısı dalga türü değil mod için; çakışma var.",
+   "sizinti": "TR uyari.akin \"Büyük akın\" ile mode.akin \"Akın\"; era.1 \"Karanlık Orman Akını\""
+  },
+  {
+   "id": "kahraman",
+   "tr": "Kahraman",
+   "en": "Hero",
+   "yasak_tr": [
+    "Komutan (kahraman anlamında)"
+   ],
+   "yasak_en": [
+    "Champion"
+   ],
+   "tanim": "Oyuncunun seçtiği savaşçı (Aldric, Sarya...). \"Komutan\" oyuncunun kendi unvanı (kimlik).",
+   "sizinti": "TR komutan 27 kullanım: ikisi karışıyor mu denetlenecek"
+  },
+  {
+   "id": "komutan",
+   "tr": "Komutan",
+   "en": "Commander",
+   "yasak_tr": [],
+   "yasak_en": [],
+   "tanim": "Oyuncunun kendisi (kimlik: Komutan/Sürgündeki Varis/Genç Hükümdar). Kahraman değil.",
+   "sizinti": ""
+  },
+  {
+   "id": "altin",
+   "tr": "Altın",
+   "en": "Gold",
+   "yasak_tr": [
+    "Para",
+    "Sikke"
+   ],
+   "yasak_en": [
+    "Coins",
+    "Money"
+   ],
+   "tanim": "Savaş içi geçici kaynak; kalıcı değildir.",
+   "sizinti": ""
+  },
+  {
+   "id": "hazine",
+   "tr": "Hazine",
+   "en": "Treasure",
+   "yasak_tr": [
+    "Altın (kalıcı anlamında)",
+    "Kese"
+   ],
+   "yasak_en": [
+    "Gold (kalıcı anlamında)",
+    "Coins"
+   ],
+   "tanim": "Kalıcı yumuşak para birimi. Hazine Muhafızı gibi öğe adı olarak da geçer: bu ikisi ayrı ad (kule dalı adı).",
+   "sizinti": "\"Hazine ×2\" reklam, \"Hazine Muhafızı\" kule dalı, hazine/altın karışmaz ama dalı adı karışıklık riski"
+  },
+  {
+   "id": "elmas",
+   "tr": "Elmas",
+   "en": "Diamonds",
+   "yasak_tr": [
+    "Mücevher"
+   ],
+   "yasak_en": [
+    "Gems",
+    "Gem"
+   ],
+   "tanim": "Kalıcı sert para birimi.",
+   "sizinti": "EN \"Gems\" kaçağı yok (0), kural olarak yazıldı"
+  },
+  {
+   "id": "hanedan_uyeligi",
+   "tr": "Hanedan Üyeliği",
+   "en": "Dynasty Membership",
+   "yasak_tr": [
+    "Aylık Mühür",
+    "Mühür etkin"
+   ],
+   "yasak_en": [
+    "Monthly Seal",
+    "Seal active"
+   ],
+   "tanim": "Abonelik ürünü (300 elmas + 30 gün x 150). N173 KARAR: \"mühür\" Ferman ödül birimi olduğu için abonelik adında geçmez; ürün kimliği com.dynastysiege.muhur ve kod adı muhur oyuncuya görünmez, değişmez.",
+   "sizinti": "ESKİ: abonelik \"Aylık Mühür/Monthly Seal\" ile Ferman ödülü \"Mühür\" tek kelime iki kavram (giderildi)"
+  },
+  {
+   "id": "muhur",
+   "tr": "Mühür",
+   "en": "Seal",
+   "yasak_tr": [
+    "Ferman mührü",
+    "Aylık Mühür"
+   ],
+   "yasak_en": [
+    "Stamp",
+    "Sigil",
+    "Monthly Seal"
+   ],
+   "tanim": "Ferman (kural modu) ödülü. Kule dalı \"Buz Mührü/Ice Seal\" ve \"Aslan Mührü/Lion Seal\" ayrı ADDIR (yetenek adı), para değil. Abonelik ürünü \"Mühür\" DEĞİL, \"Hanedan Üyeliği\" (N173).",
+   "sizinti": "muhur 21 kullanım: ferman mührü ile kule dalı mührü ve hikâye mührü (mektup) üç anlam"
+  },
+  {
+   "id": "run",
+   "tr": "Rün",
+   "en": "Rune",
+   "yasak_tr": [],
+   "yasak_en": [
+    "Glyph",
+    "Sigil"
+   ],
+   "tanim": "Kule/kahraman güçlendirme parçası.",
+   "sizinti": ""
+  },
+  {
+   "id": "ferman",
+   "tr": "Ferman",
+   "en": "Edict",
+   "yasak_tr": [
+    "Kural değişikliği",
+    "Sefer Sancağı"
+   ],
+   "yasak_en": [
+    "Decree",
+    "Mod"
+   ],
+   "tanim": "Bitmiş bölümü tek kural değişikliğiyle yeniden oynama (fermanlar.js). Sezon kartı Sefer Sancağı DEĞİLDİR.",
+   "sizinti": "fermanlar.js ad.en \"Blood Moon\" iken sözlükte kizilay.ad \"The Red Moon\": aynı kavram iki ad. Ferman adının EN karşılığı sözlükte yok (Edict öneri)"
+  },
+  {
+   "id": "sefer_sancagi",
+   "tr": "Sefer Sancağı",
+   "en": "Campaign Banner",
+   "yasak_tr": [
+    "Sezon kartı",
+    "Season Pass"
+   ],
+   "yasak_en": [
+    "Battle Pass",
+    "Season Pass"
+   ],
+   "tanim": "Sezon kartı (ekonomi_sezon.js). Bayrak/sancak (banner) kavramından ayrı.",
+   "sizinti": "EN \"banner\" 12 kullanım: Joins your banner, soldiers banner, Campaign Banner, tekKule ferman \"One Banner\": en az 4 ayrı anlam"
+  },
+  {
+   "id": "sefer",
+   "tr": "Sefer",
+   "en": "Campaign",
+   "yasak_tr": [
+    "Seferi"
+   ],
+   "yasak_en": [
+    "Expedition (haftalık mod için kullanılmaz)"
+   ],
+   "tanim": "Ana hikâye/harita ilerlemesi (campaign). Haftalık mod \"Haftalık Sefer/Weekly Expedition\" bu kuralla ÇELİŞİR: haftalık mod adı ayrı olmalı (öneri: Haftalık Akın değil, Haftalık Meydan) ve \"Sefer nişanı/Expedition badge\" yeniden adlanmalı.",
+   "sizinti": "TR sefer 26: kampanya, Haftalık Sefer, Sefer nişanı, \"bu sefer\" (kez): dört anlam; EN campaign/expedition karışık"
+  },
+  {
+   "id": "meydan",
+   "tr": "Meydan Okuma",
+   "en": "Challenge",
+   "yasak_tr": [
+    "Meydan"
+   ],
+   "yasak_en": [
+    "Dare",
+    "Trial"
+   ],
+   "tanim": "Bölüm başı isteğe bağlı koşul görevi ve Günlük Meydan Okuma. Kısa \"Meydan\" yalnız satır başında.",
+   "sizinti": "mey.satir \"Meydan:\" ile \"Meydan okuma\" iki biçim"
+  },
+  {
+   "id": "takviye",
+   "tr": "Takviye",
+   "en": "Boost",
+   "yasak_tr": [
+    "Destek",
+    "Hediye"
+   ],
+   "yasak_en": [
+    "Support",
+    "Reinforcement"
+   ],
+   "tanim": "Savaş öncesi satın alınan/seçilen güçlendirme. \"Destek\" = hero.role.support (kahraman rolü) ve destek.dugme (iletişim): üç anlam.",
+   "sizinti": "destek 2 + takviye 4: EN \"Boost\" + \"support\" + \"reinforce\": karışık"
+  },
+  {
+   "id": "hediye",
+   "tr": "Hediye",
+   "en": "Gift",
+   "yasak_tr": [
+    "Armağan",
+    "Ödül (reklam hediyesi)"
+   ],
+   "yasak_en": [
+    "Present",
+    "Reward (reklam için)"
+   ],
+   "tanim": "Habercinin (reklam) verdiği hediye. Ödül = oyun içi kazanç; hediye = bedava teklif.",
+   "sizinti": "TR hediye 7 / ödül 18: ayrım var; kural olarak yazıldı"
+  },
+  {
+   "id": "odul",
+   "tr": "Ödül",
+   "en": "Reward",
+   "yasak_tr": [
+    "Armağan"
+   ],
+   "yasak_en": [
+    "Prize",
+    "Bounty"
+   ],
+   "tanim": "Bölüm/görev/ferman sonunda kazanç.",
+   "sizinti": ""
+  },
+  {
+   "id": "yetenek",
+   "tr": "Yetenek",
+   "en": "Skill",
+   "yasak_tr": [
+    "Büyü (yetenek anlamında)",
+    "Ability"
+   ],
+   "yasak_en": [
+    "Ability",
+    "Talent"
+   ],
+   "tanim": "Kahraman/taç ağacı güçleri. \"Büyü/Spell\" oyuncunun savaş içi aktif büyüleri (ayrı kavram).",
+   "sizinti": "TR yetenek 4 / EN skill 6, kural olarak yazıldı; \"Ability\" 0 kullanım"
+  },
+  {
+   "id": "buyu",
+   "tr": "Büyü",
+   "en": "Spell",
+   "yasak_tr": [
+    "Yetenek (aktif anlamında)"
+   ],
+   "yasak_en": [
+    "Magic"
+   ],
+   "tanim": "Savaş içi aktif büyü (Ejder Ateşi...).",
+   "sizinti": ""
+  },
+  {
+   "id": "unvan",
+   "tr": "Unvan",
+   "en": "Title",
+   "yasak_tr": [
+    "Rütbe"
+   ],
+   "yasak_en": [
+    "Rank (unvan anlamında)"
+   ],
+   "tanim": "Asalet unvanı (Hükümdar, ...). \"Rank\" 4 EN kullanımı denetlenecek.",
+   "sizinti": "EN rank 4 / title 3"
+  },
+  {
+   "id": "vakayiname",
+   "tr": "Vakayiname",
+   "en": "Chronicle",
+   "yasak_tr": [
+    "Kronik",
+    "Günlük (defter anlamında)"
+   ],
+   "yasak_en": [
+    "Journal",
+    "Log"
+   ],
+   "tanim": "Hikâye sayfaları ekranı.",
+   "sizinti": "TR \"Günlük\" hem Günlük Meydan Okuma hem defter anlamına gelebilir: Vakayiname'de kullanılmaz"
+  },
+  {
+   "id": "gunluk",
+   "tr": "Günlük",
+   "en": "Daily",
+   "yasak_tr": [
+    "Her gün"
+   ],
+   "yasak_en": [
+    "Everyday"
+   ],
+   "tanim": "Zaman kipi sıfatı: Günlük Meydan Okuma/Daily Challenge, Günlük hediye.",
+   "sizinti": ""
+  },
+  {
+   "id": "can",
+   "tr": "Can",
+   "en": "Life",
+   "yasak_tr": [
+    "Sağlık (kale anlamında)",
+    "HP"
+   ],
+   "yasak_en": [
+    "Lives",
+    "Health (kale için)",
+    "HP"
+   ],
+   "tanim": "Kalenin hakkı (tamsayı): \"can\". Düşman/asker canı = EN Health. EN Life/Lives yalnız kale için.",
+   "sizinti": "EN life 23 + health 13: kale için \"lives\", asker/düşman için \"health\"; HP 1 kullanım kaçak"
+  },
+  {
+   "id": "tac_puani",
+   "tr": "Taç Puanı",
+   "en": "Crown Point",
+   "yasak_tr": [
+    "Yetenek puanı",
+    "Skill Point"
+   ],
+   "yasak_en": [
+    "Talent Point"
+   ],
+   "tanim": "Taç ağacı puanı. \"yeni yetenek puanı / new skill point\" (gel.puanGeldi) ile aynı kavram mı? İkisi tek ad olmalı.",
+   "sizinti": "mey.basari \"+1 Taç Puanı\" ile gel.puanGeldi \"yeni yetenek puanı\": iki ad"
+  },
+  {
+   "id": "kizil_ay",
+   "tr": "Kızıl Ay",
+   "en": "The Red Moon",
+   "yasak_tr": [],
+   "yasak_en": [
+    "Blood Moon",
+    "Crimson Moon"
+   ],
+   "tanim": "Hikâye düşmanı/olayı ve ferman adı aynı kavram; EN tek ad \"The Red Moon\".",
+   "sizinti": "fermanlar.js EN \"Blood Moon\" vs sözlük \"The Red Moon\""
+  },
+  {
+   "id": "kizil_pence",
+   "tr": "Kızıl Pençe",
+   "en": "Redclaw",
+   "yasak_tr": [],
+   "yasak_en": [
+    "TR metinde \"Redclaw\"",
+    "EN metinde \"Kızıl Pençe\""
+   ],
+   "tanim": "H2: kişi adı Garrik Redclaw her dilde aynı (aile soyadı kalır); LAKAP/yer adı çevrilir: TR Kızıl Pençe, EN Redclaw. \"Redclaw'un Kalesi\" TR metinde yasak (düzeltildi: Kızıl Pençe Kalesi).",
+   "sizinti": "ESKİ sızıntı (N171 Kol B'de giderildi): TR'de aynı yer iki ad. Bugün TR/EN tek ad; geçit ad_tutarliligi."
+  }
+ ],
+ "sizinti_ozeti": {
+  "TR": [
+   "Redclaw/Kızıl Pençe iki ad: GİDERİLDİ (N171 Kol B)",
+   "\"sefer\" 4 anlam (26 anahtar)",
+   "\"destek\" 3 anlam (hero.role.support, destek.dugme, takviye)",
+   "\"günlük\" Meydan + defter riski",
+   "\"yetenek puanı\" ile \"Taç Puanı\" iki ad",
+   "\"akın\" mod adı + dalga türü + çağ adı"
+  ],
+  "EN": [
+   "foe 24 / enemy 45: iki ad",
+   "keep (24) / castle (39) / fortress: kale üç ad (çoğu yer adı)",
+   "banner 12 kullanım 4 anlam",
+   "Blood Moon (fermanlar.js) / The Red Moon (sözlük)",
+   "Weekly Expedition / Campaign / Expedition badge",
+   "Boost / support / reinforce",
+   "life 23 / lives / health 13 / HP 1",
+   "rank 4 / title 3 (unvan karşılığı)"
+  ]
+ }
+}

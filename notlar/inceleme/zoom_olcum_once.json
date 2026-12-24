@@ -1,0 +1,176 @@
+[
+ {
+  "sid": 1,
+  "W": 2796,
+  "H": 1290,
+  "dpr": 3,
+  "tablo": true,
+  "G": {
+   "x": 0,
+   "y": -240,
+   "w": 2304,
+   "h": 1536
+  },
+  "tex": [
+   3072,
+   2048
+  ],
+  "texSw": 1536,
+  "minZoom": 0.7103448275862069,
+  "acilis": 1.1839080459770115,
+  "kapla": 1.2135416666666667,
+  "maxZoom": 2.0305555555555554,
+  "z0": 1.1839080459770115,
+  "docuBirebir": 1.3333333333333333,
+  "uzak": {
+   "z": 0.7103,
+   "gorus": [
+    3936,
+    1816
+   ],
+   "disYanDunya": 816.1,
+   "disYanPx": 579.7,
+   "disYanOran": 0.207,
+   "disUstAltPx": 99.5
+  },
+  "varsayilan": {
+   "z": 1.1839,
+   "gorus": [
+    2362,
+    1090
+   ],
+   "disYanDunya": 28.8,
+   "disYanPx": 34.1,
+   "disYanOran": 0.012,
+   "disUstAltPx": 0
+  },
+  "yakin": {
+   "z": 2.0306,
+   "gorus": [
+    1377,
+    635
+   ],
+   "disYanDunya": 0,
+   "disYanPx": 0,
+   "disYanOran": 0,
+   "disUstAltPx": 0
+  },
+  "sinif": "932x430"
+ },
+ {
+  "sid": 14,
+  "W": 2796,
+  "H": 1290,
+  "dpr": 3,
+  "tablo": true,
+  "G": {
+   "x": 0,
+   "y": -240,
+   "w": 2304,
+   "h": 1536
+  },
+  "tex": [
+   3072,
+   2048
+  ],
+  "texSw": 1536,
+  "minZoom": 0.6,
+  "acilis": 1,
+  "kapla": 1.2135416666666667,
+  "maxZoom": 2.0305555555555554,
+  "z0": 1,
+  "docuBirebir": 1.3333333333333333,
+  "uzak": {
+   "z": 0.6,
+   "gorus": [
+    4660,
+    2150
+   ],
+   "disYanDunya": 1178,
+   "disYanPx": 706.8,
+   "disYanOran": 0.253,
+   "disUstAltPx": 184.2
+  },
+  "varsayilan": {
+   "z": 1,
+   "gorus": [
+    2796,
+    1290
+   ],
+   "disYanDunya": 246,
+   "disYanPx": 246,
+   "disYanOran": 0.088,
+   "disUstAltPx": 0
+  },
+  "yakin": {
+   "z": 2.0306,
+   "gorus": [
+    1377,
+    635
+   ],
+   "disYanDunya": 0,
+   "disYanPx": 0,
+   "disYanOran": 0,
+   "disUstAltPx": 0
+  },
+  "sinif": "932x430"
+ },
+ {
+  "sid": 32,
+  "W": 2796,
+  "H": 1290,
+  "dpr": 3,
+  "tablo": true,
+  "G": {
+   "x": 0,
+   "y": -240,
+   "w": 2304,
+   "h": 1536
+  },
+  "tex": [
+   3072,
+   2048
+  ],
+  "texSw": 1536,
+  "minZoom": 0.6,
+  "acilis": 1,
+  "kapla": 1.2135416666666667,
+  "maxZoom": 2.0305555555555554,
+  "z0": 1,
+  "docuBirebir": 1.3333333333333333,
+  "uzak": {
+   "z": 0.6,
+   "gorus": [
+    4660,
+    2150
+   ],
+   "disYanDunya": 1178,
+   "disYanPx": 706.8,
+   "disYanOran": 0.253,
+   "disUstAltPx": 184.2
+  },
+  "varsayilan": {
+   "z": 1,
+   "gorus": [
+    2796,
+    1290
+   ],
+   "disYanDunya": 246,
+   "disYanPx": 246,
+   "disYanOran": 0.088,
+   "disUstAltPx": 0
+  },
+  "yakin": {
+   "z": 2.0306,
+   "gorus": [
+    1377,
+    635
+   ],
+   "disYanDunya": 0,
+   "disYanPx": 0,
+   "disYanOran": 0,
+   "disUstAltPx": 0
+  },
+  "sinif": "932x430"
+ }
+]

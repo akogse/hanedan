@@ -1,0 +1,84 @@
+{
+ "harita": "stage2_tam",
+ "yuva_override": null,
+ "maddeler": {
+  "1": {
+   "ad": "plakalar (N280)",
+   "durum": "KIRMIZI",
+   "neden": "korumasiz yol parcasi 1 (984 br); gereksiz (dusuk kapsama/yol disi) [10]; bilgi: yedekli/ortusen aday [1, 3, 4, 5, 6, 7, 8, 9, 11, 12] (kirmizi sayilmaz)",
+   "olcum": {
+    "yuva": 12,
+    "kapsama_min": 4.3,
+    "kapsama_ort": 16.7
+   }
+  },
+  "2": {
+   "ad": "SERT+UYARI (N300)",
+   "durum": "YESIL",
+   "neden": "SERT 0; UYARI 1 cift [(3, 7, 17, 154)]",
+   "sert": [],
+   "uyari": [
+    [
+     3,
+     7,
+     17,
+     154
+    ]
+   ]
+  },
+  "3": {
+   "ad": "avlu + hayalet kilidi (N299)",
+   "durum": "YESIL",
+   "neden": "avlu_kilit temiz; hayalet kilidi temiz (sentetik cerceve: tautoloji, kol A gercek cerceve JSON verene kadar kesin degil)"
+  },
+  "4": {
+   "ad": "kopru ayagi (N298)",
+   "durum": "KIRMIZI",
+   "neden": "dE yol-kopru 45.1 (esik 12; N298 onbellek notlar\\inceleme\\n298\\koprü_ayagi\\stage2_tam.json, kopru yeni resimde yenilenmeli)",
+   "dE": 45.1
+  },
+  "5": {
+   "ad": "bant + HUD (N260/N257)",
+   "durum": "YESIL",
+   "neden": "B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.635, '667x375': 0.522, '1050x450': 0.685})",
+   "olcum": {
+    "844x390": {
+     "z0": 0.635,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 1153,
+     "band": 1291
+    },
+    "667x375": {
+     "z0": 0.522,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 1153,
+     "band": 1570
+    },
+    "1050x450": {
+     "z0": 0.685,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 1153,
+     "band": 1197
+    }
+   }
+  },
+  "6": {
+   "ad": "G8h",
+   "durum": "YESIL",
+   "neden": "iki kol arasinda bos yuva yeri yok"
+  },
+  "7": {
+   "ad": "E kenar uzatma",
+   "durum": "YESIL",
+   "neden": "E bagli: 3:2, genis_resim 399.4; e_sablon_kok stage2_tam ATLA None KAYNAK YOK: gelen/ icinde onayli resim yok; TABLO asset onayli kabul edildi (kok dogrulanamaz)"
+  },
+  "8": {
+   "ad": "istek/isaretli resim + istem.txt",
+   "durum": "KIRMIZI",
+   "neden": "istek resmi yok; isaretli resim yok; istem.txt yok"
+  }
+ }
+}

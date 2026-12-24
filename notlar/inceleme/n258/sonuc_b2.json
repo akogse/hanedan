@@ -1,0 +1,5738 @@
+{
+ "h09t_844x390": {
+  "ad": "h09t_844x390",
+  "sid": 17,
+  "m1_acilis": {
+   "plaka_hud_alt": [
+    [
+     6,
+     30.7
+    ],
+    [
+     7,
+     73.5
+    ],
+    [
+     8,
+     85.5
+    ],
+    [
+     9,
+     73.5
+    ],
+    [
+     10,
+     81.7
+    ],
+    [
+     11,
+     77.9
+    ]
+   ],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [
+    [
+     1,
+     2.2
+    ],
+    [
+     2,
+     5.4
+    ]
+   ],
+   "hud_dugme": [
+    [
+     6,
+     [
+      642,
+      333,
+      823,
+      381
+     ]
+    ],
+    [
+     7,
+     [
+      110,
+      330,
+      164,
+      384
+     ]
+    ]
+   ],
+   "yan_tasma": []
+  },
+  "G": {
+   "w": 843.90625,
+   "h": 390,
+   "castle": [
+    103.3081814236111,
+    235.41468098958336,
+    232.23830295138887,
+    364.34480251736113
+   ],
+   "paths": [
+    [
+     [
+      0.046875,
+      96.4045681423611
+     ],
+     [
+      145.33440326618202,
+      332.0674049404887
+     ]
+    ]
+   ],
+   "boss": false,
+   "hudz": [
+    [
+     468,
+     1,
+     521,
+     55
+    ],
+    [
+     522,
+     1,
+     576,
+     55
+    ],
+    [
+     25,
+     305,
+     86,
+     367
+    ],
+    [
+     110,
+     330,
+     164,
+     384
+    ],
+    [
+     167,
+     330,
+     221,
+     384
+    ],
+    [
+     642,
+     333,
+     823,
+     381
+    ],
+    [
+     20,
+     74,
+     60,
+     114
+    ]
+   ]
+  },
+  "kamera_tara": {
+   "x0": -16.5,
+   "y0": -304.08985879332477,
+   "zoom": 0.8114583333333333,
+   "tara": [
+    {
+     "dy": -400,
+     "scrollY": -406.5,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": -360,
+     "scrollY": -406.5,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": -320,
+     "scrollY": -406.5,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": -280,
+     "scrollY": -406.5,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": -240,
+     "scrollY": -406.5,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": -200,
+     "scrollY": -406.5,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": -160,
+     "scrollY": -406.5,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": -120,
+     "scrollY": -406.5,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": -80,
+     "scrollY": -384.1,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": -40,
+     "scrollY": -344.1,
+     "alt_hud": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": 0,
+     "scrollY": -304.1,
+     "alt_hud": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      6,
+      7
+     ]
+    },
+    {
+     "dy": 40,
+     "scrollY": -264.1,
+     "alt_hud": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      6,
+      7
+     ]
+    },
+    {
+     "dy": 80,
+     "scrollY": -224.1,
+     "alt_hud": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      8,
+      10,
+      11
+     ],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      6,
+      7
+     ]
+    },
+    {
+     "dy": 120,
+     "scrollY": -184.1,
+     "alt_hud": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      7
+     ]
+    },
+    {
+     "dy": 160,
+     "scrollY": -144.1,
+     "alt_hud": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      7
+     ]
+    },
+    {
+     "dy": 200,
+     "scrollY": -104.1,
+     "alt_hud": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      7
+     ]
+    },
+    {
+     "dy": 240,
+     "scrollY": -64.1,
+     "alt_hud": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      7
+     ]
+    },
+    {
+     "dy": 280,
+     "scrollY": -24.1,
+     "alt_hud": [
+      8
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      4,
+      1,
+      2
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 320,
+     "scrollY": 15.9,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      3,
+      4,
+      1,
+      2
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 360,
+     "scrollY": 55.9,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      3,
+      4,
+      1,
+      2
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 400,
+     "scrollY": 95.9,
+     "alt_hud": [],
+     "ekran_disi": [
+      1,
+      2
+     ],
+     "kafa_ust": [
+      3,
+      4,
+      1,
+      2
+     ],
+     "hud_dugme": []
+    }
+   ]
+  },
+  "m3_kale": {
+   "kutu": [
+    103,
+    235,
+    232,
+    364
+   ],
+   "hud_alt_girdi": 28.5,
+   "hud_ust_girdi": 0,
+   "ekran_disi": false
+  },
+  "m2_yol_uclari": [
+   {
+    "giris": [
+     0,
+     96
+    ],
+    "cikis": [
+     145,
+     332
+    ],
+    "giris_gorunur": true,
+    "giris_hud": false
+   }
+  ],
+  "m1_gorunen": {
+   "ort": 0.997,
+   "min": 0.968,
+   "tepe_min": 1
+  },
+  "bant_kal": [
+   {
+    "i": 1,
+    "model_tepe": 37.5,
+    "gercek_tepe": 36.9,
+    "tepe_fark": 0.6,
+    "model_taban": 145.6,
+    "gercek_taban": 144.8,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 2.8,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 2.2,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 263.8
+   },
+   {
+    "i": 2,
+    "model_tepe": 34.3,
+    "gercek_tepe": 31.1,
+    "tepe_fark": 3.2,
+    "model_taban": 142.4,
+    "gercek_taban": 139.5,
+    "taban_fark": 2.9,
+    "gercek_ust_girdi": 8.7,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 5.4,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 673.7
+   },
+   {
+    "i": 3,
+    "model_tepe": 122.2,
+    "gercek_tepe": 126.6,
+    "tepe_fark": -4.4,
+    "model_taban": 230.3,
+    "gercek_taban": 229.7,
+    "taban_fark": 0.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 616.6
+   },
+   {
+    "i": 4,
+    "model_tepe": 119.0,
+    "gercek_tepe": 127.2,
+    "tepe_fark": -8.2,
+    "model_taban": 227.1,
+    "gercek_taban": 227.4,
+    "taban_fark": -0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 695.1
+   },
+   {
+    "i": 5,
+    "model_tepe": 215.1,
+    "gercek_tepe": 242.6,
+    "tepe_fark": -27.5,
+    "model_taban": 323.2,
+    "gercek_taban": 324.1,
+    "taban_fark": -0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 731.4
+   },
+   {
+    "i": 6,
+    "model_tepe": 258.4,
+    "gercek_tepe": 257.9,
+    "tepe_fark": 0.6,
+    "model_taban": 366.6,
+    "gercek_taban": 365.7,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 29.9,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 30.7,
+    "gercek_hud_zon": true,
+    "px_bas": 664.9
+   },
+   {
+    "i": 7,
+    "model_tepe": 301.2,
+    "gercek_tepe": 297.1,
+    "tepe_fark": 4.1,
+    "model_taban": 409.4,
+    "gercek_taban": 406.7,
+    "taban_fark": 2.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 70.9,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 73.5,
+    "gercek_hud_zon": true,
+    "px_bas": 123.7
+   },
+   {
+    "i": 8,
+    "model_tepe": 313.2,
+    "gercek_tepe": 317.6,
+    "tepe_fark": -4.4,
+    "model_taban": 421.4,
+    "gercek_taban": 420.8,
+    "taban_fark": 0.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 84.9,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 85.5,
+    "gercek_hud_zon": false,
+    "px_bas": 264.4
+   },
+   {
+    "i": 9,
+    "model_tepe": 301.2,
+    "gercek_tepe": 309.4,
+    "tepe_fark": -8.2,
+    "model_taban": 409.4,
+    "gercek_taban": 409.6,
+    "taban_fark": -0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 73.8,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 73.5,
+    "gercek_hud_zon": false,
+    "px_bas": 338.5
+   },
+   {
+    "i": 10,
+    "model_tepe": 309.4,
+    "gercek_tepe": 337.0,
+    "tepe_fark": -27.5,
+    "model_taban": 417.6,
+    "gercek_taban": 418.4,
+    "taban_fark": -0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 82.6,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 81.7,
+    "gercek_hud_zon": false,
+    "px_bas": 504.9
+   },
+   {
+    "i": 11,
+    "model_tepe": 305.6,
+    "gercek_tepe": 304.7,
+    "tepe_fark": 0.9,
+    "model_taban": 413.7,
+    "gercek_taban": 413.2,
+    "taban_fark": 0.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 77.3,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 77.9,
+    "gercek_hud_zon": false,
+    "px_bas": 583.5
+   }
+  ],
+  "m4_uc": [
+   {
+    "slot": 2,
+    "cember": [
+     576,
+     29,
+     771,
+     224
+    ],
+    "menu": [
+     554,
+     13,
+     736,
+     221
+    ],
+    "ekran": [
+     844,
+     390
+    ]
+   },
+   {
+    "slot": 5,
+    "cember": [
+     634,
+     210,
+     829,
+     405
+    ],
+    "menu": [
+     546,
+     114,
+     728,
+     323
+    ],
+    "ekran": [
+     844,
+     390
+    ]
+   }
+  ],
+  "m6_dokunma": {
+   "n": 11,
+   "plaka_gorunen_dogru": 6,
+   "tepe_gecerli": 11,
+   "tepe_dogru": 9
+  },
+  "m4_menu_tasma": {
+   "en_cok": 0,
+   "taşan": [],
+   "not_": "[sol,ust,sag,alt] px; menu bileşenlerinin sınırı, ekran dışına çıkan px"
+  },
+  "m278": {
+   "ornek": 8314,
+   "hud": 662,
+   "band": 3043,
+   "boss_ornek": 71,
+   "boss_arkada": 11,
+   "kahraman_plakada": 0,
+   "asker_plakada": 0,
+   "asker_ornek": 10,
+   "boss_gorundu": true,
+   "hud_bolge": {
+    "[20, 74, 60, 114]": 219,
+    "[642, 333, 823, 381]": 286,
+    "[110, 330, 164, 384]": 139,
+    "[25, 305, 86, 367]": 18
+   },
+   "son": {
+    "idx": 8,
+    "tot": 9,
+    "kalan": 141,
+    "bitti": true
+   }
+  },
+  "hata": []
+ },
+ "h09t_1050x450": {
+  "ad": "h09t_1050x450",
+  "sid": 17,
+  "m1_acilis": {
+   "plaka_hud_alt": [
+    [
+     5,
+     11.0
+    ],
+    [
+     6,
+     64.9
+    ],
+    [
+     7,
+     118.2
+    ],
+    [
+     8,
+     133.1
+    ],
+    [
+     9,
+     118.2
+    ],
+    [
+     10,
+     128.4
+    ],
+    [
+     11,
+     123.6
+    ]
+   ],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [
+    [
+     1,
+     2.8
+    ],
+    [
+     2,
+     6.8
+    ]
+   ],
+   "hud_dugme": [
+    [
+     5,
+     [
+      817,
+      384,
+      1025,
+      440
+     ]
+    ],
+    [
+     6,
+     [
+      817,
+      384,
+      1025,
+      440
+     ]
+    ]
+   ],
+   "yan_tasma": []
+  },
+  "G": {
+   "w": 1050,
+   "h": 450,
+   "castle": [
+    128.47916666666666,
+    289.2604166666667,
+    288.8958333333333,
+    449.67708333333337
+   ],
+   "paths": [
+    [
+     [
+      0,
+      116.30208333333333
+     ],
+     [
+      180.76878169760104,
+      409.5170922730514
+     ]
+    ]
+   ],
+   "boss": false,
+   "hudz": [
+    [
+     540,
+     2,
+     602,
+     63
+    ],
+    [
+     603,
+     2,
+     664,
+     63
+    ],
+    [
+     28,
+     352,
+     99,
+     423
+    ],
+    [
+     127,
+     380,
+     190,
+     443
+    ],
+    [
+     193,
+     380,
+     256,
+     443
+    ],
+    [
+     817,
+     384,
+     1025,
+     440
+    ],
+    [
+     27,
+     90,
+     73,
+     136
+    ]
+   ]
+  },
+  "kamera_tara": {
+   "x0": -108,
+   "y0": -342.57142857142856,
+   "zoom": 0.875,
+   "tara": [
+    {
+     "dy": -400,
+     "scrollY": -454.9,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5
+     ]
+    },
+    {
+     "dy": -360,
+     "scrollY": -454.9,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5
+     ]
+    },
+    {
+     "dy": -320,
+     "scrollY": -454.9,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5
+     ]
+    },
+    {
+     "dy": -280,
+     "scrollY": -454.9,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5
+     ]
+    },
+    {
+     "dy": -240,
+     "scrollY": -454.9,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5
+     ]
+    },
+    {
+     "dy": -200,
+     "scrollY": -454.9,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5
+     ]
+    },
+    {
+     "dy": -160,
+     "scrollY": -454.9,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5
+     ]
+    },
+    {
+     "dy": -120,
+     "scrollY": -454.9,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5
+     ]
+    },
+    {
+     "dy": -80,
+     "scrollY": -422.6,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5
+     ]
+    },
+    {
+     "dy": -40,
+     "scrollY": -382.6,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": 0,
+     "scrollY": -342.6,
+     "alt_hud": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      5,
+      6
+     ]
+    },
+    {
+     "dy": 40,
+     "scrollY": -302.6,
+     "alt_hud": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      6
+     ]
+    },
+    {
+     "dy": 80,
+     "scrollY": -262.6,
+     "alt_hud": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      6,
+      7
+     ]
+    },
+    {
+     "dy": 120,
+     "scrollY": -222.6,
+     "alt_hud": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      6,
+      7
+     ]
+    },
+    {
+     "dy": 160,
+     "scrollY": -182.6,
+     "alt_hud": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [
+      8,
+      10,
+      11
+     ],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      6,
+      7
+     ]
+    },
+    {
+     "dy": 200,
+     "scrollY": -142.6,
+     "alt_hud": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      7
+     ]
+    },
+    {
+     "dy": 240,
+     "scrollY": -102.6,
+     "alt_hud": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      1,
+      2
+     ],
+     "hud_dugme": [
+      7
+     ]
+    },
+    {
+     "dy": 280,
+     "scrollY": -62.6,
+     "alt_hud": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      4,
+      1,
+      2
+     ],
+     "hud_dugme": [
+      7
+     ]
+    },
+    {
+     "dy": 320,
+     "scrollY": -22.6,
+     "alt_hud": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      3,
+      4,
+      1,
+      2
+     ],
+     "hud_dugme": [
+      7
+     ]
+    },
+    {
+     "dy": 360,
+     "scrollY": 17.4,
+     "alt_hud": [
+      8
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      3,
+      4,
+      1,
+      2
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 400,
+     "scrollY": 57.4,
+     "alt_hud": [],
+     "ekran_disi": [
+      1,
+      2
+     ],
+     "kafa_ust": [
+      3,
+      1,
+      2,
+      4
+     ],
+     "hud_dugme": []
+    }
+   ]
+  },
+  "m3_kale": {
+   "kutu": [
+    128,
+    289,
+    289,
+    450
+   ],
+   "hud_alt_girdi": 62.2,
+   "hud_ust_girdi": 0,
+   "ekran_disi": false
+  },
+  "m2_yol_uclari": [
+   {
+    "giris": [
+     0,
+     116
+    ],
+    "cikis": [
+     181,
+     410
+    ],
+    "giris_gorunur": true,
+    "giris_hud": false
+   }
+  ],
+  "m1_gorunen": {
+   "ort": 0.997,
+   "min": 0.968,
+   "tepe_min": 1
+  },
+  "bant_kal": [
+   {
+    "i": 1,
+    "model_tepe": 43.0,
+    "gercek_tepe": 42.3,
+    "tepe_fark": 0.7,
+    "model_taban": 177.6,
+    "gercek_taban": 176.5,
+    "taban_fark": 1.1,
+    "gercek_ust_girdi": 3.5,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 2.8,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 328.1
+   },
+   {
+    "i": 2,
+    "model_tepe": 39.0,
+    "gercek_tepe": 35,
+    "tepe_fark": 4.0,
+    "model_taban": 173.5,
+    "gercek_taban": 169.9,
+    "taban_fark": 3.6,
+    "gercek_ust_girdi": 10.8,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 6.8,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 838.2
+   },
+   {
+    "i": 3,
+    "model_tepe": 148.4,
+    "gercek_tepe": 153.9,
+    "tepe_fark": -5.5,
+    "model_taban": 282.9,
+    "gercek_taban": 282.2,
+    "taban_fark": 0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 767.1
+   },
+   {
+    "i": 4,
+    "model_tepe": 144.4,
+    "gercek_tepe": 154.6,
+    "tepe_fark": -10.2,
+    "model_taban": 278.9,
+    "gercek_taban": 279.3,
+    "taban_fark": -0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 864.8
+   },
+   {
+    "i": 5,
+    "model_tepe": 264.0,
+    "gercek_tepe": 298.2,
+    "tepe_fark": -34.3,
+    "model_taban": 398.5,
+    "gercek_taban": 399.6,
+    "taban_fark": -1.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 12.1,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 11.0,
+    "gercek_hud_zon": true,
+    "px_bas": 910
+   },
+   {
+    "i": 6,
+    "model_tepe": 317.9,
+    "gercek_tepe": 317.2,
+    "tepe_fark": 0.7,
+    "model_taban": 452.4,
+    "gercek_taban": 451.4,
+    "taban_fark": 1.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 63.9,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 64.9,
+    "gercek_hud_zon": true,
+    "px_bas": 827.2
+   },
+   {
+    "i": 7,
+    "model_tepe": 371.1,
+    "gercek_tepe": 366.0,
+    "tepe_fark": 5.1,
+    "model_taban": 505.7,
+    "gercek_taban": 502.4,
+    "taban_fark": 3.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 114.9,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 118.2,
+    "gercek_hud_zon": true,
+    "px_bas": 153.9
+   },
+   {
+    "i": 8,
+    "model_tepe": 386.1,
+    "gercek_tepe": 391.6,
+    "tepe_fark": -5.5,
+    "model_taban": 520.6,
+    "gercek_taban": 519.9,
+    "taban_fark": 0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 132.4,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 133.1,
+    "gercek_hud_zon": false,
+    "px_bas": 328.9
+   },
+   {
+    "i": 9,
+    "model_tepe": 371.1,
+    "gercek_tepe": 381.4,
+    "tepe_fark": -10.2,
+    "model_taban": 505.7,
+    "gercek_taban": 506.0,
+    "taban_fark": -0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 118.5,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 118.2,
+    "gercek_hud_zon": false,
+    "px_bas": 421.1
+   },
+   {
+    "i": 10,
+    "model_tepe": 381.4,
+    "gercek_tepe": 415.6,
+    "tepe_fark": -34.3,
+    "model_taban": 515.9,
+    "gercek_taban": 517.0,
+    "taban_fark": -1.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 129.5,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 128.4,
+    "gercek_hud_zon": false,
+    "px_bas": 628.2
+   },
+   {
+    "i": 11,
+    "model_tepe": 376.6,
+    "gercek_tepe": 375.5,
+    "tepe_fark": 1.1,
+    "model_taban": 511.1,
+    "gercek_taban": 510.4,
+    "taban_fark": 0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 122.9,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 123.6,
+    "gercek_hud_zon": false,
+    "px_bas": 725.9
+   }
+  ],
+  "m4_uc": [
+   {
+    "slot": 2,
+    "cember": [
+     717,
+     33,
+     960,
+     276
+    ],
+    "menu": [
+     708,
+     21,
+     918,
+     261
+    ],
+    "ekran": [
+     1050,
+     450
+    ]
+   },
+   {
+    "slot": 5,
+    "cember": [
+     789,
+     258,
+     1031,
+     501
+    ],
+    "menu": [
+     647,
+     204,
+     856,
+     445
+    ],
+    "ekran": [
+     1050,
+     450
+    ]
+   }
+  ],
+  "m6_dokunma": {
+   "n": 11,
+   "plaka_gorunen_dogru": 6,
+   "tepe_gecerli": 11,
+   "tepe_dogru": 10
+  },
+  "m4_menu_tasma": {
+   "en_cok": 0,
+   "taşan": [],
+   "not_": "[sol,ust,sag,alt] px; menu bileşenlerinin sınırı, ekran dışına çıkan px"
+  },
+  "m278": {
+   "ornek": 6326,
+   "hud": 399,
+   "band": 2444,
+   "boss_ornek": 56,
+   "boss_arkada": 11,
+   "kahraman_plakada": 0,
+   "asker_plakada": 0,
+   "asker_ornek": 0,
+   "boss_gorundu": true,
+   "hud_bolge": {
+    "[27, 90, 73, 136]": 173,
+    "[817, 384, 1025, 440]": 172,
+    "[127, 380, 190, 443]": 54
+   },
+   "son": {
+    "idx": 8,
+    "tot": 9,
+    "kalan": 141,
+    "bitti": true
+   }
+  },
+  "hata": []
+ },
+ "h12t_844x390": {
+  "ad": "h12t_844x390",
+  "sid": 22,
+  "m1_acilis": {
+   "plaka_hud_alt": [
+    [
+     19,
+     2.2
+    ]
+   ],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [
+    [
+     5,
+     12.6
+    ]
+   ],
+   "kafa_hud_ust": [
+    [
+     9,
+     4.3
+    ]
+   ],
+   "hud_dugme": [],
+   "yan_tasma": []
+  },
+  "G": {
+   "w": 843.90625,
+   "h": 390,
+   "castle": [
+    595.3153954221491,
+    102.68142932200291,
+    761.8758395010965,
+    269.2418734009503
+   ],
+   "paths": [
+    [
+     [
+      38.910978618421055,
+      92.22513477704678
+     ],
+     [
+      649.6628172972786,
+      227.50055583328125
+     ]
+    ],
+    [
+     [
+      38.910978618421055,
+      343.916472496345
+     ],
+     [
+      649.6628172972786,
+      227.50055583328128
+     ]
+    ],
+    [
+     [
+      186.9647066885965,
+      5.243569535818714
+     ],
+     [
+      649.6628172972786,
+      227.50055583328125
+     ]
+    ]
+   ],
+   "boss": false,
+   "hudz": [
+    [
+     468,
+     1,
+     521,
+     55
+    ],
+    [
+     522,
+     1,
+     576,
+     55
+    ],
+    [
+     25,
+     305,
+     86,
+     367
+    ],
+    [
+     110,
+     330,
+     164,
+     384
+    ],
+    [
+     167,
+     330,
+     221,
+     384
+    ],
+    [
+     642,
+     333,
+     823,
+     381
+    ],
+    [
+     62,
+     66,
+     102,
+     106
+    ],
+    [
+     61,
+     229,
+     101,
+     269
+    ],
+    [
+     170,
+     51,
+     210,
+     91
+    ]
+   ]
+  },
+  "kamera_tara": {
+   "x0": -16.5,
+   "y0": 53.41463414634143,
+   "zoom": 0.8541666666666666,
+   "tara": [
+    {
+     "dy": -400,
+     "scrollY": -147.8,
+     "alt_hud": [
+      6,
+      7,
+      11,
+      13,
+      15,
+      17,
+      19
+     ],
+     "ekran_disi": [
+      7,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "dy": -360,
+     "scrollY": -147.8,
+     "alt_hud": [
+      6,
+      7,
+      11,
+      13,
+      15,
+      17,
+      19
+     ],
+     "ekran_disi": [
+      7,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "dy": -320,
+     "scrollY": -147.8,
+     "alt_hud": [
+      6,
+      7,
+      11,
+      13,
+      15,
+      17,
+      19
+     ],
+     "ekran_disi": [
+      7,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "dy": -280,
+     "scrollY": -147.8,
+     "alt_hud": [
+      6,
+      7,
+      11,
+      13,
+      15,
+      17,
+      19
+     ],
+     "ekran_disi": [
+      7,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "dy": -240,
+     "scrollY": -147.8,
+     "alt_hud": [
+      6,
+      7,
+      11,
+      13,
+      15,
+      17,
+      19
+     ],
+     "ekran_disi": [
+      7,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "dy": -200,
+     "scrollY": -146.6,
+     "alt_hud": [
+      6,
+      7,
+      11,
+      13,
+      15,
+      17,
+      19
+     ],
+     "ekran_disi": [
+      7,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "dy": -160,
+     "scrollY": -106.6,
+     "alt_hud": [
+      7,
+      11,
+      15,
+      17,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      5
+     ],
+     "hud_dugme": [
+      1,
+      2
+     ]
+    },
+    {
+     "dy": -120,
+     "scrollY": -66.6,
+     "alt_hud": [
+      7,
+      11,
+      15,
+      17,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      5
+     ],
+     "hud_dugme": [
+      1
+     ]
+    },
+    {
+     "dy": -80,
+     "scrollY": -26.6,
+     "alt_hud": [
+      7,
+      11,
+      15,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      5
+     ],
+     "hud_dugme": [
+      1
+     ]
+    },
+    {
+     "dy": -40,
+     "scrollY": 13.4,
+     "alt_hud": [
+      7,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      5
+     ],
+     "hud_dugme": [
+      1
+     ]
+    },
+    {
+     "dy": 0,
+     "scrollY": 53.4,
+     "alt_hud": [
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      9,
+      5
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 40,
+     "scrollY": 93.4,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      9,
+      5
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 80,
+     "scrollY": 123.8,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      9,
+      14,
+      5
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 120,
+     "scrollY": 123.8,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      9,
+      14,
+      5
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 160,
+     "scrollY": 123.8,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      9,
+      14,
+      5
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 200,
+     "scrollY": 123.8,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      9,
+      14,
+      5
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 240,
+     "scrollY": 123.8,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      9,
+      14,
+      5
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 280,
+     "scrollY": 123.8,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      9,
+      14,
+      5
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 320,
+     "scrollY": 123.8,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      9,
+      14,
+      5
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 360,
+     "scrollY": 123.8,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      9,
+      14,
+      5
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 400,
+     "scrollY": 123.8,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      9,
+      14,
+      5
+     ],
+     "hud_dugme": []
+    }
+   ]
+  },
+  "m3_kale": {
+   "kutu": [
+    595,
+    103,
+    762,
+    269
+   ],
+   "hud_alt_girdi": 0,
+   "hud_ust_girdi": 0,
+   "ekran_disi": false
+  },
+  "m2_yol_uclari": [
+   {
+    "giris": [
+     39,
+     92
+    ],
+    "cikis": [
+     650,
+     228
+    ],
+    "giris_gorunur": true,
+    "giris_hud": false
+   },
+   {
+    "giris": [
+     39,
+     344
+    ],
+    "cikis": [
+     650,
+     228
+    ],
+    "giris_gorunur": true,
+    "giris_hud": true
+   },
+   {
+    "giris": [
+     187,
+     5
+    ],
+    "cikis": [
+     650,
+     228
+    ],
+    "giris_gorunur": true,
+    "giris_hud": false
+   }
+  ],
+  "m1_gorunen": {
+   "ort": 0.851,
+   "min": 0.549,
+   "tepe_min": 0.884
+  },
+  "bant_kal": [
+   {
+    "i": 1,
+    "model_tepe": 113.2,
+    "gercek_tepe": 112.6,
+    "tepe_fark": 0.6,
+    "model_taban": 227.0,
+    "gercek_taban": 226.1,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 94.4
+   },
+   {
+    "i": 2,
+    "model_tepe": 68.8,
+    "gercek_tepe": 64.5,
+    "tepe_fark": 4.3,
+    "model_taban": 182.6,
+    "gercek_taban": 179.8,
+    "taban_fark": 2.8,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": true,
+    "px_bas": 120.3
+   },
+   {
+    "i": 3,
+    "model_tepe": 157.6,
+    "gercek_tepe": 161.9,
+    "tepe_fark": -4.3,
+    "model_taban": 271.4,
+    "gercek_taban": 271.1,
+    "taban_fark": 0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 150.0
+   },
+   {
+    "i": 4,
+    "model_tepe": 109.5,
+    "gercek_tepe": 118.1,
+    "tepe_fark": -8.6,
+    "model_taban": 223.3,
+    "gercek_taban": 223.6,
+    "taban_fark": -0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 172.2
+   },
+   {
+    "i": 5,
+    "model_tepe": -12.6,
+    "gercek_tepe": 16.3,
+    "tepe_fark": -29.0,
+    "model_taban": 101.2,
+    "gercek_taban": 102.1,
+    "taban_fark": -0.9,
+    "gercek_ust_girdi": 23.4,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 52.4,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 253.6
+   },
+   {
+    "i": 6,
+    "model_tepe": 172.4,
+    "gercek_tepe": 171.8,
+    "tepe_fark": 0.6,
+    "model_taban": 286.2,
+    "gercek_taban": 285.3,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 264.7
+   },
+   {
+    "i": 7,
+    "model_tepe": 216.8,
+    "gercek_tepe": 212.5,
+    "tepe_fark": 4.3,
+    "model_taban": 330.7,
+    "gercek_taban": 327.9,
+    "taban_fark": 2.8,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 290.6
+   },
+   {
+    "i": 8,
+    "model_tepe": 83.6,
+    "gercek_tepe": 89.1,
+    "tepe_fark": -5.6,
+    "model_taban": 197.4,
+    "gercek_taban": 197.1,
+    "taban_fark": 0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 296.5
+   },
+   {
+    "i": 9,
+    "model_tepe": 35.5,
+    "gercek_tepe": 44.1,
+    "tepe_fark": -8.6,
+    "model_taban": 149.3,
+    "gercek_taban": 149.6,
+    "taban_fark": -0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 4.3,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 301.7
+   },
+   {
+    "i": 10,
+    "model_tepe": 157.6,
+    "gercek_tepe": 186.6,
+    "tepe_fark": -29.0,
+    "model_taban": 271.4,
+    "gercek_taban": 272.4,
+    "taban_fark": -0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 331.3
+   },
+   {
+    "i": 11,
+    "model_tepe": 202.0,
+    "gercek_tepe": 201.4,
+    "tepe_fark": 0.6,
+    "model_taban": 315.8,
+    "gercek_taban": 314.9,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 364.6
+   },
+   {
+    "i": 12,
+    "model_tepe": 87.3,
+    "gercek_tepe": 83.6,
+    "tepe_fark": 3.7,
+    "model_taban": 201.1,
+    "gercek_taban": 198.3,
+    "taban_fark": 2.8,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 369.9
+   },
+   {
+    "i": 13,
+    "model_tepe": 165.0,
+    "gercek_tepe": 169.3,
+    "tepe_fark": -4.3,
+    "model_taban": 278.8,
+    "gercek_taban": 278.5,
+    "taban_fark": 0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 409.0
+   },
+   {
+    "i": 14,
+    "model_tepe": 61.4,
+    "gercek_tepe": 70.0,
+    "tepe_fark": -8.6,
+    "model_taban": 175.2,
+    "gercek_taban": 175.5,
+    "taban_fark": -0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 431.3
+   },
+   {
+    "i": 15,
+    "model_tepe": 205.7,
+    "gercek_tepe": 234.7,
+    "tepe_fark": -29.0,
+    "model_taban": 319.5,
+    "gercek_taban": 320.5,
+    "taban_fark": -0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 449.8
+   },
+   {
+    "i": 16,
+    "model_tepe": 102.1,
+    "gercek_tepe": 101.5,
+    "tepe_fark": 0.6,
+    "model_taban": 215.9,
+    "gercek_taban": 215.0,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 468.3
+   },
+   {
+    "i": 17,
+    "model_tepe": 187.2,
+    "gercek_tepe": 182.9,
+    "tepe_fark": 4.3,
+    "model_taban": 301.0,
+    "gercek_taban": 298.3,
+    "taban_fark": 2.8,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 516.4
+   },
+   {
+    "i": 18,
+    "model_tepe": 116.9,
+    "gercek_tepe": 121.2,
+    "tepe_fark": -4.3,
+    "model_taban": 230.7,
+    "gercek_taban": 230.4,
+    "taban_fark": 0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 542.3
+   },
+   {
+    "i": 19,
+    "model_tepe": 224.2,
+    "gercek_tepe": 232.9,
+    "tepe_fark": -8.6,
+    "model_taban": 338.1,
+    "gercek_taban": 338.4,
+    "taban_fark": -0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 2.5,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 2.2,
+    "gercek_hud_zon": false,
+    "px_bas": 560.8
+   },
+   {
+    "i": 20,
+    "model_tepe": 72.5,
+    "gercek_tepe": 101.5,
+    "tepe_fark": -29.0,
+    "model_taban": 186.3,
+    "gercek_taban": 187.2,
+    "taban_fark": -0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 568.2
+   }
+  ],
+  "m4_uc": [
+   {
+    "slot": 1,
+    "cember": [
+     -8,
+     108,
+     197,
+     313
+    ],
+    "menu": [
+     6,
+     57,
+     241,
+     287
+    ],
+    "ekran": [
+     844,
+     390
+    ]
+   },
+   {
+    "slot": 5,
+    "cember": [
+     151,
+     -18,
+     356,
+     188
+    ],
+    "menu": [
+     148,
+     49,
+     330,
+     258
+    ],
+    "ekran": [
+     844,
+     390
+    ]
+   },
+   {
+    "slot": 19,
+    "cember": [
+     458,
+     219,
+     664,
+     424
+    ],
+    "menu": [
+     455,
+     178,
+     637,
+     386
+    ],
+    "ekran": [
+     844,
+     390
+    ]
+   },
+   {
+    "slot": 20,
+    "cember": [
+     465,
+     67,
+     671,
+     273
+    ],
+    "menu": [
+     437,
+     99,
+     619,
+     308
+    ],
+    "ekran": [
+     844,
+     390
+    ]
+   }
+  ],
+  "m6_dokunma": {
+   "n": 20,
+   "plaka_gorunen_dogru": 18,
+   "tepe_gecerli": 20,
+   "tepe_dogru": 16
+  },
+  "m4_menu_tasma": {
+   "en_cok": 0,
+   "taşan": [],
+   "not_": "[sol,ust,sag,alt] px; menu bileşenlerinin sınırı, ekran dışına çıkan px"
+  },
+  "m278": {
+   "ornek": 824,
+   "hud": 130,
+   "band": 58,
+   "boss_ornek": 26,
+   "boss_arkada": 22,
+   "kahraman_plakada": 16,
+   "asker_plakada": 0,
+   "asker_ornek": 0,
+   "boss_gorundu": true,
+   "hud_bolge": {
+    "[62, 66, 102, 106]": 38,
+    "[170, 51, 210, 91]": 38,
+    "[25, 305, 86, 367]": 54
+   },
+   "son": {
+    "idx": 10,
+    "tot": 11,
+    "kalan": 19,
+    "bitti": true
+   }
+  },
+  "hata": []
+ },
+ "h12t_1050x450": {
+  "ad": "h12t_1050x450",
+  "sid": 22,
+  "m1_acilis": {
+   "plaka_hud_alt": [
+    [
+     7,
+     2.2
+    ],
+    [
+     19,
+     11.0
+    ]
+   ],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [
+    [
+     5,
+     16.0
+    ]
+   ],
+   "kafa_hud_ust": [
+    [
+     9,
+     5.0
+    ]
+   ],
+   "hud_dugme": [
+    [
+     1,
+     [
+      99,
+      265,
+      145,
+      310
+     ]
+    ]
+   ],
+   "yan_tasma": []
+  },
+  "G": {
+   "w": 1050,
+   "h": 450,
+   "castle": [
+    729.859375,
+    120.27604166666666,
+    926.734375,
+    317.15104166666663
+   ],
+   "paths": [
+    [
+     [
+      72.1875,
+      107.91666666666666
+     ],
+     [
+      794.0982087809343,
+      267.8126651897181
+     ]
+    ],
+    [
+     [
+      72.1875,
+      405.41666666666663
+     ],
+     [
+      794.0982087809343,
+      267.81266518971813
+     ]
+    ],
+    [
+     [
+      247.1875,
+      5.104166666666666
+     ],
+     [
+      794.0982087809343,
+      267.8126651897181
+     ]
+    ]
+   ],
+   "boss": false,
+   "hudz": [
+    [
+     540,
+     2,
+     602,
+     63
+    ],
+    [
+     603,
+     2,
+     664,
+     63
+    ],
+    [
+     28,
+     352,
+     99,
+     423
+    ],
+    [
+     127,
+     380,
+     190,
+     443
+    ],
+    [
+     193,
+     380,
+     256,
+     443
+    ],
+    [
+     817,
+     384,
+     1025,
+     440
+    ],
+    [
+     100,
+     78,
+     146,
+     123
+    ],
+    [
+     99,
+     265,
+     145,
+     310
+    ],
+    [
+     228,
+     59,
+     274,
+     105
+    ]
+   ]
+  },
+  "kamera_tara": {
+   "x0": -108,
+   "y0": 41.428571428571445,
+   "zoom": 0.875,
+   "tara": [
+    {
+     "dy": -400,
+     "scrollY": -162.9,
+     "alt_hud": [
+      3,
+      6,
+      7,
+      10,
+      11,
+      13,
+      15,
+      17,
+      19
+     ],
+     "ekran_disi": [
+      7,
+      15,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "dy": -360,
+     "scrollY": -162.9,
+     "alt_hud": [
+      3,
+      6,
+      7,
+      10,
+      11,
+      13,
+      15,
+      17,
+      19
+     ],
+     "ekran_disi": [
+      7,
+      15,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "dy": -320,
+     "scrollY": -162.9,
+     "alt_hud": [
+      3,
+      6,
+      7,
+      10,
+      11,
+      13,
+      15,
+      17,
+      19
+     ],
+     "ekran_disi": [
+      7,
+      15,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "dy": -280,
+     "scrollY": -162.9,
+     "alt_hud": [
+      3,
+      6,
+      7,
+      10,
+      11,
+      13,
+      15,
+      17,
+      19
+     ],
+     "ekran_disi": [
+      7,
+      15,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "dy": -240,
+     "scrollY": -162.9,
+     "alt_hud": [
+      3,
+      6,
+      7,
+      10,
+      11,
+      13,
+      15,
+      17,
+      19
+     ],
+     "ekran_disi": [
+      7,
+      15,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "dy": -200,
+     "scrollY": -158.6,
+     "alt_hud": [
+      3,
+      6,
+      7,
+      10,
+      11,
+      13,
+      15,
+      17,
+      19
+     ],
+     "ekran_disi": [
+      7,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "dy": -160,
+     "scrollY": -118.6,
+     "alt_hud": [
+      6,
+      7,
+      11,
+      15,
+      17,
+      19
+     ],
+     "ekran_disi": [
+      19
+     ],
+     "kafa_ust": [
+      5
+     ],
+     "hud_dugme": [
+      1,
+      2
+     ]
+    },
+    {
+     "dy": -120,
+     "scrollY": -78.6,
+     "alt_hud": [
+      7,
+      11,
+      15,
+      17,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      5
+     ],
+     "hud_dugme": [
+      1
+     ]
+    },
+    {
+     "dy": -80,
+     "scrollY": -38.6,
+     "alt_hud": [
+      7,
+      11,
+      15,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      5
+     ],
+     "hud_dugme": [
+      1
+     ]
+    },
+    {
+     "dy": -40,
+     "scrollY": 1.4,
+     "alt_hud": [
+      7,
+      15,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      5
+     ],
+     "hud_dugme": [
+      1
+     ]
+    },
+    {
+     "dy": 0,
+     "scrollY": 41.4,
+     "alt_hud": [
+      7,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      9,
+      5
+     ],
+     "hud_dugme": [
+      1
+     ]
+    },
+    {
+     "dy": 40,
+     "scrollY": 81.4,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      9,
+      5
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 80,
+     "scrollY": 121.4,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      9,
+      14,
+      5
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 120,
+     "scrollY": 138.9,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      2,
+      9,
+      14,
+      5
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 160,
+     "scrollY": 138.9,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      2,
+      9,
+      14,
+      5
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 200,
+     "scrollY": 138.9,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      2,
+      9,
+      14,
+      5
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 240,
+     "scrollY": 138.9,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      2,
+      9,
+      14,
+      5
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 280,
+     "scrollY": 138.9,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      2,
+      9,
+      14,
+      5
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 320,
+     "scrollY": 138.9,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      2,
+      9,
+      14,
+      5
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 360,
+     "scrollY": 138.9,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      2,
+      9,
+      14,
+      5
+     ],
+     "hud_dugme": []
+    },
+    {
+     "dy": 400,
+     "scrollY": 138.9,
+     "alt_hud": [],
+     "ekran_disi": [],
+     "kafa_ust": [
+      2,
+      9,
+      14,
+      5
+     ],
+     "hud_dugme": []
+    }
+   ]
+  },
+  "m3_kale": {
+   "kutu": [
+    730,
+    120,
+    927,
+    317
+   ],
+   "hud_alt_girdi": 0,
+   "hud_ust_girdi": 0,
+   "ekran_disi": false
+  },
+  "m2_yol_uclari": [
+   {
+    "giris": [
+     72,
+     108
+    ],
+    "cikis": [
+     794,
+     268
+    ],
+    "giris_gorunur": true,
+    "giris_hud": false
+   },
+   {
+    "giris": [
+     72,
+     405
+    ],
+    "cikis": [
+     794,
+     268
+    ],
+    "giris_gorunur": true,
+    "giris_hud": true
+   },
+   {
+    "giris": [
+     247,
+     5
+    ],
+    "cikis": [
+     794,
+     268
+    ],
+    "giris_gorunur": true,
+    "giris_hud": false
+   }
+  ],
+  "m1_gorunen": {
+   "ort": 0.851,
+   "min": 0.549,
+   "tepe_min": 0.884
+  },
+  "bant_kal": [
+   {
+    "i": 1,
+    "model_tepe": 132.7,
+    "gercek_tepe": 132.0,
+    "tepe_fark": 0.7,
+    "model_taban": 267.2,
+    "gercek_taban": 266.1,
+    "taban_fark": 1.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": true,
+    "px_bas": 137.8
+   },
+   {
+    "i": 2,
+    "model_tepe": 80.2,
+    "gercek_tepe": 75.1,
+    "tepe_fark": 5.1,
+    "model_taban": 214.7,
+    "gercek_taban": 211.5,
+    "taban_fark": 3.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 168.4
+   },
+   {
+    "i": 3,
+    "model_tepe": 185.2,
+    "gercek_tepe": 190.3,
+    "tepe_fark": -5.1,
+    "model_taban": 319.7,
+    "gercek_taban": 319.4,
+    "taban_fark": 0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 203.4
+   },
+   {
+    "i": 4,
+    "model_tepe": 128.3,
+    "gercek_tepe": 138.5,
+    "tepe_fark": -10.2,
+    "model_taban": 262.9,
+    "gercek_taban": 263.2,
+    "taban_fark": -0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 229.7
+   },
+   {
+    "i": 5,
+    "model_tepe": -16.0,
+    "gercek_tepe": 18.2,
+    "tepe_fark": -34.3,
+    "model_taban": 118.5,
+    "gercek_taban": 119.6,
+    "taban_fark": -1.1,
+    "gercek_ust_girdi": 27.6,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 61.9,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 325.9
+   },
+   {
+    "i": 6,
+    "model_tepe": 202.7,
+    "gercek_tepe": 202.0,
+    "tepe_fark": 0.7,
+    "model_taban": 337.2,
+    "gercek_taban": 336.1,
+    "taban_fark": 1.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 339.1
+   },
+   {
+    "i": 7,
+    "model_tepe": 255.2,
+    "gercek_tepe": 250.1,
+    "tepe_fark": 5.1,
+    "model_taban": 389.7,
+    "gercek_taban": 386.5,
+    "taban_fark": 3.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 2.2,
+    "gercek_hud_zon": false,
+    "px_bas": 369.7
+   },
+   {
+    "i": 8,
+    "model_tepe": 97.7,
+    "gercek_tepe": 104.3,
+    "tepe_fark": -6.6,
+    "model_taban": 232.2,
+    "gercek_taban": 231.9,
+    "taban_fark": 0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 376.6
+   },
+   {
+    "i": 9,
+    "model_tepe": 40.8,
+    "gercek_tepe": 51.0,
+    "tepe_fark": -10.2,
+    "model_taban": 175.4,
+    "gercek_taban": 175.7,
+    "taban_fark": -0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 5.0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 382.8
+   },
+   {
+    "i": 10,
+    "model_tepe": 185.2,
+    "gercek_tepe": 219.5,
+    "tepe_fark": -34.3,
+    "model_taban": 319.7,
+    "gercek_taban": 320.8,
+    "taban_fark": -1.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 417.8
+   },
+   {
+    "i": 11,
+    "model_tepe": 237.7,
+    "gercek_tepe": 237.0,
+    "tepe_fark": 0.7,
+    "model_taban": 372.2,
+    "gercek_taban": 371.1,
+    "taban_fark": 1.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 457.2
+   },
+   {
+    "i": 12,
+    "model_tepe": 102.1,
+    "gercek_tepe": 97.7,
+    "tepe_fark": 4.4,
+    "model_taban": 236.6,
+    "gercek_taban": 233.3,
+    "taban_fark": 3.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 463.4
+   },
+   {
+    "i": 13,
+    "model_tepe": 194.0,
+    "gercek_tepe": 199.1,
+    "tepe_fark": -5.1,
+    "model_taban": 328.5,
+    "gercek_taban": 328.1,
+    "taban_fark": 0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 509.7
+   },
+   {
+    "i": 14,
+    "model_tepe": 71.5,
+    "gercek_tepe": 81.7,
+    "tepe_fark": -10.2,
+    "model_taban": 206.0,
+    "gercek_taban": 206.4,
+    "taban_fark": -0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 535.9
+   },
+   {
+    "i": 15,
+    "model_tepe": 242.1,
+    "gercek_tepe": 276.4,
+    "tepe_fark": -34.3,
+    "model_taban": 376.6,
+    "gercek_taban": 377.7,
+    "taban_fark": -1.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 557.8
+   },
+   {
+    "i": 16,
+    "model_tepe": 119.6,
+    "gercek_tepe": 118.9,
+    "tepe_fark": 0.7,
+    "model_taban": 254.1,
+    "gercek_taban": 253.0,
+    "taban_fark": 1.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 579.7
+   },
+   {
+    "i": 17,
+    "model_tepe": 220.2,
+    "gercek_tepe": 215.1,
+    "tepe_fark": 5.1,
+    "model_taban": 354.7,
+    "gercek_taban": 351.5,
+    "taban_fark": 3.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 636.6
+   },
+   {
+    "i": 18,
+    "model_tepe": 137.1,
+    "gercek_tepe": 142.2,
+    "tepe_fark": -5.1,
+    "model_taban": 271.6,
+    "gercek_taban": 271.2,
+    "taban_fark": 0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 667.2
+   },
+   {
+    "i": 19,
+    "model_tepe": 264.0,
+    "gercek_tepe": 274.2,
+    "tepe_fark": -10.2,
+    "model_taban": 398.5,
+    "gercek_taban": 398.9,
+    "taban_fark": -0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 11.4,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 11.0,
+    "gercek_hud_zon": false,
+    "px_bas": 689.1
+   },
+   {
+    "i": 20,
+    "model_tepe": 84.6,
+    "gercek_tepe": 118.9,
+    "tepe_fark": -34.3,
+    "model_taban": 219.1,
+    "gercek_taban": 220.2,
+    "taban_fark": -1.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 697.8
+   }
+  ],
+  "m4_uc": [
+   {
+    "slot": 1,
+    "cember": [
+     16,
+     127,
+     259,
+     369
+    ],
+    "menu": [
+     27,
+     103,
+     298,
+     369
+    ],
+    "ekran": [
+     1050,
+     450
+    ]
+   },
+   {
+    "slot": 5,
+    "cember": [
+     205,
+     -22,
+     447,
+     221
+    ],
+    "menu": [
+     204,
+     57,
+     414,
+     298
+    ],
+    "ekran": [
+     1050,
+     450
+    ]
+   },
+   {
+    "slot": 19,
+    "cember": [
+     568,
+     258,
+     810,
+     501
+    ],
+    "menu": [
+     567,
+     204,
+     777,
+     445
+    ],
+    "ekran": [
+     1050,
+     450
+    ]
+   },
+   {
+    "slot": 20,
+    "cember": [
+     576,
+     78,
+     819,
+     321
+    ],
+    "menu": [
+     545,
+     119,
+     755,
+     359
+    ],
+    "ekran": [
+     1050,
+     450
+    ]
+   }
+  ],
+  "m6_dokunma": {
+   "n": 20,
+   "plaka_gorunen_dogru": 18,
+   "tepe_gecerli": 20,
+   "tepe_dogru": 16
+  },
+  "m4_menu_tasma": {
+   "en_cok": 0,
+   "taşan": [],
+   "not_": "[sol,ust,sag,alt] px; menu bileşenlerinin sınırı, ekran dışına çıkan px"
+  },
+  "m278": {
+   "ornek": 1638,
+   "hud": 158,
+   "band": 87,
+   "boss_ornek": 25,
+   "boss_arkada": 22,
+   "kahraman_plakada": 12,
+   "asker_plakada": 0,
+   "asker_ornek": 0,
+   "boss_gorundu": true,
+   "hud_bolge": {
+    "[100, 78, 146, 123]": 46,
+    "[127, 380, 190, 443]": 42,
+    "[228, 59, 274, 105]": 43,
+    "[28, 352, 99, 423]": 27
+   },
+   "son": {
+    "idx": 10,
+    "tot": 11,
+    "kalan": 22,
+    "bitti": true
+   }
+  },
+  "hata": []
+ },
+ "h08t_844x390": {
+  "ad": "h08t_844x390",
+  "sid": 14,
+  "m1_acilis": {
+   "plaka_hud_alt": [
+    [
+     5,
+     11.4
+    ],
+    [
+     16,
+     11.4
+    ],
+    [
+     19,
+     18.4
+    ]
+   ],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [
+    [
+     3,
+     18.6
+    ],
+    [
+     6,
+     18.6
+    ],
+    [
+     10,
+     18.6
+    ],
+    [
+     17,
+     11.6
+    ]
+   ],
+   "hud_dugme": [
+    [
+     1,
+     [
+      50,
+      229,
+      90,
+      269
+     ]
+    ],
+    [
+     19,
+     [
+      642,
+      333,
+      823,
+      381
+     ]
+    ]
+   ],
+   "yan_tasma": []
+  },
+  "G": {
+   "w": 843.90625,
+   "h": 390,
+   "castle": [
+    593.3891547309029,
+    114.54269205729167,
+    751.6215766059029,
+    272.7751139322917
+   ],
+   "paths": [
+    [
+     [
+      58.06542968750001,
+      127.75802951388891
+     ],
+     [
+      645.0192055122759,
+      233.12086224300612
+     ]
+    ],
+    [
+     [
+      58.06542968750001,
+      283.93929036458337
+     ],
+     [
+      645.0192055122759,
+      233.1208622430061
+     ]
+    ]
+   ],
+   "boss": false,
+   "hudz": [
+    [
+     468,
+     1,
+     521,
+     55
+    ],
+    [
+     522,
+     1,
+     576,
+     55
+    ],
+    [
+     25,
+     305,
+     86,
+     367
+    ],
+    [
+     110,
+     330,
+     164,
+     384
+    ],
+    [
+     167,
+     330,
+     221,
+     384
+    ],
+    [
+     642,
+     333,
+     823,
+     381
+    ],
+    [
+     79,
+     101,
+     119,
+     140
+    ],
+    [
+     50,
+     229,
+     90,
+     269
+    ]
+   ]
+  },
+  "kamera_tara": {
+   "x0": -16.5,
+   "y0": 90.53145057766369,
+   "zoom": 0.8114583333333334,
+   "tara": [
+    {
+     "dy": -400,
+     "scrollY": -114.5,
+     "alt_hud": [
+      5,
+      11,
+      15,
+      16,
+      19
+     ],
+     "ekran_disi": [
+      5,
+      16,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2
+     ]
+    },
+    {
+     "dy": -360,
+     "scrollY": -114.5,
+     "alt_hud": [
+      5,
+      11,
+      15,
+      16,
+      19
+     ],
+     "ekran_disi": [
+      5,
+      16,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2
+     ]
+    },
+    {
+     "dy": -320,
+     "scrollY": -114.5,
+     "alt_hud": [
+      5,
+      11,
+      15,
+      16,
+      19
+     ],
+     "ekran_disi": [
+      5,
+      16,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2
+     ]
+    },
+    {
+     "dy": -280,
+     "scrollY": -114.5,
+     "alt_hud": [
+      5,
+      11,
+      15,
+      16,
+      19
+     ],
+     "ekran_disi": [
+      5,
+      16,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2
+     ]
+    },
+    {
+     "dy": -240,
+     "scrollY": -114.5,
+     "alt_hud": [
+      5,
+      11,
+      15,
+      16,
+      19
+     ],
+     "ekran_disi": [
+      5,
+      16,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2
+     ]
+    },
+    {
+     "dy": -200,
+     "scrollY": -109.5,
+     "alt_hud": [
+      5,
+      11,
+      15,
+      16,
+      19
+     ],
+     "ekran_disi": [
+      5,
+      16,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2
+     ]
+    },
+    {
+     "dy": -160,
+     "scrollY": -69.5,
+     "alt_hud": [
+      5,
+      11,
+      15,
+      16,
+      19
+     ],
+     "ekran_disi": [
+      5,
+      16,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2,
+      19
+     ]
+    },
+    {
+     "dy": -120,
+     "scrollY": -29.5,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [],
+     "hud_dugme": [
+      2,
+      19
+     ]
+    },
+    {
+     "dy": -80,
+     "scrollY": 10.5,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      19
+     ]
+    },
+    {
+     "dy": -40,
+     "scrollY": 50.5,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      3,
+      6,
+      10
+     ],
+     "hud_dugme": [
+      1,
+      19
+     ]
+    },
+    {
+     "dy": 0,
+     "scrollY": 90.5,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1,
+      19
+     ]
+    },
+    {
+     "dy": 40,
+     "scrollY": 90.5,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1,
+      19
+     ]
+    },
+    {
+     "dy": 80,
+     "scrollY": 90.5,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1,
+      19
+     ]
+    },
+    {
+     "dy": 120,
+     "scrollY": 90.5,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1,
+      19
+     ]
+    },
+    {
+     "dy": 160,
+     "scrollY": 90.5,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1,
+      19
+     ]
+    },
+    {
+     "dy": 200,
+     "scrollY": 90.5,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1,
+      19
+     ]
+    },
+    {
+     "dy": 240,
+     "scrollY": 90.5,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1,
+      19
+     ]
+    },
+    {
+     "dy": 280,
+     "scrollY": 90.5,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1,
+      19
+     ]
+    },
+    {
+     "dy": 320,
+     "scrollY": 90.5,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1,
+      19
+     ]
+    },
+    {
+     "dy": 360,
+     "scrollY": 90.5,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1,
+      19
+     ]
+    },
+    {
+     "dy": 400,
+     "scrollY": 90.5,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1,
+      19
+     ]
+    }
+   ]
+  },
+  "m3_kale": {
+   "kutu": [
+    593,
+    115,
+    752,
+    273
+   ],
+   "hud_alt_girdi": 0,
+   "hud_ust_girdi": 0,
+   "ekran_disi": false
+  },
+  "m2_yol_uclari": [
+   {
+    "giris": [
+     58,
+     128
+    ],
+    "cikis": [
+     645,
+     233
+    ],
+    "giris_gorunur": true,
+    "giris_hud": false
+   },
+   {
+    "giris": [
+     58,
+     284
+    ],
+    "cikis": [
+     645,
+     233
+    ],
+    "giris_gorunur": true,
+    "giris_hud": false
+   }
+  ],
+  "m1_gorunen": {
+   "ort": 0.883,
+   "min": 0.22,
+   "tepe_min": 0.72
+  },
+  "bant_kal": [
+   {
+    "i": 1,
+    "model_tepe": 154.7,
+    "gercek_tepe": 154.1,
+    "tepe_fark": 0.6,
+    "model_taban": 262.8,
+    "gercek_taban": 262.0,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 114.3
+   },
+   {
+    "i": 2,
+    "model_tepe": 109.0,
+    "gercek_tepe": 104.9,
+    "tepe_fark": 4.1,
+    "model_taban": 217.1,
+    "gercek_taban": 214.5,
+    "taban_fark": 2.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 153.0
+   },
+   {
+    "i": 3,
+    "model_tepe": 21.1,
+    "gercek_tepe": 25.2,
+    "tepe_fark": -4.1,
+    "model_taban": 129.2,
+    "gercek_taban": 128.9,
+    "taban_fark": 0.3,
+    "gercek_ust_girdi": 14.5,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 18.6,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 205.7
+   },
+   {
+    "i": 4,
+    "model_tepe": 109.0,
+    "gercek_tepe": 117.2,
+    "tepe_fark": -8.2,
+    "model_taban": 217.1,
+    "gercek_taban": 217.4,
+    "taban_fark": -0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 233.9
+   },
+   {
+    "i": 5,
+    "model_tepe": 239.1,
+    "gercek_tepe": 266.7,
+    "tepe_fark": -27.5,
+    "model_taban": 347.2,
+    "gercek_taban": 348.1,
+    "taban_fark": -0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 12.3,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 11.4,
+    "gercek_hud_zon": false,
+    "px_bas": 269.0
+   },
+   {
+    "i": 6,
+    "model_tepe": 21.1,
+    "gercek_tepe": 20.5,
+    "tepe_fark": 0.6,
+    "model_taban": 129.2,
+    "gercek_taban": 128.3,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 19.2,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 18.6,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 276.1
+   },
+   {
+    "i": 7,
+    "model_tepe": 161.7,
+    "gercek_tepe": 157.6,
+    "tepe_fark": 4.1,
+    "model_taban": 269.9,
+    "gercek_taban": 267.2,
+    "taban_fark": 2.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 304.2
+   },
+   {
+    "i": 8,
+    "model_tepe": 63.3,
+    "gercek_tepe": 67.4,
+    "tepe_fark": -4.1,
+    "model_taban": 171.4,
+    "gercek_taban": 171.1,
+    "taban_fark": 0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 311.2
+   },
+   {
+    "i": 9,
+    "model_tepe": 137.1,
+    "gercek_tepe": 145.3,
+    "tepe_fark": -8.2,
+    "model_taban": 245.3,
+    "gercek_taban": 245.6,
+    "taban_fark": -0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 364.0
+   },
+   {
+    "i": 10,
+    "model_tepe": 21.1,
+    "gercek_tepe": 48.6,
+    "tepe_fark": -27.5,
+    "model_taban": 129.2,
+    "gercek_taban": 130.1,
+    "taban_fark": -0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 18.6,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 381.6
+   },
+   {
+    "i": 11,
+    "model_tepe": 186.4,
+    "gercek_tepe": 185.8,
+    "tepe_fark": 0.6,
+    "model_taban": 294.5,
+    "gercek_taban": 293.6,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 381.6
+   },
+   {
+    "i": 12,
+    "model_tepe": 66.8,
+    "gercek_tepe": 62.7,
+    "tepe_fark": 4.1,
+    "model_taban": 174.9,
+    "gercek_taban": 172.3,
+    "taban_fark": 2.6,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 409.7
+   },
+   {
+    "i": 13,
+    "model_tepe": 137.1,
+    "gercek_tepe": 141.2,
+    "tepe_fark": -4.1,
+    "model_taban": 245.3,
+    "gercek_taban": 245.0,
+    "taban_fark": 0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 469.5
+   },
+   {
+    "i": 14,
+    "model_tepe": 52.7,
+    "gercek_tepe": 60.9,
+    "tepe_fark": -8.2,
+    "model_taban": 160.9,
+    "gercek_taban": 161.2,
+    "taban_fark": -0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 504.6
+   },
+   {
+    "i": 15,
+    "model_tepe": 189.9,
+    "gercek_tepe": 217.4,
+    "tepe_fark": -27.5,
+    "model_taban": 298.0,
+    "gercek_taban": 298.9,
+    "taban_fark": -0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 525.7
+   },
+   {
+    "i": 16,
+    "model_tepe": 239.1,
+    "gercek_tepe": 238.5,
+    "tepe_fark": 0.6,
+    "model_taban": 347.2,
+    "gercek_taban": 346.4,
+    "taban_fark": 0.9,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 10.5,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 11.4,
+    "gercek_hud_zon": false,
+    "px_bas": 525.7
+   },
+   {
+    "i": 17,
+    "model_tepe": 28.1,
+    "gercek_tepe": 24.0,
+    "tepe_fark": 4.1,
+    "model_taban": 136.3,
+    "gercek_taban": 133.6,
+    "taban_fark": 2.6,
+    "gercek_ust_girdi": 15.7,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 11.6,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": true,
+    "px_bas": 564.4
+   },
+   {
+    "i": 18,
+    "model_tepe": 77.4,
+    "gercek_tepe": 81.5,
+    "tepe_fark": -4.1,
+    "model_taban": 185.5,
+    "gercek_taban": 185.2,
+    "taban_fark": 0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 567.9
+   },
+   {
+    "i": 19,
+    "model_tepe": 246.1,
+    "gercek_tepe": 254.3,
+    "tepe_fark": -8.2,
+    "model_taban": 354.3,
+    "gercek_taban": 354.6,
+    "taban_fark": -0.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 18.7,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 18.4,
+    "gercek_hud_zon": false,
+    "px_bas": 610.1
+   }
+  ],
+  "m4_uc": [
+   {
+    "slot": 1,
+    "cember": [
+     17,
+     150,
+     212,
+     345
+    ],
+    "menu": [
+     38,
+     111,
+     219,
+     320
+    ],
+    "ekran": [
+     844,
+     390
+    ]
+   },
+   {
+    "slot": 3,
+    "cember": [
+     108,
+     16,
+     303,
+     211
+    ],
+    "menu": [
+     100,
+     50,
+     282,
+     259
+    ],
+    "ekran": [
+     844,
+     390
+    ]
+   },
+   {
+    "slot": 19,
+    "cember": [
+     513,
+     241,
+     708,
+     436
+    ],
+    "menu": [
+     490,
+     174,
+     672,
+     383
+    ],
+    "ekran": [
+     844,
+     390
+    ]
+   }
+  ],
+  "m6_dokunma": {
+   "n": 19,
+   "plaka_gorunen_dogru": 19,
+   "tepe_gecerli": 19,
+   "tepe_dogru": 15
+  },
+  "m4_menu_tasma": {
+   "en_cok": 0,
+   "taşan": [],
+   "not_": "[sol,ust,sag,alt] px; menu bileşenlerinin sınırı, ekran dışına çıkan px"
+  },
+  "m278": {
+   "ornek": 1378,
+   "hud": 85,
+   "band": 0,
+   "boss_ornek": 27,
+   "boss_arkada": 18,
+   "kahraman_plakada": 0,
+   "asker_plakada": 0,
+   "asker_ornek": 0,
+   "boss_gorundu": true,
+   "hud_bolge": {
+    "[79, 101, 119, 140]": 85
+   },
+   "son": {
+    "idx": 9,
+    "tot": 10,
+    "kalan": 0,
+    "bitti": true
+   }
+  },
+  "hata": []
+ },
+ "h08t_1050x450": {
+  "ad": "h08t_1050x450",
+  "sid": 14,
+  "m1_acilis": {
+   "plaka_hud_alt": [
+    [
+     5,
+     13.9
+    ],
+    [
+     16,
+     13.9
+    ],
+    [
+     19,
+     22.7
+    ]
+   ],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [
+    [
+     3,
+     4.4
+    ],
+    [
+     6,
+     4.4
+    ],
+    [
+     10,
+     4.4
+    ]
+   ],
+   "kafa_hud_ust": [
+    [
+     14,
+     10.8
+    ],
+    [
+     17,
+     41.5
+    ]
+   ],
+   "hud_dugme": [
+    [
+     1,
+     [
+      82,
+      265,
+      128,
+      310
+     ]
+    ]
+   ],
+   "yan_tasma": []
+  },
+  "G": {
+   "w": 1050,
+   "h": 450,
+   "castle": [
+    738.2447916666666,
+    111.89062499999999,
+    935.1197916666666,
+    308.765625
+   ],
+   "paths": [
+    [
+     [
+      72.1875,
+      128.33333333333331
+     ],
+     [
+      802.4836254476011,
+      259.42724852305145
+     ]
+    ],
+    [
+     [
+      72.1875,
+      322.65625
+     ],
+     [
+      802.4836254476011,
+      259.4272485230514
+     ]
+    ]
+   ],
+   "boss": false,
+   "hudz": [
+    [
+     540,
+     2,
+     602,
+     63
+    ],
+    [
+     603,
+     2,
+     664,
+     63
+    ],
+    [
+     28,
+     352,
+     99,
+     423
+    ],
+    [
+     127,
+     380,
+     190,
+     443
+    ],
+    [
+     193,
+     380,
+     256,
+     443
+    ],
+    [
+     817,
+     384,
+     1025,
+     440
+    ],
+    [
+     100,
+     97,
+     146,
+     142
+    ],
+    [
+     82,
+     265,
+     128,
+     310
+    ]
+   ]
+  },
+  "kamera_tara": {
+   "x0": -108,
+   "y0": 126.42857142857144,
+   "zoom": 0.875,
+   "tara": [
+    {
+     "dy": -400,
+     "scrollY": -162.9,
+     "alt_hud": [
+      1,
+      5,
+      7,
+      11,
+      15,
+      16,
+      19
+     ],
+     "ekran_disi": [
+      5,
+      16,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "dy": -360,
+     "scrollY": -162.9,
+     "alt_hud": [
+      1,
+      5,
+      7,
+      11,
+      15,
+      16,
+      19
+     ],
+     "ekran_disi": [
+      5,
+      16,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "dy": -320,
+     "scrollY": -162.9,
+     "alt_hud": [
+      1,
+      5,
+      7,
+      11,
+      15,
+      16,
+      19
+     ],
+     "ekran_disi": [
+      5,
+      16,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "dy": -280,
+     "scrollY": -153.6,
+     "alt_hud": [
+      1,
+      5,
+      7,
+      11,
+      15,
+      16,
+      19
+     ],
+     "ekran_disi": [
+      5,
+      16,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "dy": -240,
+     "scrollY": -113.6,
+     "alt_hud": [
+      5,
+      7,
+      11,
+      15,
+      16,
+      19
+     ],
+     "ekran_disi": [
+      5,
+      16,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      1,
+      2
+     ]
+    },
+    {
+     "dy": -200,
+     "scrollY": -73.6,
+     "alt_hud": [
+      5,
+      11,
+      15,
+      16,
+      19
+     ],
+     "ekran_disi": [
+      5,
+      16,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      2
+     ]
+    },
+    {
+     "dy": -160,
+     "scrollY": -33.6,
+     "alt_hud": [
+      5,
+      11,
+      15,
+      16,
+      19
+     ],
+     "ekran_disi": [
+      5,
+      16,
+      19
+     ],
+     "kafa_ust": [],
+     "hud_dugme": [
+      2
+     ]
+    },
+    {
+     "dy": -120,
+     "scrollY": 6.4,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [
+      19
+     ],
+     "kafa_ust": [
+      3,
+      6,
+      10
+     ],
+     "hud_dugme": [
+      2
+     ]
+    },
+    {
+     "dy": -80,
+     "scrollY": 46.4,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1
+     ]
+    },
+    {
+     "dy": -40,
+     "scrollY": 86.4,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1
+     ]
+    },
+    {
+     "dy": 0,
+     "scrollY": 126.4,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      14,
+      17,
+      3,
+      6,
+      10
+     ],
+     "hud_dugme": [
+      1
+     ]
+    },
+    {
+     "dy": 40,
+     "scrollY": 138.9,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      8,
+      14,
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1
+     ]
+    },
+    {
+     "dy": 80,
+     "scrollY": 138.9,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      8,
+      14,
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1
+     ]
+    },
+    {
+     "dy": 120,
+     "scrollY": 138.9,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      8,
+      14,
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1
+     ]
+    },
+    {
+     "dy": 160,
+     "scrollY": 138.9,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      8,
+      14,
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1
+     ]
+    },
+    {
+     "dy": 200,
+     "scrollY": 138.9,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      8,
+      14,
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1
+     ]
+    },
+    {
+     "dy": 240,
+     "scrollY": 138.9,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      8,
+      14,
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1
+     ]
+    },
+    {
+     "dy": 280,
+     "scrollY": 138.9,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      8,
+      14,
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1
+     ]
+    },
+    {
+     "dy": 320,
+     "scrollY": 138.9,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      8,
+      14,
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1
+     ]
+    },
+    {
+     "dy": 360,
+     "scrollY": 138.9,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      8,
+      14,
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1
+     ]
+    },
+    {
+     "dy": 400,
+     "scrollY": 138.9,
+     "alt_hud": [
+      5,
+      16,
+      19
+     ],
+     "ekran_disi": [],
+     "kafa_ust": [
+      8,
+      14,
+      3,
+      6,
+      10,
+      17
+     ],
+     "hud_dugme": [
+      1
+     ]
+    }
+   ]
+  },
+  "m3_kale": {
+   "kutu": [
+    738,
+    112,
+    935,
+    309
+   ],
+   "hud_alt_girdi": 0,
+   "hud_ust_girdi": 0,
+   "ekran_disi": false
+  },
+  "m2_yol_uclari": [
+   {
+    "giris": [
+     72,
+     128
+    ],
+    "cikis": [
+     802,
+     259
+    ],
+    "giris_gorunur": true,
+    "giris_hud": false
+   },
+   {
+    "giris": [
+     72,
+     323
+    ],
+    "cikis": [
+     802,
+     259
+    ],
+    "giris_gorunur": true,
+    "giris_hud": false
+   }
+  ],
+  "m1_gorunen": {
+   "ort": 0.883,
+   "min": 0.22,
+   "tepe_min": 0.72
+  },
+  "bant_kal": [
+   {
+    "i": 1,
+    "model_tepe": 161.9,
+    "gercek_tepe": 161.1,
+    "tepe_fark": 0.7,
+    "model_taban": 296.4,
+    "gercek_taban": 295.3,
+    "taban_fark": 1.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": true,
+    "px_bas": 142.2
+   },
+   {
+    "i": 2,
+    "model_tepe": 105.0,
+    "gercek_tepe": 99.9,
+    "tepe_fark": 5.1,
+    "model_taban": 239.5,
+    "gercek_taban": 236.2,
+    "taban_fark": 3.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 190.3
+   },
+   {
+    "i": 3,
+    "model_tepe": -4.4,
+    "gercek_tepe": 0.7,
+    "tepe_fark": -5.1,
+    "model_taban": 130.2,
+    "gercek_taban": 129.8,
+    "taban_fark": 0.4,
+    "gercek_ust_girdi": 45.1,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 50.2,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 255.9
+   },
+   {
+    "i": 4,
+    "model_tepe": 105.0,
+    "gercek_tepe": 115.2,
+    "tepe_fark": -10.2,
+    "model_taban": 239.5,
+    "gercek_taban": 239.9,
+    "taban_fark": -0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 290.9
+   },
+   {
+    "i": 5,
+    "model_tepe": 266.9,
+    "gercek_tepe": 301.1,
+    "tepe_fark": -34.3,
+    "model_taban": 401.4,
+    "gercek_taban": 402.5,
+    "taban_fark": -1.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 15.0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 13.9,
+    "gercek_hud_zon": false,
+    "px_bas": 334.7
+   },
+   {
+    "i": 6,
+    "model_tepe": -4.4,
+    "gercek_tepe": -5.1,
+    "tepe_fark": 0.7,
+    "model_taban": 130.2,
+    "gercek_taban": 129.1,
+    "taban_fark": 1.1,
+    "gercek_ust_girdi": 50.9,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 50.2,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 343.4
+   },
+   {
+    "i": 7,
+    "model_tepe": 170.6,
+    "gercek_tepe": 165.5,
+    "tepe_fark": 5.1,
+    "model_taban": 305.2,
+    "gercek_taban": 301.9,
+    "taban_fark": 3.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 378.4
+   },
+   {
+    "i": 8,
+    "model_tepe": 48.1,
+    "gercek_tepe": 53.2,
+    "tepe_fark": -5.1,
+    "model_taban": 182.7,
+    "gercek_taban": 182.3,
+    "taban_fark": 0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 387.2
+   },
+   {
+    "i": 9,
+    "model_tepe": 140.0,
+    "gercek_tepe": 150.2,
+    "tepe_fark": -10.2,
+    "model_taban": 274.5,
+    "gercek_taban": 274.9,
+    "taban_fark": -0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 452.8
+   },
+   {
+    "i": 10,
+    "model_tepe": -4.4,
+    "gercek_tepe": 29.9,
+    "tepe_fark": -34.3,
+    "model_taban": 130.2,
+    "gercek_taban": 131.2,
+    "taban_fark": -1.1,
+    "gercek_ust_girdi": 15.9,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 50.2,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 474.7
+   },
+   {
+    "i": 11,
+    "model_tepe": 201.2,
+    "gercek_tepe": 200.5,
+    "tepe_fark": 0.7,
+    "model_taban": 335.8,
+    "gercek_taban": 334.7,
+    "taban_fark": 1.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 474.7
+   },
+   {
+    "i": 12,
+    "model_tepe": 52.5,
+    "gercek_tepe": 47.4,
+    "tepe_fark": 5.1,
+    "model_taban": 187.0,
+    "gercek_taban": 183.8,
+    "taban_fark": 3.3,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 509.7
+   },
+   {
+    "i": 13,
+    "model_tepe": 140.0,
+    "gercek_tepe": 145.1,
+    "tepe_fark": -5.1,
+    "model_taban": 274.5,
+    "gercek_taban": 274.2,
+    "taban_fark": 0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 584.1
+   },
+   {
+    "i": 14,
+    "model_tepe": 35.0,
+    "gercek_tepe": 45.2,
+    "tepe_fark": -10.2,
+    "model_taban": 169.5,
+    "gercek_taban": 169.9,
+    "taban_fark": -0.4,
+    "gercek_ust_girdi": 0.6,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 10.8,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": true,
+    "px_bas": 627.8
+   },
+   {
+    "i": 15,
+    "model_tepe": 205.6,
+    "gercek_tepe": 239.9,
+    "tepe_fark": -34.3,
+    "model_taban": 340.2,
+    "gercek_taban": 341.2,
+    "taban_fark": -1.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 654.1
+   },
+   {
+    "i": 16,
+    "model_tepe": 266.9,
+    "gercek_tepe": 266.1,
+    "tepe_fark": 0.7,
+    "model_taban": 401.4,
+    "gercek_taban": 400.3,
+    "taban_fark": 1.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 12.8,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 13.9,
+    "gercek_hud_zon": false,
+    "px_bas": 654.1
+   },
+   {
+    "i": 17,
+    "model_tepe": 4.4,
+    "gercek_tepe": -0.7,
+    "tepe_fark": 5.1,
+    "model_taban": 138.9,
+    "gercek_taban": 135.6,
+    "taban_fark": 3.3,
+    "gercek_ust_girdi": 46.6,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 41.5,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 702.2
+   },
+   {
+    "i": 18,
+    "model_tepe": 65.6,
+    "gercek_tepe": 70.7,
+    "tepe_fark": -5.1,
+    "model_taban": 200.2,
+    "gercek_taban": 199.8,
+    "taban_fark": 0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 0,
+    "gercek_hud_zon": false,
+    "px_bas": 706.6
+   },
+   {
+    "i": 19,
+    "model_tepe": 275.6,
+    "gercek_tepe": 285.8,
+    "tepe_fark": -10.2,
+    "model_taban": 410.2,
+    "gercek_taban": 410.5,
+    "taban_fark": -0.4,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 23.0,
+    "model_ust_girdi": 0,
+    "model_alt_girdi": 22.7,
+    "gercek_hud_zon": false,
+    "px_bas": 759.1
+   }
+  ],
+  "m4_uc": [
+   {
+    "slot": 1,
+    "cember": [
+     21,
+     156,
+     264,
+     398
+    ],
+    "menu": [
+     45,
+     127,
+     255,
+     368
+    ],
+    "ekran": [
+     1050,
+     450
+    ]
+   },
+   {
+    "slot": 3,
+    "cember": [
+     135,
+     -11,
+     377,
+     232
+    ],
+    "menu": [
+     134,
+     61,
+     344,
+     301
+    ],
+    "ekran": [
+     1050,
+     450
+    ]
+   },
+   {
+    "slot": 19,
+    "cember": [
+     638,
+     269,
+     880,
+     512
+    ],
+    "menu": [
+     637,
+     199,
+     847,
+     440
+    ],
+    "ekran": [
+     1050,
+     450
+    ]
+   }
+  ],
+  "m6_dokunma": {
+   "n": 19,
+   "plaka_gorunen_dogru": 19,
+   "tepe_gecerli": 16,
+   "tepe_dogru": 12
+  },
+  "m4_menu_tasma": {
+   "en_cok": 0,
+   "taşan": [],
+   "not_": "[sol,ust,sag,alt] px; menu bileşenlerinin sınırı, ekran dışına çıkan px"
+  },
+  "m278": {
+   "ornek": 1339,
+   "hud": 76,
+   "band": 0,
+   "boss_ornek": 27,
+   "boss_arkada": 20,
+   "kahraman_plakada": 0,
+   "asker_plakada": 0,
+   "asker_ornek": 0,
+   "boss_gorundu": true,
+   "hud_bolge": {
+    "[100, 97, 146, 142]": 76
+   },
+   "son": {
+    "idx": 9,
+    "tot": 10,
+    "kalan": 0,
+    "bitti": true
+   }
+  },
+  "hata": []
+ }
+}

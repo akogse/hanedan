@@ -26,5 +26,12 @@ KİTAP EKRANI (ana menü/harita'dan "Vakayiname" düğmesi):
 NEDEN İŞE YARAR: kayıp kaçınması (kitabımı yarım bırakmam), kişisel hikâye, tekrar oynama sebebi (mührü altına çevirmek), paylaşılabilir an.
 
 GEREKEN GÖRSELLER (paket olarak istenecek, kod çizimi YOK): kitap cildi kapalı/açık, boş sayfa (sol/sağ), sayfa çevirme animasyonu,
-mürekkep lekesi/süs başlıkları, bronz-gümüş-altın mühür, her boss için mürekkep gravürü (8), çağ sonu illüstrasyonları (bölge sayısı kadar),
+mürekkep lekesi/süs başlıkları, bronz-gümüş-altın mühür, her boss için mürekkep gravürü (10: 7 boss + 3 bölge şampiyonu), çağ sonu illüstrasyonları (8: her 4 bölümlük perde için bir tane),
 "Vakayiname" düğme ikonu. Sesler: kalem cızırtısı döngüsü, sayfa çevirme, kitap kapanma.
+
+## KARARLAR (N140)
+- Ayrı kitap ya da sekme yok: var olan Vakayiname ekranında hikâye sayfasının altında o bölümün savaş kaydı (`Vakayiname.savasKaydi`).
+- Kitaptan önce geçilen bölümler: "Eski Kayıtlardan" kısa sayfa; yalnız bilinenle (bölüm adı, yıldız). Kayıtta bölüm başına kahraman tutulmadığı için
+  kahraman yazılmaz. Aynı ya da daha iyi sonuçla yeniden oynanınca gerçek kayda döner.
+- Çağ sonu sayfası her 4 bölümlük perdede (8 illüstrasyon).
+- Ekran henüz bağlanmadı (`ACIK = false`).

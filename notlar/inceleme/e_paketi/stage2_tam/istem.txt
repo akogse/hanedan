@@ -1,0 +1,11 @@
+stage2_tam - GENISLETME ISTEMI
+Eklenen resim 1 (1_onayli_resim.png, 1536x1024) bir mobil kule savunma oyununun ONAYLI savas haritasidir. Resim 2 (2_sablon_yeni_tuval.png, 1960x1024) ayni resmin yeni tuvalde ORTALANMIS halidir; sol ve sag 212 px SEFFAF/BOS (2b_sablon_isaretli.png: bos yanlar magenta). Resim 3 (3_yan_kirpma_referansi.png) onayli resmin sol (solda) ve sag (sagda) kenar seritleridir: doku ve renk referansi.
+GOREV: Resim 2'yi 1960x1024 px tek PNG olarak tamamla. YALNIZ SOL VE SAG KENAR boyanir. ORTA ALAN (onayli resim) PIKSEL PIKSEL AYNI kalir: orada hicbir sey degistirilmez, yeniden cizilmez, kaydirilmaz, olceklenmez. Ust ve alt kenara dokunma.
+Yeni yan seritler mevcut arazinin dogal devami olsun: ayni isik yonu, ayni renk paleti, ayni firca dokusu, ayni ufuk cizgisi, ayni sis/duman/kar/yagmur yogunlugu ve atmosfer. Kenardaki kaya, agac, cit, su, bina duvari gibi seyler dista dogal sekilde surer.
+YASAK: yeni yol, kule plakasi, yuva, kale, bina, figur, karakter, yazi, logo, cerceve, vinyet, simetri aynalama; bos yan bant, beyaz/seffaf serit.
+- Yol sol kenara dayaniyor (giris, dunya y~919): yeni seritte yol DIS KENARA KADAR ayni genislik ve renkte surmeli, kesilmemeli.
+- GOZLE: sol kenarda yatay yol (y~%70) kenara dayaniyor: dis kenara kadar surmeli. Sag kenarda kale duvari/kapi kenara degiyor: dogal devam/bitis, yeni yapi yok.
+- Onayli resimde bir yol/su/ucurum sol veya sag kenara degiyorsa, o yapi yeni seritte dis kenara kadar ayni genislikte surmeli (kesilmemeli).
+Cikti: 1960x1024 px, tek PNG, kenarda seffaflik ya da duz renk bant yok.
+
+ENGLISH: Complete image 2 (1960x1024). Paint ONLY the left and right edges (212 px each). Keep the centre (the approved image) pixel-identical. No new roads, plates, figures or structures; continue the existing terrain naturally; same lighting and atmosphere. Do not touch top/bottom.

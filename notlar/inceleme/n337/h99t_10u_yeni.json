@@ -1,0 +1,510 @@
+{
+ "kosu": [
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "21/150",
+   "sure": 593,
+   "kule": "15/15",
+   "kacak": {
+    "yer": 7,
+    "ucan": 0,
+    "hasarYer": 35,
+    "hasarUcan": 0,
+    "tur": {
+     "ram": 7
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 6.8,
+     "dist": 773,
+     "uz": 2267,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 7.4,
+     "dist": 436,
+     "uz": 2035,
+     "tur": "goblin"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 48,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 0,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "22/150",
+   "sure": 649,
+   "kule": "15/15",
+   "kacak": {
+    "yer": 9,
+    "ucan": 0,
+    "hasarYer": 33,
+    "hasarUcan": 0,
+    "tur": {
+     "varholKnight": 3,
+     "iceTroll": 2,
+     "garrik": 1,
+     "runeGuard": 2,
+     "boneGiant": 1
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 13.8,
+     "dist": 803,
+     "uz": 2267,
+     "tur": "goblin"
+    },
+    "1": {
+     "sn": 5.2,
+     "dist": 245,
+     "uz": 2035,
+     "tur": "shieldBandit"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 51,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 1,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "21/150",
+   "sure": 604,
+   "kule": "15/15",
+   "kacak": {
+    "yer": 15,
+    "ucan": 0,
+    "hasarYer": 34,
+    "hasarUcan": 0,
+    "tur": {
+     "runeGuard": 5,
+     "skeleton": 3,
+     "varholKnight": 2,
+     "iceTroll": 5
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 17.4,
+     "dist": 805,
+     "uz": 2267,
+     "tur": "shieldBandit"
+    },
+    "1": {
+     "sn": 9.2,
+     "dist": 426,
+     "uz": 2035,
+     "tur": "shieldBandit"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 53,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 2,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "23/150",
+   "sure": 664,
+   "kule": "15/15",
+   "kacak": {
+    "yer": 7,
+    "ucan": 0,
+    "hasarYer": 32,
+    "hasarUcan": 0,
+    "tur": {
+     "ram": 5,
+     "iceTroll": 1,
+     "boneGiant": 1
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 16.3,
+     "dist": 752,
+     "uz": 2267,
+     "tur": "shieldBandit"
+    },
+    "1": {
+     "sn": 10.1,
+     "dist": 467,
+     "uz": 2035,
+     "tur": "shieldBandit"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 54,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 3,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "21/150",
+   "sure": 629,
+   "kule": "15/15",
+   "kacak": {
+    "yer": 8,
+    "ucan": 0,
+    "hasarYer": 35,
+    "hasarUcan": 0,
+    "tur": {
+     "ram": 2,
+     "runeGuard": 1,
+     "iceTroll": 3,
+     "boneGiant": 1,
+     "garrik": 1
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 12.8,
+     "dist": 742,
+     "uz": 2267,
+     "tur": "goblin"
+    },
+    "1": {
+     "sn": 9.2,
+     "dist": 423,
+     "uz": 2035,
+     "tur": "shieldBandit"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 56,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 4,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "20/150",
+   "sure": 580,
+   "kule": "15/15",
+   "kacak": {
+    "yer": 7,
+    "ucan": 0,
+    "hasarYer": 33,
+    "hasarUcan": 0,
+    "tur": {
+     "ram": 6,
+     "iceTroll": 1
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 15.5,
+     "dist": 632,
+     "uz": 2267,
+     "tur": "armoredBandit"
+    },
+    "1": {
+     "sn": 5.6,
+     "dist": 581,
+     "uz": 2035,
+     "tur": "wolf"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 45,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 5,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "22/150",
+   "sure": 649,
+   "kule": "15/15",
+   "kacak": {
+    "yer": 8,
+    "ucan": 0,
+    "hasarYer": 37,
+    "hasarUcan": 0,
+    "tur": {
+     "ram": 3,
+     "varholKnight": 3,
+     "iceTroll": 1,
+     "garrik": 1
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 7.1,
+     "dist": 808,
+     "uz": 2267,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 4.9,
+     "dist": 559,
+     "uz": 2035,
+     "tur": "wolf"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 48,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 6,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "22/150",
+   "sure": 663,
+   "kule": "15/15",
+   "kacak": {
+    "yer": 12,
+    "ucan": 0,
+    "hasarYer": 33,
+    "hasarUcan": 0,
+    "tur": {
+     "varholKnight": 3,
+     "skeleton": 3,
+     "ram": 2,
+     "iceTroll": 3,
+     "runeGuard": 1
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 7,
+     "dist": 784,
+     "uz": 2267,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 10.3,
+     "dist": 472,
+     "uz": 2035,
+     "tur": "shieldBandit"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 50,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 7,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "20/150",
+   "sure": 584,
+   "kule": "15/15",
+   "kacak": {
+    "yer": 9,
+    "ucan": 0,
+    "hasarYer": 33,
+    "hasarUcan": 0,
+    "tur": {
+     "ram": 4,
+     "varholKnight": 3,
+     "runeGuard": 2
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 10,
+     "dist": 464,
+     "uz": 2267,
+     "tur": "shieldBandit"
+    },
+    "1": {
+     "sn": 6.1,
+     "dist": 283,
+     "uz": 2035,
+     "tur": "shieldBandit"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 51,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 8,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "22/150",
+   "sure": 646,
+   "kule": "15/15",
+   "kacak": {
+    "yer": 8,
+    "ucan": 0,
+    "hasarYer": 34,
+    "hasarUcan": 0,
+    "tur": {
+     "varholKnight": 1,
+     "ram": 5,
+     "iceTroll": 2
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 6.7,
+     "dist": 762,
+     "uz": 2267,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 4.4,
+     "dist": 204,
+     "uz": 2035,
+     "tur": "shieldBandit"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 51,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 9,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  }
+ ],
+ "pageerror": []
+}

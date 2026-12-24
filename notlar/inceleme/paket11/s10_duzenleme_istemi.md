@@ -1,0 +1,5 @@
+# s10 (harita10_tam_v2) gargoyle heykeli / oyun birimi karışması (G9b göz testi)
+Karşılaştırma: `s10_gargoyle_karsilastirma.png` (solda resimdeki iki kaide heykeli, sağda oyundaki `dusman_gargoyle` birimi, aynı ölçeğe yakın). Sonuç: KARIŞIYOR. İkisi de aynı kahverengi-gri taş rengi, aynı yarı açık yarasa kanadı ve kıvrık duruş, üzerinde yosun; heykeller sağlam, canlı detaylı ve iri olduğundan oyuncu heykeli düşman birimi (ya da tersi) sanabilir. Not: oyun içi karede gargoyle birimi dalga 3'te çıkmadı (bot karesinde yok); karşılaştırma sprite ile yapıldı.
+## Düzenleme istemi (tek cümle, EN)
+> Edit only the two gargoyle statues on the stone pedestals: make them cracked, mossy, half-crumbled and completely desaturated grey stone, with one wing broken off and no glowing or lifelike detail, so they read as dead ruins; keep everything else in the picture identical, same framing and size.
+TR: iki kaide heykelini çatlak, yosunlu, yarı yıkık, renksiz (gri) taş yap; bir kanadı kırık, canlı detay yok; resmin geri kalanı birebir aynı.

@@ -1,0 +1,130 @@
+{
+ "n": 10,
+ "en_zayif_secilen": 30.06,
+ "ilk_secilmeyen": 28.6,
+ "ayrim_orani": 1.05,
+ "plakalar": [
+  {
+   "yuva": 1,
+   "x": 555.0,
+   "y": 207.0,
+   "w": 120,
+   "skor": 30.73,
+   "kilavuz": [
+    555.0,
+    210.0
+   ],
+   "kilavuz_sapma_px": 3.0
+  },
+  {
+   "yuva": 2,
+   "x": 976.0,
+   "y": 190.0,
+   "w": 114,
+   "skor": 30.06,
+   "kilavuz": [
+    977.0,
+    193.0
+   ],
+   "kilavuz_sapma_px": 3.2
+  },
+  {
+   "yuva": 3,
+   "x": 1048.0,
+   "y": 256.0,
+   "w": 114,
+   "skor": 34.21,
+   "kilavuz": [
+    1049.0,
+    260.0
+   ],
+   "kilavuz_sapma_px": 4.1
+  },
+  {
+   "yuva": 4,
+   "x": 504.0,
+   "y": 346.0,
+   "w": 120,
+   "skor": 36.98,
+   "kilavuz": [
+    505.0,
+    350.0
+   ],
+   "kilavuz_sapma_px": 4.1
+  },
+  {
+   "yuva": 5,
+   "x": 667.0,
+   "y": 343.0,
+   "w": 120,
+   "skor": 38.68,
+   "kilavuz": [
+    669.0,
+    346.0
+   ],
+   "kilavuz_sapma_px": 3.6
+  },
+  {
+   "yuva": 6,
+   "x": 417.0,
+   "y": 420.0,
+   "w": 126,
+   "skor": 31.93,
+   "kilavuz": [
+    418.0,
+    424.0
+   ],
+   "kilavuz_sapma_px": 4.1
+  },
+  {
+   "yuva": 7,
+   "x": 375.0,
+   "y": 512.0,
+   "w": 120,
+   "skor": 35.86,
+   "kilavuz": [
+    376.0,
+    516.0
+   ],
+   "kilavuz_sapma_px": 4.1
+  },
+  {
+   "yuva": 8,
+   "x": 689.0,
+   "y": 562.0,
+   "w": 120,
+   "skor": 36.78,
+   "kilavuz": [
+    689.0,
+    566.0
+   ],
+   "kilavuz_sapma_px": 4.0
+  },
+  {
+   "yuva": 9,
+   "x": 988.0,
+   "y": 575.0,
+   "w": 126,
+   "skor": 40.77,
+   "kilavuz": [
+    988.0,
+    579.0
+   ],
+   "kilavuz_sapma_px": 4.0
+  },
+  {
+   "yuva": 10,
+   "x": 1104.0,
+   "y": 722.0,
+   "w": 132,
+   "skor": 40.44,
+   "kilavuz": [
+    1102.0,
+    725.0
+   ],
+   "kilavuz_sapma_px": 3.6
+  }
+ ],
+ "kilavuz_sapma_medyan_px": 4.0,
+ "kilavuz_sapma_azami_px": 4.1
+}

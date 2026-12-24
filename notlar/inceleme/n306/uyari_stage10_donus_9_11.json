@@ -1,0 +1,31 @@
+{
+ "harita": "stage10_donus",
+ "cift": [
+  9,
+  11
+ ],
+ "ust": 11,
+ "alt": 9,
+ "ust_xy": [
+  1077,
+  264
+ ],
+ "alt_xy": [
+  1131,
+  393
+ ],
+ "gorunur_yuzde": 92.3,
+ "ust_piksel": 1925,
+ "ortulen_piksel": 149,
+ "tik_nokta": [
+  404,
+  162
+ ],
+ "dokunma_towerInfo": {
+  "x": 1077,
+  "y": 214
+ },
+ "zoom": 0.6357701325178389,
+ "hukum": "KALIR",
+ "tasi": null
+}

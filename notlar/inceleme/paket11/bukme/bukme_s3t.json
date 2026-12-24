@@ -1,0 +1,31 @@
+{
+ "video": "vs2t/harita03_tam.mp4",
+ "resim": "vs2t/z_s3t/1_baslangic_karesi.png",
+ "esik_px": 0.9,
+ "kenar_esik": 0.06,
+ "hucre_px": 48,
+ "kenarli_hucre": 473,
+ "ihlal_hucre": 16,
+ "ihlal_orani": 0.0338,
+ "akis_p90_maks_kenarli": 21.325,
+ "akis_p90_ort_kenarli": 0.183,
+ "kutular": [
+  {
+   "x": 720,
+   "y": 0,
+   "w": 288,
+   "h": 144,
+   "hucre": 9,
+   "akis_maks_px": 21.32
+  },
+  {
+   "x": 1200,
+   "y": 192,
+   "w": 144,
+   "h": 192,
+   "hucre": 7,
+   "akis_maks_px": 1.81
+  }
+ ],
+ "durum": "BUKME IHLALI"
+}

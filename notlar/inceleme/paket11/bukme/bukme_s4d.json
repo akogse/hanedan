@@ -1,0 +1,39 @@
+{
+ "video": "C:/Users/User/AppData/Local/Temp/claude/s/046920413632/scratchpad/v/harita04_donus.mp4",
+ "resim": "notlar/inceleme/paket11/s4d_video/1_baslangic_karesi.png",
+ "esik_px": 0.9,
+ "kenar_esik": 0.06,
+ "hucre_px": 48,
+ "kenarli_hucre": 533,
+ "ihlal_hucre": 39,
+ "ihlal_orani": 0.0732,
+ "akis_p90_maks_kenarli": 2.54,
+ "akis_p90_ort_kenarli": 0.152,
+ "kutular": [
+  {
+   "x": 336,
+   "y": 480,
+   "w": 480,
+   "h": 432,
+   "hucre": 26,
+   "akis_maks_px": 2.54
+  },
+  {
+   "x": 192,
+   "y": 144,
+   "w": 144,
+   "h": 240,
+   "hucre": 11,
+   "akis_maks_px": 2.05
+  },
+  {
+   "x": 624,
+   "y": 336,
+   "w": 48,
+   "h": 96,
+   "hucre": 2,
+   "akis_maks_px": 1.81
+  }
+ ],
+ "durum": "BUKME IHLALI"
+}

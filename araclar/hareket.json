@@ -1,0 +1,182 @@
+{
+ "_aciklama": "A1 (ANAYASA S3 + T12): aynı tür olay aynı hareketle. Süreler MİLİSANİYE (Phaser tween zaman tabanlıdır); kare sayısıyla süre yazılmaz; 120 Hz ve 30 Hz aynı süre. Kod bu tablodan okuyacak (bu turda kod değişmedi).",
+ "_kararlar": [
+  "KARAR (çalışan): her süre ms ve >= 60 ms; neden: 30 Hz'de 2 kare = 66,7 ms; 60 ms altı hareket 30 Hz'de tek karede biter, 120 Hz'de 7 kare sürer (tabloda en kısa 60 ms düğme basışı, en az 2 kare @30 Hz: kabul, kısa geri bildirim).",
+  "KARAR (çalışan): düğme basışı TEK ölçek 0.94 (şimdi 0.90/0.92/0.97); neden: aynı tür olay aynı hareket (S3), 0.90 küçük düğmede zıplama, 0.97 görünmez.",
+  "KARAR (çalışan): pencere açılışı 240 ms Back.Out scale 0.92->1 + alpha; neden: koddaki 160-520 ms ve 0.2-0.96 aralığının medyanı (çoğunluk Back.Out 220-260 ms).",
+  "KARAR (çalışan): ödül uçuşu 650 ms Cubic.In, öğe başı 70 ms gecikme, en çok 8 eş zamanlı; neden: N154 (derinlik) açılışlarla çakışmasın ve ses (odul_ucus) tek örnek kuralı (S4: aynı sesten <=3).",
+  "KARAR (çalışan): kare-tabanlı hareket yasak (update içinde sabit \"x += n\"); delta zamanıyla; neden: T12; denetimi araclar/hz_denetimi.py yapar, bu tablo yalnız süre sözleşmesidir."
+ ],
+ "hz_kurali": {
+  "birim": "ms",
+  "kare_tabanli_yasak": true,
+  "asgari_ms": 60,
+  "hedef_hz": [
+   30,
+   60,
+   120
+  ],
+  "phaser_fps": "fps.target 60, smoothStep true (oyun.js:28291)"
+ },
+ "hareketler": {
+  "pencere_acilis": {
+   "sure_ms": 240,
+   "egri": "Back.Out",
+   "ozellik": {
+    "scale": [
+     0.92,
+     1
+    ],
+    "alpha": [
+     0,
+     1
+    ]
+   },
+   "arka_plan": "sahne 240 ms bulanık+kararır (Sine.Out, alpha 0 -> 0.55)",
+   "ses": "malzemeye göre (S4)",
+   "mevcut_kod": "Panel/pencere açılışları 160-520 ms, scale başlangıcı 0.2-0.96 dağınık (örn. oyun.js:11967 220 ms 0.96; 22366 260 ms; 28213 240 ms 0.8; 15140 520 ms)"
+  },
+  "pencere_kapanis": {
+   "sure_ms": 160,
+   "egri": "Cubic.In",
+   "ozellik": {
+    "scale": [
+     1,
+     0.96
+    ],
+    "alpha": [
+     1,
+     0
+    ]
+   },
+   "mevcut_kod": "çoğu pencerede kapanış tween'i yok (anında kapanır)"
+  },
+  "odul_ucusu": {
+   "sure_ms": 650,
+   "egri": "Cubic.In",
+   "ozellik": {
+    "pozisyon": "kaynak -> sayaç yayı",
+    "scale": [
+     1,
+     0.6
+    ]
+   },
+   "her_oge_gecikme_ms": 70,
+   "en_cok_es_zamanli": 8,
+   "varis": {
+    "sayac_vurusu_ms": 120,
+    "egri": "Quad.Out",
+    "scale": [
+     1,
+     1.15
+    ]
+   },
+   "mevcut_kod": "ödül/sayaç animasyonları 260-900 ms, Sine.InOut ağırlıklı (900 ms: 28 kullanım, 700: 24)"
+  },
+  "dugme_basis": {
+   "sure_ms": 60,
+   "egri": "Quad.Out",
+   "ozellik": {
+    "scale": [
+     1,
+     0.94
+    ]
+   },
+   "mevcut_kod": "3 ayrı ölçek: 0.90 (arayuz.js:175), 0.92 (oyun.js:11866), 0.97 (arayuz.js:334); hepsi 60 ms"
+  },
+  "dugme_birak": {
+   "sure_ms": 100,
+   "egri": "Back.Out",
+   "ozellik": {
+    "scale": [
+     0.94,
+     1
+    ]
+   },
+   "mevcut_kod": "80 ms, düz (egri yok)"
+  },
+  "kart_cevir": {
+   "sure_ms": 320,
+   "egri": "Back.Out",
+   "ozellik": {
+    "scaleX": [
+     0,
+     1
+    ]
+   },
+   "mevcut_kod": "27835: 320 ms Back.Out (uyumlu)"
+  },
+  "bildirim": {
+   "sure_ms": 260,
+   "egri": "Back.Out",
+   "tutma_ms": 1800,
+   "cikis_ms": 450,
+   "ozellik": {
+    "scale": [
+     0.4,
+     1
+    ],
+    "y": "-30 çıkışta"
+   },
+   "mevcut_kod": "26276: 260 ms + 1300 tutma + 450; 17164: 320 + 1800 + 700"
+  },
+  "sayac_sayma": {
+   "sure_ms": 800,
+   "egri": "Cubic.Out",
+   "mevcut_kod": "sayma süreleri dağınık (900 ms 28 kullanım)"
+  },
+  "sahne_gecisi": {
+   "sure_ms": 400,
+   "egri": "Sine.InOut",
+   "mevcut_kod": "400 ms: 9 kullanım, 420: 15"
+  },
+  "nefes_dongusu": {
+   "sure_ms": 1400,
+   "egri": "Sine.InOut",
+   "not": "ambiyans (sancak, mum, toz); yoyo, tekrar -1",
+   "mevcut_kod": "Sine.InOut 72 kullanım"
+  }
+ },
+ "mevcut_tarama": {
+  "kaynak": "kaynak/oyun.js + arayuz.js: tweens.add(...) duration alanları, statik tarama",
+  "tween_sayisi": 370,
+  "sure_histogrami_ms_ilk_20": {
+   "50": 2,
+   "60": 5,
+   "70": 3,
+   "80": 8,
+   "90": 8,
+   "160": 9,
+   "220": 10,
+   "260": 26,
+   "300": 17,
+   "400": 9,
+   "420": 15,
+   "500": 15,
+   "520": 13,
+   "600": 16,
+   "650": 11,
+   "700": 24,
+   "900": 28
+  },
+  "es_dagilimi": {
+   "Sine.InOut": 72,
+   "Cubic.Out": 34,
+   "Back.Out": 34,
+   "Sine.Out": 12,
+   "Cubic.In": 7,
+   "Sine.In": 6,
+   "Quad.In": 4,
+   "Quad.Out": 4,
+   "Back.In": 2
+  },
+  "tablo_ile_celisenler": [
+   "dugme_basis: 3 ölçek (0.90/0.92/0.97) -> 0.94",
+   "dugme_birak: 80 ms düz -> 100 ms Back.Out",
+   "pencere_acilis: 6+ farklı başlangıç ölçeği (0.2, 0.4, 0.7, 0.8, 0.9, 0.96) ve 160-520 ms -> tek 240 ms",
+   "pencere_kapanis: çoğunda yok",
+   "60 ms altı: 50 ms (2 kullanım) 30 Hz'de 1,5 kare -> en az 60 ms"
+  ],
+  "not": "Tüm 370 tween için tek tek eşleme A3 grup uygulamasında; savaş içi efekt tween'leri (hasar, patlama) bu tablo kapsamı dışıdır (efekt, UI hareketi değil)."
+ }
+}

@@ -14,13 +14,13 @@ Kaynak: oyunun kendisi (kaynak/oyun.js) okunarak. Mağaza formu doldurulurken bu
 | Kumar / benzetimli kumar | **Yok** | Kart, rulet, bahis yok. |
 | Rastgele ödül (loot box) | **Dikkat — aşağıya bak** | |
 | Kullanıcı içeriği, sohbet | Yok | Çevrimiçi etkileşim yok. |
-| Konum, kişisel veri | Yok (reklam kimliği hariç) | gizlilik.html |
+| Konum, kişisel veri | Yok (reklam kimliği ve AdMob'un IP'den yaklaşık konumu hariç) | magaza/gizlilik.md |
 
 Beklenen derece: **App Store 9+** (seyrek hafif fantastik şiddet, hafif korku), **Google Play / IARC: PEGI 7, ESRB Everyone 10+**.
 
 ## Para kazanma
-- **Uygulama içi satın alma: VAR** (Başlangıç Paketi, elmas paketleri, Reklamsız Krallık, Aylık Mühür). Şu an `DEMO_ODEME = true`: gerçek ödeme bağlanınca false yapılacak.
-- **Reklam: VAR** — isteğe bağlı ödüllü reklam ("Haberci", AdMob). "Reklamsız Krallık" bölüm arası reklamları kaldırır: bölüm arası (geçiş) reklam da varsa formda "reklam içerir" işaretlenir.
+- **Uygulama içi satın alma: VAR** (Başlangıç Paketi, elmas paketleri, Habercisiz Krallık, Hanedan Üyeliği). Şu an `DEMO_ODEME = true`: gerçek ödeme bağlanınca false yapılacak.
+- **Reklam: VAR** — isteğe bağlı ödüllü reklam ("Haberci", AdMob). Zorunlu reklam yok (N141). Ödüllü reklam olduğu için formda yine "reklam içerir" işaretlenir. "Habercisiz Krallık" sahibi ödülü reklam izlemeden alır.
 - **Rastgele ödül:** düşmanların bıraktığı ganimet ve rünler oyun içinde kazanılır, parayla satılmaz. ANCAK ganimet özelliklerini **elmasla yeniden zar atma** (`ganimetOzYenile`) var ve elmas gerçek parayla satın alınabiliyor. Apple 3.1.1 ve Google Play politikası, parayla (doğrudan ya da dolaylı) alınan rastgele ödüllerde **olasılıkların oyuncuya gösterilmesini** ister. **Yapılacak (inceleyen):** yeniden zar ekranına "olasılıklar" bilgisi eklenecek (her özellik değerinin olasılığı). Yayından önce şart.
 
 ## Gizlilik formları (App Store "Privacy Nutrition Label", Google "Data safety")
@@ -30,8 +30,8 @@ Beklenen derece: **App Store 9+** (seyrek hafif fantastik şiddet, hafif korku),
 | Kaba konum (IP'den, AdMob) | Evet (AdMob) | Reklam | Hayır | — |
 | Satın alma geçmişi | Evet (Apple/Google işler) | Uygulama işlevi | Hayır | Hayır |
 | Oyun ilerlemesi | Hayır (yalnız cihazda, localStorage) | — | — | — |
-| Çökme verisi | Şu an yok | — | — | — |
-Veri satışı yok. Veri şifreli aktarılıyor (AdMob HTTPS). Kullanıcı verisini silme: oyun içi "Tüm ilerlemeyi sil" (yalnız cihazdaki veri).
+| Çökme verisi (Sentry hata raporu: hata metni, sürüm, dil, platform, rastgele kurulum kimliği) | Evet (DSN doluysa) | Uygulama işlevi | Hayır | Hayır |
+Veri satışı yok. Veri şifreli aktarılıyor (AdMob HTTPS). Kullanıcı verisini silme: oyun içi "İlerlemeyi sıfırla" (yalnız cihazdaki veri).
 
 ## Hedef kitle
 - Çocuklara yönelik değil (Google Play "Families" programı dışı); hedef yaş 13+. Bu, AdMob'da çocuk yönelimli işaretleme gerektirmez.

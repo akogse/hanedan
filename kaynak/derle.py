@@ -1,10 +1,29 @@
-"""kaynak/oyun.js + kaynak/sablon.html -> index.html. Kullanim: python3 kaynak/derle.py"""
+"""kaynak/vakayiname.js + kaynak/arayuz.js + kaynak/oyun.js + kaynak/sablon.html -> index.html. Kullanim: python3 kaynak/derle.py"""
 import os, re
 k = os.path.dirname(os.path.abspath(__file__))
 kok = os.path.dirname(k)
 sablon = open(os.path.join(k, 'sablon.html'), encoding='utf-8').read()
 oyun = open(os.path.join(k, 'oyun.js'), encoding='utf-8').read()
+# isimsiz analitik ayrı dosyada; oyundan önce gelir
+oyun = open(os.path.join(k, 'analitik.js'), encoding='utf-8').read() + '\n' + oyun
+# gelir kuralları (N142: teklif, son direniş, uzak ayar)
+oyun = open(os.path.join(k, 'gelir.js'), encoding='utf-8').read() + oyun
+oyun = open(os.path.join(k, 'vakayiname.js'), encoding='utf-8').read() + oyun
+# arayüz bileşenleri; iç yuvalar geçidin okuduğu dosyadan gömülür (tek kaynak)
+import json
+yuvalar = json.load(open(os.path.join(kok, 'araclar', 'yuvalar.json'), encoding='utf-8'))
+yuvalar.pop('_aciklama', None)
+oyun = 'const YUVALAR = ' + json.dumps(yuvalar, separators=(',', ':')) + ';\n' + open(os.path.join(k, 'arayuz.js'), encoding='utf-8').read() + oyun
+# N150: kozmetik görsel listesi (assets/kozmetik/); oyun listede olmayan dosyayı istemez
+import sys
+sys.path.insert(0, k)
+sys.dont_write_bytecode = True
+import kozmetik_liste
+oyun = kozmetik_liste.satir(kok) + oyun
 assert '</script' not in oyun.lower()
+# N87: kodla çizilen yedek kutu yok; bu görseller eksikse derleme durur
+eksik = [g for g in ('panel_kucuk', 'konusma_kutusu') if not os.path.exists(os.path.join(kok, 'assets', g + '.webp'))]
+assert not eksik, f'zorunlu gorsel eksik: {eksik}'
 assert sablon.count('/*OYUN_KODU*/') == 1
 # üst düzey ad çakışması kontrolü: derlenmiş kodda adlar kısa; yeni bir "var X" eskisinin üstüne yazmasın
 from collections import Counter

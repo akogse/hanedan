@@ -1,0 +1,55 @@
+{
+ "h16d": {
+  "844x390": [
+   [
+    7,
+    [
+     "kule G7 plaka G6 ustunu orter"
+    ]
+   ],
+   [
+    8,
+    [
+     "hud_kahraman_cercevesi kutu 5% kule 0%",
+     "container kutu 56% kule 55%"
+    ]
+   ]
+  ],
+  "667x375": [
+   [
+    1,
+    [
+     "container kutu 0% kule 11%"
+    ]
+   ],
+   [
+    7,
+    [
+     "kule G7 plaka G6 ustunu orter"
+    ]
+   ],
+   [
+    8,
+    [
+     "hud_kahraman_cercevesi kutu 9% kule 0%",
+     "container kutu 74% kule 64%"
+    ]
+   ]
+  ],
+  "1050x450": [
+   [
+    7,
+    [
+     "kule G7 plaka G6 ustunu orter"
+    ]
+   ],
+   [
+    8,
+    [
+     "hud_kahraman_cercevesi kutu 2% kule 0%",
+     "container kutu 52% kule 44%"
+    ]
+   ]
+  ]
+ }
+}

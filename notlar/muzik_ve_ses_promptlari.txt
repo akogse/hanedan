@@ -591,19 +591,19 @@ The bandit captain's choked dying groan and his sword clattering. Painterly dark
 ---
 
 [96] ses_boss_garrik_saldiri.mp3   (SFX · 1.2 sn)
-Nerede: Boss: Garrik Redclaw saldırısı.
+Nerede: Boss: Garrik Kızıl Pençe saldırısı.
 ---
 A massive two-handed axe cleave with a warlord's roar. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
 ---
 
 [97] ses_boss_garrik_yetenek.mp3   (SFX · 2 sn)
-Nerede: Boss: Garrik Redclaw yeteneği (çağırma / kükreme).
+Nerede: Boss: Garrik Kızıl Pençe yeteneği (çağırma / kükreme).
 ---
 Garrik raising his axe: a commanding war bellow and soldiers' shields slamming in response. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
 ---
 
 [98] ses_boss_garrik_olum.mp3   (SFX · 2 sn)
-Nerede: Boss: Garrik Redclaw ölümü.
+Nerede: Boss: Garrik Kızıl Pençe ölümü.
 ---
 A proud warlord's final defiant roar breaking into a groan, heavy armor crashing. Painterly dark-fantasy medieval game, crisp and punchy, close-miked, no music, no voice, no ambience bed, clean start and quick tail.
 ---
@@ -869,4 +869,110 @@ Eerie swamp ambience: slow bubbling mud, croaking frogs, buzzing insects, drippi
 Nerede: Kıyı ve liman bölümlerinin ortam sesi.
 ---
 Stormy coastal harbor ambience: waves crashing on rocks and wooden piers, creaking ship ropes and timbers, seagulls crying in strong wind, distant rumble of the sea, seamless loop, no music, no voice.
+---
+
+[142] tac_giyme_fanfar.mp3   (SFX · 4 sn)
+Nerede: Kızıl Ay kozmetik setinin Taç Giyme töreni.
+---
+A short royal coronation fanfare: heavy deep war drums, then a proud brass fanfare of French horns and trumpets, ending with one single clear bell toll that rings out. Dark fantasy, solemn and triumphant, no voice, no choir.
+---
+
+[143] kizilay_isabet.mp3   (SFX · 0,6 sn)
+Nerede: Kızıl Ay kozmetik kulelerinin isabet efekti.
+---
+A single short muffled burst of fire exploding on impact, followed by a thin metallic ring. Dry, close, punchy game sound effect, no music, no voice, no long tail.
+---
+
+############################################################
+E · SANAT YÖNETİMİ SESLERİ (N155; N173 Kol F'de üretilir: 144,145,146,148-151; 147 döngü ambiyans sonraki tura)
+############################################################
+
+[144] parsomen_acilis.mp3   (SFX · 1,2 sn)
+Nerede: Brifing penceresi açılışı (haritadan bölüm düğümüne yakınlaşma sonrası).
+---
+A thick old parchment map being unrolled and flattened on a wooden table: dry paper crackle, a soft scrape and a gentle thud at the end. Close, dry, no music, no voice.
+---
+
+[145] sandik_mentese_sikke.mp3   (SFX · 1,5 sn)
+Nerede: Mağaza/Hazine penceresi açılışı ve sandık açılan anlar.
+---
+A heavy wooden treasure chest lid creaking open on iron hinges, followed by a short cascade of gold coins settling and one bright coin ring. Close, dry, no music, no voice.
+---
+
+[146] sancak_acilis.mp3   (SFX · 2 sn)
+Nerede: Zafer ekranında sancağın açılışı (savaştan zafere geçiş).
+---
+A large cloth banner unfurling and snapping taut in the wind, with a low rope creak and a short warm brass swell at the end. Dark fantasy, no voice, no long tail.
+---
+
+[147] mum_citirti.mp3   (AMBİYANS · 6 sn, döngü)
+Nerede: Brifing ve duraklat ekranında mum ambiyansı (kısık, döngü).
+---
+A single candle flame flickering quietly in a still room: very soft crackle and faint wick sizzle, almost silent, seamless loop. No music, no voice.
+---
+
+[148] demir_levha_tik.mp3   (SFX · 0,4 sn)
+Nerede: Kule bilgi/dal/kışla panelinin açılışı ve satır seçimi.
+---
+A short dull metallic clack of a small iron plate being set on stone, one clean tap with a tiny ring. Dry, close, no music, no voice.
+---
+
+[149] deri_hisirti.mp3   (SFX · 0,8 sn)
+Nerede: Ayarlar ve duraklat penceresi açılışı, çanta açma.
+---
+Thick leather book cover being opened and a strap rustling: soft creak and slide of heavy leather. Dry, close, quiet, no music, no voice.
+---
+
+[150] ahsap_kazik.mp3   (SFX · 0,6 sn)
+Nerede: Harita bölüm düğümünün açılması (kazık toprağa çakılır, sancak kalkar).
+---
+A wooden stake driven into hard soil with one firm thud, followed by a short cloth flap of a small flag. Dry, close, no music, no voice.
+---
+
+[151] tas_adim.mp3   (SFX · 0,5 sn)
+Nerede: Kahraman galerisinde kart değiştirme.
+---
+One soft footstep on a stone floor inside a large hall, slight cold echo, then silence. Dry, no music, no voice.
+---
+
+[152] kadife_hisirti.mp3   (SFX · 0,7 sn)
+Nerede: Kahraman kartı çevirme / kahraman tacı penceresi açılışı (kadife).
+---
+A heavy velvet cloth being drawn aside and settling: one soft, thick, muffled fabric swish. Short dry close-mic foley, no music, no voice, no long tail.
+---
+
+[153] sikke_dokum.mp3   (SFX · 0,8 sn)
+Nerede: Satın alma ve altın/elmas sayacının dolması (sikkeler avuca/taşa dökülür).
+---
+A few gold coins poured from a hand onto a stone slab: short bright clinks, then a quick settle. Short dry close-mic foley, no music, no voice, no long tail.
+---
+
+[154] elmas_cingirti.mp3   (SFX · 0,6 sn)
+Nerede: Elmas sayacı artışı ve elmas ödülü (kristal ince çınlama).
+---
+A single cut gemstone set down on polished stone with one small crystal clink and a faint glassy ring. Short dry close-mic foley, no music, no voice, no long tail.
+---
+
+[155] plaka_yerlesme.mp3   (SFX · 0,5 sn)
+Nerede: Ad plakası/kimlik plakası ve taş kart ekranda yerleşirken.
+---
+A thin engraved metal plate snapping into a stone socket: one crisp click and a tiny muted settle. Short dry close-mic foley, no music, no voice, no long tail.
+---
+
+[156] parsomen_kapanis.mp3   (SFX · 0,8 sn)
+Nerede: Brifing ve vakayiname parşömen/sayfa penceresi kapanışı.
+---
+A parchment scroll being rolled up and a ribbon tied: dry paper crinkle, one soft tug. Short dry close-mic foley, no music, no voice, no long tail.
+---
+
+[157] sandik_kapak_kapanis.mp3   (SFX · 0,7 sn)
+Nerede: Hazine/sandık penceresi kapanışı.
+---
+A heavy wooden chest lid swung shut with a dull wooden thud and a short iron latch click. Short dry close-mic foley, no music, no voice, no long tail.
+---
+
+[158] tas_kaydirma.mp3   (SFX · 0,6 sn)
+Nerede: Kahraman galerisinde kaydırma (taş levha kayar).
+---
+A heavy stone slab sliding a short distance on stone with a low gritty scrape, ending in a soft stop. Short dry close-mic foley, no music, no voice, no long tail.
 ---

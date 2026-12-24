@@ -1,0 +1,54 @@
+{
+ "h13d": {
+  "844x390": [
+   [
+    1,
+    [
+     "hud_kaynak_plakasi kutu 0% kule 18%"
+    ]
+   ],
+   [
+    2,
+    [
+     "hud_kaynak_plakasi kutu 0% kule 24%"
+    ]
+   ]
+  ],
+  "667x375": [
+   [
+    10,
+    [
+     "hud_kahraman_cercevesi kutu 3% kule 0%"
+    ]
+   ]
+  ],
+  "1050x450": [
+   [
+    1,
+    [
+     "hud_kaynak_plakasi kutu 0% kule 30%",
+     "hud_kaynak_plakasi kutu 0% kule 11%"
+    ]
+   ],
+   [
+    2,
+    [
+     "hud_kaynak_plakasi kutu 0% kule 45%",
+     "ust kenar: kule bas -4"
+    ]
+   ],
+   [
+    3,
+    [
+     "hud_kaynak_plakasi kutu 0% kule 37%"
+    ]
+   ],
+   [
+    4,
+    [
+     "hud_kaynak_plakasi kutu 0% kule 13%"
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "h08d": {
+  "844x390": [
+   [
+    6,
+    [
+     "kule G6 plaka G2 ustunu orter"
+    ]
+   ],
+   [
+    7,
+    [
+     "container kutu 22% kule 13%"
+    ]
+   ]
+  ],
+  "667x375": [
+   [
+    6,
+    [
+     "kule G6 plaka G2 ustunu orter"
+    ]
+   ],
+   [
+    7,
+    [
+     "hud_kahraman_cercevesi kutu 24% kule 2%",
+     "container kutu 27% kule 25%"
+    ]
+   ]
+  ],
+  "1050x450": [
+   [
+    6,
+    [
+     "kule G6 plaka G2 ustunu orter"
+    ]
+   ],
+   [
+    7,
+    [
+     "container kutu 9% kule 10%"
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+stage99_tam - E paketi v2 (Türkçe özet)
+
+Bu ZIP'te ChatGPT'ye verilecek 3:2 şablon var (1536x1024). Onaylı resim ortada 1202x802 px duruyor, kenarlar boş.
+ChatGPT'den yalnızca kenarlar alınır: dönüşte araclar/e_birlestir.py gelen resmi hizalar, ONAYLI ORİJİNAL tam çözünürlükte ortaya geri konur (dikiş 32 px yumuşak geçiş).
+Yeni tuval (orijinal çözünürlük): 1962x1308; yanlara 213 px, üst ve alta 142 px eklenir.
+İstem İngilizce (4_prompt_en.txt). Kenarda yola/yapıya dair özel not: GOZLE: sol kenarda iki yol (y~%40 ve %77) kenara dayaniyor: dis kenara kadar surmeli. DIKKAT: sag serit referansinin atmosferi solundan cok farkli (sol soluk gri-mor, sag altin gun batimi): yeni seritlerde ortadaki resmin renk/atmosferi korunmali, her yan kendi kenarini surdurmeli.

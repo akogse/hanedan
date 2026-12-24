@@ -1,0 +1,66 @@
+{
+ "ham": {
+  "pinch": {
+   "once": 0.943,
+   "acinca": 1.7,
+   "kapaninca": 0.566
+  },
+  "bes_parmak": {
+   "zoom": 0.566,
+   "hizli": 1,
+   "dur": false,
+   "modal": false,
+   "kale": 99,
+   "dusman": 5,
+   "t": 24386.1,
+   "aktif": 0
+  },
+  "iki_dugme": {
+   "once": {
+    "zoom": 0.566,
+    "hizli": 1,
+    "dur": false,
+    "modal": false,
+    "kale": 99,
+    "dusman": 5,
+    "t": 24386.1,
+    "aktif": 0
+   },
+   "sonra": {
+    "zoom": 0.566,
+    "hizli": 1,
+    "dur": true,
+    "modal": true,
+    "kale": 99,
+    "dusman": 5,
+    "t": 25469.2,
+    "aktif": 0
+   }
+  },
+  "pencere_pinch": [
+   0.566,
+   0.566
+  ],
+  "siralama": {
+   "zoom": 0.735,
+   "hizli": 1,
+   "dur": false,
+   "modal": false,
+   "kale": 99,
+   "dusman": 5,
+   "t": 30784.7,
+   "aktif": 0
+  },
+  "son_tek_dokunus": {
+   "zoom": 0.735,
+   "hizli": 1,
+   "dur": true,
+   "modal": true,
+   "kale": 99,
+   "dusman": 5,
+   "t": 33267.4,
+   "aktif": 0
+  }
+ },
+ "sorun": []
+}

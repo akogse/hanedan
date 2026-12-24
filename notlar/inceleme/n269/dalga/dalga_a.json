@@ -1,0 +1,30 @@
+{
+ "s1_844x390": {
+  "max_dusman": 12,
+  "dalga": 2,
+  "kule": 0,
+  "kare": 2,
+  "hata": []
+ },
+ "s2_844x390": {
+  "max_dusman": 18,
+  "dalga": 2,
+  "kule": 0,
+  "kare": 2,
+  "hata": []
+ },
+ "s3_844x390": {
+  "max_dusman": 16,
+  "dalga": 2,
+  "kule": 0,
+  "kare": 2,
+  "hata": []
+ },
+ "s4_844x390": {
+  "max_dusman": 21,
+  "dalga": 2,
+  "kule": 0,
+  "kare": 2,
+  "hata": []
+ }
+}

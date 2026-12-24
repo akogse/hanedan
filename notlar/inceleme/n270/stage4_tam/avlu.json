@@ -1,0 +1,220 @@
+{
+ "harita": "stage4_tam",
+ "resim": "tablo_stage4_tam_boyali",
+ "resim_mantiksal_px": [
+  1536,
+  1024
+ ],
+ "px_dunya_olcek": [
+  1.875,
+  1.875
+ ],
+ "resim_dunya_sol_ust": [
+  -288.0,
+  -432.0
+ ],
+ "avlu_var": true,
+ "mevcut_kale_dunya": [
+  1880,
+  560
+ ],
+ "mevcut_kale_G": 440,
+ "avlu_poligon_px": [
+  [
+   1225,
+   420
+  ],
+  [
+   1260,
+   385
+  ],
+  [
+   1340,
+   360
+  ],
+  [
+   1536,
+   335
+  ],
+  [
+   1536,
+   525
+  ],
+  [
+   1470,
+   515
+  ],
+  [
+   1330,
+   500
+  ],
+  [
+   1255,
+   495
+  ]
+ ],
+ "avlu_poligon_dunya": [
+  [
+   2008.9,
+   355.5
+  ],
+  [
+   2074.5,
+   289.9
+  ],
+  [
+   2224.5,
+   243.0
+  ],
+  [
+   2592.0,
+   196.1
+  ],
+  [
+   2592.0,
+   552.4
+  ],
+  [
+   2468.2,
+   533.6
+  ],
+  [
+   2205.8,
+   505.5
+  ],
+  [
+   2065.1,
+   496.1
+  ]
+ ],
+ "avlu_ic_genislik_px": 326,
+ "avlu_ic_genislik_dunya": 611,
+ "avlu_kesik": "avlu sag resim kenarinda kesiliyor",
+ "kapi": {
+  "merkez_px": [
+   1225,
+   512
+  ],
+  "merkez_dunya": [
+   2008.9,
+   528.0
+  ],
+  "genislik_px": 60,
+  "genislik_dunya": 112,
+  "yon_disari": "sol (yol soldan/yukaridan gelip kapi aralığına girer; kapi kanadi yok, acik aralik)",
+  "dis_nokta_px": [
+   1190,
+   528
+  ],
+  "dis_nokta_dunya": [
+   1943.2,
+   558.0
+  ]
+ },
+ "on_sur_cizgi_px": [
+  [
+   [
+    1148,
+    470
+   ],
+   [
+    1195,
+    400
+   ],
+   [
+    1225,
+    372
+   ]
+  ],
+  [
+   [
+    1240,
+    520
+   ],
+   [
+    1330,
+    508
+   ],
+   [
+    1536,
+    500
+   ]
+  ]
+ ],
+ "on_sur_cizgi_dunya": [
+  [
+   [
+    1864.5,
+    449.2
+   ],
+   [
+    1952.6,
+    318.0
+   ],
+   [
+    2008.9,
+    265.5
+   ]
+  ],
+  [
+   [
+    2037.0,
+    543.0
+   ],
+   [
+    2205.8,
+    520.5
+   ],
+   [
+    2592.0,
+    505.5
+   ]
+  ]
+ ],
+ "oneri": {
+  "ankraj_px": [
+   1250,
+   485
+  ],
+  "ankraj_dunya": [
+   2055.8,
+   477.4
+  ],
+  "kale_G_dunya": 430,
+  "ayak_izi_orani_ic_genislik": 0.7,
+  "kopru_kapiya_bakiyor": "evet: sol-alta iner",
+  "ayna": false,
+  "not_": "kapi bir aralik (kanatsiz); on sur alt kismi kale govdesinin alt kenarini orter"
+ },
+ "yol_son_waypoint_mevcut": [
+  1867,
+  565
+ ],
+ "yol_son_waypoint_oneri": [
+  1943.2,
+  558.0
+ ],
+ "yol_uzunluk_degisimi_dunya": 76.5,
+ "yol_not": "son waypoint kapi dis noktasina tasinir/eklenir; kale yeri degisince yol uzunlugu degisir -> bot kanitu gerekir",
+ "on_sur_maske": {
+  "kenar_hatasi_px": 0.48,
+  "kenar_hatasi_px_elle_poligon": 0.95,
+  "dosya": "assets/tablo_stage4_tam_onsur.webp",
+  "px_kutu": [
+   1141,
+   390,
+   395,
+   204
+  ],
+  "dunya_x": 1851.4,
+  "dunya_y": 299.2,
+  "dunya_w": 740.6,
+  "dunya_h": 382.5,
+  "doku_px": [
+   790,
+   408
+  ],
+  "derinlik_not": "kale ve dusmanin USTUNE (depth > kale), video maskesinin ALTINA/USTUNE gore arka planla ayni konum",
+  "kapi_agzi": "maskeden cikarilmis (kapi acik)"
+ }
+}

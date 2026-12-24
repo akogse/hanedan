@@ -1,0 +1,378 @@
+{
+ "_aciklama": "s1 (Sınır Karakolu / Gözcü Tepesi Harabesi): ortak arazi+yol+yuva, iki an (tam: sabah sisi, dönüş: gece). Noktalar dünya birimi. Hikâye: araclar/hikaye32.py + kol-metin hikaye_dolgu.json g9 taslağı (inceleyen onayı bekliyor).",
+ "zemin": [
+  78,
+  92,
+  62
+ ],
+ "ankraj": [
+  1880,
+  760
+ ],
+ "kale_g": 440,
+ "yuva_n": 12,
+ "yuva_min": 12,
+ "kollar": {
+  "ana": [
+   [
+    -100,
+    890
+   ],
+   [
+    300,
+    900
+   ],
+   [
+    620,
+    890
+   ],
+   [
+    820,
+    780
+   ],
+   [
+    870,
+    570
+   ],
+   [
+    880,
+    380
+   ],
+   [
+    980,
+    240
+   ],
+   [
+    1180,
+    170
+   ],
+   [
+    1330,
+    250
+   ],
+   [
+    1360,
+    430
+   ],
+   [
+    1360,
+    600
+   ],
+   [
+    1380,
+    760
+   ],
+   [
+    1450,
+    850
+   ],
+   [
+    1560,
+    875
+   ],
+   [
+    1680,
+    845
+   ],
+   [
+    1780,
+    805
+   ],
+   [
+    1880,
+    760
+   ]
+  ]
+ },
+ "arazi": [
+  {
+   "ad": "orman_ust",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     -240
+    ],
+    [
+     2304,
+     -240
+    ],
+    [
+     2304,
+     30
+    ],
+    [
+     1700,
+     70
+    ],
+    [
+     1450,
+     60
+    ],
+    [
+     1200,
+     50
+    ],
+    [
+     900,
+     70
+    ],
+    [
+     500,
+     60
+    ],
+    [
+     200,
+     80
+    ],
+    [
+     0,
+     60
+    ]
+   ],
+   "renk": [
+    30,
+    80,
+    45
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "orman_alt",
+   "tip": "poly",
+   "nokta": [
+    [
+     0,
+     985
+    ],
+    [
+     500,
+     975
+    ],
+    [
+     1000,
+     995
+    ],
+    [
+     1500,
+     985
+    ],
+    [
+     1900,
+     995
+    ],
+    [
+     2304,
+     985
+    ],
+    [
+     2304,
+     1296
+    ],
+    [
+     0,
+     1296
+    ]
+   ],
+   "renk": [
+    30,
+    80,
+    45
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "kale_tepesi_dis_sur",
+   "tip": "poly",
+   "nokta": [
+    [
+     1960,
+     100
+    ],
+    [
+     2304,
+     100
+    ],
+    [
+     2304,
+     985
+    ],
+    [
+     2000,
+     985
+    ],
+    [
+     2030,
+     700
+    ],
+    [
+     1960,
+     420
+    ]
+   ],
+   "renk": [
+    110,
+    100,
+    105
+   ],
+   "engel": "plaka"
+  },
+  {
+   "ad": "gozcu_tepesi",
+   "tip": "elips",
+   "nokta": [
+    620,
+    290,
+    110,
+    90
+   ],
+   "renk": [
+    120,
+    110,
+    90
+   ],
+   "engel": "kacin"
+  }
+ ],
+ "arazi_en": "a low forest-clearing meadow valley. A dense pine forest fills the top edge (the goblins come out of it) and the bottom edge; the road enters at the left edge low in the picture, follows the forest edge east, then climbs the middle of the valley and arches over a low ridge. The open meadow left of the climbing road holds a low rocky knoll (the Watch Hill, upper left, where the stone watchtower stands); the meadow under the arch and the meadow right of the descent are calm grass with a few rocks: that is where the tower plates go. Right third: a low rocky rise with the outpost's outer wall and stake palisade; the castle's courtyard is at its foot and the road arrives at it along the bottom meadow.",
+ "yol_en": "ONE road arm enters from outside the picture at the LEFT edge (lower left), runs east along the bottom forest edge, turns up the middle of the picture around the foot of a low ridge, arches over its top, comes down the other side in a long soft curve and runs east along the bottom meadow to the courtyard on the right; no junctions, no forks, no crossings",
+ "tam": {
+  "kale_hava": null,
+  "an_tr": "sabah sisi, gündüz (ilk ziyaret)",
+  "an_en": "early morning mist, day",
+  "an_en_kisa": "a cool morning with drifting mist in a forest valley, tense and quiet before the first raid",
+  "yer_en": "Border Outpost",
+  "hikaye_en": "The first goblin raid on the Border Outpost. At dawn the morning mist has not yet lifted and the forest fills with fiery eyes and torches; the first towers are being raised and the outpost is still whole, its stone watchtower flying the fresh blue-and-gold banner. A single thin plume of smoke rises from the forest edge where the first torches passed.",
+  "odak_en": "the stone watchtower of the Border Outpost, a lone, tall and slender ancient signal tower with a wooden beacon-fire platform at its top (it must not look like the tower plates' towers that the player builds), standing whole on its low rocky knoll (upper left of the centre), a fresh blue-and-gold banner on its roof, with one warm shaft of sunrise light breaking through the mist onto it. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Sağlam taş gözcü kulesi, çatıda taze mavi-altın sancak, sis aralığından tek sıcak ışık huzmesi.",
+  "ikincil_en": [
+   "THE FIRST TORCHES: a ragged line of goblin torches and glowing eyes at the dark forest edge at the top and left, where the road enters; trampled undergrowth and a few felled saplings there.",
+   "THE OUTPOST'S OUTER WORKS around the castle on the right: a stake palisade, a short stretch of stone outer wall and barrels and crates by the courtyard, blue-and-gold pennants.",
+   "A thin smoke plume from the forest edge and a few arrows stuck in the ground near the road bend (first volley)."
+  ],
+  "ikincil_tr": [
+   "ormanın kenarında ilk meşaleler ve ateş gözleri",
+   "karakolun dış çiti/sur parçası, fıçılar, sancaklar (kalenin dış suru)",
+   "ormandan ince duman, yola yakın birkaç ok"
+  ],
+  "ozet_tr": "Sınır Karakolu'na ilk goblin baskını: sabah sisi, ormandan meşale ve ateş gözleri; sağlam taş gözcü kulesi odak (taze sancak, sis aralığından ışık). Yol soldan girer, gözcü tepesinin üstünden geniş bir yay çizer, sağ alttan kale avlusuna iner. Kale = karakolun kendi taş kalesi (G10).",
+  "tek_cumle_tr": "Sabah sisinde ormandan ilk goblin meşaleleri çıkıyor; sağlam karakol ve gözcü kulesi ilk savunmaya hazırlanıyor.",
+  "isik_en": "One soft cool-warm light from the UPPER LEFT (sunrise through mist), short soft shadows falling to the lower right (the same as the castle and tower sprites).",
+  "odak": [
+   520,
+   200,
+   720,
+   370
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "video_en": [
+   "the mist drifts slowly across the meadow",
+   "the banner on the watchtower and the pennants on the palisade flutter gently",
+   "the goblin torches at the forest edge flicker",
+   "the thin smoke plume rises and bends slowly",
+   "leaves and grass sway slightly in the wind"
+  ],
+  "video_tr": [
+   "sis yavaşça akar",
+   "kule ve çit sancakları hafif dalgalanır",
+   "ormandaki meşaleler titrer",
+   "ince duman yükselir",
+   "çimen/yaprak hafif sallanır"
+  ]
+ },
+ "donus": {
+  "kale_hava": "gece",
+  "an_tr": "gece (günler sonra, ikinci akın)",
+  "an_en": "night, moonlight",
+  "an_en_kisa": "a dark moonlit night, scorched and tense, the second more organised raid",
+  "yer_en": "Watch Hill Ruins",
+  "hikaye_en": "The same border valley, days after the first raid: the Watch Hill Ruins by night. The stone watchtower on the knoll is half-collapsed and blackened, its fallen wall lying across the hill; the outpost's stake fence is burnt black and still smoking. The second, better organised goblin raid is coming through the forest by night; goblin marker poles hung with raven feathers stand at the roadside. The blue-and-gold banner on the courtyard wall, lowered, is still held. This time the second raid does not only follow the old road: a second column of torches comes out of the upper forest itself and marches down a new trail under the tree line, joining the old road at the top of the ridge.",
+  "odak_en": "the half-collapsed, blackened stone watchtower of the Watch Hill Ruins on its knoll (upper left of the centre), embers glowing in its broken top and a pale cold moonbeam falling on the ruin, with the fallen wall piece lying below it. It must be the brightest, largest readable thing in the picture.",
+  "odak_tr": "Yarı yıkık, kararmış taş gözcü kulesi ve çökmüş sur parçası; kırık tepede köz, aya ait soğuk ışık huzmesi.",
+  "ikincil_en": [
+   "THE BURNT OUTER FENCE: a blackened stake fence with smoke wisps beside the courtyard and the road's last stretch (trace of the first raid; the castle's outer wall).",
+   "GOBLIN MARKER POLES: tall crooked poles hung with raven feathers and rags, feathers on the ground, at the roadside bend; pale dim glints, no gore.",
+   "A SECOND COLUMN OF TORCHES coming out of the dark upper forest and along the new trail that runs under the tree line to the ridge top: the second raid marching in an orderly column (the new road arm)."
+  ],
+  "ikincil_tr": [
+   "yanık kazık çit ve tüten duman (kalenin dış suru)",
+   "kuzgun tüylü goblin işaret sırıkları, yerde tüyler",
+   "üst ormandan çıkıp yeni patikadan kemerin tepesine inen ikinci meşale hattı (yeni yol kolu)"
+  ],
+  "ozet_tr": "Gözcü Tepesi Harabesi: aynı vadi, günler sonra, gece. Odak: yarı yıkık kararmış gözcü kulesi + çökmüş sur. İkincil: yanık çit, kuzgun tüylü işaret sırıkları, üst ormandan inen ikinci meşale hattı. YENİ YOL KOLU (G8e): ikinci kol üst ormandan (sol üst) girer, gözcü tepesinin üstünden geçip kemerin tepesinde ana yola katılır; ilk ziyaretin yolu aynı kalır. Arazi ilk ziyaretle AYNI. Kale = yerin kalesi (G10; onarım izli).",
+  "tek_cumle_tr": "Aynı vadide günler sonra gece: gözcü kulesi yanıp çökmüş; bu kez ikinci akın ormanın içinden de iniyor.",
+  "isik_en": "One soft cold moonlight from the UPPER LEFT, short soft shadows falling to the lower right (the same as the castle and tower sprites); warm firelight only at embers and torches.",
+  "odak": [
+   540,
+   240,
+   700,
+   370
+  ],
+  "odak_renk": [
+   60,
+   110,
+   200
+  ],
+  "video_en": [
+   "a cold moonbeam shimmers on the ruin and clouds drift slowly over the moon",
+   "embers glow and pulse in the broken tower top and thin smoke rises from the burnt fence",
+   "the torch line at the forest edge flickers",
+   "raven feathers and rags on the marker poles flutter",
+   "ground mist creeps across the meadow"
+  ],
+  "video_tr": [
+   "ay ışığı ve bulut akışı",
+   "yıkık kulede köz parıltısı, yanık çitten duman",
+   "orman kenarında meşale titremesi",
+   "işaret sırıklarında tüy/bez dalgalanır",
+   "yerde alçak sis"
+  ],
+  "kollar_ek": {
+   "ust": {
+    "bas": [
+     [
+      -100,
+      210
+     ],
+     [
+      250,
+      170
+     ],
+     [
+      520,
+      115
+     ],
+     [
+      800,
+      100
+     ],
+     [
+      1000,
+      110
+     ],
+     [
+      1120,
+      128
+     ],
+     [
+      1240,
+      172
+     ]
+    ],
+    "katil": 8
+   }
+  },
+  "yol_en": "TWO road arms, both entering from outside the picture at the LEFT edge: the MAIN arm enters low at the lower left, runs east along the bottom forest edge, turns up the middle of the picture around the foot of the low ridge and arches over its top; the SECOND arm enters high at the upper left, runs east just under the upper forest edge, above the Watch Hill knoll, and merges with the main arm exactly at the top of the arch; from the merge the single road comes down the other side in a long soft curve and runs east along the bottom meadow to the courtyard on the right; no other junctions, no forks, no crossings",
+  "yasak_daire": [
+   [
+    1216,
+    160,
+    260
+   ]
+  ]
+ }
+}

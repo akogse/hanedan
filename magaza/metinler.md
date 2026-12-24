@@ -34,7 +34,7 @@ Sisli bataklıklardan kızıl ay gecelerine, fırtınalı limanlardan kristal u�
 10 kule türü: Gözcü Kulesi, Ejder Ocağı, Ayaz Kulesi, Kuşatma Balistası, Fırtına Kulesi, Simyacı, Kartal Yuvası, Kışla, Rün Taşı ve Krallık Madeni. Her kule üç seviye büyür, sonra iki uzmanlık dalından birini seçersin. Elementleri birleştir: yanan düşmana buz değince buhar her şeyi yavaşlatır.
 
 **Kahramanını savaşa sür**
-Sir Aldric, Sarya, Velmora ve Thorgar: her birinin kendi yetenekleri, büyüleri ve uzmanlığı var. Kahramanını parmağınla savaşın en sıcak yerine sürükle.
+Sör Aldric, Sarya, Velmora ve Thorgar: her birinin kendi yetenekleri, büyüleri ve uzmanlığı var. Kahramanını parmağınla savaşın en sıcak yerine sürükle.
 
 **İki çağ, 32 bölüm, dallanan bir sefer**
 Karanlık Orman Akını ve Kara Kuşatma. Yol ayrımlarında hangi yeri kurtaracağına sen karar verirsin; düşen yerleri geri alırsın. Her bölümün kendi mekaniği var: kül fırtınası, uyanan heykeller, kemik devler, elementler tapınağı.
@@ -63,6 +63,27 @@ The Raid of the Dark Forest and The Black Siege. At every crossroads you decide 
 Stars, Heroic and Iron difficulties, daily battles, weekly campaigns and the Endless Siege. Grow your heroes and towers with loot, runes and relics, and expand your realm in the Crown Tree.
 
 Plays offline. English and Turkish.
+
+## Sezon kartı — ürün açıklaması TASLAĞI (ürün henüz kayıtlı ve satışta değil)
+
+| Alan | TR | EN |
+|---|---|---|
+| Ürün adı (≤30) | Sefer Sancağı | Campaign Banner |
+| Açıklama | Bu sezonun Altın Yolu: açtığın kademelerin ek ödülleri ve sezona özel arma, sancak ve kale görünümü. Tek seferlik, 30 günlük sezon; abonelik değildir. | This season's Golden Road: extra rewards on the tiers you reach, plus a season crest, banner and castle look. One-time purchase for a 30-day season; not a subscription. |
+
+"Fermanlar / Decrees" adı kural değiştiren tekrar oynama modunundur; sezon kartında kullanılmaz.
+
+## Uygulama içi ürün: Habercisiz Krallık (`com.dynastysiege.reklamsiz`, tek seferlik)
+
+| Alan | TR | EN |
+|---|---|---|
+| Ürün adı (≤30) | Habercisiz Krallık | Herald's Pass |
+| Açıklama (≤45) | Ödüller haberci beklemeden. +1.000 elmas. | Rewards without the herald. +1,000 diamonds. |
+
+Uzun anlatım (gerekirse): Ödüllü reklam düğmeleri "Ödülü Al" olur ve ödülü anında verir; ödül aynıdır. Haberci Sandığı günde en çok 20 kez açılır. Satın alma "Satın alımları geri yükle" ile döner.
+Long form: Rewarded-ad buttons become "Claim reward" and pay at once; the rewards are the same. The Herald's Chest opens up to 20 times a day. "Restore purchases" brings it back.
+
+Oyunda zorunlu (kendiliğinden açılan) reklam yoktur; yalnız oyuncunun istediği ödüllü reklam vardır.
 
 ## Destek ve gizlilik
 - Destek e-postası: dynastysiege.support@gmail.com

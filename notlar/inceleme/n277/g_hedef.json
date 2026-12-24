@@ -1,0 +1,407 @@
+{
+ "kizilay_tam": {
+  "G_hedef": 470,
+  "bagli": "ust",
+  "G_max": 1000,
+  "oran": 2.127659574468085,
+  "ekran": {
+   "844x390": [
+    530,
+    "ust"
+   ],
+   "1050x450": [
+    470,
+    "ust"
+   ]
+  },
+  "bagli_tablo": false
+ },
+ "stage10_donus": {
+  "G_hedef": 940,
+  "bagli": "ust",
+  "G_max": 680,
+  "oran": 0.723404255319149,
+  "ekran": {
+   "844x390": [
+    985,
+    "ust"
+   ],
+   "1050x450": [
+    940,
+    "ust"
+   ]
+  },
+  "bagli_tablo": true
+ },
+ "stage10_tam": {
+  "G_hedef": 815,
+  "bagli": "ust",
+  "G_max": 500,
+  "oran": 0.6134969325153374,
+  "ekran": {
+   "844x390": [
+    865,
+    "ust"
+   ],
+   "1050x450": [
+    815,
+    "ust"
+   ]
+  },
+  "bagli_tablo": false
+ },
+ "stage11_tam": {
+  "G_hedef": 1030,
+  "bagli": "ust",
+  "G_max": 840,
+  "oran": 0.8155339805825242,
+  "ekran": {
+   "844x390": [
+    1040,
+    "ust"
+   ],
+   "1050x450": [
+    1030,
+    "ust"
+   ]
+  },
+  "bagli_tablo": false
+ },
+ "stage12_donus": {
+  "G_hedef": 935,
+  "bagli": "ust",
+  "G_max": 1000,
+  "oran": 1.0695187165775402,
+  "ekran": {
+   "844x390": [
+    980,
+    "ust"
+   ],
+   "1050x450": [
+    935,
+    "ust"
+   ]
+  },
+  "bagli_tablo": false
+ },
+ "stage13_donus": {
+  "G_hedef": null
+ },
+ "stage13_tam": {
+  "G_hedef": null
+ },
+ "stage14_tam": {
+  "G_hedef": 640,
+  "bagli": "sag",
+  "G_max": 900,
+  "oran": 1.40625,
+  "ekran": {
+   "844x390": [
+    640,
+    "sag"
+   ],
+   "1050x450": null
+  },
+  "bagli_tablo": false
+ },
+ "stage15_donus": {
+  "G_hedef": 300,
+  "bagli": "sag",
+  "G_max": 440,
+  "oran": 1.4666666666666666,
+  "ekran": {
+   "844x390": null,
+   "1050x450": [
+    300,
+    "sag"
+   ]
+  },
+  "bagli_tablo": false
+ },
+ "stage15_tam": {
+  "G_hedef": 960,
+  "bagli": "ust",
+  "G_max": 800,
+  "oran": 0.8333333333333334,
+  "ekran": {
+   "844x390": [
+    1010,
+    "ust"
+   ],
+   "1050x450": [
+    960,
+    "ust"
+   ]
+  },
+  "bagli_tablo": false
+ },
+ "stage16_tam": {
+  "G_hedef": 980,
+  "bagli": "sag",
+  "G_max": 1000,
+  "oran": 1.0204081632653061,
+  "ekran": {
+   "844x390": [
+    980,
+    "sag"
+   ],
+   "1050x450": [
+    985,
+    "sag"
+   ]
+  },
+  "bagli_tablo": false
+ },
+ "stage1_donus": {
+  "G_hedef": 980,
+  "bagli": "ust",
+  "G_max": 1000,
+  "oran": 1.0204081632653061,
+  "ekran": {
+   "844x390": [
+    1025,
+    "ust"
+   ],
+   "1050x450": [
+    980,
+    "ust"
+   ]
+  },
+  "bagli_tablo": false
+ },
+ "stage1_tam": {
+  "G_hedef": 960,
+  "bagli": "ust",
+  "G_max": 1000,
+  "oran": 1.0416666666666667,
+  "ekran": {
+   "844x390": [
+    1005,
+    "ust"
+   ],
+   "1050x450": [
+    960,
+    "ust"
+   ]
+  },
+  "bagli_tablo": false
+ },
+ "stage2_donus": {
+  "G_hedef": 415,
+  "bagli": "ust",
+  "G_max": 700,
+  "oran": 1.6867469879518073,
+  "ekran": {
+   "844x390": [
+    465,
+    "ust"
+   ],
+   "1050x450": [
+    415,
+    "ust"
+   ]
+  },
+  "bagli_tablo": false
+ },
+ "stage2_tam": {
+  "G_hedef": 685,
+  "bagli": "ust",
+  "G_max": 500,
+  "oran": 0.7299270072992701,
+  "ekran": {
+   "844x390": [
+    730,
+    "ust"
+   ],
+   "1050x450": [
+    685,
+    "ust"
+   ]
+  },
+  "bagli_tablo": true
+ },
+ "stage3_donus": {
+  "G_hedef": 760,
+  "bagli": "sag",
+  "G_max": 1000,
+  "oran": 1.3157894736842106,
+  "ekran": {
+   "844x390": [
+    760,
+    "sag"
+   ],
+   "1050x450": [
+    765,
+    "sag"
+   ]
+  },
+  "bagli_tablo": false
+ },
+ "stage3_tam": {
+  "G_hedef": 860,
+  "bagli": "ust",
+  "G_max": 760,
+  "oran": 0.8837209302325582,
+  "ekran": {
+   "844x390": [
+    905,
+    "ust"
+   ],
+   "1050x450": [
+    860,
+    "ust"
+   ]
+  },
+  "bagli_tablo": true
+ },
+ "stage4_donus": {
+  "G_hedef": 595,
+  "bagli": "sag",
+  "G_max": 640,
+  "oran": 1.0756302521008403,
+  "ekran": {
+   "844x390": [
+    595,
+    "sag"
+   ],
+   "1050x450": [
+    600,
+    "sag"
+   ]
+  },
+  "bagli_tablo": true
+ },
+ "stage4_tam": {
+  "G_hedef": 760,
+  "bagli": "ust",
+  "G_max": 700,
+  "oran": 0.9210526315789473,
+  "ekran": {
+   "844x390": [
+    805,
+    "ust"
+   ],
+   "1050x450": [
+    760,
+    "ust"
+   ]
+  },
+  "bagli_tablo": true
+ },
+ "stage5_tam": {
+  "G_hedef": 1195,
+  "bagli": "ust",
+  "G_max": 680,
+  "oran": 0.5690376569037657,
+  "ekran": {
+   "844x390": [
+    1250,
+    "ust"
+   ],
+   "1050x450": [
+    1195,
+    "ust"
+   ]
+  },
+  "bagli_tablo": false
+ },
+ "stage6_donus": {
+  "G_hedef": 975,
+  "bagli": "ust",
+  "G_max": 380,
+  "oran": 0.38974358974358975,
+  "ekran": {
+   "844x390": [
+    975,
+    "ust"
+   ],
+   "1050x450": [
+    985,
+    "ust"
+   ]
+  },
+  "bagli_tablo": false
+ },
+ "stage6_tam": {
+  "G_hedef": 930,
+  "bagli": "ust",
+  "G_max": 480,
+  "oran": 0.5161290322580645,
+  "ekran": {
+   "844x390": [
+    980,
+    "ust"
+   ],
+   "1050x450": [
+    930,
+    "ust"
+   ]
+  },
+  "bagli_tablo": false
+ },
+ "stage7_donus": {
+  "G_hedef": 490,
+  "bagli": "ust",
+  "G_max": 660,
+  "oran": 1.346938775510204,
+  "ekran": {
+   "844x390": [
+    490,
+    "ust"
+   ],
+   "1050x450": [
+    500,
+    "ust"
+   ]
+  },
+  "bagli_tablo": false
+ },
+ "stage7_tam": {
+  "G_hedef": 490,
+  "bagli": "ust",
+  "G_max": 660,
+  "oran": 1.346938775510204,
+  "ekran": {
+   "844x390": [
+    490,
+    "ust"
+   ],
+   "1050x450": [
+    500,
+    "ust"
+   ]
+  },
+  "bagli_tablo": false
+ },
+ "stage99_tam": {
+  "G_hedef": 340,
+  "bagli": "ust",
+  "G_max": 1000,
+  "oran": 2.9411764705882355,
+  "ekran": {
+   "844x390": [
+    340,
+    "ust"
+   ],
+   "1050x450": null
+  },
+  "bagli_tablo": false
+ },
+ "stage9_tam": {
+  "G_hedef": 885,
+  "bagli": "alt",
+  "G_max": 1000,
+  "oran": 1.1299435028248588,
+  "ekran": {
+   "844x390": [
+    990,
+    "ust"
+   ],
+   "1050x450": [
+    885,
+    "alt"
+   ]
+  },
+  "bagli_tablo": false
+ }
+}

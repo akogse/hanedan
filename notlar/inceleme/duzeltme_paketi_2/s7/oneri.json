@@ -1,0 +1,78 @@
+{
+ "harita": "s7",
+ "karar": "DUZELTME GEREKLI (B+ 0,8 + E): 844x390 acilista yuva 1 ve 2 kafasi ust cubuga girer",
+ "hareket": [
+  {
+   "no": 1,
+   "eski": [
+    842,
+    194
+   ],
+   "yeni": null
+  },
+  {
+   "no": 2,
+   "eski": [
+    993,
+    193
+   ],
+   "yeni": null
+  }
+ ],
+ "yuvalar_eski_yeni": [
+  [
+   [
+    842,
+    194
+   ],
+   null
+  ],
+  [
+   [
+    993,
+    193
+   ],
+   null
+  ]
+ ],
+ "yuva_sayisi": 9,
+ "b_plus_sonuc_sonra": {
+  "844x390": {
+   "bad": [
+    1
+   ],
+   "m3": 0.0,
+   "z": 0.636
+  },
+  "667x375": {
+   "bad": [],
+   "m3": 0.0,
+   "z": 0.562
+  },
+  "1050x450": {
+   "bad": [],
+   "m3": 0.0,
+   "z": 0.607
+  }
+ },
+ "kural": "yalniz kalan yuvalar; SERT mesafe yeni-vs-komsu, yola >=72 px",
+ "kaldirilacak_nesne": "Yeni plaka yok: (842,194) ve (993,193) plakalari KALDIRILIR (yerleri dogal zemin olsun); yuva sayisi 9 (N227 alt siniri).",
+ "g8h": {
+  "bos_aday_mevcut": 5,
+  "bos_aday_yeni": 5,
+  "ornek_yeni": [
+   [
+    433,
+    674
+   ],
+   [
+    433,
+    686
+   ],
+   [
+    445,
+    674
+   ]
+  ]
+ }
+}

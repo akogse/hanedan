@@ -1,0 +1,253 @@
+{
+ "kosu": [
+  {
+   "gecti": true,
+   "kale": "29/29",
+   "dalga": "8/8",
+   "sure": 631,
+   "kule": "17/17",
+   "kacak": {
+    "yer": 0,
+    "ucan": 0,
+    "hasarYer": 0,
+    "hasarUcan": 0,
+    "tur": {}
+   },
+   "harita": "harita_stage5_donus",
+   "takim": false,
+   "zor": 1.25,
+   "ilk": {
+    "0": {
+     "sn": 4.5,
+     "dist": 180,
+     "uz": 2003,
+     "tur": "armoredBandit"
+    }
+   },
+   "yolUz": [
+    2003
+   ],
+   "kahraman": "velmora",
+   "sv": 14,
+   "yildiz": 1,
+   "buyu": 47,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 0,
+   "sid": 11,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": true,
+   "kale": "29/29",
+   "dalga": "8/8",
+   "sure": 632,
+   "kule": "17/17",
+   "kacak": {
+    "yer": 0,
+    "ucan": 0,
+    "hasarYer": 0,
+    "hasarUcan": 0,
+    "tur": {}
+   },
+   "harita": "harita_stage5_donus",
+   "takim": false,
+   "zor": 1.25,
+   "ilk": {
+    "0": {
+     "sn": 4.5,
+     "dist": 180,
+     "uz": 2003,
+     "tur": "armoredBandit"
+    }
+   },
+   "yolUz": [
+    2003
+   ],
+   "kahraman": "velmora",
+   "sv": 14,
+   "yildiz": 1,
+   "buyu": 47,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 1,
+   "sid": 11,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": true,
+   "kale": "29/29",
+   "dalga": "8/8",
+   "sure": 628,
+   "kule": "17/17",
+   "kacak": {
+    "yer": 0,
+    "ucan": 0,
+    "hasarYer": 0,
+    "hasarUcan": 0,
+    "tur": {}
+   },
+   "harita": "harita_stage5_donus",
+   "takim": false,
+   "zor": 1.25,
+   "ilk": {
+    "0": {
+     "sn": 4.5,
+     "dist": 180,
+     "uz": 2003,
+     "tur": "armoredBandit"
+    }
+   },
+   "yolUz": [
+    2003
+   ],
+   "kahraman": "velmora",
+   "sv": 14,
+   "yildiz": 1,
+   "buyu": 47,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 2,
+   "sid": 11,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": true,
+   "kale": "8/22",
+   "dalga": "8/8",
+   "sure": 622,
+   "kule": "17/17",
+   "kacak": {
+    "yer": 4,
+    "ucan": 8,
+    "hasarYer": 6,
+    "hasarUcan": 8,
+    "tur": {
+     "goblinShaman": 2,
+     "shieldBandit": 1,
+     "armoredBandit": 1,
+     "raven": 8
+    }
+   },
+   "harita": "harita_stage5_donus",
+   "takim": false,
+   "zor": 1.25,
+   "ilk": {
+    "0": {
+     "sn": 4.5,
+     "dist": 182,
+     "uz": 2003,
+     "tur": "armoredBandit"
+    }
+   },
+   "yolUz": [
+    2003
+   ],
+   "kahraman": "velmora",
+   "sv": 14,
+   "yildiz": 1,
+   "buyu": 21,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 0,
+   "sid": 11,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/22",
+   "dalga": "4/8",
+   "sure": 155,
+   "kule": "10/17",
+   "kacak": {
+    "yer": 14,
+    "ucan": 0,
+    "hasarYer": 23,
+    "hasarUcan": 0,
+    "tur": {
+     "shieldBandit": 4,
+     "goblinShaman": 5,
+     "armoredBandit": 5
+    }
+   },
+   "harita": "harita_stage5_donus",
+   "takim": false,
+   "zor": 1.25,
+   "ilk": {
+    "0": {
+     "sn": 5.4,
+     "dist": 216,
+     "uz": 2003,
+     "tur": "armoredBandit"
+    }
+   },
+   "yolUz": [
+    2003
+   ],
+   "kahraman": "velmora",
+   "sv": 14,
+   "yildiz": 1,
+   "buyu": 2,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 1,
+   "sid": 11,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/22",
+   "dalga": "4/8",
+   "sure": 157,
+   "kule": "10/17",
+   "kacak": {
+    "yer": 11,
+    "ucan": 4,
+    "hasarYer": 18,
+    "hasarUcan": 4,
+    "tur": {
+     "goblinShaman": 4,
+     "armoredBandit": 6,
+     "shieldBandit": 1,
+     "raven": 4
+    }
+   },
+   "harita": "harita_stage5_donus",
+   "takim": false,
+   "zor": 1.25,
+   "ilk": {
+    "0": {
+     "sn": 16.4,
+     "dist": 656,
+     "uz": 2003,
+     "tur": "armoredBandit"
+    }
+   },
+   "yolUz": [
+    2003
+   ],
+   "kahraman": "velmora",
+   "sv": 14,
+   "yildiz": 1,
+   "buyu": 2,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 2,
+   "sid": 11,
+   "bayrak": false,
+   "panel": ""
+  }
+ ],
+ "pageerror": []
+}

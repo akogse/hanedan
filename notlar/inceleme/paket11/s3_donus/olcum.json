@@ -1,0 +1,238 @@
+{
+ "g8": {
+  "tur": "donus",
+  "kol": 2,
+  "uzun_w": 2.02,
+  "kavis": 135,
+  "giris": [
+   [
+    8.6,
+    6.8
+   ],
+   [
+    15.6,
+    4.6
+   ]
+  ],
+  "kesisme": 0,
+  "dugum": 0,
+  "alan": 85,
+  "avlu": 4.4,
+  "yuva": 0,
+  "yuva_sayi": 12,
+  "ihlal": {
+   "giris": 0,
+   "uzunluk": 0,
+   "kavis": 0,
+   "kesisme": 0,
+   "dugum": 0,
+   "alan": 0,
+   "avlu": 0,
+   "yuva": 0
+  },
+  "toplam": 0
+ },
+ "yuva_sayisi": 12,
+ "yuva_gereksiz": 0,
+ "yuva_cakisan": 0,
+ "okcu_pay_min": 8.2,
+ "okcu_pay_ort": 11.4,
+ "kollar": [
+  {
+   "kol": "ana",
+   "uzunluk": 4065,
+   "uzun_W": 2.12,
+   "ilk_menzile_birim": 776,
+   "sn_hizli135": 5.7,
+   "sn_yavas58": 13.4
+  },
+  {
+   "kol": "bati",
+   "uzunluk": 2745,
+   "uzun_W": 1.43,
+   "ilk_menzile_birim": 1406,
+   "sn_hizli135": 10.4,
+   "sn_yavas58": 24.2
+  }
+ ],
+ "yaklasma": {
+  "ana": {
+   "uc_ankraj_mesafe": 4.4,
+   "aci": 10.3,
+   "hedef": 23.3,
+   "sapma": 12.9
+  },
+  "bati": {
+   "uc_ankraj_mesafe": 1.1,
+   "aci": 10.3,
+   "hedef": 23.3,
+   "sapma": 12.9
+  }
+ },
+ "yapilabilirlik": {
+  "1_yol_bosluk (engel kenarina; >=70)": {
+   "ana": {
+    "kuzgun_kayaligi": 181
+   },
+   "bati": {
+    "kuzgun_kayaligi": 395
+   }
+  },
+  "1_ihlal": [],
+  "2_plaka_engel_cakisma": [],
+  "3_guvenli_alan": {
+   "4:3": {
+    "ihlal": [],
+    "giris": {
+     "ana": {
+      "ilk_gorunen": [
+       290,
+       115
+      ],
+      "gorunen_yol": 3487
+     },
+     "bati": {
+      "ilk_gorunen": [
+       290,
+       903
+      ],
+      "gorunen_yol": 1609
+     }
+    },
+    "gor_x": [
+     288,
+     2016
+    ]
+   },
+   "16:9": {
+    "ihlal": [],
+    "giris": {
+     "ana": {
+      "ilk_gorunen": [
+       2,
+       115
+      ],
+      "gorunen_yol": 3775
+     },
+     "bati": {
+      "ilk_gorunen": [
+       2,
+       191
+      ],
+      "gorunen_yol": 2455
+     }
+    },
+    "gor_x": [
+     0,
+     2304
+    ]
+   },
+   "19.5:9": {
+    "ihlal": [],
+    "giris": {
+     "ana": {
+      "ilk_gorunen": [
+       -241,
+       115
+      ],
+      "gorunen_yol": 4018
+     },
+     "bati": {
+      "ilk_gorunen": [
+       -241,
+       193
+      ],
+      "gorunen_yol": 2698
+     }
+    },
+    "gor_x": [
+     -246,
+     2550
+    ]
+   },
+   "21:9": {
+    "ihlal": [],
+    "giris": {
+     "ana": {
+      "ilk_gorunen": [
+       -288,
+       115
+      ],
+      "gorunen_yol": 4065
+     },
+     "bati": {
+      "ilk_gorunen": [
+       -288,
+       193
+      ],
+      "gorunen_yol": 2745
+     }
+    },
+    "gor_x": [
+     -288,
+     2592
+    ]
+   }
+  },
+  "4_isik": "metin: ust-sol yumusak isik (istemde, kale/kule sprite ile ayni)",
+  "5_olcek": "metin: istemde olcek cumlesi (goblin<insan<araba, kopru ~2 yol genisligi)",
+  "6_okunurluk": "metin: istemde >=3:1 sarti; resim gelince olculur (harita_denetim)",
+  "7_tint": "kale sprite: kale_buyuk_kis; harita tint yok (resim kendi mevsimini tasir)",
+  "8_ucan_odak_yol_mesafe": 279,
+  "8_ihlal": false
+ },
+ "g8e": {
+  "yeni_kol": [
+   "bati"
+  ],
+  "tam_disi_oran": {
+   "ana": 0.0,
+   "bati": 0.37
+  },
+  "uygun": true
+ },
+ "merkez_bant": {
+  "bant_x": [
+   0.0,
+   2304.0
+  ],
+  "tasma": [],
+  "giris": "yol x=0 bant kenarindan girer (kuyruk x<0 seritte cizilmez)"
+ },
+ "on_olum": {
+  "a_plaka_marj_px_min": 38.4,
+  "a_marj_tamam": false,
+  "a_40px_yukari_kayma_guvenli": false,
+  "b_kule_kutusu_odak_kesisen_plaka": [],
+  "b_kule_kutusu_yol_ortulen_plaka": [
+   1,
+   4,
+   11,
+   12
+  ],
+  "c_kale_tint": "kale_hava=kis: istemde castle will be tinted by the game",
+  "i_g9b_cumle": "istem.md uretiminde FORBIDDEN bolumunde G9b cumlesi sabit (kontrol: zip_yap/uret sonrasi istem.md icinde aranir)",
+  "j_giris_kenar_px": {
+   "ana": 0.0,
+   "bati": 0.0
+  },
+  "j_giris_kenar_tamam": true,
+  "d_video_dongu": "video istemi: 8 sn dongu, ilk=son kare, sabit kamera (video()",
+  "f_ortak_arazi": "4/4 katman ortak; odak ayni: True",
+  "h_yer_adi": {
+   "oyun_donus_stage_N": [
+    "Donmuş Geçit",
+    "Frozen Pass"
+   ],
+   "spec_yer_en": "Frozen Pass",
+   "tutarli": true
+  }
+ },
+ "ihlal": [],
+ "sure_sn": {
+  "yol_arazi": 0.0,
+  "yuva_yerlestirme": 0.01,
+  "olcum": 0.66,
+  "aday_yuva": -1
+ }
+}

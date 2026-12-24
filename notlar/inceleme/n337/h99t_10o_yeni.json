@@ -1,0 +1,522 @@
+{
+ "kosu": [
+  {
+   "gecti": false,
+   "kale": "0/20",
+   "dalga": "8/150",
+   "sure": 176,
+   "kule": "12/15",
+   "kacak": {
+    "yer": 16,
+    "ucan": 4,
+    "hasarYer": 16,
+    "hasarUcan": 4,
+    "tur": {
+     "raven": 4,
+     "goblin": 10,
+     "goblinShaman": 4,
+     "skeleton": 2
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 8.9,
+     "dist": 1002,
+     "uz": 2267,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 7.8,
+     "dist": 879,
+     "uz": 2035,
+     "tur": "wolf"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 1,
+   "buyu": 2,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 0,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/20",
+   "dalga": "8/150",
+   "sure": 166,
+   "kule": "10/15",
+   "kacak": {
+    "yer": 14,
+    "ucan": 4,
+    "hasarYer": 21,
+    "hasarUcan": 4,
+    "tur": {
+     "raven": 4,
+     "skeleton": 6,
+     "slimeling": 2,
+     "armoredBandit": 2,
+     "goblin": 3,
+     "goblinChief": 1
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 11.8,
+     "dist": 1322,
+     "uz": 2267,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 10.3,
+     "dist": 597,
+     "uz": 2035,
+     "tur": "goblin"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 1,
+   "buyu": 2,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 1,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/20",
+   "dalga": "8/150",
+   "sure": 166,
+   "kule": "11/15",
+   "kacak": {
+    "yer": 18,
+    "ucan": 0,
+    "hasarYer": 20,
+    "hasarUcan": 0,
+    "tur": {
+     "goblin": 8,
+     "skeleton": 1,
+     "fireImp": 5,
+     "armoredBandit": 2,
+     "goblinShaman": 2
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 16.1,
+     "dist": 741,
+     "uz": 2267,
+     "tur": "shieldBandit"
+    },
+    "1": {
+     "sn": 11.7,
+     "dist": 529,
+     "uz": 2035,
+     "tur": "shieldBandit"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 1,
+   "buyu": 2,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 2,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/20",
+   "dalga": "11/150",
+   "sure": 247,
+   "kule": "15/15",
+   "kacak": {
+    "yer": 11,
+    "ucan": 7,
+    "hasarYer": 12,
+    "hasarUcan": 8,
+    "tur": {
+     "raven": 6,
+     "armoredBandit": 1,
+     "fireImp": 5,
+     "skeleton": 1,
+     "slimeling": 4,
+     "gargoyle": 1
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 8.9,
+     "dist": 1002,
+     "uz": 2267,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 7.3,
+     "dist": 338,
+     "uz": 2035,
+     "tur": "shieldBandit"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 1,
+   "buyu": 3,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 3,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/20",
+   "dalga": "8/150",
+   "sure": 174,
+   "kule": "11/15",
+   "kacak": {
+    "yer": 19,
+    "ucan": 0,
+    "hasarYer": 20,
+    "hasarUcan": 0,
+    "tur": {
+     "goblin": 8,
+     "goblinShaman": 6,
+     "fireImp": 4,
+     "armoredBandit": 1
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 21.6,
+     "dist": 994,
+     "uz": 2267,
+     "tur": "shieldBandit"
+    },
+    "1": {
+     "sn": 8.4,
+     "dist": 389,
+     "uz": 2035,
+     "tur": "shieldBandit"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 1,
+   "buyu": 0,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 4,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/20",
+   "dalga": "8/150",
+   "sure": 167,
+   "kule": "11/15",
+   "kacak": {
+    "yer": 19,
+    "ucan": 0,
+    "hasarYer": 20,
+    "hasarUcan": 0,
+    "tur": {
+     "goblin": 11,
+     "goblinShaman": 5,
+     "swampSlime": 1,
+     "slimeling": 2
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 8.6,
+     "dist": 963,
+     "uz": 2267,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 4.2,
+     "dist": 476,
+     "uz": 2035,
+     "tur": "wolf"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 1,
+   "buyu": 0,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 5,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/20",
+   "dalga": "7/150",
+   "sure": 166,
+   "kule": "12/15",
+   "kacak": {
+    "yer": 15,
+    "ucan": 0,
+    "hasarYer": 20,
+    "hasarUcan": 0,
+    "tur": {
+     "goblinShaman": 7,
+     "shieldBandit": 5,
+     "fireImp": 1,
+     "goblin": 2
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 11.6,
+     "dist": 1288,
+     "uz": 2267,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 9.8,
+     "dist": 568,
+     "uz": 2035,
+     "tur": "goblin"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 1,
+   "buyu": 3,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 6,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/20",
+   "dalga": "7/150",
+   "sure": 151,
+   "kule": "10/15",
+   "kacak": {
+    "yer": 17,
+    "ucan": 0,
+    "hasarYer": 20,
+    "hasarUcan": 0,
+    "tur": {
+     "shieldBandit": 1,
+     "armoredBandit": 2,
+     "goblin": 11,
+     "slimeling": 2,
+     "goblinShaman": 1
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 35.8,
+     "dist": 1649,
+     "uz": 2267,
+     "tur": "shieldBandit"
+    },
+    "1": {
+     "sn": 8,
+     "dist": 370,
+     "uz": 2035,
+     "tur": "shieldBandit"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 1,
+   "buyu": 2,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 7,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/20",
+   "dalga": "9/150",
+   "sure": 198,
+   "kule": "14/15",
+   "kacak": {
+    "yer": 15,
+    "ucan": 0,
+    "hasarYer": 20,
+    "hasarUcan": 0,
+    "tur": {
+     "goblin": 5,
+     "skeleton": 6,
+     "goblinChief": 1,
+     "goblinShaman": 1,
+     "fireImp": 2
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 7.2,
+     "dist": 812,
+     "uz": 2267,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 4,
+     "dist": 454,
+     "uz": 2035,
+     "tur": "wolf"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 1,
+   "buyu": 2,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 8,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/20",
+   "dalga": "17/150",
+   "sure": 447,
+   "kule": "15/15",
+   "kacak": {
+    "yer": 8,
+    "ucan": 5,
+    "hasarYer": 10,
+    "hasarUcan": 10,
+    "tur": {
+     "skeleton": 6,
+     "fireImp": 1,
+     "gargoyle": 5,
+     "iceTroll": 1
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 4.8,
+     "dist": 543,
+     "uz": 2267,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 5.9,
+     "dist": 661,
+     "uz": 2035,
+     "tur": "wolf"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 1,
+   "buyu": 4,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 9,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  }
+ ],
+ "pageerror": []
+}

@@ -1,0 +1,251 @@
+{
+ "kosu": [
+  {
+   "gecti": true,
+   "kale": "29/29",
+   "dalga": "8/8",
+   "sure": 628,
+   "kule": "9/9",
+   "kacak": {
+    "yer": 0,
+    "ucan": 0,
+    "hasarYer": 0,
+    "hasarUcan": 0,
+    "tur": {}
+   },
+   "harita": "harita_stage5_donus",
+   "takim": true,
+   "zor": 1.25,
+   "ilk": {
+    "0": {
+     "sn": 4.5,
+     "dist": 180,
+     "uz": 2262,
+     "tur": "armoredBandit"
+    }
+   },
+   "yolUz": [
+    2262
+   ],
+   "kahraman": "velmora",
+   "sv": 14,
+   "yildiz": 1,
+   "buyu": 48,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 0,
+   "sid": 11,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": true,
+   "kale": "29/29",
+   "dalga": "8/8",
+   "sure": 641,
+   "kule": "9/9",
+   "kacak": {
+    "yer": 0,
+    "ucan": 0,
+    "hasarYer": 0,
+    "hasarUcan": 0,
+    "tur": {}
+   },
+   "harita": "harita_stage5_donus",
+   "takim": true,
+   "zor": 1.25,
+   "ilk": {
+    "0": {
+     "sn": 4.5,
+     "dist": 180,
+     "uz": 2262,
+     "tur": "armoredBandit"
+    }
+   },
+   "yolUz": [
+    2262
+   ],
+   "kahraman": "velmora",
+   "sv": 14,
+   "yildiz": 1,
+   "buyu": 48,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 1,
+   "sid": 11,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": true,
+   "kale": "29/29",
+   "dalga": "8/8",
+   "sure": 628,
+   "kule": "9/9",
+   "kacak": {
+    "yer": 0,
+    "ucan": 0,
+    "hasarYer": 0,
+    "hasarUcan": 0,
+    "tur": {}
+   },
+   "harita": "harita_stage5_donus",
+   "takim": true,
+   "zor": 1.25,
+   "ilk": {
+    "0": {
+     "sn": 4.5,
+     "dist": 180,
+     "uz": 2262,
+     "tur": "armoredBandit"
+    }
+   },
+   "yolUz": [
+    2262
+   ],
+   "kahraman": "velmora",
+   "sv": 14,
+   "yildiz": 1,
+   "buyu": 48,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 2,
+   "sid": 11,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/22",
+   "dalga": "4/8",
+   "sure": 175,
+   "kule": "9/9",
+   "kacak": {
+    "yer": 0,
+    "ucan": 22,
+    "hasarYer": 0,
+    "hasarUcan": 22,
+    "tur": {
+     "raven": 22
+    }
+   },
+   "harita": "harita_stage5_donus",
+   "takim": true,
+   "zor": 1.25,
+   "ilk": {
+    "0": {
+     "sn": 18.3,
+     "dist": 732,
+     "uz": 2262,
+     "tur": "armoredBandit"
+    }
+   },
+   "yolUz": [
+    2262
+   ],
+   "kahraman": "velmora",
+   "sv": 14,
+   "yildiz": 1,
+   "buyu": 2,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 0,
+   "sid": 11,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": true,
+   "kale": "4/22",
+   "dalga": "8/8",
+   "sure": 633,
+   "kule": "9/9",
+   "kacak": {
+    "yer": 6,
+    "ucan": 7,
+    "hasarYer": 11,
+    "hasarUcan": 7,
+    "tur": {
+     "shieldBandit": 3,
+     "armoredBandit": 2,
+     "goblinShaman": 1,
+     "raven": 7
+    }
+   },
+   "harita": "harita_stage5_donus",
+   "takim": true,
+   "zor": 1.25,
+   "ilk": {
+    "0": {
+     "sn": 12.7,
+     "dist": 510,
+     "uz": 2262,
+     "tur": "armoredBandit"
+    }
+   },
+   "yolUz": [
+    2262
+   ],
+   "kahraman": "velmora",
+   "sv": 14,
+   "yildiz": 1,
+   "buyu": 21,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 1,
+   "sid": 11,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/22",
+   "dalga": "4/8",
+   "sure": 169,
+   "kule": "9/9",
+   "kacak": {
+    "yer": 8,
+    "ucan": 8,
+    "hasarYer": 14,
+    "hasarUcan": 8,
+    "tur": {
+     "goblinShaman": 2,
+     "shieldBandit": 3,
+     "armoredBandit": 3,
+     "raven": 8
+    }
+   },
+   "harita": "harita_stage5_donus",
+   "takim": true,
+   "zor": 1.25,
+   "ilk": {
+    "0": {
+     "sn": 13.9,
+     "dist": 556,
+     "uz": 2262,
+     "tur": "armoredBandit"
+    }
+   },
+   "yolUz": [
+    2262
+   ],
+   "kahraman": "velmora",
+   "sv": 14,
+   "yildiz": 1,
+   "buyu": 2,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 2,
+   "sid": 11,
+   "bayrak": true,
+   "panel": ""
+  }
+ ],
+ "pageerror": []
+}

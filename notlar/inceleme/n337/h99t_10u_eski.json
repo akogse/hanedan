@@ -1,0 +1,507 @@
+{
+ "kosu": [
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "23/150",
+   "sure": 676,
+   "kule": "24/24",
+   "kacak": {
+    "yer": 17,
+    "ucan": 0,
+    "hasarYer": 34,
+    "hasarUcan": 0,
+    "tur": {
+     "boneGiant": 5,
+     "runeGuard": 2,
+     "skeleton": 10
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": false,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 7.7,
+     "dist": 851,
+     "uz": 2124,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 6.7,
+     "dist": 756,
+     "uz": 2142,
+     "tur": "wolf"
+    }
+   },
+   "yolUz": [
+    2124,
+    2142
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 54,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 0,
+   "sid": 99,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "23/150",
+   "sure": 695,
+   "kule": "24/24",
+   "kacak": {
+    "yer": 12,
+    "ucan": 0,
+    "hasarYer": 35,
+    "hasarUcan": 0,
+    "tur": {
+     "skeleton": 6,
+     "boneGiant": 1,
+     "ram": 5
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": false,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 7.7,
+     "dist": 851,
+     "uz": 2124,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 7,
+     "dist": 406,
+     "uz": 2142,
+     "tur": "goblin"
+    }
+   },
+   "yolUz": [
+    2124,
+    2142
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 57,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 1,
+   "sid": 99,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "22/150",
+   "sure": 639,
+   "kule": "24/24",
+   "kacak": {
+    "yer": 16,
+    "ucan": 0,
+    "hasarYer": 33,
+    "hasarUcan": 0,
+    "tur": {
+     "skeleton": 9,
+     "boneGiant": 5,
+     "runeGuard": 2
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": false,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 9.1,
+     "dist": 531,
+     "uz": 2124,
+     "tur": "goblin"
+    },
+    "1": {
+     "sn": 8,
+     "dist": 368,
+     "uz": 2142,
+     "tur": "shieldBandit"
+    }
+   },
+   "yolUz": [
+    2124,
+    2142
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 54,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 2,
+   "sid": 99,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "25/150",
+   "sure": 733,
+   "kule": "24/24",
+   "kacak": {
+    "yer": 10,
+    "ucan": 0,
+    "hasarYer": 34,
+    "hasarUcan": 0,
+    "tur": {
+     "boneGiant": 4,
+     "iceTroll": 6
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": false,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 7.7,
+     "dist": 851,
+     "uz": 2124,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 5.7,
+     "dist": 644,
+     "uz": 2142,
+     "tur": "wolf"
+    }
+   },
+   "yolUz": [
+    2124,
+    2142
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 60,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 3,
+   "sid": 99,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "24/150",
+   "sure": 725,
+   "kule": "24/24",
+   "kacak": {
+    "yer": 7,
+    "ucan": 0,
+    "hasarYer": 34,
+    "hasarUcan": 0,
+    "tur": {
+     "boneGiant": 1,
+     "ram": 6
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": false,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 11.1,
+     "dist": 511,
+     "uz": 2124,
+     "tur": "shieldBandit"
+    },
+    "1": {
+     "sn": 7.9,
+     "dist": 363,
+     "uz": 2142,
+     "tur": "shieldBandit"
+    }
+   },
+   "yolUz": [
+    2124,
+    2142
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 66,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 4,
+   "sid": 99,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "24/150",
+   "sure": 716,
+   "kule": "24/24",
+   "kacak": {
+    "yer": 16,
+    "ucan": 0,
+    "hasarYer": 34,
+    "hasarUcan": 0,
+    "tur": {
+     "boneGiant": 2,
+     "skeleton": 11,
+     "ram": 3
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": false,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 7.7,
+     "dist": 851,
+     "uz": 2124,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 5.8,
+     "dist": 660,
+     "uz": 2142,
+     "tur": "wolf"
+    }
+   },
+   "yolUz": [
+    2124,
+    2142
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 58,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 5,
+   "sid": 99,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "25/150",
+   "sure": 762,
+   "kule": "24/24",
+   "kacak": {
+    "yer": 8,
+    "ucan": 0,
+    "hasarYer": 33,
+    "hasarUcan": 0,
+    "tur": {
+     "skeleton": 1,
+     "boneGiant": 3,
+     "ram": 4
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": false,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 7.7,
+     "dist": 851,
+     "uz": 2124,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 6.3,
+     "dist": 368,
+     "uz": 2142,
+     "tur": "goblin"
+    }
+   },
+   "yolUz": [
+    2124,
+    2142
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 58,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 6,
+   "sid": 99,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "24/150",
+   "sure": 721,
+   "kule": "24/24",
+   "kacak": {
+    "yer": 19,
+    "ucan": 0,
+    "hasarYer": 32,
+    "hasarUcan": 0,
+    "tur": {
+     "skeleton": 10,
+     "runeGuard": 6,
+     "iceTroll": 2,
+     "boneGiant": 1
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": false,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 7.7,
+     "dist": 851,
+     "uz": 2124,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 8.3,
+     "dist": 382,
+     "uz": 2142,
+     "tur": "shieldBandit"
+    }
+   },
+   "yolUz": [
+    2124,
+    2142
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 55,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 7,
+   "sid": 99,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "24/150",
+   "sure": 720,
+   "kule": "24/24",
+   "kacak": {
+    "yer": 9,
+    "ucan": 0,
+    "hasarYer": 32,
+    "hasarUcan": 0,
+    "tur": {
+     "skeleton": 1,
+     "iceTroll": 3,
+     "boneGiant": 3,
+     "ram": 2
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": false,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 7.7,
+     "dist": 851,
+     "uz": 2124,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 5.7,
+     "dist": 644,
+     "uz": 2142,
+     "tur": "wolf"
+    }
+   },
+   "yolUz": [
+    2124,
+    2142
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 63,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 8,
+   "sid": 99,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "23/150",
+   "sure": 671,
+   "kule": "24/24",
+   "kacak": {
+    "yer": 16,
+    "ucan": 0,
+    "hasarYer": 34,
+    "hasarUcan": 0,
+    "tur": {
+     "skeleton": 8,
+     "runeGuard": 3,
+     "boneGiant": 1,
+     "ram": 2,
+     "iceTroll": 2
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": false,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 7.7,
+     "dist": 851,
+     "uz": 2124,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 5.7,
+     "dist": 644,
+     "uz": 2142,
+     "tur": "wolf"
+    }
+   },
+   "yolUz": [
+    2124,
+    2142
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 51,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 9,
+   "sid": 99,
+   "bayrak": false,
+   "panel": ""
+  }
+ ],
+ "pageerror": []
+}

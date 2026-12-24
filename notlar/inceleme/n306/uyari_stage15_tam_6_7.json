@@ -1,0 +1,31 @@
+{
+ "harita": "stage15_tam",
+ "cift": [
+  6,
+  7
+ ],
+ "ust": 6,
+ "alt": 7,
+ "ust_xy": [
+  1758,
+  348
+ ],
+ "alt_xy": [
+  1758,
+  526
+ ],
+ "gorunur_yuzde": 97.6,
+ "ust_piksel": 1492,
+ "ortulen_piksel": 36,
+ "tik_nokta": [
+  557,
+  181
+ ],
+ "dokunma_towerInfo": {
+  "x": 1758,
+  "y": 298
+ },
+ "zoom": 0.6357701325178389,
+ "hukum": "KALIR",
+ "tasi": null
+}

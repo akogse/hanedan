@@ -1,0 +1,31 @@
+{
+ "tuval": [
+  1962,
+  1309
+ ],
+ "yan": 213,
+ "ust": 142,
+ "olcek": 1.2776,
+ "donme_derece": -0.001,
+ "eslesme": 2065,
+ "inlier": 2026,
+ "hiza_hatasi_px": 0.1,
+ "hiza_ok": true,
+ "dikis_kanal_fark_max": 3.25,
+ "dikis_parlaklik_fark": 3.02,
+ "dikis_ortalama_mutlak": 36.3,
+ "renk_ok": true,
+ "dikis_sureklilik": {
+  "sol": 0.33,
+  "sag": 0.39,
+  "ust": 0.39,
+  "alt": 0.43
+ },
+ "sureklilik_ok": true,
+ "orta_birebir": true,
+ "feather": 32,
+ "hepsi_ok": true,
+ "kirpik_serit_onayli_orijinalden": true,
+ "ust_px": 142,
+ "alt_px": 143
+}

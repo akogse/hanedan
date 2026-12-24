@@ -1,0 +1,22 @@
+You are correcting the artwork of a mobile tower-defense battle map (painted fantasy illustration, top-down 3/4 view). Scene: Harita 14 (frozen northern coast, castle on the right).
+
+INPUTS
+- Image 1 (1_resim.png, 1536x1024, 3:2): the approved map illustration.
+- Image 2 (2_isaretli.png): the same illustration with markings: RED X = a build plate to remove, GREEN RING = where a new build plate must be painted. The marks only show positions; they must not appear in the result.
+
+TASK
+Two build plates move and one is removed.
+Remove each RED X plate completely and paint natural terrain in its place. Paint one new plate inside each GREEN RING. The red X without a ring is a plate that is simply deleted: paint natural terrain there and add no plate. The map keeps eleven plates.
+The two new places sit next to rocks and dry grass: remove the stones and plant pieces under each green ring so the plate sits on flat ground.
+Each new plate must match the existing plates exactly: the same round stone platform, the same size, the same perspective and top-down 3/4 angle, lit by the same light, with the same shadow direction and weathering as its neighbours.
+
+KEEP EVERYTHING ELSE IDENTICAL
+- Composition and framing, camera angle, horizon and sky, roads and paths (not one pixel of their course changes), the castle and its courtyard, every other plate, props, vegetation, water, fog and smoke.
+- Light direction, colour temperature, palette, shadows, contrast and atmosphere stay exactly as in Image 1. Repaint only the small areas around the marks and blend them seamlessly (same brush style, grain and detail level).
+- Output exactly 1536x1024 pixels (3:2), one PNG, no transparency, no borders.
+
+FORBIDDEN
+- Any change to the roads or the castle; new plates anywhere other than the green rings; leaving or painting over any plate that has a red X; leftover red X or green ring marks, or any outline, glow or text from the markings.
+- New characters, soldiers, enemies, animals; new buildings, towers or structures; text, numbers, logos, watermarks, frames, vignettes; re-lighting, re-colouring, sharpening or restyling of the rest of the picture; zooming, cropping, shifting or re-composing.
+
+OUTPUT FILE NAME: harita14_tam_duzeltilmis.png

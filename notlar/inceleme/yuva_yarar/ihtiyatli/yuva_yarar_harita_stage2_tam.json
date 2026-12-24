@@ -1,0 +1,128 @@
+{
+ "eski": [
+  [
+   138,
+   322
+  ],
+  [
+   210,
+   622
+  ],
+  [
+   438,
+   790
+  ],
+  [
+   522,
+   418
+  ],
+  [
+   798,
+   322
+  ],
+  [
+   870,
+   922
+  ],
+  [
+   1230,
+   898
+  ],
+  [
+   1362,
+   382
+  ],
+  [
+   1362,
+   562
+  ],
+  [
+   1434,
+   790
+  ],
+  [
+   1554,
+   958
+  ]
+ ],
+ "kaldirilan": [
+  3,
+  6,
+  8,
+  11
+ ],
+ "kaydirilan": {},
+ "cakisma_kalan": [],
+ "yeni_spots": [
+  [
+   138,
+   322
+  ],
+  [
+   210,
+   622
+  ],
+  [
+   522,
+   418
+  ],
+  [
+   798,
+   322
+  ],
+  [
+   1230,
+   898
+  ],
+  [
+   1362,
+   562
+  ],
+  [
+   1434,
+   790
+  ]
+ ],
+ "eski_sayi": 11,
+ "yeni_sayi": 7,
+ "mod": "ihtiyatli",
+ "tasima_ort": 0.0,
+ "dikkat": [],
+ "g8c_once": {
+  "yola_uzak": [],
+  "onu_kesilen": [
+   [
+    7,
+    10
+   ]
+  ],
+  "giris_kosusu_ihlal": [
+   1,
+   2,
+   4
+  ]
+ },
+ "g8c_sonra": {
+  "yola_uzak": [],
+  "onu_kesilen": [
+   [
+    5,
+    7
+   ]
+  ],
+  "giris_kosusu_ihlal": [
+   1,
+   2,
+   3
+  ]
+ },
+ "onceki": {
+  "gereksiz": 4,
+  "cakisan": 0
+ },
+ "sonraki": {
+  "gereksiz": 0,
+  "cakisan": 0
+ },
+ "maden_indeks": []
+}

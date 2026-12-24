@@ -1,0 +1,4 @@
+# h10t madde 7: SIFT kok assert (kol C)
+Onceki satir "e_sablon_kok kaynagi yok, TABLO asset onayli kabul edildi" = t270 worktree'inde notlar/inceleme/paket11/gelen/ icinde harita10_tam*.png yoktu (arac KAYNAK YOK dedi, assert KOSMADI). Onayli resimler baska klasorlerde var: scratchpad/g/harita10_tam.png ve harita10_tam_v2.png.
+Kosu: GELEN=scratchpad/g, e_sablon_kok.kontrol('stage10_tam'): asset tablo_stage10_tam_boyali 1536x1024 vs son onayli harita10_tam_v2.png -> eslesme 4474, inlier 4437, oran 0.992, olcek 1.0, donme 0.0, kayma (0,0), piksel farki 2.37 -> ok=True. (harita10_tam.png ile de ayni 0.992.)
+Yorum: h10t asset zaten 3:2 (1536x1024, genis_resim 399.4) ve onayli v2 ile birebir ayni cerceve; ayri E sablon/genisletme isi YOK (ZIP 1_resim.png + istem 7 bolum, E genisletme istemi yok). Madde 7 gercekten YESIL (kok dogrulandi, kayma 0). Not: arac varsayilan GELEN'de bulamayinca atliyor; n303 --e-modu icin GELEN env'i verilmeli.

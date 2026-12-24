@@ -1,0 +1,23 @@
+{
+ "video": "C:/Users/User/AppData/Local/Temp/claude/s/046920413632/scratchpad/v/harita14_tam.mp4",
+ "resim": "notlar/inceleme/paket11/s14t_video/1_baslangic_karesi.png",
+ "esik_px": 0.9,
+ "kenar_esik": 0.06,
+ "hucre_px": 48,
+ "kenarli_hucre": 558,
+ "ihlal_hucre": 3,
+ "ihlal_orani": 0.0054,
+ "akis_p90_maks_kenarli": 1.183,
+ "akis_p90_ort_kenarli": 0.035,
+ "kutular": [
+  {
+   "x": 432,
+   "y": 864,
+   "w": 96,
+   "h": 48,
+   "hucre": 2,
+   "akis_maks_px": 1.18
+  }
+ ],
+ "durum": "BUKME IHLALI"
+}

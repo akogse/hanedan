@@ -1,0 +1,324 @@
+{
+ "h09t_844x390": {
+  "m1": {
+   "plaka_hud_alt": [
+    [
+     8,
+     0.1
+    ]
+   ],
+   "plaka_hud_ust": [],
+   "plaka_ekran_disi": [],
+   "kafa_ekran_disi": [],
+   "kafa_hud_ust": [
+    [
+     1,
+     4.4
+    ],
+    [
+     2,
+     6.9
+    ]
+   ],
+   "hud_dugme": [],
+   "yan_tasma": []
+  },
+  "ram": 85,
+  "bant_kal": [
+   {
+    "i": 1,
+    "tepe_fark": 0.5,
+    "taban_fark": 0.7,
+    "gercek_ust_girdi": 4.8,
+    "gercek_alt_girdi": 0,
+    "model_ust": 4.4,
+    "model_alt": 0
+   },
+   {
+    "i": 2,
+    "tepe_fark": 2.5,
+    "taban_fark": 2.3,
+    "gercek_ust_girdi": 9.4,
+    "gercek_alt_girdi": 0,
+    "model_ust": 6.9,
+    "model_alt": 0
+   },
+   {
+    "i": 3,
+    "tepe_fark": -3.4,
+    "taban_fark": 0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 4,
+    "tepe_fark": -6.4,
+    "taban_fark": -0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 5,
+    "tepe_fark": -21.6,
+    "taban_fark": -0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 6,
+    "tepe_fark": 0.5,
+    "taban_fark": 0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 7,
+    "tepe_fark": 3.2,
+    "taban_fark": 2.1,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 8,
+    "tepe_fark": -3.4,
+    "taban_fark": 0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0.1
+   },
+   {
+    "i": 9,
+    "tepe_fark": -6.4,
+    "taban_fark": -0.2,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 10,
+    "tepe_fark": -21.6,
+    "taban_fark": -0.7,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   },
+   {
+    "i": 11,
+    "tepe_fark": 0.7,
+    "taban_fark": 0.5,
+    "gercek_ust_girdi": 0,
+    "gercek_alt_girdi": 0,
+    "model_ust": 0,
+    "model_alt": 0
+   }
+  ],
+  "tur": {
+   "MU": 39.7,
+   "MA": 54.2,
+   "h": 390,
+   "w": 843.90625,
+   "seri": [
+    [
+     250,
+     184,
+     324,
+     172,
+     115
+    ],
+    [
+     500,
+     184,
+     367,
+     172,
+     157
+    ],
+    [
+     750,
+     184,
+     374,
+     172,
+     165
+    ],
+    [
+     1000,
+     184,
+     374,
+     172,
+     165
+    ],
+    [
+     1250,
+     184,
+     327,
+     172,
+     117
+    ],
+    [
+     1500,
+     184,
+     275,
+     172,
+     65
+    ],
+    [
+     1750,
+     184,
+     236,
+     172,
+     26
+    ],
+    [
+     2000,
+     184,
+     229,
+     172,
+     19
+    ],
+    [
+     2250,
+     184,
+     229,
+     172,
+     19
+    ],
+    [
+     2500,
+     184,
+     243,
+     172,
+     33
+    ],
+    [
+     2750,
+     184,
+     290,
+     172,
+     80
+    ],
+    [
+     3000,
+     184,
+     296,
+     172,
+     86
+    ],
+    [
+     3250,
+     184,
+     296,
+     172,
+     86
+    ],
+    [
+     3500,
+     184,
+     296,
+     172,
+     86
+    ],
+    [
+     3750,
+     184,
+     296,
+     172,
+     86
+    ],
+    [
+     4000,
+     184,
+     296,
+     172,
+     86
+    ],
+    [
+     4250,
+     184,
+     296,
+     172,
+     86
+    ],
+    [
+     4500,
+     184,
+     296,
+     172,
+     86
+    ],
+    [
+     4750,
+     184,
+     296,
+     172,
+     86
+    ],
+    [
+     5000,
+     184,
+     296,
+     172,
+     86
+    ],
+    [
+     5250,
+     184,
+     296,
+     172,
+     86
+    ],
+    [
+     5500,
+     184,
+     296,
+     172,
+     86
+    ],
+    [
+     5750,
+     184,
+     296,
+     172,
+     86
+    ],
+    [
+     6000,
+     184,
+     296,
+     172,
+     86
+    ]
+   ]
+  },
+  "boss_pozitif": {
+   "oran": 1,
+   "kim": 3,
+   "bbox": [
+    613,
+    125,
+    658,
+    166
+   ],
+   "dist": 0
+  },
+  "boss": {
+   "n": 70,
+   "maks_orti": 0,
+   "ort_orti": 0.0,
+   "orti_gt_0_3": 0,
+   "orti_gt_0_6": 0
+  },
+  "hata": []
+ }
+}

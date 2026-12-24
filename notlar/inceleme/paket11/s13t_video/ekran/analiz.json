@@ -1,0 +1,34 @@
+{
+ "don_acik_kapali(ort,p99,maks)": [
+  2.02,
+  25,
+  111
+ ],
+ "don_acik_acik2(ayni durum tekrar)": [
+  0.006,
+  0,
+  122
+ ],
+ "dikis son1->bas0": [
+  0.386,
+  7,
+  134
+ ],
+ "dikis son2->son1": [
+  0.038,
+  1,
+  128
+ ],
+ "bas0->bas1": [
+  0.049,
+  2,
+  142
+ ],
+ "ort1->ort2": [
+  0.089,
+  2,
+  163
+ ],
+ "acik_kapali >1 oran": 0.3105,
+ "acik_kapali >8 oran": 0.0479
+}

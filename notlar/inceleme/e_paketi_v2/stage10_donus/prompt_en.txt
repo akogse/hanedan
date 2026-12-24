@@ -1,0 +1,22 @@
+You are extending the artwork of a mobile tower-defense battle map (painted fantasy illustration, top-down 3/4 view).
+
+INPUTS
+- Image 1 (1_sablon.png, 1536x1024, 3:2): the approved map illustration sits in the middle of the frame at reduced size (1202x802 px, centred). The margins around it (167px left and right, 111px top and bottom in this frame) are EMPTY (transparent).
+- Image 2 (2_kenar_referansi.png): crops of the left edge (left half) and the right edge (right half) of the approved illustration at full resolution: use them as the reference for texture, colour and brush style.
+
+TASK
+Fill ONLY the empty margins so that the whole frame becomes one continuous painting. Output exactly 1536x1024 pixels (3:2), one PNG, no transparency anywhere, no white or flat-colour bands.
+Do NOT scale, move, crop, redraw or re-light the illustration in the middle; keep it exactly where it is at the same size. (The original artwork is composited back afterwards, only the margins of your result are used, so a perfect seam matters more than the centre.)
+
+HOW TO CONTINUE
+- Direction: continue every element that touches the edge of the illustration straight outward in the same direction: terrain, rocks, trees, fences, water, cliffs, walls, fog, rain, snow, smoke, clouds, sky. Left margin continues the left edge, right margin continues the right edge, top margin continues the sky/horizon and upper terrain, bottom margin continues the foreground terrain.
+- Light: same light direction, same colour temperature and palette, same shadows and contrast, same atmosphere (fog, smoke, rain, snow, glow density).
+- Horizon: the horizon line continues at the same height; the sky gradient continues upward; far hills keep the same scale.
+- Brush and texture: same painterly style, same level of detail, same grain; no blur, no smeared fill, no mirrored or repeated copies of existing objects.
+- Perspective: same camera angle and scale as the illustration; objects further out do not get bigger.
+- Edge specifics for this map: LEFT edge: two roads (about 18% and 36% down) touch the edge: continue both. RIGHT edge: no road or wall touches it: snowy pine forest and rocks (the stone ring wall and banner stand are further inside): continue the forest and rocks, do not extend the ring wall.
+
+OUTPUT FILE NAME: harita10_donus_genis.png
+
+FORBIDDEN (nothing of this may appear in the margins)
+- new roads or paths that do not already touch the edge; new tower plates / build spots / round stone platforms; castles, gates, towers or any new buildings; characters, soldiers, enemies, animals, figures; text, numbers, logos, watermarks, frames, borders, vignettes, black bars; a seam line, a visible rectangle, or any change of style at the border of the middle illustration.

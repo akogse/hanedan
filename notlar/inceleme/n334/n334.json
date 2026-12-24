@@ -1,0 +1,172 @@
+{
+ "h10t_g1050_844": {
+  "harita": "harita_stage10_tam",
+  "takim": true,
+  "F": [
+   1857,
+   628
+  ],
+  "G": 1050,
+  "kahraman": [
+   1768,
+   680
+  ],
+  "z": 0.22959242269792726,
+  "istek": [
+   "avlu_arka.ktx2?v=25cfcdce",
+   "avlu_dir.ktx2?v=1ca66481",
+   "avlu_on.ktx2?v=640dd70c"
+  ],
+  "hata": []
+ },
+ "h10t_g1050_667": {
+  "harita": "harita_stage10_tam",
+  "takim": true,
+  "F": [
+   1857,
+   628
+  ],
+  "G": 1050,
+  "kahraman": [
+   1768,
+   680
+  ],
+  "z": 0.18147825348284063,
+  "istek": [
+   "avlu_arka.ktx2?v=25cfcdce",
+   "avlu_dir.ktx2?v=1ca66481",
+   "avlu_on.ktx2?v=640dd70c"
+  ],
+  "hata": []
+ },
+ "h10t_g1050_1050": {
+  "harita": "harita_stage10_tam",
+  "takim": true,
+  "F": [
+   1857,
+   628
+  ],
+  "G": 1050,
+  "kahraman": [
+   1768,
+   680
+  ],
+  "z": 0.28558970438328235,
+  "istek": [
+   "avlu_arka.ktx2?v=25cfcdce",
+   "avlu_dir.ktx2?v=1ca66481",
+   "avlu_on.ktx2?v=640dd70c"
+  ],
+  "hata": []
+ },
+ "h02t_takim_844": {
+  "harita": "harita_stage2_tam",
+  "takim": true,
+  "F": [
+   1766,
+   612
+  ],
+  "G": 946,
+  "kahraman": [
+   1641,
+   438
+  ],
+  "z": 0.22959242269792726,
+  "istek": [
+   "avlu_arka.ktx2?v=25cfcdce",
+   "avlu_dir.ktx2?v=1ca66481",
+   "avlu_on.ktx2?v=640dd70c"
+  ],
+  "hata": []
+ },
+ "h10t_cubuk_844": {
+  "harita": "harita_stage10_tam",
+  "takim": true,
+  "F": [
+   1857,
+   628
+  ],
+  "G": 946,
+  "kahraman": [
+   1740,
+   686
+  ],
+  "z": 0.22959242269792726,
+  "istek": [
+   "avlu_arka.ktx2?v=25cfcdce",
+   "avlu_dir.ktx2?v=1ca66481",
+   "avlu_on.ktx2?v=640dd70c"
+  ],
+  "hata": []
+ },
+ "h10t_cubuk_667": {
+  "harita": "harita_stage10_tam",
+  "takim": true,
+  "F": [
+   1857,
+   628
+  ],
+  "G": 946,
+  "kahraman": [
+   1740,
+   686
+  ],
+  "z": 0.18147825348284063,
+  "istek": [
+   "avlu_arka.ktx2?v=25cfcdce",
+   "avlu_dir.ktx2?v=1ca66481",
+   "avlu_on.ktx2?v=640dd70c"
+  ],
+  "hata": []
+ },
+ "h10t_cubuk_1050": {
+  "harita": "harita_stage10_tam",
+  "takim": true,
+  "F": [
+   1857,
+   628
+  ],
+  "G": 946,
+  "kahraman": [
+   1740,
+   686
+  ],
+  "z": 0.28558970438328235,
+  "istek": [
+   "avlu_arka.ktx2?v=25cfcdce",
+   "avlu_dir.ktx2?v=1ca66481",
+   "avlu_on.ktx2?v=640dd70c"
+  ],
+  "hata": []
+ },
+ "dogal_eski": {
+  "harita": "harita_stage10_tam",
+  "takim": false,
+  "F": [
+   1957,
+   546
+  ],
+  "G": 780,
+  "kahraman": [
+   1600,
+   736
+  ],
+  "z": 0.22959242269792726,
+  "hata": []
+ },
+ "dogal_takim": {
+  "harita": "harita_stage10_tam",
+  "takim": true,
+  "F": [
+   1857,
+   628
+  ],
+  "G": 946,
+  "kahraman": [
+   1637,
+   690
+  ],
+  "z": 0.22959242269792726,
+  "hata": []
+ }
+}

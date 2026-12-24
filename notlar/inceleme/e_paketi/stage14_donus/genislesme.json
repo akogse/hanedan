@@ -1,0 +1,60 @@
+{
+ "harita": "stage14_donus",
+ "img": "tablo_stage14_donus",
+ "onayli_resim_px": [
+  1536,
+  1024
+ ],
+ "yeni_tuval_px": [
+  1960,
+  1024
+ ],
+ "yan_px": 212,
+ "yan_dunya_birimi": 317,
+ "yeni_G_w_dunya": 2940.0,
+ "eski_G_w_dunya": 2304.0,
+ "ekranlar": {
+  "844x390": {
+   "gorunen_dunya_genisligi": 2880.0,
+   "gerekli_yan": 288.0
+  },
+  "667x375": {
+   "gorunen_dunya_genisligi": 2880.0,
+   "gerekli_yan": 288.0
+  },
+  "1050x450": {
+   "gorunen_dunya_genisligi": 2880.0,
+   "gerekli_yan": 288.0
+  },
+  "21x9_1000x430": {
+   "gorunen_dunya_genisligi": 2880.0,
+   "gerekli_yan": 288.0
+  },
+  "en_genis_2.33": {
+   "gorunen_dunya_genisligi": 2880.0,
+   "gerekli_yan": 288.0
+  }
+ },
+ "gorunen_dunya_Vmax": 2880.0,
+ "kapi_kontrol": {
+  "tuval_g_w_ge_Vmax_plus_40": true,
+  "yeniG": 2940.0,
+  "gereken": 2920.0
+ },
+ "orta_alan_max_piksel_farki": 0,
+ "video_var": false,
+ "video_gv_kipi": false,
+ "video_maske": null,
+ "kenar_gozle": "GOZLE: sol ve sag kenarda yol kenara degmiyor (soluk patika ic tarafta). Kenar serit referansinda 4 renkli kristal kumesi var: yeni kristal EKLEME, mor zemin dogal devam.",
+ "yol_dis_kenar": [
+  {
+   "taraf": "sol",
+   "tur": "giris",
+   "dunya_xy": [
+    -90.0,
+    548.0
+   ]
+  }
+ ],
+ "dikey_pay_dunya_1050x450": 0
+}

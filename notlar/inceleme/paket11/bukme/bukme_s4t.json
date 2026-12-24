@@ -1,0 +1,23 @@
+{
+ "video": "vs2t/harita04_tam.mp4",
+ "resim": "vs2t/z_s4t/1_baslangic_karesi.png",
+ "esik_px": 0.9,
+ "kenar_esik": 0.06,
+ "hucre_px": 48,
+ "kenarli_hucre": 311,
+ "ihlal_hucre": 5,
+ "ihlal_orani": 0.0161,
+ "akis_p90_maks_kenarli": 1.693,
+ "akis_p90_ort_kenarli": 0.105,
+ "kutular": [
+  {
+   "x": 96,
+   "y": 624,
+   "w": 96,
+   "h": 96,
+   "hucre": 4,
+   "akis_maks_px": 1.69
+  }
+ ],
+ "durum": "BUKME IHLALI"
+}
