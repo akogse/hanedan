@@ -1,0 +1,3 @@
+- kol A: h05d kale konumu: kullanici orta yerlestirme istemiyor -> F (1003,606) yerine sag duzluge (1443,606) G916 (G>=900 ekran siniri; daha saga G700'e dusuyor), yol (1350,379)'dan F'ye uzatilir; sabah gozle onay.
+- kol A: n330 kural esikleri benim varsayimim: plaka elipsi-yol seridi bosluk >=30 px, kule silueti 200x260 dunya br; kol C madde 9 aracı hakem.
+- kol A: h12t G4/G10 gibi giris plakalari yol+bant+G8h catismasi: yuva sayisi 10'un altina dusmeden en iyi kural-sapma ile birakildi, nabizda yazili.

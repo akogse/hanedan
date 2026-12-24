@@ -13,3 +13,8 @@ Not: PNG ara dosyalari scratchpad'de (n312/n315 *_e_tam.png), commit'e yalniz we
 - h99: 'ikisi birden olmuyor' notu notlar/inceleme/n318/h99_notu.md (paket yazilmadi).
 - N327: 6 mevcut istem (h07t h03d h14t h13t h13d h15d) bolumlendi; n303 madde 8 (ko10'daki eski kopya): h07t h03d h14t h15d YESIL; h13t h13d KIRMIZI = turuncu sayimi (sahne pikseli; kol C duzeltmesi ko10 kopyasinda yok, yeniden calistirilacak). Avlu paragrafi bu 6'da KALDI (resimde avlu boyali; takim halkasi icin F/halka olcumu + yeni paket gerekir). h03t h05t h06t h06d h12d h16t: paket YOK, sifirdan N329 akisi gerekir (yapilmadi).
 - Bekleyen: kol C n325/harita_gruplari.md (henuz yok) -> uretim_plani.md C grubu siralamasi; ko10 n303 kopyasini kol C'nin 982f3e1b surumune guncelle.
+
+## Guncelleme (N330/N333 gece)
+- Yeni araclar: n330_onizleme.py (takim+dolu kule siluet onizleme n330/<h>_onizleme.jpg + kural olcumu), n330_kural.py, n330_ara.py/n330_ekle.py (yuva kaydirma/ekleme), n330_dogus.py (dogus noktasi kadraj), n327_ekle.py, kol C araclari guncel (n303 madde 9/10, --takim).
+- Onizleme+push: h14d (kale 90+ px asagi, F (1423,707), REMOVE OLD ROAD kalkti, ust dogus (1070,-20), alt (918,1195)), h12t (G11 (1310,870), dogus orijinal (390,-22); madde 1 KIRMIZI 224 br), h16d (degismedi, bone sorunu acik), h11d (9 yuva, harabe yakini plakalar), h05d (kale sag duzluk F (1443,606) G916, 11 yuva, 8/8), h08d (G8 cikti, 12 yuva, 8/8).
+- Acik: h16d G3/G8/G9/G10 kemik (g8h+kapsama ile catisiyor), h08t, h09d, h99; h12t/h14d giris koridoru-madde 1 vs madde 10 vs bant catismasi (istisna gerekir).
