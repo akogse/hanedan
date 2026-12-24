@@ -1,10 +1,6 @@
-# h08t ON HAZIRLIK (HAZIR DEGIL, kullaniciya verilmez)
-n303 --paket (ko10 kopyasindan, --yuva yuva_dunya.json) 8/8 YESIL (madde 7 ZIP ONCESI modu; madde 4 dE 11.4, esik 12: sinirda).
-- Yuva 19 -> 12 (dunya, yuva_dunya.json). SERT 0, kum250 0, bant 0, G8h 0, korumasiz 0 (n303), kapsama min %10.9. TABLO'ya YAZILMADI.
-- Sahne okumasi (tam boy 3_duzeltme_isaretli.png): yuvalarin cogu yanik ceper/bayrak/enkaz yaninda: G2, G4, G7, G8 cit/bayrak, G6 bayrak+kirik araba, G11 kaya, G9 ates+duman. Istem 'temiz duz yama' der; ChatGPT sonucunda hepsine elle bakilmali. Bu haritada tamamen temiz zemin az; plakalar yoldan 150-200 br icinde tutuldu.
-- F (1212,813) = TABLO yol sonu (madde 4 YESIL). Boyali yol (1195,745)'te cit kenarinda bitiyor; F kutusu duman ve koyu yamac kenarina dusuyor (yol ucundan ~70 px asagida). Istem aradaki ~70 px'i tas yola cevirir ve kutuyu temizlettirir. ACIK: F'nin duz zemin olarak yeterliligi (kol C/D).
-- Avlu/hayalet/ayak izi: N325 geregi YAPILMADI.
-
-## Guncelleme (koordinator karari)
-- Turuncu F kutusu artik gercek yol ucunu (1195,745) ve F'yi (1212,813) birlikte kapsar: (1115,715)-(1275,850); istem yola taş baglanti cizdirir ve seridi temizletir.
-- Madde 4 dE 11.4 (esik 12) SINIRDA: ZIP oncesi yesil, RESIM SONRASI yeniden bakilacak (yol ile F zemini renk/doku uyumu).
+# h08t ON HAZIRLIK v2 (takim) - HAZIR DEGIL, kullaniciya verilmez
+n303 --paket (TABLO yolu yamali gecici ko10 kopyasi): 8/8 YESIL (madde 7 ZIP-oncesi modu); madde 4 dE 0.9.
+- Yol duzeni (N329(2)): F/kale (1212,813)(eski px) -> TABLO (1408,610) dunya (px 939,567); yol duz (1260,610)'dan F'ye. Takim G946. Dosyalar: notlar/inceleme/n318/yol_duzeni_h08t.json + .patch (git apply --check), notlar/inceleme/n328/stage8_tam_takim.json.
+- Yuva 10: halka ici 3 plaka cikti (1434,439; 1650,523; 1700,720 ve 1500,930/1900,860 yola uzak), 3 yeni (1290,780; 1300,380; 420,500). SERT 0, kum250 0, bant 0, G8h 0, korumasiz 0, kapsama min %8.7, zoom 0.812/0.834/0.875.
+- Sahne okumasi (tam boy): zemin yanik toprak, yol palisat arasinda; G1-G7,G10 palisat/ayrik yanik alan yakininda acik, G5 savas arabasi+atesin yaninda, G8 krater kenarinda, G9 duman/yanik agaclar. Mavi halka sag ortada ve sag ustte yanik agac/kaya alanini kapsiyor; eski yolun asagi inen kolu (F'nin altindan sag-alta) halkanin icinde kaliyor ve disinda da devam ediyor -> istem halka icini bos zeminle ortmeyi soyler, disarida kalan olu yol parcasi gorsel olarak kalabilir (goz denetimi bakar).
+- ACIK: yama kol C'de dogrulanmali; resim sonrasi madde 4.
