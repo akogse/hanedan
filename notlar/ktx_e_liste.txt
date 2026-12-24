@@ -1,0 +1,5 @@
+# E asset listesi N337
+assets/tablo_stage12_tam_e.webp
+assets/tablo_stage99_tam_e.webp
+assets/tablo_stage8_tam_e.webp
+assets/tablo_stage5_donus_e.webp
