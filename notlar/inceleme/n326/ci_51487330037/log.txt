@@ -1,0 +1,13 @@
+E bagli haritalar: stage11_tam stage15_tam stage16_tam stage10_donus stage12_donus stage4_donus
+stage11_tam_844x390 {"video_var": false, "fark_ort": 0.24, "fark_maks": 146.6, "kenar_maks": 58.12, "kenar_yer": [546, 289], "kenar_p99": 6.08}
+stage11_tam_1050x450 {"video_var": false, "fark_ort": 0.26, "fark_maks": 111.7, "kenar_maks": 43.97, "kenar_yer": [696, 340], "kenar_p99": 9.09}
+stage15_tam_844x390 {"video_var": true, "fark_ort": 1.3, "fark_maks": 188.6, "kenar_maks": 68.18, "kenar_yer": [385, 212], "kenar_p99": 30.06}
+stage15_tam_1050x450 {"video_var": true, "fark_ort": 1.32, "fark_maks": 220.6, "kenar_maks": 75.83, "kenar_yer": [813, 211], "kenar_p99": 32.01}
+stage16_tam_844x390 {"video_var": true, "fark_ort": 1.06, "fark_maks": 156.2, "kenar_maks": 58.08, "kenar_yer": [241, 212], "kenar_p99": 19.13}
+stage16_tam_1050x450 {"video_var": true, "fark_ort": 1.08, "fark_maks": 178.4, "kenar_maks": 55.84, "kenar_yer": [293, 248], "kenar_p99": 8.63}
+stage10_donus_844x390 {"video_var": true, "fark_ort": 2.56, "fark_maks": 284.6, "kenar_maks": 85.09, "kenar_yer": [647, 308], "kenar_p99": 48.71}
+stage10_donus_1050x450 {"video_var": true, "fark_ort": 2.38, "fark_maks": 315.0, "kenar_maks": 99.38, "kenar_yer": [779, 362], "kenar_p99": 52.36}
+stage12_donus_844x390 {"video_var": true, "fark_ort": 13.32, "fark_maks": 319.9, "kenar_maks": 117.87, "kenar_yer": [649, 94], "kenar_p99": 65.84}
+stage12_donus_1050x450 {"video_var": true, "fark_ort": 13.38, "fark_maks": 390.7, "kenar_maks": 137.79, "kenar_yer": [808, 100], "kenar_p99": 70.88}
+stage4_donus_844x390 {"video_var": true, "fark_ort": 1.51, "fark_maks": 194.2, "kenar_maks": 61.81, "kenar_yer": [317, 295], "kenar_p99": 25.36}
+stage4_donus_1050x450 {"video_var": true, "fark_ort": 1.55, "fark_maks": 211.9, "kenar_maks": 64.05, "kenar_yer": [395, 350], "kenar_p99": 24.9}
