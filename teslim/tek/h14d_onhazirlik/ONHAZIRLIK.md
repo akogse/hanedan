@@ -1,11 +1,6 @@
-# h14d ON HAZIRLIK (HAZIR DEGIL, kullaniciya verilmez)
-n303 --paket (ko10 kopyasindan): 2,3,5,6,7,8 YESIL; madde 1 ve 4 KIRMIZI.
-- Yuva 20 -> 11 (yuva_dunya.json): SERT 0, kum250 0, bant 3 ekran 0, G8h 0. 
-- Madde 1 KIRMIZI: alt kol (911,1386)->(920,1080) korumasiz 416 br. Alta plaka koyunca bant 3 ekranda tasiyor (844/1050): bant-yuva carpismasi, kol C karari (alt/ust kollar ekran disi uzun).
-- Madde 4 KIRMIZI: dE 19.9 > 12. Neden: boyali yol (1176,528)'de bitiyor, TABLO yolu 90 px asagi (1182,618) iniyor; F karanlik zeminde. Istem yola 90 px tas yol cizdirir; dE RESIM SONRASI yeniden olculur (zip oncesi kirmizi kalir). Alternatif: TABLO yol sonunu boyali yol ucuna cekmek (kol C/D).
-- Sahne okumasi (tam boy 3_duzeltme_isaretli.png): duz catlak ova, 11 yuvanin hepsi acik zeminde, yola 100-200 br; dogal.
-- Avlu/hayalet: N325 geregi YAPILMADI.
-
-## Guncelleme (koordinator karari uygulandi)
-- Istem 'EXTEND THE ROAD' (boyali yol ucu (1176,528) -> TABLO ucu F (1182,618), ~90 px); turuncu kutu (1102,508)-(1262,658) ikisini kapsar. n303 madde 8 YESIL. Madde 4 dE 19.9 hala KIRMIZI: olcu resim UZERINDE F'nin koyu zeminini yolun kumuyla kiyasliyor; cizdirilince degisecek, RESIM SONRASI yeniden olculur (zip oncesi yesil yapilamaz).
-- Madde 1 alt kol (416 br): alta plaka (y 940-1060) koyunca 1050x450 bantta ust plakalar tasiyor; ust plakalar y~430'a inince g8h bosluklari (691,303) acilir. Ikisi birden olmuyor: kol C karari (alt kol yolu ekran disi uzun / G8a payi).
+# h14d ON HAZIRLIK v2 (takim + yol duzeni) - HAZIR DEGIL, kullaniciya verilmez
+n303 --paket (TABLO yolu yamali gecici ko10 kopyasi): 8/8 YESIL (madde 7 ZIP-oncesi modu); madde 1 ve 4 artik YESIL.
+- Yol duzeni (N329(2)): (a) alt kol (3. yol) baslangici (911,1386)->(918,1155): korumasiz parca 416 -> G8a payi altina; resimde alt kolun px y=930'dan alt kenara kadar olan boyali yolu SILINIR (istem: REMOVE OLD ROAD + DRAW ROAD ALONG, iki kirmizi X (612,930),(612,1016)); (b) F/kale (1773,687)->(1363,557) dunya (px 909,531). Takim G946. Dosyalar: notlar/inceleme/n318/yol_duzeni_h14d.json + .patch + ek_h14d.json (istem ek metni), notlar/inceleme/n328/stage14_donus_takim.json.
+- Yuva 10: halka ici (1500,423) cikti, 10 plaka; SERT 0, kum250 0, bant 0, G8h 0, korumasiz 0, kapsama min %7.4, zoom 0.812/0.781/0.875.
+- Sahne okumasi (tam boy): duz mor-gri plato, yollar haç seklinde, plakalar acik zeminde; mavi halka sagda bos duz zemine oturuyor, yolun sag ucu halka icinde: istem ortmeyi soyler; kirmizi X'ler alt kol yolunun uclarinda; F kutusu yol ucunda. Kristal koseleri (kirmizi/mavi/sari/yesil) degismez.
+- ACIK: yama kol C'de dogrulanmali.

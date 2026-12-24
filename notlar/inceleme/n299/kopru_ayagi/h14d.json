@@ -1,14 +1,14 @@
 {
  "harita": "stage14_donus",
  "kopru_ayagi_resim_px": [
-  1182,
-  618
+  909,
+  531
  ],
  "tolerans_px": 15,
- "yontem": "N318: eski resimde 2.4x kirpimla gozle olculdu (boyali asset yok); yol duvar benzeri sirtin altindan duzlukte bitiyor; ankraj (1170,525) ~30px | onhazirlik: F TABLO yol sonuna (1182,618); boyali yol (1176,528)de bitiyor",
+ "yontem": "N318: eski resimde 2.4x kirpimla gozle olculdu (boyali asset yok); yol duvar benzeri sirtin altindan duzlukte bitiyor; ankraj (1170,525) ~30px | onhazirlik: F TABLO yol sonuna (1182,618); boyali yol ( | v2 (N329): F kaydirildi, takim halkasi",
  "tablo_yol_sonu_px": [
-  1182,
-  618
+  909,
+  531
  ],
  "resim": "assets/tablo_stage14_donus",
  "etiket": "eski resimde",
