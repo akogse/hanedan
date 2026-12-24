@@ -1,8 +1,9 @@
-name: ktx_avlu
-# N328: 12 avlu dokusunu KTX2'ye kodlar (push ktx-avlu-tetik); cikti gecmissiz ktx-avlu-cikti dalina
+name: ktx_e
+# N328: 12 avlu dokusunu KTX2'ye kodlar (push ktx-avlu-tetik); cikti gecmissiz ktx-e-cikti dalina
 on:
   push:
-    branches: [ktx-avlu-tetik]
+    branches: [ktx-e-tetik]
+    paths: ["notlar/ktx_e_liste.txt"]
 permissions:
   contents: write
 jobs:
@@ -26,14 +27,14 @@ jobs:
       - name: Kodla ve PSNR
         run: |
           pip install pillow numpy
-          python araclar/ktx_avlu.py 2>&1 | tee cikti_log.txt || true
+          KTX_LISTE=notlar/ktx_e_liste.txt PSNR_ESIK=38 python araclar/ktx_avlu.py 2>&1 | tee cikti_log.txt || true
           mkdir -p cikti; cp cikti_log.txt cikti/ 2>/dev/null || true
-      - name: Ciktiyi ktx-avlu-cikti dalina yaz
+      - name: Ciktiyi ktx-e-cikti dalina yaz
         if: always()
         run: |
           set -euo pipefail
           cd cikti
-          git init -q -b ktx-avlu-cikti
+          git init -q -b ktx-e-cikti
           git config user.name "basis-bot"; git config user.email "basis-bot@users.noreply.github.com"
           git add -A && git commit -qm "ktx_avlu ciktisi (${{ github.run_id }})"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ktx-avlu-cikti
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ktx-e-cikti
