@@ -39,8 +39,8 @@ def savas(pg, sid):
     return r
 
 
-KALE = """()=>{const b=window.__game.scene.getScene('Battle'),c=b.cameras.main,k=b.castle,wv=c.worldView;
- const z=c.zoom; const x0=(k.x-k.originX*k.displayWidth-wv.x)*z+c.x, y0=(k.y-k.originY*k.displayHeight-wv.y)*z+c.y;
+KALE = """()=>{const b=window.__game.scene.getScene('Battle'),c=b.cameras.main,k=b.castle;
+ const z=c.zoom, o=c.getWorldPoint(0,0); const x0=(k.x-k.originX*k.displayWidth-o.x)*z, y0=(k.y-k.originY*k.displayHeight-o.y)*z;
  return {F:[k.x,k.y],G:k.displayWidth,zoom:z,kutu:[x0,y0,k.displayWidth*z,k.displayHeight*z],plaka:b.stage.buildSpots.length,kule:b.towers.length}}"""
 
 os.makedirs(OUT, exist_ok=True)
