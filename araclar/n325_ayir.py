@@ -4,6 +4,7 @@
 import sys, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageChops
+from scipy.ndimage import binary_fill_holes, distance_transform_edt
 W, H = 1536, 1024; OX, OY, KG = 262, 14, 912
 HAT = [(497, 789), (530, 798), (585, 821), (650, 849), (680, 861), (710, 863), (740, 854), (770, 842), (830, 821), (903, 802), (903, 792), (928, 777), (953, 792), (953, 790), (970, 783), (1046, 764), (1046, 749), (1071, 737), (1097, 751), (1100, 737), (1115, 729), (1137, 691), (1160, 684), (1177, 663), (1175, 638), (1198, 624), (1224, 640), (1260, 640), (1260, 990), (497, 990)]
 yol, cik, hava = sys.argv[1:4]; I = Image.open(yol); bul = []
@@ -12,6 +13,9 @@ al = np.asarray(I)[..., 3]; y, x = np.nonzero(al > 40)
 if max(al[:8].max(), al[-8:].max(), al[:, :8].max(), al[:, -8:].max()) > 8: bul.append('kenar saydam degil')
 kutu = (x.min(), y.min(), x.max(), y.max()); print('opak kutu', *kutu, '(avlu_normal 290 373 1238 949)', 'BB', [round(float(v), 4) for v in ((kutu[0] - OX) / KG, (kutu[1] - OY) / KG, (kutu[2] - OX) / KG, (kutu[3] - OY) / KG)])
 if max(abs(a - b) for a, b in zip(kutu, (290, 373, 1238, 949))) > 12: bul.append('avlu kalibi avlu_normal ile ortusmuyor (>12 px): ayni maske kullanilamaz')
+# N334 (goz H5): sag-alt cim etegi 14 pikselde saydamlasir (yalniz alfa, renk ayni); surun taslarina ve sol/ust kenara dokunmaz
+D = np.clip(distance_transform_edt(binary_fill_holes(al > 40)) / 14, 0, 1); D = D * D * (3 - 2 * D); GX, GY = np.meshgrid(np.arange(W), np.arange(H))
+ETEK = np.clip((GY - (1000 - .62 * (GX - 700))) / 60, 0, 1) * np.clip((GX - 740) / 80, 0, 1); I.putalpha(Image.fromarray((al * (1 - ETEK * (1 - D))).round().astype(np.uint8)))
 m = Image.new('L', (W * 4, H * 4), 0); ImageDraw.Draw(m).polygon([(a * 4, b * 4) for a, b in HAT], fill=255); m = m.resize((W, H), Image.LANCZOS)
 on = I.copy(); on.putalpha(ImageChops.multiply(I.getchannel('A'), m)); s = '' if hava == 'normal' else '_' + hava
 # sol dis direk (avlu_dir): direk silueti EKSI kalenin kopru diregi + korkulugu (onlar direk onunde). Karda basligin ustunde kar kubbesi var.
