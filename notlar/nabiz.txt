@@ -931,3 +931,4 @@
 24.12 16:35 | KOL B H4 bitti (9d343cf8 h4_kalite_turu.md): 932x430'da bolum 32 iki yanda ~93px duz serit (N316, resim/olcek karari SENDE); gunluk odul '1. Gun' seridi sikisik/kesik; EN 'Walls' (oneri Rampart Stone); maden penceresinde 2 gereksiz satir. Simdi H5 magaza metni taslagi
 24.12 16:40 | H5 MAGAZA METINLERI YENILENDI (taslak): kodla dogrulandi; eklenen abonelik aciklamasi + Kizil Ay cumlesi; veri toplanmiyor beyani verilemez (AdMob+Sentry); notlar/magaza_metinleri.md kol-telemetri
 24.12 16:40 | KOL B H5 bitti (b1ccad8d magaza_metinleri.md): abonelik aciklamasi + Kizil Ay cumlesi TR/EN; 'veri toplanmiyor' beyani VERILEMEZ (AdMob+Sentry). KULLANICI ISI: gercek AdMob kimlikleri (su an deneme), magazada urun/abonelik tanimi, abonelik EN adi, kosullar adresi. H6 Android (imza anahtari/lisans gerektirir) ACILMADI. KOL B YENI GOREV BEKLIYORUM
+24.12 16:47 | yeni N yok; bellek %77. KOL D cift doku konsol duzeltmesi suruyor; kol B/C/A gorev bekliyor
