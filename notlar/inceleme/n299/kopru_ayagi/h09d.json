@@ -1,11 +1,11 @@
 {
  "harita": "stage9_donus",
  "kopru_ayagi_resim_px": [
-  1150,
-  398
+  1182,
+  528
  ],
  "tolerans_px": 15,
- "yontem": "N318: eski resimde 2.4x kirpimla gozle olculdu (boyali asset yok); tas yol plato kenarinda bitiyor; ankraj (1155,405) uyumlu",
+ "yontem": "N318: eski resimde 2.4x kirpimla gozle olculdu (boyali asset yok); tas yol plato kenarinda bitiyor; ankraj (1155,405) uyumlu | onhazirlik: F TABLO yol sonuna (1182,528); boyali yol (1152,408)de plato kenarinda bitiyor",
  "tablo_yol_sonu_px": [
   1182,
   528
