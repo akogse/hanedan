@@ -11,3 +11,4 @@ KARAR (calisan): h14d yol sonu isaretli resimde SARI cizgi (yol_cizgi) ile goste
 KARAR (calisan): h99t ust kol yolu halka disindan (x~1100-1178) alt yola birlesir, yeni yol istemde 4. is; 9 plaka; kilic/sancak COVER cumlesi tum G1-G9.
 KARAR (calisan): h08t plakalar G1 (460,640) ve G6 (200,600) yola>=30 icin tasindi, 9 plakaya COVER cumlesi (ates/cit/krater), olu yol+cit REMOVE (3 X) eklendi.
 KARAR (calisan): h11d plakalar ayni (geometri temiz), harabe/agac tacindaki G4-G8 icin COVER cumlesi (5 plaka; sinir 4'u 1 asiyor: sol uc agac+bant nedeniyle yer degistirilemedi); m4 dE 15.8 yol sonu zemini istemde.
+KARAR (calisan): h09d 9 plaka yola/halka/bant/yigilma temiz, G4,G7,G8,G9 lav/ucurum COVER; halka ici nehir/kopru2 duz zeminle ortulur.

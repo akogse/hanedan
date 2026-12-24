@@ -4,12 +4,12 @@
  "maddeler": {
   "1": {
    "ad": "plakalar (N280)",
-   "durum": "YESIL",
-   "neden": "plaka 9, kapsama min %23.7 ort %29.1, korumasiz 0, yigilma 0; bilgi: yedekli/ortusen aday [1, 2, 3, 4, 5, 6, 8, 9] (kirmizi sayilmaz)",
+   "durum": "KIRMIZI",
+   "neden": "korumasiz yol parcasi (-90,476)->(212,545): 432 br, ekran ici ~303 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); bilgi: yedekli/ortusen aday [1, 2, 3, 4, 5, 6, 8, 9] (kirmizi sayilmaz)",
    "olcum": {
     "yuva": 9,
-    "kapsama_min": 23.7,
-    "kapsama_ort": 29.1
+    "kapsama_min": 11.8,
+    "kapsama_ort": 26.7
    }
   },
   "2": {
@@ -32,28 +32,28 @@
   "5": {
    "ad": "bant + HUD (N260/N257)",
    "durum": "YESIL",
-   "neden": "B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.881, '667x375': 0.834, '1050x450': 0.881})",
+   "neden": "B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.9, '667x375': 0.834, '1050x450': 0.9})",
    "olcum": {
     "844x390": {
-     "z0": 0.881,
+     "z0": 0.9,
      "bad": [],
      "m3px": 0.0,
-     "span": 931,
-     "band": 931
+     "span": 911,
+     "band": 911
     },
     "667x375": {
      "z0": 0.834,
      "bad": [],
      "m3px": 0.0,
-     "span": 931,
+     "span": 911,
      "band": 984
     },
     "1050x450": {
-     "z0": 0.881,
+     "z0": 0.9,
      "bad": [],
      "m3px": 0.0,
-     "span": 931,
-     "band": 931
+     "span": 911,
+     "band": 911
     }
    }
   },
@@ -70,7 +70,7 @@
   "8": {
    "ad": "istek/isaretli resim + istem.txt",
    "durum": "YESIL",
-   "neden": "[ko10/teslim/tek/h09d_onhazirlik] YESIL: istem 5 bolum, renk katmanlari {'mavi': 8154, 'turuncu': 2662}, kirmizi X 0 (hepsi eslesti + doldur), FORBIDDEN en sonda"
+   "neden": "[ko10/teslim/tek/h09d_onhazirlik] YESIL: istem 5 bolum, renk katmanlari {'mavi': 7933, 'turuncu': 2662}, kirmizi X 0 (hepsi eslesti + doldur), FORBIDDEN en sonda"
   }
  }
 }
