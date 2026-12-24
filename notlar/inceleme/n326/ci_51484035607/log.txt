@@ -1,0 +1,9 @@
+E bagli haritalar: stage1_donus stage1_tam stage2_tam stage3_tam
+stage1_donus_844x390 {"video_var": true, "fark_ort": 1.25, "fark_maks": 180.9, "kenar_maks": 51.13, "kenar_yer": [277, 174], "kenar_p99": 18.98}
+stage1_donus_1050x450 {"video_var": true, "fark_ort": 1.29, "fark_maks": 190.2, "kenar_maks": 58.09, "kenar_yer": [361, 231], "kenar_p99": 17.25}
+stage1_tam_844x390 {"video_var": true, "fark_ort": 1.88, "fark_maks": 108.9, "kenar_maks": 36.06, "kenar_yer": [564, 276], "kenar_p99": 11.7}
+stage1_tam_1050x450 {"video_var": true, "fark_ort": 1.93, "fark_maks": 103.7, "kenar_maks": 38.5, "kenar_yer": [727, 330], "kenar_p99": 11.56}
+stage2_tam_844x390 {"video_var": true, "fark_ort": 3.69, "fark_maks": 196.4, "kenar_maks": 48.44, "kenar_yer": [324, 224], "kenar_p99": 29.6}
+stage2_tam_1050x450 {"video_var": true, "fark_ort": 3.59, "fark_maks": 190.1, "kenar_maks": 61.67, "kenar_yer": [721, 270], "kenar_p99": 31.0}
+stage3_tam_844x390 {"video_var": true, "fark_ort": 1.08, "fark_maks": 233.2, "kenar_maks": 91.7, "kenar_yer": [620, 265], "kenar_p99": 44.39}
+stage3_tam_1050x450 {"video_var": true, "fark_ort": 1.12, "fark_maks": 298.4, "kenar_maks": 100.03, "kenar_yer": [750, 144], "kenar_p99": 49.11}
