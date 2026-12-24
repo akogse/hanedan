@@ -1,0 +1,56 @@
+name: n316_kare
+# N316/N319: PC kapaliyken kare ve kilit kontrolu. YALNIZ yan dalda `actions-kare` calisir (ana dala degil).
+# Tetik: actions-kare dalina notlar/tetik/n316.txt degisikligi push edilir (satirlar: harita anahtari, ornek stage10_tam; bos/yorum satirlari yok sayilir; hic satir yoksa varsayilan 5 harita).
+# Cikti: notlar/inceleme/n316/ci_<run_id>/ (bos/dolu 844x390 + 1050x450, kale3x kirpma, kare.json, kilit.txt) ayni dala yazilir.
+# Gizli anahtar (secrets) YOK; GITHUB_TOKEN yalniz contents:write (bu dal). Depo public ise dakika sinirsiz; private ise ~2000 dk/ay (is basina ~10-15 dk).
+on:
+  push:
+    branches: [actions-kare]
+    paths: ["notlar/tetik/n316.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: n316-kare
+  cancel-in-progress: false
+jobs:
+  kare:
+    if: github.ref == 'refs/heads/actions-kare'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: actions-kare
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bagimliliklar (playwright + chromium)
+        run: |
+          set -euo pipefail
+          pip install playwright pillow numpy scipy
+          python -m playwright install --with-deps chromium
+      - name: Yerel sunucu
+        run: |
+          nohup python -m http.server 8796 --bind 127.0.0.1 > /tmp/sunucu.log 2>&1 &
+          sleep 3
+          curl -sf http://127.0.0.1:8796/index.html -o /dev/null
+      - name: Kareler ve kilitler
+        run: |
+          set -uo pipefail
+          KEYS=$(grep -vE '^\s*(#|$)' notlar/tetik/n316.txt 2>/dev/null | tr -d '\r' | tr '\n' ' ')
+          if [ -z "$KEYS" ]; then KEYS="stage4_donus stage10_tam stage10_donus stage11_tam stage15_tam"; fi
+          OUT="notlar/inceleme/n316/ci_${GITHUB_RUN_ID}"
+          mkdir -p "$OUT"
+          echo "anahtarlar: $KEYS" | tee "$OUT/kilit.txt"
+          python araclar/n316_kare_ci.py "$OUT" 8796 $KEYS 2>&1 | tee "$OUT/kare_log.txt" || true
+          { echo "--- n315_kilit (kale ayak izi boyali zemin)"; for K in $KEYS; do python araclar/n315_kilit.py "$K" || true; done; echo "--- avlu_kilit"; python araclar/avlu_kilit.py || true; } 2>&1 | tee -a "$OUT/kilit.txt"
+      - name: Sonucu dala yaz
+        run: |
+          set -euo pipefail
+          git config user.name "kare-bot"
+          git config user.email "kare-bot@users.noreply.github.com"
+          git add -f notlar/inceleme/n316
+          git commit -m "n316 kare: ci_${GITHUB_RUN_ID} [skip ci]" || exit 0
+          git pull --rebase origin actions-kare || true
+          git push origin HEAD:actions-kare
