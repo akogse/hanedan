@@ -21,3 +21,10 @@
 - Ogle: isik (667 dahil), h12t kaide ince ayari + KTX2, bassiz kahraman/dusman, h15t+h04d zikzaksiz yol, h10d takim ACIK: GOZE HAZIR. Notlar: n335/{isik667,kaide_ince,onsur,dusman,hareket}/.
 - h11t zikzak KALDI (sabah karari). h12t kaide yalniz ?avlutakim=1&kaide=1; yuva yerleri kol A'da, acilmadan once h12t botu gerekir.
 - Ayni sahiple iki kos_cok.sh ust uste baslatilmaz: kilit ayni sahibe hemen verilir, ilk biten kilidi birakir.
+
+## N338 (24 Aralik 12:50)
+- Kosu: scratchpad/n328/zincir2.sh = kisa bloklar (n328/blok/1..10.sh), her blok oncesi 300 sn kol B'ye birakilir. Sonra blok 11-13 (N336 boru/olum/adim kareleri) elle baslatilir.
+- h12t: goz v3 GECER; orta 10 tohum blok 7/8. h05d: yeniden GOZE HAZIR (hasar tonu HASAR_TON, darbe tonu, %33 gercek dalga karesi).
+- h08t 13 yuva: orta 6/10 -> 5/10 (kale %42 -> %30), tutuldu; usta blok 1. h99t 13 kule + 2 maden: blok 2-5 (10 tohum). Yeni kareler blok 6; ikisi icin de kisa goz bakisi gerekir.
+- Durum rozetleri (kalkan vb.) dusmanin ustunde ortali; karesi blok 6'da.
+- t_kapi_yol: bulgularin hepsi avlusuz eski haritalarda; gorunur kusur mu diye kirpiklar blok 10'da (n328/kapi_kirp).

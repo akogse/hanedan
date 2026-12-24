@@ -13,3 +13,5 @@
 - h11t zikzak: inceleyen/yeni resim | varsayilan: eski yol KALIR (dusman kapiyi gecip geri donuyor) | duzeltme x0,75 yavaslama sinirina sigmiyor, boyu basa eklemek orta kipi 10/10 > 8/10 yapti; kalici cozum yeni resimde yol (n335/hareket/yol_ve_denge.md)
 - KARAR (calisan, kol D): h15t, h04d zikzaksiz yol + kapiya dogru yumusak yavaslama (en cok x0,75) | 10 tohum bot olcut icinde | ?yolduz=0 geri alir
 - KARAR (calisan, kol D): h10d avlu takimi ACILDI (acik: 1) | 10 tohumda usta kale cani %85/%85, ucan hasar 4,2/4,2; onceki fark 3 tohumun gurultusuydu
+- KARAR (calisan, kol D): h08t 13 yuva | orta 10 tohum 6/10 -> 5/10, kale %42 -> %30; zor degismedi
+- (kol D) h99t yuva 24 -> en cok 15 | varsayilan: usta dalga dususu kabul, zor degismez | 3 tohumda 24/24/23 -> 20/18/17; 10 tohum olculuyor
