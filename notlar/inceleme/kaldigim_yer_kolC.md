@@ -8,3 +8,8 @@ Not: t270'te arac yan etkisi dosyalari (pyc, e_sablon_kok, n303/stage10_tam_kont
 - N335: gercek_ihtiyac.md kesin (tek sayi 25), kaide_kaynak.md (lav kaide +1), KTX2 kaide 5 hava (ktx-avlu-cikti 6797fba3, PSNR 44-46 dB).
 - N316(3): dal n316-kod (n323-kold dokunulmadi): h05d z0.85, h09d z0.8; kareler notlar/inceleme/n335/*_kamera_z_844x390.jpg.
 - h07t bot: kilit kol-b/kol-d elinde, calistirilmadi.
+
+## guncelleme (UTC 04:35)
+- Olcum acigi kapandi: 5 harita halka bindirmesi (n335/<h>_halka_bindirme.jpg) -> hepsi uretim 0 (h06d kosullu); tek sayi 25 (24-26).
+- n316-kod a6133fa0: ?kenar=1 (yan serit ayna+koyulasma), kareler n335/h05d_kenar_secenekleri.jpg, h09d_kenar_secenekleri.jpg.
+- h07t bot: bot kilidi surekli kol-d/kol-b elinde (bende 2 kez ~12 dk bekleme), calistirilmadi.
