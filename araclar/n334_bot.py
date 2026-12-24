@@ -6,6 +6,10 @@ KEY, TK, CIKTI = sys.argv[1], sys.argv[2] == '1', sys.argv[3]
 def deg(s, a, b): assert s.count(a) == 1, (s.count(a), a); return s.replace(a, b)
 JS = deg(bot32.JS, "const ILK = {}, DOGUM = new WeakMap();", "const ILK = {}, DOGUM = new WeakMap(), KAC = { yer: 0, ucan: 0, hasarYer: 0, hasarUcan: 0, tur: {} }, erc = sc.enemyReachedCastle; sc.enemyReachedCastle = function (e) { const u = !!e.def.flying, h = e.def.castleDamage; KAC[u ? 'ucan' : 'yer']++; KAC[u ? 'hasarUcan' : 'hasarYer'] += h; KAC.tur[e.def.id] = (KAC.tur[e.def.id] || 0) + 1; return erc.call(this, e); };")
 JS = deg(JS, "    ilk: ILK, yolUz:", "    kacak: KAC, harita: haritaTam(sc.stage), takim: !!sc.n325, zor: sc.stage.tablo?.zor, ilk: ILK, yolUz:")
+if 'stage99' in KEY:   # N338: Sonsuz Kusatma: dalga listesi yok, 32 bolumun kazanimiyla baslanir; olcut ulasilan dalga (gecti hep False). N334_ADIM = en cok adim (20 adim = 1 sn)
+    JS = deg(JS, 'for (let i = 1; i < sid; i++) {', 'for (let i = 1; i < Math.min(sid, 33); i++) {'); JS = deg(JS, 'const flying = ce[sid - 1].waves.some(w => w.groups.some(q => Te[q.enemy]?.flying));', 'const flying = true;')
+    JS = deg(JS, 'i < sid; i++) s.heroXp[h] += xpB[i]', 'i < Math.min(sid, 33); i++) s.heroXp[h] += xpB[i]')
+    JS = deg(JS, 'while (step < 120000', 'while (step < %s' % os.environ.get('N334_ADIM', '60000'))
 srv = bot32.Srv(('127.0.0.1', 0), functools.partial(bot32.Sessiz, directory=bot32.KOK)); threading.Thread(target=srv.serve_forever, daemon=True).start()
 kayit = json.load(open(os.path.join(bot32.KOK, 'araclar', 'kalite_kayit.json'), encoding='utf-8')); hata, R = [], []
 with sync_playwright() as p:

@@ -1,0 +1,156 @@
+{
+ "kosu": [
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "20/150",
+   "sure": 573,
+   "kule": "11/11",
+   "kacak": {
+    "yer": 7,
+    "ucan": 0,
+    "hasarYer": 35,
+    "hasarUcan": 0,
+    "tur": {
+     "ram": 7
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 6.9,
+     "dist": 785,
+     "uz": 2267,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 12.6,
+     "dist": 518,
+     "uz": 2035,
+     "tur": "armoredBandit"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 47,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 0,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "19/150",
+   "sure": 539,
+   "kule": "11/11",
+   "kacak": {
+    "yer": 19,
+    "ucan": 0,
+    "hasarYer": 32,
+    "hasarUcan": 0,
+    "tur": {
+     "skeleton": 12,
+     "iceTroll": 5,
+     "runeGuard": 1,
+     "varholKnight": 1
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 6.8,
+     "dist": 768,
+     "uz": 2267,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 13.5,
+     "dist": 786,
+     "uz": 2035,
+     "tur": "goblin"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 44,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 1,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/32",
+   "dalga": "20/150",
+   "sure": 568,
+   "kule": "11/11",
+   "kacak": {
+    "yer": 18,
+    "ucan": 0,
+    "hasarYer": 33,
+    "hasarUcan": 0,
+    "tur": {
+     "varholKnight": 2,
+     "runeGuard": 3,
+     "skeleton": 8,
+     "iceTroll": 3,
+     "necromancer": 2
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 16.8,
+     "dist": 773,
+     "uz": 2267,
+     "tur": "shieldBandit"
+    },
+    "1": {
+     "sn": 8.8,
+     "dist": 407,
+     "uz": 2035,
+     "tur": "shieldBandit"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 3,
+   "buyu": 48,
+   "bomba": 1,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 2,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  }
+ ],
+ "pageerror": []
+}

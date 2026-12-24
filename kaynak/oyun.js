@@ -13978,6 +13978,16 @@ Object.assign(zt, {
   kaide_firtina: "assets/kaide_firtina.webp",
   kaide_mor: "assets/kaide_mor.webp",
 });
+// N338 (goz h05d): firtina/gece hasar cizimi gelene kadar GECICI (kardaki n325Kar'in karsiligi): gunduz hasar resmi firtina/gece kalesinin tonuna cekilir. Matris iki resimden hesaplandi
+// (hasar_hafif -> hava kalesi, en kucuk kareler + esit kontrast, mesaleler haric); hasar izleri aynen kalir.
+var HASAR_TON = {
+  firtina: [0.657, -0.038, 0.094, 0, -20.6, -0.227, 1.033, 0.087, 0, -15.9, -0.445, 0.906, 0.494, 0, -21, 0, 0, 0, 1, 0],
+  gece: [1.303, -0.903, 0.04, 0, -22.6, -0.009, 0.738, 0.087, 0, -22.6, -0.528, 1.001, 0.935, 0, -28.2, 0, 0, 0, 1, 0],
+};
+function hasarTonu(sahne) {
+  let m = HASAR_TON[kaleHavasi(sahne.stage)];
+  return m && sahne.n325 && sahne.castle?.preFX && sahne.castle.texture.key.startsWith("kale_buyuk_hasar") ? m : null;
+}
 // bu bolumde kullanilacak uc doku adi (havaya gore; yoksa normal; o da yoksa null)
 // N337 (goz h12t Z1): koprunun sag on diregi + sag korkulugu kale resminin icinde ve kale birimlerin arkasinda: kopruden gecen birim diregin ustune biniyordu. Ayni pikseller (araclar/n337_direk.py)
 // on surla ayni derinlikte bir kez daha cizilir. Doku adi kalenin o anki dokusundan; baska siluetli bir gorunum gelirse parca cizilmez.
@@ -25992,6 +26002,12 @@ class Rs extends Phaser.Scene {
   }
   // N334 (goz h10d): karli hasar cizimi gelene kadar GECICI: avlu takiminda hasarli kalenin ustune ayni kaliptaki karli kale yari saydam biner (kahverengi kale beyaz avluda kopuk duruyordu)
   n325Kar() {
+    let ton = hasarTonu(this);
+    for (let q of [this.castle, this.n325?.dik]) {
+      if (!q?.preFX) continue;
+      if (ton && !q.hasarRenk) (q.hasarRenk = q.preFX.addColorMatrix()).set(ton);
+      if (q.hasarRenk) q.hasarRenk.active = !!ton;
+    }
     let k = this.castle,
       kar = !!this.n325 && this.kaleHava === "kale_buyuk_kis",
       agir = kar && k.texture.key === "kale_buyuk_hasar" && !!k.preFX, // agir hasarda siluet farkli (yikik kuleler): bindirme saglam mazgal izi birakir; onun yerine kalenin kendi rengi soguk/acik
@@ -26025,7 +26041,7 @@ class Rs extends Phaser.Scene {
     if (!this.kaleSprite) return;
     let hv = kaleHavasi(this.stage),
       k = this.castle.texture.key;
-    let c0 = hv && !k.endsWith("_" + hv) ? ({ gece: 9478336, kis: 14214384, firtina: 10135712 }[hv] ?? 16777215) : 16777215,
+    let c0 = hv && !k.endsWith("_" + hv) && !hasarTonu(this) ? ({ gece: 9478336, kis: 14214384, firtina: 10135712 }[hv] ?? 16777215) : 16777215,
       // N202: TABLO.kaleTint (isteğe bağlı) kale sprite'ını tablonun kendi ışığına oturtur (araclar/kale_tint.py); yoksa bugünkü görünüm. Düzlük (kale_zemin) hariç.
       kt = k.startsWith("kale_zemin") ? this.stage?.tablo?.zeminTint : this.stage?.tablo?.kaleTint; // N208: zeminTint (isteğe bağlı) kale düzlüğünü (parlak elips) tablo ışığına çeker
     if (kt != null && kt !== 16777215) c0 = (Math.round((((c0 >> 16) & 255) * ((kt >> 16) & 255)) / 255) << 16) | (Math.round((((c0 >> 8) & 255) * ((kt >> 8) & 255)) / 255) << 8) | Math.round(((c0 & 255) * (kt & 255)) / 255);
