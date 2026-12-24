@@ -12102,7 +12102,7 @@ for (let h of ["aldric", "sarya", "velmora", "thorgar"]) for (let y of ["silah",
 // iPhone Safari dünya haritasına geçerken bellek taşıp sayfayı kapatıyordu ("birçok kez sorun oluştu").
 var SAVAS_YALNIZ = /^kule_[a-z]+_[23]$|^kule_[a-z]+_dal_[a-z]+$|^kule_fuzyon_[a-z]+_\d$|^kale_buyuk(_[a-z_]+)?$|^kale_zemin(_kis)?$|^sv_menzil$|^hud_(buyu|kahraman)_cercevesi$|^(zafer|yenilgi)_afisi$|^kule_halka_menusu$|^kule_menzil_halkasi$|^kare_yuva$|^sandik_odulu$|^panel_buyuk$/;
 var TANITIM_YALNIZ = ["kimlik_commander", "kimlik_exiledHeir", "kimlik_youngRuler"];
-var AGIR = /^son_sahne$|^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^avlu_(arka|on|dir)(_[a-z]+)?$|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
+var AGIR = /^son_sahne$|^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^avlu_(arka|on|dir)(_[a-z]+)?$|^kaide(_[a-z]+)?$|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
 // N89: arayüz efekt sayfaları (yalnız gerektiği anda iner)
 et.efx_kazanim_parilti = { url: "assets/efx_kazanim_parilti.webp?v=442fb128", frameWidth: 384, frameHeight: 216, frames: 16, sure: 900 };
 et.efx_muhur_basma = { url: "assets/efx_muhur_basma.webp?v=7e739399", frameWidth: 256, frameHeight: 256, frames: 24, sure: 1100 };
@@ -12601,7 +12601,7 @@ function bolumSayfalari(e, t) {
   if (tb) {
     // tek tablo: eski harita, genişletilmiş dolgu ve ön plan dalları yüklenmez
     // (tek tabloda zemin bulut gölgesi yok: dokusu da yüklenmez)
-    i.push(tb.img, ...(tb.genis_parcalar || []).map((q) => q.img), ...(tb.avlu?.onsur && !N270AVLU.kapali ? [tb.avlu.onsur.img] : []), ...(n325Doku(e, (k) => !!zt[k]) ?? []), ...(AVLUTAKIM.acikMi(tb) && tb.takim?.onde ? [tb.takim.onde.img] : []), "sis_seridi", "isik_huzmesi");
+    i.push(tb.img, ...(tb.genis_parcalar || []).map((q) => q.img), ...(tb.avlu?.onsur && !N270AVLU.kapali ? [tb.avlu.onsur.img] : []), ...(n325Doku(e, (k) => !!zt[k]) ?? []), ...[KAIDE.doku(e, (k) => !!zt[k])].filter(Boolean), ...(AVLUTAKIM.acikMi(tb) && tb.takim?.onde ? [tb.takim.onde.img] : []), "sis_seridi", "isik_huzmesi");
     return [...new Set(i)].filter((k) => zt[k] || k in et);
   }
   for (let r of [haritaTam(e), "harita_stage" + (e.harita ?? e.id) + "_arka", GENIS_ACIK ? "harita_genis" + (e.harita ?? e.id) : ""]) if (zt[r]) i.push(r);
@@ -15018,6 +15018,28 @@ function kameraUst({ W, H, z, vl, ust0, alt, ustSinir, kale, yuva, z0, vl0 }) {
   }
   return en[2];
 }
+// N335: kule kaidesi haritadan AYRI parca (assets/kaide[_hava].webp, onayli resimlerin plakasindan kesilir: araclar/n335_kaide.py). Yalniz plakasi BOYALI OLMAYAN haritada:
+// TABLO.kaide = {acik, hava, tint}. Kip AVLUTAKIM gibi: ?kaide=1 kaide satiri olan her haritada, =0 hicbirinde, yoksa yalniz acik: 1. plakaBoyali haritada HICBIR kipte cizilmez (cift plaka olmasin).
+var KAIDE = {
+  kip: new URLSearchParams(location.search).get("kaide"),
+  w: 252, h: 154, // tuval 288x176 (plaka 264 px) -> plaka 231 birim: boyali plakalarla ayni boy
+  acikMi(tb) {
+    return !!tb?.kaide && !tb.plakaBoyali && (this.kip === "1" || (this.kip !== "0" && !!tb.kaide.acik));
+  },
+  doku(e, var_) {
+    let tb = e?.tablo ?? tabloBul(e);
+    if (!this.acikMi(tb)) return null;
+    let h = tb.kaide.hava ?? kaleHavasi(e);
+    return ["kaide" + (h ? "_" + h : ""), "kaide"].find(var_) ?? null;
+  },
+};
+Object.assign(zt, {
+  kaide: "assets/kaide.webp?v=e2f7d758",
+  kaide_gece: "assets/kaide_gece.webp?v=972e86e2",
+  kaide_kis: "assets/kaide_kis.webp?v=ad6b061d",
+  kaide_firtina: "assets/kaide_firtina.webp?v=0c0084f7",
+  kaide_mor: "assets/kaide_mor.webp?v=fb67d0df",
+});
 // bu bolumde kullanilacak uc doku adi (havaya gore; yoksa normal; o da yoksa null)
 function n325Doku(e, var_) {
   if (!AVLUTAKIM.acikMi(e?.tablo ?? tabloBul(e))) return null;
@@ -15735,6 +15757,9 @@ var TABLO = {
     castle: b(1773, 957),
     ankraj: b(1776, 788),
     canli: { ates: [[364, 536, 1.0], [82, 285, 0.99], [951, 221, 0.96], [568, 221, 0.95], [1011, 319, 0.83], [218, 229, 0.77], [1501, 496, 0.76], [806, 251, 0.72]], vadi: [170, 330], zemin: [600, 1010] },
+    // N335 DENEME (?avlutakim=1&kaide=1; varsayilan KAPALI): bugunku resim, uretilecek genis resimdeki olcekle (1,875 birim/px) serilir; yuva/yol/F = kol A h12t_onhazirlik (n318/yol_duzeni_h12t.json)
+    kaide: {},
+    takim: { x: 1416, y: 752, g: 946, eski: [], tablo: { ex: 192, ey: 128, alan: [-20, 1180], paths: [[b(-400, 193), b(-288, 193), b(-176, 220), b(-63, 266), b(22, 328), b(106, 383), b(190, 454), b(274, 518), b(360, 580), b(443, 650), b(584, 666), b(781, 679), b(977, 693), b(1174, 720), b(1400, 763), b(1416, 752)], [b(-400, 1213), b(-288, 1213), b(-148, 1157), b(-7, 1100), b(134, 1017), b(218, 946), b(274, 876), b(331, 806), b(387, 736), b(443, 650), b(584, 666), b(781, 679), b(977, 693), b(1174, 720), b(1400, 763), b(1416, 752)], [b(200, -160), b(212, -10), b(218, 103), b(261, 173), b(302, 243), b(344, 313), b(373, 383), b(401, 468), b(414, 553), b(443, 650), b(584, 666), b(781, 679), b(977, 693), b(1174, 720), b(1400, 763), b(1416, 752)]], spots: [b(-70, 461), b(140, 636), b(50, 831), b(583, 378), b(793, 496), b(1112, 498), b(784, 831), b(1100, 861), b(447, 938), b(1220, 1036)], castle: b(1416, 752), ankraj: b(1416, 752), kaleTint: 0xddc6b4, kaleIsik: { doy: 0.11, kontrast: -0.02 }, canli: { ates: [[263, 542, 1.0], [-90, 228, 0.99], [997, 148, 0.96], [518, 148, 0.95], [1072, 271, 0.83], [80, 158, 0.77], [1684, 492, 0.76], [816, 186, 0.72]], vadi: [85, 285], zemin: [622, 1135] } } },
   },
   harita_stage13_tam: {
     img: "tablo_stage13_tam_boyali",
@@ -15855,6 +15880,15 @@ function tabloBul(e) {
 // w0: istenen genişlik, oran: yükseklik/genişlik, minK: en çok bu kadar küçülür (0..1). Dönen: 0..1 çarpan.
 // N152-4: en çok %15 küçülür (kule kaidesi ≈ inşa yuvası kuralı); çakışma yuva aralığıyla çözülür (TABLO.spots en az ~238 birim yatay aralık)
 var ZEMIN_MIN_K = 0.85;
+// yumusak temas golgesi dokusu (kule alti ve kaide alti)
+function golgeYumusak(e) {
+  if (!e.textures.exists("golge_yumusak")) {
+    let c = e.textures.createCanvas("golge_yumusak", 128, 128),
+      x2 = c.getContext(),
+      gr = x2.createRadialGradient(64, 64, 0, 64, 64, 64);
+    (gr.addColorStop(0, "rgba(8,6,4,1)"), gr.addColorStop(0.45, "rgba(8,6,4,0.75)"), gr.addColorStop(1, "rgba(8,6,4,0)"), (x2.fillStyle = gr), x2.fillRect(0, 0, 128, 128), c.refresh());
+  }
+}
 function zeminSigdir(spots, x, y, w0, oran, minK) {
   let en = w0;
   for (const q of spots || []) {
@@ -22697,17 +22731,12 @@ class Ss {
       y = this.y + 24,
       D = this.y + 21,
       kis = e.stage?.hava === "kis",
-      zk = kis && M("kule_zemin_kis") ? "kule_zemin_kis" : M("kule_zemin") ? "kule_zemin" : null;
+      zk = KAIDE.doku(e.stage, M) ? null : kis && M("kule_zemin_kis") ? "kule_zemin_kis" : M("kule_zemin") ? "kule_zemin" : null;
     this.zemin = [];
     // komşu yuvanın zeminine girmesin (kule 1,35 büyütüldü, yuvalar 177–200 birim arayla)
     const sg = zeminSigdir(e.stage?.buildSpots, this.x, this.y, W * 1.35, 0.62 / 1.35, ZEMIN_MIN_K);
     if (zk) this.zemin.push(e.add.image(x, y, zk).setDisplaySize(W * 1.35 * sg, W * 0.62 * sg).setDepth(D - 0.2));
-    if (!e.textures.exists("golge_yumusak")) {
-      let c = e.textures.createCanvas("golge_yumusak", 128, 128),
-        x2 = c.getContext(),
-        gr = x2.createRadialGradient(64, 64, 0, 64, 64, 64);
-      (gr.addColorStop(0, "rgba(8,6,4,1)"), gr.addColorStop(0.45, "rgba(8,6,4,0.75)"), gr.addColorStop(1, "rgba(8,6,4,0)"), (x2.fillStyle = gr), x2.fillRect(0, 0, 128, 128), c.refresh());
-    }
+    golgeYumusak(e);
     for (let [g, h, a] of [[1.12, 0.38, 0.42], [0.7, 0.22, 0.38]])
       this.zemin.push(e.add.image(x, y - 2, "golge_yumusak").setDisplaySize(W * g * sg, W * h * sg).setAlpha(a).setDepth(D));
   }
@@ -24596,6 +24625,7 @@ class Rs extends Phaser.Scene {
   rallyArea = null;
   bars;
   spotImgs = [];
+  kaideler = [];
   castle;
   castleCracks;
   castleSmoke = null;
@@ -25367,9 +25397,20 @@ class Rs extends Phaser.Scene {
         if (s) y.setAlpha(0);
         // N186: plakalar yeni resimde BOYALIYSA (TABLO.plakaBoyali) kule_zemin sprite'ı çizilmez; yuva işareti (dokunma anim., seçim/belirginlik halkası,
         // hitSpot alanı buildSpots'tan) aynen kalır, yalnız soluk halka olarak (boyalı plakanın üstüne düz disk binmesin)
-        if (TB?.plakaBoyali) y.setAlpha(0.55);
+        let kd = KAIDE.doku(e, M); // N335: kaide = boyali plakanin yerini tutan opak tas; ustundeki yuva isareti boyali plakadakiyle ayni kalir
+        if (TB?.plakaBoyali || kd) y.setAlpha(0.55);
+        if (kd) {
+          golgeYumusak(this);
+          let sg = zeminSigdir(e.buildSpots, g.x, g.y, 231, 128 / 231, ZEMIN_MIN_K),
+            kx = g.x,
+            ky = g.y + 24;
+          this.add.image(kx + 4 * sg, ky + 14 * sg, "golge_yumusak").setDisplaySize(330 * sg, 178 * sg).setAlpha(0.62).setDepth(g.y - 40.2);
+          let kp = this.add.image(kx, ky, kd).setDisplaySize(KAIDE.w * sg, KAIDE.h * sg).setDepth(g.y - 40.1);
+          if (TB.kaide.tint != null) kp.setTint(TB.kaide.tint);
+          (this.kaideler ??= []).push(kp);
+        }
         // tek tabloda yuvalar resimde boyalı değil: kulenin oturduğu taş halkalı toprak, gecede ışığa göre kısılır
-        if (TB && !TB.plakaBoyali && M("kule_zemin")) {
+        if (TB && !TB.plakaBoyali && !kd && M("kule_zemin")) {
           y.destroy();
           let kh = kaleHavasi(e),
             kz = kh === "kis" && M("kule_zemin_kis") ? "kule_zemin_kis" : "kule_zemin";

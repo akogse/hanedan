@@ -1,7 +1,7 @@
 // N316(3) kamera taslagi: bayrak + saf kameraUst (oyundan okunan olcum_once.json sayilariyla). node araclar/n335_kamera_test.js
 const fs = require("fs"), path = require("path"), K = path.join(__dirname, ".."), src = fs.readFileSync(path.join(K, "kaynak/oyun.js"), "utf8").split(/\r?\n/).join("\n");
 let bulgu = 0; const de = (c, m) => { if (!c) { bulgu++; console.log("BULGU", m); } };
-const i0 = src.indexOf("var KAMERA = {"), i1 = src.indexOf("// bu bolumde kullanilacak uc doku adi", i0), yap = (q) => new Function("URLSearchParams", "location", src.slice(i0, i1) + ";return {K:KAMERA,U:kameraUst}")(URLSearchParams, { search: q });
+const i0 = src.indexOf("var KAMERA = {"), i1 = src.indexOf("// N335: kule kaidesi", i0), yap = (q) => new Function("URLSearchParams", "location", src.slice(i0, i1) + ";return {K:KAMERA,U:kameraUst}")(URLSearchParams, { search: q });
 for (const [q, tb, bek] of [["", { kamera: {} }, false], ["", { kamera: { acik: 1 } }, true], ["", {}, false], ["?kamera=1", { kamera: {} }, true], ["?kamera=1", {}, false], ["?kamera=0", { kamera: { acik: 1 } }, false]]) de(yap(q).K.acikMi(tb) === bek, `bayrak ${q || "yok"} ${JSON.stringify(tb)}`);
 de(!/\n    kamera: \{[^}]*acik: 1/.test(src), "inceleyen onayi olmadan kamera varsayilan acik");
 const J = JSON.parse(fs.readFileSync(path.join(K, "notlar/inceleme/n335/olcum_once.json"), "utf8")), U = yap("").U;
