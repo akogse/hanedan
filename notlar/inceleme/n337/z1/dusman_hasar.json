@@ -1,0 +1,40 @@
+{
+ "h05d_844x390": {
+  "hafif": [
+   "kale_buyuk_hasar_hafif",
+   "kale_dik_hasar_hafif",
+   true
+  ],
+  "agir": [
+   "kale_buyuk_hasar",
+   "kale_dik_hasar",
+   true
+  ],
+  "kizilay": [
+   "kale_kizilay",
+   "kale_dik_kizilay",
+   true
+  ],
+  "hata": [],
+  "panel": false
+ },
+ "h05d_667x375": {
+  "hafif": [
+   "kale_buyuk_hasar_hafif",
+   "kale_dik_hasar_hafif",
+   true
+  ],
+  "agir": [
+   "kale_buyuk_hasar",
+   "kale_dik_hasar",
+   true
+  ],
+  "kizilay": [
+   "kale_kizilay",
+   "kale_dik_kizilay",
+   true
+  ],
+  "hata": [],
+  "panel": false
+ }
+}

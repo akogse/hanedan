@@ -22,6 +22,9 @@ try:
             pg.evaluate(KAH); pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle');b.basarimSay=()=>{};b.startNextWave()/* deneme kaydinda 32 bolum 3 yildizli ama basarimlar bos: 'Ilk Zafer' paneli bu yuzden cikiyordu */;b.setSpeed?.(2)}")
             for n in range(3):
                 pg.wait_for_function(KAPIDA, timeout=120000, polling=50); pg.wait_for_timeout(120 + 260 * n); pg.screenshot(path=os.path.join(OUT, f'{h}_{et}_{w}x{y}_{n}.jpg'), type='jpeg', quality=90); pg.wait_for_timeout(1500)
+            if os.environ.get('N338_AGIR') == '1':   # can %33 altina GERCEK dusman hasariyla iner (dalga biterse siradaki cagrilir), darbe aninda kare
+                pg.wait_for_function("()=>{const b=window.__game.scene.getScene('Battle');if(!b.enemies.length&&!b.waves.spawning)b.startNextWave();return b.castleHp>0&&b.castleHp/b.castleMax<0.33}", timeout=240000, polling=30)
+                pg.screenshot(path=os.path.join(OUT, f'{h}_{et}_agir_{w}x{y}.jpg'), type='jpeg', quality=90); r['agir'] = pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle');return [b.castleHp,b.castleMax,b.castle.texture.key]}")
             pg.screenshot(path=os.path.join(OUT, f'{h}_{et}_{w}x{y}.jpg'), type='jpeg', quality=90); r['hata'] = errs[:2]; r['panel'] = pg.evaluate("()=>!!document.getElementById('hataKutu')"); R[f'{h}_{w}x{y}'] = r; print(h, w, json.dumps(r), flush=True); json.dump(R, open(os.path.join(OUT, f'dusman_{et}.json'), 'w'), indent=1)
         finally: br.close()
 finally: srv.terminate()

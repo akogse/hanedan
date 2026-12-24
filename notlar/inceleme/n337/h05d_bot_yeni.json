@@ -1,0 +1,44 @@
+{
+ "kosu": [
+  {
+   "gecti": true,
+   "kale": "29/29",
+   "dalga": "8/8",
+   "sure": 628,
+   "kule": "9/9",
+   "kacak": {
+    "yer": 0,
+    "ucan": 0,
+    "hasarYer": 0,
+    "hasarUcan": 0,
+    "tur": {}
+   },
+   "harita": "harita_stage5_donus",
+   "takim": true,
+   "zor": 1.25,
+   "ilk": {
+    "0": {
+     "sn": 4.5,
+     "dist": 180,
+     "uz": 2262,
+     "tur": "armoredBandit"
+    }
+   },
+   "yolUz": [
+    2262
+   ],
+   "kahraman": "velmora",
+   "sv": 14,
+   "yildiz": 1,
+   "buyu": 48,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 0,
+   "sid": 11,
+   "bayrak": true,
+   "panel": ""
+  }
+ ],
+ "pageerror": []
+}

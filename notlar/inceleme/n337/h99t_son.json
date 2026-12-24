@@ -2,9 +2,9 @@
  "844x390": {
   "sid": 99,
   "bos": {
-   "kaide": 11,
+   "kaide": 13,
    "doku": "kaide",
-   "yuva": 11,
+   "yuva": 13,
    "plakaBoyali": false,
    "takim": true,
    "zoom": 0.8603465851172273,
@@ -29,9 +29,9 @@
    "kuleZemin": {}
   },
   "kuleli": {
-   "kaide": 11,
+   "kaide": 13,
    "doku": "kaide",
-   "yuva": 11,
+   "yuva": 13,
    "plakaBoyali": false,
    "takim": true,
    "zoom": 0.8603465851172273,
@@ -52,9 +52,9 @@
     2267,
     2035
    ],
-   "kule": 11,
+   "kule": 13,
    "kuleZemin": {
-    "golge_yumusak": 22
+    "golge_yumusak": 26
    }
   },
   "hata_paneli": false,
@@ -63,9 +63,9 @@
  "667x375": {
   "sid": 99,
   "bos": {
-   "kaide": 11,
+   "kaide": 13,
    "doku": "kaide",
-   "yuva": 11,
+   "yuva": 13,
    "plakaBoyali": false,
    "takim": true,
    "zoom": 0.6799184505606524,
@@ -90,9 +90,9 @@
    "kuleZemin": {}
   },
   "kuleli": {
-   "kaide": 11,
+   "kaide": 13,
    "doku": "kaide",
-   "yuva": 11,
+   "yuva": 13,
    "plakaBoyali": false,
    "takim": true,
    "zoom": 0.6799184505606524,
@@ -113,9 +113,9 @@
     2267,
     2035
    ],
-   "kule": 11,
+   "kule": 13,
    "kuleZemin": {
-    "golge_yumusak": 22
+    "golge_yumusak": 26
    }
   },
   "hata_paneli": false,
@@ -124,9 +124,9 @@
  "1050x450": {
   "sid": 99,
   "bos": {
-   "kaide": 11,
+   "kaide": 13,
    "doku": "kaide",
-   "yuva": 11,
+   "yuva": 13,
    "plakaBoyali": false,
    "takim": true,
    "zoom": 1.070336391437309,
@@ -151,9 +151,9 @@
    "kuleZemin": {}
   },
   "kuleli": {
-   "kaide": 11,
+   "kaide": 13,
    "doku": "kaide",
-   "yuva": 11,
+   "yuva": 13,
    "plakaBoyali": false,
    "takim": true,
    "zoom": 1.070336391437309,
@@ -174,9 +174,9 @@
     2267,
     2035
    ],
-   "kule": 11,
+   "kule": 13,
    "kuleZemin": {
-    "golge_yumusak": 22
+    "golge_yumusak": 26
    }
   },
   "hata_paneli": false,
