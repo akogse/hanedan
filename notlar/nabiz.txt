@@ -914,3 +914,4 @@
 24.12 14:07 | KOL D: rozet duzeldi (koruma simgesi kosu boyuna gore), dolu yuvali gercek dalga kareleri hazir (h05d kareleri henuz bakilmadi). h12t orta yeni yerlesim 10 tohum 1/10 kale %10; eski duzen olcumu sirada, karsilastirma sonra
 24.12 14:17 | yeni N yok. KOL D olum karesi + h12t karsilastirmasi suruyor, KOL B H1 regresyon suruyor
 24.12 14:37 | KOL D: 4 haritanin botu bitti (h12t orta eski 1/10 kale %4 -> 1/10 %10; usta 3/3; orta oyuncu bu haritayi eskiden de kaybediyor: denge isi). Olu dusman kontur artigi karede dogrulandi. Hafif: Kizil Ay gorunumunde dis sur sancaklari mavi (resmin parcasi)
+24.12 14:47 | yeni N yok; bellek %64. KOL D son blok (3 kirmizi + N336 kareleri), KOL B H1 regresyon suruyor
