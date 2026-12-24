@@ -5,7 +5,7 @@
   560
  ],
  "tolerans_px": 15,
- "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 27.0; h10d: kol C gozle (1116,553) +-15 kabul edildi (kar yolu uca dogru soluk, renk testi 1030,589 dedi); N308 TAM BOY temiz resim kirpmasi (n306/h10d_F_kirp.jpg x3): boyali yol tas zemine (merdiven ayagi) (1070-1075,558-562) de birleşiyor; (1116,553) tas sutun ustu, (1040,582) yol ortasi: F=(1072,560) +-15",
+ "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 27.0; h10d: kol C gozle (1116,553) +-15 kabul edildi (kar yolu uca dogru soluk, renk testi 1030,589 dedi); N308 TAM BOY temiz resim kirpmasi (n306/h10d_F_kirp.jpg x3): boyali yol tas zemine (merdiven ayagi) (1070-1075,558-562) de birle\u015fiyor; (1116,553) tas sutun ustu, (1040,582) yol ortasi: F=(1072,560) +-15",
  "tablo_yol_sonu_px": [
   1094,
   542
@@ -14,5 +14,16 @@
  "olcum_otomatik_px": [
   1030,
   589
- ]
+ ],
+ "etiket": "yeni resimde; N315 yeni F olculdu",
+ "n315_kolC_yeni_F_dunya": [
+  1928,
+  579
+ ],
+ "n315_kolC_yeni_F_E_tuval": [
+  1092.0,
+  533.4
+ ],
+ "n315_yeni_F_ile_kapi_esigi_mesafe_px": 26.1,
+ "n315_yorum": "kopru_ayagi_resim_px = boyali yolun/kapi esiginin GORUNEN ucu (resim olgusu, degismedi); kol C yeni F (kale ayak izi zemine) bu ucun 26 px (E tuval) uzaginda: >15 px N298 toleransi, kopru ayagi yolun boyali ucuna OTURMUYOR; karar: ayak izi zemin mi, kopru ucu yol mu (n315/avlu_zemin_h10d.json en_iyi_oteleme)"
 }

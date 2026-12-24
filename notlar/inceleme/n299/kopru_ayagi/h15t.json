@@ -11,6 +11,16 @@
   586
  ],
  "resim": "1_resim.png (avlu)",
- "etiket": "yeni resimde",
- "guven": "yuksek"
+ "etiket": "yeni resimde; N315 yeni F olculdu",
+ "guven": "yuksek",
+ "n315_kolC_yeni_F_dunya": [
+  2184,
+  641
+ ],
+ "n315_kolC_yeni_F_E_tuval": [
+  1198.9,
+  559.2
+ ],
+ "n315_yeni_F_ile_kapi_esigi_mesafe_px": 64.6,
+ "n315_yorum": "kopru_ayagi_resim_px = boyali yolun/kapi esiginin GORUNEN ucu (resim olgusu, degismedi); kol C yeni F (kale ayak izi zemine) bu ucun 65 px (E tuval) uzaginda: >15 px N298 toleransi, kopru ayagi yolun boyali ucuna OTURMUYOR; karar: ayak izi zemin mi, kopru ucu yol mu (n315/avlu_zemin_h15t.json en_iyi_oteleme)"
 }
