@@ -1,0 +1,20 @@
+Create ONE game asset: an EMPTY castle courtyard (low outer stone wall + paved floor), painted fantasy illustration, high top-down 3/4 view, on a FULLY TRANSPARENT background. The game engine later places an existing castle sprite inside it, so shape and position must match the guide exactly.
+
+INPUTS
+- Image 1 (1_avlu_hatti.png, 1536x1024): the exact layout to paint over. BLUE band = the outer wall (light blue = nearer front wall seen from outside, dark blue = rear wall seen from inside), white line = top of the wall, SAND colour = the paved courtyard floor, two ORANGE posts = the two pillars of the entrance opening. Grey = nothing, transparent.
+- Image 2 (2_yerlesim.png, 1536x1024): the same layout with the castle shown as a ghost, only so you understand the scale, the perspective, the light and how the wall wraps around the castle. DO NOT paint the castle or its bridge.
+- Image 3 (3_duvar_dokusu.png): style reference for the wall: stone blocks, coping stones, pillars with golden pyramid caps, blue banners with a golden fleur-de-lis, moss, paving stones. Copy this material, detail level and brushwork, NOT its outline shape.
+
+PAINT
+1. WALL: one continuous low stone wall that follows the BLUE band exactly: same position, same smooth rounded outline, same height all the way round. No notch, no inward bend, no break, no step. Its only gap is the entrance between the two ORANGE posts at the lower left. Front part: outer stone face with coping on top. Rear part: inner stone face with coping on top.
+2. PILLARS: one sturdy square pillar with a golden pyramid cap exactly at each ORANGE post, slightly taller than the wall. Along the rest of the wall 7 to 9 smaller pillars at even distances, a little higher than the wall. Between them on the front face 4 or 5 blue banners with the golden fleur-de-lis.
+3. ENTRANCE: completely OPEN, nothing in it: no door, no gate, no bars, no arch, no beam above it, no steps, no bridge.
+4. FLOOR: weathered irregular paving stones over the whole SAND area, moss in the joints, slightly darker along the foot of the wall. The floor is EMPTY.
+5. GROUND EDGE: along the outer foot of the wall only a thin irregular strip (10 to 25 px) of small stones and moss that ends in a ragged edge, so that it can sit on grass, snow, mud or rock. No wide lawn, no cast shadow on the background.
+LIGHT: soft neutral daylight from the upper left, the same as on the ghost castle; warm grey stone, no coloured light, no sunset glow, no snow.
+
+OUTPUT: exactly 1536x1024 px, one PNG with real alpha transparency, the whole wall inside the frame, same position and scale as Image 1.
+
+FORBIDDEN: castle, keep, towers, houses, tents, crates, trees, people, animals, fire, text, numbers, logos; any blue or orange guide colour left over (the banners are painted cloth); grey, white or checkerboard background; a heart-shaped, dented or square outline; moving, rotating, cropping or rescaling the layout.
+
+OUTPUT FILE NAME: avlu_normal.png
