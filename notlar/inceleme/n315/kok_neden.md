@@ -10,3 +10,9 @@ SAHNE OKUMASI (844x390 dolu kule, sonra karesi; bu turda yalniz 844x390 tam boy 
 - h11t: kale mezarlik avlusunda, buyuk (G1100), kopru kapida; zemin dolu; kapi sol altta demir kapi gorunuyor; 10 kule dolu. Dalga on izleme kartinin altinda sur kosesi gorunuyor (N310 konusu).
 - h15t: kale G1040 avluda, patika kapi kemerine kesintisiz ulasiyor; zemin dolu; 12 kule dolu.
 - Madde 4/5/6: n303 yeniden kosuldu (asagida); madde 4 F icin kol A yeniden olcum yapacak.
+
+## h04d (N314+N315)
+SAHNE OKUMASI (844x390): kale G880 (844x390'da calisma-ani olcegi 849) avlunun sol yarisinda kapi/yol girisinde, on sur kalenin onunde; sag uc ekran kenarinda kalenin kuleleri tam gorunuyor, harita disi yok; eski karede kale G600 kucuk ve avlunun %28'i. Boş zemin sagda kaliyor (zemin %74 dolu). Yuva (1868,187) G_max 1259'da sinirliyor, G_max kisitlari: avlu zemini sag kenara dayali + ust duvar; ekran: 667x375'te G880, 1050x450'de 804.
+## Iki zemin poligonu (kol A / kol C)
+Kol A zemin poligonu daha dar (duvar tabani ile alcak sur ustu arasi). Kol C TABLO poli'siyle IoU 0.74-0.85. Mevcut yerlesim (kol C poli) kol A zemininde: h10t ic %82 dolu %73; h10d %79/%71; h04d %86/%70; h11t %92/%86; h15t %84/%75 (>=%90 sarti saglanmiyor h10t/h10d/h04d/h15t). Kol A zemini + F zemin sinirinda yeni oneriler: h10t G660 F(1985,544); h10d G800 F(2009,624); h04d G980 F(2130,504); h11t G1120 F(1965,671); h15t G1000 F(2224,568): F kapi esiginden ~100-216 br uzakta. KARAR inceleyende: (a) mevcut (kol C poli, kale buyuk, kopru kapiya yakin, gozle sahne dogru), (b) kol A zemini (daha kucuk G, F kapidan uzak).
+KOPRU AYAGI: kol A olcumu yolun boyali ucu: F'ler kapi esiginden h10t 40 px, h10d 26, h11t 52, h15t 65 (E tuval) uzakta; N298 tol 15 px asiliyor. Kale F=yol ucu imkansiz (F zemin disinda: ayak izi >=%90 icin G<300 bile bulunamadi h10t/h10d/h11t/h15t; h04d R30 ile G900 F(2245,499)).
