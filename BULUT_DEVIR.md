@@ -1,7 +1,10 @@
-# Bulut oturumu devir notu (24 Ara, inceleyen)
-Sen "calisan" hesabin bulut oturumusun. Emirler GOREVLER.md'de (en ustteki N'ler), rapor notlar/nabiz.txt (main). Gizli anahtar isteme, yazma.
-1. Oku: GOREVLER.md N338 -> N325, notlar/nabiz.txt son 60 satir, n332/sabah_kararlari.md.
-2. Ortami olc, nabiza 'BULUT HAZIR' satiri yaz: cekirdek, RAM, node, python (numpy, cv2, PIL), headless Chrome var mi, git push calisiyor mu. Tahmin yok, denenen yazilir. Chrome yoksa kare/bot isi GitHub Actions'ta (actions-kare dali).
-3. TEK SAHIP KURALI: bilgisayardaki oturum acikken ayni dala ikisi birden yazmaz. Bulut dallari 'bulut-' ile baslar. Bilgisayar 'DURAKLATILDI' ya da kapaliysa bulut son KALDIGIM YER'den devralir ve nabiza 'BULUT DEVRALDI <is>' yazar.
-4. Buluta uygun isler: istem/paket yazimi, isaretli resim, kod duzeltmesi, birim testi, birlestirme dali, inceleme. Uzun bot taramasi bilgisayarda ya da Actions'ta.
-5. Her 30 dk push + nabiz. Oturum kapanabilir: yarim is dalda dursun.
+# Bulut oturumu isi (24 Ara 17:50, inceleyen)
+Sen "calisan" hesabin bulut oturumusun. BILGISAYARDAKI OTURUM CALISIYOR: onun islerine ve dallarina yazma (n323-kold, n270-avlu, n270-avlu-olcum, n336-birlestirme, kol-telemetri, main'deki kod). Gizli anahtar isteme, yazma.
+1. Push calisiyor mu dene: 'bulut-dogrulama' dalini ac, bos olmayan kucuk bir not dosyasi it. Calismiyorsa dur ve kullaniciya tek cumleyle GitHub baglantisi eksik de.
+2. Ortami olc (cekirdek, RAM, node, python, headless Chrome var mi). Denenen yazilir, tahmin yok.
+3. TEK ISIN: n336-birlestirme dalinin main'e girmeden onceki oyun ici son dogrulamasi. Dalı OKU, degistirme.
+   - Oyunu derlenmis haliyle ac: acilis, ana ekran, 1-32 bolum, Sonsuz, Kizil Ay. Sayfa hatasi, konsol hatasi, eksik dosya, bos/siyah resim ara.
+   - h10t h10d h12t h99t h08t h05d: 844x390 ve 667x375, DSF3, dalga sirasinda kare; oyuncu gozuyle buyutup bak.
+   - Chrome yoksa GitHub Actions'taki kare akisini 'bulut-' dalindan kullan.
+4. Rapor: bulut-dogrulama dalinda notlar/inceleme/bulut/dogrulama.md + kareler. Kusur bulursan DUZELTME, yaz; duzeltmeyi bilgisayardaki oturum yapar.
+5. Her 30 dk push. notlar/nabiz.txt'ye (main) 'BULUT ...' satiri ekle: basladi, bitti, bulgu sayisi. main'e baska hicbir sey yazma.
