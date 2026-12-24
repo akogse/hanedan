@@ -757,3 +757,4 @@
 24.12 04:02 | ON HAZIRLIK h08d v2 (takim): F (1197,633)->(1386,670), takim G946; 12 yuva; yol_duzeni_h08d.json+patch OK; n303 yama-kopyasiyla 8/8. Siradaki h05d
 24.12 04:04 | ON HAZIRLIK h05d v2 (takim): F (1182,491)->(1003,606), takim G946; 10 yuva (4 yeni); yama OK; n303 7/8 (madde4 dE 29.7 F'deki dikili tas, resim sonrasi). Siradaki h08t
 24.12 04:05 | ON HAZIRLIK h08t v2 (takim): F -> (1408,610), takim G946; 10 yuva; yama OK; n303 8/8. Siradaki h11d
+24.12 04:07 | ON HAZIRLIK h11d v2 (takim): F -> (1288,760), takim G946; 10 yuva; yama OK; n303 7/8 (madde4 dE 15.8 kemer ayagi, resim sonrasi). 5 harita v2 tamam: h16d h08d h05d h08t h11d. Siradaki: h12t/h14d yol duzeni (madde1)
