@@ -1,0 +1,6 @@
+anahtarlar: stage10_tam stage4_donus 
+--- n315_kilit (kale ayak izi boyali zemin)
+stage10_tam: G780 ic %90 dolu %69; F-zemin siniri 14 br, F-kapi 59 br -> TEMIZ
+stage4_donus: G880 ic %90 dolu %74; F-zemin siniri 9 br, F-kapi 84 br -> TEMIZ
+--- avlu_kilit
+avlu kilidi: 8 harita, 0 bulgu
