@@ -15,3 +15,4 @@ KARAR (calisan): h09d 9 plaka yola/halka/bant/yigilma temiz, G4,G7,G8,G9 lav/ucu
 KARAR (calisan): h12t yuvalar G1 (230,520) G2 (380,630) G3 (950,900) HUD (portre/dugme/rozet/alt kenar) 3 ekranda temiz (n335_hud_test gercek HUD kutulari); 'do not touch the top edge' silindi.
 KARAR (calisan): h09d G2 (1306,829)->(1350,880): kule silueti halka kopru kemerinden uzaklasti, yigilma/yola/HUD temiz.
 KARAR (calisan): h11t_e G3 tam kale dikdortgeni icinde kaldigi icin (950,330)'a tasindi; her iki halka cizildi.
+N335 h13d: F (1587,676) (G946, iki kol tek yola birlesir); alt giris m1 194 br istisna (G10 kahraman HUD cercevesi). h03t: E tabanli paket; sari kutuda kaya/selale KALIR. n318_paket 3:2 disi resim icin IH destegi, n303 m8 tuval hizalama (esik ayni).

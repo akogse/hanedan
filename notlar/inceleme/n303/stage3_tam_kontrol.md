@@ -1,0 +1,12 @@
+# N303 kontrol: stage3_tam (yuva deneme: teslim/tek/h03t_onhazirlik/yuva_dunya.json)
+
+| madde | durum | neden |
+|---|---|---|
+| 1. plakalar (N280) | YESIL | plaka 12, kapsama min %6.4 ort %10.8, korumasiz 0, yigilma 0 |
+| 2. SERT+UYARI (N300) | YESIL | SERT 0; UYARI 0 |
+| 3. avlu + hayalet kilidi (N299) | YESIL | avlu bagli degil (kapsam disi); hayalet kilidi uygulanmaz |
+| 4. kopru ayagi (N298) | YESIL | F=(1072,619) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h03t.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 10.1 (esik 12; resim kirpmasi, kale sprite yok) |
+| 5. bant + HUD (N260/N257) | YESIL | B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.635, '667x375': 0.522, '1050x450': 0.685}) |
+| 6. G8h | YESIL | iki kol arasinda bos yuva yeri yok |
+| 7. E kenar uzatma | YESIL | E bagli: 3:2, genis_resim 399.4; e_sablon_kok stage3_tam ATLA None KAYNAK YOK: gelen/ icinde onayli resim yok; TABLO asset onayli kabul edildi (kok dogrulanamaz) |
+| 8. istek/isaretli resim + istem.txt | YESIL | [ko10/teslim/tek/h03t_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 2660, 'mavi': 5705, 'sari': 7749, 'turuncu': 1661}, kirmizi X 4 (hepsi eslesti + doldur), FORBIDDEN en sonda |
