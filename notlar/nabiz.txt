@@ -921,3 +921,4 @@
 24.12 15:47 | yeni N yok; bellek %64. KOL D boru rozeti kareleri bitti (ff2accf9), KOL B H1 regresyon ilerliyor (bolum 25 civari)
 24.12 15:56 | KOL D: kale boyu duzeltmesi DOGRULANDI (uc kirmizi 69->36, taban 49; tabandaki 21 satir da bu kusurmus). Kalan 8 satir: denetim takim haritalarini tanimiyor (KARAR SENDE: avlu gibi ayri tutulsun mu). h24: yol kale duvarina variyor. N336 boru rozeti ortusme 0, adim 0,96-1,04. h11t yol botu olculuyor
 24.12 16:06 | H1 REGRESYON TEMIZ: n323-kold 499d5fbb 1-32+Sonsuz+KizilAy pageerror/konsol/HATA paneli 0, kare max 40ms; rapor kol-telemetri notlar/inceleme/h1_regresyon.md
+24.12 16:06 | KOL B H1 regresyon BITTI (aff611e3 h1_regresyon.md): 1-32+Sonsuz+Kizil Ay pageerror/konsol/HATA 0; 27 ve 31 yalniz denge notu; 99->199 ardisik acilista 1 kez renderer cokmesi (bellek suphesi, tekrarlanmadi). Simdi H2 dusuk cihaz
