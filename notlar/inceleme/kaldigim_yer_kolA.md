@@ -22,3 +22,8 @@ Not: PNG ara dosyalari scratchpad'de (n312/n315 *_e_tam.png), commit'e yalniz we
 ## Gece guncelleme (kol A)
 - Tamam/push: istisna_talepleri.md (h12t m1, h14d m10, h08t m1); h16d (BONES UNDER PLATES), h11d (RUINS UNDER PLATES), h08t (G8/G9/G10 yeniden), h09d (yeni paket F 1303,572 G946, 9 yuva, 8/8).
 - Siradaki: h99 (spec/paket yok; 24 yuva ust sira bant sorunu, plaka azaltma onayi gerekir), h13t/h13d madde 8 yeniden, paketsiz 6 harita (kol C uretim_listesi bekleniyor).
+
+## N334 (goz kusurlu bulgusu) durumu
+- Yapildi + push: h12t (10 plaka, 2x kirpim temiz, m1 istisna), h16d (9 plaka, zemin skoru, m1/m4/m6 kirmizi+istisna). Araclar: n334_kirp.py (her plakaya 2x kirpim montaji), n334_zemin.py (kemik/kaya/lav doku skoru), n330_ara.py N334_ZEMIN=<stage_key> env (zemin dokulu plakayi ihlal sayar; esik N334_DOKU, varsayilan 0.12: cali/funda haritalarinda (h05d) fazla siki, 0.30 dene).
+- Siradaki: h05d (G11 yolda, G10 dikili tas, G8 kayalik; yol kalenin sol kulesini siyiriyor: yol F'ye onden gelmeli), h08d (G11 rihtim/deniz, G5/G12 yola degiyor, alt kol yol verisi boyali yoldan ~30 px yukari, halka ici direk/gemi), h14d (yol-kopru ayagi yakinligi olc), h09d (lav/ucurum plakalari: ara 3 plaka coz(e)medi; halka lav nehri ustunde: F/kale baska zemine), h08t, h11d (yuvalar harabe disina, F~(930,730) dene, sol kenar yol %51), h99t (ust kol yolu halka disindan), istemlerde sol kenar yol yuzdeleri (h05d 78, h08t 78, h11d 51) + KEEP BARE listesine lav/kopru/kemer/cit/ates/agac ekle + FORBIDDEN 'except the stretch in job 3'.
+- h11t: orijinal tabanli taslak pushlandi (7f6bfd0b), goz bekler; h13t/h13d/h12d/h16t/h05t/h06t/h06d/h03t baslanmadi.
