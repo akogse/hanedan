@@ -10,3 +10,4 @@ KARAR (calisan): h08d 9 plaka (G11/G12 cikti), zemin turu kurali N335 ile istemd
 KARAR (calisan): h14d yol sonu isaretli resimde SARI cizgi (yol_cizgi) ile gosterildi, istemde legend + ROAD END metni; m8 yesil.
 KARAR (calisan): h99t ust kol yolu halka disindan (x~1100-1178) alt yola birlesir, yeni yol istemde 4. is; 9 plaka; kilic/sancak COVER cumlesi tum G1-G9.
 KARAR (calisan): h08t plakalar G1 (460,640) ve G6 (200,600) yola>=30 icin tasindi, 9 plakaya COVER cumlesi (ates/cit/krater), olu yol+cit REMOVE (3 X) eklendi.
+KARAR (calisan): h11d plakalar ayni (geometri temiz), harabe/agac tacindaki G4-G8 icin COVER cumlesi (5 plaka; sinir 4'u 1 asiyor: sol uc agac+bant nedeniyle yer degistirilemedi); m4 dE 15.8 yol sonu zemini istemde.
