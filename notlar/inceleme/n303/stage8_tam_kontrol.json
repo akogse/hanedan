@@ -1,0 +1,76 @@
+{
+ "harita": "stage8_tam",
+ "yuva_override": "teslim/tek/h08t_onhazirlik/yuva_dunya.json",
+ "maddeler": {
+  "1": {
+   "ad": "plakalar (N280)",
+   "durum": "KIRMIZI",
+   "neden": "korumasiz yol parcasi (-90,934)->(188,895): 384 br, ekran ici ~259 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); bilgi: yedekli/ortusen aday [1, 2, 3, 4, 5, 7, 9, 10] (kirmizi sayilmaz)",
+   "olcum": {
+    "yuva": 10,
+    "kapsama_min": 7.0,
+    "kapsama_ort": 23.4
+   }
+  },
+  "2": {
+   "ad": "SERT+UYARI (N300)",
+   "durum": "YESIL",
+   "neden": "SERT 0; UYARI 0",
+   "sert": [],
+   "uyari": []
+  },
+  "3": {
+   "ad": "avlu + hayalet kilidi (N299)",
+   "durum": "YESIL",
+   "neden": "avlu bagli degil (kapsam disi); hayalet kilidi uygulanmaz"
+  },
+  "4": {
+   "ad": "kopru ayagi (N298)",
+   "durum": "YESIL",
+   "neden": "F=(939,567) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h08t.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 0.9 (esik 12; resim kirpmasi, kale sprite yok)"
+  },
+  "5": {
+   "ad": "bant + HUD (N260/N257)",
+   "durum": "YESIL",
+   "neden": "B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.812, '667x375': 0.834, '1050x450': 0.875})",
+   "olcum": {
+    "844x390": {
+     "z0": 0.812,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 935,
+     "band": 1010
+    },
+    "667x375": {
+     "z0": 0.834,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 935,
+     "band": 984
+    },
+    "1050x450": {
+     "z0": 0.875,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 935,
+     "band": 937
+    }
+   }
+  },
+  "6": {
+   "ad": "G8h",
+   "durum": "YESIL",
+   "neden": "iki kol arasinda bos yuva yeri yok"
+  },
+  "7": {
+   "ad": "E kenar uzatma",
+   "durum": "YESIL",
+   "neden": "E ayni istemde (ZIP ONCESI modu): EXTEND THE FRAME + 1_sablon + 2_kenar_referansi var; SIFT kok assert GECTI: oran 0.991 olcek 0.7832 (beklenen 0.783) kayma [165.9, 110.9]; genis_resim/3:2 kontrolu RESIM SONRASI (--e-modu=sonra)"
+  },
+  "8": {
+   "ad": "istek/isaretli resim + istem.txt",
+   "durum": "YESIL",
+   "neden": "[ko10/teslim/tek/h08t_onhazirlik] YESIL: istem 5 bolum, renk katmanlari {'mavi': 8173, 'turuncu': 2388}, kirmizi X 0 (hepsi eslesti + doldur), FORBIDDEN en sonda"
+  }
+ }
+}

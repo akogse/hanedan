@@ -18,3 +18,7 @@ Not: PNG ara dosyalari scratchpad'de (n312/n315 *_e_tam.png), commit'e yalniz we
 - Yeni araclar: n330_onizleme.py (takim+dolu kule siluet onizleme n330/<h>_onizleme.jpg + kural olcumu), n330_kural.py, n330_ara.py/n330_ekle.py (yuva kaydirma/ekleme), n330_dogus.py (dogus noktasi kadraj), n327_ekle.py, kol C araclari guncel (n303 madde 9/10, --takim).
 - Onizleme+push: h14d (kale 90+ px asagi, F (1423,707), REMOVE OLD ROAD kalkti, ust dogus (1070,-20), alt (918,1195)), h12t (G11 (1310,870), dogus orijinal (390,-22); madde 1 KIRMIZI 224 br), h16d (degismedi, bone sorunu acik), h11d (9 yuva, harabe yakini plakalar), h05d (kale sag duzluk F (1443,606) G916, 11 yuva, 8/8), h08d (G8 cikti, 12 yuva, 8/8).
 - Acik: h16d G3/G8/G9/G10 kemik (g8h+kapsama ile catisiyor), h08t, h09d, h99; h12t/h14d giris koridoru-madde 1 vs madde 10 vs bant catismasi (istisna gerekir).
+
+## Gece guncelleme (kol A)
+- Tamam/push: istisna_talepleri.md (h12t m1, h14d m10, h08t m1); h16d (BONES UNDER PLATES), h11d (RUINS UNDER PLATES), h08t (G8/G9/G10 yeniden), h09d (yeni paket F 1303,572 G946, 9 yuva, 8/8).
+- Siradaki: h99 (spec/paket yok; 24 yuva ust sira bant sorunu, plaka azaltma onayi gerekir), h13t/h13d madde 8 yeniden, paketsiz 6 harita (kol C uretim_listesi bekleniyor).
