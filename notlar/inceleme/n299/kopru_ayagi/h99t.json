@@ -1,0 +1,16 @@
+{
+ "harita": "stage99_tam",
+ "kopru_ayagi_resim_px": [
+  924,
+  631
+ ],
+ "tolerans_px": 15,
+ "yontem": "N318: eski resimde 2.4x kirpimla gozle olculdu (boyali asset yok); iki yol V ucunda birlesip bitiyor; ankraj (1261,543) uyumlu | v2 (N329): F kaydirildi, takim halkasi | v2 (N329): F kaydirildi, takim | v2 (N329): F kaydirildi, takim halkasi",
+ "tablo_yol_sonu_px": [
+  924,
+  631
+ ],
+ "resim": "assets/tablo_stage99_tam",
+ "etiket": "eski resimde",
+ "guven": "yuksek"
+}
