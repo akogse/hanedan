@@ -12,24 +12,23 @@ x0, y0 = inv(0, 0); x1, y1 = inv(1536, 1024); lim = (x0, y0, x1, y1)
 def yeni_yol(p, F, cut=0):
     k = [q for q in p if q[0] < F[0] - 1]; return np.array(k + [F])
 res = []
-RV = []
-for a_, b_ in zip(paths[0][:-1], paths[0][1:]):
-    if a_[0] > 600 and b_[0] < F0[0] + 1:
-        n_ = max(1, int(np.hypot(*(b_ - a_)) // 30)); RV += [a_ + (b_ - a_) * t / n_ for t in range(n_)]
-for Fq in RV:
-    for sd in ((0, 0),):
-        dx, dy = Fq[0] - F0[0], Fq[1] - F0[1]; F = Fq.copy()
+def yeni_yol2(p, F):
+    j = int(np.argmin(np.hypot(*(p[:-1] - F).T))); return np.vstack([p[:j + 1], F]), float(np.hypot(*(p[j] - F)))
+for dx in range(-800, 101, 30):
+    for dy in range(-400, 401, 30):
+        F = F0 + np.array([dx, dy], float)
         if not (lim[0] < F[0] < lim[2] and lim[1] < F[1] < lim[3]): continue
-        P2 = [yeni_yol(p, F) for p in paths]
-        vv = dict(v); 
-        scr = []
+        P2 = []; dist = 0
+        for p in paths:
+            q, dd_ = yeni_yol2(p, F); P2.append(q); dist = max(dist, dd_)
+        if dist > 130: continue
+        scr = []; ok = True
         for ad, w, h in BM.SC:
             W = 1080.0 * w / h
             try: a = BM.acilis(v['tb'], spots, tuple(F), v['alan'], W, 1080.0)
-            except Exception as e: a = None
-            if a is None: scr = None; break
+            except Exception: ok = False; break
             scr.append((ad, W, a['vl'], a['vt'], a['z0r']))
-        if scr is None: continue
+        if not ok: continue
         for G in (946, 920, 900):
             if G < GMIN: continue
             H = T5.halka(F, G); top = H.copy(); top[:, 1] -= T5.HW / 1200 * G; allp = np.vstack([H, top]); neden = None
@@ -48,6 +47,6 @@ for Fq in RV:
                     if ins: neden = 'yol'; break
             if neden is None:
                 keep = [sp for sp in spots if not (T5.ic(H, [sp])[0] or np.hypot(*(H - np.array(sp)).T).min() < 70)]
-                res.append((G, len(keep), dx, dy, math.hypot(dx, dy))); break
+                res.append((G, len(keep), int(F[0]), int(F[1]), round(dist), round(math.hypot(dx, dy)))); break
 os.chdir(cw)
-res.sort(key=lambda r: (-r[0], -r[1], r[4])); print(key, 'aday', len(res)); print(res[:8])
+res.sort(key=lambda r: (-r[0], -r[1], r[4], r[5])); print(key, 'aday', len(res)); print(res[:8])
