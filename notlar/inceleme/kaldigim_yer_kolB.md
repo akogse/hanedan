@@ -7,6 +7,6 @@ BITTI
 - N301 h10t: dengeli en az 5 (zirhli <=2). N307/N308/N311/N312 bot telemetrileri kol C'ye verildi (n300b_tel/).
 YARIM
 - N301 min kule taramasi (araclar/n301_tara.py, scratchpad k5/n301_hepsi.sh): 16/32 bolum bitti (tablo notlar/inceleme/n301/min_kule.md, YONTEM.md). Devam: sh scratchpad/k5/n301_hepsi.sh (biten bolumleri atlar). Kalan bolumler: 15-17,19-20? (tabloya bak: biten = b*_sonuc.json icinde min_normal olanlar).
-- N316 (1)(2): 33 harita x 2 ekran bos+dolu cekildi (a025586c ayni agac); tarama.md yazildi (notlar/inceleme/n316/tarama.md). h16d/h99 yeniden cekim sonrasi gozden gecirilecek; sonra nabiz N316 KARELER HAZIR (1)(2). N301: 16/32 bolum bitti, devam: sh scratchpad/k5/n301_hepsi.sh.
+- N316 (1)(2): 33 harita x 2 ekran bos+dolu cekildi (a025586c ayni agac); tarama.md yazildi (notlar/inceleme/n316/tarama.md). h16d/h99 yeniden cekim sonrasi gozden gecirilecek; sonra nabiz N316 KARELER HAZIR (1)(2). N301: 18/32 bolum bitti (kol D kilidi alinca bekliyor; otomatik devam: sh scratchpad/k5/n301_hepsi.sh, yeni blok RAM<75).
 SIRADAKI
 - N316 bloklari bitince tarama.md yaz + nabiz "N316 KARELER HAZIR (1)(2)"; sonra N301 taramasini surdur; gece 32 bolum n302/OZET.md.
