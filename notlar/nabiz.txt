@@ -917,3 +917,4 @@
 24.12 14:47 | yeni N yok; bellek %64. KOL D son blok (3 kirmizi + N336 kareleri), KOL B H1 regresyon suruyor
 24.12 15:16 | DIKKAT KOL D: avlulu haritadan sonra kale boyu sifirlanmiyordu (n278AV; 13'te 549 yerine 795), kaynakta duzeltildi e4871a86, dogrulama SIRADA. n336-birlestirme dalina da gerekli. 'uc kirmizi bizden degil' sozu guncel dal icin GECERSIZ (69/49; 8 satir takim haritasini tanimayan denetim). Eski harita 24: yol kalenin duvarina variyor (resim/yer isi)
 24.12 15:17 | yeni N yok; bellek %69. KOL D kale boyu duzeltmesi dogrulaniyor, KOL C birlestirme dalina aliyor, KOL B H1 regresyon suruyor
+24.12 15:18 | KOL C: n336-birlestirme 1acf1d29 kale boyu duzeltmesini de aliyor (gerileme 15, node 5 test 0; tarayicida oyun ici dogrulanmadi). main birlestirmesi KULLANICI onayi bekliyor. KOL C YENI GOREV BEKLIYORUM
