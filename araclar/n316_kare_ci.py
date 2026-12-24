@@ -71,8 +71,12 @@ with sync_playwright() as p:
                     D[:int(h * 0.12)] = 0; D[int(h * 0.82):] = 0   # ust/alt HUD bandi disarida
                     for _ in range(2):
                         D = (D + np.roll(D, 1, 0) + np.roll(D, -1, 0) + np.roll(D, 1, 1) + np.roll(D, -1, 1)) / 5
+                    Lm = A.mean(axis=2); dy_ = np.abs(np.diff(Lm, axis=0))[:, int(w * 0.15):int(w * 0.85)].mean(axis=1); lo, hi = int(h * 0.15), int(h * 0.82)
+                    yr = int(np.argmax(dy_[lo:hi])) + lo; med = float(np.median(dy_[lo:hi])) + 1e-6
+                    Dp = D[:, int(w * 0.15):int(w * 0.85)].mean(axis=1); dd_ = np.abs(np.diff(Dp)); yv = int(np.argmax(dd_[lo:hi])) + lo
+                    yat = {'kare_yatay_y': yr, 'kare_yatay_oran': round(float(dy_[yr] / med), 1), 'fark_yatay_y': yv, 'fark_yatay_g': round(float(dd_[yv]), 2)}
                     gy, gx = np.gradient(D); M = np.hypot(gx, gy); my, mx = np.unravel_index(np.argmax(M), M.shape)
-                    r['sis'] = {'video_var': bool(pg.evaluate("()=>!!window.__game.scene.getScene('Battle').tabloVideoObj")), 'fark_ort': round(float(D.mean()), 2), 'fark_maks': round(float(D.max()), 1), 'kenar_maks': round(float(M.max()), 2), 'kenar_yer': [int(mx), int(my)], 'kenar_p99': round(float(np.percentile(M, 99.9)), 2)}
+                    r['sis'] = {'video_var': bool(pg.evaluate("()=>!!window.__game.scene.getScene('Battle').tabloVideoObj")), 'fark_ort': round(float(D.mean()), 2), 'fark_maks': round(float(D.max()), 1), 'kenar_maks': round(float(M.max()), 2), 'kenar_yer': [int(mx), int(my)], 'kenar_p99': round(float(np.percentile(M, 99.9)), 2), **yat}
                     Image.fromarray(np.clip(D * 2, 0, 255).astype('uint8')).save(os.path.join(OUT, ad + '_videofark.jpg'), quality=85)
                     pg.screenshot(path=os.path.join(OUT, ad + '_bos.jpg'), type='jpeg', quality=85)
                     r['hata'] = errs[:3]; br.close(); R[ad] = r; json.dump(R, open(os.path.join(OUT, 'kare.json'), 'w'), indent=1); print(ad, json.dumps(r['sis']), flush=True); continue
