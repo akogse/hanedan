@@ -3,7 +3,8 @@ import sys, os, json, subprocess
 SP = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); KO = os.path.join(SP, 'ko10'); YD = os.path.join(SP, 'yd'); key, h, S = sys.argv[1:4]
 J_EK = open(os.path.join(YD, 'ek_%s.txt' % h), encoding='utf-8').read() if os.path.exists(os.path.join(YD, 'ek_%s.txt' % h)) else ''
 K = [[float(a) for a in s.split(',')] for s in S.split(';')]; o = json.load(open(os.path.join(YD, 'yol_%s.json' % h))); F = o['castle']
-sp = json.load(open(os.path.join(YD, 'spec_%s.json' % h))); Fp = [round(F[0] * 2 / 3), round((F[1] + 240) * 2 / 3)]; J = o['paths'][0][-2]; Jp = [round(J[0] * 2 / 3), round((J[1] + 240) * 2 / 3)]
+sp = json.load(open(os.path.join(YD, 'spec_%s.json' % h))); sys.path.insert(0, SP + '/t270/araclar'); _cw = os.getcwd(); os.chdir(SP + '/t270'); import e_paketi_uret as _E, duzeltme2_genel as _D; _tb = _E.tablo()['harita_' + key]; _k, _Gx, _Gy, _Gw, _s = _D.geom(_tb, 1536); os.chdir(_cw)
+Fp = [round((F[0] - _Gx) * _s), round((F[1] - _Gy) * _s)]; J = o['paths'][0][-2]; Jp = [round((J[0] - _Gx) * _s), round((J[1] - _Gy) * _s)]
 sp['yuva_dunya'] = K; sp['F'] = Fp; sp['F_kutu'] = [Fp[0] - 80, Fp[1] - 40, Fp[0] + 80, Fp[1] + 40]; sp['takim'] = 'notlar/inceleme/n328/%s_takim.json' % key
 for k in ('kirmizi_xler', 'kirmizi_cizgi', 'kirmizi_acik', 'rem_par', 'ek_is'): sp.pop(k, None)
 sp['njob'] = 'three'; sp['legend_ek'] = '; thin BLUE outline labelled KEEP BARE FLAT GROUND = the ground where the game will place the castle with its courtyard'
