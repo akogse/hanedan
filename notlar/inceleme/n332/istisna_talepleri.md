@@ -18,3 +18,5 @@
 - Madde 6: iki kol arasi sagda (1459,807..855) bos yuva yeri 15 aday; oraya konan plaka (1470,839) kule kopru/kapi alanini ortuyor (madde 9). Alternatif (a): F'yi sola/yukari almak; (b) yok.
 - Madde 4: dE 17.4 (esik 12): F cayirlik zeminde, yol ile zemin dokusu farkli; istemdeki tas gecis boyatilir.
 - G11 (740,690) iki kol arasinda yola 11 px (g8h icin tutuldu).
+
+## h12t (N334 guncel): madde 1 KIRMIZI: alt kol korumasiz (-90,1076)->(167,1010) 368 br, ekran ici ~239 br (esik 150/G8a 270). Plakalar yeniden yerlesti (G1 G4 G5 G9 G10 G11 yola/kule ihlali giderildi; G10 cikarildi: (80..150,850..990) adaylari yola -26 px / bant tasmasi / SERT). Ust kol artik korunuyor.
