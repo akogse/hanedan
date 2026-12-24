@@ -13843,6 +13843,12 @@ var N270AVLU = { kapali: new URLSearchParams(location.search).get("avlu") === "0
 // BB = takimin opak siniri (G orani, KF ile ayni eksen): ekran kiskaci kaleyi degil butun takimi sigdirir. taban = on surun kopru yanindaki taban y'si (tuval): derinlik sirasi.
 // N330: isik huzmesi + genel isik katmani genis resmin tamamina yayilir (E tuvalde kadrajda dik kose ve y=0 cizgisi vardi). ?isik_fix=0 hepsinde, TABLO.isikEski: 1 yalniz o haritada eski yerlesime doner
 var ISIKFIX = new URLSearchParams(location.search).get("isik_fix") !== "0";
+// dar resimli haritada kadraj resmin disina tasar (ust/yan dolgu): isik katmani en az E tuvali kadar yer kaplar
+var isikAlan = (G) => {
+  let x = Math.min(G.x, -687.375),
+    y = Math.min(G.y, -698.25);
+  return { x, y, w: Math.max(G.x + G.w, 2991.375) - x, h: Math.max(G.y + G.h, 1754.25) - y };
+};
 var AVLUTAKIM = {
   acik: new URLSearchParams(location.search).get("avlutakim") === "1",
   tw: 1536, th: 1024, s: 0.76, ox: 262, oy: 14, kg: 1200, taban: 872,
@@ -23783,8 +23789,8 @@ class Rs extends Phaser.Scene {
     if (this.textures.exists("isik_huzmesi")) {
       // huzmenin ust ve sol kenari parlaktir: genis resimde (E tuval) resmin kosesinden baslar, kenar kadrajin icinde dik kose olarak gorunmez
       let yeni = G.tablo && ISIKFIX && !this.stage.tablo?.isikEski,
-        hx = yeni ? Math.min(-160, G.x) : -160,
-        hy = yeni ? Math.min(-300, G.y) : -300,
+        hx = yeni ? isikAlan(G).x : -160,
+        hy = yeni ? isikAlan(G).y : -300,
         h = this.add.image(hx, hy, "isik_huzmesi").setOrigin(0).setBlendMode(Phaser.BlendModes.ADD).setDepth(4300).setAlpha(0.3);
       h.setDisplaySize(re * 0.85 - 160 - hx, (re * 0.85 - 160 - hx) * 0.667);
       this.tweens.add({ targets: h, alpha: 0.14, duration: 5200, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
@@ -24253,7 +24259,7 @@ class Rs extends Phaser.Scene {
       (d.push({ x: g, y: p }), C(this, g, p, R, u ? 0.85 + n() * 0.3 : 0.8 + n() * 0.45).setDepth(p));
     }
     // tek tabloda isik katmani resmin tamamina yayilir (yalniz 0,0..re,ue kaplayinca genis resimde y=0'da duz cizgi gorunuyordu)
-    let IG = this.genis?.tablo && ISIKFIX && !this.stage.tablo?.isikEski ? this.genis : { x: 0, y: 0, w: re, h: ue };
+    let IG = this.genis?.tablo && ISIKFIX && !this.stage.tablo?.isikEski ? isikAlan(this.genis) : { x: 0, y: 0, w: re, h: ue };
     this.add
       .image(IG.x, IG.y, "isik")
       .setOrigin(0)

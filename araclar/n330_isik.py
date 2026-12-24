@@ -5,9 +5,9 @@ sys.path.insert(0, 'C:/Users/User/AppData/Local/Temp/claude/s/046920413632/scrat
 import lib; from lib import *; from PIL import Image; import numpy as np
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PORT = '8843'; OUT = sys.argv[2]; os.makedirs(OUT, exist_ok=True); jp = os.path.join(OUT, 'isik.json'); R = json.load(open(jp)) if os.path.exists(jp) else {}
 srv = subprocess.Popen([sys.executable, '-X', 'utf8', '-E', '-m', 'http.server', PORT, '--bind', '127.0.0.1'], cwd=KOK, stdout=-3, stderr=-3); time.sleep(1.5)
-YER = """(eski)=>{const b=window.__game.scene.getScene('Battle'),G=b.genis,L=b.children.list,h=L.find(o=>o.texture?.key==='isik_huzmesi'&&o.depth===4300&&o.originX===0),i=L.find(o=>o.texture?.key==='isik'&&o.depth===4400);b.scene.pause();
+YER = """(eski)=>{const b=window.__game.scene.getScene('Battle'),G=isikAlan(b.genis),L=b.children.list,h=L.find(o=>o.texture?.key==='isik_huzmesi'&&o.depth===4300&&o.originX===0),i=L.find(o=>o.texture?.key==='isik'&&o.depth===4400);b.scene.pause();
 const o={bulundu:[!!h,!!i],oyunda:[h&&[Math.round(h.x),Math.round(h.y)],i&&[Math.round(i.x),Math.round(i.y)]],G:[G.x,G.y,G.w,G.h].map(Math.round)};
-if(h){h.setAlpha(.3);const x=eski?-160:Math.min(-160,G.x),y=eski?-300:Math.min(-300,G.y),w=re*.85-160-x;h.setPosition(x,y).setDisplaySize(w,w*.667)} if(i)eski?i.setPosition(0,0).setDisplaySize(re,ue):i.setPosition(G.x,G.y).setDisplaySize(G.w,G.h);return o}"""
+if(h){h.setAlpha(.3);const x=eski?-160:G.x,y=eski?-300:G.y,w=re*.85-160-x;h.setPosition(x,y).setDisplaySize(w,w*.667)} if(i)eski?i.setPosition(0,0).setDisplaySize(re,ue):i.setPosition(G.x,G.y).setDisplaySize(G.w,G.h);return o}"""
 H = sys.argv[1].split(',')
 try:
   with sync_playwright() as p:

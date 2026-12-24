@@ -32,6 +32,8 @@ try:
                     pg.screenshot(path=t, type='jpeg', quality=92); kir(t, f'{h}_{ad}.jpg')
                 r['kilit_sahne'] = 'sira kareleri elle dizilir: gizlenen figurun can cubugu ekranda kalir (oyun hatasi degil); dogal kosu ayri'
                 os.remove(t)
+            if w != 844:   # hasar karesi diger iki ekranda (goz v2: yalniz 844'te vardi)
+                pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle');b.castleHp=Math.max(1,Math.round(b.castleMax*.2));b.updateCastleDamage()}"); pg.wait_for_timeout(2500); t = os.path.join(OUT, '_t.jpg'); pg.screenshot(path=t, type='jpeg', quality=92); kir(t, f'{h}_hasar_{w}x{hh}.jpg'); os.remove(t)
             r['hata'] = errs[:3]; R[f'{w}x{hh}'] = r; print(w, hh, json.dumps(r), flush=True); json.dump(R, open(os.path.join(OUT, h + '_kare.json'), 'w'), indent=1)
         finally: br.close()
   # DOGAL KOSU (844x390): kulesiz gercek 1. dalga; konum/gorunurluk/hiz ELLENMEZ. Kareler: dusman kopruye 450 br kala, kahramanla dovus, kale agir hasar (yalniz kale cani %34'e cekilir, gecisi dusmanin kendi vurusu yapar)
