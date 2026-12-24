@@ -10,4 +10,7 @@
 ## N333 (24 Aralik 05:20)
 - h10t BAGLANDI (inceleyen onayli, kullanici tamam bekler): bayrak harita basina (TABLO.takim.acik); ?avlutakim=1 hepsi, =0 hicbiri. n333_bagli.py 0 bulgu (6 kosu), statik gerileme tabanla ayni 41.
 - h10d: takim resminde dikis giderildi (n333_h10d_dikis.py), karli hasar gecici cozumu; kareler n334/h10d_*. Takim h10d'de KAPALI, goz bekler.
-- Bekleyen: bot h10t/h10d acik+kapali 3 tohum (n334_bot.py, sonuc n334/bot_*.json); avlu_arka/on 8 KTX2 yeni kenarla yeniden uretilecek (kol C; oyun su an eski kenari yukluyor); sis_koseleri.md cakistirmasi.
+- Bot bitti (n334/bot_*.json): h10t bulgu yok; h10d'de takim acikken ucan kacak hasari 2,0 -> 5,3.
+- Avlu KTX2 yeni kenarla baglandi (7532a91e), karede temiz (H5 kapandi). H3 (cubuk) cozulmedi: -8 kapiya, +8 direge degiyor; bugunku yer kaliyor.
+- Yeni harita eklemek: TABLO satirina takim: {x, y, g, eski, tablo: {img}} (onayda acik: 1), yeni resmin (ve onde parcasinin) zt kaydi, n325_takim_test.js'te onayli liste, sonra kaynak/derle.py. Haritaya ozel kod yok; yeni haritayla DENENMEDI.
+- Bekleyen: h10d dikis bandi karari, h10d goz, tablo_stage10_donus_e dikisi (talimat bekler), A grubu yeni resimleri, sis_koseleri.md (henuz yok).

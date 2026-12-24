@@ -26878,7 +26878,16 @@ class Rs extends Phaser.Scene {
   // N334 (goz h10d): karli hasar cizimi gelene kadar GECICI: avlu takiminda hasarli kalenin ustune ayni kaliptaki karli kale yari saydam biner (kahverengi kale beyaz avluda kopuk duruyordu)
   n325Kar() {
     let k = this.castle,
-      ac = !!this.n325 && this.kaleHava === "kale_buyuk_kis" && k.texture.key.startsWith("kale_buyuk_hasar");
+      kar = !!this.n325 && this.kaleHava === "kale_buyuk_kis",
+      agir = kar && k.texture.key === "kale_buyuk_hasar" && !!k.preFX, // agir hasarda siluet farkli (yikik kuleler): bindirme saglam mazgal izi birakir; onun yerine kalenin kendi rengi soguk/acik
+      ac = kar && !agir && k.texture.key.startsWith("kale_buyuk_hasar");
+    if (agir && !k.karRenk) {
+      let d = 0.45,
+        l = [0.299 * (1 - d), 0.587 * (1 - d), 0.114 * (1 - d)],
+        sat = (i, kz, ot) => [...l.map((q, j) => (q + (i === j ? d : 0)) * kz), 0, ot];
+      (k.karRenk = k.preFX.addColorMatrix()).set([...sat(0, 1.12, 6), ...sat(1, 1.2, 10), ...sat(2, 1.34, 18), 0, 0, 0, 1, 0]);
+    }
+    if (k.karRenk) k.karRenk.active = agir;
     if (ac && !this.karUst) {
       let u = (this.karUst = this.add.image(k.x, k.y, this.kaleHava).setAlpha(0.45)),
         es = () => u.setPosition(k.x, k.y).setOrigin(k.originX, k.originY).setFlipX(k.flipX).setDisplaySize(k.displayWidth, k.displayHeight).setDepth(k.depth + 0.1);
