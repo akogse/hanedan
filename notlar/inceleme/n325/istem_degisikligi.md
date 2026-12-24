@@ -8,3 +8,9 @@ Cikarilacak paragraflar (n288_istem.py / n294_zip.py sablonundan):
 4. BRIDGE FOOT TRANSITION: kalir ama 'castle bridge or stairs will meet' yerine 'road end + plain flat empty ground beyond F' (kale takimi kodda; F = boyali yolun ucu).
 5. Is sayisi basligi ('N jobs') ve n306_norm numaralama yeniden hesaplanir.
 h16d/h08d/h08t on hazirliklari bu modele gore (avlu maddesi hic yazilmadi).
+
+## h08d / h08t yol kopuklugu (koordinator karari)
+Kod yolu belirleyici (dusman TABLO yolunda yurur); boyali resim TABLO yoluna uydurulur.
+- h08d: TABLO yol sonu (1197,633) iskele direginde; boyali yol iskeleye (1235,368) cikiyor (~268 px). Istem: 'REMOVE OLD ROAD' paragrafi (kirmizi X (1150,440) ve (1235,372), duz kaldirimla doldur) + 'BRIDGE FOOT' isi TABLO yolunu cizdirir ((1140,450) -> (1197,450) -> F (1197,633)). is sayisi 'four'. Arac: araclar/n318_paket.py (spec: kirmizi_xler, rem_par, ek_is, njob).
+- h08t: boyali yol (1195,745)'te bitiyor, TABLO yol sonu F (1212,813); turuncu kutu ikisini kapsar (1115,715)-(1275,850), istem yola tas baglanti cizdirir. Madde 4 dE 11.4/12 sinirda: resim sonrasi tekrar bakilacak.
+Diger 7 harita icin ayni kontrol: TABLO yol sonu ile boyali yol ucu arasi >40 px ise bu kalip kullanilir (h12t h09d h14d h11d h05d h99 olcumunde aranacak).
