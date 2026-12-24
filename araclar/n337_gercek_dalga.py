@@ -19,6 +19,10 @@ try:
         m = re.fullmatch(r'h(\d+)([td])', h); key = 'harita_stage%d_%s' % (int(m[1]), {'t': 'tam', 'd': 'donus'}[m[2]]); br, pg, errs = acik(p, w, y, 3)
         try:
             sid = pg.evaluate("(key)=>{for(let i=1;i<=200;i++){try{const e=bolumBul(i); if(haritaTam(e)===key) return i}catch(x){}} return null}", key); savas(pg, sid); pg.wait_for_timeout(1500); r = {}
+            if os.environ.get('N338_KULELI') == '1':   # dolu yuvali gercek dalga: kuleler ates eder, kare saniyeyle alinir (kapiya varan beklenmez)
+                pg.evaluate(KULE); pg.evaluate(KAH); pg.wait_for_timeout(3500); pg.evaluate("()=>window.__game.scene.getScene('Battle').startNextWave()")
+                for n in range(5): pg.wait_for_timeout(3500 if n else 7000); pg.screenshot(path=os.path.join(OUT, f'{h}_{et}_{w}x{y}_{n}.jpg'), type='jpeg', quality=90)
+                r['hata'] = errs[:2]; r['panel'] = pg.evaluate("()=>!!document.getElementById('hataKutu')"); R[f'{h}_{w}x{y}'] = r; print(h, w, json.dumps(r), flush=True); continue
             pg.evaluate(KAH); pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle');b.basarimSay=()=>{};b.startNextWave()/* deneme kaydinda 32 bolum 3 yildizli ama basarimlar bos: 'Ilk Zafer' paneli bu yuzden cikiyordu */;b.setSpeed?.(2)}")
             for n in range(3):
                 pg.wait_for_function(KAPIDA, timeout=120000, polling=50); pg.wait_for_timeout(120 + 260 * n); pg.screenshot(path=os.path.join(OUT, f'{h}_{et}_{w}x{y}_{n}.jpg'), type='jpeg', quality=90); pg.wait_for_timeout(1500)

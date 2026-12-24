@@ -27028,7 +27028,7 @@ class Rs extends Phaser.Scene {
         t(s.x, a, s.boss ? 130 : 90, s.hp / s.maxHp, s.boss ? 15228448 : s.elite ? 11027210 : 13379634, s.shieldHp / s.maxHp, s, tur);
       // N338 (goz h05d hafif 1): rozetler dusmanin ustunde ortali; cubuk cizilmiyorsa cubugun yerine, basin hemen ustune iner (bosta ucmasin)
       let i = s.x,
-        r = cubuklu ? a - 17 : a + 12,
+        r = cubuklu ? a - 17 : a + (s.def.id === "wolf" ? 26 : 12), // kosan kurt ayakta boyundan alcak (84 yerine 67 birim)
         n = (o, k) => rozet.push([o, k]),
         ciz = ([o, k]) => {
           // durum rozeti (görsel varsa), yoksa renkli nokta
