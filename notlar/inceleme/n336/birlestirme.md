@@ -1,0 +1,13 @@
+# N336 birlestirme (yan dal n336-birlestirme, kaynak dallardan, merge commit; main'e push YOK)
+Taban: origin/n323-kold 069fdb0c (kol D; a07fa20d YERINE: yol uzatmasi yok, yavasalama x0.75, h11t zikzag kalir). GOZ BEKLEYEN: isik 667 / dusman sirasi / zikzak (gozden gecmedi).
+## Sira ve sonuc
+1. n323-kold 069fdb0c (taban): h10t+h10d takim acik (TABLO takim.acik:1 yalniz h10t, h10d), kaide kodu (?kaide=1; h12t kaide varsayilani KAPALI), takim kodu, dusman kapi sirasi, kamera taslagi.
+2. n270-avlu (kol C: n303 m5 HUD eki, n325_tasma, harita_gruplari, notlar): temiz merge; tek catisma notlar/inceleme/n332/sabah_kararlari.md (add/add, iki taraf satirlari birlestirildi). kaynak/oyun.js + index.html otomatik birlesti.
+3. n316-kod (kamera z h05d 0.85 / h09d 0.8, ?kenar=1): temiz merge, oyun.js derlendi.
+4. n270-avlu-olcum (kol A): TAM BIRLESTIRILMEDI. Ayri soy (merge-base 6a920296; 166 commit, 1248 dosya), n323-kold ile add/add catismasi ~100+ dosyada (assets/tablo_*_onsur.webp, araclar/n270_avlu.py, n270_spec.py, n303_kontrol.py, notlar/inceleme/n270/*/avlu.json, onsur_kontrol.jpg, e_paketi_v2, __pycache__ .pyc, e_kenar_notlari_en.json). Yol-sinirli alindi: araclar/n335_hud_eval.py, n335_hud_test.py, notlar/inceleme/n335/hud_cam_*.json/hud_yuva. Karar gerekli: kol A paketleri (SP/ko10/teslim) zaten asset olarak ayri akis; tam merge icin once n323-kold ile hangi taraf asset'inin kazanacagi (onsur webp, avlu.json) kol A+kol D birlikte secmeli; ben otomatik cozmedim (ikili dosya catismasi).
+Diger catismalar: TABLO satirlari: temiz (farkli haritalar); derle.py: degismedi.
+## Gerileme sonuclari (mrg = n336-birlestirme, kb = n323-kold 069fdb0c ayni yerel kosu)
+- gerileme.py --statik: ikisi de 41 bulgu/300 kontrol, bulgu listesi AYNI (diff bos; yeni gerileme yok; kirmizilar onceden var: zemin_kucultme 20, ex_veri 4, gerileme_listesi 4 vb., harita_denetim/FileNotFound tablo_stage12_donus_e.webp 2 tarafta da).
+- node: n325_takim_test, n335_kaide_test, n335_kamera_test, n335_yol_test, n278_kale_test: ikisinde de 0 bulgu. n325_kilit 3 kurulum 0 kirmizi, --test 0 kaldi: ikisinde de ayni.
+- n303 (h10t --takim): 1 kirmizi plakalar N280 korumasiz yol parcasi 1256 br (onceden), digerleri YESIL. h10d: m1 korumasiz yol 928 br, m5 HUD kule G9 plaka G11 (n335 m5 ek, YENI kilit; gercek yuva), m9 G3 yola degiyor 0.86 (onceden). n315_kilit stage10_tam/donus TEMIZ.
+- kalite_gecidi tr 844x390 (mrg): kucuk 96, diger siniflar 0 (tasma/binisme/kenar/yuva/kesik 0). 900 s zaman asimi (rc 124) sonunda; taban kosusu sonucu asagida.
