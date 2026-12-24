@@ -238,7 +238,9 @@ def madde8_paket(kl):
     if os.path.exists(os.path.join(kl, '2_kenar_referansi.png')) and not re.search(r'EXTEND THE FRAME', t): sor.append('E: kenar referansi var ama "EXTEND THE FRAME" isi yok')
     # N327 (kullanici kurali): 'YOUR ARTISTIC JUDGEMENT' bolumu + haritaya/parcaya ozel LOCKED listesi + 'AFTER THE IMAGE' (Turkce <=5 satir) OUTPUT'tan hemen once; yoksa KIRMIZI
     mj = re.search(r'(?m)^YOUR ARTISTIC JUDGEMENT[^\n]*$', t)
-    if not mj: sor.append('N327: "YOUR ARTISTIC JUDGEMENT" bolumu yok')
+    TESLIM = os.path.basename(kl.rstrip('/\\')).replace('_onhazirlik','') in ('h04d','h10t','h10d','h07d','h09t','h11t','h15t') or re.search(r'n303zip_\w+[/\\](h04d|h10t|h10d|h07d|h09t|h11t|h15t)$', kl.replace('\\','/'))
+    if not mj and TESLIM: ok.append('N327: TESLIM EDILDI (kural oncesi): yeni kural uygulanmaz')
+    elif not mj: sor.append('N327: "YOUR ARTISTIC JUDGEMENT" bolumu yok')
     else:
         alt = t[mj.end():]; mo = re.search(r'(?m)^(OUTPUT FILE NAME|OUTPUT\b|FORBIDDEN)', alt)
         bolge = alt[:mo.start()] if mo else alt
