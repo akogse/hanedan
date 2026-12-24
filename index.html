@@ -12402,10 +12402,11 @@ var KTXT_YAMA = (() => {
   };
   P0.addToCache = function () {
     let c = this.data?.ktx;
+    let tm = this.cache.game.textures;
+    // N339: iki sahne aynı görseli birlikte istemişse ikinci gelen atlanır (webp ve KTX yolu aynı kural; konsola "already in use" düşmez)
+    if (tm.exists(this.key)) return void (this.data = null);
     if (!c) return ekle.call(this);
-    let tm = this.cache.game.textures,
-      [w, h] = this.asilBoy;
-    if (tm.exists(this.key)) return;
+    let [w, h] = this.asilBoy;
     let { data } = this;
     let tex = ktxEkle(tm, this.key, c, data.bicim, this.asilUrl, null);
     tex?.frames.__BASE.setSize(w, h, 0, 0);
@@ -12446,8 +12447,8 @@ var KTX_YAMA = (() => {
   };
   P0.addToCache = function () {
     let c = this.data?.ktx;
-    if (!c) return ekle.call(this);
     if (this.cache.exists(this.key)) return this.pendingDestroy(this.cache.get(this.key));
+    if (!c) return ekle.call(this);
     let tex = ktxEkle(this.cache, this.key, c, this.data.bicim, this.asilUrl, this.config);
     tex && this.pendingDestroy(tex);
   };
@@ -12618,7 +12619,7 @@ function bolumSayfalari(e, t) {
 // geçiş görseller tamamlanmadan yapılmaz (eksik görsel ya da yedek çizim olmaz); yedek çizimler set bittikten sonra üretilir.
 var ACILIS_SETI = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo", "ana_kuzgun", "ana_kurdele", "menu_ad_plakasi", "ikon_bilgi", "ikon_dil", "dugme_ana", "dg_ana", "dg_ikincil", "dg_tehlike", "dg_pasif", "dg_k_ana", "dg_k_ikincil", "dg_k_tehlike", "dg_k_pasif", "kivilcim"];
 // N46-2: DEVAM yalnız haritanın kendi setini bekler; gerisi haritadayken arkada iner (pencere/savaş açılırsa o zaman beklenir)
-var HARITA_SETI = /^(ana_|logo|acilis|harita_(cag\d|zemin_|bayragi)|dunya|ikon|rozet|stage_|donus|takviye|baslik|hud_kaynak|ui_|z_|duman|guc_|haberci|yuk_muhur|panel_golge|panel_kucuk|dugme_(kapat|yuvarlak|ikincil|tehlike)|sus_|brf_|asker$|dugum_|yol_iz|sv_el$|parcacik|kivilcim|kahraman_[A-Za-z]+_portre$|kahraman_(aldric|sarya|velmora|thorgar)$|dusman_(goblin|hayalet|haydut_zirhli|iskelet|kuzgun)$|boss_(kemik_krali|seridi)$)/;
+var HARITA_SETI = /^(ana_|logo|acilis|harita_(cag\d|zemin_|bayragi)|dunya|ikon|rozet|stage_|donus|takviye|baslik|hud_kaynak|ui_|z_|duman|guc_|haberci|yuk_muhur|bildirim_muhru$|agac_ad_plakasi$|panel_golge|panel_kucuk|dugme_(kapat|yuvarlak|ikincil|tehlike)|sus_|brf_|asker$|dugum_|yol_iz|sv_el$|parcacik|kivilcim|kahraman_[A-Za-z]+_portre$|kahraman_(aldric|sarya|velmora|thorgar)$|dusman_(goblin|hayalet|haydut_zirhli|iskelet|kuzgun)$|boss_(kemik_krali|seridi)$)/;
 var ARKA = { hazir: !1, oran: 0, bekleyen: [], harita: !1, haritaBekleyen: [] };
 function haritaBekle(cb) {
   ARKA.hazir || ARKA.harita ? cb() : ARKA.haritaBekleyen.push(cb);
