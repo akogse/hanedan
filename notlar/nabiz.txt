@@ -927,3 +927,4 @@
 24.12 16:21 | MAIN'E HAZIR (onay bekliyor): n336-birlestirme 038ff3cd = n323-kold b0d6cdd4 + n270-avlu + n316-kod; gerileme 15, node 5 test 0; tarayicida oyun ici son dogrulama YOK. main push'u KULLANICI onayi olmadan yapilmaz. KOL C YENI GOREV BEKLIYORUM
 24.12 16:29 | H2 DUSUK CIHAZ HAZIR: Kizil Ay sizinti/cokme yok (savas 289MB, 8 dongu stabil); tek bulgu addToCache cift doku konsol hatasi; notlar/inceleme/h2_dusuk_cihaz.md kol-telemetri
 24.12 16:30 | KOL B H2 bitti (e8d54f52): savas doku 288-368 MB, Kizil Ay sizinti/cokme yok; gercek telefonda bakilmali. Tek bulgu: cift doku konsol hatasi, KOL D duzeltiyor. KOL B H4'e gecti
+24.12 16:35 | H4 KALITE TURU HAZIR: 20 kare TR/EN 932+844; 4 bulgu (b32 yan seritler, gunluk odul baslik, EN Walls, maden penceresi satirlari); notlar/inceleme/h4_kalite_turu.md kol-telemetri
