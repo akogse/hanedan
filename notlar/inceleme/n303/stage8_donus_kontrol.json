@@ -4,12 +4,12 @@
  "maddeler": {
   "1": {
    "ad": "plakalar (N280)",
-   "durum": "YESIL",
-   "neden": "plaka 9, kapsama min %13.3 ort %18.8, korumasiz 0, yigilma 0; bilgi: yedekli/ortusen aday [2, 4, 5, 9] (kirmizi sayilmaz)",
+   "durum": "KIRMIZI",
+   "neden": "plaka 8 < 9; korumasiz yol parcasi (1214,724)->(1380,679): 248 br, ekran ici ~248 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); korumasiz yol parcasi (1203,734)->(1381,678): 264 br, ekran ici ~264 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); bilgi: yedekli/ortusen aday [2, 4, 5, 8] (kirmizi sayilmaz)",
    "olcum": {
-    "yuva": 9,
+    "yuva": 8,
     "kapsama_min": 13.3,
-    "kapsama_ort": 18.8
+    "kapsama_ort": 18.4
    }
   },
   "2": {
@@ -38,21 +38,21 @@
      "z0": 0.812,
      "bad": [],
      "m3px": 0.0,
-     "span": 892,
+     "span": 802,
      "band": 1010
     },
     "667x375": {
      "z0": 0.834,
      "bad": [],
      "m3px": 0.0,
-     "span": 892,
+     "span": 802,
      "band": 984
     },
     "1050x450": {
      "z0": 0.875,
      "bad": [],
      "m3px": 0.0,
-     "span": 892,
+     "span": 802,
      "band": 937
     }
    }
@@ -60,7 +60,7 @@
   "6": {
    "ad": "G8h",
    "durum": "KIRMIZI",
-   "neden": "iki kol arasi bos yuva yeri 2 aday, ornek [(1267, 567), (1291, 591)]"
+   "neden": "iki kol arasi bos yuva yeri 15 aday, ornek [(1243, 855), (1267, 567), (1267, 855)]"
   },
   "7": {
    "ad": "E kenar uzatma",

@@ -50,3 +50,7 @@ ISTISNA TALEBI h11d: ust kaynak cubugu: G8 (244,404) kulesi 844x390'da %40 (plak
 
 NOT: h13t m8 (3_/1_sablon tuval hizasi) n303_kontrol.py hizalama destegiyle kokten cozuldu (esik degismedi), istisna YOK.
 ISTISNA TALEBI h13d: madde 1 alt kol giris (-287,1026)->(143,1033) 584 br, ekran ici ~194 br (esik 150/G8a 270): G10 (260,800) kahraman HUD cercevesi 667x375'te plaka ortusmesi yuzunden (200-255,805-830 adaylari %3-16 ortuyor); yapisal catisma. Ust bar yumusak: 1050x450 G2 %45, G3 %37 (plaka %0); ust giris korumasi icin ust sira plakalar y~290-335.
+
+## N336 (yuva optimizasyonu resim sonrasi)
+h08d: G8 (deniz/sandal ustu) KALDIRILDI, 8 plaka; m1 KIRMIZI (plaka 8<9 + giris kollari korumasiz ~248 br) + m6 KIRMIZI (15 bos aday): kaide ayri varlik, yuva optimizasyonu resim gelince.
+h09d: G7 (500,520) basalt (622,488)'e alindi, G9 (320,800) lav ustunde KALDIRILDI, lav platform/kapatma cumleleri cikarildi (kale halkasi ici nehir haric); 8 plaka; m1 KIRMIZI (plaka 8<9, giris kolu (-90,476)->(382,682) ekran ici ~595 br): resim sonrasi yeniden yerlesir.
