@@ -1,0 +1,17 @@
+avlu_arka {'webp_kb': 150.8, 'ktx2_kb': 348.5, 'boyut': [960, 588], 'psnr': 42.57, 'psnr_ok': True, 'cozulen': 'avlu_arka_unpacked_rgb_RGBA32_level_0_face_0_layer0000.png'}
+avlu_arka_firtina {'webp_kb': 136.7, 'ktx2_kb': 314.3, 'boyut': [960, 588], 'psnr': 44.79, 'psnr_ok': True, 'cozulen': 'avlu_arka_firtina_unpacked_rgb_RGBA32_level_0_face_0_layer0000.png'}
+avlu_arka_gece {'webp_kb': 116.5, 'ktx2_kb': 322.7, 'boyut': [960, 588], 'psnr': 45.46, 'psnr_ok': True, 'cozulen': 'avlu_arka_gece_unpacked_rgb_RGBA32_level_0_face_0_layer0000.png'}
+avlu_arka_kis {'webp_kb': 188.3, 'ktx2_kb': 338.1, 'boyut': [960, 588], 'psnr': 43.98, 'psnr_ok': True, 'cozulen': 'avlu_arka_kis_unpacked_rgb_RGBA32_level_0_face_0_layer0000.png'}
+avlu_dir {'webp_kb': 14.2, 'ktx2_kb': 7.5, 'boyut': [88, 136], 'psnr': 38.12, 'psnr_ok': True, 'cozulen': 'avlu_dir_unpacked_rgb_RGBA32_level_0_face_0_layer0000.png'}
+avlu_dir_firtina {'webp_kb': 12.9, 'ktx2_kb': 7.3, 'boyut': [88, 136], 'psnr': 38.79, 'psnr_ok': True, 'cozulen': 'avlu_dir_firtina_unpacked_rgb_RGBA32_level_0_face_0_layer0000.png'}
+avlu_dir_gece {'webp_kb': 12.3, 'ktx2_kb': 7.3, 'boyut': [88, 136], 'psnr': 39.25, 'psnr_ok': True, 'cozulen': 'avlu_dir_gece_unpacked_rgb_RGBA32_level_0_face_0_layer0000.png'}
+avlu_dir_kis {'webp_kb': 13.8, 'ktx2_kb': 8.0, 'boyut': [88, 136], 'psnr': 38.66, 'psnr_ok': True, 'cozulen': 'avlu_dir_kis_unpacked_rgb_RGBA32_level_0_face_0_layer0000.png'}
+avlu_on {'webp_kb': 42.3, 'ktx2_kb': 76.4, 'boyut': [752, 332], 'psnr': 42.28, 'psnr_ok': True, 'cozulen': 'avlu_on_unpacked_rgb_RGBA32_level_0_face_0_layer0000.png'}
+avlu_on_firtina {'webp_kb': 37.4, 'ktx2_kb': 73.4, 'boyut': [752, 332], 'psnr': 44.16, 'psnr_ok': True, 'cozulen': 'avlu_on_firtina_unpacked_rgb_RGBA32_level_0_face_0_layer0000.png'}
+avlu_on_gece {'webp_kb': 34.0, 'ktx2_kb': 73.8, 'boyut': [752, 332], 'psnr': 45.09, 'psnr_ok': True, 'cozulen': 'avlu_on_gece_unpacked_rgb_RGBA32_level_0_face_0_layer0000.png'}
+avlu_on_kis {'webp_kb': 46.8, 'ktx2_kb': 76.1, 'boyut': [752, 332], 'psnr': 43.63, 'psnr_ok': True, 'cozulen': 'avlu_on_kis_unpacked_rgb_RGBA32_level_0_face_0_layer0000.png'}
+kaide {'webp_kb': 11.6, 'ktx2_kb': 27.9, 'boyut': [288, 176], 'psnr': 44.23, 'psnr_ok': True, 'cozulen': 'kaide_unpacked_rgb_RGBA32_level_0_face_0_layer0000.png'}
+kaide_firtina {'webp_kb': 10.8, 'ktx2_kb': 31.6, 'boyut': [288, 176], 'psnr': 45.28, 'psnr_ok': True, 'cozulen': 'kaide_firtina_unpacked_rgb_RGBA32_level_0_face_0_layer0000.png'}
+kaide_gece {'webp_kb': 11.1, 'ktx2_kb': 31.3, 'boyut': [288, 176], 'psnr': 44.9, 'psnr_ok': True, 'cozulen': 'kaide_gece_unpacked_rgb_RGBA32_level_0_face_0_layer0000.png'}
+kaide_kis {'webp_kb': 9.0, 'ktx2_kb': 29.2, 'boyut': [288, 176], 'psnr': 45.88, 'psnr_ok': True, 'cozulen': 'kaide_kis_unpacked_rgb_RGBA32_level_0_face_0_layer0000.png'}
+kaide_mor {'webp_kb': 10.4, 'ktx2_kb': 32.3, 'boyut': [288, 176], 'psnr': 45.81, 'psnr_ok': True, 'cozulen': 'kaide_mor_unpacked_rgb_RGBA32_level_0_face_0_layer0000.png'}
