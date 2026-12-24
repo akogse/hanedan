@@ -1,0 +1,24 @@
+﻿VIDEO: Harita 8 tam (yanmış orman, kızıl gün batımı)
+
+Ne hareket eder: yerdeki kor ve alevler, dumanlar, alçak sis, uzaktaki kalenin ateşi; yol, kale alanı, ağaç, kaya, yapı ve kenarlar kımıldamaz.
+
+ADIMLAR
+1. ChatGPT'de YENİ bir sohbet aç (video üretimi).
+2. 1_baslangic_karesi.png dosyasını yükle (başlangıç karesi bu). 2_maske.png dosyasını da yükle (siyah = durağan, beyaz = hareket edebilir); maske kabul edilmezse yalnız kareyle devam et.
+3. Aşağıdaki istemi olduğu gibi yapıştır ve gönder.
+4. Videoyu şu adla kaydet: harita08_tam.mp4
+
+KURALLAR
+Boyalı sis/duman/su/yağmur/bulut olmayan alana bükme (warp/distortion) uygulanmaz: çıplak kaya, ağaç, zemin ve yapılar tamamen sabit kalır. Hareket yalnız sis, duman, su, alev, yağmur, bulut olarak listelenir. Meşale ve ateş çevresinde koyu hale YOK; alev BOYALI alev şeklinde titrer (yuvarlak turuncu leke YOK); hareket bölgesi yumuşak ve düzensiz (kenarı en az 60 px yumuşak; sert elips veya dikdörtgen YOK); blok veya bantlanma YOK; kamera sabit.
+Teknik: 8 sn, 30 fps, 1536x1024, dikişsiz döngü (ilk kare = son kare), durağan bölge başlangıç karesiyle birebir.
+Maske notu: durağan bölge = boyalı yol (yeni resimden ölçülen orta çizgi, 60 px şerit) + kale halkası + MEVCUT yuva yerleri (10 plaka elipsi); kol D yuva/kaide yerleşimini değiştirirse maske `araclar/n337_video.py` ile yeniden üretilir.
+
+KONTROL (video gelince bak)
+[ ] Kamera sabit mi: yakınlaşma, kayma, sallanma yok.
+[ ] Yol, kale alanı ve kenarlar yerinde duruyor, üstlerinde kayma yok.
+[ ] Yeni nesne, kişi, yazı yok.
+[ ] Süre 8 sn, 30 fps, 1536x1024; ilk ve son kare aynı, döngü sıçramıyor.
+[ ] Ateş çevresinde koyu halka, yuvarlak leke, sert elips/dikdörtgen sis bölgesi, bükülen ağaç YOK.
+
+İSTEM (EN)
+Animate this exact wide painting as a seamless 8-second loop. FIXED CAMERA, no zoom, no pan, no parallax. Do NOT add any new object, creature, person or text; do not change the layout or the framing. The dirt road, all tower spots and the ground of the castle area stay perfectly still: nothing slides, drifts, pulses or flickers on them. The extreme left and right edges and the top and bottom borders of the picture stay completely still as well. Only these gentle motions: the glowing embers and small ground fires flicker as painted flames; smoke columns rise; the low painted grey mist drifts slowly; the fires on the distant castle flicker; the clouds drift very slowly. Warp/distortion is applied ONLY inside areas that already contain painted fog/smoke/water/rain/clouds; never to bare rock, trees, ground, walls or structures (they stay perfectly still). Everything else stays still: trees, rocks, standing stones, buildings, the road and the ground do not bend or move. Fire and flames flicker as painted flames only (no round orange blobs, no dark halo around torches or fires). Moving areas have soft irregular edges of at least 60 px (no hard ellipse or rectangle regions, no blocky or banded artifacts). The first and last frame must match so the loop is seamless. Mood: a scorched forest at blood-red sunset.
