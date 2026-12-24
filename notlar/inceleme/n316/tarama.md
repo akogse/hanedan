@@ -4,7 +4,7 @@ Kaynak: branch n270-avlu, t270 agaci commit a025586c (N315 duzeltmeleri YOK; N31
 
 ## SAHNE OKUMASI
 
-33 harita tarandi: bugunku durumda kale dalga dugmesini ORTEN yalniz h14t; ust HUD cubugu altinda KESIK kale h05d ve h09d; portre/buyu dugmelerine sikisik h09t; kale kucuk/avlu bos h01t h01d h03d h05t h06t h06d h07t h07d h12d h15d h16t; yan serit (koyu/bos kenar) h05d h08t h08d h09d h11d h12t h14d h16d (h99 yok); soluk yuvarlak yer isareti plakalar ayni 8 harita (h05d h08t h08d h09d h11d h12t h14d h16d) + h99 kismen. Eski n280 listesindeki h06t/h06d "dugmenin altinda" ve h05t "alt kenarda yarim" bugun YOK (yakin ama ortmuyor / kesik degil); h04d ve h15t kalesi bugun kucuk degil.
+33 harita tarandi: bugunku durumda kale dalga dugmesini ORTEN yalniz h14t; ust HUD cubugu altinda KESIK kale h05d ve h09d; portre/buyu dugmelerine sikisik h09t; kale kucuk/avlu bos h01t h01d h03d h05t h06t h06d h07t h07d h12d h15d h16t; yan serit (koyu/bos kenar) h05d h08t h08d h09d h11d h12t h14d h16d (h99 yok); soluk yuvarlak yer isareti plakalar ayni 8 harita (h05d h08t h08d h09d h11d h12t h14d h16d) + h99. Eski n280 listesindeki h06t/h06d "dugmenin altinda" ve h05t "alt kenarda yarim" bugun YOK (yakin ama ortmuyor / kesik degil); h04d ve h15t kalesi bugun kucuk degil.
 
 Olcum: kale kutusu (getBounds -> ekran): (a) kutu dalga dugmesi dikdortgeniyle >%3 kesisiyor; (b) kutu ekran disina tasiyor veya ust cubukla kesisiyor + gozle; (c) portre/buyu dugme bolgesiyle kesisiyor; (d) kale genisligi <=%15 ekran ya da gozle bos avlu; (e),(f) gozle (soluk yuvarlak golge = boyali degil). Kale kutu ve oranlari _analiz.json.
 
@@ -41,7 +41,7 @@ Olcum: kale kutusu (getBounds -> ekran): (a) kutu dalga dugmesi dikdortgeniyle >
 | h15t | YOK | YOK | YOK | YOK | YOK | YOK | 201 (24%) | Kale sag ortada buyuk (%24) ve zeminde, dugme/HUD ortusmuyor; serit yok. |
 | h15d | YOK | YOK | YOK | VAR | YOK | YOK | 129 (15%) | Gece kale sag ortada kucuk (%15); dalga dugmesi altta ama ortmuyor. |
 | h16t | YOK | YOK | YOK | VAR | YOK | YOK | 101 (12%) | Kale sag ortada kucuk (%12) mavi kale; HUD/dugme ortusmuyor. |
-| h16d | YOK | YOK | YOK | YOK | VAR | VAR | 158 (19%) | Kale sag ustte orta boy, ust cubuga yakin; solda ve sagda mor yan serit, plakalar soluk golge. (Ilk cekimde HUD dokulari yuklenememis yesil kutular vardi: bellek sikismasi, yeniden cekildi.) |
-| h99 | YOK | YOK | YOK | YOK | YOK | VAR | 161 (19%) | Kale sag ustte orta boy; plakalar duz gri tas yuvarlak (kismen soluk), serit yok. |
+| h16d | YOK | YOK | YOK | YOK | VAR | VAR | 158 (19%) | Kale sag ustte orta boy, ust cubuga yakin; solda ve sagda mor yan serit, plakalar soluk golge. (Ilk cekimde HUD dokulari yuklenmemis yesil kutular vardi: RAM sikismasi, yeniden cekildi, temiz.) |
+| h99 | YOK | YOK | YOK | YOK | YOK | VAR | 161 (19%) | Kale sag ustte orta boy, tepesi ust cubuga yakin ama kesik degil; plakalar duz gri soluk yuvarlak (boyali degil), yan serit yok. |
 
 Uyari: (e)(f) ve (d) bos avlu yargisi gozle verilmistir; (a)(b)(c) kutu olcumu + gozle capraz kontrol. Ust cubuga yakin (kutu ust HUD bandinda): h05d, h08d, h09d, h13d, h14d, h16d, h99.
