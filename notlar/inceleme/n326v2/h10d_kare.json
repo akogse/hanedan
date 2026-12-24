@@ -357,12 +357,12 @@
     "dogal2_dovus",
     30,
     {
-     "kalan": 703,
+     "kalan": 699,
      "can": 11,
      "doku": "kale_buyuk_kis",
      "kah": [
-      1666,
-      672,
+      1667,
+      674,
       true,
       258
      ],
@@ -372,17 +372,35 @@
     }
    ],
    [
-    "dogal1_yaklasma",
-    34,
+    "dogal4_hasar",
+    35,
     {
-     "kalan": 444,
-     "can": 11,
-     "doku": "kale_buyuk_kis",
+     "kalan": 406,
+     "can": 9,
+     "doku": "kale_buyuk_hasar",
      "kah": [
-      1509,
-      572,
+      1507,
+      579,
       true,
-      248
+      245
+     ],
+     "dovus": true,
+     "dusman": 28,
+     "hiz": 1
+    }
+   ],
+   [
+    "dogal1_yaklasma",
+    35,
+    {
+     "kalan": 378,
+     "can": 9,
+     "doku": "kale_buyuk_hasar",
+     "kah": [
+      1507,
+      579,
+      true,
+      243
      ],
      "dovus": true,
      "dusman": 28,
@@ -391,37 +409,19 @@
    ],
    [
     "dogal3_kopru",
-    38,
+    40,
     {
-     "kalan": 171,
-     "can": 11,
-     "doku": "kale_buyuk_kis",
-     "kah": [
-      1510,
-      573,
-      true,
-      228
-     ],
-     "dovus": true,
-     "dusman": 28,
-     "hiz": 1
-    }
-   ],
-   [
-    "dogal4_hasar",
-    47,
-    {
-     "kalan": -319,
+     "kalan": 162,
      "can": 9,
      "doku": "kale_buyuk_hasar",
      "kah": [
-      1539,
-      621,
+      1525,
+      591,
       true,
-      186
+      219
      ],
      "dovus": true,
-     "dusman": 30,
+     "dusman": 29,
      "hiz": 1
     }
    ]

@@ -355,14 +355,14 @@
   "kareler": [
    [
     "dogal2_dovus",
-    32,
+    33,
     {
-     "kalan": 716,
+     "kalan": 681,
      "can": 11,
      "doku": "kale_buyuk",
      "kah": [
-      1719,
-      677,
+      1734,
+      685,
       true,
       258
      ],
@@ -375,32 +375,32 @@
     "dogal1_yaklasma",
     38,
     {
-     "kalan": 438,
+     "kalan": 431,
      "can": 11,
      "doku": "kale_buyuk",
      "kah": [
-      1552,
-      600,
+      1539,
+      645,
       true,
-      239
+      238
      ],
      "dovus": true,
-     "dusman": 38,
+     "dusman": 39,
      "hiz": 1
     }
    ],
    [
     "dogal3_kopru",
-    41,
+    42,
     {
-     "kalan": 172,
+     "kalan": 167,
      "can": 11,
      "doku": "kale_buyuk",
      "kah": [
-      1553,
-      605,
+      1507,
+      658,
       true,
-      222
+      221
      ],
      "dovus": true,
      "dusman": 42,
@@ -409,19 +409,19 @@
    ],
    [
     "dogal4_hasar",
-    46,
+    44,
     {
-     "kalan": 11,
-     "can": 5,
+     "kalan": 54,
+     "can": 7,
      "doku": "kale_buyuk_hasar",
      "kah": [
-      1564,
-      622,
+      1488,
+      663,
       true,
-      197
+      207
      ],
      "dovus": true,
-     "dusman": 45,
+     "dusman": 44,
      "hiz": 1
     }
    ]

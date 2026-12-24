@@ -1,7 +1,8 @@
 # KALDIGIM YER (kol D, dal n323-kold)
-- h10t takim v2: bagimsiz goz TEMIZ (zorunlu 0). Hafif kalanlar: H5 sag-alt cim kenari, H1 kapida havada dusman (hareketli bakilacak), H2/H3 can cubuklari.
-- h10d takim: 3 ekran kareleri cekildi, kilit 3/3 TEMIZ; kah 385 ile yeniden cekiliyor (n326v2/), sonra GOZ.
-- h04d takim karesi cekildi: KULLANILAMAZ (cift sur, eski doseme acikta) -> yeni resim.
-- Isik duzeltmesi (?isik_fix=0 / TABLO.isikEski): 8 haritada durdurulmus once/sonra suruyor (n330/).
-- Bekleyen: KTX2 avlu (origin/ktx-avlu-cikti) baglama; 3 tohumlu bot; bayrak yalniz goz TEMIZ haritada acilacak.
-- gerileme --statik: 41/300, tabanla (2f78627b) ISIM ISIM ayni.
+- h10t takim: goz v2 zorunlu 0. H1 (kapida havada dusman) kodla duzeltildi, H3/H4/H6 ve H5 (sag-alt cim kenari) duruyor. H2 yeniden degerlendirilmedi.
+- h10d takim: son derleme kareleri n326v2/, kilit 3/3 TEMIZ. GOZE HAZIR.
+- h04d, h04t, h03t, h02t: takimla olmuyor, eski boyali avlu acikta (yeni resim, sabah karari).
+- Isik duzeltmesi: 8 haritada bakildi/olculdu; teslim edilmis 4 haritada kapali (isikEski).
+- Avlu KTX2 bagli (KTXT, 12 dosya). Tarayicida KTX2'nin mi webp yedeginin mi yuklendigi OLCULMEDI.
+- gerileme --statik: 41/300, tabanla ayni bulgular.
+- Yapilmadi: 3 tohumlu bot, bayragin varsayilan acilmasi (h10d gozu bekleniyor), H5 (doku degisir, KTX2 yeniden uretilir).
