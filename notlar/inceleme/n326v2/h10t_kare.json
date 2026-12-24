@@ -350,5 +350,83 @@
   "yuva": 11,
   "yol_uzunluk": 3173,
   "hata": []
+ },
+ "dogal": {
+  "kareler": [
+   [
+    "dogal2_dovus",
+    32,
+    {
+     "kalan": 716,
+     "can": 11,
+     "doku": "kale_buyuk",
+     "kah": [
+      1719,
+      677,
+      true,
+      258
+     ],
+     "dovus": true,
+     "dusman": 34,
+     "hiz": 1
+    }
+   ],
+   [
+    "dogal1_yaklasma",
+    38,
+    {
+     "kalan": 438,
+     "can": 11,
+     "doku": "kale_buyuk",
+     "kah": [
+      1552,
+      600,
+      true,
+      239
+     ],
+     "dovus": true,
+     "dusman": 38,
+     "hiz": 1
+    }
+   ],
+   [
+    "dogal3_kopru",
+    41,
+    {
+     "kalan": 172,
+     "can": 11,
+     "doku": "kale_buyuk",
+     "kah": [
+      1553,
+      605,
+      true,
+      222
+     ],
+     "dovus": true,
+     "dusman": 42,
+     "hiz": 1
+    }
+   ],
+   [
+    "dogal4_hasar",
+    46,
+    {
+     "kalan": 11,
+     "can": 5,
+     "doku": "kale_buyuk_hasar",
+     "kah": [
+      1564,
+      622,
+      true,
+      197
+     ],
+     "dovus": true,
+     "dusman": 45,
+     "hiz": 1
+    }
+   ]
+  ],
+  "alinamayan": [],
+  "hata": []
  }
 }
