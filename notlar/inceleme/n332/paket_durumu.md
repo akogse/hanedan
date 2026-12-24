@@ -7,12 +7,14 @@
 | h08t | 10 | KIRMIZI | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | m1 istisna (395 br); 9 plakaya COVER (ates/cit/krater, bant y araligi disinda yer yok: sinir 4 asildi); olu yol+cit REMOVE 3 X |
 | h09d | 9 | KIRMIZI | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | m1 istisna (432 br); G4 G7 G8 G9 lav COVER; halka ici nehir ortulur |
 | h11d | 9 | YESIL | YESIL | YESIL | KIRMIZI | YESIL | YESIL | YESIL | YESIL | m4 dE 15.8 (resim sonrasi); G4-G8 harabe/agac COVER (5, sinir 1 asildi) |
-| h11t_e | 10 | KIRMIZI | YESIL | YESIL | KIRMIZI | YESIL | ISTISNA | KIRMIZI | YESIL | E asset tabanli, avlu SIL 3 X; m1 istisna 401 br; m4 kabul; m7 N/A |
-| h12t | 10 | KIRMIZI | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | m1 istisna (239 br); kavsak kulubeleri/duman REMOVE; %32 |
-| h14d | 10 | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | yol sonu SARI cizgiyle isaretli resimde; m10 alt kol istisna |
-| h16d | 9 | KIRMIZI | YESIL | YESIL | KIRMIZI | YESIL | KIRMIZI | YESIL | YESIL | m1 gereksiz G7, m4, m6 kirmizi (istisna) |
+| h11t_e | 10 | KIRMIZI | YESIL | YESIL | KIRMIZI | YESIL | ISTISNA | KIRMIZI | YESIL | E asset tabanli, avlu SIL 3 X; m1 istisna ~481 br (guncel); mavi halka E modeli 955-1351 x 432-639; G3 (1330,540); m4 kabul; m7 N/A |
+| h12t | 10 | KIRMIZI | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | m1 istisna (alt kol ~452 + ust kol ~400 br, guncel); kavsak kulubeleri/duman REMOVE; %32 |
+| h14d | 10 | KIRMIZI | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | m1 ust kol 160 br istisna; G9 (1220,880); TOP kenar cumlesi duzeltildi; yol sonu SARI cizgiyle isaretli resimde; m10 alt kol istisna |
+| h16d | 9 | KIRMIZI | YESIL | YESIL | KIRMIZI | YESIL | YESIL | YESIL | YESIL | m1 gereksiz G7, m4 kirmizi (istisna); m6 YESIL (G6 (1160,700)); G6/G7 kule ortmesi yok |
 | h99t | 9 | YESIL | YESIL | YESIL | KIRMIZI | YESIL | KIRMIZI | YESIL | YESIL | ust kol halka disindan yeni yol (4. is), m4 dE 28 + m6 istisna; COVER G1-G9 kilic/sancak |
 
 HUD (N335): bkz notlar/inceleme/n335/hud_yuva.md; h12t/h16d/h05d/h08d/h11d/h14d/h99t/h11t_e yuvalari HUD testine gore tasindi; kalan yumusak: ust bar altinda kule basi h05d G5/G9, h08t G9/G10, h11d G8; h16d G7 kulesi G6 plakasini ortuyor.
 
 Son tur (N335): h09d G2 (1350,880) tasindi; h12t eski yol izi REMOVE (2 X (1200,692),(1350,722)); h11t_e: SARI tam-kale dikdortgeni (x 934-1329, y 238-632) + footprint halkasi (mavi) cizildi, LOCKED'da kale alani, 'SEAM' cumlesi (y 880-945) VAR, G3 (1654,116) -> (950,330) (kale kutusu disina); h08d ust kol sapma ~8-18 dunya px kabul; paketsiz 6 haritaya paket yapilmaz (kol C: uretim 0).
+
+Goz 4 (N335): h16d G6->(1160,700); h14d G9->(1220,880)+TOP cumlesi; h11d ARCADE (715,580)'den tumuyle sil; h11t_e G3 (1330,540), mavi halka E modeli, COVER G3/G4/G7 yeniden; h08d ust kol yol verisi duzeltildi ((1102,608),(1170,650),(1200,690)), G5 (1053,416); h09d G7 'sagda >=30 px kanal acik' eklendi. h13t: paket taslagi (m1/m2/m5/m6/m7 yesil, m4 dE akis sonrasi, m8 ates 169 px istisna).

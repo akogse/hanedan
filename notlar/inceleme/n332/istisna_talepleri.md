@@ -40,3 +40,11 @@ ISTISNA TALEBI h09d: madde 1 giris kolu 432 br (esik 270): sol kenar ile ilk pla
 ISTISNA TALEBI h14d: madde 1 ust giris kolu 160 br (esik 150): G4 yola -4 px duzeltmesi icin (1130,340) yapildi; (1080,330) yola -4 px, (1086-1100,330) yola 0-9 px: ikisi birden saglanamiyor.
 
 ISTISNA TALEBI h09d: sağlam zeminde yalniz 7 yuva rahat (yola/halka/bant/HUD temiz); 9 plaka icin G7 ve G9 lav nehri uzerinde dar bir yere 'platform' cumlesiyle konuldu; nehri tikayan genis COVER yerine dar platform. Min 9 kurali.
+
+## GUNCEL (N335 goz 4) - bayat satirlarin yerine
+ISTISNA TALEBI h12t (guncel): madde 1 KIRMIZI iki kol: alt kol (-90,1076)->(311,937) 584 br, ekran ici ~452 br; ust kol (390,-22)->(448,259) 400 br, ekran ici ~400 br (esik 150/G8a 270). Onceki '239 br' satiri BAYAT. Neden: giris koridoru ile ust sira plaka/bant/HUD yapisal catismasi; yuva yola>=30 px ve HUD temiz (3 ekran).
+ISTISNA TALEBI h11t_e (guncel): madde 1 korumasiz giris kolu (-288,947)->(335,790) 896 br, ekran ici ~481 br (onceki '401' BAYAT). G3 kripta kapisi ustunden (1330,540)'a tasindi (kule G9'u ortmuyor, HUD temiz). Mavi halka E modeliyle duzeltildi (x 955-1351, y 432-639).
+ISTISNA TALEBI h14d (guncel): madde 1 ust kol (1070,-20)->(1041,90) 160 br, ekran ici ~160 br (esik 150); G9 (1220,880)'e alindi (G7 kulesi orter kurali). m10 alt kol istisnasi ayni.
+ISTISNA TALEBI h16d (guncel): madde 1 'gereksiz' G7 (1251,840) (G6 (1160,700)'e alinca G6/G7 kule ortmesi giderildi, G7 baska yere tasininca kopru/kapi alanini ortuyor); madde 4 dE 22.8 (resim sonrasi olculur); madde 6 artik YESIL.
+ISTISNA TALEBI h11d: ust kaynak cubugu: G8 (244,404) kulesi 844x390'da %40 (plaka %0); G8 kripta cephesi uzerinde, baska yer yola <30 px ya da cephe ustunde: kabul istenir.
+ISTISNA TALEBI h13t: madde 8 turuncu katman 169 px F kutusu disinda: resmin kendi demirci ocagi atesi (kale arka plani, (700-800,200-250)); 1_sablon (tuval) ile 3_ (tam boy) hizasiz oldugundan 'eklenen piksel' farki tum resmi sayiyor (h13t/h13d 3:2 paketlerinde olculu hata); arac duzeltmesi ya da istisna.
