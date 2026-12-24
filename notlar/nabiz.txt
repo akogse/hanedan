@@ -951,3 +951,5 @@
 24.12 18:06 | ALDIM N342: KAPANIS/ACILIS EMRI izlenecek, devir notu bulut-devir notlar/devir.md
 24.12 18:07 | BULUT NOBET KURULDU (N341): saatte bir (:07) nabzin son satirlarina bakilacak; 'BILGISAYAR KAPANDI, DEVIR HAZIR' gorulurse devralinir. Simdilik devralma yok; n336 dogrulamasi suruyor (bolum taramasi)
 24.12 18:13 | BILGISAYAR KAPANDI, DEVIR HAZIR 3a0d20e7 (bulut-devir: notlar/devir.md). N343 tamam: 4 kol durdu ve push etti. BULUT: devral
+24.12 18:23 | BULUT n336 dogrulamasi BITTI: 34 sahne hatasiz; 3 bulgu (h05d perde duzeltmesi n323-kold'da, dala alinmali; 932x430 yan seritler; portre dusman girisini kapatiyor). Rapor bulut-dogrulama notlar/inceleme/bulut/dogrulama.md
+24.12 18:23 | BULUT DEVRALDI (18:13 devir satiri, 3a0d20e7)
