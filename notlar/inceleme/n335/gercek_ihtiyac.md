@@ -41,7 +41,9 @@ HASAR cizimi 6: degismedi (kol D hasar_eksik.md).
 - (e) kale alani engel silme: avlu_arka zemini halka icini %97 (kenardan 14 px iceride %100) opak kapliyor => (e) DUSER (kodla): h05d, h08t, h14d, h16d, h99t, h12t; SINIRDA h11d; KALIR (resimde engel silme): h08d (direk/flama sur altinda kesiliyor), h09d (lav yarigi surun altindan one akiyor). Uretim sayisi DEGISMEZ (9 harita zaten (b) icerir); istemlerden KEEP BARE FLAT GROUND maddesi h08d/h09d (ve belki h11d) disinda cikarilir.
 - h14t ve h03d (kol D takim denemesi): eski avlu %7,9 / %25 aciktaki (sinir %0,5) => IKISI DE yeni resim ister (avlu silme + kenar). Bunlar 'paketsiz 6' listesinde DEGIL (o liste h03t h05t h06t h06d h12d h16t); h03d ve h14t ayri iki harita, SAYIYA EKLENDI. (h03d = stage3_donus, h14t = stage14_tam; h03t = stage3_tam ayri.)
 ## TEK SAYI (KESIN, 08:15 ozeti icin)
-Harita resmi: 9 (yeni E) + 5 (avlu silme: h11t h04d h04t h03t h02t) + 2 (h14t, h03d) + 2 (h13t, h13d E yok) + 0 (paketsiz 5: h05t h06t h06d h12d h16t, E var, avlu satiri yok) = 18. + hasar cizimi 6 = TOPLAM 24.
+Harita resmi: 9 (yeni E) + 5 (avlu silme: h11t h04d h04t h03t h02t) + 2 (h14t, h03d) + 2 (h13t, h13d E yok) + 0 (paketsiz 5: h05t h06t h06d h12d h16t, E var, avlu satiri yok) = 18. + hasar cizimi 6 = 24; + LAV kaide parcasi (h09d, kol D: kaynak yok) 1 = TOPLAM 25.
 Aralik: 20-25. ALT: h13t/h13d dusurulurse (kullanici G11 bandini kabul ederse) 22; h02t kodla kapanirsa 21. UST: h15t sinirda +1 => 25.
 Onceki 29'dan fark: paketsiz 5 harita 0'a indi (-5): hepsinde E resim mevcut ve TABLO'da avlu katmani tanimli degil (takim istenmedikce resim degismez).
 Dikkat (olcum acigi): h05t h06t h06d h12d h16t icin takim denemesi/tasma olcusu YOK; kol D takim karesi alirsa ve gozle bariz avlu tasmasi cikarsa o harita 1'e doner (her biri +1). SAHNE: bu bes haritada yapi/duvar gibi eski avlu gorunmedi (yalniz taş/cıplak zemin).
+
+GUNCELLEME (kaide): TEK SAYI 25 = 18 harita + 6 hasar + 1 lav kaide parcasi (bkz kaide_kaynak.md). Aralik 22-26.
