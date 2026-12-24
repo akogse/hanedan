@@ -1,0 +1,2 @@
+h10d PLAKASIZ (N338, +1 uretim): ChatGPT'ye 2 resmi ekle, istem.txt'yi yapistir; TEK sefer. Cikti h10d_plakasiz.png (1536x1024). 12 yuva yeri oyunun mevcut yuvalari (yola >=34 px); kaide ayri varlik, yerlestirme resimden sonra kodda.
+Gelince olc: yol/kale/cerceve ayni mi, 12 yerde plaka izi/halka kaldi mi, isaret kaldi mi.

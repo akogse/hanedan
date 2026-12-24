@@ -1,0 +1,3 @@
+HASAR KALESI NIGHT (N338): ChatGPT'ye 4 resmi (1-4) ekleyip istem.txt'yi yapistir. Tek istem, tek sefer: iki resim ayni cevapta gelir.
+Cikti: kale_buyuk_hasar_hafif_gece.png ve kale_buyuk_hasar_gece.png (1200x1200, saydam). Bu dosyalar kale_buyuk_hasar_hafif_<hava>.png / kale_buyuk_hasar_<hava>.png adiyla oyunda kale_buyuk_<hava> ile ayni yere konur.
+Kilitli: dis hat, konum, olcek, kapi/kopru yeri, saydamlik. Firtinada perde (yagmur/sis) YOK.

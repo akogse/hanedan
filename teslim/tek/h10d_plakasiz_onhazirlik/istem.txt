@@ -1,0 +1,20 @@
+You are cleaning ONE part of the artwork of a mobile tower-defense battle map (painted fantasy illustration, top-down 3/4 view). Scene: Harita 10 return (snowy ruins with a carved stone face, gargoyle statues, a winding road and the castle courtyard at the right).
+
+INPUTS
+- Image 1 (1_resim.png, 1536x1024): the approved full illustration. Everything stays exactly as it is except the job below.
+- Image 2 (2_duzeltme_isaretli.png, 1536x1024): the same illustration with MARKINGS: 12 GREEN ellipses (G1..G12) = tower spots. The markings only show positions; they must NOT appear in the result.
+
+TASK (one job, output ONE image)
+1. TOWER SPOTS: NO PLATES. The illustration has 12 painted round stone build plates (stone ring with a dark paved top). The game will draw its own tower base, so remove ALL of them: Tower spot G1: the GREEN ELLIPSE at Image 2 (967,516). Tower spot G2: the GREEN ELLIPSE at Image 2 (907,449). Tower spot G3: the GREEN ELLIPSE at Image 2 (664,513). Tower spot G4: the GREEN ELLIPSE at Image 2 (843,365). Tower spot G5: the GREEN ELLIPSE at Image 2 (571,426). Tower spot G6: the GREEN ELLIPSE at Image 2 (884,603). Tower spot G7: the GREEN ELLIPSE at Image 2 (615,583). Tower spot G8: the GREEN ELLIPSE at Image 2 (668,339). Tower spot G9: the GREEN ELLIPSE at Image 2 (759,475). Tower spot G10: the GREEN ELLIPSE at Image 2 (516,503). Tower spot G11: the GREEN ELLIPSE at Image 2 (737,421). Tower spot G12: the GREEN ELLIPSE at Image 2 (824,547). Each GREEN ELLIPSE sits on one painted plate (the plate may be a few pixels off the ellipse: remove the whole plate, ring, paving and its shadow). Repaint each spot as plain, flat, open snowy ground, the same snow colour, texture, light and frost as the ground around it, with the road edges and the footprints left alone. Do NOT paint any plate, platform, stone ring, pad, base, circle or new object at these places, and do NOT leave a ring-shaped dent, rim or shadow of the old plate. Every spot stays a plain flat area at least as wide as the ellipse.
+2. Everything else stays exactly as painted: the road, its width and both ends, the castle courtyard with its wall, pillars, banners and paving, the stone face, the gargoyles, the camps, fires, banners, pillars, rocks, trees, the compass floor, the frozen pool and the falling snow.
+
+YOUR ARTISTIC JUDGEMENT (important)
+You are the art director of this image, not only its painter. Before painting, look at the inputs and ask yourself what would make the cleaned snow look better: matching snow drifts, footprints, frost, small stones or snow ridges that tie the 12 bare spots into the ground, without adding any tall object. If you have a better idea than the text above for the snow ground, light or finish, USE IT.
+LOCKED, never change, because the game code depends on it: the course, width and ends of the road, the places of the 12 tower spots G1 to G12 (plain flat open ground, no build plate), the castle courtyard (position, outline, size), the frame and scale, the image size 1536x1024 and the file name.
+If your better idea would need a LOCKED item to change, do not apply it: paint the image as asked and describe the idea instead.
+After the image, write in Turkish, in at most 5 short lines: what you improved on your own, and any idea you did not apply and why.
+
+OUTPUT: ONE PNG file, exactly 1536x1024 px, same framing as Image 1.
+FORBIDDEN: any painted build plate or ring or pad, new buildings, new towers, text, logos, people, animals, leftover green/orange/blue/red marks, ellipses, a changed road, a moved or redrawn castle courtyard, collage.
+
+OUTPUT FILE NAME: h10d_plakasiz.png

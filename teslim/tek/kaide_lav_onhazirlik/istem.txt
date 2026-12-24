@@ -1,0 +1,19 @@
+Paint ONE small game asset: a tower base plate (a flat round stone pad on which a defence tower will stand later) in a LAVA version. Make exactly ONE image.
+
+INPUTS
+- Image 1 (1_kaide_gece.png, 288x176, transparent background): the approved night version of the tower base plate. Its outline, position and scale are FINAL.
+- Image 2 (2_kaide_normal.png, 288x176, transparent background): the normal day version of the same plate, for the shape and the stone pattern only.
+- Image 3 (3_lav_zemin_referans.png): a piece of the ground of the lava map (cracked dark volcanic rock with thin glowing orange lava cracks and ash). Use it ONLY as reference for the colour of the rock, the ash and the glow.
+
+TASK: repaint Image 1 as a plate that belongs to that lava ground: dark charred basalt stone with the same stone pattern and the same rim as Image 1, a thin glowing orange crack or two in the joints between the stones, ash dust on the rim, a faint warm orange glow on the rim edge facing the lava. No flames, no smoke, no lava pool, no lava river. The plate must stay readable and calm, because a tower stands on it; keep the middle of the top face a plain flat dark surface for the tower to sit on.
+
+YOUR ARTISTIC JUDGEMENT (important)
+You are the art director of this asset, not only its painter. Before painting, look at the inputs and ask yourself what would make this plate fit the lava map better: richer basalt texture, better heat glow, ash, scorch marks. If you have a better idea than the text above for colour, light, material or finish, USE IT.
+LOCKED, never change, because the game code depends on it: outline, position inside the image, scale, size 288x176, the rim shape, the flat top face, transparency, file name.
+If your better idea would need a LOCKED item to change, do not apply it: paint the plate as asked and describe the idea instead.
+After the image, write in Turkish, in at most 5 short lines: what you improved on your own, and any idea you did not apply and why.
+
+OUTPUT: one PNG file, exactly 288x176 px with real alpha transparency, same framing as Image 1.
+FORBIDDEN: a tower, flames, smoke, lava pool, lava river, text, logos, people, animals, a coloured, white, grey or checkerboard background, shadow painted outside the plate, green/orange/blue/red marks painted as markings, collage.
+
+OUTPUT FILE NAME: kaide_lav.png

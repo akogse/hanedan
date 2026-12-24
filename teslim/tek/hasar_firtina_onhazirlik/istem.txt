@@ -1,0 +1,24 @@
+Repaint ONE existing game asset, the castle in its STORM weather version, in TWO damage states. Make them as TWO SEPARATE images, one after the other, not as a collage.
+
+INPUTS
+- Image 1 (1_kale_firtina.png, 1200x1200, transparent background): the approved storm castle in perfect condition. Its silhouette, position and scale are FINAL.
+- Image 2 (2_gunduz_hasarsiz.png): the same castle in daylight, undamaged, for the shape.
+- Image 3 (3_gunduz_hafif_hasar.png): the same castle in daylight with LIGHT damage. Use it ONLY to see WHERE and WHAT KIND of damage appears.
+- Image 4 (4_gunduz_agir_hasar.png): the same castle in daylight with HEAVY damage (fires, smoke, broken walls, rubble). Use it ONLY to see WHERE and WHAT KIND of damage appears.
+
+RULE FOR BOTH: Image 1 is the base. Keep the outline of the castle (towers, walls, roofs, flags, bridge, rock base), its position and scale exactly as in Image 1, because the game swaps the images in the same place. Damage may be painted ONLY on the surface inside the existing outline, plus the rubble and the smoke that Image 4 already shows. Put the damage in the same places as in Images 3 and 4, in the colour, light and material of Image 1.
+
+VERSION 1, LIGHT DAMAGE (file kale_buyuk_hasar_hafif_firtina.png): Light damage in storm: the same few small chips, two or three hairline cracks, one small hole in the round tower wall and the scorched banner edge as in Image 3, painted in the dark wet greenish-grey stone of Image 1, wet glints on the fresh breaks, the banners torn a little more but hanging in the same place. No fire, no smoke. The castle still looks mostly intact.
+
+VERSION 2, HEAVY DAMAGE (file kale_buyuk_hasar_firtina.png): Heavy damage in storm: the same broken battlements, collapsed wall sections, large holes, cracked towers, scorched roofs, rubble at the foot, burning roofs and black smoke as in Image 4, painted in the dark wet greenish-grey stone of Image 1, wet rubble, soot streaks running down the wet stone, the flames small and hot against the dark wet stone, smoke blown sideways a little. NO CURTAIN: no rain streaks, no veil, no fog layer, no mist over the castle, no lightning, no sky; the castle must stay fully readable and the background transparent (Image 1 still carries a rain veil from the game file: do NOT repeat it, paint the castle itself clean and readable).
+
+YOUR ARTISTIC JUDGEMENT (important)
+You are the art director of this asset, not only its painter. Before painting, look at the inputs and ask yourself what would make the damage more convincing in this weather: richer break edges, better light on the fires, more believable snow, soot, wet or moonlight on the broken stone, better harmony with Image 1. If you have a better idea than the text above for colour, light, material, damage detail or finish, USE IT.
+LOCKED, never change, because the game code depends on it: outline of the undamaged parts, position, scale, bridge and gate place, tower positions, flag poles, image size 1200x1200, transparency, file names.
+If your better idea would need a LOCKED item to change, do not apply it: paint the version as asked and describe the idea instead.
+After the images, write in Turkish, in at most 5 short lines: what you improved on your own, and any idea you did not apply and why.
+
+OUTPUT: two PNG files, each exactly 1200x1200 px with real alpha transparency, same framing as Image 1, the castle in the same place.
+FORBIDDEN: a different castle, a changed outline of the intact parts, a new tower, a moved gate or bridge, people, animals, text, logos, a coloured, white, grey or checkerboard background, ground or shadow painted outside the castle, green/orange/blue/red marks, collage, rain streaks, fog, a veil over the castle.
+
+OUTPUT FILE NAMES: kale_buyuk_hasar_hafif_firtina.png, kale_buyuk_hasar_firtina.png
