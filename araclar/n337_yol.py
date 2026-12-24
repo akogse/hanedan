@@ -7,6 +7,7 @@ SP = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '.
 sys.path.insert(0, SP + '/t270/araclar'); cw = os.getcwd(); os.chdir(SP + '/t270')
 import e_paketi_uret as E, duzeltme2_genel as D
 tb = E.tablo()['harita_' + key]; k, Gx, Gy, Gw, s = D.geom(tb, 1536); os.chdir(cw)
+Gx, Gy, s = -319.5, -453.0, 1 / 1.916  # N337 (kol D SIFT, 4 gelen resim): icerik olcegi 0,7832, kayma (165,9;111,0); 1 px = 1,916 birim; tuval 3924x2616 ex 213 ey 142 (D.geom 3:2 modeli bu resimlere UYMAZ)
 Y = json.load(open(os.path.join(KO, 'notlar/inceleme/n318/yol_duzeni_%s.json' % h))); WP = json.load(open(wpf))
 I = np.array(Image.open(img).convert('RGB')); H, W = I.shape[:2]; L = cv2.cvtColor(I, cv2.COLOR_RGB2LAB)[..., 0].astype(np.float32)
 rd = cv2.GaussianBlur(L, (0, 0), 2.5) - cv2.GaussianBlur(L, (0, 0), 22)
