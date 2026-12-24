@@ -1,6 +1,7 @@
 # Sabah kararlari (her satir: konu | gece secilen varsayilan | karar)
-- (kol D) h10d agir hasar | varsayilan: bugunku karsiz hasarli kale kalir | karli avluda kopuk duruyor; hasarli kalenin KARLI (gece/firtina da ayni) cizimi uretilsin mi?
+- (kol D) h10t avlu takimi | BAGLANDI (inceleyen onayli, kullanici tamam bekler); yalniz h10t acik, n323-kold dalinda | kareler n333/bagli_stage10_tam_*.jpg; tamam mi? Geri alma: TABLO satirinda acik: 1 silinir. Bot sonucu ayri satirda.
+- (kol D) h10d hasarli kale | varsayilan: gecici cozum, karli kale %45 biner (takim h10d'de kapali, oyuncu gormez) | agir hasarda iki yikik kulede saglam mazgal izi kaliyor; asil cozum karli/gece/firtina hasar cizimi (6 resim, hasar_eksik.md): uretilsin mi?
 - (kol D) h04d, h04t, h03t, h02t resmi | varsayilan: takim ACILMAZ, eski yerlesim kalir | boyali avlu/sur takimin disinda kaliyor (h02t: sol arkadaki kavisli sur, yola oturan yerde %9); avlusuz yeni resim uretilsin mi?
 - (kol D) h06t firtina kalesi | varsayilan: oldugu gibi kalir | yagmur perdesi opak ve kesik kenarli gorunuyor; kale_buyuk_firtina perdesiz yeniden uretilsin mi?
-- (kol D) h10d resminin solunda dikey dikis (dunya x -288, alt yari) | varsayilan: kalir | resim dosyasinda; bir sonraki h10d uretiminde duzeltilsin mi?
+- (kol D) h10d dikey dikis | varsayilan: takim resminde giderildi | kaynak onayli ham resmin ilk ~12 sutunu (surulmus); bant ayni kompozisyonun gelen/tek duzeltmesinden alindi. Bugun oyunda olan tablo_stage10_donus_e dosyasinda dikis DURUYOR: ona da uygulansin mi?
 - (kol D) isik duzeltmesi, teslim edilmis h07d/h09t/h11t/h15t | varsayilan: bu dordunde KAPALI (isikEski: 1), digerlerinde acik | duzeltme sol ustteki dik isik kosesini kaldiriyor ama huzmeyi sol uste kaydiriyor (ortalama parlaklik +1,4..+3,3); kapaliyken kose h11t ve h15t'de gorunur kaliyor. Kareler: n330/<harita>_yan.jpg; acilsin mi?

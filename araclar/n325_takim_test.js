@@ -3,7 +3,9 @@ const fs = require("fs"), path = require("path"), src = fs.readFileSync(path.joi
 const i0 = src.indexOf("var AVLUTAKIM = {"), i1 = src.indexOf("// bu bolumde kullanilacak uc doku adi", i0);
 const yap = (q) => new Function("URLSearchParams", "location", "zt", src.slice(i0, i1) + "; return { A: AVLUTAKIM, Y: n325Yer };")(URLSearchParams, { search: q }, {});
 let bulgu = 0; const de = (k, m) => { if (!k) { bulgu++; console.log("BULGU", m); } };
-de(yap("").A.acik === false, "bayrak varsayilan kapali olmali"); de(yap("?avlutakim=1").A.acik === true, "?avlutakim=1 acmali");
+for (const [q, tb, bek] of [["", {}, false], ["", { takim: { x: 1 } }, false], ["", { takim: { acik: 1 } }, true], ["?avlutakim=1", {}, true], ["?avlutakim=0", { takim: { acik: 1 } }, false]]) de(yap(q).A.acikMi(tb) === bek, `bayrak ${q || "yok"} ${JSON.stringify(tb)} -> ${bek} olmali`);
+// N333: varsayilan acik takim yalniz inceleyen onayli haritalarda
+{ const T = src.slice(src.indexOf("var TABLO = {")), ac = [...T.matchAll(/\n  harita_(\w+): \{[^]*?(?=\n  harita_|\n\};)/g)].filter((m) => /\n    takim: \{ acik: 1/.test(m[0])).map((m) => m[1]); de(ac.join() === "stage10_tam", "varsayilan acik haritalar: " + ac.join()); }
 const { A, Y } = yap(""), F = { x: 1880, y: 640 }, KF = [0.115, 0.915];
 for (const G of [540, 780, 1100]) for (const ayna of [false, true]) {
   const y = Y(F, ayna ? [1 - KF[0], KF[1]] : KF, G, ayna);
@@ -18,4 +20,6 @@ for (const G of [540, 780, 1100]) for (const ayna of [false, true]) {
   // sira: kale (F.y - 0.55G) < kopru ustundeki ve ucundaki birim (<= F.y) < on katman
   de(F.y - 0.55 * G < F.y && F.y < y.dOn, `derinlik sirasi G${G}`);
 }
+// N333: avlu dokulari acilista (ana ekran/harita) yuklenmez, yalniz takimli bolum acilirken
+{ const AG = eval(src.match(/\nvar AGIR = (\/.*\/);/)[1]); for (const h of ["", "_gece", "_kis", "_firtina"]) for (const a of ["arka", "on", "dir"]) de(AG.test(`avlu_${a}${h}`), `avlu_${a}${h} acilista yukleniyor`); }
 console.log(`n325 takim testi: ${bulgu} bulgu`); process.exit(bulgu ? 1 : 0);

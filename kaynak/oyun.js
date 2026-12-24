@@ -10997,7 +10997,7 @@ for (let h of ["aldric", "sarya", "velmora", "thorgar"]) for (let y of ["silah",
 // iPhone Safari dünya haritasına geçerken bellek taşıp sayfayı kapatıyordu ("birçok kez sorun oluştu").
 var SAVAS_YALNIZ = /^kule_[a-z]+_[23]$|^kule_[a-z]+_dal_[a-z]+$|^kule_fuzyon_[a-z]+_\d$|^kale_buyuk(_[a-z_]+)?$|^kale_zemin(_kis)?$|^sv_menzil$|^hud_(buyu|kahraman)_cercevesi$|^(zafer|yenilgi)_afisi$|^kule_halka_menusu$|^kule_menzil_halkasi$|^kare_yuva$|^sandik_odulu$|^panel_buyuk$/;
 var TANITIM_YALNIZ = ["kimlik_commander", "kimlik_exiledHeir", "kimlik_youngRuler"];
-var AGIR = /^son_sahne$|^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
+var AGIR = /^son_sahne$|^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^avlu_(arka|on|dir)(_[a-z]+)?$|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
 // N89: arayüz efekt sayfaları (yalnız gerektiği anda iner)
 et.efx_kazanim_parilti = { url: "assets/efx_kazanim_parilti.webp", frameWidth: 384, frameHeight: 216, frames: 16, sure: 900 };
 et.efx_muhur_basma = { url: "assets/efx_muhur_basma.webp", frameWidth: 256, frameHeight: 256, frames: 24, sure: 1100 };
@@ -11496,7 +11496,7 @@ function bolumSayfalari(e, t) {
   if (tb) {
     // tek tablo: eski harita, genişletilmiş dolgu ve ön plan dalları yüklenmez
     // (tek tabloda zemin bulut gölgesi yok: dokusu da yüklenmez)
-    i.push(tb.img, ...(tb.genis_parcalar || []).map((q) => q.img), ...(tb.avlu?.onsur && !N270AVLU.kapali ? [tb.avlu.onsur.img] : []), ...(n325Doku(e, (k) => !!zt[k]) ?? []), ...(AVLUTAKIM.acik && tb.takim?.onde ? [tb.takim.onde.img] : []), "sis_seridi", "isik_huzmesi");
+    i.push(tb.img, ...(tb.genis_parcalar || []).map((q) => q.img), ...(tb.avlu?.onsur && !N270AVLU.kapali ? [tb.avlu.onsur.img] : []), ...(n325Doku(e, (k) => !!zt[k]) ?? []), ...(AVLUTAKIM.acikMi(tb) && tb.takim?.onde ? [tb.takim.onde.img] : []), "sis_seridi", "isik_huzmesi");
     return [...new Set(i)].filter((k) => zt[k] || k in et);
   }
   for (let r of [haritaTam(e), "harita_stage" + (e.harita ?? e.id) + "_arka", GENIS_ACIK ? "harita_genis" + (e.harita ?? e.id) : ""]) if (zt[r]) i.push(r);
@@ -13835,7 +13835,7 @@ function n278KaleOlcek(F, KF, W, H, z, vx, vy, MU, MA, canvasH, kmin, kmax, BBT)
 }
 var N326 = { sisBulanik: new URLSearchParams(location.search).get("sis_bulanik") !== "0" }; // N326: video maskesi kenari genis yumusatilir (E tuvalde video eski orta alanda: keskin dikdortgen kose gorunmesin); ?sis_bulanik=0 kapatir
 var N270AVLU = { kapali: new URLSearchParams(location.search).get("avlu") === "0", g: +new URLSearchParams(location.search).get("avlu_g") || 0, turEski: new URLSearchParams(location.search).get("tur") === "eski", dy: new URLSearchParams(location.search).has("avlu_dy") ? +new URLSearchParams(location.search).get("avlu_dy") : null, dx: new URLSearchParams(location.search).get("avlu_dx") === null ? null : +new URLSearchParams(location.search).get("avlu_dx"), hava: new URLSearchParams(location.search).get("avlu_hava") };
-// N325/N326: AVLU TAKIMI (?avlutakim=1, varsayilan KAPALI): avlu haritaya boyali degil, kaleyle birlikte konan ayri parca. Arka katman (avlu resminin tamami) -> kale -> on katman
+// N325/N326/N333: AVLU TAKIMI (harita basina TABLO.takim.acik; ?avlutakim=1 hepsi, =0 hicbiri): avlu haritaya boyali degil, kaleyle birlikte konan ayri parca. Arka katman (avlu resminin tamami) -> kale -> on katman
 // (on sur, kopru direginin sagindan baslar) AYNI F (kopru ucu = boyali yolun ucu) ve AYNI G. Tuval 1536x1024; kale resmi pikseli -> tuval: x*0.76+262, y*0.76+14 (notlar/inceleme/n325/sablon.py).
 // avlu_dir = koprunun solundaki dis sur diregi: kalenin kayasinin ONUNDE durur ama kopru direginin/korkulugunun ve birimlerin ARKASINDA (derinlik kale + 0.5); arka katmanda kalsa altin basligini kaya keser.
 // Doku adlari: avlu_arka / avlu_on / avlu_dir (+ _gece/_kis/_firtina); araclar/n325_ayir.py avlu_<hava>.png'den uretir. Dokular yoksa bayrak acik olsa da eski yerlesim kalir.
@@ -13850,7 +13850,11 @@ var isikAlan = (G) => {
   return { x, y, w: Math.max(G.x + G.w, 2991.375) - x, h: Math.max(G.y + G.h, 1754.25) - y };
 };
 var AVLUTAKIM = {
-  acik: new URLSearchParams(location.search).get("avlutakim") === "1",
+  // kip: "1" = takim satiri/dokusu olan her haritada acik (deneme), "0" = hepsinde kapali (eski yerlesim), yoksa yalniz TABLO.takim.acik: 1 olan (inceleyen onayli) haritada
+  kip: new URLSearchParams(location.search).get("avlutakim"),
+  acikMi(tb) {
+    return this.kip === "1" || (this.kip !== "0" && !!tb?.takim?.acik);
+  },
   tw: 1536, th: 1024, s: 0.76, ox: 262, oy: 14, kg: 1200, taban: 872,
   BB: [0.0307, 0.0258, 1.0702, 1.0252],
   kutu: { arka: [284, 368, 960, 588], on: [492, 620, 752, 332], dir: [308, 640, 88, 136] }, // doku = tuvalin yalniz dolu parcasi (x, y, w, h; 4'un kati): bos saydam alan bellege yuklenmez
@@ -13861,7 +13865,7 @@ function n325Yer(F, KF, G, ayna) {
   const o = ([x, y, w, h]) => ({ ox: ayna ? 1 - (ux - x) / w : (ux - x) / w, oy: (uy - y) / h, w: w * k, h: h * k });
   return { x: F.x, y: F.y, k, arka: o(A.kutu.arka), on: o(A.kutu.on), dir: o(A.kutu.dir), dOn: F.y + (A.taban - uy) * k };
 }
-if (AVLUTAKIM.acik)
+if (AVLUTAKIM.kip !== "0")
   Object.assign(zt, {
     avlu_arka: "assets/avlu_arka.webp",
     avlu_on: "assets/avlu_on.webp",
@@ -13881,7 +13885,7 @@ if (AVLUTAKIM.acik)
   });
 // bu bolumde kullanilacak uc doku adi (havaya gore; yoksa normal; o da yoksa null)
 function n325Doku(e, var_) {
-  if (!AVLUTAKIM.acik) return null;
+  if (!AVLUTAKIM.acikMi(e?.tablo ?? tabloBul(e))) return null;
   for (let h of [kaleHavasi(e), null]) {
     let q = ["avlu_arka", "avlu_on", "avlu_dir"].map((a) => a + (h ? "_" + h : ""));
     if (q.every(var_)) return q;
@@ -14270,8 +14274,8 @@ var TABLO = {
   },
   harita_stage10_tam: {
     img: "tablo_stage10_tam_e",
-    // N326: yalniz ?avlutakim=1: kopru ucu = boyali yolun ucu, resim = N282 onayli resim (buyuk boyali avlu yok) + R1 plaka silme yamasi (araclar/n326_zemin.py)
-    takim: { x: 1857, y: 628, g: 946, eski: [[1798, 591], [1801, 493], [1836, 466], [1861, 455], [1864, 337], [1880, 303], [1918, 269], [1921, 195], [1952, 188], [1979, 202], [2043, 179], [2047, 157], [2094, 160], [2173, 171], [2178, 152], [2216, 152], [2271, 195], [2311, 215], [2341, 263], [2363, 303], [2366, 450], [2350, 530], [2280, 597], [2233, 599], [2223, 577], [2135, 577], [2094, 585], [2010, 659], [1945, 649]], tablo: { img: "tablo_stage10_tam_t" } },
+    // N333: h10t BAGLANDI (inceleyen onayli, kullanici tamam bekler). N326: kopru ucu = boyali yolun ucu, resim = N282 onayli resim (buyuk boyali avlu yok) + R1 plaka silme yamasi (araclar/n326_zemin.py)
+    takim: { acik: 1, x: 1857, y: 628, g: 946, eski: [[1798, 591], [1801, 493], [1836, 466], [1861, 455], [1864, 337], [1880, 303], [1918, 269], [1921, 195], [1952, 188], [1979, 202], [2043, 179], [2047, 157], [2094, 160], [2173, 171], [2178, 152], [2216, 152], [2271, 195], [2311, 215], [2341, 263], [2363, 303], [2366, 450], [2350, 530], [2280, 597], [2233, 599], [2223, 577], [2135, 577], [2094, 585], [2010, 659], [1945, 649]], tablo: { img: "tablo_stage10_tam_t" } },
     avlu: { dx: -206, dy: 70, ankraj: { x: 2162.7, y: 475.5 }, kale: 560, kaleMin: 681, kaleMax: 945, kaleG: 780, kaleGSabit: 815, kapi: { x: 1904.0, y: 571.3, gen: 168 }, yol: [{ x: 1755.5, y: 655.1 }], poli: [[1947.1, 224.0], [1995.0, 192.9], [2186.6, 176.1], [2402.2, 192.9], [2426.1, 271.9], [2605.8, 451.6], [2617.7, 487.5], [2450.1, 559.3], [2186.6, 571.3], [2007.0, 583.3], [1935.1, 499.5], [1899.2, 451.6], [1947.1, 355.8]], onsur: { img: "tablo_stage10_tam_onsur", x: 1789.1, y: 329.4, w: 879.0, h: 407.2 } },
     kaleHava: null,
     kaleTint: 0xddc6b4,
@@ -14648,7 +14652,7 @@ var TABLO = {
     canli: { isik: [[104, 232, 16734778], [1424, 172, 9425151], [94, 942, 8257418], [1414, 972, 10354506], [614, 532, 12611839]], vadi: [170, 330], zemin: [600, 1010] },
   },
 };
-if (AVLUTAKIM.acik) for (let t of Object.values(TABLO)) if (t.takim?.tablo) Object.assign(t, t.takim.tablo);
+for (let t of Object.values(TABLO)) if (t.takim?.tablo && AVLUTAKIM.acikMi(t)) Object.assign(t, t.takim.tablo);
 // tek tablo haritanın canlı videosu (resmin birebir hizalı canlanmış hâli): video yalnız maskenin beyaz yerlerinde (hızlı akan su, şelale, ateş; yapay zekânın yavaş "yüzen" sahnesi alınmaz) oynar,
 // yol ve zemin keskin resimden gelir. Video gelen haritada koddaki ortam efektleri kapalı (kullanıcı videoyu istiyor)
 // adresler düz yazılır: derleyici içerik parmak izi ekler, değişen maske/video telefonda yenilenir
@@ -25766,6 +25770,17 @@ class Rs extends Phaser.Scene {
     for (let k of ["arka", "on", "dir"]) T[k].setPosition(Y.x, Y.y).setOrigin(Y[k].ox, Y[k].oy).setDisplaySize(Y[k].w, Y[k].h);
     (T.arka.setDepth(this.castle.depth - 2), T.dir.setDepth(this.castle.depth + 0.5), T.on.setDepth(Y.dOn));
   }
+  // N334 (goz h10d): karli hasar cizimi gelene kadar GECICI: avlu takiminda hasarli kalenin ustune ayni kaliptaki karli kale yari saydam biner (kahverengi kale beyaz avluda kopuk duruyordu)
+  n325Kar() {
+    let k = this.castle,
+      ac = !!this.n325 && this.kaleHava === "kale_buyuk_kis" && k.texture.key.startsWith("kale_buyuk_hasar");
+    if (ac && !this.karUst) {
+      let u = (this.karUst = this.add.image(k.x, k.y, this.kaleHava).setAlpha(0.45)),
+        es = () => u.setPosition(k.x, k.y).setOrigin(k.originX, k.originY).setFlipX(k.flipX).setDisplaySize(k.displayWidth, k.displayHeight).setDepth(k.depth + 0.1);
+      (es(), this.events.on("postupdate", es), u.once("destroy", () => (this.events.off("postupdate", es), (this.karUst = null))));
+    }
+    this.karUst?.setVisible(ac);
+  }
   kozHaleKur(F, KF, G, ayna) {
     let k = this.kozPl?.hale,
       d = k && EFX[k];
@@ -26032,6 +26047,7 @@ class Rs extends Phaser.Scene {
           (d.setScale(1.2 + Math.random()), this.tweens.add({ targets: d, y: d.y - 80, scale: d.scale * 1.8, alpha: 0, duration: 1400, onComplete: () => d.destroy() }));
         }
         this.cameras.main.shake(260, 0.004);
+        this.n325Kar();
       }
       return;
     }

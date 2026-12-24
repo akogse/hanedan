@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); AS = os.path.join(KOK, 'assets')
 JS = r"""
 const fs=require('fs'),src=fs.readFileSync(process.argv[1],'utf8').split(/\r?\n/).join('\n');const b=(x,y)=>({x,y});
-const i0=src.indexOf('var AVLUTAKIM = {'),i1=src.indexOf('if (AVLUTAKIM.acik)',i0);
+const i0=src.indexOf('var AVLUTAKIM = {'),i1=src.indexOf('if (AVLUTAKIM.kip !==',i0);
 const {A,Y}=new Function('URLSearchParams','location',src.slice(i0,i1)+';return {A:AVLUTAKIM,Y:n325Yer}')(URLSearchParams,{search:''});
 const t0=src.indexOf('var TABLO = {'),t1=src.indexOf('\n};\n',t0)+3;const T=eval('('+src.slice(t0+12,t1-1)+')');const KF=[0.115,0.915],o={};
 for(const [k,t] of Object.entries(T)) if(t.takim){const q=t.takim,F={x:q.x,y:q.y},y=Y(F,KF,q.g,false),K=(l)=>[y.x-l.ox*l.w,y.y-l.oy*l.h,l.w,l.h],h=t.kaleHava,s=h?'_'+h:'',d=F.y-q.g*0.55;
