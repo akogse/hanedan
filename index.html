@@ -12626,7 +12626,7 @@ function bolumSayfalari(e, t) {
   if (tb) {
     // tek tablo: eski harita, genişletilmiş dolgu ve ön plan dalları yüklenmez
     // (tek tabloda zemin bulut gölgesi yok: dokusu da yüklenmez)
-    i.push(tb.img, ...(tb.genis_parcalar || []).map((q) => q.img), ...(tb.avlu?.onsur && !N270AVLU.kapali ? [tb.avlu.onsur.img] : []), ...(n325Doku(e, (k) => !!zt[k]) ?? []), ...(AVLUTAKIM.acikMi(tb) ? ["", "_hasar_hafif", "_hasar"].map((q) => n337Dik("kale_buyuk" + (q || (kaleHavasi(e) ? "_" + kaleHavasi(e) : "")), "kale_buyuk" + (kaleHavasi(e) ? "_" + kaleHavasi(e) : ""))).filter((k) => k && zt[k]) : []), ...[KAIDE.doku(e, (k) => !!zt[k])].filter(Boolean), ...(AVLUTAKIM.acikMi(tb) && tb.takim?.onde ? [tb.takim.onde.img] : []), "sis_seridi", "isik_huzmesi");
+    i.push(tb.img, ...(tb.genis_parcalar || []).map((q) => q.img), ...(tb.avlu?.onsur && !N270AVLU.kapali ? [tb.avlu.onsur.img] : []), ...(n325Doku(e, (k) => !!zt[k]) ?? []), ...(AVLUTAKIM.acikMi(tb) ? ["", "_hasar_hafif", "_hasar"].flatMap((q) => { let h = "kale_buyuk" + (kaleHavasi(e) ? "_" + kaleHavasi(e) : ""), k = q ? n362Hasar(q, h) : h; return [q && k, n337Dik(k, h)]; }).filter((k) => k && zt[k]) : []), ...[KAIDE.doku(e, (k) => !!zt[k])].filter(Boolean), ...(AVLUTAKIM.acikMi(tb) && tb.takim?.onde ? [tb.takim.onde.img] : []), "sis_seridi", "isik_huzmesi");
     return [...new Set(i)].filter((k) => zt[k] || k in et);
   }
   for (let r of [haritaTam(e), "harita_stage" + (e.harita ?? e.id) + "_arka", GENIS_ACIK ? "harita_genis" + (e.harita ?? e.id) : ""]) if (zt[r]) i.push(r);
@@ -15049,6 +15049,18 @@ if (AVLUTAKIM.kip !== "0")
     kale_dik_kis_hafif: "assets/kale_dik_kis_hafif.webp?v=13514bc0",
     kale_dik_kis_hasar: "assets/kale_dik_kis_hasar.webp?v=c9c0e2a7",
     kale_dik_kizilay: "assets/kale_dik_kizilay.webp?v=87db0f55",
+    kale_buyuk_hasar_kis: "assets/kale_buyuk_hasar_kis.webp?v=37835d84", // N362/4: havaya gore hasarli kale
+    kale_dik_hasar_kis: "assets/kale_dik_hasar_kis.webp?v=49ebed61",
+    kale_buyuk_hasar_hafif_kis: "assets/kale_buyuk_hasar_hafif_kis.webp?v=dbebea5a", // N362/4: havaya gore hasarli kale
+    kale_dik_hasar_hafif_kis: "assets/kale_dik_hasar_hafif_kis.webp?v=36d0e990",
+    kale_buyuk_hasar_gece: "assets/kale_buyuk_hasar_gece.webp?v=459b4dc6", // N362/4: havaya gore hasarli kale
+    kale_dik_hasar_gece: "assets/kale_dik_hasar_gece.webp?v=1b0fdb84",
+    kale_buyuk_hasar_hafif_gece: "assets/kale_buyuk_hasar_hafif_gece.webp?v=9f068738", // N362/4: havaya gore hasarli kale
+    kale_dik_hasar_hafif_gece: "assets/kale_dik_hasar_hafif_gece.webp?v=908609c2",
+    kale_buyuk_hasar_firtina: "assets/kale_buyuk_hasar_firtina.webp?v=346beae5", // N362/4: havaya gore hasarli kale
+    kale_dik_hasar_firtina: "assets/kale_dik_hasar_firtina.webp?v=7989187b",
+    kale_buyuk_hasar_hafif_firtina: "assets/kale_buyuk_hasar_hafif_firtina.webp?v=c34d77ed", // N362/4: havaya gore hasarli kale
+    kale_dik_hasar_hafif_firtina: "assets/kale_dik_hasar_hafif_firtina.webp?v=81e66400",
     tablo_stage10_tam_t: "assets/tablo_stage10_tam_t.webp?v=7fb857cb",
     tablo_stage10_donus_t: "assets/tablo_stage10_donus_t.webp?v=2875883b",
     tablo_stage10_donus_sancak: "assets/tablo_stage10_donus_sancak.webp?v=e903961a",
@@ -15105,6 +15117,7 @@ Object.assign(zt, {
   kaide_kis: "assets/kaide_kis.webp?v=ad6b061d",
   kaide_firtina: "assets/kaide_firtina.webp?v=0c0084f7",
   kaide_mor: "assets/kaide_mor.webp?v=fb67d0df",
+  kaide_lav: "assets/kaide_lav.webp?v=290eaba9",
 });
 // N338 (goz h05d): firtina/gece hasar cizimi gelene kadar GECICI (kardaki n325Kar'in karsiligi): gunduz hasar resmi firtina/gece kalesinin tonuna cekilir. Matris iki resimden hesaplandi
 // (hasar_hafif -> hava kalesi, en kucuk kareler + esit kontrast, mesaleler haric); hasar izleri aynen kalir.
@@ -15114,16 +15127,21 @@ var HASAR_TON = {
 };
 function hasarTonu(sahne) {
   let m = HASAR_TON[kaleHavasi(sahne.stage)];
-  return m && sahne.n325 && sahne.castle?.preFX && sahne.castle.texture.key.startsWith("kale_buyuk_hasar") ? m : null;
+  return m && sahne.n325 && sahne.castle?.preFX && /^kale_buyuk_hasar(_hafif)?$/.test(sahne.castle.texture.key) ? m : null;
 }
 // bu bolumde kullanilacak uc doku adi (havaya gore; yoksa normal; o da yoksa null)
 // N337 (goz h12t Z1): koprunun sag on diregi + sag korkulugu kale resminin icinde ve kale birimlerin arkasinda: kopruden gecen birim diregin ustune biniyordu. Ayni pikseller (araclar/n337_direk.py)
 // on surla ayni derinlikte bir kez daha cizilir. Doku adi kalenin o anki dokusundan; baska siluetli bir gorunum gelirse parca cizilmez.
+// N362/4: kalenin havasina ozel hasar resmi varsa o, yoksa gunduz hasar resmi
+function n362Hasar(q, kale) {
+  let h = /^kale_buyuk_(kis|gece|firtina)$/.exec(kale)?.[1], a = "kale_buyuk" + q;
+  return h && M(a + "_" + h) ? a + "_" + h : a;
+}
 function n337Dik(kale, hava) {
   if (kale === "kale_kizilay") return "kale_dik_kizilay"; // giyilmis Kizil Ay kalesi (tek kale gorunumu)
-  if (!/^kale_buyuk(_gece|_kis|_firtina|_hasar|_hasar_hafif)?$/.test(kale)) return null;
+  if (!/^kale_buyuk(_gece|_kis|_firtina|(_hasar|_hasar_hafif)(_gece|_kis|_firtina)?)?$/.test(kale)) return null;
   let q = kale.slice(10);
-  return "kale_dik" + (hava === "kale_buyuk_kis" && q.startsWith("_hasar") ? (q === "_hasar" ? "_kis_hasar" : "_kis_hafif") : q);
+  return "kale_dik" + (hava === "kale_buyuk_kis" && /^_hasar(_hafif)?$/.test(q) ? (q === "_hasar" ? "_kis_hasar" : "_kis_hafif") : q);
 }
 function n325Doku(e, var_) {
   if (!AVLUTAKIM.acikMi(e?.tablo ?? tabloBul(e))) return null;
@@ -15675,7 +15693,7 @@ var TABLO = {
     img: "tablo_stage9_donus_f", // N346/N356: plakasiz boyama, eski kadraj ortada 1,277x; yol boyali yolun ucunda biter
     ex: 213,
     ey: 142,
-    kaide: { acik: 1, tint: 0xb08a78 },
+    kaide: { acik: 1, hava: "lav" },
     takim: { acik: 1, x: 1341, y: 569, g: 884, ust: 1, eski: [], kahraman: { x: 1161, y: 524 } },
     seritYok: true,
     kaleHava: "",
@@ -27246,7 +27264,7 @@ class Rs extends Phaser.Scene {
     let k = this.castle,
       kar = !!this.n325 && this.kaleHava === "kale_buyuk_kis",
       agir = kar && k.texture.key === "kale_buyuk_hasar" && !!k.preFX, // agir hasarda siluet farkli (yikik kuleler): bindirme saglam mazgal izi birakir; onun yerine kalenin kendi rengi soguk/acik
-      ac = kar && !agir && k.texture.key.startsWith("kale_buyuk_hasar");
+      ac = kar && !agir && /^kale_buyuk_hasar(_hafif)?$/.test(k.texture.key);
     if (agir && !k.karRenk) {
       let d = 0.45,
         l = [0.299 * (1 - d), 0.587 * (1 - d), 0.114 * (1 - d)],
@@ -27521,9 +27539,9 @@ class Rs extends Phaser.Scene {
         // N156: giyilmiş kale görünümünün hasar resmi yok: aynı resim kalır, aşama değişimi yine duman/sarsıntı/alev verir
         ko = !!this.kozPl?.kale,
         asama = r < 0.33 ? 2 : r < 0.66 ? 1 : 0,
-        k = ko ? this.kaleHava : r < 0.33 && M("kale_buyuk_hasar") ? "kale_buyuk_hasar" : r < 0.66 && M("kale_buyuk_hasar_hafif") ? "kale_buyuk_hasar_hafif" : this.kaleHava;
+        k = ko ? this.kaleHava : r < 0.33 && M("kale_buyuk_hasar") ? n362Hasar("_hasar", this.kaleHava) : r < 0.66 && M("kale_buyuk_hasar_hafif") ? n362Hasar("_hasar_hafif", this.kaleHava) : this.kaleHava;
       if (ko ? (this.kozAsama ?? 0) !== asama : this.castle.texture.key !== k) {
-        ((this.kozAsama = asama), ko || this.castle.setTexture(k), this.kaleTint(), this.kaleAlev(ko ? asama : k.endsWith("_hasar") ? 2 : k.endsWith("_hafif") ? 1 : 0));
+        ((this.kozAsama = asama), ko || this.castle.setTexture(k), this.kaleTint(), this.kaleAlev(ko ? asama : k === this.kaleHava ? 0 : k.includes("_hafif") ? 1 : 2));
         // aşama değişimi: büyük toz bulutu ve sarsıntı
         for (let i = 0; i < 6; i++) {
           let d = this.add.image(this.castle.x + (Math.random() - 0.2) * 260, this.castle.y - Math.random() * 220, "duman").setTint(9077363).setAlpha(0.75).setDepth(this.castle.depth + 2);

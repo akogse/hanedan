@@ -17,9 +17,9 @@ kis = oku('_kis'); hh = oku('_hasar_hafif'); ag = np.asarray(oku('_hasar')).asty
 for i, (kz, ot) in enumerate(((1.12, 6), (1.2, 10), (1.34, 18))): r[..., i] = sum(ag[..., j] * (L[j] + (D if i == j else 0)) * kz for j in range(3)) + ot
 k = np.asarray(kis).astype(float); h = np.asarray(hh).astype(float); t = .45 * k[..., 3:] / 255; f = np.concatenate([k[..., :3] * t + h[..., :3] * (1 - t), np.maximum(k[..., 3:], h[..., 3:])], 2)
 U = lambda a: Image.fromarray(np.clip(a, 0, 255).round().astype(np.uint8)); P = []
-for ad, I, hat in (('', oku(''), HAT), ('_gece', oku('_gece'), HAT), ('_kis', kis, KAR), ('_firtina', oku('_firtina'), HAT), ('_hasar_hafif', hh, HAT), ('_hasar', oku('_hasar'), HAT), ('_kis_hafif', U(f), KAR), ('_kis_hasar', U(r), HAT), ('_kizilay', Image.open(os.path.join(A, 'kozmetik', 'kale_kizilay.webp')).convert('RGBA'), KIZ)):
+for ad, I, hat in (('', oku(''), HAT), ('_gece', oku('_gece'), HAT), ('_kis', kis, KAR), ('_firtina', oku('_firtina'), HAT), ('_hasar_hafif', hh, HAT), ('_hasar', oku('_hasar'), HAT), ('_kis_hafif', U(f), KAR), ('_kis_hasar', U(r), HAT), *[('_%s_%s' % (v, h), oku('_%s_%s' % (v, h)), KAR if (v, h) == ('hasar_hafif', 'kis') else HAT) for h in ('kis', 'gece', 'firtina') for v in ('hasar', 'hasar_hafif')], ('_kizilay', Image.open(os.path.join(A, 'kozmetik', 'kale_kizilay.webp')).convert('RGBA'), KIZ)):
     q = kes(I, hat); p = os.path.join(A, 'kale_dik%s.webp' % ad); q.save(p, 'WEBP', quality=92, method=6); print('kale_dik' + ad, q.size, os.path.getsize(p) // 1024, 'KB'); P.append(q)
 if len(sys.argv) > 1:
-    o = Image.new('RGB', (W * 5 * 2, H * 2 * 2), (255, 0, 255))
+    o = Image.new('RGB', (W * 5 * 2, H * 3 * 2), (255, 0, 255))
     for i, q in enumerate(P): b = Image.new('RGBA', q.size, (255, 0, 255, 255)); b.alpha_composite(q); o.paste(b.resize((W * 2, H * 2), 3).convert('RGB'), ((i % 5) * W * 2, (i // 5) * H * 2))
     o.save(sys.argv[1])
