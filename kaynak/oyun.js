@@ -4594,6 +4594,20 @@ function yanSimge(sc, t, key, boy, ara = 8) {
   im.setPosition(t.x - t.displayWidth * t.originX - ara - boy / 2, t.y + t.displayHeight * (0.5 - t.originY));
   return im;
 }
+// H6: serit bandina gorunen harf yuksekligine gore sigdirir (en fazla boy) ve harfleri y'ye ortalar
+function seritOrtala(t, boy) {
+  let mt = t.style.metrics, c = t.context;
+  c.save(), (c.font = t.style._font);
+  let k = c.measureText(t.text);
+  c.restore();
+  let a = k.actualBoundingBoxAscent, d = k.actualBoundingBoxDescent;
+  if (mt && a > 0) {
+    let o = Math.min(1, boy / ((a + d) * t.scaleY));
+    t.setScale(t.scaleX * o, t.scaleY * o);
+    t.y -= (mt.ascent - (a - d) / 2 - (mt.ascent + mt.descent) / 2) * t.scaleY;
+  }
+  return t;
+}
 function sigdir(t, max, metin) {
   if (metin !== void 0) t.setText(metin);
   // sığmıyorsa önce harf aralığı (N105: küçültmeden önce) daraltılır; ölçek en son çare
@@ -17720,7 +17734,7 @@ class _s extends Phaser.Scene {
       gecti && kart.setTint(9079434);
       kap.add(kart);
       // üstteki altın şeritte gün, ortadaki yuvada ödül, alttaki plakada miktar; takviye adı kartın altında
-      kap.add(sigdir(this.add.text(x, y + KH * (bu ? -0.306 : son ? -0.31 : -0.368), m("takvim.gun", { n: i + 1 }), z(bu ? 21 : 23, "#3a2405", "900")).setOrigin(0.5), KW * 0.54));
+      kap.add(seritOrtala(sigdir(this.add.text(x, y + KH * (bu ? -0.301 : son ? -0.3 : -0.36), m("takvim.gun", { n: i + 1 }), z(bu ? 21 : 23, "#3a2405", "900")).setOrigin(0.5), KW * 0.54), bu ? 20 : 22));
       let ik = takvimIkon(o);
       M(ik) && kap.add(wt(C(this, x, y + KH * 0.015, ik, 1), o.tk ? 102 : 95).setAlpha(gecti ? 0.4 : 1));
       kap.add(sigdir(this.add.text(x, y + KH * 0.335, o.tk ? "×1" : takvimYazi(o), z(27, "#1c0f00", "900")).setOrigin(0.5), KW * 0.56));
