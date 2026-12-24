@@ -12601,7 +12601,7 @@ function bolumSayfalari(e, t) {
   if (tb) {
     // tek tablo: eski harita, genişletilmiş dolgu ve ön plan dalları yüklenmez
     // (tek tabloda zemin bulut gölgesi yok: dokusu da yüklenmez)
-    i.push(tb.img, ...(tb.genis_parcalar || []).map((q) => q.img), ...(tb.avlu?.onsur && !N270AVLU.kapali ? [tb.avlu.onsur.img] : []), "sis_seridi", "isik_huzmesi");
+    i.push(tb.img, ...(tb.genis_parcalar || []).map((q) => q.img), ...(tb.avlu?.onsur && !N270AVLU.kapali ? [tb.avlu.onsur.img] : []), ...(n325Doku(e, (k) => !!zt[k]) ?? []), "sis_seridi", "isik_huzmesi");
     return [...new Set(i)].filter((k) => zt[k] || k in et);
   }
   for (let r of [haritaTam(e), "harita_stage" + (e.harita ?? e.id) + "_arka", GENIS_ACIK ? "harita_genis" + (e.harita ?? e.id) : ""]) if (zt[r]) i.push(r);
@@ -14923,9 +14923,9 @@ var DUNYA_G = { sw: 1536, sh: 1024, cw: 1180, ch: 664, y: 210, x: [356, 0] },
 // N299: kale boyu HARITA BASINA SABIT (TABLO.avlu.kaleG = bugunku avluya SIGAN deger min(G_sabit, G_max); kaleGSabit = en dar gorunum 1050x450 G_hedef, yeni avlu resmi gelince kaleG = kaleGSabit tek satir); bu fonksiyon yalniz GUVENLIK KISKACI: G = min(kaleG, mevcut ekran siniri). ?kale_sabit=0 eski kaleMax ust siniri.
 var N291 = { kapali: new URLSearchParams(location.search).get("dusman_oku") === "0", alfa: +(new URLSearchParams(location.search).get("do_a") || 0.9), dy: +(new URLSearchParams(location.search).get("do_y") || 4) };
 var N278 = { kaleSabitKapali: new URLSearchParams(location.search).get("kale_sabit") === "0", g11Kapali: new URLSearchParams(location.search).get("g11kilit") === "0", kapali: new URLSearchParams(location.search).get("kale_dyn") === "0", seritEski: new URLSearchParams(location.search).has("serit_eski") };
-function n278KaleOlcek(F, KF, W, H, z, vx, vy, MU, MA, canvasH, kmin, kmax) {
+function n278KaleOlcek(F, KF, W, H, z, vx, vy, MU, MA, canvasH, kmin, kmax, BBT) {
   // kale sprite opak sinir kutusu (bayrak dahil, 4 hava varyantinin birlesimi), 1200 tuvale oranli
-  const BB = [0.0333, 0.0258, 0.9942, 0.96], pay = (8 * H) / canvasH, sx = (F.x - vx) * z, sy = (F.y - vy) * z;
+  const BB = BBT ?? [0.0333, 0.0258, 0.9942, 0.96], pay = (8 * H) / canvasH, sx = (F.x - vx) * z, sy = (F.y - vy) * z;
   const L = {
     ust: (sy - MU - pay) / (z * (KF[1] - BB[1])),
     sol: (sx - pay) / (z * (KF[0] - BB[0])),
@@ -14939,6 +14939,31 @@ function n278KaleOlcek(F, KF, W, H, z, vx, vy, MU, MA, canvasH, kmin, kmax) {
   return { G: g, bagli, altAsim: kmin != null && g < kmin, tepeEkranY: sy - (KF[1] - BB[1]) * g * z, L };
 }
 var N270AVLU = { kapali: new URLSearchParams(location.search).get("avlu") === "0", g: +new URLSearchParams(location.search).get("avlu_g") || 0, turEski: new URLSearchParams(location.search).get("tur") === "eski", dy: new URLSearchParams(location.search).has("avlu_dy") ? +new URLSearchParams(location.search).get("avlu_dy") : null, dx: new URLSearchParams(location.search).get("avlu_dx") === null ? null : +new URLSearchParams(location.search).get("avlu_dx"), hava: new URLSearchParams(location.search).get("avlu_hava") };
+// N325: AVLU TAKIMI (?avlutakim=1, varsayilan KAPALI): avlu haritaya boyali degil, kaleyle birlikte konan ayri parca. Arka katman (zemin + arka sur) -> kale -> on katman
+// (on sur + iki giris diregi) AYNI F (kopru ucu = boyali yolun ucu) ve AYNI G. Tuval 1536x1024; kale resmi pikseli -> tuval: x*0.76+262, y*0.76+14 (notlar/inceleme/n325/sablon.py).
+// Doku adlari: avlu_arka / avlu_on (+ _gece/_kis/_firtina); araclar/n325_ayir.py avlu_<hava>.png'yi ikiye ayirir. Dokular yoksa bayrak acik olsa da eski yerlesim kalir.
+// ac = giris acikliginin ortasi (tuval x): on katman burada iki parcaya bolunur; her parca KENDI direginin tabanina gore siralanir (kopruden giren sol diregin onunden, sag diregin arkasindan gecer).
+// BB = takimin opak siniri (G orani, KF ile ayni eksen): ekran kiskaci kaleyi degil butun takimi sigdirir.
+var AVLUTAKIM = {
+  acik: new URLSearchParams(location.search).get("avlutakim") === "1",
+  tw: 1536, th: 1024, s: 0.76, ox: 262, oy: 14, kg: 1200, ac: 412,
+  taban: [765, 856], // sol / sag giris direginin taban y'si (tuval)
+  BB: [0.025, 0.0258, 1.083, 1.044],
+};
+// saf: kopru ayagi KF (kale kesri) -> takim tuvalindeki origin, tuval olcegi (dunya/tuval pikseli) ve on parcalarin derinligi
+function n325Yer(F, KF, G, ayna) {
+  const A = AVLUTAKIM, k = G / (A.kg * A.s), kx = ayna ? 1 - KF[0] : KF[0], ux = (kx * A.kg * A.s + A.ox) / A.tw, oy = (KF[1] * A.kg * A.s + A.oy) / A.th;
+  return { x: F.x, y: F.y, ox: ayna ? 1 - ux : ux, oy, k, dSol: F.y + (A.taban[0] - oy * A.th) * k, dSag: F.y + (A.taban[1] - oy * A.th) * k };
+}
+// bu bolumde kullanilacak iki doku adi (havaya gore; yoksa normal; o da yoksa null)
+function n325Doku(e, var_) {
+  if (!AVLUTAKIM.acik) return null;
+  for (let h of [kaleHavasi(e), null]) {
+    let q = ["avlu_arka", "avlu_on"].map((a) => a + (h ? "_" + h : ""));
+    if (q.every(var_)) return q;
+  }
+  return null;
+}
 var N260 = (() => {
   if (typeof location === "undefined") return { bplus: 0, force: !1, c1: 0 };
   let q = new URLSearchParams(location.search),
@@ -25027,7 +25052,7 @@ class Rs extends Phaser.Scene {
         });
       } else this.add.image(G.x, G.y, TB.img).setOrigin(0).setDisplaySize(G.w, G.h).setDepth(-1020);
       // N270 (G10b): on sur/sutun resim parcasi (resmin kendi pikselleri) kale ve dusmanin ustune; kapi agzi parcanin disinda, acik
-      if (TB.avlu?.onsur && !N270AVLU.kapali && this.textures.exists(TB.avlu.onsur.img)) {
+      if (TB.avlu?.onsur && !N270AVLU.kapali && !n325Doku(e, (k) => this.textures.exists(k)) && this.textures.exists(TB.avlu.onsur.img)) {
         let O = TB.avlu.onsur;
         this.add.image(O.x, O.y, O.img).setOrigin(0).setDisplaySize(O.w, O.h).setDepth(700);
       }
@@ -25167,10 +25192,13 @@ class Rs extends Phaser.Scene {
         else while (dF > P0.length - 300 && P0.at(dF).x + (1 - KF[0]) * G > sag) dF -= 10;
       }
       let F = ank ? { x: ank.x, y: ank.y } : P0.at(Math.max(0, dF)),
-        AV = TB?.avlu && !N270AVLU.kapali ? TB.avlu : null;
+        TK = TB ? n325Doku(e, (k) => this.textures.exists(k)) : null,
+        AV = TB?.avlu && !N270AVLU.kapali && !TK ? TB.avlu : null;
+      // N325: takimda F = boyali yolun ucu (istege bagli TABLO.takim {x, y, g} ince ayar), G = takim.g ya da avlunun sabit kale boyu
+      if (TK) ((F = TB.takim?.x != null ? { x: TB.takim.x, y: TB.takim.y } : F), (G = TB.takim?.g ?? TB.avlu?.kaleG ?? G));
       if (AV) ((ayna = !1), (KF = KOPRU_AYAK), (KK = KALE_KAPI), (G = N270AVLU.g || AV.kale), (F = { x: AV.ankraj.x + (N270AVLU.dx ?? AV.dx ?? 0), y: AV.ankraj.y + (N270AVLU.dy ?? (N270AVLU.dx != null ? 0 : AV.dy ?? 0)) }));
-      if (!AV && !ayna && F.x + (1 - KF[0]) * G > sag) G = Math.max(440, (sag - F.x) / (1 - KF[0]));
-      if (!AV && ayna && F.x - KF[0] * G < sol) G = Math.max(440, (F.x - sol) / KF[0]);
+      if (!AV && !TK && !ayna && F.x + (1 - KF[0]) * G > sag) G = Math.max(440, (sag - F.x) / (1 - KF[0]));
+      if (!AV && !TK && ayna && F.x - KF[0] * G < sol) G = Math.max(440, (F.x - sol) / KF[0]);
       let D = AV ? { x: AV.kapi.x, y: AV.kapi.y } : { x: F.x + (KK[0] - KF[0]) * G, y: F.y + (KK[1] - KF[1]) * G },
         Fy = AV ? { x: ank.x, y: ank.y } : F;
       let kh = kaleHavasi(e);
@@ -25178,10 +25206,20 @@ class Rs extends Phaser.Scene {
       // N156: giyilmiş kale görünümü (aynı tuval, aynı köprü ayağı / kapı kesirleri)
       if (this.kozPl?.kale && this.textures.exists(this.kozPl.kale)) this.kaleHava = this.kozPl.kale;
       this.castle = this.add.image(F.x, F.y, this.kaleHava).setOrigin(KF[0], KF[1]).setFlipX(ayna);
+      this.n325 = null;
+      if (TK) {
+        let im = (k) => this.add.image(F.x, F.y, k).setFlipX(ayna),
+          A = AVLUTAKIM,
+          arka = im(TK[0]),
+          sol = im(TK[1]).setCrop(0, 0, A.ac, A.th),
+          sg = im(TK[1]).setCrop(A.ac, 0, A.tw - A.ac, A.th);
+        this.n325 = { arka, sol, sag: sg, F, KF, ayna };
+      }
       this.kaleAyna = ayna;
       (this.castle.setScale(G / this.castle.width).setDepth(F.y - G * 0.55), (this.castleInBg = !1), (this.kaleSprite = !0), this.kaleTint());
       this.kozHaleKur(F, KF, G, ayna);
       if (AV) this.n278AV = { F, KF, G0: G, kmin: AV.kaleMin, kmax: (!N278.kaleSabitKapali && AV.kaleG) || AV.kaleMax, GL: AV.golge };
+      if (TK) ((this.n278AV = { F, KF, G0: G, kmin: null, kmax: G, GL: null, BB: ayna ? [1 - AVLUTAKIM.BB[2], AVLUTAKIM.BB[1], 1 - AVLUTAKIM.BB[0], AVLUTAKIM.BB[3]] : AVLUTAKIM.BB }), this.n325Olcek(G));
       // N272: avluda kale ayagina yumusak golge (golge_yumusak, kodla cizim yok): TABLO.avlu.golge = {dx, dy, a}: kale genisligi cinsinden kayma, alfa
       let GL = AV?.golge ?? (TB?.kaleGolge && !N270AVLU.kapali ? TB.kaleGolge : null);
       if (this.n278AV) this.n278AV.GL = GL;   // N278: yeniden olcekte gercek golge ayari (AV.golge yoksa TB.kaleGolge) — onceden A.GL.dx undefined hatasi veriyordu
@@ -25197,7 +25235,7 @@ class Rs extends Phaser.Scene {
       // kalenin oturduğu düzlük: arkasında devam eden toprak yolu örter, kale havada durmaz
       {
         let zk = e.hava === "kis" && M("kale_zemin_kis") ? "kale_zemin_kis" : M("kale_zemin") ? "kale_zemin" : null;
-        if (zk && !AV) {
+        if (zk && !AV && !TK) {
           let z = this.add.image(F.x + ((ayna ? 0.44 : 0.56) - KF[0]) * G, F.y + (0.7 - KF[1]) * G, zk).setDepth(-880).setFlipX(ayna);
           (z.setScale((G * 1.12) / z.width), (this.kaleZemin = z), this.kaleTint.call({ kaleSprite: !0, stage: this.stage, castle: z }));
         }
@@ -26748,18 +26786,27 @@ class Rs extends Phaser.Scene {
       H = c.height,
       vx = c.midPoint.x - W / z / 2,
       vy = c.midPoint.y - H / z / 2,
-      r = n278KaleOlcek(A.F, A.KF, W, H, z, vx, vy, MENU_UST, MENU_ALT, this.scale.displaySize?.height || H, A.kmin, A.kmax),
+      r = n278KaleOlcek(A.F, A.KF, W, H, z, vx, vy, MENU_UST, MENU_ALT, this.scale.displaySize?.height || H, A.kmin, A.kmax, A.BB),
       G = r.G,
       F = A.F,
       KF = A.KF,
       k = G / A.G0;
     this.castle.setScale(G / this.castle.width).setDepth(F.y - G * 0.55);
+    this.n325Olcek(G);
     if (this.kaleGolge && A.GL) this.kaleGolge.setPosition(F.x + (0.5 - KF[0] + A.GL.dx) * G, F.y + (0.84 - KF[1] + A.GL.dy) * G).setDisplaySize(G * 1.15, G * 0.42).setDepth(this.castle.depth - 1);
     if (this.kozHale) this.kozHale.setScale(this.kozHale.scale * (G / (A.Gs || A.G0)));
     A.Gs = G;
     this.n278Log = { G: Math.round(G), bagli: r.bagli, altAsim: r.altAsim, tepeY: Math.round(r.tepeEkranY * (this.scale.displaySize?.height || H) / H), z, W, H, vx, vy };
     // tur sonu kamera kaymasi kale tepesini HUD'un altina sokmasin (artan pay, tasarim birimi)
     this.n278TepePay = r.tepeEkranY - MENU_UST;
+  }
+  // N325: takimin uc parcasi kaleyle ayni F ve G'ye oturur; arka kale golgesinin de altinda, on parcalar kendi direklerinin taban derinliginde
+  n325Olcek(G) {
+    let T = this.n325;
+    if (!T) return;
+    let Y = n325Yer(T.F, T.KF, G, T.ayna);
+    for (let q of [T.arka, T.sol, T.sag]) q.setPosition(Y.x, Y.y).setOrigin(Y.ox, Y.oy).setScale((Y.k * AVLUTAKIM.tw) / q.width);
+    (T.arka.setDepth(this.castle.depth - 2), T.sol.setDepth(Y.dSol), T.sag.setDepth(Y.dSag));
   }
   kozHaleKur(F, KF, G, ayna) {
     let k = this.kozPl?.hale,
@@ -26790,6 +26837,12 @@ class Rs extends Phaser.Scene {
       (ki.doy && cm.saturate(ki.doy), ki.kontrast && cm.contrast(ki.kontrast));
       // N289: kaleIsik.rim [renk, guc]: sahnenin isik renginde ince dis hale (kizil gece kalesi koyu siluet olmasin)
       if (ki.rim) this.castle.preFX.addGlow(ki.rim[0], ki.rim[1], 0, !1, 0.12, 8);
+    }
+    // N325: avlu katmanlari kaleyle ayni tonda (ayni tint kurali: katmanin kendi hava surumu varsa hava karartmasi yok; ayni TABLO.kaleTint + kaleIsik)
+    if (this.n325) {
+      let tb = this.stage.tablo,
+        st = { ...this.stage, tablo: { ...tb, kaleIsik: tb?.kaleIsik && { ...tb.kaleIsik, rim: null } } };
+      for (let q of [this.n325.arka, this.n325.sol, this.n325.sag]) this.kaleTint.call({ kaleSprite: !0, stage: st, castle: q });
     }
   }
   kapi(e = 0) {
@@ -27462,7 +27515,7 @@ class Rs extends Phaser.Scene {
       home = [c.midPoint.x, c.midPoint.y],
       P = this.paths[0],
       gr = (P.pts || []).find((q) => q.x > 60) || P.at(0),
-      ka = (this.stage.tablo?.avlu && !N270AVLU.kapali ? { x: this.stage.tablo.avlu.ankraj.x + 150, y: this.stage.tablo.avlu.ankraj.y - 80 } : null) || this.stage.tablo?.castle || (this.castle ? { x: this.castle.x, y: this.castle.y } : null);
+      ka = (this.n325 ? { x: this.n325.F.x + 150, y: this.n325.F.y - 80 } : null) || (this.stage.tablo?.avlu && !N270AVLU.kapali ? { x: this.stage.tablo.avlu.ankraj.x + 150, y: this.stage.tablo.avlu.ankraj.y - 80 } : null) || this.stage.tablo?.castle || (this.castle ? { x: this.castle.x, y: this.castle.y } : null);
     if (!gr || !ka) return;
     // N272: tur boyunca hedef nokta (giris / kale) ust-alt menu cubuklarinin arasinda (16 px pay) kalir: kamera merkezi y'si buna gore kisilir
     let H = this.scale.height,
