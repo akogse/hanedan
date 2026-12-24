@@ -31,3 +31,4 @@ h02t: paket hazir (E asset tablo_stage2_tam_e, 12 plaka, 6 X eski avlu+cit, F (1
 h14t: paket hazir (3:2 + E, F (1235,700), 12 plaka, 5 X, runik daire merdiveni COVER); m1 istisna talebi; goz bekler.
 h03d: paket hazir (3:2 + E, F (1700,700), 10 plaka, 5 X, boyali eski avlu); m1+m5 istisna talebi; goz bekler.
 N338(4) h10d: G9/G11/G3 yerel yama denendi: Telea (h10d_yama_telea.png) bulanik leke, kar dokusu ile klon (h10d_yama_klon.png) gorunur iz: IZ VAR -> uretim listesinde (h10d_plakasiz_onhazirlik, 12 plaka).
+N339(c) h10d yerel yama: G11/G9/G3 plakalari 1_resim.png'den, ayni resmin temiz kar parcasindan (988,348; 124x76; yatay/dikey ayna) 5 px yumusak kenarla dolduruldu: iz gozle YOK (2.2x bakildi). Dosya teslim/tek/h10d_yama/1_resim_yamali.png (1536x1024). Onceki 'iz var, uretim' karari GECERSIZ: h10d_plakasiz paketi gerekmez. Oyun varligina (tablo_stage10_donus_yeni 3072x1638) aktarim kol D.
