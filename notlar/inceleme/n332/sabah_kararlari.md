@@ -7,3 +7,4 @@ KARAR (calisan): h11t paketi ORIGINAL tablo_stage11_tam uzerinden (avlusuz, bos 
 KARAR (calisan, N335): plaka cizdiren istem kalibi KALDIRILDI: n318_paket sablonu 'TOWER SPOTS: NO PLATES' (isaretli yerlerde yalniz duz acik zemin, plaka/kaide cizme, tas/kemik/ates vb. elipse giriyorsa ayni zeminle ort); h12t h16d h05d h08d bu kalipla yeniden uretildi, plaka konumlari DEGISMEDI (kaide kodda). h08d alt kol yolu boyali yola hizalandi (x<=720 px olculerek), job 3 '(900,630)' -> '(880,610)'.
 KARAR (calisan): h11t_e yuva G3 (1032,-40) G5 (1360,260 ex-G5) G9 (560,744) yola>=30 icin tasindi (try.py ihlal bos).
 KARAR (calisan): h08d 9 plaka (G11/G12 cikti), zemin turu kurali N335 ile istemde cozulur (COVER sentence G3,G7,G8).
+KARAR (calisan): h14d yol sonu isaretli resimde SARI cizgi (yol_cizgi) ile gosterildi, istemde legend + ROAD END metni; m8 yesil.

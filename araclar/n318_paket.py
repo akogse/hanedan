@@ -21,6 +21,7 @@ for (a, b, c, e) in S.get('kirmizi_cizgi', []): cv2.line(im, (a, b), (c, e), (0,
 if S.get('takim'):
     _t = json.load(open(os.path.join(KO, S['takim']), encoding='utf-8')); _p = np.array([[(a - 166.75) / 0.7829, (b - 111.17) / 0.7829] for a, b in _t['halka_E_tuval_px']], np.int32)
     cv2.polylines(im, [_p.reshape(-1, 1, 2)], True, (255, 90, 0), 3, cv2.LINE_AA); _c = _p.mean(0).astype(int); cv2.putText(im, 'KEEP BARE FLAT GROUND', (int(_c[0]) - 150, int(_c[1])), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 90, 0), 2, cv2.LINE_AA)
+if S.get('yol_cizgi'): cv2.polylines(im, [np.array(S['yol_cizgi'], np.int32).reshape(-1, 1, 2)], False, (0, 255, 255), 4, cv2.LINE_AA)
 cv2.rectangle(im, (x0, y0), (x1, y1), (0, 140, 255), 4); cv2.imwrite(os.path.join(d, '3_duzeltme_isaretli.png'), im)
 T_ = lambda p: (round(ox + p[0] * ic_w / 1536), round(oy + p[1] * ic_h / 1024)); F = S['F']; Fi = T_(F)
 pl = ' '.join('Tower spot G%d: the GREEN ELLIPSE at Image 3 (%d,%d) (Image 1 about (%d,%d)).' % (i + 1, x, y, *T_((x, y))) for i, (x, y) in enumerate(sp))
