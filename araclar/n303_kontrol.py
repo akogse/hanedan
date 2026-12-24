@@ -236,6 +236,23 @@ def madde8_paket(kl):
     if not re.search(r'BRIDGE FOOT', t): sor.append('BRIDGE FOOT bolumu yok')
     if re.search(r'GHOST', t, re.I) is None and os.path.exists(os.path.join(KOK, 'notlar', 'inceleme', 'n299', 'cerceve', os.path.basename(kl) + '.json')): sor.append('hayalet bolumu yok')
     if os.path.exists(os.path.join(kl, '2_kenar_referansi.png')) and not re.search(r'EXTEND THE FRAME', t): sor.append('E: kenar referansi var ama "EXTEND THE FRAME" isi yok')
+    # N327 (kullanici kurali): 'YOUR ARTISTIC JUDGEMENT' bolumu + haritaya/parcaya ozel LOCKED listesi + 'AFTER THE IMAGE' (Turkce <=5 satir) OUTPUT'tan hemen once; yoksa KIRMIZI
+    mj = re.search(r'(?m)^YOUR ARTISTIC JUDGEMENT[^\n]*$', t)
+    if not mj: sor.append('N327: "YOUR ARTISTIC JUDGEMENT" bolumu yok')
+    else:
+        alt = t[mj.end():]; mo = re.search(r'(?m)^(OUTPUT FILE NAME|OUTPUT\b|FORBIDDEN)', alt)
+        bolge = alt[:mo.start()] if mo else alt
+        ml = re.search(r'(?im)^LOCKED[^\n]*', bolge)
+        if not ml: sor.append('N327: JUDGEMENT icinde "LOCKED" listesi yok')
+        else:
+            lk = fold(bolge[ml.start():])
+            parca = bool(re.search(r'transparen|alpha', t, re.I)) and not re.search(r'REMOVE|BRIDGE FOOT', t)
+            kal = ['outline', 'position', 'scale', 'transparen'] if parca else ['path', 'plate', 'castle', 'frame', 'size', 'file name']
+            esk = {'path': ('path', 'road'), 'plate': ('plate', 'build spot', 'platform'), 'castle': ('castle', 'courtyard', 'empty'), 'frame': ('frame', 'border', 'edge'), 'size': ('size', 'resolution', 'px'), 'file name': ('file name', 'filename')}
+            yok = [x for x in kal if not any(w in lk for w in esk.get(x, (x,)))]
+            if yok: sor.append('N327: LOCKED listesinde eksik kalem: %s (%s istemi)' % (yok, 'parca' if parca else 'harita'))
+        if 'in Turkish' not in bolge and 'Turkish' not in bolge: sor.append('N327: "AFTER THE IMAGE" Turkce yazim talimati yok (<=5 satir)')
+        elif not re.search(r'at most 5|max(imum)? 5|5 (short )?lines', bolge, re.I): sor.append('N327: Turkce notun <=5 satir siniri yok')
     if not sor: ok.append('istem %d bolum, renk katmanlari %s, kirmizi X %d (hepsi eslesti + doldur), FORBIDDEN en sonda' % (len(bol), {a: n for a, n in rg.items() if n >= KATMAN_MIN}, len(kirmizi_xy)))
     return sor, ok
 def madde8(k, paket=None):
