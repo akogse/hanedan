@@ -12,3 +12,5 @@ Eksik anahtar 0 (TR=EN 1372); yer tutucu uyumsuzlugu 0 (end.castleStars/canStars
 4. UI satirlarinda iki nokta ile ayrilmis etiketler nokta almiyor (17 uzun satir: spell.kahramanYok, takvim.reklamYok, tk.demirYok ...): tutarli bir stil, bilerek birakildi.
 5. 12 TR=EN ayni metin (Velmora, Tank, Meteor, Gargoyle, Lord, Baron, Normal, Iskar: ozel ad/ortak sozcuk; hy.19.post.1 'Garrik.' tek kelime): beklenen.
 6. hy.* diyaloglarinda '...' (3 nokta) kullaniliyor, UI'da '…' tek karakter (common.loading, kacis.*): iki bicim karisik; tek bicime (…) toplamak kozmetik.
+## Tasma/kesilme taramasi (kalite_gecidi en 844x390, bot kilidi sirasiyla alindi)
+SINIFLAR: tasma 0, binisme 0, kenar 0, yuva 0, kesik 0, kontrast 0, dugme_cerceve 0, rol_boyutu 0, zemin_yok 0; kucuk 141 (TR ayni kosuda 96). EN'de tasan/kesilen yazi yok; 'kucuk' sinifi (en kucuk yazi boyutu esigi) EN'de 45 fazla: dogal (EN metin daha uzun, sigdirma kucultuyor). Bu sinif kilitli bir esik degil, yeni EN-ozel kilit eklenmedi. 932x430 bu turda bakmadim.
