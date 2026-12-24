@@ -26,3 +26,5 @@
 ## h08d (N334): n303 8/8 ama madde 9 plaka-yola ihlalleri COZULEMEDI: G4 6 px, G5 -26, G8 13, G9 -26, G12 6 (n330_ara r<=400 temiz aday yok; elle denemeler ust sirayi 1050x450 bandina tasiriyor); G11 (1190,860) rihtim kenari: g8h icin gerekli (kaldirilinca 14 bos aday), istemde duz tas yama cumlesi. Alt kol oyun yolu x<135 boyali yola oturtuldu (y 919 -> 962/947). Halka ici direk/gemi/iskele temizleme cumlesi eklendi.
 
 ## h14d (N334): yol F'ye soldan-asagidan baglandi (sol kule tabani degil), istemde ROAD END cumlesi; G4 (1080,330) yola -4 px: (1140,330)'a alinca ust kol korumasiz 160 br (madde 1 kirmizi) -> -4 px tercih edildi (inceleyen karar).
+
+ISTISNA TALEBI h11t_e: madde 1 giris kolu 364 br (esik 270): 11. plaka (130,1040) eklenince madde 1 yesil ama madde 5 kirmizi (G1,G2,G3,G8 bant tasar); yapisal catisma, 10 plakali duzen secildi. Yuvalar yola>=30 px (G3,G5,G9 tasindi).
