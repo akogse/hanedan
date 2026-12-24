@@ -36,3 +36,5 @@ ISTISNA TALEBI h99t: madde 6 G8h 6 bos aday (715-787,687) iki kol arasi, yeni us
 ISTISNA TALEBI h08t: madde 1 giris kolu 395 br ekran ici (esik 270): bant (y 344-910) yuvalarin giris tarafina ek plaka (y 1050/270) eklenmesine izin vermiyor (m5 kirmizi olur). Ayrica COVER plaka sayisi 9 (>4): harita ates/cit/krater dolu, bant y araligi disinda temiz zemin yok; 'yalniz cover' cozumu kabul edilirse sorun yok.
 
 ISTISNA TALEBI h09d: madde 1 giris kolu 432 br (esik 270): sol kenar ile ilk plaka arasi lav/ucurum; sag-sol yuva alani yok. Zemin: G4,G7,G8,G9 lav/ucurum COVER cumlesi (4 plaka).
+
+ISTISNA TALEBI h14d: madde 1 ust giris kolu 160 br (esik 150): G4 yola -4 px duzeltmesi icin (1130,340) yapildi; (1080,330) yola -4 px, (1086-1100,330) yola 0-9 px: ikisi birden saglanamiyor.

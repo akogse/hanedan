@@ -9,7 +9,7 @@
    "olcum": {
     "yuva": 9,
     "kapsama_min": 4.7,
-    "kapsama_ort": 20.9
+    "kapsama_ort": 20.7
    }
   },
   "2": {
@@ -59,8 +59,8 @@
   },
   "6": {
    "ad": "G8h",
-   "durum": "KIRMIZI",
-   "neden": "iki kol arasi bos yuva yeri 3 aday, ornek [(763, 855), (787, 855), (931, 855)]"
+   "durum": "YESIL",
+   "neden": "iki kol arasinda bos yuva yeri yok"
   },
   "7": {
    "ad": "E kenar uzatma",

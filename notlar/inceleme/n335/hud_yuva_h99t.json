@@ -1,0 +1,46 @@
+{
+ "h99t": {
+  "844x390": [
+   [
+    1,
+    [
+     "container kutu 47% kule 16%"
+    ]
+   ]
+  ],
+  "667x375": [
+   [
+    1,
+    [
+     "container kutu 56% kule 19%"
+    ]
+   ],
+   [
+    2,
+    [
+     "container kutu 0% kule 13%"
+    ]
+   ],
+   [
+    4,
+    [
+     "hud_kahraman_cercevesi kutu 16% kule 3%"
+    ]
+   ]
+  ],
+  "1050x450": [
+   [
+    1,
+    [
+     "container kutu 57% kule 20%"
+    ]
+   ],
+   [
+    4,
+    [
+     "container kutu 5% kule 0%"
+    ]
+   ]
+  ]
+ }
+}
