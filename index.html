@@ -12106,7 +12106,7 @@ for (let h of ["aldric", "sarya", "velmora", "thorgar"]) for (let y of ["silah",
 // iPhone Safari dünya haritasına geçerken bellek taşıp sayfayı kapatıyordu ("birçok kez sorun oluştu").
 var SAVAS_YALNIZ = /^kule_[a-z]+_[23]$|^kule_[a-z]+_dal_[a-z]+$|^kule_fuzyon_[a-z]+_\d$|^kale_buyuk(_[a-z_]+)?$|^kale_zemin(_kis)?$|^sv_menzil$|^hud_(buyu|kahraman)_cercevesi$|^(zafer|yenilgi)_afisi$|^kule_halka_menusu$|^kule_menzil_halkasi$|^kare_yuva$|^sandik_odulu$|^panel_buyuk$/;
 var TANITIM_YALNIZ = ["kimlik_commander", "kimlik_exiledHeir", "kimlik_youngRuler"];
-var AGIR = /^son_sahne$|^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^avlu_(arka|on|dir)(_[a-z]+)?$|^kaide(_[a-z]+)?$|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
+var AGIR = /^son_sahne$|^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^avlu_(arka|on|dir)(_[a-z]+)?$|^kale_dik(_[a-z]+)*$|^kaide(_[a-z]+)?$|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
 // N89: arayüz efekt sayfaları (yalnız gerektiği anda iner)
 et.efx_kazanim_parilti = { url: "assets/efx_kazanim_parilti.webp?v=442fb128", frameWidth: 384, frameHeight: 216, frames: 16, sure: 900 };
 et.efx_muhur_basma = { url: "assets/efx_muhur_basma.webp?v=7e739399", frameWidth: 256, frameHeight: 256, frames: 24, sure: 1100 };
@@ -12605,7 +12605,7 @@ function bolumSayfalari(e, t) {
   if (tb) {
     // tek tablo: eski harita, genişletilmiş dolgu ve ön plan dalları yüklenmez
     // (tek tabloda zemin bulut gölgesi yok: dokusu da yüklenmez)
-    i.push(tb.img, ...(tb.genis_parcalar || []).map((q) => q.img), ...(tb.avlu?.onsur && !N270AVLU.kapali ? [tb.avlu.onsur.img] : []), ...(n325Doku(e, (k) => !!zt[k]) ?? []), ...[KAIDE.doku(e, (k) => !!zt[k])].filter(Boolean), ...(AVLUTAKIM.acikMi(tb) && tb.takim?.onde ? [tb.takim.onde.img] : []), "sis_seridi", "isik_huzmesi");
+    i.push(tb.img, ...(tb.genis_parcalar || []).map((q) => q.img), ...(tb.avlu?.onsur && !N270AVLU.kapali ? [tb.avlu.onsur.img] : []), ...(n325Doku(e, (k) => !!zt[k]) ?? []), ...(AVLUTAKIM.acikMi(tb) ? ["", "_hasar_hafif", "_hasar"].map((q) => n337Dik("kale_buyuk" + (q || (kaleHavasi(e) ? "_" + kaleHavasi(e) : "")), "kale_buyuk" + (kaleHavasi(e) ? "_" + kaleHavasi(e) : ""))).filter((k) => k && zt[k]) : []), ...[KAIDE.doku(e, (k) => !!zt[k])].filter(Boolean), ...(AVLUTAKIM.acikMi(tb) && tb.takim?.onde ? [tb.takim.onde.img] : []), "sis_seridi", "isik_huzmesi");
     return [...new Set(i)].filter((k) => zt[k] || k in et);
   }
   for (let r of [haritaTam(e), "harita_stage" + (e.harita ?? e.id) + "_arka", GENIS_ACIK ? "harita_genis" + (e.harita ?? e.id) : ""]) if (zt[r]) i.push(r);
@@ -14994,7 +14994,8 @@ var AVLUTAKIM = {
   },
   tw: 1536, th: 1024, s: 0.76, ox: 262, oy: 14, kg: 1200, taban: 872,
   BB: [0.0307, 0.0258, 1.0702, 1.0252],
-  kutu: { arka: [284, 368, 960, 588], on: [492, 620, 752, 332], dir: [308, 640, 88, 136] }, // doku = tuvalin yalniz dolu parcasi (x, y, w, h; 4'un kati): bos saydam alan bellege yuklenmez
+  kutu: { arka: [284, 368, 960, 588], on: [492, 620, 752, 332], dir: [308, 640, 88, 136] },
+  dik: [204, 948, 216, 204], // kale_dik: kale tuvalinde (1200) koprunun sag on diregi + korkulugu // doku = tuvalin yalniz dolu parcasi (x, y, w, h; 4'un kati): bos saydam alan bellege yuklenmez
 };
 // saf: kopru ayagi KF (kale kesri) -> iki katmanin origin'i (kendi dokusunda), tuval olcegi (dunya/tuval pikseli) ve on katmanin derinligi
 function n325Yer(F, KF, G, ayna) {
@@ -15016,6 +15017,14 @@ if (AVLUTAKIM.kip !== "0")
     avlu_arka_firtina: "assets/avlu_arka_firtina.webp?v=78db48d1",
     avlu_on_firtina: "assets/avlu_on_firtina.webp?v=9bc395ca",
     avlu_dir_firtina: "assets/avlu_dir_firtina.webp?v=07ceee8f",
+    kale_dik: "assets/kale_dik.webp?v=7df27274",
+    kale_dik_gece: "assets/kale_dik_gece.webp?v=9aedf484",
+    kale_dik_kis: "assets/kale_dik_kis.webp?v=be63710c",
+    kale_dik_firtina: "assets/kale_dik_firtina.webp?v=a11eb1c1",
+    kale_dik_hasar_hafif: "assets/kale_dik_hasar_hafif.webp?v=788ddbe2",
+    kale_dik_hasar: "assets/kale_dik_hasar.webp?v=b203e4c0",
+    kale_dik_kis_hafif: "assets/kale_dik_kis_hafif.webp?v=13514bc0",
+    kale_dik_kis_hasar: "assets/kale_dik_kis_hasar.webp?v=c9c0e2a7",
     tablo_stage10_tam_t: "assets/tablo_stage10_tam_t.webp?v=7fb857cb",
     tablo_stage10_donus_t: "assets/tablo_stage10_donus_t.webp?v=2875883b",
     tablo_stage10_donus_sancak: "assets/tablo_stage10_donus_sancak.webp?v=e903961a",
@@ -15074,6 +15083,13 @@ Object.assign(zt, {
   kaide_mor: "assets/kaide_mor.webp?v=fb67d0df",
 });
 // bu bolumde kullanilacak uc doku adi (havaya gore; yoksa normal; o da yoksa null)
+// N337 (goz h12t Z1): koprunun sag on diregi + sag korkulugu kale resminin icinde ve kale birimlerin arkasinda: kopruden gecen birim diregin ustune biniyordu. Ayni pikseller (araclar/n337_direk.py)
+// on surla ayni derinlikte bir kez daha cizilir. Doku adi kalenin o anki dokusundan; giyilmis kale gorunumunde (baska siluet) parca yok.
+function n337Dik(kale, hava) {
+  if (!/^kale_buyuk(_gece|_kis|_firtina|_hasar|_hasar_hafif)?$/.test(kale)) return null;
+  let q = kale.slice(10);
+  return "kale_dik" + (hava === "kale_buyuk_kis" && q.startsWith("_hasar") ? (q === "_hasar" ? "_kis_hasar" : "_kis_hafif") : q);
+}
 function n325Doku(e, var_) {
   if (!AVLUTAKIM.acikMi(e?.tablo ?? tabloBul(e))) return null;
   for (let h of [kaleHavasi(e), null]) {
@@ -15800,9 +15816,9 @@ var TABLO = {
     sh: 1024,
     y0: 160,
     paths: [[b(-420, 213), b(-335, 225), b(-266, 235), b(-212, 244), b(-159, 250), b(-105, 255), b(-52, 257), b(0, 262), b(54, 276), b(108, 295), b(161, 325), b(211, 372), b(259, 408), b(313, 431), b(366, 465), b(419, 513), b(471, 560), b(524, 596), b(577, 610), b(631, 613), b(684, 620), b(737, 626), b(790, 634), b(844, 640), b(897, 648), b(951, 656), b(1004, 663), b(1056, 670), b(1110, 679), b(1163, 683), b(1216, 689), b(1269, 695), b(1363, 707)], [b(-420, 1211), b(-335, 1192), b(-281, 1180), b(-237, 1171), b(-183, 1159), b(-130, 1139), b(-77, 1118), b(-24, 1097), b(29, 1073), b(83, 1040), b(137, 1011), b(190, 980), b(244, 949), b(296, 921), b(349, 881), b(402, 829), b(452, 779), b(504, 740), b(542, 692), b(537, 639), b(530, 605), b(571, 609), b(625, 612), b(679, 620), b(731, 626), b(784, 633), b(838, 640), b(891, 648), b(945, 655), b(998, 662), b(1051, 669), b(1104, 678), b(1158, 683), b(1210, 688), b(1263, 694), b(1363, 707)], [b(396, 60), b(400, 115), b(406, 168), b(398, 210), b(427, 264), b(467, 317), b(496, 370), b(521, 422), b(524, 474), b(524, 528), b(526, 580), b(559, 608), b(612, 611), b(665, 618), b(718, 624), b(771, 631), b(824, 638), b(878, 646), b(932, 653), b(985, 661), b(1038, 667), b(1091, 676), b(1144, 682), b(1197, 686), b(1250, 693), b(1363, 707)]],
-    alan: [144, 1063],
+    alan: [144, 1079],
     exHedef: 80, // N186: planlanan yan genişletme (mantıksal px); render DEĞİŞMEZ, ex genişletilmiş görselle yazılır
-    spots: [b(230, 520), b(362, 636), b(950, 900), b(697, 404), b(865, 498), b(1120, 500), b(858, 766), b(1110, 790), b(588, 852), b(1386, 978)],
+    spots: [b(230, 520), b(362, 636), b(950, 900), b(697, 404), b(865, 498), b(1120, 500), b(858, 766), b(1110, 790), b(588, 852), b(1390, 994)],
     castle: b(1363, 707),
     ankraj: b(1363, 707),
     canli: { zemin: [600, 1010] },
@@ -22252,7 +22268,7 @@ class ws {
             ? 16762522
             : 16777215;
     let beyaz = !t.frozen && this.hitFlash > 0.1;
-    if (this.body) beyaz ? this.body.setTintFill(16774368) : this.body.setTint(o === 16777215 ? this.baseTint : o);
+    if (this.body) beyaz ? (this.body.displayHeight > 150 ? this.body.setTintFill(16770764, 16770764, 11897702, 11897702) : this.body.setTintFill(16774368)) : this.body.setTint(o === 16777215 ? this.baseTint : o);
     this.kontur && this.n291Esle();
     if ((this.legs.forEach((l) => (beyaz ? l.setTintFill(16774368) : l.setTint(o))), this.eliteRing))
       this.eliteRing.setAlpha(0.6 + Math.sin(this.walkT * 0.7) * 0.3);
@@ -25434,6 +25450,22 @@ class Rs extends Phaser.Scene {
       if (TK) {
         let [arka, on, dir] = TK.map((k) => this.add.image(F.x, F.y, k).setFlipX(ayna));
         this.n325 = { arka, on, dir, F, KF, ayna, son: Math.hypot(D.x - F.x, D.y - F.y) * 0.15 };
+        let dk = n337Dik(this.kaleHava, this.kaleHava);
+        if (dk && this.textures.exists(dk)) {
+          let u = (this.n325.dik = this.add.image(F.x, F.y, dk).setFlipX(ayna)),
+            es = () => {
+              // kale sarsilinca, kizarinca ya da hasar resmine gecince parca da aynisini yapar
+              let k = this.castle,
+                d = n337Dik(k.texture.key, this.kaleHava);
+              u.setVisible(k.visible && !!d);
+              if (d && u.texture.key !== d && this.textures.exists(d)) u.setTexture(d);
+              let [x, y, w, h] = AVLUTAKIM.dik,
+                ox = ((ayna ? 1 - k.originX : k.originX) * 1200 - x) / w;
+              u.setPosition(k.x, k.y).setOrigin(ayna ? 1 - ox : ox, (k.originY * 1200 - y) / h).setDisplaySize((k.displayWidth * w) / 1200, (k.displayHeight * h) / 1200).setAlpha(k.alpha);
+              k.isTinted ? (k.tintFill ? u.setTintFill(k.tintTopLeft) : u.setTint(k.tintTopLeft)) : u.clearTint();
+            };
+          (this.events.on("postupdate", es), u.once("destroy", () => this.events.off("postupdate", es)));
+        }
         let od = TB.takim?.onde;
         if (od && M(od.img)) this.add.image(od.x, od.y, od.img).setOrigin(0).setDisplaySize(od.w, od.h).setDepth(od.y + od.h);
       }
@@ -25933,7 +25965,7 @@ class Rs extends Phaser.Scene {
       let t = Math.random() < 0.5,
         gok = this.n325 && this.n278AV?.ust, // N337 (goz H6): genis resimli yeni haritada kus yalniz ufuk seridinde ucar (cayirda siyah cizik gibi duruyordu)
         kv = this.cameras.main.worldView,
-        s = gok ? kv.y + kv.height * (0.12 + 0.1 * Math.random()) : 160 + Math.random() * (ue - 420),
+        s = gok ? kv.y + kv.height * (0.085 + 0.03 * Math.random()) : 160 + Math.random() * (ue - 420),
         a = t ? -200 : re + 200,
         i = t ? re + 300 : -300,
         r = 4 + Math.floor(Math.random() * 4),
@@ -25941,7 +25973,7 @@ class Rs extends Phaser.Scene {
         o = (Math.random() - 0.5) * (gok ? 40 : 260);
       for (let l = 0; l < r; l++) {
         let d = -l * 46 * (t ? 1 : -1) + (Math.random() - 0.5) * 30,
-          h = (l % 2 ? 1 : -1) * l * 16,
+          h = (l % 2 ? 1 : -1) * l * (gok ? 6 : 16),
           u = this.add.graphics().setDepth(4600);
         (u.lineStyle(3.2, 1183243, 0.85),
           u.beginPath(),
@@ -27058,7 +27090,7 @@ class Rs extends Phaser.Scene {
     if (!T) return;
     let Y = n325Yer(T.F, T.KF, G, T.ayna);
     for (let k of ["arka", "on", "dir"]) T[k].setPosition(Y.x, Y.y).setOrigin(Y[k].ox, Y[k].oy).setDisplaySize(Y[k].w, Y[k].h);
-    (T.arka.setDepth(this.castle.depth - 2), T.dir.setDepth(this.castle.depth + 0.5), T.on.setDepth(Y.dOn));
+    (T.arka.setDepth(this.castle.depth - 2), T.dir.setDepth(this.castle.depth + 0.5), T.on.setDepth(Y.dOn), T.dik?.setDepth(Y.dOn - 0.1));
   }
   // N334 (goz h10d): karli hasar cizimi gelene kadar GECICI: avlu takiminda hasarli kalenin ustune ayni kaliptaki karli kale yari saydam biner (kahverengi kale beyaz avluda kopuk duruyordu)
   n325Kar() {
@@ -27114,7 +27146,7 @@ class Rs extends Phaser.Scene {
     if (this.n325) {
       let tb = this.stage.tablo,
         st = { ...this.stage, tablo: { ...tb, kaleIsik: tb?.kaleIsik && { ...tb.kaleIsik, rim: null } } };
-      for (let q of [this.n325.arka, this.n325.on, this.n325.dir]) this.kaleTint.call({ kaleSprite: !0, stage: st, castle: q });
+      for (let q of [this.n325.arka, this.n325.on, this.n325.dir, this.n325.dik].filter(Boolean)) this.kaleTint.call({ kaleSprite: !0, stage: st, castle: q });
     }
   }
   kapi(e = 0) {
