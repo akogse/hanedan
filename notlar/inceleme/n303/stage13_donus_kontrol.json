@@ -1,36 +1,23 @@
 {
  "harita": "stage13_donus",
- "yuva_override": null,
+ "yuva_override": "teslim/tek/h13d_onhazirlik/yuva_dunya.json",
  "maddeler": {
   "1": {
    "ad": "plakalar (N280)",
    "durum": "KIRMIZI",
-   "neden": "korumasiz yol parcasi (-292,18)->(306,77): 824 br, ekran ici ~421 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); korumasiz yol parcasi (-287,1026)->(744,1020): 1392 br, ekran ici ~1004 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); gereksiz (dusuk kapsama/yol disi) [5]; bilgi: yedekli/ortusen aday [1, 2, 4, 9, 10, 11, 12] (kirmizi sayilmaz)",
+   "neden": "korumasiz yol parcasi (-287,1026)->(143,1033): 584 br, ekran ici ~194 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); bilgi: yedekli/ortusen aday [3, 4, 5, 6, 7] (kirmizi sayilmaz)",
    "olcum": {
-    "yuva": 12,
-    "kapsama_min": 5.8,
-    "kapsama_ort": 12.6
+    "yuva": 11,
+    "kapsama_min": 6.5,
+    "kapsama_ort": 12.9
    }
   },
   "2": {
    "ad": "SERT+UYARI (N300)",
    "durum": "YESIL",
-   "neden": "SERT 0; UYARI 2 cift [(3, 9, 31, 159), (6, 11, 12, 154)]",
+   "neden": "SERT 0; UYARI 0",
    "sert": [],
-   "uyari": [
-    [
-     3,
-     9,
-     31,
-     159
-    ],
-    [
-     6,
-     11,
-     12,
-     154
-    ]
-   ]
+   "uyari": []
   },
   "3": {
    "ad": "avlu + hayalet kilidi (N299)",
@@ -40,7 +27,7 @@
   "4": {
    "ad": "kopru ayagi (N298)",
    "durum": "YESIL",
-   "neden": "F=(1173,391) tol 25 px (ko10/notlar/inceleme/n299/kopru_ayagi/h13d.json); F-yol sonu 25 px; dE: resim/yol sonu yok (olculmedi)"
+   "neden": "F=(1000,489) tol 25 px (ko10/notlar/inceleme/n299/kopru_ayagi/h13d.json); F-yol sonu 0 px; dE: resim/yol sonu yok (olculmedi)"
   },
   "5": {
    "ad": "bant + HUD (N260/N257)",
@@ -51,21 +38,21 @@
      "z0": 0.812,
      "bad": [],
      "m3px": 0.0,
-     "span": 1006,
+     "span": 947,
      "band": 1010
     },
     "667x375": {
      "z0": 0.703,
      "bad": [],
      "m3px": 0.0,
-     "span": 1006,
+     "span": 947,
      "band": 1166
     },
     "1050x450": {
      "z0": 0.796,
      "bad": [],
      "m3px": 0.0,
-     "span": 1006,
+     "span": 947,
      "band": 1030
     }
    }
@@ -78,12 +65,12 @@
   "7": {
    "ad": "E kenar uzatma",
    "durum": "YESIL",
-   "neden": "E ayni istemde (ZIP ONCESI modu): EXTEND THE FRAME + 1_sablon + 2_kenar_referansi var; SIFT kok assert GECTI: oran 0.977 olcek 0.7827 (beklenen 0.783) kayma [166.8, 191.4]; genis_resim/3:2 kontrolu RESIM SONRASI (--e-modu=sonra)"
+   "neden": "E ayni istemde (ZIP ONCESI modu): EXTEND THE FRAME + 1_sablon + 2_kenar_referansi var; SIFT kok assert GECTI: oran 0.978 olcek 0.7831 (beklenen 0.783) kayma [166.0, 191.8]; genis_resim/3:2 kontrolu RESIM SONRASI (--e-modu=sonra)"
   },
   "8": {
    "ad": "istek/isaretli resim + istem.txt",
-   "durum": "KIRMIZI",
-   "neden": "[ko10/teslim/tek/h13d] KIRMIZI: turuncu katmanin 156 px F/rampa dikdortgeninin (1053,351)-(1213,431) DISINDA (turuncu YALNIZ F/rampa) | N327: LOCKED listesinde eksik kalem: ['castle', 'file name'] (harita istemi)"
+   "durum": "YESIL",
+   "neden": "[ko10/teslim/tek/h13d_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 1853, 'mavi': 6960, 'turuncu': 2395}, kirmizi X 3 (hepsi eslesti + doldur), FORBIDDEN en sonda"
   }
  }
 }

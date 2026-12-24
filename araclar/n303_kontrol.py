@@ -193,7 +193,7 @@ def madde8_paket(kl):
         if sb:
             try:
                 _im0 = Image.open(sb[0]).convert('RGBA'); _al = np.asarray(_im0)[:, :, 3]
-                if _al.shape == a.shape[:2] and (_al[:60].max() == 0 or _al[:, :60].max() == 0):
+                if (_al[:60].max() == 0 or _al[:, :60].max() == 0):
                     # N335: 1_sablon tuval (3:2 + seffaf kenar) ile 3_ (tam boy) farkli tuval: bilinen donusumle hizala (ic resim kutusu -> tam boy); esikler ayni
                     _ys, _xs = np.nonzero(_al > 0); _im0 = _im0.crop((int(_xs.min()), int(_ys.min()), int(_xs.max()) + 1, int(_ys.max()) + 1)).resize((a.shape[1], a.shape[0]), Image.LANCZOS)
                 b0 = np.asarray(_im0.convert('RGB')).astype(int)

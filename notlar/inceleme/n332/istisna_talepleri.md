@@ -49,3 +49,4 @@ ISTISNA TALEBI h16d (guncel): madde 1 'gereksiz' G7 (1251,840) (G6 (1160,700)'e 
 ISTISNA TALEBI h11d: ust kaynak cubugu: G8 (244,404) kulesi 844x390'da %40 (plaka %0); G8 kripta cephesi uzerinde, baska yer yola <30 px ya da cephe ustunde: kabul istenir.
 
 NOT: h13t m8 (3_/1_sablon tuval hizasi) n303_kontrol.py hizalama destegiyle kokten cozuldu (esik degismedi), istisna YOK.
+ISTISNA TALEBI h13d: madde 1 alt kol giris (-287,1026)->(143,1033) 584 br, ekran ici ~194 br (esik 150/G8a 270): G10 (260,800) kahraman HUD cercevesi 667x375'te plaka ortusmesi yuzunden (200-255,805-830 adaylari %3-16 ortuyor); yapisal catisma. Ust bar yumusak: 1050x450 G2 %45, G3 %37 (plaka %0); ust giris korumasi icin ust sira plakalar y~290-335.

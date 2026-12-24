@@ -8,9 +8,11 @@ m = re.match(r'stage(\d+)_(tam|donus)', key); h = 'h%02d%s' % (int(m.group(1)), 
 d = os.path.join(KO, 'teslim', 'tek', h + '_onhazirlik'); os.makedirs(d, exist_ok=True)
 sys.path.insert(0, SP + '/t270/araclar'); cw = os.getcwd(); os.chdir(SP + '/t270'); import e_paketi_uret as E, duzeltme2_genel as D; tb = E.tablo()['harita_' + key]; kt, Gx, Gy, Gw, s = D.geom(tb, 1536); os.chdir(cw)
 ic_w, ic_h, ox, oy = 1203, 802, 166, 111
-L = Image.open(os.path.join(KO, 'assets', S.get('asset', 'tablo_%s' % key) + '.webp')).convert('RGB').resize((1536, 1024), Image.LANCZOS)
+_L0 = Image.open(os.path.join(KO, 'assets', S.get('asset', 'tablo_%s' % key) + '.webp')).convert('RGB'); IH = round(1536 * _L0.size[1] / _L0.size[0])  # N335: 3:2 disi resim (h13d 1.876): tam genislik, IH yukseklik, tuval ortasina
+if IH != 1024: ic_h = round(ic_w * IH / 1536); oy = round((1024 - ic_h) / 2)
+L = _L0.resize((1536, IH), Image.LANCZOS)
 can = Image.new('RGBA', (1536, 1024), (0, 0, 0, 0)); can.paste(L.resize((ic_w, ic_h), Image.LANCZOS).convert('RGBA'), (ox, oy)); can.save(os.path.join(d, '1_sablon.png'))
-sw = int(1536 * 0.15); ref = Image.new('RGB', (sw * 2 + 8, 1024), (255, 255, 255)); ref.paste(L.crop((0, 0, sw, 1024)), (0, 0)); ref.paste(L.crop((1536 - sw, 0, 1536, 1024)), (sw + 8, 0)); ref.save(os.path.join(d, '2_kenar_referansi.png'))
+sw = int(1536 * 0.15); ref = Image.new('RGB', (sw * 2 + 8, IH), (255, 255, 255)); ref.paste(L.crop((0, 0, sw, IH)), (0, 0)); ref.paste(L.crop((1536 - sw, 0, 1536, IH)), (sw + 8, 0)); ref.save(os.path.join(d, '2_kenar_referansi.png'))
 W = S['yuva_dunya']; sp = [(round((x - Gx) * s), round((y + 22 - Gy) * s)) for x, y in W]
 json.dump(W, open(os.path.join(d, 'yuva_dunya.json'), 'w')); json.dump(dict(yuva_px=sp, yuva_dunya=W, F=S['F']), open(os.path.join(d, 'yuva.json'), 'w'))
 im = cv2.cvtColor(np.array(L), cv2.COLOR_RGB2BGR)
@@ -23,7 +25,7 @@ if S.get('takim'):
     cv2.polylines(im, [_p.reshape(-1, 1, 2)], True, (255, 90, 0), 3, cv2.LINE_AA); _c = _p.mean(0).astype(int); cv2.putText(im, 'KEEP BARE FLAT GROUND', (int(_c[0]) - 150, int(_c[1])), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 90, 0), 2, cv2.LINE_AA)
 if S.get('yol_cizgi'): cv2.polylines(im, [np.array(S['yol_cizgi'], np.int32).reshape(-1, 1, 2)], False, (0, 255, 255), 4, cv2.LINE_AA)
 cv2.rectangle(im, (x0, y0), (x1, y1), (0, 140, 255), 4); cv2.imwrite(os.path.join(d, '3_duzeltme_isaretli.png'), im)
-T_ = lambda p: (round(ox + p[0] * ic_w / 1536), round(oy + p[1] * ic_h / 1024)); F = S['F']; Fi = T_(F)
+T_ = lambda p: (round(ox + p[0] * ic_w / 1536), round(oy + p[1] * ic_h / IH)); F = S['F']; Fi = T_(F)
 pl = ' '.join('Tower spot G%d: the GREEN ELLIPSE at Image 3 (%d,%d) (Image 1 about (%d,%d)).' % (i + 1, x, y, *T_((x, y))) for i, (x, y) in enumerate(sp))
 fis = S['f_is'].format(F0=F[0], F1=F[1], X0=x0, Y0=y0, X1=x1, Y1=y1, Fi0=Fi[0], Fi1=Fi[1])
 NPL = len(sp)
@@ -32,7 +34,7 @@ t = f"""You are correcting AND extending the artwork of a mobile tower-defense b
 INPUTS
 - Image 1 (1_sablon.png, 1536x1024, 3:2): the approved illustration sits in the middle of the frame at reduced size ({ic_w}x{ic_h} px, centred, left edge x={ox}, top edge y={oy}). The margins around it are EMPTY (transparent).
 - Image 2 (2_kenar_referansi.png): crops of the left edge (left half) and the right edge (right half) of the approved illustration at full resolution: reference for texture, colour, brush style and detail when you extend the margins.
-- Image 3 (3_duzeltme_isaretli.png, 1536x1024): the same illustration at full size with MARKINGS: GREEN ellipse (G1..G{len(sp)}) = a tower spot: leave plain, flat, open ground there (the game adds the tower base itself; NO plate is painted); ORANGE rectangle (letter F) = the road end{S.get('kirmizi_acik','')}{S.get('legend_ek','')}. The markings only show positions; they must NOT appear in the result. To map a position from Image 3 to Image 1: x1 = {ox} + x3*{ic_w/1536:.4f}, y1 = {oy} + y3*{ic_h/1024:.4f}.
+- Image 3 (3_duzeltme_isaretli.png, 1536x{IH}): the same illustration at full size with MARKINGS: GREEN ellipse (G1..G{len(sp)}) = a tower spot: leave plain, flat, open ground there (the game adds the tower base itself; NO plate is painted); ORANGE rectangle (letter F) = the road end{S.get('kirmizi_acik','')}{S.get('legend_ek','')}. The markings only show positions; they must NOT appear in the result. To map a position from Image 3 to Image 1: x1 = {ox} + x3*{ic_w/1536:.4f}, y1 = {oy} + y3*{ic_h/IH:.4f}.
 
 TASK ({S.get('njob','three')} jobs in ONE pass, output ONE image)
 1. EXTEND THE FRAME: fill the empty margins of Image 1 so the whole frame becomes one continuous painting: continue every element touching the edge of the illustration straight outward, same light, palette, brush style and detail; same horizon height; no blur, no mirrored or repeated copies. Edge specifics: {S['kenar']}
