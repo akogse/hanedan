@@ -5,7 +5,7 @@ const yap = (q) => new Function("URLSearchParams", "location", "zt", src.slice(i
 let bulgu = 0; const de = (k, m) => { if (!k) { bulgu++; console.log("BULGU", m); } };
 for (const [q, tb, bek] of [["", {}, false], ["", { takim: { x: 1 } }, false], ["", { takim: { acik: 1 } }, true], ["?avlutakim=1", {}, true], ["?avlutakim=0", { takim: { acik: 1 } }, false]]) de(yap(q).A.acikMi(tb) === bek, `bayrak ${q || "yok"} ${JSON.stringify(tb)} -> ${bek} olmali`);
 // N333: varsayilan acik takim yalniz inceleyen onayli haritalarda
-{ const T = src.slice(src.indexOf("var TABLO = {")), ac = [...T.matchAll(/\n  harita_(\w+): \{[^]*?(?=\n  harita_|\n\};)/g)].filter((m) => /\n    takim: \{ acik: 1/.test(m[0])).map((m) => m[1]); de(ac.join() === "stage10_tam", "varsayilan acik haritalar: " + ac.join()); }
+{ const T = src.slice(src.indexOf("var TABLO = {")), ac = [...T.matchAll(/\n  harita_(\w+): \{[^]*?(?=\n  harita_|\n\};)/g)].filter((m) => /\n    takim: \{ acik: 1/.test(m[0])).map((m) => m[1]); de(ac.join() === "stage10_tam,stage10_donus", "varsayilan acik haritalar: " + ac.join()); }
 const { A, Y } = yap(""), F = { x: 1880, y: 640 }, KF = [0.115, 0.915];
 for (const G of [540, 780, 1100]) for (const ayna of [false, true]) {
   const y = Y(F, ayna ? [1 - KF[0], KF[1]] : KF, G, ayna);

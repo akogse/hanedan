@@ -13844,6 +13844,31 @@ var N270AVLU = { kapali: new URLSearchParams(location.search).get("avlu") === "0
 // N330: isik huzmesi + genel isik katmani genis resmin tamamina yayilir (E tuvalde kadrajda dik kose ve y=0 cizgisi vardi). ?isik_fix=0 hepsinde, TABLO.isikEski: 1 yalniz o haritada eski yerlesime doner
 var ISIKFIX = new URLSearchParams(location.search).get("isik_fix") !== "0";
 // dar resimli haritada kadraj resmin disina tasar (ust/yan dolgu): isik katmani en az E tuvali kadar yer kaplar
+// N335: eski kuyruk boyali yolu kapinin otesine kadar izleyip geri donuyordu (kapi onunde ~500 birim zikzak). AVLU.yolDuz = {ara: kapiya donulen nokta(lar), son: bitis, bas: yol basina resimdeki yolun kadraj disina uzayan noktalari (icten disa)}.
+// Yol ara[0]'a en yakin yerde kapiya doner; kisalan boy BASA eklenir: toplam yol uzunlugu eskiyle ayni kalir (denge). ?yolduz=0 eski yol.
+var YOLDUZ = new URLSearchParams(location.search).get("yolduz") !== "0";
+function yolDuzelt(pts, Z, no, D, boy) {
+  let A = Z.ara[0], k = 0;
+  pts.forEach((q, i) => { if (Math.hypot(q.x - A.x, q.y - A.y) < Math.hypot(pts[k].x - A.x, pts[k].y - A.y)) k = i; });
+  let i0 = pts.findIndex((q) => Math.hypot(q.x - pts[0].x, q.y - pts[0].y) > 45), // ilk noktalardaki kanca atilir
+    govde = [...pts.slice(i0, k + 1).filter((_, i, a) => i % 3 === 0 || i === a.length - 1), ...Z.ara.slice(1), Z.son ?? D],
+    dis = Z.bas[no],
+    kur = (ek) => {
+      let on = [], son = govde[0], yon = { x: -1, y: 0 }, i = 0;
+      while (ek > 0) {
+        let h = dis[i++], u;
+        if (h) ((u = Math.hypot(h.x - son.x, h.y - son.y)), (yon = { x: (h.x - son.x) / u, y: (h.y - son.y) / u }));
+        else u = ek;
+        if (u > ek - 80) u = ek; // kisacik artik parca egride ilmek yapar
+        (on.unshift((son = { x: son.x + yon.x * u, y: son.y + yon.y * u })), (ek -= u));
+      }
+      return new ks([...on, ...govde]);
+    },
+    ek = 0, y = kur(0);
+  for (let t = 0; t < 12 && Math.abs(boy - y.length) > 0.5; t++) y = kur((ek += boy - y.length));
+  y.basKay = y.nearest(pts[0].x, pts[0].y).d; // eski baslangic yeni yolda bu kadar iceride: dalga borusu ve portre solmasi ona gore
+  return y;
+}
 var isikAlan = (G) => {
   let x = Math.min(G.x, -687.375),
     y = Math.min(G.y, -698.25);
@@ -14356,7 +14381,7 @@ var TABLO = {
   },
   harita_stage11_tam: {
     img: "tablo_stage11_tam_e",
-    avlu: { dx: -345, dy: 186, ankraj: { x: 2306.4, y: 475.5 }, kale: 560, kaleMin: 907, kaleMax: 1111, kaleG: 1100, kaleGSabit: 1030, kapi: { x: 1839.3, y: 583.3, gen: 168 }, yol: [{ x: 1647.7, y: 691.1 }], poli: [[1947.1, 367.7], [2066.9, 307.9], [2306.4, 295.9], [2498.0, 271.9], [2713.5, 307.9], [2833.3, 379.7], [2869.2, 475.5], [2845.3, 571.3], [2761.4, 631.2], [2498.0, 655.1], [2306.4, 679.1], [2114.8, 703.0], [1971.1, 691.1], [1899.2, 619.2], [1887.2, 499.5]], onsur: { img: "tablo_stage11_tam_onsur", x: 1705.2, y: 317.4, w: 1214.3, h: 519.7 } },
+    avlu: { dx: -345, dy: 186, kahramanGeri: 110, ankraj: { x: 2306.4, y: 475.5 }, kale: 560, kaleMin: 907, kaleMax: 1111, kaleG: 1100, kaleGSabit: 1030, kapi: { x: 1839.3, y: 583.3, gen: 168 }, yolDuz: { ara: [{ x: 1660, y: 706 }], son: { x: 1840, y: 650 }, bas: [[{ x: -400, y: -30 }, { x: -687, y: -38 }], [{ x: -400, y: 985 }, { x: -687, y: 1040 }]] }, yol: [{ x: 1647.7, y: 691.1 }], poli: [[1947.1, 367.7], [2066.9, 307.9], [2306.4, 295.9], [2498.0, 271.9], [2713.5, 307.9], [2833.3, 379.7], [2869.2, 475.5], [2845.3, 571.3], [2761.4, 631.2], [2498.0, 655.1], [2306.4, 679.1], [2114.8, 703.0], [1971.1, 691.1], [1899.2, 619.2], [1887.2, 499.5]], onsur: { img: "tablo_stage11_tam_onsur", x: 1705.2, y: 317.4, w: 1214.3, h: 519.7 } },
     kaleHava: "gece",
     kaleTint: 0xffffd7,
     kaleIsik: { doy: 0.04, kontrast: -0.12 },
@@ -14407,7 +14432,7 @@ var TABLO = {
   },
   harita_stage15_tam: {
     img: "tablo_stage15_tam_e",
-    avlu: { dx: -314, dy: 166, kahramanGeri: 500, ankraj: { x: 2498.0, y: 475.5 }, kale: 560, kaleMin: 793, kaleMax: 917, kaleG: 1040, kaleGSabit: 960, kapi: { x: 2054.9, y: 643.2, gen: 192 }, yol: [{ x: 1923.2, y: 750.9 }], poli: [[2126.7, 475.5], [2222.5, 367.7], [2330.3, 331.8], [2498.0, 283.9], [2713.5, 236.0], [2905.1, 224.0], [2965.0, 283.9], [2977.0, 475.5], [2953.0, 583.3], [2761.4, 631.2], [2665.6, 655.1], [2450.1, 691.1], [2282.4, 715.0], [2186.6, 667.1], [2138.7, 571.3]], onsur: { img: "tablo_stage15_tam_onsur", x: 1896.8, y: 317.4, w: 1094.5, h: 507.7 } },
+    avlu: { dx: -314, dy: 166, kahramanGeri: 150, ankraj: { x: 2498.0, y: 475.5 }, kale: 560, kaleMin: 793, kaleMax: 917, kaleG: 1040, kaleGSabit: 960, kapi: { x: 2054.9, y: 643.2, gen: 192 }, yolDuz: { ara: [{ x: 1960, y: 753 }], son: { x: 2052, y: 712 }, bas: [[{ x: -400, y: 130 }, { x: -687, y: 128 }]] }, yol: [{ x: 1923.2, y: 750.9 }], poli: [[2126.7, 475.5], [2222.5, 367.7], [2330.3, 331.8], [2498.0, 283.9], [2713.5, 236.0], [2905.1, 224.0], [2965.0, 283.9], [2977.0, 475.5], [2953.0, 583.3], [2761.4, 631.2], [2665.6, 655.1], [2450.1, 691.1], [2282.4, 715.0], [2186.6, 667.1], [2138.7, 571.3]], onsur: { img: "tablo_stage15_tam_onsur", x: 1896.8, y: 317.4, w: 1094.5, h: 507.7 } },
     kaleHava: null,
     kaleTint: 0xf0ebb1,
     kaleIsik: { doy: 0.50, kontrast: -0.12 },
@@ -14470,7 +14495,7 @@ var TABLO = {
   },
   harita_stage10_donus: {
     img: "tablo_stage10_donus_e",
-    avlu: { dx: -322, dy: 128, ankraj: { x: 2249.5, y: 450.5 }, kale: 560, kaleMin: 725, kaleMax: 997, kaleG: 920, kaleGSabit: 940, kapi: { x: 1880.1, y: 583.3, gen: 168 }, yol: [{ x: 1731.6, y: 638.4 }], poli: [[1899.2, 343.8], [1947.1, 271.9], [2019.0, 212.1], [2198.6, 200.1], [2354.3, 212.1], [2498.0, 271.9], [2617.7, 355.8], [2677.6, 463.5], [2653.7, 547.4], [2569.8, 612.0], [2414.2, 631.2], [2246.5, 650.3], [2042.9, 643.2], [1935.1, 571.3], [1894.4, 499.5]], onsur: { img: "tablo_stage10_donus_onsur", x: 1745.9, y: 293.5, w: 993.9, h: 519.7 } },
+    avlu: { dx: -322, dy: 128, kahramanGeri: 90, ankraj: { x: 2249.5, y: 450.5 }, kale: 560, kaleMin: 725, kaleMax: 997, kaleG: 920, kaleGSabit: 940, kapi: { x: 1880.1, y: 583.3, gen: 168 }, yolDuz: { ara: [{ x: 1826, y: 690 }], bas: [[{ x: -400, y: 62 }, { x: -550, y: 62 }, { x: -687, y: 38 }], [{ x: -400, y: 297 }, { x: -687, y: 268 }]] }, yol: [{ x: 1731.6, y: 638.4 }], poli: [[1899.2, 343.8], [1947.1, 271.9], [2019.0, 212.1], [2198.6, 200.1], [2354.3, 212.1], [2498.0, 271.9], [2617.7, 355.8], [2677.6, 463.5], [2653.7, 547.4], [2569.8, 612.0], [2414.2, 631.2], [2246.5, 650.3], [2042.9, 643.2], [1935.1, 571.3], [1894.4, 499.5]], onsur: { img: "tablo_stage10_donus_onsur", x: 1745.9, y: 293.5, w: 993.9, h: 519.7 } },
     kaleHava: "kis",
     kaleTint: 0xfbf6f6,
     kaleIsik: { doy: -0.27, kontrast: -0.02 },
@@ -14491,7 +14516,7 @@ var TABLO = {
     castle: b(1880, 619),
     ankraj: b(1880, 619),
     // N328: avlu takimi (?avlutakim=1): zemin = buyuk avlu yamasindan onceki kendi resmi (3775518d); surun onundeki savas sancagi ayri parca
-    takim: { x: 1812, y: 646, g: 900, eski: [[1803, 594], [1806, 475], [1850, 469], [1891, 442], [1891, 340], [1917, 305], [1962, 270], [1962, 206], [1999, 197], [2093, 185], [2096, 167], [2152, 167], [2243, 185], [2243, 166], [2296, 166], [2344, 209], [2398, 221], [2418, 293], [2433, 337], [2433, 442], [2404, 565], [2356, 609], [2299, 612], [2287, 584], [2171, 584], [2166, 621], [2064, 644], [2058, 699], [1974, 699]], onde: { img: "tablo_stage10_donus_sancak", x: 2080, y: 624, w: 260, h: 272 }, tablo: { img: "tablo_stage10_donus_t" } },
+    takim: { acik: 1, x: 1812, y: 646, g: 900, eski: [[1803, 594], [1806, 475], [1850, 469], [1891, 442], [1891, 340], [1917, 305], [1962, 270], [1962, 206], [1999, 197], [2093, 185], [2096, 167], [2152, 167], [2243, 185], [2243, 166], [2296, 166], [2344, 209], [2398, 221], [2418, 293], [2433, 337], [2433, 442], [2404, 565], [2356, 609], [2299, 612], [2287, 584], [2171, 584], [2166, 621], [2064, 644], [2058, 699], [1974, 699]], onde: { img: "tablo_stage10_donus_sancak", x: 2080, y: 624, w: 260, h: 272 }, tablo: { img: "tablo_stage10_donus_t" } },
   },
   harita_stage11_donus: {
     img: "tablo_stage11_donus",
@@ -14605,7 +14630,7 @@ var TABLO = {
   },
   harita_stage4_donus: {
     img: "tablo_stage4_donus_e",
-    avlu: { dx: -413, dy: 176, ankraj: { x: 2498.0, y: 355.8 }, kale: 560, kaleMin: 600, kaleMax: 1100, kaleG: 880, kaleGSabit: 600, kapi: { x: 2007.0, y: 499.5, gen: 168 }, yol: [{ x: 1863.3, y: 583.3 }], poli: [[1983.0, 427.6], [2090.8, 343.8], [2186.6, 271.9], [2330.3, 248.0], [2498.0, 224.0], [2713.5, 200.1], [2977.0, 168.9], [2991.3, 427.6], [2905.1, 427.6], [2713.5, 451.6], [2545.9, 487.5], [2306.4, 535.4], [2138.7, 547.4], [2042.9, 535.4]], onsur: { img: "tablo_stage4_donus_onsur", x: 1837.0, y: 185.7, w: 1154.4, h: 543.7 } },
+    avlu: { dx: -413, dy: 176, kahramanGeri: 70, ankraj: { x: 2498.0, y: 355.8 }, kale: 560, kaleMin: 600, kaleMax: 1100, kaleG: 880, kaleGSabit: 600, kapi: { x: 2007.0, y: 499.5, gen: 168 }, yolDuz: { ara: [{ x: 1888, y: 552 }], bas: [[{ x: -30, y: -800 }], [{ x: -400, y: 212 }, { x: -550, y: 208 }, { x: -687, y: 221 }]] }, yol: [{ x: 1863.3, y: 583.3 }], poli: [[1983.0, 427.6], [2090.8, 343.8], [2186.6, 271.9], [2330.3, 248.0], [2498.0, 224.0], [2713.5, 200.1], [2977.0, 168.9], [2991.3, 427.6], [2905.1, 427.6], [2713.5, 451.6], [2545.9, 487.5], [2306.4, 535.4], [2138.7, 547.4], [2042.9, 535.4]], onsur: { img: "tablo_stage4_donus_onsur", x: 1837.0, y: 185.7, w: 1154.4, h: 543.7 } },
     kaleHava: "gece",
     kaleTint: 0xffffff,
     kaleIsik: { doy: -0.13, kontrast: -0.05 },
@@ -21026,7 +21051,7 @@ class ws {
     }
     if (
       (n.setPosition(this.x, this.y - (this.def.flying ? 70 : 0)),
-      n.setDepth(this.y + (this.def.flying ? 400 : 0)),
+      n.setDepth(this.def.flying ? this.y + 400 : this.scene.onsurDerinlik(this.x, this.y)),
       (n.scaleX = this.scale * this.facing),
       this.walkAnim && this.body)
     ) {
@@ -21358,7 +21383,7 @@ class Mt {
       // saldırı sayfası bekleme süresine yayılır: vuruş anı döngünün başında
       if (this.anim) this.kare("saldiri", Math.min(0.999, 1 - Math.max(0, this.attackCd) / ((this.rate ?? 1) * (1 - 0.2 * emanetGuc("kurt_disi")))));
     }
-    this.view.setPosition(this.x, this.y).setDepth(this.y);
+    this.view.setPosition(this.x, this.y).setDepth(this.s.onsurDerinlik(this.x, this.y));
   }
   destroy() {
     // süren ölüm animasyonu yok edilmiş görüntüye kare atmasın (kule satılınca / yükselince)
@@ -23847,7 +23872,7 @@ class Rs extends Phaser.Scene {
       this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scene.stop("Hud")),
       (this.tweens.timeScale = this.speed * OYUN_TEMPO));
   }
-  // N335: kahraman kapinin DIS yaninda (x <= kapi + 40) dururken on sur parcasi (sabit derinlik 700) basini ortuyordu: orada surun onunde cizilir. Yalniz cizim sirasi; konum, menzil, denge ayni.
+  // N335: kahraman, asker ve yerdeki dusman kapinin DIS yaninda (x <= kapi + 40) dururken on sur parcasi (sabit derinlik 700) basini ortuyordu: orada surun onunde cizilir. Yalniz cizim sirasi; konum, menzil, denge ayni.
   onsurDerinlik(x, y) {
     let B = this.onsurBolge;
     return B && y < 700 && x >= B[0] && x <= B[1] ? 700.5 + y / 2000 : y;
@@ -23874,11 +23899,17 @@ class Rs extends Phaser.Scene {
     if (this.textures.exists("isik_huzmesi")) {
       // huzmenin ust ve sol kenari parlaktir: genis resimde (E tuval) resmin kosesinden baslar, kenar kadrajin icinde dik kose olarak gorunmez
       let yeni = G.tablo && ISIKFIX && !this.stage.tablo?.isikEski,
-        hx = yeni ? isikAlan(G).x : -160,
-        hy = yeni ? isikAlan(G).y : -300,
+        // N335 goz: dar ekranda (667x375) kadraj resmin ustundeki duz seride tasar; isik resmin ust kenarinda kesilip yatay cizgi birakmasin
+        A = yeni ? isikAlan(G) : null,
+        kb = c.getBounds(),
+        ustEk = A ? Math.max(0, A.y - kb.y) : 0,
+        altEk = A ? Math.max(0, kb.bottom - A.y - A.h) : 0,
+        hx = A ? A.x : -160,
+        hy = A ? A.y - ustEk : -300,
         h = this.add.image(hx, hy, "isik_huzmesi").setOrigin(0).setBlendMode(Phaser.BlendModes.ADD).setDepth(4300).setAlpha(0.3);
       h.setDisplaySize(re * 0.85 - 160 - hx, (re * 0.85 - 160 - hx) * 0.667);
       this.tweens.add({ targets: h, alpha: 0.14, duration: 5200, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
+      if (ustEk + altEk > 0) this.isikGenel?.setPosition(A.x, A.y - ustEk).setDisplaySize(A.w, A.h + ustEk + altEk);
     }
     let on = G.tablo ? [] : GENIS_ON[G.n] ?? [];
     this.onPlan = [];
@@ -24272,7 +24303,7 @@ class Rs extends Phaser.Scene {
           (z.setScale((G * 1.12) / z.width), (this.kaleZemin = z), this.kaleTint.call({ kaleSprite: !0, stage: this.stage, castle: z }));
         }
       }
-      this.paths = this.paths.map((P) => {
+      this.paths = this.paths.map((P, yolNo) => {
         // F'ye en yakın noktada kes (yan yollar ana yola birleştiği için hepsinin kuyruğu aynı), köprü boyunca kapıya uzat
         let en = -1,
           ed = 1 / 0;
@@ -24283,6 +24314,7 @@ class Rs extends Phaser.Scene {
         if (ed > 60) return P;
         let yeni = P.pts.slice(0, en + 1).filter((_, k) => k % 3 === 0 || k === en);
         // N270: kapi agzi yol sonu; kale avlunun icinde (yol boyali dosemeyi izleyip kapida biter)
+        if (AV?.yolDuz && YOLDUZ) return yolDuzelt(P.pts.slice(0, en + 1), AV.yolDuz, yolNo, D, new ks([...yeni, ...AV.yol, D]).length);
         if (AV) return new ks([...yeni, ...AV.yol, D]);
         return new ks([...yeni, { x: F.x + (D.x - F.x) * 0.5, y: F.y + (D.y - F.y) * 0.5 }, D, { x: D.x + (D.x - F.x) * 0.15, y: D.y + (D.y - F.y) * 0.15 }]);
       });
@@ -24364,7 +24396,7 @@ class Rs extends Phaser.Scene {
     }
     // tek tabloda isik katmani resmin tamamina yayilir (yalniz 0,0..re,ue kaplayinca genis resimde y=0'da duz cizgi gorunuyordu)
     let IG = this.genis?.tablo && ISIKFIX && !this.stage.tablo?.isikEski ? isikAlan(this.genis) : { x: 0, y: 0, w: re, h: ue };
-    this.add
+    this.isikGenel = this.add
       .image(IG.x, IG.y, "isik")
       .setOrigin(0)
       .setDisplaySize(IG.w, IG.h)
@@ -26558,7 +26590,7 @@ class Rs extends Phaser.Scene {
         z = cm.zoom,
         H0 = this.scale.height;
       this.n275Solma = this.paths.some((P) => {
-        let q = P.at(0),
+        let q = P.at(P.basKay ?? 0),
           xd = (q.x - v.x) * z,
           yd = (q.y - v.y) * z;
         return xd < 620 && yd > H0 - 390 && xd > -200;
@@ -27738,7 +27770,7 @@ class Os extends Phaser.Scene {
       yapilar = e.stage.buildSpots.map((p, n) => ({ ...hud(p.x, p.y), ust: (e.towers[n] ? 210 : 45) * k })),
       en = null;
     for (let d of [140, 90, 220, 310, 40, 400, 500]) {
-      let a = e.paths[g.path].at(d),
+      let a = e.paths[g.path].at((d += e.paths[g.path].basKay ?? 0)),
         r = hud(a.x, a.y - 30),
         x = Phaser.Math.Clamp(r.x, 70, O - 70),
         y = Phaser.Math.Clamp(r.y, 196, w - 220),

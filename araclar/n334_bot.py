@@ -11,7 +11,7 @@ kayit = json.load(open(os.path.join(bot32.KOK, 'araclar', 'kalite_kayit.json'), 
 with sync_playwright() as p:
     br = p.chromium.launch(channel='chrome', headless=True, args=['--ignore-gpu-blocklist', '--enable-gpu-rasterization']); pg = br.new_context(viewport={'width': 932, 'height': 430}, service_workers='block').new_page()
     pg.on('pageerror', lambda e: hata.append(str(e.stack or e)[:300])); pg.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('hanedan-kusatmasi-save-v1',%s)}" % json.dumps(json.dumps(kayit)))
-    pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/index.html?avlutakim={'1' if TK else '0'}")
+    pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/index.html?avlutakim={'1' if TK else '0'}{os.environ.get('N334_SORGU', '')}")
     pg.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=90000); pg.wait_for_function("window.__game.textures.exists('kule_zemin')&&!window.__game.scene.isActive('Arka')", timeout=150000)
     sid = pg.evaluate("(key)=>{for(let i=1;i<=200;i++){try{if(haritaTam(bolumBul(i))===key) return i}catch(x){}} return null}", KEY)
     for kip, st in (('usta', bot32.STRATEJILER[0]), ('orta', bot32.ORTA_DENEME[0])):
