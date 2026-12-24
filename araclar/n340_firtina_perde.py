@@ -1,3 +1,4 @@
+# N340: firtina kalesinin yagmur perdesini siler (yalniz alfa; tas/sancak boyanmaz). Depo kokunden: python -X utf8 araclar/n340_firtina_perde.py; sonra yeni.png -> assets/kale_buyuk_firtina.webp (q95)
 import numpy as np, cv2
 from PIL import Image
 O='C:/Users/User/AppData/Local/Temp/claude/s/046920413632/scratchpad/n340/'
@@ -23,6 +24,12 @@ for P in(KEEP,T2,T1):
     b=cv2.medianBlur(b*255,5);b=np.where(ic[y0:y1,x0:x1]>0,255,np.where(d2>0,b,0)).astype(np.uint8)
     b=cv2.dilate(b,cv2.getStructuringElement(cv2.MORPH_CROSS,(3,3)))   # 1 px iceri: perde renkli kenar kalmasin
     sil[y0:y1,x0:x1]=np.maximum(sil[y0:y1,x0:x1],cv2.GaussianBlur(b,(0,0),.8).astype(np.float32)/255)
+# kule alemleri (ince altin uc): cokgen ici kesin korunur, yoksa duzlestirme uclarini yiyor
+ALEM=[[(882.8,139),(884.2,143),(885.3,150),(888.5,154),(889,157),(886.5,160.5),(889,164.5),(889.5,172),(876,172),(876,165),(879,160.5),(876.3,156),(877,152.5),(880.3,149.5),(881.3,143)],
+      [(942.8,213.5),(944.3,218),(945.3,225),(948.2,229),(948.5,232),(946,236),(949,241),(949.5,250),(936,250),(936.5,241),(939.5,236),(936.3,231),(937,227.5),(940.3,225),(941.3,218)]]
+ALEM+=[[(898,186),(904,194),(909,200),(908,204),(900,209)],[(962,268),(974,281),(973,285),(964,290)]]   # sacak uclari
+YARIK.append([(912.5,127),(921,135.2),(931,140.3),(928,143),(915,137)])   # bayrak altinda kalan perde kirintisi
+for P in ALEM: sil*=1-pol(P)
 for P in YARIK: sil=np.maximum(sil,pol(P))
 # sol kule + kaya: gunduz kalesinin dis hatti
 sol=np.zeros((H,W),np.float32);yy=np.arange(H)
