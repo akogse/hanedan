@@ -9,7 +9,7 @@ Sen "calisan" hesabin bulut oturumusun. BILGISAYARDAKI OTURUM CALISIYOR: onun is
 4. Rapor: bulut-dogrulama dalinda notlar/inceleme/bulut/dogrulama.md + kareler. Kusur bulursan DUZELTME, yaz; duzeltmeyi bilgisayardaki oturum yapar.
 5. Her 30 dk push. notlar/nabiz.txt'ye (main) 'BULUT ...' satiri ekle: basladi, bitti, bulgu sayisi. main'e baska hicbir sey yazma.
 6. NOBET (N341, kullanici istegi): bilgisayar kapaninca isi SEN surdurursun. Her 30 dk push'unda ve isin bitince notlar/nabiz.txt'nin son satirlarina bak.
-   - 'BILGISAYAR KAPANDI, DEVIR HAZIR' varsa: nabiza 'BULUT DEVRALDI' yaz, notlar/devir.md'yi oku, isleri ayni dallarda surdur. Yukaridaki 'bilgisayarin dallarina yazma' yasagi bu sure icin kalkar.
+   - 'BILGISAYAR KAPANDI, DEVIR HAZIR' varsa: nabiza 'BULUT DEVRALDI' yaz, bulut-devir dalindaki notlar/devir.md'yi oku, isleri ayni dallarda surdur. Yukaridaki 'bilgisayarin dallarina yazma' yasagi bu sure icin kalkar.
    - 'BILGISAYAR ACILDI' varsa: yarim isi push'la, 'BULUT BIRAKTI <commit>' yaz, yasak geri gelir.
    - Isin bittiginde ve bilgisayar hala aciksa: kendini saatte bir uyandiracak zamanlanmis kontrol kur (yalniz nabzin son satirlari okunur; degisiklik yoksa hemen dur, kota yakma). Bu arac sende yoksa nabiza 'BULUT NOBET KURAMIYOR' yaz ve kullaniciya soyle.
    - main'e kod birlestirme yine kullanici onayi ister.
