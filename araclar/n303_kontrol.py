@@ -180,8 +180,18 @@ def madde8_paket(kl):
     if not isr: sor.append('isaretli resim (3_*isaretli*) yok')
     else:
         a = np.asarray(Image.open(isr[0]).convert('RGB')).astype(int)
+        # N329: renk sayimi 1_sablon'a gore EKLENEN piksellerde (resmin kendi turuncusu/lavi/atesi sayilmaz; ekleme dis F kutusunda turuncu yine KIRMIZI)
+        ekl = None
+        sb = [f for f in png if os.path.basename(f).startswith('1_')]
+        if sb:
+            try:
+                b0 = np.asarray(Image.open(sb[0]).convert('RGB')).astype(int)
+                if b0.shape == a.shape: ekl = (np.abs(a - b0).max(2) > 12)
+            except Exception: ekl = None
         for ad, c in list(RENK.items()) + list(ESKI_RENK.items()):
-            mk = (np.abs(a - np.array(c)) <= 12).all(2); rg[ad] = int(mk.sum())
+            mk = (np.abs(a - np.array(c)) <= 12).all(2)
+            if ad == 'turuncu' and ekl is not None: mk = mk & ekl
+            rg[ad] = int(mk.sum())
             if ad == 'kirmizi' and rg[ad] >= KATMAN_MIN:
                 import cv2
                 n, lab, st, cen = cv2.connectedComponentsWithStats(cv2.dilate(mk.astype(np.uint8), np.ones((9, 9), np.uint8)))
@@ -201,7 +211,12 @@ def madde8_paket(kl):
             m = re.search(r'ORANGE rectangle[^(]*\((\d+), ?(\d+)\)\s*to\s*\((\d+), ?(\d+)\)', t)
             if not m: sor.append('turuncu katman var ama istemde F dikdortgeni koordinati yok')
             else:
-                x0, y0, x1, y1 = map(int, m.groups()); ys, xs = np.nonzero(tur_mask); dis = int((~((xs >= x0 - 6) & (xs <= x1 + 6) & (ys >= y0 - 6) & (ys <= y1 + 6))).sum())
+                x0, y0, x1, y1 = map(int, m.groups()); ys, xs = np.nonzero(tur_mask); disk = ~((xs >= x0 - 6) & (xs <= x1 + 6) & (ys >= y0 - 6) & (ys <= y1 + 6))
+                # N329: F kutusu disindaki turuncu yalniz BIRLESIK bilesen (dilate 9x9) >=150 px ise sayilir (resmin kendi lav/ates kipirtilari ve serpinti pikselleri sayilmaz; eklenen daire/dikdortgen buyuktur)
+                import cv2
+                _o = np.zeros(tur_mask.shape, np.uint8); _o[ys[disk], xs[disk]] = 1
+                _n, _l, _st, _c = cv2.connectedComponentsWithStats(cv2.dilate(_o, np.ones((9, 9), np.uint8)))
+                dis = int(sum(int(((_l == i) & (_o > 0)).sum()) for i in range(1, _n) if int(((_l == i) & (_o > 0)).sum()) >= 150))
                 if dis > 40: sor.append('turuncu katmanin %d px F/rampa dikdortgeninin (%d,%d)-(%d,%d) DISINDA (turuncu YALNIZ F/rampa)' % (dis, x0, y0, x1, y1))
     # REMOVE paragraflari
     rem = [b for b in bol if b.startswith('REMOVE')]
