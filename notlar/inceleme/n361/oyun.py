@@ -28,3 +28,13 @@ os.remove(f'{G}/kaynak'); os.system(f'cp -r {R}/kaynak {G}/kaynak'); q=open(f'{G
 for f in('avlu_on','avlu_arka'):
     k_=f'"assets/{f}.webp":'; j=q.index(k_,i); q=q[:j]+f'"assets/{f}_yok.webp":'+q[j+len(k_):]
 open(f'{G}/kaynak/oyun.js','w',encoding='utf8').write(q)
+
+
+# oyun derlenmis index.html'den acilir: ayni degisiklikler orada
+q=open(f'{R}/index.html',encoding='utf8').read(); os.path.lexists(f'{G}/index.html') and os.remove(f'{G}/index.html'); i=max(q.find('var KTXT'),0)
+for f in('avlu_on','avlu_arka'):
+    k_=f'"assets/{f}.webp":'; j=q.find(k_,i); print(f,j>0); q=q[:j]+f'"assets/{f}_yok.webp":'+q[j+len(k_):] if j>0 else q
+SL=json.load(open('/tmp/b1/yuva.json'))
+for a_,b_ in SL:
+    A_='b(%d, %d)'%tuple(a_); print(A_,q.count(A_)); q=q.replace(A_,'b(%d, %d)'%tuple(b_)) if b_ else q.replace(A_+', ','')
+open(f'{G}/index.html','w',encoding='utf8').write(q)

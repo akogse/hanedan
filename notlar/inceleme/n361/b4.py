@@ -8,7 +8,7 @@ hiT=np.zeros_like(out); wT=np.full((1024*K,1536*K),1e-3,np.float32)
 for it in range(1500):
     a,b_,w,h=SR[int(rng.integers(3))]; pw=int(rng.integers(60,min(w,120)+1))*K; ph=min(h,46)*K
     sx=int(rng.integers(a*K,(a+w)*K-pw+1)); sy=int(rng.integers(b_*K,(b_+h)*K-ph+1)); dx=int(rng.integers(930*K,1536*K-20*K)); dy=int(rng.integers(320*K,760*K))
-    q=I0[sy:sy+ph,sx:sx+pw].astype(np.float32); q=q-g(q,22*K/2); q=q[:,::-1] if rng.integers(2) else q
+    q=ICIM[sy:sy+ph,sx:sx+pw].astype(np.float32); q=q-g(q,22*K/2); q=q[:,::-1] if rng.integers(2) else q
     e=min(pw,1536*K-dx); q=q[:,:e]; u=np.zeros((ph,pw),np.uint8); u[2:-2,2:-2]=1; f=np.clip(cv2.distanceTransform(u,2,3)/(9*K),0,1)[:,:e]; f=(f*f*(3-2*f))[:,:,None]
     hiT[dy:dy+ph,dx:dx+e]=hiT[dy:dy+ph,dx:dx+e]*(1-f)+q*f; wT[dy:dy+ph,dx:dx+e]=np.maximum(wT[dy:dy+ph,dx:dx+e],f[:,:,0])
 n2=g(rng.normal(size=(1024*K,1536*K)).astype(np.float32),30*K); n2/=n2.std()
