@@ -15759,7 +15759,7 @@ var TABLO = {
     canli: { ates: [[364, 536, 1.0], [82, 285, 0.99], [951, 221, 0.96], [568, 221, 0.95], [1011, 319, 0.83], [218, 229, 0.77], [1501, 496, 0.76], [806, 251, 0.72]], vadi: [170, 330], zemin: [600, 1010] },
     // N335 DENEME (?avlutakim=1&kaide=1; varsayilan KAPALI): bugunku resim, uretilecek genis resimdeki olcekle (1,875 birim/px) serilir; yuva/yol/F = kol A h12t_onhazirlik (n318/yol_duzeni_h12t.json)
     kaide: {},
-    takim: { x: 1416, y: 752, g: 946, eski: [], tablo: { ex: 192, ey: 128, alan: [-20, 1180], paths: [[b(-400, 193), b(-288, 193), b(-176, 220), b(-63, 266), b(22, 328), b(106, 383), b(190, 454), b(274, 518), b(360, 580), b(443, 650), b(584, 666), b(781, 679), b(977, 693), b(1174, 720), b(1400, 763), b(1416, 752)], [b(-400, 1213), b(-288, 1213), b(-148, 1157), b(-7, 1100), b(134, 1017), b(218, 946), b(274, 876), b(331, 806), b(387, 736), b(443, 650), b(584, 666), b(781, 679), b(977, 693), b(1174, 720), b(1400, 763), b(1416, 752)], [b(200, -160), b(212, -10), b(218, 103), b(261, 173), b(302, 243), b(344, 313), b(373, 383), b(401, 468), b(414, 553), b(443, 650), b(584, 666), b(781, 679), b(977, 693), b(1174, 720), b(1400, 763), b(1416, 752)]], spots: [b(-70, 461), b(140, 636), b(50, 831), b(583, 378), b(793, 496), b(1112, 498), b(784, 831), b(1100, 861), b(447, 938), b(1220, 1036)], castle: b(1416, 752), ankraj: b(1416, 752), kaleTint: 0xddc6b4, kaleIsik: { doy: 0.11, kontrast: -0.02 }, canli: { ates: [[263, 542, 1.0], [-90, 228, 0.99], [997, 148, 0.96], [518, 148, 0.95], [1072, 271, 0.83], [80, 158, 0.77], [1684, 492, 0.76], [816, 186, 0.72]], vadi: [85, 285], zemin: [622, 1135] } } },
+    takim: { x: 1416, y: 752, g: 946, eski: [], tablo: { ex: 192, ey: 128, alan: [-20, 1180], paths: [[b(-400, 193), b(-288, 193), b(-176, 220), b(-63, 266), b(22, 328), b(106, 383), b(190, 454), b(274, 518), b(360, 580), b(443, 650), b(584, 666), b(781, 679), b(977, 693), b(1174, 720), b(1400, 763), b(1416, 752)], [b(-400, 1213), b(-288, 1213), b(-148, 1157), b(-7, 1100), b(134, 1017), b(218, 946), b(274, 876), b(331, 806), b(387, 736), b(443, 650), b(584, 666), b(781, 679), b(977, 693), b(1174, 720), b(1400, 763), b(1416, 752)], [b(200, -160), b(212, -10), b(218, 103), b(261, 173), b(302, 243), b(344, 313), b(373, 383), b(401, 468), b(414, 553), b(443, 650), b(584, 666), b(781, 679), b(977, 693), b(1174, 720), b(1400, 763), b(1416, 752)]], spots: [b(-70, 461), b(140, 636), b(50, 831), b(583, 378), b(793, 496), b(1112, 498), b(784, 831), b(1100, 861), b(447, 938), b(1220, 1036)], castle: b(1416, 752), ankraj: b(1416, 752), kaleTint: 0xf4dcc4, kaleIsik: { doy: 0.16, kontrast: 0 }, canli: { ates: [[263, 542, 1.0], [-90, 228, 0.99], [997, 148, 0.96], [518, 148, 0.95], [1072, 271, 0.83], [80, 158, 0.77], [1684, 492, 0.76], [816, 186, 0.72]], vadi: [85, 285], zemin: [622, 1135] } } },
   },
   harita_stage13_tam: {
     img: "tablo_stage13_tam_boyali",
@@ -25397,17 +25397,17 @@ class Rs extends Phaser.Scene {
         if (s) y.setAlpha(0);
         // N186: plakalar yeni resimde BOYALIYSA (TABLO.plakaBoyali) kule_zemin sprite'ı çizilmez; yuva işareti (dokunma anim., seçim/belirginlik halkası,
         // hitSpot alanı buildSpots'tan) aynen kalır, yalnız soluk halka olarak (boyalı plakanın üstüne düz disk binmesin)
-        let kd = KAIDE.doku(e, M); // N335: kaide = boyali plakanin yerini tutan opak tas; ustundeki yuva isareti boyali plakadakiyle ayni kalir
-        if (TB?.plakaBoyali || kd) y.setAlpha(0.55);
+        let kd = KAIDE.doku(e, M); // N335: kaide = boyali plakanin yerini tutan opak tas. Eski yuva isareti (kendi tas deseni var) kaidenin ustunde cizilmez: iki catlak deseni ust uste biniyordu
+        if (TB?.plakaBoyali || kd) y.setAlpha(kd ? 0 : 0.55);
         if (kd) {
           golgeYumusak(this);
           let sg = zeminSigdir(e.buildSpots, g.x, g.y, 231, 128 / 231, ZEMIN_MIN_K),
             kx = g.x,
-            ky = g.y + 24;
+            ky = g.y + 31; // kulenin kendi tas tabani kaidenin ortasina oturur
           this.add.image(kx + 4 * sg, ky + 14 * sg, "golge_yumusak").setDisplaySize(330 * sg, 178 * sg).setAlpha(0.62).setDepth(g.y - 40.2);
           let kp = this.add.image(kx, ky, kd).setDisplaySize(KAIDE.w * sg, KAIDE.h * sg).setDepth(g.y - 40.1);
           if (TB.kaide.tint != null) kp.setTint(TB.kaide.tint);
-          (this.kaideler ??= []).push(kp);
+          this.kaideler[p] = kp;
         }
         // tek tabloda yuvalar resimde boyalı değil: kulenin oturduğu taş halkalı toprak, gecede ışığa göre kısılır
         if (TB && !TB.plakaBoyali && !kd && M("kule_zemin")) {
@@ -26310,7 +26310,7 @@ class Rs extends Phaser.Scene {
   // inşa noktasına dokunma: taş yuva hafifçe çöker ve kalkar, zeminde altın halka yayılır, birkaç kıvılcım yükselir
   insaDokun(e) {
     let s = this.stage.buildSpots[e],
-      im = this.spotImgs[e],
+      im = this.kaideler[e]?.active ? this.kaideler[e] : this.spotImgs[e],
       x = s.x,
       y = s.y + 22;
     if (im?.visible) {

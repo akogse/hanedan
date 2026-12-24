@@ -1,0 +1,62 @@
+{
+ "844x390": {
+  "sid": 29,
+  "bos": {
+   "kaide": 0,
+   "doku": null,
+   "yuva": 12,
+   "plakaBoyali": true,
+   "takim": false,
+   "zoom": 0.6887772680937818,
+   "gorus": [
+    -686,
+    -596,
+    2990,
+    1103
+   ],
+   "resim": [
+    -687,
+    -698,
+    2991,
+    1754
+   ],
+   "kaleG": 877,
+   "yol": [
+    4866
+   ],
+   "kule": 0,
+   "kuleZemin": {}
+  },
+  "kuleli": {
+   "kaide": 0,
+   "doku": null,
+   "yuva": 12,
+   "plakaBoyali": true,
+   "takim": false,
+   "zoom": 0.6887772680937818,
+   "gorus": [
+    -686,
+    -596,
+    2990,
+    1103
+   ],
+   "resim": [
+    -687,
+    -698,
+    2991,
+    1754
+   ],
+   "kaleG": 877,
+   "yol": [
+    4866
+   ],
+   "kule": 12,
+   "kuleZemin": {
+    "kule_zemin": 12,
+    "golge_yumusak": 24
+   }
+  },
+  "hata_paneli": false,
+  "hata": []
+ }
+}
