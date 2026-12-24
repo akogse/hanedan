@@ -1,5 +1,5 @@
 diff --git a/kaynak/oyun.js b/kaynak/oyun.js
-index 13f9f4be..ec9adb31 100644
+index 13f9f4be..c3a90cac 100644
 --- a/kaynak/oyun.js
 +++ b/kaynak/oyun.js
 @@ -14118,14 +14118,14 @@ var TABLO = {
@@ -12,7 +12,7 @@ index 13f9f4be..ec9adb31 100644
      eyUst: 100,
      ortamYok: true, // N250 karar: resimde boyali sis var, video sis/isik tasir (cift efekt olmasin)
 -    spots: [b(252, -55), b(471, 95), b(1032, -2), b(1654, 116), b(1373, 249), b(620, 281), b(316, 378), b(278, 540), b(539, 744), b(1497, 744), b(1750, 834)],
-+    spots: [b(252, -55), b(471, 95), b(1032, -2), b(1654, 116), b(1373, 249), b(620, 281), b(316, 378), b(278, 540), b(539, 744), b(1497, 744)],
++    spots: [b(252, -55), b(471, 95), b(1330, 540), b(640, 350), b(316, 378), b(218, 500), b(1417, 664), b(1032, -40), b(1360, 260), b(600, 664)],
      zor: 0.89,
 -    castle: b(1949, 753),
 -    ankraj: b(1949, 753),

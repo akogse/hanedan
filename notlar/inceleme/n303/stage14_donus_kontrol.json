@@ -8,8 +8,8 @@
    "neden": "korumasiz yol parcasi (1070,-20)->(1041,90): 160 br, ekran ici ~160 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); bilgi: yedekli/ortusen aday [2, 3, 5, 6, 9, 10] (kirmizi sayilmaz)",
    "olcum": {
     "yuva": 10,
-    "kapsama_min": 12.2,
-    "kapsama_ort": 20.8
+    "kapsama_min": 9.9,
+    "kapsama_ort": 20.1
    }
   },
   "2": {
