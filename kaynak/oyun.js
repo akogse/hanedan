@@ -27021,11 +27021,15 @@ class Rs extends Phaser.Scene {
         s.barKay = (s.barKay ?? hedef) + (hedef - (s.barKay ?? hedef)) * Math.min(1, dt * 10);
         a += s.barKay;
       }
-      if (s.hp < s.maxHp || s.elite || s.shieldHp > 0)
+      let cubuklu = s.hp < s.maxHp || s.elite || s.shieldHp > 0,
+        rozet = [];
+      if (cubuklu)
         t(s.x, a, s.boss ? 130 : 90, s.hp / s.maxHp, s.boss ? 15228448 : s.elite ? 11027210 : 13379634, s.shieldHp / s.maxHp, s, tur);
-      let i = s.x - 26,
-        r = a - 17,
-        n = (o, k) => {
+      // N338 (goz h05d hafif 1): rozetler dusmanin ustunde ortali; cubuk cizilmiyorsa cubugun yerine, basin hemen ustune iner (bosta ucmasin)
+      let i = s.x,
+        r = cubuklu ? a - 17 : a + 1,
+        n = (o, k) => rozet.push([o, k]),
+        ciz = ([o, k]) => {
           // durum rozeti (görsel varsa), yoksa renkli nokta
           if (M(k)) {
             let im = this.durumHavuz[this.durumN] ?? (this.durumHavuz[this.durumN] = this.add.image(0, 0, k).setDepth(4501));
@@ -27038,6 +27042,8 @@ class Rs extends Phaser.Scene {
       if (s.status.stunned) n(16771174, "sv_durum_sersem");
       if (s.status.blindT > 0) n(3814736, "sv_durum_kor");
       if (this.combat.shieldAuraFactor(s) < 1) n(13156528, "sv_durum_kalkan");
+      i -= (rozet.length - 1) * (rozet.length && M(rozet[0][1]) ? 13 : 9);
+      rozet.forEach(ciz);
     }
     for (let k = this.durumN; k < this.durumHavuz.length; k++) this.durumHavuz[k].setVisible(!1);
     for (let s of this.allFighters()) {
