@@ -2,3 +2,4 @@
 - kol A: n330 kural esikleri benim varsayimim: plaka elipsi-yol seridi bosluk >=30 px, kule silueti 200x260 dunya br; kol C madde 9 aracı hakem.
 - kol A: h12t G4/G10 gibi giris plakalari yol+bant+G8h catismasi: yuva sayisi 10'un altina dusmeden en iyi kural-sapma ile birakildi, nabizda yazili.
 - h08t/h11d/h16d plaka-kural ihlalleri tool ile cozulemedi: istisna/paragraf yolu secildi (varsayilan).
+KARAR (calisan): h99 ust sira 6 yuva cikarildi (24 -> 11), neden: 1050x450/844x390 bant tasmasi; alternatif dikey E: sabah inceleyen

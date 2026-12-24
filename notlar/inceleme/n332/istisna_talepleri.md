@@ -13,3 +13,8 @@
 ## h08t: n303 madde 1 KIRMIZI (sol alt kol korumasiz parca (-90,934)->(188,895): 384 br, ekran ici ~259 br; esik 150)
 - Neden: G7/G10 (330,770)/(420,500) yola -15/-26 px (yolun uzerinde) oldugu icin tasindi (n330 madde 9 kurali, yola >=30 px). Kolu koruyacak her aday ((100..300, 800..880)) ya yola -25 px biner ya da 667x375/1050x450 bandini tasirir; yola 30 px uzak aday kapsama disi.
 - Alternatif: (a) yol/plaka: alt-sol kolun baslangicini (188,895)'e cekmek (yol duzeni); (b) kamera: yok. Varsayilan: madde 1 istisnasi; G1 (510,631) yola 21 px (30 istenen) kalir.
+
+## h99t (stage99_tam): n303 madde 6 (G8h) KIRMIZI + madde 4 KIRMIZI
+- Madde 6: iki kol arasi sagda (1459,807..855) bos yuva yeri 15 aday; oraya konan plaka (1470,839) kule kopru/kapi alanini ortuyor (madde 9). Alternatif (a): F'yi sola/yukari almak; (b) yok.
+- Madde 4: dE 17.4 (esik 12): F cayirlik zeminde, yol ile zemin dokusu farkli; istemdeki tas gecis boyatilir.
+- G11 (740,690) iki kol arasinda yola 11 px (g8h icin tutuldu).
