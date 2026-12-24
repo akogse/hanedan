@@ -24836,7 +24836,8 @@ class Rs extends Phaser.Scene {
       a = this.paths[0],
       i = (() => {
         // kahraman bir inşa noktasının üstünde başlamasın
-        for (let r = 330; r < 900; r += 20) {
+        // N326 goz: avlu takiminda kahraman kopru ucundan biraz geride bekler; taci ve can cubugu sol dis diregin altin basligina binmesin
+        for (let r = this.n325 ? 420 : 330; r < 900; r += 20) {
           let n = a.at(a.length - r);
           if (e.buildSpots.every((o) => Math.hypot(o.x - n.x, o.y - (n.y - 40)) > 120)) return n;
         }
@@ -24883,8 +24884,11 @@ class Rs extends Phaser.Scene {
         this.tweens.add({ targets: t, tilePositionX: 1536 * yon, duration: sure, repeat: -1 });
       }
     if (this.textures.exists("isik_huzmesi")) {
-      let h = this.add.image(-160, -300, "isik_huzmesi").setOrigin(0).setBlendMode(Phaser.BlendModes.ADD).setDepth(4300).setAlpha(0.3);
-      h.setDisplaySize(re * 0.85, re * 0.85 * 0.667);
+      // huzmenin ust ve sol kenari parlaktir: genis resimde (E tuval) resmin kosesinden baslar, kenar kadrajin icinde dik kose olarak gorunmez
+      let hx = G.tablo ? Math.min(-160, G.x) : -160,
+        hy = G.tablo ? Math.min(-300, G.y) : -300,
+        h = this.add.image(hx, hy, "isik_huzmesi").setOrigin(0).setBlendMode(Phaser.BlendModes.ADD).setDepth(4300).setAlpha(0.3);
+      h.setDisplaySize(re * 0.85 - 160 - hx, (re * 0.85 - 160 - hx) * 0.667);
       this.tweens.add({ targets: h, alpha: 0.14, duration: 5200, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
     }
     let on = G.tablo ? [] : GENIS_ON[G.n] ?? [];
@@ -25350,10 +25354,12 @@ class Rs extends Phaser.Scene {
       if (d.some((B) => Math.hypot(B.x - g, B.y - p) < 90)) continue;
       (d.push({ x: g, y: p }), C(this, g, p, R, u ? 0.85 + n() * 0.3 : 0.8 + n() * 0.45).setDepth(p));
     }
+    // tek tabloda isik katmani resmin tamamina yayilir (yalniz 0,0..re,ue kaplayinca genis resimde y=0'da duz cizgi gorunuyordu)
+    let IG = this.genis?.tablo ? this.genis : { x: 0, y: 0, w: re, h: ue };
     this.add
-      .image(0, 0, "isik")
+      .image(IG.x, IG.y, "isik")
       .setOrigin(0)
-      .setDisplaySize(re, ue)
+      .setDisplaySize(IG.w, IG.h)
       .setDepth(4400)
       .setBlendMode(Phaser.BlendModes.ADD)
       .setAlpha(i ? 0.3 : 0.9);
@@ -27075,7 +27081,8 @@ class Rs extends Phaser.Scene {
       for (let [fx, fy] of dumanlar.slice(0, 3)) {
         let q = nk(fx, fy),
           dm = this.dongu("efx_kule_duman", q.x, q.y + 20, W * 0.16, { depth: D + 1.2, alpha: 0.8, sure: 2600 });
-        dm && this.kaleAlevler.push(dm);
+        // N326 goz: duman karesinin ustu duz kesik; ust koseler saydam, alt dolu (kose alfasi, WebGL): kesik cizgi yerine yukari dogru dagilir
+        dm && (dm.setAlpha(0, 0, 0.95, 0.95), this.kaleAlevler.push(dm));
       }
     let ev = this.time.addEvent({
       delay: sev >= 2 ? 200 : 520,

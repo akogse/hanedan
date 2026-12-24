@@ -2,7 +2,7 @@
 // kenarlar icinde; TABLO.avlu.kaleMin/kaleMax araligina clamp (kmax ustune cikmaz). Cikis 0 = temiz.  Kullanim: node araclar/n278_kale_test.js
 const fs = require("fs"), path = require("path");
 const src = fs.readFileSync(path.join(__dirname, "..", "kaynak", "oyun.js"), "utf8");
-const i0 = src.indexOf("function n278KaleOlcek"), i1 = src.indexOf("\nvar N270AVLU", i0);
+const i0 = src.indexOf("function n278KaleOlcek"), i1 = i0 + src.slice(i0).search(/\n\}\r?\n/) + 2; // fonksiyonun kendi kapanisi (arkasina eklenen satirlar testi kirmasin)
 const n278KaleOlcek = eval("(" + src.slice(i0, i1).trim().replace(/^function n278KaleOlcek/, "function") + ")");
 const KF = [0.115, 0.915]; let bulgu = 0;
 const EKR = [[1024, 768], [960, 540], [844, 390], [812, 375], [800, 360], [840, 360], [933, 400], [1280, 800], [667, 375], [1050, 450]];
