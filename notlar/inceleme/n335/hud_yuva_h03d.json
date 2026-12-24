@@ -1,0 +1,49 @@
+{
+ "h03d": {
+  "844x390": [
+   [
+    2,
+    [
+     "kule G2 plaka G7 ustunu orter"
+    ]
+   ],
+   [
+    10,
+    [
+     "hud_kaynak_plakasi kutu 30% kule 42%",
+     "ust kenar: kule bas -33"
+    ]
+   ]
+  ],
+  "667x375": [
+   [
+    2,
+    [
+     "kule G2 plaka G7 ustunu orter"
+    ]
+   ],
+   [
+    10,
+    [
+     "hud_kaynak_plakasi kutu 0% kule 35%"
+    ]
+   ]
+  ],
+  "1050x450": [
+   [
+    2,
+    [
+     "kule G2 plaka G7 ustunu orter"
+    ]
+   ],
+   [
+    10,
+    [
+     "hud_kaynak_plakasi kutu 23% kule 35%",
+     "hud_kaynak_plakasi kutu 5% kule 3%",
+     "ust kenar: kule bas -38"
+    ]
+   ]
+  ]
+ }
+}

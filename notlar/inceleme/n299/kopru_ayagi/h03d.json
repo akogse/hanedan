@@ -1,14 +1,14 @@
 {
  "harita": "stage3_donus",
  "kopru_ayagi_resim_px": [
-  1135,
-  765
+  1060,
+  604
  ],
  "tolerans_px": 25,
- "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 36.7",
+ "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 36.7 | v2 (N329): F kaydirildi, takim halkasi | v2 (N329): F kaydirildi, takim halkasi | v2 (N329): F kaydiri | v2 (N329): F kaydirildi, takim halkasi",
  "tablo_yol_sonu_px": [
-  1157,
-  765
+  1060,
+  604
  ],
  "resim": "assets/tablo_stage3_donus_boyali"
 }

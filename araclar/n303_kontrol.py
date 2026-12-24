@@ -110,7 +110,9 @@ def kontrol(k, paket=None, yuva_dosya=None):
     except Exception as e: R[6] = dict(durum='OLCULEMEDI', neden=repr(e)[:160])
     # 7 E kenar uzatma
     try:
-        tx = E.tablo()[hk]; t = tx['t']; gr = re.search(r'genis_resim: ?(-?\d+(?:\.\d+)?)', t); img = tx['img']
+        tx = dict(E.tablo()[hk]); t = tx['t']
+        if os.environ.get('N303_IMG'): tx['img'] = os.environ['N303_IMG']  # N336: ko10 TABLO eski ise (h03d: t270 TABLO boyali) paketin asset'i
+        gr = re.search(r'genis_resim: ?(-?\d+(?:\.\d+)?)', t); img = tx['img']
         p = os.path.join(KOK, 'assets', img + '.webp'); sor = []
         # N306: iki mod. ZIP ONCESI (TABLO.genis_resim yok): E genisletme dönen resimden sonra; burada yalniz istemde E isi + kenar referansi/sablon planı var mi. RESIM SONRASI (genis_resim var): tam kontrol.
         if (not gr or float(gr.group(1)) <= 0) and '--e-modu=sonra' not in sys.argv:

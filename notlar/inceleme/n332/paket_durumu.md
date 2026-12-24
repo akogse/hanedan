@@ -29,3 +29,4 @@ N336 goz 7: h08d iskele tahtalari cumlesi; h09d G4 (575,792)=dunya (862,926); h0
 h04d: paket hazir (E asset tablo_stage4_donus_e, 10 plaka, 5 X, F (1141,528)); m1 istisna talebi; goz bekler.
 h02t: paket hazir (E asset tablo_stage2_tam_e, 12 plaka, 6 X eski avlu+cit, F (1072,552)); goz bekler. VIDEO h12t h99t h08t h05d: N327 sablonu (ARTISTIC JUDGEMENT + LOCKED + AFTER THE VIDEO + OUTPUT), maske kenar 40 px siyah.
 h14t: paket hazir (3:2 + E, F (1235,700), 12 plaka, 5 X, runik daire merdiveni COVER); m1 istisna talebi; goz bekler.
+h03d: paket hazir (3:2 + E, F (1700,700), 10 plaka, 5 X, boyali eski avlu); m1+m5 istisna talebi; goz bekler.
