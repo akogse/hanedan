@@ -2,7 +2,7 @@
 import glob,os,subprocess,sys,json,numpy as np
 from PIL import Image
 B=os.environ['BASISU']; os.makedirs('hazir',exist_ok=True); os.makedirs('cikti/assets/ktx',exist_ok=True); R={}
-for f in sorted(glob.glob('assets/avlu_*.webp')):
+for f in sorted(glob.glob('assets/avlu_*.webp')+glob.glob('assets/kaide*.webp')):
     ad=os.path.splitext(os.path.basename(f))[0]
     im=Image.open(f).convert('RGBA'); W4,H4=(im.width+3)//4*4,(im.height+3)//4*4
     if (W4,H4)!=im.size:
