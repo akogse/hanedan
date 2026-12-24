@@ -965,3 +965,4 @@
 24.12 20:00 | BULUT: ilk 5 harita bulut-h8 6d105529 (N353 on onay; 5 node testi 0). ALDIM h13t h08d h14d h16d h09d h11d h13d h03d
 24.12 20:16 | BULUT: h13t h13d baglandi; bulut-h8 0b514b35 = 7 harita (N353 listesi), 5 node testi 0, gerileme 15, goz notlar/inceleme/n346/bulut. h08d h14d h16d h09d h11d h03d: yolun son kismi yeni resimdeki kaleye/yola uymuyor, yol verisi + bot gerekli (yol_cakistirma.jpg), suruyor
 24.12 20:31 | BULUT: H0 eksikleri tamam, bulut-ipad a5dda1dd (6 test 0; duraklat/zafer/yenilgi + 4 iPad boyutu goz; bant kilidi n345_bant_test). Telefon piksel farki olculmedi (tuval ayni). main birlestirmesi inceleyen + kullanici onayiyla
+24.12 20:37 | BULUT: h08d h14d h16d h09d h11d h03d KARAR BEKLIYOR (yeni resimde kale yol ucuna konunca 2-5 yuva altta kaliyor, yol %20-30 kisaliyor; n346 montajinda 9-10 yuva, oyunda 17-21). Rapor bulut-h8 47f9d8e2 notlar/inceleme/n346/bulut/alti_harita_karar.md. BULUT ALDIM H6 (N344)
