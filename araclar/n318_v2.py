@@ -19,7 +19,7 @@ f = os.path.join(KO, 'notlar/inceleme/n299/kopru_ayagi/%s.json' % h); j = json.l
 subprocess.run(['git', 'checkout', 'kaynak/oyun.js'], cwd=KO, capture_output=True)
 print(subprocess.run([sys.executable, '-X', 'utf8', '-E', 'araclar/n318_yama.py', key, os.path.join(YD, 'yol_duzeni_%s.json' % h), 'notlar/inceleme/n318/yol_duzeni_%s.patch' % h, '--tut'], cwd=KO, capture_output=True, text=True).stdout)
 subprocess.run([sys.executable, '-X', 'utf8', '-E', 'araclar/n318_paket.py', key, os.path.join(YD, 'spec_%s_v2.json' % h)], cwd=KO, capture_output=True)
-r = subprocess.run([sys.executable, '-X', 'utf8', '-E', 'araclar/n303_kontrol.py', key, '--yuva', 'teslim/tek/%s_onhazirlik/yuva_dunya.json' % h, '--paket', 'teslim/tek/%s_onhazirlik' % h, '--rapor', 'teslim/tek/%s_onhazirlik/kontrol_raporu.md' % h], cwd=KO, capture_output=True, text=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1')).stdout
+r = subprocess.run([sys.executable, '-X', 'utf8', '-E', 'araclar/n303_kontrol.py', key, '--yuva', 'teslim/tek/%s_onhazirlik/yuva_dunya.json' % h, '--paket', 'teslim/tek/%s_onhazirlik' % h, '--rapor', 'teslim/tek/%s_onhazirlik/kontrol_raporu.md' % h, '--takim=%d' % json.load(open(os.path.join(KO, 'notlar/inceleme/n328/%s_takim.json' % key)))['G']], cwd=KO, capture_output=True, text=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1')).stdout
 for l in r.splitlines():
     if l[:2] in ('1.', '2.', '3.', '4.', '5.', '6.', '7.', '8.'): print(l[:210])
 subprocess.run(['git', 'checkout', 'kaynak/oyun.js'], cwd=KO, capture_output=True)
