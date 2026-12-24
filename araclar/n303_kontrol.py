@@ -99,7 +99,13 @@ def kontrol(k, paket=None, yuva_dosya=None):
         kb = None
         if d.get('ankraj'):
             G = d.get('kale') or 440; ax, ay = d['ankraj']; kb = (ax - 0.115 * G, ay - 0.915 * G, ax + 0.885 * G, ay + 0.085 * G)
-        bos = DO.g8h(pl, yol, kb, ())
+        ring = None
+        _tk = [x for x in sys.argv if x.startswith('--takim')]
+        if _tk and d.get('ankraj'):   # N330: takim modeli (kale+avlu halkasi, n325_tablo.halka); --takim[=G] (varsayilan G = max(kale, 946))
+            import n325_tablo as _T25
+            _G = float(_tk[0].split('=')[1]) if '=' in _tk[0] else max(float(d.get('kale') or 0), 946.0)
+            ring = _T25.halka(d['ankraj'], _G); kb = None
+        bos = DO.g8h(pl, yol, kb, (), ring)
         R[6] = dict(durum='KIRMIZI' if bos else 'YESIL', neden=('iki kol arasi bos yuva yeri %d aday, ornek %s' % (len(bos), bos[:3])) if bos else 'iki kol arasinda bos yuva yeri yok')
     except Exception as e: R[6] = dict(durum='OLCULEMEDI', neden=repr(e)[:160])
     # 7 E kenar uzatma
