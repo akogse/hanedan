@@ -1,5 +1,2 @@
-# E asset listesi N337
-assets/tablo_stage12_tam_e.webp
-assets/tablo_stage99_tam_e.webp
-assets/tablo_stage8_tam_e.webp
-assets/tablo_stage5_donus_e.webp
+# E asset listesi N340 (kale_buyuk_firtina: perdesiz yeni webp, n323-kold 098160f3)
+assets/kale_buyuk_firtina.webp
