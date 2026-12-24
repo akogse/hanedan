@@ -14,3 +14,7 @@
 - Avlu KTX2 yeni kenarla baglandi (7532a91e), karede temiz (H5 kapandi). H3 (cubuk) cozulmedi: -8 kapiya, +8 direge degiyor; bugunku yer kaliyor.
 - Yeni harita eklemek: TABLO satirina takim: {x, y, g, eski, tablo: {img}} (onayda acik: 1), yeni resmin (ve onde parcasinin) zt kaydi, n325_takim_test.js'te onayli liste, sonra kaynak/derle.py. Haritaya ozel kod yok; yeni haritayla DENENMEDI.
 - Bekleyen: h10d dikis bandi karari, h10d goz, tablo_stage10_donus_e dikisi (talimat bekler), A grubu yeni resimleri, sis_koseleri.md (henuz yok).
+
+## N335 (24 Aralik)
+- h14t/h03d takim: ikisi de yeni resim (n335_takim_tara.py + kare). Kamera taslagi: TABLO.kamera + ?kamera, varsayilan kapali; n335_kamera_test.js, n334_kamera_olc.py. GOZ bekler.
+- Not: TABLO'da kamera satiri y0'dan SONRA durmali; img..y0 arasina girerse harita_genislet.tablolar() haritayi gormez ve gerileme sahte azalir.
