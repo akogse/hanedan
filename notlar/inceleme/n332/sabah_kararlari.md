@@ -4,3 +4,4 @@ N333: uretim listesi v2 taslak: avlu silme h11t h04d h04t h03t h02t (+h15t sinir
 N333 madde 10: iki olcu araca konuldu ((a) oyun alani disi = KIRMIZI kosulu, (b) B+ acilis kadraji icerde = UYARI satiri); varsayilan kural: (a) durumu belirler, (b) rapor; B+ acilisi E'de tum E'yi gosterdigi icin onayli haritalar (b)'de icerde. Inceleyen/kullanici kural (b) ise kirmizi yapilir (1 satir).
 N333: uretim_listesi SON HAL yazildi (A 9 harita, B avlu silme 6, C hasar 6 cizim). Siralama varsayilani: A1-A3 > B1-B2 > A4-A9 > B3-B6 > C; kullanici sabah onaylar.
 N335: tek sayi varsayilani 21 harita + 6 hasar cizimi = 27 (aralik 25-28); h13t/h13d ve paketsiz 6 icerigi acilmadi.
+N335: tek sayi guncel 29 (23 harita + 6 hasar cizimi; aralik 27-30): h14t ve h03d eklendi; h13t/h13d cikarilirsa 27.

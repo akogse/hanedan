@@ -30,7 +30,11 @@ Avlusuz onceki surum arandi: h11t, h15t, h10d depoda YOK (gorsel); h04t h03t h02
 | h03t, h05t, h06t, h06d, h12d, h16t (paketsiz 6) | kol A paketi yok; icerik bu turda analiz EDILMEDI (en az EXTEND (b) gerekir varsayimi) | 5 (h03t yukarida sayildi) |
 | h10d | takim A grubu (uretim gerekmez); hasar kaleleri ayri | 0 |
 | hasar kaleleri (kar/gece/firtina x hafif+agir, firtina perdesiz) | kol D hasar_eksik.md | 6 cizim (harita degil) |
-## TEK SAYI (varsayimlarla; 08:15 nabiz icin)
-Harita resmi uretimi: 9 + 5 + 2 + 5 = 21 (+1 sinirda h15t, h13t/h13d karar bekler -> 19-22 araligi). Hasar cizimi: 6. Toplam kullanicidan: 21 + 6 = 27 (aralik 25-28).
-En az uretim yollari: (1) h13t/h13d gerekmedikce uretme (-2); (2) h15t ve h02t'yi G1100/kod ile kapat (-1..2); (3) paketsiz 6'dan hangileri gercekten E/yol isi gerektiriyor kol A acar (-?). Kaide ayrilmasi harita sayisini azaltmaz (hepsi (b) icerir).
-SINIRLAR: (a)-(e) paketlerin istemlerinden okundu; kodla cozulenler kol D dogrulamasi bekliyor; h13t/h13d ve paketsiz 6 acilmadi; h11t onizleme hatasi (n330_onizleme.py olcek/ofset) bu turda DUZELTILMEDI.
+## GUNCELLEME (kol D engel_kapatma.md 26efa2db + N335 son mesaj)
+- (e) kale alani engel silme: avlu_arka zemini halka icini %97 (kenardan 14 px iceride %100) opak kapliyor => (e) DUSER (kodla): h05d, h08t, h14d, h16d, h99t, h12t; SINIRDA h11d; KALIR (resimde engel silme): h08d (direk/flama sur altinda kesiliyor), h09d (lav yarigi surun altindan one akiyor). Uretim sayisi DEGISMEZ (9 harita zaten (b) icerir); istemlerden KEEP BARE FLAT GROUND maddesi h08d/h09d (ve belki h11d) disinda cikarilir.
+- h14t ve h03d (kol D takim denemesi): eski avlu %7,9 / %25 aciktaki (sinir %0,5) => IKISI DE yeni resim ister (avlu silme + kenar). Bunlar 'paketsiz 6' listesinde DEGIL (o liste h03t h05t h06t h06d h12d h16t); h03d ve h14t ayri iki harita, SAYIYA EKLENDI. (h03d = stage3_donus, h14t = stage14_tam; h03t = stage3_tam ayri.)
+## TEK SAYI (guncel)
+Harita resmi: 9 (yeni) + 5 (avlu silme h11t h04d h04t h03t h02t) + 2 (h14t, h03d) + 2 (h13t, h13d karar bekler) + 5 (paketsiz 6'dan h03t haric) = 23 (+1 sinirda h15t; h13t/h13d cikarsa 21). Hasar cizimi: 6. TOPLAM 29 (aralik 27-30).
+Eski sayi 27 -> 29 (h14t, h03d eklendi).
+En az uretim yollari: (1) h13t/h13d uretme (-2); (2) h15t ve h02t kodla kapat (-1..2); (3) paketsiz 6'dan gereksizleri kol A acar; (4) h14t/h03d: F/G ile %0,5'e inmiyor (kol D) -> sabit.
+SINIRLAR: (a)-(e) paketlerin istemlerinden okundu; (e) kol D olcumu (arka zemin opak); h13t/h13d ve paketsiz 6 icerigi acilmadi; h11t onizleme duzeltildi (n335_onizleme.py).
