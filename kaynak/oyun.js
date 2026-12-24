@@ -24355,6 +24355,9 @@ class Rs extends Phaser.Scene {
       if (this.kozPl?.kale && this.textures.exists(this.kozPl.kale)) this.kaleHava = this.kozPl.kale;
       this.castle = this.add.image(F.x, F.y, this.kaleHava).setOrigin(KF[0], KF[1]).setFlipX(ayna);
       this.n325 = null;
+      // N338: onceki savasin kale boyu kaydi avlusuz haritaya tasinmasin (sahne nesnesi yeniden kullaniliyor: bolum 11'den sonra 13'te kale 549 yerine 795 birimdi)
+      this.n278AV = null;
+      this.n278TepePay = undefined;
       if (TK) {
         let [arka, on, dir] = TK.map((k) => this.add.image(F.x, F.y, k).setFlipX(ayna));
         this.n325 = { arka, on, dir, F, KF, ayna, son: Math.hypot(D.x - F.x, D.y - F.y) * 0.15 };
