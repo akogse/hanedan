@@ -14712,7 +14712,7 @@ var TABLO = {
     sw: 1536,
     sh: 1024,
     y0: 160,
-    paths: [[b(-420, 213), b(-335, 225), b(-266, 235), b(-212, 244), b(-159, 250), b(-105, 255), b(-52, 257), b(0, 262), b(54, 276), b(108, 295), b(161, 325), b(211, 372), b(259, 408), b(313, 431), b(366, 465), b(419, 513), b(471, 560), b(524, 596), b(577, 610), b(631, 613), b(684, 620), b(737, 626), b(790, 634), b(844, 640), b(897, 648), b(951, 656), b(1004, 663), b(1056, 670), b(1110, 679), b(1163, 683), b(1216, 689), b(1269, 695), b(1363, 707)], [b(-420, 1211), b(-335, 1192), b(-281, 1180), b(-237, 1171), b(-183, 1159), b(-130, 1139), b(-77, 1118), b(-24, 1097), b(29, 1073), b(83, 1040), b(137, 1011), b(190, 980), b(244, 949), b(296, 921), b(349, 881), b(402, 829), b(452, 779), b(504, 740), b(542, 692), b(537, 639), b(530, 605), b(571, 609), b(625, 612), b(679, 620), b(731, 626), b(784, 633), b(838, 640), b(891, 648), b(945, 655), b(998, 662), b(1051, 669), b(1104, 678), b(1158, 683), b(1210, 688), b(1263, 694), b(1363, 707)], [b(396, 60), b(400, 115), b(406, 168), b(398, 210), b(427, 264), b(467, 317), b(496, 370), b(521, 422), b(524, 474), b(524, 528), b(526, 580), b(559, 608), b(612, 611), b(665, 618), b(718, 624), b(771, 631), b(824, 638), b(878, 646), b(932, 653), b(985, 661), b(1038, 667), b(1091, 676), b(1144, 682), b(1197, 686), b(1250, 693), b(1363, 707)]],
+    paths: [[b(-420, 213), b(-335, 225), b(-266, 235), b(-212, 244), b(-159, 250), b(-105, 255), b(-52, 257), b(0, 262), b(54, 276), b(108, 295), b(161, 325), b(211, 372), b(259, 408), b(313, 431), b(366, 465), b(419, 513), b(471, 560), b(524, 596), b(577, 610), b(631, 613), b(684, 620), b(737, 626), b(790, 634), b(844, 640), b(897, 648), b(951, 656), b(1004, 663), b(1056, 670), b(1110, 679), b(1163, 683), b(1216, 689), b(1269, 695), b(1363, 707)], [b(-420, 1211), b(-335, 1192), b(-281, 1180), b(-237, 1171), b(-183, 1159), b(-130, 1139), b(-77, 1118), b(-24, 1097), b(29, 1073), b(83, 1040), b(137, 1011), b(190, 980), b(244, 949), b(296, 921), b(356, 888), b(412, 838), b(452, 779), b(504, 740), b(542, 692), b(537, 639), b(530, 605), b(571, 609), b(625, 612), b(679, 620), b(731, 626), b(784, 633), b(838, 640), b(891, 648), b(945, 655), b(998, 662), b(1051, 669), b(1104, 678), b(1158, 683), b(1210, 688), b(1263, 694), b(1363, 707)], [b(396, 60), b(400, 115), b(406, 168), b(398, 210), b(427, 264), b(467, 317), b(496, 370), b(521, 422), b(524, 474), b(524, 528), b(526, 580), b(559, 608), b(612, 611), b(665, 618), b(718, 624), b(771, 631), b(824, 638), b(878, 646), b(932, 653), b(985, 661), b(1038, 667), b(1091, 676), b(1144, 682), b(1197, 686), b(1250, 693), b(1363, 707)]],
     alan: [144, 1079],
     exHedef: 80, // N186: planlanan yan genişletme (mantıksal px); render DEĞİŞMEZ, ex genişletilmiş görselle yazılır
     spots: [b(230, 520), b(362, 636), b(950, 900), b(697, 404), b(865, 498), b(1120, 500), b(858, 766), b(1110, 790), b(588, 852), b(1390, 994)],
@@ -21165,7 +21165,7 @@ class ws {
             ? 16762522
             : 16777215;
     let beyaz = !t.frozen && this.hitFlash > 0.1;
-    if (this.body) beyaz ? this.body.setTintFill(16770764, 16770764, 11897702, 11897702) : this.body.setTint(o === 16777215 ? this.baseTint : o);
+    if (this.body) beyaz ? this.body.setTintFill(15912344, 15912344, 8014384, 8014384) : this.body.setTint(o === 16777215 ? this.baseTint : o);
     this.kontur && this.n291Esle();
     if ((this.legs.forEach((l) => (beyaz ? l.setTintFill(16774368) : l.setTint(o))), this.eliteRing))
       this.eliteRing.setAlpha(0.6 + Math.sin(this.walkT * 0.7) * 0.3);
@@ -25973,6 +25973,7 @@ class Rs extends Phaser.Scene {
       KF = A.KF,
       k = G / A.G0;
     this.castle.setScale(G / this.castle.width).setDepth(F.y - G * 0.55);
+    this.castle.kokSx = this.castle.kokSy = undefined; // ekran boyu degisince darbe sarsintisi eski olcege donmesin
     this.n325Olcek(G);
     if (this.kaleGolge && A.GL) this.kaleGolge.setPosition(F.x + (0.5 - KF[0] + A.GL.dx) * G, F.y + (0.84 - KF[1] + A.GL.dy) * G).setDisplaySize(G * 1.15, G * 0.42).setDepth(this.castle.depth - 1);
     if (this.kozHale) this.kozHale.setScale(this.kozHale.scale * (G / (A.Gs || A.G0)));
@@ -26028,6 +26029,7 @@ class Rs extends Phaser.Scene {
       // N202: TABLO.kaleTint (isteğe bağlı) kale sprite'ını tablonun kendi ışığına oturtur (araclar/kale_tint.py); yoksa bugünkü görünüm. Düzlük (kale_zemin) hariç.
       kt = k.startsWith("kale_zemin") ? this.stage?.tablo?.zeminTint : this.stage?.tablo?.kaleTint; // N208: zeminTint (isteğe bağlı) kale düzlüğünü (parlak elips) tablo ışığına çeker
     if (kt != null && kt !== 16777215) c0 = (Math.round((((c0 >> 16) & 255) * ((kt >> 16) & 255)) / 255) << 16) | (Math.round((((c0 >> 8) & 255) * ((kt >> 8) & 255)) / 255) << 8) | Math.round(((c0 & 255) * (kt & 255)) / 255);
+    this.castle.anaTint = c0; // darbe nabzi (kaleSars) sahne tonunun ustune biner
     if (c0 !== 16777215) this.castle.setTint(c0);
     else this.castle.clearTint();
     // N272: TABLO.kaleIsik {doy, kontrast}: tint yalniz karartir; doygunluk/kontrast kale sprite'ina renk matrisiyle (preFX, yoksa atlanir) sahne isigina cekilir (n271_isik.py onerisi)
@@ -26069,10 +26071,12 @@ class Rs extends Phaser.Scene {
       duration: 300,
       ease: "Sine.Out",
       onUpdate: () => {
+        // N338: nabiz kalenin sahne tonuyla (TABLO.kaleTint, hava) carpilir; yoksa kale her darbede ham rengine donuyordu (h05d yesil, h99t gri)
         let v = c.t,
-          r = 255,
-          gg = Math.round(178 + 77 * v),
-          bb = Math.round(160 + 95 * v);
+          a = k.anaTint ?? 16777215,
+          r = (a >> 16) & 255,
+          gg = Math.round((((a >> 8) & 255) * (178 + 77 * v)) / 255),
+          bb = Math.round(((a & 255) * (160 + 95 * v)) / 255);
         k.setTint((r << 16) | (gg << 8) | bb);
       },
       onComplete: () => (k.clearTint(), this.kaleTint()),
