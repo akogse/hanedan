@@ -13,11 +13,11 @@ for i, (x, y) in enumerate(sp): cv2.ellipse(im, (x, y), (46, 24), 0, 0, 360, (0,
 cv2.polylines(im, [halka.reshape(-1, 1, 2)], True, (255, 90, 0), 3, cv2.LINE_AA); c = halka.mean(0).astype(int); cv2.putText(im, 'KEEP BARE FLAT GROUND', (int(c[0]) - 150, int(c[1])), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 90, 0), 2, cv2.LINE_AA)
 Fp = tuple(round(v) for v in W2(*F)); fb = (Fp[0] - 70, Fp[1] - 35, Fp[0] + 70, Fp[1] + 35); cv2.rectangle(im, fb[:2], fb[2:], (0, 140, 255), 4)
 GX = T['G']; cx0 = round((F[0] - 0.115 * GX + 687.4) * S); cx1 = round((F[0] + 0.885 * GX + 687.4) * S); cy0 = round((F[1] - 0.915 * GX + 698) * S); cy1 = round((F[1] + 0.085 * GX + 698) * S); cv2.rectangle(im, (cx0, cy0), (cx1, cy1), (0, 255, 255), 3)
-X = [tuple(q) for q in SPEC['X']]
+X = [tuple(q) for q in SPEC['X']] + [tuple(q) for q in SPEC.get('X_ek', [])]  # N340: X_ek = ayri REMOVE cumlesindeki ek X (orn. maden kulubesi)
 for a, b in X: cv2.line(im, (a-18, b-18), (a+18, b+18), (0, 0, 255), 6); cv2.line(im, (a-18, b+18), (a+18, b-18), (0, 0, 255), 6)
 cv2.imwrite(os.path.join(d, '3_duzeltme_isaretli.png'), im); json.dump(spots, open(os.path.join(d, 'yuva_dunya.json'), 'w')); json.dump(dict(yuva_px=sp, yuva_dunya=spots, F=list(Fp), model='E: x=(X+687.4)/2.395,y=(Y+698)/2.395'), open(os.path.join(d, 'yuva.json'), 'w'))
 sl = ' '.join('Tower spot G%d: the GREEN ELLIPSE at Image 3 (%d,%d).' % (i + 1, x, y) for i, (x, y) in enumerate(sp)); N = len(sp)
-XS = ', '.join('the RED X at Image 3 (%d,%d)' % q for q in X[:-1]) + ' and ' + 'the RED X at Image 3 (%d,%d)' % X[-1]
+_XM = X[:len(SPEC['X'])]; XS = ', '.join('the RED X at Image 3 (%d,%d)' % q for q in _XM[:-1]) + ' and ' + 'the RED X at Image 3 (%d,%d)' % _XM[-1]
 t = f"""You are correcting the artwork of a mobile tower-defense battle map (painted fantasy illustration, top-down 3/4 view). Scene: {SPEC['sahne']}
 
 INPUTS
@@ -28,7 +28,7 @@ TASK (three jobs in ONE pass, output ONE image)
 1. TOWER SPOTS: NO PLATES. {sl} Do NOT paint any build plate, platform, stone ring, pad or base anywhere. Inside and just around each green ellipse leave only plain, flat, open ground of the surrounding type: where a stone, grave, bush, fire, ruin piece, pole or debris reaches into or touches an ellipse, paint it over with the same flat ground. Everything else near the spots stays as painted ({SPEC['cover'].format(sp=sp)}) (EVERY round stone plate that is painted anywhere in the picture is repainted as plain flat ground too, including the old plate under and beside the ellipses; the game draws all tower bases itself).
 2. BRIDGE FOOT TRANSITION (road end). The game road ends at F at about Image 3 ({Fp[0]},{Fp[1]}), inside the ORANGE rectangle from ({fb[0]},{fb[1]}) to ({fb[2]},{fb[3]}). {SPEC['yol_sonu']} Paint ONLY this ground; draw no castle, bridge, stairs, gate, courtyard or wall.
 
-REMOVE the old painted castle courtyard: {SPEC['avlu_tarif']}, marked by {XS}. Repaint the whole area as bare, flat, empty ground of the surrounding {SPEC['zemin']} (same colour, texture and light as the open ground next to it); no paving, wall, post, banner or stone edge may remain, and do NOT draw any new courtyard, castle, wall or plaza. KEEP BARE FLAT GROUND: inside the thin BLUE outline leave bare, flat, empty ground (props, rocks, graves, trees, fences, lanterns and debris inside the outline are painted over with the same bare ground); this is where the game places the castle: do NOT draw any castle, courtyard, wall, gate, bridge or tower. The BLUE outline and its label must not appear in the result.
+REMOVE the old painted castle courtyard: {SPEC['avlu_tarif']}, marked by {XS}. Repaint the whole area as bare, flat, empty ground of the surrounding {SPEC['zemin']} (same colour, texture and light as the open ground next to it); no paving, wall, post, banner or stone edge may remain, and do NOT draw any new courtyard, castle, wall or plaza. KEEP BARE FLAT GROUND: inside the thin BLUE outline leave bare, flat, empty ground (props, rocks, graves, trees, fences, lanterns and debris inside the outline are painted over with the same bare ground); this is where the game places the castle: do NOT draw any castle, courtyard, wall, gate, bridge or tower. The BLUE outline and its label must not appear in the result.{SPEC.get('ek_remove','')}
 Everything outside these jobs stays identical to Image 1, repainted only where the jobs require and blended seamlessly. Output exactly 1536x1024 pixels (3:2), one PNG, no transparency anywhere, no flat-colour bands.
 
 FORBIDDEN
