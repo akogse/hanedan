@@ -9,4 +9,4 @@
 | 5. bant + HUD (N260/N257) | YESIL | B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.812, '667x375': 0.703, '1050x450': 0.796}) |
 | 6. G8h | YESIL | iki kol arasinda bos yuva yeri yok |
 | 7. E kenar uzatma | YESIL | E ayni istemde (ZIP ONCESI modu): EXTEND THE FRAME + 1_sablon + 2_kenar_referansi var; SIFT kok assert GECTI: oran 0.977 olcek 0.7827 (beklenen 0.783) kayma [166.8, 191.4]; genis_resim/3:2 kontrolu RESIM SONRASI (--e-modu=sonra) |
-| 8. istek/isaretli resim + istem.txt | KIRMIZI | [ko10/teslim/tek/h13d] KIRMIZI: turuncu katmanin 285 px F/rampa dikdortgeninin (1053,351)-(1213,431) DISINDA (turuncu YALNIZ F/rampa) |
+| 8. istek/isaretli resim + istem.txt | KIRMIZI | [ko10/teslim/tek/h13d] KIRMIZI: turuncu katmanin 156 px F/rampa dikdortgeninin (1053,351)-(1213,431) DISINDA (turuncu YALNIZ F/rampa) / N327: LOCKED listesinde eksik kalem: ['castle', 'file name'] (harita istemi) |

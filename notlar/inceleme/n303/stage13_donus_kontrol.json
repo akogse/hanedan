@@ -83,7 +83,7 @@
   "8": {
    "ad": "istek/isaretli resim + istem.txt",
    "durum": "KIRMIZI",
-   "neden": "[ko10/teslim/tek/h13d] KIRMIZI: turuncu katmanin 285 px F/rampa dikdortgeninin (1053,351)-(1213,431) DISINDA (turuncu YALNIZ F/rampa)"
+   "neden": "[ko10/teslim/tek/h13d] KIRMIZI: turuncu katmanin 156 px F/rampa dikdortgeninin (1053,351)-(1213,431) DISINDA (turuncu YALNIZ F/rampa) | N327: LOCKED listesinde eksik kalem: ['castle', 'file name'] (harita istemi)"
   }
  }
 }

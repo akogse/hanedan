@@ -8,7 +8,7 @@ m = re.match(r'stage(\d+)_(tam|donus)', key); h = 'h%02d%s' % (int(m.group(1)), 
 d = os.path.join(KO, 'teslim', 'tek', h + '_onhazirlik'); os.makedirs(d, exist_ok=True)
 sys.path.insert(0, SP + '/t270/araclar'); cw = os.getcwd(); os.chdir(SP + '/t270'); import e_paketi_uret as E, duzeltme2_genel as D; tb = E.tablo()['harita_' + key]; kt, Gx, Gy, Gw, s = D.geom(tb, 1536); os.chdir(cw)
 ic_w, ic_h, ox, oy = 1203, 802, 166, 111
-L = Image.open(os.path.join(KO, 'assets', 'tablo_%s.webp' % key)).convert('RGB').resize((1536, 1024), Image.LANCZOS)
+L = Image.open(os.path.join(KO, 'assets', S.get('asset', 'tablo_%s' % key) + '.webp')).convert('RGB').resize((1536, 1024), Image.LANCZOS)
 can = Image.new('RGBA', (1536, 1024), (0, 0, 0, 0)); can.paste(L.resize((ic_w, ic_h), Image.LANCZOS).convert('RGBA'), (ox, oy)); can.save(os.path.join(d, '1_sablon.png'))
 sw = int(1536 * 0.15); ref = Image.new('RGB', (sw * 2 + 8, 1024), (255, 255, 255)); ref.paste(L.crop((0, 0, sw, 1024)), (0, 0)); ref.paste(L.crop((1536 - sw, 0, 1536, 1024)), (sw + 8, 0)); ref.save(os.path.join(d, '2_kenar_referansi.png'))
 W = S['yuva_dunya']; sp = [(round((x - Gx) * s), round((y + 22 - Gy) * s)) for x, y in W]

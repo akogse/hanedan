@@ -1,14 +1,14 @@
 {
  "harita": "stage11_tam",
  "kopru_ayagi_resim_px": [
-  1073,
-  604
+  1106,
+  635
  ],
  "tolerans_px": 15,
- "yontem": "N312: yeni resimde 2.5x kirpim: tas patika/doseme kapi sutunu tabanina (kapi e\u015fi\u011fi) baglaniyor; F kapi tabaninda, toprak yol dosemeye ~(965,594)te giriyor (108 px solda, F ONUN YERI DEGIL: F kopru ayagi=kapi esigi); n312/h11t_F_yeni_kirp.jpg (E tuval 1536 px, n312_gelen)",
+ "yontem": "N312: yeni resimde 2.5x kirpim: tas patika/doseme kapi sutunu tabanina (kapi eşiği) baglaniyor; F kapi tabaninda, toprak yol dosemeye ~(965,594)te giriyor (108 px solda, F ONUN YERI DEGIL: F kopru aya | v2 (N329): F kaydirildi, takim halkasi",
  "tablo_yol_sonu_px": [
-  1099,
-  604
+  1106,
+  635
  ],
  "resim": "1_resim.png (avlu)",
  "etiket": "yeni resimde; N315 yeni F olculdu",
