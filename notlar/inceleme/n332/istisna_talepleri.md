@@ -9,3 +9,7 @@
 - Olcum: alt kol dogus (918,1195): 844x390 kadraji y 1193'e kadar, 1050x450 1143'e kadar (ikisinde disinda); 667x375 y 1220'ye kadar (25 br icinde). Oyun alani (0..2304 x 0..1296) icinde -> madde 10 KIRMIZI.
 - Neden: dogusu y>1296'ya alinca madde 1 KIRMIZI 264 br; plaka yakinina (800,1060)/(1030,1060) konunca ust sira (1,2,3,4) 844x390 ve 1050x450 bantta tasiyor.
 - Alternatifler: (a) plaka/yol: alt kolu tamamen kaldirmak ya da ust/sol kollara baglamak (yol duzeni degisir); (b) kamera: 667x375'te alt siniri 25 br yukari. Varsayilan: dogus (918,1195) ile madde 10 istisnasi.
+
+## h08t: n303 madde 1 KIRMIZI (sol alt kol korumasiz parca (-90,934)->(188,895): 384 br, ekran ici ~259 br; esik 150)
+- Neden: G7/G10 (330,770)/(420,500) yola -15/-26 px (yolun uzerinde) oldugu icin tasindi (n330 madde 9 kurali, yola >=30 px). Kolu koruyacak her aday ((100..300, 800..880)) ya yola -25 px biner ya da 667x375/1050x450 bandini tasirir; yola 30 px uzak aday kapsama disi.
+- Alternatif: (a) yol/plaka: alt-sol kolun baslangicini (188,895)'e cekmek (yol duzeni); (b) kamera: yok. Varsayilan: madde 1 istisnasi; G1 (510,631) yola 21 px (30 istenen) kalir.
