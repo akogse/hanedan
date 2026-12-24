@@ -915,3 +915,4 @@
 24.12 14:17 | yeni N yok. KOL D olum karesi + h12t karsilastirmasi suruyor, KOL B H1 regresyon suruyor
 24.12 14:37 | KOL D: 4 haritanin botu bitti (h12t orta eski 1/10 kale %4 -> 1/10 %10; usta 3/3; orta oyuncu bu haritayi eskiden de kaybediyor: denge isi). Olu dusman kontur artigi karede dogrulandi. Hafif: Kizil Ay gorunumunde dis sur sancaklari mavi (resmin parcasi)
 24.12 14:47 | yeni N yok; bellek %64. KOL D son blok (3 kirmizi + N336 kareleri), KOL B H1 regresyon suruyor
+24.12 15:16 | DIKKAT KOL D: avlulu haritadan sonra kale boyu sifirlanmiyordu (n278AV; 13'te 549 yerine 795), kaynakta duzeltildi e4871a86, dogrulama SIRADA. n336-birlestirme dalina da gerekli. 'uc kirmizi bizden degil' sozu guncel dal icin GECERSIZ (69/49; 8 satir takim haritasini tanimayan denetim). Eski harita 24: yol kalenin duvarina variyor (resim/yer isi)
