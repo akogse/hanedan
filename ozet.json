@@ -1,0 +1,13 @@
+{
+ "kale_buyuk_firtina": {
+  "webp_kb": 319.7,
+  "ktx2_kb": 704.6,
+  "boyut": [
+   1200,
+   1200
+  ],
+  "psnr": 44.46,
+  "psnr_ok": true,
+  "cozulen": "kale_buyuk_firtina_unpacked_rgb_RGBA32_level_0_face_0_layer0000.png"
+ }
+}
