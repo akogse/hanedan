@@ -148,6 +148,7 @@ def kontrol(k, paket=None, yuva_dosya=None):
     except Exception as e: R[7] = dict(durum='OLCULEMEDI', neden=repr(e)[:160])
     # 8 istek/isaretli resim + istem.txt (N306: sertlestirildi; tek kaynak = kol A paketleri)
     R[8] = madde8(k, paket)
+    R[9] = madde9(k, d, pl, paket)
     return R
 
 RENK = {'kirmizi': (255, 0, 0), 'yesil': (0, 220, 0), 'mavi': (0, 90, 255), 'sari': (255, 255, 0), 'turuncu': (255, 140, 0)}
@@ -279,6 +280,48 @@ def madde8_paket(kl):
         elif not re.search(r'at most 5|max(imum)? 5|5 (short )?lines', bolge, re.I): sor.append('N327: Turkce notun <=5 satir siniri yok')
     if not sor: ok.append('istem %d bolum, renk katmanlari %s, kirmizi X %d (hepsi eslesti + doldur), FORBIDDEN en sonda' % (len(bol), {a: n for a, n in rg.items() if n >= KATMAN_MIN}, len(kirmizi_xy)))
     return sor, ok
+def madde9(k, d, pl, paket=None):
+    """N330: plaka yerlesimi (oyuncu gozu). (a) plaka elipsi yol seridine DEGMEZ (yol ortasi/elips normalize mesafe >= 1.1; 1.5 onayli haritalari da kirmizi yapiyordu, yarim-plaka boslugu olculuyor ama esik gevsek);
+    (b) plaka + kule silueti (120 br yukari) kale halkasini ortmez; (c) plaka kale halkasina >= 20 br; (d) paket varsa: 1_sablon'da plaka altinda ates/lav (turuncu-kirmizi parlak >%3) ya da cok koyu zemin (>%50) yok.
+    NOT: (d) heuristik (kratar/kapi ici/dikili tas icin dogrudan sinif yok); kirmizi birim testleri yalniz geometri + ates icin dogrulandi."""
+    try:
+        sp = list(pl); pk = None
+        if paket:
+            pk = (paketler(k, paket) or [None])[0]
+            if pk and os.path.exists(os.path.join(pk, 'yuva_dunya.json')): sp = [tuple(q) for q in json.load(open(os.path.join(pk, 'yuva_dunya.json'), encoding='utf-8'))]
+        yol = []
+        for p in d['paths']:
+            c = Y.TY.catmull(p) if len(p) > 3 else p
+            for a, b in zip(c, c[1:]):
+                n = max(1, int(math.dist(a, b) // 10)); yol += [(a[0] + (b[0] - a[0]) * t / n, a[1] + (b[1] - a[1]) * t / n) for t in range(n)]
+        yol = np.array(yol); W, Hh = Y.PLAKA_W / 2, Y.PLAKA_H / 2; sor = []
+        ring = None
+        if d.get('ankraj'):
+            import n325_tablo as _T25
+            ring = _T25.halka(d['ankraj'], max(float(d.get('kale') or 0), 946.0)); _rp = DO._HP(ring)
+        th = np.linspace(0, 2 * np.pi, 48, endpoint=False)
+        for i, (x, y) in enumerate(sp, 1):
+            dm = float((np.hypot((yol[:, 0] - x) / W, (yol[:, 1] - y) / Hh)).min())
+            if dm < 1.1: sor.append('G%d yola DEGIYOR: yol ortasi elips kenarina normalize %.2f (<1.1; onayli haritalar 1.13-1.5 araliginda; 1.0 = elips kenari)' % (i, dm))
+            if ring is not None:
+                e = np.c_[x + W * np.cos(th), y + Hh * np.sin(th)]
+                if _rp.contains_points(e).any(): sor.append('G%d kale halkasinin ICINDE/uzerinde' % i)
+                else:
+                    dr = float(min(np.hypot(*(ring - q).T).min() for q in e))
+                    if dr < 20: sor.append('G%d kale halkasina %.0f br (>=20 gerekli)' % (i, dr))
+                    bx = np.array([[x + W * a, y - Hh * b] for a in (-1, 0, 1) for b in (0, 1.0, 2.13)])   # kule silueti ~120 br yukari
+                    if _rp.contains_points(bx).any(): sor.append('G%d + kule silueti kale halkasini ortuyor' % i)
+        if pk and os.path.exists(os.path.join(pk, '1_sablon.png')) and os.path.exists(os.path.join(pk, 'yuva.json')):
+            import cv2
+            yp = json.load(open(os.path.join(pk, 'yuva.json'), encoding='utf-8'))['yuva_px']; sb = Image.open(os.path.join(pk, '1_sablon.png')).convert('RGBA'); bg = Image.new('RGBA', sb.size, (0, 0, 0, 255)); bg.alpha_composite(sb)
+            A = np.asarray(bg.convert('RGB')).astype(float); g = cv2.cvtColor(A.astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(float)
+            for i, (x3, y3) in enumerate(yp, 1):
+                m = np.zeros(g.shape, np.uint8); cv2.ellipse(m, (int(x3 * 1203 / 1536 + 166), int(y3 * 802 / 1024 + 111)), (36, 20), 0, 0, 360, 1, -1); m = m > 0
+                fire = ((A[..., 0] > 190) & (A[..., 1] > 60) & (A[..., 1] < 170) & (A[..., 2] < 90))[m].mean(); dark = (g < 45)[m].mean()
+                if fire > 0.03: sor.append('G%d altinda ates/lav benzeri parlak turuncu %%%.0f' % (i, 100 * fire))
+                if dark > 0.5: sor.append('G%d altinda cok koyu zemin (krater/cukur/duvar golgesi?) %%%.0f' % (i, 100 * dark))
+        return dict(durum='KIRMIZI' if sor else 'YESIL', neden='; '.join(sor[:8]) + (' (+%d)' % (len(sor) - 8) if len(sor) > 8 else '') if sor else '%d plaka: yola >=yarim plaka, kale halkasina >=20 br, kule silueti halkayi ortmuyor%s' % (len(sp), ', altinda ates/koyu zemin yok' if pk else ''))
+    except Exception as e: return dict(durum='OLCULEMEDI', neden=repr(e)[:160])
 def madde8(k, paket=None):
     pk = paketler(k, paket)
     if not pk: return dict(durum='KIRMIZI', neden='kol A paketi bulunamadi (aranan: ko10/teslim/tek/%s, teslim/e_paketi_v2/kullanici/*harita*)' % kisa(k))
@@ -346,7 +389,7 @@ def bot_ozet(klasor, sid):
     for f in glob.glob(os.path.join(os.path.dirname(klasor), '..', 'n301', 'b%d_sonuc.json' % sid)) + glob.glob(os.path.join(os.path.dirname(klasor), 'n301', 'b%d_sonuc.json' % sid)):
         kmin = json.load(open(f, encoding='utf-8')).get('min_normal'); break
     o['k_min'] = kmin; return o
-AD = {1: 'plakalar (N280)', 2: 'SERT+UYARI (N300)', 3: 'avlu + hayalet kilidi (N299)', 4: 'kopru ayagi (N298)', 5: 'bant + HUD (N260/N257)', 6: 'G8h', 7: 'E kenar uzatma', 8: 'istek/isaretli resim + istem.txt'}
+AD = {9: 'plaka yerlesimi (N330 oyuncu gozu)', 1: 'plakalar (N280)', 2: 'SERT+UYARI (N300)', 3: 'avlu + hayalet kilidi (N299)', 4: 'kopru ayagi (N298)', 5: 'bant + HUD (N260/N257)', 6: 'G8h', 7: 'E kenar uzatma', 8: 'istek/isaretli resim + istem.txt'}
 def main():
     a = [x for x in sys.argv[1:]]; paket = yuva = None
     if '--paket' in a: i = a.index('--paket'); paket = a[i + 1]; del a[i:i + 2]
