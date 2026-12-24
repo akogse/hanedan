@@ -1,0 +1,48 @@
+{
+ "h11t_e": {
+  "844x390": [
+   [
+    6,
+    [
+     "kule G6 plaka G5 ustunu orter"
+    ]
+   ],
+   [
+    10,
+    [
+     "container kutu 15% kule 3%"
+    ]
+   ]
+  ],
+  "667x375": [
+   [
+    6,
+    [
+     "kule G6 plaka G5 ustunu orter"
+    ]
+   ]
+  ],
+  "1050x450": [
+   [
+    6,
+    [
+     "container kutu 11% kule 2%",
+     "container kutu 23% kule 5%",
+     "kule G6 plaka G5 ustunu orter"
+    ]
+   ],
+   [
+    7,
+    [
+     "alt kenar: plaka alti 468 > ekran 450"
+    ]
+   ],
+   [
+    10,
+    [
+     "alt kenar: plaka alti 468 > ekran 450"
+    ]
+   ]
+  ]
+ }
+}

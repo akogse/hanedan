@@ -12,3 +12,5 @@
 | h14d | 10 | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | yol sonu SARI cizgiyle isaretli resimde; m10 alt kol istisna |
 | h16d | 9 | KIRMIZI | YESIL | YESIL | KIRMIZI | YESIL | KIRMIZI | YESIL | YESIL | m1 gereksiz G7, m4, m6 kirmizi (istisna) |
 | h99t | 9 | YESIL | YESIL | YESIL | KIRMIZI | YESIL | KIRMIZI | YESIL | YESIL | ust kol halka disindan yeni yol (4. is), m4 dE 28 + m6 istisna; COVER G1-G9 kilic/sancak |
+
+HUD (N335): bkz notlar/inceleme/n335/hud_yuva.md; h12t/h16d/h05d/h08d/h11d/h14d/h99t/h11t_e yuvalari HUD testine gore tasindi; kalan yumusak: ust bar altinda kule basi h05d G5/G9, h08t G9/G10, h11d G8; h16d G7 kulesi G6 plakasini ortuyor.

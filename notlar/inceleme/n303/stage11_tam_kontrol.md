@@ -2,7 +2,7 @@
 
 | madde | durum | neden |
 |---|---|---|
-| 1. plakalar (N280) | KIRMIZI | korumasiz yol parcasi (-288,947)->(284,831): 808 br, ekran ici ~401 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); bilgi: yedekli/ortusen aday [2, 3, 5, 6] (kirmizi sayilmaz) |
+| 1. plakalar (N280) | KIRMIZI | korumasiz yol parcasi (-288,947)->(335,790): 896 br, ekran ici ~481 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); bilgi: yedekli/ortusen aday [2, 3, 5, 6] (kirmizi sayilmaz) |
 | 2. SERT+UYARI (N300) | YESIL | SERT 0; UYARI 0 |
 | 3. avlu + hayalet kilidi (N299) | YESIL | avlu bagli degil (kapsam disi); hayalet kilidi uygulanmaz |
 | 4. kopru ayagi (N298) | KIRMIZI | dE yol-F zemini 32.3 > 12 (yol ile kopru ayagi zemini renk/doku olarak uyumsuz: tas gecis boyanmali) / F=(1106,635) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h11t.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 32.3 (esik 12; resim kirpmasi, kale sprite yok) |
