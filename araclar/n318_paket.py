@@ -1,0 +1,42 @@
+# N318: ON HAZIRLIK paketi (kol A). python -X utf8 -E araclar/n318_paket.py <stage_key> <spec.json>  -> teslim/tek/<h>_onhazirlik/ (1_sablon, 2_kenar_referansi, 3_duzeltme_isaretli, istem.txt, yuva*.json)
+# spec: yuva_dunya [[x,y]..], F [x,y] (orijinal 1536 px), F_kutu [x0,y0,x1,y1], sahne, kenar, f_is (EN metin; {F} {Fi1} yer tutucu)
+import sys, os, json, re, cv2, numpy as np
+sys.dont_write_bytecode = True
+from PIL import Image
+SP = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); KO = os.path.join(SP, 'ko10'); key = sys.argv[1]; S = json.load(open(sys.argv[2], encoding='utf-8'))
+m = re.match(r'stage(\d+)_(tam|donus)', key); h = 'h%02d%s' % (int(m.group(1)), 't' if m.group(2) == 'tam' else 'd'); nn = 'harita%02d_%s' % (int(m.group(1)), m.group(2))
+d = os.path.join(KO, 'teslim', 'tek', h + '_onhazirlik'); os.makedirs(d, exist_ok=True)
+sys.path.insert(0, SP + '/t270/araclar'); cw = os.getcwd(); os.chdir(SP + '/t270'); import e_paketi_uret as E, duzeltme2_genel as D; tb = E.tablo()['harita_' + key]; kt, Gx, Gy, Gw, s = D.geom(tb, 1536); os.chdir(cw)
+ic_w, ic_h, ox, oy = 1203, 802, 166, 111
+L = Image.open(os.path.join(KO, 'assets', 'tablo_%s.webp' % key)).convert('RGB').resize((1536, 1024), Image.LANCZOS)
+can = Image.new('RGBA', (1536, 1024), (0, 0, 0, 0)); can.paste(L.resize((ic_w, ic_h), Image.LANCZOS).convert('RGBA'), (ox, oy)); can.save(os.path.join(d, '1_sablon.png'))
+sw = int(1536 * 0.15); ref = Image.new('RGB', (sw * 2 + 8, 1024), (255, 255, 255)); ref.paste(L.crop((0, 0, sw, 1024)), (0, 0)); ref.paste(L.crop((1536 - sw, 0, 1536, 1024)), (sw + 8, 0)); ref.save(os.path.join(d, '2_kenar_referansi.png'))
+W = S['yuva_dunya']; sp = [(round((x - Gx) * s), round((y + 22 - Gy) * s)) for x, y in W]
+json.dump(W, open(os.path.join(d, 'yuva_dunya.json'), 'w')); json.dump(dict(yuva_px=sp, yuva_dunya=W, F=S['F']), open(os.path.join(d, 'yuva.json'), 'w'))
+im = cv2.cvtColor(np.array(L), cv2.COLOR_RGB2BGR)
+for i, (x, y) in enumerate(sp): cv2.ellipse(im, (x, y), (46, 24), 0, 0, 360, (0, 200, 0), 4); cv2.putText(im, 'G%d' % (i + 1), (x - 16, y + 7), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
+x0, y0, x1, y1 = S['F_kutu']; cv2.rectangle(im, (x0, y0), (x1, y1), (0, 140, 255), 4); cv2.imwrite(os.path.join(d, '3_duzeltme_isaretli.png'), im)
+T_ = lambda p: (round(ox + p[0] * ic_w / 1536), round(oy + p[1] * ic_h / 1024)); F = S['F']; Fi = T_(F)
+pl = ' '.join('NEW plate G%d: inside the GREEN ELLIPSE at Image 3 (%d,%d) (Image 1 about (%d,%d)) paint ONE new round stone tower platform centred on the ellipse.' % (i + 1, x, y, *T_((x, y))) for i, (x, y) in enumerate(sp))
+fis = S['f_is'].format(F0=F[0], F1=F[1], X0=x0, Y0=y0, X1=x1, Y1=y1, Fi0=Fi[0], Fi1=Fi[1])
+t = f"""You are correcting AND extending the artwork of a mobile tower-defense battle map (painted fantasy illustration, top-down 3/4 view). Scene: {S['sahne']}.
+
+INPUTS
+- Image 1 (1_sablon.png, 1536x1024, 3:2): the approved illustration sits in the middle of the frame at reduced size ({ic_w}x{ic_h} px, centred, left edge x={ox}, top edge y={oy}). The margins around it are EMPTY (transparent).
+- Image 2 (2_kenar_referansi.png): crops of the left edge (left half) and the right edge (right half) of the approved illustration at full resolution: reference for texture, colour, brush style and detail when you extend the margins.
+- Image 3 (3_duzeltme_isaretli.png, 1536x1024): the same illustration at full size with MARKINGS: GREEN ellipse (G1..G{len(sp)}) = where a build plate must be painted; ORANGE rectangle (letter F) = the road end. The markings only show positions; they must NOT appear in the result. To map a position from Image 3 to Image 1: x1 = {ox} + x3*{ic_w/1536:.4f}, y1 = {oy} + y3*{ic_h/1024:.4f}.
+
+TASK (three jobs in ONE pass, output ONE image)
+1. EXTEND THE FRAME: fill the empty margins of Image 1 so the whole frame becomes one continuous painting: continue every element touching the edge of the illustration straight outward, same light, palette, brush style and detail; same horizon height; no blur, no mirrored or repeated copies. Edge specifics: {S['kenar']}
+2. PLACE BUILD PLATES. {pl} The positions are not painted in the illustration (at most faint round ground marks; remove those not under a green ellipse). If the ground under a green ellipse is not flat and clear, first paint a small flat cleared patch of the same ground type around it and put the plate on it. All plates identical: same round stone platform, size, perspective, light and weathering.
+3. BRIDGE FOOT TRANSITION (road end). {fis} Paint ONLY this ground; draw no castle, bridge, stairs, gate, courtyard or wall.
+
+The corrected illustration stays in the middle of the frame at the same size and position as in Image 1; everything outside the jobs stays identical, repainted only where the jobs require and blended seamlessly.
+Output exactly 1536x1024 pixels (3:2), one PNG, no transparency anywhere, no flat-colour bands.
+
+FORBIDDEN
+- Any change to the course or width of the roads; plates anywhere except the green ellipses; leftover green/orange marks, outlines or text; new characters, soldiers, enemies, animals; new buildings, walls, towers or courtyard; text, numbers, logos, watermarks, frames, vignettes; re-lighting, re-colouring or restyling; zooming, cropping or moving the illustration.
+
+OUTPUT FILE NAME: {nn}_duzeltilmis_genis.png
+"""
+open(os.path.join(d, 'istem.txt'), 'w', encoding='utf-8').write(t); print(d, len(sp), sp)

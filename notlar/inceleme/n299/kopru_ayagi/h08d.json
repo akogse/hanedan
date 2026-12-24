@@ -1,11 +1,11 @@
 {
  "harita": "stage8_donus",
  "kopru_ayagi_resim_px": [
-  1235,
-  368
+  1197,
+  633
  ],
  "tolerans_px": 15,
- "yontem": "N318: eski resimde 2.4x kirpimla gozle olculdu (boyali asset yok); boyali yol (1235,368) iskele kenarina cikiyor; TABLO ankrajı (1200,450) kaldirim ortasinda, yol ucu degil",
+ "yontem": "N318: eski resimde 2.4x kirpimla gozle olculdu (boyali asset yok); boyali yol (1235,368) iskele kenarina cikiyor; TABLO ankrajı (1200,450) kaldirim ortasinda, yol ucu degil | onhazirlik: F TABLO yol sonuna (1197,633) alindi; boyali yol iskeleye (1235,368) cikiyor: TABLO yolu boyali yolla ~268 px uyusmuyor (ACIK SORU, kol C/D)",
  "tablo_yol_sonu_px": [
   1197,
   633
