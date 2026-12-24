@@ -11496,7 +11496,7 @@ function bolumSayfalari(e, t) {
   if (tb) {
     // tek tablo: eski harita, genişletilmiş dolgu ve ön plan dalları yüklenmez
     // (tek tabloda zemin bulut gölgesi yok: dokusu da yüklenmez)
-    i.push(tb.img, ...(tb.genis_parcalar || []).map((q) => q.img), ...(tb.avlu?.onsur && !N270AVLU.kapali ? [tb.avlu.onsur.img] : []), ...(n325Doku(e, (k) => !!zt[k]) ?? []), "sis_seridi", "isik_huzmesi");
+    i.push(tb.img, ...(tb.genis_parcalar || []).map((q) => q.img), ...(tb.avlu?.onsur && !N270AVLU.kapali ? [tb.avlu.onsur.img] : []), ...(n325Doku(e, (k) => !!zt[k]) ?? []), ...(AVLUTAKIM.acik && tb.takim?.onde ? [tb.takim.onde.img] : []), "sis_seridi", "isik_huzmesi");
     return [...new Set(i)].filter((k) => zt[k] || k in et);
   }
   for (let r of [haritaTam(e), "harita_stage" + (e.harita ?? e.id) + "_arka", GENIS_ACIK ? "harita_genis" + (e.harita ?? e.id) : ""]) if (zt[r]) i.push(r);
@@ -13839,7 +13839,7 @@ var N270AVLU = { kapali: new URLSearchParams(location.search).get("avlu") === "0
 // (on sur, kopru direginin sagindan baslar) AYNI F (kopru ucu = boyali yolun ucu) ve AYNI G. Tuval 1536x1024; kale resmi pikseli -> tuval: x*0.76+262, y*0.76+14 (notlar/inceleme/n325/sablon.py).
 // avlu_dir = koprunun solundaki dis sur diregi: kalenin kayasinin ONUNDE durur ama kopru direginin/korkulugunun ve birimlerin ARKASINDA (derinlik kale + 0.5); arka katmanda kalsa altin basligini kaya keser.
 // Doku adlari: avlu_arka / avlu_on / avlu_dir (+ _gece/_kis/_firtina); araclar/n325_ayir.py avlu_<hava>.png'den uretir. Dokular yoksa bayrak acik olsa da eski yerlesim kalir.
-// TABLO.takim = {x, y, g, tablo}: kopru ucu, kale boyu, yalniz bayrak acikken TABLO'ya islenen alanlar (ornek: buyuk boyali avlusu olmayan harita resmi).
+// TABLO.takim = {x, y, g, eski, onde, tablo}: eski = resme boyali eski avlunun dis hatti (yalniz kilit), onde {img, x, y, w, h} = resimde surun onunde duran nesne (kendi pikselleri, on surun ustune cizilir); kopru ucu, kale boyu, yalniz bayrak acikken TABLO'ya islenen alanlar (ornek: buyuk boyali avlusu olmayan harita resmi).
 // BB = takimin opak siniri (G orani, KF ile ayni eksen): ekran kiskaci kaleyi degil butun takimi sigdirir. taban = on surun kopru yanindaki taban y'si (tuval): derinlik sirasi.
 var AVLUTAKIM = {
   acik: new URLSearchParams(location.search).get("avlutakim") === "1",
@@ -13868,6 +13868,8 @@ if (AVLUTAKIM.acik)
     avlu_on_firtina: "assets/avlu_on_firtina.webp",
     avlu_dir_firtina: "assets/avlu_dir_firtina.webp",
     tablo_stage10_tam_t: "assets/tablo_stage10_tam_t.webp",
+    tablo_stage10_donus_t: "assets/tablo_stage10_donus_t.webp",
+    tablo_stage10_donus_sancak: "assets/tablo_stage10_donus_sancak.webp",
   });
 // bu bolumde kullanilacak uc doku adi (havaya gore; yoksa normal; o da yoksa null)
 function n325Doku(e, var_) {
@@ -14416,6 +14418,8 @@ var TABLO = {
     spots: [b(1628, 493), b(1486, 332), b(904, 485), b(1332, 129), b(681, 277), b(1430, 701), b(786, 652), b(912, 67), b(1131, 393), b(548, 461), b(1077, 264), b(1285, 566)],
     castle: b(1880, 619),
     ankraj: b(1880, 619),
+    // N328: avlu takimi (?avlutakim=1): zemin = buyuk avlu yamasindan onceki kendi resmi (3775518d); surun onundeki savas sancagi ayri parca
+    takim: { x: 1812, y: 646, g: 900, eski: [[1803, 594], [1806, 475], [1850, 469], [1891, 442], [1891, 340], [1917, 305], [1962, 270], [1962, 206], [1999, 197], [2093, 185], [2096, 167], [2152, 167], [2243, 185], [2243, 166], [2296, 166], [2344, 209], [2398, 221], [2418, 293], [2433, 337], [2433, 442], [2404, 565], [2356, 609], [2299, 612], [2287, 584], [2171, 584], [2166, 621], [2064, 644], [2058, 699], [1974, 699]], onde: { img: "tablo_stage10_donus_sancak", x: 2080, y: 624, w: 260, h: 272 }, tablo: { img: "tablo_stage10_donus_t" } },
   },
   harita_stage11_donus: {
     img: "tablo_stage11_donus",
@@ -24140,6 +24144,8 @@ class Rs extends Phaser.Scene {
       if (TK) {
         let [arka, on, dir] = TK.map((k) => this.add.image(F.x, F.y, k).setFlipX(ayna));
         this.n325 = { arka, on, dir, F, KF, ayna };
+        let od = TB.takim?.onde;
+        if (od && M(od.img)) this.add.image(od.x, od.y, od.img).setOrigin(0).setDisplaySize(od.w, od.h).setDepth(od.y + od.h);
       }
       this.kaleAyna = ayna;
       (this.castle.setScale(G / this.castle.width).setDepth(F.y - G * 0.55), (this.castleInBg = !1), (this.kaleSprite = !0), this.kaleTint());

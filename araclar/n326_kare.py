@@ -30,7 +30,25 @@ try:
                       if(kah){const q=P.at(P.length-300);b.hero.x=b.hero.guardX=q.x;b.hero.y=b.hero.guardY=q.y;b.hero.view.setPosition(q.x,q.y).setDepth(q.y)} b.scene.pause();
                       return {dusman:en.slice(0,uz.length).map(e=>[Math.round(e.x),Math.round(e.y),Math.round(e.view.depth)]),kahraman:kah?[Math.round(b.hero.x),Math.round(b.hero.y),Math.round(b.hero.view.depth)]:null}}""", [uz, kah]); pg.wait_for_timeout(400)
                     pg.screenshot(path=t, type='jpeg', quality=92); kir(t, f'{h}_{ad}.jpg')
-                pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle');b.scene.resume();b.enemies.forEach(e=>e.view.setVisible(false));b.castleHp=Math.max(1,Math.round(b.castleMax*.2));b.updateCastleDamage()}"); pg.wait_for_timeout(2500); pg.screenshot(path=t, type='jpeg', quality=92); kir(t, f'{h}_hasar.jpg'); os.remove(t)
+                r['kilit_sahne'] = 'sira kareleri elle dizilir: gizlenen figurun can cubugu ekranda kalir (oyun hatasi degil); dogal kosu ayri'
+                os.remove(t)
             r['hata'] = errs[:3]; R[f'{w}x{hh}'] = r; print(w, hh, json.dumps(r), flush=True); json.dump(R, open(os.path.join(OUT, h + '_kare.json'), 'w'), indent=1)
         finally: br.close()
+  # DOGAL KOSU (844x390): kulesiz gercek 1. dalga; konum/gorunurluk/hiz ELLENMEZ. Kareler: dusman kopruye 450 br kala, kahramanla dovus, kale agir hasar (yalniz kale cani %34'e cekilir, gecisi dusmanin kendi vurusu yapar)
+    br, pg, errs = acik(p, 844, 390, 3)
+    try:
+        savas(pg, sid); pg.wait_for_timeout(1200); D = {'kareler': []}; t = os.path.join(OUT, '_t.jpg')
+        pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle');b.basarimSay=()=>{};b.castleHp=Math.round(b.castleMax*.34);b.waves.start(0)}")
+        DUR = """()=>{const b=window.__game.scene.getScene('Battle');if(!b||!b.castle)return null;const L=b.paths[0].length,e=b.enemies.filter(e=>e.alive&&!e.flying);return {kalan:Math.round(Math.min(...e.map(q=>L-q.dist),9999)),can:b.castleHp,doku:b.castle.texture.key,kah:[Math.round(b.hero.x),Math.round(b.hero.y),b.hero.alive,Math.round(b.hero.hp)],dovus:!!b.hero.engaged,dusman:e.length,hiz:b.time.timeScale}}"""
+        al = {'dogal1_yaklasma': lambda q: q['kalan'] < 450, 'dogal2_dovus': lambda q: q['dovus'], 'dogal3_kopru': lambda q: q['kalan'] < 180, 'dogal4_hasar': lambda q: q['doku'].endswith('_hasar')}; t0 = time.time(); kut = R['844x390']['kutu_css']
+        while al and time.time() - t0 < 240:
+            q = pg.evaluate(DUR)
+            if not q: break
+            for ad in [a for a, f in al.items() if f(q)]:
+                if ad == 'dogal4_hasar': pg.wait_for_timeout(2500); q = pg.evaluate(DUR)
+                del al[ad]; pg.screenshot(path=t, type='jpeg', quality=92); x0, y0, x1, y1 = kut
+                Image.open(t).crop((max(0, 3 * (x0 - 90)), max(0, 3 * (y0 - 12)), min(2532, 3 * (x1 + 15)), min(1170, 3 * (y1 + 20)))).save(os.path.join(OUT, f'{h}_{ad}.jpg'), quality=92); D['kareler'].append([ad, round(time.time() - t0), q])
+            pg.wait_for_timeout(250)
+        D['alinamayan'] = list(al); D['hata'] = errs[:3]; R['dogal'] = D; print('dogal', json.dumps(D), flush=True); json.dump(R, open(os.path.join(OUT, h + '_kare.json'), 'w'), indent=1); os.path.exists(t) and os.remove(t)
+    finally: br.close()
 finally: srv.kill()
