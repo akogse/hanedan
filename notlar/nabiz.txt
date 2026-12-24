@@ -974,3 +974,4 @@
 24.12 23:43 | BULUT: N362 adim 1 tamam, bulut-h8 62947d3d (h09d gunduz kale, h03d buyuk, kahraman yol kenarinda; n362/bulut/). 5 test 0. Siradaki: adim 2 agiz genisletme, sonra denge botu
 25.12 00:11 | BULUT: N362 adim 2 bulut-h8 895ca143: yol agzi 7 haritada genisletildi (h13t h13d h03d h15t h09d h16d h11d); h03t h14d yapilamadi. 5 test 0. n362/bulut/adim2.md. Siradaki: adim 3 denge botu
 25.12 00:27 | BULUT: N364 bulut-h8 c389a80b: 14 haritada kule ortmesi <=%15 (stage99 ve h14d 1 yuva eksik). Boyali kaideli 13 harita resim isi (n364/bulut/tablo.md). 5 test 0. Siradaki: denge botu
+25.12 01:43 | BULUT: N365 bulut-h8 00df350b: 17 haritada yol payi>=10, ortme<=%10, ayak izi degmez; ikinci taban duzeltmesi. n364/tablo.md + n365/bulut kareler. h04t tam 2 yuva kalkti. 5 test 0. Denge kosusu yeni yuvalarla bastan basliyor
