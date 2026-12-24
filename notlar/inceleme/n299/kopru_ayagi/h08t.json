@@ -1,11 +1,11 @@
 {
  "harita": "stage8_tam",
  "kopru_ayagi_resim_px": [
-  1190,
-  712
+  1212,
+  813
  ],
  "tolerans_px": 15,
- "yontem": "N318: eski resimde 2.4x kirpimla gozle olculdu (boyali asset yok); yol cit hattindan sonra acik zemine eriyor; TABLO ankraji (1199,727) ~16px",
+ "yontem": "N318: eski resimde 2.4x kirpimla gozle olculdu (boyali asset yok); yol cit hattindan sonra acik zemine eriyor; TABLO ankraji (1199,727) ~16px | onhazirlik: F TABLO yol sonuna (1212,813); boyali yol (1195,745) palisadda eriyor",
  "tablo_yol_sonu_px": [
   1212,
   813
