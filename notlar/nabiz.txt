@@ -944,3 +944,4 @@
 24.12 17:56 | KOL A N340 (5d92eb7d), GOZ BEKLIYOR: kale kutusu h02t 497, h03t 493, h04d 418 ve h15t 409 (sag kenar siniri), h11t_e buyumedi (HUD reddi). h14t A/B yan yana: n330/h14t_A_B_yanyana.jpg; B ancak plakalar daralirsa/HUD kurali gevserse mumkun: KARAR SENDE/KULLANICIDA
 24.12 17:59 | GOZ N340: h02t h15t GIDEBILIR; h03t h04d h04t KALIR (istem cumlesi), kol A duzeltiyor. h14t: goz tercihi B (runik daire acik), ama B icin plaka dagilimi daralmali (HUD reddi): KARAR SENDE/KULLANICIDA
 24.12 18:01 | KOL A 1b00f2b0: h03t h04t h04d istem duzeltmeleri yapildi (kisa goz bakisi bekliyor); h02t h15t gidebilir
+24.12 18:02 | GOZ: h03t h04t h04d GIDEBILIR (1b00f2b0). Boylece h02t h03t h04d h04t h15t hazir (h02t/h15t'ye sonradan eklenen 1'er hafif cumle goze bakilmadi). h11t_e kale buyumedi
