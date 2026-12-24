@@ -10,3 +10,5 @@ Hizlandirilmis kural (koordinator karari):
 5. Her kosuda tam telemetri yazilir (N302 SEMA.md); ayni harita tekrar oynatilmaz.
 6. Bolum 1-4 eski kuralla (3 tohum, %100/80/60/45 + k=2,1) olculdu: sonuclari ayni anlamda (min k) ama daha sikidir.
 Uyari: tek tohumlu ilk gecis gurultuludur; sinir 3 tohumla dogrulandigi icin min k guvenilirdir, "min <= 2" satirlari tek tohumluktur.
+
+Not (kilit carpismasi): ~07:20-07:22 arasi kol D ile 1-2 dk kilit cakismasi oldu (bolum 30 olculurken). Bot simulasyonu adim tabanli (oyun zamani sanal, saat/kare hizina bagli degil) oldugu icin sonuc etkilenmez; tum n301 kosularinda basarisiz/None kosu yok (b*_sonuc.json kale alanlari dolu), bu yuzden tekrar kosulmadi.
