@@ -6,3 +6,10 @@ Not: PNG ara dosyalari scratchpad'de (n312/n315 *_e_tam.png), commit'e yalniz we
 
 ## 24 Ara - N318/9 harita F olcumu
 9 harita (h16d h08d h08t h12t h09d h14d h11d h05d h99) icin kopru_ayagi/<h>.json yazildi (orijinal 1536 px, guven etiketli). Kanit: notlar/inceleme/n318/F_*.jpg ve yol_sonu_9.json. Net yol ucu: h05d, h99 (yuksek); h09d orta-yuksek; h08t h12t h14d orta; h16d h08d h11d dusuk. Siradaki: GOZ ajani (poligon) sonucu, oteleme dogrulamasi kol C ile, N316(5) (e)(f) eslestirme.
+
+## Guncelleme (N329/N327 turu)
+- v2 (takim G>=900 + yol duzeni + yama) PUSH'LU ve nabizli: h16d (G926, 10 yuva), h08d (G946, 12), h05d (G946, 10), h08t (G946, 10), h11d (G946, 10), h12t (ust kol baslangici (400,140), G946, 11, 8/8), h14d (alt kol baslangici (918,1155), G946, 10, 8/8). n303 (yama-kopyali, ko10): h08d h08t h12t h14d 8/8; h16d h05d h11d 7/8 (madde 4 resim sonrasi). Her biri notlar/inceleme/n318/yol_duzeni_<h>.json + .patch (git apply --check OK), n328/<key>_takim.json, teslim/tek/<h>_onhazirlik/ONHAZIRLIK.md.
+- Araclar: n318_takim.py (+N318_YOL/N318_PRUNE), n318_takim2.py (F arama, N318_DMAX), n318_yol.py, n318_yama.py, n318_v2.py (+yd/ek_<h>.json ek spec), n327_ekle.py (mevcut istem'e N327 bolumu).
+- h99: 'ikisi birden olmuyor' notu notlar/inceleme/n318/h99_notu.md (paket yazilmadi).
+- N327: 6 mevcut istem (h07t h03d h14t h13t h13d h15d) bolumlendi; n303 madde 8 (ko10'daki eski kopya): h07t h03d h14t h15d YESIL; h13t h13d KIRMIZI = turuncu sayimi (sahne pikseli; kol C duzeltmesi ko10 kopyasinda yok, yeniden calistirilacak). Avlu paragrafi bu 6'da KALDI (resimde avlu boyali; takim halkasi icin F/halka olcumu + yeni paket gerekir). h03t h05t h06t h06d h12d h16t: paket YOK, sifirdan N329 akisi gerekir (yapilmadi).
+- Bekleyen: kol C n325/harita_gruplari.md (henuz yok) -> uretim_plani.md C grubu siralamasi; ko10 n303 kopyasini kol C'nin 982f3e1b surumune guncelle.
