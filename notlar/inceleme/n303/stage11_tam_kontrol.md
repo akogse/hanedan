@@ -9,4 +9,4 @@
 | 5. bant + HUD (N260/N257) | YESIL | B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.649, '667x375': 0.667, '1050x450': 0.7}) |
 | 6. G8h | ISTISNA | madde 6 G8h istisna ONAYLI: kripta catisi yuva alamaz (G8h bos yer kripta catisinda); bot 3/3 kale 30/30 / ham bulgu: iki kol arasi bos yuva yeri 20 aday, ornek [(1027, 255), (1027, 279), (1051, 255)] |
 | 7. E kenar uzatma | KIRMIZI | TABLO.genis_resim yok ve paket E plani eksik (EXTEND THE FRAME YOK, sablon+kenar referansi YOK): ZIP ONCESI sayilamaz |
-| 8. istek/isaretli resim + istem.txt | YESIL | [ko10/teslim/tek/h11t_e_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 1995, 'mavi': 5899, 'sari': 7798, 'turuncu': 1578}, kirmizi X 3 (hepsi eslesti + doldur), FORBIDDEN en sonda |
+| 8. istek/isaretli resim + istem.txt | YESIL | [ko10/teslim/tek/h11t_e_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 1914, 'mavi': 5899, 'sari': 7798, 'turuncu': 1578}, kirmizi X 3 (hepsi eslesti + doldur), FORBIDDEN en sonda |

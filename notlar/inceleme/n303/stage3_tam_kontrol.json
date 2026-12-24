@@ -5,11 +5,11 @@
   "1": {
    "ad": "plakalar (N280)",
    "durum": "YESIL",
-   "neden": "plaka 12, kapsama min %6.4 ort %10.8, korumasiz 0, yigilma 0",
+   "neden": "plaka 12, kapsama min %6.4 ort %10.7, korumasiz 0, yigilma 0",
    "olcum": {
     "yuva": 12,
     "kapsama_min": 6.4,
-    "kapsama_ort": 10.8
+    "kapsama_ort": 10.7
    }
   },
   "2": {
@@ -38,21 +38,21 @@
      "z0": 0.635,
      "bad": [],
      "m3px": 0.0,
-     "span": 1189,
+     "span": 1139,
      "band": 1291
     },
     "667x375": {
      "z0": 0.522,
      "bad": [],
      "m3px": 0.0,
-     "span": 1189,
+     "span": 1139,
      "band": 1570
     },
     "1050x450": {
      "z0": 0.685,
      "bad": [],
      "m3px": 0.0,
-     "span": 1189,
+     "span": 1139,
      "band": 1197
     }
    }
@@ -70,7 +70,7 @@
   "8": {
    "ad": "istek/isaretli resim + istem.txt",
    "durum": "YESIL",
-   "neden": "[ko10/teslim/tek/h03t_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 3990, 'mavi': 5828, 'sari': 7668, 'turuncu': 1682}, kirmizi X 6 (hepsi eslesti + doldur), FORBIDDEN en sonda"
+   "neden": "[ko10/teslim/tek/h03t_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 3990, 'mavi': 6675, 'sari': 9695, 'turuncu': 1996}, kirmizi X 6 (hepsi eslesti + doldur), FORBIDDEN en sonda"
   }
  }
 }

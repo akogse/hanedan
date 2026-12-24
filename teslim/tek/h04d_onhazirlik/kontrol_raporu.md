@@ -9,4 +9,4 @@
 | 5. bant + HUD (N260/N257) | YESIL | B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.788, '667x375': 0.667, '1050x450': 0.773}) |
 | 6. G8h | YESIL | iki kol arasinda bos yuva yeri yok |
 | 7. E kenar uzatma | KIRMIZI | TABLO.genis_resim yok ve paket E plani eksik (EXTEND THE FRAME YOK, sablon+kenar referansi YOK): ZIP ONCESI sayilamaz |
-| 8. istek/isaretli resim + istem.txt | YESIL | [ko10/teslim/tek/h04d_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 3325, 'mavi': 5573, 'sari': 7708, 'turuncu': 1554}, kirmizi X 5 (hepsi eslesti + doldur), FORBIDDEN en sonda |
+| 8. istek/isaretli resim + istem.txt | YESIL | [ko10/teslim/tek/h04d_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 3325, 'mavi': 5806, 'sari': 8258, 'turuncu': 1542}, kirmizi X 5 (hepsi eslesti + doldur), FORBIDDEN en sonda |
