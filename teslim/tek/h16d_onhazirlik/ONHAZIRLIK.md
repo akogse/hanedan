@@ -17,3 +17,7 @@ Onizleme: notlar/inceleme/n330/h16d_onizleme.jpg (takim + dolu kule siluetleri, 
 ## N330 (B) guncelleme (gece)
 SAHNE OKUMASI (h16d, N334, 2x kirpim + onizleme bakildi): mor kemik ovasi, kale sagda. G1 G2 G4 G5(yeni 1036,441) G3(yeni 633,1006) acik mor zeminde; G7 (130,870) kaya cikintisi ve G9 (870,730) kemik ucuna degiyor: istemde temizle cumlesi; G6/G8 kuleleri kopru ayagina yakin: G8 (1290,830)->(1251,840) kaydirildi ama silueti hala kapiya yakin. Merkez kemik obegi korunuyor, G10 kaldirildi. n303: m1 kirmizi (gereksiz G7), m4 dE 22.8, m6 kirmizi (g8h kemik obegi).
 Onizleme: notlar/inceleme/n330/h16d_onizleme.jpg (takim + dolu kule siluetleri, yari saydam). Yuva: teslim/tek/h16d_onhazirlik/yuva_dunya.json.
+
+## N330 (B) guncelleme (gece)
+SAHNE OKUMASI (h16d, N334 tur2, 2x kirpim bakildi): kemik ovasi. G1 +38 saga: kaburga govdesinden cikti; kaya temizleme cumlesi dogru plaka numarasina (G8 (87,755)) baglandi; 'merkez kemik obegine dokunma' cumlesi cikarildi, yerine G3/G5/G6/G7/G9 elips icindeki kemik ucu temizleme cumlesi (koordinatlar yuva.json'dan hesaplandi); sag kenar yol iddiasi silindi. G7 (1251,840) n303 gereksiz ama sayi 9 kalsin diye duruyor. n303: m1 (gereksiz G7), m4 dE 22.8, m6 (g8h, kemik obegi) kirmizi + istisna notu.
+Onizleme: notlar/inceleme/n330/h16d_onizleme.jpg (takim + dolu kule siluetleri, yari saydam). Yuva: teslim/tek/h16d_onhazirlik/yuva_dunya.json.
