@@ -1,15 +1,15 @@
 {
  "harita": "stage14_tam",
- "yuva_override": null,
+ "yuva_override": "teslim/tek/h14t_onhazirlik/yuva_dunya.json",
  "maddeler": {
   "1": {
    "ad": "plakalar (N280)",
    "durum": "KIRMIZI",
-   "neden": "korumasiz yol parcasi (81,648)->(420,723): 744 br, ekran ici ~744 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); korumasiz yol parcasi (1494,835)->(1695,861): 280 br, ekran ici ~280 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); menzil disi/yola uzak yuva [10]; gereksiz (dusuk kapsama/yol disi) [10]; bilgi: yedekli/ortusen aday [2, 3, 4, 5, 6, 8] (kirmizi sayilmaz)",
+   "neden": "korumasiz yol parcasi (-54,-432)->(27,-25): 592 br, ekran ici ~197 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); korumasiz yol parcasi (97,730)->(381,821): 488 br, ekran ici ~488 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); bilgi: yedekli/ortusen aday [2, 4, 7, 8, 9, 10, 11] (kirmizi sayilmaz)",
    "olcum": {
     "yuva": 12,
-    "kapsama_min": 0.0,
-    "kapsama_ort": 14.0
+    "kapsama_min": 6.5,
+    "kapsama_ort": 16.9
    }
   },
   "2": {
@@ -27,50 +27,50 @@
   "4": {
    "ad": "kopru ayagi (N298)",
    "durum": "YESIL",
-   "neden": "F=(1080,693) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h14t.json); F-yol sonu 23 px; dE yol(70 br geri)-F zemini 11.6 (esik 12; resim kirpmasi, kale sprite yok)"
+   "neden": "F=(812,604) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h14t.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 9.8 (esik 12; resim kirpmasi, kale sprite yok)"
   },
   "5": {
    "ad": "bant + HUD (N260/N257)",
-   "durum": "KIRMIZI",
-   "neden": "844x390 kale alt HUD girdisi 133.8px; 667x375 kale alt HUD girdisi 67.2px; 1050x450 kale alt HUD girdisi 133.8px",
+   "durum": "YESIL",
+   "neden": "B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.76, '667x375': 0.667, '1050x450': 0.76})",
    "olcum": {
     "844x390": {
      "z0": 0.76,
      "bad": [],
-     "m3px": 133.8,
-     "span": 1073,
+     "m3px": 0.0,
+     "span": 1034,
      "band": 1079
     },
     "667x375": {
      "z0": 0.667,
      "bad": [],
-     "m3px": 67.2,
-     "span": 1073,
+     "m3px": 0.0,
+     "span": 1034,
      "band": 1229
     },
     "1050x450": {
      "z0": 0.76,
      "bad": [],
-     "m3px": 133.8,
-     "span": 1073,
+     "m3px": 0.0,
+     "span": 1034,
      "band": 1079
     }
    }
   },
   "6": {
    "ad": "G8h",
-   "durum": "KIRMIZI",
-   "neden": "iki kol arasi bos yuva yeri 34 aday, ornek [(547, 663), (547, 687), (571, 687)]"
+   "durum": "YESIL",
+   "neden": "iki kol arasinda bos yuva yeri yok"
   },
   "7": {
    "ad": "E kenar uzatma",
    "durum": "YESIL",
-   "neden": "E ayni istemde (ZIP ONCESI modu): EXTEND THE FRAME + 1_sablon + 2_kenar_referansi var; SIFT kok assert GECTI: oran 0.983 olcek 0.7829 (beklenen 0.783) kayma [166.7, 111.1]; genis_resim/3:2 kontrolu RESIM SONRASI (--e-modu=sonra)"
+   "neden": "E ayni istemde (ZIP ONCESI modu): EXTEND THE FRAME + 1_sablon + 2_kenar_referansi var; SIFT kok assert GECTI: oran 0.977 olcek 0.7832 (beklenen 0.783) kayma [166.0, 110.9]; genis_resim/3:2 kontrolu RESIM SONRASI (--e-modu=sonra)"
   },
   "8": {
    "ad": "istek/isaretli resim + istem.txt",
    "durum": "YESIL",
-   "neden": "[ko10/teslim/tek/h14t] YESIL: istem 8 bolum, renk katmanlari {'kirmizi': 2368, 'yesil': 1656, 'turuncu': 2507}, kirmizi X 1 (hepsi eslesti + doldur), FORBIDDEN en sonda"
+   "neden": "[ko10/teslim/tek/h14t_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 3230, 'mavi': 6940, 'turuncu': 2388}, kirmizi X 5 (hepsi eslesti + doldur), FORBIDDEN en sonda"
   }
  }
 }

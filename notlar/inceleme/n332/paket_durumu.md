@@ -28,3 +28,4 @@ N336 goz 6: h08d iskele korunur + sandy road up to F + Paint ONLY tekil; h09d ha
 N336 goz 7: h08d iskele tahtalari cumlesi; h09d G4 (575,792)=dunya (862,926); h04t 'keep weapon rack whole', 11 yuva: G6 = px (748,528) dunya (1105,520); G3 (1006,688) kulesi G6 plakasini ortebilir (kaide ayri: yuva yeri resim sonrasi kodda, G6 cikarilmadi); h04t onizleme notlar/inceleme/n330/h04t_onizleme.jpg.
 h04d: paket hazir (E asset tablo_stage4_donus_e, 10 plaka, 5 X, F (1141,528)); m1 istisna talebi; goz bekler.
 h02t: paket hazir (E asset tablo_stage2_tam_e, 12 plaka, 6 X eski avlu+cit, F (1072,552)); goz bekler. VIDEO h12t h99t h08t h05d: N327 sablonu (ARTISTIC JUDGEMENT + LOCKED + AFTER THE VIDEO + OUTPUT), maske kenar 40 px siyah.
+h14t: paket hazir (3:2 + E, F (1235,700), 12 plaka, 5 X, runik daire merdiveni COVER); m1 istisna talebi; goz bekler.
