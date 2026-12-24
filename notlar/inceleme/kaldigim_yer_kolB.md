@@ -10,3 +10,5 @@ YARIM
 - N316 (1)(2): 33 harita x 2 ekran bos+dolu cekildi (a025586c ayni agac); tarama.md yazildi (notlar/inceleme/n316/tarama.md). h16d/h99 yeniden cekim sonrasi gozden gecirilecek; sonra nabiz N316 KARELER HAZIR (1)(2). N301: 18/32 bolum bitti (kol D kilidi alinca bekliyor; otomatik devam: sh scratchpad/k5/n301_hepsi.sh, yeni blok RAM<75).
 SIRADAKI
 - N316 bloklari bitince tarama.md yaz + nabiz "N316 KARELER HAZIR (1)(2)"; sonra N301 taramasini surdur; gece 32 bolum n302/OZET.md.
+
+##  N340 (kol B): HUD secenek kareleri. Yerel deneme agaci scratchpad/n340_wt (n323-kold, ?hud=A|B|C; kod commit EDILMEZ, yama kopyasi n340/oyun_deneme_hud.js.txt). Sayim k5/n340/sayim.sh (cur,A,B,C x 667/844 x 34 bolum) calisiyor; ardindan 3 harita karesi + yan yana gorsel. Yeniden baslatma: sh k5/n340/sayim.sh ve olc.py yeniden.
