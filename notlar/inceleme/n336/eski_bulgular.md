@@ -20,3 +20,8 @@ Dogrulama durumu: #6, #7, #10 icin dosya/kod varligi bu turda elle bakildi; #1 v
 ## N339 kalan test/liste eskimesi icin yapilacaklar (eşik/istisna eklenmedi)
 - #1 regex duzeltmesi (yukari); #3 gerileme.md'ye 4 satir (kale_dyn_bayrak, kale_sabit_bayrak, hayalet_kilidi, kale_dyn_birim); #6 envanteri --kilitle ile guncelle ya da kayit yolunu dogrula (dosyalar mevcut); #7 t3b_boru_yeri regex'ini mevcut boruYeri kullanimina uyarla (davranis testiyle); #9 python araclar/harita_genislet.py --durum --yaz; #10 harita_denetim e_a/e_b parcali E dosyalarini tanisin.
 - Gercek kalanlar: #4 G11 serit (h06d, h11t), #5 ex/asset (h11d, h16d) kol D karari.
+
+## N339b: gerileme.py spots ayristirici duzeltmesi (esik/kilit/envanter/istisna DOKUNULMADI)
+- Hata: zemin_kucultme_sinirli regex'i spots dizisini satir sonu yorumuyla birlikte bitirmiyor, sonraki haritalara tasiyordu. Yeni tablo_spots(): dizi kendi kapanisinda biter (parantez eslemesi), ic ice dizi sayilmaz.
+- Kanit: h03d 49 nokta -> 12; harita_kizilay_tam 376 -> 12 (etkilenen yorumlu/yayilan 2 harita); eski regex stage4_donus ve stage5_donus'u hic taramiyordu (bir onceki esleme yutmustu), simdi taraniyor (12 ve 9 yuva). Diger haritalar yuva sayisi ayni. Bagimsiz ([^\]]*) sayimla 34 haritada ayni sayilar. Tarama disi: harita_stage7_donus, harita_stage9_tam (img satiri header'in hemen altinda degil; eski regex de taramiyordu).
+- Sonuc: gerileme --statik 34 -> 15 bulgu / 300 (20 yanlis pozitif kalkti, 1 YENI gercek bulgu gorunur oldu): harita_stage12_donus yuva 0-1 araligi 231 birim (<238), plakaBoyali: true (kodla tasinamaz; resim duzeltmesi ya da kol D karari). #1 satiri artik kapali (test eskimesi duzeltildi).

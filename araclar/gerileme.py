@@ -501,6 +501,22 @@ def _():
     eski, yeni = json.loads(oku(ENVANTER)), envanter_durumu()
     return [f'eksildi ({k}): {x} (bilerek ise --kilitle)' for k in ('dosya', 'efekt_ses') for x in sorted(set(eski[k]) - set(yeni[k]))][:20]
 
+def tablo_spots(o):
+    """Her harita satiri icin (ad, spots dizisinin ici). Dizi KENDI kapanisinda biter (parantez eslemesi): satir sonu yorumu ya da ic ice dizi sonrakinin noktalarini yuva saymaz."""
+    out = []
+    basl = [(m.start(), m.group(1)) for m in re.finditer(r'(?m)^  (harita_\w+): \{\r?\n    img: "\w+"', o)]
+    for k, (i, ad) in enumerate(basl):
+        son = basl[k + 1][0] if k + 1 < len(basl) else len(o)
+        m = re.search(r'\n    spots: \[', o[i:son])
+        if not m: continue
+        j = i + m.end(); d = 1; q = j
+        while q < son and d:
+            c = o[q]
+            d += (c == '[') - (c == ']')
+            q += 1
+        out.append((ad, o[j:q - 1]))
+    return out
+
 @kontrol('zemin_kucultme_sinirli', 'N152-4: kule/yuva zemini komşuya değmesin diye %15\'ten fazla KÜÇÜLTÜLMEZ (kaide ≈ inşa yuvası); çakışma yuva aralığıyla çözülür')
 def _():
     o = oyun(); out = []
@@ -509,7 +525,7 @@ def _():
     for c in re.findall(r'zeminSigdir\([^;]*\)', o):
         if 'ZEMIN_MIN_K' not in c and not c.startswith('zeminSigdir(spots'): out.append('zeminSigdir sabit alt sınırla çağrılıyor: ' + c[:80])
     # TABLO.spots: elips uzaklığı (yükseklik/genişlik 0,62/1,35; en geniş zemin ≈ 277 birim) 238'in altına inen yuva çifti
-    for ad, seg in re.findall(r'(?ms)^  (harita_\w+): \{\n    img: "\w+".*?\n    spots: \[(.*?)\],\n', o):
+    for ad, seg in tablo_spots(o):
         pts = [(int(x), int(y)) for x, y in re.findall(r'b\((-?\d+), (-?\d+)\)', seg)]
         for i in range(len(pts)):
             for j in range(i + 1, len(pts)):
