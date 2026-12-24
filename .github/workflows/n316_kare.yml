@@ -55,8 +55,8 @@ jobs:
             ARG="${KEYS#@sis}"; ARG=$(echo $ARG | sed 's/#.*//'); if [ -n "${ARG// /}" ]; then EK="$ARG"; fi
             OUT="notlar/inceleme/n326/ci_${GITHUB_RUN_ID}"; mkdir -p "$OUT/eski" "$OUT/yeni"
             echo "E bagli haritalar: $EK" | tee "$OUT/log.txt"
-            SIS=1 SIS_QS="?sis_bulanik=0" python araclar/n316_kare_ci.py "$OUT/eski" 8796 $EK 2>&1 | tee -a "$OUT/log.txt" || true
-            SIS=1 python araclar/n316_kare_ci.py "$OUT/yeni" 8796 $EK 2>&1 | tee -a "$OUT/log.txt" || true
+            SIS=1 SIS_QS="?isik_fix=0" python araclar/n316_kare_ci.py "$OUT/eski" 8796 $EK 2>&1 | tee -a "$OUT/log.txt" || true
+            if grep -q isik_fix kaynak/oyun.js; then SIS=1 python araclar/n316_kare_ci.py "$OUT/yeni" 8796 $EK 2>&1 | tee -a "$OUT/log.txt" || true; fi
             exit 0
           fi
           if [ -z "$KEYS" ]; then KEYS="stage4_donus stage10_tam stage10_donus stage11_tam stage15_tam"; fi

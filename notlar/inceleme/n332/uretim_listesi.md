@@ -9,3 +9,5 @@ Kaynak: n325/harita_gruplari.md (sablon halkasi, avlu_normal G946; eski avlu tas
 A (resim oldugu gibi; G946-1100'de tasma 0-6 br): h10t, h04d, stage4_tam, stage3_tam (6 br, goz kontrolu).
 Sayim: kesin C = 2 (h11t, h15t); en kotu durum C = 4 (+stage2_tam, h10d).
 SINIR: sablon halkasi elle cizilmis; plaka/HUD/yol kosullari G'yi sinirlayabilir (harita_tablosu.md); avlu_normal gercek halkasiyla kol D'nin kodu farkli cikabilir.
+
+DUZELTME (kol D, N332): olcum eski N270 avlu poligonuyla yapilmisti; bugunku _e resimlerinde boyali avlu cok daha buyuk. Kol D bugunku dis hatla (yola baglamadan, en iyi yerde) aciktaki pay: h04t (stage4_tam) G946 %22 / G1100 %10; h03t (stage3_tam) %38 / %22; h04d ~%25-33 / ~%10; ucunde de sur resmin sag kenarina gidiyor -> C. h10d: eski kucuk avlulu resim (3775518d) takimin altinda tamamen kaliyor (F 1812,646 G900, aciktaki %0,10) -> yeni resim GEREKMIYOR. Sonuc: C = h11t, h15t, h04t, h03t, h04d (+ h02t kol D bakiyor); h10d A. (Benim n325_tasma.py eski avlu poligonlariyla: h04t/h03t/h04d icin YANLIS)
