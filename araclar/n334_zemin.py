@@ -10,7 +10,8 @@ def skor(I, hsv, g, x, y, esik=None):
     if m.sum() == 0: return 1.0, 1.0
     sel = m > 0; V = hsv[..., 2][sel].astype(float); S = hsv[..., 1][sel].astype(float)
     acik = float(((V > 120) & (S < 95)).mean()); gx = cv2.Sobel(g, cv2.CV_32F, 1, 0); gy = cv2.Sobel(g, cv2.CV_32F, 0, 1); doku = float((np.hypot(gx, gy)[sel] > 90).mean())
-    return acik, doku
+    Hh = hsv[..., 0][sel].astype(float); lav = float((((Hh < 22) | (Hh > 172)) & (S > 140) & (V > 150)).mean())
+    return (acik, doku, lav) if os.environ.get('N334_LAV') else (acik, doku)
 if __name__ == '__main__':
     I, hsv, g = yukle(sys.argv[1], sys.argv[3] if len(sys.argv) > 3 else None)
     for s in sys.argv[2].split(';'):

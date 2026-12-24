@@ -13,3 +13,7 @@ Onizleme: notlar/inceleme/n330/h12t_onizleme.jpg (takim + dolu kule siluetleri, 
 ## N330 (B) guncelleme (gece)
 SAHNE OKUMASI (h12t, N334, 2x plaka kirpimi tek tek bakildi): sonbahar cayirlik, yanan kulubeler, sagda kale. G1,G2,G3,G5,G6,G7,G8,G9,G10(yeni 11->10) acik cimen zemin, yola degmiyor; G5 yola 29 px (30 istenen); G4 yanan kulube dumaninin yaninda: istemde 'PLATE G4 smoke clear' cumlesi. G11 (1206,930) kopru onunden alinip temiz. n303 madde 1 KIRMIZI (alt kol 239 br) + istisna; diger 7 yesil.
 Onizleme: notlar/inceleme/n330/h12t_onizleme.jpg (takim + dolu kule siluetleri, yari saydam). Yuva: teslim/tek/h12t_onhazirlik/yuva_dunya.json.
+
+## N330 (B) guncelleme (gece)
+SAHNE OKUMASI (h12t, N334 tur2, 2x kirpim + yol-ustu-resim bakildi): sonbahar cayirligi, yanan kulubeler kavsakta ve duman sutunu G4 uzerinde; oyun yollari kavsagi kulubelerin icinden geciyordu: kulubeler + duman istemde RED X ile SILDIRILIYOR (yollar baglanti kalacak), sol ust yol yuzdesi 40 -> 32. Plakalar 2x kirpimda temiz. n303 madde 1 kirmizi (alt kol 239 br, istisna), 7 madde yesil.
+Onizleme: notlar/inceleme/n330/h12t_onizleme.jpg (takim + dolu kule siluetleri, yari saydam). Yuva: teslim/tek/h12t_onhazirlik/yuva_dunya.json.

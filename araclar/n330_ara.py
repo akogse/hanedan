@@ -28,8 +28,8 @@ if _ZK:
 def ih(P, i):
     r = list(K.ihlal_bir(P[i][0], P[i][1], J['paths'], F, G, HP))
     if _ZK:
-        a, d = Z.skor(*_zi, P[i][0], P[i][1])
-        if d > float(os.environ.get('N334_DOKU', 0.12)) or a > 0.06: r.append('zemin dokulu (kemik/kaya) acik %.2f doku %.2f' % (a, d))
+        s = Z.skor(*_zi, P[i][0], P[i][1]); a, d = s[0], s[1]; l = s[2] if len(s) > 2 else 0
+        if d > float(os.environ.get('N334_DOKU', 0.12)) or a > 0.06 or l > float(os.environ.get('N334_LAVMAX', 0.03)): r.append('zemin dokulu/lav acik %.2f doku %.2f lav %.2f' % (a, d, l))
     return r
 KB = 0
 _b = yuva(pl); KB = int(re.search(r'korumasiz (\d+)', _b[1]).group(1)); HB = hud(_b[1]); print('baslangic', _b, 'KB', KB)
