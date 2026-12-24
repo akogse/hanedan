@@ -1,5 +1,5 @@
 {
- "h05d_844x390": {
+ "h12t_844x390": {
   "hafif": [
    "kale_buyuk_hasar_hafif",
    "kale_dik_hasar_hafif",
@@ -18,15 +18,15 @@
   "hata": [],
   "panel": false
  },
- "h05d_667x375": {
+ "h10d_844x390": {
   "hafif": [
    "kale_buyuk_hasar_hafif",
-   "kale_dik_hasar_hafif",
+   "kale_dik_kis_hafif",
    true
   ],
   "agir": [
    "kale_buyuk_hasar",
-   "kale_dik_hasar",
+   "kale_dik_kis_hasar",
    true
   ],
   "kizilay": [
