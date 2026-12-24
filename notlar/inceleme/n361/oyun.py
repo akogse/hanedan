@@ -30,11 +30,23 @@ for f in('avlu_on','avlu_arka'):
 open(f'{G}/kaynak/oyun.js','w',encoding='utf8').write(q)
 
 
-# oyun derlenmis index.html'den acilir: ayni degisiklikler orada
-q=open(f'{R}/index.html',encoding='utf8').read(); os.path.lexists(f'{G}/index.html') and os.remove(f'{G}/index.html'); i=max(q.find('var KTXT'),0)
-for f in('avlu_on','avlu_arka'):
-    k_=f'"assets/{f}.webp":'; j=q.find(k_,i); print(f,j>0); q=q[:j]+f'"assets/{f}_yok.webp":'+q[j+len(k_):] if j>0 else q
+# oyun derlenmis index.html'den acilir
+os.remove(f'{G}/assets/kale_buyuk.webp'); os.system(f'cp /tmp/b1/kale_buyuk.webp {G}/assets/')
+import re
+q=open(f'{R}/index.html',encoding='utf8').read(); os.path.lexists(f'{G}/index.html') and os.remove(f'{G}/index.html')
+for f in('avlu_on','avlu_arka','kale_buyuk'):
+    q,n_=re.subn(r'"assets/%s\.webp\?v=\w+":\["assets/ktx/%s\.ktx2[^\]]*\],'%(f,f),'',q); print('ktx',f,n_)
 SL=json.load(open('/tmp/b1/yuva.json'))
 i=q.index('stage1_tam_e",'); i=q.index('spots: [',i); e=q.index(']',i); q=q[:i]+'spots: ['+', '.join('b(%d, %d)'%tuple(b_) for a_,b_ in SL if b_)+q[e:]
 k_='zk = KAIDE.doku(e.stage, M) ? null'; print('taban',q.count(k_)); q=q.replace(k_,'zk = KAIDE.doku(e.stage, M) || e.stage?.tablo?.plakaBoyali ? null')
+k_='if (TB?.plakaBoyali) y.setAlpha(0.55);'; print('cift desen',q.count(k_)); q=q.replace(k_,'if (TB?.plakaBoyali) y.setAlpha(0);')
+# yol sonu boyali yolun ortasindan kopru agzi ortasina
+i=q.index('stage1_tam_e",'); i=q.index('paths: [[',i)+9; e=q.index(']]',i); pt=[tuple(map(float,m_)) for m_ in re.findall(r'b\((-?[\d.]+), (-?[\d.]+)\)',q[i:e])]; ys=json.load(open('/tmp/b1/yolson.json')); n_=min(range(len(pt)),key=lambda n:(pt[n][0]-ys[0][0])**2+(pt[n][1]-ys[0][1])**2)
+pt=pt[:n_]+[tuple(p_) for p_ in ys]; q=q[:i]+', '.join('b(%d, %d)'%(round(a_),round(b_)) for a_,b_ in pt)+q[e:]; print('yol sonu',pt[-3:])
+# KALE TUR: dalga basi kamera turu kaleyi ekrandan kesmez
+k_='kis = (py, cy) => (N270AVLU.turEski ? cy : Math.max('; print('tur',q.count(k_)); q=q.replace(k_,'kUst = this.castle ? this.castle.y - this.castle.originY * this.castle.displayHeight - 14 / z + H / 2 / z : 1 / 0,\n      kis = (py, cy) => (N270AVLU.turEski ? cy : Math.min(Math.max(kUst, home[1]), Math.max(')
+k_='Math.min(py + H / 2 / z - lo, cy)));'; print(q.count(k_)); q=q.replace(k_,'Math.min(py + H / 2 / z - lo, cy))));')
+k_='let hy = N270AVLU.turEski ? home[1] : Math.min('; print(q.count(k_)); q=q.replace(k_,'let hy = N270AVLU.turEski ? home[1] : Math.min(Math.max(kUst, home[1]), ')
 open(f'{G}/index.html','w',encoding='utf8').write(q)
+
+os.system(f'cd {G} && patch -p1 -s index.html < /tmp/b1/ipad.patch && echo ipad ok')

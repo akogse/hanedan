@@ -16,6 +16,13 @@ gr=np.clip(TON*(1+.06*n2[:,:,None])+hiT,0,255)
 cv2.fillPoly(m,[np.array([(1300,560),(1420,480),(1535,470),(1535,640),(1420,668),(1250,672)])*K],255); cv2.fillPoly(m,[np.array([(970,330),(1090,325),(1090,470),(970,470)])*K],255)
 cv2.fillPoly(m,[np.array([(1122,655),(1150,640),(1215,640),(1275,662),(1275,730),(1115,730)])*K],0)
 sd=cv2.distanceTransform(m,2,5)-cv2.distanceTransform(255-m,2,5); M=np.clip((sd+n*9*K)/(12*K)+.5,0,1); M=g(M.astype(np.float32),3*K)[:,:,None]
+SC=8; kucuk=lambda q:cv2.resize(q,(1536*K//SC,1024*K//SC),interpolation=cv2.INTER_AREA)
+i0=kucuk(I0.astype(np.float32)); wm=1-kucuk(M[:,:,0]); yolr=(kucuk((I0[:,:,2].astype(np.float32)-I0[:,:,1]))>8).astype(np.float32); eng=kucuk((I0.max(2)>150).astype(np.float32))
+wm=np.where(wm>.98,1.,0.)*(1-cv2.dilate(yolr,np.ones((5,5))))*(eng<.02); wm[:345*K//SC]=0; wm[720*K//SC:]=0; wm[:,:880*K//SC]=0; wm=wm.astype(np.float32); s_=26*K/SC
+i0l=(g(i0*wm[:,:,None],s_)+1e-3*g(i0*wm[:,:,None],s_*4))/(g(wm,s_)+1e-3*g(wm,s_*4)+1e-8)[:,:,None]; grl=g(kucuk(gr.astype(np.float32)),s_)
+ds_=cv2.distanceTransform((kucuk(M[:,:,0])>.3).astype(np.uint8),2,5); xs_=np.arange(1536*K//SC)[None]*SC/K; ys_=np.arange(1024*K//SC)[:,None]*SC/K
+wt=np.exp(-ds_*SC/K/75)*np.clip((1230-xs_)/120,0,1)*np.clip((ys_-345)/50,0,1); wt=g(wt.astype(np.float32),3)
+fark=cv2.resize((i0l-grl).astype(np.float32)*wt[:,:,None],(1536*K,1024*K),interpolation=cv2.INTER_CUBIC); gr=np.clip(gr+fark,0,255)
 out=out*(1-M)+gr*M
 for k_,y_ in TASI.items():
     if y_ is None: continue
@@ -34,6 +41,7 @@ def merkez(P):
 dd=np.hypot(*(P0-np.array([985,640])).T); e=int(dd.argmin()); Pm=merkez(P0[:e+1]); print('yol ucu',P0[e],Pm[-1])
 def esit(P,n_): L_=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]; t=np.linspace(0,L_[-1],n_); return np.stack([np.interp(t,L_,P[:,0]),np.interp(t,L_,P[:,1])],1),L_[-1]
 T_=Pm[-1]-Pm[-6]; T_/=np.hypot(*T_); cl=bez(Pm[-1],Pm[-1]+T_*45,np.array([1076.,632.]),np.array([1101.,582.])); NU=int(170*K); cl,LL=esit(cl,NU)
+json.dump([[float(a*2/.8366-684),float(b_*2/.8366-696)] for a,b_ in cl[::12]],open('/tmp/b1/yolson.json','w'))
 SP,SL=esit(Pm,int(3000)); q0=int((1-LL/SL)*2999); idx=np.linspace(max(0,q0-150),2999-150 if q0>150 else 2999,NU); SR_=np.stack([np.interp(idx,np.arange(3000),SP[:,0]),np.interp(idx,np.arange(3000),SP[:,1])],1); SR_=SR_[::-1]
 nrm=lambda P:(lambda d:np.stack([-d[:,1],d[:,0]],1)/np.hypot(*d.T)[:,None])(np.gradient(P,axis=0))
 NV=121; v=np.linspace(-1.5,1.5,NV); hw0=13.; wd=hw0+(33-hw0)*np.clip((np.linspace(0,1,NU)-.35)/.65,0,1)**1.3
@@ -48,7 +56,7 @@ S_=cv2.remap(slo,U,((V.clip(-1,1)*.8+1.5)/3*(NV-1)).astype(np.float32),1)
 Wp=wd[U.astype(int)]; vn=V*Wp/hw0; tr=lambda q,b:np.abs(((q+b)%(4*b))-2*b)-b
 vv=tr(vn,.72).astype(np.float32); S_=S_+cv2.remap(shi,U,((vv+1.5)/3*(NV-1)).astype(np.float32),1)*1.15
 # uzak uctan sonrasi
-al=np.clip((1.12-np.abs(V)+n[Y0:Y1,X0:X1]*.05)/.28,0,1); d_=np.sqrt(best)/wd[U.astype(int)]; al*=np.clip((1.45-d_)/.2,0,1)*np.clip(U/(14*K),0,1); al=g(al,1.2)[:,:,None]
+al=np.clip((1.12-np.abs(V)+n[Y0:Y1,X0:X1]*.05)/.28,0,1); d_=np.sqrt(best)/wd[U.astype(int)]; al*=np.clip((1.45-d_)/.2,0,1)*np.clip((U-4*K)/(46*K),0,1); al=g(al,1.2)[:,:,None]
 E0=sm([(890,590),(985,622),(992,662),(985,690),(890,690)],5)[:,:,None]; out=out*(1-E0)+I0.astype(np.float32)*E0
 out[Y0:Y1,X0:X1]=out[Y0:Y1,X0:X1]*(1-al)+S_*al; R=np.zeros((1024*K,1536*K,1),np.float32); R[Y0:Y1,X0:X1]=al
 # golge (isik sol ust)
@@ -71,7 +79,7 @@ def koy(P,a_,X,Y):
 B=np.zeros((1024*K,1536*K),np.float32)
 for x,y in ln: cv2.circle(B,(int(x),int(y+2*K)),int(3.0*K),1.0,-1)
 nf=rng.normal(size=B.shape).astype(np.float32); nf=cv2.GaussianBlur(nf,(0,0),.9*K,sigmaY=2.6*K); nf/=nf.std(); gB=g(B,1.5*K)
-Fm=np.clip((gB+nf*.28-.42)/.25,0,1)*np.clip(gB*6,0,1); koy(np.clip(gr*(.92+.18*nf[:,:,None].clip(-1,1)),0,255),Fm,0,0)
+Fm=np.clip((gB+nf*.28-.42)/.25,0,1)*np.clip(gB*6,0,1); koy(np.clip(gr*(1-.75*sh)*(.92+.18*nf[:,:,None].clip(-1,1)),0,255),Fm*.9,0,0)
 ob=[(962,492,46,26),(1040,676,52,28),(1062,680,40,24)]
 for x,y in ln[::int(19*K)]:
     if rng.random()<.45: continue
@@ -79,7 +87,7 @@ for x,y in ln[::int(19*K)]:
     hh,ww=P.shape[:2]; yy2,xx2=np.mgrid[0:hh,0:ww]; el=1-((xx2-ww/2)/(ww/2))**2-((yy2-hh*.5)/(hh*.5))**2; lum=P.mean(2); lh=lum-g(lum,6*K); q_=(np.clip((np.clip(el*1.7+lh/45,0,1)-.35)/.4,0,1)*np.clip(el*5,0,1)).astype(np.float32)
     X,Y=int(x-ww/2),int(y-hh*.58)
     if X<0 or X+ww>1536*K: continue
-    koy(P*.97,q_,X,Y)
+    koy(P*(1-.45*float(sh[min(y+6,2047),x,0]))*.97,q_,X,Y)
 OA*=1-np.clip(ban*1.3,0,1); OC=np.where(OA[:,:,None]>0,OC,0)
 o3=OA[:,:,None]; prem=OC*(1-np.clip(ban*1.3,0,1))[:,:,None]
 Z=out*(1-o3)+prem; r=(k[:,:,2::-1]*a+out*(1-a))*(1-o3)+prem

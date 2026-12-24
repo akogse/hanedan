@@ -1,0 +1,98 @@
+14972c14972
+<   T = Math.round(Math.min(Math.max((w * st.w) / st.h, Aa), 2520)),
+---
+>   T = Math.round(Math.min(Math.max((w * st.w) / st.h, 1440), 2520)),
+15549c15549
+< var KTXT = {"assets/asker.webp?v=9bc1aadc":["assets/ktx/asker.ktx2?v=4112f24f",439,780],"assets/asker_agir_piyade.webp?v=091859a0":["assets/ktx/asker_agir_piyade.ktx2?v=3309c12c",425,440],"assets/asker_berserker.webp?v=01eff324":["assets/ktx/asker_berserker.ktx2?v=34a72ca8",430,440],"assets/asker_milis.webp?v=cf6df5c4":["assets/ktx/asker_milis.ktx2?v=4762f05b",451,440],"assets/avlu_arka.webp?v=3373922b":["assets/ktx/avlu_arka.ktx2?v=291d5b1f",960,588],"assets/avlu_arka_firtina.webp?v=78db48d1":["assets/ktx/avlu_arka_firtina.ktx2?v=e466f2c3",960,588],"assets/avlu_arka_gece.webp?v=fd8a454a":["assets/ktx/avlu_arka_gece.ktx2?v=22c3ff7a",960,588],"assets/avlu_arka_kis.webp?v=a999cd64":["assets/ktx/avlu_arka_kis.ktx2?v=c2e0e64d",960,588],"assets/avlu_dir.webp?v=f4f86f2b":["assets/ktx/avlu_dir.ktx2?v=1ca66481",88,136],"assets/avlu_dir_firtina.webp?v=07ceee8f":["assets/ktx/avlu_dir_firtina.ktx
+---
+> var KTXT = {"assets/asker.webp?v=9bc1aadc":["assets/ktx/asker.ktx2?v=4112f24f",439,780],"assets/asker_agir_piyade.webp?v=091859a0":["assets/ktx/asker_agir_piyade.ktx2?v=3309c12c",425,440],"assets/asker_berserker.webp?v=01eff324":["assets/ktx/asker_berserker.ktx2?v=34a72ca8",430,440],"assets/asker_milis.webp?v=cf6df5c4":["assets/ktx/asker_milis.ktx2?v=4762f05b",451,440],"assets/avlu_arka_firtina.webp?v=78db48d1":["assets/ktx/avlu_arka_firtina.ktx2?v=e466f2c3",960,588],"assets/avlu_arka_gece.webp?v=fd8a454a":["assets/ktx/avlu_arka_gece.ktx2?v=22c3ff7a",960,588],"assets/avlu_arka_kis.webp?v=a999cd64":["assets/ktx/avlu_arka_kis.ktx2?v=c2e0e64d",960,588],"assets/avlu_dir.webp?v=f4f86f2b":["assets/ktx/avlu_dir.ktx2?v=1ca66481",88,136],"assets/avlu_dir_firtina.webp?v=07ceee8f":["assets/ktx/avlu_dir_firtina.ktx2?v=2f7942d8",88,136],"assets/avlu_dir_gece.webp?v=fe2b9120":["assets/ktx/avlu_dir_g
+25362a25363,25366
+>       // N345: dar ekranda 'rehberi gec' kutunun portresine binmesin
+>       if (T < 1920) { let u = ky - KH / 2 - 34
+>  gec.setOrigin(1, 0.5).setPosition(kx + KW / 2 - 20, u > 40 ? u : ky + KH / 2 + 34)
+>  }
+27676c27680
+<     paths: [[b(-90, 903), b(-19, 902), b(8, 902), b(26, 902), b(38, 901), b(47, 901), b(55, 900), b(64, 900), b(72, 900), b(81, 899), b(90, 899), b(98, 899), b(107, 899), b(116, 898), b(124, 898), b(133, 898), b(141, 898), b(150, 898), b(158, 898), b(167, 898), b(176, 898), b(184, 898), b(193, 898), b(201, 899), b(210, 899), b(219, 899), b(227, 899), b(236, 899), b(244, 899), b(253, 898), b(262, 898), b(270, 897), b(279, 896), b(287, 896), b(296, 895), b(304, 894), b(313, 893), b(321, 892), b(330, 891), b(338, 890), b(346, 890), b(354, 889), b(362, 889), b(371, 889), b(378, 889), b(386, 889), b(394, 889), b(402, 889), b(410, 888), b(417, 888), b(425, 888), b(433, 887), b(441, 887), b(449, 887), b(457, 887), b(466, 887), b(474, 887), b(483, 886), b(492, 886), b(500, 885), b(509, 884), b(518, 882), b(527, 881), b(536, 880), b(544, 879), b(553, 877), b(562, 876), b(571, 875), b(579, 874),
+---
+>     paths: [[b(-90, 903), b(-19, 902), b(8, 902), b(26, 902), b(38, 901), b(47, 901), b(55, 900), b(64, 900), b(72, 900), b(81, 899), b(90, 899), b(98, 899), b(107, 899), b(116, 898), b(124, 898), b(133, 898), b(141, 898), b(150, 898), b(158, 898), b(167, 898), b(176, 898), b(184, 898), b(193, 898), b(201, 899), b(210, 899), b(219, 899), b(227, 899), b(236, 899), b(244, 899), b(253, 898), b(262, 898), b(270, 897), b(279, 896), b(287, 896), b(296, 895), b(304, 894), b(313, 893), b(321, 892), b(330, 891), b(338, 890), b(346, 890), b(354, 889), b(362, 889), b(371, 889), b(378, 889), b(386, 889), b(394, 889), b(402, 889), b(410, 888), b(417, 888), b(425, 888), b(433, 887), b(441, 887), b(449, 887), b(457, 887), b(466, 887), b(474, 887), b(483, 886), b(492, 886), b(500, 885), b(509, 884), b(518, 882), b(527, 881), b(536, 880), b(544, 879), b(553, 877), b(562, 876), b(571, 875), b(579, 874),
+27680c27684
+<     spots: [b(806, 512), b(966, 828), b(760, 638), b(1040, 682), b(1383, 828), b(1624, 716), b(1652, 585), b(1184, 514), b(1206, 375), b(1220, 240), b(1558, 216), b(1047, 87)],
+---
+>     spots: [b(1026, 73), b(1621, 130), b(1197, 274), b(1197, 548), b(738, 534), b(559, 713), b(1025, 799), b(810, 933), b(1415, 883), b(1689, 663), b(1604, 403)],
+32870c32874
+<     let kp = 560,
+---
+>     let kp = T < 1920 ? 480 : 560,
+32953c32957
+<       n = Math.max(392, Math.min(Math.max(nYat, nDik), nUst, 560))
+---
+>       n = T < 1920 ? nUst : Math.max(392, Math.min(Math.max(nYat, nDik), nUst, 560))
+33386c33390
+<           icon: o.length > 11 ? void 0 : n,
+---
+>           icon: o.length > 11 || s[d] < 260 ? void 0 : n,
+33573c33577,33578
+<       return b.width >= T * 0.95 && b.height >= w * 0.9
+---
+>       // N345: dar ekranda (T < 1920) ekrandan genis pencere 'tam ekran' sayilmaz, sigana dek kuculur
+>       return b.width >= T * 0.95 && b.height >= w * 0.9 && (T >= 1920 || b.width <= T * 1.02)
+38772c38777
+<       zk = KAIDE.doku(e.stage, M) ? null : kis && M("kule_zemin_kis") ? "kule_zemin_kis" : M("kule_zemin") ? "kule_zemin" : null
+---
+>       zk = KAIDE.doku(e.stage, M) || e.stage?.tablo?.plakaBoyali ? null : kis && M("kule_zemin_kis") ? "kule_zemin_kis" : M("kule_zemin") ? "kule_zemin" : null
+42691c42696
+<         if (TB?.plakaBoyali) y.setAlpha(0.55)
+---
+>         if (TB?.plakaBoyali) y.setAlpha(0)
+43369a43375,43400
+>   // N345: dar ekranda (iPad 4:3) harita gorusten genisse kamera yuvalari + kaleyi icine alacak sekilde yana kayar
+>  T >= 1920'de eskisi gibi orta
+>   n345X(z) {
+>     let G = this.genis
+> 
+>     if (T >= 1920 || !G?.tablo) return re / 2
+> 
+>     let v = this.scale.width / z,
+>       a = 1 / 0,
+>       b = -1 / 0
+> 
+>     for (let q of this.stage.buildSpots) ((a = Math.min(a, q.x - 90)), (b = Math.max(b, q.x + 90)))
+> 
+>     let k = this.stage.tablo?.castle
+> 
+>     if (k) ((a = Math.min(a, k.x - 260)), (b = Math.max(b, k.x + 260)))
+> 
+>     let c = re / 2
+> 
+>     if (a < c - v / 2) c = b - a > v ? (a + b) / 2 : a + v / 2
+> 
+>     else if (b > c + v / 2) c = b - a > v ? (a + b) / 2 : b - v / 2
+> 
+>     return Phaser.Math.Clamp(c, G.x + v / 2, Math.max(G.x + v / 2, G.x + G.w - v / 2))
+> 
+>   }
+43507c43538
+<       (e.setZoom(z0), this.sinirKur(), e.centerOn(re / 2, cy), this.fx.setZoom(z0))
+---
+>       (e.setZoom(z0), this.sinirKur(), e.centerOn(this.n345X(z0), cy), this.fx.setZoom(z0))
+43513c43544
+<         e.centerOn(re / 2, ust + H / z0 / 2)
+---
+>         e.centerOn(this.n345X(z0), ust + H / z0 / 2)
+43532c43563
+<       (e.setZoom(z0), this.sinirKur(), e.centerOn(re / 2, ue / 2 + (MENU_ALT - MENU_UST) / 2 / z0), this.fx.setZoom(z0))
+---
+>       (e.setZoom(z0), this.sinirKur(), e.centerOn(this.n345X(z0), ue / 2 + (MENU_ALT - MENU_UST) / 2 / z0), this.fx.setZoom(z0))
+43544c43575
+<       (e.setZoom(kapla), this.sinirKur(), e.centerOn(re / 2, ue / 2 + (MENU_ALT - MENU_UST) / 2 / kapla), this.fx.setZoom(kapla))
+---
+>       (e.setZoom(kapla), this.sinirKur(), e.centerOn(this.n345X(kapla), ue / 2 + (MENU_ALT - MENU_UST) / 2 / kapla), this.fx.setZoom(kapla))
+46043c46074,46075
+<       kis = (py, cy) => (N270AVLU.turEski ? cy : Math.max(py - H / 2 / z + hi + 0, Math.min(py + H / 2 / z - lo, cy)))
+---
+>       kUst = this.castle ? this.castle.y - this.castle.originY * this.castle.displayHeight - 14 / z + H / 2 / z : 1 / 0,
+>       kis = (py, cy) => (N270AVLU.turEski ? cy : Math.min(Math.max(kUst, home[1]), Math.max(py - H / 2 / z + hi + 0, Math.min(py + H / 2 / z - lo, cy))))
+46053c46085
+<     let hy = N270AVLU.turEski ? home[1] : Math.min(home[1] + Math.min(100, Math.max(0, (this.n278TepePay ?? 100) - 8)) / z, Math.max(home[1], gr.y - (H / 2 - MENU_ALT - (12 * H) / (this.game.canvas.clientHeight || H)) / z))
+---
+>     let hy = N270AVLU.turEski ? home[1] : Math.min(Math.max(kUst, home[1]), home[1] + Math.min(100, Math.max(0, (this.n278TepePay ?? 100) - 8)) / z, Math.max(home[1], gr.y - (H / 2 - MENU_ALT - (12 * H) / (this.game.canvas.clientHeight || H)) / z))
