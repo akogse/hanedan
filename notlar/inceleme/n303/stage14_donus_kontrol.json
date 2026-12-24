@@ -5,11 +5,11 @@
   "1": {
    "ad": "plakalar (N280)",
    "durum": "YESIL",
-   "neden": "plaka 10, kapsama min %9.0 ort %19.7, korumasiz 0, yigilma 0; bilgi: yedekli/ortusen aday [2, 3, 5, 6, 9, 10] (kirmizi sayilmaz)",
+   "neden": "plaka 10, kapsama min %11.5 ort %20.8, korumasiz 0, yigilma 0; bilgi: yedekli/ortusen aday [2, 3, 5, 6, 9, 10] (kirmizi sayilmaz)",
    "olcum": {
     "yuva": 10,
-    "kapsama_min": 9.0,
-    "kapsama_ort": 19.7
+    "kapsama_min": 11.5,
+    "kapsama_ort": 20.8
    }
   },
   "2": {
@@ -27,7 +27,7 @@
   "4": {
    "ad": "kopru ayagi (N298)",
    "durum": "YESIL",
-   "neden": "F=(949,631) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h14d.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 3.9 (esik 12; resim kirpmasi, kale sprite yok)"
+   "neden": "F=(949,631) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h14d.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 2.5 (esik 12; resim kirpmasi, kale sprite yok)"
   },
   "5": {
    "ad": "bant + HUD (N260/N257)",
