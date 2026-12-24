@@ -5,11 +5,11 @@
   "1": {
    "ad": "plakalar (N280)",
    "durum": "YESIL",
-   "neden": "plaka 9, kapsama min %11.7 ort %18.7, korumasiz 0, yigilma 0; bilgi: yedekli/ortusen aday [3, 4, 8] (kirmizi sayilmaz)",
+   "neden": "plaka 9, kapsama min %11.7 ort %18.9, korumasiz 0, yigilma 0; bilgi: yedekli/ortusen aday [3, 4, 8] (kirmizi sayilmaz)",
    "olcum": {
     "yuva": 9,
     "kapsama_min": 11.7,
-    "kapsama_ort": 18.7
+    "kapsama_ort": 18.9
    }
   },
   "2": {

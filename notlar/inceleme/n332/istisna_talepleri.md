@@ -38,3 +38,5 @@ ISTISNA TALEBI h08t: madde 1 giris kolu 395 br ekran ici (esik 270): bant (y 344
 ISTISNA TALEBI h09d: madde 1 giris kolu 432 br (esik 270): sol kenar ile ilk plaka arasi lav/ucurum; sag-sol yuva alani yok. Zemin: G4,G7,G8,G9 lav/ucurum COVER cumlesi (4 plaka).
 
 ISTISNA TALEBI h14d: madde 1 ust giris kolu 160 br (esik 150): G4 yola -4 px duzeltmesi icin (1130,340) yapildi; (1080,330) yola -4 px, (1086-1100,330) yola 0-9 px: ikisi birden saglanamiyor.
+
+ISTISNA TALEBI h09d: sağlam zeminde yalniz 7 yuva rahat (yola/halka/bant/HUD temiz); 9 plaka icin G7 ve G9 lav nehri uzerinde dar bir yere 'platform' cumlesiyle konuldu; nehri tikayan genis COVER yerine dar platform. Min 9 kurali.
