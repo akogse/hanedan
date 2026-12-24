@@ -2,6 +2,6 @@
 
 | harita | sablon ortasi (asset) | son onayli (gelen/) | eslesme | inlier | oran | olcek | kayma (x,y) | piksel fark | sonuc |
 |---|---|---|---|---|---|---|---|---|---|
-| stage2_tam | tablo_stage2_tam_boyali | - | - | - | - | - | - | - | ATLA KAYNAK YOK: gelen/ icinde onayli resim yok; TABLO asset onayli kabul edildi (kok dogrulanamaz) |
+| stage4_tam | tablo_stage4_tam_boyali | - | - | - | - | - | - | - | ATLA KAYNAK YOK: gelen/ icinde onayli resim yok; TABLO asset onayli kabul edildi (kok dogrulanamaz) |
 
 Tum surumler (bilgi): her haritada gelen/ icindeki haritaNN_x.png, _v2, _v3 icin ayri eslesme `e_sablon_kok.json` icinde.
