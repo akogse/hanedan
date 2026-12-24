@@ -13841,6 +13841,8 @@ var N270AVLU = { kapali: new URLSearchParams(location.search).get("avlu") === "0
 // Doku adlari: avlu_arka / avlu_on / avlu_dir (+ _gece/_kis/_firtina); araclar/n325_ayir.py avlu_<hava>.png'den uretir. Dokular yoksa bayrak acik olsa da eski yerlesim kalir.
 // TABLO.takim = {x, y, g, eski, onde, tablo}: eski = resme boyali eski avlunun dis hatti (yalniz kilit), onde {img, x, y, w, h} = resimde surun onunde duran nesne (kendi pikselleri, on surun ustune cizilir); kopru ucu, kale boyu, yalniz bayrak acikken TABLO'ya islenen alanlar (ornek: buyuk boyali avlusu olmayan harita resmi).
 // BB = takimin opak siniri (G orani, KF ile ayni eksen): ekran kiskaci kaleyi degil butun takimi sigdirir. taban = on surun kopru yanindaki taban y'si (tuval): derinlik sirasi.
+// N330: isik huzmesi + genel isik katmani genis resmin tamamina yayilir (E tuvalde kadrajda dik kose ve y=0 cizgisi vardi). ?isik_fix=0 hepsinde, TABLO.isikEski: 1 yalniz o haritada eski yerlesime doner
+var ISIKFIX = new URLSearchParams(location.search).get("isik_fix") !== "0";
 var AVLUTAKIM = {
   acik: new URLSearchParams(location.search).get("avlutakim") === "1",
   tw: 1536, th: 1024, s: 0.76, ox: 262, oy: 14, kg: 1200, taban: 872,
@@ -14419,7 +14421,7 @@ var TABLO = {
     castle: b(1880, 619),
     ankraj: b(1880, 619),
     // N328: avlu takimi (?avlutakim=1): zemin = buyuk avlu yamasindan onceki kendi resmi (3775518d); surun onundeki savas sancagi ayri parca
-    takim: { x: 1812, y: 646, g: 900, eski: [[1803, 594], [1806, 475], [1850, 469], [1891, 442], [1891, 340], [1917, 305], [1962, 270], [1962, 206], [1999, 197], [2093, 185], [2096, 167], [2152, 167], [2243, 185], [2243, 166], [2296, 166], [2344, 209], [2398, 221], [2418, 293], [2433, 337], [2433, 442], [2404, 565], [2356, 609], [2299, 612], [2287, 584], [2171, 584], [2166, 621], [2064, 644], [2058, 699], [1974, 699]], onde: { img: "tablo_stage10_donus_sancak", x: 2080, y: 624, w: 260, h: 272 }, tablo: { img: "tablo_stage10_donus_t" } },
+    takim: { x: 1812, y: 646, g: 900, kah: 385, eski: [[1803, 594], [1806, 475], [1850, 469], [1891, 442], [1891, 340], [1917, 305], [1962, 270], [1962, 206], [1999, 197], [2093, 185], [2096, 167], [2152, 167], [2243, 185], [2243, 166], [2296, 166], [2344, 209], [2398, 221], [2418, 293], [2433, 337], [2433, 442], [2404, 565], [2356, 609], [2299, 612], [2287, 584], [2171, 584], [2166, 621], [2064, 644], [2058, 699], [1974, 699]], onde: { img: "tablo_stage10_donus_sancak", x: 2080, y: 624, w: 260, h: 272 }, tablo: { img: "tablo_stage10_donus_t" } },
   },
   harita_stage11_donus: {
     img: "tablo_stage11_donus",
@@ -23732,7 +23734,7 @@ class Rs extends Phaser.Scene {
       i = (() => {
         // kahraman bir inşa noktasının üstünde başlamasın
         // N326 goz: avlu takiminda kahraman kopru ucundan biraz geride bekler; taci ve can cubugu sol dis diregin altin basligina binmesin
-        for (let r = this.n325 ? 420 : 330; r < 900; r += 20) {
+        for (let r = this.n325 ? (e.tablo?.takim?.kah ?? 420) : 330; r < 900; r += 20) {
           let n = a.at(a.length - r);
           if (e.buildSpots.every((o) => Math.hypot(o.x - n.x, o.y - (n.y - 40)) > 120)) return n;
         }
@@ -23780,8 +23782,9 @@ class Rs extends Phaser.Scene {
       }
     if (this.textures.exists("isik_huzmesi")) {
       // huzmenin ust ve sol kenari parlaktir: genis resimde (E tuval) resmin kosesinden baslar, kenar kadrajin icinde dik kose olarak gorunmez
-      let hx = G.tablo ? Math.min(-160, G.x) : -160,
-        hy = G.tablo ? Math.min(-300, G.y) : -300,
+      let yeni = G.tablo && ISIKFIX && !this.stage.tablo?.isikEski,
+        hx = yeni ? Math.min(-160, G.x) : -160,
+        hy = yeni ? Math.min(-300, G.y) : -300,
         h = this.add.image(hx, hy, "isik_huzmesi").setOrigin(0).setBlendMode(Phaser.BlendModes.ADD).setDepth(4300).setAlpha(0.3);
       h.setDisplaySize(re * 0.85 - 160 - hx, (re * 0.85 - 160 - hx) * 0.667);
       this.tweens.add({ targets: h, alpha: 0.14, duration: 5200, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
@@ -24250,7 +24253,7 @@ class Rs extends Phaser.Scene {
       (d.push({ x: g, y: p }), C(this, g, p, R, u ? 0.85 + n() * 0.3 : 0.8 + n() * 0.45).setDepth(p));
     }
     // tek tabloda isik katmani resmin tamamina yayilir (yalniz 0,0..re,ue kaplayinca genis resimde y=0'da duz cizgi gorunuyordu)
-    let IG = this.genis?.tablo ? this.genis : { x: 0, y: 0, w: re, h: ue };
+    let IG = this.genis?.tablo && ISIKFIX && !this.stage.tablo?.isikEski ? this.genis : { x: 0, y: 0, w: re, h: ue };
     this.add
       .image(IG.x, IG.y, "isik")
       .setOrigin(0)
