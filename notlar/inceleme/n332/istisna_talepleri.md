@@ -20,3 +20,5 @@
 - G11 (740,690) iki kol arasinda yola 11 px (g8h icin tutuldu).
 
 ## h12t (N334 guncel): madde 1 KIRMIZI: alt kol korumasiz (-90,1076)->(167,1010) 368 br, ekran ici ~239 br (esik 150/G8a 270). Plakalar yeniden yerlesti (G1 G4 G5 G9 G10 G11 yola/kule ihlali giderildi; G10 cikarildi: (80..150,850..990) adaylari yola -26 px / bant tasmasi / SERT). Ust kol artik korunuyor.
+
+## h16d (N334): madde 1 KIRMIZI 'gereksiz' G7 (1251,840) dusuk kapsama; madde 6 KIRMIZI (g8h bos yer 3 aday = merkez kemik obegi, korunacak); madde 4 dE 22.8. Plaka yerlestirme: kemik/kaya dokusu skoru (n334_zemin.py) ile G3 G5 G8 tasindi; G7 (130,870) kaya cikintisi ve G9 (870,730) kemik ucu: istemde temizleme cumlesi. Plaka sayisi 9.

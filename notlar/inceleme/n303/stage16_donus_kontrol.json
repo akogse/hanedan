@@ -4,12 +4,12 @@
  "maddeler": {
   "1": {
    "ad": "plakalar (N280)",
-   "durum": "YESIL",
-   "neden": "plaka 10, kapsama min %6.2 ort %19.9, korumasiz 0, yigilma 0; bilgi: yedekli/ortusen aday [2, 4, 5, 6, 8, 9, 10] (kirmizi sayilmaz)",
+   "durum": "KIRMIZI",
+   "neden": "gereksiz (dusuk kapsama/yol disi) [7]; bilgi: yedekli/ortusen aday [2, 4, 5, 9] (kirmizi sayilmaz)",
    "olcum": {
-    "yuva": 10,
-    "kapsama_min": 6.2,
-    "kapsama_ort": 19.9
+    "yuva": 9,
+    "kapsama_min": 4.7,
+    "kapsama_ort": 20.8
    }
   },
   "2": {
@@ -38,29 +38,29 @@
      "z0": 0.812,
      "bad": [],
      "m3px": 0.0,
-     "span": 935,
+     "span": 934,
      "band": 1010
     },
     "667x375": {
      "z0": 0.834,
      "bad": [],
      "m3px": 0.0,
-     "span": 935,
+     "span": 934,
      "band": 984
     },
     "1050x450": {
      "z0": 0.875,
      "bad": [],
      "m3px": 0.0,
-     "span": 935,
+     "span": 934,
      "band": 937
     }
    }
   },
   "6": {
    "ad": "G8h",
-   "durum": "YESIL",
-   "neden": "iki kol arasinda bos yuva yeri yok"
+   "durum": "KIRMIZI",
+   "neden": "iki kol arasi bos yuva yeri 3 aday, ornek [(763, 855), (787, 855), (931, 855)]"
   },
   "7": {
    "ad": "E kenar uzatma",
@@ -70,7 +70,7 @@
   "8": {
    "ad": "istek/isaretli resim + istem.txt",
    "durum": "YESIL",
-   "neden": "[ko10/teslim/tek/h16d_onhazirlik] YESIL: istem 5 bolum, renk katmanlari {'mavi': 8136, 'turuncu': 2388}, kirmizi X 0 (hepsi eslesti + doldur), FORBIDDEN en sonda"
+   "neden": "[ko10/teslim/tek/h16d_onhazirlik] YESIL: istem 5 bolum, renk katmanlari {'mavi': 8277, 'turuncu': 2388}, kirmizi X 0 (hepsi eslesti + doldur), FORBIDDEN en sonda"
   }
  }
 }
