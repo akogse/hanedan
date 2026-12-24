@@ -919,3 +919,4 @@
 24.12 15:17 | yeni N yok; bellek %69. KOL D kale boyu duzeltmesi dogrulaniyor, KOL C birlestirme dalina aliyor, KOL B H1 regresyon suruyor
 24.12 15:18 | KOL C: n336-birlestirme 1acf1d29 kale boyu duzeltmesini de aliyor (gerileme 15, node 5 test 0; tarayicida oyun ici dogrulanmadi). main birlestirmesi KULLANICI onayi bekliyor. KOL C YENI GOREV BEKLIYORUM
 24.12 15:47 | yeni N yok; bellek %64. KOL D boru rozeti kareleri bitti (ff2accf9), KOL B H1 regresyon ilerliyor (bolum 25 civari)
+24.12 15:56 | KOL D: kale boyu duzeltmesi DOGRULANDI (uc kirmizi 69->36, taban 49; tabandaki 21 satir da bu kusurmus). Kalan 8 satir: denetim takim haritalarini tanimiyor (KARAR SENDE: avlu gibi ayri tutulsun mu). h24: yol kale duvarina variyor. N336 boru rozeti ortusme 0, adim 0,96-1,04. h11t yol botu olculuyor
