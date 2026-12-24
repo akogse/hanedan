@@ -13833,7 +13833,7 @@ function n278KaleOlcek(F, KF, W, H, z, vx, vy, MU, MA, canvasH, kmin, kmax, BBT)
   g = Math.max(200, g);
   return { G: g, bagli, altAsim: kmin != null && g < kmin, tepeEkranY: sy - (KF[1] - BB[1]) * g * z, L };
 }
-var N326 = { sisBulanik: new URLSearchParams(location.search).get("sis_bulanik") !== "0" }; // N326: video maskesi kenari genis yumusatilir (E tuvalde video eski orta alanda: keskin dikdortgen kose gorunmesin); ?sis_bulanik=0 kapatir
+var N326 = { sisBulanik: new URLSearchParams(location.search).get("sis_bulanik") === "1" }; // N326: video maskesi kenari genis yumusatilir (E tuvalde video eski orta alanda: keskin dikdortgen kose gorunmesin); ?sis_bulanik=1 acar (varsayilan KAPALI: sis kosesinin nedeni maske degil isik katmanlari, kol D N326v2)
 var N270AVLU = { kapali: new URLSearchParams(location.search).get("avlu") === "0", g: +new URLSearchParams(location.search).get("avlu_g") || 0, turEski: new URLSearchParams(location.search).get("tur") === "eski", dy: new URLSearchParams(location.search).has("avlu_dy") ? +new URLSearchParams(location.search).get("avlu_dy") : null, dx: new URLSearchParams(location.search).get("avlu_dx") === null ? null : +new URLSearchParams(location.search).get("avlu_dx"), hava: new URLSearchParams(location.search).get("avlu_hava") };
 // N325/N326/N333: AVLU TAKIMI (harita basina TABLO.takim.acik; ?avlutakim=1 hepsi, =0 hicbiri): avlu haritaya boyali degil, kaleyle birlikte konan ayri parca. Arka katman (avlu resminin tamami) -> kale -> on katman
 // (on sur, kopru direginin sagindan baslar) AYNI F (kopru ucu = boyali yolun ucu) ve AYNI G. Tuval 1536x1024; kale resmi pikseli -> tuval: x*0.76+262, y*0.76+14 (notlar/inceleme/n325/sablon.py).

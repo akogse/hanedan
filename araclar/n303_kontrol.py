@@ -86,7 +86,29 @@ def kontrol(k, paket=None, yuva_dosya=None):
         for ad, v in r.items():
             if v['bad']: kot.append('%s plaka %s tasiyor' % (ad, v['bad']))
             if v['m3px'] > 0: kot.append('%s kale alt HUD girdisi %spx' % (ad, v['m3px']))
-        R[5] = dict(durum='KIRMIZI' if kot else 'YESIL', neden='; '.join(kot) or 'B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom %s)' % {a: v['z0'] for a, v in r.items()}, olcum=r)
+        # N335 m5 ek kosul: portre/buyu/hizlandir-duraklat/dalga dugmesi+rozeti kutulari x yuva plakasi (+-125x63) ve kule silueti (200x300, %10) - cevrimdisi kutu tablosu araclar/n335_hud_kutu.json
+        try:
+            _hk = json.load(open(os.path.join(KOK, 'araclar', 'n335_hud_kutu.json'), encoding='utf-8')); _hud = []
+            _m = re.search(r'stage(\d+)_(tam|donus)', k); _kisa = ('h%02d%s' % (int(_m.group(1)), 't' if _m.group(2) == 'tam' else 'd')) if _m else ''
+            _cam = os.path.join(KOK, 'araclar', 'hud_cam', 'hud_cam_%s.json' % _kisa); _C = json.load(open(_cam, encoding='utf-8')) if os.path.exists(_cam) else None   # kol A kaydi: gercek oyun kamerasi + gercek Hud kutulari (varsa B+ modeli yerine)
+            for ad, v in r.items():
+                hd = _hk[ad]; s_ = hd['H'] / 1080.0; z = v['z0r'] * s_
+                if _C and ad in _C:   # gercek kamera: css px; z = c.zoom*s, nokta = (x-vx)*cz*s
+                    _c = _C[ad]; hd = dict(_c['hud'], o=[tuple(o_) for o_ in _c['hud']['o'] if not (o_[0] == 'container' and abs(o_[3] - o_[4]) < 3 and 0.163 < o_[3] / _c['hud']['H'] < 0.186)]); v = dict(v, vl=_c['v']['vx'], vt=_c['v']['vy'], z0r=_c['v']['cz']); s_ = _c['v']['s']; z = v['z0r'] * s_
+                for i, q in enumerate(pl):
+                    px, py = (q[0] - v['vl']) * v['z0r'] * s_, (q[1] + 22 - v['vt']) * v['z0r'] * s_
+                    sil = (px - 100 * z, py - 260 * z, px + 100 * z, py + 40 * z); plk = (px - 125 * z, py - 63 * z, px + 125 * z, py + 63 * z)
+                    for (n, x, y, ww, h2) in hd['o']:
+                        ix = max(0, min(sil[2], x + ww) - max(sil[0], x)); iy = max(0, min(sil[3], y + h2) - max(sil[1], y)); ar = ix * iy / max(1, (sil[2] - sil[0]) * (sil[3] - sil[1]))
+                        ip = max(0, min(plk[2], x + ww) - max(plk[0], x)) * max(0, min(plk[3], y + h2) - max(plk[1], y)) / max(1, (plk[2] - plk[0]) * (plk[3] - plk[1]))
+                        if ip > 0.02 or ar > 0.10: _hud.append('%s G%d %s plaka %.0f%% kule %.0f%%' % (ad, i + 1, n, ip * 100, ar * 100))
+                    for j, q2 in enumerate(pl):   # kule Gi, ustundeki plaka Gj'yi ortmesin (|dx|<80, 20<dy<200; kol A n335_hud_eval kurali)
+                        qx, qy = (q2[0] - v['vl']) * v['z0r'] * s_, (q2[1] + 22 - v['vt']) * v['z0r'] * s_
+                        if j != i and abs(qx - px) < 80 * z and 20 * z < py - qy < 200 * z: _hud.append('%s kule G%d plaka G%d ustunu orter' % (ad, i + 1, j + 1))
+            if _hud: kot.append('HUD kutusu/kule-plaka (n335 m5 ek): ' + '; '.join(_hud[:6]) + (' ...(%d)' % len(_hud) if len(_hud) > 6 else ''))
+            else: _hudok = ' HUD kutulari (portre/buyu/dalga dugmesi+rozeti) x plaka+kule: 0 carpisma.'
+        except Exception as ex_: kot.append('HUD kutu olcumu hata: %s' % repr(ex_)[:80])
+        R[5] = dict(durum='KIRMIZI' if kot else 'YESIL', neden='; '.join(kot) or 'B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom %s).%s' % ({a: v['z0'] for a, v in r.items()}, locals().get('_hudok', '')), olcum=r)
     except Exception as e: R[5] = dict(durum='OLCULEMEDI', neden=repr(e)[:160])
     # 6 G8h
     try:
@@ -148,6 +170,8 @@ def kontrol(k, paket=None, yuva_dosya=None):
     except Exception as e: R[7] = dict(durum='OLCULEMEDI', neden=repr(e)[:160])
     # 8 istek/isaretli resim + istem.txt (N306: sertlestirildi; tek kaynak = kol A paketleri)
     R[8] = madde8(k, paket)
+    R[9] = madde9(k, d, pl, paket)
+    R[10] = madde10(k, d, hk)
     return R
 
 RENK = {'kirmizi': (255, 0, 0), 'yesil': (0, 220, 0), 'mavi': (0, 90, 255), 'sari': (255, 255, 0), 'turuncu': (255, 140, 0)}
@@ -279,6 +303,67 @@ def madde8_paket(kl):
         elif not re.search(r'at most 5|max(imum)? 5|5 (short )?lines', bolge, re.I): sor.append('N327: Turkce notun <=5 satir siniri yok')
     if not sor: ok.append('istem %d bolum, renk katmanlari %s, kirmizi X %d (hepsi eslesti + doldur), FORBIDDEN en sonda' % (len(bol), {a: n for a, n in rg.items() if n >= KATMAN_MIN}, len(kirmizi_xy)))
     return sor, ok
+def madde9(k, d, pl, paket=None):
+    """N330: plaka yerlesimi (oyuncu gozu). (a) plaka elipsi yol seridine DEGMEZ (yol ortasi/elips normalize mesafe >= 1.1; 1.5 onayli haritalari da kirmizi yapiyordu, yarim-plaka boslugu olculuyor ama esik gevsek);
+    (b) plaka + kule silueti (120 br yukari) kale halkasini ortmez; (c) plaka kale halkasina >= 20 br; (d) paket varsa: 1_sablon'da plaka altinda ates/lav (turuncu-kirmizi parlak >%3) ya da cok koyu zemin (>%50) yok.
+    NOT: (d) heuristik (kratar/kapi ici/dikili tas icin dogrudan sinif yok); kirmizi birim testleri yalniz geometri + ates icin dogrulandi."""
+    try:
+        sp = list(pl); pk = None
+        if paket:
+            pk = (paketler(k, paket) or [None])[0]
+            if pk and os.path.exists(os.path.join(pk, 'yuva_dunya.json')): sp = [tuple(q) for q in json.load(open(os.path.join(pk, 'yuva_dunya.json'), encoding='utf-8'))]
+        yol = []
+        for p in d['paths']:
+            c = Y.TY.catmull(p) if len(p) > 3 else p
+            for a, b in zip(c, c[1:]):
+                n = max(1, int(math.dist(a, b) // 10)); yol += [(a[0] + (b[0] - a[0]) * t / n, a[1] + (b[1] - a[1]) * t / n) for t in range(n)]
+        yol = np.array(yol); W, Hh = Y.PLAKA_W / 2, Y.PLAKA_H / 2; sor = []
+        ring = None
+        if d.get('ankraj'):
+            import n325_tablo as _T25
+            ring = _T25.halka(d['ankraj'], max(float(d.get('kale') or 0), 946.0)); _rp = DO._HP(ring)
+        th = np.linspace(0, 2 * np.pi, 48, endpoint=False)
+        for i, (x, y) in enumerate(sp, 1):
+            dm = float((np.hypot((yol[:, 0] - x) / W, (yol[:, 1] - y) / Hh)).min())
+            if dm < 1.1: sor.append('G%d yola DEGIYOR: yol ortasi elips kenarina normalize %.2f (<1.1; onayli haritalar 1.13-1.5 araliginda; 1.0 = elips kenari)' % (i, dm))
+            if ring is not None:
+                e = np.c_[x + W * np.cos(th), y + Hh * np.sin(th)]
+                if _rp.contains_points(e).any(): sor.append('G%d kale halkasinin ICINDE/uzerinde' % i)
+                else:
+                    dr = float(min(np.hypot(*(ring - q).T).min() for q in e))
+                    if dr < 20: sor.append('G%d kale halkasina %.0f br (>=20 gerekli)' % (i, dr))
+                    bx = np.array([[x + W * a, y - Hh * b] for a in (-1, 0, 1) for b in (0, 1.0, 2.13)])   # kule silueti ~120 br yukari
+                    if _rp.contains_points(bx).any(): sor.append('G%d + kule silueti kale halkasini ortuyor' % i)
+        if pk and os.path.exists(os.path.join(pk, '1_sablon.png')) and os.path.exists(os.path.join(pk, 'yuva.json')):
+            import cv2
+            yp = json.load(open(os.path.join(pk, 'yuva.json'), encoding='utf-8'))['yuva_px']; sb = Image.open(os.path.join(pk, '1_sablon.png')).convert('RGBA'); bg = Image.new('RGBA', sb.size, (0, 0, 0, 255)); bg.alpha_composite(sb)
+            A = np.asarray(bg.convert('RGB')).astype(float); g = cv2.cvtColor(A.astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(float)
+            for i, (x3, y3) in enumerate(yp, 1):
+                m = np.zeros(g.shape, np.uint8); cv2.ellipse(m, (int(x3 * 1203 / 1536 + 166), int(y3 * 802 / 1024 + 111)), (36, 20), 0, 0, 360, 1, -1); m = m > 0
+                fire = ((A[..., 0] > 190) & (A[..., 1] > 60) & (A[..., 1] < 170) & (A[..., 2] < 90))[m].mean(); dark = (g < 45)[m].mean()
+                if fire > 0.03: sor.append('G%d altinda ates/lav benzeri parlak turuncu %%%.0f' % (i, 100 * fire))
+                if dark > 0.5: sor.append('G%d altinda cok koyu zemin (krater/cukur/duvar golgesi?) %%%.0f' % (i, 100 * dark))
+        return dict(durum='KIRMIZI' if sor else 'YESIL', neden='; '.join(sor[:8]) + (' (+%d)' % (len(sor) - 8) if len(sor) > 8 else '') if sor else '%d plaka: yola >=yarim plaka, kale halkasina >=20 br, kule silueti halkayi ortmuyor%s' % (len(sp), ', altinda ates/koyu zemin yok' if pk else ''))
+    except Exception as e: return dict(durum='OLCULEMEDI', neden=repr(e)[:160])
+def madde10(k, d, hk, yol_basi=None):
+    """N333: dogus noktasi (yol basi) iki olcu. (a) oyun alani (0..2304 x 0..1296 dunya) DISINDA mi (icerideyse KIRMIZI). (b) 3 ekranda (667x375, 844x390, 1050x450) B+ acilis kamerasinin (bplus_model.acilis: vl,vt,z0r) GORUNEN dikdortgeninin disinda mi; ustteki menu bandi (110) ve alt HUD bandi (150) gorunen sayilmaz; icerideyse UYARI olarak kac br ICERIDE oldugu yazilir (durum a'ya gore). Kol A kendi ekran basina kadraj olcumu yapar; E bagli haritalarda B+ acilisi E resminin tamamini gosterir (gorunen ~3678 br) => (b) onayli haritalarda da icerde cikar."""
+    try:
+        sor = []; uy = []
+        bas = yol_basi or [p[0] for p in d['paths']]
+        for i, (x, y) in enumerate(bas):
+            if 0 <= x <= 2304 and 0 <= y <= 1296: sor.append('(a) yol %d basi (%.0f,%.0f) oyun alani ICINDE' % (i + 1, x, y))
+        try:
+            v = BM.veri(E.tablo(), hk)
+            for ad, w, h in BM.SC:
+                W = 1080.0 * w / h; a = BM.acilis(v['tb'], v['spots'], v['castle'], v['alan'], W, 1080.0); z = a['z0r']; vl, vt = a['vl'], a['vt']; vr, vb = vl + W / z, vt + 1080.0 / z
+                for i, (x, y) in enumerate(bas):
+                    if vl < x < vr and vt + 110 / z < y < vb - 150 / z:
+                        ic_ = min(x - vl, vr - x, y - vt - 110 / z, vb - 150 / z - y); uy.append('(b) %s yol %d basi gorunen alanda, kenardan %.0f br icerde' % (ad, i + 1, ic_))
+        except Exception as e_: uy.append('(b) olculemedi: ' + repr(e_)[:80])
+        n = '; '.join(sor[:4]) if sor else '(a) %d yol basi oyun alani disinda' % len(bas)
+        n += ' | ' + ('; '.join(uy[:5]) + (' (+%d)' % (len(uy) - 5) if len(uy) > 5 else '') if uy else '(b) 3 ekranda gorunen alanin disinda')
+        return dict(durum='KIRMIZI' if sor else 'YESIL', neden=n)
+    except Exception as e: return dict(durum='OLCULEMEDI', neden=repr(e)[:160])
 def madde8(k, paket=None):
     pk = paketler(k, paket)
     if not pk: return dict(durum='KIRMIZI', neden='kol A paketi bulunamadi (aranan: ko10/teslim/tek/%s, teslim/e_paketi_v2/kullanici/*harita*)' % kisa(k))
@@ -346,7 +431,7 @@ def bot_ozet(klasor, sid):
     for f in glob.glob(os.path.join(os.path.dirname(klasor), '..', 'n301', 'b%d_sonuc.json' % sid)) + glob.glob(os.path.join(os.path.dirname(klasor), 'n301', 'b%d_sonuc.json' % sid)):
         kmin = json.load(open(f, encoding='utf-8')).get('min_normal'); break
     o['k_min'] = kmin; return o
-AD = {1: 'plakalar (N280)', 2: 'SERT+UYARI (N300)', 3: 'avlu + hayalet kilidi (N299)', 4: 'kopru ayagi (N298)', 5: 'bant + HUD (N260/N257)', 6: 'G8h', 7: 'E kenar uzatma', 8: 'istek/isaretli resim + istem.txt'}
+AD = {10: 'dogus noktasi kadraj disi (N333)', 9: 'plaka yerlesimi (N330 oyuncu gozu)', 1: 'plakalar (N280)', 2: 'SERT+UYARI (N300)', 3: 'avlu + hayalet kilidi (N299)', 4: 'kopru ayagi (N298)', 5: 'bant + HUD (N260/N257)', 6: 'G8h', 7: 'E kenar uzatma', 8: 'istek/isaretli resim + istem.txt'}
 def main():
     a = [x for x in sys.argv[1:]]; paket = yuva = None
     if '--paket' in a: i = a.index('--paket'); paket = a[i + 1]; del a[i:i + 2]
