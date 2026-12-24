@@ -14,4 +14,4 @@
 - KARAR (calisan, kol D): h15t, h04d zikzaksiz yol + kapiya dogru yumusak yavaslama (en cok x0,75) | 10 tohum bot olcut icinde | ?yolduz=0 geri alir
 - KARAR (calisan, kol D): h10d avlu takimi ACILDI (acik: 1) | 10 tohumda usta kale cani %85/%85, ucan hasar 4,2/4,2; onceki fark 3 tohumun gurultusuydu
 - KARAR (calisan, kol D): h08t 13 yuva | orta 10 tohum 6/10 -> 5/10, kale %42 -> %30; zor degismedi
-- (kol D) h99t yuva 24 -> en cok 15 | varsayilan: usta dalga dususu kabul, zor degismez | 3 tohumda 24/24/23 -> 20/18/17; 10 tohum olculuyor
+- KARAR (calisan, kol D): h99t 13 kule + 2 maden yuvasi | usta 10 tohum 23,7 -> 21,4 dalga (-%9,7, olcut icinde); zor degismedi
