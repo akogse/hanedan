@@ -15,7 +15,7 @@ with sync_playwright() as p:
     pg.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=90000); pg.wait_for_function("window.__game.textures.exists('kule_zemin')&&!window.__game.scene.isActive('Arka')", timeout=150000)
     sid = pg.evaluate("(key)=>{for(let i=1;i<=200;i++){try{if(haritaTam(bolumBul(i))===key) return i}catch(x){}} return null}", KEY)
     for kip, st in (('usta', bot32.STRATEJILER[0]), ('orta', bot32.ORTA_DENEME[0])):
-        for no in range(3):
+        for no in range(int(os.environ.get('N334_TOHUM', '3'))):
             r = pg.evaluate(JS, [sid, {**st, 'zorK': 1.0, 'no': no}]); panel = pg.evaluate("()=>{const d=document.getElementById('hataKutu'),t=d?.textContent||'';d?.remove();return t}")
             r.update(kip=kip, tohum=no, sid=sid, bayrak=TK, panel=panel[:300]); R.append(r); print(json.dumps(r, ensure_ascii=False), flush=True); json.dump({'kosu': R, 'pageerror': hata}, open(CIKTI, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     br.close()
