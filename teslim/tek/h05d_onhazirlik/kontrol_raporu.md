@@ -2,7 +2,7 @@
 
 | madde | durum | neden |
 |---|---|---|
-| 1. plakalar (N280) | YESIL | plaka 9, kapsama min %16.3 ort %25.8, korumasiz 0, yigilma 0; bilgi: yedekli/ortusen aday [1, 2, 3, 4, 5, 7] (kirmizi sayilmaz) |
+| 1. plakalar (N280) | YESIL | plaka 9, kapsama min %16.3 ort %25.6, korumasiz 0, yigilma 0; bilgi: yedekli/ortusen aday [1, 2, 3, 4, 5, 7] (kirmizi sayilmaz) |
 | 2. SERT+UYARI (N300) | YESIL | SERT 0; UYARI 0 |
 | 3. avlu + hayalet kilidi (N299) | YESIL | avlu bagli degil (kapsam disi); hayalet kilidi uygulanmaz |
 | 4. kopru ayagi (N298) | YESIL | F=(962,564) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h05d.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 3.4 (esik 12; resim kirpmasi, kale sprite yok) |
