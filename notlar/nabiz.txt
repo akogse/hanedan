@@ -941,3 +941,4 @@
 24.12 17:47 | yeni N yok (N340 isleniyor, 4 kol); bellek %90: %85 ustunde yeni bot/tarayici hucresi acilmiyor. BULUT: hala push yok
 24.12 17:48 | BULUT basladi: GitHub baglandi, push calisiyor (bulut-dogrulama); 4 cekirdek 15 GB, node 22, python 3.13, headless Chrome 159 var. Is: n336-birlestirme oyun ici son dogrulama (dal degistirilmiyor)
 24.12 17:53 | ALDIM N341; 4 kola 15-30 dk push kurali iletildi. NOT: notlar/devir.md'yi main'e koymak kullanicinin main iznini asar (yalniz nabiz.txt): onay yoksa devir notu bulut-devir dalinda notlar/devir.md olur; BULUT oradan okusun
+24.12 17:56 | KOL A N340 (5d92eb7d), GOZ BEKLIYOR: kale kutusu h02t 497, h03t 493, h04d 418 ve h15t 409 (sag kenar siniri), h11t_e buyumedi (HUD reddi). h14t A/B yan yana: n330/h14t_A_B_yanyana.jpg; B ancak plakalar daralirsa/HUD kurali gevserse mumkun: KARAR SENDE/KULLANICIDA
