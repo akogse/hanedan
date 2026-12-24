@@ -22,6 +22,8 @@ def kapi():
     # ORTAK BOT KILIDI (N307): 8 kosuluk bloklar halinde tutulur (kol C kilit_bekle.txt yazarsa blok biter); RAM %85 kapisi
     while True:
         if not HELD[0]:
+            w = 0
+            while os.path.exists(KILIT + '/kilit_bekle.txt') and w < 1200: time.sleep(20); w += 20   # kol C/D bekliyor: en cok 20 dk yol ver
             subprocess.run(['sh', KILIT + '/bot_kilit_al.sh', 'kol-b']); HELD[0] = True; HELD[1] = 0
         else:
             open(KILIT + '/bot_kilit.txt', 'w').write(f'kol-b {int(time.time())}')
