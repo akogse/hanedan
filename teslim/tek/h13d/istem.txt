@@ -16,4 +16,10 @@ BRIDGE FOOT TRANSITION. at the road end F (about Image 3 (1173,391), inside the 
 FORBIDDEN
 - Any change to the course or width of the roads; leaving any plate that has a red X; plates anywhere except the green rings; leftover yellow, blue, orange marks, ghost, outlines or text; new characters, soldiers, enemies, animals; new buildings or towers other than the courtyard enlargement; text, numbers, logos, watermarks, frames, vignettes; re-lighting, re-colouring or restyling the picture; zooming, cropping or moving the illustration.
 
+YOUR ARTISTIC JUDGEMENT (important)
+You are the art director of this map, not only its painter. Before painting, look at all inputs and ask yourself what would make this look better in the game: richer colour, light, material, texture, atmosphere, a more convincing continuation of the edges, more natural ground around the plates. If you have a better idea than the text above, USE IT.
+LOCKED, never change, because the game code depends on it: the course, width and ends of the roads, the build plates, the frame and scale, the image size 1536x1024 px.
+If your better idea would need a LOCKED item to change, do not apply it: paint the image as asked and describe the idea instead.
+AFTER THE IMAGE: write in Turkish, in at most 5 short lines: what you improved on your own, and any idea you did not apply and why.
+
 OUTPUT FILE NAME: harita13_donus_duzeltilmis_genis.png

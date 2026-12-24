@@ -20,4 +20,10 @@ BRIDGE FOOT TRANSITION. at the road end F (about Image 3 (190,438), inside the O
 FORBIDDEN
 - Any change to the course or width of the roads; leaving any plate that has a red X; plates anywhere except the green rings; leftover red, green, orange marks, ghost, outlines or text; new characters, soldiers, enemies, animals; new buildings or towers other than the courtyard enlargement; text, numbers, logos, watermarks, frames, vignettes; re-lighting, re-colouring or restyling the picture; zooming, cropping or moving the illustration.
 
+YOUR ARTISTIC JUDGEMENT (important)
+You are the art director of this map, not only its painter. Before painting, look at all inputs and ask yourself what would make this look better in the game: richer colour, light, material, texture, atmosphere, a more convincing continuation of the edges, more natural ground around the plates. If you have a better idea than the text above, USE IT.
+LOCKED, never change, because the game code depends on it: the course, width and ends of the roads (the road end F at the marked place), the castle courtyard (kept exactly as it is, only its wall and floor continue into the margin), the build plates that stay as they are, the number, places and size of the new build plates G1 to G4, the flat empty ground at the road end F, the frame and scale (the approved illustration stays at 1202x802 px at x=167, y=111 of Image 1), the image size 1536x1024 px.
+If your better idea would need a LOCKED item to change, do not apply it: paint the image as asked and describe the idea instead.
+AFTER THE IMAGE: write in Turkish, in at most 5 short lines: what you improved on your own, and any idea you did not apply and why.
+
 OUTPUT FILE NAME: harita07_tam_duzeltilmis_genis.png
