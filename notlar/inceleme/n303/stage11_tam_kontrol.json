@@ -1,6 +1,6 @@
 {
  "harita": "stage11_tam",
- "yuva_override": "teslim/tek/h11t_onhazirlik/yuva_dunya.json",
+ "yuva_override": "teslim/tek/h11t_e_onhazirlik/yuva_dunya.json",
  "maddeler": {
   "1": {
    "ad": "plakalar (N280)",
@@ -9,7 +9,7 @@
    "olcum": {
     "yuva": 10,
     "kapsama_min": 6.5,
-    "kapsama_ort": 14.9
+    "kapsama_ort": 14.7
    }
   },
   "2": {
@@ -60,17 +60,17 @@
   "6": {
    "ad": "G8h",
    "durum": "ISTISNA",
-   "neden": "madde 6 G8h istisna ONAYLI: kripta catisi yuva alamaz (G8h bos yer kripta catisinda); bot 3/3 kale 30/30 | ham bulgu: iki kol arasi bos yuva yeri 37 aday, ornek [(619, 447), (619, 471), (643, 423)]"
+   "neden": "madde 6 G8h istisna ONAYLI: kripta catisi yuva alamaz (G8h bos yer kripta catisinda); bot 3/3 kale 30/30 | ham bulgu: iki kol arasi bos yuva yeri 19 aday, ornek [(1027, 255), (1027, 279), (1051, 255)]"
   },
   "7": {
    "ad": "E kenar uzatma",
    "durum": "KIRMIZI",
-   "neden": "E plani var ama SIFT kok assert BASARISIZ: {'eslesme': 33, 'inlier': 4, 'oran': 0.121, 'olcek': 0.9067, 'donme': -19.431, 'kayma': [-393.4, 579.6], 'piksel_fark': 41.53}"
+   "neden": "TABLO.genis_resim yok ve paket E plani eksik (EXTEND THE FRAME YOK, sablon+kenar referansi YOK): ZIP ONCESI sayilamaz"
   },
   "8": {
    "ad": "istek/isaretli resim + istem.txt",
    "durum": "YESIL",
-   "neden": "[ko10/teslim/tek/h11t_onhazirlik] YESIL: istem 5 bolum, renk katmanlari {'mavi': 5837, 'turuncu': 2388}, kirmizi X 0 (hepsi eslesti + doldur), FORBIDDEN en sonda"
+   "neden": "[ko10/teslim/tek/h11t_e_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 1995, 'mavi': 4977, 'turuncu': 2088}, kirmizi X 3 (hepsi eslesti + doldur), FORBIDDEN en sonda"
   }
  }
 }
