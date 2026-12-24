@@ -6,7 +6,11 @@ import yuva_yarar as Y, harita_paket_f78 as H
 K = 0.5333
 def W(p): return (p[0] / K - 288, p[1] / K - 432)
 def son_yuvalar(o): return [tuple(q['xy']) for q in o['kalan']] + [tuple(q) for q in o['yeni']]
-def g8h(spots, yol, kb=None, yasak=()):
+import numpy as _np
+def _HP(h):
+    import n315_kilit as _N; return _N._P(_np.asarray(h))
+def g8h(spots, yol, kb=None, yasak=(), halka=None, pay=60):
+    # N330: halka = takim halkasi (n325_tablo.halka(F,G) dunya noktalari): aday halkanin icinde ya da pay br yakininda ise bos yer sayilmaz (eski model: kb kutusu)
     R1 = Y.menziller()['archer'][0]; cells = {}; pos = {}
     for k, c in yol.items():
         acc = 0.0
@@ -19,6 +23,7 @@ def g8h(spots, yol, kb=None, yasak=()):
         for y in range(H.SAFE_Y[0] + 29, H.SAFE_Y[1] - 77, 24):
             if kb and kb[0] - 125 <= x <= kb[2] + 125 and kb[1] - 60 <= y <= kb[3] + 60: continue
             if any(a[0] <= x <= a[2] and a[1] <= y <= a[3] for a in yasak): continue
+            if halka is not None and (_HP(halka).contains_points(_np.array([[x, y]]))[0] or _np.hypot(*(halka - (x, y)).T).min() < pay + 60): continue
             dd = min(math.hypot(px - x, (py - y) * Y.HAT) for px, py in cl)
             if dd < 125 or dd > 300: continue
             if any(H.yakin_mi(x, y, qx, qy) for qx, qy in spots): continue
