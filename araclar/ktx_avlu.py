@@ -12,10 +12,11 @@ for f in sorted(glob.glob('assets/avlu_*.webp')):
     k='cikti/assets/ktx/%s.ktx2'%ad
     d='coz/'+ad; os.makedirs(d,exist_ok=True)
     subprocess.run([B,'-unpack','-no_ktx','-output_path',d,k],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-    c=sorted(glob.glob(d+'/**/*RGBA32*.png',recursive=True)) or sorted(glob.glob(d+'/**/*.png',recursive=True))
-    ps=None
-    if c:
-        a=np.asarray(pm).astype(float); b=np.asarray(Image.open(c[0]).convert('RGBA')).astype(float)
+    cr=sorted(glob.glob(d+'/**/*unpacked_rgb_RGBA32*.png',recursive=True)); ca=sorted(glob.glob(d+'/**/*unpacked_a_RGBA32*.png',recursive=True))
+    ps=None; c=cr
+    if cr and ca:
+        a=np.asarray(pm).astype(float); rgb=np.asarray(Image.open(cr[0]).convert('RGB')).astype(float); al=np.asarray(Image.open(ca[0]).convert('RGBA')).astype(float)[...,0]
+        b=np.dstack([rgb,al])
         if a.shape==b.shape:
             mse=((a-b)**2).mean(); ps=99.0 if mse==0 else float(10*np.log10(255**2/mse))
     R[ad]={'webp_kb':round(os.path.getsize(f)/1024,1),'ktx2_kb':round(os.path.getsize(k)/1024,1),'boyut':list(Image.open(f).size),'psnr':None if ps is None else round(ps,2),'psnr_ok':bool(ps is not None and ps>=32.0),'cozulen':os.path.basename(c[0]) if c else None}
