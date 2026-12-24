@@ -54,3 +54,4 @@ ISTISNA TALEBI h13d: madde 1 alt kol giris (-287,1026)->(143,1033) 584 br, ekran
 ## N336 (yuva optimizasyonu resim sonrasi)
 h08d: G8 (deniz/sandal ustu) KALDIRILDI, 8 plaka; m1 KIRMIZI (plaka 8<9 + giris kollari korumasiz ~248 br) + m6 KIRMIZI (15 bos aday): kaide ayri varlik, yuva optimizasyonu resim gelince.
 h09d: G7 (500,520) dunya (880,470) = Image 3 px (587,488) duz bazalta alindi (onceki 'basalt (622,488)' iddiasi birim karisikligiydi: 622,488 piksel degil dunya birimiydi), G9 (320,800) lav ustunde KALDIRILDI, lav platform/kapatma cumleleri cikarildi (kale halkasi ici nehir haric); 8 plaka; m1 KIRMIZI (plaka 8<9, giris kolu (-90,476)->(382,682) ekran ici ~595 br): resim sonrasi yeniden yerlesir.
+h15t (E asset, N336): m1 KIRMIZI (sol giris 968 br ekran ici ~578 br + F onu 248 br: kaide ayri, resim sonrasi); m7 KIRMIZI: TABLO.genis_resim satiri yok (E asset var, tablo_stage15_tam_e): ISTISNA TALEBI kol C/D TABLO satiri. 12 plaka, HUD gercek 3 ekran temiz.
