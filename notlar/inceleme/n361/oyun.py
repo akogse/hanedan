@@ -11,7 +11,7 @@ N=np.clip(I*(1-m)+cv2.resize(Z,(W,H),interpolation=cv2.INTER_CUBIC)*m,0,255).ast
 def yaz(p,i,**k): os.path.lexists(p) and os.remove(p); Image.fromarray(i).save(p,**k)
 yaz(f'{G}/assets/tablo_stage1_tam_e_a.webp',N[:,:a.shape[1],::-1],quality=90); yaz(f'{G}/assets/tablo_stage1_tam_e_b.webp',N[:,a.shape[1]:,::-1],quality=90)
 # on katman: otlar on sur dokusuna
-z=np.load('/tmp/b1/on.npz'); import json; p=json.load(open('/tmp/p6/plan.json'))['stage1_tam']; s,ox,oy=p['s']*2,p['ox']*2,p['oy']*2
+z=np.load('/tmp/b1/on.npz'); import json; p=json.load(open('/tmp/p6/plan.json'))['stage1_tam']; s,ox,oy=p['s']*2,p['ox']*2+7,p['oy']*2+20
 M=np.float32([[s,0,ox],[0,s,oy]]); c=cv2.warpAffine(z['c'],M,(1536,1024),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP).astype(float); al=cv2.warpAffine(z['a'],M,(1536,1024),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP)/255.
 for f,(x,y,w,h) in {'avlu_on':(492,620,752,332),'avlu_arka':(284,368,960,588)}.items():
     t=np.array(Image.open(f'{R}/assets/{f}.webp').convert('RGBA')).astype(float); q=al[y:y+h,x:x+w,None]; col=c[y:y+h,x:x+w,::-1]; A=t[:,:,3:]/255; oa=q+A*(1-q); rgb=(col*q+t[:,:,:3]*A*(1-q))/np.maximum(oa,1e-3)
@@ -23,3 +23,8 @@ Zs=cv2.resize(Z,(1536,1024),interpolation=cv2.INTER_AREA); Is=cv2.resize(I,(1536
 ka=np.zeros((1024,1536),np.uint8); kt=json.load(open('/tmp/p6/plan.json'))['stage1_tam']['kutu']; ka[kt[1]:kt[3],kt[0]:kt[2]]=1; dd=cv2.morphologyEx(dd,cv2.MORPH_OPEN,np.ones((5,5)))|ka; dd=cv2.dilate(dd,np.ones((61,61)))
 c=dd[111:913,166:1370]; c=cv2.resize(c,(k.shape[1],k.shape[0]),interpolation=0); k=k.copy(); print('maske once',(k[:,:,3]>30).mean()); k[:,:,3]=(k[:,:,3]*(1-c)); k[c>0,:3]=0; print('sonra',(k[:,:,3]>30).mean())
 p_=f'{G}/canli/tablo_stage1_tam_genis_maske.png'; os.remove(p_); cv2.imwrite(p_,k)
+
+os.remove(f'{G}/kaynak'); os.system(f'cp -r {R}/kaynak {G}/kaynak'); q=open(f'{G}/kaynak/oyun.js',encoding='utf8').read(); i=q.index('var KTXT')
+for f in('avlu_on','avlu_arka'):
+    k_=f'"assets/{f}.webp":'; j=q.index(k_,i); q=q[:j]+f'"assets/{f}_yok.webp":'+q[j+len(k_):]
+open(f'{G}/kaynak/oyun.js','w',encoding='utf8').write(q)

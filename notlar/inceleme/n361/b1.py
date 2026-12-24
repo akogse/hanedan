@@ -2,7 +2,7 @@ import cv2,numpy as np,json
 from PIL import Image
 rng=np.random.default_rng(4)
 src=cv2.imread('/home/claude/hanedan/assets/tablo_stage1_tam_e_a.webp'); b=cv2.imread('/home/claude/hanedan/assets/tablo_stage1_tam_e_b.webp'); I=np.hstack([src,b]); K=2; I=cv2.resize(I,(1536*K,1024*K),interpolation=cv2.INTER_AREA)
-p=json.load(open('/tmp/p6/plan.json'))['stage1_tam']; s,ox,oy=p['s']*K,p['ox']*K,p['oy']*K
+p=json.load(open('/tmp/p6/plan.json'))['stage1_tam']; s,ox,oy=p['s']*K,p['ox']*K+7,p['oy']*K+20
 C=Image.open('/tmp/p7/out8/2_Kale_Zemini_Cimen/1_kale.png'); c=np.array(C.resize((round(1536*s),round(1024*s)),1)); k=np.zeros((1024*K,1536*K,4),np.uint8); h,w=c.shape[:2]; h=min(h,1024*K-oy); w=min(w,1536*K-ox); k[oy:oy+h,ox:ox+w]=c[:h,:w]
 A=k[:,:,3]
 def g(v,z): return cv2.GaussianBlur(v,(0,0),z)

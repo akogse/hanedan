@@ -28,7 +28,7 @@ def merkez(P):
     G_=np.stack([cv2.remap(rg,((P+nr*v)[:,0]*K).astype(np.float32)[None],((P+nr*v)[:,1]*K).astype(np.float32)[None],1)[0] for v in o],1); w=np.clip(G_-4,0,None)+1e-3; c_=(w*o).sum(1)/w.sum(1); c_=np.convolve(np.pad(c_,12,'edge'),np.ones(25)/25,'valid'); return P+nr*c_[:,None]
 dd=np.hypot(*(P0-np.array([985,640])).T); e=int(dd.argmin()); Pm=merkez(P0[:e+1]); print('yol ucu',P0[e],Pm[-1])
 def esit(P,n_): L_=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]; t=np.linspace(0,L_[-1],n_); return np.stack([np.interp(t,L_,P[:,0]),np.interp(t,L_,P[:,1])],1),L_[-1]
-T_=Pm[-1]-Pm[-6]; T_/=np.hypot(*T_); cl=bez(Pm[-1],Pm[-1]+T_*45,np.array([1072.,622.]),np.array([1098.,572.])); NU=int(170*K); cl,LL=esit(cl,NU)
+T_=Pm[-1]-Pm[-6]; T_/=np.hypot(*T_); cl=bez(Pm[-1],Pm[-1]+T_*45,np.array([1076.,632.]),np.array([1101.,582.])); NU=int(170*K); cl,LL=esit(cl,NU)
 SP,SL=esit(Pm,int(3000)); q0=int((1-LL/SL)*2999); idx=np.linspace(max(0,q0-150),2999-150 if q0>150 else 2999,NU); SR_=np.stack([np.interp(idx,np.arange(3000),SP[:,0]),np.interp(idx,np.arange(3000),SP[:,1])],1); SR_=SR_[::-1]
 nrm=lambda P:(lambda d:np.stack([-d[:,1],d[:,0]],1)/np.hypot(*d.T)[:,None])(np.gradient(P,axis=0))
 NV=121; v=np.linspace(-1.5,1.5,NV); hw0=13.; wd=hw0+(33-hw0)*np.clip((np.linspace(0,1,NU)-.35)/.65,0,1)**1.3
@@ -38,7 +38,10 @@ cv2.imwrite('strip.png',strip)
 cn=nrm(cl); X0,X1,Y0,Y1=950*K,1150*K,540*K,700*K; gy,gx=np.mgrid[Y0:Y1,X0:X1].astype(np.float32)/K; best=np.full(gx.shape,1e9,np.float32); U=np.zeros_like(gx); V=np.zeros_like(gx)
 for t in range(0,NU,2):
     dx=gx-cl[t,0]; dy=gy-cl[t,1]; d2=dx*dx+dy*dy; w=d2<best; best[w]=d2[w]; U[w]=t; V[w]=((dx*cn[t,0]+dy*cn[t,1])/wd[t])[w]
-U=g(U,2); S_=cv2.remap(strip,U,((V+1.5)/3*(NV-1)).astype(np.float32),1).astype(np.float32)
+U=g(U,2); st=strip.astype(np.float32); slo=cv2.GaussianBlur(st,(0,0),6*K,sigmaY=5); shi=st-cv2.GaussianBlur(st,(0,0),5*K)
+S_=cv2.remap(slo,U,((V.clip(-1,1)*.8+1.5)/3*(NV-1)).astype(np.float32),1)
+Wp=wd[U.astype(int)]; vn=V*Wp/hw0; tr=lambda q,b:np.abs(((q+b)%(4*b))-2*b)-b
+vv=tr(vn,.72).astype(np.float32); S_=S_+cv2.remap(shi,U,((vv+1.5)/3*(NV-1)).astype(np.float32),1)*1.15
 # uzak uctan sonrasi
 al=np.clip((1.12-np.abs(V)+n[Y0:Y1,X0:X1]*.05)/.28,0,1); d_=np.sqrt(best)/wd[U.astype(int)]; al*=np.clip((1.45-d_)/.2,0,1)*np.clip(U/(14*K),0,1); al=g(al,1.2)[:,:,None]
 E0=sm([(890,590),(985,622),(992,662),(985,690),(890,690)],5)[:,:,None]; out=out*(1-E0)+I0.astype(np.float32)*E0
@@ -46,7 +49,9 @@ out[Y0:Y1,X0:X1]=out[Y0:Y1,X0:X1]*(1-al)+S_*al; R=np.zeros((1024*K,1536*K,1),np.
 # golge (isik sol ust)
 fo=(A>60).astype(np.float32); fo[:int(oy+560*s)]=0
 def off(im,dx,dy): return cv2.warpAffine(im,np.float32([[1,0,dx*K],[0,1,dy*K]]),(1536*K,1024*K))
-sh=np.maximum(g(off(fo,0,3),2.5*K)*.55,g(off(fo,9,11),9*K)*.42)[:,:,None]; sh*= (1-.55*R)
+dt=cv2.distanceTransform((fo<.5).astype(np.uint8),2,5).astype(np.float32)/K; ds=g(dt,5*K); gx_=cv2.Sobel(ds,5,1,0); gy_=cv2.Sobel(ds,5,0,1); nn=np.hypot(gx_,gy_)+1e-4
+yon=np.clip(((gx_*.45+gy_*.89)/nn-.12)/.45,0,1); yon=g(yon.astype(np.float32),4*K); ic=np.clip(1-dt/1.5,0,1)
+sh=np.maximum(np.exp(-(dt/3.5)**2)*.5,np.exp(-(dt/13)**2)*.34)*yon; sh=sh[:,:,None]*(1-.55*R)
 out=out*(1-sh)*1.0
 out=np.clip(out,0,255); cv2.imwrite('zemin.png',out.astype(np.uint8))
 a=(A/255.)[:,:,None]; r=k[:,:,2::-1]*a+out*(1-a)
