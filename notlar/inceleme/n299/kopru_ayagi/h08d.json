@@ -1,10 +1,16 @@
 {
- "F": [
+ "harita": "stage8_donus",
+ "kopru_ayagi_resim_px": [
   1235,
   368
  ],
- "sistem": "orijinal 1536 px (tablo gorseli)",
- "guven": "dusuk",
- "not_": "boyali yol (1235,368) iskele kenarina cikiyor; TABLO ankrajı (1200,450) kaldirim ortasinda, yol ucu degil",
- "kaynak": "n318 statik 2.4x kirpim, boyali asset yok"
+ "tolerans_px": 15,
+ "yontem": "N318: eski resimde 2.4x kirpimla gozle olculdu (boyali asset yok); boyali yol (1235,368) iskele kenarina cikiyor; TABLO ankrajı (1200,450) kaldirim ortasinda, yol ucu degil",
+ "tablo_yol_sonu_px": [
+  1197,
+  633
+ ],
+ "resim": "assets/tablo_stage8_donus",
+ "etiket": "eski resimde",
+ "guven": "dusuk"
 }

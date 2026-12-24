@@ -1,10 +1,16 @@
 {
- "F": [
+ "harita": "stage5_donus",
+ "kopru_ayagi_resim_px": [
   1092,
   350
  ],
- "sistem": "orijinal 1536 px (tablo gorseli)",
- "guven": "yuksek",
- "not_": "yol ayakta tas yanina cikip bitiyor; ankraj (1097,349) uyumlu",
- "kaynak": "n318 statik 2.4x kirpim, boyali asset yok"
+ "tolerans_px": 15,
+ "yontem": "N318: eski resimde 2.4x kirpimla gozle olculdu (boyali asset yok); yol ayakta tas yanina cikip bitiyor; ankraj (1097,349) uyumlu",
+ "tablo_yol_sonu_px": [
+  1182,
+  491
+ ],
+ "resim": "assets/tablo_stage5_donus",
+ "etiket": "eski resimde",
+ "guven": "yuksek"
 }

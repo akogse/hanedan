@@ -1,10 +1,16 @@
 {
- "F": [
+ "harita": "stage12_tam",
+ "kopru_ayagi_resim_px": [
   1190,
   690
  ],
- "sistem": "orijinal 1536 px (tablo gorseli)",
- "guven": "orta",
- "not_": "yol otlakta eriyor; ankraj (1184,685) uyumlu",
- "kaynak": "n318 statik 2.4x kirpim, boyali asset yok"
+ "tolerans_px": 15,
+ "yontem": "N318: eski resimde 2.4x kirpimla gozle olculdu (boyali asset yok); yol otlakta eriyor; ankraj (1184,685) uyumlu",
+ "tablo_yol_sonu_px": [
+  1182,
+  798
+ ],
+ "resim": "assets/tablo_stage12_tam",
+ "etiket": "eski resimde",
+ "guven": "orta"
 }

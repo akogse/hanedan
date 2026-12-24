@@ -1,10 +1,16 @@
 {
- "F": [
+ "harita": "stage11_donus",
+ "kopru_ayagi_resim_px": [
   1110,
   748
  ],
- "sistem": "orijinal 1536 px (tablo gorseli)",
- "guven": "dusuk",
- "not_": "yol sol kenardan (x<1110,y~748) giriyor, net uc yok; ankraj (1231,698) acik zeminde",
- "kaynak": "n318 statik 2.4x kirpim, boyali asset yok"
+ "tolerans_px": 15,
+ "yontem": "N318: eski resimde 2.4x kirpimla gozle olculdu (boyali asset yok); yol sol kenardan (x<1110,y~748) giriyor, net uc yok; ankraj (1231,698) acik zeminde",
+ "tablo_yol_sonu_px": [
+  1212,
+  753
+ ],
+ "resim": "assets/tablo_stage11_donus",
+ "etiket": "eski resimde",
+ "guven": "dusuk"
 }

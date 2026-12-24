@@ -1,10 +1,16 @@
 {
- "F": [
+ "harita": "stage14_donus",
+ "kopru_ayagi_resim_px": [
   1190,
   548
  ],
- "sistem": "orijinal 1536 px (tablo gorseli)",
- "guven": "orta",
- "not_": "yol duvar benzeri sirtin altindan duzlukte bitiyor; ankraj (1170,525) ~30px",
- "kaynak": "n318 statik 2.4x kirpim, boyali asset yok"
+ "tolerans_px": 15,
+ "yontem": "N318: eski resimde 2.4x kirpimla gozle olculdu (boyali asset yok); yol duvar benzeri sirtin altindan duzlukte bitiyor; ankraj (1170,525) ~30px",
+ "tablo_yol_sonu_px": [
+  1182,
+  618
+ ],
+ "resim": "assets/tablo_stage14_donus",
+ "etiket": "eski resimde",
+ "guven": "orta"
 }
