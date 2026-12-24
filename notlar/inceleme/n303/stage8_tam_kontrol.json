@@ -5,11 +5,11 @@
   "1": {
    "ad": "plakalar (N280)",
    "durum": "KIRMIZI",
-   "neden": "korumasiz yol parcasi (-90,934)->(188,895): 384 br, ekran ici ~259 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); bilgi: yedekli/ortusen aday [1, 2, 3, 4, 5, 7, 9, 10] (kirmizi sayilmaz)",
+   "neden": "korumasiz yol parcasi (-90,934)->(287,870): 520 br, ekran ici ~395 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); bilgi: yedekli/ortusen aday [1, 2, 3, 4, 5, 9, 10] (kirmizi sayilmaz)",
    "olcum": {
     "yuva": 10,
     "kapsama_min": 7.0,
-    "kapsama_ort": 23.4
+    "kapsama_ort": 22.8
    }
   },
   "2": {
@@ -70,7 +70,7 @@
   "8": {
    "ad": "istek/isaretli resim + istem.txt",
    "durum": "YESIL",
-   "neden": "[ko10/teslim/tek/h08t_onhazirlik] YESIL: istem 5 bolum, renk katmanlari {'mavi': 8173, 'turuncu': 2388}, kirmizi X 0 (hepsi eslesti + doldur), FORBIDDEN en sonda"
+   "neden": "[ko10/teslim/tek/h08t_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 1937, 'mavi': 8173, 'turuncu': 2388}, kirmizi X 3 (hepsi eslesti + doldur), FORBIDDEN en sonda"
   }
  }
 }
