@@ -35,6 +35,6 @@ q=open(f'{R}/index.html',encoding='utf8').read(); os.path.lexists(f'{G}/index.ht
 for f in('avlu_on','avlu_arka'):
     k_=f'"assets/{f}.webp":'; j=q.find(k_,i); print(f,j>0); q=q[:j]+f'"assets/{f}_yok.webp":'+q[j+len(k_):] if j>0 else q
 SL=json.load(open('/tmp/b1/yuva.json'))
-for a_,b_ in SL:
-    A_='b(%d, %d)'%tuple(a_); print(A_,q.count(A_)); q=q.replace(A_,'b(%d, %d)'%tuple(b_)) if b_ else q.replace(A_+', ','')
+i=q.index('stage1_tam_e",'); i=q.index('spots: [',i); e=q.index(']',i); q=q[:i]+'spots: ['+', '.join('b(%d, %d)'%tuple(b_) for a_,b_ in SL if b_)+q[e:]
+k_='zk = KAIDE.doku(e.stage, M) ? null'; print('taban',q.count(k_)); q=q.replace(k_,'zk = KAIDE.doku(e.stage, M) || e.stage?.tablo?.plakaBoyali ? null')
 open(f'{G}/index.html','w',encoding='utf8').write(q)

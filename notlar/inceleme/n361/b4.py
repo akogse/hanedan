@@ -17,6 +17,11 @@ cv2.fillPoly(m,[np.array([(1300,560),(1420,480),(1535,470),(1535,640),(1420,668)
 cv2.fillPoly(m,[np.array([(1122,655),(1150,640),(1215,640),(1275,662),(1275,730),(1115,730)])*K],0)
 sd=cv2.distanceTransform(m,2,5)-cv2.distanceTransform(255-m,2,5); M=np.clip((sd+n*9*K)/(12*K)+.5,0,1); M=g(M.astype(np.float32),3*K)[:,:,None]
 out=out*(1-M)+gr*M
+for k_,y_ in TASI.items():
+    if y_ is None: continue
+    X,Y=y_; q=out[Y-56:Y+56,X-88:X+88]; gl=np.zeros((112,176),np.float32); cv2.ellipse(gl,(92,61),(77,43),0,0,360,.45,-1); f_=M[Y-56:Y+56,X-88:X+88]
+    ton_=np.clip(q[:, :].mean()/I0[Y-56:Y+56,X-88:X+88].mean(),.75,1.05) if f_.max()>.5 else 1
+    q=q*(1-g(gl,4)[:,:,None]*f_); out[Y-56:Y+56,X-88:X+88]=q*(1-pm)+kes[k_]*ton_*pm
 # yol: haritanin kendi yol seridini kavisle agza tasi
 def bez(p0,p1,p2,p3): t=np.linspace(0,1,240)[:,None]; return (1-t)**3*p0+3*(1-t)**2*t*p1+3*(1-t)*t*t*p2+t**3*p3
 DJ=json.load(open('/tmp/p6/d.json'))['stage1_tam']; P0=np.array([[(x-DJ['x0'])*DJ['z'],(y-DJ['y0'])*DJ['z']] for x,y in DJ['paths'][0]])

@@ -15,7 +15,7 @@ ICIM=I.copy()
 # YUVA TASIMA: boyali kaide eski yerden kesilir, alti ayni cayirla kapanir, yol kenarina konur (2x tuval)
 def cim_kapat(I,cx,cy,rx,ry,seed):
     r_=np.random.default_rng(seed); H_,W_=I.shape[:2]; m_=np.zeros((H_,W_),np.float32); cv2.ellipse(m_,(cx,cy),(rx,ry),0,0,360,1.,-1)
-    x0,x1,y0,y1=cx-rx-140,cx+rx+140,cy-ry-140,cy+ry+140; q=I[y0:y1,x0:x1].astype(np.float32); mm=m_[y0:y1,x0:x1]; w_=1-cv2.dilate(mm,np.ones((13,13))); hs=q.copy()
+    x0,x1,y0,y1=cx-rx-200,cx+rx+200,cy-ry-160,cy+ry+160; q=I[y0:y1,x0:x1].astype(np.float32); mm=m_[y0:y1,x0:x1]; w_=1-cv2.dilate(mm,np.ones((13,13))); hs=q.copy()
     yl=((q[:,:,2]-q[:,:,1])>8).astype(np.float32); w_=w_*(1-cv2.dilate(yl,np.ones((23,23))))*(1-ENG[y0:y1,x0:x1]); w_=w_*(q.mean(2)>np.percentile(q.mean(2)[w_>.5],25)); lo=(g(q*w_[:,:,None],24)+.01*g(q*w_[:,:,None],80))/(g(w_,24)+.01*g(w_,80)+1e-7)[:,:,None]; lo=g(lo,8)
     hi=np.zeros_like(q)
     for dy in range(cy-ry-30,cy+ry+20,34):
@@ -24,20 +24,20 @@ def cim_kapat(I,cx,cy,rx,ry,seed):
             u=np.zeros((ph,pw),np.uint8); u[1:-1,1:-1]=1; f=np.clip(cv2.distanceTransform(u,2,3)/16,0,1)[:,:,None]; f=f*f*(3-2*f); X,Y=dx-x0,dy-y0; hi[Y:Y+ph,X:X+pw]=hi[Y:Y+ph,X:X+pw]*(1-f)+t*f
     a_=g(cv2.dilate(mm,np.ones((7,7))),4)[:,:,None]; I[y0:y1,x0:x1]=np.clip(q*(1-a_)+(lo+hi)*a_,0,255).astype(np.uint8)
 PADS={'A':(791,267),'B':(1027,327),'C':(871,338),'D':(865,400),'E':(855,465),'F':(680,464),'G':(659,521),'H':(788,541),'I':(755,608),'J':(945,608),'K':(1057,556),'L':(1067,497)}
-TASI={'L':(1029,411),'B':(1040,287),'G':(616,547),'I':(692,646),'D':None}
+YER=json.load(open('/tmp/b1/yer.json')); TASI={k_:YER.get(k_) for k_ in PADS}
 cv=lambda q:(int(round(1942+(q[0]-1067)/.55)),int(round(1096+(q[1]-497)/.55)))
 pm=np.zeros((112,176),np.float32); cv2.ellipse(pm,(88,56),(76,43),0,0,360,1.,-1); pm=g(pm,1.6)[:,:,None]
 kes={k_:I[cv(PADS[k_])[1]-56:cv(PADS[k_])[1]+56,cv(PADS[k_])[0]-88:cv(PADS[k_])[0]+88].astype(np.float32).copy() for k_ in TASI}
 ENG=np.zeros(I.shape[:2],np.float32)
 for q_ in PADS.values(): cv2.ellipse(ENG,cv(q_),(92,60),0,0,360,1.,-1)
 for no,k_ in enumerate(TASI): cim_kapat(I,*cv(PADS[k_]),82,52,no+1)
-cim_kapat(I,1953,958,48,36,9)
+cim_kapat(I,1953,958,48,36,9); cim_kapat(I,1466,866,50,36,21); cim_kapat(I,1018,1217,44,34,22)
 for k_,y_ in TASI.items():
     if y_ is None: continue
-    X,Y=cv(y_); q=I[Y-56:Y+56,X-88:X+88].astype(np.float32); gl=np.zeros((112,176),np.float32); cv2.ellipse(gl,(92,61),(77,43),0,0,360,.45,-1); q*=1-g(gl,4)[:,:,None]
+    X,Y=y_; q=I[Y-56:Y+56,X-88:X+88].astype(np.float32); gl=np.zeros((112,176),np.float32); cv2.ellipse(gl,(92,61),(77,43),0,0,360,.45,-1); q*=1-g(gl,4)[:,:,None]
     I[Y-56:Y+56,X-88:X+88]=np.clip(q*(1-pm)+kes[k_]*pm,0,255).astype(np.uint8)
-SP={'L':(1652,585),'B':(1558,216),'G':(760,638),'I':(966,828),'D':(1206,375)}
-json.dump([[SP[k_],None if y_ is None else [round(SP[k_][0]+(cv(y_)[0]-cv(PADS[k_])[0])/.8366),round(SP[k_][1]+(cv(y_)[1]-cv(PADS[k_])[1])/.8366)]] for k_,y_ in TASI.items()],open('/tmp/b1/yuva.json','w'))
+SP={'A':(1047,87),'B':(1558,216),'C':(1220,240),'D':(1206,375),'E':(1184,514),'F':(806,512),'G':(760,638),'H':(1040,682),'I':(966,828),'J':(1383,828),'K':(1624,716),'L':(1652,585)}
+json.dump([[SP[k_],None if y_ is None else [round(y_[0]/.83660-684),round(y_[1]/.83660-696-25)]] for k_,y_ in TASI.items()],open('/tmp/b1/yuva.json','w'))
 I0=I.copy()
 # hedef cayir maskesi: kale tabani + 50px, arkaya da
 base=np.zeros((1024*K,1536*K),np.uint8); base[A>60]=255; base[:int(oy+430*s)]=0

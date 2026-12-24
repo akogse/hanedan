@@ -7,11 +7,10 @@ with sync_playwright() as p:
     sid=pg.evaluate("(key)=>{for(let i=1;i<=200;i++){try{const e=bolumBul(i); if(haritaTam(e)===key) return i}catch(x){}} return null}",'harita_'+key)
     pg.evaluate("([k,t])=>{TABLO['harita_'+k].takim=t;}",[key,json.loads(os.environ['TK'])[key]]); savas(pg,sid); pg.wait_for_timeout(60000)
     pg.screenshot(path=f"{OUT}/{key}_844_bos.jpg",type="jpeg",quality=92,timeout=180000)
-    KU=KULE.replace("o[i%5]","(window.__tip||o[i%5])"); tip=os.environ.get('TIP')
-    if tip: pg.evaluate("t=>{window.__tip=t}",tip)
-    pg.evaluate(KU); pg.wait_for_function("()=>{const b=window.__game.scene.getScene(\"Battle\");return b.towers.every(t=>!t||(!t.insaGr&&!b.tweens.isTweening(t.sprite)))}",timeout=150000); pg.wait_for_timeout(45000); pg.screenshot(path=f"{OUT}/{key}_844_kule{tip or ''}.jpg",type="jpeg",quality=92,timeout=180000)
-    if os.environ.get('MAXS'):
-        print(pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle');return b.towers.map(t=>{for(let k=0;k<2;k++){try{b.gold=99999;t.upgrade();t.insaBitir()}catch(e){return String(e).slice(0,80)}}return [t.level,t.sprite.texture.key]})}")); pg.wait_for_timeout(60000)
-        pg.screenshot(path=f"{OUT}/{key}_844_maks{tip or ''}.jpg",type="jpeg",quality=92,timeout=180000)
-    r=pg.evaluate(J); print(json.dumps(r[:1])); [print(q and {k:q[k] for k in q if k!='anah'}) for q in r]; print(errs)
-    br.close()
+    pg.evaluate("()=>{window.__m=1;const b=window.__game.scene.getScene('Battle');b.meydanMesaj=()=>{}}")
+    for tip in os.environ['TIP'].split(','):
+        pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle');b.towers.slice().forEach(t=>{try{t&&t.destroy&&t.destroy()}catch(e){}});b.towers.length=0}") if tip!=os.environ['TIP'].split(',')[0] else 0
+        print(tip,pg.evaluate("(tp)=>{const b=window.__game.scene.getScene('Battle');b.gold=99999;b.basarimSay=()=>{};b.stage.buildSpots.forEach((q,i)=>{b.build(i,tp)});return b.towers.map(t=>{if(!t)return 0;t.insaBitir&&t.insaBitir();t.level=3;t.applyArt();return t.sprite.texture.key})}",tip),flush=True)
+        pg.wait_for_function("()=>{const b=window.__game.scene.getScene('Battle');return b.towers.every(t=>!t||(!t.insaGr&&!b.tweens.isTweening(t.sprite)))}",timeout=150000); pg.wait_for_timeout(110000)
+        pg.screenshot(path=f"{OUT}/{key}_844_{tip}3.jpg",type="jpeg",quality=92,timeout=180000)
+    print(errs); br.close()
