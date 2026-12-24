@@ -45,10 +45,10 @@ Yatay kenar: kare_yatay_oran 1,3-1,7 hepsinde; tek aykiri stage10_tam y=298 oran
 | stage2_donus | yok | yok | YOK | YOK | |
 | stage6_donus | VAR (huzme) | YOK | YOK | YOK | fark goruntusu |
 | stage10_tam | zayif | YOK | YOK (y=298 sur tabani) | YOK | h10t takim; tam boy bos kare bakilmadi |
-| stage11_tam | zayif huzme | zayif huzme (DEGISMEDI) | YOK | YOK | isik_fix h11t'de kapali (kol D) |
+| stage11_tam | VAR | VAR (DEGISMEDI) | YOK | YOK | TAM BOY GOZLE: yeni bos karede sol ustte (x~121-210, y~60-95 @844x390) acik gri-yesil KESKIN DIKDORTGEN leke gorunuyor = N326 hatasi h11t'de SURUYOR; isik_fix h11t'de kapali (kol D) |
 | stage15_tam | zayif | zayif (DEGISMEDI) | YOK | YOK | isik_fix h15t'de kapali |
 | stage16_tam | yok | yok | YOK | YOK | |
 | stage10_donus | yok | yok | YOK | YOK | |
-| stage12_donus | yok | yok | YOK | YOK | video dikdortgeni en sert (fark 13), bos kare bakilmadi |
+| stage12_donus | yok | yok | YOK | YOK | TAM BOY GOZLE temiz: kose yok; sag ustte dar dikey isik huzmesi + duman kenarda (hata degil); fark ort 13 ama bos karede dikdortgen gorunmuyor |
 | stage4_donus | yok | yok | YOK | YOK | |
-Gozle TAM BOY bakilan bos kareler: yalniz stage4_tam (yeni). Digerlerinde fark goruntusu + sayisal; 'bu turda bakmadim' (tam boy bos kare): stage1_*, 2_*, 3_*, 5_tam, 6_*, 10_*, 11_tam, 12_donus, 15_tam, 16_tam, 4_donus. Kose=huzme kosesi (x~121,y~45), N326 ilk bildirilen h10t (121,55) bu cinsten.
+Gozle TAM BOY bakilan bos kareler: stage4_tam, stage11_tam, stage12_donus (yeni). Digerlerinde fark goruntusu + sayisal; 'bu turda bakmadim' (tam boy bos kare): stage1_*, 2_*, 3_*, 5_tam, 6_*, 10_*, 11_tam, 12_donus, 15_tam, 16_tam, 4_donus. Kose=huzme kosesi (x~121,y~45), N326 ilk bildirilen h10t (121,55) bu cinsten.
