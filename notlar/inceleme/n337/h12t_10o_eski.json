@@ -1,0 +1,573 @@
+{
+ "kosu": [
+  {
+   "gecti": false,
+   "kale": "0/22",
+   "dalga": "4/11",
+   "sure": 145,
+   "kule": "11/20",
+   "kacak": {
+    "yer": 4,
+    "ucan": 8,
+    "hasarYer": 6,
+    "hasarUcan": 16,
+    "tur": {
+     "goblin": 1,
+     "varholKnight": 1,
+     "wolf": 2,
+     "gargoyle": 8
+    }
+   },
+   "harita": "harita_stage12_tam",
+   "takim": false,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 8.1,
+     "dist": 375,
+     "uz": 2146,
+     "tur": "varholKnight"
+    },
+    "1": {
+     "sn": 7.1,
+     "dist": 329,
+     "uz": 2208,
+     "tur": "varholKnight"
+    },
+    "2": {
+     "sn": 12.2,
+     "dist": 564,
+     "uz": 2051,
+     "tur": "varholKnight"
+    }
+   },
+   "yolUz": [
+    2146,
+    2208,
+    2051
+   ],
+   "kahraman": "velmora",
+   "sv": 19,
+   "yildiz": 1,
+   "buyu": 2,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 0,
+   "sid": 22,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/22",
+   "dalga": "5/11",
+   "sure": 241,
+   "kule": "17/20",
+   "kacak": {
+    "yer": 12,
+    "ucan": 0,
+    "hasarYer": 22,
+    "hasarUcan": 0,
+    "tur": {
+     "varholKnight": 5,
+     "goblin": 7
+    }
+   },
+   "harita": "harita_stage12_tam",
+   "takim": false,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 15.6,
+     "dist": 720,
+     "uz": 2146,
+     "tur": "varholKnight"
+    },
+    "1": {
+     "sn": 11.6,
+     "dist": 536,
+     "uz": 2208,
+     "tur": "varholKnight"
+    },
+    "2": {
+     "sn": 22.3,
+     "dist": 1019,
+     "uz": 2051,
+     "tur": "varholKnight"
+    }
+   },
+   "yolUz": [
+    2146,
+    2208,
+    2051
+   ],
+   "kahraman": "velmora",
+   "sv": 19,
+   "yildiz": 1,
+   "buyu": 7,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 1,
+   "sid": 22,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/22",
+   "dalga": "3/11",
+   "sure": 79,
+   "kule": "10/20",
+   "kacak": {
+    "yer": 14,
+    "ucan": 0,
+    "hasarYer": 22,
+    "hasarUcan": 0,
+    "tur": {
+     "goblin": 10,
+     "varholKnight": 4
+    }
+   },
+   "harita": "harita_stage12_tam",
+   "takim": false,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 5,
+     "dist": 232,
+     "uz": 2146,
+     "tur": "varholKnight"
+    },
+    "1": {
+     "sn": 16.6,
+     "dist": 766,
+     "uz": 2208,
+     "tur": "varholKnight"
+    },
+    "2": {
+     "sn": 26.1,
+     "dist": 1201,
+     "uz": 2051,
+     "tur": "varholKnight"
+    }
+   },
+   "yolUz": [
+    2146,
+    2208,
+    2051
+   ],
+   "kahraman": "velmora",
+   "sv": 19,
+   "yildiz": 1,
+   "buyu": 2,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 2,
+   "sid": 22,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/22",
+   "dalga": "3/11",
+   "sure": 78,
+   "kule": "10/20",
+   "kacak": {
+    "yer": 12,
+    "ucan": 0,
+    "hasarYer": 22,
+    "hasarUcan": 0,
+    "tur": {
+     "goblin": 7,
+     "varholKnight": 5
+    }
+   },
+   "harita": "harita_stage12_tam",
+   "takim": false,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 13.6,
+     "dist": 626,
+     "uz": 2146,
+     "tur": "varholKnight"
+    },
+    "1": {
+     "sn": 27.9,
+     "dist": 1283,
+     "uz": 2208,
+     "tur": "varholKnight"
+    },
+    "2": {
+     "sn": 20.6,
+     "dist": 948,
+     "uz": 2051,
+     "tur": "varholKnight"
+    }
+   },
+   "yolUz": [
+    2146,
+    2208,
+    2051
+   ],
+   "kahraman": "velmora",
+   "sv": 19,
+   "yildiz": 1,
+   "buyu": 2,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 3,
+   "sid": 22,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/22",
+   "dalga": "7/11",
+   "sure": 488,
+   "kule": "20/20",
+   "kacak": {
+    "yer": 12,
+    "ucan": 0,
+    "hasarYer": 22,
+    "hasarUcan": 0,
+    "tur": {
+     "varholKnight": 2,
+     "goblinShaman": 1,
+     "swampSlime": 6,
+     "slimeling": 3
+    }
+   },
+   "harita": "harita_stage12_tam",
+   "takim": false,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 16.4,
+     "dist": 754,
+     "uz": 2146,
+     "tur": "varholKnight"
+    },
+    "1": {
+     "sn": 11.6,
+     "dist": 534,
+     "uz": 2208,
+     "tur": "varholKnight"
+    },
+    "2": {
+     "sn": 1.9,
+     "dist": 87,
+     "uz": 2051,
+     "tur": "varholKnight"
+    }
+   },
+   "yolUz": [
+    2146,
+    2208,
+    2051
+   ],
+   "kahraman": "velmora",
+   "sv": 19,
+   "yildiz": 1,
+   "buyu": 2,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 4,
+   "sid": 22,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/22",
+   "dalga": "4/11",
+   "sure": 141,
+   "kule": "13/20",
+   "kacak": {
+    "yer": 0,
+    "ucan": 11,
+    "hasarYer": 0,
+    "hasarUcan": 22,
+    "tur": {
+     "gargoyle": 11
+    }
+   },
+   "harita": "harita_stage12_tam",
+   "takim": false,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 14.7,
+     "dist": 676,
+     "uz": 2146,
+     "tur": "varholKnight"
+    },
+    "1": {
+     "sn": 22.3,
+     "dist": 979,
+     "uz": 2208,
+     "tur": "varholKnight"
+    },
+    "2": {
+     "sn": 11.9,
+     "dist": 547,
+     "uz": 2051,
+     "tur": "varholKnight"
+    }
+   },
+   "yolUz": [
+    2146,
+    2208,
+    2051
+   ],
+   "kahraman": "velmora",
+   "sv": 19,
+   "yildiz": 1,
+   "buyu": 2,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 5,
+   "sid": 22,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/22",
+   "dalga": "4/11",
+   "sure": 153,
+   "kule": "13/20",
+   "kacak": {
+    "yer": 3,
+    "ucan": 9,
+    "hasarYer": 5,
+    "hasarUcan": 18,
+    "tur": {
+     "varholKnight": 1,
+     "wolf": 2,
+     "gargoyle": 9
+    }
+   },
+   "harita": "harita_stage12_tam",
+   "takim": false,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 3,
+     "dist": 140,
+     "uz": 2146,
+     "tur": "varholKnight"
+    },
+    "1": {
+     "sn": 11.5,
+     "dist": 531,
+     "uz": 2208,
+     "tur": "varholKnight"
+    },
+    "2": {
+     "sn": 16.2,
+     "dist": 747,
+     "uz": 2051,
+     "tur": "varholKnight"
+    }
+   },
+   "yolUz": [
+    2146,
+    2208,
+    2051
+   ],
+   "kahraman": "velmora",
+   "sv": 19,
+   "yildiz": 1,
+   "buyu": 2,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 6,
+   "sid": 22,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/22",
+   "dalga": "3/11",
+   "sure": 130,
+   "kule": "11/20",
+   "kacak": {
+    "yer": 8,
+    "ucan": 3,
+    "hasarYer": 16,
+    "hasarUcan": 6,
+    "tur": {
+     "varholKnight": 4,
+     "goblin": 4,
+     "gargoyle": 3
+    }
+   },
+   "harita": "harita_stage12_tam",
+   "takim": false,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 10.1,
+     "dist": 458,
+     "uz": 2146,
+     "tur": "varholKnight"
+    },
+    "1": {
+     "sn": 11.6,
+     "dist": 534,
+     "uz": 2208,
+     "tur": "varholKnight"
+    },
+    "2": {
+     "sn": 10.3,
+     "dist": 465,
+     "uz": 2051,
+     "tur": "varholKnight"
+    }
+   },
+   "yolUz": [
+    2146,
+    2208,
+    2051
+   ],
+   "kahraman": "velmora",
+   "sv": 19,
+   "yildiz": 1,
+   "buyu": 3,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 7,
+   "sid": 22,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/22",
+   "dalga": "3/11",
+   "sure": 138,
+   "kule": "11/20",
+   "kacak": {
+    "yer": 14,
+    "ucan": 0,
+    "hasarYer": 22,
+    "hasarUcan": 0,
+    "tur": {
+     "goblin": 6,
+     "varholKnight": 4,
+     "wolf": 4
+    }
+   },
+   "harita": "harita_stage12_tam",
+   "takim": false,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 17.9,
+     "dist": 819,
+     "uz": 2146,
+     "tur": "varholKnight"
+    },
+    "1": {
+     "sn": 5.5,
+     "dist": 253,
+     "uz": 2208,
+     "tur": "varholKnight"
+    },
+    "2": {
+     "sn": 16.9,
+     "dist": 777,
+     "uz": 2051,
+     "tur": "varholKnight"
+    }
+   },
+   "yolUz": [
+    2146,
+    2208,
+    2051
+   ],
+   "kahraman": "velmora",
+   "sv": 19,
+   "yildiz": 1,
+   "buyu": 4,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 8,
+   "sid": 22,
+   "bayrak": false,
+   "panel": ""
+  },
+  {
+   "gecti": true,
+   "kale": "8/22",
+   "dalga": "11/11",
+   "sure": 1307,
+   "kule": "20/20",
+   "kacak": {
+    "yer": 4,
+    "ucan": 3,
+    "hasarYer": 8,
+    "hasarUcan": 6,
+    "tur": {
+     "varholKnight": 2,
+     "goblin": 1,
+     "gargoyle": 3,
+     "slimeling": 1
+    }
+   },
+   "harita": "harita_stage12_tam",
+   "takim": false,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 13.5,
+     "dist": 621,
+     "uz": 2146,
+     "tur": "varholKnight"
+    },
+    "1": {
+     "sn": 11.1,
+     "dist": 513,
+     "uz": 2208,
+     "tur": "varholKnight"
+    },
+    "2": {
+     "sn": 11.4,
+     "dist": 524,
+     "uz": 2051,
+     "tur": "varholKnight"
+    }
+   },
+   "yolUz": [
+    2146,
+    2208,
+    2051
+   ],
+   "kahraman": "velmora",
+   "sv": 19,
+   "yildiz": 1,
+   "buyu": 32,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 9,
+   "sid": 22,
+   "bayrak": false,
+   "panel": ""
+  }
+ ],
+ "pageerror": []
+}

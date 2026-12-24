@@ -23,3 +23,5 @@ N335: tek sayi guncel 29 (23 harita + 6 hasar cizimi; aralik 27-30): h14t ve h03
 - [N335 son] Uretim tek sayi: 24 (18 harita + 6 hasar cizimi; aralik 21-25); paketsiz 5 harita 0 (E resim var, avlu satiri yok); h13t/h13d E olmadigi icin 2 uretim kalir (dusurmek G11 bandini kabul etmek demek). Varsayilan: dusurme.
 - [N335 kaide] Tek sayi 25 (18 harita + 6 hasar + 1 lav kaide parcasi h09d). h01d/h02d/h10d/h16t kaide kaynaklari inceleyen onayli (N220 N236 N283).
 - [N335] h13t/h13d: 54 br bos bant (21:9 bandi) kabul edilirse 2 uretim duser (KULLANICIYA SABAH SORULACAK; varsayilan: dusurme).
+- KARAR (calisan, kol D): h08t 13 yuva | orta 10 tohum 6/10 -> 5/10, kale %42 -> %30; zor degismedi
+- KARAR (calisan, kol D): h99t 13 kule + 2 maden yuvasi | usta 10 tohum 23,7 -> 21,4 dalga (-%9,7, olcut icinde); zor degismedi

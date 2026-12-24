@@ -11080,7 +11080,7 @@ function kozPlan(devam) {
 }
 function kozDosyalari(devam) {
   let pl = kozPlan(devam);
-  return pl ? [pl.kale, ...pl.kule, pl.hale, pl.isabet].filter(Boolean) : [];
+  return pl ? [pl.kale, pl.kale && zt[n337Dik(pl.kale)] && n337Dik(pl.kale), ...pl.kule, pl.hale, pl.isabet].filter(Boolean) : [];
 }
 function savasDosyalari(e, t, devam) {
   return [...bolumSayfalari(e, t), ...Object.keys(EFX).filter((k) => !EFX_SARTLI.has(k)), ...kuleOnYuk(e), ...kozDosyalari(devam), ...Object.keys(zt).filter((k) => SAVAS_YALNIZ.test(k) && !(!devam && KULE_GECIKMELI.test(k)) && !(/^kale_buyuk_(gece|kis|firtina)$/.test(k) && k !== "kale_buyuk_" + kaleHavasi(e.tablo ? e : { ...e, tablo: tabloBul(e) })))];
@@ -13920,6 +13920,7 @@ if (AVLUTAKIM.kip !== "0")
     kale_dik_hasar: "assets/kale_dik_hasar.webp",
     kale_dik_kis_hafif: "assets/kale_dik_kis_hafif.webp",
     kale_dik_kis_hasar: "assets/kale_dik_kis_hasar.webp",
+    kale_dik_kizilay: "assets/kale_dik_kizilay.webp",
     tablo_stage10_tam_t: "assets/tablo_stage10_tam_t.webp",
     tablo_stage10_donus_t: "assets/tablo_stage10_donus_t.webp",
     tablo_stage10_donus_sancak: "assets/tablo_stage10_donus_sancak.webp",
@@ -13977,10 +13978,21 @@ Object.assign(zt, {
   kaide_firtina: "assets/kaide_firtina.webp",
   kaide_mor: "assets/kaide_mor.webp",
 });
+// N338 (goz h05d): firtina/gece hasar cizimi gelene kadar GECICI (kardaki n325Kar'in karsiligi): gunduz hasar resmi firtina/gece kalesinin tonuna cekilir. Matris iki resimden hesaplandi
+// (hasar_hafif -> hava kalesi, en kucuk kareler + esit kontrast, mesaleler haric); hasar izleri aynen kalir.
+var HASAR_TON = {
+  firtina: [0.657, -0.038, 0.094, 0, -20.6, -0.227, 1.033, 0.087, 0, -15.9, -0.445, 0.906, 0.494, 0, -21, 0, 0, 0, 1, 0],
+  gece: [1.303, -0.903, 0.04, 0, -22.6, -0.009, 0.738, 0.087, 0, -22.6, -0.528, 1.001, 0.935, 0, -28.2, 0, 0, 0, 1, 0],
+};
+function hasarTonu(sahne) {
+  let m = HASAR_TON[kaleHavasi(sahne.stage)];
+  return m && sahne.n325 && sahne.castle?.preFX && sahne.castle.texture.key.startsWith("kale_buyuk_hasar") ? m : null;
+}
 // bu bolumde kullanilacak uc doku adi (havaya gore; yoksa normal; o da yoksa null)
 // N337 (goz h12t Z1): koprunun sag on diregi + sag korkulugu kale resminin icinde ve kale birimlerin arkasinda: kopruden gecen birim diregin ustune biniyordu. Ayni pikseller (araclar/n337_direk.py)
-// on surla ayni derinlikte bir kez daha cizilir. Doku adi kalenin o anki dokusundan; giyilmis kale gorunumunde (baska siluet) parca yok.
+// on surla ayni derinlikte bir kez daha cizilir. Doku adi kalenin o anki dokusundan; baska siluetli bir gorunum gelirse parca cizilmez.
 function n337Dik(kale, hava) {
+  if (kale === "kale_kizilay") return "kale_dik_kizilay"; // giyilmis Kizil Ay kalesi (tek kale gorunumu)
   if (!/^kale_buyuk(_gece|_kis|_firtina|_hasar|_hasar_hafif)?$/.test(kale)) return null;
   let q = kale.slice(10);
   return "kale_dik" + (hava === "kale_buyuk_kis" && q.startsWith("_hasar") ? (q === "_hasar" ? "_kis_hasar" : "_kis_hafif") : q);
@@ -14241,7 +14253,7 @@ var TABLO = {
     y0: 160,
     paths: [[b(-420, 339), b(-335, 359), b(-266, 380), b(-212, 386), b(-159, 386), b(-105, 390), b(-51, 394), b(2, 401), b(56, 416), b(109, 426), b(162, 428), b(215, 430), b(269, 442), b(322, 458), b(376, 480), b(430, 497), b(482, 505), b(535, 522), b(589, 549), b(642, 576), b(696, 594), b(749, 611), b(802, 624), b(855, 621), b(909, 617), b(962, 614), b(1015, 614), b(1068, 614), b(1121, 614), b(1175, 614), b(1229, 614), b(1282, 613), b(1334, 606), b(1408, 610)], [b(-420, 833), b(-335, 852), b(-266, 867), b(-212, 879), b(-159, 895), b(-105, 908), b(-51, 921), b(1, 930), b(54, 932), b(108, 925), b(161, 905), b(215, 884), b(269, 872), b(322, 863), b(376, 858), b(429, 850), b(481, 831), b(535, 796), b(589, 750), b(642, 707), b(696, 677), b(749, 652), b(802, 626), b(855, 621), b(909, 617), b(962, 614), b(1015, 614), b(1068, 614), b(1121, 614), b(1175, 614), b(1229, 614), b(1282, 613), b(1334, 606), b(1408, 610)]],
     alan: [84, 995],
-    spots: [b(460, 640), b(764, 436), b(954, 727), b(1058, 457), b(750, 811), b(200, 600), b(572, 910), b(1233, 723), b(1222, 352), b(576, 344)],
+    spots: [b(460, 640), b(764, 436), b(954, 727), b(1058, 457), b(750, 811), b(200, 600), b(572, 910), b(1233, 723), b(1222, 352), b(576, 344), b(1086, 850), b(1350, 850), b(1540, 740)],
     zor: 0.75,
     castle: b(1408, 610),
     ankraj: b(1408, 610),
@@ -14641,16 +14653,16 @@ var TABLO = {
     sh: 1024,
     y0: 160,
     paths: [[b(-420, 435), b(-335, 428), b(-266, 425), b(-212, 419), b(-159, 410), b(-105, 400), b(-51, 390), b(2, 380), b(55, 374), b(108, 375), b(161, 380), b(215, 390), b(269, 403), b(322, 407), b(376, 407), b(429, 407), b(482, 412), b(535, 417), b(589, 426), b(642, 435), b(696, 437), b(750, 438), b(803, 438), b(857, 438), b(911, 438), b(964, 438), b(1018, 438), b(1072, 443), b(1122, 471), b(1152, 522), b(1162, 575), b(1171, 628), b(1175, 681), b(1176, 732), b(1202, 749), b(1255, 744), b(1309, 737), b(1386, 707)], [b(-420, 882), b(-335, 886), b(-298, 887), b(-254, 888), b(-201, 891), b(-147, 899), b(-93, 902), b(-41, 902), b(12, 898), b(66, 891), b(119, 887), b(173, 877), b(227, 866), b(280, 857), b(334, 852), b(388, 852), b(441, 852), b(495, 849), b(548, 838), b(602, 823), b(654, 812), b(707, 812), b(761, 809), b(815, 804), b(868, 802), b(922, 794), b(976, 782), b(1029, 769), b(1083, 758), b(1137, 756), b(1189, 750), b(1242, 745), b(1296, 740), b(1386, 707)]],
-    alan: [272, 1056],
-    spots: [b(138, 707), b(262, 534), b(388, 655), b(488, 949), b(640, 652), b(774, 935), b(880, 650), b(1014, 971), b(1194, 863), b(738, 532), b(984, 536)],
-    mines: [3, 7],
+    alan: [272, 1135],
+    spots: [b(138, 707), b(262, 534), b(388, 655), b(488, 949), b(640, 652), b(774, 935), b(880, 650), b(1014, 971), b(1194, 863), b(738, 532), b(984, 536), b(246, 970), b(654, 1050), b(1302, 1030), b(1494, 950)],
+    mines: [13, 14],
     castle: b(1386, 707),
     ankraj: b(1386, 707),
     kale: 440,
     canli: { zemin: [600, 1010] },
     ex: 213,
     ey: 142,
-    kaide: { acik: 1, tint: 0xc4b2ac },
+    kaide: { acik: 1, tint: 0xb2a8b6 },
     takim: { acik: 1, x: 1386, y: 707, g: 760, ust: 1, eski: [], kahraman: { x: 1310, y: 738 } },
   },
   harita_kizilay_tam: {
@@ -14710,7 +14722,7 @@ var TABLO = {
     sw: 1536,
     sh: 1024,
     y0: 160,
-    paths: [[b(-420, 213), b(-335, 225), b(-266, 235), b(-212, 244), b(-159, 250), b(-105, 255), b(-52, 257), b(0, 262), b(54, 276), b(108, 295), b(161, 325), b(211, 372), b(259, 408), b(313, 431), b(366, 465), b(419, 513), b(471, 560), b(524, 596), b(577, 610), b(631, 613), b(684, 620), b(737, 626), b(790, 634), b(844, 640), b(897, 648), b(951, 656), b(1004, 663), b(1056, 670), b(1110, 679), b(1163, 683), b(1216, 689), b(1269, 695), b(1363, 707)], [b(-420, 1211), b(-335, 1192), b(-281, 1180), b(-237, 1171), b(-183, 1159), b(-130, 1139), b(-77, 1118), b(-24, 1097), b(29, 1073), b(83, 1040), b(137, 1011), b(190, 980), b(244, 949), b(296, 921), b(349, 881), b(402, 829), b(452, 779), b(504, 740), b(542, 692), b(537, 639), b(530, 605), b(571, 609), b(625, 612), b(679, 620), b(731, 626), b(784, 633), b(838, 640), b(891, 648), b(945, 655), b(998, 662), b(1051, 669), b(1104, 678), b(1158, 683), b(1210, 688), b(1263, 694), b(1363, 707)], [b(396, 60), b(400, 115), b(406, 168), b(398, 210), b(427, 264), b(467, 317), b(496, 370), b(521, 422), b(524, 474), b(524, 528), b(526, 580), b(559, 608), b(612, 611), b(665, 618), b(718, 624), b(771, 631), b(824, 638), b(878, 646), b(932, 653), b(985, 661), b(1038, 667), b(1091, 676), b(1144, 682), b(1197, 686), b(1250, 693), b(1363, 707)]],
+    paths: [[b(-420, 213), b(-335, 225), b(-266, 235), b(-212, 244), b(-159, 250), b(-105, 255), b(-52, 257), b(0, 262), b(54, 276), b(108, 295), b(161, 325), b(211, 372), b(259, 408), b(313, 431), b(366, 465), b(419, 513), b(471, 560), b(524, 596), b(577, 610), b(631, 613), b(684, 620), b(737, 626), b(790, 634), b(844, 640), b(897, 648), b(951, 656), b(1004, 663), b(1056, 670), b(1110, 679), b(1163, 683), b(1216, 689), b(1269, 695), b(1363, 707)], [b(-420, 1211), b(-335, 1192), b(-281, 1180), b(-237, 1171), b(-183, 1159), b(-130, 1139), b(-77, 1118), b(-24, 1097), b(29, 1073), b(83, 1040), b(137, 1011), b(190, 980), b(244, 949), b(296, 921), b(356, 888), b(412, 838), b(452, 779), b(504, 740), b(542, 692), b(537, 639), b(530, 605), b(571, 609), b(625, 612), b(679, 620), b(731, 626), b(784, 633), b(838, 640), b(891, 648), b(945, 655), b(998, 662), b(1051, 669), b(1104, 678), b(1158, 683), b(1210, 688), b(1263, 694), b(1363, 707)], [b(396, 60), b(400, 115), b(406, 168), b(398, 210), b(427, 264), b(467, 317), b(496, 370), b(521, 422), b(524, 474), b(524, 528), b(526, 580), b(559, 608), b(612, 611), b(665, 618), b(718, 624), b(771, 631), b(824, 638), b(878, 646), b(932, 653), b(985, 661), b(1038, 667), b(1091, 676), b(1144, 682), b(1197, 686), b(1250, 693), b(1363, 707)]],
     alan: [144, 1079],
     exHedef: 80, // N186: planlanan yan genişletme (mantıksal px); render DEĞİŞMEZ, ex genişletilmiş görselle yazılır
     spots: [b(230, 520), b(362, 636), b(950, 900), b(697, 404), b(865, 498), b(1120, 500), b(858, 766), b(1110, 790), b(588, 852), b(1390, 994)],
@@ -21163,7 +21175,7 @@ class ws {
             ? 16762522
             : 16777215;
     let beyaz = !t.frozen && this.hitFlash > 0.1;
-    if (this.body) beyaz ? (this.body.displayHeight > 150 ? this.body.setTintFill(16770764, 16770764, 11897702, 11897702) : this.body.setTintFill(16774368)) : this.body.setTint(o === 16777215 ? this.baseTint : o);
+    if (this.body) beyaz ? this.body.setTintFill(15912344, 15912344, 8014384, 8014384) : this.body.setTint(o === 16777215 ? this.baseTint : o);
     this.kontur && this.n291Esle();
     if ((this.legs.forEach((l) => (beyaz ? l.setTintFill(16774368) : l.setTint(o))), this.eliteRing))
       this.eliteRing.setAlpha(0.6 + Math.sin(this.walkT * 0.7) * 0.3);
@@ -21172,7 +21184,7 @@ class ws {
     let e = this.walkAnim?.replace(/_yuru$/, "_olum");
     if (!e || !Q(e) || !this.body) return !1;
     let t = this.body;
-    (be(t, e, this.animFit, this.animScale), t.setTint(this.baseTint), this.eliteRing?.setVisible(!1));
+    (be(t, e, this.animFit, this.animScale), t.setTint(this.baseTint), this.eliteRing?.setVisible(!1), this.kontur && this.n291Esle());
     let s = this.scene,
       a = this.view;
     a.setDepth(s.onsurDerinlik(this.x, this.y - 40));
@@ -21183,7 +21195,8 @@ class ws {
         targets: r,
         f: i - 0.001,
         duration: 1000,
-        onUpdate: () => t.setFrame(Math.floor(r.f)),
+        // N338: kontur da olum karesini izler; izlemezse son yuruyus karesinde donup cesedin arkasinda kara siluet kaliyordu
+        onUpdate: () => (t.setFrame(Math.floor(r.f)), this.kontur && this.n291Esle()),
         onComplete: () => {
           s.tweens.add({ targets: a, alpha: 0, delay: 1400, duration: 700, onComplete: () => this.destroy() });
         },
@@ -24342,6 +24355,9 @@ class Rs extends Phaser.Scene {
       if (this.kozPl?.kale && this.textures.exists(this.kozPl.kale)) this.kaleHava = this.kozPl.kale;
       this.castle = this.add.image(F.x, F.y, this.kaleHava).setOrigin(KF[0], KF[1]).setFlipX(ayna);
       this.n325 = null;
+      // N338: onceki savasin kale boyu kaydi avlusuz haritaya tasinmasin (sahne nesnesi yeniden kullaniliyor: bolum 11'den sonra 13'te kale 549 yerine 795 birimdi)
+      this.n278AV = null;
+      this.n278TepePay = undefined;
       if (TK) {
         let [arka, on, dir] = TK.map((k) => this.add.image(F.x, F.y, k).setFlipX(ayna));
         this.n325 = { arka, on, dir, F, KF, ayna, son: Math.hypot(D.x - F.x, D.y - F.y) * 0.15 };
@@ -25988,6 +26004,7 @@ class Rs extends Phaser.Scene {
       KF = A.KF,
       k = G / A.G0;
     this.castle.setScale(G / this.castle.width).setDepth(F.y - G * 0.55);
+    this.castle.kokSx = this.castle.kokSy = undefined; // ekran boyu degisince darbe sarsintisi eski olcege donmesin
     this.n325Olcek(G);
     if (this.kaleGolge && A.GL) this.kaleGolge.setPosition(F.x + (0.5 - KF[0] + A.GL.dx) * G, F.y + (0.84 - KF[1] + A.GL.dy) * G).setDisplaySize(G * 1.15, G * 0.42).setDepth(this.castle.depth - 1);
     if (this.kozHale) this.kozHale.setScale(this.kozHale.scale * (G / (A.Gs || A.G0)));
@@ -26006,6 +26023,12 @@ class Rs extends Phaser.Scene {
   }
   // N334 (goz h10d): karli hasar cizimi gelene kadar GECICI: avlu takiminda hasarli kalenin ustune ayni kaliptaki karli kale yari saydam biner (kahverengi kale beyaz avluda kopuk duruyordu)
   n325Kar() {
+    let ton = hasarTonu(this);
+    for (let q of [this.castle, this.n325?.dik]) {
+      if (!q?.preFX) continue;
+      if (ton && !q.hasarRenk) (q.hasarRenk = q.preFX.addColorMatrix()).set(ton);
+      if (q.hasarRenk) q.hasarRenk.active = !!ton;
+    }
     let k = this.castle,
       kar = !!this.n325 && this.kaleHava === "kale_buyuk_kis",
       agir = kar && k.texture.key === "kale_buyuk_hasar" && !!k.preFX, // agir hasarda siluet farkli (yikik kuleler): bindirme saglam mazgal izi birakir; onun yerine kalenin kendi rengi soguk/acik
@@ -26039,10 +26062,11 @@ class Rs extends Phaser.Scene {
     if (!this.kaleSprite) return;
     let hv = kaleHavasi(this.stage),
       k = this.castle.texture.key;
-    let c0 = hv && !k.endsWith("_" + hv) ? ({ gece: 9478336, kis: 14214384, firtina: 10135712 }[hv] ?? 16777215) : 16777215,
+    let c0 = hv && !k.endsWith("_" + hv) && !hasarTonu(this) ? ({ gece: 9478336, kis: 14214384, firtina: 10135712 }[hv] ?? 16777215) : 16777215,
       // N202: TABLO.kaleTint (isteğe bağlı) kale sprite'ını tablonun kendi ışığına oturtur (araclar/kale_tint.py); yoksa bugünkü görünüm. Düzlük (kale_zemin) hariç.
       kt = k.startsWith("kale_zemin") ? this.stage?.tablo?.zeminTint : this.stage?.tablo?.kaleTint; // N208: zeminTint (isteğe bağlı) kale düzlüğünü (parlak elips) tablo ışığına çeker
     if (kt != null && kt !== 16777215) c0 = (Math.round((((c0 >> 16) & 255) * ((kt >> 16) & 255)) / 255) << 16) | (Math.round((((c0 >> 8) & 255) * ((kt >> 8) & 255)) / 255) << 8) | Math.round(((c0 & 255) * (kt & 255)) / 255);
+    this.castle.anaTint = c0; // darbe nabzi (kaleSars) sahne tonunun ustune biner
     if (c0 !== 16777215) this.castle.setTint(c0);
     else this.castle.clearTint();
     // N272: TABLO.kaleIsik {doy, kontrast}: tint yalniz karartir; doygunluk/kontrast kale sprite'ina renk matrisiyle (preFX, yoksa atlanir) sahne isigina cekilir (n271_isik.py onerisi)
@@ -26084,10 +26108,12 @@ class Rs extends Phaser.Scene {
       duration: 300,
       ease: "Sine.Out",
       onUpdate: () => {
+        // N338: nabiz kalenin sahne tonuyla (TABLO.kaleTint, hava) carpilir; yoksa kale her darbede ham rengine donuyordu (h05d yesil, h99t gri)
         let v = c.t,
-          r = 255,
-          gg = Math.round(178 + 77 * v),
-          bb = Math.round(160 + 95 * v);
+          a = k.anaTint ?? 16777215,
+          r = (a >> 16) & 255,
+          gg = Math.round((((a >> 8) & 255) * (178 + 77 * v)) / 255),
+          bb = Math.round(((a & 255) * (160 + 95 * v)) / 255);
         k.setTint((r << 16) | (gg << 8) | bb);
       },
       onComplete: () => (k.clearTint(), this.kaleTint()),
@@ -27016,11 +27042,15 @@ class Rs extends Phaser.Scene {
         s.barKay = (s.barKay ?? hedef) + (hedef - (s.barKay ?? hedef)) * Math.min(1, dt * 10);
         a += s.barKay;
       }
-      if (s.hp < s.maxHp || s.elite || s.shieldHp > 0)
+      let cubuklu = s.hp < s.maxHp || s.elite || s.shieldHp > 0,
+        rozet = [];
+      if (cubuklu)
         t(s.x, a, s.boss ? 130 : 90, s.hp / s.maxHp, s.boss ? 15228448 : s.elite ? 11027210 : 13379634, s.shieldHp / s.maxHp, s, tur);
-      let i = s.x - 26,
-        r = a - 17,
-        n = (o, k) => {
+      // N338 (goz h05d hafif 1): rozetler dusmanin ustunde ortali; cubuk cizilmiyorsa cubugun yerine, basin hemen ustune iner (bosta ucmasin)
+      let i = s.x,
+        r = cubuklu ? a - 17 : a + (s.def.id === "wolf" ? 26 : 12), // kosan kurt ayakta boyundan alcak (84 yerine 67 birim)
+        n = (o, k) => rozet.push([o, k]),
+        ciz = ([o, k]) => {
           // durum rozeti (görsel varsa), yoksa renkli nokta
           if (M(k)) {
             let im = this.durumHavuz[this.durumN] ?? (this.durumHavuz[this.durumN] = this.add.image(0, 0, k).setDepth(4501));
@@ -27033,6 +27063,8 @@ class Rs extends Phaser.Scene {
       if (s.status.stunned) n(16771174, "sv_durum_sersem");
       if (s.status.blindT > 0) n(3814736, "sv_durum_kor");
       if (this.combat.shieldAuraFactor(s) < 1) n(13156528, "sv_durum_kalkan");
+      i -= (rozet.length - 1) * (rozet.length && M(rozet[0][1]) ? 13 : 9);
+      rozet.forEach(ciz);
     }
     for (let k = this.durumN; k < this.durumHavuz.length; k++) this.durumHavuz[k].setVisible(!1);
     for (let s of this.allFighters()) {

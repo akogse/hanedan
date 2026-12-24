@@ -22,7 +22,7 @@ try:
             elif kip == 'olum':
                 pg.evaluate(KULE); pg.wait_for_timeout(3500); pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle');b.towers.forEach(t=>t&&(t.update=()=>{}))}")
                 r['dusman'] = pg.evaluate("""()=>{const b=window.__game.scene.getScene('Battle'),T=Object.keys(Te).filter(i=>!Te[i].boss&&!Te[i].flying&&!Te[i].sampiyon),P=b.paths[0];window.__D=[];[20,90,160,240,330,430,540,900,1300].forEach((s,i)=>{const d=b.spawnEnemy(T[(i*3)%T.length],0,null,0,P.length-s,null);d.speed=0;d.hp=d.maxHp*.6;window.__D.push(d)});return window.__D.map(d=>[Math.round(d.x),Math.round(d.y)])}""")
-                pg.wait_for_timeout(800); K('0sira'); pg.evaluate("()=>[0,2,4].forEach(i=>window.__D[i].die())")
+                pg.wait_for_timeout(800); K('0sira'); pg.evaluate("()=>[0,2,4].forEach(i=>window.__game.scene.getScene('Battle').combat.tickDamage(window.__D[i],1e9,'x'))")
                 for n in range(5): pg.wait_for_timeout(180); K('olum%d' % n)
                 r['derinlik'] = pg.evaluate("()=>window.__D.map(d=>[d.alive,d.view?.depth])")
             else:
