@@ -4,12 +4,12 @@
  "maddeler": {
   "1": {
    "ad": "plakalar (N280)",
-   "durum": "YESIL",
-   "neden": "plaka 12, kapsama min %9.3 ort %19.5, korumasiz 0, yigilma 0; bilgi: yedekli/ortusen aday [2, 3, 5, 6, 7, 8, 11, 12] (kirmizi sayilmaz)",
+   "durum": "KIRMIZI",
+   "neden": "korumasiz yol parcasi (-90,982)->(168,969): 352 br, ekran ici ~229 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); menzil disi/yola uzak yuva [10]; gereksiz (dusuk kapsama/yol disi) [10]; bilgi: yedekli/ortusen aday [2, 5, 6, 7, 8, 11, 12] (kirmizi sayilmaz)",
    "olcum": {
     "yuva": 12,
-    "kapsama_min": 9.3,
-    "kapsama_ort": 19.5
+    "kapsama_min": 0.0,
+    "kapsama_ort": 18.1
    }
   },
   "2": {

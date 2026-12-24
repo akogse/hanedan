@@ -4,3 +4,4 @@
 - h08t/h11d/h16d plaka-kural ihlalleri tool ile cozulemedi: istisna/paragraf yolu secildi (varsayilan).
 KARAR (calisan): h99 ust sira 6 yuva cikarildi (24 -> 11), neden: 1050x450/844x390 bant tasmasi; alternatif dikey E: sabah inceleyen
 KARAR (calisan): h11t paketi ORIGINAL tablo_stage11_tam uzerinden (avlusuz, bos duz zemin) hazirlandi; boyali (E v1) kok degil: n303 madde 7 SIFT kok KIRMIZI, madde 1 korumasiz 364 br (istisna), madde 4 dE 32.3; sabah inceleyen: boyali taban mi orijinal mi
+KARAR (calisan, N335): plaka cizdiren istem kalibi KALDIRILDI: n318_paket sablonu 'TOWER SPOTS: NO PLATES' (isaretli yerlerde yalniz duz acik zemin, plaka/kaide cizme, tas/kemik/ates vb. elipse giriyorsa ayni zeminle ort); h12t h16d h05d h08d bu kalipla yeniden uretildi, plaka konumlari DEGISMEDI (kaide kodda). h08d alt kol yolu boyali yola hizalandi (x<=720 px olculerek), job 3 '(900,630)' -> '(880,610)'.
