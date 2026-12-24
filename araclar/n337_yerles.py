@@ -47,7 +47,7 @@ if __name__ == '__main__':
         denetle(h, d)
         if '--yaz' not in sys.argv: continue
         i = s.index('  harita_%s: {\n' % d['key']); j = s.index('\n  },\n', i) + 1; t = s[i:j]; v = satir(d)
-        v.update(img='"tablo_%s_e"' % d['key'], ex='213', ey='142', kaide='{ acik: 1, tint: %s }' % d['kaide'], takim='{ acik: 1, x: %g, y: %g, g: %g, eski: [], kahraman: { x: %g, y: %g } }' % (*d['F'], d['G'], *d['kahraman']), canli=d['canli'], seritYok='true', **d.get('ek', {}))
+        v.update(img='"tablo_%s_e"' % d['key'], ex='213', ey='142', kaide='{ acik: 1, tint: %s }' % d['kaide'], takim='{ acik: 1, x: %g, y: %g, g: %g, ust: 1, eski: [], kahraman: { x: %g, y: %g } }' % (*d['F'], d['G'], *d['kahraman']), canli=d['canli'], seritYok='true', **d.get('ek', {}))
         for k, w in v.items():
             t, n = re.subn(r'(?m)^    %s: .*$' % k, lambda m: '    %s: %s,' % (k, w), t, count=1)
             if not n: t = t.rstrip('\n') + '\n    %s: %s,\n' % (k, w)

@@ -13822,6 +13822,13 @@ var DUNYA_G = { sw: 1536, sh: 1024, cw: 1180, ch: 664, y: 210, x: [356, 0] },
 // N299: kale boyu HARITA BASINA SABIT (TABLO.avlu.kaleG = bugunku avluya SIGAN deger min(G_sabit, G_max); kaleGSabit = en dar gorunum 1050x450 G_hedef, yeni avlu resmi gelince kaleG = kaleGSabit tek satir); bu fonksiyon yalniz GUVENLIK KISKACI: G = min(kaleG, mevcut ekran siniri). ?kale_sabit=0 eski kaleMax ust siniri.
 var N291 = { kapali: new URLSearchParams(location.search).get("dusman_oku") === "0", alfa: +(new URLSearchParams(location.search).get("do_a") || 0.9), dy: +(new URLSearchParams(location.search).get("do_y") || 4) };
 var N278 = { kaleSabitKapali: new URLSearchParams(location.search).get("kale_sabit") === "0", g11Kapali: new URLSearchParams(location.search).get("g11kilit") === "0", kapali: new URLSearchParams(location.search).get("kale_dyn") === "0", seritEski: new URLSearchParams(location.search).has("serit_eski") };
+// N337 (goz h12t H1/H2): TABLO.takim.ust = 1: ust HUD dizisi 1584'te biter (duraklat dugmesi); kale bayragi onun saginda kaliyorsa kale ekranin ustune kadar buyur (G yine TABLO.takim.g'yi asmaz),
+// bayrak hiz dugmesinin "1x" etiketinin altina denk geliyorsa birkac px kisalir. 0.6 / 0.884 = kale resminin en ust %14'unun sol/sag siniri (4 hava).
+function n337Ust(olc, F, KF, z, vx) {
+  const x = (q, o) => (F.x + (o - KF[0]) * q.G - vx) * z, b = olc(4), r = olc(MENU_UST);
+  if (x(b, 0.6) > 1600) return b;
+  return x(r, 0.6) < 1450 && x(r, 0.884) > 1370 ? olc(MENU_UST + 14) : r;
+}
 function n278KaleOlcek(F, KF, W, H, z, vx, vy, MU, MA, canvasH, kmin, kmax, BBT) {
   // kale sprite opak sinir kutusu (bayrak dahil, 4 hava varyantinin birlesimi), 1200 tuvale oranli
   const BB = BBT ?? [0.0333, 0.0258, 0.9942, 0.96], pay = (8 * H) / canvasH, sx = (F.x - vx) * z, sy = (F.y - vy) * z;
@@ -14226,7 +14233,7 @@ var TABLO = {
     ex: 213,
     ey: 142,
     kaide: { acik: 1, tint: 0xc4aa98 },
-    takim: { acik: 1, x: 1408, y: 610, g: 780, eski: [], kahraman: { x: 1345, y: 628 } },
+    takim: { acik: 1, x: 1408, y: 610, g: 780, ust: 1, eski: [], kahraman: { x: 1345, y: 628 } },
     seritYok: true,
     kaleTint: 0xf2cbb4,
     kaleIsik: { doy: -0.12, kontrast: 0.04 },
@@ -14291,7 +14298,7 @@ var TABLO = {
     ex: 213,
     ey: 142,
     kaide: { acik: 1, tint: 0xbdb0c6 },
-    takim: { acik: 1, x: 1443, y: 606, g: 795, eski: [], kahraman: { x: 1370, y: 588 } },
+    takim: { acik: 1, x: 1443, y: 606, g: 795, ust: 1, eski: [], kahraman: { x: 1370, y: 588 } },
     seritYok: true,
     kaleTint: 0xe8c2f0,
     kaleIsik: { doy: -0.3, kontrast: 0 },
@@ -14628,7 +14635,7 @@ var TABLO = {
     ex: 213,
     ey: 142,
     kaide: { acik: 1, tint: 0xc4b2ac },
-    takim: { acik: 1, x: 1386, y: 707, g: 760, eski: [], kahraman: { x: 1310, y: 738 } },
+    takim: { acik: 1, x: 1386, y: 707, g: 760, ust: 1, eski: [], kahraman: { x: 1310, y: 738 } },
   },
   harita_kizilay_tam: {
     img: "tablo_kizilay_tam",
@@ -14690,13 +14697,13 @@ var TABLO = {
     paths: [[b(-420, 213), b(-335, 225), b(-266, 235), b(-212, 244), b(-159, 250), b(-105, 255), b(-52, 257), b(0, 262), b(54, 276), b(108, 295), b(161, 325), b(211, 372), b(259, 408), b(313, 431), b(366, 465), b(419, 513), b(471, 560), b(524, 596), b(577, 610), b(631, 613), b(684, 620), b(737, 626), b(790, 634), b(844, 640), b(897, 648), b(951, 656), b(1004, 663), b(1056, 670), b(1110, 679), b(1163, 683), b(1216, 689), b(1269, 695), b(1363, 707)], [b(-420, 1211), b(-335, 1192), b(-281, 1180), b(-237, 1171), b(-183, 1159), b(-130, 1139), b(-77, 1118), b(-24, 1097), b(29, 1073), b(83, 1040), b(137, 1011), b(190, 980), b(244, 949), b(296, 921), b(349, 881), b(402, 829), b(452, 779), b(504, 740), b(542, 692), b(537, 639), b(530, 605), b(571, 609), b(625, 612), b(679, 620), b(731, 626), b(784, 633), b(838, 640), b(891, 648), b(945, 655), b(998, 662), b(1051, 669), b(1104, 678), b(1158, 683), b(1210, 688), b(1263, 694), b(1363, 707)], [b(396, 60), b(400, 115), b(406, 168), b(398, 210), b(427, 264), b(467, 317), b(496, 370), b(521, 422), b(524, 474), b(524, 528), b(526, 580), b(559, 608), b(612, 611), b(665, 618), b(718, 624), b(771, 631), b(824, 638), b(878, 646), b(932, 653), b(985, 661), b(1038, 667), b(1091, 676), b(1144, 682), b(1197, 686), b(1250, 693), b(1363, 707)]],
     alan: [144, 1063],
     exHedef: 80, // N186: planlanan yan genişletme (mantıksal px); render DEĞİŞMEZ, ex genişletilmiş görselle yazılır
-    spots: [b(230, 520), b(362, 636), b(950, 900), b(697, 404), b(865, 498), b(1120, 500), b(858, 766), b(1110, 790), b(588, 852), b(1316, 978)],
+    spots: [b(230, 520), b(362, 636), b(950, 900), b(697, 404), b(865, 498), b(1120, 500), b(858, 766), b(1110, 790), b(588, 852), b(1386, 978)],
     castle: b(1363, 707),
     ankraj: b(1363, 707),
     canli: { zemin: [600, 1010] },
     // N335 DENEME (?avlutakim=1&kaide=1; varsayilan KAPALI): bugunku resim, uretilecek genis resimdeki olcekle (1,875 birim/px) serilir; yuva/yol/F = kol A h12t_onhazirlik (n318/yol_duzeni_h12t.json)
     kaide: { acik: 1, tint: 0xd0bfa0 },
-    takim: { acik: 1, x: 1363, y: 707, g: 840, eski: [], kahraman: { x: 1300, y: 712 } },
+    takim: { acik: 1, x: 1363, y: 707, g: 840, ust: 1, eski: [], kahraman: { x: 1300, y: 712 } },
     ex: 213,
     ey: 142,
     seritYok: true,
@@ -24329,7 +24336,7 @@ class Rs extends Phaser.Scene {
       (this.castle.setScale(G / this.castle.width).setDepth(F.y - G * 0.55), (this.castleInBg = !1), (this.kaleSprite = !0), this.kaleTint());
       this.kozHaleKur(F, KF, G, ayna);
       if (AV) this.n278AV = { F, KF, G0: G, kmin: AV.kaleMin, kmax: (!N278.kaleSabitKapali && AV.kaleG) || AV.kaleMax, GL: AV.golge };
-      if (TK) ((this.n278AV = { F, KF, G0: G, kmin: null, kmax: G, GL: null, BB: ayna ? [1 - AVLUTAKIM.BB[2], AVLUTAKIM.BB[1], 1 - AVLUTAKIM.BB[0], AVLUTAKIM.BB[3]] : AVLUTAKIM.BB }), this.n325Olcek(G));
+      if (TK) ((this.n278AV = { F, KF, G0: G, kmin: null, kmax: G, GL: null, ust: !ayna && !!TB.takim?.ust, BB: ayna ? [1 - AVLUTAKIM.BB[2], AVLUTAKIM.BB[1], 1 - AVLUTAKIM.BB[0], AVLUTAKIM.BB[3]] : AVLUTAKIM.BB }), this.n325Olcek(G));
       // N272: avluda kale ayagina yumusak golge (golge_yumusak, kodla cizim yok): TABLO.avlu.golge = {dx, dy, a}: kale genisligi cinsinden kayma, alfa
       let GL = AV?.golge ?? (TB?.kaleGolge && !N270AVLU.kapali ? TB.kaleGolge : null);
       if (this.n278AV) this.n278AV.GL = GL;   // N278: yeniden olcekte gercek golge ayari (AV.golge yoksa TB.kaleGolge) — onceden A.GL.dx undefined hatasi veriyordu
@@ -24819,12 +24826,14 @@ class Rs extends Phaser.Scene {
     let e = () => {
       if (this.ended) return;
       let t = Math.random() < 0.5,
-        s = 160 + Math.random() * (ue - 420),
+        gok = this.n325 && this.n278AV?.ust, // N337 (goz H6): genis resimli yeni haritada kus yalniz ufuk seridinde ucar (cayirda siyah cizik gibi duruyordu)
+        kv = this.cameras.main.worldView,
+        s = gok ? kv.y + kv.height * (0.12 + 0.1 * Math.random()) : 160 + Math.random() * (ue - 420),
         a = t ? -200 : re + 200,
         i = t ? re + 300 : -300,
         r = 4 + Math.floor(Math.random() * 4),
         n = 11000 + Math.random() * 5000,
-        o = (Math.random() - 0.5) * 260;
+        o = (Math.random() - 0.5) * (gok ? 40 : 260);
       for (let l = 0; l < r; l++) {
         let d = -l * 46 * (t ? 1 : -1) + (Math.random() - 0.5) * 30,
           h = (l % 2 ? 1 : -1) * l * 16,
@@ -24836,7 +24845,7 @@ class Rs extends Phaser.Scene {
           u.lineTo(14, -5),
           u.strokePath(),
           u.setPosition(a + d, s + h));
-        let f = this.add.ellipse(a + d + 60, s + h + 230, 26, 9, 0, 0.16).setDepth(-450);
+        let f = this.add.ellipse(a + d + 60, s + h + 230, 26, 9, 0, gok ? 0 : 0.16).setDepth(-450);
         (((fl) => (this.tweens.add({ targets: [u], x: i + d, y: s + h + o, duration: n, onComplete: () => (fl.remove(), u.destroy()) })))(this.tweens.add({ targets: u, scaleY: 0.35, yoyo: !0, repeat: -1, duration: 240 + l * 25 })), // kuş kanat tween'i kuşla birlikte kaldırılır (T19)
           this.tweens.add({
             targets: [f],
@@ -25923,7 +25932,8 @@ class Rs extends Phaser.Scene {
       H = c.height,
       vx = c.midPoint.x - W / z / 2,
       vy = c.midPoint.y - H / z / 2,
-      r = n278KaleOlcek(A.F, A.KF, W, H, z, vx, vy, MENU_UST, MENU_ALT, this.scale.displaySize?.height || H, A.kmin, A.kmax, A.BB),
+      olc = (mu) => n278KaleOlcek(A.F, A.KF, W, H, z, vx, vy, mu, MENU_ALT, this.scale.displaySize?.height || H, A.kmin, A.kmax, A.BB),
+      r = A.ust ? n337Ust(olc, A.F, A.KF, z, vx) : olc(MENU_UST),
       G = r.G,
       F = A.F,
       KF = A.KF,
