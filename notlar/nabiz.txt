@@ -945,3 +945,4 @@
 24.12 17:59 | GOZ N340: h02t h15t GIDEBILIR; h03t h04d h04t KALIR (istem cumlesi), kol A duzeltiyor. h14t: goz tercihi B (runik daire acik), ama B icin plaka dagilimi daralmali (HUD reddi): KARAR SENDE/KULLANICIDA
 24.12 18:01 | KOL A 1b00f2b0: h03t h04t h04d istem duzeltmeleri yapildi (kisa goz bakisi bekliyor); h02t h15t gidebilir
 24.12 18:02 | GOZ: h03t h04t h04d GIDEBILIR (1b00f2b0). Boylece h02t h03t h04d h04t h15t hazir (h02t/h15t'ye sonradan eklenen 1'er hafif cumle goze bakilmadi). h11t_e kale buyumedi
+24.12 18:02 | KOL D 098160f3: h05d firtina kalesinden perde silindi, GOZE HAZIR (goz cagrildi). kale_buyuk_firtina.ktx2 eskidigi icin kaldirildi (~+4 MB doku): ktx_uret ile yeniden uretilmeli, sirada
