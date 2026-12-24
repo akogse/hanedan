@@ -4,7 +4,9 @@ import sys, os, json, io
 from playwright.sync_api import sync_playwright
 from PIL import Image
 OUT = sys.argv[1]; PORT = sys.argv[2]; KEYS = sys.argv[3:]
-URL = f"http://127.0.0.1:{PORT}/index.html"
+URL = f"http://127.0.0.1:{PORT}/index.html" + os.environ.get("SIS_QS", "")
+SIS = os.environ.get("SIS") == "1"   # N326: video/sis katmani kenar olcumu (video gorunur - gizli fark goruntusu, kenar gradyani)
+import numpy as np
 SAVE = {"version": 1, "lang": "tr", "identity": "commander", "kingdom": "Kuzeyhan", "hero": "aldric", "ilkKahraman": "aldric", "katilan": ["aldric", "sarya", "velmora", "thorgar"],
         "bestStars": {str(i): 3 for i in range(1, 33)}, "tutorialDone": {k: True for k in ["basics", "burn", "combo", "spell", "hero", "mine", "flying", "branch", "rally", "fusion"]}, "introDone": True, "mapSeen": 40,
         "rehber": {"ilk": 1, "z1": 1, "z2": 1, "z3": 1, "z4": 1, "z8": 1, "hz": 1, "el": 1, "z5": 1, "z6": 1, "z7": 1, "z9": 1}, "sefer": 2, "yildiz3": 1, "seenTowers": [], "perdeGor": {str(i): 1 for i in range(1, 9)}}
@@ -39,9 +41,9 @@ def savas(pg, sid):
     return r
 
 
-KALE = """()=>{const b=window.__game.scene.getScene('Battle'),c=b.cameras.main,k=b.castle,wv=c.worldView;
- const z=c.zoom; const x0=(k.x-k.originX*k.displayWidth-wv.x)*z+c.x, y0=(k.y-k.originY*k.displayHeight-wv.y)*z+c.y;
- return {F:[k.x,k.y],G:k.displayWidth,zoom:z,kutu:[x0,y0,k.displayWidth*z,k.displayHeight*z],plaka:b.stage.buildSpots.length,kule:b.towers.length}}"""
+KALE = """()=>{const b=window.__game.scene.getScene('Battle'),c=b.cameras.main,k=b.castle;
+ const f=b.game.canvas.clientWidth/b.scale.gameSize.width, z=c.zoom*f, o=c.getWorldPoint(0,0), zz=c.zoom; const x0=(k.x-k.originX*k.displayWidth-o.x)*z, y0=(k.y-k.originY*k.displayHeight-o.y)*z;
+ return {F:[k.x,k.y],G:k.displayWidth,zoom:zz,olcek:f,kutu:[x0,y0,k.displayWidth*z,k.displayHeight*z],plaka:b.stage.buildSpots.length,kule:b.towers.length}}"""
 
 os.makedirs(OUT, exist_ok=True)
 R = {}
@@ -60,6 +62,20 @@ with sync_playwright() as p:
                     continue
                 savas(pg, sid)
                 pg.wait_for_timeout(2500)
+                if SIS:
+                    A = np.asarray(Image.open(io.BytesIO(pg.screenshot(type='png'))).convert('RGB')).astype(float)
+                    pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle'); if(b.tabloVideoObj) b.tabloVideoObj.setVisible(false)}")
+                    pg.wait_for_timeout(300)
+                    B = np.asarray(Image.open(io.BytesIO(pg.screenshot(type='png'))).convert('RGB')).astype(float)
+                    D = np.abs(A - B).sum(axis=2)
+                    D[:int(h * 0.12)] = 0; D[int(h * 0.82):] = 0   # ust/alt HUD bandi disarida
+                    for _ in range(2):
+                        D = (D + np.roll(D, 1, 0) + np.roll(D, -1, 0) + np.roll(D, 1, 1) + np.roll(D, -1, 1)) / 5
+                    gy, gx = np.gradient(D); M = np.hypot(gx, gy); my, mx = np.unravel_index(np.argmax(M), M.shape)
+                    r['sis'] = {'video_var': bool(pg.evaluate("()=>!!window.__game.scene.getScene('Battle').tabloVideoObj")), 'fark_ort': round(float(D.mean()), 2), 'fark_maks': round(float(D.max()), 1), 'kenar_maks': round(float(M.max()), 2), 'kenar_yer': [int(mx), int(my)], 'kenar_p99': round(float(np.percentile(M, 99.9)), 2)}
+                    Image.fromarray(np.clip(D * 2, 0, 255).astype('uint8')).save(os.path.join(OUT, ad + '_videofark.jpg'), quality=85)
+                    pg.screenshot(path=os.path.join(OUT, ad + '_bos.jpg'), type='jpeg', quality=85)
+                    r['hata'] = errs[:3]; br.close(); R[ad] = r; json.dump(R, open(os.path.join(OUT, 'kare.json'), 'w'), indent=1); print(ad, json.dumps(r['sis']), flush=True); continue
                 r['bos'] = pg.evaluate(KALE)
                 pg.screenshot(path=os.path.join(OUT, ad + '_bos.jpg'), type='jpeg', quality=85)
                 kb = r['bos']['kutu']

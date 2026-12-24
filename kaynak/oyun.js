@@ -13833,6 +13833,7 @@ function n278KaleOlcek(F, KF, W, H, z, vx, vy, MU, MA, canvasH, kmin, kmax, BBT)
   g = Math.max(200, g);
   return { G: g, bagli, altAsim: kmin != null && g < kmin, tepeEkranY: sy - (KF[1] - BB[1]) * g * z, L };
 }
+var N326 = { sisBulanik: new URLSearchParams(location.search).get("sis_bulanik") !== "0" }; // N326: video maskesi kenari genis yumusatilir (E tuvalde video eski orta alanda: keskin dikdortgen kose gorunmesin); ?sis_bulanik=0 kapatir
 var N270AVLU = { kapali: new URLSearchParams(location.search).get("avlu") === "0", g: +new URLSearchParams(location.search).get("avlu_g") || 0, turEski: new URLSearchParams(location.search).get("tur") === "eski", dy: new URLSearchParams(location.search).has("avlu_dy") ? +new URLSearchParams(location.search).get("avlu_dy") : null, dx: new URLSearchParams(location.search).get("avlu_dx") === null ? null : +new URLSearchParams(location.search).get("avlu_dx"), hava: new URLSearchParams(location.search).get("avlu_hava") };
 // N325/N326: AVLU TAKIMI (?avlutakim=1, varsayilan KAPALI): avlu haritaya boyali degil, kaleyle birlikte konan ayri parca. Arka katman (avlu resminin tamami) -> kale -> on katman
 // (on sur, kopru direginin sagindan baslar) AYNI F (kopru ucu = boyali yolun ucu) ve AYNI G. Tuval 1536x1024; kale resmi pikseli -> tuval: x*0.76+262, y*0.76+14 (notlar/inceleme/n325/sablon.py).
@@ -23975,7 +23976,20 @@ class Rs extends Phaser.Scene {
           vw = gv ? G.w - 2 * vp : re,
           vh = TB.vOy != null ? vw / 1.5 : gv ? G.h - 2 * vpy : TB.sh * k,
           v = this.add.video(vx, vy).setOrigin(0).setDepth(-1019).setVisible(!1),
-          mk = this.make.image({ x: vx, y: vy, key: tv.key, add: !1 }).setOrigin(0).setDisplaySize(vw, vh);
+          mkey = (() => {
+            if (!N326.sisBulanik) return tv.key;
+            let bk = tv.key + "_bulanik";
+            if (!this.textures.exists(bk)) {
+              try {
+                let sr = this.textures.get(tv.key).getSourceImage(),
+                  cv = this.textures.createCanvas(bk, sr.width, sr.height),
+                  cx = cv.getContext();
+                ((cx.filter = "blur(" + Math.max(8, Math.round(sr.width / 45)) + "px)"), cx.drawImage(sr, 0, 0), cv.refresh());
+              } catch (er) {}
+            }
+            return this.textures.exists(bk) ? bk : tv.key;
+          })(),
+          mk = this.make.image({ x: vx, y: vy, key: mkey, add: !1 }).setOrigin(0).setDisplaySize(vw, vh);
         (v.setMask(mk.createBitmapMask()),
           v.on("created", () => v.setDisplaySize(vw, vh).setVisible(!0)),
           v.on("error", () => (v.destroy(), this.tabloCanlandir(TB, G, k))),
