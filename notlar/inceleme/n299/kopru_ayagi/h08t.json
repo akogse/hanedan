@@ -1,20 +1,10 @@
 {
- "harita": "stage8_tam",
- "kopru_ayagi_resim_px": [
-  1215,
-  742
+ "F": [
+  1190,
+  712
  ],
- "tolerans_px": 15,
- "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 27.3; N310 gozle: 600x400: yol dikey iner, saga doner ve (1215,742) civarinda soluyor; TABLO sonu (1212,809) ile 67 px fark",
- "tablo_yol_sonu_px": [
-  1212,
-  809
- ],
- "resim": "assets/tablo_stage8_tam",
- "guven": "dusuk",
- "not": "600x400: yol dikey iner, saga doner ve (1215,742) civarinda soluyor; TABLO sonu (1212,809) ile 67 px fark",
- "olcum_oncesi_px": [
-  1065,
-  697
- ]
+ "sistem": "orijinal 1536 px (tablo gorseli)",
+ "guven": "orta",
+ "not_": "yol cit hattindan sonra acik zemine eriyor; TABLO ankraji (1199,727) ~16px",
+ "kaynak": "n318 statik 2.4x kirpim, boyali asset yok"
 }

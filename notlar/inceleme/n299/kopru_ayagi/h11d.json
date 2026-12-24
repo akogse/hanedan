@@ -1,0 +1,10 @@
+{
+ "F": [
+  1110,
+  748
+ ],
+ "sistem": "orijinal 1536 px (tablo gorseli)",
+ "guven": "dusuk",
+ "not_": "yol sol kenardan (x<1110,y~748) giriyor, net uc yok; ankraj (1231,698) acik zeminde",
+ "kaynak": "n318 statik 2.4x kirpim, boyali asset yok"
+}
