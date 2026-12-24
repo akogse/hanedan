@@ -1,0 +1,113 @@
+{
+ "h14d": {
+  "844x390": [
+   [
+    1,
+    [
+     "container kutu 42% kule 13%"
+    ]
+   ],
+   [
+    3,
+    [
+     "container kutu 16% kule 4%"
+    ]
+   ],
+   [
+    4,
+    [
+     "container kutu 16% kule 3%"
+    ]
+   ],
+   [
+    7,
+    [
+     "container kutu 0% kule 13%"
+    ]
+   ],
+   [
+    8,
+    [
+     "container kutu 34% kule 10%"
+    ]
+   ],
+   [
+    10,
+    [
+     "container kutu 0% kule 28%"
+    ]
+   ]
+  ],
+  "667x375": [
+   [
+    1,
+    [
+     "container kutu 51% kule 17%"
+    ]
+   ],
+   [
+    3,
+    [
+     "container kutu 21% kule 5%"
+    ]
+   ],
+   [
+    4,
+    [
+     "container kutu 21% kule 5%"
+    ]
+   ],
+   [
+    7,
+    [
+     "container kutu 0% kule 16%"
+    ]
+   ],
+   [
+    8,
+    [
+     "container kutu 31% kule 9%"
+    ]
+   ],
+   [
+    10,
+    [
+     "container kutu 0% kule 32%"
+    ]
+   ]
+  ],
+  "1050x450": [
+   [
+    1,
+    [
+     "container kutu 36% kule 11%"
+    ]
+   ],
+   [
+    3,
+    [
+     "container kutu 12% kule 2%"
+    ]
+   ],
+   [
+    4,
+    [
+     "container kutu 12% kule 2%"
+    ]
+   ],
+   [
+    8,
+    [
+     "container kutu 25% kule 16%"
+    ]
+   ],
+   [
+    10,
+    [
+     "hud_kahraman_cercevesi kutu 2% kule 0%",
+     "container kutu 0% kule 24%"
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "h11d": {
+  "844x390": [
+   [
+    6,
+    [
+     "container kutu 0% kule 42%"
+    ]
+   ],
+   [
+    8,
+    [
+     "hud_kaynak_plakasi kutu 0% kule 40%",
+     "container kutu 8% kule 1%"
+    ]
+   ]
+  ],
+  "667x375": [
+   [
+    1,
+    [
+     "container kutu 0% kule 48%"
+    ]
+   ],
+   [
+    6,
+    [
+     "container kutu 5% kule 8%",
+     "yan kenar"
+    ]
+   ],
+   [
+    8,
+    [
+     "container kutu 34% kule 10%"
+    ]
+   ]
+  ],
+  "1050x450": [
+   [
+    6,
+    [
+     "container kutu 0% kule 42%"
+    ]
+   ],
+   [
+    8,
+    [
+     "hud_kaynak_plakasi kutu 0% kule 26%",
+     "hud_kaynak_plakasi kutu 0% kule 11%",
+     "container kutu 8% kule 1%"
+    ]
+   ]
+  ]
+ }
+}

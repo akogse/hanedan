@@ -1,0 +1,46 @@
+{
+ "h08t": {
+  "844x390": [
+   [
+    6,
+    [
+     "container kutu 0% kule 14%"
+    ]
+   ]
+  ],
+  "667x375": [
+   [
+    6,
+    [
+     "container kutu 0% kule 21%"
+    ]
+   ],
+   [
+    10,
+    [
+     "hud_kaynak_plakasi kutu 0% kule 12%"
+    ]
+   ]
+  ],
+  "1050x450": [
+   [
+    6,
+    [
+     "container kutu 0% kule 12%"
+    ]
+   ],
+   [
+    9,
+    [
+     "container kutu 0% kule 24%"
+    ]
+   ],
+   [
+    10,
+    [
+     "hud_kaynak_plakasi kutu 0% kule 30%"
+    ]
+   ]
+  ]
+ }
+}
