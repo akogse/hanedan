@@ -9,3 +9,7 @@ n303 --paket (TABLO yolu yamali gecici ko10 kopyasi): 8/8 YESIL (madde 7 ZIP-onc
 ## N330 (B) guncelleme (gece)
 SAHNE OKUMASI (onizleme tam boy): kale + takim sagda iskele/rihtim ustunde; G8 (1290,596) kale duvarinin icindeydi -> cikarildi, yerine g8h icin (1215,560) (halka disinda, siluet duvara yakin ama kapiyi ortmuyor); G12 (1190,780)->(1190,860) yoldan uzak; G1-G7 acik islak kaldirimda, G5/G9/G10 yola temas (elips -26 px kural esigi), G3 fener/korkuluk yakininda degil. n303 8/8 --takim=946. Kalan kural ihlalleri: G4/G5/G8/G9 yola 6-26 px.
 Onizleme: notlar/inceleme/n330/h08d_onizleme.jpg (takim + dolu kule siluetleri, yari saydam). Yuva: teslim/tek/h08d_onhazirlik/yuva_dunya.json.
+
+## N330 (B) guncelleme (gece)
+SAHNE OKUMASI (h08d, N334, tam boy onizleme bakildi; plaka 2x kirpimi sadece G5/G9/G11 civari): firtinali liman, soldaki sur ve rihtim, sagda kale+iskele. Alt kol oyun yolu soldan boyali yola oturtuldu. Halka icindeki fener diregi/flama/gemi diregi/iskele istemde SIL cumlesi. Plakalar: G1 G2 G3 G6 G7 G10 acik kaldirimda temiz; G4 G5 G8 G9 G12 yola 30 px'ten yakin (G5 ve G9 yolun ustunde -26): arac temiz aday bulamadi, elle denemelerde ust sira bandi tasiyor -> COZULMEDI, istisna notunda; G11 rihtim kenarinda (g8h icin) duz tas yama cumlesi. n303 8/8.
+Onizleme: notlar/inceleme/n330/h08d_onizleme.jpg (takim + dolu kule siluetleri, yari saydam). Yuva: teslim/tek/h08d_onhazirlik/yuva_dunya.json.

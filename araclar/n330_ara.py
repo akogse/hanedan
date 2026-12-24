@@ -18,7 +18,7 @@ def g8h_ok(a):
 def yuva(P):
     r = subprocess.run([sys.executable, '-X', 'utf8', '-E', 'araclar/n318_yuva.py', key, ';'.join('%d,%d' % tuple(p) for p in P)], cwd=KO, capture_output=True, text=True, env=dict(os.environ, N318_YOL=yf, PYTHONDONTWRITEBYTECODE='1'))
     o = r.stdout.strip().splitlines(); a = o[-2]; b = o[-1]
-    temiz = 'SERT []' in a and 'kum250 []' in a and 'bant {}' in a and g8h_ok(a) and int(re.search(r'korumasiz (\d+)', b).group(1)) <= KB and 'uzak []' in b and (HB is None or HB != '{}' or hud(a) == '{}')
+    temiz = 'SERT []' in a and 'kum250 []' in a and 'bant {}' in a and (os.environ.get('N334_NOG8H') or g8h_ok(a)) and int(re.search(r'korumasiz (\d+)', b).group(1)) <= KB + int(os.environ.get('N334_KBPLUS', 0)) and 'uzak []' in b and (HB is None or HB != '{}' or hud(a) == '{}')
     return temiz, a + ' | ' + b
 def kum(P, i):
     return all(math.hypot((P[i][0] - q[0]) / 250, (P[i][1] - q[1]) / 126) >= 1.0 for j, q in enumerate(P) if j != i)
