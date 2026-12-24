@@ -18,3 +18,6 @@
 ## N335 (24 Aralik)
 - h14t/h03d takim: ikisi de yeni resim (n335_takim_tara.py + kare). Kamera taslagi: TABLO.kamera + ?kamera, varsayilan kapali; n335_kamera_test.js, n334_kamera_olc.py. GOZ bekler.
 - Not: TABLO'da kamera satiri y0'dan SONRA durmali; img..y0 arasina girerse harita_genislet.tablolar() haritayi gormez ve gerileme sahte azalir.
+- Ogle: isik (667 dahil), h12t kaide ince ayari + KTX2, bassiz kahraman/dusman, h15t+h04d zikzaksiz yol, h10d takim ACIK: GOZE HAZIR. Notlar: n335/{isik667,kaide_ince,onsur,dusman,hareket}/.
+- h11t zikzak KALDI (sabah karari). h12t kaide yalniz ?avlutakim=1&kaide=1; yuva yerleri kol A'da, acilmadan once h12t botu gerekir.
+- Ayni sahiple iki kos_cok.sh ust uste baslatilmaz: kilit ayni sahibe hemen verilir, ilk biten kilidi birakir.

@@ -10,3 +10,6 @@
 - (kol D) h14t, h03d avlu takimi | takim satiri yazilmadi | eski boyali avlu acikta kaliyor (yola oturan yerde h14t %7,9, h03d %25; sinir %0,5): avlusuz yeni resim gerekiyor (n335/sahne_okumasi.md)
 - (kol D) acilis kamerasi h14t, h06t, h06d, h05d, h09d | varsayilan: KAPALI taslak (?kamera=1) | h14t'de kale dugmeden kurtuluyor ama ust iki kule ust cubugun arkasina giriyor; h05d/h09d'de yan seritler genisliyor: hangileri acilsin?
 - KARAR (calisan, kol D): bassiz kahraman | kahraman, on sur parcasinin bolgesinde (kapinin dis yani) surun onunde cizilir; yalniz cizim sirasi, h11t/h10d/h04d'de konum ayni. h15t'de ayrica ilk durma yeri kapinin disina alindi (avlu.kahramanGeri: 500; ayagi parmakligin ortasindaydi). TABLO.zor ve kayit ayni; h15t bot kosusu yapilmadi (n335/onsur/sahne_okumasi.md)
+- h11t zikzak: inceleyen/yeni resim | varsayilan: eski yol KALIR (dusman kapiyi gecip geri donuyor) | duzeltme x0,75 yavaslama sinirina sigmiyor, boyu basa eklemek orta kipi 10/10 > 8/10 yapti; kalici cozum yeni resimde yol (n335/hareket/yol_ve_denge.md)
+- KARAR (calisan, kol D): h15t, h04d zikzaksiz yol + kapiya dogru yumusak yavaslama (en cok x0,75) | 10 tohum bot olcut icinde | ?yolduz=0 geri alir
+- KARAR (calisan, kol D): h10d avlu takimi ACILDI (acik: 1) | 10 tohumda usta kale cani %85/%85, ucan hasar 4,2/4,2; onceki fark 3 tohumun gurultusuydu

@@ -11,5 +11,5 @@ Tarama: onsur'u olan 8 TABLO satiri, 844x390, kahramanin ILK durma yeri. Yuzde =
 | h10t | onsur cizilmiyor (takim acik) | - | kusur yoktu |
 h07d, h09t: TABLO satirlarinda onsur yok, bu kusur olusmaz (karesi bu taramada alinmadi).
 Olculmedi: 667x375 / 1050x450 (derinlik ekrandan bagimsiz), oyuncunun kahramani baska yere gondermesi, savas sirasindaki dusman/asker siralamasi.
-DUSMANLAR degismedi: kapinin onunden gecerken onlar da kismen ortuluyor (onsur_once.json "dusman": h15t son 50 birimde %33-38, h04d %5-49, h10d %9-75, h11t %4-51). Ayri karar.
-Yan bulgu (yol_zikzak_4harita.jpg): h11t, h15t, h10d, h04d'de yol kapiya varinca geri donup tekrar yaklasiyor (son ~500 birim zikzak). Yol uzunlugu dengeyi etkiledigi icin DOKUNULMADI.
+DUSMANLAR: ayni kural yerdeki dusman, asker ve olum canlandirmasina da uygulandi (../dusman/: once en cok %75 ortulu).
+Zikzak: ../hareket/yol_ve_denge.md (h15t, h04d duzeldi; h11t kaldi).
