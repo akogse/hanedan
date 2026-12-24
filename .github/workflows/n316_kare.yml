@@ -65,6 +65,7 @@ jobs:
           python araclar/n316_kare_ci.py "$OUT" 8796 $KEYS 2>&1 | tee "$OUT/kare_log.txt" || true
           { echo "--- n315_kilit (kale ayak izi boyali zemin)"; for K in $KEYS; do python araclar/n315_kilit.py "$K" || true; done; echo "--- avlu_kilit"; python araclar/avlu_kilit.py || true; } 2>&1 | tee -a "$OUT/kilit.txt"
       - name: Sonucu dala yaz
+        if: always()
         run: |
           set -euo pipefail
           git config user.name "kare-bot"

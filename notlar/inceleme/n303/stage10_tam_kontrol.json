@@ -5,9 +5,9 @@
   "1": {
    "ad": "plakalar (N280)",
    "durum": "KIRMIZI",
-   "neden": "korumasiz yol parcasi (-288,298)->(488,721): 1256 br, ekran ici ~789 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); bilgi: yedekli/ortusen aday [1, 4, 5, 6, 7, 8, 9, 10, 11, 12] (kirmizi sayilmaz)",
+   "neden": "korumasiz yol parcasi (-288,298)->(488,721): 1256 br, ekran ici ~789 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); bilgi: yedekli/ortusen aday [3, 4, 5, 6, 7, 8, 9, 10, 11] (kirmizi sayilmaz)",
    "olcum": {
-    "yuva": 12,
+    "yuva": 11,
     "kapsama_min": 14.7,
     "kapsama_ort": 17.9
    }
@@ -15,27 +15,19 @@
   "2": {
    "ad": "SERT+UYARI (N300)",
    "durum": "YESIL",
-   "neden": "SERT 0; UYARI 1 cift [(1, 4, 53, 131)]",
+   "neden": "SERT 0; UYARI 0",
    "sert": [],
-   "uyari": [
-    [
-     1,
-     4,
-     53,
-     131
-    ]
-   ]
+   "uyari": []
   },
   "3": {
    "ad": "avlu + hayalet kilidi (N299)",
    "durum": "YESIL",
-   "neden": "avlu bagli degil (kapsam disi); hayalet kilidi uygulanmaz"
+   "neden": "avlu_kilit temiz; hayalet kilidi temiz (sentetik cerceve: tautoloji, kol A gercek cerceve JSON verene kadar kesin degil) | 3b boyali zemin: G780 ic %90 dolu %69; F-zemin siniri 14 br, F-kapi 59 br TEMIZ"
   },
   "4": {
    "ad": "kopru ayagi (N298)",
-   "durum": "KIRMIZI",
-   "neden": "dE yol-kopru 12.6 (esik 12; N298 onbellek notlar\\inceleme\\n298\\koprü_ayagi\\stage10_tam.json, kopru yeni resimde yenilenmeli)",
-   "dE": 12.6
+   "durum": "YESIL",
+   "neden": "F=(1068,568) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h10t.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 2.7 (esik 12; resim kirpmasi, kale sprite yok)"
   },
   "5": {
    "ad": "bant + HUD (N260/N257)",
@@ -43,6 +35,9 @@
    "neden": "B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.635, '667x375': 0.522, '1050x450': 0.685})",
    "olcum": {
     "844x390": {
+     "vl": -687.375,
+     "vt": -538.4686018957345,
+     "z0r": 0.6353328628557986,
      "z0": 0.635,
      "bad": [],
      "m3px": 0.0,
@@ -50,6 +45,9 @@
      "band": 1291
     },
     "667x375": {
+     "vl": -687.375,
+     "vt": -715.8302098950526,
+     "z0r": 0.5221773700305811,
      "z0": 0.522,
      "bad": [],
      "m3px": 0.0,
@@ -57,6 +55,9 @@
      "band": 1570
     },
     "1050x450": {
+     "vl": -687.375,
+     "vt": -479.1071428571429,
+     "z0r": 0.6850152905198776,
      "z0": 0.685,
      "bad": [],
      "m3px": 0.0,
@@ -78,7 +79,7 @@
   "8": {
    "ad": "istek/isaretli resim + istem.txt",
    "durum": "KIRMIZI",
-   "neden": "[ko10/teslim/tek/h10t] KIRMIZI: istem avlu cizgisini turuncu/cyan diye tanimliyor; SARI ince cizgi olmali | turuncu katmanin 126 px F/rampa dikdortgeninin (931,550)-(1091,630) DISINDA (turuncu YALNIZ F/rampa) | TASK 2 is diyor, listelenen is 3 (numarali 1 + REMOVE/ADD/BRIDGE FOOT paragraflari)"
+   "neden": "ZIP icinde ChatGPT girdisi olmayan dosya: ['kol_a_olcum_notu.md', 'kontrol_raporu.md'] (yalniz png/jpg + istem.txt) | [../../../../n303zip_i80icjej/h10t] KIRMIZI: N327: \"YOUR ARTISTIC JUDGEMENT\" bolumu yok"
   }
  }
 }
