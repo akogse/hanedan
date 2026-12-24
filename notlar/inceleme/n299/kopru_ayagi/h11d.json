@@ -1,11 +1,11 @@
 {
  "harita": "stage11_donus",
  "kopru_ayagi_resim_px": [
-  1110,
-  748
+  1212,
+  753
  ],
  "tolerans_px": 15,
- "yontem": "N318: eski resimde 2.4x kirpimla gozle olculdu (boyali asset yok); yol sol kenardan (x<1110,y~748) giriyor, net uc yok; ankraj (1231,698) acik zeminde",
+ "yontem": "N318: eski resimde 2.4x kirpimla gozle olculdu (boyali asset yok); yol sol kenardan (x<1110,y~748) giriyor, net uc yok; ankraj (1231,698) acik zeminde | onhazirlik: F TABLO yol sonuna (1212,753); boyali yol ayni yerde",
  "tablo_yol_sonu_px": [
   1212,
   753
