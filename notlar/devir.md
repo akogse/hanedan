@@ -16,3 +16,9 @@ KTX2: 4 E haritasi 34,4 MB (webp 5,3 MB); baglanip webp cikarilirsa paket +29,1 
 ## Bilgisayara ozel
 Depoda olmayan gereken dosya yok. Yalniz bilgisayarda kalan eski deneme commitleri (gerekmez): kol-kural, kol-a1b (22 Ara), ko4g N195 denemesi.
 Goz raporlari (scratchpad goz_n340.md, goz_h05d_v3.md) ozetleri yukarida.
+
+## BULUT DURUMU (24 Ara aksam; bilgisayar acilinca buradan oku)
+- is 1 BITTI: rapor bulut-dogrulama notlar/inceleme/bulut/dogrulama.md (3 bulgu). Bulgu 1 kapandi: n323-kold 628cfdcc -> n336-birlestirme 8615ffb6 (5 node testi 0, statik gerileme 15/300, h05d karesinde perde yok).
+- is 3 KISMEN: n340-kolc testleri gecti. KALAN: 3x kare (EN Walls, maden penceresi), tarayicili t_kapi_yol, gunluk odul "1. Gun" seridi.
+- is 2, 4, 5 BASLANMADI. Siradaki: is 3 kalani.
+- main'e kod birlestirme YAPILMADI (kullanici onayi bekler).
