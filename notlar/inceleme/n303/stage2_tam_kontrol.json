@@ -1,0 +1,83 @@
+{
+ "harita": "stage2_tam",
+ "yuva_override": "teslim/tek/h02t_onhazirlik/yuva_dunya.json",
+ "maddeler": {
+  "1": {
+   "ad": "plakalar (N280)",
+   "durum": "YESIL",
+   "neden": "plaka 12, kapsama min %10.1 ort %16.8, korumasiz 0, yigilma 0; bilgi: yedekli/ortusen aday [1, 3, 4, 6, 7, 8, 9, 10, 11] (kirmizi sayilmaz)",
+   "olcum": {
+    "yuva": 12,
+    "kapsama_min": 10.1,
+    "kapsama_ort": 16.8
+   }
+  },
+  "2": {
+   "ad": "SERT+UYARI (N300)",
+   "durum": "YESIL",
+   "neden": "SERT 0; UYARI 1 cift [(3, 7, 27, 154)]",
+   "sert": [],
+   "uyari": [
+    [
+     3,
+     7,
+     27,
+     154
+    ]
+   ]
+  },
+  "3": {
+   "ad": "avlu + hayalet kilidi (N299)",
+   "durum": "YESIL",
+   "neden": "avlu bagli degil (kapsam disi); hayalet kilidi uygulanmaz"
+  },
+  "4": {
+   "ad": "kopru ayagi (N298)",
+   "durum": "KIRMIZI",
+   "neden": "dE yol-F zemini 14.7 > 12 (yol ile kopru ayagi zemini renk/doku olarak uyumsuz: tas gecis boyanmali) | F=(1072,552) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h02t.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 14.7 (esik 12; resim kirpmasi, kale sprite yok)"
+  },
+  "5": {
+   "ad": "bant + HUD (N260/N257)",
+   "durum": "YESIL",
+   "neden": "B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.635, '667x375': 0.522, '1050x450': 0.685})",
+   "olcum": {
+    "844x390": {
+     "z0": 0.635,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 1160,
+     "band": 1291
+    },
+    "667x375": {
+     "z0": 0.522,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 1160,
+     "band": 1570
+    },
+    "1050x450": {
+     "z0": 0.685,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 1160,
+     "band": 1197
+    }
+   }
+  },
+  "6": {
+   "ad": "G8h",
+   "durum": "YESIL",
+   "neden": "iki kol arasinda bos yuva yeri yok"
+  },
+  "7": {
+   "ad": "E kenar uzatma",
+   "durum": "YESIL",
+   "neden": "E bagli: 3:2, genis_resim 399.4; e_sablon_kok stage2_tam ATLA None KAYNAK YOK: gelen/ icinde onayli resim yok; TABLO asset onayli kabul edildi (kok dogrulanamaz)"
+  },
+  "8": {
+   "ad": "istek/isaretli resim + istem.txt",
+   "durum": "YESIL",
+   "neden": "[ko10/teslim/tek/h02t_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 3990, 'mavi': 5719, 'sari': 7798, 'turuncu': 1582}, kirmizi X 6 (hepsi eslesti + doldur), FORBIDDEN en sonda"
+  }
+ }
+}
