@@ -36,3 +36,4 @@ Sonuc: uc kirmizi da 2f78627b'de var; 069fdb0c'ye kadarki kol D isi yeni bulgu e
 
 Hicbir kilit gevsetilmedi, denetim kodu degistirilmedi.
 - Guncelleme: n323-kold 499d5fbb merge edildi; tek catisma h05d TABLO satiri: n323-kold'un yeni yerlesimi + kamera z 0.9 alindi (n316-kod z 0.85 yerine; kol D yeni yuva duzeni). Mantik: h05d resmi/yuvalari kol D'nin.
+- Guncel dal testleri: node 5 test 0 bulgu; gerileme --statik 39 bulgu/300 (onceki 41; yeni gerileme degil, n323-kold guncellemesi 2 bulguyu kapatti).
