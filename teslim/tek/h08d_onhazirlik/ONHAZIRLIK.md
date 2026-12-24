@@ -5,3 +5,7 @@ n303 --paket (TABLO yolu yamali gecici ko10 kopyasi): 8/8 YESIL (madde 7 ZIP-onc
 - Isaretli resim: mavi halka KEEP BARE FLAT GROUND, turuncu F kutusu, G1..G12. Eski H-yol dali rıhtima gidiyor; halka bu dali ve rıhtim ucunu kapsar -> istem, halka icindeki eski yol/halat/direk gibi seyleri ayni kaldirim zeminiyle ortmeyi soyler (eski REMOVE X'ler kalktı, halka yeterli).
 - Sahne okumasi (tam boy): zemin duz islak kaldirim, G1-G7/G9 acik kaldirimda; G8 turuncu F kutusuyla ust uste (yakin, kabul), G12 rihtim duvari/fener yakininda, G10 fener, G11 sol kenar. Halka sag ustte rihtim ucunu ve gemi direklerinin bir kismini kesiyor: resim bunlari silmeli (istem soyler); gemi/rihtim sinirda kalirsa goz denetimi bakar.
 - ACIK: yama kol C'de yeniden dogrulanmali; resim sonrasi madde 4/7.
+
+## N330 (B) guncelleme (gece)
+SAHNE OKUMASI (onizleme tam boy): kale + takim sagda iskele/rihtim ustunde; G8 (1290,596) kale duvarinin icindeydi -> cikarildi, yerine g8h icin (1215,560) (halka disinda, siluet duvara yakin ama kapiyi ortmuyor); G12 (1190,780)->(1190,860) yoldan uzak; G1-G7 acik islak kaldirimda, G5/G9/G10 yola temas (elips -26 px kural esigi), G3 fener/korkuluk yakininda degil. n303 8/8 --takim=946. Kalan kural ihlalleri: G4/G5/G8/G9 yola 6-26 px.
+Onizleme: notlar/inceleme/n330/h08d_onizleme.jpg (takim + dolu kule siluetleri, yari saydam). Yuva: teslim/tek/h08d_onhazirlik/yuva_dunya.json.
