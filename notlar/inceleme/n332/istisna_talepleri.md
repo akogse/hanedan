@@ -28,3 +28,5 @@
 ## h14d (N334): yol F'ye soldan-asagidan baglandi (sol kule tabani degil), istemde ROAD END cumlesi; G4 (1080,330) yola -4 px: (1140,330)'a alinca ust kol korumasiz 160 br (madde 1 kirmizi) -> -4 px tercih edildi (inceleyen karar).
 
 ISTISNA TALEBI h11t_e: madde 1 giris kolu 401 br (G9 530,770 ile 364 ama madde 5 kirmizi) (esik 270): 11. plaka (130,1040) eklenince madde 1 yesil ama madde 5 kirmizi (G1,G2,G3,G8 bant tasar); yapisal catisma, 10 plakali duzen secildi. Yuvalar yola>=30 px (G3,G5,G9 tasindi).
+
+ISTISNA TALEBI h08d: madde 6 G8h 7 bos aday (1195-1243,543-591) iki kol arasi: o bolgede plaka yola 2-25 px (kural 30) oldugundan yuva konamaz; 9 plaka. Zemin: G3/G7 direk, G8 rihtim+sandal 'cover' cumlesiyle (N335).
