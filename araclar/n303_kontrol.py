@@ -86,7 +86,25 @@ def kontrol(k, paket=None, yuva_dosya=None):
         for ad, v in r.items():
             if v['bad']: kot.append('%s plaka %s tasiyor' % (ad, v['bad']))
             if v['m3px'] > 0: kot.append('%s kale alt HUD girdisi %spx' % (ad, v['m3px']))
-        R[5] = dict(durum='KIRMIZI' if kot else 'YESIL', neden='; '.join(kot) or 'B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom %s)' % {a: v['z0'] for a, v in r.items()}, olcum=r)
+        # N335 m5 ek kosul: portre/buyu/hizlandir-duraklat/dalga dugmesi+rozeti kutulari x yuva plakasi (+-125x63) ve kule silueti (200x300, %10) - cevrimdisi kutu tablosu araclar/n335_hud_kutu.json
+        try:
+            _hk = json.load(open(os.path.join(KOK, 'araclar', 'n335_hud_kutu.json'), encoding='utf-8')); _hud = []
+            for ad, v in r.items():
+                hd = _hk[ad]; s_ = hd['H'] / 1080.0; z = v['z0r'] * s_
+                for i, q in enumerate(pl):
+                    px, py = (q[0] - v['vl']) * v['z0r'] * s_, (q[1] + 22 - v['vt']) * v['z0r'] * s_
+                    sil = (px - 100 * z, py - 260 * z, px + 100 * z, py + 40 * z); plk = (px - 125 * z, py - 63 * z, px + 125 * z, py + 63 * z)
+                    for (n, x, y, ww, h2) in hd['o']:
+                        ix = max(0, min(sil[2], x + ww) - max(sil[0], x)); iy = max(0, min(sil[3], y + h2) - max(sil[1], y)); ar = ix * iy / max(1, (sil[2] - sil[0]) * (sil[3] - sil[1]))
+                        ip = max(0, min(plk[2], x + ww) - max(plk[0], x)) * max(0, min(plk[3], y + h2) - max(plk[1], y)) / max(1, (plk[2] - plk[0]) * (plk[3] - plk[1]))
+                        if ip > 0.02 or ar > 0.10: _hud.append('%s G%d %s plaka %.0f%% kule %.0f%%' % (ad, i + 1, n, ip * 100, ar * 100))
+                    for j, q2 in enumerate(pl):   # kule Gi, ustundeki plaka Gj'yi ortmesin (|dx|<80, 20<dy<200; kol A n335_hud_eval kurali)
+                        qx, qy = (q2[0] - v['vl']) * v['z0r'] * s_, (q2[1] + 22 - v['vt']) * v['z0r'] * s_
+                        if j != i and abs(qx - px) < 80 * z and 20 * z < py - qy < 200 * z: _hud.append('%s kule G%d plaka G%d ustunu orter' % (ad, i + 1, j + 1))
+            if _hud: kot.append('HUD kutusu/kule-plaka (n335 m5 ek): ' + '; '.join(_hud[:6]) + (' ...(%d)' % len(_hud) if len(_hud) > 6 else ''))
+            else: _hudok = ' HUD kutulari (portre/buyu/dalga dugmesi+rozeti) x plaka+kule: 0 carpisma.'
+        except Exception as ex_: kot.append('HUD kutu olcumu hata: %s' % repr(ex_)[:80])
+        R[5] = dict(durum='KIRMIZI' if kot else 'YESIL', neden='; '.join(kot) or 'B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom %s).%s' % ({a: v['z0'] for a, v in r.items()}, locals().get('_hudok', '')), olcum=r)
     except Exception as e: R[5] = dict(durum='OLCULEMEDI', neden=repr(e)[:160])
     # 6 G8h
     try:
