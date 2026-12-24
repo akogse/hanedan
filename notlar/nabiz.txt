@@ -804,3 +804,4 @@
 24.12 05:19 | x
 24.12 05:19 | x
 24.12 05:19 | kol A h99t: ust sira 6 yuva cikarildi, 11 yuva, G946, onhazirlik paketi; n303 6/8 (madde 4 ve 6 KIRMIZI + istisna talebi). Tam boy bakildi.
+24.12 05:19 | kol A: n332/paket_durumu.md yazildi (9 paket x madde 1-8 + notlar). h12t: madde 1 KIRMIZI + istisna talebi, temiz degil -> goz cagirma yok. h13t/h13d eski paket: yeni n303 madde 8 KIRMIZI (turuncu F disi, LOCKED castle eksik), dokunmadim.
