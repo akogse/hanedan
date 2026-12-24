@@ -35,7 +35,7 @@ OLC = r"""() => {
   // boyalı yol: bitişe (son kontrol noktasından önceki nokta) kadar; sonrası kale çapasına giden çizgi, resimde yol değil
   const ib = bit ? yolTam.reduce((e, q, k) => (Math.hypot(q[0] - bit.x, q[1] - bit.y) < Math.hypot(yolTam[e][0] - bit.x, yolTam[e][1] - bit.y) ? k : e), 0) : 0;
   const yolPts = yolTam.slice(0, ib + 1);
-  return { pts0, yolPts, avlu: !!(TB && TB.avlu && !N270AVLU.kapali), tablo: !!TB, img: TB && TB.img, kaleKey: c.texture.key, F: { x: c.x, y: c.y }, ox: c.originX, oy: c.originY, G: c.displayWidth, ayna: !!c.flipX,
+  return { pts0, yolPts, avlu: !!(TB && TB.avlu && !N270AVLU.kapali), takim: !!(TB && TB.takim && AVLUTAKIM.acikMi(TB)), tablo: !!TB, img: TB && TB.img, kaleKey: c.texture.key, F: { x: c.x, y: c.y }, ox: c.originX, oy: c.originY, G: c.displayWidth, ayna: !!c.flipX,
     D: { x: D.x, y: D.y }, bit: bit && { x: bit.x, y: bit.y }, ham_son: ham && { x: ham[ham.length - 1].x, y: ham[ham.length - 1].y }, ham_n: ham && ham.length,
     seritVar: yol > 0, zoom: cam.zoom, acilisZoom: b.acilisZoom, maxZoom: b.maxZoom, minZoom: b.minZoom, KALE_KAPI: [ky[0], ky[1]], KOPRU_AYAK: [ky[2], ky[3]], ucNoktalar: b.paths.map(p => { const q = p.pts[p.pts.length - 1]; return [q.x, q.y]; }) };
 }"""
@@ -86,6 +86,7 @@ def bulgular(sonuc):
         m = o['metrik']
         if not o['tablo']: out.append(f'{k}: tek tablo yok'); continue
         if not o['gorunum_dogru']: out.append(f'{k}: kale görünümü yanlış ({o["kaleKey"]})')
+        if o.get('takim'): continue   # N340: avlu TAKIMI acik haritada kale kapisi/koprusu takimin kendi kilidindedir (n325_kilit.py / n325_takim_test.js); avlu haritalari gibi AYRI tutulur
         if o.get('avlu'): continue   # N287: avlu bagli haritada kapi = TABLO.avlu.kapi (boyali kapi), yuvalar.json kapisi degil; kilit araclar/avlu_kilit.py
         if m['ayak_yol'] > TAVAN: out.append(f'{k}: kapı-yol mesafesi {m["ayak_yol"]:.1f} > {TAVAN:g} (köprü ayağı yolun üstünde değil)')
         if m['kapi_sapma'] > TAVAN: out.append(f'{k}: kapı noktası yuvalar.json değerinden {m["kapi_sapma"]:.1f} birim sapmış')

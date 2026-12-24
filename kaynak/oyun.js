@@ -6639,7 +6639,7 @@ var Ls = {
   "takvim.ad.hazine": "Treasure",
   "takvim.ad.elmas": "Diamonds",
   "takvim.ad.sandik": "Chest",
-  "takvim.ad.sur": "Walls",
+  "takvim.ad.sur": "Rampart Stone",
   "takvim.ad.bomba": "Bomb",
   "takvim.alindi": "Daily reward: {o}",
   "takvim.reklamYok": "No herald right now: you can still claim the reward",
@@ -6925,7 +6925,7 @@ var Ls = {
   "map.events": "Events",
   "tk.baslik": "Boosts",
   "tk.sandik.ad": "Chest",
-  "tk.sur.ad": "Walls",
+  "tk.sur.ad": "Rampart Stone",
   "tk.bomba.ad": "Bomb",
   "tk.sandik.k": "+150 gold",
   "tk.sur.k": "+5 lives",
@@ -6961,7 +6961,7 @@ var Ls = {
   "tehdit.hizli": "fast",
   "tk.sandik": "Treasure Chest",
   "tk.sandik.d": "Start the battle with 150 extra gold.",
-  "tk.sur": "Wall Stones",
+  "tk.sur": "Rampart Stones",
   "tk.sur.d": "The castle gets 5 extra lives.",
   "tk.bomba": "Royal Bomb",
   "tk.bomba.d": "Once per battle: heavy damage to every enemy on the field.",
@@ -28163,9 +28163,9 @@ class Os extends Phaser.Scene {
     s.add(resim);
     let a = [
       [e.branch ? m("branch." + e.branch) : m("hud.level", { n: e.level }), e.branch ? m("branch." + e.branch + ".desc") : m(e.def.roleKey), !0],
-      [m("hud.target"), m("target." + e.tgt)],
-      [m("hud.priority"), m("priority." + (e.branch === "treasureGuard" ? "first" : e.def.priority)), !0],
-    ];
+      ...(e.tgt === "none" ? [] : [[m("hud.target"), m("target." + e.tgt)]]),
+      ...(e.def.priority === "none" && e.branch !== "treasureGuard" ? [] : [[m("hud.priority"), m("priority." + (e.branch === "treasureGuard" ? "first" : e.def.priority)), !0]]),
+    ]; // N340: saldırmayan kulede (maden) 'Hedef: Saldırmaz / Öncelik: Hedef almaz' satırları gösterilmez
     if (t.soldiers) {
       let dz = e.askerDuzen();
       a.push([m("hud.soldiers"), `${dz.n} × ${Math.round(e.soldierHp() * dz.k)} ${m("kart.can")} · ${Math.round(t.soldiers.damage[0] * dz.k)}–${Math.round(t.soldiers.damage[1] * dz.k)} ${m("kart.hasar")}`, !0]);
@@ -28556,11 +28556,18 @@ class Os extends Phaser.Scene {
         blok = [];
       blok.push([sigdir(this.add.text(TX, 0, m(t.nameKey), ge(50, "#f4dc90")), TW), 4]);
       blok.push([kutu(this.add.text(TX, 0, m(t.roleKey), { ...z(28, "#e9e1cc", "700") }), TW, 76, 22), 22]);
-      blok.push(["cizgi", 22]);
-      blok.push([this.add.text(TX, 0, m("hud.target"), z(24, "#c9a24a", "700")), 2]);
-      blok.push([this.add.text(TX, 0, m("target." + t.target), z(30, "#f2ead6", "800")), 16]);
-      blok.push([this.add.text(TX, 0, m("hud.priority"), z(24, "#c9a24a", "700")), 2]);
-      blok.push([kutu(this.add.text(TX, 0, m("priority." + t.priority), z(30, "#f2ead6", "800")), TW, 80, 22), 0]);
+      // N340: saldırmayan kulede (maden) hedef/öncelik satırları ve ayırıcı çizgi yok
+      if (t.target !== "none" || t.priority !== "none") {
+        blok.push(["cizgi", 22]);
+        if (t.target !== "none") {
+          blok.push([this.add.text(TX, 0, m("hud.target"), z(24, "#c9a24a", "700")), 2]);
+          blok.push([this.add.text(TX, 0, m("target." + t.target), z(30, "#f2ead6", "800")), 16]);
+        }
+        if (t.priority !== "none") {
+          blok.push([this.add.text(TX, 0, m("hud.priority"), z(24, "#c9a24a", "700")), 2]);
+          blok.push([kutu(this.add.text(TX, 0, m("priority." + t.priority), z(30, "#f2ead6", "800")), TW, 80, 22), 0]);
+        }
+      }
       let H = blok.reduce((h, [o, b]) => h + (o === "cizgi" ? 2 : o.displayHeight) + b, 0),
         y = orta - H / 2;
       for (let [o, b] of blok) {
