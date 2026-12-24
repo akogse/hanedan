@@ -21,5 +21,6 @@
    2208.3,
    1304.1
   ]
- ]
+ ],
+ "sistem": "cerceve_resim_px = hayalet px (t270 hayalet/stage13_donus.json resim_px=[3072, 1638]); E tuval px = hayalet_px*a+o; bkz. README.md"
 }

@@ -144,5 +144,6 @@
    553.0
   ]
  ],
- "kaynak": "N312: YENI ChatGPT resminde (n312_gelen/harita11_tam_avlu_duzeltilmis.png) elle izlenen boyali avlu zemini + kapi sutunu/kopru zemini bolgesi + 2 canvas px (~6 px) pay; kilit hayalet px koordinatinda (k=1), hayalet = t270 hayalet/stage11_tam.json"
+ "kaynak": "N312: YENI ChatGPT resminde (n312_gelen/harita11_tam_avlu_duzeltilmis.png) elle izlenen boyali avlu zemini + kapi sutunu/kopru zemini bolgesi + 2 canvas px (~6 px) pay; kilit hayalet px koordinatinda (k=1), hayalet = t270 hayalet/stage11_tam.json",
+ "sistem": "cerceve_resim_px = hayalet px (t270 hayalet/stage11_tam.json resim_px=[3072, 2048]); E tuval px = hayalet_px*a+o; bkz. README.md"
 }

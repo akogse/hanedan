@@ -5,10 +5,12 @@
   586
  ],
  "tolerans_px": 15,
- "yontem": "TABLO yol noktalari boyunca boyali yol rengi (LAB) olcumu, tam boy resim; yol rengi siniri 24.0",
+ "yontem": "N312: yeni resimde 2.5x kirpim: uzun tas patika soldan kapi kemerine baglaniyor; F kapi esiginde (patikanin kapiya vardigi yer), degismedi; n312/h15t_F_yeni_kirp.jpg (E tuval 1536 px, n312_gelen)",
  "tablo_yol_sonu_px": [
   1145,
   586
  ],
- "resim": "1_resim.png (avlu)"
+ "resim": "1_resim.png (avlu)",
+ "etiket": "yeni resimde",
+ "guven": "yuksek"
 }

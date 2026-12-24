@@ -104,5 +104,6 @@
    518.5
   ]
  ],
- "kaynak": "N312: YENI duzeltilmis resimde (n311_gelen/harita04_donus_duzeltilmis_genis.png) izlenen avlu zemini; hayalet orijinal 3072 px (canvas=(px*0.3915)+(166.75,111.17)); sol kapi sutunu+yol bolgesi dahil (kopru ucu) + 2 canvas px pay"
+ "kaynak": "N312: YENI duzeltilmis resimde (n311_gelen/harita04_donus_duzeltilmis_genis.png) izlenen avlu zemini; hayalet orijinal 3072 px (canvas=(px*0.3915)+(166.75,111.17)); sol kapi sutunu+yol bolgesi dahil (kopru ucu) + 2 canvas px pay",
+ "sistem": "cerceve_resim_px = hayalet px (t270 hayalet/stage4_donus.json resim_px=[3072, 2048]); E tuval px = hayalet_px*a+o; bkz. README.md"
 }

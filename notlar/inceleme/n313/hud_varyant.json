@@ -1,0 +1,4354 @@
+{
+ "harita_kizilay_tam": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage10_donus": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage10_tam": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage11_donus": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage11_tam": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  }
+ },
+ "harita_stage12_donus": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage12_tam": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 3,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  }
+ },
+ "harita_stage13_donus": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  }
+ },
+ "harita_stage13_tam": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage14_donus": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage14_tam": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": true,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": true,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true,
+    "dugme_kale": true,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true,
+    "dugme_kale": true,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": true,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": true,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": true,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true,
+    "dugme_kale": true,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true,
+    "dugme_kale": true,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": true,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage15_donus": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage15_tam": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage16_donus": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  }
+ },
+ "harita_stage16_tam": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  }
+ },
+ "harita_stage1_donus": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage1_tam": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage2_donus": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage2_tam": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage3_donus": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false,
+    "dugme_kale": true,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": true,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true,
+    "dugme_kale": true,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true,
+    "dugme_kale": true,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": true,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": true,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": true,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true,
+    "dugme_kale": true,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": true,
+    "dugme_kale": true,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": true,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage3_tam": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage4_donus": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage4_tam": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage5_donus": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  }
+ },
+ "harita_stage5_tam": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": true,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": true,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": true,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": true,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": true,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  }
+ },
+ "harita_stage6_donus": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage6_tam": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage7_donus": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  }
+ },
+ "harita_stage7_tam": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 2,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  }
+ },
+ "harita_stage8_donus": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  }
+ },
+ "harita_stage8_tam": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage99_tam": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 3,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 4,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 3,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": true,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  }
+ },
+ "harita_stage9_donus": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 2,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 3,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ },
+ "harita_stage9_tam": {
+  "844x390": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": true,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "667x375": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 3,
+    "kale": true,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  },
+  "1050x450": {
+   "V0 kol C kutusu (mevcut, sinirlayici)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 2,
+    "kale": true,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V1 mevcut L: portre + buyu tek sira sagda": {
+    "giris": false,
+    "yol": true,
+    "plaka": 1,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": false
+   },
+   "V2 portre solda; buyu sirasi Dalgayi Baslat soluna": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V2b (V2, bomba yuvasi sayilmadan, 3 buyu)": {
+    "giris": false,
+    "yol": false,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   },
+   "V1b (V1, 3 buyu)": {
+    "giris": false,
+    "yol": true,
+    "plaka": 0,
+    "kale": false,
+    "dugme_kale": false,
+    "temiz": true
+   }
+  }
+ }
+}
