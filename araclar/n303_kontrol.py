@@ -149,6 +149,7 @@ def kontrol(k, paket=None, yuva_dosya=None):
     # 8 istek/isaretli resim + istem.txt (N306: sertlestirildi; tek kaynak = kol A paketleri)
     R[8] = madde8(k, paket)
     R[9] = madde9(k, d, pl, paket)
+    R[10] = madde10(k, d, hk)
     return R
 
 RENK = {'kirmizi': (255, 0, 0), 'yesil': (0, 220, 0), 'mavi': (0, 90, 255), 'sari': (255, 255, 0), 'turuncu': (255, 140, 0)}
@@ -322,6 +323,15 @@ def madde9(k, d, pl, paket=None):
                 if dark > 0.5: sor.append('G%d altinda cok koyu zemin (krater/cukur/duvar golgesi?) %%%.0f' % (i, 100 * dark))
         return dict(durum='KIRMIZI' if sor else 'YESIL', neden='; '.join(sor[:8]) + (' (+%d)' % (len(sor) - 8) if len(sor) > 8 else '') if sor else '%d plaka: yola >=yarim plaka, kale halkasina >=20 br, kule silueti halkayi ortmuyor%s' % (len(sp), ', altinda ates/koyu zemin yok' if pk else ''))
     except Exception as e: return dict(durum='OLCULEMEDI', neden=repr(e)[:160])
+def madde10(k, d, hk, yol_basi=None):
+    """N333: yol basi (dogus noktasi) oyun alaninin (0..2304 x 0..1296 dunya) DISINDA olmali (dogus kadrajda gorunur sekilde ortada belirmesin). Not: B+ acilis kamerasi E resminin tamamini gosterdigi icin (gorunen alan ~3678x1700 br) '3 ekranda gorunen alan disi' = oyun alani disi; E resminin kenari (-687..2991 x -722..1730) icinde kalan dis banda dogus mumkun. Icerideyse KIRMIZI."""
+    try:
+        sor = []
+        bas = yol_basi or [p[0] for p in d['paths']]
+        for i, (x, y) in enumerate(bas):
+            if 0 <= x <= 2304 and 0 <= y <= 1296: sor.append('yol %d basi (%.0f,%.0f) oyun alani ICINDE (kadrajda gorunur)' % (i + 1, x, y))
+        return dict(durum='KIRMIZI' if sor else 'YESIL', neden='; '.join(sor[:6]) if sor else '%d yol basi oyun alani disinda (3 ekranda acilis kadrajinda gorunmez/kenarda)' % len(bas))
+    except Exception as e: return dict(durum='OLCULEMEDI', neden=repr(e)[:160])
 def madde8(k, paket=None):
     pk = paketler(k, paket)
     if not pk: return dict(durum='KIRMIZI', neden='kol A paketi bulunamadi (aranan: ko10/teslim/tek/%s, teslim/e_paketi_v2/kullanici/*harita*)' % kisa(k))
@@ -389,7 +399,7 @@ def bot_ozet(klasor, sid):
     for f in glob.glob(os.path.join(os.path.dirname(klasor), '..', 'n301', 'b%d_sonuc.json' % sid)) + glob.glob(os.path.join(os.path.dirname(klasor), 'n301', 'b%d_sonuc.json' % sid)):
         kmin = json.load(open(f, encoding='utf-8')).get('min_normal'); break
     o['k_min'] = kmin; return o
-AD = {9: 'plaka yerlesimi (N330 oyuncu gozu)', 1: 'plakalar (N280)', 2: 'SERT+UYARI (N300)', 3: 'avlu + hayalet kilidi (N299)', 4: 'kopru ayagi (N298)', 5: 'bant + HUD (N260/N257)', 6: 'G8h', 7: 'E kenar uzatma', 8: 'istek/isaretli resim + istem.txt'}
+AD = {10: 'dogus noktasi kadraj disi (N333)', 9: 'plaka yerlesimi (N330 oyuncu gozu)', 1: 'plakalar (N280)', 2: 'SERT+UYARI (N300)', 3: 'avlu + hayalet kilidi (N299)', 4: 'kopru ayagi (N298)', 5: 'bant + HUD (N260/N257)', 6: 'G8h', 7: 'E kenar uzatma', 8: 'istek/isaretli resim + istem.txt'}
 def main():
     a = [x for x in sys.argv[1:]]; paket = yuva = None
     if '--paket' in a: i = a.index('--paket'); paket = a[i + 1]; del a[i:i + 2]
