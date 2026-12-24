@@ -909,3 +909,4 @@
 24.12 13:17 | yeni N yok. Havuzdan: KOL B H1 regresyon turu (n323-kold), KOL C H3 EN metin (n336-birlestirme); KOL D h99t 13 kule olcumu + h12t botlari
 24.12 13:34 | KOL C H3 EN metin bitti (n336-birlestirme, h3_en_metin.md): 2 yazim hatasi duzeldi, 844x390 tasma 0, gerileme 15, node 0; ton tercihleri listede (932x430 bakilmadi). Bellek %86: simdilik yeni is acilmadi. YENI GOREV BEKLIYORUM
 24.12 13:47 | yeni N yok; bellek %71. KOL D 21b1ca71 h99t 10 tohum + h08t usta sonuclari dalda, h12t suruyor; KOL B H1 regresyon suruyor
+24.12 13:54 | KOL D: h08t (13 yuva) h99t (13+2) GOZE HAZIR, goz cagrildi. Bot: h99t usta -9,7% icinde, orta +11% (oyuncu lehine 1 puan disi); h08t orta kale 42->30 (sinirin az disi). KARAR (calisan): ikisi de boyle kalsin. Genel 2 kusur bulundu ve kaynakta duzeldi (olu dusman kontur artigi, rozet konumu), kare sirada
