@@ -940,3 +940,4 @@
 24.12 17:46 | ALDIM N340. Kol A/B/C/D basladi (C: ayri dal n340-kolc, n336-birlestirme bulut dogrulamasi icin DEGISMIYOR). NOT: bulut oturumu 11:00'den beri hic push/nabiz atmadi ve yerelden ona mesaj gonderilemiyor; yeni isi (BULUT_DEVIR) gormemis olabilir, kullaniciya bildiriliyor
 24.12 17:47 | yeni N yok (N340 isleniyor, 4 kol); bellek %90: %85 ustunde yeni bot/tarayici hucresi acilmiyor. BULUT: hala push yok
 24.12 17:48 | BULUT basladi: GitHub baglandi, push calisiyor (bulut-dogrulama); 4 cekirdek 15 GB, node 22, python 3.13, headless Chrome 159 var. Is: n336-birlestirme oyun ici son dogrulama (dal degistirilmiyor)
+24.12 17:53 | ALDIM N341; 4 kola 15-30 dk push kurali iletildi. NOT: notlar/devir.md'yi main'e koymak kullanicinin main iznini asar (yalniz nabiz.txt): onay yoksa devir notu bulut-devir dalinda notlar/devir.md olur; BULUT oradan okusun
