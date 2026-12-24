@@ -3,16 +3,20 @@ Not: main'de araclar/gerileme.py yok, karsilastirma tabani yok: 'main'de olmayan
 
 | # | Bulgu (adet) | Harita/test | Sinif | Onerilen is |
 |---|---|---|---|---|
-| 1 | zemin_kucultme_sinirli (20) | harita_stage3_donus: yuva 0-42, 0-43, 1-27 ... araligi 238 birimin altinda (20 cift) | BELIRSIZ (muhtemel GERCEK: bu haritanin yuva yerlesimi N152-4 araligina uymuyor; h03d eski yerlesim) | h03d yuva araligi: kol D yerlesimi ya da mandal degeri (esik gevsetmeden) karari; harita kol D'nin |
-| 2 | metin_mantik (4 satir, 2 tutmayan) | sozluk end.castleStars ve end.canStars: TR/EN yer tutucular farkli | GERCEK (kucuk metin kusuru) | iki sozluk anahtarinda yer tutucu ({n} vb.) TR=EN yap |
+| 1 | zemin_kucultme_sinirli (20) | harita_stage3_donus (h03d) | TEST ESKIMESI (gercek kusur DEGIL): kok neden = gerileme.py regex'i (?ms)...spots: \[(.*?)\],\n ; h03d spots satiri "],  // N287: plakalar RESIMDE boyali..." yorumla bittigi icin lazy eslesme sonraki "],\n"e kadar yayiliyor ve yol/kale b() noktalarini da yuva sayiyor (yakalanan 1025 karakter, 49 nokta; gercek 12). Gercek 12 yuvada cift <238 birim YOK (olculdu). Ayni yorum bicimi 2 haritada var. | Test duzeltmesi (esik gevsetmeden): regex spots dizisini yalniz kapanan koseli parantezde ([^\]]*) okusun. Kendi basima degistirmedim: karar sende |
+| 2 | metin_mantik (4 satir) | end.castleStars/end.canStars | GERCEK, DUZELTILDI (N339): TR "{s} yildiz" yer tutucusu {w} icermiyordu (kod w gonderiyor, EN {w} kullaniyor); TR "{s} {w}" yapildi (end.starOne/starMany TR ikisi de "yildiz": gorunen metin ayni) | tamam |
 | 3 | gerileme_listesi_tam (4) | kale_dyn_bayrak, kale_sabit_bayrak, hayalet_kilidi, kale_dyn_birim: notlar/inceleme/gerileme.md'de satir yok | ESKI (dokumantasyon eksigi, kontrol calisiyor) | gerileme.md'ye 4 satir ekle |
 | 4 | genis_resim_serit_yok (3) | harita_stage6_donus 844x390 (disi_x %6) ve 1050x450 (%12,8); harita_stage11_tam 1050x450 (%5,3): resim disi gorunen alan > 0 | GERCEK (G11 ihlali; genis_resim bayrakli, B+ acik) | h06d ve h11t icin ex/E genisletme ya da kamera kenar secenegi (?kenar=1 benzeri) karari; ANAYASA G11 |
 | 5 | tablo_alan_ex_veri (2) | harita_stage11_donus ex=192 gorsel 3072 (beklenen 3840); harita_stage16_donus ex=213 gorsel 3072 (beklenen 3924) | BELIRSIZ (TABLO ex yazilmis ama asset 3072: ya asset eski ya TABLO ex fazla) | h11d/h16d: kol D'ye sor, asset E 3924 mi, yoksa ex=0 mi |
 | 6 | envanter_eksilmez (2) | canli/tablo_stage1_tam.mp4 ve canli/tablo_stage1_tam_maske.png 'eksildi' (dosyalar dalda VAR) | ESKI (envanter kaydi/yol olcutu; dosyalar mevcut) | envanteri yeniden kilitle (--kilitle) ya da kaydi dogrula |
 | 7 | t3b_boru_yeri (1) | oyun.js'te imza 'paths[s.path].at(this.boruYeri(s))' yok; boruYeri fonksiyonu var (satir 27878, kullanim 27928) | ESKI (kod yeniden yazilmis, regex imzasi eskimis) | kontrol regex'ini mevcut boruYeri kullanimina guncelle (davranis testi ile) |
-| 8 | arayuz_mandal (1) | bilesen disi add.text 266 > tavan 265 | GERCEK (1 fazla serbest yazi; kol D/n323 degisikligi) | yeni add.text'i Plaka/Dugme bilesenine tasi (tavan arttirilmaz) |
+| 8 | arayuz_mandal (1) | add.text 266>265 | GERCEK, DUZELTILDI (N339): N297 (1354053f) zafer ekraninda yazi olcmek icin serbest add.text koymustu; arayuz.js'e StilEni(sc, metin, stil) olcum bileseni eklendi, olc() onu kullaniyor (olcum aynı stil z(24,..); tavan 265 degismedi, sayi 265) | tamam |
 | 9 | ara_zemin_durumu_guncel (1) | araclar/ara_zemin_durumu.json tablo verisinden eski | ESKI (turetilmis dosya) | python araclar/harita_genislet.py --durum --yaz |
 | 10 | harita_denetim (1) | kontrol calismadi: assets/tablo_stage12_donus_e.webp yok (dosyalar e_a/e_b iki parca) | ESKI (arac tek parca dosya adi bekliyor; h12d iki parcali E) | harita_denetim'in parcali E dosyalarini (e_a/e_b) taniyacak guncellemesi |
-Toplam 20+4+4+3+2+2+1+1+1+1 = 39.
+Toplam (ilk olcum) 39. N339 sonrasi: #2 ve #8 duzeltildi => gerileme --statik 34 bulgu / 300 (node 5 test 0 bulgu).
 Oncelik: gercek urun kusuru 3 kalem (#4 G11 serit, #2 sozluk, #8 add.text) + #1/#5 belirsiz (kol D). Geri kalan 5 kalem test/liste eskimesi (kozmetik is, urunu etkilemez).
 Dogrulama durumu: #6, #7, #10 icin dosya/kod varligi bu turda elle bakildi; #1 ve #5 kok nedene inilmedi (BELIRSIZ).
+
+## N339 kalan test/liste eskimesi icin yapilacaklar (eşik/istisna eklenmedi)
+- #1 regex duzeltmesi (yukari); #3 gerileme.md'ye 4 satir (kale_dyn_bayrak, kale_sabit_bayrak, hayalet_kilidi, kale_dyn_birim); #6 envanteri --kilitle ile guncelle ya da kayit yolunu dogrula (dosyalar mevcut); #7 t3b_boru_yeri regex'ini mevcut boruYeri kullanimina uyarla (davranis testiyle); #9 python araclar/harita_genislet.py --durum --yaz; #10 harita_denetim e_a/e_b parcali E dosyalarini tanisin.
+- Gercek kalanlar: #4 G11 serit (h06d, h11t), #5 ex/asset (h11d, h16d) kol D karari.

@@ -241,6 +241,13 @@ function YaziEni(sc, metin, rol, o = {}) {
   t.destroy();
   return en;
 }
+// verilen Phaser yazı stiliyle çizilmeden önceki genişlik (rol dışı eski stiller için ölçüm; N339: serbest add.text yerine bileşen)
+function StilEni(sc, metin, stil) {
+  let t = sc.add.text(0, -999, metin, stil),
+    en = t.width;
+  t.destroy();
+  return en;
+}
 // sarılmış bir yazının tek satırdaki genişliği (satır dengeleme)
 function TekSatirEni(sc, t) {
   let ham = sc.add.text(0, 0, t.text, { ...t.style.toJSON(), wordWrap: null }),
@@ -6167,8 +6174,8 @@ var $t = {
   "end.victory": "ZAFER",
   "end.defeat": "KALE DÜŞTÜ",
   "end.castleLeft": "Kalan kale canı: %{n}",
-  "end.castleStars": "Kalan kale canı %{n} → {s} yıldız",
-  "end.canStars": "Can %{n} → {s} yıldız",
+  "end.castleStars": "Kalan kale canı %{n} → {s} {w}",
+  "end.canStars": "Can %{n} → {s} {w}",
   "end.starOne": "yıldız",
   "end.starMany": "yıldız",
   "end.newStar": "Yeni yıldız!",
@@ -30285,11 +30292,7 @@ class Os extends Phaser.Scene {
         if (ipucu) ogeler.push([ipIk, ipucu, "#f0c870", "800"]);
         // N297: yildiz nedeni satiri uzadigi icin: iki oge tek satira sigmiyorsa sirayla: puani birak, "Kalan kale cani" yerine kisa "Can", ikisi birden (ikinci oge altina inip basligi ezmesin)
         if (ipucu && e.stars > 0) {
-          let olc = (yz) => {
-              let t0 = this.add.text(0, -999, yz, z(24, "#fff", "700")),
-                w0 = t0.width;
-              return (t0.destroy(), w0);
-            },
+          let olc = (yz) => StilEni(this, yz, z(24, "#fff", "700")),
             sw = m("end.starMany"),
             kisa = m("end.canStars", { n: e.hpPct, s: e.stars, w: e.stars === 1 ? m("end.starOne") : sw }),
             adaylar = [yeniYildiz + yildizYz + puanYz, yeniYildiz + yildizYz, yeniYildiz + kisa + puanYz, yeniYildiz + kisa],

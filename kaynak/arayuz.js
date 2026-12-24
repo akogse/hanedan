@@ -106,6 +106,13 @@ function YaziEni(sc, metin, rol, o = {}) {
   t.destroy();
   return en;
 }
+// verilen Phaser yazı stiliyle çizilmeden önceki genişlik (rol dışı eski stiller için ölçüm; N339: serbest add.text yerine bileşen)
+function StilEni(sc, metin, stil) {
+  let t = sc.add.text(0, -999, metin, stil),
+    en = t.width;
+  t.destroy();
+  return en;
+}
 // sarılmış bir yazının tek satırdaki genişliği (satır dengeleme)
 function TekSatirEni(sc, t) {
   let ham = sc.add.text(0, 0, t.text, { ...t.style.toJSON(), wordWrap: null }),
