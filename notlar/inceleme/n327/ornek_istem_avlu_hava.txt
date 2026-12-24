@@ -1,0 +1,22 @@
+Repaint ONE existing game asset in THREE weather versions. Make them as THREE SEPARATE images, one after the other, not as a collage.
+
+INPUTS
+- Image 1 (1_avlu_normal.png, 1536x1024, transparent background): the approved empty castle courtyard. Its shape is FINAL.
+- Image 2 (2_kale_gece.png), Image 3 (3_kale_kar.png), Image 4 (4_kale_firtina.png): the castle that will stand inside this courtyard, in its night, snow and storm version. Use them ONLY as reference for the colour of the stone, the light, the snow or the wetness. Do NOT paint the castle.
+
+RULE FOR ALL THREE: keep Image 1 identical in outline, position, scale, wall height, pillars, golden caps, banners, stone pattern, paving pattern and transparency. Only material colour, light and weather on the surface change. Every pillar, banner and coping stone stays exactly where it is in Image 1, because the game cuts all versions with the same mask.
+
+VERSION 1, NIGHT: the same cold deep-blue moonlit stone as the castle in Image 2, dark blue shadows in the joints, darker blue banners, dim gold caps with a small cold highlight. No torches, no light sources, no glow.
+VERSION 2, SNOW: the same frosted pale grey stone as the castle in Image 3. A soft snow cap of 5 to 8 px on the coping and on the pillar caps, with the gold still showing on the lower half of the caps; small icicles under the coping of the front wall; frost on the banners; the paving lightly dusted with snow, stones still visible, a little more snow along the foot of the wall; the ground edge is snow and small stones, no green moss.
+VERSION 3, STORM: the same dark, wet, greenish-grey stone as the castle in Image 4, wet highlights on the coping, small shallow puddles with a faint grey reflection on the paving, soaked darker banners hanging in the SAME place, dark moss. No rain streaks, no fog, no lightning.
+
+YOUR ARTISTIC JUDGEMENT (important)
+You are the art director of this asset, not only its painter. Before painting, look at the inputs and ask yourself what would make this look better in the game: richer stone, better light, more convincing frost or wet stone, better harmony with the castle. If you have a better idea than the text above for colour, light, material, weather detail or finish, USE IT.
+LOCKED, never change, because the game code depends on it: outline, position, scale, wall height, number and place of pillars and banners, the open entrance, the empty floor, transparency, image size, file names.
+If your better idea would need a LOCKED item to change, do not apply it: paint the version as asked and describe the idea instead.
+After the images, write in Turkish, in at most 5 short lines: what you improved on your own, and any idea you did not apply and why.
+
+OUTPUT: three PNG files, each exactly 1536x1024 px with real alpha transparency, same framing as Image 1.
+FORBIDDEN: castle, towers, gates, doors, trees, people, animals, fire, text, logos; changing the outline; a new or missing pillar or banner; a coloured, white, grey or checkerboard background; snow, puddles or shadow painted outside the asset; collage.
+
+OUTPUT FILE NAMES: avlu_gece.png, avlu_kar.png, avlu_firtina.png
