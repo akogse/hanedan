@@ -1,10 +1,14 @@
 # N318: yuva listesi degerlendirme (kol A). Kullanim: python -X utf8 -E araclar/n318_yuva.py <stage_key> "x,y;x,y;..." ; t270 araclarini YALNIZ OKUR (bytecode yazmaz).
-import sys, os, math
+import sys, os, math, json
 os.environ['PYTHONDONTWRITEBYTECODE'] = '1'; sys.dont_write_bytecode = True
 SP = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); sys.path.insert(0, os.path.join(SP, 't270', 'araclar'))
 import yuva_yarar as Y, harita_denetim as HD, bplus_model as BM, e_paketi_uret as E, duzeltme_olc as DO, n280_kapsama as K
 key = sys.argv[1]; hk = 'harita_' + key; d = dict(HD.veri()[hk]); T = E.tablo()
 pl = [tuple(map(float, s.split(','))) for s in sys.argv[2].split(';')]
+if os.environ.get('N318_YOL'):
+    _o = json.load(open(os.environ['N318_YOL'])); d['paths'] = _o['paths']; d['castle'] = tuple(_o['castle']); d['ankraj'] = tuple(_o['ankraj'])
+    _hd = HD.veri(); _hd[hk] = d
+    HD.veri = lambda *a, **k: _hd
 yol = {}
 for i, p in enumerate(d['paths']):
     c = Y.TY.catmull(p) if len(p) > 3 else p; out = []

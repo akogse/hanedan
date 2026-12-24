@@ -18,6 +18,9 @@ for i, (x, y) in enumerate(sp): cv2.ellipse(im, (x, y), (46, 24), 0, 0, 360, (0,
 x0, y0, x1, y1 = S['F_kutu']
 for (a, b) in S.get('kirmizi_xler', []): cv2.line(im, (a-18, b-18), (a+18, b+18), (0, 0, 255), 6); cv2.line(im, (a-18, b+18), (a+18, b-18), (0, 0, 255), 6)
 for (a, b, c, e) in S.get('kirmizi_cizgi', []): cv2.line(im, (a, b), (c, e), (0, 0, 255), 4)
+if S.get('takim'):
+    _t = json.load(open(os.path.join(KO, S['takim']), encoding='utf-8')); _p = np.array([[(a - 166.75) / 0.7829, (b - 111.17) / 0.7829] for a, b in _t['halka_E_tuval_px']], np.int32)
+    cv2.polylines(im, [_p.reshape(-1, 1, 2)], True, (255, 90, 0), 3, cv2.LINE_AA); _c = _p.mean(0).astype(int); cv2.putText(im, 'KEEP BARE FLAT GROUND', (int(_c[0]) - 150, int(_c[1])), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 90, 0), 2, cv2.LINE_AA)
 cv2.rectangle(im, (x0, y0), (x1, y1), (0, 140, 255), 4); cv2.imwrite(os.path.join(d, '3_duzeltme_isaretli.png'), im)
 T_ = lambda p: (round(ox + p[0] * ic_w / 1536), round(oy + p[1] * ic_h / 1024)); F = S['F']; Fi = T_(F)
 pl = ' '.join('NEW plate G%d: inside the GREEN ELLIPSE at Image 3 (%d,%d) (Image 1 about (%d,%d)) paint ONE new round stone tower platform centred on the ellipse.' % (i + 1, x, y, *T_((x, y))) for i, (x, y) in enumerate(sp))
@@ -28,14 +31,14 @@ t = f"""You are correcting AND extending the artwork of a mobile tower-defense b
 INPUTS
 - Image 1 (1_sablon.png, 1536x1024, 3:2): the approved illustration sits in the middle of the frame at reduced size ({ic_w}x{ic_h} px, centred, left edge x={ox}, top edge y={oy}). The margins around it are EMPTY (transparent).
 - Image 2 (2_kenar_referansi.png): crops of the left edge (left half) and the right edge (right half) of the approved illustration at full resolution: reference for texture, colour, brush style and detail when you extend the margins.
-- Image 3 (3_duzeltme_isaretli.png, 1536x1024): the same illustration at full size with MARKINGS: GREEN ellipse (G1..G{len(sp)}) = where a build plate must be painted; ORANGE rectangle (letter F) = the road end{S.get('kirmizi_acik','')}. The markings only show positions; they must NOT appear in the result. To map a position from Image 3 to Image 1: x1 = {ox} + x3*{ic_w/1536:.4f}, y1 = {oy} + y3*{ic_h/1024:.4f}.
+- Image 3 (3_duzeltme_isaretli.png, 1536x1024): the same illustration at full size with MARKINGS: GREEN ellipse (G1..G{len(sp)}) = where a build plate must be painted; ORANGE rectangle (letter F) = the road end{S.get('kirmizi_acik','')}{S.get('legend_ek','')}. The markings only show positions; they must NOT appear in the result. To map a position from Image 3 to Image 1: x1 = {ox} + x3*{ic_w/1536:.4f}, y1 = {oy} + y3*{ic_h/1024:.4f}.
 
 TASK ({S.get('njob','three')} jobs in ONE pass, output ONE image)
 1. EXTEND THE FRAME: fill the empty margins of Image 1 so the whole frame becomes one continuous painting: continue every element touching the edge of the illustration straight outward, same light, palette, brush style and detail; same horizon height; no blur, no mirrored or repeated copies. Edge specifics: {S['kenar']}
 2. PLACE BUILD PLATES. {pl} The positions are not painted in the illustration (at most faint round ground marks; remove those not under a green ellipse). If the ground under a green ellipse is not flat and clear, first paint a small flat cleared patch of the same ground type around it and put the plate on it. All plates identical: same round stone platform, size, perspective, light and weathering.
 3. BRIDGE FOOT TRANSITION (road end). {fis}{S.get('ek_is','')} Paint ONLY this ground; draw no castle, bridge, stairs, gate, courtyard or wall.
 
-{S.get('rem_par','')}The corrected illustration stays in the middle of the frame at the same size and position as in Image 1; everything outside the jobs stays identical, repainted only where the jobs require and blended seamlessly.
+{S.get('rem_par','')}{S.get('keep_par','')}The corrected illustration stays in the middle of the frame at the same size and position as in Image 1; everything outside the jobs stays identical, repainted only where the jobs require and blended seamlessly.
 Output exactly 1536x1024 pixels (3:2), one PNG, no transparency anywhere, no flat-colour bands.
 
 FORBIDDEN
@@ -43,7 +46,7 @@ FORBIDDEN
 
 YOUR ARTISTIC JUDGEMENT (important)
 You are the art director of this map, not only its painter. Before painting, look at all inputs and ask yourself what would make this look better in the game: richer colour, light, material, texture, atmosphere, a more convincing continuation of the edges, more natural ground around the plates. If you have a better idea than the text above, USE IT.
-LOCKED, never change, because the game code depends on it: the course, width and ends of the roads (the road end F at the marked place), the number ({NPL}), places and size of the build plates G1 to G{NPL}, the flat empty ground left for the castle beyond F, the frame and scale (the approved illustration stays at {ic_w}x{ic_h} px at x={ox}, y={oy} of Image 1), the image size 1536x1024 and the file name.
+LOCKED, never change, because the game code depends on it: the course, width and ends of the roads (the road end F at the marked place), the number ({NPL}), places and size of the build plates G1 to G{NPL}, the flat empty ground left for the castle beyond F{S.get('locked_ek','')}, the frame and scale (the approved illustration stays at {ic_w}x{ic_h} px at x={ox}, y={oy} of Image 1), the image size 1536x1024 and the file name.
 If your better idea would need a LOCKED item to change, do not apply it: paint the image as asked and describe the idea instead.
 AFTER THE IMAGE: write in Turkish, in at most 5 short lines: what you improved on your own, and any idea you did not apply and why.
 

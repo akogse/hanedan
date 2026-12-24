@@ -1,7 +1,7 @@
-# h16d ON HAZIRLIK (HAZIR DEGIL, kullaniciya verilmez)
-n303 --paket (ko10 kopyasindan, --yuva yuva_dunya.json) 8/8 YESIL (madde 7 ZIP ONCESI modu).
-- Yuva: 21 -> 12 (dunya, yuva_dunya.json): 210,528; 414,684; 270,876; 738,936; 770,540; 1026,480; 1182,696; 1446,492; 1446,732; 1662,840; 820,790 (yeni, G8h bosluk); 300,1040 (yeni). Cikarilanlar: 1,4,6,8,10,12,14,15,18,19(yerine),20,21 (bant [4,8,10,14,18] + yigilma + yola uzak). SERT 0, yatay yigilma(250/126) 0, bant 3 ekran 0, G8h 0. TABLO'ya YAZILMADI (oyun.js yamasi sonra).
-- Sahne okumasi (3_duzeltme_isaretli.png, tam boy): G6,G7,G8,G9,G10,G5,G2 acik zeminde, yola yakin. G11 kemik tabanina, G4 kemik kumesine, G1 kaya/kemige, G12 kaya kenarina yakin: istem 'duz temiz yama ciz' diyor; ChatGPT sonucunda bu 4 yer elle bakilmali.
-- F = (1182,625) = TABLO yol sonu (madde 4 YESIL). Gorunen yol (1085,545)'te eriyor, istem ~125 px tas yol cizdirir, F'den sonra duz bos zemin (N325 modeli: avlu YOK).
-- Avlu/hayalet/ayak izi/on sur: N325 geregi YAPILMADI (kale takimi kodda gelecek).
-- Birlesik tek istem: EXTEND + PLACE + BRIDGE FOOT, 1_sablon + 2_kenar_referansi + 3_duzeltme_isaretli + istem.txt. kontrol_raporu.md ve yuva*.json ZIP'e girmez.
+# h16d ON HAZIRLIK v2 (takim) - HAZIR DEGIL, kullaniciya verilmez
+n303 --paket (ko10 kopyasi, TABLO yolu YAMALI gecici kopya): 1,2,3,5,6,7,8 YESIL; madde 4 KIRMIZI (dE 23.1, resim sonrasi bakilacak).
+- Yol duzeni (N329(2)): F/kale noktasi (1773,698) -> (1403,640) dunya (px 936,587): yol ana yolda (1350,592)'den F'ye iner, takim G926 (>=900) halkasi plato uzerine oturur. Dosyalar: notlar/inceleme/n318/yol_duzeni_h16d.json + yol_duzeni_h16d.patch (oyun.js: paths/spots/castle/ankraj, `git apply --check` yapilmali), notlar/inceleme/n328/stage16_donus_takim.json (halka, E tuval px). Araclar: n318_takim.py (N318_YOL/N318_PRUNE ortam), n318_yama.py.
+- Yuva 10 (yuva_dunya.json): halka icindeki ve <70 br plakalar cikarildi; eski G8-benzeri (1446,492) ve (1662,840) gitti. SERT 0, kum250 0, bant 0, G8h 0, korumasiz 0, kapsama min %7.0.
+- Isaretli resim: mavi ince halka 'KEEP BARE FLAT GROUND' + turuncu F kutusu + yesil G1..G10. Istem: EXTEND + PLACE + BRIDGE FOOT + KEEP BARE FLAT GROUND (eski yol parcasini halka icinde ortmeyi soyler), N327 bolumu ve KILITLI listesi (halka ici bos zemin dahil).
+- Sahne okumasi (tam boy 3_duzeltme_isaretli.png): halka plato uzerinde, sol ust kenari kemik yaylarina degiyor (istem halka icindeki kemigi silmesini soyler). G1-G10 yola yakin, acik zeminde; G9 kemik tabanina, G10 kaya kenarina yakin (temiz yama). F kutusu yolun ucu ile halkanin sol kenarinda.
+- ACIK: madde 4 dE 23.1: F'nin altinda yol uzantisi yok (resim henuz boyanmadi), RESIM SONRASI olculur. Yama 'git apply --check' ile kol C'de dogrulanmali; n303 yama uygulanmis ko10 kopyasiyla (gecici) kosuldu, oyun.js geri alindi.
