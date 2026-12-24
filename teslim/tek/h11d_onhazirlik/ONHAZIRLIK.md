@@ -1,6 +1,6 @@
-# h11d ON HAZIRLIK (HAZIR DEGIL, kullaniciya verilmez)
-n303 --paket (ko10 kopyasindan): 8/8 YESIL (madde 7 ZIP ONCESI modu).
-- Yuva 19 -> 10 (yuva_dunya.json): SERT 0, kum250 0, bant 0, G8h 0, korumasiz 0, kapsama min %7.1. 12'ye yakin degil: harabe/mezarlik cogu alan yuvaya uygun degil.
-- Sahne okumasi (tam boy 3_duzeltme_isaretli.png): G1, G2 harabe avlusu kaldirimi, G6, G8, G9, G7 acik camurlu zeminde; G10 agac/kaya yaninda (sol giris), G3 mezar taslari arasinda, G4 harabe duvar tabaninda, G5 mezarlik kenari: istem 'temiz duz yama' der; ChatGPT sonucunda bu 4 yere elle bakilacak.
-- F (1212,753) = TABLO yol sonu = boyali yol ucu (madde 4 YESIL, dE 3.7). Yol kopuklugu YOK.
-- Avlu/hayalet: N325 geregi YAPILMADI.
+# h11d ON HAZIRLIK v2 (takim) - HAZIR DEGIL, kullaniciya verilmez
+n303 --paket (TABLO yolu yamali gecici ko10 kopyasi): 1,2,3,5,6,7,8 YESIL; madde 4 KIRMIZI (dE 15.8, F kutusu kemer/harabe duvari altinda; resim sonrasi olculur).
+- Yol duzeni (N329(2)): F/kale (1212,753)(eski px) -> TABLO (1288,760) dunya (px 859,667); yol (1282,750)'den F'ye kisa uzanti. Takim G946. Dosyalar: notlar/inceleme/n318/yol_duzeni_h11d.json + .patch (git apply --check), notlar/inceleme/n328/stage11_donus_takim.json.
+- Yuva 10: halka ici 2 plaka (1542,734; 1662,590) ve (1566,974; 1806,1010; 534...) yerine yeni: 1170,500; 400,560; 1090,760; 1450,800. SERT 0, kum250 0, bant 0, G8h 0, korumasiz 0, kapsama min %11.8, zoom 0.943/0.834/0.943.
+- Sahne okumasi (tam boy): manastir harabesi; G1/G2 fayans avluda, G9 sol kapi onunde, G10 harabe kemerin dibinde (F kutusunun solu), G3/G4 mezar tasi/harabe duvar yaninda, G5 acik cimen, G8/G10 yol ustu yakin. Mavi halka sag ortada kemerli koprunun bir kismini (arkadlar) ve bos platoyu kapsiyor: istem halka icindeki kemer/harabe parcalarini ortmeyi ve bos duz zemin birakmayi soyler; kemerler kalirsa goz denetimi bakar. F kutusu kemer ayagiyla ust uste -> madde 4 resim sonrasi.
+- ACIK: yama kol C'de dogrulanmali.
