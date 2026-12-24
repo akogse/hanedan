@@ -5,11 +5,11 @@
   "1": {
    "ad": "plakalar (N280)",
    "durum": "KIRMIZI",
-   "neden": "korumasiz yol parcasi (-288,947)->(260,849): 768 br, ekran ici ~364 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); bilgi: yedekli/ortusen aday [2, 4, 7, 8] (kirmizi sayilmaz)",
+   "neden": "korumasiz yol parcasi (-288,947)->(284,831): 808 br, ekran ici ~401 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); bilgi: yedekli/ortusen aday [2, 3, 5, 6] (kirmizi sayilmaz)",
    "olcum": {
     "yuva": 10,
     "kapsama_min": 6.5,
-    "kapsama_ort": 14.7
+    "kapsama_ort": 14.4
    }
   },
   "2": {
@@ -60,7 +60,7 @@
   "6": {
    "ad": "G8h",
    "durum": "ISTISNA",
-   "neden": "madde 6 G8h istisna ONAYLI: kripta catisi yuva alamaz (G8h bos yer kripta catisinda); bot 3/3 kale 30/30 | ham bulgu: iki kol arasi bos yuva yeri 19 aday, ornek [(1027, 255), (1027, 279), (1051, 255)]"
+   "neden": "madde 6 G8h istisna ONAYLI: kripta catisi yuva alamaz (G8h bos yer kripta catisinda); bot 3/3 kale 30/30 | ham bulgu: iki kol arasi bos yuva yeri 15 aday, ornek [(1027, 255), (1027, 279), (1051, 255)]"
   },
   "7": {
    "ad": "E kenar uzatma",
