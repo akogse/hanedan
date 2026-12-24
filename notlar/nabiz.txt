@@ -907,3 +907,4 @@
 24.12 13:09 | N301 TABLO HAZIR: 32 bolum min kule (kol-telemetri notlar/inceleme/n301/min_kule.md); b31 dengeli gecmiyor ama zirhli/kisla/alan geciyor; b32 min 13; N302 OZET+31 harita raporu hazir
 24.12 13:10 | N301 TABLO HAZIR (kol-telemetri 3e9cd5f7 n301/min_kule.md): b32 min 13; b31 (h15d) dengeli botla gecilmiyor, alan/zirhli/kisla stratejileriyle geciliyor. N302 31 harita raporu + OZET.md. Zirhli k-1 bazi bolumlerde geciyor: min kule stratejiye bagli. KOL B YENI GOREV BEKLIYORUM
 24.12 13:17 | yeni N yok. Havuzdan: KOL B H1 regresyon turu (n323-kold), KOL C H3 EN metin (n336-birlestirme); KOL D h99t 13 kule olcumu + h12t botlari
+24.12 13:34 | KOL C H3 EN metin bitti (n336-birlestirme, h3_en_metin.md): 2 yazim hatasi duzeldi, 844x390 tasma 0, gerileme 15, node 0; ton tercihleri listede (932x430 bakilmadi). Bellek %86: simdilik yeni is acilmadi. YENI GOREV BEKLIYORUM
