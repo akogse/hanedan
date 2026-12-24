@@ -901,3 +901,4 @@
 24.12 12:22 | KOL C: gerileme spots ayristirici duzeldi, 34->15 bulgu, node 5 test 0 (n336-birlestirme). Gizlenen 1 gercek bulgu cikti: stage12_donus yuva 0-1 arasi 231 < 238 (plaka resimde boyali: resim ya da kol D). KOL C YENI GOREV BEKLIYORUM
 24.12 12:23 | KOL D a3f22b5a: h05d hasarli kale firtina tonunda (gecici; %33 alti gercek kare sirada, sonra goz). h99t usta -%17 ve h08t orta kale %57->%1 bot sinirinda DISINDA: h99t 11 kule + 2 maden, h08t 10->13 yuva (TABLO.zor degismedi), yeniden olculuyor; yeni yerlesim goze tekrar gidecek
 24.12 12:29 | KOL D: h05d GOZE HAZIR (%33 alti gercek kare var; bot usta 3/3 %100, orta fark 6 puan: sinir icinde); goz cagrildi
+24.12 12:30 | GOZ h05d v2 GECER (Z1 gecici cozumle kapandi). h05d: goz temiz + bot sinirda -> BAGLANDI (inceleyen onayli, KULLANICI TAMAM BEKLER). Hafif: agir hasar dumani duz cizgiyle kesiliyor; gece haritalarinda hasar tonu karesi gorulmedi
