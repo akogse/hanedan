@@ -14,3 +14,5 @@ SIRADAKI
 ##  N340 (kol B): HUD secenek kareleri. Yerel deneme agaci scratchpad/n340_wt (n323-kold, ?hud=A|B|C; kod commit EDILMEZ, yama kopyasi n340/oyun_deneme_hud.js.txt). Sayim k5/n340/sayim.sh (cur,A,B,C x 667/844 x 34 bolum) calisiyor; ardindan 3 harita karesi + yan yana gorsel. Yeniden baslatma: sh k5/n340/sayim.sh ve olc.py yeniden.
 
 ## 24.12 18:04 N340 (kol B): HUD secenek kareleri. Yerel deneme agaci scratchpad/n340_wt (n323-kold, ?hud=A|B|C; kod commit EDILMEZ, yama kopyasi n340/oyun_deneme_hud.js.txt). Sayim k5/n340/sayim.sh (cur,A,B,C x 667/844 x 34 bolum) calisiyor; ardindan 3 harita karesi + yan yana gorsel. Yeniden baslatma: sh k5/n340/sayim.sh ve olc.py yeniden.
+
+## 24.12 18:12 N340 (kol B): HUD secenek kareleri. Yerel deneme agaci scratchpad/n340_wt (n323-kold, ?hud=A|B|C; kod commit EDILMEZ, yama kopyasi n340/oyun_deneme_hud.js.txt). Sayim k5/n340/sayim.sh (cur,A,B,C x 667/844 x 34 bolum) calisiyor; ardindan 3 harita karesi + yan yana gorsel. Yeniden baslatma: sh k5/n340/sayim.sh ve olc.py yeniden.
