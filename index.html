@@ -14939,22 +14939,22 @@ function n278KaleOlcek(F, KF, W, H, z, vx, vy, MU, MA, canvasH, kmin, kmax, BBT)
   return { G: g, bagli, altAsim: kmin != null && g < kmin, tepeEkranY: sy - (KF[1] - BB[1]) * g * z, L };
 }
 var N270AVLU = { kapali: new URLSearchParams(location.search).get("avlu") === "0", g: +new URLSearchParams(location.search).get("avlu_g") || 0, turEski: new URLSearchParams(location.search).get("tur") === "eski", dy: new URLSearchParams(location.search).has("avlu_dy") ? +new URLSearchParams(location.search).get("avlu_dy") : null, dx: new URLSearchParams(location.search).get("avlu_dx") === null ? null : +new URLSearchParams(location.search).get("avlu_dx"), hava: new URLSearchParams(location.search).get("avlu_hava") };
-// N325: AVLU TAKIMI (?avlutakim=1, varsayilan KAPALI): avlu haritaya boyali degil, kaleyle birlikte konan ayri parca. Arka katman (zemin + arka sur) -> kale -> on katman
-// (on sur + iki giris diregi) AYNI F (kopru ucu = boyali yolun ucu) ve AYNI G. Tuval 1536x1024; kale resmi pikseli -> tuval: x*0.76+262, y*0.76+14 (notlar/inceleme/n325/sablon.py).
-// Doku adlari: avlu_arka / avlu_on (+ _gece/_kis/_firtina); araclar/n325_ayir.py avlu_<hava>.png'yi ikiye ayirir. Dokular yoksa bayrak acik olsa da eski yerlesim kalir.
-// ac = giris acikliginin ortasi (tuval x): on katman burada iki parcaya bolunur; her parca KENDI direginin tabanina gore siralanir (kopruden giren sol diregin onunden, sag diregin arkasindan gecer).
-// BB = takimin opak siniri (G orani, KF ile ayni eksen): ekran kiskaci kaleyi degil butun takimi sigdirir.
+// N325/N326: AVLU TAKIMI (?avlutakim=1, varsayilan KAPALI): avlu haritaya boyali degil, kaleyle birlikte konan ayri parca. Arka katman (avlu resminin tamami) -> kale -> on katman
+// (on sur, kopru direginin sagindan baslar) AYNI F (kopru ucu = boyali yolun ucu) ve AYNI G. Tuval 1536x1024; kale resmi pikseli -> tuval: x*0.76+262, y*0.76+14 (notlar/inceleme/n325/sablon.py).
+// Doku adlari: avlu_arka / avlu_on (+ _gece/_kis/_firtina); araclar/n325_ayir.py avlu_<hava>.png'den uretir. Dokular yoksa bayrak acik olsa da eski yerlesim kalir.
+// TABLO.takim = {x, y, g, tablo}: kopru ucu, kale boyu, yalniz bayrak acikken TABLO'ya islenen alanlar (ornek: buyuk boyali avlusu olmayan harita resmi).
+// BB = takimin opak siniri (G orani, KF ile ayni eksen): ekran kiskaci kaleyi degil butun takimi sigdirir. taban = on surun kopru yanindaki taban y'si (tuval): derinlik sirasi.
 var AVLUTAKIM = {
   acik: new URLSearchParams(location.search).get("avlutakim") === "1",
-  tw: 1536, th: 1024, s: 0.76, ox: 262, oy: 14, kg: 1200, ac: 412,
-  taban: [765, 856], // sol / sag giris direginin taban y'si (tuval)
-  BB: [0.025, 0.0258, 1.083, 1.044],
+  tw: 1536, th: 1024, s: 0.76, ox: 262, oy: 14, kg: 1200, taban: 872,
+  BB: [0.0307, 0.0258, 1.0702, 1.0252],
 };
-// saf: kopru ayagi KF (kale kesri) -> takim tuvalindeki origin, tuval olcegi (dunya/tuval pikseli) ve on parcalarin derinligi
+// saf: kopru ayagi KF (kale kesri) -> takim tuvalindeki origin, tuval olcegi (dunya/tuval pikseli) ve on katmanin derinligi
 function n325Yer(F, KF, G, ayna) {
   const A = AVLUTAKIM, k = G / (A.kg * A.s), kx = ayna ? 1 - KF[0] : KF[0], ux = (kx * A.kg * A.s + A.ox) / A.tw, oy = (KF[1] * A.kg * A.s + A.oy) / A.th;
-  return { x: F.x, y: F.y, ox: ayna ? 1 - ux : ux, oy, k, dSol: F.y + (A.taban[0] - oy * A.th) * k, dSag: F.y + (A.taban[1] - oy * A.th) * k };
+  return { x: F.x, y: F.y, ox: ayna ? 1 - ux : ux, oy, k, dOn: F.y + (A.taban - oy * A.th) * k };
 }
+if (AVLUTAKIM.acik) Object.assign(zt, { avlu_arka: "assets/avlu_arka.webp?v=56fe63d9", avlu_on: "assets/avlu_on.webp?v=c12829e0", tablo_stage10_tam_t: "assets/tablo_stage10_tam_t.webp?v=7fb857cb" });
 // bu bolumde kullanilacak iki doku adi (havaya gore; yoksa normal; o da yoksa null)
 function n325Doku(e, var_) {
   if (!AVLUTAKIM.acik) return null;
@@ -15344,6 +15344,8 @@ var TABLO = {
   },
   harita_stage10_tam: {
     img: "tablo_stage10_tam_e",
+    // N326: yalniz ?avlutakim=1: kopru ucu = boyali yolun ucu, resim = N282 onayli resim (buyuk boyali avlu yok) + R1 plaka silme yamasi (araclar/n326_zemin.py)
+    takim: { x: 1857, y: 628, g: 946, tablo: { img: "tablo_stage10_tam_t" } },
     avlu: { dx: -206, dy: 70, ankraj: { x: 2162.7, y: 475.5 }, kale: 560, kaleMin: 681, kaleMax: 945, kaleG: 780, kaleGSabit: 815, kapi: { x: 1904.0, y: 571.3, gen: 168 }, yol: [{ x: 1755.5, y: 655.1 }], poli: [[1947.1, 224.0], [1995.0, 192.9], [2186.6, 176.1], [2402.2, 192.9], [2426.1, 271.9], [2605.8, 451.6], [2617.7, 487.5], [2450.1, 559.3], [2186.6, 571.3], [2007.0, 583.3], [1935.1, 499.5], [1899.2, 451.6], [1947.1, 355.8]], onsur: { img: "tablo_stage10_tam_onsur", x: 1789.1, y: 329.4, w: 879.0, h: 407.2 } },
     kaleHava: null,
     kaleTint: 0xddc6b4,
@@ -15716,6 +15718,7 @@ var TABLO = {
     canli: { isik: [[104, 232, 16734778], [1424, 172, 9425151], [94, 942, 8257418], [1414, 972, 10354506], [614, 532, 12611839]], vadi: [170, 330], zemin: [600, 1010] },
   },
 };
+if (AVLUTAKIM.acik) for (let t of Object.values(TABLO)) if (t.takim?.tablo) Object.assign(t, t.takim.tablo);
 // tek tablo haritanın canlı videosu (resmin birebir hizalı canlanmış hâli): video yalnız maskenin beyaz yerlerinde (hızlı akan su, şelale, ateş; yapay zekânın yavaş "yüzen" sahnesi alınmaz) oynar,
 // yol ve zemin keskin resimden gelir. Video gelen haritada koddaki ortam efektleri kapalı (kullanıcı videoyu istiyor)
 // adresler düz yazılır: derleyici içerik parmak izi ekler, değişen maske/video telefonda yenilenir
@@ -25208,12 +25211,8 @@ class Rs extends Phaser.Scene {
       this.castle = this.add.image(F.x, F.y, this.kaleHava).setOrigin(KF[0], KF[1]).setFlipX(ayna);
       this.n325 = null;
       if (TK) {
-        let im = (k) => this.add.image(F.x, F.y, k).setFlipX(ayna),
-          A = AVLUTAKIM,
-          arka = im(TK[0]),
-          sol = im(TK[1]).setCrop(0, 0, A.ac, A.th),
-          sg = im(TK[1]).setCrop(A.ac, 0, A.tw - A.ac, A.th);
-        this.n325 = { arka, sol, sag: sg, F, KF, ayna };
+        let [arka, on] = TK.map((k) => this.add.image(F.x, F.y, k).setFlipX(ayna));
+        this.n325 = { arka, on, F, KF, ayna };
       }
       this.kaleAyna = ayna;
       (this.castle.setScale(G / this.castle.width).setDepth(F.y - G * 0.55), (this.castleInBg = !1), (this.kaleSprite = !0), this.kaleTint());
@@ -26800,13 +26799,13 @@ class Rs extends Phaser.Scene {
     // tur sonu kamera kaymasi kale tepesini HUD'un altina sokmasin (artan pay, tasarim birimi)
     this.n278TepePay = r.tepeEkranY - MENU_UST;
   }
-  // N325: takimin uc parcasi kaleyle ayni F ve G'ye oturur; arka kale golgesinin de altinda, on parcalar kendi direklerinin taban derinliginde
+  // N325: takimin iki katmani kaleyle ayni F ve G'ye oturur; arka kale golgesinin de altinda, on katman on surun taban derinliginde (kopru ustundeki birim onun arkasinda)
   n325Olcek(G) {
     let T = this.n325;
     if (!T) return;
     let Y = n325Yer(T.F, T.KF, G, T.ayna);
-    for (let q of [T.arka, T.sol, T.sag]) q.setPosition(Y.x, Y.y).setOrigin(Y.ox, Y.oy).setScale((Y.k * AVLUTAKIM.tw) / q.width);
-    (T.arka.setDepth(this.castle.depth - 2), T.sol.setDepth(Y.dSol), T.sag.setDepth(Y.dSag));
+    for (let q of [T.arka, T.on]) q.setPosition(Y.x, Y.y).setOrigin(Y.ox, Y.oy).setScale((Y.k * AVLUTAKIM.tw) / q.width);
+    (T.arka.setDepth(this.castle.depth - 2), T.on.setDepth(Y.dOn));
   }
   kozHaleKur(F, KF, G, ayna) {
     let k = this.kozPl?.hale,
@@ -26842,7 +26841,7 @@ class Rs extends Phaser.Scene {
     if (this.n325) {
       let tb = this.stage.tablo,
         st = { ...this.stage, tablo: { ...tb, kaleIsik: tb?.kaleIsik && { ...tb.kaleIsik, rim: null } } };
-      for (let q of [this.n325.arka, this.n325.sol, this.n325.sag]) this.kaleTint.call({ kaleSprite: !0, stage: st, castle: q });
+      for (let q of [this.n325.arka, this.n325.on]) this.kaleTint.call({ kaleSprite: !0, stage: st, castle: q });
     }
   }
   kapi(e = 0) {

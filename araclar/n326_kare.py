@@ -1,0 +1,35 @@
+# N326: ?avlutakim=1 ile gercek oyundan deviceScaleFactor 3 kareler (buyutme YOK): dolu kule 3 ekran + kale kirpmasi; 844x390'da sira kareleri (kahraman durusu, dusman kopru ucunda/ustunde, ikisi birlikte) + agir hasar.
+# python -X utf8 -E araclar/n326_kare.py <h10t> [cikti_dizin]     (ortak tarayici kilidi disaridan alinir)
+import sys, os, json, subprocess, time, re
+sys.path.insert(0, 'C:/Users/User/AppData/Local/Temp/claude/s/046920413632/scratchpad/n249_w')
+import lib; from lib import *; from PIL import Image
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); h = sys.argv[1]; OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(KOK, 'notlar/inceleme/n326'); PORT = '8843'
+m = re.fullmatch(r'h(\d+)([td])', h); key = 'harita_stage%d_%s' % (int(m.group(1)), {'t': 'tam', 'd': 'donus'}[m.group(2)]); lib.URL = 'http://127.0.0.1:%s/index.html?avlutakim=1' % PORT
+srv = subprocess.Popen([sys.executable, '-X', 'utf8', '-E', '-m', 'http.server', PORT, '--bind', '127.0.0.1'], cwd=KOK, stdout=-3, stderr=-3); time.sleep(1.5)
+B = """()=>{const b=window.__game.scene.getScene('Battle'),c=b.cameras.main,k=b.castle,H=b.scale.height,wv=c.worldView,o=b.game.canvas.getBoundingClientRect().height/H,z=c.zoom*o,G=k.displayWidth,T=b.n325,q=AVLUTAKIM.BB,X=k.x-k.originX*G,Y=k.y-k.originY*G,S=(x,y)=>[Math.round((x-wv.x)*z),Math.round((y-wv.y)*z)],A=b.n278AV,vx=c.midPoint.x-c.width/c.zoom/2,vy=c.midPoint.y-c.height/c.zoom/2;
+const s=n278KaleOlcek(A.F,A.KF,c.width,c.height,c.zoom,vx,vy,MENU_UST,MENU_ALT,b.scale.displaySize.height,null,null,A.BB);
+return {resim:b.stage.tablo.img,F:[k.x,k.y],G:Math.round(G),G_max:Math.round(s.G),sinir:s.bagli,L:Object.fromEntries(Object.entries(s.L).map(([a,v])=>[a,Math.round(v)])),derinlik:T&&{arka:Math.round(T.arka.depth),kale:Math.round(k.depth),on:Math.round(T.on.depth)},tint:T&&[k.tintTopLeft,T.arka.tintTopLeft,T.on.tintTopLeft],kutu_css:[...S(X+q[0]*G,Y+q[1]*G),...S(X+q[2]*G,Y+q[3]*G)],kahraman:[Math.round(b.hero.x),Math.round(b.hero.y)],F_css:S(k.x,k.y),z,kule:b.towers.filter(Boolean).length,yuva:b.stage.buildSpots.length,yol_uzunluk:Math.round(b.paths[0].length)}}"""
+R = {}
+try:
+  with sync_playwright() as p:
+    for w, hh in ((844, 390), (667, 375), (1050, 450)):
+        br, pg, errs = acik(p, w, hh, 3)
+        try:
+            sid = pg.evaluate("(key)=>{for(let i=1;i<=200;i++){try{const e=bolumBul(i); if(haritaTam(e)===key) return i}catch(x){}} return null}", key); savas(pg, sid); pg.wait_for_timeout(1200)
+            pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle');b.gold=99999;b.basarimSay=()=>{};const ids=Object.keys(oe),o=['archer','fire','ballista','frost','storm'];b.stage.buildSpots.forEach((q,i)=>{const t=o[i%5];b.build(i,ids.includes(t)?t:ids[i%ids.length])})}"); pg.wait_for_timeout(4000)
+            r = pg.evaluate(B); f = os.path.join(OUT, f'{h}_oyun_{w}x{hh}.jpg'); pg.screenshot(path=f, type='jpeg', quality=90); x0, y0, x1, y1 = r['kutu_css']
+            kir = lambda src, ad, sol=70: Image.open(src).crop((max(0, 3 * (x0 - sol)), max(0, 3 * (y0 - 12)), min(3 * w, 3 * (x1 + 15)), min(3 * hh, 3 * (y1 + 20)))).save(os.path.join(OUT, ad), quality=92)
+            kir(f, f'{h}_kale3x_{w}x{hh}.jpg')
+            if w == 844:
+                t = os.path.join(OUT, '_t.jpg')
+                pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle');b.towers.forEach(t=>t&&(t.update=()=>{}));b.waves.start(0)}"); pg.wait_for_timeout(7000)
+                for ad, uz, kah in (('sira1_dusman_kopru_ucu', [300, 235], 0), ('sira2_dusman_kopru_ustu', [215, 150, 90], 0), ('sira3_birlikte', [235, 170], 1)):
+                    r[ad] = pg.evaluate("""([uz,kah])=>{const b=window.__game.scene.getScene('Battle'),P=b.paths[0],en=b.enemies.filter(e=>e.alive&&!e.flying);b.scene.resume();b.hero.view.setVisible(!!kah);b.hero.birakHepsi();b.hero.engaged=null;
+                      en.forEach((e,i)=>{e.view.setVisible(i<uz.length);if(i<uz.length){e.path=P;e.dist=P.length-uz[i];e.lane=0;const q=P.at(e.dist);e.x=q.x;e.y=q.y;e.view.setPosition(q.x,q.y).setDepth(q.y)}});
+                      if(kah){const q=P.at(P.length-300);b.hero.x=b.hero.guardX=q.x;b.hero.y=b.hero.guardY=q.y;b.hero.view.setPosition(q.x,q.y).setDepth(q.y)} b.scene.pause();
+                      return {dusman:en.slice(0,uz.length).map(e=>[Math.round(e.x),Math.round(e.y),Math.round(e.view.depth)]),kahraman:kah?[Math.round(b.hero.x),Math.round(b.hero.y),Math.round(b.hero.view.depth)]:null}}""", [uz, kah]); pg.wait_for_timeout(400)
+                    pg.screenshot(path=t, type='jpeg', quality=92); kir(t, f'{h}_{ad}.jpg')
+                pg.evaluate("()=>{const b=window.__game.scene.getScene('Battle');b.scene.resume();b.enemies.forEach(e=>e.view.setVisible(false));b.castleHp=Math.max(1,Math.round(b.castleMax*.2));b.updateCastleDamage()}"); pg.wait_for_timeout(2500); pg.screenshot(path=t, type='jpeg', quality=92); kir(t, f'{h}_hasar.jpg'); os.remove(t)
+            r['hata'] = errs[:3]; R[f'{w}x{hh}'] = r; print(w, hh, json.dumps(r), flush=True); json.dump(R, open(os.path.join(OUT, h + '_kare.json'), 'w'), indent=1)
+        finally: br.close()
+finally: srv.kill()
