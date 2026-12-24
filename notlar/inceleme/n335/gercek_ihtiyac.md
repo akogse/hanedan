@@ -23,18 +23,25 @@ Alt toplam: 9 uretim. (e) isinin kodla cozulup cozulmedigi: kale takiminin arka 
 | h02t | X (en iyi yerde %2; yola oturan %9) | - | - | G1100 / daha iyi F ile %2 tasma kodla kapanabilir (kol D kilit sinirina gore %0,5) | 1 (belki 0) |
 | h15t | sinirda (%2 / %0, 25/14 br) | - | - | G1100 secilirse kodla kapanabilir | 0 (belki 1) |
 Avlusuz onceki surum arandi: h11t, h15t, h10d depoda YOK (gorsel); h04t h03t h02t h04d icin bu turda ayri dosya aranmadi (git gecmisinde yalniz avlulu surumler listelendi; gelen/ klasorlerinde yalniz harita01-04_tam_genis.png var, bunlar hangi surum acilmadi). Alt toplam: 5 (+1 sinirda).
-## DIGER
-| harita | durum | uretim |
-|---|---|---|
-| h13t, h13d | eski teslim edilmis paketler (pre-N329), yeni kurallarda KIRMIZI; yeniden uretilecekse sifirdan; icerik bu turda acilmadi | 2 (karar bekler) |
-| h03t, h05t, h06t, h06d, h12d, h16t (paketsiz 6) | kol A paketi yok; icerik bu turda analiz EDILMEDI (en az EXTEND (b) gerekir varsayimi) | 5 (h03t yukarida sayildi) |
-| h10d | takim A grubu (uretim gerekmez); hasar kaleleri ayri | 0 |
-| hasar kaleleri (kar/gece/firtina x hafif+agir, firtina perdesiz) | kol D hasar_eksik.md | 6 cizim (harita degil) |
+## DIGER (KESINLESTIRILDI, N335 son mesaj: h13t/h13d ve paketsiz 6 AÇILDI)
+SAHNE OKUMASI (h05t, h06t: kol D once_844x390 karesi tam boy gozle; h06d: once karesi var, bu turda tam boy bakmadim; h16t, h12d, h13t, h13d: yalniz 640 px ozet resmi + TABLO/asset boyutu): h05t kale taslik plaza uzerinde, etrafinda kutu/kaya, plaza kale altinda dogal taş zemin; h06t kale sag kenarda taş zeminin alt-sol parcasina oturmus, zemin sag-uste uzaniyor ama dogal kaya zemin (duvarli/yapi gibi eski avlu DEGIL). h13t/h13d: alcak yuvarlak duvarli boyali avlu resimde var (sag ust), E degil (3072x2048 / 3072x1638, ex 192).
+| harita | resim durumu | E uzatma (b) | plaka | boyali avlu | uretim | neden |
+|---|---|---|---|---|---|---|
+| h05t | tablo_stage5_tam_e 3924x2616 (E VAR) | gerek yok (yapildi) | boyali, kaide kodla | tas zemin plaza, yapi/duvar yok; TABLO'da avlu: SATIRI YOK | 0 | TABLO'da avlu katmani tanimli degil: takim eklenmedikce resim DEGISMEZ; eklenirse halka tas zemini orter, tasarsa dogal zemin gibi gorunur |
+| h06t | tablo_stage6_tam_e (E VAR) | yok | boyali | tas zemin, duvarsiz; avlu: yok | 0 | ayni |
+| h06d | tablo_stage6_donus_e (E VAR) | yok | boyali | tas zemin (kar); avlu: yok | 0 | ayni (tam boy gozle bakmadim) |
+| h12d | tablo_stage12_donus_e_a/_b (E VAR, 2 parca) | yok | boyali | yalniz cıplak zemin (gozle ozet) | 0 | avlu: yok; parca resmi ozet bakildi |
+| h16t | tablo_stage16_tam_e (E VAR) | yok | boyali | cıplak daire zemin, kemik kemerler (kemik) | 0 | avlu: yok; kemik yaylari halka icinde olabilir = (e) kodla duser (kol D arka zemin opak) |
+| h03t | tablo_stage3_tam_e (E VAR) + TABLO avlu: VAR (eski N270 avlusu, duvarli) | yok | boyali | duvarli eski avlu VAR (%38/%22 tasma) | 1 | AVLU SILME grubunda zaten sayildi (tekrar sayilmaz) |
+| h13t | tablo_stage13_tam_boyali 3072x2048, ex 192 (ESKI 3:2, E DEGIL) | GEREKLI (bant 21:9'da 54 br bos, kol A olcumu) | boyali | alcak duvarli eski avlu resimde | 1 | E yok => G11 icin yeni E uretim kacinilmaz; eski paket (pre-N329) istemde avlu buyutme+kenar+kopru ayagi icerir, avlu buyutme kod (takim) oldugundan ZIP kirmizi: SIFIRDAN yeni istem |
+| h13d | tablo_stage13_donus_yeni 3072x1638, ex 192 (E DEGIL) | GEREKLI | boyali | avlu resimde | 1 | ayni |
+CEVAP "h13t/h13d dusurulebilir mi?": EVET YALNIZ su kosullardan biriyle: (1) kullanici bu iki haritada B+ acilis kamerasinin kenar bandini (21:9'da 54 br bos serit) kabul eder / kamera kenara kilitlenir (ANAYASA G11 ile CELISIR: 'harita resmi disi hicbir oran gorunmesin'), ya da (2) E uzatma kodla uretilir (ayna/bulaniklastirma dolgusu: kalite G11 degil sadece bos goruntuyu gizler, boyali resim degil). Eski onayli surum KODLA tek basina cozulmez: 3:2 resim E tuvaline sigmiyor (ex 192 vs E 458). Varsayilan: DUSURME, 2 uretim kalir.
+HASAR cizimi 6: degismedi (kol D hasar_eksik.md).
 ## GUNCELLEME (kol D engel_kapatma.md 26efa2db + N335 son mesaj)
 - (e) kale alani engel silme: avlu_arka zemini halka icini %97 (kenardan 14 px iceride %100) opak kapliyor => (e) DUSER (kodla): h05d, h08t, h14d, h16d, h99t, h12t; SINIRDA h11d; KALIR (resimde engel silme): h08d (direk/flama sur altinda kesiliyor), h09d (lav yarigi surun altindan one akiyor). Uretim sayisi DEGISMEZ (9 harita zaten (b) icerir); istemlerden KEEP BARE FLAT GROUND maddesi h08d/h09d (ve belki h11d) disinda cikarilir.
 - h14t ve h03d (kol D takim denemesi): eski avlu %7,9 / %25 aciktaki (sinir %0,5) => IKISI DE yeni resim ister (avlu silme + kenar). Bunlar 'paketsiz 6' listesinde DEGIL (o liste h03t h05t h06t h06d h12d h16t); h03d ve h14t ayri iki harita, SAYIYA EKLENDI. (h03d = stage3_donus, h14t = stage14_tam; h03t = stage3_tam ayri.)
-## TEK SAYI (guncel)
-Harita resmi: 9 (yeni) + 5 (avlu silme h11t h04d h04t h03t h02t) + 2 (h14t, h03d) + 2 (h13t, h13d karar bekler) + 5 (paketsiz 6'dan h03t haric) = 23 (+1 sinirda h15t; h13t/h13d cikarsa 21). Hasar cizimi: 6. TOPLAM 29 (aralik 27-30).
-Eski sayi 27 -> 29 (h14t, h03d eklendi).
-En az uretim yollari: (1) h13t/h13d uretme (-2); (2) h15t ve h02t kodla kapat (-1..2); (3) paketsiz 6'dan gereksizleri kol A acar; (4) h14t/h03d: F/G ile %0,5'e inmiyor (kol D) -> sabit.
-SINIRLAR: (a)-(e) paketlerin istemlerinden okundu; (e) kol D olcumu (arka zemin opak); h13t/h13d ve paketsiz 6 icerigi acilmadi; h11t onizleme duzeltildi (n335_onizleme.py).
+## TEK SAYI (KESIN, 08:15 ozeti icin)
+Harita resmi: 9 (yeni E) + 5 (avlu silme: h11t h04d h04t h03t h02t) + 2 (h14t, h03d) + 2 (h13t, h13d E yok) + 0 (paketsiz 5: h05t h06t h06d h12d h16t, E var, avlu satiri yok) = 18. + hasar cizimi 6 = TOPLAM 24.
+Aralik: 20-25. ALT: h13t/h13d dusurulurse (kullanici G11 bandini kabul ederse) 22; h02t kodla kapanirsa 21. UST: h15t sinirda +1 => 25.
+Onceki 29'dan fark: paketsiz 5 harita 0'a indi (-5): hepsinde E resim mevcut ve TABLO'da avlu katmani tanimli degil (takim istenmedikce resim degismez).
+Dikkat (olcum acigi): h05t h06t h06d h12d h16t icin takim denemesi/tasma olcusu YOK; kol D takim karesi alirsa ve gozle bariz avlu tasmasi cikarsa o harita 1'e doner (her biri +1). SAHNE: bu bes haritada yapi/duvar gibi eski avlu gorunmedi (yalniz taş/cıplak zemin).

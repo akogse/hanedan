@@ -5,3 +5,4 @@ N333 madde 10: iki olcu araca konuldu ((a) oyun alani disi = KIRMIZI kosulu, (b)
 N333: uretim_listesi SON HAL yazildi (A 9 harita, B avlu silme 6, C hasar 6 cizim). Siralama varsayilani: A1-A3 > B1-B2 > A4-A9 > B3-B6 > C; kullanici sabah onaylar.
 N335: tek sayi varsayilani 21 harita + 6 hasar cizimi = 27 (aralik 25-28); h13t/h13d ve paketsiz 6 icerigi acilmadi.
 N335: tek sayi guncel 29 (23 harita + 6 hasar cizimi; aralik 27-30): h14t ve h03d eklendi; h13t/h13d cikarilirsa 27.
+- [N335 son] Uretim tek sayi: 24 (18 harita + 6 hasar cizimi; aralik 21-25); paketsiz 5 harita 0 (E resim var, avlu satiri yok); h13t/h13d E olmadigi icin 2 uretim kalir (dusurmek G11 bandini kabul etmek demek). Varsayilan: dusurme.
