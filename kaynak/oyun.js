@@ -14176,6 +14176,7 @@ var TABLO = {
     kale: 440,
   },
   harita_stage4_tam: {
+    can: 0.98,
     img: "tablo_stage4_tam_f", // N347: plakasiz + avlusuz boyama (paket11c1-gelen 1ef77673)
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
@@ -14269,6 +14270,7 @@ var TABLO = {
     ankraj: b(87, 365),
   },
   harita_stage8_tam: {
+    can: 1.03,
     img: "tablo_stage8_tam_e",
     sw: 1536,
     sh: 1024,
@@ -14312,6 +14314,7 @@ var TABLO = {
     ankraj: b(1996, 476),
   },
   harita_stage3_donus: {
+    can: 1.05,
     img: "tablo_stage3_donus_f", // N346/N356: plakasiz boyama, eski kadraj ortada 1,277x; yol boyali yolun ucunda biter
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     kaleHava: "kis",
@@ -14504,6 +14507,7 @@ var TABLO = {
     ankraj: b(1718, 858),
   },
   harita_stage15_tam: {
+    can: 1.03,
     img: "tablo_stage15_tam_f", // N347: plakasiz + avlusuz boyama (paket11c1-gelen 1ef77673)
     avlu: { dx: -314, dy: 166, kahraman: { x: 1929, y: 622 }, ankraj: { x: 2498.0, y: 475.5 }, kale: 560, kaleMin: 793, kaleMax: 917, kaleG: 1040, kaleGSabit: 960, kapi: { x: 2054.9, y: 643.2, gen: 192 }, yolDuz: { ara: { x: 1960, y: 753 }, son: { x: 2052, y: 712 } }, yol: [{ x: 1923.2, y: 750.9 }], poli: [[2126.7, 475.5], [2222.5, 367.7], [2330.3, 331.8], [2498.0, 283.9], [2713.5, 236.0], [2905.1, 224.0], [2965.0, 283.9], [2977.0, 475.5], [2953.0, 583.3], [2761.4, 631.2], [2665.6, 655.1], [2450.1, 691.1], [2282.4, 715.0], [2186.6, 667.1], [2138.7, 571.3]], onsur: { img: "tablo_stage15_tam_onsur", x: 1896.8, y: 317.4, w: 1094.5, h: 507.7 } },
     kaleHava: null,
@@ -14555,6 +14559,7 @@ var TABLO = {
     ankraj: b(2093, 652),
   },
   harita_stage9_donus: {
+    can: 0.97,
     img: "tablo_stage9_donus_f", // N346/N356: plakasiz boyama, eski kadraj ortada 1,277x; yol boyali yolun ucunda biter
     ex: 213,
     ey: 142,
@@ -14679,7 +14684,7 @@ var TABLO = {
     takim: { acik: 1, x: 1465, y: 647, g: 980, ust: 1, eski: [], kahraman: { x: 1370, y: 752 } },
     altin: 1.4, // N356 denge: kisalan yol + az yuva (kule hasari sabit)
     aralik: 1.35,
-    can: 0.86,
+    can: 0.83,
     seritYok: true,
     atesYok: 1,
     sw: 1536,
@@ -14756,6 +14761,7 @@ var TABLO = {
     ankraj: b(2046, 543),
   },
   harita_stage8_donus: {
+    can: 1.04,
     img: "tablo_stage8_donus_f", // N346/N356: plakasiz boyama, eski kadraj ortada 1,277x; yol boyali yolun ucunda biter
     ex: 213,
     ey: 142,
@@ -14775,6 +14781,7 @@ var TABLO = {
     canli: { ates: [[740, 744, 0.72], [1297, 777, 0.69], [240, 852, 0.65], [1003, 699, 0.61], [1006, 638, 0.58], [1124, 804, 0.56], [703, 272, 0.55], [546, 200, 0.35], [39, 247, 0.35], [136, 268, 0.35]], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage12_tam: {
+    can: 0.96,
     img: "tablo_stage12_tam_e",
     sw: 1536,
     sh: 1024,
@@ -14796,6 +14803,7 @@ var TABLO = {
     kaleIsik: { doy: 0.12, kontrast: 0 },
   },
   harita_stage13_tam: {
+    can: 0.97,
     img: "tablo_stage13_tam_f", // N346: plakasiz boyama (paket11c1-gelen f181f4b4), eski kadraj ortada 1,277x
     // N273: avlu bagli DEGIL: avlu haritanin en ustunde (merkez y<=170); dik kale (0,915 G yukari) avluya sigmaz, ust cubuk/menu altinda kirpilir -> resim kolu icin: genis_resim_y bulunan harita ya da kisa ic kale
     kaleHava: "", // N355: gun batimi resmi; kale ile on sur ayni (gunduz) dilde
@@ -14821,6 +14829,9 @@ var TABLO = {
     kale: 440,
   },
   harita_stage13_donus: {
+    can: 0.9,
+    aralik: 1.15,
+    altin: 1.15,
     img: "tablo_stage13_donus_f", // N346: plakasiz boyama (paket11c1-gelen f181f4b4), eski kadraj ortada 1,277x
     // N273: avlu bagli DEGIL: avlu haritanin en ustunde (merkez y<=170); dik kale (0,915 G yukari) avluya sigmaz, ust cubuk/menu altinda kirpilir -> resim kolu icin: genis_resim_y bulunan harita ya da kisa ic kale
     kaleHava: "gece",
