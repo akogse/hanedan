@@ -15,9 +15,10 @@ INPUTS
 - Image 1 (1_resim.png, 1536x1024): the approved full illustration. Everything stays exactly as it is except the job below.
 - Image 2 (2_duzeltme_isaretli.png, 1536x1024): the same illustration with MARKINGS: 12 GREEN ellipses (G1..G12) = tower spots. The markings only show positions; they must NOT appear in the result.
 
-TASK (one job, output ONE image)
+TASK (two jobs in ONE pass, output ONE image)
 1. TOWER SPOTS: NO PLATES. The illustration has 12 painted round stone build plates (stone ring with a dark paved top). The game will draw its own tower base, so remove ALL of them: {gs} Each GREEN ELLIPSE sits on one painted plate (the plate may be a few pixels off the ellipse: remove the whole plate, ring, paving and its shadow). Repaint each spot as plain, flat, open snowy ground, the same snow colour, texture, light and frost as the ground around it, with the road edges and the footprints left alone. Do NOT paint any plate, platform, stone ring, pad, base, circle or new object at these places, and do NOT leave a ring-shaped dent, rim or shadow of the old plate. Every spot stays a plain flat area at least as wide as the ellipse.
-2. Everything else stays exactly as painted: the road, its width and both ends, the castle courtyard with its wall, pillars, banners and paving, the stone face, the gargoyles, the camps, fires, banners, pillars, rocks, trees, the compass floor, the frozen pool and the falling snow.
+2. SEAM. A vertical band about 12 px wide at Image 1 x 166-177, from y 480 to y 830, is smeared into horizontal stripes (it exists in the original picture too): repaint it as natural snowy pines, rock and snow that continue both sides, so no stripe remains.
+3. Everything else stays exactly as painted: the road, its width and both ends, the castle courtyard with its wall, pillars, banners and paving, the stone face, the gargoyles, the camps, fires, banners, pillars, rocks, trees, the compass floor, the frozen pool and the falling snow.
 
 YOUR ARTISTIC JUDGEMENT (important)
 You are the art director of this image, not only its painter. Before painting, look at the inputs and ask yourself what would make the cleaned snow look better: matching snow drifts, footprints, frost, small stones or snow ridges that tie the 12 bare spots into the ground, without adding any tall object. If you have a better idea than the text above for the snow ground, light or finish, USE IT.
