@@ -25,3 +25,6 @@ N335: tek sayi guncel 29 (23 harita + 6 hasar cizimi; aralik 27-30): h14t ve h03
 - [N335] h13t/h13d: 54 br bos bant (21:9 bandi) kabul edilirse 2 uretim duser (KULLANICIYA SABAH SORULACAK; varsayilan: dusurme).
 - KARAR (calisan, kol D): h08t 13 yuva | orta 10 tohum 6/10 -> 5/10, kale %42 -> %30; zor degismedi
 - KARAR (calisan, kol D): h99t 13 kule + 2 maden yuvasi | usta 10 tohum 23,7 -> 21,4 dalga (-%9,7, olcut icinde); zor degismedi
+- KARAR (calisan, kol D): h11t kisalan yol KALIR | orta 10 tohum 8/10 -> 9/10, kale %45 -> %45; usta 3/3 -> 3/3
+- (kol D) h12d (bolum 24) yol kalenin sol duvarina variyor | varsayilan: dokunulmadi | yeni resim ya da kale yeri gerek
+- (kol D) t_kapi_yol takim haritalarini tanimiyor (bolum 11, 14, 22, 99: 8 satir) | varsayilan: denetim degismedi | avlu haritalari gibi ayri tutulsun mu?
