@@ -30,3 +30,4 @@ h04d: paket hazir (E asset tablo_stage4_donus_e, 10 plaka, 5 X, F (1141,528)); m
 h02t: paket hazir (E asset tablo_stage2_tam_e, 12 plaka, 6 X eski avlu+cit, F (1072,552)); goz bekler. VIDEO h12t h99t h08t h05d: N327 sablonu (ARTISTIC JUDGEMENT + LOCKED + AFTER THE VIDEO + OUTPUT), maske kenar 40 px siyah.
 h14t: paket hazir (3:2 + E, F (1235,700), 12 plaka, 5 X, runik daire merdiveni COVER); m1 istisna talebi; goz bekler.
 h03d: paket hazir (3:2 + E, F (1700,700), 10 plaka, 5 X, boyali eski avlu); m1+m5 istisna talebi; goz bekler.
+N338(4) h10d: G9/G11/G3 yerel yama denendi: Telea (h10d_yama_telea.png) bulanik leke, kar dokusu ile klon (h10d_yama_klon.png) gorunur iz: IZ VAR -> uretim listesinde (h10d_plakasiz_onhazirlik, 12 plaka).
