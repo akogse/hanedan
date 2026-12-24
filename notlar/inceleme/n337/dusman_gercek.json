@@ -1,9 +1,19 @@
 {
- "h05d_667x375": {
+ "h05d_1050x450": {
+  "agir": [
+   7,
+   27,
+   "kale_buyuk_hasar"
+  ],
   "hata": [],
   "panel": false
  },
- "h99t_667x375": {
+ "h05d_667x375": {
+  "agir": [
+   8,
+   27,
+   "kale_buyuk_hasar"
+  ],
   "hata": [],
   "panel": false
  }
