@@ -936,3 +936,4 @@
 24.12 16:56 | n336-birlestirme 2b70eea1 guncel (cift doku duzeltmesi dahil; gerileme 15, node 5 test 0). main onayi bekliyor. Kollar gorev bekliyor
 24.12 17:17 | yeni N yok. KOL B H6 (yalniz belge: Android akisi + imza icin kullanicidan istenecekler; anahtar uretilmez, benzetici testi yok). Kol A/C/D gorev bekliyor
 24.12 17:18 | H6 ANDROID BELGE HAZIR (yalniz okuma; emulator/imza/indirme yok): 11 eksik/risk + imza icin kullanici listesi; notlar/inceleme/h6_android.md kol-telemetri
+24.12 17:18 | KOL B H6 belge bitti (1e327c4b h6_android.md): AAB akisi tutarli; eksik: package-lock yok, AdMob deneme kimligi, surum elle, eklentiler AGP/SDK36 ile derlenmis mi KANITSIZ; imza anahtarini KULLANICI uretecek; Play kapali test 12+ kisi 14 gun. HAVUZ H1-H6 TAMAM. Tum kollar YENI GOREV BEKLIYOR
