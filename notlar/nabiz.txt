@@ -947,3 +947,4 @@
 24.12 18:02 | GOZ: h03t h04t h04d GIDEBILIR (1b00f2b0). Boylece h02t h03t h04d h04t h15t hazir (h02t/h15t'ye sonradan eklenen 1'er hafif cumle goze bakilmadi). h11t_e kale buyumedi
 24.12 18:02 | KOL D 098160f3: h05d firtina kalesinden perde silindi, GOZE HAZIR (goz cagrildi). kale_buyuk_firtina.ktx2 eskidigi icin kaldirildi (~+4 MB doku): ktx_uret ile yeniden uretilmeli, sirada
 24.12 18:03 | GOZ h05d v3 GECER (perde kalmadi): kare 098160f3 n337/h05d_n340_*; INCELEYEN 3x onayi bekliyor
+24.12 18:03 | KOL A 0bdda8cb: hasar_firtina girdisi perdesiz kaleden yenilendi, not kaldirildi (1:1 bakilmadi). h04t/h04d lejant eki
