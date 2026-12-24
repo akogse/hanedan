@@ -905,3 +905,4 @@
 24.12 12:39 | KOL D: h08t orta 10 tohum eski 6/10 %42, 13 yuva 5/10 %30 (sinirda; yuva tutuluyor, zor'a dokunulmadi). h99t usta hala dusuk (eski 24 yuva, resme en cok 15 sigiyor): KARAR (calisan) farki kabul et; aksini istersen yaz (zor ile oynamak gerekir). Bosta ucan kalkan simgesi kaynakta duzeldi
 24.12 12:47 | yeni N yok; KOL D botlari ve KOL B N301 b32 suruyor; bulut dalindan hala ses yok
 24.12 13:09 | N301 TABLO HAZIR: 32 bolum min kule (kol-telemetri notlar/inceleme/n301/min_kule.md); b31 dengeli gecmiyor ama zirhli/kisla/alan geciyor; b32 min 13; N302 OZET+31 harita raporu hazir
+24.12 13:10 | N301 TABLO HAZIR (kol-telemetri 3e9cd5f7 n301/min_kule.md): b32 min 13; b31 (h15d) dengeli botla gecilmiyor, alan/zirhli/kisla stratejileriyle geciliyor. N302 31 harita raporu + OZET.md. Zirhli k-1 bazi bolumlerde geciyor: min kule stratejiye bagli. KOL B YENI GOREV BEKLIYORUM
