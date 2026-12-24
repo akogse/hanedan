@@ -5,11 +5,11 @@
   "1": {
    "ad": "plakalar (N280)",
    "durum": "YESIL",
-   "neden": "plaka 10, kapsama min %10.9 ort %18.5, korumasiz 0, yigilma 0; bilgi: yedekli/ortusen aday [1, 4, 6, 7, 9] (kirmizi sayilmaz)",
+   "neden": "plaka 10, kapsama min %8.1 ort %17.6, korumasiz 0, yigilma 0; bilgi: yedekli/ortusen aday [1, 4, 5, 6, 7, 9] (kirmizi sayilmaz)",
    "olcum": {
     "yuva": 10,
-    "kapsama_min": 10.9,
-    "kapsama_ort": 18.5
+    "kapsama_min": 8.1,
+    "kapsama_ort": 17.6
    }
   },
   "2": {
@@ -26,8 +26,8 @@
   },
   "4": {
    "ad": "kopru ayagi (N298)",
-   "durum": "KIRMIZI",
-   "neden": "dE yol-F zemini 32.4 > 12 (yol ile kopru ayagi zemini renk/doku olarak uyumsuz: tas gecis boyanmali) | F=(1056,567) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h13t.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 32.4 (esik 12; resim kirpmasi, kale sprite yok)"
+   "durum": "YESIL",
+   "neden": "F=(1056,535) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h13t.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 3.4 (esik 12; resim kirpmasi, kale sprite yok)"
   },
   "5": {
    "ad": "bant + HUD (N260/N257)",
@@ -69,8 +69,8 @@
   },
   "8": {
    "ad": "istek/isaretli resim + istem.txt",
-   "durum": "KIRMIZI",
-   "neden": "[ko10/teslim/tek/h13t_onhazirlik] KIRMIZI: turuncu katmanin 169 px F/rampa dikdortgeninin (976,527)-(1136,607) DISINDA (turuncu YALNIZ F/rampa)"
+   "durum": "YESIL",
+   "neden": "[ko10/teslim/tek/h13t_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 1995, 'mavi': 6904, 'turuncu': 2390}, kirmizi X 3 (hepsi eslesti + doldur), FORBIDDEN en sonda"
   }
  }
 }

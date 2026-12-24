@@ -47,4 +47,5 @@ ISTISNA TALEBI h11t_e (guncel): madde 1 korumasiz giris kolu (-288,947)->(335,79
 ISTISNA TALEBI h14d (guncel): madde 1 ust kol (1070,-20)->(1041,90) 160 br, ekran ici ~160 br (esik 150); G9 (1220,880)'e alindi (G7 kulesi orter kurali). m10 alt kol istisnasi ayni.
 ISTISNA TALEBI h16d (guncel): madde 1 'gereksiz' G7 (1251,840) (G6 (1160,700)'e alinca G6/G7 kule ortmesi giderildi, G7 baska yere tasininca kopru/kapi alanini ortuyor); madde 4 dE 22.8 (resim sonrasi olculur); madde 6 artik YESIL.
 ISTISNA TALEBI h11d: ust kaynak cubugu: G8 (244,404) kulesi 844x390'da %40 (plaka %0); G8 kripta cephesi uzerinde, baska yer yola <30 px ya da cephe ustunde: kabul istenir.
-ISTISNA TALEBI h13t: madde 8 turuncu katman 169 px F kutusu disinda: resmin kendi demirci ocagi atesi (kale arka plani, (700-800,200-250)); 1_sablon (tuval) ile 3_ (tam boy) hizasiz oldugundan 'eklenen piksel' farki tum resmi sayiyor (h13t/h13d 3:2 paketlerinde olculu hata); arac duzeltmesi ya da istisna.
+
+NOT: h13t m8 (3_/1_sablon tuval hizasi) n303_kontrol.py hizalama destegiyle kokten cozuldu (esik degismedi), istisna YOK.
