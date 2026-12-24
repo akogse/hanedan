@@ -3,9 +3,9 @@
 | harita | yuva | m1 | m2 | m3 | m4 | m5 | m6 | m7 | m8 | notlar |
 |---|---|---|---|---|---|---|---|---|---|---|
 | h05d | 9 | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | yeni yol onden, eski kol REMOVE; plaka geometrisi temiz |
-| h08d | 8 | YESIL | YESIL | YESIL | YESIL | YESIL | KIRMIZI | YESIL | YESIL | 8 plaka; m1+m6 istisna talebi; G3/G7/G8 COVER (direk, rihtim, sandal) |
+| h08d | 8 | YESIL | YESIL | YESIL | YESIL | YESIL | KIRMIZI | YESIL | YESIL | 8 plaka; m1+m6 istisna talebi; G3/G7 COVER (direk/flama); iskele korunur, iskele tahtalari yeniden |
 | h08t | 10 | KIRMIZI | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | m1 istisna (395 br); 9 plakaya COVER (ates/cit/krater, bant y araligi disinda yer yok: sinir 4 asildi); olu yol+cit REMOVE 3 X |
-| h09d | 8 | KIRMIZI | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | m1 istisna (432 br); G4 G7 G8 G9 lav COVER; halka ici nehir ortulur |
+| h09d | 8 | KIRMIZI | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | m1 istisna (432 br); yalniz G8 ucurum kenari COVER (G4 (575,792) duz platoya alindi), lav nehri halka disinda korunur; halka ici nehir/kemer/ucurum duz zemin |
 | h11d | 9 | YESIL | YESIL | YESIL | KIRMIZI | YESIL | YESIL | YESIL | YESIL | m4 dE 15.8 (resim sonrasi); G4-G8 harabe/agac COVER (5, sinir 1 asildi) |
 | h11t_e | 10 | KIRMIZI | YESIL | YESIL | KIRMIZI | YESIL | ISTISNA | KIRMIZI | YESIL | E asset tabanli, avlu SIL 3 X; m1 istisna ~481 br (guncel); mavi halka E modeli 955-1351 x 432-639; G3 (1330,540); m4 kabul; m7 N/A |
 | h12t | 10 | KIRMIZI | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | YESIL | m1 istisna (alt kol ~452 + ust kol ~400 br, guncel); kavsak kulubeleri/duman REMOVE; %32 |
@@ -25,3 +25,4 @@ N336: h08d G8 kaldirildi (8 plaka, m1/m6 kirmizi istisna); h09d G7 dunya (880,47
 N336 goz 5 duzeltmeleri: h08d sag kenar 'ship masts' cikti + halka ici nesneler tam silinir; h09d G7 duzeltildi, lav cumlesi celiskisi cozuldu (halka ici nehir/kemer/ucurum duz zemin, halka disi lav korunur, G icinde yalniz ince catlak); h13t/h13d sol kenar, demirhane avlusu korunur, h13d ust 192 px bant + G1 (262,290) + G10 (325,570) tam fici silinir; h03t ikinci sur + kopru kemeri/oyuk REMOVE'a eklendi (6 X); onizlemeler dogru modelle (n330_onizleme.py --geom / --e).
 h15t: paket hazir (E asset, 12 plaka, 3 X, G946 takim json eklendi), goz bekler.
 N336 goz 6: h08d iskele korunur + sandy road up to F + Paint ONLY tekil; h09d halka disi ucurum istisnasi G4/G8; h04t 11 plaka (G5 kaldirildi, G6/G11 kaydi), eski kapi (1145,520) ve F sonrasi ~70 px yol silinir; h13d fici buhari; h04t m1 1576 br istisna.
+N336 goz 7: h08d iskele tahtalari cumlesi; h09d G4 (575,792)=dunya (862,926); h04t 'keep weapon rack whole', 11 yuva: G6 = px (748,528) dunya (1105,520); G3 (1006,688) kulesi G6 plakasini ortebilir (kaide ayri: yuva yeri resim sonrasi kodda, G6 cikarilmadi); h04t onizleme notlar/inceleme/n330/h04t_onizleme.jpg.

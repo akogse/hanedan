@@ -5,11 +5,11 @@
   "1": {
    "ad": "plakalar (N280)",
    "durum": "KIRMIZI",
-   "neden": "plaka 8 < 9; korumasiz yol parcasi (-90,476)->(382,682): 736 br, ekran ici ~595 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); yigilma [(1, 7)]; menzil disi/yola uzak yuva [7]; gereksiz (dusuk kapsama/yol disi) [7]; bilgi: yedekli/ortusen aday [1, 2, 3, 4, 5, 6] (kirmizi sayilmaz)",
+   "neden": "plaka 8 < 9; korumasiz yol parcasi (-90,476)->(382,682): 736 br, ekran ici ~595 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); yigilma [(1, 7), (3, 4)]; menzil disi/yola uzak yuva [7]; gereksiz (dusuk kapsama/yol disi) [7]; bilgi: yedekli/ortusen aday [1, 2, 3, 4, 5, 6] (kirmizi sayilmaz)",
    "olcum": {
     "yuva": 8,
     "kapsama_min": 0.0,
-    "kapsama_ort": 20.6
+    "kapsama_ort": 21.0
    }
   },
   "2": {
@@ -32,28 +32,28 @@
   "5": {
    "ad": "bant + HUD (N260/N257)",
    "durum": "YESIL",
-   "neden": "B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.9, '667x375': 0.834, '1050x450': 0.9})",
+   "neden": "B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.937, '667x375': 0.834, '1050x450': 0.937})",
    "olcum": {
     "844x390": {
-     "z0": 0.9,
+     "z0": 0.937,
      "bad": [],
      "m3px": 0.0,
-     "span": 911,
-     "band": 911
+     "span": 875,
+     "band": 875
     },
     "667x375": {
      "z0": 0.834,
      "bad": [],
      "m3px": 0.0,
-     "span": 911,
+     "span": 875,
      "band": 984
     },
     "1050x450": {
-     "z0": 0.9,
+     "z0": 0.937,
      "bad": [],
      "m3px": 0.0,
-     "span": 911,
-     "band": 911
+     "span": 875,
+     "band": 875
     }
    }
   },

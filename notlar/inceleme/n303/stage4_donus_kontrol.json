@@ -1,0 +1,76 @@
+{
+ "harita": "stage4_donus",
+ "yuva_override": "teslim/tek/h04d_onhazirlik/yuva_dunya.json",
+ "maddeler": {
+  "1": {
+   "ad": "plakalar (N280)",
+   "durum": "YESIL",
+   "neden": "plaka 12, kapsama min %7.5 ort %12.1, korumasiz 0, yigilma 0; bilgi: yedekli/ortusen aday [1, 2, 4, 6, 7, 8, 9, 10] (kirmizi sayilmaz)",
+   "olcum": {
+    "yuva": 12,
+    "kapsama_min": 7.5,
+    "kapsama_ort": 12.1
+   }
+  },
+  "2": {
+   "ad": "SERT+UYARI (N300)",
+   "durum": "YESIL",
+   "neden": "SERT 0; UYARI 0",
+   "sert": [],
+   "uyari": []
+  },
+  "3": {
+   "ad": "avlu + hayalet kilidi (N299)",
+   "durum": "YESIL",
+   "neden": "avlu bagli degil (kapsam disi); hayalet kilidi uygulanmaz"
+  },
+  "4": {
+   "ad": "kopru ayagi (N298)",
+   "durum": "YESIL",
+   "neden": "F=(1141,528) tol 15 px (ko10/notlar/inceleme/n299/kopru_ayagi/h04d.json); F-yol sonu 0 px; dE yol(70 br geri)-F zemini 7.1 (esik 12; resim kirpmasi, kale sprite yok)"
+  },
+  "5": {
+   "ad": "bant + HUD (N260/N257)",
+   "durum": "YESIL",
+   "neden": "B+ acilis 3 ekran: plaka tasmasi 0, kale HUD girdisi 0 (zoom {'844x390': 0.788, '667x375': 0.667, '1050x450': 0.773})",
+   "olcum": {
+    "844x390": {
+     "z0": 0.788,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 1041,
+     "band": 1041
+    },
+    "667x375": {
+     "z0": 0.667,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 1041,
+     "band": 1229
+    },
+    "1050x450": {
+     "z0": 0.773,
+     "bad": [],
+     "m3px": 0.0,
+     "span": 1041,
+     "band": 1061
+    }
+   }
+  },
+  "6": {
+   "ad": "G8h",
+   "durum": "YESIL",
+   "neden": "iki kol arasinda bos yuva yeri yok"
+  },
+  "7": {
+   "ad": "E kenar uzatma",
+   "durum": "KIRMIZI",
+   "neden": "TABLO.genis_resim yok ve paket E plani eksik (EXTEND THE FRAME YOK, sablon+kenar referansi YOK): ZIP ONCESI sayilamaz"
+  },
+  "8": {
+   "ad": "istek/isaretli resim + istem.txt",
+   "durum": "YESIL",
+   "neden": "[ko10/teslim/tek/h04d_onhazirlik] YESIL: istem 6 bolum, renk katmanlari {'kirmizi': 3325, 'mavi': 5694, 'sari': 7786, 'turuncu': 1582}, kirmizi X 5 (hepsi eslesti + doldur), FORBIDDEN en sonda"
+  }
+ }
+}

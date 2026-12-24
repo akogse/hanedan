@@ -1,14 +1,15 @@
 {
  "harita": "stage4_donus",
  "kopru_ayagi_resim_px": [
-  1232,
-  520
+  1141,
+  528
  ],
  "tolerans_px": 15,
- "yontem": "N311: YENI duzeltilmis resimde 3x kirpimla gozle olculdu (boyali toprak yol, kapi sutunu yaninda asinmis taslara karisiyor); F_yeni_kirp.jpg",
+ "yontem": "N336: E tuval F -> E modeli",
  "tablo_yol_sonu_px": [
-  1232,
-  520
+  1141,
+  528
  ],
- "resim": "assets/tablo_stage4_donus_e (orijinal-merkez px)"
+ "resim": "assets/tablo_stage4_donus_e",
+ "guven": "orta"
 }
