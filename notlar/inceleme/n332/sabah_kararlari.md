@@ -1,0 +1,1 @@
+- kol B: N301 taramasi hizlandirilmis kuralla (tek tohum ilk gecis, sinirda 3 tohum) ve kare cekimi kilit onceligi (kilit_bekle.txt) ile gece boyunca surer; yeni blok RAM<%75, kosu basina <%85 kapisi (varsayilan secildi).
