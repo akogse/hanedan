@@ -23,7 +23,7 @@ try:
         try:
             sid = pg.evaluate("(key)=>{for(let i=1;i<=200;i++){try{const e=bolumBul(i); if(haritaTam(e)===key) return i}catch(x){}} return null}", key); r = {}
             for ad, hp in (('hafif', .5), ('agir', .2), ('kizilay', 1)):
-                if ad == 'kizilay': pg.evaluate(KIZ)
+                if ad == 'kizilay': br.close(); br, pg, errs = acik(p, w, y, 3); pg.evaluate(KIZ)   # ayni sayfada ikinci savas acilamiyor
                 if ad != 'agir': savas(pg, sid); pg.wait_for_timeout(1500); pg.evaluate(KAH); pg.evaluate(DIZ); pg.wait_for_timeout(5000)
                 if hp < 1: pg.evaluate(HP, hp); pg.wait_for_timeout(3500)
                 r[ad] = pg.evaluate(DUR); pg.screenshot(path=os.path.join(OUT, f'{h}_{et}_{ad}_{w}x{y}.jpg'), type='jpeg', quality=90)

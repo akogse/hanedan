@@ -21165,7 +21165,7 @@ class ws {
             ? 16762522
             : 16777215;
     let beyaz = !t.frozen && this.hitFlash > 0.1;
-    if (this.body) beyaz ? (this.body.displayHeight > 150 ? this.body.setTintFill(16770764, 16770764, 11897702, 11897702) : this.body.setTintFill(16774368)) : this.body.setTint(o === 16777215 ? this.baseTint : o);
+    if (this.body) beyaz ? this.body.setTintFill(16770764, 16770764, 11897702, 11897702) : this.body.setTint(o === 16777215 ? this.baseTint : o);
     this.kontur && this.n291Esle();
     if ((this.legs.forEach((l) => (beyaz ? l.setTintFill(16774368) : l.setTint(o))), this.eliteRing))
       this.eliteRing.setAlpha(0.6 + Math.sin(this.walkT * 0.7) * 0.3);
