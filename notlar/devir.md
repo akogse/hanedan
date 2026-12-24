@@ -23,3 +23,4 @@ Goz raporlari (scratchpad goz_n340.md, goz_h05d_v3.md) ozetleri yukarida.
 - is 2, 4, 5 BASLANMADI. Siradaki: is 3 kalani.
 - main'e kod birlestirme YAPILMADI (kullanici onayi bekler).
 - H1 (N344) BITTI: n336-birlestirme c60836e1 MAIN ONAYA HAZIR. SIRADAKI: H0 (N345 iPad, dal bulut-ipad, n336-birlestirme ustunden), sonra H8, H2... (N344/N346).
+- H0 (N345) bulut-ipad 15fbb94e: ana ekranlar tamam; eksik listesi n345/bulut/rapor.md. SIRADAKI: H8 (N347 sonra N346), sonra H2.
