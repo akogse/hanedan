@@ -47,3 +47,18 @@ Onceki 29'dan fark: paketsiz 5 harita 0'a indi (-5): hepsinde E resim mevcut ve 
 Dikkat (olcum acigi): h05t h06t h06d h12d h16t icin takim denemesi/tasma olcusu YOK; kol D takim karesi alirsa ve gozle bariz avlu tasmasi cikarsa o harita 1'e doner (her biri +1). SAHNE: bu bes haritada yapi/duvar gibi eski avlu gorunmedi (yalniz taş/cıplak zemin).
 
 GUNCELLEME (kaide): TEK SAYI 25 = 18 harita + 6 hasar + 1 lav kaide parcasi (bkz kaide_kaynak.md). Aralik 22-26.
+
+## OLCUM ACIGI KAPANDI (N335 son mesaj, statik: araclar/n335_halka_bindirme.py -> notlar/inceleme/n335/<h>_halka_bindirme.jpg; sol ham, sag G946 yesil + G1100 sari halka, F = TABLO ankraj, kirmizi nokta)
+Yontem notu: n325_tasma.py (sayisal tasma) bu 5 haritada CALISMAZ: eski avlu poligonu (avlu_poligon_dunya) yok, avlu resimde boyali; sayisal tasma yerine halka bindirmesi GOZLE (tam boy 1000 px kirpim, ±800 br). F ankrajda sabit alindi; gercekte F ±300 br serbest.
+SAHNE OKUMASI ve karar (tam boy kirpim gozle):
+| harita | resimde ne var | halka bindirmesi | avlu silme | uretim |
+|---|---|---|---|---|
+| h05t | duz taş plaza, dusuk tas direkler + sandiklar (duvar yok), sol altta kapi direkleri | G946 halka plazayi kapsiyor; sol kapi direkleri halka disinda ama kopru ayagi/kapi olarak kalir | gerekmez | 0 |
+| h06t | taş kaldirim meydan (sag uste uzaniyor), bayrakli kapi direkleri + alcak duvar parcasi, kaya | halka meydanin yarisini kapsiyor, kalan kaldirim halka disinda surer (ayni dokuda tas) | gerekmez; kenarda dikis riski: avlu_arka zemini kaldirimla uyusmali (kol D karesinde gozle) | 0 |
+| h06d | AYNI meydan, ALCAK TAS DUVAR + sivri direkler (karli), meydan sag kirpimdan devam ediyor | halka duvarin on kenarini kapsiyor; duvarin sag ucu kirpim disinda: duvar halka disinda kalir mi F'ye bagli | KOSULLU: F sagda secilirse gerekmez; F ankrajda ise duvar halka disinda gorunur (duvarli eski avlu = avlu silme riski) | 0/1 (varsayilan 0, F kaydirilarak) |
+| h12d | acik kar zemin, avlu YOK; ust-solda yikik sur kolu + bayrak (sahne ogesi), alev ust kenarda | halka cıplak kar uzerinde; sur kolu halka disinda | gerekmez | 0 |
+| h16t | altigen kaldirim cıplak zemin, kirik sutunlar/taşlar, kemik kemerler uzakta | halka kaldirimin sag yarisini kapsiyor; kaldirimin sol yarisi disinda kalir (ayni doku), F sola alinabilir | gerekmez | 0 |
+| h13t | eski 3:2 resim, ust sagda alcak yuvarlak duvarli boyali avlu (duvar+bayrak) | E yok => yeni resim zaten 1 | avlu silme yeni resimde yapilir (ayni uretim) | 1 |
+| h13d | ayni, avlu resimde | ayni | ayni | 1 |
+h13t/h13d icin ayrica halka bindirmesi cizilmedi: 3:2 resmin dunya eslemesi (ex 192) E tuvaline uymuyor; karar uretim kaldigi icin gereksiz.
+TEK SAYI (daralmis): 25 (18 harita + 6 hasar + 1 lav kaide). h06d F kaydirmasiyla kapanmazsa 26. ARALIK 24-26 (onceki 22-26). Kullanici h13t/h13d bandini kabul ederse -2 (sabah sorusu).
