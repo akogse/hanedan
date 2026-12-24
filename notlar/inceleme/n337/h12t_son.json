@@ -1,0 +1,191 @@
+{
+ "844x390": {
+  "sid": 22,
+  "bos": {
+   "kaide": 10,
+   "doku": "kaide",
+   "yuva": 10,
+   "plakaBoyali": false,
+   "takim": true,
+   "zoom": 0.8603465851172273,
+   "gorus": [
+    -319,
+    -75,
+    2624,
+    1285
+   ],
+   "resim": [
+    -319,
+    -453,
+    2624,
+    1509
+   ],
+   "kaleG": 840,
+   "yol": [
+    2133,
+    2277,
+    1644
+   ],
+   "kule": 0,
+   "kuleZemin": {}
+  },
+  "kuleli": {
+   "kaide": 10,
+   "doku": "kaide",
+   "yuva": 10,
+   "plakaBoyali": false,
+   "takim": true,
+   "zoom": 0.8603465851172273,
+   "gorus": [
+    -319,
+    -75,
+    2624,
+    1285
+   ],
+   "resim": [
+    -319,
+    -453,
+    2624,
+    1509
+   ],
+   "kaleG": 840,
+   "yol": [
+    2133,
+    2277,
+    1644
+   ],
+   "kule": 10,
+   "kuleZemin": {
+    "golge_yumusak": 20
+   }
+  },
+  "hata_paneli": false,
+  "hata": []
+ },
+ "667x375": {
+  "sid": 22,
+  "bos": {
+   "kaide": 10,
+   "doku": "kaide",
+   "yuva": 10,
+   "plakaBoyali": false,
+   "takim": true,
+   "zoom": 0.6799184505606524,
+   "gorus": [
+    -319,
+    -217,
+    2624,
+    1438
+   ],
+   "resim": [
+    -319,
+    -453,
+    2624,
+    1509
+   ],
+   "kaleG": 794,
+   "yol": [
+    2133,
+    2277,
+    1644
+   ],
+   "kule": 0,
+   "kuleZemin": {}
+  },
+  "kuleli": {
+   "kaide": 10,
+   "doku": "kaide",
+   "yuva": 10,
+   "plakaBoyali": false,
+   "takim": true,
+   "zoom": 0.6799184505606524,
+   "gorus": [
+    -319,
+    -217,
+    2624,
+    1438
+   ],
+   "resim": [
+    -319,
+    -453,
+    2624,
+    1509
+   ],
+   "kaleG": 794,
+   "yol": [
+    2133,
+    2277,
+    1644
+   ],
+   "kule": 10,
+   "kuleZemin": {
+    "golge_yumusak": 20
+   }
+  },
+  "hata_paneli": false,
+  "hata": []
+ },
+ "1050x450": {
+  "sid": 22,
+  "bos": {
+   "kaide": 10,
+   "doku": "kaide",
+   "yuva": 10,
+   "plakaBoyali": false,
+   "takim": true,
+   "zoom": 1.070336391437309,
+   "gorus": [
+    -319,
+    -30,
+    2624,
+    1231
+   ],
+   "resim": [
+    -319,
+    -453,
+    2624,
+    1509
+   ],
+   "kaleG": 800,
+   "yol": [
+    2133,
+    2277,
+    1644
+   ],
+   "kule": 0,
+   "kuleZemin": {}
+  },
+  "kuleli": {
+   "kaide": 10,
+   "doku": "kaide",
+   "yuva": 10,
+   "plakaBoyali": false,
+   "takim": true,
+   "zoom": 1.070336391437309,
+   "gorus": [
+    -319,
+    -30,
+    2624,
+    1231
+   ],
+   "resim": [
+    -319,
+    -453,
+    2624,
+    1509
+   ],
+   "kaleG": 800,
+   "yol": [
+    2133,
+    2277,
+    1644
+   ],
+   "kule": 10,
+   "kuleZemin": {
+    "golge_yumusak": 20
+   }
+  },
+  "hata_paneli": false,
+  "hata": []
+ }
+}
