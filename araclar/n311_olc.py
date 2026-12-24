@@ -31,6 +31,13 @@ _YENI={
    on_sur=[[(1090,500),(1110,470),(1160,455),(1215,440),(1215,470),(1180,500),(1190,560),(1160,610),(1130,625),(1085,570)],
            [(1210,580),(1250,598),(1400,572),(1500,545),(1530,540),(1535,580),(1480,610),(1400,625),(1310,640),(1250,640),(1215,625)]],
    ankraj=(1330,500), kopru='evet: kapi sol-alt (tas patika)', oneri_not='N312 yeni genis avlu (ic ~350 px)'),
+ 'stage4_donus': dict(avlu_var=True, kirp=(1040,340,1536,620),
+   avlu=[(1115,480),(1160,445),(1200,415),(1260,405),(1330,395),(1420,385),(1530,372),(1536,480),(1500,480),(1420,490),(1350,505),(1250,525),(1180,530),(1140,525)], ic_gen=400, kesik='sag kenar: avlu resim kenarina dayanir',
+   kapi=dict(c=(1125,510), w=70, yon='sol (acik giris, kapi yok)', dis=(1065,545)),
+   sur_cizgi=[[(1130,470),(1170,440),(1200,415)],[(1160,528),(1250,527),(1350,507),(1420,492),(1536,480)]],
+   on_sur=[[(1060,465),(1105,440),(1125,400),(1150,385),(1190,410),(1180,440),(1130,480),(1110,520),(1065,515)],
+           [(1150,520),(1250,525),(1350,505),(1420,490),(1536,478),(1536,540),(1440,570),(1350,590),(1250,600),(1170,595),(1140,570)]],
+   ankraj=(1330,450), kopru='evet: sol-alta iner, acik giris', oneri_not='N314 h04d avlu (ic ~400 px, sag kenara dayali)'),
 }
 YENI={}
 for k,v in _YENI.items():
@@ -38,7 +45,7 @@ for k,v in _YENI.items():
     v['avlu']=_c(v['avlu']); v['kapi']=dict(v['kapi'],c=_c([v['kapi']['c']])[0],dis=_c([v['kapi']['dis']])[0],w=v['kapi']['w']); v['sur_cizgi']=[_c(a) for a in v['sur_cizgi']]; v['on_sur']=[_c(a) for a in v['on_sur']]; v['ankraj']=_c([v['ankraj']])[0]; v['ic_gen']=v['ic_gen']
     YENI[k]=v; S.SPEC[k]=v
 import runpy as _r
-JSO={'stage11_tam':dict(img='tablo_stage11_tam_e',donusum=(-687.4,-722.0,3678.75/1536,2452.5/1024)),'stage15_tam':dict(img='tablo_stage15_tam_e',donusum=(-687.4,-722.0,3678.75/1536,2452.5/1024)),'stage10_tam':dict(img='tablo_stage10_tam_e',donusum=(-687.4,-722.0,3678.75/1536,2452.5/1024)),'stage10_donus':dict(img='tablo_stage10_donus_e',donusum=(-687.4,-722.0,3678.75/1536,2452.5/1024))}
+JSO={'stage4_donus':dict(img='tablo_stage4_donus_e',donusum=(-687.4,-722.0,3678.75/1536,2452.5/1024)),'stage11_tam':dict(img='tablo_stage11_tam_e',donusum=(-687.4,-722.0,3678.75/1536,2452.5/1024)),'stage15_tam':dict(img='tablo_stage15_tam_e',donusum=(-687.4,-722.0,3678.75/1536,2452.5/1024)),'stage10_tam':dict(img='tablo_stage10_tam_e',donusum=(-687.4,-722.0,3678.75/1536,2452.5/1024)),'stage10_donus':dict(img='tablo_stage10_donus_e',donusum=(-687.4,-722.0,3678.75/1536,2452.5/1024))}
 sys.argv=['n270_avlu_a.py']+sys.argv[1:]
 import n270_avlu_a as A
 A.JSO.update(JSO)

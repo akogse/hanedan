@@ -30,4 +30,4 @@ while hi-lo>2:
     if kontrol(mid): hi=mid
     else: lo=mid
 gmax=int(lo); print('kaleMax',gmax,'sinirlayici',kontrol(gmax+6),'kaleMin',int(0.9*iw/0.95))
-for G in (815,940): print('G',G,'->',kontrol(G) or 'SIGAR')
+for G in (815,940,*[float(a) for a in sys.argv[2:]]): print('G',G,'->',kontrol(G) or 'SIGAR')

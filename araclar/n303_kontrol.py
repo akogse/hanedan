@@ -69,6 +69,14 @@ def kontrol(k, paket=None, yuva_dosya=None):
         bul = [l for l in o1.splitlines() if l.startswith(k + ':')]
         ok = (c1 == 0 or not bul) and c2 == 0
         R[3] = dict(durum='YESIL' if ok else 'KIRMIZI', neden=('avlu_kilit %s; hayalet kilidi %s (%s)' % ('temiz' if not bul else bul[:2], 'temiz' if c2 == 0 else o2[-200:], 'GERCEK cerceve' if gercek else 'sentetik cerceve: tautoloji, kol A gercek cerceve JSON verene kadar kesin degil')))
+    # N315 madde 3b: kale ayak izi BOYALI avlu zemininde mi (>=%90 icinde, zemin >=%60 dolu, kopru ucu zemin siniri <=20 br)
+    if R[3]['durum'] != 'YESIL' or 'avlu bagli degil' not in R[3]['neden']:
+        try:
+            sys.path.insert(0, os.path.join(KOK, 'araclar')); import n315_kilit as _N315
+            ok3b, tx3b = _N315.kontrol(k)
+            R[3]['neden'] += ' | 3b boyali zemin: ' + tx3b + (' TEMIZ' if ok3b else ' BULGU')
+            if not ok3b: R[3]['durum'] = 'KIRMIZI'
+        except Exception as ex_: R[3]['neden'] += ' | 3b hata: %s' % ex_
     # 4 kopru ayagi (N306): kol A'nin olctugu kopru ayagi noktasi (n299/kopru_ayagi/<kisa>.json, 1536x1024 px) -> rampa kontrolu + resimden dE kirpmasi
     R[4] = madde4(k, d)
     # 5 bant + HUD (N260/N257 B+ modeli, 3 ekran)
