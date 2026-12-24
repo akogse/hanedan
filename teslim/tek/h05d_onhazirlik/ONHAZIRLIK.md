@@ -12,3 +12,7 @@ Onizleme: notlar/inceleme/n330/h05d_onizleme.jpg (takim + dolu kule siluetleri, 
 ## N330 (B) guncelleme (gece)
 SAHNE OKUMASI (h05d, N334, 2x kirpim + tam boy bakildi): firtinali funda yamaci, kale sagda toprak duzlukte. Yol artik F'ye onden (alt-soldan) geliyor, sol on kuleyi siyirmiyor (yeni yol parcasi istemde). 9 plaka: G1 G2 G3 G4 G5 G6 acik funda/cimen zeminde; G7 (380,620), G8 (190,720), G9 (1160,330) yaninda dikili tas/kaya ucu elipse giriyor: istemde 'STONES UNDER PLATES' temizleme cumlesi; G8 yola 24 px (30 istenen). Sol kenar yol yuzdesi 93->78. n303 8/8.
 Onizleme: notlar/inceleme/n330/h05d_onizleme.jpg (takim + dolu kule siluetleri, yari saydam). Yuva: teslim/tek/h05d_onhazirlik/yuva_dunya.json.
+
+## N330 (B) guncelleme (gece)
+SAHNE OKUMASI (h05d, N334 tur2, 2x kirpim + yol-ustu-resim bakildi): firtinali funda yamaci. Is 3 yeniden yazildi: boyali yol (690,465)'e kadar izlenir, oradan yeni yol (770,510)-(860,552) ile F'ye iner (eski yanlis '(900,560)' kalkti); eski yol kolu (700,462)->(1090,352) iki RED X ile REMOVE paragrafinda silinir; kale/kapi/kule tarifi istemde yok; G4 G5 G7 G8 G9 elipsindeki tum tas/kaya uclari silinecek (koordinatlar yuva.json'dan). n303 8/8.
+Onizleme: notlar/inceleme/n330/h05d_onizleme.jpg (takim + dolu kule siluetleri, yari saydam). Yuva: teslim/tek/h05d_onhazirlik/yuva_dunya.json.
