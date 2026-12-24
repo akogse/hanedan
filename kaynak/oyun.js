@@ -24823,6 +24823,8 @@ class Rs extends Phaser.Scene {
           kg = this.add.graphics().setDepth(-1101),
           N = 32;
         (ay(G.x, 1), ay(G.x + G.w, 0));
+        // sis seritleri (TileSprite) yalniz resim genisliginde kalirsa kenarda sert bir acik dikdortgen kenari cikar: ayna seridine kadar uzatilir
+        this.time.delayedCall(300, () => { for (let o of this.children.list) if (o.type === "TileSprite" && o.depth === -1008) (o.setSize(G.w + 2 * ex2, o.height), o.setX(G.x - ex2)); });
         for (let i = 0; i < N; i++) {
           let f = (i + 0.5) / N,
             a = 0.9 * (1 - Math.pow(1 - f, 2.4)),
