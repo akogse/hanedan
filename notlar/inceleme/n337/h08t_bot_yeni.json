@@ -1,0 +1,288 @@
+{
+ "kosu": [
+  {
+   "gecti": true,
+   "kale": "30/30",
+   "dalga": "10/10",
+   "sure": 1203,
+   "kule": "10/10",
+   "kacak": {
+    "yer": 0,
+    "ucan": 0,
+    "hasarYer": 0,
+    "hasarUcan": 0,
+    "tur": {}
+   },
+   "harita": "harita_stage8_tam",
+   "takim": true,
+   "zor": 0.75,
+   "ilk": {
+    "0": {
+     "sn": 1.7,
+     "dist": 190,
+     "uz": 2095,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 6.9,
+     "dist": 773,
+     "uz": 2133,
+     "tur": "wolf"
+    }
+   },
+   "yolUz": [
+    2095,
+    2133
+   ],
+   "kahraman": "velmora",
+   "sv": 15,
+   "yildiz": 2,
+   "buyu": 80,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 0,
+   "sid": 14,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": true,
+   "kale": "30/30",
+   "dalga": "10/10",
+   "sure": 1204,
+   "kule": "10/10",
+   "kacak": {
+    "yer": 0,
+    "ucan": 0,
+    "hasarYer": 0,
+    "hasarUcan": 0,
+    "tur": {}
+   },
+   "harita": "harita_stage8_tam",
+   "takim": true,
+   "zor": 0.75,
+   "ilk": {
+    "0": {
+     "sn": 2.6,
+     "dist": 291,
+     "uz": 2095,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 15.8,
+     "dist": 727,
+     "uz": 2133,
+     "tur": "shieldBandit"
+    }
+   },
+   "yolUz": [
+    2095,
+    2133
+   ],
+   "kahraman": "velmora",
+   "sv": 15,
+   "yildiz": 2,
+   "buyu": 78,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 1,
+   "sid": 14,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": true,
+   "kale": "30/30",
+   "dalga": "10/10",
+   "sure": 1206,
+   "kule": "10/10",
+   "kacak": {
+    "yer": 0,
+    "ucan": 0,
+    "hasarYer": 0,
+    "hasarUcan": 0,
+    "tur": {}
+   },
+   "harita": "harita_stage8_tam",
+   "takim": true,
+   "zor": 0.75,
+   "ilk": {
+    "0": {
+     "sn": 1.8,
+     "dist": 202,
+     "uz": 2095,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 7.2,
+     "dist": 750,
+     "uz": 2133,
+     "tur": "wolf"
+    }
+   },
+   "yolUz": [
+    2095,
+    2133
+   ],
+   "kahraman": "velmora",
+   "sv": 15,
+   "yildiz": 2,
+   "buyu": 86,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "usta",
+   "tohum": 2,
+   "sid": 14,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/23",
+   "dalga": "10/10",
+   "sure": 1104,
+   "kule": "10/10",
+   "kacak": {
+    "yer": 0,
+    "ucan": 23,
+    "hasarYer": 0,
+    "hasarUcan": 23,
+    "tur": {
+     "raven": 23
+    }
+   },
+   "harita": "harita_stage8_tam",
+   "takim": true,
+   "zor": 0.75,
+   "ilk": {
+    "0": {
+     "sn": 5,
+     "dist": 543,
+     "uz": 2095,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 9.8,
+     "dist": 1075,
+     "uz": 2133,
+     "tur": "wolf"
+    }
+   },
+   "yolUz": [
+    2095,
+    2133
+   ],
+   "kahraman": "velmora",
+   "sv": 15,
+   "yildiz": 1,
+   "buyu": 11,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 0,
+   "sid": 14,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/23",
+   "dalga": "9/10",
+   "sure": 883,
+   "kule": "10/10",
+   "kacak": {
+    "yer": 0,
+    "ucan": 23,
+    "hasarYer": 0,
+    "hasarUcan": 23,
+    "tur": {
+     "raven": 23
+    }
+   },
+   "harita": "harita_stage8_tam",
+   "takim": true,
+   "zor": 0.75,
+   "ilk": {
+    "0": {
+     "sn": 5,
+     "dist": 543,
+     "uz": 2095,
+     "tur": "wolf"
+    },
+    "1": {
+     "sn": 10.3,
+     "dist": 1154,
+     "uz": 2133,
+     "tur": "wolf"
+    }
+   },
+   "yolUz": [
+    2095,
+    2133
+   ],
+   "kahraman": "velmora",
+   "sv": 15,
+   "yildiz": 1,
+   "buyu": 2,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 1,
+   "sid": 14,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": true,
+   "kale": "1/23",
+   "dalga": "10/10",
+   "sure": 1241,
+   "kule": "10/10",
+   "kacak": {
+    "yer": 1,
+    "ucan": 21,
+    "hasarYer": 1,
+    "hasarUcan": 21,
+    "tur": {
+     "wolf": 1,
+     "raven": 21
+    }
+   },
+   "harita": "harita_stage8_tam",
+   "takim": true,
+   "zor": 0.75,
+   "ilk": {
+    "0": {
+     "sn": 14.8,
+     "dist": 681,
+     "uz": 2095,
+     "tur": "shieldBandit"
+    },
+    "1": {
+     "sn": 18.9,
+     "dist": 874,
+     "uz": 2133,
+     "tur": "shieldBandit"
+    }
+   },
+   "yolUz": [
+    2095,
+    2133
+   ],
+   "kahraman": "velmora",
+   "sv": 15,
+   "yildiz": 1,
+   "buyu": 14,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 2,
+   "sid": 14,
+   "bayrak": true,
+   "panel": ""
+  }
+ ],
+ "pageerror": []
+}
