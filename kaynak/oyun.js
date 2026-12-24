@@ -11080,7 +11080,7 @@ function kozPlan(devam) {
 }
 function kozDosyalari(devam) {
   let pl = kozPlan(devam);
-  return pl ? [pl.kale, ...pl.kule, pl.hale, pl.isabet].filter(Boolean) : [];
+  return pl ? [pl.kale, pl.kale && zt[n337Dik(pl.kale)] && n337Dik(pl.kale), ...pl.kule, pl.hale, pl.isabet].filter(Boolean) : [];
 }
 function savasDosyalari(e, t, devam) {
   return [...bolumSayfalari(e, t), ...Object.keys(EFX).filter((k) => !EFX_SARTLI.has(k)), ...kuleOnYuk(e), ...kozDosyalari(devam), ...Object.keys(zt).filter((k) => SAVAS_YALNIZ.test(k) && !(!devam && KULE_GECIKMELI.test(k)) && !(/^kale_buyuk_(gece|kis|firtina)$/.test(k) && k !== "kale_buyuk_" + kaleHavasi(e.tablo ? e : { ...e, tablo: tabloBul(e) })))];
@@ -13920,6 +13920,7 @@ if (AVLUTAKIM.kip !== "0")
     kale_dik_hasar: "assets/kale_dik_hasar.webp",
     kale_dik_kis_hafif: "assets/kale_dik_kis_hafif.webp",
     kale_dik_kis_hasar: "assets/kale_dik_kis_hasar.webp",
+    kale_dik_kizilay: "assets/kale_dik_kizilay.webp",
     tablo_stage10_tam_t: "assets/tablo_stage10_tam_t.webp",
     tablo_stage10_donus_t: "assets/tablo_stage10_donus_t.webp",
     tablo_stage10_donus_sancak: "assets/tablo_stage10_donus_sancak.webp",
@@ -13979,8 +13980,9 @@ Object.assign(zt, {
 });
 // bu bolumde kullanilacak uc doku adi (havaya gore; yoksa normal; o da yoksa null)
 // N337 (goz h12t Z1): koprunun sag on diregi + sag korkulugu kale resminin icinde ve kale birimlerin arkasinda: kopruden gecen birim diregin ustune biniyordu. Ayni pikseller (araclar/n337_direk.py)
-// on surla ayni derinlikte bir kez daha cizilir. Doku adi kalenin o anki dokusundan; giyilmis kale gorunumunde (baska siluet) parca yok.
+// on surla ayni derinlikte bir kez daha cizilir. Doku adi kalenin o anki dokusundan; baska siluetli bir gorunum gelirse parca cizilmez.
 function n337Dik(kale, hava) {
+  if (kale === "kale_kizilay") return "kale_dik_kizilay"; // giyilmis Kizil Ay kalesi (tek kale gorunumu)
   if (!/^kale_buyuk(_gece|_kis|_firtina|_hasar|_hasar_hafif)?$/.test(kale)) return null;
   let q = kale.slice(10);
   return "kale_dik" + (hava === "kale_buyuk_kis" && q.startsWith("_hasar") ? (q === "_hasar" ? "_kis_hasar" : "_kis_hafif") : q);
