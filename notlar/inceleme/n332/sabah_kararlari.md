@@ -13,3 +13,4 @@ KARAR (calisan): h08t plakalar G1 (460,640) ve G6 (200,600) yola>=30 icin tasind
 KARAR (calisan): h11d plakalar ayni (geometri temiz), harabe/agac tacindaki G4-G8 icin COVER cumlesi (5 plaka; sinir 4'u 1 asiyor: sol uc agac+bant nedeniyle yer degistirilemedi); m4 dE 15.8 yol sonu zemini istemde.
 KARAR (calisan): h09d 9 plaka yola/halka/bant/yigilma temiz, G4,G7,G8,G9 lav/ucurum COVER; halka ici nehir/kopru2 duz zeminle ortulur.
 KARAR (calisan): h12t yuvalar G1 (230,520) G2 (380,630) G3 (950,900) HUD (portre/dugme/rozet/alt kenar) 3 ekranda temiz (n335_hud_test gercek HUD kutulari); 'do not touch the top edge' silindi.
+KARAR (calisan): h09d G2 (1306,829)->(1350,880): kule silueti halka kopru kemerinden uzaklasti, yigilma/yola/HUD temiz.
