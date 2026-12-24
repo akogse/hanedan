@@ -28,7 +28,8 @@ def kontrol(klasor, yuva_json=None):
     ist = s[i0:] if i0 >= 0 else s
     up = ist.upper()
     ij = up.find('YOUR ARTISTIC JUDGEMENT')
-    io = up.find('OUTPUT', ij + 1) if ij >= 0 else -1
+    mo = re.search(r'(?m)^\s*OUTPUT\b', up[ij:]) if ij >= 0 else None
+    io = ij + mo.start() if mo else -1
     if ij < 0:
         out.append(('v1', False, "'YOUR ARTISTIC JUDGEMENT' bolumu yok"))
     elif io < 0:
