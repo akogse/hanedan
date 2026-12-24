@@ -13,6 +13,7 @@ TASK (three jobs in ONE pass, output ONE image)
 
 KEEP BARE FLAT GROUND. Inside the thin BLUE outline (label KEEP BARE FLAT GROUND) leave bare, flat, empty ground the size of the outline, continuing the surrounding ground of the map: old road stretches, props, rocks, ropes, bones or debris inside the outline are painted over with the same bare ground; no plate stands inside it. This is where the game places the castle with its courtyard: do NOT draw any castle, courtyard, wall, gate, bridge or tower. The BLUE outline and its label must not appear in the result.
 
+RUINS UNDER PLATES: green ellipses G8, G9, G2, G7 and G5 lie on ruin masonry (chapel arch, nave floor, wall stubs). Under each of these plates clear the loose masonry and paint a flat patch of the surrounding paved or muddy ground so the plate stands on clear flat ground; the ruin buildings themselves (chapel, nave, bell tower, wall lines) stay as they are. 
 The corrected illustration stays in the middle of the frame at the same size and position as in Image 1; everything outside the jobs stays identical, repainted only where the jobs require and blended seamlessly.
 Output exactly 1536x1024 pixels (3:2), one PNG, no transparency anywhere, no flat-colour bands.
 
