@@ -4,15 +4,16 @@
    "gecti": false,
    "kale": "0/32",
    "dalga": "20/150",
-   "sure": 573,
-   "kule": "11/11",
+   "sure": 577,
+   "kule": "13/13",
    "kacak": {
-    "yer": 7,
+    "yer": 10,
     "ucan": 0,
-    "hasarYer": 35,
+    "hasarYer": 34,
     "hasarUcan": 0,
     "tur": {
-     "ram": 7
+     "skeleton": 4,
+     "ram": 6
     }
    },
    "harita": "harita_stage99_tam",
@@ -20,14 +21,14 @@
    "zor": 1,
    "ilk": {
     "0": {
-     "sn": 6.9,
-     "dist": 785,
+     "sn": 6.8,
+     "dist": 773,
      "uz": 2267,
      "tur": "wolf"
     },
     "1": {
-     "sn": 12.6,
-     "dist": 518,
+     "sn": 8.5,
+     "dist": 350,
      "uz": 2035,
      "tur": "armoredBandit"
     }
@@ -51,19 +52,19 @@
   {
    "gecti": false,
    "kale": "0/32",
-   "dalga": "19/150",
-   "sure": 539,
-   "kule": "11/11",
+   "dalga": "18/150",
+   "sure": 502,
+   "kule": "13/13",
    "kacak": {
-    "yer": 19,
+    "yer": 26,
     "ucan": 0,
     "hasarYer": 32,
     "hasarUcan": 0,
     "tur": {
-     "skeleton": 12,
-     "iceTroll": 5,
-     "runeGuard": 1,
-     "varholKnight": 1
+     "skeleton": 21,
+     "necromancer": 1,
+     "runeGuard": 3,
+     "iceTroll": 1
     }
    },
    "harita": "harita_stage99_tam",
@@ -72,15 +73,15 @@
    "ilk": {
     "0": {
      "sn": 6.8,
-     "dist": 768,
+     "dist": 762,
      "uz": 2267,
      "tur": "wolf"
     },
     "1": {
-     "sn": 13.5,
-     "dist": 786,
+     "sn": 6.5,
+     "dist": 734,
      "uz": 2035,
-     "tur": "goblin"
+     "tur": "wolf"
     }
    },
    "yolUz": [
@@ -90,7 +91,7 @@
    "kahraman": "velmora",
    "sv": 20,
    "yildiz": 3,
-   "buyu": 44,
+   "buyu": 41,
    "bomba": 1,
    "teshis": null,
    "kip": "usta",
@@ -102,20 +103,19 @@
   {
    "gecti": false,
    "kale": "0/32",
-   "dalga": "20/150",
-   "sure": 568,
-   "kule": "11/11",
+   "dalga": "17/150",
+   "sure": 453,
+   "kule": "13/13",
    "kacak": {
-    "yer": 18,
+    "yer": 16,
     "ucan": 0,
-    "hasarYer": 33,
+    "hasarYer": 34,
     "hasarUcan": 0,
     "tur": {
-     "varholKnight": 2,
-     "runeGuard": 3,
-     "skeleton": 8,
-     "iceTroll": 3,
-     "necromancer": 2
+     "fireImp": 2,
+     "iceTroll": 6,
+     "skeleton": 7,
+     "banditCaptain": 1
     }
    },
    "harita": "harita_stage99_tam",
@@ -123,14 +123,14 @@
    "zor": 1,
    "ilk": {
     "0": {
-     "sn": 16.8,
-     "dist": 773,
+     "sn": 16.1,
+     "dist": 743,
      "uz": 2267,
      "tur": "shieldBandit"
     },
     "1": {
      "sn": 8.8,
-     "dist": 407,
+     "dist": 405,
      "uz": 2035,
      "tur": "shieldBandit"
     }
@@ -142,7 +142,7 @@
    "kahraman": "velmora",
    "sv": 20,
    "yildiz": 3,
-   "buyu": 48,
+   "buyu": 39,
    "bomba": 1,
    "teshis": null,
    "kip": "usta",
@@ -154,18 +154,20 @@
   {
    "gecti": false,
    "kale": "0/20",
-   "dalga": "8/150",
-   "sure": 169,
-   "kule": "10/11",
+   "dalga": "11/150",
+   "sure": 247,
+   "kule": "13/13",
    "kacak": {
-    "yer": 19,
+    "yer": 15,
     "ucan": 0,
     "hasarYer": 20,
     "hasarUcan": 0,
     "tur": {
-     "goblin": 11,
-     "shieldBandit": 1,
-     "goblinShaman": 7
+     "goblin": 5,
+     "goblinChief": 1,
+     "skeleton": 2,
+     "ghost": 2,
+     "fireImp": 5
     }
    },
    "harita": "harita_stage99_tam",
@@ -173,16 +175,70 @@
    "zor": 1,
    "ilk": {
     "0": {
-     "sn": 8.8,
-     "dist": 997,
+     "sn": 8.6,
+     "dist": 963,
      "uz": 2267,
      "tur": "wolf"
     },
     "1": {
-     "sn": 7.2,
-     "dist": 784,
+     "sn": 22.3,
+     "dist": 913,
      "uz": 2035,
+     "tur": "armoredBandit"
+    }
+   },
+   "yolUz": [
+    2267,
+    2035
+   ],
+   "kahraman": "velmora",
+   "sv": 20,
+   "yildiz": 1,
+   "buyu": 3,
+   "bomba": 0,
+   "teshis": null,
+   "kip": "orta",
+   "tohum": 0,
+   "sid": 99,
+   "bayrak": true,
+   "panel": ""
+  },
+  {
+   "gecti": false,
+   "kale": "0/20",
+   "dalga": "9/150",
+   "sure": 209,
+   "kule": "12/13",
+   "kacak": {
+    "yer": 12,
+    "ucan": 0,
+    "hasarYer": 20,
+    "hasarUcan": 0,
+    "tur": {
+     "skeleton": 1,
+     "armoredBandit": 1,
+     "goblin": 4,
+     "slimeling": 2,
+     "goblinChief": 1,
+     "fireImp": 1,
+     "swampSlime": 2
+    }
+   },
+   "harita": "harita_stage99_tam",
+   "takim": true,
+   "zor": 1,
+   "ilk": {
+    "0": {
+     "sn": 10.6,
+     "dist": 1193,
+     "uz": 2267,
      "tur": "wolf"
+    },
+    "1": {
+     "sn": 11.4,
+     "dist": 664,
+     "uz": 2035,
+     "tur": "goblin"
     }
    },
    "yolUz": [
@@ -196,59 +252,6 @@
    "bomba": 0,
    "teshis": null,
    "kip": "orta",
-   "tohum": 0,
-   "sid": 99,
-   "bayrak": true,
-   "panel": ""
-  },
-  {
-   "gecti": false,
-   "kale": "0/20",
-   "dalga": "10/150",
-   "sure": 237,
-   "kule": "11/11",
-   "kacak": {
-    "yer": 14,
-    "ucan": 0,
-    "hasarYer": 20,
-    "hasarUcan": 0,
-    "tur": {
-     "skeleton": 7,
-     "goblin": 2,
-     "goblinChief": 1,
-     "swampSlime": 1,
-     "goblinShaman": 1,
-     "ghost": 2
-    }
-   },
-   "harita": "harita_stage99_tam",
-   "takim": true,
-   "zor": 1,
-   "ilk": {
-    "0": {
-     "sn": 10.2,
-     "dist": 583,
-     "uz": 2267,
-     "tur": "goblin"
-    },
-    "1": {
-     "sn": 8.9,
-     "dist": 1002,
-     "uz": 2035,
-     "tur": "wolf"
-    }
-   },
-   "yolUz": [
-    2267,
-    2035
-   ],
-   "kahraman": "velmora",
-   "sv": 20,
-   "yildiz": 1,
-   "buyu": 4,
-   "bomba": 0,
-   "teshis": null,
-   "kip": "orta",
    "tohum": 1,
    "sid": 99,
    "bayrak": true,
@@ -257,19 +260,20 @@
   {
    "gecti": false,
    "kale": "0/20",
-   "dalga": "8/150",
-   "sure": 165,
-   "kule": "11/11",
+   "dalga": "14/150",
+   "sure": 358,
+   "kule": "13/13",
    "kacak": {
-    "yer": 18,
+    "yer": 20,
     "ucan": 0,
-    "hasarYer": 20,
+    "hasarYer": 22,
     "hasarUcan": 0,
     "tur": {
-     "goblin": 5,
-     "fireImp": 7,
-     "goblinShaman": 4,
-     "armoredBandit": 2
+     "fireImp": 3,
+     "ghost": 3,
+     "goblinShaman": 2,
+     "skeleton": 11,
+     "iceTroll": 1
     }
    },
    "harita": "harita_stage99_tam",
@@ -277,14 +281,14 @@
    "zor": 1,
    "ilk": {
     "0": {
-     "sn": 19.9,
-     "dist": 915,
+     "sn": 15.5,
+     "dist": 713,
      "uz": 2267,
      "tur": "shieldBandit"
     },
     "1": {
-     "sn": 9,
-     "dist": 414,
+     "sn": 11.7,
+     "dist": 531,
      "uz": 2035,
      "tur": "shieldBandit"
     }
