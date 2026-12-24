@@ -22,6 +22,7 @@ cv2.rectangle(im, (x0, y0), (x1, y1), (0, 140, 255), 4); cv2.imwrite(os.path.joi
 T_ = lambda p: (round(ox + p[0] * ic_w / 1536), round(oy + p[1] * ic_h / 1024)); F = S['F']; Fi = T_(F)
 pl = ' '.join('NEW plate G%d: inside the GREEN ELLIPSE at Image 3 (%d,%d) (Image 1 about (%d,%d)) paint ONE new round stone tower platform centred on the ellipse.' % (i + 1, x, y, *T_((x, y))) for i, (x, y) in enumerate(sp))
 fis = S['f_is'].format(F0=F[0], F1=F[1], X0=x0, Y0=y0, X1=x1, Y1=y1, Fi0=Fi[0], Fi1=Fi[1])
+NPL = len(sp)
 t = f"""You are correcting AND extending the artwork of a mobile tower-defense battle map (painted fantasy illustration, top-down 3/4 view). Scene: {S['sahne']}.
 
 INPUTS
@@ -39,6 +40,12 @@ Output exactly 1536x1024 pixels (3:2), one PNG, no transparency anywhere, no fla
 
 FORBIDDEN
 - Any change to the course or width of the roads; plates anywhere except the green ellipses; leftover green/orange marks, outlines or text; new characters, soldiers, enemies, animals; new buildings, walls, towers or courtyard; text, numbers, logos, watermarks, frames, vignettes; re-lighting, re-colouring or restyling; zooming, cropping or moving the illustration.
+
+YOUR ARTISTIC JUDGEMENT (important)
+You are the art director of this map, not only its painter. Before painting, look at all inputs and ask yourself what would make this look better in the game: richer colour, light, material, texture, atmosphere, a more convincing continuation of the edges, more natural ground around the plates. If you have a better idea than the text above, USE IT.
+LOCKED, never change, because the game code depends on it: the course, width and ends of the roads (the road end F at the marked place), the number ({NPL}), places and size of the build plates G1 to G{NPL}, the flat empty ground left for the castle beyond F, the frame and scale (the approved illustration stays at {ic_w}x{ic_h} px at x={ox}, y={oy} of Image 1), the image size 1536x1024 and the file name.
+If your better idea would need a LOCKED item to change, do not apply it: paint the image as asked and describe the idea instead.
+AFTER THE IMAGE: write in Turkish, in at most 5 short lines: what you improved on your own, and any idea you did not apply and why.
 
 OUTPUT FILE NAME: {nn}_duzeltilmis_genis.png
 """
