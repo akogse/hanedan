@@ -35,3 +35,4 @@ Sonuc: uc kirmizi da 2f78627b'de var; 069fdb0c'ye kadarki kol D isi yeni bulgu e
 - **t_kapi_yol** (47 satir): kopru ayagi yol cizgisinden 12 birimden uzak (12,2-66) ya da kapi noktasi yuvalar.json'dan sapmis (16-88). Haritalar 1, 3, 4, 7, 9, 10, 12, 13, 15, 17, 24-28, 30, 31. Veri mi eski, kusur gercek mi harita harita ayrilmadi.
 
 Hicbir kilit gevsetilmedi, denetim kodu degistirilmedi.
+- Guncelleme: n323-kold 499d5fbb merge edildi; tek catisma h05d TABLO satiri: n323-kold'un yeni yerlesimi + kamera z 0.9 alindi (n316-kod z 0.85 yerine; kol D yeni yuva duzeni). Mantik: h05d resmi/yuvalari kol D'nin.
