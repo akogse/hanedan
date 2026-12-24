@@ -19,6 +19,7 @@ for dx in range(int(os.environ.get("N318_DX0", -800)), int(os.environ.get("N318_
     for dy in range(-400, 401, 30):
         F = F0 + np.array([dx, dy], float)
         if not (lim[0] < F[0] < lim[2] and lim[1] < F[1] < lim[3]): continue
+        if F[1] < float(os.environ.get('N318_FYMIN', -1e9)): continue
         P2 = []; dist = 0
         for p in paths:
             q, dd_ = yeni_yol2(p, F); P2.append(q); dist = max(dist, dd_)

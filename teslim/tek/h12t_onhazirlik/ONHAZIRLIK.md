@@ -5,3 +5,7 @@ n303 --paket (TABLO yolu yamali gecici ko10 kopyasi): 8/8 YESIL (madde 7 ZIP-onc
 - Madde 1 cozumu: ust kol baslangici ekrana (y>=140) cekilince 224 br korumasiz parca G8a giris payi (270) altina indi; G8a gevsetilmedi.
 - Sahne okumasi (tam boy): acik cayir; G1-G3,G9,G10 yol dallarinin yaninda acik, G4 yanan kulube dumaninda, G5-G8,G11 acik cayir; mavi halka sagda bos duz cayira oturuyor, yolun sag ucu (F'den sonrasi) halka icinde: istem boyayla ortmesini soyler. F kutusu yol ucunda, alt kismi cayir.
 - ACIK: yama kol C'de dogrulanmali.
+
+## N330 (B) guncelleme (gece)
+SAHNE OKUMASI (onizleme tam boy, N333 geri bildirimiyle): G11 (1350,830)->(1310,870) kaydirildi, kule siluet F kutusunun sol-alt kosesine hafif temas ediyor (daha uzaga alinca yola uzak/menzil disi); G1-G10 acik cayirda, G1/G4/G10 yol seridine yakin (arac -26 px: elips yola degiyor) ama kapsama icin yola yakin tutuldu; yanan kulube dumani G4 yaninda. Ust kol baslangici madde 10 geregi ORIJINAL (390,-22) (oyun alani disi); boyali yol zaten ormana giriyor, SILME YOK. ACIK CATISMA: madde 1 KIRMIZI korumasiz giris koridoru 224 br (esik 150): ust kola yaklasan plaka (y<350) 1050x450 bantta tasiyor; madde 10 (dogus alan disi) ile ikisi birden olmuyor -> inceleyen istisnasi gerekir. n303 madde 1 KIRMIZI, 5,6 yesil, 4 yesil.
+Onizleme: notlar/inceleme/n330/h12t_onizleme.jpg (takim + dolu kule siluetleri, yari saydam). Yuva: teslim/tek/h12t_onhazirlik/yuva_dunya.json.
