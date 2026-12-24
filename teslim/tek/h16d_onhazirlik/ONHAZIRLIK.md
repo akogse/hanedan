@@ -9,3 +9,7 @@ n303 --paket (ko10 kopyasi, TABLO yolu YAMALI gecici kopya): 1,2,3,5,6,7,8 YESIL
 ## N330 (B) guncelleme (gece)
 SAHNE OKUMASI (onizleme tam boy): kale koprusu/kapisi acik; G7 siluet kale sol kenarinda F kutusunun hemen solunda (ortmuyor ama yakin); G1/G2 yola yakin (kural: G6 8 px), G4 ve G8 kemik yay tabanlarinda/mor catlak isiginda, G3 kemik+kaya tabaninda, G10 kemik yaninda: ates/lav/duvar/kapi degil, kemik prop; kemikli bolgede yerlesim sinirli. Halka sag ustte kemiklere giriyor: istem kemikleri silmeyi soyler (REMOVE bones). G8 (1182,696 eski G8 degil) -> eski 'G8 (964,663)' yeni yerlesimde yok. n303 7/8 (madde 4 resim sonrasi), --takim=946 G926.
 Onizleme: notlar/inceleme/n330/h16d_onizleme.jpg (takim + dolu kule siluetleri, yari saydam). Yuva: teslim/tek/h16d_onhazirlik/yuva_dunya.json.
+
+## N330 (B) guncelleme (gece)
+SAHNE OKUMASI (h16d, tam boy onizleme bakildi): mor kemik ovasi, sagda kale takimi, sol-ortada acik zemin yola yakin 10 yuva; G3 (kemik kemer) ve G7 (kaya/kemik) kemik uzerinde, istemde 'BONES UNDER PLATES' ile temizletiliyor (REMOVE-X plaka ustune denk geldigi icin X kullanilmadi); merkez kemik obegi korunuyor, G8/G9 obege degmeyen zemine alindi (G9 kopru-kapi alanina yakin uyari). n303 7/8: madde 4 kirmizi (dE 22.8, eski).
+Onizleme: notlar/inceleme/n330/h16d_onizleme.jpg (takim + dolu kule siluetleri, yari saydam). Yuva: teslim/tek/h16d_onhazirlik/yuva_dunya.json.
