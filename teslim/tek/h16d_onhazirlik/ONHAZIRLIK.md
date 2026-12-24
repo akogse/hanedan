@@ -13,3 +13,7 @@ Onizleme: notlar/inceleme/n330/h16d_onizleme.jpg (takim + dolu kule siluetleri, 
 ## N330 (B) guncelleme (gece)
 SAHNE OKUMASI (h16d, tam boy onizleme bakildi): mor kemik ovasi, sagda kale takimi, sol-ortada acik zemin yola yakin 10 yuva; G3 (kemik kemer) ve G7 (kaya/kemik) kemik uzerinde, istemde 'BONES UNDER PLATES' ile temizletiliyor (REMOVE-X plaka ustune denk geldigi icin X kullanilmadi); merkez kemik obegi korunuyor, G8/G9 obege degmeyen zemine alindi (G9 kopru-kapi alanina yakin uyari). n303 7/8: madde 4 kirmizi (dE 22.8, eski).
 Onizleme: notlar/inceleme/n330/h16d_onizleme.jpg (takim + dolu kule siluetleri, yari saydam). Yuva: teslim/tek/h16d_onhazirlik/yuva_dunya.json.
+
+## N330 (B) guncelleme (gece)
+SAHNE OKUMASI (h16d, N334, 2x kirpim + onizleme bakildi): mor kemik ovasi, kale sagda. G1 G2 G4 G5(yeni 1036,441) G3(yeni 633,1006) acik mor zeminde; G7 (130,870) kaya cikintisi ve G9 (870,730) kemik ucuna degiyor: istemde temizle cumlesi; G6/G8 kuleleri kopru ayagina yakin: G8 (1290,830)->(1251,840) kaydirildi ama silueti hala kapiya yakin. Merkez kemik obegi korunuyor, G10 kaldirildi. n303: m1 kirmizi (gereksiz G7), m4 dE 22.8, m6 kirmizi (g8h kemik obegi).
+Onizleme: notlar/inceleme/n330/h16d_onizleme.jpg (takim + dolu kule siluetleri, yari saydam). Yuva: teslim/tek/h16d_onhazirlik/yuva_dunya.json.

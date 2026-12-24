@@ -22,7 +22,15 @@ def yuva(P):
     return temiz, a + ' | ' + b
 def kum(P, i):
     return all(math.hypot((P[i][0] - q[0]) / 250, (P[i][1] - q[1]) / 126) >= 1.0 for j, q in enumerate(P) if j != i)
-def ih(P, i): return K.ihlal_bir(P[i][0], P[i][1], J['paths'], F, G, HP)
+_ZK = os.environ.get('N334_ZEMIN')   # 'stage_key[:asset]' -> plaka zemini temiz degilse ihlal (kemik/kaya/lav dokusu)
+if _ZK:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import n334_zemin as Z; _zi = Z.yukle(*_ZK.split(':'))
+def ih(P, i):
+    r = list(K.ihlal_bir(P[i][0], P[i][1], J['paths'], F, G, HP))
+    if _ZK:
+        a, d = Z.skor(*_zi, P[i][0], P[i][1])
+        if d > float(os.environ.get('N334_DOKU', 0.12)) or a > 0.06: r.append('zemin dokulu (kemik/kaya) acik %.2f doku %.2f' % (a, d))
+    return r
 KB = 0
 _b = yuva(pl); KB = int(re.search(r'korumasiz (\d+)', _b[1]).group(1)); HB = hud(_b[1]); print('baslangic', _b, 'KB', KB)
 for _ in range(3):
