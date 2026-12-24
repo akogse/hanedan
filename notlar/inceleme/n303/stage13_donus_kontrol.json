@@ -5,11 +5,11 @@
   "1": {
    "ad": "plakalar (N280)",
    "durum": "KIRMIZI",
-   "neden": "korumasiz yol parcasi (-287,1026)->(143,1033): 584 br, ekran ici ~194 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); bilgi: yedekli/ortusen aday [3, 4, 5, 6, 7] (kirmizi sayilmaz)",
+   "neden": "korumasiz yol parcasi (-287,1026)->(167,1031): 616 br, ekran ici ~226 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); yigilma [(1, 2), (10, 11)]; bilgi: yedekli/ortusen aday [3, 4, 5, 6, 7] (kirmizi sayilmaz)",
    "olcum": {
     "yuva": 11,
-    "kapsama_min": 6.5,
-    "kapsama_ort": 12.9
+    "kapsama_min": 7.5,
+    "kapsama_ort": 13.0
    }
   },
   "2": {
@@ -38,21 +38,21 @@
      "z0": 0.812,
      "bad": [],
      "m3px": 0.0,
-     "span": 947,
+     "span": 955,
      "band": 1010
     },
     "667x375": {
      "z0": 0.703,
      "bad": [],
      "m3px": 0.0,
-     "span": 947,
+     "span": 955,
      "band": 1166
     },
     "1050x450": {
      "z0": 0.796,
      "bad": [],
      "m3px": 0.0,
-     "span": 947,
+     "span": 955,
      "band": 1030
     }
    }

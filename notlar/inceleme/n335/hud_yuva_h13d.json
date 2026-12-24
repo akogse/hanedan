@@ -4,7 +4,7 @@
    [
     1,
     [
-     "hud_kaynak_plakasi kutu 0% kule 18%"
+     "hud_kaynak_plakasi kutu 0% kule 19%"
     ]
    ],
    [
@@ -14,20 +14,14 @@
     ]
    ]
   ],
-  "667x375": [
-   [
-    10,
-    [
-     "hud_kahraman_cercevesi kutu 3% kule 0%"
-    ]
-   ]
-  ],
+  "667x375": [],
   "1050x450": [
    [
     1,
     [
-     "hud_kaynak_plakasi kutu 0% kule 30%",
-     "hud_kaynak_plakasi kutu 0% kule 11%"
+     "hud_kaynak_plakasi kutu 0% kule 23%",
+     "hud_kaynak_plakasi kutu 0% kule 18%",
+     "ust kenar: kule bas -7"
     ]
    ],
    [

@@ -38,14 +38,14 @@ INPUTS
 
 TASK ({S.get('njob','three')} jobs in ONE pass, output ONE image)
 1. EXTEND THE FRAME: fill the empty margins of Image 1 so the whole frame becomes one continuous painting: continue every element touching the edge of the illustration straight outward, same light, palette, brush style and detail; same horizon height; no blur, no mirrored or repeated copies. Edge specifics: {S['kenar']}
-2. TOWER SPOTS: NO PLATES. {pl} Do NOT paint any build plate, platform, stone ring, pad or base anywhere. Inside and just around each green ellipse leave only plain, flat, open ground of the surrounding type: where a stone, bone tip, rock, bush, fire, smoke, lava, crater edge, ruin piece, pole, debris or an old faint round ground mark reaches into or touches an ellipse, paint it over with the same flat ground. Everything else near the spots stays as painted.
+2. TOWER SPOTS: NO PLATES. {pl} Do NOT paint any build plate, platform, stone ring, pad or base anywhere. Inside and just around each green ellipse leave only plain, flat, open ground of the surrounding type: where a stone, bone tip, rock, bush, fire, smoke, {S.get('lav_s', 'lava')}, crater edge, ruin piece, pole, debris or an old faint round ground mark reaches into or touches an ellipse, paint it over with the same flat ground. Everything else near the spots stays as painted.
 3. BRIDGE FOOT TRANSITION (road end). {fis}{S.get('ek_is','')} Paint ONLY this ground; draw no castle, bridge, stairs, gate, courtyard or wall.
 
 {S.get('rem_par','')}{S.get('keep_par','')}The corrected illustration stays in the middle of the frame at the same size and position as in Image 1; everything outside the jobs stays identical, repainted only where the jobs require and blended seamlessly.
 Output exactly 1536x1024 pixels (3:2), one PNG, no transparency anywhere, no flat-colour bands.
 
 FORBIDDEN
-- Any change to the course or width of the roads (except the road stretch you paint in job 3); any build plate, platform or stone ring anywhere in the picture; leftover green/orange marks, outlines or text; new characters, soldiers, enemies, animals; new buildings, walls, towers or courtyard; text, numbers, logos, watermarks, frames, vignettes; re-lighting, re-colouring or restyling; zooming, cropping or moving the illustration.
+- Any change to the course or width of the roads (except the road stretch you paint in job 3); any build plate, platform or stone ring anywhere in the picture; leftover green/orange/blue/red{'/yellow' if S.get('yol_cizgi') else ''} marks, outlines or text; new characters, soldiers, enemies, animals; new buildings, walls, towers or courtyard; text, numbers, logos, watermarks, frames, vignettes; re-lighting, re-colouring or restyling; zooming, cropping or moving the illustration.
 
 YOUR ARTISTIC JUDGEMENT (important)
 You are the art director of this map, not only its painter. Before painting, look at all inputs and ask yourself what would make this look better in the game: richer colour, light, material, texture, atmosphere, a more convincing continuation of the edges, more natural ground around the plates. If you have a better idea than the text above, USE IT.

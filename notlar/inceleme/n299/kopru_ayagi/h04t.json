@@ -1,0 +1,16 @@
+{
+ "harita": "stage4_tam",
+ "kopru_ayagi_resim_px": [
+  1072,
+  535
+ ],
+ "tolerans_px": 15,
+ "yontem": "N336: E tuval F (world->E modeli x=(X+687.4)/2.395,y=(Y+722)/2.395) = TABLO yol sonu",
+ "tablo_yol_sonu_px": [
+  1072,
+  535
+ ],
+ "resim": "assets/tablo_stage4_tam_e",
+ "guven": "orta",
+ "not": ""
+}

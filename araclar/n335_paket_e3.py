@@ -32,7 +32,7 @@ REMOVE the old painted castle courtyard: {SPEC['avlu_tarif']}, marked by {XS}. R
 Everything outside these jobs stays identical to Image 1, repainted only where the jobs require and blended seamlessly. Output exactly 1536x1024 pixels (3:2), one PNG, no transparency anywhere, no flat-colour bands.
 
 FORBIDDEN
-- Any change to the course or width of the roads (except the road end in job 2); any build plate, platform or stone ring anywhere in the picture; leftover green/orange/blue/red marks, outlines or text; new characters, soldiers, enemies, animals; new buildings, walls, towers or courtyard; text, numbers, logos, watermarks, frames, vignettes; re-lighting, re-colouring or restyling; zooming, cropping or moving the picture.
+- Any change to the course or width of the roads (except the road end in job 2); any build plate, platform or stone ring anywhere in the picture; leftover green/orange/blue/red/yellow marks, outlines or text; new characters, soldiers, enemies, animals; new buildings, walls, towers or courtyard; text, numbers, logos, watermarks, frames, vignettes; re-lighting, re-colouring or restyling; zooming, cropping or moving the picture.
 
 YOUR ARTISTIC JUDGEMENT (important)
 You are the art director of this map, not only its painter. Before painting, look at all inputs and ask yourself what would make this look better in the game: richer colour, light, material, texture, atmosphere, more natural ground. If you have a better idea than the text above, USE IT.

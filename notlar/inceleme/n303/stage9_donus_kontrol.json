@@ -5,11 +5,11 @@
   "1": {
    "ad": "plakalar (N280)",
    "durum": "KIRMIZI",
-   "neden": "plaka 8 < 9; korumasiz yol parcasi (-90,476)->(382,682): 736 br, ekran ici ~595 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); bilgi: yedekli/ortusen aday [1, 2, 3, 4, 5, 6, 7] (kirmizi sayilmaz)",
+   "neden": "plaka 8 < 9; korumasiz yol parcasi (-90,476)->(382,682): 736 br, ekran ici ~595 br (G8a giris payi 270 br; ilk plakaya kadar giris koridoru ise bilgi); yigilma [(1, 7)]; menzil disi/yola uzak yuva [7]; gereksiz (dusuk kapsama/yol disi) [7]; bilgi: yedekli/ortusen aday [1, 2, 3, 4, 5, 6] (kirmizi sayilmaz)",
    "olcum": {
     "yuva": 8,
-    "kapsama_min": 11.8,
-    "kapsama_ort": 22.0
+    "kapsama_min": 0.0,
+    "kapsama_ort": 20.6
    }
   },
   "2": {

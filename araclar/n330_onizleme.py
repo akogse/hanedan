@@ -9,6 +9,12 @@ T = json.load(open(os.path.join(KO, 'notlar/inceleme/n328/%s_takim.json' % key),
 D = os.path.join(KO, 'teslim/tek/%s_onhazirlik' % h); pl = json.load(open(os.path.join(D, 'yuva_dunya.json'), encoding='utf-8'))
 base = Image.open(os.path.join(D, '3_duzeltme_isaretli.png')).convert('RGBA'); S = 2 / 3
 W2 = lambda x, y: (x * S, (y + 240) * S)  # dunya -> resim px
+if '--geom' in sys.argv:  # N336: 3:2 disi / genisletilmis tuval: D.geom(tb,1536) modeli (h13t S=0.533); 3_ yuksekligi (IH) ile birlikte
+    SPx = os.path.abspath(os.path.join(KO, '..')); sys.path.insert(0, SPx + '/t270/araclar'); _cw = os.getcwd(); os.chdir(SPx + '/t270')
+    import e_paketi_uret as _E, duzeltme2_genel as _Dg; _k, _Gx, _Gy, _Gw, S = _Dg.geom(_E.tablo()['harita_' + key], 1536); os.chdir(_cw)
+    W2 = lambda x, y: ((x - _Gx) * S, (y - _Gy) * S)
+if '--e' in sys.argv:  # E asset 1536x1024 gorunumu (3924x2616): x_E=(X+687.4)/2.395
+    S = 1 / 2.395; W2 = lambda x, y: ((x + 687.4) * S, (y + 722) * S)
 TX = os.path.join(KO, 'notlar/inceleme/n330')
 tx = lambda n: Image.open(os.path.join(TX, 't_%s.webp' % n)).convert('RGBA')
 KF = (0.115, 0.915); kg, s0, ox, oy = 1200, 0.76, 262, 14; k = G / (kg * s0); ux = KF[0] * kg * s0 + ox; uy = KF[1] * kg * s0 + oy
