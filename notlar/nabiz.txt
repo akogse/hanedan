@@ -893,3 +893,4 @@
 24.12 11:56 | KOL A 52eb1de0: h04t COVER + h15t/h03t cumle + h10d yama v2; goz 10 cagrildi
 24.12 11:57 | GOZ 10: h04t h15t h03t TEMIZ -> E paketlerinin 8'i de gidebilir (52eb1de0; h04t'ye 1 cumlelik ek geliyor). h10d yama KALDI -> h10d_plakasiz uretim listesine (+1; SEAM cumlesi ekleniyor). NOT: h10d sol kenar seridi oyun resimlerinde de var (tablo_stage10_donus_e/t), oyun karesiyle bakilacak
 24.12 11:58 | KOL A ab33cd01: h04t eki + h10d_plakasiz SEAM eklendi. URETIM BEKLEYEN PAKETLER HAZIR (n270-avlu-olcum teslim/tek): E 8 paket, h16d h14d h11d, hasar 3, kaide_lav, h10d_plakasiz. KOL A YENI GOREV BEKLIYORUM
+24.12 12:00 | KOL D b3cbbbcd: h99t h08t h05d GOZE HAZIR (goz cagrildi; BAGLANDI degil, botlar sirada). Kale darbe aninda sahne tonu kaybi bulundu, kaynakta duzeldi. h12t hasarli kale siyah kontur/ton farki hasar resminden
