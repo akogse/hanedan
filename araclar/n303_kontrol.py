@@ -324,13 +324,23 @@ def madde9(k, d, pl, paket=None):
         return dict(durum='KIRMIZI' if sor else 'YESIL', neden='; '.join(sor[:8]) + (' (+%d)' % (len(sor) - 8) if len(sor) > 8 else '') if sor else '%d plaka: yola >=yarim plaka, kale halkasina >=20 br, kule silueti halkayi ortmuyor%s' % (len(sp), ', altinda ates/koyu zemin yok' if pk else ''))
     except Exception as e: return dict(durum='OLCULEMEDI', neden=repr(e)[:160])
 def madde10(k, d, hk, yol_basi=None):
-    """N333: yol basi (dogus noktasi) oyun alaninin (0..2304 x 0..1296 dunya) DISINDA olmali (dogus kadrajda gorunur sekilde ortada belirmesin). Not: B+ acilis kamerasi E resminin tamamini gosterdigi icin (gorunen alan ~3678x1700 br) '3 ekranda gorunen alan disi' = oyun alani disi; E resminin kenari (-687..2991 x -722..1730) icinde kalan dis banda dogus mumkun. Icerideyse KIRMIZI."""
+    """N333: dogus noktasi (yol basi) iki olcu. (a) oyun alani (0..2304 x 0..1296 dunya) DISINDA mi (icerideyse KIRMIZI). (b) 3 ekranda (667x375, 844x390, 1050x450) B+ acilis kamerasinin (bplus_model.acilis: vl,vt,z0r) GORUNEN dikdortgeninin disinda mi; ustteki menu bandi (110) ve alt HUD bandi (150) gorunen sayilmaz; icerideyse UYARI olarak kac br ICERIDE oldugu yazilir (durum a'ya gore). Kol A kendi ekran basina kadraj olcumu yapar; E bagli haritalarda B+ acilisi E resminin tamamini gosterir (gorunen ~3678 br) => (b) onayli haritalarda da icerde cikar."""
     try:
-        sor = []
+        sor = []; uy = []
         bas = yol_basi or [p[0] for p in d['paths']]
         for i, (x, y) in enumerate(bas):
-            if 0 <= x <= 2304 and 0 <= y <= 1296: sor.append('yol %d basi (%.0f,%.0f) oyun alani ICINDE (kadrajda gorunur)' % (i + 1, x, y))
-        return dict(durum='KIRMIZI' if sor else 'YESIL', neden='; '.join(sor[:6]) if sor else '%d yol basi oyun alani disinda (3 ekranda acilis kadrajinda gorunmez/kenarda)' % len(bas))
+            if 0 <= x <= 2304 and 0 <= y <= 1296: sor.append('(a) yol %d basi (%.0f,%.0f) oyun alani ICINDE' % (i + 1, x, y))
+        try:
+            v = BM.veri(E.tablo(), hk)
+            for ad, w, h in BM.SC:
+                W = 1080.0 * w / h; a = BM.acilis(v['tb'], v['spots'], v['castle'], v['alan'], W, 1080.0); z = a['z0r']; vl, vt = a['vl'], a['vt']; vr, vb = vl + W / z, vt + 1080.0 / z
+                for i, (x, y) in enumerate(bas):
+                    if vl < x < vr and vt + 110 / z < y < vb - 150 / z:
+                        ic_ = min(x - vl, vr - x, y - vt - 110 / z, vb - 150 / z - y); uy.append('(b) %s yol %d basi gorunen alanda, kenardan %.0f br icerde' % (ad, i + 1, ic_))
+        except Exception as e_: uy.append('(b) olculemedi: ' + repr(e_)[:80])
+        n = '; '.join(sor[:4]) if sor else '(a) %d yol basi oyun alani disinda' % len(bas)
+        n += ' | ' + ('; '.join(uy[:5]) + (' (+%d)' % (len(uy) - 5) if len(uy) > 5 else '') if uy else '(b) 3 ekranda gorunen alanin disinda')
+        return dict(durum='KIRMIZI' if sor else 'YESIL', neden=n)
     except Exception as e: return dict(durum='OLCULEMEDI', neden=repr(e)[:160])
 def madde8(k, paket=None):
     pk = paketler(k, paket)
