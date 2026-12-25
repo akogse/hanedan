@@ -127,10 +127,10 @@ JS_DUR = f"""()=>{{const b={B},g=window.__game; b.tabloVideoObj?.video?.pause?.(
 JS_KARE = "()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(1))))"
 # ne: {hud, kahraman, kuleler:[i..] | null(hepsi gizli), kale}
 JS_GOSTER = f"""(n)=>{{const b={B},g=window.__game; g.scene.getScene('Hud').sys.settings.visible=!!n.hud;
- b.hero.view.setVisible(!!n.kahraman); b.towers.forEach((t,i)=>{{if(t){{(t.__ekler||[]).forEach(o=>o.setVisible(false)); t.sprite?.setVisible(n.kuleler.includes(i))}}}});
+ b.hero.view.setVisible(!!n.kahraman); const kendi=new Set(b.towers.map(t=>t&&t.sprite)); b.__once&&b.children.list.forEach(o=>{{if(!b.__once.has(o)&&!kendi.has(o)) o.setVisible(false)}}); b.towers.forEach((t,i)=>{{t?.sprite?.setVisible(n.kuleler.includes(i))}});
  b.castle.setVisible(n.kale!==false); b.n325?.dik?.setVisible(n.kale!==false);}}"""
-JS_KUR = f"""(tip)=>{{const b={B}; b.gold=999999; b.basarimSay=()=>{{}}; b.mey=null;
- b.stage.buildSpots.forEach((q,i)=>{{ if(b.towers[i]) return; const once=new Set(b.children.list); b.build(i,Array.isArray(tip)?tip[i%tip.length]:tip); const t=b.towers[i]; if(!t) return; t.insaBitir?.(); t.level=3; t.applyArt(); t.__ekler=b.children.list.filter(o=>!once.has(o)&&o!==t.sprite); }});
+JS_KUR = f"""(tip)=>{{const b={B}; b.gold=999999; b.basarimSay=()=>{{}}; b.mey=null; b.__once=new Set(b.children.list);
+ b.stage.buildSpots.forEach((q,i)=>{{ if(b.towers[i]) return; b.build(i,tip); const t=b.towers[i]; if(!t) return; t.insaBitir?.(); t.level=3; t.applyArt(); }});
  b.tweens.timeScale=30; b.time.timeScale=30; b.anims.globalTimeScale=4; return b.towers.filter(Boolean).length}}"""
 JS_KURULDU = f"()=>{{const b={B};return b.towers.every(t=>!t||(!t.insaGr&&!b.tweens.isTweening(t.sprite)))}}"
 JS_DERINLIK = f"()=>{B}.towers.map(t=>t&&t.sprite?[t.sprite.depth,t.sprite.y]:null)"
@@ -454,7 +454,7 @@ def kule_sec(br, url, k):
         for bas in range(0, len(tipler), 6):
             gr = tipler[bas:bas + 6]
             pg.evaluate(JS_BASLA, sid); pg.wait_for_function(JS_HAZIR, timeout=150000); pg.wait_for_timeout(2000)
-            pg.evaluate(f"(g)=>{{const b={B}; b.gold=999999; b.basarimSay=()=>{{}}; b.mey=null; g.forEach((t,i)=>{{try{{const once=new Set(b.children.list); b.build(i,t); const q=b.towers[i]; q.insaBitir?.(); q.level=3; q.applyArt(); q.__ekler=b.children.list.filter(o=>!once.has(o)&&o!==q.sprite)}}catch(e){{}}}}); b.tweens.timeScale=30; b.time.timeScale=30}}", gr)
+            pg.evaluate(f"(g)=>{{const b={B}; b.gold=999999; b.basarimSay=()=>{{}}; b.mey=null; b.__once=new Set(b.children.list); g.forEach((t,i)=>{{try{{b.build(i,t); const q=b.towers[i]; q.insaBitir?.(); q.level=3; q.applyArt()}}catch(e){{}}}}); b.tweens.timeScale=30; b.time.timeScale=30}}", gr)
             pg.wait_for_function(JS_KURULDU, timeout=170000); pg.wait_for_timeout(600); pg.evaluate(JS_DUR)
             T = goster(pg); z = pg.evaluate(JS_BILGI)['z']
             for i, t in enumerate(gr):
