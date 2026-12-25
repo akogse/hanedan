@@ -33,8 +33,8 @@ def cim_kapat(I,cx,cy,rx,ry,seed,ENG=None):
     nq=g(r_.normal(size=mm.shape).astype(np.float32),9); nq/=nq.std(); di=cv2.distanceTransform((mm<.5).astype(np.uint8),2,5); a_=g(np.clip((14+nq*7-di)/9,0,1).astype(np.float32)*(di<34),2.5); a_=np.maximum(a_,g(cv2.dilate(mm,np.ones((7,7))),3)); a_=(a_ if ENG is None else a_*(1-np.clip(yl_,0,1)*np.clip((di-3)/9,0,1)))[:,:,None]; I[Y0:Y1,X0:X1]=np.clip(q*(1-a_)+(lo+hi)*a_,0,255).astype(np.uint8)
 ICIM=I.copy(); KI=ICIM if KI is None else KI; cv=lambda q:(int(round(q[0]*K)),int(round(q[1]*K)))
 # yuvalar
-PADS,YENI=C['PADS'],C['YENI']; RP=C.get('PAD_R',(76,44)); pm=np.zeros((152,220),np.float32); cv2.ellipse(pm,(110,76),RP,0,0,360,1.,-1); pm=g(pm,1.4)[:,:,None]
-kes_=lambda q:I[cv(q)[1]-76:cv(q)[1]+76,cv(q)[0]-110:cv(q)[0]+110].astype(np.float32).copy()
+PADS,YENI=C['PADS'],C['YENI']; RP=C.get('PAD_R',(76,44)); pm=np.zeros((176,268),np.float32); cv2.ellipse(pm,(134,88),RP,0,0,360,1.,-1); pm=g(pm,1.4)[:,:,None]
+kes_=lambda q:I[cv(q)[1]-88:cv(q)[1]+88,cv(q)[0]-134:cv(q)[0]+134].astype(np.float32).copy()
 ORN=kes_(PADS[C['ORNEK']]); ENG=np.zeros(I.shape[:2],np.float32)
 for q in PADS.values(): cv2.ellipse(ENG,cv(q),(RP[0]+16,RP[1]+16),0,0,360,1.,-1)
 for no,q in enumerate(PADS.values()): cim_kapat(I,*cv(q),RP[0]+8,RP[1]+9,no+1,ENG)
@@ -82,7 +82,7 @@ bb=np.zeros((Hp_,Wp_),np.float32); cx_,cy_=Pm[-1]; Q=Pm[max(0,len(Pm)-60):]; cv2
 out[by0:by1,bx0:bx1]=out[by0:by1,bx0:bx1]*(1-al)+S_*al; Rr=np.zeros((Hp_,Wp_,1),np.float32); Rr[by0:by1,bx0:bx1]=al
 # yeni yuvalar
 for a_,q in YENI.items():
-    X,Y=cv(q); d=out[Y-76:Y+76,X-110:X+110]; gl=np.zeros((152,220),np.float32); cv2.ellipse(gl,(114,81),(RP[0]+1,RP[1]),0,0,360,.45,-1); d=d*(1-g(gl,4)[:,:,None]); P=ORN[:,::-1] if (hash(a_)%2) else ORN; out[Y-76:Y+76,X-110:X+110]=d*(1-pm)+P*pm
+    X,Y=cv(q); d=out[Y-88:Y+88,X-134:X+134]; gl=np.zeros((176,268),np.float32); cv2.ellipse(gl,(138,93),(RP[0]+1,RP[1]),0,0,360,.45,-1); d=d*(1-g(gl,4)[:,:,None]); P=ORN[:,::-1] if (hash(a_)%2) else ORN; out[Y-88:Y+88,X-134:X+134]=d*(1-pm)+P*pm
 # golge
 fo=(A>60).astype(np.float32); fo[:max(0,int(oy+560*s))]=0; dt=cv2.distanceTransform((fo<.5).astype(np.uint8),2,5).astype(np.float32)/K; q=g(dt,5*K); gX=cv2.Sobel(q,5,1,0); gY=cv2.Sobel(q,5,0,1); nn=np.hypot(gX,gY)+1e-4; yon=g(np.clip(((gX*.45+gY*.89)/nn-.12)/.45,0,1).astype(np.float32),4*K); sh=(np.maximum(np.exp(-(dt/3.5)**2)*.5,np.exp(-(dt/13)**2)*.34)*yon)[:,:,None]*(1-.55*Rr); out=np.clip(out*(1-sh),0,255)
 cv2.imwrite(O+'zemin.png',out.astype(np.uint8)); a=(A/255.).astype(np.float32)[:,:,None]
