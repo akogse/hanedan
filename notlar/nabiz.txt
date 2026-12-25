@@ -1010,3 +1010,4 @@
 25.12 14:19 | UZUN KOSU bitti: 2 saat, hata 0, gecis 50/50; ANCAK tarayici surecinin bellegi sahne gecisiyle dogrusal buyuyor (73 -> 1200+ MB): telefonda cokme riski, kok neden araniyor. Simdi main dogrulamasi
 25.12 14:24 | yeni N yok; main dogrulamasi basladi (~14:40), uzun kosu d0a14090 (bellek kok nedeni siradaki)
 25.12 14:29 | ALDIM N381: main dogrulamasi -> bellek (B kontrolu, ag dinlemesi kapali olcum, tex 233->289) -> 16/32 -> kahraman olcusu
+25.12 14:34 | BULUT UYANDIRILAMADI: Remote Control kapali, bulut oturumu listede gorunmuyor, mesaj gonderilemiyor; yeni oturum acilmadi. Kullaniciya gonderecegi metin verildi. 4 harita (7 28 19 23) BILGISAYAR sirasina alindi (20 24 30 21 26'dan sonra; o ana kadar BULUT ALDIM N382 gelirse birakilir)
