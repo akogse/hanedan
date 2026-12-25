@@ -1017,15 +1017,34 @@ def b_kalkan_duvari(pg, o):
     import kalkan_duvari_testi as KD
     return KD.degerlendir(pg)
 
+def _acilis_olcegi(r):
+    """setupCamera acilis olceginin bagimsiz aynasi: N177 (zc/band) + N225 (ex) + N260 B+ yuva acikligi + N292 (W / genislik kilidi)"""
+    W, H, Gw, Gh, gx, gy, bp = r['W'], r['H'], r['gw'], r['gh'], r['gx'], r['gy'], r['bp']
+    ust_alt = r['menu'][0] + r['menu'][1]
+    zc = max(W / Gw, H / Gh); sig = (H - ust_alt) / max(1, r['alan'][1] - r['alan'][0])
+    acik = bool(bp) and gx > 0
+    if acik:
+        for Wx in (W, H * 21 / 9, H * 1050 / 450):
+            zt = bp * max(Wx / (Gw - 2 * gx), H / (Gh - 2 * gy))
+            if Wx / zt + 40 > Gw or H / zt > Gh: acik = False
+    z = zc if 1 - sig / zc <= 0.05 or r['seritYok'] else max(zc * 0.8, sig, W / Gw if r['ex'] and not acik else 0)
+    if acik:
+        a = min(y + 22 - 316 for y in r['yuva']); b = max(y + 22 + 53 for y in r['yuva'])
+        if r['kale'] is not None: b = max(b, r['kale'] + 58)
+        zr = (H - ust_alt) / max(1, b - a)
+        z = min(z, max(bp * max(W / (Gw - 2 * gx), H / (Gh - 2 * gy)), min(zc, zr)))
+        z = max(z, W / Gw + 0.0005)
+    return z
+
 def b_alan_ex(pg, o):
     """alan bandı verisi kameraya aynen uygulanır: TABLO.alan = alanY ve açılış ölçeği setupCamera formülü (harita_genislet aynası) ile eşit; exHedef render'ı değiştirmez"""
     import zoom_olcum as Z
     out = []
     for sid in (24, 28):
         pg.evaluate(Z.BASLAT, sid); pg.wait_for_function(Z.BEKLE, timeout=90000); pg.wait_for_timeout(1500)
-        r = pg.evaluate("""()=>{const b=window.__game.scene.getScene('Battle'),c=b.cameras.main,TB=b.stage.tablo; return {W:c.width,H:c.height,alan:TB.alan,alanY:b.alanY,z0:b.acilisZoom,ex:TB.ex||0,exHedef:TB.exHedef??null,gw:b.genis.w,img:TB.img}}""")
+        r = pg.evaluate("""()=>{const b=window.__game.scene.getScene('Battle'),c=b.cameras.main,TB=b.stage.tablo; return {W:c.width,H:c.height,alan:TB.alan,alanY:b.alanY,z0:b.acilisZoom,ex:TB.ex||0,exHedef:TB.exHedef??null,gw:b.genis.w,img:TB.img,gh:b.genis.h,gx:+(TB.genis_resim??TB.eGen)||0,gy:+(TB.genis_resim_y??TB.eGenY)||0,bp:N260.bplus,menu:[MENU_UST,MENU_ALT],seritYok:!!TB.seritYok,yuva:b.stage.buildSpots.map(q=>q.y),kale:TB.castle?TB.castle.y:null}}""")
         if r['alanY'] != r['alan']: out.append(f'bölüm {sid}: alanY {r["alanY"]} != TABLO.alan {r["alan"]}')
-        zc = max(r['W'] / 2304, r['H'] / 1536); sig = (r['H'] - 260) / max(1, r['alan'][1] - r['alan'][0]); ke = 1 - sig / zc; z = zc if ke <= 0.05 else max(zc * 0.8, sig)
+        z = _acilis_olcegi(r)
         if abs(z - r['z0']) > 0.002: out.append(f'bölüm {sid}: açılış ölçeği {r["z0"]:.4f} != formül {z:.4f}')
         if r['exHedef'] is not None and r['gw'] != 2304 + 2 * r['ex'] * 1.5: out.append(f'bölüm {sid}: exHedef var ama harita genişliği {r["gw"]} (ex={r["ex"]}) değişmiş')
     return out

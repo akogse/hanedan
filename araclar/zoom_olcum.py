@@ -20,13 +20,15 @@ SEC = ARG[1].split(',') if len(ARG) > 1 else list(SINIF)
 CIK = os.path.join(KOK, 'notlar', 'inceleme', 'kullanici_gorsel')
 ETIKET = next((a.split('=')[1] for a in sys.argv if a.startswith('--etiket=')), 'once')
 OLC = """(sid)=>{const b=window.__game.scene.getScene('Battle'), c=b.cameras.main, G=b.genis, TB=b.stage.tablo;
- const tx=TB&&b.textures.exists(TB.img)?b.textures.get(TB.img).source[0]:null;
+ // N385: parcali tuval (N269) oyundaki gibi parcalarin toplam genisligiyle olculur
+ const pr=TB?.genis_parcalar?.length>1&&TB.genis_parcalar.every(q=>b.textures.exists(q.img))?TB.genis_parcalar.map(q=>b.textures.get(q.img).source[0]):null;
+ const tx=pr?{width:pr.reduce((a,s)=>a+s.width,0),height:pr[0].height}:TB&&b.textures.exists(TB.img)?b.textures.get(TB.img).source[0]:null;
  const W=c.width,H=c.height;
  const gor=(z)=>{const Gm=G||{x:0,y:0,w:2304,h:1296};
  const dw=W/z, dh=H/z, ox=Math.max(0,(dw-Gm.w)/2), oy=Math.max(0,(dh-Gm.h)/2);
    // kamera sınırı görüşü haritaya kenetler; görüş haritadan genişse/uzunsa her yanda ox/oy dünya birimi harita dışı görünür
    return {z:+z.toFixed(4), gorus:[+dw.toFixed(0),+dh.toFixed(0)], disYanDunya:+ox.toFixed(1), disYanPx:+(ox*z).toFixed(1), disYanOran:+(ox*z/W).toFixed(3), disUstAltPx:+(oy*z).toFixed(1)}};
- const r={sid,W,H,dpr:window.devicePixelRatio,tablo:!!TB,G:G&&{x:G.x,y:G.y,w:G.w,h:G.h},tex:tx&&[tx.width,tx.height],texSw:TB&&TB.sw,minZoom:b.minZoom,acilis:b.acilisZoom??null,kapla:b.kaplaZoom,maxZoom:b.maxZoom,z0:c.zoom,alanY:b.alanY??null,menu:[typeof MENU_UST!=='undefined'?MENU_UST:null,typeof MENU_ALT!=='undefined'?MENU_ALT:null],re:2304,ue:1296,araZemin:b.children.list.some(o=>o.type==='Rectangle'&&o.depth===-1100),dsw:b.scale.displaySize.width};
+ const r={sid,W,H,dpr:window.devicePixelRatio,tablo:!!TB,G:G&&{x:G.x,y:G.y,w:G.w,h:G.h},tex:tx&&[tx.width,tx.height],texSw:TB&&TB.sw,minZoom:b.minZoom,acilis:b.acilisZoom??null,kapla:b.kaplaZoom,maxZoom:b.maxZoom,z0:c.zoom,alanY:b.alanY??null,menu:[typeof MENU_UST!=='undefined'?MENU_UST:null,typeof MENU_ALT!=='undefined'?MENU_ALT:null],re:2304,ue:1296,araZemin:b.children.list.some(o=>o.type==='Rectangle'&&(o.depth===-1103||o.depth===-1100)),dsw:b.scale.displaySize.width};
  r.birebirOlcek = tx&&G ? tx.width/G.w/((b.scale.displaySize.width/W)*Math.max(1,window.devicePixelRatio||1)) : null;
  r.docuBirebir = tx&&G ? tx.width/G.w : null;  // doku pikseli / dünya birimi = 1:1 ölçek (tuval pikseli = doku pikseli)
  r.uzak=gor(b.minZoom); r.varsayilan=gor(r.acilis??r.z0); r.yakin=gor(b.maxZoom);
