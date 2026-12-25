@@ -30,6 +30,7 @@ TEPE_HUD = 0.005       # kale/kule tepesinin HUD ile ortusen orani
 DUSMAN_ORAN, DUSMAN_SERI = 0.05, 60.0   # yol boyasi disinda yuruyen oran / kesintisiz boy (dunya)
 # siniflandirici guvenilirlik tabani: altinda yol olculeri "olculemiyor"
 TNR_TABAN, TPR_TABAN = 0.80, 0.70
+GEN_TAVAN = 170.0       # yol maskesi dikine genisligi (%75) bundan buyukse maske cayira tasmistir: olculemiyor (kopru agzi ~80-105)
 YOL_OLCULERI = ('agiz', 'taban_yol', 'kahraman', 'dusman_boyada')
 OLCULER = ('agiz', 'taban_yol', 'ortme', 'kahraman', 'kale_hud', 'kule_hud', 'dusman_boyada')
 BASLIK = {'agiz': 'yol-kopru agzi', 'taban_yol': 'kule tabani-yol', 'ortme': 'kule ortmesi', 'kahraman': 'kahraman', 'kale_hud': 'kale tepesi-HUD', 'kule_hud': 'kule tepesi-HUD', 'dusman_boyada': 'dusman boyada'}
@@ -158,7 +159,7 @@ def buyuk_parcalar(m, oran=0.04):
 
 def yol_maskesi(zemin, yol_px, z, haric):
     """zemin karesinde boyali yol. yol_px: yurunen yol noktalari (ekran px). haric: ornek alinmayacak pikseller.
-    Donus: (maske, koridor_disi_temiz, tpr, tnr)"""
+    Donus: (maske, yola uzaklik, tpr, tnr, gen) ; gen = maskenin yol dikine genisliginin %75'lik degeri (dunya birimi)"""
     import numpy as np, cv2
     H, W = zemin.shape[:2]
     lab = cv2.cvtColor(zemin, cv2.COLOR_RGB2LAB).astype(np.float32)
@@ -170,34 +171,57 @@ def yol_maskesi(zemin, yol_px, z, haric):
     for P in yol_px:
         for a, b in zip(P[:-1], P[1:]): cv2.line(cizgi, (int(a[0]), int(a[1])), (int(b[0]), int(b[1])), 0, 1)
     d = cv2.distanceTransform(cizgi, cv2.DIST_L2, 5) / z     # dunya birimi
-    poz = (d <= 14) & ~haric; neg = (d >= 120) & (d <= 300) & ~haric
-    if poz.sum() < 80 or neg.sum() < 200: return None, d, 0.0, 0.0
+    poz = (d <= 14) & ~haric; neg = (d >= 90) & (d <= 260) & ~haric
+    if poz.sum() < 80 or neg.sum() < 200: return None, d, 0.0, 0.0, 0.0
     rng = np.random.default_rng(376)
     def sec(m, n=6000):
         i = np.flatnonzero(m.ravel()); return F.reshape(-1, 4)[rng.choice(i, min(n, i.size), replace=False)]
-    def model(x):
-        cv2.setRNGSeed(376)
-        em = cv2.ml.EM_create(); em.setClustersNumber(5); em.setCovarianceMatrixType(cv2.ml.EM_COV_MAT_DIAGONAL)
-        em.setTermCriteria((cv2.TERM_CRITERIA_COUNT | cv2.TERM_CRITERIA_EPS, 40, 1e-3)); em.trainEM(x.astype(np.float64))
-        means = em.getMeans(); cov = np.array([np.maximum(np.diag(c), 6.0) for c in em.getCovs()]); w = em.getWeights()[0]
+    def model(x, K=5):
+        # kosegen kovaryansli karisim modeli (EM, numpy; bu makinedeki cv2'de ml yok). Tohum sabit: ayni kare ayni sonuc.
+        x = x.astype(np.float64); r_ = np.random.default_rng(376)
+        means = x[[r_.integers(len(x))]]
+        for _ in range(K - 1):
+            d2 = ((x[:, None] - means[None]) ** 2).sum(2).min(1); means = np.vstack([means, x[r_.choice(len(x), p=d2 / d2.sum())]])
+        cov = np.repeat(np.maximum(x.var(0), 6.0)[None], K, 0); wg = np.full(K, 1.0 / K)
+        def bilesen(y):
+            return -0.5 * (((y[:, None, :] - means[None]) ** 2 / cov[None]).sum(2) + np.log(cov).sum(1)[None]) + np.log(wg + 1e-9)[None]
+        for _ in range(30):
+            q = bilesen(x); q = np.exp(q - q.max(1, keepdims=True)); q /= q.sum(1, keepdims=True); nk = q.sum(0) + 1e-9
+            means = (q.T @ x) / nk[:, None]; cov = np.maximum((q.T @ (x * x)) / nk[:, None] - means ** 2, 6.0); wg = nk / len(x)
         def logp(y):
-            q = -0.5 * (((y[:, None, :] - means[None]) ** 2 / cov[None]).sum(2) + np.log(cov).sum(1)[None]) + np.log(w + 1e-9)[None]
-            mx = q.max(1, keepdims=True); return (mx + np.log(np.exp(q - mx).sum(1, keepdims=True)))[:, 0]
+            q = bilesen(y); mx = q.max(1, keepdims=True); return (mx + np.log(np.exp(q - mx).sum(1, keepdims=True)))[:, 0]
         return logp
     lp, ln = model(sec(poz)), model(sec(neg))
     X = F.reshape(-1, 4).astype(np.float64); r = np.empty(X.shape[0])
     for i in range(0, X.shape[0], 100000): r[i:i + 100000] = lp(X[i:i + 100000]) - ln(X[i:i + 100000])
     post = 1 / (1 + np.exp(-np.clip(r.reshape(H, W), -30, 30)))
     post = cv2.GaussianBlur(post.astype(np.float32), (0, 0), max(0.8, 3 * z))
-    m = (post > 0.5).astype(np.uint8)
+    # komsuluk tutarli ikinci gecis (GrabCut): renk olasiligi tohum, kesin zemin yoldan 90 birimden uzak
+    gc = np.where(post > 0.5, cv2.GC_PR_FGD, cv2.GC_PR_BGD).astype(np.uint8); gc[d > 90] = cv2.GC_BGD; gc[(d <= 8) & (post > 0.8)] = cv2.GC_FGD
+    cv2.setRNGSeed(376); bm, fm = np.zeros((1, 65), np.float64), np.zeros((1, 65), np.float64)
+    cv2.grabCut(cv2.cvtColor(zemin, cv2.COLOR_RGB2BGR), gc, None, bm, fm, 4, cv2.GC_INIT_WITH_MASK)
+    m = ((gc == cv2.GC_FGD) | (gc == cv2.GC_PR_FGD)).astype(np.uint8)
     e = lambda u: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(3, int(u * z) | 1),) * 2)
     m = cv2.morphologyEx(cv2.morphologyEx(m, cv2.MORPH_OPEN, e(14)), cv2.MORPH_CLOSE, e(30))
     n, lb, st, _ = cv2.connectedComponentsWithStats(m, 8)
     tut = [i for i in range(1, n) if ((lb == i) & (d <= 40)).sum() > (35 * z) ** 2]
     m = np.isin(lb, tut) & (d <= 200)
     tpr = float(m[(d <= 4) & ~haric].mean()) if ((d <= 4) & ~haric).any() else 0.0
-    tnr = float(1 - m[neg].mean())
-    return m, d, tpr, tnr
+    tnr = float(1 - (post[neg] > 0.5).mean())     # RENK ayrimi (GrabCut oncesi): maske uzakta zaten zorla zemin, oradan olculmez
+    # genislik: boyali yol bir SERIT olmali; maske cayira tasmissa serit genisler -> yol olculeri guvenilmez
+    gen = []; adim = np.arange(1, int(260 * z) + 1)
+    for P in yol_px:
+        for i in range(2, len(P) - 2, 3):
+            q = P[i]; t = P[i + 2] - P[i - 2]; t = t / (np.linalg.norm(t) + 1e-9); nr = np.array([-t[1], t[0]])
+            x0, y0 = int(q[0]), int(q[1])
+            if not (0 <= x0 < W and 0 <= y0 < H) or haric[y0, x0] or not m[y0, x0]: continue
+            top = 1
+            for yon in (1, -1):
+                r = q[None] + yon * nr[None] * adim[:, None]; ic = (r[:, 0] >= 0) & (r[:, 0] < W) & (r[:, 1] >= 0) & (r[:, 1] < H)
+                v = np.zeros(len(adim), bool); v[ic] = m[r[ic, 1].astype(int), r[ic, 0].astype(int)]
+                top += int(np.argmin(v)) if not v.all() else len(v)
+            gen.append(top / z)
+    return m, d, tpr, tnr, float(np.percentile(gen, 75)) if gen else 0.0
 
 def sonuc(durum, deger, not_=''):
     return dict(d=durum, v=deger, n=not_)
@@ -248,9 +272,9 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
     haric = kalın | HUD
     for q in I['yuva']:
         c = px((q[0], q[1] + 22)); e = np.zeros((H, W), np.uint8); cv2.ellipse(e, (int(c[0]), int(c[1])), (int(110 * z), int(62 * z)), 0, 0, 360, 1, -1); haric |= e.astype(bool)
-    yol, mesafe, tpr, tnr = yol_maskesi(T, yol_px, z, haric)
-    guven = yol is not None and tnr >= TNR_TABAN and tpr >= TPR_TABAN
-    gv = f'yol ayirt: tpr {tpr:.2f} tnr {tnr:.2f}'
+    yol, mesafe, tpr, tnr, gen = yol_maskesi(T, yol_px, z, haric)
+    guven = yol is not None and tnr >= TNR_TABAN and tpr >= TPR_TABAN and gen <= GEN_TAVAN
+    gv = f'yol ayirt: tpr {tpr:.2f} tnr {tnr:.2f} genislik {gen:.0f}'
     if yol is None: yol = np.zeros((H, W), bool)
     icinde = lambda q: 0 <= q[0] < W and 0 <= q[1] < H
     # agiz
@@ -353,7 +377,7 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
             if yakin[int(q[1]), int(q[0])]: seri = 0.0
             else: dis += 1; seri += 8; en = max(en, seri); disarida.append(q)
     oran = dis / top if top else 1.0
-    if yol is None or tnr < TNR_TABAN: R['dusman_boyada'] = sonuc('olculemez', None, gv)
+    if tnr < TNR_TABAN or gen > GEN_TAVAN: R['dusman_boyada'] = sonuc('olculemez', None, gv)
     elif not top: R['dusman_boyada'] = sonuc('olculemez', None, 'yol ekranda yok')
     elif tpr < TPR_TABAN: R['dusman_boyada'] = sonuc('olculemez', round(oran, 3), gv + f'; disarida oran {oran:.2f} (boya mi siniflandirici mi ayrilamadi)')
     else: R['dusman_boyada'] = sonuc('ihlal' if oran > DUSMAN_ORAN or en > DUSMAN_SERI else 'gecti', round(oran, 3), f'en uzun {en:.0f}' if en else '')
