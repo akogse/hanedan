@@ -19,6 +19,8 @@ SURUM = 1
 EKRANLAR = [(667, 375), (844, 390), (1050, 450), (1194, 834)]
 # kopru ucunun iki yan diregi arasi (ic taban koseleri), kale_buyuk.webp kesirleri x0,y0,x1,y1 (1:1 bakilarak olculdu: 1200 px'de (96,1086)-(212,1122))
 OBEK = 6
+# TABLO.altin baslangic altininin CARPANIDIR (altin = startGold x altin). 360 / 1400 gibi mutlak sayi yazilirsa oyun bozulur.
+ALTIN_CARPAN = (0.5, 3.0)
 KOPRU_AGZI = (0.080, 0.905, 0.177, 0.935)
 # ---- esikler (N376 maddesi; gevsetilmez)
 AGIZ_KAYMA = 0.10      # |yol merkezi - agiz ortasi| / agiz genisligi
@@ -33,8 +35,8 @@ DUSMAN_ORAN, DUSMAN_SERI = 0.05, 60.0   # yol boyasi disinda yuruyen oran / kesi
 TNR_TABAN, TPR_TABAN = 0.80, 0.70
 GEN_TAVAN = 170.0       # yol maskesi dikine genisligi (%75) bundan buyukse maske cayira tasmistir: olculemiyor (kopru agzi ~80-105)
 YOL_OLCULERI = ('agiz', 'taban_yol', 'kahraman', 'dusman_boyada')
-OLCULER = ('agiz', 'taban_yol', 'ortme', 'kahraman', 'kale_hud', 'kule_hud', 'dusman_boyada')
-BASLIK = {'agiz': 'yol-kopru agzi', 'taban_yol': 'kule tabani-yol', 'ortme': 'kule ortmesi', 'kahraman': 'kahraman', 'kale_hud': 'kale tepesi-HUD', 'kule_hud': 'kule tepesi-HUD', 'dusman_boyada': 'dusman boyada'}
+OLCULER = ('altin', 'agiz', 'taban_yol', 'ortme', 'kahraman', 'kale_hud', 'kule_hud', 'dusman_boyada')
+BASLIK = {'altin': 'baslangic altini', 'agiz': 'yol-kopru agzi', 'taban_yol': 'kule tabani-yol', 'ortme': 'kule ortmesi', 'kahraman': 'kahraman', 'kale_hud': 'kale tepesi-HUD', 'kule_hud': 'kule tepesi-HUD', 'dusman_boyada': 'dusman boyada'}
 
 def oku(p):
     with open(os.path.join(KOK, p), encoding='utf-8') as f: return f.read()
@@ -80,8 +82,19 @@ def parmak_izi(k):
 def kayit_oku():
     return json.loads(oku('araclar/harita_kapisi_sonuc.json')) if os.path.exists(KAYIT) else {}
 
+def altin_carpani(k):
+    m = re.search(r'(?m)^    altin: ([\d.]+)', tablolar().get(k, ''))
+    return float(m.group(1)) if m else 1.0
+
+def altin_bozuk(k):
+    c = altin_carpani(k)
+    return None if ALTIN_CARPAN[0] <= c <= ALTIN_CARPAN[1] else f'TABLO.altin {c:g} beklenen carpan araligi {ALTIN_CARPAN[0]:g}-{ALTIN_CARPAN[1]:g} disinda'
+
 def denetle():
     r = kayit_oku(); kirmizi, olculemez = [], []
+    for k in tablolar():     # tarayicisiz: bagli olsun olmasin her harita
+        x = altin_bozuk(k)
+        if x: kirmizi.append(f'{kisa(k)}: {x}')
     for k in bagli_haritalar():
         e = r.get(k)
         if not e: kirmizi.append(f'{kisa(k)}: kapi kaydi yok (olculmedi)')
@@ -109,7 +122,7 @@ JS_BILGI = f"""()=>{{const b={B},c=b.cameras.main,k=b.castle,cv=window.__game.ca
  return {{s:sc,z:c.zoom*sc,vx:c.worldView.x,vy:c.worldView.y,ox:cv.left,oy:cv.top,
   yollar:b.paths.map(p=>{{const o=[];for(let d=0;d<=p.length;d+=8){{const q=p.at(d);o.push([q.x,q.y])}}return o}}),
   yuva:b.stage.buildSpots.map(q=>[q.x,q.y]), kale:{{x:k.x,y:k.y,w:k.displayWidth,h:k.displayHeight,ox:k.originX,oy:k.originY,flip:k.flipX,d:k.depth}},
-  kahraman:[b.hero.view.x,b.hero.view.y], tipler:Object.keys(oe).filter(t=>oe[t].implemented)}}}}"""
+  kahraman:[b.hero.view.x,b.hero.view.y], tipler:Object.keys(oe).filter(t=>oe[t].implemented&&t!=='mine')}}}}"""
 JS_DUR = f"""()=>{{const b={B},g=window.__game; b.tabloVideoObj?.video?.pause?.(); b.bars?.setVisible(false); b.scene.pause(); g.scene.getScene('Hud').scene.pause();}}"""
 JS_KARE = "()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(1))))"
 # ne: {hud, kahraman, kuleler:[i..] | null(hepsi gizli), kale}
@@ -227,8 +240,8 @@ def yol_maskesi(zemin, yol_px, z, haric):
 def sonuc(durum, deger, not_=''):
     return dict(d=durum, v=deger, n=not_)
 
-def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
-    import numpy as np, cv2
+def savas_ac(pg, sid):
+    """savasi ac, acilis kamerasi ve kale boyu oturana kadar bekle"""
     pg.evaluate(JS_BASLA, sid)
     pg.wait_for_function(JS_HAZIR, timeout=150000)
     onceki, ayni = None, 0
@@ -236,9 +249,15 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
         pg.wait_for_timeout(500); c = pg.evaluate(JS_KAM)
         ayni = ayni + 1 if c == onceki else 0; onceki = c
         if ayni >= 4: break
+
+def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
+    import numpy as np, cv2
+    savas_ac(pg, sid)
     if boz == 'kahraman_dugme':   # sol alttaki portre dugmesinin altina
         pg.evaluate(f"([x,y])=>{{const b={B},q=b.cameras.main.getWorldPoint(x*window.__game.scale.width/innerWidth,y*window.__game.scale.height/innerHeight); b.hero.x=q.x; b.hero.y=q.y; b.hero.guardX=q.x; b.hero.guardY=q.y; b.hero.view.setPosition(q.x,q.y)}}", [55, h - 25])
         pg.wait_for_timeout(100)
+    # baslangic altini: oyunun savasi actigi andaki kasa (kule kurmadan once)
+    al = pg.evaluate(f"()=>{{const b={B}; return {{kasa:b.gold, taban:b.stage.startGold, carpan:b.stage.tablo?.altin??1}}}}")
     kurulan = pg.evaluate(JS_KUR, tipler[0])
     pg.wait_for_function(JS_KURULDU, timeout=170000); pg.wait_for_timeout(600)
     pg.evaluate(JS_DUR)
@@ -256,10 +275,12 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
     der = pg.evaluate(JS_DERINLIK)
     uzun = None
     if tipler[1] != tipler[0]:                                  # en yuksek tip: tepe ve ortme icin ayrica
-        pg.evaluate(f"()=>{{const b={B}; b.towers.forEach((t,i)=>{{t?.sprite?.destroy?.(); (t?.__ekler||[]).forEach(o=>o.destroy()); b.towers[i]=null}}); b.scene.resume(); b.bars?.setVisible(false)}}")
+        savas_ac(pg, sid)     # sayfa ayni, savas bastan: cizilen kuleyi yok etmek cizimi cokertiyordu
         pg.evaluate(JS_KUR, tipler[1]); pg.wait_for_function(JS_KURULDU, timeout=170000); pg.wait_for_timeout(600); pg.evaluate(JS_DUR)
         T2 = goster(pg); uzun = [buyuk_parcalar(fark(goster(pg, kuleler=[i]), T2)) for i in range(n)]
-    R = {}
+    # kasa = startGold x carpan + kayittaki bonuslar (yer bonusu); bonus payi 250
+    bek = (al['taban'] * ALTIN_CARPAN[0], al['taban'] * ALTIN_CARPAN[1] + 250)
+    R = {'altin': sonuc('gecti' if ALTIN_CARPAN[0] <= al['carpan'] <= ALTIN_CARPAN[1] and bek[0] <= al['kasa'] <= bek[1] else 'ihlal', al, '' if al['carpan'] == 1 else f"carpan {al['carpan']:g}")}
     # ---- kale geometrisi ve kopru agzi (KOPRU_AGZI: kale gorseli kesirleri, CIZILEN sprite donusumuyle)
     y = json.loads(oku('araclar/yuvalar.json')); ka = I['kale']; kp = KOPRU_AGZI; kb = y['kale_buyuk'][0]
     def kale_nokta(fx, fy):
@@ -282,7 +303,7 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
     agiz_cizgi = None
     wpx = float(np.linalg.norm(P2 - P1)); m_ = (P2 - P1) / wpx; u = (ayak - kapi) / np.linalg.norm(ayak - kapi); orta = (P1 + P2) / 2
     ts = np.arange(-1.5 * wpx, 1.5 * wpx + 0.5, 1.0); prof = []; gor = True
-    for dlt in np.linspace(0.02, 0.06, 5) * Gpx:
+    for dlt in np.linspace(0.008, 0.03, 5) * Gpx:     # guvertenin hemen disi: uzaklastikca yol kivrilir, olcum kayar
         q = orta[None] + u[None] * dlt + m_[None] * ts[:, None]
         ic = (q[:, 0] >= 0) & (q[:, 0] < W - 0.5) & (q[:, 1] >= 0) & (q[:, 1] < H - 0.5)
         if not ic[np.abs(ts) <= wpx / 2].all(): gor = False
@@ -302,17 +323,17 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
         R['agiz'] = sonuc('ihlal' if kotu else 'gecti', dict(kayma=None if kay is None else round(kay, 2), dolu=round(dolu, 2)))
     # kule tabani - yol
     mes_px = cv2.distanceTransform((~yol).astype(np.uint8), cv2.DIST_L2, 5)
-    taban, elips = [], []
+    taban, elips, yok_ = [], [], []
     for i, m in enumerate(kuleler):
         ys, xs = np.nonzero(m)
-        if len(ys) < 30: continue
+        if len(ys) < 30: q_ = px((I['yuva'][i][0], I['yuva'][i][1])); yok_.append(f'G{i + 1} ekran({q_[0]:.0f},{q_[1]:.0f})'); continue
         alt = np.percentile(ys, 99.5); yuk = alt - ys.min(); b_ = ys >= alt - 0.2 * yuk
         x0, x1 = np.percentile(xs[b_], 2), np.percentile(xs[b_], 98); cx, rx = (x0 + x1) / 2, (x1 - x0) / 2; ry = rx * 0.44
         e = np.zeros((H, W), np.uint8); cv2.ellipse(e, (int(round(cx)), int(round(alt - ry))), (max(2, int(round(rx))), max(2, int(round(ry)))), 0, 0, 360, 1, -1)
         elips.append((int(round(cx)), int(round(alt - ry)), int(round(rx)), int(round(ry))))
         if e.any(): taban.append((float(mes_px[e.astype(bool)].min()) / z, i + 1))
     if not guven: R['taban_yol'] = sonuc('olculemez', None, gv)
-    elif len(taban) < n: R['taban_yol'] = sonuc('olculemez', None, f'{n - len(taban)} kule ekran disinda/cizilmedi')
+    elif len(taban) < n: R['taban_yol'] = sonuc('olculemez', None, f'{n - len(taban)}/{n} kule ekran disinda/cizilmedi: ' + ' '.join(yok_))
     else:
         ihl = [f'G{i} {d:.0f}' for d, i in taban if d < TABAN_PAY]
         R['taban_yol'] = sonuc('ihlal' if ihl else 'gecti', round(min(taban)[0], 1), ' '.join(ihl))
@@ -341,6 +362,8 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
     else: R['kale_hud'] = sonuc('ihlal' if kt[0] > TEPE_HUD or kt[1] <= 0 else 'gecti', dict(hud=round(kt[0], 3), ust_px=kt[1]), 'ekran ustunde kesik' if kt[1] <= 0 else '')
     tp = [(tepe(m), i + 1) for i, m in enumerate(uzun or kuleler)]
     ihl = [f'G{i} ekranda yok' if t is None else f'G{i} ' + ('kesik' if t[1] <= 0 else f'HUD %{t[0] * 100:.0f}') for t, i in tp if t is None or t[0] > TEPE_HUD or t[1] <= 0]
+    for t, i in tp:
+        if t is None: q_ = px(I['yuva'][i - 1]); ihl = [x + f' (yuva ekran {q_[0]:.0f},{q_[1]:.0f})' if x == f'G{i} ekranda yok' else x for x in ihl]
     R['kule_hud'] = sonuc('ihlal' if ihl else 'gecti', round(max([t[0] for t, _ in tp if t] or [0]), 3), ' '.join(ihl[:6]))
     # kahraman: yol / plaka / kule / dugme altinda degil
     neden, ayak_px = [], None
@@ -458,7 +481,8 @@ def olc(haritalar, ekranlar=EKRANLAR, boz=None, kare_dizin=None, kaydet=True, il
     srv = sunucu(); url = f'http://127.0.0.1:{srv.server_address[1]}/index.html'; S = {}
     with sync_playwright() as p:
         br = p.chromium.launch(channel='chrome', headless=True, args=['--ignore-gpu-blocklist', '--enable-gpu-rasterization'])
-        tipler = kule_sec(br, url, haritalar[0])
+        t_ = os.environ.get('KAPI_TIPLER')      # parcali kosu: tip secimi bir kez yapilir ('en_genis,en_yuksek')
+        tipler = tuple(t_.split(',')) if t_ else kule_sec(br, url, haritalar[0])
         # sayfa boy basina bir kez acilir; haritalar 6'lik obekler halinde kosulur ki yarida kesilen kosuda biten kayitlar kalsin
         for bas in range(0, len(haritalar), OBEK):
             obek = haritalar[bas:bas + OBEK]; olcum = {k: {} for k in obek}
