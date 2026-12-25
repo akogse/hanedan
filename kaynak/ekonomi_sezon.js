@@ -36,10 +36,10 @@ var EkonomiSezon = (() => {
   function odulTablosu(sezon) {
     const t = [];
     for (let k = 1; k <= KADEME; k++) {
-      let emek = k % 5 === 0 ? odul("elmas", 100) : odul("hazine", 40);
+      let emek = k % 5 === 0 ? odul("elmas", 100) : odul("hazine", 4000);
       // kozmetik §3: setlerin Soylu sancağı ücretsiz şeritten (sezon başına biri, sırayla)
       if (k === 12) emek = { tur: "kozmetik", ad: Koz.parcaId("sancak", Koz.SETLER[sezon % Koz.SETLER.length].id), hikaye: HIKAYE.sancak };
-      let altin = k % 2 ? odul("hazine", 120) : odul("elmas", 80);
+      let altin = k % 2 ? odul("hazine", 12000) : odul("elmas", 80);
       if (k === 10) altin = odul("arma", 0, "_s" + sezon);
       if (k === 20) altin = odul("sancak", 0, "_s" + sezon);
       if (k === KADEME) altin = odul("kale", 0, "_s" + sezon);

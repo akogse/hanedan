@@ -86,9 +86,9 @@ JS = """async ([sid, st]) => {
   s.treasure = hazine; s.diamonds = elmas;
   const tk = [];
   if (sid > 1 && !O) for (const k of ['sandik', 'sur', 'bomba']) { const bd = TAKVIYE[k].bedel; if (s.treasure >= (bd.treasure || 0) && s.diamonds >= (bd.diamonds || 0)) { s.treasure -= bd.treasure || 0; s.diamonds -= bd.diamonds || 0; tk.push(k); } }
-  s.heroYildiz[h] = 1; if (O) s.treasure = Math.floor(s.treasure * GP);
-  while ( s.heroYildiz[h] < 5 && s.treasure >= YILDIZ_BEDEL[s.heroYildiz[h]]) { s.treasure -= YILDIZ_BEDEL[s.heroYildiz[h]]; s.heroYildiz[h]++; }
-  for (const k of s.emanetTakili) if (s.treasure >= 400) { s.treasure -= 400; s.emanetKademe[k] = 1; }
+  s.heroYildiz[h] = 1; if (O) (s.treasure = Math.floor(s.treasure * GP), s.diamonds = Math.floor(s.diamonds * GP));
+  while (s.heroYildiz[h] < 5 && s.diamonds >= YILDIZ_BEDEL[s.heroYildiz[h]]) { s.diamonds -= YILDIZ_BEDEL[s.heroYildiz[h]]; s.heroYildiz[h]++; } // oyunda yildiz ELMASLA alinir
+  for (const k of s.emanetTakili) if (s.treasure >= KADEME_BEDEL[0].treasure) { s.treasure -= KADEME_BEDEL[0].treasure; s.emanetKademe[k] = 1; }
   for (const y of GANIMET_YUVA) {
     const en = s.canta.filter(q => q.h === h && q.y === y).sort((a, b) => b.q - a.q)[0];
     if (en) giyili(h)[y] = en.id;

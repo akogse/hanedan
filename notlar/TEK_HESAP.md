@@ -5,3 +5,7 @@
 - can/aralik/altin ile gevsetme yalniz guclendirme artisi yetmezse, son care.
 - Kullanici (23:54): zor bolumu gecmek icin eski bolumu tekrar oynayip (farm) kahramani/ekipmani guclendirmek istenen dongudur. Olcum uc oyuncuyla yapilir: guclenmeyen (17+ cogunlukla kaybeder), %65 pay (6-12/20), tam guclenen (rahat gecer). Tekrar oynama kazancinin bu guclenmeye makul surede yettigi de hesaplanir.
 - SORUN: tekrar oynama hazinesi gi(e)=6+bolum (b27: 33), ilk kazanis 3 yildiz toplami ~264; yildiz bedelleri 800/2000/4500/9000 => 2. yildiz 24, 4. yildiz ~136 tekrar. Kazanc buyutulecek; hedef: takilan oyuncu 3-6 tekrarla hissedilir bir guclendirme alir. Odeme ayni yolu kisaltir, tek yol olmaz.
+
+## Para olcegi (kullanici, 26 Ara 00:01-00:06)
+- YAPILDI: sayiYaz K/M/B/T (>=10.000), eksikYaz yukari; hazine+demir tozu x100 (HZ, kayit hazineOlcek); tekrar kazanci gi=(24+3b)*HZ. Yildiz ELMASLA alinir (bot duzeltildi). Elmas ve savas altini olceklenmedi.
+- SIRADAKI (guclendirme adimiyla birlikte): USSEL buyume. Kazanc ilk yildiz ~2K*1,2^(b-1) (b27 ~229K, b32 ~570K), tekrar = 3 yildiz toplaminin %40'i; ganimet bedeli 8K*(q+1)*1,85^(lv-1) (altin sv10 ~3,3M); egitim bedeli kahraman seviyesiyle; takviye, gunluk/haftalik/akin/takvim/meydan/mini oyun/sezon odulleri ilerlemeyle ayni oranda, yazilar dinamik. Sinama: her asamada bir yukseltme 3-6 tekrar. Yeni kaynak TURU eklenmez (cikistan once).
