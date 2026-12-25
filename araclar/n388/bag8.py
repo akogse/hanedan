@@ -20,7 +20,7 @@ for no,k,h,hv,kd in M:
     t0=S.index('var TABLO = {'); i=S.index(f'harita_{k}: {{',t0); e=S.index('\n  },',i); t=S[i:e]
     pl=PLAN.get(no)
     if pl:
-        if pl['kutu']: NX,NY,NW=pl['kutu']; t=re.sub(r'\n    (ex|ey|eyb|y0): [^\n]*','',t); t=t.replace('\n    sw:',f"\n    ex: {round(-NX/1.5,2)},\n    exr: {round((NW-2304+NX)/1.5,2)},\n    ey: {round(-NY/1.5-160,2)},\n    eyb: {round((NW/1.5*1024/1536*1.0)-1024-(-NY/1.5-160),2)},\n    y0: 160,\n    sw:",1)
+        if pl['kutu']: NX,NY,NW=pl['kutu']; t=re.sub(r'\n    (ex|ey|eyb|y0): [^\n]*','',t); t=t.replace('\n    sw:',f"\n    ex: {round(-NX/1.5,2)},\n    ey: {round(-NY/1.5-160,2)},\n    eyb: {round((NW/1.5*1024/1536*1.0)-1024-(-NY/1.5-160),2)},\n    y0: 160,\n    sw:",1)
         AG[h]=[round(pl['F'][0]),round(pl['F'][1])]; kx,ky=round(pl['F'][0]-.014*pl['g']),round(pl['F'][1]-.005*pl['g']); t=re.sub(r'(takim: \{[^\n]*?)x: -?[\d.]+, y: -?[\d.]+, g: [\d.]+',r'\g<1>x: %d, y: %d, g: %d'%(kx,ky,pl['g']),t); t=re.sub(r'\n    (castle|ankraj): b\([^)]*\)',r'\n    \1: b(%d, %d)'%(kx,ky),t)
     ex,ey=al(t,'ex'),al(t,'ey'); eyb=al(t,'eyb',ey); W=2304+3*ex; H=(1024+ey+eyb)*1.5; X0=-1.5*ex; Y0=-(160+ey)*1.5; q=1536/W; qy=1024/H
     G=float(re.search(r'takim: \{[^\n]*?\bg: ([\d.]+)',t)[1]); F=((AG[h][0]-X0)*q,(AG[h][1]-Y0)*qy); sc=G/912*q
