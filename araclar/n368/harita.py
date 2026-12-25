@@ -76,8 +76,8 @@ sn=-nrm(SR_); q=SR_[None]+sn[None]*(v*hw0)[:,None,None]; strip=cv2.remap(I0,(q[:
 bx0,bx1,by0,by1=int(cl[:,0].min()-60)*K,int(cl[:,0].max()+60)*K,int(cl[:,1].min()-50)*K,int(cl[:,1].max()+60)*K; gy,gx=np.mgrid[by0:by1,bx0:bx1].astype(np.float32)/K; best=np.full(gx.shape,1e9,np.float32); U=np.zeros_like(gx); V=np.zeros_like(gx)
 for t in range(0,NU,2):
     dx=gx-cl[t,0]; dy=gy-cl[t,1]; d2=dx*dx+dy*dy; w=d2<best; best[w]=d2[w]; U[w]=t; V[w]=((dx*cn[t,0]+dy*cn[t,1])/wd[t])[w]
-U=g(U,2); st=strip.astype(np.float32); slo=cv2.GaussianBlur(st,(0,0),6*K,sigmaY=5); shi=st-cv2.GaussianBlur(st,(0,0),5*K); S_=cv2.remap(slo,U,((V.clip(-1,1)*.8+1.5)/3*(NV-1)).astype(np.float32),1); Wq=wd[U.astype(int)]; vn=V*Wq/hw0; tr=lambda q,b:np.abs(((q+b)%(4*b))-2*b)-b; S_=S_+cv2.remap(shi,U,((tr(vn,.72).astype(np.float32)+1.5)/3*(NV-1)).astype(np.float32),1)*1.15
-al=np.clip((1.12-np.abs(V)+n[by0:by1,bx0:bx1]*.05)/.28,0,1)*np.clip((1.45-np.sqrt(best)/Wq)/.2,0,1)*np.clip((U-4*K)/(46*K),0,1); al=g(al,1.2)[:,:,None]
+U=g(U,2); st=strip.astype(np.float32); slo=cv2.GaussianBlur(st,(0,0),6*K,sigmaY=5); shi=st-cv2.GaussianBlur(st,(0,0),5*K); S_=cv2.remap(slo,U,((V.clip(-1,1)*C.get('BANTL',.8)+1.5)/3*(NV-1)).astype(np.float32),1); Wq=wd[U.astype(int)]; vn=V*Wq/hw0; tr=lambda q,b:np.abs(((q+b)%(4*b))-2*b)-b; S_=S_+cv2.remap(shi,U,((tr(vn,C.get('BANT',.72)).astype(np.float32)+1.5)/3*(NV-1)).astype(np.float32),1)*1.15
+al=np.clip((1.12-np.abs(V)+n[by0:by1,bx0:bx1]*.05)/.28,0,1)*np.clip((1.45-np.sqrt(best)/Wq)/.2,0,1)*np.clip((U-4*K)/(46*K),0,1); al=g(al,1.2)[:,:,None]*(0. if C.get('YOLYOK') else 1.)
 bb=np.zeros((Hp_,Wp_),np.float32); cx_,cy_=Pm[-1]; Q=Pm[max(0,len(Pm)-60):]; cv2.polylines(bb,[(Q*K).astype(np.int32)],False,1.,int(hw0*2*K+18*K)); bb[:, int((cx_+4)*K):]=0; E0=g(bb,5*K)[:,:,None]; out=out*(1-E0)+I0.astype(np.float32)*E0
 out[by0:by1,bx0:bx1]=out[by0:by1,bx0:bx1]*(1-al)+S_*al; Rr=np.zeros((Hp_,Wp_,1),np.float32); Rr[by0:by1,bx0:bx1]=al
 # yeni yuvalar
