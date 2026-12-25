@@ -48,8 +48,8 @@ FIGUR_YOL = 0.05        # kahraman cizimin dusman yolu seridine binen payi en co
 YOL_EN = 90             # boyali yolun dunya birimi genisligi (figur olcusu)
 SIMGE_PAY = 8           # simge/HUD ile kale arasinda en az bu kadar piksel (844x390 olceginde; degmek de kusur)
 SIMGE_KALE = 40         # HUD simgesi ile kale cizimi ortusen piksel en cok
-OLCULER = ('altin', 'kale_boy', 'yuva_kadraj', 'figur', 'simge_kale','agiz', 'taban_yol', 'ortme', 'kahraman', 'halka', 'cubuk', 'kale_hud', 'kule_hud', 'dusman_boyada')
-BASLIK = {'kale_boy': 'kale boyu', 'yuva_kadraj': 'yuva kadrajda', 'figur': 'kahraman-yuva/yol (cizim)', 'simge_kale': 'simge-sur','altin': 'baslangic altini', 'agiz': 'yol-kopru agzi', 'taban_yol': 'kule tabani-yol', 'ortme': 'kule ortmesi', 'kahraman': 'kahraman', 'halka': 'ayak halkasi-yuva', 'cubuk': 'tac/cubuk-kale', 'kale_hud': 'kale tepesi-HUD', 'kule_hud': 'kule tepesi-HUD', 'dusman_boyada': 'dusman boyada'}
+OLCULER = ('altin', 'kahraman_yeri', 'kale_boy', 'yuva_kadraj', 'figur', 'simge_kale','agiz', 'taban_yol', 'ortme', 'kahraman', 'halka', 'cubuk', 'kale_hud', 'kule_hud', 'dusman_boyada')
+BASLIK = {'kahraman_yeri': 'kahraman yeri', 'kale_boy': 'kale boyu', 'yuva_kadraj': 'yuva kadrajda', 'figur': 'kahraman-yuva/yol (cizim)', 'simge_kale': 'simge-sur','altin': 'baslangic altini', 'agiz': 'yol-kopru agzi', 'taban_yol': 'kule tabani-yol', 'ortme': 'kule ortmesi', 'kahraman': 'kahraman', 'halka': 'ayak halkasi-yuva', 'cubuk': 'tac/cubuk-kale', 'kale_hud': 'kale tepesi-HUD', 'kule_hud': 'kule tepesi-HUD', 'dusman_boyada': 'dusman boyada'}
 
 def oku(p):
     with open(os.path.join(KOK, p), encoding='utf-8') as f: return f.read()
@@ -90,6 +90,7 @@ def parmak_izi(k):
     y = json.loads(oku('araclar/yuvalar.json'))
     h.update(json.dumps(y.get('kale_buyuk')).encode())
     h.update(oku('araclar/harita_kapisi.py').replace('\r', '').encode('utf-8'))
+    h.update(oku('araclar/kahraman_yeri.py').replace('\r', '').encode('utf-8'))
     return h.hexdigest()[:16]
 
 def kayit_oku():
@@ -134,6 +135,8 @@ JS_KAM = f"()=>{{const b={B},c=b.cameras.main; return [c.worldView.x,c.worldView
 JS_BILGI = f"""()=>{{const b={B},c=b.cameras.main,k=b.castle,cv=window.__game.canvas.getBoundingClientRect(),sc=cv.width/window.__game.scale.width;
  return {{s:sc,z:c.zoom*sc,vx:c.worldView.x,vy:c.worldView.y,ox:cv.left,oy:cv.top,
   yollar:b.paths.map(p=>{{const o=[];for(let d=0;d<=p.length;d+=8){{const q=p.at(d);o.push([q.x,q.y])}}return o}}),
+  simge:(()=>{{const h=window.__game.scene.getScene('Hud'),w=h&&h.wavePreview; if(!w||!w.visible||!w.active) return []; const m=h.cameras.main;
+    return w.list.filter(o=>o.visible&&o.getBounds&&(o.type==='Arc'||o.texture?.key==='brf_madalyon_dusman')).map(o=>{{const r=o.getBounds(); return [(r.x-m.worldView.x)*m.zoom*sc+cv.left,(r.y-m.worldView.y)*m.zoom*sc+cv.top,r.width*m.zoom*sc,r.height*m.zoom*sc]}})}})(),
   yuva:b.stage.buildSpots.map(q=>[q.x,q.y]), gtak:b.stage.tablo?.takim?.g||0, kale:{{x:k.x,y:k.y,w:k.displayWidth,h:k.displayHeight,ox:k.originX,oy:k.originY,flip:k.flipX,d:k.depth}},
   kahraman:[b.hero.view.x,b.hero.view.y], halka:[b.hero.view.x,b.hero.view.y+4*b.hero.view.scaleY],
   plaka:b.stage.buildSpots.map((q,i)=>{{const kd=b.kaideler?.[i]; if(kd) return [kd.x,kd.y,kd.displayWidth/252]; const s=b.spotImgs?.[i]; if(s&&s.active&&s.alpha>0.05&&s.displayWidth>190) return [s.x,s.y,Math.min(1,s.displayWidth/230)]; return [q.x,q.y+22,1]}}),
@@ -255,6 +258,17 @@ def yol_maskesi(zemin, yol_px, z, haric):
             gen.append(top / z)
     return m, d, tpr, tnr, float(np.percentile(gen, 75)) if gen else 0.0
 
+def _kahraman_yeri():
+    sys.path.insert(0, os.path.join(KOK, 'araclar')); import kahraman_yeri
+    return kahraman_yeri
+
+def simge_ekle(hud, I):
+    # dusman onizleme simgeleri koyu: fark maskesine girmiyordu (N384 21/30 'simge sura biniyor' bu yuzden kacti)
+    import numpy as np, cv2
+    m = hud.astype(np.uint8)
+    for x, y, w, h in I.get('simge', []): cv2.ellipse(m, (int(x + w / 2), int(y + h / 2)), (max(1, int(w / 2)), max(1, int(h / 2))), 0, 0, 360, 1, -1)
+    return m.astype(bool)
+
 def sonuc(durum, deger, not_=''):
     return dict(d=durum, v=deger, n=not_)
 
@@ -285,7 +299,7 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
     n = len(I['yuva'])
     T = goster(pg)                                             # zemin: kale var, kahraman/kule/HUD yok
     H, W = T.shape[:2]
-    HUD = fark(goster(pg, hud=True), T, 40)
+    HUD = simge_ekle(fark(goster(pg, hud=True), T, 40), I)
     KH = buyuk_parcalar(fark(goster(pg, kahraman=True), T), 0.15)
     KALE = buyuk_parcalar(fark(T, goster(pg, kale=False)))
     kuleler = [fark(goster(pg, kuleler=[i]), T) for i in range(n)]
@@ -436,6 +450,21 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
     r_ = max(1, int(round(SIMGE_PAY * H / 390)))
     sk_ = int((cv2.dilate(HUD.astype(np.uint8), np.ones((2 * r_ + 1,) * 2, np.uint8)).astype(bool) & KALE).sum())
     R['simge_kale'] = sonuc('ihlal' if sk_ > SIMGE_KALE else 'gecti', sk_)
+    # N386: kahraman yeri, yer secen aracla (kahraman_yeri.py) AYNI olcu
+    ysB, xsB = np.nonzero(KH)
+    if len(ysB) < 30 or I['cubuk'] is None: R['kahraman_yeri'] = sonuc('olculemez', None, 'kahraman cizimi yok')
+    else:
+        KY = _kahraman_yeri(); hx_, hy_ = I['kahraman']; hk = I['halka'][1] - hy_
+        dun = lambda qx, qy: ((qx - ox) / z + vx - hx_, (qy - oy) / z + vy - hy_)
+        g0, g1 = dun(xsB.min(), ysB.min()), dun(xsB.max(), ysB.max()); c0, c1, c2, c3 = I['cubuk']
+        birlik = np.zeros((H, W), bool); kutu_ = []
+        for i, m in enumerate(uzun or kuleler):
+            ys_, xs_ = np.nonzero(m); birlik |= m
+            kutu_.append((xs_.min(), ys_.min(), xs_.max() + 1, ys_.max() + 1, I['yuva'][i][1]) if len(ys_) >= 30 else None)
+        E_ = KY.Ekran(dict(z=z, vx=vx, vy=vy, ox=ox, oy=oy, hud=HUD, kale=KALE, kule=birlik, kuleler=kutu_, plaka=I['plaka'], yollar=I['yollar'],
+                           govde=(g0[0], g0[1], g1[0], min(g1[1], hk + 5)), cubuk=(min(c0 - hx_, -26), c1 - 50 - hy_, max(c2 - hx_, 26), c3 - hy_), halka=(0, hk)))
+        ku_ = E_.kusurlar(np.array((hx_, hy_)))
+        R['kahraman_yeri'] = sonuc('ihlal' if ku_ else 'gecti', len(ku_), '; '.join(ku_[:5]))
     # kahraman: yol / plaka / kule / dugme altinda degil
     neden, ayak_px = [], None
     ys, xs = np.nonzero(KH)
@@ -490,6 +519,8 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
         for y_, (o, v) in enumerate((o, R[o]) for o in OLCULER):
             if v['d'] != 'gecti': cv2.putText(O, f"{o}: {v['d']} {v['n']}"[:90], (6, 66 + 13 * y_), 0, 0.36, (0, 0, 255) if v['d'] == 'ihlal' else (0, 220, 255), 1)
         cv2.imwrite(os.path.join(kare_dizin, f'{kisa(k)}_{w}x{h}{"_" + boz if boz else ""}.jpg'), O, [cv2.IMWRITE_JPEG_QUALITY, 82])
+        # yuva cozucunun (n382/yuva_coz.py) girdisi: kapinin gordugu maskeler
+        np.savez_compressed(os.path.join(kare_dizin, f'{kisa(k)}_{w}x{h}.npz'), yol=yol_taban, hud=HUD, kale=KALE, kah=KH, kule=np.stack(kuleler), uzun=np.stack(uzun or kuleler), bilgi=json.dumps(dict(I=I, der=der, kd=I['kale']['d'])))
     return R
 
 def sunucu():
