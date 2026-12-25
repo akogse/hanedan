@@ -1,2 +1,6 @@
-# N388 yeni yuvalarla kahraman yeri
-kahraman
+# N388 yeni yuva + kahraman: gorsel beklemeyen haritalar
+kapi h01t h02t h01d h02d h03t h04t h03d h04d h05t h05d h07t h08t h07d h08d h09t h12t h11d h13t h13d h15t h15d h16d
+gerileme 8
+zorluk 1,2,3,4,5,6,7,8,9,11,13,14,15,16,17,22,25,29
+zorluk 23 {"can":0.9,"aralik":1.25}
+zorluk 27,31,32 {"can":0.85,"aralik":1.25}

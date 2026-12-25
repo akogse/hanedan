@@ -164,7 +164,7 @@ def main(a):
     if a[0] == 'topla': return topla(a[1], a[2:])
     dizin = a[1]; yaz = a[a.index('--yaz') + 1] if '--yaz' in a else None
     haritalar = sorted({os.path.basename(f).rsplit('_', 1)[0] for f in glob.glob(f'{dizin}/*.npz')})
-    MAIN = 'h01d h01t h02t h03t h04t h08t h02d h05d h10t h10d h99t h04d h12t h13t'.split()    # main'deki haritalar: yalniz bozuksa degisir
+    MAIN = [m for m in haritalar]    # N388: yeri zaten kusursuzsa korunur
     T = json.load(open(yaz)) if yaz and os.path.exists(yaz) else {}
     for m in haritalar:
         T[m] = r = sec(dizin, m, koru=m in MAIN)

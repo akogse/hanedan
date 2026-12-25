@@ -1692,6 +1692,9 @@ if __name__ == '__main__':
         with open(yol(ENVANTER), 'w', encoding='utf-8') as f: json.dump(envanter_durumu(), f, indent=1)
         print('kilit yazıldı:', KILIT, ENVANTER); sys.exit(0)
     sec = a[a.index('--sec') + 1].split(',') if '--sec' in a else None
+    if '--parca' in a:   # N388: i/n -> denetimler n makineye bolunur (bulut)
+        i_, n_ = map(int, a[a.index('--parca') + 1].split('/')); sec = [k[0] for q, k in enumerate(list(STATIK) + list(TARAYICI)) if q % n_ == i_]
+        print('parca', i_, n_, len(sec), flush=True)
     bulgu = calistir('--statik' in a, sec)
     for ad, kusur, x in bulgu: print(f'KIRMIZI {ad}: {kusur} -> {x}')
     n = len([1 for k in STATIK if not sec or k[0] in sec]) + (0 if '--statik' in a else len([1 for k in TARAYICI if not sec or k[0] in sec]))
