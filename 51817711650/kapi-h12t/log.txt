@@ -1,0 +1,41 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (176, 336), 'barracks': (179, 176), 'fire': (169, 238), 'frost': (172, 238), 'ballista': (163, 169), 'storm': (183, 365), 'eagle': (176, 334), 'alchemist': (160, 348), 'rune': (174, 275)} -> en genis storm en yuksek storm
+h12t: cikis 1 ihlal=['agiz', 'dusman_boyada', 'taban_yol'] olculemez=['kahraman']
+   667x375 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   667x375 taban_yol: ihlal 0.0 G2 0
+   667x375 dusman_boyada: ihlal 0.037 en uzun 120
+   844x390 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   844x390 taban_yol: ihlal 9.8 G2 10
+   844x390 dusman_boyada: ihlal 0.039 en uzun 128
+   1050x450 agiz: ihlal {'kayma': 0.87, 'dolu': 0.17} 
+   1050x450 taban_yol: ihlal 5.6 G2 6
+   1050x450 dusman_boyada: ihlal 0.036 en uzun 104
+   1194x834 agiz: olculemez None yol ayirt: tpr 0.99 tnr 0.98 genislik 173
+   1194x834 taban_yol: olculemez None yol ayirt: tpr 0.99 tnr 0.98 genislik 173
+   1194x834 kahraman: olculemez None yol ustunde mi olculemiyor (yol ayirt: tpr 0.99 tnr 0.98 genislik 173); HUD/kule/plaka temiz
+   1194x834 dusman_boyada: olculemez None yol ayirt: tpr 0.99 tnr 0.98 genislik 173
+h11d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kale_boy', 'kule_hud', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   667x375 taban_yol: ihlal 0.0 G1 9 G2 0 G7 4 G9 6
+   667x375 kale_boy: ihlal 0.87 cizilen 911 / takim 1050
+   667x375 dusman_boyada: ihlal 0.068 en uzun 96
+   844x390 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   844x390 taban_yol: ihlal 0.0 G1 0 G2 0 G9 3
+   844x390 dusman_boyada: ihlal 0.068 en uzun 96
+   1050x450 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1050x450 taban_yol: ihlal 0.0 G1 0 G9 6
+   1050x450 kule_hud: ihlal 0.258 G8 HUD %26
+   1050x450 kale_boy: ihlal 0.86 cizilen 903 / takim 1050
+   1050x450 dusman_boyada: ihlal 0.069 en uzun 96
+   1194x834 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1194x834 taban_yol: ihlal 0.0 G1 0 G2 0 G9 2
+   1194x834 dusman_boyada: ihlal 0.069 en uzun 96
+h13t: cikis 1 ihlal=['agiz', 'taban_yol'] olculemez=[]
+   667x375 agiz: olculemez {'kayma': 0.13, 'dolu': 0.81} sinirda (olcum belirsizligi +-0.09)
+   667x375 taban_yol: ihlal 0.0 G1 6 G5 0
+   844x390 agiz: ihlal {'kayma': 0.12, 'dolu': 0.75} 
+   844x390 taban_yol: ihlal 0.0 G1 6 G3 4 G5 0
+   1050x450 agiz: olculemez {'kayma': 0.03, 'dolu': 0.88} sinirda (olcum belirsizligi +-0.06)
+   1050x450 taban_yol: ihlal 0.0 G1 0 G3 0 G5 7
+   1194x834 agiz: olculemez {'kayma': 0.09, 'dolu': 0.87} sinirda (olcum belirsizligi +-0.05)
+   1194x834 taban_yol: ihlal 0.0 G1 3 G3 4 G5 0
+harita kapisi: 3 harita, 3 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

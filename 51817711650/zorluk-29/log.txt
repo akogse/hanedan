@@ -1,0 +1,20 @@
+== bolum 29 harita_stage15_tam surum a63ed97 taban 1060 carpan 1.0 bant 6-12/20 ek {}
+bolum 29 usta {} gecen 3/3 bas_altin 1430 dalga 14,14,14
+bolum 29 orta {} gecen 3/10 bas_altin 1190 dalga 14,3,14,9,13,13,14,14,13,9
+bolum 29 orta {} gecen 3/20 bas_altin 1190 dalga 14,3,13,9,13,13,14,14,13,9,14,14,9,9,9,12,13,13,13,12
+bolum 29 orta {"harita_stage15_tam":{"altin":1.0377}} gecen 3/10 bas_altin 1230 dalga 14,4,13,9,13,13,14,14,13,9
+bolum 29 orta {"harita_stage15_tam":{"altin":1.0377}} gecen 3/20 bas_altin 1230 dalga 14,3,14,9,13,13,14,14,13,9,13,14,9,9,9,12,13,13,13,12
+bolum 29 orta {"harita_stage15_tam":{"altin":1.0755}} gecen 3/10 bas_altin 1270 dalga 14,4,14,9,13,13,14,14,13,9
+bolum 29 orta {"harita_stage15_tam":{"altin":1.0755}} gecen 3/20 bas_altin 1270 dalga 14,3,14,9,13,13,14,14,13,9,14,14,9,9,9,13,13,13,13,10
+bolum 29 orta {"harita_stage15_tam":{"altin":1.1509}} gecen 3/10 bas_altin 1350 dalga 14,4,14,9,13,13,14,14,13,9
+bolum 29 orta {"harita_stage15_tam":{"altin":1.1509}} gecen 3/20 bas_altin 1350 dalga 14,4,14,9,13,13,14,14,13,9,13,14,9,9,9,11,13,9,13,12
+bolum 29 orta {"harita_stage15_tam":{"altin":1.3019}} gecen 3/10 bas_altin 1510 dalga 14,4,14,9,13,13,14,14,13,9
+bolum 29 orta {"harita_stage15_tam":{"altin":1.3019}} gecen 3/20 bas_altin 1510 dalga 14,4,14,9,13,13,14,14,13,9,14,14,9,9,6,12,13,13,13,6
+bolum 29 orta {"harita_stage15_tam":{"altin":1.6038}} gecen 3/10 bas_altin 1830 dalga 14,4,14,9,13,13,14,14,13,9
+bolum 29 orta {"harita_stage15_tam":{"altin":1.6038}} gecen 3/20 bas_altin 1830 dalga 14,4,14,9,13,13,14,14,13,9,14,14,9,9,9,13,13,13,13,11
+bolum 29 orta {"harita_stage15_tam":{"altin":2.2075}} gecen 3/10 bas_altin 2470 dalga 14,14,14,9,13,13,14,14,13,9
+bolum 29 orta {"harita_stage15_tam":{"altin":2.2075}} gecen 3/20 bas_altin 2470 dalga 14,4,14,9,13,13,14,14,13,9,14,14,9,9,9,12,13,13,13,12
+bolum 29 orta {"harita_stage15_tam":{"altin":3.0}} gecen 3/10 bas_altin 3310 dalga 14,14,14,9,13,13,14,14,13,9
+bolum 29 orta {"harita_stage15_tam":{"altin":3.0}} gecen 3/20 bas_altin 3310 dalga 14,14,13,9,13,13,14,14,13,9,14,14,9,9,9,12,13,13,13,12
+bolum 29 BANT BULUNAMADI (carpan 3 ustu yazilmaz)
+BITTI

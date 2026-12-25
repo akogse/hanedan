@@ -1,0 +1,6 @@
+== bolum 3 harita_stage1_donus surum a63ed97 taban 300 carpan 1.0 bant 18-20/20 ek {}
+bolum 3 usta {} gecen 3/3 bas_altin 480 dalga 4,4,4
+bolum 3 orta {} gecen 10/10 bas_altin 300 dalga 4,4,4,4,4,4,4,4,4,4
+bolum 3 orta {} gecen 20/20 bas_altin 300 dalga 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+bolum 3 DEGISIKLIK GEREKMEZ {} orta 20/20 
+BITTI

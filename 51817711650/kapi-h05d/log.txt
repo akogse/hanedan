@@ -1,0 +1,36 @@
+kule tipleri (taban, yukseklik; dunya): {'eagle': (176, 334), 'alchemist': (155, 365), 'rune': (174, 275)} -> en genis eagle en yuksek alchemist
+h05d: cikis 1 ihlal=['agiz'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   844x390 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1050x450 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1194x834 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+h07t: cikis 1 ihlal=['agiz', 'figur', 'kahraman_yeri'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.12, 'dolu': 0.36} 
+   667x375 figur: ihlal 1 yolun ustunde %7
+   667x375 kahraman_yeri: ihlal 1 govde kalede %2
+   844x390 agiz: ihlal {'kayma': 0.12, 'dolu': 0.61} 
+   844x390 figur: ihlal 1 yolun ustunde %8
+   844x390 kahraman_yeri: ihlal 1 govde kalede %5
+   1050x450 agiz: ihlal {'kayma': 0.14, 'dolu': 0.55} 
+   1050x450 figur: ihlal 1 yolun ustunde %11
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %4
+   1194x834 agiz: olculemez {'kayma': 0.14, 'dolu': 0.81} sinirda (olcum belirsizligi +-0.06)
+   1194x834 figur: ihlal 1 yolun ustunde %7
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %2
+h08t: cikis 1 ihlal=['agiz', 'kahraman', 'kale_boy', 'kule_hud', 'ortme', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.62, 'dolu': 0.38} 
+   667x375 ortme: ihlal 0.135 G3 %14 G8 %11 G9 %11
+   667x375 kahraman: ihlal 1 kule altinda %10
+   844x390 agiz: ihlal {'kayma': 0.36, 'dolu': 0.45} 
+   844x390 ortme: ihlal 0.134 G3 %13 G9 %13
+   844x390 kahraman: ihlal 1 kule altinda %15
+   1050x450 agiz: ihlal {'kayma': 0.11, 'dolu': 0.62} 
+   1050x450 ortme: ihlal 0.131 G3 %10 G9 %13
+   1050x450 kule_hud: ihlal 0.762 G9 HUD %48 G10 HUD %76
+   1050x450 kale_boy: ihlal 0.87 cizilen 676 / takim 780
+   1050x450 kahraman: ihlal 1 kule altinda %13
+   1194x834 agiz: ihlal {'kayma': 0.2, 'dolu': 0.44} 
+   1194x834 taban_yol: ihlal 3.3 G1 10 G2 3
+   1194x834 ortme: ihlal 0.14 G3 %11 G9 %14
+   1194x834 kahraman: ihlal 1 kule altinda %15
+harita kapisi: 3 harita, 3 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

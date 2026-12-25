@@ -1,0 +1,6 @@
+== bolum 2 harita_stage2_tam surum a63ed97 taban 280 carpan 1.0 bant 18-20/20 ek {}
+bolum 2 usta {} gecen 3/3 bas_altin 310 dalga 3,3,3
+bolum 2 orta {} gecen 10/10 bas_altin 280 dalga 3,3,3,3,3,3,3,3,3,3
+bolum 2 orta {} gecen 20/20 bas_altin 280 dalga 3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
+bolum 2 DEGISIKLIK GEREKMEZ {} orta 20/20 
+BITTI

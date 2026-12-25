@@ -1,0 +1,3 @@
+parca 0 8 41
+KIRMIZI t_magaza_demo: N148-3: mağaza paketinde demo etiketi / örnek fiyat -> HATA paneli: HATA #10: Cannot read properties of null (reading 'glTexture')
+gerileme: 1 bulgu / 41 kontrol

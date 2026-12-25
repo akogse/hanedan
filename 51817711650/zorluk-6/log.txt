@@ -1,0 +1,6 @@
+== bolum 6 harita_stage4_tam surum a63ed97 taban 380 carpan 1.0 bant 18-20/20 ek {}
+bolum 6 usta {} gecen 3/3 bas_altin 600 dalga 6,6,6
+bolum 6 orta {} gecen 9/10 bas_altin 420 dalga 6,6,6,6,6,6,6,6,6,6
+bolum 6 orta {} gecen 18/20 bas_altin 420 dalga 6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,4,6,6,6
+bolum 6 DEGISIKLIK GEREKMEZ {} orta 18/20 
+BITTI

@@ -1,0 +1,12 @@
+== bolum 16 harita_stage8_donus surum a63ed97 taban 640 carpan 1.0 bant 10-16/20 ek {}
+bolum 16 usta {} gecen 3/3 bas_altin 975 dalga 11,11,11
+bolum 16 orta {} gecen 2/10 bas_altin 735 dalga 3,11,4,11,4,4,4,4,4,5
+bolum 16 orta {"harita_stage8_donus":{"altin":1.0625}} gecen 2/10 bas_altin 775 dalga 4,11,4,11,4,4,4,4,4,5
+bolum 16 orta {"harita_stage8_donus":{"altin":1.125}} gecen 2/10 bas_altin 815 dalga 4,11,4,11,8,4,4,4,4,5
+bolum 16 orta {"harita_stage8_donus":{"altin":1.25}} gecen 2/10 bas_altin 895 dalga 4,11,4,11,10,4,4,4,4,5
+bolum 16 orta {"harita_stage8_donus":{"altin":1.5}} gecen 2/10 bas_altin 1055 dalga 4,11,4,11,4,4,5,4,4,4
+bolum 16 orta {"harita_stage8_donus":{"altin":2.0}} gecen 4/10 bas_altin 1375 dalga 4,11,4,11,11,5,10,4,4,11
+bolum 16 orta {"harita_stage8_donus":{"altin":2.0}} gecen 6/20 bas_altin 1375 dalga 4,11,4,11,11,8,8,4,8,10,8,4,11,11,10,5,4,4,11,4
+bolum 16 orta {"harita_stage8_donus":{"altin":3.0}} gecen 4/10 bas_altin 2015 dalga 5,11,11,11,11,8,10,4,8,10
+bolum 16 orta {"harita_stage8_donus":{"altin":3.0}} gecen 10/20 bas_altin 2015 dalga 8,11,10,11,11,8,11,4,11,11,8,10,11,11,11,5,10,5,11,10
+bolum 16 orta {"harita_stage8_donus":{"altin":2.5}} gecen 5/10 bas_altin 1695 dalga 4,11,4,11,11,5,10,4,11,11

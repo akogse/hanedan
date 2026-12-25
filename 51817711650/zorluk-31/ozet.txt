@@ -1,0 +1,2 @@
+== bolum 31 harita_stage15_donus surum a63ed97 taban 1160 carpan 1.21 bant 6-12/20 ek {"can": 0.85, "aralik": 1.25}
+bolum 31 usta {"harita_stage15_donus":{"can":0.85,"aralik":1.25,"altin":1.21}} gecen 2/3 bas_altin 1853 dalga 15,14,15

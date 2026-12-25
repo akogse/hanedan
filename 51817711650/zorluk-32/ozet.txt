@@ -1,0 +1,12 @@
+== bolum 32 harita_stage16_donus surum a63ed97 taban 960 carpan 1.4 bant 6-12/20 ek {"can": 0.85, "aralik": 1.25}
+bolum 32 usta {"harita_stage16_donus":{"can":0.85,"aralik":1.25,"altin":1.4}} gecen 3/3 bas_altin 1810 dalga 16,16,16
+bolum 32 orta {"harita_stage16_donus":{"can":0.85,"aralik":1.25,"altin":1.4}} gecen 0/10 bas_altin 1534 dalga 10,3,10,10,4,5,4,4,13,5
+bolum 32 orta {"harita_stage16_donus":{"can":0.85,"aralik":1.25,"altin":1.4417}} gecen 0/10 bas_altin 1574 dalga 10,3,10,10,10,5,4,5,12,10
+bolum 32 orta {"harita_stage16_donus":{"can":0.85,"aralik":1.25,"altin":1.4833}} gecen 0/10 bas_altin 1614 dalga 10,3,10,10,10,5,4,5,12,12
+bolum 32 orta {"harita_stage16_donus":{"can":0.85,"aralik":1.25,"altin":1.5667}} gecen 0/10 bas_altin 1694 dalga 10,3,10,10,10,5,4,4,13,11
+bolum 32 orta {"harita_stage16_donus":{"can":0.85,"aralik":1.25,"altin":1.7333}} gecen 0/10 bas_altin 1854 dalga 10,4,10,10,10,5,4,10,12,11
+bolum 32 orta {"harita_stage16_donus":{"can":0.85,"aralik":1.25,"altin":2.0667}} gecen 0/10 bas_altin 2174 dalga 10,5,10,10,10,12,4,10,12,10
+bolum 32 orta {"harita_stage16_donus":{"can":0.85,"aralik":1.25,"altin":2.7333}} gecen 0/10 bas_altin 2814 dalga 10,9,10,10,10,11,4,12,13,11
+bolum 32 orta {"harita_stage16_donus":{"can":0.85,"aralik":1.25,"altin":2.9937}} gecen 0/10 bas_altin 3064 dalga 10,10,10,10,10,12,4,11,12,12
+bolum 32 BANT BULUNAMADI (carpan 3 siniri)
+BITTI

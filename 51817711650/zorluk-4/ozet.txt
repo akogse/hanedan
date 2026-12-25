@@ -1,0 +1,15 @@
+== bolum 4 harita_stage2_donus surum a63ed97 taban 320 carpan 1.25 bant 18-20/20 ek {}
+bolum 4 usta {} gecen 3/3 bas_altin 588 dalga 5,5,5
+bolum 4 orta {} gecen 8/10 bas_altin 400 dalga 5,5,4,5,5,5,5,5,5,5
+bolum 4 orta {} gecen 16/20 bas_altin 400 dalga 5,5,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+bolum 4 orta {"harita_stage2_donus":{"altin":1.375}} gecen 8/10 bas_altin 440 dalga 5,5,4,5,5,5,5,5,5,5
+bolum 4 orta {"harita_stage2_donus":{"altin":1.375}} gecen 17/20 bas_altin 440 dalga 5,5,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+bolum 4 orta {"harita_stage2_donus":{"altin":1.5}} gecen 8/10 bas_altin 480 dalga 5,5,5,5,5,5,5,5,5,5
+bolum 4 orta {"harita_stage2_donus":{"altin":1.5}} gecen 18/20 bas_altin 480 dalga 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+bolum 4 orta {"harita_stage2_donus":{"altin":1.4375}} gecen 8/10 bas_altin 460 dalga 5,5,4,5,5,5,5,5,5,5
+bolum 4 orta {"harita_stage2_donus":{"altin":1.4375}} gecen 18/20 bas_altin 460 dalga 5,5,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+bolum 4 orta {"harita_stage2_donus":{"altin":1.4062}} gecen 8/10 bas_altin 450 dalga 5,5,4,5,5,5,5,5,5,5
+bolum 4 orta {"harita_stage2_donus":{"altin":1.4062}} gecen 16/20 bas_altin 450 dalga 5,5,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+bolum 4 ONERI {"harita_stage2_donus": {"altin": 1.4375}} orta 18/20 
+bolum 4 usta {"harita_stage2_donus":{"altin":1.4375}} gecen 3/3 bas_altin 653 dalga 5,5,5
+BITTI

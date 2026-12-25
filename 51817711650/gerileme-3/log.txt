@@ -1,0 +1,8 @@
+parca 3 8 41
+KIRMIZI zemin_kucultme_sinirli: N152-4: kule/yuva zemini komşuya değmesin diye %15'ten fazla KÜÇÜLTÜLMEZ (kaide ≈ inşa yuvası); çakışma yuva aralığıyla çözülür -> harita_stage12_donus: yuva 0-1 aralığı 238 birimin altında
+KIRMIZI ara_zemin_durumu_guncel: N183: araclar/ara_zemin_durumu.json (www_hazirla.js kapısı) tablo/alan verisinden eski kalmış -> ara_zemin_durumu.json eski: python araclar/harita_genislet.py --durum --yaz
+KIRMIZI t_anlasilirlik_harita: N153-e/g: haritada kesik düğme, sıradaki bölüm nabzı (ilk kez oynayan) -> sol kenarda kesik düğmeler: [1]
+KIRMIZI t_anlasilirlik_harita: N153-e/g: haritada kesik düğme, sıradaki bölüm nabzı (ilk kez oynayan) -> sıradaki bölüm nabız atmıyor (0.420,0.421,0.422)
+KIRMIZI t_anlasilirlik_savas: N153-a/c: yuva belirginliği, dalga düğmesi/sayaç durumu (ilk kez oynayan) -> kurulabilir/kurulamaz yuva oranı 0.82/0.81 < 1.8
+KIRMIZI t_anlasilirlik_savas: N153-a/c: yuva belirginliği, dalga düğmesi/sayaç durumu (ilk kez oynayan) -> dalga sürerken düğme hiç görünmedi (çağırma yolu yok)
+gerileme: 6 bulgu / 41 kontrol

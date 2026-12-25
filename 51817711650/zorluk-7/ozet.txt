@@ -1,0 +1,12 @@
+== bolum 7 harita_stage3_donus surum a63ed97 taban 430 carpan 1.0 bant 14-18/20 ek {}
+bolum 7 usta {} gecen 3/3 bas_altin 680 dalga 6,6,6
+bolum 7 orta {} gecen 0/10 bas_altin 470 dalga 4,4,6,6,3,6,6,3,3,3
+bolum 7 orta {"harita_stage3_donus":{"altin":1.093}} gecen 0/10 bas_altin 510 dalga 5,4,4,4,3,6,6,3,4,4
+bolum 7 orta {"harita_stage3_donus":{"altin":1.186}} gecen 0/10 bas_altin 550 dalga 4,4,6,5,3,6,6,3,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":1.3721}} gecen 0/10 bas_altin 630 dalga 5,4,6,5,3,6,6,3,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":1.7442}} gecen 2/10 bas_altin 790 dalga 5,5,6,6,3,6,6,5,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":2.4884}} gecen 4/10 bas_altin 1110 dalga 5,5,6,6,4,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":3.0}} gecen 5/10 bas_altin 1330 dalga 6,5,6,6,3,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":3.0}} gecen 12/20 bas_altin 1330 dalga 5,5,6,6,4,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
+bolum 7 BANT BULUNAMADI (carpan 3 ustu yazilmaz)
+BITTI

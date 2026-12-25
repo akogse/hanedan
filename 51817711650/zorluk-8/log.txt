@@ -1,0 +1,6 @@
+== bolum 8 harita_stage4_donus surum a63ed97 taban 470 carpan 1.0 bant 14-18/20 ek {}
+bolum 8 usta {} gecen 3/3 bas_altin 720 dalga 7,7,7
+bolum 8 orta {} gecen 9/10 bas_altin 510 dalga 7,7,7,7,7,7,7,7,7,7
+bolum 8 orta {} gecen 17/20 bas_altin 510 dalga 7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
+bolum 8 DEGISIKLIK GEREKMEZ {} orta 17/20 
+BITTI

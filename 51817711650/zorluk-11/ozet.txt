@@ -1,0 +1,3 @@
+== bolum 11 harita_stage5_donus surum a63ed97 taban 560 carpan 1.0 bant 10-16/20 ek {}
+bolum 11 usta {} gecen 3/3 bas_altin 835 dalga 8,8,8
+bolum 11 orta {} gecen 3/10 bas_altin 625 dalga 4,8,8,8,4,4,4,4,4,4
