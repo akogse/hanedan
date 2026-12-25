@@ -4,7 +4,7 @@
 #           python -X utf8 araclar/harita_kapisi.py --bagli --yalniz-bayat (yalniz kaydi eskimis olanlari olcer)
 #           python -X utf8 araclar/harita_kapisi.py --denetle             (tarayicisiz: her bagli haritanin guncel ve gecen kaydi var mi)
 #   ek: --kare <dizin> (bindirmeli kareler)  --rapor <dosya.md>  --ekran 844x390,667x375
-#       --boz kule_yolda|kule_ortme|kahraman_yuva|kahraman_dugme|kale_kaydir|yol_kaydir  (bilerek bozar; kayit YAZMAZ)
+#       --boz kule_yolda|kule_ortme|kahraman_yuva|kahraman_dugme|kale_kaydir|kale_yukari|yol_kaydir|altin  (bilerek bozar; kayit YAZMAZ)
 # Cikis: 0 = hepsi olculdu ve gecti, 1 = en az bir ihlal, 2 = ihlal yok ama OLCULEMEYEN olcu var (yesil DEGIL).
 # Kayit: araclar/harita_kapisi_sonuc.json (harita basina girdi parmak izi). derle.py ve gerileme.py bu kaydi zorunlu denetler.
 #
@@ -33,6 +33,7 @@ TEPE_HUD = 0.005       # kale/kule tepesinin HUD ile ortusen orani
 DUSMAN_ORAN, DUSMAN_SERI = 0.05, 60.0   # yol boyasi disinda yuruyen oran / kesintisiz boy (dunya)
 # siniflandirici guvenilirlik tabani: altinda yol olculeri "olculemiyor"
 TNR_TABAN, TPR_TABAN = 0.80, 0.70
+AGIZ_PX = 1.5           # yol maskesi kenarinin piksel belirsizligi (agiz olcusunde)
 GEN_TAVAN = 170.0       # yol maskesi dikine genisligi (%75) bundan buyukse maske cayira tasmistir: olculemiyor (kopru agzi ~80-105)
 YOL_OLCULERI = ('agiz', 'taban_yol', 'kahraman', 'dusman_boyada')
 OLCULER = ('altin', 'agiz', 'taban_yol', 'ortme', 'kahraman', 'kale_hud', 'kule_hud', 'dusman_boyada')
@@ -144,6 +145,8 @@ def boz_uygula(pg, k, tur):
         'kale_kaydir': "(t)=>{if(t.takim.x==null){const p=t.paths[0].at(-1); t.takim.x=p.x; t.takim.y=p.y} t.takim.x-=50; t.takim.y-=80}",
         'yol_kaydir': "(t)=>{t.paths=t.paths.map(p=>p.map((q,i)=>{const f=i/(p.length-1), a=Math.max(0,Math.min(1,(f-0.3)/0.08,(0.62-f)/0.08)); return {x:q.x,y:q.y-170*a}}))}",
         'kahraman_dugme': None,
+        'kale_yukari': "(t)=>{if(t.takim.x==null){const p=t.paths[0].at(-1); t.takim.x=p.x; t.takim.y=p.y} t.takim.y-=420}",
+        'altin': "(t)=>{t.altin=360}",
     }[tur]
     if js: pg.evaluate(f"(k)=>{{({js})(TABLO[k])}}", k)
 
@@ -303,12 +306,20 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
     agiz_cizgi = None
     wpx = float(np.linalg.norm(P2 - P1)); m_ = (P2 - P1) / wpx; u = (ayak - kapi) / np.linalg.norm(ayak - kapi); orta = (P1 + P2) / 2
     ts = np.arange(-1.5 * wpx, 1.5 * wpx + 0.5, 1.0); prof = []; gor = True
-    for dlt in np.linspace(0.008, 0.03, 5) * Gpx:     # guvertenin hemen disi: uzaklastikca yol kivrilir, olcum kayar
-        q = orta[None] + u[None] * dlt + m_[None] * ts[:, None]
+    icinde = lambda q: 0 <= q[0] < W and 0 <= q[1] < H
+    # kale gorselinin BITTIGI yerden olc: her t icin agiz dogrusundan disari ilk kale-disi piksel (en cok 0,08 G), oradan 1..5 px
+    bas = np.zeros(len(ts))
+    for i_, t_ in enumerate(ts):
+        for dlt in np.arange(0.0, 0.08 * Gpx, 1.0):
+            q = orta + u * dlt + m_ * t_
+            if not icinde(q) or not KALE[int(q[1]), int(q[0])]: break
+        bas[i_] = dlt
+    for ek_ in (1.0, 2.0, 3.0, 4.0, 5.0):
+        q = orta[None] + u[None] * (bas + ek_)[:, None] + m_[None] * ts[:, None]
         ic = (q[:, 0] >= 0) & (q[:, 0] < W - 0.5) & (q[:, 1] >= 0) & (q[:, 1] < H - 0.5)
         if not ic[np.abs(ts) <= wpx / 2].all(): gor = False
         v = np.zeros(len(ts)); v[ic] = yol[q[ic, 1].astype(int), q[ic, 0].astype(int)]; prof.append(v)
-        if agiz_cizgi is None: agiz_cizgi = (q[np.abs(ts) <= wpx / 2][0], q[np.abs(ts) <= wpx / 2][-1])
+        if ek_ == 3.0: agiz_cizgi = q[np.abs(ts) <= wpx / 2]
     r = np.median(np.array(prof), axis=0) > 0.5
     ic = np.abs(ts) <= wpx / 2; dolu = float(r[ic].mean())
     # agizla ortusen yol parcalarinin agirlik merkezi
@@ -319,8 +330,11 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
     elif not gor: R['agiz'] = sonuc('olculemez', None, 'kopru agzi ekran disinda')
     elif r.mean() > 0.92: R['agiz'] = sonuc('olculemez', dict(dolu=round(dolu, 2)), 'yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)')
     else:
-        kotu = kay is None or kay > AGIZ_KAYMA or dolu < AGIZ_DOLU
-        R['agiz'] = sonuc('ihlal' if kotu else 'gecti', dict(kayma=None if kay is None else round(kay, 2), dolu=round(dolu, 2)))
+        # olcum belirsizligi: yol maskesi kenari +-AGIZ_PX piksel. Deger esigin bu bandinda ise ne yesil ne kirmizi: olculemiyor
+        err = AGIZ_PX / wpx; val = dict(kayma=None if kay is None else round(kay, 2), dolu=round(dolu, 2))
+        if kay is None or kay > AGIZ_KAYMA + err or dolu < AGIZ_DOLU - 2 * err: R['agiz'] = sonuc('ihlal', val)
+        elif kay > AGIZ_KAYMA or dolu < AGIZ_DOLU: R['agiz'] = sonuc('olculemez', val, f'sinirda (olcum belirsizligi +-{err:.2f})')
+        else: R['agiz'] = sonuc('gecti', val)
     # kule tabani - yol
     mes_px = cv2.distanceTransform((~yol).astype(np.uint8), cv2.DIST_L2, 5)
     taban, elips, yok_ = [], [], []
@@ -414,7 +428,7 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
             for a, b in zip(p[:-1], p[1:]): cv2.line(O, (int(a[0]), int(a[1])), (int(b[0]), int(b[1])), (255, 0, 255), 1)
         for cx, cy, rx, ry in elips: cv2.ellipse(O, (cx, cy), (rx, ry), 0, 0, 360, (255, 255, 255), 1)
         cv2.line(O, tuple(int(v) for v in P1), tuple(int(v) for v in P2), (0, 0, 255), 2)
-        if agiz_cizgi: cv2.line(O, tuple(int(v) for v in agiz_cizgi[0]), tuple(int(v) for v in agiz_cizgi[1]), (0, 165, 255), 1)
+        if agiz_cizgi is not None: cv2.polylines(O, [agiz_cizgi.astype(np.int32)], False, (0, 165, 255), 1)
         for q in disarida: cv2.circle(O, (int(q[0]), int(q[1])), 2, (0, 0, 255), -1)
         for y_, (o, v) in enumerate((o, R[o]) for o in OLCULER):
             if v['d'] != 'gecti': cv2.putText(O, f"{o}: {v['d']} {v['n']}"[:90], (6, 66 + 13 * y_), 0, 0.36, (0, 0, 255) if v['d'] == 'ihlal' else (0, 220, 255), 1)
