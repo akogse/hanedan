@@ -14332,7 +14332,7 @@ var TABLO = {
     ankraj: b(1996, 476),
   },
   harita_stage3_donus: {
-    can: 1.05,
+    can: 1.09,
     img: "tablo_stage3_donus_f", // N346/N356: plakasiz boyama, eski kadraj ortada 1,277x; yol boyali yolun ucunda biter
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     kaleHava: "kis",
@@ -14525,7 +14525,7 @@ var TABLO = {
     ankraj: b(1718, 858),
   },
   harita_stage15_tam: {
-    can: 1.03,
+    can: 1.07,
     img: "tablo_stage15_tam_f", // N347: plakasiz + avlusuz boyama (paket11c1-gelen 1ef77673)
     avlu: { dx: -314, dy: 166, kahraman: { x: 1929, y: 622 }, ankraj: { x: 2498.0, y: 475.5 }, kale: 560, kaleMin: 793, kaleMax: 917, kaleG: 1040, kaleGSabit: 960, kapi: { x: 2054.9, y: 643.2, gen: 192 }, yolDuz: { ara: { x: 1960, y: 753 }, son: { x: 2052, y: 712 } }, yol: [{ x: 1923.2, y: 750.9 }], poli: [[2126.7, 475.5], [2222.5, 367.7], [2330.3, 331.8], [2498.0, 283.9], [2713.5, 236.0], [2905.1, 224.0], [2965.0, 283.9], [2977.0, 475.5], [2953.0, 583.3], [2761.4, 631.2], [2665.6, 655.1], [2450.1, 691.1], [2282.4, 715.0], [2186.6, 667.1], [2138.7, 571.3]], onsur: { img: "tablo_stage15_tam_onsur", x: 1896.8, y: 317.4, w: 1094.5, h: 507.7 } },
     kaleHava: null,
@@ -14577,7 +14577,7 @@ var TABLO = {
     ankraj: b(2093, 652),
   },
   harita_stage9_donus: {
-    can: 0.97,
+    can: 0.91,
     img: "tablo_stage9_donus_f", // N346/N356: plakasiz boyama, eski kadraj ortada 1,277x; yol boyali yolun ucunda biter
     ex: 213,
     ey: 142,
@@ -14702,7 +14702,7 @@ var TABLO = {
     takim: { acik: 1, x: 1465, y: 647, g: 980, ust: 1, eski: [], kahraman: { x: 1370, y: 752 } },
     altin: 1.4, // N356 denge: kisalan yol + az yuva (kule hasari sabit)
     aralik: 1.35,
-    can: 0.83,
+    can: 0.78,
     seritYok: true,
     atesYok: 1,
     sw: 1536,
@@ -14847,7 +14847,7 @@ var TABLO = {
     kale: 440,
   },
   harita_stage13_donus: {
-    can: 0.9,
+    can: 0.76,
     aralik: 1.15,
     altin: 1.15,
     img: "tablo_stage13_donus_f", // N346: plakasiz boyama (paket11c1-gelen f181f4b4), eski kadraj ortada 1,277x
@@ -24538,7 +24538,7 @@ class Rs extends Phaser.Scene {
         // N186: plakalar yeni resimde BOYALIYSA (TABLO.plakaBoyali) kule_zemin sprite'ı çizilmez; yuva işareti (dokunma anim., seçim/belirginlik halkası,
         // hitSpot alanı buildSpots'tan) aynen kalır, yalnız soluk halka olarak (boyalı plakanın üstüne düz disk binmesin)
         let kd = KAIDE.doku(e, M); // N335: kaide = boyali plakanin yerini tutan opak tas. Eski yuva isareti (kendi tas deseni var) kaidenin ustunde cizilmez: iki catlak deseni ust uste biniyordu
-        if (TB?.plakaBoyali) y.setAlpha(0.55);
+        if (TB?.plakaBoyali) y.setAlpha(0); // N366: boyali plakada eski isaret cift tas deseni yapiyordu
         if (kd) y.setAlpha(0);
         if (kd) {
           golgeYumusak(this);
@@ -26886,12 +26886,14 @@ class Rs extends Phaser.Scene {
       mg = 16 / z,
       lo = MENU_UST / z + mg,
       hi = (MENU_ALT / z) + mg,
-      kis = (py, cy) => (N270AVLU.turEski ? cy : Math.max(py - H / 2 / z + hi + 0, Math.min(py + H / 2 / z - lo, cy)));
+      // N366: dalga basi kamera turu kalenin tepesini kesmez
+      kUst = this.castle ? this.castle.y - this.castle.originY * this.castle.displayHeight - 14 / z + H / 2 / z : 1 / 0,
+      kis = (py, cy) => (N270AVLU.turEski ? cy : Math.min(Math.max(kUst, home[1]), Math.max(py - H / 2 / z + hi + 0, Math.min(py + H / 2 / z - lo, cy))));
     this.n275TurLog = { H, z, of, lo, hi, gr: [gr.x, gr.y], ka: [ka.x, ka.y], ham1: gr.y + of, kis1: kis(gr.y, gr.y + of), ham2: ka.y - 120 + of, kis2: kis(ka.y + 120, ka.y - 120 + of), home, bounds: c._bounds ? [c._bounds.x, c._bounds.y, c._bounds.width, c._bounds.height] : null };
     c.pan(gr.x + 200, kis(gr.y, gr.y + of), 650, "Sine.easeInOut", !0);
     this.time.delayedCall(1000, () => c.pan(ka.x - 200, kis(ka.y + 120, ka.y - 120 + of), 1100, "Sine.easeInOut", !0));
     // N275: tur sonu: giris alt HUD bandina (portre/buyu dugmeleri) tasiyorsa kamera en cok 70/z birim yukari kayar (baska hicbir sey degismez); ?tur=eski'de eski konum
-    let hy = N270AVLU.turEski ? home[1] : Math.min(home[1] + Math.min(100, Math.max(0, (this.n278TepePay ?? 100) - 8)) / z, Math.max(home[1], gr.y - (H / 2 - MENU_ALT - (12 * H) / (this.game.canvas.clientHeight || H)) / z));
+    let hy = N270AVLU.turEski ? home[1] : Math.min(Math.max(kUst, home[1]), home[1] + Math.min(100, Math.max(0, (this.n278TepePay ?? 100) - 8)) / z, Math.max(home[1], gr.y - (H / 2 - MENU_ALT - (12 * H) / (this.game.canvas.clientHeight || H)) / z));
     this.n275TurLog.hy = hy;
     this.time.delayedCall(2500, () => c.pan(home[0], hy, 800, "Sine.easeInOut", !0));
   }
