@@ -14604,7 +14604,7 @@ var TABLO = {
     ex: 213,
     ey: 142,
     kaide: { acik: 1, hava: "lav" },
-    takim: { acik: 1, x: 1341, y: 569, g: 884, ust: 1, eski: [], kahraman: { x: 1161, y: 524 } },
+    takim: { acik: 1, x: 1341, y: 569, g: 884, ust: 1, eski: [], kahraman: { x: 1190, y: 545 } },
     seritYok: true,
     kaleHava: "",
     kaleTint: 0xd9b7a4,
@@ -14612,7 +14612,7 @@ var TABLO = {
     sw: 1536,
     sh: 1024,
     y0: 160,
-    kamera: { z: 0.8 }, // N316(3) taslak: ?kamera=1; onayda acik: 1
+    kamera: { acik: 1 }, // N316(3) taslak: ?kamera=1; onayda acik: 1
     paths: [[b(-90, 476), b(0, 476), b(112, 491), b(202, 536), b(248, 592), b(292, 649), b(382, 682), b(472, 705), b(562, 728), b(675, 761), b(788, 795), b(900, 813), b(1012, 800), b(1102, 761), b(1116, 750), b(1130, 738), b(1144, 727), b(1154, 715), b(1164, 703), b(1174, 692), b(1184, 680), b(1194, 668), b(1204, 656), b(1213, 645), b(1223, 633), b(1232, 622), b(1242, 610), b(1258, 601), b(1274, 591), b(1290, 582), b(1307, 575), b(1324, 568), b(1341, 561)]],
     alan: [153, 1023],
     spots: [b(1014, 570), b(1350, 960), b(1110, 892), b(860, 928), b(694, 570), b(1142, 374), b(874, 460), b(590, 870), b(1478, 766)], // N356: paket yuvalari + ek
@@ -14651,7 +14651,7 @@ var TABLO = {
     ex: 213,
     ey: 142,
     kaide: { acik: 1, tint: 0x9ca8a0 },
-    takim: { acik: 1, x: 1323, y: 798, g: 1050, ust: 1, eski: [], kahraman: { x: 1183, y: 858 } },
+    takim: { acik: 1, x: 1323, y: 798, g: 1050, ust: 1, eski: [], kahraman: { x: 1285, y: 860 } },
     seritYok: true,
     atesYok: 1,
     sw: 1536,
@@ -14859,7 +14859,7 @@ var TABLO = {
     ey: 305.5,
     ex: 458.25,
     kaide: { acik: 1, tint: 0xb4a890 },
-    takim: { acik: 1, x: 1692, y: 549, g: 870, ust: 1, eski: [], kahraman: { x: 1502, y: 589 } },
+    takim: { acik: 1, x: 1692, y: 549, g: 870, ust: 1, eski: [], kahraman: { x: 1565, y: 668 } },
     seritYok: true,
     atesYok: 1, // N355: eski resmin mesale atesleri (sabit konum) yeni boyamada yok
     ors: [1000, 160], // boyali ors
