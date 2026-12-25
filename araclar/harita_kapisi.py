@@ -18,6 +18,7 @@ KAYIT = os.path.join(KOK, 'araclar', 'harita_kapisi_sonuc.json')
 SURUM = 1
 EKRANLAR = [(667, 375), (844, 390), (1050, 450), (1194, 834)]
 # kopru ucunun iki yan diregi arasi (ic taban koseleri), kale_buyuk.webp kesirleri x0,y0,x1,y1 (1:1 bakilarak olculdu: 1200 px'de (96,1086)-(212,1122))
+OBEK = 6
 KOPRU_AGZI = (0.080, 0.905, 0.177, 0.935)
 # ---- esikler (N376 maddesi; gevsetilmez)
 AGIZ_KAYMA = 0.10      # |yol merkezi - agiz ortasi| / agiz genisligi
@@ -101,7 +102,7 @@ JS_SID = """(key)=>{seferKur(); for(let i=1;i<=120;i++){try{const e=bolumBul(i);
  for(const k in SEFER){const s=SEFER[k]; if(!s.s) continue; for(const h of s.s){P().secim={...(P().secim||{}),[k]:h}; j(); seferKur(); for(let i=1;i<=32;i++){try{if(haritaTam(bolumBul(i))===key) return i}catch(x){}}}}
  try{if(haritaTam(bolumBul(KIZILAY_ID))===key) return KIZILAY_ID}catch(x){} return null}"""
 JS_BASLA = """(sid)=>{const s=P(); s.seenTowers=Object.keys(oe); s.seenEnemies=s.seenEnemies||[]; try{Object.defineProperty(s.seenEnemies,"includes",{value:()=>true,enumerable:false,configurable:true})}catch(e){}
- const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); Object.getPrototypeOf(g.scene.getScene('Hud')).modal=function(){return Promise.resolve();}; g.scene.start('Battle',{stageId:sid}); }"""
+ const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.getScene('Hud').sys.settings.visible=true; Object.getPrototypeOf(g.scene.getScene('Hud')).modal=function(){return Promise.resolve();}; g.scene.start('Battle',{stageId:sid}); }"""
 JS_HAZIR = f"(()=>{{const b={B}; return !!(b&&b.sys.isActive()&&b.castle&&b.hero&&!b.load.isLoading()&&b.cameras.main.alpha>0.99)}})()"
 JS_KAM = f"()=>{{const b={B},c=b.cameras.main; return [c.worldView.x,c.worldView.y,c.zoom,b.castle.displayWidth].map(v=>Math.round(v*10))+''}}"
 JS_BILGI = f"""()=>{{const b={B},c=b.cameras.main,k=b.castle,cv=window.__game.canvas.getBoundingClientRect(),sc=cv.width/window.__game.scale.width;
@@ -458,33 +459,41 @@ def olc(haritalar, ekranlar=EKRANLAR, boz=None, kare_dizin=None, kaydet=True, il
     with sync_playwright() as p:
         br = p.chromium.launch(channel='chrome', headless=True, args=['--ignore-gpu-blocklist', '--enable-gpu-rasterization'])
         tipler = kule_sec(br, url, haritalar[0])
-        for k in haritalar:
-            olcum = {}
+        # sayfa boy basina bir kez acilir; haritalar 6'lik obekler halinde kosulur ki yarida kesilen kosuda biten kayitlar kalsin
+        for bas in range(0, len(haritalar), OBEK):
+            obek = haritalar[bas:bas + OBEK]; olcum = {k: {} for k in obek}
             for w, h in ekranlar:
-                if ilerleme: ilerleme()
-                for deneme in (1, 2):
-                    ctx = None
-                    try:
-                        ctx, pg, hata = ac(br, w, h, url)
-                        if boz: boz_uygula(pg, k, boz)
-                        sid = pg.evaluate(JS_SID, k)
-                        if sid is None: raise RuntimeError('harita hicbir bolumde yok')
-                        R = olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin)
-                        panel = pg.evaluate("()=>(document.body.innerText.match(/HATA #\\d+[^\\n]*/g)||[]).slice(0,2)")
-                        if hata or panel: R['hata'] = 'oyun hatasi: ' + (hata + panel)[0][:120]
-                        olcum[f'{w}x{h}'] = R; break
-                    except Exception as e:
-                        olcum[f'{w}x{h}'] = {'hata': str(e).split('\n')[0][:160]}
-                    finally:
-                        if ctx: ctx.close()
-            S[k] = dict(iz=parmak_izi(k), olcum=olcum, **ozet(olcum))
-            print(f"{kisa(k)}: cikis {S[k]['cikis']} ihlal={S[k]['ihlal']} olculemez={S[k]['olculemez']}", flush=True)
-            for e, R in olcum.items():
-                for o, v in R.items():
-                    if o == 'hata': print(f'   {e} KOSU HATASI {v}')
-                    elif v['d'] != 'gecti': print(f"   {e} {o}: {v['d']} {v['v']} {v['n']}", flush=True)
+                ac_ = None
+                for k in obek:
+                    if ilerleme: ilerleme()
+                    for deneme in (1, 2):
+                        try:
+                            if boz and ac_: ac_[0].close(); ac_ = None
+                            if not ac_: ac_ = ac(br, w, h, url)
+                            ctx, pg, hata = ac_; hata.clear()
+                            if boz: boz_uygula(pg, k, boz)
+                            sid = pg.evaluate(JS_SID, k)
+                            if sid is None: raise RuntimeError('harita hicbir bolumde yok')
+                            R = olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin)
+                            panel = pg.evaluate("()=>(document.body.innerText.match(/HATA #\\d+[^\\n]*/g)||[]).slice(0,2)")
+                            if hata or panel: R['hata'] = 'oyun hatasi: ' + (hata + panel)[0][:120]; ctx.close(); ac_ = None
+                            olcum[k][f'{w}x{h}'] = R; break
+                        except Exception as e:
+                            olcum[k][f'{w}x{h}'] = {'hata': str(e).split('\n')[0][:160]}
+                            if ac_:
+                                try: ac_[0].close()
+                                except Exception: pass
+                                ac_ = None
+                if ac_: ac_[0].close()
+            for k in obek:
+                S[k] = dict(iz=parmak_izi(k), olcum=olcum[k], **ozet(olcum[k]))
+                print(f"{kisa(k)}: cikis {S[k]['cikis']} ihlal={S[k]['ihlal']} olculemez={S[k]['olculemez']}", flush=True)
+                for e, R in olcum[k].items():
+                    for o, v in R.items():
+                        if o == 'hata': print(f'   {e} KOSU HATASI {v}')
+                        elif v['d'] != 'gecti': print(f"   {e} {o}: {v['d']} {v['v']} {v['n']}", flush=True)
             if kaydet and not boz and len(ekranlar) == len(EKRANLAR):
-                r = kayit_oku(); r[k] = S[k]
+                r = kayit_oku(); r.update({k: S[k] for k in obek})
                 with open(KAYIT, 'w', encoding='utf-8', newline='\n') as f: json.dump(r, f, indent=0, ensure_ascii=False, sort_keys=True)
         br.close()
     srv.shutdown()
