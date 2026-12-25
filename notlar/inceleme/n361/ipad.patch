@@ -1,0 +1,112 @@
+diff --git a/index.html b/index.html
+index 3a2fb7ba..417ad512 100644
+--- a/index.html
++++ b/index.html
+@@ -4888,7 +4888,7 @@ var st = Es(),
+   Da = Math.min(window.devicePixelRatio || 1, 3),
+   w = 1080,
+   Aa = 1920,
+-  T = Math.round(Math.min(Math.max((w * st.w) / st.h, Aa), 2520)),
++  T = Math.round(Math.min(Math.max((w * st.w) / st.h, 1440), 2520)),
+   q = Math.min(2.4, Math.max(1, (st.h * Da) / w)),
+   Ht = Math.round(T * q),
+   Is = Math.round(w * q);
+@@ -13294,6 +13294,8 @@ function rehber(e, adimlar, bitti, x0 = -Ke, x1 = T + Ke) {
+       if (h && h.y > w * 0.5 && h.y - h.h / 2 < ky + KH / 2 + 30) ky = Math.max(KH / 2 + 30, h.y - h.h / 2 - KH / 2 - 60);
+       olc.destroy();
+       kutu.setPosition(kx, ky);
++      // N345: dar ekranda 'rehberi gec' kutunun portresine binmesin
++      if (T < 1920) { let u = ky - KH / 2 - 34; gec.setOrigin(1, 0.5).setPosition(kx + KW / 2 - 20, u > 40 ? u : ky + KH / 2 + 34); }
+       let g = e.add.graphics();
+       (g.fillStyle(0, 0.5), g.fillRoundedRect(-KW / 2 + 8, -KH / 2 + 10, KW, KH, 18), kutu.add(g));
+       kutu.add(us(e, KW, KH));
+@@ -19009,7 +19011,7 @@ class _s extends Phaser.Scene {
+       a = this.add.graphics().setDepth(60);
+     // düz lacivert şerit yerine haritayı kapatmayan yumuşak gölge; kaynaklar savaştaki plakalarla aynı tasarım
+     (a.fillGradientStyle(396060, 396060, 396060, 396060, 0.9, 0.9, 0, 0), a.fillRect(-Ke, 0, at, 170));
+-    let kp = 560,
++    let kp = T < 1920 ? 480 : 560,
+       kx = t + kp / 2;
+     if (M("hud_kaynak_plakasi")) {
+       let _ = this.add.image(kx, 72, "hud_kaynak_plakasi").setDepth(60.5);
+@@ -19067,7 +19069,7 @@ class _s extends Phaser.Scene {
+       nYat = Math.ceil(Math.max(...kt.map((q) => q.width)) / ((YH[2] - YH[0]) * 0.84)),
+       nDik = Math.ceil((0.72 * parseFloat(kt[0].style.fontSize)) / 0.7 / (YH[3] - YH[1]) / (290 / 1024)),
+       nUst = Math.floor((T - 2 * Be - kp - 40) / 3) - o,
+-      n = Math.max(392, Math.min(Math.max(nYat, nDik), nUst, 560));
++      n = T < 1920 ? nUst : Math.max(392, Math.min(Math.max(nYat, nDik), nUst, 560));
+     this.ustPlaka = [];
+     r.forEach(([l, d, h], u) => {
+       let f = s - (r.length - u) * (n + o) + o + n / 2;
+@@ -19353,7 +19355,7 @@ class _s extends Phaser.Scene {
+       ((r += s[d] + a),
+         F(this, h, w - 72, s[d], 104, o, () => !this.modal.length && l(), "stone", {
+           // uzun adda simge kalkar, yazı küçülmeden sığar
+-          icon: o.length > 11 ? void 0 : n,
++          icon: o.length > 11 || s[d] < 260 ? void 0 : n,
+           size: 30,
+         }).setDepth(61));
+     });
+@@ -19480,7 +19482,8 @@ class _s extends Phaser.Scene {
+     let tam = par.some((o) => {
+       if (o.tamEkran) return !0;
+       let b = o.getBounds();
+-      return b.width >= T * 0.95 && b.height >= w * 0.9;
++      // N345: dar ekranda (T < 1920) ekrandan genis pencere 'tam ekran' sayilmaz, sigana dek kuculur
++      return b.width >= T * 0.95 && b.height >= w * 0.9 && (T >= 1920 || b.width <= T * 1.02);
+     });
+     if (tam) return;
+     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+@@ -26019,6 +26022,21 @@ class Rs extends Phaser.Scene {
+     };
+     (this.time.addEvent({ delay: 16000, loop: !0, callback: e }), this.time.delayedCall(4000, e));
+   }
++  // N345: dar ekranda (iPad 4:3) harita gorusten genisse kamera yuvalari + kaleyi icine alacak sekilde yana kayar; T >= 1920'de eskisi gibi orta
++  n345X(z) {
++    let G = this.genis;
++    if (T >= 1920 || !G?.tablo) return re / 2;
++    let v = this.scale.width / z,
++      a = 1 / 0,
++      b = -1 / 0;
++    for (let q of this.stage.buildSpots) ((a = Math.min(a, q.x - 90)), (b = Math.max(b, q.x + 90)));
++    let k = this.stage.tablo?.castle;
++    if (k) ((a = Math.min(a, k.x - 260)), (b = Math.max(b, k.x + 260)));
++    let c = re / 2;
++    if (a < c - v / 2) c = b - a > v ? (a + b) / 2 : a + v / 2;
++    else if (b > c + v / 2) c = b - a > v ? (a + b) / 2 : b - v / 2;
++    return Phaser.Math.Clamp(c, G.x + v / 2, Math.max(G.x + v / 2, G.x + G.w - v / 2));
++  }
+   setupCamera() {
+     let e = this.cameras.main,
+       W = this.scale.width,
+@@ -26110,11 +26128,11 @@ class Rs extends Phaser.Scene {
+         for (let q of this.stage.buildSpots) ((a = Math.min(a, q.y + 22 - 316)), (b = Math.max(b, q.y + 22 + 53)));
+         cy = (b - a) * z0 <= H - MENU_UST - MENU_ALT + 1 ? (a + b) / 2 + (MENU_ALT - MENU_UST) / 2 / z0 : b - (H - MENU_ALT) / z0 + H / 2 / z0;
+       }
+-      (e.setZoom(z0), this.sinirKur(), e.centerOn(re / 2, cy), this.fx.setZoom(z0));
++      (e.setZoom(z0), this.sinirKur(), e.centerOn(this.n345X(z0), cy), this.fx.setZoom(z0));
+       if (KAMERA.acikMi(TB) && this.castle) {
+         let k = this.castle, a = k.x - k.originX * k.displayWidth, u = k.y - k.originY * k.displayHeight, B = e.getBounds(),
+           ust = kameraUst({ W, H, z: z0, vl: re / 2 - W / z0 / 2, z0: zEski, vl0: re / 2 - W / zEski / 2, ust0: Math.min(Math.max(cy - H / zEski / 2, B.y), B.bottom - H / zEski), ustSinir: B.y, alt: B.bottom, kale: [a, u, a + k.displayWidth, u + k.displayHeight], yuva: this.stage.buildSpots });
+-        e.centerOn(re / 2, ust + H / z0 / 2);
++        e.centerOn(this.n345X(z0), ust + H / z0 / 2);
+       }
+       this.derinlikKur();
+       // oyuncunun son seçtiği yakınlık (kayıttan ayrı bir cihaz ayarı)
+@@ -26126,14 +26144,14 @@ class Rs extends Phaser.Scene {
+       let G = this.genis,
+         z0 = Math.min(W / re, (H - MENU_UST - MENU_ALT) / ue);
+       ((this.minZoom = z0), (this.kaplaZoom = Math.max(W / G.w, H / G.h)));
+-      (e.setZoom(z0), this.sinirKur(), e.centerOn(re / 2, ue / 2 + (MENU_ALT - MENU_UST) / 2 / z0), this.fx.setZoom(z0));
++      (e.setZoom(z0), this.sinirKur(), e.centerOn(this.n345X(z0), ue / 2 + (MENU_ALT - MENU_UST) / 2 / z0), this.fx.setZoom(z0));
+       this.derinlikKur();
+       return;
+     }
+     // telefon (ekran 16:9'dan geniş): harita ekran genişliğini doldurur, üst ve alt kenar kaydırılarak görülür; ayna şeridi yok
+     if (W / H >= re / ue - 0.01) {
+       ((this.minZoom = kapla), (this.kaplaZoom = kapla));
+-      (e.setZoom(kapla), this.sinirKur(), e.centerOn(re / 2, ue / 2 + (MENU_ALT - MENU_UST) / 2 / kapla), this.fx.setZoom(kapla));
++      (e.setZoom(kapla), this.sinirKur(), e.centerOn(this.n345X(kapla), ue / 2 + (MENU_ALT - MENU_UST) / 2 / kapla), this.fx.setZoom(kapla));
+       return;
+     }
+     this.minZoom = sig;

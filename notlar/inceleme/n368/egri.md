@@ -40,3 +40,7 @@ Hedef (N372): orta 1-10 >=7/10, 11-20 >=5/10, 21-32 >=3/10; usta 3/3. "sicrama":
 
 - Sonsuz: tasarim geregi gecilmez (olcut ulasilan dalga).
 - h15d usta iki olcumde 1/3 ve 0/3 cikti (sinirda).
+
+## N380 GECERSIZ olcumler
+
+TABLO `altin` alani CARPANDIR (baslangic altini = bolumun taban altini x altin). Bu tabloda h02d (bolum 4, o sirada altin 360) ve h15d (bolum 31, o sirada altin 1400) satirlari yuz binlerce altinla olculdu: GECERSIZ. h15d duzeltildi (1.21).

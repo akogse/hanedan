@@ -25,3 +25,7 @@ Ayarlar: altin = baslangic altini, aralik = dalga araligi carpani, can = dusman 
 | 32 | h16d | 960 | - | 0/10 | - | - | oneri BULUNAMADI (altin yetmiyor, aralik/can taramasi bitmedi) |
 
 Not: altin etkisi cok keskin (30 altin h05t'yi 6/10'dan 10/10'a cikardi); "ardisik fark <=4" hedefi icin yumusatma henuz yapilmadi.
+
+## N380 GECERSIZ
+
+Bu dosyadaki "yeni altin" sutunu mutlak altin, TABLO `altin` alani ise CARPAN. h15d satiri TABLOya 1400 yazilarak olculmustu. Onerilen sayilar GECERSIZ sayilir (arama betigi depoda yok, altini hangi yolla verdigi dogrulanamadi); uygulanmaz, yeniden olculur.
