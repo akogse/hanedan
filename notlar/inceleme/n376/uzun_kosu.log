@@ -39,3 +39,25 @@ WEBGL: ANGLE (AMD, AMD Radeon RX 580 2048SP (0x00006FDF) Direct3D11 vs_5_0 ps_5_
 2474 taban 19 heap 20.6 tex 265 nesne 656 tween 51 din 94 25 9 ses 1 surec {'tarayici': [232, 312], 'renderer': [725, 911], 'gpu': [1716, 346], 'diger': [81, 129]} gpu% 23
 2627 b 20 yukleme 2.45 sure {'dusman': 29, 'kule': 12, 'dalga': 5, 'ended': False, 'paused': False} kare_p99 13.5 heap 37.5 renderer [1111, 1279]
 2630 taban 20 heap 20.1 tex 266 nesne 655 tween 51 din 94 25 9 ses 1 surec {'tarayici': [242, 321], 'renderer': [730, 916], 'gpu': [1655, 352], 'diger': [78, 127]} gpu% 26
+2782 b 21 yukleme 1.53 sure {'dusman': 11, 'kule': 10, 'dalga': 5, 'ended': False, 'paused': False} kare_p99 13.5 heap 36.9 renderer [1036, 1201]
+2786 taban 21 heap 20.1 tex 267 nesne 655 tween 51 din 94 25 9 ses 1 surec {'tarayici': [251, 330], 'renderer': [731, 916], 'gpu': [1628, 352], 'diger': [77, 126]} gpu% 22
+2938 b 22 yukleme 1.57 sure {'dusman': 8, 'kule': 10, 'dalga': 4, 'ended': False, 'paused': False} kare_p99 13.7 heap 39.5 renderer [1045, 1214]
+2942 taban 22 heap 20.8 tex 268 nesne 655 tween 51 din 94 25 9 ses 1 surec {'tarayici': [259, 338], 'renderer': [726, 908], 'gpu': [1667, 352], 'diger': [78, 127]} gpu% 29
+3094 b 23 yukleme 2.09 sure {'dusman': 7, 'kule': 19, 'dalga': 4, 'ended': False, 'paused': False} kare_p99 13.8 heap 44.4 renderer [1055, 1223]
+3098 taban 23 heap 21.1 tex 269 nesne 655 tween 51 din 94 25 9 ses 1 surec {'tarayici': [268, 347], 'renderer': [724, 911], 'gpu': [1655, 349], 'diger': [84, 133]} gpu% 11
+3251 b 24 yukleme 2.39 sure {'dusman': 31, 'kule': 11, 'dalga': 4, 'ended': False, 'paused': False} kare_p99 13.8 heap 47.4 renderer [1071, 1245]
+3255 taban 24 heap 21.3 tex 272 nesne 655 tween 51 din 94 25 9 ses 1 surec {'tarayici': [280, 358], 'renderer': [731, 917], 'gpu': [1618, 329], 'diger': [75, 124]} gpu% 29
+3407 b 25 yukleme 1.94 sure {'dusman': 22, 'kule': 12, 'dalga': 6, 'ended': False, 'paused': False} kare_p99 13.8 heap 45.6 renderer [1037, 1103]
+3411 taban 25 heap 21.4 tex 273 nesne 655 tween 51 din 94 25 9 ses 1 surec {'tarayici': [289, 343], 'renderer': [733, 815], 'gpu': [1671, 310], 'diger': [75, 124]} gpu% 26
+3564 b 26 yukleme 2.27 sure {'dusman': 70, 'kule': 12, 'dalga': 4, 'ended': False, 'paused': False} kare_p99 13.6 heap 36.7 renderer [1049, 1118]
+3568 taban 26 heap 21.4 tex 277 nesne 655 tween 51 din 94 25 9 ses 1 surec {'tarayici': [298, 352], 'renderer': [738, 821], 'gpu': [1651, 317], 'diger': [75, 123]} gpu% 35
+3721 b 27 yukleme 2.3 sure {'dusman': 18, 'kule': 12, 'dalga': 4, 'ended': False, 'paused': False} kare_p99 13.8 heap 48.2 renderer [1061, 1128]
+3724 taban 27 heap 21.3 tex 280 nesne 655 tween 51 din 94 25 9 ses 1 surec {'tarayici': [308, 361], 'renderer': [736, 815], 'gpu': [1646, 283], 'diger': [74, 123]} gpu% 37
+3878 b 28 yukleme 2.93 sure {'dusman': 11, 'kule': 20, 'dalga': 4, 'ended': False, 'paused': False} kare_p99 13.8 heap 39.9 renderer [1121, 1187]
+3882 taban 28 heap 22.1 tex 281 nesne 655 tween 51 din 94 25 9 ses 1 surec {'tarayici': [316, 369], 'renderer': [740, 826], 'gpu': [1669, 308], 'diger': [75, 123]} gpu% 23
+4034 b 29 yukleme 2.33 sure {'dusman': 9, 'kule': 12, 'dalga': 4, 'ended': False, 'paused': False} kare_p99 13.7 heap 27.5 renderer [1006, 1074]
+4038 taban 29 heap 21.6 tex 285 nesne 655 tween 51 din 94 25 9 ses 1 surec {'tarayici': [326, 378], 'renderer': [746, 830], 'gpu': [1682, 308], 'diger': [76, 124]} gpu% 35
+4191 b 30 yukleme 2.59 sure {'dusman': 13, 'kule': 12, 'dalga': 4, 'ended': False, 'paused': False} kare_p99 13.7 heap 39.6 renderer [1072, 1138]
+4195 taban 30 heap 22.5 tex 288 nesne 655 tween 51 din 94 25 9 ses 1 surec {'tarayici': [335, 387], 'renderer': [766, 850], 'gpu': [1771, 312], 'diger': [76, 124]} gpu% 33
+4348 b 31 yukleme 2.73 sure {'dusman': 52, 'kule': 9, 'dalga': 4, 'ended': False, 'paused': False} kare_p99 13.8 heap 44.2 renderer [1098, 1168]
+4352 taban 31 heap 22.5 tex 289 nesne 655 tween 51 din 94 25 9 ses 1 surec {'tarayici': [344, 395], 'renderer': [746, 832], 'gpu': [1697, 310], 'diger': [77, 125]} gpu% 22
