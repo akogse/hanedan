@@ -54,3 +54,10 @@ import time
 t = re.sub(r"const V = 'hanedan-\d+'", f"const V = 'hanedan-{int(time.time())}'", t)
 open(sw, 'w').write(t)
 print('index.html derlendi')
+# N376 OLCUM KAPISI: bagli (takim.acik) her haritanin guncel ve gecen kapi kaydi olmali. index.html yukarida yazildi (olcum onu kullanir),
+# ama kapidan gecmeyen harita acik kaldigi surece derleme BASARISIZ doner. Olcmek icin: python araclar/harita_kapisi.py --bagli
+import subprocess
+r = subprocess.run([sys.executable, '-X', 'utf8', os.path.join(kok, 'araclar', 'harita_kapisi.py'), '--denetle'])
+if r.returncode:
+    print('derle: HARITA KAPISI gecilmedi (cikis %d)' % r.returncode)
+    sys.exit(r.returncode)

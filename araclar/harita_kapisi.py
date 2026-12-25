@@ -1,0 +1,518 @@
+# N376 OLCUM KAPISI: oyunun CIZDIGI kareden harita olcumu. Tek ihlalde cikis 1.
+# Kullanim: python -X utf8 araclar/harita_kapisi.py <harita ...>          (h07t, h05d, h99t, stage7_tam, kizilay_tam)
+#           python -X utf8 araclar/harita_kapisi.py --bagli               (butun bagli haritalar: TABLO.takim.acik)
+#           python -X utf8 araclar/harita_kapisi.py --bagli --yalniz-bayat (yalniz kaydi eskimis olanlari olcer)
+#           python -X utf8 araclar/harita_kapisi.py --denetle             (tarayicisiz: her bagli haritanin guncel ve gecen kaydi var mi)
+#   ek: --kare <dizin> (bindirmeli kareler)  --rapor <dosya.md>  --ekran 844x390,667x375
+#       --boz kule_yolda|kule_ortme|kahraman_yuva|kahraman_dugme|kale_kaydir|yol_kaydir  (bilerek bozar; kayit YAZMAZ)
+# Cikis: 0 = hepsi olculdu ve gecti, 1 = en az bir ihlal, 2 = ihlal yok ama OLCULEMEYEN olcu var (yesil DEGIL).
+# Kayit: araclar/harita_kapisi_sonuc.json (harita basina girdi parmak izi). derle.py ve gerileme.py bu kaydi zorunlu denetler.
+#
+# Olcum kaynagi: ekran goruntusu. Nesne maskeleri = nesne gorunur/gizli iki karenin farki (oyunun cizdigi piksel).
+# Yol boyasi = kahraman/kule/HUD gizliyken alinan zemin karesinde renk+doku siniflandirmasi; oyunun yurudugu yol yalniz
+# siniflandiriciya ornek verir ve "dusman boyada mi" sorusunun konusudur. Ayirt edilemezse (kar, gece) "olculemiyor".
+import hashlib, io, json, math, os, re, sys, threading, functools, http.server, socketserver
+
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KAYIT = os.path.join(KOK, 'araclar', 'harita_kapisi_sonuc.json')
+SURUM = 1
+EKRANLAR = [(667, 375), (844, 390), (1050, 450), (1194, 834)]
+# kopru ucunun iki yan diregi arasi (ic taban koseleri), kale_buyuk.webp kesirleri x0,y0,x1,y1 (1:1 bakilarak olculdu: 1200 px'de (96,1086)-(212,1122))
+KOPRU_AGZI = (0.080, 0.905, 0.177, 0.935)
+# ---- esikler (N376 maddesi; gevsetilmez)
+AGIZ_KAYMA = 0.10      # |yol merkezi - agiz ortasi| / agiz genisligi
+AGIZ_DOLU = 0.90       # agiz genisliginin yolla dolu orani
+TABAN_PAY = 10.0       # en genis kule tabani - yol boyasi, dunya birimi
+ORTME = 0.10           # bir kulenin onundekiler tarafindan ortulme orani
+KH_HUD = 0.02          # kahraman pikselinin HUD altinda kalan orani
+KH_KULE = 0.10         # kahraman pikselinin kule altinda kalan orani
+TEPE_HUD = 0.005       # kale/kule tepesinin HUD ile ortusen orani
+DUSMAN_ORAN, DUSMAN_SERI = 0.05, 60.0   # yol boyasi disinda yuruyen oran / kesintisiz boy (dunya)
+# siniflandirici guvenilirlik tabani: altinda yol olculeri "olculemiyor"
+TNR_TABAN, TPR_TABAN = 0.80, 0.70
+YOL_OLCULERI = ('agiz', 'taban_yol', 'kahraman', 'dusman_boyada')
+OLCULER = ('agiz', 'taban_yol', 'ortme', 'kahraman', 'kale_hud', 'kule_hud', 'dusman_boyada')
+BASLIK = {'agiz': 'yol-kopru agzi', 'taban_yol': 'kule tabani-yol', 'ortme': 'kule ortmesi', 'kahraman': 'kahraman', 'kale_hud': 'kale tepesi-HUD', 'kule_hud': 'kule tepesi-HUD', 'dusman_boyada': 'dusman boyada'}
+
+def oku(p):
+    with open(os.path.join(KOK, p), encoding='utf-8') as f: return f.read()
+
+def tablolar():
+    t = oku('kaynak/oyun.js'); a = t.index('var TABLO = {'); t = t[a:t.index('var TABLO_VIDEO')]
+    return dict(re.findall(r'\n  (harita_\w+): \{\n(.*?)\n  \},(?=\n)', t, re.S))
+
+def bagli_haritalar():
+    return [k for k, g in tablolar().items() if re.search(r'takim: \{ acik: 1', g)]
+
+def anahtar(ad):
+    m = re.fullmatch(r'h(\d\d)([td])', ad)
+    if m: return 'harita_stage%d_%s' % (int(m.group(1)), 'tam' if m.group(2) == 't' else 'donus')
+    return ad if ad.startswith('harita_') else 'harita_' + ad
+
+def kisa(k):
+    m = re.fullmatch(r'harita_stage(\d+)_(tam|donus)', k)
+    return 'h%02d%s' % (int(m.group(1)), m.group(2)[0]) if m else k[7:]
+
+_dosya = {}
+def dosya_ozeti(p):
+    if p not in _dosya:
+        with open(p, 'rb') as f: _dosya[p] = hashlib.md5(f.read()).hexdigest()
+    return _dosya[p]
+
+def parmak_izi(k):
+    """haritanin olcumu etkileyen girdileri: TABLO satiri, resmi/katmanlari, kale+kule gorselleri, kopru agzi, bu betik"""
+    g = tablolar().get(k, '')
+    h = hashlib.md5(('%d|%s|' % (SURUM, g)).encode('utf-8'))
+    adlar = set(re.findall(r'"((?:tablo|zemin)_\w+)"', g))
+    z = re.search(r'zemin: "(\w+)"', g)
+    if z: adlar |= {'zemin_arka_' + z.group(1), 'zemin_on_' + z.group(1)}
+    a = os.path.join(KOK, 'assets')
+    for f in sorted(os.listdir(a)):
+        ad, uz = os.path.splitext(f)
+        if uz == '.webp' and (ad in adlar or ad.startswith(('kale_buyuk', 'avlu_', 'kule_'))): h.update((f + dosya_ozeti(os.path.join(a, f))).encode())
+    y = json.loads(oku('araclar/yuvalar.json'))
+    h.update(json.dumps(y.get('kale_buyuk')).encode())
+    h.update(oku('araclar/harita_kapisi.py').replace('\r', '').encode('utf-8'))
+    return h.hexdigest()[:16]
+
+def kayit_oku():
+    return json.loads(oku('araclar/harita_kapisi_sonuc.json')) if os.path.exists(KAYIT) else {}
+
+def denetle():
+    r = kayit_oku(); kirmizi, olculemez = [], []
+    for k in bagli_haritalar():
+        e = r.get(k)
+        if not e: kirmizi.append(f'{kisa(k)}: kapi kaydi yok (olculmedi)')
+        elif e['iz'] != parmak_izi(k): kirmizi.append(f'{kisa(k)}: kayit eski (girdi degisti, yeniden olc)')
+        elif e['cikis'] == 1: kirmizi.append(f'{kisa(k)}: ihlal ({", ".join(e["ihlal"])})')
+        elif e['cikis'] == 2: olculemez.append(f'{kisa(k)}: olculemiyor ({", ".join(e["olculemez"])})')
+    for x in kirmizi + olculemez: print('BULGU', x)
+    n = len(bagli_haritalar())
+    print(f'harita kapisi: {n} bagli harita, {len(kirmizi)} kirmizi, {len(olculemez)} olculemeyen')
+    return 1 if kirmizi else 2 if olculemez else 0
+
+# ---------------------------------------------------------------- tarayici
+SAVE = {"version": 1, "lang": "tr", "identity": "commander", "kingdom": "Kuzeyhan", "hero": "aldric", "ilkKahraman": "aldric", "katilan": ["aldric", "sarya", "velmora", "thorgar"],
+        "bestStars": {str(i): 3 for i in range(1, 33)}, "tutorialDone": {k: True for k in ["basics", "burn", "combo", "spell", "hero", "mine", "flying", "branch", "rally", "fusion"]}, "introDone": True, "mapSeen": 40,
+        "rehber": {"ilk": 1, "z1": 1, "z2": 1, "z3": 1, "z4": 1, "z5": 1, "z6": 1, "z7": 1, "z8": 1, "z9": 1, "hz": 1, "el": 1, "vaka": 1}, "sefer": 2, "yildiz3": 1, "seenTowers": [], "perdeGor": {str(i): 1 for i in range(1, 9)}}
+B = "window.__game.scene.getScene('Battle')"
+JS_SID = """(key)=>{seferKur(); for(let i=1;i<=120;i++){try{const e=bolumBul(i); if(e&&haritaTam(e)===key) return i}catch(x){}}
+ for(const k in SEFER){const s=SEFER[k]; if(!s.s) continue; for(const h of s.s){P().secim={...(P().secim||{}),[k]:h}; j(); seferKur(); for(let i=1;i<=32;i++){try{if(haritaTam(bolumBul(i))===key) return i}catch(x){}}}}
+ try{if(haritaTam(bolumBul(KIZILAY_ID))===key) return KIZILAY_ID}catch(x){} return null}"""
+JS_BASLA = """(sid)=>{const s=P(); s.seenTowers=Object.keys(oe); s.seenEnemies=s.seenEnemies||[]; try{Object.defineProperty(s.seenEnemies,"includes",{value:()=>true,enumerable:false,configurable:true})}catch(e){}
+ const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); Object.getPrototypeOf(g.scene.getScene('Hud')).modal=function(){return Promise.resolve();}; g.scene.start('Battle',{stageId:sid}); }"""
+JS_HAZIR = f"(()=>{{const b={B}; return !!(b&&b.sys.isActive()&&b.castle&&b.hero&&!b.load.isLoading()&&b.cameras.main.alpha>0.99)}})()"
+JS_KAM = f"()=>{{const b={B},c=b.cameras.main; return [c.worldView.x,c.worldView.y,c.zoom,b.castle.displayWidth].map(v=>Math.round(v*10))+''}}"
+JS_BILGI = f"""()=>{{const b={B},c=b.cameras.main,k=b.castle,cv=window.__game.canvas.getBoundingClientRect(),sc=cv.width/window.__game.scale.width;
+ return {{s:sc,z:c.zoom*sc,vx:c.worldView.x,vy:c.worldView.y,ox:cv.left,oy:cv.top,
+  yollar:b.paths.map(p=>{{const o=[];for(let d=0;d<=p.length;d+=8){{const q=p.at(d);o.push([q.x,q.y])}}return o}}),
+  yuva:b.stage.buildSpots.map(q=>[q.x,q.y]), kale:{{x:k.x,y:k.y,w:k.displayWidth,h:k.displayHeight,ox:k.originX,oy:k.originY,flip:k.flipX,d:k.depth}},
+  kahraman:[b.hero.view.x,b.hero.view.y], tipler:Object.keys(oe).filter(t=>oe[t].implemented)}}}}"""
+JS_DUR = f"""()=>{{const b={B},g=window.__game; b.tabloVideoObj?.video?.pause?.(); b.bars?.setVisible(false); b.scene.pause(); g.scene.getScene('Hud').scene.pause();}}"""
+JS_KARE = "()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(1))))"
+# ne: {hud, kahraman, kuleler:[i..] | null(hepsi gizli), kale}
+JS_GOSTER = f"""(n)=>{{const b={B},g=window.__game; g.scene.getScene('Hud').sys.settings.visible=!!n.hud;
+ b.hero.view.setVisible(!!n.kahraman); b.towers.forEach((t,i)=>{{if(t){{(t.__ekler||[]).forEach(o=>o.setVisible(false)); t.sprite?.setVisible(n.kuleler.includes(i))}}}});
+ b.castle.setVisible(n.kale!==false); b.n325?.dik?.setVisible(n.kale!==false);}}"""
+JS_KUR = f"""(tip)=>{{const b={B}; b.gold=999999; b.basarimSay=()=>{{}}; b.mey=null;
+ b.stage.buildSpots.forEach((q,i)=>{{ if(b.towers[i]) return; const once=new Set(b.children.list); b.build(i,Array.isArray(tip)?tip[i%tip.length]:tip); const t=b.towers[i]; if(!t) return; t.insaBitir?.(); t.level=3; t.applyArt(); t.__ekler=b.children.list.filter(o=>!once.has(o)&&o!==t.sprite); }});
+ b.tweens.timeScale=30; b.time.timeScale=30; b.anims.globalTimeScale=4; return b.towers.filter(Boolean).length}}"""
+JS_KURULDU = f"()=>{{const b={B};return b.towers.every(t=>!t||(!t.insaGr&&!b.tweens.isTweening(t.sprite)))}}"
+JS_DERINLIK = f"()=>{B}.towers.map(t=>t&&t.sprite?[t.sprite.depth,t.sprite.y]:null)"
+
+def boz_uygula(pg, k, tur):
+    """bilerek bozulmus harita (kapi kanit testi). TABLO bellekte degistirilir; dosyaya dokunulmaz."""
+    js = {
+        'kule_yolda': "(t)=>{const p=t.paths[0]; t.spots[0]={x:p[Math.floor(p.length*0.55)].x,y:p[Math.floor(p.length*0.55)].y}}",
+        'kule_ortme': "(t)=>{t.spots[1]={x:t.spots[0].x+20,y:t.spots[0].y+110}}",
+        'kahraman_yuva': "(t)=>{const q=t.spots[0]; t.takim.kahraman={x:q.x,y:q.y}}",
+        'kale_kaydir': "(t)=>{if(t.takim.x==null){const p=t.paths[0].at(-1); t.takim.x=p.x; t.takim.y=p.y} t.takim.x-=50; t.takim.y-=80}",
+        'yol_kaydir': "(t)=>{t.paths=t.paths.map(p=>p.map((q,i)=>{const f=i/(p.length-1), a=Math.max(0,Math.min(1,(f-0.3)/0.08,(0.62-f)/0.08)); return {x:q.x,y:q.y-170*a}}))}",
+        'kahraman_dugme': None,
+    }[tur]
+    if js: pg.evaluate(f"(k)=>{{({js})(TABLO[k])}}", k)
+
+# ---------------------------------------------------------------- goruntu
+def kare(pg):
+    import numpy as np
+    from PIL import Image
+    pg.evaluate(JS_KARE)
+    return np.asarray(Image.open(io.BytesIO(pg.screenshot(type='png', timeout=120000))).convert('RGB'))
+
+def goster(pg, hud=False, kahraman=False, kuleler=(), kale=True):
+    pg.evaluate(JS_GOSTER, dict(hud=hud, kahraman=kahraman, kuleler=list(kuleler), kale=kale))
+    return kare(pg)
+
+def fark(a, b, esik=18, ac=3):
+    import numpy as np, cv2
+    m = (np.abs(a.astype(np.int16) - b.astype(np.int16)).max(axis=2) > esik).astype(np.uint8)
+    if ac: m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((ac, ac), np.uint8))
+    return m.astype(bool)
+
+def buyuk_parcalar(m, oran=0.04):
+    import numpy as np, cv2
+    n, lb, st, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8), 8)
+    if n <= 1: return m
+    en = st[1:, cv2.CC_STAT_AREA].max()
+    return np.isin(lb, [i for i in range(1, n) if st[i, cv2.CC_STAT_AREA] >= oran * en])
+
+def yol_maskesi(zemin, yol_px, z, haric):
+    """zemin karesinde boyali yol. yol_px: yurunen yol noktalari (ekran px). haric: ornek alinmayacak pikseller.
+    Donus: (maske, koridor_disi_temiz, tpr, tnr)"""
+    import numpy as np, cv2
+    H, W = zemin.shape[:2]
+    lab = cv2.cvtColor(zemin, cv2.COLOR_RGB2LAB).astype(np.float32)
+    L = lab[:, :, 0]; s = max(1.0, 7 * z)
+    mu = cv2.GaussianBlur(L, (0, 0), s); tex = np.sqrt(np.maximum(cv2.GaussianBlur(L * L, (0, 0), s) - mu * mu, 0))
+    yumus = cv2.GaussianBlur(lab, (0, 0), max(0.7, 3 * z))
+    F = np.dstack([yumus[:, :, 0] * 0.6, yumus[:, :, 1] * 2.0, yumus[:, :, 2] * 2.0, tex * 1.2]).astype(np.float32)
+    cizgi = np.ones((H, W), np.uint8)
+    for P in yol_px:
+        for a, b in zip(P[:-1], P[1:]): cv2.line(cizgi, (int(a[0]), int(a[1])), (int(b[0]), int(b[1])), 0, 1)
+    d = cv2.distanceTransform(cizgi, cv2.DIST_L2, 5) / z     # dunya birimi
+    poz = (d <= 14) & ~haric; neg = (d >= 120) & (d <= 300) & ~haric
+    if poz.sum() < 80 or neg.sum() < 200: return None, d, 0.0, 0.0
+    rng = np.random.default_rng(376)
+    def sec(m, n=6000):
+        i = np.flatnonzero(m.ravel()); return F.reshape(-1, 4)[rng.choice(i, min(n, i.size), replace=False)]
+    def model(x):
+        cv2.setRNGSeed(376)
+        em = cv2.ml.EM_create(); em.setClustersNumber(5); em.setCovarianceMatrixType(cv2.ml.EM_COV_MAT_DIAGONAL)
+        em.setTermCriteria((cv2.TERM_CRITERIA_COUNT | cv2.TERM_CRITERIA_EPS, 40, 1e-3)); em.trainEM(x.astype(np.float64))
+        means = em.getMeans(); cov = np.array([np.maximum(np.diag(c), 6.0) for c in em.getCovs()]); w = em.getWeights()[0]
+        def logp(y):
+            q = -0.5 * (((y[:, None, :] - means[None]) ** 2 / cov[None]).sum(2) + np.log(cov).sum(1)[None]) + np.log(w + 1e-9)[None]
+            mx = q.max(1, keepdims=True); return (mx + np.log(np.exp(q - mx).sum(1, keepdims=True)))[:, 0]
+        return logp
+    lp, ln = model(sec(poz)), model(sec(neg))
+    X = F.reshape(-1, 4).astype(np.float64); r = np.empty(X.shape[0])
+    for i in range(0, X.shape[0], 100000): r[i:i + 100000] = lp(X[i:i + 100000]) - ln(X[i:i + 100000])
+    post = 1 / (1 + np.exp(-np.clip(r.reshape(H, W), -30, 30)))
+    post = cv2.GaussianBlur(post.astype(np.float32), (0, 0), max(0.8, 3 * z))
+    m = (post > 0.5).astype(np.uint8)
+    e = lambda u: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(3, int(u * z) | 1),) * 2)
+    m = cv2.morphologyEx(cv2.morphologyEx(m, cv2.MORPH_OPEN, e(14)), cv2.MORPH_CLOSE, e(30))
+    n, lb, st, _ = cv2.connectedComponentsWithStats(m, 8)
+    tut = [i for i in range(1, n) if ((lb == i) & (d <= 40)).sum() > (35 * z) ** 2]
+    m = np.isin(lb, tut) & (d <= 200)
+    tpr = float(m[(d <= 4) & ~haric].mean()) if ((d <= 4) & ~haric).any() else 0.0
+    tnr = float(1 - m[neg].mean())
+    return m, d, tpr, tnr
+
+def sonuc(durum, deger, not_=''):
+    return dict(d=durum, v=deger, n=not_)
+
+def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
+    import numpy as np, cv2
+    pg.evaluate(JS_BASLA, sid)
+    pg.wait_for_function(JS_HAZIR, timeout=150000)
+    onceki, ayni = None, 0
+    for _ in range(40):
+        pg.wait_for_timeout(500); c = pg.evaluate(JS_KAM)
+        ayni = ayni + 1 if c == onceki else 0; onceki = c
+        if ayni >= 4: break
+    if boz == 'kahraman_dugme':   # sol alttaki portre dugmesinin altina
+        pg.evaluate(f"([x,y])=>{{const b={B},q=b.cameras.main.getWorldPoint(x*window.__game.scale.width/innerWidth,y*window.__game.scale.height/innerHeight); b.hero.x=q.x; b.hero.y=q.y; b.hero.guardX=q.x; b.hero.guardY=q.y; b.hero.view.setPosition(q.x,q.y)}}", [55, h - 25])
+        pg.wait_for_timeout(100)
+    kurulan = pg.evaluate(JS_KUR, tipler[0])
+    pg.wait_for_function(JS_KURULDU, timeout=170000); pg.wait_for_timeout(600)
+    pg.evaluate(JS_DUR)
+    I = pg.evaluate(JS_BILGI)
+    z, vx, vy, ox, oy = I['z'], I['vx'], I['vy'], I['ox'], I['oy']
+    px = lambda q: np.array([(q[0] - vx) * z + ox, (q[1] - vy) * z + oy])
+    n = len(I['yuva'])
+    T = goster(pg)                                             # zemin: kale var, kahraman/kule/HUD yok
+    H, W = T.shape[:2]
+    HUD = fark(goster(pg, hud=True), T, 40)
+    KH = buyuk_parcalar(fark(goster(pg, kahraman=True), T), 0.15)
+    KALE = buyuk_parcalar(fark(T, goster(pg, kale=False)))
+    kuleler = [fark(goster(pg, kuleler=[i]), T) for i in range(n)]
+    kuleler = [buyuk_parcalar(m) for m in kuleler]
+    der = pg.evaluate(JS_DERINLIK)
+    uzun = None
+    if tipler[1] != tipler[0]:                                  # en yuksek tip: tepe ve ortme icin ayrica
+        pg.evaluate(f"()=>{{const b={B}; b.towers.forEach((t,i)=>{{t?.sprite?.destroy?.(); (t?.__ekler||[]).forEach(o=>o.destroy()); b.towers[i]=null}}); b.scene.resume(); b.bars?.setVisible(false)}}")
+        pg.evaluate(JS_KUR, tipler[1]); pg.wait_for_function(JS_KURULDU, timeout=170000); pg.wait_for_timeout(600); pg.evaluate(JS_DUR)
+        T2 = goster(pg); uzun = [buyuk_parcalar(fark(goster(pg, kuleler=[i]), T2)) for i in range(n)]
+    R = {}
+    # ---- kale geometrisi ve kopru agzi (KOPRU_AGZI: kale gorseli kesirleri, CIZILEN sprite donusumuyle)
+    y = json.loads(oku('araclar/yuvalar.json')); ka = I['kale']; kp = KOPRU_AGZI; kb = y['kale_buyuk'][0]
+    def kale_nokta(fx, fy):
+        fx_ = (1 - fx) if ka['flip'] else fx
+        return px((ka['x'] - ka['ox'] * ka['w'] + fx_ * ka['w'], ka['y'] - ka['oy'] * ka['h'] + fy * ka['h']))
+    P1, P2 = kale_nokta(kp[0], kp[1]), kale_nokta(kp[2], kp[3]); kapi, ayak = kale_nokta(kb[0], kb[1]), kale_nokta(kb[2], kb[3])
+    Gpx = ka['w'] * z
+    # ---- yol
+    yol_px = [np.array([px(q) for q in p]) for p in I['yollar']]
+    kalın = cv2.dilate(KALE.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+    haric = kalın | HUD
+    for q in I['yuva']:
+        c = px((q[0], q[1] + 22)); e = np.zeros((H, W), np.uint8); cv2.ellipse(e, (int(c[0]), int(c[1])), (int(110 * z), int(62 * z)), 0, 0, 360, 1, -1); haric |= e.astype(bool)
+    yol, mesafe, tpr, tnr = yol_maskesi(T, yol_px, z, haric)
+    guven = yol is not None and tnr >= TNR_TABAN and tpr >= TPR_TABAN
+    gv = f'yol ayirt: tpr {tpr:.2f} tnr {tnr:.2f}'
+    if yol is None: yol = np.zeros((H, W), bool)
+    icinde = lambda q: 0 <= q[0] < W and 0 <= q[1] < H
+    # agiz
+    agiz_cizgi = None
+    wpx = float(np.linalg.norm(P2 - P1)); m_ = (P2 - P1) / wpx; u = (ayak - kapi) / np.linalg.norm(ayak - kapi); orta = (P1 + P2) / 2
+    ts = np.arange(-1.5 * wpx, 1.5 * wpx + 0.5, 1.0); prof = []; gor = True
+    for dlt in np.linspace(0.02, 0.06, 5) * Gpx:
+        q = orta[None] + u[None] * dlt + m_[None] * ts[:, None]
+        ic = (q[:, 0] >= 0) & (q[:, 0] < W - 0.5) & (q[:, 1] >= 0) & (q[:, 1] < H - 0.5)
+        if not ic[np.abs(ts) <= wpx / 2].all(): gor = False
+        v = np.zeros(len(ts)); v[ic] = yol[q[ic, 1].astype(int), q[ic, 0].astype(int)]; prof.append(v)
+        if agiz_cizgi is None: agiz_cizgi = (q[np.abs(ts) <= wpx / 2][0], q[np.abs(ts) <= wpx / 2][-1])
+    r = np.median(np.array(prof), axis=0) > 0.5
+    ic = np.abs(ts) <= wpx / 2; dolu = float(r[ic].mean())
+    # agizla ortusen yol parcalarinin agirlik merkezi
+    lbl = np.cumsum(np.r_[r[0], r[1:] & ~r[:-1]]) * r
+    sec = np.isin(lbl, [i for i in np.unique(lbl[ic]) if i])
+    kay = abs(float(ts[sec].mean())) / wpx if sec.any() else None
+    if not guven: R['agiz'] = sonuc('olculemez', None, gv)
+    elif not gor: R['agiz'] = sonuc('olculemez', None, 'kopru agzi ekran disinda')
+    elif r.mean() > 0.92: R['agiz'] = sonuc('olculemez', dict(dolu=round(dolu, 2)), 'yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)')
+    else:
+        kotu = kay is None or kay > AGIZ_KAYMA or dolu < AGIZ_DOLU
+        R['agiz'] = sonuc('ihlal' if kotu else 'gecti', dict(kayma=None if kay is None else round(kay, 2), dolu=round(dolu, 2)))
+    # kule tabani - yol
+    mes_px = cv2.distanceTransform((~yol).astype(np.uint8), cv2.DIST_L2, 5)
+    taban, elips = [], []
+    for i, m in enumerate(kuleler):
+        ys, xs = np.nonzero(m)
+        if len(ys) < 30: continue
+        alt = np.percentile(ys, 99.5); yuk = alt - ys.min(); b_ = ys >= alt - 0.2 * yuk
+        x0, x1 = np.percentile(xs[b_], 2), np.percentile(xs[b_], 98); cx, rx = (x0 + x1) / 2, (x1 - x0) / 2; ry = rx * 0.44
+        e = np.zeros((H, W), np.uint8); cv2.ellipse(e, (int(round(cx)), int(round(alt - ry))), (max(2, int(round(rx))), max(2, int(round(ry)))), 0, 0, 360, 1, -1)
+        elips.append((int(round(cx)), int(round(alt - ry)), int(round(rx)), int(round(ry))))
+        if e.any(): taban.append((float(mes_px[e.astype(bool)].min()) / z, i + 1))
+    if not guven: R['taban_yol'] = sonuc('olculemez', None, gv)
+    elif len(taban) < n: R['taban_yol'] = sonuc('olculemez', None, f'{n - len(taban)} kule ekran disinda/cizilmedi')
+    else:
+        ihl = [f'G{i} {d:.0f}' for d, i in taban if d < TABAN_PAY]
+        R['taban_yol'] = sonuc('ihlal' if ihl else 'gecti', round(min(taban)[0], 1), ' '.join(ihl))
+    # kule ortmesi: her kulenin piksellerinden onundekilerin (daha derin) ve onundeki kalenin kapattigi oran
+    def ortme(masks, dr):
+        o = []
+        for i, m in enumerate(masks):
+            if m.sum() < 30 or not dr[i]: continue
+            on = np.zeros((H, W), bool)
+            for j, mj in enumerate(masks):
+                if j != i and dr[j] and (dr[j][0], dr[j][1], j) > (dr[i][0], dr[i][1], i): on |= mj
+            if ka['d'] > dr[i][0]: on |= KALE
+            o.append((float((m & on).sum()) / float(m.sum()), i + 1))
+        return o
+    ot = ortme(kuleler, der) + (ortme(uzun, der) if uzun else [])
+    ihl = sorted({f'G{i} %{v * 100:.0f}' for v, i in ot if v > ORTME})
+    R['ortme'] = sonuc('ihlal' if ihl else 'gecti' if ot else 'olculemez', round(max(ot)[0], 3) if ot else None, ' '.join(ihl[:6]))
+    # kale tepesi / kule tepeleri HUD disinda
+    def tepe(m):
+        ys = np.nonzero(m)[0]
+        if len(ys) < 30: return None
+        ust = ys.min(); t = m & (np.arange(H)[:, None] <= ust + 0.15 * (ys.max() - ust))
+        return float((t & HUD).sum()) / float(t.sum()), int(ust)
+    kt = tepe(KALE)
+    if kt is None: R['kale_hud'] = sonuc('ihlal', None, 'kale ekranda cizilmedi')
+    else: R['kale_hud'] = sonuc('ihlal' if kt[0] > TEPE_HUD or kt[1] <= 0 else 'gecti', dict(hud=round(kt[0], 3), ust_px=kt[1]), 'ekran ustunde kesik' if kt[1] <= 0 else '')
+    tp = [(tepe(m), i + 1) for i, m in enumerate(uzun or kuleler)]
+    ihl = [f'G{i} ekranda yok' if t is None else f'G{i} ' + ('kesik' if t[1] <= 0 else f'HUD %{t[0] * 100:.0f}') for t, i in tp if t is None or t[0] > TEPE_HUD or t[1] <= 0]
+    R['kule_hud'] = sonuc('ihlal' if ihl else 'gecti', round(max([t[0] for t, _ in tp if t] or [0]), 3), ' '.join(ihl[:6]))
+    # kahraman: yol / plaka / kule / dugme altinda degil
+    neden, ayak_px = [], None
+    ys, xs = np.nonzero(KH)
+    if len(ys) < 30: neden.append('ekranda gorunmuyor')
+    else:
+        hud = float((KH & HUD).sum()) / float(KH.sum())
+        if hud > KH_HUD: neden.append(f'dugme/HUD altinda %{hud * 100:.0f}')
+        ky = px(I['kahraman'])[1]
+        on = np.zeros((H, W), bool)
+        for masks in (kuleler, uzun or []):
+            for j, mj in enumerate(masks):
+                if der[j] and der[j][1] > I['kahraman'][1]: on |= mj
+        kk = float((KH & on).sum()) / float(KH.sum())
+        if kk > KH_KULE: neden.append(f'kule altinda %{kk * 100:.0f}')
+        ayak_px = px(I['kahraman'])
+        for i, q in enumerate(I['yuva']):
+            if ((I['kahraman'][0] - q[0]) / 100) ** 2 + ((I['kahraman'][1] - q[1] - 22) / 55) ** 2 <= 1: neden.append(f'plaka G{i + 1} ustunde')
+        e = np.zeros((H, W), np.uint8); cv2.ellipse(e, (int(ayak_px[0]), int(ayak_px[1])), (max(3, int(32 * z)), max(2, int(14 * z))), 0, 0, 360, 1, -1)
+        e = e.astype(bool) & ~kalın
+        yo = float(yol[e].mean()) if e.any() else 0.0
+        if guven and yo > 0.5: neden.append(f'yol ustunde %{yo * 100:.0f}')
+    if neden: R['kahraman'] = sonuc('ihlal', len(neden), '; '.join(neden))
+    elif not guven: R['kahraman'] = sonuc('olculemez', None, 'yol ustunde mi olculemiyor (' + gv + '); HUD/kule/plaka temiz')
+    else: R['kahraman'] = sonuc('gecti', 0)
+    # dusman yolun boyasinda
+    top, dis, seri, en = 0, 0, 0.0, 0.0; disarida = []
+    ky_ = cv2.dilate(KALE.astype(np.uint8), np.ones((int(30 * z) | 1,) * 2, np.uint8)).astype(bool)
+    yakin = cv2.dilate(yol.astype(np.uint8), np.ones((max(3, int(10 * z) | 1),) * 2, np.uint8)).astype(bool)
+    for p in yol_px:
+        seri = 0.0
+        for q in p:
+            if not icinde(q) or ky_[int(q[1]), int(q[0])]: seri = 0.0; continue
+            top += 1
+            if yakin[int(q[1]), int(q[0])]: seri = 0.0
+            else: dis += 1; seri += 8; en = max(en, seri); disarida.append(q)
+    oran = dis / top if top else 1.0
+    if yol is None or tnr < TNR_TABAN: R['dusman_boyada'] = sonuc('olculemez', None, gv)
+    elif not top: R['dusman_boyada'] = sonuc('olculemez', None, 'yol ekranda yok')
+    elif tpr < TPR_TABAN: R['dusman_boyada'] = sonuc('olculemez', round(oran, 3), gv + f'; disarida oran {oran:.2f} (boya mi siniflandirici mi ayrilamadi)')
+    else: R['dusman_boyada'] = sonuc('ihlal' if oran > DUSMAN_ORAN or en > DUSMAN_SERI else 'gecti', round(oran, 3), f'en uzun {en:.0f}' if en else '')
+    # ---- bindirmeli kare
+    if kare_dizin:
+        goster(pg, hud=True, kahraman=True, kuleler=range(n))
+        O = cv2.cvtColor(kare(pg), cv2.COLOR_RGB2BGR).copy()
+        cv2.drawContours(O, cv2.findContours(yol.astype(np.uint8), cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)[0], -1, (255, 255, 0), 1)
+        for p in yol_px:
+            for a, b in zip(p[:-1], p[1:]): cv2.line(O, (int(a[0]), int(a[1])), (int(b[0]), int(b[1])), (255, 0, 255), 1)
+        for cx, cy, rx, ry in elips: cv2.ellipse(O, (cx, cy), (rx, ry), 0, 0, 360, (255, 255, 255), 1)
+        cv2.line(O, tuple(int(v) for v in P1), tuple(int(v) for v in P2), (0, 0, 255), 2)
+        if agiz_cizgi: cv2.line(O, tuple(int(v) for v in agiz_cizgi[0]), tuple(int(v) for v in agiz_cizgi[1]), (0, 165, 255), 1)
+        for q in disarida: cv2.circle(O, (int(q[0]), int(q[1])), 2, (0, 0, 255), -1)
+        for y_, (o, v) in enumerate((o, R[o]) for o in OLCULER):
+            if v['d'] != 'gecti': cv2.putText(O, f"{o}: {v['d']} {v['n']}"[:90], (6, 66 + 13 * y_), 0, 0.36, (0, 0, 255) if v['d'] == 'ihlal' else (0, 220, 255), 1)
+        cv2.imwrite(os.path.join(kare_dizin, f'{kisa(k)}_{w}x{h}{"_" + boz if boz else ""}.jpg'), O, [cv2.IMWRITE_JPEG_QUALITY, 82])
+    return R
+
+def sunucu():
+    class Sessiz(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+        def handle(self):
+            try: super().handle()
+            except (ConnectionError, OSError): pass
+    class S(socketserver.ThreadingMixIn, socketserver.TCPServer):
+        daemon_threads = True
+        def handle_error(self, *a): pass
+    srv = S(('127.0.0.1', 0), functools.partial(Sessiz, directory=KOK))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
+
+def ac(br, w, h, url):
+    ctx = br.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, service_workers='block')
+    pg = ctx.new_page(); hata = []
+    pg.on('pageerror', lambda e: hata.append(str(e)[:200]))
+    pg.add_init_script("localStorage.setItem('hanedan-kusatmasi-save-v1',%s)" % json.dumps(json.dumps(SAVE)))
+    pg.goto(url)
+    pg.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=150000)
+    pg.wait_for_function("window.__game.textures.exists('kule_zemin')&&!window.__game.scene.isActive('Arka')", timeout=200000)
+    return ctx, pg, hata
+
+def kule_sec(br, url, k):
+    """oyunun cizdigi kulelerden en genis tabanli ve en yuksek tip (her tip bir yuvaya kurulup maskesi olculur)"""
+    import numpy as np
+    ctx, pg, _ = ac(br, 1194, 834, url)
+    try:
+        sid = pg.evaluate(JS_SID, k); pg.evaluate(JS_BASLA, sid); pg.wait_for_function(JS_HAZIR, timeout=150000); pg.wait_for_timeout(2500)
+        tipler = pg.evaluate(JS_BILGI)['tipler']; olcu = {}
+        for bas in range(0, len(tipler), 6):
+            gr = tipler[bas:bas + 6]
+            pg.evaluate(JS_BASLA, sid); pg.wait_for_function(JS_HAZIR, timeout=150000); pg.wait_for_timeout(2000)
+            pg.evaluate(f"(g)=>{{const b={B}; b.gold=999999; b.basarimSay=()=>{{}}; b.mey=null; g.forEach((t,i)=>{{try{{const once=new Set(b.children.list); b.build(i,t); const q=b.towers[i]; q.insaBitir?.(); q.level=3; q.applyArt(); q.__ekler=b.children.list.filter(o=>!once.has(o)&&o!==q.sprite)}}catch(e){{}}}}); b.tweens.timeScale=30; b.time.timeScale=30}}", gr)
+            pg.wait_for_function(JS_KURULDU, timeout=170000); pg.wait_for_timeout(600); pg.evaluate(JS_DUR)
+            T = goster(pg); z = pg.evaluate(JS_BILGI)['z']
+            for i, t in enumerate(gr):
+                m = buyuk_parcalar(fark(goster(pg, kuleler=[i]), T)); ys, xs = np.nonzero(m)
+                if len(ys) < 100: continue
+                alt = np.percentile(ys, 99.5); b_ = ys >= alt - 0.2 * (alt - ys.min())
+                olcu[t] = ((np.percentile(xs[b_], 98) - np.percentile(xs[b_], 2)) / z, (alt - ys.min()) / z)
+        genis = max(olcu, key=lambda t: olcu[t][0]); uzun = max(olcu, key=lambda t: olcu[t][1])
+        print('kule tipleri (taban, yukseklik; dunya):', {t: (round(float(a)), round(float(b))) for t, (a, b) in olcu.items()}, '-> en genis', genis, 'en yuksek', uzun, flush=True)
+        return genis, uzun
+    finally: ctx.close()
+
+def ozet(olcum):
+    ihl = sorted({o for R in olcum.values() for o, v in R.items() if o != 'hata' and v['d'] == 'ihlal'})
+    olz = sorted({o for R in olcum.values() for o, v in R.items() if o != 'hata' and v['d'] == 'olculemez'} - set(ihl))
+    hata = sorted({R['hata'] for R in olcum.values() if 'hata' in R})
+    if hata: olz.append('kosu: ' + hata[0])
+    return dict(cikis=1 if ihl else 2 if olz else 0, ihlal=ihl, olculemez=olz)
+
+def olc(haritalar, ekranlar=EKRANLAR, boz=None, kare_dizin=None, kaydet=True, ilerleme=None):
+    from playwright.sync_api import sync_playwright
+    if not os.path.exists(os.path.join(KOK, 'index.html')): raise SystemExit('index.html yok: once python kaynak/derle.py')
+    if kare_dizin: os.makedirs(kare_dizin, exist_ok=True)
+    srv = sunucu(); url = f'http://127.0.0.1:{srv.server_address[1]}/index.html'; S = {}
+    with sync_playwright() as p:
+        br = p.chromium.launch(channel='chrome', headless=True, args=['--ignore-gpu-blocklist', '--enable-gpu-rasterization'])
+        tipler = kule_sec(br, url, haritalar[0])
+        for k in haritalar:
+            olcum = {}
+            for w, h in ekranlar:
+                if ilerleme: ilerleme()
+                for deneme in (1, 2):
+                    ctx = None
+                    try:
+                        ctx, pg, hata = ac(br, w, h, url)
+                        if boz: boz_uygula(pg, k, boz)
+                        sid = pg.evaluate(JS_SID, k)
+                        if sid is None: raise RuntimeError('harita hicbir bolumde yok')
+                        R = olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin)
+                        panel = pg.evaluate("()=>(document.body.innerText.match(/HATA #\\d+[^\\n]*/g)||[]).slice(0,2)")
+                        if hata or panel: R['hata'] = 'oyun hatasi: ' + (hata + panel)[0][:120]
+                        olcum[f'{w}x{h}'] = R; break
+                    except Exception as e:
+                        olcum[f'{w}x{h}'] = {'hata': str(e).split('\n')[0][:160]}
+                    finally:
+                        if ctx: ctx.close()
+            S[k] = dict(iz=parmak_izi(k), olcum=olcum, **ozet(olcum))
+            print(f"{kisa(k)}: cikis {S[k]['cikis']} ihlal={S[k]['ihlal']} olculemez={S[k]['olculemez']}", flush=True)
+            for e, R in olcum.items():
+                for o, v in R.items():
+                    if o == 'hata': print(f'   {e} KOSU HATASI {v}')
+                    elif v['d'] != 'gecti': print(f"   {e} {o}: {v['d']} {v['v']} {v['n']}", flush=True)
+            if kaydet and not boz and len(ekranlar) == len(EKRANLAR):
+                r = kayit_oku(); r[k] = S[k]
+                with open(KAYIT, 'w', encoding='utf-8', newline='\n') as f: json.dump(r, f, indent=0, ensure_ascii=False, sort_keys=True)
+        br.close()
+    srv.shutdown()
+    return S
+
+def rapor(dosya, haritalar):
+    r = kayit_oku()
+    kisalt = {'gecti': 'ok', 'ihlal': 'IHLAL', 'olculemez': 'olculemiyor'}
+    def hucre(e, o):
+        d = {}
+        for ek, R in e['olcum'].items():
+            v = R.get(o); d.setdefault(v['d'] if v else 'olculemez', []).append(ek.split('x')[0])
+        if 'ihlal' in d: return 'IHLAL ' + '/'.join(d['ihlal'])
+        if 'olculemez' in d: return 'olculemiyor ' + '/'.join(d['olculemez'])
+        return 'ok'
+    s = ['| harita | ' + ' | '.join(BASLIK[o] for o in OLCULER) + ' | cikis |', '|' + '---|' * (len(OLCULER) + 2)]
+    for k in haritalar:
+        e = r.get(k)
+        s.append(f'| {kisa(k)} | ' + (' | '.join(hucre(e, o) for o in OLCULER) + f" | {e['cikis']} |" if e else 'olculmedi |' * len(OLCULER) + ' - |'))
+    s += ['', '## Ayrintilar (gecmeyen her olcu)', '']
+    for k in haritalar:
+        e = r.get(k)
+        if not e or e['cikis'] == 0: continue
+        s.append(f'### {kisa(k)}')
+        for o in OLCULER:
+            sat = [f"{ek}: {kisalt[R[o]['d']]}{'' if R[o]['v'] is None else ' ' + json.dumps(R[o]['v'])} {R[o]['n']}".rstrip() for ek, R in e['olcum'].items() if o in R and R[o]['d'] != 'gecti']
+            if sat: s.append(f'- {BASLIK[o]}: ' + '; '.join(sat))
+        s += [f"- kosu hatasi {ek}: {R['hata']}" for ek, R in e['olcum'].items() if 'hata' in R]
+    with open(dosya, 'w', encoding='utf-8', newline='\n') as f: f.write('\n'.join(s) + '\n')
+
+def main():
+    try: sys.stdout.reconfigure(encoding='utf-8')
+    except Exception: pass
+    a = sys.argv[1:]
+    def al(ad):
+        if ad in a:
+            i = a.index(ad); v = a[i + 1]; del a[i:i + 2]; return v
+    kare_dizin, rap, ek, boz = al('--kare'), al('--rapor'), al('--ekran'), al('--boz')
+    if '--denetle' in a: return denetle()
+    ekranlar = [tuple(map(int, e.split('x'))) for e in ek.split(',')] if ek else EKRANLAR
+    hl = [anahtar(x) for x in a if not x.startswith('--')]
+    if '--bagli' in a: hl = bagli_haritalar()
+    if not hl: print(__doc__ or 'kullanim: harita_kapisi.py <harita ...> | --bagli | --denetle'); return 1
+    olculecek = hl
+    if '--yalniz-bayat' in a:
+        r = kayit_oku(); olculecek = [k for k in hl if r.get(k, {}).get('iz') != parmak_izi(k)]
+    S = olc(olculecek, ekranlar, boz, kare_dizin) if olculecek else {}
+    if rap: rapor(rap, hl)
+    r = kayit_oku(); c = [(S.get(k) or r.get(k) or {'cikis': 1})['cikis'] for k in hl]
+    cik = 1 if 1 in c else 2 if 2 in c else 0
+    print(f'harita kapisi: {len(hl)} harita, {c.count(1)} ihlalli, {c.count(2)} olculemeyen, {c.count(0)} gecti -> cikis {cik}')
+    return cik
+
+if __name__ == '__main__':
+    sys.exit(main())
