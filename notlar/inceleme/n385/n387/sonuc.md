@@ -35,3 +35,8 @@ Kontrol kırmızı kalır: yanılgılar mandalı yükseltmeden ancak ölçü yen
 ## 5. Halef eşlemesi ve birleştirme
 
 Halef eşlemesi aynen duruyor. n368-birlestirme'ye birleştirme YAPILMADI; tam koşu sonucu ve yazan kol yüzünden önce koordinatöre bildirilecek.
+
+## Tam koşu (bae3e711, 25.12 16:41, kilitle)
+
+26 bulgu / 323 kontrol: t_kapi_yol 18, harita_denetim 6, tablo_alan_ex_veri 1 (bölüm 24 gerilmesi), zemin_kucultme_sinirli 1 (bölüm 24).
+Diğer 319 kontrol yeşil. Koşu "temiz" değil; kalanların hepsi yukarıda sınıflandırılan bulgular.
