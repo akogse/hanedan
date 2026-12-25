@@ -17061,7 +17061,7 @@ class _s extends Phaser.Scene {
       let d = () => {
         n.removeAll(!0);
         let o = tacPuan() - tacHarcanan();
-        (n.add(this.add.text(CX, 92, m("tac.puan", { n: o }), { ...Z(58, "#ffe39a", 7) }).setOrigin(0.5)),
+        (n.add(this.add.text(CX, 92, m("tac.puan", { n: o }) + "   ·   " + m("reward.treasure", { n: sayiYaz(P().treasure ?? 0) }), { ...Z(58, "#ffe39a", 7) }).setOrigin(0.5)),
           M("ui_ipucu_seridi") && n.add(this.add.image(CX, 130, "ui_ipucu_seridi").setDisplaySize(620, 27)));
         // açıklama iki dengeli satır (cümle başına bir satır), ağacın üstünde yumuşak koyu bir şeritte
         {
@@ -17083,7 +17083,7 @@ class _s extends Phaser.Scene {
           y.add(k);
           let A = wt(C(this, 0, 0, "tac_" + l, 1), M("yetenek_dugum_bos") ? 112 : 128);
           (p || A.setTint(9474192), y.add(A));
-          if (p > TAC_YILDIZ) y.add(this.add.text(0, 71, String(p), { ...z(34, "#ffe39a", "900"), stroke: "#120c06", strokeThickness: 6 }).setOrigin(0.5));
+          if (p > TAC_YILDIZ) y.add([M("nokta_dolu") ? wt(this.add.image(0, 68, "nokta_dolu"), 62) : this.add.circle(0, 68, 28, 0x16307a), this.add.text(0, 68, String(p), { ...z(33, "#fff4d0", "900"), stroke: "#050a1e", strokeThickness: 5 }).setOrigin(0.5)]);
           else for (let v = 0; v < 3; v++) y.add(M("nokta_dolu") ? wt(this.add.image(-28 + v * 28, 71, v < p ? "nokta_dolu" : "nokta_bos"), 27) : this.add.circle(-26 + v * 26, 82, 9, v < p ? 16766032 : 2236962).setStrokeStyle(2, 14200904, 1));
           // ad iki satıra sarılır (komşu dalın adına binmesin), arkasında koyu yuvarlatılmış şerit
           let v = this.add.text(0, 100, m("tac." + l), { ...z(33, "#f4e6c4", "800"), align: "center", lineSpacing: -6, wordWrap: { width: VW.width * 0.095 } }).setOrigin(0.5, 0);
@@ -17101,7 +17101,7 @@ class _s extends Phaser.Scene {
         });
         if (r) {
           let l = tac(r),
-            h = this.add.container(CX, w - 112),
+            h = this.add.container(CX, w - 92),
             u = this.add.graphics();
           (u.fillStyle(660528, 0.95), u.fillRoundedRect(-640, -82, 1280, 164, 18), u.lineStyle(3, 14200904, 1), u.strokeRoundedRect(-640, -82, 1280, 164, 18), h.add(u));
           (h.add(wt(C(this, -560, 0, "tac_" + r, 1), 120)),
