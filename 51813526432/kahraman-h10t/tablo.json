@@ -1,0 +1,21 @@
+{
+ "h10d": {
+  "durum": "korundu",
+  "x": 1778,
+  "y": 654
+ },
+ "h10t": {
+  "durum": "korundu",
+  "x": 1740,
+  "y": 603
+ },
+ "h11t": {
+  "durum": "secildi",
+  "eski_kusur": {},
+  "eski_x": 1728,
+  "eski_y": 605,
+  "uzaklik": 124,
+  "x": 1728,
+  "y": 605
+ }
+}

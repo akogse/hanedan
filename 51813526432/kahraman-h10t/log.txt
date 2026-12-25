@@ -1,0 +1,18 @@
+h10t 844 tamam
+h10d 844 tamam
+h11t 844 tamam
+h10t 667 tamam
+h10d 667 tamam
+h11t 667 tamam
+h10t 932 tamam
+h10d 932 tamam
+h11t 932 tamam
+h10t 1050 tamam
+h10d 1050 tamam
+h11t 1050 tamam
+h10t 1194 tamam
+h10d 1194 tamam
+h11t 1194 tamam
+h10d korundu 1778 654  
+h10t korundu 1740 603  
+h11t secildi 1728 605  

@@ -1,0 +1,29 @@
+{
+ "h14d": {
+  "durum": "secildi",
+  "eski_kusur": {},
+  "eski_x": 1364,
+  "eski_y": 834,
+  "uzaklik": 172,
+  "x": 1363,
+  "y": 834
+ },
+ "h15d": {
+  "durum": "secildi",
+  "eski_kusur": {},
+  "eski_x": 1800,
+  "eski_y": 448,
+  "uzaklik": 122,
+  "x": 1800,
+  "y": 448
+ },
+ "h15t": {
+  "durum": "secildi",
+  "eski_kusur": {},
+  "eski_x": 1967,
+  "eski_y": 646,
+  "uzaklik": 125,
+  "x": 1967,
+  "y": 646
+ }
+}

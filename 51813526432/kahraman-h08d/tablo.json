@@ -1,0 +1,45 @@
+{
+ "h08d": {
+  "durum": "secildi",
+  "eski_kusur": {},
+  "eski_x": 1288,
+  "eski_y": 620,
+  "uzaklik": 158,
+  "x": 1328,
+  "y": 600
+ },
+ "h09d": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "cubuk kalede %7"
+   ],
+   "1194": [
+    "cubuk kalede %7"
+   ],
+   "667": [
+    "cubuk kalede %6"
+   ],
+   "844": [
+    "cubuk kalede %6"
+   ],
+   "932": [
+    "cubuk kalede %6"
+   ]
+  },
+  "eski_x": 1403,
+  "eski_y": 833,
+  "uzaklik": 284,
+  "x": 1403,
+  "y": 853
+ },
+ "h09t": {
+  "durum": "secildi",
+  "eski_kusur": {},
+  "eski_x": -186,
+  "eski_y": 810,
+  "uzaklik": 120,
+  "x": -186,
+  "y": 810
+ }
+}

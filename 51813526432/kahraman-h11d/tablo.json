@@ -1,0 +1,25 @@
+{
+ "h11d": {
+  "durum": "secildi",
+  "eski_kusur": {},
+  "eski_x": 1267,
+  "eski_y": 673,
+  "uzaklik": 172,
+  "x": 1197,
+  "y": 903
+ },
+ "h12d": {
+  "durum": "secildi",
+  "eski_kusur": {},
+  "eski_x": 1833,
+  "eski_y": 744,
+  "uzaklik": 132,
+  "x": 1833,
+  "y": 744
+ },
+ "h12t": {
+  "durum": "korundu",
+  "x": 1295,
+  "y": 601
+ }
+}

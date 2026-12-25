@@ -1,0 +1,18 @@
+h02d 844 tamam
+h03t 844 tamam
+h03d 844 tamam
+h02d 667 tamam
+h03t 667 tamam
+h03d 667 tamam
+h02d 932 tamam
+h03t 932 tamam
+h03d 932 tamam
+h02d 1050 tamam
+h03t 1050 tamam
+h03d 1050 tamam
+h02d 1194 tamam
+h03t 1194 tamam
+h03d 1194 tamam
+h02d korundu 2175 835  
+h03d secildi 1635 544  
+h03t korundu 1782 794  

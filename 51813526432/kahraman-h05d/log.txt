@@ -1,0 +1,23 @@
+h05d 844 tamam
+h06t 844 HATA Page.evaluate: TypeError: Cannot read properties of null (reading 'sourceSize')
+h06t 844 tamam
+h06d 844 tamam
+h05d 667 tamam
+h06t 667 HATA Page.evaluate: TypeError: Cannot read properties of null (reading 'sourceSize')
+h06t 667 tamam
+h06d 667 tamam
+h05d 932 tamam
+h06t 932 HATA Page.evaluate: TypeError: Cannot read properties of null (reading 'sourceSize')
+h06t 932 tamam
+h06d 932 tamam
+h05d 1050 tamam
+h06t 1050 HATA Page.evaluate: TypeError: Cannot read properties of null (reading 'sourceSize')
+h06t 1050 tamam
+h06d 1050 tamam
+h05d 1194 tamam
+h06t 1194 HATA Page.evaluate: TypeError: Cannot read properties of null (reading 'sourceSize')
+h06t 1194 tamam
+h06d 1194 tamam
+h05d korundu 1374 500  
+h06d secildi 1983 654  
+h06t secildi 2008 562  

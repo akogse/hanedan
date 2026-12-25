@@ -1,0 +1,18 @@
+h08d 844 tamam
+h09t 844 tamam
+h09d 844 tamam
+h08d 667 tamam
+h09t 667 tamam
+h09d 667 tamam
+h08d 932 tamam
+h09t 932 tamam
+h09d 932 tamam
+h08d 1050 tamam
+h09t 1050 tamam
+h09d 1050 tamam
+h08d 1194 tamam
+h09t 1194 tamam
+h09d 1194 tamam
+h08d secildi 1328 600  
+h09d secildi 1403 853 eski kusur: {'667': ['cubuk kalede %6'], '844': ['cubuk kalede %6'], '932': ['cubuk kalede %6'], '1050': ['cubuk kalede %7'], '1194': ['cubuk kalede %7']}
+h09t secildi -186 810  

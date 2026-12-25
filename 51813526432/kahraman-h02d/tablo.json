@@ -1,0 +1,21 @@
+{
+ "h02d": {
+  "durum": "korundu",
+  "x": 2175,
+  "y": 835
+ },
+ "h03d": {
+  "durum": "secildi",
+  "eski_kusur": {},
+  "eski_x": 1635,
+  "eski_y": 544,
+  "uzaklik": 161,
+  "x": 1635,
+  "y": 544
+ },
+ "h03t": {
+  "durum": "korundu",
+  "x": 1782,
+  "y": 794
+ }
+}

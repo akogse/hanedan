@@ -1,0 +1,18 @@
+h16t 844 tamam
+h16d 844 tamam
+h99t 844 tamam
+h16t 667 tamam
+h16d 667 tamam
+h99t 667 tamam
+h16t 932 tamam
+h16d 932 tamam
+h99t 932 tamam
+h16t 1050 tamam
+h16d 1050 tamam
+h99t 1050 tamam
+h16t 1194 tamam
+h16d 1194 tamam
+h99t 1194 tamam
+h16d secildi 1376 541  
+h16t secildi 1883 584  
+h99t korundu 1287 661  

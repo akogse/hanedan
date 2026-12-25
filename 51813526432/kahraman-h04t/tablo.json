@@ -1,0 +1,38 @@
+{
+ "h04d": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "halka kalede %2"
+   ],
+   "667": [
+    "halka kalede %4"
+   ],
+   "844": [
+    "halka kalede %2"
+   ],
+   "932": [
+    "halka kalede %1"
+   ]
+  },
+  "eski_x": 1948,
+  "eski_y": 477,
+  "uzaklik": 130,
+  "x": 1988,
+  "y": 437
+ },
+ "h04t": {
+  "durum": "korundu",
+  "x": 1822,
+  "y": 324
+ },
+ "h05t": {
+  "durum": "secildi",
+  "eski_kusur": {},
+  "eski_x": 774,
+  "eski_y": 891,
+  "uzaklik": 114,
+  "x": 774,
+  "y": 891
+ }
+}
