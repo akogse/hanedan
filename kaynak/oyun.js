@@ -14349,7 +14349,7 @@ var TABLO = {
     kaleIsik: { doy: -0.12, kontrast: 0.04 },
   },
   harita_stage2_donus: {
-    altin: 1.25, // N379: carpan; h02d orta bot 1.125 = 8/10, 1.25 = 9/10, usta 1/1 (main 10/10)
+    altin: 1.4375, // N379: carpan; h02d orta bot 1.125 = 8/10, 1.25 = 9/10, usta 1/1 (main 10/10)
     img: "tablo_stage2_donus_e",
     kaleHava: "firtina",
     kaleTint: 0xf6e9ff,
@@ -14674,7 +14674,9 @@ var TABLO = {
     // N328: avlu takimi (?avlutakim=1): zemin = buyuk avlu yamasindan onceki kendi resmi (3775518d); surun onundeki savas sancagi ayri parca
   },
   harita_stage11_donus: {
-    img: "tablo_stage11_donus_f", // N346/N356: plakasiz boyama, eski kadraj ortada 1,277x; yol boyali yolun ucunda biter
+    img: "tablo_stage11_donus_f",
+    aralik: 1.25,
+    can: 0.9, // N346/N356: plakasiz boyama, eski kadraj ortada 1,277x; yol boyali yolun ucunda biter
     ex: 213,
     ey: 142,
     kaide: { acik: 1, tint: 0x9ca8a0 },
