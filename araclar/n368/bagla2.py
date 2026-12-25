@@ -18,6 +18,7 @@ if f'zemin_on_{ad}:' not in s: s=s.replace('    zemin_on_cimen: "assets/zemin_on
 i=s.index(f'\n  harita_{key}: {{'); e=s.index('\n  },',i); t=s[i:e]; sp=', '.join('b(%d, %d)'%tuple(b) for b in json.load(open(O+'yuva.json'))); K=C['KAHRAMAN']
 t=re.sub(r'\n    takim: \{.*?\} \},','',t); t=re.sub(r'\n    spots: \[.*?\],',f'\n    spots: [{sp}], // N368: inceleyen paketi ({ad})\n    takim: {{ acik: 1, x: {C["F"][0]}, y: {C["F"][1]}, g: {C["G"]}, ust: 1, eski: [], zemin: "{ad}", kahraman: {{ x: {K[0]}, y: {K[1]} }} }},',t,count=1)
 t=re.sub(r'\n    alan: \[[^\]]*\]','\n    alan: [%d, %d]'%C['ALAN'],t,count=1) if 'ALAN' in C else t
+t=re.sub(r'\n    kamera: \{\},','\n    kamera: { acik: 1 },',t,count=1) if C.get('KAMERA') else t
 ys=json.load(open(O+'yolson.json')); mm=re.search(r'paths: \[\[',t); a=mm.end(); b=t.index(']],',a); yo=t[a:b].split('], ['); yn=[]
 for y_ in yo:
     pt=[tuple(map(float,q)) for q in re.findall(r'b\((-?[\d.]+), (-?[\d.]+)\)',y_)]; n=min(range(len(pt)),key=lambda n:(pt[n][0]-ys[0][0])**2+(pt[n][1]-ys[0][1])**2); pt=pt[:n]+[tuple(q) for q in ys]; yn.append(', '.join('b(%d, %d)'%(round(x),round(y)) for x,y in pt))
