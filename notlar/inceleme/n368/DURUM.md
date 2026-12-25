@@ -29,3 +29,4 @@
 - h05t: 932/1050/1194 kuleli temiz, dokunma 0 hata; usta 3/3 -> 3/3, orta 6/10 -> 6/10
 - h15d: 932/1050/1194 kuleli temiz, dokunma 0 hata; usta 1/3 -> 0/3 cikmisti, can 0.85 + altin 1400 ile 1/3; orta 0/10 -> 0/10 (egri.md'de ele alinacak)
 
+N380: h02d (altin 360) ve h15d (altin 1400) bot satirlari GECERSIZ (alan carpan). h02d main degeri 1.25, h15d 1.21.
