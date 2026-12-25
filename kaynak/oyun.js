@@ -5731,7 +5731,7 @@ var $t = {
   "hitap.youngRuler": "Majesteleri",
   "hitap.exiledHeir": "Lordum",
   "rh.devam": "Devam için dokun",
-  "rh.hz.0": "Krallık Hazinesi dolmaya başladı, {hitap}. Hazineyle bizi eğitebilirsiniz: Kahraman salonunda kartımızdaki Eğit düğmesi, kırk altına elli deneyim.",
+  "rh.hz.0": "Krallık Hazinesi dolmaya başladı, {hitap}. Hazineyle bizi eğitebilirsiniz: Kahraman salonunda kartımızdaki Eğit düğmesi, hazine karşılığında elli deneyim kazandırır.",
   "rh.el.0": "Elmaslarını harcama, {hitap}. Kale düşerken elmasla surları bir kez daha ayağa kaldırırım. Her savaşta bir kez.",
   "rh.gec": "Rehberi geç",
   "rh.ilk.0": "{hitap}, {k} haritası önünüzde. Her mühür bir savaş alanı.",
@@ -7110,7 +7110,7 @@ var Ls = {
   "hitap.youngRuler": "Your Majesty",
   "hitap.exiledHeir": "My lord",
   "rh.devam": "Tap to continue",
-  "rh.hz.0": "The Royal Treasury is filling up, {hitap}. You can use it to train us: the Train button on our cards in the Hero hall, forty for fifty XP.",
+  "rh.hz.0": "The Royal Treasury is filling up, {hitap}. You can use it to train us: the Train button on our cards in the Hero hall gives fifty XP for a little treasure.",
   "rh.el.0": "Don’t squander your diamonds, {hitap}. When the castle falls, diamonds let me raise the walls once more. Once per battle.",
   "rh.gec": "Skip guide",
   "rh.ilk.0": "{hitap}, the map of {k} lies before you. Every seal is a battlefield.",
@@ -14543,6 +14543,7 @@ var TABLO = {
     kale: 440,
   },
   harita_stage10_tam: {
+    can: 1.15,
     kaide: { acik: 1, tint: 0xc6a684 },
     img: "tablo_stage10_tam_g", // N388: yuvasiz resim (n388 paketi)
     // N333: h10t BAGLANDI (inceleyen onayli, kullanici tamam bekler). N326: kopru ucu = boyali yolun ucu, resim = N282 onayli resim (buyuk boyali avlu yok) + R1 plaka silme yamasi (araclar/n326_zemin.py)
@@ -14569,6 +14570,7 @@ var TABLO = {
     ankraj: b(1880, 640),
   },
   harita_stage11_tam: {
+    can: 1.25,
     kaide: { acik: 1, tint: 0x86a098 },
     img: "tablo_stage11_tam_g", // N388: yuvasiz resim (n388 paketi)
     avlu: { dx: -345, dy: 186, ankraj: { x: 2306.4, y: 475.5 }, kale: 560, kaleMin: 907, kaleMax: 1111, kaleG: 1100, kaleGSabit: 1030, kapi: { x: 1839.3, y: 583.3, gen: 168 }, kahraman: { x: 1728, y: 555 }, yol: [{ x: 1647.7, y: 691.1 }], poli: [[1947.1, 367.7], [2066.9, 307.9], [2306.4, 295.9], [2498.0, 271.9], [2713.5, 307.9], [2833.3, 379.7], [2869.2, 475.5], [2845.3, 571.3], [2761.4, 631.2], [2498.0, 655.1], [2306.4, 679.1], [2114.8, 703.0], [1971.1, 691.1], [1899.2, 619.2], [1887.2, 499.5]], onsur: { img: "tablo_stage11_tam_onsur", x: 1705.2, y: 317.4, w: 1214.3, h: 519.7 } },
@@ -14833,20 +14835,22 @@ var TABLO = {
   harita_kizilay_tam: {
     img: "tablo_kizilay_tam",
     kaleHava: "gece",
-    kaleTint: 0xff8080,
-    kaleIsik: { doy: 0.4, kontrast: 0.12, rim: [0xff3a1a, 2.5] },
+    kaleTint: 0xffb0a4,
+    kaleIsik: { doy: 0.1, kontrast: 0.05 },
     seritYok: true, // N287/G11: acilis zoom = kaplama (yan serit yok); dikey kaydirma ile ust/alt yuvalara ulasilir
+    takim: { acik: 1, x: 1681, y: 789, g: 620, ust: 1, eski: [], kahraman: { x: 1640, y: 672 } },
     sw: 1536,
     sh: 1024,
     y0: 160,
-    paths: [[b(-90, 350), b(0, 350), b(68, 356), b(135, 390), b(180, 446), b(202, 525), b(225, 604), b(270, 671), b(338, 739), b(428, 795), b(540, 840), b(675, 874), b(855, 896), b(1035, 903), b(1215, 896), b(1395, 874), b(1552, 840), b(1642, 806), b(1710, 772), b(1796, 867)]],
+    paths: [[b(-90, 323), b(-66, 323), b(-42, 324), b(-18, 325), b(7, 327), b(30, 330), b(54, 333), b(78, 340), b(99, 350), b(120, 362), b(140, 377), b(156, 394), b(168, 415), b(180, 436), b(186, 459), b(189, 483), b(192, 507), b(196, 531), b(201, 554), b(209, 577), b(218, 600), b(231, 620), b(247, 638), b(263, 656), b(280, 673), b(299, 689), b(317, 705), b(335, 721), b(353, 736), b(373, 750), b(393, 763), b(413, 777), b(434, 789), b(456, 800), b(478, 809), b(500, 819), b(522, 828), b(545, 837), b(567, 845), b(590, 853), b(613, 861), b(636, 869), b(658, 878), b(681, 886), b(705, 891), b(728, 896), b(752, 901), b(775, 906), b(799, 911), b(823, 915), b(847, 919), b(870, 923), b(894, 926), b(918, 929), b(942, 931), b(967, 933), b(991, 934), b(1015, 935), b(1039, 936), b(1063, 935), b(1087, 934), b(1111, 933), b(1135, 932), b(1159, 930), b(1184, 928), b(1208, 926), b(1231, 923), b(1255, 919), b(1279, 915), b(1303, 912), b(1327, 910), b(1351, 907), b(1375, 904), b(1399, 901), b(1423, 896), b(1446, 890), b(1469, 883), b(1492, 875), b(1514, 865), b(1535, 854), b(1558, 845), b(1581, 838), b(1604, 832), b(1628, 829), b(1650, 819), b(1670, 806), b(1690, 792)]],
     alan: [111, 1141],
-    spots: [b(114, 724), b(366, 484), b(450, 640), b(630, 988), b(750, 760), b(870, 1012), b(115, 518), b(1230, 772), b(1254, 1012), b(1482, 736), b(1494, 976), b(1734, 1012)], // N287: 7 -> gecerli yesil (115,518) sol-ust giris
-    castle: b(1796, 867),
-    ankraj: b(1712, 773),
+    spots: [b(1010, 742), b(366, 484), b(450, 640), b(630, 988), b(750, 760), b(870, 1012), b(640, 580), b(1230, 772), b(1254, 1012), b(1482, 736), b(1494, 976), b(1734, 1012)], // N287: 7 -> gecerli yesil (115,518) sol-ust giris
+    castle: b(1681, 789),
+    ankraj: b(1681, 789),
     canli: { ates: [[78, 360, 0.45], [368, 378, 0.45], [660, 420, 0.45], [920, 432, 0.45], [1239, 428, 0.45], [1500, 472, 0.45], [63, 518, 0.45], [232, 848, 0.45], [604, 945, 0.45], [1287, 878, 0.45], [1430, 806, 0.45], [1208, 128, 1.0]], ay: [308, 75, 78], gok: [0, 0, 1536, 150], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage4_donus: {
+    can: 1.12,
     img: "tablo_stage4_donus_f", // N347: plakasiz + avlusuz boyama (paket11c1-gelen 1ef77673)
     avlu: { dx: -413, dy: 176, kahraman: { x: 1988, y: 437 }, ankraj: { x: 2498.0, y: 355.8 }, kale: 560, kaleMin: 600, kaleMax: 1100, kaleG: 880, kaleGSabit: 600, kapi: { x: 2007.0, y: 499.5, gen: 168 }, yol: [{ x: 1863.3, y: 583.3 }], poli: [[1983.0, 427.6], [2090.8, 343.8], [2186.6, 271.9], [2330.3, 248.0], [2498.0, 224.0], [2713.5, 200.1], [2977.0, 168.9], [2991.3, 427.6], [2905.1, 427.6], [2713.5, 451.6], [2545.9, 487.5], [2306.4, 535.4], [2138.7, 547.4], [2042.9, 535.4]], onsur: { img: "tablo_stage4_donus_onsur", x: 1837.0, y: 185.7, w: 1154.4, h: 543.7 } },
     kaleHava: "gece",
@@ -14914,7 +14918,7 @@ var TABLO = {
     kaleIsik: { doy: 0.12, kontrast: 0 },
   },
   harita_stage13_tam: {
-    can: 0.97,
+    can: 1.05,
     img: "tablo_stage13_tam_f", // N346: plakasiz boyama (paket11c1-gelen f181f4b4), eski kadraj ortada 1,277x
     // N273: avlu bagli DEGIL: avlu haritanin en ustunde (merkez y<=170); dik kale (0,915 G yukari) avluya sigmaz, ust cubuk/menu altinda kirpilir -> resim kolu icin: genis_resim_y bulunan harita ya da kisa ic kale
     kaleHava: "", // N355: gun batimi resmi; kale ile on sur ayni (gunduz) dilde
@@ -16014,18 +16018,18 @@ var ka = 14,
   gs = 0.6;
 // Taç Ağacı: her düğüm 3 seviye, seviye n'in bedeli n yıldız
 var TAC = {
-  okcu: { kule: "archer", adim: 6 },
-  kisla: { kule: "barracks", adim: 10 },
-  ates: { kule: "fire", adim: 6 },
-  buz: { kule: "frost", adim: 6 },
-  firtina: { kule: "storm", adim: 6 },
-  simya: { kule: "alchemist", adim: 6 },
-  balista: { kule: "ballista", adim: 6 },
-  kartal: { kule: "eagle", adim: 6 },
+  okcu: { kule: "archer", adim: 10 },
+  kisla: { kule: "barracks", adim: 15 },
+  ates: { kule: "fire", adim: 10 },
+  buz: { kule: "frost", adim: 10 },
+  firtina: { kule: "storm", adim: 10 },
+  simya: { kule: "alchemist", adim: 10 },
+  balista: { kule: "ballista", adim: 10 },
+  kartal: { kule: "eagle", adim: 10 },
   run: { adim: 10 },
-  kahraman: { adim: 6 },
+  kahraman: { adim: 10 },
   kale: { adim: 1 },
-  buyu: { adim: 6 },
+  buyu: { adim: 8 },
   ekonomi: { adim: 30 },
 };
 // ===== EMANETLER, BAŞARIMLAR, ZORLUK ROZETLERİ =====
@@ -22867,7 +22871,7 @@ class Ms {
     ((this.x = this.guardX = a),
       (this.y = this.guardY = i),
       (this.carp = heroCarpan(t.id)),
-      (this.power = (1 + (s - 1) * 0.06) * (1 + tac("kahraman") * 0.06) * this.carp.guc),
+      (this.power = (1 + (s - 1) * 0.06) * (1 + (tac("kahraman") * TAC.kahraman.adim) / 100) * this.carp.guc),
       (this.maxHp = Math.round(t.hp * (this.power / this.carp.guc) * this.carp.can)),
       (this.hp = this.maxHp),
       (this.view = e.add.container(a, i)),
@@ -26750,7 +26754,7 @@ class Rs extends Phaser.Scene {
       ust = e === ULT_IDX[a.def.id] && !esitSart() && heroYildiz(a.def.id) >= 5,
       i = { ...a.def.spells[e] };
     if (i.radius) i.radius *= (a.carp?.yaricap ?? 1) * (ust ? 1.6 : 1);
-    a.spellCd[e] = i.cooldown * (1 - tac("buyu") * 0.06) * (1 - 0.2 * emanetGuc("iskar_asasi")) * (a.carp?.bekleme ?? 1);
+    a.spellCd[e] = i.cooldown * (1 - (tac("buyu") * TAC.buyu.adim) / 100) * (1 - 0.2 * emanetGuc("iskar_asasi")) * (a.carp?.bekleme ?? 1);
     if (ust) (this.fx.ring(t, s, (i.radius ?? 120) * 1.1, 16766080, 700, 12), this.fx.flash(t, s - 60, 16770720, 300, 600), this.events.emit("toast", m("ust." + a.def.id)));
     Ie("ses_kahraman_" + a.def.id + "_buyu" + (Jt === "en" ? "_en" : ""), null, { volume: 0.95, minGapMs: 1500, maxLive: 1, detune: 0 });
     a.def.id !== "aldric" && V("ses_kahraman_" + a.def.id + "_yetenek", { volume: 0.7, minGapMs: 1500, maxLive: 1 });
@@ -27831,7 +27835,7 @@ class Os extends Phaser.Scene {
         n.cd.clear();
         let l = s.spellCd[o];
         if (n.unlocked && l > 0) {
-          let d = l / (s.def.spells[o].cooldown * (1 - tac("buyu") * 0.06) * (1 - 0.2 * emanetGuc("iskar_asasi")) * (s.carp?.bekleme ?? 1));
+          let d = l / (s.def.spells[o].cooldown * (1 - (tac("buyu") * TAC.buyu.adim) / 100) * (1 - 0.2 * emanetGuc("iskar_asasi")) * (s.carp?.bekleme ?? 1));
           (n.cd.fillStyle(0, 0.6),
             n.cd.slice(0, 0, 54, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * d, !1),
             n.cd.fillPath(),

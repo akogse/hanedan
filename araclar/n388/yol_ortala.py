@@ -9,7 +9,7 @@ def seyrek(P,ad):
     d=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]; n=max(2,int(d[-1]/ad)+1); t=np.linspace(0,d[-1],n); return np.stack([np.interp(t,d,P[:,0]),np.interp(t,d,P[:,1])],1)
 EL=json.load(open(R+'/araclar/n388/yol_el.json'))      # elle kaba cizilen yollar (sonra ortalanir)
 for h in hs:
-    k='harita_stage%d_%s'%(int(h[1:3]),'tam' if h[3]=='t' else 'donus'); t=T[k]; k2=2304/t['sw']; ex=t.get('ex',0)*k2; ey=t.get('ey',0)*k2; eyb=t.get('eyb'); eyb=ey if eyb is None else eyb*k2
+    k='harita_kizilay_tam' if h=='hkiz' else 'harita_stage%d_%s'%(int(h[1:3]),'tam' if h[3]=='t' else 'donus'); t=T[k]; k2=2304/t['sw']; ex=t.get('ex',0)*k2; ey=t.get('ey',0)*k2; eyb=t.get('eyb'); eyb=ey if eyb is None else eyb*k2
     W=2304+2*ex; H=t['sh']*k2+ey+eyb; X0=-ex; Y0=-t['y0']*k2-ey; ad=[q['img'] for q in t.get('genis_parcalar') or []] or [t['img']]; im=np.hstack([cv2.imread(f'{R}/assets/{a}.webp') for a in ad]); z=.5
     im=cv2.resize(im,(int(W*z),int(H*z)),interpolation=3); L=cv2.GaussianBlur(cv2.cvtColor(im,cv2.COLOR_BGR2LAB).astype(np.float32),(0,0),3.5)
     Y=[]; O=cv2.resize(im,None,fx=1,fy=1)

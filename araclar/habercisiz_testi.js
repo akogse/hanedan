@@ -13,6 +13,7 @@ function kur(kayit = {}, rastgele = 0.5) {
   const c = {
     gun: "2026-12-21",
     izlenen: 0,
+    HZ: 100,
     Odeme: { uygulama: () => true },
     Math: Object.assign(Object.create(Math), { random: () => rastgele }),
     j: () => {},

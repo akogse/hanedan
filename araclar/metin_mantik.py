@@ -25,6 +25,7 @@ function al(ad){const m=new RegExp('(^|\\n)(var |let |const |  )'+ad.replace('$'
     else if(c==='['||c==='{') d++; else if(c===']'||c==='}'){ if(--d===0) return s.slice(i,j+1); } }
 }
 const ct=(id,u,target)=>({id,unlockStage:u,target,levels:[],branches:[]});
+const HZ=100;
 const o={};
 for(const ad of ['$t','Ls','DAL','oe','he','KAHRAMAN_UZMAN','Te','TAC','EMANET_DEGER','KADEME_KAT','TAKVIYE','ELMAS','REKLAM','MEYDAN','GANIMET_DEGER','USTA_ESIK','USTA_CARP','FUZYON'])
   o[ad]=eval('('+al(ad)+')');
@@ -42,6 +43,7 @@ hatalar = []
 def sayilar(metin):
     metin = metin.replace("{hitap}", "")
     metin = re.sub(r"(?<=\d)[.,](?=\d{3}\b)", "", metin)  # binlik ayirac
+    metin = re.sub(r"(\d+(?:[.,]\d+)?)K\b", lambda x: str(int(round(float(x[1].replace(",", ".")) * 1000))), metin)  # N388: 15K = 15000
     return [float(x.replace(",", ".")) for x in re.findall(r"\d+(?:[.,]\d+)?", metin)]
 
 
@@ -133,8 +135,8 @@ for k, v in T["TAC"].items():
     elif k != "run":
         D("tac %s uygulanir" % k, K(r'tac\("%s"\)' % k))
 D("tac.run adimi", T["TAC"]["run"]["adim"] == sabit(r'tac\("run"\) \* ([\d.]+)') * 100)
-for k, adim in (("kahraman", r'tac\("kahraman"\) \* ([\d.]+)'), ("buyu", r'tac\("buyu"\) \* ([\d.]+)')):
-    D("tac %s adimi" % k, abs(sabit(adim) * 100 - T["TAC"][k]["adim"]) < 1e-6)
+for k in ("kahraman", "buyu"):
+    D("tac %s adimi" % k, K(r"tac\(\"%s\"\) \* TAC\.%s\.adim" % (k, k)))
 D("tac ekonomi adimi", sabit(r'tac\("ekonomi"\) \* (\d+)') == T["TAC"]["ekonomi"]["adim"])
 for k in ("tk.sandik.k", "tk.sandik.d"):
     S(k, T["TAKVIYE"]["sandik"]["altin"])
@@ -173,10 +175,10 @@ S("daily.k.devler.d", yuzde(sabit(r'kural\("devler"\) \? ([\d.]+)') - 1))
 D("elit: her bes dusmandan biri", K(r"% 5 === 0 \? fs\["))
 S("akin.d"); D("akin alti dalga", sabit(r"AKIN_DALGA = (\d+)") == 6 and "Altı" in TR["akin.d"] and "Six" in EN["akin.d"])
 for k, n, onek in (("weekly", 150, "haftalik"), ("akin", 30, "akin"), ("daily", 40, "gunluk")):
-    S(k + ".odul", n)
+    S(k + ".odul", n * 100)
     if k + ".reward" in TR and k != "daily":
-        S(k + ".reward", n)
-    D("%s odulu kodda %d hazine" % (k, n), K(r'etk === "%s"[\s\S]{0,420}?t\.treasure \+= %d\)' % (onek, n)))
+        S(k + ".reward", n * 100)
+    D("%s odulu kodda %d hazine" % (k, n), K(r'etk === "%s"[\s\S]{0,420}?t\.treasure \+= %d \* HZ\)' % (onek, n)))
 S("yuk.ip.2", sabit(r"var ka = (\d+)"))
 S("hud.branchLocked", sabit(r"var ka = (\d+)"))
 S("yuk.ip.3", sabit(r"!s\.branch && this\.stage\.id >= (\d+)\) \{"))
@@ -199,7 +201,7 @@ for k, u in (("feat.haftalik.d", 5), ("feat.akinci.d", 20), ("feat.seri.d", 7), 
 S("glory.featCount", T["ELMAS"]["basarim"])
 S("endless.r2", 5) ; S("endless.r3", 20)
 D("sonsuz her 5 dalgada komutan, 20'de rozet", K(r"w % 5 === 0\) groups\.push\(\{ enemy: bosslar") and K(r"if \(dalga >= 20\)"))
-S("rh.hz.0") ; D("egitim 40 hazine = 50 deneyim", sabit(r"let EG = (\d+)") == 40 and "kırk" in TR["rh.hz.0"] and "fifty" in EN["rh.hz.0"])
+S("rh.hz.0") ; D("egitim 40 hazine = 50 deneyim", sabit(r"let EG = (\d+)") == 40 and "elli" in TR["rh.hz.0"] and "fifty" in EN["rh.hz.0"])
 S("etk.okcu.d", sabit(r"sure = (\d+),"))
 D("seri odulu buyumez: metin buyur demiyor", "ödül büyür" not in TR["rh.z1.2"] and "reward grows" not in EN["rh.z1.2"])
 

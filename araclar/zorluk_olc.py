@@ -99,6 +99,9 @@ def main():
         return cocuk(a[1], a[2:])
     bolumler = [int(x) for x in a[0].split(',')]
     ek = json.loads(sec('--ek', '{}'))
+    # N388: gp = orta oyuncunun guclendirme payi (1 = tam guclenmis); yalniz = arama yok, 20 deneme
+    gp = ek.pop('gp', None); yalniz = ek.pop('yalniz', 0)
+    if gp is not None: os.environ['BOT_GP'] = str(gp)
     cikti = sec('--cikti', os.path.join(tempfile.gettempdir(), 'zorluk_olc'))
     mola = float(sec('--mola', 0))
     os.makedirs(cikti, exist_ok=True)
@@ -143,6 +146,10 @@ def main():
                 return False
             sonuc[k] = kos(n, 'orta', 20, ov(k))
             return sonuc[k] >= lo
+        if yalniz:
+            w = kos(n, 'orta', 20, ov(0))
+            yaz('bolum', n, 'SONUC pay', gp, 'orta %d/20' % w, 'usta %d/3' % kos(n, 'usta', 3, ov(0)))
+            return
         kos(n, 'usta', 3, ov(0))
         alt, k = 0, 0
         while not yeter(k):

@@ -36,7 +36,7 @@ STRATEJILER = [
 JS = """async ([sid, st]) => {
   const g = window.__game, O = !!st.orta;
   // N388: orta oyuncu da ILERLER: kalici guclendirmelerin (tac, yetenek, yildiz, run, emanet, ganimet) bir payini kullanir
-  const GP = !O ? 1 : sid <= 4 ? 0 : sid <= 8 ? .3 : sid <= 16 ? .5 : .65;
+  const GP = !O ? 1 : st.gp != null ? st.gp : sid <= 4 ? 0 : sid <= 8 ? .3 : sid <= 16 ? .5 : .65;
   g.loop.wake(); g.scene.getScenes(true).forEach(x => x.scene.key !== 'Arka' && g.scene.stop(x.scene.key));
   await new Promise(r => setTimeout(r, 300));
   const B = g.scene.getScene('Battle'), P0 = Object.getPrototypeOf(B);
@@ -286,7 +286,7 @@ def main():
             if n_ and n_ % 4 == 0:  # bellek: sayfa tazelenir
                 cx.close(); cx, pg = ac()
             den = []
-            for no, st in enumerate([dict(ORTA_DENEME[0], zorK=zk)] * nden if orta else [dict(q, zorK=zk, yuva=yuva.get(str(sid)), yol=yol.get(str(sid))) for q in STRATEJILER]):
+            for no, st in enumerate([dict(ORTA_DENEME[0], zorK=zk, **({'gp': float(os.environ['BOT_GP'])} if os.environ.get('BOT_GP') else {}))] * nden if orta else [dict(q, zorK=zk, yuva=yuva.get(str(sid)), yol=yol.get(str(sid))) for q in STRATEJILER]):
                 st = {**st, **{k_: (int(v_) if v_.lstrip('-').isdigit() else v_) for k_, v_ in ov.items()}}
                 if sadece and (no + 1) not in sadece: continue
                 r = pg.evaluate(JS, [sid, {**st, 'no': no, 'teshis': TESHIS}])

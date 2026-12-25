@@ -7,7 +7,7 @@ with sync_playwright() as p:
     for key in KEYS:
         t0=time.time()
         try:
-            sid=pg.evaluate("(key)=>{for(let i=1;i<=200;i++){try{const e=bolumBul(i); if(haritaTam(e)===key) return i}catch(x){}} return null}",'harita_'+key)
+            sid=pg.evaluate("(key)=>{for(let i=1;i<=200;i++){try{const e=bolumBul(i); if(haritaTam(e)===key) return i}catch(x){}} try{if(haritaTam(bolumBul(KIZILAY_ID))===key) return KIZILAY_ID}catch(x){} return null}",'harita_'+key)
             savas(pg,sid); pg.wait_for_timeout(2500); pg.screenshot(path=f"{OUT}/{key}_{w}_bos.jpg",type="jpeg",quality=92,timeout=120000)
             if os.environ.get('KULE'):
                 pg.evaluate("()=>{const b="+BB+";b.gold=99999;b.basarimSay=()=>{};b.mey=null;const T=['archer','frost','fire','ballista','storm'];b.stage.buildSpots.forEach((q,i)=>{b.build(i,T[i%5]);const t=b.towers[i];if(t){t.insaBitir?.();t.level=3;t.applyArt()}});b.tweens.timeScale=25;b.time.timeScale=25}")

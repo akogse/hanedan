@@ -39,7 +39,7 @@ jobs:
                   n = int(l[1]) if len(l) > 1 else 10
                   for i in range(n): o.append({'ad': f'gerileme-{i}', 'tur': 'gerileme', 'arg': f'{i}/{n}'})
               elif l[0] == 'zorluk':
-                  for b in l[1].split(','): o.append({'ad': 'zorluk-' + b, 'tur': 'zorluk', 'arg': str(int(b)), 'ek': l[2] if len(l) > 2 else ''})
+                  for b in l[1].split(','): o.append({'ad': 'zorluk-' + b + ('-tam' if 'gp' in ''.join(l[2:]) else ''), 'tur': 'zorluk', 'arg': str(int(b)), 'ek': l[2] if len(l) > 2 else ''})
           print('isler=' + json.dumps(o))
           PY
   kos:
