@@ -35,6 +35,8 @@ STRATEJILER = [
 
 JS = """async ([sid, st]) => {
   const g = window.__game, O = !!st.orta;
+  // N388: orta oyuncu da ILERLER: kalici guclendirmelerin (tac, yetenek, yildiz, run, emanet, ganimet) bir payini kullanir
+  const GP = !O ? 1 : sid <= 4 ? 0 : sid <= 8 ? .3 : sid <= 16 ? .5 : .65;
   g.loop.wake(); g.scene.getScenes(true).forEach(x => x.scene.key !== 'Arka' && g.scene.stop(x.scene.key));
   await new Promise(r => setTimeout(r, 300));
   const B = g.scene.getScene('Battle'), P0 = Object.getPrototypeOf(B);
@@ -60,7 +62,7 @@ JS = """async ([sid, st]) => {
     if (boss) elmas += ELMAS.bossIlk;
     ganimetDus(st_, 3, 'normal', null);
     // rün: boss ilk zaferi 2. seviye, diğerlerinde %40 (beşte iki) 1. seviye
-    if (!O && (boss || i % 5 === 1 || i % 5 === 3)) runler.push({ t: ['ates', 'simsek', 'kalkan', 'ayaz', 'zehir', 'altin'][runler.length % 6], s: boss ? 2 : 1 });
+    if ((!O || GP >= .5) && (boss || i % 5 === 1 || i % 5 === 3)) runler.push({ t: ['ates', 'simsek', 'kalkan', 'ayaz', 'zehir', 'altin'][runler.length % 6], s: boss ? 2 : 1 });
     s.bestStars[i] = 3;
   }
   const acik = vt.filter(h => kahramanAcik(h)).sort((a, b) => kahramanKatilim(a) - kahramanKatilim(b));
@@ -69,29 +71,29 @@ JS = """async ([sid, st]) => {
   for (let i = kahramanKatilim(h); i < sid; i++) s.heroXp[h] += xpB[i];
   const flying = ce[sid - 1].waves.some(w => w.groups.some(q => Te[q.enemy]?.flying));
   // taç ağacı: seviye n bedeli n yıldız
-  let puan = O ? 0 : tacPuan();
+  let puan = Math.floor(tacPuan() * GP);
   const onc = ['kale', 'ekonomi', 'okcu', 'ates', 'buyu', 'kahraman', 'firtina', 'balista', 'buz', 'simya', 'kartal', 'run', 'kisla'];
   for (let lv = 1; lv <= 3; lv++) for (const k of onc) if (puan >= lv) { s.tac[k] = lv; puan -= lv; }
   // yetenek ağacı
-  let ap = O ? 0 : agacPuan(h); const ag = { saldiri: 0, savunma: 0, buyu: 0 };
+  let ap = Math.floor(agacPuan(h) * GP); const ag = { saldiri: 0, savunma: 0, buyu: 0 };
   for (let n = 0; n < 12 && ap > 0; n++) { const d = ['buyu', 'saldiri', 'savunma'][n % 3]; if (ag[d] < 4) { ag[d]++; ap--; } }
   s.agac[h] = ag;
   // emanet (yuva sayısı kadar)
-  s.emanetler = O ? [] : Object.keys(EMANET).filter(k => EMANET[k] < sid);
+  s.emanetler = GP < .5 ? [] : Object.keys(EMANET).filter(k => EMANET[k] < sid);
   const eo = ['kemik_tac', flying ? 'kuzgun_tuyu' : 'iskar_asasi', 'garrik_baltasi', 'iskar_asasi', 'haydut_muhru', 'ejder_kalbi', 'buz_taci', 'kurt_disi', 'kuzgun_tuyu'];
   s.emanetTakili = [...new Set(eo)].filter(k => s.emanetler.includes(k)).slice(0, emanetYuva());
   // hazine: takviye parası ayrılır, sonra kahraman yıldızı, emanet bronzu, ganimet geliştirme
   s.treasure = hazine; s.diamonds = elmas;
   const tk = [];
   if (sid > 1 && !O) for (const k of ['sandik', 'sur', 'bomba']) { const bd = TAKVIYE[k].bedel; if (s.treasure >= (bd.treasure || 0) && s.diamonds >= (bd.diamonds || 0)) { s.treasure -= bd.treasure || 0; s.diamonds -= bd.diamonds || 0; tk.push(k); } }
-  s.heroYildiz[h] = 1;
-  while (!O && s.heroYildiz[h] < 5 && s.treasure >= YILDIZ_BEDEL[s.heroYildiz[h]]) { s.treasure -= YILDIZ_BEDEL[s.heroYildiz[h]]; s.heroYildiz[h]++; }
-  for (const k of s.emanetTakili) if (!O && s.treasure >= 400) { s.treasure -= 400; s.emanetKademe[k] = 1; }
+  s.heroYildiz[h] = 1; if (O) s.treasure = Math.floor(s.treasure * GP);
+  while ( s.heroYildiz[h] < 5 && s.treasure >= YILDIZ_BEDEL[s.heroYildiz[h]]) { s.treasure -= YILDIZ_BEDEL[s.heroYildiz[h]]; s.heroYildiz[h]++; }
+  for (const k of s.emanetTakili) if (s.treasure >= 400) { s.treasure -= 400; s.emanetKademe[k] = 1; }
   for (const y of GANIMET_YUVA) {
     const en = s.canta.filter(q => q.h === h && q.y === y).sort((a, b) => b.q - a.q)[0];
     if (en) giyili(h)[y] = en.id;
   }
-  for (let n = 0; n < (O ? 0 : 30); n++) { let oldu = false; for (const y of GANIMET_YUVA) { const q = giyili(h)[y] && ganimetBul(giyili(h)[y]); if (q && ganimetGelistir(q)) oldu = true; } if (!oldu) break; }
+  for (let n = 0; n < Math.floor(30 * (O ? GP * .5 : 1)); n++) { let oldu = false; for (const y of GANIMET_YUVA) { const q = giyili(h)[y] && ganimetBul(giyili(h)[y]); if (q && ganimetGelistir(q)) oldu = true; } if (!oldu) break; }
   // rün birleştir (üç aynı -> bir üst) ve tak
   for (let oldu = true; oldu;) { oldu = false; for (const r of runler) { const es = runler.filter(q => q.t === r.t && q.s === r.s); if (es.length >= 3 && r.s < 4) { for (const q of es.slice(0, 3)) runler.splice(runler.indexOf(q), 1); runler.push({ t: r.t, s: r.s + 1 }); oldu = true; break; } } }
   // kule ustalığı: önceki bölümlerin ölümleri türlere dağılmış
@@ -238,7 +240,7 @@ JS = """async ([sid, st]) => {
     }
   } catch (e) { return { hata: e.message + ' ' + (e.stack || '').split('\\n').slice(1, 4).join(' ') }; }
   return { gecti: sc.castleHp > 0 && (sc.victory === true || bitti() || (sc.ended && sc.waves.index + 1 >= sc.waves.total)), kale: Math.max(0, Math.round(sc.castleHp)) + '/' + sc.castleMax, dalga: (sc.waves.index + 1) + '/' + sc.waves.total, sure: Math.round(step / 20), kule: kurulu().length + '/' + sc.stage.buildSpots.length,
-    ilk: ILK, yolUz: sc.paths.map(p => Math.round(p.length)), kahraman: h, sv: Ne(s.heroXp[h]), yildiz: s.heroYildiz[h], buyu: buyuSay, bomba: bombaSay, teshis: TS && (tsKaydet(), TS) };
+    ilk: ILK, yolUz: sc.paths.map(p => Math.round(p.length)), kahraman: h, sv: Ne(s.heroXp[h]), yildiz: s.heroYildiz[h], guc: { pay: GP, tac: Object.values(s.tac).reduce((a, b) => a + b, 0), yetenek: Object.values(s.agac[h] || {}).reduce((a, b) => a + b, 0), emanet: s.emanetTakili.length, run: Object.keys(s.runTak).length }, buyu: buyuSay, bomba: bombaSay, teshis: TS && (tsKaydet(), TS) };
 }"""
 
 class Sessiz(http.server.SimpleHTTPRequestHandler):

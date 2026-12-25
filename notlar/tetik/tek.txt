@@ -1,11 +1,2 @@
-# yollar boyali yolun ortasina oturdu: butun haritalarin kareleri + kahraman/coz degisenler + zorluk
-kare
-kahraman h11d h13t h14t h04d h08d
-zorluk 10 {"can":0.8,"aralik":1.25}
-zorluk 17 {"can":0.85,"aralik":1.25}
-zorluk 18 {"can":0.98,"aralik":1.1}
-zorluk 21 {"can":1.0,"aralik":1.1}
-zorluk 24 {"can":0.75,"aralik":1.25}
-zorluk 27,32 {"can":0.6,"aralik":1.5}
-zorluk 28,30,31 {"can":0.65,"aralik":1.35}
-zorluk 29 {"can":0.75,"aralik":1.25}
+# orta oyuncu artik kalici guclendirmelerin bir payiyla oynuyor: butun bolumler gevsetilmemis degerlerle bastan
+zorluk 5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32
