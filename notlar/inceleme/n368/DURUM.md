@@ -2,6 +2,18 @@
 | harita | tur | bot (eski -> yeni, gecen/tohum) | inceleyen gozu | dal |
 |---|---|---|---|---|
 | h01t | tamam: 4 boy bos, 667/1194 kuleli, dokunma 0 hata, dalga kamerasi kale tepesi ekranda, dusman kopruden giriyor | usta 3/3 -> 3/3, orta 10/10 -> 10/10 | OLUR (N370) | n368-birlestirme |
+| h02t | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 10/10 -> 10/10 | - | n368-birlestirme |
+| h03t | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 8/10 -> 8/10 | - | n368-birlestirme |
+| h04t | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 10/10 -> 9/10 | - | n368-birlestirme |
+| h04d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 10/10 -> 10/10 | - | n368-birlestirme |
+| h08d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 1/10 -> 2/10 | - | n368-birlestirme |
+| h09d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 3/10 -> 2/10 | - | n368-birlestirme |
+| h11d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 1/10 -> 0/10 | - | n368-birlestirme |
+| h13t | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 7/10 -> 7/10 | - | n368-birlestirme |
+| h13d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 2/2 -> 3/3, orta 0/10 -> 0/10 | - | n368-birlestirme |
+| h14d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 0/10 -> 0/10 | - | n368-birlestirme |
+| h15t | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 1/10 -> 2/10 | - | n368-birlestirme |
+| h16d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 0/10 -> 0/10 | - | n368-birlestirme |
 
 ## N369 dortlusu: BULUT botu (eski = main, yeni = n368-birlestirme; gecen/tohum)
 - h01d: usta 3/3 -> 3/3, orta 10/10 -> 10/10
@@ -10,3 +22,5 @@
 - h06d: usta 3/3 -> 3/3, orta 0/10 -> 0/10 (main ile ayni)
 - N370 sonrasi (b624c3a5) h06t/h06d botu yeniden: ikisi de usta 3/3, orta 0/10 (main ile ayni)
 - Inceleyen gozu (N370): h01t, h01d, h02d OLUR. h06t/h06d icin N370 degisikligi yapildi.
+- 12 harita (N366 turu, b624c3a5 ustunde, BULUT gozu): kareler <harita>/tur.jpg; 667 bos da bakildi. Bot degerleri n365/bulut/denge.md (bu haritalarin yol/yuva/denge alanlari 51a66b5d'den beri ayni).
+- Bekleyen: h03d (kopru agzinda kirik S yol, N369), h10d (667/932/1194'te 8. kule 10. kulenin ortasini kapatiyor; plaka resme boyali).
