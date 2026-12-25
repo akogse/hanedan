@@ -37,7 +37,9 @@ gx, gy = xx[Y0:Y1, X0:X1], yy[Y0:Y1, X0:X1]; best = np.full(gx.shape, 1e12, np.f
 for i in range(len(E)):
     ddx, ddy = gx - E[i, 0], gy - E[i, 1]; d2 = ddx * ddx + ddy * ddy; w = d2 < best; best[w] = d2[w]; U[w] = S[i]; V[w] = (ddx * N_[i, 0] + ddy * N_[i, 1])[w]
 tek = np.abs((U % (2 * L * .96)) - L * .96) + L * .02           # ileri-geri tekrar: dikis yok
-genis = C.get('GENIS', 1.0); Vn = V / genis
+genis = C.get('GENIS', 1.0)
+# kopru agzina dogru yol genisler (agzin >= %90'i dolsun): son 120 px icinde AGIZ_GENIS katina
+genis = genis * (1 + (C.get('AGIZ_GENIS', 1.0) - 1) * np.clip((U - (S[-1] - 120 * o)) / (70 * o), 0, 1)); Vn = V / genis
 mx = (a[0] + u[0] * tek + nr[0] * Vn).astype(np.float32); my = (a[1] + u[1] * tek + nr[1] * Vn).astype(np.float32)
 doku = cv2.remap(ilk, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 ng = cv2.GaussianBlur(np.random.default_rng(3).normal(size=gx.shape).astype(np.float32), (0, 0), 4 * o); ng /= ng.std()

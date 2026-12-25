@@ -24,21 +24,45 @@ for x, y, r, ox, oy in C.get('LEKE', []):
     src = cv2.remap(im, (xx + ox * o).astype(np.float32), (yy + oy * o).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     a = yumusak(m, r * .25)
     im = im * (1 - a) + src * a
-# 2) plaka tasima: eski elipsi cevreden doldur, plakayi yeni yere yapistir
-tasi = C.get('TASI', {}); DOLGU = C.get('DOLGU', {}); yeni_sp = {}
+# 2) plaka tasima: once butun eski yerler gercek zeminle kapatilir, sonra plakalar (ilk resimden) yeni yerlerine yapistirilir
+tasi = dict(C.get('TASI', {})); DOLGU = C.get('DOLGU', {}); yeni_sp = {}
+if C.get('TASI_JSON'):     # yuva_coz.py ciktisi: dunya birimi -> resim pikseli
+    for n_, (dx, dy) in json.load(open(R + '/' + C['TASI_JSON'])).items(): tasi[int(n_)] = (dx * zx, dy * zy)
+merkez = [((X - x0) * zx * o, (Y + 25 - y0) * zy * o) for X, Y in t['sp']]
+def elips(cx, cy, a, b):
+    m = np.zeros((H, Wd), np.uint8); cv2.ellipse(m, (int(cx), int(cy)), (int(a * o), int(b * o)), 0, 0, 360, 255, -1); return m
+dolu = sum((elips(cx, cy + 5 * o, 62, 46) > 0).astype(np.uint8) for cx, cy in merkez) > 0
+for no, (dx, dy) in tasi.items(): dolu |= elips(merkez[no - 1][0] + dx * o, merkez[no - 1][1] + (dy + 5) * o, 62, 46) > 0
+ham = ilk.astype(np.uint8); gri = cv2.cvtColor(ham, cv2.COLOR_RGB2GRAY).astype(np.float32)
+for no in tasi:
+    cx, cy = merkez[no - 1]; cy += 5 * o
+    m = elips(cx, cy, 56, 41); halka = (elips(cx, cy, 72, 56) > 0) & ~(elips(cx, cy, 58, 43) > 0) & ~dolu
+    ic = m > 0; iy, ix = np.nonzero(ic); hy, hx = np.nonzero(halka)
+    def uygun(ox, oy):
+        for ys_, xs_ in ((iy, ix), (hy, hx)):
+            u, v = xs_ + ox, ys_ + oy
+            if len(u) and (u.min() < 0 or v.min() < 0 or u.max() >= Wd or v.max() >= H): return False
+        return not dolu[iy + oy, ix + ox].any()
+    if no in DOLGU: ox, oy = int(DOLGU[no][0] * o), int(DOLGU[no][1] * o)
+    else:                  # en benzer cevre + en sade ic: halka farki + ic sapmanin cevreye farki
+        hs = gri[hy, hx].std() if len(hy) else 20; aday = []
+        for ox in range(int(-300 * o), int(301 * o), max(4, int(12 * o))):
+            for oy in range(int(-200 * o), int(201 * o), max(4, int(12 * o))):
+                if not uygun(ox, oy): continue
+                f = np.abs(ilk[hy + oy, hx + ox] - ilk[hy, hx]).mean() if len(hy) else 0
+                aday.append((f + abs(gri[iy + oy, ix + ox].std() - hs) + np.hypot(ox, oy) * .03 / o, ox, oy))
+        assert aday, f'yuva {no}: temiz zemin yok'; _, ox, oy = min(aday)
+    src = cv2.remap(ilk, (xx + ox).astype(np.float32), (yy + oy).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    if len(hy): src = src + (np.median(ilk[hy, hx], 0) - np.median(src[hy, hx], 0))
+    a = yumusak(ic, 4); im = im * (1 - a) + np.clip(src, 0, 255) * a
 for no, (dx, dy) in tasi.items():
-    X, Y = t['sp'][no - 1]; cx, cy = (X - x0) * zx * o, (Y + 25 - y0) * zy * o
-    m = np.zeros((H, Wd), np.uint8); cv2.ellipse(m, (int(cx), int(cy + 5 * o)), (int(55 * o), int(40 * o)), 0, 0, 360, 255, -1)
-    once = np.clip(im, 0, 255).astype(np.uint8)
-    if DOLGU.get(no):   # eski yer: (ox, oy) oteden gercek zemin
-        ox, oy = DOLGU[no]; bos = cv2.remap(ilk, (xx + ox * o).astype(np.float32), (yy + oy * o).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    else: bos = cv2.inpaint(once, m, 6 * o, cv2.INPAINT_TELEA).astype(np.float32)
-    a = yumusak(m > 0, 2)
-    kaydir = cv2.warpAffine(once.astype(np.float32), np.float32([[1, 0, dx * o], [0, 1, dy * o]]), (Wd, H), borderMode=cv2.BORDER_REFLECT)
-    a2 = cv2.warpAffine(a[:, :, 0], np.float32([[1, 0, dx * o], [0, 1, dy * o]]), (Wd, H))[:, :, None]
-    im = im * (1 - a) + bos * a
+    cx, cy = merkez[no - 1]
+    a = yumusak(elips(cx, cy + 4 * o, 53, 37) > 0, 2.5)
+    M_ = np.float32([[1, 0, dx * o], [0, 1, dy * o]])
+    a2 = cv2.warpAffine(a[:, :, 0], M_, (Wd, H))[:, :, None]
+    kaydir = cv2.warpAffine(ilk, M_, (Wd, H), borderMode=cv2.BORDER_REFLECT)
     im = im * (1 - a2) + kaydir * a2
-    yeni_sp[no] = (round(X + dx / zx), round(Y + dy / zy))
+    X, Y = t['sp'][no - 1]; yeni_sp[no] = (round(X + dx / zx), round(Y + dy / zy))
 yeni = np.clip(im, 0, 255).astype(np.uint8)
 x = 0
 for a_, q in zip(adlar, par):
