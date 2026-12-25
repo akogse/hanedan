@@ -39,9 +39,14 @@ for i in range(len(E)):
 tek = np.abs((U % (2 * L * .96)) - L * .96) + L * .02           # ileri-geri tekrar: dikis yok
 genis = C.get('GENIS', 1.0)
 # kopru agzina dogru yol genisler (agzin >= %90'i dolsun): son 120 px icinde AGIZ_GENIS katina
-genis = genis * (1 + (C.get('AGIZ_GENIS', 1.0) - 1) * np.clip((U - (S[-1] - 120 * o)) / (70 * o), 0, 1)); Vn = V / genis
+genis = genis * (1 + (C.get('AGIZ_GENIS', 1.0) - 1) * np.clip((U - (S[-1] - C.get('YELPAZE', 120) * o)) / (C.get('YELPAZE', 120) * .6 * o), 0, 1)); Vn = V / genis
 mx = (a[0] + u[0] * tek + nr[0] * Vn).astype(np.float32); my = (a[1] + u[1] * tek + nr[1] * Vn).astype(np.float32)
 doku = cv2.remap(ilk, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+if 'OZ' in C:
+    # N388: agiz oncesi yelpaze: yolun ozu DOGAL boyda (esnetmeden, aynali katlanarak) serilir; acik kenar bandi agza girmez
+    oz = hw * C['OZ']; Vf = np.abs((V + oz) % (4 * oz) - 2 * oz) - oz
+    d2_ = cv2.remap(ilk, (a[0] + u[0] * tek + nr[0] * Vf).astype(np.float32), (a[1] + u[1] * tek + nr[1] * Vf).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    w_ = np.clip((U - (S[-1] - 75 * o)) / (45 * o), 0, 1)[:, :, None]; doku = doku * (1 - w_) + d2_ * w_
 ng = cv2.GaussianBlur(np.random.default_rng(3).normal(size=gx.shape).astype(np.float32), (0, 0), 4 * o); ng /= ng.std()
 al = np.clip((1.0 - np.sqrt(best) / (hw * genis) + ng * .07) / .28 + .1, 0, 1) * np.clip(U / (30 * o), 0, 1)
 al = cv2.GaussianBlur(al.astype(np.float32), (0, 0), 1.2 * o)[:, :, None]
