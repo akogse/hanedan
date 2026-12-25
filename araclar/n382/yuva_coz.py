@@ -3,6 +3,7 @@
 import sys, os, json, glob, time, math, numpy as np, cv2
 d, ad = sys.argv[1], sys.argv[2]; SURE = float(sys.argv[3]) if len(sys.argv) > 3 else 150
 PLA, PLB = 115.5, 64
+YASAK = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'yasak_zemin.json'))).get(ad, [])   # N388: gozle belirlenen su, lav, ucurum, sahne ogesi (x, y, r dunya)
 AGIZ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kopru_agzi.json'))).get(ad)
 class Ekran:
     def __init__(s, f):
@@ -38,6 +39,9 @@ def tek(E, i, D):
     px, py = (q[0] + dx - E.vx) * z + E.ox, (q[1] + dy - E.vy) * z + E.oy
     a, b = PLA * q[2] * z, PLB * q[2] * z
     if px - a < 1 or px + a > E.W - 1 or py + 2 * b > E.H - 1 or py - b < 0: return 1e3
+    for yx, yy, yr in YASAK:
+        u = math.hypot((q[0] + dx - yx) / (yr + PLA * q[2] * .8), (q[1] + dy - yy) / (yr + PLB * q[2] * .8))
+        if u < 1: c += 3 + (1 - u) * 6
     e = np.zeros((int(2 * b) + 3, int(2 * a) + 3), np.uint8); cv2.ellipse(e, (e.shape[1] // 2, e.shape[0] // 2), (max(2, int(a * .9)), max(2, int(b * .9))), 0, 0, 360, 1, -1); e = e.astype(bool)
     ex, ey = int(px) - e.shape[1] // 2, int(py) - e.shape[0] // 2
     for M, sinir, ag in ((E.hud, .012, 4), (E.kale, .02, 4)):
