@@ -1,2 +1,3 @@
-# N388 butun haritalar: kahraman yeri (oneri)
-kahraman
+# N388 kahraman yeri uygulandi: butun haritalar kapi + 16 32 zorluk
+kapi
+zorluk 16,32
