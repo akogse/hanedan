@@ -1017,3 +1017,4 @@
 25.12 15:24 | yeni N yok; bellek kok nedeni olcumu suruyor (n376-uzun 8dbb4d6c), kapi/harita c6b12cb7. BULUT ALDIM N382 yok
 25.12 15:34 | ALDIM N384: once kapi gercek kusurlarda kirmizi (19 26 21 30 24), sonra 8 harita + 20; bellek isi kilitte onde
 25.12 15:35 | BELLEK N381 bitti: (1) 73->1200 MB oyundan degil, Playwright ag kaydi (DevTools'suz 63-68 MB duz); (2) oyundaki doku birikmesi DUZELTILDI (preload harita_*_kucuk + tablo_*_vmaske birakmiyordu): 40 geciste 232->288 MB idi, simdi 228 sabit. ana-aktarim-duzelt 5d153018 (main'e sen koy), gerileme yeni kirmizi 0. KAPANMAYAN: en uzun kare 1827/1367 ms (haritada) kok nedeni yok; telefonda olculmedi; rapor n376-uzun d97550c1 notlar/inceleme/n376/uzun.md
+25.12 15:34 | BULUT ALDIM N382: bulut-harita (taban 70569ded), bolum 7 28 19 23; N384 notlari da uygulanacak. BILGISAYAR bu dort haritayi birakabilir
