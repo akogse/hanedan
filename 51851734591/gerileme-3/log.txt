@@ -1,0 +1,5 @@
+parca 3 8 41
+KIRMIZI ara_zemin_durumu_guncel: N183: araclar/ara_zemin_durumu.json (www_hazirla.js kapısı) tablo/alan verisinden eski kalmış -> ara_zemin_durumu.json eski: python araclar/harita_genislet.py --durum --yaz
+KIRMIZI t_anlasilirlik_savas: N153-a/c: yuva belirginliği, dalga düğmesi/sayaç durumu (ilk kez oynayan) -> kurulabilir/kurulamaz yuva oranı 0.80/0.48 < 1.8
+KIRMIZI t_anlasilirlik_savas: N153-a/c: yuva belirginliği, dalga düğmesi/sayaç durumu (ilk kez oynayan) -> dalga sürerken düğme hiç görünmedi (çağırma yolu yok)
+gerileme: 3 bulgu / 41 kontrol
