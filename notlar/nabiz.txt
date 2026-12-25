@@ -1015,3 +1015,4 @@
 25.12 14:36 | METIN VERILDI N383
 25.12 14:54 | yeni N yok; bellek olcumu kilitte (n376-uzun), kapi 2c44ed9a. BULUT ALDIM N382 henuz yok
 25.12 15:24 | yeni N yok; bellek kok nedeni olcumu suruyor (n376-uzun 8dbb4d6c), kapi/harita c6b12cb7. BULUT ALDIM N382 yok
+25.12 15:34 | ALDIM N384: once kapi gercek kusurlarda kirmizi (19 26 21 30 24), sonra 8 harita + 20; bellek isi kilitte onde
