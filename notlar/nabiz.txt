@@ -977,3 +977,4 @@
 25.12 01:43 | BULUT: N365 bulut-h8 00df350b: 17 haritada yol payi>=10, ortme<=%10, ayak izi degmez; ikinci taban duzeltmesi. n364/tablo.md + n365/bulut kareler. h04t tam 2 yuva kalkti. 5 test 0. Denge kosusu yeni yuvalarla bastan basliyor
 25.12 02:24 | BULUT: h01t bulut-zemin f30b1a57 dalinda bagli (n361/bulut kareler: 844 bos/kuleli, 667). 5 test 0, gerileme 14. Testte 2 beklenti N361/N366'ya gore guncellendi: takim listesine stage1_tam, plaka isareti alfa 0.55->0. 6-parca tur ve h01t botu henuz yok
 25.12 02:51 | BULUT: N362/4 bulut-h8 34cee5a3: hasarli kale kar/gece/firtina + h09d kaide_lav baglandi (n362/bulut/hasar.jpg). 5 test 0, gerileme 14. Denge ayari ikinci olcumde
+25.12 03:20 | BULUT: n368-birlestirme hazir (h8 + ipad + zemin, 5 test 0, gerileme 14). Inceleyen dali buraya katabilir. Bolum bolum tur basliyor (N368). Denge ayarinin son olcumu suruyor, sonra bu dala gelecek
