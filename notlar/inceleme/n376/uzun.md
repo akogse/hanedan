@@ -62,3 +62,9 @@ Bilerek kalan önbellek: harita video blobları (4 adet, 4 MB).
 - Uzun koşu düzeltmeden ÖNCEKİ kodla yapıldı; düzeltmeden sonra 2 saatlik koşu tekrarlanmadı (kanıt 40 geçişlik koşu).
 - Uzun koşuda ses duyulmadı (kapalı), dokunma/menü akışları (kahraman, mağaza, vakayiname) açılıp kapanmadı.
 - Makinede o sırada başka süreçler de vardı (sistem RAM %60-93).
+
+## Düzeltmenin sınaması ve teslim
+- `ana-aktarim-duzelt`: 2441466d (düzeltme), uç 5d153018 (güncel `origin/main` birleşik). main'e yazılmadı.
+- Aynı bölümü yeniden açma ve bölümden bölüme doğrudan geçiş (11 giriş): hata paneli ve konsol hatası yok, adlı eksik doku yok.
+- `gerileme.py`: düzeltmeli ve düzeltmesiz taban AYNI 36 kırmızı (322 kontrol), yeni yok. 14 node testi 0.
+- Tabandaki 36 kırmızı bu işten bağımsız, bu makinede duruyor: t_kapi_yol 18, gerileme_listesi_tam 4, genis_resim_serit_yok 3, envanter_eksilmez 2, tablo_alan_ex_veri 2, ara_zemin_durumu_guncel, derleme_guncel, harita_denetim, t3b_boru_yeri, t_alan_ex, t_zoom_uclari, zemin_kucultme_sinirli 1'er.
