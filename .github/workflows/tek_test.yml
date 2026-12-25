@@ -1,0 +1,89 @@
+name: tek_test
+# N388: butun agir testler GitHub makinelerinde (diger hesabin bilgisayari yerine). Gizli anahtar KULLANILMAZ.
+# Tetik: `tek-test` dalina push. Istek: notlar/tetik/tek.txt (satirlar: "kapi", "kapi h01t h02t", "gerileme", "zorluk 9,16,32").
+# Sonuc: `tek-sonuc` dalinda <run_id>/ klasoru.
+on:
+  push:
+    branches: [tek-test]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      isler: ${{ steps.p.outputs.isler }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, re
+          T = [f'h{i:02d}{k}' for i in range(1, 17) for k in 'td'] + ['h99t']
+          o = []
+          for l in open('notlar/tetik/tek.txt', encoding='utf-8'):
+              l = l.split('#')[0].split()
+              if not l: continue
+              if l[0] == 'kapi':
+                  h = l[1:] or T
+                  for i in range(0, len(h), 3): o.append({'ad': 'kapi-' + h[i], 'tur': 'kapi', 'arg': ' '.join(h[i:i+3])})
+              elif l[0] == 'gerileme': o.append({'ad': 'gerileme', 'tur': 'gerileme', 'arg': ''})
+              elif l[0] == 'zorluk':
+                  for b in l[1].split(','): o.append({'ad': 'zorluk-' + b, 'tur': 'zorluk', 'arg': str(int(b))})
+          print('isler=' + json.dumps(o))
+          PY
+  kos:
+    needs: plan
+    if: needs.plan.outputs.isler != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        is: ${{ fromJson(needs.plan.outputs.isler) }}
+    name: ${{ matrix.is.ad }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      TUR: ${{ matrix.is.tur }}
+      ARG: ${{ matrix.is.arg }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: ${{ matrix.is.tur == 'gerileme' && 0 || 1 }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q playwright pillow numpy scipy opencv-python-headless && google-chrome --version
+      - name: Kos
+        run: |
+          set -uo pipefail
+          mkdir -p cikti/kare
+          python kaynak/derle.py > cikti/derle.txt 2>&1 || true
+          case "$TUR" in
+            kapi) python -X utf8 araclar/harita_kapisi.py $ARG --kare cikti/kare --rapor cikti/rapor.md 2>&1 | tee cikti/log.txt || true; cp araclar/harita_kapisi_sonuc.json cikti/ 2>/dev/null || true ;;
+            gerileme) python -X utf8 araclar/gerileme.py 2>&1 | tee cikti/log.txt || true ;;
+            zorluk) python -X utf8 araclar/zorluk_olc.py "$ARG" --cikti cikti 2>&1 | tee cikti/log.txt || true ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.is.ad }}
+          path: cikti
+          retention-days: 7
+  topla:
+    needs: kos
+    if: always() && needs.kos.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: gelen
+      - name: Sonucu tek-sonuc dalina yaz
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          U="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth 1 --branch tek-sonuc "$U" d 2>/dev/null || { git init -q -b tek-sonuc d; git -C d remote add origin "$U"; }
+          mkdir -p "d/${GITHUB_RUN_ID}"; cp -r gelen/. "d/${GITHUB_RUN_ID}/"
+          cd d; echo "${GITHUB_RUN_ID} ${GITHUB_SHA}" >> KOSULAR.txt; git add -A
+          git -c user.name=tek_test -c user.email=actions@users.noreply.github.com commit -qm "sonuc ${GITHUB_RUN_ID} (${GITHUB_SHA})"; git push -q origin tek-sonuc
