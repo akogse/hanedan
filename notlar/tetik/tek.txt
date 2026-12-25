@@ -1,5 +1,5 @@
-# N388 yol uclari sonrasi kapi + kalan zorluk
-kapi h01t h02t h01d h02d h03t h04t h03d h04d h05t h05d h07t h08t h07d h08d h09t h12t h11d h13t h13d h15t h15d h16d
-zorluk 7,16 {"can":0.85,"aralik":1.25}
-zorluk 11,22 {"can":0.9,"aralik":1.25}
-zorluk 27,31,32 {"can":0.75,"aralik":1.5}
+# N388 yeni resimli dokuz harita
+kahraman h06t h06d h10t h10d h11t h12d h14d h16t h09d
+coz h09d h14d
+zorluk 10,12,18,19,20 {"can":0.9,"aralik":1.25}
+zorluk 21,24,28,30 {"can":0.85,"aralik":1.25}
