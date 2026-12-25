@@ -1,0 +1,23 @@
+WEBGL: ANGLE (AMD, AMD Radeon RX 580 2048SP (0x00006FDF) Direct3D11 vs_5_0 ps_5_0, D3D11)
+53 b 1 yukleme 1.31 bitti {'dusman': 0, 'kule': 11, 'dalga': 2, 'ended': True, 'paused': False} kare_p99 13.7 heap 18.1 renderer [791, 940]
+57 taban 1 heap 14.3 tex 233 nesne 641 tween 51 din 94 25 9 ses 2 surec {'tarayici': [73, 162], 'renderer': [650, 800], 'gpu': [1607, 316], 'diger': [81, 128]} gpu% None
+94 b 2 yukleme 1.34 bitti {'dusman': 0, 'kule': 12, 'dalga': 2, 'ended': True, 'paused': False} kare_p99 13.6 heap 27.0 renderer [870, 1061]
+98 taban 2 heap 15.1 tex 234 nesne 641 tween 51 din 94 25 9 ses 2 surec {'tarayici': [77, 166], 'renderer': [676, 872], 'gpu': [1515, 346], 'diger': [77, 124]} gpu% 28
+145 b 3 yukleme 1.41 bitti {'dusman': 0, 'kule': 11, 'dalga': 3, 'ended': True, 'paused': False} kare_p99 13.5 heap 30.4 renderer [901, 1091]
+149 taban 3 heap 16.4 tex 237 nesne 641 tween 51 din 94 25 9 ses 2 surec {'tarayici': [86, 175], 'renderer': [674, 875], 'gpu': [1609, 353], 'diger': [77, 124]} gpu% 37
+247 b 4 yukleme 1.46 bitti {'dusman': 0, 'kule': 9, 'dalga': 4, 'ended': True, 'paused': False} kare_p99 13.8 heap 41.4 renderer [932, 1124]
+251 taban 4 heap 16.4 tex 240 nesne 641 tween 51 din 94 25 9 ses 2 surec {'tarayici': [97, 186], 'renderer': [681, 884], 'gpu': [1517, 328], 'diger': [76, 124]} gpu% 43
+323 b 5 yukleme 1.5 bitti {'dusman': 0, 'kule': 12, 'dalga': 4, 'ended': True, 'paused': False} kare_p99 13.8 heap 41.4 renderer [890, 1080]
+327 taban 5 heap 16.6 tex 241 nesne 641 tween 51 din 94 25 9 ses 2 surec {'tarayici': [106, 195], 'renderer': [687, 892], 'gpu': [1528, 348], 'diger': [80, 128]} gpu% 23
+440 b 6 yukleme 1.43 bitti {'dusman': 0, 'kule': 10, 'dalga': 5, 'ended': True, 'paused': False} kare_p99 13.8 heap 30.3 renderer [898, 1087]
+444 taban 6 heap 16.9 tex 242 nesne 641 tween 51 din 94 25 9 ses 2 surec {'tarayici': [115, 204], 'renderer': [690, 888], 'gpu': [1535, 348], 'diger': [79, 128]} gpu% 23
+596 b 7 yukleme 1.58 sure {'dusman': 20, 'kule': 12, 'dalga': 4, 'ended': False, 'paused': False} kare_p99 13.8 heap 48.7 renderer [928, 1111]
+600 taban 7 heap 16.9 tex 243 nesne 655 tween 51 din 94 25 9 ses 1 surec {'tarayici': [123, 212], 'renderer': [694, 892], 'gpu': [1518, 347], 'diger': [80, 129]} gpu% 25
+752 b 8 yukleme 2.01 sure {'dusman': 9, 'kule': 12, 'dalga': 5, 'ended': False, 'paused': False} kare_p99 13.8 heap 43.2 renderer [982, 1161]
+756 taban 8 heap 17.6 tex 244 nesne 655 tween 51 din 94 25 9 ses 2 surec {'tarayici': [131, 220], 'renderer': [690, 887], 'gpu': [1514, 390], 'diger': [76, 125]} gpu% 15
+908 b 9 yukleme 1.48 sure {'dusman': 52, 'kule': 9, 'dalga': 5, 'ended': False, 'paused': False} kare_p99 13.5 heap 42.3 renderer [928, 1110]
+912 taban 9 heap 18.0 tex 248 nesne 655 tween 51 din 94 25 9 ses 1 surec {'tarayici': [141, 230], 'renderer': [698, 895], 'gpu': [1549, 350], 'diger': [78, 127]} gpu% 23
+1064 b 10 yukleme 1.53 sure {'dusman': 30, 'kule': 10, 'dalga': 4, 'ended': False, 'paused': False} kare_p99 13.8 heap 30.6 renderer [948, 1128]
+1068 taban 10 heap 18.3 tex 251 nesne 655 tween 51 din 94 25 9 ses 1 surec {'tarayici': [151, 238], 'renderer': [701, 897], 'gpu': [1628, 362], 'diger': [74, 123]} gpu% 34
+1220 b 11 yukleme 1.56 sure {'dusman': 21, 'kule': 9, 'dalga': 5, 'ended': False, 'paused': False} kare_p99 13.6 heap 49.3 renderer [963, 1143]
+1223 taban 11 heap 17.8 tex 252 nesne 655 tween 51 din 94 25 9 ses 1 surec {'tarayici': [160, 247], 'renderer': [718, 914], 'gpu': [1578, 350], 'diger': [80, 128]} gpu% 28
