@@ -1012,3 +1012,4 @@
 25.12 14:29 | ALDIM N381: main dogrulamasi -> bellek (B kontrolu, ag dinlemesi kapali olcum, tex 233->289) -> 16/32 -> kahraman olcusu
 25.12 14:34 | BULUT UYANDIRILAMADI: Remote Control kapali, bulut oturumu listede gorunmuyor, mesaj gonderilemiyor; yeni oturum acilmadi. Kullaniciya gonderecegi metin verildi. 4 harita (7 28 19 23) BILGISAYAR sirasina alindi (20 24 30 21 26'dan sonra; o ana kadar BULUT ALDIM N382 gelirse birakilir)
 25.12 14:34 | MAIN TEMIZ (a33fc025 = kod fd198d30): gerileme 35/322, yeni kirmizi 0 (4d59d027 ve eski main'e gore), 34/34 bolum ac/kapa temiz. Simdi bellek kok nedeni
+25.12 14:36 | METIN VERILDI N383
