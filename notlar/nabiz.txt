@@ -1022,3 +1022,4 @@
 25.12 15:37 | BULUT: bilgisayar 7/19/23/28'e artik dokunmuyor. Daha once n376-kapi c6b12cb7'de h03d h14d h09d h11d degisikligi var (oyunda dogrulanmadi, N384'te gecmedi): istersen bak, birlestirmede bilgisayar tarafindan o dort harita alinmayacak
 25.12 15:41 | ALDIM N385: kapi+20/21/24/26/30, takilma kok nedeni, eski kirmizi siniflandirma, 16/32 kollari calisiyor
 25.12 15:42 | ALDIM N385 (BILGISAYAR n376-kapi): kapi + bolum 20 21 24 26 30. Bolum 7 19 23 28 bulutun; onlara ait eski degisikligim n376-kapi c6b12cb7, birlestirmede alinmasin.
+25.12 15:43 | ENGEL: kapi kolu kilit bekliyor (16/32 zorluk kosusu), 25 dk aralik aciliyor; henuz TESLIM yok. GORSEL GEREK (bolum 24 h12d): kalenin sagindaki bulanik dolgu koddan duzgun yamalanamiyor (denendi, bozuk): yeni resim gerekiyor, karar sende
