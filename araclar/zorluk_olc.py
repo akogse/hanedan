@@ -102,6 +102,8 @@ def main():
     # N388: gp = orta oyuncunun guclendirme payi (1 = tam guclenmis); yalniz = arama yok, 20 deneme
     gp = ek.pop('gp', None); yalniz = ek.pop('yalniz', 0)
     if gp is not None: os.environ['BOT_GP'] = str(gp)
+    farm = ek.pop('farm', 0); canara = ek.pop('canara', 0)
+    if farm: os.environ['BOT_FARM'] = str(farm)
     cikti = sec('--cikti', os.path.join(tempfile.gettempdir(), 'zorluk_olc'))
     mola = float(sec('--mola', 0))
     os.makedirs(cikti, exist_ok=True)
@@ -146,6 +148,24 @@ def main():
                 return False
             sonuc[k] = kos(n, 'orta', 20, ov(k))
             return sonuc[k] >= lo
+        if canara:
+            # N388: kolay bolumde dusman CANI yukseltilir (hedef bant), zor bolum kolaylastirilmaz: takilan oyuncunun kac tekrarla gectigi olculur
+            m_ = re.search(r'\n    can: ([\d.]+),', (lambda T_: T_[T_.index('\n  %s: {' % key):][:T_[T_.index('\n  %s: {' % key):].index('\n  },')])(open(os.path.join(KOK, 'kaynak', 'oyun.js'), encoding='utf-8').read().split('var TABLO = {', 1)[1]))
+            c0 = float(m_.group(1)) if m_ else 1.0; c = c0; w = kos(n, 'orta', 20, {}); a_, b_ = None, None
+            for _ in range(7):
+                if lo <= w <= hi: break
+                if w > hi: a_ = c; c = round(c * 1.3, 3) if b_ is None else round((c + b_) / 2, 3)
+                elif a_ is None: break
+                else: b_ = c; c = round((a_ + c) / 2, 3)
+                w = kos(n, 'orta', 20, {key: dict(can=c)})
+            ovc = {key: dict(can=c)} if c != c0 else {}; u_ = kos(n, 'usta', 3, ovc); f_ = {}
+            if w < lo:
+                for f in (5, 15, 40):
+                    os.environ['BOT_FARM'] = str(f); f_[f] = kos(n, 'orta', 20 if f == 40 else 19 if f == 15 else 18, ovc)
+                    if f_[f] >= 12: break
+                os.environ.pop('BOT_FARM', None)
+            yaz('bolum', n, 'SONUC can', c, 'eski', c0, 'orta %d/20' % w, 'usta %d/3' % u_, 'tekrar->gecen', json.dumps(f_), 'BANTTA' if lo <= w <= hi else 'ZOR' if w < lo else 'KOLAY')
+            return
         if yalniz:
             w = kos(n, 'orta', 20, ov(0))
             yaz('bolum', n, 'SONUC pay', gp, 'orta %d/20' % w, 'usta %d/3' % kos(n, 'usta', 3, ov(0)))

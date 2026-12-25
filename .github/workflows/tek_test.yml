@@ -33,13 +33,13 @@ jobs:
                   h = l[1:] or T
                   for i in range(0, len(h), 3): o.append({'ad': 'kahraman-' + h[i], 'tur': 'kahraman', 'arg': ' '.join(h[i:i+3])})
               elif l[0] == 'kare':
-                  h = l[1:] or T[:-1]
-                  for i in range(0, len(h), 4): o.append({'ad': 'kare-' + h[i], 'tur': 'kare', 'arg': ' '.join('stage%d_%s' % (int(q[1:3]), 'tam' if q[3] == 't' else 'donus') for q in h[i:i+4])})
+                  h = l[1:] or T + ['kiz']
+                  for i in range(0, len(h), 4): o.append({'ad': 'kare-' + h[i], 'tur': 'kare', 'arg': ' '.join('kizilay_tam' if q == 'kiz' else 'stage%d_%s' % (int(q[1:3]), 'tam' if q[3] == 't' else 'donus') for q in h[i:i+4])})
               elif l[0] == 'gerileme':
                   n = int(l[1]) if len(l) > 1 else 10
                   for i in range(n): o.append({'ad': f'gerileme-{i}', 'tur': 'gerileme', 'arg': f'{i}/{n}'})
               elif l[0] == 'zorluk':
-                  for b in l[1].split(','): o.append({'ad': 'zorluk-' + b + ('-tam' if 'gp' in ''.join(l[2:]) else ''), 'tur': 'zorluk', 'arg': str(int(b)), 'ek': l[2] if len(l) > 2 else ''})
+                  for b in l[1].split(','): o.append({'ad': 'zorluk-' + b + ('-tam' if '"gp"' in ''.join(l[2:]) else ''), 'tur': 'zorluk', 'arg': str(int(b)), 'ek': l[2] if len(l) > 2 else ''})
           print('isler=' + json.dumps(o))
           PY
   kos:

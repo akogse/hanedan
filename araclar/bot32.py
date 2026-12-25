@@ -89,6 +89,13 @@ JS = """async ([sid, st]) => {
   s.heroYildiz[h] = 1; if (O) (s.treasure = Math.floor(s.treasure * GP), s.diamonds = Math.floor(s.diamonds * GP));
   while (s.heroYildiz[h] < 5 && s.diamonds >= YILDIZ_BEDEL[s.heroYildiz[h]]) { s.diamonds -= YILDIZ_BEDEL[s.heroYildiz[h]]; s.heroYildiz[h]++; } // oyunda yildiz ELMASLA alinir
   for (const k of s.emanetTakili) if (s.treasure >= KADEME_BEDEL[0].treasure) { s.treasure -= KADEME_BEDEL[0].treasure; s.emanetKademe[k] = 1; }
+  // N388: hazineyle guclenme. farm = takilinca son bolumlere kac kez donup oynadigi
+  if (st.farm) s.treasure += Math.floor(st.farm) * gi(Math.max(1, sid - 1)).treasure;
+  if (GP > 0) for (let n = 0; n < 400; n++) {
+    const a = ['okcu', 'ates', 'firtina', 'balista', 'buz', 'simya', 'kahraman', 'kisla'].filter(k => tac(k) >= TAC_YILDIZ && tac(k) < TAC[k].son).map(k => [k, tacBedel(k, tac(k))]).sort((x, y) => x[1] - y[1])[0];
+    if (!a || s.treasure * .7 < a[1]) break;      // bir kisim ganimet/egitime kalir
+    s.treasure -= a[1]; s.tac[a[0]] = tac(a[0]) + 1;
+  }
   for (const y of GANIMET_YUVA) {
     const en = s.canta.filter(q => q.h === h && q.y === y).sort((a, b) => b.q - a.q)[0];
     if (en) giyili(h)[y] = en.id;
@@ -286,7 +293,7 @@ def main():
             if n_ and n_ % 4 == 0:  # bellek: sayfa tazelenir
                 cx.close(); cx, pg = ac()
             den = []
-            for no, st in enumerate([dict(ORTA_DENEME[0], zorK=zk, **({'gp': float(os.environ['BOT_GP'])} if os.environ.get('BOT_GP') else {}))] * nden if orta else [dict(q, zorK=zk, yuva=yuva.get(str(sid)), yol=yol.get(str(sid))) for q in STRATEJILER]):
+            for no, st in enumerate([dict(ORTA_DENEME[0], zorK=zk, **({'gp': float(os.environ['BOT_GP'])} if os.environ.get('BOT_GP') else {}), **({'farm': int(os.environ['BOT_FARM'])} if os.environ.get('BOT_FARM') else {}))] * nden if orta else [dict(q, zorK=zk, yuva=yuva.get(str(sid)), yol=yol.get(str(sid))) for q in STRATEJILER]):
                 st = {**st, **{k_: (int(v_) if v_.lstrip('-').isdigit() else v_) for k_, v_ in ov.items()}}
                 if sadece and (no + 1) not in sadece: continue
                 r = pg.evaluate(JS, [sid, {**st, 'no': no, 'teshis': TESHIS}])
