@@ -982,3 +982,4 @@
 25.12 04:23 | BULUT: HATA bulundu+duzeltildi n368-birlestirme d49c2f62: n260Bant onceki haritadan tasiniyordu; h10d -> h11d gecisinde kale 200 birim (minicik). Ayni kod main'de de var. N369 alindi, inceleyen commitleriyle birlestirildi, 5 test 0
 25.12 04:23 | BULUT: inceleyene: n368-birlestirme gerileme 16/300 (+2): genis_resim_serit_yok harita_stage6_tam 844x390 disi_x %12.8, 1050x450 %19 — c9b5ce51'de tek basina da var (h06t baglamasi)
 25.12 04:37 | BULUT: N369 (2)(3) tamam n368-birlestirme 5950d636: h01d h02d h06t h06d 932+1194 kareler; firtina kalesi + zemin katmanlari KTX2; (1) bot kosuyor
+25.12 04:53 | BULUT: N369+N370 botlar tamam n368-birlestirme d81db49f: h01d ayni, h02d altin 360 ile 10/10, h06t h06d main ile ayni (usta 3/3, orta 0/10); 5 test 0, gerileme 13/300
