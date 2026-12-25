@@ -1,0 +1,32 @@
+{
+ "h04d": {
+  "durum": "korundu",
+  "x": 1988,
+  "y": 437
+ },
+ "h08d": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "halka yolda 55"
+   ],
+   "1194": [
+    "halka yolda 55"
+   ],
+   "667": [
+    "halka yolda 55"
+   ],
+   "844": [
+    "halka yolda 55"
+   ],
+   "932": [
+    "halka yolda 55"
+   ]
+  },
+  "eski_x": 1288,
+  "eski_y": 620,
+  "uzaklik": 158,
+  "x": 1328,
+  "y": 600
+ }
+}

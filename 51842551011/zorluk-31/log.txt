@@ -1,0 +1,14 @@
+== bolum 31 harita_stage15_donus surum 41b9ad8 taban 1160 carpan 1.21 bant 6-12/20 ek {"can": 0.65, "aralik": 1.35}
+bolum 31 usta {"harita_stage15_donus":{"can":0.65,"aralik":1.35,"altin":1.21}} gecen 3/3 bas_altin 1853 dalga 15,15,15
+bolum 31 orta {"harita_stage15_donus":{"can":0.65,"aralik":1.35,"altin":1.21}} gecen 1/10 bas_altin 1594 dalga 15,4,12,4,4,10,13,15,14,4
+bolum 31 orta {"harita_stage15_donus":{"can":0.65,"aralik":1.35,"altin":1.21}} gecen 3/20 bas_altin 1594 dalga 15,4,12,4,12,10,14,15,14,4,10,10,4,10,11,15,10,10,15,10
+bolum 31 orta {"harita_stage15_donus":{"can":0.65,"aralik":1.35,"altin":1.2445}} gecen 3/10 bas_altin 1634 dalga 15,4,13,4,5,10,13,15,15,4
+bolum 31 orta {"harita_stage15_donus":{"can":0.65,"aralik":1.35,"altin":1.2445}} gecen 3/20 bas_altin 1634 dalga 15,4,13,4,5,10,13,15,14,4,10,10,4,10,11,15,10,10,15,10
+bolum 31 orta {"harita_stage15_donus":{"can":0.65,"aralik":1.35,"altin":1.279}} gecen 1/10 bas_altin 1674 dalga 15,4,12,4,4,14,13,15,14,4
+bolum 31 orta {"harita_stage15_donus":{"can":0.65,"aralik":1.35,"altin":1.279}} gecen 3/20 bas_altin 1674 dalga 15,4,12,4,4,14,13,15,14,4,10,10,4,10,11,15,10,10,15,10
+bolum 31 orta {"harita_stage15_donus":{"can":0.65,"aralik":1.35,"altin":1.3479}} gecen 2/10 bas_altin 1754 dalga 15,4,13,4,15,10,13,15,14,4
+bolum 31 orta {"harita_stage15_donus":{"can":0.65,"aralik":1.35,"altin":1.3479}} gecen 4/20 bas_altin 1754 dalga 15,4,13,4,4,10,13,15,15,4,10,10,4,10,10,15,10,10,15,10
+bolum 31 orta {"harita_stage15_donus":{"can":0.65,"aralik":1.35,"altin":1.4859}} gecen 2/10 bas_altin 1914 dalga 15,4,13,4,14,10,13,15,15,4
+bolum 31 orta {"harita_stage15_donus":{"can":0.65,"aralik":1.35,"altin":1.4859}} gecen 4/20 bas_altin 1914 dalga 15,4,12,4,15,10,13,15,15,4,10,10,10,10,10,15,10,10,15,10
+bolum 31 orta {"harita_stage15_donus":{"can":0.65,"aralik":1.35,"altin":1.7617}} gecen 3/10 bas_altin 2234 dalga 15,4,13,15,15,10,13,15,15,4
+bolum 31 orta {"harita_stage15_donus":{"can":0.65,"aralik":1.35,"altin":1.7617}} gecen 4/20 bas_altin 2234 dalga 15,4,13,15,15,10,13,15,15,4,10,10,10,10,11,15,10,10,15,10

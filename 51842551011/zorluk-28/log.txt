@@ -1,0 +1,11 @@
+== bolum 28 harita_stage14_donus surum 41b9ad8 taban 1110 carpan 1.06 bant 6-12/20 ek {"can": 0.65, "aralik": 1.35}
+bolum 28 usta {"harita_stage14_donus":{"can":0.65,"aralik":1.35,"altin":1.06}} gecen 3/3 bas_altin 1552 dalga 14,14,14
+bolum 28 orta {"harita_stage14_donus":{"can":0.65,"aralik":1.35,"altin":1.06}} gecen 1/10 bas_altin 1307 dalga 14,14,10,10,5,5,10,8,9,5
+bolum 28 orta {"harita_stage14_donus":{"can":0.65,"aralik":1.35,"altin":1.06}} gecen 4/20 bas_altin 1307 dalga 14,14,10,10,5,5,10,8,9,5,10,14,5,4,14,4,10,4,14,10
+bolum 28 orta {"harita_stage14_donus":{"can":0.65,"aralik":1.35,"altin":1.096}} gecen 1/10 bas_altin 1347 dalga 14,12,12,10,5,4,10,8,4,5
+bolum 28 orta {"harita_stage14_donus":{"can":0.65,"aralik":1.35,"altin":1.096}} gecen 4/20 bas_altin 1347 dalga 14,12,12,10,5,4,10,8,8,4,12,14,3,6,14,4,4,4,14,10
+bolum 28 orta {"harita_stage14_donus":{"can":0.65,"aralik":1.35,"altin":1.1321}} gecen 2/10 bas_altin 1387 dalga 14,12,11,10,5,5,14,9,9,5
+bolum 28 orta {"harita_stage14_donus":{"can":0.65,"aralik":1.35,"altin":1.1321}} gecen 4/20 bas_altin 1387 dalga 14,12,11,10,5,5,10,10,9,5,10,14,5,5,14,4,10,4,14,10
+bolum 28 orta {"harita_stage14_donus":{"can":0.65,"aralik":1.35,"altin":1.2041}} gecen 1/10 bas_altin 1467 dalga 14,12,12,10,5,5,10,9,8,5
+bolum 28 orta {"harita_stage14_donus":{"can":0.65,"aralik":1.35,"altin":1.2041}} gecen 4/20 bas_altin 1467 dalga 14,12,12,10,5,9,10,8,8,5,9,14,4,4,14,4,10,3,14,10
+bolum 28 orta {"harita_stage14_donus":{"can":0.65,"aralik":1.35,"altin":1.3483}} gecen 2/10 bas_altin 1627 dalga 14,12,14,10,11,5,10,8,9,5

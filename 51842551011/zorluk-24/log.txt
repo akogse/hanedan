@@ -1,0 +1,6 @@
+== bolum 24 harita_stage12_donus surum 41b9ad8 taban 880 carpan 1.0 bant 6-12/20 ek {"can": 0.75, "aralik": 1.25}
+bolum 24 usta {"harita_stage12_donus":{"can":0.75,"aralik":1.25,"altin":1.0}} gecen 3/3 bas_altin 1200 dalga 12,12,12
+bolum 24 orta {"harita_stage12_donus":{"can":0.75,"aralik":1.25,"altin":1.0}} gecen 2/10 bas_altin 960 dalga 4,8,4,5,4,8,8,4,12,12
+bolum 24 orta {"harita_stage12_donus":{"can":0.75,"aralik":1.25,"altin":1.0}} gecen 6/20 bas_altin 960 dalga 4,8,4,5,4,8,8,4,12,12,4,4,12,12,12,10,4,4,8,12
+bolum 24 ONERI {"harita_stage12_donus": {"can": 0.75, "aralik": 1.25, "altin": 1.0}} orta 6/20 
+BITTI

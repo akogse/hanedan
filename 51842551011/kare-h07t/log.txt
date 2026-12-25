@@ -1,0 +1,15 @@
+acik
+13 stage7_tam G 770 20 []
+15 stage7_donus G 761 20 []
+14 stage8_tam G 765 19 []
+16 stage8_donus G 1023 21 []
+acik
+13 stage7_tam G 770 21 []
+15 stage7_donus G 761 19 []
+14 stage8_tam G 676 20 []
+16 stage8_donus G 977 21 []
+acik
+13 stage7_tam G 770 26 []
+15 stage7_donus G 761 23 []
+14 stage8_tam G 780 24 []
+16 stage8_donus G 1023 29 []

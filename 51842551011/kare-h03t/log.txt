@@ -1,0 +1,15 @@
+acik
+5 stage3_tam G 840 23 []
+7 stage3_donus G 1100 22 []
+6 stage4_tam G 840 21 []
+8 stage4_donus G 840 24 []
+acik
+5 stage3_tam G 840 23 []
+7 stage3_donus G 1100 24 []
+6 stage4_tam G 840 21 []
+8 stage4_donus G 840 24 []
+acik
+5 stage3_tam G 840 31 []
+7 stage3_donus G 1100 30 []
+6 stage4_tam G 840 27 []
+8 stage4_donus G 840 30 []

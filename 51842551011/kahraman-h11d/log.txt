@@ -1,0 +1,18 @@
+h11d 844 tamam
+h13t 844 tamam
+h14t 844 tamam
+h11d 667 tamam
+h13t 667 tamam
+h14t 667 tamam
+h11d 932 tamam
+h13t 932 tamam
+h14t 932 tamam
+h11d 1050 tamam
+h13t 1050 tamam
+h14t 1050 tamam
+h11d 1194 tamam
+h13t 1194 tamam
+h14t 1194 tamam
+h11d korundu 1267 673  
+h13t korundu 1614 433  
+h14t korundu 1711 484  

@@ -1,0 +1,6 @@
+== bolum 18 harita_stage10_tam surum 41b9ad8 taban 790 carpan 1.0 bant 10-16/20 ek {"can": 0.98, "aralik": 1.1}
+bolum 18 usta {"harita_stage10_tam":{"can":0.98,"aralik":1.1,"altin":1.0}} gecen 3/3 bas_altin 1290 dalga 9,9,9
+bolum 18 orta {"harita_stage10_tam":{"can":0.98,"aralik":1.1,"altin":1.0}} gecen 8/10 bas_altin 830 dalga 9,9,3,9,9,9,9,9,9,4
+bolum 18 orta {"harita_stage10_tam":{"can":0.98,"aralik":1.1,"altin":1.0}} gecen 15/20 bas_altin 830 dalga 9,9,3,9,9,9,9,9,9,4,9,9,3,3,9,9,9,9,3,9
+bolum 18 ONERI {"harita_stage10_tam": {"can": 0.98, "aralik": 1.1, "altin": 1.0}} orta 15/20 
+BITTI

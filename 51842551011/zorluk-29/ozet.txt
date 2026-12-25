@@ -1,0 +1,6 @@
+== bolum 29 harita_stage15_tam surum 41b9ad8 taban 1060 carpan 1.0 bant 6-12/20 ek {"can": 0.75, "aralik": 1.25}
+bolum 29 usta {"harita_stage15_tam":{"can":0.75,"aralik":1.25,"altin":1.0}} gecen 3/3 bas_altin 1430 dalga 14,14,14
+bolum 29 orta {"harita_stage15_tam":{"can":0.75,"aralik":1.25,"altin":1.0}} gecen 7/10 bas_altin 1190 dalga 14,7,14,13,14,14,14,14,14,13
+bolum 29 orta {"harita_stage15_tam":{"can":0.75,"aralik":1.25,"altin":1.0}} gecen 12/20 bas_altin 1190 dalga 14,7,14,13,14,14,14,14,14,13,14,14,13,9,13,14,14,14,14,14
+bolum 29 ONERI {"harita_stage15_tam": {"can": 0.75, "aralik": 1.25, "altin": 1.0}} orta 12/20 
+BITTI

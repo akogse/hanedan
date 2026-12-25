@@ -1,0 +1,12 @@
+h04d 844 tamam
+h08d 844 tamam
+h04d 667 tamam
+h08d 667 tamam
+h04d 932 tamam
+h08d 932 tamam
+h04d 1050 tamam
+h08d 1050 tamam
+h04d 1194 tamam
+h08d 1194 tamam
+h04d korundu 1988 437  
+h08d secildi 1328 600 eski kusur: {'667': ['halka yolda 55'], '844': ['halka yolda 55'], '932': ['halka yolda 55'], '1050': ['halka yolda 55'], '1194': ['halka yolda 55']}
