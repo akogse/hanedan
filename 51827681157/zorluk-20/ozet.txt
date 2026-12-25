@@ -1,0 +1,15 @@
+== bolum 20 harita_stage10_donus surum 1cbfe17 taban 850 carpan 1.0 bant 10-16/20 ek {"can": 0.9, "aralik": 1.25}
+bolum 20 usta {"harita_stage10_donus":{"can":0.9,"aralik":1.25,"altin":1.0}} gecen 3/3 bas_altin 1365 dalga 10,10,10
+bolum 20 orta {"harita_stage10_donus":{"can":0.9,"aralik":1.25,"altin":1.0}} gecen 4/10 bas_altin 890 dalga 4,10,3,3,10,4,10,4,4,10
+bolum 20 orta {"harita_stage10_donus":{"can":0.9,"aralik":1.25,"altin":1.0}} gecen 9/20 bas_altin 890 dalga 4,10,3,3,10,10,10,4,4,10,6,10,4,9,4,4,10,10,9,10
+bolum 20 orta {"harita_stage10_donus":{"can":0.9,"aralik":1.25,"altin":1.0471}} gecen 3/10 bas_altin 930 dalga 5,10,5,4,4,4,10,4,4,10
+bolum 20 orta {"harita_stage10_donus":{"can":0.9,"aralik":1.25,"altin":1.0471}} gecen 8/20 bas_altin 930 dalga 5,10,5,4,4,4,10,4,4,10,3,10,4,10,4,4,10,10,4,10
+bolum 20 orta {"harita_stage10_donus":{"can":0.9,"aralik":1.25,"altin":1.0941}} gecen 6/10 bas_altin 970 dalga 10,10,4,4,10,4,10,10,4,10
+bolum 20 orta {"harita_stage10_donus":{"can":0.9,"aralik":1.25,"altin":1.0941}} gecen 11/20 bas_altin 970 dalga 10,10,4,4,10,4,10,10,4,10,4,10,4,5,4,4,10,10,10,10
+bolum 20 orta {"harita_stage10_donus":{"can":0.9,"aralik":1.25,"altin":1.0706}} gecen 5/10 bas_altin 950 dalga 10,10,7,4,10,4,10,4,4,10
+bolum 20 orta {"harita_stage10_donus":{"can":0.9,"aralik":1.25,"altin":1.0706}} gecen 8/20 bas_altin 950 dalga 10,10,7,4,10,4,10,4,4,10,4,10,4,4,4,4,10,4,4,10
+bolum 20 orta {"harita_stage10_donus":{"can":0.9,"aralik":1.25,"altin":1.0824}} gecen 5/10 bas_altin 960 dalga 10,10,7,4,10,4,10,4,4,10
+bolum 20 orta {"harita_stage10_donus":{"can":0.9,"aralik":1.25,"altin":1.0824}} gecen 9/20 bas_altin 960 dalga 10,10,7,4,10,4,10,4,4,10,4,10,4,9,4,4,10,10,4,10
+bolum 20 ONERI {"harita_stage10_donus": {"can": 0.9, "aralik": 1.25, "altin": 1.0941}} orta 11/20 
+bolum 20 usta {"harita_stage10_donus":{"can":0.9,"aralik":1.25,"altin":1.0941}} gecen 3/3 bas_altin 1476 dalga 10,10,10
+BITTI

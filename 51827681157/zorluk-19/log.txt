@@ -1,0 +1,27 @@
+== bolum 19 harita_stage9_donus surum 1cbfe17 taban 870 carpan 1.0 bant 10-16/20 ek {"can": 0.9, "aralik": 1.25}
+bolum 19 usta {"harita_stage9_donus":{"can":0.9,"aralik":1.25,"altin":1.0}} gecen 3/3 bas_altin 1390 dalga 10,10,10
+bolum 19 orta {"harita_stage9_donus":{"can":0.9,"aralik":1.25,"altin":1.0}} gecen 3/10 bas_altin 910 dalga 6,4,4,10,10,10,4,4,4,4
+bolum 19 orta {"harita_stage9_donus":{"can":0.9,"aralik":1.25,"altin":1.0}} gecen 6/20 bas_altin 910 dalga 6,4,4,10,10,10,4,4,4,10,4,10,4,2,10,4,4,5,4,4
+bolum 19 orta {"harita_stage9_donus":{"can":0.9,"aralik":1.25,"altin":1.046}} gecen 2/10 bas_altin 950 dalga 6,4,4,10,10,5,4,4,2,4
+bolum 19 orta {"harita_stage9_donus":{"can":0.9,"aralik":1.25,"altin":1.092}} gecen 3/10 bas_altin 990 dalga 6,4,4,10,10,10,4,4,4,4
+bolum 19 orta {"harita_stage9_donus":{"can":0.9,"aralik":1.25,"altin":1.092}} gecen 8/20 bas_altin 990 dalga 6,4,10,10,10,10,4,10,2,10,4,10,6,4,10,4,6,5,4,4
+bolum 19 orta {"harita_stage9_donus":{"can":0.9,"aralik":1.25,"altin":1.1839}} gecen 5/10 bas_altin 1070 dalga 6,4,10,10,10,10,4,10,4,4
+bolum 19 orta {"harita_stage9_donus":{"can":0.9,"aralik":1.25,"altin":1.1839}} gecen 6/20 bas_altin 1070 dalga 6,10,10,10,4,5,4,4,4,10,6,10,4,4,10,4,4,4,4,4
+bolum 19 orta {"harita_stage9_donus":{"can":0.9,"aralik":1.25,"altin":1.3678}} gecen 4/10 bas_altin 1230 dalga 10,6,10,10,4,5,4,10,4,4
+bolum 19 orta {"harita_stage9_donus":{"can":0.9,"aralik":1.25,"altin":1.3678}} gecen 10/20 bas_altin 1230 dalga 10,10,10,10,10,10,4,10,4,10,6,10,4,4,10,6,4,5,4,4
+bolum 19 orta {"harita_stage9_donus":{"can":0.9,"aralik":1.25,"altin":1.2759}} gecen 4/10 bas_altin 1150 dalga 10,6,10,10,4,5,4,10,4,4
+Traceback (most recent call last):
+  File "/home/runner/work/hanedan/hanedan/araclar/zorluk_olc.py", line 179, in <module>
+    main()
+  File "/home/runner/work/hanedan/hanedan/araclar/zorluk_olc.py", line 173, in main
+    olc(n)
+  File "/home/runner/work/hanedan/hanedan/araclar/zorluk_olc.py", line 160, in olc
+    if yeter(m):
+       ^^^^^^^^
+  File "/home/runner/work/hanedan/hanedan/araclar/zorluk_olc.py", line 144, in yeter
+    sonuc[k] = kos(n, 'orta', 20, ov(k))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/hanedan/hanedan/araclar/zorluk_olc.py", line 126, in kos
+    assert len(d) == n and not any('hata' in x for x in d) and 'hata 0 ' in son, 'gecersiz kosu: ' + son[-300:]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: gecersiz kosu: d5 HATA #1: Cannot read properties of null (reading 'glTexture') | TypeError: Cannot read properties of null (reading 'glTexture') | at initialize.get [as glTexture] (index.html:132:1044652) | at initialize.batchSprite (index.html:132:878968) | at t.exports [as renderWebGL] (index.html:132:364498)"]

@@ -1,0 +1,18 @@
+== bolum 28 harita_stage14_donus surum 1cbfe17 taban 1110 carpan 1.06 bant 6-12/20 ek {"can": 0.85, "aralik": 1.25}
+bolum 28 usta {"harita_stage14_donus":{"can":0.85,"aralik":1.25,"altin":1.06}} gecen 3/3 bas_altin 1552 dalga 14,14,14
+bolum 28 orta {"harita_stage14_donus":{"can":0.85,"aralik":1.25,"altin":1.06}} gecen 1/10 bas_altin 1307 dalga 14,5,10,4,3,5,10,3,4,3
+bolum 28 orta {"harita_stage14_donus":{"can":0.85,"aralik":1.25,"altin":1.06}} gecen 2/20 bas_altin 1307 dalga 14,5,10,4,3,5,10,3,4,3,4,14,3,4,8,3,4,3,5,4
+bolum 28 orta {"harita_stage14_donus":{"can":0.85,"aralik":1.25,"altin":1.096}} gecen 1/10 bas_altin 1347 dalga 14,5,10,9,3,4,10,3,5,3
+bolum 28 orta {"harita_stage14_donus":{"can":0.85,"aralik":1.25,"altin":1.096}} gecen 2/20 bas_altin 1347 dalga 14,5,10,9,3,4,10,3,4,3,4,14,3,4,8,3,4,3,5,4
+bolum 28 orta {"harita_stage14_donus":{"can":0.85,"aralik":1.25,"altin":1.1321}} gecen 1/10 bas_altin 1387 dalga 14,5,10,10,3,5,10,4,4,3
+bolum 28 orta {"harita_stage14_donus":{"can":0.85,"aralik":1.25,"altin":1.1321}} gecen 2/20 bas_altin 1387 dalga 14,5,10,10,3,4,4,3,4,3,4,14,3,4,8,3,4,4,10,4
+bolum 28 orta {"harita_stage14_donus":{"can":0.85,"aralik":1.25,"altin":1.2041}} gecen 0/10 bas_altin 1467 dalga 12,5,10,10,2,4,10,4,4,4
+bolum 28 orta {"harita_stage14_donus":{"can":0.85,"aralik":1.25,"altin":1.3483}} gecen 1/10 bas_altin 1627 dalga 14,5,10,10,3,5,10,4,8,3
+bolum 28 orta {"harita_stage14_donus":{"can":0.85,"aralik":1.25,"altin":1.3483}} gecen 1/20 bas_altin 1627 dalga 14,5,10,10,3,5,10,4,8,3,8,12,4,4,9,4,4,4,10,4
+bolum 28 orta {"harita_stage14_donus":{"can":0.85,"aralik":1.25,"altin":1.6366}} gecen 0/10 bas_altin 1947 dalga 14,5,10,4,4,5,10,5,9,4
+bolum 28 orta {"harita_stage14_donus":{"can":0.85,"aralik":1.25,"altin":2.2132}} gecen 1/10 bas_altin 2587 dalga 14,12,10,10,5,9,10,9,9,5
+bolum 28 orta {"harita_stage14_donus":{"can":0.85,"aralik":1.25,"altin":2.2132}} gecen 1/20 bas_altin 2587 dalga 14,12,10,10,5,9,10,9,9,5,8,12,5,8,11,4,9,5,11,4
+bolum 28 orta {"harita_stage14_donus":{"can":0.85,"aralik":1.25,"altin":2.9969}} gecen 1/10 bas_altin 3457 dalga 14,12,10,10,9,10,10,9,9,8
+bolum 28 orta {"harita_stage14_donus":{"can":0.85,"aralik":1.25,"altin":2.9969}} gecen 1/20 bas_altin 3457 dalga 14,12,10,10,9,10,10,9,9,8,9,12,9,8,11,9,10,8,10,4
+bolum 28 BANT BULUNAMADI (carpan 3 siniri)
+BITTI

@@ -1,0 +1,6 @@
+== bolum 21 harita_stage11_tam surum 1cbfe17 taban 810 carpan 1.0 bant 6-12/20 ek {"can": 0.85, "aralik": 1.25}
+bolum 21 usta {"harita_stage11_tam":{"can":0.85,"aralik":1.25,"altin":1.0}} gecen 3/3 bas_altin 1090 dalga 10,10,10
+bolum 21 orta {"harita_stage11_tam":{"can":0.85,"aralik":1.25,"altin":1.0}} gecen 10/10 bas_altin 850 dalga 10,10,10,10,10,10,10,10,10,10
+bolum 21 orta {"harita_stage11_tam":{"can":0.85,"aralik":1.25,"altin":1.0}} gecen 20/20 bas_altin 850 dalga 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
+bolum 21 ONERI {"harita_stage11_tam": {"can": 0.85, "aralik": 1.25, "altin": 1.0}} orta 20/20 BANDIN USTUNDE
+BITTI

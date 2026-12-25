@@ -1,0 +1,18 @@
+h06t 844 tamam
+h06d 844 tamam
+h10t 844 tamam
+h06t 667 tamam
+h06d 667 tamam
+h10t 667 tamam
+h06t 932 tamam
+h06d 932 tamam
+h10t 932 tamam
+h06t 1050 tamam
+h06d 1050 tamam
+h10t 1050 tamam
+h06t 1194 tamam
+h06d 1194 tamam
+h10t 1194 tamam
+h06d secildi 1983 644 eski kusur: {'1050': ['halka kalede %1']}
+h06t korundu 2008 562  
+h10t korundu 1740 603  

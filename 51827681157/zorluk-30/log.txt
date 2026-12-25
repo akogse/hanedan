@@ -1,0 +1,14 @@
+== bolum 30 harita_stage16_tam surum 1cbfe17 taban 1020 carpan 1.0 bant 6-12/20 ek {"can": 0.85, "aralik": 1.25}
+bolum 30 usta {"harita_stage16_tam":{"can":0.85,"aralik":1.25,"altin":1.0}} gecen 3/3 bas_altin 1450 dalga 15,15,15
+bolum 30 orta {"harita_stage16_tam":{"can":0.85,"aralik":1.25,"altin":1.0}} gecen 0/10 bas_altin 1210 dalga 4,3,4,3,4,4,3,3,3,3
+bolum 30 orta {"harita_stage16_tam":{"can":0.85,"aralik":1.25,"altin":1.0392}} gecen 0/10 bas_altin 1250 dalga 4,3,4,4,4,4,3,3,3,3
+bolum 30 orta {"harita_stage16_tam":{"can":0.85,"aralik":1.25,"altin":1.0784}} gecen 0/10 bas_altin 1290 dalga 4,3,4,4,4,4,3,3,3,3
+bolum 30 orta {"harita_stage16_tam":{"can":0.85,"aralik":1.25,"altin":1.1569}} gecen 0/10 bas_altin 1370 dalga 4,4,4,3,4,4,4,3,3,4
+bolum 30 orta {"harita_stage16_tam":{"can":0.85,"aralik":1.25,"altin":1.3137}} gecen 0/10 bas_altin 1530 dalga 4,4,4,4,4,4,4,3,3,3
+bolum 30 orta {"harita_stage16_tam":{"can":0.85,"aralik":1.25,"altin":1.6275}} gecen 0/10 bas_altin 1850 dalga 4,6,9,4,4,4,4,3,3,4
+bolum 30 orta {"harita_stage16_tam":{"can":0.85,"aralik":1.25,"altin":2.2549}} gecen 1/10 bas_altin 2490 dalga 9,9,9,4,15,4,9,4,4,7
+bolum 30 orta {"harita_stage16_tam":{"can":0.85,"aralik":1.25,"altin":2.2549}} gecen 1/20 bas_altin 2490 dalga 9,9,9,4,15,4,9,4,4,7,9,15,4,12,9,9,9,4,9,9
+bolum 30 orta {"harita_stage16_tam":{"can":0.85,"aralik":1.25,"altin":3.0}} gecen 1/10 bas_altin 3250 dalga 9,9,9,14,15,12,9,9,4,9
+bolum 30 orta {"harita_stage16_tam":{"can":0.85,"aralik":1.25,"altin":3.0}} gecen 2/20 bas_altin 3250 dalga 9,9,9,14,15,12,9,9,4,9,9,15,9,12,9,9,9,15,12,9
+bolum 30 BANT BULUNAMADI (carpan 3 ustu yazilmaz)
+BITTI

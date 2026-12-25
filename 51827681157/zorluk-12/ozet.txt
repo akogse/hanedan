@@ -1,0 +1,12 @@
+== bolum 12 harita_stage6_donus surum 1cbfe17 taban 610 carpan 1.0 bant 10-16/20 ek {"can": 0.9, "aralik": 1.25}
+bolum 12 usta {"harita_stage6_donus":{"can":0.9,"aralik":1.25,"altin":1.0}} gecen 3/3 bas_altin 885 dalga 9,9,9
+bolum 12 orta {"harita_stage6_donus":{"can":0.9,"aralik":1.25,"altin":1.0}} gecen 1/10 bas_altin 675 dalga 4,4,4,9,4,4,4,4,4,4
+bolum 12 orta {"harita_stage6_donus":{"can":0.9,"aralik":1.25,"altin":1.0656}} gecen 5/10 bas_altin 715 dalga 9,4,9,9,9,4,9,4,4,4
+bolum 12 orta {"harita_stage6_donus":{"can":0.9,"aralik":1.25,"altin":1.0656}} gecen 10/20 bas_altin 715 dalga 9,4,9,9,9,4,9,4,4,4,9,9,4,4,9,4,9,4,9,4
+bolum 12 orta {"harita_stage6_donus":{"can":0.9,"aralik":1.25,"altin":1.0328}} gecen 5/10 bas_altin 695 dalga 4,4,9,9,9,4,9,4,4,9
+bolum 12 orta {"harita_stage6_donus":{"can":0.9,"aralik":1.25,"altin":1.0328}} gecen 10/20 bas_altin 695 dalga 4,4,9,9,9,4,9,4,4,9,9,9,4,4,9,4,9,4,9,4
+bolum 12 orta {"harita_stage6_donus":{"can":0.9,"aralik":1.25,"altin":1.0164}} gecen 3/10 bas_altin 685 dalga 4,4,4,9,9,4,9,4,4,4
+bolum 12 orta {"harita_stage6_donus":{"can":0.9,"aralik":1.25,"altin":1.0164}} gecen 8/20 bas_altin 685 dalga 4,4,4,9,9,4,9,4,4,4,9,9,4,4,9,4,9,4,9,4
+bolum 12 ONERI {"harita_stage6_donus": {"can": 0.9, "aralik": 1.25, "altin": 1.0328}} orta 10/20 
+bolum 12 usta {"harita_stage6_donus":{"can":0.9,"aralik":1.25,"altin":1.0328}} gecen 3/3 bas_altin 907 dalga 9,9,9
+BITTI

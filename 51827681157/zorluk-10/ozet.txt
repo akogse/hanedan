@@ -1,0 +1,12 @@
+== bolum 10 harita_stage6_tam surum 1cbfe17 taban 460 carpan 1.0 bant 14-18/20 ek {"can": 0.9, "aralik": 1.25}
+bolum 10 usta {"harita_stage6_tam":{"can":0.9,"aralik":1.25,"altin":1.0}} gecen 3/3 bas_altin 735 dalga 8,8,8
+bolum 10 orta {"harita_stage6_tam":{"can":0.9,"aralik":1.25,"altin":1.0}} gecen 0/10 bas_altin 525 dalga 3,3,3,3,6,6,3,3,3,6
+bolum 10 orta {"harita_stage6_tam":{"can":0.9,"aralik":1.25,"altin":1.087}} gecen 0/10 bas_altin 565 dalga 3,3,3,3,6,6,6,3,3,6
+bolum 10 orta {"harita_stage6_tam":{"can":0.9,"aralik":1.25,"altin":1.1739}} gecen 0/10 bas_altin 605 dalga 3,3,3,3,6,6,3,3,6,6
+bolum 10 orta {"harita_stage6_tam":{"can":0.9,"aralik":1.25,"altin":1.3478}} gecen 0/10 bas_altin 685 dalga 3,3,3,3,7,6,3,3,5,8
+bolum 10 orta {"harita_stage6_tam":{"can":0.9,"aralik":1.25,"altin":1.6957}} gecen 1/10 bas_altin 845 dalga 6,3,3,3,8,6,6,6,6,8
+bolum 10 orta {"harita_stage6_tam":{"can":0.9,"aralik":1.25,"altin":2.3913}} gecen 2/10 bas_altin 1165 dalga 6,8,8,6,8,8,6,8,8,8
+bolum 10 orta {"harita_stage6_tam":{"can":0.9,"aralik":1.25,"altin":3.0}} gecen 6/10 bas_altin 1445 dalga 8,8,8,6,8,8,8,8,8,8
+bolum 10 orta {"harita_stage6_tam":{"can":0.9,"aralik":1.25,"altin":3.0}} gecen 11/20 bas_altin 1445 dalga 8,8,8,6,8,8,8,8,8,8,8,6,8,8,8,8,8,6,8,8
+bolum 10 BANT BULUNAMADI (carpan 3 ustu yazilmaz)
+BITTI

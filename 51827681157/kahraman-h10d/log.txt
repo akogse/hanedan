@@ -1,0 +1,18 @@
+h10d 844 tamam
+h11t 844 tamam
+h12d 844 tamam
+h10d 667 tamam
+h11t 667 tamam
+h12d 667 tamam
+h10d 932 tamam
+h11t 932 tamam
+h12d 932 tamam
+h10d 1050 tamam
+h11t 1050 tamam
+h12d 1050 tamam
+h10d 1194 tamam
+h11t 1194 tamam
+h12d 1194 tamam
+h10d secildi 1768 684 eski kusur: {'932': ['halka kalede %2']}
+h11t secildi 1728 555 eski kusur: {'667': ['halka kalede %7'], '844': ['halka kalede %5'], '932': ['halka kalede %6'], '1050': ['halka kalede %6'], '1194': ['halka kalede %7']}
+h12d korundu 1833 744  
