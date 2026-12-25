@@ -1,0 +1,23 @@
+== bolum 26 harita_stage14_tam surum db31702 taban 1020 carpan 1.0 bant 6-12/20 ek {}
+bolum 26 usta {} gecen 3/3 bas_altin 1390 dalga 13,13,13
+bolum 26 orta {} gecen 2/10 bas_altin 1240 dalga 13,4,4,4,4,4,4,4,4,13
+bolum 26 orta {} gecen 2/20 bas_altin 1240 dalga 13,4,4,4,4,4,4,4,4,13,4,4,4,4,4,4,4,4,4,4
+bolum 26 orta {"harita_stage14_tam":{"altin":1.0392}} gecen 2/10 bas_altin 1284 dalga 13,4,4,4,4,4,4,4,4,13
+bolum 26 orta {"harita_stage14_tam":{"altin":1.0392}} gecen 2/20 bas_altin 1284 dalga 13,4,4,4,4,4,4,4,4,13,6,4,13,4,4,4,4,4,4,4
+bolum 26 orta {"harita_stage14_tam":{"altin":1.0784}} gecen 2/10 bas_altin 1327 dalga 13,4,4,4,4,4,4,4,4,13
+bolum 26 orta {"harita_stage14_tam":{"altin":1.0784}} gecen 4/20 bas_altin 1327 dalga 13,4,4,4,4,4,4,4,4,13,4,4,13,4,4,4,4,4,13,4
+bolum 26 orta {"harita_stage14_tam":{"altin":1.1569}} gecen 3/10 bas_altin 1414 dalga 13,4,4,13,4,9,4,4,4,13
+bolum 26 orta {"harita_stage14_tam":{"altin":1.1569}} gecen 4/20 bas_altin 1414 dalga 13,4,4,13,4,9,4,4,4,13,4,4,6,4,4,4,4,4,13,4
+bolum 26 orta {"harita_stage14_tam":{"altin":1.3137}} gecen 4/10 bas_altin 1588 dalga 13,4,4,13,4,9,4,13,4,13
+bolum 26 orta {"harita_stage14_tam":{"altin":1.3137}} gecen 6/20 bas_altin 1588 dalga 13,4,4,13,4,9,4,13,4,13,12,4,13,4,4,4,4,4,13,4
+bolum 26 orta {"harita_stage14_tam":{"altin":1.2353}} gecen 4/10 bas_altin 1501 dalga 13,4,4,13,4,4,4,13,4,13
+bolum 26 orta {"harita_stage14_tam":{"altin":1.2353}} gecen 5/20 bas_altin 1501 dalga 13,4,4,13,4,4,4,13,4,13,4,4,4,4,4,4,4,4,13,4
+bolum 26 orta {"harita_stage14_tam":{"altin":1.2745}} gecen 4/10 bas_altin 1545 dalga 13,4,4,13,4,9,4,13,4,13
+bolum 26 orta {"harita_stage14_tam":{"altin":1.2745}} gecen 5/20 bas_altin 1545 dalga 13,4,4,13,4,9,4,13,4,13,6,4,13,4,4,4,4,4,4,4
+bolum 26 orta {"harita_stage14_tam":{"altin":1.2941}} gecen 4/10 bas_altin 1566 dalga 13,4,4,13,4,4,4,13,4,13
+bolum 26 orta {"harita_stage14_tam":{"altin":1.2941}} gecen 5/20 bas_altin 1566 dalga 13,4,4,13,4,4,4,13,4,13,6,4,13,4,4,4,4,4,4,4
+bolum 26 orta {"harita_stage14_tam":{"altin":1.3039}} gecen 4/10 bas_altin 1577 dalga 13,4,4,13,4,9,4,13,4,13
+bolum 26 orta {"harita_stage14_tam":{"altin":1.3039}} gecen 6/20 bas_altin 1577 dalga 13,4,4,13,4,9,4,13,4,13,6,4,13,4,4,4,4,4,13,4
+bolum 26 ONERI {"harita_stage14_tam": {"altin": 1.3039}} orta 6/20 
+bolum 26 usta {"harita_stage14_tam":{"altin":1.3039}} gecen 3/3 bas_altin 1727 dalga 13,13,13
+BITTI

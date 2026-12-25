@@ -1,0 +1,21 @@
+== bolum 7 harita_stage3_donus surum db31702 taban 430 carpan 1.0 bant 14-18/20 ek {}
+bolum 7 usta {} gecen 3/3 bas_altin 680 dalga 6,6,6
+bolum 7 orta {} gecen 1/10 bas_altin 500 dalga 5,4,6,6,3,6,6,4,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":1.093}} gecen 1/10 bas_altin 543 dalga 5,4,6,6,3,6,6,5,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":1.186}} gecen 2/10 bas_altin 586 dalga 5,5,6,5,3,6,6,5,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":1.3721}} gecen 1/10 bas_altin 671 dalga 6,4,6,6,3,6,6,4,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":1.7442}} gecen 2/10 bas_altin 842 dalga 6,5,6,6,3,6,6,5,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":2.4884}} gecen 4/10 bas_altin 1185 dalga 6,6,6,6,4,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":3.0}} gecen 7/10 bas_altin 1420 dalga 6,6,6,6,6,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":3.0}} gecen 14/20 bas_altin 1420 dalga 6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":2.7442}} gecen 7/10 bas_altin 1302 dalga 6,5,6,6,4,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":2.7442}} gecen 14/20 bas_altin 1302 dalga 6,5,6,6,4,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":2.6047}} gecen 5/10 bas_altin 1238 dalga 5,6,6,6,4,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":2.6047}} gecen 11/20 bas_altin 1238 dalga 5,6,6,6,4,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":2.6744}} gecen 6/10 bas_altin 1270 dalga 6,5,6,6,4,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":2.6744}} gecen 10/20 bas_altin 1270 dalga 6,5,6,6,4,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":2.6977}} gecen 7/10 bas_altin 1281 dalga 5,6,6,6,4,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":2.6977}} gecen 14/20 bas_altin 1281 dalga 5,6,6,6,4,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
+bolum 7 ONERI {"harita_stage3_donus": {"altin": 2.6977}} orta 14/20 
+bolum 7 usta {"harita_stage3_donus":{"altin":2.6977}} gecen 3/3 bas_altin 1512 dalga 6,6,6
+BITTI

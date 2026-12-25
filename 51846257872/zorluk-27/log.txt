@@ -1,0 +1,12 @@
+== bolum 27 harita_stage13_donus surum db31702 taban 950 carpan 1.15 bant 6-12/20 ek {}
+bolum 27 usta {} gecen 3/3 bas_altin 1476 dalga 13,13,13
+bolum 27 orta {} gecen 0/10 bas_altin 1326 dalga 10,3,11,10,10,10,10,11,10,10
+bolum 27 orta {"harita_stage13_donus":{"altin":1.1921}} gecen 0/10 bas_altin 1370 dalga 10,3,11,10,10,10,10,10,10,10
+bolum 27 orta {"harita_stage13_donus":{"altin":1.2342}} gecen 0/10 bas_altin 1414 dalga 10,10,11,9,10,10,10,11,10,10
+bolum 27 orta {"harita_stage13_donus":{"altin":1.3184}} gecen 0/10 bas_altin 1501 dalga 11,10,11,10,10,10,11,11,10,10
+bolum 27 orta {"harita_stage13_donus":{"altin":1.4868}} gecen 0/10 bas_altin 1676 dalga 10,3,11,10,10,10,10,10,10,10
+bolum 27 orta {"harita_stage13_donus":{"altin":1.8237}} gecen 0/10 bas_altin 2027 dalga 10,3,11,10,10,10,10,10,10,10
+bolum 27 orta {"harita_stage13_donus":{"altin":2.4974}} gecen 0/10 bas_altin 2727 dalga 10,3,11,10,10,10,10,10,10,10
+bolum 27 orta {"harita_stage13_donus":{"altin":2.9921}} gecen 0/10 bas_altin 3242 dalga 10,10,11,10,10,10,10,10,10,10
+bolum 27 BANT BULUNAMADI (carpan 3 siniri)
+BITTI

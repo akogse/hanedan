@@ -1,0 +1,12 @@
+== bolum 10 harita_stage6_tam surum db31702 taban 460 carpan 1.0 bant 14-18/20 ek {}
+bolum 10 usta {} gecen 3/3 bas_altin 735 dalga 8,8,8
+bolum 10 orta {} gecen 0/10 bas_altin 555 dalga 4,3,4,4,4,6,4,4,4,6
+bolum 10 orta {"harita_stage6_tam":{"altin":1.087}} gecen 0/10 bas_altin 598 dalga 4,4,4,4,6,6,4,4,6,6
+bolum 10 orta {"harita_stage6_tam":{"altin":1.1739}} gecen 0/10 bas_altin 640 dalga 4,4,4,4,6,6,4,4,6,6
+bolum 10 orta {"harita_stage6_tam":{"altin":1.3478}} gecen 0/10 bas_altin 725 dalga 4,4,6,4,6,6,6,4,6,6
+bolum 10 orta {"harita_stage6_tam":{"altin":1.6957}} gecen 1/10 bas_altin 896 dalga 3,6,4,4,6,8,6,6,6,8
+bolum 10 orta {"harita_stage6_tam":{"altin":2.3913}} gecen 3/10 bas_altin 1237 dalga 8,8,8,4,8,8,6,8,6,8
+bolum 10 orta {"harita_stage6_tam":{"altin":3.0}} gecen 7/10 bas_altin 1535 dalga 8,8,8,6,8,8,8,8,8,8
+bolum 10 orta {"harita_stage6_tam":{"altin":3.0}} gecen 13/20 bas_altin 1535 dalga 8,8,8,6,8,8,8,8,8,8,8,8,6,8,8,8,8,6,8,8
+bolum 10 BANT BULUNAMADI (carpan 3 ustu yazilmaz)
+BITTI

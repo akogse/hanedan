@@ -1,0 +1,6 @@
+== bolum 13 harita_stage7_tam surum db31702 taban 620 carpan 1.0 bant 10-16/20 ek {}
+bolum 13 usta {} gecen 3/3 bas_altin 895 dalga 9,9,9
+bolum 13 orta {} gecen 7/10 bas_altin 745 dalga 9,9,9,7,9,9,9,7,9,7
+bolum 13 orta {} gecen 16/20 bas_altin 745 dalga 9,9,9,7,9,9,9,7,9,7,9,9,9,9,9,9,9,9,7,9
+bolum 13 DEGISIKLIK GEREKMEZ {} orta 16/20 
+BITTI

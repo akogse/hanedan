@@ -1,0 +1,26 @@
+== bolum 11 harita_stage5_donus surum db31702 taban 560 carpan 1.0 bant 10-16/20 ek {}
+bolum 11 usta {} gecen 3/3 bas_altin 835 dalga 8,8,8
+bolum 11 orta {} gecen 7/10 bas_altin 655 dalga 4,8,8,8,8,8,8,4,8,5
+bolum 11 orta {} gecen 8/20 bas_altin 655 dalga 4,8,4,8,5,8,4,4,8,5,8,4,4,8,8,4,8,4,5,4
+bolum 11 orta {"harita_stage5_donus":{"altin":1.0714}} gecen 3/10 bas_altin 697 dalga 5,8,4,5,5,8,4,4,8,5
+bolum 11 orta {"harita_stage5_donus":{"altin":1.0714}} gecen 9/20 bas_altin 697 dalga 5,8,4,5,5,8,4,4,8,5,8,4,8,8,8,8,8,5,4,4
+bolum 11 orta {"harita_stage5_donus":{"altin":1.1429}} gecen 7/10 bas_altin 739 dalga 5,8,8,8,8,8,8,4,8,5
+bolum 11 orta {"harita_stage5_donus":{"altin":1.1429}} gecen 12/20 bas_altin 739 dalga 5,8,8,8,8,8,8,4,8,5,8,4,4,8,8,8,8,5,4,4
+bolum 11 orta {"harita_stage5_donus":{"altin":1.1071}} gecen 6/10 bas_altin 718 dalga 5,8,8,8,5,8,8,4,8,5
+bolum 11 orta {"harita_stage5_donus":{"altin":1.1071}} gecen 10/20 bas_altin 718 dalga 5,8,8,8,5,8,8,4,8,5,8,4,4,8,8,4,8,4,4,4
+bolum 11 orta {"harita_stage5_donus":{"altin":1.0893}} gecen 6/10 bas_altin 708 dalga 5,8,8,8,8,4,8,4,8,5
+Traceback (most recent call last):
+  File "/home/runner/work/hanedan/hanedan/araclar/zorluk_olc.py", line 179, in <module>
+    main()
+  File "/home/runner/work/hanedan/hanedan/araclar/zorluk_olc.py", line 173, in main
+    olc(n)
+  File "/home/runner/work/hanedan/hanedan/araclar/zorluk_olc.py", line 160, in olc
+    if yeter(m):
+       ^^^^^^^^
+  File "/home/runner/work/hanedan/hanedan/araclar/zorluk_olc.py", line 144, in yeter
+    sonuc[k] = kos(n, 'orta', 20, ov(k))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/hanedan/hanedan/araclar/zorluk_olc.py", line 126, in kos
+    assert len(d) == n and not any('hata' in x for x in d) and 'hata 0 ' in son, 'gecersiz kosu: ' + son[-300:]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: gecersiz kosu: d3 HATA #1: Cannot read properties of null (reading 'glTexture') | TypeError: Cannot read properties of null (reading 'glTexture') | at initialize.get [as glTexture] (index.html:132:1044652) | at initialize.batchSprite (index.html:132:878968) | at t.exports [as renderWebGL] (index.html:132:364498)"]

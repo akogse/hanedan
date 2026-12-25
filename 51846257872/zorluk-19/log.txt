@@ -1,0 +1,15 @@
+== bolum 19 harita_stage9_donus surum db31702 taban 870 carpan 1.0 bant 10-16/20 ek {}
+bolum 19 usta {} gecen 3/3 bas_altin 1390 dalga 10,10,10
+bolum 19 orta {} gecen 5/10 bas_altin 1156 dalga 6,10,2,10,10,10,4,10,2,4
+bolum 19 orta {} gecen 8/20 bas_altin 1156 dalga 6,10,10,10,10,5,10,10,2,4,4,10,4,4,10,4,4,5,4,4
+bolum 19 orta {"harita_stage9_donus":{"altin":1.046}} gecen 7/10 bas_altin 1207 dalga 6,4,10,10,10,10,10,10,2,10
+bolum 19 orta {"harita_stage9_donus":{"altin":1.046}} gecen 9/20 bas_altin 1207 dalga 6,10,10,10,10,5,4,10,2,10,10,10,4,4,6,6,4,5,5,10
+bolum 19 orta {"harita_stage9_donus":{"altin":1.092}} gecen 6/10 bas_altin 1259 dalga 10,2,2,10,10,10,4,10,2,10
+bolum 19 orta {"harita_stage9_donus":{"altin":1.092}} gecen 12/20 bas_altin 1259 dalga 10,10,10,10,10,10,4,10,2,10,10,10,4,4,6,6,4,10,10,4
+bolum 19 orta {"harita_stage9_donus":{"altin":1.069}} gecen 6/10 bas_altin 1233 dalga 10,4,10,10,10,5,4,10,2,10
+bolum 19 orta {"harita_stage9_donus":{"altin":1.069}} gecen 11/20 bas_altin 1233 dalga 10,10,10,10,10,10,4,10,2,10,10,10,10,5,6,8,4,4,4,4
+bolum 19 orta {"harita_stage9_donus":{"altin":1.0575}} gecen 7/10 bas_altin 1220 dalga 10,2,10,10,10,10,4,10,2,10
+bolum 19 orta {"harita_stage9_donus":{"altin":1.0575}} gecen 9/20 bas_altin 1220 dalga 10,10,10,10,10,10,4,10,2,4,4,10,4,4,6,6,4,10,5,5
+bolum 19 ONERI {"harita_stage9_donus": {"altin": 1.069}} orta 11/20 
+bolum 19 usta {"harita_stage9_donus":{"altin":1.069}} gecen 3/3 bas_altin 1473 dalga 10,10,10
+BITTI

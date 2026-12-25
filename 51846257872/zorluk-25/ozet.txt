@@ -1,0 +1,6 @@
+== bolum 25 harita_stage13_tam surum db31702 taban 960 carpan 1.0 bant 6-12/20 ek {}
+bolum 25 usta {} gecen 3/3 bas_altin 1280 dalga 12,12,12
+bolum 25 orta {} gecen 7/10 bas_altin 1130 dalga 12,12,12,3,12,12,3,12,12,3
+bolum 25 orta {} gecen 14/20 bas_altin 1130 dalga 12,12,12,3,12,12,3,12,12,3,12,12,12,12,12,3,3,12,3,12
+bolum 25 DEGISIKLIK GEREKMEZ {} orta 14/20 BANDIN USTUNDE
+BITTI

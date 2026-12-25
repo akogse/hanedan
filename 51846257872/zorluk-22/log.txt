@@ -1,0 +1,6 @@
+== bolum 22 harita_stage12_tam surum db31702 taban 850 carpan 1.0 bant 6-12/20 ek {}
+bolum 22 usta {} gecen 3/3 bas_altin 1170 dalga 11,11,11
+bolum 22 orta {} gecen 6/10 bas_altin 990 dalga 11,11,6,11,4,11,11,9,11,11
+bolum 22 orta {} gecen 11/20 bas_altin 990 dalga 11,11,6,11,4,11,11,11,11,11,4,9,11,11,4,11,11,11,11,11
+bolum 22 DEGISIKLIK GEREKMEZ {} orta 11/20 
+BITTI

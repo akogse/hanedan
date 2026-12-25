@@ -1,0 +1,6 @@
+== bolum 18 harita_stage10_tam surum db31702 taban 790 carpan 1.0 bant 10-16/20 ek {}
+bolum 18 usta {} gecen 3/3 bas_altin 1290 dalga 9,9,9
+bolum 18 orta {} gecen 10/10 bas_altin 1103 dalga 9,9,9,9,9,9,9,9,9,9
+bolum 18 orta {} gecen 19/20 bas_altin 1103 dalga 9,9,9,9,9,9,9,9,9,9,9,9,3,9,9,9,9,9,9,9
+bolum 18 DEGISIKLIK GEREKMEZ {} orta 19/20 BANDIN USTUNDE
+BITTI

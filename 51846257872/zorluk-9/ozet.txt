@@ -1,0 +1,6 @@
+== bolum 9 harita_stage5_tam surum db31702 taban 470 carpan 1.0 bant 14-18/20 ek {}
+bolum 9 usta {} gecen 3/3 bas_altin 720 dalga 7,7,7
+bolum 9 orta {} gecen 8/10 bas_altin 540 dalga 7,7,7,7,7,7,4,7,3,7
+bolum 9 orta {} gecen 18/20 bas_altin 540 dalga 7,7,7,7,7,7,4,7,3,7,7,7,7,7,7,7,7,7,7,7
+bolum 9 DEGISIKLIK GEREKMEZ {} orta 18/20 
+BITTI

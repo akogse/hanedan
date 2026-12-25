@@ -1,0 +1,27 @@
+== bolum 31 harita_stage15_donus surum db31702 taban 1160 carpan 1.21 bant 6-12/20 ek {}
+bolum 31 usta {} gecen 2/3 bas_altin 1853 dalga 15,14,15
+bolum 31 orta {} gecen 2/10 bas_altin 1703 dalga 15,4,15,4,4,11,13,15,15,4
+bolum 31 orta {} gecen 4/20 bas_altin 1703 dalga 15,4,15,4,4,11,13,15,15,4,11,14,4,11,11,15,14,15,15,12
+bolum 31 orta {"harita_stage15_donus":{"altin":1.2445}} gecen 1/10 bas_altin 1746 dalga 15,4,13,4,5,11,15,14,15,4
+bolum 31 orta {"harita_stage15_donus":{"altin":1.2445}} gecen 2/20 bas_altin 1746 dalga 15,4,13,4,5,11,15,14,15,4,10,13,4,11,12,15,14,14,15,12
+bolum 31 orta {"harita_stage15_donus":{"altin":1.279}} gecen 2/10 bas_altin 1789 dalga 15,4,15,4,12,11,14,15,14,4
+bolum 31 orta {"harita_stage15_donus":{"altin":1.279}} gecen 4/20 bas_altin 1789 dalga 15,4,15,4,12,11,14,15,14,4,11,14,4,11,14,15,15,15,15,12
+bolum 31 orta {"harita_stage15_donus":{"altin":1.3479}} gecen 2/10 bas_altin 1875 dalga 15,4,15,4,15,11,13,15,15,4
+bolum 31 orta {"harita_stage15_donus":{"altin":1.3479}} gecen 3/20 bas_altin 1875 dalga 15,4,15,4,15,11,13,15,15,4,11,13,4,11,11,15,14,14,15,14
+bolum 31 orta {"harita_stage15_donus":{"altin":1.4859}} gecen 3/10 bas_altin 2047 dalga 15,4,15,4,15,11,15,15,15,4
+bolum 31 orta {"harita_stage15_donus":{"altin":1.4859}} gecen 4/20 bas_altin 2047 dalga 15,4,15,4,15,11,15,15,15,4,11,14,4,11,14,15,15,15,15,12
+bolum 31 orta {"harita_stage15_donus":{"altin":1.7617}} gecen 4/10 bas_altin 2392 dalga 15,4,15,15,15,11,13,15,15,4
+bolum 31 orta {"harita_stage15_donus":{"altin":1.7617}} gecen 6/20 bas_altin 2392 dalga 15,4,15,15,15,11,13,15,15,4,11,14,14,11,14,15,15,14,15,11
+bolum 31 orta {"harita_stage15_donus":{"altin":1.6238}} gecen 2/10 bas_altin 2220 dalga 15,4,15,4,11,12,15,14,15,4
+bolum 31 orta {"harita_stage15_donus":{"altin":1.6238}} gecen 3/20 bas_altin 2220 dalga 15,4,15,4,11,12,15,14,15,4,11,14,12,11,14,15,15,15,15,12
+bolum 31 orta {"harita_stage15_donus":{"altin":1.6928}} gecen 1/10 bas_altin 2306 dalga 15,4,15,4,15,12,13,15,14,4
+bolum 31 orta {"harita_stage15_donus":{"altin":1.6928}} gecen 3/20 bas_altin 2306 dalga 15,4,15,4,15,12,13,15,14,4,11,14,14,11,14,15,15,15,15,12
+bolum 31 orta {"harita_stage15_donus":{"altin":1.7272}} gecen 1/10 bas_altin 2349 dalga 15,4,15,4,14,11,15,15,15,4
+bolum 31 orta {"harita_stage15_donus":{"altin":1.7272}} gecen 2/20 bas_altin 2349 dalga 15,4,15,4,14,11,15,15,15,4,11,14,14,10,14,15,14,14,15,12
+bolum 31 orta {"harita_stage15_donus":{"altin":1.7445}} gecen 2/10 bas_altin 2371 dalga 15,4,15,4,15,12,14,15,15,4
+bolum 31 orta {"harita_stage15_donus":{"altin":1.7445}} gecen 4/20 bas_altin 2371 dalga 15,4,15,4,15,12,14,15,15,4,11,14,14,11,14,15,15,15,15,11
+bolum 31 orta {"harita_stage15_donus":{"altin":1.7531}} gecen 2/10 bas_altin 2381 dalga 15,4,15,4,15,11,13,15,14,4
+bolum 31 orta {"harita_stage15_donus":{"altin":1.7531}} gecen 3/20 bas_altin 2381 dalga 15,4,15,4,15,11,13,15,14,4,11,14,14,11,14,15,14,15,15,12
+bolum 31 ONERI {"harita_stage15_donus": {"altin": 1.7617}} orta 6/20 
+bolum 31 usta {"harita_stage15_donus":{"altin":1.7617}} gecen 2/3 bas_altin 2542 dalga 15,14,15
+BITTI
