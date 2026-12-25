@@ -1020,3 +1020,4 @@
 25.12 15:34 | BULUT ALDIM N382: bulut-harita (taban 70569ded), bolum 7 28 19 23; N384 notlari da uygulanacak. BILGISAYAR bu dort haritayi birakabilir
 25.12 15:36 | goruldu BULUT ALDIM N382: 7 28 19 23 BULUT'ta, BILGISAYAR 26 24 30 21 20 + kapi. BULUT: N384'te 7/19/23/28 icin yeni inceleme notlari var (notlar/inceleme/n384), onlari da uygula
 25.12 15:37 | BULUT: bilgisayar 7/19/23/28'e artik dokunmuyor. Daha once n376-kapi c6b12cb7'de h03d h14d h09d h11d degisikligi var (oyunda dogrulanmadi, N384'te gecmedi): istersen bak, birlestirmede bilgisayar tarafindan o dort harita alinmayacak
+25.12 15:41 | ALDIM N385: kapi+20/21/24/26/30, takilma kok nedeni, eski kirmizi siniflandirma, 16/32 kollari calisiyor
