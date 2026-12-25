@@ -1,0 +1,18 @@
+h08d 844 tamam
+h09t 844 tamam
+h09d 844 tamam
+h08d 667 tamam
+h09t 667 tamam
+h09d 667 tamam
+h08d 932 tamam
+h09t 932 tamam
+h09d 932 tamam
+h08d 1050 tamam
+h09t 1050 tamam
+h09d 1050 tamam
+h08d 1194 tamam
+h09t 1194 tamam
+h09d 1194 tamam
+h08d secildi 1288 620 eski kusur: {'667': ['govde yolda %44'], '844': ['govde yolda %44'], '932': ['govde yolda %44'], '1050': ['govde yolda %44'], '1194': ['govde kalede %3', 'cubuk kalede %12', 'govde yolda %44']}
+h09d secildi 1403 833 eski kusur: {'667': ['yuvaya yakin 1.52', 'cubuk kalede %39'], '844': ['yuvaya yakin 1.52', 'cubuk kalede %42'], '932': ['yuvaya yakin 1.52', 'cubuk kalede %43'], '1050': ['yuvaya yakin 1.52', 'cubuk kalede %43']
+h09t secildi -186 810 eski kusur: {'667': ['govde yolda %16'], '844': ['govde yolda %16'], '932': ['govde yolda %16'], '1050': ['govde yolda %16'], '1194': ['govde yolda %16']}

@@ -1,0 +1,61 @@
+{
+ "h10d": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "cubuk kalede %23"
+   ],
+   "1194": [
+    "cubuk kalede %26"
+   ],
+   "667": [
+    "cubuk kalede %24"
+   ],
+   "844": [
+    "cubuk kalede %21"
+   ],
+   "932": [
+    "cubuk kalede %22"
+   ]
+  },
+  "eski_x": 1870,
+  "eski_y": 935,
+  "uzaklik": 130,
+  "x": 1778,
+  "y": 654
+ },
+ "h10t": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "halka yolda 35"
+   ],
+   "1194": [
+    "halka yolda 35"
+   ],
+   "667": [
+    "halka yolda 35"
+   ],
+   "844": [
+    "halka yolda 35"
+   ],
+   "932": [
+    "halka yolda 35"
+   ]
+  },
+  "eski_x": 1740,
+  "eski_y": 686,
+  "uzaklik": 133,
+  "x": 1740,
+  "y": 603
+ },
+ "h11t": {
+  "durum": "secildi",
+  "eski_kusur": {},
+  "eski_x": 1720,
+  "eski_y": 960,
+  "uzaklik": 124,
+  "x": 1728,
+  "y": 605
+ }
+}

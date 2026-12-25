@@ -1,0 +1,68 @@
+{
+ "h13d": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "govde kalede %1",
+    "cubuk kalede %6",
+    "kule arkasinda %41"
+   ],
+   "1194": [
+    "govde kalede %2",
+    "cubuk kalede %5",
+    "kule arkasinda %41"
+   ],
+   "667": [
+    "govde kalede %2",
+    "cubuk kalede %5",
+    "kule arkasinda %40"
+   ],
+   "844": [
+    "govde kalede %2",
+    "cubuk kalede %6",
+    "kule arkasinda %39"
+   ],
+   "932": [
+    "govde kalede %1",
+    "cubuk kalede %6",
+    "kule arkasinda %40"
+   ]
+  },
+  "eski_x": 1446,
+  "eski_y": 736,
+  "uzaklik": 148,
+  "x": 1484,
+  "y": 506
+ },
+ "h13t": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "cubuk kalede %4"
+   ],
+   "1194": [
+    "cubuk kalede %5"
+   ],
+   "844": [
+    "cubuk kalede %9"
+   ],
+   "932": [
+    "cubuk kalede %5"
+   ]
+  },
+  "eski_x": 1865,
+  "eski_y": 758,
+  "uzaklik": 150,
+  "x": 1614,
+  "y": 433
+ },
+ "h14t": {
+  "durum": "secildi",
+  "eski_kusur": {},
+  "eski_x": 1500,
+  "eski_y": 735,
+  "uzaklik": 163,
+  "x": 1711,
+  "y": 484
+ }
+}

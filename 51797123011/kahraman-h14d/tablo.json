@@ -1,0 +1,74 @@
+{
+ "h14d": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "cubuk kalede %2",
+    "govde yolda %23"
+   ],
+   "1194": [
+    "govde kalede %3",
+    "cubuk kalede %5",
+    "govde yolda %23"
+   ],
+   "667": [
+    "cubuk kalede %3",
+    "govde yolda %23"
+   ],
+   "844": [
+    "govde kalede %1",
+    "cubuk kalede %3",
+    "govde yolda %23"
+   ],
+   "932": [
+    "cubuk kalede %3",
+    "govde yolda %23"
+   ]
+  },
+  "eski_x": 1391,
+  "eski_y": 830,
+  "uzaklik": 172,
+  "x": 1364,
+  "y": 834
+ },
+ "h15d": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "govde buton/simgede",
+    "cubuk kalede %41",
+    "halka buton/simgede"
+   ],
+   "1194": [
+    "cubuk kalede %44"
+   ],
+   "667": [
+    "cubuk kalede %41"
+   ],
+   "844": [
+    "govde buton/simgede",
+    "cubuk kalede %47",
+    "halka buton/simgede"
+   ],
+   "932": [
+    "govde buton/simgede",
+    "cubuk kalede %44",
+    "halka buton/simgede"
+   ]
+  },
+  "eski_x": 2010,
+  "eski_y": 690,
+  "uzaklik": 122,
+  "x": 1800,
+  "y": 448
+ },
+ "h15t": {
+  "durum": "secildi",
+  "eski_kusur": {},
+  "eski_x": 1945,
+  "eski_y": 622,
+  "uzaklik": 125,
+  "x": 1967,
+  "y": 646
+ }
+}

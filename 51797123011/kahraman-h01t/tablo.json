@@ -1,0 +1,42 @@
+{
+ "h01d": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "cubuk kalede %3",
+    "govde yolda %12"
+   ],
+   "1194": [
+    "cubuk kalede %2",
+    "govde yolda %12"
+   ],
+   "667": [
+    "cubuk kalede %3",
+    "govde yolda %12"
+   ],
+   "844": [
+    "cubuk kalede %3",
+    "govde yolda %12"
+   ],
+   "932": [
+    "cubuk kalede %2",
+    "govde yolda %12"
+   ]
+  },
+  "eski_x": 1862,
+  "eski_y": 952,
+  "uzaklik": 136,
+  "x": 1800,
+  "y": 655
+ },
+ "h01t": {
+  "durum": "korundu",
+  "x": 1989,
+  "y": 1005
+ },
+ "h02t": {
+  "durum": "korundu",
+  "x": 1760,
+  "y": 465
+ }
+}

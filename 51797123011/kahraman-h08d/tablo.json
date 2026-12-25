@@ -1,0 +1,84 @@
+{
+ "h08d": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "govde yolda %44"
+   ],
+   "1194": [
+    "govde kalede %3",
+    "cubuk kalede %12",
+    "govde yolda %44"
+   ],
+   "667": [
+    "govde yolda %44"
+   ],
+   "844": [
+    "govde yolda %44"
+   ],
+   "932": [
+    "govde yolda %44"
+   ]
+  },
+  "eski_x": 1364,
+  "eski_y": 800,
+  "uzaklik": 184,
+  "x": 1288,
+  "y": 620
+ },
+ "h09d": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "yuvaya yakin 1.52",
+    "cubuk kalede %43"
+   ],
+   "1194": [
+    "yuvaya yakin 1.52",
+    "cubuk kalede %47"
+   ],
+   "667": [
+    "yuvaya yakin 1.52",
+    "cubuk kalede %39"
+   ],
+   "844": [
+    "yuvaya yakin 1.52",
+    "cubuk kalede %42"
+   ],
+   "932": [
+    "yuvaya yakin 1.52",
+    "cubuk kalede %43"
+   ]
+  },
+  "eski_x": 1424,
+  "eski_y": 766,
+  "uzaklik": 265,
+  "x": 1403,
+  "y": 833
+ },
+ "h09t": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "govde yolda %16"
+   ],
+   "1194": [
+    "govde yolda %16"
+   ],
+   "667": [
+    "govde yolda %16"
+   ],
+   "844": [
+    "govde yolda %16"
+   ],
+   "932": [
+    "govde yolda %16"
+   ]
+  },
+  "eski_x": 1221,
+  "eski_y": 849,
+  "uzaklik": 120,
+  "x": -186,
+  "y": 810
+ }
+}

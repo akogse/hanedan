@@ -1,0 +1,18 @@
+h10t 844 tamam
+h10d 844 tamam
+h11t 844 tamam
+h10t 667 tamam
+h10d 667 tamam
+h11t 667 tamam
+h10t 932 tamam
+h10d 932 tamam
+h11t 932 tamam
+h10t 1050 tamam
+h10d 1050 tamam
+h11t 1050 tamam
+h10t 1194 tamam
+h10d 1194 tamam
+h11t 1194 tamam
+h10d secildi 1778 654 eski kusur: {'667': ['cubuk kalede %24'], '844': ['cubuk kalede %21'], '932': ['cubuk kalede %22'], '1050': ['cubuk kalede %23'], '1194': ['cubuk kalede %26']}
+h10t secildi 1740 603 eski kusur: {'667': ['halka yolda 35'], '844': ['halka yolda 35'], '932': ['halka yolda 35'], '1050': ['halka yolda 35'], '1194': ['halka yolda 35']}
+h11t secildi 1728 605  

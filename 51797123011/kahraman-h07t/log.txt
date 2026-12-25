@@ -1,0 +1,18 @@
+h07t 844 tamam
+h07d 844 tamam
+h08t 844 tamam
+h07t 667 tamam
+h07d 667 tamam
+h08t 667 tamam
+h07t 932 tamam
+h07d 932 tamam
+h08t 932 tamam
+h07t 1050 tamam
+h07d 1050 tamam
+h08t 1050 tamam
+h07t 1194 tamam
+h07d 1194 tamam
+h08t 1194 tamam
+h07d secildi -191 455 eski kusur: {'667': ['cubuk kalede %33'], '844': ['cubuk kalede %34'], '932': ['cubuk kalede %39'], '1050': ['cubuk kalede %37'], '1194': ['cubuk kalede %39']}
+h07t secildi -177 454 eski kusur: {'667': ['cubuk kalede %40'], '844': ['cubuk kalede %36'], '932': ['cubuk kalede %37'], '1050': ['cubuk kalede %35'], '1194': ['cubuk kalede %39']}
+h08t secildi 1319 514 eski kusur: {'667': ['govde kalede %11', 'halka kalede %2', 'halka yolda 26', 'govde yolda %54'], '844': ['halka yolda 26', 'govde yolda %54'], '932': ['govde kalede %12', 'halka yolda 26', 'govde yolda %54'], '1
