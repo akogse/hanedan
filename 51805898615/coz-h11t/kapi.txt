@@ -1,0 +1,40 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (176, 338), 'barracks': (176, 175), 'fire': (179, 235), 'frost': (175, 235), 'ballista': (147, 168), 'storm': (191, 362), 'eagle': (178, 350), 'alchemist': (162, 365), 'rune': (173, 276)} -> en genis storm en yuksek alchemist
+h11t: cikis 1 ihlal=['kahraman_yeri', 'ortme', 'taban_yol'] olculemez=['agiz']
+   667x375 agiz: olculemez {'kayma': 0.09, 'dolu': 0.83} sinirda (olcum belirsizligi +-0.08)
+   667x375 taban_yol: ihlal 0.0 G1 0 G2 0 G3 0 G4 0 G6 0 G7 6 G8 0
+   667x375 ortme: ihlal 0.255 G2 %11 G7 %22 G7 %26
+   667x375 kahraman_yeri: ihlal 1 halka kalede %1
+   844x390 taban_yol: ihlal 0.0 G1 0 G2 10 G3 4 G4 0 G6 0 G7 6 G8 4
+   844x390 ortme: ihlal 0.255 G2 %11 G7 %22 G7 %25
+   1050x450 taban_yol: ihlal 0.0 G1 0 G2 8 G3 7 G4 0 G5 5 G6 0 G7 4 G8 4
+   1050x450 ortme: ihlal 0.252 G2 %12 G7 %23 G7 %25
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %3
+   1194x834 agiz: olculemez {'kayma': 0.11, 'dolu': 0.85} sinirda (olcum belirsizligi +-0.05)
+   1194x834 taban_yol: ihlal 0.0 G1 6 G3 8 G4 4 G6 0 G8 0
+   1194x834 ortme: ihlal 0.254 G2 %11 G7 %23 G7 %25
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %2
+h11d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kahraman', 'kahraman_yeri', 'kale_boy', 'kule_hud', 'ortme', 'taban_yol'] olculemez=['figur']
+   667x375 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   667x375 taban_yol: ihlal 0.0 G1 4 G2 0 G7 4 G9 4
+   667x375 ortme: ihlal 0.147 G2 %11 G2 %15
+   667x375 kale_boy: ihlal 0.9 cizilen 944 / takim 1050
+   667x375 dusman_boyada: ihlal 0.062 en uzun 88
+   844x390 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   844x390 taban_yol: ihlal 0.0 G1 0 G2 0 G7 0 G9 3
+   844x390 ortme: ihlal 0.168 G2 %10 G2 %17
+   844x390 kahraman_yeri: ihlal 1 govde kalede %2
+   844x390 dusman_boyada: ihlal 0.051 en uzun 72
+   1050x450 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1050x450 taban_yol: ihlal 0.0 G1 0 G2 0 G7 0 G9 0
+   1050x450 ortme: ihlal 0.194 G2 %12 G2 %19
+   1050x450 kule_hud: ihlal 0.056 G8 HUD %6
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %2
+   1050x450 dusman_boyada: ihlal 0.057 en uzun 80
+   1194x834 agiz: olculemez None yol ayirt: tpr 0.12 tnr 0.82 genislik 127
+   1194x834 taban_yol: olculemez None yol ayirt: tpr 0.12 tnr 0.82 genislik 127
+   1194x834 ortme: ihlal 0.118 G2 %12
+   1194x834 figur: olculemez None kahraman cizimi bulunamadi
+   1194x834 kahraman_yeri: olculemez None kahraman cizimi yok
+   1194x834 kahraman: ihlal 1 ekranda gorunmuyor
+   1194x834 dusman_boyada: olculemez 0.892 yol ayirt: tpr 0.12 tnr 0.82 genislik 127; disarida oran 0.89 (boya mi siniflandirici mi ayrilamadi)
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

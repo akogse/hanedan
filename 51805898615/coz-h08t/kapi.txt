@@ -1,0 +1,48 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (176, 318), 'barracks': (179, 167), 'fire': (174, 235), 'frost': (172, 238), 'ballista': (160, 169), 'storm': (193, 365), 'eagle': (176, 339), 'alchemist': (160, 360), 'rune': (172, 275)} -> en genis storm en yuksek storm
+h08t: cikis 1 ihlal=['agiz', 'figur', 'kahraman', 'kahraman_yeri', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.01, 'dolu': 0.12} 
+   667x375 figur: ihlal 1 G9 uzerinde
+   667x375 kahraman_yeri: ihlal 1 kule arkasinda %19
+   667x375 kahraman: ihlal 1 kule altinda %17
+   844x390 agiz: ihlal {'kayma': 0.58, 'dolu': 0.48} 
+   844x390 figur: ihlal 1 G9 uzerinde
+   844x390 kahraman_yeri: ihlal 1 kule arkasinda %18
+   844x390 kahraman: ihlal 1 kule altinda %14
+   1050x450 agiz: ihlal {'kayma': 0.28, 'dolu': 0.41} 
+   1050x450 figur: ihlal 1 G9 uzerinde
+   1050x450 kahraman_yeri: ihlal 1 kule arkasinda %17
+   1050x450 kahraman: ihlal 1 kule altinda %15
+   1194x834 agiz: ihlal {'kayma': 0.5, 'dolu': 0.5} 
+   1194x834 taban_yol: ihlal 4.7 G1 7 G4 5
+   1194x834 figur: ihlal 1 G9 uzerinde
+   1194x834 kahraman: ihlal 1 kule altinda %11
+h08d: cikis 1 ihlal=['figur', 'halka', 'kahraman_yeri', 'simge_kale'] olculemez=['agiz', 'dusman_boyada', 'kahraman', 'taban_yol']
+   667x375 agiz: olculemez None yol ayirt: tpr 0.50 tnr 0.75 genislik 132
+   667x375 taban_yol: olculemez None yol ayirt: tpr 0.50 tnr 0.75 genislik 132
+   667x375 halka: ihlal 1.7 G10 1.70
+   667x375 figur: ihlal 1 G10 uzerinde
+   667x375 kahraman_yeri: ihlal 1 yuvaya yakin 1.70
+   667x375 kahraman: olculemez None yol ustunde mi olculemiyor (yol ayirt: tpr 0.50 tnr 0.75 genislik 132); HUD/kule/plaka temiz
+   667x375 dusman_boyada: olculemez None yol ayirt: tpr 0.50 tnr 0.75 genislik 132
+   844x390 agiz: olculemez None yol ayirt: tpr 0.61 tnr 0.76 genislik 178
+   844x390 taban_yol: olculemez None yol ayirt: tpr 0.61 tnr 0.76 genislik 178
+   844x390 halka: ihlal 1.7 G10 1.70
+   844x390 figur: ihlal 2 G10 uzerinde yolun ustunde %7
+   844x390 kahraman_yeri: ihlal 1 yuvaya yakin 1.70
+   844x390 kahraman: olculemez None yol ustunde mi olculemiyor (yol ayirt: tpr 0.61 tnr 0.76 genislik 178); HUD/kule/plaka temiz
+   844x390 dusman_boyada: olculemez None yol ayirt: tpr 0.61 tnr 0.76 genislik 178
+   1050x450 agiz: olculemez None yol ayirt: tpr 0.51 tnr 0.78 genislik 143
+   1050x450 taban_yol: olculemez None yol ayirt: tpr 0.51 tnr 0.78 genislik 143
+   1050x450 halka: ihlal 1.7 G10 1.70
+   1050x450 figur: ihlal 1 yolun ustunde %7
+   1050x450 kahraman_yeri: ihlal 1 yuvaya yakin 1.70
+   1050x450 kahraman: olculemez None yol ustunde mi olculemiyor (yol ayirt: tpr 0.51 tnr 0.78 genislik 143); HUD/kule/plaka temiz
+   1050x450 dusman_boyada: olculemez None yol ayirt: tpr 0.51 tnr 0.78 genislik 143
+   1194x834 agiz: olculemez None yol ayirt: tpr 0.89 tnr 0.76 genislik 176
+   1194x834 taban_yol: olculemez None yol ayirt: tpr 0.89 tnr 0.76 genislik 176
+   1194x834 halka: ihlal 1.7 G10 1.70
+   1194x834 simge_kale: ihlal 613 
+   1194x834 kahraman_yeri: ihlal 1 yuvaya yakin 1.70
+   1194x834 kahraman: olculemez None yol ustunde mi olculemiyor (yol ayirt: tpr 0.89 tnr 0.76 genislik 176); HUD/kule/plaka temiz
+   1194x834 dusman_boyada: olculemez None yol ayirt: tpr 0.89 tnr 0.76 genislik 176
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

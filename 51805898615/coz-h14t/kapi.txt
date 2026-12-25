@@ -1,0 +1,54 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (177, 343), 'barracks': (182, 182), 'fire': (180, 239), 'frost': (175, 235), 'ballista': (161, 161), 'storm': (193, 364), 'eagle': (180, 334), 'alchemist': (157, 364), 'rune': (177, 274)} -> en genis storm en yuksek storm
+h14t: cikis 1 ihlal=['agiz', 'kahraman', 'kahraman_yeri', 'kale_boy', 'kule_hud', 'ortme', 'simge_kale', 'taban_yol', 'yuva_kadraj'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.02, 'dolu': 0.28} 
+   667x375 taban_yol: ihlal 0.0 G1 4 G2 4 G3 9 G4 4 G5 9 G7 4 G8 9 G10 0
+   667x375 ortme: ihlal 0.414 G1 %25 G2 %31 G4 %41 G5 %27 G7 %31 G8 %36
+   667x375 kahraman_yeri: ihlal 1 kule arkasinda %16
+   844x390 agiz: ihlal {'kayma': 0.02, 'dolu': 0.29} 
+   844x390 taban_yol: ihlal 0.0 G1 0 G2 7 G4 7 G5 7 G7 0 G8 3 G10 0
+   844x390 ortme: ihlal 0.432 G1 %25 G2 %31 G4 %43 G5 %25 G7 %33 G8 %36
+   844x390 kule_hud: ihlal 0.025 G1 HUD %3
+   844x390 simge_kale: ihlal 294 
+   844x390 kahraman_yeri: ihlal 1 kule arkasinda %17
+   844x390 kahraman: ihlal 1 kule altinda %11
+   1050x450 agiz: ihlal {'kayma': 0.53, 'dolu': 1.0} 
+   1050x450 taban_yol: ihlal 0.0 G1 0 G3 8 G4 5 G7 0
+   1050x450 ortme: ihlal 0.44 G1 %25 G2 %31 G4 %44 G5 %26 G7 %32 G8 %35
+   1050x450 kule_hud: ihlal 0.049 G1 HUD %5
+   1050x450 kale_boy: ihlal 0.23 cizilen 200 / takim 860
+   1050x450 yuva_kadraj: ihlal 1 G10 ekran kenarinda
+   1050x450 kahraman_yeri: ihlal 1 kule arkasinda %17
+   1050x450 kahraman: ihlal 1 kule altinda %11
+   1194x834 agiz: ihlal {'kayma': 0.01, 'dolu': 0.34} 
+   1194x834 ortme: ihlal 0.434 G1 %25 G2 %31 G4 %43 G5 %26 G7 %32 G8 %36
+   1194x834 kale_boy: ihlal 0.85 cizilen 731 / takim 860
+h14d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'figur', 'kahraman_yeri', 'kale_boy', 'kule_hud', 'ortme', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   667x375 taban_yol: ihlal 0.0 G1 0 G7 0 G10 0
+   667x375 ortme: ihlal 0.143 G1 %14 G7 %10
+   667x375 kale_boy: ihlal 0.83 cizilen 871 / takim 1050
+   667x375 figur: ihlal 1 yolun ustunde %18
+   667x375 kahraman_yeri: ihlal 1 govde yolda %21
+   667x375 dusman_boyada: ihlal 0.067 en uzun 264
+   844x390 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   844x390 taban_yol: ihlal 0.0 G10 0
+   844x390 ortme: ihlal 0.151 G1 %15
+   844x390 kale_boy: ihlal 0.86 cizilen 900 / takim 1050
+   844x390 figur: ihlal 1 yolun ustunde %14
+   844x390 kahraman_yeri: ihlal 1 govde yolda %18
+   844x390 dusman_boyada: ihlal 0.078 en uzun 296
+   1050x450 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1050x450 taban_yol: ihlal 0.0 G7 6 G10 0
+   1050x450 ortme: ihlal 0.146 G1 %15 G7 %10
+   1050x450 kule_hud: ihlal 0.885 G1 HUD %2 G2 HUD %89 G4 HUD %54 G6 HUD %37
+   1050x450 kale_boy: ihlal 0.77 cizilen 811 / takim 1050
+   1050x450 figur: ihlal 1 yolun ustunde %15
+   1050x450 kahraman_yeri: ihlal 1 govde yolda %20
+   1050x450 dusman_boyada: ihlal 0.071 en uzun 272
+   1194x834 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1194x834 taban_yol: ihlal 0.0 G1 0 G7 2 G10 0
+   1194x834 ortme: ihlal 0.168 G1 %17
+   1194x834 figur: ihlal 1 yolun ustunde %9
+   1194x834 kahraman_yeri: ihlal 2 govde kalede %2; govde yolda %17
+   1194x834 dusman_boyada: ihlal 0.067 en uzun 264
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

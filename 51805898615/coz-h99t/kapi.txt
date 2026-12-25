@@ -1,0 +1,25 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (174, 313), 'barracks': (186, 181), 'fire': (168, 247), 'frost': (172, 240), 'ballista': (158, 158), 'storm': (195, 365), 'eagle': (176, 336), 'alchemist': (155, 362), 'rune': (172, 275)} -> en genis storm en yuksek storm
+h99t: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kahraman', 'kahraman_yeri', 'kule_hud', 'ortme', 'taban_yol', 'yuva_kadraj'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.75, 'dolu': 0.5} 
+   667x375 taban_yol: ihlal 0.0 G2 9 G9 4 G10 0
+   667x375 ortme: ihlal 0.145 G2 %15 G5 %13 G7 %11
+   667x375 kahraman: ihlal 1 yol ustunde %87
+   667x375 dusman_boyada: ihlal 0.03 en uzun 64
+   844x390 agiz: ihlal {'kayma': 0.95, 'dolu': 0.09} 
+   844x390 taban_yol: ihlal 0.0 G9 7 G10 0
+   844x390 ortme: ihlal 0.165 G2 %17 G5 %15 G7 %10
+   844x390 kahraman: ihlal 1 yol ustunde %65
+   844x390 dusman_boyada: ihlal 0.055 en uzun 64
+   1050x450 agiz: ihlal {'kayma': 0.59, 'dolu': 0.85} 
+   1050x450 taban_yol: ihlal 0.0 G2 0 G9 8 G10 4
+   1050x450 ortme: ihlal 0.122 G2 %11 G5 %12 G7 %11
+   1050x450 kule_hud: ihlal 0.013 G2 HUD %1
+   1050x450 kahraman: ihlal 1 yol ustunde %87
+   1050x450 dusman_boyada: ihlal 0.019 en uzun 72
+   1194x834 agiz: ihlal {'kayma': 0.56, 'dolu': 0.88} 
+   1194x834 taban_yol: ihlal 2.4 G9 7 G10 2
+   1194x834 ortme: ihlal 0.152 G2 %15 G5 %15 G7 %12
+   1194x834 yuva_kadraj: ihlal 1 G11 dugme/HUD altinda
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %1
+   1194x834 kahraman: ihlal 1 yol ustunde %84
+harita kapisi: 1 harita, 1 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

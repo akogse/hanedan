@@ -1,0 +1,31 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (173, 318), 'barracks': (179, 173), 'fire': (173, 232), 'frost': (173, 235), 'ballista': (140, 153), 'storm': (188, 365), 'eagle': (176, 344), 'alchemist': (147, 356), 'rune': (173, 273)} -> en genis storm en yuksek storm
+h09t: cikis 1 ihlal=['agiz', 'kahraman_yeri'] olculemez=[]
+   667x375 kahraman_yeri: ihlal 1 govde kalede %4
+   844x390 agiz: ihlal {'kayma': 0.18, 'dolu': 1.0} 
+   844x390 kahraman_yeri: ihlal 1 govde kalede %5
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %6
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %2
+h09d: cikis 1 ihlal=['agiz', 'cubuk', 'kahraman_yeri', 'ortme', 'taban_yol', 'yuva_kadraj'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.45, 'dolu': 0.3} 
+   667x375 taban_yol: ihlal 0.0 G3 0 G6 0
+   667x375 ortme: ihlal 0.225 G3 %11 G5 %22
+   667x375 cubuk: ihlal 0.106 
+   667x375 kahraman_yeri: ihlal 1 cubuk kalede %13
+   844x390 agiz: ihlal {'kayma': 0.53, 'dolu': 0.19} 
+   844x390 taban_yol: ihlal 0.0 G3 0 G6 0
+   844x390 ortme: ihlal 0.257 G3 %12 G5 %26
+   844x390 cubuk: ihlal 0.098 
+   844x390 yuva_kadraj: ihlal 2 G2 ekran kenarinda G8 ekran kenarinda
+   844x390 kahraman_yeri: ihlal 1 cubuk kalede %10
+   1050x450 agiz: ihlal {'kayma': 0.36, 'dolu': 0.12} 
+   1050x450 taban_yol: ihlal 0.0 G1 8 G3 0 G6 0
+   1050x450 ortme: ihlal 0.289 G3 %12 G5 %29
+   1050x450 cubuk: ihlal 0.078 
+   1050x450 yuva_kadraj: ihlal 2 G2 ekran kenarinda G8 ekran kenarinda
+   1050x450 kahraman_yeri: ihlal 1 cubuk kalede %8
+   1194x834 agiz: ihlal {'kayma': 0.15, 'dolu': 0.95} 
+   1194x834 taban_yol: ihlal 0.0 G3 0 G6 0
+   1194x834 ortme: ihlal 0.241 G3 %13 G5 %24
+   1194x834 cubuk: ihlal 0.09 
+   1194x834 kahraman_yeri: ihlal 1 cubuk kalede %9
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

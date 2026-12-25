@@ -1,0 +1,33 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (164, 335), 'barracks': (185, 179), 'fire': (179, 238), 'frost': (163, 235), 'ballista': (155, 167), 'storm': (185, 358), 'eagle': (176, 346), 'alchemist': (161, 361), 'rune': (182, 267)} -> en genis barracks en yuksek alchemist
+h01t: cikis 1 ihlal=['agiz', 'kule_hud', 'ortme'] olculemez=[]
+   667x375 agiz: olculemez {'kayma': 0.0, 'dolu': 0.79} sinirda (olcum belirsizligi +-0.08)
+   667x375 ortme: ihlal 0.117 G2 %12 G3 %10
+   844x390 agiz: olculemez {'kayma': 0.03, 'dolu': 0.8} sinirda (olcum belirsizligi +-0.06)
+   844x390 ortme: ihlal 0.12 G2 %12 G3 %10
+   1050x450 agiz: ihlal {'kayma': 0.04, 'dolu': 0.68} 
+   1050x450 ortme: ihlal 0.113 G2 %11 G3 %11
+   1050x450 kule_hud: ihlal 0.137 G1 HUD %14
+   1194x834 agiz: ihlal {'kayma': 0.04, 'dolu': 0.51} 
+   1194x834 ortme: ihlal 0.134 G2 %12 G3 %13
+h01d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kahraman', 'kahraman_yeri', 'ortme', 'taban_yol'] olculemez=[]
+   667x375 agiz: olculemez {'kayma': 0.17, 'dolu': 0.95} sinirda (olcum belirsizligi +-0.08)
+   667x375 ortme: ihlal 0.153 G2 %15 G3 %11
+   667x375 kahraman: ihlal 1 kule altinda %18
+   667x375 dusman_boyada: ihlal 0.02 en uzun 120
+   844x390 agiz: ihlal {'kayma': 0.19, 'dolu': 0.92} 
+   844x390 ortme: ihlal 0.147 G11 %11 G2 %15 G3 %11
+   844x390 kahraman_yeri: ihlal 1 govde kalede %2
+   844x390 kahraman: ihlal 1 kule altinda %21
+   844x390 dusman_boyada: ihlal 0.035 en uzun 128
+   1050x450 agiz: ihlal {'kayma': 0.21, 'dolu': 0.9} 
+   1050x450 ortme: ihlal 0.168 G10 %12 G11 %10 G2 %17 G3 %11
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %6
+   1050x450 kahraman: ihlal 1 kule altinda %14
+   1050x450 dusman_boyada: ihlal 0.038 en uzun 128
+   1194x834 agiz: ihlal {'kayma': 0.2, 'dolu': 0.91} 
+   1194x834 taban_yol: ihlal 2.9 G2 3
+   1194x834 ortme: ihlal 0.177 G10 %12 G11 %10 G2 %18 G3 %11
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %1
+   1194x834 kahraman: ihlal 1 kule altinda %11
+   1194x834 dusman_boyada: ihlal 0.02 en uzun 120
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1
