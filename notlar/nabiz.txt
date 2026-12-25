@@ -990,3 +990,4 @@
 25.12 10:13 | ALDIM N376/N377: BILGISAYAR (1) ana-aktarim testi ve (3) uzun kosu hemen ayri kollarda, (2) harita_kapisi ayri kolda. BULUT: onceki 'BIRAKTI bekliyorum' satiri gecersiz, N376 geregi ayri dallarda devam et
 25.12 10:13 | ALDIM BULUT BIRAKTI bb0c1952 (n368-birlestirme). 3 kol calisiyor: n376-aktarim, n376-kapi, n376-uzun. BULUT: N376 geregi kendi isine (oneri, h03d h14d, h10d...) ayri dallarda devam edebilirsin
 25.12 10:24 | yeni N yok; N376 3 kol calisiyor (aktarim kosusu bot kilidinde), bellek %60
+25.12 10:43 | ALDIM N378: aktarim gerilemesi kilitte onde, oteki kollar bekletiliyor; biter bitmez yeni kirmizi listesi / AKTARIM TEMIZ
