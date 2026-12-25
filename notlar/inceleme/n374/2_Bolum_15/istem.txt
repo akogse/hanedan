@@ -1,0 +1,39 @@
+You are enlarging and repairing one battle map of a mobile tower-defense game. Painted fantasy illustration, top-down 3/4 view: the same burnt battlefield at night: dark blue-grey ash ground, moonlit clouds, dead black trees, glowing embers, a collapsed tent, green poison pools, glowing blue rune stones.
+
+INPUTS
+- Image 1 (1_sablon.png, 1536x1024): the current painting, already placed at its final size and position in the new, larger picture. The plain GREY border around it is EMPTY and must be painted.
+- Image 2 (2_oyunda_boyle_duracak.png, same coordinates): PREVIEW of the game: the castle and the towers that the game itself puts on top of your painting. Use it to understand what your ground has to carry. Do NOT paint the castle or any tower.
+- Image 3 (3_isaretli.png, same coordinates): Image 1 with markings. CYAN = new pieces of road. ORANGE line F = mouth of the castle bridge. BLUE outline = level open ground for the castle. YELLOW frame = full size of the castle. GREEN ellipses = tower spots. RED X = things to remove. The markings must NOT appear in the result.
+- Image 4 (4_asil_resim.png): the same painting at its original size, only as a reference for detail, brushwork and colour.
+
+PAINT ONE IMAGE, 1536x1024:
+1. ENLARGE THE SCENE. The old painting occupies the rectangle x 167 to 1369, y 111 to 913. Paint the grey border on all four sides as a natural continuation of the same place: left: more dark plain and dead forest; right: more of the same beyond the rune stones and the road; top: more night clouds above the moon (exactly ONE moon, it stays where it is) and the small lantern road from the top goes on upwards to the upper edge at about x = 900; bottom: more dark burnt ground with stumps and embers. Everything that is cut by the old edge (trees, rocks, roads, smoke, flags) is completed. No seam, no change of light, colour, sharpness or scale at the former edge; nobody may be able to tell where the old picture ended. No mirrored or repeated parts.
+2. NEW ROAD ENTRANCE. In the finished picture the road no longer comes in at the left edge at y = 735 (there the game's buttons would hide it). It enters at the left edge at y = 556 and runs through the CYAN band with the points (0, 556), (90, 582), (175, 632), (255, 690), (335, 724), (420, 733) into the old road, same width (about 30 px), same earth and ruts. The old piece of road left of about x = 330 disappears completely under natural ground. The new road and the road loop below the castle stay two clearly separate roads with open ground between them.
+3. ROAD TO THE BRIDGE. The last piece of the road runs through the CYAN shape and widens smoothly like a trodden forecourt, until at the ORANGE line from (233, 466) to (276, 485) it is exactly as wide as the bridge mouth. It meets this line over its FULL width, not only at one corner, and goes on about 15 px beyond it (the bridge covers that part). Same earth, ruts and pebbles as the road, soft edges.
+4. LEVEL GROUND UNDER THE CASTLE. Everything inside the BLUE outline becomes one level, open, solid piece of the ground of this scene. No tree, rock, wall, stone floor, fire, slope or thick smoke in it. Where the wall will stand the earth is a little more trodden, with small stones and thin grass, as around an old castle. Behind the BLUE outline the ground goes on naturally and rises to the background of the old painting, without any rest of the old buildings.
+5. REMOVE at the RED X, completely, nothing of it may remain:
+   - (425,330): the whole old courtyard: round wall, stone floor, crates, stairs and bridge with the four gold-capped pillars, and the rocks it leans on
+   - (327,436): the short piece of old road between F and the old stairs (the castle bridge now begins at F)
+   - (189,590): every dead tree or stump that stands in the way of the new CYAN road
+   - (445,651): the dead stump and the embers around it
+   - (284,651): the group of rocks (the new road entrance passes here)
+   - (1036,258): the small rocks at tower spot 10
+   - (1008,657): the loose planks at tower spot 8
+   - (484,470): the small stump
+   - (330,540): the stump and the rock beside it
+   - ALL round stone build plates in the whole picture, with rim, paving and shadow
+6. FREE TOWER SPOTS. At the GREEN ellipses 1 (627, 348), 2 (511, 522), 3 (719, 439), 4 (907, 423), 5 (600, 622), 6 (720, 669), 7 (867, 670), 8 (1008, 670), 9 (468, 651), 10 (1079, 272) and about 10 px around them only plain open ground of the scene; the game draws the bases.
+Everything else of the old painting keeps its exact place, shape, light and colour: an existing animation of smoke, fire and light is laid over it and has to fit. The roads outside the CYAN shapes stay exactly where they are.
+
+PAINT IT, DO NOT PATCH IT (very important)
+Repaint every changed area as real painted brushwork with the image generator, in the same detail and sharpness as the picture around it. Do NOT fill areas with code, copied or tiled texture, clone stamping, blur, a flat colour or soft-edged ovals: in an earlier job this left visible oval stains, a repeating mesh pattern, pixelated bushes, a house and a ship mast cut in half. At every tower spot the ground must run on through the ellipse and beyond it with no visible edge, stain or change of colour; the ellipse itself must not be recognisable. An object that stands next to a changed area stays whole (never cut a building, tree, wall, cart or rock through the middle: either leave it whole or remove it whole). Before you deliver, zoom in on every changed area and repaint any place where an edge, a pattern or a cut object can be seen.
+
+FORBIDDEN: any castle, courtyard, wall, gate, bridge, build plate, stone ring, tower; leftover grey border; leftover coloured marks or numbers; text; people, soldiers, animals; logos, frames; zooming, cropping or moving the old painting; transparency.
+
+YOUR ARTISTIC JUDGEMENT (important)
+You are the art director of this map, not only its painter. If you have a better idea than the text above, richer light, better depth, a more beautiful border landscape, a more natural way for the castle to stand there, USE IT.
+LOCKED because the game code depends on it: the course of the roads incl. the CYAN pieces, the bridge mouth F, the tower spots, the level open ground inside the BLUE outline, position and scale of the old painting, the size 1536x1024, the file name. If your idea needs a LOCKED item to change, do not apply it; describe it instead.
+BEFORE YOU DELIVER compare with Image 2: does the castle stand on this ground without floating, all the way round (left side, both bridge pillars, front wall, right end, back), does the road run fully into its bridge, is every tower spot free, is there no seam? If not, repaint.
+AFTER THE IMAGE write in Turkish, in at most 5 short lines: what you improved on your own, and any idea you did not apply and why.
+
+OUTPUT FILE NAME: harita15_d_genis.png (exactly 1536x1024)
