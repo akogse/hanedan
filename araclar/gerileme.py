@@ -357,7 +357,11 @@ var('t3b_cok_satir_duz', 'Çok satırlı altın yazıda renk gradyanı paragraf�
 var('t3b_dugme_kontur', 'Düğme etiketinde her yüzde aynı kalın siyah kontur', r'const DUGME_KONTUR', r't\.__konturRenk = DUGME_KONTUR\[renk\]')
 var('t3b_dugme_orta', 'Küçük düğmede yazı plakanın altında kalıyordu', r'orta0 = g\.height / 2 - 3\.5')
 var('t3b_dalga_onizleme', 'Dalga önizleme madalyonları bilgi kartının altından taşıyordu', r'setVisible\(gor && !this\.infoCard\)')
-var('t3b_boru_yeri', 'Boru düğmesi kulenin / kışlanın / yuvanın üstüne biniyordu', r'paths\[s\.path\]\.at\(this\.boruYeri\(s\)\)')
+# N385: N336'da boruYeri yeniden tasarlandi (ekran konumu {x,y}; yuva/kule, HUD ve diger kapilar engel). Imza yeni hali sinar.
+var('t3b_boru_yeri', 'Boru düğmesi kulenin / kışlanın / yuvanın üstüne biniyordu',
+    r'\.\.\.e\.stage\.buildSpots\.map\(', r'e\.towers\[n\] \? \d+ : \d+', r'this\.gates\.filter\(\(o\) => o !== g && o\.yer\)',
+    r'for \(let q of engel\) ortu \+= ', r'puan: ortu \* 10 \+ ', r'!en \|\| en\.ortu > 0', r'e\.paths\[g\.path\]\.at\(d\)', yer=r'boruYeri\(g\) \{')
+var('t3b_boru_yeri', 'Boru düğmesi yeri boruYeri yerine sabit hesaplanıyor', r'let \{ x: gx, y: gy \} = this\.boruYeri\(s\);', yer=r'updateGates\(\) \{')
 var('t3b_boru_perde', 'Boru ikinci şans karartmasının ve bilgi kartının üstünde kalıyordu', r'!this\.sansAcik && !this\.infoCard')
 yok('t3b_kodla_bayrak', 'Yol girişinde kodla çizilmiş üçgen bayrak', r'fillTriangle\(p\.x \+ 42')
 yok('t3b_kodla_iz', 'Kaymış menünün izi kodla çizilmiş düz daire dizisiydi', r'g\.fillCircle\(px, py, rr\)')
@@ -496,10 +500,13 @@ def envanter_durumu():
             'efekt_ses': sorted(set(re.findall(r'\b(?:efx|anim)_\w+', s)) | set(re.findall(r'(?<![\w.$])(?:V|Ie)\("([a-z0-9_]+)"\s*[,)]', s))),
             'zor': re.findall(r'(?m)^\s+zor: ([\d.]+),', oyun())}
 
+# N385: BILEREK degistirilen varlik -> halefi. Eski adin eksikligi yalniz halefi hala envanterdeyse kabul edilir (5ea0a2a3, N205/N228: stage1_tam yeni resim).
+ENVANTER_YERINE = {'canli/tablo_stage1_tam.mp4': 'canli/tablo_stage1_tam_genis.mp4', 'canli/tablo_stage1_tam_maske.png': 'canli/tablo_stage1_tam_genis_maske.png'}
+
 @kontrol('envanter_eksilmez', 'Kural 1/4a: eski sürümde olan efekt, görsel ya da ses yenisinde yok')
 def _():
     eski, yeni = json.loads(oku(ENVANTER)), envanter_durumu()
-    return [f'eksildi ({k}): {x} (bilerek ise --kilitle)' for k in ('dosya', 'efekt_ses') for x in sorted(set(eski[k]) - set(yeni[k]))][:20]
+    return [f'eksildi ({k}): {x} (bilerek ise --kilitle)' for k in ('dosya', 'efekt_ses') for x in sorted(set(eski[k]) - set(yeni[k])) if not (ENVANTER_YERINE.get(x) in yeni[k])][:20]
 
 def tablo_spots(o):
     """Her harita satiri icin (ad, spots dizisinin ici). Dizi KENDI kapanisinda biter (parantez eslemesi): satir sonu yorumu ya da ic ice dizi sonrakinin noktalarini yuva saymaz."""
@@ -991,20 +998,32 @@ def b_plaka_boyali(pg, o):
     import plaka_boyali_testi as PB
     return PB.degerlendir(pg)
 
-def _ex_uyum(ex, sw, genislik):
-    """ex (mantıksal px) > 0 ise tablo görseli (sw + 2*ex) * 2 doku pikseli genişliğinde olmalı; yoksa harita kayar/gerilir"""
-    return ex == 0 or genislik == 2 * (sw + 2 * ex)
+# N387 (inceleyen karari, 25.12): doku yogunlugu "tam 2x" istenmiyor; EKRANDA bir resim pikseli <= 1,3 cihaz pikseli.
+# Gerekce: oyun resmi G.w x G.h dunya dikdortgenine gerer, keskinligi ekrandaki buyutme belirler; 1,6x resimler 932x430 DPR 3'te en cok 0,91'e duser (yakin kareler notlar/inceleme/n385/n387).
+# En uzak acilis olcegi ust siniri zc = max(W/G.w, H/G.h); en yakin zoom oyunda doku 1:1'de kesilir.
+NET_TAVAN = 1.3
+NET_EKRANLAR = ((2796, 1290), (2732, 2048))   # cihaz pikseli: 932x430 DPR 3, 1366x1024 DPR 2
 
-@kontrol('tablo_alan_ex_veri', 'N186: TABLO.ex>0 iken görsel genişliği (sw+2ex)*2 olmalı; alan bandı >1030 olan haritada exHedef kararı kayıtlı; exHedef render\'ı değiştirmez')
+def _resim_olcusu(sw, sh, ex, ey, eyb, gen, yuk):
+    """-> (ekranda bir resim pikselinin kapladigi en cok cihaz pikseli, yatay/dikey yogunluk farki orani)"""
+    k = 2304 / sw; gw, gh = (sw + 2 * ex) * k, (sh + ey + eyb) * k
+    dx, dy = gen / gw, yuk / gh
+    return max(max(W / gw, H / gh) for W, H in NET_EKRANLAR) / min(dx, dy), abs(dx / dy - 1)
+
+@kontrol('tablo_alan_ex_veri', 'N186/N387: ekranda bir resim pikseli <=1,3 cihaz pikseli, resim TABLO ex/ey ile orantili (gerilmemis); alan bandı >1030 olan haritada exHedef kararı kayıtlı')
 def _():
     import harita_genislet as HG
     from PIL import Image
     out = []
-    assert _ex_uyum(0, 1536, 3072) and _ex_uyum(200, 1536, 3872) and not _ex_uyum(200, 1536, 3072)
+    net, gerilme = _resim_olcusu(1536, 1024, 458.25, 305.5, 305.5, 3924, 2616); assert net <= NET_TAVAN and gerilme < 0.01
+    assert _resim_olcusu(1536, 1024, 458.25, 305.5, 305.5, 1962, 1308)[0] > NET_TAVAN   # yari cozunurluk yakalanir
+    assert _resim_olcusu(1536, 1024, 200, 0, 0, 3072, 2048)[1] > 0.01                   # ex payi resimde yoksa yakalanir
     s = oku('kaynak/oyun.js')
     for k, d in HG.tablolar().items():
-        w = Image.open(yol('assets', d['img'] + '.webp')).size[0]
-        if not _ex_uyum(d['ex'], d['sw'], w): out.append(f'{k}: ex={d["ex"]} ama görsel genişliği {w} (beklenen {2 * (d["sw"] + 2 * d["ex"])})')
+        ims = [Image.open(yol('assets', f + '.webp')).size for f in (d['parcalar'] or [d['img']])]   # N269: parcali tuvalde genislik parcalarin toplami
+        net, gerilme = _resim_olcusu(d['sw'], d['sh'], d['ex'], d['ey'], d['eyb'], sum(w for w, _h in ims), ims[0][1])
+        if net > NET_TAVAN: out.append(f'{k}: ekranda bir resim pikseli {net:.2f} cihaz pikseli (> {NET_TAVAN})')
+        if gerilme > 0.01: out.append(f'{k}: resim TABLO olcusune gore {100 * gerilme:.1f}% gerilmis (ex/ey/eyb ile doku boyu uyusmuyor)')
         a = d['alan']
         if a and a[1] - a[0] > 1030 and not d['ex']:
             m = re.search(r'\n  ' + k + r': \{\n.*?\n  \},', s, re.S)
@@ -1015,15 +1034,34 @@ def b_kalkan_duvari(pg, o):
     import kalkan_duvari_testi as KD
     return KD.degerlendir(pg)
 
+def _acilis_olcegi(r):
+    """setupCamera acilis olceginin bagimsiz aynasi: N177 (zc/band) + N225 (ex) + N260 B+ yuva acikligi + N292 (W / genislik kilidi)"""
+    W, H, Gw, Gh, gx, gy, bp = r['W'], r['H'], r['gw'], r['gh'], r['gx'], r['gy'], r['bp']
+    ust_alt = r['menu'][0] + r['menu'][1]
+    zc = max(W / Gw, H / Gh); sig = (H - ust_alt) / max(1, r['alan'][1] - r['alan'][0])
+    acik = bool(bp) and gx > 0
+    if acik:
+        for Wx in (W, H * 21 / 9, H * 1050 / 450):
+            zt = bp * max(Wx / (Gw - 2 * gx), H / (Gh - 2 * gy))
+            if Wx / zt + 40 > Gw or H / zt > Gh: acik = False
+    z = zc if 1 - sig / zc <= 0.05 or r['seritYok'] else max(zc * 0.8, sig, W / Gw if r['ex'] and not acik else 0)
+    if acik:
+        a = min(y + 22 - 316 for y in r['yuva']); b = max(y + 22 + 53 for y in r['yuva'])
+        if r['kale'] is not None: b = max(b, r['kale'] + 58)
+        zr = (H - ust_alt) / max(1, b - a)
+        z = min(z, max(bp * max(W / (Gw - 2 * gx), H / (Gh - 2 * gy)), min(zc, zr)))
+        z = max(z, W / Gw + 0.0005)
+    return z
+
 def b_alan_ex(pg, o):
     """alan bandı verisi kameraya aynen uygulanır: TABLO.alan = alanY ve açılış ölçeği setupCamera formülü (harita_genislet aynası) ile eşit; exHedef render'ı değiştirmez"""
     import zoom_olcum as Z
     out = []
     for sid in (24, 28):
         pg.evaluate(Z.BASLAT, sid); pg.wait_for_function(Z.BEKLE, timeout=90000); pg.wait_for_timeout(1500)
-        r = pg.evaluate("""()=>{const b=window.__game.scene.getScene('Battle'),c=b.cameras.main,TB=b.stage.tablo; return {W:c.width,H:c.height,alan:TB.alan,alanY:b.alanY,z0:b.acilisZoom,ex:TB.ex||0,exHedef:TB.exHedef??null,gw:b.genis.w,img:TB.img}}""")
+        r = pg.evaluate("""()=>{const b=window.__game.scene.getScene('Battle'),c=b.cameras.main,TB=b.stage.tablo; return {W:c.width,H:c.height,alan:TB.alan,alanY:b.alanY,z0:b.acilisZoom,ex:TB.ex||0,exHedef:TB.exHedef??null,gw:b.genis.w,img:TB.img,gh:b.genis.h,gx:+(TB.genis_resim??TB.eGen)||0,gy:+(TB.genis_resim_y??TB.eGenY)||0,bp:N260.bplus,menu:[MENU_UST,MENU_ALT],seritYok:!!TB.seritYok,yuva:b.stage.buildSpots.map(q=>q.y),kale:TB.castle?TB.castle.y:null}}""")
         if r['alanY'] != r['alan']: out.append(f'bölüm {sid}: alanY {r["alanY"]} != TABLO.alan {r["alan"]}')
-        zc = max(r['W'] / 2304, r['H'] / 1536); sig = (r['H'] - 260) / max(1, r['alan'][1] - r['alan'][0]); ke = 1 - sig / zc; z = zc if ke <= 0.05 else max(zc * 0.8, sig)
+        z = _acilis_olcegi(r)
         if abs(z - r['z0']) > 0.002: out.append(f'bölüm {sid}: açılış ölçeği {r["z0"]:.4f} != formül {z:.4f}')
         if r['exHedef'] is not None and r['gw'] != 2304 + 2 * r['ex'] * 1.5: out.append(f'bölüm {sid}: exHedef var ama harita genişliği {r["gw"]} (ex={r["ex"]}) değişmiş')
     return out

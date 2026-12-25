@@ -55,8 +55,25 @@ def veri():
         out[k] = d
     return out
 
+def dosyalar(img):
+    """gorseli olusturan dosyalar: tek dosya ya da (N269) parcali tuvalin parcalari, soldan saga"""
+    if os.path.exists(os.path.join(KOK, 'assets', img + '.webp')): return [img]
+    for t in HG.tablolar().values():
+        if t['img'] == img and t['parcalar']: return t['parcalar']
+    return [img]
+
 def yukle(img, boy=768):
-    im = Image.open(os.path.join(KOK, 'assets', img + '.webp')).convert('RGB')
+    # N385: parcalar birlestirilir; genis tuvalde olcum alani (dunya 2304x1536) resmin (ex, ey) kosesinden baslayan sw x sh bolumudur
+    ims = [Image.open(os.path.join(KOK, 'assets', f + '.webp')).convert('RGB') for f in dosyalar(img)]
+    im = ims[0]
+    if len(ims) > 1:
+        im = Image.new('RGB', (sum(i.width for i in ims), ims[0].height)); x = 0
+        for i in ims: im.paste(i, (x, 0)); x += i.width
+    t = next((t for t in HG.tablolar().values() if t['img'] == img), None)
+    if t and (t['ex'] or t['ey']):
+        yog = im.width / (t['sw'] + 2 * t['ex'])   # doku pikseli / mantiksal px
+        w, h = round(t['sw'] * yog), round(t['sh'] * yog); x0, y0 = round(t['ex'] * yog), round(t['ey'] * yog)
+        im = im.crop((x0, y0, x0 + w, y0 + h))
     return np.asarray(im.resize((boy, boy * im.height // im.width), Image.LANCZOS)).astype(np.float32)
 
 def dpx(x, y, boy=768):
@@ -287,7 +304,7 @@ def damga():
     """ölçümün bayatlığı: görsellerin boyutu+mtime yerine içerik özeti + TABLO bloğu + araç sürümü"""
     h = hashlib.sha1(); s = oyun_metni(); i = s.index('var TABLO = {'); h.update(s[i:s.index('var TABLO_VIDEO', i)].encode('utf-8'))
     for k, d in sorted(veri().items()):
-        for f in (d['img'], ):
+        for f in dosyalar(d['img']):
             h.update(open(os.path.join(KOK, 'assets', f + '.webp'), 'rb').read())
     for f in ('kule_zemin', 'kule_zemin_kis'): h.update(open(os.path.join(KOK, 'assets', f + '.webp'), 'rb').read())
     h.update(json.dumps(ESIK, sort_keys=True).encode()); h.update(open(os.path.abspath(__file__), 'rb').read())

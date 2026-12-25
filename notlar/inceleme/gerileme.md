@@ -362,3 +362,7 @@ Kaynak: `notlar/inceleme/anayasa_kapsam.md`. Hepsi statik (tarayıcısız). `BEK
 | `avlu_kapali_bayrak` (N270/G10b) | TABLO.avlu bayraklı haritada kale ankrajı avlu verisinden, ön sur parçası depth 700 ile kale üstüne, yol AV.yol + kapıda biter; `?avlu=0` eski yerleşim |
 | `avlu_kilidi` (N270/G10b) | kale ayak izi avlu poligonunda / ön surun arkasında; kapı avlu.json'la ≤20; ön sur parçası kapı ağzını örtmez (araclar/avlu_kilit.py) |
 | `harita_kapisi` (N376) | bağlı (takim.acik) haritanın ölçüm kapısı kaydı yok / eski / ihlalli / ölçülemiyor; tarayıcılı koşuda eski kayıtlar yeniden ölçülür (araclar/harita_kapisi.py --denetle) |
+| `kale_dyn_bayrak` (N278) | kale görseli boyu çalışma anında ekrandan hesaplanır (n278KaleOlcek); `?kale_dyn=0` kapatır; oyun mantığı sabit |
+| `kale_sabit_bayrak` (N299) | kale boyu harita başına sabit (TABLO.avlu.kaleG); n278KaleOlcek yalnız güvenlik kıskacı min(kaleG, ekran sınırı) |
+| `hayalet_kilidi` (N299) | hayaletin ayak izi avlu istemi çerçevesinde >= %90 (araclar/n299_hayalet_kilit.py) |
+| `kale_dyn_birim` (N278) | n278KaleOlcek: tepe HUD altında >= 8 px, kenar içinde, kmax üstüne çıkmaz; 10 ekran oranı (araclar/n278_kale_test.js) |
