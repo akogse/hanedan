@@ -24503,8 +24503,13 @@ class Rs extends Phaser.Scene {
         // N186: plakalar yeni resimde BOYALIYSA (TABLO.plakaBoyali) kule_zemin sprite'ı çizilmez; yuva işareti (dokunma anim., seçim/belirginlik halkası,
         // hitSpot alanı buildSpots'tan) aynen kalır, yalnız soluk halka olarak (boyalı plakanın üstüne düz disk binmesin)
         let kd = KAIDE.doku(e, M); // N335: kaide = boyali plakanin yerini tutan opak tas. Eski yuva isareti (kendi tas deseni var) kaidenin ustunde cizilmez: iki catlak deseni ust uste biniyordu
-        if (TB?.plakaBoyali) y.setAlpha(0); // N366: boyali plakada eski isaret cift tas deseni yapiyordu
-        if (kd) y.setAlpha(0);
+        // N366/N379: boyali plaka ve kaidede eski isaretin kendi tas deseni cift gorunuyordu; yerine ici bos altin insa halkasi (yalniz kurulabilirken belirir, yuvaBelirgin)
+        if (TB?.plakaBoyali || kd) {
+          y.destroy();
+          let hk = kd ? zeminSigdir(e.buildSpots, g.x, g.y, 231, 128 / 231, ZEMIN_MIN_K) : 1; // tas kuculurse halka da kuculur
+          y = this.add.image(g.x, g.y + (kd ? 29 : 25), "z_insa_halkasi").setDisplaySize((kd ? 236 : 196) * hk, (kd ? 134 : 116) * hk).setDepth(g.y - 40);
+          y.halka = 1;
+        }
         if (kd) {
           golgeYumusak(this);
           let sg = zeminSigdir(e.buildSpots, g.x, g.y, 231, 128 / 231, ZEMIN_MIN_K),
@@ -27022,6 +27027,7 @@ class Rs extends Phaser.Scene {
       im.kokA ??= im.alpha;
       if (!im.kokA) return;
       let h = this.yuvaAlfa(i, this.gold, this.yuvaEnAz ?? 0, i === sec, ogretici) * im.kokA;
+      if (im.halka && h < 0.5) h = 0.12; // N379: altin yetmezken halka cekilir, tas yuva resimde zaten gorunur
       im.alpha += (h - im.alpha) * 0.15;
     });
   }

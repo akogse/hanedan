@@ -1245,10 +1245,10 @@ def _():
         elif n < t: out.append(f'harita denetimi {k}: {n} < mandal {t}: python -E araclar/harita_denetim.py --mandal ile mandalı indir')
     return out
 
-@kontrol('plaka_boyali_kodu', 'N186: setupBattle yuva döngüsünde TABLO.plakaBoyali bayrağı kule_zemin sprite çizimini atlar (yuva işareti görünmez; N366: cift tas deseni)')
+@kontrol('plaka_boyali_kodu', 'N186: setupBattle yuva döngüsünde TABLO.plakaBoyali bayrağı kule_zemin sprite çizimini atlar (yuva işareti = içi boş altın halka; N366/N379)')
 def _():
     o = oyun()
-    return [] if (re.search(r'if \(TB\?\.plakaBoyali\) y\.setAlpha\(0\)', o) and re.search(r'if \(TB && !TB\.plakaBoyali && M\("kule_zemin"\)\)', o)) else ['plakaBoyali kod yolu yok/bozuk']
+    return [] if (re.search(r'if \(TB\?\.plakaBoyali \|\| kd\) \{\s*y\.destroy\(\);[^}]*?"z_insa_halkasi"', o) and re.search(r'if \(TB && !TB\.plakaBoyali && M\("kule_zemin"\)\)', o)) else ['plakaBoyali kod yolu yok/bozuk']
 
 @kontrol('harita_baglama_sentetik', 'N184: dönen harita görselini oyuna bağlama betiği (3:2 oturt/kırp, plaka <=12 ve yol ekseni <=16 birim sapma ölçümü, tolerans dışında ayrı veri) sentetik testi')
 def _():

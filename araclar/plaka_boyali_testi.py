@@ -10,7 +10,7 @@ except Exception: pass
 OLC = """()=>{const b=window.__game.scene.getScene('Battle'); const sp=b.children.list.filter(o=>o.texture&&/^kule_zemin/.test(o.texture.key)&&o.depth<9999);
  const n=b.stage.buildSpots.length, im=b.spotImgs.filter(x=>x&&x.active&&x.visible).length;
  const s0=b.stage.buildSpots[0], hit=b.hitSpot(s0.x,s0.y+20); b.insaDokun(0);
- return {bayrak:!!b.stage.tablo.plakaBoyali, plakaSprite:sp.length, yuva:n, spotImg:im, hit0:hit, alfa:b.spotImgs[0].alpha, tablo:!!b.stage.tablo}}"""
+ return {bayrak:!!b.stage.tablo.plakaBoyali, plakaSprite:sp.length, yuva:n, spotImg:im, hit0:hit, alfa:b.spotImgs[0].alpha, doku:b.spotImgs.every(x=>x.texture.key==='z_insa_halkasi'), kokA:b.spotImgs[0].kokA??1, tablo:!!b.stage.tablo}}"""
 def kos(pg, bayrak, sid=24):
     pg.evaluate("(f)=>{for(const k of Object.keys(TABLO)) TABLO[k].plakaBoyali=f?true:undefined;}", bayrak)
     pg.evaluate(Z.BASLAT, sid); pg.wait_for_function(Z.BEKLE, timeout=60000); pg.wait_for_timeout(1500)
@@ -40,7 +40,8 @@ def degerlendir(pg, pe=()):
     if kapali['plakaSprite'] != kapali['yuva']: hata.append(f'bayrak kapalı: plaka sprite {kapali["plakaSprite"]} != yuva {kapali["yuva"]} (davranış değişmiş)')
     if acik['plakaSprite'] != 0: hata.append(f'bayrak açık: {acik["plakaSprite"]} plaka sprite çizilmiş (0 beklenir)')
     if acik['spotImg'] != acik['yuva'] or acik['hit0'] != 0: hata.append(f'bayrak açık: yuva işareti/hit bozuk {acik}')
-    if not (0 < acik['alfa'] <= 0.6): hata.append(f'bayrak açık: yuva halkası alfa {acik["alfa"]}')
+    if not acik['doku']: hata.append('bayrak açık: yuva işareti içi boş altın halka değil (N379: taş desenli eski işaret boyalı plakada çift desen yapıyor)')
+    if not (acik['alfa'] > 0 and acik['kokA'] > 0): hata.append(f'bayrak açık: yuva halkası görünmüyor {acik}')
     if kapali2['plakaSprite'] != kapali['plakaSprite'] or kapali2['spotImg'] != kapali['spotImg']: hata.append('bayrak geri kapatılınca davranış aynı değil')
     if pe: hata.append('pageerror: ' + pe[0])
     return hata
