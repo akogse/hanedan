@@ -150,7 +150,7 @@ def boz_uygula(pg, k, tur):
         'kale_kaydir': "(t)=>{if(t.takim.x==null){const p=t.paths[0].at(-1); t.takim.x=p.x; t.takim.y=p.y} t.takim.x-=50; t.takim.y-=80}",
         'yol_kaydir': "(t)=>{t.paths=t.paths.map(p=>p.map((q,i)=>{const f=i/(p.length-1), a=Math.max(0,Math.min(1,(f-0.3)/0.08,(0.62-f)/0.08)); return {x:q.x,y:q.y-170*a}}))}",
         'kahraman_dugme': None,
-        'kahraman_kale': "(t)=>{const p=t.paths[0].at(-1); const q=t.takim.x==null?p:t.takim; t.takim.kahraman={x:q.x-120,y:q.y}}",
+        'kahraman_kale': "(t)=>{const p=t.paths[0].at(-1); const q=t.takim.x==null?p:t.takim; t.takim.kahraman={x:q.x+90,y:q.y-90}}",
         'kale_yukari': "(t)=>{if(t.takim.x==null){const p=t.paths[0].at(-1); t.takim.x=p.x; t.takim.y=p.y} t.takim.y-=420}",
         'altin': "(t)=>{t.altin=360}",
     }[tur]
@@ -307,6 +307,11 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
     guven = yol is not None and tnr >= TNR_TABAN and tpr >= TPR_TABAN and gen <= GEN_TAVAN
     gv = f'yol ayirt: tpr {tpr:.2f} tnr {tnr:.2f} genislik {gen:.0f}'
     if yol is None: yol = np.zeros((H, W), bool)
+    # yuva altlari siniflandirmaya girmez (plaka boyasi karisir); orada yol = dusman yolunun olculen genislikteki koridoru.
+    # Yoksa yuvasi yolun ortasinda olan kule 'uzak' olculur (kanit kosusu --boz kule_yolda bunu yakaladi)
+    kor = np.zeros((H, W), np.uint8)
+    for p_ in yol_px: cv2.polylines(kor, [p_.astype(np.int32)], False, 1, max(3, int(min(gen or 80, 100) * z * 0.8)))
+    yol_taban = yol | (kor.astype(bool) & haric & ~kalın & ~HUD)
     icinde = lambda q: 0 <= q[0] < W and 0 <= q[1] < H
     # agiz
     agiz_cizgi = None
@@ -342,7 +347,7 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
         elif kay > AGIZ_KAYMA or dolu < AGIZ_DOLU: R['agiz'] = sonuc('olculemez', val, f'sinirda (olcum belirsizligi +-{err:.2f})')
         else: R['agiz'] = sonuc('gecti', val)
     # kule tabani - yol
-    mes_px = cv2.distanceTransform((~yol).astype(np.uint8), cv2.DIST_L2, 5)
+    mes_px = cv2.distanceTransform((~yol_taban).astype(np.uint8), cv2.DIST_L2, 5)
     taban, elips, yok_ = [], [], []
     for i, m in enumerate(kuleler):
         ys, xs = np.nonzero(m)
