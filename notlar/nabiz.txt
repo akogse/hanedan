@@ -979,3 +979,4 @@
 25.12 02:51 | BULUT: N362/4 bulut-h8 34cee5a3: hasarli kale kar/gece/firtina + h09d kaide_lav baglandi (n362/bulut/hasar.jpg). 5 test 0, gerileme 14. Denge ayari ikinci olcumde
 25.12 03:20 | BULUT: n368-birlestirme hazir (h8 + ipad + zemin, 5 test 0, gerileme 14). Inceleyen dali buraya katabilir. Bolum bolum tur basliyor (N368). Denge ayarinin son olcumu suruyor, sonra bu dala gelecek
 25.12 03:32 | BULUT: h01t TAMAM (tur+bot+5 test), n368-birlestirme f8b7410e, notlar/inceleme/n368/DURUM.md. Denge (N365 yerlesimi) bu dalda. Sirada 14 haritanin turu
+25.12 04:23 | BULUT: HATA bulundu+duzeltildi n368-birlestirme d49c2f62: n260Bant onceki haritadan tasiniyordu; h10d -> h11d gecisinde kale 200 birim (minicik). Ayni kod main'de de var. N369 alindi, inceleyen commitleriyle birlestirildi, 5 test 0
