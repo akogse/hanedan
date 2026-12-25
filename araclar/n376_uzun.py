@@ -106,7 +106,7 @@ def gpu_izle():
                 if open(A.kilit[0]).read().split()[0] == A.kilit[1]:
                     open(A.kilit[0], 'w').write(f'{A.kilit[1]} {int(time.time())}\n')
             except Exception: pass
-        time.sleep(20)
+        time.sleep(60)
 
 class Sessiz(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -182,7 +182,7 @@ def main():
             durum['bolum'] = sid; etiket(f'yukle {sid}')
             pg.evaluate("""(sid)=>{const g=window.__game; const s=g.scene.getScenes(true).find(x=>x.scene.key!=='Arka'&&x.scene.key!=='Hud');
                 s.scene.start('Battle',{stageId:sid})}""", sid)
-            y = bekle(SAVAS, f'savas {sid}'); etiket(f'savas {sid}'); return y
+            y = bekle(SAVAS + f"&&window.__game.scene.getScene('Battle').stage.id==={sid}", f'savas {sid}'); etiket(f'savas {sid}'); return y
         def haritaya():
             etiket(f'donus {durum["bolum"]}')
             # sonuc ekranindaki / duraklat menusundeki "Harita" dugmesinin yaptigi cagri
