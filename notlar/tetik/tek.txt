@@ -1,4 +1,2 @@
-# N388 ilk deneme
-kapi h01t h02t h05t
-zorluk 9
-gerileme
+# N388 butun haritalar: kahraman yeri (oneri)
+kahraman
