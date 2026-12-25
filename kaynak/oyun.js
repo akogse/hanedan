@@ -14324,7 +14324,7 @@ var TABLO = {
     kaleIsik: { doy: -0.12, kontrast: 0.04 },
   },
   harita_stage2_donus: {
-    altin: 1.125, // N376: N369 'altin 360' baslangic altiniydi; bu alan CARPAN (320 x 1.125 = 360). h02d botu yeniden kosulmali
+    altin: 1.25, // N379: carpan; h02d orta bot 1.125 = 8/10, 1.25 = 9/10, usta 1/1 (main 10/10)
     img: "tablo_stage2_donus_e",
     kaleHava: "firtina",
     kaleTint: 0xf6e9ff,

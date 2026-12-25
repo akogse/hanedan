@@ -52,3 +52,9 @@ Seçenekler: (a) kabul: iki testin beklentisi güncellenir; (b) vurgu kalsın: b
 - Bölüm 4 dışındaki aktarılan haritalarda bot koşusu yapmadım.
 - Harita yerleşimi/görsel kalite incelemesi yapmadım; kareleri yalnız yükleme/hata/altın için taradım. Kareler 932x430, dalga başı kamerası sırasında.
 - Ölçümler headless Chrome'da; gerçek cihazda deneme yok.
+
+## N379 (e9bf7c29 ve sonrası)
+- (a) t_anlasilirlik_savas, t_plaka_boyali, plaka_boyali_kodu: 3/3 yeşil.
+- (b) e9bf7c29 tam gerileme 36/322; tek yeni kırmızı test hatasıydı (spotImgs önceki bölümün ölü girişlerini taşıyor). 4d59d027 ile 35/322, main'e göre yeni kırmızı 0.
+- (c) 34/34 aç/kapa temiz. (d) öğretici, kış (bölüm 7), gece (bölüm 3) 844 ve 1050: altın halka görünüyor, çift taş deseni yok.
+- h02d orta bot, 10 tohum: 1.125 = 8/10, 1.25 = 9/10 (seçildi; 1.35 gerekmedi), usta 1/1.
