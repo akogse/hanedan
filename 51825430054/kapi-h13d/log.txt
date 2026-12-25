@@ -1,0 +1,33 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (179, 338), 'barracks': (173, 168), 'fire': (176, 241), 'frost': (171, 238), 'ballista': (159, 168), 'storm': (191, 365), 'eagle': (176, 335), 'alchemist': (162, 362), 'rune': (173, 276)} -> en genis storm en yuksek storm
+h13d: cikis 1 ihlal=['agiz', 'kahraman_yeri', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.48, 'dolu': 0.44} 
+   667x375 taban_yol: ihlal 0.0 G8 0
+   667x375 kahraman_yeri: ihlal 1 govde kalede %1
+   844x390 agiz: ihlal {'kayma': 0.42, 'dolu': 0.55} 
+   844x390 taban_yol: ihlal 0.0 G8 0
+   844x390 kahraman_yeri: ihlal 1 govde kalede %2
+   1050x450 agiz: ihlal {'kayma': 0.44, 'dolu': 0.5} 
+   1050x450 taban_yol: ihlal 0.0 G8 0
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %2
+   1194x834 agiz: ihlal {'kayma': 0.46, 'dolu': 0.55} 
+   1194x834 taban_yol: ihlal 0.0 G8 0
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %2
+h15t: cikis 1 ihlal=['agiz', 'kahraman_yeri', 'simge_kale'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.09, 'dolu': 0.53} 
+   844x390 agiz: ihlal {'kayma': 0.11, 'dolu': 0.35} 
+   844x390 kahraman_yeri: ihlal 1 govde kalede %1
+   1050x450 agiz: ihlal {'kayma': 0.15, 'dolu': 0.5} 
+   1050x450 simge_kale: ihlal 80 
+   1050x450 kahraman_yeri: ihlal 2 govde kalede %1; halka kalede %2
+   1194x834 agiz: ihlal {'kayma': 0.04, 'dolu': 0.24} 
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %2
+h15d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kahraman_yeri', 'simge_kale'] olculemez=[]
+   667x375 dusman_boyada: ihlal 0.105 en uzun 216
+   844x390 agiz: ihlal {'kayma': 0.2, 'dolu': 0.86} 
+   844x390 kahraman_yeri: ihlal 1 halka kalede %2
+   844x390 dusman_boyada: ihlal 0.091 en uzun 280
+   1050x450 agiz: olculemez {'kayma': 0.05, 'dolu': 0.85} sinirda (olcum belirsizligi +-0.06)
+   1050x450 simge_kale: ihlal 58 
+   1050x450 dusman_boyada: ihlal 0.077 en uzun 320
+   1194x834 dusman_boyada: ihlal 0.088 en uzun 104
+harita kapisi: 3 harita, 3 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

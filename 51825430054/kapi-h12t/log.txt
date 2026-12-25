@@ -1,0 +1,40 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (174, 336), 'barracks': (183, 179), 'fire': (172, 238), 'frost': (172, 238), 'ballista': (162, 167), 'storm': (188, 365), 'eagle': (179, 334), 'alchemist': (160, 346), 'rune': (169, 275)} -> en genis storm en yuksek storm
+h12t: cikis 1 ihlal=['agiz', 'dusman_boyada', 'taban_yol'] olculemez=[]
+   667x375 agiz: olculemez {'kayma': 0.11, 'dolu': 0.94} sinirda (olcum belirsizligi +-0.08)
+   667x375 dusman_boyada: ihlal 0.032 en uzun 88
+   844x390 agiz: ihlal {'kayma': 0.38, 'dolu': 0.62} 
+   844x390 taban_yol: ihlal 3.5 G2 3
+   844x390 dusman_boyada: ihlal 0.041 en uzun 120
+   1050x450 agiz: ihlal {'kayma': 0.46, 'dolu': 0.69} 
+   1050x450 taban_yol: ihlal 6.2 G2 6
+   1050x450 dusman_boyada: ihlal 0.027 en uzun 72
+   1194x834 agiz: ihlal {'kayma': 0.2, 'dolu': 0.64} 
+   1194x834 taban_yol: ihlal 5.2 G2 5
+   1194x834 dusman_boyada: ihlal 0.013 en uzun 64
+h11d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kahraman_yeri', 'kale_boy', 'kule_hud', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   667x375 taban_yol: ihlal 0.0 G1 4 G2 0 G7 0 G9 4
+   667x375 kale_boy: ihlal 0.87 cizilen 911 / takim 1050
+   667x375 kahraman_yeri: ihlal 1 govde kalede %1
+   667x375 dusman_boyada: ihlal 0.046 en uzun 64
+   844x390 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   844x390 taban_yol: ihlal 0.0 G1 0 G2 0 G7 0 G9 0
+   844x390 kahraman_yeri: ihlal 1 govde kalede %1
+   844x390 dusman_boyada: ihlal 0.046 en uzun 64
+   1050x450 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1050x450 kule_hud: ihlal 0.207 G8 HUD %21
+   1050x450 kale_boy: ihlal 0.86 cizilen 903 / takim 1050
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %2
+   1050x450 dusman_boyada: ihlal 0.063 en uzun 88
+   1194x834 agiz: ihlal {'kayma': 0.67, 'dolu': 0.64} 
+   1194x834 taban_yol: ihlal 2.4 G9 2
+   1194x834 kahraman_yeri: ihlal 2 govde kalede %2; halka kalede %1
+h13t: cikis 1 ihlal=['agiz', 'taban_yol'] olculemez=[]
+   667x375 taban_yol: ihlal 5.5 G3 6 G5 6
+   844x390 agiz: ihlal {'kayma': 0.28, 'dolu': 0.4} 
+   844x390 taban_yol: ihlal 4.4 G1 6 G3 4 G5 4
+   1050x450 agiz: ihlal {'kayma': 0.04, 'dolu': 0.6} 
+   1050x450 taban_yol: ihlal 3.5 G1 4 G3 7 G5 4
+   1194x834 agiz: ihlal {'kayma': 0.08, 'dolu': 0.53} 
+   1194x834 taban_yol: ihlal 0.0 G1 3 G3 3 G5 0
+harita kapisi: 3 harita, 3 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

@@ -1,0 +1,15 @@
+== bolum 7 harita_stage3_donus surum 0f66830 taban 430 carpan 1.0 bant 14-18/20 ek {"can": 0.85, "aralik": 1.25}
+bolum 7 usta {"harita_stage3_donus":{"can":0.85,"aralik":1.25,"altin":1.0}} gecen 3/3 bas_altin 680 dalga 6,6,6
+bolum 7 orta {"harita_stage3_donus":{"can":0.85,"aralik":1.25,"altin":1.0}} gecen 6/10 bas_altin 470 dalga 6,6,6,6,3,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"can":0.85,"aralik":1.25,"altin":1.0}} gecen 11/20 bas_altin 470 dalga 6,5,6,6,3,6,6,6,6,6,6,3,4,5,6,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"can":0.85,"aralik":1.25,"altin":1.093}} gecen 6/10 bas_altin 510 dalga 6,6,6,6,3,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"can":0.85,"aralik":1.25,"altin":1.093}} gecen 12/20 bas_altin 510 dalga 6,6,6,6,3,6,6,6,6,6,6,3,4,5,6,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"can":0.85,"aralik":1.25,"altin":1.186}} gecen 7/10 bas_altin 550 dalga 6,6,6,6,3,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"can":0.85,"aralik":1.25,"altin":1.186}} gecen 14/20 bas_altin 550 dalga 6,6,6,6,3,6,6,6,6,6,6,3,4,6,6,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"can":0.85,"aralik":1.25,"altin":1.1395}} gecen 6/10 bas_altin 530 dalga 6,6,6,6,4,6,6,5,6,6
+bolum 7 orta {"harita_stage3_donus":{"can":0.85,"aralik":1.25,"altin":1.1395}} gecen 10/20 bas_altin 530 dalga 6,6,6,6,3,6,6,6,6,6,6,3,4,5,6,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"can":0.85,"aralik":1.25,"altin":1.1628}} gecen 6/10 bas_altin 540 dalga 6,6,6,6,3,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"can":0.85,"aralik":1.25,"altin":1.1628}} gecen 14/20 bas_altin 540 dalga 6,6,6,6,3,6,6,6,6,6,6,3,4,5,5,6,6,6,6,6
+bolum 7 ONERI {"harita_stage3_donus": {"can": 0.85, "aralik": 1.25, "altin": 1.1628}} orta 14/20 
+bolum 7 usta {"harita_stage3_donus":{"can":0.85,"aralik":1.25,"altin":1.1628}} gecen 3/3 bas_altin 760 dalga 6,6,6
+BITTI

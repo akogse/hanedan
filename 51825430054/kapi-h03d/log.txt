@@ -1,0 +1,35 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (176, 338), 'barracks': (183, 179), 'fire': (182, 238), 'frost': (171, 235), 'ballista': (162, 168), 'storm': (191, 365), 'eagle': (176, 335), 'alchemist': (159, 365), 'rune': (176, 273)} -> en genis storm en yuksek storm
+h03d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kahraman_yeri', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.31, 'dolu': 0.5} 
+   667x375 dusman_boyada: ihlal 0.027 en uzun 184
+   844x390 agiz: ihlal {'kayma': 0.31, 'dolu': 0.5} 
+   844x390 taban_yol: ihlal 4.4 G10 4
+   844x390 dusman_boyada: ihlal 0.025 en uzun 184
+   1050x450 agiz: ihlal {'kayma': 0.37, 'dolu': 0.56} 
+   1050x450 taban_yol: ihlal 3.5 G10 4
+   1050x450 kahraman_yeri: ihlal 1 halka kalede %1
+   1050x450 dusman_boyada: ihlal 0.025 en uzun 184
+   1194x834 agiz: ihlal {'kayma': 0.29, 'dolu': 0.74} 
+   1194x834 dusman_boyada: ihlal 0.026 en uzun 192
+h04d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'taban_yol'] olculemez=['kahraman']
+   667x375 agiz: ihlal {'kayma': 0.69, 'dolu': 0.67} 
+   667x375 taban_yol: ihlal 0.0 G4 0 G6 0 G7 0 G8 8
+   667x375 dusman_boyada: ihlal 0.112 en uzun 448
+   844x390 agiz: ihlal {'kayma': 0.27, 'dolu': 0.65} 
+   844x390 taban_yol: ihlal 0.0 G4 0 G6 0 G7 0 G8 0 G12 6
+   844x390 dusman_boyada: ihlal 0.071 en uzun 432
+   1050x450 agiz: olculemez None yol ayirt: tpr 0.96 tnr 0.90 genislik 172
+   1050x450 taban_yol: olculemez None yol ayirt: tpr 0.96 tnr 0.90 genislik 172
+   1050x450 kahraman: olculemez None yol ustunde mi olculemiyor (yol ayirt: tpr 0.96 tnr 0.90 genislik 172); HUD/kule/plaka temiz
+   1050x450 dusman_boyada: olculemez None yol ayirt: tpr 0.96 tnr 0.90 genislik 172
+   1194x834 taban_yol: ihlal 0.0 G4 0 G6 0 G7 0 G8 3 G11 4
+   1194x834 dusman_boyada: ihlal 0.128 en uzun 432
+h05t: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kale_boy'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.3, 'dolu': 1.0} 
+   667x375 dusman_boyada: ihlal 0.023 en uzun 104
+   844x390 agiz: ihlal {'kayma': 0.68, 'dolu': 0.67} 
+   844x390 dusman_boyada: ihlal 0.032 en uzun 112
+   1050x450 agiz: ihlal {'kayma': 0.43, 'dolu': 1.0} 
+   1050x450 kale_boy: ihlal 0.78 cizilen 514 / takim 655
+   1194x834 agiz: ihlal {'kayma': 0.42, 'dolu': 1.0} 
+harita kapisi: 3 harita, 3 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

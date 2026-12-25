@@ -1,0 +1,22 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (172, 339), 'barracks': (179, 174), 'fire': (174, 238), 'frost': (172, 233), 'ballista': (154, 167), 'storm': (183, 362), 'eagle': (176, 346), 'alchemist': (153, 360), 'rune': (174, 275)} -> en genis storm en yuksek storm
+h16d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kale_boy', 'kule_hud', 'taban_yol', 'yuva_kadraj'] olculemez=['kahraman']
+   667x375 agiz: olculemez None yol ayirt: tpr 0.98 tnr 0.95 genislik 176
+   667x375 taban_yol: olculemez None yol ayirt: tpr 0.98 tnr 0.95 genislik 176
+   667x375 kale_boy: ihlal 0.71 cizilen 697 / takim 980
+   667x375 kahraman: olculemez None yol ustunde mi olculemiyor (yol ayirt: tpr 0.98 tnr 0.95 genislik 176); HUD/kule/plaka temiz
+   667x375 dusman_boyada: olculemez None yol ayirt: tpr 0.98 tnr 0.95 genislik 176
+   844x390 agiz: ihlal {'kayma': 0.88, 'dolu': 0.27} 
+   844x390 taban_yol: ihlal 0.0 G4 7 G11 0
+   844x390 kale_boy: ihlal 0.77 cizilen 754 / takim 980
+   844x390 dusman_boyada: ihlal 0.032 en uzun 96
+   1050x450 agiz: ihlal {'kayma': 0.24, 'dolu': 0.8} 
+   1050x450 taban_yol: ihlal 0.0 G4 8 G11 0
+   1050x450 kule_hud: ihlal 0.331 G5 HUD %3 G12 HUD %33
+   1050x450 kale_boy: ihlal 0.7 cizilen 682 / takim 980
+   1050x450 dusman_boyada: ihlal 0.032 en uzun 104
+   1194x834 agiz: ihlal {'kayma': 0.38, 'dolu': 0.58} 
+   1194x834 taban_yol: ihlal 2.4 G11 2
+   1194x834 kale_boy: ihlal 0.89 cizilen 871 / takim 980
+   1194x834 yuva_kadraj: ihlal 1 G8 dugme/HUD altinda
+   1194x834 dusman_boyada: ihlal 0.044 en uzun 96
+harita kapisi: 1 harita, 1 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

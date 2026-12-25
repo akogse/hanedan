@@ -1,0 +1,2 @@
+== bolum 22 harita_stage12_tam surum 0f66830 taban 850 carpan 1.0 bant 6-12/20 ek {"can": 0.9, "aralik": 1.25}
+bolum 22 usta {"harita_stage12_tam":{"can":0.9,"aralik":1.25,"altin":1.0}} gecen 3/3 bas_altin 1170 dalga 11,11,11

@@ -1,0 +1,6 @@
+== bolum 11 harita_stage5_donus surum 0f66830 taban 560 carpan 1.0 bant 10-16/20 ek {"can": 0.9, "aralik": 1.25}
+bolum 11 usta {"harita_stage5_donus":{"can":0.9,"aralik":1.25,"altin":1.0}} gecen 3/3 bas_altin 835 dalga 8,8,8
+bolum 11 orta {"harita_stage5_donus":{"can":0.9,"aralik":1.25,"altin":1.0}} gecen 7/10 bas_altin 625 dalga 4,8,8,8,8,8,8,4,8,5
+bolum 11 orta {"harita_stage5_donus":{"can":0.9,"aralik":1.25,"altin":1.0}} gecen 13/20 bas_altin 625 dalga 4,8,8,8,8,8,5,4,8,4,8,4,8,8,8,8,8,5,5,8
+bolum 11 ONERI {"harita_stage5_donus": {"can": 0.9, "aralik": 1.25, "altin": 1.0}} orta 13/20 
+BITTI
