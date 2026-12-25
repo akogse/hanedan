@@ -39,8 +39,15 @@ CUBUK_KALE = 0.02       # N380: tac + can cubugu kutusunun kale gorseline (kopru
 AGIZ_PX = 1.5           # yol maskesi kenarinin piksel belirsizligi (agiz olcusunde)
 GEN_TAVAN = 170.0       # yol maskesi dikine genisligi (%75) bundan buyukse maske cayira tasmistir: olculemiyor (kopru agzi ~80-105)
 YOL_OLCULERI = ('agiz', 'taban_yol', 'kahraman', 'dusman_boyada')
-OLCULER = ('altin', 'agiz', 'taban_yol', 'ortme', 'kahraman', 'halka', 'cubuk', 'kale_hud', 'kule_hud', 'dusman_boyada')
-BASLIK = {'altin': 'baslangic altini', 'agiz': 'yol-kopru agzi', 'taban_yol': 'kule tabani-yol', 'ortme': 'kule ortmesi', 'kahraman': 'kahraman', 'halka': 'ayak halkasi-yuva', 'cubuk': 'tac/cubuk-kale', 'kale_hud': 'kale tepesi-HUD', 'kule_hud': 'kule tepesi-HUD', 'dusman_boyada': 'dusman boyada'}
+# N384 (inceleyenin gozle yakaladiklari)
+KALE_BOY = 0.9          # cizilen kale genisligi >= takim.g x 0,9 (kadraja sigmayan kaleyi oyun 200 birime kadar kucultur: 'ekranda kale yok')
+YUVA_PAY = 1.0          # yuva plakasinin alt kenari ekran altindan en az bir yari yukseklik (halka payi) yukarida
+YUVA_HUD = 0.02         # yuva elipsinin HUD/dugme altinda kalan payi en cok
+FIGUR_YUVA = 0.04       # kahraman cizimi (govde+halka) bos yuva elipsine binen payi en cok
+FIGUR_YOL = 0.12        # kahraman ayak bolgesinin (cizimin alt %30'u) dusman yolu seridine binen payi en cok
+SIMGE_KALE = 40         # HUD simgesi ile kale cizimi ortusen piksel en cok
+OLCULER = ('altin', 'kale_boy', 'yuva_kadraj', 'figur', 'simge_kale','agiz', 'taban_yol', 'ortme', 'kahraman', 'halka', 'cubuk', 'kale_hud', 'kule_hud', 'dusman_boyada')
+BASLIK = {'kale_boy': 'kale boyu', 'yuva_kadraj': 'yuva kadrajda', 'figur': 'kahraman-yuva/yol (cizim)', 'simge_kale': 'simge-sur','altin': 'baslangic altini', 'agiz': 'yol-kopru agzi', 'taban_yol': 'kule tabani-yol', 'ortme': 'kule ortmesi', 'kahraman': 'kahraman', 'halka': 'ayak halkasi-yuva', 'cubuk': 'tac/cubuk-kale', 'kale_hud': 'kale tepesi-HUD', 'kule_hud': 'kule tepesi-HUD', 'dusman_boyada': 'dusman boyada'}
 
 def oku(p):
     with open(os.path.join(KOK, p), encoding='utf-8') as f: return f.read()
@@ -125,7 +132,7 @@ JS_KAM = f"()=>{{const b={B},c=b.cameras.main; return [c.worldView.x,c.worldView
 JS_BILGI = f"""()=>{{const b={B},c=b.cameras.main,k=b.castle,cv=window.__game.canvas.getBoundingClientRect(),sc=cv.width/window.__game.scale.width;
  return {{s:sc,z:c.zoom*sc,vx:c.worldView.x,vy:c.worldView.y,ox:cv.left,oy:cv.top,
   yollar:b.paths.map(p=>{{const o=[];for(let d=0;d<=p.length;d+=8){{const q=p.at(d);o.push([q.x,q.y])}}return o}}),
-  yuva:b.stage.buildSpots.map(q=>[q.x,q.y]), kale:{{x:k.x,y:k.y,w:k.displayWidth,h:k.displayHeight,ox:k.originX,oy:k.originY,flip:k.flipX,d:k.depth}},
+  yuva:b.stage.buildSpots.map(q=>[q.x,q.y]), gtak:b.stage.tablo?.takim?.g||0, kale:{{x:k.x,y:k.y,w:k.displayWidth,h:k.displayHeight,ox:k.originX,oy:k.originY,flip:k.flipX,d:k.depth}},
   kahraman:[b.hero.view.x,b.hero.view.y], halka:[b.hero.view.x,b.hero.view.y+4*b.hero.view.scaleY],
   plaka:b.stage.buildSpots.map((q,i)=>{{const kd=b.kaideler?.[i]; if(kd) return [kd.x,kd.y,kd.displayWidth/252]; const s=b.spotImgs?.[i]; if(s&&s.active&&s.alpha>0.05&&s.displayWidth>190) return [s.x,s.y,Math.min(1,s.displayWidth/230)]; return [q.x,q.y+22,1]}}),
   cubuk:(()=>{{const h=b.hero; if(!h.img) return null; const ck='bar_cerceve_dost', K=BAR_KANAL[ck], B=11; const ust=figurUstu(h.view,h.img)-4-(B/(K[3]-K[2]))*(1-K[2]); return cubukKutu(h.x,ust,90,B,K)}})(), tipler:Object.keys(oe).filter(t=>oe[t].implemented&&t!=='mine')}}}}"""
@@ -403,6 +410,30 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
             a_, b_ = px(d0), px(d1); cv2.rectangle(M_, (int(a_[0]), int(a_[1])), (int(b_[0]), int(b_[1])), 1, -1)
         kb_ = float((M_.astype(bool) & KALE).sum()) / max(1.0, float(M_.sum()))
         R['cubuk'] = sonuc('gecti' if kb_ <= CUBUK_KALE else 'ihlal', round(kb_, 3))
+    # N384: kale boyu, yuva kadraji, kahraman cizimi, simge-sur
+    if I['gtak']:
+        or_ = I['kale']['w'] / I['gtak']
+        R['kale_boy'] = sonuc('gecti' if or_ >= KALE_BOY else 'ihlal', round(float(or_), 2), '' if or_ >= KALE_BOY else f"cizilen {I['kale']['w']:.0f} / takim {I['gtak']:.0f}")
+    else: R['kale_boy'] = sonuc('gecti', 1)
+    kotu_, figur_ = [], []
+    ysK, xsK = np.nonzero(KH)
+    for i, q in enumerate(I['plaka']):
+        c_ = px((q[0], q[1])); a_, b_ = PLAKA_A * q[2] * z, PLAKA_B * q[2] * z
+        e_ = np.zeros((H, W), np.uint8); cv2.ellipse(e_, (int(c_[0]), int(c_[1])), (max(2, int(a_ * .9)), max(2, int(b_ * .9))), 0, 0, 360, 1, -1); e_ = e_.astype(bool)
+        if c_[1] + b_ * (1 + YUVA_PAY) > H or c_[0] - a_ < 0 or c_[0] + a_ > W: kotu_.append(f'G{i + 1} ekran kenarinda')
+        elif (e_ & HUD).sum() > YUVA_HUD * max(1, e_.sum()): kotu_.append(f'G{i + 1} dugme/HUD altinda')
+        if len(ysK) and (KH & e_).sum() > FIGUR_YUVA * len(ysK): figur_.append(f'G{i + 1} uzerinde')
+    R['yuva_kadraj'] = sonuc('ihlal' if kotu_ else 'gecti', len(kotu_), ' '.join(kotu_[:6]))
+    if len(ysK) >= 30:
+        alt_ = np.zeros((H, W), bool); sinir = ysK.max() - 0.3 * (ysK.max() - ysK.min()); alt_[ysK[ysK >= sinir], xsK[ysK >= sinir]] = True
+        ser = np.zeros((H, W), np.uint8)
+        for p_ in yol_px: cv2.polylines(ser, [p_.astype(np.int32)], False, 1, max(3, int(64 * z)))
+        oy_ = float((alt_ & ser.astype(bool)).sum()) / max(1, alt_.sum())
+        if oy_ > FIGUR_YOL: figur_.append(f'yolun ustunde %{oy_ * 100:.0f}')
+        R['figur'] = sonuc('ihlal' if figur_ else 'gecti', len(figur_), ' '.join(figur_[:6]))
+    else: R['figur'] = sonuc('olculemez', None, 'kahraman cizimi bulunamadi')
+    sk_ = int((HUD & KALE).sum())
+    R['simge_kale'] = sonuc('ihlal' if sk_ > SIMGE_KALE else 'gecti', sk_)
     # kahraman: yol / plaka / kule / dugme altinda degil
     neden, ayak_px = [], None
     ys, xs = np.nonzero(KH)
