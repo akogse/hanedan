@@ -361,3 +361,4 @@ Kaynak: `notlar/inceleme/anayasa_kapsam.md`. Hepsi statik (tarayıcısız). `BEK
 | `genis_resim_serit_yok` (N264) | bayraklı haritada 3 ekran + 21:9'da resim dışı alan 0 (araclar/serit_olc.py --analitik --kapi) |
 | `avlu_kapali_bayrak` (N270/G10b) | TABLO.avlu bayraklı haritada kale ankrajı avlu verisinden, ön sur parçası depth 700 ile kale üstüne, yol AV.yol + kapıda biter; `?avlu=0` eski yerleşim |
 | `avlu_kilidi` (N270/G10b) | kale ayak izi avlu poligonunda / ön surun arkasında; kapı avlu.json'la ≤20; ön sur parçası kapı ağzını örtmez (araclar/avlu_kilit.py) |
+| `harita_kapisi` (N376) | bağlı (takim.acik) haritanın ölçüm kapısı kaydı yok / eski / ihlalli / ölçülemiyor; tarayıcılı koşuda eski kayıtlar yeniden ölçülür (araclar/harita_kapisi.py --denetle) |

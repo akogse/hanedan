@@ -673,6 +673,11 @@ def _():
     import duz_yuz
     return [f'{ad}: {ne} (ton aralığı {t}, eşik {duz_yuz.ESIK})' for ad, ne, t in duz_yuz.denetle()]
 
+@kontrol('harita_kapisi', 'N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py)')
+def _():
+    r = subprocess.run([sys.executable, '-X', 'utf8', yol('araclar', 'harita_kapisi.py'), '--denetle'], capture_output=True, text=True, encoding='utf-8')
+    return [] if r.returncode == 0 else [l for l in (r.stdout + r.stderr).splitlines() if 'BULGU' in l] or ['harita_kapisi cikis ' + str(r.returncode)]
+
 def statik(sec=None):
     bulgu = []
     for ad, kusur, fn in STATIK:
@@ -1633,6 +1638,9 @@ def _():
     return out
 
 def calistir(yalniz_statik=False, sec=None):
+    # N376: tarayicili kosuda eskimis harita kapisi kayitlari once yeniden olculur; hukum asagidaki statik `harita_kapisi` kontrolunde
+    if not yalniz_statik and (not sec or 'harita_kapisi' in sec):
+        subprocess.run([sys.executable, '-X', 'utf8', yol('araclar', 'harita_kapisi.py'), '--bagli', '--yalniz-bayat'])
     bulgu = statik(sec)
     if not yalniz_statik: bulgu += tarayici(sec)
     return bulgu
