@@ -30826,6 +30826,11 @@ class Os extends Phaser.Scene {
       (o.add(F(this, u ? -385 : -330, BYB, 176, 84, m("end.retry"), () => this.restart(), "stone")),
         o.add(F(this, u ? -201 : -100, BYB, 176, 84, m("end.map"), () => this.b.scene.start("Map"), "stone")));
       ganimetHabercisi(this, o, u ? 25 : 200, BYB, e, hzToplam, hzYazi, ok);
+    } else if (!e.victory && e.teselli > 0) {
+      // yenilgide de haberci: takılan oyuncunun güçlenmesi hızlanır
+      (o.add(F(this, -350, BYB, 220, 84, m("end.retry"), () => this.restart(), "stone")),
+        o.add(F(this, -110, BYB, 220, 84, m("end.map"), () => this.b.scene.start("Map"), "stone")));
+      ganimetHabercisi(this, o, 205, BYB, e, e.teselli, null, ok);
     } else
       (o.add(F(this, u ? -380 : -180, BYB, 280, 84, m("end.retry"), () => this.restart(), "stone")),
         o.add(F(this, u ? -80 : 180, BYB, 280, 84, m("end.map"), () => this.b.scene.start("Map"), "stone")));
@@ -30881,7 +30886,7 @@ var REKLAM = {
   gunIlkCift: 3,
   buyukSandikHer: 10,
   buyukSandik: 150,
-  ganimetKat: 2,
+  ganimetKat: [[25, 5], [17, 4], [9, 3], [1, 2]], // N388 (kullanıcı): haberci çarpanı ilerledikçe büyür. Bedeller kazançtan hızlı arttığı için ileride ya daha çok oynanır ya haberci dinlenir
   ilkKatlamaKat: 3,
   demoSaniye: 5,
   gunSandikSinir: 5, // N171: günlük haberci sandığı sınırı, HERKES için aynı (Habercisiz Krallık yalnız reklam izlemeyi atlar, sınırı artırmaz: N141). 5 = günün 3 çift sandığı + 2 normal; benzetim: notlar/tasarim/ekonomi.md §5
@@ -30917,11 +30922,14 @@ function sandikKazan() {
   ((t.diamonds = (t.diamonds ?? 0) + el), j());
   return { el, buyuk };
 }
-// Zafer ekranı: haberciyi dinle -> ganimet katlanır (ilk seferde x3). 1. bölümde Aldric öğretir.
+function haberciKat(bolum) {
+  return REKLAM.ganimetKat.find(([b]) => bolum >= b)?.[1] ?? 2;
+}
+// Zafer (ve yenilgi) ekranı: haberciyi dinle -> kazanılan hazine katlanır (ilk seferde x3). 1. bölümde Aldric öğretir.
 function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
   let r = reklamKayit(),
     ilk = !r.ilkKatlama,
-    kat = ilk ? REKLAM.ilkKatlamaKat : REKLAM.ganimetKat,
+    kat = Math.max(ilk ? REKLAM.ilkKatlamaKat : 0, haberciKat(e.stageId > 32 ? ilerleme() : e.stageId)),
     mesgul = !1;
   let d = F(
     sc,
@@ -30949,7 +30957,7 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
       if (bal) (sc.tweens.killTweensOf(bal), sc.tweens.add({ targets: bal, alpha: 0, duration: 300, onComplete: () => bal.destroy() }));
       // düğmenin yerinde sade bir onay, üstünde kazanç
       let onay = sc.add.text(x, y, G(m("reklam.katla", { n: kat })), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: "#9fd0ff" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0),
-        not = sc.add.text(x, y - 66, "+" + ek + "  " + G(m("reklam.katlandi")), { fontFamily: DD, fontStyle: "900", fontSize: "39px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 5 }).setOrigin(0.5).setScale(0);
+        not = sc.add.text(x, y - 66, "+" + sayiYaz(ek) + "  " + G(m("reklam.katlandi")), { fontFamily: DD, fontStyle: "900", fontSize: "39px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 5 }).setOrigin(0.5).setScale(0);
       let onayS = yanSimge(sc, onay, "ikon_tamam", 28);
       (o.add([onay, not]), onayS && o.add(onayS), sc.tweens.add({ targets: not, scale: 1, duration: 360, ease: "Back.Out" }));
       sc.tweens.add({ targets: not, y: y - 120, alpha: 0, delay: 1700, duration: 900, ease: "Cubic.In", onComplete: () => not.destroy() });

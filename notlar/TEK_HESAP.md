@@ -13,3 +13,4 @@
 ## Oncelik (kullanici, 26 Ara 00:12): ONCE CIKIS
 - Cikis listesi: 1) temiz haritalar ana oyuna 2) guclendirme+zorluk tek tur 3) notlar/play_kapali_test_esigi.md acik maddeleri (demo reklam penceresi, TR dugme tasmalari) 4) ana oyunda tam gerileme 5) imzali AAB + kapali test (12 kisi/14 gun) 6) iOS TestFlight.
 - CIKIS SONRASINA: ussel para buyumesi, yeni kaynak, kullanicinin yeni fikirleri. Yeni ozellik eklenmez.
+- Reklam (kullanici 26 Ara 02:43): haberci carpani ilerledikce buyur: 1-8 x2, 9-16 x3, 17-24 x4, 25+ x5; yenilgi ekraninda da var. Bedeller (1,3 kat/seviye) kazanctan (1,15 kat/bolum) hizli artar => reklamsiz oyuncu giderek daha cok tekrar oynar. Sinir: reklamsiz oyuncu da gecebilir (zorluk olcumunde "tekrar->gecen").
