@@ -40,7 +40,7 @@ def tablolar():
         bant, ex = al('alan', r'\[(-?\d+), (-?\d+)\]'), al('ex', r'([\d.]+)')
         parca = re.search(r'(?m)^    genis_parcalar: \[(.*)\]', seg)
         out[m.group(1)] = dict(img=img.group(1), sw=int(sw.group(1)), sh=int(sh.group(1)), y0=int(y0.group(1)), alan=[int(bant.group(1)), int(bant.group(2))] if bant else None,
-                               ex=float(ex.group(1)) if ex else 0, ey=float((al('ey', r'([\d.]+)') or [0, 0])[1]), video=img.group(1).replace('tablo_', '') in vid,
+                               ex=float(ex.group(1)) if ex else 0, ey=float((al('ey', r'([\d.]+)') or [0, 0])[1]), eyb=float((al('eyb', r'([\d.]+)') or al('ey', r'([\d.]+)') or [0, 0])[1]), video=img.group(1).replace('tablo_', '') in vid,
                                parcalar=re.findall(r'img: "(\w+)"', parca.group(1)) if parca else [])
     return out
 

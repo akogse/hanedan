@@ -993,20 +993,32 @@ def b_plaka_boyali(pg, o):
     import plaka_boyali_testi as PB
     return PB.degerlendir(pg)
 
-def _ex_uyum(ex, sw, genislik):
-    """ex (mantıksal px) > 0 ise tablo görseli (sw + 2*ex) * 2 doku pikseli genişliğinde olmalı; yoksa harita kayar/gerilir"""
-    return ex == 0 or genislik == 2 * (sw + 2 * ex)
+# N387 (inceleyen karari, 25.12): doku yogunlugu "tam 2x" istenmiyor; EKRANDA bir resim pikseli <= 1,3 cihaz pikseli.
+# Gerekce: oyun resmi G.w x G.h dunya dikdortgenine gerer, keskinligi ekrandaki buyutme belirler; 1,6x resimler 932x430 DPR 3'te en cok 0,91'e duser (yakin kareler notlar/inceleme/n385/n387).
+# En uzak acilis olcegi ust siniri zc = max(W/G.w, H/G.h); en yakin zoom oyunda doku 1:1'de kesilir.
+NET_TAVAN = 1.3
+NET_EKRANLAR = ((2796, 1290), (2732, 2048))   # cihaz pikseli: 932x430 DPR 3, 1366x1024 DPR 2
 
-@kontrol('tablo_alan_ex_veri', 'N186: TABLO.ex>0 iken görsel genişliği (sw+2ex)*2 olmalı; alan bandı >1030 olan haritada exHedef kararı kayıtlı; exHedef render\'ı değiştirmez')
+def _resim_olcusu(sw, sh, ex, ey, eyb, gen, yuk):
+    """-> (ekranda bir resim pikselinin kapladigi en cok cihaz pikseli, yatay/dikey yogunluk farki orani)"""
+    k = 2304 / sw; gw, gh = (sw + 2 * ex) * k, (sh + ey + eyb) * k
+    dx, dy = gen / gw, yuk / gh
+    return max(max(W / gw, H / gh) for W, H in NET_EKRANLAR) / min(dx, dy), abs(dx / dy - 1)
+
+@kontrol('tablo_alan_ex_veri', 'N186/N387: ekranda bir resim pikseli <=1,3 cihaz pikseli, resim TABLO ex/ey ile orantili (gerilmemis); alan bandı >1030 olan haritada exHedef kararı kayıtlı')
 def _():
     import harita_genislet as HG
     from PIL import Image
     out = []
-    assert _ex_uyum(0, 1536, 3072) and _ex_uyum(200, 1536, 3872) and not _ex_uyum(200, 1536, 3072)
+    net, gerilme = _resim_olcusu(1536, 1024, 458.25, 305.5, 305.5, 3924, 2616); assert net <= NET_TAVAN and gerilme < 0.01
+    assert _resim_olcusu(1536, 1024, 458.25, 305.5, 305.5, 1962, 1308)[0] > NET_TAVAN   # yari cozunurluk yakalanir
+    assert _resim_olcusu(1536, 1024, 200, 0, 0, 3072, 2048)[1] > 0.01                   # ex payi resimde yoksa yakalanir
     s = oku('kaynak/oyun.js')
     for k, d in HG.tablolar().items():
-        w = sum(Image.open(yol('assets', f + '.webp')).size[0] for f in (d['parcalar'] or [d['img']]))  # N385: parcali tuvalde (N269) genislik parcalarin toplami
-        if not _ex_uyum(d['ex'], d['sw'], w): out.append(f'{k}: ex={d["ex"]} ama görsel genişliği {w} (beklenen {2 * (d["sw"] + 2 * d["ex"])})')
+        ims = [Image.open(yol('assets', f + '.webp')).size for f in (d['parcalar'] or [d['img']])]   # N269: parcali tuvalde genislik parcalarin toplami
+        net, gerilme = _resim_olcusu(d['sw'], d['sh'], d['ex'], d['ey'], d['eyb'], sum(w for w, _h in ims), ims[0][1])
+        if net > NET_TAVAN: out.append(f'{k}: ekranda bir resim pikseli {net:.2f} cihaz pikseli (> {NET_TAVAN})')
+        if gerilme > 0.01: out.append(f'{k}: resim TABLO olcusune gore {100 * gerilme:.1f}% gerilmis (ex/ey/eyb ile doku boyu uyusmuyor)')
         a = d['alan']
         if a and a[1] - a[0] > 1030 and not d['ex']:
             m = re.search(r'\n  ' + k + r': \{\n.*?\n  \},', s, re.S)
