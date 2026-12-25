@@ -17,6 +17,7 @@ with sync_playwright() as p:
             cv2.imwrite(f'{OUT}/{key}_dusman.jpg',np.vstack([np.hstack(im[j:j+2]) for j in range(0,len(im),2)]))
         if 'c' in T:
             pg.evaluate("()=>{const b="+BB+";b.gold=99999;b.basarimSay=()=>{};b.mey=null;const T=['archer','frost','fire','ballista','storm'];b.stage.buildSpots.forEach((q,i)=>{b.build(i,T[i%5]);const t=b.towers[i];if(t){t.insaBitir?.();t.level=3;t.applyArt()}})}")
-            pg.wait_for_function("()=>{const b="+BB+";return b.towers.every(t=>!t||(!t.insaGr&&!b.tweens.isTweening(t.sprite)))}",timeout=170000); pg.wait_for_timeout(60000); cek(pg,f'{w}_kule')
+            pg.evaluate("()=>{const b="+BB+";b.tweens.timeScale=25;b.time.timeScale=25;b.anims.globalTimeScale=4}")
+            pg.wait_for_function("()=>{const b="+BB+";return b.towers.every(t=>!t||(!t.insaGr&&!b.tweens.isTweening(t.sprite)))}",timeout=170000); pg.wait_for_timeout(int(os.environ.get('BEK','9000'))); cek(pg,f'{w}_kule')
             print('orta dokunma',pg.evaluate("()=>{const b="+BB+";return b.towers.map((t,n)=>{const o=b.hitTower(t.x,t.y-40);return (typeof o=='number'?o:b.towers.indexOf(o))===n}).every(Boolean)}"),errs[:2],flush=True)
         br.close()
