@@ -26151,6 +26151,7 @@ class Rs extends Phaser.Scene {
     // açılışta haritanın tamamı görünür (yukarıdan, hâkim bakış); parmakla yakınlaşılır.
     // ekran oranı haritadan geniş/uzunsa kalan şeritler haritanın karartılmış, büyütülmüş kopyasıyla dolar
     // genişletilmiş harita: oyun alanı üst ve alt menünün arasına sığar; menüler haritanın genişleyen kenarına oturur
+    this.n260Bant = null; // N368: sahne nesnesi yeniden kullaniliyor; onceki haritanin yuva bandi kamerayi yanlis yere ortalayip kaleyi 200 birime kuculturdu (bolum 10 -> 11)
     if (this.genis?.tablo) {
       // tek tablo: resim ekranı doldurur (kenarda boşluk, ayna ya da dolgu yok); oyun alanı menülerin arasına ortalanır,
       // yukarı kaydırınca ufuk, aşağı kaydırınca ön plan görünür
