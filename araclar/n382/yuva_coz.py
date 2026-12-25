@@ -3,6 +3,7 @@
 import sys, os, json, glob, time, math, numpy as np, cv2
 d, ad = sys.argv[1], sys.argv[2]; SURE = float(sys.argv[3]) if len(sys.argv) > 3 else 150
 PLA, PLB = 115.5, 64
+AGIZ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kopru_agzi.json'))).get(ad)
 class Ekran:
     def __init__(s, f):
         z = np.load(f); B = json.loads(str(z['bilgi'])); I = B['I']; s.ad = f
@@ -51,6 +52,13 @@ def tek(E, i, D):
     u = math.hypot((E.halka[0] - q[0] - dx) / (PLA * q[2]), (E.halka[1] - q[1] - dy) / (PLB * q[2]))
     if u < 1.75: c += 3 + (1.75 - u) * 3
     ddx, ddy = int(round(dx * z)), int(round(dy * z))
+    if AGIZ and E.der[i]:   # N388: kule govdesi kopru agzini ve son 150 birim yolu kapatmasin (oyuncu dusmanin kapiya vardigini gorur)
+        mx, my = (AGIZ[0] - E.vx) * z + E.ox, (AGIZ[1] - E.vy) * z + E.oy; r = 105 * z
+        for p in E.parca[i]:
+            if p is None: continue
+            x0, y0 = p[1] + ddx, p[2] + ddy; x1, y1 = x0 + p[0].shape[1], y0 + p[0].shape[0]
+            w = min(x1, mx + r * .7) - max(x0, mx - r); h_ = min(y1, my + r * .7) - max(y0, my - r * .4)
+            if w > 0 and h_ > 0: c += 3 + 4 * w * h_ / (r * r)
     for n, p in enumerate(E.parca[i]):
         if p is None: continue
         cx, cy, rx, ry = p[3] + ddx, p[4] + ddy, p[5], p[6]

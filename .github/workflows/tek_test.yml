@@ -26,6 +26,9 @@ jobs:
               if l[0] == 'kapi':
                   h = l[1:] or T
                   for i in range(0, len(h), 3): o.append({'ad': 'kapi-' + h[i], 'tur': 'kapi', 'arg': ' '.join(h[i:i+3])})
+              elif l[0] == 'coz':
+                  h = l[1:] or T
+                  for i in range(0, len(h), 2): o.append({'ad': 'coz-' + h[i], 'tur': 'coz', 'arg': ' '.join(h[i:i+2])})
               elif l[0] == 'kahraman':
                   h = l[1:] or T
                   for i in range(0, len(h), 3): o.append({'ad': 'kahraman-' + h[i], 'tur': 'kahraman', 'arg': ' '.join(h[i:i+3])})
@@ -63,6 +66,7 @@ jobs:
           python kaynak/derle.py > cikti/derle.txt 2>&1 || true
           case "$TUR" in
             kapi) python -X utf8 araclar/harita_kapisi.py $ARG --kare cikti/kare --rapor cikti/rapor.md 2>&1 | tee cikti/log.txt || true; cp araclar/harita_kapisi_sonuc.json cikti/ 2>/dev/null || true ;;
+            coz) python -X utf8 araclar/harita_kapisi.py $ARG --kare cikti/kare --rapor cikti/rapor.md > cikti/kapi.txt 2>&1 || true; for h in $ARG; do timeout 1500 python -X utf8 araclar/n382/yuva_coz.py cikti/kare $h 600 2>&1 | tee -a cikti/log.txt || true; done ;;
             kahraman) mkdir -p /tmp/kh; python -X utf8 araclar/kahraman_yeri.py topla /tmp/kh $ARG 2>&1 | tee cikti/log.txt || true; python -X utf8 araclar/kahraman_yeri.py sec /tmp/kh --yaz cikti/tablo.json 2>&1 | tee -a cikti/log.txt || true; cp -r /tmp/kh cikti/veri ;;
             gerileme) python -X utf8 araclar/gerileme.py 2>&1 | tee cikti/log.txt || true ;;
             zorluk) python -X utf8 araclar/zorluk_olc.py "$ARG" --cikti cikti 2>&1 | tee cikti/log.txt || true ;;

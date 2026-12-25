@@ -1,3 +1,2 @@
-# N388 kahraman yeri uygulandi: butun haritalar kapi + 16 32 zorluk
-kapi
-zorluk 16,32
+# N388 yuva cozumu: butun haritalar
+coz
