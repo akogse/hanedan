@@ -1,12 +1,12 @@
 // Çevrimdışı oynanış: sayfa her güncellemede yenilenir; görsel/ses/video bir kez iner ve güncellemelerde korunur.
 <<<<<<< HEAD
 <<<<<<< HEAD
-const V = 'hanedan-1798158027';
+const V = 'hanedan-1798158554';
 =======
-const V = 'hanedan-1798158027';
+const V = 'hanedan-1798158554';
 >>>>>>> bulut-zemin
 =======
-const V = 'hanedan-1798158027';
+const V = 'hanedan-1798158554';
 >>>>>>> origin/bulut-ipad
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(V).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest']))); });
 const VARLIK = 'hanedan-varliklar-1'; // görsel, ses, video: güncellemelerde silinmez
