@@ -24,3 +24,8 @@
 - Inceleyen gozu (N370): h01t, h01d, h02d OLUR. h06t/h06d icin N370 degisikligi yapildi.
 - 12 harita (N366 turu, b624c3a5 ustunde, BULUT gozu): kareler <harita>/tur.jpg; 667 bos da bakildi. Bot degerleri n365/bulut/denge.md (bu haritalarin yol/yuva/denge alanlari 51a66b5d'den beri ayni).
 - Bekleyen: h03d (kopru agzinda kirik S yol, N369), h10d (667/932/1194'te 8. kule 10. kulenin ortasini kapatiyor; plaka resme boyali).
+
+## N371 sira 1 (BULUT)
+- h05t: 932/1050/1194 kuleli temiz, dokunma 0 hata; usta 3/3 -> 3/3, orta 6/10 -> 6/10
+- h15d: 932/1050/1194 kuleli temiz, dokunma 0 hata; usta 1/3 -> 0/3 cikmisti, can 0.85 + altin 1400 ile 1/3; orta 0/10 -> 0/10 (egri.md'de ele alinacak)
+

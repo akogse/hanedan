@@ -14696,6 +14696,8 @@ var TABLO = {
     ankraj: b(1928, 772),
   },
   harita_stage15_donus: {
+    can: 0.85,
+    altin: 1400,
     img: "tablo_stage15_donus_boyali",
     kaleHava: "gece",
     kaleTint: 0xffffe6,
