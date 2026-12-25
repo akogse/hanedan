@@ -2,18 +2,18 @@
 | harita | tur | bot (eski -> yeni, gecen/tohum) | inceleyen gozu | dal |
 |---|---|---|---|---|
 | h01t | tamam: 4 boy bos, 667/1194 kuleli, dokunma 0 hata, dalga kamerasi kale tepesi ekranda, dusman kopruden giriyor | usta 3/3 -> 3/3, orta 10/10 -> 10/10 | OLUR (N370) | n368-birlestirme |
-| h02t | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 10/10 -> 10/10 | - | n368-birlestirme |
-| h03t | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 8/10 -> 8/10 | - | n368-birlestirme |
-| h04t | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 10/10 -> 9/10 | - | n368-birlestirme |
-| h04d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 10/10 -> 10/10 | - | n368-birlestirme |
-| h08d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 1/10 -> 2/10 | - | n368-birlestirme |
-| h09d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 3/10 -> 2/10 | - | n368-birlestirme |
-| h11d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 1/10 -> 0/10 | - | n368-birlestirme |
-| h13t | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 7/10 -> 7/10 | - | n368-birlestirme |
-| h13d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 2/2 -> 3/3, orta 0/10 -> 0/10 | - | n368-birlestirme |
-| h14d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 0/10 -> 0/10 | - | n368-birlestirme |
+| h02t | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 10/10 -> 10/10 | 844+1050 OLUR (N372/N373) | n368-birlestirme |
+| h03t | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 8/10 -> 8/10 | 844+1050 OLUR (N372/N373) | n368-birlestirme |
+| h04t | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 10/10 -> 9/10 | 844+1050 OLUR (N372/N373) | n368-birlestirme |
+| h04d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 10/10 -> 10/10 | 844+1050 OLUR (N372/N373) | n368-birlestirme |
+| h08d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 1/10 -> 2/10 | 844+1050 OLUR (N372/N373) | n368-birlestirme |
+| h09d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 3/10 -> 2/10 | DUZELT kahraman plakada, kale 562 kucuk (N372) | n368-birlestirme |
+| h11d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 1/10 -> 0/10 | 844 OLUR; DUZELT kahraman kulenin arkasinda (N373) | n368-birlestirme |
+| h13t | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 7/10 -> 7/10 | DUZELT kahraman plakada (N372) | n368-birlestirme |
+| h13d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 2/2 -> 3/3, orta 0/10 -> 0/10 | 844 OLUR (N372) | n368-birlestirme |
+| h14d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 0/10 -> 0/10 | DUZELT yol kirik S, iki plaka cifti yakin (N372) | n368-birlestirme |
 | h15t | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 1/10 -> 2/10 | - | n368-birlestirme |
-| h16d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 0/10 -> 0/10 | - | n368-birlestirme |
+| h16d | 844 bos+dalga+dusman, 667/932/1194 bos+kuleli, dokunma 0 hata | usta 3/3 -> 3/3, orta 0/10 -> 0/10 | 844+1050 OLUR (N372/N373) | n368-birlestirme |
 
 ## N369 dortlusu: BULUT botu (eski = main, yeni = n368-birlestirme; gecen/tohum)
 - h01d: usta 3/3 -> 3/3, orta 10/10 -> 10/10
