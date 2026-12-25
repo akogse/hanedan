@@ -23752,10 +23752,8 @@ class Rs extends Phaser.Scene {
       t = this.init0.resume?.hero ?? P().hero;
     if (e.sonsuz) this.sonsuzHazir = e;
     // yükleme ekranının arkasındaki harita önizlemesi her şeyden önce iner
-    {
-      let hk0 = haritaKucuk(e);
-      geriYukle(this, [hk0]);
-    }
+    let hk0 = haritaKucuk(e);
+    geriYukle(this, [hk0]);
     this.yuklenen = savasDosyalari(e, t, !!this.init0.resume);
     // N31: inemeyen görsel olursa savaş başlamaz (create'te beklenir)
     this.yukHata = [];
@@ -23769,6 +23767,8 @@ class Rs extends Phaser.Scene {
       if (tv && !this.textures.exists(tv.key)) kuyrukla(this, tv.key, tv.mask);
       // video arkada şimdiden inmeye başlar
       tv && videoHazirla(tv.video);
+      // N381: önizleme ve canlı video maskesi de bu savaşındır; listede olmadıkları için kapanışta bırakılmıyor, her yeni bölümde doku birikiyordu (32 bölümde ≈56 MB)
+      this.yuklenen.push(...[hk0, tv?.key, ck + "_maske"].filter((k) => k && !this.yuklenen.includes(k)));
     }
     if (!s.length) return;
     // bölüm yükleme ekranı: bölümün haritası karartılmış, çağ ve bölüm sırası, süslü ad, altın dolan çubuk
