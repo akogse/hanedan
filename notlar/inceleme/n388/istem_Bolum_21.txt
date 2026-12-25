@@ -1,0 +1,27 @@
+You are repairing one battle map of a mobile tower-defense game. Painted fantasy illustration, top-down 3/4 view: an old cemetery on a teal moonlit night: leaning gravestones, a glowing mausoleum, open graves with shovels, lantern posts with teal light, a wrought-iron gate, black bare trees, ground mist.
+
+INPUTS
+- Image 1 (1_sablon.png, 1536x1024): the current painting. Size, framing and position of everything stay exactly like this.
+- Image 2 (2_oyunda_boyle_duracak.png, same coordinates): PREVIEW of the game: the castle and the towers that the game itself puts on top of your painting. Use it to understand what your ground has to carry. Do NOT paint the castle or any tower.
+- Image 3 (3_isaretli.png, same coordinates): Image 1 with markings. CYAN = last piece of the road. ORANGE line F = mouth of the castle bridge. BLUE outline = level open ground for the castle. GREEN ellipses = future tower spots. The markings must NOT appear in the result.
+
+PAINT ONE IMAGE, 1536x1024:
+1. MAIN REPAIR. The dark ground at the right, where the castle will stand, is a flat empty blob. Repaint it as real night grass with moss, a few flat stones and thin mist at its rim. The mausoleum stays exactly as it is. Near the bottom edge there are pure black, empty holes (around (555,945) and (980,950)): repaint them as rocks, moss and mist like their surroundings.
+2. REMOVE ALL ROUND STONE BUILD PLATES in the whole picture (the low stone rings with paved floor lying on the ground), every one of them, with rim, paving and shadow. The ground, grass, snow, ice, water or stones of the scene run on through these places as if a plate had never been there. The game draws its own plates.
+3. ROAD TO THE BRIDGE. The last piece of the road runs through the CYAN shape as one soft curve and widens like a trodden forecourt, until at the ORANGE line from (1031, 544) to (1087, 568) it is exactly as wide as the bridge mouth. It meets this line over its FULL width, not only at one corner, and goes on about 15 px beyond it (the bridge covers that part). Same material and ruts as the road, soft natural edges. Rests of the old, blunt road end outside the CYAN shape disappear.
+4. LEVEL GROUND UNDER THE CASTLE. Everything inside the BLUE outline is one level, open, solid piece of the ground of this scene. No tree, rock, wall, stone floor, fire, slope or thick smoke in it, and no dark arc or shadow of an old wall. Where the wall will stand the ground is a little more trodden, with small stones. Around the outline it blends into the scenery without any visible border.
+5. FREE TOWER SPOTS. At the GREEN ellipses 1 (403, 279), 2 (484, 327), 3 (718, 296), 4 (985, 345), 5 (858, 410), 6 (568, 425), 7 (406, 443), 8 (361, 554), 9 (512, 615), 10 (913, 614) and about 10 px around them only plain, fairly level open ground of the scene. If a small object stands in such an ellipse, remove it completely or move it whole to the side; never cut it.
+Everything else keeps its exact place, shape, light and colour: an existing animation of smoke, fire, water and light is laid over it and has to fit. The roads outside the CYAN shape stay exactly where they are.
+
+PAINT IT, DO NOT PATCH IT (very important)
+Repaint every changed area as real painted brushwork with the image generator, in the same detail and sharpness as the picture around it. Do NOT fill areas with code, copied or tiled texture, clone stamping, blur, a flat colour or soft-edged ovals: in an earlier job this left visible oval stains, a repeating mesh pattern, pixelated bushes, a house and a ship mast cut in half. At every tower spot the ground must run on through the ellipse and beyond it with no visible edge, stain or change of colour; the ellipse itself must not be recognisable. An object that stands next to a changed area stays whole (never cut a building, tree, wall, cart or rock through the middle: either leave it whole or remove it whole). Before you deliver, zoom in on every changed area and repaint any place where an edge, a pattern or a cut object can be seen.
+
+FORBIDDEN: any castle, courtyard, wall ring, bridge to the castle, build plate, stone ring, tower at the marked spots; leftover coloured marks or numbers; text; people, soldiers, living animals; logos, frames; zooming, cropping or moving the painting; transparency.
+
+YOUR ARTISTIC JUDGEMENT (important)
+You are the art director of this map, not only its painter. If you have a better idea than the text above, richer light, better depth, a more natural way for the castle to stand there, USE IT.
+LOCKED because the game code depends on it: the course of the roads incl. the CYAN piece, the bridge mouth F, the tower spots, the level open ground inside the BLUE outline, position and scale of the painting, the size 1536x1024, the file name. If your idea needs a LOCKED item to change, do not apply it; describe it instead.
+BEFORE YOU DELIVER compare with Image 2: does the castle stand on this ground without floating, all the way round, does the road run fully into its bridge, is every tower spot free, is no old plate left? If not, repaint.
+AFTER THE IMAGE write in Turkish, in at most 5 short lines: what you improved on your own, and any idea you did not apply and why.
+
+OUTPUT FILE NAME: harita21_yuvasiz.png (exactly 1536x1024)
