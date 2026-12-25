@@ -1007,3 +1007,4 @@
 25.12 12:59 | ALDIM N380: (1) main dogrulamasi uzun kosudan sonra (~14:20), (2) n368-birlestirme birlestirme+altin yeni kolda basladi, (3) kahraman olcusu kapi kolunda
 25.12 13:24 | yeni N yok; uzun kosu 65. dk civari (~14:20), n368-birlestirme 70569ded (main alindi/altin isi suruyor), kapi 665d95fe
 25.12 13:54 | yeni N yok; uzun kosu suruyor (~14:20), ardindan main dogrulamasi; kapi 665d95fe, n368-birlestirme 70569ded
+25.12 14:19 | UZUN KOSU bitti: 2 saat, hata 0, gecis 50/50; ANCAK tarayici surecinin bellegi sahne gecisiyle dogrusal buyuyor (73 -> 1200+ MB): telefonda cokme riski, kok neden araniyor. Simdi main dogrulamasi
