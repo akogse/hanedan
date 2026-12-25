@@ -996,3 +996,4 @@
 25.12 10:54 | yeni N yok; altin hatasi duzeltmesi henuz push edilmedi (kol calisiyor, kilit onda)
 25.12 11:03 | AKTARIM SONUC: ana-aktarim-duzelt d54eee18 (ea4fba81 DEGIL): bolum 4 altini 455, 5 test 0, gerileme 38/322 (main 43/322). KALAN 3 YENI kirmizi tek kok: N366 boyali plakada kurulabilir yuva vurgusu alfa 0 (19 harita + ogretici). KARAR SENDE: vurgu kaybolacaksa test beklentisi senin onayinla guncellenir; kalacaksa yeni halka gorseli/cozum gerek. h02d botu kosuyor
 25.12 11:21 | AKTARIM NIHAI: main'e ana-aktarim-duzelt 48a6f142 (kod d54eee18) alinmali; 34/34 ac/kapa temiz. h02d bot: orta 8/10 (main 10/10), usta 1/1: onceki '360 ile 10/10' gecersiz, denge karari sende. Acik tek karar: boyali plaka yuva vurgusu
+25.12 11:24 | yeni N yok; aktarim bitti (48a6f142), kapi ve uzun kosu kollari suruyor (uzun kosu henuz calismiyor gorunuyor, kola soruldu). BULUT'tan bulut-zorluk push'u henuz yok
