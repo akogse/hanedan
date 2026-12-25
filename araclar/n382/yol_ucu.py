@@ -7,9 +7,13 @@ C = {}; exec(open(sys.argv[1], encoding='utf-8').read(), C); key = C['KEY']
 p = R + '/kaynak/oyun.js'; s = open(p, 'rb').read().decode()
 js = r"""const fs=require('fs'),src=fs.readFileSync('kaynak/oyun.js','utf8'); const i=src.indexOf('var TABLO = {'), j=src.indexOf('\n};',i)+3;
 const T=new Function('b','window','location','URLSearchParams',src.slice(i,j)+';return TABLO')((x,y)=>({x,y}),{}, {search:''},URLSearchParams); const t=T['harita_'+process.argv[1]];
-console.log(JSON.stringify({ex:t.ex||0,ey:t.ey||0,y0:t.y0,sw:t.sw,sh:t.sh,img:t.img,eyb:t.eyb===undefined?null:t.eyb}))"""
+console.log(JSON.stringify({ex:t.ex||0,ey:t.ey||0,y0:t.y0,sw:t.sw,sh:t.sh,img:t.img,parca:(t.genis_parcalar||[]).map(q=>q.img),eyb:t.eyb===undefined?null:t.eyb}))"""
 t = json.loads(subprocess.run(['node', '-e', js, key], capture_output=True, text=True, check=True, cwd=R).stdout)
-im = np.array(Image.open(io.BytesIO(subprocess.run(['git', '-C', R, 'show', f"HEAD:assets/{t['img']}.webp"], capture_output=True, check=True).stdout)).convert('RGB')).astype(np.float32)
+REF = os.environ.get('N382_REF', 'HEAD')       # resmin okundugu islem
+def head(yol): return subprocess.run(['git', '-C', R, 'show', f'{REF}:{yol}'], capture_output=True, check=True).stdout
+adlar = t['parca'] or [t['img']]
+par = [np.array(Image.open(io.BytesIO(head(f'assets/{a}.webp'))).convert('RGB')) for a in adlar]
+im = np.concatenate(par, 1).astype(np.float32)
 H, Wd = im.shape[:2]; o = Wd / 1536.0
 k = 2304 / t['sw']; gw = 2304 + 2 * t['ex'] * k; gh = (t['sh'] + t['ey'] + (t['ey'] if t['eyb'] is None else t['eyb'])) * k
 zx = 1536 / gw; zy = H / o / gh; x0 = -t['ex'] * k; y0 = -t['y0'] * k - t['ey'] * k
@@ -40,12 +44,14 @@ ng = cv2.GaussianBlur(np.random.default_rng(3).normal(size=gx.shape).astype(np.f
 al = np.clip((1.0 - np.sqrt(best) / (hw * genis) + ng * .07) / .28 + .1, 0, 1) * np.clip(U / (30 * o), 0, 1)
 al = cv2.GaussianBlur(al.astype(np.float32), (0, 0), 1.2 * o)[:, :, None]
 im[Y0:Y1, X0:X1] = im[Y0:Y1, X0:X1] * (1 - al) + doku * al
-yeni = np.clip(im, 0, 255).astype(np.uint8); Image.fromarray(yeni).save(R + f"/assets/{t['img']}.webp", quality=90, method=5)
+yeni = np.clip(im, 0, 255).astype(np.uint8); x_ = 0
+for a_, q_ in zip(adlar, par):
+    Image.fromarray(yeni[:, x_:x_ + q_.shape[1]]).save(R + f'/assets/{a_}.webp', quality=90, method=5); x_ += q_.shape[1]
 # canli video varsa degisen yerde video kapatilir (eski yol ustte gorunmesin)
 img_ = t['img'].replace('tablo_', 'tablo_')
 mv = re.search(r'\n  %s: \["([^"]+)", "([^"]+)"\]' % t['img'], s)
 if mv:
-    mp = mv.group(2); mk = cv2.imdecode(np.frombuffer(subprocess.run(['git', '-C', R, 'show', 'HEAD:' + mp], capture_output=True, check=True).stdout, np.uint8), -1)
+    mp = mv.group(2); mk = cv2.imdecode(np.frombuffer(head(mp), np.uint8), -1)
     d_ = cv2.dilate((np.abs(yeni.astype(np.float32) - ilk).max(2) > 12).astype(np.uint8), np.ones((int(20 * o) | 1,) * 2))
     ex_, ey_ = int(t['ex'] * Wd * k / gw), int(t['ey'] * H * k / gh); d_ = d_[ey_:H - ey_, ex_:Wd - ex_]
     d_ = cv2.resize(d_, (mk.shape[1], mk.shape[0]), interpolation=0); mk[d_ > 0] = 0; cv2.imwrite(R + '/' + mp, mk); print('video maske guncellendi', mp)

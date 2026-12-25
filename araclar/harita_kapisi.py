@@ -44,7 +44,9 @@ KALE_BOY = 0.9          # cizilen kale genisligi >= takim.g x 0,9 (kadraja sigma
 YUVA_PAY = 1.0          # yuva plakasinin alt kenari ekran altindan en az bir yari yukseklik (halka payi) yukarida
 YUVA_HUD = 0.02         # yuva elipsinin HUD/dugme altinda kalan payi en cok
 FIGUR_YUVA = 0.04       # kahraman cizimi (govde+halka) bos yuva elipsine binen payi en cok
-FIGUR_YOL = 0.12        # kahraman ayak bolgesinin (cizimin alt %30'u) dusman yolu seridine binen payi en cok
+FIGUR_YOL = 0.05        # kahraman cizimin dusman yolu seridine binen payi en cok
+YOL_EN = 90             # boyali yolun dunya birimi genisligi (figur olcusu)
+SIMGE_PAY = 8           # simge/HUD ile kale arasinda en az bu kadar piksel (844x390 olceginde; degmek de kusur)
 SIMGE_KALE = 40         # HUD simgesi ile kale cizimi ortusen piksel en cok
 OLCULER = ('altin', 'kale_boy', 'yuva_kadraj', 'figur', 'simge_kale','agiz', 'taban_yol', 'ortme', 'kahraman', 'halka', 'cubuk', 'kale_hud', 'kule_hud', 'dusman_boyada')
 BASLIK = {'kale_boy': 'kale boyu', 'yuva_kadraj': 'yuva kadrajda', 'figur': 'kahraman-yuva/yol (cizim)', 'simge_kale': 'simge-sur','altin': 'baslangic altini', 'agiz': 'yol-kopru agzi', 'taban_yol': 'kule tabani-yol', 'ortme': 'kule ortmesi', 'kahraman': 'kahraman', 'halka': 'ayak halkasi-yuva', 'cubuk': 'tac/cubuk-kale', 'kale_hud': 'kale tepesi-HUD', 'kule_hud': 'kule tepesi-HUD', 'dusman_boyada': 'dusman boyada'}
@@ -425,14 +427,14 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
         if len(ysK) and (KH & e_).sum() > FIGUR_YUVA * len(ysK): figur_.append(f'G{i + 1} uzerinde')
     R['yuva_kadraj'] = sonuc('ihlal' if kotu_ else 'gecti', len(kotu_), ' '.join(kotu_[:6]))
     if len(ysK) >= 30:
-        alt_ = np.zeros((H, W), bool); sinir = ysK.max() - 0.3 * (ysK.max() - ysK.min()); alt_[ysK[ysK >= sinir], xsK[ysK >= sinir]] = True
         ser = np.zeros((H, W), np.uint8)
-        for p_ in yol_px: cv2.polylines(ser, [p_.astype(np.int32)], False, 1, max(3, int(64 * z)))
-        oy_ = float((alt_ & ser.astype(bool)).sum()) / max(1, alt_.sum())
+        for p_ in yol_px: cv2.polylines(ser, [p_.astype(np.int32)], False, 1, max(3, int(YOL_EN * z)))
+        oy_ = float((KH & ser.astype(bool)).sum()) / max(1, KH.sum())    # butun cizim: yol govdenin arkasindan gecse de 'yolun ustunde'
         if oy_ > FIGUR_YOL: figur_.append(f'yolun ustunde %{oy_ * 100:.0f}')
         R['figur'] = sonuc('ihlal' if figur_ else 'gecti', len(figur_), ' '.join(figur_[:6]))
     else: R['figur'] = sonuc('olculemez', None, 'kahraman cizimi bulunamadi')
-    sk_ = int((HUD & KALE).sum())
+    r_ = max(1, int(round(SIMGE_PAY * H / 390)))
+    sk_ = int((cv2.dilate(HUD.astype(np.uint8), np.ones((2 * r_ + 1,) * 2, np.uint8)).astype(bool) & KALE).sum())
     R['simge_kale'] = sonuc('ihlal' if sk_ > SIMGE_KALE else 'gecti', sk_)
     # kahraman: yol / plaka / kule / dugme altinda degil
     neden, ayak_px = [], None
