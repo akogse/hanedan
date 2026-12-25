@@ -27,16 +27,21 @@ OZEL_DOSYA = os.path.join(KOK, 'araclar', 'ara_zemin_durumu.json')
 def oku(p): return open(os.path.join(KOK, p), encoding='utf-8').read()
 
 def tablolar():
-    s = oku('kaynak/oyun.js'); a = s.index('var TABLO = {'); blk = s[a:a + 600000]
+    # N385: her `harita_*` girdisi KENDI kapanisina kadar okunur. Eski desen img ile sw arasinda yalniz birkac satir kabul ediyordu:
+    # 34 girdinin 8'ini goruyor, kalanlarin alan/ex alanlarini onceki girdiye yaziyordu. ex ondalikli da olabilir (458.25).
+    s = oku('kaynak/oyun.js'); a = s.index('var TABLO = {'); blk = s[a:s.index('var TABLO_VIDEO', a)]
     vid = set(re.findall(r'^\s+(stage\d+_\w+|kizilay_\w+): \[', s[s.index('var TABLO_VIDEO = {'):s.index('var TABLO_VIDEO = {') + 6000], re.M))
-    ent = list(re.finditer(r'\n  (harita_\w+): \{\n    img: "(\w+)",(?:\n    (?://[^\n]*|plakaBoyali:[^\n]*|kaleTint:[^\n]*|zeminTint:[^\n]*))*\n    sw: (\d+),\n    sh: (\d+),\n    y0: (-?\d+),', blk))
-    pos = [m.start() for m in ent] + [len(blk)]; out = {}
-    for i, m in enumerate(ent):
-        seg = blk[m.start():pos[i + 1]]
-        al = re.search(r'alan: \[(-?\d+), (-?\d+)\]', seg)
-        ex = re.search(r'\n    ex: (\d+),', seg)
-        out[m.group(1)] = dict(img=m.group(2), sw=int(m.group(3)), sh=int(m.group(4)), y0=int(m.group(5)), alan=[int(al.group(1)), int(al.group(2))] if al else None,
-                               ex=int(ex.group(1)) if ex else 0, video=m.group(2).replace('tablo_', '') in vid)
+    out = {}
+    for m in re.finditer(r'(?ms)^  (harita_\w+): \{\r?$(.*?)^  \},?\r?$', blk):
+        seg = m.group(2)
+        al = lambda ad, desen: re.search(r'(?m)^    ' + ad + r': ' + desen, seg)
+        img, sw, sh, y0 = al('img', r'"(\w+)"'), al('sw', r'(\d+)'), al('sh', r'(\d+)'), al('y0', r'(-?\d+)')
+        assert img and sw and sh and y0, f'TABLO girdisi okunamadi: {m.group(1)}'
+        bant, ex = al('alan', r'\[(-?\d+), (-?\d+)\]'), al('ex', r'([\d.]+)')
+        parca = re.search(r'(?m)^    genis_parcalar: \[(.*)\]', seg)
+        out[m.group(1)] = dict(img=img.group(1), sw=int(sw.group(1)), sh=int(sh.group(1)), y0=int(y0.group(1)), alan=[int(bant.group(1)), int(bant.group(2))] if bant else None,
+                               ex=float(ex.group(1)) if ex else 0, ey=float((al('ey', r'([\d.]+)') or [0, 0])[1]), video=img.group(1).replace('tablo_', '') in vid,
+                               parcalar=re.findall(r'img: "(\w+)"', parca.group(1)) if parca else [])
     return out
 
 def sefer():

@@ -20,6 +20,8 @@ const fs=require('fs');const src=fs.readFileSync(process.argv[1],'utf8').split('
 let i0=src.findIndex(l=>l.startsWith('var TABLO = {')),i1=src.findIndex((l,i)=>i>i0&&l.startsWith('};'));
 const b=(x,y)=>({x,y});const TABLO=eval('('+src.slice(i0,i1+1).join('\n').replace('var TABLO = ','').replace(/;\s*$/,'')+')');
 const re=2304,ue=1296,BP=0.8;
+// N385: oyundaki N292 (G11) kilidi modele yansitilir; kilit kaynaktan silinirse model de kilitsiz hesaplar ve bulgu geri gelir
+const KILIT=src.some(l=>l.trim().startsWith('if (n260K && !N278.g11Kapali) z0 = Math.max(z0, W / G.w + 0.0005);'));
 function cam(tb,W,H,bp){const MU=110,MA=150,k=re/tb.sw,exw=(tb.ex||0)*k;
  const G={w:re+2*exw,h:(tb.sh+(tb.ey||0)+(tb.eyb??tb.ey??0))*k};const zc=Math.max(W/G.w,H/G.h);
  let y0=1/0,y1=-1/0;for(const P of tb.paths)for(const q of P)if(q.x>0&&q.x<re&&q.y>-90&&q.y<ue+60){y0=Math.min(y0,q.y-70);y1=Math.max(y1,q.y+30)}
@@ -30,6 +32,7 @@ function cam(tb,W,H,bp){const MU=110,MA=150,k=re/tb.sw,exw=(tb.ex||0)*k;
  let z0=kesik<=0.05?zc:Math.max(zc*0.8,sigZ,(tb.ex&&!acik)?W/G.w:0);
  if(acik){let a=1/0,bb=-1/0;for(const q of tb.spots){a=Math.min(a,q.y+22-316);bb=Math.max(bb,q.y+22+53)}
   const zr=(H-MU-MA)/Math.max(1,bb-a);z0=Math.min(z0,Math.max(BP*Math.max(W/(G.w-2*gx),H/(G.h-2*gy)),Math.min(zc,zr)))}
+ if(acik&&KILIT)z0=Math.max(z0,W/G.w+0.0005);
  return {z0,G,acik,gx}}
 const out=[];
 for(const [k,tb] of Object.entries(TABLO))for(const [sn,w,h] of [['844x390',844,390],['667x375',667,375],['1050x450',1050,450]]){

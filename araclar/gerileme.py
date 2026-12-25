@@ -357,7 +357,11 @@ var('t3b_cok_satir_duz', 'Çok satırlı altın yazıda renk gradyanı paragraf�
 var('t3b_dugme_kontur', 'Düğme etiketinde her yüzde aynı kalın siyah kontur', r'const DUGME_KONTUR', r't\.__konturRenk = DUGME_KONTUR\[renk\]')
 var('t3b_dugme_orta', 'Küçük düğmede yazı plakanın altında kalıyordu', r'orta0 = g\.height / 2 - 3\.5')
 var('t3b_dalga_onizleme', 'Dalga önizleme madalyonları bilgi kartının altından taşıyordu', r'setVisible\(gor && !this\.infoCard\)')
-var('t3b_boru_yeri', 'Boru düğmesi kulenin / kışlanın / yuvanın üstüne biniyordu', r'paths\[s\.path\]\.at\(this\.boruYeri\(s\)\)')
+# N385: N336'da boruYeri yeniden tasarlandi (ekran konumu {x,y}; yuva/kule, HUD ve diger kapilar engel). Imza yeni hali sinar.
+var('t3b_boru_yeri', 'Boru düğmesi kulenin / kışlanın / yuvanın üstüne biniyordu',
+    r'\.\.\.e\.stage\.buildSpots\.map\(', r'e\.towers\[n\] \? \d+ : \d+', r'this\.gates\.filter\(\(o\) => o !== g && o\.yer\)',
+    r'for \(let q of engel\) ortu \+= ', r'puan: ortu \* 10 \+ ', r'!en \|\| en\.ortu > 0', r'e\.paths\[g\.path\]\.at\(d\)', yer=r'boruYeri\(g\) \{')
+var('t3b_boru_yeri', 'Boru düğmesi yeri boruYeri yerine sabit hesaplanıyor', r'let \{ x: gx, y: gy \} = this\.boruYeri\(s\);', yer=r'updateGates\(\) \{')
 var('t3b_boru_perde', 'Boru ikinci şans karartmasının ve bilgi kartının üstünde kalıyordu', r'!this\.sansAcik && !this\.infoCard')
 yok('t3b_kodla_bayrak', 'Yol girişinde kodla çizilmiş üçgen bayrak', r'fillTriangle\(p\.x \+ 42')
 yok('t3b_kodla_iz', 'Kaymış menünün izi kodla çizilmiş düz daire dizisiydi', r'g\.fillCircle\(px, py, rr\)')
@@ -496,10 +500,13 @@ def envanter_durumu():
             'efekt_ses': sorted(set(re.findall(r'\b(?:efx|anim)_\w+', s)) | set(re.findall(r'(?<![\w.$])(?:V|Ie)\("([a-z0-9_]+)"\s*[,)]', s))),
             'zor': re.findall(r'(?m)^\s+zor: ([\d.]+),', oyun())}
 
+# N385: BILEREK degistirilen varlik -> halefi. Eski adin eksikligi yalniz halefi hala envanterdeyse kabul edilir (5ea0a2a3, N205/N228: stage1_tam yeni resim).
+ENVANTER_YERINE = {'canli/tablo_stage1_tam.mp4': 'canli/tablo_stage1_tam_genis.mp4', 'canli/tablo_stage1_tam_maske.png': 'canli/tablo_stage1_tam_genis_maske.png'}
+
 @kontrol('envanter_eksilmez', 'Kural 1/4a: eski sürümde olan efekt, görsel ya da ses yenisinde yok')
 def _():
     eski, yeni = json.loads(oku(ENVANTER)), envanter_durumu()
-    return [f'eksildi ({k}): {x} (bilerek ise --kilitle)' for k in ('dosya', 'efekt_ses') for x in sorted(set(eski[k]) - set(yeni[k]))][:20]
+    return [f'eksildi ({k}): {x} (bilerek ise --kilitle)' for k in ('dosya', 'efekt_ses') for x in sorted(set(eski[k]) - set(yeni[k])) if not (ENVANTER_YERINE.get(x) in yeni[k])][:20]
 
 def tablo_spots(o):
     """Her harita satiri icin (ad, spots dizisinin ici). Dizi KENDI kapanisinda biter (parantez eslemesi): satir sonu yorumu ya da ic ice dizi sonrakinin noktalarini yuva saymaz."""
@@ -998,7 +1005,7 @@ def _():
     assert _ex_uyum(0, 1536, 3072) and _ex_uyum(200, 1536, 3872) and not _ex_uyum(200, 1536, 3072)
     s = oku('kaynak/oyun.js')
     for k, d in HG.tablolar().items():
-        w = Image.open(yol('assets', d['img'] + '.webp')).size[0]
+        w = sum(Image.open(yol('assets', f + '.webp')).size[0] for f in (d['parcalar'] or [d['img']]))  # N385: parcali tuvalde (N269) genislik parcalarin toplami
         if not _ex_uyum(d['ex'], d['sw'], w): out.append(f'{k}: ex={d["ex"]} ama görsel genişliği {w} (beklenen {2 * (d["sw"] + 2 * d["ex"])})')
         a = d['alan']
         if a and a[1] - a[0] > 1030 and not d['ex']:
