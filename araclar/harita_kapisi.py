@@ -4,7 +4,7 @@
 #           python -X utf8 araclar/harita_kapisi.py --bagli --yalniz-bayat (yalniz kaydi eskimis olanlari olcer)
 #           python -X utf8 araclar/harita_kapisi.py --denetle             (tarayicisiz: her bagli haritanin guncel ve gecen kaydi var mi)
 #   ek: --kare <dizin> (bindirmeli kareler)  --rapor <dosya.md>  --ekran 844x390,667x375
-#       --boz kule_yolda|kule_ortme|kahraman_yuva|kahraman_dugme|kale_kaydir|kale_yukari|yol_kaydir|altin  (bilerek bozar; kayit YAZMAZ)
+#       --boz kule_yolda|kule_ortme|kahraman_yuva|kahraman_dugme|kahraman_kale|kale_kaydir|kale_yukari|yol_kaydir|altin  (bilerek bozar; kayit YAZMAZ)
 # Cikis: 0 = hepsi olculdu ve gecti, 1 = en az bir ihlal, 2 = ihlal yok ama OLCULEMEYEN olcu var (yesil DEGIL).
 # Kayit: araclar/harita_kapisi_sonuc.json (harita basina girdi parmak izi). derle.py ve gerileme.py bu kaydi zorunlu denetler.
 #
@@ -33,11 +33,14 @@ TEPE_HUD = 0.005       # kale/kule tepesinin HUD ile ortusen orani
 DUSMAN_ORAN, DUSMAN_SERI = 0.05, 60.0   # yol boyasi disinda yuruyen oran / kesintisiz boy (dunya)
 # siniflandirici guvenilirlik tabani: altinda yol olculeri "olculemiyor"
 TNR_TABAN, TPR_TABAN = 0.80, 0.70
+HALKA_UZ = 1.7          # N380: kahraman ayak halkasi merkezi her yuvadan elips uzakligi >= 1,7 (1 = plaka kenari)
+PLAKA_A, PLAKA_B = 115.5, 64.0   # plaka yari eksenleri (oyunun zeminSigdir olcusu 231x128); cizilen nesnenin kuculme orani uygulanir
+CUBUK_KALE = 0.02       # N380: tac + can cubugu kutusunun kale gorseline (kopru ayagi/flama) binen payi en cok
 AGIZ_PX = 1.5           # yol maskesi kenarinin piksel belirsizligi (agiz olcusunde)
 GEN_TAVAN = 170.0       # yol maskesi dikine genisligi (%75) bundan buyukse maske cayira tasmistir: olculemiyor (kopru agzi ~80-105)
 YOL_OLCULERI = ('agiz', 'taban_yol', 'kahraman', 'dusman_boyada')
-OLCULER = ('altin', 'agiz', 'taban_yol', 'ortme', 'kahraman', 'kale_hud', 'kule_hud', 'dusman_boyada')
-BASLIK = {'altin': 'baslangic altini', 'agiz': 'yol-kopru agzi', 'taban_yol': 'kule tabani-yol', 'ortme': 'kule ortmesi', 'kahraman': 'kahraman', 'kale_hud': 'kale tepesi-HUD', 'kule_hud': 'kule tepesi-HUD', 'dusman_boyada': 'dusman boyada'}
+OLCULER = ('altin', 'agiz', 'taban_yol', 'ortme', 'kahraman', 'halka', 'cubuk', 'kale_hud', 'kule_hud', 'dusman_boyada')
+BASLIK = {'altin': 'baslangic altini', 'agiz': 'yol-kopru agzi', 'taban_yol': 'kule tabani-yol', 'ortme': 'kule ortmesi', 'kahraman': 'kahraman', 'halka': 'ayak halkasi-yuva', 'cubuk': 'tac/cubuk-kale', 'kale_hud': 'kale tepesi-HUD', 'kule_hud': 'kule tepesi-HUD', 'dusman_boyada': 'dusman boyada'}
 
 def oku(p):
     with open(os.path.join(KOK, p), encoding='utf-8') as f: return f.read()
@@ -123,7 +126,9 @@ JS_BILGI = f"""()=>{{const b={B},c=b.cameras.main,k=b.castle,cv=window.__game.ca
  return {{s:sc,z:c.zoom*sc,vx:c.worldView.x,vy:c.worldView.y,ox:cv.left,oy:cv.top,
   yollar:b.paths.map(p=>{{const o=[];for(let d=0;d<=p.length;d+=8){{const q=p.at(d);o.push([q.x,q.y])}}return o}}),
   yuva:b.stage.buildSpots.map(q=>[q.x,q.y]), kale:{{x:k.x,y:k.y,w:k.displayWidth,h:k.displayHeight,ox:k.originX,oy:k.originY,flip:k.flipX,d:k.depth}},
-  kahraman:[b.hero.view.x,b.hero.view.y], tipler:Object.keys(oe).filter(t=>oe[t].implemented&&t!=='mine')}}}}"""
+  kahraman:[b.hero.view.x,b.hero.view.y], halka:[b.hero.view.x,b.hero.view.y+4*b.hero.view.scaleY],
+  plaka:b.stage.buildSpots.map((q,i)=>{{const kd=b.kaideler?.[i]; if(kd) return [kd.x,kd.y,kd.displayWidth/252]; const s=b.spotImgs?.[i]; if(s&&s.active&&s.alpha>0.05&&s.displayWidth>190) return [s.x,s.y,Math.min(1,s.displayWidth/230)]; return [q.x,q.y+22,1]}}),
+  cubuk:(()=>{{const h=b.hero; if(!h.img) return null; const ck='bar_cerceve_dost', K=BAR_KANAL[ck], B=11; const ust=figurUstu(h.view,h.img)-4-(B/(K[3]-K[2]))*(1-K[2]); return cubukKutu(h.x,ust,90,B,K)}})(), tipler:Object.keys(oe).filter(t=>oe[t].implemented&&t!=='mine')}}}}"""
 JS_DUR = f"""()=>{{const b={B},g=window.__game; b.tabloVideoObj?.video?.pause?.(); b.bars?.setVisible(false); b.scene.pause(); g.scene.getScene('Hud').scene.pause();}}"""
 JS_KARE = "()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(1))))"
 # ne: {hud, kahraman, kuleler:[i..] | null(hepsi gizli), kale}
@@ -145,6 +150,7 @@ def boz_uygula(pg, k, tur):
         'kale_kaydir': "(t)=>{if(t.takim.x==null){const p=t.paths[0].at(-1); t.takim.x=p.x; t.takim.y=p.y} t.takim.x-=50; t.takim.y-=80}",
         'yol_kaydir': "(t)=>{t.paths=t.paths.map(p=>p.map((q,i)=>{const f=i/(p.length-1), a=Math.max(0,Math.min(1,(f-0.3)/0.08,(0.62-f)/0.08)); return {x:q.x,y:q.y-170*a}}))}",
         'kahraman_dugme': None,
+        'kahraman_kale': "(t)=>{const p=t.paths[0].at(-1); const q=t.takim.x==null?p:t.takim; t.takim.kahraman={x:q.x-120,y:q.y}}",
         'kale_yukari': "(t)=>{if(t.takim.x==null){const p=t.paths[0].at(-1); t.takim.x=p.x; t.takim.y=p.y} t.takim.y-=420}",
         'altin': "(t)=>{t.altin=360}",
     }[tur]
@@ -379,6 +385,19 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
     for t, i in tp:
         if t is None: q_ = px(I['yuva'][i - 1]); ihl = [x + f' (yuva ekran {q_[0]:.0f},{q_[1]:.0f})' if x == f'G{i} ekranda yok' else x for x in ihl]
     R['kule_hud'] = sonuc('ihlal' if ihl else 'gecti', round(max([t[0] for t, _ in tp if t] or [0]), 3), ' '.join(ihl[:6]))
+    # N380: ayak halkasi yuvadan uzak; tac + can cubugu kale gorseline (kopru ayagi, flama) binmez
+    hx, hy = I['halka']
+    uz = [(math.hypot((hx - q[0]) / (PLAKA_A * q[2]), (hy - q[1]) / (PLAKA_B * q[2])), i + 1) for i, q in enumerate(I['plaka'])]
+    en = min(uz)
+    R['halka'] = sonuc('gecti' if en[0] >= HALKA_UZ else 'ihlal', round(en[0], 2), ' '.join(f'G{i} {d:.2f}' for d, i in sorted(uz) if d < HALKA_UZ))
+    if I['cubuk'] is None: R['cubuk'] = sonuc('olculemez', None, 'kahraman gorseli yok')
+    else:
+        c0, c1, c2, c3 = I['cubuk']; ox_ = (c0 + c2) / 2
+        M_ = np.zeros((H, W), np.uint8)
+        for d0, d1 in (((c0, c1), (c2, c3)), ((ox_ - 26, c1 - 50), (ox_ + 26, c1))):    # cubuk, ustunde tac (oyunun cubukAyir olcusu)
+            a_, b_ = px(d0), px(d1); cv2.rectangle(M_, (int(a_[0]), int(a_[1])), (int(b_[0]), int(b_[1])), 1, -1)
+        kb_ = float((M_.astype(bool) & KALE).sum()) / max(1.0, float(M_.sum()))
+        R['cubuk'] = sonuc('gecti' if kb_ <= CUBUK_KALE else 'ihlal', round(kb_, 3))
     # kahraman: yol / plaka / kule / dugme altinda degil
     neden, ayak_px = [], None
     ys, xs = np.nonzero(KH)
