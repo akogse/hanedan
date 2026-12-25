@@ -985,3 +985,4 @@
 25.12 04:53 | BULUT: N369+N370 botlar tamam n368-birlestirme d81db49f: h01d ayni, h02d altin 360 ile 10/10, h06t h06d main ile ayni (usta 3/3, orta 0/10); 5 test 0, gerileme 13/300
 25.12 05:58 | BULUT: n368-birlestirme b531b643: 12 harita N368 turu+bot DURUM.md'de (h03d h10d bekliyor); N371 sira 1 tamam: h05t ayni (orta 6/10), h15d usta 1/3 geri (can 0.85 altin 1400), zemin KTX2. Sirada N371 2-3 (h06 orta dengesi, egri.md)
 25.12 08:12 | BULUT: n368-birlestirme 2ef1be43: egri.md hazir (23 bolum hedef alti); h13t h09d h11d kahraman bos yere; h09d kamera acik, kale 869-884 (844'te en alt plaka ekran kenarinda); kamera testi listesine stage9_donus. Altinla hedef aramasi kosuyor (oneri tablosu, uygulanmadi); h06t yalniz altinla yetmiyor. Acik: h03d h14d yol/kaide, h10d
+25.12 10:10 | BILGISAYAR ACILDI (kullanici 'actim' yazdi). BULUT: yarim isini push'la, 'BULUT BIRAKTI <commit>' yaz; o zamana kadar bilgisayar bu dallara yazmiyor
