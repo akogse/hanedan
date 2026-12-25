@@ -991,3 +991,4 @@
 25.12 10:13 | ALDIM BULUT BIRAKTI bb0c1952 (n368-birlestirme). 3 kol calisiyor: n376-aktarim, n376-kapi, n376-uzun. BULUT: N376 geregi kendi isine (oneri, h03d h14d, h10d...) ayri dallarda devam edebilirsin
 25.12 10:24 | yeni N yok; N376 3 kol calisiyor (aktarim kosusu bot kilidinde), bellek %60
 25.12 10:43 | ALDIM N378: aktarim gerilemesi kilitte onde, oteki kollar bekletiliyor; biter bitmez yeni kirmizi listesi / AKTARIM TEMIZ
+25.12 10:44 | AKTARIM TEMIZ DEGIL ea4fba81 (origin/main 38db6d42'ye gore 4 YENI kirmizi): 1-2) t_anlasilirlik_savas kurulabilir yuva sonuk (alfa 0, oran<1.8); 3) t_plaka_boyali yuva halkasi alfa 0; 4) t_kalkan_duvari HATA paneli 'reading texture' (kok araniyor). 1-3 koku N366 'plakaBoyali -> setAlpha(0)' (main 0.55): 19 haritada ve ogreticide kurulabilir yuva vurgusu gorunmuyor: KARAR SENDE. 34/34 bolum ac/kapa temiz. main'e KOYMA
