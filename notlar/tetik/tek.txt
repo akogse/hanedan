@@ -1,6 +1,11 @@
-# yeni yol agizlariyla kapi + 26 yerlesimi
-kapi h01t h01d h02t h02d h03t h03d h04t h04d h05t h05d h07t h07d h08t h08d h09t h11d h12t h13t h13d h15t h15d h16d
-kahraman h14t
-coz h14t
-zorluk 26 {"can":0.85,"aralik":1.25}
-zorluk 7,16 {"can":0.85,"aralik":1.25}
+# yollar boyali yolun ortasina oturdu: butun haritalarin kareleri + kahraman/coz degisenler + zorluk
+kare
+kahraman h11d h13t h14t h04d h08d
+zorluk 10 {"can":0.8,"aralik":1.25}
+zorluk 17 {"can":0.85,"aralik":1.25}
+zorluk 18 {"can":0.98,"aralik":1.1}
+zorluk 21 {"can":1.0,"aralik":1.1}
+zorluk 24 {"can":0.75,"aralik":1.25}
+zorluk 27,32 {"can":0.6,"aralik":1.5}
+zorluk 28,30,31 {"can":0.65,"aralik":1.35}
+zorluk 29 {"can":0.75,"aralik":1.25}

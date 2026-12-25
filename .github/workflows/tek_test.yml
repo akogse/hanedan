@@ -32,6 +32,9 @@ jobs:
               elif l[0] == 'kahraman':
                   h = l[1:] or T
                   for i in range(0, len(h), 3): o.append({'ad': 'kahraman-' + h[i], 'tur': 'kahraman', 'arg': ' '.join(h[i:i+3])})
+              elif l[0] == 'kare':
+                  h = l[1:] or T[:-1]
+                  for i in range(0, len(h), 4): o.append({'ad': 'kare-' + h[i], 'tur': 'kare', 'arg': ' '.join('stage%d_%s' % (int(q[1:3]), 'tam' if q[3] == 't' else 'donus') for q in h[i:i+4])})
               elif l[0] == 'gerileme':
                   n = int(l[1]) if len(l) > 1 else 10
                   for i in range(n): o.append({'ad': f'gerileme-{i}', 'tur': 'gerileme', 'arg': f'{i}/{n}'})
@@ -72,6 +75,7 @@ jobs:
             coz) python -X utf8 araclar/harita_kapisi.py $ARG --kare cikti/kare --rapor cikti/rapor.md > cikti/kapi.txt 2>&1 || true; for h in $ARG; do timeout 1500 python -X utf8 araclar/n382/yuva_coz.py cikti/kare $h 600 2>&1 | tee -a cikti/log.txt || true; done ;;
             kahraman) mkdir -p /tmp/kh; python -X utf8 araclar/kahraman_yeri.py topla /tmp/kh $ARG 2>&1 | tee cikti/log.txt || true; python -X utf8 araclar/kahraman_yeri.py sec /tmp/kh --yaz cikti/tablo.json 2>&1 | tee -a cikti/log.txt || true; cp -r /tmp/kh cikti/veri ;;
             gerileme) python -X utf8 araclar/gerileme.py --parca "$ARG" 2>&1 | tee cikti/log.txt || true ;;
+            kare) python -m http.server 8904 > /dev/null 2>&1 & sleep 2; for e in 844x390 1050x450 1194x834; do EK=$e KULE=1 python -u araclar/n388/toplu.py cikti/kare 8904 $ARG 2>&1 | tee -a cikti/log.txt || true; done ;;
             zorluk) python -X utf8 araclar/zorluk_olc.py "$ARG" ${EKA:+--ek "$EKA"} --cikti cikti 2>&1 | tee cikti/log.txt || true ;;
           esac
       - uses: actions/upload-artifact@v4
