@@ -9,3 +9,7 @@
 ## Para olcegi (kullanici, 26 Ara 00:01-00:06)
 - YAPILDI: sayiYaz K/M/B/T (>=10.000), eksikYaz yukari; hazine+demir tozu x100 (HZ, kayit hazineOlcek); tekrar kazanci gi=(24+3b)*HZ. Yildiz ELMASLA alinir (bot duzeltildi). Elmas ve savas altini olceklenmedi.
 - SIRADAKI (guclendirme adimiyla birlikte): USSEL buyume. Kazanc ilk yildiz ~2K*1,2^(b-1) (b27 ~229K, b32 ~570K), tekrar = 3 yildiz toplaminin %40'i; ganimet bedeli 8K*(q+1)*1,85^(lv-1) (altin sv10 ~3,3M); egitim bedeli kahraman seviyesiyle; takviye, gunluk/haftalik/akin/takvim/meydan/mini oyun/sezon odulleri ilerlemeyle ayni oranda, yazilar dinamik. Sinama: her asamada bir yukseltme 3-6 tekrar. Yeni kaynak TURU eklenmez (cikistan once).
+
+## Oncelik (kullanici, 26 Ara 00:12): ONCE CIKIS
+- Cikis listesi: 1) temiz haritalar ana oyuna 2) guclendirme+zorluk tek tur 3) notlar/play_kapali_test_esigi.md acik maddeleri (demo reklam penceresi, TR dugme tasmalari) 4) ana oyunda tam gerileme 5) imzali AAB + kapali test (12 kisi/14 gun) 6) iOS TestFlight.
+- CIKIS SONRASINA: ussel para buyumesi, yeni kaynak, kullanicinin yeni fikirleri. Yeni ozellik eklenmez.
