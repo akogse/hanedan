@@ -49,7 +49,7 @@ n=nz(14*K); sd=cv2.distanceTransform(m,2,5)-cv2.distanceTransform(255-m,2,5); M=
 rx_,ry_,rw_,rh_=C['TON']; ref=ICIM[ry_*K:(ry_+rh_)*K,rx_*K:(rx_+rw_)*K].reshape(-1,3).mean(0); ref=np.array(C['TONBGR'],np.float32) if 'TONBGR' in C else ref; print('ton',ref.round()); yy,xx=np.mgrid[0:Hp_,0:Wp_].astype(np.float32); L=1.05-np.clip(xx/K-1000,0,None)/536*C.get('SOL',.28)-(np.abs(yy/K-560)/300)*.10; TON=ref[None,None]*L[:,:,None]
 hiT=np.zeros((Hp_,Wp_,3),np.float32)
 for it in range(1900):
-    a,b,w,h=KY[int(rng.integers(len(KY)))]; pw=int(rng.integers(50,min(w,120)+1))*K; ph=min(h,46)*K; sx=int(rng.integers(a*K,(a+w)*K-pw+1)); sy=int(rng.integers(b*K,(b+h)*K-ph+1)); dx=int(rng.integers(900*K,Wp_-20*K)); dy=int(rng.integers(C.get('CUST',320)*K,760*K))
+    a,b,w,h=KY[int(rng.integers(len(KY)))]; pw=int(rng.integers(50,min(w,120)+1))*K; ph=min(h,46)*K; sx=int(rng.integers(a*K,(a+w)*K-pw+1)); sy=int(rng.integers(b*K,(b+h)*K-ph+1)); dx=int(rng.integers(C.get('GX0',900)*K,min(Wp_-20*K,(C.get('GX0',900)+700)*K))); dy=int(rng.integers(C.get('CUST',320)*K,760*K))
     q=KI[sy:sy+ph,sx:sx+pw].astype(np.float32); q=(q-g(q,22))*KG; q=q[:,::-1] if rng.integers(2) else q; e=min(pw,Wp_-dx); q=q[:,:e]; u=np.zeros((ph,pw),np.uint8); u[2:-2,2:-2]=1; f=np.clip(cv2.distanceTransform(u,2,3)/(9*K),0,1)[:,:e]; f=(f*f*(3-2*f))[:,:,None]; hiT[dy:dy+ph,dx:dx+e]=hiT[dy:dy+ph,dx:dx+e]*(1-f)+q*f
 gr=np.clip(TON*(1+.06*nz(30*K)[:,:,None])+hiT,0,255)
 # cayir tonu sinirda haritanin kendi rengine yaklasir

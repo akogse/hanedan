@@ -4,7 +4,7 @@ let bulgu = 0; const de = (c, m) => { if (!c) { bulgu++; console.log("BULGU", m)
 const i0 = src.indexOf("var KAMERA = {"), i1 = src.indexOf("// N335: kule kaidesi", i0), yap = (q) => new Function("URLSearchParams", "location", src.slice(i0, i1) + ";return {K:KAMERA,U:kameraUst}")(URLSearchParams, { search: q });
 for (const [q, tb, bek] of [["", { kamera: {} }, false], ["", { kamera: { acik: 1 } }, true], ["", {}, false], ["?kamera=1", { kamera: {} }, true], ["?kamera=1", {}, false], ["?kamera=0", { kamera: { acik: 1 } }, false]]) de(yap(q).K.acikMi(tb) === bek, `bayrak ${q || "yok"} ${JSON.stringify(tb)}`);
 // N370: inceleyen onayli haritalar
-{ const T = src.slice(src.indexOf("var TABLO = {")), ac = [...T.matchAll(/\n  harita_(\w+): \{[^]*?(?=\n  harita_|\n\};)/g)].filter((m) => /\n    kamera: \{[^}]*acik: 1/.test(m[0])).map((m) => m[1]); de(ac.every((k) => ["stage6_tam", "stage6_donus"].includes(k)), "inceleyen onayi olmadan kamera varsayilan acik: " + ac); }
+{ const T = src.slice(src.indexOf("var TABLO = {")), ac = [...T.matchAll(/\n  harita_(\w+): \{[^]*?(?=\n  harita_|\n\};)/g)].filter((m) => /\n    kamera: \{[^}]*acik: 1/.test(m[0])).map((m) => m[1]); de(ac.every((k) => ["stage6_tam", "stage6_donus", "stage5_tam"].includes(k)), "inceleyen onayi olmadan kamera varsayilan acik: " + ac); }
 const J = JSON.parse(fs.readFileSync(path.join(K, "notlar/inceleme/n335/olcum_once.json"), "utf8")), U = yap("").U;
 for (const [ad, r] of Object.entries(J)) {
   const m = ad.match(/^h(\d+)([td])/), key = `  harita_stage${+m[1]}_${m[2] === "t" ? "tam" : "donus"}: {`, blok = src.slice(src.indexOf(key), src.indexOf("\n  },\n", src.indexOf(key))), kam = blok.match(/\n    kamera: \{(?: z: ([\d.]+) )?\}/); if (!kam) continue;

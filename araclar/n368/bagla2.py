@@ -20,6 +20,8 @@ t=re.sub(r'\n    takim: \{.*?\} \},','',t); t=re.sub(r'\n    spots: \[.*?\],',f'
 t=re.sub(r'\n    alan: \[[^\]]*\]','\n    alan: [%d, %d]'%C['ALAN'],t,count=1) if 'ALAN' in C else t
 t=re.sub(r'\n    kamera: \{\},','\n    kamera: { acik: 1 },',t,count=1) if C.get('KAMERA') else t
 t=re.sub(r'\n    eyUst: \d+,','',t) if C.get('EYUSTYOK') else t
+t=re.sub(r'\n    (castle|ankraj): b\([^)]*\)',lambda m:'\n    %s: b(%d, %d)'%(m.group(1),*C['F']),t)
+if C.get('KAMERA') and '\n    kamera:' not in t: t=t.replace('\n    y0:','\n    kamera: { acik: 1 },\n    y0:',1)
 ys=json.load(open(O+'yolson.json')); mm=re.search(r'paths: \[\[',t); a=mm.end(); b=t.index(']],',a); yo=t[a:b].split('], ['); yn=[]
 for y_ in yo:
     pt=[tuple(map(float,q)) for q in re.findall(r'b\((-?[\d.]+), (-?[\d.]+)\)',y_)]; n=min(range(len(pt)),key=lambda n:(pt[n][0]-ys[0][0])**2+(pt[n][1]-ys[0][1])**2); pt=pt[:n]+[tuple(q) for q in ys]; yn.append(', '.join('b(%d, %d)'%(round(x),round(y)) for x,y in pt))
