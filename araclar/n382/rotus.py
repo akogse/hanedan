@@ -8,7 +8,7 @@ C = {}; exec(open(sys.argv[1], encoding='utf-8').read(), C); key = C['KEY']
 p = R + '/kaynak/oyun.js'; s = open(p, 'rb').read().decode()
 js = r"""const fs=require('fs'),src=fs.readFileSync('kaynak/oyun.js','utf8'); const i=src.indexOf('var TABLO = {'), j=src.indexOf('\n};',i)+3;
 const T=new Function('b','window','location','URLSearchParams',src.slice(i,j)+';return TABLO')((x,y)=>({x,y}),{}, {search:''},URLSearchParams); const t=T['harita_'+process.argv[1]];
-console.log(JSON.stringify({ex:t.ex||0,ey:t.ey||0,y0:t.y0,sw:t.sw,sh:t.sh,img:t.img,eyb:t.eyb===undefined?null:t.eyb,parca:(t.genis_parcalar||[]).map(q=>q.img),sp:t.spots.map(q=>[q.x,q.y])}))"""
+console.log(JSON.stringify({ex:t.ex||0,ey:t.ey||0,y0:t.y0,sw:t.sw,sh:t.sh,img:t.img,eyb:t.eyb===undefined?null:t.eyb,parca:(t.genis_parcalar||[]).map(q=>q.img),sp:t.spots.map(q=>[q.x,q.y]),yol:(t.paths||[]).map(P=>P.map(q=>[q.x,q.y]))}))"""
 t = json.loads(subprocess.run(['node', '-e', js, key], capture_output=True, text=True, check=True, cwd=R).stdout)
 def head(yol): return subprocess.run(['git', '-C', R, 'show', 'HEAD:' + yol], capture_output=True, check=True).stdout
 adlar = t['parca'] or [t['img']]
@@ -29,20 +29,28 @@ tasi = dict(C.get('TASI', {})); DOLGU = C.get('DOLGU', {}); yeni_sp = {}
 if C.get('TASI_JSON'):     # yuva_coz.py ciktisi: dunya birimi -> resim pikseli
     for n_, (dx, dy) in json.load(open(R + '/' + C['TASI_JSON'])).items(): tasi[int(n_)] = (dx * zx, dy * zy)
 merkez = [((X - x0) * zx * o, (Y + 25 - y0) * zy * o) for X, Y in t['sp']]
+BUYUK = C.get('BUYUK', 1.0)     # plakasi buyuk boyanmis haritada maske orani
 def elips(cx, cy, a, b):
+    a, b = a * BUYUK, b * BUYUK
     m = np.zeros((H, Wd), np.uint8); cv2.ellipse(m, (int(cx), int(cy)), (int(a * o), int(b * o)), 0, 0, 360, 255, -1); return m
 dolu = sum((elips(cx, cy + 5 * o, 62, 46) > 0).astype(np.uint8) for cx, cy in merkez) > 0
 for no, (dx, dy) in tasi.items(): dolu |= elips(merkez[no - 1][0] + dx * o, merkez[no - 1][1] + (dy + 5) * o, 62, 46) > 0
+# N388: yol ne kaynak olabilir ne de ton olcusune girer (cimde yol kirintisi / pembe leke yapiyordu)
+yolm = np.zeros((H, Wd), np.uint8)
+for P in t['yol']:
+    q_ = np.int32([[(X - x0) * zx * o, (Y - y0) * zy * o] for X, Y in P]); cv2.polylines(yolm, [q_], False, 255, int(2 * 62 * zx * o))
+yolm = yolm > 0
 ham = ilk.astype(np.uint8); gri = cv2.cvtColor(ham, cv2.COLOR_RGB2GRAY).astype(np.float32)
 for no in tasi:
     cx, cy = merkez[no - 1]; cy += 5 * o
-    m = elips(cx, cy, 56, 41); halka = (elips(cx, cy, 72, 56) > 0) & ~(elips(cx, cy, 58, 43) > 0) & ~dolu
+    m = elips(cx, cy, 56, 41); halka = (elips(cx, cy, 72, 56) > 0) & ~(elips(cx, cy, 58, 43) > 0) & ~dolu & ~yolm
     ic = m > 0; iy, ix = np.nonzero(ic); hy, hx = np.nonzero(halka)
+    engel = dolu | yolm
     def uygun(ox, oy):
         for ys_, xs_ in ((iy, ix), (hy, hx)):
             u, v = xs_ + ox, ys_ + oy
             if len(u) and (u.min() < 0 or v.min() < 0 or u.max() >= Wd or v.max() >= H): return False
-        return not dolu[iy + oy, ix + ox].any()
+        return not engel[iy + oy, ix + ox].any() and not yolm[hy + oy, hx + ox].any()
     if no in DOLGU: ox, oy = int(DOLGU[no][0] * o), int(DOLGU[no][1] * o)
     else:                  # en benzer cevre + en sade ic: halka farki + ic sapmanin cevreye farki
         hs = gri[hy, hx].std() if len(hy) else 20; aday = []
