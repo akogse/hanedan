@@ -8,8 +8,9 @@ cfg = sys.argv[1]; C = {}; exec(open(cfg, encoding='utf-8').read(), C); key, img
 os.makedirs(T + '/p6', exist_ok=True); os.makedirs(f'{T}/cik/{ad}', exist_ok=True)
 js = r"""const fs=require('fs'),src=fs.readFileSync(process.argv[1],'utf8'); const i=src.indexOf('var TABLO = {'), j=src.indexOf('\n};',i)+3;
 const T=new Function('b','window','location','URLSearchParams',src.slice(i,j)+';return TABLO')((x,y)=>({x,y}),{}, {search:''},URLSearchParams); const t=T['harita_'+process.argv[2]];
-console.log(JSON.stringify({ex:t.ex||0,ey:t.ey||0,y0:t.y0,sw:t.sw,paths:t.paths.map(p=>p.map(q=>[q.x,q.y]))}))"""
-oyun = subprocess.run(['git', '-C', R, 'show', 'HEAD:kaynak/oyun.js'], capture_output=True, check=True).stdout
+console.log(JSON.stringify({parca:(t.genis_parcalar||[]).map(q=>q.img),ex:t.ex||0,ey:t.ey||0,y0:t.y0,sw:t.sw,paths:t.paths.map(p=>p.map(q=>[q.x,q.y]))}))"""
+# N382_CALISMA=1: calisma agacindaki oyun.js (once yol_otur.py ile oturtulmus yollar)
+oyun = open(R + 'kaynak/oyun.js', 'rb').read() if os.environ.get('N382_CALISMA') else subprocess.run(['git', '-C', R, 'show', 'HEAD:kaynak/oyun.js'], capture_output=True, check=True).stdout
 open(T + '/oyun.js', 'wb').write(oyun)
 t = json.loads(subprocess.run(['node', '-e', js, T + '/oyun.js', key], capture_output=True, text=True, check=True).stdout)
 k = 2304 / t['sw']; gw = 2304 + 2 * t['ex'] * k
@@ -17,7 +18,13 @@ d = dict(z=1536 / gw, x0=-t['ex'] * k, y0=-t['y0'] * k - t['ey'] * k, paths=t['p
 json.dump({key: d}, open(T + '/p6/d.json', 'w'))
 # resim her zaman islenmemis haldeki (HEAD) kopyadan: bagla2 dosyanin ustune yazar
 ham = f'{T}/p6/{key}_ham.webp'
-open(ham, 'wb').write(subprocess.run(['git', '-C', R, 'show', f'HEAD:assets/tablo_{img}.webp'], capture_output=True, check=True).stdout)
+def bas(ad): return subprocess.run(['git', '-C', R, 'show', f'HEAD:assets/tablo_{ad}.webp'], capture_output=True, check=True).stdout
+if t['parca']:   # N269 parcali tuval: yan yana dikilir, baglamadan sonra ayni genisliklerle geri bolunur
+    par = [Image.open(__import__('io').BytesIO(bas(q.replace('tablo_', '', 1)))).convert('RGB') for q in t['parca']]
+    tum = Image.new('RGB', (sum(q.width for q in par), par[0].height)); x = 0
+    for q in par: tum.paste(q, (x, 0)); x += q.width
+    tum.save(ham, lossless=True)
+else: open(ham, 'wb').write(bas(img))
 im = Image.open(ham).convert('RGB'); im.resize((1536, round(1536 * im.height / im.width)), Image.LANCZOS).save(f'{T}/p6/{key}.png')
 def yamala(f):
     s = open(R + 'araclar/n368/' + f, encoding='utf-8').read()
@@ -34,3 +41,7 @@ if '--bagla' in sys.argv:
     for yol in re.findall(r'\n  %s: \["[^"]+", "([^"]+)"\]' % img, open(T + '/oyun.js', encoding='utf-8').read()):   # canli video maskesi (HEAD kopyasi)
         os.makedirs(os.path.dirname(T + '/p6/' + yol), exist_ok=True); open(T + '/p6/' + yol, 'wb').write(subprocess.run(['git', '-C', R, 'show', 'HEAD:' + yol], capture_output=True, check=True).stdout)
     subprocess.run([sys.executable, '-X', 'utf8', yamala('bagla2.py'), cfg, R], check=True)
+    if t['parca']:
+        tum = Image.open(R + f'assets/tablo_{img}.webp').convert('RGB'); x = 0
+        for ad_, q in zip(t['parca'], par): tum.crop((x, 0, x + q.width, tum.height)).save(R + f'assets/{ad_}.webp', quality=90, method=5); x += q.width
+        os.remove(R + f'assets/tablo_{img}.webp')

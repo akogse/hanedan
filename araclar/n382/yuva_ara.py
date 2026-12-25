@@ -19,7 +19,7 @@ def ortme(a, P):
         if b != a and dy > 0 and abs(dx) < WW and dy < HH:
             a0, b0 = max(0, dx), min(WW, WW + dx); c[dy:, a0:b0] |= im[:HH - dy, a0 - dx:b0 - dx]
     return (c & im).sum() / im.sum()
-def degen(a, P): return any(b != a and np.hypot((P[b][0] - P[a][0]) / (252 * W), (P[b][1] - P[a][1]) / (124 * W)) < 1.02 for b in P)
+def degen(a, P): return any(b != a and np.hypot((P[b][0] - P[a][0]) / (252 * W), (P[b][1] - P[a][1]) / (124 * W)) < float(os.environ.get('N382_DEGEN', '1.02')) for b in P)
 def kotu(P): return [a for a in P if yol(P[a]) < 12 or ortme(a, P) > .095 or degen(a, P)]
 tas = {}
 for tur in range(10):
