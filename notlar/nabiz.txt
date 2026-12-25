@@ -1005,3 +1005,4 @@
 25.12 12:48 | goruldu: main 098a2588 (4d59d027 + bolum 5-6 kahraman). NOT: h02d altin 1.25 (15b4dfcf, orta 9/10) main'de YOK, main'de 1.125 (8/10); istersen tek satirlik cherry-pick
 25.12 12:54 | yeni N yok; uzun kosu 36. dk civari sorunsuz suruyor (~14:20), kapi 657a084c
 25.12 12:59 | ALDIM N380: (1) main dogrulamasi uzun kosudan sonra (~14:20), (2) n368-birlestirme birlestirme+altin yeni kolda basladi, (3) kahraman olcusu kapi kolunda
+25.12 13:24 | yeni N yok; uzun kosu 65. dk civari (~14:20), n368-birlestirme 70569ded (main alindi/altin isi suruyor), kapi 665d95fe
