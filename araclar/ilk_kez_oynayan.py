@@ -8,14 +8,24 @@ B = "window.__game.scene.getScene('Battle')"
 H = "window.__game.scene.getScene('Hud')"
 M = "window.__game.scene.getScene('Map')"
 
+def otur(pg, al):
+    """deger yumusak gecisle degisir: yavas makinede yarim kalmasin diye duruncaya kadar beklenir (en cok 40 sn)"""
+    pg.wait_for_timeout(2500); v = pg.evaluate(al); ayni = 0
+    for _ in range(40):
+        k0 = pg.evaluate("()=>window.__game.loop.frame"); pg.wait_for_timeout(1000)
+        if pg.evaluate("()=>window.__game.loop.frame") <= k0: continue
+        y = pg.evaluate(al); ayni = ayni + 1 if abs(y - v) < 0.005 else 0; v = y
+        if ayni >= 3: break
+    return v
+
 def savas(pg):
     out = []
     pg.evaluate("()=>{const s=P(); s.snapshot=null; s.tutorialDone=new Proxy({},{get:()=>true,set:()=>true}); s.seenTowers=Object.keys(oe); s.seenEnemies=Object.keys(Te); const g=window.__game; g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Battle',{stageId:5});}")
     pg.wait_for_function("(()=>{const b=window.__game.scene.getScene('Battle'); return !!(b&&b.stage&&b.stage.buildSpots&&!b.load.isLoading()&&b.cameras.main.alpha>0.99&&window.__game.scene.isActive('Hud'))})()", timeout=90000)
     pg.wait_for_timeout(2500)
     al = f"()=>{{const b={B}; const v=b.spotImgs.filter((im,i)=>im&&im.visible&&!b.towers[i]).map(im=>im.alpha/(im.kokA||1)); return v.length?v.reduce((a,c)=>a+c)/v.length:-1}}"
-    pg.evaluate(f"()=>{{{B}.gold=500}}"); pg.wait_for_timeout(2500); yuksek = pg.evaluate(al)
-    pg.evaluate(f"()=>{{{B}.gold=0}}"); pg.wait_for_timeout(2500); dusuk = pg.evaluate(al)
+    pg.evaluate(f"()=>{{{B}.gold=500}}"); yuksek = otur(pg, al)
+    pg.evaluate(f"()=>{{{B}.gold=0}}"); dusuk = otur(pg, al)
     if yuksek < BELIRGIN_EN_AZ: out.append(f'kurulabilir yuva sönük (alfa {yuksek:.2f} < {BELIRGIN_EN_AZ})')
     if dusuk <= 0 or yuksek / max(dusuk, 1e-3) < ORAN_EN_AZ: out.append(f'kurulabilir/kurulamaz yuva oranı {yuksek:.2f}/{dusuk:.2f} < {ORAN_EN_AZ}')
     pg.evaluate(f"()=>{{{B}.gold=300}}")
@@ -43,7 +53,12 @@ def harita(pg):
     if kes: out.append(f'sol kenarda kesik düğmeler: {kes}')
     # (g) sıradaki bölüm nabız atar: iki örnekte madalyon ölçeği farklı
     ol = f"()=>{{const s={M}; const n=s.nodes.get(s.siradaki); if(!n) return -1; const im=n.list.find(o=>o.texture&&/^stage_madalyonu/.test(o.texture.key)); return im?im.scaleX:-2}}"
-    a = pg.evaluate(ol); pg.wait_for_timeout(450); b = pg.evaluate(ol); pg.wait_for_timeout(450); c = pg.evaluate(ol)
+    # yavas makinede (bulut, saniyede 1 kareden az) nabiz da yavas ilerler: sabit 0,9 sn yerine en cok 25 sn orneklenir
+    orn = [pg.evaluate(ol)]
+    for _ in range(50):
+        pg.wait_for_timeout(450); orn.append(pg.evaluate(ol))
+        if len(orn) > 2 and min(orn) > 0 and (max(orn) - min(orn)) / min(orn) >= 0.02: break
+    a, b, c = min(orn), max(orn), orn[-1]
     if min(a, b, c) <= 0: out.append(f'sıradaki bölüm madalyonu bulunamadı ({a},{b},{c})')
     elif (max(a, b, c) - min(a, b, c)) / min(a, b, c) < 0.02: out.append(f'sıradaki bölüm nabız atmıyor ({a:.3f},{b:.3f},{c:.3f})')
     return out

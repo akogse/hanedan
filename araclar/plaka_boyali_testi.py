@@ -10,7 +10,7 @@ except Exception: pass
 OLC = """()=>{const b=window.__game.scene.getScene('Battle'); const sp=b.children.list.filter(o=>o.texture&&/^kule_zemin/.test(o.texture.key)&&o.depth<9999);
  const n=b.stage.buildSpots.length, im=b.spotImgs.filter(x=>x&&x.active&&x.visible).length;
  const s0=b.stage.buildSpots[0], hit=b.hitSpot(s0.x,s0.y+20); b.insaDokun(0);
- return {bayrak:!!b.stage.tablo.plakaBoyali, plakaSprite:sp.length, yuva:n, spotImg:im, hit0:hit, alfa:b.spotImgs[0].alpha, doku:b.stage.buildSpots.every((_,i)=>b.spotImgs[i]?.texture.key==='z_insa_halkasi'), kokA:b.spotImgs[0].kokA??1, tablo:!!b.stage.tablo}}"""
+ return {bayrak:!!b.stage.tablo.plakaBoyali, plakaSprite:sp.length, yuva:n, kaide:!!b.stage.tablo.kaide?.acik, spotImg:im, hit0:hit, alfa:b.spotImgs[0].alpha, doku:b.stage.buildSpots.every((_,i)=>b.spotImgs[i]?.texture.key==='z_insa_halkasi'), kokA:b.spotImgs[0].kokA??1, tablo:!!b.stage.tablo}}"""
 def kos(pg, bayrak, sid=24):
     pg.evaluate("(f)=>{for(const k of Object.keys(TABLO)) TABLO[k].plakaBoyali=f?true:undefined;}", bayrak)
     pg.evaluate(Z.BASLAT, sid); pg.wait_for_function(Z.BEKLE, timeout=60000); pg.wait_for_timeout(1500)
@@ -37,7 +37,8 @@ def degerlendir(pg, pe=()):
     hata = []
     kapali = kos(pg, False); acik = kos(pg, True); kapali2 = kos(pg, False)
     if not kapali['tablo']: hata.append('sahne tek tablo değil')
-    if kapali['plakaSprite'] != kapali['yuva']: hata.append(f'bayrak kapalı: plaka sprite {kapali["plakaSprite"]} != yuva {kapali["yuva"]} (davranış değişmiş)')
+    # N335: cizilmis kaide acik olan haritada duz plaka hic cizilmez (kaide onun yerine gecer)
+    if kapali['plakaSprite'] != (0 if kapali['kaide'] else kapali['yuva']): hata.append(f'bayrak kapalı: plaka sprite {kapali["plakaSprite"]} != yuva {kapali["yuva"]} (davranış değişmiş)')
     if acik['plakaSprite'] != 0: hata.append(f'bayrak açık: {acik["plakaSprite"]} plaka sprite çizilmiş (0 beklenir)')
     if acik['spotImg'] != acik['yuva'] or acik['hit0'] != 0: hata.append(f'bayrak açık: yuva işareti/hit bozuk {acik}')
     if not acik['doku']: hata.append('bayrak açık: yuva işareti içi boş altın halka değil (N379: taş desenli eski işaret boyalı plakada çift desen yapıyor)')

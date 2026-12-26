@@ -73,7 +73,10 @@ JS = """async ([sid, st]) => {
   // taç ağacı: seviye n bedeli n yıldız
   let puan = Math.floor(tacPuan() * GP);
   const onc = ['kale', 'ekonomi', 'okcu', 'ates', 'buyu', 'kahraman', 'firtina', 'balista', 'buz', 'simya', 'kartal', 'run', 'kisla'];
-  for (let lv = 1; lv <= 3; lv++) for (const k of onc) if (puan >= lv) { s.tac[k] = lv; puan -= lv; }
+  // N388: orta oyuncu yildizini 13 dala birer birer dagitmaz (oyle dagitinca hicbir dal 3. seviyeye varmiyor, tekrardan gelen hazine harcanamiyordu):
+  // kullandigi kuleleri sirayla 3'e cikarir, sonra digerlerine gecer
+  if (O) for (const k of ['okcu', 'ates', 'kale', 'buz', 'kahraman', 'firtina', 'ekonomi', 'balista', 'simya', 'kisla', 'buyu', 'run', 'kartal']) for (let lv = 1; lv <= 3 && puan >= lv; lv++) { s.tac[k] = lv; puan -= lv; }
+  else for (let lv = 1; lv <= 3; lv++) for (const k of onc) if (puan >= lv) { s.tac[k] = lv; puan -= lv; }
   // yetenek ağacı
   let ap = Math.floor(agacPuan(h) * GP); const ag = { saldiri: 0, savunma: 0, buyu: 0 };
   for (let n = 0; n < 12 && ap > 0; n++) { const d = ['buyu', 'saldiri', 'savunma'][n % 3]; if (ag[d] < 4) { ag[d]++; ap--; } }
@@ -90,7 +93,7 @@ JS = """async ([sid, st]) => {
   while (s.heroYildiz[h] < 5 && s.diamonds >= YILDIZ_BEDEL[s.heroYildiz[h]]) { s.diamonds -= YILDIZ_BEDEL[s.heroYildiz[h]]; s.heroYildiz[h]++; } // oyunda yildiz ELMASLA alinir
   for (const k of s.emanetTakili) if (s.treasure >= KADEME_BEDEL[0].treasure) { s.treasure -= KADEME_BEDEL[0].treasure; s.emanetKademe[k] = 1; }
   // N388: hazineyle guclenme. farm = takilinca son bolumlere kac kez donup oynadigi
-  if (st.farm) s.treasure += Math.floor(st.farm) * gi(Math.max(1, sid - 1)).treasure;
+  if (st.farm) { s.treasure += Math.floor(st.farm) * gi(Math.max(1, sid - 1)).treasure; s.heroXp[h] += Math.floor(st.farm) * (xpB[sid - 1] || 0); }   // tekrar kahramana deneyim de verir
   if (GP > 0) for (let n = 0; n < 400; n++) {
     const a = ['okcu', 'ates', 'firtina', 'balista', 'buz', 'simya', 'kahraman', 'kisla'].filter(k => tac(k) >= TAC_YILDIZ && tac(k) < TAC[k].son).map(k => [k, tacBedel(k, tac(k))]).sort((x, y) => x[1] - y[1])[0];
     if (!a || s.treasure * .7 < a[1]) break;      // bir kisim ganimet/egitime kalir

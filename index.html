@@ -12592,14 +12592,32 @@ function dokuHazir(sahne, anahtarlar) {
     return r;
   };
 }
+// Ekranda duran (ya da animasyonuyla birazdan çizecek olan) nesnelerin dokuları. Kapanmış sahneler sayılmaz.
+function kullanilanDoku(oyun) {
+  let kul = new Set(),
+    gez = (o) => {
+      if (!o) return;
+      if (o.texture?.key) kul.add(o.texture.key);
+      if (o.anims?.isPlaying) for (let f of o.anims.currentAnim?.frames ?? []) kul.add(f.textureKey);
+      o.list?.forEach(gez);
+    };
+  for (let sc of oyun.scene.scenes) if (sc.sys.settings.status < Phaser.Scenes.SHUTDOWN) sc.sys.displayList?.list.forEach(gez);
+  return kul;
+}
+// Dokuları bırakır; hâlâ kullanılanı SİLMEZ ve çağırana geri verir (silinirse o nesne her karede glTexture hatası veriyordu).
 function sayfaBirak(e, t) {
   let s = new Set(t.filter((a) => e.textures.exists(a)));
-  if (!s.size) return;
+  if (!s.size) return [];
+  let kul = kullanilanDoku(e.game ?? e.sys.game),
+    kalan = [...s].filter((a) => kul.has(a));
+  for (let a of kalan) s.delete(a);
+  if (kalan.length) (window.__dokuTutulan ??= []).push(...kalan);
   for (let a of [...e.anims.anims.keys()]) {
     let i = e.anims.get(a);
     if (i?.frames?.some((r) => s.has(r.textureKey))) e.anims.remove(a);
   }
   for (let a of s) e.textures.remove(a);
+  return kalan;
 }
 function kuleSayfalari(e) {
   let k = Object.keys(et).filter((t) => t.startsWith(e + "_") && /_(bekle|saldiri|bos)(_sag|_sol)?$/.test(t.slice(e.length)));
@@ -13442,6 +13460,13 @@ function us(e, t, s, golge = !0) {
 }
 // N101/T3: pencere, karartma ve öğretici kutusu tek karede belirip yok olmaz — kısa solma ile gelir ve gider.
 // Silinen nesne hemen dokunulmaz olur; oyun mantığı beklemez.
+// Dokunulan küçük mavi bağlantı yazısı (mağaza koşulları, eşya kilidi, olasılıklar): tek bileşen
+function baglantiYazi(sc, kap, x, y, yazi, is, simge, ox = 0.5, oy = 0.5) {
+  let b = sc.add.text(x, y, yazi, z(24, "#9fd0ff", "800")).setOrigin(ox, oy).setInteractive({ useHandCursor: !0 });
+  (b.on("pointerup", () => (V("ui_tik"), is())), kap.add(b));
+  if (simge && M(simge)) kap.add(wt(C(sc, b.x - b.width * ox - 20, b.y + b.height * (0.5 - oy), simge, 1), 26));
+  return b;
+}
 function solarakSil(sc, list, ms = 140) {
   let kapat = (o) => (o.input && o.disableInteractive(), o.list?.forEach(kapat));
   // döngülü tween iç nesnede kalırsa nesne silinse de sonsuza dek döner (pencere her açılışta birikiyordu): ağacın tamamı durdurulur
@@ -15881,7 +15906,7 @@ var TABLO = {
     y0: 160,
     paths: [[b(-89, 603), b(-64, 601), b(-41, 597), b(-17, 590), b(6, 582), b(29, 575), b(53, 570), b(77, 566), b(101, 565), b(125, 567), b(149, 570), b(173, 574), b(197, 577), b(221, 578), b(246, 578), b(270, 577), b(294, 576), b(319, 576), b(343, 578), b(367, 582), b(390, 589), b(412, 599), b(434, 609), b(457, 618), b(476, 633), b(492, 651), b(507, 670), b(519, 691), b(531, 712), b(545, 732), b(565, 745), b(588, 753), b(611, 760), b(635, 765), b(659, 766), b(683, 765), b(707, 764), b(732, 765), b(756, 765), b(780, 766), b(805, 767), b(829, 767), b(853, 767), b(877, 768), b(902, 768), b(926, 769), b(950, 769), b(974, 767), b(999, 765), b(1023, 763), b(1047, 760), b(1071, 756), b(1094, 750), b(1118, 745), b(1142, 742), b(1165, 748), b(1187, 760), b(1207, 772), b(1230, 782), b(1253, 789), b(1277, 792), b(1300, 799), b(1324, 802), b(1347, 794)]],
     alan: [277, 1147],
-    spots: [b(286, 690), b(835, 619), b(546, 856), b(821, 942), b(1082, 979), b(113, 793), b(1083, 592), b(1281, 501), b(648, 533)], // N382/N384 (bulut): kule ortme/kenar/dugme olculeriyle
+    spots: [b(286, 690), b(790, 630), b(546, 856), b(821, 942), b(1082, 979), b(113, 793), b(1030, 600), b(1235, 470), b(580, 515)], // N382/N384 (bulut): kule ortme/kenar/dugme olculeriyle
     castle: b(1323, 798),
     ankraj: b(1323, 798),
     kale: 470,
@@ -15994,7 +16019,7 @@ var TABLO = {
     y0: 160,
     paths: [[b(-90, 323), b(-66, 323), b(-42, 324), b(-18, 325), b(7, 327), b(30, 330), b(54, 333), b(78, 340), b(99, 350), b(120, 362), b(140, 377), b(156, 394), b(168, 415), b(180, 436), b(186, 459), b(189, 483), b(192, 507), b(196, 531), b(201, 554), b(209, 577), b(218, 600), b(231, 620), b(247, 638), b(263, 656), b(280, 673), b(299, 689), b(317, 705), b(335, 721), b(353, 736), b(373, 750), b(393, 763), b(413, 777), b(434, 789), b(456, 800), b(478, 809), b(500, 819), b(522, 828), b(545, 837), b(567, 845), b(590, 853), b(613, 861), b(636, 869), b(658, 878), b(681, 886), b(705, 891), b(728, 896), b(752, 901), b(775, 906), b(799, 911), b(823, 915), b(847, 919), b(870, 923), b(894, 926), b(918, 929), b(942, 931), b(967, 933), b(991, 934), b(1015, 935), b(1039, 936), b(1063, 935), b(1087, 934), b(1111, 933), b(1135, 932), b(1159, 930), b(1184, 928), b(1208, 926), b(1231, 923), b(1255, 919), b(1279, 915), b(1303, 912), b(1327, 910), b(1351, 907), b(1375, 904), b(1399, 901), b(1423, 896), b(1446, 890), b(1469, 883), b(1492, 875), b(1514, 865), b(1535, 854), b(1558, 845), b(1581, 838), b(1604, 832), b(1628, 829), b(1650, 819), b(1670, 806), b(1690, 792)]],
     alan: [111, 1141],
-    spots: [b(1010, 742), b(366, 484), b(450, 640), b(630, 988), b(750, 760), b(870, 1012), b(640, 580), b(1230, 772), b(1254, 1012), b(1482, 736), b(1494, 976), b(1734, 1012)], // N287: 7 -> gecerli yesil (115,518) sol-ust giris
+    spots: [b(1010, 742), b(366, 484), b(450, 640), b(630, 988), b(750, 760), b(870, 1012), b(650, 576), b(1242, 772), b(1254, 1012), b(1482, 736), b(1494, 976), b(1734, 1012)], // N287: 7 -> gecerli yesil (115,518) sol-ust giris
     castle: b(1681, 789),
     ankraj: b(1681, 789),
     canli: { ates: [[78, 360, 0.45], [368, 378, 0.45], [660, 420, 0.45], [920, 432, 0.45], [1239, 428, 0.45], [1500, 472, 0.45], [63, 518, 0.45], [232, 848, 0.45], [604, 945, 0.45], [1287, 878, 0.45], [1430, 806, 0.45], [1208, 128, 1.0]], ay: [308, 75, 78], gok: [0, 0, 1536, 150], vadi: [170, 330], zemin: [600, 1010] },
@@ -19829,7 +19854,13 @@ class _s extends Phaser.Scene {
       // kapanan pencere solarken hâlâ çiziliyor: dokular ancak nesneler gerçekten silinince bırakılır.
       // Sabit süre (260 ms) yavaş karede solmadan önce doluyor, doku çizilirken siliniyordu (glTexture hatası, her karede).
       let eski = this.agirAcik.filter((k) => !yeni.includes(k)),
-        birak = () => setTimeout(() => this.textures && sayfaBirak(this, eski.filter((k) => !this.agirAcik?.includes(k) && !this.agirYeni?.includes(k))), 0),
+        birak = (ms = 0) =>
+          setTimeout(() => {
+            if (!this.textures) return;
+            // bu arada açılan pencere aynı görselleri istemişse onlar artık o pencerenindir
+            eski = sayfaBirak(this, eski.filter((k) => !this.agirAcik?.includes(k) && !this.agirYeni?.includes(k)));
+            if (eski.length && this.sys.settings.status < Phaser.Scenes.SHUTDOWN) birak(500);
+          }, ms),
         bekleyen = solan.filter((o) => o.active);
       let n = bekleyen.length;
       if (!n) birak();
@@ -20566,10 +20597,8 @@ class _s extends Phaser.Scene {
           });
           // mağaza kuralı: elmasla (dolaylı olarak parayla) yapılan rastgele yenilemenin olasılıkları oyuncuya gösterilir
           if (g.oz.length || g.oz.length <= g.q) {
-            let n = Math.max(1, GANIMET_HAVUZ[g.h].filter((t) => t !== ganimetAnaTur(g) && !g.oz.slice(1).some((o) => o.t === t)).length),
-              ol = this.add.text(RX0 + RW - 6, DY + 100 + g.oz.length * 40, m("gan.olasilik"), z(24, "#9fd0ff", "800")).setOrigin(1, 0).setInteractive({ useHandCursor: !0 });
-              let oi = M("ikon_bilgi") && ic.add(this.add.image(ol.x - ol.width - 20, ol.y + ol.height / 2, "ikon_bilgi").setDisplaySize(26, 26));
-            (ol.on("pointerup", () => (V("ui_tik"), this.toast(m("gan.olasilikIc", { n, p: Math.round((100 / n) * 10) / 10 })))), ic.add(ol));
+            let n = Math.max(1, GANIMET_HAVUZ[g.h].filter((t) => t !== ganimetAnaTur(g) && !g.oz.slice(1).some((o) => o.t === t)).length);
+            baglantiYazi(this, ic, RX0 + RW - 6, DY + 100 + g.oz.length * 40, m("gan.olasilik"), () => this.toast(m("gan.olasilikIc", { n, p: Math.round((100 / n) * 10) / 10 })), "ikon_bilgi", 1, 0);
           }
           let sh = ganimetSahibi(g.id);
           if (sh && sh !== hero) ic.add(this.add.text(tx, DY + 100 + g.oz.length * 40, m("gan.giyen", { ad: m(he[sh].nameKey) }), z(22, "#c9b98f", "800")));
@@ -20589,9 +20618,7 @@ class _s extends Phaser.Scene {
           }
           if (g.oz.length <= g.q) dug.push([m("gan.ozEkle") + " · " + ganimetOzBedel(g, !1), () => (ganimetOzEkle(g) ? (odulSesi(this), this.plakaYenile?.(), ciz()) : this.toast(m("emanet.elmasYok", { n: eksikYaz(ganimetOzBedel(g, !1) - (P().diamonds ?? 0)) }))), "blue", "ikon_elmas"]);
           // kilit: işlem sırasında değil, eşyanın yanında küçük bağlantı (beş düğme sıraya sığmıyordu)
-          let kl = this.add.text(RX0 + RW - 6, DY + 50, g.kilit ? m("gan.kilitAc") : m("gan.kilit"), z(24, "#9fd0ff", "800")).setOrigin(1, 0).setInteractive({ useHandCursor: !0 });
-          (kl.on("pointerup", () => ((g.kilit = !g.kilit), j(), V("ui_tik"), ciz())), ic.add(kl));
-          if (M("ikon_kilit")) ic.add(wt(C(this, kl.x - kl.width - 20, kl.y + kl.height / 2, "ikon_kilit", 1), 26));
+          baglantiYazi(this, ic, RX0 + RW - 6, DY + 50, g.kilit ? m("gan.kilitAc") : m("gan.kilit"), () => ((g.kilit = !g.kilit), j(), ciz()), "ikon_kilit", 1, 0);
           if (!g.kilit && !sh) dug.push([m("gan.erit"), () => {
             let d = ganimetErit(g.id);
             if (d) (odulSesi(this), this.toast(m("gan.eritildi", { h: sayiYaz(d.treasure), t: sayiYaz(d.toz) })), (secili = null), this.plakaYenile?.(), ciz());
@@ -21427,10 +21454,7 @@ class _s extends Phaser.Scene {
       }
       // uygulama: geri yükleme (Apple şartı); abonelik sekmesinde süre/yenileme metni, koşullar ve gizlilik bağlantıları
       if (Odeme.uygulama()) {
-        let bag = (x, y, yazi, is) => {
-          let b = this.add.text(x, y, yazi, z(24, "#9fd0ff", "800")).setOrigin(0.5).setInteractive({ useHandCursor: !0 });
-          (b.on("pointerup", () => (V("ui_tik"), is())), e.add(b));
-        };
+        let bag = (x, y, yazi, is) => baglantiYazi(this, e, x, y, yazi, is);
         bag(LX, PH / 2 - 92, m("mg.geriYukle"), () => Odeme.geriYukle().then(() => this.sys.isActive() && (this.toast(m("mg.geriTamam")), this.closeModal(), this.magaza(sekme)), () => this.toast(m("mg.hata"))));
         if (sekme === "ayricalik") {
           e.add(this.add.text(RX + RW / 2, PH / 2 - 158, m("mg.aboneMetni", { f: fiyat("muhur") }), { ...z(19, "#b9b29e", "700"), align: "center", wordWrap: { width: RW - 20, useAdvancedWrap: !0 } }).setOrigin(0.5));
@@ -27337,12 +27361,15 @@ class Rs extends Phaser.Scene {
         if (t) {
           for (let k of kuleSayfalari(t.artKey())) kul.add(k);
           if (!t.branch && t.level < 3) for (let k of kuleSayfalari(di[t.def.id] + "_" + (t.level + 1))) kul.add(k);
-          for (let sp of [t.sprite, t.harman]) if (sp?.texture && sp.visible) kul.add(sp.texture.key);
+          // görünmeyen geçiş görseli eski seviyenin dokusunu tutmasın
+          if (t.harman?.active && !t.harman.visible && t.sprite?.active) (t.harman.anims?.stop(), t.harman.setTexture(t.sprite.texture.key, t.sprite.frame.name));
+          for (let sp of [t.sprite, t.harman]) if (sp?.texture) kul.add(sp.texture.key);
         }
       let bos = this.kuleYuk.filter((k) => !kul.has(k));
       if (!bos.length) return;
       this.kuleYuk = this.kuleYuk.filter((k) => kul.has(k));
-      sayfaBirak(this, bos);
+      let tutulan = sayfaBirak(this, bos);
+      if (tutulan.length) (this.kuleYuk.push(...tutulan), this.kuleTemizle());
     }, 2500);
   }
   sellTower(e) {
