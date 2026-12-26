@@ -4569,18 +4569,18 @@ function kutu(t, W, H, min = 20) {
 }
 // harita sağ sütunu: madalyon başlığı gerekirse iki satıra sarılır, alt yazı başlığın hemen altına oturur (küçültme yerine)
 // harita sağ sütunu: üç madalyon üst çubuk ile alt menü arasına eşit aralıkla yerleşir (etiketler alttaki madalyona değmez)
-const SUTUN_K = 0.82;
+const SUTUN_K = 0.77;
 // sütun merkezi sağ kenardan SUTUN_X içeride; yazı, nabız animasyonu (%4) dahil, kenara en az 40 birim kalacak genişlikte
 const SUTUN_X = 200;
 function sutunSig() {
   return Math.min(330, (2 * (Be + SUTUN_X - 52)) / (SUTUN_K * 1.04));
 }
 function sutunY(i) {
-  let ust = 128,
-    alt = w - 160,
+  // madalyon + iki satırlık levha = 1 pay; üç pay üst çubuk ile alt düğmelerin (üst kenarı w - 124) arasına tam sığar
+  let ust = 122,
+    alt = w - 134,
     h = (alt - ust) / 3;
-  // üçüncü madalyon biraz aşağıda: tacı, günün savaşı yazısının üstüne biniyordu
-  return ust + h * i + 104 * SUTUN_K + [-14, -2, 42][i];
+  return ust + h * i + 104 * SUTUN_K;
 }
 function sutunEtiket(ad, alt, y0, sig) {
   // başlık ve alt satır tek yazıdır (iki renk geçişle), altın kenarlı lacivert plakanın ortasında durur:
@@ -4592,7 +4592,7 @@ function sutunEtiket(ad, alt, y0, sig) {
   if (ad.width > sig) ad.setLetterSpacing(0);
   // N171: sığmazsa küçültme yok; alt satır ' · ' yerinden bölünür, plaka boyuna büyür
   if (ad.width > sig && alt.text.includes(" · ")) ad.setText(ad.__bas + "\n" + alt.text.replace(" · ", "\n"));
-  ad.setScale(Math.min(1.04, sig / ad.width)); // yuva hafif küçülür: yazı 39'un altına inmesin
+  ad.setScale(Math.min(1.1, sig / ad.width)); // yuva hafif küçülür: yazı 39'un altına inmesin
   // rol yazıları beyaz boyanıp altın tonlamayla gelir (style.color "#ffffff"): kendi geçişimizde altın olarak verilir
   if (ad.__rol) ((ad.__rol = null), ad.clearTint());
   let gr = ad.context.createLinearGradient(0, 0, 0, ad.height),
@@ -17355,26 +17355,30 @@ class _s extends Phaser.Scene {
     this.dunyaOnGuncelle?.();
   }
   // N153-e: dinlenen harita sol kenarda yarım kalmış bölüm düğümü göstermez; kesik düğüm ya tamamen görünür ya tamamen dışarıda kalır
-  dugumKesmesiz(sc) {
+  dugumKesmesiz(sc, odak) {
     if ((this.zum ?? 1) > 1.001) return sc;
     let sol = Math.min(Be, 120) + 8,
       k = this.dOlcek,
       hw = 110 * k,
-      xs = ce.filter((d) => d.playable && At(d.id)).map((d) => d.mapPos.x * k - Ke),
-      kesik = (c) => xs.filter((x) => x - c - hw < sol && x - c + hw > sol).length,
+      xs = ce.filter((d) => d.playable && d.id <= 32 && (At(d.id) || this.nodes?.get(d.id)?.visible)).map((d) => d.mapPos.x * k - Ke),
+      mr = 62 * k,
+      // önce madalyon (ağırlık 10), sonra yıldız şeridi kesilmesin; sıkışık bölgede ikisi birden olmuyorsa madalyon tam kalır
+      kesik = (c) => xs.reduce((n, x) => n + (x - c - mr < 0 && x - c + mr > 0 ? 10 : 0) + (x - c - hw < 0 && x - c + hw > 0 ? 1 : 0), 0),
       aday = [sc];
-    for (let x of xs) aday.push(x - hw - sol, x + hw - sol); // kesik düğümü tam göster ya da tam sakla
+    for (let x of xs) aday.push(x - hw - sol, x + hw + 4, x - mr - 8, x + mr + 4); // kesik düğümü tam göster ya da tam sakla
     let en = sc,
       ek = kesik(sc);
     for (let c of aday) {
       c = Phaser.Math.Clamp(c, this.minScroll(), this.maxScroll());
       let n = kesik(c);
-      if (Math.abs(c - sc) <= 420 && (n < ek || (n === ek && Math.abs(c - sc) < Math.abs(en - sc)))) ((en = c), (ek = n));
+      // odaklanılan bölüm ekranda ve sağ sütunun solunda kaldıkça harita daha uzağa kayabilir
+      let yakin = odak === void 0 ? Math.abs(c - sc) <= 420 : odak - c >= at * 0.28 && odak - c + hw <= at - Be - 2 * SUTUN_X;
+      if ((yakin || c === sc) && (n < ek || (n === ek && Math.abs(c - sc) < Math.abs(en - sc)))) ((en = c), (ek = n));
     }
     return en;
   }
   focusOn(e, t = !1) {
-    let s = this.dugumKesmesiz(Phaser.Math.Clamp(e * this.dOlcek - at / 2, this.minScroll(), this.maxScroll()));
+    let s = this.dugumKesmesiz(Phaser.Math.Clamp(e * this.dOlcek - at / 2, this.minScroll(), this.maxScroll()), e * this.dOlcek - Ke);
     if (!t) return this.setScroll(s);
     let a = { v: this.scroll };
     this.tweens.add({ targets: a, v: s, duration: 900, ease: "Sine.InOut", onUpdate: () => this.setScroll(a.v) });
@@ -18339,6 +18343,11 @@ class _s extends Phaser.Scene {
         .setLetterSpacing(3)
         .setDepth(61),
       0);
+    {
+      // krallık adı plakanın sağ süsüne binmez
+      let ka = this.children.list.at(-1);
+      ka.width > kp * 0.41 && ka.setScale((kp * 0.41) / ka.width);
+    }
     // Krallık Gücü: krallık plakasının altında; yükseldiyse sayaç tırmanır. Dokununca güç ve sıralama penceresi
     {
       let g = kralGucu().toplam,
@@ -18636,6 +18645,7 @@ class _s extends Phaser.Scene {
       i = s.reduce((n, o) => n + o, 0) + a * (s.length - 1),
       r = T / 2 - i / 2;
     this.altDugme = [];
+    let altYazi = [];
     e.forEach(([n, o, l, rozet], d) => {
       let h = r + s[d] / 2;
       // bekleyen etkinlik sayısı: düğmenin sağ üst köşesinde kızıl mühür
@@ -18655,13 +18665,18 @@ class _s extends Phaser.Scene {
         this.vakaMuhru = this.add.container(0, 0, [mh, un]).setDepth(62);
         this.tweens.add({ targets: mh, scale: mh.scale * 1.14, yoyo: !0, repeat: -1, duration: 800, ease: "Sine.InOut" });
       }
-      ((r += s[d] + a),
-        F(this, h, w - 72, s[d], 104, o, () => !this.modal.length && l(), "stone", {
+      r += s[d] + a;
+      let dg = F(this, h, w - 72, s[d], 104, o, () => !this.modal.length && l(), "stone", {
           // uzun adda simge kalkar, yazı küçülmeden sığar
-          icon: o.length > 11 || s[d] < 260 ? void 0 : n,
+          icon: o.length > 11 || s[d] < 330 ? void 0 : n,
           size: 30,
-        }).setDepth(61));
+        }).setDepth(61);
+      // dar ekran (iPad, küçük telefon): yazı iki uçtaki süslerin arasında kalır
+      for (let tx of dg.list) if (tx.type === "Text") altYazi.push([tx, (s[d] - 84) / tx.width]);
     });
+    // altı düğmenin yazısı aynı boyda durur: en uzununun sığdığı ölçek hepsine uygulanır
+    let altK = Math.min(1, ...altYazi.map(([, k]) => k));
+    altYazi.forEach(([tx]) => tx.setScale(altK));
   }
   drawResume() {
     let e = P().snapshot;

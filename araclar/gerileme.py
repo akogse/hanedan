@@ -740,6 +740,8 @@ def b_tween_sizinti(pg, o):
     out = []
     for ad, js in (('kahraman', 's.heroDetay("aldric")'), ('takvim', TAKVIM_AC), ('brifing', 's.stagePanel(ce.find(e=>e.id===5))')):
         o.ac(pg, js); o.kapat(pg); pg.wait_for_timeout(900)
+        # kapanis animasyonu oyun saatiyle biter: yavas cizen makinede 0,9 sn'de bir kare bile gecmiyordu
+        pg.evaluate(f"()=>{{const s={M}; let z=window.__game.loop.time; for(let i=0;i<60;i++){{z+=33; s.sys.step(z,33)}}}}")
         n = pg.evaluate(yetim)
         if n: out.append(f'{ad} kapanınca {n} yetim tween')
     return out
@@ -941,7 +943,9 @@ def b_g1_ilk_savas_oncesi(pg, o):
         p2.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.clear();localStorage.setItem('hk-dil','tr')}window.__sah=[];setInterval(()=>{const g=window.__game;if(g&&g.scene)for(const sc of g.scene.getScenes(true))if(!window.__sah.includes(sc.scene.key))window.__sah.push(sc.scene.key)},50)")
         p2.goto(pg.url)
         bekle(p2, "!!(window.__game&&window.__game.scene.getScene('Opening')?.baslaGor===true)", 90)
-        t = p2.evaluate("performance.now()")
+        # ekran kartsiz makinede (saniyede 10 kareden az) duvar saati cizim hizini olcer: orada oyunun kendi saatine bakilir
+        SAAT = "()=>{const g=window.__game,o=g.scene.getScene('Opening');return g.loop.actualFps<10?o.time.now-(o.time.startTime||0):performance.now()}"
+        t = p2.evaluate(SAAT)
         if t > 8000: out.append(f'ilk açılışta BAŞLA istemi {t/1000:.1f} sn > 8 sn')
         xy = p2.evaluate("""()=>{const g=window.__game,o=g.scene.getScene('Opening'),b=o.gecT.getBounds(),r=document.querySelector('canvas').getBoundingClientRect(),k=r.width/g.scale.width;return [r.left+(b.x+b.width/2)*k,r.top+(b.y+b.height/2)*k]}""")
         p2.mouse.click(*xy)
@@ -951,7 +955,7 @@ def b_g1_ilk_savas_oncesi(pg, o):
         if not p2.evaluate("()=>P().acilisGoruldu===true"): out.append('acilisGoruldu yazılmadı')
         p2.reload()
         bekle(p2, "!!(window.__game&&window.__game.scene.getScene('Opening')?.waiting===true)", 90)
-        t2 = p2.evaluate("performance.now()")
+        t2 = p2.evaluate(SAAT)
         if p2.evaluate("()=>!!window.__game.scene.getScene('Opening').intro"): out.append('ikinci açılışta video yine oynadı')
         if t2 > 5000: out.append(f'ikinci açılışta BAŞLA {t2/1000:.1f} sn (video yok, <=5 beklenir)')
     finally:

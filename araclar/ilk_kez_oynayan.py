@@ -52,10 +52,20 @@ def harita(pg):
     out = []
     pg.evaluate("()=>{const g=window.__game; window.basarimKontrol=()=>{}; window.takvimHazir=()=>false; P().rehber={ilk:1,z1:1,z2:1,z3:1,z4:1,z5:1,z6:1,z7:1,z8:1,hz:1,el:1,vaka:1}; P().snapshot=null; for(let i=1;i<=40;i++){ if(i<18) P().bestStars[i]=3; else delete P().bestStars[i]; } P().mapSeen=18; j(); g.scene.getScenes(true).forEach(x=>x.scene.key!=='Arka'&&g.scene.stop(x.scene.key)); g.scene.start('Map');}")
     pg.wait_for_function("window.__game.scene.isActive('Map')&&!window.__game.scene.getScene('Map').load.isLoading()", timeout=60000)
-    pg.wait_for_timeout(4500)
-    # (e) kesik madalyon: ekranın sol kenarını (x=0) kesen bölüm düğmesi olmamalı (madalyon yarıçapı ~50 birim)
-    kes = pg.evaluate(f"()=>{{const s={M}; const r=[]; for(const [id,n] of s.nodes){{ if(id>32||!n.visible) continue; const x=n.x*s.world.scaleX+s.world.x, hw=50*(n.taban||1)*s.world.scaleX; if(x-hw<-1&&x+hw>1) r.push(id)}} return r}}")
+    # harita odaklanan bölüme kayarken ölçülmez: kayma bitene kadar beklenir (bulutta 0,9 sn'lik kayma 5 sn'yi buluyordu)
+    onceki = None
+    for _ in range(40):
+        pg.wait_for_timeout(1500); simdi = pg.evaluate(f"()=>{M}.world.x")
+        if onceki is not None and abs(simdi - onceki) < 0.01: break
+        onceki = simdi
+    # (e) kesik düğüm: ekranın sol kenarını (x=0) kesen madalyon ya da yıldız şeridi olmamalı (şeridin yarısı ~105 birim)
+    kes = pg.evaluate(f"()=>{{const s={M}; const r=[]; for(const [id,n] of s.nodes){{ if(id>32||!n.visible) continue; const x=n.x*s.world.scaleX+s.world.x, hw=105*(n.taban||1)*s.world.scaleX; if(x-hw<-1&&x+hw>1) r.push(id)}} return r}}")
+    # dar ekranda (genislik/yukseklik < 2) seridin siginmadigi yer olabilir: orada yalniz madalyon (62 birim) olculur
+    if pg.evaluate("innerWidth/innerHeight<2"): kes = pg.evaluate(f"()=>{{const s={M}; const r=[]; for(const [id,n] of s.nodes){{ if(id>32||!n.visible) continue; const x=n.x*s.world.scaleX+s.world.x, hw=50*(n.taban||1)*s.world.scaleX; if(x-hw<-1&&x+hw>1) r.push(id)}} return r}}")
     if kes: out.append(f'sol kenarda kesik düğmeler: {kes}')
+    # sağ sütunun son levhası alt düğmelere binmemeli
+    tas = pg.evaluate(f"()=>{{const s={M}; const c=s.children.list.find(o=>o.type==='Container'&&s.sonsuzDugme&&o.x===s.sonsuzDugme.x&&o.y===s.sonsuzDugme.y); if(!c) return 0; const alt=Math.max(...c.list.filter(o=>o.visible&&o.getBounds&&o.type!=='Zone'&&o.blendMode!==1).map(o=>o.getBounds().bottom)); return Math.round(alt-(s.altDugme[0].y-s.altDugme[0].h/2))}}")
+    if tas > 0: out.append(f'sağ sütun alt düğmeye {tas} birim biniyor')
     # (g) sıradaki bölüm nabız atar: iki örnekte madalyon ölçeği farklı
     ol = f"()=>{{const s={M}; const n=s.nodes.get(s.siradaki); if(!n) return -1; const im=n.list.find(o=>o.texture&&/^stage_madalyonu/.test(o.texture.key)); return im?im.scaleX:-2}}"
     # yavas makinede (bulut, saniyede 1 kareden az) nabiz da yavas ilerler: sabit 0,9 sn yerine en cok 25 sn orneklenir
