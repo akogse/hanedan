@@ -1,0 +1,6 @@
+== bolum 29 harita_stage15_tam surum db66911 taban 1060 carpan 1.0 bant 6-12/20 ek {}
+bolum 29 orta {} gecen 15/20 bas_altin 1280 dalga 14,14,13,14,14,9,14,14,13,14,14,14,13,14,14,14,14,14,14,14
+bolum 29 orta {"harita_stage15_tam":{"can":1.391}} gecen 9/20 bas_altin 1280 dalga 14,14,9,14,13,9,14,14,13,14,14,14,9,14,14,3,14,14,14,14
+bolum 29 usta {"harita_stage15_tam":{"can":1.391}} gecen 3/3 bas_altin 1430 dalga 14,14,14
+bolum 29 SONUC can 1.391 eski 1.07 orta 9/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI

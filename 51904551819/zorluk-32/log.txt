@@ -1,0 +1,6 @@
+== bolum 32 harita_stage16_donus surum db66911 taban 960 carpan 1.4 bant 6-12/20 ek {}
+bolum 32 orta {} gecen 15/20 bas_altin 1660 dalga 16,15,16,16,16,16,15,16,16,16,16,16,16,16,16,16,16,16,16,16
+bolum 32 orta {"harita_stage16_donus":{"can":1.014}} gecen 7/20 bas_altin 1660 dalga 16,12,16,14,14,16,10,16,15,15,13,16,16,16,15,13,16,16,15,15
+bolum 32 usta {"harita_stage16_donus":{"can":1.014}} gecen 2/3 bas_altin 1810 dalga 16,16,16
+bolum 32 SONUC can 1.014 eski 0.78 orta 7/20 usta 2/3 tekrar->gecen {} BANTTA
+BITTI

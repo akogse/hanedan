@@ -1,0 +1,5 @@
+== bolum 24 harita_stage12_donus surum db66911 taban 880 carpan 1.0 bant 6-12/20 ek {}
+bolum 24 orta {} gecen 10/20 bas_altin 1050 dalga 12,12,12,8,8,12,12,4,12,12,5,12,11,12,11,10,4,12,4,12
+bolum 24 usta {} gecen 3/3 bas_altin 1200 dalga 12,12,12
+bolum 24 SONUC can 1.0 eski 1.0 orta 10/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI

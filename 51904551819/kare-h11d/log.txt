@@ -1,0 +1,9 @@
+acik
+23 stage11_donus G 905 39 []
+199 kizilay_tam G 620 38 []
+acik
+23 stage11_donus G 858 40 []
+199 kizilay_tam G 597 39 []
+acik
+23 stage11_donus G 1050 57 []
+199 kizilay_tam G 582 54 []

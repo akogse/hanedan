@@ -1,0 +1,5 @@
+== bolum 28 harita_stage14_donus surum db66911 taban 1110 carpan 1.06 bant 6-12/20 ek {}
+bolum 28 orta {} gecen 8/20 bas_altin 1402 dalga 14,14,10,14,10,5,14,10,13,14,12,14,4,6,14,9,10,5,14,10
+bolum 28 usta {} gecen 3/3 bas_altin 1552 dalga 14,14,14
+bolum 28 SONUC can 1.0 eski 1.0 orta 8/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI

@@ -1,0 +1,8 @@
+== bolum 16 harita_stage8_donus surum db66911 taban 640 carpan 1.0 bant 10-16/20 ek {}
+bolum 16 orta {} gecen 4/20 bas_altin 735 dalga 4,11,4,11,8,4,5,4,4,8,5,4,7,4,4,8,8,11,11,4
+bolum 16 usta {} gecen 3/3 bas_altin 975 dalga 11,11,11
+bolum 16 orta {} gecen 4/18 bas_altin 735 dalga 8,9,4,11,8,5,5,8,4,11,8,7,8,11,10,8,4,11
+bolum 16 orta {} gecen 3/19 bas_altin 735 dalga 11,11,4,8,7,5,4,10,4,5,7,4,8,4,4,8,5,10,11
+bolum 16 orta {} gecen 4/20 bas_altin 735 dalga 4,11,4,11,8,4,5,4,4,8,5,4,7,4,4,8,8,11,11,4
+bolum 16 SONUC can 1.04 eski 1.04 orta 4/20 usta 3/3 tekrar->gecen {"5": 4, "15": 3, "40": 4} ZOR
+BITTI

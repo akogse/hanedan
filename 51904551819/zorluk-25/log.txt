@@ -1,0 +1,7 @@
+== bolum 25 harita_stage13_tam surum db66911 taban 960 carpan 1.0 bant 6-12/20 ek {}
+bolum 25 orta {} gecen 18/20 bas_altin 1130 dalga 12,12,12,3,12,12,12,12,12,12,12,12,12,12,12,12,12,12,3,12
+bolum 25 orta {"harita_stage13_tam":{"can":1.261}} gecen 16/20 bas_altin 1130 dalga 12,12,12,3,12,12,12,12,12,4,12,12,12,12,12,12,12,3,3,12
+bolum 25 orta {"harita_stage13_tam":{"can":1.639}} gecen 10/20 bas_altin 1130 dalga 3,12,3,3,12,12,3,12,12,3,12,12,12,12,12,3,3,3,3,3
+bolum 25 usta {"harita_stage13_tam":{"can":1.639}} gecen 3/3 bas_altin 1280 dalga 12,12,12
+bolum 25 SONUC can 1.639 eski 0.97 orta 10/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI

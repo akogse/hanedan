@@ -1,0 +1,8 @@
+== bolum 27 harita_stage13_donus surum db66911 taban 950 carpan 1.15 bant 6-12/20 ek {}
+bolum 27 orta {} gecen 0/20 bas_altin 1326 dalga 11,3,11,10,11,11,10,10,10,4,11,11,11,9,11,4,10,10,10,8
+bolum 27 usta {} gecen 3/3 bas_altin 1476 dalga 13,13,13
+bolum 27 orta {} gecen 2/18 bas_altin 1326 dalga 11,8,11,11,13,13,11,11,10,11,11,11,10,4,4,10,10,11
+bolum 27 orta {} gecen 4/19 bas_altin 1326 dalga 11,4,13,10,11,11,13,13,10,11,9,13,11,10,11,11,11,10,11
+bolum 27 orta {} gecen 0/20 bas_altin 1326 dalga 11,3,11,10,11,11,10,10,10,4,11,11,11,9,11,4,10,10,10,8
+bolum 27 SONUC can 0.76 eski 0.76 orta 0/20 usta 3/3 tekrar->gecen {"5": 2, "15": 4, "40": 0} ZOR
+BITTI

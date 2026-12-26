@@ -1,0 +1,5 @@
+== bolum 13 harita_stage7_tam surum db66911 taban 620 carpan 1.0 bant 10-16/20 ek {}
+bolum 13 orta {} gecen 14/20 bas_altin 685 dalga 9,6,9,9,9,9,9,6,9,6,9,9,7,9,6,9,9,9,6,9
+bolum 13 usta {} gecen 3/3 bas_altin 895 dalga 9,9,9
+bolum 13 SONUC can 1.0 eski 1.0 orta 14/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI

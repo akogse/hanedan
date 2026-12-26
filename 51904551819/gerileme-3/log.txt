@@ -1,0 +1,3 @@
+parca 3 8 41
+KIRMIZI t_anlasilirlik_savas: N153-a/c: yuva belirginliği, dalga düğmesi/sayaç durumu (ilk kez oynayan) -> dalga sürerken düğme hiç görünmedi (çağırma yolu yok)
+gerileme: 1 bulgu / 41 kontrol

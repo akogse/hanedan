@@ -1,0 +1,5 @@
+== bolum 19 harita_stage9_donus surum db66911 taban 870 carpan 1.0 bant 10-16/20 ek {}
+bolum 19 orta {} gecen 16/20 bas_altin 1165 dalga 10,10,10,10,10,10,10,10,2,4,10,10,10,5,10,5,10,10,10,10
+bolum 19 usta {} gecen 3/3 bas_altin 1390 dalga 10,10,10
+bolum 19 SONUC can 0.91 eski 0.91 orta 16/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI

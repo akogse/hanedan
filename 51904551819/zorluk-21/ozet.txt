@@ -1,0 +1,9 @@
+== bolum 21 harita_stage11_tam surum db66911 taban 810 carpan 1.0 bant 6-12/20 ek {}
+bolum 21 orta {} gecen 20/20 bas_altin 910 dalga 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
+bolum 21 orta {"harita_stage11_tam":{"can":1.3}} gecen 20/20 bas_altin 910 dalga 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
+bolum 21 orta {"harita_stage11_tam":{"can":1.69}} gecen 19/20 bas_altin 910 dalga 10,10,10,10,10,10,10,10,10,10,10,7,10,10,10,10,10,10,10,10
+bolum 21 orta {"harita_stage11_tam":{"can":2.197}} gecen 16/20 bas_altin 910 dalga 10,5,10,10,9,10,10,10,10,10,10,7,10,10,10,10,10,7,10,10
+bolum 21 orta {"harita_stage11_tam":{"can":2.856}} gecen 7/20 bas_altin 910 dalga 10,4,4,10,3,4,3,5,3,10,10,3,4,10,3,4,5,7,10,10
+bolum 21 usta {"harita_stage11_tam":{"can":2.856}} gecen 3/3 bas_altin 1090 dalga 10,10,10
+bolum 21 SONUC can 2.856 eski 1.0 orta 7/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI
