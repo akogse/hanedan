@@ -1,4 +1,2 @@
-# bot duzeldi (yildizini kullandigi kulelere verir, tekrar deneyim de kazandirir); ors sansi; doku silme korumasi; 23 ve Kizil Ay yuvalari
-kare h11d kiz
-gerileme 8
-zorluk 5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32 {"canara":1}
+# tekrar olcumu duzeldi (kayit adi + ogrenen oyuncu): takilinan bolumler
+zorluk 7,10,12,14,16,17,27,30 {"canara":1}

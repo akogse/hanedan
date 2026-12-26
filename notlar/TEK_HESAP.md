@@ -25,3 +25,8 @@
 - 34 harita 3 ekranda (844/1050/1194) kuleli kareden + kapı ağzı yakın kesitten tek tek görüldü (koşu 51864359766). Bulunan ve düzeltilen: 23 (sağ üst yuva kale duvarındaydı), Kızıl Ay (alt sıra düşman simgelerinin altında, iPad), 14/22/29 (kapı ağzı boyası). Düzeltilenler oyunda yeniden görüldü.
 - "40 tekrar da geçirmiyor" sonucu (51864359766) GEÇERSİZ: bot yıldızı 13 dala dağıtıp hazineyi harcayamıyordu. Yeni koşu 51904551819.
 - sayfaBirak artık çizilen dokuyu silmez (glTexture hatasının kök nedeni).
+
+## Örs taşı ekonomisi (26 Dec, karar aşamasında)
+- Benzetim: `araclar/ors_ekonomi.py`. Kullanıcı ölçütü: 32 bölüm sınırlı, amaç oyuncuyu oyunda TUTMAK; hızlandırma sınırlı kalmalı.
+- Bulgu: taş fiyatı sabitse parasız oyuncu hepsini alıyor, 600 ve 3.200 elmas/ay alan aynı hızda. Öneri: yükseltme başına taş adedi seviyeye göre 1,2,4,7,10; taş tutana kadar kalır; Hazine Sandığı 100 elmas = 3 zafer, günde en çok 2.
+- "40 tekrar geçirmiyor" (51864359766 ve 51904551819) GEÇERSİZ: 40'lık ölçüm temel ölçümün kaydını okuyordu; bot da güçlendirmediği kuleyi rastgele yere kuruyordu. Düzeltildi.

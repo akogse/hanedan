@@ -114,6 +114,7 @@ JS = """async ([sid, st]) => {
   for (const k of ['archer', 'fire', 'storm', 'ballista', 'alchemist', 'frost']) tak(k, ['ates', 'ayaz', 'zehir', 'simsek', 'altin']);
   j();
 
+  const durum = { tac: { ...s.tac }, kahSv: Ne(s.heroXp[h]), esya: GANIMET_YUVA.map(y => { const q = giyili(h)[y] && ganimetBul(giyili(h)[y]); return q ? q.q + ':' + q.lv : '-'; }).join(' '), hazine: s.treasure, zafer: gi(Math.max(1, sid - 1)).treasure };   // olcum raporu: guclenme gercekten uygulandi mi
   // ---- savaş ----
   Object.getPrototypeOf(g.scene.getScene('Hud')).modal = () => Promise.resolve();
   const create = P0.create; let hazir = false;
@@ -135,7 +136,9 @@ JS = """async ([sid, st]) => {
   const yakin = (s, r) => { let n = 0; for (const P of sc.paths) for (let k = 0; k < P.pts.length; k += 3) { const q = P.pts[k]; if ((q.x - s.x) ** 2 + ((q.y - s.y) * 1.15) ** 2 < r * r) n++; } return n; };
   const kap = sc.stage.buildSpots.map((s, i) => ({ i, n: yakin(s, 300) })).sort((a, b) => b.n - a.n);
   const maden = new Set(O ? [] : sc.stage.mineSpots), sira = kap.filter(k => !maden.has(k.i)).map(k => k.i);
-  if (O) sira.sort(() => Math.random() - 0.5); // yeri gelişigüzel seçer
+  // takilip geri donen oyuncu (farm) ogrenmistir: yola yakin yuvayi yeg tutar, guclendirdigi kuleyi daha cok kurar. Ilk gelen oyuncu gelisiguzel oynar.
+  if (O && st.farm) { const e_ = Object.fromEntries(kap.map((k, n) => [k.i, n + Math.random() * kap.length * .6])); sira.sort((a, b) => e_[a] - e_[b]); }
+  else if (O) sira.sort(() => Math.random() - 0.5); // yeri gelişigüzel seçer
   const PLAN = {
     dengeli: ['archer', 'fire', 'barracks', 'frost', 'ballista', 'storm', 'alchemist', 'archer', 'eagle', 'fire', 'rune'],
     alan: ['fire', 'archer', 'storm', 'fire', 'alchemist', 'barracks', 'frost', 'storm', 'rune', 'fire', 'eagle'],
@@ -143,7 +146,7 @@ JS = """async ([sid, st]) => {
     kisla: ['barracks', 'archer', 'fire', 'barracks', 'storm', 'frost', 'archer', 'ballista', 'barracks', 'fire', 'rune', 'alchemist'],
   };
   let tur = O ? [] : PLAN[st.plan].filter(x => sc.availableTowers().includes(x));
-  if (O) { const av = sc.availableTowers().filter(x => x !== 'mine'); for (let q = 0; q < 40; q++) tur.push(av[Math.floor(Math.random() * av.length)]); }
+  if (O) { const av = sc.availableTowers().filter(x => x !== 'mine'); const guclu = av.filter(x => Object.entries(TAC).some(([k, d]) => d.kule === x && tac(k) > TAC_YILDIZ)); for (let q = 0; q < 40; q++) { const h_ = st.farm && guclu.length && Math.random() < .6 ? guclu : av; tur.push(h_[Math.floor(Math.random() * h_.length)]); } }
   else if (flying) { const u = ['eagle', 'storm', 'archer'].find(x => sc.availableTowers().includes(x)); tur.splice(2, 0, u); }
   else if (!O) tur = tur.filter(x => x !== 'eagle');
   let ti = 0, step = 0;
@@ -249,7 +252,7 @@ JS = """async ([sid, st]) => {
       sc.time.preUpdate(now, 50); sc.time.update(now, 50); sc.update(now, 50); step++;
     }
   } catch (e) { return { hata: e.message + ' ' + (e.stack || '').split('\\n').slice(1, 4).join(' ') }; }
-  return { gecti: sc.castleHp > 0 && (sc.victory === true || bitti() || (sc.ended && sc.waves.index + 1 >= sc.waves.total)), kale: Math.max(0, Math.round(sc.castleHp)) + '/' + sc.castleMax, dalga: (sc.waves.index + 1) + '/' + sc.waves.total, sure: Math.round(step / 20), kule: kurulu().length + '/' + sc.stage.buildSpots.length,
+  return { durum, gecti: sc.castleHp > 0 && (sc.victory === true || bitti() || (sc.ended && sc.waves.index + 1 >= sc.waves.total)), kale: Math.max(0, Math.round(sc.castleHp)) + '/' + sc.castleMax, dalga: (sc.waves.index + 1) + '/' + sc.waves.total, sure: Math.round(step / 20), kule: kurulu().length + '/' + sc.stage.buildSpots.length,
     ilk: ILK, yolUz: sc.paths.map(p => Math.round(p.length)), kahraman: h, sv: Ne(s.heroXp[h]), yildiz: s.heroYildiz[h], guc: { pay: GP, tac: Object.values(s.tac).reduce((a, b) => a + b, 0), yetenek: Object.values(s.agac[h] || {}).reduce((a, b) => a + b, 0), emanet: s.emanetTakili.length, run: Object.keys(s.runTak).length }, buyu: buyuSay, bomba: bombaSay, teshis: TS && (tsKaydet(), TS) };
 }"""
 

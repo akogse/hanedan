@@ -119,7 +119,7 @@ def main():
     def kos(sid, mod, n, ov):
         ovs = json.dumps(ov, separators=(',', ':'))
         kisa = '-'.join('%s%s' % (k, v) for d in ov.values() for k, v in d.items()) or 'bugun'
-        ad = os.path.join(cikti, '%s_%s_%s_%d_%s' % (surum, sid, mod, n, kisa))
+        ad = os.path.join(cikti, '%s_%s_%s_%d_%s%s' % (surum, sid, mod, n, kisa, '_t' + os.environ['BOT_FARM'] if os.environ.get('BOT_FARM') else ''))   # tekrar sayisi adda: yoksa temel olcumun kaydi geri okunuyordu
         if not os.path.exists(ad + '.json'):
             kilit.al()
             sec_ = ['--orta', '--deneme=%d' % n] if mod == 'orta' else ['--sadece=' + ','.join(str(i + 1) for i in range(n))]
@@ -161,7 +161,7 @@ def main():
             ovc = {key: dict(can=c)} if c != c0 else {}; u_ = kos(n, 'usta', 3, ovc); f_ = {}
             if w < lo:
                 for f in (5, 15, 40):
-                    os.environ['BOT_FARM'] = str(f); f_[f] = kos(n, 'orta', 20 if f == 40 else 19 if f == 15 else 18, ovc)
+                    os.environ['BOT_FARM'] = str(f); f_[f] = kos(n, 'orta', 20, ovc)
                     if f_[f] >= 12: break
                 os.environ.pop('BOT_FARM', None)
             yaz('bolum', n, 'SONUC can', c, 'eski', c0, 'orta %d/20' % w, 'usta %d/3' % u_, 'tekrar->gecen', json.dumps(f_), 'BANTTA' if lo <= w <= hi else 'ZOR' if w < lo else 'KOLAY')
