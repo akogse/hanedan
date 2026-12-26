@@ -14443,7 +14443,8 @@ var TABLO = {
   },
   harita_stage6_tam: {
     kaide: { acik: 1, tint: 0xa6a68c },
-    img: "tablo_stage6_tam_g", // N388: yuvasiz resim (n388 paketi)
+    img: "tablo_stage6_tam_g",
+    can: 0.659, // N388: yuvasiz resim (n388 paketi)
     kaleHava: "firtina",
     kaleIsik: { doy: 0.03, kontrast: -0.12 },
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
@@ -14536,7 +14537,7 @@ var TABLO = {
     ankraj: b(1996, 476),
   },
   harita_stage3_donus: {
-    can: 1.09,
+    can: 0.923,
     img: "tablo_stage3_donus_f",
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     kaleHava: "kis",
@@ -15056,7 +15057,7 @@ var TABLO = {
     kale: 440,
   },
   harita_stage13_donus: {
-    can: 0.76,
+    can: 0.643,
     aralik: 1.15,
     altin: 1.15,
     img: "tablo_stage13_donus_f", // N346: plakasiz boyama (paket11c1-gelen f181f4b4), eski kadraj ortada 1,277x
