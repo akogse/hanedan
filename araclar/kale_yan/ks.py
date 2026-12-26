@@ -8,8 +8,8 @@ with sync_playwright() as p:
     for key in os.environ['HR'].split(','):
         sid=pg.evaluate("(key)=>{for(let i=1;i<=200;i++){try{const e=bolumBul(i); if(haritaTam(e)===key) return i}catch(x){}} return null}",'harita_'+key); savas(pg,sid); pg.evaluate("()=>{window.__z=undefined}"); pg.wait_for_timeout(2500)
         print(key,pg.evaluate("()=>{const b=%s;return JSON.stringify([b.castle.texture.key,b.castle.displayWidth,b.castle.x,b.castle.y,b.paths.map(p=>{const q=p.at(p.length);return [Math.round(p.length),Math.round(q.x),Math.round(q.y)]})])}"%B),flush=True)
-        pg.evaluate("()=>{const b="+B+";b.gold=99999;b.basarimSay=()=>{};b.mey=null;const T=['archer','frost','fire','ballista','storm'];b.stage.buildSpots.forEach((q,i)=>{b.build(i,T[i%5]);const t=b.towers[i];if(t){t.insaBitir?.();t.level=3;t.applyArt?.();t.update=()=>{}}})}")
-        pg.evaluate(STEP,240); pg.wait_for_timeout(1500); pg.screenshot(path=f"{OUT}/{key}_{BB}_a.jpg",type='jpeg',quality=93,timeout=120000)
+        pg.evaluate("()=>{const b="+B+";b.gold=99999;b.basarimSay=()=>{};b.mey=null;const T=['archer','frost','fire','ballista','storm'];b.stage.buildSpots.forEach((q,i)=>{b.build(i,T[i%5]);const t=b.towers[i];if(t){t.insaBitir?.();t.level=3;t.applyArt?.()}})}")
+        pg.evaluate(STEP,420); pg.wait_for_timeout(1500); pg.screenshot(path=f"{OUT}/{key}_{BB}_a.jpg",type='jpeg',quality=93,timeout=120000)
         if os.environ.get('SAVAS'):
             print(pg.evaluate("()=>{const b=%s;b.hero.maxHp=b.hero.hp=1e6;b.startNextWave();return 1}"%B))
             for _ in range(25):
