@@ -24594,7 +24594,7 @@ class Rs extends Phaser.Scene {
       a = this.paths[0],
       i = (() => {
         // N336: resimde olculmus ilk durma yeri (ayak halkasi tasa, can cubugu yuvaya/flamaya binmesin); asagida y - 40 alinir
-        let KY = this.n325 ? e.tablo?.takim?.kahraman : e.tablo?.avlu?.kahraman;
+        let KY = this.n325 || this.kaleYan ? e.tablo?.takim?.kahraman : e.tablo?.avlu?.kahraman;
         if (KY) return { x: KY.x, y: KY.y + 40 };
         // kahraman bir inşa noktasının üstünde başlamasın
         // N326 goz: avlu takiminda kahraman kopru ucundan biraz geride bekler; taci ve can cubugu sol dis diregin altin basligina binmesin
