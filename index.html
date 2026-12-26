@@ -6082,6 +6082,18 @@ var $t = {
   "gan.giy": "Giy",
   "gan.cikar": "Çıkar",
   "gan.gelistir": "Geliştir",
+  "ors.gecis": "Seviye {a} → {b}",
+  "ors.sans": "Başarı şansı",
+  "ors.tuttu": "Tuttu! Yeni seviye: {n}",
+  "ors.tutmadi": "Bu kez tutmadı. Eşyan sağlam, sonraki şansın arttı.",
+  "ors.acima": "Önceki denemelerden +{n}",
+  "ors.guven": "Eşya yanmaz, seviyesi düşmez",
+  "ors.reklam": "Şans +{n}",
+  "ors.kesin": "Kesin Tutsun",
+  "ors.kesinNot": "Bu deneme kesin tutar",
+  "ors.dov": "Döv",
+  "ors.not": "Tutmazsa sonraki denemede şans +{n}",
+  "ors.elmasNot": "{n} elmas yalnız tutarsa alınır",
   "gan.ozEkle": "Özellik ekle",
   "gan.yenile": "Yenile",
   "gan.olasilik": "Olasılıklar",
@@ -6212,7 +6224,6 @@ var $t = {
   "end.map": "Harita",
   "end.next": "Sonraki bölüm",
   "reklam.katla": "Hazine ×{n}",
-  "reklam.katlaIlk": "Hediye ×{n}",
   "sandik.ad": "Haberci Sandığı",
   "sandik.adK": "Haberci",
   "map.endlessK": "Sonsuz",
@@ -6816,7 +6827,6 @@ var $t = {
   "reklam.alKisa": "Ödülü Al",
   "reklam.alKat": "Ödülü Al ×{n}",
   "reklam.vazgec": "Vazgeç",
-  "reklam.katlandi": "Ganimet katlandı",
   "end.tip": "İpucu: Kuleleri yükseltmek, yeni kule kurmaktan çoğu zaman daha verimlidir. Kışlayı kavşaklara kur.",
   "end.heroXp": "{hero} +{n} deneyim",
   "end.xpWord": "deneyim",
@@ -7461,6 +7471,18 @@ var Ls = {
   "gan.giy": "Equip",
   "gan.cikar": "Remove",
   "gan.gelistir": "Upgrade",
+  "ors.gecis": "Level {a} → {b}",
+  "ors.sans": "Chance of success",
+  "ors.tuttu": "It holds! New level: {n}",
+  "ors.tutmadi": "Not this time. Your item is safe and your next chance is higher.",
+  "ors.acima": "+{n} from earlier tries",
+  "ors.guven": "The item never breaks or loses a level",
+  "ors.reklam": "Chance +{n}",
+  "ors.kesin": "Make It Certain",
+  "ors.kesinNot": "This try is certain to hold",
+  "ors.dov": "Forge",
+  "ors.not": "If it fails, your next chance is +{n}",
+  "ors.elmasNot": "{n} diamonds are taken only if it succeeds",
   "gan.ozEkle": "Add trait",
   "gan.yenile": "Reroll",
   "gan.olasilik": "Odds",
@@ -7591,7 +7613,6 @@ var Ls = {
   "end.map": "Map",
   "end.next": "Next stage",
   "reklam.katla": "Treasure ×{n}",
-  "reklam.katlaIlk": "Gift ×{n}",
   "sandik.ad": "Herald’s Chest",
   "sandik.adK": "Herald",
   "map.endlessK": "Endless",
@@ -8195,7 +8216,6 @@ var Ls = {
   "reklam.alKisa": "Claim",
   "reklam.alKat": "Claim ×{n}",
   "reklam.vazgec": "Cancel",
-  "reklam.katlandi": "Spoils multiplied",
   "end.tip": "Tip: upgrading towers often beats building new ones. Put barracks at road bends.",
   "end.heroXp": "{hero} +{n} XP",
   "end.xpWord": "XP",
@@ -13199,14 +13219,20 @@ function kuleBedel(c, hero) {
   let u = KAHRAMAN_UZMAN[hero];
   return u?.bedel && !esitSart() ? Math.round(c * u.bedel) : c;
 }
+// Uzun yol (N388): seviye ust siniri 50. Bedel 20. seviyeye kadar dik, sonra yumusak artar; yoksa 50. seviye on binlerce zafer istiyordu.
+var YUMUSAK_SEVIYE = 20,
+  YUMUSAK_ARTIS = 1.12;
+function seviyeEgrisi(oran, adim, kirilma = YUMUSAK_SEVIYE - 1) {
+  return Math.pow(oran, Math.min(adim, kirilma)) * Math.pow(YUMUSAK_ARTIS, Math.max(0, adim - kirilma));
+}
 function egitimXp(lv) {
-  return Math.max(50, yuvarlak(6 * Math.pow(1.35, lv - 1)));
+  return Math.max(50, yuvarlak(6 * seviyeEgrisi(1.35, lv - 1)));
 }
 function Ne(e) {
   let t = 1,
     s = 60,
     a = e;
-  while (a >= s && t < SEVIYE_SON) ((a -= s), t++, (s = Math.round(s * 1.35)));
+  while (a >= s && t < SEVIYE_SON) ((a -= s), t++, (s = Math.round(s * (t > YUMUSAK_SEVIYE ? YUMUSAK_ARTIS : 1.35))));
   return t;
 }
 var Za = {
@@ -17160,7 +17186,7 @@ var TAC_YILDIZ = 3,
   SEVIYE_SON = 50;
 function tacBedel(k, l) {
   // l: su anki seviye (>= TAC_YILDIZ). Az basamakli dallar (son 10 ve alti) daha dik: 4x
-  return yuvarlak((TAC[k].son > 10 ? 80 : 200) * HZ * Math.pow(TAC[k].son > 10 ? 1.3 : 2, l - TAC_YILDIZ));
+  return yuvarlak((TAC[k].son > 10 ? 80 : 200) * HZ * (TAC[k].son > 10 ? seviyeEgrisi(1.3, l - TAC_YILDIZ, 25 - TAC_YILDIZ) : Math.pow(2, l - TAC_YILDIZ)));
 }
 // yildizla alinan basamaklar geri alininca hazineyle alinanlar da iade edilir
 function tacHazine() {
@@ -17522,21 +17548,56 @@ function ganimetCikar(h, y) {
   delete giyili(h)[y];
   j();
 }
+// ===== ESYA GELISTIRME SANSI (N388, kullanıcı) =====
+// Eşya yanmaz, seviyesi düşmez; tutmayan deneme yalnız hazinesini yakar ve sonrakine puan ekler.
+// g.f: üst üste tutmayan deneme, g.r: bu deneme için izlenen haberci, g.k: elmasla kesinleştirildi.
+var ORS_SANS = [[5, 100], [10, 85], [20, 70], [30, 60], [40, 50], [50, 40]], // [ulaşılacak seviye (dahil), yüzde]
+  ORS_ACIMA = 10,
+  ORS_REKLAM = 10,
+  ORS_REKLAM_SINIR = 3,
+  ORS_ELMAS = 2; // eksik her puanın elması
+function orsTaban(lv) {
+  return ORS_SANS.find(([b]) => lv + 1 <= b)?.[1] ?? 40;
+}
+function orsSans(g) {
+  return g.k ? 100 : Math.min(100, orsTaban(g.lv) + ORS_ACIMA * (g.f ?? 0) + ORS_REKLAM * (g.r ?? 0));
+}
+function orsElmas(g) {
+  return (100 - orsSans(g)) * ORS_ELMAS;
+}
+// yardımsız oyuncunun ortalama deneme sayısı: deneme bedeli buna bölünür, yani ortalama harcama şanssız düzendekiyle aynı kalır
+function orsBeklenen(taban) {
+  let kal = 1,
+    top = 0;
+  for (let i = 0; kal > 1e-9; i++) ((top += kal), (kal *= 1 - Math.min(100, taban + ORS_ACIMA * i) / 100));
+  return top;
+}
 function ganimetBedel(g) {
   if (g.lv >= GANIMET_SEVIYE) return null;
-  let tr = yuvarlak(80 * HZ * (g.q + 1) * Math.pow(1.35, g.lv - 1)),
-    el = g.lv % 10 === 0 ? 100 * (g.q + 1) : 0, // elmas yalniz 10, 20, 30, 40. seviyede: odemeden de ilerlenir
+  let tr = yuvarlak((80 * HZ * (g.q + 1) * seviyeEgrisi(1.35, g.lv - 1)) / orsBeklenen(orsTaban(g.lv))),
+    el = g.lv % 10 === 0 ? 100 * (g.q + 1) : 0, // elmas yalniz 10, 20, 30, 40. seviyede ve yalniz deneme TUTARSA alinir
     toz = Math.min(P().toz ?? 0, Math.floor(tr / 4));
   return { treasure: tr, diamonds: el, toz };
 }
+// 0: bedel yetmiyor, 1: tuttu, -1: tutmadı. Sonuç gösterimden ÖNCE kaydedilir (pencereyi kapatmak sonucu değiştirmez).
 function ganimetGelistir(g) {
   let b = ganimetBedel(g),
     t = P();
-  if (!b) return !1;
+  if (!b) return 0;
   let tr = b.treasure - b.toz;
-  if ((t.treasure ?? 0) < tr || (t.diamonds ?? 0) < b.diamonds) return !1;
-  ((t.treasure -= tr), (t.diamonds = (t.diamonds ?? 0) - b.diamonds), (t.toz = (t.toz ?? 0) - b.toz), g.lv++, j());
-  return !0;
+  if ((t.treasure ?? 0) < tr || (t.diamonds ?? 0) < b.diamonds) return 0;
+  let tuttu = Math.random() * 100 < orsSans(g);
+  ((t.treasure -= tr), (t.toz = (t.toz ?? 0) - b.toz));
+  let f = g.f ?? 0;
+  (delete g.f, delete g.r, delete g.k);
+  if (tuttu) ((t.diamonds = (t.diamonds ?? 0) - b.diamonds), g.lv++);
+  else g.f = f + 1;
+  j();
+  return tuttu ? 1 : -1;
+}
+function orsEksik(b) {
+  let hz = b.treasure - b.toz - (P().treasure ?? 0);
+  return hz > 0 ? m("emanet.hazineYok", { n: eksikYaz(hz) }) : m("emanet.elmasYok", { n: eksikYaz(Math.max(0, b.diamonds - (P().diamonds ?? 0))) });
 }
 function ganimetOzBedel(g, yenile) {
   return (yenile ? 30 : 60) * (g.q + 1);
@@ -20520,16 +20581,30 @@ class _s extends Phaser.Scene {
           dug.push([giyik ? m("gan.cikar") : m("gan.giy"), () => (giyik ? ganimetCikar(hero, g.y) : ganimetGiy(hero, g.id), V("ui_tik"), ciz()), giyik ? "stone" : "gold", null]);
           if (bd) {
             let [hz, el] = bedelYaz({ treasure: bd.treasure - bd.toz, diamonds: bd.diamonds });
-            dug.push([m("gan.gelistir") + " · " + hz + (el ? " + " + el : ""), () => (ganimetGelistir(g) ? (odulSesi(this), this.plakaYenile?.(), ciz()) : this.toast(m("emanet.hazineYok", { n: eksikYaz(Math.max(0, bd.treasure - bd.toz - (P().treasure ?? 0))) }))), "blue", "ikon_yukselt"]);
+            let sans = orsSans(g);
+            // kesin tutan deneme çantada biter; şansa bağlı olan örste dövülür
+            dug.push(sans < 100
+              ? [m("gan.gelistir"), () => this.orsPanel(g.id, hero), "blue", "ikon_yukselt"]
+              : [m("gan.gelistir") + " · " + hz + (el ? " + " + el : ""), () => (ganimetGelistir(g) ? (odulSesi(this), this.plakaYenile?.(), ciz()) : this.toast(orsEksik(bd))), "blue", "ikon_yukselt"]);
           }
           if (g.oz.length <= g.q) dug.push([m("gan.ozEkle") + " · " + ganimetOzBedel(g, !1), () => (ganimetOzEkle(g) ? (odulSesi(this), this.plakaYenile?.(), ciz()) : this.toast(m("emanet.elmasYok", { n: eksikYaz(ganimetOzBedel(g, !1) - (P().diamonds ?? 0)) }))), "blue", "ikon_elmas"]);
-          dug.push([g.kilit ? m("gan.kilitAc") : m("gan.kilit"), () => ((g.kilit = !g.kilit), j(), V("ui_tik"), ciz()), "stone", null]);
+          // kilit: işlem sırasında değil, eşyanın yanında küçük bağlantı (beş düğme sıraya sığmıyordu)
+          let kl = this.add.text(RX0 + RW - 6, DY + 50, g.kilit ? m("gan.kilitAc") : m("gan.kilit"), z(24, "#9fd0ff", "800")).setOrigin(1, 0).setInteractive({ useHandCursor: !0 });
+          (kl.on("pointerup", () => ((g.kilit = !g.kilit), j(), V("ui_tik"), ciz())), ic.add(kl));
+          if (M("ikon_kilit")) ic.add(wt(C(this, kl.x - kl.width - 20, kl.y + kl.height / 2, "ikon_kilit", 1), 26));
           if (!g.kilit && !sh) dug.push([m("gan.erit"), () => {
             let d = ganimetErit(g.id);
             if (d) (odulSesi(this), this.toast(m("gan.eritildi", { h: sayiYaz(d.treasure), t: sayiYaz(d.toz) })), (secili = null), this.plakaYenile?.(), ciz());
           }, "red", null]);
-          let DW = (RW - (dug.length - 1) * 16) / dug.length;
-          dug.forEach(([ad, f, rk, ik], i) => ic.add(F(this, RX0 + DW / 2 + i * (DW + 16), BYd, DW, 66, ad, f, rk, { size: 22, ...(ik ? { icon: ik } : {}) })));
+          // düğme genişliği yazısına göre: uzun yazı (bedelli) geniş, kısa yazı dar; çerçeve uçları birbirine binmez
+          let ARA = 40,
+            pay = dug.map(([ad, , , ik]) => ad.length + (ik ? 10 : 9)),
+            tp = pay.reduce((a, n) => a + n, 0),
+            DX = RX0;
+          dug.forEach(([ad, f, rk, ik], i) => {
+            let DW = ((RW - (dug.length - 1) * ARA) * pay[i]) / tp;
+            (ic.add(F(this, DX + DW / 2, BYd, DW, 66, ad, f, rk, { size: 22, ...(ik ? { icon: ik } : {}) })), (DX += DW + ARA));
+          });
           if (!bd) ic.add(this.add.text(RX0 + RW, DY + 22, m("gan.tavan"), z(22, "#ffd560", "800")).setOrigin(1, 0));
         },
         erzakCiz = () => {
@@ -21621,7 +21696,7 @@ class _s extends Phaser.Scene {
           k0 = Math.max(iw / a.width, ih / a.height);
         a.setScale(k0).setCrop((a.width - iw / k0) / 2, (a.height - ih / k0) / 2, iw / k0, ih / k0);
         let cer = pan.list?.find((o) => o.list);
-        cer ? cer.addAt(a, 1) : t.addAt(a, 1);
+        cer ? cer.addAt(a, Math.max(1, cer.list.findIndex((q) => q.texture?.key === "brf_zemin") + 1)) : t.addAt(a, 1); // panel zemininin ÜSTÜNE: altında kalınca hiç görünmüyordu
         a.setAlpha(0);
         this.tweens.add({ targets: a, alpha: 1, duration: 250 });
       };
@@ -21650,6 +21725,97 @@ class _s extends Phaser.Scene {
         t.add(F(this, 0, PH / 2 - 80, 300, 84, m("etk.tamam"), () => (this.closeModal(), this.etkinlikler()), "gold", { size: 32 }));
         return [t];
       });
+    });
+  }
+  // Eşya dövme: solda örs ve eşya, sağda şans, yardımlar ve bedel. Şans her zaman açıkça yazar.
+  orsPanel(id, hero) {
+    let ag = ["mini_ors_arka", "mini_ors_ors", "mini_ors_cekic", "mini_ors_kivilcim"];
+    if (ag.some((k) => !this.textures.exists(k))) return void sayfaIste(this, ag, () => this.orsPanel(id, hero));
+    this.openModal(() => {
+      let { t, PW, PH } = this.miniCerceve("ors", "mini_ors_arka"),
+        g = ganimetBul(id),
+        SX = -430,
+        RX = 285,
+        mesgul = !1,
+        geri = () => {
+          (this.closeModal(), this.cantaPanel(hero), this.cantaSec?.(id));
+        },
+        ors = wt(C(this, SX, 150, "mini_ors_ors", 1).setOrigin(0.5), 460),
+        ek = this.add.container(SX, -30),
+        cek = wt(C(this, SX + 210, -150, "mini_ors_cekic", 1).setOrigin(0.5), 250),
+        ic = this.add.container(0, 0);
+      t.add([ors, ek, cek, ic]);
+      let yaz = (x, y, s, st, gen = 760) => {
+          let q = sigdir(this.add.text(x, y, s, { stroke: "#05070d", strokeThickness: 5, ...st }).setOrigin(0.5), gen);
+          return (ic.add(q), q);
+        },
+        ciz = (sonuc) => {
+          (ic.removeAll(!0), ek.removeAll(!0));
+          let fk = "ganimet_cerceve_" + g.q,
+            ik = ganimetIkon(g);
+          (M(fk) && ek.add(this.add.image(0, 0, fk).setDisplaySize(200, 200)), ek.add(wt(C(this, 0, -2, ik, 1), 150)));
+          let b = ganimetBedel(g),
+            sans = orsSans(g);
+          this.miniPlaka(ic, yaz(RX, -272, ganimetAd(g) + " · " + (b ? m("ors.gecis", { a: g.lv, b: g.lv + 1 }) : m("gan.seviye", { n: g.lv })), z(34, "#ffe6a0", "900")));
+          if (!b) {
+            (yaz(RX, -60, m("gan.tavan"), z(40, "#ffd560", "900")), ic.add(F(this, RX, 250, 420, 100, m("etk.tamam"), geri, "gold", { size: 34 })));
+            return;
+          }
+          let [hz, el] = [eksikYaz(b.treasure - b.toz), b.diamonds ? sayiYaz(b.diamonds) : ""];
+          yaz(RX, -192, m("ors.sans"), z(28, "#e9e1cc", "800"));
+          yaz(RX, -112, yuzdeYaz(sans), { fontFamily: DD, fontStyle: "900", fontSize: "112px", color: sans >= 100 ? "#a8f08a" : sans >= 70 ? "#ffe6a0" : "#ffb27a", strokeThickness: 8 });
+          yaz(RX, -30, sonuc ? m(sonuc > 0 ? "ors.tuttu" : "ors.tutmadi", { n: g.lv }) : g.f ? m("ors.acima", { n: g.f * ORS_ACIMA }) : m("ors.guven"), z(27, sonuc > 0 ? "#a8f08a" : sonuc < 0 ? "#ffb27a" : "#cfe2ff", "800"));
+          if (sans < 100) {
+            let r = g.r ?? 0,
+              cift = r < ORS_REKLAM_SINIR;
+            if (cift)
+              ic.add(F(this, RX - 224, 74, 360, 84, m("ors.reklam", { n: ORS_REKLAM }) + "  " + (r + 1) + "/" + ORS_REKLAM_SINIR, async () => {
+                if (mesgul) return;
+                mesgul = !0;
+                let izledi = await reklamIzle(this, "ors");
+                mesgul = !1;
+                if (!izledi) return;
+                ((g.r = (g.r ?? 0) + 1), j());
+                if (t.scene) (odulSesi(this), ciz());
+              }, "blue", { size: 28, icon: habercisiz() ? null : "ikon_oynat" }));
+            let e = orsElmas(g);
+            ic.add(F(this, cift ? RX + 224 : RX, 74, 360, 84, m("ors.kesin") + " · " + e, () => {
+              if (mesgul) return;
+              if ((P().diamonds ?? 0) < e) return void (V("ui_tik"), this.toast(m("emanet.elmasYok", { n: eksikYaz(e - (P().diamonds ?? 0)) })));
+              ((P().diamonds -= e), (g.k = 1), j(), odulSesi(this), this.plakaYenile?.(), ciz());
+            }, "blue", { size: 28, icon: "ikon_elmas" }));
+          }
+          ic.add(F(this, RX, 196, 560, 116, m("ors.dov") + " · " + hz + (el ? " + " + el : ""), () => vur(b), "gold", { size: 38, icon: "ikon_hazine" }));
+          yaz(RX, 286, el ? m("ors.elmasNot", { n: el }) : sans < 100 ? m("ors.not", { n: ORS_ACIMA }) : m("ors.kesinNot"), z(24, "#d8cfb8", "700"), 780);
+        },
+        vur = (b) => {
+          if (mesgul) return;
+          let sonuc = ganimetGelistir(g);
+          if (!sonuc) return void (V("ui_tik"), this.toast(orsEksik(b)));
+          ((mesgul = !0), this.plakaYenile?.());
+          let darbe = (n) => {
+            if (!t.scene) return;
+            this.tweens.add({ targets: cek, angle: -55, x: SX + 110, y: -110, duration: 130, yoyo: !0, ease: "Quad.In" });
+            this.time.delayedCall(130, () => {
+              if (!t.scene) return;
+              let son = n === 3,
+                iyi = !son || sonuc > 0;
+              (V("kale_darbe", { volume: 0.6 }), this.cameras.main.shake(son ? 160 : 90, son ? 0.005 : 0.003));
+              if (iyi) {
+                let kv = wt(C(this, SX, -20, "mini_ors_kivilcim", 1).setOrigin(0.5), son ? 520 : 260).setBlendMode(Phaser.BlendModes.ADD);
+                (t.add(kv), this.tweens.add({ targets: kv, scale: kv.scale * 1.4, alpha: 0, duration: son ? 700 : 360, onComplete: () => kv.destroy() }));
+              }
+              if (!son) return void this.time.delayedCall(280, () => darbe(n + 1));
+              mesgul = !1;
+              sonuc > 0 ? Ie("seviye_atlama", "muhur") : V("yetersiz");
+              ciz(sonuc);
+              sonuc > 0 ? this.tweens.add({ targets: ek, scale: 1.18, duration: 200, yoyo: !0, ease: "Back.Out" }) : this.tweens.add({ targets: ek, x: SX + 10, duration: 50, yoyo: !0, repeat: 4, onComplete: () => (ek.x = SX) });
+            });
+          };
+          darbe(1);
+        };
+      ciz();
+      return [t, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 20), geri)];
     });
   }
   // DEMİRCİ ÖRSÜ: gidip gelen işaret altın bölgedeyken dokun; beş vuruş, isabet arttıkça demir tozu
@@ -30795,8 +30961,9 @@ class Os extends Phaser.Scene {
       if (e.teselli) od.push("+" + sayiYaz(e.teselli) + " " + m("yen.hazine"));
       else if (a > 0) od.push("+" + a + " " + m("yen.xp"));
       let odS = od.length ? satir(od.join("  ·  "), 30, "aliskanlik") : null;
+      if (odS && e.teselli) ((odS.on = od.slice(0, -1).map((q) => q + "  ·  ").join("")), (odS.son = " " + m("yen.hazine")), (this.teselliYazi = odS));
       let SINIR = PY0 + PH0 / 2 - 98 - 37 - 18;
-      if (Y - 14 > SINIR && odS) ((Y -= odS.height + 14), odS.destroy());
+      if (Y - 14 > SINIR && odS) ((Y -= odS.height + 14), odS.destroy(), (this.teselliYazi = null));
       if (Y - 14 > SINIR) {
         let k = Math.max(0.78, (SINIR + 200) / (Y - 14 + 200));
         (ic.setScale(k), ic.setY(-200 - -200 * k));
@@ -30830,7 +30997,7 @@ class Os extends Phaser.Scene {
       // yenilgide de haberci: takılan oyuncunun güçlenmesi hızlanır
       (o.add(F(this, -350, BYB, 220, 84, m("end.retry"), () => this.restart(), "stone")),
         o.add(F(this, -110, BYB, 220, 84, m("end.map"), () => this.b.scene.start("Map"), "stone")));
-      ganimetHabercisi(this, o, 205, BYB, e, e.teselli, null, ok);
+      ganimetHabercisi(this, o, 205, BYB, e, e.teselli, this.teselliYazi?.scene ? this.teselliYazi : null, ok);
     } else
       (o.add(F(this, u ? -380 : -180, BYB, 280, 84, m("end.retry"), () => this.restart(), "stone")),
         o.add(F(this, u ? -80 : 180, BYB, 280, 84, m("end.map"), () => this.b.scene.start("Map"), "stone")));
@@ -30887,7 +31054,6 @@ var REKLAM = {
   buyukSandikHer: 10,
   buyukSandik: 150,
   ganimetKat: [[25, 5], [17, 4], [9, 3], [1, 2]], // N388 (kullanıcı): haberci çarpanı ilerledikçe büyür. Bedeller kazançtan hızlı arttığı için ileride ya daha çok oynanır ya haberci dinlenir
-  ilkKatlamaKat: 3,
   demoSaniye: 5,
   gunSandikSinir: 5, // N171: günlük haberci sandığı sınırı, HERKES için aynı (Habercisiz Krallık yalnız reklam izlemeyi atlar, sınırı artırmaz: N141). 5 = günün 3 çift sandığı + 2 normal; benzetim: notlar/tasarim/ekonomi.md §5
 };
@@ -30926,10 +31092,12 @@ function haberciKat(bolum) {
   return REKLAM.ganimetKat.find(([b]) => bolum >= b)?.[1] ?? 2;
 }
 // Zafer (ve yenilgi) ekranı: haberciyi dinle -> kazanılan hazine katlanır (ilk seferde x3). 1. bölümde Aldric öğretir.
-function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
+// Her haberci BİR kat ekler (N388, kullanıcı): ×2 → ×3 → … → bölümün tavanı (haberciKat). simdi = şu ana dek alınan kat. Habercisiz Krallık sahibi tavanı tek dokunuşla alır.
+function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1, simdi = 1) {
   let r = reklamKayit(),
     ilk = !r.ilkKatlama,
-    kat = Math.max(ilk ? REKLAM.ilkKatlamaKat : 0, haberciKat(e.stageId > 32 ? ilerleme() : e.stageId)),
+    tavan = Math.max(simdi, haberciKat(e.stageId > 32 ? ilerleme() : e.stageId)),
+    kat = habercisiz() ? tavan : simdi + 1,
     mesgul = !1;
   let d = F(
     sc,
@@ -30937,35 +31105,36 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
     y,
     290,
     84,
-    m(habercisiz() ? "reklam.alKat" : ilk ? "reklam.katlaIlk" : "reklam.katla", { n: kat }),
+    m(habercisiz() ? "reklam.alKat" : "reklam.katla", { n: kat }),
     async () => {
       if (mesgul) return;
       mesgul = !0;
-      let ok = await reklamIzle(sc, "ganimet");
-      if (!ok) return void (mesgul = !1);
+      let izledi = await reklamIzle(sc, "ganimet");
+      if (!izledi) return void (mesgul = !1);
       let t = P(),
-        ek = hz * (kat - 1);
+        ek = hz * (kat - simdi);
       ((t.treasure += ek), (r.ilkKatlama = !0), j());
       (odulSesi(sc), sc.cameras.main.shake(120, 0.003));
       if (yazi) {
-        let s0 = { v: hz },
+        let s0 = { v: hz * simdi },
           sc0 = yazi.scale;
-        (sc.tweens.add({ targets: s0, v: hz * kat, duration: 1100, ease: "Cubic.Out", onUpdate: () => yazi.setText("+" + sayiYaz(s0.v)) }),
-          sc.tweens.add({ targets: yazi, scale: sc0 * 1.5, duration: 260, yoyo: !0, repeat: 2 }));
+        (sc.tweens.add({ targets: s0, v: hz * kat, duration: 1100, ease: "Cubic.Out", onUpdate: () => yazi.scene && yazi.setText((yazi.on ?? "") + "+" + sayiYaz(s0.v) + (yazi.son ?? "")) }),
+          sc.tweens.add({ targets: yazi, scale: sc0 * (yazi.son ? 1.12 : 1.5), duration: 260, yoyo: !0, repeat: 2 }));
       }
       (sc.tweens.killTweensOf(d), d.destroy());
       if (bal) (sc.tweens.killTweensOf(bal), sc.tweens.add({ targets: bal, alpha: 0, duration: 300, onComplete: () => bal.destroy() }));
       // düğmenin yerinde sade bir onay, üstünde kazanç
-      let onay = sc.add.text(x, y, G(m("reklam.katla", { n: kat })), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: "#9fd0ff" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0),
-        not = sc.add.text(x, y - 66, "+" + sayiYaz(ek) + "  " + G(m("reklam.katlandi")), { fontFamily: DD, fontStyle: "900", fontSize: "39px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 5 }).setOrigin(0.5).setScale(0);
-      let onayS = yanSimge(sc, onay, "ikon_tamam", 28);
-      (o.add([onay, not]), onayS && o.add(onayS), sc.tweens.add({ targets: not, scale: 1, duration: 360, ease: "Back.Out" }));
-      sc.tweens.add({ targets: not, y: y - 120, alpha: 0, delay: 1700, duration: 900, ease: "Cubic.In", onComplete: () => not.destroy() });
+      let devam = kat < tavan,
+        onay = devam ? null : sc.add.text(x, y, G(m("reklam.katla", { n: kat })), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: "#9fd0ff" }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0);
+      let onayS = onay && yanSimge(sc, onay, "ikon_tamam", 28);
+      (onay && o.add(onay), onayS && o.add(onayS)); // kazanç üstteki toplamın büyümesinden okunur: ayrı yazı üst üste biniyordu
+      // sıradaki kat: düğme aynı yerde bir sonraki katla yeniden gelir
+      if (devam) ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok, kat);
       if (M("ikon_hazine"))
         for (let k = 0; k < 14; k++) {
           let c = C(sc, x + (Math.random() - 0.5) * 60, y - 20, "ikon_hazine", 1);
           (wt(c, 34), o.add(c));
-          sc.tweens.add({ targets: c, x: c.x + (Math.random() - 0.5) * 420, y: c.y - 120 - Math.random() * 200, alpha: 0, angle: (Math.random() - 0.5) * 360, duration: 900 + Math.random() * 500, ease: "Cubic.Out", onComplete: () => c.destroy() });
+          sc.tweens.add({ targets: c, x: c.x + (Math.random() - 0.5) * 420, y: c.y - 30 - Math.random() * 70, alpha: 0, angle: (Math.random() - 0.5) * 360, duration: 900 + Math.random() * 500, ease: "Cubic.Out", onComplete: () => c.destroy() });
         }
     },
     "blue",
@@ -30975,7 +31144,7 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1) {
   // 1. bölüm: Aldric haberciyi tanıtır (yalnız ilk kez, oyuncuyu zorlamadan).
   // Geniş ekranda soldaki tam boy kahramanın konuşma balonu olur; bilgileri örtmez.
   let bal = null;
-  if (ilk && e.stageId === 1 && !sc.b?.gunluk && !habercisiz()) {
+  if (ilk && simdi === 1 && e.stageId === 1 && !sc.b?.gunluk && !habercisiz()) {
     let yan = O / 2 - 560 * ok,
       genis = sc.genisSonuc && yan >= 150,
       BW = genis ? 450 : 560,
