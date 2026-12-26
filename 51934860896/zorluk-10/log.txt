@@ -1,0 +1,14 @@
+== bolum 10 harita_stage6_tam surum dbfed48 taban 460 carpan 1.0 bant 14-18/20 ek {}
+bolum 10 orta {} gecen 0/20 bas_altin 525 dalga 4,4,4,4,4,6,4,4,4,4,3,4,4,4,3,4,6,4,6,4
+bolum 10 usta {} gecen 3/3 bas_altin 735 dalga 8,8,8
+bolum 10 orta {} gecen 1/20 bas_altin 525 dalga 8,8,6,6,6,6,4,8,6,4,6,4,4,6,6,6,3,4,6,4
+bolum 10 orta {} gecen 1/20 bas_altin 525 dalga 8,6,8,8,6,6,4,6,6,6,8,6,8,6,6,8,4,4,4,6
+bolum 10 orta {} gecen 4/20 bas_altin 525 dalga 8,6,8,8,6,6,8,8,6,6,8,8,8,6,6,6,4,6,6,8
+bolum 10 orta {"harita_stage6_tam":{"can":0.92}} gecen 3/20 bas_altin 525 dalga 8,6,8,8,6,8,8,8,6,6,8,8,8,6,8,8,4,8,4,6
+bolum 10 orta {"harita_stage6_tam":{"can":0.846}} gecen 6/20 bas_altin 525 dalga 8,6,8,8,8,8,8,8,8,6,8,8,8,8,8,8,4,8,6,6
+bolum 10 orta {"harita_stage6_tam":{"can":0.778}} gecen 10/20 bas_altin 525 dalga 8,6,8,8,8,6,8,6,6,8,8,8,8,8,8,8,6,8,6,8
+bolum 10 orta {"harita_stage6_tam":{"can":0.716}} gecen 10/20 bas_altin 525 dalga 8,8,8,8,8,8,8,6,8,8,8,8,8,8,8,8,8,8,6,8
+bolum 10 orta {"harita_stage6_tam":{"can":0.659}} gecen 15/20 bas_altin 525 dalga 8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,6,8
+bolum 10 orta {"harita_stage6_tam":{"can":0.659}} gecen 4/20 bas_altin 525 dalga 4,8,4,4,8,8,8,7,6,8,6,4,6,8,6,5,8,4,8,5
+bolum 10 SONUC can 0.659 eski 1.0 orta 4/20 usta 3/3 tekrar->gecen {"5": 1, "15": 15, "40": 4} ZOR
+BITTI

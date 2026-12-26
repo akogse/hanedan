@@ -1,0 +1,3 @@
+parca 3 8 41
+KIRMIZI t_anlasilirlik_harita: N153-e/g: haritada kesik düğme, sıradaki bölüm nabzı (ilk kez oynayan) -> sol kenarda kesik düğmeler: [1]
+gerileme: 1 bulgu / 41 kontrol
