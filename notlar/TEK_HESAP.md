@@ -48,3 +48,8 @@
 - 4 görsel GEÇİCİ (tas_cirak, tas_usta, tas_kral, ors_sandigi): `araclar/gecici_gorsel_testi.py` kırmızıyken ana oyuna alma. Paket kullanıcıya verildi.
 - Ülke fiyat grupları mağaza girişinde yazılacak: %100 / %85 / %58 / %40 (en küçük paket 4,99 / 4,29 / 2,90 / 1,99 $).
 - 4 pazar görseli geldi ve bağlandı (26 Dec 15:12). Kullanıcı 15:11: siyah zeminde nesne öne çıkmıyor; BÜTÜN nesne kartlarında zemin olacak (paket_karti, paket_karti_populer, z_odul_karti, ganimet_cerceve_*). Kullanıcı GÜMÜŞ MAVİ seçti (15:12), paket Nesne_Zemini.zip verildi, dosya nesne_zemini. Zemin tek görsel olarak istenecek, kodla çizilmeyecek.
+
+## Sunucu: Firebase (kullanıcı kararı 26 Dec 16:01, sesli)
+- İttifak, sıralama ve oyuncular arası savaş (kendi kaleni diz, başkasının kahramanları saldırsın; eş zamanlı değil; eşleştirme güce göre) Firebase üstüne; ilk büyük güncelleme.
+- Öneri (onay bekliyor): çıkıştan önce yalnız hesap + kayıt yedeği, çünkü elmas ve ayrıcalık telefonda duruyor; telefon değişince kaybolur.
+- Büyük paketler (6 paket, Hanedan Hamisi / Kral Naibi ayrıcalıkları, yıldızın bölümle açılması): ONAY BEKLİYOR.
