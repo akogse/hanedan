@@ -11,7 +11,7 @@ from basis_deneme import hazirla, kirp_tablosu
 TEKIL_HARIC = re.compile(r'^(anim_|harita_|tablo_|vaka|dunya_|ana_|logo_|acilis|yuk_ipucu|yukleme_|panel_kucuk$|konusma_kutusu|'
                          r'bulut_golgesi|sis_seridi|z_xp_dolgu|sv_boss_dolgu|.*_maske$|'
                          # camlı görseller (araclar/cam_uret.py): webp kalır
-                         r'dugme_|ui_dugme_yuvarlak$|brf_dugme_savas$|ipucu_balonu$|ui_bilgi_karti$|ui_ipucu_seridi$|hud_kaynak_plakasi$|z_fiyat_plakasi$|paket_karti|menu_ad_plakasi$|kimlik_metin_plakasi$|z_odul_karti$|kh_kart$)')
+                         r'dugme_|ui_dugme_yuvarlak$|brf_dugme_savas$|ipucu_balonu$|ui_bilgi_karti$|ui_ipucu_seridi$|hud_kaynak_plakasi$|z_fiyat_plakasi$|paket_karti|menu_ad_plakasi$|kimlik_metin_plakasi$|z_odul_karti$|ganimet_cerceve_|kh_kart$)')
 
 def tekiller(kok):
     return sorted(f.replace(os.sep, '/') for d in ('assets/*.webp', 'assets/k/*.webp', 'assets/kl/*.webp') for f in glob.glob(d, root_dir=kok)
