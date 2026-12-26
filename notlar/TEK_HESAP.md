@@ -52,4 +52,4 @@
 ## Sunucu: Firebase (kullanıcı kararı 26 Dec 16:01, sesli)
 - İttifak, sıralama ve oyuncular arası savaş (kendi kaleni diz, başkasının kahramanları saldırsın; eş zamanlı değil; eşleştirme güce göre) Firebase üstüne; ilk büyük güncelleme.
 - Öneri (onay bekliyor): çıkıştan önce yalnız hesap + kayıt yedeği, çünkü elmas ve ayrıcalık telefonda duruyor; telefon değişince kaybolur.
-- Büyük paketler (6 paket, Hanedan Hamisi / Kral Naibi ayrıcalıkları, yıldızın bölümle açılması): ONAY BEKLİYOR.
+- Büyük paketler (6 paket, Hanedan Hamisi / Kral Naibi ayrıcalıkları, yıldızın bölümle açılması): ONAYLANDI (16:01). Paketler 600/1400/3200/5800/16000/35000 elmas, 149,99/299,99/599,99/999,99/2.499,99/4.999,99 TL, 4,99/9,99/19,99/34,99/79,99/149,99 $. Hami: Habercisiz, günde 1 Usta Taşı, Kral Hazinesi 3, unvan+çerçeve. Naip: ayrıca günde 1 Kral Taşı (Usta yerine), katlama 7, günde 1 bedava ikinci şans, Altın Kale. Ayrıcalık kalıcı, katlanmaz. Yıldız: 3★ 8, 4★ 16, 5★ 24. bölümden sonra. SIRA: haritalar ana oyuna girdikten SONRA kurulur. Görsel paketi: Buyuk_Paketler.zip (5 görsel; Altın Kale önce yalnız gündüz örneği, kalenin 12 hali var).
