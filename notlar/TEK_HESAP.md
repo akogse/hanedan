@@ -20,3 +20,8 @@
 - Eşya geliştirme: `ORS_SANS`; eşya yanmaz, seviye düşmez; her tutmama +10, reklam +10 (en çok 3), elmas eksik puanı 2'şer elmasla %100'e tamamlar. Bedel `orsBeklenen`'e bölünür (yardımsız ortalama aynı). Test: `araclar/ors_testi.js`.
 - Uzun yol: eşya ve kahraman bedeli 20'den, kule dalları 25'ten sonra 1,12 artar (`seviyeEgrisi`).
 - 308a399d zorluk ölçümü bu değişiklikten ÖNCEKİ koddadır.
+
+## 26 Dec sabah
+- 34 harita 3 ekranda (844/1050/1194) kuleli kareden + kapı ağzı yakın kesitten tek tek görüldü (koşu 51864359766). Bulunan ve düzeltilen: 23 (sağ üst yuva kale duvarındaydı), Kızıl Ay (alt sıra düşman simgelerinin altında, iPad), 14/22/29 (kapı ağzı boyası). Düzeltilenler oyunda yeniden görüldü.
+- "40 tekrar da geçirmiyor" sonucu (51864359766) GEÇERSİZ: bot yıldızı 13 dala dağıtıp hazineyi harcayamıyordu. Yeni koşu 51904551819.
+- sayfaBirak artık çizilen dokuyu silmez (glTexture hatasının kök nedeni).
