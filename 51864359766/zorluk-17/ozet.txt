@@ -1,0 +1,8 @@
+== bolum 17 harita_stage9_tam surum 308a399 taban 580 carpan 1.0 bant 10-16/20 ek {}
+bolum 17 orta {} gecen 5/20 bas_altin 800 dalga 9,4,4,9,4,4,4,4,4,9,4,4,4,9,4,9,4,4,4,4
+bolum 17 usta {} gecen 3/3 bas_altin 988 dalga 9,9,9
+bolum 17 orta {} gecen 5/18 bas_altin 800 dalga 9,4,4,9,4,4,4,4,4,9,4,4,4,9,4,9,4,4
+bolum 17 orta {} gecen 5/19 bas_altin 800 dalga 9,4,4,9,4,4,4,4,4,9,4,4,4,9,4,9,4,4,4
+bolum 17 orta {} gecen 5/20 bas_altin 800 dalga 9,4,4,9,4,4,4,4,4,9,4,4,4,9,4,9,4,4,4,4
+bolum 17 SONUC can 1.0 eski 1.0 orta 5/20 usta 3/3 tekrar->gecen {"5": 5, "15": 5, "40": 5} ZOR
+BITTI

@@ -1,0 +1,4 @@
+parca 0 8 41
+KIRMIZI t_magaza_demo: N148-3: mağaza paketinde demo etiketi / örnek fiyat -> HATA paneli: HATA #10: Cannot read properties of null (reading 'glTexture')
+KIRMIZI t_plaka_boyali: N186: TABLO.plakaBoyali true iken kule_zemin plaka sprite çizilmez, yuva etkileşimi kalır; kapalıyken davranış aynı -> bayrak kapalı: plaka sprite 0 != yuva 11 (davranış değişmiş)
+gerileme: 2 bulgu / 41 kontrol

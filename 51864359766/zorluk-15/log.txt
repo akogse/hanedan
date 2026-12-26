@@ -1,0 +1,5 @@
+== bolum 15 harita_stage7_donus surum 308a399 taban 660 carpan 1.0 bant 10-16/20 ek {}
+bolum 15 orta {} gecen 11/20 bas_altin 815 dalga 10,5,10,10,5,10,10,10,5,5,10,5,5,10,5,10,10,5,5,10
+bolum 15 usta {} gecen 3/3 bas_altin 965 dalga 10,10,10
+bolum 15 SONUC can 1.0 eski 1.0 orta 11/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI

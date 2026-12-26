@@ -1,0 +1,8 @@
+== bolum 19 harita_stage9_donus surum 308a399 taban 870 carpan 1.0 bant 10-16/20 ek {}
+bolum 19 orta {} gecen 7/20 bas_altin 1203 dalga 6,10,10,10,5,10,4,10,2,4,4,10,4,4,10,6,4,4,4,4
+bolum 19 usta {} gecen 3/3 bas_altin 1390 dalga 10,10,10
+bolum 19 orta {} gecen 7/18 bas_altin 1203 dalga 6,10,10,10,10,4,4,10,2,10,4,10,4,4,6,4,4,4
+bolum 19 orta {} gecen 10/19 bas_altin 1203 dalga 10,10,10,10,10,10,4,10,2,10,4,10,4,4,6,6,4,10,2
+bolum 19 orta {} gecen 7/20 bas_altin 1203 dalga 6,10,10,10,5,10,4,10,2,4,4,10,4,4,10,6,4,4,4,4
+bolum 19 SONUC can 0.91 eski 0.91 orta 7/20 usta 3/3 tekrar->gecen {"5": 7, "15": 10, "40": 7} ZOR
+BITTI

@@ -1,0 +1,6 @@
+== bolum 11 harita_stage5_donus surum 308a399 taban 560 carpan 1.0 bant 10-16/20 ek {}
+bolum 11 orta {} gecen 9/20 bas_altin 655 dalga 4,8,8,8,8,5,4,4,8,5,8,4,4,8,8,4,8,5,5,4
+bolum 11 usta {} gecen 3/3 bas_altin 835 dalga 8,8,8
+bolum 11 orta {} gecen 13/18 bas_altin 655 dalga 4,8,8,8,8,8,8,4,8,5,8,4,8,8,8,8,8,4
+bolum 11 SONUC can 1.0 eski 1.0 orta 9/20 usta 3/3 tekrar->gecen {"5": 13} ZOR
+BITTI

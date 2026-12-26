@@ -1,0 +1,8 @@
+== bolum 10 harita_stage6_tam surum 308a399 taban 460 carpan 1.0 bant 14-18/20 ek {}
+bolum 10 orta {} gecen 0/20 bas_altin 555 dalga 4,3,4,3,4,6,4,4,4,6,4,4,4,3,6,6,6,3,6,4
+bolum 10 usta {} gecen 3/3 bas_altin 735 dalga 8,8,8
+bolum 10 orta {} gecen 0/18 bas_altin 555 dalga 4,3,4,4,4,6,4,4,6,6,4,4,4,3,6,6,6,3
+bolum 10 orta {} gecen 0/19 bas_altin 555 dalga 4,6,4,4,4,6,4,4,6,6,4,4,4,3,6,6,6,3,6
+bolum 10 orta {} gecen 0/20 bas_altin 555 dalga 4,3,4,3,4,6,4,4,4,6,4,4,4,3,6,6,6,3,6,4
+bolum 10 SONUC can 1.0 eski 1.0 orta 0/20 usta 3/3 tekrar->gecen {"5": 0, "15": 0, "40": 0} ZOR
+BITTI

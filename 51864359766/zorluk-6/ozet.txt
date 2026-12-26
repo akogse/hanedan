@@ -1,0 +1,5 @@
+== bolum 6 harita_stage4_tam surum 308a399 taban 380 carpan 1.0 bant 18-20/20 ek {}
+bolum 6 orta {} gecen 20/20 bas_altin 450 dalga 6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
+bolum 6 usta {} gecen 3/3 bas_altin 600 dalga 6,6,6
+bolum 6 SONUC can 0.98 eski 0.98 orta 20/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI

@@ -1,0 +1,13 @@
+== bolum 28 harita_stage14_donus surum 308a399 taban 1110 carpan 1.06 bant 6-12/20 ek {}
+Traceback (most recent call last):
+  File "/home/runner/work/hanedan/hanedan/araclar/zorluk_olc.py", line 206, in <module>
+    main()
+  File "/home/runner/work/hanedan/hanedan/araclar/zorluk_olc.py", line 200, in main
+    olc(n)
+  File "/home/runner/work/hanedan/hanedan/araclar/zorluk_olc.py", line 154, in olc
+    c0 = float(m_.group(1)) if m_ else 1.0; c = c0; w = kos(n, 'orta', 20, {}); a_, b_ = None, None
+                                                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/hanedan/hanedan/araclar/zorluk_olc.py", line 131, in kos
+    assert len(d) == n and not any('hata' in x for x in d) and 'hata 0 ' in son, 'gecersiz kosu: ' + son[-300:]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: gecersiz kosu: 10 HATA #1: Cannot read properties of null (reading 'glTexture') | TypeError: Cannot read properties of null (reading 'glTexture') | at initialize.get [as glTexture] (index.html:132:1044652) | at initialize.batchSprite (index.html:132:878968) | at t.exports [as renderWebGL] (index.html:132:364498)"]
