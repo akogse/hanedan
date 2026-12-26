@@ -623,7 +623,7 @@ var('yuva_belirgin', 'N153-a: boş taş yuvalar savaşta hep aynı baskınlıkta
 var('hud_kale_serbest', 'N153-b: hız/duraklat düğmeleri kalenin üstüne biniyor', r'HX = O >= 1700 \? \[1370, 1520\]')
 var('dalga_dugme_anlam', 'N153-c: dalga sürerken düğme hâlâ "Dalgayı başlat"', r'dugmeYazisi\(e\)', r'"hud\.callNext"', r'Sonraki dalgayı çağır \+\{n\}', r'Call next wave \+\{n\}')
 var('can_bari_okunur', 'N153-d: düşman can çubuğu telefonda okunmuyor (8 px)', r'dusman: 12, elit: 12', r'130 : 90')
-var('harita_kesik_dugum', 'N153-e: harita kenarında kesik bölüm düğümü', r'dugumKesmesiz\(sc\)', r'this\.dugumKesmesiz\(Phaser\.Math\.Clamp')
+var('harita_kesik_dugum', 'N153-e: harita kenarında kesik bölüm düğümü', r'dugumKesmesiz\(sc, odak\)', r'this\.dugumKesmesiz\(Phaser\.Math\.Clamp')
 var('cag_plakali', 'N153-f: "3. ÇAĞ" yazısı plakasız havada', r'Plaka\(this, 0, 96, "agac_ad_plakasi", G\(m\("era\.3"\)\)')
 var('siradaki_belirgin', 'N153-g: sıradaki bölüm belirgin değil / geçilen yol noktaları baskın', r'rs\) this\.tweens\.add\(\{ targets: y, scale: y\.scale \* 1\.07', r'fillCircle\(q\.x, q\.y, 6\.5\)')
 var('zafer_duzen', 'N153-h..l: zafer ekranı (başlık ortalı, etiketsiz sayı, iki bilgi ayrı öğe, rapor kabı içeriğe göre, seviye hizası)', r'CX = -240', r'\? "\+" : ""\)', r'ogeler\.push\(\[ipIk', r'H = Math\.min\(640, 120 \+ 178', r'HX - 38, BY - 46')
