@@ -2,13 +2,13 @@ import sys; sys.path.insert(0,'/tmp/h/kukla')
 from k import *
 S=math.sin; C=math.cos; pi=math.pi
 def yuru(t):
-    f=2*pi*t; d=np.array((.87,.42)); A=100
+    f=2*pi*t; d=np.array((.34,1.)); A=72
     def ayak(p,b):
         p%=1
-        if p<.5: k=1-4*p; return np.array(b)+d*A*k,.01,0
-        q=(p-.5)*2; k=-C(pi*q); h=S(pi*q); return np.array(b)+d*A*k-np.array((0,70*h)),.01+.10*h,14*S(2*pi*q)*(q<.5)
-    aL,bL,tL=ayak(t,(690,1412)); aR,bR,tR=ayak(t+.5,(452,1290)); bob=-16*abs(S(f+.4))
-    return dict(y=bob+8,x=0,govde=3+1.6*S(f),kalca=1.8*S(f),ayakL=aL,ayakR=aR,bukL=bL,bukR=bR,bilekL=tL,bilekR=tR,sagkol=4+13*S(f),sagon=-6+16*S(f-.3),kilic=20+9*S(f-.5),solkol=-6-7*S(f),solon=-60-6*S(f-.2),kalkan=2*S(f),pf=f*1+0,pa=17,pi=-34,pel=2,tf=2*f,ta=11,bas=-1.5+1.2*S(2*f),kumas=5*S(f-.6),etek=1.2*S(f))
+        if p<.55: k=1-2*p/.55; return np.array(b)+d*A*k,.004
+        u=(p-.55)/.45; k=-C(pi*u); return np.array(b)+d*A*k-np.array((0,62*S(pi*u))),.004+.05*S(pi*u)
+    aL,bL=ayak(t,(668,1405)); aR,bR=ayak(t+.5,(462,1372))
+    return dict(y=8*C(2*f)+4,x=0,govde=1.4*S(f),kalca=1.8*S(f),ayakL=aL,ayakR=aR,bukL=bL,bukR=bR,sR=1.14,sL=.97,sagkol=4+8*S(f),sagon=-2+9*S(f-.3),kilic=24+6*S(f-.5),solkol=-6-4*S(f),solon=-60-4*S(f-.2),kalkan=2*S(f),pf=2*f,pa=16,pi=-8,pel=0,tf=2*f,ta=11,bas=S(2*f),kumas=4*S(f-.6),etek=1.2*S(f))
 def bekle(t):
     f=2*pi*t; return dict(y=5*S(f),ayakL=(772,1478),ayakR=(425,1205),govde=.7*S(f),sagkol=4+1.6*S(f-.5),sagon=2+2*S(f-.8),kilic=27+1.5*S(f-1),solkol=-6+1.2*S(f-.6),pf=f,pa=11,tf=f,ta=9,bas=.8*S(f-.4),kumas=1.5*S(f-1),kalkanxy=(-70,-20+3*S(f-.5)))
 KEY=[(0,dict(sagkol=4,sagon=2,kilic=27,govde=0,x=0,y=0,adim=0,pi=0,bas=0,kalkan=0,kol=0)),
