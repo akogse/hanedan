@@ -1,0 +1,5 @@
+== bolum 22 harita_stage12_tam surum 3db9a62 taban 850 carpan 1.0 bant 6-12/20 ek {}
+bolum 22 orta {} gecen 7/20 bas_altin 990 dalga 9,11,9,11,11,11,11,9,11,11,11,9,11,11,11,9,11,11,11,11
+bolum 22 usta {} gecen 3/3 bas_altin 1170 dalga 11,11,11
+bolum 22 SONUC can 0.96 eski 0.96 orta 7/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI

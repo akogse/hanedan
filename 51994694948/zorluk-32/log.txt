@@ -1,0 +1,11 @@
+== bolum 32 harita_stage16_donus surum 3db9a62 taban 960 carpan 1.4 bant 6-12/20 ek {}
+bolum 32 orta {} gecen 4/20 bas_altin 1660 dalga 16,12,16,14,10,16,10,15,16,15,15,16,16,16,15,15,13,16,13,15
+bolum 32 usta {} gecen 2/3 bas_altin 1810 dalga 16,16,16
+bolum 32 orta {} gecen 11/20 bas_altin 1660 dalga 16,16,15,16,15,15,16,15,16,15,16,16,16,16,15,16,16,16,16,16
+bolum 32 orta {} gecen 10/20 bas_altin 1660 dalga 16,16,16,16,16,16,16,16,16,10,16,16,15,15,10,15,16,16,16,16
+bolum 32 orta {} gecen 12/20 bas_altin 1660 dalga 10,15,16,16,15,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
+bolum 32 orta {"harita_stage16_donus":{"can":0.933}} gecen 11/20 bas_altin 1660 dalga 16,16,16,16,16,16,16,16,16,10,16,16,15,15,10,16,16,16,16,16
+bolum 32 orta {"harita_stage16_donus":{"can":0.858}} gecen 15/20 bas_altin 1660 dalga 16,16,16,16,16,16,16,16,16,14,16,16,16,15,10,16,16,16,16,16
+bolum 32 orta {"harita_stage16_donus":{"can":0.858}} gecen 12/20 bas_altin 1660 dalga 16,15,16,15,14,16,13,16,16,16,16,16,16,16,16,16,16,16,16,16
+bolum 32 SONUC can 0.858 eski 1.014 orta 12/20 usta 2/3 tekrar->gecen {"5": 11, "15": 15, "40": 12} BANTTA
+BITTI

@@ -1,0 +1,12 @@
+== bolum 16 harita_stage8_donus surum 3db9a62 taban 640 carpan 1.0 bant 10-16/20 ek {}
+bolum 16 orta {} gecen 4/20 bas_altin 735 dalga 5,11,4,11,8,4,5,10,4,8,7,7,7,4,4,8,4,11,11,4
+bolum 16 usta {} gecen 3/3 bas_altin 975 dalga 11,11,11
+bolum 16 orta {} gecen 7/20 bas_altin 735 dalga 10,11,4,5,4,8,7,10,10,11,10,8,11,5,9,11,11,11,11,10
+bolum 16 orta {} gecen 7/20 bas_altin 735 dalga 10,11,11,11,5,11,7,10,10,4,10,4,11,10,11,10,8,11,10,5
+bolum 16 orta {} gecen 13/20 bas_altin 735 dalga 11,11,11,11,11,10,11,8,10,11,11,10,11,8,11,5,11,10,11,11
+bolum 16 orta {"harita_stage8_donus":{"can":0.957}} gecen 10/20 bas_altin 735 dalga 10,11,11,11,8,11,10,11,10,11,10,4,11,10,11,10,11,11,10,5
+bolum 16 orta {"harita_stage8_donus":{"can":0.88}} gecen 11/20 bas_altin 735 dalga 10,11,11,11,8,11,10,11,10,11,10,4,11,10,11,10,11,11,11,10
+bolum 16 orta {"harita_stage8_donus":{"can":0.81}} gecen 14/20 bas_altin 735 dalga 10,11,11,11,11,11,10,11,10,11,11,4,11,10,11,11,11,11,11,10
+bolum 16 orta {"harita_stage8_donus":{"can":0.81}} gecen 7/20 bas_altin 735 dalga 8,11,4,11,10,8,9,10,4,11,11,8,8,11,5,11,8,11,11,4
+bolum 16 SONUC can 0.81 eski 1.04 orta 7/20 usta 3/3 tekrar->gecen {"5": 7, "15": 14, "40": 13} ZOR
+BITTI

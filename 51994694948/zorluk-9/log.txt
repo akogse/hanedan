@@ -1,0 +1,6 @@
+== bolum 9 harita_stage5_tam surum 3db9a62 taban 470 carpan 1.0 bant 14-18/20 ek {}
+bolum 9 orta {} gecen 19/20 bas_altin 510 dalga 7,7,7,7,7,7,3,7,7,7,7,7,7,7,7,7,7,7,7,7
+bolum 9 orta {"harita_stage5_tam":{"can":1.3}} gecen 15/20 bas_altin 510 dalga 7,7,7,7,7,7,3,7,4,3,3,7,7,7,7,7,7,7,7,7
+bolum 9 usta {"harita_stage5_tam":{"can":1.3}} gecen 3/3 bas_altin 720 dalga 7,7,7
+bolum 9 SONUC can 1.3 eski 1.0 orta 15/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI

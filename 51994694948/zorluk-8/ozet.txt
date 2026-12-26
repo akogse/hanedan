@@ -1,0 +1,5 @@
+== bolum 8 harita_stage4_donus surum 3db9a62 taban 470 carpan 1.0 bant 14-18/20 ek {}
+bolum 8 orta {} gecen 15/20 bas_altin 510 dalga 7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
+bolum 8 usta {} gecen 3/3 bas_altin 720 dalga 7,7,7
+bolum 8 SONUC can 1.3 eski 1.3 orta 15/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI

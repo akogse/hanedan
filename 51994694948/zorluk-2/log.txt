@@ -1,0 +1,5 @@
+== bolum 2 harita_stage2_tam surum 3db9a62 taban 280 carpan 1.0 bant 18-20/20 ek {}
+bolum 2 orta {} gecen 20/20 bas_altin 280 dalga 3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
+bolum 2 usta {} gecen 3/3 bas_altin 460 dalga 3,3,3
+bolum 2 SONUC can 1.0 eski 1.0 orta 20/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI

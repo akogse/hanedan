@@ -1,0 +1,5 @@
+== bolum 31 harita_stage15_donus surum 3db9a62 taban 1160 carpan 1.21 bant 6-12/20 ek {}
+bolum 31 orta {} gecen 8/20 bas_altin 1703 dalga 14,4,15,15,15,15,15,15,15,15,15,15,15,4,11,15,15,15,15,15
+bolum 31 usta {} gecen 3/3 bas_altin 1853 dalga 15,15,15
+bolum 31 SONUC can 0.85 eski 0.85 orta 8/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI

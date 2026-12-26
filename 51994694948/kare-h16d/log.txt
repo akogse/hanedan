@@ -1,0 +1,12 @@
+acik
+32 stage16_donus G 1050 24 []
+99 stage99_tam G 1000 21 []
+199 kizilay_tam G 620 23 []
+acik
+32 stage16_donus G 1050 25 []
+99 stage99_tam G 1000 23 []
+199 kizilay_tam G 594 23 []
+acik
+32 stage16_donus G 1050 32 []
+99 stage99_tam G 1000 29 []
+199 kizilay_tam G 582 32 []
