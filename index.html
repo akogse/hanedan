@@ -18886,15 +18886,42 @@ class _s extends Phaser.Scene {
       if (rs) this.tweens.add({ targets: y, scale: y.scale * 1.07, duration: 900, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
     } else n.add(o);
     if (M(d)) {
-      // numara madalyonun iç diskine ortalanır; altın degrade, kabartma gölge, iki hanede sığacak kadar küçülür
-      // iç disk merkezleri görsellerden piksel ölçümüyle (araclar: disk rengi bileşeni), rakamın görsel merkezi kutudan ~1.7 yukarıda
-      let y = { stage_madalyonu: [0.3, -18, 68], stage_madalyonu_boss: [0.4, -12, 70], stage_madalyonu_kilitli: [0.6, -9.3, 64], dugum_kilitli: [0, -14, 60] }[d],
+      // numara madalyonun iç diskinin TAM ortasında durur. Disk: görselden ölçülen merkez (x, y) ve çap, görsel kesri.
+      // Rakam yazı kutusuna göre değil çizilen mürekkebine göre ortalanır (kutunun üst/alt boşluğu eşit değil) ve diski doldurur.
+      let dk = { stage_madalyonu: [0.498, 0.4854, 0.451], stage_madalyonu_boss: [0.499, 0.519, 0.481], stage_madalyonu_kilitli: [0.5, 0.464, 0.46], dugum_kilitli: [0.534, 0.466, 0.5] }[d],
+        gw = this.textures.getFrame(d).realWidth ?? 150,
+        gh = this.textures.getFrame(d).realHeight ?? 150,
+        y = [(dk[0] - 0.5) * 150 * (gw / gh), -6 + (dk[1] - 0.5) * 150, dk[2] * 150],
         k = Kutu(this, y[0], y[1], (e.kizilay ? "☾" : String(e.id)), "dugumNo", { kontur: [s || i ? "#241302" : "#15130f", 6], kok: [0.5, 0.5], golge: [0, 3, "#000", 4, !0, !0] });
       if (s || i) {
         let A = k.context.createLinearGradient(0, k.height * 0.2, 0, k.height * 0.8);
         (A.addColorStop(0, "#fff6d2"), A.addColorStop(0.5, "#f2c868"), A.addColorStop(1, "#b07a24"), k.setFill(A));
       } else k.setColor("#8d8676");
-      (k.setScale(Math.min(1, (y[2] * 0.78) / k.width, (y[2] * 0.72) / (k.height * 0.8))), n.add(k));
+      {
+        // rakamın çizilen piksellerinin sınırı (gölgesiz), yazı biriminde
+        let olcu = () => {
+          let cv = k.canvas,
+            v = k.context.getImageData(0, 0, cv.width, cv.height).data,
+            x0 = cv.width,
+            x1 = 0,
+            y0 = cv.height,
+            y1 = 0;
+          for (let b = 0; b < cv.height; b++) for (let a = 0; a < cv.width; a++) if (v[(b * cv.width + a) * 4 + 3] > 110) ((x0 = Math.min(x0, a)), (x1 = Math.max(x1, a + 1)), (y0 = Math.min(y0, b)), (y1 = Math.max(y1, b + 1)));
+          let q = k.width / cv.width;
+          return [x0 * q, y0 * q, x1 * q, y1 * q];
+        };
+        k.setShadow(0, 0, "#000", 0, !1, !1);
+        let o1 = olcu(),
+          buy = Math.min((y[2] * 0.6) / (o1[3] - o1[1]), (y[2] * 0.84) / (o1[2] - o1[0]));
+        k.setFontSize(Math.round(parseFloat(k.style.fontSize) * buy));
+        let o2 = olcu();
+        k.setOrigin((o2[0] + o2[2]) / 2 / k.width, (o2[1] + o2[3]) / 2 / k.height).setShadow(0, 3, "#000", 4, !0, !0);
+        if (s || i) {
+          let A = k.context.createLinearGradient(0, o2[1], 0, o2[3]);
+          (A.addColorStop(0, "#fff6d2"), A.addColorStop(0.5, "#f2c868"), A.addColorStop(1, "#b07a24"), k.setFill(A));
+        }
+        n.add(k);
+      }
     }
     else if (s || i)
       n.add(
