@@ -36,3 +36,9 @@
 - Dört kahramanlı takım boss savaşı: günlük/haftalık rekor. Ödül sıraya değil kişisel rekora/hasar eşiğine bağlı; sıralama Game Center / Play Games. Güce göre mümkün en yüksek hasarın belirgin üstündeki skor gönderilmez, silinir (sınır payı geniş).
 - İttifak sunucu ister: ilk büyük güncelleme (öneri, kullanıcı karşı çıkmadı).
 - Elmas Pazarı fiyatları kullanıcıya gösterildi, ONAY BEKLİYOR.
+
+## Reklam x ödeme dengesi (26 Dec 12:35)
+- Araç: `araclar/ors_denge.py` (en verimli harcama, reklam tek tek sayılır). Eski öneri (taş 1,2,4,7,10; sandık 3 zafer) HATALI: 150 TL/ay yalnız %6 hız.
+- 1.152 düzen tarandı. Aday: taş 1,1,2,3,4; Hazine Sandığı 6 zafer / 100 elmas, günde 2; savaş sonu katlama günde en çok 5 savaşta (Habercisiz dahil). 4 oyuncu temposu x 4 bölüm hızında hiçbir basamak %15'ten dar değil.
+- Fiyatlar ülke alım gücüne göre; zengin ülke fiyatı abartılmaz (kullanıcı 12:31).
+- ONAY BEKLİYOR.
