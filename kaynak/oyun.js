@@ -14463,6 +14463,7 @@ var TABLO = {
   harita_stage5_tam: {
     yan: { x: 800, y: 980, g: 850, ton: 0xe8d4be, gecis: { img: "gecis_stage5_tam", x: 798.6, y: 961.5, w: 783.6, h: 187.5 } },
     img: "tablo_stage5_tam_e",
+    can: 1.3,
     kaleHava: null,
     kaleIsik: { doy: 0.45, kontrast: -0.12 },
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
@@ -15042,7 +15043,7 @@ var TABLO = {
   },
   harita_stage8_donus: {
     yan: { x: 1400, y: 683, g: 900, ton: 0xffffff, gecis: { img: "gecis_stage8_donus", x: 1398.0, y: 664.5, w: 828.0, h: 195.0 } },
-    can: 1.04,
+    can: 0.81,
     img: "tablo_stage8_donus_f",
     ex: 213,
     ey: 142,
