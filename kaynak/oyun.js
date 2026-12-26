@@ -14957,7 +14957,7 @@ var TABLO = {
     ex: 213,
     ey: 142,
     kaide: { acik: 1, tint: 0xb49cc8 },
-    takim: { acik: 1, x: 1465, y: 647, g: 980, ust: 1, eski: [], kahraman: { x: 1325, y: 555 } },
+    takim: { acik: 1, x: 1465, y: 647, g: 980, ust: 1, eski: [], kahraman: { x: 1382, y: 535 } },
     altin: 1.4, // N356 denge: kisalan yol + az yuva (kule hasari sabit)
     aralik: 1.35,
     can: 1.014,
