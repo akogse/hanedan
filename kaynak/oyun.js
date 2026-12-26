@@ -20425,7 +20425,7 @@ class _s extends Phaser.Scene {
           let x = RX + KW / 2 + i * adim,
             kal = k === "hazine" ? PAZAR.hazineGun - pazarKayit().hazine : 1;
           e.add(this.add.image(x, KY, "paket_karti").setDisplaySize(KW, KH));
-          e.add(wt(C(this, x, KY - KH * 0.135, gk, 1), 138));
+          e.add(wt(C(this, x, KY - KH * 0.09, gk, 1), 142)); // halkanın ortası
           ortaYazi(this, e, x, KY + KH * 0.335, mik, { fontFamily: DD, fontStyle: "900", fontSize: "39px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }, KW * 0.62);
           ortaYazi(this, e, x, KY - KH / 2 - 24, m("pz." + k), z(29, "#ffe6a0", "900"), KW + 8);
           let ac = m("pz." + k + "Ic", { n: taslar()[k] ?? 0, e: PAZAR.hazineZafer, k: kal, i: Object.values(ORS_TAS).reduce((a, q) => a + q.elmas, 0) * PAZAR.sandikTas });
@@ -20809,7 +20809,7 @@ class _s extends Phaser.Scene {
             });
           } else if (g.tas) {
             let cift = sans < 100 && (g.r ?? 0) < ORS_REKLAM_SINIR;
-            ic.add(F(this, cift ? RX + 224 : RX, 74, 360, 84, m("ors.tasTakili", { n: ORS_TAS[g.tas.k].puan }), () => mesgul || (V("ui_tik"), tasSok(g), j(), ciz()), "gold", { size: 28, icon: "tas_" + g.tas.k }));
+            ic.add(F(this, cift ? RX + 224 : RX, 74, 360, 84, m("ors.tasTakili", { n: ORS_TAS[g.tas.k].puan }), () => mesgul || (V("ui_tik"), tasSok(g), j(), ciz()), "gold", { size: 26, icon: "tas_" + g.tas.k }));
           }
           if (sans < 100 && !secim) {
             let r = g.r ?? 0,
