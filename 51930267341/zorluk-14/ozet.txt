@@ -1,0 +1,6 @@
+== bolum 14 harita_stage8_tam surum bce4a59 taban 560 carpan 1.0 bant 10-16/20 ek {}
+bolum 14 orta {} gecen 9/20 bas_altin 655 dalga 10,9,10,9,8,10,9,10,10,9,10,9,8,10,10,8,8,9,8,10
+bolum 14 usta {} gecen 3/3 bas_altin 865 dalga 10,10,10
+bolum 14 orta {} gecen 14/20 bas_altin 655 dalga 10,10,10,10,10,10,10,10,10,10,10,10,10,10,9,9,9,10,10,10
+bolum 14 SONUC can 1.03 eski 1.03 orta 9/20 usta 3/3 tekrar->gecen {"5": 14} ZOR
+BITTI
