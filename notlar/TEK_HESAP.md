@@ -30,3 +30,9 @@
 - Benzetim: `araclar/ors_ekonomi.py`. Kullanıcı ölçütü: 32 bölüm sınırlı, amaç oyuncuyu oyunda TUTMAK; hızlandırma sınırlı kalmalı.
 - Bulgu: taş fiyatı sabitse parasız oyuncu hepsini alıyor, 600 ve 3.200 elmas/ay alan aynı hızda. Öneri: yükseltme başına taş adedi seviyeye göre 1,2,4,7,10; taş tutana kadar kalır; Hazine Sandığı 100 elmas = 3 zafer, günde en çok 2.
 - "40 tekrar geçirmiyor" (51864359766 ve 51904551819) GEÇERSİZ: 40'lık ölçüm temel ölçümün kaydını okuyordu; bot da güçlendirmediği kuleyi rastgele yere kuruyordu. Düzeltildi.
+
+## Kullanıcı kararları (26 Dec 12:27, sesli)
+- 32 bölüm ortalama oyuncuda yaklaşık 3 ay sürsün; araları günlük etkinlikle dolsun (süre yalnız kuleye yüklenmesin).
+- Dört kahramanlı takım boss savaşı: günlük/haftalık rekor. Ödül sıraya değil kişisel rekora/hasar eşiğine bağlı; sıralama Game Center / Play Games. Güce göre mümkün en yüksek hasarın belirgin üstündeki skor gönderilmez, silinir (sınır payı geniş).
+- İttifak sunucu ister: ilk büyük güncelleme (öneri, kullanıcı karşı çıkmadı).
+- Elmas Pazarı fiyatları kullanıcıya gösterildi, ONAY BEKLİYOR.
