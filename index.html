@@ -1391,6 +1391,10 @@ var zt = {
     ikon_disli: "assets/ikon_disli.webp?v=f6277b1a",
     ikon_duraklat: "assets/ikon_duraklat.webp?v=ac0ef064",
     ikon_elmas: "assets/ikon_elmas.webp?v=13ae95be",
+    tas_cirak: "assets/tas_cirak.webp?v=47b3118c",
+    tas_usta: "assets/tas_usta.webp?v=b5f7470e",
+    tas_kral: "assets/tas_kral.webp?v=3dd9ea0f",
+    ors_sandigi: "assets/ors_sandigi.webp?v=7aba1620",
     ikon_firtina: "assets/ikon_firtina.webp?v=e3343e36",
     ikon_fiziksel: "assets/ikon_fiziksel.webp?v=d6132b3d",
     ikon_hazine: "assets/ikon_hazine.webp?v=8f1b9988",
@@ -6089,7 +6093,26 @@ var $t = {
   "ors.acima": "Önceki denemelerden +{n}",
   "ors.guven": "Eşya yanmaz, seviyesi düşmez",
   "ors.reklam": "Şans +{n}",
-  "ors.kesin": "Kesin Tutsun",
+  "mg.sekPazar": "Elmas Pazarı",
+  "pz.cirak": "Çırak Taşı",
+  "pz.usta": "Usta Taşı",
+  "pz.kral": "Kral Taşı",
+  "pz.sandik": "Örs Sandığı",
+  "pz.hazine": "Kral Hazinesi",
+  "pz.cirakIc": "Sende: {n}",
+  "pz.ustaIc": "Sende: {n}",
+  "pz.kralIc": "Sende: {n}",
+  "pz.sandikIc": "Tek tek: {i}",
+  "pz.hazineIc": "{e} zaferlik",
+  "pz.yarin": "Yarın",
+  "pz.sinir": "Günde en çok {n} tane alınır",
+  "pz.not": "Taş örste başarı şansını artırır ve eşya tutana kadar üstünde kalır.",
+  "ors.tasTak": "Taş Tak",
+  "ors.tasTakili": "Takılı +{n}",
+  "ors.tasNot": "Bu seviyede {n} taş gerekir",
+  "ors.hediye": "Hediye: 1 Çırak Taşı",
+  "odul.tas": "1 Çırak Taşı",
+  "reklam.katlaBitti": "Katlama yarın yenilenir",
   "ors.kesinNot": "Bu deneme kesin tutar",
   "ors.dov": "Döv",
   "ors.not": "Tutmazsa sonraki denemede şans +{n}",
@@ -7478,7 +7501,26 @@ var Ls = {
   "ors.acima": "+{n} from earlier tries",
   "ors.guven": "The item never breaks or loses a level",
   "ors.reklam": "Chance +{n}",
-  "ors.kesin": "Make It Certain",
+  "mg.sekPazar": "Diamond Market",
+  "pz.cirak": "Apprentice Stone",
+  "pz.usta": "Master Stone",
+  "pz.kral": "King’s Stone",
+  "pz.sandik": "Anvil Chest",
+  "pz.hazine": "Royal Hoard",
+  "pz.cirakIc": "You have: {n}",
+  "pz.ustaIc": "You have: {n}",
+  "pz.kralIc": "You have: {n}",
+  "pz.sandikIc": "Separately: {i}",
+  "pz.hazineIc": "{e} victories’ worth",
+  "pz.yarin": "Tomorrow",
+  "pz.sinir": "At most {n} a day",
+  "pz.not": "Stones raise your chance at the anvil and stay on the item until it holds.",
+  "ors.tasTak": "Set a Stone",
+  "ors.tasTakili": "Set +{n}",
+  "ors.tasNot": "This level needs {n} stones",
+  "ors.hediye": "A gift: 1 Apprentice Stone",
+  "odul.tas": "1 Apprentice Stone",
+  "reklam.katlaBitti": "Multiplier renews tomorrow",
   "ors.kesinNot": "This try is certain to hold",
   "ors.dov": "Forge",
   "ors.not": "If it fails, your next chance is +{n}",
@@ -13460,6 +13502,11 @@ function us(e, t, s, golge = !0) {
 }
 // N101/T3: pencere, karartma ve öğretici kutusu tek karede belirip yok olmaz — kısa solma ile gelir ve gider.
 // Silinen nesne hemen dokunulmaz olur; oyun mantığı beklemez.
+// Ortalanmış, kenarı koyu yazı; genişliğe sığmazsa küçülür. Örs, pazar ve savaş sonu aynı bileşeni kullanır.
+function ortaYazi(sc, kap, x, y, yazi, stil, gen) {
+  let q = sigdir(sc.add.text(x, y, yazi, { stroke: "#05070d", strokeThickness: 5, align: "center", ...stil }).setOrigin(0.5), gen);
+  return (kap.add(q), q);
+}
 // Dokunulan küçük mavi bağlantı yazısı (mağaza koşulları, eşya kilidi, olasılıklar): tek bileşen
 function baglantiYazi(sc, kap, x, y, yazi, is, simge, ox = 0.5, oy = 0.5) {
   let b = sc.add.text(x, y, yazi, z(24, "#9fd0ff", "800")).setOrigin(ox, oy).setInteractive({ useHandCursor: !0 });
@@ -17578,20 +17625,61 @@ function ganimetCikar(h, y) {
 }
 // ===== ESYA GELISTIRME SANSI (N388, kullanıcı) =====
 // Eşya yanmaz, seviyesi düşmez; tutmayan deneme yalnız hazinesini yakar ve sonrakine puan ekler.
-// g.f: üst üste tutmayan deneme, g.r: bu deneme için izlenen haberci, g.k: elmasla kesinleştirildi.
+// g.f: üst üste tutmayan deneme, g.r: bu deneme için izlenen haberci, g.tas: takılı örs taşı { k, n } (tutana kadar kalır).
 var ORS_SANS = [[5, 100], [10, 85], [20, 70], [30, 60], [40, 50], [50, 40]], // [ulaşılacak seviye (dahil), yüzde]
   ORS_ACIMA = 10,
   ORS_REKLAM = 10,
   ORS_REKLAM_SINIR = 3,
-  ORS_ELMAS = 2; // eksik her puanın elması
+  // Elmas Pazarı (kullanıcı onayı 26 Dec; denge: araclar/ors_denge.py). Taş adedi seviye bandına göre: 6-20 bir, 21-30 iki, 31-40 üç, 41-50 dört.
+  ORS_TAS = { cirak: { puan: 10, elmas: 25 }, usta: { puan: 20, elmas: 45 }, kral: { puan: 30, elmas: 60 } },
+  ORS_TAS_ADET = [[20, 1], [30, 2], [40, 3], [50, 4]],
+  PAZAR = { sandikTas: 5, sandikElmas: 520, hazineElmas: 100, hazineZafer: 6, hazineGun: 2 };
+function tasAdet(lv) {
+  return ORS_TAS_ADET.find(([b]) => lv + 1 <= b)?.[1] ?? 4;
+}
+function taslar() {
+  return (P().taslar ??= { cirak: 0, usta: 0, kral: 0 });
+}
+function tasEkle(k, n = 1) {
+  taslar()[k] = (taslar()[k] ?? 0) + n;
+}
+function tasTak(g, k) {
+  let n = tasAdet(g.lv);
+  if ((taslar()[k] ?? 0) < n) return !1;
+  (tasSok(g), (taslar()[k] -= n), (g.tas = { k, n }), j());
+  return !0;
+}
+function tasSok(g) {
+  if (g.tas) (tasEkle(g.tas.k, g.tas.n), delete g.tas);
+}
+// günde en çok 2 Krallık Hazinesi: oyuncunun geldiği bölümde 6 zaferlik hazine
+function pazarKayit() {
+  let t = P(),
+    b = gunTarih();
+  if (t.pazar?.gun !== b) t.pazar = { gun: b, hazine: 0 };
+  return t.pazar;
+}
+function pazarHazine() {
+  return hzOdul(24 * PAZAR.hazineZafer);
+}
+// k: cirak | usta | kral | sandik | hazine. 1: alındı, 0: elmas yetmiyor, -1: günlük sınır
+function pazarAl(k) {
+  let t = P(),
+    b = k === "sandik" ? PAZAR.sandikElmas : k === "hazine" ? PAZAR.hazineElmas : ORS_TAS[k].elmas;
+  if (k === "hazine" && pazarKayit().hazine >= PAZAR.hazineGun) return -1;
+  if ((t.diamonds ?? 0) < b) return 0;
+  t.diamonds -= b;
+  if (k === "sandik") for (let q in ORS_TAS) tasEkle(q, PAZAR.sandikTas);
+  else if (k === "hazine") (pazarKayit().hazine++, (t.treasure = (t.treasure ?? 0) + pazarHazine()));
+  else tasEkle(k);
+  j();
+  return 1;
+}
 function orsTaban(lv) {
   return ORS_SANS.find(([b]) => lv + 1 <= b)?.[1] ?? 40;
 }
 function orsSans(g) {
-  return g.k ? 100 : Math.min(100, orsTaban(g.lv) + ORS_ACIMA * (g.f ?? 0) + ORS_REKLAM * (g.r ?? 0));
-}
-function orsElmas(g) {
-  return (100 - orsSans(g)) * ORS_ELMAS;
+  return Math.min(100, orsTaban(g.lv) + ORS_ACIMA * (g.f ?? 0) + ORS_REKLAM * (g.r ?? 0) + (g.tas ? ORS_TAS[g.tas.k].puan : 0));
 }
 // yardımsız oyuncunun ortalama deneme sayısı: deneme bedeli buna bölünür, yani ortalama harcama şanssız düzendekiyle aynı kalır
 function orsBeklenen(taban) {
@@ -17617,8 +17705,8 @@ function ganimetGelistir(g) {
   let tuttu = Math.random() * 100 < orsSans(g);
   ((t.treasure -= tr), (t.toz = (t.toz ?? 0) - b.toz));
   let f = g.f ?? 0;
-  (delete g.f, delete g.r, delete g.k);
-  if (tuttu) ((t.diamonds = (t.diamonds ?? 0) - b.diamonds), g.lv++);
+  (delete g.f, delete g.r);
+  if (tuttu) (delete g.tas, (t.diamonds = (t.diamonds ?? 0) - b.diamonds), g.lv++);
   else g.f = f + 1;
   j();
   return tuttu ? 1 : -1;
@@ -17652,6 +17740,7 @@ function ganimetErit(id) {
     t = P();
   if (!g || g.kilit || ganimetSahibi(id)) return null;
   let d = ganimetEritDeger(g);
+  tasSok(g); // takılı taş oyuncuya döner
   ((t.treasure = (t.treasure ?? 0) + d.treasure), (t.toz = (t.toz ?? 0) + d.toz), t.canta.splice(t.canta.indexOf(g), 1), j());
   return d;
 }
@@ -21320,7 +21409,7 @@ class _s extends Phaser.Scene {
   // ---- Kraliyet Hazinedarı (mağaza) ----
   // Demo: ödeme alınmaz, onaylanınca ödül verilir. Mağaza sürümünde window.HanedanOdeme.satinAl(id) → Promise<bool> (StoreKit / Play Billing).
   magaza(sekme = "hazine") {
-    let AG = ["hazinedar_portre", "baslangic_paketi_afisi"].filter((k) => zt[k]);
+    let AG = ["hazinedar_portre", "baslangic_paketi_afisi", ...(sekme === "pazar" ? ["sandik_odulu", "ors_sandigi"] : [])].filter((k) => zt[k]);
     if (AG.some((k) => !this.textures.exists(k))) return void (this.toast(m("common.loading")), sayfaIste(this, AG, () => this.magaza(sekme)));
     this.agirYeni = AG;
     ((this._ambTur = "toz"), (this._pen = "sandik"), this.openModal(() => {
@@ -21355,10 +21444,11 @@ class _s extends Phaser.Scene {
       e.add(ic);
       let sek = [
         ["hazine", m("mg.sekHazine")],
+        ["pazar", m("mg.sekPazar")],
         ["ayricalik", m("mg.sekAyricalik")],
       ];
       sek.forEach(([k, ad], i) => {
-        let b = F(this, RX + RW / 2 - 170 + i * 340, -PH / 2 + 132, 320, 76, ad, () => k !== sekme && (V("ui_tik"), this.closeModal(), this.magaza(k)), k === sekme ? "gold" : "stone", { size: 28 });
+        let b = F(this, RX + RW / 2 + (i - 1) * 340, -PH / 2 + 132, 320, 76, ad, () => k !== sekme && (V("ui_tik"), this.closeModal(), this.magaza(k)), k === sekme ? "gold" : "stone", { size: 28 });
         b.setAlpha(k === sekme ? 1 : 0.62).setScale(k === sekme ? 1.04 : 0.96);
         e.add(b);
       });
@@ -21431,6 +21521,34 @@ class _s extends Phaser.Scene {
           if (pop) e.add(this.add.text(x, KY - KH / 2 - 22, G(m("mg.populer")), { fontFamily: D, fontStyle: "900", fontSize: "39px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 5 }).setOrigin(0.5).setLetterSpacing(1));
           e.add(F(this, x, KY + KH / 2 + 16, 240, 84, fiyat(k), () => this.satinAl(k, x, KY, e), pop ? "gold" : "blue", { size: 34 }));
         });
+      } else if (sekme === "pazar") {
+        // Elmas Pazarı: elmasla örs taşı ve hazine
+        let KW = 218,
+          KH = KW * (768 / 576),
+          adim = (RW - KW) / 4,
+          KY = -PH / 2 + 262 + KH / 2;
+        [
+          ["cirak", "tas_cirak", "+" + ORS_TAS.cirak.puan, ORS_TAS.cirak.elmas],
+          ["usta", "tas_usta", "+" + ORS_TAS.usta.puan, ORS_TAS.usta.elmas],
+          ["kral", "tas_kral", "+" + ORS_TAS.kral.puan, ORS_TAS.kral.elmas],
+          ["sandik", "ors_sandigi", "3 × " + PAZAR.sandikTas, PAZAR.sandikElmas],
+          ["hazine", "sandik_odulu", "+" + sayiYaz(pazarHazine()), PAZAR.hazineElmas],
+        ].forEach(([k, gk, mik, bd], i) => {
+          let x = RX + KW / 2 + i * adim,
+            kal = k === "hazine" ? PAZAR.hazineGun - pazarKayit().hazine : 1;
+          e.add(this.add.image(x, KY, "paket_karti").setDisplaySize(KW, KH));
+          e.add(wt(C(this, x, KY - KH * 0.135, gk, 1), 138));
+          ortaYazi(this, e, x, KY + KH * 0.335, mik, { fontFamily: DD, fontStyle: "900", fontSize: "39px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }, KW * 0.62);
+          ortaYazi(this, e, x, KY - KH / 2 - 24, m("pz." + k), z(29, "#ffe6a0", "900"), KW + 8);
+          let ac = m("pz." + k + "Ic", { n: taslar()[k] ?? 0, e: PAZAR.hazineZafer, k: kal, i: Object.values(ORS_TAS).reduce((a, q) => a + q.elmas, 0) * PAZAR.sandikTas });
+          ortaYazi(this, e, x, KY + KH / 2 + 32, ac, z(28, "#e9e1cc", "700"), KW);
+          e.add(F(this, x, KY + KH / 2 + 104, 218, 84, kal > 0 ? String(bd) : m("pz.yarin"), () => {
+            let so = pazarAl(k);
+            if (so === 1) return void (odulSesi(this), this.plakaYenile?.(), this.closeModal(), this.magaza("pazar"));
+            (V("ui_tik"), this.toast(so < 0 ? m("pz.sinir", { n: PAZAR.hazineGun }) : m("emanet.elmasYok", { n: eksikYaz(bd - (P().diamonds ?? 0)) })));
+          }, kal > 0 ? "gold" : "stone", { size: 32, ...(kal > 0 ? { icon: "ikon_elmas" } : {}) }));
+        });
+        ortaYazi(this, e, RX + RW / 2, PH / 2 - 92, m("pz.not"), z(26, "#cfe2ff", "800"), RW - 40);
       } else {
         // ayrıcalıklar: Reklamsız Krallık ve Hanedan Üyeliği
         let CW = (RW - 40) / 2,
@@ -21764,18 +21882,17 @@ class _s extends Phaser.Scene {
         SX = -430,
         RX = 285,
         mesgul = !1,
+        secim = !1,
         geri = () => {
           (this.closeModal(), this.cantaPanel(hero), this.cantaSec?.(id));
         },
+        hediye = !P().orsHediye && ((P().orsHediye = 1), tasEkle("cirak"), j(), this.time.delayedCall(700, () => this.toast(m("ors.hediye"))), !0), // ilk taş hediye: oyuncu taşı tanır
         ors = wt(C(this, SX, 150, "mini_ors_ors", 1).setOrigin(0.5), 460),
         ek = this.add.container(SX, -30),
         cek = wt(C(this, SX + 210, -150, "mini_ors_cekic", 1).setOrigin(0.5), 250),
         ic = this.add.container(0, 0);
       t.add([ors, ek, cek, ic]);
-      let yaz = (x, y, s, st, gen = 760) => {
-          let q = sigdir(this.add.text(x, y, s, { stroke: "#05070d", strokeThickness: 5, ...st }).setOrigin(0.5), gen);
-          return (ic.add(q), q);
-        },
+      let yaz = (x, y, s, st, gen = 760) => ortaYazi(this, ic, x, y, s, st, gen),
         ciz = (sonuc) => {
           (ic.removeAll(!0), ek.removeAll(!0));
           let fk = "ganimet_cerceve_" + g.q,
@@ -21792,7 +21909,21 @@ class _s extends Phaser.Scene {
           yaz(RX, -192, m("ors.sans"), z(28, "#e9e1cc", "800"));
           yaz(RX, -112, yuzdeYaz(sans), { fontFamily: DD, fontStyle: "900", fontSize: "112px", color: sans >= 100 ? "#a8f08a" : sans >= 70 ? "#ffe6a0" : "#ffb27a", strokeThickness: 8 });
           yaz(RX, -30, sonuc ? m(sonuc > 0 ? "ors.tuttu" : "ors.tutmadi", { n: g.lv }) : g.f ? m("ors.acima", { n: g.f * ORS_ACIMA }) : m("ors.guven"), z(27, sonuc > 0 ? "#a8f08a" : sonuc < 0 ? "#ffb27a" : "#cfe2ff", "800"));
-          if (sans < 100) {
+          if (secim) {
+            let n = tasAdet(g.lv);
+            Object.keys(ORS_TAS).forEach((k, i) => {
+              let var_ = taslar()[k] ?? 0,
+                yeter = var_ >= n;
+              ic.add(F(this, RX - 276 + i * 276, 74, 262, 84, "+" + ORS_TAS[k].puan + " · " + var_ + "/" + n, () => {
+                if (!yeter) return void (V("ui_tik"), this.closeModal(), this.magaza("pazar"));
+                (tasTak(g, k), (secim = !1), odulSesi(this), ciz());
+              }, yeter ? "blue" : "stone", { size: 26, icon: "tas_" + k }));
+            });
+          } else if (g.tas) {
+            let cift = sans < 100 && (g.r ?? 0) < ORS_REKLAM_SINIR;
+            ic.add(F(this, cift ? RX + 224 : RX, 74, 360, 84, m("ors.tasTakili", { n: ORS_TAS[g.tas.k].puan }), () => mesgul || (V("ui_tik"), tasSok(g), j(), ciz()), "gold", { size: 28, icon: "tas_" + g.tas.k }));
+          }
+          if (sans < 100 && !secim) {
             let r = g.r ?? 0,
               cift = r < ORS_REKLAM_SINIR;
             if (cift)
@@ -21805,18 +21936,15 @@ class _s extends Phaser.Scene {
                 ((g.r = (g.r ?? 0) + 1), j());
                 if (t.scene) (odulSesi(this), ciz());
               }, "blue", { size: 28, icon: habercisiz() ? null : "ikon_oynat" }));
-            let e = orsElmas(g);
-            ic.add(F(this, cift ? RX + 224 : RX, 74, 360, 84, m("ors.kesin") + " · " + e, () => {
-              if (mesgul) return;
-              if ((P().diamonds ?? 0) < e) return void (V("ui_tik"), this.toast(m("emanet.elmasYok", { n: eksikYaz(e - (P().diamonds ?? 0)) })));
-              ((P().diamonds -= e), (g.k = 1), j(), odulSesi(this), this.plakaYenile?.(), ciz());
-            }, "blue", { size: 28, icon: "ikon_elmas" }));
+            // taş yuvası: takılıysa üstüne dokununca çıkar, değilse taş seçimi açılır
+            if (!g.tas) ic.add(F(this, cift ? RX + 224 : RX, 74, 360, 84, m("ors.tasTak"), () => mesgul || (V("ui_tik"), (secim = !0), ciz()), "blue", { size: 28, icon: "tas_usta" }));
           }
           ic.add(F(this, RX, 196, 560, 116, m("ors.dov") + " · " + hz + (el ? " + " + el : ""), () => vur(b), "gold", { size: 38, icon: "ikon_hazine" }));
-          yaz(RX, 286, el ? m("ors.elmasNot", { n: el }) : sans < 100 ? m("ors.not", { n: ORS_ACIMA }) : m("ors.kesinNot"), z(24, "#d8cfb8", "700"), 780);
+          yaz(RX, 286, secim ? m("ors.tasNot", { n: tasAdet(g.lv) }) : el ? m("ors.elmasNot", { n: el }) : sans < 100 ? m("ors.not", { n: ORS_ACIMA }) : m("ors.kesinNot"), z(24, "#d8cfb8", "700"), 780);
         },
         vur = (b) => {
           if (mesgul) return;
+          secim = !1;
           let sonuc = ganimetGelistir(g);
           if (!sonuc) return void (V("ui_tik"), this.toast(orsEksik(b)));
           ((mesgul = !0), this.plakaYenile?.());
@@ -30630,7 +30758,7 @@ class Os extends Phaser.Scene {
       }
     }
     for (let k of e.ustaAtladi ?? []) this.time.delayedCall(2600, () => this.toast(m("usta.atladi", { k: m(oe[k].nameKey), d: m("usta." + USTA_AD[ustaKademe(k)]) })));
-    if (e.victory && !i && this.b.stage.bossName && !this.b.gunluk) ((t.diamonds += ELMAS.bossIlk), r.push({ diamonds: ELMAS.bossIlk }));
+    if (e.victory && !i && this.b.stage.bossName && !this.b.gunluk) ((t.diamonds += ELMAS.bossIlk), tasEkle("cirak"), r.push({ diamonds: ELMAS.bossIlk }, { tas: "cirak" }));
     // ganimet kartı (savaş sonunda çantaya girdi)
     if (e.ganimet) r.push({ ganimet: e.ganimet });
     if (e.victory) {
@@ -30658,7 +30786,7 @@ class Os extends Phaser.Scene {
       if (this.b.etk === "gunluk" && t.gunlukSon !== gunTarih()) {
         let dun = gunTarih(new Date(Date.now() - 864e5));
         ((t.gunlukSeri = t.gunlukSon === dun ? (t.gunlukSeri ?? 0) + 1 : 1), (t.gunlukSon = gunTarih()), istat("gunluk"), (t.gunlukSeriEn = Math.max(t.gunlukSeriEn ?? 0, t.gunlukSeri)));
-        ((t.treasure += hzOdul(40)), (t.diamonds += ELMAS.gunluk), r.unshift({ rozet: "gunluk" }, { treasure: hzOdul(40) }, { diamonds: ELMAS.gunluk }));
+        ((t.treasure += hzOdul(40)), (t.diamonds += ELMAS.gunluk), tasEkle("cirak"), r.unshift({ rozet: "gunluk" }, { treasure: hzOdul(40) }, { diamonds: ELMAS.gunluk }, { tas: "cirak" }));
       }
     }
     let basarimEk = { zafer: e.victory, can: this.b.castleHp, canMax: this.b.castleMax, hizli: this.b.hizliKaldi },
@@ -31085,12 +31213,13 @@ var REKLAM = {
   buyukSandik: 150,
   ganimetKat: [[25, 5], [17, 4], [9, 3], [1, 2]], // N388 (kullanıcı): haberci çarpanı ilerledikçe büyür. Bedeller kazançtan hızlı arttığı için ileride ya daha çok oynanır ya haberci dinlenir
   demoSaniye: 5,
+  gunKatlaSinir: 5, // savaş sonu katlama günde en çok 5 savaşta (herkes, Habercisiz dahil): yoksa bir kez alınan ayrıcalık aylık alımdan hızlı ilerletiyordu
   gunSandikSinir: 5, // N171: günlük haberci sandığı sınırı, HERKES için aynı (Habercisiz Krallık yalnız reklam izlemeyi atlar, sınırı artırmaz: N141). 5 = günün 3 çift sandığı + 2 normal; benzetim: notlar/tasarim/ekonomi.md §5
 };
 function reklamKayit() {
   let r = (P().reklam ??= {}),
     bugun = gunTarih();
-  if (r.gun !== bugun) ((r.gun = bugun), (r.gunSayi = 0), (r.gunSandik = 0));
+  if (r.gun !== bugun) ((r.gun = bugun), (r.gunSayi = 0), (r.gunSandik = 0), (r.gunKatla = 0));
   return r;
 }
 function reklamSay() {
@@ -31129,6 +31258,7 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1, simdi = 1) {
     tavan = Math.max(simdi, haberciKat(e.stageId > 32 ? ilerleme() : e.stageId)),
     kat = habercisiz() ? tavan : simdi + 1,
     mesgul = !1;
+  if (simdi === 1 && (r.gunKatla ?? 0) >= REKLAM.gunKatlaSinir) return void ortaYazi(sc, o, x, y, m("reklam.katlaBitti"), z(24, "#d8cfb8", "800"), 300);
   let d = F(
     sc,
     x,
@@ -31143,6 +31273,7 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1, simdi = 1) {
       if (!izledi) return void (mesgul = !1);
       let t = P(),
         ek = hz * (kat - simdi);
+      if (simdi === 1) r.gunKatla = (r.gunKatla ?? 0) + 1;
       ((t.treasure += ek), (r.ilkKatlama = !0), j());
       (odulSesi(sc), sc.cameras.main.shake(120, 0.003));
       if (yazi) {
@@ -31265,6 +31396,7 @@ function reklamIzle(e, yer) {
   });
 }
 function yi(e) {
+  if (e.tas) return ["tas_" + e.tas, m("odul.tas")];
   if (e.ganimet) return [ganimetIkon(e.ganimet), ganimetAd(e.ganimet)];
   if (e.run) return [runGorsel(e.run.t, e.run.s), m("reward.run", { ad: m("run." + e.run.t), s: e.run.s })];
   if (e.emanet) return ["emanet_" + e.emanet, m("relic." + e.emanet)];

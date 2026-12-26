@@ -42,3 +42,8 @@
 - 1.152 düzen tarandı. Aday: taş 1,1,2,3,4; Hazine Sandığı 6 zafer / 100 elmas, günde 2; savaş sonu katlama günde en çok 5 savaşta (Habercisiz dahil). 4 oyuncu temposu x 4 bölüm hızında hiçbir basamak %15'ten dar değil.
 - Fiyatlar ülke alım gücüne göre; zengin ülke fiyatı abartılmaz (kullanıcı 12:31).
 - ONAY BEKLİYOR.
+
+## Elmas Pazarı kuruldu (26 Dec 13:31 onay)
+- `ORS_TAS`, `ORS_TAS_ADET` (1,1,2,3,4), `PAZAR`; mağazada üçüncü sekme; örste "Taş Tak". "Kesin Tutsun" kalktı. Taş tutana kadar kalır, sökülünce/eritince döner. Katlama günde 5 savaş (`gunKatlaSinir`). Boss ilk zaferi ve günlük görev 1 Çırak Taşı; ilk örste 1 hediye.
+- 4 görsel GEÇİCİ (tas_cirak, tas_usta, tas_kral, ors_sandigi): `araclar/gecici_gorsel_testi.py` kırmızıyken ana oyuna alma. Paket kullanıcıya verildi.
+- Ülke fiyat grupları mağaza girişinde yazılacak: %100 / %85 / %58 / %40 (en küçük paket 4,99 / 4,29 / 2,90 / 1,99 $).
