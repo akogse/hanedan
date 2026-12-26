@@ -37,7 +37,12 @@ def savas(pg):
     if not sayac.strip().startswith('1'): out.append(f'dalga başlayınca sayaç artmadı: {sayac!r}')
     # düğme tekrar görününce (çağırma açık) dalga sürüyor: "başlat" yazmamalı, "çağır" yazmalı
     try:
-        pg.wait_for_function(f"(()=>{{const h={H}; return h.waveGor===true}})()", timeout=40000)
+        # oyun saatiyle 40 sn: ekran karti olmayan makinede saniyede 1 kareden az cizilir, duvar saati yaniltir. Sahneler 33 ms adimla ilerletilir.
+        for _ in range(60):
+            if pg.evaluate(f"()=>{H}.waveGor===true"): break
+            pg.evaluate("()=>{const g=window.__game; let z=g.loop.time; for(let i=0;i<20;i++){z+=33; g.scene.update(z,33)} g.loop.time=z}")
+            pg.wait_for_timeout(60)
+        else: raise RuntimeError('40 sn oyun suresinde gorunmedi')
         yaz = pg.evaluate(f"()=>{H}.waveYazi")
         if 'başlat' in yaz.lower() or 'start' in yaz.lower() or not ('çağır' in yaz.lower() or 'call' in yaz.lower()): out.append(f'dalga sürerken düğme yazısı yanlış: {yaz!r}')
     except Exception: out.append('dalga sürerken düğme hiç görünmedi (çağırma yolu yok)')

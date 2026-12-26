@@ -1,2 +1,4 @@
-# tekrar olcumu duzeldi (kayit adi + ogrenen oyuncu): takilinan bolumler
-zorluk 7,10,12,14,16,17,27,30 {"canara":1}
+# duvar bolumler 15 tekrarda gecilecek noktaya; 28 yuvalari degisti; duzeltilen 6 haritanin son kareleri
+kare h11d kiz h08t h12t h15t h14d
+gerileme 8
+zorluk 7,10,27,28 {"canara":1}

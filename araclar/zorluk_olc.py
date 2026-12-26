@@ -163,6 +163,13 @@ def main():
                 for f in (5, 15, 40):
                     os.environ['BOT_FARM'] = str(f); f_[f] = kos(n, 'orta', 20, ovc)
                     if f_[f] >= 12: break
+                # duvar bolum: 15 tekrarla 12/20 olmuyorsa dusman cani, 15 tekrar yetecek kadar iner (ilk gelis yine zor kalir)
+                if max(f_.values()) < 12 or 40 in f_:
+                    os.environ['BOT_FARM'] = '15'
+                    for _ in range(7):
+                        c = round(c * .92, 3); f_[15] = kos(n, 'orta', 20, {key: dict(can=c)})
+                        if f_[15] >= 12: break
+                    os.environ.pop('BOT_FARM', None); w = kos(n, 'orta', 20, {key: dict(can=c)})
                 os.environ.pop('BOT_FARM', None)
             yaz('bolum', n, 'SONUC can', c, 'eski', c0, 'orta %d/20' % w, 'usta %d/3' % u_, 'tekrar->gecen', json.dumps(f_), 'BANTTA' if lo <= w <= hi else 'ZOR' if w < lo else 'KOLAY')
             return

@@ -929,21 +929,28 @@ def b_g1_ilk_savas_oncesi(pg, o):
     if r['yeni'] != 'Battle' or r['bekler0']: out.append(f"yeni oyuncu hedefi {r['yeni']} (Battle olmalı)")
     if r['zafer'] != 'Intro' or not r['bekler1']: out.append(f"1. zaferden sonra hedef {r['zafer']} (Intro olmalı)")
     if r['eski'] != 'Map' or r['bekler2']: out.append(f"kimlikli eski kayıt hedefi {r['eski']} (Map olmalı)")
+    def bekle(p_, kosul, sn):
+        """duvar saatiyle sn kadar bekler; ekran kartsiz makinede (saniyede 1 kareden az) oyun saatini 33 ms adimlarla ilerletir, yoksa gecis animasyonlari bitmeden sure doluyordu"""
+        for _ in range(int(sn / .4)):
+            if p_.evaluate(kosul): return
+            p_.evaluate("()=>{const g=window.__game; if(!g?.loop?.time||!g.scene)return; let z=g.loop.time; for(let i=0;i<8;i++){z+=33; g.scene.update(z,33)}}")
+            p_.wait_for_timeout(400)
+        raise RuntimeError(f'{sn} sn icinde olmadi: {kosul[:90]}; acik sahneler ' + str(p_.evaluate("()=>window.__game?.scene?.getScenes(true).map(s=>s.scene.key)")))
     ctx = pg.context.browser.new_context(viewport={'width': 932, 'height': 430}, service_workers='block'); p2 = ctx.new_page()
     try:
         p2.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.clear();localStorage.setItem('hk-dil','tr')}window.__sah=[];setInterval(()=>{const g=window.__game;if(g&&g.scene)for(const sc of g.scene.getScenes(true))if(!window.__sah.includes(sc.scene.key))window.__sah.push(sc.scene.key)},50)")
         p2.goto(pg.url)
-        p2.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.baslaGor===true", timeout=90000)
+        bekle(p2, "!!(window.__game&&window.__game.scene.getScene('Opening')?.baslaGor===true)", 90)
         t = p2.evaluate("performance.now()")
         if t > 8000: out.append(f'ilk açılışta BAŞLA istemi {t/1000:.1f} sn > 8 sn')
         xy = p2.evaluate("""()=>{const g=window.__game,o=g.scene.getScene('Opening'),b=o.gecT.getBounds(),r=document.querySelector('canvas').getBoundingClientRect(),k=r.width/g.scale.width;return [r.left+(b.x+b.width/2)*k,r.top+(b.y+b.height/2)*k]}""")
         p2.mouse.click(*xy)
-        p2.wait_for_function("(()=>{const b=window.__game.scene.getScene('Battle'); return !!(b&&b.stage&&window.__game.scene.isActive('Battle'))})()", timeout=120000)
+        bekle(p2, "(()=>{const b=window.__game.scene.getScene('Battle'); return !!(b&&b.stage&&window.__game.scene.isActive('Battle'))})()", 120)
         sah = [k for k in p2.evaluate("window.__sah") if k not in ('Arka', 'Hud', 'Battle', 'Boot')]
         if sah != ['Opening']: out.append(f'ilk savaştan önce görülen ekranlar {sah}: yalnız Opening (<=1) olmalı')
         if not p2.evaluate("()=>P().acilisGoruldu===true"): out.append('acilisGoruldu yazılmadı')
         p2.reload()
-        p2.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=90000)
+        bekle(p2, "!!(window.__game&&window.__game.scene.getScene('Opening')?.waiting===true)", 90)
         t2 = p2.evaluate("performance.now()")
         if p2.evaluate("()=>!!window.__game.scene.getScene('Opening').intro"): out.append('ikinci açılışta video yine oynadı')
         if t2 > 5000: out.append(f'ikinci açılışta BAŞLA {t2/1000:.1f} sn (video yok, <=5 beklenir)')
