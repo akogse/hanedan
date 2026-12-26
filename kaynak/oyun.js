@@ -20091,9 +20091,18 @@ class _s extends Phaser.Scene {
             (g.fillStyle(0, 0.35), g.fillRoundedRect(BX - 14, BY - 16, BW + 28, PH / 2 - 72 - BY + 16, 14), g.lineStyle(2, 14200904, 0.6), g.strokeRoundedRect(BX - 14, BY - 16, BW + 28, PH / 2 - 72 - BY + 16, 14), ic.add(g));
             ic.add(sigdir(this.add.text(BX, BY, m("relic." + bk), { ...rolStil("baslik_altin") }), BW - 160));
             ic.add(this.add.text(BX + BW, BY + 6, G(m("emanet.kd." + KADEME_AD[kd])), { fontFamily: D, fontStyle: "900", fontSize: "39px", color: ["#c9c2ae", "#e0a060", "#d8e0ea", "#ffd560"][kd] }).setOrigin(1, 0).setLetterSpacing(2));
-            ic.add(this.add.text(BX, BY + 46, m("relic." + bk + ".d", { p: emanetDeger(bk) }), { ...z(25, "#efe7d2", "800"), wordWrap: { width: BW, useAdvancedWrap: !0 } }));
+            let ac1 = this.add.text(BX, BY + 46, m("relic." + bk + ".d", { p: emanetDeger(bk) }), { ...z(25, "#efe7d2", "800"), wordWrap: { width: BW, useAdvancedWrap: !0 } }).setLineSpacing(-5);
+            ic.add(ac1);
             if (kd < 3) {
-              ic.add(this.add.text(BX, BY + 118, m("emanet.sonraki", { k: m("emanet.kd." + KADEME_AD[kd + 1]), d: m("relic." + bk + ".d", { p: emanetDeger(bk, kd + 1) }) }), { ...z(22, "#9fd0ff", "700"), wordWrap: { width: BW, useAdvancedWrap: !0 } }));
+              let ac2 = this.add.text(BX, 0, m("emanet.sonraki", { k: m("emanet.kd." + KADEME_AD[kd + 1]), d: m("relic." + bk + ".d", { p: emanetDeger(bk, kd + 1) }) }), { ...z(22, "#9fd0ff", "700"), wordWrap: { width: BW, useAdvancedWrap: !0 } }).setLineSpacing(-5);
+              ic.add(ac2);
+              // iki açıklama alt alta dizilir; düğmeye değecekse ikisi birlikte küçülür
+              {
+                let ust = BY + 44,
+                  yer = PH / 2 - 172 - ust,
+                  k = Math.min(1, (yer - 6) / (ac1.height + ac2.height));
+                (ac1.setY(ust).setScale(k), ac2.setY(ust + ac1.height * k + 6).setScale(k));
+              }
               let bd = KADEME_BEDEL[kd],
                 hz = !!bd.treasure,
                 n = bd.treasure ?? bd.diamonds;
@@ -20472,7 +20481,7 @@ class _s extends Phaser.Scene {
           bag(RX + RW / 2 + 260, PH / 2 - 92, m("mg.abonelikYonet"), () => Odeme.yonet());
         }
       }
-      demoOdeme() && e.add(kutu(this.add.text(LX, PH / 2 - 172, m("mg.demo"), { ...z(28, "#9aa3b8", "700"), align: "center" }).setOrigin(0.5, 0), LW, 120, 39));
+      demoOdeme() && e.add(kutu(this.add.text(LX, PH / 2 - 84, m("mg.demo"), { ...z(28, "#9aa3b8", "700"), align: "center" }).setOrigin(0.5, 1), LW, 120, 39));
       return (e.add(ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())), [e]);
     }));
   }
