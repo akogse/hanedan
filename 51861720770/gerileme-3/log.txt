@@ -1,0 +1,7 @@
+parca 3 8 41
+KIRMIZI zemin_kucultme_sinirli: N152-4: kule/yuva zemini komşuya değmesin diye %15'ten fazla KÜÇÜLTÜLMEZ (kaide ≈ inşa yuvası); çakışma yuva aralığıyla çözülür -> harita_kizilay_tam: yuva 0-7 aralığı 238 birimin altında
+KIRMIZI zemin_kucultme_sinirli: N152-4: kule/yuva zemini komşuya değmesin diye %15'ten fazla KÜÇÜLTÜLMEZ (kaide ≈ inşa yuvası); çakışma yuva aralığıyla çözülür -> harita_kizilay_tam: yuva 2-6 aralığı 238 birimin altında
+KIRMIZI t_anlasilirlik_harita: N153-e/g: haritada kesik düğme, sıradaki bölüm nabzı (ilk kez oynayan) -> sıradaki bölüm nabız atmıyor (0.417,0.418,0.418)
+KIRMIZI t_anlasilirlik_savas: N153-a/c: yuva belirginliği, dalga düğmesi/sayaç durumu (ilk kez oynayan) -> kurulabilir/kurulamaz yuva oranı 0.81/0.80 < 1.8
+KIRMIZI t_anlasilirlik_savas: N153-a/c: yuva belirginliği, dalga düğmesi/sayaç durumu (ilk kez oynayan) -> dalga sürerken düğme hiç görünmedi (çağırma yolu yok)
+gerileme: 5 bulgu / 41 kontrol

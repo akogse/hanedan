@@ -1,0 +1,5 @@
+== bolum 19 harita_stage9_donus surum 2dcac12 taban 870 carpan 1.0 bant 10-16/20 ek {}
+bolum 19 orta {} gecen 10/20 bas_altin 1203 dalga 10,10,10,10,10,10,4,10,2,10,4,10,4,4,6,10,4,10,4,4
+bolum 19 usta {} gecen 3/3 bas_altin 1390 dalga 10,10,10
+bolum 19 SONUC pay None orta 10/20 usta 3/3
+BITTI

@@ -1,0 +1,5 @@
+== bolum 8 harita_stage4_donus surum 2dcac12 taban 470 carpan 1.0 bant 14-18/20 ek {}
+bolum 8 orta {} gecen 18/20 bas_altin 540 dalga 7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
+bolum 8 usta {} gecen 3/3 bas_altin 720 dalga 7,7,7
+bolum 8 SONUC pay None orta 18/20 usta 3/3
+BITTI

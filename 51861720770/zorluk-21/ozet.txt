@@ -1,0 +1,5 @@
+== bolum 21 harita_stage11_tam surum 2dcac12 taban 810 carpan 1.0 bant 6-12/20 ek {}
+bolum 21 orta {} gecen 20/20 bas_altin 910 dalga 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
+bolum 21 usta {} gecen 3/3 bas_altin 1090 dalga 10,10,10
+bolum 21 SONUC pay None orta 20/20 usta 3/3
+BITTI

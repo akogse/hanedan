@@ -1,0 +1,5 @@
+== bolum 27 harita_stage13_donus surum 2dcac12 taban 950 carpan 1.15 bant 6-12/20 ek {}
+bolum 27 orta {} gecen 0/20 bas_altin 1326 dalga 10,6,11,10,4,10,4,10,10,10,9,4,10,11,11,10,10,10,10,4
+bolum 27 usta {} gecen 3/3 bas_altin 1476 dalga 13,13,13
+bolum 27 SONUC pay 1 orta 0/20 usta 3/3
+BITTI

@@ -1,0 +1,4 @@
+parca 4 8 40
+KIRMIZI harita_denetim: N184: harita denetimi (ayna/tekrar, yol kenarı, düz yol, plaka karşıtlığı, yol sonu, ekran kenarı) mandalı: bulgu sayısı artamaz, azalınca mandal iner; ölçüm bayatsa kırmızı -> harita denetim ölçümü BAYAT (görsel/TABLO/eşik değişti): python -E araclar/harita_denetim.py --mandal
+KIRMIZI t_g1_ilk_savas_oncesi: G1: ilk savaştan önce <=1 ekran, ilk açılışta BAŞLA <=8 sn, ikinci açılışta video yok -> kontrol çalışmadı: Page.wait_for_function: Timeout 120000ms exceeded.
+gerileme: 2 bulgu / 41 kontrol

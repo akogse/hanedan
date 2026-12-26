@@ -1,0 +1,5 @@
+== bolum 29 harita_stage15_tam surum 2dcac12 taban 1060 carpan 1.0 bant 6-12/20 ek {}
+bolum 29 orta {} gecen 12/20 bas_altin 1280 dalga 14,4,14,13,14,14,14,14,14,13,14,14,13,13,14,14,14,14,14,14
+bolum 29 usta {} gecen 3/3 bas_altin 1430 dalga 14,14,14
+bolum 29 SONUC pay None orta 12/20 usta 3/3
+BITTI

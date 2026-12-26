@@ -1,0 +1,5 @@
+== bolum 23 harita_stage11_donus surum 2dcac12 taban 910 carpan 1.0 bant 6-12/20 ek {}
+bolum 23 orta {} gecen 11/20 bas_altin 1050 dalga 11,2,11,7,2,11,11,11,11,7,10,11,7,11,11,3,3,2,11,11
+bolum 23 usta {} gecen 3/3 bas_altin 1230 dalga 11,11,11
+bolum 23 SONUC pay None orta 11/20 usta 3/3
+BITTI

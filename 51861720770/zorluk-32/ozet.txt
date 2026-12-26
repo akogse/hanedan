@@ -1,0 +1,5 @@
+== bolum 32 harita_stage16_donus surum 2dcac12 taban 960 carpan 1.4 bant 6-12/20 ek {}
+bolum 32 orta {} gecen 8/20 bas_altin 1660 dalga 16,13,16,15,14,15,10,15,16,13,16,16,16,16,15,12,16,16,16,10
+bolum 32 usta {} gecen 2/3 bas_altin 1810 dalga 16,16,16
+bolum 32 SONUC pay None orta 8/20 usta 2/3
+BITTI

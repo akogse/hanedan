@@ -1,0 +1,5 @@
+== bolum 12 harita_stage6_donus surum 2dcac12 taban 610 carpan 1.0 bant 10-16/20 ek {}
+bolum 12 orta {} gecen 8/20 bas_altin 735 dalga 9,9,4,9,9,4,4,9,4,4,4,5,9,4,9,4,9,4,4,5
+bolum 12 usta {} gecen 3/3 bas_altin 885 dalga 9,9,9
+bolum 12 SONUC pay 1 orta 8/20 usta 3/3
+BITTI

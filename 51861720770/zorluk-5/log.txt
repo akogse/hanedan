@@ -1,0 +1,5 @@
+== bolum 5 harita_stage3_tam surum 2dcac12 taban 330 carpan 1.0 bant 18-20/20 ek {}
+bolum 5 orta {} gecen 19/20 bas_altin 380 dalga 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+bolum 5 usta {} gecen 3/3 bas_altin 530 dalga 5,5,5
+bolum 5 SONUC pay None orta 19/20 usta 3/3
+BITTI

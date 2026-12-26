@@ -1,0 +1,5 @@
+== bolum 10 harita_stage6_tam surum 2dcac12 taban 460 carpan 1.0 bant 14-18/20 ek {}
+bolum 10 orta {} gecen 0/20 bas_altin 555 dalga 4,3,4,4,4,6,4,5,4,6,4,3,4,3,6,6,6,3,6,4
+bolum 10 usta {} gecen 2/3 bas_altin 735 dalga 8,8,8
+bolum 10 SONUC pay None orta 0/20 usta 2/3
+BITTI
