@@ -1,0 +1,3 @@
+parca 2 8 41
+KIRMIZI harita_kesik_dugum: N153-e: harita kenarında kesik bölüm düğümü -> imza yok (kaynak/oyun.js): dugumKesmesiz\(sc\)
+gerileme: 1 bulgu / 41 kontrol
