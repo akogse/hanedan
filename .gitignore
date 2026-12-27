@@ -7,3 +7,6 @@ __pycache__/
 ekran/
 araclar/fps_cikti/
 notlar/inceleme/gecit/
+*.jks
+*.keystore
+*.p8

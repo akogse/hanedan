@@ -137,9 +137,30 @@ workflows:
         auth: integration
         submit_to_testflight: false
 
+  # Android imza anahtarini uretir (bir kez calistirilir). Sifre "anahtar" grubundaki gizli ANAHTAR_SIFRESI degiskeninden gelir,
+  # kayda ve depoya yazilmaz. Cikan hanedan.jks yalniz Codemagic hesabinin sahibine gorunur: indirilip Android keystores'a yuklenir ve yedeklenir.
+  android-anahtar:
+    name: Android imza anahtari uret (bir kez)
+    instance_type: mac_mini_m2
+    max_build_duration: 10
+    environment:
+      groups:
+        - anahtar
+      java: 21
+    scripts:
+      - name: Anahtar
+        script: |
+          [ ${#ANAHTAR_SIFRESI} -ge 12 ] || { echo "ANAHTAR_SIFRESI yok ya da 12 karakterden kisa"; exit 1; }
+          export ANAHTAR_SIFRESI
+          keytool -genkeypair -keystore hanedan.jks -storetype PKCS12 -alias hanedan -keyalg RSA -keysize 4096 -validity 10950 \
+            -dname "CN=OGATA Games, C=TR" -storepass:env ANAHTAR_SIFRESI -keypass:env ANAHTAR_SIFRESI
+          keytool -list -keystore hanedan.jks -alias hanedan -storepass:env ANAHTAR_SIFRESI
+    artifacts:
+      - hanedan.jks
+
   android-aab:
     name: Android AAB (yalniz derleme)
-    instance_type: linux_x2
+    instance_type: mac_mini_m2   # Linux ucretli; kisisel hesapta yalniz macOS M2 icin ayda 500 dk ucretsiz
     max_build_duration: 60
     environment:
       android_signing:
@@ -152,6 +173,12 @@ workflows:
       node: 22
       java: 21
     scripts:
+      - name: GNU sed (asagidaki komutlar Linux yazimiyla)
+        script: |
+          G="$(brew --prefix)/opt/gnu-sed/libexec/gnubin"
+          [ -x "$G/sed" ] || brew install gnu-sed
+          "$G/sed" --version | head -1 || exit 1
+          echo "PATH=$G:$PATH" >> $CM_ENV
       - name: Bagimliliklar ve www
         script: |
           npm install
