@@ -130,3 +130,4 @@
 - 27 Dec 22:00 Codemagic'e HK_FB_ANAHTAR eklendi (goruldu). 34 harita 1050'de yeni yuva/kale yerleriyle goruldu; 24. bolumun G1 yuvasi dere kiyisina kaymis, tasinacak.
 - 27 Dec 21:58 Kullanici 60 gun saklama suresini ONAYLADI. Kural + Lig.temizle yazildi; yeni sunucu/lig.rules KULLANICI TARAFINDAN YENIDEN YAYINLANACAK, sonra sunucu-dene dali.
 - 27 Dec 22:30 Yeni kurallar yayinda, gercek sunucu 38/38. 844te 1-18 goruldu: 1 ve 3. bolumde rotus yol boyasini silmis (duzeltilecek).
+- 27 Dec 23:00 844 ve 1194: 33 haritanin hepsi goruldu, kapi agizlari yakindan goruldu (iyi). Kalan: 24. bolum G1 kahramani orter -> coz kosusu; kahraman yeri h09d h16t h01d; hero run after.
