@@ -1,0 +1,20 @@
+name: sunucu_dene
+# Gercek Firebase'de cevrimici kodun denemesi. Tetik: `sunucu-dene` dalina push. Anahtar yalniz depo gizlisinden gelir.
+on:
+  push:
+    branches: [sunucu-dene]
+permissions:
+  contents: read
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node araclar/sunucu_dene/dene.js
+        env:
+          HK_FB_PROJE: hanedan-kusatmasi
+          HK_FB_ANAHTAR: ${{ secrets.HK_FB_ANAHTAR }}
