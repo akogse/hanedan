@@ -17588,6 +17588,7 @@ class _s extends Phaser.Scene {
           this.toast(y.length ? m("du.saldirdi", { ad: ligAd(y[0]) }) : m("du.savundun", { n: sal.length }));
         }
         let sv = await Ittifak.sonuc().catch(() => null);
+        Lig.temizle().catch(() => {});
         Ittifak.kay().id && Ittifak.gonder();
         let sira = [s && (() => ligSonuc(this, s)), sv && (() => ittSonuc(this, sv))].filter(Boolean),
           ac = () => {

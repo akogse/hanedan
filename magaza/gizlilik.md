@@ -79,7 +79,7 @@ Yayında A bölümündeki "hesap yok" ve "ilerlemeniz bize gönderilmez" cümlel
 - **Bulut kayıt (yalnız hesap bağlayanlarda):** oyun ilerlemenizin kopyası, son yedek zamanı ve özeti (güç, yıldız, elmas). Kaydın içinde krallığınıza verdiğiniz ad da bulunur; bu kaydı yalnız siz okuyabilirsiniz.
 - **IP adresi:** her internet hizmetinde olduğu gibi bağlantı sırasında Google'a ulaşır; biz saklamayız ve kullanmayız.
 - **Silme:** Ayarlar > Hesap > "Hesabımı Sil". Bulut kaydı, düello kutusu, bu haftanın lig satırı, ittifak üyeliği ve oyuncu kimliği silinir, Apple izni geri alınır. Telefondaki ilerleme kalır; onu "İlerlemeyi sıfırla" siler. Oyunu kaldırdıysanız destek adresine yazabilirsiniz.
-- **Saklama:** bulut kaydı ve ittifak üyeliği siz silene ya da ittifaktan çıkana kadar. Geçmiş haftaların lig ve savaş tabloları: `<SÜRE: karar gerekli, öneri 60 gün>`.
+- **Saklama:** bulut kaydı ve ittifak üyeliği siz silene ya da ittifaktan çıkana kadar. Geçmiş haftaların lig ve savaş tabloları: hafta bittikten yaklaşık 60 gün sonra silinir.
 - **Hukuki dayanak:** hizmetin sunulması (sözleşme). Veriler satılmaz, reklam için kullanılmaz.
 
 ---
@@ -149,7 +149,7 @@ In that release this section replaces the sentences "No account" and "your progr
 - **Cloud save (linked accounts only):** a copy of your progress, the time of the last backup and a summary (power, stars, diamonds). The save includes the name you gave your kingdom; only you can read it.
 - **IP address:** reaches Google while connecting, as with any online service; we do not store or use it.
 - **Deletion:** Settings > Account > "Delete My Account". The cloud save, duel inbox, this week's league row, alliance membership and player ID are deleted and Apple's permission is revoked. Progress on the phone stays; "Reset progress" removes it. If you have uninstalled the game, write to support.
-- **Retention:** cloud save and alliance membership until you delete them or leave. League and war tables of past weeks: `<PERIOD: decision needed, suggest 60 days>`.
+- **Retention:** cloud save and alliance membership until you delete them or leave. League and war tables of past weeks: deleted about 60 days after the week ends.
 - **Legal basis:** providing the service (contract). Data is not sold or used for advertising.
 
 ---

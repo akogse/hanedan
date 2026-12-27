@@ -17,8 +17,11 @@ service cloud.firestore {
         && y.g.diff(e).affectedKeys().hasOnly([sira()])
         && (!(sira() in y.g) || (y.g[sira()] is int && y.g[sira()] >= e.get(sira(), 0) && y.g[sira()] <= y.w * 160 + 20000));
     }
+    // 60 günden eski haftaların tabloları silinebilir (kaynak/lig.js temizle)
+    function eskiHafta(h) { return h.matches('[0-9]+') && int(h) < hafta() - 9; }
     match /lig/{id} {
       allow get: if giris();
+      allow delete: if giris() && eskiHafta(id.split('-')[0]);
       allow create: if giris() && id.split('-')[0] == string(hafta())
         && request.resource.data.keys().hasOnly(['u']) && request.resource.data.u.keys().hasOnly([request.auth.uid])
         && satir(request.resource.data.u[request.auth.uid], {});
@@ -76,6 +79,8 @@ service cloud.firestore {
       }
       allow get: if giris();
       allow list: if giris() && request.query.limit <= 10;
+      // son üye ayrılınca boş ittifak kalmaz
+      allow delete: if giris() && resource.data.u.size() == 0;
       allow create: if giris() && yeni().keys().hasOnly(['a', 'b', 'c', 'f', 's', 'u']) && yeni().f == gun()
         && yeni().a is int && yeni().a >= 0 && yeni().a < 1000 && yeni().b is int && yeni().b >= 0 && yeni().b < 1000 && yeni().c is int && yeni().c >= 0 && yeni().c < 100
         && yeni().u.keys().hasOnly([ben()]) && uye(yeni().u[ben()]) && yeni().u[ben()].p == 0 && yeni().s == im(1);
@@ -88,6 +93,7 @@ service cloud.firestore {
     }
     match /savas/{id} {
       allow get: if giris();
+      allow delete: if giris() && eskiHafta(id.split('-')[0].replace('s', ''));
       allow create: if giris() && id.matches('s' + string(hafta()) + '-[01]-[0-9]+') && request.resource.data.keys().hasOnly(['a'])
         && request.auth.uid in get(/databases/$(database)/documents/ittifak/$(request.resource.data.a)).data.u;
       allow update: if giris() && !('b' in resource.data) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['b'])
@@ -95,8 +101,10 @@ service cloud.firestore {
     }
     match /kapi/{id} {
       allow get: if giris();
+      allow delete: if giris() && eskiHafta(id.split('-')[0].replace('s', ''));
       allow create: if giris() && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
-      allow update: if giris() && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == resource.data.n + 1;
+      allow update: if giris() && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n is int
+        && (request.resource.data.n == resource.data.n + 1 || (eskiHafta(id.split('-')[0].replace('s', '')) && request.resource.data.n >= 0 && request.resource.data.n < resource.data.n));
     }
   }
 }

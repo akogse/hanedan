@@ -243,7 +243,26 @@ var Lig = (() => {
     j();
     return l;
   }
-  return { acik, bugun, hesap, puanYaz, gonder, rakipler, duelloYaz, posta, ist, sar, belge, satir, uid: async () => (await anahtar()).uid, appleBagla, appleIptal, hesapSil };
+  // 60 günü geçen haftanın lig ve savaş tabloları silinir. Sunucuda işlev yok: haftada bir, oyuncunun telefonu eski bir haftayı temizler
+  async function temizle() {
+    let l = durum(),
+      h = ligHafta() - 10;
+    if (!acik() || l.temiz === h) return;
+    ((l.temiz = h), j());
+    let on = [];
+    for (let k = 0; k < 5; k++) for (let g = 0; g < (k ? 1 : 3); g++) on.push(["lig/", h + "-" + k + "-" + g]);
+    for (let b = 0; b < 2; b++) on.push(["savas/", "s" + h + "-" + b]);
+    for (let [yer, ad] of on) {
+      let n = belge(await ist("GET", "kapi/" + ad))?.n ?? 0;
+      // son belgeden başa doğru: yarıda kalırsa sayaç durur, sonraki oyuncu sürdürür
+      let ilk = await ist("GET", yer + ad + "-0");
+      if (!ilk && !n) continue;
+      for (let i = n; i >= Math.max(0, n - 20); i--) await ist("DELETE", yer + ad + "-" + i);
+      if (n > 20) await ist("PATCH", "kapi/" + ad, { fields: { n: sar(n - 21) } });
+      else if (n) await ist("DELETE", "kapi/" + ad);
+    }
+  }
+  return { temizle, acik, bugun, hesap, puanYaz, gonder, rakipler, duelloYaz, posta, ist, sar, belge, satir, uid: async () => (await anahtar()).uid, appleBagla, appleIptal, hesapSil };
 })();
 
 // ===== Lig penceresi =====

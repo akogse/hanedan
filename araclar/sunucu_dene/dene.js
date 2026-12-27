@@ -75,6 +75,11 @@ async function red(ad, f) { sessiz = true; let e = null; try { await f(); } catc
   iyi("bulut kayit: geri okundu", uz && JSON.parse(uz.v).diamonds === 777 && uz.n === 2, uz?.n);
   await red("eski telefonun kaydi ezmesi", () => A.Hesap.gonder({ n: 0 }));
   await red("baskasinin kaydini okumak", () => B.Lig.ist("GET", "kayit/" + A.uid));
+  // 60 gun kurali
+  const e = A.ligHafta() - 10;
+  for (const [ad, y] of [["lig", "lig/" + e + "-0-0-0"], ["savas", "savas/s" + e + "-0-0"], ["sayac", "kapi/s" + e + "-0"]]) iyi("eski hafta silinebilir: " + ad, await A.Lig.ist("DELETE", y).then(() => true, () => false));
+  await red("60 gunu dolmamis tabloyu silmek", () => A.Lig.ist("DELETE", "savas/s" + (e + 5) + "-0-0"));
+  iyi("eski hafta temizligi calisiyor", await A.Lig.temizle().then(() => A.kayit.lig.temiz === e, () => false));
   // girissiz
   const r = await fetch("https://firestore.googleapis.com/v1/projects/" + proje + "/databases/(default)/documents/lig/" + lid); iyi("reddedildi: girissiz okuma", r.status === 403, r.status);
   // silme
@@ -83,6 +88,7 @@ async function red(ad, f) { sessiz = true; let e = null; try { await f(); } catc
   const D = oyuncu("D", 6000, "thorgar"); D.uid = await D.Lig.uid();
   const son = D.Lig.belge(await D.Lig.ist("GET", "lig/" + lid)); iyi("silinenlerin ligde izi yok", !H.some((o) => son?.u?.[o.uid]));
   if (ia) iyi("silinenlerin ittifakta izi yok", !H.some((o) => 0) && Object.keys((D.Lig.belge(await D.Lig.ist("GET", "ittifak/" + ia.id)))?.u ?? {}).length === 0);
+  if (ia) iyi("bos ittifak silindi", (await D.Lig.ist("GET", "ittifak/" + ia.id)) === null);
   await D.Lig.hesapSil();
   console.log(kotu ? "SONUC: " + kotu + " KALDI" : "SONUC: HEPSI GECTI"); process.exit(kotu ? 1 : 0);
 })().catch((e) => (console.log("COKTU", e.stack?.replaceAll(anahtar, "***")), process.exit(2)));

@@ -144,6 +144,7 @@ var Ittifak = (() => {
         if (!d?.u[ben]) break;
         try {
           await Lig.ist("PATCH", "ittifak/" + k.id + maske(["u.`" + ben + "`", "s"]), { fields: Lig.sar({ s: im(Object.keys(d.u).length - 1) }).mapValue.fields });
+          if (Object.keys(d.u).length === 1) await Lig.ist("DELETE", "ittifak/" + k.id).catch(() => {});
           break;
         } catch (e) {
           if (i === 3) throw e;
