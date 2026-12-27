@@ -1,0 +1,23 @@
+== bolum 7 harita_stage3_donus surum f6585b0 taban 430 carpan 1.0 bant 14-18/20 ek {}
+bolum 7 usta {} gecen 3/3 bas_altin 680 dalga 6,6,6
+bolum 7 orta {} gecen 3/10 bas_altin 470 dalga 6,5,6,6,3,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":1.093}} gecen 3/10 bas_altin 510 dalga 5,5,6,6,3,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":1.186}} gecen 4/10 bas_altin 550 dalga 6,6,6,6,4,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":1.3721}} gecen 4/10 bas_altin 630 dalga 6,6,6,6,3,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":1.7442}} gecen 6/10 bas_altin 790 dalga 6,6,6,6,4,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":1.7442}} gecen 12/20 bas_altin 790 dalga 6,6,6,6,4,6,6,6,6,6,6,3,6,6,6,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":2.4884}} gecen 8/10 bas_altin 1110 dalga 6,6,6,6,4,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":2.4884}} gecen 15/20 bas_altin 1110 dalga 6,6,6,6,4,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":2.1163}} gecen 7/10 bas_altin 950 dalga 6,6,6,6,4,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":2.1163}} gecen 15/20 bas_altin 950 dalga 6,6,6,6,4,6,6,6,6,6,6,5,6,6,6,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":1.9302}} gecen 8/10 bas_altin 870 dalga 6,6,6,6,4,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":1.9302}} gecen 14/20 bas_altin 870 dalga 6,6,6,6,4,6,6,6,6,6,6,3,5,6,6,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":1.8372}} gecen 6/10 bas_altin 830 dalga 6,6,6,6,4,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":1.8372}} gecen 13/20 bas_altin 830 dalga 6,6,6,6,4,6,6,6,6,6,6,3,5,6,6,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":1.8837}} gecen 7/10 bas_altin 850 dalga 6,6,6,6,3,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":1.8837}} gecen 12/20 bas_altin 850 dalga 6,6,6,6,3,6,6,6,6,6,6,3,6,6,6,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":1.907}} gecen 7/10 bas_altin 860 dalga 6,5,6,6,4,6,6,6,6,6
+bolum 7 orta {"harita_stage3_donus":{"altin":1.907}} gecen 13/20 bas_altin 860 dalga 6,5,6,6,4,6,6,6,6,6,6,3,6,6,6,6,6,6,6,6
+bolum 7 ONERI {"harita_stage3_donus": {"altin": 1.9302}} orta 14/20 
+bolum 7 usta {"harita_stage3_donus":{"altin":1.9302}} gecen 3/3 bas_altin 1136 dalga 6,6,6
+BITTI

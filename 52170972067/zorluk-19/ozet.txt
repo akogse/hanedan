@@ -1,0 +1,6 @@
+== bolum 19 harita_stage9_donus surum f6585b0 taban 870 carpan 1.0 bant 10-16/20 ek {}
+bolum 19 usta {} gecen 3/3 bas_altin 1390 dalga 10,10,10
+bolum 19 orta {} gecen 6/10 bas_altin 1165 dalga 6,10,4,10,10,10,4,2,10,10
+bolum 19 orta {} gecen 11/20 bas_altin 1165 dalga 6,10,4,10,10,10,4,2,10,4,10,10,10,2,10,10,4,2,10,10
+bolum 19 DEGISIKLIK GEREKMEZ {} orta 11/20 
+BITTI

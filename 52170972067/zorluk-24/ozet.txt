@@ -1,0 +1,6 @@
+== bolum 24 harita_stage12_donus surum f6585b0 taban 880 carpan 1.0 bant 6-12/20 ek {}
+bolum 24 usta {} gecen 3/3 bas_altin 1200 dalga 12,12,12
+bolum 24 orta {} gecen 7/10 bas_altin 1050 dalga 12,12,12,4,12,8,12,12,12,4
+bolum 24 orta {} gecen 10/20 bas_altin 1050 dalga 12,12,12,4,12,8,12,12,12,4,8,12,8,12,12,10,4,4,10,12
+bolum 24 DEGISIKLIK GEREKMEZ {} orta 10/20 
+BITTI

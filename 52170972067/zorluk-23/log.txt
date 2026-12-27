@@ -1,0 +1,6 @@
+== bolum 23 harita_stage11_donus surum f6585b0 taban 910 carpan 1.0 bant 6-12/20 ek {}
+bolum 23 usta {} gecen 3/3 bas_altin 1230 dalga 11,11,11
+bolum 23 orta {} gecen 8/10 bas_altin 1080 dalga 11,3,11,7,11,11,11,11,11,11
+bolum 23 orta {} gecen 13/20 bas_altin 1080 dalga 11,3,11,7,11,11,11,11,11,11,11,11,11,7,3,10,4,11,10,11
+bolum 23 DEGISIKLIK GEREKMEZ {} orta 13/20 BANDIN USTUNDE
+BITTI

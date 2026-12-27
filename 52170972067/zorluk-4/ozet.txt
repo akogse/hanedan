@@ -1,0 +1,6 @@
+== bolum 4 harita_stage2_donus surum f6585b0 taban 320 carpan 1.4375 bant 18-20/20 ek {}
+bolum 4 usta {} gecen 3/3 bas_altin 653 dalga 5,5,5
+bolum 4 orta {} gecen 9/10 bas_altin 460 dalga 5,5,4,5,5,5,5,5,5,5
+bolum 4 orta {} gecen 19/20 bas_altin 460 dalga 5,5,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+bolum 4 DEGISIKLIK GEREKMEZ {} orta 19/20 
+BITTI

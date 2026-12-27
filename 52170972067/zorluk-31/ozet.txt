@@ -1,0 +1,19 @@
+== bolum 31 harita_stage15_donus surum f6585b0 taban 1160 carpan 1.21 bant 6-12/20 ek {}
+bolum 31 usta {} gecen 2/3 bas_altin 1853 dalga 15,10,15
+bolum 31 orta {} gecen 1/10 bas_altin 1703 dalga 14,4,14,12,11,13,14,15,11,4
+bolum 31 orta {} gecen 2/20 bas_altin 1703 dalga 14,4,14,12,11,13,14,15,11,4,11,15,14,4,11,15,12,11,15,11
+bolum 31 orta {"harita_stage15_donus":{"altin":1.2445}} gecen 1/10 bas_altin 1746 dalga 14,4,14,12,11,14,14,15,12,12
+bolum 31 orta {"harita_stage15_donus":{"altin":1.2445}} gecen 2/20 bas_altin 1746 dalga 14,4,14,12,11,14,14,15,12,12,11,15,14,4,10,15,14,12,15,11
+bolum 31 orta {"harita_stage15_donus":{"altin":1.279}} gecen 0/10 bas_altin 1789 dalga 14,4,14,15,11,14,14,15,11,11
+bolum 31 orta {"harita_stage15_donus":{"altin":1.3479}} gecen 1/10 bas_altin 1875 dalga 15,4,13,13,11,14,14,15,11,14
+bolum 31 orta {"harita_stage15_donus":{"altin":1.3479}} gecen 2/20 bas_altin 1875 dalga 15,4,13,13,11,14,14,15,11,14,12,15,14,4,11,15,15,11,15,11
+bolum 31 orta {"harita_stage15_donus":{"altin":1.4859}} gecen 1/10 bas_altin 2047 dalga 14,4,14,12,12,15,14,15,11,14
+bolum 31 orta {"harita_stage15_donus":{"altin":1.4859}} gecen 2/20 bas_altin 2047 dalga 14,4,14,12,12,15,14,15,11,14,12,15,14,4,11,15,14,11,15,12
+bolum 31 orta {"harita_stage15_donus":{"altin":1.7617}} gecen 1/10 bas_altin 2392 dalga 12,4,13,14,12,14,14,15,11,15
+bolum 31 orta {"harita_stage15_donus":{"altin":1.7617}} gecen 3/20 bas_altin 2392 dalga 12,4,13,14,12,14,14,15,11,15,12,15,14,4,11,15,14,11,15,11
+bolum 31 orta {"harita_stage15_donus":{"altin":2.3134}} gecen 1/10 bas_altin 3082 dalga 14,12,12,12,13,14,14,15,12,14
+bolum 31 orta {"harita_stage15_donus":{"altin":2.3134}} gecen 1/20 bas_altin 3082 dalga 14,12,12,12,13,14,14,15,12,14,13,15,14,12,11,15,15,11,15,11
+bolum 31 orta {"harita_stage15_donus":{"altin":2.9945}} gecen 1/10 bas_altin 3933 dalga 15,12,12,13,11,14,14,15,11,14
+bolum 31 orta {"harita_stage15_donus":{"altin":2.9945}} gecen 1/20 bas_altin 3933 dalga 15,12,12,13,11,14,14,15,11,14,12,15,14,13,11,15,14,12,12,11
+bolum 31 BANT BULUNAMADI (carpan 3 siniri)
+BITTI
