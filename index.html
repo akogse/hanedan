@@ -2415,10 +2415,10 @@ function ligCiz(sc, t, v, PW, PH) {
           let f = sc.add.image(CX + dx, UST + 168, "brf_kahraman_yuva");
           (f.setScale((50 * 2 + 8) / 0.743 / f.width), ic.add(f));
         }
-        (yz(CX + dx, UST + 248, ad, z(28, "#e9e1cc", "800"), 0.5, 158), yz(CX + dx, UST + 288, sayiYaz(x.p), z(34, (dx < 0) === on ? "#ffd560" : "#cfc6ae", "900"), 0.5));
+        (yz(CX + dx, UST + 251, ad, z(28, "#e9e1cc", "800"), 0.5, 158), yz(CX + dx, UST + 289, sayiYaz(x.p), z(34, (dx < 0) === on ? "#ffd560" : "#cfc6ae", "900"), 0.5));
       });
       yz(CX, UST + 168, "VS", { ...z(40, "#ff9a7a", "900") }, 0.5);
-      yz(CX, UST + 344, m(on ? "lig.ondesin" : ben.p === v.rakip.p ? "lig.esit" : "lig.geridesin", { n: sayiYaz(Math.abs(v.rakip.p - ben.p) + 1) }), z(26, on ? "#a8e08a" : "#ffb29a", "800"), 0.5, 366);
+      yz(CX, UST + 331, m(on ? "lig.ondesin" : ben.p === v.rakip.p ? "lig.esit" : "lig.geridesin", { n: sayiYaz(Math.abs(v.rakip.p - ben.p) + 1) }), z(26, on ? "#a8e08a" : "#ffb29a", "800"), 0.5, 366);
     } else yz(CX, UST + 220, m("lig.rakipYok"), { ...z(28, "#d9d0b8", "800"), align: "center", wordWrap: { width: 380 } }, 0.5);
     kut(UST + 556, 284);
     let [, el, tas] = ligOdulBul(v.sira);
@@ -3857,8 +3857,8 @@ var zt = {
     ikon_kalkan: "assets/ikon_kalkan.webp?v=55a15741",
     ikon_kilic: "assets/ikon_kilic.webp?v=77d5be60",
     ikon_kilit: "assets/ikon_kilit.webp?v=fb3a4be6",
-    dunya_cag1_genis: "assets/dunya_cag1_genis.webp?v=323989e0",
-    dunya_cag2_genis: "assets/dunya_cag2_genis.webp?v=519dbede",
+    dunya_cag1_genis: "assets/dunya_cag1_genis.webp?v=a520e719",
+    dunya_cag2_genis: "assets/dunya_cag2_genis.webp?v=34123bea",
     dunya_bulut_on_1: "assets/dunya_bulut_on_1.webp?v=51b1c37a",
     dunya_bulut_on_2: "assets/dunya_bulut_on_2.webp?v=ed812306",
     tablo_stage1_donus: "assets/tablo_stage1_donus.webp?v=8d2ccc67",
@@ -7243,8 +7243,8 @@ var zt = {
     zafer: "ses/zafer.mp3?v=0cc81ac6",
   },
   Rt = {
-    dunya_cag1_genis: { video: ["canli/dunya_cag1_genis.mp4?v=e7194050", "canli/dunya_cag1_genis.webm?v=a95fb55f"], mask: "canli/dunya_cag1_genis_maske.png?v=dac0346b" },
-    dunya_cag2_genis: { video: ["canli/dunya_cag2_genis.mp4?v=6dda55a6", "canli/dunya_cag2_genis.webm?v=a3cf3224"], mask: "canli/dunya_cag2_genis_maske.png?v=02fa9502" },
+    dunya_cag1_genis: { video: ["canli/dunya_cag1_genis.mp4?v=e7194050", "canli/dunya_cag1_genis.webm?v=a95fb55f"], mask: "canli/dunya_cag1_genis_maske.png?v=088d4885" },
+    dunya_cag2_genis: { video: ["canli/dunya_cag2_genis.mp4?v=6dda55a6", "canli/dunya_cag2_genis.webm?v=a3cf3224"], mask: "canli/dunya_cag2_genis_maske.png?v=cdc57d5a" },
     harita_stage1_genis: { video: ["canli/harita_stage1_genis.mp4?v=a381984d", "canli/harita_stage1_genis.webm?v=58f37461"] },
     harita_stage2_genis: { video: ["canli/harita_stage2_genis.mp4?v=18bc32f4", "canli/harita_stage2_genis.webm?v=c8b55cd0"] },
     harita_stage3_genis: { video: ["canli/harita_stage3_genis.mp4?v=88275351", "canli/harita_stage3_genis.webm?v=2660d4ff"] },
@@ -22073,7 +22073,8 @@ class _s extends Phaser.Scene {
       if (!M(k)) return null;
       let src = this.textures.get(k).getSourceImage(),
         b = this.add.tileSprite(-Ke, y, at + 40, h, k).setOrigin(0, oy).setDepth(48);
-      b.setTileScale(h / src.height);
+      // doku kenardan kenara sarar: ilk ve son satır birbirine karışıp ince bir çizgi bırakmasın diye iki uçtan birer satır dışarıda kalır
+      b.setTileScale(h / (src.height - 4)).setTilePosition(0, 2);
       b.manzara = !0;
       return b;
     };

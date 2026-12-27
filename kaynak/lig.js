@@ -318,10 +318,10 @@ function ligCiz(sc, t, v, PW, PH) {
           let f = sc.add.image(CX + dx, UST + 168, "brf_kahraman_yuva");
           (f.setScale((50 * 2 + 8) / 0.743 / f.width), ic.add(f));
         }
-        (yz(CX + dx, UST + 248, ad, z(28, "#e9e1cc", "800"), 0.5, 158), yz(CX + dx, UST + 288, sayiYaz(x.p), z(34, (dx < 0) === on ? "#ffd560" : "#cfc6ae", "900"), 0.5));
+        (yz(CX + dx, UST + 251, ad, z(28, "#e9e1cc", "800"), 0.5, 158), yz(CX + dx, UST + 289, sayiYaz(x.p), z(34, (dx < 0) === on ? "#ffd560" : "#cfc6ae", "900"), 0.5));
       });
       yz(CX, UST + 168, "VS", { ...z(40, "#ff9a7a", "900") }, 0.5);
-      yz(CX, UST + 344, m(on ? "lig.ondesin" : ben.p === v.rakip.p ? "lig.esit" : "lig.geridesin", { n: sayiYaz(Math.abs(v.rakip.p - ben.p) + 1) }), z(26, on ? "#a8e08a" : "#ffb29a", "800"), 0.5, 366);
+      yz(CX, UST + 331, m(on ? "lig.ondesin" : ben.p === v.rakip.p ? "lig.esit" : "lig.geridesin", { n: sayiYaz(Math.abs(v.rakip.p - ben.p) + 1) }), z(26, on ? "#a8e08a" : "#ffb29a", "800"), 0.5, 366);
     } else yz(CX, UST + 220, m("lig.rakipYok"), { ...z(28, "#d9d0b8", "800"), align: "center", wordWrap: { width: 380 } }, 0.5);
     kut(UST + 556, 284);
     let [, el, tas] = ligOdulBul(v.sira);

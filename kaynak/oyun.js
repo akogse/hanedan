@@ -18658,7 +18658,8 @@ class _s extends Phaser.Scene {
       if (!M(k)) return null;
       let src = this.textures.get(k).getSourceImage(),
         b = this.add.tileSprite(-Ke, y, at + 40, h, k).setOrigin(0, oy).setDepth(48);
-      b.setTileScale(h / src.height);
+      // doku kenardan kenara sarar: ilk ve son satır birbirine karışıp ince bir çizgi bırakmasın diye iki uçtan birer satır dışarıda kalır
+      b.setTileScale(h / (src.height - 4)).setTilePosition(0, 2);
       b.manzara = !0;
       return b;
     };
