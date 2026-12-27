@@ -131,3 +131,4 @@
 - 27 Dec 21:58 Kullanici 60 gun saklama suresini ONAYLADI. Kural + Lig.temizle yazildi; yeni sunucu/lig.rules KULLANICI TARAFINDAN YENIDEN YAYINLANACAK, sonra sunucu-dene dali.
 - 27 Dec 22:30 Yeni kurallar yayinda, gercek sunucu 38/38. 844te 1-18 goruldu: 1 ve 3. bolumde rotus yol boyasini silmis (duzeltilecek).
 - 27 Dec 23:00 844 ve 1194: 33 haritanin hepsi goruldu, kapi agizlari yakindan goruldu (iyi). Kalan: 24. bolum G1 kahramani orter -> coz kosusu; kahraman yeri h09d h16t h01d; hero run after.
+- 27 Dec 23:10 Sign in with Apple izni acik, profil yenilendi ve Codemagic'e cekildi; APPLE_GIRIS=1. Firebase'de kalan: iOS uygulamasi (com.dynastysiege) kaydi + Apple saglayicisi; hesap silmede izin iptali icin Apple anahtari (.p8, kullanici kendisi girer).

@@ -21,8 +21,8 @@ workflows:
       vars:
         # AdMob uygulama kimligi: simdilik Google'in DENEME kimligi; yayindan once gercegiyle degistirilecek
         ADMOB_APP_ID: ca-app-pub-3940256099942544~1458002511
-        # "1": Apple Developer'da com.dynastysiege icin "Sign in with Apple" acilip profil YENIDEN cekildikten sonra. Once acilirsa imzalama durur.
-        APPLE_GIRIS: "0"
+        # "1": com.dynastysiege icin "Sign in with Apple" acik, profil 27 Ara 2026 yeniden cekildi. "0" girisi pakete koymaz.
+        APPLE_GIRIS: "1"
         # lig, ittifak, bulut kayit (gizli degil: Firebase web kimligi uygulamanin icinde zaten gorunur)
         # HK_FB_ANAHTAR "sentry" degisken grubundan gelir (burada yazilirsa grubu ezer)
         HK_FB_PROJE: hanedan-kusatmasi
