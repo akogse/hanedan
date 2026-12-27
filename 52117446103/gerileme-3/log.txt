@@ -1,0 +1,4 @@
+parca 3 8 41
+KIRMIZI arayuz_mandal: N134: bileşen dışında serbest add.text (Plaka/Kurdele/Dugme/Kutu/Panel/Muhur kullanılır; uçan sayı: UcanSayi) -> bileşen dışı add.text 291 > tavan 265 (yeni yazı bileşenle kurulur)
+KIRMIZI t_anlasilirlik_harita: N153-e/g: haritada kesik düğme, sıradaki bölüm nabzı (ilk kez oynayan) -> sol kenarda kesik düğmeler: [13]
+gerileme: 2 bulgu / 41 kontrol

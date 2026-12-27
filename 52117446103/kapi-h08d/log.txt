@@ -1,0 +1,34 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (174, 318), 'barracks': (183, 176), 'fire': (174, 240), 'frost': (172, 233), 'ballista': (146, 165), 'storm': (183, 362), 'eagle': (176, 346), 'alchemist': (160, 360), 'rune': (177, 273)} -> en genis barracks en yuksek storm
+h08d: cikis 1 ihlal=['agiz', 'figur', 'kale_boy', 'simge_kale', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   667x375 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   844x390 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   844x390 taban_yol: ihlal 7.0 G1 7
+   844x390 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   844x390 figur: ihlal 1 G10 uzerinde
+   844x390 simge_kale: ihlal 63 
+   1050x450 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1050x450 taban_yol: ihlal 5.6 G1 6
+   1050x450 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   1050x450 figur: ihlal 1 G10 uzerinde
+   1050x450 simge_kale: ihlal 193 
+   1194x834 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1194x834 taban_yol: ihlal 6.6 G1 7
+   1194x834 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+h09t: cikis 1 ihlal=['agiz', 'kahraman_yeri', 'kule_hud'] olculemez=[]
+   667x375 kahraman_yeri: ihlal 1 govde kalede %1
+   844x390 kule_hud: ihlal 0.231 G1 HUD %23
+   844x390 kahraman_yeri: ihlal 2 govde kalede %2; halka kalede %1
+   1050x450 agiz: ihlal {'kayma': 0.17, 'dolu': 1.0} 
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %2
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %2
+h09d: cikis 1 ihlal=['agiz', 'figur', 'kahraman', 'kahraman_yeri'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.34, 'dolu': 1.0} 
+   667x375 figur: ihlal 1 yolun ustunde %7
+   667x375 kahraman: ihlal 1 yol ustunde %70
+   844x390 figur: ihlal 2 G4 uzerinde yolun ustunde %10
+   1050x450 agiz: ihlal {'kayma': 0.28, 'dolu': 1.0} 
+   1050x450 figur: ihlal 1 yolun ustunde %5
+   1194x834 agiz: ihlal {'kayma': 0.38, 'dolu': 1.0} 
+   1194x834 kahraman_yeri: ihlal 2 govde kalede %15; halka kalede %56
+harita kapisi: 3 harita, 3 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1
