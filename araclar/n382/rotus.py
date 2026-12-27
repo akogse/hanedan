@@ -39,6 +39,10 @@ for no, (dx, dy) in tasi.items(): dolu |= elips(merkez[no - 1][0] + dx * o, merk
 yolm = np.zeros((H, Wd), np.uint8)
 for P in t['yol']:
     q_ = np.int32([[(X - x0) * zx * o, (Y - y0) * zy * o] for X, Y in P]); cv2.polylines(yolm, [q_], False, 255, int(2 * 62 * zx * o))
+yolk = np.zeros((H, Wd), np.uint8)
+for P in t['yol']:
+    q_ = np.int32([[(X - x0) * zx * o, (Y - y0) * zy * o] for X, Y in P]); cv2.polylines(yolk, [q_], False, 255, int(2 * 50 * zx * o))
+yolk = yumusak(yolk > 0, 2.5)
 yolm = yolm > 0
 ham = ilk.astype(np.uint8); gri = cv2.cvtColor(ham, cv2.COLOR_RGB2GRAY).astype(np.float32)
 for no in tasi:
@@ -62,7 +66,7 @@ for no in tasi:
         assert aday, f'yuva {no}: temiz zemin yok'; _, ox, oy = min(aday)
     src = cv2.remap(ilk, (xx + ox).astype(np.float32), (yy + oy).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     if len(hy): src = src + (np.median(ilk[hy, hx], 0) - np.median(src[hy, hx], 0))
-    a = yumusak(ic, 4); im = im * (1 - a) + np.clip(src, 0, 255) * a
+    a = yumusak(ic, 4) * (1 - yolk); im = im * (1 - a) + np.clip(src, 0, 255) * a      # dolgu yol boyasina gecmez
 for no, (dx, dy) in tasi.items():
     cx, cy = merkez[no - 1]
     a = yumusak(elips(cx, cy + 4 * o, 53, 37) > 0, 2.5)

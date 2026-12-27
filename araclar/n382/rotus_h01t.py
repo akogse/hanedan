@@ -1,3 +1,3 @@
 KEY='stage1_tam'
-# 27 Ara: yuva_coz.py kaydirmalari (kule tepesi ust cubugun, taban yolun disinda)
-TASI_JSON='araclar/n382/tasi_27c_h01t.json'
+# 27 Ara: yuva_coz.py + ikinci ince ayar toplami; 21c oncesi resimden kosulur
+TASI_JSON='araclar/n382/tasi_27d_h01t.json'
