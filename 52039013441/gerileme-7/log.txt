@@ -1,0 +1,16 @@
+parca 7 8 40
+KIRMIZI t_kapi_yol: N179: kapı-yol mesafesi >12 birim, kale yolun ucundan önce durmuş ya da yama geri gelmiş (34 harita x 2 kale görünümü) -> 2_kizilay: kale görünümü yanlış (kale_yan)
+KIRMIZI t_kapi_yol: N179: kapı-yol mesafesi >12 birim, kale yolun ucundan önce durmuş ya da yama geri gelmiş (34 harita x 2 kale görünümü) -> 6_kizilay: kale görünümü yanlış (kale_yan)
+KIRMIZI t_kapi_yol: N179: kapı-yol mesafesi >12 birim, kale yolun ucundan önce durmuş ya da yama geri gelmiş (34 harita x 2 kale görünümü) -> 8_kizilay: kale görünümü yanlış (kale_yan_gece)
+KIRMIZI t_kapi_yol: N179: kapı-yol mesafesi >12 birim, kale yolun ucundan önce durmuş ya da yama geri gelmiş (34 harita x 2 kale görünümü) -> 9_kizilay: kale görünümü yanlış (kale_yan)
+KIRMIZI t_kapi_yol: N179: kapı-yol mesafesi >12 birim, kale yolun ucundan önce durmuş ya da yama geri gelmiş (34 harita x 2 kale görünümü) -> 11_kizilay: kale görünümü yanlış (kale_yan_firtina)
+KIRMIZI t_kapi_yol: N179: kapı-yol mesafesi >12 birim, kale yolun ucundan önce durmuş ya da yama geri gelmiş (34 harita x 2 kale görünümü) -> 14_kizilay: kale görünümü yanlış (kale_yan)
+KIRMIZI t_kapi_yol: N179: kapı-yol mesafesi >12 birim, kale yolun ucundan önce durmuş ya da yama geri gelmiş (34 harita x 2 kale görünümü) -> 16_kizilay: kale görünümü yanlış (kale_yan_firtina)
+KIRMIZI t_kapi_yol: N179: kapı-yol mesafesi >12 birim, kale yolun ucundan önce durmuş ya da yama geri gelmiş (34 harita x 2 kale görünümü) -> 21_kizilay: kale görünümü yanlış (kale_yan_gece)
+KIRMIZI t_kapi_yol: N179: kapı-yol mesafesi >12 birim, kale yolun ucundan önce durmuş ya da yama geri gelmiş (34 harita x 2 kale görünümü) -> 22_kizilay: kale görünümü yanlış (kale_yan)
+KIRMIZI t_kapi_yol: N179: kapı-yol mesafesi >12 birim, kale yolun ucundan önce durmuş ya da yama geri gelmiş (34 harita x 2 kale görünümü) -> 23_kizilay: kale görünümü yanlış (kale_yan_firtina)
+KIRMIZI t_kapi_yol: N179: kapı-yol mesafesi >12 birim, kale yolun ucundan önce durmuş ya da yama geri gelmiş (34 harita x 2 kale görünümü) -> 28_kizilay: kale görünümü yanlış (kale_yan_firtina)
+KIRMIZI t_kapi_yol: N179: kapı-yol mesafesi >12 birim, kale yolun ucundan önce durmuş ya da yama geri gelmiş (34 harita x 2 kale görünümü) -> 31_kizilay: kale görünümü yanlış (kale_yan_gece)
+KIRMIZI t_kapi_yol: N179: kapı-yol mesafesi >12 birim, kale yolun ucundan önce durmuş ya da yama geri gelmiş (34 harita x 2 kale görünümü) -> 32_kizilay: kale görünümü yanlış (kale_yan_firtina)
+KIRMIZI t_kapi_yol: N179: kapı-yol mesafesi >12 birim, kale yolun ucundan önce durmuş ya da yama geri gelmiş (34 harita x 2 kale görünümü) -> 99_kizilay: kale görünümü yanlış (kale_yan)
+gerileme: 14 bulgu / 40 kontrol

@@ -1,0 +1,3 @@
+parca 3 8 41
+KIRMIZI arayuz_mandal: N134: bileşen dışında serbest add.text (Plaka/Kurdele/Dugme/Kutu/Panel/Muhur kullanılır; uçan sayı: UcanSayi) -> bileşen dışı add.text 268 > tavan 265 (yeni yazı bileşenle kurulur)
+gerileme: 1 bulgu / 41 kontrol
