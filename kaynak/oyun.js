@@ -21013,7 +21013,7 @@ class _s extends Phaser.Scene {
             if (!t.active) return;
             let af = this.add.image(0, 0, "bk_afis"),
               o = AW / af.width,
-              ky = af.height * 0.18; // başlar ve bekçinin tacı kesilmeden
+              ky = af.height * 0.06; // başlar ve bekçinin tacı kesilmeden
             (af.setPosition(0, -AH / 2 - ky * o + (af.height * o) / 2).setScale(o).setCrop(0, ky, af.width, AH / o), ac || af.setTint(7368816), cer.addAt(af, cer.list.length - 1));
           };
         t.add(cer);
