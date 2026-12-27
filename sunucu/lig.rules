@@ -7,10 +7,11 @@ service cloud.firestore {
     function hafta() { return int((gun() + 3) / 7); }
     function sira() { return string((gun() + 3) % 7); }
     function satir(y, e) {
-      return y.keys().hasOnly(['a', 'b', 'h', 'w', 'g'])
+      return y.keys().hasOnly(['a', 'b', 'h', 'w', 'g', 't', 'k'])
         && y.a is int && y.a >= 0 && y.a < 1000 && y.b is int && y.b >= 0 && y.b < 1000
         && y.h in ['aldric', 'sarya', 'velmora', 'thorgar']
         && y.w is int && y.w >= 0 && y.w < 100000000
+        && y.t is string && y.t.size() < 200 && y.k is int && y.k >= 0 && y.k < 100000
         && y.g is map
         // yalnız bugünün puanı değişir, yalnız artar, güce göre akla yatkın kalır
         && y.g.diff(e).affectedKeys().hasOnly([sira()])
@@ -27,6 +28,18 @@ service cloud.firestore {
         && request.auth.uid in request.resource.data.u
         && request.resource.data.u.size() <= 60
         && satir(request.resource.data.u[request.auth.uid], resource.data.u.get(request.auth.uid, {'g': {}}).g);
+    }
+    // düello posta kutusu: saldıran yalnız kendi satırını yazar, sahibi okur ve boşaltır
+    match /posta/{uid} {
+      function mektup(y) {
+        return y.keys().hasOnly(['a', 'b', 'h', 'w', 't', 'k', 'y', 'z']) && y.a is int && y.b is int && y.w is int && y.k is int && y.y in [0, 1] && y.z is int
+          && y.h in ['aldric', 'sarya', 'velmora', 'thorgar'] && y.t is string && y.t.size() < 200;
+      }
+      allow get: if giris() && request.auth.uid == uid;
+      allow create: if giris() && request.resource.data.keys().hasOnly(['p']) && request.resource.data.p.keys().hasOnly([request.auth.uid]) && mektup(request.resource.data.p[request.auth.uid]);
+      allow update: if giris() && request.resource.data.keys().hasOnly(['p']) && (
+        (request.auth.uid == uid && request.resource.data.p.size() == 0)
+        || (request.resource.data.p.diff(resource.data.p).affectedKeys().hasOnly([request.auth.uid]) && request.resource.data.p.size() <= 60 && mektup(request.resource.data.p[request.auth.uid])));
     }
     match /kapi/{id} {
       allow get: if giris();

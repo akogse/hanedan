@@ -1,0 +1,408 @@
+// ===== TAHT DÜELLOSU: dört kahramana karşı başka bir oyuncunun dört kahramanı (27 Ara). =====
+// Rakip çevrimiçi değildir: ligdeki satırında duran takım özetiyle (can, güç) kurulur, onu oyun yönetir. Altyapı Bekci sahnesidir.
+var DU_SURE = 75,
+  DU_HAK = 5,
+  DU_CAN = 1.7,
+  DU_YER = { aldric: [1040, 1330], thorgar: [900, 1580], sarya: [640, 1190], velmora: [560, 1470] };
+
+function duelloKayit() {
+  let d = (P().duello ??= { kupa: 0, gun: 0, kul: 0, galip: 0 });
+  if (d.gun !== ligGun()) ((d.gun = ligGun()), (d.kul = 0), (d.liste = null));
+  return d;
+}
+function duelloHak() {
+  return Math.max(0, DU_HAK - duelloKayit().kul);
+}
+// takım özeti: ligdeki satıra yazılır; "aldric:416,100|sarya:..." (can, güç x100)
+function takimOzet() {
+  return BK_SIRA.filter(kahramanAcik)
+    .map((id) => {
+      let c = heroCarpan(id),
+        g = (1 + (Ne(P().heroXp[id] ?? 0) - 1) * 0.06) * (1 + (tac("kahraman") * TAC.kahraman.adim) / 100);
+      return id + ":" + Math.round(he[id].hp * g * c.can * 1.6) + "," + Math.round(g * c.guc * 100);
+    })
+    .join("|");
+}
+function takimAc(s) {
+  let o = {};
+  for (let p of String(s ?? "").split("|")) {
+    let [id, v] = p.split(":"),
+      [c, g] = (v ?? "").split(",").map(Number);
+    if (he[id] && c > 0 && g > 0) o[id] = { can: Math.min(c, 5e6), guc: Math.min(g / 100, 5e4) };
+  }
+  return o;
+}
+// ligde yeterli oyuncu yokken karşına Taht Muhafızları çıkar: gerçek oyuncu gibi gösterilmez, adı bellidir
+function duelloMuhafiz(i) {
+  let k = [0.7, 0.85, 1][i % 3],
+    t = takimAc(takimOzet());
+  return { muhafiz: i % 3, uid: null, h: BK_SIRA[(ligGun() + i) % 4], w: Math.round(kralGucu().toplam * k), k: Math.max(0, duelloKayit().kupa + [-20, 0, 25][i % 3]), t: Object.entries(t).map(([id, q]) => id + ":" + Math.round(q.can * k) + "," + Math.round(q.guc * k * 100)).join("|") };
+}
+function rakipAd(r) {
+  return r.uid ? ligAd(r) : m("du.muhafiz" + (r.muhafiz ?? 0));
+}
+
+class DuelloKahraman extends BekciKahraman {
+  constructor(s, id, x, y, taraf, veri) {
+    super(s, id, x, y);
+    ((this.taraf = taraf), (this.gunun = !1));
+    if (veri) ((this.guc = veri.guc), (this.carp = { hiz: 1, kritik: 0.05, bekleme: 1, buyuGuc: 1 }), (this.canT = veri.can));
+    this.can = this.canT = Math.round(this.canT * DU_CAN);
+    ((this.yuz = taraf ? -1 : 1), (this.emirT = 0), (this.sersem = 0), (this.dusun = 0.6 + Math.random()), (this.buyuT = 7 + Math.random() * 3));
+    this.isaret?.setTint(taraf ? 16734800 : 9422591);
+    this.br = [s.add.rectangle(0, 0, 126, 18, 1311753).setOrigin(0, 0.5).setStrokeStyle(3, taraf ? 9055782 : 9072444), s.add.rectangle(0, 0, 120, 12, taraf ? 14172722 : 6992200).setOrigin(0, 0.5)];
+  }
+  get menzil() {
+    return this.yakin ? 190 : 780;
+  }
+  git(x, y) {
+    super.git(x, y);
+    this.emirT = 1.1;
+  }
+  hedefSec() {
+    let en = null,
+      d0 = 1 / 0;
+    for (let q of this.s.takim(1 - this.taraf)) {
+      if (!q.sag) continue;
+      let d = Math.hypot(q.x - this.x, (q.y - this.y) * 1.5);
+      if (d < d0) ((d0 = d), (en = q));
+    }
+    ((this.hedef = en), (this.uzak = d0));
+  }
+  darbe(n, vuran) {
+    if (!this.sag || this.s.bitti) return;
+    if (this.s.kal[this.taraf] > 0) n *= 0.45;
+    n = Math.max(1, Math.round(n * (1 - this.def.armor * 0.7)));
+    this.can -= n;
+    this.s.fx.damageNumber(this.x, this.y - 230, n, !1);
+    this.img.setTint(16746632);
+    this.s.time.delayedCall(90, () => this.img.scene && this.img.clearTint());
+    if (this.can > 0) return;
+    ((this.can = 0), (this.sag = !1), (this.kalkT = 0), (this.tek = null));
+    (Ie("ses_kahraman_" + this.id + "_olum", "death", { volume: 0.9 }), this.s.fx.dust(this.x, this.y, !0));
+    if (Q(this.sanat + "_olum")) this.oyna(this.sanat + "_olum", 0.9, !0);
+    else this.img.setVisible(!1);
+    this.s.dustu(this);
+  }
+  update(e) {
+    let s = this.s;
+    if (this.tek) {
+      let t = this.tek,
+        f = et[t.k].frames;
+      ((t.t += e), this.sayfa(t.k), this.img.setFrame(Math.min(f - 1, Math.floor((t.t / t.sure) * f))));
+      if (t.t >= t.sure && !t.tut) this.tek = null;
+    }
+    if (this.sag && s.basladiT <= 0 && !s.bitti) {
+      if (this.buyuT > 0) this.buyuT -= e;
+      if (this.sersem > 0) this.sersem -= e;
+      else {
+        this.hedefSec();
+        let q = this.hedef,
+          emir = Math.hypot(this.hx - this.x, this.hy - this.y) > 10 && this.emirT > 0;
+        if (!emir && this.emirT > 0) this.emirT -= e;
+        // emir yokken hedefe yürür; uzak menzilli, dibine girenden geri çekilir
+        if (!emir && this.emirT <= 0 && q) {
+          let ax = this.x,
+            ay = this.y,
+            yon = Math.sign(q.x - this.x) || 1;
+          if (this.yakin) this.uzak > this.menzil * 0.95 && ((ax = q.x - yon * 135), (ay = q.y + (q.yakin ? 0 : this.id === "thorgar" ? 60 : -40)));
+          else if (this.uzak > this.menzil) ((ax = this.x + (q.x - this.x) * 0.4), (ay = this.y + (q.y - this.y) * 0.4));
+          else if (q.yakin && this.uzak < 270) ((ax = this.x - yon * 240), (ay = this.y + (this.y > 1350 ? -120 : 120)));
+          let p = s.zemin(ax, ay);
+          ((this.hx = p.x), (this.hy = p.y));
+        }
+        let dx = this.hx - this.x,
+          dy = this.hy - this.y,
+          u = Math.hypot(dx, dy);
+        if (u > 10) {
+          let ad = Math.min(u, this.def.speed * (emir ? 3.1 : 2.3) * e),
+            k = this.sanat + "_yuru",
+            dik = Math.abs(dy) > Math.abs(dx) * 1.15 && this.sanat + "_yuru" + (dy > 0 ? "_on" : "_arka");
+          ((this.x += (dx / u) * ad), (this.y += (dy / u) * ad));
+          if (Math.abs(dx) > 4) this.yuz = Math.sign(dx);
+          if (dik && Q(dik)) k = dik;
+          ((this.tek = null), (this.faz += ad / (hi * this.olcek * 1.15)), this.sayfa(k), Se(this.img, k, this.faz));
+        } else if (q) {
+          this.yuz = q.x >= this.x ? 1 : -1;
+          this.vurT -= e;
+          if (this.uzak <= this.menzil * 1.12) {
+            if (this.vurT <= 0) ((this.vurT = this.def.rate / (this.carp.hiz ?? 1)), this.vur());
+            if (!this.tek) {
+              let k = this.sanat + "_saldiri";
+              (this.sayfa(k), Se(this.img, k, (1 - Math.max(0, this.vurT) / this.def.rate + ui) % 1));
+            }
+          }
+        }
+        // rakip takımı oyun yönetir: büyüsünü bekletmeden yapar, işaretten kaçmaya çalışır
+        if (this.taraf && (this.dusun -= e) <= 0) {
+          this.dusun = 0.35 + Math.random() * 0.5;
+          if (this.buyuT <= 0 && Math.random() < 0.55) s.buyu(this);
+        }
+      }
+    } else if (!this.tek && this.sag) {
+      let k = Q(this.sanat + "_bekle") ? this.sanat + "_bekle" : this.sanat + "_yuru";
+      ((this.faz += e / 6), this.sayfa(k), Se(this.img, k, k.endsWith("bekle") ? this.faz : 0));
+    }
+    this.img.setPosition(this.x, this.y).setDepth(this.y);
+    this.golge.setPosition(this.x, this.y).setDepth(-800);
+    this.isaret?.setPosition(this.x, this.y).setDepth(-799).setVisible(this.sag).setAlpha(s.secili === this ? 1 : 0.7).setScale(this.isaretB[0] * (s.secili === this ? 1.2 : 1), this.isaretB[1] * (s.secili === this ? 1.2 : 1));
+    let by = this.y - 262;
+    this.br[0].setPosition(this.x - 63, by).setDepth(2800).setVisible(this.sag);
+    this.br[1].setPosition(this.x - 60, by).setDepth(2801).setVisible(this.sag);
+    this.br[1].width = 120 * Math.max(0, this.can / this.canT);
+  }
+  vur() {
+    let s = this.s,
+      q = this.hedef,
+      kr = Math.random() < (this.id === "sarya" ? 0.25 : 0) + (this.carp.kritik ?? 0),
+      n = mt(this.def.damage) * this.guc * (kr ? 2 : 1);
+    Ie("ses_kahraman_" + this.id + "_saldiri", null, { volume: 0.35, minGapMs: 260, maxLive: 1 });
+    if (this.yakin) return void s.time.delayedCall(140, () => q.sag && Math.hypot(q.x - this.x, q.y - this.y) < 330 && (s.fx.hitSpark(q.x, q.y - 120), q.darbe(n, this)));
+    s.mermi(this.id === "sarya" ? "ok" : "buyu", this.x + this.yuz * 40, this.y - 165, q.x, q.y - 120, 0.3, () => q.darbe(n, this));
+  }
+}
+
+class Duello extends Bekci {
+  constructor() {
+    super("Duello");
+  }
+  get HUD() {
+    return "DuelloHud";
+  }
+  get AFIS() {
+    return M("du_afis") ? "du_afis" : "bk_afis";
+  }
+  get YAZI() {
+    return [m("du.ad"), m("du.alt", { ad: rakipAd(this.data0.rakip) })];
+  }
+  dosyalar() {
+    return super.dosyalar().filter((k) => !k.startsWith("bk_") || ["bk_isaret", "bk_krater", "bk_arena"].includes(k)).concat(Object.keys(zt).filter((k) => k.startsWith("du_")));
+  }
+  takim(t) {
+    return t ? this.rak : this.kahr;
+  }
+  kur() {
+    let kay = duelloKayit();
+    ((kay.kul += 1), j());
+    ((this.sure = DU_SURE), (this.kal = [0, 0]), (this.basladiT = 2.2), (this.t = 0), (this.yuk = 0));
+    this.kameraKur();
+    let ar = M("du_arena") ? "du_arena" : "bk_arena";
+    this.add.image(0, 0, ar).setOrigin(0).setDisplaySize(3072, 2048).setDepth(-2000);
+    this.cukur = ar === "bk_arena";
+    this.kahr = BK_SIRA.filter(kahramanAcik).map((id) => new DuelloKahraman(this, id, ...Object.values(this.zemin(...DU_YER[id])), 0));
+    let rt = takimAc(this.data0.rakip.t);
+    this.rak = BK_SIRA.filter((id) => rt[id]).map((id) => new DuelloKahraman(this, id, ...Object.values(this.zemin(3072 - DU_YER[id][0], DU_YER[id][1])), 1, rt[id]));
+    this.secili = this.kahr[0];
+    this.bas = { x: 1536, y: 1000 };
+    this.girdi();
+    this.basladi = !0;
+    this.scene.launch("DuelloHud");
+    V("bolum_baslangic", { volume: 0.8 });
+  }
+  zemin(x, y) {
+    if (this.cukur) return super.zemin(x, y);
+    let g = this.gorunur;
+    ((x = Phaser.Math.Clamp(x, Math.max(330, g.x0 + 110), Math.min(2740, g.x1 - 110))), (y = Phaser.Math.Clamp(y, 1040, Math.min(1760, g.y1 - 70))));
+    if (x < 1536 + (60 + 182 * 4 - T / 2) / this.kk) y = Math.min(y, Math.max(1240, g.y1 - 250 / this.kk));
+    return { x, y };
+  }
+  oran(t) {
+    let l = this.takim(t);
+    return l.reduce((a, h) => a + Math.max(0, h.can), 0) / Math.max(1, l.reduce((a, h) => a + h.canT, 0));
+  }
+  dustu(h) {
+    if (!this.takim(h.taraf).some((q) => q.sag)) this.bitir(h.taraf === 1);
+    else if (h === this.secili) this.secili = this.kahr.find((q) => q.sag) ?? h;
+  }
+  // büyüler yere işaretle iner: iki taraf da kaçabilir
+  buyu(h) {
+    if (!h.sag || h.buyuT > 0 || this.bitti || this.basladiT > 0 || h.sersem > 0) return;
+    let sp = h.def.spells[0],
+      g = h.guc * (h.carp.buyuGuc ?? 1),
+      kr = this.takim(1 - h.taraf).filter((q) => q.sag);
+    h.buyuT = h.buyuTam = sp.cooldown * 0.4 * (h.carp.bekleme ?? 1);
+    // en kalabalık nokta
+    let hd = kr.map((q) => [q, kr.filter((r) => Math.hypot(r.x - q.x, (r.y - q.y) * 2) < 260).length]).sort((a, b) => b[1] - a[1])[0]?.[0];
+    if (!hd) return;
+    if (Q(h.sanat + "_yetenek")) ((h.yuz = hd.x > h.x ? 1 : -1), h.oyna(h.sanat + "_yetenek", 0.85));
+    Ie("ses_kahraman_" + h.id + "_buyu" + (Jt === "en" ? "_en" : ""), null, { volume: h.taraf ? 0.5 : 0.95, minGapMs: 1200, maxLive: 1, detune: 0 });
+    let isaret = (x, y, rx, s, cb) => {
+      let o = this.uyar("daire", x, y, rx, rx * 0.48, s, cb);
+      o.hedefTaraf = 1 - h.taraf;
+      if (!h.taraf) o.i.setTint(9422591);
+      // rakip kahramanların yarısı kaçmayı dener
+      if (!h.taraf) for (let q of this.rak) if (q.sag && this.icinde(o, q) && Math.random() < 0.5) this.time.delayedCall(320 + Math.random() * 300, () => q.sag && q.git(q.x + (q.x < x ? -1 : 1) * (rx + 90), q.y + (Math.random() - 0.5) * 200));
+      return o;
+    },
+      vur = (o, n) => {
+        for (let q of this.takim(1 - h.taraf)) {
+          if (!q.sag) continue;
+          if (this.icinde(o, q)) q.darbe(n, h);
+          else if (o.kacan?.has(q) && !q.taraf) this.kusursuz(q);
+        }
+      };
+    if (h.id === "aldric") {
+      this.kal[h.taraf] = 5;
+      for (let q of this.takim(h.taraf)) if (q.sag) (this.fx.efx("efx_kraliyet_muhafizi", q.x, q.y, 330, { max: 8 }), this.fx.ring(q.x, q.y, 130, h.taraf ? 14172722 : 13081150, 500, 9));
+    } else if (h.id === "sarya") isaret(hd.x, hd.y, 250, 0.95, (o) => (this.fx.efx("efx_kuzgun_suru", o.x, o.y - 60, 620, { max: 2 }), vur(o, 62 * g)));
+    else if (h.id === "velmora")
+      isaret(hd.x, hd.y, 240, 1.25, (o) => (this.fx.efx("efx_meteor", o.x, o.y, 760, { max: 2 }), this.time.delayedCall(260, () => this.fx.explosion(o.x, o.y, 200)), this.cameras.main.shake(200, 0.007), vur(o, 95 * g)));
+    else
+      isaret(h.x, h.y, 300, 0.6, (o) => {
+        (this.fx.ring(o.x, o.y, 320, 16757575, 500, 12), this.cameras.main.shake(220, 0.008), V("ses_dusman_kemik_dev_saldiri", { volume: 0.8 }), vur(o, 45 * g));
+        for (let q of this.takim(1 - h.taraf)) if (q.sag && this.icinde(o, q)) q.sersem = 1.6;
+      });
+    this.events.emit("buyu", h);
+  }
+  update(_, dms) {
+    if (!this.basladi || this.dur) return;
+    let e = Math.min(0.05, dms / 1000);
+    this.t += e;
+    if (this.basladiT > 0) this.basladiT -= e;
+    else if (!this.bitti && (this.sure -= e) <= 0) ((this.sure = 0), this.bitir(this.oran(0) > this.oran(1)));
+    for (let i of [0, 1]) if (this.kal[i] > 0) this.kal[i] -= e;
+    this.uyariAdim(e);
+    this.mermiAdim(e);
+    let hep = [...this.kahr, ...this.rak];
+    for (let h of hep) h.update(e);
+    // ayakta duran iki kahraman üst üste binmez: aralarında bir gövdelik yer açılır (arena yassı göründüğü için dikey fark iki kat sayılır)
+    for (let i = 0; i < hep.length; i++)
+      for (let k = i + 1; k < hep.length; k++) {
+        let a = hep[i],
+          c = hep[k];
+        if (!a.sag || !c.sag) continue;
+        let dx = c.x - a.x || 0.1,
+          dy = (c.y - a.y) * 2 || (i % 2 ? 1 : -1),
+          u = Math.hypot(dx, dy);
+        if (u >= 170) continue;
+        let it = ((170 - u) / 2) * Math.min(1, e * 7);
+        for (let [q, y] of [[a, -1], [c, 1]]) {
+          let p = this.zemin(q.x + (y * dx * it) / u, q.y + ((y * dy) / 2 / u) * it * 1.6);
+          ((q.x = p.x), (q.y = p.y));
+        }
+      }
+  }
+  bitir(galip) {
+    if (this.bitti) return;
+    this.bitti = !0;
+    (this.uyarilar.forEach((o) => o.i.destroy()), (this.uyarilar = []), (this.surukle = null));
+    let kay = duelloKayit(),
+      r = this.data0.rakip,
+      // kupa: güçlü rakibi yenmek çok, zayıfı yenmek az kazandırır
+      fark = Phaser.Math.Clamp(((r.k ?? 0) - kay.kupa) / 12, -10, 10),
+      dk = galip ? Math.round(20 + fark) : -Math.round(Math.min(kay.kupa, 10 - fark / 2)),
+      od = galip ? { treasure: hzOdul(25), diamonds: kay.galip % 3 === 2 ? 10 : 5 } : { treasure: hzOdul(6), diamonds: 0 };
+    ((kay.kupa = Math.max(0, kay.kupa + dk)), galip && (kay.galip += 1));
+    for (let a in od) P()[a] = (P()[a] ?? 0) + od[a];
+    for (let h of this.kahr) P().heroXp[h.id] = (P().heroXp[h.id] ?? 0) + (galip ? 40 : 15);
+    (r.uid ? (kay.liste = kay.liste?.filter((q) => q.uid !== r.uid)) : (kay.muh = (kay.muh ?? 0) + 1), istat("duello"), j());
+    Lig.duelloYaz(r, galip, dk);
+    for (let h of this.takim(galip ? 0 : 1)) if (h.sag && Q(h.sanat + "_yetenek")) h.oyna(h.sanat + "_yetenek", 1);
+    V(galip ? "zafer" : "boss_uyari", { volume: 0.8 });
+    this.time.delayedCall(1500, () => this.events.emit("sonuc", { galip, dk, od, kupa: kay.kupa, rakip: r }));
+  }
+}
+
+class DuelloHud extends BekciHud {
+  constructor() {
+    super("DuelloHud");
+  }
+  create() {
+    Ge(this);
+    let b = (this.b = this.scene.get("Duello"));
+    this.add.image(0, 0, "vinyet").setOrigin(0).setDisplaySize(T, w).setAlpha(0.5).setDepth(-10);
+    // üstte iki takımın toplam canı karşılıklı, ortada süre
+    let G0 = Math.min(560, T / 2 - 210);
+    ((this.G0 = G0 + 60), (this.cx = T / 2));
+    this.cub = [0, 1].map((t) => {
+      let yon = t ? 1 : -1,
+        c = this.add.container(T / 2 + yon * (G0 / 2 + 105), 62),
+        fr = this.add.image(0, 20, "sv_boss_cerceve").setFlipX(!!t);
+      fr.setScale(G0 / fr.width);
+      let iw = G0 * 0.839,
+        ih = fr.displayHeight * 0.384,
+        x0 = t ? G0 / 2 - G0 * 0.08 : -G0 / 2 + G0 * 0.08,
+        dol = this.add.rectangle(x0, 20, iw, ih, t ? 12986408 : 3049420).setOrigin(t ? 1 : 0, 0.5),
+        ad = sigdir(this.add.text(0, -34, t ? rakipAd(b.data0.rakip) : m("lig.sen"), { ...rolStil("deger_altin"), stroke: "#120a04", strokeThickness: 4 }).setOrigin(0.5), G0 - 60);
+      c.add([this.add.rectangle(x0, 20, iw, ih, 1311753).setOrigin(t ? 1 : 0, 0.5), dol, fr, ad]);
+      return { dol, iw, t };
+    });
+    this.add.nineslice(T / 2, 66, "z_fiyat_plakasi", void 0, 180, 70, 40, 40, 28, 28);
+    this.sureT = this.add.text(T / 2, 66, "", { ...rolStil("deger_altin"), fontSize: "46px", stroke: "#120a04", strokeThickness: 5 }).setOrigin(0.5);
+    hs(this, T - 76, 80, 112, "ikon_duraklat", () => this.duraklat());
+    this.yuvaKur();
+    b.hudUstu = (e) => {
+      let p = this.cameras.main.getWorldPoint(e.x, e.y);
+      return (p.y > w - 225 && p.x < 20 + 182 * b.kahr.length) || (p.y < 160 && p.x > T - 180);
+    };
+    b.events.once("sonuc", (s) => this.sonuc(s));
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => b.events.off("sonuc"));
+    this.duyur(m("du.basla", { ad: rakipAd(b.data0.rakip) }), 1700);
+  }
+  update(_, d) {
+    let b = this.b;
+    if (!b?.basladi) return;
+    for (let c of this.cub) c.dol.width += (c.iw * b.oran(c.t) - c.dol.width) * Math.min(1, d / 140);
+    this.sureYaz(b.sure);
+    this.yuvaAdim();
+  }
+  sonuc(s) {
+    this.dy?.destroy();
+    let hak = duelloHak(),
+      PH = 640,
+      c = this.pencere(m(s.galip ? "du.galip" : "du.maglup"), 1000, PH),
+      y = (t, yy, st) => c.add(sigdir(this.add.text(0, yy, t, st).setOrigin(0.5), 860));
+    let am = s.galip ? "du_zafer" : "du_yenilgi";
+    if (M(am)) c.add(wt(this.add.image(0, -165, am), 190));
+    y(rakipAd(s.rakip), -46, z(38, "#e9e1cc", "900"));
+    y(m("du.kupa", { n: s.kupa }) + (s.dk ? "  (" + (s.dk > 0 ? "+" : "−") + Math.abs(s.dk) + ")" : ""), 12, z(42, s.galip ? "#a8e08a" : "#ffb29a", "900"));
+    let par = [["ikon_hazine", s.od.treasure], ["ikon_elmas", s.od.diamonds]].filter(([, n]) => n > 0);
+    par.forEach(([i, n], k) => {
+      let x = (k - (par.length - 1) / 2) * 250;
+      c.add([wt(C(this, x - 46, 90, i, 1).setOrigin(0.5), 66), this.add.text(x, 90, "+" + sayiYaz(n), z(36, "#ffd27a", "900")).setOrigin(0, 0.5)]);
+    });
+    c.add([F(this, hak ? -215 : 0, 218, 380, 92, m("end.map"), () => this.b.scene.start("Map"), hak ? "stone" : "gold", { size: 32 })]);
+    if (hak) c.add(F(this, 215, 218, 400, 92, m("du.yeni", { n: hak }), () => this.b.scene.start("Map", { duello: !0 }), "gold", { size: 32 }));
+    (c.setScale(0.9).setAlpha(0), this.tweens.add({ targets: c, scale: Math.min(1, (T - 60) / 1040), alpha: 1, duration: 260, ease: "Back.Out" }));
+    s.galip && odulSesi(this);
+  }
+}
+// Etkinlikler > Düello: üç rakip kartı, kupa ve kalan hak; saldırıya uğradıysan intikam kartı başa geçer
+function duelloSayfa(sc, t, PW, PH) {
+  let kay = duelloKayit(),
+    hak = duelloHak(),
+    ic = sc.add.container(0, 0),
+    KW = 500,
+    KH = 520;
+  t.add(ic);
+  t.add(sigdir(sc.add.text(0, -PH / 2 + 196, m("du.kupa", { n: kay.kupa }) + "   ·   " + m("du.hak", { n: hak }), z(36, "#ffcf7a", "900")).setOrigin(0.5), PW - 300));
+  let ciz = (l) => {
+    ic.removeAll(!0);
+    l.forEach((r, i) => {
+      let c = sc.add.container((i - 1) * (KW + 24), 66);
+      ic.add(c);
+      c.add(us(sc, KW, KH));
+      c.add(Ae(sc, 0, -KH / 2 + 134, 72, "kahraman_" + r.h + "_portre", he[r.h]?.color ?? 5260872));
+      if (M("brf_kahraman_yuva")) {
+        let f = sc.add.image(0, -KH / 2 + 134, "brf_kahraman_yuva");
+        c.add(f.setScale((72 * 2 + 8) / 0.743 / f.width));
+      }
+      if (r.int) c.add(sc.add.text(0, -KH / 2 + 48, G(m("du.intikam")), z(28, "#ff9a7a", "900")).setOrigin(0.5));
+      c.add(sigdir(sc.add.text(0, -KH / 2 + 250, rakipAd(r), { ...z(38, "#f4dc90", "900") }).setOrigin(0.5), KW - 110));
+      c.add(sc.add.text(0, -KH / 2 + 300, m("du.guc", { n: sayiYaz(r.w) }), z(31, "#e9e1cc", "800")).setOrigin(0.5));
+      c.add(sc.add.text(0, -KH / 2 + 342, m("du.kupa", { n: r.k ?? 0 }), z(31, "#e9e1cc", "800")).setOrigin(0.5));
+      c.add(F(sc, 0, KH / 2 - 98, 330, 88, m("du.saldir"), () => (hak ? (V("ui_tik"), r.int && ((kay.intikam = kay.intikam.filter((q) => q.uid !== r.uid)), j()), sc.closeModal(), sc.scene.start("Duello", { rakip: r })) : sc.toast(m("du.yarin"))), hak ? "gold" : "stone", { size: 34 }));
+    });
+  };
+  let doldur = (l) => {
+    let bas = (kay.intikam ?? []).slice(0, 1).map((x) => ({ ...x, int: !0 })),
+      o = [...bas, ...l.filter((x) => !bas.some((q) => q.uid === x.uid))].slice(0, 3);
+    for (let i = 0; o.length < 3; i++) o.push(duelloMuhafiz((kay.muh ?? 0) + i));
+    return o;
+  };
+  if (!Lig.acik()) return void ciz(doldur([]));
+  Lig.rakipler().then(
+    (l) => t.active && ciz(doldur(l ?? [])),
+    () => t.active && ciz(doldur([])),
+  );
+}

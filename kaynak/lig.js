@@ -63,7 +63,7 @@ var Lig = (() => {
   let belge = (d) => (d ? ac({ mapValue: { fields: d.fields ?? {} } }) : null),
     satir = () => {
       let l = durum();
-      return { a: l.a, b: l.b, h: P().hero, w: kralGucu().toplam, g: l.g };
+      return { a: l.a, b: l.b, h: P().hero, w: kralGucu().toplam, g: l.g, t: takimOzet(), k: duelloKayit().kupa };
     },
     yazSatir = async (id) => ist("PATCH", "lig/" + id + "?updateMask.fieldPaths=" + encodeURIComponent("u.`" + (await anahtar()).uid + "`"), { fields: { u: { mapValue: { fields: { [(await anahtar()).uid]: sar(satir()) } } } } });
   // güç kuşağı yalnız en alt ligde ayrılır; üst ligleri yükselme zaten eşitler
@@ -164,7 +164,55 @@ var Lig = (() => {
     ((l.sonGun = 0), (l.sonId = null), (onbellek = null), j());
     return s;
   }
-  return { acik, bugun, hesap, puanYaz, gonder };
+  // ----- düello: rakip listesi ligdeki satırlardan gelir (ek okuma yok); sonuç rakibin posta kutusuna yazılır -----
+  async function rakipler() {
+    let kay = duelloKayit();
+    if (!acik()) return null;
+    await gonder();
+    let id = await katil(),
+      ben = (await anahtar()).uid,
+      d = (await tablo(id)).filter((x) => x.uid !== ben && x.t);
+    if (!kay.liste) {
+      let gu = kralGucu().toplam;
+      kay.liste = d
+        .sort((x, y) => Math.abs(x.w - gu) - Math.abs(y.w - gu))
+        .slice(0, 9)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3)
+        .map((x) => ({ uid: x.uid }));
+      j();
+    }
+    return kay.liste.map((q) => d.find((x) => x.uid === q.uid)).filter(Boolean);
+  }
+  function duelloYaz(r, galip) {
+    if (!acik()) return;
+    kuyruk = kuyruk
+      .then(async () => {
+        await katil();
+        await yazSatir(durum().id);
+        onbellek = null;
+        if (!r.uid) return;
+        let ben = (await anahtar()).uid,
+          { a, b, h, w, t, k } = satir();
+        await ist("PATCH", "posta/" + r.uid + "?updateMask.fieldPaths=" + encodeURIComponent("p.`" + ben + "`"), { fields: { p: { mapValue: { fields: { [ben]: sar({ a, b, h, w, t, k, y: galip ? 1 : 0, z: Math.floor(Date.now() / 1000) }) } } } } });
+      })
+      .catch(() => {});
+  }
+  // bana saldıranlar: kutu okunur, boşaltılır; yenildiysem kupam düşer. İntikam listesi kayıtta durur
+  async function posta() {
+    if (!acik()) return [];
+    let ben = (await anahtar()).uid,
+      p = belge(await ist("GET", "posta/" + ben))?.p ?? {},
+      l = Object.entries(p).map(([uid, x]) => ({ uid, ...x }));
+    if (!l.length) return [];
+    await ist("PATCH", "posta/" + ben, { fields: { p: { mapValue: { fields: {} } } } });
+    let kay = duelloKayit();
+    for (let x of l) if (x.y) kay.kupa = Math.max(0, kay.kupa - 8);
+    kay.intikam = [...l.filter((x) => x.y), ...(kay.intikam ?? []).filter((q) => !l.some((x) => x.uid === q.uid))].slice(0, 6);
+    j();
+    return l;
+  }
+  return { acik, bugun, hesap, puanYaz, gonder, rakipler, duelloYaz, posta };
 })();
 
 // ===== Lig penceresi =====

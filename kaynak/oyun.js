@@ -5743,6 +5743,25 @@ var $t = {
   "lig.gecti": "{ad} seni geçti!",
   "lig.gectiler": "{n} kişi seni geçti!",
   "lig.sampiyon": "Dünün şampiyonu: {ad}",
+  "du.ad": "Taht Düellosu",
+  "du.alt": "Rakibin: {ad}",
+  "du.sekme": "Düello",
+  "du.basla": "{ad} ile düello başlıyor!",
+  "du.galip": "Zafer Senin",
+  "du.maglup": "Düelloyu Kaybettin",
+  "du.kupa": "Kupa: {n}",
+  "du.yeni": "Yeni Rakip · {n}",
+  "du.muhafiz0": "Taht Çırağı",
+  "du.muhafiz1": "Taht Muhafızı",
+  "du.muhafiz2": "Taht Şampiyonu",
+  "du.saldir": "Saldır",
+  "du.guc": "Güç {n}",
+  "du.hak": "Kalan düello: {n}",
+  "du.yarin": "Bugünkü düelloların bitti",
+  "du.intikam": "İntikam",
+  "du.saldirdi": "{ad} sana saldırdı ve kazandı!",
+  "du.savundun": "Takımın {n} saldırıyı püskürttü!",
+  "du.d": "Dört kahramanın, başka bir oyuncunun takımına karşı",
   "bk.ad": "Vorgath, Mührün Bekçisi",
   "bk.kisa": "Vorgath",
   "bk.alt": "Kemik Kral’ın mezarını bin yıldır bekliyor. Karşısına bütün kahramanlarınla çık.",
@@ -7231,6 +7250,25 @@ var Ls = {
   "lig.gecti": "{ad} overtook you!",
   "lig.gectiler": "{n} players overtook you!",
   "lig.sampiyon": "Yesterday’s champion: {ad}",
+  "du.ad": "Throne Duel",
+  "du.alt": "Your rival: {ad}",
+  "du.sekme": "Duel",
+  "du.basla": "The duel with {ad} begins!",
+  "du.galip": "Victory Is Yours",
+  "du.maglup": "You Lost the Duel",
+  "du.kupa": "Trophies: {n}",
+  "du.yeni": "New Rival · {n}",
+  "du.muhafiz0": "Throne Squire",
+  "du.muhafiz1": "Throne Guard",
+  "du.muhafiz2": "Throne Champion",
+  "du.saldir": "Attack",
+  "du.guc": "Power {n}",
+  "du.hak": "Duels left: {n}",
+  "du.yarin": "Your duels for today are done",
+  "du.intikam": "Revenge",
+  "du.saldirdi": "{ad} attacked you and won!",
+  "du.savundun": "Your team fended off {n} attacks!",
+  "du.d": "Your four heroes against another player’s team",
   "bk.ad": "Vorgath, Warden of the Seal",
   "bk.kisa": "Vorgath",
   "bk.alt": "A thousand years he has guarded the Bone King’s tomb. Face him with every hero you have.",
@@ -17363,11 +17401,17 @@ class _s extends Phaser.Scene {
     this.time.delayedCall(this.yeniAcildi ? 1800 : 300, () => this.vakaTomari());
     this.time.delayedCall(this.yeniAcildi ? 4200 : P().yeniVaka ? 3900 : 1200, () => this.rehberKontrol());
     puanSor(this);
+    if (e?.duello) this.time.delayedCall(400, () => this.etkinlikler("duello"));
     // biten günün lig ödülü: başka pencere açık değilken bir kez
     if (Lig.acik()) {
       Lig.gonder();
       this.time.delayedCall(this.yeniAcildi ? 5200 : 2200, async () => {
-        let s = await Lig.hesap().catch(() => null);
+        let s = await Lig.hesap().catch(() => null),
+          sal = await Lig.posta().catch(() => []);
+        if (sal.length && this.sys.isActive()) {
+          let y = sal.filter((x) => x.y);
+          this.toast(y.length ? m("du.saldirdi", { ad: ligAd(y[0]) }) : m("du.savundun", { n: sal.length }));
+        }
         if (!s) return;
         let ac = () => (!this.sys.isActive() ? 0 : this.modal.length || this.rehberAcik ? this.time.delayedCall(700, ac) : (this.plakaYenile?.(), ligSonuc(this, s)));
         ac();
@@ -21094,12 +21138,13 @@ class _s extends Phaser.Scene {
         pan = pe(this, 0, 0, PW, PH, m("etk.baslik"));
       (t.add(pan), t.add(this.add.zone(0, 0, PW, PH).setInteractive()));
       // sekmeler: seçili olan altın ve parlak, öbürü sönük
-      [["sefer", -340], ["bekci", 0], ["mini", 340]].forEach(([k, dx]) => {
+      [["sefer", -510], ["bekci", -170], ["duello", 170], ["mini", 510]].forEach(([k, dx]) => {
         let ak = k === sekme;
-        let d0 = F(this, dx, -PH / 2 + 112, 300, 76, m(k === "bekci" ? "bk.sekme" : "etk.sekme." + k), () => ak || (V("ui_tik"), this.closeModal(), this.etkinlikler(k)), ak ? "gold" : "stone", { size: 30 });
+        let d0 = F(this, dx, -PH / 2 + 112, 300, 76, m(k === "bekci" ? "bk.sekme" : k === "duello" ? "du.sekme" : "etk.sekme." + k), () => ak || (V("ui_tik"), this.closeModal(), this.etkinlikler(k)), ak ? "gold" : "stone", { size: 30 });
         d0.setAlpha(ak ? 1 : 0.62).setScale(ak ? 1.04 : 0.96);
         t.add(d0);
       });
+      if (sekme === "duello") return (duelloSayfa(this, t, PW, PH), [t, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 30), () => this.closeModal())]);
       if (sekme === "bekci") {
         // afiş pencereyi doldurur; altında bugünkü hak ve meydan okuma düğmesi
         let ac = bekciAcik(),
@@ -30976,7 +31021,7 @@ var Cs = new Phaser.Game({
   render: { antialias: !0, roundPixels: !1, mipmapFilter: "LINEAR_MIPMAP_LINEAR", powerPreference: "high-performance" },
   fps: { target: 60, smoothStep: !0 },
   audio: { disableWebAudio: !1 },
-  scene: [ls, Ze, ms, _s, Rs, Os, Ark, Bekci, BekciHud],
+  scene: [ls, Ze, ms, _s, Rs, Os, Ark, Bekci, BekciHud, Duello, DuelloHud],
 });
 Oa(Cs);
 window.__game = Cs;
