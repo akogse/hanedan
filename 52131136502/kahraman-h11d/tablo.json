@@ -1,0 +1,42 @@
+{
+ "h11d": {
+  "durum": "korundu",
+  "x": 1172,
+  "y": 655
+ },
+ "h12d": {
+  "durum": "korundu",
+  "x": 1833,
+  "y": 744
+ },
+ "h12t": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "halka yolda 58",
+    "kule arkasinda %55"
+   ],
+   "1194": [
+    "halka yolda 58",
+    "kule arkasinda %54"
+   ],
+   "667": [
+    "halka yolda 58",
+    "kule arkasinda %54"
+   ],
+   "844": [
+    "halka yolda 58",
+    "kule arkasinda %54"
+   ],
+   "932": [
+    "halka yolda 58",
+    "kule arkasinda %55"
+   ]
+  },
+  "eski_x": 1150,
+  "eski_y": 612,
+  "uzaklik": 120,
+  "x": 1250,
+  "y": 582
+ }
+}

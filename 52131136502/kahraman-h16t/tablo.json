@@ -1,0 +1,37 @@
+{
+ "h16d": {
+  "durum": "korundu",
+  "x": 1382,
+  "y": 535
+ },
+ "h16t": {
+  "durum": "korundu",
+  "x": 1893,
+  "y": 534
+ },
+ "h99t": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "kule arkasinda %16"
+   ],
+   "1194": [
+    "kule arkasinda %15"
+   ],
+   "667": [
+    "kule arkasinda %16"
+   ],
+   "844": [
+    "kule arkasinda %16"
+   ],
+   "932": [
+    "kule arkasinda %16"
+   ]
+  },
+  "eski_x": 1255,
+  "eski_y": 625,
+  "uzaklik": 90,
+  "x": 1359,
+  "y": 637
+ }
+}

@@ -1,0 +1,23 @@
+h14d 844 tamam
+h15t 844 tamam
+h15d 844 HATA Page.evaluate: TypeError: Cannot read properties of null (reading 'sourceSize')
+h15d 844 tamam
+h14d 667 tamam
+h15t 667 tamam
+h15d 667 HATA Page.evaluate: TypeError: Cannot read properties of null (reading 'sourceSize')
+h15d 667 tamam
+h14d 932 tamam
+h15t 932 tamam
+h15d 932 HATA Page.evaluate: TypeError: Cannot read properties of null (reading 'sourceSize')
+h15d 932 tamam
+h14d 1050 tamam
+h15t 1050 tamam
+h15d 1050 HATA Page.evaluate: TypeError: Cannot read properties of null (reading 'sourceSize')
+h15d 1050 tamam
+h14d 1194 tamam
+h15t 1194 tamam
+h15d 1194 HATA Page.evaluate: TypeError: Cannot read properties of null (reading 'sourceSize')
+h15d 1194 tamam
+h14d secildi 1445 653 eski kusur: {'667': ['govde yolda %23'], '844': ['govde yolda %23'], '932': ['govde yolda %23'], '1050': ['govde yolda %23'], '1194': ['govde yolda %23']}
+h15d secildi 1741 447 eski kusur: {'667': ['govde yolda %45'], '844': ['govde yolda %45'], '932': ['govde yolda %45'], '1050': ['govde kalede %1', 'govde yolda %45'], '1194': ['govde kalede %1', 'cubuk kalede %2', 'govde yolda %45']}
+h15t korundu 1967 646  

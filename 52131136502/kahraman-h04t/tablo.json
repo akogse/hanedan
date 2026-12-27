@@ -1,0 +1,42 @@
+{
+ "h04d": {
+  "durum": "korundu",
+  "x": 1885,
+  "y": 455
+ },
+ "h04t": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "halka yolda 65",
+    "govde yolda %12"
+   ],
+   "1194": [
+    "halka yolda 65",
+    "govde yolda %12"
+   ],
+   "667": [
+    "halka yolda 65",
+    "govde yolda %12"
+   ],
+   "844": [
+    "halka yolda 65",
+    "govde yolda %12"
+   ],
+   "932": [
+    "halka yolda 65",
+    "govde yolda %12"
+   ]
+  },
+  "eski_x": 1845,
+  "eski_y": 480,
+  "uzaklik": 108,
+  "x": 1885,
+  "y": 501
+ },
+ "h05t": {
+  "durum": "korundu",
+  "x": 705,
+  "y": 882
+ }
+}

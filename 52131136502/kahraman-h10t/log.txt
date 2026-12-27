@@ -1,0 +1,18 @@
+h10t 844 tamam
+h10d 844 tamam
+h11t 844 tamam
+h10t 667 tamam
+h10d 667 tamam
+h11t 667 tamam
+h10t 932 tamam
+h10d 932 tamam
+h11t 932 tamam
+h10t 1050 tamam
+h10d 1050 tamam
+h11t 1050 tamam
+h10t 1194 tamam
+h10d 1194 tamam
+h11t 1194 tamam
+h10d secildi 1768 674 eski kusur: {'667': ['halka yolda 62'], '844': ['halka yolda 62'], '932': ['halka yolda 62'], '1050': ['halka yolda 62'], '1194': ['halka yolda 62']}
+h10t secildi 1750 573 eski kusur: {'667': ['halka yolda 63'], '844': ['halka yolda 63'], '932': ['halka yolda 63'], '1050': ['halka yolda 63'], '1194': ['halka yolda 63']}
+h11t secildi 1863 586 eski kusur: {'667': ['halka yolda 61'], '844': ['halka yolda 61'], '932': ['halka yolda 61'], '1050': ['halka yolda 61'], '1194': ['halka yolda 61']}

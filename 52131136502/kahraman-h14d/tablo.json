@@ -1,0 +1,60 @@
+{
+ "h14d": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "govde yolda %23"
+   ],
+   "1194": [
+    "govde yolda %23"
+   ],
+   "667": [
+    "govde yolda %23"
+   ],
+   "844": [
+    "govde yolda %23"
+   ],
+   "932": [
+    "govde yolda %23"
+   ]
+  },
+  "eski_x": 1372,
+  "eski_y": 850,
+  "uzaklik": 91,
+  "x": 1445,
+  "y": 653
+ },
+ "h15d": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "govde kalede %1",
+    "govde yolda %45"
+   ],
+   "1194": [
+    "govde kalede %1",
+    "cubuk kalede %2",
+    "govde yolda %45"
+   ],
+   "667": [
+    "govde yolda %45"
+   ],
+   "844": [
+    "govde yolda %45"
+   ],
+   "932": [
+    "govde yolda %45"
+   ]
+  },
+  "eski_x": 1700,
+  "eski_y": 650,
+  "uzaklik": 98,
+  "x": 1741,
+  "y": 447
+ },
+ "h15t": {
+  "durum": "korundu",
+  "x": 1967,
+  "y": 646
+ }
+}

@@ -1,0 +1,18 @@
+h16t 844 tamam
+h16d 844 tamam
+h99t 844 tamam
+h16t 667 tamam
+h16d 667 tamam
+h99t 667 tamam
+h16t 932 tamam
+h16d 932 tamam
+h99t 932 tamam
+h16t 1050 tamam
+h16d 1050 tamam
+h99t 1050 tamam
+h16t 1194 tamam
+h16d 1194 tamam
+h99t 1194 tamam
+h16d korundu 1382 535  
+h16t korundu 1893 534  
+h99t secildi 1359 637 eski kusur: {'667': ['kule arkasinda %16'], '844': ['kule arkasinda %16'], '932': ['kule arkasinda %16'], '1050': ['kule arkasinda %16'], '1194': ['kule arkasinda %15']}

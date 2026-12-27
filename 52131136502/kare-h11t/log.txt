@@ -1,0 +1,15 @@
+acik
+21 stage11_tam G 900 36 []
+23 stage11_donus G 1075 36 []
+22 stage12_tam G 1060 38 []
+24 stage12_donus G 900 42 []
+acik
+21 stage11_tam G 900 40 []
+23 stage11_donus G 1075 41 []
+22 stage12_tam G 1060 39 []
+24 stage12_donus G 900 44 []
+acik
+21 stage11_tam G 900 51 []
+23 stage11_donus G 1075 51 []
+22 stage12_tam G 1060 53 []
+24 stage12_donus G 900 57 []
