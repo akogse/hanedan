@@ -1,0 +1,18 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (177, 338), 'barracks': (184, 180), 'fire': (177, 242), 'frost': (173, 239), 'ballista': (150, 166), 'storm': (191, 364), 'eagle': (177, 334), 'alchemist': (154, 361), 'rune': (178, 274)} -> en genis storm en yuksek storm
+h15d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kahraman_yeri', 'kule_hud', 'simge_kale', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   667x375 taban_yol: ihlal 0.0 G7 0
+   667x375 dusman_boyada: ihlal 0.067 en uzun 232
+   844x390 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   844x390 taban_yol: ihlal 0.0 G7 0
+   844x390 simge_kale: ihlal 2606 
+   1050x450 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1050x450 taban_yol: ihlal 3.8 G7 4
+   1050x450 simge_kale: ihlal 7261 
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %1
+   1050x450 dusman_boyada: ihlal 0.023 en uzun 64
+   1194x834 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1194x834 taban_yol: ihlal 5.1 G7 5
+   1194x834 kule_hud: ihlal 0.015 G2 HUD %1
+   1194x834 dusman_boyada: ihlal 0.056 en uzun 192
+harita kapisi: 1 harita, 1 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

@@ -1,0 +1,33 @@
+== bolum 27 harita_stage13_donus surum e8e9661 taban 950 carpan 1.15 bant 6-12/20 ek {}
+bolum 27 usta {} gecen 3/3 bas_altin 1476 dalga 13,13,13
+bolum 27 orta {} gecen 3/10 bas_altin 1326 dalga 13,3,11,11,13,13,11,10,11,6
+bolum 27 orta {} gecen 4/20 bas_altin 1326 dalga 13,3,11,11,13,13,11,10,11,6,11,11,13,10,11,10,10,11,11,11
+bolum 27 orta {"harita_stage13_donus":{"altin":1.1921}} gecen 3/10 bas_altin 1370 dalga 13,3,11,11,13,13,11,10,11,3
+bolum 27 orta {"harita_stage13_donus":{"altin":1.1921}} gecen 3/20 bas_altin 1370 dalga 13,3,11,10,11,13,11,10,11,3,11,11,13,11,10,10,11,10,11,10
+bolum 27 orta {"harita_stage13_donus":{"altin":1.2342}} gecen 2/10 bas_altin 1414 dalga 13,3,11,10,11,13,11,10,11,3
+bolum 27 orta {"harita_stage13_donus":{"altin":1.2342}} gecen 4/20 bas_altin 1414 dalga 13,3,11,10,11,13,11,10,11,3,11,11,13,11,10,10,11,10,13,11
+bolum 27 orta {"harita_stage13_donus":{"altin":1.3184}} gecen 2/10 bas_altin 1501 dalga 13,3,11,11,11,13,11,10,10,10
+bolum 27 orta {"harita_stage13_donus":{"altin":1.3184}} gecen 3/20 bas_altin 1501 dalga 13,3,11,11,11,13,11,10,10,10,10,11,13,11,11,11,10,11,11,11
+bolum 27 orta {"harita_stage13_donus":{"altin":1.4868}} gecen 2/10 bas_altin 1676 dalga 13,3,11,10,11,13,11,10,10,3
+bolum 27 orta {"harita_stage13_donus":{"altin":1.4868}} gecen 4/20 bas_altin 1676 dalga 13,3,11,10,11,13,11,10,11,3,11,13,13,11,11,11,11,11,11,11
+bolum 27 orta {"harita_stage13_donus":{"altin":1.8237}} gecen 2/10 bas_altin 2027 dalga 13,3,11,11,11,13,11,10,10,10
+bolum 27 orta {"harita_stage13_donus":{"altin":1.8237}} gecen 3/20 bas_altin 2027 dalga 13,3,11,11,11,13,11,10,11,10,11,11,13,10,11,10,11,11,11,10
+bolum 27 orta {"harita_stage13_donus":{"altin":2.4974}} gecen 2/10 bas_altin 2727 dalga 13,10,11,10,11,13,11,10,10,4
+bolum 27 orta {"harita_stage13_donus":{"altin":2.4974}} gecen 3/20 bas_altin 2727 dalga 13,10,11,10,11,13,11,10,10,4,11,11,13,11,10,11,11,11,11,11
+bolum 27 orta {"harita_stage13_donus":{"altin":2.9921}} gecen 3/10 bas_altin 3242 dalga 13,10,10,11,13,13,11,10,10,4
+bolum 27 orta {"harita_stage13_donus":{"altin":2.9921}} gecen 6/20 bas_altin 3242 dalga 13,10,10,11,13,13,11,10,10,4,11,13,13,11,10,11,11,11,13,11
+bolum 27 orta {"harita_stage13_donus":{"altin":2.7395}} gecen 2/10 bas_altin 2979 dalga 13,10,11,11,11,13,11,10,10,4
+bolum 27 orta {"harita_stage13_donus":{"altin":2.7395}} gecen 3/20 bas_altin 2979 dalga 13,10,11,11,11,13,11,10,10,4,10,11,13,11,11,10,11,11,11,11
+bolum 27 orta {"harita_stage13_donus":{"altin":2.8658}} gecen 2/10 bas_altin 3110 dalga 13,10,11,11,11,13,11,10,10,4
+bolum 27 orta {"harita_stage13_donus":{"altin":2.8658}} gecen 3/20 bas_altin 3110 dalga 13,10,11,11,11,13,11,10,10,4,10,11,13,10,11,10,11,11,11,10
+bolum 27 orta {"harita_stage13_donus":{"altin":2.9289}} gecen 3/10 bas_altin 3176 dalga 13,10,11,11,13,13,13,10,10,4
+bolum 27 orta {"harita_stage13_donus":{"altin":2.9289}} gecen 6/20 bas_altin 3176 dalga 13,10,11,11,13,13,13,10,10,4,11,13,13,11,10,11,11,11,11,11
+bolum 27 orta {"harita_stage13_donus":{"altin":2.8974}} gecen 2/10 bas_altin 3143 dalga 13,9,11,11,11,13,11,10,11,4
+bolum 27 orta {"harita_stage13_donus":{"altin":2.8974}} gecen 4/20 bas_altin 3143 dalga 13,11,11,11,11,13,11,10,11,4,11,13,13,10,11,10,11,10,10,11
+bolum 27 orta {"harita_stage13_donus":{"altin":2.9079}} gecen 2/10 bas_altin 3154 dalga 13,9,11,11,11,13,11,10,10,4
+bolum 27 orta {"harita_stage13_donus":{"altin":2.9079}} gecen 5/20 bas_altin 3154 dalga 13,3,11,11,13,13,11,10,11,4,11,11,13,11,11,11,11,10,13,11
+bolum 27 orta {"harita_stage13_donus":{"altin":2.9184}} gecen 2/10 bas_altin 3165 dalga 13,10,11,11,11,13,11,10,10,4
+bolum 27 orta {"harita_stage13_donus":{"altin":2.9184}} gecen 3/20 bas_altin 3165 dalga 13,10,11,11,11,13,11,10,10,4,11,11,13,11,11,11,10,10,11,11
+bolum 27 ONERI {"harita_stage13_donus": {"altin": 2.9289}} orta 6/20 
+bolum 27 usta {"harita_stage13_donus":{"altin":2.9289}} gecen 3/3 bas_altin 3326 dalga 13,13,13
+BITTI

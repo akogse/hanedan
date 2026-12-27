@@ -1,0 +1,33 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (176, 318), 'barracks': (183, 179), 'fire': (174, 235), 'frost': (173, 235), 'ballista': (152, 167), 'storm': (184, 364), 'eagle': (174, 334), 'alchemist': (160, 367), 'rune': (176, 273)} -> en genis storm en yuksek alchemist
+h08d: cikis 1 ihlal=['agiz', 'kale_boy', 'simge_kale', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   667x375 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   844x390 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   844x390 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   844x390 simge_kale: ihlal 74 
+   1050x450 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1050x450 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   1050x450 simge_kale: ihlal 489 
+   1194x834 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1194x834 taban_yol: ihlal 3.3 G1 3
+   1194x834 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+h09t: cikis 1 ihlal=['kahraman_yeri', 'taban_yol'] olculemez=['agiz']
+   667x375 taban_yol: ihlal 0.0 G1 0
+   844x390 agiz: olculemez {'kayma': 0.16, 'dolu': 1.0} sinirda (olcum belirsizligi +-0.08)
+   844x390 taban_yol: ihlal 6.1 G1 6
+   844x390 kahraman_yeri: ihlal 2 govde kalede %1; halka kalede %1
+   1050x450 taban_yol: ihlal 7.7 G1 8
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %2
+   1194x834 taban_yol: ihlal 2.9 G1 3
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %2
+h09d: cikis 1 ihlal=['agiz', 'figur', 'kahraman', 'kahraman_yeri', 'ortme'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.44, 'dolu': 1.0} 
+   844x390 agiz: olculemez {'kayma': 0.06, 'dolu': 0.88} sinirda (olcum belirsizligi +-0.06)
+   844x390 figur: ihlal 1 yolun ustunde %9
+   1050x450 agiz: ihlal {'kayma': 0.31, 'dolu': 1.0} 
+   1050x450 figur: ihlal 1 yolun ustunde %6
+   1050x450 kahraman: ihlal 1 yol ustunde %74
+   1194x834 agiz: ihlal {'kayma': 0.4, 'dolu': 0.95} 
+   1194x834 ortme: ihlal 0.101 G3 %10
+   1194x834 kahraman_yeri: ihlal 2 govde kalede %15; halka kalede %56
+harita kapisi: 3 harita, 3 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1
