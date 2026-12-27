@@ -26370,7 +26370,7 @@ class Rs extends Phaser.Scene {
       L = this.stage.buildSpots,
       ALT = [[0, H - 305 * s, 310 * s], [0, H - 180 * s, 650 * s], [W - 620 * s, H - 185 * s, W]],
       ust = (t) => L.reduce((n, q) => { let x = (q.x - vl) * z; return n + (x - 45 * z < 1690 * s ? Math.max(0, 128 * s - (q.y + 22 - 330 - t) * z) : 0); }, 0),
-      alt = (t) => L.reduce((n, q) => { let x = (q.x - vl) * z, y = (q.y + 22 + 53 - t) * z; return n + (y > H || ALT.some((h) => y > h[1] && x + 60 * z > h[0] && x - 60 * z < h[2]) ? 1 : 0); }, 0),
+      alt = (t) => L.reduce((n, q) => { let x = (q.x - vl) * z, y = (q.y + 22 + 53 - t) * z; return n + (y + 78 * z > H || ALT.some((h) => y > h[1] && x + 60 * z > h[0] && x - 60 * z < h[2]) ? 1 : 0); }, 0),
       k = this.castle,
       kale = (t) => (k ? Math.max(0, (k.y + (1 - k.originY) * k.displayHeight * 0.96 - t) * z - (H - 185 * s)) : 0),
       a0 = alt(t0),

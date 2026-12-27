@@ -361,7 +361,7 @@ function ligSonuc(sc, s) {
       let px = (i - (par.length - 1) / 2) * 260;
       (t.add(wt(C(sc, px, y + 30, ik, 1).setOrigin(0.5), 84)), t.add(sc.add.text(px, y + 100, x, z(32, "#ffd27a", "900")).setOrigin(0.5)));
     });
-    t.add(F(sc, 0, PH / 2 - 100, 360, 92, m("lig.devam"), () => (sc.closeModal(), sc.etkinlikler("bekci")), "gold", { size: 34 }));
+    t.add(F(sc, 0, PH / 2 - 100, 440, 92, m("lig.devam"), () => (sc.closeModal(), sc.etkinlikler("bekci")), "gold", { size: 34 }));
     return [t, ds(sc, ...KapatYer(sc, PW, PH, T / 2, w / 2 + 20), () => sc.closeModal())];
   });
   odulSesi(sc);

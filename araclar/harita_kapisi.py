@@ -370,12 +370,14 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
     else:
         # olcum belirsizligi: yol maskesi kenari +-AGIZ_PX piksel. Deger esigin bu bandinda ise ne yesil ne kirmizi: olculemiyor
         err = AGIZ_PX / wpx; val = dict(kayma=None if kay is None else round(kay, 2), dolu=round(dolu, 2))
+        # bilgi (hukme girmez): kaleyi yola ortalayan dunya kaymasi + yol/agiz genisligi (dunya)
+        if sec.any(): i_ = m_ * float(ts[sec].mean()) / z; val['kale_kay'] = [round(float(i_[0]), 1), round(float(i_[1]), 1)]; val['yol_en'] = round(float(sec.sum()) / z); val['agiz_en'] = round(wpx / z)
         if kay is None or kay > AGIZ_KAYMA + err or dolu < AGIZ_DOLU - 2 * err: R['agiz'] = sonuc('ihlal', val)
         elif kay > AGIZ_KAYMA or dolu < AGIZ_DOLU: R['agiz'] = sonuc('olculemez', val, f'sinirda (olcum belirsizligi +-{err:.2f})')
         else: R['agiz'] = sonuc('gecti', val)
     # kule tabani - yol
     mes_px = cv2.distanceTransform((~yol_taban).astype(np.uint8), cv2.DIST_L2, 5)
-    taban, elips, yok_ = [], [], []
+    taban, elips, yok_, kac = [], [], [], []
     for i, m in enumerate(kuleler):
         ys, xs = np.nonzero(m)
         if len(ys) < 30: q_ = px((I['yuva'][i][0], I['yuva'][i][1])); yok_.append(f'G{i + 1} ekran({q_[0]:.0f},{q_[1]:.0f})'); continue
@@ -383,12 +385,16 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
         x0, x1 = np.percentile(xs[b_], 2), np.percentile(xs[b_], 98); cx, rx = (x0 + x1) / 2, (x1 - x0) / 2; ry = rx * 0.44
         e = np.zeros((H, W), np.uint8); cv2.ellipse(e, (int(round(cx)), int(round(alt - ry))), (max(2, int(round(rx))), max(2, int(round(ry)))), 0, 0, 360, 1, -1)
         elips.append((int(round(cx)), int(round(alt - ry)), int(round(rx)), int(round(ry))))
-        if e.any(): taban.append((float(mes_px[e.astype(bool)].min()) / z, i + 1))
+        if e.any():
+            d_ = float(mes_px[e.astype(bool)].min()) / z; taban.append((d_, i + 1))
+            if d_ < TABAN_PAY:      # bilgi (hukme girmez): yoldan uzaga dogru birim yon
+                gy_, gx_ = np.gradient(cv2.GaussianBlur(mes_px, (0, 0), 6)); k_ = e.astype(bool) & (mes_px < 14 * z); v_ = np.array([gx_[k_].sum(), gy_[k_].sum()]); v_ = v_ / (np.linalg.norm(v_) + 1e-6)
+                kac.append(f'G{i + 1}>{v_[0] * (TABAN_PAY + 3 - d_):.0f},{v_[1] * (TABAN_PAY + 3 - d_):.0f}')
     if not guven: R['taban_yol'] = sonuc('olculemez', None, gv)
     elif len(taban) < n: R['taban_yol'] = sonuc('olculemez', None, f'{n - len(taban)}/{n} kule ekran disinda/cizilmedi: ' + ' '.join(yok_))
     else:
         ihl = [f'G{i} {d:.0f}' for d, i in taban if d < TABAN_PAY]
-        R['taban_yol'] = sonuc('ihlal' if ihl else 'gecti', round(min(taban)[0], 1), ' '.join(ihl))
+        R['taban_yol'] = sonuc('ihlal' if ihl else 'gecti', round(min(taban)[0], 1), ' '.join(ihl + kac))
     # kule ortmesi: her kulenin piksellerinden onundekilerin (daha derin) ve onundeki kalenin kapattigi oran
     def ortme(masks, dr):
         o = []
