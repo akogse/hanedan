@@ -133,6 +133,34 @@ var zt = {
     z_xp_cerceve: "assets/z_xp_cerceve.webp",
     z_fiyat_plakasi: "assets/z_fiyat_plakasi.webp",
     z_isik: "assets/z_isik.webp",
+    bk_afis: "assets/bk_afis.webp",
+    bk_arena: "assets/bk_arena.webp",
+    bk_ates: "assets/bk_ates.webp",
+    bk_diken: "assets/bk_diken.webp",
+    bk_el: "assets/bk_el.webp",
+    bk_govde: "assets/bk_govde.webp",
+    bk_govde_k: "assets/bk_govde_k.webp",
+    bk_isaret: "assets/bk_isaret.webp",
+    bk_kafa: "assets/bk_kafa.webp",
+    bk_kafa_ac: "assets/bk_kafa_ac.webp",
+    bk_kafa_ac_k: "assets/bk_kafa_ac_k.webp",
+    bk_kafa_k: "assets/bk_kafa_k.webp",
+    bk_kalca: "assets/bk_kalca.webp",
+    bk_krater: "assets/bk_krater.webp",
+    bk_madalyon: "assets/bk_madalyon.webp",
+    bk_on: "assets/bk_on.webp",
+    bk_on_u: "assets/bk_on_u.webp",
+    bk_on_u_k: "assets/bk_on_u_k.webp",
+    bk_on_y: "assets/bk_on_y.webp",
+    bk_on_y_k: "assets/bk_on_y_k.webp",
+    bk_serit: "assets/bk_serit.webp",
+    bk_tas: "assets/bk_tas.webp",
+    bk_ust_u: "assets/bk_ust_u.webp",
+    bk_ust_u_k: "assets/bk_ust_u_k.webp",
+    bk_ust_y: "assets/bk_ust_y.webp",
+    bk_ust_y_k: "assets/bk_ust_y_k.webp",
+    bk_yum_u: "assets/bk_yum_u.webp",
+    bk_yum_y: "assets/bk_yum_y.webp",
     z_xp_dolgu: "assets/z_xp_dolgu.webp",
     kh_tam_aldric: "assets/kh_tam_aldric.webp",
     canta_ikon: "assets/canta_ikon.webp",
@@ -5683,6 +5711,28 @@ var $t = {
   "bonus.baslik": "Krallık bonusları",
   "bonus.kapali": "{yer} düştü: bonusu kapalı",
   "map.donus": "Dönüş",
+  "bk.ad": "Vorgath, Mührün Bekçisi",
+  "bk.kisa": "Vorgath",
+  "bk.alt": "Kemik Kral’ın mezarını bin yıldır bekliyor. Dört kahraman birden gerek.",
+  "bk.sev": "{n}. Uyanış",
+  "bk.evre2": "Zırhı kırıldı! Ruh ateşi serbest.",
+  "bk.ogren1": "Kahramanını parmağınla sürükle, kırmızı işaretten kaçır!",
+  "bk.ogren2": "Portreye dokun, kahramanın büyüsünü yap!",
+  "bk.zafer": "Mühür Korundu",
+  "bk.sonuc": "Bekçi Hâlâ Ayakta",
+  "bk.hasar": "Verilen hasar: {n} (%{y})",
+  "bk.rekor": "Rekorun: {n}",
+  "bk.rekorYeni": "Yeni rekor: {n}",
+  "bk.bos": "Sandık için canının %30’unu indir",
+  "bk.sonraki": "Vorgath daha güçlü dönecek: {n}. Uyanış",
+  "bk.ipucu": "Kahramanlarını güçlendir, zırh ve rünlerini tak, yeniden meydan oku",
+  "bk.tekrar": "Tekrar · {n}",
+  "bk.sekme": "Vorgath",
+  "bk.odul": "Canının %30, %60 ve tamamı için üç sandık. Yenersen örs taşı da senin.",
+  "bk.hak": "Bugün kalan giriş: {n}",
+  "bk.yarin": "Yarın yine",
+  "bk.basla": "Meydan oku",
+  "bk.kilit": "16. bölümü geçince uyanır",
   "etk.baslik": "Etkinlikler",
   "etk.alt": "Her biri günde bir kez. Ödüller seferde işe yarar.",
   "etk.ors": "Ataların Örsü",
@@ -7110,6 +7160,28 @@ var Ls = {
   "bonus.baslik": "Kingdom bonuses",
   "bonus.kapali": "{yer} has fallen: its bonus is off",
   "map.donus": "Return",
+  "bk.ad": "Vorgath, Warden of the Seal",
+  "bk.kisa": "Vorgath",
+  "bk.alt": "A thousand years he has guarded the Bone King’s tomb. It takes four heroes.",
+  "bk.sev": "Awakening {n}",
+  "bk.evre2": "His armor is broken! The soul fire is loose.",
+  "bk.ogren1": "Drag your hero with a finger, out of the red mark!",
+  "bk.ogren2": "Tap a portrait to cast that hero’s spell!",
+  "bk.zafer": "The Seal Holds",
+  "bk.sonuc": "The Warden Still Stands",
+  "bk.hasar": "Damage dealt: {n} ({y}%)",
+  "bk.rekor": "Your record: {n}",
+  "bk.rekorYeni": "New record: {n}",
+  "bk.bos": "Take 30% of his health for a chest",
+  "bk.sonraki": "Vorgath will return stronger: Awakening {n}",
+  "bk.ipucu": "Strengthen your heroes, equip armor and runes, challenge him again",
+  "bk.tekrar": "Again · {n}",
+  "bk.sekme": "Vorgath",
+  "bk.odul": "Three chests: at 30%, 60% and all of his health. Defeat him and an anvil stone is yours.",
+  "bk.hak": "Entries left today: {n}",
+  "bk.yarin": "Again tomorrow",
+  "bk.basla": "Challenge",
+  "bk.kilit": "Awakens after stage 16",
   "etk.baslik": "Events",
   "etk.alt": "Each once a day. The rewards help on the campaign.",
   "etk.ors": "Anvil of the Ancestors",
@@ -14141,7 +14213,9 @@ var ORS_KUSURSUZ = 10;
 // dünya haritası genişletilmiş: şablonda (1536x1024) çağ resmi 1180x664; 1. çağ (356,210), 2. çağ (0,210)
 var DUNYA_G = { sw: 1536, sh: 1024, cw: 1180, ch: 664, y: 210, x: [356, 0] },
   // dünya haritası menülerin arasına küçülür (yukarıda gökyüzü, aşağıda bulutlar görünür)
-  DUNYA_OLCEK = 0.88;
+  // resimler ve düğümler 1080 boyuna çizilidir (DH); daha boylu ekranda (katlanır telefonun içi) dünya esnemez, ortalanır ve ekranı dolduracak kadar büyür
+  DH = 1080,
+  DUNYA_OLCEK = 0.88 * Math.max(1, w / 1400);
 // derinlikli harita: ChatGPT şablonunda (1536x1024) oyun alanı 900x506, (318,330) konumunda
 // N260 DENEME bayraklari (varsayilan KAPALI = davranis aynen): ?bplus=0.8 (acilis zoom tabani, zc orani; yuva acikligini banda sigdirir + dalga basi kamera turu),
 // ?c1=1 (ince HUD: ust 70, alt 100). localStorage n260-bplus / n260-c1 ile de verilir. n260-secenek dali, onaysiz.
@@ -17566,9 +17640,9 @@ class _s extends Phaser.Scene {
   dikeyKur() {
     let e = this.world,
       s1 = e.scaleX,
-      h = w * s1;
-    if ((this.zum ?? 1) <= 1.001) return void e.setY(this.dunyaGenis ? (w - w * DUNYA_OLCEK) / 2 + 8 : 0);
-    e.setY(Phaser.Math.Clamp(this.dikeyY ?? e.y, w - h - 20, 20));
+      h = DH * s1;
+    if ((this.zum ?? 1) <= 1.001) return void e.setY(this.dunyaGenis ? (w - DH * DUNYA_OLCEK) / 2 + 8 : (w - DH) / 2);
+    e.setY(Phaser.Math.Clamp(this.dikeyY ?? e.y, Math.min(w - h - 20, (w - h) / 2), Math.max(20, (w - h) / 2)));
     this.dikeyY = e.y;
   }
   maxScroll() {
@@ -17597,8 +17671,12 @@ class _s extends Phaser.Scene {
       sut = [0, 1, 2].map((i) => sutunY(i) - 104 * SUTUN_K),
       ortulu = (q, c) => q.x - c + hw > sx0 && q.x - c - mr < at && sut.some((y) => q.y + mr * 1.5 > y && q.y - mr < y + 262),
       // önce madalyon (ağırlık 10), sonra yıldız şeridi kesilmesin; sıkışık bölgede ikisi birden olmuyorsa madalyon tam kalır
-      kesik = (c) => xs.reduce((n, q) => n + (q.x - c - mr < 0 && q.x - c + mr > 0 ? 10 : 0) + (q.x - c - hw < 0 && q.x - c + hw > 0 ? 1 : 0) + (ortulu(q, c) ? 4 : 0), 0),
-      aday = [sc];
+      kesik = (c) => xs.reduce((n, q) => n + (q.x - c - mr < 0 && q.x - c + mr > 0 ? 10 : 0) + (q.x - c - hw < 0 && q.x - c + hw > 0 ? 1 : 0) + (ortulu(q, c) ? 4 : 0), kilitYari(c)),
+      // 3. çağ kilidi: yarısı levhanın altında durmaz, ya bütün görünür ya ekranın dışındadır
+      kx = (ys - 150) * k - Ke,
+      kl = 175 * k,
+      kilitYari = (c) => (kx - c + kl > sx0 && kx - c - kl < at ? 3 : 0),
+      aday = [sc, kx + kl - sx0 + 6, kx - kl - at - 4];
     for (let { x } of xs) aday.push(x - hw - sol, x + hw + 4, x - mr - 8, x + mr + 4, x + hw - sx0 + 6); // kesik düğümü tam göster ya da tam sakla
     let en = sc,
       ek = kesik(sc);
@@ -17717,7 +17795,7 @@ class _s extends Phaser.Scene {
     for (let n = 0; n < 2; n++) {
       let o = "harita_cag" + (n + 1);
       if (M(o)) {
-        let l = this.add.image(n * (le - DIKIS), 0, o).setOrigin(0).setDisplaySize(le, w);
+        let l = this.add.image(n * (le - DIKIS), 0, o).setOrigin(0).setDisplaySize(le, DH);
         if (n === 1) {
           // sol kenardaki DIKIS genişliği, artan saydamlıkta ince dilimlerle karışır
           let d = l.width,
@@ -17728,7 +17806,7 @@ class _s extends Phaser.Scene {
             let _ = this.add
               .image(n * (le - DIKIS), 0, o)
               .setOrigin(0)
-              .setDisplaySize(le, w)
+              .setDisplaySize(le, DH)
               .setCrop((h * f) / u, 0, h / u + 1, l.height)
               .setAlpha((f + 0.5) / u);
             e.add(_);
@@ -17762,8 +17840,8 @@ class _s extends Phaser.Scene {
     // haritanın sağ ucu: sisli karanlığa kararır (3. çağ henüz yok)
     let kz = this.add.graphics();
     // genişletilmiş haritada sağ uçta karanlık bir perde yerine bilinmeyen kararmış topraklar görünür; yalnız uçta hafif koyulaşır
-    if (this.dunyaGenis) (kz.fillGradientStyle(527380, 527380, 527380, 527380, 0, 0.75, 0, 0.75), kz.fillRect(ys + 160, -400, 460, w + 800), e.add(kz));
-    else (kz.fillGradientStyle(527380, 527380, 527380, 527380, 0, 0.97, 0, 0.97), kz.fillRect(ys - 260, 0, 270, w), kz.fillStyle(527380, 0.97), kz.fillRect(ys + 9, 0, 340, w), e.add(kz));
+    if (this.dunyaGenis) (kz.fillGradientStyle(527380, 527380, 527380, 527380, 0, 0.75, 0, 0.75), kz.fillRect(ys + 160, -400, 460, DH + 800), e.add(kz));
+    else (kz.fillGradientStyle(527380, 527380, 527380, 527380, 0, 0.97, 0, 0.97), kz.fillRect(ys - 260, 0, 270, DH), kz.fillStyle(527380, 0.97), kz.fillRect(ys + 9, 0, 340, DH), e.add(kz));
     // 3. çağ: kararmış topraklar kilit mührüyle durur; dokununca ilerleme şartı söylenir ("yakında" denmez)
     let r = this.add.container(ys - 150, 215),
       gl = this.add.graphics();
@@ -17857,15 +17935,15 @@ class _s extends Phaser.Scene {
     t.add(i);
     let r = this.add.graphics();
     (r.fillGradientStyle(1709586, 1709586, 1709586, 1709586, 0, 0.72, 0, 0.72),
-      r.fillRect(s - 420, 0, 420, w),
+      r.fillRect(s - 420, 0, 420, DH),
       r.fillGradientStyle(1709586, 1709586, 1709586, 1709586, 0.72, 0.45, 0.72, 0.45),
-      r.fillRect(s, 0, 120, w),
+      r.fillRect(s, 0, 120, DH),
       r.fillStyle(1709586, 0.45),
-      r.fillRect(s + 120, 0, le, w),
+      r.fillRect(s + 120, 0, le, DH),
       i.add(r));
     for (let f = 0; f < 34; f++) {
       let _ = s - 60 + a() * (le + 60),
-        g = a() * w,
+        g = a() * DH,
         p = this.add
           .image(_, g, "duman")
           .setTint(12103844)
@@ -17882,7 +17960,7 @@ class _s extends Phaser.Scene {
         }));
     }
     let n = s + le / 2,
-      o = w / 2,
+      o = DH / 2,
       l = this.add.graphics();
     (l.fillStyle(1840142, 0.86),
       l.fillRoundedRect(n - 360, o - 110, 720, 220, 18),
@@ -18236,7 +18314,7 @@ class _s extends Phaser.Scene {
     if (!this.dunyaGenis) return;
     let S = DUNYA_OLCEK,
       e = this.world;
-    e.setScale(S).setY((w - w * S) / 2 + 8);
+    e.setScale(S).setY((w - DH * S) / 2 + 8);
     // kenar bulutları: ince bir şerit halinde (oyun alanını kapatmaz), yatayda döşenir ve süzülür
     let bulut = (k, y, oy, h) => {
       if (!M(k)) return null;
@@ -20905,12 +20983,33 @@ class _s extends Phaser.Scene {
         pan = pe(this, 0, 0, PW, PH, m("etk.baslik"));
       (t.add(pan), t.add(this.add.zone(0, 0, PW, PH).setInteractive()));
       // sekmeler: seçili olan altın ve parlak, öbürü sönük
-      [["sefer", -170], ["mini", 170]].forEach(([k, dx]) => {
+      [["sefer", -340], ["bekci", 0], ["mini", 340]].forEach(([k, dx]) => {
         let ak = k === sekme;
-        let d0 = F(this, dx, -PH / 2 + 112, 300, 76, m("etk.sekme." + k), () => ak || (V("ui_tik"), this.closeModal(), this.etkinlikler(k)), ak ? "gold" : "stone", { size: 30 });
+        let d0 = F(this, dx, -PH / 2 + 112, 300, 76, m(k === "bekci" ? "bk.sekme" : "etk.sekme." + k), () => ak || (V("ui_tik"), this.closeModal(), this.etkinlikler(k)), ak ? "gold" : "stone", { size: 30 });
         d0.setAlpha(ak ? 1 : 0.62).setScale(ak ? 1.04 : 0.96);
         t.add(d0);
       });
+      if (sekme === "bekci") {
+        // afiş pencereyi doldurur; altında bugünkü hak ve meydan okuma düğmesi
+        let ac = bekciAcik(),
+          hk = ac ? bekciHak() : 0,
+          AW = PW - 190,
+          AH = 440,
+          afY = -40,
+          kur = () => {
+            if (!t.active) return;
+            let af = this.add.image(0, afY, "bk_afis"),
+              o = AW / af.width,
+              ky = af.height * 0.13; // başlar ve bekçinin tacı kesilmeden
+            (af.setScale(o).setCrop(0, ky, af.width, AH / o), af.setY(afY - AH / 2 - ky * o + (af.height * o) / 2), ac || af.setTint(7368816), t.addAt(af, 2));
+          };
+        this.textures.exists("bk_afis") ? kur() : sayfaIste(this, ["bk_afis"], kur);
+        t.add([us(this, AW + 24, AH + 24, !1)].map((q) => (q.setPosition(0, afY), q)));
+        t.add(Kutu(this, 0, PH / 2 - 208, m(ac ? "bk.odul" : "bk.kilit"), "aciklama", { kok: [0.5, 0.5], gen: AW - 100 }));
+        t.add(Kutu(this, -300, PH / 2 - 112, ac ? m("bk.hak", { n: hk }) + "   ·   " + m("bk.sev", { n: bekciKayit().sev }) : "", "deger", { kok: [0.5, 0.5] }));
+        t.add(F(this, 420, PH / 2 - 112, 400, 92, m(!ac ? "etk.kilit" : hk ? "bk.basla" : "bk.yarin"), () => (ac && hk ? (V("ui_tik"), this.closeModal(), this.scene.start("Bekci")) : this.toast(m(ac ? "bk.yarin" : "bk.kilit"))), ac && hk ? "gold" : "stone", { size: 34 }));
+        return [t, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 30), () => this.closeModal())];
+      }
       t.add(this.add.text(0, -PH / 2 + 206, m(sekme === "sefer" ? "etk.alt.sefer" : "etk.alt"), { ...z(30, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5));
       let KW = 520, // çerçeve kalınlığı kadar geniş: yazı küçülmeden içinde kalır
         KH = 580,
@@ -30750,13 +30849,15 @@ var Cs = new Phaser.Game({
   render: { antialias: !0, roundPixels: !1, mipmapFilter: "LINEAR_MIPMAP_LINEAR", powerPreference: "high-performance" },
   fps: { target: 60, smoothStep: !0 },
   audio: { disableWebAudio: !1 },
-  scene: [ls, Ze, ms, _s, Rs, Os, Ark],
+  scene: [ls, Ze, ms, _s, Rs, Os, Ark, Bekci, BekciHud],
 });
 Oa(Cs);
 window.__game = Cs;
 Analitik.bagla(Cs);
 // telefon katlandı/açıldı: oyun yeni ekrana göre baştan dizilir; savaştaysa aynı savaşa döner (dalga arasında tam o an, dalga içinde o dalganın başı)
 Ks(() => {
+  // boss savaşı yarıda kalırsa giriş hakkı geri verilir
+  if (Cs.scene.isActive("Bekci") && !Cs.scene.getScene("Bekci").bitti && Cs.scene.getScene("Bekci").basladi) ((bekciKayit().kul = Math.max(0, bekciKayit().kul - 1)), j());
   if (!Cs.scene.isActive("Battle") && !Cs.scene.isPaused("Battle")) return location.reload();
   let b = Cs.scene.getScene("Battle");
   if (b.ended) return void b.events.once(Phaser.Scenes.Events.SHUTDOWN, () => setTimeout(() => location.reload(), 0));

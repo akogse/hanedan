@@ -8,6 +8,8 @@ oyun = open(os.path.join(k, 'oyun.js'), encoding='utf-8').read()
 oyun = open(os.path.join(k, 'analitik.js'), encoding='utf-8').read() + '\n' + oyun
 # gelir kuralları (N142: teklif, son direniş, uzak ayar)
 oyun = open(os.path.join(k, 'gelir.js'), encoding='utf-8').read() + oyun
+# dört kahramanlı boss savaşı (sahne sınıfları oyun kurulmadan önce tanımlı olmalı)
+oyun = open(os.path.join(k, 'boss.js'), encoding='utf-8').read() + '\n' + oyun
 oyun = open(os.path.join(k, 'vakayiname.js'), encoding='utf-8').read() + oyun
 # arayüz bileşenleri; iç yuvalar geçidin okuduğu dosyadan gömülür (tek kaynak)
 import json
