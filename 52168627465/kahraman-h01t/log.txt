@@ -1,0 +1,18 @@
+h01t 844 tamam
+h08t 844 tamam
+h99t 844 tamam
+h01t 667 tamam
+h08t 667 tamam
+h99t 667 tamam
+h01t 932 tamam
+h08t 932 tamam
+h99t 932 tamam
+h01t 1050 tamam
+h08t 1050 tamam
+h99t 1050 tamam
+h01t 1194 tamam
+h08t 1194 tamam
+h99t 1194 tamam
+h01t korundu 1989 1005  
+h08t korundu 1310 512  
+h99t secildi 1328 642 eski kusur: {'844': ['halka kalede %2'], '1050': ['halka kalede %2']}

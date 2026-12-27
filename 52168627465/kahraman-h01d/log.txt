@@ -1,0 +1,18 @@
+h01d 844 tamam
+h03d 844 tamam
+h07d 844 tamam
+h01d 667 tamam
+h03d 667 tamam
+h07d 667 tamam
+h01d 932 tamam
+h03d 932 tamam
+h07d 932 tamam
+h01d 1050 tamam
+h03d 1050 tamam
+h07d 1050 tamam
+h01d 1194 tamam
+h03d 1194 tamam
+h07d 1194 tamam
+h01d korundu 1816 690  
+h03d secildi 1615 538 eski kusur: {'1194': ['halka kalede %1']}
+h07d korundu -197 443  

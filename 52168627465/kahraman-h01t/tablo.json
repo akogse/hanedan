@@ -1,0 +1,28 @@
+{
+ "h01t": {
+  "durum": "korundu",
+  "x": 1989,
+  "y": 1005
+ },
+ "h08t": {
+  "durum": "korundu",
+  "x": 1310,
+  "y": 512
+ },
+ "h99t": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "halka kalede %2"
+   ],
+   "844": [
+    "halka kalede %2"
+   ]
+  },
+  "eski_x": 1339,
+  "eski_y": 642,
+  "uzaklik": 76,
+  "x": 1328,
+  "y": 642
+ }
+}
