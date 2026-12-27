@@ -440,7 +440,7 @@ def _panel_zemini_var():
 
 # N134-2 arayüz takımı: ekranda yazı yalnız kaynak/arayuz.js bileşenleriyle kurulur. Hedef 0; o zamana kadar mandal:
 # sayı artarsa KIRMIZI, azalırsa tavan aynı işlemde indirilir (inmeyen tavan da KIRMIZI).
-ARAYUZ_TAVAN = 265
+ARAYUZ_TAVAN = 264
 
 def bilesen_disi_yazi():
     desen = re.compile(r'\badd\s*\.\s*(?:text|bitmapText)\s*\(|\bmake\s*\.\s*text\s*\(')
@@ -501,7 +501,7 @@ def envanter_durumu():
             'zor': re.findall(r'(?m)^\s+zor: ([\d.]+),', oyun())}
 
 # N385: BILEREK degistirilen varlik -> halefi. Eski adin eksikligi yalniz halefi hala envanterdeyse kabul edilir (5ea0a2a3, N205/N228: stage1_tam yeni resim).
-ENVANTER_YERINE = {'canli/tablo_stage1_tam.mp4': 'canli/tablo_stage1_tam_genis.mp4', 'canli/tablo_stage1_tam_maske.png': 'canli/tablo_stage1_tam_genis_maske.png'}
+ENVANTER_YERINE = {'canli/tablo_stage1_tam.mp4': 'canli/tablo_stage1_tam_genis.mp4', 'canli/tablo_stage1_tam_maske.png': 'canli/tablo_stage1_tam_genis_maske.png', 'assets/hud_kaynak_plakasi.webp': 'assets/hud_kaynak_plakasi_kisa.webp'}
 
 @kontrol('envanter_eksilmez', 'Kural 1/4a: eski sürümde olan efekt, görsel ya da ses yenisinde yok')
 def _():
@@ -1217,7 +1217,7 @@ yok('t3_pencere_golgesi', 'Pencere altında/sağında düz karartma dikdörtgeni
 var('t3_magaza_sekme', 'Mağazada seçili sekme ayırt edilmiyordu', r'b\.setAlpha\(k === sekme \? 1 : 0\.62\)')
 var('t3_konusma_ok', 'Konuşma devam oku metnin son harflerine biniyordu', r'ortaW = Math\.max\(240 \* S, gercekW \+ 140 - 30 \* S\)')
 var('t3_takvim_al', 'Giriş ödülünde "Al" pasif gri düğmeydi', r'm\("takvim\.al"\), \(\) => al\(!1\), "gold"\)')
-var('t3_ayarlar_duzen', 'Ayarlar düğme süsleri birbirine ve pencereye biniyordu', r'PW = 1400,\n        PH = 960')
+var('t3_ayarlar_duzen', 'Ayarlar düğme süsleri birbirine ve pencereye biniyordu', r'PW = 1400,\n        hsp = Lig\.acik\(\),\n        PH = hsp \? 1010 : 960')
 var('t3_etkinlik_dugme', '"Başla/Oyna" düğmeleri kart çerçevesine biniyordu', r'KH / 2 - 124, 320, 84, o\.dugme')
 var('t3_canta_muhur', 'Çantada "yeni" mührü boş kırmızı daireydi', r'bildirimMuhru\(this, S / 2 - 16, -S / 2 \+ 16, 17, "!"\)')
 var('t3_guc_ayrac', 'Seçili unvan plakası üstündeki ayıracı kesiyordu', r'else if \(k !== ui - 1\) e\.add')

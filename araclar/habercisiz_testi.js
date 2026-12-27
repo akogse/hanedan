@@ -17,6 +17,7 @@ function kur(kayit = {}, rastgele = 0.5) {
     Odeme: { uygulama: () => true },
     Math: Object.assign(Object.create(Math), { random: () => rastgele }),
     j: () => {},
+    Hesap: { bagli: () => false, acik: () => false, iste: () => {}, esitle: () => {}, gonder: () => {} },
   };
   c.P = () => kayit;
   c.gunTarih = () => c.gun;

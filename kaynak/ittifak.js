@@ -237,7 +237,7 @@ function ittifakSayfa(sc, t, PW, PH) {
   let ic = sc.add.container(0, 0),
     UST = -PH / 2 + 170,
     yz = (x, y, s, st, ox = 0.5, en) => {
-      let q = sc.add.text(x, y, s, st).setOrigin(ox, 0.5);
+      let q = Yazi(sc, x, y, s, st, 0, ox);
       return (en && sigdir(q, en), ic.add(q), q);
     },
     bekle = () => (ic.removeAll(!0), yz(0, 0, m("lig.bekle"), z(36, "#d9d0b8", "800"))),
@@ -413,7 +413,7 @@ function ittSonuc(sc, s) {
     let PW = 1100,
       PH = 780,
       t = sc.add.container(T / 2, w / 2 + 20),
-      yz = (x, y, a, st, en) => t.add(sigdir(sc.add.text(x, y, a, st).setOrigin(0.5), en ?? PW - 160));
+      yz = (x, y, a, st, en) => t.add(Yazi(sc, x, y, a, st, en ?? PW - 160));
     (t.add(pe(sc, 0, 0, PW, PH, m(s.galip ? "itt.zafer" : "itt.bitti"))), t.add(sc.add.zone(0, 0, PW, PH).setInteractive()));
     t.add(ittArma(sc, -300, -130, s.d.c, 80));
     t.add(s.r ? ittArma(sc, 300, -130, s.r.c, 80) : wt(sc.add.image(300, -130, "ikon_kalkan").setTint(9079434), 150));

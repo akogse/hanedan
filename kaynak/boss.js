@@ -221,9 +221,9 @@ class Bekci extends Phaser.Scene {
     this.tweens.add({ targets: af, scale: af.scale * 1.05, duration: 6000 });
     let g = this.add.graphics();
     (g.fillGradientStyle(0, 0, 0, 0, 0, 0, 0.88, 0.88), g.fillRect(0, H * 0.62, W, H * 0.38), ek.push(g));
-    let ad = this.add.text(W / 2, H - 230 * k, G(this.YAZI[0]), { fontFamily: DD, fontStyle: "900", fontSize: Math.round(76 * k) + "px", color: "#f4dc90", stroke: "#1a1206", strokeThickness: 8 * k }).setOrigin(0.5);
+    let ad = Yazi(this, W / 2, H - 230 * k, G(this.YAZI[0]), { fontFamily: DD, fontStyle: "900", fontSize: Math.round(76 * k) + "px", color: "#f4dc90", stroke: "#1a1206", strokeThickness: 8 * k });
     (ad.width > W * 0.9 && ad.setScale((W * 0.9) / ad.width), ek.push(ad));
-    ek.push(this.add.text(W / 2, H - 164 * k, this.YAZI[1], { ...z(Math.round(34 * k), "#e9e1cc", "800") }).setOrigin(0.5));
+    ek.push(Yazi(this, W / 2, H - 164 * k, this.YAZI[1], { ...z(Math.round(34 * k), "#e9e1cc", "800") }));
     let BW = 820 * k,
       BY = H - 84 * k,
       dl = null;
@@ -747,9 +747,9 @@ class BekciHud extends Phaser.Scene {
     this.iz = this.add.rectangle(x0, yc, iw, ih, 15909238, 0.55).setOrigin(0, 0.5);
     this.dol = this.add.tileSprite(x0, yc, iw, ih, "sv_boss_dolgu").setOrigin(0, 0.5);
     ((this.dol.tileScaleY = ih / 32), (this.iw = iw));
-    let ad = this.add.text(0, -36, G(m("bk.kisa")) + "  ·  " + m("bk.sev", { n: b.sev }), { ...rolStil("deger_altin"), stroke: "#120a04", strokeThickness: 4 }).setOrigin(0.5);
+    let ad = Yazi(this, 0, -36, G(m("bk.kisa")) + "  ·  " + m("bk.sev", { n: b.sev }), { ...rolStil("deger_altin"), stroke: "#120a04", strokeThickness: 4 });
     c.add([this.add.rectangle(x0, yc, iw, ih, 1311753).setOrigin(0, 0.5), this.iz, this.dol, fr, this.add.nineslice(0, -36, "z_fiyat_plakasi", void 0, ad.width + 150, 68, 40, 40, 28, 28), ad]);
-    this.sureT = this.add.text(0, 92, "", { ...rolStil("deger_altin"), fontSize: "44px", stroke: "#120a04", strokeThickness: 5 }).setOrigin(0.5);
+    this.sureT = Yazi(this, 0, 92, "", { ...rolStil("deger_altin"), fontSize: "44px", stroke: "#120a04", strokeThickness: 5 });
     c.add([this.add.nineslice(0, 92, "z_fiyat_plakasi", void 0, 210, 66, 40, 40, 28, 28), this.sureT]);
     hs(this, T - 92, 80, 126, "ikon_duraklat", () => this.duraklat());
     this.yuvaKur();
@@ -767,7 +767,7 @@ class BekciHud extends Phaser.Scene {
   duyur(t, s = 2400) {
     this.dy?.destroy();
     let c = (this.dy = this.add.container(T / 2, w * 0.79)),
-      y = this.add.text(0, 0, t, { ...z(38, "#f4e6c0", "900"), align: "center", wordWrap: { width: this.G0 - 150 } }).setOrigin(0.5);
+      y = Yazi(this, 0, 0, t, { ...z(38, "#f4e6c0", "900"), align: "center", wordWrap: { width: this.G0 - 150 } });
     (c.add([us(this, y.width + 130, y.height + 74), y]), c.setAlpha(0), c.setPosition(this.cx, 214 + (y.height + 74) / 2));
     (this.tweens.add({ targets: c, alpha: 1, duration: 220 }), this.tweens.add({ targets: c, alpha: 0, delay: s, duration: 300, onComplete: () => c.destroy() }));
   }
@@ -812,7 +812,7 @@ class BekciHud extends Phaser.Scene {
       isk.setScale(150 / isk.width);
       let ik = this.add.container(56, -52, [isk, this.add.circle(0, 0, 40, 14200904), this.add.circle(0, 0, 36, 858168), wt(C(this, 0, 0, buyuIkon(h.id, 0, h.def.spells[0].id), 1).setOrigin(0.5), 70)]),
         cd = this.add.graphics(),
-        yaz = this.add.text(0, 0, "", { ...Z(46) }).setOrigin(0.5),
+        yaz = Yazi(this, 0, 0, "", { ...Z(46) }),
         cz = [this.add.rectangle(-60, 90, 120, 16, 1311753).setOrigin(0, 0.5).setStrokeStyle(3, 9072444), this.add.rectangle(-58, 90, 116, 11, 6992200).setOrigin(0, 0.5)],
         zn = this.add.zone(0, 0, 172, 190).setInteractive({ useHandCursor: !0 });
       (zn.on("pointerdown", () => ((b.secili = h), b.buyu(h))), k.add([por, f, ik, cd, yaz, ...cz, zn]));
@@ -840,7 +840,7 @@ class BekciHud extends Phaser.Scene {
     let hak = bekciHak(),
       reklam = !hak && !(bekciKayit().ek > 0),
       c = this.pencere(m(s.yikim ? "bk.zafer" : "bk.sonuc"), 1040, 740),
-      y = (t, yy, st) => c.add(sigdir(this.add.text(0, yy, t, st).setOrigin(0.5), 900));
+      y = (t, yy, st) => c.add(Yazi(this, 0, yy, t, st, 900));
     c.add(wt(this.add.image(0, -205, "bk_madalyon"), 200));
     y(m("bk.hasar", { n: sayiYaz(s.puan) }), -74, z(46, "#f4dc90", "900"));
     y((s.yikim ? m("bk.yikim", { n: s.yikim }) + "  ·  " : "") + m("bk.kalan", { y: Math.floor(s.oran * 100) }), -18, z(32, "#e9e1cc", "800"));
@@ -849,7 +849,7 @@ class BekciHud extends Phaser.Scene {
     for (let t in s.tas) par.push(["tas_" + t, "+" + s.tas[t] + " " + m("pz." + t)]);
     let ks = par.map(([i, t]) => {
         let k = this.add.container(0, 112),
-          tx = this.add.text(0, 0, t, z(38, "#ffd27a", "900")).setOrigin(0, 0.5),
+          tx = Yazi(this, 0, 0, t, z(38, "#ffd27a", "900"), 0, 0),
           v = M(i) ? wt(C(this, 32, 0, i, 1).setOrigin(0.5), 64) : null;
         (v && k.add(v), tx.setX(v ? 74 : 0), k.add(tx), (k.gen = (v ? 74 : 0) + tx.width));
         return k;
@@ -858,7 +858,7 @@ class BekciHud extends Phaser.Scene {
       ol = Math.min(1, 900 / Math.max(1, top)),
       x = (-top * ol) / 2;
     for (let k of ks) (k.setX(x).setScale(ol), (x += (k.gen + 50) * ol), c.add(k));
-    let alt = sigdir(this.add.text(0, 180, m(s.yikim ? "bk.sonraki" : "bk.ipucu", { n: this.b.sev }), z(30, "#e9e1cc", "800")).setOrigin(0.5), 820);
+    let alt = Yazi(this, 0, 180, m(s.yikim ? "bk.sonraki" : "bk.ipucu", { n: this.b.sev }), z(30, "#e9e1cc", "800"), 820);
     c.add(alt);
     // ligdeki yeni yeri: geldiğinde aynı satıra yazılır
     Lig.acik() && Lig.bugun(!0).then((v) => alt.scene && sigdir(alt.setScale(1).setText(m("lig.k" + v.kad) + "  ·  " + m("lig.sira", { n: v.sira, k: v.t.length }) + (this.b.itt ? "  ·  " + m("itt.kazandin", { n: this.b.itt }) : "")).setColor("#ffd560"), 820), () => {});

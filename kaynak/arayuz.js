@@ -120,6 +120,11 @@ function TekSatirEni(sc, t) {
   ham.destroy();
   return en;
 }
+// tek satır yazı: dikeyde ortalı; en verilirse sığana dek küçülür (ox: 0 sol, 0.5 orta, 1 sağ)
+function Yazi(sc, x, y, metin, stil, en, ox = 0.5) {
+  let q = sc.add.text(x, y, metin, stil).setOrigin(ox, 0.5);
+  return en ? sigdir(q, en) : q;
+}
 // içerik kadar görsel kutu: yazı görselin iç yuvasında ortalanır, kutu yazıya göre boyanır (enAz altına inmez).
 // Yükseklik geçidin ölçtüğü mürekkep kutusundan hesaplanır (satır boşluğu yuvaya sayılmaz). (x, y) görselin ortası.
 function Plaka(sc, x, y, gorsel, metin, rol, o = {}) {

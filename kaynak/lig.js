@@ -253,7 +253,7 @@ function ligPanel(sc) {
       PH = 980,
       t = sc.add.container(T / 2, w / 2 + 20);
     (t.add(pe(sc, 0, 0, PW, PH, m("lig.k" + (P().lig?.kad ?? 0)))), t.add(sc.add.zone(0, 0, PW, PH).setInteractive()));
-    let bek = sc.add.text(0, 0, m("lig.bekle"), z(36, "#d9d0b8", "800")).setOrigin(0.5);
+    let bek = Yazi(sc, 0, 0, m("lig.bekle"), z(36, "#d9d0b8", "800"));
     t.add(bek);
     Lig.bugun(!0).then(
       (v) => t.active && (bek.destroy(), ligCiz(sc, t, v, PW, PH)),
@@ -272,7 +272,7 @@ function ligCiz(sc, t, v, PW, PH) {
     sayfa = Math.floor(Math.max(0, v.sira - 1) / KOL),
     ic = sc.add.container(0, 0),
     yz = (x, y, s, st, ox = 0, en) => {
-      let q = sc.add.text(x, y, s, st).setOrigin(ox, 0.5);
+      let q = Yazi(sc, x, y, s, st, 0, ox);
       return (en && sigdir(q, en), ic.add(q), q);
     };
   t.add(ic);
@@ -346,7 +346,7 @@ function ligSonuc(sc, s) {
       t = sc.add.container(T / 2, w / 2 + 20),
       y = -PH / 2 + (arma ? 330 : 160),
       sat = (x, st, ara) => {
-        let q = sigdir(sc.add.text(0, y, x, st).setOrigin(0.5), PW - 140);
+        let q = Yazi(sc, 0, y, x, st, PW - 140);
         (t.add(q), (y += ara));
       };
     (t.add(pe(sc, 0, 0, PW, PH, m("lig.sonucBas"))), t.add(sc.add.zone(0, 0, PW, PH).setInteractive()));
@@ -359,7 +359,7 @@ function ligSonuc(sc, s) {
     (s.elmas && par.push(["ikon_elmas", "+" + s.elmas]), s.tas && par.push(["tas_" + s.tas, "+1 " + m("pz." + s.tas)]));
     par.forEach(([ik, x], i) => {
       let px = (i - (par.length - 1) / 2) * 260;
-      (t.add(wt(C(sc, px, y + 30, ik, 1).setOrigin(0.5), 84)), t.add(sc.add.text(px, y + 100, x, z(32, "#ffd27a", "900")).setOrigin(0.5)));
+      (t.add(wt(C(sc, px, y + 30, ik, 1).setOrigin(0.5), 84)), t.add(Yazi(sc, px, y + 100, x, z(32, "#ffd27a", "900"))));
     });
     t.add(F(sc, 0, PH / 2 - 100, 440, 92, m("lig.devam"), () => (sc.closeModal(), sc.etkinlikler("bekci")), "gold", { size: 34 }));
     return [t, ds(sc, ...KapatYer(sc, PW, PH, T / 2, w / 2 + 20), () => sc.closeModal())];

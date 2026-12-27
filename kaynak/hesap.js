@@ -103,7 +103,7 @@ function hesapZaman(z) {
 function appleDugme(sc, x, y, cb) {
   let c = sc.add.container(x, y),
     g = sc.add.graphics(),
-    t = sc.add.text(0, 0, "\uF8FF " + m("hesap.apple"), { fontFamily: '-apple-system, "SF Pro Text", Helvetica, sans-serif', fontSize: "42px", fontStyle: "600", color: "#000000" }).setOrigin(0.5),
+    t = Yazi(sc, 0, 0, "\uF8FF " + m("hesap.apple"), { fontFamily: '-apple-system, "SF Pro Text", Helvetica, sans-serif', fontSize: "42px", fontStyle: "600", color: "#000000" }),
     W = Math.max(560, t.width + 110);
   (g.fillStyle(16777215), g.fillRoundedRect(-W / 2, -52, W, 104, 22));
   let zn = sc.add.zone(0, 0, W, 112).setInteractive({ useHandCursor: !0 });
@@ -117,7 +117,7 @@ function hesapAc(sc, neden) {
       t = sc.add.container(T / 2, w / 2 + 20),
       ic = sc.add.container(0, 0),
       yz = (y, s, st) => {
-        let q = sc.add.text(0, y, s, { ...st, align: "center", wordWrap: { width: PW - 220 }, lineSpacing: 6 }).setOrigin(0.5);
+        let q = Yazi(sc, 0, y, s, { ...st, align: "center", wordWrap: { width: PW - 220 }, lineSpacing: 6 });
         return (ic.add(q), q);
       },
       is = !1;
@@ -174,13 +174,13 @@ function hesapSec(sc, uz) {
       t = sc.add.container(T / 2, w / 2 + 20),
       sec = !1;
     (t.add(pe(sc, 0, 0, PW, PH, m("hesap.secBas"))), t.add(sc.add.zone(0, 0, PW, PH).setInteractive()));
-    t.add(sigdir(sc.add.text(0, -PH / 2 + 160, m("hesap.secAlt"), z(32, "#d9d0b8", "800")).setOrigin(0.5), PW - 200));
+    t.add(Yazi(sc, 0, -PH / 2 + 160, m("hesap.secAlt"), z(32, "#d9d0b8", "800"), PW - 200));
     [
       ["hesap.telefon", kralGucu().toplam, Hesap.yildizSay(), P().diamonds ?? 0, m("hesap.simdi"), () => Hesap.gonder(uz).then(() => sc.closeModal())],
       ["hesap.bulut", uz.w, uz.y, uz.e, hesapZaman(uz.z), async () => Hesap.uygula(uz)],
     ].forEach(([ad, g, y, e, s, f], i) => {
       let c = sc.add.container((i ? 1 : -1) * 280, 70),
-        yz = (yy, a, st) => c.add(sigdir(sc.add.text(0, yy, a, st).setOrigin(0.5), 420));
+        yz = (yy, a, st) => c.add(Yazi(sc, 0, yy, a, st, 420));
       (t.add(c), c.add(us(sc, 520, 500)));
       (yz(-170, m(ad), z(38, "#f4dc90", "900")), yz(-104, m("du.guc", { n: sayiYaz(g) }), z(34, "#e9e1cc", "800")), yz(-54, m("hesap.yildiz", { n: y }), z(34, "#e9e1cc", "800")), yz(-4, m("hesap.elmas", { n: sayiYaz(e) }), z(34, "#e9e1cc", "800")), yz(50, s, z(28, "#c9c2ae", "800")));
       c.add(F(sc, 0, 150, 360, 88, m("hesap.surdur"), () => {

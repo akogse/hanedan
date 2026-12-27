@@ -12908,7 +12908,7 @@ function us(e, t, s, golge = !0) {
 // Silinen nesne hemen dokunulmaz olur; oyun mantığı beklemez.
 // Ortalanmış, kenarı koyu yazı; genişliğe sığmazsa küçülür. Örs, pazar ve savaş sonu aynı bileşeni kullanır.
 function ortaYazi(sc, kap, x, y, yazi, stil, gen) {
-  let q = sigdir(sc.add.text(x, y, yazi, { stroke: "#05070d", strokeThickness: 5, align: "center", ...stil }).setOrigin(0.5), gen);
+  let q = Yazi(sc, x, y, yazi, { stroke: "#05070d", strokeThickness: 5, align: "center", ...stil }, gen);
   return (kap.add(q), q);
 }
 // Dokunulan küçük mavi bağlantı yazısı (mağaza koşulları, eşya kilidi, olasılıklar): tek bileşen
@@ -17920,7 +17920,7 @@ class _s extends Phaser.Scene {
                 ((t.treasure -= bd), (t.tac = { ...(t.tac ?? {}), [r]: l + 1 }), j(), odulSesi(this), this.plakaYenile?.(), d());
               }, "gold", { size: 34, icon: "ikon_hazine" }),
             );
-          } else h.add(this.add.text(440, 0, m("tac.maks"), z(32, "#f2d98a", "900")).setOrigin(0.5));
+          } else h.add(Yazi(this, 440, 0, m("tac.maks"), z(32, "#f2d98a", "900")));
           n.add(h);
         } else n.add(this.add.text(CX, w - 112, m("tac.sec"), Z(34, "#e9dcc0", 5)).setOrigin(0.5));
         if (tacHarcanan() > 0)
@@ -19243,7 +19243,7 @@ class _s extends Phaser.Scene {
     l.forEach(([k, f, n], i) => {
       let c = this.add.container(x0 + i * ara, y).setDepth(61);
       // ad, düğmenin alt süsüne biner; kalın koyu kenar haritadan ayırır
-      let ad = this.add.text(0, 48, m("rek." + k), { ...z(32, "#ffe6a8", "900"), stroke: "#0a0912", strokeThickness: 9 }).setOrigin(0.5);
+      let ad = Yazi(this, 0, 48, m("rek." + k), { ...z(32, "#ffe6a8", "900"), stroke: "#0a0912", strokeThickness: 9 });
       sigdir(ad, 144);
       c.add([wt(this.add.image(0, 0, "rek_" + k), R), ad]);
       n && c.add(bildirimMuhru(this, 44, -40, 20, n));
@@ -20367,7 +20367,7 @@ class _s extends Phaser.Scene {
         let g = k === "zirh" ? this.add.sprite(0, -70, K[0]) : this.add.image(0, -70, K[1]);
         k === "zirh" && this.anims.exists(K[0]) && g.play(K[0]);
         (g.setScale(Math.min(400 / g.width, 300 / g.height)), c.add(g));
-        c.add(sigdir(this.add.text(0, 118, m("ay." + (k === "zirh" ? "zirh" : "kaleAd")), z(34, "#f4dc90", "900")).setOrigin(0.5), 440));
+        c.add(Yazi(this, 0, 118, m("ay." + (k === "zirh" ? "zirh" : "kaleAd")), z(34, "#f4dc90", "900"), 440));
         let d,
           kur = () => {
             d?.destroy();
@@ -21404,7 +21404,7 @@ class _s extends Phaser.Scene {
           };
         t.add(cer);
         this.textures.exists("bk_afis") ? kur() : sayfaIste(this, ["bk_afis"], kur);
-        t.add(sigdir(this.add.text(0, PH / 2 - 216, ac ? m("bk.gunun", { ad: m(he[bekciGunun()].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0] }) : m("bk.kilit"), z(34, "#f4dc90", "900")).setOrigin(0.5), AW - 40));
+        t.add(Yazi(this, 0, PH / 2 - 216, ac ? m("bk.gunun", { ad: m(he[bekciGunun()].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0] }) : m("bk.kilit"), z(34, "#f4dc90", "900"), AW - 40));
         ac && t.add(sigdir(this.add.text(-AW / 2 + 20, PH / 2 - 118, m("bk.sev", { n: bekciKayit().sev }) + "   ·   " + m("bk.hak", { n: hk }) + (bekciKayit().bugun ? "\n" + m("bk.bugun", { n: sayiYaz(bekciKayit().bugun) }) : ""), { ...z(34, "#ffcf7a", "900"), lineSpacing: 6 }).setOrigin(0, 0.5), Lig.acik() ? 600 : 900));
         // lig: sıram, beni geçenler ve dünün şampiyonu afişin üstünde
         if (ac && Lig.acik()) {
@@ -21415,7 +21415,7 @@ class _s extends Phaser.Scene {
             let ust = v.gecen.length ? m(v.gecen.length === 1 ? "lig.gecti" : "lig.gectiler", { ad: ligAd(v.gecen.at(-1)), n: v.gecen.length }) : v.sampiyon ? m("lig.sampiyon", { ad: ligAd(v.sampiyon) }) : null;
             lb.setLabel?.(m("lig.dugme") + " · " + v.sira + (Jt === "tr" ? "." : ""));
             if (ust) {
-              let y = sigdir(this.add.text(0, 172, ust, { ...z(36, v.gecen.length ? "#ffb29a" : "#ffe39a", "900"), stroke: "#120a04", strokeThickness: 6 }).setOrigin(0.5), AW - 260);
+              let y = Yazi(this, 0, 172, ust, { ...z(36, v.gecen.length ? "#ffb29a" : "#ffe39a", "900"), stroke: "#120a04", strokeThickness: 6 }, AW - 260);
               t.add([this.add.nineslice(0, 172, "z_fiyat_plakasi", void 0, y.displayWidth + 110, 66, 40, 40, 28, 28), y]);
             }
           }, () => {});
