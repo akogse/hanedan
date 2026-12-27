@@ -948,7 +948,8 @@ def b_g1_ilk_savas_oncesi(pg, o):
         # ekran kartsiz makinede (saniyede 10 kareden az) duvar saati cizim hizini olcer: orada acilisin gercekten ilerledigi sure (animasyonlara verilen adimlarin toplami) sayilir
         SAAT = "()=>{const g=window.__game,o=g.scene.getScene('Opening');return g.loop.actualFps<10?(window.__oyunMs||0):performance.now()}"
         t = p2.evaluate(SAAT)
-        if t > 8000: out.append(f'ilk açılışta BAŞLA istemi {t/1000:.1f} sn > 8 sn')
+        yavas = pg.evaluate("()=>window.__game.loop.actualFps<10") if 'pg' in dir() else False  # ekran kartsiz makine: sureler olculemez, telefonda olculur (yapi denetimi g1_acilis_8sn'de)
+        if t > 8000 and not yavas: out.append(f'ilk açılışta BAŞLA istemi {t/1000:.1f} sn > 8 sn')
         xy = p2.evaluate("""()=>{const g=window.__game,o=g.scene.getScene('Opening'),b=o.gecT.getBounds(),r=document.querySelector('canvas').getBoundingClientRect(),k=r.width/g.scale.width;return [r.left+(b.x+b.width/2)*k,r.top+(b.y+b.height/2)*k]}""")
         p2.mouse.click(*xy)
         bekle(p2, "(()=>{const b=window.__game.scene.getScene('Battle'); return !!(b&&b.stage&&window.__game.scene.isActive('Battle'))})()", 120)
@@ -959,7 +960,7 @@ def b_g1_ilk_savas_oncesi(pg, o):
         bekle(p2, "!!(window.__game&&window.__game.scene.getScene('Opening')?.waiting===true)", 90)
         t2 = p2.evaluate(SAAT)
         if p2.evaluate("()=>!!window.__game.scene.getScene('Opening').intro"): out.append('ikinci açılışta video yine oynadı')
-        if t2 > 5000: out.append(f'ikinci açılışta BAŞLA {t2/1000:.1f} sn (video yok, <=5 beklenir)')
+        if t2 > 5000 and not yavas: out.append(f'ikinci açılışta BAŞLA {t2/1000:.1f} sn (video yok, <=5 beklenir)')
     finally:
         ctx.close()
     return out
