@@ -19,8 +19,9 @@ K = RE_ / 1536                 # mantıksal tablo pikseli -> dünya birimi (1.5)
 TEX = 2                        # doku pikseli / mantıksal piksel (3072 / 1536)
 GH = 1024 * K                  # tablo yüksekliği (dünya birimi) = 1536
 # ekran sınıfları: ad -> (css genişlik, css yükseklik, dpr). 21:9 = 1000x430 (2,33:1), 19,5:9 = 844x390
-SINIFLAR = {'932x430': (932, 430, 3), '844x390': (844, 390, 3), '21x9_1000x430': (1000, 430, 3), '16x9_960x540': (960, 540, 2), '4x3_1024x768': (1024, 768, 2)}
-KAPI_SINIFLARI = ('932x430', '844x390', '16x9_960x540', '4x3_1024x768')   # mağaza kapısı; 21:9 yalnız uyarı (Paket 11c 2. aşama)
+SINIFLAR = {'932x430': (932, 430, 3), '844x390': (844, 390, 3), '21x9_1000x430': (1000, 430, 3), '16x9_960x540': (960, 540, 2), '4x3_1024x768': (1024, 768, 2),
+            '667x375': (667, 375, 2), '905x369': (905, 369, 3), '832x750': (832, 750, 2.5), '1194x834': (1194, 834, 2)}
+KAPI_SINIFLARI = tuple(SINIFLAR)   # hiçbir ekranda boş şerit olamaz (27 Ara): katlanırlar ve 22:9 dahil
 ASGARI_ORAN = 0.12             # her yana en az haritanın %12'si
 OZEL_DOSYA = os.path.join(KOK, 'araclar', 'ara_zemin_durumu.json')
 
@@ -41,6 +42,7 @@ def tablolar():
         parca = re.search(r'(?m)^    genis_parcalar: \[(.*)\]', seg)
         out[m.group(1)] = dict(img=img.group(1), sw=int(sw.group(1)), sh=int(sh.group(1)), y0=int(y0.group(1)), alan=[int(bant.group(1)), int(bant.group(2))] if bant else None,
                                ex=float(ex.group(1)) if ex else 0, ey=float((al('ey', r'([\d.]+)') or [0, 0])[1]), eyb=float((al('eyb', r'([\d.]+)') or al('ey', r'([\d.]+)') or [0, 0])[1]), video=img.group(1).replace('tablo_', '') in vid,
+                               gx=float((al('genis_resim', r'([\d.]+)') or [0, 0])[1]), gy=float((al('genis_resim_y', r'([\d.]+)') or [0, 0])[1]), seritYok=bool(al('seritYok', r'(true)')),
                                parcalar=re.findall(r'img: "(\w+)"', parca.group(1)) if parca else [])
     return out
 
@@ -76,6 +78,21 @@ def sinif_hesap(sinif, alan, ex=0):
     yan = max(0, (W / z0 - Gw) / 2 * z0); ust = max(0, (H / z0 - GH) / 2 * z0)
     return dict(W=W, H=H, zc=zc, z0=z0, kesik=max(0, kesik), yan_px=yan, ustalt_px=ust)
 
+def acilis(sinif, t):
+    """oyun.js setupCamera'nın bugünkü açılış ölçeği (n260Kapi, N292 kilidi, seritYok dahil) -> görünen boş şerit (tuval px): yan, üst-alt.
+    n260 dalında yuva bandı yerine en uzak olası ölçek alınır (en kötü durum)."""
+    cw, ch, _ = SINIFLAR[sinif]; js = lambda v: math.floor(v + .5)
+    H = js(min(max(1440 * ch / cw, 1080), 1440)); W = js(min(max(H * cw / ch, 1440), 2800))
+    Gw = RE_ + 2 * t['ex'] * K; Gh = (t['sh'] + t['ey'] + t['eyb']) * K; zc = max(W / Gw, H / Gh)
+    n260 = t['gx'] > 0
+    for wx in (W, H * 21 / 9, H * 1050 / 450):
+        if not n260: break
+        zt = .8 * max(wx / (Gw - 2 * t['gx']), H / (Gh - 2 * t['gy'])); n260 = not (wx / zt + 40 > Gw or H / zt > Gh)
+    sigZ = (H - MENU) / max(1, t['alan'][1] - t['alan'][0]); kesik = 1 - sigZ / zc
+    z0 = zc if kesik <= .05 or t['seritYok'] else max(zc * .8, sigZ, W / Gw if t['ex'] and not n260 else 0)
+    if n260: z0 = max(min(z0, .8 * max(W / (Gw - 2 * t['gx']), H / (Gh - 2 * t['gy']))), W / Gw + .0005)
+    return dict(W=W, H=H, z0=z0, yan_px=max(0, (W / z0 - Gw) / 2 * z0), ustalt_px=max(0, (H / z0 - Gh) / 2 * z0))
+
 def gerekli_ex(sinif, alan):
     """yan şeritsiz açılış için gereken ex (mantıksal) ve dikey sınır (z0 >= H/GH altına inilemez)."""
     cw, ch, dpr = SINIFLAR[sinif]; W, H = oyun_boy(cw, ch, dpr)
@@ -96,7 +113,7 @@ def durum():
         need = {}; yan = {}
         for sn in SINIFLAR:
             ex, s0 = gerekli_ex(sn, t['alan']); need[sn] = ex
-            yan[sn] = round(sinif_hesap(sn, t['alan'], t['ex'])['yan_px'], 1)
+            r = acilis(sn, t); yan[sn] = round(max(r['yan_px'], r['ustalt_px']), 1)
             if yan[sn] > 0.5 and sn in KAPI_SINIFLARI: ara.append(f'{k}:{sn}')
         mx = max(need.values())
         asg = ASGARI_ORAN * 1536 * 1.0 if mx > 0 else 0   # %12 = 184,3 mantıksal px (her yana)

@@ -132,3 +132,5 @@
 - 27 Dec 22:30 Yeni kurallar yayinda, gercek sunucu 38/38. 844te 1-18 goruldu: 1 ve 3. bolumde rotus yol boyasini silmis (duzeltilecek).
 - 27 Dec 23:00 844 ve 1194: 33 haritanin hepsi goruldu, kapi agizlari yakindan goruldu (iyi). Kalan: 24. bolum G1 kahramani orter -> coz kosusu; kahraman yeri h09d h16t h01d; hero run after.
 - 27 Dec 23:10 Sign in with Apple izni acik, profil yenilendi ve Codemagic'e cekildi; APPLE_GIRIS=1. Firebase'de kalan: iOS uygulamasi (com.dynastysiege) kaydi + Apple saglayicisi; hesap silmede izin iptali icin Apple anahtari (.p8, kullanici kendisi girer).
+- 27 Dec 23:45 Apple anahtarı "hanedan giris" oluşturuldu, Firebase'e kaydedildi (Services ID = com.dynastysiege; kod: Lig appleIptal). Hesap silmede izin kaldırma TestFlight'ta denenecek.
+- 3. tur yuva ince ayarı uygulandı (tasi_27e*.json; 1t 1d 2d ilk resimden yeniden boyandı, yakından bakıldı). h12d G1 yerinde, kahraman taşınacak. harita_genislet.py acilis(): oyunun kamerasıyla aynı hesap, 9 ekranda boş kenar 0 (gerçek karede doğrulanacak).
