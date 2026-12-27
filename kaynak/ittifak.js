@@ -399,7 +399,7 @@ function ittifakSayfa(sc, t, PW, PH) {
 function ittSonuc(sc, s) {
   sc.openModal(() => {
     let PW = 1100,
-      PH = 720,
+      PH = 780,
       t = sc.add.container(T / 2, w / 2 + 20),
       yz = (x, y, a, st, en) => t.add(sigdir(sc.add.text(x, y, a, st).setOrigin(0.5), en ?? PW - 160));
     (t.add(pe(sc, 0, 0, PW, PH, m(s.galip ? "itt.zafer" : "itt.bitti"))), t.add(sc.add.zone(0, 0, PW, PH).setInteractive()));
@@ -412,7 +412,7 @@ function ittSonuc(sc, s) {
       let x = (i - 1) * 280;
       (t.add(wt(C(sc, x, 122, ik, 1).setOrigin(0.5), 84)), yz(x, 192, a, z(30, "#ffd27a", "900"), 260));
     });
-    t.add(F(sc, 0, PH / 2 - 96, 380, 90, m("lig.devam"), () => (sc.closeModal(), sc.etkinlikler("ittifak")), "gold", { size: 34 }));
+    t.add(F(sc, 0, PH / 2 - 98, 380, 90, m("itt.yeni"), () => (sc.closeModal(), sc.etkinlikler("ittifak")), "gold", { size: 34 }));
     return [t];
   });
 }

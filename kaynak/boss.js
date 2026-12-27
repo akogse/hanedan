@@ -748,9 +748,9 @@ class BekciHud extends Phaser.Scene {
     this.dol = this.add.tileSprite(x0, yc, iw, ih, "sv_boss_dolgu").setOrigin(0, 0.5);
     ((this.dol.tileScaleY = ih / 32), (this.iw = iw));
     let ad = this.add.text(0, -36, G(m("bk.kisa")) + "  ·  " + m("bk.sev", { n: b.sev }), { ...rolStil("deger_altin"), stroke: "#120a04", strokeThickness: 4 }).setOrigin(0.5);
-    c.add([this.add.rectangle(x0, yc, iw, ih, 1311753).setOrigin(0, 0.5), this.iz, this.dol, fr, this.add.nineslice(0, -36, "z_fiyat_plakasi", void 0, ad.width + 80, 60, 40, 40, 28, 28), ad]);
+    c.add([this.add.rectangle(x0, yc, iw, ih, 1311753).setOrigin(0, 0.5), this.iz, this.dol, fr, this.add.nineslice(0, -36, "z_fiyat_plakasi", void 0, ad.width + 150, 68, 40, 40, 28, 28), ad]);
     this.sureT = this.add.text(0, 92, "", { ...rolStil("deger_altin"), fontSize: "44px", stroke: "#120a04", strokeThickness: 5 }).setOrigin(0.5);
-    c.add([this.add.nineslice(0, 92, "z_fiyat_plakasi", void 0, 190, 62, 40, 40, 28, 28), this.sureT]);
+    c.add([this.add.nineslice(0, 92, "z_fiyat_plakasi", void 0, 210, 66, 40, 40, 28, 28), this.sureT]);
     hs(this, T - 92, 80, 126, "ikon_duraklat", () => this.duraklat());
     this.yuvaKur();
     // parmak bu bölgelerdeyken arenaya emir gitmez

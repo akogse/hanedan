@@ -5776,6 +5776,7 @@ var $t = {
   "itt.yildiz": "En çok puan getiren üyeye +50 Elmas",
   "itt.zafer": "Savaş Kazanıldı",
   "itt.bitti": "Savaş Bitti",
+  "itt.yeni": "Yeni Savaş",
   "itt.yildizSen": "Haftanın kahramanı sensin: {n} puan!",
   "itt.yildizO": "Haftanın kahramanı: {ad}, {n} puan",
   "itt.kazandin": "İttifakına +{n} savaş puanı",
@@ -6237,7 +6238,7 @@ var $t = {
   "tac.firtina.desc": "Fırtına kulelerinin hasarı +%{x}.",
   "tac.simya": "Kara Simya",
   "tac.simya.desc": "Simyacı kulelerinin hasarı +%{x}.",
-  "tac.balista": "Titan Mühendisleri",
+  "tac.balista": "Titan Ustaları",
   "tac.balista.desc": "Balistaların hasarı +%{x}.",
   "tac.kartal": "Gök Kartalları",
   "tac.kartal.desc": "Kartal kulelerinin hasarı +%{x}.",
@@ -7316,6 +7317,7 @@ var Ls = {
   "itt.yildiz": "+50 Diamonds for the top member",
   "itt.zafer": "War Won",
   "itt.bitti": "War Over",
+  "itt.yeni": "New War",
   "itt.yildizSen": "You are the hero of the week: {n} points!",
   "itt.yildizO": "Hero of the week: {ad}, {n} points",
   "itt.kazandin": "+{n} war points for your alliance",
@@ -7777,7 +7779,7 @@ var Ls = {
   "tac.firtina.desc": "Storm towers deal +{x}% damage.",
   "tac.simya": "Dark Alchemy",
   "tac.simya.desc": "Alchemist towers deal +{x}% damage.",
-  "tac.balista": "Titan Engineers",
+  "tac.balista": "Titan Masters",
   "tac.balista.desc": "Ballistas deal +{x}% damage.",
   "tac.kartal": "Sky Eagles",
   "tac.kartal.desc": "Eagle towers deal +{x}% damage.",
@@ -21215,7 +21217,7 @@ class _s extends Phaser.Scene {
       sek.forEach((k, si) => {
         let ak = k === sekme,
           dx = (si - (sek.length - 1) / 2) * (ara5 ? 282 : 340);
-        let d0 = F(this, dx, -PH / 2 + 112, ara5 ? 262 : 300, 76, m(k === "bekci" ? "bk.sekme" : k === "duello" ? "du.sekme" : k === "ittifak" ? "itt.sekme" : "etk.sekme." + k), () => ak || (V("ui_tik"), this.closeModal(), this.etkinlikler(k)), ak ? "gold" : "stone", { size: 30 });
+        let d0 = F(this, dx, -PH / 2 + 112, ara5 ? 262 : 300, 76, m(k === "bekci" ? "bk.sekme" : k === "duello" ? "du.sekme" : k === "ittifak" ? "itt.sekme" : "etk.sekme." + k), () => ak || (V("ui_tik"), this.closeModal(), this.etkinlikler(k)), ak ? "gold" : "stone", { size: ara5 ? 26 : 30 });
         d0.setAlpha(ak ? 1 : 0.62).setScale(ak ? 1.04 : 0.96);
         t.add(d0);
       });

@@ -313,7 +313,7 @@ class DuelloHud extends BekciHud {
     let b = (this.b = this.scene.get("Duello"));
     this.add.image(0, 0, "vinyet").setOrigin(0).setDisplaySize(T, w).setAlpha(0.5).setDepth(-10);
     // üstte iki takımın toplam canı karşılıklı, ortada süre
-    let G0 = Math.min(560, T / 2 - 210);
+    let G0 = Math.min(560, T / 2 - 268);
     ((this.G0 = G0 + 60), (this.cx = T / 2));
     this.cub = [0, 1].map((t) => {
       let yon = t ? 1 : -1,
