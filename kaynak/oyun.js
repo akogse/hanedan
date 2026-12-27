@@ -20995,16 +20995,16 @@ class _s extends Phaser.Scene {
           hk = ac ? bekciHak() : 0,
           AW = PW - 190,
           AH = 440,
-          afY = -40,
+          cer = us(this, AW + 24, AH + 24, !1).setPosition(0, -40),
           kur = () => {
             if (!t.active) return;
-            let af = this.add.image(0, afY, "bk_afis"),
+            let af = this.add.image(0, 0, "bk_afis"),
               o = AW / af.width,
-              ky = af.height * 0.13; // başlar ve bekçinin tacı kesilmeden
-            (af.setScale(o).setCrop(0, ky, af.width, AH / o), af.setY(afY - AH / 2 - ky * o + (af.height * o) / 2), ac || af.setTint(7368816), t.addAt(af, 2));
+              ky = af.height * 0.18; // başlar ve bekçinin tacı kesilmeden
+            (af.setPosition(0, -AH / 2 - ky * o + (af.height * o) / 2).setScale(o).setCrop(0, ky, af.width, AH / o), ac || af.setTint(7368816), cer.addAt(af, cer.list.length - 1));
           };
+        t.add(cer);
         this.textures.exists("bk_afis") ? kur() : sayfaIste(this, ["bk_afis"], kur);
-        t.add([us(this, AW + 24, AH + 24, !1)].map((q) => (q.setPosition(0, afY), q)));
         t.add(sigdir(this.add.text(0, PH / 2 - 216, m(ac ? "bk.odul" : "bk.kilit"), z(32, "#e9e1cc", "800")).setOrigin(0.5), AW - 40));
         ac && t.add(sigdir(this.add.text(-AW / 2 + 20, PH / 2 - 118, m("bk.sev", { n: bekciKayit().sev }) + "   ·   " + m("bk.hak", { n: hk }) + (bekciKayit().rekor ? "\n" + m("bk.rekor", { n: sayiYaz(bekciKayit().rekor) }) : ""), { ...z(34, "#ffcf7a", "900"), lineSpacing: 6 }).setOrigin(0, 0.5), 900));
         t.add(F(this, 420, PH / 2 - 112, 400, 92, m(!ac ? "etk.kilit" : hk ? "bk.basla" : "bk.yarin"), () => (ac && hk ? (V("ui_tik"), this.closeModal(), this.scene.start("Bekci")) : this.toast(m(ac ? "bk.yarin" : "bk.kilit"))), ac && hk ? "gold" : "stone", { size: 34 }));

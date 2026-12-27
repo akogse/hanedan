@@ -12,7 +12,7 @@ var BK_SURE = 90,
   },
   BK_OMUZ = { y: { x: 275, y: -440 }, u: { x: -298, y: -410 } },
   BK_BOS = { u: { x: 1600, y: 1470 }, y: { x: 2330, y: 1480 } },
-  BK_YER = { aldric: [1450, 1250], thorgar: [1425, 1530], sarya: [800, 1230], velmora: [700, 1470] },
+  BK_YER = { aldric: [1450, 1250], thorgar: [1425, 1530], sarya: [860, 1190], velmora: [650, 1420] },
   BK_SIRA = ["aldric", "sarya", "velmora", "thorgar"];
 
 function bekciAcik() {
@@ -275,7 +275,7 @@ class Bekci extends Phaser.Scene {
     // göğsündeki ruh ateşi nefes alır
     this.ates = this.add.image(1960, 910, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setTint(11032055).setDepth(105).setAlpha(0.3);
     this.ates.setScale(420 / this.ates.width);
-    this.kahr = BK_SIRA.filter((id) => kahramanAcik(id)).map((id) => new BekciKahraman(this, id, ...BK_YER[id]));
+    this.kahr = BK_SIRA.filter((id) => kahramanAcik(id)).map((id) => new BekciKahraman(this, id, ...Object.values(this.zemin(...BK_YER[id]))));
     this.secili = this.kahr[0];
     this.girdi();
     this.poz(0);
@@ -298,6 +298,8 @@ class Bekci extends Phaser.Scene {
     let g = this.gorunur,
       c = BK_CUKUR;
     ((x = Phaser.Math.Clamp(x, Math.max(330, g.x0 + 110), Math.min(2740, g.x1 - 110))), (y = Phaser.Math.Clamp(y, 1010, Math.min(1760, g.y1 - 70))));
+    // sol alttaki portrelerin arkasına kahraman gitmez
+    if (x < 1536 + (60 + 182 * 4 - T / 2) / this.kk) y = Math.min(y, Math.max(1240, g.y1 - 250 / this.kk));
     let dx = (x - c.x) / (c.rx + 70),
       dy = (y - c.y) / (c.ry + 80),
       d = Math.hypot(dx, dy);
