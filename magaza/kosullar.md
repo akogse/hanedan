@@ -1,7 +1,7 @@
 # Kullanım Koşulları / Terms of Use — TASLAK
 
 > **TASLAK — inceleyen onaylar, hukuk danışmanı bakmalı.** Hukuki görüş değildir. `<YER TUTUCU>` alanlarını kullanıcı doldurur. Yayında (kosullar.html) iki dil ayrı bölümler olarak durur; oyundan (Ayarlar ve mağaza ekranı) bağlanır.
-> Kod gerçeği (22 Ara 2026): hesap yok, sohbet/lig/ittifak istemcisi derlemede YOK (`kaynak/sunucu/istemci.js` `ACIK=!1`). Çevrimiçi bölümleri (madde 6, 9) o özellikler açılana dek geçerli olmayan "ileriye dönük" maddelerdir; açılışta aynen yürürlüğe girer, ayrıca güncelleme gerekmez. Oyunda olmayan vaat yazılmadı.
+> Kod gerçeği (27 Ara 2026): sohbet ve serbest metin YOK. Lig, Vorgath, Taht Düellosu, ittifak savaşı ve isteğe bağlı Apple girişi + bulut kayıt var. Oyunda olmayan vaat yazılmadı.
 > Fiyat, tutar ve para birimi bu belgede YOK (ANAYASA §7: fiyat mağazadan gelir).
 
 Kullanıcıdan gerekenler: yayıncı adı/adresi, destek e-postası, uygulanacak hukuk ve yetkili mahkeme (bkz. `notlar/inceleme/onay_bekleyen.md` "A5 hukuk kararları").
@@ -11,7 +11,7 @@ Kullanıcıdan gerekenler: yayıncı adı/adresi, destek e-postası, uygulanacak
 # TÜRKÇE
 
 **Hanedan Kuşatması (Dynasty Siege) · Kullanım Koşulları**
-Yürürlük tarihi: `<YAYIN TARİHİ>` · Yayıncı: `<YAYINCI ADI VE ADRESİ>` · Destek e-postası: `<YER TUTUCU>`
+Yürürlük tarihi: `<YAYIN TARİHİ>` · Yayıncı: `<YAYINCI ADI VE ADRESİ>` · Destek e-postası: dynastysiege.support@gmail.com
 
 ## 1. Kabul ve kapsam
 - Oyunu indirerek ya da oynayarak bu koşulları kabul edersiniz. Kabul etmiyorsanız oyunu kullanmayın.
@@ -53,27 +53,19 @@ Yürürlük tarihi: `<YAYIN TARİHİ>` · Yayıncı: `<YAYINCI ADI VE ADRESİ>` 
 - Oyunda yalnız **isteğe bağlı ödüllü reklam** ("Haberci") vardır; zorunlu reklam gösterilmez. "Habercisiz Krallık" sahibi ödülü reklam izlemeden alır. Reklamlar Google AdMob tarafından sunulur (bkz. Gizlilik Politikası).
 
 ## 5. Oyun ilerlemesi ve veri
-- İlerlemeniz cihazınızda saklanır; cihaz yedeği (iCloud/Google) sizin hesabınızdadır. Cihazı kaybeder ya da oyunu silerseniz, yedeğiniz yoksa ilerleme geri gelmeyebilir; yayıncı bunu garanti etmez.
+- İlerlemeniz cihazınızda saklanır. İsterseniz oyunda giriş yaparak ilerlemenizi bulutta da saklar ve başka cihazda sürdürürsünüz. Giriş yapmadan oyunu siler ya da cihazı kaybederseniz ilerleme geri gelmeyebilir; yayıncı bunu garanti etmez.
 - Gizlilik Politikası'nda yazılandan fazlasını toplamayız.
 
-## 6. Çevrimiçi özellikler (lig, ittifak, sohbet — açıldıkça)
-- Çevrimiçi özellikler isteğe bağlıdır; oyun çevrimdışı tam oynanır. Yayıncı bu özellikleri güncelleme beklemeden **kapatabilir ya da sınırlayabilir**.
-- Puan, ödül, lig ve ittifak sonuçları **sunucuda doğrulanır**; istemciyle oynanmış sonuç geçersiz sayılabilir.
-- Sohbet ve kullanıcı adı gibi kullanıcı içeriği için madde 7 geçerlidir. Sohbete ilk girişte bu kurallar gösterilir ve kabulünüz istenir.
+## 6. Çevrimiçi özellikler (lig, düello, ittifak)
+- Çevrimiçi özellikler isteğe bağlıdır; sefer çevrimdışı oynanır. Yayıncı bu özellikleri güncelleme beklemeden **kapatabilir ya da sınırlayabilir**.
+- Düelloda karşınıza, o oyuncunun kayıtlı takımı çıkar; onu oyun yönetir. Takımınız siz oyunda değilken de başka oyuncuların karşısına çıkabilir.
+- Sonuçlar otomatik denetlenir; oynanmış ya da olağan dışı sonuç, puan ve ödül geçersiz sayılabilir.
+- Ödüller yalnız oyun içindir; gerçek para karşılığı yoktur.
 
-## 7. Davranış kuralları (çevrimiçi/sohbet)
-Yasak olanlar:
-- Nefret söylemi, ayrımcılık, taciz, zorbalık, tehdit, cinsel içerik, çocukları ilgilendiren uygunsuz içerik, şiddete özendirme.
-- Küfür ve hakaret; başkasını taklit etme; kişisel veri paylaşma (telefon, adres, kimlik).
-- Spam, reklam, dolandırıcılık, oyun dışı alışveriş/hesap satışı.
-- Hile, bot, açık istismarı, sunucuyu yormak.
-- Hukuka aykırı her içerik.
-
-Uygulama:
-- Mesajlar otomatik **küfür filtresinden** (TR/EN) geçer. Her mesaj/oyuncu için **şikâyet et** ve **engelle** vardır.
-- Şikâyetler kuyruğa girer ve **24 saat içinde** incelenir; içerik kaldırılır, sohbet kısıtlanır ya da hesap kapatılır. Ağır ihlalde uyarısız kapatma yapılır.
-- Karar itirazı: `<destek e-postası: YER TUTUCU>`; makul sürede yanıtlanır.
-- Yasal yükümlülük gereği yetkili makamlara bilgi verilebilir.
+## 7. Davranış kuralları
+- Oyunda sohbet ve serbest metin yoktur. Oyuncu ve ittifak adları hazır sözcüklerden, armalar hazır listeden seçilir.
+- Hile, bot, açık istismarı ve sunucuyu yormak yasaktır. İhlalde sonuç silinebilir, çevrimiçi erişim kapatılabilir.
+- Karar itirazı: dynastysiege.support@gmail.com; makul sürede yanıtlanır.
 
 ## 8. Hesap ve veri silme
 - Oyunda hesap açmak şart değildir. Çevrimiçi özellikler açıldığında anonim bir oyuncu kimliği oluşur; **oyun içinden "Hesabı ve verilerimi sil"** ile sunucudaki kaydınız silinir. Ayrıca web üzerinden silme talebi bağlantısı Gizlilik Politikası'nda yer alır.
@@ -106,14 +98,14 @@ Uygulama:
 - `<KARAR GEREKİYOR: uygulanacak hukuk ve yetkili mahkeme/şehir>`. Tüketici olarak yerleşim yerinizdeki zorunlu yetki kuralları ve mağaza sözleşmeleri saklıdır.
 
 ## 15. İletişim
-- Destek: `<destek e-postası: YER TUTUCU>` (48 saat içinde yanıt hedeflenir).
+- Destek: dynastysiege.support@gmail.com (48 saat içinde yanıt hedeflenir).
 
 ---
 
 # ENGLISH
 
 **Dynasty Siege (Hanedan Kuşatması) · Terms of Use**
-Effective date: `<RELEASE DATE>` · Publisher: `<PUBLISHER NAME AND ADDRESS>` · Support email: `<PLACEHOLDER>`
+Effective date: `<RELEASE DATE>` · Publisher: `<PUBLISHER NAME AND ADDRESS>` · Support email: dynastysiege.support@gmail.com
 
 ## 1. Acceptance and scope
 - By downloading or playing the game you accept these terms. If you do not, do not use the game.
@@ -155,27 +147,19 @@ Effective date: `<RELEASE DATE>` · Publisher: `<PUBLISHER NAME AND ADDRESS>` ·
 - The game has only **optional rewarded ads** ("Herald"); no forced ads. Owners of "Herald's Pass" get the reward without watching. Ads are served by Google AdMob (see Privacy Policy).
 
 ## 5. Progress and data
-- Progress is stored on your device; device backups (iCloud/Google) belong to your account. If you lose the device or delete the game without a backup, progress may not return; the publisher does not guarantee recovery.
+- Progress is stored on your device. If you choose to sign in, it is also kept in the cloud and you can continue on another device. If you delete the game or lose the device without signing in, progress may not return; the publisher does not guarantee recovery.
 - We collect no more than the Privacy Policy states.
 
-## 6. Online features (league, alliance, chat — when enabled)
-- Online features are optional; the game is fully playable offline. The publisher may **disable or limit** them at any time without an app update.
-- Scores, rewards, league and alliance results are **verified on the server**; results produced by tampering may be voided.
-- Section 7 applies to user content such as chat and display names. The rules are shown and your acceptance requested on first chat entry.
+## 6. Online features (league, duel, alliance)
+- Online features are optional; the campaign plays offline. The publisher may **disable or limit** them at any time without an app update.
+- In a duel you face another player's saved team, controlled by the game. Your own team may face other players while you are away.
+- Results are checked automatically; tampered or abnormal results, scores and rewards may be voided.
+- Rewards are for use in the game only and have no cash value.
 
-## 7. Conduct rules (online/chat)
-Not allowed:
-- Hate speech, discrimination, harassment, bullying, threats, sexual content, inappropriate content involving minors, incitement to violence.
-- Profanity and insults; impersonation; sharing personal data (phone, address, ID).
-- Spam, advertising, scams, real-money trading of items or accounts.
-- Cheating, bots, exploiting bugs, overloading the service.
-- Any unlawful content.
-
-Enforcement:
-- Messages pass an automatic **profanity filter** (TR/EN). Every message/player has **report** and **block**.
-- Reports go to a queue and are reviewed **within 24 hours**; content may be removed, chat restricted or the account closed. Severe violations lead to closure without warning.
-- Appeals: `<support email: PLACEHOLDER>`, answered within a reasonable time.
-- We may disclose information to authorities where legally required.
+## 7. Conduct rules
+- The game has no chat and no free text. Player and alliance names are built from preset words and crests are picked from a preset list.
+- Cheating, bots, exploiting bugs and overloading the service are not allowed. Results may be removed and online access closed.
+- Appeals: dynastysiege.support@gmail.com, answered within a reasonable time.
 
 ## 8. Account and data deletion
 - An account is not required. When online features are enabled an anonymous player ID is created; **"Delete my account and data" in the game** deletes your server record. A web deletion-request link is also given in the Privacy Policy.
@@ -208,7 +192,7 @@ Enforcement:
 - `<DECISION NEEDED: governing law and courts>`. Mandatory jurisdiction rules at your place of residence and store agreements remain.
 
 ## 15. Contact
-- Support: `<support email: PLACEHOLDER>` (reply within 48 hours targeted).
+- Support: dynastysiege.support@gmail.com (reply within 48 hours targeted).
 
 ---
 

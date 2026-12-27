@@ -13,7 +13,9 @@ Kaynak: oyunun kendisi (kaynak/oyun.js) okunarak. Mağaza formu doldurulurken bu
 | Uyuşturucu, alkol, tütün | Yok | (Simyacı iksirleri büyüdür, madde kullanımı değil.) |
 | Kumar / benzetimli kumar | **Yok** | Kart, rulet, bahis yok. |
 | Rastgele ödül (loot box) | **Dikkat — aşağıya bak** | |
-| Kullanıcı içeriği, sohbet | Yok | Çevrimiçi etkileşim yok. |
+| Kullanıcı içeriği, sohbet | Yok | Sohbet ve serbest metin yok: oyuncu ve ittifak adları hazır sözcüklerden kurulur, arma hazır listeden seçilir. |
+| Kullanıcılar etkileşir (IARC "Users Interact") | **Evet, sınırlı** | Lig sıralaması, düello, ittifak üyeliği. Mesajlaşma, konum paylaşımı, ses/görsel paylaşımı yok. |
+| Yarışma (Apple "Contests") | **Seyrek/hafif** | Haftalık lig ve ittifak sıralaması; ödül yalnız oyun içi, gerçek para ödülü yok. |
 | Konum, kişisel veri | Yok (reklam kimliği ve AdMob'un IP'den yaklaşık konumu hariç) | magaza/gizlilik.md |
 
 Beklenen derece: **App Store 9+** (seyrek hafif fantastik şiddet, hafif korku), **Google Play / IARC: PEGI 7, ESRB Everyone 10+**.
@@ -29,9 +31,10 @@ Beklenen derece: **App Store 9+** (seyrek hafif fantastik şiddet, hafif korku),
 | Reklam kimliği (IDFA/AAID) | Evet (AdMob) | Reklam | Hayır | Evet, yalnız izin verilirse (ATT) |
 | Kaba konum (IP'den, AdMob) | Evet (AdMob) | Reklam | Hayır | — |
 | Satın alma geçmişi | Evet (Apple/Google işler) | Uygulama işlevi | Hayır | Hayır |
-| Oyun ilerlemesi | Hayır (yalnız cihazda, localStorage) | — | — | — |
+| Oyun ilerlemesi | Evet, yalnız giriş yapan oyuncuda (bulut kayıt) | Uygulama işlevi | Evet | Hayır |
+| Oyuncu kimliği, lig/düello/ittifak puanı | Evet (Firebase) | Uygulama işlevi | Evet | Hayır |
 | Çökme verisi (Sentry hata raporu: hata metni, sürüm, dil, platform, rastgele kurulum kimliği) | Evet (DSN doluysa) | Uygulama işlevi | Hayır | Hayır |
-Veri satışı yok. Veri şifreli aktarılıyor (AdMob HTTPS). Kullanıcı verisini silme: oyun içi "İlerlemeyi sıfırla" (yalnız cihazdaki veri).
+Veri satışı yok. Veri şifreli aktarılıyor (AdMob HTTPS). Kullanıcı verisini silme: oyun içi "Hesabı sil" (sunucu) ve "İlerlemeyi sıfırla" (cihaz).
 
 ## Hedef kitle
 - Çocuklara yönelik değil (Google Play "Families" programı dışı); hedef yaş 13+. Bu, AdMob'da çocuk yönelimli işaretleme gerektirmez.

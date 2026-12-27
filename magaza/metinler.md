@@ -42,7 +42,10 @@ Karanlık Orman Akını ve Kara Kuşatma. Yol ayrımlarında hangi yeri kurtarac
 **Bitmeyen meydan okuma**
 Yıldızlar, Kahramanca ve Demir zorlukları, günlük savaş, haftalık sefer ve Sonsuz Kuşatma. Ganimet, rün ve emanetlerle kahramanını ve kulelerini güçlendir; Taç Ağacı'nda krallığını büyüt.
 
-Çevrimdışı oynanır. Türkçe ve İngilizce.
+**Rakiplerinle hesaplaş**
+Taht Düellosu'nda dört kahramanınla başka oyuncuların takımlarına meydan oku. Ejderha Vorgath'a her gün saldır, liginde yüksel. İttifakını kur, haftalık savaşta puan topla ve savaş sandığını kazan.
+
+Sefer çevrimdışı oynanır; lig, düello ve ittifak savaşı internet ister. Türkçe ve İngilizce.
 
 ### EN
 The dynasty was betrayed. The throne is empty and the castle is under siege. As the last heir, it is up to you to rally a broken kingdom and keep the walls standing.
@@ -62,7 +65,10 @@ The Raid of the Dark Forest and The Black Siege. At every crossroads you decide 
 **A challenge that never ends**
 Stars, Heroic and Iron difficulties, daily battles, weekly campaigns and the Endless Siege. Grow your heroes and towers with loot, runes and relics, and expand your realm in the Crown Tree.
 
-Plays offline. English and Turkish.
+**Settle it with your rivals**
+Take your four heroes into the Throne Duel against other players' teams. Strike the dragon Vorgath every day and climb your league. Found an alliance, score in the weekly war and claim the war chest.
+
+The campaign plays offline; leagues, duels and alliance wars need a connection. English and Turkish.
 
 ## Sezon kartı — ürün açıklaması TASLAĞI (ürün henüz kayıtlı ve satışta değil)
 
