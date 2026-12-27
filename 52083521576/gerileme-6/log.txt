@@ -1,0 +1,2 @@
+parca 6 8 40
+kule tipleri (taban, yukseklik; dunya): {'archer': (177, 341), 'barracks': (174, 177), 'fire': (180, 241), 'frost': (171, 233), 'ballista': (163, 168), 'storm': (188, 362), 'eagle': (177, 336), 'alchemist': (159, 365), 'rune': (177, 276)} -> en genis storm en yuksek alchemist

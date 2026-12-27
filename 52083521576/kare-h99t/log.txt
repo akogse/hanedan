@@ -1,0 +1,9 @@
+acik
+99 stage99_tam G 1000 40 []
+199 kizilay_tam G 620 37 []
+acik
+99 stage99_tam G 1000 40 []
+199 kizilay_tam G 594 38 []
+acik
+99 stage99_tam G 1000 54 []
+199 kizilay_tam G 582 56 []

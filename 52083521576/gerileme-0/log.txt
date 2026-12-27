@@ -1,0 +1,3 @@
+parca 0 8 41
+KIRMIZI t_titreme: N100: pencere açılış titremesi -> ayarlar: ölçek 1 kez yön değiştirdi
+gerileme: 1 bulgu / 41 kontrol
