@@ -4687,7 +4687,14 @@ function yanSimge(sc, t, key, boy, ara = 8) {
 // Yuva görselden ölçüldü (genişliğin kesri): merkez x .605, merkez y .494 (yüksekliğin), taş yüksekliği .0667, yazı eni en çok .37.
 // Boy ve dikey orta yazı kutusundan değil, örnek harfin çizilen piksellerinden bulunur (kutunun üst/alt payı eşit değil).
 // 27 Ara: çubuğun düz kısımları kısaltıldı (araclar/kale_yan/plaka_kisa.py), aynı ende plaka daha iri; oran: yükseklik / en
-var PLAKA_YUVA = { x: 0.624, y: 0.494, boy: 0.071, en: 0.285, oran: 290 / 864, mad: 0.285, tam: 471, dugme: 132 / 471, cizgi: 80 };
+var PLAKA_YUVA = { x: 0.624, y: 0.494, boy: 0.067, en: 0.285, oran: 290 / 864, mad: 0.285, tam: 471, dugme: 132 / 471, cizgi: 80 };
+// madalyon simgesi: çizimin kendi çevrel çemberi (merkez x, y, yarıçap/en uzun kenar; görselden ölçüldü) camın ortasına ve halkanın içine oturur
+var MADALYON = { ikon_can: [0.497, 0.478, 0.518], ikon_altin: [0.486, 0.55, 0.522], ikon_dalga: [0.482, 0.475, 0.541], ikon_hazine: [0.5, 0.566, 0.615], ikon_elmas: [0.498, 0.498, 0.498], ikon_yildiz_hud: [0.502, 0.536, 0.398] };
+function madalyonSimge(e, sol, orta, W, k) {
+  let g = MADALYON[k] ?? [0.5, 0.5, 0.52],
+    o = C(e, sol + (W * 245) / 864, orta + (W * 5) / 864, k, 1).setOrigin(g[0], g[1]);
+  return o.setScale((W * 63) / 864 / (g[2] * Math.max(o.width, o.height)));
+}
 function plakaOturt(t, sol, orta, W, ornek = "88", xk = PLAKA_YUVA.x, enk = PLAKA_YUVA.en) {
   let ham = t.text,
     g = [t.style.shadowOffsetX, t.style.shadowOffsetY, t.style.shadowColor, t.style.shadowBlur, t.style.shadowStroke, t.style.shadowFill];
@@ -7700,7 +7707,7 @@ function G(e) {
 // işaretlerin dizgi yeri: [ölçek, alt kenarın taban çizgisine uzaklığı (rakam boyu cinsinden; eksi = yukarı)]
 // % ve / rakam boyuna yakın tabanda; + × − rakam ortasında; : tabanda; , tabanın altına iner
 const RAKAM_YER = { "%": [1.26, 0], "/": [1.42, 0.05], "+": [1, -0.13], "×": [1, -0.13], "−": [1, -0.32], ":": [1, 0], ".": [1, 0], ",": [1, 0.12] };
-const RAKAM = {"0": [4, 4, 149, 176, 0.8278, 0.9778, 0.0078], "1": [157, 4, 110, 179, 0.6111, 0.9944, 0.0], "2": [271, 4, 146, 180, 0.8111, 1.0, -0.0062], "3": [421, 4, 141, 183, 0.7833, 1.0167, 0.0125], "4": [566, 4, 154, 179, 0.8556, 0.9944, -0.0125], "5": [724, 4, 146, 180, 0.8111, 1.0, 0.0], "6": [874, 4, 145, 182, 0.8056, 1.0111, 0.0078], "7": [1023, 4, 147, 178, 0.8167, 0.9889, -0.0109], "8": [1174, 4, 143, 181, 0.7944, 1.0056, 0.0047], "9": [1321, 4, 146, 180, 0.8111, 1.0, 0.0], "/": [1471, 4, 96, 131, 0.5333, 0.7278, 0.0968], "%": [1571, 4, 134, 123, 0.7444, 0.6833, 0.0718], "+": [1709, 4, 108, 107, 0.6, 0.5944, 0.0203], "−": [1821, 4, 100, 38, 0.5556, 0.2111, -0.1811], "×": [1925, 4, 109, 106, 0.6056, 0.5889, 0.0094], ":": [2038, 4, 49, 106, 0.2722, 0.5889, 0.0062], ".": [2091, 4, 53, 51, 0.2944, 0.2833, 0.0], ",": [2148, 4, 58, 74, 0.3222, 0.4111, 0.0859]},
+const RAKAM = {"0": [4, 4, 149, 176, 0.8278, 0.9778, 0.0078], "1": [157, 4, 110, 179, 0.6111, 0.9944, 0.0], "2": [271, 4, 146, 180, 0.8111, 1.0, -0.0062], "3": [421, 4, 141, 183, 0.7833, 1.0167, 0.0125], "4": [566, 4, 154, 179, 0.8556, 0.9944, -0.0125], "5": [724, 4, 146, 180, 0.8111, 1.0, 0.0], "6": [874, 4, 145, 182, 0.8056, 1.0111, 0.0078], "7": [1023, 4, 147, 178, 0.8167, 0.9889, -0.0109], "8": [1174, 4, 143, 181, 0.7944, 1.0056, 0.0047], "9": [1321, 4, 146, 180, 0.8111, 1.0, 0.0], "/": [1471, 4, 96, 131, 0.5333, 0.7278, 0.0968], "%": [1571, 4, 134, 123, 0.7444, 0.6833, 0.0718], "+": [1709, 4, 108, 107, 0.6, 0.5944, 0.0203], "−": [1821, 4, 100, 38, 0.5556, 0.2111, -0.1811], "×": [1925, 4, 109, 106, 0.6056, 0.5889, 0.0094], ":": [2038, 4, 49, 106, 0.2722, 0.5889, 0.0062], ".": [2091, 4, 53, 51, 0.2944, 0.2833, 0.0], ",": [2148, 4, 58, 74, 0.3222, 0.4111, 0.0859], "K": [6, 198, 123, 181, 0.6833, 1.0056, 0.0], "M": [139, 198, 141, 182, 0.7833, 1.0111, 0.0], "B": [290, 198, 116, 181, 0.6444, 1.0056, 0.0], "₺": [416, 198, 102, 182, 0.5667, 1.0111, 0.0], "$": [528, 198, 88, 196, 0.4889, 1.0889, 0.0388], "€": [626, 198, 111, 182, 0.6167, 1.0111, 0.0], "£": [747, 198, 99, 182, 0.55, 1.0111, 0.0], "∞": [856, 198, 120, 91, 0.6667, 0.5056, -0.2524]},
   RAKAM_BOY = 0.68, // rakam yüksekliği / yazı boyu (Crimson Text rakam yüksekliğine eş)
   RAKAM_ARA = 0.03; // rakamlar arası pay (yazı boyu oranı)
 var rakamImg = null,
@@ -7756,7 +7763,11 @@ function rakamParca(str) {
       g = null;
     if (d(c)) g = c;
     else if ((c === "." || c === "," || c === ":") && d(str[i - 1]) && d(str[i + 1])) g = c;
-    else if (c === "/" && d(onceki(i)) && d(sonraki(i))) g = "/";
+    else if (c === "/" && /[\dKMB]/.test(onceki(i)) && /[\d∞]/.test(sonraki(i))) g = "/";
+    // birim harfi ve para işareti rakamla aynı elden çizilmiş altın harftir (27 Ara, araclar/kale_yan/harf)
+    else if ((c === "K" || c === "M" || c === "B") && d(onceki(i)) && !harf(str[i + 1])) g = c;
+    else if ((c === "₺" || c === "$" || c === "€" || c === "£") && (d(onceki(i)) || d(sonraki(i)))) g = c;
+    else if (c === "∞") g = c;
     else if (c === "%" && (d(str[i + 1]) || d(str[i - 1]))) g = "%";
     else if ((c === "+" || c === "-" || c === "−") && d(str[i + 1]) && !harf(str[i - 1]) && !d(str[i - 1])) g = c === "+" ? "+" : "−";
     else if (c === "×" && (d(str[i + 1]) || d(str[i - 1]))) g = "×";
@@ -7828,9 +7839,7 @@ function rakamTuval(ctx, yaziNesnesi) {
 }
 // A#14a: altın rakam yalnız tek başına duran sayıda; harf içeren metinde (cümle, etiket) rakam yazının kendi tipiyle
 function cumleMi(v) {
-  // kısaltılmış sayı (98,9K / 1,2M) da sayıdır: "31" ile aynı altın rakamlarla çizilir
-  if (/^\s*[+-]?\d[\d.,]*\s?[KMB]\s*$/.test(Array.isArray(v) ? v.join(" ") : String(v ?? ""))) return !1;
-  return /\p{L}/u.test((Array.isArray(v) ? v.join(" ") : String(v ?? "")).replace(/x(?=\d)|(?<=\d)x/g, ""));
+  return /\p{L}/u.test((Array.isArray(v) ? v.join(" ") : String(v ?? "")).replace(/x(?=\d)|(?<=\d)x|(?<=\d\s?)[KMB](?!\p{L})/gu, ""));
 }
 // metin güvenliği: yok edilmiş metne yazılmaz; harf aralığı ve dikey pay ayarı (aşağıda)
 (function () {
@@ -18624,9 +18633,8 @@ class _s extends Phaser.Scene {
         let _ = this.add.image(f, UC, "hud_kaynak_plakasi").setDepth(60.5);
         _.setDisplaySize(n, (n * _.height) / _.width);
       }
-      let g = C(this, f - n / 2 + n * PLAKA_YUVA.mad, UC, l, 1).setOrigin(0.5).setDepth(61);
-      (g.setScale((g.scaleX * (68 * h * n / 331) / 0.62) / Math.max(g.displayWidth, g.displayHeight)),
-        (this.plakaYazi ??= [])[u] = altinRakam(kt[u], l === "ikon_hazine" ? "#f2c45a" : l === "ikon_elmas" ? "#9fd0ff" : "#f0d9a8"));
+      madalyonSimge(this, f - n / 2, UC, n, l).setDepth(61);
+      ((this.plakaYazi ??= [])[u] = altinRakam(kt[u], l === "ikon_hazine" ? "#f2c45a" : l === "ikon_elmas" ? "#9fd0ff" : "#f0d9a8"));
       // elmasta sağdaki + mührüne de yer kalır: kullanılabilir yuva solda biter
       plakaOturt(this.plakaYazi[u], f - n / 2, UC, n, "88", PLAKA_YUVA.x, PLAKA_YUVA.en);
       if (l === "ikon_elmas") {
@@ -28231,8 +28239,8 @@ class Os extends Phaser.Scene {
           let t = 10 + nB / 2 + u * (nB + 6),
             i = this.add.image(t, PLAKA_YUVA.cizgi, "hud_kaynak_plakasi");
           i.setDisplaySize(nB, (nB * i.height) / i.width);
-          let n = C(this, t - nB / 2 + nB * PLAKA_YUVA.mad, PLAKA_YUVA.cizgi, s, 1).setOrigin(0.5);
-          return (n.setScale((n.scaleX * ((64 * a * nB) / 321 / 0.62)) / Math.max(n.displayWidth, n.displayHeight)).setDepth(1), { x: t - nB / 2 + nB * 0.61 });
+          let n = madalyonSimge(this, t - nB / 2, PLAKA_YUVA.cizgi, nB, s);
+          return (n.setDepth(1), { x: t - nB / 2 + nB * 0.61 });
         };
       ((this.hpText = altinRakam(this.add.text(e(0, M("ikon_can") ? "ikon_can" : "ikon_kalp", 0.62).x, 70, "0", Z(46)).setOrigin(0.5), "#f0d9a8")),
         (this.goldText = altinRakam(this.add.text(e(1, "ikon_altin", 0.62).x, 70, "0", Z(46, "#f4dc90")).setOrigin(0.5))),
