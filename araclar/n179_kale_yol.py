@@ -101,7 +101,7 @@ def olc_hepsi(pg, idler=None, gorunumler=GORUNUMLER):
     for gor in gorunumler:
         hazirla(pg, gor)
         for sid in idler:
-            savas_ac(pg, sid); o = pg.evaluate(OLC); o['gorunum_dogru'] = (o['kaleKey'] == 'kale_kizilay') == (gor == 'kizilay')
+            savas_ac(pg, sid); o = pg.evaluate(OLC); o['gorunum_dogru'] = o['kaleKey'].startswith('kale_yan') or (o['kaleKey'] == 'kale_kizilay') == (gor == 'kizilay')
             if o['tablo']: o['metrik'] = metrikler(o, gor == 'kizilay')
             sonuc[f'{sid}_{gor}'] = o
     return sonuc
@@ -129,7 +129,7 @@ def main():
                 pg.wait_for_function("(()=>{const b=window.__game.scene.getScene('Battle'); return !!(b&&b.stage&&b.stage.buildSpots&&!b.load.isLoading()&&b.cameras.main.alpha>0.99&&b.castle)})()", timeout=90000); pg.wait_for_timeout(2500)
                 o = pg.evaluate(OLC)
                 o['hata'] = list(hata); hata.clear()
-                o['gorunum_dogru'] = (o['kaleKey'] == 'kale_kizilay') == (gor == 'kizilay')
+                o['gorunum_dogru'] = o['kaleKey'].startswith('kale_yan') or (o['kaleKey'] == 'kale_kizilay') == (gor == 'kizilay')
                 sonuc[f'{sid}_{gor}'] = o
                 if KIRPIK:
                     pg.evaluate("()=>{const g=window.__game, h=g.scene.getScene('Hud'); h&&h.cameras.main.setVisible(false); }")

@@ -1,0 +1,33 @@
+ALTIN KALE (2 GÖRSEL)
+
+Bu paket Hanedan Kuşatması adlı mobil oyun içindir. Oyunun en büyük paketini alan oyuncunun kalesi "Altın Kale" görünümüne geçecek. İki görsel gerekiyor. Oyunda iki kale açısı var, ikisi de aynı kalenin altın hali gibi durmalı.
+
+GÖRSEL 1: altin_kale_on.png
+Kaynak: 1_on_kapili_kale.png
+Bu kaleyi AYNI açı, AYNI duruş, AYNI ölçü ve AYNI dış hatlarla Altın Kale'ye dönüştür. Tuval kaynakla aynı kare ölçüde kalsın, kale tuvalde aynı yerde dursun.
+
+GÖRSEL 2: altin_kale_yan.png
+Kaynak: 2_yandan_kapili_kale.png
+Aynı dönüşümü bu kaleye uygula. Tuval 1536 x 1536 kalsın, köprü ağzı, kapı, surlar ve kuleler piksel piksel aynı yerde dursun.
+
+ALTIN KALE NASIL GÖRÜNMELİ
+- Çatılar ve kule külahları: işlenmiş gerçek altın kiremit, kenarlarında kabartma çizgiler, sırtlarda parlak ışık, oyuklarda koyu bronz gölge. Düz sarı boya gibi olmasın.
+- Surlar ve kuleler: kaynaktaki taşla akraba, yalnız bir ton daha açık ve sıcak, ince damarlı bej mermer. Beyaza kaçmasın, çünkü bazı haritalarda kalenin çevresinde kaynaktaki taştan bir dış sur duruyor ve ikisi yan yana uyumlu görünmeli. Taş araları görünsün. Mazgallarda ve kule kuşaklarında altın kabartma şerit.
+- Kapı: koyu ahşap üstüne altın kaplama, iki yanında yanan altın meşaleler.
+- Bayraklar ve flamalar: koyu kraliyet kırmızısı, altın saçaklı, üstünde altın zambak. Doku ve renk için 3_kral_naibi_cercevesi_doku_ornegi.png dosyasına bak: kırmızı kumaş, beyaz-altın işleme ve safir taşlar oradan gelsin.
+- Ana kulenin tepesinde altın bir taç motifi olsun. Taç, kulenin şimdiki dış hattının içinde kalsın, yukarı taşmasın.
+- Avludaki evler, ağaçlar ve yollar yerinde kalsın, evlerin çatıları altın olsun.
+- Bu bir kral naibinin kalesi: zengin ve ağırbaşlı. Oyuncak, plastik ya da çizgi film gibi durmasın.
+
+DEĞİŞMEYECEKLER
+- Oyunun boyama tarzı: ayrıntılı, karanlık fantezi, yağlı boya hissi. 4_oyunda_boyle_gorunuyor.jpg oyunun kendisidir, kale o dünyaya ait durmalı.
+- Işık yönü kaynakla aynı, gündüz ışığı.
+- Siluet: hiçbir kule, sur ya da köprü büyümesin, küçülmesin, yer değiştirmesin. Hasarlı haller bu görselin üstüne oturacağı için bu en önemli kural.
+- Arka plan tamamen saydam PNG. Kalenin altına zemin, ot, gölge ya da ışık halesi çizme.
+- Yazı, imza, çerçeve yok.
+
+SENİN ÖNERİN
+Bu tarife uyan ama daha etkileyici bir fikrin varsa sormadan uygula ve ne yaptığını bir cümleyle yaz. Tek şart: siluet, açı ve saydam zemin değişmesin.
+
+TESLİM
+İki PNG'yi yukarıdaki dosya adlarıyla tek bir ZIP içinde ver: Altin_Kale_Teslim.zip

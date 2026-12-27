@@ -1,2 +1,2 @@
-# buyuk paketler + yildiz kilidi: tam gerileme
+# naip zirhi + test duzeltmeleri: tam gerileme
 gerileme 8

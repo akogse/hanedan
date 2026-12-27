@@ -9,7 +9,7 @@ def yaz(ad,fn,ciz,n,d,s,ox,oy,kax,kay):
     for i,k in enumerate(Kr): P[(i//sut)*h:(i//sut)*h+h,(i%sut)*w:(i%sut)*w+w]=k[y0:y1,x0:x1]
     a=P[...,3:]; P[...,:3]=np.where(a>0,P[...,:3]/np.maximum(a,1e-3),0); q=(P.clip(0,1)*255+.5).astype(np.uint8); Image.fromarray(cv2.cvtColor(q,cv2.COLOR_BGRA2RGBA)).save(f'{OUT}/{ad}.webp',quality=90,method=4)
     T[ad]=dict(w=int(w),h=int(h),n=n,ox=float(((ox+kax)*s-x0)/w),oy=float(((oy+kay)*s-y0)/h)); print(ad,T[ad],'kenar',int(xs.min()),int(ys.min()))
-s=347/1390*1.05; f=347/1432*1.09
+KC=float(os.environ.get("KUCULT",".66")); s=347/1390*1.05*KC; f=347/1432*1.09*KC  # .66: iPad'de bile 1:1 ustu, bellek yarinin altinda
 yaz('yan_yuru',Y.yan_yuru,Y.yan,20,1,s,905,1470,Y.OX,Y.OY); yaz('yan_bekle',Y.yan_bekle,Y.yan,24,1,s,905,1470,Y.OX,Y.OY); yaz('yan_saldiri',Y.yan_saldir,Y.yan,16,0,s,905,1470,Y.OX,Y.OY); yaz('yan_yetenek',Y.yan_yetenek,Y.yan,14,0,s,905,1470,Y.OX,Y.OY)
 yaz('arka_yuru',Y.arka_yuru,Y.arka,20,1,s,865,1400,Y.OX,Y.OY); yaz('on_yuru',F.yuru,K.kare,20,1,f,575,1430,K.OX,K.OY); yaz('on_bekle',F.bekle,K.kare,24,1,f,595,1430,K.OX,K.OY)
 json.dump(T,open(OUT+'/t.json','w'))

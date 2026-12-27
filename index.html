@@ -1134,6 +1134,7 @@ var zt = {
     elmas_paket_4: "assets/elmas_paket_4.webp?v=160bb3e8",
     elmas_paket_5: "assets/elmas_paket_5.webp?v=aaf08ae0",
     elmas_paket_6: "assets/elmas_paket_6.webp?v=9e2958a4",
+    isaret_dustu: "assets/isaret_dustu.webp?v=f63791a2",
     isim_cerceve_hami: "assets/isim_cerceve_hami.webp?v=4725360f",
     isim_cerceve_naip: "assets/isim_cerceve_naip.webp?v=8b8b0775",
     kale_buyuk_gece: "assets/kale_buyuk_gece.webp?v=b77626b9",
@@ -3278,6 +3279,60 @@ var zt = {
       originX: 0.5021,
       originY: 0.9724,
       bodyHeight: 640.4,
+    },
+    kahramannaip_aldric_yuru: {
+      url: "assets/anim_kahramannaip_aldric_yuru.webp?v=ba178e9a",
+      frameWidth: 287,
+      frameHeight: 261,
+      frames: 20,
+      originX: 0.4754,
+      originY: 0.9371,
+      bodyHeight: 234.8,
+    },
+    kahramannaip_aldric_yuru_on: {
+      url: "assets/anim_kahramannaip_aldric_yuru_on.webp?v=236c459f",
+      frameWidth: 204,
+      frameHeight: 264,
+      frames: 20,
+      originX: 0.5726,
+      originY: 0.9304,
+      bodyHeight: 234.8,
+    },
+    kahramannaip_aldric_yuru_arka: {
+      url: "assets/anim_kahramannaip_aldric_yuru_arka.webp?v=1511b3bf",
+      frameWidth: 237,
+      frameHeight: 266,
+      frames: 20,
+      originX: 0.3904,
+      originY: 0.8777,
+      bodyHeight: 234.8,
+    },
+    kahramannaip_aldric_bekle: {
+      url: "assets/anim_kahramannaip_aldric_bekle.webp?v=27bf8a17",
+      frameWidth: 196,
+      frameHeight: 262,
+      frames: 24,
+      originX: 0.5831,
+      originY: 0.9337,
+      bodyHeight: 234.8,
+    },
+    kahramannaip_aldric_saldiri: {
+      url: "assets/anim_kahramannaip_aldric_saldiri.webp?v=e521bb2b",
+      frameWidth: 429,
+      frameHeight: 389,
+      frames: 16,
+      originX: 0.5022,
+      originY: 0.9295,
+      bodyHeight: 234.8,
+    },
+    kahramannaip_aldric_yetenek: {
+      url: "assets/anim_kahramannaip_aldric_yetenek.webp?v=62df8463",
+      frameWidth: 415,
+      frameHeight: 389,
+      frames: 14,
+      originX: 0.5264,
+      originY: 0.9295,
+      bodyHeight: 234.8,
     },
     kahraman_aldric_yuru: {
       url: "assets/anim_kahraman_aldric_yuru.webp",
@@ -6097,7 +6152,7 @@ var $t = {
   "ors.acima": "Önceki denemelerden +{n}",
   "ors.guven": "Eşya yanmaz, seviyesi düşmez",
   "ors.reklam": "Şans +{n}",
-  "mg.sekHami": "Büyük Paketler",
+  "mg.sekHami": "Büyük Paket",
   "mg.hami": "Hanedan Hamisi",
   "mg.naip": "Kral Naibi",
   "mg.dahaCok": "{n} fazla",
@@ -6107,14 +6162,15 @@ var $t = {
   "ay.tas1": "Her gün 1 Usta Taşı",
   "ay.tas2": "Her gün 1 Kral Taşı",
   "ay.hazine": "Günde 3 Kral Hazinesi",
-  "ay.katla": "Günde 7 ganimet katlama",
+  "ay.hazkat": "Günde 3 Hazine, 7 katlama",
   "ay.onar": "Günde 1 bedava onarım",
+  "ay.zirh": "Aldric’e Naip Zırhı",
   "ay.unvan": "Unvan ve isim çerçevesi",
   "sans.bedava": "Bedava onar",
   "sans.naip": "Kral Naibi hakkı",
   "gel.yildizKilit": "{n}. bölümde",
   "gel.yildizKilitli": "{y}. yıldız, {n}. bölümü geçince açılır",
-  "mg.sekPazar": "Elmas Pazarı",
+  "mg.sekPazar": "Pazar",
   "pz.cirak": "Çırak Taşı",
   "pz.usta": "Usta Taşı",
   "pz.kral": "Kral Taşı",
@@ -7532,14 +7588,15 @@ var Ls = {
   "ay.tas1": "1 Master Stone every day",
   "ay.tas2": "1 King’s Stone every day",
   "ay.hazine": "3 Royal Hoards a day",
-  "ay.katla": "7 loot multipliers a day",
+  "ay.hazkat": "3 Hoards, 7 multipliers a day",
   "ay.onar": "1 free repair a day",
+  "ay.zirh": "Regent’s Armour for Aldric",
   "ay.unvan": "Title and name frame",
   "sans.bedava": "Repair free",
   "sans.naip": "King’s Regent right",
   "gel.yildizKilit": "Level {n}",
   "gel.yildizKilitli": "Star {y} unlocks after level {n}",
-  "mg.sekPazar": "Diamond Market",
+  "mg.sekPazar": "Market",
   "pz.cirak": "Apprentice Stone",
   "pz.usta": "Master Stone",
   "pz.kral": "King’s Stone",
@@ -12779,7 +12836,7 @@ function bolumSayfalari(e, t) {
     let n = Te[r]?.art;
     if (n) i.push(...Object.keys(et).filter((o) => o.startsWith(n + "_")));
   }
-  i.push(...Object.keys(et).filter((r) => r.startsWith("kahraman_" + t + "_")));
+  i.push(...Object.keys(et).filter((r) => r.startsWith((kiyafet(t)?.art ?? "kahraman_" + t) + "_")), ...(kiyafet(t) ? ["isaret_dustu"] : []));
   // kışla askerleri ve Aldric'in şövalyeleri (küçük sayfalar, her bölümde)
   i.push(...Object.keys(et).filter((r) => /^(asker|sovalye)(_milis|_agir_piyade|_berserker)?_(bekle|yuru|saldiri|olum)$/.test(r)));
   // zafer ekranındaki canlı kahraman pozu (savaşta önceden yüklenir; sonuç ekranında beklemesin)
@@ -12951,6 +13008,8 @@ function ambiyansKur(sc, tur, o = {}) {
   });
   v.on("error", yok);
   v.on("unsupported", yok);
+  // belirme animasyonu sürerken pencere kapanırsa animasyon videoyla birlikte ölür (yetim tween kalmaz)
+  v.once("destroy", () => sc.tweens?.killTweensOf(v));
   videoAdres(videoSec([a.video]), 3000).then((u) => v.scene && (v.loadURL(u, !0), v.setMute(!0), v.play(!0)));
   return v;
 }
@@ -17876,17 +17935,18 @@ function heroCarpan(h) {
   if (esitSart()) return { guc: 1, can: 1, bekleme: 1, yaricap: 1, kritik: 0, hiz: 1, delme: 0, yavas: 0 };
   let y = heroYildiz(h),
     a = heroAgac(h);
-  let gn = ganimetEtki(h);
+  let gn = ganimetEtki(h),
+    ky = kiyafet(h);
   return {
-    guc: (1 + 0.08 * (y - 1)) * (1 + 0.08 * dalDeger(a.saldiri)) * (1 + 0.02 * runBonus("h:" + h, "ates")) * (1 + (gn.guc + gn.buyuGuc) / 100),
+    guc: (ky?.guc ?? 1) * (1 + 0.08 * (y - 1)) * (1 + 0.08 * dalDeger(a.saldiri)) * (1 + 0.02 * runBonus("h:" + h, "ates")) * (1 + (gn.guc + gn.buyuGuc) / 100),
     // ganimetten: saldırı hızı, zırh delme, vuruşta yavaşlatma
     hiz: 1 + gn.hiz / 100,
     delme: Math.min(0.6, gn.delme / 100),
     yavas: Math.min(0.4, gn.yavas / 100),
-    can: (1 + 0.08 * (y - 1)) * (1 + 0.1 * dalDeger(a.savunma)) * (1 + 0.03 * runBonus("h:" + h, "kalkan")) * (1 + gn.can / 100),
-    bekleme: (1 - 0.06 * dalDeger(a.buyu)) * (1 - 0.015 * runBonus("h:" + h, "simsek")) * Math.max(0.5, 1 - gn.bekleme / 100),
+    can: (ky?.can ?? 1) * (1 + 0.08 * (y - 1)) * (1 + 0.1 * dalDeger(a.savunma)) * (1 + 0.03 * runBonus("h:" + h, "kalkan")) * (1 + gn.can / 100),
+    bekleme: (ky?.bekleme ?? 1) * (1 - 0.06 * dalDeger(a.buyu)) * (1 - 0.015 * runBonus("h:" + h, "simsek")) * Math.max(0.5, 1 - gn.bekleme / 100),
     yaricap: (1 + 0.012 * runBonus("h:" + h, "ayaz")) * (1 + gn.yaricap / 100),
-    kritik: 0.015 * runBonus("h:" + h, "zehir") + gn.kritik / 100,
+    kritik: 0.015 * runBonus("h:" + h, "zehir") + gn.kritik / 100 + (ky?.kritik ?? 0),
     // takım bonusu: üç altın parça büyü gücünü ayrıca artırır
     buyuGuc: (y >= 3 ? 1.25 : 1) * (gn.takim ? 1.2 : 1) * (1 + gn.buyuGuc / 200),
   };
@@ -21723,15 +21783,15 @@ class _s extends Phaser.Scene {
             ust = CY - CH / 2,
             GX = cx - 130;
           e.add(us(this, CW, CH, !1).setPosition(cx, CY));
-          e.add(sigdir(this.add.text(cx, ust + 88, G(m("mg." + d.ayr)), { fontFamily: DD, fontStyle: "900", fontSize: "39px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 5 }).setOrigin(0.5).setLetterSpacing(1), CW - 120));
+          e.add(Kutu(this, cx, ust + 88, G(m("mg." + d.ayr)), "deger", { px: 39, kok: [0.5, 0.5], harf: 1, sigdir: CW - 120 }));
           e.add(wt(C(this, GX, ust + 205, "elmas_paket_" + no, 1), 185));
-          let mk = this.add.text(cx + 105, ust + 182, d.elmas.toLocaleString(Ue()), { fontFamily: DD, fontStyle: "900", fontSize: "50px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0.5);
+          let mk = Kutu(this, cx + 105, ust + 182, d.elmas.toLocaleString(Ue()), "deger", { px: 50, kok: [0.5, 0.5] });
           e.add([mk, wt(C(this, mk.x - mk.width / 2 - 26, mk.y, "ikon_elmas", 1), 50)]);
           e.add(Kutu(this, cx + 90, ust + 236, m("mg.dahaCok", { n: yuzdeYaz(d.bonus) }), "deger", { boy: 28, kok: [0.5, 0.5] }));
-          let sat = [kay.reklamsiz && !var_ ? "ay.haberciElmas" : "ay.haberci", "ay.tas" + (i + 1), "ay.hazine", ...(i ? ["ay.katla", "ay.onar"] : []), "ay.unvan"].map((a) => m(a, { u: m("mg." + d.ayr) })),
+          let sat = [kay.reklamsiz && !var_ ? "ay.haberciElmas" : "ay.haberci", "ay.tas" + (i + 1), i ? "ay.hazkat" : "ay.hazine", ...(i ? ["ay.onar"] : []), "ay.unvan", ...(i ? ["ay.zirh"] : [])].map((a) => m(a, { u: m("mg." + d.ayr) })),
             Y0 = ust + 312 + (6 - sat.length) * 14,
             ara = 34 + (6 - sat.length) * 5;
-          let yz = sat.map((s0, q) => this.add.text(cx - CW / 2 + 106, Y0 + q * ara, s0, z(27, "#f1e7cd", "800")).setOrigin(0, 0.5)),
+          let yz = sat.map((s0, q) => Kutu(this, cx - CW / 2 + 106, Y0 + q * ara, s0, "govde", { px: 27, kok: [0, 0.5] })),
             yk = Math.min(1, (CW - 170) / Math.max(...yz.map((q) => q.width))); // bütün satırlar aynı boyda
           sat.forEach((s0, q) => {
             let y = Y0 + q * ara;
@@ -24618,10 +24678,14 @@ class Ms {
       o.fillCircle(7, 6, 1.8),
       this.marker.add(o),
       e.tweens.add({ targets: this.marker, y: -this.ust - 64, yoyo: !0, repeat: -1, duration: 900, ease: "Sine.InOut" }));
-    let l = "kahraman_" + t.id + "_yuru";
+    // giyilmiş kıyafetin sayfaları indiyse hareketler onlardan oynar
+    this.ky = kiyafet(t.id);
+    if (this.ky && !Q(this.ky.art + "_yuru")) this.ky = null;
+    this.sanat = this.ky?.art ?? "kahraman_" + t.id;
+    let l = this.sanat + "_yuru";
     if (Q(l)) {
-      if (((this.walkAnim = l), (this.img = Ft(e, l, "kahraman_" + t.id, Ts)), Q("kahraman_" + t.id + "_saldiri")))
-        this.atkAnim = "kahraman_" + t.id + "_saldiri";
+      if (((this.walkAnim = l), (this.img = Ft(e, l, "kahraman_" + t.id, Ts)), Q(this.sanat + "_saldiri")))
+        this.atkAnim = this.sanat + "_saldiri";
     } else this.img = de(e.add.image(0, 0, "kahraman_" + t.id), "kahraman_" + t.id, Ts);
     // kahraman öne çıksın: arkasında sıcak altın bir ışık (kahraman sancağı rengi), yerde daha geniş ve koyu gölge
     let isik = M("z_isik") ? e.add.image(0, -80, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.28).setTint(16766080) : null;
@@ -24670,6 +24734,20 @@ class Ms {
       ay = this.capaY ?? this.guardY;
     if (this.alive && Math.hypot(this.x - ax, this.y - ay) <= KAHRAMAN_TASMA) ((this.guardX = this.x), (this.guardY = this.y));
   }
+  // kıyafetli kahraman düşünce yerinde ölüm işareti durur; geri gelince silinir
+  dustuIsareti() {
+    this.dustuKaldir();
+    if (!M("isaret_dustu")) return;
+    let k = wt(this.s.add.image(this.x, this.y - 34, "isaret_dustu").setOrigin(0.5, 1), 112).setDepth(this.y + 400), // kalabalığın ve tozun üstünde okunur
+      b = k.scale;
+    (k.setScale(b * 0.4).setAlpha(0), this.s.tweens.add({ targets: k, scale: b, alpha: 1, delay: 260, duration: 320, ease: "Back.Out" }));
+    this.dustu = k;
+  }
+  dustuKaldir() {
+    let k = this.dustu;
+    this.dustu = null;
+    if (k?.scene) (this.s.tweens.killTweensOf(k), this.s.tweens.add({ targets: k, alpha: 0, duration: 260, onComplete: () => k.destroy() }));
+  }
   takeHit(e) {
     if (!this.alive) return;
     if (
@@ -24686,9 +24764,9 @@ class Ms {
       )
         this.birakHepsi();
       ((this.engaged = null), this.s.fx.dust(this.x, this.y, !0));
-      let t = "kahraman_" + this.def.id + "_olum";
+      let t = this.sanat + "_olum";
       if (this.walkAnim && Q(t)) (this.play(t, 0.9, !0), this.marker.setAlpha(0.35));
-      else this.view.setVisible(!1);
+      else (this.view.setVisible(!1), (this.oneShot = null), this.dustuIsareti());
     }
   }
   update(e) {
@@ -24696,7 +24774,8 @@ class Ms {
     if (!this.alive) {
       if (((this.respawnT -= e), this.tickOneShot(e), this.respawnT <= 0)) {
         ((this.alive = !0), (this.hp = this.maxHp));
-        let l = "kahraman_" + this.def.id + "_kalk";
+        let l = this.sanat + "_kalk";
+        this.dustuKaldir();
         if (this.oneShot && Q(l))
           (this.play(l, 0.7, !1), this.marker.setAlpha(1), this.s.fx.ring(this.x, this.y, 70, 15255674, 500, 6));
         else
@@ -24776,7 +24855,7 @@ class Ms {
       if (this.walkAnim) {
         this.oneShot = null;
         let d = this.walkKeyFor(i, r);
-        (this.setAnim(d), (this.walkPhase += l / hi), Se(this.img, d, this.walkPhase));
+        (this.setAnim(d), (this.walkPhase += l / (this.ky ? (d === this.walkAnim ? this.ky.adim.yan : this.ky.adim.dik) : hi)), Se(this.img, d, this.walkPhase));
       } else {
         let once = Math.sin(this.bobT);
         ((this.bobT += (l / 46) * Math.PI), (this.img.y = -Math.abs(Math.sin(this.bobT)) * 9), (this.img.angle = Math.sin(this.bobT) * 4.5));
@@ -24794,8 +24873,8 @@ class Ms {
         let d = (1 - Math.max(0, this.attackCd) / this.def.rate + ui) % 1;
         Se(this.img, this.atkAnim, d);
       } else {
-        let d = "kahraman_" + this.def.id + "_bekle";
-        if (Q(d)) ((this.idleT += e), this.setAnim(d), Se(this.img, d, this.idleT / 6));
+        let d = this.sanat + "_bekle";
+        if (Q(d)) ((this.idleT += e), this.setAnim(d), Se(this.img, d, this.idleT / (this.ky?.nefes ?? 6)));
         else (this.setAnim(this.walkAnim), Se(this.img, this.walkAnim, 0));
       }
     }
@@ -28459,7 +28538,7 @@ class Rs extends Phaser.Scene {
     a.def.id !== "aldric" && V("ses_kahraman_" + a.def.id + "_yetenek", { volume: 0.7, minGapMs: 1500, maxLive: 1 });
     // büyüyü kahraman yapar: büyünün yapıldığı yöne döner ve yetenek animasyonunu oynatır
     {
-      let yk = "kahraman_" + a.def.id + "_yetenek";
+      let yk = a.sanat + "_yetenek";
       if (a.walkAnim && Q(yk) && !a.oneShot) ((a.face = t >= a.x ? 1 : -1), a.play(yk, 0.8, !1));
     }
     let r = a.power * (a.carp?.buyuGuc ?? 1) * (ust ? 1.6 : 1);
@@ -31424,6 +31503,13 @@ function muhurKalan() {
 }
 var HARITA_AC = null;
 // 0: yok, 1: Hanedan Hamisi, 2: Kral Naibi (Naip, Hami'nin üstüdür; ikisi birden sayılmaz)
+// Kahraman kıyafeti (26 Ara onayı): Kral Naibi'yle Aldric'e Naip Zırhı. Kendi sayfaları (araclar/kukla), kendi gücü; esitSart'ta yalnız görünüm.
+// Ölüm animasyonu yok: yerinde ölüm işareti (isaret_dustu) durur, süre dolunca kahraman geri gelir.
+var KIYAFET = { aldric: { ad: "naip", art: "kahramannaip_aldric", kritik: 0.15, can: 1.3, guc: 1.15, bekleme: 0.9, adim: { yan: 86, dik: 62 }, nefes: 2 } };
+function kiyafet(h) {
+  let k = KIYAFET[h];
+  return k && P().magaza?.[k.ad] && P().kiyafet?.[h] !== !1 ? k : null;
+}
 function hamiDuzey() {
   let k = P().magaza;
   return k?.naip ? 2 : k?.hami ? 1 : 0;

@@ -942,11 +942,11 @@ def b_g1_ilk_savas_oncesi(pg, o):
         raise RuntimeError(f'{sn} sn icinde olmadi: {kosul[:90]}; acik sahneler ' + str(p_.evaluate("()=>window.__game?.scene?.getScenes(true).map(s=>s.scene.key)")))
     ctx = pg.context.browser.new_context(viewport={'width': 932, 'height': 430}, service_workers='block'); p2 = ctx.new_page()
     try:
-        p2.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.clear();localStorage.setItem('hk-dil','tr')}window.__sah=[];setInterval(()=>{const g=window.__game;if(g&&g.scene)for(const sc of g.scene.getScenes(true))if(!window.__sah.includes(sc.scene.key))window.__sah.push(sc.scene.key)},50)")
+        p2.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.clear();localStorage.setItem('hk-dil','tr')}window.__sah=[];setInterval(()=>{const g=window.__game;{const o=g?.scene?.getScene('Opening');if(o?.sys?.events&&!o.__say){o.__say=1;window.__oyunMs=0;o.sys.events.on('update',(z,d)=>window.__oyunMs+=d)}}if(g&&g.scene)for(const sc of g.scene.getScenes(true))if(!window.__sah.includes(sc.scene.key))window.__sah.push(sc.scene.key)},50)")
         p2.goto(pg.url)
         bekle(p2, "!!(window.__game&&window.__game.scene.getScene('Opening')?.baslaGor===true)", 90)
-        # ekran kartsiz makinede (saniyede 10 kareden az) duvar saati cizim hizini olcer: orada oyunun kendi saatine bakilir
-        SAAT = "()=>{const g=window.__game,o=g.scene.getScene('Opening');return g.loop.actualFps<10?o.time.now-(o.time.startTime||0):performance.now()}"
+        # ekran kartsiz makinede (saniyede 10 kareden az) duvar saati cizim hizini olcer: orada acilisin gercekten ilerledigi sure (animasyonlara verilen adimlarin toplami) sayilir
+        SAAT = "()=>{const g=window.__game,o=g.scene.getScene('Opening');return g.loop.actualFps<10?(window.__oyunMs||0):performance.now()}"
         t = p2.evaluate(SAAT)
         if t > 8000: out.append(f'ilk açılışta BAŞLA istemi {t/1000:.1f} sn > 8 sn')
         xy = p2.evaluate("""()=>{const g=window.__game,o=g.scene.getScene('Opening'),b=o.gecT.getBounds(),r=document.querySelector('canvas').getBoundingClientRect(),k=r.width/g.scale.width;return [r.left+(b.x+b.width/2)*k,r.top+(b.y+b.height/2)*k]}""")
