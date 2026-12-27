@@ -1,0 +1,48 @@
+{
+ "h14d": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1194": [
+    "halka kalede %1"
+   ]
+  },
+  "eski_x": 1445,
+  "eski_y": 653,
+  "uzaklik": 90,
+  "x": 1455,
+  "y": 645
+ },
+ "h15d": {
+  "durum": "korundu",
+  "x": 1741,
+  "y": 447
+ },
+ "h15t": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "halka kalede %12"
+   ],
+   "1194": [
+    "govde kalede %1",
+    "halka kalede %14"
+   ],
+   "667": [
+    "govde kalede %1",
+    "halka kalede %15"
+   ],
+   "844": [
+    "govde kalede %1",
+    "halka kalede %15"
+   ],
+   "932": [
+    "halka kalede %9"
+   ]
+  },
+  "eski_x": 1967,
+  "eski_y": 646,
+  "uzaklik": 120,
+  "x": 1941,
+  "y": 691
+ }
+}

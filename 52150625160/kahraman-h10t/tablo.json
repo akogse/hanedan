@@ -1,0 +1,57 @@
+{
+ "h10d": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "halka kalede %7"
+   ],
+   "1194": [
+    "halka kalede %9"
+   ],
+   "667": [
+    "halka kalede %5"
+   ],
+   "844": [
+    "halka kalede %6"
+   ],
+   "932": [
+    "halka kalede %1"
+   ]
+  },
+  "eski_x": 1768,
+  "eski_y": 674,
+  "uzaklik": 130,
+  "x": 1758,
+  "y": 648
+ },
+ "h10t": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "halka kalede %12"
+   ],
+   "1194": [
+    "halka kalede %12"
+   ],
+   "667": [
+    "halka kalede %13"
+   ],
+   "844": [
+    "halka kalede %12"
+   ],
+   "932": [
+    "halka kalede %15"
+   ]
+  },
+  "eski_x": 1750,
+  "eski_y": 573,
+  "uzaklik": 134,
+  "x": 1736,
+  "y": 569
+ },
+ "h11t": {
+  "durum": "korundu",
+  "x": 1863,
+  "y": 586
+ }
+}

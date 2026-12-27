@@ -1,0 +1,23 @@
+h14d 844 tamam
+h15t 844 tamam
+h15d 844 HATA Page.evaluate: TypeError: Cannot read properties of null (reading 'sourceSize')
+h15d 844 tamam
+h14d 667 tamam
+h15t 667 tamam
+h15d 667 HATA Page.evaluate: TypeError: Cannot read properties of null (reading 'sourceSize')
+h15d 667 tamam
+h14d 932 tamam
+h15t 932 tamam
+h15d 932 HATA Page.evaluate: TypeError: Cannot read properties of null (reading 'sourceSize')
+h15d 932 tamam
+h14d 1050 tamam
+h15t 1050 tamam
+h15d 1050 HATA Page.evaluate: TypeError: Cannot read properties of null (reading 'sourceSize')
+h15d 1050 tamam
+h14d 1194 tamam
+h15t 1194 tamam
+h15d 1194 HATA Page.evaluate: TypeError: Cannot read properties of null (reading 'sourceSize')
+h15d 1194 tamam
+h14d secildi 1455 645 eski kusur: {'1194': ['halka kalede %1']}
+h15d korundu 1741 447  
+h15t secildi 1941 691 eski kusur: {'667': ['govde kalede %1', 'halka kalede %15'], '844': ['govde kalede %1', 'halka kalede %15'], '932': ['halka kalede %9'], '1050': ['halka kalede %12'], '1194': ['govde kalede %1', 'halka kalede %14

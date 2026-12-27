@@ -1,0 +1,37 @@
+{
+ "h08d": {
+  "durum": "korundu",
+  "x": 1310,
+  "y": 590
+ },
+ "h09d": {
+  "durum": "secildi",
+  "eski_kusur": {
+   "1050": [
+    "cubuk kalede %7"
+   ],
+   "1194": [
+    "cubuk kalede %9"
+   ],
+   "667": [
+    "cubuk kalede %9"
+   ],
+   "844": [
+    "cubuk kalede %9"
+   ],
+   "932": [
+    "cubuk kalede %8"
+   ]
+  },
+  "eski_x": 1660,
+  "eski_y": 590,
+  "uzaklik": 67,
+  "x": 1640,
+  "y": 604
+ },
+ "h09t": {
+  "durum": "korundu",
+  "x": -186,
+  "y": 810
+ }
+}

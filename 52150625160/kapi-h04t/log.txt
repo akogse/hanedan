@@ -1,0 +1,17 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (176, 338), 'barracks': (179, 182), 'fire': (171, 221), 'frost': (168, 232), 'ballista': (165, 168), 'storm': (191, 365), 'eagle': (179, 335), 'alchemist': (138, 365), 'rune': (185, 253)} -> en genis storm en yuksek storm
+h04t: cikis 2 ihlal=[] olculemez=['agiz']
+   667x375 agiz: olculemez {'kayma': 0.16, 'dolu': 1.0, 'kale_kay': [-0.0, -5.1], 'yol_en': 55, 'agiz_en': 31} sinirda (olcum belirsizligi +-0.27)
+   1050x450 agiz: olculemez {'kayma': 0.2, 'dolu': 1.0, 'kale_kay': [0.0, 6.1], 'yol_en': 74, 'agiz_en': 31} sinirda (olcum belirsizligi +-0.17)
+h04d: cikis 2 ihlal=[] olculemez=['agiz']
+   844x390 agiz: olculemez {'kayma': 0.1, 'dolu': 1.0, 'kale_kay': [-0.0, -3.1], 'yol_en': 61, 'agiz_en': 30} sinirda (olcum belirsizligi +-0.22)
+h05t: cikis 1 ihlal=['dusman_boyada', 'kule_hud', 'taban_yol'] olculemez=['agiz']
+   667x375 agiz: olculemez {'kayma': 0.21, 'dolu': 1.0, 'kale_kay': [-0.0, -5.7], 'yol_en': 77, 'agiz_en': 28} sinirda (olcum belirsizligi +-0.30)
+   667x375 dusman_boyada: ihlal 0.036 en uzun 184
+   844x390 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   844x390 dusman_boyada: ihlal 0.03 en uzun 184
+   1050x450 taban_yol: ihlal 0.0 G5 0 G5>3,13
+   1050x450 kule_hud: ihlal 0.084 G1 HUD %8 G2 HUD %5 G4 HUD %6
+   1050x450 dusman_boyada: ihlal 0.012 en uzun 80
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1194x834 dusman_boyada: ihlal 0.04 en uzun 184
+harita kapisi: 3 harita, 1 ihlalli, 2 olculemeyen, 0 gecti -> cikis 1
