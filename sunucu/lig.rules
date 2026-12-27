@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function giris() { return request.auth != null; }
+    // gün: 1970'ten beri UTC gün sayısı; hafta pazartesi başlar (kaynak/lig.js ile aynı)
+    function gun() { return int(request.time.toMillis() / 86400000); }
+    function hafta() { return int((gun() + 3) / 7); }
+    function sira() { return string((gun() + 3) % 7); }
+    function satir(y, e) {
+      return y.keys().hasOnly(['a', 'b', 'h', 'w', 'g'])
+        && y.a is int && y.a >= 0 && y.a < 1000 && y.b is int && y.b >= 0 && y.b < 1000
+        && y.h in ['aldric', 'sarya', 'velmora', 'thorgar']
+        && y.w is int && y.w >= 0 && y.w < 100000000
+        && y.g is map
+        // yalnız bugünün puanı değişir, yalnız artar, güce göre akla yatkın kalır
+        && y.g.diff(e).affectedKeys().hasOnly([sira()])
+        && (!(sira() in y.g) || (y.g[sira()] is int && y.g[sira()] >= e.get(sira(), 0) && y.g[sira()] <= y.w * 160 + 20000));
+    }
+    match /lig/{id} {
+      allow get: if giris();
+      allow create: if giris() && id.split('-')[0] == string(hafta())
+        && request.resource.data.keys().hasOnly(['u']) && request.resource.data.u.keys().hasOnly([request.auth.uid])
+        && satir(request.resource.data.u[request.auth.uid], {});
+      allow update: if giris() && id.split('-')[0] == string(hafta())
+        && request.resource.data.keys().hasOnly(['u'])
+        && request.resource.data.u.diff(resource.data.u).affectedKeys().hasOnly([request.auth.uid])
+        && request.auth.uid in request.resource.data.u
+        && request.resource.data.u.size() <= 60
+        && satir(request.resource.data.u[request.auth.uid], resource.data.u.get(request.auth.uid, {'g': {}}).g);
+    }
+    match /kapi/{id} {
+      allow get: if giris();
+      allow create: if giris() && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
+      allow update: if giris() && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == resource.data.n + 1;
+    }
+  }
+}

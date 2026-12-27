@@ -1,0 +1,36 @@
+DYNASTY SIEGE - THRONE DUEL, LEAGUES AND ALLIANCE WAR: 7 IMAGES
+
+Look at the reference images first. They come from the finished game: painterly dark medieval fantasy, rich hand-painted texture, gold and royal blue metalwork.
+- ref_1: the four heroes. ref_2: the frame of a round button. ref_3: the arena you painted for the boss battle (style reference). ref_4: a battle on a phone; the camera looks slightly down. ref_5: badges, chest and title ribbon of the game (material reference). ref_6: layout of the duel arena (only a plan, not a style).
+
+Players now fight each other: THRONE DUEL (four heroes against the four heroes of another player), LEAGUES (50 players climb and fall every week) and ALLIANCE WAR (two alliances fight for one week).
+
+Make the images one after the other, each as its own file. If some already exist in this chat, keep them and go on. No text, letters or numbers in any image.
+
+
+IMAGE 1: duello_arena.png - 1536x1024, the empty duel arena, no figures. The great throne hall of the kingdom, seen as in ref_4. Follow ref_6:
+- FLOOR: one large, flat, empty floor of pale warm marble with a huge worn sun inlay in the middle. BRIGHT enough that dark armoured figures stand out clearly. Nothing stands on it.
+- Centre back: the empty golden throne on wide steps, lit by a tall window. This is the prize. The hall is about equal on both sides, so that no team has an advantage: royal BLUE banners and blue fire bowls on the left, CRIMSON banners and red fire bowls on the right.
+- Behind the columns galleries with a dark, blurred crowd of spectators, only shadows.
+- Everything important lies in the red SAFE ZONE. Outside it the hall continues, richly painted up to all four edges, because different phones show different amounts. No frame, no black border, no empty dark corners.
+- It must feel different from ref_3: warm, golden, noble, not a tomb.
+
+IMAGE 2: duello_afis.png - 1536x1024, full picture, the poster of the duel. Left: Aldric, Sarya, Velmora and Thorgar exactly as in ref_1, in cold blue light. Right: the SAME four heroes as dark rivals in crimson and black armour and cloth, in red light, charging at them. Aldric and the crimson Aldric cross swords in the middle, sparks fly, the golden throne shines behind them. Heroic, not bloody. Keep all faces inside the middle two thirds of the height, because long phones cut off the top and bottom.
+
+IMAGE 3: lig_armalari.png - 1536x1024, truly transparent background, 5 league crests, the same basic shape and size, each clearly more precious than the one before, so that a player burns to have the next one:
+1 BRONZE: a plain worn bronze shield with one sword. 2 SILVER: polished silver, two crossed swords, a small wing on each side. 3 GOLD: golden shield with lion head and laurel. 4 DRAGON: dark steel and gold, a dragon coils around the shield, glowing red gem. 5 THRONE: the richest of all, white gold and royal blue, crowned throne in the shield, golden wings, sun rays of metal, large sapphire.
+Two rows (3 above, 2 below), clear space between them, none touching, each readable at the size of a fingernail.
+
+IMAGE 4: ittifak_armalari.png - 1536x1024, truly transparent background, 8 alliance crests in 2 rows of 4, same shield shape, same size, gold rim, each with its own beast and its own enamel colour, so that they can be told apart at a glance: 1 wolf on grey-blue, 2 lion on red, 3 dragon on dark green, 4 raven on black-violet, 5 bear on brown, 6 eagle on royal blue, 7 stag on forest green, 8 serpent on turquoise. The beasts are raised metal reliefs, strong and simple.
+
+IMAGE 5: ittifak_savasi.png - 1536x1024, full picture, background of the alliance war window. Two huge war camps face each other across a valley at dawn: on the left tents, siege towers and countless banners in royal BLUE, on the right the same in CRIMSON. In the middle a ruined bridge and a single golden war banner stuck in the ground, not yet taken by anybody. The upper and lower quarter are calm and rather dark, because the game places text there.
+
+IMAGE 6: rekabet_dugmeleri.png - 1536x1024, truly transparent background, 3 round buttons in one row, same size, frame of the same material and painting as ref_2, inside on dark blue: 1 THRONE DUEL: a blue and a red sword crossed in front of a small throne. 2 LEAGUE: a golden cup with laurel. 3 ALLIANCE: two armoured hands shaking in front of a shield. Clear space between them, readable at the size of a fingernail.
+
+IMAGE 7: rekabet_nesneleri.png - 1536x1024, truly transparent background, 6 separate objects in 2 rows of 3, none touching:
+1 a BLUE ground ring in the perspective of ref_4 (an ellipse about three times as wide as high), glowing royal-blue and gold rune ring, empty inside: it lies under the player's own hero. 2 exactly the same ring in CRIMSON: it lies under the rival's hero. 3 the victory emblem: golden laurel wreath with a crown and two crossed swords. 4 the defeat emblem: the same wreath in cracked dark iron with a broken sword. 5 the revenge emblem: a crimson wax seal with a dagger through it. 6 the alliance war chest: a large armoured chest with a banner pole on each side, gold and royal blue, closed.
+
+
+If you have a better idea for one of the images, use it, as long as the layout in ref_6, the number and order of the objects and the strict rules stay the same.
+
+Give everything at the end in one file: Duello_ve_Ittifak_Teslim.zip

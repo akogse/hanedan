@@ -5711,6 +5711,38 @@ var $t = {
   "bonus.baslik": "Krallık bonusları",
   "bonus.kapali": "{yer} düştü: bonusu kapalı",
   "map.donus": "Dönüş",
+  "lig.k0": "Tunç Ligi",
+  "lig.k1": "Gümüş Ligi",
+  "lig.k2": "Altın Ligi",
+  "lig.k3": "Ejder Ligi",
+  "lig.k4": "Taht Ligi",
+  "lig.bekle": "Tablo geliyor...",
+  "lig.yok": "Tablo şu an gelmedi. Puanın kayıtlı, bağlantı gelince yazılır.",
+  "lig.gun": "Bugün",
+  "lig.hafta": "Bu Hafta",
+  "lig.sen": "Sen",
+  "lig.rakip": "Rakibin",
+  "lig.rakipBas": "Günün Rakibi",
+  "lig.rakipYok": "Bugün ligine katılan ilk savaşçısın. Rakibin birazdan belli olur.",
+  "lig.ondesin": "Öndesin! Farkı koru.",
+  "lig.esit": "Berabere. Bir darbe yeter.",
+  "lig.geridesin": "Geçmek için {n} hasar",
+  "lig.odulBas": "{n}. sıranın ödülü",
+  "lig.sure": "Ödüllere {t}",
+  "lig.yuksel": "Hafta sonunda ilk {n} oyuncu üst lige çıkar",
+  "lig.zirve": "En üst ligdesin. Tahtını koru.",
+  "lig.sonucBas": "Dünün Sonucu",
+  "lig.sira": "{n}. sıra / {k}",
+  "lig.yendin": "Rakibin {ad} yenildi!",
+  "lig.yenildin": "Rakibin {ad} öne geçti",
+  "lig.ciktin": "Yükseldin: {l}",
+  "lig.dustun": "Düştün: {l}",
+  "lig.kaldin": "Hafta bitti: {l}",
+  "lig.devam": "Yeniden Saldır",
+  "lig.dugme": "Lig",
+  "lig.gecti": "{ad} seni geçti!",
+  "lig.gectiler": "{n} kişi seni geçti!",
+  "lig.sampiyon": "Dünün şampiyonu: {ad}",
   "bk.ad": "Vorgath, Mührün Bekçisi",
   "bk.kisa": "Vorgath",
   "bk.alt": "Kemik Kral’ın mezarını bin yıldır bekliyor. Karşısına bütün kahramanlarınla çık.",
@@ -7166,6 +7198,38 @@ var Ls = {
   "bonus.baslik": "Kingdom bonuses",
   "bonus.kapali": "{yer} has fallen: its bonus is off",
   "map.donus": "Return",
+  "lig.k0": "Bronze League",
+  "lig.k1": "Silver League",
+  "lig.k2": "Gold League",
+  "lig.k3": "Dragon League",
+  "lig.k4": "Throne League",
+  "lig.bekle": "Fetching the table...",
+  "lig.yok": "The table could not be fetched. Your score is saved and will be sent when you are back online.",
+  "lig.gun": "Today",
+  "lig.hafta": "This Week",
+  "lig.sen": "You",
+  "lig.rakip": "Your rival",
+  "lig.rakipBas": "Rival of the Day",
+  "lig.rakipYok": "You are the first warrior in your league today. Your rival will appear soon.",
+  "lig.ondesin": "You lead! Hold the gap.",
+  "lig.esit": "A tie. One blow will do.",
+  "lig.geridesin": "{n} damage to overtake",
+  "lig.odulBas": "Prize for rank {n}",
+  "lig.sure": "Prizes in {t}",
+  "lig.yuksel": "At the end of the week the top {n} rise to the next league",
+  "lig.zirve": "You are in the highest league. Hold your throne.",
+  "lig.sonucBas": "Yesterday’s Result",
+  "lig.sira": "Rank {n} of {k}",
+  "lig.yendin": "Your rival {ad} is beaten!",
+  "lig.yenildin": "Your rival {ad} pulled ahead",
+  "lig.ciktin": "Promoted: {l}",
+  "lig.dustun": "Relegated: {l}",
+  "lig.kaldin": "The week is over: {l}",
+  "lig.devam": "Attack Again",
+  "lig.dugme": "League",
+  "lig.gecti": "{ad} overtook you!",
+  "lig.gectiler": "{n} players overtook you!",
+  "lig.sampiyon": "Yesterday’s champion: {ad}",
   "bk.ad": "Vorgath, Warden of the Seal",
   "bk.kisa": "Vorgath",
   "bk.alt": "A thousand years he has guarded the Bone King’s tomb. Face him with every hero you have.",
@@ -17297,6 +17361,16 @@ class _s extends Phaser.Scene {
     this.time.delayedCall(this.yeniAcildi ? 1800 : 300, () => this.vakaTomari());
     this.time.delayedCall(this.yeniAcildi ? 4200 : P().yeniVaka ? 3900 : 1200, () => this.rehberKontrol());
     puanSor(this);
+    // biten günün lig ödülü: başka pencere açık değilken bir kez
+    if (Lig.acik()) {
+      Lig.gonder();
+      this.time.delayedCall(this.yeniAcildi ? 5200 : 2200, async () => {
+        let s = await Lig.hesap().catch(() => null);
+        if (!s) return;
+        let ac = () => (!this.sys.isActive() ? 0 : this.modal.length || this.rehberAcik ? this.time.delayedCall(700, ac) : (this.plakaYenile?.(), ligSonuc(this, s)));
+        ac();
+      });
+    }
     if (Gelir.teklifBekliyor(P(), Date.now())) this.time.delayedCall(150, () => this.zaferTeklifi(e?.secimAc));
     else if (e?.secimAc) this.time.delayedCall(350, () => this.stagePanel(ce.find((q) => q.id === e.secimAc)));
     // N77: Vakayiname kendiliğinden açılmaz; yeni sayfa düğmesindeki mühürle gösterilir, açmak oyuncunundur
@@ -21042,8 +21116,22 @@ class _s extends Phaser.Scene {
         t.add(cer);
         this.textures.exists("bk_afis") ? kur() : sayfaIste(this, ["bk_afis"], kur);
         t.add(sigdir(this.add.text(0, PH / 2 - 216, ac ? m("bk.gunun", { ad: m(he[bekciGunun()].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0] }) : m("bk.kilit"), z(34, "#f4dc90", "900")).setOrigin(0.5), AW - 40));
-        ac && t.add(sigdir(this.add.text(-AW / 2 + 20, PH / 2 - 118, m("bk.sev", { n: bekciKayit().sev }) + "   ·   " + m("bk.hak", { n: hk }) + (bekciKayit().bugun ? "\n" + m("bk.bugun", { n: sayiYaz(bekciKayit().bugun) }) : ""), { ...z(34, "#ffcf7a", "900"), lineSpacing: 6 }).setOrigin(0, 0.5), 900));
-let gir = () => (V("ui_tik"), this.closeModal(), this.scene.start("Bekci"));
+        ac && t.add(sigdir(this.add.text(-AW / 2 + 20, PH / 2 - 118, m("bk.sev", { n: bekciKayit().sev }) + "   ·   " + m("bk.hak", { n: hk }) + (bekciKayit().bugun ? "\n" + m("bk.bugun", { n: sayiYaz(bekciKayit().bugun) }) : ""), { ...z(34, "#ffcf7a", "900"), lineSpacing: 6 }).setOrigin(0, 0.5), Lig.acik() ? 600 : 900));
+        // lig: sıram, beni geçenler ve dünün şampiyonu afişin üstünde
+        if (ac && Lig.acik()) {
+          let lb = F(this, 40, PH / 2 - 112, 320, 92, m("lig.dugme"), () => (V("ui_tik"), ligPanel(this)), "blue", { size: 34 });
+          t.add(lb);
+          Lig.bugun().then((v) => {
+            if (!t.active) return;
+            let ust = v.gecen.length ? m(v.gecen.length === 1 ? "lig.gecti" : "lig.gectiler", { ad: ligAd(v.gecen.at(-1)), n: v.gecen.length }) : v.sampiyon ? m("lig.sampiyon", { ad: ligAd(v.sampiyon) }) : null;
+            lb.setLabel?.(m("lig.dugme") + " · " + v.sira + (Jt === "tr" ? "." : ""));
+            if (ust) {
+              let y = sigdir(this.add.text(0, 172, ust, { ...z(36, v.gecen.length ? "#ffb29a" : "#ffe39a", "900"), stroke: "#120a04", strokeThickness: 6 }).setOrigin(0.5), AW - 260);
+              t.add([this.add.nineslice(0, 172, "z_fiyat_plakasi", void 0, y.displayWidth + 110, 66, 40, 40, 28, 28), y]);
+            }
+          }, () => {});
+        }
+        let gir = () => (V("ui_tik"), this.closeModal(), this.scene.start("Bekci"));
         t.add(F(this, 420, PH / 2 - 112, 400, 92, m(!ac ? "etk.kilit" : hk ? "bk.basla" : ekli ? "bk.ek" : "bk.yarin"), async () => (ac && hk ? gir() : ekli ? (await bekciEkHak(this)) && gir() : this.toast(m(ac ? "bk.yarin" : "bk.kilit"))), ac && (hk || ekli) ? "gold" : "stone", { size: 34, icon: ekli && !habercisiz() ? "ikon_oynat" : null }));
         return [t, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 30), () => this.closeModal())];
       }

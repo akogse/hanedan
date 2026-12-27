@@ -20,7 +20,7 @@ function bekciAcik() {
 }
 function bekciKayit() {
   let b = (P().bekci ??= { sev: 1, rekor: 0, gun: "", kul: 0 });
-  if (b.gun !== gunTarih()) ((b.gun = gunTarih()), (b.kul = 0), (b.bugun = 0), (b.ek = 0));
+  if (b.gun !== ligGun()) ((b.gun = ligGun()), (b.kul = 0), (b.bugun = 0), (b.ek = 0));
   return b;
 }
 function bekciHak() {
@@ -29,8 +29,7 @@ function bekciHak() {
 }
 // günün kahramanı: her gün sıradaki kahraman %50 fazla vurur (herkes için aynı); saflarda yoksa seçili kahraman
 function bekciGunun() {
-  let g = Math.floor(new Date(gunTarih() + "T12:00:00").getTime() / 864e5),
-    id = BK_SIRA[(Number.isFinite(g) ? g : 0) % 4];
+  let id = BK_SIRA[ligGun() % 4];
   return kahramanAcik(id) ? id : P().hero;
 }
 function bekciCan(sev) {
@@ -688,6 +687,7 @@ class Bekci extends Phaser.Scene {
     kay.bugun = Math.round((kay.bugun ?? 0) + puan);
     for (let h of this.kahr) P().heroXp[h.id] = (P().heroXp[h.id] ?? 0) + Math.round(20 + 60 * Math.min(2, this.yikim + oran));
     (istat("bekci"), j());
+    Lig.puanYaz(kay.bugun);
     this.kukre(1.1);
     this.time.delayedCall(1100, () => this.events.emit("sonuc", { yikim: this.yikim, oran, sn, od, tas, rekor, puan, bugun: kay.bugun }));
   }
@@ -815,7 +815,10 @@ class BekciHud extends Phaser.Scene {
       ol = Math.min(1, 900 / Math.max(1, top)),
       x = (-top * ol) / 2;
     for (let k of ks) (k.setX(x).setScale(ol), (x += (k.gen + 50) * ol), c.add(k));
-    y(m(s.yikim ? "bk.sonraki" : "bk.ipucu", { n: this.b.sev }), 190, z(30, "#e9e1cc", "800"));
+    let alt = sigdir(this.add.text(0, 190, m(s.yikim ? "bk.sonraki" : "bk.ipucu", { n: this.b.sev }), z(30, "#e9e1cc", "800")).setOrigin(0.5), 900);
+    c.add(alt);
+    // ligdeki yeni yeri: geldiğinde aynı satıra yazılır
+    Lig.acik() && Lig.bugun(!0).then((v) => alt.scene && sigdir(alt.setScale(1).setText(m("lig.k" + v.kad) + "  ·  " + m("lig.sira", { n: v.sira, k: v.t.length })).setColor("#ffd560"), 900), () => {});
     let iki = hak || reklam,
       yeniden = () => (this.scene.stop(), this.b.scene.restart());
     c.add(F(this, iki ? -215 : 0, 282, 380, 92, m("end.map"), () => this.b.scene.start("Map"), iki ? "stone" : "gold", { size: 32 }));
