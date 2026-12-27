@@ -1,0 +1,13 @@
+exec(open('/tmp/h/mg.py').read().split('\nwith sync_playwright()')[0])
+def adim(pg,n=60): pg.evaluate("(n)=>{const s=%s; let z=window.__z2=Math.max(window.__z2??0,window.__game.loop.time); for(let i=0;i<n;i++){z+=33;s.sys.step(z,33)} window.__z2=z}"%M,n)
+with sync_playwright() as p:
+    br,pg,errs=acik(p,*map(int,BB.split('x')))
+    pg.evaluate("()=>{P().magaza={}; P().diamonds=0; P().taslar={cirak:0,usta:0,kral:0}; P().bestStars={1:3,2:3,3:3}; P().takvim={gun:1,son:gunTarih()}; const g=window.__game; g.scene.getScenes(true)[0].scene.start('Map')}"); pg.wait_for_timeout(9000); adim(pg); pg.evaluate("()=>%s.closeModal()"%M); adim(pg,20)
+    pg.evaluate("()=>%s.magaza('hami')"%M); pg.wait_for_timeout(5000); adim(pg,20)
+    pg.evaluate("()=>{const s=%s; s.satinAl('p6',0,0,s.modal.at(-1)); }"%M); adim(pg,10)
+    r=pg.evaluate("()=>{const s=%s,g=window.__game,c=s.children.list.at(-1).list.find(q=>q.list),k=c.getWorldTransformMatrix(),b=g.canvas.getBoundingClientRect(),m=s.cameras.main; return [b.left+(k.tx-170*k.a-m.worldView.x)*m.zoom*b.width/g.scale.width,b.top+(k.ty+130*k.d-m.worldView.y)*m.zoom*b.height/g.scale.height]}"%M)
+    pg.mouse.move(*r); pg.wait_for_timeout(400); pg.mouse.down(); pg.wait_for_timeout(400); pg.mouse.up(); pg.wait_for_timeout(2500); adim(pg,20); pg.screenshot(path=f"{OUT}/ucus_{BB}.jpg",type='jpeg',quality=90,timeout=120000)
+    adim(pg,60); pg.wait_for_timeout(9000); adim(pg,60); pg.wait_for_timeout(5000); adim(pg,40); pg.wait_for_timeout(1500)
+    pg.screenshot(path=f"{OUT}/alindi_{BB}.jpg",type='jpeg',quality=92,timeout=120000); print(pg.evaluate("()=>JSON.stringify([P().magaza,P().diamonds,P().taslar])"),flush=True)
+    pg.evaluate("()=>%s.closeModal()"%M); adim(pg,60); pg.wait_for_timeout(2500); pg.screenshot(path=f"{OUT}/harita_{BB}.jpg",type='jpeg',quality=92,timeout=120000)
+    print(pg.evaluate("()=>JSON.stringify([magazaTeslim('p6'),magazaTeslim('p5'),P().diamonds,(()=>{pazarKayit().hazine=2;P().diamonds=1e6;return [pazarAl('hazine'),pazarAl('hazine')]})(),yildizKilidi(1),yildizKilidi(2),yildizKilidi(4)])")); print(errs[:4]); br.close()

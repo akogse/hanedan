@@ -231,7 +231,7 @@ def _():
 def _():
     out = []
     g = govde(r'var MAGAZA = ')
-    fazla = set(re.findall(r'(\w+):', re.sub(r'"[^"]*"', '""', g))) - {'baslangic', 'p1', 'p2', 'p3', 'p4', 'reklamsiz', 'muhur', 'ad', 'elmas', 'hazine', 'bonus', 'fiyat', 'tr', 'en', 'gunluk', 'gun'}
+    fazla = set(re.findall(r'(\w+):', re.sub(r'"[^"]*"', '""', g))) - {'baslangic', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'ayr', 'reklamsiz', 'muhur', 'ad', 'elmas', 'hazine', 'bonus', 'fiyat', 'tr', 'en', 'gunluk', 'gun'}
     if not g or fazla: out.append(f'MAGAZA tanımında beklenmeyen alan: {sorted(fazla)}')
     birim = set(re.findall(r'kayit\.(\w+) = \(kayit\.\1 \?\? 0\) \+', oku('kaynak/ekonomi_sezon.js'))) - {'diamonds', 'treasure'}
     if birim: out.append(f'sezonda yeni birim: {sorted(birim)}')
@@ -743,7 +743,9 @@ def b_tween_sizinti(pg, o):
         # kapanis animasyonu oyun saatiyle biter: yavas cizen makinede 0,9 sn'de bir kare bile gecmiyordu
         pg.evaluate(f"()=>{{const s={M}; let z=window.__game.loop.time; for(let i=0;i<60;i++){{z+=33; s.sys.step(z,33)}}}}")
         n = pg.evaluate(yetim)
-        if n: out.append(f'{ad} kapanınca {n} yetim tween')
+        if n:
+            kim = pg.evaluate(f"()=>{M}.tweens.getTweens().flatMap(t=>(t.targets??[]).filter(x=>x&&x.type&&!x.scene).map(x=>x.type+':'+(x.texture?.key??x.text??'?')+' sure '+t.duration+' '+JSON.stringify((t.data??[]).map(q=>q.key)))).join('; ')")
+            out.append(f'{ad} kapanınca {n} yetim tween: {kim}')
     return out
 
 def b_doku_birakma(pg, o):

@@ -11,7 +11,7 @@ var Rutbe = (() => {
       { id: "sultan", esik: 9999, ad: { tr: "Sultan", en: "Sultan" }, renk: "#c2403f" },
     ],
     // oyundaki MAGAZA[k].fiyat.en ile aynı (test eşitliği denetler)
-    FIYAT = { baslangic: 299, p1: 499, p2: 999, p3: 1999, p4: 3999, reklamsiz: 699, muhur: 499 },
+    FIYAT = { baslangic: 299, p1: 499, p2: 999, p3: 1999, p4: 3499, p5: 7999, p6: 14999, reklamsiz: 699, muhur: 499 },
     TOREN_MS = 3000;
 
   const sayi = (x) => (Number.isFinite(x) && x > 0 ? Math.round(x) : 0);
