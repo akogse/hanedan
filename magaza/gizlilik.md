@@ -67,21 +67,20 @@ Veri sorumlusu: `<YAYINCI ADI VE ADRESİ>` · İletişim: `<destek e-postası: Y
 
 ---
 
-# TÜRKÇE — B. Çevrimiçi özellikler açıldığında (YAYINLANMAZ; `cevrimici_acik=true` öncesi A'ya eklenir)
+# TÜRKÇE — B. Çevrimiçi bölümler açıkken (Firebase bağlı sürümde A'ya eklenir)
 
-Kaynak: `sunucu/firestore.rules`, `sunucu/functions/servis/*.js`, `notlar/firebase_kurulum.md`. Sunucu: Google Firebase (Auth, Firestore, Cloud Functions europe-west1, Remote Config, FCM).
+Yayında A bölümündeki "hesap yok" ve "ilerlemeniz bize gönderilmez" cümlelerinin yerine bu bölüm geçerlidir. Kaynak kod: `kaynak/lig.js`, `kaynak/duello.js`, `kaynak/ittifak.js`, `kaynak/hesap.js`, `sunucu/lig.rules`. Hizmet: Google Firebase (Authentication ve Firestore; Avrupa, `europe-west1`).
 
-- **Anonim oyuncu kimliği** (Firebase Authentication). Apple/Google hesabına bağlamak isterseniz o kimlik de işlenir (isteğe bağlı).
-- **Profil:** oyuncu adı (varsayılan "Hanedan ####"; değiştirirseniz sizin yazdığınız ad, uygunsuz adlar reddedilir), arma/kale görünümü, lig, ittifak, **koşul kabul zamanı**.
-- **Puan, sıralama, lig, ittifak boss katkısı, ödüller:** sunucuda saklanır ve doğrulanır.
-- **Sohbet:** ittifak mesajları (metin, ad, görünüm, zaman), şikâyet sayıları; engellediğiniz oyuncular listesi. Mesajlar ittifak üyelerine görünür. Şikâyet edilen mesajlar moderasyon kuyruğunda incelenir (24 saat içinde).
-- **Bulut yedeği:** oyun kaydınızın kopyası (sürüm, zaman). Çakışmada en ileri ilerleme korunur.
-- **Bildirim cihaz kaydı:** bildirim belirteci, bildirim izni, dil, saat dilimi farkı, son oynama zamanı, hazine dolum bilgisi. Bildirim izni isteğe bağlıdır.
-- **Uzaktan ayar (Remote Config):** teklif ve etkinlik takvimi; sunucuya cihazdan IP gider (Google altyapısı), kişiselleştirme için kullanılmaz.
-- **Silme:** Oyun içi "Hesabı ve verilerimi sil" düğmesi + web silme formu `<URL: YER TUTUCU>`. Silme profil, yedek, cihaz kaydı, engel listesi ve ödülleri siler; sohbet mesajları ve lig kayıtları anonimleştirilir ya da silinir `<hesap.js silme kapsamı doğrulanacak>`.
-- **Saklama:** etkin hesap süresince; `<hareketsiz hesap saklama süresi: karar gerekli>`.
-- **Aktarım:** Firebase/Google; veri konumu `<Firestore konumu: kurulumda seçilecek, europe-west öneri>`.
-- Sohbet kuralları ve moderasyon: Kullanım Koşulları madde 7.
+- **Anonim oyuncu kimliği:** oyun internete bağlandığında rastgele bir kimlik oluşturulur. Ad, e-posta ya da telefon istenmez.
+- **Oyuncu adı:** oyunun hazır sözcüklerinden rastgele kurulur ("Demir Kurt" gibi). Serbest yazı yoktur; krallığınıza verdiğiniz ad gönderilmez.
+- **Lig, düello ve ittifak:** seçili kahramanınız, toplam gücünüz, kahramanlarınızın seviye ve güç özeti, kupanız, günlük Vorgath puanınız, haftalık savaş puanınız ve ittifakınız sunucuda durur. **Aynı ligdeki, ittifaktaki ya da karşılaştığınız oyuncular bunları görebilir.**
+- **Sohbet, mesajlaşma ve bildirim yoktur.**
+- **Apple ile giriş (isteğe bağlı):** yalnız Apple'ın bu uygulama için verdiği kimlik işlenir; adınızı ve e-postanızı istemeyiz. Yalnız ilerlemenizi başka telefona taşımak içindir.
+- **Bulut kayıt (yalnız hesap bağlayanlarda):** oyun ilerlemenizin kopyası, son yedek zamanı ve özeti (güç, yıldız, elmas). Kaydın içinde krallığınıza verdiğiniz ad da bulunur; bu kaydı yalnız siz okuyabilirsiniz.
+- **IP adresi:** her internet hizmetinde olduğu gibi bağlantı sırasında Google'a ulaşır; biz saklamayız ve kullanmayız.
+- **Silme:** Ayarlar > Hesap > "Hesabımı Sil". Bulut kaydı, düello kutusu, bu haftanın lig satırı, ittifak üyeliği ve oyuncu kimliği silinir, Apple izni geri alınır. Telefondaki ilerleme kalır; onu "İlerlemeyi sıfırla" siler. Oyunu kaldırdıysanız destek adresine yazabilirsiniz.
+- **Saklama:** bulut kaydı ve ittifak üyeliği siz silene ya da ittifaktan çıkana kadar. Geçmiş haftaların lig ve savaş tabloları: `<SÜRE: karar gerekli, öneri 60 gün>`.
+- **Hukuki dayanak:** hizmetin sunulması (sözleşme). Veriler satılmaz, reklam için kullanılmaz.
 
 ---
 
@@ -138,19 +137,20 @@ Controller: `<PUBLISHER NAME AND ADDRESS>` · Contact: `<support email: PLACEHOL
 
 ---
 
-# ENGLISH — B. When online features are enabled (NOT published; added before `cevrimici_acik=true`)
+# ENGLISH — B. When online features are on (added to A in the Firebase-connected release)
 
-- **Anonymous player ID** (Firebase Authentication). Linking to an Apple/Google account is optional and then that ID is processed too.
-- **Profile:** display name (default "Hanedan ####"; or the name you type; inappropriate names are rejected), crest/castle look, league, alliance, **terms acceptance time**.
-- **Scores, rankings, league, alliance boss contribution, rewards:** stored and verified on the server.
-- **Chat:** alliance messages (text, name, look, time), report counts; your block list. Messages are visible to alliance members. Reported messages are reviewed in a moderation queue (within 24 hours).
-- **Cloud backup:** a copy of your save (version, time); on conflict the furthest progress is kept.
-- **Notification device record:** push token, notification permission, language, time-zone offset, last play time, treasure-refill info. Notification permission is optional.
-- **Remote Config:** offer and event calendar; your IP reaches Google's service but is not used for personalisation.
-- **Deletion:** in-game "Delete my account and data" plus a web form `<URL: PLACEHOLDER>`. Deletes profile, backup, device record, block list and rewards; chat messages and league records are anonymised or deleted `<verify scope of hesap.js deletion>`.
-- **Retention:** while the account is active; `<inactive-account retention: decision needed>`.
-- **Transfer/location:** Firebase/Google; data location `<Firestore location chosen at setup, suggest europe-west>`.
-- Chat rules and moderation: Terms of Use section 7.
+In that release this section replaces the sentences "No account" and "your progress is not sent to us" in A. Service: Google Firebase (Authentication and Firestore; Europe, `europe-west1`).
+
+- **Anonymous player ID:** a random ID is created when the game goes online. We do not ask for your name, email or phone.
+- **Player name:** built at random from the game's own words (such as "Iron Wolf"). There is no free text; the name you give your kingdom is not sent.
+- **League, duel and alliance:** your selected hero, total power, a summary of your heroes' levels and power, trophies, daily Vorgath score, weekly war points and alliance are kept on the server. **Players in your league or alliance, and players you face, can see them.**
+- **There is no chat, messaging or push notification.**
+- **Sign in with Apple (optional):** only the ID Apple issues for this app is processed; we do not request your name or email. Its sole purpose is to carry your progress to another phone.
+- **Cloud save (linked accounts only):** a copy of your progress, the time of the last backup and a summary (power, stars, diamonds). The save includes the name you gave your kingdom; only you can read it.
+- **IP address:** reaches Google while connecting, as with any online service; we do not store or use it.
+- **Deletion:** Settings > Account > "Delete My Account". The cloud save, duel inbox, this week's league row, alliance membership and player ID are deleted and Apple's permission is revoked. Progress on the phone stays; "Reset progress" removes it. If you have uninstalled the game, write to support.
+- **Retention:** cloud save and alliance membership until you delete them or leave. League and war tables of past weeks: `<PERIOD: decision needed, suggest 60 days>`.
+- **Legal basis:** providing the service (contract). Data is not sold or used for advertising.
 
 ---
 
