@@ -26394,12 +26394,19 @@ class Rs extends Phaser.Scene {
     let v = this.scale.width / z,
       a = 1 / 0,
       b = -1 / 0;
-    for (let q of this.stage.buildSpots) ((a = Math.min(a, q.x - 90)), (b = Math.max(b, q.x + 90)));
-    let k = this.stage.tablo?.castle;
-    if (k) ((a = Math.min(a, k.x - 260)), (b = Math.max(b, k.x + 260)));
-    let c = re / 2;
-    if (a < c - v / 2) c = b - a > v ? (a + b) / 2 : a + v / 2;
-    else if (b > c + v / 2) c = b - a > v ? (a + b) / 2 : b - v / 2;
+    for (let q of this.stage.buildSpots) ((a = Math.min(a, q.x - 125)), (b = Math.max(b, q.x + 125)));
+    let c = re / 2,
+      k = this.stage.tablo?.castle,
+      A = this.n278AV,
+      // kalenin tam boyuyla kapladığı yer (28 Ara): eskiden sabit 260 birim ayrılıyordu, kare ekranda kale yanda boş yer varken küçülüyordu
+      pay = 14 / z,
+      [ka, kb] = A ? ((n) => [A.F.x - (A.KF[0] - n[0]) * A.G0 - pay, A.F.x + (n[2] - A.KF[0]) * A.G0 + pay])(A.BB ?? [0.0333, 0, 0.9942]) : this.kaleYan ? [this.kaleYan.x - KALE_YAN.agiz[0] * this.kaleYan.g - pay, this.kaleYan.x + (0.985 - KALE_YAN.agiz[0]) * this.kaleYan.g + pay] : k ? [k.x - 260, k.x + 260] : [a, b],
+      sol = Math.min(a, ka),
+      sag = Math.max(b, kb);
+    if (sag - sol <= v) c = Phaser.Math.Clamp(c, sag - v / 2, sol + v / 2);
+    // hepsi sığmıyor: bütün yuvalar görünür kalır, artan yerin hepsi kaleye verilir
+    else if (b - a <= v) c = kb > b ? Phaser.Math.Clamp(kb - v / 2, b - v / 2, a + v / 2) : Math.max(ka + v / 2, b - 125 - v / 2); // kale solda, kahraman onun da solunda: en sağdaki yuvanın yarısı görünse yeter (dokunulur), kale küçülmez
+    else c = (a + b) / 2;
     return Phaser.Math.Clamp(c, G.x + v / 2, Math.max(G.x + v / 2, G.x + G.w - v / 2));
   }
   setupCamera() {
