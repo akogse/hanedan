@@ -5,6 +5,8 @@ on:
   workflow_dispatch:
   push:
     branches: [android-dene]
+permissions:
+  contents: write
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -66,3 +68,13 @@ jobs:
           name: android-cikti
           path: cikti
           retention-days: 7
+      - name: Sonucu android-sonuc dalina yaz
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          [ -d cikti ] || exit 0
+          for f in cikti/*.png; do [ -f "$f" ] && convert "$f" -resize 1600x -quality 85 "${f%.png}.jpg" && rm "$f" || true; done
+          cd cikti; git init -q -b android-sonuc; git add -A
+          git -c user.name=android -c user.email=actions@users.noreply.github.com commit -qm "sonuc ${GITHUB_RUN_ID}"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" android-sonuc
