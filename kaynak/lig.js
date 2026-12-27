@@ -30,7 +30,7 @@ function ligOdulBul(sira) {
 }
 
 var Lig = (() => {
-  let AY = () => window.__FB ?? (typeof FB_AYAR === "undefined" ? null : FB_AYAR),
+  let AY = () => window.__FB ?? window.HK_ORTAM?.fb ?? (typeof FB_AYAR === "undefined" ? null : FB_AYAR),
     kasa = null,
     onbellek = null,
     kuyruk = Promise.resolve();
@@ -59,6 +59,35 @@ var Lig = (() => {
     if (r.status === 404) return null;
     if (!r.ok) throw Error("lig " + r.status);
     return r.json();
+  }
+  // Apple kimliği bu hesaba bağlanır; Apple hesabı daha önce başka kimliğe bağlandıysa o hesaba geçilir
+  async function appleBagla(jeton) {
+    let A = AY(),
+      dene = async (bagla) => {
+        let r = await fetch((A.giris ?? "https://identitytoolkit.googleapis.com") + "/v1/accounts:signInWithIdp?key=" + A.anahtar, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ postBody: "id_token=" + encodeURIComponent(jeton) + "&providerId=apple.com", requestUri: "http://localhost", returnSecureToken: !0, returnIdpCredential: !0, ...(bagla ? { idToken: bagla } : {}) }),
+        });
+        return r.json();
+      },
+      d = await dene((await anahtar()).jeton);
+    if (!d.localId || !d.idToken) d = await dene();
+    if (!d.localId || !d.idToken) throw Error("apple " + (d.error?.message ?? d.errorMessage ?? ""));
+    if (d.localId !== kasa.uid) onbellek = null;
+    kasa = { uid: d.localId, jeton: d.idToken, yenile: d.refreshToken, son: Date.now() + (d.expiresIn ?? 3600) * 1000 };
+    localStorage.setItem("hk-lig", JSON.stringify(kasa));
+    return kasa.uid;
+  }
+  let kimlikIst = async (yol, g) => {
+    let A = AY(),
+      r = await fetch((A.giris ?? "https://identitytoolkit.googleapis.com") + yol + "?key=" + A.anahtar, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...g, idToken: (await anahtar()).jeton }) });
+    if (!r.ok) throw Error("kimlik " + r.status);
+  };
+  // Apple'ın kuralı: hesap silinince uygulamanın Apple izni de geri alınır
+  let appleIptal = (kod) => kimlikIst("/v2/accounts:revokeToken", { providerId: "apple.com", tokenType: "CODE", token: kod });
+  async function hesapSil() {
+    (await kimlikIst("/v1/accounts:delete", {}), localStorage.removeItem("hk-lig"), (kasa = null), (onbellek = null));
   }
   let belge = (d) => (d ? ac({ mapValue: { fields: d.fields ?? {} } }) : null),
     satir = () => {
@@ -212,7 +241,7 @@ var Lig = (() => {
     j();
     return l;
   }
-  return { acik, bugun, hesap, puanYaz, gonder, rakipler, duelloYaz, posta, ist, sar, belge, satir, uid: async () => (await anahtar()).uid };
+  return { acik, bugun, hesap, puanYaz, gonder, rakipler, duelloYaz, posta, ist, sar, belge, satir, uid: async () => (await anahtar()).uid, appleBagla, appleIptal, hesapSil };
 })();
 
 // ===== Lig penceresi =====

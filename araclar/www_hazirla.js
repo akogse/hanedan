@@ -24,8 +24,10 @@ for (const a of al) {
   let t = fs.readFileSync(f, "utf8");
   const eski = 'window.HK_ORTAM={dsn:"",env:"",build:""};';
   if (!t.includes(eski)) throw new Error("HK_ORTAM yer tutucusu bulunamadı");
-  t = t.replace(eski, "window.HK_ORTAM={dsn:" + g("SENTRY_DSN") + ",env:" + g("SENTRY_ENV") + ",build:" + g("CM_BUILD_NUMBER") + ",dagitim:1};"); // dagitim: mağaza paketi, demo ödeme kapalı (N148-3)
+  t = t.replace(eski, "window.HK_ORTAM={dsn:" + g("SENTRY_DSN") + ",env:" + g("SENTRY_ENV") + ",build:" + g("CM_BUILD_NUMBER") + (process.env.HK_FB_PROJE ? ",fb:{proje:" + g("HK_FB_PROJE") + ",anahtar:" + g("HK_FB_ANAHTAR") + "}" : "") + ",dagitim:1};"); // dagitim: mağaza paketi, demo ödeme kapalı (N148-3)
   fs.writeFileSync(f, t);
+  // lig, ittifak, bulut kayıt: Firebase kimliği yoksa bu bölümler oyunda görünmez
+  console.log("cevrimici:", process.env.HK_FB_PROJE ? "AÇIK" : "kapalı (HK_FB_PROJE yok)");
   console.log("raporlama:", process.env.SENTRY_DSN ? "AÇIK" : "kapalı (SENTRY_DSN yok)");
 }
 console.log("www hazır");

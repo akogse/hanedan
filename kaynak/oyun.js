@@ -5746,6 +5746,30 @@ var $t = {
   "du.ad": "Taht Düellosu",
   "du.alt": "Rakibin: {ad}",
   "du.sekme": "Düello",
+  "hesap.baslik": "Hesap",
+  "hesap.bekle": "Hesabına bağlanılıyor…",
+  "hesap.dugme": "Hesap",
+  "hesap.dugmeBagli": "Kaydın Güvende",
+  "hesap.aciklama": "İlerlemen şu an yalnız bu telefonda. Hesabını bağla, telefonun değişse bile kaldığın yerden devam et.",
+  "hesap.neden.zafer": "İlk zaferin kutlu olsun! Hesabını bağla, telefonun değişse bile krallığın seninle gelsin.",
+  "hesap.neden.paket": "Hazinen büyüdü! Hesabını bağla, aldıkların telefonun değişse bile seninle kalsın.",
+  "hesap.apple": "Apple ile Giriş Yap",
+  "hesap.guvende": "Kaydın güvende",
+  "hesap.sonYedek": "Son yedek: {t}",
+  "hesap.simdi": "az önce",
+  "hesap.once": "{t} önce",
+  "hesap.sonra": "Sonra",
+  "hesap.sil": "Hesabımı Sil",
+  "hesap.silSor": "Emin misin? Yeniden bas",
+  "hesap.silNot": "Yedeğin, lig ve ittifak kaydın silinir. Bu telefondaki ilerlemen kalır.",
+  "hesap.silindi": "Hesabın ve sunucudaki verilerin silindi.",
+  "hesap.secBas": "Hangisiyle Devam Edelim?",
+  "hesap.secAlt": "Hesabında başka bir ilerleme bulundu. Birini seç.",
+  "hesap.telefon": "Bu Telefondaki",
+  "hesap.bulut": "Hesabındaki",
+  "hesap.yildiz": "Yıldız: {n}",
+  "hesap.elmas": "Elmas: {n}",
+  "hesap.surdur": "Bununla Devam Et",
   "itt.sekme": "İttifak",
   "itt.sec": "Bir ittifaka katıl, her hafta onun için savaş!",
   "itt.ilk": "Diyarın ilk ittifakını sen kur!",
@@ -7287,6 +7311,30 @@ var Ls = {
   "du.ad": "Throne Duel",
   "du.alt": "Your rival: {ad}",
   "du.sekme": "Duel",
+  "hesap.baslik": "Account",
+  "hesap.bekle": "Connecting to your account…",
+  "hesap.dugme": "Account",
+  "hesap.dugmeBagli": "Progress Is Safe",
+  "hesap.aciklama": "Your progress lives only on this phone. Link your account to continue where you left off, even on a new phone.",
+  "hesap.neden.zafer": "Congratulations on your first victory! Link your account so your kingdom follows you to any phone.",
+  "hesap.neden.paket": "Your treasury has grown! Link your account so your purchases stay with you on any phone.",
+  "hesap.apple": "Sign in with Apple",
+  "hesap.guvende": "Your progress is safe",
+  "hesap.sonYedek": "Last backup: {t}",
+  "hesap.simdi": "just now",
+  "hesap.once": "{t} ago",
+  "hesap.sonra": "Later",
+  "hesap.sil": "Delete My Account",
+  "hesap.silSor": "Sure? Press again",
+  "hesap.silNot": "Your backup, league and alliance records will be deleted. Progress on this phone stays.",
+  "hesap.silindi": "Your account and server data have been deleted.",
+  "hesap.secBas": "Which Kingdom Lives On?",
+  "hesap.secAlt": "Your account holds another kingdom. Choose one.",
+  "hesap.telefon": "On This Phone",
+  "hesap.bulut": "In Your Account",
+  "hesap.yildiz": "Stars: {n}",
+  "hesap.elmas": "Diamonds: {n}",
+  "hesap.surdur": "Continue This One",
   "itt.sekme": "Alliance",
   "itt.sec": "Join an alliance and fight for it every week!",
   "itt.ilk": "Found the first alliance of the realm!",
@@ -8559,8 +8607,11 @@ function Us() {
 }
 function j() {
   try {
+    // buluttan gelen kayıt yazıldıktan sonra sayfa yenilenene kadar eldeki eski ilerleme üstüne yazılmaz
+    if (Hesap.kilitli()) return;
     localStorage.setItem("hanedan-kusatmasi-save-v1", JSON.stringify(xe));
     Yedek.iste();
+    Hesap.iste();
   } catch {}
 }
 function P() {
@@ -14951,7 +15002,7 @@ var TABLO = {
     atesYok: 1,
     paths: [[b(-726, 632), b(-702, 636), b(-678, 639), b(-654, 643), b(-631, 647), b(-607, 652), b(-584, 659), b(-561, 664), b(-537, 670), b(-514, 676), b(-491, 683), b(-468, 690), b(-446, 698), b(-423, 706), b(-401, 716), b(-379, 725), b(-357, 735), b(-336, 746), b(-315, 757), b(-294, 769), b(-273, 781), b(-252, 793), b(-231, 805), b(-211, 818), b(-191, 832), b(-171, 845), b(-152, 859), b(-132, 873), b(-112, 886), b(-92, 900), b(-72, 913), b(-52, 925), b(-31, 938), b(-10, 950), b(11, 962), b(32, 972), b(54, 983), b(76, 992), b(98, 1000), b(121, 1008), b(144, 1015), b(167, 1021), b(191, 1025), b(215, 1030), b(238, 1033), b(262, 1037), b(286, 1041), b(309, 1044), b(333, 1046), b(357, 1048), b(381, 1050), b(405, 1052), b(429, 1053), b(453, 1052), b(477, 1051), b(501, 1048), b(525, 1044), b(549, 1041), b(572, 1038), b(596, 1038), b(620, 1041), b(644, 1044), b(668, 1048), b(692, 1051), b(716, 1053), b(740, 1054), b(764, 1055), b(788, 1056), b(812, 1056), b(836, 1056), b(860, 1056), b(884, 1056), b(908, 1056), b(932, 1056), b(956, 1055), b(980, 1055), b(1004, 1055), b(1028, 1055), b(1052, 1055), b(1076, 1054), b(1100, 1054), b(1124, 1054), b(1148, 1054), b(1172, 1053), b(1196, 1053), b(1220, 1053), b(1244, 1053), b(1268, 1053), b(1292, 1054), b(1316, 1055), b(1340, 1055), b(1364, 1056), b(1388, 1057), b(1412, 1057), b(1436, 1057), b(1460, 1057), b(1484, 1057), b(1508, 1057), b(1532, 1057), b(1556, 1056), b(1580, 1055), b(1604, 1054), b(1628, 1053), b(1652, 1051), b(1676, 1049), b(1700, 1048), b(1724, 1046), b(1748, 1043), b(1772, 1041), b(1795, 1038), b(1819, 1035), b(1843, 1031), b(1867, 1027), b(1890, 1021), b(1913, 1015), b(1936, 1009), b(1959, 1001), b(1982, 993), b(2004, 985), b(2026, 975), b(2048, 964), b(2069, 953), b(2089, 940), b(2109, 927), b(2129, 913), b(2148, 898), b(2166, 882), b(2184, 866), b(2201, 849), b(2217, 832), b(2232, 813), b(2247, 794), b(2260, 774), b(2272, 753), b(2284, 732), b(2295, 711), b(2304, 689), b(2313, 667), b(2320, 644), b(2325, 620), b(2328, 596), b(2329, 572), b(2328, 548), b(2325, 525), b(2319, 501), b(2312, 479), b(2302, 456), b(2291, 435), b(2280, 414), b(2267, 394), b(2255, 373), b(2241, 353), b(2227, 334), b(2213, 315), b(2197, 296), b(2180, 279), b(2163, 262), b(2146, 246), b(2127, 230), b(2109, 215), b(2090, 200), b(2070, 186), b(2050, 173), b(2030, 161), b(2009, 149), b(1987, 138), b(1966, 128), b(1944, 118), b(1921, 109), b(1899, 101), b(1876, 93), b(1853, 87), b(1830, 81), b(1806, 75), b(1783, 69), b(1760, 62), b(1737, 55), b(1714, 47), b(1691, 40), b(1668, 34), b(1645, 29), b(1621, 26), b(1597, 24), b(1573, 22), b(1549, 21), b(1525, 20), b(1501, 19), b(1477, 19), b(1453, 20), b(1429, 21), b(1405, 22), b(1381, 24), b(1357, 27), b(1333, 30), b(1310, 34), b(1286, 39), b(1263, 43), b(1239, 49), b(1216, 55), b(1193, 62), b(1170, 70), b(1148, 78), b(1126, 88), b(1104, 97), b(1082, 108), b(1061, 119), b(1041, 133), b(1022, 147), b(1003, 162), b(985, 178), b(969, 196), b(953, 214), b(939, 233), b(925, 253), b(912, 273), b(901, 294), b(890, 316), b(879, 337), b(870, 359), b(860, 381), b(850, 403), b(841, 425), b(831, 447), b(820, 469), b(810, 490), b(799, 512), b(788, 533), b(776, 554), b(763, 574), b(749, 594), b(733, 612), b(716, 628), b(697, 643), b(676, 655), b(655, 667), b(633, 676), b(611, 684), b(588, 691), b(564, 697), b(541, 701), b(517, 705), b(493, 708), b(469, 711), b(445, 714), b(422, 716), b(398, 718), b(374, 720), b(350, 721), b(326, 723), b(302, 724), b(278, 725), b(254, 725), b(230, 725), b(206, 725), b(182, 724), b(158, 722), b(134, 719), b(110, 716), b(86, 712), b(63, 706), b(40, 699), b(17, 691), b(-4, 681), b(-25, 669), b(-43, 654), b(-61, 637), b(-79, 622), b(-95, 604), b(-109, 584), b(-118, 562), b(-121, 538), b(-117, 515), b(-105, 494), b(-95, 472), b(-82, 452), b(-65, 435)]],
     alan: [-290, 1140],
-    spots: [b(814, 96), b(574, 518), b(1092, 332), b(1480, 272), b(800, 767), b(1105, 872), b(1503, 882), b(1821, 878), b(453, 837), b(1910, -67)],
+    spots: [b(814, 96), b(574, 518), b(1092, 332), b(1480, 272), b(800, 767), b(1105, 872), b(1503, 882), b(1821, 878), b(453, 837), b(2450, 150)],
     zor: 1.08,
     castle: b(-88, 440),
     ankraj: b(-88, 440),
@@ -15093,7 +15144,7 @@ var TABLO = {
     atesYok: 1,
     paths: [[b(-721, 616), b(-698, 620), b(-674, 623), b(-650, 626), b(-626, 630), b(-603, 635), b(-579, 640), b(-556, 644), b(-532, 649), b(-508, 653), b(-485, 658), b(-461, 664), b(-438, 670), b(-415, 677), b(-392, 684), b(-370, 692), b(-347, 701), b(-325, 711), b(-304, 722), b(-282, 733), b(-262, 745), b(-241, 757), b(-221, 770), b(-200, 783), b(-181, 796), b(-161, 810), b(-141, 824), b(-122, 838), b(-103, 853), b(-83, 867), b(-64, 882), b(-45, 896), b(-24, 908), b(-4, 920), b(18, 932), b(39, 943), b(61, 952), b(83, 961), b(106, 968), b(129, 975), b(153, 981), b(176, 986), b(200, 992), b(223, 997), b(246, 1003), b(269, 1009), b(293, 1016), b(316, 1021), b(340, 1026), b(363, 1031), b(387, 1036), b(410, 1041), b(434, 1046), b(457, 1050), b(481, 1052), b(505, 1052), b(529, 1051), b(553, 1050), b(577, 1049), b(601, 1049), b(625, 1049), b(649, 1050), b(673, 1049), b(697, 1050), b(722, 1051), b(746, 1052), b(770, 1051), b(794, 1051), b(818, 1050), b(842, 1048), b(866, 1048), b(890, 1048), b(914, 1049), b(938, 1050), b(962, 1052), b(986, 1053), b(1010, 1054), b(1034, 1055), b(1058, 1054), b(1082, 1055), b(1106, 1056), b(1130, 1057), b(1154, 1060), b(1178, 1063), b(1201, 1065), b(1225, 1066), b(1250, 1067), b(1274, 1067), b(1298, 1068), b(1322, 1068), b(1346, 1068), b(1370, 1068), b(1394, 1068), b(1418, 1068), b(1442, 1068), b(1466, 1067), b(1490, 1067), b(1514, 1066), b(1538, 1065), b(1562, 1064), b(1586, 1063), b(1610, 1061), b(1634, 1059), b(1658, 1056), b(1681, 1052), b(1705, 1048), b(1729, 1043), b(1752, 1037), b(1775, 1032), b(1799, 1028), b(1823, 1022), b(1846, 1017), b(1870, 1012), b(1893, 1007), b(1916, 1001), b(1940, 996), b(1963, 990), b(1986, 984), b(2009, 977), b(2032, 970), b(2055, 962), b(2077, 953), b(2100, 944), b(2122, 934), b(2143, 924), b(2164, 912), b(2184, 898), b(2204, 885), b(2223, 870), b(2241, 855), b(2258, 838), b(2274, 820), b(2289, 801), b(2302, 781), b(2314, 760), b(2325, 738), b(2333, 716), b(2341, 693), b(2346, 670), b(2350, 646), b(2352, 622), b(2352, 598), b(2350, 574), b(2347, 550), b(2341, 527), b(2335, 504), b(2326, 481), b(2316, 459), b(2306, 438), b(2294, 417), b(2281, 396), b(2268, 376), b(2254, 357), b(2239, 338), b(2224, 319), b(2207, 302), b(2191, 284), b(2173, 268), b(2155, 252), b(2137, 236), b(2118, 222), b(2099, 207), b(2079, 194), b(2059, 181), b(2038, 168), b(2017, 157), b(1996, 146), b(1974, 135), b(1952, 125), b(1930, 116), b(1907, 108), b(1885, 100), b(1862, 92), b(1839, 85), b(1816, 78), b(1793, 72), b(1769, 67), b(1746, 61), b(1722, 56), b(1699, 50), b(1676, 45), b(1652, 39), b(1629, 34), b(1605, 30), b(1581, 26), b(1557, 24), b(1533, 22), b(1510, 20), b(1486, 18), b(1462, 16), b(1438, 15), b(1414, 15), b(1390, 15), b(1366, 17), b(1342, 21), b(1318, 27), b(1295, 31), b(1271, 34), b(1247, 32), b(1223, 30), b(1199, 28), b(1175, 30), b(1152, 35), b(1129, 43), b(1108, 55), b(1090, 70), b(1072, 86), b(1054, 102), b(1035, 116), b(1014, 129), b(994, 143), b(976, 158), b(958, 174), b(942, 192), b(927, 211), b(913, 230), b(900, 250), b(888, 271), b(877, 292), b(867, 314), b(857, 336), b(848, 359), b(839, 381), b(830, 403), b(822, 426), b(814, 448), b(806, 471), b(800, 494), b(793, 517), b(786, 540), b(777, 563), b(766, 584), b(753, 604), b(737, 622), b(720, 639), b(701, 653), b(680, 665), b(658, 675), b(635, 683), b(612, 690), b(589, 696), b(566, 703), b(542, 708), b(519, 713), b(495, 717), b(471, 720), b(447, 722), b(423, 724), b(399, 724), b(375, 725), b(351, 725), b(327, 725), b(303, 725), b(279, 726), b(255, 725), b(231, 724), b(207, 724), b(183, 724), b(159, 724), b(135, 724), b(111, 723), b(87, 720), b(63, 717), b(39, 713), b(16, 708), b(-7, 702), b(-29, 693), b(-50, 681), b(-69, 666), b(-85, 648), b(-98, 627), b(-107, 605), b(-109, 582), b(-113, 558), b(-116, 534), b(-119, 510), b(-118, 486), b(-110, 464), b(-96, 444), b(-79, 427)], [b(1469, -732), b(1468, -708), b(1468, -684), b(1469, -660), b(1471, -636), b(1474, -612), b(1476, -588), b(1475, -564), b(1472, -541), b(1468, -517), b(1460, -494), b(1451, -472), b(1441, -450), b(1428, -430), b(1413, -411), b(1396, -394), b(1379, -378), b(1361, -361), b(1346, -343), b(1334, -322), b(1326, -299), b(1322, -275), b(1317, -252), b(1309, -230), b(1294, -211), b(1275, -197), b(1252, -188), b(1229, -182), b(1206, -176), b(1184, -166), b(1164, -152), b(1150, -134), b(1142, -111), b(1139, -87), b(1141, -63), b(1144, -39), b(1146, -15), b(1145, 8), b(1139, 32), b(1128, 53), b(1112, 71), b(1090, 74), b(1071, 87), b(1054, 103), b(1034, 116), b(1014, 129), b(994, 143), b(975, 158), b(958, 174), b(942, 192), b(927, 211), b(912, 231), b(899, 251), b(887, 272), b(876, 293), b(867, 315), b(857, 337), b(848, 359), b(839, 381), b(830, 404), b(822, 426), b(814, 449), b(806, 472), b(800, 495), b(793, 518), b(785, 541), b(777, 563), b(766, 584), b(752, 604), b(737, 623), b(719, 639), b(700, 654), b(679, 665), b(657, 675), b(635, 683), b(612, 690), b(588, 696), b(565, 703), b(542, 708), b(518, 713), b(495, 717), b(471, 720), b(447, 722), b(423, 724), b(399, 724), b(375, 725), b(351, 725), b(327, 725), b(303, 725), b(279, 726), b(255, 725), b(231, 724), b(207, 724), b(183, 724), b(159, 724), b(135, 724), b(111, 723), b(87, 720), b(63, 717), b(39, 713), b(16, 708), b(-7, 702), b(-30, 693), b(-50, 681), b(-69, 666), b(-85, 648), b(-98, 627), b(-107, 605), b(-109, 581), b(-113, 558), b(-116, 534), b(-119, 510), b(-118, 486), b(-110, 464), b(-96, 444), b(-79, 427)]],
     alan: [-290, 1140],
-    spots: [b(786, 90), b(537, 527), b(1053, 338), b(1484, 289), b(749, 775), b(1038, 880), b(1390, 882), b(1728, 882), b(434, 837), b(1896, -73)],
+    spots: [b(786, 90), b(537, 527), b(1053, 338), b(1484, 289), b(749, 775), b(1038, 880), b(1390, 882), b(1728, 882), b(434, 837), b(2440, 150)],
     zor: 1.05,
     castle: b(-102, 431),
     ankraj: b(-102, 431),
@@ -15788,7 +15839,8 @@ function magazaTeslim(k, islem) {
     kay.reklamsiz ? (t.diamonds += HAMI.habercisizElmas) : (kay.reklamsiz = !0);
   }
   if (k === "muhur") Odeme.uygulama() ? ((kay.muhurAbone = !0), once || (kay.muhurSon = gunTarih())) : ((kay.muhurBas = gunTarih()), (kay.muhurSon = gunTarih()));
-  return (j(), !once);
+  if (!Hesap.bagli() && d.ayr) t.hesapIstek = "paket";
+  return (j(), Hesap.iste(!0), !once);
 }
 // ---- Reklam (AdMob) köprüsü: yalnız uygulamada; web'de 5 sn'lik demo ekranları kalır ----
 // DİKKAT: aşağıdakiler Google'ın DENEME reklam kimlikleri; yayından önce gerçek birimlerle değiştirilip deneme: !1 yapılacak
@@ -17470,6 +17522,16 @@ class _s extends Phaser.Scene {
     this.time.delayedCall(this.yeniAcildi ? 4200 : P().yeniVaka ? 3900 : 1200, () => this.rehberKontrol());
     puanSor(this);
     if (e?.duello) this.time.delayedCall(400, () => this.etkinlikler("duello"));
+    // hesap bağlama önerisi: ilk zaferden ve büyük paketten sonra birer kez, başka pencere yokken
+    if (Hesap.acik() || Hesap.bagli()) {
+      if (!P().hesapSoruldu && Hesap.yildizSay() > 0) ((P().hesapSoruldu = 1), Hesap.bagli() || (P().hesapIstek = "zafer"), j());
+      this.time.addEvent({ delay: 1500, loop: !0, callback: () => {
+        let n = P().hesapIstek;
+        if (!n || this.modal?.length || this.rehberAcik) return;
+        ((P().hesapIstek = null), j(), Hesap.bagli() || hesapAc(this, n));
+      } });
+      this.time.delayedCall(900, () => Hesap.esitle(this).catch(() => {}));
+    }
     // biten günün lig ödülü: başka pencere açık değilken bir kez
     if (Lig.acik()) {
       Lig.gonder();
@@ -21749,19 +21811,21 @@ class _s extends Phaser.Scene {
     // N171/A3: pencere iki sütun; ekrana sığar (ölçek 1), yazı küçülmez
     ((this._ambTur = "mum"), (this._pen = "deri"), this.openModal(() => {
       let PW = 1400,
-        PH = 960,
+        hsp = Lig.acik(),
+        PH = hsp ? 1010 : 960,
         e = this.add.container(T / 2, w / 2);
       (e.add(pe(this, 0, 0, PW, PH, m("settings.title"))), e.add(this.add.zone(0, 0, PW, PH).setInteractive()));
-      let a = sesAnahtari(this, -250, -215, "music"),
-        i = sesAnahtari(this, 250, -215, "sfx");
+      let a = sesAnahtari(this, -250, hsp ? -240 : -215, "music"),
+        i = sesAnahtari(this, 250, hsp ? -240 : -215, "sfx");
       (e.add([a, i]),
-        e.add(F(this, -350, -40, 480, 100, m("hud.language"), () => (it(Ue() === "tr" ? "en" : "tr"), (P().lang = Ue()), j(), this.scene.restart()), "blue", { size: 32 })));
-      let hk = F(this, 0, 196, 620, 96, m("settings.haptik") + ": " + m(Ee.haptik ? "settings.on" : "settings.off"), () => {
+        e.add(F(this, -350, hsp ? -74 : -40, 480, 100, m("hud.language"), () => (it(Ue() === "tr" ? "en" : "tr"), (P().lang = Ue()), j(), this.scene.restart()), "blue", { size: 32 })));
+      if (hsp) e.add(F(this, 270, 186, 540, 100, m(Hesap.bagli() ? "hesap.dugmeBagli" : "hesap.dugme"), () => hesapAc(this), "gold", { size: 30 }));
+      let hk = F(this, hsp ? -350 : 0, hsp ? 186 : 196, hsp ? 480 : 620, 96, m("settings.haptik") + ": " + m(Ee.haptik ? "settings.on" : "settings.off"), () => {
         ((Ee.haptik = !Ee.haptik), sesKaydet(), hk.setLabel(m("settings.haptik") + ": " + m(Ee.haptik ? "settings.on" : "settings.off")), Ee.haptik && We("medium"));
       }, "blue", { size: 30 });
       e.add(hk);
       let t = !1,
-        s = F(this, -350, 310, 480, 100, m("settings.reset"), () => {
+        s = F(this, -350, hsp ? 324 : 310, 480, 100, m("settings.reset"), () => {
           if (!t) {
             ((t = !0), s.setLabel(m("settings.resetConfirm")));
             return;
@@ -21770,10 +21834,10 @@ class _s extends Phaser.Scene {
         }, "red", { size: 28 });
       return (
         e.add(s),
-        e.add(F(this, 270, -40, 540, 100, m("destek.dugme"), () => destekAc(), "blue", { size: 28 })),
-        e.add(Kutu(this, 0, 70, DESTEK_EPOSTA, "eposta", { boy: 27, kok: [0.5, 0.5] })),
-        e.add(Kutu(this, 0, 116, m("opening.bilgi.3", { v: SURUM }), "soluk", { boy: 28, kok: [0.5, 0.5] })),
-        e.add(F(this, 350, 310, 480, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
+        e.add(F(this, 270, hsp ? -74 : -40, 540, 100, m("destek.dugme"), () => destekAc(), "blue", { size: 28 })),
+        e.add(Kutu(this, 0, hsp ? 30 : 70, DESTEK_EPOSTA, "eposta", { boy: 27, kok: [0.5, 0.5] })),
+        e.add(Kutu(this, 0, hsp ? 76 : 116, m("opening.bilgi.3", { v: SURUM }), "soluk", { boy: 28, kok: [0.5, 0.5] })),
+        e.add(F(this, 350, hsp ? 324 : 310, 480, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
         [e]
       );
     }));

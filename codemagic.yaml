@@ -21,6 +21,11 @@ workflows:
       vars:
         # AdMob uygulama kimligi: simdilik Google'in DENEME kimligi; yayindan once gercegiyle degistirilecek
         ADMOB_APP_ID: ca-app-pub-3940256099942544~1458002511
+        # "1": Apple Developer'da com.dynastysiege icin "Sign in with Apple" acilip profil YENIDEN cekildikten sonra. Once acilirsa imzalama durur.
+        APPLE_GIRIS: "0"
+        # lig, ittifak, bulut kayit (gizli degil: Firebase web kimligi uygulamanin icinde zaten gorunur)
+        HK_FB_PROJE: ""
+        HK_FB_ANAHTAR: ""
       node: 22
       xcode: 27.2
       cocoapods: default
@@ -105,6 +110,14 @@ workflows:
           cp magaza/PrivacyInfo.xcprivacy ios/App/App/PrivacyInfo.xcprivacy && \
           ruby -e 'require "xcodeproj"; p = Xcodeproj::Project.open("ios/App/App.xcodeproj"); t = p.targets.find { |x| x.name == "App" }; g = p.main_group["App"]; unless t.resources_build_phase.files_references.any? { |f| f.path == "PrivacyInfo.xcprivacy" }; t.resources_build_phase.add_file_reference(g.new_file("PrivacyInfo.xcprivacy")); p.save; end; puts "PrivacyInfo eklendi"' \
           || echo "UYARI: PrivacyInfo Xcode hedefine eklenemedi"
+      - name: Apple ile giris yetkisi
+        script: |
+          [ "$APPLE_GIRIS" = "1" ] || { echo "Apple ile giris kapali"; exit 0; }
+          E=ios/App/App/App.entitlements
+          /usr/libexec/PlistBuddy -c "Add :com.apple.developer.applesignin array" -c "Add :com.apple.developer.applesignin:0 string Default" $E
+          plutil -lint $E || exit 1
+          ruby -e 'require "xcodeproj"; p = Xcodeproj::Project.open("ios/App/App.xcodeproj"); t = p.targets.find { |x| x.name == "App" }; t.build_configurations.each { |c| c.build_settings["CODE_SIGN_ENTITLEMENTS"] = "App/App.entitlements" }; p.save'
+          grep -q "CODE_SIGN_ENTITLEMENTS" ios/App/App.xcodeproj/project.pbxproj || exit 1
       - name: Imzalama
         script: |
           xcode-project use-profiles

@@ -1,7 +1,7 @@
 """Firestore + anonim giriş taklidi (yalnız deneme). Kuralların ana koşullarını da uygular: kendi satırı, yalnız bugün, yalnız artış."""
 import json,re,time,random,urllib.parse as U
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-D={}; SUR={}; SAY={'oku':0,'yaz':0,'red':0}
+D={}; SUR={}; APPLE={}; SAY={'oku':0,'yaz':0,'red':0}
 gun=lambda:int(time.time()//86400)
 def ac(v):
     if 'stringValue' in v: return v['stringValue']
@@ -17,6 +17,13 @@ class S(BaseHTTPRequestHandler):
     def do_POST(s):
         b=s.govde().decode()
         if 'signUp' in s.path: u='ben%04d'%random.randrange(9999); return s.yan(200,{'localId':u,'idToken':u,'refreshToken':u,'expiresIn':'3600'})
+        if 'signInWithIdp' in s.path:
+            q=json.loads(b); a=U.parse_qs(q['postBody'])['id_token'][0]; e=q.get('idToken')
+            if a in APPLE and e and APPLE[a]!=e: return s.yan(200,{'errorMessage':'FEDERATED_USER_ID_ALREADY_LINKED','needConfirmation':True})
+            u=APPLE.setdefault(a,e or 'yeni%04d'%random.randrange(9999)); return s.yan(200,{'localId':u,'idToken':u,'refreshToken':u,'expiresIn':'3600'})
+        if 'revokeToken' in s.path: SAY['iptal']=SAY.get('iptal',0)+1; return s.yan(200,{})
+        if 'accounts:delete' in s.path:
+            u=json.loads(b)['idToken']; [APPLE.pop(k) for k in list(APPLE) if APPLE[k]==u]; SAY['silinen']=SAY.get('silinen',0)+1; return s.yan(200,{})
         if '/v1/token' in s.path: u=U.parse_qs(b)['refresh_token'][0]; return s.yan(200,{'user_id':u,'id_token':u,'refresh_token':u,'expires_in':'3600'})
         if s.path.split('?')[0].endswith(':runQuery'):
             SAY['oku']+=1; f=json.loads(b)['structuredQuery']['where']['compositeFilter']['filters']; lo,hi=[int(x['fieldFilter']['value']['integerValue']) for x in f]
@@ -28,6 +35,10 @@ class S(BaseHTTPRequestHandler):
         if s.path=='/say': return s.yan(200,SAY)
         if s.path=='/hepsi': return s.yan(200,D)
         SAY['oku']+=1; y=s.yol(); s.yan(200,{'fields':sar(D[y])['mapValue']['fields'],'updateTime':str(SUR.get(y,0))}) if y in D else s.yan(404,{})
+    def do_DELETE(s):
+        y=s.yol(); uid=s.headers['Authorization'].split()[1]
+        if y.split('/')[1]!=uid: SAY['red']+=1; return s.yan(403,{})
+        D.pop(y,None); s.yan(200,{})
     def do_PATCH(s):
         SAY['yaz']+=1; y=s.yol(); f={k:ac(v) for k,v in json.loads(s.govde())['fields'].items()}; uid=s.headers['Authorization'].split()[1]
         q=U.parse_qs(s.path.split('?')[1]) if '?' in s.path else {}; ms=q.get('updateMask.fieldPaths')
@@ -50,12 +61,17 @@ class S(BaseHTTPRequestHandler):
             if e and yeni.get('sv')!=e.get('sv'): ok&=uid in eu and yeni['sv']['h']==h and (e.get('sv') or {'h':0})['h']!=h
             if not ok: SAY['red']+=1; print('RED',y,ms,f,flush=True); return s.yan(403,{})
             D[y]=yeni
+        elif y.startswith('kayit/'):
+            if y.split('/')[1]!=uid or (y in D and f['n']!=D[y]['n']+1): SAY['red']+=1; return s.yan(403,{})
+            D[y]=f
         elif y.startswith('savas/'):
             if ms==['b'] and 'b' not in D.get(y,{'b':1}): D[y]['b']=f['b']
             elif not ms and y not in D: D[y]=f
             else: SAY['red']+=1; return s.yan(403,{})
         elif y.startswith('lig/'):
-            m=U.parse_qs(s.path.split('?')[1])['updateMask.fieldPaths'][0]; e=D.get(y,{'u':{}})['u'].get(uid,{'g':{}})['g']; n=f['u'][uid]['g']; bg=str((gun()+3)%7)
+            m=U.parse_qs(s.path.split('?')[1])['updateMask.fieldPaths'][0]; e=D.get(y,{'u':{}})['u'].get(uid,{'g':{}})['g']
+            if uid not in f.get('u',{}): D[y]['u'].pop(uid,None); return s.yan(200,{'fields':{}})
+            n=f['u'][uid]['g']; bg=str((gun()+3)%7)
             deg={k for k in set(e)|set(n) if e.get(k)!=n.get(k)}
             if m!='u.`%s`'%uid or deg-{bg} or n.get(bg,0)<e.get(bg,0) or y.split('/')[1].split('-')[0]!=str((gun()+3)//7): SAY['red']+=1; return s.yan(403,{})
             D.setdefault(y,{'u':{}})['u'][uid]=f['u'][uid]
