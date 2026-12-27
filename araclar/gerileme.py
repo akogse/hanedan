@@ -620,7 +620,7 @@ def _():
 
 # N153: inceleyenin taze göz bulguları (savaş / harita / zafer)
 var('yuva_belirgin', 'N153-a: boş taş yuvalar savaşta hep aynı baskınlıkta (yalnız kurulabilirken belirgin olmalı)', r'yuvaBelirgin\(\)', r'altin >= enAz \? 0\.8 : 0\.4', r'tutorial === "basics"')
-var('hud_kale_serbest', 'N153-b: hız/duraklat düğmeleri kalenin üstüne biniyor', r'HX = O >= 1700 \? \[1370, 1520\]')
+var('hud_kale_serbest', 'N153-b: hız/duraklat düğmeleri kalenin üstüne biniyor', r'HX = \[US \+ UB / 2, US \+ UB \* 1\.5 \+ 8\]')
 var('dalga_dugme_anlam', 'N153-c: dalga sürerken düğme hâlâ "Dalgayı başlat"', r'dugmeYazisi\(e\)', r'"hud\.callNext"', r'Sonraki dalgayı çağır \+\{n\}', r'Call next wave \+\{n\}')
 var('can_bari_okunur', 'N153-d: düşman can çubuğu telefonda okunmuyor (8 px)', r'dusman: 12, elit: 12', r'130 : 90')
 var('harita_kesik_dugum', 'N153-e: harita kenarında kesik bölüm düğümü', r'dugumKesmesiz\(sc, odak\)', r'this\.dugumKesmesiz\(Phaser\.Math\.Clamp')
