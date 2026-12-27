@@ -5668,7 +5668,9 @@ function Ks(e) {
     (clearTimeout(s),
       (s = window.setTimeout(() => {
         let a = Es();
-        if (Math.abs(a.w / a.h - t) / t > 0.08 && e()) location.reload();
+        // yazı girerken klavye ekranı kısaltır: o bir katlama değildir
+        if (/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName ?? "")) return;
+        if (Math.abs(a.w / a.h - t) / t > 0.08) e();
       }, 400)));
   });
 }
@@ -8789,6 +8791,16 @@ function Ue() {
 // Eski kayıtlar (kimlik zaten seçilmiş) hep Harita'ya gider; ek kayıt alanı yok: "kimlik yok + 1. bölüm kazanılmış" = seçim bekliyor.
 function ilkSecimBekler() {
   return !P().identity && (P().bestStars?.[1] ?? 0) > 0;
+}
+// ekran savaşta katlandıysa açılış atlanır, doğrudan savaşa dönülür (bir kez)
+function katlaDonus() {
+  try {
+    let v = sessionStorage.getItem("hk-katla");
+    sessionStorage.removeItem("hk-katla");
+    return !!v && !!P().snapshot && !!bolumBul(P().snapshot.stageId);
+  } catch {
+    return !1;
+  }
 }
 function acilisHedef() {
   if (P().identity) return ["Map", { fade: !0 }];
@@ -13239,7 +13251,7 @@ class ls extends Phaser.Scene {
     (seferKur(), it(e.lang),
       await Ua(),
       this.cameras.main.fadeOut(250, ...(uygulamaMi() ? [0, 0, 0] : [11, 9, 7])),
-      this.time.delayedCall(260, () => (Ze.available() ? this.scene.start("Opening", { fade: !0 }) : (arkaBaslat(this), arkaBekle(() => this.scene.start(...acilisHedef()))))));
+      this.time.delayedCall(260, () => (katlaDonus() ? (arkaBaslat(this), arkaBekle(() => this.scene.start("Battle", { stageId: P().snapshot.stageId, resume: P().snapshot }))) : Ze.available() ? this.scene.start("Opening", { fade: !0 }) : (arkaBaslat(this), arkaBekle(() => this.scene.start(...acilisHedef()))))));
   }
 }
 async function Ua() {
@@ -31851,7 +31863,17 @@ var Cs = new Phaser.Game({
 Oa(Cs);
 window.__game = Cs;
 Analitik.bagla(Cs);
-Ks(() => !Cs.scene.isActive("Battle"));
+// telefon katlandı/açıldı: oyun yeni ekrana göre baştan dizilir; savaştaysa aynı savaşa döner (dalga arasında tam o an, dalga içinde o dalganın başı)
+Ks(() => {
+  if (!Cs.scene.isActive("Battle") && !Cs.scene.isPaused("Battle")) return location.reload();
+  let b = Cs.scene.getScene("Battle");
+  if (b.ended) return void b.events.once(Phaser.Scenes.Events.SHUTDOWN, () => setTimeout(() => location.reload(), 0));
+  if (b.waves && !b.waves.spawning && !b.waves.running && !b.enemies.some((q) => q.alive) && b.waves.index + 1 < b.waves.total) b.saveSnapshot(b.waves.index + 1);
+  try {
+    P().snapshot && sessionStorage.setItem("hk-katla", "1");
+  } catch {}
+  location.reload();
+});
 </script>
 
 <script>
