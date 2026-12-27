@@ -1,10 +1,18 @@
 #!/usr/bin/env bash
-# Sanal telefonda kurulum + acilis kareleri + cokme kaydi (android.yml)
+# Sanal telefonda kurulum + acilis ve ilk oyun kareleri + cokme kaydi (android.yml)
 java -jar bt.jar install-apks --apks=t.apks || exit 1
 adb logcat -c
+kare() { adb exec-out screencap -p > cikti/$1.png; }
 adb shell monkey -p com.dynastysiege -c android.intent.category.LAUNCHER 1
-for i in 10 30 60 100 150; do sleep $(( i - ${o:-0} )); o=$i; adb exec-out screencap -p > cikti/kare_$i.png; done
+sleep 12; kare 01_acilis; sleep 48; kare 02_ana
+# BASLA (2400x1080 ekranda), sonra hikaye / harita / savas: her 15 saniyede kare, arada ortaya dokunus
+adb shell input tap 1240 910; sleep 6; kare 03
+for i in 04 05 06 07 08 09 10 11 12 13 14 15 16; do adb shell input tap 1200 620; sleep 14; kare $i; done
 adb shell pidof com.dynastysiege > cikti/surec.txt || echo "SUREC YOK" > cikti/surec.txt
-adb logcat -d | grep -iE "FATAL|AndroidRuntime|Capacitor|chromium|dynastysiege" | tail -200 > cikti/kayit.txt
-adb shell dumpsys meminfo com.dynastysiege | head -40 > cikti/bellek.txt
+adb shell dumpsys meminfo | grep -iE "dynastysiege|webview|Total RAM|Free RAM" | head -12 > cikti/bellek.txt
+adb logcat -d > /tmp/tam.txt; grep -iE "FATAL|AndroidRuntime|CONSOLE|Capacitor" /tmp/tam.txt | tail -150 > cikti/kayit.txt
+# uygulama arkaya gidip donunce
+adb shell input keyevent HOME; sleep 5; adb shell monkey -p com.dynastysiege -c android.intent.category.LAUNCHER 1; sleep 10; kare 17_donus
+# geri tusu
+adb shell input keyevent BACK; sleep 4; kare 18_geri; adb shell pidof com.dynastysiege >> cikti/surec.txt || echo "geri: SUREC YOK" >> cikti/surec.txt
 exit 0

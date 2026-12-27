@@ -5,7 +5,7 @@
   "backgroundColor": "#000000",
   "android": {
     "backgroundColor": "#000000",
-    "adjustMarginsForEdgeToEdge": "force"
+    "adjustMarginsForEdgeToEdge": "disable"
   },
   "ios": {
     "backgroundColor": "#000000",

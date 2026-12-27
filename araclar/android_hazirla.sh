@@ -30,12 +30,54 @@ grep -q "gradle:8.13.0" android/build.gradle || exit 1
 sed -i -E "s#gradle-[0-9.]+-(all|bin).zip#gradle-8.14.3-\1.zip#" android/gradle/wrapper/gradle-wrapper.properties
 grep -q "gradle-8.14.3" android/gradle/wrapper/gradle-wrapper.properties || exit 1
 # 16 KB: projede kendi yerel (NDK) kutuphanesi yok; AGP >= 8.5.1 ile .so dosyalari 16 KB hizali paketlenir. Asagida AAB'de dogrulanir.
-# Android 15+ kenardan kenara: Capacitor kenar bosluklarini WebView'e verir (oyun eskisi gibi siyah cerceve icinde kalir)
 M=android/app/src/main/AndroidManifest.xml
 # Android 16 (hedef 36): buyuk ekranlarda yon kilidi yok sayilir; oyun kategorisi muaf, ayrica gecici muafiyet
 sed -i 's#<application#<application android:appCategory="game"#' $M
 sed -i 's#</application>#<property android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY" android:value="true"/></application>#' $M
 grep -q 'appCategory="game"' $M && grep -q PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY $M || exit 1
+
+# Tam ekran: durum ve gezinme cubuklari gizli (kenardan kaydirinca gecici gelir), kamera centigi bolgesi de oyunun (28 Ara: sanal
+# telefonda solda beyaz serit, ustte gri cubuk goruldu). Oyun centik payini env(safe-area-inset-*) ile kendisi birakir.
+J=$(find android/app/src/main/java -name MainActivity.java); [ -f "$J" ] || exit 1
+cat > "$J" <<'G'
+package com.dynastysiege;
+
+import android.graphics.Color;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.WindowManager;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        getWindow().getDecorView().setBackgroundColor(Color.BLACK);
+        if (Build.VERSION.SDK_INT >= 28) {
+            WindowManager.LayoutParams p = getWindow().getAttributes();
+            p.layoutInDisplayCutoutMode = Build.VERSION.SDK_INT >= 30 ? WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS : WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(p);
+        }
+        tamEkran();
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean odak) {
+        super.onWindowFocusChanged(odak);
+        if (odak) tamEkran();
+    }
+
+    private void tamEkran() {
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        WindowInsetsControllerCompat c = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        c.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+        c.hide(WindowInsetsCompat.Type.systemBars());
+    }
+}
+G
 
 # Buyuk dosyalar ana pakette kalamaz (Play siniri: ana paket 200 MB). Oyun gorselleri, videolar ve sesler kurulumla birlikte gelen
 # varlik paketine (install-time asset pack) tasinir: telefonda ayni assets/public yolunda gorunur, oyun kodu degismez, ayrica indirme yoktur.
