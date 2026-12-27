@@ -280,6 +280,7 @@ function ligCiz(sc, t, v, PW, PH) {
       say = Math.max(1, Math.ceil(l.length / KOL));
     sayfa = Phaser.Math.Clamp(sayfa, 0, say - 1);
     [[!1, "lig.gun"], [!0, "lig.hafta"]].forEach(([k, ad], i) => ic.add(F(sc, SX + 150 + i * 320, UST - 6, 300, 68, m(ad), () => (V("ui_tik"), (hafta = k), (sayfa = Math.floor(Math.max(0, (k ? v.h : v.t).findIndex((x) => x.uid === v.ben)) / KOL)), ciz()), hafta === k ? "gold" : "stone", { size: 28 })));
+    M("lig_arma" + v.kad) && ic.add(wt(sc.add.image(SX + LW - 120, UST - 18, "lig_arma" + v.kad), 132));
     l.slice(sayfa * KOL, sayfa * KOL + KOL).forEach((x, i) => {
       let s = sayfa * KOL + i + 1,
         y = UST + 82 + i * SH,
@@ -315,7 +316,7 @@ function ligCiz(sc, t, v, PW, PH) {
           let f = sc.add.image(CX + dx, UST + 168, "brf_kahraman_yuva");
           (f.setScale((50 * 2 + 8) / 0.743 / f.width), ic.add(f));
         }
-        (yz(CX + dx, UST + 248, ad, z(28, "#e9e1cc", "800"), 0.5, 176), yz(CX + dx, UST + 288, sayiYaz(x.p), z(34, (dx < 0) === on ? "#ffd560" : "#cfc6ae", "900"), 0.5));
+        (yz(CX + dx, UST + 248, ad, z(28, "#e9e1cc", "800"), 0.5, 158), yz(CX + dx, UST + 288, sayiYaz(x.p), z(34, (dx < 0) === on ? "#ffd560" : "#cfc6ae", "900"), 0.5));
       });
       yz(CX, UST + 168, "VS", { ...z(40, "#ff9a7a", "900") }, 0.5);
       yz(CX, UST + 344, m(on ? "lig.ondesin" : ben.p === v.rakip.p ? "lig.esit" : "lig.geridesin", { n: sayiYaz(Math.abs(v.rakip.p - ben.p) + 1) }), z(26, on ? "#a8e08a" : "#ffb29a", "800"), 0.5, 366);
@@ -338,14 +339,16 @@ function ligCiz(sc, t, v, PW, PH) {
 function ligSonuc(sc, s) {
   sc.openModal(() => {
     let PW = 1040,
-      PH = s.haftaSon ? 760 : 660,
+      arma = s.haftaSon && M("lig_arma" + s.haftaSon.kad),
+      PH = s.haftaSon ? 760 + (arma ? 170 : 0) : 660,
       t = sc.add.container(T / 2, w / 2 + 20),
-      y = -PH / 2 + 160,
+      y = -PH / 2 + (arma ? 330 : 160),
       sat = (x, st, ara) => {
         let q = sigdir(sc.add.text(0, y, x, st).setOrigin(0.5), PW - 140);
         (t.add(q), (y += ara));
       };
     (t.add(pe(sc, 0, 0, PW, PH, m("lig.sonucBas"))), t.add(sc.add.zone(0, 0, PW, PH).setInteractive()));
+    arma && t.add(wt(sc.add.image(0, -PH / 2 + 206, "lig_arma" + s.haftaSon.kad), 180));
     sat(m("lig.sira", { n: s.sira, k: s.kisi }), z(58, "#ffd560", "900"), 66);
     sat(m("bk.hasar", { n: sayiYaz(s.p) }), z(32, "#e9e1cc", "800"), 58);
     if (s.rakip) sat(m(s.yendi ? "lig.yendin" : "lig.yenildin", { ad: ligAd(s.rakip) }), z(34, s.yendi ? "#a8e08a" : "#ffb29a", "900"), 62);

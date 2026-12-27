@@ -133,6 +133,31 @@ var zt = {
     z_xp_cerceve: "assets/z_xp_cerceve.webp",
     z_fiyat_plakasi: "assets/z_fiyat_plakasi.webp",
     z_isik: "assets/z_isik.webp",
+    du_afis: "assets/du_afis.webp",
+    du_arena: "assets/du_arena.webp",
+    du_halka_k: "assets/du_halka_k.webp",
+    du_halka_m: "assets/du_halka_m.webp",
+    du_intikam: "assets/du_intikam.webp",
+    du_yenilgi: "assets/du_yenilgi.webp",
+    du_zafer: "assets/du_zafer.webp",
+    itt_arma0: "assets/itt_arma0.webp",
+    itt_arma1: "assets/itt_arma1.webp",
+    itt_arma2: "assets/itt_arma2.webp",
+    itt_arma3: "assets/itt_arma3.webp",
+    itt_arma4: "assets/itt_arma4.webp",
+    itt_arma5: "assets/itt_arma5.webp",
+    itt_arma6: "assets/itt_arma6.webp",
+    itt_arma7: "assets/itt_arma7.webp",
+    itt_sandik: "assets/itt_sandik.webp",
+    itt_savas: "assets/itt_savas.webp",
+    lig_arma0: "assets/lig_arma0.webp",
+    lig_arma1: "assets/lig_arma1.webp",
+    lig_arma2: "assets/lig_arma2.webp",
+    lig_arma3: "assets/lig_arma3.webp",
+    lig_arma4: "assets/lig_arma4.webp",
+    rek_duello: "assets/rek_duello.webp",
+    rek_ittifak: "assets/rek_ittifak.webp",
+    rek_lig: "assets/rek_lig.webp",
     bk_afis: "assets/bk_afis.webp",
     bk_arena: "assets/bk_arena.webp",
     bk_ates: "assets/bk_ates.webp",
@@ -5745,6 +5770,9 @@ var $t = {
   "lig.sampiyon": "Dünün şampiyonu: {ad}",
   "du.ad": "Taht Düellosu",
   "du.alt": "Rakibin: {ad}",
+  "rek.duello": "Düello",
+  "rek.lig": "Lig",
+  "rek.ittifak": "İttifak",
   "du.sekme": "Düello",
   "hesap.baslik": "Hesap",
   "hesap.bekle": "Hesabına bağlanılıyor…",
@@ -7310,6 +7338,9 @@ var Ls = {
   "lig.sampiyon": "Yesterday’s champion: {ad}",
   "du.ad": "Throne Duel",
   "du.alt": "Your rival: {ad}",
+  "rek.duello": "Duel",
+  "rek.lig": "League",
+  "rek.ittifak": "Alliance",
   "du.sekme": "Duel",
   "hesap.baslik": "Account",
   "hesap.bekle": "Connecting to your account…",
@@ -11574,7 +11605,7 @@ for (let h of ["aldric", "sarya", "velmora", "thorgar"]) for (let y of ["silah",
 // iPhone Safari dünya haritasına geçerken bellek taşıp sayfayı kapatıyordu ("birçok kez sorun oluştu").
 var SAVAS_YALNIZ = /^kule_[a-z]+_[23]$|^kule_[a-z]+_dal_[a-z]+$|^kule_fuzyon_[a-z]+_\d$|^kale_buyuk(_[a-z_]+)?$|^kale_zemin(_kis)?$|^sv_menzil$|^hud_(buyu|kahraman)_cercevesi$|^(zafer|yenilgi)_afisi$|^kule_halka_menusu$|^kule_menzil_halkasi$|^kare_yuva$|^sandik_odulu$|^panel_buyuk$/;
 var TANITIM_YALNIZ = ["kimlik_commander", "kimlik_exiledHeir", "kimlik_youngRuler"];
-var AGIR = /^son_sahne$|^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^avlu_(arka|on|dir)(_[a-z]+)?$|^kale_dik(_[a-z]+)*$|^kale_yan(_[a-z]+)*$|^gecis_|^kaide(_[a-z]+)?$|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
+var AGIR = /^son_sahne$|^(bk|du)_(arena|afis)$|^bk_(govde|kafa|ust|on|yum|el|kalca)|^itt_savas$|^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^avlu_(arka|on|dir)(_[a-z]+)?$|^kale_dik(_[a-z]+)*$|^kale_yan(_[a-z]+)*$|^gecis_|^kaide(_[a-z]+)?$|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
 // N89: arayüz efekt sayfaları (yalnız gerektiği anda iner)
 et.efx_kazanim_parilti = { url: "assets/efx_kazanim_parilti.webp", frameWidth: 384, frameHeight: 216, frames: 16, sure: 900 };
 et.efx_muhur_basma = { url: "assets/efx_muhur_basma.webp", frameWidth: 256, frameHeight: 256, frames: 24, sure: 1100 };
@@ -12124,7 +12155,7 @@ function bolumSayfalari(e, t) {
 // geçiş görseller tamamlanmadan yapılmaz (eksik görsel ya da yedek çizim olmaz); yedek çizimler set bittikten sonra üretilir.
 var ACILIS_SETI = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo", "ana_kuzgun", "ana_kurdele", "menu_ad_plakasi", "ikon_bilgi", "ikon_dil", "dugme_ana", "dg_ana", "dg_ikincil", "dg_tehlike", "dg_pasif", "dg_k_ana", "dg_k_ikincil", "dg_k_tehlike", "dg_k_pasif", "kivilcim"];
 // N46-2: DEVAM yalnız haritanın kendi setini bekler; gerisi haritadayken arkada iner (pencere/savaş açılırsa o zaman beklenir)
-var HARITA_SETI = /^(ana_|logo|acilis|harita_(cag\d|zemin_|bayragi)|dunya|ikon|rozet|stage_|donus|takviye|baslik|hud_kaynak|ui_|z_|duman|guc_|haberci|yuk_muhur|bildirim_muhru$|agac_ad_plakasi$|panel_golge|panel_kucuk|dugme_(kapat|yuvarlak|ikincil|tehlike)|sus_|brf_|asker$|dugum_|yol_iz|sv_el$|parcacik|kivilcim|kahraman_[A-Za-z]+_portre$|kahraman_(aldric|sarya|velmora|thorgar)$|dusman_(goblin|hayalet|haydut_zirhli|iskelet|kuzgun)$|boss_(kemik_krali|seridi)$)/;
+var HARITA_SETI = /^(rek_|ana_|logo|acilis|harita_(cag\d|zemin_|bayragi)|dunya|ikon|rozet|stage_|donus|takviye|baslik|hud_kaynak|ui_|z_|duman|guc_|haberci|yuk_muhur|bildirim_muhru$|agac_ad_plakasi$|panel_golge|panel_kucuk|dugme_(kapat|yuvarlak|ikincil|tehlike)|sus_|brf_|asker$|dugum_|yol_iz|sv_el$|parcacik|kivilcim|kahraman_[A-Za-z]+_portre$|kahraman_(aldric|sarya|velmora|thorgar)$|dusman_(goblin|hayalet|haydut_zirhli|iskelet|kuzgun)$|boss_(kemik_krali|seridi)$)/;
 var ARKA = { hazir: !1, oran: 0, bekleyen: [], harita: !1, haritaBekleyen: [] };
 function haritaBekle(cb) {
   ARKA.hazir || ARKA.harita ? cb() : ARKA.haritaBekleyen.push(cb);
@@ -17507,6 +17538,7 @@ class _s extends Phaser.Scene {
       this.add.image(0, 0, "vinyet").setOrigin(0).setDisplaySize(T, w).setAlpha(0.75).setDepth(50),
       this.drawTopBar(),
       this.drawBottomBar(),
+      this.drawRekabet(),
       this.drawSonsuz(),
       this.drawGunluk(),
       this.drawSandik(),
@@ -17522,6 +17554,8 @@ class _s extends Phaser.Scene {
     this.time.delayedCall(this.yeniAcildi ? 4200 : P().yeniVaka ? 3900 : 1200, () => this.rehberKontrol());
     puanSor(this);
     if (e?.duello) this.time.delayedCall(400, () => this.etkinlikler("duello"));
+    // düello ve Vorgath sahnesinin büyük resimleri haritada bellekte durmaz
+    sayfaBirak(this, Object.keys(zt).filter((k) => /^(bk|du|itt)_/.test(k) && AGIR.test(k) && this.textures.exists(k)));
     // hesap bağlama önerisi: ilk zaferden ve büyük paketten sonra birer kez, başka pencere yokken
     if (Hesap.acik() || Hesap.bagli()) {
       if (!P().hesapSoruldu && Hesap.yildizSay() > 0) ((P().hesapSoruldu = 1), Hesap.bagli() || (P().hesapIstek = "zafer"), j());
@@ -17938,14 +17972,17 @@ class _s extends Phaser.Scene {
       // sağ sütundaki levhalar (haberci, günün savaşı, sonsuz): dinlenen haritada bölüm düğümü bunların altında kalmaz (dar ekranda, katlanır telefonda belirgin)
       sx0 = at - Be - SUTUN_X - sutunSig() * SUTUN_K * 0.5,
       sut = [0, 1, 2].map((i) => sutunY(i) - 104 * SUTUN_K),
+      // sol üstteki düello, lig ve ittifak düğmeleri de düğüm örtmez
+      rk = this.rekabetYer,
       ortulu = (q, c) => q.x - c + hw > sx0 && q.x - c - mr < at && sut.some((y) => q.y + mr * 1.5 > y && q.y - mr < y + 262),
       // önce madalyon (ağırlık 10), sonra yıldız şeridi kesilmesin; sıkışık bölgede ikisi birden olmuyorsa madalyon tam kalır
-      kesik = (c) => xs.reduce((n, q) => n + (q.x - c - mr < 0 && q.x - c + mr > 0 ? 10 : 0) + (q.x - c - hw < 0 && q.x - c + hw > 0 ? 1 : 0) + (ortulu(q, c) ? 4 : 0), kilitYari(c)),
+      kesik = (c) => xs.reduce((n, q) => n + (q.x - c - mr < 0 && q.x - c + mr > 0 ? 10 : 0) + (q.x - c - hw < 0 && q.x - c + hw > 0 ? 1 : 0) + (ortulu(q, c) ? 4 : 0) + (rk && q.x - c - mr < rk.x && q.x - c + mr > 0 && q.y - mr < rk.y ? 5 : 0), kilitYari(c)),
       // 3. çağ kilidi: yarısı levhanın altında durmaz, ya bütün görünür ya ekranın dışındadır
       kx = (ys - 150) * k - Ke,
       kl = 175 * k,
       kilitYari = (c) => (kx - c + kl > sx0 && kx - c - kl < at ? 3 : 0),
       aday = [sc, kx + kl - sx0 + 6, kx - kl - at - 4];
+    if (rk) for (let { x, y } of xs) y - mr < rk.y && aday.push(x - mr - rk.x - 6);
     for (let { x } of xs) aday.push(x - hw - sol, x + hw + 4, x - mr - 8, x + mr + 4, x + hw - sx0 + 6); // kesik düğümü tam göster ya da tam sakla
     let en = sc,
       ek = kesik(sc);
@@ -19182,6 +19219,27 @@ class _s extends Phaser.Scene {
       (V("ui_tik"), this.stagePanel({ ...st, gunluk: g0.kural }));
     }),
       c.add(zn));
+  }
+  // oyuncular arası savaşın üç kapısı: krallık plakasının altında, haritadan tek dokunuşla
+  drawRekabet() {
+    this.rekabetYer = null;
+    if (!bekciAcik() || !M("rek_duello")) return;
+    let l = [["duello", () => this.etkinlikler("duello"), duelloHak()], ...(Lig.acik() ? [["lig", () => ligPanel(this), 0], ["ittifak", () => this.etkinlikler("ittifak"), Ittifak.kay().id ? 0 : 1]] : [])],
+      R = 148,
+      ara = 164,
+      x0 = Be + 100,
+      y = 286;
+    l.forEach(([k, f, n], i) => {
+      let c = this.add.container(x0 + i * ara, y).setDepth(61);
+      // ad, düğmenin alt süsüne oturan levhada: haritanın üstünde boşta yazı durmaz
+      let ad = this.add.text(0, 82, m("rek." + k), z(28, "#ffe6a8", "900")).setOrigin(0.5);
+      sigdir(ad, 124);
+      c.add([wt(this.add.image(0, 0, "rek_" + k), R), this.add.nineslice(0, 82, "z_fiyat_plakasi", void 0, 158, 48, 40, 40, 20, 20), ad]);
+      n && c.add(bildirimMuhru(this, 52, -48, 22, n));
+      let zn = this.add.zone(0, 14, ara, R + 40).setInteractive({ useHandCursor: !0 });
+      (zn.on("pointerup", () => this.modal.length || this.drag?.moved || (V("ui_tik"), f())), c.add(zn));
+    });
+    this.rekabetYer = { x: x0 + (l.length - 1) * ara + 84, y: y + 110 };
   }
   drawSonsuz() {
     let acik = sonsuzAcik(),

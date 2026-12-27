@@ -49,7 +49,11 @@ class DuelloKahraman extends BekciKahraman {
     if (veri) ((this.guc = veri.guc), (this.carp = { hiz: 1, kritik: 0.05, bekleme: 1, buyuGuc: 1 }), (this.canT = veri.can));
     this.can = this.canT = Math.round(this.canT * DU_CAN);
     ((this.yuz = taraf ? -1 : 1), (this.emirT = 0), (this.sersem = 0), (this.dusun = 0.6 + Math.random()), (this.buyuT = 7 + Math.random() * 3));
-    this.isaret?.setTint(taraf ? 16734800 : 9422591);
+    if (this.isaret) {
+      let hk = taraf ? "du_halka_k" : "du_halka_m";
+      M(hk) && this.isaret.setTexture(hk).setDisplaySize(212, 74);
+      this.isaretB = [this.isaret.scaleX, this.isaret.scaleY];
+    }
     this.br = [s.add.rectangle(0, 0, 126, 18, 1311753).setOrigin(0, 0.5).setStrokeStyle(3, taraf ? 9055782 : 9072444), s.add.rectangle(0, 0, 120, 12, taraf ? 14172722 : 6992200).setOrigin(0, 0.5)];
   }
   get menzil() {
@@ -145,7 +149,7 @@ class DuelloKahraman extends BekciKahraman {
     }
     this.img.setPosition(this.x, this.y).setDepth(this.y);
     this.golge.setPosition(this.x, this.y).setDepth(-800);
-    this.isaret?.setPosition(this.x, this.y).setDepth(-799).setVisible(this.sag).setAlpha(s.secili === this ? 1 : 0.7).setScale(this.isaretB[0] * (s.secili === this ? 1.2 : 1), this.isaretB[1] * (s.secili === this ? 1.2 : 1));
+    this.isaret?.setPosition(this.x, this.y).setDepth(-799).setVisible(this.sag).setAlpha(s.secili === this ? 1 : 0.8).setScale(this.isaretB[0] * (s.secili === this ? 1.2 : 1), this.isaretB[1] * (s.secili === this ? 1.2 : 1));
     let by = this.y - 262;
     this.br[0].setPosition(this.x - 63, by).setDepth(2800).setVisible(this.sag);
     this.br[1].setPosition(this.x - 60, by).setDepth(2801).setVisible(this.sag);
@@ -350,21 +354,27 @@ class DuelloHud extends BekciHud {
   sonuc(s) {
     this.dy?.destroy();
     let hak = duelloHak(),
-      PH = 640,
+      PH = this.b.itt ? 800 : 740,
+      ust = -PH / 2,
+      alt = PH / 2 - 112,
       c = this.pencere(m(s.galip ? "du.galip" : "du.maglup"), 1000, PH),
       y = (t, yy, st) => c.add(sigdir(this.add.text(0, yy, t, st).setOrigin(0.5), 860));
     let am = s.galip ? "du_zafer" : "du_yenilgi";
-    if (M(am)) c.add(wt(this.add.image(0, -165, am), 190));
-    y(rakipAd(s.rakip), -46, z(38, "#e9e1cc", "900"));
-    y(m("du.kupa", { n: s.kupa }) + (s.dk ? "  (" + (s.dk > 0 ? "+" : "−") + Math.abs(s.dk) + ")" : ""), 12, z(42, s.galip ? "#a8e08a" : "#ffb29a", "900"));
+    if (M(am)) {
+      // armanın arkasında yumuşak ışık: koyu zeminde kaybolmaz
+      let isk = this.add.image(0, ust + 236, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setTint(s.galip ? 16763972 : 9474252).setAlpha(0.6);
+      c.add([isk.setScale(380 / isk.width), wt(this.add.image(0, ust + 236, am), 232)]);
+    }
+    y(rakipAd(s.rakip), ust + 386, z(38, "#e9e1cc", "900"));
+    y(m("du.kupa", { n: s.kupa }) + (s.dk ? "  (" + (s.dk > 0 ? "+" : "−") + Math.abs(s.dk) + ")" : ""), ust + 444, z(42, s.galip ? "#a8e08a" : "#ffb29a", "900"));
     let par = [["ikon_hazine", s.od.treasure], ["ikon_elmas", s.od.diamonds]].filter(([, n]) => n > 0);
     par.forEach(([i, n], k) => {
       let x = (k - (par.length - 1) / 2) * 250;
-      c.add([wt(C(this, x - 46, 90, i, 1).setOrigin(0.5), 66), this.add.text(x, 90, "+" + sayiYaz(n), z(36, "#ffd27a", "900")).setOrigin(0, 0.5)]);
+      c.add([wt(C(this, x - 46, ust + 522, i, 1).setOrigin(0.5), 66), this.add.text(x, ust + 522, "+" + sayiYaz(n), z(36, "#ffd27a", "900")).setOrigin(0, 0.5)]);
     });
-    this.b.itt && y(m("itt.kazandin", { n: this.b.itt }), 140, z(28, "#9fd0ff", "800"));
-    c.add([F(this, hak ? -215 : 0, 208, 380, 92, m("end.map"), () => this.b.scene.start("Map"), hak ? "stone" : "gold", { size: 32 })]);
-    if (hak) c.add(F(this, 215, 208, 400, 92, m("du.yeni", { n: hak }), () => this.b.scene.start("Map", { duello: !0 }), "gold", { size: 32 }));
+    this.b.itt && y(m("itt.kazandin", { n: this.b.itt }), ust + 586, z(28, "#9fd0ff", "800"));
+    c.add([F(this, hak ? -215 : 0, alt, 380, 92, m("end.map"), () => this.b.scene.start("Map"), hak ? "stone" : "gold", { size: 32 })]);
+    if (hak) c.add(F(this, 215, alt, 400, 92, m("du.yeni", { n: hak }), () => this.b.scene.start("Map", { duello: !0 }), "gold", { size: 32 }));
     (c.setScale(0.9).setAlpha(0), this.tweens.add({ targets: c, scale: Math.min(1, (T - 60) / 1040), alpha: 1, duration: 260, ease: "Back.Out" }));
     s.galip && odulSesi(this);
   }
@@ -389,6 +399,7 @@ function duelloSayfa(sc, t, PW, PH) {
         let f = sc.add.image(0, -KH / 2 + 134, "brf_kahraman_yuva");
         c.add(f.setScale((72 * 2 + 8) / 0.743 / f.width));
       }
+      if (r.int && M("du_intikam")) c.add(wt(sc.add.image(74, -KH / 2 + 176, "du_intikam"), 104));
       c.add(sigdir(sc.add.text(0, -KH / 2 + 250, rakipAd(r), { ...z(38, r.int ? "#ff9a7a" : "#f4dc90", "900") }).setOrigin(0.5), KW - 110));
       c.add(sc.add.text(0, -KH / 2 + 300, m("du.guc", { n: sayiYaz(r.w) }), z(31, "#e9e1cc", "800")).setOrigin(0.5));
       c.add(sc.add.text(0, -KH / 2 + 342, m("du.kupa", { n: r.k ?? 0 }), z(31, "#e9e1cc", "800")).setOrigin(0.5));

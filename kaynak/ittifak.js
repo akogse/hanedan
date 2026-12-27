@@ -327,9 +327,18 @@ function ittifakSayfa(sc, t, PW, PH) {
           GN = 620,
           oran = v.biz + v.onlar ? Phaser.Math.Clamp(v.biz / (v.biz + v.onlar), 0.06, 0.94) : 0.5;
         if (M("itt_savas")) {
-          let q = sc.add.image(0, RY + 22, "itt_savas"),
-            ol = (PW - 200) / q.width;
-          (q.setScale(ol).setCrop(0, q.height * 0.3, q.width, 236 / ol), q.setY(RY + 22 + (q.height * ol) / 2 - q.height * ol * 0.3 - 118), ic.add(q));
+          let yer = sc.add.container(0, 0),
+            koy = () => {
+              if (!yer.scene) return;
+              // iki ordugâh ve ortadaki sancak: resmin orta kuşağı
+              let q = sc.add.image(0, 0, "itt_savas"),
+                gn = PW - 176,
+                ol = gn / q.width,
+                ky = q.height * 0.27,
+                kh = 236 / ol;
+              (q.setScale(ol).setCrop(0, ky, q.width, kh).setY(RY + 20 + (q.height / 2 - ky - kh / 2) * ol).setTint(10526892), yer.add(q));
+            };
+          (ic.add(yer), sayfaIste(sc, ["itt_savas"], koy));
         }
         ic.add(ittArma(sc, -PW / 2 + 190, RY + 4, v.d.c, 66));
         ic.add(v.r ? ittArma(sc, PW / 2 - 190, RY + 4, v.r.c, 66) : wt(sc.add.image(PW / 2 - 190, RY + 4, "ikon_kalkan").setTint(9079434), 116));
@@ -384,7 +393,9 @@ function ittifakSayfa(sc, t, PW, PH) {
         yz(CX, oy, m("itt.odul"), z(29, "#f4dc90", "900"), 0.5, DW);
         let o = ITT_ODUL.galip;
         [["ikon_hazine", "+" + sayiYaz(hzOdul(o.hz))], ["ikon_elmas", "+" + o.elmas], ["tas_" + o.tas, "+1"]].forEach(([ik, s], i) => {
-          let x = CX + (i - 1) * 190;
+          let sn = M("itt_sandik"),
+            x = sn ? CX + 78 + (i - 1) * 178 : CX + (i - 1) * 190;
+          i || !sn || ic.add(wt(sc.add.image(CX - DW / 2 + 66, oy + 72, "itt_sandik"), 116));
           (ic.add(wt(C(sc, x - 44, oy + 66, ik, 1).setOrigin(0.5), 64)), yz(x, oy + 66, s, z(31, "#ffd27a", "900"), 0));
         });
         yz(CX, oy + 124, m("itt.yildiz"), z(25, "#cfc6ae", "800"), 0.5, DW);
