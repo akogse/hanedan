@@ -21005,8 +21005,8 @@ class _s extends Phaser.Scene {
           };
         this.textures.exists("bk_afis") ? kur() : sayfaIste(this, ["bk_afis"], kur);
         t.add([us(this, AW + 24, AH + 24, !1)].map((q) => (q.setPosition(0, afY), q)));
-        t.add(Kutu(this, 0, PH / 2 - 208, m(ac ? "bk.odul" : "bk.kilit"), "aciklama", { kok: [0.5, 0.5], gen: AW - 100 }));
-        t.add(Kutu(this, -300, PH / 2 - 112, ac ? m("bk.hak", { n: hk }) + "   ·   " + m("bk.sev", { n: bekciKayit().sev }) : "", "deger", { kok: [0.5, 0.5] }));
+        t.add(sigdir(this.add.text(0, PH / 2 - 216, m(ac ? "bk.odul" : "bk.kilit"), z(32, "#e9e1cc", "800")).setOrigin(0.5), AW - 40));
+        ac && t.add(sigdir(this.add.text(-AW / 2 + 20, PH / 2 - 118, m("bk.sev", { n: bekciKayit().sev }) + "   ·   " + m("bk.hak", { n: hk }) + (bekciKayit().rekor ? "\n" + m("bk.rekor", { n: sayiYaz(bekciKayit().rekor) }) : ""), { ...z(34, "#ffcf7a", "900"), lineSpacing: 6 }).setOrigin(0, 0.5), 900));
         t.add(F(this, 420, PH / 2 - 112, 400, 92, m(!ac ? "etk.kilit" : hk ? "bk.basla" : "bk.yarin"), () => (ac && hk ? (V("ui_tik"), this.closeModal(), this.scene.start("Bekci")) : this.toast(m(ac ? "bk.yarin" : "bk.kilit"))), ac && hk ? "gold" : "stone", { size: 34 }));
         return [t, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 30), () => this.closeModal())];
       }
