@@ -1,0 +1,3 @@
+parca 2 8 41
+KIRMIZI envanter_eksilmez: Kural 1/4a: eski sürümde olan efekt, görsel ya da ses yenisinde yok -> eksildi (dosya): assets/hud_kaynak_plakasi.webp (bilerek ise --kilitle)
+gerileme: 1 bulgu / 41 kontrol

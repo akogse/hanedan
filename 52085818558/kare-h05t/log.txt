@@ -1,0 +1,15 @@
+acik
+9 stage5_tam G 850 25 []
+11 stage5_donus G 960 22 []
+10 stage6_tam G 900 25 []
+12 stage6_donus G 895 24 []
+acik
+9 stage5_tam G 850 25 []
+11 stage5_donus G 960 23 []
+10 stage6_tam G 900 26 []
+12 stage6_donus G 895 25 []
+acik
+9 stage5_tam G 850 31 []
+11 stage5_donus G 960 29 []
+10 stage6_tam G 837 33 []
+12 stage6_donus G 831 29 []

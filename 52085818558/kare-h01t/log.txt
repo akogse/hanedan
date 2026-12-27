@@ -1,0 +1,15 @@
+acik
+1 stage1_tam G 1050 22 []
+3 stage1_donus G 1040 21 []
+2 stage2_tam G 980 19 []
+4 stage2_donus G 1010 21 []
+acik
+1 stage1_tam G 1050 24 []
+3 stage1_donus G 1040 24 []
+2 stage2_tam G 980 19 []
+4 stage2_donus G 971 22 []
+acik
+1 stage1_tam G 1001 28 []
+3 stage1_donus G 1016 27 []
+2 stage2_tam G 980 25 []
+4 stage2_donus G 985 29 []

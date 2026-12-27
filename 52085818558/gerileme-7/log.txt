@@ -1,0 +1,3 @@
+parca 7 8 40
+KIRMIZI hud_kale_serbest: N153-b: hız/duraklat düğmeleri kalenin üstüne biniyor -> imza yok (kaynak/oyun.js): HX = O >= 1700 \? \[1370, 1520\]
+gerileme: 1 bulgu / 40 kontrol
