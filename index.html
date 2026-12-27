@@ -19670,7 +19670,16 @@ class _s extends Phaser.Scene {
           gw = DUNYA_G.sw * k,
           gh = DUNYA_G.sh * k,
           gk = "dunya_cag" + (n + 1) + "_genis";
-        e.add(this.add.image(gx, gy, gk).setOrigin(0).setDisplaySize(gw, gh));
+        let gi = this.add.image(gx, gy, gk).setOrigin(0).setDisplaySize(gw, gh);
+        e.add(gi);
+        if (n === 0) {
+          // 1. çağın geniş resmi sağ kenarında 2. çağınkine yumuşakça karışır (üstte ve altta sert ek yeri görünmesin)
+          let pw = (gi.width * DIKIS) / gw,
+            x0 = gi.width - pw,
+            u = 14;
+          gi.setCrop(0, 0, x0, gi.height);
+          for (let f = 0; f < u; f++) e.add(this.add.image(gx, gy, gk).setOrigin(0).setDisplaySize(gw, gh).setCrop(x0 + (pw * f) / u, 0, pw / u + 1, gi.height).setAlpha(1 - (f + 0.5) / u));
+        }
         let r = ha(gk);
         if (r && this.textures.exists(gk + "_maske")) {
           let v = this.add.video(gx, gy).setOrigin(0).setVisible(!1),
