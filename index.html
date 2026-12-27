@@ -3544,6 +3544,7 @@ var zt = {
     z_fiyat_plakasi: "assets/z_fiyat_plakasi.webp?v=8ae23f6a",
     z_isik: "assets/z_isik.webp?v=9965f9fb",
     du_afis: "assets/du_afis.webp?v=5091d62a",
+    gorunum_kale: "assets/kale_altinbuyuk.webp?v=0f1b3ca4",
     du_arena: "assets/du_arena.webp?v=0736b10a",
     du_halka_k: "assets/du_halka_k.webp?v=280d4080",
     du_halka_m: "assets/du_halka_m.webp?v=1faf74aa",
@@ -8552,6 +8553,11 @@ var $t = {
   "ay.onar": "Günde 1 bedava onarım",
   "ay.kale": "Ebedi Güneş Kalesi, unvan",
   "ay.zirh": "Ebedi Güneş Zırhı",
+  "ay.kaleAd": "Ebedi Güneş Kalesi",
+  "gor.dugme": "Görünüm",
+  "gor.baslik": "Görünümler",
+  "gor.tak": "Kuşan",
+  "gor.cikar": "Çıkar",
   "ay.unvan": "Unvan ve isim çerçevesi",
   "sans.bedava": "Bedava onar",
   "sans.naip": "Güneş Hükümdarı hakkı",
@@ -10120,6 +10126,11 @@ var Ls = {
   "ay.onar": "1 free repair a day",
   "ay.kale": "Eternal Sun Citadel, title",
   "ay.zirh": "Eternal Sun Armour",
+  "ay.kaleAd": "Eternal Sun Citadel",
+  "gor.dugme": "Looks",
+  "gor.baslik": "Looks",
+  "gor.tak": "Wear",
+  "gor.cikar": "Remove",
   "ay.unvan": "Title and name frame",
   "sans.bedava": "Repair free",
   "sans.naip": "Sun Sovereign right",
@@ -15015,7 +15026,7 @@ for (let h of ["aldric", "sarya", "velmora", "thorgar"]) for (let y of ["silah",
 // iPhone Safari dünya haritasına geçerken bellek taşıp sayfayı kapatıyordu ("birçok kez sorun oluştu").
 var SAVAS_YALNIZ = /^kule_[a-z]+_[23]$|^kule_[a-z]+_dal_[a-z]+$|^kule_fuzyon_[a-z]+_\d$|^kale_buyuk(_[a-z_]+)?$|^kale_zemin(_kis)?$|^sv_menzil$|^hud_(buyu|kahraman)_cercevesi$|^(zafer|yenilgi)_afisi$|^kule_halka_menusu$|^kule_menzil_halkasi$|^kare_yuva$|^sandik_odulu$|^panel_buyuk$/;
 var TANITIM_YALNIZ = ["kimlik_commander", "kimlik_exiledHeir", "kimlik_youngRuler"];
-var AGIR = /^son_sahne$|^(bk|du)_(arena|afis)$|^bk_(govde|kafa|ust|on|yum|el|kalca)|^itt_savas$|^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^avlu_(arka|on|dir)(_[a-z]+)?$|^kale_dik(_[a-z]+)*$|^kale_yan(_[a-z]+)*$|^gecis_|^kaide(_[a-z]+)?$|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
+var AGIR = /^son_sahne$|^(bk|du)_(arena|afis)$|^bk_(govde|kafa|ust|on|yum|el|kalca)|^itt_savas$|^gorunum_kale$|^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^avlu_(arka|on|dir)(_[a-z]+)?$|^kale_dik(_[a-z]+)*$|^kale_yan(_[a-z]+)*$|^gecis_|^kaide(_[a-z]+)?$|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
 // N89: arayüz efekt sayfaları (yalnız gerektiği anda iner)
 et.efx_kazanim_parilti = { url: "assets/efx_kazanim_parilti.webp?v=442fb128", frameWidth: 384, frameHeight: 216, frames: 16, sure: 900 };
 et.efx_muhur_basma = { url: "assets/efx_muhur_basma.webp?v=7e739399", frameWidth: 256, frameHeight: 256, frames: 24, sure: 1100 };
@@ -23747,6 +23758,38 @@ class _s extends Phaser.Scene {
       return (e.add(ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())), [e]);
     });
   }
+  // Güneş Hükümdarı'nın görünümleri: zırh ve kale istenirse eskisine döner
+  gorunumPanel() {
+    let K = ["kahramannaip_aldric_bekle", "gorunum_kale"];
+    if (K.some((k) => !this.textures.exists(k))) return void (this.toast(m("common.loading")), sayfaIste(this, K, () => this.gorunumPanel()));
+    this.agirYeni = K;
+    this.openModal(() => {
+      let PW = 1300,
+        PH = 800,
+        e = this.add.container(T / 2, w / 2 + 10);
+      (e.add(pe(this, 0, 0, PW, PH, m("gor.baslik"))), e.add(this.add.zone(0, 0, PW, PH).setInteractive()));
+      [
+        ["zirh", () => P().kiyafet?.aldric !== !1, (v) => ((P().kiyafet ??= {}).aldric = v)],
+        ["kale", () => P().altinKale !== !1, (v) => (P().altinKale = v)],
+      ].forEach(([k, oku, yaz], i) => {
+        let c = this.add.container((i ? 1 : -1) * 282, 40);
+        (e.add(c), c.add(us(this, 530, 590)));
+        let g = k === "zirh" ? this.add.sprite(0, -70, K[0]) : this.add.image(0, -70, K[1]);
+        k === "zirh" && this.anims.exists(K[0]) && g.play(K[0]);
+        (g.setScale(Math.min(400 / g.width, 300 / g.height)), c.add(g));
+        c.add(sigdir(this.add.text(0, 118, m("ay." + (k === "zirh" ? "zirh" : "kaleAd")), z(34, "#f4dc90", "900")).setOrigin(0.5), 440));
+        let d,
+          kur = () => {
+            d?.destroy();
+            d = F(this, 0, 206, 340, 84, m(oku() ? "gor.cikar" : "gor.tak"), () => (yaz(!oku()), j(), V("ui_tik"), kur()), oku() ? "stone" : "gold", { size: 30 });
+            c.add(d);
+            g.setAlpha(oku() ? 1 : 0.45);
+          };
+        kur();
+      });
+      return [e, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 10), () => (this.closeModal(), this.heroPanel()))];
+    });
+  }
   heroPanel() {
     // Kahraman salonu: dört uzun kart, tam boy kahramanlar (ağır görseller yalnız burada yüklenir)
     let TAM = vt.map((h) => "kh_tam_" + h).filter((k) => zt[k]);
@@ -23764,6 +23807,7 @@ class _s extends Phaser.Scene {
         let cb = F(this, -PW / 2 + 210, -PH / 2 + 108, 250, 70, m("gan.canta"), () => this.cantaPanel(), "blue", { size: 26, icon: M("canta_ikon") ? "canta_ikon" : "ikon_hazine" });
         e.add(cb);
         if (canta().some((g) => g.yeni)) e.add(bildirimMuhru(this, -PW / 2 + 320, -PH / 2 + 82, 17));
+        hamiDuzey() === 2 && e.add(F(this, -PW / 2 + 480, -PH / 2 + 108, 250, 70, m("gor.dugme"), () => (V("ui_tik"), this.gorunumPanel()), "gold", { size: 26 }));
       }
       let ROL = { "hero.role.tank": "kh_rol_tank", "hero.role.ranged": "kh_rol_menzil", "hero.role.magic": "kh_rol_buyu", "hero.role.support": "kh_rol_destek" },
         KW = 372,
