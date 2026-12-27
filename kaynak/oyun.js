@@ -19225,21 +19225,21 @@ class _s extends Phaser.Scene {
     this.rekabetYer = null;
     if (!bekciAcik() || !M("rek_duello")) return;
     let l = [["duello", () => this.etkinlikler("duello"), duelloHak()], ...(Lig.acik() ? [["lig", () => ligPanel(this), 0], ["ittifak", () => this.etkinlikler("ittifak"), Ittifak.kay().id ? 0 : 1]] : [])],
-      R = 138,
+      R = 114,
       ara = 150,
       x0 = Be + 92,
-      y = w - 206;
+      y = w - 190;
     l.forEach(([k, f, n], i) => {
       let c = this.add.container(x0 + i * ara, y).setDepth(61);
       // ad, düğmenin alt süsüne biner; kalın koyu kenar haritadan ayırır
-      let ad = this.add.text(0, 58, m("rek." + k), { ...z(32, "#ffe6a8", "900"), stroke: "#0a0912", strokeThickness: 9 }).setOrigin(0.5);
+      let ad = this.add.text(0, 48, m("rek." + k), { ...z(32, "#ffe6a8", "900"), stroke: "#0a0912", strokeThickness: 9 }).setOrigin(0.5);
       sigdir(ad, 144);
       c.add([wt(this.add.image(0, 0, "rek_" + k), R), ad]);
-      n && c.add(bildirimMuhru(this, 52, -48, 22, n));
+      n && c.add(bildirimMuhru(this, 44, -40, 20, n));
       let zn = this.add.zone(0, 8, ara, R + 30).setInteractive({ useHandCursor: !0 });
       (zn.on("pointerup", () => this.modal.length || this.drag?.moved || (V("ui_tik"), f())), c.add(zn));
     });
-    this.rekabetYer = { x: x0 + (l.length - 1) * ara + 84, y0: y - 60, y: y + 90 };
+    this.rekabetYer = { x: x0 + (l.length - 1) * ara + 84, y0: y - 56, y: y + 90 };
   }
   drawSonsuz() {
     let acik = sonsuzAcik(),

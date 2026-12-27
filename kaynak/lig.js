@@ -152,8 +152,10 @@ var Lig = (() => {
       ben = (await anahtar()).uid,
       l = durum(),
       g = ligGun(),
-      d = await tablo(id, taze),
-      t = gunluk(d, g),
+      d = await tablo(id, taze);
+    // tabloda kendi satırım yoksa (yazılamamış ya da silinmiş) önce yazılır
+    if (!d.some((x) => x.uid === ben)) (await yazSatir(id), (d = await tablo(id, !0)));
+    let t = gunluk(d, g),
       sira = t.findIndex((x) => x.uid === ben) + 1;
     // rakip: gücü en yakın, bugün eşleşilmemiş oyuncu; gün boyu değişmez
     if (l.rakip?.g !== g || !t.some((x) => x.uid === l.rakip.uid)) {
