@@ -5722,7 +5722,7 @@ var $t = {
   "bk.sonuc": "Bekçi Hâlâ Ayakta",
   "bk.uyandi": "Vorgath yıkıldı! {n}. Uyanış başlıyor.",
   "bk.yikim": "{n} kez yıktın",
-  "bk.kalan": "Son uyanışın %{y}’i",
+  "bk.kalan": "Son uyanışta %{y}",
   "bk.ek": "+1 Saldırı",
   "bk.gunun": "Günün kahramanı: {ad}, %50 fazla vurur",
   "bk.hasar": "Verilen hasar: {n}",
@@ -19954,7 +19954,7 @@ class _s extends Phaser.Scene {
           // ek özellikler: her birinin yanında yenile; boş yuva varsa özellik ekle
           g.oz.forEach((o, i) => {
             let yy = DY + 100 + i * 40;
-            ic.add(this.add.text(tx + 30, yy, ozYazi(o.t, o.v), z(24, "#cfe2ff", "800")));
+            ic.add(sigdir(this.add.text(tx + 30, yy, ozYazi(o.t, o.v), z(24, "#cfe2ff", "800")), 335));
               if (M("ikon_yildiz")) ic.add(this.add.image(tx + 12, yy + 15, "ikon_yildiz").setDisplaySize(22, 22));
             let yb = this.add.text(tx + 380, yy, m("gan.yenile") + " · " + ganimetOzBedel(g, !0), z(22, "#9fd0ff", "800")).setInteractive({ useHandCursor: !0 });
             (yb.on("pointerup", () => (ganimetOzYenile(g, i) ? (odulSesi(this), this.plakaYenile?.(), ciz()) : this.toast(m("emanet.elmasYok", { n: eksikYaz(ganimetOzBedel(g, !0) - (P().diamonds ?? 0)) })))), ic.add(yb));
@@ -19962,7 +19962,7 @@ class _s extends Phaser.Scene {
           // mağaza kuralı: elmasla (dolaylı olarak parayla) yapılan rastgele yenilemenin olasılıkları oyuncuya gösterilir
           if (g.oz.length || g.oz.length <= g.q) {
             let n = Math.max(1, GANIMET_HAVUZ[g.h].filter((t) => t !== ganimetAnaTur(g) && !g.oz.slice(1).some((o) => o.t === t)).length);
-            baglantiYazi(this, ic, RX0 + RW - 6, DY + 100 + g.oz.length * 40, m("gan.olasilik"), () => this.toast(m("gan.olasilikIc", { n, p: Math.round((100 / n) * 10) / 10 })), "ikon_bilgi", 1, 0);
+            baglantiYazi(this, ic, RX0 + RW - 6, DY + 118, m("gan.olasilik"), () => this.toast(m("gan.olasilikIc", { n, p: Math.round((100 / n) * 10) / 10 })), "ikon_bilgi", 1, 0);
           }
           let sh = ganimetSahibi(g.id);
           if (sh && sh !== hero) ic.add(this.add.text(tx, DY + 100 + g.oz.length * 40, m("gan.giyen", { ad: m(he[sh].nameKey) }), z(22, "#c9b98f", "800")));
