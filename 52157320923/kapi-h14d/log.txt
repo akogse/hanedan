@@ -1,0 +1,39 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (174, 341), 'barracks': (181, 179), 'fire': (176, 245), 'frost': (172, 235), 'ballista': (148, 167), 'storm': (188, 362), 'eagle': (174, 336), 'alchemist': (160, 362), 'rune': (174, 275)} -> en genis storm en yuksek storm
+h14d: cikis 1 ihlal=['dusman_boyada', 'kahraman_yeri', 'kule_hud', 'ortme', 'simge_kale', 'taban_yol'] olculemez=['agiz']
+   667x375 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   667x375 simge_kale: ihlal 119 
+   667x375 kahraman_yeri: ihlal 1 halka kalede %6
+   667x375 dusman_boyada: ihlal 0.052 en uzun 152
+   844x390 agiz: olculemez {'kayma': 0.24, 'dolu': 1.0, 'kale_kay': [-0.0, -8.7], 'yol_en': 94, 'agiz_en': 36} sinirda (olcum belirsizligi +-0.15)
+   844x390 kahraman_yeri: ihlal 1 halka kalede %6
+   844x390 dusman_boyada: ihlal 0.048 en uzun 136
+   1050x450 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1050x450 taban_yol: ihlal 0.0 G10 0 G10>-11,-7
+   1050x450 ortme: ihlal 0.113 G10 %11
+   1050x450 kule_hud: ihlal 0.016 G10 HUD %2
+   1050x450 simge_kale: ihlal 68 
+   1050x450 kahraman_yeri: ihlal 1 halka kalede %2
+   1050x450 dusman_boyada: ihlal 0.037 en uzun 152
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1194x834 taban_yol: ihlal 0.0 G10 0 G10>-9,-9
+   1194x834 ortme: ihlal 0.119 G10 %12
+   1194x834 kahraman_yeri: ihlal 1 halka kalede %4
+   1194x834 dusman_boyada: ihlal 0.036 en uzun 152
+h15t: cikis 1 ihlal=['kahraman_yeri', 'simge_kale'] olculemez=['agiz']
+   667x375 agiz: olculemez {'kayma': 0.11, 'dolu': 1.0, 'kale_kay': [-9.0, -2.8], 'yol_en': 121, 'agiz_en': 85} sinirda (olcum belirsizligi +-0.10)
+   667x375 kahraman_yeri: ihlal 1 govde kalede %2
+   844x390 kahraman_yeri: ihlal 1 govde kalede %2
+   1050x450 simge_kale: ihlal 49 
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %2
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %2
+h15d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'simge_kale'] olculemez=[]
+   667x375 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   667x375 dusman_boyada: ihlal 0.065 en uzun 240
+   844x390 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   844x390 simge_kale: ihlal 2714 
+   1050x450 agiz: ihlal {'kayma': 0.4, 'dolu': 0.89, 'kale_kay': [0.0, 10.3], 'yol_en': 41, 'agiz_en': 26} 
+   1050x450 simge_kale: ihlal 6698 
+   1050x450 dusman_boyada: ihlal 0.061 en uzun 160
+   1194x834 agiz: olculemez {'kayma': 0.17, 'dolu': 1.0, 'kale_kay': [-0.0, -4.5], 'yol_en': 44, 'agiz_en': 26} sinirda (olcum belirsizligi +-0.13)
+   1194x834 dusman_boyada: ihlal 0.093 en uzun 256
+harita kapisi: 3 harita, 3 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

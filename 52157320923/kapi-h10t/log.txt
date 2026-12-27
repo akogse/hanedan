@@ -1,0 +1,26 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (178, 338), 'barracks': (173, 179), 'fire': (173, 235), 'frost': (173, 235), 'ballista': (159, 165), 'storm': (194, 368), 'eagle': (176, 335), 'alchemist': (156, 347), 'rune': (176, 273)} -> en genis storm en yuksek storm
+h10t: cikis 1 ihlal=['agiz', 'kahraman_yeri'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.69, 'dolu': 0.59, 'kale_kay': [-63.2, -19.5], 'yol_en': 154, 'agiz_en': 96} 
+   844x390 agiz: ihlal {'kayma': 0.79, 'dolu': 0.36, 'kale_kay': [-72.1, -22.3], 'yol_en': 135, 'agiz_en': 96} 
+   844x390 kahraman_yeri: ihlal 1 govde kalede %1
+   1050x450 agiz: ihlal {'kayma': 0.79, 'dolu': 0.37, 'kale_kay': [-72.6, -22.5], 'yol_en': 133, 'agiz_en': 96} 
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %1
+   1194x834 agiz: ihlal {'kayma': 0.12, 'dolu': 0.64, 'kale_kay': [10.9, 3.4], 'yol_en': 65, 'agiz_en': 96} 
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %2
+h10d: cikis 1 ihlal=['agiz', 'figur', 'kahraman_yeri', 'kule_hud'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.23, 'dolu': 0.88, 'kale_kay': [-20.4, -6.3], 'yol_en': 116, 'agiz_en': 91} 
+   667x375 kahraman_yeri: ihlal 1 govde kalede %1
+   1050x450 kule_hud: ihlal 0.006 G1 HUD %1
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %2
+   1194x834 agiz: olculemez {'kayma': 0.13, 'dolu': 0.87, 'kale_kay': [-11.4, -3.5], 'yol_en': 94, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.05)
+   1194x834 figur: ihlal 1 G10 uzerinde
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %2
+h11t: cikis 1 ihlal=['simge_kale', 'taban_yol'] olculemez=['agiz']
+   667x375 agiz: olculemez {'kayma': 0.37, 'dolu': 1.0, 'kale_kay': [-0.0, -10.9], 'yol_en': 72, 'agiz_en': 29} sinirda (olcum belirsizligi +-0.28)
+   844x390 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   844x390 taban_yol: ihlal 6.1 G6 6 G6>3,6
+   844x390 simge_kale: ihlal 950 
+   1050x450 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1050x450 simge_kale: ihlal 2218 
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+harita kapisi: 3 harita, 3 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1
