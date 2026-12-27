@@ -1,0 +1,24 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (170, 308), 'barracks': (185, 180), 'fire': (179, 229), 'frost': (164, 238), 'ballista': (156, 166), 'storm': (185, 358), 'eagle': (173, 340), 'alchemist': (161, 361), 'rune': (173, 270)} -> en genis storm en yuksek alchemist
+h01t: cikis 1 ihlal=['agiz', 'ortme', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.01, 'dolu': 0.68, 'kale_kay': [1.5, 0.5], 'yol_en': 77, 'agiz_en': 107} 
+   667x375 ortme: ihlal 0.163 G11 %13 G2 %14 G3 %16
+   844x390 agiz: ihlal {'kayma': 0.09, 'dolu': 0.76, 'kale_kay': [8.8, 2.7], 'yol_en': 87, 'agiz_en': 107} 
+   844x390 ortme: ihlal 0.145 G11 %14 G2 %13 G3 %15
+   1050x450 agiz: ihlal {'kayma': 0.04, 'dolu': 0.55, 'kale_kay': [-4.0, -1.2], 'yol_en': 63, 'agiz_en': 107} 
+   1050x450 ortme: ihlal 0.152 G11 %15 G2 %14 G3 %15
+   1194x834 agiz: ihlal {'kayma': 0.11, 'dolu': 0.54, 'kale_kay': [-10.4, -3.2], 'yol_en': 56, 'agiz_en': 102} 
+   1194x834 taban_yol: ihlal 9.4 G3 9 G3>2,3
+   1194x834 ortme: ihlal 0.147 G11 %14 G2 %14 G3 %15
+h01d: cikis 1 ihlal=['agiz', 'figur', 'kahraman_yeri', 'kule_hud', 'ortme'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.22, 'dolu': 0.89, 'kale_kay': [22.4, 6.9], 'yol_en': 127, 'agiz_en': 106} 
+   667x375 ortme: ihlal 0.14 G10 %14 G11 %13
+   844x390 ortme: ihlal 0.138 G10 %14 G11 %13
+   1050x450 agiz: olculemez {'kayma': 0.11, 'dolu': 0.9, 'kale_kay': [10.9, 3.4], 'yol_en': 105, 'agiz_en': 106} sinirda (olcum belirsizligi +-0.05)
+   1050x450 ortme: ihlal 0.129 G10 %13 G11 %13
+   1050x450 kule_hud: ihlal 0.086 G1 HUD %9
+   1050x450 kahraman_yeri: ihlal 1 cubuk kalede %2
+   1194x834 agiz: ihlal {'kayma': 0.2, 'dolu': 0.91, 'kale_kay': [19.5, 6.0], 'yol_en': 124, 'agiz_en': 103} 
+   1194x834 ortme: ihlal 0.141 G10 %14 G11 %12 G2 %10
+   1194x834 figur: ihlal 1 yolun ustunde %10
+   1194x834 kahraman_yeri: ihlal 1 govde yolda %31
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

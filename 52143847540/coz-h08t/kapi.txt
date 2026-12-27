@@ -1,0 +1,36 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (176, 320), 'barracks': (175, 169), 'fire': (169, 240), 'frost': (173, 240), 'ballista': (161, 165), 'storm': (193, 365), 'eagle': (176, 348), 'alchemist': (160, 362), 'rune': (172, 278)} -> en genis storm en yuksek storm
+h08t: cikis 1 ihlal=['agiz', 'kahraman', 'kahraman_yeri', 'kule_hud', 'taban_yol', 'yuva_kadraj'] olculemez=[]
+   667x375 agiz: olculemez {'kayma': 0.13, 'dolu': 0.86, 'kale_kay': [0.0, 4.1], 'yol_en': 31, 'agiz_en': 33} sinirda (olcum belirsizligi +-0.20)
+   667x375 taban_yol: ihlal 0.0 G1 0 G10 0 G1>-2,-13 G10>4,-12
+   667x375 kahraman_yeri: ihlal 1 kule arkasinda %17
+   667x375 kahraman: ihlal 1 kule altinda %15
+   844x390 agiz: olculemez {'kayma': 0.21, 'dolu': 0.89, 'kale_kay': [-0.0, -7.0], 'yol_en': 38, 'agiz_en': 33} sinirda (olcum belirsizligi +-0.16)
+   844x390 taban_yol: ihlal 0.0 G1 0 G1>-4,-12
+   844x390 kule_hud: ihlal 0.099 G9 HUD %10
+   844x390 yuva_kadraj: ihlal 1 G12 ekran kenarinda
+   844x390 kahraman_yeri: ihlal 1 kule arkasinda %19
+   844x390 kahraman: ihlal 1 kule altinda %15
+   1050x450 agiz: ihlal {'kayma': 0.22, 'dolu': 0.58, 'kale_kay': [0.0, 7.2], 'yol_en': 20, 'agiz_en': 33} 
+   1050x450 taban_yol: ihlal 0.0 G1 3 G2 3 G10 0 G1>-2,-10 G2>4,-9 G10>2,-13
+   1050x450 kule_hud: ihlal 0.845 G9 HUD %84
+   1050x450 yuva_kadraj: ihlal 1 G12 ekran kenarinda
+   1050x450 kahraman_yeri: ihlal 1 kule arkasinda %18
+   1050x450 kahraman: ihlal 1 kule altinda %17
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1194x834 taban_yol: ihlal 0.0 G1 0 G2 2 G3 7 G7 5 G8 5 G10 0 G1>-4,-12 G2>3,-10 G3>0,6 G7>4,7 G8>-0,8 G10>5,-12
+   1194x834 kahraman: ihlal 1 kule altinda %12
+h08d: cikis 1 ihlal=['agiz', 'figur', 'kale_boy', 'simge_kale', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.83, 'dolu': 0.43, 'kale_kay': [0.0, 24.4], 'yol_en': 44, 'agiz_en': 29} 
+   667x375 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   667x375 figur: ihlal 1 G10 uzerinde
+   844x390 agiz: ihlal {'kayma': 0.88, 'dolu': 0.25, 'kale_kay': [0.0, 25.8], 'yol_en': 38, 'agiz_en': 29} 
+   844x390 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   844x390 simge_kale: ihlal 79 
+   1050x450 agiz: ihlal {'kayma': 0.75, 'dolu': 0.5, 'kale_kay': [0.0, 21.9], 'yol_en': 45, 'agiz_en': 29} 
+   1050x450 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   1050x450 simge_kale: ihlal 225 
+   1194x834 agiz: ihlal {'kayma': 0.75, 'dolu': 0.5, 'kale_kay': [0.0, 21.9], 'yol_en': 45, 'agiz_en': 29} 
+   1194x834 taban_yol: ihlal 7.1 G1 7 G1>-2,6
+   1194x834 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   1194x834 figur: ihlal 1 G10 uzerinde
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

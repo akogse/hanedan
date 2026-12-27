@@ -1,0 +1,27 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (176, 321), 'barracks': (176, 185), 'fire': (165, 229), 'frost': (168, 238), 'ballista': (157, 162), 'storm': (194, 365), 'eagle': (176, 332), 'alchemist': (150, 356), 'rune': (173, 273)} -> en genis storm en yuksek storm
+h07t: cikis 1 ihlal=['agiz', 'figur', 'kahraman_yeri'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.3, 'dolu': 0.5, 'kale_kay': [22.3, 6.9], 'yol_en': 44, 'agiz_en': 78} 
+   844x390 figur: ihlal 1 yolun ustunde %9
+   844x390 kahraman_yeri: ihlal 1 govde kalede %3
+   1050x450 figur: ihlal 1 yolun ustunde %6
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %3
+   1194x834 figur: ihlal 1 yolun ustunde %7
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %5
+h07d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'figur', 'kahraman_yeri'] olculemez=[]
+   667x375 agiz: olculemez {'kayma': 0.11, 'dolu': 1.0, 'kale_kay': [7.8, 2.4], 'yol_en': 132, 'agiz_en': 77} sinirda (olcum belirsizligi +-0.11)
+   667x375 figur: ihlal 1 yolun ustunde %9
+   667x375 kahraman_yeri: ihlal 1 govde kalede %4
+   667x375 dusman_boyada: ihlal 0.04 en uzun 136
+   844x390 agiz: olculemez {'kayma': 0.14, 'dolu': 1.0, 'kale_kay': [10.0, 3.1], 'yol_en': 126, 'agiz_en': 77} sinirda (olcum belirsizligi +-0.08)
+   844x390 figur: ihlal 1 yolun ustunde %8
+   844x390 kahraman_yeri: ihlal 1 govde kalede %5
+   844x390 dusman_boyada: ihlal 0.045 en uzun 248
+   1050x450 agiz: ihlal {'kayma': 0.2, 'dolu': 1.0, 'kale_kay': [14.8, 4.6], 'yol_en': 133, 'agiz_en': 77} 
+   1050x450 figur: ihlal 1 yolun ustunde %10
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %4
+   1050x450 dusman_boyada: ihlal 0.027 en uzun 176
+   1194x834 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [8.7, 2.7], 'yol_en': 129, 'agiz_en': 77} sinirda (olcum belirsizligi +-0.06)
+   1194x834 figur: ihlal 1 yolun ustunde %5
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %8
+   1194x834 dusman_boyada: ihlal 0.041 en uzun 144
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

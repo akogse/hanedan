@@ -1,0 +1,12 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (174, 308), 'barracks': (184, 174), 'fire': (172, 235), 'frost': (172, 237), 'ballista': (154, 155), 'storm': (193, 341), 'eagle': (176, 341), 'alchemist': (155, 362), 'rune': (176, 275)} -> en genis storm en yuksek alchemist
+h99t: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kule_hud', 'simge_kale'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.48, 'dolu': 1.0, 'kale_kay': [-0.0, -15.7], 'yol_en': 71, 'agiz_en': 33} 
+   667x375 simge_kale: ihlal 86 
+   667x375 dusman_boyada: ihlal 0.022 en uzun 80
+   844x390 agiz: ihlal {'kayma': 0.48, 'dolu': 1.0, 'kale_kay': [-0.0, -15.7], 'yol_en': 70, 'agiz_en': 33} 
+   1050x450 agiz: ihlal {'kayma': 0.47, 'dolu': 1.0, 'kale_kay': [-0.0, -15.2], 'yol_en': 70, 'agiz_en': 33} 
+   1050x450 kule_hud: ihlal 0.075 G2 HUD %7
+   1194x834 agiz: ihlal {'kayma': 0.38, 'dolu': 1.0, 'kale_kay': [-0.0, -12.4], 'yol_en': 75, 'agiz_en': 33} 
+   1194x834 kule_hud: ihlal 0.188 G1 HUD %19
+   1194x834 dusman_boyada: ihlal 0.025 en uzun 88
+harita kapisi: 1 harita, 1 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1
