@@ -1,3 +1,3 @@
 # yeni ust cubuk: butun haritalarda kale tepesi ve giris isareti + tam gerileme
-kare h
+kare
 gerileme 8
