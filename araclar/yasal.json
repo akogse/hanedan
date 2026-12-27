@@ -1,0 +1,116 @@
+{
+ "tr": {
+  "gizlilik_baslik": "Hanedan Kuşatması (Dynasty Siege) · Gizlilik Politikası",
+  "kosul_baslik": "Hanedan Kuşatması (Dynasty Siege) · Kullanım Koşulları",
+  "cevrimici_baslik": "Çevrimiçi bölümler ve hesap (Google Firebase, Avrupa)",
+  "cevrimici_once": "## Destek e-postası",
+  "birlestir": [
+   [
+    "- Hesap yok; ad, e-posta, telefon, konum (GPS), kişi listesi, fotoğraf, mikrofon istenmez.",
+    "- Hesap açmak şart değildir; ad, e-posta, telefon, konum (GPS), kişi listesi, fotoğraf, mikrofon istenmez."
+   ],
+   [
+    "- İlerlemeniz cihazınızda kalır, bize gönderilmez.",
+    "- İlerlemeniz cihazınızda durur. Bulut kaydı yalnız Apple ile giriş yaparsanız tutulur."
+   ],
+   [
+    "- Gönderilen yalnız şunlardır: (1) anonim hata raporu, (2) reklam gösteren Google AdMob'un işlediği veriler.",
+    "- Cihazdan çıkanlar yalnız şunlardır: (1) anonim hata raporu, (2) reklam gösteren Google AdMob'un işlediği veriler, (3) lig, düello, ittifak ve bulut kaydı için aşağıda yazılan oyun bilgileri."
+   ],
+   [
+    "**Bunlar bize ya da başka bir yere gönderilmez.**",
+    "**Oyun sayaçları bize ya da başka bir yere gönderilmez.**"
+   ],
+   [
+    "Çevrimiçi özellikler açılırken B bölümü yürürlüğe girer ve yeniden duyurulur.",
+    ""
+   ]
+  ],
+  "degis": [
+   [
+    "`<TARİH>`|`<YAYIN TARİHİ>`",
+    "28 Aralık 2026"
+   ],
+   [
+    "`<YAYINCI ADI VE ADRESİ>`",
+    "OGATA Games, Bursa, Türkiye"
+   ],
+   [
+    "`<destek e-postası: YER TUTUCU>`",
+    "dynastysiege.support@gmail.com"
+   ],
+   [
+    "`<SÜRE: Sentry ayarı, öneri 90 gün>`|`<SÜRE>`",
+    "90 gün"
+   ],
+   [
+    " `<hukuk danışmanı doğrulasın>`",
+    ""
+   ],
+   [
+    "`<HUKUK>`",
+    "Türkiye Cumhuriyeti hukuku uygulanır; uyuşmazlıklarda tüketicinin yerleşim yerindeki tüketici hakem heyetleri ve tüketici mahkemeleri yetkilidir"
+   ],
+   [
+    "yalnız şunlardır: \\(1\\)",
+    "yalnız şunlardır: (1)"
+   ]
+  ],
+  "destek": "# Hanedan Kuşatması · Destek\nSorunuz, öneriniz ya da bir sorununuz mu var? Bize yazın: dynastysiege.support@gmail.com. 48 saat içinde yanıtlamayı hedefleriz.\n\n## Yazarken ekleyin\n- Telefonunuzun modeli ve sistem sürümü\n- Hangi bölümde ya da ekranda olduğunuz\n- Varsa ekran görüntüsü\n\n## Sık sorulanlar\n- **Satın aldığım gelmedi.** Oyunu kapatıp açın, sonra mağaza ekranında **Satın alımları geri yükle** düğmesine dokunun. Yine gelmezse mağazanın gönderdiği sipariş numarasıyla bize yazın.\n- **Para iadesi istiyorum.** İadeyi mağaza yapar: iPhone'da reportaproblem.apple.com, Android'de Play Store sipariş geçmişi.\n- **Üyeliği nasıl iptal ederim?** iPhone: Ayarlar > adınız > Abonelikler. Android: Play Store > Ödemeler ve abonelikler. Oyunu silmek üyeliği iptal etmez.\n- **Telefon değiştiriyorum.** Eski telefonda Ayarlar > Hesap bölümünden giriş yapın, yeni telefonda aynı hesapla girin.\n- **Hesabımı ve verilerimi silmek istiyorum.** Ayarlar > Hesap > Hesabımı Sil. Oyunu kaldırdıysanız bu adrese \"hesap silme\" başlığıyla yazın."
+ },
+ "en": {
+  "gizlilik_baslik": "Dynasty Siege · Privacy Policy",
+  "kosul_baslik": "Dynasty Siege · Terms of Use",
+  "cevrimici_baslik": "Online features and account (Google Firebase, Europe)",
+  "cevrimici_once": "## Support email",
+  "birlestir": [
+   [
+    "- No account; we do not ask for name, email, phone, GPS location, contacts, photos or microphone.",
+    "- No account is required; we do not ask for name, email, phone, GPS location, contacts, photos or microphone."
+   ],
+   [
+    "- Your progress stays on your device and is not sent to us.",
+    "- Your progress is stored on your device. A cloud save is kept only if you sign in with Apple."
+   ],
+   [
+    "- Only two things leave the device: (1) anonymous crash/error reports, (2) data processed by Google AdMob, which shows ads.",
+    "- Only these leave the device: (1) anonymous crash/error reports, (2) data processed by Google AdMob, which shows ads, (3) the game information described below for the league, duels, alliances and cloud save."
+   ],
+   [
+    "**They are not sent to us or anyone else.**",
+    "**Game counters are not sent to us or anyone else.**"
+   ],
+   [
+    " When online features open, section B takes effect and is announced.",
+    ""
+   ]
+  ],
+  "degis": [
+   [
+    "`<DATE>`|`<RELEASE DATE>`",
+    "28 December 2026"
+   ],
+   [
+    "`<PUBLISHER NAME AND ADDRESS>`",
+    "OGATA Games, Bursa, Türkiye"
+   ],
+   [
+    "`<support email: PLACEHOLDER>`",
+    "dynastysiege.support@gmail.com"
+   ],
+   [
+    "`<PERIOD: Sentry setting, suggest 90 days>`|`<PERIOD>`",
+    "90 days"
+   ],
+   [
+    " `<legal counsel to verify>`",
+    ""
+   ],
+   [
+    "`<HUKUK>`",
+    "The law of the Republic of Türkiye applies; consumer arbitration committees and consumer courts at the consumer's place of residence have jurisdiction"
+   ]
+  ],
+  "destek": "# Dynasty Siege · Support\nA question, an idea or a problem? Write to dynastysiege.support@gmail.com. We aim to reply within 48 hours.\n\n## Please include\n- Your phone model and system version\n- The stage or screen you were on\n- A screenshot if you have one\n\n## Common questions\n- **My purchase did not arrive.** Restart the game, then tap **Restore purchases** in the shop. If it is still missing, write to us with the order number the store sent you.\n- **I want a refund.** Refunds are handled by the store: reportaproblem.apple.com on iPhone, Play Store order history on Android.\n- **How do I cancel the membership?** iPhone: Settings > your name > Subscriptions. Android: Play Store > Payments & subscriptions. Deleting the game does not cancel it.\n- **I am changing phones.** Sign in under Settings > Account on the old phone, then sign in with the same account on the new one.\n- **I want to delete my account and data.** Settings > Account > Delete My Account. If you have uninstalled the game, write to this address with the subject \"account deletion\"."
+ }
+}

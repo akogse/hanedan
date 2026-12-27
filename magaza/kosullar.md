@@ -32,7 +32,7 @@ Yürürlük tarihi: `<YAYIN TARİHİ>` · Yayıncı: `<YAYINCI ADI VE ADRESİ>` 
 - Elmas, hazine ve benzeri **sanal para** ile dijital içerik uygulama içi satın alma olarak yalnız **App Store veya Google Play** üzerinden satılır. Ödeme, fatura, vergi ve iade süreçlerini mağaza yürütür; kart bilgilerinizi biz görmeyiz.
 - **Fiyat** satın alma anında mağazanın gösterdiği yerel fiyattır (vergiler dahil/hariç gösterim mağazanın ülke kuralına göre).
 - Her ürünün ne verdiği satın almadan önce oyunda görünür. Oyunda **şans kutusu yoktur**; rastgele sonuç veren bir özellik varsa olasılıkları oyunda gösterilir.
-- Rekabet modlarında satın alınan güç yoktur; sıralama satın alınmaz.
+- Bazı satın alınan ürünler (ör. kıyafet) kahramanlarınıza güç kazandırır ve bu güç rekabet modlarında da sayılır. Lig, düello ya da savaş sıralamasında yer doğrudan satılmaz.
 - **Satın almaları geri yükleme:** Ayarlar/mağaza ekranındaki "Satın alımları geri yükle" ile aynı mağaza hesabındaki kalıcı ürünler yeni cihaza gelir.
 
 ### 4.1 Sanal para ve içerik
@@ -68,7 +68,7 @@ Yürürlük tarihi: `<YAYIN TARİHİ>` · Yayıncı: `<YAYINCI ADI VE ADRESİ>` 
 - Karar itirazı: dynastysiege.support@gmail.com; makul sürede yanıtlanır.
 
 ## 8. Hesap ve veri silme
-- Oyunda hesap açmak şart değildir. Çevrimiçi özellikler açıldığında anonim bir oyuncu kimliği oluşur; **oyun içinden "Hesabı ve verilerimi sil"** ile sunucudaki kaydınız silinir. Ayrıca web üzerinden silme talebi bağlantısı Gizlilik Politikası'nda yer alır.
+- Oyunda hesap açmak şart değildir. Çevrimiçi özellikler açıldığında anonim bir oyuncu kimliği oluşur; **Ayarlar > Hesap > "Hesabımı Sil"** ile sunucudaki kaydınız silinir. Oyunu kaldırdıysanız destek adresine yazarak da silme isteyebilirsiniz.
 - Yerel veriyi "İlerlemeyi sıfırla" ya da uygulamayı kaldırarak silersiniz. Satın alma kayıtları mağazada kalır; silme bunları ve aboneliği iptal etmez.
 - Kötüye kullanım nedeniyle kapatılan hesap silinebilir; yasal saklama süreleri saklıdır.
 
@@ -95,7 +95,7 @@ Yürürlük tarihi: `<YAYIN TARİHİ>` · Yayıncı: `<YAYINCI ADI VE ADRESİ>` 
 - **Türkiye:** Tüketici hakem heyetlerine ve tüketici mahkemelerine başvuru hakkınız saklıdır.
 
 ## 14. Uygulanacak hukuk ve yetki
-- `<KARAR GEREKİYOR: uygulanacak hukuk ve yetkili mahkeme/şehir>`. Tüketici olarak yerleşim yerinizdeki zorunlu yetki kuralları ve mağaza sözleşmeleri saklıdır.
+- `<HUKUK>`. Tüketici olarak yerleşim yerinizdeki zorunlu yetki kuralları ve mağaza sözleşmeleri saklıdır.
 
 ## 15. İletişim
 - Destek: dynastysiege.support@gmail.com (48 saat içinde yanıt hedeflenir).
@@ -126,7 +126,7 @@ Effective date: `<RELEASE DATE>` · Publisher: `<PUBLISHER NAME AND ADDRESS>` ·
 - Digital content and **virtual currency** (diamonds, treasure and similar) are sold only as in-app purchases through the **App Store or Google Play**. The store handles payment, invoicing, tax and refunds; we never see your card details.
 - The **price** is the local price the store shows at purchase (tax display follows the store's rules for your country).
 - What each item gives is shown in the game before you buy. There are **no loot boxes**; any feature with random results shows its odds in the game.
-- No purchased power in competitive modes; rankings cannot be bought.
+- Some purchased items (such as outfits) make your heroes stronger, and that strength also counts in competitive modes. Places in league, duel or war rankings are not sold.
 - **Restore purchases:** use "Restore purchases" in settings/shop to recover permanent items bought with the same store account.
 
 ### 4.1 Virtual currency and content
@@ -162,7 +162,7 @@ Effective date: `<RELEASE DATE>` · Publisher: `<PUBLISHER NAME AND ADDRESS>` ·
 - Appeals: dynastysiege.support@gmail.com, answered within a reasonable time.
 
 ## 8. Account and data deletion
-- An account is not required. When online features are enabled an anonymous player ID is created; **"Delete my account and data" in the game** deletes your server record. A web deletion-request link is also given in the Privacy Policy.
+- An account is not required. When online features are enabled an anonymous player ID is created; **Settings > Account > "Delete My Account"** deletes your server record. If you have uninstalled the game you can also request deletion by writing to support.
 - Local data is deleted via "Reset progress" or by uninstalling. Store purchase records stay with the store; deleting data does not cancel purchases or the subscription.
 - Accounts closed for abuse may be deleted; legal retention periods remain.
 
@@ -189,7 +189,7 @@ Effective date: `<RELEASE DATE>` · Publisher: `<PUBLISHER NAME AND ADDRESS>` ·
 - **Türkiye:** The right to apply to consumer arbitration committees and consumer courts remains.
 
 ## 14. Governing law and jurisdiction
-- `<DECISION NEEDED: governing law and courts>`. Mandatory jurisdiction rules at your place of residence and store agreements remain.
+- `<HUKUK>`. Mandatory jurisdiction rules at your place of residence and store agreements remain.
 
 ## 15. Contact
 - Support: dynastysiege.support@gmail.com (reply within 48 hours targeted).

@@ -76,7 +76,7 @@ Yayında A bölümündeki "hesap yok" ve "ilerlemeniz bize gönderilmez" cümlel
 - **Lig, düello ve ittifak:** seçili kahramanınız, toplam gücünüz, kahramanlarınızın seviye ve güç özeti, kupanız, günlük Vorgath puanınız, haftalık savaş puanınız ve ittifakınız sunucuda durur. **Aynı ligdeki, ittifaktaki ya da karşılaştığınız oyuncular bunları görebilir.**
 - **Sohbet, mesajlaşma ve bildirim yoktur.**
 - **Apple ile giriş (isteğe bağlı):** yalnız Apple'ın bu uygulama için verdiği kimlik işlenir; adınızı ve e-postanızı istemeyiz. Yalnız ilerlemenizi başka telefona taşımak içindir.
-- **Bulut kayıt (yalnız hesap bağlayanlarda):** oyun ilerlemenizin kopyası, son yedek zamanı ve özeti (güç, yıldız, elmas). Kaydın içinde krallığınıza verdiğiniz ad da bulunur; bu kaydı yalnız siz okuyabilirsiniz.
+- **Bulut kayıt (yalnız hesap bağlayanlarda):** oyun ilerlemenizin kopyası, son yedek zamanı ve özeti (güç, yıldız, elmas). Kaydın içinde krallığınıza verdiğiniz ad da bulunur; diğer oyuncular bu kaydı göremez.
 - **IP adresi:** her internet hizmetinde olduğu gibi bağlantı sırasında Google'a ulaşır; biz saklamayız ve kullanmayız.
 - **Silme:** Ayarlar > Hesap > "Hesabımı Sil". Bulut kaydı, düello kutusu, bu haftanın lig satırı, ittifak üyeliği ve oyuncu kimliği silinir, Apple izni geri alınır. Telefondaki ilerleme kalır; onu "İlerlemeyi sıfırla" siler. Oyunu kaldırdıysanız destek adresine yazabilirsiniz.
 - **Saklama:** bulut kaydı ve ittifak üyeliği siz silene ya da ittifaktan çıkana kadar. Geçmiş haftaların lig ve savaş tabloları: hafta bittikten yaklaşık 60 gün sonra silinir.
@@ -146,7 +146,7 @@ In that release this section replaces the sentences "No account" and "your progr
 - **League, duel and alliance:** your selected hero, total power, a summary of your heroes' levels and power, trophies, daily Vorgath score, weekly war points and alliance are kept on the server. **Players in your league or alliance, and players you face, can see them.**
 - **There is no chat, messaging or push notification.**
 - **Sign in with Apple (optional):** only the ID Apple issues for this app is processed; we do not request your name or email. Its sole purpose is to carry your progress to another phone.
-- **Cloud save (linked accounts only):** a copy of your progress, the time of the last backup and a summary (power, stars, diamonds). The save includes the name you gave your kingdom; only you can read it.
+- **Cloud save (linked accounts only):** a copy of your progress, the time of the last backup and a summary (power, stars, diamonds). The save includes the name you gave your kingdom; other players cannot see it.
 - **IP address:** reaches Google while connecting, as with any online service; we do not store or use it.
 - **Deletion:** Settings > Account > "Delete My Account". The cloud save, duel inbox, this week's league row, alliance membership and player ID are deleted and Apple's permission is revoked. Progress on the phone stays; "Reset progress" removes it. If you have uninstalled the game, write to support.
 - **Retention:** cloud save and alliance membership until you delete them or leave. League and war tables of past weeks: deleted about 60 days after the week ends.
