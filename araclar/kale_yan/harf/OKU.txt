@@ -1,0 +1,23 @@
+ALTIN HARFLER (1 GÖRSEL)
+
+Hanedan Kuşatması adlı oyunda sayılar çizilmiş altın rakamlarla yazılıyor. Ama 98,9K sayısındaki K, 1,28M sayısındaki M, 2,5B sayısındaki B ve fiyatlardaki ₺ işareti düz yazı tipinden geliyor. Boyu, rengi ve biçimi rakamlardan farklı duruyor. 3_oyunda_K_uyumsuz.png bu kusurun oyundaki halidir.
+
+İSTENEN: altin_harfler.png
+Tek satırda, soldan sağa, bu sırayla şu karakterler:
+
+K   M   B   ₺   $   €   £   ∞
+
+KURALLAR
+- 1_altin_rakamlar.png dosyasındaki rakamlarla AYNI yazı ailesi: aynı kalın tırnaklı biçim, aynı kalın ve ince çizgi oranı, aynı tırnak şekli. Yan yana gelince aynı elden çıkmış görünmeli.
+- AYNI altın: aynı kabartma, aynı ışık yönü, üstte parlak sıcak sarı, ortada altın, altta koyu bronz, aynı koyu kahve kenar. Rengi rakamlardan örnekle, daha sarı ya da daha soluk olmasın.
+- AYNI yükseklik: K, M ve B tam olarak "8" rakamının boyunda olsun, aynı taban çizgisine otursun. ₺, $, €, £ de aynı boyda, $ işaretinin dikey çizgisi üstten ve alttan çok az taşabilir. ∞ rakamların yaklaşık yarısı boyunda ve dikeyde ortalı.
+- Sıranın en başına ölçü için rakamlardaki "8"i birebir aynı boyda koy, ardından harfler gelsin: 8 K M B ₺ $ € £ ∞
+- Karakterler birbirine değmesin, aralarında en az bir "1" rakamı genişliğinde boşluk olsun.
+- Arka plan tamamen saydam PNG. Gölge, hale, zemin, çerçeve ve başka yazı yok.
+- Tuval 2400 x 400, "8" rakamı yaklaşık 260 piksel boyunda olsun.
+
+SENİN ÖNERİN
+Rakamlarla uyumu bozmadan daha iyi duracak bir fikrin varsa sormadan uygula ve ne yaptığını bir cümleyle yaz.
+
+TESLİM
+altin_harfler.png dosyasını Altin_Harfler_Teslim.zip içinde ver.

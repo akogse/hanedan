@@ -1135,8 +1135,8 @@ var zt = {
     elmas_paket_5: "assets/elmas_paket_5.webp?v=aaf08ae0",
     elmas_paket_6: "assets/elmas_paket_6.webp?v=9e2958a4",
     isaret_dustu: "assets/isaret_dustu.webp?v=f63791a2",
-    isim_cerceve_hami: "assets/isim_cerceve_hami.webp?v=4725360f",
-    isim_cerceve_naip: "assets/isim_cerceve_naip.webp?v=8b8b0775",
+    isim_cerceve_hami: "assets/isim_cerceve_hami_kisa.webp?v=36914354",
+    isim_cerceve_naip: "assets/isim_cerceve_naip_kisa.webp?v=e60f6434",
     kale_buyuk_gece: "assets/kale_buyuk_gece.webp?v=b77626b9",
     kale_buyuk_kis: "assets/kale_buyuk_kis.webp?v=3a8a7183",
     kale_buyuk_firtina: "assets/kale_buyuk_firtina.webp?v=a08cd9d3",
@@ -1384,7 +1384,7 @@ var zt = {
     harita_zemin_parsomen: "assets/harita_zemin_parsomen.webp?v=740afd0d",
     hud_buyu_cercevesi: "assets/hud_buyu_cercevesi.webp?v=5bbfb9f3",
     hud_kahraman_cercevesi: "assets/hud_kahraman_cercevesi.webp?v=fd5e5642",
-    hud_kaynak_plakasi: "assets/hud_kaynak_plakasi.webp?v=27e1b23b",
+    hud_kaynak_plakasi: "assets/hud_kaynak_plakasi_kisa.webp?v=8a78c11d",
     ikon_altin: "assets/ikon_altin.webp?v=ece0a74b",
     ikon_ates: "assets/ikon_ates.webp?v=d477f3fe",
     ikon_bayrak: "assets/ikon_bayrak.webp?v=154e7082",
@@ -5798,7 +5798,8 @@ function yanSimge(sc, t, key, boy, ara = 8) {
 // Kaynak plakası (hud_kaynak_plakasi ve isim çerçeveleri): yazı, resimdeki taş yuvanın TAM ortasına ve içine oturur.
 // Yuva görselden ölçüldü (genişliğin kesri): merkez x .605, merkez y .494 (yüksekliğin), taş yüksekliği .0667, yazı eni en çok .37.
 // Boy ve dikey orta yazı kutusundan değil, örnek harfin çizilen piksellerinden bulunur (kutunun üst/alt payı eşit değil).
-var PLAKA_YUVA = { x: 0.605, y: 0.494, boy: 0.06, en: 0.37 };
+// 27 Ara: çubuğun düz kısımları kısaltıldı (araclar/kale_yan/plaka_kisa.py), aynı ende plaka daha iri; oran: yükseklik / en
+var PLAKA_YUVA = { x: 0.624, y: 0.494, boy: 0.071, en: 0.285, oran: 290 / 864, mad: 0.285, tam: 471, dugme: 132 / 471, cizgi: 80 };
 function plakaOturt(t, sol, orta, W, ornek = "88", xk = PLAKA_YUVA.x, enk = PLAKA_YUVA.en) {
   let ham = t.text,
     g = [t.style.shadowOffsetX, t.style.shadowOffsetY, t.style.shadowColor, t.style.shadowBlur, t.style.shadowStroke, t.style.shadowFill];
@@ -5811,7 +5812,7 @@ function plakaOturt(t, sol, orta, W, ornek = "88", xk = PLAKA_YUVA.x, enk = PLAK
   let q = t.height / cv.height,
     k = (W * PLAKA_YUVA.boy) / Math.max(1, (y1 - y0) * q);
   (t.setOrigin(0.5, ((y0 + y1) / 2) * q / t.height), t.setShadow(...g), t.setText(ham));
-  t.setPosition(sol + W * xk, orta + (PLAKA_YUVA.y - 0.5) * W * (290 / 1024));
+  t.setPosition(sol + W * xk, orta + (PLAKA_YUVA.y - 0.5) * W * PLAKA_YUVA.oran);
   t._sig = () => t.setScale(Math.min(k, (W * enk) / Math.max(1, t.width)));
   return t._sig();
 }
@@ -15243,8 +15244,9 @@ var N278 = { kaleSabitKapali: new URLSearchParams(location.search).get("kale_sab
 // bayrak hiz dugmesinin "1x" etiketinin altina denk geliyorsa birkac px kisalir. 0.6 / 0.884 = kale resminin en ust %14'unun sol/sag siniri (4 hava).
 function n337Ust(olc, F, KF, z, vx) {
   const x = (q, o) => (F.x + (o - KF[0]) * q.G - vx) * z, b = olc(4), r = olc(MENU_UST);
-  if (x(b, 0.6) > 1600) return b;
-  return x(r, 0.6) < 1450 && x(r, 0.884) > 1370 ? olc(MENU_UST + 14) : r;
+  // 27 Ara: sayaçlar büyüdü, düğmeler 1441-1723 arasında ve 146'da biter: bayrağı onların altına denk gelen kale 150'den başlar
+  if (x(b, 0.6) > 1735) return b;
+  return x(r, 0.6) < 1735 && x(r, 0.884) > 1441 ? olc(150) : r;
 }
 function n278KaleOlcek(F, KF, W, H, z, vx, vy, MU, MA, canvasH, kmin, kmax, BBT) {
   // kale sprite opak sinir kutusu (bayrak dahil, 4 hava varyantinin birlesimi), 1200 tuvale oranli
@@ -19663,28 +19665,29 @@ class _s extends Phaser.Scene {
     // düz lacivert şerit yerine haritayı kapatmayan yumuşak gölge; kaynaklar savaştaki plakalarla aynı tasarım
     (a.fillGradientStyle(396060, 396060, 396060, 396060, 0.9, 0.9, 0, 0), a.fillRect(-Ke, 0, at, 170));
     // dört plaka da aynı boyda ve aynı çizgide
-    let kp = Math.min(T < 1920 ? 480 : 500, Math.floor((T - 2 * Be - 3 * 14) / 4)),
+    let UC = 77,
+      kp = Math.min(450, Math.floor((T - 2 * Be - 3 * 14) / 4)),
       kx = t + kp / 2;
     if (M("hud_kaynak_plakasi")) {
       // büyük paket sahibinin isim çerçevesi aynı yuvaya oturur (iki çerçeve plakayla aynı ölçüde çizildi)
       let ck = [null, "isim_cerceve_hami", "isim_cerceve_naip"][hamiDuzey()],
-        _ = this.add.image(kx, 72, ck && M(ck) ? ck : "hud_kaynak_plakasi").setDepth(60.5);
+        _ = this.add.image(kx, UC, ck && M(ck) ? ck : "hud_kaynak_plakasi").setDepth(60.5);
       _.setDisplaySize(kp, (kp * _.height) / _.width);
       this.isimPlaka = _;
     }
     // plakanın yuvarlak yuvasında seçili kahramanın portresi (taç yerine): krallığın yüzü komutanın kahramanı
     let pk = "kahraman_" + (e.hero || "aldric") + "_portre",
-      px = kx - kp / 2 + kp * 0.24;
+      px = kx - kp / 2 + kp * PLAKA_YUVA.mad;
     if (this.textures.exists(pk)) {
-      let pr = this.add.image(px, 72, pk).setDepth(61),
-        R = (37 * kp) / 480;
+      let pr = this.add.image(px, UC, pk).setDepth(61),
+        R = 0.0914 * kp;
       let fo = xt[pk]?.focus ?? { x: 0.5, y: 0.4, span: 0.6 };
       pr.setOrigin(fo.x, fo.y).setScale((R * 2.1) / (fo.span * Math.min(pr.width, pr.height)));
       let mk = this.make.graphics({}, !1);
-      (mk.fillStyle(16777215), mk.fillCircle(px, 72, R), pr.setMask(mk.createGeometryMask()));
+      (mk.fillStyle(16777215), mk.fillCircle(px, UC, R), pr.setMask(mk.createGeometryMask()));
       let hl = this.add.graphics().setDepth(61.1);
-      (hl.lineStyle(3, 13081150, 1), hl.strokeCircle(px, 72, R + 1));
-    } else wt(C(this, px, 72, "ikon_tac", 1), 62).setDepth(61);
+      (hl.lineStyle(3, 13081150, 1), hl.strokeCircle(px, UC, R + 1));
+    } else wt(C(this, px, UC, "ikon_tac", 1), 62).setDepth(61);
     (0,
       Kutu(this, kx - kp / 2 + kp * 0.4, 70, G(e.kingdom || m("intro.kingdomDefault")), "baslikAltin")
         .setLetterSpacing(3)
@@ -19692,28 +19695,29 @@ class _s extends Phaser.Scene {
       0);
     {
       // krallık adı plakanın sağ süsüne binmez
-      plakaOturt(this.children.list.at(-1), kx - kp / 2, 72, kp, "HE", PLAKA_YUVA.x, 0.35);
+      plakaOturt(this.children.list.at(-1), kx - kp / 2, UC, kp, "HE", PLAKA_YUVA.x, 0.3);
     }
     // Krallık Gücü: krallık plakasının altında; yükseldiyse sayaç tırmanır. Dokununca güç ve sıralama penceresi
     {
       let gk = (n) => (hamiDuzey() ? m(hamiDuzey() === 2 ? "mg.naip" : "mg.hami") + " · " : "") + m("guc.kisa", { n }),
         g = kralGucu().toplam,
         once = e.sonGuc ?? g,
-        gx = kx - kp / 2 + kp * 0.24,
+        gx = kx - kp / 2 + kp * PLAKA_YUVA.mad,
+        GY = UC + (kp * PLAKA_YUVA.oran) / 2 + 12, // plakanın hemen altı
         ik = M("guc_amblemi") ? "guc_amblemi" : "ikon_kilic";
       // güç haritanın üstünde boşta durmasın: koyu, altın kenarlı küçük levha; genişliği yazıya göre biçilir
-      let gy = Kutu(this, gx + 40, 146, gk(sayiYaz(Math.max(once, g))), "gucDeger", { boy: kp < 440 ? 26 : 30, kok: [0, 0.5] }).setDepth(61.2),
+      let gy = Kutu(this, gx + 40, GY, gk(sayiYaz(Math.max(once, g))), "gucDeger", { boy: kp < 440 ? 26 : 30, kok: [0, 0.5] }).setDepth(61.2),
         lw = gy.width + 98,
         lv = this.add.graphics().setDepth(60.8);
-      (lv.fillStyle(0, 0.45), lv.fillRoundedRect(gx - 38, 146 - 25, lw, 54, 27), lv.fillStyle(724529, 0.94), lv.fillRoundedRect(gx - 40, 146 - 28, lw, 54, 27), lv.lineStyle(2.5, 13081150, 1), lv.strokeRoundedRect(gx - 40, 146 - 28, lw, 54, 27));
+      (lv.fillStyle(0, 0.45), lv.fillRoundedRect(gx - 38, GY - 25, lw, 54, 27), lv.fillStyle(724529, 0.94), lv.fillRoundedRect(gx - 40, GY - 28, lw, 54, 27), lv.lineStyle(2.5, 13081150, 1), lv.strokeRoundedRect(gx - 40, GY - 28, lw, 54, 27));
       gy.setText(gk(sayiYaz(once)));
-      wt(C(this, gx, 146, ik, 1), 46).setDepth(61.1);
+      wt(C(this, gx, GY, ik, 1), 46).setDepth(61.1);
       if (g > once) {
         let o = { v: once };
         this.tweens.add({ targets: o, v: g, delay: 900, duration: 1400, ease: "Cubic.Out", onUpdate: () => gy.setText(gk(sayiYaz(o.v))), onComplete: () => (Ie("seviye_atlama", "muhur", { volume: 0.6 }), this.tweens.add({ targets: gy, scale: 1.12, yoyo: !0, duration: 160 })) });
       }
       e.sonGuc !== g && ((e.sonGuc = g), j());
-      let zn = this.add.zone(gx - 40 + lw / 2, 150, Math.max(lw, 110), 110).setInteractive({ useHandCursor: !0 }).setDepth(62);
+      let zn = this.add.zone(gx - 40 + lw / 2, GY + 4, Math.max(lw, 110), 110).setInteractive({ useHandCursor: !0 }).setDepth(62);
       zn.on("pointerup", () => (V("ui_tik"), this.gucPanel()));
     }
     let r = [
@@ -19727,22 +19731,22 @@ class _s extends Phaser.Scene {
     this.ustPlaka = [];
     r.forEach(([l, d, h], u) => {
       let f = s - (r.length - u) * (n + o) + o + n / 2;
-      this.ustPlaka.push({ x: f, y: 72, w: n, h: Math.round((n * 290) / 1024) });
+      this.ustPlaka.push({ x: f, y: UC, w: n, h: Math.round(n * PLAKA_YUVA.oran) });
       if (M("hud_kaynak_plakasi")) {
-        let _ = this.add.image(f, 72, "hud_kaynak_plakasi").setDepth(60.5);
+        let _ = this.add.image(f, UC, "hud_kaynak_plakasi").setDepth(60.5);
         _.setDisplaySize(n, (n * _.height) / _.width);
       }
-      let g = C(this, f - n / 2 + n * 0.24, 72, l, 1).setOrigin(0.5).setDepth(61);
-      (g.setScale((g.scaleX * (68 * h * n / 392) / 0.62) / Math.max(g.displayWidth, g.displayHeight)),
+      let g = C(this, f - n / 2 + n * PLAKA_YUVA.mad, UC, l, 1).setOrigin(0.5).setDepth(61);
+      (g.setScale((g.scaleX * (68 * h * n / 331) / 0.62) / Math.max(g.displayWidth, g.displayHeight)),
         (this.plakaYazi ??= [])[u] = altinRakam(kt[u], l === "ikon_hazine" ? "#f2c45a" : l === "ikon_elmas" ? "#9fd0ff" : "#f0d9a8"));
       // elmasta sağdaki + mührüne de yer kalır: kullanılabilir yuva solda biter
-      plakaOturt(this.plakaYazi[u], f - n / 2, 72, n, "88", l === "ikon_elmas" ? 0.585 : PLAKA_YUVA.x, l === "ikon_elmas" ? 0.32 : PLAKA_YUVA.en);
+      plakaOturt(this.plakaYazi[u], f - n / 2, UC, n, "88", PLAKA_YUVA.x, PLAKA_YUVA.en);
       if (l === "ikon_elmas") {
         // elmas plakası: sağ ucunda "+" mührü, dokununca Kraliyet Hazinedarı açılır
-        let px = f + n / 2 - (30 * n) / 392;
-        if (M("ui_dugme_yuvarlak")) this.add.image(px, 72, "ui_dugme_yuvarlak").setDisplaySize((68 * n) / 392, (68 * n) / 392).setDepth(61.5);
-        Kutu(this, px, 70, "+", "arti", { kok: [0.5, 0.5] }).setDepth(61.6);
-        let zn = this.add.zone(f, 72, n, 110).setInteractive({ useHandCursor: !0 }).setDepth(62);
+        let px = f + n / 2 - n * 0.075;
+        if (M("ui_dugme_yuvarlak")) this.add.image(px, UC, "ui_dugme_yuvarlak").setDisplaySize(n * 0.17, n * 0.17).setDepth(61.5);
+        Kutu(this, px, UC - 2, "+", "arti", { kok: [0.5, 0.5] }).setDepth(61.6);
+        let zn = this.add.zone(f, UC, n, 130).setInteractive({ useHandCursor: !0 }).setDepth(62);
         zn.on("pointerup", () => !this.modal.length && !this.drag?.moved && (V("ui_tik"), this.magaza()));
       }
     });
@@ -19841,7 +19845,7 @@ class _s extends Phaser.Scene {
     for (let k = 0; k < adet; k++) {
       let e = C(this, c.x + (Math.random() - 0.5) * 50, c.y - 10, hzn ? "ikon_hazine" : "ikon_elmas", 1).setDepth(kaynak ? 400 : 69);
       wt(e, 34);
-      let hx = hp ? hp.x - hp.w / 2 + hp.w * 0.24 : c.x,
+      let hx = hp ? hp.x - hp.w / 2 + hp.w * PLAKA_YUVA.mad : c.x,
         hy = hp ? hp.y : 60;
       this.tweens.add({
         targets: e,
@@ -29332,21 +29336,21 @@ class Os extends Phaser.Scene {
       (this.add.image(0, 0, "vinyet").setOrigin(0).setDisplaySize(O, w).setDepth(-10).setAlpha(0.85),
       M("hud_kaynak_plakasi"))
     ) {
-      // plakalar, hız ve duraklat aynı boyda ve aynı çizgide (y 70) durur: düğme çapı = plaka yüksekliği
+      // plakalar, hız ve duraklat aynı çizgide; plakanın madalyonu düğmenin gövdesiyle aynı irilikte (uç süsler değil gövdeler eşit)
       // ölçü düğmeden gelir (132): plakalar ona büyütülür; dar ekranda (iPad) beşi birlikte sığan en büyük boyu alır
-      let nB = Math.min(466, Math.floor((O - 10 - 3 * 6 - 8 - 10) / (3 + 2 * (290 / 1024)))),
+      let nB = Math.min(PLAKA_YUVA.tam, Math.floor((O - 10 - 3 * 6 - 8 - 10) / (3 + 2 * PLAKA_YUVA.dugme))),
         e = (u, s, a) => {
           let t = 10 + nB / 2 + u * (nB + 6),
-            i = this.add.image(t, 70, "hud_kaynak_plakasi");
+            i = this.add.image(t, PLAKA_YUVA.cizgi, "hud_kaynak_plakasi");
           i.setDisplaySize(nB, (nB * i.height) / i.width);
-          let n = C(this, t - nB / 2 + nB * 0.24, 70, s, 1).setOrigin(0.5);
-          return (n.setScale((n.scaleX * ((64 * a * nB) / 380 / 0.62)) / Math.max(n.displayWidth, n.displayHeight)).setDepth(1), { x: t - nB / 2 + nB * 0.61 });
+          let n = C(this, t - nB / 2 + nB * PLAKA_YUVA.mad, PLAKA_YUVA.cizgi, s, 1).setOrigin(0.5);
+          return (n.setScale((n.scaleX * ((64 * a * nB) / 321 / 0.62)) / Math.max(n.displayWidth, n.displayHeight)).setDepth(1), { x: t - nB / 2 + nB * 0.61 });
         };
       ((this.hpText = altinRakam(this.add.text(e(0, M("ikon_can") ? "ikon_can" : "ikon_kalp", 0.62).x, 70, "0", Z(46)).setOrigin(0.5), "#f0d9a8")),
         (this.goldText = altinRakam(this.add.text(e(1, "ikon_altin", 0.62).x, 70, "0", Z(46, "#f4dc90")).setOrigin(0.5))),
         (this.waveText = altinRakam(this.add.text(e(2, "ikon_dalga", 0.55).x, 70, "0", Z(46)).setOrigin(0.5), "#f0d9a8")),
-        [this.hpText, this.goldText, this.waveText].forEach((q, u) => plakaOturt(q, 10 + u * (nB + 6), 70, nB)),
-        (this.ustBoy = (nB * 290) / 1024),
+        [this.hpText, this.goldText, this.waveText].forEach((q, u) => plakaOturt(q, 10 + u * (nB + 6), PLAKA_YUVA.cizgi, nB)),
+        (this.ustBoy = nB * PLAKA_YUVA.dugme),
         (this.ustSag = 10 + 3 * (nB + 6)));
     } else {
       let e = this.add.graphics();
@@ -29369,7 +29373,7 @@ class Os extends Phaser.Scene {
       let UB = this.ustBoy ?? 126,
         US = this.ustSag ?? O - 2 * UB - 24,
         HX = [US + UB / 2, US + UB * 1.5 + 8],
-        e = hs(this, HX[0], 70, UB, "ikon_hiz", () => {
+        e = hs(this, HX[0], PLAKA_YUVA.cizgi, UB, "ikon_hiz", () => {
           (this.b.setSpeed(this.b.speed === 1 ? 2 : 1), t.setText(this.b.speed + "×"));
         }),
         rz = this.add.graphics(),
@@ -29377,7 +29381,7 @@ class Os extends Phaser.Scene {
       (rz.fillStyle(0, 0.5), rz.fillRoundedRect(38 - 31, 40 - 17, 66, 38, 19), rz.fillStyle(526116, 1), rz.fillRoundedRect(38 - 33, 40 - 19, 66, 38, 19), rz.lineStyle(2.5, 14200904, 1), rz.strokeRoundedRect(38 - 33, 40 - 19, 66, 38, 19));
       (rz.setScale(UB / 132), t.setScale(UB / 132).setPosition((38 * UB) / 132, (40 * UB) / 132), e.add([rz, t]),
         (this.speedBtn = { setLabel: (s) => t.text !== s && t.setText(s) }),
-        hs(this, HX[1], 70, UB, "ikon_duraklat", () => this.openPause()));
+        hs(this, HX[1], PLAKA_YUVA.cizgi, UB, "ikon_duraklat", () => this.openPause()));
     } else
       ((this.speedBtn = F(
         this,
@@ -29861,7 +29865,7 @@ class Os extends Phaser.Scene {
       let pl = this.add.image(0, 0, "hud_kaynak_plakasi");
       (pl.setDisplaySize(bw, (bw * pl.height) / pl.width), s.add(pl));
     }
-    let bi = C(this, -bw / 2 + bw * 0.24, 0, Yt(e.def.art), 1);
+    let bi = C(this, -bw / 2 + bw * PLAKA_YUVA.mad, 0, Yt(e.def.art), 1);
     (bi.setScale((bi.scaleX * 96) / Math.max(bi.displayWidth, bi.displayHeight)), s.add(bi));
     (s.add(this.add.text((bx0 + bx1) / 2, -2, m(e.def.nameKey), Z(26, "#fff1d6", 5)).setOrigin(0.5)),
       (this.bossBarX = [bx0, bx1]),
@@ -29975,7 +29979,7 @@ class Os extends Phaser.Scene {
         let a = e.paths[g.path].at(d),
           r = hud(a.x, a.y - 30),
           x = Phaser.Math.Clamp(r.x + sx, 70, O - 70),
-          y = Phaser.Math.Clamp(r.y + sy, 196, w - 110),
+          y = Phaser.Math.Clamp(r.y + sy, 222, w - 110), // tepesi sayaç plakalarına değmez
           ortu = 0;
         for (let q of engel) ortu += Math.max(0, Math.min(x + 68, q[2]) - Math.max(x - 68, q[0])) * Math.max(0, Math.min(y + 98, q[3]) - Math.max(y - 60, q[1]));
         return { d, sx, sy, x, y, ortu, puan: ortu * 10 + Math.hypot(x - r.x, y - r.y) * 3 + Math.abs(d - 140) * k };

@@ -1,2 +1,3 @@
-# ust cubuk + altin kale + naip: tam gerileme
+# yeni ust cubuk: butun haritalarda kale tepesi ve giris isareti + tam gerileme
+kare h
 gerileme 8
