@@ -15,13 +15,17 @@ import hashlib, io, json, math, os, re, sys, threading, functools, http.server, 
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KAYIT = os.path.join(KOK, 'araclar', 'harita_kapisi_sonuc.json')
-SURUM = 1
+SURUM = 2   # 2: yandan kapili kalede agiz noktasi
 EKRANLAR = [(667, 375), (844, 390), (1050, 450), (1194, 834)]
 # kopru ucunun iki yan diregi arasi (ic taban koseleri), kale_buyuk.webp kesirleri x0,y0,x1,y1 (1:1 bakilarak olculdu: 1200 px'de (96,1086)-(212,1122))
 OBEK = 6
 # TABLO.altin baslangic altininin CARPANIDIR (altin = startGold x altin). 360 / 1400 gibi mutlak sayi yazilirsa oyun bozulur.
 ALTIN_CARPAN = (0.5, 3.0)
 KOPRU_AGZI = (0.080, 0.905, 0.177, 0.935)
+# yandan kapili kale (TABLO.yan, 14 harita): agiz solda. Kullanici onayi 27 Ara 19:37 ("dogru yone baksin"); yalniz bakilan nokta, esikler ayni.
+# kale_yan.webp (1536) pikselinden: arka diregin ic taban kosesi y 1101, on diregin basliginin alti y 1151 (arada gorunen aciklik); orta = oyunun KALE_YAN.agiz noktasi
+KOPRU_AGZI_YAN = (62 / 1536, 1101 / 1536, 62 / 1536, 1151 / 1536)
+KAPI_YAN = (430 / 1536, 1108 / 1536, 66 / 1536, 1126 / 1536)   # oyundaki KALE_YAN.kapi ve KALE_YAN.agiz
 # ---- esikler (N376 maddesi; gevsetilmez)
 AGIZ_KAYMA = 0.10      # |yol merkezi - agiz ortasi| / agiz genisligi
 AGIZ_DOLU = 0.90       # agiz genisliginin yolla dolu orani
@@ -137,7 +141,7 @@ JS_BILGI = f"""()=>{{const b={B},c=b.cameras.main,k=b.castle,cv=window.__game.ca
   yollar:b.paths.map(p=>{{const o=[];for(let d=0;d<=p.length;d+=8){{const q=p.at(d);o.push([q.x,q.y])}}return o}}),
   simge:(()=>{{const h=window.__game.scene.getScene('Hud'),w=h&&h.wavePreview; if(!w||!w.visible||!w.active) return []; const m=h.cameras.main;
     return w.list.filter(o=>o.visible&&o.getBounds&&(o.type==='Arc'||o.texture?.key==='brf_madalyon_dusman')).map(o=>{{const r=o.getBounds(); return [(r.x-m.worldView.x)*m.zoom*sc+cv.left,(r.y-m.worldView.y)*m.zoom*sc+cv.top,r.width*m.zoom*sc,r.height*m.zoom*sc]}})}})(),
-  yuva:b.stage.buildSpots.map(q=>[q.x,q.y]), gtak:b.stage.tablo?.takim?.g||0, kale:{{x:k.x,y:k.y,w:k.displayWidth,h:k.displayHeight,ox:k.originX,oy:k.originY,flip:k.flipX,d:k.depth}},
+  yuva:b.stage.buildSpots.map(q=>[q.x,q.y]), gtak:b.stage.tablo?.takim?.g||0, kale:{{x:k.x,y:k.y,w:k.displayWidth,h:k.displayHeight,ox:k.originX,oy:k.originY,flip:k.flipX,d:k.depth,yan:!!KALE_YAN.sec(b.stage.tablo)}},
   kahraman:[b.hero.view.x,b.hero.view.y], halka:[b.hero.view.x,b.hero.view.y+4*b.hero.view.scaleY],
   plaka:b.stage.buildSpots.map((q,i)=>{{const kd=b.kaideler?.[i]; if(kd) return [kd.x,kd.y,kd.displayWidth/252]; const s=b.spotImgs?.[i]; if(s&&s.active&&s.alpha>0.05&&s.displayWidth>190) return [s.x,s.y,Math.min(1,s.displayWidth/230)]; return [q.x,q.y+22,1]}}),
   cubuk:(()=>{{const h=b.hero; if(!h.img) return null; const ck='bar_cerceve_dost', K=BAR_KANAL[ck], B=11; const ust=figurUstu(h.view,h.img)-4-(B/(K[3]-K[2]))*(1-K[2]); return cubukKutu(h.x,ust,90,B,K)}})(), tipler:Object.keys(oe).filter(t=>oe[t].implemented&&t!=='mine')}}}}"""
@@ -314,7 +318,7 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
     bek = (al['taban'] * ALTIN_CARPAN[0], al['taban'] * ALTIN_CARPAN[1] + 250)
     R = {'altin': sonuc('gecti' if ALTIN_CARPAN[0] <= al['carpan'] <= ALTIN_CARPAN[1] and bek[0] <= al['kasa'] <= bek[1] else 'ihlal', al, '' if al['carpan'] == 1 else f"carpan {al['carpan']:g}")}
     # ---- kale geometrisi ve kopru agzi (KOPRU_AGZI: kale gorseli kesirleri, CIZILEN sprite donusumuyle)
-    y = json.loads(oku('araclar/yuvalar.json')); ka = I['kale']; kp = KOPRU_AGZI; kb = y['kale_buyuk'][0]
+    y = json.loads(oku('araclar/yuvalar.json')); ka = I['kale']; yan = ka.get('yan'); kp = KOPRU_AGZI_YAN if yan else KOPRU_AGZI; kb = KAPI_YAN if yan else y['kale_buyuk'][0]
     def kale_nokta(fx, fy):
         fx_ = (1 - fx) if ka['flip'] else fx
         return px((ka['x'] - ka['ox'] * ka['w'] + fx_ * ka['w'], ka['y'] - ka['oy'] * ka['h'] + fy * ka['h']))
