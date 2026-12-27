@@ -1,0 +1,54 @@
+DYNASTY SIEGE - THE GREAT BOSS BATTLE: 7 IMAGES
+
+Look at the reference images first. They come from the finished game: painterly dark medieval fantasy, rich hand-painted texture, thin dark outline on figures.
+- ref_1: a battlefield of the game. This is the painting style for the arena.
+- ref_2: the four heroes. In this battle all four fight together: Aldric the knight, Sarya the archer, Velmora the rune mage, Thorgar the dwarf smith.
+- ref_3: the Bone King, the main enemy of the story.
+- ref_4: the layout of the arena (only a plan, not a style).
+- ref_5: the game on a phone. The camera looks slightly down at the battlefield.
+- ref_6: the frame of the round boss button.
+
+THE SCENE: The Bone King's tomb lies under the kingdom. Its guardian has never slept: a colossus of black stone, old bronze and giant bones, chained in a pit. It is far too big to climb out. From the hips up it towers over the four heroes, about four times as tall as a man, and strikes at them with its fists. The heroes attack it from the open floor in front of the pit, on the LEFT side of the picture. So the guardian looks and strikes to the LEFT.
+
+Make the images one after the other, each as its own file. If some already exist in this chat, keep them and go on with the next one. No text, letters or numbers in any image.
+
+
+IMAGE 1: arena.png - 1536x1024, the empty arena, no figures.
+A vast round tomb hall whose roof has broken open. Follow ref_4 exactly for the positions:
+- PIT: a round pit with a broken stone rim at the place shown. The front rim is a clear, raised, unbroken line of stone blocks, because the guardian will stand behind it. Inside the pit: dark depth with faint violet light.
+- FLOOR: the large area in front and to the left of the pit is one flat, empty floor of pale grey-beige stone slabs with worn carved rings. BRIGHT enough that dark armoured figures stand out clearly on it. Nothing stands on it: no rocks, bones, steps, holes, strong cracks or glowing lines.
+- Around it: broken pillars, giant chains running from the walls to the pit, statues of dead kings, cold daylight falling through the broken roof onto the floor, violet fire bowls far at the sides, mist at the edges.
+- Everything important lies inside the red SAFE ZONE. Outside it the hall simply continues, richly painted up to all four edges, because different phones show different amounts of it. No frame, no black border, no empty dark corners.
+
+IMAGE 2: bekci.png - 1024x1024, truly transparent background. The GUARDIAN from the hips up, complete, nothing cut off except the straight lower edge at the hips, which will be hidden behind the pit rim.
+- Black weathered stone body, armour of old bronze with worn gold royal ornaments, giant ribs and bones worked into it, a crowned stone helmet with a skull face, violet soul fire in the eyes, in the chest and between the armour plates. Broken chains hang from both wrists. Enormous heavy fists.
+- Three-quarter view turned to the LEFT, leaning slightly forward, head looking down to the left at small enemies. Both arms hang beside the body, slightly bent, fists clearly visible and away from the body.
+- Seen slightly from above, as in ref_5. A clear silhouette that can be recognised on a small phone. It must be a new creature and not the Bone King made bigger. No ground, no shadow, no large glow around it.
+
+IMAGE 3: bekci_parcalar.png - 1536x1024, truly transparent background. The guardian of image 2 taken apart like a jointed puppet, so that I can cut the pieces out and animate them. Exactly these 11 pieces, all at the same scale, same viewing angle, same light and same painting as in image 2:
+1 head with helmet and neck, mouth closed - 2 the same head, mouth wide open, roaring
+3 upper body with the shoulder armour, without arms - 4 hips and belt
+5 near upper arm - 6 near forearm, WITHOUT the fist - 7 near fist, closed
+8 far upper arm - 9 far forearm, WITHOUT the fist - 10 far fist, closed
+11 one near hand, open, fingers spread, palm down, for a sweeping blow
+- Arms lie straight and vertical, not bent. Every piece is painted completely, also where another piece would cover it. At the neck, shoulder, elbow, wrist and waist the piece ends in a rounded, fully painted overlap, not a straight cut.
+- No piece touches or overlaps another; clear empty space around each; nothing cut off at the edge.
+
+IMAGE 4: bekci_kirik_parcalar.png - 1536x1024, truly transparent background. The same guardian after half of its strength is gone. The SAME pieces 1, 2, 3, 5, 6, 8 and 9 of image 3, same size, same outline, same angle, same place on the sheet, so that I can swap them during the battle. Now the bronze armour is burst open, plates are missing, deep cracks run through the stone and much stronger violet soul fire shines out of them. One side of the crown is broken off. Same rules as image 3.
+
+IMAGE 5: boss_efektler.png - 1536x1024, truly transparent background, 6 separate objects in 2 rows of 3, clear space between them, none touching:
+1 WARNING CIRCLE lying flat on the ground, seen in the perspective of ref_5 (an ellipse about twice as wide as high): red glowing rune ring, the inside filled with a faint transparent red. It tells the player: a fist lands here, walk away.
+2 WARNING STRIP lying flat, wide and horizontal, same red style: a sweeping blow comes along here.
+3 CRATER of broken stone slabs lying flat, seen in the same perspective, left behind by the fist.
+4 a group of large sharp BONE SPIKES bursting out of the ground.
+5 a flying ball of VIOLET SOUL FIRE with a short tail, flying to the left.
+6 a falling BLOCK of tomb stone with bronze ornament.
+
+IMAGE 6: madalyon_bekci.png - 1024x1024, truly transparent background. The round button for this battle on the world map. The frame has the same material and painting as ref_6, but richer, with bronze and violet stones, so that it looks like the greatest battle in the game. Inside: the guardian's head from image 2, looking to the left, violet eyes, on a dark blue background with light behind the head, so that it can be recognised at the size of a fingernail.
+
+IMAGE 7: boss_afis.png - 1536x1024, full picture, no transparency. The poster for this battle, shown before it begins. The four heroes of ref_2, exactly recognisable, stand together at the lower left with their weapons ready, seen half from behind. The guardian of image 2 rises huge on the right out of its pit in the hall of image 1, one fist raised. Cold light from above, violet fire, dust, chains. Heroic and dangerous, not bloody. Keep the faces of the heroes and the guardian's head inside the middle two thirds of the height, because long phones cut off the top and bottom. No title, no text.
+
+
+If you have a better idea for the guardian, the arena or the poster, use it, as long as the positions in ref_4, the list of pieces and the strict rules stay the same.
+
+Give everything at the end in one file: Boss_Savasi_Teslim.zip
