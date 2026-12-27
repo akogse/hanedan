@@ -41,6 +41,49 @@ service cloud.firestore {
         (request.auth.uid == uid && request.resource.data.p.size() == 0)
         || (request.resource.data.p.diff(resource.data.p).affectedKeys().hasOnly([request.auth.uid]) && request.resource.data.p.size() <= 60 && mektup(request.resource.data.p[request.auth.uid])));
     }
+    // ittifak: herkes yalnız kendi satırını yazar; sohbet ve serbest yazı yok (kaynak/ittifak.js)
+    match /ittifak/{id} {
+      function uye(y) {
+        return y.keys().hasOnly(['a', 'b', 'h', 'w', 'k', 'v', 'p', 'pv', 'pp'])
+          && y.a is int && y.a >= 0 && y.a < 1000 && y.b is int && y.b >= 0 && y.b < 1000
+          && y.h in ['aldric', 'sarya', 'velmora', 'thorgar']
+          && y.w is int && y.w >= 0 && y.w < 100000000 && y.k is int && y.k >= 0 && y.k < 100000
+          && y.v == hafta() && y.p is int && y.p >= 0 && y.p <= 4000 && y.pv is int && y.pp is int && y.pp >= 0;
+      }
+      // puan yalnız artar, bir yazışta en çok 1000; biten haftanın puanı sonradan değişmez
+      function puan(y, e) {
+        return e.v == hafta() ? (y.p >= e.p && y.p - e.p <= 1000 && y.pv == e.pv && y.pp == e.pp)
+          : (y.p <= 1000 && y.pv == e.v && y.pp <= e.p + 1000);
+      }
+      function im(n) { return hafta() * 100 + (n < 30 ? n : 0); }
+      function yeni() { return request.resource.data; }
+      function eski() { return resource.data; }
+      function ben() { return request.auth.uid; }
+      function degisen() { return yeni().u.diff(eski().u).affectedKeys(); }
+      // iki haftadır savaşmayan tek bir üyenin yeri açılabilir
+      function cikan() {
+        return degisen().hasOnly([ben()])
+          || (yeni().keys().hasAny(['cik']) && degisen().hasOnly([ben(), yeni().cik]) && !(yeni().cik in yeni().u) && eski().u[yeni().cik].v < hafta() - 2);
+      }
+      allow get: if giris();
+      allow list: if giris() && request.query.limit <= 10;
+      allow create: if giris() && yeni().keys().hasOnly(['a', 'b', 'c', 'f', 's', 'u']) && yeni().f == gun()
+        && yeni().a is int && yeni().a >= 0 && yeni().a < 1000 && yeni().b is int && yeni().b >= 0 && yeni().b < 1000 && yeni().c is int && yeni().c >= 0 && yeni().c < 100
+        && yeni().u.keys().hasOnly([ben()]) && uye(yeni().u[ben()]) && yeni().u[ben()].p == 0 && yeni().s == im(1);
+      allow update: if giris() && yeni().diff(eski()).affectedKeys().hasOnly(['u', 's', 'cik']) && yeni().u.size() <= 30 && yeni().s == im(yeni().u.size()) && cikan()
+        && (!(ben() in yeni().u) || (uye(yeni().u[ben()]) && (ben() in eski().u ? puan(yeni().u[ben()], eski().u[ben()]) : yeni().u[ben()].p == 0)));
+      // haftanın savaş yeri bir kez yazılır
+      allow update: if giris() && ben() in eski().u && yeni().diff(eski()).affectedKeys().hasOnly(['sv'])
+        && yeni().sv.keys().hasOnly(['h', 'id']) && yeni().sv.h == hafta() && yeni().sv.id is string && yeni().sv.id.size() < 40
+        && (!('sv' in eski()) || eski().sv.h != hafta());
+    }
+    match /savas/{id} {
+      allow get: if giris();
+      allow create: if giris() && id.matches('s' + string(hafta()) + '-[01]-[0-9]+') && request.resource.data.keys().hasOnly(['a'])
+        && request.auth.uid in get(/databases/$(database)/documents/ittifak/$(request.resource.data.a)).data.u;
+      allow update: if giris() && !('b' in resource.data) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['b'])
+        && request.resource.data.b != resource.data.a && request.auth.uid in get(/databases/$(database)/documents/ittifak/$(request.resource.data.b)).data.u;
+    }
     match /kapi/{id} {
       allow get: if giris();
       allow create: if giris() && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;

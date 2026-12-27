@@ -5746,6 +5746,39 @@ var $t = {
   "du.ad": "Taht Düellosu",
   "du.alt": "Rakibin: {ad}",
   "du.sekme": "Düello",
+  "itt.sekme": "İttifak",
+  "itt.sec": "Bir ittifaka katıl, her hafta onun için savaş!",
+  "itt.ilk": "Diyarın ilk ittifakını sen kur!",
+  "itt.adim1": "Vorgath'a saldır, düello kazan: ittifakına savaş puanı getir.",
+  "itt.adim2": "Her hafta başka bir ittifakla karşılaşırsınız, çok puan toplayan kazanır.",
+  "itt.adim3": "Kazanan ittifakın her üyesi Savaş Sandığı'nı açar.",
+  "itt.uye": "Üye: {n}/{k}",
+  "itt.puan": "Savaş puanı: {n}",
+  "itt.katil": "Katıl",
+  "itt.dolu": "Bu ittifak doldu, başkasını seç.",
+  "itt.kur": "İttifakını Kur",
+  "itt.kurUcret": "İttifakını Kur  ({n} Elmas)",
+  "itt.elmasYok": "Yeterli elmasın yok.",
+  "itt.armaSec": "Armanı ve adını seç",
+  "itt.baskaAd": "Başka Ad",
+  "itt.vazgec": "Vazgeç",
+  "itt.kurTamam": "Kur",
+  "itt.parali": "Paralı Ordu",
+  "itt.kalan": "Savaşın bitmesine {t}",
+  "itt.onde": "{n} puan öndesiniz!",
+  "itt.esit": "Savaş başa baş!",
+  "itt.geride": "{n} puan geridesiniz",
+  "itt.ayril": "Ayrıl",
+  "itt.ayrilSor": "Ayrılırsan bu haftaki puanın silinir. Emin isen yeniden bas.",
+  "itt.vorgath": "Vorgath'a saldırı: 20-80 puan",
+  "itt.duello": "Düello: galibiyet 30, yenilgi 10 puan",
+  "itt.odul": "Savaş Sandığı (kazanan ittifakın her üyesine)",
+  "itt.yildiz": "En çok puan getiren üyeye +50 Elmas",
+  "itt.zafer": "Savaş Kazanıldı",
+  "itt.bitti": "Savaş Bitti",
+  "itt.yildizSen": "Haftanın kahramanı sensin: {n} puan!",
+  "itt.yildizO": "Haftanın kahramanı: {ad}, {n} puan",
+  "itt.kazandin": "İttifakına +{n} savaş puanı",
   "du.basla": "{ad} ile düello başlıyor!",
   "du.galip": "Zafer Senin",
   "du.maglup": "Düelloyu Kaybettin",
@@ -7253,6 +7286,39 @@ var Ls = {
   "du.ad": "Throne Duel",
   "du.alt": "Your rival: {ad}",
   "du.sekme": "Duel",
+  "itt.sekme": "Alliance",
+  "itt.sec": "Join an alliance and fight for it every week!",
+  "itt.ilk": "Found the first alliance of the realm!",
+  "itt.adim1": "Attack Vorgath and win duels to earn war points for your alliance.",
+  "itt.adim2": "Each week you face another alliance; whoever earns more points wins.",
+  "itt.adim3": "Every member of the winning alliance opens the War Chest.",
+  "itt.uye": "Members: {n}/{k}",
+  "itt.puan": "War points: {n}",
+  "itt.katil": "Join",
+  "itt.dolu": "This alliance is full, choose another.",
+  "itt.kur": "Found Your Alliance",
+  "itt.kurUcret": "Found Your Alliance  ({n} Diamonds)",
+  "itt.elmasYok": "Not enough diamonds.",
+  "itt.armaSec": "Choose your crest and name",
+  "itt.baskaAd": "Other Name",
+  "itt.vazgec": "Cancel",
+  "itt.kurTamam": "Found",
+  "itt.parali": "Mercenary Host",
+  "itt.kalan": "War ends in {t}",
+  "itt.onde": "You lead by {n} points!",
+  "itt.esit": "The war is tied!",
+  "itt.geride": "You trail by {n} points",
+  "itt.ayril": "Leave",
+  "itt.ayrilSor": "If you leave, your points this week are lost. Press again to confirm.",
+  "itt.vorgath": "Attack Vorgath: 20-80 points",
+  "itt.duello": "Duel: win 30, defeat 10 points",
+  "itt.odul": "War Chest (for every member of the winner)",
+  "itt.yildiz": "+50 Diamonds for the top member",
+  "itt.zafer": "War Won",
+  "itt.bitti": "War Over",
+  "itt.yildizSen": "You are the hero of the week: {n} points!",
+  "itt.yildizO": "Hero of the week: {ad}, {n} points",
+  "itt.kazandin": "+{n} war points for your alliance",
   "du.basla": "The duel with {ad} begins!",
   "du.galip": "Victory Is Yours",
   "du.maglup": "You Lost the Duel",
@@ -17412,8 +17478,14 @@ class _s extends Phaser.Scene {
           let y = sal.filter((x) => x.y);
           this.toast(y.length ? m("du.saldirdi", { ad: ligAd(y[0]) }) : m("du.savundun", { n: sal.length }));
         }
-        if (!s) return;
-        let ac = () => (!this.sys.isActive() ? 0 : this.modal.length || this.rehberAcik ? this.time.delayedCall(700, ac) : (this.plakaYenile?.(), ligSonuc(this, s)));
+        let sv = await Ittifak.sonuc().catch(() => null);
+        Ittifak.kay().id && Ittifak.gonder();
+        let sira = [s && (() => ligSonuc(this, s)), sv && (() => ittSonuc(this, sv))].filter(Boolean),
+          ac = () => {
+            if (!sira.length || !this.sys.isActive()) return;
+            if (!(this.modal.length || this.rehberAcik)) (this.plakaYenile?.(), sira.shift()());
+            this.time.delayedCall(700, ac);
+          };
         ac();
       });
     }
@@ -21138,12 +21210,16 @@ class _s extends Phaser.Scene {
         pan = pe(this, 0, 0, PW, PH, m("etk.baslik"));
       (t.add(pan), t.add(this.add.zone(0, 0, PW, PH).setInteractive()));
       // sekmeler: seçili olan altın ve parlak, öbürü sönük
-      [["sefer", -510], ["bekci", -170], ["duello", 170], ["mini", 510]].forEach(([k, dx]) => {
-        let ak = k === sekme;
-        let d0 = F(this, dx, -PH / 2 + 112, 300, 76, m(k === "bekci" ? "bk.sekme" : k === "duello" ? "du.sekme" : "etk.sekme." + k), () => ak || (V("ui_tik"), this.closeModal(), this.etkinlikler(k)), ak ? "gold" : "stone", { size: 30 });
+      let sek = ["sefer", "bekci", "duello", ...(Lig.acik() ? ["ittifak"] : []), "mini"],
+        ara5 = sek.length > 4;
+      sek.forEach((k, si) => {
+        let ak = k === sekme,
+          dx = (si - (sek.length - 1) / 2) * (ara5 ? 282 : 340);
+        let d0 = F(this, dx, -PH / 2 + 112, ara5 ? 262 : 300, 76, m(k === "bekci" ? "bk.sekme" : k === "duello" ? "du.sekme" : k === "ittifak" ? "itt.sekme" : "etk.sekme." + k), () => ak || (V("ui_tik"), this.closeModal(), this.etkinlikler(k)), ak ? "gold" : "stone", { size: 30 });
         d0.setAlpha(ak ? 1 : 0.62).setScale(ak ? 1.04 : 0.96);
         t.add(d0);
       });
+      if (sekme === "ittifak") return (ittifakSayfa(this, t, PW, PH), [t, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 30), () => this.closeModal())]);
       if (sekme === "duello") return (duelloSayfa(this, t, PW, PH), [t, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 30), () => this.closeModal())]);
       if (sekme === "bekci") {
         // afiş pencereyi doldurur; altında bugünkü hak ve meydan okuma düğmesi

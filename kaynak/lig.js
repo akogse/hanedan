@@ -55,7 +55,7 @@ var Lig = (() => {
   async function ist(yontem, yol, govde) {
     let k = await anahtar(),
       A = AY(),
-      r = await fetch((A.kok ?? "https://firestore.googleapis.com") + "/v1/projects/" + A.proje + "/databases/(default)/documents/" + yol, { method: yontem, headers: { Authorization: "Bearer " + k.jeton, "Content-Type": "application/json" }, body: govde && JSON.stringify(govde) });
+      r = await fetch((A.kok ?? "https://firestore.googleapis.com") + "/v1/projects/" + A.proje + "/databases/(default)/documents" + (yol[0] === ":" ? yol : "/" + yol), { method: yontem, headers: { Authorization: "Bearer " + k.jeton, "Content-Type": "application/json" }, body: govde && JSON.stringify(govde) });
     if (r.status === 404) return null;
     if (!r.ok) throw Error("lig " + r.status);
     return r.json();
@@ -212,7 +212,7 @@ var Lig = (() => {
     j();
     return l;
   }
-  return { acik, bugun, hesap, puanYaz, gonder, rakipler, duelloYaz, posta };
+  return { acik, bugun, hesap, puanYaz, gonder, rakipler, duelloYaz, posta, ist, sar, belge, satir, uid: async () => (await anahtar()).uid };
 })();
 
 // ===== Lig penceresi =====

@@ -1086,7 +1086,7 @@ class Bekci extends Phaser.Scene {
       this.kukre(0.9);
       for (let y of ["u", "y"]) ((this.kol[y].tut = !1), (this.kol[y].sira = [{ ...BK_BOS[y], s: 0.6, e: "Sine.easeInOut" }]));
     });
-    c.shake(1300, 0.004);
+    this.cameras.main.shake(1300, 0.004);
     V("tas_kaydirma", { volume: 0.6 });
   }
   kameraKur() {
@@ -1509,6 +1509,7 @@ class Bekci extends Phaser.Scene {
     for (let h of this.kahr) P().heroXp[h.id] = (P().heroXp[h.id] ?? 0) + Math.round(20 + 60 * Math.min(2, this.yikim + oran));
     (istat("bekci"), j());
     Lig.puanYaz(kay.bugun);
+    this.itt = Ittifak.puan(ittBekciPuan(this.yikim + oran));
     this.kukre(1.1);
     this.time.delayedCall(1100, () => this.events.emit("sonuc", { yikim: this.yikim, oran, sn, od, tas, rekor, puan, bugun: kay.bugun }));
   }
@@ -1646,17 +1647,17 @@ class BekciHud extends Phaser.Scene {
       ol = Math.min(1, 900 / Math.max(1, top)),
       x = (-top * ol) / 2;
     for (let k of ks) (k.setX(x).setScale(ol), (x += (k.gen + 50) * ol), c.add(k));
-    let alt = sigdir(this.add.text(0, 190, m(s.yikim ? "bk.sonraki" : "bk.ipucu", { n: this.b.sev }), z(30, "#e9e1cc", "800")).setOrigin(0.5), 900);
+    let alt = sigdir(this.add.text(0, 180, m(s.yikim ? "bk.sonraki" : "bk.ipucu", { n: this.b.sev }), z(30, "#e9e1cc", "800")).setOrigin(0.5), 820);
     c.add(alt);
     // ligdeki yeni yeri: geldiğinde aynı satıra yazılır
-    Lig.acik() && Lig.bugun(!0).then((v) => alt.scene && sigdir(alt.setScale(1).setText(m("lig.k" + v.kad) + "  ·  " + m("lig.sira", { n: v.sira, k: v.t.length })).setColor("#ffd560"), 900), () => {});
+    Lig.acik() && Lig.bugun(!0).then((v) => alt.scene && sigdir(alt.setScale(1).setText(m("lig.k" + v.kad) + "  ·  " + m("lig.sira", { n: v.sira, k: v.t.length }) + (this.b.itt ? "  ·  " + m("itt.kazandin", { n: this.b.itt }) : "")).setColor("#ffd560"), 820), () => {});
     let iki = hak || reklam,
       yeniden = () => (this.scene.stop(), this.b.scene.restart());
-    c.add(F(this, iki ? -215 : 0, 282, 380, 92, m("end.map"), () => this.b.scene.start("Map"), iki ? "stone" : "gold", { size: 32 }));
-    if (hak) c.add(F(this, 215, 282, 380, 92, m("bk.tekrar", { n: hak }), yeniden, "gold", { size: 32 }));
+    c.add(F(this, iki ? -215 : 0, 266, 380, 92, m("end.map"), () => this.b.scene.start("Map"), iki ? "stone" : "gold", { size: 32 }));
+    if (hak) c.add(F(this, 215, 266, 380, 92, m("bk.tekrar", { n: hak }), yeniden, "gold", { size: 32 }));
     else if (reklam) {
       let mesgul = !1;
-      c.add(F(this, 215, 282, 400, 92, m("bk.ek"), async () => mesgul || ((mesgul = !0), (await bekciEkHak(this)) ? yeniden() : (mesgul = !1)), "gold", { size: 32, icon: habercisiz() ? null : "ikon_oynat" }));
+      c.add(F(this, 215, 266, 400, 92, m("bk.ek"), async () => mesgul || ((mesgul = !0), (await bekciEkHak(this)) ? yeniden() : (mesgul = !1)), "gold", { size: 32, icon: habercisiz() ? null : "ikon_oynat" }));
     }
     (c.setScale(0.9).setAlpha(0), this.tweens.add({ targets: c, scale: Math.min(1, (T - 60) / 1080), alpha: 1, duration: 260, ease: "Back.Out" }));
   }
@@ -1967,6 +1968,7 @@ class Duello extends Bekci {
     for (let h of this.kahr) P().heroXp[h.id] = (P().heroXp[h.id] ?? 0) + (galip ? 40 : 15);
     (r.uid ? (kay.liste = kay.liste?.filter((q) => q.uid !== r.uid)) : (kay.muh = (kay.muh ?? 0) + 1), istat("duello"), j());
     Lig.duelloYaz(r, galip, dk);
+    this.itt = Ittifak.puan(galip ? 30 : 10);
     for (let h of this.takim(galip ? 0 : 1)) if (h.sag && Q(h.sanat + "_yetenek")) h.oyna(h.sanat + "_yetenek", 1);
     V(galip ? "zafer" : "boss_uyari", { volume: 0.8 });
     this.time.delayedCall(1500, () => this.events.emit("sonuc", { galip, dk, od, kupa: kay.kupa, rakip: r }));
@@ -2031,8 +2033,9 @@ class DuelloHud extends BekciHud {
       let x = (k - (par.length - 1) / 2) * 250;
       c.add([wt(C(this, x - 46, 90, i, 1).setOrigin(0.5), 66), this.add.text(x, 90, "+" + sayiYaz(n), z(36, "#ffd27a", "900")).setOrigin(0, 0.5)]);
     });
-    c.add([F(this, hak ? -215 : 0, 218, 380, 92, m("end.map"), () => this.b.scene.start("Map"), hak ? "stone" : "gold", { size: 32 })]);
-    if (hak) c.add(F(this, 215, 218, 400, 92, m("du.yeni", { n: hak }), () => this.b.scene.start("Map", { duello: !0 }), "gold", { size: 32 }));
+    this.b.itt && y(m("itt.kazandin", { n: this.b.itt }), 140, z(28, "#9fd0ff", "800"));
+    c.add([F(this, hak ? -215 : 0, 208, 380, 92, m("end.map"), () => this.b.scene.start("Map"), hak ? "stone" : "gold", { size: 32 })]);
+    if (hak) c.add(F(this, 215, 208, 400, 92, m("du.yeni", { n: hak }), () => this.b.scene.start("Map", { duello: !0 }), "gold", { size: 32 }));
     (c.setScale(0.9).setAlpha(0), this.tweens.add({ targets: c, scale: Math.min(1, (T - 60) / 1040), alpha: 1, duration: 260, ease: "Back.Out" }));
     s.galip && odulSesi(this);
   }
@@ -2057,11 +2060,10 @@ function duelloSayfa(sc, t, PW, PH) {
         let f = sc.add.image(0, -KH / 2 + 134, "brf_kahraman_yuva");
         c.add(f.setScale((72 * 2 + 8) / 0.743 / f.width));
       }
-      if (r.int) c.add(sc.add.text(0, -KH / 2 + 48, G(m("du.intikam")), z(28, "#ff9a7a", "900")).setOrigin(0.5));
-      c.add(sigdir(sc.add.text(0, -KH / 2 + 250, rakipAd(r), { ...z(38, "#f4dc90", "900") }).setOrigin(0.5), KW - 110));
+      c.add(sigdir(sc.add.text(0, -KH / 2 + 250, rakipAd(r), { ...z(38, r.int ? "#ff9a7a" : "#f4dc90", "900") }).setOrigin(0.5), KW - 110));
       c.add(sc.add.text(0, -KH / 2 + 300, m("du.guc", { n: sayiYaz(r.w) }), z(31, "#e9e1cc", "800")).setOrigin(0.5));
       c.add(sc.add.text(0, -KH / 2 + 342, m("du.kupa", { n: r.k ?? 0 }), z(31, "#e9e1cc", "800")).setOrigin(0.5));
-      c.add(F(sc, 0, KH / 2 - 98, 330, 88, m("du.saldir"), () => (hak ? (V("ui_tik"), r.int && ((kay.intikam = kay.intikam.filter((q) => q.uid !== r.uid)), j()), sc.closeModal(), sc.scene.start("Duello", { rakip: r })) : sc.toast(m("du.yarin"))), hak ? "gold" : "stone", { size: 34 }));
+      c.add(F(sc, 0, KH / 2 - 98, 330, 88, m(r.int ? "du.intikam" : "du.saldir"), () => (hak ? (V("ui_tik"), r.int && ((kay.intikam = kay.intikam.filter((q) => q.uid !== r.uid)), j()), sc.closeModal(), sc.scene.start("Duello", { rakip: r })) : sc.toast(m("du.yarin"))), hak ? "gold" : "stone", { size: 34 }));
     });
   };
   let doldur = (l) => {
@@ -2134,7 +2136,7 @@ var Lig = (() => {
   async function ist(yontem, yol, govde) {
     let k = await anahtar(),
       A = AY(),
-      r = await fetch((A.kok ?? "https://firestore.googleapis.com") + "/v1/projects/" + A.proje + "/databases/(default)/documents/" + yol, { method: yontem, headers: { Authorization: "Bearer " + k.jeton, "Content-Type": "application/json" }, body: govde && JSON.stringify(govde) });
+      r = await fetch((A.kok ?? "https://firestore.googleapis.com") + "/v1/projects/" + A.proje + "/databases/(default)/documents" + (yol[0] === ":" ? yol : "/" + yol), { method: yontem, headers: { Authorization: "Bearer " + k.jeton, "Content-Type": "application/json" }, body: govde && JSON.stringify(govde) });
     if (r.status === 404) return null;
     if (!r.ok) throw Error("lig " + r.status);
     return r.json();
@@ -2291,7 +2293,7 @@ var Lig = (() => {
     j();
     return l;
   }
-  return { acik, bugun, hesap, puanYaz, gonder, rakipler, duelloYaz, posta };
+  return { acik, bugun, hesap, puanYaz, gonder, rakipler, duelloYaz, posta, ist, sar, belge, satir, uid: async () => (await anahtar()).uid };
 })();
 
 // ===== Lig penceresi =====
@@ -2410,6 +2412,425 @@ function ligSonuc(sc, s) {
     return [t, ds(sc, ...KapatYer(sc, PW, PH, T / 2, w / 2 + 20), () => sc.closeModal())];
   });
   odulSesi(sc);
+}
+
+// ===== İTTİFAK SAVAŞI: 30 kişilik ittifaklar, haftalık savaş, savaş sandığı (27 Ara). =====
+// Bir ittifak TEK belgedir (ittifak/{id}); her üye yalnız kendi satırını yazar. Savaş eşleşmesi sunucu işlevi olmadan
+// kurulur: o haftanın ilk boş yerine (savas/{hafta}-{band}-{n}) ikinci gelen ittifak oturur. Sohbet yok, serbest yazı yok.
+var ITT_KISI = 30,
+  ITT_UCRET = 100,
+  ITT_ARMA = 8,
+  ITT_AD = {
+    tr: ["Sancak", "Taç", "Kalkan", "Lejyon", "Muhafızlar", "Yemin", "Hisar", "Ordu", "Birlik", "Konsey", "Akıncılar", "Kardeşlik"],
+    en: ["Banner", "Crown", "Shield", "Legion", "Guardians", "Oath", "Bastion", "Host", "Union", "Council", "Raiders", "Brotherhood"],
+  },
+  ITT_RENK = [8232104, 12858429, 4168528, 6965392, 9067066, 3368652, 5147450, 3387046],
+  ITT_ODUL = { galip: { elmas: 150, hz: 160, tas: "kral" }, yenik: { elmas: 50, hz: 70, tas: "cirak" } };
+
+function ittAd(d) {
+  let q = Jt === "tr" ? "tr" : "en",
+    s = LIG_ADLAR[q][0];
+  return s[d.a % s.length] + " " + ITT_AD[q][d.b % ITT_AD[q].length];
+}
+function ittKalanDk() {
+  return Math.ceil((((ligHafta() + 1) * 7 - 3) * 864e5 - Date.now()) / 6e4);
+}
+// savaş puanı: güç farkı değil emek kazandırır; yeni oyuncunun saldırısı da ittifakına yarar
+function ittBekciPuan(yikilan) {
+  return Math.round(20 + 30 * Math.min(2, yikilan));
+}
+function ittToplam(d, h) {
+  return Object.values(d?.u ?? {}).reduce((a, x) => a + (x.v === h ? x.p : x.pv === h ? x.pp : 0), 0);
+}
+
+var Ittifak = (() => {
+  let kay = () => (P().ittifak ??= { id: null, v: 0, p: 0, pv: 0, pp: 0, slot: null, eski: null }),
+    kuyruk = Promise.resolve(),
+    son = null;
+  // hafta döndüyse biten haftanın puanı ayrılır; ödülü sonuc() dağıtır
+  function yenile() {
+    let k = kay(),
+      h = ligHafta();
+    if (k.v === h) return k;
+    if (k.id && k.p > 0 && k.slot?.h === k.v) k.eski = { v: k.v, p: k.p, slot: k.slot.id, id: k.id };
+    ((k.pv = k.v), (k.pp = k.p), (k.v = h), (k.p = 0), (k.slot = null), j());
+    return k;
+  }
+  let oku = async (id) => {
+      let d = Lig.belge(await Lig.ist("GET", "ittifak/" + id));
+      return d && { id, ...d, u: d.u ?? {} };
+    },
+    im = (n) => ligHafta() * 100 + (n < ITT_KISI ? n : 0),
+    maske = (l) => "?" + l.map((x) => "updateMask.fieldPaths=" + encodeURIComponent(x)).join("&"),
+    satir = () => {
+      let k = yenile(),
+        l = Lig.satir();
+      return { a: l.a, b: l.b, h: l.h, w: l.w, k: l.k, v: k.v, p: k.p, pv: k.pv, pp: k.pp };
+    };
+  // kendi satırını yazar; üye sayısı arada değiştiyse kural reddeder, belge yeniden okunup denenir
+  async function yaz(id, katilim) {
+    let ben = await Lig.uid();
+    for (let i = 0; i < 4; i++) {
+      let d = await oku(id);
+      if (!d) return null;
+      let ic = d.u[ben];
+      if (!ic && !katilim) return null;
+      let u = { ...d.u, [ben]: satir() },
+        f = { u: { [ben]: u[ben] } },
+        mk = ["u.`" + ben + "`", "s"];
+      // iki haftadır savaşmayan üyenin yeri açılır (sahipsiz ittifak kalmaz)
+      let bos = Object.keys(d.u).length >= 20 && Object.keys(d.u).find((x) => x !== ben && d.u[x].v < ligHafta() - 2);
+      if (bos) (delete u[bos], (f.cik = bos), mk.push("u.`" + bos + "`", "cik"));
+      let n = Object.keys(u).length;
+      if (n > ITT_KISI) return null;
+      f.s = im(n);
+      try {
+        await Lig.ist("PATCH", "ittifak/" + id + maske(mk), { fields: Lig.sar(f).mapValue.fields });
+        return (son = { ...d, u, s: f.s });
+      } catch (e) {
+        if (i === 3) throw e;
+        await new Promise((r) => setTimeout(r, 200 + Math.random() * 500));
+      }
+    }
+  }
+  let sirayla = (f) => {
+    let r = kuyruk.then(f);
+    kuyruk = r.catch(() => {});
+    return r;
+  };
+  function puan(n) {
+    if (!Lig.acik() || !kay().id) return 0;
+    let k = yenile();
+    ((k.p += n), j());
+    gonder();
+    return n;
+  }
+  function gonder() {
+    let k = kay();
+    if (!Lig.acik() || !k.id) return Promise.resolve();
+    return sirayla(() => yaz(k.id)).catch(() => {});
+  }
+  // katılınabilecek ittifaklar: yeri olanlar, en kalabalık önce (yeni oyuncu yaşayan ittifaka gider)
+  async function ara() {
+    let h = ligHafta(),
+      r = await Lig.ist("POST", ":runQuery", {
+        structuredQuery: {
+          from: [{ collectionId: "ittifak" }],
+          where: { compositeFilter: { op: "AND", filters: [["GREATER_THAN", (h - 1) * 100], ["LESS_THAN", h * 100 + ITT_KISI]].map(([op, v]) => ({ fieldFilter: { field: { fieldPath: "s" }, op, value: { integerValue: String(v) } } })) } },
+          orderBy: [{ field: { fieldPath: "s" }, direction: "DESCENDING" }],
+          limit: 8,
+        },
+      });
+    return (r ?? [])
+      .filter((x) => x.document)
+      .map((x) => ({ id: x.document.name.split("/").pop(), ...Lig.belge(x.document) }))
+      .filter((d) => { let n = Object.keys(d.u ?? {}).length; return n > 0 && n < ITT_KISI; });
+  }
+  function basla(id) {
+    let k = kay();
+    (yenile(), (k.id = id), (k.p = 0), (k.pv = 0), (k.pp = 0), (k.slot = null), (k.eski = null), j());
+  }
+  let katil = (id) =>
+    sirayla(async () => {
+      basla(id);
+      let d = await yaz(id, !0).catch(() => null);
+      d || ((kay().id = null), j());
+      return d;
+    });
+  let kur = (a, b, c) =>
+    sirayla(async () => {
+      let ben = await Lig.uid(),
+        id = Array.from(crypto.getRandomValues(new Uint8Array(12)), (x) => (x % 36).toString(36)).join("");
+      basla(id);
+      let d = { a, b, c, f: ligGun(), s: im(1), u: { [ben]: satir() } };
+      try {
+        await Lig.ist("PATCH", "ittifak/" + id + "?currentDocument.exists=false", { fields: Lig.sar(d).mapValue.fields });
+        return (son = { id, ...d });
+      } catch (e) {
+        ((kay().id = null), j());
+        return null;
+      }
+    });
+  let ayril = () =>
+    sirayla(async () => {
+      let k = kay(),
+        ben = await Lig.uid();
+      for (let i = 0; i < 4; i++) {
+        let d = await oku(k.id);
+        if (!d?.u[ben]) break;
+        try {
+          await Lig.ist("PATCH", "ittifak/" + k.id + maske(["u.`" + ben + "`", "s"]), { fields: Lig.sar({ s: im(Object.keys(d.u).length - 1) }).mapValue.fields });
+          break;
+        } catch (e) {
+          if (i === 3) throw e;
+        }
+      }
+      ((k.id = null), (k.slot = null), (k.p = 0), (k.eski = null), (son = null), j());
+    });
+  // bu haftanın savaşı: boş yere otur ya da yeni yer aç
+  async function esles(d) {
+    let k = yenile(),
+      h = ligHafta();
+    if (k.slot?.h === h) return k.slot.id;
+    let bul = (id) => ((k.slot = { h, id }), j(), id);
+    if (d.sv?.h === h) return bul(d.sv.id);
+    let on = "s" + h + "-" + (Object.keys(d.u).length < 8 ? 0 : 1),
+      n = Lig.belge(await Lig.ist("GET", "kapi/" + on))?.n ?? 0,
+      id = null;
+    for (let i = 0; i < 8 && !id; i++) {
+      let ad = on + "-" + n,
+        r = await Lig.ist("GET", "savas/" + ad),
+        q = Lig.belge(r);
+      if (q && (q.a === d.id || q.b === d.id)) id = ad;
+      else if (q?.b) (n++, await Lig.ist("PATCH", "kapi/" + on, { fields: { n: Lig.sar(n) } }).catch(() => {}));
+      else
+        await Lig.ist("PATCH", "savas/" + ad + (q ? "?updateMask.fieldPaths=b&currentDocument.updateTime=" + encodeURIComponent(r.updateTime) : "?currentDocument.exists=false"), { fields: { [q ? "b" : "a"]: Lig.sar(d.id) } }).then(
+          () => (id = ad),
+          () => {},
+        );
+    }
+    if (!id) return null;
+    try {
+      await Lig.ist("PATCH", "ittifak/" + d.id + maske(["sv"]), { fields: Lig.sar({ sv: { h, id } }).mapValue.fields });
+    } catch (e) {
+      // aynı anda başka bir üye yer bulmuş: onunki geçerli
+      let t = await oku(d.id);
+      if (t?.sv?.h === h) id = t.sv.id;
+    }
+    return bul(id);
+  }
+  async function rakip(slot, ben) {
+    let q = slot && Lig.belge(await Lig.ist("GET", "savas/" + slot)),
+      r = q && (q.a === ben ? q.b : q.a);
+    return r ? await oku(r) : null;
+  }
+  // rakip ittifak gelene kadar karşıda paralı ordu durur: hafta ilerledikçe, üye başına düşen emek kadar büyür
+  function parali(d, h, tam) {
+    // hafta ortasında kurulan ittifaktan geçmiş günlerin emeği istenmez
+    let bas = h * 7 - 3,
+      gun = (tam ? bas + 6 : ligGun()) - Math.min(bas + 6, Math.max(bas, d.f ?? 0)) + 1;
+    return Math.round(Math.max(1, Object.values(d.u).filter((x) => x.v === h || x.pv === h).length) * 60 * gun);
+  }
+  async function bugun() {
+    await gonder();
+    let k = yenile();
+    if (!k.id) return null;
+    let ben = await Lig.uid(),
+      d = son?.id === k.id ? son : await oku(k.id);
+    if (!d?.u[ben]) return ((k.id = null), j(), null);
+    let h = ligHafta(),
+      r = await rakip(await esles(d), d.id);
+    return { d, r, ben, biz: ittToplam(d, h), onlar: r ? ittToplam(r, h) : parali(d, h) };
+  }
+  async function sonuc() {
+    if (!Lig.acik()) return null;
+    let k = yenile(),
+      e = k.eski;
+    if (!e) return null;
+    let d = await oku(e.id),
+      r = await rakip(e.slot, e.id),
+      ben = await Lig.uid();
+    if (!d?.u[ben]) return ((k.eski = null), j(), null);
+    let biz = ittToplam(d, e.v),
+      onlar = r ? ittToplam(r, e.v) : parali(d, e.v, !0),
+      galip = biz >= onlar,
+      o = ITT_ODUL[galip ? "galip" : "yenik"],
+      yildiz = Object.entries(d.u).map(([uid, x]) => ({ uid, ...x, t: x.v === e.v ? x.p : x.pv === e.v ? x.pp : 0 })).sort((a, b) => b.t - a.t)[0],
+      od = { elmas: o.elmas + (yildiz.uid === ben ? 50 : 0), hazine: hzOdul(o.hz), tas: o.tas };
+    ((P().diamonds = (P().diamonds ?? 0) + od.elmas), (P().treasure = (P().treasure ?? 0) + od.hazine), tasEkle(od.tas), (k.eski = null), j());
+    return { d, r, biz, onlar, galip, yildiz, ben, od, p: e.p };
+  }
+  return { kay, puan, gonder, ara, katil, kur, ayril, bugun, sonuc };
+})();
+
+function ittArma(sc, x, y, c, r) {
+  let k = "itt_arma" + (c % ITT_ARMA);
+  if (M(k)) return wt(sc.add.image(x, y, k), r * 2.2);
+  return wt(sc.add.image(x, y, "ikon_kalkan").setTint(ITT_RENK[c % ITT_ARMA]), r * 2);
+}
+// Etkinlikler > İttifak
+function ittifakSayfa(sc, t, PW, PH) {
+  let ic = sc.add.container(0, 0),
+    UST = -PH / 2 + 170,
+    yz = (x, y, s, st, ox = 0.5, en) => {
+      let q = sc.add.text(x, y, s, st).setOrigin(ox, 0.5);
+      return (en && sigdir(q, en), ic.add(q), q);
+    },
+    bekle = () => (ic.removeAll(!0), yz(0, 0, m("lig.bekle"), z(36, "#d9d0b8", "800"))),
+    canli = () => t.active,
+    olmadi = () => canli() && (ic.removeAll(!0), yz(0, 0, m("lig.yok"), { ...z(34, "#d9d0b8", "800"), align: "center", wordWrap: { width: PW - 400 } })),
+    satirZemin = (x, y, gn, yk, vur) => {
+      let g = sc.add.graphics();
+      (g.fillStyle(vur ? 13081150 : 16777215, vur ? 0.26 : 0.07), g.fillRoundedRect(x, y - yk / 2, gn, yk, 10), ic.add(g));
+    },
+    mesgul = !1,
+    is = (f) => () => {
+      if (mesgul) return;
+      ((mesgul = !0), V("ui_tik"), bekle());
+      f().then(
+        () => ((mesgul = !1), canli() && ana()),
+        () => ((mesgul = !1), olmadi()),
+      );
+    };
+  t.add(ic);
+  let ana = () => {
+    bekle();
+    if (!Ittifak.kay().id) return void Ittifak.ara().then((l) => canli() && liste(l), olmadi);
+    Ittifak.bugun().then((v) => canli() && (v ? savas(v) : Ittifak.ara().then((l) => canli() && liste(l), olmadi)), olmadi);
+  };
+  // ittifakı olmayan: yaşayan ittifaklar, altta kendi ittifakını kurma
+  let liste = (l) => {
+    ic.removeAll(!0);
+    yz(0, UST + 26, m(l.length ? "itt.sec" : "itt.ilk"), z(34, "#ffcf7a", "900"), 0.5, PW - 300);
+    let GN = PW - 300,
+      SX = -GN / 2;
+    l.slice(0, 4).forEach((d, i) => {
+      let y = UST + 112 + i * 108,
+        n = Object.keys(d.u).length;
+      satirZemin(SX, y, GN, 98);
+      ic.add(ittArma(sc, SX + 66, y, d.c, 40));
+      yz(SX + 130, y - 18, ittAd(d), z(38, "#f4dc90", "900"), 0, 560);
+      yz(SX + 130, y + 24, m("itt.uye", { n, k: ITT_KISI }) + "   ·   " + m("itt.puan", { n: sayiYaz(ittToplam(d, ligHafta())) }), z(28, "#d9d0b8", "800"), 0, 620);
+      ic.add(F(sc, SX + GN - 150, y, 250, 78, m("itt.katil"), is(() => Ittifak.katil(d.id).then((r) => r || sc.toast(m("itt.dolu")))), "gold", { size: 30 }));
+    });
+    // diyarda henüz ittifak yok: savaşın nasıl işlediği üç adımda
+    if (!l.length) {
+      for (let i = 0; i < ITT_ARMA; i++) ic.add(ittArma(sc, (i - 3.5) * 168, UST + 136, i, 62));
+      ["itt.adim1", "itt.adim2", "itt.adim3"].forEach((k, i) => {
+        let y = UST + 270 + i * 82;
+        satirZemin(SX, y, GN, 72);
+        yz(SX + 54, y, String(i + 1), z(40, "#ffcf7a", "900"));
+        yz(SX + 104, y, m(k), z(32, "#e9e1cc", "800"), 0, GN - 150);
+      });
+    }
+    let uc = l.length ? ITT_UCRET : 0;
+    ic.add(F(sc, 0, PH / 2 - 116, 560, 88, uc ? m("itt.kurUcret", { n: uc }) : m("itt.kur"), () => (V("ui_tik"), (P().diamonds ?? 0) < uc ? sc.toast(m("itt.elmasYok")) : kurus(uc)), l.length ? "stone" : "gold", { size: 32 }));
+  };
+  let kurus = (uc) => {
+    let a = Math.floor(Math.random() * 24),
+      b = Math.floor(Math.random() * 12),
+      c = Math.floor(Math.random() * ITT_ARMA),
+      ciz = () => {
+        ic.removeAll(!0);
+        yz(0, UST + 30, m("itt.armaSec"), z(34, "#ffcf7a", "900"));
+        for (let i = 0; i < ITT_ARMA; i++) {
+          let x = ((i % 4) - 1.5) * 250,
+            y = UST + 140 + Math.floor(i / 4) * 170;
+          if (i === c) {
+            let g = sc.add.graphics();
+            (g.fillStyle(13081150, 0.32), g.fillRoundedRect(x - 88, y - 78, 176, 156, 18), ic.add(g));
+          }
+          let zn = sc.add.zone(x, y, 190, 164).setInteractive({ useHandCursor: !0 });
+          (zn.on("pointerup", () => (V("ui_tik"), (c = i), ciz())), ic.add([ittArma(sc, x, y, i, 70), zn]));
+        }
+        yz(0, UST + 440, ittAd({ a, b }), z(50, "#ffe39a", "900"), 0.5, 620);
+        ic.add(F(sc, 500, UST + 440, 280, 78, m("itt.baskaAd"), () => (V("ui_tik"), (a = Math.floor(Math.random() * 24)), (b = Math.floor(Math.random() * 12)), ciz()), "stone", { size: 28 }));
+        ic.add(F(sc, -200, PH / 2 - 116, 340, 88, m("itt.vazgec"), () => (V("ui_tik"), ana()), "stone", { size: 32 }));
+        ic.add(F(sc, 200, PH / 2 - 116, 340, 88, m("itt.kurTamam"), is(() => Ittifak.kur(a, b, c).then((r) => (r ? ((P().diamonds -= uc), j(), sc.plakaYenile?.()) : sc.toast(m("lig.yok"))))), "gold", { size: 32 }));
+      };
+    ciz();
+  };
+  let sayfa = 0;
+  let savas = (v) => {
+    let h = ligHafta(),
+      top = (d) => Object.entries(d.u).map(([uid, x]) => ({ uid, ...x, t: x.v === h ? x.p : 0 })).sort((x, y) => y.t - x.t || y.w - x.w),
+      l = top(v.d),
+      KOL = 5,
+      ciz = () => {
+        ic.removeAll(!0);
+        // iki ittifak karşı karşıya: arma, ad, puan; aralarında güç dengesi
+        let RY = UST + 84,
+          GN = 620,
+          oran = v.biz + v.onlar ? Phaser.Math.Clamp(v.biz / (v.biz + v.onlar), 0.06, 0.94) : 0.5;
+        if (M("itt_savas")) {
+          let q = sc.add.image(0, RY + 22, "itt_savas"),
+            ol = (PW - 200) / q.width;
+          (q.setScale(ol).setCrop(0, q.height * 0.3, q.width, 236 / ol), q.setY(RY + 22 + (q.height * ol) / 2 - q.height * ol * 0.3 - 118), ic.add(q));
+        }
+        ic.add(ittArma(sc, -PW / 2 + 190, RY + 4, v.d.c, 66));
+        ic.add(v.r ? ittArma(sc, PW / 2 - 190, RY + 4, v.r.c, 66) : wt(sc.add.image(PW / 2 - 190, RY + 4, "ikon_kalkan").setTint(9079434), 116));
+        yz(-PW / 2 + 280, RY - 34, ittAd(v.d), z(38, "#9fd0ff", "900"), 0, 400);
+        yz(PW / 2 - 280, RY - 34, v.r ? ittAd(v.r) : m("itt.parali"), z(38, "#ff9a8a", "900"), 1, 400);
+        yz(-PW / 2 + 280, RY + 18, sayiYaz(v.biz), z(50, "#ffe39a", "900"), 0);
+        yz(PW / 2 - 280, RY + 18, sayiYaz(v.onlar), z(50, "#ffe39a", "900"), 1);
+        yz(0, RY - 30, m("itt.kalan", { t: sureYaz(ittKalanDk()) }), z(27, "#d9d0b8", "800"), 0.5, 380);
+        let g = sc.add.graphics();
+        (g.fillStyle(12858429, 1), g.fillRoundedRect(-GN / 2, RY + 66, GN, 26, 13), g.fillStyle(3831023, 1), g.fillRoundedRect(-GN / 2, RY + 66, GN * oran, 26, { tl: 13, bl: 13, tr: 0, br: 0 }), g.lineStyle(4, 13081150, 1), g.strokeRoundedRect(-GN / 2, RY + 66, GN, 26, 13), ic.add(g));
+        yz(0, RY + 22, m(v.biz > v.onlar ? "itt.onde" : v.biz === v.onlar ? "itt.esit" : "itt.geride", { n: sayiYaz(Math.abs(v.biz - v.onlar)) }), z(30, v.biz >= v.onlar ? "#a8e08a" : "#ffb29a", "900"), 0.5, 420);
+        // sol: üyeler ve emekleri
+        let SX = -PW / 2 + 110,
+          LW = 830,
+          LY = RY + 152,
+          say = Math.max(1, Math.ceil(l.length / KOL));
+        sayfa = Phaser.Math.Clamp(sayfa, 0, say - 1);
+        l.slice(sayfa * KOL, sayfa * KOL + KOL).forEach((x, i) => {
+          let y = LY + i * 66,
+            ben = x.uid === v.ben;
+          satirZemin(SX, y, LW, 60, ben);
+          yz(SX + 44, y, String(sayfa * KOL + i + 1), z(32, "#cfc6ae", "900"));
+          if (he[x.h]) ic.add(Ae(sc, SX + 112, y, 22, "kahraman_" + x.h + "_portre", he[x.h].color));
+          yz(SX + 154, y, ligAd(x) + (ben ? "  ·  " + m("lig.sen") : ""), z(31, ben ? "#ffe39a" : "#e9e1cc", "800"), 0, 450);
+          yz(SX + LW - 24, y, x.t ? sayiYaz(x.t) : "—", z(33, x.t ? "#f4dc90" : "#8d8778", "900"), 1);
+        });
+        let AY = PH / 2 - 104;
+        yz(SX, AY, m("itt.uye", { n: l.length, k: ITT_KISI }), z(28, "#d9d0b8", "800"), 0);
+        if (say > 1) {
+          yz(SX + LW / 2, AY, sayfa + 1 + " / " + say, z(28, "#c9c2ae", "800"));
+          [-1, 1].forEach((d) => {
+            let zn = sc.add.zone(SX + LW / 2 + d * 100, AY, 110, 90).setInteractive({ useHandCursor: !0 });
+            (zn.on("pointerup", () => (V("ui_tik"), (sayfa = (sayfa + d + say) % say), ciz())), ic.add([sc.add.image(SX + LW / 2 + d * 100, AY, "ikon_oynat").setDisplaySize(40, 46).setFlipX(d < 0), zn]));
+          });
+        }
+        let ay = !1,
+          ab = F(sc, SX + LW - 110, AY, 220, 66, m("itt.ayril"), () => {
+            if (!ay) return ((ay = !0), V("ui_tik"), sc.toast(m("itt.ayrilSor")));
+            is(() => Ittifak.ayril())();
+          }, "stone", { size: 26 });
+        ic.add(ab);
+        // sağ: puan nasıl kazanılır, zaferin ödülü
+        let CX = PW / 2 - 110 - 330,
+          DW = 660;
+        [["bekci", "itt.vorgath"], ["duello", "itt.duello"]].forEach(([k, ad], i) => {
+          let y = LY + 12 + i * 98;
+          satirZemin(CX - DW / 2, y, DW, 88);
+          yz(CX - DW / 2 + 24, y, m(ad), { ...z(27, "#e9e1cc", "800"), wordWrap: { width: 360 } }, 0);
+          ic.add(F(sc, CX + DW / 2 - 132, y, 230, 70, m("du.saldir"), () => (V("ui_tik"), sc.closeModal(), sc.etkinlikler(k)), "gold", { size: 28 }));
+        });
+        let oy = LY + 222;
+        yz(CX, oy, m("itt.odul"), z(29, "#f4dc90", "900"), 0.5, DW);
+        let o = ITT_ODUL.galip;
+        [["ikon_hazine", "+" + sayiYaz(hzOdul(o.hz))], ["ikon_elmas", "+" + o.elmas], ["tas_" + o.tas, "+1"]].forEach(([ik, s], i) => {
+          let x = CX + (i - 1) * 190;
+          (ic.add(wt(C(sc, x - 44, oy + 66, ik, 1).setOrigin(0.5), 64)), yz(x, oy + 66, s, z(31, "#ffd27a", "900"), 0));
+        });
+        yz(CX, oy + 124, m("itt.yildiz"), z(25, "#cfc6ae", "800"), 0.5, DW);
+      };
+    // kendi satırının olduğu sayfa açılır
+    sayfa = Math.floor(l.findIndex((x) => x.uid === v.ben) / KOL);
+    ciz();
+  };
+  ana();
+}
+// biten savaşın sonucu: haritaya girince bir kez
+function ittSonuc(sc, s) {
+  sc.openModal(() => {
+    let PW = 1100,
+      PH = 720,
+      t = sc.add.container(T / 2, w / 2 + 20),
+      yz = (x, y, a, st, en) => t.add(sigdir(sc.add.text(x, y, a, st).setOrigin(0.5), en ?? PW - 160));
+    (t.add(pe(sc, 0, 0, PW, PH, m(s.galip ? "itt.zafer" : "itt.bitti"))), t.add(sc.add.zone(0, 0, PW, PH).setInteractive()));
+    t.add(ittArma(sc, -300, -130, s.d.c, 80));
+    t.add(s.r ? ittArma(sc, 300, -130, s.r.c, 80) : wt(sc.add.image(300, -130, "ikon_kalkan").setTint(9079434), 150));
+    (yz(-300, -20, ittAd(s.d), z(32, "#9fd0ff", "900"), 360), yz(300, -20, s.r ? ittAd(s.r) : m("itt.parali"), z(32, "#ff9a8a", "900"), 360));
+    yz(0, -130, sayiYaz(s.biz) + " : " + sayiYaz(s.onlar), z(54, s.galip ? "#ffe39a" : "#d9d0b8", "900"), 380);
+    yz(0, 44, m(s.yildiz.uid === s.ben ? "itt.yildizSen" : "itt.yildizO", { ad: ligAd(s.yildiz), n: sayiYaz(s.yildiz.t) }), z(29, "#e9e1cc", "800"));
+    [["ikon_hazine", "+" + sayiYaz(s.od.hazine)], ["ikon_elmas", "+" + s.od.elmas], ["tas_" + s.od.tas, "+1 " + m("pz." + s.od.tas)]].forEach(([ik, a], i) => {
+      let x = (i - 1) * 280;
+      (t.add(wt(C(sc, x, 122, ik, 1).setOrigin(0.5), 84)), yz(x, 192, a, z(30, "#ffd27a", "900"), 260));
+    });
+    t.add(F(sc, 0, PH / 2 - 96, 380, 90, m("lig.devam"), () => (sc.closeModal(), sc.etkinlikler("ittifak")), "gold", { size: 34 }));
+    return [t];
+  });
 }
 
 // N142: gelir kuralları (saf mantık): ana bağlı Başlangıç Paketi teklifi, son direniş koşulu, uzaktan ayar (A/B).
@@ -8483,6 +8904,39 @@ var $t = {
   "du.ad": "Taht Düellosu",
   "du.alt": "Rakibin: {ad}",
   "du.sekme": "Düello",
+  "itt.sekme": "İttifak",
+  "itt.sec": "Bir ittifaka katıl, her hafta onun için savaş!",
+  "itt.ilk": "Diyarın ilk ittifakını sen kur!",
+  "itt.adim1": "Vorgath'a saldır, düello kazan: ittifakına savaş puanı getir.",
+  "itt.adim2": "Her hafta başka bir ittifakla karşılaşırsınız, çok puan toplayan kazanır.",
+  "itt.adim3": "Kazanan ittifakın her üyesi Savaş Sandığı'nı açar.",
+  "itt.uye": "Üye: {n}/{k}",
+  "itt.puan": "Savaş puanı: {n}",
+  "itt.katil": "Katıl",
+  "itt.dolu": "Bu ittifak doldu, başkasını seç.",
+  "itt.kur": "İttifakını Kur",
+  "itt.kurUcret": "İttifakını Kur  ({n} Elmas)",
+  "itt.elmasYok": "Yeterli elmasın yok.",
+  "itt.armaSec": "Armanı ve adını seç",
+  "itt.baskaAd": "Başka Ad",
+  "itt.vazgec": "Vazgeç",
+  "itt.kurTamam": "Kur",
+  "itt.parali": "Paralı Ordu",
+  "itt.kalan": "Savaşın bitmesine {t}",
+  "itt.onde": "{n} puan öndesiniz!",
+  "itt.esit": "Savaş başa baş!",
+  "itt.geride": "{n} puan geridesiniz",
+  "itt.ayril": "Ayrıl",
+  "itt.ayrilSor": "Ayrılırsan bu haftaki puanın silinir. Emin isen yeniden bas.",
+  "itt.vorgath": "Vorgath'a saldırı: 20-80 puan",
+  "itt.duello": "Düello: galibiyet 30, yenilgi 10 puan",
+  "itt.odul": "Savaş Sandığı (kazanan ittifakın her üyesine)",
+  "itt.yildiz": "En çok puan getiren üyeye +50 Elmas",
+  "itt.zafer": "Savaş Kazanıldı",
+  "itt.bitti": "Savaş Bitti",
+  "itt.yildizSen": "Haftanın kahramanı sensin: {n} puan!",
+  "itt.yildizO": "Haftanın kahramanı: {ad}, {n} puan",
+  "itt.kazandin": "İttifakına +{n} savaş puanı",
   "du.basla": "{ad} ile düello başlıyor!",
   "du.galip": "Zafer Senin",
   "du.maglup": "Düelloyu Kaybettin",
@@ -9990,6 +10444,39 @@ var Ls = {
   "du.ad": "Throne Duel",
   "du.alt": "Your rival: {ad}",
   "du.sekme": "Duel",
+  "itt.sekme": "Alliance",
+  "itt.sec": "Join an alliance and fight for it every week!",
+  "itt.ilk": "Found the first alliance of the realm!",
+  "itt.adim1": "Attack Vorgath and win duels to earn war points for your alliance.",
+  "itt.adim2": "Each week you face another alliance; whoever earns more points wins.",
+  "itt.adim3": "Every member of the winning alliance opens the War Chest.",
+  "itt.uye": "Members: {n}/{k}",
+  "itt.puan": "War points: {n}",
+  "itt.katil": "Join",
+  "itt.dolu": "This alliance is full, choose another.",
+  "itt.kur": "Found Your Alliance",
+  "itt.kurUcret": "Found Your Alliance  ({n} Diamonds)",
+  "itt.elmasYok": "Not enough diamonds.",
+  "itt.armaSec": "Choose your crest and name",
+  "itt.baskaAd": "Other Name",
+  "itt.vazgec": "Cancel",
+  "itt.kurTamam": "Found",
+  "itt.parali": "Mercenary Host",
+  "itt.kalan": "War ends in {t}",
+  "itt.onde": "You lead by {n} points!",
+  "itt.esit": "The war is tied!",
+  "itt.geride": "You trail by {n} points",
+  "itt.ayril": "Leave",
+  "itt.ayrilSor": "If you leave, your points this week are lost. Press again to confirm.",
+  "itt.vorgath": "Attack Vorgath: 20-80 points",
+  "itt.duello": "Duel: win 30, defeat 10 points",
+  "itt.odul": "War Chest (for every member of the winner)",
+  "itt.yildiz": "+50 Diamonds for the top member",
+  "itt.zafer": "War Won",
+  "itt.bitti": "War Over",
+  "itt.yildizSen": "You are the hero of the week: {n} points!",
+  "itt.yildizO": "Hero of the week: {ad}, {n} points",
+  "itt.kazandin": "+{n} war points for your alliance",
   "du.basla": "The duel with {ad} begins!",
   "du.galip": "Victory Is Yours",
   "du.maglup": "You Lost the Duel",
@@ -20149,8 +20636,14 @@ class _s extends Phaser.Scene {
           let y = sal.filter((x) => x.y);
           this.toast(y.length ? m("du.saldirdi", { ad: ligAd(y[0]) }) : m("du.savundun", { n: sal.length }));
         }
-        if (!s) return;
-        let ac = () => (!this.sys.isActive() ? 0 : this.modal.length || this.rehberAcik ? this.time.delayedCall(700, ac) : (this.plakaYenile?.(), ligSonuc(this, s)));
+        let sv = await Ittifak.sonuc().catch(() => null);
+        Ittifak.kay().id && Ittifak.gonder();
+        let sira = [s && (() => ligSonuc(this, s)), sv && (() => ittSonuc(this, sv))].filter(Boolean),
+          ac = () => {
+            if (!sira.length || !this.sys.isActive()) return;
+            if (!(this.modal.length || this.rehberAcik)) (this.plakaYenile?.(), sira.shift()());
+            this.time.delayedCall(700, ac);
+          };
         ac();
       });
     }
@@ -23875,12 +24368,16 @@ class _s extends Phaser.Scene {
         pan = pe(this, 0, 0, PW, PH, m("etk.baslik"));
       (t.add(pan), t.add(this.add.zone(0, 0, PW, PH).setInteractive()));
       // sekmeler: seçili olan altın ve parlak, öbürü sönük
-      [["sefer", -510], ["bekci", -170], ["duello", 170], ["mini", 510]].forEach(([k, dx]) => {
-        let ak = k === sekme;
-        let d0 = F(this, dx, -PH / 2 + 112, 300, 76, m(k === "bekci" ? "bk.sekme" : k === "duello" ? "du.sekme" : "etk.sekme." + k), () => ak || (V("ui_tik"), this.closeModal(), this.etkinlikler(k)), ak ? "gold" : "stone", { size: 30 });
+      let sek = ["sefer", "bekci", "duello", ...(Lig.acik() ? ["ittifak"] : []), "mini"],
+        ara5 = sek.length > 4;
+      sek.forEach((k, si) => {
+        let ak = k === sekme,
+          dx = (si - (sek.length - 1) / 2) * (ara5 ? 282 : 340);
+        let d0 = F(this, dx, -PH / 2 + 112, ara5 ? 262 : 300, 76, m(k === "bekci" ? "bk.sekme" : k === "duello" ? "du.sekme" : k === "ittifak" ? "itt.sekme" : "etk.sekme." + k), () => ak || (V("ui_tik"), this.closeModal(), this.etkinlikler(k)), ak ? "gold" : "stone", { size: 30 });
         d0.setAlpha(ak ? 1 : 0.62).setScale(ak ? 1.04 : 0.96);
         t.add(d0);
       });
+      if (sekme === "ittifak") return (ittifakSayfa(this, t, PW, PH), [t, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 30), () => this.closeModal())]);
       if (sekme === "duello") return (duelloSayfa(this, t, PW, PH), [t, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 30), () => this.closeModal())]);
       if (sekme === "bekci") {
         // afiş pencereyi doldurur; altında bugünkü hak ve meydan okuma düğmesi

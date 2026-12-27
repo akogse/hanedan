@@ -297,6 +297,7 @@ class Duello extends Bekci {
     for (let h of this.kahr) P().heroXp[h.id] = (P().heroXp[h.id] ?? 0) + (galip ? 40 : 15);
     (r.uid ? (kay.liste = kay.liste?.filter((q) => q.uid !== r.uid)) : (kay.muh = (kay.muh ?? 0) + 1), istat("duello"), j());
     Lig.duelloYaz(r, galip, dk);
+    this.itt = Ittifak.puan(galip ? 30 : 10);
     for (let h of this.takim(galip ? 0 : 1)) if (h.sag && Q(h.sanat + "_yetenek")) h.oyna(h.sanat + "_yetenek", 1);
     V(galip ? "zafer" : "boss_uyari", { volume: 0.8 });
     this.time.delayedCall(1500, () => this.events.emit("sonuc", { galip, dk, od, kupa: kay.kupa, rakip: r }));
@@ -361,8 +362,9 @@ class DuelloHud extends BekciHud {
       let x = (k - (par.length - 1) / 2) * 250;
       c.add([wt(C(this, x - 46, 90, i, 1).setOrigin(0.5), 66), this.add.text(x, 90, "+" + sayiYaz(n), z(36, "#ffd27a", "900")).setOrigin(0, 0.5)]);
     });
-    c.add([F(this, hak ? -215 : 0, 218, 380, 92, m("end.map"), () => this.b.scene.start("Map"), hak ? "stone" : "gold", { size: 32 })]);
-    if (hak) c.add(F(this, 215, 218, 400, 92, m("du.yeni", { n: hak }), () => this.b.scene.start("Map", { duello: !0 }), "gold", { size: 32 }));
+    this.b.itt && y(m("itt.kazandin", { n: this.b.itt }), 140, z(28, "#9fd0ff", "800"));
+    c.add([F(this, hak ? -215 : 0, 208, 380, 92, m("end.map"), () => this.b.scene.start("Map"), hak ? "stone" : "gold", { size: 32 })]);
+    if (hak) c.add(F(this, 215, 208, 400, 92, m("du.yeni", { n: hak }), () => this.b.scene.start("Map", { duello: !0 }), "gold", { size: 32 }));
     (c.setScale(0.9).setAlpha(0), this.tweens.add({ targets: c, scale: Math.min(1, (T - 60) / 1040), alpha: 1, duration: 260, ease: "Back.Out" }));
     s.galip && odulSesi(this);
   }
@@ -387,11 +389,10 @@ function duelloSayfa(sc, t, PW, PH) {
         let f = sc.add.image(0, -KH / 2 + 134, "brf_kahraman_yuva");
         c.add(f.setScale((72 * 2 + 8) / 0.743 / f.width));
       }
-      if (r.int) c.add(sc.add.text(0, -KH / 2 + 48, G(m("du.intikam")), z(28, "#ff9a7a", "900")).setOrigin(0.5));
-      c.add(sigdir(sc.add.text(0, -KH / 2 + 250, rakipAd(r), { ...z(38, "#f4dc90", "900") }).setOrigin(0.5), KW - 110));
+      c.add(sigdir(sc.add.text(0, -KH / 2 + 250, rakipAd(r), { ...z(38, r.int ? "#ff9a7a" : "#f4dc90", "900") }).setOrigin(0.5), KW - 110));
       c.add(sc.add.text(0, -KH / 2 + 300, m("du.guc", { n: sayiYaz(r.w) }), z(31, "#e9e1cc", "800")).setOrigin(0.5));
       c.add(sc.add.text(0, -KH / 2 + 342, m("du.kupa", { n: r.k ?? 0 }), z(31, "#e9e1cc", "800")).setOrigin(0.5));
-      c.add(F(sc, 0, KH / 2 - 98, 330, 88, m("du.saldir"), () => (hak ? (V("ui_tik"), r.int && ((kay.intikam = kay.intikam.filter((q) => q.uid !== r.uid)), j()), sc.closeModal(), sc.scene.start("Duello", { rakip: r })) : sc.toast(m("du.yarin"))), hak ? "gold" : "stone", { size: 34 }));
+      c.add(F(sc, 0, KH / 2 - 98, 330, 88, m(r.int ? "du.intikam" : "du.saldir"), () => (hak ? (V("ui_tik"), r.int && ((kay.intikam = kay.intikam.filter((q) => q.uid !== r.uid)), j()), sc.closeModal(), sc.scene.start("Duello", { rakip: r })) : sc.toast(m("du.yarin"))), hak ? "gold" : "stone", { size: 34 }));
     });
   };
   let doldur = (l) => {
