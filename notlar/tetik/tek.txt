@@ -1,4 +1,1 @@
 kapi
-zorluk 10,14,27,28,30
-coz h15t
-coz h15d

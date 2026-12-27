@@ -26359,6 +26359,32 @@ class Rs extends Phaser.Scene {
     };
     (this.time.addEvent({ delay: 16000, loop: !0, callback: e }), this.time.delayedCall(4000, e));
   }
+  // geniş telefonda dikilen kulenin tepesi üst çubuğun arkasına girmesin: açılış görüşü gerektiği kadar yukarı kayar.
+  // Alt düğmelerin altına yeni plaka sokmaz, kaleyi Dalgayı Başlat düğmesinin altına itmez; resmin üst kenarında durur.
+  kuleUstPay(z, W, H) {
+    let e = this.cameras.main,
+      B = e.getBounds(),
+      s = H / 1125,
+      t0 = e.scrollY + e.height / 2 - H / z / 2,
+      vl = e.scrollX + e.width / 2 - W / z / 2,
+      L = this.stage.buildSpots,
+      ALT = [[0, H - 305 * s, 310 * s], [0, H - 180 * s, 650 * s], [W - 620 * s, H - 185 * s, W]],
+      ust = (t) => L.reduce((n, q) => { let x = (q.x - vl) * z; return n + (x - 45 * z < 1690 * s ? Math.max(0, 128 * s - (q.y + 22 - 330 - t) * z) : 0); }, 0),
+      alt = (t) => L.reduce((n, q) => { let x = (q.x - vl) * z, y = (q.y + 22 + 53 - t) * z; return n + (y > H || ALT.some((h) => y > h[1] && x + 60 * z > h[0] && x - 60 * z < h[2]) ? 1 : 0); }, 0),
+      k = this.castle,
+      kale = (t) => (k ? Math.max(0, (k.y + (1 - k.originY) * k.displayHeight * 0.96 - t) * z - (H - 185 * s)) : 0),
+      a0 = alt(t0),
+      k0 = kale(t0),
+      en = t0,
+      eu = ust(t0);
+    for (let t = t0 - 4; t >= B.y && eu > 0; t -= 4) {
+      if (alt(t) > a0 || kale(t) > Math.max(k0, 60 * s)) break;
+      let u = ust(t);
+      if (u < eu - 0.5) ((en = t), (eu = u));
+    }
+    en !== t0 && e.setScroll(e.scrollX, e.scrollY + en - t0);
+    this.kulePay = [Math.round(ust(t0)), Math.round(eu), Math.round(en - t0)];
+  }
   // N345: dar ekranda (iPad 4:3) harita gorusten genisse kamera yuvalari + kaleyi icine alacak sekilde yana kayar; T >= 1920'de eskisi gibi orta
   n345X(z) {
     let G = this.genis;
@@ -26472,6 +26498,7 @@ class Rs extends Phaser.Scene {
           ust = kameraUst({ W, H, z: z0, vl: re / 2 - W / z0 / 2, z0: zEski, vl0: re / 2 - W / zEski / 2, ust0: Math.min(Math.max(cy - H / zEski / 2, B.y), B.bottom - H / zEski), ustSinir: B.y, alt: B.bottom, kale: [a, u, a + k.displayWidth, u + k.displayHeight], yuva: this.stage.buildSpots });
         e.centerOn(this.n345X(z0), ust + H / z0 / 2);
       }
+      this.kuleUstPay(z0, W, H);
       this.derinlikKur();
       // oyuncunun son seçtiği yakınlık (kayıttan ayrı bir cihaz ayarı)
       let yk = +(localStorage.getItem("hanedan-yakinlik") || 0);
