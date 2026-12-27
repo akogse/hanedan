@@ -1,0 +1,23 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (179, 338), 'barracks': (178, 179), 'fire': (126, 235), 'frost': (173, 238), 'ballista': (162, 165), 'storm': (194, 365), 'eagle': (179, 335), 'alchemist': (153, 356), 'rune': (165, 256)} -> en genis storm en yuksek storm
+h04t: cikis 1 ihlal=['agiz', 'figur', 'kahraman_yeri'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   667x375 figur: ihlal 1 yolun ustunde %8
+   667x375 kahraman_yeri: ihlal 2 halka yolda 65; govde yolda %12
+   844x390 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   844x390 figur: ihlal 1 yolun ustunde %11
+   844x390 kahraman_yeri: ihlal 2 halka yolda 65; govde yolda %22
+   1050x450 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1050x450 figur: ihlal 1 yolun ustunde %12
+   1050x450 kahraman_yeri: ihlal 2 halka yolda 65; govde yolda %15
+   1194x834 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1194x834 figur: ihlal 1 yolun ustunde %16
+   1194x834 kahraman_yeri: ihlal 2 halka yolda 65; govde yolda %23
+h04d: cikis 1 ihlal=['agiz', 'figur', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   667x375 figur: ihlal 1 G2 uzerinde
+   844x390 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   844x390 taban_yol: ihlal 0.0 G2 4 G8 0
+   1050x450 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1050x450 figur: ihlal 1 G2 uzerinde
+   1194x834 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

@@ -1,0 +1,36 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (176, 322), 'barracks': (174, 169), 'fire': (172, 240), 'frost': (169, 235), 'ballista': (158, 162), 'storm': (195, 365), 'eagle': (176, 334), 'alchemist': (162, 360), 'rune': (174, 275)} -> en genis storm en yuksek storm
+h08t: cikis 1 ihlal=['agiz', 'kahraman', 'kahraman_yeri', 'kale_hud', 'kule_hud', 'ortme', 'simge_kale', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   667x375 taban_yol: ihlal 6.2 G1 6
+   667x375 ortme: ihlal 0.105 G10 %10
+   667x375 kale_hud: ihlal {'hud': 0.01, 'ust_px': 47} 
+   667x375 simge_kale: ihlal 154 
+   667x375 kahraman_yeri: ihlal 1 kule arkasinda %18
+   667x375 kahraman: ihlal 1 kule altinda %16
+   844x390 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   844x390 taban_yol: ihlal 3.5 G10 3
+   844x390 kule_hud: ihlal 0.052 G9 HUD %5
+   844x390 kahraman: ihlal 1 kule altinda %10
+   1050x450 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1050x450 taban_yol: ihlal 0.0 G10 0
+   1050x450 kale_hud: ihlal {'hud': 0.0, 'ust_px': 0} ekran ustunde kesik
+   1050x450 kule_hud: ihlal 0.937 G2 HUD %1 G9 HUD %94 G10 HUD %6
+   1050x450 kahraman_yeri: ihlal 1 kule arkasinda %18
+   1194x834 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1194x834 ortme: ihlal 0.104 G10 %10
+   1194x834 kahraman_yeri: ihlal 1 kule arkasinda %18
+   1194x834 kahraman: ihlal 1 kule altinda %17
+h08d: cikis 1 ihlal=['agiz', 'figur', 'kale_boy', 'simge_kale', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   667x375 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   844x390 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   844x390 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   844x390 figur: ihlal 1 G10 uzerinde
+   1050x450 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1050x450 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   1050x450 simge_kale: ihlal 481 
+   1194x834 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1194x834 taban_yol: ihlal 5.2 G1 5
+   1194x834 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   1194x834 figur: ihlal 1 G10 uzerinde
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

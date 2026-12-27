@@ -1,0 +1,40 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (176, 341), 'barracks': (182, 185), 'fire': (176, 224), 'frost': (174, 238), 'ballista': (160, 168), 'storm': (194, 367), 'eagle': (176, 332), 'alchemist': (156, 359), 'rune': (176, 274)} -> en genis storm en yuksek storm
+h14t: cikis 1 ihlal=['agiz', 'kule_hud', 'ortme', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.11, 'dolu': 0.65} 
+   667x375 taban_yol: ihlal 5.5 G2 6
+   667x375 ortme: ihlal 0.103 G5 %10
+   844x390 agiz: ihlal {'kayma': 0.09, 'dolu': 0.38} 
+   844x390 taban_yol: ihlal 4.4 G2 4
+   844x390 ortme: ihlal 0.108 G5 %11
+   1050x450 taban_yol: ihlal 0.0 G5 0
+   1050x450 kule_hud: ihlal 0.325 G1 HUD %33
+   1194x834 agiz: ihlal {'kayma': 0.03, 'dolu': 0.42} 
+   1194x834 taban_yol: ihlal 2.9 G2 3 G3 6 G5 8
+   1194x834 ortme: ihlal 0.113 G5 %11
+h14d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'figur', 'kahraman_yeri', 'kule_hud', 'ortme', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   667x375 taban_yol: ihlal 0.0 G7 4 G10 0
+   667x375 ortme: ihlal 0.186 G1 %19 G2 %17
+   667x375 figur: ihlal 1 yolun ustunde %20
+   667x375 kahraman_yeri: ihlal 1 govde yolda %43
+   667x375 dusman_boyada: ihlal 0.03 en uzun 128
+   844x390 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   844x390 taban_yol: ihlal 3.5 G7 3 G10 5
+   844x390 ortme: ihlal 0.191 G1 %19 G2 %14
+   844x390 figur: ihlal 1 yolun ustunde %23
+   844x390 kahraman_yeri: ihlal 1 govde yolda %42
+   844x390 dusman_boyada: ihlal 0.044 en uzun 152
+   1050x450 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1050x450 taban_yol: ihlal 0.0 G7 0 G10 0
+   1050x450 ortme: ihlal 0.193 G1 %19 G2 %14
+   1050x450 kule_hud: ihlal 0.428 G1 HUD %43 G2 HUD %39 G6 HUD %12 G10 HUD %23
+   1050x450 figur: ihlal 1 yolun ustunde %21
+   1050x450 kahraman_yeri: ihlal 1 govde yolda %29
+   1050x450 dusman_boyada: ihlal 0.037 en uzun 152
+   1194x834 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1194x834 taban_yol: ihlal 2.4 G7 3 G10 2
+   1194x834 ortme: ihlal 0.237 G1 %24 G2 %17
+   1194x834 figur: ihlal 1 yolun ustunde %20
+   1194x834 kahraman_yeri: ihlal 1 govde yolda %32
+   1194x834 dusman_boyada: ihlal 0.034 en uzun 144
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

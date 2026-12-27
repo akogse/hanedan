@@ -1,0 +1,21 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (168, 338), 'barracks': (180, 182), 'fire': (165, 235), 'frost': (165, 238), 'ballista': (165, 168), 'storm': (194, 365), 'eagle': (179, 332), 'alchemist': (145, 362), 'rune': (176, 273)} -> en genis storm en yuksek storm
+h13t: cikis 1 ihlal=['agiz', 'ortme', 'taban_yol'] olculemez=[]
+   667x375 taban_yol: ihlal 5.5 G1 6
+   667x375 ortme: ihlal 0.126 G1 %10 G3 %11 G5 %13
+   844x390 agiz: ihlal {'kayma': 0.21, 'dolu': 0.7} 
+   844x390 taban_yol: ihlal 0.0 G1 0 G3 0
+   1050x450 taban_yol: ihlal 3.5 G1 4 G3 7
+   1050x450 ortme: ihlal 0.106 G5 %11
+   1194x834 taban_yol: ihlal 2.9 G1 3
+   1194x834 ortme: ihlal 0.121 G5 %12
+h13d: cikis 1 ihlal=['agiz', 'kahraman_yeri', 'kale_boy', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.35, 'dolu': 0.67} 
+   667x375 taban_yol: ihlal 0.0 G8 0 G9 6
+   844x390 agiz: ihlal {'kayma': 0.35, 'dolu': 0.79} 
+   844x390 taban_yol: ihlal 0.0 G8 0 G9 0
+   844x390 kale_boy: ihlal 0.86 cizilen 822 / takim 960
+   1050x450 agiz: ihlal {'kayma': 0.37, 'dolu': 0.75} 
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %2
+   1194x834 agiz: ihlal {'kayma': 0.31, 'dolu': 0.82} 
+   1194x834 taban_yol: ihlal 0.0 G8 0
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1
