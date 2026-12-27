@@ -1,14 +1,23 @@
 name: Android derlemesi
-# Elle başlatılır (Actions > Android derlemesi > Run workflow). Hata ayıklama APK'sı yapıt olarak indirilir.
+# Codemagic'teki android-aab akisinin ucretsiz denemesi: ayni betikle AAB kurar, boyutu Play sinirlariyla olcer, sanal telefonda acip kare ceker.
+# Imza bu kosuda uretilen gecici anahtarladir; cikan paket magazaya GONDERILMEZ.
 on:
   workflow_dispatch:
+  push:
+    branches: [android-dene]
 jobs:
   android:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ADMOB_APP_ID: ca-app-pub-3940256099942544~3347511713
+      PROJECT_BUILD_NUMBER: ${{ github.run_number }}
+      HK_FB_PROJE: hanedan-kusatmasi
+      HK_FB_ANAHTAR: ${{ secrets.HK_FB_ANAHTAR }}
     steps:
+      - name: Yer ac
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL; df -h / | tail -1
       - uses: actions/checkout@v4
-        with:
-          lfs: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -16,20 +25,44 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - name: Bağımlılıklar
-        run: npm install
-      - name: www klasörü
-        run: npm run www
+      - name: Bagimliliklar ve www
+        run: npm install && npm run www
       - name: Android projesi
-        run: npx cap add android && npx cap sync android
-      - name: Yatay ekran ve tam ekran
-        run: |
-          sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
-          sed -i 's#</application>#<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/></application>#' android/app/src/main/AndroidManifest.xml
-      - name: APK
+        run: bash araclar/android_hazirla.sh
+      - name: AAB
         working-directory: android
-        run: ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+        run: ./gradlew --no-daemon bundleRelease
+      - name: Imza (gecici) ve boyut
+        run: |
+          mkdir -p cikti; AAB=android/app/build/outputs/bundle/release/app-release.aab
+          keytool -genkeypair -keystore g.jks -storetype PKCS12 -alias g -keyalg RSA -keysize 2048 -validity 30 -dname "CN=deneme" -storepass geciciparola
+          curl -sSL -o bt.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+          ls -l $AAB | tee cikti/boyut.txt; unzip -l $AAB | grep "\.so$" | tee -a cikti/boyut.txt || echo "yerel .so yok" | tee -a cikti/boyut.txt
+          java -jar bt.jar build-apks --bundle=$AAB --output=t.apks --ks=g.jks --ks-pass=pass:geciciparola --ks-key-alias=g
+          java -jar bt.jar get-size total --apks=t.apks --modules=base | tee -a cikti/boyut.txt
+          java -jar bt.jar get-size total --apks=t.apks | tee -a cikti/boyut.txt
+          java -jar bt.jar dump manifest --bundle=$AAB | tee cikti/manifest.xml | head -60
+          unzip -l t.apks | head -20 | tee -a cikti/boyut.txt
+          rm -rf android/app/build/intermediates android/varliklar/src node_modules/.cache; df -h / | tail -1
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Sanal telefonda ac
+        uses: reactivecircus/android-emulator-runner@v2
+        continue-on-error: true
         with:
-          name: hanedan-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          disk-size: 8G
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: bash araclar/android_kare.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-cikti
+          path: cikti
+          retention-days: 7
