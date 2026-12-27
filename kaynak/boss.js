@@ -4,6 +4,7 @@ var BK_SURE = 90,
   BK_HAK = 3, // günde üç saldırı (kullanıcı, 27 Ara); günlük puan üçünün toplam hasarı
   BK_ACILIS = 1, // kullanıcı (27 Ara): ilk bölümden sonra herkese açık; az hasar az ödül demektir
   BK_CAN = 5200, // 1. seviye canı; her seviye %28 artar
+  BK_VURUS = 2, // bekçinin darbesi: ölçümde (araclar/boss/bot.py) kaçan oyuncu belirgin öne geçsin diye
   BK_KOK = { x: 1998, y: 1262, o: 1.12 },
   BK_CUKUR = { x: 1996, y: 1140, rx: 450, ry: 175 },
   // parça: [dönme noktası (parça resminde), alt eklem]
@@ -97,7 +98,7 @@ class BekciKahraman {
     this.img.setTint(16746632);
     this.s.time.delayedCall(110, () => this.img.scene && this.img.clearTint());
     if (this.can > 0) return;
-    ((this.can = 0), (this.sag = !1), (this.kalkT = 9), (this.tek = null));
+    ((this.can = 0), (this.sag = !1), (this.kalkT = 12), (this.tek = null));
     Ie("ses_kahraman_" + this.id + "_olum", "death", { volume: 0.9 });
     this.s.fx.dust(this.x, this.y, !0);
     if (Q(this.sanat + "_olum")) this.oyna(this.sanat + "_olum", 0.9, !0);
@@ -124,7 +125,7 @@ class BekciKahraman {
       if ((this.kalkT -= e) <= 0) this.kalk();
     } else {
       if (this.buyuT > 0) this.buyuT -= e;
-      this.can = Math.min(this.canT, this.can + this.canT * 0.012 * e);
+      this.can = Math.min(this.canT, this.can + this.canT * 0.008 * e);
       let dx = this.hx - this.x,
         dy = this.hy - this.y,
         u = Math.hypot(dx, dy);
@@ -182,6 +183,8 @@ class Bekci extends Phaser.Scene {
   }
   init(e) {
     this.data0 = e ?? {};
+    // aynı sahne yeniden açılınca eski savaşın durumu yükleme sırasında çalışmasın
+    ((this.basladi = !1), (this.bitti = !1), (this.dusuyor = !1), (this.dur = !1), (this.yukA = null), (this.kolG = null), (this.surukle = null), (this.kahr = []), (this.uyarilar = []), (this.mermiler = []));
   }
   preload() {
     this.cameras.main.setBackgroundColor("#05060c");
@@ -410,7 +413,16 @@ class Bekci extends Phaser.Scene {
     return o.tur === "serit" ? Math.abs(h.x - o.x) < o.rx && Math.abs(h.y - o.y) < o.ry : Math.hypot((h.x - o.x) / o.rx, (h.y - o.y) / o.ry) < 1;
   }
   ez(o, guc) {
-    for (let h of this.kahr) if (h.sag && this.icinde(o, h)) h.darbe(guc * this.sert);
+    for (let h of this.kahr) {
+      if (!h.sag) continue;
+      if (this.icinde(o, h)) h.darbe(guc * BK_VURUS * this.sert);
+      else if (o.kacan?.has(h)) this.kusursuz(h);
+    }
+  }
+  // işaretin içindeyken son anda kaçan kahramanın büyüsü hızlanır: beceri hasara döner
+  kusursuz(h) {
+    h.buyuT = Math.max(0, h.buyuT - 3);
+    (this.fx.ring(h.x, h.y, 110, 9426677, 420, 7), this.fx.floatText(h.x, h.y - 250, m("bk.kusursuz"), "#a8f0c0", 44));
   }
   // ===== saldırılar =====
   sec() {
@@ -461,7 +473,7 @@ class Bekci extends Phaser.Scene {
         x: 2120, y: Y - 30, s: 0.62, e: "Sine.easeIn", el: 1, yer: Y + 60, y0: Y - 40,
         her: () => {
           if (Math.random() < 0.5) this.fx.dust(k.x, Y + 10, !1);
-          for (let h of this.kahr) if (h.sag && !vurulan.has(h) && Math.abs(h.x - k.x) < 150 && Math.abs(h.y - Y) < o.ry) (vurulan.add(h), h.darbe(92 * this.sert), (h.hx = Math.min(2650, h.x + 160)));
+          for (let h of this.kahr) if (h.sag && !vurulan.has(h) && Math.abs(h.x - k.x) < 150 && Math.abs(h.y - Y) < o.ry) (vurulan.add(h), h.darbe(92 * BK_VURUS * this.sert), (h.hx = Math.min(2650, h.x + 160)));
         },
         bit: () => this.cameras.main.shake(180, 0.006),
       },
@@ -653,6 +665,7 @@ class Bekci extends Phaser.Scene {
       let p = Math.min(1, o.t / o.sure),
         b = o.tur === "serit" ? 1 : 0.72 + 0.28 * Math.min(1, p * 4);
       o.i.setScale(o.sx * b, o.sy * b).setAlpha(0.55 + 0.45 * Math.abs(Math.sin(o.t * (5 + p * 12))));
+      if (p > 0.3 && p < 1) for (let h of this.kahr) if (h.sag && this.icinde(o, h)) (o.kacan ??= new Set()).add(h);
       if (p >= 1) (this.uyarilar.splice(this.uyarilar.indexOf(o), 1), o.i.destroy(), o.cb(o));
     }
     for (let u of [...this.mermiler]) {
@@ -773,7 +786,7 @@ class BekciHud extends Phaser.Scene {
       y.por.setAlpha(h.sag ? 1 : 0.4);
       c.clear();
       let kal = h.sag ? Math.max(0, h.buyuT) : h.kalkT;
-      if (kal > 0) (c.fillStyle(0, 0.62), c.slice(0, 0, 62, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, kal / (h.sag ? (h.buyuTam ?? 6) : 9)), !1), c.fillPath());
+      if (kal > 0) (c.fillStyle(0, 0.62), c.slice(0, 0, 62, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, kal / (h.sag ? (h.buyuTam ?? 6) : 12)), !1), c.fillPath());
       let t = kal > 0 ? String(Math.ceil(kal)) : "";
       if (y.yaz.text !== t) (y.yaz.setText(t), y.isk.setVisible(!t), y.ik.setAlpha(t ? 0.55 : 1), !t && this.tweens.add({ targets: y.ik, scale: 1.25, yoyo: !0, duration: 200 }));
     }
