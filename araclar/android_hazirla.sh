@@ -49,7 +49,7 @@ assetPack {
     dynamicDelivery { deliveryType = "install-time" }
 }
 G
-echo "include ':varliklar'" >> android/settings.gradle
+printf "\ninclude ':varliklar'\n" >> android/settings.gradle   # sablonun son satirinda satir sonu yok
 sed -i '0,/^android {/s//android {\n    assetPacks = [":varliklar"]/' android/app/build.gradle
 grep -q 'assetPacks = \[":varliklar"\]' android/app/build.gradle || exit 1
 du -sh $P android/app/src/main/assets
