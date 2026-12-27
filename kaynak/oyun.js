@@ -5050,7 +5050,7 @@ var $t = {
   "gan.t.plakaZirh": "Sarsılmaz Kale Zırhı",
   "gan.t.yeminZirhi": "Kutsal Yemin Zırhı",
   "gan.t.dikenliZirh": "Bin Diken Zırhı",
-  "gan.t.aslanMuhru": "Altın Aslan Mührü",
+  "gan.t.aslanMuhru": "Kükreyen Aslan Mührü",
   "gan.t.yeminYuzugu": "Bozulmaz Yemin Yüzüğü",
   "gan.t.kartalBrosu": "Gök Kartalı Broşu",
   "gan.t.avciYayi": "Ay Avcısı Yayı",
@@ -5720,16 +5720,21 @@ var $t = {
   "bk.ogren2": "Portreye dokun, kahramanın büyüsünü yap!",
   "bk.zafer": "Mühür Korundu",
   "bk.sonuc": "Bekçi Hâlâ Ayakta",
-  "bk.hasar": "Verilen hasar: {n} (%{y})",
+  "bk.uyandi": "Vorgath yıkıldı! {n}. Uyanış başlıyor.",
+  "bk.yikim": "{n} kez yıktın",
+  "bk.kalan": "Son uyanışın %{y}’i",
+  "bk.ek": "+1 Saldırı",
+  "bk.gunun": "Günün kahramanı: {ad}, %50 fazla vurur",
+  "bk.hasar": "Verilen hasar: {n}",
   "bk.rekor": "Rekorun: {n}",
-  "bk.rekorYeni": "Yeni rekor: {n}",
-  "bk.bugun": "Bugünkü toplam hasarın: {n}",
+  "bk.rekorYeni": "Yeni rekor!",
+  "bk.bugun": "Bugün toplam: {n}",
   "bk.bos": "Vurduğun her darbe sayılır. Güçlen, geri dön.",
-  "bk.sonraki": "Vorgath daha güçlü dönecek: {n}. Uyanış",
+  "bk.sonraki": "{n}. Uyanış seni bekliyor",
   "bk.ipucu": "Kahramanlarını güçlendir, zırh ve rünlerini tak, yeniden meydan oku",
   "bk.tekrar": "Tekrar · {n}",
   "bk.sekme": "Vorgath",
-  "bk.odul": "Canının %30, %60 ve tamamı için üç sandık. Yenersen örs taşı da senin.",
+  "bk.odul": "Süre bitene kadar savaş sürer: her yıkım bir sandık ve örs taşı.",
   "bk.hak": "Kalan saldırı: {n}",
   "bk.yarin": "Yarın yine",
   "bk.basla": "Meydan oku",
@@ -6500,7 +6505,7 @@ var Ls = {
   "gan.t.plakaZirh": "Bastion Plate",
   "gan.t.yeminZirhi": "Plate of the Sacred Oath",
   "gan.t.dikenliZirh": "Mail of a Thousand Thorns",
-  "gan.t.aslanMuhru": "Seal of the Golden Lion",
+  "gan.t.aslanMuhru": "Seal of the Roaring Lion",
   "gan.t.yeminYuzugu": "Ring of the Unbroken Oath",
   "gan.t.kartalBrosu": "Sky Eagle Brooch",
   "gan.t.avciYayi": "Moonhunter Bow",
@@ -6554,18 +6559,18 @@ var Ls = {
   "ors.guven": "The item never breaks or loses a level",
   "ors.reklam": "Chance +{n}",
   "mg.sekHami": "Throne",
-  "mg.hami": "Guardian of the Crown",
+  "mg.hami": "Crown Guardian",
   "mg.naip": "Sun Sovereign",
   "mg.dahaCok": "{n} more",
   "mg.hamiGunluk": "{u}: today’s {t} is in your bag",
   "ay.haberci": "Herald’s Pass",
   "ay.haberciElmas": "1,000 diamonds for your Pass",
   "ay.tas1": "1 Dragon Stone every day",
-  "ay.tas2": "1 Sovereign Stone every day",
+  "ay.tas2": "1 Crown Stone every day",
   "ay.hazine": "3 Throne Hoards a day",
   "ay.hazkat": "3 Hoards, 7 multipliers a day",
   "ay.onar": "1 free repair a day",
-  "ay.kale": "Citadel of the Eternal Sun, title",
+  "ay.kale": "Eternal Sun Citadel, title",
   "ay.zirh": "Eternal Sun Armour",
   "ay.unvan": "Title and name frame",
   "sans.bedava": "Repair free",
@@ -6575,14 +6580,14 @@ var Ls = {
   "mg.sekPazar": "Market",
   "pz.cirak": "Spark Stone",
   "pz.usta": "Dragon Stone",
-  "pz.kral": "Sovereign Stone",
+  "pz.kral": "Crown Stone",
   "pz.sandik": "Dragon Chest",
   "pz.hazine": "Throne Hoard",
   "pz.cirakIc": "You have: {n}",
   "pz.ustaIc": "You have: {n}",
   "pz.kralIc": "You have: {n}",
   "pz.sandikIc": "Separately: {i}",
-  "pz.hazineIc": "{e} victories’ worth",
+  "pz.hazineIc": "{e} victories",
   "pz.yarin": "Tomorrow",
   "pz.sinir": "At most {n} a day",
   "pz.not": "Stones raise your chance at the anvil and stay on the item until it holds.",
@@ -7170,16 +7175,21 @@ var Ls = {
   "bk.ogren2": "Tap a portrait to cast that hero’s spell!",
   "bk.zafer": "The Seal Holds",
   "bk.sonuc": "The Warden Still Stands",
-  "bk.hasar": "Damage dealt: {n} ({y}%)",
+  "bk.uyandi": "Vorgath has fallen! Awakening {n} begins.",
+  "bk.yikim": "Felled {n} times",
+  "bk.kalan": "{y}% of the last awakening",
+  "bk.ek": "+1 Attack",
+  "bk.gunun": "Hero of the day: {ad}, strikes 50% harder",
+  "bk.hasar": "Damage dealt: {n}",
   "bk.rekor": "Your record: {n}",
-  "bk.rekorYeni": "New record: {n}",
-  "bk.bugun": "Your total damage today: {n}",
+  "bk.rekorYeni": "New record!",
+  "bk.bugun": "Total today: {n}",
   "bk.bos": "Every blow counts. Grow stronger and return.",
-  "bk.sonraki": "Vorgath will return stronger: Awakening {n}",
+  "bk.sonraki": "Awakening {n} awaits you",
   "bk.ipucu": "Strengthen your heroes, equip armor and runes, challenge him again",
   "bk.tekrar": "Again · {n}",
   "bk.sekme": "Vorgath",
-  "bk.odul": "Three chests: at 30%, 60% and all of his health. Defeat him and an anvil stone is yours.",
+  "bk.odul": "The battle lasts until time runs out: every fall brings a chest and an anvil stone.",
   "bk.hak": "Attacks left: {n}",
   "bk.yarin": "Again tomorrow",
   "bk.basla": "Challenge",
@@ -19907,24 +19917,24 @@ class _s extends Phaser.Scene {
             satir = GANIMET_HAVUZ[hero].filter((t) => et[t] > 0).map((t) => ozYazi(t, Math.round(et[t] * 10) / 10));
           if (et.takim) satir.push(m("gan.takim"));
           let ey = UST + 376;
-          satir.forEach((q, i) => ic.add(sigdir(this.add.text(LX, ey + i * 34, q, z(24, i === satir.length - 1 && et.takim ? "#ffd560" : "#cfe2ff", "800")).setOrigin(0.5, 0), 540)));
+          satir.forEach((q, i) => ic.add(sigdir(this.add.text(LX, ey + i * 34, q, z(24, i === satir.length - 1 && et.takim ? "#ffd560" : "#cfe2ff", "800")).setOrigin(0.5, 0), 490)));
           // ayırıcı
           let ay = this.add.graphics();
           (ay.lineStyle(2, 0xc9a24a, 0.5), ay.lineBetween(RX0 - 34, UST - 20, RX0 - 34, PH / 2 - 60), ic.add(ay));
           // --- sağ: ızgara ---
           // ızgara yalnız seçili kahramanın eşyaları (her kahraman kendi eşyasını giyer)
           let liste = canta().filter((g) => g.h === hero).sort((a, b) => b.q - a.q || b.lv - a.lv || a.y.localeCompare(b.y)),
-            S = 150,
+            S = 130, // ayrıntı kutusunda altın eşyanın üç özelliği düğmelerin üstüne sığar
             KOL = 6,
             SAT = 2,
-            AD = (RW - S) / (KOL - 1),
+            AD = (RW - 76 - S) / (KOL - 1),
             sayfaN = Math.max(1, Math.ceil(liste.length / (KOL * SAT)));
           sayfa = Math.min(sayfa, sayfaN - 1);
           if (!liste.length && M("ikon_hazine")) ic.add(wt(C(this, RX0 + RW / 2, (UST + PH / 2) / 2 - 120, "ikon_hazine", 1), 120).setAlpha(0.7)); // boş durum: simge metni dengeler
           if (!liste.length) ic.add(this.add.text(RX0 + RW / 2, (UST + PH / 2) / 2 + 30, m("gan.bosK", { ad: m(he[hero].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0] }), { ...z(26, "#b9b29e", "700"), align: "center", wordWrap: { width: RW - 60, useAdvancedWrap: !0 } }).setOrigin(0.5));
-          liste.slice(sayfa * KOL * SAT, (sayfa + 1) * KOL * SAT).forEach((g, i) => ic.add(kart(g, RX0 + S / 2 + (i % KOL) * AD, UST + S / 2 + Math.floor(i / KOL) * (S + 22), S)));
+          liste.slice(sayfa * KOL * SAT, (sayfa + 1) * KOL * SAT).forEach((g, i) => ic.add(kart(g, RX0 + S / 2 + (i % KOL) * AD, UST + S / 2 + Math.floor(i / KOL) * (S + 16), S)));
           if (sayfaN > 1) {
-            let py = UST + 2 * (S + 22) + 10;
+            let py = UST + 2 * (S + 16) + 12;
             ic.add(this.add.text(RX0 + RW / 2, py, sayfa + 1 + " / " + sayfaN, z(22, "#c9c2ae", "800")).setOrigin(0.5));
             [-1, 1].forEach((d) => {
               let ok = this.add.image(RX0 + RW / 2 + d * 90, py, "ikon_oynat").setDisplaySize(34, 40).setFlipX(d < 0).setInteractive({ useHandCursor: !0 });
@@ -19934,7 +19944,7 @@ class _s extends Phaser.Scene {
           // --- seçili eşya ayrıntısı ---
           let g = secili && ganimetBul(secili);
           if (!g) return;
-          let DY = UST + 2 * (S + 22) + 50,
+          let DY = UST + 2 * (S + 16) + 40,
             dz = this.add.graphics();
           (dz.fillStyle(0, 0.35), dz.fillRoundedRect(RX0 - 14, DY, RW + 28, PH / 2 - 40 - DY, 16), dz.lineStyle(2, KALITE_RENK[g.q], 0.7), dz.strokeRoundedRect(RX0 - 14, DY, RW + 28, PH / 2 - 40 - DY, 16), ic.add(dz));
           ic.add(kart(g, RX0 + 70, DY + 84, 116, !0));
@@ -21018,6 +21028,7 @@ class _s extends Phaser.Scene {
         // afiş pencereyi doldurur; altında bugünkü hak ve meydan okuma düğmesi
         let ac = bekciAcik(),
           hk = ac ? bekciHak() : 0,
+          ekli = ac && !hk && !(bekciKayit().ek > 0),
           AW = PW - 190,
           AH = 440,
           cer = us(this, AW + 24, AH + 24, !1).setPosition(0, -40),
@@ -21030,9 +21041,10 @@ class _s extends Phaser.Scene {
           };
         t.add(cer);
         this.textures.exists("bk_afis") ? kur() : sayfaIste(this, ["bk_afis"], kur);
-        t.add(sigdir(this.add.text(0, PH / 2 - 216, m(ac ? "bk.odul" : "bk.kilit"), z(32, "#e9e1cc", "800")).setOrigin(0.5), AW - 40));
+        t.add(sigdir(this.add.text(0, PH / 2 - 216, ac ? m("bk.gunun", { ad: m(he[bekciGunun()].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0] }) : m("bk.kilit"), z(34, "#f4dc90", "900")).setOrigin(0.5), AW - 40));
         ac && t.add(sigdir(this.add.text(-AW / 2 + 20, PH / 2 - 118, m("bk.sev", { n: bekciKayit().sev }) + "   ·   " + m("bk.hak", { n: hk }) + (bekciKayit().bugun ? "\n" + m("bk.bugun", { n: sayiYaz(bekciKayit().bugun) }) : ""), { ...z(34, "#ffcf7a", "900"), lineSpacing: 6 }).setOrigin(0, 0.5), 900));
-        t.add(F(this, 420, PH / 2 - 112, 400, 92, m(!ac ? "etk.kilit" : hk ? "bk.basla" : "bk.yarin"), () => (ac && hk ? (V("ui_tik"), this.closeModal(), this.scene.start("Bekci")) : this.toast(m(ac ? "bk.yarin" : "bk.kilit"))), ac && hk ? "gold" : "stone", { size: 34 }));
+let gir = () => (V("ui_tik"), this.closeModal(), this.scene.start("Bekci"));
+        t.add(F(this, 420, PH / 2 - 112, 400, 92, m(!ac ? "etk.kilit" : hk ? "bk.basla" : ekli ? "bk.ek" : "bk.yarin"), async () => (ac && hk ? gir() : ekli ? (await bekciEkHak(this)) && gir() : this.toast(m(ac ? "bk.yarin" : "bk.kilit"))), ac && (hk || ekli) ? "gold" : "stone", { size: 34, icon: ekli && !habercisiz() ? "ikon_oynat" : null }));
         return [t, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 30), () => this.closeModal())];
       }
       t.add(this.add.text(0, -PH / 2 + 206, m(sekme === "sefer" ? "etk.alt.sefer" : "etk.alt"), { ...z(30, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5));
