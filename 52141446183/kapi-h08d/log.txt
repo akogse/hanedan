@@ -1,0 +1,38 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (176, 318), 'barracks': (183, 179), 'fire': (177, 247), 'frost': (172, 235), 'ballista': (155, 165), 'storm': (184, 364), 'eagle': (176, 348), 'alchemist': (160, 360), 'rune': (176, 273)} -> en genis storm en yuksek storm
+h08d: cikis 1 ihlal=['agiz', 'kale_boy', 'simge_kale', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.83, 'dolu': 0.43} 
+   667x375 taban_yol: ihlal 9.7 G1 10
+   667x375 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   844x390 agiz: ihlal {'kayma': 0.76, 'dolu': 0.5} 
+   844x390 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   844x390 simge_kale: ihlal 263 
+   1050x450 agiz: ihlal {'kayma': 0.8, 'dolu': 0.4} 
+   1050x450 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   1050x450 simge_kale: ihlal 174 
+   1194x834 agiz: ihlal {'kayma': 0.79, 'dolu': 0.42} 
+   1194x834 taban_yol: ihlal 2.4 G1 2
+   1194x834 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+h09t: cikis 1 ihlal=['kahraman_yeri', 'taban_yol'] olculemez=['agiz']
+   667x375 agiz: olculemez {'kayma': 0.18, 'dolu': 1.0} sinirda (olcum belirsizligi +-0.10)
+   667x375 kahraman_yeri: ihlal 1 govde kalede %4
+   844x390 agiz: olculemez {'kayma': 0.16, 'dolu': 1.0} sinirda (olcum belirsizligi +-0.08)
+   844x390 taban_yol: ihlal 4.4 G1 4
+   844x390 kahraman_yeri: ihlal 1 govde kalede %2
+   1050x450 taban_yol: ihlal 7.7 G1 8
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %2
+   1194x834 taban_yol: ihlal 2.9 G1 3
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %2
+h09d: cikis 1 ihlal=['agiz', 'figur', 'kahraman_yeri', 'ortme', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.44, 'dolu': 0.84} 
+   667x375 kahraman_yeri: ihlal 2 govde kalede %7; halka kalede %44
+   844x390 agiz: ihlal {'kayma': 0.08, 'dolu': 0.65} 
+   844x390 taban_yol: ihlal 3.5 G5 3 G6 3
+   844x390 figur: ihlal 1 yolun ustunde %8
+   844x390 kahraman_yeri: ihlal 2 govde kalede %3; halka kalede %12
+   1050x450 agiz: ihlal {'kayma': 0.01, 'dolu': 0.62} 
+   1050x450 ortme: ihlal 0.106 G3 %11
+   1050x450 figur: ihlal 1 yolun ustunde %5
+   1050x450 kahraman_yeri: ihlal 2 govde kalede %4; halka kalede %16
+   1194x834 agiz: ihlal {'kayma': 0.39, 'dolu': 0.95} 
+   1194x834 kahraman_yeri: ihlal 2 govde kalede %15; halka kalede %56
+harita kapisi: 3 harita, 3 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1
