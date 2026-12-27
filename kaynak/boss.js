@@ -1,8 +1,8 @@
 // ===== MÜHRÜN BEKÇİSİ: dört kahramanlı boss savaşı (27 Ara). Ölçüler araclar/boss/kukla.py ile aynıdır. =====
 // Dünya birimi: arena resmi 3072x2048. Bekçi çukurda belden yukarı durur, yürümez; parçaları eklemlerinden döner (iki kemikli kol).
 var BK_SURE = 90,
-  BK_HAK = 2, // günde iki giriş
-  BK_ACILIS = 16,
+  BK_HAK = 3, // günde üç saldırı (kullanıcı, 27 Ara); günlük puan üçünün toplam hasarı
+  BK_ACILIS = 1, // kullanıcı (27 Ara): ilk bölümden sonra herkese açık; az hasar az ödül demektir
   BK_CAN = 5200, // 1. seviye canı; her seviye %28 artar
   BK_KOK = { x: 1998, y: 1262, o: 1.12 },
   BK_CUKUR = { x: 1996, y: 1140, rx: 450, ry: 175 },
@@ -20,7 +20,7 @@ function bekciAcik() {
 }
 function bekciKayit() {
   let b = (P().bekci ??= { sev: 1, rekor: 0, gun: "", kul: 0 });
-  if (b.gun !== gunTarih()) ((b.gun = gunTarih()), (b.kul = 0));
+  if (b.gun !== gunTarih()) ((b.gun = gunTarih()), (b.kul = 0), (b.bugun = 0));
   return b;
 }
 function bekciHak() {
@@ -33,8 +33,9 @@ function bekciCan(sev) {
 function bekciSandik(oran) {
   return oran >= 1 ? 3 : oran >= 0.6 ? 2 : oran >= 0.3 ? 1 : 0;
 }
-function bekciOdul(k) {
-  return { treasure: [0, hzOdul(40), hzOdul(80), hzOdul(150)][k], diamonds: [0, 5, 15, 40][k] };
+// ilk sandığa kadar hazine verilen hasarla orantılıdır: yeni oyuncu da eli boş dönmez
+function bekciOdul(k, oran) {
+  return { treasure: [yuvarlak(Math.round((hzOdul(40) * oran) / 0.3)), hzOdul(40), hzOdul(80), hzOdul(150)][k], diamonds: [0, 5, 15, 40][k] };
 }
 
 class BekciKahraman {
@@ -631,12 +632,13 @@ class Bekci extends Phaser.Scene {
     let kay = bekciKayit(),
       oran = yendi ? 1 : this.puan / this.canT,
       sn = bekciSandik(oran),
-      od = bekciOdul(sn),
+      od = bekciOdul(sn, oran),
       // rekor bütün seviyelerin toplam hasarıdır: yüksek seviyede yarıda kalmak, düşük seviyeyi bitirmekten değerlidir
       top = this.puan;
     for (let i = 1; i < this.sev; i++) top += bekciCan(i);
     let rekor = top > (kay.rekor ?? 0);
     if (rekor) kay.rekor = Math.round(top);
+    kay.bugun = Math.round((kay.bugun ?? 0) + this.puan);
     if (yendi) kay.sev = this.sev + 1;
     for (let a in od) P()[a] = (P()[a] ?? 0) + od[a];
     let tas = yendi ? (this.sev % 5 === 0 ? "usta" : "cirak") : null;

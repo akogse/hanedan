@@ -5713,7 +5713,7 @@ var $t = {
   "map.donus": "Dönüş",
   "bk.ad": "Vorgath, Mührün Bekçisi",
   "bk.kisa": "Vorgath",
-  "bk.alt": "Kemik Kral’ın mezarını bin yıldır bekliyor. Dört kahraman birden gerek.",
+  "bk.alt": "Kemik Kral’ın mezarını bin yıldır bekliyor. Karşısına bütün kahramanlarınla çık.",
   "bk.sev": "{n}. Uyanış",
   "bk.evre2": "Zırhı kırıldı! Ruh ateşi serbest.",
   "bk.ogren1": "Kahramanını parmağınla sürükle, kırmızı işaretten kaçır!",
@@ -5723,16 +5723,17 @@ var $t = {
   "bk.hasar": "Verilen hasar: {n} (%{y})",
   "bk.rekor": "Rekorun: {n}",
   "bk.rekorYeni": "Yeni rekor: {n}",
-  "bk.bos": "Sandık için canının %30’unu indir",
+  "bk.bugun": "Bugünkü toplam hasarın: {n}",
+  "bk.bos": "Vurduğun her darbe sayılır. Güçlen, geri dön.",
   "bk.sonraki": "Vorgath daha güçlü dönecek: {n}. Uyanış",
   "bk.ipucu": "Kahramanlarını güçlendir, zırh ve rünlerini tak, yeniden meydan oku",
   "bk.tekrar": "Tekrar · {n}",
   "bk.sekme": "Vorgath",
   "bk.odul": "Canının %30, %60 ve tamamı için üç sandık. Yenersen örs taşı da senin.",
-  "bk.hak": "Bugün kalan giriş: {n}",
+  "bk.hak": "Kalan saldırı: {n}",
   "bk.yarin": "Yarın yine",
   "bk.basla": "Meydan oku",
-  "bk.kilit": "16. bölümü geçince uyanır",
+  "bk.kilit": "1. bölümü geçince uyanır",
   "etk.baslik": "Etkinlikler",
   "etk.alt": "Her biri günde bir kez. Ödüller seferde işe yarar.",
   "etk.ors": "Ataların Örsü",
@@ -7162,7 +7163,7 @@ var Ls = {
   "map.donus": "Return",
   "bk.ad": "Vorgath, Warden of the Seal",
   "bk.kisa": "Vorgath",
-  "bk.alt": "A thousand years he has guarded the Bone King’s tomb. It takes four heroes.",
+  "bk.alt": "A thousand years he has guarded the Bone King’s tomb. Face him with every hero you have.",
   "bk.sev": "Awakening {n}",
   "bk.evre2": "His armor is broken! The soul fire is loose.",
   "bk.ogren1": "Drag your hero with a finger, out of the red mark!",
@@ -7172,16 +7173,17 @@ var Ls = {
   "bk.hasar": "Damage dealt: {n} ({y}%)",
   "bk.rekor": "Your record: {n}",
   "bk.rekorYeni": "New record: {n}",
-  "bk.bos": "Take 30% of his health for a chest",
+  "bk.bugun": "Your total damage today: {n}",
+  "bk.bos": "Every blow counts. Grow stronger and return.",
   "bk.sonraki": "Vorgath will return stronger: Awakening {n}",
   "bk.ipucu": "Strengthen your heroes, equip armor and runes, challenge him again",
   "bk.tekrar": "Again · {n}",
   "bk.sekme": "Vorgath",
   "bk.odul": "Three chests: at 30%, 60% and all of his health. Defeat him and an anvil stone is yours.",
-  "bk.hak": "Entries left today: {n}",
+  "bk.hak": "Attacks left: {n}",
   "bk.yarin": "Again tomorrow",
   "bk.basla": "Challenge",
-  "bk.kilit": "Awakens after stage 16",
+  "bk.kilit": "Awakens after stage 1",
   "etk.baslik": "Events",
   "etk.alt": "Each once a day. The rewards help on the campaign.",
   "etk.ors": "Anvil of the Ancestors",
@@ -15779,6 +15781,7 @@ function akinDalgalari(ws) {
 function etkinlikHazir() {
   let n = (gunlukAcik() && !gunlukBitti() ? 1 : 0) + (haftalikAcik() && !haftalikBitti() ? 1 : 0) + (akinAcik() && !akinBitti() ? 1 : 0);
   for (let k of ["ors", "okcu", "mahzen"]) if ((P().mini ?? {})[k] !== gunTarih()) n++;
+  if (bekciAcik() && bekciHak()) n++;
   return n;
 }
 function akinAcik() {
@@ -18938,7 +18941,7 @@ class _s extends Phaser.Scene {
   kilitKontrol() {
     let simdi = {
         sonsuz: (P().bestStars[16] ?? 0) > 0,
-        etkinlik: (P().bestStars[3] ?? 0) > 0,
+        etkinlik: bekciAcik(),
       },
       yer = { sonsuz: () => this.sonsuzDugme, etkinlik: () => this.altDugme?.[4] };
     let eski = null;
@@ -18978,7 +18981,7 @@ class _s extends Phaser.Scene {
         ["ikon_tac", m("map.crownTree"), () => this.tacAgaci()],
         ["ikon_kitap", m("map.chronicle"), () => this.vakayiname()],
         [M("ikon_onur") ? "ikon_onur" : "ikon_hazine", m("map.glory"), () => this.sanSalonu()],
-        ...(M("mini_ors_arka") && (P().bestStars[3] ?? 0) > 0 ? [[M("ikon_etkinlik") ? "ikon_etkinlik" : "ikon_kalkan", m("map.events"), () => this.etkinlikler(), etkinlikHazir()]] : []),
+        ...(M("mini_ors_arka") && bekciAcik() ? [[M("ikon_etkinlik") ? "ikon_etkinlik" : "ikon_kalkan", m("map.events"), () => this.etkinlikler(), etkinlikHazir()]] : []),
         ["ikon_disli", m("map.settings"), () => this.settings()],
       ],
       t = this.add.graphics().setDepth(60);
@@ -20983,7 +20986,8 @@ class _s extends Phaser.Scene {
   }
   // Etkinlikler: iki sekme. Seferler (günlük, haftalık, akın: gerçek savaşlar) ve Talimler (üç mini oyun)
   etkinlikler(sekme) {
-    sekme = sekme ?? this.etkSekme ?? "sefer";
+    // yeni oyuncuda önce Vorgath: seferlerin çoğu henüz kilitli
+    sekme = sekme ?? this.etkSekme ?? ((P().bestStars[4] ?? 0) > 0 ? "sefer" : "bekci");
     this.etkSekme = sekme;
     this.openModal(() => {
       let PW = 1740,
@@ -21015,7 +21019,7 @@ class _s extends Phaser.Scene {
         t.add(cer);
         this.textures.exists("bk_afis") ? kur() : sayfaIste(this, ["bk_afis"], kur);
         t.add(sigdir(this.add.text(0, PH / 2 - 216, m(ac ? "bk.odul" : "bk.kilit"), z(32, "#e9e1cc", "800")).setOrigin(0.5), AW - 40));
-        ac && t.add(sigdir(this.add.text(-AW / 2 + 20, PH / 2 - 118, m("bk.sev", { n: bekciKayit().sev }) + "   ·   " + m("bk.hak", { n: hk }) + (bekciKayit().rekor ? "\n" + m("bk.rekor", { n: sayiYaz(bekciKayit().rekor) }) : ""), { ...z(34, "#ffcf7a", "900"), lineSpacing: 6 }).setOrigin(0, 0.5), 900));
+        ac && t.add(sigdir(this.add.text(-AW / 2 + 20, PH / 2 - 118, m("bk.sev", { n: bekciKayit().sev }) + "   ·   " + m("bk.hak", { n: hk }) + (bekciKayit().bugun ? "\n" + m("bk.bugun", { n: sayiYaz(bekciKayit().bugun) }) : ""), { ...z(34, "#ffcf7a", "900"), lineSpacing: 6 }).setOrigin(0, 0.5), 900));
         t.add(F(this, 420, PH / 2 - 112, 400, 92, m(!ac ? "etk.kilit" : hk ? "bk.basla" : "bk.yarin"), () => (ac && hk ? (V("ui_tik"), this.closeModal(), this.scene.start("Bekci")) : this.toast(m(ac ? "bk.yarin" : "bk.kilit"))), ac && hk ? "gold" : "stone", { size: 34 }));
         return [t, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 30), () => this.closeModal())];
       }
