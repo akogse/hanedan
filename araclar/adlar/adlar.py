@@ -34,7 +34,7 @@ T={
 'gan.t.dagCekici':('Dağ Deviren Çekiç','Mountainfeller'),'gan.t.orsKiran':('Ulu Örs Kıran','Great Anvilbreaker'),'gan.t.sarsintiTokmagi':('Yer Titreten Tokmak','Earthshaker Maul'),
 'gan.t.demirciOnlugu':('Ata Demirci Önlüğü','Forgefather’s Apron'),'gan.t.dagZirhi':('Dağın Kalbi Zırhı','Mail of the Mountain’s Heart'),'gan.t.runluZirh':('Kadim Rün Zırhı','Elder Rune Mail'),
 'gan.t.orsTilsimi':('Ata Örsü Tılsımı','Charm of the First Anvil'),'gan.t.korTasi':('Sönmeyen Kor','Undying Ember'),'gan.t.sakalHalkasi':('Klan Beyi Halkası','Clanlord’s Ring'),
-'relic.kuzgun_tuyu':('Fırtına Kuzgununun Tüyü','Stormraven Feather'),'relic.haydut_muhru':('Yüzbaşının Kanlı Mührü','Captain’s Bloody Signet'),
+'relic.kuzgun_tuyu':('Fırtına Kuzgununun Tüyü','Stormraven Feather'),'relic.haydut_muhru':('Yüzbaşının Kızıl Mührü','Captain’s Crimson Signet'),
 'tac.okcu':('Şahin Gözler','Hawk Eyes'),'tac.kisla':('Demir Disiplin','Iron Discipline'),'tac.simya':('Kara Simya','Dark Alchemy'),'tac.kahraman':('Destan Kanı','Blood of Legends'),
 'tac.kale':('Yıkılmaz Surlar','Undying Walls'),'tac.buyu':('Kadim Bilgelik','Elder Wisdom'),'tac.balista':('Titan Ustaları','Titan Masters'),'tac.kartal':('Gök Kartalları','Sky Eagles'),'tac.run':('Kadim Rünler','Ancient Runes'),
 'stage.2':('Küllerin Değirmeni','Mill of Ashes'),'stage.13':('Kırılmaz Kalkanlar','Unbroken Shields'),

@@ -4,8 +4,8 @@
 // Oyuncu adı serbest yazı değildir: iki sözcükten kurulur (uygunsuz ad ve denetim derdi olmaz), herkes kendi dilinde görür.
 var LIG_KISI = 50,
   LIG_ADLAR = {
-    tr: [["Demir", "Kara", "Kızıl", "Altın", "Gümüş", "Yalnız", "Kanlı", "Buzul", "Fırtına", "Gölge", "Kadim", "Asi", "Şafak", "Gece", "Alev", "Taş", "Vahşi", "Kutsal", "Ebedi", "Suskun", "Yiğit", "Lanetli", "Çelik", "Kuzey"], ["Kurt", "Şahin", "Aslan", "Ejder", "Kuzgun", "Kılıç", "Kalkan", "Pençe", "Balta", "Kartal", "Ayı", "Boğa", "Mızrak", "Taç", "Avcı", "Muhafız", "Şövalye", "Yılan", "Panter", "Çekiç", "Bekçi", "Reis", "Sancak", "Yıldız"]],
-    en: [["Iron", "Black", "Crimson", "Golden", "Silver", "Lone", "Bloody", "Glacier", "Storm", "Shadow", "Ancient", "Rebel", "Dawn", "Night", "Flame", "Stone", "Savage", "Holy", "Eternal", "Silent", "Valiant", "Cursed", "Steel", "Northern"], ["Wolf", "Falcon", "Lion", "Dragon", "Raven", "Sword", "Shield", "Claw", "Axe", "Eagle", "Bear", "Bull", "Spear", "Crown", "Hunter", "Guardian", "Knight", "Serpent", "Panther", "Hammer", "Warden", "Chief", "Banner", "Star"]],
+    tr: [["Demir", "Kara", "Kızıl", "Altın", "Gümüş", "Yalnız", "Amansız", "Buzul", "Fırtına", "Gölge", "Kadim", "Asi", "Şafak", "Gece", "Alev", "Taş", "Vahşi", "Kutsal", "Ebedi", "Suskun", "Yiğit", "Lanetli", "Çelik", "Kuzey"], ["Kurt", "Şahin", "Aslan", "Ejder", "Kuzgun", "Kılıç", "Kalkan", "Pençe", "Balta", "Kartal", "Ayı", "Boğa", "Mızrak", "Taç", "Avcı", "Muhafız", "Şövalye", "Yılan", "Panter", "Çekiç", "Bekçi", "Reis", "Sancak", "Yıldız"]],
+    en: [["Iron", "Black", "Crimson", "Golden", "Silver", "Lone", "Relentless", "Glacier", "Storm", "Shadow", "Ancient", "Rebel", "Dawn", "Night", "Flame", "Stone", "Savage", "Holy", "Eternal", "Silent", "Valiant", "Cursed", "Steel", "Northern"], ["Wolf", "Falcon", "Lion", "Dragon", "Raven", "Sword", "Shield", "Claw", "Axe", "Eagle", "Bear", "Bull", "Spear", "Crown", "Hunter", "Guardian", "Knight", "Serpent", "Panther", "Hammer", "Warden", "Chief", "Banner", "Star"]],
   },
   // günlük sıra ödülü: [son sıra, elmas, örs taşı]
   LIG_ODUL = [[1, 60, "kral"], [3, 40, "kral"], [10, 20, "usta"], [25, 10, "cirak"], [50, 0, null]],
