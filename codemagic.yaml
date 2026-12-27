@@ -24,8 +24,8 @@ workflows:
         # "1": Apple Developer'da com.dynastysiege icin "Sign in with Apple" acilip profil YENIDEN cekildikten sonra. Once acilirsa imzalama durur.
         APPLE_GIRIS: "0"
         # lig, ittifak, bulut kayit (gizli degil: Firebase web kimligi uygulamanin icinde zaten gorunur)
-        HK_FB_PROJE: ""
-        HK_FB_ANAHTAR: ""
+        # HK_FB_ANAHTAR "sentry" degisken grubundan gelir (burada yazilirsa grubu ezer)
+        HK_FB_PROJE: hanedan-kusatmasi
       node: 22
       xcode: 27.2
       cocoapods: default
@@ -148,6 +148,7 @@ workflows:
         - sentry
       vars:
         ADMOB_APP_ID: ca-app-pub-3940256099942544~3347511713
+        HK_FB_PROJE: hanedan-kusatmasi
       node: 22
       java: 21
     scripts:
