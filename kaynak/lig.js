@@ -310,7 +310,7 @@ function ligCiz(sc, t, v, PW, PH) {
     yz(CX, UST + 76, G(m("lig.rakipBas")), { ...z(30, "#f4dc90", "900") }, 0.5, 400);
     if (v.rakip) {
       let on = ben.p > v.rakip.p;
-      [[ben, -115, m("lig.sen")], [v.rakip, 115, ligAd(v.rakip)]].forEach(([x, dx, ad]) => {
+      [[ben, -106, m("lig.sen")], [v.rakip, 106, ligAd(v.rakip)]].forEach(([x, dx, ad]) => {
         ic.add(Ae(sc, CX + dx, UST + 168, 50, "kahraman_" + x.h + "_portre", he[x.h]?.color ?? 5260872));
         if (M("brf_kahraman_yuva")) {
           let f = sc.add.image(CX + dx, UST + 168, "brf_kahraman_yuva");

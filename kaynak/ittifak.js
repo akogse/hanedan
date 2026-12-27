@@ -334,22 +334,23 @@ function ittifakSayfa(sc, t, PW, PH) {
               let q = sc.add.image(0, 0, "itt_savas"),
                 gn = PW - 176,
                 ol = gn / q.width,
-                ky = q.height * 0.27,
-                kh = 236 / ol;
-              (q.setScale(ol).setCrop(0, ky, q.width, kh).setY(RY + 20 + (q.height / 2 - ky - kh / 2) * ol).setTint(10526892), yer.add(q));
+                ky = q.height * 0.3,
+                kh = 196 / ol;
+              (q.setScale(ol).setCrop(0, ky, q.width, kh).setY(RY + 18 + (q.height / 2 - ky - kh / 2) * ol).setTint(9211020), yer.add(q));
             };
           (ic.add(yer), sayfaIste(sc, ["itt_savas"], koy));
         }
         ic.add(ittArma(sc, -PW / 2 + 190, RY + 4, v.d.c, 66));
         ic.add(v.r ? ittArma(sc, PW / 2 - 190, RY + 4, v.r.c, 66) : wt(sc.add.image(PW / 2 - 190, RY + 4, "ikon_kalkan").setTint(9079434), 116));
-        yz(-PW / 2 + 280, RY - 34, ittAd(v.d), z(38, "#9fd0ff", "900"), 0, 400);
-        yz(PW / 2 - 280, RY - 34, v.r ? ittAd(v.r) : m("itt.parali"), z(38, "#ff9a8a", "900"), 1, 400);
-        yz(-PW / 2 + 280, RY + 18, sayiYaz(v.biz), z(50, "#ffe39a", "900"), 0);
-        yz(PW / 2 - 280, RY + 18, sayiYaz(v.onlar), z(50, "#ffe39a", "900"), 1);
-        yz(0, RY - 30, m("itt.kalan", { t: sureYaz(ittKalanDk()) }), z(27, "#d9d0b8", "800"), 0.5, 380);
+        let kn = (st) => ({ ...st, stroke: "#0a0912", strokeThickness: 6 });
+        yz(-PW / 2 + 280, RY - 34, ittAd(v.d), kn(z(38, "#9fd0ff", "900")), 0, 400);
+        yz(PW / 2 - 280, RY - 34, v.r ? ittAd(v.r) : m("itt.parali"), kn(z(38, "#ff9a8a", "900")), 1, 400);
+        yz(-PW / 2 + 280, RY + 18, sayiYaz(v.biz), kn(z(50, "#ffe39a", "900")), 0);
+        yz(PW / 2 - 280, RY + 18, sayiYaz(v.onlar), kn(z(50, "#ffe39a", "900")), 1);
+        yz(0, RY - 30, m("itt.kalan", { t: sureYaz(ittKalanDk()) }), kn(z(27, "#d9d0b8", "800")), 0.5, 380);
         let g = sc.add.graphics();
         (g.fillStyle(12858429, 1), g.fillRoundedRect(-GN / 2, RY + 66, GN, 26, 13), g.fillStyle(3831023, 1), g.fillRoundedRect(-GN / 2, RY + 66, GN * oran, 26, { tl: 13, bl: 13, tr: 0, br: 0 }), g.lineStyle(4, 13081150, 1), g.strokeRoundedRect(-GN / 2, RY + 66, GN, 26, 13), ic.add(g));
-        yz(0, RY + 22, m(v.biz > v.onlar ? "itt.onde" : v.biz === v.onlar ? "itt.esit" : "itt.geride", { n: sayiYaz(Math.abs(v.biz - v.onlar)) }), z(30, v.biz >= v.onlar ? "#a8e08a" : "#ffb29a", "900"), 0.5, 420);
+        yz(0, RY + 22, m(v.biz > v.onlar ? "itt.onde" : v.biz === v.onlar ? "itt.esit" : "itt.geride", { n: sayiYaz(Math.abs(v.biz - v.onlar)) }), kn(z(30, v.biz >= v.onlar ? "#a8e08a" : "#ffb29a", "900")), 0.5, 420);
         // sol: üyeler ve emekleri
         let SX = -PW / 2 + 110,
           LW = 830,
@@ -394,11 +395,11 @@ function ittifakSayfa(sc, t, PW, PH) {
         let o = ITT_ODUL.galip;
         [["ikon_hazine", "+" + sayiYaz(hzOdul(o.hz))], ["ikon_elmas", "+" + o.elmas], ["tas_" + o.tas, "+1"]].forEach(([ik, s], i) => {
           let sn = M("itt_sandik"),
-            x = sn ? CX + 78 + (i - 1) * 178 : CX + (i - 1) * 190;
-          i || !sn || ic.add(wt(sc.add.image(CX - DW / 2 + 66, oy + 72, "itt_sandik"), 116));
+            x = sn ? CX + [-128, 84, 250][i] : CX + (i - 1) * 190;
+          i || !sn || ic.add(wt(sc.add.image(CX - DW / 2 + 62, oy + 66, "itt_sandik"), 98));
           (ic.add(wt(C(sc, x - 44, oy + 66, ik, 1).setOrigin(0.5), 64)), yz(x, oy + 66, s, z(31, "#ffd27a", "900"), 0));
         });
-        yz(CX, oy + 124, m("itt.yildiz"), z(25, "#cfc6ae", "800"), 0.5, DW);
+        yz(CX, oy + 132, m("itt.yildiz"), z(25, "#cfc6ae", "800"), 0.5, DW);
       };
     // kendi satırının olduğu sayfa açılır
     sayfa = Math.floor(l.findIndex((x) => x.uid === v.ben) / KOL);

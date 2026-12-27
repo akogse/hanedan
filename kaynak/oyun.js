@@ -17972,17 +17972,17 @@ class _s extends Phaser.Scene {
       // sağ sütundaki levhalar (haberci, günün savaşı, sonsuz): dinlenen haritada bölüm düğümü bunların altında kalmaz (dar ekranda, katlanır telefonda belirgin)
       sx0 = at - Be - SUTUN_X - sutunSig() * SUTUN_K * 0.5,
       sut = [0, 1, 2].map((i) => sutunY(i) - 104 * SUTUN_K),
-      // sol üstteki düello, lig ve ittifak düğmeleri de düğüm örtmez
+      // sol alttaki düello, lig ve ittifak düğmeleri de düğüm örtmez
       rk = this.rekabetYer,
       ortulu = (q, c) => q.x - c + hw > sx0 && q.x - c - mr < at && sut.some((y) => q.y + mr * 1.5 > y && q.y - mr < y + 262),
       // önce madalyon (ağırlık 10), sonra yıldız şeridi kesilmesin; sıkışık bölgede ikisi birden olmuyorsa madalyon tam kalır
-      kesik = (c) => xs.reduce((n, q) => n + (q.x - c - mr < 0 && q.x - c + mr > 0 ? 10 : 0) + (q.x - c - hw < 0 && q.x - c + hw > 0 ? 1 : 0) + (ortulu(q, c) ? 4 : 0) + (rk && q.x - c - mr < rk.x && q.x - c + mr > 0 && q.y - mr < rk.y ? 5 : 0), kilitYari(c)),
+      kesik = (c) => xs.reduce((n, q) => n + (q.x - c - mr < 0 && q.x - c + mr > 0 ? 10 : 0) + (q.x - c - hw < 0 && q.x - c + hw > 0 ? 1 : 0) + (ortulu(q, c) ? 4 : 0) + (rk && q.x - c - mr < rk.x && q.x - c + mr > 0 && q.y + mr * 1.5 > rk.y0 && q.y - mr < rk.y ? 5 : 0), kilitYari(c)),
       // 3. çağ kilidi: yarısı levhanın altında durmaz, ya bütün görünür ya ekranın dışındadır
       kx = (ys - 150) * k - Ke,
       kl = 175 * k,
       kilitYari = (c) => (kx - c + kl > sx0 && kx - c - kl < at ? 3 : 0),
       aday = [sc, kx + kl - sx0 + 6, kx - kl - at - 4];
-    if (rk) for (let { x, y } of xs) y - mr < rk.y && aday.push(x - mr - rk.x - 6);
+    if (rk) for (let { x, y } of xs) y + mr * 1.5 > rk.y0 && y - mr < rk.y && aday.push(x - mr - rk.x - 6);
     for (let { x } of xs) aday.push(x - hw - sol, x + hw + 4, x - mr - 8, x + mr + 4, x + hw - sx0 + 6); // kesik düğümü tam göster ya da tam sakla
     let en = sc,
       ek = kesik(sc);
@@ -19220,26 +19220,26 @@ class _s extends Phaser.Scene {
     }),
       c.add(zn));
   }
-  // oyuncular arası savaşın üç kapısı: krallık plakasının altında, haritadan tek dokunuşla
+  // oyuncular arası savaşın üç kapısı: alt düğmelerin hemen üstünde (haritanın bu kuşağında bölüm düğümü yok)
   drawRekabet() {
     this.rekabetYer = null;
     if (!bekciAcik() || !M("rek_duello")) return;
     let l = [["duello", () => this.etkinlikler("duello"), duelloHak()], ...(Lig.acik() ? [["lig", () => ligPanel(this), 0], ["ittifak", () => this.etkinlikler("ittifak"), Ittifak.kay().id ? 0 : 1]] : [])],
-      R = 148,
-      ara = 164,
-      x0 = Be + 100,
-      y = 286;
+      R = 138,
+      ara = 150,
+      x0 = Be + 92,
+      y = w - 206;
     l.forEach(([k, f, n], i) => {
       let c = this.add.container(x0 + i * ara, y).setDepth(61);
-      // ad, düğmenin alt süsüne oturan levhada: haritanın üstünde boşta yazı durmaz
-      let ad = this.add.text(0, 82, m("rek." + k), z(28, "#ffe6a8", "900")).setOrigin(0.5);
-      sigdir(ad, 124);
-      c.add([wt(this.add.image(0, 0, "rek_" + k), R), this.add.nineslice(0, 82, "z_fiyat_plakasi", void 0, 158, 48, 40, 40, 20, 20), ad]);
+      // ad, düğmenin alt süsüne biner; kalın koyu kenar haritadan ayırır
+      let ad = this.add.text(0, 58, m("rek." + k), { ...z(32, "#ffe6a8", "900"), stroke: "#0a0912", strokeThickness: 9 }).setOrigin(0.5);
+      sigdir(ad, 144);
+      c.add([wt(this.add.image(0, 0, "rek_" + k), R), ad]);
       n && c.add(bildirimMuhru(this, 52, -48, 22, n));
-      let zn = this.add.zone(0, 14, ara, R + 40).setInteractive({ useHandCursor: !0 });
+      let zn = this.add.zone(0, 8, ara, R + 30).setInteractive({ useHandCursor: !0 });
       (zn.on("pointerup", () => this.modal.length || this.drag?.moved || (V("ui_tik"), f())), c.add(zn));
     });
-    this.rekabetYer = { x: x0 + (l.length - 1) * ara + 84, y: y + 110 };
+    this.rekabetYer = { x: x0 + (l.length - 1) * ara + 84, y0: y - 60, y: y + 90 };
   }
   drawSonsuz() {
     let acik = sonsuzAcik(),
