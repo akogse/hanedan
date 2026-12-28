@@ -4565,8 +4565,18 @@ const YAZI_ASIL = {};
 // 28 Ara: parşömendeki her yazı aynı kalemden çıkar (mürekkep rengi = parşömen): el yazması tipi, düz ağırlık. Küçük gözlü olduğu için boyu PARSOMEN_BOY kadar büyür.
 const PARSOMEN = "'Parsomen', 'Crimson Text', serif",
   PARSOMEN_BOY = 1.12;
-function parsomenStil(st) {
-  if (st.marka || rolBul(st.color) !== "murekkep") return st; // marka: Apple / Google düğmesi kendi yazı tipiyle kalır
+// 28 Ara (kullanıcı seçimi): koyu zemindeki krem ve renkli bütün yazılar Texturina; kalın altın harflerin yanında dengeli, küçük boyda okunur. Crimson'dan geniş olduğu için boyu GOVDE_BOY.
+const GOVDE = "'Govde', 'Crimson Text', serif",
+  GOVDE_BOY = 0.92;
+function parsomenStil(st, metin) {
+  if (st.marka) return st; // Apple / Google düğmesi kendi yazı tipiyle kalır
+  let rol = rolBul(st.color);
+  // altın renkte yalnız cümleler ve italik unvanlar; kısa altın yazı dökme harfle çizilir (harfMi)
+  if (rol === "govde" || rol === "renkli" || (rol === "altin" && (String(metin ?? "").length > HARF_COK || /italic/.test(st.fontStyle ?? "")))) {
+    let fs = parseFloat(st.fontSize);
+    return { ...st, fontFamily: GOVDE, fontStyle: "600", fontSize: fs * GOVDE_BOY + "px", lineSpacing: (st.lineSpacing ?? 0) + fs * 0.07 };
+  }
+  if (rol !== "murekkep") return st;
   return { ...st, fontFamily: PARSOMEN, fontStyle: "400", fontSize: parseFloat(st.fontSize) * PARSOMEN_BOY + "px" };
 }
 // kontur: parşömende yok; diğerlerinde yalnız istenmişse, ince ve sıcak koyu (her yerde kalın siyah çerçeve yok)
@@ -4600,7 +4610,7 @@ function Bs() {
     fz = P_.setFontSize;
   for (let ad of ["setColor", "setStroke", "setShadow", "setFill"]) YAZI_ASIL[ad] = P_[ad];
   P_.setFontSize = function (px) {
-    return fz.call(this, okunur(px) + "px");
+    return fz.call(this, okunur(px) * (this.style.fontFamily === GOVDE ? GOVDE_BOY : 1) + "px"); // sonradan boy değişince de yeni tip büyümesin
   };
   P_.setColor = function (renk) {
     this.__ozelDolgu = !1;
@@ -4622,7 +4632,7 @@ function Bs() {
     return this.__rol ? YAZI_ASIL.setShadow.call(this, ...ROL_GOLGE[this.__rol], false, true) : YAZI_ASIL.setShadow.call(this, x, y, renk, bulanik, k, d);
   };
   e.text = function (...s) {
-    s[3] = parsomenStil(okunurStil(s[3]));
+    s[3] = parsomenStil(okunurStil(s[3]), Array.isArray(s[2]) ? s[2].join("\n") : s[2]);
     let a = t.apply(this, s);
     a.setResolution(Math.min(3, q * 1.25));
     return yaziRol(a, typeof a.style.color === "string" ? a.style.color : null);
@@ -12657,6 +12667,7 @@ async function Ua() {
     "700 30px 'Crimson Text'",
     "600 30px 'Crimson Text'",
     "400 30px 'Parsomen'",
+    "600 30px 'Govde'",
   ].map((s) => e.load(s, "ĞğŞşİıÇçÖöÜü1").catch(() => null));
   await Promise.race([Promise.all([...t, rk]), new Promise((s) => setTimeout(s, 2500))]);
 }
@@ -21239,7 +21250,7 @@ class _s extends Phaser.Scene {
               ac = this.add.text(tx, UST + 46, m("feat." + k + ".d"), { ...z(39, acik ? "#e2dac6" : "#c3bba6", "700"), lineSpacing: -6, wordWrap: { width: TW, useAdvancedWrap: !0 } }).setOrigin(0, 0);
             // açıklama ilerleme satırına inmez
             if (ac.getWrappedText().length > 2) ac.setFontSize(32);
-            if (ac.height > ALT - 22 - ac.y) ac.setScale((ALT - 22 - ac.y) / ac.height);
+            if (ac.height > ALT - 26 - ac.y) ac.setScale((ALT - 26 - ac.y) / ac.height);
             // ilerleme çubuğu olmayan kartta başlık + açıklama kartın dikey ortasına alınır (üste yığılmasın)
             if (acik || !ilerle) {
               let kay = Math.max(0, (cy + RH / 2 - 30 - (ac.y + ac.displayHeight) - (bt0.y - (cy - RH / 2 + 30))) / 2);
@@ -21250,11 +21261,9 @@ class _s extends Phaser.Scene {
             if (acik) ic.add(muhur(this, cx + CW / 2 - 34, cy - RH / 2 + 32, 18));
             else if (ilerle) {
               let [a, b] = ilerle(),
-                sayi = this.add.text(tx + TW - 10, ALT - 4, Math.min(a, b).toLocaleString(Ue()) + " / " + b.toLocaleString(Ue()), z(39, "#c9c2ae", "800")).setOrigin(1, 0.5),
-                bw = TW - 10,
-                g = this.add.graphics(),
-                by = ALT - 42;
-              (g.destroy(), ic.add([...gorselCubuk(this, tx, by + 6, bw, 60, a / b), sayi]));
+                sayi = this.add.text(tx + TW - 10, ALT, Math.min(a, b).toLocaleString(Ue()) + " / " + b.toLocaleString(Ue()), z(39, "#c9c2ae", "800")).setOrigin(1, 0.5),
+                bw = TW - 26 - sayi.width; // çubuk ile sayı aynı satırda: açıklamaya üç satır yer kalır
+              ic.add([...gorselCubuk(this, tx, ALT, bw, 60, a / b), sayi]);
             }
           });
         };

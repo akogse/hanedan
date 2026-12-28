@@ -55,6 +55,10 @@
 >
 > **Basis Universal transcoder** — Copyright Binomial LLC. Apache License 2.0 (https://github.com/BinomialLLC/basis_universal).
 >
+> **Texturina** — Copyright 2020 The Texturina Project Authors (https://github.com/Omnibus-Type/Texturina). SIL Open Font License 1.1.
+>
+> **Fondamento** — Copyright (c) 2011 Brian J. Bonislawsky DBA Astigmatic. **MedievalSharp** — Copyright (c) 2011 wmk69. İkisi de SIL Open Font License 1.1 (oyunda aile adı "Parsomen").
+>
 > **Google "G" simgesi** — Google'ın FirebaseUI-Android deposundan (Apache License 2.0), değiştirilmeden; yalnız "Google ile Giriş Yap" düğmesinde. Google markasıdır.
 >
 > **Capacitor** — Copyright Ionic / Capacitor contributors. MIT License. **@capacitor-community/admob**, **@capacitor-community/in-app-review**, **cordova-plugin-purchase** (+ storekit2): ilgili paket yazarları, MIT License.

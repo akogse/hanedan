@@ -164,3 +164,4 @@
 - 28 Dec 19:15 Giris dugmesi: isik cercevesi begenilmedi; dugme_ana zambakli altin cercevesi icinde, Google resmi KOYU tema, Apple beyaz. Kural: gorsel sunmadan once buyutup kendim onaylayacagim. 3. CAG KAPANISI onaylandi: 32 bitince ve dunya haritasinda "3. Cag yakinda" hissi.
 - 28 Dec 20:00 3. CAG KAPANISI yapildi: cagKapanisi/kapiyaYaklas (oyun.js), cag3_kapi.webp (son_sahne kirpigi), haritada 32 bitince kilit yerine kapi; dokununca sahne yeniden oynar. Gercek akista 32 kazanilarak denendi. Seslendirme yok (istenirse 3 cumle).
 - Zorluk 52330439574: 22 12/20, 25 9/20 (can 1.85->1.72), 19 ve 23 orta oyuncuya kolay kalan tarafta; kullanici istegiyle YUKSELTILMEDI.
+- 28 Dec 21:00 YAZI TIPI (kullanici 1 Fondamento ve 7 Texturina'yi isaretledi, "hangisi uyumlu ise"): koyu zemindeki krem/renkli yazilar ve altin cumleler = Texturina ('Govde', 600, GOVDE_BOY 0.92, duz rakam); parsomen = Fondamento; kisa altin = dokme harf. Basarim karti: cubuk ile sayi ayni satirda.
