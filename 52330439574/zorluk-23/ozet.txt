@@ -1,0 +1,6 @@
+== bolum 23 harita_stage11_donus surum 5cab90c taban 910 carpan 1.0 bant 6-12/20 ek {}
+bolum 23 orta {} gecen 14/20 bas_altin 1080 dalga 11,2,11,7,11,11,11,11,11,11,11,11,11,11,11,10,4,4,3,11
+bolum 23 orta {"harita_stage11_donus":{"can":1.456}} gecen 6/20 bas_altin 1080 dalga 11,2,11,7,11,2,11,8,11,11,11,4,2,3,11,8,3,2,3,3
+bolum 23 usta {"harita_stage11_donus":{"can":1.456}} gecen 3/3 bas_altin 1230 dalga 11,11,11
+bolum 23 SONUC can 1.456 eski 1.12 orta 6/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI

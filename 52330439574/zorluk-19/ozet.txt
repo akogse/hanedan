@@ -1,0 +1,6 @@
+== bolum 19 harita_stage9_donus surum 5cab90c taban 870 carpan 1.0 bant 10-16/20 ek {}
+bolum 19 orta {} gecen 18/20 bas_altin 1165 dalga 10,10,10,10,10,10,6,10,10,10,10,10,10,10,10,2,10,10,10,10
+bolum 19 orta {"harita_stage9_donus":{"can":2.015}} gecen 11/20 bas_altin 1165 dalga 4,10,4,10,10,10,4,5,10,10,4,10,10,4,10,2,4,10,5,10
+bolum 19 usta {"harita_stage9_donus":{"can":2.015}} gecen 3/3 bas_altin 1390 dalga 10,10,10
+bolum 19 SONUC can 2.015 eski 1.55 orta 11/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI
