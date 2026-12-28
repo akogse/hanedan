@@ -14893,7 +14893,7 @@ var TABLO = {
     ankraj: b(1958, 633),
   },
   harita_stage2_tam: {
-    yan: { x: 1840, y: 596, g: 980, ton: 0xf4dcc4, gecis: { img: "gecis_stage2_tam", x: 1838.1, y: 575.3, w: 899.8, h: 213.7 } },
+    yan: { x: 1840, y: 596, g: 980, ton: 0xf4dcc4, gecis: { img: "gecis_stage2_tam", x: 1838.1, y: 575.4, w: 899.8, h: 213.7 } },
     img: "tablo_stage2_tam_f", // N347: plakasiz + avlusuz boyama (paket11c1-gelen 1ef77673)
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
@@ -14938,7 +14938,7 @@ var TABLO = {
     avlu: { dx: 13, dy: -156, ankraj: { x: 2130.8, y: 726.8 }, kale: 514, kaleMin: 543, kaleMax: 645, kaleG: 645, kaleGSabit: 860, kapi: { x: 2121.4, y: 768 }, yol: [{ x: 1990.1, y: 918 }], poli: [[1990.1, 449.2], [2243.2, 355.5], [2592, 289.9], [2592, 702.4], [2308.9, 702.4], [2215.1, 664.9], [2055.8, 618]], onsur: { img: "tablo_stage3_tam_onsur", x: 1853.2, y: 584.2, w: 738.8, h: 316.9 } },
     kaleTint: 0xf7fff9,
     kaide: { acik: 1, tint: 0xc4bca8 },
-    takim: { acik: 1, x: 1894, y: 764, g: 840, ust: 1, eski: [], kahraman: { x: 1774, y: 794 } },
+    takim: { acik: 1, x: 1855, y: 764, g: 840, ust: 1, eski: [], kahraman: { x: 1774, y: 794 } },
     seritYok: true,
     paths: [[b(-312, 7), b(-296, 25), b(-277, 39), b(-256, 50), b(-233, 57), b(-210, 63), b(-186, 69), b(-163, 74), b(-139, 79), b(-116, 84), b(-92, 88), b(-69, 92), b(-45, 94), b(-21, 96), b(3, 96), b(27, 94), b(51, 91), b(75, 86), b(98, 84), b(122, 82), b(146, 83), b(170, 85), b(194, 86), b(218, 88), b(242, 90), b(266, 91), b(290, 92), b(314, 93), b(338, 94), b(362, 95), b(386, 95), b(410, 95), b(434, 95), b(458, 95), b(482, 95), b(506, 96), b(530, 97), b(554, 98), b(578, 100), b(602, 102), b(626, 104), b(650, 106), b(674, 108), b(698, 109), b(722, 110), b(746, 110), b(770, 109), b(794, 107), b(818, 104), b(841, 101), b(865, 99), b(889, 98), b(913, 100), b(937, 103), b(961, 107), b(984, 113), b(1006, 121), b(1029, 130), b(1051, 138), b(1074, 147), b(1095, 157), b(1115, 171), b(1132, 188), b(1145, 208), b(1154, 230), b(1159, 254), b(1159, 278), b(1155, 302), b(1146, 324), b(1133, 344), b(1117, 362), b(1100, 379), b(1083, 396), b(1064, 411), b(1044, 424), b(1023, 435), b(1000, 443), b(978, 451), b(954, 457), b(931, 461), b(907, 463), b(883, 465), b(859, 466), b(835, 467), b(811, 468), b(787, 471), b(763, 472), b(739, 473), b(715, 473), b(691, 475), b(667, 477), b(643, 478), b(619, 480), b(595, 483), b(572, 486), b(548, 487), b(524, 488), b(500, 488), b(476, 487), b(452, 486), b(428, 485), b(404, 485), b(380, 486), b(356, 490), b(332, 494), b(308, 496), b(285, 499), b(261, 503), b(237, 507), b(214, 514), b(192, 523), b(171, 534), b(151, 547), b(131, 561), b(112, 576), b(95, 592), b(77, 609), b(61, 626), b(47, 646), b(36, 667), b(29, 690), b(27, 714), b(26, 738), b(28, 762), b(32, 786), b(41, 808), b(53, 829), b(67, 848), b(83, 866), b(100, 883), b(118, 899), b(137, 914), b(156, 928), b(177, 940), b(198, 952), b(220, 962), b(242, 972), b(264, 981), b(287, 988), b(310, 995), b(333, 1001), b(356, 1008), b(379, 1014), b(403, 1018), b(427, 1021), b(451, 1023), b(474, 1027), b(498, 1029), b(522, 1031), b(546, 1031), b(570, 1029), b(594, 1025), b(618, 1022), b(642, 1020), b(666, 1020), b(689, 1021), b(713, 1023), b(737, 1025), b(761, 1025), b(785, 1024), b(809, 1023), b(833, 1019), b(857, 1017), b(881, 1016), b(905, 1014), b(929, 1014), b(953, 1013), b(977, 1012), b(1001, 1010), b(1025, 1010), b(1049, 1009), b(1073, 1008), b(1097, 1006), b(1121, 1006), b(1145, 1005), b(1169, 1004), b(1193, 1001), b(1217, 1000), b(1241, 999), b(1265, 998), b(1289, 999), b(1313, 1000), b(1337, 1000), b(1361, 1001), b(1385, 1000), b(1409, 999), b(1432, 996), b(1456, 994), b(1480, 992), b(1504, 988), b(1528, 985), b(1552, 985), b(1575, 989), b(1599, 993), b(1623, 995), b(1647, 995), b(1671, 992), b(1695, 988), b(1718, 984), b(1742, 982), b(1766, 980), b(1790, 978), b(1808, 963), b(1819, 942), b(1836, 925), b(1852, 907), b(1865, 887), b(1872, 864), b(1873, 840), b(1869, 816), b(1875, 793), b(1887, 772), b(1904, 756)]],
     alan: [-150, 1053],
@@ -14949,7 +14949,7 @@ var TABLO = {
     kale: 440,
   },
   harita_stage4_tam: {
-    yan: { x: 1932, y: 574, g: 950, ton: 0xffffff, gecis: { img: "gecis_stage4_tam", x: 1930, y: 554, w: 873.6, h: 206.2 } },
+    yan: { x: 1932, y: 574, g: 950, ton: 0xffffff, gecis: { img: "gecis_stage4_tam", x: 1930.0, y: 553.8, w: 873.6, h: 206.2 } },
     can: 0.98,
     img: "tablo_stage4_tam_f", // N347: plakasiz + avlusuz boyama (paket11c1-gelen 1ef77673)
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
@@ -14976,7 +14976,7 @@ var TABLO = {
     kale: 440,
   },
   harita_stage5_tam: {
-    yan: { x: 800, y: 972, g: 850, ton: 0xe8d4be, gecis: { img: "gecis_stage5_tam", x: 798.6, y: 953.5, w: 783.6, h: 187.5 } },
+    yan: { x: 800, y: 972, g: 850, ton: 0xe8d4be, gecis: { img: "gecis_stage5_tam", x: 798.6, y: 954.0, w: 783.6, h: 183.7 } },
     img: "tablo_stage5_tam_e",
     can: 1.3,
     kaleHava: null,
@@ -15245,7 +15245,7 @@ var TABLO = {
     ankraj: b(1880, 640),
   },
   harita_stage11_tam: {
-    yan: { x: 1850, y: 692, g: 900, ton: 0xe2fff4, gecis: { img: "gecis_stage11_tam", x: 1848.8, y: 672.2, w: 828.5, h: 196.4 } },
+    yan: { x: 1850, y: 672, g: 900, ton: 0xe2fff4, gecis: { img: "gecis_stage11_tam", x: 1848.8, y: 651.8, w: 828.5, h: 196.4 } },
     kaide: { acik: 1, tint: 0x86a098 },
     img: "tablo_stage11_tam_g",
     can: 2.856, // N388: yuvasiz resim (n388 paketi)
@@ -15395,7 +15395,7 @@ var TABLO = {
     // N328: avlu takimi (?avlutakim=1): zemin = buyuk avlu yamasindan onceki kendi resmi (3775518d); surun onundeki savas sancagi ayri parca
   },
   harita_stage11_donus: {
-    yan: { x: 1200, y: 725, g: 1075, ton: 0xffffff, gecis: { img: "gecis_stage11_donus", x: 1197.8, y: 703.8, w: 990, h: 231 } },
+    yan: { x: 1200, y: 749, g: 1075, ton: 0xffffff, gecis: { img: "gecis_stage11_donus", x: 1197.8, y: 727.5, w: 990.0, h: 231.0 } },
     img: "tablo_stage11_donus_f",
     ex: 213,
     ey: 142,
@@ -15468,7 +15468,7 @@ var TABLO = {
     ankraj: b(2093, 399),
   },
   harita_stage16_donus: {
-    yan: { x: 1395, y: 616, g: 998, ton: 0xeadcff, gecis: { img: "gecis_stage16_donus", x: 1392.8, y: 595, w: 917.7, h: 216.6 } },
+    yan: { x: 1395, y: 616, g: 998, ton: 0xeadcff, gecis: { img: "gecis_stage16_donus", x: 1392.8, y: 594.8, w: 966.0, h: 228.0 } },
     img: "tablo_stage16_donus_f", // N346/N356: plakasiz boyama, eski kadraj ortada 1,277x; yol boyali yolun ucunda biter
     ex: 213,
     ey: 142,
@@ -15490,7 +15490,7 @@ var TABLO = {
     canli: { vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage99_tam: {
-    yan: { x: 1345, y: 707, g: 960, ton: 0xfff0dc, gecis: { img: "gecis_stage99_tam", x: 1342.5, y: 687, w: 884.2, h: 207.4 } },
+    yan: { x: 1345, y: 707, g: 960, ton: 0xfff0dc, gecis: { img: "gecis_stage99_tam", x: 1342.5, y: 687.0, w: 921.0, h: 216.0 } },
     img: "tablo_stage99_tam_e",
     kaleHava: null,
     kaleTint: 0xffd890,
@@ -15530,7 +15530,7 @@ var TABLO = {
     canli: { ates: [[78, 360, 0.45], [368, 378, 0.45], [660, 420, 0.45], [920, 432, 0.45], [1239, 428, 0.45], [1500, 472, 0.45], [63, 518, 0.45], [232, 848, 0.45], [604, 945, 0.45], [1287, 878, 0.45], [1430, 806, 0.45], [1208, 128, 1.0]], ay: [308, 75, 78], gok: [0, 0, 1536, 150], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage4_donus: {
-    yan: { x: 1960, y: 579, g: 910, ton: 0xffffff, gecis: { img: "gecis_stage4_donus", x: 1958.1, y: 559.9, w: 836.1, h: 198.7 } },
+    yan: { x: 1960, y: 579, g: 910, ton: 0xffffff, gecis: { img: "gecis_stage4_donus", x: 1958.1, y: 559.4, w: 836.1, h: 198.7 } },
     img: "tablo_stage4_donus_f",
     can: 1.3, // N347: plakasiz + avlusuz boyama (paket11c1-gelen 1ef77673)
     avlu: { dx: -413, dy: 176, kahraman: { x: 1885, y: 455 }, ankraj: { x: 2498.0, y: 355.8 }, kale: 560, kaleMin: 600, kaleMax: 1100, kaleG: 880, kaleGSabit: 600, kapi: { x: 2007.0, y: 499.5, gen: 168 }, yol: [{ x: 1863.3, y: 583.3 }], poli: [[1983.0, 427.6], [2090.8, 343.8], [2186.6, 271.9], [2330.3, 248.0], [2498.0, 224.0], [2713.5, 200.1], [2977.0, 168.9], [2991.3, 427.6], [2905.1, 427.6], [2713.5, 451.6], [2545.9, 487.5], [2306.4, 535.4], [2138.7, 547.4], [2042.9, 535.4]], onsur: { img: "tablo_stage4_donus_onsur", x: 1837.0, y: 185.7, w: 1154.4, h: 543.7 } },
@@ -15557,7 +15557,7 @@ var TABLO = {
     ankraj: b(2046, 543),
   },
   harita_stage8_donus: {
-    yan: { x: 1400, y: 722, g: 900, ton: 0xffffff, gecis: { img: "gecis_stage8_donus", x: 1398, y: 703.5, w: 828.0, h: 195.0 } },
+    yan: { x: 1400, y: 722, g: 900, ton: 0xffffff, gecis: { img: "gecis_stage8_donus", x: 1398.0, y: 703.5, w: 828.0, h: 195.0 } },
     can: 0.81,
     img: "tablo_stage8_donus_f",
     ex: 213,
@@ -15578,7 +15578,7 @@ var TABLO = {
     canli: { ates: [[740, 744, 0.72], [1297, 777, 0.69], [240, 852, 0.65], [1003, 699, 0.61], [1006, 638, 0.58], [1124, 804, 0.56], [703, 272, 0.55], [546, 200, 0.35], [39, 247, 0.35], [136, 268, 0.35]], vadi: [170, 330], zemin: [600, 1010] },
   },
   harita_stage12_tam: {
-    yan: { x: 1235, y: 671, g: 1060, ton: 0xfff0da, gecis: { img: "gecis_stage12_tam", x: 1233, y: 649.8, w: 975, h: 228 } },
+    yan: { x: 1235, y: 685, g: 1060, ton: 0xfff0da, gecis: { img: "gecis_stage12_tam", x: 1233.0, y: 663.8, w: 975.0, h: 228.0 } },
     can: 0.96,
     img: "tablo_stage12_tam_e",
     sw: 1536,
@@ -15638,7 +15638,7 @@ var TABLO = {
     vOy: -128, // N236b: video 1536x1024 karesi bu resme 1,25x yakinlastirilmis orta kesit olarak oturur (resim 1920x1024 mantiksal; SIFT olcumu: olcek 1,25 ofset 0,-128)
     // DENEME (N220/N223, onaysiz): yeni donus resmi harita13_donus; yol/yuva/ankraj resimden (araclar/donus_deneme_uygula.py); canliya ALINMAZ.
     kaide: { acik: 1, tint: 0x9aa2b8 },
-    takim: { acik: 1, x: 1584, y: 644, g: 960, ust: 1, eski: [], kahraman: { x: 1484, y: 506 } },
+    takim: { acik: 1, x: 1553, y: 644, g: 960, ust: 1, eski: [], kahraman: { x: 1484, y: 506 } },
     seritYok: true,
     atesYok: 1, // N355: eski resmin mesale atesleri (sabit konum) yeni boyamada yok
     ors: [1000, 160], // boyali ors
@@ -15654,7 +15654,7 @@ var TABLO = {
     ankraj: b(1541, 631),
   },
   harita_stage14_donus: {
-    yan: { x: 1440, y: 723, g: 1106, ton: 0xe6d6f6, gecis: { img: "gecis_stage14_donus", x: 1437.5, y: 699.9, w: 1019.3, h: 241.4 } },
+    yan: { x: 1440, y: 723, g: 1106, ton: 0xe6d6f6, gecis: { img: "gecis_stage14_donus", x: 1437.5, y: 700.4, w: 1019.3, h: 241.4 } },
     img: "tablo_stage14_donus_g", // N388: yuvasiz resim (n388 paketi)
     ex: 213,
     ey: 142,
