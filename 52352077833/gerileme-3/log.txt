@@ -1,0 +1,16 @@
+parca 3 10 33
+  kozmetik sefer oranları: {'kale': 1.08, 'archer': 1.06, 'frost': 1.06, 'storm': 1.06, 'kışla': 1.06} güç {'kule': {'archer': 6, 'barracks': 6, 'fire': 6, 'frost': 6, 'ballista': 6, 'storm': 6}, 'kale': 8, 'altin': 10}
+KIRMIZI t_yazi_boyu: N105: pencerelerde 39 punto altı yazı -> ayarlar: Açık 35.88px
+KIRMIZI t_yazi_boyu: N105: pencerelerde 39 punto altı yazı -> ayarlar: Açık 35.88px
+KIRMIZI t_yazi_boyu: N105: pencerelerde 39 punto altı yazı -> ayarlar: Sürüm 0.9.0 35.88px
+KIRMIZI t_yazi_boyu: N105: pencerelerde 39 punto altı yazı -> brifing: Sarya’nın izcileri akınların d 35.88px
+KIRMIZI t_yazi_boyu: N105: pencerelerde 39 punto altı yazı -> brifing: Titan Balistası 35.88px
+KIRMIZI t_yazi_boyu: N105: pencerelerde 39 punto altı yazı -> brifing: Kalkanlı Haydut 35.88px
+KIRMIZI t_yazi_boyu: N105: pencerelerde 39 punto altı yazı -> brifing: Kışla ustası · sürülere karşı 35.88px
+KIRMIZI t_yazi_boyu: N105: pencerelerde 39 punto altı yazı -> takvim: Her gün krallığına uğra, ödül  35.88px
+KIRMIZI t_yazi_boyu: N105: pencerelerde 39 punto altı yazı -> kahraman: Yıldız: +%8 güç, can
+3 yıldız: 35.88px
+KIRMIZI t_yazi_boyu: N105: pencerelerde 39 punto altı yazı -> kahraman: Puan: 0 35.88px
+KIRMIZI t_yazi_boyu: N105: pencerelerde 39 punto altı yazı -> kahraman: +%8 güç 35.88px
+KIRMIZI t_yazi_boyu: N105: pencerelerde 39 punto altı yazı -> kahraman: +1 35.88px
+gerileme: 12 bulgu / 33 kontrol
