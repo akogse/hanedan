@@ -1,0 +1,3 @@
+parca 6 10 32
+KIRMIZI t_g1_ilk_savas_oncesi: G1: ilk savaştan önce <=1 ekran, ilk açılışta BAŞLA <=8 sn, ikinci açılışta video yok -> ilk savaştan önce görülen ekranlar ['Opening', 'Vinyet']: yalnız Opening (<=1) olmalı
+gerileme: 1 bulgu / 33 kontrol

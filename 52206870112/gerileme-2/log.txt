@@ -1,0 +1,317 @@
+parca 2 10 33
+kule tipleri (taban, yukseklik; dunya): {'archer': (177, 338), 'barracks': (178, 177), 'fire': (178, 235), 'frost': (174, 233), 'ballista': (162, 168), 'storm': (188, 362), 'eagle': (177, 338), 'alchemist': (162, 362), 'rune': (175, 277)} -> en genis storm en yuksek storm
+h01d: cikis 1 ihlal=['dusman_boyada', 'kahraman_yeri', 'kule_hud', 'ortme'] olculemez=[]
+   667x375 ortme: ihlal 0.114 G10 %11
+   667x375 kahraman_yeri: ihlal 1 govde kalede %2
+   844x390 ortme: ihlal 0.102 G10 %10
+   844x390 kahraman_yeri: ihlal 1 govde kalede %3
+   844x390 dusman_boyada: ihlal 0.019 en uzun 112
+   1050x450 ortme: ihlal 0.105 G10 %11
+   1050x450 kule_hud: ihlal 0.01 G1 HUD %1
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %4
+   1194x834 ortme: ihlal 0.106 G10 %11
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %4
+h01t: cikis 1 ihlal=['agiz', 'kule_hud', 'ortme', 'taban_yol'] olculemez=[]
+   667x375 agiz: olculemez {'kayma': 0.03, 'dolu': 0.84, 'kale_kay': [3.2, 1.0], 'yol_en': 88, 'agiz_en': 107} sinirda (olcum belirsizligi +-0.08)
+   667x375 taban_yol: ihlal 7.7 G1 8 G1>-3,-5
+   667x375 ortme: ihlal 0.128 G3 %13
+   844x390 ortme: ihlal 0.123 G3 %12
+   1050x450 agiz: ihlal {'kayma': 0.07, 'dolu': 0.39, 'kale_kay': [-6.7, -2.1], 'yol_en': 42, 'agiz_en': 107} 
+   1050x450 ortme: ihlal 0.12 G11 %10 G3 %12
+   1050x450 kule_hud: ihlal 0.005 G2 HUD %1
+   1194x834 agiz: ihlal {'kayma': 0.02, 'dolu': 0.64, 'kale_kay': [-1.7, -0.5], 'yol_en': 73, 'agiz_en': 107} 
+   1194x834 ortme: ihlal 0.129 G11 %10 G3 %13
+h02t: cikis 1 ihlal=['kahraman_yeri', 'kule_hud'] olculemez=['agiz']
+   667x375 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [-0.0, -3.8], 'yol_en': 61, 'agiz_en': 32} sinirda (olcum belirsizligi +-0.26)
+   1050x450 kule_hud: ihlal 0.016 G11 HUD %2
+   1194x834 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [-0.0, -3.7], 'yol_en': 62, 'agiz_en': 32} sinirda (olcum belirsizligi +-0.14)
+   1194x834 kahraman_yeri: ihlal 1 govde yolda %12
+h03t: cikis 1 ihlal=['agiz', 'dusman_boyada', 'ortme'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.16, 'dolu': 0.4, 'kale_kay': [-13.4, -4.2], 'yol_en': 33, 'agiz_en': 85} 
+   844x390 agiz: ihlal {'kayma': 0.02, 'dolu': 0.4, 'kale_kay': [-1.5, -0.5], 'yol_en': 35, 'agiz_en': 85} 
+   844x390 dusman_boyada: ihlal 0.016 en uzun 80
+   1050x450 agiz: ihlal {'kayma': 0.02, 'dolu': 0.71, 'kale_kay': [1.5, 0.5], 'yol_en': 60, 'agiz_en': 85} 
+   1050x450 dusman_boyada: ihlal 0.016 en uzun 80
+   1194x834 agiz: ihlal {'kayma': 0.14, 'dolu': 0.38, 'kale_kay': [-11.1, -3.4], 'yol_en': 32, 'agiz_en': 85} 
+   1194x834 ortme: ihlal 0.107 G11 %11
+h04t: cikis 1 ihlal=['figur', 'taban_yol'] olculemez=['agiz']
+   844x390 taban_yol: ihlal 4.4 G2 4 G2>-7,-5
+   1050x450 agiz: olculemez {'kayma': 0.14, 'dolu': 1.0, 'kale_kay': [0.0, 4.4], 'yol_en': 63, 'agiz_en': 31} sinirda (olcum belirsizligi +-0.17)
+   1050x450 figur: ihlal 1 yolun ustunde %7
+   1194x834 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [0.0, 3.6], 'yol_en': 68, 'agiz_en': 31} sinirda (olcum belirsizligi +-0.14)
+   1194x834 taban_yol: ihlal 6.5 G2 6 G2>-5,-4
+h05t: cikis 1 ihlal=['dusman_boyada', 'kule_hud'] olculemez=['agiz']
+   667x375 agiz: olculemez {'kayma': 0.31, 'dolu': 1.0, 'kale_kay': [-0.0, -8.4], 'yol_en': 72, 'agiz_en': 28} sinirda (olcum belirsizligi +-0.30)
+   667x375 dusman_boyada: ihlal 0.027 en uzun 96
+   1050x450 agiz: olculemez {'kayma': 0.11, 'dolu': 1.0, 'kale_kay': [-0.0, -3.0], 'yol_en': 74, 'agiz_en': 28} sinirda (olcum belirsizligi +-0.19)
+   1050x450 kule_hud: ihlal 0.03 G1 HUD %3 G2 HUD %2 G3 HUD %3 G4 HUD %3
+   1050x450 dusman_boyada: ihlal 0.055 en uzun 128
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1194x834 dusman_boyada: ihlal 0.02 en uzun 104
+h06t: cikis 0 ihlal=[] olculemez=[]
+h07t: cikis 1 ihlal=['agiz', 'kahraman_yeri'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.33, 'dolu': 0.79, 'kale_kay': [25.0, 7.7], 'yol_en': 94, 'agiz_en': 78} 
+   844x390 agiz: ihlal {'kayma': 0.37, 'dolu': 0.56, 'kale_kay': [27.6, 8.5], 'yol_en': 74, 'agiz_en': 78} 
+   1050x450 agiz: ihlal {'kayma': 0.09, 'dolu': 0.64, 'kale_kay': [6.8, 2.1], 'yol_en': 49, 'agiz_en': 78} 
+   1194x834 agiz: ihlal {'kayma': 0.16, 'dolu': 0.93, 'kale_kay': [-11.8, -3.6], 'yol_en': 94, 'agiz_en': 78} 
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %3
+h08t: cikis 1 ihlal=['agiz', 'kale_hud', 'kule_hud', 'ortme', 'simge_kale'] olculemez=[]
+   667x375 agiz: olculemez {'kayma': 0.19, 'dolu': 0.71, 'kale_kay': [0.0, 6.3], 'yol_en': 26, 'agiz_en': 33} sinirda (olcum belirsizligi +-0.20)
+   667x375 ortme: ihlal 0.1 G4 %10
+   667x375 kale_hud: ihlal {'hud': 0.025, 'ust_px': 45} 
+   667x375 simge_kale: ihlal 181 
+   844x390 agiz: ihlal {'kayma': 0.27, 'dolu': 1.0, 'kale_kay': [-0.0, -8.7], 'yol_en': 49, 'agiz_en': 33} 
+   844x390 kule_hud: ihlal 0.036 G9 HUD %4
+   1050x450 agiz: ihlal {'kayma': 0.05, 'dolu': 0.58, 'kale_kay': [0.0, 1.6], 'yol_en': 20, 'agiz_en': 33} 
+   1050x450 ortme: ihlal 0.1 G4 %10
+   1050x450 kule_hud: ihlal 0.04 G9 HUD %4
+   1194x834 agiz: ihlal {'kayma': 0.38, 'dolu': 1.0, 'kale_kay': [-0.0, -12.4], 'yol_en': 75, 'agiz_en': 33} 
+h02d: cikis 1 ihlal=['agiz', 'dusman_boyada'] olculemez=[]
+   667x375 agiz: olculemez {'kayma': 0.12, 'dolu': 0.88, 'kale_kay': [10.8, 3.3], 'yol_en': 99, 'agiz_en': 93} sinirda (olcum belirsizligi +-0.09)
+   844x390 agiz: olculemez {'kayma': 0.09, 'dolu': 0.88, 'kale_kay': [9.1, 2.8], 'yol_en': 96, 'agiz_en': 103} sinirda (olcum belirsizligi +-0.06)
+   844x390 dusman_boyada: ihlal 0.016 en uzun 96
+   1050x450 agiz: ihlal {'kayma': 0.07, 'dolu': 0.71, 'kale_kay': [6.8, 2.1], 'yol_en': 77, 'agiz_en': 99} 
+   1050x450 dusman_boyada: ihlal 0.016 en uzun 96
+   1194x834 agiz: ihlal {'kayma': 0.07, 'dolu': 0.8, 'kale_kay': [7.2, 2.2], 'yol_en': 88, 'agiz_en': 103} 
+   1194x834 dusman_boyada: ihlal 0.013 en uzun 80
+h03d: cikis 1 ihlal=['agiz', 'kahraman_yeri'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.25, 'dolu': 0.6, 'kale_kay': [-26.3, -8.1], 'yol_en': 88, 'agiz_en': 112} 
+   844x390 agiz: ihlal {'kayma': 0.29, 'dolu': 0.42, 'kale_kay': [-31.4, -9.7], 'yol_en': 74, 'agiz_en': 112} 
+   1050x450 agiz: ihlal {'kayma': 0.03, 'dolu': 0.78, 'kale_kay': [-2.8, -0.9], 'yol_en': 126, 'agiz_en': 112} 
+   1194x834 agiz: ihlal {'kayma': 0.07, 'dolu': 0.71, 'kale_kay': [7.9, 2.4], 'yol_en': 121, 'agiz_en': 112} 
+   1194x834 kahraman_yeri: ihlal 1 halka kalede %1
+h05d: cikis 1 ihlal=['agiz', 'dusman_boyada'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.34, 'dolu': 0.86, 'kale_kay': [0.0, 10.5], 'yol_en': 40, 'agiz_en': 31} 
+   844x390 agiz: ihlal {'kayma': 0.4, 'dolu': 0.78, 'kale_kay': [0.0, 12.4], 'yol_en': 45, 'agiz_en': 31} 
+   1050x450 agiz: ihlal {'kayma': 0.42, 'dolu': 1.0, 'kale_kay': [-0.0, -13.2], 'yol_en': 70, 'agiz_en': 31} 
+   1050x450 dusman_boyada: ihlal 0.033 en uzun 64
+   1194x834 agiz: ihlal {'kayma': 0.37, 'dolu': 1.0, 'kale_kay': [-0.0, -11.6], 'yol_en': 73, 'agiz_en': 31} 
+h06d: cikis 1 ihlal=['dusman_boyada'] olculemez=['agiz']
+   844x390 agiz: olculemez {'kayma': 0.15, 'dolu': 0.9, 'kale_kay': [-12.8, -4.0], 'yol_en': 100, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.07)
+   1194x834 agiz: olculemez {'kayma': 0.14, 'dolu': 0.9, 'kale_kay': [-12.1, -3.8], 'yol_en': 97, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.05)
+   1194x834 dusman_boyada: ihlal 0.011 en uzun 72
+h07d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'figur', 'kahraman_yeri'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.36, 'dolu': 0.71, 'kale_kay': [26.3, 8.1], 'yol_en': 83, 'agiz_en': 77} 
+   667x375 figur: ihlal 1 yolun ustunde %8
+   667x375 kahraman_yeri: ihlal 1 govde kalede %2
+   667x375 dusman_boyada: ihlal 0.056 en uzun 352
+   844x390 figur: ihlal 1 yolun ustunde %5
+   844x390 dusman_boyada: ihlal 0.028 en uzun 120
+   1050x450 dusman_boyada: ihlal 0.027 en uzun 112
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %2
+   1194x834 dusman_boyada: ihlal 0.057 en uzun 432
+h09t: cikis 1 ihlal=['taban_yol'] olculemez=['agiz']
+   667x375 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [10.0, 3.1], 'yol_en': 132, 'agiz_en': 87} sinirda (olcum belirsizligi +-0.10)
+   1050x450 taban_yol: ihlal 4.9 G1 5 G1>-5,7
+   1194x834 taban_yol: ihlal 8.2 G1 8 G1>-2,4
+h10t: cikis 1 ihlal=['agiz', 'kahraman_yeri'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.98, 'dolu': 0.06, 'kale_kay': [-90.3, -27.9], 'yol_en': 105, 'agiz_en': 96} 
+   1050x450 agiz: ihlal {'kayma': 0.86, 'dolu': 0.26, 'kale_kay': [-78.9, -24.4], 'yol_en': 123, 'agiz_en': 96} 
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %2
+   1194x834 agiz: ihlal {'kayma': 0.12, 'dolu': 0.61, 'kale_kay': [11.4, 3.5], 'yol_en': 62, 'agiz_en': 96} 
+h11t: cikis 1 ihlal=['simge_kale'] olculemez=['agiz']
+   667x375 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   844x390 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   844x390 simge_kale: ihlal 906 
+   1050x450 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1050x450 simge_kale: ihlal 2183 
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+h14t: cikis 1 ihlal=['agiz'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.03, 'dolu': 0.59, 'kale_kay': [-2.9, -0.9], 'yol_en': 55, 'agiz_en': 91} 
+   844x390 agiz: ihlal {'kayma': 0.05, 'dolu': 0.33, 'kale_kay': [-4.8, -1.5], 'yol_en': 31, 'agiz_en': 91} 
+   1050x450 agiz: ihlal {'kayma': 0.06, 'dolu': 0.54, 'kale_kay': [-5.4, -1.7], 'yol_en': 49, 'agiz_en': 91} 
+   1194x834 agiz: ihlal {'kayma': 0.07, 'dolu': 0.39, 'kale_kay': [5.8, 1.8], 'yol_en': 35, 'agiz_en': 91} 
+h15t: cikis 1 ihlal=['agiz', 'kahraman_yeri'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.21, 'dolu': 0.87, 'kale_kay': [-16.9, -5.2], 'yol_en': 94, 'agiz_en': 85} 
+   844x390 agiz: ihlal {'kayma': 0.2, 'dolu': 0.65, 'kale_kay': [-16.1, -5.0], 'yol_en': 78, 'agiz_en': 85} 
+   1050x450 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [9.9, 3.1], 'yol_en': 105, 'agiz_en': 85} sinirda (olcum belirsizligi +-0.06)
+   1194x834 agiz: olculemez {'kayma': 0.0, 'dolu': 0.86, 'kale_kay': [-0.3, -0.1], 'yol_en': 126, 'agiz_en': 85} sinirda (olcum belirsizligi +-0.05)
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %1
+h16t: cikis 1 ihlal=['kahraman', 'kahraman_yeri', 'taban_yol'] olculemez=['agiz']
+   667x375 taban_yol: ihlal 0.0 G1 0 G1>-10,9
+   844x390 agiz: olculemez {'kayma': 0.17, 'dolu': 1.0, 'kale_kay': [-14.4, -4.5], 'yol_en': 135, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.07)
+   844x390 taban_yol: ihlal 6.1 G1 6 G1>-4,6
+   844x390 kahraman_yeri: ihlal 1 govde kalede %2
+   844x390 kahraman: ihlal 1 yol ustunde %95
+   1050x450 taban_yol: ihlal 7.7 G1 8 G1>-3,5
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %2
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %2
+h09d: cikis 1 ihlal=['agiz', 'figur', 'kahraman_yeri', 'yuva_kadraj'] olculemez=[]
+   667x375 figur: ihlal 1 G4 uzerinde
+   844x390 agiz: ihlal {'kayma': 0.19, 'dolu': 0.96, 'kale_kay': [-15.9, -4.9], 'yol_en': 160, 'agiz_en': 90} 
+   844x390 yuva_kadraj: ihlal 3 G8 ekran kenarinda G9 ekran kenarinda G10 ekran kenarinda
+   844x390 figur: ihlal 1 G4 uzerinde
+   844x390 kahraman_yeri: ihlal 2 govde kalede %2; halka kalede %7
+   1050x450 agiz: ihlal {'kayma': 0.18, 'dolu': 1.0, 'kale_kay': [-15.2, -4.7], 'yol_en': 165, 'agiz_en': 89} 
+   1050x450 figur: ihlal 1 G4 uzerinde
+   1194x834 agiz: olculemez {'kayma': 0.14, 'dolu': 0.97, 'kale_kay': [-11.9, -3.7], 'yol_en': 165, 'agiz_en': 90} sinirda (olcum belirsizligi +-0.04)
+   1194x834 kahraman_yeri: ihlal 2 govde kalede %5; halka kalede %15
+h10d: cikis 1 ihlal=['agiz', 'kahraman_yeri'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.23, 'dolu': 0.94, 'kale_kay': [-20.4, -6.3], 'yol_en': 127, 'agiz_en': 91} 
+   667x375 kahraman_yeri: ihlal 1 halka kalede %1
+   844x390 agiz: ihlal {'kayma': 0.24, 'dolu': 0.9, 'kale_kay': [-20.7, -6.4], 'yol_en': 113, 'agiz_en': 91} 
+   844x390 kahraman_yeri: ihlal 1 govde kalede %1
+   1050x450 agiz: olculemez {'kayma': 0.1, 'dolu': 0.92, 'kale_kay': [-8.9, -2.7], 'yol_en': 98, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.06)
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %2
+   1194x834 agiz: olculemez {'kayma': 0.11, 'dolu': 0.9, 'kale_kay': [-10.0, -3.1], 'yol_en': 97, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.05)
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %2
+h11d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'figur', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.37, 'dolu': 1.0, 'kale_kay': [-0.0, -12.8], 'yol_en': 84, 'agiz_en': 35} 
+   667x375 dusman_boyada: ihlal 0.051 en uzun 72
+   844x390 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   844x390 figur: ihlal 1 G8 uzerinde
+   1050x450 agiz: olculemez {'kayma': 0.22, 'dolu': 1.0, 'kale_kay': [-0.0, -7.6], 'yol_en': 92, 'agiz_en': 35} sinirda (olcum belirsizligi +-0.12)
+   1050x450 taban_yol: ihlal 7.8 G3 8 G3>-1,5
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1194x834 taban_yol: ihlal 9.9 G3 10 G3>-1,3
+h12d: cikis 1 ihlal=['dusman_boyada', 'taban_yol'] olculemez=['agiz']
+   667x375 taban_yol: ihlal 5.5 G5 5 G5>4,-6
+   667x375 dusman_boyada: ihlal 0.1 en uzun 264
+   844x390 agiz: olculemez {'kayma': 0.17, 'dolu': 1.0, 'kale_kay': [14.4, 4.5], 'yol_en': 117, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.07)
+   844x390 taban_yol: ihlal 6.1 G5 6 G5>4,-5
+   844x390 dusman_boyada: ihlal 0.091 en uzun 264
+   1050x450 taban_yol: ihlal 3.5 G5 3 G5>6,-7
+   1050x450 dusman_boyada: ihlal 0.113 en uzun 176
+   1194x834 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [10.8, 3.3], 'yol_en': 123, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.05)
+   1194x834 dusman_boyada: ihlal 0.109 en uzun 272
+h15d: cikis 1 ihlal=['dusman_boyada', 'simge_kale'] olculemez=['agiz']
+   667x375 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   667x375 dusman_boyada: ihlal 0.067 en uzun 200
+   844x390 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   844x390 simge_kale: ihlal 2618 
+   1050x450 agiz: olculemez {'kayma': 0.13, 'dolu': 1.0, 'kale_kay': [0.0, 3.5], 'yol_en': 71, 'agiz_en': 26} sinirda (olcum belirsizligi +-0.16)
+   1050x450 simge_kale: ihlal 6861 
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1194x834 dusman_boyada: ihlal 0.033 en uzun 88
+h16d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kale_hud', 'simge_kale'] olculemez=['kahraman', 'taban_yol']
+   667x375 agiz: olculemez {'kayma': 0.28, 'dolu': 1.0, 'kale_kay': [-0.0, -9.0], 'yol_en': 84, 'agiz_en': 32} sinirda (olcum belirsizligi +-0.20)
+   667x375 kale_hud: ihlal {'hud': 0.062, 'ust_px': 39} 
+   667x375 simge_kale: ihlal 212 
+   667x375 dusman_boyada: ihlal 0.031 en uzun 104
+   844x390 agiz: ihlal {'kayma': 0.27, 'dolu': 1.0, 'kale_kay': [-0.0, -8.6], 'yol_en': 84, 'agiz_en': 32} 
+   844x390 dusman_boyada: ihlal 0.031 en uzun 104
+   1050x450 agiz: ihlal {'kayma': 0.25, 'dolu': 1.0, 'kale_kay': [-0.0, -8.1], 'yol_en': 84, 'agiz_en': 32} 
+   1050x450 dusman_boyada: ihlal 0.024 en uzun 80
+   1194x834 agiz: olculemez None yol ayirt: tpr 0.99 tnr 1.00 genislik 174
+   1194x834 taban_yol: olculemez None yol ayirt: tpr 0.99 tnr 1.00 genislik 174
+   1194x834 kahraman: olculemez None yol ustunde mi olculemiyor (yol ayirt: tpr 0.99 tnr 1.00 genislik 174); HUD/kule/plaka temiz
+   1194x834 dusman_boyada: olculemez None yol ayirt: tpr 0.99 tnr 1.00 genislik 174
+h99t: cikis 1 ihlal=['dusman_boyada', 'ortme', 'simge_kale', 'taban_yol'] olculemez=['agiz']
+   667x375 taban_yol: ihlal 0.0 G10 0 G10>1,13
+   667x375 simge_kale: ihlal 44 
+   844x390 agiz: olculemez {'kayma': 0.22, 'dolu': 1.0, 'kale_kay': [-0.0, -6.8], 'yol_en': 84, 'agiz_en': 31} sinirda (olcum belirsizligi +-0.17)
+   844x390 dusman_boyada: ihlal 0.033 en uzun 72
+   1050x450 agiz: olculemez {'kayma': 0.15, 'dolu': 1.0, 'kale_kay': [-0.0, -4.8], 'yol_en': 87, 'agiz_en': 31} sinirda (olcum belirsizligi +-0.13)
+   1050x450 taban_yol: ihlal 0.0 G9 8 G10 0 G9>-1,4 G10>1,13
+   1050x450 ortme: ihlal 0.111 G2 %11
+   1050x450 dusman_boyada: ihlal 0.026 en uzun 64
+   1194x834 agiz: olculemez {'kayma': 0.14, 'dolu': 1.0, 'kale_kay': [-0.0, -4.5], 'yol_en': 87, 'agiz_en': 31} sinirda (olcum belirsizligi +-0.11)
+   1194x834 taban_yol: ihlal 7.1 G9 7 G9>-1,6
+   1194x834 ortme: ihlal 0.1 G2 %10
+   1194x834 dusman_boyada: ihlal 0.027 en uzun 64
+kizilay_tam: cikis 1 ihlal=['agiz', 'kahraman', 'kahraman_yeri', 'kule_hud', 'ortme', 'yuva_kadraj'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.48, 'dolu': 0.67, 'kale_kay': [-29.2, -9.0], 'yol_en': 83, 'agiz_en': 63} 
+   667x375 ortme: ihlal 0.244 G1 %19 G10 %21 G2 %24 G5 %22 G7 %15 G8 %24
+   667x375 kahraman_yeri: ihlal 1 kule arkasinda %39
+   667x375 kahraman: ihlal 1 kule altinda %33
+   844x390 agiz: ihlal {'kayma': 0.37, 'dolu': 0.83, 'kale_kay': [-22.4, -6.9], 'yol_en': 90, 'agiz_en': 63} 
+   844x390 ortme: ihlal 0.242 G1 %18 G10 %20 G2 %24 G5 %19 G7 %16 G8 %24
+   844x390 kule_hud: ihlal 0.519 G2 HUD %52 G7 HUD %7
+   844x390 kahraman_yeri: ihlal 1 kule arkasinda %36
+   844x390 kahraman: ihlal 1 kule altinda %41
+   1050x450 agiz: ihlal {'kayma': 0.24, 'dolu': 1.0, 'kale_kay': [-14.1, -4.4], 'yol_en': 101, 'agiz_en': 60} 
+   1050x450 ortme: ihlal 0.258 G1 %19 G10 %22 G2 %26 G5 %21 G7 %16 G8 %23
+   1050x450 kule_hud: ihlal 0.669 G2 kesik G3 HUD %4 G7 HUD %67
+   1050x450 kahraman_yeri: ihlal 1 kule arkasinda %47
+   1050x450 kahraman: ihlal 1 kule altinda %44
+   1194x834 agiz: ihlal {'kayma': 0.2, 'dolu': 1.0, 'kale_kay': [11.8, 3.7], 'yol_en': 168, 'agiz_en': 63} 
+   1194x834 ortme: ihlal 0.24 G1 %20 G10 %22 G2 %24 G5 %22 G7 %15 G8 %23
+   1194x834 yuva_kadraj: ihlal 2 G4 dugme/HUD altinda G6 dugme/HUD altinda
+   1194x834 kahraman_yeri: ihlal 1 kule arkasinda %45
+   1194x834 kahraman: ihlal 1 kule altinda %42
+h04d: cikis 0 ihlal=[] olculemez=[]
+h08d: cikis 1 ihlal=['agiz', 'kale_boy', 'simge_kale'] olculemez=[]
+   667x375 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   667x375 simge_kale: ihlal 84 
+   844x390 agiz: olculemez {'kayma': 0.19, 'dolu': 1.0, 'kale_kay': [-0.0, -5.6], 'yol_en': 66, 'agiz_en': 29} sinirda (olcum belirsizligi +-0.18)
+   844x390 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   844x390 simge_kale: ihlal 308 
+   1050x450 agiz: ihlal {'kayma': 0.32, 'dolu': 0.4, 'kale_kay': [0.0, 9.3], 'yol_en': 14, 'agiz_en': 29} 
+   1050x450 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   1050x450 simge_kale: ihlal 378 
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1194x834 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+h12t: cikis 1 ihlal=['agiz', 'dusman_boyada', 'figur', 'kahraman', 'simge_kale'] olculemez=['taban_yol']
+   667x375 agiz: olculemez {'kayma': 0.29, 'dolu': 1.0, 'kale_kay': [-0.0, -9.8], 'yol_en': 88, 'agiz_en': 35} sinirda (olcum belirsizligi +-0.19)
+   667x375 figur: ihlal 1 G6 uzerinde
+   667x375 simge_kale: ihlal 70 
+   667x375 dusman_boyada: ihlal 0.085 en uzun 248
+   844x390 agiz: ihlal {'kayma': 0.34, 'dolu': 1.0, 'kale_kay': [-0.0, -11.7], 'yol_en': 84, 'agiz_en': 35} 
+   844x390 kahraman: ihlal 1 kule altinda %10
+   844x390 dusman_boyada: ihlal 0.082 en uzun 224
+   1050x450 agiz: ihlal {'kayma': 0.36, 'dolu': 1.0, 'kale_kay': [-0.0, -12.5], 'yol_en': 81, 'agiz_en': 35} 
+   1050x450 dusman_boyada: ihlal 0.083 en uzun 232
+   1194x834 agiz: olculemez None yol ayirt: tpr 0.95 tnr 0.97 genislik 181
+   1194x834 taban_yol: olculemez None yol ayirt: tpr 0.95 tnr 0.97 genislik 181
+   1194x834 figur: ihlal 1 G6 uzerinde
+   1194x834 kahraman: olculemez None yol ustunde mi olculemiyor (yol ayirt: tpr 0.95 tnr 0.97 genislik 181); HUD/kule/plaka temiz
+   1194x834 dusman_boyada: olculemez None yol ayirt: tpr 0.95 tnr 0.97 genislik 181
+h13t: cikis 1 ihlal=['agiz'] olculemez=[]
+   667x375 agiz: olculemez {'kayma': 0.05, 'dolu': 0.88, 'kale_kay': [3.9, 1.2], 'yol_en': 77, 'agiz_en': 87} sinirda (olcum belirsizligi +-0.09)
+   844x390 agiz: olculemez {'kayma': 0.1, 'dolu': 0.8, 'kale_kay': [8.8, 2.7], 'yol_en': 70, 'agiz_en': 88} sinirda (olcum belirsizligi +-0.07)
+   1050x450 agiz: ihlal {'kayma': 0.18, 'dolu': 0.76, 'kale_kay': [15.4, 4.8], 'yol_en': 77, 'agiz_en': 88} 
+   1194x834 agiz: ihlal {'kayma': 0.22, 'dolu': 0.57, 'kale_kay': [18.2, 5.6], 'yol_en': 50, 'agiz_en': 88} 
+h13d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.09, 'dolu': 0.61, 'kale_kay': [-8.0, -2.5], 'yol_en': 61, 'agiz_en': 97} 
+   667x375 taban_yol: ihlal 0.0 G8 0 G8>10,-8
+   844x390 agiz: ihlal {'kayma': 0.14, 'dolu': 0.64, 'kale_kay': [-12.7, -3.9], 'yol_en': 61, 'agiz_en': 97} 
+   844x390 taban_yol: ihlal 0.0 G3 9 G8 0 G9 0 G3>4,-0 G8>7,-11 G9>-13,2
+   844x390 dusman_boyada: ihlal 0.044 en uzun 216
+   1050x450 agiz: ihlal {'kayma': 0.01, 'dolu': 0.71, 'kale_kay': [-0.8, -0.2], 'yol_en': 70, 'agiz_en': 97} 
+   1194x834 agiz: ihlal {'kayma': 0.02, 'dolu': 0.76, 'kale_kay': [-2.0, -0.6], 'yol_en': 74, 'agiz_en': 97} 
+   1194x834 taban_yol: ihlal 0.0 G8 0 G8>13,-0
+h14d: cikis 1 ihlal=['dusman_boyada', 'ortme', 'simge_kale'] olculemez=['agiz']
+   667x375 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   667x375 simge_kale: ihlal 128 
+   667x375 dusman_boyada: ihlal 0.052 en uzun 136
+   844x390 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   844x390 ortme: ihlal 0.115 G10 %12
+   844x390 dusman_boyada: ihlal 0.046 en uzun 144
+   1050x450 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1050x450 dusman_boyada: ihlal 0.051 en uzun 136
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1194x834 dusman_boyada: ihlal 0.032 en uzun 136
+harita kapisi: 34 harita, 32 ihlalli, 0 olculemeyen, 2 gecti -> cikis 1
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h01d: ihlal (dusman_boyada, kahraman_yeri, kule_hud, ortme)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h01t: ihlal (agiz, kule_hud, ortme, taban_yol)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h02t: ihlal (kahraman_yeri, kule_hud)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h03t: ihlal (agiz, dusman_boyada, ortme)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h04t: ihlal (figur, taban_yol)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h05t: ihlal (dusman_boyada, kule_hud)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h07t: ihlal (agiz, kahraman_yeri)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h08t: ihlal (agiz, kale_hud, kule_hud, ortme, simge_kale)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h02d: ihlal (agiz, dusman_boyada)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h03d: ihlal (agiz, kahraman_yeri)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h05d: ihlal (agiz, dusman_boyada)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h06d: ihlal (dusman_boyada)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h07d: ihlal (agiz, dusman_boyada, figur, kahraman_yeri)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h09t: ihlal (taban_yol)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h10t: ihlal (agiz, kahraman_yeri)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h11t: ihlal (simge_kale)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h14t: ihlal (agiz)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h15t: ihlal (agiz, kahraman_yeri)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h16t: ihlal (kahraman, kahraman_yeri, taban_yol)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h09d: ihlal (agiz, figur, kahraman_yeri, yuva_kadraj)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h10d: ihlal (agiz, kahraman_yeri)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h11d: ihlal (agiz, dusman_boyada, figur, taban_yol)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h12d: ihlal (dusman_boyada, taban_yol)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h15d: ihlal (dusman_boyada, simge_kale)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h16d: ihlal (agiz, dusman_boyada, kale_hud, simge_kale)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h99t: ihlal (dusman_boyada, ortme, simge_kale, taban_yol)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU kizilay_tam: ihlal (agiz, kahraman, kahraman_yeri, kule_hud, ortme, yuva_kadraj)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h08d: ihlal (agiz, kale_boy, simge_kale)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h12t: ihlal (agiz, dusman_boyada, figur, kahraman, simge_kale)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h13t: ihlal (agiz)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h13d: ihlal (agiz, dusman_boyada, taban_yol)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h14d: ihlal (dusman_boyada, ortme, simge_kale)
+gerileme: 32 bulgu / 33 kontrol
