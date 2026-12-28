@@ -57,6 +57,22 @@ var zt = {
     boss_ulu_kurt: "assets/boss_ulu_kurt.webp",
     dugme_ana: "assets/dugme_ana.webp",
     dg_ana: "assets/dg_ana.webp",
+    cam_dg_ana: "assets/cam_dg_ana.webp",
+    cam_dg_ikincil: "assets/cam_dg_ikincil.webp",
+    cam_dg_tehlike: "assets/cam_dg_tehlike.webp",
+    cam_dg_pasif: "assets/cam_dg_pasif.webp",
+    cam_dg_k_ana: "assets/cam_dg_k_ana.webp",
+    cam_dg_k_ikincil: "assets/cam_dg_k_ikincil.webp",
+    cam_dg_k_tehlike: "assets/cam_dg_k_tehlike.webp",
+    cam_dg_k_pasif: "assets/cam_dg_k_pasif.webp",
+    cam_dugme_ana: "assets/cam_dugme_ana.webp",
+    cam_dugme_ikincil: "assets/cam_dugme_ikincil.webp",
+    cam_dugme_tehlike: "assets/cam_dugme_tehlike.webp",
+    cam_brf_dugme_savas: "assets/cam_brf_dugme_savas.webp",
+    cam_z_fiyat_plakasi: "assets/cam_z_fiyat_plakasi.webp",
+    cam_hud_kaynak_plakasi: "assets/cam_hud_kaynak_plakasi_kisa.webp",
+    cam_isim_cerceve_hami: "assets/cam_isim_cerceve_hami_kisa.webp",
+    cam_isim_cerceve_naip: "assets/cam_isim_cerceve_naip_kisa.webp",
     dg_ikincil: "assets/dg_ikincil.webp",
     dg_tehlike: "assets/dg_tehlike.webp",
     dg_pasif: "assets/dg_pasif.webp",
@@ -4712,6 +4728,8 @@ function sutunEtiket(ad, alt, y0, sig) {
   ad.setScale(Math.min(1.1, sig / ad.width)); // yuva hafif küçülür: yazı 39'un altına inmesin
   // rol yazıları beyaz boyanıp altın tonlamayla gelir (style.color "#ffffff"): kendi geçişimizde altın olarak verilir
   if (ad.__rol) ((ad.__rol = null), ad.clearTint());
+  // ad dökme altın, alt satır (süre, durum) kendi renginde
+  ((ad.__harf = !0), (ad.__harfBas = !0), ad.setText(ad.text), ad.setScale(Math.min(1.1, sig / ad.width)));
   let gr = ad.context.createLinearGradient(0, 0, 0, ad.height),
     ton = (c) => (c === "#ffffff" ? ["#fff1c4", "#dca93f"] : [c, c]),
     [u0, u1] = ton(ad.__renk),
@@ -8052,7 +8070,7 @@ function m(e, t) {
   return a;
 }
 // Türkçe büyük harfte yabancı özel isimler noktasız I ile yazılır (ALDRİC değil ALDRIC)
-var YABANCI_AD = ["Aldric", "Garrik", "Iskar"];
+var YABANCI_AD = ["Aldric", "Garrik", "Iskar", "Corvin"];
 function G(e) {
   if (Ue() !== "tr") return e.toLocaleUpperCase("en-US");
   let t = e.toLocaleUpperCase("tr-TR");
@@ -8079,6 +8097,127 @@ function rakamYukle() {
     im.onerror = () => ok();
     im.src = "assets/rakamlar_altin.webp";
   });
+}
+// 28 Ara: dökme altın harfler (araclar/altin_yazi). Kısa altın yazılar (düğme, başlık, levha) rakamlarla aynı elden çizilmiş
+// harflerle kurulur; uzun metin, parşömen ve renkli bilgi yazıları yazı tipinde kalır.
+// girdi: [x, y, en, boy] atlas; en ve boy / büyük harf boyu; altın taban çizgisinden sarkması / büyük harf boyu
+const HARF = {"A": [2, 2, 105, 100, 1.094, 1.042, 0.019], "B": [109, 2, 84, 100, 0.875, 1.042, 0.019], "C": [195, 2, 89, 101, 0.927, 1.052, 0.023], "Ç": [286, 2, 89, 121, 0.927, 1.26, 0.234], "D": [377, 2, 100, 100, 1.042, 1.042, 0.019], "E": [479, 2, 83, 100, 0.865, 1.042, 0.019], "F": [564, 2, 78, 100, 0.812, 1.042, 0.019], "G": [644, 2, 98, 101, 1.021, 1.052, 0.028], "Ğ": [744, 2, 98, 124, 1.021, 1.292, 0.028], "H": [844, 2, 100, 100, 1.042, 1.042, 0.019], "I": [946, 2, 49, 100, 0.51, 1.042, 0.019], "İ": [2, 128, 49, 134, 0.51, 1.396, 0.019], "J": [53, 128, 70, 128, 0.729, 1.333, 0.318], "K": [125, 128, 102, 100, 1.062, 1.042, 0.019], "L": [229, 128, 83, 100, 0.865, 1.042, 0.019], "M": [314, 128, 127, 100, 1.323, 1.042, 0.019], "N": [443, 128, 107, 100, 1.115, 1.042, 0.019], "O": [552, 128, 96, 102, 1.0, 1.062, 0.033], "Ö": [650, 128, 96, 130, 1.0, 1.354, 0.033], "P": [748, 128, 80, 100, 0.833, 1.042, 0.019], "Q": [830, 128, 108, 119, 1.125, 1.24, 0.215], "R": [2, 264, 97, 100, 1.01, 1.042, 0.023], "S": [101, 264, 68, 101, 0.708, 1.052, 0.028], "Ş": [171, 264, 68, 121, 0.708, 1.26, 0.234], "T": [241, 264, 93, 101, 0.969, 1.052, 0.019], "U": [336, 264, 105, 100, 1.094, 1.042, 0.019], "Ü": [443, 264, 105, 128, 1.094, 1.333, 0.019], "V": [550, 264, 105, 100, 1.094, 1.042, 0.028], "W": [657, 264, 157, 101, 1.635, 1.052, 0.033], "X": [816, 264, 106, 100, 1.104, 1.042, 0.019], "Y": [924, 264, 95, 100, 0.99, 1.042, 0.019], "Z": [2, 394, 88, 100, 0.917, 1.042, 0.014], "!": [92, 394, 30, 98, 0.312, 1.021, 0.028], "?": [124, 394, 51, 98, 0.531, 1.021, 0.028], "&": [177, 394, 96, 99, 1.0, 1.031, 0.019], "(": [275, 394, 45, 129, 0.469, 1.344, 0.206], ")": [322, 394, 45, 129, 0.469, 1.344, 0.206], "-": [369, 394, 45, 22, 0.469, 0.229, -0.257], "'": [416, 394, 24, 46, 0.25, 0.479, -0.593], "…": [442, 394, 105, 30, 1.094, 0.312, 0.028], "a": [549, 394, 68, 71, 0.708, 0.74, 0.023], "b": [619, 394, 79, 105, 0.823, 1.094, 0.028], "c": [700, 394, 64, 71, 0.667, 0.74, 0.023], "ç": [766, 394, 64, 92, 0.667, 0.958, 0.234], "d": [832, 394, 79, 105, 0.823, 1.094, 0.023], "e": [913, 394, 66, 71, 0.688, 0.74, 0.023], "f": [2, 525, 66, 104, 0.688, 1.083, 0.019], "g": [70, 525, 69, 100, 0.719, 1.042, 0.318], "ğ": [141, 525, 69, 124, 0.719, 1.292, 0.318], "h": [212, 525, 86, 104, 0.896, 1.083, 0.019], "ı": [300, 525, 47, 70, 0.49, 0.729, 0.019], "i": [349, 525, 47, 103, 0.49, 1.073, 0.019], "j": [398, 525, 43, 132, 0.448, 1.375, 0.318], "k": [443, 525, 89, 104, 0.927, 1.083, 0.019], "l": [534, 525, 48, 104, 0.5, 1.083, 0.019], "m": [584, 525, 124, 70, 1.292, 0.729, 0.019], "n": [710, 525, 86, 70, 0.896, 0.729, 0.019], "o": [798, 525, 73, 71, 0.76, 0.74, 0.023], "ö": [873, 525, 73, 98, 0.76, 1.021, 0.023], "p": [2, 659, 80, 99, 0.833, 1.031, 0.318], "q": [84, 659, 80, 100, 0.833, 1.042, 0.318], "r": [166, 659, 65, 71, 0.677, 0.74, 0.019], "s": [233, 659, 55, 72, 0.573, 0.75, 0.028], "ş": [290, 659, 55, 92, 0.573, 0.958, 0.234], "t": [347, 659, 54, 83, 0.562, 0.865, 0.023], "u": [403, 659, 84, 70, 0.875, 0.729, 0.019], "ü": [489, 659, 84, 98, 0.875, 1.021, 0.019], "v": [575, 659, 83, 71, 0.865, 0.74, 0.028], "w": [660, 659, 122, 71, 1.271, 0.74, 0.028], "x": [784, 659, 83, 70, 0.865, 0.729, 0.019], "y": [869, 659, 83, 99, 0.865, 1.031, 0.318], "z": [954, 659, 61, 68, 0.635, 0.708, 0.014], ".": [2, 761, 30, 30, 0.312, 0.312, 0.028], ",": [34, 761, 32, 51, 0.333, 0.531, 0.248], ":": [68, 761, 30, 70, 0.312, 0.729, 0.028], "·": [100, 761, 30, 30, 0.312, 0.312, -0.252], "’": [132, 761, 30, 41, 0.312, 0.427, -0.65], "“": [164, 761, 49, 41, 0.51, 0.427, -0.65], "”": [215, 761, 49, 41, 0.51, 0.427, -0.65], "•": [266, 761, 48, 48, 0.5, 0.5, -0.154], "0": [316, 761, 81, 95, 0.844, 0.99, 0.0078], "1": [399, 761, 60, 97, 0.625, 1.01, 0.0], "2": [461, 761, 79, 97, 0.823, 1.01, -0.0062], "3": [542, 761, 76, 99, 0.792, 1.031, 0.0125], "4": [620, 761, 83, 97, 0.865, 1.01, -0.0125], "5": [705, 761, 79, 97, 0.823, 1.01, 0.0], "6": [786, 761, 78, 98, 0.812, 1.021, 0.0078], "7": [866, 761, 79, 96, 0.823, 1.0, -0.0109], "8": [2, 862, 77, 98, 0.802, 1.021, 0.0047], "9": [81, 862, 79, 97, 0.823, 1.01, 0.0], "/": [162, 862, 52, 71, 0.542, 0.74, 0.0968], "%": [216, 862, 73, 67, 0.76, 0.698, 0.0718], "+": [291, 862, 59, 58, 0.615, 0.604, 0.0203], "−": [352, 862, 54, 21, 0.562, 0.219, -0.1811], "×": [408, 862, 59, 58, 0.615, 0.604, 0.0094], "₺": [469, 862, 55, 98, 0.573, 1.021, 0.0], "$": [526, 862, 48, 106, 0.5, 1.104, 0.0388], "€": [576, 862, 60, 98, 0.625, 1.021, 0.0], "£": [638, 862, 54, 98, 0.562, 1.021, 0.0], "∞": [694, 862, 65, 50, 0.677, 0.521, -0.2524]};
+const HARF_BOY = 0.7, // büyük harf yüksekliği / yazı boyu (rakamla aynı göz boyu)
+  HARF_COK = 44, // bundan uzun yazı cümledir
+  HARF_KENAR = "#1a0d04";
+var harfImg = null,
+  harfSil = null,
+  harfEn = {};
+function harfYukle() {
+  return new Promise((ok) => {
+    let im = new Image();
+    im.onload = () => {
+      harfImg = im;
+      harfSil = document.createElement("canvas");
+      ((harfSil.width = im.width), (harfSil.height = im.height));
+      let x = harfSil.getContext("2d");
+      (x.drawImage(im, 0, 0), (x.globalCompositeOperation = "source-in"), (x.fillStyle = HARF_KENAR), x.fillRect(0, 0, im.width, im.height));
+      ok();
+    };
+    im.onerror = () => ok();
+    im.src = "assets/harfler_altin.webp";
+  });
+}
+function harfMi(t) {
+  if (!harfImg || !rakamImg || t.__harf === !1) return !1;
+  let s = Array.isArray(t._text) ? t._text.join("\n") : String(t._text ?? "");
+  if (s.length > HARF_COK || !/\p{L}/u.test(s) || /italic/.test(t.style.fontStyle)) return !1;
+  if (!(t.__harf || t.__rol === "altin" || (!t.__rol && t._rakamRenk && rolBul(t._rakamRenk) === "altin"))) return !1;
+  if (s.split("\n").length > 2) return !1;
+  for (let c of s) if (!/\s/.test(c) && !HARF[c] && !RAKAM[c]) return !1;
+  return !0;
+}
+function harfDiz(ctx, str, olc) {
+  let fs = parseFloat((/(\d+(?:\.\d+)?)px/.exec(ctx.font) || [0, 30])[1]),
+    cap = fs * HARF_BOY,
+    en = (x) => {
+      let k = ctx.font + x,
+        v = harfEn[k];
+      if (!v) {
+        let q = olc(x);
+        v = harfEn[k] = [q.width, ((q.actualBoundingBoxRight ?? q.width) - (q.actualBoundingBoxLeft ?? 0)) / 2];
+      }
+      return v;
+    },
+    l = [...str],
+    out = [],
+    x = 0;
+  l.forEach((c, i) => {
+    let son = l[i + 1],
+      g = son ? en(c + son)[0] - en(son)[0] : en(c)[0];
+    if (HARF[c]) {
+      let m = HARF[c],
+        gw = m[4] * cap,
+        pay = fs * 0.012;
+      if (RAKAM[c]) pay = Math.max(pay, gw * 0.94 - g);
+      out.push({ h: !0, m, x: x + pay / 2 + en(c)[1] - gw / 2, alt: m[6] * cap, gw, gh: m[5] * cap });
+      x += g + pay;
+    } else if (RAKAM[c]) {
+      let o = rakamOlcu(ctx, c);
+      out.push({ m: o.m, x: x + (o.adv - o.gw) / 2, alt: o.alt * o.hD, gw: o.gw, gh: o.gh });
+      x += o.adv;
+    } else x += g;
+  });
+  out.en = x;
+  return out;
+}
+// hikâye metni: kahraman, düşman ve krallık adları vurgu renginde (yazı tipi ve boy değişmez, okunurluk aynı kalır)
+function vurgula(t, renk, bas) {
+  let ad = [...Object.values(he).map((h) => m(h.nameKey)), ...["iskar", "varhol", "kemikKral", "garrik", "kizilHaberci"].map((k) => m("speaker." + k)), "Vorgath", "Morvane", "Kızıl Pençe", "Redclaw", "Bone King"]
+    .flatMap((x) => [x, ...x.split(" ")])
+    .filter((x) => x.length > 4 && !/^(Komutanı|Commander|Habercisi|Herald|Kemik|Kızıl|Pençe)$/.test(x));
+  ad.push(P().kingdom || m("intro.kingdomDefault"));
+  ad = [...new Set(ad.map((x) => x.trim()).filter((x) => x.length > 2))].sort((a, b) => b.length - a.length).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  // baş harfi ayrı çizilen satır: "Thorgar" → "horgar"
+  if (bas) ad.push(...ad.filter((x) => bas.startsWith(x)).slice(0, 1).map((x) => "^" + x.slice(1)));
+  t.__vurgu = { re: new RegExp("(" + ad.join("|") + ")", "g"), renk };
+  t.updateText();
+  return t;
+}
+// sayfa başı: ilk harf iki satır boyunda dökme altın, metin yanından sarar. Kap döner (yukseklik: kap.yuk); üst kenar y = 0, yatayda ortalı
+function basHarfliMetin(sc, metin, stil, W, ara) {
+  let kap = sc.add.container(0, 0),
+    fs = parseFloat(stil.fontSize),
+    ilk = metin[0],
+    st = { ...stil, lineSpacing: ara },
+    t0 = sc.add.text(0, 0, metin, { ...st, wordWrap: { width: W, useAdvancedWrap: !0 } });
+  if (!harfImg || !HARF[ilk] || !/\p{Lu}/u.test(ilk) || t0.getWrappedText().length < 5) {
+    (t0.setPosition(-W / 2, 0), kap.add(t0), (kap.yuk = t0.height), (kap.metinler = [t0]));
+    return kap;
+  }
+  let sat = (sc.add.text(0, 0, "A\nA", st).setVisible(!1)),
+    adim = sat.height - sc.make.text({ text: "A", style: st, add: !1 }).height;
+  sat.destroy();
+  let boy = (adim + fs * 0.66) / HARF_BOY,
+    b = sc.add.text(-W / 2, 0, ilk, { fontFamily: stil.fontFamily, fontStyle: "700", fontSize: boy + "px", color: "#d9b25a", stroke: "#2a1606", strokeThickness: 4 });
+  ((b.__harf = !0), b.setText(ilk), b.setShadow(0, 3, "rgba(60,30,8,0.55)", 5, !0, !0));
+  let bw = b.width + fs * 0.2,
+    kalan = metin.slice(1).trimStart(),
+    bitisik = metin[1] !== " ";
+  t0.setWordWrapWidth(W - bw, !0).setText(kalan);
+  let ust = t0.getWrappedText().slice(0, 2),
+    n = ust.join(" ").replace(/\s+/g, " ").length,
+    i = 0,
+    say = 0,
+    duz = (x) => x.replace(/\s+/g, "").length;
+  for (; i < kalan.length && say < duz(ust.join("")); i++) if (!/\s/.test(kalan[i])) say++;
+  t0.setText(kalan.slice(0, i)).setPosition(-W / 2 + bw - (bitisik ? fs * 0.02 : 0), 0);
+  let t1 = sc.add.text(-W / 2, 2 * adim, kalan.slice(i).trimStart(), { ...st, wordWrap: { width: W, useAdvancedWrap: !0 } });
+  // baş harfin tepesi ilk satırın büyük harf tepesine, tabanı ikinci satırın tabanına oturur
+  let mt = t0.getTextMetrics(),
+    mb = b.getTextMetrics();
+  b.setY(t0.padding.top + mt.ascent + adim - (b.padding.top + mb.ascent) - (b.style.strokeThickness - (t0.style.strokeThickness || 0)) / 2);
+  kap.add([t0, t1, b]);
+  ((kap.yuk = 2 * adim + t1.height), (kap.metinler = [t0, t1]));
+  return kap;
+}
+function harfSatiri(ctx, str) {
+  return ctx._harf && (!ctx._harfBas || str.trim() === ctx._harfBas);
 }
 // renk anlamı korunur: altın, krem, beyaz ve kahve tonlar altın kalır; kızıl (kritik), yeşil (iyileşme), mavi (elmas,
 // deneyim) ve mor yazılarda kabartma o renge boyanır
@@ -8166,13 +8305,42 @@ function rakamTuval(ctx, yaziNesnesi) {
   let olc = ctx.measureText.bind(ctx),
     dol = ctx.fillText.bind(ctx),
     kon = ctx.strokeText.bind(ctx);
+  ctx.imageSmoothingQuality = "high";
   ctx.measureText = (str) => {
+    if (harfSatiri(ctx, str)) return { width: harfDiz(ctx, str, olc).en };
     if (ctx._cumle || !rakamVar(str)) return olc(str);
     let w = 0;
     for (let p of rakamParca(str)) w += typeof p === "string" ? olc(p).width : rakamOlcu(ctx, p.g).adv;
     return { width: w };
   };
   let ciz = (str, x, y, kontur) => {
+    // uzun metinde özel adlar vurgu renginde (Text.vurgula)
+    if (!kontur && ctx._vurgu && !harfSatiri(ctx, str)) {
+      let { re, renk } = ctx._vurgu,
+        asil = ctx.fillStyle,
+        on = "",
+        i = 0;
+      for (let p of str.split(re)) {
+        if (p) ((ctx.fillStyle = i % 2 ? renk : asil), dol(p, x + olc(on).width, y));
+        ((on += p), i++);
+      }
+      ctx.fillStyle = asil;
+      return;
+    }
+    if (harfSatiri(ctx, str)) {
+      ctx.imageSmoothingQuality = "high";
+      let r = Math.max(1, ctx.lineWidth * 0.3),
+        rs = kontur ? rakamSiluet(HARF_KENAR) : null;
+      if (kontur && !(ctx.lineWidth > 0)) return;
+      for (let g of harfDiz(ctx, str, olc)) {
+        let gx = x + g.x,
+          gy = y + g.alt - g.gh,
+          im = kontur ? (g.h ? harfSil : rs) : g.h ? harfImg : rakamImg;
+        if (kontur) for (let a = 0; a < 8; a++) ctx.drawImage(im, g.m[0], g.m[1], g.m[2], g.m[3], gx + Math.cos((a * Math.PI) / 4) * r, gy + Math.sin((a * Math.PI) / 4) * r, g.gw, g.gh);
+        else ctx.drawImage(im, g.m[0], g.m[1], g.m[2], g.m[3], gx, gy, g.gw, g.gh);
+      }
+      return;
+    }
     if (ctx._cumle || !rakamVar(str)) return kontur ? kon(str, x, y) : dol(str, x, y);
     let cx = x,
       kay = kontur ? null : rakamKaynak(ctx._rakamRenk);
@@ -8210,13 +8378,19 @@ function cumleMi(v) {
     if (!this.canvas || !this.scene || !this.frame?.source) return this;
     // altın rakamlar: tuval bir kez sarılır; rakam rengi (kritik, iyileşme vb.) nesnenin yazı renginden okunur
     if (this.context && rakamImg) (rakamTuval(this.context), (this.context._rakamRenk = this._rakamRenk ?? this.style.color), (this.context._cumle = this.__rol === "murekkep" || cumleMi(this._text))); // parşömende sayı da mürekkeptir
+    if (this.context) this.context._vurgu = this.__vurgu ?? null;
+    let harfli = this.context?._rakam ? harfMi(this) : !1;
+    if (this.context) ((this.context._harf = harfli), (this.context._harfBas = harfli && this.__harfBas ? String(this._text).split("\n")[0].trim() : null));
+    // kapalı düğme: harf değişmez, altın soluklaşır
+    if (harfli && this.__harf && this.__rol && this.__rol !== "altin") (this.setTint(0x9a9ca2), (this.__harfGri = !0));
+    else if (this.__harfGri) ((this.__harfGri = !1), this.__rol !== "altin" && this.clearTint());
     // Crimson Text bitişik harf aralığı (kerning) kullanır: Phaser harf aralığı verilince harfleri tek tek, aralıksız
     // genişlikle çizip son harfleri kırpıyordu ("SANDIĞI" → "SANDIĞ"). Harf aralığı kapalı; İ noktası ve Ş çengeli
     // kesilmesin diye üst ve altta küçük pay
     this.letterSpacing = 0;
     // N117: salt sayı yazısı altın rakam görselinden çizilir; üstüne rol tonlaması binerse koyulaşır
     if (this.__rol === "altin" && !this.__ozelDolgu) {
-      let sayi = this.context && !this.context._cumle && rakamVar(Array.isArray(this._text) ? this._text.join("") : String(this._text)),
+      let sayi = harfli || (this.context && !this.context._cumle && rakamVar(Array.isArray(this._text) ? this._text.join("") : String(this._text))),
         // çok satırlı yazıda nesne tonlaması paragrafın tümüne biniyordu (cümle ortasında renk değişiyordu): düz renk
         cok = this.context && this.getWrappedText(Array.isArray(this._text) ? this._text.join("\n") : String(this._text)).length > 1,
         duz = sayi ? "#e9b552" : cok ? this.__altinRenk : null; // ₺ gibi işaretler de rakamlar gibi altın
@@ -9017,6 +9191,7 @@ class Ze extends Phaser.Scene {
     }
     this.baslaKap = a;
     (a.add([i, r, n]),
+      r.type === "Image" && Cam(this, r, a),
       a.setSize(t + 100, s + 40).setInteractive({ useHandCursor: !0 }),
       this.tweens.add({ targets: a, alpha: 1, delay: 150, duration: 400 }),
       this.tweens.add({
@@ -12164,7 +12339,7 @@ function bolumSayfalari(e, t) {
 // N45: ilk açılış iki aşamalı. Boot yalnız açılış ekranının görsellerini indirir (≈1,6 MB); geri kalanı "Arka" sahnesi
 // öncelik sırasıyla indirir: (1) harita ve tanıtımın kullandıkları, (2) kalan görseller, (3) sesler. Haritaya / tanıtıma
 // geçiş görseller tamamlanmadan yapılmaz (eksik görsel ya da yedek çizim olmaz); yedek çizimler set bittikten sonra üretilir.
-var ACILIS_SETI = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo", "ana_kuzgun", "ana_kurdele", "menu_ad_plakasi", "ikon_bilgi", "ikon_dil", "dugme_ana", "dg_ana", "dg_ikincil", "dg_tehlike", "dg_pasif", "dg_k_ana", "dg_k_ikincil", "dg_k_tehlike", "dg_k_pasif", "kivilcim"];
+var ACILIS_SETI = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo", "ana_kuzgun", "ana_kurdele", "menu_ad_plakasi", "ikon_bilgi", "ikon_dil", "dugme_ana", "dg_ana", "dg_ikincil", "dg_tehlike", "dg_pasif", "dg_k_ana", "dg_k_ikincil", "dg_k_tehlike", "dg_k_pasif", "cam_dg_ana", "cam_dg_ikincil", "cam_dg_tehlike", "cam_dg_pasif", "cam_dg_k_ana", "cam_dg_k_ikincil", "cam_dg_k_tehlike", "cam_dg_k_pasif", "cam_dugme_ana", "kivilcim"];
 // N46-2: DEVAM yalnız haritanın kendi setini bekler; gerisi haritadayken arkada iner (pencere/savaş açılırsa o zaman beklenir)
 var HARITA_SETI = /^(rek_|ana_|logo|acilis|harita_(cag\d|zemin_|bayragi)|dunya|ikon|rozet|stage_|donus|takviye|baslik|hud_kaynak|ui_|z_|duman|guc_|haberci|yuk_muhur|bildirim_muhru$|agac_ad_plakasi$|panel_golge|panel_kucuk|dugme_(kapat|yuvarlak|ikincil|tehlike)|sus_|brf_|asker$|dugum_|yol_iz|sv_el$|parcacik|kivilcim|kahraman_[A-Za-z]+_portre$|kahraman_(aldric|sarya|velmora|thorgar)$|dusman_(goblin|hayalet|haydut_zirhli|iskelet|kuzgun)$|boss_(kemik_krali|seridi)$)/;
 var ARKA = { hazir: !1, oran: 0, bekleyen: [], harita: !1, haritaBekleyen: [] };
@@ -12492,7 +12667,7 @@ class ls extends Phaser.Scene {
   }
 }
 async function Ua() {
-  let rk = rakamYukle();
+  let rk = Promise.all([rakamYukle(), harfYukle()]);
   let e = document.fonts;
   if (!e) return void (await rk);
   let t = [
@@ -12750,6 +12925,7 @@ const DUGME_YAZI = "#fbe3a6";
 const DUGME_KONTUR = { blue: "#0a163e", red: "#3c0808", stone: "#111722", dark: "#111722", gold: "#3a2206" };
 function dugmeYazisi(t, plaka, renk) {
   t.__konturRenk = DUGME_KONTUR[renk];
+  t.__harf = !0;
   let boy = YAZI_TABAN; // N171: dugme_yazisi rolü tek boy; boy plakadan türemez, plaka yazıya göre büyür
   t.setFontSize(boy);
   t.setFontStyle("800");
@@ -17726,18 +17902,12 @@ class _s extends Phaser.Scene {
           mt = null;
         for (let fs of [37, 35, 33]) {
           mt?.destroy();
-          mt = this.add.text(O2, W2, y ? vakaMetin(x) : m("vaka.kilitli", { n: x }), {
-            fontFamily: Gs,
-            fontStyle: "700",
-            fontSize: Math.round(fs * h) + "px",
-            color: "#3a2614",
-            lineSpacing: 10 * h,
-            wordWrap: { width: SW, useAdvancedWrap: !0 },
-          }).setOrigin(0.5, 0);
-          if (mt.height <= SH) break;
+          mt = basHarfliMetin(this, y ? vakaMetin(x) : m("vaka.kilitli", { n: x }), { fontFamily: Gs, fontStyle: "700", fontSize: Math.round(fs * h) + "px", color: "#33200f" }, SW, 14 * h);
+          if (mt.yuk <= SH) break;
         }
+        if (y) mt.metinler.forEach((q, i) => vurgula(q, "#8a1f14", i === 0 && mt.metinler.length > 1 ? vakaMetin(x) : ""));
         // metin sayfanın yazı alanında dikeyde ortalı (kısa metin sayfanın tepesinde kalıyordu)
-        mt.setY(f(0, 0.47)[1] - mt.height / 2);
+        mt.setPosition(O2, f(0, 0.47)[1] - mt.yuk / 2);
         (_.add(mt),
           _.add(this.add.text(...f(0.705, 0.86), r + 1 + " / " + s.length, { ...U, fontSize: Math.round(30 * h) + "px", color: "#3e2408" }).setOrigin(0.5)));
       };
@@ -19037,6 +19207,7 @@ class _s extends Phaser.Scene {
     {
       // krallık adı plakanın sağ süsüne binmez
       plakaOturt(this.children.list.at(-1), kx - kp / 2, UC, kp, "HE", PLAKA_YUVA.x, 0.3);
+      if (this.isimPlaka) Cam(this, this.isimPlaka)?.setDepth(61);
     }
     // Krallık Gücü: krallık plakasının altında; yükseldiyse sayaç tırmanır. Dokununca güç ve sıralama penceresi
     {
@@ -19073,14 +19244,16 @@ class _s extends Phaser.Scene {
     r.forEach(([l, d, h], u) => {
       let f = s - (r.length - u) * (n + o) + o + n / 2;
       this.ustPlaka.push({ x: f, y: UC, w: n, h: Math.round(n * PLAKA_YUVA.oran) });
+      let lv = null;
       if (M("hud_kaynak_plakasi")) {
-        let _ = this.add.image(f, UC, "hud_kaynak_plakasi").setDepth(60.5);
-        _.setDisplaySize(n, (n * _.height) / _.width);
+        lv = this.add.image(f, UC, "hud_kaynak_plakasi").setDepth(60.5);
+        lv.setDisplaySize(n, (n * lv.height) / lv.width);
       }
       madalyonSimge(this, f - n / 2, UC, n, l).setDepth(61);
       ((this.plakaYazi ??= [])[u] = altinRakam(kt[u], l === "ikon_hazine" ? "#f2c45a" : l === "ikon_elmas" ? "#9fd0ff" : "#f0d9a8"));
       // elmasta sağdaki + mührüne de yer kalır: kullanılabilir yuva solda biter
       plakaOturt(this.plakaYazi[u], f - n / 2, UC, n, "88", PLAKA_YUVA.x, PLAKA_YUVA.en);
+      if (lv) Cam(this, lv)?.setDepth(this.plakaYazi[u].depth);
       if (l === "ikon_elmas") {
         // elmas plakası: sağ ucunda "+" mührü, dokununca Kraliyet Hazinedarı açılır
         let px = f + n / 2 - n * 0.075;
@@ -20151,7 +20324,7 @@ class _s extends Phaser.Scene {
         (bz.on("pointerdown", () => bim.setTint(14737632)),
           bz.on("pointerout", () => bim.clearTint()),
           bz.on("pointerup", () => (bim.clearTint(), basla())));
-        sb.add([bim, yz, bz]);
+        (sb.add([bim, yz]), Cam(this, bim, sb), sb.add(bz));
       } else sb = F(this, BX, BY, 400, 110, m("map.play"), () => basla(), "red", { icon: "ikon_kilic", size: 38 });
       this.tweens.add({ targets: sb, scale: 1.035, duration: 900, yoyo: !0, repeat: -1, ease: "Sine.InOut", delay: 400 });
       t.once("destroy", () => this.time.delayedCall(0, () => this.tweens.getTweens().forEach((tw) => tw.targets?.some((x) => x && "scene" in x && !x.scene) && tw.remove())));
@@ -21443,6 +21616,7 @@ class _s extends Phaser.Scene {
             if (ust) {
               let y = Yazi(this, 0, 172, ust, { ...z(36, v.gecen.length ? "#ffb29a" : "#ffe39a", "900"), stroke: "#120a04", strokeThickness: 6 }, AW - 260);
               t.add([this.add.nineslice(0, 172, "z_fiyat_plakasi", void 0, y.displayWidth + 110, 66, 40, 40, 28, 28), y]);
+              Cam(this, y.parentContainer.list.at(-2));
             }
           }, () => {});
         }
@@ -24895,6 +25069,8 @@ class Zt {
       if (M("z_fiyat_plakasi")) {
         let pl = e.add.nineslice(0, etiket.y, "z_fiyat_plakasi", void 0, (etiket.width + 90) / 0.6, 76 / 0.6, 40, 40, 28, 28).setScale(0.6);
         (n.addAt(pl, n.getIndex(etiket)), this.adlar.unshift(pl));
+        let cm = Cam(e, pl, n);
+        cm && this.adlar.push(cm);
       }
     }
     for (let l of a) {
@@ -28846,10 +29022,12 @@ class Os extends Phaser.Scene {
     ) {
       // plakalar, hız ve duraklat aynı çizgide; plakanın madalyonu düğmenin gövdesiyle aynı irilikte (uç süsler değil gövdeler eşit)
       // ölçü düğmeden gelir (132): plakalar ona büyütülür; dar ekranda (iPad) beşi birlikte sığan en büyük boyu alır
-      let nB = Math.min(PLAKA_YUVA.tam, Math.floor((O - 10 - 3 * 6 - 8 - 10) / (3 + 2 * PLAKA_YUVA.dugme))),
+      let levhalar = [],
+        nB = Math.min(PLAKA_YUVA.tam, Math.floor((O - 10 - 3 * 6 - 8 - 10) / (3 + 2 * PLAKA_YUVA.dugme))),
         e = (u, s, a) => {
           let t = 10 + nB / 2 + u * (nB + 6),
             i = this.add.image(t, PLAKA_YUVA.cizgi, "hud_kaynak_plakasi");
+          levhalar.push(i);
           i.setDisplaySize(nB, (nB * i.height) / i.width);
           let n = madalyonSimge(this, t - nB / 2, PLAKA_YUVA.cizgi, nB, s);
           return (n.setDepth(1), { x: t - nB / 2 + nB * 0.61 });
@@ -28857,7 +29035,7 @@ class Os extends Phaser.Scene {
       ((this.hpText = altinRakam(this.add.text(e(0, M("ikon_can") ? "ikon_can" : "ikon_kalp", 0.62).x, 70, "0", Z(46)).setOrigin(0.5), "#f0d9a8")),
         (this.goldText = altinRakam(this.add.text(e(1, "ikon_altin", 0.62).x, 70, "0", Z(46, "#f4dc90")).setOrigin(0.5))),
         (this.waveText = altinRakam(this.add.text(e(2, "ikon_dalga", 0.55).x, 70, "0", Z(46)).setOrigin(0.5), "#f0d9a8")),
-        [this.hpText, this.goldText, this.waveText].forEach((q, u) => plakaOturt(q, 10 + u * (nB + 6), PLAKA_YUVA.cizgi, nB)),
+        [this.hpText, this.goldText, this.waveText].forEach((q, u) => (plakaOturt(q, 10 + u * (nB + 6), PLAKA_YUVA.cizgi, nB), Cam(this, levhalar[u]))),
         (this.ustBoy = nB * PLAKA_YUVA.dugme),
         (this.ustSag = 10 + 3 * (nB + 6)));
     } else {
@@ -29364,6 +29542,7 @@ class Os extends Phaser.Scene {
       if (M("z_fiyat_plakasi")) (lv.destroy(), (lv = this.add.nineslice(0, -14, "z_fiyat_plakasi", void 0, LW + 24, 60, 40, 40, 28, 28)));
       else (lv.fillStyle(0x0b0f1c, 0.88), lv.fillRoundedRect(-LW / 2, -14 - LH / 2, LW, LH, 12), lv.lineStyle(2, 0xa8853c, 1), lv.strokeRoundedRect(-LW / 2, -14 - LH / 2, LW, LH, 12));
       s.add([lv, ad]);
+      if (lv.type === "NineSlice") Cam(this, lv, s);
       (this.bossYeni = { dol, iz, iw }), (this.bossBarX = [0, 0]), (this.bossBar = s), this.bossFill?.destroy(), (this.bossFill = this.add.graphics()), a.destroy(); // her boş boss çubuğunda iki Graphics sızıyordu (T19)
       return;
     }
@@ -30029,7 +30208,7 @@ class Os extends Phaser.Scene {
               }
             }
             W = Math.min(WMAX, Math.max(W, adT.width, 380));
-            let mt = ne(this, 0, 0, metin, W, FS, "#f2f3f8");
+            let mt = vurgula(ne(this, 0, 0, metin, W, FS, "#f6ead0"), "#ffcf6e"); // sıcak krem gövde, özel adlar altın
             // bölme sözcük kırılımıyla taşarsa sütunu biraz aç
             for (let k = 0; k < 6 && mt.height > Lmax * satH && W < WMAX; k++) ((W = Math.min(WMAX, W * 1.08)), mt.setWordWrapWidth(W, !0));
             if (mt.height > yaziH) kutu(mt, W, yaziH, 28);

@@ -332,8 +332,9 @@ class DuelloHud extends BekciHud {
       c.add([this.add.rectangle(x0, 20, iw, ih, 1311753).setOrigin(t ? 1 : 0, 0.5), dol, fr, ad]);
       return { dol, iw, t };
     });
-    this.add.nineslice(T / 2, 66, "z_fiyat_plakasi", void 0, 180, 70, 40, 40, 28, 28);
+    let sureLv = this.add.nineslice(T / 2, 66, "z_fiyat_plakasi", void 0, 180, 70, 40, 40, 28, 28);
     this.sureT = Yazi(this, T / 2, 66, "", { ...rolStil("deger_altin"), fontSize: "46px", stroke: "#120a04", strokeThickness: 5 });
+    Cam(this, sureLv);
     hs(this, T - 76 - Be, 80, 112, "ikon_duraklat", () => this.duraklat());
     this.yuvaKur();
     b.hudUstu = (e) => {

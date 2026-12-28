@@ -125,6 +125,27 @@ function Yazi(sc, x, y, metin, stil, en, ox = 0.5) {
   let q = sc.add.text(x, y, metin, stil).setOrigin(ox, 0.5);
   return en ? sigdir(q, en) : q;
 }
+// 28 Ara: levhanın camı yazının ÜSTÜNDE durur. Cam görseli levhayla aynı ölçüde hazırlandığı için aynı yer, boy ve dilimle
+// konur (araclar/altin_yazi/uret.py). Yazı eklendikten sonra çağrılır; kap verilirse kaba, yoksa sahneye aynı derinlikte.
+function Cam(sc, levha, kap) {
+  let k = "cam_" + levha.texture.key;
+  if (!M(k) || !sc.textures.exists(k)) return null;
+  let c =
+    levha.type === "NineSlice"
+      ? sc.add.nineslice(0, 0, k, void 0, levha.width, levha.height, levha.leftWidth, levha.rightWidth, levha.is3Slice ? 0 : levha.topHeight, levha.is3Slice ? 0 : levha.bottomHeight)
+      : sc.add.image(0, 0, k);
+  c.levha = levha;
+  c.uy = () => {
+    let k1 = "cam_" + levha.texture.key;
+    if (c.texture.key !== k1 && sc.textures.exists(k1)) c.setTexture(k1);
+    if (levha.type === "NineSlice") c.setSize(levha.width, levha.height);
+    c.setPosition(levha.x, levha.y).setScale(levha.scaleX, levha.scaleY).setOrigin(levha.originX, levha.originY).setVisible(levha.visible);
+    return c;
+  };
+  (c.uy(), c.setDepth(levha.depth));
+  (kap ?? levha.parentContainer)?.add(c);
+  return c;
+}
 // içerik kadar görsel kutu: yazı görselin iç yuvasında ortalanır, kutu yazıya göre boyanır (enAz altına inmez).
 // Yükseklik geçidin ölçtüğü mürekkep kutusundan hesaplanır (satır boşluğu yuvaya sayılmaz). (x, y) görselin ortası.
 function Plaka(sc, x, y, gorsel, metin, rol, o = {}) {
@@ -134,9 +155,11 @@ function Plaka(sc, x, y, gorsel, metin, rol, o = {}) {
     W = o.gen ?? Math.ceil(t.width / (x1 - x0)),
     H = Math.max(o.enAz ?? 0, Math.ceil((t.height - 0.44 * satir) / (y1 - y0)) + 8),
     c = sc.add.container(x, y);
-  if (M(gorsel)) c.add(C(sc, 0, 0, gorsel, 1).setDisplaySize(W, H));
+  let lv = M(gorsel) ? C(sc, 0, 0, gorsel, 1).setDisplaySize(W, H) : null;
+  if (lv) c.add(lv);
   t.setPosition(o.dx ?? 0, ((y0 + y1) / 2 - 0.5) * H);
   c.add(t);
+  if (lv) Cam(sc, lv, c);
   c.yazi = t;
   c.yuk = H;
   return c;
@@ -252,7 +275,7 @@ function savasDugmesi(e, x, y, gen, yazi, cb) {
   if (t.width > gen * 0.68) t.setScale((gen * 0.68) / t.width);
   let z0 = e.add.zone(0, y0, gen * 0.92, Math.max(116, im.displayHeight * 0.7)).setInteractive({ useHandCursor: !0 });
   (z0.on("pointerdown", () => im.setTint(14737632)), z0.on("pointerout", () => im.clearTint()), z0.on("pointerup", () => (im.clearTint(), V("click", { volume: 0.7 }), cb())));
-  return (c.add([im, t, z0]), c);
+  return (c.add([im, t]), Cam(e, im, c), c.add(z0), c);
 }
 // kapat düğmesi: konumu panelin iç yuvasından (çerçeve çizgisinin 24 birim içi); N151-4 / N171
 function KapatYer(sc, PW, PH, ox = 0, oy = 0, R = 46) {
@@ -296,7 +319,7 @@ function menuDugme(e, x, y, yazi, cb, birincil, W = MENU.dugmeG, H = MENU.dugmeY
   (z0.on("pointerdown", () => bas(!0)), z0.on("pointerout", () => bas(!1)), z0.on("pointerup", () => (bas(!1), V("click", { volume: 0.7 }), cb())));
   if (birincil === "tehlike") t.y -= H * 0.11; // tehlike görselinin plakası resmin ortasından yukarıda
   c.yazi = t;
-  return (c.add([g, t, z0]), c);
+  return (c.add([g, t]), Cam(e, g, c), c.add(z0), c);
 }
 // N88: okunmamış / yeni işareti tek görsel (bildirim_muhru gelene kadar kızıl mühür); sayı ortada
 function bildirimMuhru(sc, x, y, r, sayi) {
@@ -360,7 +383,9 @@ function Dugme(e, t, s, a, i, r, n, o = "gold", l = {}) {
       sx = sy;
       if (W < enAz) ((sx = (sy * W) / enAz), (W = enAz));
       (g.setSize(W, g.height), g.setScale(sx, sy), g.setPosition(0, -(orta0 - g.height / 2) * sy), bas ? g.setTint(0xbdbdbd) : g.clearTint());
-    };
+      cam?.uy();
+    },
+    cam = null;
   (v(!1), d.add(g));
   let E = null,
     iw = 0;
@@ -380,6 +405,7 @@ function Dugme(e, t, s, a, i, r, n, o = "gold", l = {}) {
   let BOY = dugmeYazisi(B, i * (buyuk ? 0.72 : 0.76), o);
   if (E && B.text) ((iw = Math.min(i * 0.56, BOY * 1.15)), E.setScale(E.scaleX * (iw / Math.max(E.displayWidth, E.displayHeight))));
   let N = e.add.zone(0, 0, Math.max(a + 10, 120), Math.max(i + 14, 120)).setInteractive({ useHandCursor: !0 });
+  if (!yuv) cam = Cam(e, g, d);
   (d.add(N),
     (d.zone = N),
     N.on("pointerdown", () => u && (v(!0), e.tweens.add({ targets: d, scale: 0.97, duration: 60 }))),
