@@ -54,6 +54,7 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(GoogleGiris.class);
         super.onCreate(savedInstanceState);
         getWindow().getDecorView().setBackgroundColor(Color.BLACK);
         if (Build.VERSION.SDK_INT >= 28) {
@@ -78,6 +79,65 @@ public class MainActivity extends BridgeActivity {
     }
 }
 G
+
+# Google ile giris: Android'in kendi kimlik kitapligi (Credential Manager). Oyun GoogleGiris.giris({istemci}) cagirir, kimlik jetonu Firebase'e gider.
+cat > "$(dirname "$J")/GoogleGiris.java" <<'G'
+package com.dynastysiege;
+
+import androidx.core.content.ContextCompat;
+import androidx.credentials.Credential;
+import androidx.credentials.CredentialManager;
+import androidx.credentials.CredentialManagerCallback;
+import androidx.credentials.GetCredentialRequest;
+import androidx.credentials.GetCredentialResponse;
+import androidx.credentials.exceptions.GetCredentialCancellationException;
+import androidx.credentials.exceptions.GetCredentialException;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
+
+@CapacitorPlugin(name = "GoogleGiris")
+public class GoogleGiris extends Plugin {
+    @PluginMethod
+    public void giris(PluginCall c) {
+        String istemci = c.getString("istemci");
+        if (istemci == null || istemci.isEmpty()) { c.reject("istemci yok"); return; }
+        GetCredentialRequest ist = new GetCredentialRequest.Builder()
+            .addCredentialOption(new GetSignInWithGoogleOption.Builder(istemci).build())
+            .build();
+        CredentialManager.create(getContext()).getCredentialAsync(getActivity(), ist, null, ContextCompat.getMainExecutor(getContext()),
+            new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
+                @Override
+                public void onResult(GetCredentialResponse r) {
+                    try {
+                        Credential k = r.getCredential();
+                        if (!GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL.equals(k.getType())) { c.reject("kimlik turu " + k.getType()); return; }
+                        JSObject o = new JSObject();
+                        o.put("jeton", GoogleIdTokenCredential.createFrom(k.getData()).getIdToken());
+                        c.resolve(o);
+                    } catch (Exception e) {
+                        c.reject("kimlik okunamadi", e);
+                    }
+                }
+
+                @Override
+                public void onError(GetCredentialException e) {
+                    if (e instanceof GetCredentialCancellationException) {
+                        JSObject o = new JSObject();
+                        o.put("iptal", true);
+                        c.resolve(o);
+                    } else c.reject(e.getType() + ": " + e.getMessage());
+                }
+            });
+    }
+}
+G
+sed -i '0,/^dependencies {/s//dependencies {\n    implementation "androidx.credentials:credentials:1.5.0"\n    implementation "androidx.credentials:credentials-play-services-auth:1.5.0"\n    implementation "com.google.android.libraries.identity.googleid:googleid:1.1.1"/' android/app/build.gradle
+grep -q 'googleid:1.1.1' android/app/build.gradle || exit 1
 
 # Buyuk dosyalar ana pakette kalamaz (Play siniri: ana paket 200 MB). Oyun gorselleri, videolar ve sesler kurulumla birlikte gelen
 # varlik paketine (install-time asset pack) tasinir: telefonda ayni assets/public yolunda gorunur, oyun kodu degismez, ayrica indirme yoktur.

@@ -55,6 +55,8 @@
 >
 > **Basis Universal transcoder** — Copyright Binomial LLC. Apache License 2.0 (https://github.com/BinomialLLC/basis_universal).
 >
+> **Google "G" simgesi** — Google'ın FirebaseUI-Android deposundan (Apache License 2.0), değiştirilmeden; yalnız "Google ile Giriş Yap" düğmesinde. Google markasıdır.
+>
 > **Capacitor** — Copyright Ionic / Capacitor contributors. MIT License. **@capacitor-community/admob**, **@capacitor-community/in-app-review**, **cordova-plugin-purchase** (+ storekit2): ilgili paket yazarları, MIT License.
 >
 > Reklamlar Google AdMob (Google Mobile Ads SDK) ile gösterilir; satın almalar Apple StoreKit ve Google Play Billing ile yapılır.

@@ -1,4 +1,4 @@
-// ===== HESAP VE BULUT KAYIT (27 Ara): Apple ile giriş isteğe bağlı; bağlı hesabın kaydı kayit/{uid} belgesinde durur. =====
+// ===== HESAP VE BULUT KAYIT (27 Ara): iPhone'da Apple, Android'de Google (28 Ara) ile giriş isteğe bağlı; bağlı hesabın kaydı kayit/{uid} belgesinde durur. =====
 // Kimlik anonim Firebase hesabıdır (lig.js); Apple'a bağlanınca aynı hesap başka telefonda da açılır.
 // n = kaydın sürüm numarası: yalnız bir artarak yazılır, iki telefon birbirinin ilerlemesini sessizce ezemez.
 var Hesap = (() => {
@@ -9,8 +9,12 @@ var Hesap = (() => {
     mesgul = !1,
     oku = () => JSON.parse(localStorage.getItem(D) ?? "null") ?? { bagli: !1, n: 0, son: "", z: 0 },
     yaz = (d) => localStorage.setItem(D, JSON.stringify(d)),
-    eklenti = () => window.__FB?.apple ?? (window.Capacitor?.getPlatform?.() === "ios" ? window.Capacitor.Plugins?.SignInWithApple : null);
-  let acik = () => Lig.acik() && !!eklenti(),
+    eklenti = () => window.__FB?.apple ?? (window.Capacitor?.getPlatform?.() === "ios" ? window.Capacitor.Plugins?.SignInWithApple : null),
+    // Android: araclar/android_hazirla.sh'in yazdığı GoogleGiris parçası; istemci = Firebase'in "Web client ID" değeri (gizli değildir)
+    gIstemci = () => window.__FB?.istemci ?? window.HK_ORTAM?.fb?.google,
+    gEklenti = () => window.__FB?.google ?? (window.Capacitor?.getPlatform?.() === "android" && gIstemci() ? window.Capacitor.Plugins?.GoogleGiris : null),
+    google = () => !!gEklenti();
+  let acik = () => Lig.acik() && !!(eklenti() || gEklenti()),
     bagli = () => Lig.acik() && oku().bagli,
     // yarım savaşın anlık görüntüsü buluta gitmez: yalnız ilerleme
     paket = () => JSON.stringify({ ...P(), snapshot: null }),
@@ -64,15 +68,20 @@ var Hesap = (() => {
     let r = await eklenti().authorize({ clientId: "com.dynastysiege", redirectURI: "https://localhost", scopes: "" });
     return r.response;
   }
+  // oyuncu pencereyi kapatırsa null; başka her aksaklık hata olarak çıkar
+  async function kimlikAl() {
+    if (google()) {
+      let r = await gEklenti().giris({ istemci: gIstemci() });
+      return r.iptal ? null : { jeton: r.jeton, saglayici: "google.com" };
+    }
+    let c = await appleKimlik().catch(() => null);
+    return c && { jeton: c.identityToken, saglayici: "apple.com", kod: c.authorizationCode };
+  }
   // "yok": vazgeçti · "yeni": bu telefonun kaydı hesaba yedeklendi · kayıt: hesapta zaten ilerleme var
   async function baglan() {
-    let c;
-    try {
-      c = await appleKimlik();
-    } catch (e) {
-      return "yok";
-    }
-    let uid = await Lig.appleBagla(c.identityToken);
+    let c = await kimlikAl();
+    if (!c) return "yok";
+    await Lig.appleBagla(c.jeton, c.saglayici);
     yaz({ ...oku(), bagli: !0, n: 0, son: "" });
     let uz = await uzak();
     if (!uz) return (await gonder({ n: 0 }), "yeni");
@@ -84,15 +93,17 @@ var Hesap = (() => {
     let l = P().lig,
       ben = await Lig.uid();
     if (oku().bagli) {
-      let c = await appleKimlik();
-      (await Lig.appleBagla(c.identityToken), await Lig.appleIptal(c.authorizationCode).catch(() => {}));
+      let c = await kimlikAl();
+      if (!c) return !1;
+      (await Lig.appleBagla(c.jeton, c.saglayici), c.kod && (await Lig.appleIptal(c.kod).catch(() => {})));
     }
     if (P().ittifak?.id) await Ittifak.ayril();
     if (l?.id && l.hafta === ligHafta()) await Lig.ist("PATCH", "lig/" + l.id + "?updateMask.fieldPaths=" + encodeURIComponent("u.`" + ben + "`"), { fields: {} });
     (await Lig.ist("DELETE", "posta/" + ben), await Lig.ist("DELETE", "kayit/" + ben), await Lig.hesapSil());
     (localStorage.removeItem(D), (P().lig = null), (P().ittifak = null), P().duello && ((P().duello.liste = null), (P().duello.intikam = [])), j());
+    return !0;
   }
-  return { kilitli: () => mesgul, acik, bagli, iste, esitle, baglan, sil, uygula, gonder, zaman: () => oku().z, yildizSay };
+  return { kilitli: () => mesgul, google, acik, bagli, iste, esitle, baglan, sil, uygula, gonder, zaman: () => oku().z, yildizSay };
 })();
 
 function hesapZaman(z) {
@@ -108,6 +119,17 @@ function appleDugme(sc, x, y, cb) {
   (g.fillStyle(16777215), g.fillRoundedRect(-W / 2, -52, W, 104, 22));
   let zn = sc.add.zone(0, 0, W, 112).setInteractive({ useHandCursor: !0 });
   return (zn.on("pointerup", cb), c.add([g, t, zn]), c);
+}
+// Google'ın düğme kuralı: beyaz zemin, ince gri çerçeve, solda Google'ın kendi renkli G resmi, koyu gri Roboto yazı
+function googleDugme(sc, x, y, cb) {
+  let c = sc.add.container(x, y),
+    g = sc.add.graphics(),
+    t = Yazi(sc, 36, 0, m("hesap.google"), { fontFamily: "Roboto, Arial, sans-serif", fontSize: "40px", fontStyle: "500", color: "#1f1f1f" }),
+    W = Math.max(560, t.width + 180),
+    lg = sc.add.image(36 - t.width / 2 - 46, 0, "google_g").setDisplaySize(52, 52);
+  (g.fillStyle(16777215), g.fillRoundedRect(-W / 2, -52, W, 104, 22), g.lineStyle(3, 7632247), g.strokeRoundedRect(-W / 2, -52, W, 104, 22));
+  let zn = sc.add.zone(0, 0, W, 112).setInteractive({ useHandCursor: !0 });
+  return (zn.on("pointerup", cb), c.add([g, lg, t, zn]), c);
 }
 function hesapAc(sc, neden) {
   sc.openModal(() => {
@@ -132,7 +154,7 @@ function hesapAc(sc, neden) {
           yz(-110, m(neden ? "hesap.neden." + neden : "hesap.aciklama"), z(36, "#e9e1cc", "800"));
           Hesap.acik() &&
             ic.add(
-              appleDugme(sc, 0, 60, async () => {
+              (Hesap.google() ? googleDugme : appleDugme)(sc, 0, 60, async () => {
                 if (is) return;
                 ((is = !0), V("ui_tik"), mesaj(m("hesap.bekle")));
                 try {
@@ -153,7 +175,10 @@ function hesapAc(sc, neden) {
             if (!sor) return ((sor = !0), V("ui_tik"), sl.setLabel(m("hesap.silSor")), void sc.toast(m("hesap.silNot")));
             ((is = !0), mesaj(m("hesap.bekle")));
             try {
-              (await Hesap.sil(), t.active && (sc.closeModal(), sc.toast(m("hesap.silindi"))));
+              let ok = await Hesap.sil();
+              if (!t.active) return;
+              if (!ok) return ((is = !1), ciz());
+              (sc.closeModal(), sc.toast(m("hesap.silindi")));
             } catch (e) {
               t.active && ((is = !1), mesaj(m("lig.yok")));
             }

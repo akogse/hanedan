@@ -61,19 +61,19 @@ var Lig = (() => {
     return r.json();
   }
   // Apple kimliği bu hesaba bağlanır; Apple hesabı daha önce başka kimliğe bağlandıysa o hesaba geçilir
-  async function appleBagla(jeton) {
+  async function appleBagla(jeton, saglayici = "apple.com") {
     let A = AY(),
       dene = async (bagla) => {
         let r = await fetch((A.giris ?? "https://identitytoolkit.googleapis.com") + "/v1/accounts:signInWithIdp?key=" + A.anahtar, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ postBody: "id_token=" + encodeURIComponent(jeton) + "&providerId=apple.com", requestUri: "http://localhost", returnSecureToken: !0, returnIdpCredential: !0, ...(bagla ? { idToken: bagla } : {}) }),
+          body: JSON.stringify({ postBody: "id_token=" + encodeURIComponent(jeton) + "&providerId=" + saglayici, requestUri: "http://localhost", returnSecureToken: !0, returnIdpCredential: !0, ...(bagla ? { idToken: bagla } : {}) }),
         });
         return r.json();
       },
       d = await dene((await anahtar()).jeton);
     if (!d.localId || !d.idToken) d = await dene();
-    if (!d.localId || !d.idToken) throw Error("apple " + (d.error?.message ?? d.errorMessage ?? ""));
+    if (!d.localId || !d.idToken) throw Error(saglayici + " " + (d.error?.message ?? d.errorMessage ?? ""));
     if (d.localId !== kasa.uid) onbellek = null;
     kasa = { uid: d.localId, jeton: d.idToken, yenile: d.refreshToken, son: Date.now() + (d.expiresIn ?? 3600) * 1000 };
     localStorage.setItem("hk-lig", JSON.stringify(kasa));
