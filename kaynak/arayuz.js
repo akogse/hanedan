@@ -146,23 +146,26 @@ function Cam(sc, levha, kap) {
   (kap ?? levha.parentContainer)?.add(c);
   return c;
 }
-// sayfa başı: ilk harf iki satır boyunda dökme altın, metin yanından sarar. Kap döner (yukseklik: kap.yuk); üst kenar y = 0, yatayda ortalı
+// sayfa başı: ilk harf iki satır boyunda kızıl mürekkep, metin yanından sarar. Kap döner (yukseklik: kap.yuk); üst kenar y = 0, yatayda ortalı
 function basHarfliMetin(sc, metin, stil, W, ara) {
   let kap = sc.add.container(0, 0),
     fs = parseFloat(stil.fontSize),
     ilk = metin[0],
     st = { ...stil, lineSpacing: ara },
     t0 = sc.add.text(0, 0, metin, { ...st, wordWrap: { width: W, useAdvancedWrap: !0 } });
-  if (!harfImg || !HARF[ilk] || !/\p{Lu}/u.test(ilk) || t0.getWrappedText().length < 5) {
+  if (!/\p{Lu}/u.test(ilk) || t0.getWrappedText().length < 5) {
     (t0.setPosition(-W / 2, 0), kap.add(t0), (kap.yuk = t0.height), (kap.metinler = [t0]));
     return kap;
   }
-  let sat = (sc.add.text(0, 0, "A\nA", st).setVisible(!1)),
-    adim = sat.height - sc.make.text({ text: "A", style: st, add: !1 }).height;
-  sat.destroy();
-  let boy = (adim + fs * 0.66) / HARF_BOY,
-    b = sc.add.text(-W / 2, 0, ilk, { fontFamily: stil.fontFamily, fontStyle: "700", fontSize: boy + "px", color: "#d9b25a", stroke: "#2a1606", strokeThickness: 4 });
-  ((b.__harf = !0), b.setText(ilk), b.setShadow(0, 3, "rgba(60,30,8,0.55)", 5, !0, !0));
+  // satır adımı: aynı tiple iki ve bir satırlık ölçüm farkı
+  let olc = sc.add.text(0, 0, "A\nA", st),
+    adim = olc.height;
+  ((adim -= olc.setText("A").height), olc.destroy());
+  // baş harf aynı kalemin kızıl mürekkebiyle (el yazmalarındaki gibi); boyu iki satırın büyük harf yüksekliğine göre
+  let bas = { fontFamily: stil.fontFamily, fontStyle: "400", color: "#7a1a12" },
+    b = sc.add.text(-W / 2, 0, ilk, { ...bas, fontSize: "100px" }),
+    BH = t0.context.measureText("H").actualBoundingBoxAscent || fs * 0.66;
+  b.setFontSize((parseFloat(b.style.fontSize) * (adim + BH)) / Math.max(1, b.context.measureText(ilk).actualBoundingBoxAscent));
   let bw = b.width + fs * 0.2,
     kalan = metin.slice(1).trimStart(),
     bitisik = metin[1] !== " ";

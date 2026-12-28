@@ -4560,6 +4560,13 @@ const ROL_GOLGE = {
   murekkep: [0, 1, "rgba(92,54,20,0.35)", 2],
 };
 const YAZI_ASIL = {};
+// 28 Ara: parşömendeki her yazı aynı kalemden çıkar (mürekkep rengi = parşömen): el yazması tipi, düz ağırlık. Küçük gözlü olduğu için boyu PARSOMEN_BOY kadar büyür.
+const PARSOMEN = "'Parsomen', 'Crimson Text', serif",
+  PARSOMEN_BOY = 1.12;
+function parsomenStil(st) {
+  if (rolBul(st.color) !== "murekkep") return st;
+  return { ...st, fontFamily: PARSOMEN, fontStyle: "400", fontSize: parseFloat(st.fontSize) * PARSOMEN_BOY + "px" };
+}
 // kontur: parşömende yok; diğerlerinde yalnız istenmişse, ince ve sıcak koyu (her yerde kalın siyah çerçeve yok)
 function rolKontur(t, kalin) {
   let rol = t.__rol;
@@ -4613,7 +4620,7 @@ function Bs() {
     return this.__rol ? YAZI_ASIL.setShadow.call(this, ...ROL_GOLGE[this.__rol], false, true) : YAZI_ASIL.setShadow.call(this, x, y, renk, bulanik, k, d);
   };
   e.text = function (...s) {
-    s[3] = okunurStil(s[3]);
+    s[3] = parsomenStil(okunurStil(s[3]));
     let a = t.apply(this, s);
     a.setResolution(Math.min(3, q * 1.25));
     return yaziRol(a, typeof a.style.color === "string" ? a.style.color : null);
@@ -12637,7 +12644,8 @@ async function Ua() {
     "400 30px 'Crimson Text'",
     "700 30px 'Crimson Text'",
     "600 30px 'Crimson Text'",
-  ].map((s) => e.load(s, "ĞğŞşİıÇçÖöÜü").catch(() => null));
+    "400 30px 'Parsomen'",
+  ].map((s) => e.load(s, "ĞğŞşİıÇçÖöÜü1").catch(() => null));
   await Promise.race([Promise.all([...t, rk]), new Promise((s) => setTimeout(s, 2500))]);
 }
 var he = {
@@ -17863,16 +17871,18 @@ class _s extends Phaser.Scene {
           SW = 1920 * h * 0.3,
           SH = 1080 * h * 0.66,
           mt = null;
-        for (let fs of [37, 35, 33]) {
+        // uzun sayfada harf küçülmez: satır biraz genişler, aralık sıkılır
+        for (let [ara, en] of [[8, 1], [3, 1.04], [-2, 1.08]]) {
           mt?.destroy();
-          mt = basHarfliMetin(this, y ? vakaMetin(x) : m("vaka.kilitli", { n: x }), { fontFamily: Gs, fontStyle: "700", fontSize: Math.round(fs * h) + "px", color: "#33200f" }, SW, 14 * h);
+          mt = basHarfliMetin(this, y ? vakaMetin(x) : m("vaka.kilitli", { n: x }), { fontFamily: Gs, fontStyle: "700", fontSize: "37px", color: "#33200f" }, 1920 * 0.3 * en, ara); // kitapla birlikte ölçeklenir
+          (mt.setScale(h), (mt.yuk *= h));
           if (mt.yuk <= SH) break;
         }
         if (y) mt.metinler.forEach((q, i) => vurgula(q, "#8a1f14", i === 0 && mt.metinler.length > 1 ? vakaMetin(x) : ""));
         // metin sayfanın yazı alanında dikeyde ortalı (kısa metin sayfanın tepesinde kalıyordu)
         mt.setPosition(O2, f(0, 0.47)[1] - mt.yuk / 2);
         (_.add(mt),
-          _.add(this.add.text(...f(0.705, 0.86), r + 1 + " / " + s.length, { ...U, fontSize: Math.round(30 * h) + "px", color: "#3e2408" }).setOrigin(0.5)));
+          _.add(this.add.text(...f(0.705, 0.86), r + 1 + " / " + s.length, { ...U, fontSize: Math.round(30 * h) + "px", color: "#3e2408" }).setOrigin(0.5).setScale(Math.min(1, h))));
       };
       // mektup sayfası: solda mühürlü zarf, sağda el yazısı mektup
       let mektupSayfa = (q) => {
@@ -17890,21 +17900,21 @@ class _s extends Phaser.Scene {
           mt = null;
         for (let fs of [37, 35, 33]) {
           mt?.destroy();
-          mt = this.add.text(O2, W2, var_ ? m("mektup." + (q + 1)) : m("mektup.kilitli", { n: MEKTUP_BOLUM[q] }), { fontFamily: Gs, fontStyle: var_ ? "italic 700" : "700", fontSize: Math.round(fs * h) + "px", color: var_ ? "#4a120c" : "#3a2614", lineSpacing: 10 * h, wordWrap: { width: SW, useAdvancedWrap: !0 } }).setOrigin(0.5, 0);
-          if (mt.height <= SH) break;
+          mt = this.add.text(O2, W2, var_ ? m("mektup." + (q + 1)) : m("mektup.kilitli", { n: MEKTUP_BOLUM[q] }), { fontFamily: Gs, fontStyle: var_ ? "italic 700" : "700", fontSize: fs + "px", color: var_ ? "#4a120c" : "#3a2614", lineSpacing: 8, wordWrap: { width: 1920 * 0.3, useAdvancedWrap: !0 } }).setOrigin(0.5, 0).setScale(h);
+          if (mt.displayHeight <= SH) break;
         }
         // metin ve altındaki mühür izi birlikte sayfanın ortasında
-        mt.setY(f(0, 0.46)[1] - (mt.height + (var_ ? 46 * h : 0)) / 2);
+        mt.setY(f(0, 0.46)[1] - (mt.displayHeight + (var_ ? 46 * h : 0)) / 2);
         // mektubun altında imza yerine küçük kızıl mühür izi
         if (var_) {
-          if (M("ayrac")) _.add(cs(this, O2, mt.y + mt.height + 34 * h, 440 * h));
+          if (M("ayrac")) _.add(cs(this, O2, mt.y + mt.displayHeight + 34 * h, 440 * h));
           else {
           let ml = this.add.graphics(),
-            yy = mt.y + mt.height + 34 * h;
+            yy = mt.y + mt.displayHeight + 34 * h;
           (ml.lineStyle(2 * h, 7951654, 0.7), ml.lineBetween(O2 - 120 * h, yy, O2 + 120 * h, yy), ml.fillStyle(9050129, 0.9), ml.fillCircle(O2, yy, 12 * h), _.add(ml));
           }
         }
-        (_.add(mt), _.add(this.add.text(...f(0.705, 0.86), r + 1 + " / " + s.length, { ...U, fontSize: Math.round(30 * h) + "px", color: "#5a3818" }).setOrigin(0.5)));
+        (_.add(mt), _.add(this.add.text(...f(0.705, 0.86), r + 1 + " / " + s.length, { ...U, fontSize: Math.round(30 * h) + "px", color: "#5a3818" }).setOrigin(0.5).setScale(Math.min(1, h))));
       };
       // N77-3 / N89: sayfa çevirme videodan; ok düğmesiyle ya da parmakla sürükleyerek (kareler parmağa bağlı)
       let cev = null,
