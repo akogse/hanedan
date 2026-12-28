@@ -18227,6 +18227,19 @@ var KALE_YAN = {
   duman: { 1: [[0.509, 0.42]], 2: [[0.8, 0.4], [0.5, 0.41], [0.82, 0.56], [0.767, 0.22]] },
   // hava sicakligi: gunduz resmi kullanan bolumde TABLO.yan.ton
   sec: (tb) => (tb?.yan && !new URLSearchParams(location.search).has("eskikale") ? tb.yan : null),
+  // 28 Ara: kareye yakin ekranda (katlanir) kamera resim izin verdigi kadar uzaklasir; kale yine sigmiyorsa kapi agzi yerinde kalarak sigdigi kadar kuculur (en cok %32)
+  sigdir(Y, tb, G, yuva, W, H) {
+    if (!Y || !G || T >= 1920) return Y;
+    let gx = +tb.genis_resim || 0,
+      gy = +tb.genis_resim_y || 0,
+      z = gx ? N260.bplus * Math.max(W / (G.w - 2 * gx), H / (G.h - 2 * gy)) : Math.max(W / G.w, H / G.h),
+      sol = Math.min(...yuva.map((q) => q.x)) - 125,
+      sag = Math.min(sol + W / z, G.x + G.w) - 14 / z,
+      g = Math.max(Y.g * 0.68, Math.min(Y.g, (sag - Y.x) / (0.985 - this.agiz[0]))),
+      k = g / Y.g,
+      c = Y.gecis;
+    return k > 0.999 ? Y : { ...Y, g, gecis: c && { ...c, x: Y.x + (c.x - Y.x) * k, y: Y.y + (c.y - Y.y) * k, w: c.w * k, h: c.h * k } };
+  },
 };
 var AVLUTAKIM = {
   // kip: "1" = takim satiri/dokusu olan her haritada acik (deneme), "0" = hepsinde kapali (eski yerlesim), yoksa yalniz TABLO.takim.acik: 1 olan (inceleyen onayli) haritada
@@ -19155,7 +19168,7 @@ var TABLO = {
     y0: 160,
     paths: [[b(-420, 435), b(-335, 428), b(-266, 425), b(-212, 419), b(-159, 410), b(-105, 400), b(-51, 390), b(2, 380), b(55, 374), b(108, 375), b(161, 380), b(215, 390), b(269, 403), b(322, 407), b(376, 407), b(429, 407), b(482, 412), b(535, 417), b(589, 426), b(642, 435), b(696, 437), b(750, 438), b(803, 438), b(857, 438), b(911, 438), b(964, 438), b(1018, 438), b(1072, 443), b(1122, 471), b(1152, 522), b(1162, 575), b(1171, 628), b(1175, 681), b(1176, 732), b(1202, 749), b(1290, 730), b(1318, 726), b(1345, 722)], [b(-420, 882), b(-335, 886), b(-298, 887), b(-254, 888), b(-201, 891), b(-147, 899), b(-93, 902), b(-41, 902), b(12, 898), b(66, 891), b(119, 887), b(173, 877), b(227, 866), b(280, 857), b(334, 852), b(388, 852), b(441, 852), b(495, 849), b(548, 838), b(602, 823), b(654, 812), b(707, 812), b(761, 809), b(815, 804), b(868, 802), b(922, 794), b(976, 782), b(1029, 769), b(1083, 758), b(1137, 756), b(1189, 750), b(1290, 730), b(1318, 726), b(1345, 722)]],
     alan: [272, 1135],
-    spots: [b(70, 759), b(221, 492), b(452, 523), b(480, 957), b(357, 722), b(703, 523), b(865, 648), b(975, 921), b(577, 649), b(1236, 377), b(159, 983), b(713, 900), b(996, 523), b(1184, 847)],
+    spots: [b(70, 759), b(221, 492), b(452, 523), b(480, 957), b(357, 722), b(703, 523), b(865, 648), b(975, 921), b(577, 649), b(1236, 377), b(222, 948), b(713, 900), b(996, 523), b(1184, 847)],
     mines: [12, 13],
     castle: b(1386, 707),
     ankraj: b(1386, 707),
@@ -29450,7 +29463,7 @@ class Rs extends Phaser.Scene {
       }
       let F = ank ? { x: ank.x, y: ank.y } : P0.at(Math.max(0, dF)),
         TK = TB ? n325Doku(e, (k) => this.textures.exists(k)) : null,
-        YAN = KALE_YAN.sec(TB),
+        YAN = KALE_YAN.sigdir(KALE_YAN.sec(TB), TB, this.genis, e.buildSpots, this.scale.width, this.scale.height),
         AV = TB?.avlu && !N270AVLU.kapali && !TK && !YAN ? TB.avlu : null;
       // N325: takimda F = boyali yolun ucu (istege bagli TABLO.takim {x, y, g} ince ayar), G = takim.g ya da avlunun sabit kale boyu
       if (TK) ((F = TB.takim?.x != null ? { x: TB.takim.x, y: TB.takim.y } : F), (G = TB.takim?.g ?? TB.avlu?.kaleG ?? G));
@@ -30080,12 +30093,13 @@ class Rs extends Phaser.Scene {
       A = this.n278AV,
       // kalenin tam boyuyla kapladığı yer (28 Ara): eskiden sabit 260 birim ayrılıyordu, kare ekranda kale yanda boş yer varken küçülüyordu
       pay = 14 / z,
-      [ka, kb] = A ? ((n) => [A.F.x - (A.KF[0] - n[0]) * A.G0 - pay, A.F.x + (n[2] - A.KF[0]) * A.G0 + pay])(A.BB ?? [0.0333, 0, 0.9942]) : this.kaleYan ? [this.kaleYan.x - KALE_YAN.agiz[0] * this.kaleYan.g - pay, this.kaleYan.x + (0.985 - KALE_YAN.agiz[0]) * this.kaleYan.g + pay] : k ? [k.x - 260, k.x + 260] : [a, b],
-      sol = Math.min(a, ka),
+      [ka, kb] = A ? ((n) => [A.F.x - (A.KF[0] - n[0]) * A.G0 - pay, A.F.x + (n[2] - A.KF[0]) * A.G0 + pay])(A.BB ?? [0.0333, 0, 0.9942]) : this.kaleYan ? [this.kaleYan.x - KALE_YAN.agiz[0] * this.kaleYan.g - pay, this.kaleYan.x + (0.985 - KALE_YAN.agiz[0]) * this.kaleYan.g + pay] : k ? [k.x - 260, k.x + 260] : [a, b];
+    if (kb < b && ka < a) ka -= 80; // kale solda: kapinin onunde duran kahraman da kadrajda kalsin (28 Ara)
+    let sol = Math.min(a, ka),
       sag = Math.max(b, kb);
     if (sag - sol <= v) c = Phaser.Math.Clamp(c, sag - v / 2, sol + v / 2);
     // hepsi sığmıyor: bütün yuvalar görünür kalır, artan yerin hepsi kaleye verilir
-    else if (b - a <= v) c = kb > b ? Phaser.Math.Clamp(kb - v / 2, b - v / 2, a + v / 2) : Math.max(ka + v / 2, b - 125 - v / 2); // kale solda, kahraman onun da solunda: en sağdaki yuvanın yarısı görünse yeter (dokunulur), kale küçülmez
+    else if (b - a <= v) c = kb > b ? Phaser.Math.Clamp(kb - v / 2, b - v / 2, a + (this.kaleYan ? 95 : 0) + v / 2) : Math.max(ka + v / 2, b - 125 - v / 2); // kale solda, kahraman onun da solunda: en sağdaki yuvanın yarısı görünse yeter (dokunulur), kale küçülmez
     else c = (a + b) / 2;
     return Phaser.Math.Clamp(c, G.x + v / 2, Math.max(G.x + v / 2, G.x + G.w - v / 2));
   }
@@ -33135,10 +33149,15 @@ class Os extends Phaser.Scene {
         [0, w - 312, 304, w],
         [0, w - 182, 632, w],
         [O - 620, w - 200, O, w],
+      ],
+      // 28 Ara: yuva yumusak engel. Eskiden bir piksel bile degmesin diye boru yoldan cikiyor ya da kavsaga kadar gidiyordu; oyuncu dusmanin nereden geldigini goremiyordu
+      yuva = [
         ...e.stage.buildSpots.map((p, n) => {
           let q = hud(p.x, p.y + 22);
           return [q.x - 88 * k, q.y - (e.towers[n] ? 230 : 50) * k, q.x + 88 * k, q.y + 50 * k];
         }),
+      ],
+      kapi = [
         ...this.gates.filter((o) => o !== g && o.yer).map((o) => [o.yer.x - 68, o.yer.y - 60, o.yer.x + 68, o.yer.y + 98]),
       ],
       dene = (d, sx, sy) => {
@@ -33146,9 +33165,12 @@ class Os extends Phaser.Scene {
           r = hud(a.x, a.y - 30),
           x = Phaser.Math.Clamp(r.x + sx, 70, O - 70),
           y = Phaser.Math.Clamp(r.y + sy, 222, w - 110), // tepesi sayaç plakalarına değmez
-          ortu = 0;
+          ortu = 0,
+          yum = 0;
+        for (let q of yuva) yum += Math.max(0, Math.min(x + 50, q[2]) - Math.max(x - 50, q[0])) * Math.max(0, Math.min(y + 80, q[3]) - Math.max(y - 50, q[1]));
+        for (let q of kapi) ortu += Math.max(0, Math.min(x + 68, q[2]) - Math.max(x - 68, q[0])) * Math.max(0, Math.min(y + 98, q[3]) - Math.max(y - 60, q[1]));
         for (let q of engel) ortu += Math.max(0, Math.min(x + 68, q[2]) - Math.max(x - 68, q[0])) * Math.max(0, Math.min(y + 98, q[3]) - Math.max(y - 60, q[1]));
-        return { d, sx, sy, x, y, ortu, puan: ortu * 10 + Math.hypot(x - r.x, y - r.y) * 3 + Math.abs(d - 140) * k };
+        return { d, sx, sy, x, y, ortu, puan: ortu * 10 + yum * 0.14 + Math.hypot(x - r.x, y - r.y) * 3 + Math.abs(d - 140) * k };
       },
       en = g.yer && dene(g.yer.d, g.yer.sx, g.yer.sy);
     // kamera oynarken temiz yer korunur; durunca bir kez bastan aranir, belirgin iyisi varsa oraya gecilir
