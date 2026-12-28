@@ -1,0 +1,3 @@
+parca 4 10 32
+KIRMIZI harita_denetim: N184: harita denetimi (ayna/tekrar, yol kenarı, düz yol, plaka karşıtlığı, yol sonu, ekran kenarı) mandalı: bulgu sayısı artamaz, azalınca mandal iner; ölçüm bayatsa kırmızı -> harita denetim ölçümü BAYAT (görsel/TABLO/eşik değişti): python -E araclar/harita_denetim.py --mandal
+gerileme: 1 bulgu / 32 kontrol
