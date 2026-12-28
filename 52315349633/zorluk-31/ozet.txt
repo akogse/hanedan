@@ -1,0 +1,10 @@
+== bolum 31 harita_stage15_donus surum 40befea taban 1160 carpan 1.21 bant 6-12/20 ek {}
+bolum 31 orta {} gecen 5/20 bas_altin 1703 dalga 15,4,15,15,11,15,15,15,15,4,14,15,15,4,11,15,15,15,15,14
+bolum 31 usta {} gecen 3/3 bas_altin 1853 dalga 15,15,15
+bolum 31 orta {} gecen 9/20 bas_altin 1703 dalga 12,15,11,15,15,14,4,15,14,14,15,15,4,15,13,11,15,15,4,15
+bolum 31 orta {} gecen 11/20 bas_altin 1703 dalga 15,15,15,15,15,12,4,15,15,15,15,15,15,11,10,15,15,15,4,15
+bolum 31 orta {} gecen 9/20 bas_altin 1703 dalga 11,15,15,15,15,15,4,15,15,15,15,15,15,10,15,15,15,15,14,15
+bolum 31 orta {"harita_stage15_donus":{"can":0.782}} gecen 14/20 bas_altin 1703 dalga 15,15,15,15,15,12,4,15,15,15,15,15,15,11,10,15,15,15,4,15
+bolum 31 orta {"harita_stage15_donus":{"can":0.782}} gecen 9/20 bas_altin 1703 dalga 15,4,14,15,14,15,15,15,15,15,14,15,15,4,11,15,15,15,15,15
+bolum 31 SONUC can 0.782 eski 0.85 orta 9/20 usta 3/3 tekrar->gecen {"5": 9, "15": 14, "40": 9} BANTTA
+BITTI
