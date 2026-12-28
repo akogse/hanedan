@@ -34632,7 +34632,7 @@ class Os extends Phaser.Scene {
         tk = !tt ? "genel" : tt.boss ? "boss" : tt.flying ? "ucan" : tt.unblockable ? "durmaz" : (tt.armor ?? 0) >= 0.4 ? "zirh" : (tt.magicResist ?? 0) >= 0.4 ? "buyu" : (tt.speed ?? 0) >= 80 ? "hizli" : "genel",
         tipYz = m(he[s].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0] + ": “" + m("taktik." + tk) + "”";
       // yazı tomarın iç yuvasında; tomar yazı kadar uzar
-      let ip = Plaka(this, 0, 0, "brf_parsomen_tomari", tipYz, M("brf_parsomen_tomari") ? "murekkep" : "krem", { boy: 34, sar: 700, ara: 2, gen: 880, enAz: 130, dx: -14 });
+      let ip = Plaka(this, 0, 0, "brf_parsomen_tomari", tipYz, M("brf_parsomen_tomari") ? "murekkep" : "krem", { boy: 34, sar: 700, ara: 0, gen: 880, enAz: 190, dx: -14 });
       (ip.setY(Y + ip.yuk / 2), ic.add(ip), (Y += ip.yuk + 12));
       // öneri: bu tehdide hangi kuleler ve hangi kahraman
       let ONER = { zirh: ["velmora", ["ballista", "fire", "frost", "storm", "alchemist"]], ucan: ["sarya", ["archer", "eagle", "frost", "storm"]], buyu: ["thorgar", ["archer", "ballista", "barracks"]], hizli: ["aldric", ["frost", "barracks"]], durmaz: ["velmora", ["fire", "storm", "alchemist"]] }[tk];
