@@ -1,0 +1,5 @@
+== bolum 30 harita_stage16_tam surum f97913c taban 1020 carpan 1.0 bant 6-12/20 ek {}
+bolum 30 orta {} gecen 11/20 bas_altin 1300 dalga 15,14,15,15,15,4,15,15,4,12,15,4,4,15,9,15,15,15,15,9
+bolum 30 usta {} gecen 3/3 bas_altin 1450 dalga 15,15,15
+bolum 30 SONUC can 1.0 eski 1.0 orta 11/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI

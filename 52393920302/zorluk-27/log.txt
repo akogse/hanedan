@@ -1,0 +1,5 @@
+== bolum 27 harita_stage13_donus surum f97913c taban 950 carpan 1.15 bant 6-12/20 ek {}
+bolum 27 orta {} gecen 6/20 bas_altin 1326 dalga 13,4,11,13,11,13,13,10,13,13,11,10,11,11,9,4,10,11,13,11
+bolum 27 usta {} gecen 3/3 bas_altin 1476 dalga 13,13,13
+bolum 27 SONUC can 0.643 eski 0.643 orta 6/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI
