@@ -626,7 +626,7 @@ var('can_bari_okunur', 'N153-d: düşman can çubuğu telefonda okunmuyor (8 px)
 var('harita_kesik_dugum', 'N153-e: harita kenarında kesik bölüm düğümü', r'dugumKesmesiz\(sc, odak\)', r'this\.dugumKesmesiz\(Phaser\.Math\.Clamp')
 var('cag_plakali', 'N153-f: "3. ÇAĞ" yazısı plakasız havada', r'Plaka\(this, 0, 96, "agac_ad_plakasi", G\(m\("era\.3"\)\)')
 var('siradaki_belirgin', 'N153-g: sıradaki bölüm belirgin değil / geçilen yol noktaları baskın', r'rs\) this\.tweens\.add\(\{ targets: y, scale: y\.scale \* 1\.07', r'fillCircle\(q\.x, q\.y, 6\.5\)')
-var('zafer_duzen', 'N153-h..l: zafer ekranı (başlık ortalı, etiketsiz sayı, iki bilgi ayrı öğe, rapor kabı içeriğe göre, seviye hizası)', r'CX = -240', r'\? "\+" : ""\)', r'ogeler\.push\(\[ipIk', r'H = Math\.min\(640, 120 \+ 178', r'HX - 38, BY - 46')
+var('zafer_duzen', 'N153-h..l: zafer ekranı (başlık ortalı, etiketsiz sayı, iki bilgi ayrı öğe, rapor kabı içeriğe göre, seviye hizası)', r'CX = -240', r'sayi = sy && "\+" \+ sy', r'ogeler\.push\(\[ipIk', r'H = Math\.min\(640, 120 \+ 178', r'HX - 38, BY - 51')
 
 def _ilk_kez(ad):
     import ilk_kez_oynayan as I
@@ -728,6 +728,8 @@ def b_hiza(pg, o):
         o.ac(pg, js); pg.wait_for_timeout(1200)
         k = pg.evaluate(f"""()=>{{const s={M}, tip={{}}, sat={{}}, out=[]; const gez=l=>l.forEach(n=>{{ if(!n.active||n.visible===false) return; if(n.type==='Text'&&n.text.trim()){{ const m=n.style.metrics, q=n.getWorldTransformMatrix(); (tip[n.style._font]??={{}})[m.ascent.toFixed(1)]=n.text.slice(0,20); (sat[[Math.round(q.ty/2),n.style.fontSize,n.originY,n.style.fontStyle,n.style.color]]??=[]).push(n); }} n.list&&gez(n.list); }}); gez(s.modal??[]); for(const f in tip) if(Object.keys(tip[f]).length>1) out.push('taban '+f.slice(0,24)+' '+JSON.stringify(tip[f])); for(const f in sat){{ const b=sat[f].map(n=>n.scaleY); if(Math.max(...b)-Math.min(...b)>0.02&&Math.min(...b)>0.5&&Math.max(...b)<=1) out.push('boy '+sat[f].map(n=>n.text.slice(0,14)+':'+n.scaleY.toFixed(2)).join(', ')); }} return out.slice(0,4)}}""")
         out += [f'{ad}: {x}' for x in k]
+    # odul kartinda sayi bolunmez: 45,2K karti "+45" / ",2K Hazine" gosteriyordu (28 Ara)
+    out += pg.evaluate("""()=>[7,950,1234,45200,190000,1500000,2.5e9].flatMap(n=>['treasure','diamonds'].map(t=>{const y=yi({[t]:n})[1],a=(y.match(ODUL_SAYI)||[''])[0],b=sayiYaz(n);return a===b&&!/^[.,\\d]/.test(y.replace(ODUL_SAYI,'').trim())?0:`odul karti: ${b} -> ${a}`})).filter(Boolean)""")
     return out
 
 def b_titreme(pg, o):

@@ -31099,8 +31099,9 @@ class Os extends Phaser.Scene {
             let gk = ganimetCizimAnahtar(g.ganimet);
             if (ik !== gk && M(gk)) sayfaIste(this, [gk], () => ic.active && this.textures.exists(gk) && (ic.setTexture(gk), wt(ic, KW * 0.74)));
           }
-          let sayi = ((yz.match(/\d+/) || [""])[0] ? "+" : "") + (yz.match(/\d+/) || [""])[0], // N153-i: kazanç işareti; etiket altta
-            ad = yz.replace(/\d+\s*/, "");
+          let sy = (yz.match(ODUL_SAYI) || [""])[0],
+            sayi = sy && "+" + sy, // N153-i: kazanç işareti; etiket altta
+            ad = yz.replace(ODUL_SAYI, "").trim();
           // ganimet: kartın sayı yerinde kalite (kendi renginde), altında yuva adı
           if (g.ganimet) ((sayi = m("gan.kalite." + GANIMET_KALITE[g.ganimet.q])), (ad = m("gan.t." + ganimetTemel(g.ganimet)[0])));
           let sy0 = this.add.text(0, kh * 0.335, sayi, { fontFamily: D, fontStyle: "700", fontSize: Math.round(KW * (g.ganimet ? 0.17 : 0.24)) + "px", color: g.ganimet ? ["#e0a060", "#d8e0ea", "#ffd560"][g.ganimet.q] : "#f4dc90" }).setOrigin(0.5);
@@ -31154,7 +31155,7 @@ class Os extends Phaser.Scene {
             onUpdate: () => ((dol.tilePositionX -= 1.2), doldur(dk.v)),
             onComplete: () => {
               if (lv1 > lv0) {
-                let lu = this.add.text(HX - 38, BY - 46, G(m("end.levelUp", { n: lv1 })), { ...rolStil("deger_altin") }).setOrigin(0, 0.5).setShadow(0, 2, "#000", 6, !1, !0).setScale(0);
+                let lu = this.add.text(HX - 38, BY - 51, G(m("end.levelUp", { n: lv1 })), { ...rolStil("deger_altin") }).setOrigin(0, 0.5).setShadow(0, 2, "#000", 6, !1, !0).setScale(0);
                 (o.add(lu), this.tweens.add({ targets: lu, scale: 1, duration: 300, ease: "Back.Out" }), Ie("seviye_atlama", "upgrade", { volume: 0.7 }));
                 We("light");
                 p9Efx(this, "efx_seviye_atlama", (sp) => {
@@ -31166,7 +31167,7 @@ class Os extends Phaser.Scene {
             },
           }));
         // seviye atlanınca çubuğun üstünde "Seviye n!" çıkar; aynı bilgi altta ikinci kez yazılmaz
-        if (lv1 <= lv0) o.add(this.add.text(HX - 38, BY - 46, G(m("hero.levelShort", { n: lv1 })), z(24, "#c9c2ae", "900")).setOrigin(0, 0.5));
+        if (lv1 <= lv0) o.add(this.add.text(HX - 38, BY - 51, G(m("hero.levelShort", { n: lv1 })), z(24, "#c9c2ae", "900")).setOrigin(0, 0.5));
       }
       // ekrana yağan altın yapraklar
       if (M("z_altin_yaprak"))
@@ -31595,6 +31596,8 @@ function reklamIzle(e, yer) {
     (p.setScale(0.8), e.tweens.add({ targets: p, scale: 1, duration: 240, ease: "Back.Out" }));
   });
 }
+// ödül metnindeki sayının tamamı: "45,2K", "45.2K", "1.234" (yalnız \d+ virgülden sonrasını ada bırakıyordu)
+var ODUL_SAYI = /\d+(?:[.,]\d+)*(?:\s?[KMB](?!\p{L}))?/u;
 function yi(e) {
   if (e.tas) return ["tas_" + e.tas, m("odul.tas")];
   if (e.ganimet) return [ganimetIkon(e.ganimet), ganimetAd(e.ganimet)];
