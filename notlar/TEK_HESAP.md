@@ -170,3 +170,4 @@
 - 23:00 Vorgath ve duello ust seridi kenardan indirildi; iki savas yeni yaziyla bakildi.
 - 23:20 Zafer ekrani: odul kartinda virgullu sayi bolunuyordu (45,2K -> '+45' / ',2K Hazine'); ODUL_SAYI + sinama. iPhone deneme paketi tek-hesap dalindan alinacak.
 - 29 Dec 01:20 Butun kuleler dikiliyken bakildi: 5,8,11,14,19,23,24,28,30,32'de kahraman kulenin arkasinda kaliyordu; yeri kaydirildi (araclar/n389/kahraman_yeri.py olcusu), onu da oyunda goruldu.
+- 29 Dec 02:20 Kule ortmesi: en uzun kule dikiliyken arkadakinin %50'si kapaniyordu; 2,6,8,14,16,17,22,23,25,27,28,30'da 21 yuva kucuk kaydirildi (araclar/n389/kule_ortme.py), 12 bolum oyunda goruldu. Boyali tasli 3 ve kazancsiz 20 birakildi. Zorluk yeniden olculuyor.
