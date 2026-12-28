@@ -18782,7 +18782,7 @@ var TABLO = {
     ankraj: b(2000, 590),
   },
   harita_stage9_donus: {
-    can: 0.91,
+    can: 1.999,
     kaide: { acik: 1, tint: 0x8e7c7a },
     img: "tablo_stage9_donus_g",
     ex: 213,
@@ -18832,6 +18832,7 @@ var TABLO = {
   harita_stage11_donus: {
     yan: { x: 1200, y: 749, g: 1075, ton: 0xffffff, gecis: { img: "gecis_stage11_donus", x: 1197.8, y: 727.5, w: 990.0, h: 231.0 } },
     img: "tablo_stage11_donus_f",
+    can: 1.3,
     ex: 213,
     ey: 142,
     kaide: { acik: 1, tint: 0x9ca8a0 },
@@ -19019,7 +19020,7 @@ var TABLO = {
   },
   harita_stage12_tam: {
     yan: { x: 1235, y: 685, g: 1060, ton: 0xfff0da, gecis: { img: "gecis_stage12_tam", x: 1233.0, y: 663.8, w: 975.0, h: 228.0 } },
-    can: 0.96,
+    can: 1.248,
     img: "tablo_stage12_tam_e",
     sw: 1536,
     sh: 1024,
@@ -19041,7 +19042,7 @@ var TABLO = {
     kaleIsik: { doy: 0.12, kontrast: 0 },
   },
   harita_stage13_tam: {
-    can: 1.639,
+    can: 2.131,
     img: "tablo_stage13_tam_f", // N346: plakasiz boyama (paket11c1-gelen f181f4b4), eski kadraj ortada 1,277x
     // N273: avlu bagli DEGIL: avlu haritanin en ustunde (merkez y<=170); dik kale (0,915 G yukari) avluya sigmaz, ust cubuk/menu altinda kirpilir -> resim kolu icin: genis_resim_y bulunan harita ya da kisa ic kale
     kaleHava: "", // N355: gun batimi resmi; kale ile on sur ayni (gunduz) dilde
@@ -21504,8 +21505,7 @@ class _s extends Phaser.Scene {
     // pencere içeriği sonradan çizilebilir (sekme, geç yüklenen görsel): birkaç karede bir yeniden sığdırılır
     if (this.modal?.length && !this._aciliyor && ((this._sigS = (this._sigS ?? 0) + 1) % 6 === 0)) {
       // yalnız içerik gerçekten değiştiyse (nesne sayısı ya da yeni doku): nabız gibi atan öğeler pencereyi oynatmasın
-      let say = (l) => l.reduce((n, o) => n + 1 + (o.list ? say(o.list) : 0), 0),
-        iz = say(this.modal) + ":" + Object.keys(this.textures.list).length;
+      let iz = this.pencereIzi();
       if (iz !== this._sigIz) ((this._sigIz = iz), this.pencereSigdir());
     }
     if (!this.drag.on && Math.abs(this.vel) < 0.05 && !this.kist && !this.modal?.length && this.scroll !== this.dinlenenS && !this.snapTw) {
@@ -22907,6 +22907,7 @@ class _s extends Phaser.Scene {
     this._aciliyor = !1;
     this.acilisTw?.remove();
     this.pencereSigdir();
+    this._sigIz = this.pencereIzi();
     // pencere açıkken alt menü ve sağ sütun gizlenir (pencereyle yarışmasın, kenardan yarım yazı sızmasın); üst çubuk kalır.
     // Burada: takvim gibi openModal'dan geçmeyen pencereler de kapsanır.
     // üst çubuğun üstüne çıkan pencerede (çanta, mini oyun, kitap) sayaçlar da gizlenir: yarım sayı / yarım "Güç" görünmesin
@@ -22929,6 +22930,21 @@ class _s extends Phaser.Scene {
     this._aciliyor = !0;
     kur(0);
     this.acilisTw = this.tweens.addCounter({ from: 0, to: 1, duration: 180, ease: "Cubic.Out", onUpdate: (tw) => kur(tw.getValue()), onComplete: () => (kur(1), (this._aciliyor = !1)) });
+  }
+  // pencerenin KENDİ içeriği: nesne sayısı + çizilen dokular. Arka planda inen başka görsel pencereyi yeniden ölçtürmez (açılıştan sonra titretiyordu).
+  pencereIzi() {
+    let n = 0,
+      d = 0,
+      gez = (l) => {
+        for (let o of l) {
+          n++;
+          let c = o.type === "Text" ? "" : (o.texture?.key ?? "");
+          for (let i = 0; i < c.length; i++) d = (d * 31 + c.charCodeAt(i)) | 0;
+          o.list && gez(o.list);
+        }
+      };
+    gez(this.modal ?? []);
+    return n + ":" + d;
   }
   pencereSigdir() {
     if (this._aciliyor) return;

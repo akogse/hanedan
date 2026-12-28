@@ -887,6 +887,7 @@ def _fark(a, b):
             return f'iz[{i}]: {x[i:i+1]} / {y[i:i+1]}'
 
 def b_kozmetik_guc(pg, o):
+    pg.evaluate("()=>{ window.__kozAsil = window.Kozmetik; }")
     pg.add_script_tag(path=yol('kaynak', 'kozmetik.js'))
     pg.evaluate("()=>{ window.__kozAcik = Kozmetik.ACIK; Kozmetik.ACIK = true; }")
     out = []
@@ -921,7 +922,7 @@ def b_kozmetik_guc(pg, o):
         if asan: out.append(f'sefer: artış %8 üstünde: {asan}')
         print('  kozmetik sefer oranları:', {k: round(v, 4) for k, v in oran.items()}, 'güç', b['koz'])
     finally:
-        pg.evaluate("()=>{ Kozmetik.ACIK = window.__kozAcik; window.Kozmetik = undefined; Math.random && localStorage.clear(); window.__game.loop.wake(); }")
+        pg.evaluate("()=>{ Kozmetik.ACIK = window.__kozAcik; window.Kozmetik = window.__kozAsil; Math.random && localStorage.clear(); window.__game.loop.wake(); }")
     return out
 
 def b_g1_ilk_savas_oncesi(pg, o):
