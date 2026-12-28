@@ -1,0 +1,34 @@
+DÖKME ALTIN HARFLER VE CAM (3 GÖRSEL)
+
+Hanedan Kuşatması adlı oyunda sayılar çizilmiş dökme altın rakamlarla yazılıyor (1_altin_rakamlar.png), ama harfler düz yazı kalıyor. Harfler de aynı altından olacak ve yazılar parlak bir camın altında duracak. 6_oyunda_istenen_sonuc.jpg: üstte bugünkü hali, altta istenen sonucun kaba örneği.
+
+Üç görseli ayrı ayrı ve bu sırayla üret. Hepsi 3072 x 2048, PNG.
+
+GÖRSEL 1: harfler_buyuk.png   (şablon: 2_sablon_BUYUK.png)
+GÖRSEL 2: harfler_kucuk.png   (şablon: 3_sablon_kucuk.png)
+
+Şablondaki harfler yalnız biçim, boy ve yer içindir, kaplaması kaba bir taslaktır. Aynı harfleri aynı yerde, 1_altin_rakamlar.png dosyasındaki rakamlarla aynı elden çıkmış gibi yeniden boya.
+- 8 sütun, 5 satır, 40 karakter. Sıra, yer, boy ve taban çizgisi değişmez. Eksik, fazla ya da farklı harf olmaz.
+- Büyük: A B C Ç D E F G / Ğ H I İ J K L M / N O Ö P Q R S Ş / T U Ü V W X Y Z / ! ? & ( ) - ' …
+- Küçük: a b c ç d e f g / ğ h ı i j k l m / n o ö p q r s ş / t u ü v w x y z / . , : · ’ “ ” •
+- Türkçe harflere dikkat: I noktasız, İ noktalı, ı noktasız, i noktalı. Ç ç Ş ş çengeli, Ğ ğ yayı, Ö ö Ü ü çift noktası eksiksiz olsun.
+- Kalınlık rakamlarınki gibi dolgun, tırnaklar aynı biçimde.
+- Altın rakamlarla birebir aynı: keskin pahlı kabartma, aynı ışık yönü, üstte parlak sıcak sarı, ortada altın, altta koyu bronz, ince koyu kahve kenar. Daha sarı ya da daha soluk olmasın.
+- Küçük boyda da okunmalı: ince çizgiler kopmasın, a e g gibi harflerin içindeki boşluklar dolmasın.
+- Harfler birbirine değmesin. Arka plan tamamen saydam. Gölge, hale, zemin, çerçeve, ızgara ve başka yazı yok.
+
+GÖRSEL 3: cam.png   (şablon: 5_sablon_cam.png)
+
+Yazının ÜSTÜNE konacak iki parlak cam yüzey. Cam oyunda "ekran" karışımıyla bindirilecek: siyah görünmez olur, açık yerler ışık olarak görünür.
+- Zemin tam siyah (#000000). Işık yalnız şablondaki iki beyaz bölgenin içinde. Şablondaki düz beyaz kalmaz, yerini cam yansıması alır.
+- Üstteki bölge sayı kutusu, alttaki büyük kırmızı düğme içindir. Girecekleri yer 4_cam_girecek_yerler.png dosyasında.
+- Üst yarıda yumuşak, kavisli bir ışık yansıması: yukarıda güçlü, ortaya doğru söner, alt kenarı temiz bir yay çizer. En parlak yeri açık gri kadar olsun, saf beyaz olmasın ki altındaki yazı okunsun.
+- Sol tarafta ince, eğik bir ışık huzmesi. Alt kenarda çok ince ikinci bir yansıma. Orta ve alt bölge neredeyse siyah kalır.
+- Renk soğuk, çok hafif mavi beyaz. Çatlak, damla, toz, yıldız parlaması, çerçeve ve yazı yok.
+- Orta bölüm yatayda uzatılabilir olsun: belirgin ayrıntılar sol ve sağ uçlarda dursun.
+
+SENİN ÖNERİN
+Rakamlarla uyumu ve okunurluğu bozmadan daha iyi duracak bir fikrin varsa sormadan uygula ve ne yaptığını bir cümleyle yaz.
+
+TESLİM
+harfler_buyuk.png, harfler_kucuk.png ve cam.png dosyalarını Altin_Yazi_ve_Cam_Teslim.zip içinde ver.
