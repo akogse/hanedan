@@ -1,1 +1,1 @@
-gerileme 10
+zorluk 31 {"canara":1}

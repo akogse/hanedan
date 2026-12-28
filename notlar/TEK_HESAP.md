@@ -141,3 +141,4 @@
 - Kızıl Ay geniş resim paketi hazır: /tmp/h/Kizil_Ay_Genisletme.zip (sabah verilecek).
 - Android sanal telefonda tam ekran açılıyor, arkadan dönüş ve geri tuşu çöktürmüyor (52192162555); savaşa kadar ilerleyen kare 04:47 turunda okunacak (askol.py; yalnız koşu bitince oku).
 - 28 Dec 05:15 Sanal Android'de görüldü: çentikli telefonda (iPhone dahil) savaşta iki yanda dikey koyuluk basamağı. Kök: Hud kamerası güvenli alanla sınırlı, vinyet orada çiziliyordu -> VinyetSahne. Vorgath/düello portreleri ve duraklat düğmesine çentik payı (Be). Deneme: /tmp/h/cent.py (getComputedStyle ile 47 px çentik taklidi).
+- 28 Dec 07:20 31. bölüm (h15d): 7. yuva yan yolun ağzına döndü (1382,646), eski yerindeki plaka asıl çayırla kapatıldı (araclar/n388/plaka7_31.py); 1194 ve 844'te oyunda görüldü. Sebep: yuvanın taşınması kazanmayı 9/20'den 2-6/20'ye düşürmüştü. G1 testi arka plan sahnesi Vinyet'i saymıyor. Zorluk ölçümü bulutta.

@@ -953,7 +953,7 @@ def b_g1_ilk_savas_oncesi(pg, o):
         xy = p2.evaluate("""()=>{const g=window.__game,o=g.scene.getScene('Opening'),b=o.gecT.getBounds(),r=document.querySelector('canvas').getBoundingClientRect(),k=r.width/g.scale.width;return [r.left+(b.x+b.width/2)*k,r.top+(b.y+b.height/2)*k]}""")
         p2.mouse.click(*xy)
         bekle(p2, "(()=>{const b=window.__game.scene.getScene('Battle'); return !!(b&&b.stage&&window.__game.scene.isActive('Battle'))})()", 120)
-        sah = [k for k in p2.evaluate("window.__sah") if k not in ('Arka', 'Hud', 'Battle', 'Boot')]
+        sah = [k for k in p2.evaluate("window.__sah") if k not in ('Arka', 'Hud', 'Vinyet', 'Battle', 'Boot')]
         if sah != ['Opening']: out.append(f'ilk savaştan önce görülen ekranlar {sah}: yalnız Opening (<=1) olmalı')
         if not p2.evaluate("()=>P().acilisGoruldu===true"): out.append('acilisGoruldu yazılmadı')
         p2.reload()
