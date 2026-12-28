@@ -166,3 +166,4 @@
 - Zorluk 52330439574: 22 12/20, 25 9/20 (can 1.85->1.72), 19 ve 23 orta oyuncuya kolay kalan tarafta; kullanici istegiyle YUKSELTILMEDI.
 - 28 Dec 21:00 YAZI TIPI (kullanici 1 Fondamento ve 7 Texturina'yi isaretledi, "hangisi uyumlu ise"): koyu zemindeki krem/renkli yazilar ve altin cumleler = Texturina ('Govde', 600, GOVDE_BOY 0.92, duz rakam); parsomen = Fondamento; kisa altin = dokme harf. Basarim karti: cubuk ile sayi ayni satirda.
 - 28 Dec 22:10 Savas oncesi ekrani: yeni dusman yoksa kahramanlar ortada, aciklama kurdeleden ayri, yerAd() (Kuzey Kalesi'ni Geri Al yeniden kusatildi cumlesi). Yukleniyor kutusu 450 ms sonra gorunur (titreme sanilan sey). Tablet/katlanir pencerelere yeni yaziyla bakildi.
+- 28 Dec 22:20 YAZI KAYMASI KOKU: havuzdan gelen tuvalde altin harf ayari Phaser'in MeasureText'ini bozuyordu (taban 33 yerine 28). rakamTuval OLCU_YAZI gecisi; satirEsitle (ayni satirda tek boy); basarim kartlari tek duzen; test t_hiza.

@@ -721,6 +721,15 @@ def b_yazi_boyu(pg, o):
         out += [f'{ad}: {x}' for x in k]
     return out
 
+def b_hiza(pg, o):
+    # ayni tip ve boydaki her yazinin taban cizgisi ayni olculur (tuval havuzu hatasi, 28 Ara) ve ayni satirdaki ayni tur yazilar tek boydadir
+    out = []
+    for ad, js in (('emanetler', 's.sanSalonu()'), ('kahraman', 's.heroPanel()'), ('basarimlar', 's.sanSalonu("ganimet")'), ('emanetler 2', 's.sanSalonu()'), ('pazar', 's.magaza("pazar")'), ('etkinlikler', 's.etkinlikler()'), ('ayarlar', 's.settings()'), ('brifing', 's.stagePanel(ce.find(e=>e.id===5))')):
+        o.ac(pg, js); pg.wait_for_timeout(1200)
+        k = pg.evaluate(f"""()=>{{const s={M}, tip={{}}, sat={{}}, out=[]; const gez=l=>l.forEach(n=>{{ if(!n.active||n.visible===false) return; if(n.type==='Text'&&n.text.trim()){{ const m=n.style.metrics, q=n.getWorldTransformMatrix(); (tip[n.style._font]??={{}})[m.ascent.toFixed(1)]=n.text.slice(0,20); (sat[[Math.round(q.ty/2),n.style.fontSize,n.originY,n.style.fontStyle,n.style.color]]??=[]).push(n); }} n.list&&gez(n.list); }}); gez(s.modal??[]); for(const f in tip) if(Object.keys(tip[f]).length>1) out.push('taban '+f.slice(0,24)+' '+JSON.stringify(tip[f])); for(const f in sat){{ const b=sat[f].map(n=>n.scaleY); if(Math.max(...b)-Math.min(...b)>0.02&&Math.min(...b)>0.5&&Math.max(...b)<=1) out.push('boy '+sat[f].map(n=>n.text.slice(0,14)+':'+n.scaleY.toFixed(2)).join(', ')); }} return out.slice(0,4)}}""")
+        out += [f'{ad}: {x}' for x in k]
+    return out
+
 def b_titreme(pg, o):
     out = []
     # arka plan dosyalari inmeden acilan pencerenin yerinde once 'yukleniyor' kutusu durur: o ayri penceredir, olcume karismaz
@@ -1088,6 +1097,7 @@ TARAYICI = [  # (ad, kusur, fn) — sıra önemli: savaş en sonda
     ('t_acilis', 'Açılışta hata paneli / eksik doku', b_acilis),
     ('t_yazi_boyu', 'N105: pencerelerde 39 punto altı yazı', b_yazi_boyu),
     ('t_titreme', 'N100: pencere açılış titremesi', b_titreme),
+    ('t_hiza', 'Yan yana yazılar farklı yükseklikte / boyda', b_hiza),
     ('t_tween_sizinti', 'Kapanan pencerede döngülü tween birikmesi', b_tween_sizinti),
     ('t_doku_birakma', 'Solan pencerenin dokusu erken bırakılıyor', b_doku_birakma),
     ('t_brifing_tween', 'Brifing kapanırken hedefsiz tween hatası', b_brifing_tween),

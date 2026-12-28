@@ -8301,6 +8301,7 @@ function rakamSiluet(renk) {
   (x.drawImage(rakamImg, 0, 0), (x.globalCompositeOperation = "source-in"), (x.fillStyle = renk), x.fillRect(0, 0, cv.width, cv.height));
   return (rakamSil[renk] = cv);
 }
+var OLCU_YAZI = /^\|M.{1,3}qgy$/; // gömülü Phaser dosyasında É bozuk kodlu
 function rakamTuval(ctx, yaziNesnesi) {
   if (ctx._rakam) return;
   ctx._rakam = !0;
@@ -8308,7 +8309,10 @@ function rakamTuval(ctx, yaziNesnesi) {
     dol = ctx.fillText.bind(ctx),
     kon = ctx.strokeText.bind(ctx);
   ctx.imageSmoothingQuality = "high";
+  // Tuvaller ortak havuzdan yeniden kullanılır: Phaser'ın yazı ölçüsü (OLCU_YAZI) eski sahibinin altın harf ayarıyla ölçülünce taban çizgisi
+  // kayıyor, yan yana aynı yazılar farklı yükseklikte duruyordu (28 Ara). Ölçü yazısı her zaman tuvalin kendi ölçüsünden geçer.
   ctx.measureText = (str) => {
+    if (OLCU_YAZI.test(str)) return olc(str);
     if (harfSatiri(ctx, str)) return { width: harfDiz(ctx, str, olc).en };
     if (ctx._cumle || !rakamVar(str)) return olc(str);
     let w = 0;
@@ -18261,6 +18265,10 @@ class _s extends Phaser.Scene {
   }
   update(e, t) {
     // pencere içeriği sonradan çizilebilir (sekme, geç yüklenen görsel): birkaç karede bir yeniden sığdırılır
+    if (this.modal?.length) {
+      let iz = this.pencereIzi();
+      if (iz !== this._satIz) ((this._satIz = iz), this.satirEsitle(this.modal));
+    }
     if (this.modal?.length && !this._aciliyor && ((this._sigS = (this._sigS ?? 0) + 1) % 6 === 0)) {
       // yalnız içerik gerçekten değiştiyse (nesne sayısı ya da yeni doku): nabız gibi atan öğeler pencereyi oynatmasın
       let iz = this.pencereIzi();
@@ -19677,6 +19685,7 @@ class _s extends Phaser.Scene {
     if (pm && (!acik || pm !== onceki)) Ie(pm[0], "menu_ac", { volume: 0.7, minGapMs: 200, maxLive: 2 });
     let t = Tt(this, 0.55, () => this.closeModal());
     ((this.modal = [t, ...e()]), this.modal.forEach((s, a) => s.setDepth?.(100 + a)));
+    this.satirEsitle(this.modal);
     this.pencereAc();
     // ambiyans pencerenin üstünde, this.modal DIŞINDA (sığdırma/ölçekleme listesine girmez)
     if (this._ambTur) (ambiyansKur(this, this._ambTur, { derin: 100 + this.modal.length + 5, gen: T }), (this._ambTur = null));
@@ -19726,6 +19735,28 @@ class _s extends Phaser.Scene {
       };
     gez(this.modal ?? []);
     return n + ":" + d;
+  }
+  // aynı satırda yan yana duran aynı tür yazılardan biri sığmayıp küçüldüyse hepsi onun boyuna iner: satır tek boy, tek hizada kalır (28 Ara)
+  satirEsitle(kok) {
+    let grup = {},
+      gez = (l) => {
+        for (let o of l) {
+          if (!o?.active || o.visible === !1) continue;
+          if (o.type === "Text" && o.text) {
+            let q = o.getWorldTransformMatrix(),
+              ust = o.scaleY ? q.d / o.scaleY : 0;
+            (grup[[Math.round(q.ty / 2), o.style.fontSize, o.originY, o.style.fontStyle, o.style.color, ust.toFixed(3)]] ??= []).push(o);
+          }
+          o.list && gez(o.list);
+        }
+      };
+    gez(kok ?? []);
+    for (let k in grup) {
+      let g = grup[k];
+      if (g.length < 2) continue;
+      let en = Math.min(...g.map((o) => o.scaleX));
+      if (en < 0.995 && en > 0.5) for (let o of g) o.scaleX - en > 0.005 && o.scaleX <= 1 && o.setScale(en);
+    }
   }
   pencereSigdir() {
     if (this._aciliyor) return;
@@ -21047,7 +21078,7 @@ class _s extends Phaser.Scene {
               (g.lineStyle(3, 14200904, 0.6), g.strokeCircle(x, y, 54), g.fillStyle(0, 0.35), g.fillCircle(x, y, 52), ic.add(g));
               ic.add(this.add.text(x, y - 4, "+", { fontFamily: D, fontSize: "56px", color: "#c9a24a" }).setOrigin(0.5).setAlpha(0.7));
               }
-              ic.add(this.add.text(x, y + 72, m("glory.slotEmpty"), { ...z(28, "#b9b29e", "800"), align: "center" }).setOrigin(0.5, 0));
+              ic.add(this.add.text(x, y + 104, m("glory.slotEmpty"), { ...z(28, "#b9b29e", "800"), align: "center" }).setOrigin(0.5));
             } else {
               if (M("emanet_yuva_kilitli")) ic.add(wt(C(this, x, y, "emanet_yuva_kilitli", 1), 112).setAlpha(0.85));
               let yz = i === 1 ? m("emanet.yuva2") : m("emanet.yuva3Ac", { n: YUVA3_BEDEL });
@@ -21268,16 +21299,13 @@ class _s extends Phaser.Scene {
             // açıklama ilerleme satırına inmez
             if (ac.getWrappedText().length > 2) ac.setFontSize(32);
             if (ac.height > ALT - 26 - ac.y) ac.setScale((ALT - 26 - ac.y) / ac.height);
-            // ilerleme çubuğu olmayan kartta başlık + açıklama kartın dikey ortasına alınır (üste yığılmasın)
-            if (acik || !ilerle) {
-              let kay = Math.max(0, (cy + RH / 2 - 30 - (ac.y + ac.displayHeight) - (bt0.y - (cy - RH / 2 + 30))) / 2);
-              ((bt0.y += kay), (ac.y += kay));
-            }
             ic.add([bt0, ac]);
             // kazanılan: kartın sağ üst köşesinde mühür (açıklamanın üstüne binen uzun yazı yerine)
             if (acik) ic.add(muhur(this, cx + CW / 2 - 34, cy - RH / 2 + 32, 18));
-            else if (ilerle) {
-              let [a, b] = ilerle(),
+            // her kartta aynı düzen: başlık üstte, ilerleme altta (tek seferlik başarımda 0 / 1); yan yana kartlar aynı hizada
+            {
+              let [a0, b] = ilerle?.() ?? [0, 1],
+                a = acik ? b : a0,
                 sayi = this.add.text(tx + TW - 10, ALT, Math.min(a, b).toLocaleString(Ue()) + " / " + b.toLocaleString(Ue()), z(39, "#c9c2ae", "800")).setOrigin(1, 0.5),
                 bw = TW - 26 - sayi.width; // çubuk ile sayı aynı satırda: açıklamaya üç satır yer kalır
               ic.add([...gorselCubuk(this, tx, ALT, bw, 60, a / b), sayi]);
@@ -31079,7 +31107,10 @@ class Os extends Phaser.Scene {
           if (sy0.width > KW * 0.62) sy0.setScale((KW * 0.62) / sy0.width);
           (kart.add(sy0), g.treasure && (hzYazi = sy0));
           if (!sayi && M("ikon_yildiz")) kart.add(this.add.image(0, kh * 0.335, "ikon_yildiz").setDisplaySize(KW * 0.24, KW * 0.24));
-          kart.add(sigdir(this.add.text(0, kh * 0.5 + 10, ad, { ...z(22, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5, 0), KA - 8));
+          let adY = sigdir(this.add.text(0, kh * 0.5 + 10, ad, { ...z(22, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5, 0), KA - 8);
+          (kart.add(adY), (o._kartAd ??= []).push(adY));
+          let enK = Math.min(...o._kartAd.map((q) => q.scaleX)); // ödül adları tek boy
+          o._kartAd.forEach((q) => q.setScale(enK));
         } else (kart.add(C(this, 0, -20, ik, 0.75)), kart.add(this.add.text(0, 30, yz, z(22)).setOrigin(0.5)));
         (kart.setScale(0, 1), o.add(kart));
         this.tweens.add({ targets: kart, scaleX: 1, delay: 1500 + k * 220, duration: 320, ease: "Back.Out", onStart: () => V("odul_kart", { volume: 0.7, minGapMs: 120 }) });
