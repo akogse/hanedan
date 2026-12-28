@@ -139,3 +139,4 @@
 - 28 Dec 03:00 gizlilik.html, kosullar.html, destek.html üretildi (araclar/yasal_uret.py + yasal.json). Yayıncı OGATA Games, hukuk: Türkiye + tüketicinin yerleşim yeri. Sabah kullanıcıya sorulacak: sayfada açık adres; hukukçu bakışı. Pages main'den yayınlar, birleşmeden adresler açılmaz.
 - 28 Dec 03:30 gerileme (52188952008): 4 kırmızı vardı, 3'ü düzeltildi (imzalar android_hazirla.sh'e bakar; haritada ekrandan çıkan bölümün şeridi solar). Kalan: harita_denetim mandalı (yeni geniş resimlerde ayna 13, yapıştırma 28...: eski ölçüt, mandal DEĞİŞTİRİLMEDİ, kullanıcıya söylenecek) ve harita_kapisi kayıtları. Zorluk canara: 7 10 14 15 16 17 kural içinde, can değişmedi.
 - Kızıl Ay geniş resim paketi hazır: /tmp/h/Kizil_Ay_Genisletme.zip (sabah verilecek).
+- Android sanal telefonda tam ekran açılıyor, arkadan dönüş ve geri tuşu çöktürmüyor (52192162555); savaşa kadar ilerleyen kare 04:47 turunda okunacak (askol.py; yalnız koşu bitince oku).
