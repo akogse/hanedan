@@ -632,6 +632,7 @@ var zt = {
     ikon_menzil: "assets/ikon_menzil.webp",
     ikon_oynat: "assets/ikon_oynat.webp",
     google_g: "assets/google_g.webp",
+    cag3_kapi: "assets/cag3_kapi.webp",
     ikon_parca: "assets/ikon_parca.webp",
     ikon_sat: "assets/ikon_sat.webp",
     ikon_ses: "assets/ikon_ses.webp",
@@ -4944,6 +4945,10 @@ var $t = {
   "era.1": "1. Çağ – Karanlık Orman Akını",
   "era.2": "2. Çağ – Kara Kuşatma",
   "era.3": "3. Çağ",
+  "cag3.ad": "Buzun Altındaki Kapı",
+  "cag3.0": "Merdivenleri gördün,\ntaç taşıyan. Ama inmedin.",
+  "cag3.1": "Mektupları yazan yalnızca\nkapımın bekçisiydi. Ben yazmam.",
+  "cag3.2": "Buz adını öğrendiğinde\nkapıyı ben açacağım.",
   "stage.1": "Sınır Karakolu",
   "stage.1.event": "İlk goblin baskını. Konseyle tanışma.",
   "stage.2": "Küllerin Değirmeni",
@@ -6518,6 +6523,10 @@ var Ls = {
   "era.1": "Age I – Raid of the Dark Forest",
   "era.2": "Age II – The Black Siege",
   "era.3": "Age III",
+  "cag3.ad": "The Door Beneath the Ice",
+  "cag3.0": "You saw the stairs, crown-bearer.\nYet you did not descend.",
+  "cag3.1": "The one who wrote the letters\nonly guarded my door. I do not write.",
+  "cag3.2": "When the ice has learned your name,\nI will open it myself.",
   "stage.1": "Border Outpost",
   "stage.1.event": "The first goblin raid. Meet the council.",
   "stage.2": "Mill of Ashes",
@@ -18354,7 +18363,17 @@ class _s extends Phaser.Scene {
     for (let k = 0; k < 32; k++) (gl.fillStyle(527380, 0.022), gl.fillCircle(ys - 150, 235, 290 - k * 8));
     e.add(gl);
     e.add(r);
-    if (M("ikon_kilit")) {
+    // 32. bölümü bitiren oyuncuda kilit yerine buzun altındaki kapı durur (28 Ara); dokununca kapanış sahnesi yeniden oynar
+    let bitti3 = (P().bestStars[32] ?? 0) > 0 && M("cag3_kapi") && M("brf_kahraman_yuva_secili");
+    if (bitti3) {
+      let koy = () => {
+        if (!r.active) return;
+        let kp = this.add.image(0, -46, "cag3_kapi").setDisplaySize(172, 172),
+          hl = this.add.image(0, 0, "brf_kahraman_yuva_secili");
+        (hl.setScale(168 / 0.645 / hl.width), hl.setY(-46 - (0.521 - 0.5) * hl.displayHeight), r.addAt(kp, 0), r.addAt(hl, 1));
+      };
+      this.textures.exists("cag3_kapi") && this.textures.exists("brf_kahraman_yuva_secili") ? koy() : sayfaIste(this, ["cag3_kapi", "brf_kahraman_yuva_secili"], koy);
+    } else if (M("ikon_kilit")) {
       let mu = wt(C(this, 0, -34, "ikon_kilit", 1), 210).setAlpha(0.95);
       r.add(mu);
     }
@@ -18363,7 +18382,14 @@ class _s extends Phaser.Scene {
     let kz3 = this.add.zone(0, 20, 330, 290).setInteractive({ useHandCursor: !0 });
     (kz3.on("pointerup", () => {
       if (this.modal.length || this.drag.moved) return;
-      (V("ui_tik"), this.toast(m("map.era3Locked")));
+      V("ui_tik");
+      if (!bitti3) return void this.toast(m("map.era3Locked"));
+      sayfaIste(this, ["son_sahne"], () => {
+        if (!this.textures.exists("son_sahne") || this.modal.length) return;
+        let son = this.add.image(O / 2, w / 2, "son_sahne").setDepth(890).setAlpha(0);
+        (son.setScale(Math.max(O / son.width, w / son.height)), It("muzik_final"), this.tweens.add({ targets: son, alpha: 1, duration: 900 }));
+        cagKapanisi(this, son).then(() => (It("muzik_harita"), this.tweens.add({ targets: son, alpha: 0, duration: 600, onComplete: () => son.destroy() })));
+      });
     }),
       r.add(kz3));
   }
@@ -30832,12 +30858,14 @@ class Os extends Phaser.Scene {
             son = this.add.image(O / 2, w / 2, "son_sahne").setDepth(-1).setAlpha(0);
             son.setScale(Math.max(O / son.width, w / son.height));
             this.tweens.add({ targets: son, alpha: 1, duration: 900 });
+            kapiyaYaklas(this, son, 1.18, 24000);
           }
         }
         // son sahnede savaş göstergeleri tablonun üstünde durmasın
         let gizli = son ? this.children.list.filter((q) => q !== son && q.visible) : [];
         gizli.forEach((q) => q.setVisible(!1));
         await this.dialogue(f.post);
+        son && (await cagKapanisi(this, son));
         gizli.forEach((q) => q.scene && q.setVisible(!0));
         son?.destroy();
       }
@@ -31385,6 +31413,74 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1, simdi = 1) {
 }
 // Ödüllü reklam: uygulamada yerel köprü (AdMob) varsa gerçek reklam; web demosunda 5 sn'lik haberci ekranı.
 // Sonuç: izlendi -> true, vazgeçildi/başarısız -> false.
+// 3. Çağ kapanışı (28 Ara): "yakında" yazmaz; son sahnedeki buz kapısına yaklaşılır, kapının ardındaki ses konuşur, çağın adı altın harfle belirir.
+const KAPI3 = [0.7705, 0.365];
+// resim kapının ortasından ölçeklenir; kapı ekranda sağda kalır, resim her oranda ekranı doldurur
+function kapiyaYaklas(sc, im, kat, sure) {
+  let kap = Math.max(O / im.width, w / im.height),
+    bas = im.scaleX / kap,
+    d = { k: bas },
+    yer = () => {
+      let s = kap * d.k,
+        W = im.width * s,
+        H = im.height * s,
+        ort = (d.k - 1) / 0.7,
+        kx = Phaser.Math.Linear(O / 2 + (KAPI3[0] - 0.5) * im.width * kap, O * 0.66, Math.min(1, ort)),
+        ky = Phaser.Math.Linear(w / 2 + (KAPI3[1] - 0.5) * im.height * kap, w * 0.44, Math.min(1, ort)),
+        sol = Phaser.Math.Clamp(kx - KAPI3[0] * W, O - W, 0),
+        ust = Phaser.Math.Clamp(ky - KAPI3[1] * H, w - H, 0);
+      im.setScale(s).setPosition(sol + W / 2, ust + H / 2);
+    };
+  im.yaklas?.stop();
+  return (im.yaklas = sc.tweens.add({ targets: d, k: kat, duration: sure, ease: "Sine.InOut", onUpdate: () => im.active && yer() }));
+}
+function cagKapanisi(sc, son) {
+  return new Promise((coz) => {
+    let kap = sc.add.container(0, 0).setDepth(900),
+      zn = sc.add.zone(0, 0, O, w).setOrigin(0).setInteractive(),
+      X = Math.max(Be + 60, O * 0.07),
+      W = O * (O / w < 1.4 ? 0.64 : 0.46), // kareye yakın ekranda yazı küçülmesin
+      adim = -1,
+      simdi = null,
+      say = null,
+      bitti = !1;
+    kap.add(zn);
+    // yazının arkasında yumuşak karanlık: meşale ve tahtın üstünde de rahat okunur
+    golgeYumusak(sc);
+    let ka = sc.add.image(X + W * 0.42, w * 0.46, "golge_yumusak").setDisplaySize(W * 2.1, w * 1.05).setAlpha(0);
+    (kap.add(ka), sc.tweens.add({ targets: ka, alpha: 0.9, duration: 1200 }));
+    kapiyaYaklas(sc, son, 1.7, 15000);
+    let kapat = () => {
+        if (bitti) return;
+        ((bitti = !0), say?.remove(), sc.tweens.add({ targets: kap, alpha: 0, duration: 450, onComplete: () => (kap.destroy(), son.yaklas?.stop(), coz()) }));
+      },
+      ileri = () => {
+        if (bitti) return;
+        (say?.remove(), adim++);
+        if (adim > 3) return kapat();
+        let eski = simdi;
+        eski && sc.tweens.add({ targets: eski, alpha: 0, duration: 450, onComplete: () => eski.destroy() });
+        simdi = sc.add.container(X, w * (adim < 3 ? 0.46 : 0.5)).setAlpha(0);
+        let yz = (y, t, boy, renk, kok) => {
+          let q = sc.add.text(0, y, t, { fontFamily: DD, fontStyle: "700", fontSize: boy + "px", color: renk, lineSpacing: 12 }).setOrigin(0, kok);
+          return (q.width > W && q.setScale(W / q.width), q);
+        };
+        if (adim < 3) simdi.add(yz(0, m("cag3." + adim), 66, "#f6ead0", 0.5));
+        else simdi.add([yz(0, G(m("era.3")), 190, "#ffd76a", 1), yz(6, m("cag3.ad"), 72, "#f6ead0", 0)]);
+        kap.add(simdi);
+        sc.tweens.add({ targets: simdi, alpha: 1, duration: 900, delay: eski ? 350 : 700, ease: "Sine.Out" });
+        say = sc.time.delayedCall(adim < 3 ? 5200 : 7000, ileri);
+      },
+      son0 = 0;
+    // dokunuş sıradaki söze geçirir; yanlışlıkla çift dokunuş söz atlatmaz
+    zn.on("pointerup", () => {
+      if (sc.time.now - son0 < 700) return;
+      ((son0 = sc.time.now), ileri());
+    });
+    USTKAT.push({ acik: () => !bitti && kap.active, kapat });
+    ileri();
+  });
+}
 function reklamIzle(e, yer) {
   if (habercisiz()) return (reklamSay(), Promise.resolve(!0));
   if (window.HanedanReklam?.odullu)

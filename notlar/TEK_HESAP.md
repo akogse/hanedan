@@ -162,3 +162,4 @@
 - 28 Dec 18:47 KULLANICI: "Zorlastirmayi abartma". 3. Cag cikistan sonra yeni savas ve etkinliklerle gelecek. Bugun yukseltilen can carpanlari yumusatildi: 19 1.999->1.55, 22 1.248->1.08, 23 1.3->1.12, 25 2.131->1.85; 30 yukseltilmedi. Hedef: orta oyuncu 12-15/20.
 - Firebase Google saglayicisi: kullanici simdi yapamiyor, ara ara hatirlat (29 Dec 12:10 kuruldu).
 - 28 Dec 19:15 Giris dugmesi: isik cercevesi begenilmedi; dugme_ana zambakli altin cercevesi icinde, Google resmi KOYU tema, Apple beyaz. Kural: gorsel sunmadan once buyutup kendim onaylayacagim. 3. CAG KAPANISI onaylandi: 32 bitince ve dunya haritasinda "3. Cag yakinda" hissi.
+- 28 Dec 20:00 3. CAG KAPANISI yapildi: cagKapanisi/kapiyaYaklas (oyun.js), cag3_kapi.webp (son_sahne kirpigi), haritada 32 bitince kilit yerine kapi; dokununca sahne yeniden oynar. Gercek akista 32 kazanilarak denendi. Seslendirme yok (istenirse 3 cumle).
