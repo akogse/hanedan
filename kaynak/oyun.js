@@ -15779,7 +15779,7 @@ var TABLO = {
     kaleIsik: { doy: 0.12, kontrast: 0 },
   },
   harita_stage13_tam: {
-    can: 1.85,
+    can: 1.72,
     img: "tablo_stage13_tam_f", // N346: plakasiz boyama (paket11c1-gelen f181f4b4), eski kadraj ortada 1,277x
     // N273: avlu bagli DEGIL: avlu haritanin en ustunde (merkez y<=170); dik kale (0,915 G yukari) avluya sigmaz, ust cubuk/menu altinda kirpilir -> resim kolu icin: genis_resim_y bulunan harita ya da kisa ic kale
     kaleHava: "", // N355: gun batimi resmi; kale ile on sur ayni (gunduz) dilde
@@ -31462,7 +31462,7 @@ function cagKapanisi(sc, son) {
         eski && sc.tweens.add({ targets: eski, alpha: 0, duration: 450, onComplete: () => eski.destroy() });
         simdi = sc.add.container(X, w * (adim < 3 ? 0.46 : 0.5)).setAlpha(0);
         let yz = (y, t, boy, renk, kok) => {
-          let q = sc.add.text(0, y, t, { fontFamily: DD, fontStyle: "700", fontSize: boy + "px", color: renk, lineSpacing: 12 }).setOrigin(0, kok);
+          let q = Yazi(sc, 0, y, t, { fontFamily: DD, fontStyle: "700", fontSize: boy + "px", color: renk, lineSpacing: 12 }).setOrigin(0, kok);
           return (q.width > W && q.setScale(W / q.width), q);
         };
         if (adim < 3) simdi.add(yz(0, m("cag3." + adim), 66, "#f6ead0", 0.5));
