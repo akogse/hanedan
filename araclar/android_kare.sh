@@ -8,8 +8,9 @@ kare() { adb exec-out screencap -p > cikti/$1.png; }
 adb shell monkey -p com.dynastysiege -c android.intent.category.LAUNCHER 1
 sleep 12; kare 01_acilis; sleep 48; kare 02_ana
 # BASLA (2400x1080 ekranda), sonra hikaye / harita / savas: her 15 saniyede kare, arada ortaya dokunus
-adb shell input tap 1200 955; sleep 6; kare 03
-for i in 04 05 06 07 08 09 10 11 12 13 14 15 16; do adb shell input tap 1200 620; sleep 14; kare $i; done
+adb shell input tap 700 215; sleep 4   # sanal telefonun ana ekran uyarisi varsa kapanir
+for i in 1 2; do adb shell input tap 1200 955; sleep 5; done; kare 03
+for i in 04 05 06 07 08 09 10 11 12 13 14 15 16; do adb shell input tap 1200 620; sleep 1; adb shell input tap 1200 955; sleep 13; kare $i; done
 adb shell pidof com.dynastysiege > cikti/surec.txt || echo "SUREC YOK" > cikti/surec.txt
 adb shell dumpsys meminfo | grep -iE "dynastysiege|webview|Total RAM|Free RAM" | head -12 > cikti/bellek.txt
 adb logcat -d > /tmp/tam.txt; grep -iE "FATAL|AndroidRuntime|CONSOLE|Capacitor" /tmp/tam.txt | tail -150 > cikti/kayit.txt
