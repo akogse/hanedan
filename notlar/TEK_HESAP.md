@@ -156,3 +156,4 @@
 - 28 Dec 15:42 Kullanici Fondamento kitap ve mektup yazisini ONAYLADI.
 - 28 Dec aksam: 34 harita tablet (1194x834) + katlanir (832x750) karede bakildi. Katlanirda yan kale kadraja sigdirildi (KALE_YAN.sigdir), 13/15/17 kahraman payi, dalga borusu yolun ucunda (yuva yumusak engel), 99'un portre altindaki yuvasi kaydi.
 - 28 Dec 17:30: Kullanici 5'in kapi agzini isaretledi. 5 ve 7'nin yol ucu resmin kendi dokusuyla kopruye genisleyerek yeniden kuruldu (araclar/n389/agiz_kur.py; bir kez kosar), 5'te kahraman kapidan cekildi, 31'de kahraman yuvadan ayrildi. 34 kapi agzina yakindan bakildi.
+- 28 Dec 17:34 KULLANICI KARARI: iPhone ve Android AYNI TARIHTE cikar (rekabet/siralama adil olsun). "iPhone once cikabilir" karari GECERSIZ. Darbogaz: Android kapali test (12+ kisi, 14 gun). Android isleri one alinir; Apple onayi alinip elle yayinda bekletilir.

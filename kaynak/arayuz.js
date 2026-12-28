@@ -193,7 +193,7 @@ function Plaka(sc, x, y, gorsel, metin, rol, o = {}) {
     t = Kutu(sc, 0, 0, metin, rol, { ...o, kok: [0.5, 0.5], hiza: "center" }),
     satir = t.height / t.getWrappedText().length,
     W = o.gen ?? Math.ceil(t.width / (x1 - x0)),
-    H = Math.max(o.enAz ?? 0, Math.ceil((t.height - 0.44 * satir) / (y1 - y0)) + 8),
+    H = Math.max(o.enAz ?? 0, Math.ceil((t.height - 0.44 * satir) / (y1 - y0)) + 8 + (o.pay ?? 0)),
     c = sc.add.container(x, y);
   let lv = M(gorsel) ? C(sc, 0, 0, gorsel, 1).setDisplaySize(W, H) : null;
   if (lv) c.add(lv);
