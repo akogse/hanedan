@@ -4565,7 +4565,7 @@ const YAZI_ASIL = {};
 const PARSOMEN = "'Parsomen', 'Crimson Text', serif",
   PARSOMEN_BOY = 1.12;
 function parsomenStil(st) {
-  if (rolBul(st.color) !== "murekkep") return st;
+  if (st.marka || rolBul(st.color) !== "murekkep") return st; // marka: Apple / Google düğmesi kendi yazı tipiyle kalır
   return { ...st, fontFamily: PARSOMEN, fontStyle: "400", fontSize: parseFloat(st.fontSize) * PARSOMEN_BOY + "px" };
 }
 // kontur: parşömende yok; diğerlerinde yalnız istenmişse, ince ve sıcak koyu (her yerde kalın siyah çerçeve yok)

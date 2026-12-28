@@ -114,7 +114,7 @@ function hesapZaman(z) {
 function appleDugme(sc, x, y, cb) {
   let c = sc.add.container(x, y),
     g = sc.add.graphics(),
-    t = Yazi(sc, 0, 0, "\uF8FF " + m("hesap.apple"), { fontFamily: '-apple-system, "SF Pro Text", Helvetica, sans-serif', fontSize: "42px", fontStyle: "600", color: "#000000" }),
+    t = Yazi(sc, 0, 0, "\uF8FF " + m("hesap.apple"), { fontFamily: '-apple-system, "SF Pro Text", Helvetica, sans-serif', fontSize: "42px", fontStyle: "600", color: "#000000", marka: 1 }).setShadow(0, 0, "#000", 0, !1, !1),
     W = Math.max(560, t.width + 110);
   (g.fillStyle(16777215), g.fillRoundedRect(-W / 2, -52, W, 104, 22));
   let zn = sc.add.zone(0, 0, W, 112).setInteractive({ useHandCursor: !0 });
@@ -124,7 +124,7 @@ function appleDugme(sc, x, y, cb) {
 function googleDugme(sc, x, y, cb) {
   let c = sc.add.container(x, y),
     g = sc.add.graphics(),
-    t = Yazi(sc, 36, 0, m("hesap.google"), { fontFamily: "Roboto, Arial, sans-serif", fontSize: "40px", fontStyle: "500", color: "#1f1f1f" }),
+    t = Yazi(sc, 36, 0, m("hesap.google"), { fontFamily: "Roboto, Arial, sans-serif", fontSize: "40px", fontStyle: "500", color: "#1f1f1f", marka: 1 }).setShadow(0, 0, "#000", 0, !1, !1),
     W = Math.max(560, t.width + 180),
     lg = sc.add.image(36 - t.width / 2 - 46, 0, "google_g").setDisplaySize(52, 52);
   (g.fillStyle(16777215), g.fillRoundedRect(-W / 2, -52, W, 104, 22), g.lineStyle(3, 7632247), g.strokeRoundedRect(-W / 2, -52, W, 104, 22));
