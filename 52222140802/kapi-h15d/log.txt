@@ -1,0 +1,15 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (180, 345), 'barracks': (182, 180), 'fire': (177, 239), 'frost': (175, 235), 'ballista': (152, 163), 'storm': (191, 364), 'eagle': (180, 348), 'alchemist': (158, 364), 'rune': (177, 276)} -> en genis storm en yuksek storm
+h15d: cikis 1 ihlal=['dusman_boyada', 'simge_kale', 'taban_yol'] olculemez=['agiz']
+   667x375 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   667x375 taban_yol: ihlal 4.3 G7 4 G7>-7,5
+   667x375 dusman_boyada: ihlal 0.065 en uzun 232
+   844x390 agiz: olculemez {'kayma': 0.2, 'dolu': 1.0, 'kale_kay': [0.0, 5.3], 'yol_en': 65, 'agiz_en': 26} sinirda (olcum belirsizligi +-0.20)
+   844x390 taban_yol: ihlal 4.8 G7 5 G7>-7,-3
+   844x390 simge_kale: ihlal 2506 
+   1050x450 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1050x450 simge_kale: ihlal 6635 
+   1050x450 dusman_boyada: ihlal 0.05 en uzun 128
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1194x834 taban_yol: ihlal 5.1 G7 5 G7>-8,0
+   1194x834 dusman_boyada: ihlal 0.034 en uzun 88
+harita kapisi: 1 harita, 1 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1
