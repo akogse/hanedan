@@ -1,0 +1,21 @@
+KIZIL AY HARITASINI GENISLETME (1 gorsel)
+
+1) 1_doldurulacak_tuval.png ve 2_asil_harita.jpg dosyalarini ChatGPT'ye birlikte ver, asagidaki metni yapistir.
+2) Cikan resmi en buyuk boyda indir, adini Kizil_Ay_Genis.png yapip gonder.
+
+--- YAPISTIRILACAK METIN ---
+Extend this painted battlefield outward. Image 1 is a 3:2 canvas: the finished painting sits in the exact centre and the white border around it is empty. Image 2 is the same painting at full quality, for colour, brushwork and light reference.
+
+Fill ALL of the white border so the result is one continuous painting, 3:2 landscape, highest resolution you can give.
+
+Hard rules:
+- The central painting must stay exactly where it is, same size, same position, same colours. Do not zoom, shift, crop or repaint it.
+- No visible seam, frame, vignette, blur band or change of brightness where the new area meets the old one.
+- Same style: dark painterly fantasy, blood-red moonlit night, deep crimson and black, thin red mist.
+- TOP: more storm clouds and dark red sky. There is only ONE moon, already painted; do not add another moon.
+- LEFT: the dirt road leaves the old left edge near the upper left; continue it naturally to the new left edge as one road, same width and colour, curving gently through the dark pine forest. No forks.
+- RIGHT: the trampled reddish clearing narrows into dark pine forest and low rocky hills. No road leaving on the right.
+- BOTTOM: denser dark pines, rocks and red undergrowth in the foreground, a few of the same standing torches.
+- No castles, towers, buildings, characters, text, symbols or logos in the new area.
+
+If you have a better idea for making the wider scene more dramatic while keeping every rule above, apply it.

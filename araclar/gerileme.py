@@ -35,7 +35,7 @@ def kontrol(ad, kusur):
 def var(ad, kusur, *desenler, yer=None, dosya='kaynak/oyun.js'):
     """Düzeltmenin imzası kaynakta durmalı (yer: yalnız o tanımın gövdesinde aranır)."""
     def fn():
-        metin = govde(yer) if yer else oyun() if dosya == 'kaynak/oyun.js' else oku(dosya)
+        metin = govde(yer) if yer else oyun() if dosya == 'kaynak/oyun.js' else ''.join(map(oku, dosya)) if isinstance(dosya, tuple) else oku(dosya)
         if yer and not metin: return [f'tanım bulunamadı: {yer}']
         return [f'imza yok ({yer or dosya}): {d}' for d in desenler if not re.search(d, metin)]
     STATIK.append((ad, kusur, fn))
@@ -587,7 +587,7 @@ def _():
 
 var('ios_xcode_sabit', 'N65: xcode "latest" bırakılmış', r'xcode: 27\.\d+', dosya='codemagic.yaml')
 var('ios_testflight_bekleme', 'N66: submit_to_testflight false olmalı', r'submit_to_testflight: false', dosya='codemagic.yaml')
-var('acilis_zemini_native', 'N69: iOS/Android açılış görseli siyah değil', r'Splash\.imageset', r'windowSplashScreenBackground', dosya='codemagic.yaml')
+var('acilis_zemini_native', 'N69: iOS/Android açılış görseli siyah değil', r'Splash\.imageset', r'windowSplashScreenBackground', dosya=("codemagic.yaml","araclar/android_hazirla.sh"))
 
 @kontrol('akis_magaza_sikistir_yok', 'N54: magaza_sikistir.py (kalite kaybı) bir iş akışında çağrılıyor')
 def _():
@@ -1257,11 +1257,10 @@ BEKLEYEN = {
     
     'a1_ekonomi_tablosu': 'A1', 
     'a4_yeni_baslayan_bot': 'A4',
-    'a5_kullanim_kosullari': 'A5',
     'a5_hesap_silme_istemci': 'A5', 'a5_sohbet_istemci': 'A5', 'a5_uzaktan_kapatma_istemci': 'A5', 'a5_surum_tutarli': 'A5',
-    'g7_yerel_kayit_imzasi': 'A5', 'duz_ara_zemin': 'B bekleniyor (Paket 11c)',
+    'g7_yerel_kayit_imzasi': 'A5',
 }
-BEKLEYEN_TAVAN = 9  # N183: duz_ara_zemin eklendi (inceleyen kararı, B görselleri gelince silinir, tavan 8'e iner); N177: b13_titresim_ayari karşılandı (Ayarlar > Titreşim, We() kapalıyken çıkar); N173 Kol F: s4_ses_en_cok_3 karşılandı (V() varsayılanı 3)
+BEKLEYEN_TAVAN = 7  # N183: duz_ara_zemin eklendi (inceleyen kararı, B görselleri gelince silinir, tavan 8'e iner); N177: b13_titresim_ayari karşılandı (Ayarlar > Titreşim, We() kapalıyken çıkar); N173 Kol F: s4_ses_en_cok_3 karşılandı (V() varsayılanı 3)
 
 DAGITIM_KAPILI = {'duz_ara_zemin'}   # N183: mağaza/TestFlight modunda bekleyen sayılmaz, KIRMIZI
 DAGITIM = '--dagitim' in sys.argv or os.environ.get('HK_DAGITIM') == '1'
@@ -1572,7 +1571,7 @@ def _surum():
         if not m or m.group(1) != mm: out.append(f'{ad} settings.version {t.get("settings.version")} != package.json {pk}')
     return out
 ana('a5_surum_tutarli', 'Bölüm 12: sürüm numarası tek kural (anlamlı sürüm + derleme no): package.json, mağaza sürümü ve ayarlar ekranı aynı', _surum)
-var('b12_derleme_no', 'Bölüm 12: her derleme numaralanır (PROJECT_BUILD_NUMBER)', r'agvtool new-version -all "\$PROJECT_BUILD_NUMBER"', r'versionCode \$PROJECT_BUILD_NUMBER', dosya='codemagic.yaml')
+var('b12_derleme_no', 'Bölüm 12: her derleme numaralanır (PROJECT_BUILD_NUMBER)', r'agvtool new-version -all "\$PROJECT_BUILD_NUMBER"', r'versionCode \$PROJECT_BUILD_NUMBER', dosya=("codemagic.yaml","araclar/android_hazirla.sh"))
 
 # --- Bölüm 13: erişilebilirlik
 def _titresim():
