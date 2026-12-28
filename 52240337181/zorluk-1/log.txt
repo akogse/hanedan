@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/runner/work/hanedan/hanedan/araclar/zorluk_olc.py", line 213, in <module>
+    main()
+  File "/home/runner/work/hanedan/hanedan/araclar/zorluk_olc.py", line 103, in main
+    gp = ek.pop('gp', None); yalniz = ek.pop('yalniz', 0)
+         ^^^^^^
+AttributeError: 'int' object has no attribute 'pop'
