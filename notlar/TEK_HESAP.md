@@ -169,3 +169,4 @@
 - 28 Dec 22:20 YAZI KAYMASI KOKU: havuzdan gelen tuvalde altin harf ayari Phaser'in MeasureText'ini bozuyordu (taban 33 yerine 28). rakamTuval OLCU_YAZI gecisi; satirEsitle (ayni satirda tek boy); basarim kartlari tek duzen; test t_hiza.
 - 23:00 Vorgath ve duello ust seridi kenardan indirildi; iki savas yeni yaziyla bakildi.
 - 23:20 Zafer ekrani: odul kartinda virgullu sayi bolunuyordu (45,2K -> '+45' / ',2K Hazine'); ODUL_SAYI + sinama. iPhone deneme paketi tek-hesap dalindan alinacak.
+- 29 Dec 01:20 Butun kuleler dikiliyken bakildi: 5,8,11,14,19,23,24,28,30,32'de kahraman kulenin arkasinda kaliyordu; yeri kaydirildi (araclar/n389/kahraman_yeri.py olcusu), onu da oyunda goruldu.
