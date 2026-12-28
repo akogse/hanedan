@@ -737,7 +737,7 @@ class BekciHud extends Phaser.Scene {
     // boss çubuğu bekçinin tacına değmez: sağ ucu kafanın solunda biter
     let sag = Math.min((1690 - 1536) * b.kk + T / 2 - 14, T - 230 - Be),
       G0 = Math.min(760, sag - 30),
-      c = this.add.container((this.cx = sag - G0 / 2), 74),
+      c = this.add.container((this.cx = sag - G0 / 2), 90),
       fr = this.add.image(0, 24, "sv_boss_cerceve");
     ((this.G0 = G0), fr.setScale(G0 / fr.width));
     let iw = G0 * 0.839,
@@ -770,7 +770,7 @@ class BekciHud extends Phaser.Scene {
     this.dy?.destroy();
     let c = (this.dy = this.add.container(T / 2, w * 0.79)),
       y = Yazi(this, 0, 0, t, { ...z(38, "#f4e6c0", "900"), align: "center", wordWrap: { width: this.G0 - 150 } });
-    (c.add([us(this, y.width + 130, y.height + 74), y]), c.setAlpha(0), c.setPosition(this.cx, 214 + (y.height + 74) / 2));
+    (c.add([us(this, y.width + 130, y.height + 74), y]), c.setAlpha(0), c.setPosition(this.cx, 230 + (y.height + 74) / 2));
     (this.tweens.add({ targets: c, alpha: 1, duration: 220 }), this.tweens.add({ targets: c, alpha: 0, delay: s, duration: 300, onComplete: () => c.destroy() }));
   }
   update(_, d) {
