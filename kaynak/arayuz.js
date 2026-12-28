@@ -146,6 +146,43 @@ function Cam(sc, levha, kap) {
   (kap ?? levha.parentContainer)?.add(c);
   return c;
 }
+// sayfa başı: ilk harf iki satır boyunda dökme altın, metin yanından sarar. Kap döner (yukseklik: kap.yuk); üst kenar y = 0, yatayda ortalı
+function basHarfliMetin(sc, metin, stil, W, ara) {
+  let kap = sc.add.container(0, 0),
+    fs = parseFloat(stil.fontSize),
+    ilk = metin[0],
+    st = { ...stil, lineSpacing: ara },
+    t0 = sc.add.text(0, 0, metin, { ...st, wordWrap: { width: W, useAdvancedWrap: !0 } });
+  if (!harfImg || !HARF[ilk] || !/\p{Lu}/u.test(ilk) || t0.getWrappedText().length < 5) {
+    (t0.setPosition(-W / 2, 0), kap.add(t0), (kap.yuk = t0.height), (kap.metinler = [t0]));
+    return kap;
+  }
+  let sat = (sc.add.text(0, 0, "A\nA", st).setVisible(!1)),
+    adim = sat.height - sc.make.text({ text: "A", style: st, add: !1 }).height;
+  sat.destroy();
+  let boy = (adim + fs * 0.66) / HARF_BOY,
+    b = sc.add.text(-W / 2, 0, ilk, { fontFamily: stil.fontFamily, fontStyle: "700", fontSize: boy + "px", color: "#d9b25a", stroke: "#2a1606", strokeThickness: 4 });
+  ((b.__harf = !0), b.setText(ilk), b.setShadow(0, 3, "rgba(60,30,8,0.55)", 5, !0, !0));
+  let bw = b.width + fs * 0.2,
+    kalan = metin.slice(1).trimStart(),
+    bitisik = metin[1] !== " ";
+  t0.setWordWrapWidth(W - bw, !0).setText(kalan);
+  let ust = t0.getWrappedText().slice(0, 2),
+    n = ust.join(" ").replace(/\s+/g, " ").length,
+    i = 0,
+    say = 0,
+    duz = (x) => x.replace(/\s+/g, "").length;
+  for (; i < kalan.length && say < duz(ust.join("")); i++) if (!/\s/.test(kalan[i])) say++;
+  t0.setText(kalan.slice(0, i)).setPosition(-W / 2 + bw - (bitisik ? fs * 0.02 : 0), 0);
+  let t1 = sc.add.text(-W / 2, 2 * adim, kalan.slice(i).trimStart(), { ...st, wordWrap: { width: W, useAdvancedWrap: !0 } });
+  // baş harfin tepesi ilk satırın büyük harf tepesine, tabanı ikinci satırın tabanına oturur
+  let mt = t0.getTextMetrics(),
+    mb = b.getTextMetrics();
+  b.setY(t0.padding.top + mt.ascent + adim - (b.padding.top + mb.ascent) - (b.style.strokeThickness - (t0.style.strokeThickness || 0)) / 2);
+  kap.add([t0, t1, b]);
+  ((kap.yuk = 2 * adim + t1.height), (kap.metinler = [t0, t1]));
+  return kap;
+}
 // içerik kadar görsel kutu: yazı görselin iç yuvasında ortalanır, kutu yazıya göre boyanır (enAz altına inmez).
 // Yükseklik geçidin ölçtüğü mürekkep kutusundan hesaplanır (satır boşluğu yuvaya sayılmaz). (x, y) görselin ortası.
 function Plaka(sc, x, y, gorsel, metin, rol, o = {}) {
