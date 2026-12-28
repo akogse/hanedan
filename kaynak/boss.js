@@ -735,7 +735,7 @@ class BekciHud extends Phaser.Scene {
     let b = (this.b = this.scene.get("Bekci"));
     this.add.image(0, 0, "vinyet").setOrigin(0).setDisplaySize(T, w).setAlpha(0.55).setDepth(-10);
     // boss çubuğu bekçinin tacına değmez: sağ ucu kafanın solunda biter
-    let sag = Math.min((1690 - 1536) * b.kk + T / 2 - 14, T - 230),
+    let sag = Math.min((1690 - 1536) * b.kk + T / 2 - 14, T - 230 - Be),
       G0 = Math.min(760, sag - 30),
       c = this.add.container((this.cx = sag - G0 / 2), 74),
       fr = this.add.image(0, 24, "sv_boss_cerceve");
@@ -751,12 +751,12 @@ class BekciHud extends Phaser.Scene {
     c.add([this.add.rectangle(x0, yc, iw, ih, 1311753).setOrigin(0, 0.5), this.iz, this.dol, fr, this.add.nineslice(0, -36, "z_fiyat_plakasi", void 0, ad.width + 150, 68, 40, 40, 28, 28), ad]);
     this.sureT = Yazi(this, 0, 92, "", { ...rolStil("deger_altin"), fontSize: "44px", stroke: "#120a04", strokeThickness: 5 });
     c.add([this.add.nineslice(0, 92, "z_fiyat_plakasi", void 0, 210, 66, 40, 40, 28, 28), this.sureT]);
-    hs(this, T - 92, 80, 126, "ikon_duraklat", () => this.duraklat());
+    hs(this, T - 92 - Be, 80, 126, "ikon_duraklat", () => this.duraklat());
     this.yuvaKur();
     // parmak bu bölgelerdeyken arenaya emir gitmez
     b.hudUstu = (e) => {
       let p = this.cameras.main.getWorldPoint(e.x, e.y);
-      return (p.y > w - 225 && p.x < 20 + 182 * b.kahr.length) || (p.y < 160 && p.x > T - 180);
+      return (p.y > w - 225 && p.x < Be + 20 + 182 * b.kahr.length) || (p.y < 160 && p.x > T - 180 - Be);
     };
     b.events.on("evre2", () => this.duyur(m("bk.evre2")));
     b.events.on("uyanis", (n) => (ad.setText(G(m("bk.kisa")) + "  ·  " + m("bk.sev", { n })), this.duyur(m("bk.uyandi", { n }), 2600)));
@@ -802,7 +802,7 @@ class BekciHud extends Phaser.Scene {
     let b = this.b;
     // portreler: dokununca büyü; can çubuğu altında
     this.yuva = b.kahr.map((h, i) => {
-      let x = 100 + i * 182,
+      let x = Be + 100 + i * 182, // çentik ve yuvarlak köşe payı (28 Ara)
         y = w - 118,
         k = this.add.container(x, y),
         por = Ae(this, 0, 0, 62, "kahraman_" + h.id + "_portre", h.def.color),

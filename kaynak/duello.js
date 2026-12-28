@@ -317,7 +317,7 @@ class DuelloHud extends BekciHud {
     let b = (this.b = this.scene.get("Duello"));
     this.add.image(0, 0, "vinyet").setOrigin(0).setDisplaySize(T, w).setAlpha(0.5).setDepth(-10);
     // üstte iki takımın toplam canı karşılıklı, ortada süre
-    let G0 = Math.min(560, T / 2 - 268);
+    let G0 = Math.min(560, T / 2 - 268 - Be);
     ((this.G0 = G0 + 60), (this.cx = T / 2));
     this.cub = [0, 1].map((t) => {
       let yon = t ? 1 : -1,
@@ -334,11 +334,11 @@ class DuelloHud extends BekciHud {
     });
     this.add.nineslice(T / 2, 66, "z_fiyat_plakasi", void 0, 180, 70, 40, 40, 28, 28);
     this.sureT = Yazi(this, T / 2, 66, "", { ...rolStil("deger_altin"), fontSize: "46px", stroke: "#120a04", strokeThickness: 5 });
-    hs(this, T - 76, 80, 112, "ikon_duraklat", () => this.duraklat());
+    hs(this, T - 76 - Be, 80, 112, "ikon_duraklat", () => this.duraklat());
     this.yuvaKur();
     b.hudUstu = (e) => {
       let p = this.cameras.main.getWorldPoint(e.x, e.y);
-      return (p.y > w - 225 && p.x < 20 + 182 * b.kahr.length) || (p.y < 160 && p.x > T - 180);
+      return (p.y > w - 225 && p.x < Be + 20 + 182 * b.kahr.length) || (p.y < 160 && p.x > T - 180 - Be);
     };
     b.events.once("sonuc", (s) => this.sonuc(s));
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => b.events.off("sonuc"));

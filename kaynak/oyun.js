@@ -4009,7 +4009,7 @@ var Rapor = (() => {
           anahtar = ad + "|" + ms + "|" + (fr.length ? fr[fr.length - 1].filename + fr[fr.length - 1].lineno : "");
         if (gorulen[anahtar] || toplam >= 25) return;
         ((gorulen[anahtar] = 1), toplam++);
-        let sh = window.__game?.scene?.getScenes?.(!0)?.map((x) => x.scene.key).filter((x) => x !== "Arka" && x !== "Hud").join(",");
+        let sh = window.__game?.scene?.getScenes?.(!0)?.map((x) => x.scene.key).filter((x) => x !== "Arka" && x !== "Hud" && x !== "Vinyet").join(",");
         gonder({
           event_id: Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join(""),
           timestamp: Date.now() / 1000,
@@ -25382,9 +25382,10 @@ class Rs extends Phaser.Scene {
       this.scale.on("resize", this.n278Rs),
       this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scale.off("resize", this.n278Rs)),
       this.setupInput(),
+      this.scene.launch("Vinyet"),
       this.scene.launch("Hud", { battle: this }),
       (this.hud = this.scene.get("Hud")),
-      this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scene.stop("Hud")),
+      this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => (this.scene.stop("Hud"), this.scene.stop("Vinyet"))),
       (this.tweens.timeScale = this.speed * OYUN_TEMPO));
   }
   // N335: kahraman, asker ve yerdeki dusman kapinin DIS yaninda (x <= kapi + 40) dururken on sur parcasi (sabit derinlik 700) basini ortuyordu: orada surun onunde cizilir. Yalniz cizim sirasi; konum, menzil, denge ayni.
@@ -28738,6 +28739,25 @@ var Ra = {
   },
   Ha = (e) => Yt(Te[e].art),
   pi = ii;
+// Savaşın kenar koyuluğu ve kale vurulunca kızaran çerçeve: Hud kamerası güvenli alanla sınırlı olduğundan orada çizilince çentikli
+// telefonda iki yanda dikey basamak kalıyordu (28 Ara, sanal Android). Kendi sahnesinde ekranın tamamını kaplar.
+class VinyetSahne extends Phaser.Scene {
+  constructor() {
+    super("Vinyet");
+  }
+  create() {
+    let W = this.scale.width,
+      H = this.scale.height,
+      k = () => this.add.image(-4, -4, "vinyet").setOrigin(0).setDisplaySize(W + 8, H + 8);
+    k().setAlpha(0.85);
+    this.kizil = k().setTint(9443344).setAlpha(0);
+  }
+  flasla() {
+    if (!this.kizil?.active) return;
+    this.tweens.killTweensOf(this.kizil);
+    this.tweens.chain({ targets: this.kizil.setAlpha(0), tweens: [{ alpha: 0.32, duration: 80 }, { alpha: 0, duration: 420, ease: "Sine.Out" }] });
+  }
+}
 class Os extends Phaser.Scene {
   b;
   modalOpen = !1;
@@ -28801,8 +28821,7 @@ class Os extends Phaser.Scene {
   }
   buildTopBar() {
     if (
-      (this.add.image(0, 0, "vinyet").setOrigin(0).setDisplaySize(O, w).setDepth(-10).setAlpha(0.85),
-      M("hud_kaynak_plakasi"))
+      M("hud_kaynak_plakasi")
     ) {
       // plakalar, hız ve duraklat aynı çizgide; plakanın madalyonu düğmenin gövdesiyle aynı irilikte (uç süsler değil gövdeler eşit)
       // ölçü düğmeden gelir (132): plakalar ona büyütülür; dar ekranda (iPad) beşi birlikte sığan en büyük boyu alır
@@ -29649,8 +29668,7 @@ class Os extends Phaser.Scene {
     if (!M("vinyet")) return;
     if (this.kaleFlasT && this.time.now - this.kaleFlasT < 600) return;
     this.kaleFlasT = this.time.now;
-    let e = this.add.image(O / 2, w / 2, "vinyet").setDisplaySize(T + 8, w + 8).setTint(9443344).setDepth(250).setAlpha(0);
-    this.tweens.add({ targets: e, alpha: 0.32, duration: 80, onComplete: () => this.tweens.add({ targets: e, alpha: 0, duration: 420, ease: "Sine.Out", onComplete: () => e.destroy() }) });
+    this.scene.get("Vinyet")?.flasla?.();
   }
   hideStrip() {
     for (let q of this.b.menu?.adlar ?? []) q.active && q.setVisible(!0);
@@ -31269,7 +31287,7 @@ function Oa(e) {
     o = 0;
   e.events.on("poststep", (l, d) => {
     if (!s) return;
-    let sk = e.scene.getScenes(!0).map((x) => x.sys.settings.key).find((x) => x !== "Hud") ?? "?",
+    let sk = e.scene.getScenes(!0).map((x) => x.sys.settings.key).find((x) => x !== "Hud" && x !== "Vinyet") ?? "?",
       pf = ((e.__perf ??= {})[sk] ??= { n: 0, ms: 0, uzun: 0, max: 0 });
     if (d < 1000) ((pf.n += 1), (pf.ms += d), d > 34 && (pf.uzun += 1), (pf.max = Math.max(pf.max, d)));
     if ((i++, (r = Math.max(r, d)), (o += d), o >= 1000)) {
@@ -31304,7 +31322,7 @@ var Cs = new Phaser.Game({
   render: { antialias: !0, roundPixels: !1, mipmapFilter: "LINEAR_MIPMAP_LINEAR", powerPreference: "high-performance" },
   fps: { target: 60, smoothStep: !0 },
   audio: { disableWebAudio: !1 },
-  scene: [ls, Ze, ms, _s, Rs, Os, Ark, Bekci, BekciHud, Duello, DuelloHud],
+  scene: [ls, Ze, ms, _s, Rs, VinyetSahne, Os, Ark, Bekci, BekciHud, Duello, DuelloHud],
 });
 Oa(Cs);
 window.__game = Cs;
