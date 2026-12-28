@@ -1,0 +1,7 @@
+== bolum 30 harita_stage16_tam surum 12d456b taban 1020 carpan 1.0 bant 6-12/20 ek {}
+bolum 30 orta {} gecen 15/20 bas_altin 1300 dalga 15,12,15,15,15,15,15,15,4,15,15,5,4,15,15,5,15,15,15,15
+bolum 30 orta {"harita_stage16_tam":{"can":1.3}} gecen 5/20 bas_altin 1300 dalga 15,4,12,15,4,4,15,15,4,4,15,4,4,9,9,4,4,5,12,9
+bolum 30 orta {"harita_stage16_tam":{"can":1.15}} gecen 10/20 bas_altin 1300 dalga 15,4,15,15,15,4,9,4,4,12,15,15,4,15,9,4,15,15,15,9
+bolum 30 usta {"harita_stage16_tam":{"can":1.15}} gecen 3/3 bas_altin 1450 dalga 15,15,15
+bolum 30 SONUC can 1.15 eski 1.0 orta 10/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI
