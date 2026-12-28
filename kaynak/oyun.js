@@ -15510,7 +15510,7 @@ var TABLO = {
     ankraj: b(2000, 590),
   },
   harita_stage9_donus: {
-    can: 1.999,
+    can: 1.55,
     kaide: { acik: 1, tint: 0x8e7c7a },
     img: "tablo_stage9_donus_g",
     ex: 213,
@@ -15560,7 +15560,7 @@ var TABLO = {
   harita_stage11_donus: {
     yan: { x: 1200, y: 749, g: 1075, ton: 0xffffff, gecis: { img: "gecis_stage11_donus", x: 1197.8, y: 727.5, w: 990.0, h: 231.0 } },
     img: "tablo_stage11_donus_f",
-    can: 1.3,
+    can: 1.12,
     ex: 213,
     ey: 142,
     kaide: { acik: 1, tint: 0x9ca8a0 },
@@ -15748,7 +15748,7 @@ var TABLO = {
   },
   harita_stage12_tam: {
     yan: { x: 1235, y: 685, g: 1060, ton: 0xfff0da, gecis: { img: "gecis_stage12_tam", x: 1233.0, y: 663.8, w: 975.0, h: 228.0 } },
-    can: 1.248,
+    can: 1.08,
     img: "tablo_stage12_tam_e",
     sw: 1536,
     sh: 1024,
@@ -15770,7 +15770,7 @@ var TABLO = {
     kaleIsik: { doy: 0.12, kontrast: 0 },
   },
   harita_stage13_tam: {
-    can: 2.131,
+    can: 1.85,
     img: "tablo_stage13_tam_f", // N346: plakasiz boyama (paket11c1-gelen f181f4b4), eski kadraj ortada 1,277x
     // N273: avlu bagli DEGIL: avlu haritanin en ustunde (merkez y<=170); dik kale (0,915 G yukari) avluya sigmaz, ust cubuk/menu altinda kirpilir -> resim kolu icin: genis_resim_y bulunan harita ya da kisa ic kale
     kaleHava: "", // N355: gun batimi resmi; kale ile on sur ayni (gunduz) dilde

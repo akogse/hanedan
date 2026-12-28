@@ -110,15 +110,30 @@ function hesapZaman(z) {
   let d = Math.max(0, Math.floor(Date.now() / 6e4 - z / 60));
   return d < 1 ? m("hesap.simdi") : m("hesap.once", { t: sureYaz(d) });
 }
+// Marka düğmesinin kendisine dokunulmaz; koyu pencereye sert durmasın diye çevresine oyunun ışık çerçevesi girer, yumuşak belirir, basınca hafifçe çöker (28 Ara)
+function markaGecis(sc, c, W, H, zn) {
+  let isik = () => {
+    if (!c.active) return;
+    // ışık resmi dikey: yan çevrilir, köşeleri bozulmadan düğme boyuna uzatılır
+    let k = 0.62,
+      h = sc.add.nineslice(0, 0, "kh_kart_isik", void 0, (H + 42) / k + 60, (W + 42) / k + 60, 130, 130, 130, 130);
+    h.setScale(k).setAngle(90).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0);
+    (c.addAt(h, 0), sc.tweens.add({ targets: h, alpha: 0.75, duration: 700, ease: "Sine.Out", onComplete: () => h.active && sc.tweens.add({ targets: h, alpha: 0.4, duration: 1500, yoyo: !0, repeat: -1, ease: "Sine.InOut" }) }));
+  };
+  sc.textures.exists("kh_kart_isik") ? isik() : sayfaIste(sc, ["kh_kart_isik"], isik);
+  (c.setAlpha(0).setScale(0.96), sc.tweens.add({ targets: c, alpha: 1, scale: 1, duration: 420, ease: "Cubic.Out" }));
+  let olc = (v) => c.active && sc.tweens.add({ targets: c, scale: v, duration: 110, ease: "Sine.Out" });
+  (zn.on("pointerdown", () => olc(0.97)), zn.on("pointerup", () => olc(1)), zn.on("pointerout", () => olc(1)));
+}
 // Apple'ın düğme kuralı: beyaz zemin, siyah logo ve yazı; oyunun süslü düğmesi kullanılamaz
 function appleDugme(sc, x, y, cb) {
   let c = sc.add.container(x, y),
     g = sc.add.graphics(),
     t = Yazi(sc, 0, 0, "\uF8FF " + m("hesap.apple"), { fontFamily: '-apple-system, "SF Pro Text", Helvetica, sans-serif', fontSize: "42px", fontStyle: "600", color: "#000000", marka: 1 }).setShadow(0, 0, "#000", 0, !1, !1),
     W = Math.max(560, t.width + 110);
-  (g.fillStyle(16777215), g.fillRoundedRect(-W / 2, -52, W, 104, 22));
+  (g.fillStyle(16777215), g.fillRoundedRect(-W / 2, -52, W, 104, 34));
   let zn = sc.add.zone(0, 0, W, 112).setInteractive({ useHandCursor: !0 });
-  return (zn.on("pointerup", cb), c.add([g, t, zn]), c);
+  return (zn.on("pointerup", cb), c.add([g, t, zn]), markaGecis(sc, c, W, 104, zn), c);
 }
 // Google'ın düğme kuralı: beyaz zemin, ince gri çerçeve, solda Google'ın kendi renkli G resmi, koyu gri Roboto yazı
 function googleDugme(sc, x, y, cb) {
@@ -127,9 +142,9 @@ function googleDugme(sc, x, y, cb) {
     t = Yazi(sc, 36, 0, m("hesap.google"), { fontFamily: "Roboto, Arial, sans-serif", fontSize: "40px", fontStyle: "500", color: "#1f1f1f", marka: 1 }).setShadow(0, 0, "#000", 0, !1, !1),
     W = Math.max(560, t.width + 180),
     lg = sc.add.image(36 - t.width / 2 - 46, 0, "google_g").setDisplaySize(52, 52);
-  (g.fillStyle(16777215), g.fillRoundedRect(-W / 2, -52, W, 104, 22), g.lineStyle(3, 7632247), g.strokeRoundedRect(-W / 2, -52, W, 104, 22));
+  (g.fillStyle(16777215), g.fillRoundedRect(-W / 2, -52, W, 104, 34), g.lineStyle(3, 7632247), g.strokeRoundedRect(-W / 2, -52, W, 104, 34));
   let zn = sc.add.zone(0, 0, W, 112).setInteractive({ useHandCursor: !0 });
-  return (zn.on("pointerup", cb), c.add([g, lg, t, zn]), c);
+  return (zn.on("pointerup", cb), c.add([g, lg, t, zn]), markaGecis(sc, c, W, 104, zn), c);
 }
 function hesapAc(sc, neden) {
   sc.openModal(() => {

@@ -3098,15 +3098,30 @@ function hesapZaman(z) {
   let d = Math.max(0, Math.floor(Date.now() / 6e4 - z / 60));
   return d < 1 ? m("hesap.simdi") : m("hesap.once", { t: sureYaz(d) });
 }
+// Marka düğmesinin kendisine dokunulmaz; koyu pencereye sert durmasın diye çevresine oyunun ışık çerçevesi girer, yumuşak belirir, basınca hafifçe çöker (28 Ara)
+function markaGecis(sc, c, W, H, zn) {
+  let isik = () => {
+    if (!c.active) return;
+    // ışık resmi dikey: yan çevrilir, köşeleri bozulmadan düğme boyuna uzatılır
+    let k = 0.62,
+      h = sc.add.nineslice(0, 0, "kh_kart_isik", void 0, (H + 42) / k + 60, (W + 42) / k + 60, 130, 130, 130, 130);
+    h.setScale(k).setAngle(90).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0);
+    (c.addAt(h, 0), sc.tweens.add({ targets: h, alpha: 0.75, duration: 700, ease: "Sine.Out", onComplete: () => h.active && sc.tweens.add({ targets: h, alpha: 0.4, duration: 1500, yoyo: !0, repeat: -1, ease: "Sine.InOut" }) }));
+  };
+  sc.textures.exists("kh_kart_isik") ? isik() : sayfaIste(sc, ["kh_kart_isik"], isik);
+  (c.setAlpha(0).setScale(0.96), sc.tweens.add({ targets: c, alpha: 1, scale: 1, duration: 420, ease: "Cubic.Out" }));
+  let olc = (v) => c.active && sc.tweens.add({ targets: c, scale: v, duration: 110, ease: "Sine.Out" });
+  (zn.on("pointerdown", () => olc(0.97)), zn.on("pointerup", () => olc(1)), zn.on("pointerout", () => olc(1)));
+}
 // Apple'ın düğme kuralı: beyaz zemin, siyah logo ve yazı; oyunun süslü düğmesi kullanılamaz
 function appleDugme(sc, x, y, cb) {
   let c = sc.add.container(x, y),
     g = sc.add.graphics(),
     t = Yazi(sc, 0, 0, "\uF8FF " + m("hesap.apple"), { fontFamily: '-apple-system, "SF Pro Text", Helvetica, sans-serif', fontSize: "42px", fontStyle: "600", color: "#000000", marka: 1 }).setShadow(0, 0, "#000", 0, !1, !1),
     W = Math.max(560, t.width + 110);
-  (g.fillStyle(16777215), g.fillRoundedRect(-W / 2, -52, W, 104, 22));
+  (g.fillStyle(16777215), g.fillRoundedRect(-W / 2, -52, W, 104, 34));
   let zn = sc.add.zone(0, 0, W, 112).setInteractive({ useHandCursor: !0 });
-  return (zn.on("pointerup", cb), c.add([g, t, zn]), c);
+  return (zn.on("pointerup", cb), c.add([g, t, zn]), markaGecis(sc, c, W, 104, zn), c);
 }
 // Google'ın düğme kuralı: beyaz zemin, ince gri çerçeve, solda Google'ın kendi renkli G resmi, koyu gri Roboto yazı
 function googleDugme(sc, x, y, cb) {
@@ -3115,9 +3130,9 @@ function googleDugme(sc, x, y, cb) {
     t = Yazi(sc, 36, 0, m("hesap.google"), { fontFamily: "Roboto, Arial, sans-serif", fontSize: "40px", fontStyle: "500", color: "#1f1f1f", marka: 1 }).setShadow(0, 0, "#000", 0, !1, !1),
     W = Math.max(560, t.width + 180),
     lg = sc.add.image(36 - t.width / 2 - 46, 0, "google_g").setDisplaySize(52, 52);
-  (g.fillStyle(16777215), g.fillRoundedRect(-W / 2, -52, W, 104, 22), g.lineStyle(3, 7632247), g.strokeRoundedRect(-W / 2, -52, W, 104, 22));
+  (g.fillStyle(16777215), g.fillRoundedRect(-W / 2, -52, W, 104, 34), g.lineStyle(3, 7632247), g.strokeRoundedRect(-W / 2, -52, W, 104, 34));
   let zn = sc.add.zone(0, 0, W, 112).setInteractive({ useHandCursor: !0 });
-  return (zn.on("pointerup", cb), c.add([g, lg, t, zn]), c);
+  return (zn.on("pointerup", cb), c.add([g, lg, t, zn]), markaGecis(sc, c, W, 104, zn), c);
 }
 function hesapAc(sc, neden) {
   sc.openModal(() => {
@@ -19041,7 +19056,7 @@ var TABLO = {
     ankraj: b(2000, 590),
   },
   harita_stage9_donus: {
-    can: 1.999,
+    can: 1.55,
     kaide: { acik: 1, tint: 0x8e7c7a },
     img: "tablo_stage9_donus_g",
     ex: 213,
@@ -19091,7 +19106,7 @@ var TABLO = {
   harita_stage11_donus: {
     yan: { x: 1200, y: 749, g: 1075, ton: 0xffffff, gecis: { img: "gecis_stage11_donus", x: 1197.8, y: 727.5, w: 990.0, h: 231.0 } },
     img: "tablo_stage11_donus_f",
-    can: 1.3,
+    can: 1.12,
     ex: 213,
     ey: 142,
     kaide: { acik: 1, tint: 0x9ca8a0 },
@@ -19279,7 +19294,7 @@ var TABLO = {
   },
   harita_stage12_tam: {
     yan: { x: 1235, y: 685, g: 1060, ton: 0xfff0da, gecis: { img: "gecis_stage12_tam", x: 1233.0, y: 663.8, w: 975.0, h: 228.0 } },
-    can: 1.248,
+    can: 1.08,
     img: "tablo_stage12_tam_e",
     sw: 1536,
     sh: 1024,
@@ -19301,7 +19316,7 @@ var TABLO = {
     kaleIsik: { doy: 0.12, kontrast: 0 },
   },
   harita_stage13_tam: {
-    can: 2.131,
+    can: 1.85,
     img: "tablo_stage13_tam_f", // N346: plakasiz boyama (paket11c1-gelen f181f4b4), eski kadraj ortada 1,277x
     // N273: avlu bagli DEGIL: avlu haritanin en ustunde (merkez y<=170); dik kale (0,915 G yukari) avluya sigmaz, ust cubuk/menu altinda kirpilir -> resim kolu icin: genis_resim_y bulunan harita ya da kisa ic kale
     kaleHava: "", // N355: gun batimi resmi; kale ile on sur ayni (gunduz) dilde
