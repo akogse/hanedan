@@ -103,6 +103,7 @@ Statik kontrollerin çoğu düzeltmenin kod imzasını arar: düzeltme kaybolurs
 | `t_acilis` | Açılışta hata paneli / eksik doku | headless oyunda davranışı ölçer |
 | `t_yazi_boyu` | N105: pencerelerde 39 punto altı yazı | headless oyunda davranışı ölçer |
 | `t_titreme` | N100: pencere açılış titremesi | headless oyunda davranışı ölçer |
+| `t_hiza` | Yan yana yazılar farklı yükseklikte / boyda (28 Ara, kullanıcı) | tarayıcı: 8 pencerede taban çizgisi ve satır boyu ölçümü |
 | `t_tween_sizinti` | Kapanan pencerede döngülü tween birikmesi | headless oyunda davranışı ölçer |
 | `t_doku_birakma` | Solan pencerenin dokusu erken bırakılıyor | headless oyunda davranışı ölçer |
 | `t_brifing_tween` | Brifing kapanırken hedefsiz tween hatası | headless oyunda davranışı ölçer |
