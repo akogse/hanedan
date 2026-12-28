@@ -3098,47 +3098,47 @@ function hesapZaman(z) {
   let d = Math.max(0, Math.floor(Date.now() / 6e4 - z / 60));
   return d < 1 ? m("hesap.simdi") : m("hesap.once", { t: sureYaz(d) });
 }
-// Marka düğmesinin kendisine dokunulmaz; koyu pencereye sert durmasın diye çevresine oyunun ışık çerçevesi girer, yumuşak belirir, basınca hafifçe çöker (28 Ara)
-function markaGecis(sc, c, W, H, zn) {
-  let isik = () => {
-    if (!c.active) return;
-    // ışık resmi dikey: yan çevrilir, köşeleri bozulmadan düğme boyuna uzatılır
-    let k = 0.62,
-      h = sc.add.nineslice(0, 0, "kh_kart_isik", void 0, (H + 42) / k + 60, (W + 42) / k + 60, 130, 130, 130, 130);
-    h.setScale(k).setAngle(90).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0);
-    (c.addAt(h, 0), sc.tweens.add({ targets: h, alpha: 0.75, duration: 700, ease: "Sine.Out", onComplete: () => h.active && sc.tweens.add({ targets: h, alpha: 0.4, duration: 1500, yoyo: !0, repeat: -1, ease: "Sine.InOut" }) }));
-  };
-  sc.textures.exists("kh_kart_isik") ? isik() : sayfaIste(sc, ["kh_kart_isik"], isik);
-  (c.setAlpha(0).setScale(0.96), sc.tweens.add({ targets: c, alpha: 1, scale: 1, duration: 420, ease: "Cubic.Out" }));
-  let olc = (v) => c.active && sc.tweens.add({ targets: c, scale: v, duration: 110, ease: "Sine.Out" });
+// Marka düğmesinin kendisine dokunulmaz (Apple ve Google kuralı); oyunun zambaklı altın çerçevesinin (dugme_ana) camına oturur, kenarda çerçevenin mavi camı görünür (28 Ara)
+const MARKA = { W: 640, H: 122, R: 38 };
+function markaCerceve(sc, c, zn) {
+  // çerçevenin cam yuvası: genişliğinin 0.180-0.820, yüksekliğinin 0.225-0.805'i
+  let W = (MARKA.W + 14) / 0.64,
+    H = (MARKA.H + 14) / 0.58,
+    koy = () => {
+      if (!c.active) return;
+      (c.addAt(sc.add.image(0, -0.015 * H, "dugme_ana").setDisplaySize(W, H), 0), sc.tweens.add({ targets: c, alpha: 1, scale: 1, duration: 420, ease: "Cubic.Out" }));
+    },
+    olc = (v) => c.active && sc.tweens.add({ targets: c, scale: v, duration: 110, ease: "Sine.Out" });
+  c.setAlpha(0).setScale(0.96);
+  sc.textures.exists("dugme_ana") ? koy() : sayfaIste(sc, ["dugme_ana"], koy);
   (zn.on("pointerdown", () => olc(0.97)), zn.on("pointerup", () => olc(1)), zn.on("pointerout", () => olc(1)));
 }
 // Apple'ın düğme kuralı: beyaz zemin, siyah logo ve yazı; oyunun süslü düğmesi kullanılamaz
 function appleDugme(sc, x, y, cb) {
   let c = sc.add.container(x, y),
     g = sc.add.graphics(),
-    t = Yazi(sc, 0, 0, "\uF8FF " + m("hesap.apple"), { fontFamily: '-apple-system, "SF Pro Text", Helvetica, sans-serif', fontSize: "42px", fontStyle: "600", color: "#000000", marka: 1 }).setShadow(0, 0, "#000", 0, !1, !1),
-    W = Math.max(560, t.width + 110);
-  (g.fillStyle(16777215), g.fillRoundedRect(-W / 2, -52, W, 104, 34));
-  let zn = sc.add.zone(0, 0, W, 112).setInteractive({ useHandCursor: !0 });
-  return (zn.on("pointerup", cb), c.add([g, t, zn]), markaGecis(sc, c, W, 104, zn), c);
+    t = Yazi(sc, 0, 0, "\uF8FF " + m("hesap.apple"), { fontFamily: '-apple-system, "SF Pro Text", Helvetica, sans-serif', fontSize: "46px", fontStyle: "600", color: "#000000", marka: 1 }).setShadow(0, 0, "#000", 0, !1, !1),
+    { W, H, R } = MARKA;
+  (g.fillStyle(16777215), g.fillRoundedRect(-W / 2, -H / 2, W, H, R));
+  let zn = sc.add.zone(0, 0, W + 40, H + 20).setInteractive({ useHandCursor: !0 });
+  return (zn.on("pointerup", cb), c.add([g, t, zn]), markaCerceve(sc, c, zn), c);
 }
-// Google'ın düğme kuralı: beyaz zemin, ince gri çerçeve, solda Google'ın kendi renkli G resmi, koyu gri Roboto yazı
+// Google'ın düğme kuralı, koyu tema: #131314 zemin, #8e918f ince çerçeve, #e3e3e3 Roboto yazı, solda Google'ın kendi renkli G resmi
 function googleDugme(sc, x, y, cb) {
   let c = sc.add.container(x, y),
     g = sc.add.graphics(),
-    t = Yazi(sc, 36, 0, m("hesap.google"), { fontFamily: "Roboto, Arial, sans-serif", fontSize: "40px", fontStyle: "500", color: "#1f1f1f", marka: 1 }).setShadow(0, 0, "#000", 0, !1, !1),
-    W = Math.max(560, t.width + 180),
-    lg = sc.add.image(36 - t.width / 2 - 46, 0, "google_g").setDisplaySize(52, 52);
-  (g.fillStyle(16777215), g.fillRoundedRect(-W / 2, -52, W, 104, 34), g.lineStyle(3, 7632247), g.strokeRoundedRect(-W / 2, -52, W, 104, 34));
-  let zn = sc.add.zone(0, 0, W, 112).setInteractive({ useHandCursor: !0 });
-  return (zn.on("pointerup", cb), c.add([g, lg, t, zn]), markaGecis(sc, c, W, 104, zn), c);
+    t = Yazi(sc, 40, 0, m("hesap.google"), { fontFamily: "Roboto, Arial, sans-serif", fontSize: "46px", fontStyle: "500", color: "#e3e3e3", marka: 1 }).setShadow(0, 0, "#000", 0, !1, !1),
+    { W, H, R } = MARKA,
+    lg = sc.add.image(40 - t.width / 2 - 52, 0, "google_g").setDisplaySize(60, 60);
+  (g.fillStyle(0x131314), g.fillRoundedRect(-W / 2, -H / 2, W, H, R), g.lineStyle(3, 0x8e918f), g.strokeRoundedRect(-W / 2, -H / 2, W, H, R));
+  let zn = sc.add.zone(0, 0, W + 40, H + 20).setInteractive({ useHandCursor: !0 });
+  return (zn.on("pointerup", cb), c.add([g, lg, t, zn]), markaCerceve(sc, c, zn), c);
 }
 function hesapAc(sc, neden) {
   sc.openModal(() => {
     let PW = 1240,
       b = Hesap.bagli(),
-      PH = 700,
+      PH = b ? 700 : 800,
       t = sc.add.container(T / 2, w / 2 + 20),
       ic = sc.add.container(0, 0),
       yz = (y, s, st) => {
@@ -3154,17 +3154,17 @@ function hesapAc(sc, neden) {
           yz(-110, m("hesap.guvende"), z(44, "#a8e08a", "900"));
           yz(-30, m("hesap.sonYedek", { t: hesapZaman(Hesap.zaman()) }), z(32, "#e9e1cc", "800"));
         } else {
-          yz(-110, m(neden ? "hesap.neden." + neden : "hesap.aciklama"), z(36, "#e9e1cc", "800"));
+          yz(-178, m(neden ? "hesap.neden." + neden : "hesap.aciklama"), z(36, "#e9e1cc", "800"));
           Hesap.acik() &&
             ic.add(
-              (Hesap.google() ? googleDugme : appleDugme)(sc, 0, 60, async () => {
+              (Hesap.google() ? googleDugme : appleDugme)(sc, 0, 50, async () => {
                 if (is) return;
                 ((is = !0), V("ui_tik"), mesaj(m("hesap.bekle")));
                 try {
                   let r = await Hesap.baglan();
                   if (!t.active) return;
                   if (r === "yok") ((is = !1), ciz());
-                  else if (r === "yeni") ((b = !0), (is = !1), ciz());
+                  else if (r === "yeni") (sc.closeModal(), hesapAc(sc)); // pencere yeni içeriğine göre boylanır
                   else if (r) (sc.closeModal(), hesapSec(sc, r));
                 } catch (e) {
                   t.active && ((is = !1), mesaj(m("lig.yok")));
