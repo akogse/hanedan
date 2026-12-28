@@ -5725,6 +5725,11 @@ var $t = {
   "rakip.goblinChief": "Goblin Şefi Grask geri döndü",
   "rakip.garrik": "Garrik geri döndü",
   "rakip.iskar": "Iskar geri döndü",
+  "yer.9": "Kül Ovası",
+  "yer.10": "Taş Bekçiler Geçidi",
+  "yer.12": "Kuzey Kalesi",
+  "yer.13": "Kalkan Vadisi",
+  "yer.15": "Kuzey Kalesi",
   "sefer.secim.event": "Düşman iki yere birden saldırıyor. Yalnız birini savunabilirsin: {yer} senin.",
   "sefer.dusen.event": "{yer} düştü. Komutanı içeride: yeri geri al.",
   "sefer.savunma.event": "{yer} yeniden kuşatıldı. Bu kez iki yoldan birden geliyorlar.",
@@ -7303,6 +7308,11 @@ var Ls = {
   "rakip.goblinChief": "Goblin Chief Grask is back",
   "rakip.garrik": "Garrik is back",
   "rakip.iskar": "Iskar is back",
+  "yer.9": "The Ash Plain",
+  "yer.10": "Sentinel Pass",
+  "yer.12": "The North Keep",
+  "yer.13": "Shield Valley",
+  "yer.15": "The North Keep",
   "sefer.secim.event": "The enemy strikes two places at once. You can hold only one: {yer} is yours.",
   "sefer.dusen.event": "{yer} has fallen. Its commander is inside: take it back.",
   "sefer.savunma.event": "{yer} is besieged again. This time they come down both roads.",
@@ -16359,6 +16369,10 @@ var DONUS_YER = { 1: [457, 751], 2: [355, 537], 3: [932, 717], 4: [839, 513], 5:
 function donusYeri(h) {
   return b(DONUS_YER[h][0], DONUS_YER[h][1]);
 }
+// bölüm adı olay adıysa ("Kuzey Kalesi’ni Geri Al") cümlede yerin kendi adı kullanılır
+function yerAd(h) {
+  return m(($t["yer." + h] ? "yer." : "stage.") + h);
+}
 function seferBolum(id) {
   let s = SEFER[id],
     tur = seferTur(id),
@@ -16386,7 +16400,7 @@ function seferBolum(id) {
     nameKey: donus ? "donus." + hid : "stage." + hid,
     eventKey: donus ? "sefer." + tur + ".event" : $t["olay." + id] || Ka[Jt]?.["olay." + id] ? "olay." + id : "stage." + hid + ".event",
     get eventP() {
-      return { yer: m("stage." + this.harita) };
+      return { yer: yerAd(this.harita) };
     },
     startGold: dv.gold,
     waves: dv.waves,
@@ -17575,7 +17589,7 @@ function vakaBaslik(id) {
 function vakaMetin(id) {
   if (SEFER[id]?.h) return m("vaka." + SEFER[id].h + ".metin", hk());
   let b2 = ce.find((q) => q.id === id),
-    p2 = { ...hk(), yer: m("stage." + b2.harita) };
+    p2 = { ...hk(), yer: yerAd(b2.harita) };
   return (HY[id]?.post ?? []).map((l) => (l.speaker in he ? m(he[l.speaker].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0] : m("speaker." + l.speaker)) + ": “" + m(l.key, p2) + "”").join("\n\n");
 }
 function enUzakBolum() {
@@ -20000,7 +20014,7 @@ class _s extends Phaser.Scene {
           if (q.getWrappedText().length <= n) break;
         }
       }
-      let bUst = GY - GH / 2 - 16,
+      let bUst = GY - GH / 2 + 46, // başlık kurdelesinin orta ucu buraya kadar iner
         bAlt = -42, // Takviyeler başlığı ve kese plakalarının üst kenarı (N151: kart bloğu 30 yukarı alındı)
         topH = () => satir.reduce((a, q) => a + q.height + 2, -2),
         sigar = () => topH() <= bAlt - bUst;
@@ -20135,7 +20149,7 @@ class _s extends Phaser.Scene {
         });
 
       }
-      let KY = yeni.length ? HY + 308 : HY;
+      let KY = yeni.length ? HY + 308 : HY + 150; // yeni düşman yoksa kahramanlar sütunun ortasında durur (kapatma düğmesinin altına giriyordu)
       // karşı saldırı kazanılmadan önce seçim geri alınabilir (öbür yerin düşeceği yer de değişir)
       if (e.tur === "secim" && !e.secimsiz && !((P().bestStars[e.id] ?? 0) > 0) && !e.gunluk) {
         let degistir = () => {
@@ -20230,10 +20244,10 @@ class _s extends Phaser.Scene {
           ay = KY + 214;
         d.add(Kutu(this, RC, ay, m(hh.nameKey), "baslikAltin", { kok: [0.5, 0], harf: 2, golge: [0, 2, "#000", 4, !1, !0], sigdir: RW }));
         // N71: tek satır rol; uzun açıklama dokununca açılan bilgi balonunda
-        let rl = Kutu(this, RC, ay + 42, m(hh.passiveKey + "K"), "komutanEtki", { boy: 29, kok: [0.5, 0], sigdir: RW - 20 });
+        let rl = Kutu(this, RC - 28, ay + 42, m(hh.passiveKey + "K"), "komutanEtki", { boy: 29, kok: [0.5, 0], sigdir: RW - 130 });
         d.add(rl);
         // "dokun, açıklaması açılır" işareti: görsel, satırın sağında
-        if (M("ikon_bilgi")) d.add(this.add.image(RC + rl.displayWidth / 2 + 32, ay + 42 + rl.displayHeight / 2, "ikon_bilgi").setDisplaySize(48, 48));
+        if (M("ikon_bilgi")) d.add(this.add.image(RC + rl.displayWidth / 2 + 4, ay + 42 + rl.displayHeight / 2, "ikon_bilgi").setDisplaySize(48, 48));
         let acBalon = () => {
           let b = this.add.container(RC, ay - 40),
             yz = Kutu(this, 0, 0, m(hh.passiveKey), "komutanEtki", { boy: 29, hiza: "center", sar: RW - 110, ara: 4, kok: [0.5, 0.5] }),
