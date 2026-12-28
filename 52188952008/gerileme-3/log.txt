@@ -1,0 +1,4 @@
+parca 3 10 33
+  kozmetik sefer oranları: {'kale': 1.08, 'archer': 1.06, 'frost': 1.06, 'storm': 1.06, 'kışla': 1.06} güç {'kule': {'archer': 6, 'barracks': 6, 'fire': 6, 'frost': 6, 'ballista': 6, 'storm': 6}, 'kale': 8, 'altin': 10}
+KIRMIZI acilis_zemini_native: N69: iOS/Android açılış görseli siyah değil -> imza yok (codemagic.yaml): windowSplashScreenBackground
+gerileme: 1 bulgu / 33 kontrol

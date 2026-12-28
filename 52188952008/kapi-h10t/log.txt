@@ -1,0 +1,23 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (177, 338), 'barracks': (173, 179), 'fire': (171, 247), 'frost': (173, 235), 'ballista': (159, 167), 'storm': (194, 368), 'eagle': (176, 338), 'alchemist': (159, 347), 'rune': (176, 273)} -> en genis storm en yuksek storm
+h10t: cikis 1 ihlal=['agiz', 'figur'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.81, 'dolu': 0.41, 'kale_kay': [-74.5, -23.0], 'yol_en': 138, 'agiz_en': 96} 
+   667x375 figur: ihlal 1 G1 uzerinde
+   844x390 agiz: ihlal {'kayma': 0.75, 'dolu': 0.32, 'kale_kay': [-68.4, -21.2], 'yol_en': 118, 'agiz_en': 96} 
+   1050x450 agiz: ihlal {'kayma': 0.5, 'dolu': 0.22, 'kale_kay': [-45.7, -14.1], 'yol_en': 49, 'agiz_en': 96} 
+   1194x834 agiz: ihlal {'kayma': 0.1, 'dolu': 0.67, 'kale_kay': [9.2, 2.8], 'yol_en': 68, 'agiz_en': 96} 
+h10d: cikis 1 ihlal=['agiz', 'kahraman_yeri'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.23, 'dolu': 0.94, 'kale_kay': [-20.4, -6.3], 'yol_en': 127, 'agiz_en': 91} 
+   667x375 kahraman_yeri: ihlal 1 halka kalede %1
+   844x390 agiz: ihlal {'kayma': 0.21, 'dolu': 0.95, 'kale_kay': [-18.6, -5.8], 'yol_en': 118, 'agiz_en': 91} 
+   844x390 kahraman_yeri: ihlal 2 govde kalede %1; halka kalede %3
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %1
+   1194x834 agiz: olculemez {'kayma': 0.13, 'dolu': 0.87, 'kale_kay': [-11.4, -3.5], 'yol_en': 94, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.05)
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %2
+h11t: cikis 1 ihlal=['simge_kale'] olculemez=['agiz']
+   667x375 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   844x390 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   844x390 simge_kale: ihlal 984 
+   1050x450 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1050x450 simge_kale: ihlal 2261 
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+harita kapisi: 3 harita, 3 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

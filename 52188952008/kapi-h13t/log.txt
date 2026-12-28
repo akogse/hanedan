@@ -1,0 +1,19 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (168, 335), 'barracks': (180, 179), 'fire': (171, 218), 'frost': (171, 241), 'ballista': (162, 162), 'storm': (194, 365), 'eagle': (176, 329), 'alchemist': (159, 359), 'rune': (178, 273)} -> en genis storm en yuksek storm
+h13t: cikis 2 ihlal=[] olculemez=['agiz']
+   667x375 agiz: olculemez {'kayma': 0.05, 'dolu': 0.88, 'kale_kay': [3.9, 1.2], 'yol_en': 77, 'agiz_en': 87} sinirda (olcum belirsizligi +-0.09)
+   844x390 agiz: olculemez {'kayma': 0.02, 'dolu': 0.85, 'kale_kay': [1.8, 0.6], 'yol_en': 74, 'agiz_en': 88} sinirda (olcum belirsizligi +-0.07)
+   1050x450 agiz: olculemez {'kayma': 0.12, 'dolu': 0.8, 'kale_kay': [9.9, 3.1], 'yol_en': 81, 'agiz_en': 88} sinirda (olcum belirsizligi +-0.06)
+   1194x834 agiz: olculemez {'kayma': 0.09, 'dolu': 0.83, 'kale_kay': [7.6, 2.3], 'yol_en': 74, 'agiz_en': 88} sinirda (olcum belirsizligi +-0.05)
+h13d: cikis 1 ihlal=['agiz', 'taban_yol'] olculemez=[]
+   667x375 agiz: olculemez {'kayma': 0.03, 'dolu': 0.83, 'kale_kay': [2.6, 0.8], 'yol_en': 83, 'agiz_en': 97} sinirda (olcum belirsizligi +-0.08)
+   667x375 taban_yol: ihlal 7.7 G8 8 G8>4,-3
+   844x390 agiz: olculemez {'kayma': 0.02, 'dolu': 0.77, 'kale_kay': [1.9, 0.6], 'yol_en': 74, 'agiz_en': 97} sinirda (olcum belirsizligi +-0.07)
+   1050x450 agiz: olculemez {'kayma': 0.06, 'dolu': 0.82, 'kale_kay': [-5.8, -1.8], 'yol_en': 81, 'agiz_en': 97} sinirda (olcum belirsizligi +-0.05)
+   1194x834 agiz: ihlal {'kayma': 0.02, 'dolu': 0.76, 'kale_kay': [-2.0, -0.6], 'yol_en': 74, 'agiz_en': 97} 
+   1194x834 taban_yol: ihlal 4.1 G8 4 G8>7,-5
+h14t: cikis 1 ihlal=['agiz'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.1, 'dolu': 0.47, 'kale_kay': [-8.4, -2.6], 'yol_en': 44, 'agiz_en': 91} 
+   844x390 agiz: ihlal {'kayma': 0.03, 'dolu': 0.52, 'kale_kay': [-2.9, -0.9], 'yol_en': 48, 'agiz_en': 91} 
+   1050x450 agiz: ihlal {'kayma': 0.01, 'dolu': 0.31, 'kale_kay': [0.5, 0.1], 'yol_en': 28, 'agiz_en': 91} 
+   1194x834 agiz: ihlal {'kayma': 0.07, 'dolu': 0.52, 'kale_kay': [5.8, 1.8], 'yol_en': 47, 'agiz_en': 91} 
+harita kapisi: 3 harita, 2 ihlalli, 1 olculemeyen, 0 gecti -> cikis 1

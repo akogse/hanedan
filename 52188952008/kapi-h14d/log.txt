@@ -1,0 +1,31 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (174, 343), 'barracks': (182, 179), 'fire': (174, 245), 'frost': (172, 238), 'ballista': (148, 165), 'storm': (179, 362), 'eagle': (176, 346), 'alchemist': (155, 362), 'rune': (176, 275)} -> en genis barracks en yuksek storm
+h14d: cikis 1 ihlal=['dusman_boyada', 'ortme', 'simge_kale', 'taban_yol'] olculemez=['agiz']
+   667x375 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   667x375 ortme: ihlal 0.106 G7 %11
+   667x375 simge_kale: ihlal 129 
+   667x375 dusman_boyada: ihlal 0.054 en uzun 144
+   844x390 agiz: olculemez {'kayma': 0.19, 'dolu': 1.0, 'kale_kay': [-0.0, -6.9], 'yol_en': 98, 'agiz_en': 36} sinirda (olcum belirsizligi +-0.15)
+   844x390 taban_yol: ihlal 0.0 G10 0 G10>-11,-7
+   844x390 dusman_boyada: ihlal 0.048 en uzun 136
+   1050x450 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1050x450 taban_yol: ihlal 5.6 G10 6 G10>-6,-4
+   1050x450 simge_kale: ihlal 43 
+   1050x450 dusman_boyada: ihlal 0.053 en uzun 144
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1194x834 taban_yol: ihlal 6.6 G10 7 G10>-6,2
+   1194x834 dusman_boyada: ihlal 0.049 en uzun 144
+h15t: cikis 1 ihlal=['simge_kale'] olculemez=['agiz']
+   844x390 agiz: olculemez {'kayma': 0.02, 'dolu': 0.8, 'kale_kay': [2.0, 0.6], 'yol_en': 122, 'agiz_en': 85} sinirda (olcum belirsizligi +-0.08)
+   1050x450 simge_kale: ihlal 57 
+   1194x834 agiz: olculemez {'kayma': 0.01, 'dolu': 0.9, 'kale_kay': [-0.5, -0.2], 'yol_en': 129, 'agiz_en': 85} sinirda (olcum belirsizligi +-0.05)
+h15d: cikis 1 ihlal=['dusman_boyada', 'simge_kale'] olculemez=['agiz']
+   667x375 agiz: olculemez {'kayma': 0.24, 'dolu': 1.0, 'kale_kay': [0.0, 6.3], 'yol_en': 69, 'agiz_en': 26} sinirda (olcum belirsizligi +-0.25)
+   667x375 dusman_boyada: ihlal 0.062 en uzun 200
+   844x390 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   844x390 simge_kale: ihlal 2701 
+   1050x450 agiz: olculemez {'kayma': 0.03, 'dolu': 0.78, 'kale_kay': [-0.0, -0.7], 'yol_en': 19, 'agiz_en': 26} sinirda (olcum belirsizligi +-0.16)
+   1050x450 simge_kale: ihlal 6823 
+   1050x450 dusman_boyada: ihlal 0.073 en uzun 208
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1194x834 dusman_boyada: ihlal 0.034 en uzun 88
+harita kapisi: 3 harita, 3 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1
