@@ -1,0 +1,5 @@
+== bolum 21 harita_stage11_tam surum 148f193 taban 810 carpan 1.0 bant 6-12/20 ek {}
+bolum 21 orta {} gecen 6/20 bas_altin 910 dalga 10,4,4,5,6,4,10,3,7,10,7,4,3,10,3,5,7,10,10,7
+bolum 21 usta {} gecen 3/3 bas_altin 1090 dalga 10,10,10
+bolum 21 SONUC can 2.856 eski 2.856 orta 6/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI

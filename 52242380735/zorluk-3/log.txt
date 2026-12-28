@@ -1,0 +1,5 @@
+== bolum 3 harita_stage1_donus surum 148f193 taban 300 carpan 1.0 bant 18-20/20 ek {}
+bolum 3 orta {} gecen 20/20 bas_altin 300 dalga 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+bolum 3 usta {} gecen 3/3 bas_altin 480 dalga 4,4,4
+bolum 3 SONUC can 1.0 eski 1.0 orta 20/20 usta 3/3 tekrar->gecen {} BANTTA
+BITTI

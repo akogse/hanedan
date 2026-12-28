@@ -1,0 +1,6 @@
+== bolum 7 harita_stage3_donus surum 148f193 taban 430 carpan 1.0 bant 14-18/20 ek {}
+bolum 7 orta {} gecen 11/20 bas_altin 470 dalga 6,5,6,6,6,6,6,6,6,6,6,4,4,6,4,6,6,6,5,6
+bolum 7 usta {} gecen 3/3 bas_altin 680 dalga 6,6,6
+bolum 7 orta {} gecen 19/20 bas_altin 470 dalga 6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
+bolum 7 SONUC can 0.923 eski 0.923 orta 11/20 usta 3/3 tekrar->gecen {"5": 19} ZOR
+BITTI
