@@ -23187,6 +23187,9 @@ class _s extends Phaser.Scene {
       (kap.add(mh), this.tweens.add({ targets: mh, scale: { from: sx * 0.92, to: sx * 1.06 }, alpha: { from: 0.75, to: 1 }, duration: 700, yoyo: !0, repeat: -1 }));
     }
     ((this.modal = [zemin, kap]), zemin.setDepth?.(100), kap.setDepth(101), this.pencereAc());
+    // kısa beklemede kutu hiç görünmez: belirip hemen asıl pencereye dönüşmesi sıçrama gibi duruyordu (28 Ara)
+    kap.setVisible(!1);
+    this.time.delayedCall(450, () => kap.active && this.modal[1] === kap && kap.setVisible(!0));
     arkaBekle(() => {
       if (!this.sys.isActive() || this.modal[1] !== kap) return;
       (this.closeModal(), cb());

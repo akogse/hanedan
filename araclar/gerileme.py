@@ -713,15 +713,18 @@ def b_acilis(pg, o):
 TAKVIM_AC = 'window.takvimHazir=()=>!0; P().takvim={gun:0,son:""}; s.takvimAc()'
 
 def b_yazi_boyu(pg, o):
+    # 39 punto kurali Crimson Text'in gorunen boyudur; Texturina ('Govde') ayni puntoda daha iridir (kucuk harf 0.50 / 0.42)
     out = []
     for ad, js in (('ayarlar', 's.settings()'), ('brifing', 's.stagePanel(ce.find(e=>e.id===5))'), ('takvim', TAKVIM_AC), ('kahraman', 's.heroDetay("aldric")')):
         o.ac(pg, js)
-        k = pg.evaluate(f"""()=>{{const s={M}, out=[]; const gez=(n)=>{{ if(!n.visible) return; if(n.list) return n.list.forEach(gez); if(n.type==='Text' && n.text.trim() && parseFloat(n.style.fontSize)<39) out.push(n.text.slice(0,30)+' '+n.style.fontSize); }}; (s.modal??[]).forEach(gez); return out.slice(0,4)}}""")
+        k = pg.evaluate(f"""()=>{{const s={M}, out=[]; const gez=(n)=>{{ if(!n.visible) return; if(n.list) return n.list.forEach(gez); if(n.type==='Text' && n.text.trim() && parseFloat(n.style.fontSize)*(/Govde/.test(n.style.fontFamily)?0.5/0.42:1)<39) out.push(n.text.slice(0,30)+' '+n.style.fontSize); }}; (s.modal??[]).forEach(gez); return out.slice(0,4)}}""")
         out += [f'{ad}: {x}' for x in k]
     return out
 
 def b_titreme(pg, o):
     out = []
+    # arka plan dosyalari inmeden acilan pencerenin yerinde once 'yukleniyor' kutusu durur: o ayri penceredir, olcume karismaz
+    pg.wait_for_function('()=>ARKA.hazir', timeout=120000)
     for ad, js in (('ayarlar', 's.settings()'), ('brifing', 's.stagePanel(ce.find(e=>e.id===5))'), ('takvim', TAKVIM_AC)):
         o.kapat(pg)
         iz = pg.evaluate(f"""()=>new Promise(bit=>{{const s={M}; {js}; const iz=[]; let n=0; const kare=()=>{{ const k=(s.modal??[]).slice(1).find(x=>x.setScale&&x.active); if(k) iz.push([k.x,k.y,k.scaleX]); if(++n<45) requestAnimationFrame(kare); else bit(iz); }}; requestAnimationFrame(kare); }})""")
