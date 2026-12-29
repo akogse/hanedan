@@ -15,6 +15,7 @@ jobs:
       ADMOB_APP_ID: ca-app-pub-3940256099942544~3347511713
       PROJECT_BUILD_NUMBER: ${{ github.run_number }}
       HK_FB_PROJE: hanedan-kusatmasi
+      HK_GOOGLE_ISTEMCI: 790567615528-u8spnqo3vaa0kqhg043h7li7ptdlhljv.apps.googleusercontent.com
       HK_FB_ANAHTAR: ${{ secrets.HK_FB_ANAHTAR }}
     steps:
       - name: Yer ac

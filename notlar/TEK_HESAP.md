@@ -179,3 +179,4 @@
 - 10:50 Giris Odulu kartlari: gun yazisi kurdelede, pencere 1910, Ikiye Katla dugmesi genis.
 - 11:00 Yaris kapatildi: harita arkada kurulurken normal yoldan acilirsa uyutulmaz (bulut t_takvim_kart yakaladi).
 - 11:35 HARITA_ON.acil: harita kurulurken gelen normal acilis uyutulmaz. Gerileme hazirligi ARKA.hazir bekler.
+- 29 Dec 22:55 Firebase'de Google saglayicisi acildi, Web client ID codemagic.yaml android-aab + android.yml'ye baglandi. Firebase projesi kullanicinin KENDI Gmail'inde (oyun maili D erisemez). Kalan: Firebase'e Android uygulamasi (com.dynastysiege) + SHA-1 (yukleme anahtari: android-aab kaydi; Play imza anahtari: Play Console).

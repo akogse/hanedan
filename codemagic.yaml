@@ -170,6 +170,8 @@ workflows:
       vars:
         ADMOB_APP_ID: ca-app-pub-3940256099942544~3347511713
         HK_FB_PROJE: hanedan-kusatmasi
+        # Google ile giris: Firebase "Web client ID" (gizli degil, uygulamanin icinde gorunur). "Web client secret" buraya YAZILMAZ.
+        HK_GOOGLE_ISTEMCI: 790567615528-u8spnqo3vaa0kqhg043h7li7ptdlhljv.apps.googleusercontent.com
       node: 22
       java: 21
     scripts:
@@ -186,6 +188,9 @@ workflows:
       - name: Android projesi (hedef API 36, simge, varlik paketi)
         script: |
           bash araclar/android_hazirla.sh
+      - name: Parmak izi (SHA-1, Firebase icin; gizli degil)
+        script: |
+          keytool -list -v -keystore "$CM_KEYSTORE_PATH" -storepass:env CM_KEYSTORE_PASSWORD -alias "$CM_KEY_ALIAS" | grep "SHA1:"
       - name: AAB ve imza
         script: |
           cd android
