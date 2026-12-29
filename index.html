@@ -15574,7 +15574,7 @@ function altinKaleUygula(oyun) {
 var KALE_LISTEDE = /^kale_(buyuk|zemin)(_|$)/;
 function savasDosyalari(e, t, devam) {
   altinKaleUygula(window.__game);
-  return [...bolumSayfalari(e, t), ...Object.keys(EFX).filter((k) => !EFX_SARTLI.has(k)), ...kuleOnYuk(e), ...kozDosyalari(devam), ...Object.keys(zt).filter((k) => SAVAS_YALNIZ.test(k) && !(tabloBul(e)?.takim && KALE_LISTEDE.test(k)) && !(!devam && KULE_GECIKMELI.test(k)) && !(/^kale_buyuk_(gece|kis|firtina)$/.test(k) && k !== "kale_buyuk_" + kaleHavasi(e.tablo ? e : { ...e, tablo: tabloBul(e) })))];
+  return [...bolumSayfalari(e, t), ...Object.keys(EFX).filter((k) => !EFX_SARTLI.has(k)), ...kuleOnYuk(e), ...kozDosyalari(devam), ...Object.keys(zt).filter((k) => SAVAS_YALNIZ.test(k) && !(tabloBul(e)?.takim && (KALE_YAN.sec(tabloBul(e)) || AVLUTAKIM.acikMi(tabloBul(e))) && KALE_LISTEDE.test(k)) && !(!devam && KULE_GECIKMELI.test(k)) && !(/^kale_buyuk_(gece|kis|firtina)$/.test(k) && k !== "kale_buyuk_" + kaleHavasi(e.tablo ? e : { ...e, tablo: tabloBul(e) })))];
 }
 // N31: oyuncu haritada boştayken sıradaki 2 bölümün dosyaları servis çalışanının önbelleğine sessizce iner (çevrimdışı ve yavaş ağ için)
 var onInen = new Set();
@@ -16020,7 +16020,7 @@ function bolumSayfalari(e, t) {
       let h = "kale_yan" + (kaleHavasi(e) ? "_" + kaleHavasi(e) : "");
       i.push(h, n362Hasar("_hasar_hafif", h), n362Hasar("_hasar", h), tb.yan.gecis?.img);
     }
-    i.push(tb.img, ...(tb.genis_parcalar || []).map((q) => q.img), ...(tb.avlu?.onsur && !KALE_YAN.sec(tb) && !N270AVLU.kapali ? [tb.avlu.onsur.img] : []), ...(n325Doku(e, (k) => !!zt[k]) ?? []), ...(AVLUTAKIM.acikMi(tb) && !KALE_YAN.sec(tb) && tb.takim?.zemin ? ["zemin_arka_", "zemin_on_"].map((q) => q + tb.takim.zemin).filter((k) => zt[k]) : []), ...(AVLUTAKIM.acikMi(tb) && !KALE_YAN.sec(tb) ? ["", "_hasar_hafif", "_hasar"].flatMap((q) => { let h = "kale_buyuk" + (kaleHavasi(e) ? "_" + kaleHavasi(e) : ""), k = q ? n362Hasar(q, h) : h; return [q && k, n337Dik(k, h)]; }).filter((k) => k && zt[k]) : []), ...[KAIDE.doku(e, (k) => !!zt[k])].filter(Boolean), ...(AVLUTAKIM.acikMi(tb) && tb.takim?.onde ? [tb.takim.onde.img] : []), "sis_seridi", "isik_huzmesi");
+    i.push(tb.img, ...(tb.genis_parcalar || []).map((q) => q.img), ...(tb.avlu?.onsur && !KALE_YAN.sec(tb) && !N270AVLU.kapali ? [tb.avlu.onsur.img] : []), ...(n325Doku(e, (k) => !!zt[k]) ?? []), ...(AVLUTAKIM.acikMi(tb) && !KALE_YAN.sec(tb) && tb.takim?.zemin ? ["zemin_arka_", "zemin_on_"].map((q) => q + tb.takim.zemin).filter((k) => zt[k]) : []), ...(AVLUTAKIM.acikMi(tb) && !KALE_YAN.sec(tb) ? ["", "_hasar_hafif", "_hasar"].flatMap((q) => { let h = "kale_buyuk" + (kaleHavasi(e) ? "_" + kaleHavasi(e) : ""), k = q ? n362Hasar(q, h) : h; return [k, n337Dik(k, h)]; }).filter((k) => k && zt[k]) : []), ...[KAIDE.doku(e, (k) => !!zt[k])].filter(Boolean), ...(AVLUTAKIM.acikMi(tb) && tb.takim?.onde ? [tb.takim.onde.img] : []), "sis_seridi", "isik_huzmesi");
     return [...new Set(i)].filter((k) => zt[k] || k in et);
   }
   for (let r of [haritaTam(e), "harita_stage" + (e.harita ?? e.id) + "_arka", GENIS_ACIK ? "harita_genis" + (e.harita ?? e.id) : ""]) if (zt[r]) i.push(r);
@@ -19653,6 +19653,14 @@ for (let t of Object.values(TABLO)) if (t.takim?.tablo && AVLUTAKIM.acikMi(t)) O
 // yol ve zemin keskin resimden gelir. Video gelen haritada koddaki ortam efektleri kapalı (kullanıcı videoyu istiyor)
 // adresler düz yazılır: derleyici içerik parmak izi ekler, değişen maske/video telefonda yenilenir
 var TABLO_VIDEO = {
+  // 30 Ara: geniş resimlere geçince videosu kopan haritalar; video yalnız hareketli alana kırpık, üçüncü değer resimdeki yeri [x, y, en, boy] (kesir)
+  stage2_tam_f: ["canli/tablo_stage2_tam_f.mp4?v=ce528fd7", "canli/tablo_stage2_tam_f_maske.png?v=4ef7d7f2", [0.13405, 0.14545, 0.73089, 0.69878]],
+  stage3_tam_f: ["canli/tablo_stage3_tam_f.mp4?v=24becc3d", "canli/tablo_stage3_tam_f_maske.png?v=47c64536", [0.7263, 0.21579, 0.06524, 0.18043]],
+  stage4_tam_f: ["canli/tablo_stage4_tam_f.mp4?v=a28b848c", "canli/tablo_stage4_tam_f_maske.png?v=888190db", [0.22171, 0.20967, 0.37411, 0.58716]],
+  stage4_donus_f: ["canli/tablo_stage4_donus_f.mp4?v=35881629", "canli/tablo_stage4_donus_f_maske.png?v=a0a9ca8d", [0.20948, 0.20967, 0.32008, 0.58869]],
+  stage8_tam_e: ["canli/tablo_stage8_tam_e.mp4?v=47d76295", "canli/tablo_stage8_tam_e_maske.png?v=41d0da7e", [0.10856, 0.10875, 0.78287, 0.76606]],
+  stage10_donus_g: ["canli/tablo_stage10_donus_g.mp4?v=355a6a7a", "canli/tablo_stage10_donus_g_maske.png?v=c8a6a7dd", [0.25739, 0.22649, 0.26809, 0.52141]],
+  stage13_tam_f: ["canli/tablo_stage13_tam_f.mp4?v=b0137510", "canli/tablo_stage13_tam_f_maske.png?v=ef09f269", [0.21152, 0.20814, 0.5107, 0.57645]],
   // N388: yuvasiz resimler, maske = degismeyen yerler
   stage6_tam_g: ["canli/tablo_stage6_tam_boyali.mp4?v=8b293d7f", "canli/tablo_stage6_tam_g_maske.png?v=d1ee8622"],
   stage10_tam_g: ["canli/tablo_stage10_tam_boyali.mp4?v=8e242c3b", "canli/tablo_stage10_tam_g_maske.png?v=5405e5ae"],
@@ -19705,7 +19713,7 @@ var TABLO_VIDEO = {
 function tabloVideo(TB) {
   let ad = TB?.img?.replace(/^tablo_/, "");
   let a = ad && TABLO_VIDEO[ad];
-  return a ? { video: a[0], mask: a[1], key: "tablo_" + ad + "_vmaske_" + (a[1].split("?v=")[1] ?? "") } : null;
+  return a ? { video: a[0], mask: a[1], yer: a[2], key: "tablo_" + ad + "_vmaske_" + (a[1].split("?v=")[1] ?? "") } : null;
 }
 function tabloBul(e) {
   return e ? TABLO[haritaTam(e)] ?? null : null;
@@ -29803,10 +29811,15 @@ class Rs extends Phaser.Scene {
           vpy = gv ? +(TB.genis_resim_y ?? TB.eGenY) || 0 : 0, // N265: 3:2 tuvalde ust/alt ekstra pay kadar video da iceri
           vy = (TB.vOy != null ? G.y + TB.vOy * k : gv ? G.y : G.y + eyw) + vpy,
           vw = gv ? G.w - 2 * vp : re,
-          vh = TB.vOy != null ? vw / 1.5 : gv ? G.h - 2 * vpy : TB.sh * k,
-          v = this.add.video(vx, vy).setOrigin(0).setDepth(-1019).setVisible(!1),
+          vh = TB.vOy != null ? vw / 1.5 : gv ? G.h - 2 * vpy : TB.sh * k;
+        if (tv.yer) {
+          let [yx, yy, yw, yh] = tv.yer;
+          ((vx = G.x + G.w * yx), (vy = G.y + G.h * yy), (vw = G.w * yw), (vh = G.h * yh));
+          this.tabloCanlandir(TB, G, k);
+        }
+        let v = this.add.video(vx, vy).setOrigin(0).setDepth(-1019).setVisible(!1),
           mkey = (() => {
-            if (!N326.sisBulanik) return tv.key;
+            if (!N326.sisBulanik || tv.yer) return tv.key;
             let bk = tv.key + "_bulanik";
             if (!this.textures.exists(bk)) {
               try {
