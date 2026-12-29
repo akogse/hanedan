@@ -11959,6 +11959,26 @@ function cumleMi(v) {
   T0.setLetterSpacing = function () {
     return this;
   };
+  // Yazı ekran kartına ÇİZİLECEĞİ ANDA, bir kez gider. Motor her ayarda (renk, gölge, boy, dolgu) yeniden yüklüyordu: harita
+  // açılırken 86 yazı için 1148 yükleme tek kareye biniyor, telefonda geçiş donuyordu. Ölçü ve tuval eskisi gibi anında hazır.
+  let cizim = T0.updateText,
+    rw = T0.renderWebGL;
+  T0.updateText = function () {
+    let r = this.renderer;
+    if (!r?.gl) return cizim.call(this);
+    this.renderer = null;
+    try {
+      cizim.call(this);
+    } finally {
+      this.renderer = r;
+    }
+    this.__yukle = !0;
+    return this;
+  };
+  T0.renderWebGL = function (r, e, k, p) {
+    if (e.__yukle && e.frame?.source) ((e.__yukle = !1), (e.frame.source.glTexture = r.canvasToTexture(e.canvas, e.frame.source.glTexture, !0)));
+    return rw.call(this, r, e, k, p);
+  };
   T0.setText = function (v) {
     if (!this.canvas || !this.scene) return this;
     return st.call(this, v);
@@ -15931,6 +15951,7 @@ class Ark extends Phaser.Scene {
         ARKA.haritaOran = set.length ? n / set.length : 1;
         if (n === set.length) {
           ARKA.harita = !0;
+          this.load.maxParallelDownloads = 6; // harita ekrandayken kalan görseller kareleri yutmadan iner
           for (let cb of ARKA.haritaBekleyen.splice(0)) cb();
         }
       };
@@ -15950,7 +15971,8 @@ class Ark extends Phaser.Scene {
         (videoHazirla(videoSec(_e.giris)), videoHazirla(videoSec(_e.gecis)));
       } catch {}
     });
-    (Fs(this), this.load.start());
+    // sesler azar azar çözülür: 213 ses birden istenince haritanın ilk saniyelerinde telefon takılıyordu
+    ((this.load.maxParallelDownloads = 4), Fs(this), this.load.start());
   }
 }
 function ha(e) {

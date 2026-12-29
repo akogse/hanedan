@@ -173,3 +173,4 @@
 - 29 Dec 02:20 Kule ortmesi: en uzun kule dikiliyken arkadakinin %50'si kapaniyordu; 2,6,8,14,16,17,22,23,25,27,28,30'da 21 yuva kucuk kaydirildi (araclar/n389/kule_ortme.py), 12 bolum oyunda goruldu. Boyali tasli 3 ve kazancsiz 20 birakildi. Zorluk yeniden olculuyor.
 - 29 Dec 02:40 Kizil Ay: kahraman kapinin onune alindi (kulenin arkasinda hic gorunmuyordu), 5 ve 7. yuva ayrildi.
 - 29 Dec: zorluk yeniden olculdu (52393920302): 2 20/20, 8 18, 14 16, 16 12, 17 9 (5 tekrar->17), 22 12, 23 11, 27 6, 28 7, 30 11; hepsi kabul kuralinda, can degismedi.
+- 29 Dec 08:40 Kullanici: introdan haritaya geciste donma (iPhone). Bulgu: harita acilirken 86 yazi icin 1148 doku yuklemesi tek karede; yazi artik cizilecegi anda bir kez yuklenir (160), harita kurulusu 1062->425 ms. Kalan gorsel/sesler 6/4'erli iner. Telefonda dogrulanacak.
