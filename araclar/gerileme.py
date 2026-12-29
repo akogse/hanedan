@@ -626,7 +626,7 @@ var('can_bari_okunur', 'N153-d: düşman can çubuğu telefonda okunmuyor (8 px)
 var('harita_kesik_dugum', 'N153-e: harita kenarında kesik bölüm düğümü', r'dugumKesmesiz\(sc, odak\)', r'this\.dugumKesmesiz\(Phaser\.Math\.Clamp')
 var('cag_plakali', 'N153-f: "3. ÇAĞ" yazısı plakasız havada', r'Plaka\(this, 0, 96, "agac_ad_plakasi", G\(m\("era\.3"\)\)')
 var('siradaki_belirgin', 'N153-g: sıradaki bölüm belirgin değil / geçilen yol noktaları baskın', r'rs\) this\.tweens\.add\(\{ targets: y, scale: y\.scale \* 1\.07', r'fillCircle\(q\.x, q\.y, 6\.5\)')
-var('zafer_duzen', 'N153-h..l: zafer ekranı (başlık ortalı, etiketsiz sayı, iki bilgi ayrı öğe, rapor kabı içeriğe göre, seviye hizası)', r'CX = -240', r'sayi = sy && "\+" \+ sy', r'ogeler\.push\(\[ipIk', r'H = Math\.min\(640, 120 \+ 178', r'HX - 38, BY - 51')
+var('zafer_duzen', 'N153-h..l: zafer ekranı (başlık ortalı, etiketsiz sayı, iki bilgi ayrı öğe, rapor kabı içeriğe göre, seviye hizası)', r'CX = -240', r'sayi = sy && "\+" \+ sy', r'ogeler\.push\(\[ipIk', r'H = 120 \+ 178', r'HX - 38, BY - 51')
 
 def _ilk_kez(ad):
     import ilk_kez_oynayan as I
@@ -1253,7 +1253,7 @@ var('g1_secim_zaferden_sonra', 'G1: kimlik/ad/kahraman seçimi 1. zaferden sonra
 var('g1_kimlik_sonda_yazilir', 'G1: kimlik seçimin başında yazılırsa yarım kalan seçim sonsuza dek atlanır (kimlik = seçim bitti işareti)', r'this\.kimlikSecim = t', r'P\(\)\.identity = this\.kimlikSecim')
 yok('g1_kimlik_erken_yazim', 'G1: kimlik adımında P().identity yazılmamalı', r'\(\(P\(\)\.identity = t\), j\(\), this\.stepName\(\)\)')
 var('g1_eski_kayit_haritaya', 'G1: kimliği olan eski kayıt Harita\'ya gider (seçim atlanır)', r'if \(P\(\)\.identity\) return \["Map"')
-var('g1_sonraki_bolum_kapisi', 'G1: zaferde "Sonraki" düğmesi seçimi atlayıp 2. savaşa geçmemeli', r'ilkSecimBekler\(\) \? this\.b\.scene\.start\("Map"')
+var('g1_sonraki_bolum_kapisi', 'G1: zaferde "Sonraki" düğmesi seçimi atlayıp 2. savaşa geçmemeli', r'ilkSecimBekler\(\) \? haritayaGec\(this\.b')
 yok('g1_intro_eski_cagri', 'G1: reset/açılış doğrudan Intro başlatmamalı (acilisHedef kullanılır)', r'scene\.start\("Intro"\)')
 @kontrol('g1_acilis_8sn', 'G1: ilk açılışta BAŞLA istemi video üstünde erken (<=8 sn); video hızlandırılmaz/kesilmez; sonraki açılışlarda video oynamaz (acilisGoruldu)')
 def _():

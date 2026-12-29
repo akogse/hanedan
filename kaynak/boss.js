@@ -835,7 +835,7 @@ class BekciHud extends Phaser.Scene {
     (this.b.tweens.pauseAll(), (this.b.time.paused = !0));
     let c = this.pencere(m("hud.paused"), 760, 460),
       dv = () => (c.destroy(), this.b.tweens.resumeAll(), (this.b.time.paused = !1), (this.b.dur = !1));
-    c.add([F(this, 0, -50, 480, 100, m("hud.resume"), dv, "gold", { size: 36 }), F(this, 0, 90, 480, 92, m("hud.quit"), () => this.b.scene.start("Map"), "stone", { size: 32 })]);
+    c.add([F(this, 0, -50, 480, 100, m("hud.resume"), dv, "gold", { size: 36 }), F(this, 0, 90, 480, 92, m("hud.quit"), () => haritayaGec(this.b), "stone", { size: 32 })]);
   }
   sonuc(s) {
     (this.dy?.destroy(), odulSesi(this));
@@ -866,7 +866,7 @@ class BekciHud extends Phaser.Scene {
     Lig.acik() && Lig.bugun(!0).then((v) => alt.scene && sigdir(alt.setScale(1).setText(m("lig.k" + v.kad) + "  ·  " + m("lig.sira", { n: v.sira, k: v.t.length }) + (this.b.itt ? "  ·  " + m("itt.kazandin", { n: this.b.itt }) : "")).setColor("#ffd560"), 820), () => {});
     let iki = hak || reklam,
       yeniden = () => (this.scene.stop(), this.b.scene.restart());
-    c.add(F(this, iki ? -215 : 0, 266, 380, 92, m("end.map"), () => this.b.scene.start("Map"), iki ? "stone" : "gold", { size: 32 }));
+    c.add(F(this, iki ? -215 : 0, 266, 380, 92, m("end.map"), () => haritayaGec(this.b), iki ? "stone" : "gold", { size: 32 }));
     if (hak) c.add(F(this, 215, 266, 380, 92, m("bk.tekrar", { n: hak }), yeniden, "gold", { size: 32 }));
     else if (reklam) {
       let mesgul = !1;
