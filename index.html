@@ -12426,6 +12426,44 @@ function At(e) {
   for (let k in xe.bestStars) if (+k >= e && +k < 99 && xe.bestStars[k] > 0) return !0;
   return !1;
 }
+// Harita, DEVAM ekranı dururken arkada kurulur ve uyutulur; geçiş animasyonunda ışığın içinden hazır çıkar. Eskiden animasyon siyaha
+// kararıyor, harita o karanlıkta sıfırdan kuruluyordu: telefonda birkaç saniyelik donma gibi görünüyordu.
+var HARITA_ON = {};
+function haritaOnImza() {
+  return [Jt, T, w, JSON.stringify(P())].join("|");
+}
+function haritaOnKur(op) {
+  if (HARITA_ON.basladi || op.gone || op.cubuk || !op.sys.isActive() || acilisHedef()[0] !== "Map") return;
+  let h = op.scene.get("Map");
+  HARITA_ON.basladi = !0;
+  h.events.once("create", () => {
+    if (!h.onKur) return;
+    h.input.enabled = !1;
+    h.cameras.main.setAlpha(0.004); // iki kare görünmeden çizilir: yazılar ve resimler ekran kartına şimdi gider
+    let n = 0,
+      bak = () => {
+        if (++n < 3) return;
+        h.events.off("postupdate", bak);
+        h.cameras.main.setAlpha(1);
+        h.scene.sleep();
+        HARITA_ON.imza = haritaOnImza();
+      };
+    h.events.on("postupdate", bak);
+  });
+  op.scene.launch("Map", { onKur: !0 });
+  op.scene.moveAbove("Map", "Opening");
+}
+// hazır haritayı gösterir; bu arada dil, kayıt ya da ekran değiştiyse false (çağıran baştan kurar)
+function haritaOnAc(op) {
+  let h = op.scene.get("Map");
+  if (!HARITA_ON.imza || !h.sys.isSleeping() || HARITA_ON.imza !== haritaOnImza()) return !1;
+  HARITA_ON = {};
+  h.onKur = !1;
+  h.input.enabled = !0;
+  h.scene.wake();
+  It("muzik_harita");
+  return !0;
+}
 class Ze extends Phaser.Scene {
   stage;
   intro;
@@ -12730,6 +12768,7 @@ class Ze extends Phaser.Scene {
     // önce geçiş videosu (0,7 MB; DEVAM'da oynar), sonra arka plan seti
     let gv = this.pickUrl(_e.gecis);
     gv ? videoHazirla(gv).finally(() => arkaBaslat(this)) : arkaBaslat(this);
+    haritaBekle(() => this.sys.isActive() && this.time.delayedCall(350, () => haritaOnKur(this)));
     if (this.waiting || this.leaving) return;
     this.waiting = !0;
     // acilis_goruldu: video bir kez izlenince sonraki açılışlarda hiç oynamaz, doğrudan BAŞLA (yeni yerel alan; kayıt biçimi aynı)
@@ -12847,7 +12886,19 @@ class Ze extends Phaser.Scene {
           (kn.fillGradientStyle(0, 0, 0, 0, 1, 0, 1, 0), kn.fillRect(sol, -20, KG, w + 40));
           (kn.fillGradientStyle(0, 0, 0, 0, 0, 1, 0, 1), kn.fillRect(sag - KG, -20, KG, w + 40));
           (kn.setAlpha(0), this.tweens.add({ targets: kn, alpha: 1, duration: 520, ease: "Sine.In" }));
+          this.burstKenar = kn;
         }
+        this.burstFon = fon;
+        haritaOnKur(this);
+        // ışık patlarken arkadaki siyah çözülür, harita ışığın içinden belirir
+        let bak = this.time.addEvent({
+          delay: 16,
+          loop: !0,
+          callback: () => {
+            if (this.gone || !t.scene) return void bak.remove();
+            if (t.getCurrentTime() >= 0.95 && haritaOnAc(this)) (bak.remove(), this.isiktanHarita());
+          },
+        });
       },
       a = this.time.addEvent({
         delay: 16,
@@ -12866,6 +12917,35 @@ class Ze extends Phaser.Scene {
       // oyun saati dursa da (arka plandan dönüş) takılmasın: video başlamadıysa gerçek zamanla geçilir
       setTimeout(() => this.sys.isActive() && !this.gone && !(t.getCurrentTime() > 0.04) && this.goMenu(), 1800),
       setTimeout(() => this.sys.isActive() && this.goMenu(), 10000));
+  }
+  isiktanHarita() {
+    ((this.gone = !0), (this.leaving = !0));
+    let b = this.burst,
+      kenar = this.burstKenar,
+      kal = [b, this.burstFon, kenar].filter(Boolean),
+      an = b.getCurrentTime(),
+      kapla = Math.max(b.scaleX, (T + 60) / b.width);
+    [...this.children.list].forEach((o) => kal.includes(o) || o.setVisible?.(!1));
+    this.cameras.main.setBackgroundColor("rgba(0,0,0,0)"); // altındaki harita görünsün
+    this.tweens.killTweensOf(kal);
+    // ışık öne gelip ekranı kaplar (yan kenarı çizgi gibi kalmaz), oyuncu ışığın içinden haritaya geçer
+    this.tweens.add({ targets: b, scale: kapla, duration: 260, ease: "Sine.Out" });
+    this.tweens.add({ targets: b, scale: kapla * 1.12, delay: 260, duration: 900, ease: "Sine.Out" });
+    kenar && this.tweens.add({ targets: kenar, alpha: 0, delay: 120, duration: 140 });
+    this.tweens.add({ targets: this.burstFon, alpha: 0, delay: 80, duration: 420, ease: "Sine.InOut" });
+    this.tweens.add({ targets: b, alpha: 0, delay: Math.max(0, 1.2 - an) * 1000, duration: 620, ease: "Sine.InOut", onComplete: () => (this.temizle(), this.scene.stop()) });
+  }
+  // açılışa özel büyük görseller (≈40 MB) ve videoların dokuları bırakılır
+  temizle() {
+    // açılış videolarının dokuları (1920x1080, ≈8 MB) video nesnesiyle birlikte gitmiyordu: elle bırakılır
+    let vk = [this.intro, this.burst].map((v) => v?.texture?.key).filter((k) => k && !k.startsWith("__") && this.textures.exists(k)); // video hiç başlamadıysa anahtar motorun kendi "__MISSING" dokusudur: silinirse sonraki bütün videolar hata verir
+    (this.intro?.destroy(), this.burst?.destroy());
+    vk.forEach((k) => this.textures.exists(k) && this.textures.remove(k));
+    let gk = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo"];
+    // grupların İÇİNDEKİLER de silinir (logo "stage" grubunda): kalırsa dokusu bırakılınca bir kare daha çizilip hata paneli açılıyordu
+    let sil = (o) => (o.list && [...o.list].forEach(sil), gk.includes(o.texture?.key) && o.destroy());
+    [...this.children.list].forEach(sil);
+    sayfaBirak(this, gk);
   }
   pickUrl(e) {
     if (!e?.length) return null;
@@ -12914,15 +12994,8 @@ class Ze extends Phaser.Scene {
         if (gecti || !this.sys.isActive()) return;
         gecti = !0;
         clearTimeout(yedek);
-        // açılış videolarının dokuları (1920x1080, ≈8 MB) video nesnesiyle birlikte gitmiyordu: elle bırakılır
-        let vk = [this.intro, this.burst].map((v) => v?.texture?.key).filter((k) => k && this.textures.exists(k));
-        (this.intro?.destroy(), this.burst?.destroy());
-        vk.forEach((k) => this.textures.exists(k) && this.textures.remove(k));
-        let gk = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo"];
-        // grupların İÇİNDEKİLER de silinir (logo "stage" grubunda): kalırsa dokusu bırakılınca bir kare daha çizilip hata paneli açılıyordu
-        let sil = (o) => (o.list && [...o.list].forEach(sil), gk.includes(o.texture?.key) && o.destroy());
-        [...this.children.list].forEach(sil);
-        sayfaBirak(this, gk);
+        this.temizle();
+        if (acilisHedef()[0] === "Map" && haritaOnAc(this)) return (this.scene.get("Map").cameras.main.fadeIn(350, 0, 0, 0), void this.scene.stop());
         this.scene.start(...acilisHedef());
       },
       yedek = setTimeout(gec, 1500);
@@ -21314,10 +21387,12 @@ class _s extends Phaser.Scene {
   create(e) {
     // G1: ilk zaferden sonra, harita açılmadan önce krallık/kahraman seçimi (yalnız yeni oyuncu; eski kayıt etkilenmez)
     if (ilkSecimBekler()) return void this.scene.start("Intro", { fade: !0 });
+    ((this.onKur = !!e?.onKur), this.onKur || (HARITA_ON = {}));
     this.time.delayedCall(6000, () => siradakiIndir(this));
-    this.cameras.main.fadeIn(e?.fade ? 900 : 260, 0, 0, 0);
+    this.input.enabled = !0;
+    this.onKur || this.cameras.main.fadeIn(e?.fade ? 420 : 260, 0, 0, 0);
     (Ge(this),
-      It("muzik_harita"),
+      this.onKur || It("muzik_harita"),
       (this.modal = []),
       (this.zum = 1),
       (this.kist = null),
@@ -21900,7 +21975,10 @@ class _s extends Phaser.Scene {
             v.on("error", () => v.destroy()),
             v.on("unsupported", () => v.destroy()),
             (this.dunyaMaske ??= []).push(yerles),
-            videoAdres(videoSec(r.video), 8000).then((u) => v.scene && (v.loadURL(u, !0), v.play(!0))));
+            videoAdres(videoSec(r.video), 8000).then((u) => {
+              let bas = () => v.scene && (v.loadURL(u, !0), v.play(!0));
+              this.onKur ? this.events.once("wake", bas) : bas(); // arkada kurulurken video çözülmez
+            }));
         }
       }
     for (let n = 0; n < 2; n++) {

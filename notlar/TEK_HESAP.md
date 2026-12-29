@@ -175,3 +175,4 @@
 - 29 Dec: zorluk yeniden olculdu (52393920302): 2 20/20, 8 18, 14 16, 16 12, 17 9 (5 tekrar->17), 22 12, 23 11, 27 6, 28 7, 30 11; hepsi kabul kuralinda, can degismedi.
 - 29 Dec 08:40 Kullanici: introdan haritaya geciste donma (iPhone). Bulgu: harita acilirken 86 yazi icin 1148 doku yuklemesi tek karede; yazi artik cizilecegi anda bir kez yuklenir (160), harita kurulusu 1062->425 ms. Kalan gorsel/sesler 6/4'erli iner. Telefonda dogrulanacak.
 - 09:05 Pencere bekleyen varsa arka yuk tam hiza cikar (ARKA.yuk).
+- 29 Dec 10:30 Animasyondan haritaya geciste bekleme (kullanici 2. kez): harita DEVAM ekraninda arkada kurulup uyutulur (haritaOnKur), gecis isigi patlarken acilir (haritaOnAc, isiktanHarita). Yedek yol da hazir haritayi kullanir. __MISSING dokusunun silinmesi duzeltildi. Kare: araclar/gecis_kare.py
