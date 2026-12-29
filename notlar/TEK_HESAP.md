@@ -181,3 +181,4 @@
 - 11:35 HARITA_ON.acil: harita kurulurken gelen normal acilis uyutulmaz. Gerileme hazirligi ARKA.hazir bekler.
 - 29 Dec 22:55 Firebase'de Google saglayicisi acildi, Web client ID codemagic.yaml android-aab + android.yml'ye baglandi. Firebase projesi kullanicinin KENDI Gmail'inde (oyun maili D erisemez). Kalan: Firebase'e Android uygulamasi (com.dynastysiege) + SHA-1 (yukleme anahtari: android-aab kaydi; Play imza anahtari: Play Console).
 - 29 Dec 23:25 Firebase'e Android uygulamasi eklendi (kullanici). Android derlemesi 52600865012: cevrimici ACIK, google girisi ACIK. SHA-1 yalniz Play'de gerekir (App signing sayfasi ikisini de gosterir). Yukleme ipucu levhasi yaziya gore boylanir.
+- 29 Dec 23:50 Odullu reklam: onceden iner, 9 sn sinir, internetsiz acilista yeniden dener, muzik susar, yok/erken sozleri (sahte AdMob ile 5 durum denendi).

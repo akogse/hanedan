@@ -6098,6 +6098,9 @@ var $t = {
   "reklam.alKisa": "Ödülü Al",
   "reklam.alKat": "Ödülü Al ×{n}",
   "reklam.vazgec": "Vazgeç",
+  "reklam.yolda": "Haberci yaklaşıyor…",
+  "reklam.yok": "Haberci şu an yolda değil, biraz sonra yeniden uğra",
+  "reklam.erken": "Haberciyi sonuna kadar dinlersen ödül senin",
   "end.tip": "İpucu: Kuleleri yükseltmek, yeni kule kurmaktan çoğu zaman daha verimlidir. Kışlayı kavşaklara kur.",
   "end.heroXp": "{hero} +{n} deneyim",
   "end.xpWord": "deneyim",
@@ -7681,6 +7684,9 @@ var Ls = {
   "reklam.alKisa": "Claim",
   "reklam.alKat": "Claim ×{n}",
   "reklam.vazgec": "Cancel",
+  "reklam.yolda": "The herald is approaching…",
+  "reklam.yok": "No herald on the road right now, look again a little later",
+  "reklam.erken": "Hear the herald out and the reward is yours",
   "end.tip": "Tip: upgrading towers often beats building new ones. Put barracks at road bends.",
   "end.heroXp": "{hero} +{n} XP",
   "end.xpWord": "XP",
@@ -16195,42 +16201,79 @@ var REKLAM_KIMLIK = {
   ios: { odullu: "ca-app-pub-3940256099942544/1712485313" },
   android: { odullu: "ca-app-pub-3940256099942544/5224354917" },
 };
+// Reklam ÖNCEDEN iner: dokununca hemen açılır. Bağlantı yoksa ya da ağ reklam vermezse en çok REKLAM_BEKLE sonra "haberci yok" sayılır
+// (eskiden düğme süresiz bekliyordu; oyun internetsiz açılırsa reklam o oturum hiç gelmiyordu).
+var REKLAM_BEKLE = 9000,
+  REKLAM_TAZE = 50 * 6e4, // inen reklam bir saatte bayatlar
+  REKLAM_SON = ""; // son denemenin sonu: "yok" (reklam gelmedi) | "erken" (oyuncu yarıda kapattı) | ""
 async function reklamBaslat() {
   let A = window.Capacitor?.isNativePlatform?.() && window.Capacitor.Plugins?.AdMob;
   if (!A) return;
-  let kisisel = !0;
-  await A.initialize();
-  try {
-    // önce AB onay formu, sonra iOS izleme izni
-    let o = await A.requestConsentInfo();
-    if (o.isConsentFormAvailable && o.status === "REQUIRED") await A.showConsentForm();
-    if (window.Capacitor.getPlatform() === "ios") {
-      if ((await A.trackingAuthorizationStatus()).status === "notDetermined") await A.requestTrackingAuthorization();
-      kisisel = (await A.trackingAuthorizationStatus()).status === "authorized";
-    }
-  } catch (e) {
-    ((kisisel = !1), console.warn("reklam izni", e?.message));
-  }
-  let id = REKLAM_KIMLIK[window.Capacitor.getPlatform()],
-    secenek = (adId) => ({ adId, isTesting: REKLAM_KIMLIK.deneme, npa: !kisisel }),
-    odullu = async () => {
-      let tut = [],
-        odul = !1;
+  let kisisel = !0,
+    acilis = null,
+    hazir = null,
+    izin = async () => {
       try {
-        await A.prepareRewardVideoAd(secenek(id.odullu));
+        // önce AB onay formu, sonra iOS izleme izni
+        let o = await A.requestConsentInfo();
+        if (o.isConsentFormAvailable && o.status === "REQUIRED") await A.showConsentForm();
+        if (window.Capacitor.getPlatform() === "ios") {
+          if ((await A.trackingAuthorizationStatus()).status === "notDetermined") await A.requestTrackingAuthorization();
+          kisisel = (await A.trackingAuthorizationStatus()).status === "authorized";
+        }
+      } catch (e) {
+        ((kisisel = !1), console.warn("reklam izni", e?.message));
+      }
+    },
+    // açılış bir kez biter; bağlantısız açılışta başarısız olursa sıradaki istekte yeniden denenir
+    ac = () =>
+      (acilis ??= A.initialize()
+        .then(izin)
+        .catch((e) => {
+          acilis = null;
+          throw e;
+        })),
+    id = REKLAM_KIMLIK[window.Capacitor.getPlatform()],
+    // yarısı inmiş istek saklanır: ikinci dokunuş yenisini başlatmaz, aynısını bekler
+    indir = () => {
+      if (hazir && Date.now() - hazir.t < REKLAM_TAZE) return hazir.p;
+      let h = (hazir = {
+        t: Date.now(),
+        p: ac()
+          .then(() => A.prepareRewardVideoAd({ adId: id.odullu, isTesting: REKLAM_KIMLIK.deneme, npa: !kisisel }))
+          .then(
+            () => !0,
+            (e) => (console.warn("reklam", e?.message), hazir === h && (hazir = null), !1),
+          ),
+      });
+      return h.p;
+    },
+    odullu = async () => {
+      REKLAM_SON = "yok";
+      if (!(await Promise.race([indir(), new Promise((c) => setTimeout(c, REKLAM_BEKLE, !1))]))) return !1;
+      hazir = null;
+      let tut = [],
+        odul = !1,
+        ses = Cs.sound;
+      try {
+        ses.mute = !0; // oyunun müziği reklamın üstüne çalmasın
         await new Promise((coz, red) => {
           Promise.all([
             A.addListener("onRewardedVideoAdReward", () => (odul = !0)),
-            A.addListener("onRewardedVideoAdDismissed", coz),
+            A.addListener("onRewardedVideoAdDismissed", () => setTimeout(coz, 250)), // ödül bildirimi kapanıştan hemen sonra da gelebilir
             A.addListener("onRewardedVideoAdFailedToShow", red),
           ]).then((l) => ((tut = l), A.showRewardVideoAd().catch(red)), red);
         });
+        REKLAM_SON = odul ? "" : "erken";
       } finally {
+        ses.mute = Ee.muted;
         for (let l of tut) l.remove();
+        setTimeout(indir, 1500); // sıradaki reklam şimdiden iner
       }
       return odul;
     };
   window.HanedanReklam = { odullu };
+  setTimeout(indir, 4000);
 }
 // ---- Destek e-postası: gövdede yalnız sürüm/dil/platform/bölüm; kimlik bilgisi yok, oyuncu göndermeden görür ----
 var DESTEK_EPOSTA = "dynastysiege.support@gmail.com";
@@ -19114,7 +19157,7 @@ class _s extends Phaser.Scene {
         if (alindi) return;
         if (kat) {
           // reklam gelmediyse düğme pasifleşir ve nedeni yazılır (sessiz düğme yok)
-          if (!(await reklamIzle(this, "takvim"))) return void (katla.active && (katla.setEnabled(!1), this.toast(m("takvim.reklamYok"))));
+          if (!(await reklamIzle(this, "takvim"))) return void (katla.active && REKLAM_SON !== "erken" && (katla.setEnabled(!1), this.toast(m("takvim.reklamYok"))));
           if (alindi || !kap.active) return;
         }
         alindi = !0;
@@ -31659,9 +31702,19 @@ function cagKapanisi(sc, son) {
 function reklamIzle(e, yer) {
   if (habercisiz()) return (reklamSay(), Promise.resolve(!0));
   if (window.HanedanReklam?.odullu)
+  {
+    // sahne saati duraklatılmış olabilir: gerçek saat
+    let bekle = setTimeout(() => e?.sys.isActive() && e.toast?.(m("reklam.yolda")), 700);
     return Promise.resolve(window.HanedanReklam.odullu(yer))
-      .then((ok) => (ok && reklamSay(), !!ok))
-      .catch(() => !1);
+      .catch(() => ((REKLAM_SON = "yok"), !1))
+      .then((ok) => {
+        clearTimeout(bekle);
+        if (ok) reklamSay();
+        else if (REKLAM_SON === "erken") e?.toast?.(m("reklam.erken"));
+        else if (yer !== "takvim") e?.toast?.(m("reklam.yok")); // giriş ödülü kendi sözünü söyler
+        return !!ok;
+      });
+  }
   // N165: magaza derlemesinde 'Demo' reklam penceresi ASLA gosterilmez (kopru yoksa reklam hazir degil sayilir)
   if (window.HK_ORTAM?.dagitim) return Promise.resolve(!1);
   return new Promise((coz) => {
