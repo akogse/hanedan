@@ -1221,8 +1221,8 @@ def _():
 
 var('t2_dalga_dugmesi', 'Geri sayımlı "Dalgayı Başlat" levhası sağdan taşıyordu ve "Sn" yazıyordu', r'Math\.min\(O - 282, O - 40 - this\.waveBtn\.gen / 2\)', r'\(ve\|ile\|veya\|sn\)')
 
-var('t2_konusma_oku', 'Konuşma devam oku çerçevenin iç kenarına biniyordu', r'ic1 - sayH / 2 - 1, "ikon_oynat"\)\.setDisplaySize\(54, 62\)')
-var('t2_baslik_tac', 'Madalyon taçları brifing başlığına biniyordu', r'baslik\(RC, HY - 14,', r'HY \+ 112, ii\[u\]')
+var('t2_konusma_oku', 'Konuşma devam oku çerçevenin iç kenarına biniyordu', r'"ikon_oynat"\)\.setDisplaySize\(36, 41\)')
+var('t2_baslik_tac', 'Madalyon taçları brifing başlığına biniyordu', r'baslik\(RC, HY - 14,', r'HY \+ 104, ii\[u\]')
 var('t2_elmas_boslugu', 'Elmas sayısı Takviyeler plakasına yapışıktı', r'yon > 0 \? 20 : 50')
 var('t2_yildiz_yuva', 'Kazanılan yıldız boş yuvadan ayırt edilmiyordu', r'"ikon_yildiz_hud", 1\), 52\)')
 var('t2_soluk_yazi', 'Boş rün yuvası ve kademe yazısı soluktu', r'm\("run\.bos"\), \{ \.\.\.z\(24, "#f2e6c8"', r'kd \? "#e9e1cc" : "#d0c8b4"')
@@ -1231,7 +1231,7 @@ var('t2_gecit_ortu', 'Geçit kareleri arasında reklam örtüsü açık kalıp s
 var('t3_bulut_gizlenmez', 'Pencere açılınca kenar bulutları gizlenip harita katmanları dikdörtgen dikiş olarak açılıyordu', r'b\.manzara = !0', r'o\.depth < 100 && !o\.manzara')
 yok('t3_pencere_golgesi', 'Pencere altında/sağında düz karartma dikdörtgeni taşıyordu', r'fillRoundedRect\(-a / 2 \+ 10, -i / 2 \+ 14, a, i, 18\), n\.add\(\[o, us\(')
 var('t3_magaza_sekme', 'Mağazada seçili sekme ayırt edilmiyordu', r'b\.setAlpha\(k === sekme \? 1 : 0\.62\)')
-var('t3_konusma_ok', 'Konuşma devam oku metnin son harflerine biniyordu', r'ortaW = Math\.max\(240 \* S, gercekW \+ 140 - 30 \* S\)')
+var('t3_konusma_ok', 'Konuşma devam oku metnin son harflerine biniyordu', r'ortaW = Math\.max\(240 \* S, gercekW \+ 84 - 30 \* S\)')
 var('t3_takvim_al', 'Giriş ödülünde "Al" pasif gri düğmeydi', r'm\("takvim\.al"\), \(\) => al\(!1\), "gold"\)')
 var('t3_ayarlar_duzen', 'Ayarlar düğme süsleri birbirine ve pencereye biniyordu', r'PW = 1400,\n        hsp = Lig\.acik\(\),\n        PH = hsp \? 1010 : 960')
 var('t3_etkinlik_dugme', '"Başla/Oyna" düğmeleri kart çerçevesine biniyordu', r'KH / 2 - 124, 320, 84, o\.dugme')
@@ -1239,7 +1239,7 @@ var('t3_canta_muhur', 'Çantada "yeni" mührü boş kırmızı daireydi', r'bild
 var('t3_guc_ayrac', 'Seçili unvan plakası üstündeki ayıracı kesiyordu', r'else if \(k !== ui - 1\) e\.add')
 var('t3_run_sec_bilgi', 'Rün seçiminde rakamın anlamı ve etki yazmıyordu', r'm\("gan\.seviye", \{ n: q\.s \}\)', r'm\("run\." \+ q\.t \+ "\.d"')
 var('t3_brifing_soz', 'Komutan sözünde "·" satır başında kalıyor, italik tırnak kesiliyordu', r'q\.text\.replace\("” · ", "”\\n"\)', r'italik: !0, ic: \{ left: 8, right: 8 \}')
-var('t3_onerilen_plaka', '"ÖNERİLEN" alttaki seçili kahraman adıyla karışıyordu', r'd\.add\(ot\);', r'ay = KY \+ 214')
+var('t3_onerilen_plaka', '"ÖNERİLEN" alttaki seçili kahraman adıyla karışıyordu', r'd\.add\(ot\);', r'ay = KY \+ 206')
 var('t3_kus_lekesi', 'Haritadaki kuş sürüsü mor haleli leke gibi duruyordu', r'setAlpha\(0\.9\)\.setTint\(0x3a2e24\)')
 var('t3_demirci_unvan', 'Thorgar kartında öteki kahramanlar gibi "ustası" yoktu', r'"Demirci ustası · büyüye')
 

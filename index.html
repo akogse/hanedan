@@ -8794,7 +8794,7 @@ var $t = {
   "guc.k.ganimet": "Ganimetler",
   "hero.thorgar.passive": "Demirci ustası: Balista ve Rün Taşı %20 daha güçlü, kule kurma ve yükseltme %10 ucuz. Büyüye dirençlilere karşı.",
   "hero.thorgar.passiveK": "Demirci ustası · büyüye dirençlilere karşı",
-  "hero.thorgar.passiveS": "Demirci ustası: Balista ve Rün %20 güçlü.",
+  "hero.thorgar.passiveS": "Demirci ustası: Balista ve Rün +%20, kule bedeli −%10.",
   "hero.thorgar.passiveS.tam": "Demirci ustası: Balista ve Rün Taşı %20 güçlü, kule kurma ve yükseltme %10 ucuz. Büyüye dirençlilere karşı.",
   "kat.kilit": "{n}. bölümde katılır",
   "kat.ust": "Saflarına katıldı",
@@ -10384,7 +10384,7 @@ var Ls = {
   "guc.k.ganimet": "Loot",
   "hero.thorgar.passive": "Smith: Ballista and Rune Stone are 20% stronger; building and upgrading towers costs 10% less. Against magic resistance.",
   "hero.thorgar.passiveK": "Smith · against magic resistance",
-  "hero.thorgar.passiveS": "Smith: Ballista and Rune 20% stronger.",
+  "hero.thorgar.passiveS": "Smith: Ballista and Rune +20%, tower costs −10%.",
   "hero.thorgar.passiveS.tam": "Smith: Ballista and Rune Stone 20% stronger, tower build and upgrade 10% cheaper. Against magic resistance.",
   "kat.kilit": "Joins at stage {n}",
   "kat.ust": "Joins your banner",
@@ -24295,7 +24295,7 @@ class _s extends Phaser.Scene {
           {
             let x = RX0 + 6;
             for (let [ik, n] of [["ikon_hazine", P().treasure ?? 0], ["ikon_elmas", P().diamonds ?? 0], ["ganimet_toz", P().toz ?? 0]]) {
-              let yz = this.add.text(0, 0, sayiYaz(n), z(27, "#f4dc90", "900")).setOrigin(0.5),
+              let yz = Yazi(this, 0, 0, sayiYaz(n), z(27, "#f4dc90", "900")),
                 pw = Math.max(120, yz.width + 60),
                 c = this.add.container(x + 54 + pw / 2, -PH / 2 + 104);
               M("z_fiyat_plakasi") && c.add(this.add.nineslice(0, 0, "z_fiyat_plakasi", void 0, pw / 0.68, 92, 40, 40, 28, 28).setScale(0.68));
@@ -24366,7 +24366,7 @@ class _s extends Phaser.Scene {
           if (sayfaN > 1) {
             let py = -PH / 2 + 104,
               PX = RX0 + RW - 230;
-            ic.add(this.add.text(PX, py, sayfa + 1 + " / " + sayfaN, z(22, "#c9c2ae", "800")).setOrigin(0.5));
+            ic.add(Yazi(this, PX, py, sayfa + 1 + " / " + sayfaN, z(22, "#c9c2ae", "800")));
             [-1, 1].forEach((d) => {
               let ok = this.add.image(PX + d * 72, py, "ikon_oynat").setDisplaySize(34, 40).setFlipX(d < 0).setInteractive({ useHandCursor: !0 });
               (ok.on("pointerup", () => ((sayfa = (sayfa + d + sayfaN) % sayfaN), V("ui_tik"), ciz())), ic.add(ok));
@@ -24468,18 +24468,18 @@ class _s extends Phaser.Scene {
               bx = 0;
             for (let [ik, n, var_] of parca) {
               if (M(ik)) (bc.add(wt(C(this, bx + 20, 0, ik, 1), 40)), (bx += 46));
-              let t1 = this.add.text(bx, 0, n, z(28, var_ ? "#f4dc90" : "#ff8a7a", "900")).setOrigin(0, 0.5);
+              let t1 = Yazi(this, bx, 0, n, z(28, var_ ? "#f4dc90" : "#ff8a7a", "900"), 0, 0);
               (bc.add(t1), (bx += t1.width + 22));
             }
             if (sans < 100) {
-              let t2 = this.add.text(bx, 0, m("gan.sans", { n: yuzdeYaz(Math.round(sans)) }), z(25, "#cfe2ff", "800")).setOrigin(0, 0.5);
+              let t2 = Yazi(this, bx, 0, m("gan.sans", { n: yuzdeYaz(Math.round(sans)) }), z(25, "#cfe2ff", "800"), 0, 0);
               (bc.add(t2), (bx += t2.width + 22));
             }
             (bc.setPosition(X - (bx - 22) / 2, BYd - 64), ic.add(bc));
             let gd = F(this, X, BYd, AW, 84, m("gan.gelistir"), yap, yeter ? "gold" : "stone", { size: 30, icon: "ikon_yukselt" });
             ic.add(gd);
             if (yeter) this.tweens.add({ targets: gd, scale: 1.03, duration: 800, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
-          } else ic.add(this.add.text(SAG, BYd, m("gan.tavan"), z(24, "#ffd560", "800")).setOrigin(1, 0.5));
+          } else ic.add(Yazi(this, SAG, BYd, m("gan.tavan"), z(24, "#ffd560", "800"), 0, 1));
         },
         erzakCiz = () => {
           let t = P(),
