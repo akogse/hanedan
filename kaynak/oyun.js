@@ -8892,6 +8892,8 @@ function haritaOnKur(op) {
     h.cameras.main.setAlpha(0.004); // iki kare görünmeden çizilir: yazılar ve resimler ekran kartına şimdi gider
     let n = 0,
       bak = () => {
+        // bu arada harita normal yoldan açıldıysa (baştan kuruldu) uyutulmaz
+        if (!h.onKur) return void h.events.off("postupdate", bak);
         if (++n < 3) return;
         h.events.off("postupdate", bak);
         h.cameras.main.setAlpha(1);
@@ -19103,7 +19105,7 @@ class _s extends Phaser.Scene {
     let t = P(),
       tk = (t.takvim ??= { gun: 0, son: null }),
       bugun = tk.gun % 7,
-      PW = 1840,
+      PW = 1910,
       PH = 780,
       alindi = !1,
       kap = this.add.container(T / 2, w / 2 + 20),
@@ -19129,9 +19131,9 @@ class _s extends Phaser.Scene {
     sayfaIste(this, ["efx_muhur_basma"], () => {});
     kap.add(this.add.text(0, -PH / 2 + 118, m("takvim.alt"), { ...z(26, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5));
     // kartlar 1.25 büyük, yazı aynı boyda: gün yazısı altın şeride sığsın (21 birimlik şerit 39 puntoyu taşırıyordu)
-    let KW = 230,
-      KH = 291,
-      ARA = 11,
+    let KW = 240,
+      KH = 304,
+      ARA = 10,
       x0 = -((KW + ARA) * 7 - ARA) / 2 + KW / 2;
     TAKVIM.forEach((o, i) => {
       let x = x0 + i * (KW + ARA),
@@ -19149,7 +19151,7 @@ class _s extends Phaser.Scene {
       gecti && kart.setTint(9079434);
       kap.add(kart);
       // üstteki altın şeritte gün, ortadaki yuvada ödül, alttaki plakada miktar; takviye adı kartın altında
-      let gy = kap.add(sigdir(this.add.text(x, y + KH * (bu ? -0.304 : son ? -0.302 : -0.353), m("takvim.gun", { n: i + 1 }), z(23, "#3a2405", "900")).setOrigin(0.5), KW * 0.5)).last;
+      let gy = kap.add(sigdir(this.add.text(x, y + KH * (bu ? -0.304 : son ? -0.302 : -0.353), m("takvim.gun", { n: i + 1 }), z(bu ? 22 : 23, "#3a2405", "900")).setOrigin(0.5), KW * 0.5)).last;
       gy.setScale(Math.min(gy.scale, 34 / gy.height)); // yazı kurdelenin içinde kalır (şerit 29 birim)
       let ik = takvimIkon(o);
       M(ik) && kap.add(wt(C(this, x, y + KH * 0.015, ik, 1), o.tk ? 102 : 95).setAlpha(gecti ? 0.4 : 1));

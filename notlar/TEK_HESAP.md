@@ -176,4 +176,5 @@
 - 29 Dec 08:40 Kullanici: introdan haritaya geciste donma (iPhone). Bulgu: harita acilirken 86 yazi icin 1148 doku yuklemesi tek karede; yazi artik cizilecegi anda bir kez yuklenir (160), harita kurulusu 1062->425 ms. Kalan gorsel/sesler 6/4'erli iner. Telefonda dogrulanacak.
 - 09:05 Pencere bekleyen varsa arka yuk tam hiza cikar (ARKA.yuk).
 - 29 Dec 10:30 Animasyondan haritaya geciste bekleme (kullanici 2. kez): harita DEVAM ekraninda arkada kurulup uyutulur (haritaOnKur), gecis isigi patlarken acilir (haritaOnAc, isiktanHarita). Yedek yol da hazir haritayi kullanir. __MISSING dokusunun silinmesi duzeltildi. Kare: araclar/gecis_kare.py
-- 10:50 Giris Odulu kartlari: gun yazisi kurdelede, kartlar cerceveye degmiyor, Ikiye Katla dugmesi genis.
+- 10:50 Giris Odulu kartlari: gun yazisi kurdelede, pencere 1910, Ikiye Katla dugmesi genis.
+- 11:00 Yaris kapatildi: harita arkada kurulurken normal yoldan acilirsa uyutulmaz (bulut t_takvim_kart yakaladi).
