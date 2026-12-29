@@ -22679,9 +22679,9 @@ class _s extends Phaser.Scene {
     sayfaIste(this, ["efx_muhur_basma"], () => {});
     kap.add(this.add.text(0, -PH / 2 + 118, m("takvim.alt"), { ...z(26, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5));
     // kartlar 1.25 büyük, yazı aynı boyda: gün yazısı altın şeride sığsın (21 birimlik şerit 39 puntoyu taşırıyordu)
-    let KW = 240,
-      KH = 304,
-      ARA = 10,
+    let KW = 230,
+      KH = 291,
+      ARA = 11,
       x0 = -((KW + ARA) * 7 - ARA) / 2 + KW / 2;
     TAKVIM.forEach((o, i) => {
       let x = x0 + i * (KW + ARA),
@@ -22699,10 +22699,11 @@ class _s extends Phaser.Scene {
       gecti && kart.setTint(9079434);
       kap.add(kart);
       // üstteki altın şeritte gün, ortadaki yuvada ödül, alttaki plakada miktar; takviye adı kartın altında
-      kap.add(sigdir(this.add.text(x, y + KH * (bu ? -0.306 : son ? -0.31 : -0.368), m("takvim.gun", { n: i + 1 }), z(bu ? 21 : 23, "#3a2405", "900")).setOrigin(0.5), KW * 0.54));
+      let gy = kap.add(sigdir(this.add.text(x, y + KH * (bu ? -0.304 : son ? -0.302 : -0.353), m("takvim.gun", { n: i + 1 }), z(23, "#3a2405", "900")).setOrigin(0.5), KW * 0.5)).last;
+      gy.setScale(Math.min(gy.scale, 34 / gy.height)); // yazı kurdelenin içinde kalır (şerit 29 birim)
       let ik = takvimIkon(o);
       M(ik) && kap.add(wt(C(this, x, y + KH * 0.015, ik, 1), o.tk ? 102 : 95).setAlpha(gecti ? 0.4 : 1));
-      kap.add(sigdir(this.add.text(x, y + KH * 0.335, o.tk ? "×1" : takvimYazi(o), z(27, "#1c0f00", "900")).setOrigin(0.5), KW * 0.56));
+      kap.add(sigdir(this.add.text(x, y + KH * 0.343, o.tk ? "×1" : takvimYazi(o), z(27, "#1c0f00", "900")).setOrigin(0.5), KW * 0.46));
       // kart altı kısa ad her kartta (ritim)
       kap.add(sigdir(this.add.text(x, y + KH / 2 + 26, m("takvim.ad." + (o.tk ?? (o.diamonds ? "elmas" : "hazine"))), { ...z(30, "#f4dc90", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5), KW + 8));
       if (gecti) kap.add(muhur(this, x, y, 43));
@@ -22720,8 +22721,8 @@ class _s extends Phaser.Scene {
         kap.once("destroy", () => tekrar.remove());
       }
     });
-    kap.add(F(this, -225, PH / 2 - 132, 420, 100, m("takvim.al"), () => al(!1), "gold"));
-    let katla = F(this, 225, PH / 2 - 132, 420, 100, m(habercisiz() ? "reklam.alKat" : "takvim.katla", { n: 2 }), () => al(!0), "gold", { icon: habercisiz() ? null : "ikon_oynat" });
+    kap.add(F(this, -255, PH / 2 - 132, 480, 100, m("takvim.al"), () => al(!1), "gold"));
+    let katla = F(this, 255, PH / 2 - 132, 480, 100, m(habercisiz() ? "reklam.alKat" : "takvim.katla", { n: 2 }), () => al(!0), "gold", { icon: habercisiz() ? null : "ikon_oynat" });
     kap.add(katla);
     
     let bg = Tt(this, 0.6, () => al(!1));
