@@ -12373,7 +12373,9 @@ function haritaBekle(cb) {
   ARKA.hazir || ARKA.harita ? cb() : ARKA.haritaBekleyen.push(cb);
 }
 function arkaBekle(cb) {
-  ARKA.hazir ? cb() : ARKA.bekleyen.push(cb);
+  if (ARKA.hazir) return cb();
+  ARKA.bekleyen.push(cb);
+  if (ARKA.yuk) ARKA.yuk.maxParallelDownloads = 32; // açılmayı bekleyen pencere var: kalanlar tam hızla
 }
 // arka plan, açılış videosu ve menü bandı kullanırken başlamaz: ana ekran beklemeye geçince (ya da en geç 20 sn'de) başlar
 function arkaBaslat(e) {
@@ -12392,6 +12394,7 @@ class Ark extends Phaser.Scene {
     super("Arka");
   }
   preload() {
+    ARKA.yuk = this.load;
     this.eksik = arkaListesi().filter(([k]) => !this.textures.exists(k));
     for (let [k, u] of this.eksik) kuyrukla(this, k, u);
     let set = this.eksik.map(([k]) => k).filter((k) => HARITA_SETI.test(k)),
@@ -12401,7 +12404,7 @@ class Ark extends Phaser.Scene {
         ARKA.haritaOran = set.length ? n / set.length : 1;
         if (n === set.length) {
           ARKA.harita = !0;
-          this.load.maxParallelDownloads = 6; // harita ekrandayken kalan görseller kareleri yutmadan iner
+          this.load.maxParallelDownloads = ARKA.bekleyen.length ? 32 : 8; // harita ekrandayken kalan görseller kareleri yutmadan iner
           for (let cb of ARKA.haritaBekleyen.splice(0)) cb();
         }
       };
@@ -12422,7 +12425,7 @@ class Ark extends Phaser.Scene {
       } catch {}
     });
     // sesler azar azar çözülür: 213 ses birden istenince haritanın ilk saniyelerinde telefon takılıyordu
-    ((this.load.maxParallelDownloads = 4), Fs(this), this.load.start());
+    ((ARKA.yuk = null), (this.load.maxParallelDownloads = 4), Fs(this), this.load.start());
   }
 }
 function ha(e) {
