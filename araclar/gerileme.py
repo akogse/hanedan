@@ -1170,7 +1170,7 @@ def tarayici(sec=None):
         def ac():
             pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/index.html')
             pg.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=90000)
-            pg.wait_for_function("window.__game.textures.exists('kule_zemin')&&!window.__game.scene.isActive('Arka')", timeout=150000)
+            pg.wait_for_function("ARKA.hazir&&window.__game.textures.exists('kule_zemin')", timeout=150000)
         o = Harita()
         try:
             ac()

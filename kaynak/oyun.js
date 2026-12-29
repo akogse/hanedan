@@ -9448,6 +9448,7 @@ class Ze extends Phaser.Scene {
         clearTimeout(yedek);
         this.temizle();
         if (acilisHedef()[0] === "Map" && haritaOnAc(this)) return (this.scene.get("Map").cameras.main.fadeIn(350, 0, 0, 0), void this.scene.stop());
+        HARITA_ON.acil = !0; // harita şu an arkada kuruluyorsa uyutulmadan açık kalsın
         this.scene.start(...acilisHedef());
       },
       yedek = setTimeout(gec, 1500);
@@ -17839,7 +17840,7 @@ class _s extends Phaser.Scene {
   create(e) {
     // G1: ilk zaferden sonra, harita açılmadan önce krallık/kahraman seçimi (yalnız yeni oyuncu; eski kayıt etkilenmez)
     if (ilkSecimBekler()) return void this.scene.start("Intro", { fade: !0 });
-    ((this.onKur = !!e?.onKur), this.onKur || (HARITA_ON = {}));
+    ((this.onKur = !!e?.onKur && !HARITA_ON.acil), this.onKur || (HARITA_ON = {}));
     this.time.delayedCall(6000, () => siradakiIndir(this));
     this.input.enabled = !0;
     this.onKur || this.cameras.main.fadeIn(e?.fade ? 420 : 260, 0, 0, 0);

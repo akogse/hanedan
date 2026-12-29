@@ -178,3 +178,4 @@
 - 29 Dec 10:30 Animasyondan haritaya geciste bekleme (kullanici 2. kez): harita DEVAM ekraninda arkada kurulup uyutulur (haritaOnKur), gecis isigi patlarken acilir (haritaOnAc, isiktanHarita). Yedek yol da hazir haritayi kullanir. __MISSING dokusunun silinmesi duzeltildi. Kare: araclar/gecis_kare.py
 - 10:50 Giris Odulu kartlari: gun yazisi kurdelede, pencere 1910, Ikiye Katla dugmesi genis.
 - 11:00 Yaris kapatildi: harita arkada kurulurken normal yoldan acilirsa uyutulmaz (bulut t_takvim_kart yakaladi).
+- 11:35 HARITA_ON.acil: harita kurulurken gelen normal acilis uyutulmaz. Gerileme hazirligi ARKA.hazir bekler.
