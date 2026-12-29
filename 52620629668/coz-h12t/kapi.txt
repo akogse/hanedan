@@ -1,0 +1,52 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (174, 334), 'barracks': (179, 181), 'fire': (170, 238), 'frost': (172, 235), 'ballista': (162, 169), 'storm': (193, 365), 'eagle': (176, 346), 'alchemist': (158, 362), 'rune': (174, 275)} -> en genis storm en yuksek storm
+h12t: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kahraman', 'kule_hud', 'ortme', 'taban_yol', 'yuva_kadraj'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.54, 'dolu': 1.0, 'kale_kay': [-0.0, -18.7], 'yol_en': 71, 'agiz_en': 35} 
+   667x375 taban_yol: ihlal 0.0 G3 0 G4 0 G3>-13,1 G4>8,-11
+   667x375 ortme: ihlal 0.104 G6 %10
+   667x375 kahraman: ihlal 1 kule altinda %11
+   667x375 dusman_boyada: ihlal 0.095 en uzun 264
+   844x390 agiz: ihlal {'kayma': 0.44, 'dolu': 1.0, 'kale_kay': [-0.0, -15.1], 'yol_en': 77, 'agiz_en': 35} 
+   844x390 taban_yol: ihlal 0.0 G4 0 G6 0 G4>8,-11 G6>11,-7
+   844x390 ortme: ihlal 0.108 G2 %10 G6 %11
+   844x390 kule_hud: ihlal 0.302 G6 HUD %30
+   844x390 kahraman: ihlal 1 kule altinda %11
+   844x390 dusman_boyada: ihlal 0.029 en uzun 80
+   1050x450 agiz: olculemez None yol ayirt: tpr 0.96 tnr 0.96 genislik 171
+   1050x450 taban_yol: olculemez None yol ayirt: tpr 0.96 tnr 0.96 genislik 171
+   1050x450 ortme: ihlal 0.117 G2 %10 G6 %12
+   1050x450 kule_hud: ihlal 0.916 G6 HUD %92
+   1050x450 yuva_kadraj: ihlal 1 G3 dugme/HUD altinda
+   1050x450 kahraman: ihlal 1 kule altinda %11
+   1050x450 dusman_boyada: olculemez None yol ayirt: tpr 0.96 tnr 0.96 genislik 171
+   1194x834 agiz: olculemez None yol ayirt: tpr 0.95 tnr 0.97 genislik 179
+   1194x834 taban_yol: olculemez None yol ayirt: tpr 0.95 tnr 0.97 genislik 179
+   1194x834 ortme: ihlal 0.111 G2 %11 G6 %11
+   1194x834 yuva_kadraj: ihlal 1 G9 dugme/HUD altinda
+   1194x834 kahraman: olculemez None yol ustunde mi olculemiyor (yol ayirt: tpr 0.95 tnr 0.97 genislik 179); HUD/kule/plaka temiz
+   1194x834 dusman_boyada: olculemez None yol ayirt: tpr 0.95 tnr 0.97 genislik 179
+h12d: cikis 1 ihlal=['agiz', 'cubuk', 'dusman_boyada', 'figur', 'kahraman_yeri', 'taban_yol'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 taban_yol: ihlal 0.0 G3 0 G7 5 G3>-5,-12 G7>-6,5
+   667x375 cubuk: ihlal 0.348 
+   667x375 figur: ihlal 1 yolun ustunde %28
+   667x375 kahraman_yeri: ihlal 3 govde kalede %10; cubuk kalede %38; govde yolda %46
+   667x375 dusman_boyada: ihlal 0.102 en uzun 272
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: ihlal {'kayma': 0.26, 'dolu': 0.76, 'kale_kay': [22.3, 6.9], 'yol_en': 91, 'agiz_en': 91} 
+   844x390 taban_yol: ihlal 0.0 G3 4 G7 0 G3>-4,-8 G7>-7,11
+   844x390 cubuk: ihlal 0.34 
+   844x390 figur: ihlal 1 yolun ustunde %35
+   844x390 kahraman_yeri: ihlal 2 cubuk kalede %36; govde yolda %42
+   844x390 dusman_boyada: ihlal 0.103 en uzun 184
+   1050x450 agiz: ihlal {'kayma': 0.41, 'dolu': 0.5, 'kale_kay': [36.0, 11.1], 'yol_en': 73, 'agiz_en': 91} 
+   1050x450 taban_yol: ihlal 9.8 G7 10 G7>-2,3
+   1050x450 cubuk: ihlal 0.304 
+   1050x450 figur: ihlal 1 yolun ustunde %26
+   1050x450 kahraman_yeri: ihlal 2 cubuk kalede %33; govde yolda %34
+   1050x450 dusman_boyada: ihlal 0.109 en uzun 264
+   1194x834 taban_yol: ihlal 0.0 G3 0 G7 4 G3>-9,-9 G7>-4,8
+   1194x834 cubuk: ihlal 0.372 
+   1194x834 figur: ihlal 1 yolun ustunde %28
+   1194x834 kahraman_yeri: ihlal 2 cubuk kalede %39; govde yolda %42
+   1194x834 dusman_boyada: ihlal 0.11 en uzun 272
+   1194x834 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

@@ -1,0 +1,30 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (167, 332), 'barracks': (161, 167), 'fire': (179, 231), 'frost': (170, 238), 'ballista': (156, 164), 'storm': (188, 358), 'eagle': (170, 329), 'alchemist': (157, 361), 'rune': (182, 267)} -> en genis storm en yuksek alchemist
+h01t: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kule_hud', 'ortme'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   667x375 ortme: ihlal 0.145 G11 %10 G3 %15
+   667x375 dusman_boyada: ihlal 0.033 en uzun 96
+   844x390 agiz: ihlal {'kayma': 0.02, 'dolu': 0.56, 'kale_kay': [2.4, 0.7], 'yol_en': 61, 'agiz_en': 107} 
+   844x390 ortme: ihlal 0.123 G11 %10 G3 %12
+   844x390 kule_hud: ihlal 0.048 G1 HUD %5
+   1050x450 agiz: ihlal {'kayma': 0.09, 'dolu': 0.42, 'kale_kay': [-9.5, -2.9], 'yol_en': 45, 'agiz_en': 107} 
+   1050x450 ortme: ihlal 0.145 G3 %15
+   1194x834 agiz: ihlal {'kayma': 0.02, 'dolu': 0.61, 'kale_kay': [-1.6, -0.5], 'yol_en': 70, 'agiz_en': 107} 
+   1194x834 ortme: ihlal 0.136 G11 %10 G3 %14
+   1194x834 dusman_boyada: ihlal 0.032 en uzun 96
+h01d: cikis 1 ihlal=['dusman_boyada', 'kahraman_yeri', 'kule_hud', 'ortme', 'taban_yol'] olculemez=["kosu: oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')"]
+   667x375 taban_yol: ihlal 0.0 G1 6 G3 0 G4 0 G9 0 G1>0,7 G3>13,2 G4>-11,-8 G9>-1,-13
+   667x375 ortme: ihlal 0.222 G10 %14 G11 %15 G11 %20 G3 %18 G3 %22
+   667x375 kahraman_yeri: ihlal 1 govde kalede %2
+   667x375 dusman_boyada: ihlal 0.013 en uzun 80
+   844x390 taban_yol: ihlal 0.0 G1 9 G2 0 G3 0 G4 0 G9 0 G1>0,4 G2>-10,9 G3>13,2 G4>-11,-7 G9>1,-13
+   844x390 ortme: ihlal 0.236 G10 %14 G11 %17 G11 %23 G3 %20 G3 %24
+   1050x450 taban_yol: ihlal 0.0 G9 0 G9>1,-13
+   1050x450 ortme: ihlal 0.224 G10 %10 G10 %14 G11 %19 G11 %22 G3 %19 G3 %22
+   1050x450 kule_hud: ihlal 0.056 G1 HUD %6
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %3
+   1050x450 dusman_boyada: ihlal 0.017 en uzun 104
+   1194x834 taban_yol: ihlal 0.0 G1 4 G4 0 G9 0 G1>-1,9 G4>-10,-9 G9>1,-13
+   1194x834 ortme: ihlal 0.235 G10 %10 G10 %15 G11 %17 G11 %22 G3 %19 G3 %23
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %2
+   1194x834 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

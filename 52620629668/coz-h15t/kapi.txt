@@ -1,0 +1,27 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (173, 335), 'barracks': (169, 156), 'fire': (141, 238), 'frost': (171, 235), 'ballista': (159, 168), 'storm': (194, 365), 'eagle': (176, 338), 'alchemist': (156, 364), 'rune': (173, 273)} -> en genis storm en yuksek storm
+h15t: cikis 1 ihlal=['agiz', 'kahraman_yeri', 'kule_hud', 'ortme'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.21, 'dolu': 0.87, 'kale_kay': [-16.9, -5.2], 'yol_en': 94, 'agiz_en': 85} 
+   844x390 ortme: ihlal 0.104 G8 %10
+   1050x450 agiz: olculemez {'kayma': 0.15, 'dolu': 0.96, 'kale_kay': [12.2, 3.8], 'yol_en': 105, 'agiz_en': 85} sinirda (olcum belirsizligi +-0.06)
+   1050x450 ortme: ihlal 0.104 G8 %10
+   1050x450 kule_hud: ihlal 0.007 G1 HUD %1
+   1050x450 kahraman_yeri: ihlal 2 govde kalede %2; halka kalede %2
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %1
+h15d: cikis 1 ihlal=['dusman_boyada', 'kahraman_yeri', 'simge_kale', 'taban_yol'] olculemez=['agiz']
+   667x375 agiz: olculemez {'kayma': 0.32, 'dolu': 1.0, 'kale_kay': [0.0, 8.4], 'yol_en': 65, 'agiz_en': 26} sinirda (olcum belirsizligi +-0.25)
+   667x375 taban_yol: ihlal 0.0 G5 0 G7 0 G5>-10,-8 G7>-9,9
+   667x375 kahraman_yeri: ihlal 2 govde kalede %12; halka kalede %10
+   667x375 dusman_boyada: ihlal 0.067 en uzun 232
+   844x390 agiz: olculemez {'kayma': 0.2, 'dolu': 1.0, 'kale_kay': [0.0, 5.3], 'yol_en': 65, 'agiz_en': 26} sinirda (olcum belirsizligi +-0.20)
+   844x390 taban_yol: ihlal 0.0 G5 0 G7 0 G5>-10,-8 G7>-11,6
+   844x390 simge_kale: ihlal 2182 
+   844x390 kahraman_yeri: ihlal 2 govde kalede %13; halka kalede %4
+   1050x450 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1050x450 taban_yol: ihlal 0.0 G5 0 G7 6 G5>-10,-9 G7>-7,-1
+   1050x450 simge_kale: ihlal 6121 
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %12
+   1194x834 agiz: olculemez {'kayma': 0.22, 'dolu': 1.0, 'kale_kay': [0.0, 5.8], 'yol_en': 69, 'agiz_en': 26} sinirda (olcum belirsizligi +-0.13)
+   1194x834 taban_yol: ihlal 5.1 G7 5 G7>-8,2
+   1194x834 kahraman_yeri: ihlal 2 govde kalede %7; halka kalede %1
+   1194x834 dusman_boyada: ihlal 0.065 en uzun 232
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

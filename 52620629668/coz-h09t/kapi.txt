@@ -1,0 +1,21 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (173, 335), 'barracks': (174, 173), 'fire': (173, 247), 'frost': (173, 235), 'ballista': (141, 162), 'storm': (188, 365), 'eagle': (173, 347), 'alchemist': (151, 356), 'rune': (173, 273)} -> en genis storm en yuksek storm
+h09t: cikis 2 ihlal=[] olculemez=['agiz']
+   844x390 agiz: olculemez {'kayma': 0.11, 'dolu': 1.0, 'kale_kay': [8.9, 2.7], 'yol_en': 135, 'agiz_en': 87} sinirda (olcum belirsizligi +-0.08)
+   1194x834 agiz: olculemez {'kayma': 0.11, 'dolu': 1.0, 'kale_kay': [-9.2, -2.9], 'yol_en': 115, 'agiz_en': 87} sinirda (olcum belirsizligi +-0.05)
+h09d: cikis 1 ihlal=['agiz', 'kahraman', 'ortme', 'taban_yol', 'yuva_kadraj'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: ihlal {'kayma': 0.18, 'dolu': 1.0, 'kale_kay': [-14.7, -4.5], 'yol_en': 172, 'agiz_en': 84} 
+   667x375 ortme: ihlal 0.171 G1 %15 G5 %17 G6 %16
+   667x375 kahraman: ihlal 1 kule altinda %14
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: olculemez {'kayma': 0.06, 'dolu': 0.88, 'kale_kay': [-5.4, -1.7], 'yol_en': 80, 'agiz_en': 90} sinirda (olcum belirsizligi +-0.06)
+   844x390 taban_yol: ihlal 0.0 G2 0 G3 0 G8 0 G9 0 G10 0 G2>-1,-13 G3>2,13 G8>-11,8 G9>-5,-12 G10>2,13
+   844x390 ortme: ihlal 0.164 G1 %15 G5 %16 G6 %16
+   844x390 yuva_kadraj: ihlal 1 G9 ekran kenarinda
+   844x390 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1050x450 agiz: ihlal {'kayma': 0.21, 'dolu': 1.0, 'kale_kay': [-17.8, -5.5], 'yol_en': 165, 'agiz_en': 89} 
+   1050x450 ortme: ihlal 0.208 G1 %16 G5 %17 G6 %21
+   1050x450 kahraman: ihlal 1 kule altinda %13
+   1050x450 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1194x834 agiz: ihlal {'kayma': 0.01, 'dolu': 0.37, 'kale_kay': [-0.8, -0.3], 'yol_en': 33, 'agiz_en': 90} 
+   1194x834 ortme: ihlal 0.187 G1 %15 G5 %19 G6 %17
+harita kapisi: 2 harita, 1 ihlalli, 1 olculemeyen, 0 gecti -> cikis 1

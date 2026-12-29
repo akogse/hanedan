@@ -1,0 +1,24 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (173, 338), 'barracks': (178, 179), 'fire': (126, 244), 'frost': (173, 238), 'ballista': (159, 168), 'storm': (194, 341), 'eagle': (179, 347), 'alchemist': (153, 359), 'rune': (162, 273)} -> en genis storm en yuksek alchemist
+h04t: cikis 1 ihlal=['figur', 'kahraman_yeri', 'ortme', 'taban_yol'] olculemez=['agiz', "kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 ortme: ihlal 0.102 G1 %10 G9 %10
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 taban_yol: ihlal 8.7 G2 9 G2>-3,-3
+   1050x450 agiz: olculemez {'kayma': 0.14, 'dolu': 1.0, 'kale_kay': [-0.0, -4.4], 'yol_en': 53, 'agiz_en': 31} sinirda (olcum belirsizligi +-0.17)
+   1050x450 ortme: ihlal 0.112 G1 %11 G9 %11
+   1050x450 figur: ihlal 1 yolun ustunde %10
+   1050x450 kahraman_yeri: ihlal 1 govde yolda %11
+   1194x834 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [0.0, 3.6], 'yol_en': 68, 'agiz_en': 31} sinirda (olcum belirsizligi +-0.14)
+   1194x834 ortme: ihlal 0.114 G1 %11 G9 %11
+   1194x834 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+h04d: cikis 1 ihlal=['kahraman', 'kule_hud'] olculemez=['agiz', "kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: olculemez {'kayma': 0.2, 'dolu': 1.0, 'kale_kay': [-0.0, -5.9], 'yol_en': 50, 'agiz_en': 30} sinirda (olcum belirsizligi +-0.28)
+   667x375 kahraman: ihlal 1 kule altinda %13
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: olculemez {'kayma': 0.1, 'dolu': 1.0, 'kale_kay': [-0.0, -3.1], 'yol_en': 61, 'agiz_en': 30} sinirda (olcum belirsizligi +-0.22)
+   844x390 kule_hud: ihlal 0.013 G11 HUD %1
+   844x390 kahraman: ihlal 1 kule altinda %12
+   1050x450 kahraman: ihlal 1 kule altinda %14
+   1194x834 kule_hud: ihlal 0.015 G11 HUD %1
+   1194x834 kahraman: ihlal 1 kule altinda %12
+   1194x834 KOSU HATASI oyun hatasi: HATA #3: Cannot read properties of undefined (reading 'resize')
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

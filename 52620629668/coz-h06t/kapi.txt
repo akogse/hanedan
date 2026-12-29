@@ -1,0 +1,12 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (178, 335), 'barracks': (183, 179), 'fire': (173, 238), 'frost': (173, 232), 'ballista': (113, 162), 'storm': (179, 365), 'eagle': (176, 341), 'alchemist': (159, 356), 'rune': (176, 271)} -> en genis barracks en yuksek storm
+h06t: cikis 2 ihlal=[] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   1194x834 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+h06d: cikis 1 ihlal=['dusman_boyada', 'kule_hud'] olculemez=['agiz', "kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: olculemez {'kayma': 0.08, 'dolu': 0.75, 'kale_kay': [-6.5, -2.0], 'yol_en': 66, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.09)
+   667x375 dusman_boyada: ihlal 0.029 en uzun 96
+   844x390 agiz: olculemez {'kayma': 0.07, 'dolu': 0.86, 'kale_kay': [-6.5, -2.0], 'yol_en': 100, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.07)
+   1050x450 kule_hud: ihlal 0.012 G5 HUD %1
+   1194x834 agiz: olculemez {'kayma': 0.15, 'dolu': 0.81, 'kale_kay': [-12.7, -3.9], 'yol_en': 85, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.05)
+   1194x834 dusman_boyada: ihlal 0.023 en uzun 112
+   1194x834 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+harita kapisi: 2 harita, 1 ihlalli, 1 olculemeyen, 0 gecti -> cikis 1
