@@ -547,6 +547,8 @@ def _():
 
 var('sahne_temiz', '30 Ara: savaş ve savaş arayüzü her açılışta sıfırlanır; önceki savaştan ipucu, duyuru sırası ya da eşya gücü taşınmaz', r'super\("Battle"\);\s+sahneIlk\(this\);\s+\}\s+init\(e\) \{\s+sahneTemiz\(this\);', r'super\("Hud"\);\s+sahneIlk\(this\);\s+\}\s+init\(e\) \{\s+sahneTemiz\(this\);')
 
+var('yer_menzil', '30 Ara: yola uzak kule yerinde menzil yolun yarısını görüyordu, kışla askeri yola yetişmiyordu', r'this\.lv\.range \* this\.yerK \* \(this\.s\.menzilCarpani', r'defaultRally\(a, i, this\.lv\.range \* this\.yerK\)')
+
 @kontrol('denge_zor_kilidi', 'Dokunulmayacaklar: bölüm zorluk (zor) değerleri değişti')
 def _():
     return [] if json.loads(oku(ENVANTER))['zor'] == envanter_durumu()['zor'] else ['zor değerleri kilitten farklı (inceleyen onayıyla: --kilitle)']

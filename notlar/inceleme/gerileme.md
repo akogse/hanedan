@@ -88,6 +88,7 @@ Statik kontrollerin çoğu düzeltmenin kod imzasını arar: düzeltme kaybolurs
 | `eksik_dosya` | Koddaki görsel/ses yolu dosyasız (eksik doku, sessiz an) | kaynak/dosya üzerinde statik |
 | `paket_kullanilan` | Mağaza paketinde savaş haritasının dosyası eksik kalır | kaynak/dosya üzerinde statik |
 | `yukleme_tween` | Yükleme bitince ipucu animasyonu silinmiş levhaya dokunur, hata kutusu çıkar | kaynak/dosya üzerinde statik |
+| `yer_menzil` | Yola uzak kule yerinde menzil kısa kalır, kışla askeri yola yetişmez | kaynak/dosya üzerinde statik |
 | `sahne_temiz` | Yarım bırakılan savaştan yeni savaşa eski ipucu, duyuru sırası veya eski eşya gücü taşınır | kaynak/dosya üzerinde statik |
 | `ses_kahraman` | N106/N108: kahraman yetenek sesleri ve İngilizce replikler eksikti | kaynak/dosya üzerinde statik |
 | `ses_lisansli` | T29: ticari kaydı olmayan ses dosyası | kaynak/dosya üzerinde statik |

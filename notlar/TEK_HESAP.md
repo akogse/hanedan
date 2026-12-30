@@ -204,3 +204,6 @@
 - Kilitli yer hic gorunmez; haritada yalniz siradaki uc kilitli bolum gorunur. `harita_cag1` acik yesil yuvarlaklar cimenle duzeltildi (araclar/acik_duzelt.py).
 - Yukleme ekrani: ipucu solarken yukleme biterse hata kutusu cikiyordu (kapida h06t/h09t "resize"); `tweens.killAll`. Sinama `yukleme_tween`.
 - Kizil Ay (199): orta oyuncu 2/20, altin artirmak ise yaramiyor; can katsayisi inmeli.
+
+## 30 Ara 13:55 — yola uzak kule yerinde menzil (kullanici: "vurabilecegi alan kisa kaliyor")
+- Olcum `araclar/menzil_olc.py`: 14 yerde kisla askeri yola yetismiyordu, onlarca yerde kule yolun normalin yarisini goruyordu. `yerMenzil`: yalniz kisa kalan yerde menzil uzar (en cok %30). Dal `menzil`; zorluk 2,6,9,16,24,31 olculup temizse tek-hesap'a alinacak.
