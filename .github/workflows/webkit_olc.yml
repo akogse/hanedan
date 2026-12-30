@@ -5,7 +5,10 @@ on:
     branches: [webkit-olc]
 jobs:
   olc:
-    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix: { m: [macos-14, macos-26, macos-latest] }
+    runs-on: ${{ matrix.m }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -19,4 +22,4 @@ jobs:
           python -u araclar/webkit_olc.py http://127.0.0.1:8904/index.html
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: webkit, path: "webkit*.png" }
+        with: { name: "webkit-${{ matrix.m }}", path: "webkit*.png" }
