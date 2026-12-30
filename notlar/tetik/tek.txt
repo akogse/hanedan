@@ -1,3 +1,2 @@
 gerileme 10
-zorluk 2,6,9,16,24,31
-# 30 Ara 1400 yer menzili
+# 30 Ara 1450 paket adayi
