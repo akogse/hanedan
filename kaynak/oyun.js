@@ -205,6 +205,22 @@ var zt = {
     bk_yum_y: "assets/bk_yum_y.webp",
     z_xp_dolgu: "assets/z_xp_dolgu.webp",
     kh_tam_aldric: "assets/kh_tam_aldric.webp",
+    kz_aldric_govde: "assets/kz_aldric_govde.webp",
+    kz_aldric_ust: "assets/kz_aldric_ust.webp",
+    kz_aldric_on: "assets/kz_aldric_on.webp",
+    kz_aldric_silah: "assets/kz_aldric_silah.webp",
+    kz_sarya_govde: "assets/kz_sarya_govde.webp",
+    kz_sarya_ust: "assets/kz_sarya_ust.webp",
+    kz_sarya_on: "assets/kz_sarya_on.webp",
+    kz_sarya_silah: "assets/kz_sarya_silah.webp",
+    kz_velmora_govde: "assets/kz_velmora_govde.webp",
+    kz_velmora_ust: "assets/kz_velmora_ust.webp",
+    kz_velmora_on: "assets/kz_velmora_on.webp",
+    kz_velmora_silah: "assets/kz_velmora_silah.webp",
+    kz_thorgar_govde: "assets/kz_thorgar_govde.webp",
+    kz_thorgar_ust: "assets/kz_thorgar_ust.webp",
+    kz_thorgar_on: "assets/kz_thorgar_on.webp",
+    kz_thorgar_silah: "assets/kz_thorgar_silah.webp",
     canta_ikon: "assets/canta_ikon.webp",
     ganimet_toz: "assets/ganimet_toz.webp",
     ganimet_kilic_0: "assets/ganimet_kilic_0.webp",
@@ -2295,6 +2311,15 @@ var zt = {
       bodyHeight: 234.8,
     },
     kahraman_aldric_yuru: {
+      url: "assets/anim_kahraman_aldric_yan.webp",
+      frameWidth: 321,
+      frameHeight: 360,
+      frames: 20,
+      originX: 0.3572,
+      originY: 0.9691,
+      bodyHeight: 357.9,
+    },
+    kahraman_aldric_yuru_on: {
       url: "assets/anim_kahraman_aldric_yuru.webp",
       frameWidth: 282,
       frameHeight: 360,
@@ -4165,7 +4190,7 @@ var KUCUK = {
   kahraman_aldric_olum: ["assets/k/anim_kahraman_aldric_olum.webp", 272, 254],
   kahraman_aldric_saldiri: ["assets/k/anim_kahraman_aldric_saldiri.webp", 323, 252],
   kahraman_aldric_yetenek: ["assets/k/anim_kahraman_aldric_yetenek.webp", 366, 254],
-  kahraman_aldric_yuru: ["assets/k/anim_kahraman_aldric_yuru.webp", 201, 257],
+  kahraman_aldric_yuru_on: ["assets/k/anim_kahraman_aldric_yuru.webp", 201, 257],
   kahraman_aldric_yuru_arka: ["assets/k/anim_kahraman_aldric_yuru_arka.webp", 193, 253],
   kahraman_sarya_bekle: ["assets/k/anim_kahraman_sarya_bekle.webp", 161, 248],
   kahraman_sarya_kalk: ["assets/k/anim_kahraman_sarya_kalk.webp", 238, 245],
@@ -4363,7 +4388,7 @@ var KUCUKL = {
   kahraman_aldric_olum: ["assets/kl/anim_kahraman_aldric_olum.webp", 204, 190],
   kahraman_aldric_saldiri: ["assets/kl/anim_kahraman_aldric_saldiri.webp", 242, 189],
   kahraman_aldric_yetenek: ["assets/kl/anim_kahraman_aldric_yetenek.webp", 274, 191],
-  kahraman_aldric_yuru: ["assets/kl/anim_kahraman_aldric_yuru.webp", 151, 193],
+  kahraman_aldric_yuru_on: ["assets/kl/anim_kahraman_aldric_yuru.webp", 151, 193],
   kahraman_aldric_yuru_arka: ["assets/kl/anim_kahraman_aldric_yuru_arka.webp", 144, 190],
   kahraman_sarya_bekle: ["assets/kl/anim_kahraman_sarya_bekle.webp", 121, 186],
   kahraman_sarya_kalk: ["assets/kl/anim_kahraman_sarya_kalk.webp", 179, 184],
@@ -11982,7 +12007,7 @@ for (let h of ["aldric", "sarya", "velmora", "thorgar"]) for (let y of ["silah",
 // iPhone Safari dünya haritasına geçerken bellek taşıp sayfayı kapatıyordu ("birçok kez sorun oluştu").
 var SAVAS_YALNIZ = /^kule_[a-z]+_[23]$|^kule_[a-z]+_dal_[a-z]+$|^kule_fuzyon_[a-z]+_\d$|^kale_buyuk(_[a-z_]+)?$|^kale_zemin(_kis)?$|^sv_menzil$|^hud_(buyu|kahraman)_cercevesi$|^(zafer|yenilgi)_afisi$|^kule_halka_menusu$|^kule_menzil_halkasi$|^kare_yuva$|^sandik_odulu$|^panel_buyuk$/;
 var TANITIM_YALNIZ = ["kimlik_commander", "kimlik_exiledHeir", "kimlik_youngRuler"];
-var AGIR = /^son_sahne$|^zemin_(arka|on)_|^(bk|du)_(arena|afis)$|^bk_(govde|kafa|ust|on|yum|el|kalca)|^itt_savas$|^gorunum_kale$|^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^avlu_(arka|on|dir)(_[a-z]+)?$|^kale_dik(_[a-z]+)*$|^kale_yan(_[a-z]+)*$|^gecis_|^kaide(_[a-z]+)?$|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
+var AGIR = /^son_sahne$|^zemin_(arka|on)_|^(bk|du)_(arena|afis)$|^bk_(govde|kafa|ust|on|yum|el|kalca)|^itt_savas$|^gorunum_kale$|^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^avlu_(arka|on|dir)(_[a-z]+)?$|^kale_dik(_[a-z]+)*$|^kale_yan(_[a-z]+)*$|^gecis_|^kaide(_[a-z]+)?$|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^kz_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
 // N89: arayüz efekt sayfaları (yalnız gerektiği anda iner)
 et.efx_kazanim_parilti = { url: "assets/efx_kazanim_parilti.webp", frameWidth: 384, frameHeight: 216, frames: 16, sure: 900 };
 et.efx_muhur_basma = { url: "assets/efx_muhur_basma.webp", frameWidth: 256, frameHeight: 256, frames: 24, sure: 1100 };
@@ -12530,7 +12555,7 @@ function bolumSayfalari(e, t) {
   // kışla askerleri ve Aldric'in şövalyeleri (küçük sayfalar, her bölümde)
   i.push(...Object.keys(et).filter((r) => /^(asker|sovalye)(_milis|_agir_piyade|_berserker)?_(bekle|yuru|saldiri|olum)$/.test(r)));
   // zafer ekranındaki canlı kahraman pozu (savaşta önceden yüklenir; sonuç ekranında beklemesin)
-  if (ZAFER_CANLI.includes(t)) i.push("kh_zafer_" + t);
+  i.push(...ZAFER_PARCA(t));
   i.push("efx_kule_duman");
   let tb = tabloBul(e);
   if (tb) {
@@ -24807,6 +24832,8 @@ class Ss {
     }
   }
 }
+// yandan yürüyüşte bir döngünün yolda aldığı mesafe: ayak yere basarken kaymaz
+var YAN_ADIM = { aldric: 83 };
 var hi = 130,
   Ts = 0.86, // kahraman boyu (14 Ara: biraz küçüldü)
   ui = 0.6,
@@ -25100,7 +25127,7 @@ class Ms {
       if (this.walkAnim) {
         this.oneShot = null;
         let d = this.walkKeyFor(i, r);
-        (this.setAnim(d), (this.walkPhase += l / (this.ky ? (d === this.walkAnim ? this.ky.adim.yan : this.ky.adim.dik) : hi)), Se(this.img, d, this.walkPhase));
+        (this.setAnim(d), (this.walkPhase += l / (this.ky ? (d === this.walkAnim ? this.ky.adim.yan : this.ky.adim.dik) : (d === this.walkAnim && YAN_ADIM[this.def.id]) || hi)), Se(this.img, d, this.walkPhase));
       } else {
         let once = Math.sin(this.bobT);
         ((this.bobT += (l / 46) * Math.PI), (this.img.y = -Math.abs(Math.sin(this.bobT)) * 9), (this.img.angle = Math.sin(this.bobT) * 4.5));
@@ -31313,28 +31340,24 @@ class Os extends Phaser.Scene {
     // geniş ekranda panelin yanları boş kalmasın: solda kahraman tam boy, sağda büyük sancak
     let yan = O / 2 - 560 * k;
     if (yan < 150) return !1;
-    let kh = "kh_tam_" + (this.b.heroId ?? P().hero),
-      // 30 Ara: eski zafer canlandırmaları kesilmiş kol/kılıç kırıntısı taşıyordu; yeni çizimle gelen kahraman ZAFER_CANLI listesine eklenir
-      zk = ZAFER_CANLI.includes(this.b.heroId ?? P().hero) ? "kh_zafer_" + (this.b.heroId ?? P().hero) : "",
+    let hid = this.b.heroId ?? P().hero,
+      kh = "kh_tam_" + hid,
       H = Math.min(w * 0.86, (yan + 120) * 1.65),
+      x1 = O / 2 - 560 * k - yan * 0.42,
       koy = () => {
-        if (!this.scene.isActive() || !this.textures.exists(kh)) return;
-        // zaferde canlı poz (kılıç kalkar, kuzgun konar...), yenilgide soluk durağan resim
-        let canli = zafer && zk in et && this.textures.exists(zk) && this.textures.get(zk).frameTotal > 2,
-          Hk = canli ? H * 0.82 : H,
-          im = canli ? this.add.sprite(O / 2 - 560 * k - yan * 0.37, w - 6, zk, 0).setOrigin(et[zk].originX, et[zk].originY).setDepth(1.5) : this.add.image(O / 2 - 560 * k - yan * 0.42, w - 6, kh).setOrigin(0.5, 1).setDepth(1.5);
-        (im.setScale(Hk / (canli ? et[zk].bodyHeight : im.height)), zafer || im.setTint(8421504).setAlpha(0.85));
-        if (canli) {
-          let d = { f: 0 };
-          this.tweens.add({ targets: d, f: et[zk].frames - 0.001, duration: 4000, repeat: -1, onUpdate: () => im.active && im.setFrame(Math.floor(d.f)) });
-        }
-        // canlı pozda kılıç karenin sol kenarına kadar uzanır: ucu ekrandan taşmayacak kadar içeride dur
-        if (canli) im.x = Math.max(im.x, (et[zk].originX * et[zk].frameWidth - 10) * im.scaleX - Be + 8);
+        if (!this.scene.isActive()) return;
+        let im;
+        if (zafer) {
+          // silahını kaldıran canlı duruş; kalkan silahın ucu ekranın üstüne, kendisi sol kenara taşmaz
+          let K = ZAFER_KUKLA[hid],
+            ol = Math.min(H / 1460, (w - 30) / K.boy);
+          im = zaferKuklasi(this, hid, ol).setPosition(Math.max(x1, K.sol * ol - Be + 10), w - 6).setDepth(1.5);
+        } else im = this.add.image(x1, w - 6, kh).setOrigin(0.5, 1).setDepth(1.5).setScale(1).setTint(8421504);
+        zafer || im.setScale(H / im.height);
         let x0 = im.x;
         (im.setX(x0 - 80).setAlpha(0), this.tweens.add({ targets: im, x: x0, alpha: zafer ? 1 : 0.85, duration: 700, delay: 300, ease: "Cubic.Out" }));
-        if (zafer && !canli) this.tweens.add({ targets: im, scaleY: im.scaleY * 1.008, duration: 1800, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
       };
-    let iste = [kh, ...(zafer && zk in et ? [zk] : [])].filter((q) => !this.textures.exists(q));
+    let iste = (zafer ? ZAFER_PARCA(hid) : [kh]).filter((q) => !this.textures.exists(q));
     iste.length ? sayfaIste(this, iste, koy) : koy();
     let sk = zafer ? "z_zafer_sancagi" : "z_yenilgi_sancagi",
       ra = this.sonRapor;
@@ -32213,7 +32236,47 @@ function reklamIzle(e, yer) {
   });
 }
 // ödül metnindeki sayının tamamı: "45,2K", "45.2K", "1.234" (yalnız \d+ virgülden sonrasını ada bırakıyordu)
-var ZAFER_CANLI = [];
+// Zafer duruşu: kolsuz gövde + üst kol + ön kol + silah (30 Ara çizimleri). Sayılar 1536'lık çizimin birimiyle, ayak ortası sıfır
+// (araclar/kukla/zafer.py üretir). omuz: eklem yeri · ust/on: [eklem x, eklem y, kemik boyu, çizimdeki açı] · bas/son: [üst kol, ön kol, silah] açıları
+// boy: silahın ucuna kadar yükseklik · sol: ayak ortasından sola taşma
+var ZAFER_KUKLA = {
+  aldric: { omuz: [-156, -1073], ust: [0.664, 0.2805, 209, 120.7], on: [0.1565, 0.5115, 216, 0], silah: [0.4957, 0.1204], bas: [140, 20, 160], son: [222, -92, 176], boy: 2253, sol: 439 },
+  sarya: { omuz: [158, -1068], ust: [0.5, 0.2552, 192, 69.9], on: [0.1416, 0.4874, 242, 0], silah: [0.6762, 0.4773], bas: [60, 20, 0], son: [-38, -78, 8], boy: 2119, sol: 396 },
+  velmora: { omuz: [-183, -1058], ust: [0.5122, 0.2432, 220, 89.2], on: [0.1441, 0.44, 257, -2.2], silah: [0.5, 0.3581], bas: [140, 215, 0], son: [205, 255, -4], boy: 1920, sol: 620 },
+  thorgar: { omuz: [-312, -1043], ust: [0.4124, 0.2842, 236, 68.9], on: [0.1859, 0.4439, 275, 0], silah: [0.3678, 0.6788], bas: [130, 215, -30], son: [215, 278, -8], boy: 2132, sol: 707 },
+};
+var ZAFER_PARCA = (h) => (ZAFER_KUKLA[h] ? ["govde", "ust", "on", "silah"].map((q) => "kz_" + h + "_" + q) : []);
+// silahını kaldırıp zaferi selamlar, sonra nefes alarak durur
+function zaferKuklasi(sc, h, olcek) {
+  let K = ZAFER_KUKLA[h],
+    c = sc.add.container(0, 0),
+    q = (ad, ox, oy) => sc.add.image(0, 0, "kz_" + h + "_" + ad).setOrigin(ox, oy).setScale(olcek / 0.62),
+    sl = q("silah", ...K.silah),
+    ust = q("ust", K.ust[0], K.ust[1]),
+    on = q("on", K.on[0], K.on[1]),
+    gv = q("govde", 0.5, 1);
+  c.add([sl, ust, on, gv]);
+  let R = Math.PI / 180,
+    d = { k: 0, t: 0 },
+    diz = () => {
+      if (!c.active) return;
+      let n = Math.sin(d.t),
+        [ua, fa, wa] = K.bas.map((b, i) => b + (K.son[i] - b) * d.k),
+        nf = 1 + 0.005 * n,
+        ox = K.omuz[0] * olcek,
+        oy = K.omuz[1] * olcek * nf;
+      ((ua += 1.4 * n * d.k), (fa += 2 * Math.sin(d.t - 0.5) * d.k), (wa += 1.6 * Math.sin(d.t - 0.9) * d.k));
+      let ex = ox + K.ust[2] * olcek * Math.cos(ua * R),
+        ey = oy + K.ust[2] * olcek * Math.sin(ua * R),
+        fx = ex + K.on[2] * olcek * Math.cos(fa * R),
+        fy = ey + K.on[2] * olcek * Math.sin(fa * R);
+      (gv.setScale(olcek / 0.62, (olcek / 0.62) * nf), ust.setPosition(ox, oy).setAngle(ua - K.ust[3]), on.setPosition(ex, ey).setAngle(fa - K.on[3]), sl.setPosition(fx, fy).setAngle(wa));
+    };
+  (diz(),
+    sc.tweens.add({ targets: d, k: 1, duration: 950, delay: 750, ease: "Back.Out", easeParams: [1.3] }),
+    sc.tweens.add({ targets: d, t: Math.PI * 2, duration: 3600, repeat: -1, onUpdate: diz }));
+  return c;
+}
 var ODUL_SAYI = /\d+(?:[.,]\d+)*(?:\s?[KMB](?!\p{L}))?/u;
 function yi(e) {
   if (e.tas) return ["tas_" + e.tas, m("odul.tas")];

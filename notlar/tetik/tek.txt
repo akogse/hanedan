@@ -1,3 +1,2 @@
-coz
-zorluk 199,24
-# 30 Ara 0850
+gerileme 10
+# 30 Ara 0935
