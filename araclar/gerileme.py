@@ -299,6 +299,14 @@ def _():
     bek = oku('kaynak/sablon.html').replace('/*OYUN_KODU*/', re.sub(r'"((?:assets|ses|canli|acilis)/[^"?]+)"', izli, kod))
     return [] if bek == oku('index.html') else ['index.html kaynakla uyuşmuyor: python kaynak/derle.py']
 
+@kontrol('paket_kullanilan', 'Mağaza paketinde savaş haritasının dosyası eksik kalır (araclar/paket_kullanilan.json eski)')
+def _():
+    kul = set(json.loads(oku('araclar/paket_kullanilan.json'))['dosyalar']); k = oku('kaynak/oyun.js')
+    yol_ = dict(re.findall(r'\b(tablo_\w+): "(assets/[^"]+)"', k))
+    i = k.index('var TABLO = {') if 'var TABLO = {' in k else 0
+    ist = set(re.findall(r'img: "(tablo_\w+)"', k[i:]))
+    return ['pakette yok: ' + yol_[a] for a in sorted(ist) if a in yol_ and yol_[a] not in kul]
+
 @kontrol('eksik_dosya', 'Koddaki görsel/ses yolu dosyasız (eksik doku, sessiz an)')
 def _():
     yollar = set(re.findall(r'"((?:assets|ses|canli|acilis)/[^"?{}]+\.\w+)"', oyun()))

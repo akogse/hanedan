@@ -18,6 +18,32 @@ for (const a of al) {
   const k = path.join(kok, a);
   if (fs.existsSync(k)) fs.cpSync(k, path.join(hedef, a), { recursive: true });
 }
+// Paket yalnız oyunun açtığı dosyaları taşır: sıkıştırılmış eşi olan görselin webp aslı, eski harita/tablo sürümleri ve mp4 eşi olan webm çıkarılır.
+{
+  const kod = fs.readFileSync(path.join(kok, "index.html"), "utf8"),
+    sablon = fs.readFileSync(path.join(kok, "kaynak", "sablon.html"), "utf8"),
+    kul = new Set(JSON.parse(fs.readFileSync(path.join(__dirname, "paket_kullanilan.json"), "utf8")).dosyalar),
+    var_ = (f) => fs.existsSync(path.join(hedef, f)),
+    ktx = new Set(),
+    // kareli efektler ve pikseli okunan görseller webp'den açılır (sıkıştırılmış yol yalnız tek görseller ve anim_ sayfaları içindir)
+    WEBP_ISTEYEN = /\/(efx_|mermi_|vurus_|rakamlar_|harf)/;
+  for (const ad of ["var KTX = {", "var KTXT = {"]) {
+    const i = kod.indexOf(ad), parca = kod.slice(i, kod.indexOf("};", i));
+    if (i < 0) throw new Error(ad + " bulunamadı");
+    for (const m of parca.matchAll(/"(assets\/[^"?]+\.webp)[^"]*":\[?"(assets\/ktx\/[^"?]+)/g)) if (var_(m[2]) && !sablon.includes(m[1]) && !WEBP_ISTEYEN.test(m[1])) ktx.add(m[1]);
+  }
+  let n = 0, bayt = 0;
+  const gez = (d) => {
+    for (const f of fs.readdirSync(path.join(hedef, d))) {
+      const y = d + "/" + f, t = path.join(hedef, y);
+      if (fs.statSync(t).isDirectory()) { gez(y); continue; }
+      const cik = ktx.has(y) || (/^assets\/(k\/|kl\/)?(tablo_|harita_stage)/.test(y) && !/_kucuk\.webp$/.test(y) && !kul.has(y)) || (/\.webm$/.test(y) && var_(y.replace(/webm$/, "mp4"))) || (/^canli\/(tablo_|harita_)/.test(y) && !kul.has(y));
+      if (cik) { bayt += fs.statSync(t).size; n++; fs.rmSync(t); }
+    }
+  };
+  ["assets", "canli", "acilis"].forEach(gez);
+  console.log("paketten çıkan:", n, "dosya,", Math.round(bayt / 1048576), "MB");
+}
 // N113: hata raporlama DSN'si ve sürüm etiketi derleme ortamından gelir (kodda ve depoda yok). SENTRY_DSN boşsa raporlama kapalıdır.
 {
   const f = path.join(hedef, "index.html"), g = (x) => JSON.stringify(String(process.env[x] || ""));

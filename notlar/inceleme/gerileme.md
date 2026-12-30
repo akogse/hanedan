@@ -88,6 +88,7 @@ Statik kontrollerin çoğu düzeltmenin kod imzasını arar: düzeltme kaybolurs
 | `siyah_acilis` | N69: uygulamada açılış zemini siyah | kaynak/dosya üzerinde statik |
 | `derleme_guncel` | Birleştirmede index.html eski kalır: kaynaktaki düzeltme oyuna gitmez | kaynak/dosya üzerinde statik |
 | `eksik_dosya` | Koddaki görsel/ses yolu dosyasız (eksik doku, sessiz an) | kaynak/dosya üzerinde statik |
+| `paket_kullanilan` | Mağaza paketinde savaş haritasının dosyası eksik kalır | kaynak/dosya üzerinde statik |
 | `ses_kahraman` | N106/N108: kahraman yetenek sesleri ve İngilizce replikler eksikti | kaynak/dosya üzerinde statik |
 | `ses_lisansli` | T29: ticari kaydı olmayan ses dosyası | kaynak/dosya üzerinde statik |
 | `efekt_sayfalari` | N128: efekt sayfası eski/küçük kalırsa kareler kayar | kaynak/dosya üzerinde statik |
@@ -156,13 +157,13 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `emoji_kodda_yok` | N97/P1: sözlük dışında, koddaki bir metinde emoji/özel simge | statik (N131 kural kontrolü) |
 | `ses_cagri_dosyali` | N106: kodda çağrılan sesin dosyası yok (sessiz an) | statik (N131 kural kontrolü) |
 | `metin_mantik` | N127/T26: ekrandaki sayı/vaat koddaki değerle tutmuyor (araclar/metin_mantik.py, node ister) | statik (N131 kural kontrolü) |
-| `tablolar_gecerli` | A1: yazı rolleri / süsleme / malzeme / hareket / terim tabloları şemaya ya da birbirine uymuyor (araclar/tablolar.py) | statik |
+| `tablolar_gecerli` | A1: yazı rolleri / süsleme / malzeme / hareket / terim tabloları şemaya ya da birbirine uymuyor (araclar/tablolar.py) | kaynak/dosya üzerinde statik |
 | `envanter_eksilmez` | Kural 1/4a: eski sürümde olan efekt, görsel ya da ses yenisinde yok | statik (N131 kural kontrolü) |
 | `zemin_kucultme_sinirli` | N152-4: kule/yuva zemini komşuya değmesin diye %15'ten fazla küçültülmez; çakışma yuva aralığıyla çözülür | statik (N152) |
 | `denge_zor_kilidi` | Dokunulmayacaklar: bölüm zorluk (zor) değerleri değişti | statik (N131 kural kontrolü) |
 | `kayit_anahtari` | Dokunulmayacaklar: kayıt anahtarı/biçimi değişirse eski ilerleme kaybolur | statik (N131 kural kontrolü) |
 | `cam_kapsami` | N122: cam parşömen/kurdele/madalyon/mühür gibi malzemeye uygulanmış | statik (N131 kural kontrolü) |
-| `gecis_reklami_yok` | N141: geçiş reklamı kodu/birimi geri gelmemeli | statik |
+| `gecis_reklami_yok` | N141: geçiş reklamı kodu/birimi geri gelmemeli | kaynak/dosya üzerinde statik |
 | `habercisiz_testleri` | N141: sahipken anında ödül, sandıkta günlük sınır | birim testi |
 | `reklam_izin_sirasi` | N58: önce AB onay formu, sonra iOS izleme izni; reddedilirse kişiselleştirilmemiş | statik (N131 kural kontrolü) |
 | `puan_penceresi` | N62: puanlama en çok 3 kez, 30 gün arayla, ilk oturumda değil | statik (N131 kural kontrolü) |
@@ -181,98 +182,98 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `gecit_cozunurluk` | N130-C: geçit görüntüsü cihaz çözünürlüğünde değil | statik (N131 kural kontrolü) |
 | `test_uc_hata` | N53: test pageerror yanında oyunun HATA panelini de saymalı | statik (N131 kural kontrolü) |
 | `bagimsiz_goz_sarti` | N131/N132: kalibrasyonsuz ve bağımsız rapor olmadan "GEÇİT TEMİZ" yazılmış | statik (N131 kural kontrolü) |
-| `brf_tam_boy` | Brifing küçültülüyordu (0,92) | statik |
-| `brf_komutan_ad_arasi` | Komutan adları bitişik | statik |
-| `halka_menu_hud` | Kule menüsü HUD altında, düz bağlantı çizgisi | statik |
-| `harita_disi_dikissiz` | Harita dışı karartmasında dikiş şeritleri; N177: tablo kamerasında aynalı/gradyan dolgu geri gelmemeli | statik |
-| `duz_ara_zemin` (N183) | Savaş haritasında geçici düz kenar-renk ara zemini oyuncuya gider; karşı ölçü: tablo/alan verisinden setupCamera'nın aynasıyla 4 ekran sınıfında yan şerit hesabı (`harita_genislet.py --durum`); BEKLEYEN 'B bekleniyor'; `--dagitim` / `HK_DAGITIM=1` ve `www_hazirla.js` kapısı KIRMIZI; hesap oyun içi ölçümle (zoom_olcum.py) doğrulandı, 21:9 yalnız uyarı | statik |
-| `ara_zemin_durumu_guncel` (N183) | `araclar/ara_zemin_durumu.json` (mağaza paketi kapısı) eski kalırsa kapı yanlış geçer; karşı ölçü: dosya == hesap | statik |
-| `harita_genislet_sentetik` (N183) | Birleştirme betiği orta alanı bozar ya da dikiş bırakır; karşı ölçü: sentetik orijinal+yeni görselle orta alan piksel piksel aynı, dikiş basamağı < 2/255; gerçek model çıktısı ve göz: 11c görselleri gelince | statik |
-| `titresim_anahtari_kodda` (N177) | Titreşim anahtarı: We() kapalıyken çıkmazsa ya da düğme kaydetmezse kapatma çalışmaz; karşı ölçü: kod imzaları (Ayarlar düğmesi etiketi `settings.haptik`); gerçek titreşim cihaz | statik |
-| `tarayici_hissi_css` (N177) | Sablondan overscroll/touch-callout/user-drag/tap-highlight/user-select/touch-action/user-scalable/gesturestart/contextmenu biri düşerse oyun tarayıcı gibi hissettirir; karşı ölçü: kaynak imzası | statik |
+| `brf_tam_boy` | Brifing küçültülüyordu (0,92) | kaynak/dosya üzerinde statik |
+| `brf_komutan_ad_arasi` | Komutan adları bitişik | kaynak/dosya üzerinde statik |
+| `halka_menu_hud` | Kule menüsü HUD altında, düz bağlantı çizgisi | kaynak/dosya üzerinde statik |
+| `harita_disi_dikissiz` | Harita dışı karartmasında dikiş şeritleri; N177: tablo kamerasında aynalı/gradyan dolgu geri gelmemeli | kaynak/dosya üzerinde statik |
+| `duz_ara_zemin` (N183) | Savaş haritasında geçici düz kenar-renk ara zemini oyuncuya gider; karşı ölçü: tablo/alan verisinden setupCamera'nın aynasıyla 4 ekran sınıfında yan şerit hesabı (`harita_genislet.py --durum`); BEKLEYEN 'B bekleniyor'; `--dagitim` / `HK_DAGITIM=1` ve `www_hazirla.js` kapısı KIRMIZI; hesap oyun içi ölçümle (zoom_olcum.py) doğrulandı, 21:9 yalnız uyarı | kaynak/dosya üzerinde statik |
+| `ara_zemin_durumu_guncel` (N183) | `araclar/ara_zemin_durumu.json` (mağaza paketi kapısı) eski kalırsa kapı yanlış geçer; karşı ölçü: dosya == hesap | kaynak/dosya üzerinde statik |
+| `harita_genislet_sentetik` (N183) | Birleştirme betiği orta alanı bozar ya da dikiş bırakır; karşı ölçü: sentetik orijinal+yeni görselle orta alan piksel piksel aynı, dikiş basamağı < 2/255; gerçek model çıktısı ve göz: 11c görselleri gelince | kaynak/dosya üzerinde statik |
+| `titresim_anahtari_kodda` (N177) | Titreşim anahtarı: We() kapalıyken çıkmazsa ya da düğme kaydetmezse kapatma çalışmaz; karşı ölçü: kod imzaları (Ayarlar düğmesi etiketi `settings.haptik`); gerçek titreşim cihaz | kaynak/dosya üzerinde statik |
+| `tarayici_hissi_css` (N177) | Sablondan overscroll/touch-callout/user-drag/tap-highlight/user-select/touch-action/user-scalable/gesturestart/contextmenu biri düşerse oyun tarayıcı gibi hissettirir; karşı ölçü: kaynak imzası | kaynak/dosya üzerinde statik |
 | `t_tarayici_hissi` (N177) | Aynı maddelerin computed style + contextmenu olayı ölçümü; iOS Safari'nin gerçek jest davranışı ve lastik kayma cihazda doğrulanır | davranış (tarayıcı) |
-| `zoom_uclari_kod` (N177) | Pinch sınırları: en uzak = `kaplaZoom` (harita ekranı doldurur), en yakın = doku 1:1 (`maxZoom = max(z0, bire)`), yakın uçta lastik + geri oturma, ara zemin düz renk; karşı ölçü: kod imzaları | statik |
+| `zoom_uclari_kod` (N177) | Pinch sınırları: en uzak = `kaplaZoom` (harita ekranı doldurur), en yakın = doku 1:1 (`maxZoom = max(z0, bire)`), yakın uçta lastik + geri oturma, ara zemin düz renk; karşı ölçü: kod imzaları | kaynak/dosya üzerinde statik |
 | `t_zoom_uclari` (N177) | En uzakta harita dışı piksel > 0 ve ara zemin yok; kapla sınırında dış şerit; en yakın ölçek > doku 1:1; karşı ölçü: headless Chrome 932x430@3, bölüm 1/14/28 (`araclar/zoom_olcum.py` OLC); diğer ekran oranları ve KTX2 cihaz dokusu: `zoom_olcum.py` elle / cihaz | davranış (tarayıcı) |
-| `bilgi_karti_kapat` | Bilgi kartında kapatma yok | statik |
-| `kd_son_sans` | §12: "son şans" baskısı | statik |
-| `kd_cift_birim` | §12: çift para birimi | statik |
-| `kd_sans_kutusu` | §12: şans kutusu | statik |
-| `kd_sahte_sayim` | §12: sahte geri sayım | statik |
-| `kd_sezon_testleri` | §12: gerçek sayaç, şanssız ödül (birim testi) | statik |
-| `kd_sezon_kapali` | N138: sezon mantığı oyuncuya kapalı | statik |
+| `bilgi_karti_kapat` | Bilgi kartında kapatma yok | kaynak/dosya üzerinde statik |
+| `kd_son_sans` | §12: "son şans" baskısı | kaynak/dosya üzerinde statik |
+| `kd_cift_birim` | §12: çift para birimi | kaynak/dosya üzerinde statik |
+| `kd_sans_kutusu` | §12: şans kutusu | kaynak/dosya üzerinde statik |
+| `kd_sahte_sayim` | §12: sahte geri sayım | kaynak/dosya üzerinde statik |
+| `kd_sezon_testleri` | §12: gerçek sayaç, şanssız ödül (birim testi) | kaynak/dosya üzerinde statik |
+| `kd_sezon_kapali` | N138: sezon mantığı oyuncuya kapalı | kaynak/dosya üzerinde statik |
 | `gelir_kurallari` | N142: teklif süresi/tek gösterim, son direniş sıralama modlarında kapalı, uzak ayar ağsız | `node --test araclar/gelir_testi.js` |
 | `kozmetik_kurallari` | N143: kozmetik sahipliği, güç yalnız seferde ve en çok %8, oyuncuya kapalı | `node --test araclar/kozmetik_testi.js` |
 | `t_kozmetik_guc` | N143: rekabette kozmetikli/kozmetiksiz aynı tohumla birebir aynı; seferde artış %8 içinde | tarayıcı |
 | `hanedan_rutbesi` | N142-8: rütbe yalnız statü, güç vermez, oyuncuya kapalı | `node --test araclar/rutbe_testi.js` |
 | `yorum_nobeti` | N142-7: şikâyet başlığı sayımı ve artış uyarısı | `python araclar/yorum_testi.py` |
 | `yazilmis_rakip` | N140: oyuncu geçmişine bağlı düşman (ezeli/kin) geri gelmesin | birim testi |
-| `kd_sezon_adi` | N140: sezon kartı adı Sefer Sancağı | statik |
-| `t2_zafer_cozunurluk` | Zafer figürü video çözünürlüğünün yarısında kesilmişti (bulanık) | statik |
-| `t2_onerilen_portre` | ÖNERİLEN etiketli portre soluk kalıyordu | statik |
-| `t2_canta_yuva` | Çanta yuvaları düz kod kutusuydu | statik |
-| `t2_ondalik` | Atış süresi noktalı yazılıyordu; halka bilgisi ile kart farklı birimdeydi | statik |
-| `t2_kule_adi` | Kule adı haritada çıplak ve iki kez yazılıyordu | statik |
-| `t2_bilgi_onizleme` | Bilgi kartının altından dalga simgeleri sızıyordu | statik |
-| `t2_sutun` | Günün Savaşı plakası sağ kenara dayanıyordu | statik |
-| `t2_brifing` | Zorluk madalyonları ve dalga plakası sıkışık/okunmuyordu | statik |
-| `t2_kahraman` | Çanta düğmesi çerçeveye biniyor, seçili olmayanlar kilitli gibi karanlıktı | statik |
-| `t2_kartlar` | Etkinlik/mağaza kartları düz kod dikdörtgeniydi | statik |
-| `t2_emanet_plaka` | Kilitli emanet kartının alt plakası boştu | statik |
-| `t2_yeni_dusman` | Başlık ve ad farklı taban çizgisindeydi | statik |
-| `t2_zafer_bosluk` | Deneyim çubuğu SONRAKİ tacına değiyordu | statik |
-| `t2_kitap` | Kitap ekranının yanlarında yarım harita görünüyordu | statik |
-| `t2_dalga_sayac` | Dalga sayacı plakasızdı | statik |
-| `t2_anahtar_artik` | Aç/kapa anahtarının yanında kesim artığı (eski KTX2 geri dönmesin) | statik |
-| `t2_sutun_nabiz` | Sağ sütun nabzı alt çubuğa biniyordu | statik |
-| `t2_sutun_nabiz_eski` | Sağ sütun nabzı mutlak ölçekle büyüyor | statik |
-| `t2_bulut_dikisi` | Kenar bulut şeridinde dikdörtgen yamalar (dikiş) | statik |
-| `t2_dalga_dugmesi` | Geri sayımlı dalga düğmesi ekrandan taşıyordu, birim "Sn" | statik |
-| `t2_konusma_oku` | Konuşma devam oku çerçevenin iç kenarına biniyordu | statik |
-| `t2_baslik_tac` | Madalyon taçları brifing başlığına biniyordu | statik |
-| `t2_elmas_boslugu` | Elmas sayısı Takviyeler plakasına yapışıktı | statik |
-| `t2_yildiz_yuva` | Kazanılan yıldız boş yuvadan ayırt edilmiyordu | statik |
-| `t2_soluk_yazi` | Boş rün yuvası ve kademe yazısı soluktu | statik |
-| `t2_ayricalik_karti` | Ayrıcalık kartında başlık ve görsel çerçeve pervazına biniyordu | statik |
-| `t2_gecit_ortu` | Geçitte örtü açık kalıyordu | statik |
-| `t3b_krem_govde` | Krem gövde yazısı altın sanılıyordu | statik |
-| `t3b_cok_satir_duz` | Paragrafa renk gradyanı biniyordu | statik |
-| `t3b_dugme_kontur` | Düğme etiketinde tek tip kalın kontur | statik |
-| `t3b_dugme_orta` | Küçük düğmede yazı altta | statik |
-| `t3b_dalga_onizleme` | Dalga önizleme kart altından taşıyordu | statik |
-| `t3b_boru_yeri` | Boru yapıların üstüne biniyordu | statik |
-| `t3b_boru_perde` | Boru karartmanın üstünde kalıyordu | statik |
-| `t3b_kodla_bayrak` | Kodla çizilmiş giriş bayrağı | statik |
-| `t3b_kodla_iz` | Kodla çizilmiş menü izi | statik |
-| `t3b_bilgi_menzil` | Seçili yapı vurgulanmıyordu | statik |
-| `t3b_kur_fiyat` | Onayda fiyat kayboluyordu | statik |
-| `t3b_mini_plaka` | Mini oyun yazıları plakasız, yönergesiz | statik |
-| `t3b_yildiz_nedeni` | Boş yıldız yuvasının nedeni yazmıyordu | statik |
-| `t3b_zirh_onerisi` | Zırh önerisinde Balista yoktu | statik |
-| `t3_rozet_kilit` | Açık bölüm rozetlerinde rakamın üstünde asma kilit vardı | statik |
-| `t3_bulut_gizlenmez` | Pencere açılınca kenar bulutları gizlenip harita katmanları dikdörtgen dikiş olarak açılıyordu | statik |
-| `t3_pencere_golgesi` | Pencere altında/sağında düz karartma dikdörtgeni taşıyordu | statik |
-| `t3_magaza_sekme` | Mağazada seçili sekme ayırt edilmiyordu | statik |
-| `t3_konusma_ok` | Konuşma devam oku metnin son harflerine biniyordu | statik |
-| `t3_takvim_al` | Giriş ödülünde "Al" pasif gri düğmeydi | statik |
-| `t3_ayarlar_duzen` | Ayarlar düğme süsleri birbirine ve pencereye biniyordu | statik |
-| `t3_etkinlik_dugme` | "Başla/Oyna" düğmeleri kart çerçevesine biniyordu | statik |
-| `t3_canta_muhur` | Çantada "yeni" mührü boş kırmızı daireydi | statik |
-| `t3_guc_ayrac` | Seçili unvan plakası üstündeki ayıracı kesiyordu | statik |
-| `t3_run_sec_bilgi` | Rün seçiminde rakamın anlamı ve etki yazmıyordu | statik |
-| `t3_brifing_soz` | Komutan sözünde "·" satır başında kalıyor, italik tırnak kesiliyordu | statik |
-| `t3_onerilen_plaka` | "ÖNERİLEN" alttaki seçili kahraman adıyla karışıyordu | statik |
-| `t3_kus_lekesi` | Haritadaki kuş sürüsü mor haleli leke gibi duruyordu | statik |
-| `t3_demirci_unvan` | Thorgar kartında öteki kahramanlar gibi "ustası" yoktu | statik |
-| `sahte_profil_yasagi` | N144: gerçek oyuncu gibi görünen sahte sıralama / lig / ittifak kaydı | statik |
+| `kd_sezon_adi` | N140: sezon kartı adı Sefer Sancağı | kaynak/dosya üzerinde statik |
+| `t2_zafer_cozunurluk` | Zafer figürü video çözünürlüğünün yarısında kesilmişti (bulanık) | kaynak/dosya üzerinde statik |
+| `t2_onerilen_portre` | ÖNERİLEN etiketli portre soluk kalıyordu | kaynak/dosya üzerinde statik |
+| `t2_canta_yuva` | Çanta yuvaları düz kod kutusuydu | kaynak/dosya üzerinde statik |
+| `t2_ondalik` | Atış süresi noktalı yazılıyordu; halka bilgisi ile kart farklı birimdeydi | kaynak/dosya üzerinde statik |
+| `t2_kule_adi` | Kule adı haritada çıplak ve iki kez yazılıyordu | kaynak/dosya üzerinde statik |
+| `t2_bilgi_onizleme` | Bilgi kartının altından dalga simgeleri sızıyordu | kaynak/dosya üzerinde statik |
+| `t2_sutun` | Günün Savaşı plakası sağ kenara dayanıyordu | kaynak/dosya üzerinde statik |
+| `t2_brifing` | Zorluk madalyonları ve dalga plakası sıkışık/okunmuyordu | kaynak/dosya üzerinde statik |
+| `t2_kahraman` | Çanta düğmesi çerçeveye biniyor, seçili olmayanlar kilitli gibi karanlıktı | kaynak/dosya üzerinde statik |
+| `t2_kartlar` | Etkinlik/mağaza kartları düz kod dikdörtgeniydi | kaynak/dosya üzerinde statik |
+| `t2_emanet_plaka` | Kilitli emanet kartının alt plakası boştu | kaynak/dosya üzerinde statik |
+| `t2_yeni_dusman` | Başlık ve ad farklı taban çizgisindeydi | kaynak/dosya üzerinde statik |
+| `t2_zafer_bosluk` | Deneyim çubuğu SONRAKİ tacına değiyordu | kaynak/dosya üzerinde statik |
+| `t2_kitap` | Kitap ekranının yanlarında yarım harita görünüyordu | kaynak/dosya üzerinde statik |
+| `t2_dalga_sayac` | Dalga sayacı plakasızdı | kaynak/dosya üzerinde statik |
+| `t2_anahtar_artik` | Aç/kapa anahtarının yanında kesim artığı (eski KTX2 geri dönmesin) | kaynak/dosya üzerinde statik |
+| `t2_sutun_nabiz` | Sağ sütun nabzı alt çubuğa biniyordu | kaynak/dosya üzerinde statik |
+| `t2_sutun_nabiz_eski` | Sağ sütun nabzı mutlak ölçekle büyüyor | kaynak/dosya üzerinde statik |
+| `t2_bulut_dikisi` | Kenar bulut şeridinde dikdörtgen yamalar (dikiş) | kaynak/dosya üzerinde statik |
+| `t2_dalga_dugmesi` | Geri sayımlı dalga düğmesi ekrandan taşıyordu, birim "Sn" | kaynak/dosya üzerinde statik |
+| `t2_konusma_oku` | Konuşma devam oku çerçevenin iç kenarına biniyordu | kaynak/dosya üzerinde statik |
+| `t2_baslik_tac` | Madalyon taçları brifing başlığına biniyordu | kaynak/dosya üzerinde statik |
+| `t2_elmas_boslugu` | Elmas sayısı Takviyeler plakasına yapışıktı | kaynak/dosya üzerinde statik |
+| `t2_yildiz_yuva` | Kazanılan yıldız boş yuvadan ayırt edilmiyordu | kaynak/dosya üzerinde statik |
+| `t2_soluk_yazi` | Boş rün yuvası ve kademe yazısı soluktu | kaynak/dosya üzerinde statik |
+| `t2_ayricalik_karti` | Ayrıcalık kartında başlık ve görsel çerçeve pervazına biniyordu | kaynak/dosya üzerinde statik |
+| `t2_gecit_ortu` | Geçitte örtü açık kalıyordu | kaynak/dosya üzerinde statik |
+| `t3b_krem_govde` | Krem gövde yazısı altın sanılıyordu | kaynak/dosya üzerinde statik |
+| `t3b_cok_satir_duz` | Paragrafa renk gradyanı biniyordu | kaynak/dosya üzerinde statik |
+| `t3b_dugme_kontur` | Düğme etiketinde tek tip kalın kontur | kaynak/dosya üzerinde statik |
+| `t3b_dugme_orta` | Küçük düğmede yazı altta | kaynak/dosya üzerinde statik |
+| `t3b_dalga_onizleme` | Dalga önizleme kart altından taşıyordu | kaynak/dosya üzerinde statik |
+| `t3b_boru_yeri` | Boru yapıların üstüne biniyordu | kaynak/dosya üzerinde statik |
+| `t3b_boru_perde` | Boru karartmanın üstünde kalıyordu | kaynak/dosya üzerinde statik |
+| `t3b_kodla_bayrak` | Kodla çizilmiş giriş bayrağı | kaynak/dosya üzerinde statik |
+| `t3b_kodla_iz` | Kodla çizilmiş menü izi | kaynak/dosya üzerinde statik |
+| `t3b_bilgi_menzil` | Seçili yapı vurgulanmıyordu | kaynak/dosya üzerinde statik |
+| `t3b_kur_fiyat` | Onayda fiyat kayboluyordu | kaynak/dosya üzerinde statik |
+| `t3b_mini_plaka` | Mini oyun yazıları plakasız, yönergesiz | kaynak/dosya üzerinde statik |
+| `t3b_yildiz_nedeni` | Boş yıldız yuvasının nedeni yazmıyordu | kaynak/dosya üzerinde statik |
+| `t3b_zirh_onerisi` | Zırh önerisinde Balista yoktu | kaynak/dosya üzerinde statik |
+| `t3_rozet_kilit` | Açık bölüm rozetlerinde rakamın üstünde asma kilit vardı | kaynak/dosya üzerinde statik |
+| `t3_bulut_gizlenmez` | Pencere açılınca kenar bulutları gizlenip harita katmanları dikdörtgen dikiş olarak açılıyordu | kaynak/dosya üzerinde statik |
+| `t3_pencere_golgesi` | Pencere altında/sağında düz karartma dikdörtgeni taşıyordu | kaynak/dosya üzerinde statik |
+| `t3_magaza_sekme` | Mağazada seçili sekme ayırt edilmiyordu | kaynak/dosya üzerinde statik |
+| `t3_konusma_ok` | Konuşma devam oku metnin son harflerine biniyordu | kaynak/dosya üzerinde statik |
+| `t3_takvim_al` | Giriş ödülünde "Al" pasif gri düğmeydi | kaynak/dosya üzerinde statik |
+| `t3_ayarlar_duzen` | Ayarlar düğme süsleri birbirine ve pencereye biniyordu | kaynak/dosya üzerinde statik |
+| `t3_etkinlik_dugme` | "Başla/Oyna" düğmeleri kart çerçevesine biniyordu | kaynak/dosya üzerinde statik |
+| `t3_canta_muhur` | Çantada "yeni" mührü boş kırmızı daireydi | kaynak/dosya üzerinde statik |
+| `t3_guc_ayrac` | Seçili unvan plakası üstündeki ayıracı kesiyordu | kaynak/dosya üzerinde statik |
+| `t3_run_sec_bilgi` | Rün seçiminde rakamın anlamı ve etki yazmıyordu | kaynak/dosya üzerinde statik |
+| `t3_brifing_soz` | Komutan sözünde "·" satır başında kalıyor, italik tırnak kesiliyordu | kaynak/dosya üzerinde statik |
+| `t3_onerilen_plaka` | "ÖNERİLEN" alttaki seçili kahraman adıyla karışıyordu | kaynak/dosya üzerinde statik |
+| `t3_kus_lekesi` | Haritadaki kuş sürüsü mor haleli leke gibi duruyordu | kaynak/dosya üzerinde statik |
+| `t3_demirci_unvan` | Thorgar kartında öteki kahramanlar gibi "ustası" yoktu | kaynak/dosya üzerinde statik |
+| `sahte_profil_yasagi` | N144: gerçek oyuncu gibi görünen sahte sıralama / lig / ittifak kaydı | kaynak/dosya üzerinde statik |
 | `gorsel_kilidi` (N146a) | Kurt ölümünde figür ~%18 küçülüyor, renk soluyordu | md5 |
 | `gorsel_kilidi` (N146b) | Goblin şefi ölümü yürümeden önden duruşa sıçrıyordu | md5 |
 | `gorsel_kilidi` (N146c) | İskar ölüm sonunda figür %8 büyüyordu, tepede artık noktalar | md5 |
 | `gorsel_kilidi` (N146d) | Gargoyle heykeli tek karede yok oluyordu | md5 |
 | `gorsel_kilidi` (N146e) | Kemik Kralı yeteneği mavi alev kalıntısıyla bitiyordu | md5 |
 | `gorsel_kilidi` (N146f) | Garrik saldırı 9/12: bacak üstünde gri kılıç izi | md5 |
-| `kirp_ktx` | yalniz KTX2 sayfanin kare yerlesimi kaydi silinmis: animasyonlar yanlis dilimlenir (ikinci sopa/pelerin parcasi) | statik |
-| `can_bari_tepede` | Can bari sabit yukseklikteydi: Garrik ve askerlerde kafayi ortuyordu; bar artik figurun cizili boyunun ustunde | statik |
-| `can_bari_sabit_boy` | Ayni kusur: s.y eksi elle yazilmis sayi geri donmesin | statik |
+| `kirp_ktx` | yalniz KTX2 sayfanin kare yerlesimi kaydi silinmis: animasyonlar yanlis dilimlenir (ikinci sopa/pelerin parcasi) | kaynak/dosya üzerinde statik |
+| `can_bari_tepede` | Can bari sabit yukseklikteydi: Garrik ve askerlerde kafayi ortuyordu; bar artik figurun cizili boyunun ustunde | kaynak/dosya üzerinde statik |
+| `can_bari_sabit_boy` | Ayni kusur: s.y eksi elle yazilmis sayi geri donmesin | kaynak/dosya üzerinde statik |
 
 ## ANAYASA kapsam kontrolleri (A0, 22 Ara)
 
@@ -322,30 +323,30 @@ Kaynak: `notlar/inceleme/anayasa_kapsam.md`. Hepsi statik (tarayıcısız). `BEK
 | `a0_mandal_davranisi` | A0: mandal artamaz, azalınca iner; düğme-çerçeve ve plakasız sayı ölçümleri doğru | Sentetik girdiyle `mandal_degerlendir`, `dugme_cerceve`, `plakasiz_sayi` | Gerçek oyunda ölçümün yanlış alarmı: ilk gerçek koşuda `ihlaller.json` kırpığına bakılır |
 | `anayasa_kapsam_dolu` | §0.3: kapsam tablosu eksiksiz | Her madde (S1–S6, G1–G7, H1–H7, Bölüm 4,7–14) satırı var, kontrol sütunu boş değil, adı geçen kontrol/dosya var | Tablo "dolu" ama kontrol zayıf olabilir: zayıflık notu sütunu ve göz turu |
 
-| `panel_golge_dilim` (N164) | Gölge 9 dilim çizgileri ölçüden (L225 R202 T260 B262 / 627 px) kayarsa köşe-kenar dikişi görünür; karşı ölçü: dilim çizgileri kenar profilinin sabit olduğu aralıkta, araclar/paket11a_isle.py ile aynı | statik |
-| `panel_golge_sinirsiz` (N164) | Gölge getBounds'a katılırsa pencereSigdir/tam ekran denetimi tüm pencereleri küçültür/kaydırır; karşı ölçü: gölge nesnesinde getBounds = void 0 | statik |
-| `panel_golge_kod_golgesi` (N164) | us() altına eski kayık siyah dikdörtgen gölge dönerse gölge ikilenir; karşı ölçü: gölge yalnız panelGolge() | statik |
-| `panel_golge_kartsiz` (N164) | Mağaza/ödül kartlarına gölge eklenirse ızgara kirlenir, doku/çizim yükü artar; karşı ölçü: us(..., !1) | statik |
-| `ambiyans_dokunmaz` (N164) | Ambiyans pencere kapanınca yok edilmezse bellek sızar, etkileşimli olursa düğmeleri yutar, ADD dışı karışım pencereyi boyar; karşı ölçü: ADD+alfa 0 başlangıç, closeModal/Hud a() içinde ambiyansBirak, PERF=1 bellek | statik |
-| `ambiyans_etkilesimli` (N164) | Ambiyans videosuna setInteractive eklenirse dokunmayı engeller | statik |
-| `ambiyans_dosyalari` (N164) | canli/amb_*.mp4 ya da assets/ui/panel_golge.webp eksik/yeniden adlanırsa ambiyans/gölge sessizce kaybolur; karşı ölçü: dosya var (döngü ilk-son farkı araclar/paket11a_isle.py'de doğrulanır) | statik |
-| `reklam_demo_magazada_yok` | magaza derlemesinde 'Demo: burada gercek bir reklam oynar' penceresi oyuncuya gorunur (Apple 2.1/2.3) | statik |
-| `ambiyans_webm` (N167-3) | Ambiyans webm/VP9'a dönerse iOS WebView oynatamaz, ekran ambiyanssız kalır; karşı ölçü: tek biçim H.264 mp4, kaynakta amb_*.webm adı yok | statik |
+| `panel_golge_dilim` (N164) | Gölge 9 dilim çizgileri ölçüden (L225 R202 T260 B262 / 627 px) kayarsa köşe-kenar dikişi görünür; karşı ölçü: dilim çizgileri kenar profilinin sabit olduğu aralıkta, araclar/paket11a_isle.py ile aynı | kaynak/dosya üzerinde statik |
+| `panel_golge_sinirsiz` (N164) | Gölge getBounds'a katılırsa pencereSigdir/tam ekran denetimi tüm pencereleri küçültür/kaydırır; karşı ölçü: gölge nesnesinde getBounds = void 0 | kaynak/dosya üzerinde statik |
+| `panel_golge_kod_golgesi` (N164) | us() altına eski kayık siyah dikdörtgen gölge dönerse gölge ikilenir; karşı ölçü: gölge yalnız panelGolge() | kaynak/dosya üzerinde statik |
+| `panel_golge_kartsiz` (N164) | Mağaza/ödül kartlarına gölge eklenirse ızgara kirlenir, doku/çizim yükü artar; karşı ölçü: us(..., !1) | kaynak/dosya üzerinde statik |
+| `ambiyans_dokunmaz` (N164) | Ambiyans pencere kapanınca yok edilmezse bellek sızar, etkileşimli olursa düğmeleri yutar, ADD dışı karışım pencereyi boyar; karşı ölçü: ADD+alfa 0 başlangıç, closeModal/Hud a() içinde ambiyansBirak, PERF=1 bellek | kaynak/dosya üzerinde statik |
+| `ambiyans_etkilesimli` (N164) | Ambiyans videosuna setInteractive eklenirse dokunmayı engeller | kaynak/dosya üzerinde statik |
+| `ambiyans_dosyalari` (N164) | canli/amb_*.mp4 ya da assets/ui/panel_golge.webp eksik/yeniden adlanırsa ambiyans/gölge sessizce kaybolur; karşı ölçü: dosya var (döngü ilk-son farkı araclar/paket11a_isle.py'de doğrulanır) | kaynak/dosya üzerinde statik |
+| `reklam_demo_magazada_yok` | magaza derlemesinde 'Demo: burada gercek bir reklam oynar' penceresi oyuncuya gorunur (Apple 2.1/2.3) | kaynak/dosya üzerinde statik |
+| `ambiyans_webm` (N167-3) | Ambiyans webm/VP9'a dönerse iOS WebView oynatamaz, ekran ambiyanssız kalır; karşı ölçü: tek biçim H.264 mp4, kaynakta amb_*.webm adı yok | kaynak/dosya üzerinde statik |
 
 | `g1_yeni_oyuncu_dogrudan_savasa` (N171 Kol D) | G1: yeni oyuncu ilk savaştan önce kimlik/ad/kahraman ekranı görürse ilk 10 dk uzar; karşı ölçü: `acilisHedef()` kimlik yok + 1. bölüm kazanılmamış = Battle(1) | statik; davranış: `t_g1_ilk_savas_oncesi` |
-| `g1_secim_zaferden_sonra` (N171 Kol D) | Harita seçimi atlarsa yeni oyuncu kahramanını/adını hiç seçemez; karşı ölçü: `Map.create` başında `ilkSecimBekler()` ise Intro'ya yönlendirir | statik |
-| `g1_kimlik_sonda_yazilir` (N171 Kol D) | Kimlik adım 1'de yazılırsa yarım kalan seçim (uygulama kapanır) kalıcı atlanır, kahraman/katılım kaydı eksik kalır; karşı ölçü: kimlik yalnız kahraman adımı sonunda yazılır | statik |
-| `g1_kimlik_erken_yazim` (N171 Kol D) | Aynı kusurun eski imzası geri gelmesin | statik |
+| `g1_secim_zaferden_sonra` (N171 Kol D) | Harita seçimi atlarsa yeni oyuncu kahramanını/adını hiç seçemez; karşı ölçü: `Map.create` başında `ilkSecimBekler()` ise Intro'ya yönlendirir | kaynak/dosya üzerinde statik |
+| `g1_kimlik_sonda_yazilir` (N171 Kol D) | Kimlik adım 1'de yazılırsa yarım kalan seçim (uygulama kapanır) kalıcı atlanır, kahraman/katılım kaydı eksik kalır; karşı ölçü: kimlik yalnız kahraman adımı sonunda yazılır | kaynak/dosya üzerinde statik |
+| `g1_kimlik_erken_yazim` (N171 Kol D) | Aynı kusurun eski imzası geri gelmesin | kaynak/dosya üzerinde statik |
 | `g1_eski_kayit_haritaya` (N171 Kol D) | Eski kayıt (kimlik seçilmiş) seçim ekranını yeniden görürse ilerleme bozulmuş sanılır; karşı ölçü: kimlik varsa hedef Harita | statik; davranış: `t_g1_ilk_savas_oncesi` |
-| `g1_sonraki_bolum_kapisi` (N171 Kol D) | Zaferde SONRAKİ düğmesi seçimi atlayıp 2. savaşa geçerse seçim hiç sorulmaz; karşı ölçü: seçim bekliyorsa Harita (oradan Intro) | statik |
-| `g1_intro_eski_cagri` (N171 Kol D) | Sıfırlama/açılış doğrudan Intro'yu başlatırsa yeni oyuncu yine savaştan önce 3 ekran görür; karşı ölçü: tüm girişler `acilisHedef()` | statik |
+| `g1_sonraki_bolum_kapisi` (N171 Kol D) | Zaferde SONRAKİ düğmesi seçimi atlayıp 2. savaşa geçerse seçim hiç sorulmaz; karşı ölçü: seçim bekliyorsa Harita (oradan Intro) | kaynak/dosya üzerinde statik |
+| `g1_intro_eski_cagri` (N171 Kol D) | Sıfırlama/açılış doğrudan Intro'yu başlatırsa yeni oyuncu yine savaştan önce 3 ekran görür; karşı ölçü: tüm girişler `acilisHedef()` | kaynak/dosya üzerinde statik |
 | `g1_acilis_8sn` (N171 Kol D) | Açılış videosu hızlandırılır/kesilirse sanat bozulur (yasak); BAŞLA video üstünde gelmezse ilk dokunuş >8 sn olur; karşı ölçü: ACILIS_HIZ/setPlaybackRate/son saniye atlama imzası yok, `baslaGor` ≤2 sn, erken BAŞLA doğrudan savaşa, `acilisGoruldu` ile ikinci açılışta video yok | statik; davranış: `t_g1_ilk_savas_oncesi` |
 | `t_g1_ilk_savas_oncesi` (N171 Kol D) | Temiz kayıtta BAŞLA istemi >8 sn, BAŞLA'dan savaşa kadar Opening dışında ekran görünür, `acilisGoruldu` yazılmaz ya da ikinci açılışta video yine oynar; karşı ölçü: headless Chrome, yerel sunucu, 50 ms sahne izi (kısa ekranlar kaçabilir); telefon çözünürlüğü/soğuk açılış: cihaz | davranış (tarayıcı) |
-| `s4_malzeme_sesleri` (N173 Kol F) | Malzeme sesi dosyası silinir/tabloya bağlanmaz ya da çağrı kaldırılırsa pencere sessiz kalır; `MALZEME_PENCERE` ve `V()` eşzamanlı sınırı (varsayılan 3) değişirse sesler üst üste biner/kesilir; karşı ölçü: 14 dosya var + tabloda + kodda çağrılıyor, `s4_ses_en_cok_3` (BEKLEYEN'den çıktı, tavan 9), `ses_lisansli`; kulakla seçim yapılmadı (v1 alındı, ölçüt LUFS/tepe), mum_citirti (döngü ambiyans) sonraki tura | statik |
-| `kale_yolu_yamasi` (N179) | Kale ile boyalı yol arasındaki boşluk doku yamasıyla kapatılırsa yama sınır yerlerinde görünür (P1/P8); karşı ölçü: `kaleYolu` çağrısı/dokusu kaynakta yok | statik |
-| `kale_ankraj_tablosu` (N179) | Ankrajsız harita kaleyi yolun sonundan 70 birim önceye koyar, kapı-yol boşluğu 100+ birim; karşı ölçü: oyun.js ankraj okur ve F = ankraj | statik |
-| `kale_ankraj_her_haritada` (N179) | Yeni/değişen haritada `ankraj` unutulursa eski boşluk geri gelir; karşı ölçü: 34 TABLO girişinin hepsinde `ankraj: b(` | statik |
-| `kale_kapi_yuvalar` (N179) | Kale kapı/köprü noktası yuvalar.json'dan sapar ya da iki görünümde ayrışırsa kale yolla tutmaz; karşı ölçü: iki anahtar var, fark <=0,02 | statik |
+| `s4_malzeme_sesleri` (N173 Kol F) | Malzeme sesi dosyası silinir/tabloya bağlanmaz ya da çağrı kaldırılırsa pencere sessiz kalır; `MALZEME_PENCERE` ve `V()` eşzamanlı sınırı (varsayılan 3) değişirse sesler üst üste biner/kesilir; karşı ölçü: 14 dosya var + tabloda + kodda çağrılıyor, `s4_ses_en_cok_3` (BEKLEYEN'den çıktı, tavan 9), `ses_lisansli`; kulakla seçim yapılmadı (v1 alındı, ölçüt LUFS/tepe), mum_citirti (döngü ambiyans) sonraki tura | kaynak/dosya üzerinde statik |
+| `kale_yolu_yamasi` (N179) | Kale ile boyalı yol arasındaki boşluk doku yamasıyla kapatılırsa yama sınır yerlerinde görünür (P1/P8); karşı ölçü: `kaleYolu` çağrısı/dokusu kaynakta yok | kaynak/dosya üzerinde statik |
+| `kale_ankraj_tablosu` (N179) | Ankrajsız harita kaleyi yolun sonundan 70 birim önceye koyar, kapı-yol boşluğu 100+ birim; karşı ölçü: oyun.js ankraj okur ve F = ankraj | kaynak/dosya üzerinde statik |
+| `kale_ankraj_her_haritada` (N179) | Yeni/değişen haritada `ankraj` unutulursa eski boşluk geri gelir; karşı ölçü: 34 TABLO girişinin hepsinde `ankraj: b(` | kaynak/dosya üzerinde statik |
+| `kale_kapi_yuvalar` (N179) | Kale kapı/köprü noktası yuvalar.json'dan sapar ya da iki görünümde ayrışırsa kale yolla tutmaz; karşı ölçü: iki anahtar var, fark <=0,02 | kaynak/dosya üzerinde statik |
 | `t_kapi_yol` (N179) | Köprü ayağı yola >12 birim, kale yolun ucunu örtmüyor (>40 birim açık yol), yama geri gelmiş ya da yollar kapıda birleşmiyor; karşı ölçü: headless Chrome, 34 harita (32 bölüm, Sonsuz, Kızıl Ay) x normal/Kızıl Ay kale, yol çizgisine en yakın nokta | tarayıcı |
 
 ## N184: harita denetimi ve 11c-1 hazırlığı
