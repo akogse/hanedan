@@ -1,0 +1,20 @@
+== bolum 27 harita_stage13_donus surum c8d37cc taban 950 carpan 1.15 bant 6-12/20 ek {}
+bolum 27 usta {} gecen 3/3 bas_altin 1476 dalga 13,13,13
+bolum 27 orta {} gecen 3/10 bas_altin 1326 dalga 11,10,11,13,11,13,13,11,11,4
+bolum 27 orta {} gecen 4/20 bas_altin 1326 dalga 11,10,11,13,11,13,13,11,11,4,11,10,10,11,4,13,4,10,11,10
+bolum 27 orta {"harita_stage13_donus":{"altin":1.1921}} gecen 3/10 bas_altin 1370 dalga 10,4,11,13,11,13,13,11,11,4
+bolum 27 orta {"harita_stage13_donus":{"altin":1.1921}} gecen 4/20 bas_altin 1370 dalga 10,4,11,13,11,13,13,11,11,4,11,11,10,11,4,13,4,11,11,10
+bolum 27 orta {"harita_stage13_donus":{"altin":1.2342}} gecen 2/10 bas_altin 1414 dalga 11,3,11,11,11,13,13,11,11,4
+bolum 27 orta {"harita_stage13_donus":{"altin":1.2342}} gecen 3/20 bas_altin 1414 dalga 11,3,11,11,11,13,13,11,11,4,11,11,10,11,4,13,10,10,11,10
+bolum 27 orta {"harita_stage13_donus":{"altin":1.3184}} gecen 3/10 bas_altin 1501 dalga 11,4,11,13,11,13,13,10,10,4
+bolum 27 orta {"harita_stage13_donus":{"altin":1.3184}} gecen 3/20 bas_altin 1501 dalga 11,4,11,13,11,13,13,10,10,4,11,11,11,11,8,11,4,10,11,10
+bolum 27 orta {"harita_stage13_donus":{"altin":1.4868}} gecen 4/10 bas_altin 1676 dalga 11,4,13,13,11,13,13,10,11,4
+bolum 27 orta {"harita_stage13_donus":{"altin":1.4868}} gecen 5/20 bas_altin 1676 dalga 11,4,13,13,11,13,13,10,11,4,11,11,10,11,8,13,10,10,11,10
+bolum 27 orta {"harita_stage13_donus":{"altin":1.8237}} gecen 3/10 bas_altin 2027 dalga 10,4,11,13,11,13,13,10,11,4
+bolum 27 orta {"harita_stage13_donus":{"altin":1.8237}} gecen 4/20 bas_altin 2027 dalga 10,4,11,13,11,13,13,10,11,4,11,11,10,11,8,13,4,10,11,10
+bolum 27 orta {"harita_stage13_donus":{"altin":2.4974}} gecen 2/10 bas_altin 2727 dalga 11,4,11,11,11,13,13,10,10,4
+bolum 27 orta {"harita_stage13_donus":{"altin":2.4974}} gecen 3/20 bas_altin 2727 dalga 11,4,11,11,11,13,13,10,10,4,11,11,10,11,8,13,10,10,11,10
+bolum 27 orta {"harita_stage13_donus":{"altin":2.9921}} gecen 3/10 bas_altin 3242 dalga 11,4,11,13,11,13,13,11,11,4
+bolum 27 orta {"harita_stage13_donus":{"altin":2.9921}} gecen 4/20 bas_altin 3242 dalga 11,4,11,13,11,13,13,11,11,4,11,11,11,11,8,13,10,11,11,10
+bolum 27 BANT BULUNAMADI (carpan 3 siniri)
+BITTI

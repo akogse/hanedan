@@ -1,0 +1,13 @@
+== bolum 21 harita_stage11_tam surum c8d37cc taban 810 carpan 1.0 bant 6-12/20 ek {}
+bolum 21 usta {} gecen 3/3 bas_altin 1090 dalga 10,10,10
+bolum 21 orta {} gecen 2/10 bas_altin 910 dalga 7,5,4,5,4,4,10,3,6,10
+bolum 21 orta {} gecen 4/20 bas_altin 910 dalga 7,5,4,4,3,4,10,3,6,10,3,4,10,10,3,4,7,6,5,7
+bolum 21 orta {"harita_stage11_tam":{"altin":1.0494}} gecen 3/10 bas_altin 953 dalga 10,5,3,9,3,3,10,3,6,10
+bolum 21 orta {"harita_stage11_tam":{"altin":1.0494}} gecen 6/20 bas_altin 953 dalga 10,5,3,5,6,3,10,3,6,10,10,3,3,10,4,4,7,3,5,10
+bolum 21 orta {"harita_stage11_tam":{"altin":1.0247}} gecen 1/10 bas_altin 931 dalga 7,5,3,9,3,3,3,6,6,10
+bolum 21 orta {"harita_stage11_tam":{"altin":1.0247}} gecen 4/20 bas_altin 931 dalga 7,5,3,3,3,3,10,3,6,10,7,3,3,10,3,5,5,9,5,10
+bolum 21 orta {"harita_stage11_tam":{"altin":1.037}} gecen 3/10 bas_altin 942 dalga 10,5,3,3,6,3,10,4,6,10
+bolum 21 orta {"harita_stage11_tam":{"altin":1.037}} gecen 5/20 bas_altin 942 dalga 10,5,3,3,6,3,10,4,6,10,9,4,10,10,3,5,7,3,5,4
+bolum 21 ONERI {"harita_stage11_tam": {"altin": 1.0494}} orta 6/20 
+bolum 21 usta {"harita_stage11_tam":{"altin":1.0494}} gecen 3/3 bas_altin 1134 dalga 10,10,10
+BITTI

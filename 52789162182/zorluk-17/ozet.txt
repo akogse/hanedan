@@ -1,0 +1,13 @@
+== bolum 17 harita_stage9_tam surum c8d37cc taban 580 carpan 1.0 bant 10-16/20 ek {}
+bolum 17 usta {} gecen 3/3 bas_altin 988 dalga 9,9,9
+bolum 17 orta {} gecen 5/10 bas_altin 725 dalga 9,4,4,9,4,9,9,4,4,9
+bolum 17 orta {} gecen 9/20 bas_altin 725 dalga 9,4,4,9,4,9,9,4,4,9,6,4,4,9,4,9,9,4,4,9
+bolum 17 orta {"harita_stage9_tam":{"altin":1.069}} gecen 5/10 bas_altin 775 dalga 9,4,4,9,4,9,9,4,4,9
+bolum 17 orta {"harita_stage9_tam":{"altin":1.069}} gecen 10/20 bas_altin 775 dalga 9,4,4,9,4,9,9,4,4,9,8,4,4,9,9,9,9,4,4,9
+bolum 17 orta {"harita_stage9_tam":{"altin":1.0345}} gecen 4/10 bas_altin 750 dalga 9,4,4,9,4,4,9,4,4,9
+bolum 17 orta {"harita_stage9_tam":{"altin":1.0345}} gecen 8/20 bas_altin 750 dalga 9,4,4,9,4,4,9,4,4,9,6,4,4,9,9,9,9,4,4,4
+bolum 17 orta {"harita_stage9_tam":{"altin":1.0517}} gecen 5/10 bas_altin 762 dalga 9,4,4,9,8,9,9,4,4,9
+bolum 17 orta {"harita_stage9_tam":{"altin":1.0517}} gecen 9/20 bas_altin 762 dalga 9,4,4,9,8,9,9,4,4,9,8,4,4,9,4,9,9,4,4,9
+bolum 17 ONERI {"harita_stage9_tam": {"altin": 1.069}} orta 10/20 
+bolum 17 usta {"harita_stage9_tam":{"altin":1.069}} gecen 3/3 bas_altin 1045 dalga 9,9,9
+BITTI

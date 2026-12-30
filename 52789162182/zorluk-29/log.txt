@@ -1,0 +1,6 @@
+== bolum 29 harita_stage15_tam surum c8d37cc taban 1060 carpan 1.0 bant 6-12/20 ek {}
+bolum 29 usta {} gecen 3/3 bas_altin 1430 dalga 14,14,14
+bolum 29 orta {} gecen 4/10 bas_altin 1280 dalga 14,14,9,14,9,9,14,14,9,14
+bolum 29 orta {} gecen 8/20 bas_altin 1280 dalga 14,14,9,14,9,9,14,14,9,14,14,14,9,14,14,8,14,14,14,14
+bolum 29 DEGISIKLIK GEREKMEZ {} orta 8/20 
+BITTI

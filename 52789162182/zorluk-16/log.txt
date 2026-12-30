@@ -1,0 +1,6 @@
+== bolum 16 harita_stage8_donus surum c8d37cc taban 640 carpan 1.0 bant 10-16/20 ek {}
+bolum 16 usta {} gecen 3/3 bas_altin 975 dalga 11,11,11
+bolum 16 orta {} gecen 8/10 bas_altin 735 dalga 11,11,11,11,11,8,11,11,10,11
+bolum 16 orta {} gecen 10/20 bas_altin 735 dalga 11,11,11,11,11,8,11,11,10,11,7,10,8,8,5,11,10,8,11,10
+bolum 16 DEGISIKLIK GEREKMEZ {} orta 10/20 
+BITTI
