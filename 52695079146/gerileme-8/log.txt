@@ -1,0 +1,3 @@
+parca 8 10 32
+KIRMIZI zemin_kucultme_sinirli: N152-4: kule/yuva zemini komşuya değmesin diye %15'ten fazla KÜÇÜLTÜLMEZ (kaide ≈ inşa yuvası); çakışma yuva aralığıyla çözülür -> harita_kizilay_tam: yuva 0-4 aralığı 238 birimin altında
+gerileme: 1 bulgu / 33 kontrol
