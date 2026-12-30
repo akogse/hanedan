@@ -1,5 +1,5 @@
 {
- "damga": "894c2471991cf9fb",
+ "damga": "6db2400d513ecf20",
  "sonuc": {
   "harita_stage1_donus": {
    "tur": "donus",
@@ -1521,8 +1521,8 @@
    "tekrar_ayna": 0.752,
    "sertlik": 0.234,
    "dokusuz": 0.283,
-   "plaka_min": 1.97,
-   "plaka_med": 2.48,
+   "plaka_min": 1.85,
+   "plaka_med": 2.41,
    "plaka_kotu": 2,
    "plaka_n": 2,
    "yol_sonu": 1.0,
