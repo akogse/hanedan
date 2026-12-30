@@ -25,12 +25,12 @@ for (const a of al) {
     kul = new Set(JSON.parse(fs.readFileSync(path.join(__dirname, "paket_kullanilan.json"), "utf8")).dosyalar),
     var_ = (f) => fs.existsSync(path.join(hedef, f)),
     ktx = new Set(),
-    // kareli efektler ve pikseli okunan görseller webp'den açılır (sıkıştırılmış yol yalnız tek görseller ve anim_ sayfaları içindir)
-    WEBP_ISTEYEN = /\/(efx_|mermi_|vurus_|rakamlar_|harf)/;
+    // kareli görseller (url: ...) webp'den açılır, sıkıştırılmış eşi yalnız anim_ sayfalarında kullanılır; altın rakam ve harflerin pikseli okunur
+    webpIster = new Set([...kod.matchAll(/url: "(assets\/(?!anim_|kl\/|k\/)[^"?]+\.webp)/g)].map((m) => m[1]).concat("assets/rakamlar_altin.webp", "assets/harfler_altin.webp"));
   for (const ad of ["var KTX = {", "var KTXT = {"]) {
     const i = kod.indexOf(ad), parca = kod.slice(i, kod.indexOf("};", i));
     if (i < 0) throw new Error(ad + " bulunamadı");
-    for (const m of parca.matchAll(/"(assets\/[^"?]+\.webp)[^"]*":\[?"(assets\/ktx\/[^"?]+)/g)) if (var_(m[2]) && !sablon.includes(m[1]) && !WEBP_ISTEYEN.test(m[1])) ktx.add(m[1]);
+    for (const m of parca.matchAll(/"(assets\/[^"?]+\.webp)[^"]*":\[?"(assets\/ktx\/[^"?]+)/g)) if (var_(m[2]) && !sablon.includes(m[1]) && !webpIster.has(m[1])) ktx.add(m[1]);
   }
   let n = 0, bayt = 0;
   const gez = (d) => {

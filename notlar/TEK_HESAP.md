@@ -191,3 +191,4 @@
 - YUK: telefon yetişmezse süs katmanları kalkar, sonra 30 kareye sabitlenir. Sol üst köşeye 4 dokunuş: takılma nedenleri.
 - Üst kartlar (düşman, başarım, ders) sıraya girer, üst üste binmez.
 - 30 Ara 06:30: harita yolu noktaları ve 3. çağ karartısı dokuya basıldı (kare başına köşe 54 bin -> birkaç yüz); harita/savaş videoları 1280/24 kareye indi; savaşta arka plan yüklemesi tek tek; kombo adı savaşta bir kez yazılır.
+- 30 Ara 07:15: mağaza paketi 910 -> ~638 MB (www_hazirla.js: kullanılmayan harita/tablo/video, KTX eşi olan webp, webm çıkar; liste araclar/paket_kullanilan.json, test paket_kullanilan). 34 bölüm hafif paketle açıldı, eksik dosya 0. KTX rdo 1.5: 378 -> 319 MB, 2 kat büyütmede fark yok; rdo 5 denemesi bulutta (ktx-cikti-p1..4).
