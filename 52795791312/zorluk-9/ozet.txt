@@ -1,0 +1,5 @@
+== bolum 9 harita_stage5_tam surum 97b05a6 taban 470 carpan 1.0 bant 14-18/20 ek {"can": 1.15}
+bolum 9 orta {"harita_stage5_tam":{"can":1.15,"altin":1.0}} gecen 15/20 bas_altin 510 dalga 6,7,7,3,7,7,3,7,6,7,3,7,7,7,7,7,7,7,7,7
+bolum 9 usta {"harita_stage5_tam":{"can":1.15,"altin":1.0}} gecen 3/3 bas_altin 720 dalga 7,7,7
+bolum 9 SONUC pay None orta 15/20 usta 3/3
+BITTI

@@ -1,0 +1,5 @@
+== bolum 21 harita_stage11_tam surum 97b05a6 taban 810 carpan 1.0 bant 6-12/20 ek {"can": 2.55}
+bolum 21 orta {"harita_stage11_tam":{"can":2.55,"altin":1.0}} gecen 6/20 bas_altin 910 dalga 7,5,4,10,3,10,10,9,6,10,5,3,10,10,3,9,10,7,5,4
+bolum 21 usta {"harita_stage11_tam":{"can":2.55,"altin":1.0}} gecen 3/3 bas_altin 1090 dalga 10,10,10
+bolum 21 SONUC pay None orta 6/20 usta 3/3
+BITTI
