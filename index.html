@@ -9820,7 +9820,8 @@ var $t = {
   "gan.oz.askerCan": "Kışla askerleri can +%{v}",
   "gan.oz.guc": "Saldırı gücü +%{v}",
   "gan.odak": "Sık düşen ganimet: {ad} · {es}",
-  "gan.bosK": "{ad} için henüz ganimet yok. Bölüm brifinginde hangi eşyanın sık düştüğü yazar.",
+  "gan.bosBas": "Henüz ganimet yok",
+  "gan.bosK": "{ad} savaş kazandıkça silah, zırh ve tılsım bulur",
   "gan.canta": "Çanta",
   "gan.ganimetler": "Ganimetler",
   "gan.erzak": "Erzak",
@@ -11502,7 +11503,8 @@ var Ls = {
   "gan.oz.askerCan": "Barracks soldier health +{v}%",
   "gan.oz.guc": "Attack power +{v}%",
   "gan.odak": "Common loot here: {ad} · {es}",
-  "gan.bosK": "No loot for {ad} yet. Each stage briefing shows which item drops there most.",
+  "gan.bosBas": "No loot yet",
+  "gan.bosK": "{ad} finds weapons, armour and charms by winning battles",
   "gan.canta": "Bag",
   "gan.ganimetler": "Loot",
   "gan.erzak": "Supplies",
@@ -24870,8 +24872,18 @@ class _s extends Phaser.Scene {
             AD = (RW - 118 - S) / (KOL - 1),
             sayfaN = Math.max(1, Math.ceil(liste.length / (KOL * SAT)));
           sayfa = Math.min(sayfa, sayfaN - 1);
-          if (!liste.length && M("ikon_hazine")) ic.add(wt(C(this, RX0 + RW / 2, (UST + PH / 2) / 2 - 120, "ikon_hazine", 1), 120).setAlpha(0.7)); // boş durum: simge metni dengeler
-          if (!liste.length) ic.add(this.add.text(RX0 + RW / 2, (UST + PH / 2) / 2 + 30, m("gan.bosK", { ad: m(he[hero].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0] }), { ...z(26, "#b9b29e", "700"), align: "center", wordWrap: { width: RW - 60, useAdvancedWrap: !0 } }).setOrigin(0.5));
+          // boş çanta: ne geleceği, nereden geleceği ve oraya götüren tek düğme
+          if (!liste.length) {
+            let BX = RX0 + RW / 2,
+              BY = (UST + PH / 2) / 2 - 20,
+              ad = m(he[hero].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0];
+            ic.add([
+              wt(C(this, BX, BY - 130, "ikon_hazine", 1), 210),
+              anaYazi(this, BX, BY + 20, m("gan.bosBas"), 46, "#f4dc90", 0.5, RW - 80),
+              anaYazi(this, BX, BY + 84, m("gan.bosK", { ad }), 34, "#e9e1cc", 0.5, RW - 80),
+              F(this, BX, BY + 198, 460, 108, m("ana.savas"), () => (V("ui_tik"), this.closeModal(), this.stagePanel(siradakiBolum())), "gold", {}),
+            ]);
+          }
           liste.slice(sayfa * KOL * SAT, (sayfa + 1) * KOL * SAT).forEach((g, i) => ic.add(kart(g, RX0 + S / 2 + (i % KOL) * AD, UST + S / 2 + Math.floor(i / KOL) * (S + 16), S)));
           if (sayfaN > 1) {
             let py = -PH / 2 + 104,
