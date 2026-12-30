@@ -1,1 +1,2 @@
-gerileme 10 d3
+gerileme 10
+# 30 Ara sabah
