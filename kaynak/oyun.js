@@ -18684,14 +18684,17 @@ class _s extends Phaser.Scene {
       xs = ce.filter((d) => d.playable && d.id <= 32 && (At(d.id) || this.nodes?.get(d.id)?.visible)).map((d) => ({ x: d.mapPos.x * k - Ke, y: d.mapPos.y * k + (this.world?.y ?? 0) })),
       mr = 62 * k,
       sx0 = at - 8,
+      // alttaki yerlerin (Pazar, Ordu, Savaşa Gir, Arena, İttifak) altında bölüm düğümü ya da yıldız şeridi kalmaz
+      yer = Object.values(this.anaYer ?? {}).map((q) => ({ a: q.x + Ke - q.w / 2 - mr, b: q.x + Ke + q.w / 2 + mr, y: q.y - q.h / 2 })),
+      ortulu = (q, c) => yer.some((r) => q.x - c > r.a && q.x - c < r.b && q.y + mr * 1.75 > r.y),
       // önce madalyon (ağırlık 10), sonra yıldız şeridi kesilmesin; sıkışık bölgede ikisi birden olmuyorsa madalyon tam kalır
-      kesik = (c) => xs.reduce((n, q) => n + (q.x - c - mr < 0 && q.x - c + mr > 0 ? 10 : 0) + (q.x - c - hw < 0 && q.x - c + hw > 0 ? 1 : 0), kilitYari(c)),
+      kesik = (c) => xs.reduce((n, q) => n + (q.x - c - mr < 0 && q.x - c + mr > 0 ? 10 : 0) + (q.x - c - hw < 0 && q.x - c + hw > 0 ? 1 : 0) + (ortulu(q, c) ? 4 : 0), kilitYari(c)),
       // 3. çağ kilidi: yarısı levhanın altında durmaz, ya bütün görünür ya ekranın dışındadır
       kx = (ys - 150) * k - Ke,
       kl = 175 * k,
       kilitYari = (c) => (kx - c + kl > sx0 && kx - c - kl < at ? 3 : 0),
       aday = [sc, kx + kl - sx0 + 6, kx - kl - at - 4];
-    for (let { x } of xs) aday.push(x - hw - sol, x + hw + 4, x - mr - 8, x + mr + 4, x + hw - sx0 + 6); // kesik düğümü tam göster ya da tam sakla
+    for (let { x } of xs) aday.push(x - hw - sol, x + hw + 4, x - mr - 8, x + mr + 4, x + hw - sx0 + 6, ...yer.flatMap((r) => [x - r.a + 4, x - r.b - 4])); // kesik düğümü tam göster ya da tam sakla
     let en = sc,
       ek = kesik(sc);
     for (let c of aday) {
