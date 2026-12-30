@@ -1,5 +1,5 @@
 {
- "damga": "87a10fa0940ba1e3",
+ "damga": "1a77ee9978bf5722",
  "sonuc": {
   "harita_stage1_donus": {
    "tur": "donus",
@@ -169,7 +169,7 @@
    "sertlik": 0.236,
    "dokusuz": 0.745,
    "plaka_min": 1.46,
-   "plaka_med": 1.62,
+   "plaka_med": 1.61,
    "plaka_kotu": 12,
    "plaka_n": 12,
    "yol_sonu": 0.995,
@@ -1373,7 +1373,7 @@
    "sertlik": 0.188,
    "dokusuz": 1.508,
    "plaka_min": 1.05,
-   "plaka_med": 1.1,
+   "plaka_med": 1.09,
    "plaka_kotu": 12,
    "plaka_n": 12,
    "yol_sonu": 1.012,
