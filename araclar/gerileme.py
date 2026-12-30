@@ -83,7 +83,7 @@ def _():
     r = subprocess.run(['node', yol('araclar', 'n278_kale_test.js')], capture_output=True, text=True, encoding='utf-8')
     return [] if r.returncode == 0 else [l for l in (r.stdout + r.stderr).splitlines() if 'BULGU' in l][:6] or ['n278 test cikis ' + str(r.returncode)]
 # ---------------------------------------------------------------- pencereler, tween, doku
-var('brifing_tween_hedefsiz', 'Brifingde durdurulmuş tween (targets yok) hata paneli açıyordu', r'getTweens\(\)\.forEach\(\(tw\) => tw\.targets\?\.some\(')
+var('brifing_tween_hedefsiz', 'Savaş öncesi pencere kapanınca düğmenin nabzı silinmiş nesnede sürüyordu', r't\.once\("destroy", \(\) => sc\.tweens\.killTweensOf\(sb\)\)', dosya='kaynak/ana_ekran.js')
 yok('brifing_tween_hedefsiz_2', 'Aynı kusur: hedefsiz tween korumasız geziliyor', r'tw\.targets\.(some|every|forEach|map)\(')
 var('solarak_sil_ic_tween', 'Kapanan pencerede iç nesnelerin döngülü tween\'i birikiyordu', r'o\.list\?\.slice\(\)\.forEach\(bitir\), sc\.tweens\.killTweensOf\(o\), o\.destroy\(\)', r'onComplete: \(\) => bitir\(o\)', yer=r'function solarakSil\(')
 var('doku_birakma_destroy', 'Kapanan pencerenin dokusu solma bitmeden bırakılıyordu (glTexture)', r'solarakSil\(this, this\.modal\)', r'o\.once\("destroy", \(\) => --n \|\| birak\(\)\)', yer=r'closeModal\(\) \{')
@@ -167,14 +167,13 @@ var('menu_dugme_gorsel', 'N88: menü düğmeleri kodla çiziliyordu', r'"dugme_t
 var('muhur_gorseli', 'Ödül mührü kodla çizim yerine alindi_muhru', r'M\("alindi_muhru"\)\) return', yer=r'function muhur\(')
 var('bildirim_muhru', 'N88: yeni işareti tek görsel', r'"bildirim_muhru" : "kizil_muhur_mektup"')
 var('menu_ad_plakasi', 'N91: ana menü adı plakasız, şövalyeye biniyordu', r'add\.image\(-40, 34, "menu_ad_plakasi"\)')
-var('takviye_karti', 'N93: brifing takviyeleri okunmuyordu / konuşma kutusu geriliyordu', r'sec \? "brf_takviye_karti_secili" : "brf_takviye_karti"')
+var('takviye_karti', 'N93: takviyeler çizilmiş kartında durur', r'sec \? "brf_takviye_karti_secili" : "brf_takviye_karti"', dosya='kaynak/ana_ekran.js')
 var('bilgi_karti', 'N87: kule bilgisi kodla çizilmiş kutu', r'add\.image\(0, 0, "ui_bilgi_karti"\)')
 var('kimlik_plakasi', 'N80/N88: kimlik kartında kodla geçiş', r'nineslice\(0, ust, "kimlik_metin_plakasi"')
 var('sayfa_cevirme', 'N77-3: Vakayiname sayfa geçişi kötüydü', r'"efx_sayfa_cevir"', r'Ie\("sayfa_cevir"')
 var('vaka_tomari', 'N77-2: yeni sayfa bildirimi kaba', r'"efx_vaka_yazildi"')
 var('kilit_acilis', 'P6: kilit açılışı animasyonsuz', r'"efx_kilit_acilis"')
 var('ad_alani_gorsel', 'N128: ad ekranında görsel yazı alanı', r'#nameInput[^}]*ui_yazi_alani\.webp', dosya='kaynak/sablon.html')
-var('kahraman_rozet_kilitli', 'N70-B: katılmamış kahramanda seviye rozeti', r'if \(!kil\) \{\s*\n\s*if \(M\("brf_seviye_rozeti"\)\)')
 
 @kontrol('kodla_cizilen_yedek', 'N87: görsel yoksa dikdörtgen çizen yedek dallar')
 def _():
@@ -292,7 +291,7 @@ def _():
         if not os.path.exists(t): return m.group(0)
         with open(t, 'rb') as f: return '"' + m.group(1) + '?v=' + hashlib.md5(f.read()).hexdigest()[:8] + '"'
     yv = json.loads(oku('araclar/yuvalar.json')); yv.pop('_aciklama', None)
-    kod = 'const YUVALAR = ' + json.dumps(yv, separators=(',', ':')) + ';\n' + oku('kaynak/arayuz.js') + oku('kaynak/vakayiname.js') + oku('kaynak/boss.js') + '\n' + oku('kaynak/duello.js') + '\n' + oku('kaynak/lig.js') + '\n' + oku('kaynak/ittifak.js') + '\n' + oku('kaynak/hesap.js') + '\n' + oku('kaynak/ogretici.js') + '\n' + oku('kaynak/gelir.js') + oku('kaynak/analitik.js') + '\n' + oku('kaynak/oyun.js')
+    kod = 'const YUVALAR = ' + json.dumps(yv, separators=(',', ':')) + ';\n' + oku('kaynak/arayuz.js') + oku('kaynak/vakayiname.js') + oku('kaynak/boss.js') + '\n' + oku('kaynak/duello.js') + '\n' + oku('kaynak/lig.js') + '\n' + oku('kaynak/ittifak.js') + '\n' + oku('kaynak/hesap.js') + '\n' + oku('kaynak/ana_ekran.js') + '\n' + oku('kaynak/ogretici.js') + '\n' + oku('kaynak/gelir.js') + oku('kaynak/analitik.js') + '\n' + oku('kaynak/oyun.js')
     sys.path.insert(0, yol('kaynak')); sys.dont_write_bytecode = True
     import kozmetik_liste
     kod = kozmetik_liste.satir(yol()) + kod
@@ -426,7 +425,6 @@ def tavan(ad, kusur, desen, en_cok):
         return [f'{desen}: {n} > tavan {en_cok}'] if n > en_cok else []
     STATIK.append((ad, kusur, fn))
 
-var('t_tween_yetim_sayac', 'N166: brifing kapanırken yetim tween temizliği düz hedefli sayaç tween\'ini (pencere açılış sayacı) öldürüp _aciliyor\'u takılı bırakıyordu', r'tw\.targets\?\.some\(\(x\) => x && "scene" in x && !x\.scene\)')
 @kontrol('sabit_fiyat_metni', 'N171: kodda/harness çiziminde sabit "$" ya da "₺" fiyat metni (fiyat HER ZAMAN mağazadan yerel gelir; ANAYASA 7)')
 def _sabit_fiyat_metni():
     out = []
@@ -705,8 +703,8 @@ def statik(sec=None):
     return bulgu
 
 # ---------------------------------------------------------------- görsel denetim 21 Ara (brifing, harita, savaş menüleri)
-var('brf_tam_boy', 'Brifing 0,92 ölçeğe küçültülüyordu; yazılar okuma boyunun altında', r'\(t\.ustPay = 18\), \(t\.ustGizle = !0\)', r'SG = TR - TL - 50')
-var('brf_komutan_ad_arasi', 'Yan yana komutan adları bitişiyordu', r'AG = ADIM - 24')
+var('brf_tam_boy', 'Savaş öncesi pencere tam boy açılır; yazılar okuma boyunun altına inmez', r'\(t\.ustPay = 18\), \(t\.ustGizle = !0\)', dosya='kaynak/ana_ekran.js')
+var('yukleme_tween', '30 Ara: ipucu solarken yükleme biterse silinmiş levha boylanıyor, oyuncuya hata kutusu çıkıyordu', r'ipSay\.remove\(\), this\.tweens\.killAll\(\), ogeler\.forEach')
 var('halka_menu_hud', 'Kule menüsü HUD düğmelerinin altında kalıyordu; bağlantı düz çizgiydi', r'for \(let \[c0, d0, c1, d1\] of yasak\)', r'"nokta_dolu"\)\.setDisplaySize', yer=r'class Zt \{')
 yok('harita_disi_dikissiz', 'Harita dışı karartması/aynası dikey şeritler bırakıyordu (N177: tablo kamerasında gradyan dörtgen ve aynalı dolgu kaldırıldı)', r'k\.fillGradientStyle\(0, 0, 0, 0, \.\.\.al\)', r'ex = Math\.max\(60, \(W / uzak')
 var('titresim_anahtari_kodda', 'N177/B13.1: titreşim anahtarı: We() kapalıyken çıkmalı, ayar düğmesi hk-ses içine kaydetmeli', r'if \(Ee\.haptik === !1\) return;', r'Ee\.haptik = !Ee\.haptik\), sesKaydet\(\)', r'typeof e\.haptik === "boolean"')
@@ -1202,13 +1200,10 @@ def tarayici(sec=None):
 
 # ---------------------------------------------------------------- bağımsız göz tur 2 (notlar/inceleme/bagimsiz/tur2.md)
 var('t2_zafer_cozunurluk', 'Zafer figürü video çözünürlüğünün yarısında kesilmişti (bulanık)', r'kh_zafer_aldric: \{[^}]*bodyHeight: 6\d\d', r'kh_zafer_sarya: \{[^}]*bodyHeight: 6\d\d', r'kh_zafer_velmora: \{[^}]*bodyHeight: 6\d\d', r'kh_zafer_thorgar: \{[^}]*bodyHeight: 6\d\d')
-var('t2_onerilen_portre', 'ÖNERİLEN etiketli portre soluk kalıyordu', r'kil \? 0\.35 : oneri \? 1 : 0\.6')
 var('t2_canta_yuva', 'Çanta yuvaları düz kod kutusuydu', r'"kare_yuva"\)\.setDisplaySize\(160, 150\)', r'sayfaIste\(this, \["kare_yuva"\]', yer=r'cantaPanel\(h0')
 var('t2_ondalik', 'Atış süresi noktalı yazılıyordu; halka bilgisi ile kart farklı birimdeydi', r'atisYaz\(n\.rate\)', r'atisYaz\(t\.rate\)')
 var('t2_kule_adi', 'Kule adı haritada çıplak ve iki kez yazılıyordu', r'menu\?\.adlar \?\? \[\]\) q\.setVisible\(!1\)', r'this\.adlar\.unshift\(pl\)')
 var('t2_bilgi_onizleme', 'Bilgi kartının altından dalga simgeleri sızıyordu', r'wavePreview\?\.setVisible\(!1\)', r'wavePreview\?\.setVisible\(!0\)')
-var('t2_sutun', 'Günün Savaşı plakası sağ kenara dayanıyordu', r'const SUTUN_X = 200;')
-var('t2_brifing', 'Zorluk madalyonları ve dalga plakası sıkışık/okunmuyordu', r'let x = PX \+ \(i - 1\) \* 112,', r'dalgaY\.setStroke\(')
 var('t2_kahraman', 'Çanta düğmesi çerçeveye biniyor, seçili olmayanlar kilitli gibi karanlıktı', r'olcek = Math\.min\(1, 680 / KH\)', r'setTint\(14737632\)', yer=r'heroPanel\(\) \{')
 var('t2_kartlar', 'Etkinlik/mağaza kartları düz kod dikdörtgeniydi', r'us\(this, KW, KH(?:, !1)?\)', r'us\(this, CW, CH(?:, !1)?\)\.setPosition')
 var('t2_emanet_plaka', 'Kilitli emanet kartının alt plakası boştu', r'"ikon_kilit", 1\), 36\)')
@@ -1218,7 +1213,6 @@ var('t2_kitap', 'Kitap ekranının yanlarında yarım harita görünüyordu', r'
 var('t2_dalga_sayac', 'Dalga sayacı plakasızdı', r's\.plaka\?\.setVisible\(n > 0\)')
 yok('t2_anahtar_artik', 'Aç/kapa anahtarının yanında kesim artığı (eski KTX2 geri dönmesin)', r'ktx/kh_anahtar_yatak\.ktx2')
 
-var('t2_sutun_nabiz', 'Sağ sütun nabzı ölçeği 0,82 yerine 1,04 yapıp alt çubuğa bindiriyordu', r'targets: c, scale: SUTUN_K \* 1\.04, duration: 1300')
 yok('t2_sutun_nabiz_eski', 'Sağ sütun nabzı mutlak ölçekle büyüyor', r'targets: c, scale: 1\.04')
 
 @kontrol('t2_bulut_dikisi', 'Kenar bulut şeridi döşenince dikdörtgen yamalar görünüyordu (dikişli resim)')
@@ -1234,8 +1228,6 @@ def _():
 var('t2_dalga_dugmesi', 'Geri sayımlı "Dalgayı Başlat" levhası sağdan taşıyordu ve "Sn" yazıyordu', r'Math\.min\(O - 282, O - 40 - this\.waveBtn\.gen / 2\)', r'\(ve\|ile\|veya\|sn\)')
 
 var('t2_konusma_oku', 'Konuşma devam oku çerçevenin iç kenarına biniyordu', r'"ikon_oynat"\)\.setDisplaySize\(36, 41\)')
-var('t2_baslik_tac', 'Madalyon taçları brifing başlığına biniyordu', r'baslik\(RC, HY - 14,', r'HY \+ 104, ii\[u\]')
-var('t2_elmas_boslugu', 'Elmas sayısı Takviyeler plakasına yapışıktı', r'yon > 0 \? 20 : 50')
 var('t2_yildiz_yuva', 'Kazanılan yıldız boş yuvadan ayırt edilmiyordu', r'"ikon_yildiz_hud", 1\), 52\)')
 var('t2_soluk_yazi', 'Boş rün yuvası ve kademe yazısı soluktu', r'm\("run\.bos"\), \{ \.\.\.z\(24, "#f2e6c8"', r'kd \? "#e9e1cc" : "#d0c8b4"')
 var('t2_ayricalik_karti', 'Ayrıcalık kartında başlık ve görsel çerçeve pervazına biniyordu', r'CY - CH / 2 \+ 100, G\(m\("mg\."', r'wordWrap: \{ width: CW - 150')
@@ -1250,8 +1242,6 @@ var('t3_etkinlik_dugme', '"Başla/Oyna" düğmeleri kart çerçevesine biniyordu
 var('t3_canta_muhur', 'Çantada "yeni" mührü boş kırmızı daireydi', r'bildirimMuhru\(this, S / 2 - 16, -S / 2 \+ 16, 17, "!"\)')
 var('t3_guc_ayrac', 'Seçili unvan plakası üstündeki ayıracı kesiyordu', r'else if \(k !== ui - 1\) e\.add')
 var('t3_run_sec_bilgi', 'Rün seçiminde rakamın anlamı ve etki yazmıyordu', r'm\("gan\.seviye", \{ n: q\.s \}\)', r'm\("run\." \+ q\.t \+ "\.d"')
-var('t3_brifing_soz', 'Komutan sözünde "·" satır başında kalıyor, italik tırnak kesiliyordu', r'q\.text\.replace\("” · ", "”\\n"\)', r'italik: !0, ic: \{ left: 8, right: 8 \}')
-var('t3_onerilen_plaka', '"ÖNERİLEN" alttaki seçili kahraman adıyla karışıyordu', r'd\.add\(ot\);', r'ay = KY \+ 206')
 var('t3_kus_lekesi', 'Haritadaki kuş sürüsü mor haleli leke gibi duruyordu', r'setAlpha\(0\.9\)\.setTint\(0x3a2e24\)')
 var('t3_demirci_unvan', 'Thorgar kartında öteki kahramanlar gibi "ustası" yoktu', r'"Demirci ustası · büyüye')
 

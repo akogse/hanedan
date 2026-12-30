@@ -4749,47 +4749,6 @@ function kutu(t, W, H, min = 20) {
   }
   return t;
 }
-// harita sağ sütunu: madalyon başlığı gerekirse iki satıra sarılır, alt yazı başlığın hemen altına oturur (küçültme yerine)
-// harita sağ sütunu: üç madalyon üst çubuk ile alt menü arasına eşit aralıkla yerleşir (etiketler alttaki madalyona değmez)
-const SUTUN_K = 0.77;
-// sütun merkezi sağ kenardan SUTUN_X içeride; yazı, nabız animasyonu (%4) dahil, kenara en az 40 birim kalacak genişlikte
-const SUTUN_X = 200;
-function sutunSig() {
-  return Math.min(330, (2 * (Be + SUTUN_X - 52)) / (SUTUN_K * 1.04));
-}
-function sutunY(i) {
-  // madalyon + iki satırlık levha = 1 pay; üç pay üst çubuk ile alt düğmelerin (üst kenarı w - 124) arasına tam sığar
-  let ust = 122,
-    alt = w - 134,
-    h = (alt - ust) / 3;
-  return ust + h * i + 104 * SUTUN_K;
-}
-function sutunEtiket(ad, alt, y0, sig) {
-  // başlık ve alt satır tek yazıdır (iki renk geçişle), altın kenarlı lacivert plakanın ortasında durur:
-  // yazı haritada boşta kalmaz, hangi madalyonun olduğu belli olur
-  ad.__bas ??= ad.text;
-  ad.__renk ??= ad.style.color;
-  alt.setVisible(!1);
-  ad.setOrigin(0.5, 0).setAlign("center").setStroke("#05070d", 7).setScale(1).setText(ad.__bas + "\n" + alt.text);
-  if (ad.width > sig) ad.setLetterSpacing(0);
-  // N171: sığmazsa küçültme yok; alt satır ' · ' yerinden bölünür, plaka boyuna büyür
-  if (ad.width > sig && alt.text.includes(" · ")) ad.setText(ad.__bas + "\n" + alt.text.replace(" · ", "\n"));
-  ad.setScale(Math.min(1.1, sig / ad.width)); // yuva hafif küçülür: yazı 39'un altına inmesin
-  // rol yazıları beyaz boyanıp altın tonlamayla gelir (style.color "#ffffff"): kendi geçişimizde altın olarak verilir
-  if (ad.__rol) ((ad.__rol = null), ad.clearTint());
-  // ad dökme altın, alt satır (süre, durum) kendi renginde
-  ((ad.__harf = !0), (ad.__harfBas = !0), ad.setText(ad.text), ad.setScale(Math.min(1.1, sig / ad.width)));
-  let gr = ad.context.createLinearGradient(0, 0, 0, ad.height),
-    ton = (c) => (c === "#ffffff" ? ["#fff1c4", "#dca93f"] : [c, c]),
-    [u0, u1] = ton(ad.__renk),
-    [a0, a1] = ton(alt.style.color);
-  (gr.addColorStop(0, u0), gr.addColorStop(0.5, u1), gr.addColorStop(0.5, a0), gr.addColorStop(1, a1), ad.setFill(gr));
-  let pw = ad.displayWidth + 104,
-    ph = ad.displayHeight + 36,
-    pl = (ad.__plaka ??= ad.scene.add.nineslice(0, 0, "z_fiyat_plakasi", void 0, pw, ph, 40, 40, 28, 28));
-  (pl.setSize(pw, ph), pl.setPosition(0, y0 - 6 + ph / 2), ad.setY(y0 - 6 + (ph - ad.displayHeight) / 2));
-  return pl;
-}
 // asalet unvanları: güç eşikleri; her yeni unvan bir kez UNVAN_ELMAS elmas verir
 const UNVAN = [0, 2000, 4000, 7000, 10000, 14000, 19000, 25000, 32000, 40000],
   UNVAN_ELMAS = 150;
@@ -4956,6 +4915,51 @@ var $t = {
   "intro.oneri": "Yeni başlayana önerilen",
   "intro.oneriKisa": "ÖNERİLEN",
   "intro.heroNote": "İlk yoldaşını seç. Diğerleri sefer boyunca saflarına katılacak.",
+  "ana.pazar": "Pazar",
+  "ana.ordu": "Ordu",
+  "ana.arena": "Arena",
+  "ana.savas": "Savaşa gir",
+  "ana.don": "Savaşa dön",
+  "ana.yarim": "{ad}, {n}. dalga yarım kaldı",
+  "ana.gir": "Gir",
+  "ana.ac": "Aç",
+  "ana.hak": "{n} hak",
+  "ana.hazir": "Hazır",
+  "ana.acik": "Savaş sürüyor",
+  "ana.duello": "Rakibe meydan oku",
+  "ana.vorgath": "Devi birlikte devir",
+  "ana.ittSavas": "İttifak Savaşı",
+  "ana.itt": "İttifakınla savaş",
+  "ana.ittYok": "Bir ittifaka katıl",
+  "ana.sonKale": "Son Kale",
+  "ana.sonKaleD": "Kaç dalga dayanırsın?",
+  "ana.sefer": "Günün Savaşı",
+  "ana.seferD": "Her gün yeni kural",
+  "ana.kahramanlar": "Kahramanlar",
+  "ana.kahD": "Onları güçlendir",
+  "ana.kahN": "{n} / {t} kahraman",
+  "ana.tacD": "Kulelerine kalıcı güç ver",
+  "ana.puan": "{n} puan harcanabilir",
+  "ana.cantaD": "Eşya kuşan ve geliştir",
+  "ana.esya": "{n} eşya",
+  "ana.gucD": "Gücünü ve sıranı gör",
+  "ana.sanD": "Emanetler ve başarımlar",
+  "ana.yildiz": "{n} yıldız",
+  "ana.vakaD": "Savaşlarının hikâyesi",
+  "ana.vakaYeni": "Yeni sayfa yazıldı",
+  "ana.magaza": "Mağaza",
+  "ana.magazaD": "Elmas ve paketler",
+  "ana.haberciD": "Dinle, elmas al",
+  "ana.dinle": "Dinle",
+  "ana.talimD": "Oyna, ödül kazan",
+  "ana.talimN": "{n} oyun hazır",
+  "ana.komutan": "Komutan: {ad}",
+  "ana.yeniKule": "Yeni kule: {ad}",
+  "ana.yeniDusman": "Yeni düşman: {ad}",
+  "ana.komutanSec": "Kahramanını seç",
+  "ana.komutanin": "Kahramanın",
+  "ana.takviye": "Takviye al",
+  "ana.takviyeN": "Takviye: {n}",
   "map.treasure": "Krallık Hazinesi",
   "map.diamonds": "Elmas",
   "map.sovereignty": "Hükümdarlık Puanı",
@@ -5224,7 +5228,7 @@ var $t = {
   "sans.naip": "Güneş Hükümdarı hakkı",
   "gel.yildizKilit": "{n}. bölümde",
   "gel.yildizKilitli": "{y}. yıldız, {n}. bölümü geçince açılır",
-  "mg.sekPazar": "Pazar",
+  "mg.sekPazar": "Taşlar",
   "pz.cirak": "Kıvılcım Taşı",
   "pz.usta": "Ejder Taşı",
   "pz.kral": "Hükümdar Taşı",
@@ -6197,17 +6201,17 @@ var $t = {
   "rh.ilk.0": "{hitap}, {k} haritası önünüzde. Her mühür bir savaş alanı.",
   "rh.ilk.1": "İlk ateş Sınır Karakolu’nda yandı. Mühre dokunun.",
   "rh.z1.0": "Karakol ayakta! Yıldızlar Taç Puanı olur: kale ne kadar az yara alırsa o kadar çok.",
-  "rh.sandik": "Haberci Sandığı açıldı: haberciyi dinle, elmas kazan.",
-  "rh.sandikH": "Haberci Sandığı açıldı: dokun, elmasını al.",
+  "rh.sandik": "Pazar açıldı: haberciyi dinle, elmas kazan.",
+  "rh.sandikH": "Pazar açıldı: Haberci’den elmasını al.",
   "rh.vaka": "Zaferini Vakayiname’ye yazdım.",
-  "rh.z1.1": "Her yıldız bir Taç Puanı. Taç Ağacı’nda o puanlarla kulelerine kalıcı güç dökerim. Beğenmezsen puanı geri alır, başka yere harcarsın.",
-  "rh.z1.2": "Kuzgunlarım her şafak yeni bir tehdit getirecek. Günlük Meydan Okuma: her gün başka bir bölüm, başka bir kural. Seriyi yedi gün sürdürürsen Sönmeyen Ateş başarımı senin.",
+  "rh.z1.1": "Her yıldız bir Taç Puanı. Ordu’daki Taç Ağacı’nda o puanlarla kulelerine kalıcı güç dökerim. Beğenmezsen puanı geri alır, başka yere harcarsın.",
+  "rh.z1.2": "Kuzgunlarım her şafak yeni bir tehdit getirecek. Arena’daki Günün Savaşı: her gün başka bir bölüm, başka bir kural. Seriyi yedi gün sürdürürsen Sönmeyen Ateş başarımı senin.",
   "rh.z1.3": "Sıradaki mühür sizi bekliyor: kurtlar değirmeni sardı.",
   "rh.z2.0": "Büyük düşmanlar düşerken ardında emanet bırakır. Şan Salonu’nda onları kuşanır, başarımlarını ve rozetlerini görürsün.",
   "rh.z2.1": "Biz dördümüz krallığın konseyiyiz. Savaştıkça deneyim kazanır, güçleniriz. Kahraman salonunda bizi tanıyın; her savaştan önce yanınıza başka birini alabilirsiniz.",
   "rh.z2.2": "Her zaferi Vakayiname’ye ben yazıyorum. Bir bölümün hikâyesini merak edersen oradan yeniden okuyabilirsin.",
   "rh.z3.0": "Bir bölümde beş yıldız var: üçü seferden, biri Kahramanca, biri Demir zaferinden. Kazandığınız bölümün savaş planında bu iki zorluk açılır.",
-  "rh.z8.0": "Garrik kaçtı ama kuzeyde ölüler uyanıyor. Sonsuz Kuşatma artık açık: dalgalar bitmez, her beşinde bir komutan gelir. Ne kadar dayanırsan rekorun o kadar yükselir.",
+  "rh.z8.0": "Garrik kaçtı ama kuzeyde ölüler uyanıyor. Arena’da Son Kale açıldı: dalgalar bitmez, her beşinde bir komutan gelir. Ne kadar dayanırsan rekorun o kadar yükselir.",
   "rh.z8.1": "Şan Salonu’nda ikinci emanet yuvası açıldı. Artık iki emaneti birden kuşanabilirsin.",
   "daily.title": "Günlük Meydan Okuma",
   "daily.today": "Bugünün kuralı",
@@ -6259,7 +6263,7 @@ var $t = {
   "endless.r1": "Dalgalar bitmez; her dalga bir öncekinden güçlü.",
   "endless.r2": "Her 5 dalgada bir komutan saldırır.",
   "endless.r3": "20 dalgaya dayan: Sonsuz rozeti (+1 Taç Puanı).",
-  "stage.99": "Sonsuz Kuşatma",
+  "stage.99": "Son Kale",
   "stage.99.event": "Ölüler diyarının sınırında savaş hiç bitmez. Ne kadar dayanabilirsin?",
   "hud.waveEndless": "Dalga {n}",
   "end.sonsuz": "Kuşatma Sona Erdi",
@@ -6269,7 +6273,7 @@ var $t = {
   "end.rekorEski": "Önceki rekor: {n} dalga",
   "end.rekor": "Rekor: {n} dalga",
   "end.olduruldu": "{n} düşman yok edildi",
-  "map.endless": "Sonsuz Kuşatma",
+  "map.endless": "Son Kale",
   "map.endlessLocked": "16. bölümü geçince açılır",
   "map.endlessRecord": "Rekor: {n}",
   "map.endlessWaves": "Sonsuz dalga · Rekor {n}",
@@ -6330,7 +6334,7 @@ var $t = {
   "feat.demir_irade": "Demir İrade",
   "feat.demir_irade.d": "10 bölümde Demir zorluğunu geç.",
   "feat.sonsuz": "Yıkılmayan Sur",
-  "feat.sonsuz.d": "Sonsuz Kuşatma’da 30. dalgaya ulaş.",
+  "feat.sonsuz.d": "Son Kale’de 30. dalgaya ulaş.",
   "feat.emanet": "Emanetçi",
   "feat.emanet.d": "Bütün emanetleri topla.",
   "feat.efsane_usta": "Efsane Usta",
@@ -6576,6 +6580,51 @@ var Ls = {
   "intro.oneri": "Recommended to start",
   "intro.oneriKisa": "RECOMMENDED",
   "intro.heroNote": "Choose your first companion. The others will join you along the campaign.",
+  "ana.pazar": "Market",
+  "ana.ordu": "Army",
+  "ana.arena": "Arena",
+  "ana.savas": "To battle",
+  "ana.don": "Resume battle",
+  "ana.yarim": "{ad}, left at wave {n}",
+  "ana.gir": "Enter",
+  "ana.ac": "Open",
+  "ana.hak": "{n} left",
+  "ana.hazir": "Ready",
+  "ana.acik": "War is on",
+  "ana.duello": "Take a rival’s castle",
+  "ana.vorgath": "Four heroes, one giant",
+  "ana.ittSavas": "Alliance War",
+  "ana.itt": "Fight beside your alliance",
+  "ana.ittYok": "Join an alliance",
+  "ana.sonKale": "Last Castle",
+  "ana.sonKaleD": "How many waves can you hold?",
+  "ana.sefer": "Battle of the Day",
+  "ana.seferD": "A new rule every day",
+  "ana.kahramanlar": "Heroes",
+  "ana.kahD": "Strengthen your commanders",
+  "ana.kahN": "{n} / {t} heroes",
+  "ana.tacD": "Give your towers lasting power",
+  "ana.puan": "{n} points to spend",
+  "ana.cantaD": "Equip and improve items",
+  "ana.esya": "{n} items",
+  "ana.gucD": "See your power and rank",
+  "ana.sanD": "Relics and achievements",
+  "ana.yildiz": "{n} stars",
+  "ana.vakaD": "The story of your battles",
+  "ana.vakaYeni": "A new page is written",
+  "ana.magaza": "Shop",
+  "ana.magazaD": "Diamonds and packs",
+  "ana.haberciD": "Hear the herald for diamonds",
+  "ana.dinle": "Listen",
+  "ana.talimD": "Win rewards in short games",
+  "ana.talimN": "{n} games ready",
+  "ana.komutan": "Commander: {ad}",
+  "ana.yeniKule": "New tower: {ad}",
+  "ana.yeniDusman": "New enemy: {ad}",
+  "ana.komutanSec": "Choose your hero",
+  "ana.komutanin": "Your hero",
+  "ana.takviye": "Reinforce",
+  "ana.takviyeN": "Reinforcements: {n}",
   "map.treasure": "Royal Treasury",
   "map.diamonds": "Diamonds",
   "map.sovereignty": "Sovereignty Points",
@@ -6844,7 +6893,7 @@ var Ls = {
   "sans.naip": "Sun Sovereign right",
   "gel.yildizKilit": "Level {n}",
   "gel.yildizKilitli": "Star {y} unlocks after level {n}",
-  "mg.sekPazar": "Market",
+  "mg.sekPazar": "Stones",
   "pz.cirak": "Spark Stone",
   "pz.usta": "Dragon Stone",
   "pz.kral": "Crown Stone",
@@ -7817,17 +7866,17 @@ var Ls = {
   "rh.ilk.0": "{hitap}, the map of {k} lies before you. Every seal is a battlefield.",
   "rh.ilk.1": "The first fire was lit at the Border Outpost. Tap its seal.",
   "rh.z1.0": "The outpost stands! Stars become Crown Points: the less the castle bleeds, the more.",
-  "rh.sandik": "The Herald’s Chest is open: hear the herald out for diamonds.",
-  "rh.sandikH": "The Herald’s Chest is open: tap it for diamonds.",
+  "rh.sandik": "The Market is open: hear the herald out for diamonds.",
+  "rh.sandikH": "The Market is open: collect your diamonds from the Herald.",
   "rh.vaka": "I wrote your victory into the Chronicle.",
-  "rh.z1.1": "Every star is a Crown Point. In the Crown Tree I forge them into lasting power for your towers. Don’t like it? Take the point back and spend it elsewhere.",
-  "rh.z1.2": "My ravens will bring a new threat every dawn. The Daily Challenge: a different stage and a different rule each day. Keep the streak for seven days and the Undying Flame feat is yours.",
+  "rh.z1.1": "Every star is a Crown Point. In the Crown Tree, under Army, I forge them into lasting power for your towers. Don’t like it? Take the point back and spend it elsewhere.",
+  "rh.z1.2": "My ravens will bring a new threat every dawn. Battle of the Day, in the Arena: a different stage and a different rule each day. Keep the streak for seven days and the Undying Flame feat is yours.",
   "rh.z1.3": "The next seal awaits: wolves surround the mill.",
   "rh.z2.0": "Great foes leave relics behind when they fall. In the Hall of Glory you equip them and see your achievements and badges.",
   "rh.z2.1": "The four of us are the kingdom’s council. We grow stronger with every battle. Meet us in the Hero hall; before each battle you may bring a different one of us.",
   "rh.z2.2": "I write every victory into the Chronicle. If you wonder what happened in a stage, you can read its story there again.",
   "rh.z3.0": "Each stage holds five stars: three from the campaign, one for a Heroic win and one for an Iron win. Both difficulties open in the battle plan of a stage you have won.",
-  "rh.z8.0": "Garrik has fled, but the dead are waking in the north. Endless Siege is open: the waves never end, and every fifth brings a commander. The longer you hold, the higher your record.",
+  "rh.z8.0": "Garrik has fled, but the dead are waking in the north. Last Castle is open in the Arena: the waves never end, and every fifth brings a commander. The longer you hold, the higher your record.",
   "rh.z8.1": "A second relic slot has opened in the Hall of Glory. You can now wear two relics at once.",
   "daily.title": "Daily Challenge",
   "daily.today": "Today’s rule",
@@ -7879,7 +7928,7 @@ var Ls = {
   "endless.r1": "The waves never end; each is stronger than the last.",
   "endless.r2": "A commander attacks every 5 waves.",
   "endless.r3": "Hold 20 waves: Endless badge (+1 Crown Point).",
-  "stage.99": "Endless Siege",
+  "stage.99": "Last Castle",
   "stage.99.event": "At the border of the land of the dead the war never ends. How long can you hold?",
   "hud.waveEndless": "Wave {n}",
   "end.sonsuz": "The Siege Ends",
@@ -7889,7 +7938,7 @@ var Ls = {
   "end.rekorEski": "Previous record: {n} waves",
   "end.rekor": "Record: {n} waves",
   "end.olduruldu": "{n} enemies defeated",
-  "map.endless": "Endless Siege",
+  "map.endless": "Last Castle",
   "map.endlessLocked": "Unlocks after stage 16",
   "map.endlessRecord": "Record: {n}",
   "map.endlessWaves": "Endless waves · Record {n}",
@@ -7950,7 +7999,7 @@ var Ls = {
   "feat.demir_irade": "Iron Will",
   "feat.demir_irade.d": "Clear 10 stages on Iron difficulty.",
   "feat.sonsuz": "Unbroken Wall",
-  "feat.sonsuz.d": "Reach wave 30 in the Endless Siege.",
+  "feat.sonsuz.d": "Reach wave 30 in the Last Castle.",
   "feat.emanet": "Keeper of Relics",
   "feat.emanet.d": "Collect every relic.",
   "feat.efsane_usta": "Legendary Master",
@@ -18204,15 +18253,10 @@ class _s extends Phaser.Scene {
       this.dunyaOlcekle(),
       this.drawAmbient(),
       this.add.image(0, 0, "vinyet").setOrigin(0).setDisplaySize(T, w).setAlpha(0.75).setDepth(50),
-      this.drawTopBar(),
-      this.drawBottomBar(),
-      this.drawRekabet(),
-      this.drawSonsuz(),
-      this.drawGunluk(),
-      this.drawSandik(),
+      anaUst(this),
+      anaAlt(this),
       this.muhurKontrol(),
       this.hamiKontrol(),
-      this.drawResume(),
       this.setupScroll(),
       this.revealNewStage());
     sayfaBirak(this, ["efx_kazanim_parilti", "efx_seviye_atlama", "son_sahne"]);
@@ -18639,20 +18683,14 @@ class _s extends Phaser.Scene {
       hw = 110 * k,
       xs = ce.filter((d) => d.playable && d.id <= 32 && (At(d.id) || this.nodes?.get(d.id)?.visible)).map((d) => ({ x: d.mapPos.x * k - Ke, y: d.mapPos.y * k + (this.world?.y ?? 0) })),
       mr = 62 * k,
-      // sağ sütundaki levhalar (haberci, günün savaşı, sonsuz): dinlenen haritada bölüm düğümü bunların altında kalmaz (dar ekranda, katlanır telefonda belirgin)
-      sx0 = at - Be - SUTUN_X - sutunSig() * SUTUN_K * 0.5,
-      sut = [0, 1, 2].map((i) => sutunY(i) - 104 * SUTUN_K),
-      // sol alttaki düello, lig ve ittifak düğmeleri de düğüm örtmez
-      rk = this.rekabetYer,
-      ortulu = (q, c) => q.x - c + hw > sx0 && q.x - c - mr < at && sut.some((y) => q.y + mr * 1.5 > y && q.y - mr < y + 262),
+      sx0 = at - 8,
       // önce madalyon (ağırlık 10), sonra yıldız şeridi kesilmesin; sıkışık bölgede ikisi birden olmuyorsa madalyon tam kalır
-      kesik = (c) => xs.reduce((n, q) => n + (q.x - c - mr < 0 && q.x - c + mr > 0 ? 10 : 0) + (q.x - c - hw < 0 && q.x - c + hw > 0 ? 1 : 0) + (ortulu(q, c) ? 4 : 0) + (rk && q.x - c - mr < rk.x && q.x - c + mr > 0 && q.y + mr * 1.5 > rk.y0 && q.y - mr < rk.y ? 5 : 0), kilitYari(c)),
+      kesik = (c) => xs.reduce((n, q) => n + (q.x - c - mr < 0 && q.x - c + mr > 0 ? 10 : 0) + (q.x - c - hw < 0 && q.x - c + hw > 0 ? 1 : 0), kilitYari(c)),
       // 3. çağ kilidi: yarısı levhanın altında durmaz, ya bütün görünür ya ekranın dışındadır
       kx = (ys - 150) * k - Ke,
       kl = 175 * k,
       kilitYari = (c) => (kx - c + kl > sx0 && kx - c - kl < at ? 3 : 0),
       aday = [sc, kx + kl - sx0 + 6, kx - kl - at - 4];
-    if (rk) for (let { x, y } of xs) y + mr * 1.5 > rk.y0 && y - mr < rk.y && aday.push(x - mr - rk.x - 6);
     for (let { x } of xs) aday.push(x - hw - sol, x + hw + 4, x - mr - 8, x + mr + 4, x + hw - sx0 + 6); // kesik düğümü tam göster ya da tam sakla
     let en = sc,
       ek = kesik(sc);
@@ -18660,13 +18698,13 @@ class _s extends Phaser.Scene {
       c = Phaser.Math.Clamp(c, this.minScroll(), this.maxScroll());
       let n = kesik(c);
       // odaklanılan bölüm ekranda ve sağ sütunun solunda kaldıkça harita daha uzağa kayabilir
-      let yakin = odak === void 0 ? Math.abs(c - sc) <= 420 : odak - c >= at * 0.28 && odak - c + hw <= at - Be - 2 * SUTUN_X;
+      let yakin = odak === void 0 ? Math.abs(c - sc) <= 420 : odak - c >= at * 0.28 && odak - c + hw <= at * 0.72;
       if ((yakin || c === sc) && (n < ek || (n === ek && Math.abs(c - sc) < Math.abs(en - sc)))) ((en = c), (ek = n));
     }
     return en;
   }
   focusOn(e, t = !1) {
-    let s = this.dugumKesmesiz(Phaser.Math.Clamp(e * this.dOlcek - (at - SUTUN_X - Be) / 2, this.minScroll(), this.maxScroll()), e * this.dOlcek - Ke);
+    let s = this.dugumKesmesiz(Phaser.Math.Clamp(e * this.dOlcek - at / 2, this.minScroll(), this.maxScroll()), e * this.dOlcek - Ke);
     if (!t) return this.setScroll(s);
     let a = { v: this.scroll };
     this.tweens.add({ targets: a, v: s, duration: 900, ease: "Sine.InOut", onUpdate: () => this.setScroll(a.v) });
@@ -19025,7 +19063,7 @@ class _s extends Phaser.Scene {
           nokta("acik", q);
           let ip = this.add.image(q.x, q.y, "parcacik").setTint(16766080).setBlendMode(Phaser.BlendModes.ADD).setScale(3).setAlpha(0);
           (W.addAt(ip, ilk + 1), akis.push({ ip, f: i / nk.length }));
-        } else nokta("kilit", q);
+        }
       });
     }
     // sıradaki bölüme akan ışık: noktalar sırayla yanıp söner (yol oraya gidiyor hissi)
@@ -19226,6 +19264,8 @@ class _s extends Phaser.Scene {
     )
       n.setAlpha(e.playable ? 0.7 : 0.45).setScale(0.8);
     if (e.era === 2 && !cag2Acik()) n.setAlpha(0.3);
+    // sade harita: sıradaki üç kilitli yer görünür, ötesi sislerin ardında
+    if (!s && !e.kizilay && e.id > (this.siradaki ?? 1) + 3) n.setVisible(!1);
     if (s) {
       let y = this.add.graphics();
       (y.fillStyle(0, 0.45),
@@ -19255,41 +19295,6 @@ class _s extends Phaser.Scene {
               .setAlpha(dolu[k] ? 1 : 0.7),
           );
     }
-    if (i && M("harita_bayragi")) {
-      let y = this.add.image(66, 34, "harita_bayragi").setOrigin(0.2, 1);
-      (y.setScale(78 / y.height),
-        n.add(y),
-        this.tweens.add({
-          targets: y,
-          scaleX: y.scaleX * 0.86,
-          duration: 700 + e.id * 37,
-          yoyo: !0,
-          repeat: -1,
-          ease: "Sine.InOut",
-        }));
-    } else if (i) {
-      let y = this.add.graphics();
-      (y.fillStyle(3811866, 1),
-        y.fillRect(40, -70, 4, 66),
-        y.fillStyle(15255674, 1),
-        y.fillCircle(42, -72, 4),
-        n.add(y));
-      let k = this.add.graphics();
-      (k.fillStyle(2307162, 1),
-        k.fillTriangle(0, 0, 40, 9, 0, 22),
-        k.fillStyle(15255674, 1),
-        k.fillCircle(12, 11, 4),
-        k.setPosition(44, -68),
-        n.add(k),
-        this.tweens.add({
-          targets: k,
-          scaleX: 0.82,
-          duration: 700 + e.id * 37,
-          yoyo: !0,
-          repeat: -1,
-          ease: "Sine.InOut",
-        }));
-    }
     if (r) {
       let y = this.add.circle(0, 0, 54).setStrokeStyle(4, 15245408, 0.9);
       (n.addAt(y, 0),
@@ -19308,9 +19313,10 @@ class _s extends Phaser.Scene {
     }
     // dönüş ziyareti: havanın rozeti (ay, kar, şimşek); karşı saldırı seçilmediyse kılıç rozeti yok, soru işareti
     let hr = { gece: "donus_muhru_ay", kis: "donus_muhru_kar", firtina: "donus_muhru_simsek" }[e.hava];
-    if (hr && M(hr) && !e.secimsiz) n.add(wt(C(this, 50, -58, hr, 1), 58).setAlpha(s || i ? 1 : 0.7));
-    else if (e.secimsiz && e.tur === "secim" && M("ikon_soru")) n.add(wt(this.add.image(50, -58, "ikon_soru"), 62));
-    else if (e.secimsiz && e.tur === "secim") n.add(Kutu(this, 50, -58, "?", "soru", { kontur: ["#1a0604", 7], kok: [0.5, 0.5] }));
+    if (!r) hr = null;
+    if (hr && M(hr) && !e.secimsiz) n.add(wt(C(this, 50, -58, hr, 1), 58));
+    else if (r && e.secimsiz && e.tur === "secim" && M("ikon_soru")) n.add(wt(this.add.image(50, -58, "ikon_soru"), 62));
+    else if (r && e.secimsiz && e.tur === "secim") n.add(Kutu(this, 50, -58, "?", "soru", { kontur: ["#1a0604", 7], kok: [0.5, 0.5] }));
     // düşen yer: ilk ziyaret düğümünün yanında yırtık sancak (geri alınana kadar)
     if (e.tur === "tanitim" && yerDustu(e.harita) && M("dusmus_yer_bayragi")) {
       let bg = wt(C(this, -62, -40, "dusmus_yer_bayragi", 1), 96).setOrigin(0.5, 0.9);
@@ -19548,8 +19554,8 @@ class _s extends Phaser.Scene {
           let son = [P().treasure ?? 0, P().diamonds ?? 0][birim],
             s0 = { v: once[birim] },
             olcek = yazi.scale;
-          yazi.setText(sayiYaz(once[birim]));
-          this.tweens.add({ targets: s0, v: son, duration: 600, ease: "Cubic.Out", onUpdate: () => yazi.active && yazi.setText(sayiYaz(s0.v)) });
+          keseYaz(yazi, once[birim]);
+          this.tweens.add({ targets: s0, v: son, duration: 600, ease: "Cubic.Out", onUpdate: () => keseYaz(yazi, s0.v) });
           this.tweens.add({ targets: yazi, scale: olcek * 1.25, duration: 150, yoyo: !0, repeat: 1 });
           V("sayac_tik", { volume: 0.6 });
         }
@@ -19623,11 +19629,12 @@ class _s extends Phaser.Scene {
         this.focusOn(n.x);
         return { x: n.x * this.world.scaleX + this.world.x, y: n.y * this.world.scaleY + this.world.y, w: 130 * this.world.scaleX, h: 130 * this.world.scaleX };
       },
-      alt = (k) => () => this.altDugme?.[k] ?? null,
+      yer = (k) => () => this.anaYer?.[k] ?? null,
+      portre = () => this.portreYer ?? null,
       sira = null,
       anahtar = null,
       // ilk yeni Vakayiname sayfasında Aldric'in tek cümlesi (bir kez)
-      vakaAdim = !r.vaka && (t.yeniVaka || t.yeniMektup) ? [{ kim: "aldric", metin: m("rh.vaka"), hedef: alt(2), isaret: "vaka" }] : [];
+      vakaAdim = !r.vaka && (t.yeniVaka || t.yeniMektup) ? [{ kim: "aldric", metin: m("rh.vaka"), hedef: portre, isaret: "vaka" }] : [];
     // çoktan geçilmiş aşamaların anlatımı sessizce kapanır (eski kayıtla gelen oyuncu hepsini art arda görmesin)
     // her zaferden sonra yalnız bir yeni sistem anlatılır (oyuncu bir seferde bir şey öğrenir)
     for (let [k, sonra] of [["ilk", 2], ["z1", 3], ["z2", 4], ["z3", 5], ["z4", 6], ["z5", 7], ["z6", 8], ["z8", 18]]) if (!r[k] && y(sonra)) r[k] = !0;
@@ -19639,27 +19646,27 @@ class _s extends Phaser.Scene {
         ]));
     else if (!r.z1 && y(1))
       // 1. zafer: yıldızlar ve sıradaki mühür
-      ((anahtar = "z1"), (sira = [{ kim: "aldric", metin: m("rh.z1.0"), hedef: () => this.ustPlaka?.[2] ?? null }, { kim: "aldric", metin: m(habercisiz() ? "rh.sandikH" : "rh.sandik"), hedef: () => ({ x: T - Be - SUTUN_X, y: sutunY(0) + 10, w: 190, h: 250 }) }, ...vakaAdim, ...(y(2) ? [] : [{ kim: "aldric", metin: m("rh.z1.3"), hedef: dugum(2) }])]));
+      ((anahtar = "z1"), (sira = [{ kim: "aldric", metin: m("rh.z1.0"), hedef: dugum(1) }, { kim: "aldric", metin: m(habercisiz() ? "rh.sandikH" : "rh.sandik"), hedef: yer("pazar") }, ...vakaAdim, ...(y(2) ? [] : [{ kim: "aldric", metin: m("rh.z1.3"), hedef: dugum(2) }])]));
     // 2. zafer: kahraman konseyi
-    else if (!r.z2 && y(2)) ((anahtar = "z2"), (sira = [{ kim: "aldric", metin: m(canta().length ? "ders.esya.0" : "rh.z2.1"), hedef: alt(0) }]));
+    else if (!r.z2 && y(2)) ((anahtar = "z2"), (sira = [{ kim: "aldric", metin: m(canta().length ? "ders.esya.0" : "rh.z2.1"), hedef: yer("ordu") }]));
     // 3. zafer: Taç Ağacı (artık harcanacak birkaç puan var)
-    else if (!r.z3 && y(3)) ((anahtar = "z3"), (sira = [{ kim: "thorgar", metin: m("rh.z1.1"), hedef: alt(1) }]));
+    else if (!r.z3 && y(3)) ((anahtar = "z3"), (sira = [{ kim: "thorgar", metin: m("rh.z1.1"), hedef: yer("ordu") }]));
     // 4. zafer: günlük meydan okuma
-    else if (!r.z4 && y(4)) ((anahtar = "z4"), (sira = [{ kim: "sarya", metin: m("rh.z1.2"), hedef: () => ({ x: T - Be - SUTUN_X, y: sutunY(1) + 10, w: 190, h: 250 }) }]));
+    else if (!r.z4 && y(4)) ((anahtar = "z4"), (sira = [{ kim: "sarya", metin: m("rh.z1.2"), hedef: yer("arena") }]));
     // 5. zafer: beş yıldız ve zorluklar
     else if (!r.z5 && y(5)) ((anahtar = "z5"), (sira = [{ kim: "aldric", metin: m("rh.z3.0"), hedef: dugum(1) }]));
     // 6. zafer: Şan Salonu (emanetler, başarımlar)
-    else if (!r.z6 && y(6)) ((anahtar = "z6"), (sira = [{ kim: "velmora", metin: m("rh.z2.0"), hedef: alt(3) }]));
+    else if (!r.z6 && y(6)) ((anahtar = "z6"), (sira = [{ kim: "velmora", metin: m("rh.z2.0"), hedef: portre }]));
     // 7. zafer: Vakayiname
-    else if (!r.z7 && y(7)) ((anahtar = "z7"), (sira = [{ kim: "velmora", metin: m("rh.z2.2"), hedef: alt(2) }]));
+    else if (!r.z7 && y(7)) ((anahtar = "z7"), (sira = [{ kim: "velmora", metin: m("rh.z2.2"), hedef: portre }]));
     else if (!r.z8 && y(16))
       ((anahtar = "z8"),
         (sira = [
-          { kim: "velmora", metin: m("rh.z8.0"), hedef: () => ({ x: T - Be - SUTUN_X, y: sutunY(2) + 20, w: 190, h: 250 }) },
-          { kim: "velmora", metin: m("rh.z8.1"), hedef: alt(3) },
+          { kim: "velmora", metin: m("rh.z8.0"), hedef: yer("arena") },
+          { kim: "velmora", metin: m("rh.z8.1"), hedef: portre },
         ]));
     if (!sira && !r.hz && r.z2 && (t.treasure ?? 0) >= 40 * HZ)
-      ((anahtar = "hz"), (sira = [{ kim: "aldric", metin: m("rh.hz.0", hk()), hedef: () => this.ustPlaka?.[0] ?? null }, { kim: "aldric", metin: m("rh.z2.1"), hedef: alt(0) }]));
+      ((anahtar = "hz"), (sira = [{ kim: "aldric", metin: m("rh.hz.0", hk()), hedef: () => this.ustPlaka?.[0] ?? null }, { kim: "aldric", metin: m("rh.z2.1"), hedef: yer("ordu") }]));
     else if (!sira && !r.el && (t.diamonds ?? 0) >= ELMAS.ikinciSans) ((anahtar = "el"), (sira = [{ kim: "thorgar", metin: m("rh.el.0", hk()), hedef: () => this.ustPlaka?.[1] ?? null }]));
     if (!sira && vakaAdim.length) ((anahtar = "vaka"), (sira = vakaAdim));
     if (!sira) return void (!this.rehberGosterildi && takvimHazir() && this.takvimAc());
@@ -19674,102 +19681,6 @@ class _s extends Phaser.Scene {
         this.time.delayedCall(500, () => this.rehberKontrol());
       }));
   }
-  drawTopBar() {
-    let e = P(),
-      t = Be,
-      s = T - Be,
-      a = this.add.graphics().setDepth(60);
-    // düz lacivert şerit yerine haritayı kapatmayan yumuşak gölge; kaynaklar savaştaki plakalarla aynı tasarım
-    (a.fillGradientStyle(396060, 396060, 396060, 396060, 0.9, 0.9, 0, 0), a.fillRect(-Ke, 0, at, 170));
-    // dört plaka da aynı boyda ve aynı çizgide
-    let UC = 77,
-      kp = Math.min(450, Math.floor((T - 2 * Be - 3 * 14) / 4)),
-      kx = t + kp / 2;
-    if (M("hud_kaynak_plakasi")) {
-      // büyük paket sahibinin isim çerçevesi aynı yuvaya oturur (iki çerçeve plakayla aynı ölçüde çizildi)
-      let ck = [null, "isim_cerceve_hami", "isim_cerceve_naip"][hamiDuzey()],
-        _ = this.add.image(kx, UC, ck && M(ck) ? ck : "hud_kaynak_plakasi").setDepth(60.5);
-      _.setDisplaySize(kp, (kp * _.height) / _.width);
-      this.isimPlaka = _;
-    }
-    // plakanın yuvarlak yuvasında seçili kahramanın portresi (taç yerine): krallığın yüzü komutanın kahramanı
-    let pk = "kahraman_" + (e.hero || "aldric") + "_portre",
-      px = kx - kp / 2 + kp * PLAKA_YUVA.mad;
-    if (this.textures.exists(pk)) {
-      let pr = this.add.image(px, UC, pk).setDepth(61),
-        R = 0.0914 * kp;
-      let fo = xt[pk]?.focus ?? { x: 0.5, y: 0.4, span: 0.6 };
-      pr.setOrigin(fo.x, fo.y).setScale((R * 2.1) / (fo.span * Math.min(pr.width, pr.height)));
-      let mk = this.make.graphics({}, !1);
-      (mk.fillStyle(16777215), mk.fillCircle(px, UC, R), pr.setMask(mk.createGeometryMask()));
-      let hl = this.add.graphics().setDepth(61.1);
-      (hl.lineStyle(3, 13081150, 1), hl.strokeCircle(px, UC, R + 1));
-    } else wt(C(this, px, UC, "ikon_tac", 1), 62).setDepth(61);
-    (0,
-      Kutu(this, kx - kp / 2 + kp * 0.4, 70, G(e.kingdom || m("intro.kingdomDefault")), "baslikAltin")
-        .setLetterSpacing(3)
-        .setDepth(61),
-      0);
-    {
-      // krallık adı plakanın sağ süsüne binmez
-      plakaOturt(this.children.list.at(-1), kx - kp / 2, UC, kp, "HE", PLAKA_YUVA.x, 0.3);
-      if (this.isimPlaka) Cam(this, this.isimPlaka)?.setDepth(61);
-    }
-    // Krallık Gücü: krallık plakasının altında; yükseldiyse sayaç tırmanır. Dokununca güç ve sıralama penceresi
-    {
-      let gk = (n) => (hamiDuzey() ? m(hamiDuzey() === 2 ? "mg.naip" : "mg.hami") + " · " : "") + m("guc.kisa", { n }),
-        g = kralGucu().toplam,
-        once = e.sonGuc ?? g,
-        gx = kx - kp / 2 + kp * PLAKA_YUVA.mad,
-        GY = UC + (kp * PLAKA_YUVA.oran) / 2 + 12, // plakanın hemen altı
-        ik = M("guc_amblemi") ? "guc_amblemi" : "ikon_kilic";
-      // güç haritanın üstünde boşta durmasın: koyu, altın kenarlı küçük levha; genişliği yazıya göre biçilir
-      let gy = Kutu(this, gx + 40, GY, gk(sayiYaz(Math.max(once, g))), "gucDeger", { boy: kp < 440 ? 26 : 30, kok: [0, 0.5] }).setDepth(61.2),
-        lw = gy.width + 98,
-        lv = this.add.graphics().setDepth(60.8);
-      (lv.fillStyle(0, 0.45), lv.fillRoundedRect(gx - 38, GY - 25, lw, 54, 27), lv.fillStyle(724529, 0.94), lv.fillRoundedRect(gx - 40, GY - 28, lw, 54, 27), lv.lineStyle(2.5, 13081150, 1), lv.strokeRoundedRect(gx - 40, GY - 28, lw, 54, 27));
-      gy.setText(gk(sayiYaz(once)));
-      wt(C(this, gx, GY, ik, 1), 46).setDepth(61.1);
-      if (g > once) {
-        let o = { v: once };
-        this.tweens.add({ targets: o, v: g, delay: 900, duration: 1400, ease: "Cubic.Out", onUpdate: () => gy.setText(gk(sayiYaz(o.v))), onComplete: () => (Ie("seviye_atlama", "muhur", { volume: 0.6 }), this.tweens.add({ targets: gy, scale: 1.12, yoyo: !0, duration: 160 })) });
-      }
-      e.sonGuc !== g && ((e.sonGuc = g), j());
-      let zn = this.add.zone(gx - 40 + lw / 2, GY + 4, Math.max(lw, 110), 110).setInteractive({ useHandCursor: !0 }).setDepth(62);
-      zn.on("pointerup", () => (V("ui_tik"), this.gucPanel()));
-    }
-    let r = [
-        ["ikon_hazine", sayiYaz(e.treasure ?? 0), 0.57], // sandık yuva halkasını kaplıyordu
-        ["ikon_elmas", sayiYaz(e.diamonds ?? 0), 0.62],
-        ["ikon_yildiz_hud", sayiYaz(bt()), 0.62],
-      ],
-      o = 14,
-      kt = r.map(([l, d]) => Kutu(this, 0, 72, d, "sayacAltin", { boy: 36, kok: [0.5, 0.5] }).setDepth(61)),
-      n = kp;
-    this.ustPlaka = [];
-    r.forEach(([l, d, h], u) => {
-      let f = s - (r.length - u) * (n + o) + o + n / 2;
-      this.ustPlaka.push({ x: f, y: UC, w: n, h: Math.round(n * PLAKA_YUVA.oran) });
-      let lv = null;
-      if (M("hud_kaynak_plakasi")) {
-        lv = this.add.image(f, UC, "hud_kaynak_plakasi").setDepth(60.5);
-        lv.setDisplaySize(n, (n * lv.height) / lv.width);
-      }
-      madalyonSimge(this, f - n / 2, UC, n, l).setDepth(61);
-      ((this.plakaYazi ??= [])[u] = altinRakam(kt[u], l === "ikon_hazine" ? "#f2c45a" : l === "ikon_elmas" ? "#9fd0ff" : "#f0d9a8"));
-      // elmasta sağdaki + mührüne de yer kalır: kullanılabilir yuva solda biter
-      plakaOturt(this.plakaYazi[u], f - n / 2, UC, n, "88", PLAKA_YUVA.x, PLAKA_YUVA.en);
-      if (lv) Cam(this, lv)?.setDepth(this.plakaYazi[u].depth);
-      if (l === "ikon_elmas") {
-        // elmas plakası: sağ ucunda "+" mührü, dokununca Kraliyet Hazinedarı açılır
-        let px = f + n / 2 - n * 0.075;
-        if (M("ui_dugme_yuvarlak")) this.add.image(px, UC, "ui_dugme_yuvarlak").setDisplaySize(n * 0.17, n * 0.17).setDepth(61.5);
-        Kutu(this, px, UC - 2, "+", "arti", { kok: [0.5, 0.5] }).setDepth(61.6);
-        let zn = this.add.zone(f, UC, n, 130).setInteractive({ useHandCursor: !0 }).setDepth(62);
-        zn.on("pointerup", () => !this.modal.length && !this.drag?.moved && (V("ui_tik"), this.magaza()));
-      }
-    });
-  }
   plakaYenile() {
     let t = P(),
       d = [t.treasure ?? 0, t.diamonds ?? 0, bt()];
@@ -19781,67 +19692,9 @@ class _s extends Phaser.Scene {
     this._plSon = d.slice();
     (this.plakaYazi ?? []).forEach((x, i) => x?.scene && (x.setText(sayiYaz(d[i])), x._sig?.()));
   }
-  // Haberci sandığı: ödüllü reklam karşılığı elmas (REKLAM ayarları); büyük sandık her 10.'da. Günlük sınır yalnız beklemesiz açanda (sandikDoldu).
-  drawSandik() {
-    let acik = (P().bestStars?.[1] ?? 0) > 0,
-      x = T - Be - SUTUN_X,
-      y = sutunY(0),
-      c = this.add.container(x, y).setDepth(61).setScale(SUTUN_K);
-    this.sandikC = c;
-    if (acik && M("z_isik")) {
-      let isk = this.add.image(0, 0, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.6).setTint(10479871);
-      (isk.setScale(210 / isk.width), c.add(isk), this.tweens.add({ targets: isk, angle: 360, duration: 15000, repeat: -1 }));
-    }
-    let g = this.add.graphics();
-    (g.fillStyle(0, 0.55), g.fillCircle(0, 4, 62), g.fillStyle(acik ? 1712194 : 1315860, 1), g.fillCircle(0, 0, 58), c.add(g));
-    let sk = M("haberci_sandigi") ? "haberci_sandigi" : "ikon_hazine",
-      sandikIk = null;
-    if (M(sk)) {
-      let r = wt(C(this, 0, -2, sk, 1), sk === "haberci_sandigi" ? 92 : 78);
-      ((sandikIk = r), acik || r.setTint(5263440), c.add(r));
-      // sandık hafifçe nefes alır: dokunulabilir olduğu belli olsun
-      acik && this.tweens.add({ targets: r, scale: r.scale * 1.06, yoyo: !0, repeat: -1, duration: 1300, ease: "Sine.InOut" });
-    }
-    if (M("brf_madalyon_kule")) {
-      let fr = this.add.image(0, 0, "brf_madalyon_kule");
-      (fr.setScale(126 / 0.72 / fr.width), fr.setY(-(0.538 - 0.5) * fr.displayHeight), acik || fr.setTint(8421504), c.add(fr));
-    }
-    let ad = Kutu(this, 0, 92, G(m(habercisiz() ? "reklam.al" : "sandik.adK")), acik ? "sutunMavi" : "sutunKapali", { kok: [0.5, 0.5], harf: 2, golge: [0, 2, "#000", 5, !1, !0] }),
-      alt = Kutu(this, 0, 116, "", "bilgi", { boy: 24, kok: [0.5, 0.5], golge: [0, 2, "#000", 4, !1, !0] }),
-      yaz = () => {
-        let r = reklamKayit(),
-          gn = r.gunSandik ?? 0;
-        let dolu = acik && sandikDoldu();
-        ad.setText(G(m(dolu ? "sandik.bitti" : habercisiz() ? "reklam.al" : "sandik.adK")));
-        // N171: günlük sınıra varınca sandık soluk (dokunulamaz) görünür
-        sandikIk && acik && (dolu ? sandikIk.setTint(5263440) : sandikIk.clearTint());
-        alt.setText(!acik ? m("sandik.kilit") : sandikDoldu() ? m("sandik.yarin") : gn < REKLAM.gunIlkCift ? m("sandik.cift", { n: REKLAM.gunIlkCift - gn }) : m("sandik.buyuk", { n: REKLAM.buyukSandikHer - ((r.sandikToplam ?? 0) % REKLAM.buyukSandikHer) }));
-        sutunEtiket(ad, alt, 88, sutunSig());
-      };
-    (yaz(), c.add([ad.__plaka, ad, alt]));
-    this.sandikYaz = yaz;
-    if (acik) this.tweens.add({ targets: c, scale: SUTUN_K * 1.04, duration: 1200, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
-    let mesgul = !1,
-      zn = this.add.zone(0, 30, 160, 200).setInteractive({ useHandCursor: !0 });
-    (zn.on("pointerup", async () => {
-      if (this.modal.length || this.drag?.moved || mesgul) return;
-      if (!acik) return this.toast(m("sandik.kilit"));
-      if (sandikDoldu()) return this.toast(m("sandik.yarin"));
-      (V("ui_tik"), (mesgul = !0));
-      let ok = await reklamIzle(this, "sandik");
-      mesgul = !1;
-      if (!ok) return;
-      let odul = sandikKazan();
-      if (!odul) return;
-      let { el, buyuk } = odul;
-      yaz();
-      this.sandikOdul(el, buyuk);
-    }),
-      c.add(zn));
-  }
   sandikOdul(el, buyuk, kaynak) {
     // elmaslar (ya da hazine) kaynaktan üst plakaya uçar, plakadaki sayı tırmanır; kaynak verilmezse haberci sandığı
-    let c = kaynak ?? this.sandikC,
+    let c = kaynak,
       hzn = kaynak?.hazine,
       hp = this.ustPlaka?.[hzn ? 0 : 1],
       yazi = hp && this.plakaYazi?.[hzn ? 0 : 1],
@@ -19864,7 +19717,7 @@ class _s extends Phaser.Scene {
     for (let k = 0; k < adet; k++) {
       let e = C(this, c.x + (Math.random() - 0.5) * 50, c.y - 10, hzn ? "ikon_hazine" : "ikon_elmas", 1).setDepth(kaynak ? 400 : 69);
       wt(e, 34);
-      let hx = hp ? hp.x - hp.w / 2 + hp.w * PLAKA_YUVA.mad : c.x,
+      let hx = hp ? hp.ix : c.x,
         hy = hp ? hp.y : 60;
       this.tweens.add({
         targets: e,
@@ -19877,101 +19730,12 @@ class _s extends Phaser.Scene {
           e.destroy();
           if (yazi) {
             let v = Math.round(bas + (el * (k + 1)) / adet);
-            (yazi.setText(sayiYaz(v)), this.tweens.add({ targets: yazi, scale: 1.18, duration: 70, yoyo: !0 }));
+            (keseYaz(yazi, v), this.tweens.add({ targets: yazi, scale: 1.18, duration: 70, yoyo: !0 }));
           }
           if (k % 3 === 0) V("ui_tik", { volume: 0.35 });
         },
       });
     }
-  }
-  drawGunluk() {
-    let acik = gunlukAcik(),
-      bitti = gunlukBitti(),
-      g0 = gunluk(),
-      x = T - Be - SUTUN_X,
-      y = sutunY(1),
-      c = this.add.container(x, y).setDepth(61).setScale(SUTUN_K);
-    if (acik && !bitti && M("z_isik")) {
-      let isk = this.add.image(0, 0, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.75).setTint(16760960);
-      (isk.setScale(240 / isk.width), c.add(isk), this.tweens.add({ targets: isk, angle: -360, duration: 14000, repeat: -1 }));
-    }
-    let g = this.add.graphics();
-    (g.fillStyle(0, 0.55), g.fillCircle(0, 4, 70), g.fillStyle(acik ? 2759194 : 1315860, 1), g.fillCircle(0, 0, 66), c.add(g));
-    if (M("rozet_gunluk")) {
-      let r = wt(C(this, 0, -2, "rozet_gunluk", 1), 100);
-      (acik || r.setTint(5263440), bitti && r.setAlpha(0.6), c.add(r));
-    }
-    if (M("brf_madalyon_kule")) {
-      let fr = this.add.image(0, 0, "brf_madalyon_kule");
-      (fr.setScale(142 / 0.72 / fr.width), fr.setY(-(0.538 - 0.5) * fr.displayHeight), acik || fr.setTint(8421504), c.add(fr));
-    }
-    if (bitti) c.add(muhur(this, 44, 42, 22));
-    let ad = Kutu(this, 0, 118, G(m("daily.kisa")), acik ? "baslikAltin" : "sutunKapali", { kok: [0.5, 0.5], harf: 2, golge: [0, 2, "#000", 5, !1, !0] }),
-      alt = Kutu(this, 0, 144, !acik ? m("daily.locked") : bitti ? m("daily.done") : m("daily.k." + g0.kural), bitti ? "altinParsomen" : acik ? "turuncu" : "kapali", { boy: 32, kok: [0.5, 0.5], golge: [0, 2, "#000", 4, !1, !0] });
-    c.add([sutunEtiket(ad, alt, 110, sutunSig()), ad, alt]);
-    if (acik && !bitti) this.tweens.add({ targets: c, scale: SUTUN_K * 1.04, duration: 1100, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
-    let zn = this.add.zone(0, 42, 180, 240).setInteractive({ useHandCursor: !0 });
-    (zn.on("pointerup", () => {
-      if (this.modal.length || this.drag?.moved) return;
-      if (!acik) return this.toast(m("daily.locked"));
-      if (bitti) return this.toast(m("daily.done") + " · " + m("daily.streak", { n: P().gunlukSeri ?? 1 }));
-      let st = ce.find((q) => q.id === g0.bolum);
-      (V("ui_tik"), this.stagePanel({ ...st, gunluk: g0.kural }));
-    }),
-      c.add(zn));
-  }
-  // oyuncular arası savaşın üç kapısı: alt düğmelerin hemen üstünde (haritanın bu kuşağında bölüm düğümü yok)
-  drawRekabet() {
-    this.rekabetYer = null;
-    if (!bekciAcik() || !M("rek_duello")) return;
-    let l = [["duello", () => this.etkinlikler("duello"), duelloHak()], ...(Lig.acik() ? [["lig", () => ligPanel(this), 0], ["ittifak", () => this.etkinlikler("ittifak"), Ittifak.kay().id ? 0 : 1]] : [])],
-      R = 114,
-      ara = 150,
-      x0 = Be + 92,
-      y = w - 190;
-    l.forEach(([k, f, n], i) => {
-      let c = this.add.container(x0 + i * ara, y).setDepth(61);
-      // ad, düğmenin alt süsüne biner; kalın koyu kenar haritadan ayırır
-      let ad = Yazi(this, 0, 48, m("rek." + k), { ...z(32, "#ffe6a8", "900"), stroke: "#0a0912", strokeThickness: 9 });
-      sigdir(ad, 144);
-      c.add([wt(this.add.image(0, 0, "rek_" + k), R), ad]);
-      n && c.add(bildirimMuhru(this, 44, -40, 20, n));
-      let zn = this.add.zone(0, 8, ara, R + 30).setInteractive({ useHandCursor: !0 });
-      (zn.on("pointerup", () => this.modal.length || this.drag?.moved || (V("ui_tik"), f())), c.add(zn));
-    });
-    this.rekabetYer = { x: x0 + (l.length - 1) * ara + 84, y0: y - 56, y: y + 90 };
-  }
-  drawSonsuz() {
-    let acik = sonsuzAcik(),
-      x = T - Be - SUTUN_X,
-      y = sutunY(2),
-      c = this.add.container(x, y).setDepth(61).setScale(SUTUN_K);
-    if (acik && M("z_isik")) {
-      let isk = this.add.image(0, 0, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.75);
-      (isk.setScale(250 / isk.width), c.add(isk), this.tweens.add({ targets: isk, angle: 360, duration: 16000, repeat: -1 }));
-    }
-    let g = this.add.graphics();
-    (g.fillStyle(0, 0.55), g.fillCircle(0, 4, 74), g.fillStyle(acik ? 1312304 : 1315860, 1), g.fillCircle(0, 0, 70), c.add(g));
-    if (M("rozet_sonsuz")) {
-      let r = wt(C(this, 0, -4, "rozet_sonsuz", 1), 104);
-      (acik || r.setTint(5263440), c.add(r));
-    }
-    if (M("brf_madalyon_kule")) {
-      let fr = this.add.image(0, 0, "brf_madalyon_kule");
-      (fr.setScale(150 / 0.72 / fr.width), fr.setY(-(0.538 - 0.5) * fr.displayHeight), acik || fr.setTint(8421504), c.add(fr));
-    }
-    let ad = Kutu(this, 0, 118, G(m("map.endlessK")), acik ? "baslikAltin" : "sutunKapali", { kok: [0.5, 0.5], harf: 2, golge: [0, 2, "#000", 5, !1, !0] }),
-      alt = Kutu(this, 0, 146, acik ? m("map.endlessRecord", { n: P().sonsuzRekor ?? 0 }) : m("map.endlessLocked"), acik ? "solukAlt" : "kapali", { boy: 32, kok: [0.5, 0.5], golge: [0, 2, "#000", 4, !1, !0] });
-    c.add([sutunEtiket(ad, alt, 110, sutunSig()), ad, alt]);
-    if (acik) this.tweens.add({ targets: c, scale: SUTUN_K * 1.04, duration: 1300, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
-    this.sonsuzDugme = { x: c.x, y: c.y };
-    let zn = this.add.zone(0, 42, 180, 240).setInteractive({ useHandCursor: !0 });
-    (zn.on("pointerup", () => {
-      if (this.modal.length || this.drag?.moved) return;
-      if (!acik) return this.toast(m("map.endlessLocked"));
-      (V("ui_tik"), this.stagePanel(SONSUZ));
-    }),
-      c.add(zn));
   }
   // N89: yeni açılan özelliğin üstünde kilit kırılır (bir kez; ilk kayıtta sessizce işaretlenir)
   kilitKontrol() {
@@ -19979,7 +19743,7 @@ class _s extends Phaser.Scene {
         sonsuz: (P().bestStars[16] ?? 0) > 0,
         etkinlik: bekciAcik(),
       },
-      yer = { sonsuz: () => this.sonsuzDugme, etkinlik: () => this.altDugme?.[4] };
+      yer = { sonsuz: () => this.anaYer?.arena, etkinlik: () => this.anaYer?.arena };
     let eski = null;
     try {
       eski = JSON.parse(localStorage.getItem("hanedan-acilan"));
@@ -20010,99 +19774,6 @@ class _s extends Phaser.Scene {
       this.tweens.add({ targets: perde, alpha: 1, duration: 300 });
       (V("yildiz", { volume: 0.6, anahtar: "yildiz_2" }), sp.once("animationcomplete", () => this.tweens.add({ targets: [sp, yz, perde], alpha: 0, delay: 700, duration: 400, onComplete: () => (sp.destroy(), yz.destroy(), perde.destroy()) })));
     }));
-  }
-  drawBottomBar() {
-    let e = [
-        ["ikon_kalkan", m("map.hero"), () => this.heroPanel()],
-        ["ikon_tac", m("map.crownTree"), () => this.tacAgaci()],
-        ["ikon_kitap", m("map.chronicle"), () => this.vakayiname()],
-        [M("ikon_onur") ? "ikon_onur" : "ikon_hazine", m("map.glory"), () => this.sanSalonu()],
-        ...(M("mini_ors_arka") && bekciAcik() ? [[M("ikon_etkinlik") ? "ikon_etkinlik" : "ikon_kalkan", m("map.events"), () => this.etkinlikler(), etkinlikHazir()]] : []),
-        ["ikon_disli", m("map.settings"), () => this.settings()],
-      ],
-      t = this.add.graphics().setDepth(60);
-    (t.fillGradientStyle(396060, 396060, 396060, 396060, 0, 0, 0.6, 0.6), t.fillRect(-Ke, w - 150, at, 150));
-    let s = e.map(() => Math.min(400, (T - 48) / e.length - 14)),
-      a = 14,
-      i = s.reduce((n, o) => n + o, 0) + a * (s.length - 1),
-      r = T / 2 - i / 2;
-    this.altDugme = [];
-    let altYazi = [];
-    e.forEach(([n, o, l, rozet], d) => {
-      let h = r + s[d] / 2;
-      // bekleyen etkinlik sayısı: düğmenin sağ üst köşesinde kızıl mühür
-      if (rozet > 0)
-        this.time.delayedCall(0, () => {
-          let bx = h + s[d] / 2 - 2,
-            by = w - 72 - 58;
-          let kap = bildirimMuhru(this, bx, by, 26, rozet).setDepth(62);
-          this.tweens.add({ targets: kap, alpha: { from: 1, to: 0.65 }, yoyo: !0, repeat: -1, duration: 900 });
-        });
-      this.altDugme.push({ x: h, y: w - 72, w: s[d], h: 104 });
-      // Vakayiname'de okunmamış sayfa: düğmenin köşesinde kızıl mühür
-      if (d === 2 && (P().yeniVaka || P().yeniMektup) && M("kizil_muhur_mektup")) {
-        let mh = wt(C(this, h + s[d] / 2 - 2, w - 130, M("bildirim_muhru") ? "bildirim_muhru" : "kizil_muhur_mektup", 1), 66);
-        // boş kırmızı daire kusur gibi okunuyordu: Etkinlikler rozetindeki sayı gibi bir ünlem taşır
-        let un = Kutu(this, mh.x, mh.y, "!", "unlem", { kontur: ["#1a0a04", 5], kok: [0.5, 0.5] });
-        this.vakaMuhru = this.add.container(0, 0, [mh, un]).setDepth(62);
-        this.tweens.add({ targets: mh, scale: mh.scale * 1.14, yoyo: !0, repeat: -1, duration: 800, ease: "Sine.InOut" });
-      }
-      r += s[d] + a;
-      let dg = F(this, h, w - 72, s[d], 104, o, () => !this.modal.length && l(), "stone", {
-          // uzun adda simge kalkar, yazı küçülmeden sığar
-          icon: o.length > 11 || s[d] < 330 ? void 0 : n,
-          size: 30,
-        }).setDepth(61);
-      // dar ekran (iPad, küçük telefon): yazı iki uçtaki süslerin arasında kalır
-      for (let tx of dg.list) if (tx.type === "Text") altYazi.push([tx, (s[d] - 84) / tx.width]);
-    });
-    // altı düğmenin yazısı aynı boyda durur: en uzununun sığdığı ölçek hepsine uygulanır
-    let altK = Math.min(1, ...altYazi.map(([, k]) => k));
-    altYazi.forEach(([tx]) => tx.setScale(altK));
-  }
-  drawResume() {
-    let e = P().snapshot;
-    if (!e) return;
-    let t = bolumBul(e.stageId);
-    if (!t) return;
-    let s = this.add.container(T / 2, w - 228).setDepth(62),
-      a = Kutu(this, 0, 0, m("map.resume", { stage: m(t.nameKey), wave: e.wave + 1 }), "surdur", { boy: 32, kok: [0, 0.5] }),
-      i = Math.min(T - 120, a.width + 900),
-      r = this.add.graphics();
-    (M("panel_kucuk") ? (r.destroy(), s.add(us(this, i + 10, 128))) : (r.fillStyle(660528, 0.95), r.fillRoundedRect(-i / 2, -60, i, 120, 18), r.lineStyle(3, 14200904, 1), r.strokeRoundedRect(-i / 2, -60, i, 120, 18), s.add(r)),
-      a.setX(-i / 2 + 30),
-      s.add(a),
-      s.add(
-        F(
-          this,
-          i / 2 - 560,
-          0,
-          560,
-          100,
-          m("map.resumeBtn"),
-          () => {
-            let git = () => this.scene.start("Battle", { stageId: e.stageId, resume: e });
-            this.arkaHazirsa(git) && git();
-          },
-          "gold",
-          { size: 32 },
-        ),
-      ),
-      s.add(
-        F(
-          this,
-          i / 2 - 140,
-          0,
-          220,
-          96,
-          m("map.discard"),
-          () => {
-            ((P().snapshot = null), j(), s.destroy());
-          },
-          "stone",
-          { size: 28 },
-        ),
-      ));
   }
   // arka plan seti bitmeden istenen pencere/savaş: çerçeve içinde oyunun mührü nefes alır, görseller gelince kendiliğinden açılır
   arkaHazirsa(cb) {
@@ -20352,529 +20023,7 @@ class _s extends Phaser.Scene {
       let hk = haritaKucuk(e);
       if (zt[hk] && !this.textures.exists(hk)) return void sayfaIste(this, [hk], () => this.stagePanel(e));
     }
-    this._pen = "parsomen";
-    this.openModal(() => {
-      // Brifing penceresi (görsel paketi 6): kadife zemin, altın çerçeveli harita, mühürlü parşömen,
-      // defneli madalyonlar, kahraman yuvaları ve kılıçlı savaş düğmesi. Yazılar kodla basılır.
-      // düzen: iki eşit sütun. Solda harita önizlemesi, altında bölümün durumu (olay, hava, zorluk), en altta takviyeler;
-      // sağda komutanlar, kahraman sırası ve kahramanın etkisi, en altta savaş düğmesi. Her öğe kendi sütununda ortalanır.
-      // geniş ekranda pencere yana büyür (E: her iki yana eklenen pay): metin sütunu ve komutan adları sıkışmaz
-      let PW = Math.max(1880, Math.min(2080, O - 140)),
-        E = (PW - 1880) / 2,
-        PH = 960,
-        t = this.add.container(T / 2, w / 2 + 14),
-        pan = pe(this, 0, 0, PW, PH, m(e.nameKey));
-      t.add(pan);
-      t.add(this.add.zone(0, 0, PW, PH).setInteractive());
-      let ALTIN = "#e8c87a",
-        KREM = "#e9e1cc",
-        SOLUK = "#b9b29e",
-        resim = (k, x, y, gw) => {
-          let im = this.add.image(x, y, k);
-          return (im.setScale(gw / im.width), im);
-        },
-        baslik = (x, y, metin, gen, ortala) => {
-          // altın uçlu lacivert kurdele üstünde başlık; kurdele yoksa ince çizgi
-          let sus = { kontur: ["#05070d", 4], harf: 3, golge: [0, 2, "#000", 4, !1, !0] };
-          if (M("brf_baslik_kurdelesi")) {
-            let kw,
-              kr = Kurdele(this, x, y, "brf_baslik_kurdelesi", G(metin), "baslikAltin", { ...sus, gen: (yg) => (kw = gen > 0 ? gen : Math.max(250, yg / 0.64)), yuk: (g) => Math.max(62, g / 6), merkez: 0.535, genOran: 9 }),
-              k = kr.yazi,
-              cx = ortala ? x : x + kw / 2;
-            if (gen > 0 && k.width > kw * 0.74) k.setLetterSpacing(1);
-            if (gen > 0 && k.width > kw * 0.8) k.setScale((kw * 0.8) / k.width);
-            // yan yana iki kurdelede yazı boyu ve yükseklik eşit olsun
-            if (gen > 0) ((this._brfOlcek = Math.min(this._brfOlcek ?? 1, k.scale)), (this._brfYazi ??= []).push(k), this._brfYazi.forEach((q) => q.setScale(this._brfOlcek)));
-            (kr.gorsel.setX(cx), k.setX(cx), t.add([kr.gorsel, k]));
-            return kw;
-          }
-          let k = Kutu(this, x, y, G(metin), "baslikAltin", { ...sus, kok: [0, 0.5] });
-          t.add(k);
-          return k.width;
-        };
-      // --- sol: harita önizlemesi altın çerçevede ---
-      let LX = -340 - E / 2,
-        GW = 390,
-        PX = -780 + 40 + GW / 2 - E,
-        // metin sütunu: harita çerçevesi ile sağ sütun arasının tamamı
-        TL = PX + GW / 0.879 / 2 + 16,
-        TR = 240 + E - 16,
-        TX = (TL + TR) / 2,
-        GH = Math.round((GW * 9) / 16) + 24,
-        GY = -PH / 2 + 96 + GH / 2,
-        hk = haritaKucuk(e);
-      let arka = this.add.graphics();
-      (arka.fillStyle(0, 0.6), arka.fillRect(PX - GW / 2, GY - GH / 2, GW, GH), t.add(arka));
-      if (M(hk)) {
-        let im = this.add.image(PX, GY, hk);
-        im.setScale(Math.max(GW / im.width, GH / im.height));
-        let mk = this.make.graphics({}, !1);
-        (mk.fillStyle(16777215), mk.fillRect(0, 0, GW, GH));
-        let mask = mk.createGeometryMask();
-        let sync = () => {
-          let mx = t.getWorldTransformMatrix();
-          (mk.setPosition(mx.tx + (PX - GW / 2) * mx.scaleX, mx.ty + (GY - GH / 2) * mx.scaleY), mk.setScale(mx.scaleX, mx.scaleY));
-        };
-        (sync(), this.events.on("postupdate", sync), im.on("destroy", () => this.events.off("postupdate", sync)), im.setMask(mask), t.add(im));
-      }
-      let gol = this.add.graphics();
-      gol.fillGradientStyle(0, 0, 0, 0, 0.6, 0.6, 0, 0);
-      gol.fillRect(PX - GW / 2, GY - GH / 2, GW, 64);
-      gol.fillGradientStyle(0, 0, 0, 0, 0, 0, 0.65, 0.65);
-      gol.fillRect(PX - GW / 2, GY + GH / 2 - 80, GW, 80);
-      t.add(gol);
-      if (M("brf_brifing_harita_cercevesi")) {
-        let fw = GW / 0.879,
-          fr = resim("brf_brifing_harita_cercevesi", PX, 0, fw);
-        (fr.setY(GY - (0.509 - 0.5) * fr.displayHeight), t.add(fr));
-      }
-      let dalgaY = Kutu(this, PX, GY + GH / 2 - 62, G(e.sonsuz ? m("map.endlessWaves", { n: P().sonsuzRekor ?? 0 }) : m("map.waves", { n: e.waves?.length ?? ya(e.id) })), "baslikAltin", { kok: [0.5, 0.5], harf: 3, golge: [0, 2, "#000", 5, !1, !0] });
-      dalgaY.setStroke("#05070d", 8); // açık mavi plakada altın yazı okunsun
-      {
-        if (M("z_fiyat_plakasi")) {
-          let pw = Math.ceil(dalgaY.displayWidth / 0.62);
-          t.add([this.add.nineslice(dalgaY.x, dalgaY.y, "z_fiyat_plakasi", void 0, pw, 84, 40, 40, 28, 28), dalgaY]);
-        } else {
-        let hp = this.add.graphics();
-        (hp.fillStyle(0, 0.62), hp.fillRoundedRect(dalgaY.x - dalgaY.displayWidth / 2 - 14, dalgaY.y - 22, dalgaY.displayWidth + 28, 44, 22), hp.lineStyle(1.5, 13081150, 0.7), hp.strokeRoundedRect(dalgaY.x - dalgaY.displayWidth / 2 - 14, dalgaY.y - 22, dalgaY.displayWidth + 28, 44, 22), t.add([hp, dalgaY]));
-        }
-      }
-      let a = P().bestStars[e.id] ?? 0,
-        YW = GW,
-        YH = (YW * 159) / 600,
-        YY = GY + GH / 2 + 22;
-      if (M("ui_yildiz_tepsisi") && !e.sonsuz) {
-        t.add(this.add.image(PX, YY, "ui_yildiz_tepsisi").setDisplaySize(YW, YH));
-        let rzb = P().rozetler?.[e.id] ?? {},
-          doluB = [a >= 1, a >= 2, a >= 3, !!rzb.kahramanca, !!rzb.demir];
-        for (let k = 0; k < 5; k++)
-          {
-          // boş yuva da yıldız olarak okunur (soluk), yalnız halka kalmaz
-          let yk0 = wt(C(this, PX + (0.228 + k * 0.1357 - 0.5) * YW, YY + (0.487 - 0.5) * YH, doluB[k] ? (M("ikon_yildiz_hud") ? "ikon_yildiz_hud" : "ikon_yildiz") : "ikon_yildiz_bos", 1), YW * (doluB[k] ? 0.122 : 0.1));
-          t.add(doluB[k] ? yk0 : yk0.setAlpha(0.75));
-        }
-      }
-      // olay metni, hava ve kin: harita önizlemesinin altında karartma bandında, alttan yukarı dizilir
-      let PY = YY + YH / 2 + 92,
-        PWd = 660,
-        SG = TR - TL - 50,
-        satir = [],
-        kinG = e.waves.flatMap((q) => q.groups).find((g) => g.boss === "kinli" && KIN_DIRENC[g.enemy]),
-        rakipMi = (u) => !e.gunluk && !e.sonsuz && RAKIP[u] === e.id;
-      // etkinlik kuralları: her kural kendi satırında, tek satıra sığdırılır (iki kural alt alta)
-      if (e.gunluk) for (let k of e.kurallar ?? [e.gunluk]) satir.push(Kutu(this, TX, 0, m("daily.k." + k) + ": " + m("daily.k." + k + ".d"), "fildisi", { boy: 39, hiza: "center", sar: SG, ara: 0, kok: [0.5, 0] }));
-      else satir.push(Kutu(this, TX, 0, m(e.eventKey, e.eventP), "fildisi", { boy: 39, hiza: "center", sar: SG, ara: 2, kok: [0.5, 0] }));
-      // bu bölümün ganimet odağı: tekrar oynamanın bir nedeni
-      if (!e.sonsuz && !e.gunluk) {
-        let od = ganimetOdak(e.harita ?? e.id),
-          oh = kahramanAcik(od.h) ? od.h : P().hero;
-        satir.push(Object.assign(Kutu(this, TX, 0, m("gan.odak", { ad: m(he[oh].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0], es: m("gan.t." + GANIMET_TEMEL[oh][od.y][od.b][0]) }), "odak", { boy: 39, hiza: "center", sar: SG, kok: [0.5, 0] }), { odS: !0 }));
-      }
-      if (e.hava) satir.push(Object.assign(Kutu(this, TX, 0, m("hava." + e.hava + ".d"), "havaMavi", { boy: 39, hiza: "center", sar: SG, kok: [0.5, 0] }), { havaS: !0 }));
-      if (MEYDAN[e.id] && !e.sonsuz && !e.gunluk && a > 0) {
-        let tm = P().meydan?.[e.id],
-          yz = a < 3 ? m("mey.kilit") : m(tm ? "mey.tamam" : "mey.satir", { d: meydanYazi(e.id), o: sayiYaz(meydanOdul(e.id)) });
-        let ms = Kutu(this, TX, 0, yz, tm ? "altinParsomen" : a < 3 ? "meydanKilit" : "meydanAcik", { boy: 39, hiza: "center", sar: SG, kok: [0.5, 0] });
-        ((ms.meyS = !0), satir.push(ms));
-      }
-      if (kinG) satir.push(Kutu(this, TX, 0, "“" + m("kin." + KIN_DIRENC[kinG.enemy]) + "” · " + m(rakipMi(kinG.enemy) ? "rakip." + kinG.enemy : Te[kinG.enemy].nameKey), "uyari", { boy: 39, italik: !0, ic: { left: 8, right: 8 }, hiza: "center", sar: SG, kok: [0.5, 0] }));
-      // durum bloğu: yıldız tepsisi ile takviyeler arasındaki alanda, dikeyde ortalı; sığmazsa önce meydan, sonra ganimet odağı satırı düşer
-      // satırlar dengeli bölünür: son satırda tek kelime yetim kalmaz
-      for (let q of satir) {
-        let n = q.getWrappedText().length;
-        if (n < 2) continue;
-        if (q.text.startsWith("“") && q.text.includes("” · ")) {
-          q.setText(q.text.replace("” · ", "”\n"));
-          continue;
-        }
-        // başlık ile içeriği ayrı satırlara bölünür ("Aldric / · Balta", "kule / türü kullan" gibi kopmalar olmaz)
-        if (q.odS) {
-          q.setText(q.text.replace(": ", ":\n"));
-          continue;
-        }
-        if (q.meyS && q.text.includes(" · ")) {
-          q.setText(q.text.replace(" · ", "\n"));
-          continue;
-        }
-        let tek = TekSatirEni(this, q);
-        for (let k = 0; k < 8; k++) {
-          let gen = Math.min(SG, Math.ceil(tek / n) * (1.06 + k * 0.03));
-          q.setWordWrapWidth(gen, !0);
-          if (q.getWrappedText().length <= n) break;
-        }
-      }
-      let bUst = GY - GH / 2 + 46, // başlık kurdelesinin orta ucu buraya kadar iner
-        bAlt = -42, // Takviyeler başlığı ve kese plakalarının üst kenarı (N151: kart bloğu 30 yukarı alındı)
-        topH = () => satir.reduce((a, q) => a + q.height + 2, -2),
-        sigar = () => topH() <= bAlt - bUst;
-      // "Takviyeler" başlığının üstüne taşan satır olmaz: sığmazsa önce meydan, en son ganimet odağı satırı düşer
-      // N171: yazı küçültülmez; sığmayana dek önce meydan, sonra ganimet odağı satırı düşer (bilgi brifingin başka yerinde de var)
-      for (let q of [...satir].filter((q) => q.meyS || q.odS)) if (!sigar()) (q.destroy(), satir.splice(satir.indexOf(q), 1));
-      let yk = (bUst + bAlt) / 2 - satir.reduce((a, q) => a + q.displayHeight + 2, -2) / 2;
-      for (let q of satir) (q.setY(yk), (yk += q.displayHeight + 2));
-      let b0 = bUst;
-      t.add(satir);
-      if (e.hava && satir.some((q) => q.havaS)) {
-        let hk2 = { gece: "donus_muhru_ay", kis: "donus_muhru_kar", firtina: "donus_muhru_simsek" }[e.hava];
-        // hava mührü satırın solunda, satırla birlikte ortalı
-        if (M(hk2)) {
-          let q = satir.find((q) => q.havaS),
-            gen = Math.min(q.displayWidth, SG);
-          (q.setX(TX + 22), t.add(wt(C(this, TX + 22 - gen / 2 - 24, q.y + Math.min(q.displayHeight, 34) / 2, hk2, 1), 34)));
-        }
-      }
-      // zorluk seçimi: harita önizlemesinin sağ üstünde üç madalyon (Normal / Kahramanca / Demir)
-      {
-        let acikMod = (P().bestStars[e.id] ?? 0) > 0 && !e.sonsuz && !e.gunluk,
-          modlar = ["normal", "kahramanca", "demir"],
-          mk = this.add.container(0, 0);
-        if (!acikMod) this.secMod = "normal";
-        this.secMod ??= "normal";
-        t.add(mk);
-        let modCiz = () => {
-          mk.removeAll(!0);
-          let rz = P().rozetler?.[e.id] ?? {};
-          modlar.forEach((md, i) => {
-            let x = PX + (i - 1) * 112,
-              y = GY - GH / 2 + 46,
-              sec = this.secMod === md,
-              kilit = md !== "normal" && !acikMod;
-            if (sec && M("z_isik")) {
-              let isk = this.add.image(x, y, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.7);
-              (isk.setScale(120 / isk.width), mk.add(isk), this.tweens.add({ targets: isk, angle: 360, duration: 9000, repeat: -1 }));
-            }
-            let g = this.add.graphics();
-            (g.fillStyle(0, 0.6), g.fillCircle(x, y, 32), g.lineStyle(sec ? 3 : 2, sec ? 16771530 : 14200904, sec ? 1 : 0.6), g.strokeCircle(x, y, 32), mk.add(g));
-            let ik = md === "normal" ? "ikon_kilic" : "rozet_" + md,
-              im = this.add.image(x, y, ik);
-            (im.setScale(46 / Math.max(im.width, im.height)), (kilit || (!sec && !rz[md] && md !== "normal")) && im.setTint(kilit ? 3355443 : 10066329), mk.add(im));
-            if (rz[md]) mk.add(muhur(this, x + 24, y + 22, 13));
-            if (kilit && M("ikon_kilit")) mk.add(wt(C(this, x + 22, y + 20, "ikon_kilit", 1), 30));
-            // yalnız seçili zorluğun adı yazılır (üç ad yan yana sığmıyordu); simgeler ayırt edici
-            if (sec) {
-              // seçili zorluğun adı madalyonların altında koyu bir levhada (haritanın üstünde boşta yüzmesin)
-              let et = Kutu(this, x, y + 56, G(m("mode." + md)), "degerAltin", { kok: [0.5, 0.5] });
-              sigdir(et, 280);
-              // yazı seçili madalyonun altında; önizlemenin dışına taşmaz
-              et.setX(Phaser.Math.Clamp(x, PX - GW / 2 + et.displayWidth / 2 + 24, PX + GW / 2 - et.displayWidth / 2 - 24));
-              let lv = this.add.graphics();
-              (lv.fillStyle(0, 0.62), lv.fillRoundedRect(et.x - et.displayWidth / 2 - 16, et.y - 19, et.displayWidth + 32, 38, 19), lv.lineStyle(1.5, 13081150, 0.7), lv.strokeRoundedRect(et.x - et.displayWidth / 2 - 16, et.y - 19, et.displayWidth + 32, 38, 19), mk.add([lv, et]));
-            }
-            let zn = this.add.zone(x, y + 10, 112, 124).setInteractive({ useHandCursor: !0 });
-            (zn.on("pointerup", () => {
-              if (kilit) return this.toast(m("mode.locked"));
-              ((this.secMod = md), V("ui_tik"), modCiz(), md === "demir" && this.tkSec?.includes("sur") && this.tkSec.splice(this.tkSec.indexOf("sur"), 1), this.tkYenile?.());
-            }),
-              mk.add(zn));
-          });
-          // seçili zorluğun açıklaması parşömenin altında
-          if (this.secMod !== "normal")
-            mk.add(Kutu(this, PX, GY - GH / 2 + 88, m("mode." + this.secMod + ".d", ((y) => ({ a: m("tower." + y[0]), b: m("tower." + y[1]) }))(demirYasak(e.id))), "kuralUyari", { boy: 20, hiza: "center", kontur: ["#05070d", 5], kok: [0.5, 0], sigdir: 330 }));
-        };
-        if (e.gunluk) {
-          this.secMod = "normal";
-          mk.add(Kutu(this, PX, GY + GH / 2 - 30, m(e.etk === "haftalik" ? "weekly.reward" : e.etk === "akin" ? "akin.reward" : "daily.reward", { e: ELMAS[e.etk ?? "gunluk"], h: sayiYaz(hzOdul({ haftalik: 150, akin: 30 }[e.etk] ?? 40)) }), "turuncu", { boy: 22, hiza: "center", kontur: ["#05070d", 5], kok: [0.5, 0.5], sigdir: GW - 60 }));
-          if (M("rozet_" + (e.etk ?? "gunluk"))) {
-            let rg = wt(C(this, PX + GW / 2 - 60, GY - GH / 2 + 56, "rozet_" + (e.etk ?? "gunluk"), 1), 84);
-            (mk.add(rg), this.tweens.add({ targets: rg, angle: { from: -6, to: 6 }, yoyo: !0, repeat: -1, duration: 1400, ease: "Sine.InOut" }));
-          }
-        } else e.sonsuz || modCiz();
-      }
-      // --- sağ sütun ---
-      let RX = 240 + E,
-        RW = 660,
-        RC = RX + RW / 2,
-        madalyon = (x, y, anahtar, ad, kizil, sis, rakip, adGen = 176) => {
-          let g = this.add.graphics(),
-            R = 56;
-          g.fillStyle(kizil ? 2759194 : 659744, 1);
-          g.fillCircle(x, y, R + 4);
-          g.fillStyle(kizil ? 7356986 : 3818350, 0.35);
-          g.fillCircle(x, y - 6, 44);
-          g.fillStyle(kizil ? 9136448 : 5266830, 0.2);
-          g.fillCircle(x, y - 10, 28);
-          t.add(g);
-          let im = C(this, x, y, anahtar, 1);
-          (wt(im, 90), im.setY(y + (im.originY - 0.5) * im.displayHeight), t.add(im));
-          // görülmemiş düşman: kara siluet, adı soru işareti
-          if (sis) (im.setTintFill(1052696), im.setAlpha(0.95));
-          let fk = kizil ? "brf_madalyon_dusman" : "brf_madalyon_kule";
-          if (rakip && M("ezeli_cerceve")) t.add(wt(C(this, x, y - 6, "ezeli_cerceve", 1), R * 2 + 30));
-          else if (M(fk)) {
-            let oran = kizil ? [0.652, 0.516] : [0.72, 0.538],
-              fr = resim(fk, x, 0, (R * 2 + 6) / oran[0]);
-            (fr.setY(y - (oran[1] - 0.5) * fr.displayHeight), t.add(fr));
-          } else {
-            let h2 = this.add.graphics();
-            (h2.lineStyle(4, kizil ? 12088115 : 14200904, 1), h2.strokeCircle(x, y, R), t.add(h2));
-          }
-          t.add(kutu(Kutu(this, x, y + 82, ad, "madalyonAd", { boy: 36, hiza: "center", ara: -8, kok: [0.5, 0], golge: [0, 2, "#000", 4, !1, !0] }), adGen, 122, 31));
-        },
-        bosslar = [...new Set(e.waves.flatMap((q) => q.groups.filter((g) => g.boss).map((g) => g.enemy)))],
-        yeni = [...e.newTowers, ...(bosslar.length ? bosslar : e.newEnemies)],
-        HY = -PH / 2 + 102 + (yeni.length ? 58 : 0); // başlık plakası pencere perdesinin ucuna ve kapatma düğmesine değmez
-      if (yeni.length) {
-        let tk = e.newTowers.length,
-          dk = bosslar.length || e.newEnemies.length,
-          // üç madalyonda sağdaki başlık perdenin altına girmesin diye adım daralır
-          // yan yana iki ad arasında boşluk kalır ("Kemik DevKemik Kral" bitişiyordu): ad kutusu adımdan dar
-          ADIM = yeni.length >= 3 ? 200 : 250,
-          AG = ADIM - 24,
-          // madalyon sırası sağ sütunda ortalanır (tek komutan sütunun solunda boşta kalmasın)
-          x0 = RC - ((yeni.length - 1) * ADIM) / 2 - 92,
-          dx = x0 + tk * ADIM;
-        // grup başlıkları kendi madalyonlarının üstünde ortalanır (sağdaki çarpıya taşmasın)
-        // kurdele grup genişliğini aşmasın (tek kule + tek düşmanda iki başlık üst üste biniyordu)
-        // kule ve düşman birlikte yeniyse iki küçük kurdele yerine tek başlık (iki dar kurdelede yazı okunmuyordu)
-        ((this._brfOlcek = 1), (this._brfYazi = []));
-        if (bosslar.length) baslik(RC, HY - 14, m("map.komutanlar"), 0, !0);
-        else if (tk && dk) baslik(RC, HY - 14, m("map.newHere"), 0, !0);
-        else if (tk) baslik(RC, HY - 14, m("map.newTowers"), 0, !0);
-        else baslik(RC, HY - 14, m("map.newEnemies"), 0, !0);
-        e.newTowers.forEach((u, f) => madalyon(x0 + 92 + f * ADIM, HY + 104, ii[u] ?? "ikon_kilit", m(oe[u].nameKey), !1, !1, !1, AG));
-        (bosslar.length ? bosslar : e.newEnemies).forEach((u, f) => {
-          let gr = gorulduMu(u);
-          madalyon(dx + 92 + f * ADIM, HY + 104, Yt(Te[u].art), gr ? m(Te[u].nameKey) : "? ? ?", !0, !gr, rakipMi(u), AG);
-        });
-
-      }
-      let KY = yeni.length ? HY + 292 : HY + 150; // yeni düşman yoksa kahramanlar sütunun ortasında durur (kapatma düğmesinin altına giriyordu)
-      // karşı saldırı kazanılmadan önce seçim geri alınabilir (öbür yerin düşeceği yer de değişir)
-      if (e.tur === "secim" && !e.secimsiz && !((P().bestStars[e.id] ?? 0) > 0) && !e.gunluk) {
-        let degistir = () => {
-          (delete P().secim[e.id], j(), seferKur(), this.closeModal(), this.scene.restart({ secimAc: e.id }));
-        };
-        if (yeni.length) t.add(F(this, RX + yeni.length * 188 + 190, HY + 110, 340, 92, m("secim.degistir"), degistir, "stone", { size: 32 }));
-        else {
-          baslik(RX, HY, m("secim.baslik"), 0);
-          t.add(F(this, RX + 180, HY + 100, 340, 92, m("secim.degistir"), degistir, "stone", { size: 32 }));
-          KY = HY + 200;
-        }
-      }
-      if (e.sonsuz) {
-        // sonsuz kuşatma kuralları: üç satır, altın simgelerle
-        KY = HY + 296;
-        baslik(RX, HY, m("map.endless"), 0);
-        [["ikon_dalga", m("endless.r1")], ["ikon_tac", m("endless.r2")], ["rozet_sonsuz", m("endless.r3")]].forEach(([ik, yz], i) => {
-          let yy = HY + 62 + i * 68;
-          if (M(ik)) t.add(wt(C(this, RX + 30, yy + 16, ik, 1), 44));
-          t.add(Kutu(this, RX + 66, yy + 16, yz, "krem", { boy: 22, sar: RW - 80, kok: [0, 0.5] }));
-        });
-        if (M("brf_susleme_ayirici")) t.add(resim("brf_susleme_ayirici", RX + RW / 2, KY - 34, RW));
-      }
-      if (yeni.length && M("brf_susleme_ayirici")) t.add(resim("brf_susleme_ayirici", RC, KY - 26, RW * 0.86));
-      // kahraman sırası: başlık kurdelesi yok (portreler kendini anlatır); alan, ad ve açıklama düğmeye çarpmadan sığsın diye
-      let d = this.add.container(0, 0);
-      t.add(d);
-      let h = () => {
-        (d.removeAll(!0),
-          vt.forEach((u, f) => {
-            let _ = P().hero === u,
-              g = RC - 10 + (f - (vt.length - 1) / 2) * 158,
-              py = KY + 58,
-              r = _ ? 54 : 46;
-            if (_) {
-              let hl = this.add.graphics();
-              (hl.fillStyle(15255674, 0.18), hl.fillCircle(g, py, 80), d.add(hl));
-              this.tweens.add({ targets: hl, alpha: 0.5, duration: 1100, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
-            }
-            let kil = !kahramanAcik(u),
-              y = Ae(this, g, py, r, "kahraman_" + u + "_portre", _ ? 15255674 : 5260872);
-            let oneri = !kil && !e.gunluk && bolumTehdit(e)?.hero === u;
-            if (!_) y.setAlpha(kil ? 0.35 : oneri ? 1 : 0.6);
-            d.add(y);
-            let fk = _ ? "brf_kahraman_yuva_secili" : "brf_kahraman_yuva";
-            if (M(fk)) {
-              let oran = _ ? [0.645, 0.521] : [0.743, 0.494],
-                fr = this.add.image(g, 0, fk);
-              (fr.setScale((r * 2 + 4) / oran[0] / fr.width), fr.setY(py - (oran[1] - 0.5) * fr.displayHeight), !_ && !oneri && fr.setAlpha(0.85), d.add(fr));
-            }
-            let k = Ne(P().heroXp[u] ?? 0),
-              bx = g + r * 0.8,
-              by = py + r * 0.8;
-            // N70-B: henüz katılmamış kahramanda seviye rozeti olmaz
-            if (!kil) {
-              if (M("brf_seviye_rozeti")) {
-                let rz = this.add.image(bx, by, "brf_seviye_rozeti");
-                (rz.setScale(46 / rz.height), d.add(rz));
-              } else {
-                let rz = this.add.graphics();
-                (rz.fillStyle(527380, 1), rz.fillCircle(bx, by, 19), rz.lineStyle(2.5, 14200904, 1), rz.strokeCircle(bx, by, 19), d.add(rz));
-              }
-              d.add(Kutu(this, bx, by - 2, String(k), "rozetNo", { boy: k > 9 ? 19 : 22, kok: [0.5, 0.5] }).setAlpha(_ ? 1 : 0.8));
-            }
-            if (!kil && !_ && !e.gunluk && bolumTehdit(e)?.hero === u) {
-              // bu bölümün tehdidine karşı güçlü kahraman: portrenin çevresinde nefes alan altın halka
-              let hr = this.add.graphics();
-              (hr.lineStyle(4, 15255674, 1), hr.strokeCircle(g, py, r + 14), d.add(hr));
-              this.tweens.add({ targets: hr, alpha: 0.35, duration: 900, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
-            }
-            if (kil) {
-              // henüz katılmadı: kilit ve katılacağı bölüm
-              if (M("ikon_kilit")) d.add(wt(C(this, g, py, "ikon_kilit", 1), 44));
-              d.add(Kutu(this, g, py + 64, m("kat.kilitKisa", { n: kahramanKatilim(u) }), "kilitNot", { boy: 26, kontur: ["#05070d", 4], kok: [0.5, 0], sigdir: 142 }));
-            } else if (!e.gunluk && bolumTehdit(e)?.hero === u && vt.filter(kahramanAcik).length > 1)
-              // bu bölüme önerilen kahraman: portrenin altında kısa altın etiket (ayrı bir satır düğmeye çarpıyordu)
-            {
-              let ot = Kutu(this, g, py + 106, m("brf.oneri"), _ ? "oneriYesil" : "oneriAltin", { boy: 26, kontur: ["#05070d", 4], kok: [0.5, 0.5], sigdir: 112 });
-              if (M("z_fiyat_plakasi")) d.add(this.add.nineslice(g, ot.y, "z_fiyat_plakasi", void 0, (ot.displayWidth + 36) / 0.75, 90, 40, 40, 28, 28).setScale(0.75));
-              d.add(ot);
-            }
-            let v = this.add.zone(g, py, 140, 140).setInteractive({ useHandCursor: !0 });
-            (v.on("pointerup", () => {
-              if (kil) return (V("ui_tik"), this.toast(m("kat.kilit", { n: kahramanKatilim(u) })));
-              P().hero !== u && V("ui_tik");
-              ((P().hero = u), j(), h());
-            }),
-              d.add(v));
-          }));
-        // seçili kahraman: adı ve komutan etkisi sütunda ortalı iki satır
-        let hh = he[P().hero],
-          ay = KY + 206;
-        d.add(Kutu(this, RC, ay, m(hh.nameKey), "baslikAltin", { kok: [0.5, 0], harf: 2, golge: [0, 2, "#000", 4, !1, !0], sigdir: RW }));
-        // N71: tek satır rol; uzun açıklama dokununca açılan bilgi balonunda
-        let rl = Kutu(this, RC - 28, ay + 42, m(hh.passiveKey + "K"), "komutanEtki", { boy: 29, kok: [0.5, 0], sigdir: RW - 130 });
-        d.add(rl);
-        // "dokun, açıklaması açılır" işareti: görsel, satırın sağında
-        if (M("ikon_bilgi")) d.add(this.add.image(RC + rl.displayWidth / 2 + 4, ay + 42 + rl.displayHeight / 2, "ikon_bilgi").setDisplaySize(48, 48));
-        let acBalon = () => {
-          let b = this.add.container(RC, ay - 40),
-            yz = Kutu(this, 0, 0, m(hh.passiveKey), "komutanEtki", { boy: 29, hiza: "center", sar: RW - 110, ara: 4, kok: [0.5, 0.5] }),
-            BH = yz.height + 70,
-            ort = this.add.zone(-RC, -(ay - 40), PW, PH).setInteractive();
-          (b.add(ort), b.add(balon(this, RW - 30, BH)), b.add(yz), d.add(b));
-          (V("ui_tik"), ort.on("pointerup", () => b.destroy()), b.setAlpha(0), this.tweens.add({ targets: b, alpha: 1, duration: 160 }));
-        };
-        let rz2 = this.add.zone(RC, ay + 36, RW, 100).setInteractive({ useHandCursor: !0 });
-        (rz2.on("pointerup", acBalon), d.add(rz2));
-      };
-      // altın toz zerreleri
-      for (let k = 0; k < 16; k++) {
-        let zx = (Math.random() - 0.5) * (PW - 160),
-          zy = (Math.random() - 0.5) * (PH - 160),
-          z0 = this.add.circle(zx, zy, 1.5 + Math.random() * 2, 16045174, 0);
-        t.add(z0);
-        this.tweens.add({ targets: z0, y: zy - 60 - Math.random() * 80, alpha: { from: 0, to: 0.25 + Math.random() * 0.3 }, duration: 2600 + Math.random() * 2600, delay: Math.random() * 2500, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
-      }
-      // savaş düğmesi: kılıçlı kızıl plaka
-      let BX = RC,
-        BY = PH / 2 - 96,
-        sb;
-      // takviyeler: düğmenin solunda üç madalyon + haberci (biri bedava). Seçilenler Savaşa Başla'da ödenir.
-      let TY = PH / 2 - 128,
-        tkSec = (this.tkSec = []),
-        tkBedava = !1,
-        tkC = this.add.container(0, -30);
-      t.add(tkC);
-      let bedelYaz = (b) => (b.treasure ? b.treasure : b.diamonds),
-        bedavaHangi = () => (tkBedava && tkSec.length ? tkSec.reduce((a, k) => ((TAKVIYE[k].bedel.diamonds ?? 0) * 4 * HZ + (TAKVIYE[k].bedel.treasure ?? 0) > (TAKVIYE[a].bedel.diamonds ?? 0) * 4 * HZ + (TAKVIYE[a].bedel.treasure ?? 0) ? k : a)) : null),
-        tkCiz = () => {
-          tkC.removeAll(!0);
-          let bd = bedavaHangi();
-          // N71: her takviye düğme gibi bir kart: simge, ad, etkisi ve bedeli; dokunma alanı kartın tamamı
-          let SUT = 262, KW = 206, KH = 226,
-            kart = (i, sec, ikon, soluk, ad, etki, bedelIk, bedel, renk, bas) => {
-              let x = LX + 30 + (i - 1.5) * SUT,
-                y = 62 + KH / 2;
-              if (sec && M("z_isik")) tkC.add(this.add.image(x, y, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.7).setDisplaySize(KW * 1.5, KH * 1.3));
-              tkC.add(this.add.image(x, y, sec ? "brf_takviye_karti_secili" : "brf_takviye_karti").setDisplaySize(KW, KH));
-              if (M(ikon)) tkC.add(wt(C(this, x, y - KH * 0.1, ikon, 1), 108).setAlpha(soluk ? 0.35 : 1));
-              // bedel kartın alt plakasında, okuma boyunda
-              let by = y + KH * 0.235,
-                yz = Kutu(this, x, by, bedel, "bedel", { px: OKUMA_PX, kontur: ["#2a1503", 8], kok: [0.5, 0.5] }); // N151: bedel yazısı küçülmez; kart büyütüldü
-              // altın zeminde altın sayı okunmuyordu: bedel, kurma halkasındakiyle aynı mavi plakada
-              if (M("z_fiyat_plakasi")) tkC.add(this.add.nineslice(x, by, "z_fiyat_plakasi", void 0, (KW * 0.74) / 0.7, 78, 40, 40, 28, 28).setScale(0.7));
-              if (bedelIk && M(bedelIk)) (yz.setX(x + 18), tkC.add(wt(C(this, yz.x - yz.displayWidth / 2 - 20, by, bedelIk, 1), 36))); // 34 px'te hazine yığını okunmuyordu
-              tkC.add(yz);
-              // ad ve etki kartın altında ortalı iki satır
-              let st = { px: Math.round(OKUMA_PX * 1.1), hiza: "center", kontur: ["#05070d", 4], kok: [0.5, 0], sigdir: SUT - 30 },
-                t1 = Kutu(this, x, y + KH / 2 + 2, ad, "takviyeAd", st),
-                t2 = Kutu(this, x, y + KH / 2 + 52, etki, "takviyeEtki", st);
-              tkC.add([t1, t2]);
-              let zn = this.add.zone(x, y + 46, SUT - 8, KH + 92).setInteractive({ useHandCursor: !0 });
-              (zn.on("pointerup", bas), tkC.add(zn));
-            };
-          ["sandik", "sur", "bomba"].forEach((k, i) => {
-            let d = TAKVIYE[k],
-              sec = tkSec.includes(k),
-              yasak = k === "sur" && this.secMod === "demir",
-              st = P().tkStok?.[k] ?? 0,
-              hediye = bd === k || st > 0;
-            kart(i, sec, d.ikon, yasak, m("tk." + k + ".ad"), m("tk." + k + ".k"),
-              hediye ? null : d.bedel.treasure ? "ikon_hazine" : "ikon_elmas",
-              bd === k ? m("tk.hediye") : st > 0 ? m("tk.stok", { n: st }) : sayiYaz(bedelYaz(d.bedel)),
-              hediye ? "#ffe6a0" : d.bedel.treasure ? "#f4dc90" : "#9fd0ff",
-              () => {
-                if (yasak) return this.toast(m("tk.demirYok"));
-                (V("ui_tik"), sec ? tkSec.splice(tkSec.indexOf(k), 1) : (tkSec.push(k), this.toast(m("tk." + k) + ": " + m("tk." + k + ".d"))), tkCiz());
-              });
-          });
-          // haberci (ödüllü reklam): dördüncü kart; bir takviyeyi bedava yapar
-          kart(3, tkBedava, "haberci_mektup", !1, m("tk.haberci"), m("tk.haberci.k"), tkBedava || habercisiz() ? null : "ikon_oynat", tkBedava ? m("tk.hediyeHazir") : m(habercisiz() ? "reklam.alKisa" : "tk.izleKisa"), "#ffe6a0", async () => {
-            if (tkBedava) return this.toast(m("tk.bedavaHazir"));
-            V("ui_tik");
-            if (await reklamIzle(this, "takviye")) ((tkBedava = !0), tkSec.length || this.toast(m("tk.bedavaSec")), tkCiz());
-          });
-        },
-        tkOde = () => {
-          // seçilen takviyelerin bedeli; önce stok (giriş takviminden), yetmezse savaş başlamaz
-          let bd = bedavaHangi(),
-            sv = P(),
-            stok = (sv.tkStok ??= {}),
-            stoktan = [],
-            hz = 0,
-            el = 0;
-          for (let k of tkSec) if (k !== bd) (stok[k] ?? 0) > 0 ? stoktan.push(k) : ((hz += TAKVIYE[k].bedel.treasure ?? 0), (el += TAKVIYE[k].bedel.diamonds ?? 0));
-          if ((sv.treasure ?? 0) < hz) return (this.toast(m("emanet.hazineYok", { n: eksikYaz(hz - (sv.treasure ?? 0)) })), null);
-          if ((sv.diamonds ?? 0) < el) return (this.toast(m("emanet.elmasYok", { n: eksikYaz(el - (sv.diamonds ?? 0)) })), null);
-          for (let k of stoktan) stok[k]--;
-          ((sv.treasure -= hz), (sv.diamonds -= el), tkSec.length && istat("takviye", tkSec.length), j());
-          return [...tkSec];
-        },
-        basla = () => {
-          let tk = tkOde();
-          if (!tk) return !1;
-          (V("click", { volume: 0.7 }), this.scene.start("Battle", { stageId: e.id, mod: this.secMod ?? "normal", gunluk: e.gunluk ?? null, etk: e.etk ?? null, kurallar: e.kurallar ?? null, takviye: tk }));
-          return !0;
-        };
-      ((this.tkYenile = tkCiz), e.sonsuz || (baslik(LX, 6, m("tk.baslik"), 0, !0), tkCiz()));
-      if (!e.sonsuz)
-        for (let [ik, n, yon, renk] of [["ikon_hazine", P().treasure ?? 0, -1, "keseAltin"], ["ikon_elmas", P().diamonds ?? 0, 1, "keseElmas"]]) {
-          // N151: sayı plakasız havada durmaz; plaka yazıya göre büyür, simge plakanın solunda
-          let yz = Kutu(this, 0, 0, sayiYaz(n), renk, { px: Math.round(OKUMA_PX * YK), kontur: ["#05070d", 5], kok: [0.5, 0.5] }),
-            pw = Math.max(112, yz.displayWidth + 64),
-            pl = this.add.container(0, 6, [this.add.nineslice(0, 0, "z_fiyat_plakasi", void 0, pw / 0.72, 92, 40, 40, 28, 28).setScale(0.72), yz]);
-          pl.x = LX + yon * 292 + yon * (pw / 2 - (yon > 0 ? 20 : 50));
-          let sim = wt(C(this, pl.x - pw / 2 - 28, 6, ik, 1), 48);
-          t.add([pl, sim]);
-        }
-      if (M("brf_dugme_savas")) {
-        sb = this.add.container(BX, BY);
-        let bim = this.add.image(0, 0, "brf_dugme_savas");
-        bim.setScale(440 / bim.width);
-        let by0 = (0.537 - 0.5) * bim.displayHeight,
-          yz = Kutu(this, 0, by0, G(m("map.play")), "savasYazi", { kok: [0.5, 0.5] });
-        if (yz.width > 440 * 0.6) yz.setScale((440 * 0.6) / yz.width);
-        let bz = this.add.zone(0, by0, 440 * 0.8, Math.max(bim.displayHeight * 0.55, 120)).setInteractive({ useHandCursor: !0 });
-        (bz.on("pointerdown", () => bim.setTint(14737632)),
-          bz.on("pointerout", () => bim.clearTint()),
-          bz.on("pointerup", () => (bim.clearTint(), basla())));
-        (sb.add([bim, yz]), Cam(this, bim, sb), sb.add(bz));
-      } else sb = F(this, BX, BY, 400, 110, m("map.play"), () => basla(), "red", { icon: "ikon_kilic", size: 38 });
-      this.tweens.add({ targets: sb, scale: 1.035, duration: 900, yoyo: !0, repeat: -1, ease: "Sine.InOut", delay: 400 });
-      t.once("destroy", () => this.time.delayedCall(0, () => this.tweens.getTweens().forEach((tw) => tw.targets?.some((x) => x && "scene" in x && !x.scene) && tw.remove())));
-      return (
-        h(),
-        t.add(sb),
-        t.add(ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())),
-        // brifing büyük açılır: ekranın tüm yüksekliğini kullanır (pencere sığdırma gerekirse küçültür)
-        // brifing tam boy açılır: üst çubuk gizlenir (yarım örtülmesin), pencere her şeyiyle birlikte büyür
-        ((t.ustPay = 18), (t.ustGizle = !0)),
-        
-
-        [t]
-      );
-    });
+    brifingAc(this, e);
   }
   // Çanta: solda kahraman ve üç yuvası, sağda ganimet ızgarası; seçili eşyanın ayrıntısı ve işlemleri altta.
   // Erzak sekmesi: takviye stokları, rün kesesi, demir tozu.
@@ -22107,12 +21256,11 @@ class _s extends Phaser.Scene {
           sek = d.ayr ? "hami" : k === "reklamsiz" || k === "muhur" ? "ayricalik" : "hazine";
         // mağaza görselleri bırakılmadan kapanır; ödül plakaya uçtuktan sonra aynı sekme yeniden açılır
         (odulSesi(this), (this.agirAcik = null), this.closeModal());
-        k === "reklamsiz" && this.sandikC?.scene && this.sandikYaz?.();
         d.elmas && this.sandikOdul(d.elmas, !1, { x: wx, y: wy });
         d.hazine && this.time.delayedCall(500, () => this.sandikOdul(d.hazine, !1, { x: wx, y: wy + 60, hazine: !0 }));
         this.time.delayedCall(1700, () => {
           // yeni unvan ve isim çerçevesi üst çubukta hemen görünsün: harita aynı yerde yeniden kurulur
-          if (d.ayr && this.isimPlaka?.active && !this.isimPlaka.texture.key.endsWith(["", "hami", "naip"][hamiDuzey()])) return void ((HARITA_AC = sek), this.scene.restart());
+          if (d.ayr) return void ((HARITA_AC = sek), this.scene.restart());
           this.magaza(sek);
         });
       };
@@ -22171,29 +21319,20 @@ class _s extends Phaser.Scene {
     sekme = sekme ?? this.etkSekme ?? ((P().bestStars[4] ?? 0) > 0 ? "sefer" : "bekci");
     this.etkSekme = sekme;
     this.openModal(() => {
+      // sekme yok (30 Ara): her pencere Arena'dan ya da Pazar'dan tek başına açılır. İçerik eski ölçüsünde, çerçeve sekme payı kadar kısa
       let PW = 1740,
         PH = 900,
-        t = this.add.container(T / 2, w / 2 + 30),
-        pan = pe(this, 0, 0, PW, PH, m("etk.baslik"));
-      (t.add(pan), t.add(this.add.zone(0, 0, PW, PH).setInteractive()));
-      // sekmeler: seçili olan altın ve parlak, öbürü sönük
-      let sek = ["sefer", "bekci", "duello", ...(Lig.acik() ? ["ittifak"] : []), "mini"],
-        ara5 = sek.length > 4;
-      sek.forEach((k, si) => {
-        let ak = k === sekme,
-          dx = (si - (sek.length - 1) / 2) * (ara5 ? 282 : 340);
-        let d0 = F(this, dx, -PH / 2 + 112, ara5 ? 262 : 300, 76, m(k === "bekci" ? "bk.sekme" : k === "duello" ? "du.sekme" : k === "ittifak" ? "itt.sekme" : "etk.sekme." + k), () => ak || (V("ui_tik"), this.closeModal(), this.etkinlikler(k)), ak ? "gold" : "stone", { size: ara5 ? 26 : 30 });
-        d0.setAlpha(ak ? 1 : 0.62).setScale(ak ? 1.04 : 0.96);
-        t.add(d0);
-      });
-      if (sekme === "ittifak") return (ittifakSayfa(this, t, PW, PH), [t, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 30), () => this.closeModal())]);
-      if (sekme === "duello") return (duelloSayfa(this, t, PW, PH), [t, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 30), () => this.closeModal())]);
+        dis = this.add.container(T / 2, w / 2 + 30),
+        t = this.add.container(0, -40);
+      (dis.add(pe(this, 0, 0, PW, PH - 80, m({ sefer: "ana.sefer", bekci: "bk.sekme", duello: "du.ad", ittifak: "ana.ittSavas", mini: "etk.sekme.mini" }[sekme]))), dis.add(this.add.zone(0, 0, PW, PH - 80).setInteractive()), dis.add(t));
+      if (sekme === "ittifak") return (ittifakSayfa(this, t, PW, PH), [dis, ds(this, ...KapatYer(this, PW, PH - 80, T / 2, w / 2 + 30), () => this.closeModal())]);
+      if (sekme === "duello") return (duelloSayfa(this, t, PW, PH), [dis, ds(this, ...KapatYer(this, PW, PH - 80, T / 2, w / 2 + 30), () => this.closeModal())]);
       if (sekme === "bekci") {
         // afiş pencereyi doldurur; altında bugünkü hak ve meydan okuma düğmesi
         let ac = bekciAcik(),
           hk = ac ? bekciHak() : 0,
           ekli = ac && !hk && !(bekciKayit().ek > 0),
-          AW = PW - 190,
+          AW = PW - 460,
           AH = 440,
           cer = us(this, AW + 24, AH + 24, !1).setPosition(0, -40),
           kur = () => {
@@ -22224,7 +21363,7 @@ class _s extends Phaser.Scene {
         }
         let gir = () => (V("ui_tik"), this.closeModal(), this.scene.start("Bekci"));
         t.add(F(this, 420, PH / 2 - 112, 400, 92, m(!ac ? "etk.kilit" : hk ? "bk.basla" : ekli ? "bk.ek" : "bk.yarin"), async () => (ac && hk ? gir() : ekli ? (await bekciEkHak(this)) && gir() : this.toast(m(ac ? "bk.yarin" : "bk.kilit"))), ac && (hk || ekli) ? "gold" : "stone", { size: 34, icon: ekli && !habercisiz() ? "ikon_oynat" : null }));
-        return [t, ds(this, ...KapatYer(this, PW, PH, T / 2, w / 2 + 30), () => this.closeModal())];
+        return [dis, ds(this, ...KapatYer(this, PW, PH - 80, T / 2, w / 2 + 30), () => this.closeModal())];
       }
       t.add(this.add.text(0, -PH / 2 + 206, m(sekme === "sefer" ? "etk.alt.sefer" : "etk.alt"), { ...z(30, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5));
       let KW = 520, // çerçeve kalınlığı kadar geniş: yazı küçülmeden içinde kalır
@@ -22241,9 +21380,9 @@ class _s extends Phaser.Scene {
             (g.fillStyle(0, 0.45), g.fillRoundedRect(-KW / 2, -KH / 2, KW, KH, 26), g.lineStyle(3, o.hazir ? 14200904 : 6052956, 1), g.strokeRoundedRect(-KW / 2, -KH / 2, KW, KH, 26), c.add(g));
           }
           o.ust(c);
-          c.add(sigdir(this.add.text(0, -KH / 2 + 192, G(o.ad), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: o.acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2), KW - 124));
+          c.add(sigdir(this.add.text(0, -KH / 2 + 220, G(o.ad), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: o.acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2), KW - 124));
           // açıklama satır satır: her satır tek satır kalır, sığmazsa küçülür (satır kayması yok)
-          [].concat(o.d).forEach((sat, k) => c.add(sigdir(this.add.text(0, -KH / 2 + 238 + k * 40, sat, z(30, k ? "#ffcf7a" : "#e9e1cc", "800")).setOrigin(0.5), KW - 104)));
+          [].concat(o.d).forEach((sat, k) => c.add(sigdir(this.add.text(0, -KH / 2 + 264 + k * 40, sat, z(30, k ? "#ffcf7a" : "#e9e1cc", "800")).setOrigin(0.5), KW - 104)));
           if (o.odul) {
             // "{h} hazine · 50 elmas": iki ayrı ödül iki satır, her satırın kendi simgesi (tek elmas simgesi hazineyi de elmas gibi gösteriyordu)
             let sat = o.odul.split(" \u00b7 ");
@@ -22344,7 +21483,7 @@ class _s extends Phaser.Scene {
           });
         });
       }
-      return [t, ds(this, ...KapatYer(this, PW, PH), () => this.closeModal())].map((o, i) => (i === 1 ? (o.setPosition(...KapatYer(this, PW, PH, T / 2, w / 2 + 30)), o) : o));
+      return [dis, ds(this, ...KapatYer(this, PW, PH - 80, T / 2, w / 2 + 30), () => this.closeModal())];
     });
   }
   // mini oyun çerçevesi: arka plan resmi, başlık, kapatma; oyun alanı kabın içinde
@@ -26117,7 +25256,7 @@ class Rs extends Phaser.Scene {
     ipYer();
     let r0 = r;
     r = (n) => ((hedefY = n), r0(n));
-    (r(0), this.load.on("progress", r), this.load.once("complete", () => this.yukHata.length || (sayac.remove(), ipSay.remove(), ogeler.forEach((x) => x.destroy()))));
+    (r(0), this.load.on("progress", r), this.load.once("complete", () => this.yukHata.length || (sayac.remove(), ipSay.remove(), this.tweens.killAll(), ogeler.forEach((x) => x.destroy()))));
   }
   yukHataTut(f) {
     if (f.type === "image" || f.type === "spritesheet") this.yukHata.push({ tur: f.type, k: f.key, u: f.asilUrl ?? f.url, c: f.config });
