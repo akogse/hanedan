@@ -852,7 +852,9 @@ def b_ogretici_kart(pg, o):
 # N143: kozmetik gücü gerçek savaşta. Modül sayfaya yalnız bu test için eklenir; döngü uyutulur, savaş sabit adımla yürür.
 _KOZ_JS = """async ([ayar, giyin]) => {
   const g = window.__game, K = window.Kozmetik, B = g.scene.getScene('Battle'), P0 = Object.getPrototypeOf(B);
-  g.loop.wake(); g.scene.getScenes(true).forEach(x => x.scene.key !== 'Arka' && g.scene.stop(x.scene.key));
+  // önceki koşu, savaş kurulur kurulmaz oyun saatini uyuttu: arayüz sahnesi açılmayı bekliyor olabilir. Önce açılsın, sonra ikisi birlikte kapansın.
+  g.loop.wake(); for (let i = 0; i < 100 && g.scene.isActive('Battle') && !g.scene.isActive('Hud'); i++) await new Promise(r => setTimeout(r, 50));
+  g.scene.getScenes(true).forEach(x => x.scene.key !== 'Arka' && g.scene.stop(x.scene.key));
   await new Promise(r => setTimeout(r, 300));
   localStorage.clear(); it('tr'); const s = P();
   // P() bellekteki kayıttır: her koşu aynı kayıtla başlar
