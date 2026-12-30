@@ -1,0 +1,1147 @@
+{
+"harita_stage11_donus": {
+"cikis": 1,
+"ihlal": [
+"agiz",
+"kule_hud",
+"taban_yol"
+],
+"iz": "a07feb53261e06dc",
+"olculemez": [],
+"olcum": {
+"1050x450": {
+"agiz": {
+"d": "ihlal",
+"n": "",
+"v": {
+"agiz_en": 35,
+"dolu": 1.0,
+"kale_kay": [
+-0.0,
+-16.1
+],
+"kayma": 0.46,
+"yol_en": 64
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 1100,
+"taban": 910
+}
+},
+"cubuk": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"dusman_boyada": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"figur": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 1.79
+},
+"kahraman": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"kahraman_yeri": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"kale_boy": {
+"d": "gecti",
+"n": "",
+"v": 1.02
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 58
+}
+},
+"kule_hud": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.072
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "ihlal",
+"n": "G3 8 G3>-1,5",
+"v": 8.4
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+},
+"1194x834": {
+"agiz": {
+"d": "ihlal",
+"n": "",
+"v": {
+"agiz_en": 35,
+"dolu": 1.0,
+"kale_kay": [
+-0.0,
+-7.8
+],
+"kayma": 0.22,
+"yol_en": 82
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 1100,
+"taban": 910
+}
+},
+"cubuk": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"dusman_boyada": {
+"d": "gecti",
+"n": "en uzun 32",
+"v": 0.023
+},
+"figur": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 1.79
+},
+"kahraman": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"kahraman_yeri": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"kale_boy": {
+"d": "gecti",
+"n": "",
+"v": 1.02
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 214
+}
+},
+"kule_hud": {
+"d": "ihlal",
+"n": "G6 HUD %2",
+"v": 0.024
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.058
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "gecti",
+"n": "",
+"v": 25.9
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+},
+"667x375": {
+"agiz": {
+"d": "ihlal",
+"n": "",
+"v": {
+"agiz_en": 35,
+"dolu": 1.0,
+"kale_kay": [
+-0.0,
+-15.0
+],
+"kayma": 0.43,
+"yol_en": 79
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 1100,
+"taban": 910
+}
+},
+"cubuk": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"dusman_boyada": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"figur": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 1.79
+},
+"kahraman": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"kahraman_yeri": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"kale_boy": {
+"d": "gecti",
+"n": "",
+"v": 1.02
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 60
+}
+},
+"kule_hud": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.094
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "gecti",
+"n": "",
+"v": 13.2
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+},
+"844x390": {
+"agiz": {
+"d": "ihlal",
+"n": "",
+"v": {
+"agiz_en": 35,
+"dolu": 1.0,
+"kale_kay": [
+-0.0,
+-15.9
+],
+"kayma": 0.45,
+"yol_en": 77
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 1100,
+"taban": 910
+}
+},
+"cubuk": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"dusman_boyada": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"figur": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 1.79
+},
+"kahraman": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"kahraman_yeri": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"kale_boy": {
+"d": "gecti",
+"n": "",
+"v": 1.02
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 64
+}
+},
+"kule_hud": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.071
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "gecti",
+"n": "",
+"v": 10.5
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+}
+}
+},
+"harita_stage12_donus": {
+"cikis": 1,
+"ihlal": [
+"agiz",
+"cubuk",
+"dusman_boyada",
+"figur",
+"kahraman_yeri",
+"taban_yol"
+],
+"iz": "9421981355a409bb",
+"olculemez": [],
+"olcum": {
+"1050x450": {
+"agiz": {
+"d": "olculemez",
+"n": "sinirda (olcum belirsizligi +-0.06)",
+"v": {
+"agiz_en": 91,
+"dolu": 1.0,
+"kale_kay": [
+-9.1,
+-2.8
+],
+"kayma": 0.1,
+"yol_en": 161
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 1070,
+"taban": 880
+}
+},
+"cubuk": {
+"d": "ihlal",
+"n": "",
+"v": 0.373
+},
+"dusman_boyada": {
+"d": "ihlal",
+"n": "en uzun 264",
+"v": 0.11
+},
+"figur": {
+"d": "ihlal",
+"n": "yolun ustunde %35",
+"v": 1
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 1.78
+},
+"kahraman": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"kahraman_yeri": {
+"d": "ihlal",
+"n": "cubuk kalede %38; govde yolda %42",
+"v": 2
+},
+"kale_boy": {
+"d": "gecti",
+"n": "",
+"v": 1.0
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 65
+}
+},
+"kule_hud": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.07
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "ihlal",
+"n": "G7 10 G7>-1,3",
+"v": 9.8
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+},
+"1194x834": {
+"agiz": {
+"d": "olculemez",
+"n": "sinirda (olcum belirsizligi +-0.05)",
+"v": {
+"agiz_en": 91,
+"dolu": 1.0,
+"kale_kay": [
+-10.3,
+-3.2
+],
+"kayma": 0.12,
+"yol_en": 167
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 1070,
+"taban": 880
+}
+},
+"cubuk": {
+"d": "ihlal",
+"n": "",
+"v": 0.372
+},
+"dusman_boyada": {
+"d": "ihlal",
+"n": "en uzun 176",
+"v": 0.105
+},
+"figur": {
+"d": "ihlal",
+"n": "yolun ustunde %25",
+"v": 1
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 1.78
+},
+"kahraman": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"kahraman_yeri": {
+"d": "ihlal",
+"n": "cubuk kalede %39; govde yolda %38",
+"v": 2
+},
+"kale_boy": {
+"d": "gecti",
+"n": "",
+"v": 1.0
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 226
+}
+},
+"kule_hud": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.055
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "gecti",
+"n": "",
+"v": 35.8
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+},
+"667x375": {
+"agiz": {
+"d": "gecti",
+"n": "",
+"v": {
+"agiz_en": 91,
+"dolu": 1.0,
+"kale_kay": [
+8.3,
+2.6
+],
+"kayma": 0.09,
+"yol_en": 121
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 1070,
+"taban": 880
+}
+},
+"cubuk": {
+"d": "ihlal",
+"n": "",
+"v": 0.348
+},
+"dusman_boyada": {
+"d": "ihlal",
+"n": "en uzun 264",
+"v": 0.1
+},
+"figur": {
+"d": "ihlal",
+"n": "yolun ustunde %26",
+"v": 1
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 1.78
+},
+"kahraman": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"kahraman_yeri": {
+"d": "ihlal",
+"n": "govde kalede %10; cubuk kalede %38; govde yolda %46",
+"v": 3
+},
+"kale_boy": {
+"d": "gecti",
+"n": "",
+"v": 1.0
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 85
+}
+},
+"kule_hud": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.061
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "ihlal",
+"n": "G7 0 G7>-8,10",
+"v": 0.0
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+},
+"844x390": {
+"agiz": {
+"d": "ihlal",
+"n": "",
+"v": {
+"agiz_en": 91,
+"dolu": 0.86,
+"kale_kay": [
+15.5,
+4.8
+],
+"kayma": 0.18,
+"yol_en": 100
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 1070,
+"taban": 880
+}
+},
+"cubuk": {
+"d": "ihlal",
+"n": "",
+"v": 0.249
+},
+"dusman_boyada": {
+"d": "ihlal",
+"n": "en uzun 264",
+"v": 0.104
+},
+"figur": {
+"d": "ihlal",
+"n": "yolun ustunde %27",
+"v": 1
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 1.78
+},
+"kahraman": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"kahraman_yeri": {
+"d": "ihlal",
+"n": "govde kalede %8; cubuk kalede %32; govde yolda %46",
+"v": 3
+},
+"kale_boy": {
+"d": "gecti",
+"n": "",
+"v": 1.0
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 66
+}
+},
+"kule_hud": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.071
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "gecti",
+"n": "",
+"v": 22.6
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+}
+}
+},
+"harita_stage12_tam": {
+"cikis": 1,
+"ihlal": [
+"agiz",
+"dusman_boyada",
+"kahraman",
+"kule_hud",
+"taban_yol"
+],
+"iz": "5a3e9b361268247b",
+"olculemez": [
+"kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"
+],
+"olcum": {
+"1050x450": {
+"agiz": {
+"d": "olculemez",
+"n": "yol ayirt: tpr 0.95 tnr 0.91 genislik 179",
+"v": null
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 1040,
+"taban": 850
+}
+},
+"cubuk": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"dusman_boyada": {
+"d": "olculemez",
+"n": "yol ayirt: tpr 0.95 tnr 0.91 genislik 179",
+"v": null
+},
+"figur": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 2.91
+},
+"hata": "oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')",
+"kahraman": {
+"d": "olculemez",
+"n": "yol ustunde mi olculemiyor (yol ayirt: tpr 0.95 tnr 0.91 genislik 179); HUD/kule/plaka temiz",
+"v": null
+},
+"kahraman_yeri": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"kale_boy": {
+"d": "gecti",
+"n": "",
+"v": 1.26
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 57
+}
+},
+"kule_hud": {
+"d": "ihlal",
+"n": "G6 kesik",
+"v": 0.248
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.082
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "olculemez",
+"n": "yol ayirt: tpr 0.95 tnr 0.91 genislik 179",
+"v": null
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+},
+"1194x834": {
+"agiz": {
+"d": "olculemez",
+"n": "yol ayirt: tpr 0.93 tnr 0.96 genislik 181",
+"v": null
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 1040,
+"taban": 850
+}
+},
+"cubuk": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"dusman_boyada": {
+"d": "olculemez",
+"n": "yol ayirt: tpr 0.93 tnr 0.96 genislik 181",
+"v": null
+},
+"figur": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 2.91
+},
+"hata": "oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')",
+"kahraman": {
+"d": "olculemez",
+"n": "yol ustunde mi olculemiyor (yol ayirt: tpr 0.93 tnr 0.96 genislik 181); HUD/kule/plaka temiz",
+"v": null
+},
+"kahraman_yeri": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"kale_boy": {
+"d": "gecti",
+"n": "",
+"v": 1.26
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 190
+}
+},
+"kule_hud": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.081
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "olculemez",
+"n": "yol ayirt: tpr 0.93 tnr 0.96 genislik 181",
+"v": null
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+},
+"667x375": {
+"agiz": {
+"d": "ihlal",
+"n": "",
+"v": {
+"agiz_en": 35,
+"dolu": 1.0,
+"kale_kay": [
+-0.0,
+-18.7
+],
+"kayma": 0.54,
+"yol_en": 71
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 1040,
+"taban": 850
+}
+},
+"cubuk": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"dusman_boyada": {
+"d": "ihlal",
+"n": "en uzun 120",
+"v": 0.052
+},
+"figur": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 2.91
+},
+"hata": "oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')",
+"kahraman": {
+"d": "ihlal",
+"n": "kule altinda %12",
+"v": 1
+},
+"kahraman_yeri": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"kale_boy": {
+"d": "gecti",
+"n": "",
+"v": 1.26
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 92
+}
+},
+"kule_hud": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.081
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "gecti",
+"n": "",
+"v": 15.9
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+},
+"844x390": {
+"agiz": {
+"d": "ihlal",
+"n": "",
+"v": {
+"agiz_en": 35,
+"dolu": 0.9,
+"kale_kay": [
+-0.0,
+-20.4
+],
+"kayma": 0.59,
+"yol_en": 66
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 1040,
+"taban": 850
+}
+},
+"cubuk": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"dusman_boyada": {
+"d": "ihlal",
+"n": "en uzun 112",
+"v": 0.064
+},
+"figur": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 2.91
+},
+"hata": "oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')",
+"kahraman": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"kahraman_yeri": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"kale_boy": {
+"d": "gecti",
+"n": "",
+"v": 1.26
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 72
+}
+},
+"kule_hud": {
+"d": "ihlal",
+"n": "G6 HUD %96",
+"v": 0.956
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.088
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "ihlal",
+"n": "G3 5 G4 3 G9 3 G3>-7,4 G4>9,1 G9>7,7",
+"v": 3.5
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+}
+}
+}
+}

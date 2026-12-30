@@ -1,0 +1,27 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (179, 335), 'barracks': (178, 179), 'fire': (126, 238), 'frost': (173, 235), 'ballista': (156, 168), 'storm': (191, 365), 'eagle': (178, 344), 'alchemist': (159, 362), 'rune': (164, 273)} -> en genis storm en yuksek storm
+h04t: cikis 1 ihlal=['taban_yol'] olculemez=['agiz']
+   844x390 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [0.0, 3.7], 'yol_en': 70, 'agiz_en': 31} sinirda (olcum belirsizligi +-0.21)
+   844x390 taban_yol: ihlal 0.0 G1 0 G1>-11,-7
+   1050x450 agiz: olculemez {'kayma': 0.14, 'dolu': 1.0, 'kale_kay': [0.0, 4.4], 'yol_en': 70, 'agiz_en': 31} sinirda (olcum belirsizligi +-0.17)
+   1194x834 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [0.0, 3.6], 'yol_en': 68, 'agiz_en': 31} sinirda (olcum belirsizligi +-0.14)
+h04d: cikis 1 ihlal=['kule_hud'] olculemez=['agiz', "kosu: oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')"]
+   667x375 KOSU HATASI oyun hatasi: HATA #3: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: olculemez {'kayma': 0.1, 'dolu': 1.0, 'kale_kay': [-0.0, -3.1], 'yol_en': 61, 'agiz_en': 30} sinirda (olcum belirsizligi +-0.22)
+   844x390 kule_hud: ihlal 0.008 G11 HUD %1
+   844x390 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+   1050x450 KOSU HATASI oyun hatasi: HATA #3: Cannot read properties of undefined (reading 'resize')
+   1194x834 KOSU HATASI oyun hatasi: HATA #3: Cannot read properties of undefined (reading 'resize')
+h05t: cikis 1 ihlal=['dusman_boyada', 'kule_hud', 'ortme'] olculemez=['agiz']
+   667x375 agiz: olculemez {'kayma': 0.29, 'dolu': 1.0, 'kale_kay': [0.0, 8.1], 'yol_en': 50, 'agiz_en': 28} sinirda (olcum belirsizligi +-0.30)
+   667x375 ortme: ihlal 0.128 G5 %13
+   667x375 dusman_boyada: ihlal 0.036 en uzun 184
+   844x390 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   844x390 ortme: ihlal 0.131 G5 %13
+   844x390 dusman_boyada: ihlal 0.022 en uzun 80
+   1050x450 ortme: ihlal 0.137 G5 %14
+   1050x450 kule_hud: ihlal 0.03 G1 HUD %1 G2 HUD %2 G3 HUD %1 G4 HUD %3
+   1050x450 dusman_boyada: ihlal 0.036 en uzun 128
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1194x834 ortme: ihlal 0.142 G5 %14
+   1194x834 dusman_boyada: ihlal 0.043 en uzun 184
+harita kapisi: 3 harita, 3 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

@@ -1,0 +1,39 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (176, 318), 'barracks': (179, 185), 'fire': (168, 241), 'frost': (173, 235), 'ballista': (159, 166), 'storm': (191, 368), 'eagle': (178, 344), 'alchemist': (162, 359), 'rune': (171, 276)} -> en genis storm en yuksek storm
+h10t: cikis 1 ihlal=['agiz', 'kahraman_yeri', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.38, 'dolu': 1.0, 'kale_kay': [-35.0, -10.8], 'yol_en': 220, 'agiz_en': 96} 
+   667x375 taban_yol: ihlal 7.7 G9 8 G9>-4,-3
+   844x390 agiz: ihlal {'kayma': 0.18, 'dolu': 0.36, 'kale_kay': [-17.0, -5.2], 'yol_en': 35, 'agiz_en': 96} 
+   844x390 kahraman_yeri: ihlal 2 govde kalede %2; halka kalede %1
+   1050x450 agiz: ihlal {'kayma': 0.64, 'dolu': 0.59, 'kale_kay': [-58.8, -18.2], 'yol_en': 151, 'agiz_en': 96} 
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %2
+   1194x834 agiz: ihlal {'kayma': 0.07, 'dolu': 0.48, 'kale_kay': [6.7, 2.1], 'yol_en': 47, 'agiz_en': 96} 
+h10d: cikis 1 ihlal=['agiz', 'kahraman_yeri', 'kule_hud', 'ortme', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.2, 'dolu': 1.0, 'kale_kay': [-17.8, -5.5], 'yol_en': 132, 'agiz_en': 91} 
+   667x375 taban_yol: ihlal 0.0 G4 0 G4>-10,8
+   844x390 taban_yol: ihlal 0.0 G4 0 G4>-9,9
+   844x390 kahraman_yeri: ihlal 1 govde kalede %1
+   1050x450 taban_yol: ihlal 7.7 G4 8 G4>-5,0
+   1050x450 ortme: ihlal 0.166 G3 %17
+   1050x450 kule_hud: ihlal 0.006 G1 HUD %1
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %4
+   1194x834 taban_yol: ihlal 6.5 G4 6 G4>-6,1
+   1194x834 ortme: ihlal 0.158 G3 %16
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %2
+h11t: cikis 1 ihlal=['kahraman_yeri', 'kule_hud', 'simge_kale', 'taban_yol'] olculemez=['agiz', "kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   667x375 kahraman_yeri: ihlal 1 halka kalede %10
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   844x390 taban_yol: ihlal 0.0 G1 4 G6 0 G7 4 G1>-7,6 G6>7,-11 G7>-6,6
+   844x390 simge_kale: ihlal 576 
+   844x390 kahraman_yeri: ihlal 1 halka kalede %8
+   844x390 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1050x450 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1050x450 kule_hud: ihlal 0.045 G6 HUD %4
+   1050x450 simge_kale: ihlal 1394 
+   1050x450 kahraman_yeri: ihlal 1 halka kalede %7
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1194x834 taban_yol: ihlal 2.9 G6 3 G6>6,-8
+   1194x834 kahraman_yeri: ihlal 1 halka kalede %9
+   1194x834 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+harita kapisi: 3 harita, 3 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1
