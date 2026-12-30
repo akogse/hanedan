@@ -8,6 +8,8 @@ oyun = open(os.path.join(k, 'oyun.js'), encoding='utf-8').read()
 oyun = open(os.path.join(k, 'analitik.js'), encoding='utf-8').read() + '\n' + oyun
 # gelir kuralları (N142: teklif, son direniş, uzak ayar)
 oyun = open(os.path.join(k, 'gelir.js'), encoding='utf-8').read() + oyun
+# ilk bölümlerin dersleri
+oyun = open(os.path.join(k, 'ogretici.js'), encoding='utf-8').read() + '\n' + oyun
 # dört kahramanlı boss savaşı (sahne sınıfları oyun kurulmadan önce tanımlı olmalı)
 # Vorgath ligi; Firebase kimliği derleyen ortamdan gelir (HK_FB_PROJE, HK_FB_ANAHTAR), depoda durmaz. Yoksa lig kapalıdır
 oyun = open(os.path.join(k, 'lig.js'), encoding='utf-8').read() + '\n' + open(os.path.join(k, 'ittifak.js'), encoding='utf-8').read() + '\n' + open(os.path.join(k, 'hesap.js'), encoding='utf-8').read() + '\n' + oyun

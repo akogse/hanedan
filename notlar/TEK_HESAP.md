@@ -183,3 +183,10 @@
 - 29 Dec 23:25 Firebase'e Android uygulamasi eklendi (kullanici). Android derlemesi 52600865012: cevrimici ACIK, google girisi ACIK. SHA-1 yalniz Play'de gerekir (App signing sayfasi ikisini de gosterir). Yukleme ipucu levhasi yaziya gore boylanir.
 - 29 Dec 23:50 Odullu reklam: onceden iner, 9 sn sinir, internetsiz acilista yeniden dener, muzik susar, yok/erken sozleri (sahte AdMob ile 5 durum denendi).
 - 30 Dec 02:50: KULLANICI sirasi: isinma/kasma, siyah gecis, islev yazisi, Kur dokunusu, zafer, yazi/dugme yerleri, 2. bolum videosu, canta, Aldric yan yuruyus (cizim ister: Kahraman_Hareket.zip), OGRETICI 4 bolum (odullu, yukseltme ogretilecek, hesap baglama odulu), yeni ana ekran/etkinlik merkezi (satranc tahtasi gibi kurgula, yatay oyunlardan esin), uygulama boyutu kucultme (KTX + k/kl kopyalari), Android asset delivery. MSAA kapali, video/kale tek gecis, menude 30 kare.
+
+## 30 Ara 05:00 — dersler, savaş yükü, kilitlenme
+- kaynak/ogretici.js: ilk 4 bölüm + çanta YAPARAK öğretilir, ders başına ödül; hesap bağlama 200 elmas. Ders beklerken dalga sayacı durur.
+- Savaş kilitlenmesi kökten: kahraman, dövüş sınırının (420) dışındaki düşmanı tutup vurmuyordu; dalga hiç bitmiyordu.
+- Uçan sayılar hazır rakam dizgisinden (yeni doku yok): savaş içi yükleme 200 -> 24. Normal vuruş sayısı kaldırıldı, altın toplanır.
+- YUK: telefon yetişmezse süs katmanları kalkar, sonra 30 kareye sabitlenir. Sol üst köşeye 4 dokunuş: takılma nedenleri.
+- Üst kartlar (düşman, başarım, ders) sıraya girer, üst üste binmez.

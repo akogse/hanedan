@@ -167,6 +167,11 @@ function hesapAc(sc, neden) {
           yz(-30, m("hesap.sonYedek", { t: hesapZaman(Hesap.zaman()) }), z(32, "#e9e1cc", "800"));
         } else {
           yz(-178, m(neden ? "hesap.neden." + neden : "hesap.aciklama"), z(36, "#e9e1cc", "800"));
+          // bağlama hediyesi: simge ve yazı yan yana, düğmenin hemen üstünde
+          if (!P().hesapOdul) {
+            let h = yz(-66, m("hesap.odul", { n: HESAP_ODUL }), z(36, "#9fd0ff", "900"));
+            (h.setX(28), M("ikon_elmas") && ic.add(wt(C(sc, 28 - h.width / 2 - 40, -66, "ikon_elmas", 1), 52)));
+          }
           Hesap.acik() &&
             ic.add(
               (Hesap.google() ? googleDugme : appleDugme)(sc, 0, 50, async () => {
@@ -174,6 +179,7 @@ function hesapAc(sc, neden) {
                 ((is = !0), V("ui_tik"), mesaj(m("hesap.bekle")));
                 try {
                   let r = await Hesap.baglan();
+                  hesapOdulVer(sc);
                   if (!t.active) return;
                   if (r === "yok") ((is = !1), ciz());
                   else if (r === "yeni") (sc.closeModal(), hesapAc(sc)); // pencere yeni içeriğine göre boylanır

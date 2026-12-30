@@ -252,6 +252,10 @@ function Panel(e, t, s, a, i, r) {
   return n;
 }
 // uçan hasar / ödül rakamı: bileşen dışı yazının tek istisnası (havuzlanır, biçimi rakamYaz kurar)
+// yalnız rakamdan oluşan uçan sayı: hazır rakam dizgisinden (sayiDizgi) çizilir, yeni doku üretmez
+function UcanRakam(sc, dizgi, str, boy) {
+  return sc.add.bitmapText(0, 0, dizgi, str, boy).setOrigin(0.5);
+}
 function UcanSayi(sc) {
   return sc.add.text(0, 0, "", { fontFamily: Gs, fontStyle: "900", fontSize: "39px", color: "#ffffff", stroke: "#2a1d14", strokeThickness: 7 }).setOrigin(0.5);
 }
