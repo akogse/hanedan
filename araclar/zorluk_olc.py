@@ -15,6 +15,7 @@ KOK = os.path.dirname(ARAC)
 
 def harita(n):
     """bolum no -> TABLO anahtari (dortlu duzen: tam, tam, donus, donus)"""
+    if n == 199: return 'harita_kizilay_tam'   # Kizil Ay: 32. bolumun dalgalari x1,1
     blok, r = divmod(n - 1, 4)
     return 'harita_stage%d_%s' % (blok * 2 + 1 + r % 2, 'tam' if r < 2 else 'donus')
 
@@ -28,6 +29,7 @@ def veri():
     s = open(os.path.join(KOK, 'kaynak', 'oyun.js'), encoding='utf-8').read()
     l = next(x for x in s.split('\n') if x.startswith('var SEFER_DALGA = '))
     taban = {int(k): v['gold'] for k, v in json.loads(l[l.index('{'):l.rindex('}') + 1]).items()}
+    taban[199] = taban[32]
     T = s[s.index('var TABLO = {'):]
 
     def carpan(k):

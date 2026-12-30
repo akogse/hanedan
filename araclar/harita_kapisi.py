@@ -549,7 +549,7 @@ def sunucu():
 def ac(br, w, h, url):
     ctx = br.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, service_workers='block')
     pg = ctx.new_page(); hata = []
-    pg.on('pageerror', lambda e: hata.append(str(e)[:200]))
+    pg.on('pageerror', lambda e: hata.append(str(e.stack or e)[:900]))
     pg.add_init_script("localStorage.setItem('hanedan-kusatmasi-save-v1',%s)" % json.dumps(json.dumps(SAVE)))
     pg.goto(url)
     pg.wait_for_function("window.__game&&window.__game.scene.getScene('Opening')?.waiting===true", timeout=150000)
@@ -611,8 +611,8 @@ def olc(haritalar, ekranlar=EKRANLAR, boz=None, kare_dizin=None, kaydet=True, il
                             sid = pg.evaluate(JS_SID, k)
                             if sid is None: raise RuntimeError('harita hicbir bolumde yok')
                             R = olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin)
-                            panel = pg.evaluate("()=>(document.body.innerText.match(/HATA #\\d+[^\\n]*/g)||[]).slice(0,2)")
-                            if hata or panel: R['hata'] = 'oyun hatasi: ' + (hata + panel)[0][:120]; ctx.close(); ac_ = None
+                            panel = pg.evaluate("()=>(document.body.innerText.match(/HATA #\\d+[^\\n]*(\\n[^\\n]*){0,6}/g)||[]).slice(0,2)")
+                            if hata or panel: R['hata'] = 'oyun hatasi: ' + (hata + panel)[0][:900]; ctx.close(); ac_ = None
                             olcum[k][f'{w}x{h}'] = R; break
                         except Exception as e:
                             olcum[k][f'{w}x{h}'] = {'hata': str(e).split('\n')[0][:160]}

@@ -547,6 +547,8 @@ def _():
                 if ((pts[i][0] - pts[j][0]) ** 2 + ((pts[i][1] - pts[j][1]) / (0.62 / 1.35)) ** 2) ** 0.5 < 238: out.append(f'{ad}: yuva {i}-{j} aralığı 238 birimin altında')
     return out[:20]
 
+var('sahne_temiz', '30 Ara: savaş ve savaş arayüzü her açılışta sıfırlanır; önceki savaştan ipucu, duyuru sırası ya da eşya gücü taşınmaz', r'super\("Battle"\);\s+sahneIlk\(this\);\s+\}\s+init\(e\) \{\s+sahneTemiz\(this\);', r'super\("Hud"\);\s+sahneIlk\(this\);\s+\}\s+init\(e\) \{\s+sahneTemiz\(this\);')
+
 @kontrol('denge_zor_kilidi', 'Dokunulmayacaklar: bölüm zorluk (zor) değerleri değişti')
 def _():
     return [] if json.loads(oku(ENVANTER))['zor'] == envanter_durumu()['zor'] else ['zor değerleri kilitten farklı (inceleyen onayıyla: --kilitle)']

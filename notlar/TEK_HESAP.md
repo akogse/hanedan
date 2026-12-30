@@ -194,3 +194,7 @@
 - 30 Ara 07:15: mağaza paketi 910 -> ~638 MB (www_hazirla.js: kullanılmayan harita/tablo/video, KTX eşi olan webp, webm çıkar; liste araclar/paket_kullanilan.json, test paket_kullanilan). 34 bölüm hafif paketle açıldı, eksik dosya 0. KTX rdo 1.5: 378 -> 319 MB, 2 kat büyütmede fark yok; rdo 5 denemesi bulutta (ktx-cikti-p1..4).
 - 30 Ara 08:45: KTX rdo 5 ile 447 sayfa küçüldü (-54 MB, PSNR ort. 33+). DİKKAT: kaynak-gorseller dalında 48 sayfanın ESKİ sürümü var (zafer, iskar, kuzgun, goblin saldırı...); onlar geri alındı, yeniden kodlanacaksa kaynak şimdiki KTX'ten çözülmeli. Paket 585 MB.
 - 30 Ara 09:35: Kahraman_Hareket teslimi oyunda: Aldric yandan yürüyüş (araclar/kukla/ay.py, YAN_ADIM 83), dört kahramanın zafer duruşu (ZAFER_KUKLA, zaferKuklasi). Eski kh_zafer sayfaları artık kullanılmıyor.
+
+## 30 Ara 11:45 — sahne temizligi (kok neden)
+- Phaser sahne nesnesi savastan savasa yeniden kullaniliyor; onceki savastan alan tasiniyordu: `_ganE` (esya gucu ilk savasta donup kaliyordu, esya yukseltmek kulelere yansimiyordu), `heroHint` (yok edilmis ipucu), `duyuruMesgul/duyuruQ`. Cozum: `sahneIlk` + `sahneTemiz` (Battle, Hud). Sinama: `sahne_temiz`.
+- Harita kapisi "reading 'resize'" oyun hatasini yakaladi (h06t, h09t); iz artik raporda. Kizil Ay (199) zorluk olcumu calisir oldu.

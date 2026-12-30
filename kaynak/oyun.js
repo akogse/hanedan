@@ -25932,8 +25932,10 @@ class Rs extends Phaser.Scene {
   maxZoom = 1.7 * q;
   constructor() {
     super("Battle");
+    sahneIlk(this);
   }
   init(e) {
+    sahneTemiz(this);
     ((this.init0 = e),
       (this.paths = []),
       (this.enemies = []),
@@ -29634,6 +29636,18 @@ class VinyetSahne extends Phaser.Scene {
     this.tweens.chain({ targets: this.kizil.setAlpha(0), tweens: [{ alpha: 0.32, duration: 80 }, { alpha: 0, duration: 420, ease: "Sine.Out" }] });
   }
 }
+// Phaser sahne nesnesini her açılışta yeniden kullanır: önceki savaştan kalan alan (yok edilmiş ipucu, dolu duyuru sırası) yeni savaşa taşınmasın
+function sahneIlk(s) {
+  s.__ilk = Object.fromEntries(Object.entries(s).map(([k, v]) => [k, k === "sys" ? v : kopya(v)]));
+}
+function sahneTemiz(s) {
+  s.__motor ??= new Set([...Object.keys(s), "__motor"]);
+  for (let k of Object.keys(s)) if (!s.__motor.has(k)) delete s[k];
+  for (let k in s.__ilk) if (k !== "sys") s[k] = kopya(s.__ilk[k]);
+}
+function kopya(v) {
+  return Array.isArray(v) ? [...v] : v instanceof Set ? new Set(v) : v?.constructor === Object ? { ...v } : v;
+}
 class Os extends Phaser.Scene {
   b;
   modalOpen = !1;
@@ -29659,8 +29673,10 @@ class Os extends Phaser.Scene {
   lastPreviewWave = -2;
   constructor() {
     super("Hud");
+    sahneIlk(this);
   }
   init(e) {
+    sahneTemiz(this);
     ((this.b = e.battle),
       (this.modalOpen = !1),
       (this.pencereSay = 0),

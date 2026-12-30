@@ -36,6 +36,7 @@ STRATEJILER = [
 JS = """async ([sid, st]) => {
   const g = window.__game, O = !!st.orta;
   // N388: orta oyuncu da ILERLER: kalici guclendirmelerin (tac, yetenek, yildiz, run, emanet, ganimet) bir payini kullanir
+  const ILR = Math.min(sid, 33);   // Kizil Ay (199): oyuncu 32 bolumu bitirmis sayilir
   const GP = !O ? 1 : st.gp != null ? st.gp : sid <= 4 ? 0 : sid <= 8 ? .3 : sid <= 16 ? .5 : .65;
   g.loop.wake(); g.scene.getScenes(true).forEach(x => x.scene.key !== 'Arka' && g.scene.stop(x.scene.key));
   await new Promise(r => setTimeout(r, 300));
@@ -43,7 +44,7 @@ JS = """async ([sid, st]) => {
   localStorage.clear(); it('tr'); const s = P();
   window.__taban ??= JSON.stringify(s); for (const k of Object.keys(s)) delete s[k]; Object.assign(s, JSON.parse(window.__taban));
   Object.assign(s, { lang: 'tr', identity: 'commander', kingdom: 'Test', sefer: 2, hero: 'velmora', ilkKahraman: 'velmora', mapSeen: 40 });
-  s.bestStars = {};
+  s.bestStars = {}; if (sid === 199) s.mektup = [...MEKTUP_BOLUM];
   s.secim = Object.assign({ 3: 1, 7: 3, 11: 5, 19: 9, 23: 11, 27: 13 }, window.__OLC_SECIM || {});   // N209: resim_olc_hepsi dönüş haritası seçimi
   s.rehber = { ilk: 1, z1: 1, z2: 1, z3: 1, z8: 1, hz: 1, el: 1 }; s.seenTowers = Object.keys(oe); s.seenEnemies = Object.keys(Te);
   s.tutorialDone = { basics: 1, hero: 1, spell: 1, rally: 1, branch: 1, combo: 1, burn: 1, mine: 1, flying: 1, fusion: 1 };
@@ -54,7 +55,7 @@ JS = """async ([sid, st]) => {
   // ---- ilerleme: önceki bölümlerin ücretsiz kazanımları ----
   let hazine = 0, elmas = 0, olum = 0; const xpB = [0], runler = [];
   Object.assign(s, { canta: [], giyili: {}, runler: [], runTak: {}, emanetler: [], emanetTakili: [], emanetKademe: {}, tac: {}, agac: {}, heroYildiz: {}, heroXp: {}, ustalik: {} });
-  for (let i = 1; i < sid; i++) {
+  for (let i = 1; i < ILR; i++) {
     const st_ = ce[i - 1], boss = !!st_.bossName;
     let x = 30; for (const w of st_.waves) for (const q of w.groups) { x += (Te[q.enemy]?.xp || 0) * q.count; olum += q.count; }
     xpB[i] = x;
@@ -68,8 +69,8 @@ JS = """async ([sid, st]) => {
   const acik = vt.filter(h => kahramanAcik(h)).sort((a, b) => kahramanKatilim(a) - kahramanKatilim(b));
   const h = acik[st.k % acik.length]; s.hero = h;
   for (const q of acik) s.heroXp[q] = 0;
-  for (let i = kahramanKatilim(h); i < sid; i++) s.heroXp[h] += xpB[i];
-  const flying = ce[sid - 1].waves.some(w => w.groups.some(q => Te[q.enemy]?.flying));
+  for (let i = kahramanKatilim(h); i < ILR; i++) s.heroXp[h] += xpB[i];
+  const flying = bolumBul(sid).waves.some(w => w.groups.some(q => Te[q.enemy]?.flying));
   // taç ağacı: seviye n bedeli n yıldız
   let puan = Math.floor(tacPuan() * GP);
   const onc = ['kale', 'ekonomi', 'okcu', 'ates', 'buyu', 'kahraman', 'firtina', 'balista', 'buz', 'simya', 'kartal', 'run', 'kisla'];
@@ -93,7 +94,7 @@ JS = """async ([sid, st]) => {
   while (s.heroYildiz[h] < 5 && s.diamonds >= YILDIZ_BEDEL[s.heroYildiz[h]]) { s.diamonds -= YILDIZ_BEDEL[s.heroYildiz[h]]; s.heroYildiz[h]++; } // oyunda yildiz ELMASLA alinir
   for (const k of s.emanetTakili) if (s.treasure >= KADEME_BEDEL[0].treasure) { s.treasure -= KADEME_BEDEL[0].treasure; s.emanetKademe[k] = 1; }
   // N388: hazineyle guclenme. farm = takilinca son bolumlere kac kez donup oynadigi
-  if (st.farm) { s.treasure += Math.floor(st.farm) * gi(Math.max(1, sid - 1)).treasure; s.heroXp[h] += Math.floor(st.farm) * (xpB[sid - 1] || 0); }   // tekrar kahramana deneyim de verir
+  if (st.farm) { s.treasure += Math.floor(st.farm) * gi(Math.max(1, ILR - 1)).treasure; s.heroXp[h] += Math.floor(st.farm) * (xpB[ILR - 1] || 0); }   // tekrar kahramana deneyim de verir
   if (GP > 0) for (let n = 0; n < 400; n++) {
     const a = ['okcu', 'ates', 'firtina', 'balista', 'buz', 'simya', 'kahraman', 'kisla'].filter(k => tac(k) >= TAC_YILDIZ && tac(k) < TAC[k].son).map(k => [k, tacBedel(k, tac(k))]).sort((x, y) => x[1] - y[1])[0];
     if (!a || s.treasure * .7 < a[1]) break;      // bir kisim ganimet/egitime kalir
@@ -114,7 +115,7 @@ JS = """async ([sid, st]) => {
   for (const k of ['archer', 'fire', 'storm', 'ballista', 'alchemist', 'frost']) tak(k, ['ates', 'ayaz', 'zehir', 'simsek', 'altin']);
   j();
 
-  const durum = { tac: { ...s.tac }, kahSv: Ne(s.heroXp[h]), esya: GANIMET_YUVA.map(y => { const q = giyili(h)[y] && ganimetBul(giyili(h)[y]); return q ? q.q + ':' + q.lv : '-'; }).join(' '), hazine: s.treasure, zafer: gi(Math.max(1, sid - 1)).treasure };   // olcum raporu: guclenme gercekten uygulandi mi
+  const durum = { tac: { ...s.tac }, kahSv: Ne(s.heroXp[h]), esya: GANIMET_YUVA.map(y => { const q = giyili(h)[y] && ganimetBul(giyili(h)[y]); return q ? q.q + ':' + q.lv : '-'; }).join(' '), hazine: s.treasure, zafer: gi(Math.max(1, ILR - 1)).treasure };   // olcum raporu: guclenme gercekten uygulandi mi
   // ---- savaş ----
   Object.getPrototypeOf(g.scene.getScene('Hud')).modal = () => Promise.resolve();
   const create = P0.create; let hazir = false;
