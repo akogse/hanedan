@@ -37,7 +37,8 @@ for (const a of al) {
     for (const f of fs.readdirSync(path.join(hedef, d))) {
       const y = d + "/" + f, t = path.join(hedef, y);
       if (fs.statSync(t).isDirectory()) { gez(y); continue; }
-      const cik = ktx.has(y) || (/^assets\/(k\/|kl\/)?(tablo_|harita_stage)/.test(y) && !/_kucuk\.webp$/.test(y) && !kul.has(y)) || (/\.webm$/.test(y) && var_(y.replace(/webm$/, "mp4"))) || (/^canli\/(tablo_|harita_)/.test(y) && !kul.has(y));
+      const cik = ktx.has(y) || /\/anim_kh_zafer_/.test(y) || // eski zafer sayfaları: ekranda artık parçalı figür (kz_) var, bunlar hiç açılmıyor
+         (/^assets\/(k\/|kl\/)?(tablo_|harita_stage)/.test(y) && !/_kucuk\.webp$/.test(y) && !kul.has(y)) || (/\.webm$/.test(y) && var_(y.replace(/webm$/, "mp4"))) || (/^canli\/(tablo_|harita_)/.test(y) && !kul.has(y));
       if (cik) { bayt += fs.statSync(t).size; n++; fs.rmSync(t); }
     }
   };
