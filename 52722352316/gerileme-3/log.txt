@@ -1,0 +1,6 @@
+parca 3 10 32
+KIRMIZI metin_mantik: N127/T26: ekrandaki sayı/vaat koddaki değerle tutmuyor (araclar/metin_mantik.py, node ister) -> iddia kontrolu: 142 sayi (TR+EN), 65 davranis; sozluk esligi: 1659 anahtar
+KIRMIZI metin_mantik: N127/T26: ekrandaki sayı/vaat koddaki değerle tutmuyor (araclar/metin_mantik.py, node ister) -> TUTMUYOR: sozluk: mg.sekTaşlar iki dilde yok
+KIRMIZI metin_mantik: N127/T26: ekrandaki sayı/vaat koddaki değerle tutmuyor (araclar/metin_mantik.py, node ister) -> TUTMUYOR: sozluk: mg.sekPazar iki dilde yok
+KIRMIZI metin_mantik: N127/T26: ekrandaki sayı/vaat koddaki değerle tutmuyor (araclar/metin_mantik.py, node ister) -> SONUC: 2 tutmayan
+gerileme: 4 bulgu / 32 kontrol

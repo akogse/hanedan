@@ -1,0 +1,4 @@
+parca 0 10 32
+KIRMIZI ceviri_esit: N105/P11: İngilizce ekranda Türkçe (ya da eksik) metin -> EN eksik: mg.sekTaşlar
+KIRMIZI ceviri_esit: N105/P11: İngilizce ekranda Türkçe (ya da eksik) metin -> TR eksik: mg.sekPazar
+gerileme: 2 bulgu / 32 kontrol
