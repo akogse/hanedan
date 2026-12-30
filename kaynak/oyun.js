@@ -20678,12 +20678,11 @@ class _s extends Phaser.Scene {
           // seçili emanet: kademe, etki, sonraki kademe ve güçlendirme
           let bk = bilgi ?? tak[0] ?? Object.keys(EMANET).find((q) => emanetVar(q)),
             BY = -PH / 2 + 456,
-            BX = -PW / 2 + 142,
-            BW = 440;
+            BX = -PW / 2 + 112,
+            BW = 500;
           if (bk) {
-            let kd = emanetKademe(bk),
-              kut = us(this, BW + 116, PH / 2 - 26 - (BY - 46), !1).setPosition(BX + BW / 2, (BY - 46 + PH / 2 - 26) / 2);
-            ic.add(kut);
+            // çerçeve içinde çerçeve yok: bilgi doğrudan pencerenin zemininde durur
+            let kd = emanetKademe(bk);
             ic.add(sigdir(this.add.text(BX, BY, m("relic." + bk), { ...rolStil("baslik_altin") }), BW - 160));
             ic.add(this.add.text(BX + BW, BY + 6, G(m("emanet.kd." + KADEME_AD[kd])), { fontFamily: D, fontStyle: "900", fontSize: "39px", color: ["#c9c2ae", "#e0a060", "#d8e0ea", "#ffd560"][kd] }).setOrigin(1, 0).setLetterSpacing(2));
             let ac1 = this.add.text(BX, BY + 46, m("relic." + bk + ".d", { p: emanetDeger(bk) }), { ...z(25, "#efe7d2", "800"), wordWrap: { width: BW, useAdvancedWrap: !0 } }).setLineSpacing(-5);
