@@ -1,0 +1,16 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (174, 343), 'barracks': (181, 180), 'fire': (174, 247), 'frost': (174, 235), 'ballista': (146, 167), 'storm': (191, 365), 'eagle': (176, 336), 'alchemist': (158, 362), 'rune': (174, 278)} -> en genis storm en yuksek storm
+h05d: cikis 1 ihlal=['agiz', 'dusman_boyada'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.34, 'dolu': 1.0, 'kale_kay': [0.0, 10.5], 'yol_en': 49, 'agiz_en': 31} 
+   844x390 agiz: olculemez {'kayma': 0.17, 'dolu': 0.89, 'kale_kay': [0.0, 5.4], 'yol_en': 38, 'agiz_en': 31} sinirda (olcum belirsizligi +-0.17)
+   844x390 dusman_boyada: ihlal 0.033 en uzun 64
+   1050x450 agiz: ihlal {'kayma': 0.38, 'dolu': 1.0, 'kale_kay': [-0.0, -11.8], 'yol_en': 73, 'agiz_en': 31} 
+   1050x450 dusman_boyada: ihlal 0.037 en uzun 72
+   1194x834 agiz: ihlal {'kayma': 0.37, 'dolu': 1.0, 'kale_kay': [-0.0, -11.6], 'yol_en': 73, 'agiz_en': 31} 
+h06t: cikis 0 ihlal=[] olculemez=[]
+h06d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kule_hud'] olculemez=[]
+   844x390 agiz: olculemez {'kayma': 0.07, 'dolu': 0.86, 'kale_kay': [-6.3, -1.9], 'yol_en': 100, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.07)
+   1050x450 agiz: ihlal {'kayma': 0.27, 'dolu': 0.62, 'kale_kay': [-23.2, -7.2], 'yol_en': 67, 'agiz_en': 91} 
+   1050x450 kule_hud: ihlal 0.007 G1 HUD %1
+   1194x834 agiz: ihlal {'kayma': 0.16, 'dolu': 0.87, 'kale_kay': [-13.6, -4.2], 'yol_en': 94, 'agiz_en': 91} 
+   1194x834 dusman_boyada: ihlal 0.018 en uzun 120
+harita kapisi: 3 harita, 2 ihlalli, 0 olculemeyen, 1 gecti -> cikis 1

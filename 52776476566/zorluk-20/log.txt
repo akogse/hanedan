@@ -1,0 +1,6 @@
+== bolum 20 harita_stage10_donus surum eb9d534 taban 850 carpan 1.0 bant 10-16/20 ek {}
+bolum 20 usta {} gecen 3/3 bas_altin 1365 dalga 10,10,10
+bolum 20 orta {} gecen 4/10 bas_altin 1140 dalga 9,10,7,4,6,10,10,4,4,10
+bolum 20 orta {} gecen 14/20 bas_altin 1140 dalga 9,10,10,4,7,10,10,4,4,10,10,10,10,10,10,10,10,7,10,10
+bolum 20 DEGISIKLIK GEREKMEZ {} orta 14/20 
+BITTI

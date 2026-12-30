@@ -1,0 +1,13 @@
+== bolum 199 harita_kizilay_tam surum eb9d534 taban 960 carpan 1.0 bant 6-12/20 ek {}
+bolum 199 usta {} gecen 3/3 bas_altin 1295 dalga 16,16,16
+bolum 199 orta {} gecen 4/10 bas_altin 1145 dalga 14,10,10,16,16,10,16,15,10,16
+bolum 199 orta {} gecen 4/20 bas_altin 1145 dalga 14,10,10,15,16,10,16,16,10,15,10,16,16,15,10,10,3,15,14,10
+bolum 199 orta {"harita_kizilay_tam":{"altin":1.0417}} gecen 4/10 bas_altin 1189 dalga 10,10,10,15,16,14,16,16,10,16
+bolum 199 orta {"harita_kizilay_tam":{"altin":1.0417}} gecen 6/20 bas_altin 1189 dalga 10,10,10,16,16,14,16,16,10,15,10,16,16,13,14,10,12,15,10,10
+bolum 199 orta {"harita_kizilay_tam":{"altin":1.0208}} gecen 3/10 bas_altin 1167 dalga 16,10,10,16,16,10,16,15,10,15
+bolum 199 orta {"harita_kizilay_tam":{"altin":1.0208}} gecen 4/20 bas_altin 1167 dalga 16,10,10,16,16,14,16,15,10,15,10,16,16,15,10,10,3,15,10,10
+bolum 199 orta {"harita_kizilay_tam":{"altin":1.0312}} gecen 5/10 bas_altin 1178 dalga 16,10,10,16,16,14,16,15,10,16
+bolum 199 orta {"harita_kizilay_tam":{"altin":1.0312}} gecen 7/20 bas_altin 1178 dalga 16,10,10,16,16,14,16,15,10,16,10,16,16,13,14,10,3,15,14,10
+bolum 199 ONERI {"harita_kizilay_tam": {"altin": 1.0312}} orta 7/20 
+bolum 199 usta {"harita_kizilay_tam":{"altin":1.0312}} gecen 3/3 bas_altin 1328 dalga 16,16,16
+BITTI

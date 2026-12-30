@@ -1,0 +1,6 @@
+== bolum 26 harita_stage14_tam surum eb9d534 taban 1020 carpan 1.0 bant 6-12/20 ek {}
+bolum 26 usta {} gecen 3/3 bas_altin 1390 dalga 13,13,13
+bolum 26 orta {} gecen 4/10 bas_altin 1240 dalga 13,4,6,6,4,9,13,13,4,13
+bolum 26 orta {} gecen 8/20 bas_altin 1240 dalga 13,4,6,13,4,9,13,13,4,13,4,13,4,4,4,4,4,13,13,4
+bolum 26 DEGISIKLIK GEREKMEZ {} orta 8/20 
+BITTI

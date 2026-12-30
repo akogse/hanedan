@@ -1,0 +1,24 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (176, 335), 'barracks': (179, 182), 'fire': (179, 221), 'frost': (165, 238), 'ballista': (160, 162), 'storm': (196, 359), 'eagle': (179, 335), 'alchemist': (159, 356), 'rune': (176, 273)} -> en genis storm en yuksek storm
+h13t: cikis 1 ihlal=['agiz'] olculemez=[]
+   667x375 agiz: olculemez {'kayma': 0.09, 'dolu': 0.87, 'kale_kay': [7.2, 2.2], 'yol_en': 77, 'agiz_en': 85} sinirda (olcum belirsizligi +-0.10)
+   844x390 agiz: olculemez {'kayma': 0.1, 'dolu': 0.85, 'kale_kay': [8.1, 2.5], 'yol_en': 78, 'agiz_en': 88} sinirda (olcum belirsizligi +-0.07)
+   1050x450 agiz: olculemez {'kayma': 0.11, 'dolu': 0.84, 'kale_kay': [9.0, 2.8], 'yol_en': 77, 'agiz_en': 88} sinirda (olcum belirsizligi +-0.06)
+   1194x834 agiz: ihlal {'kayma': 0.22, 'dolu': 0.57, 'kale_kay': [18.2, 5.6], 'yol_en': 50, 'agiz_en': 88} 
+h13d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kale_boy', 'yuva_kadraj'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.45, 'dolu': 0.5, 'kale_kay': [36.9, 11.4], 'yol_en': 77, 'agiz_en': 86} 
+   667x375 kale_boy: ihlal 0.89 cizilen 851 / takim 960
+   844x390 agiz: ihlal {'kayma': 0.25, 'dolu': 0.65, 'kale_kay': [17.4, 5.4], 'yol_en': 57, 'agiz_en': 72} 
+   844x390 kale_boy: ihlal 0.74 cizilen 711 / takim 960
+   844x390 dusman_boyada: ihlal 0.018 en uzun 88
+   1050x450 agiz: ihlal {'kayma': 0.25, 'dolu': 0.68, 'kale_kay': [20.8, 6.4], 'yol_en': 77, 'agiz_en': 87} 
+   1050x450 kale_boy: ihlal 0.89 cizilen 858 / takim 960
+   1050x450 yuva_kadraj: ihlal 1 G5 ekran kenarinda
+   1194x834 agiz: ihlal {'kayma': 0.2, 'dolu': 0.61, 'kale_kay': [19.1, 5.9], 'yol_en': 59, 'agiz_en': 97} 
+h14t: cikis 1 ihlal=['agiz', 'ortme', 'yuva_kadraj'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.03, 'dolu': 0.59, 'kale_kay': [-2.9, -0.9], 'yol_en': 55, 'agiz_en': 91} 
+   844x390 agiz: ihlal {'kayma': 0.01, 'dolu': 0.57, 'kale_kay': [-0.8, -0.2], 'yol_en': 52, 'agiz_en': 91} 
+   1050x450 agiz: ihlal {'kayma': 0.14, 'dolu': 0.58, 'kale_kay': [11.9, 3.7], 'yol_en': 53, 'agiz_en': 91} 
+   1050x450 yuva_kadraj: ihlal 1 G10 ekran kenarinda
+   1194x834 agiz: ihlal {'kayma': 0.04, 'dolu': 0.45, 'kale_kay': [3.7, 1.1], 'yol_en': 41, 'agiz_en': 91} 
+   1194x834 ortme: ihlal 0.104 G5 %10
+harita kapisi: 3 harita, 3 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

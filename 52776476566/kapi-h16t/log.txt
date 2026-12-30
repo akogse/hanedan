@@ -1,0 +1,52 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (176, 318), 'barracks': (173, 173), 'fire': (176, 241), 'frost': (168, 235), 'ballista': (159, 162), 'storm': (191, 365), 'eagle': (176, 346), 'alchemist': (162, 362), 'rune': (173, 276)} -> en genis storm en yuksek storm
+h16t: cikis 1 ihlal=['agiz', 'kule_hud', 'taban_yol'] olculemez=[]
+   667x375 agiz: olculemez {'kayma': 0.17, 'dolu': 1.0, 'kale_kay': [-15.1, -4.7], 'yol_en': 138, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.09)
+   667x375 taban_yol: ihlal 0.0 G12 0 G12>-1,-13
+   844x390 taban_yol: ihlal 0.0 G3 10 G4 10 G8 9 G12 0 G3>-3,-1 G4>-3,2 G8>-2,4 G12>-1,-13
+   844x390 kule_hud: ihlal 0.014 G12 HUD %1
+   1050x450 taban_yol: ihlal 0.0 G12 0 G12>-1,-13
+   1050x450 kule_hud: ihlal 0.589 G12 HUD %59
+   1194x834 agiz: ihlal {'kayma': 0.19, 'dolu': 1.0, 'kale_kay': [16.5, 5.1], 'yol_en': 135, 'agiz_en': 91} 
+   1194x834 taban_yol: ihlal 0.0 G12 0 G12>-1,-13
+h16d: cikis 1 ihlal=['kule_hud', 'yuva_kadraj'] olculemez=['agiz', 'dusman_boyada', 'kahraman', 'taban_yol']
+   667x375 agiz: olculemez None yol ayirt: tpr 1.00 tnr 0.99 genislik 176
+   667x375 taban_yol: olculemez None yol ayirt: tpr 1.00 tnr 0.99 genislik 176
+   667x375 kahraman: olculemez None yol ustunde mi olculemiyor (yol ayirt: tpr 1.00 tnr 0.99 genislik 176); HUD/kule/plaka temiz
+   667x375 dusman_boyada: olculemez None yol ayirt: tpr 1.00 tnr 0.99 genislik 176
+   844x390 agiz: olculemez None yol ayirt: tpr 0.99 tnr 0.99 genislik 171
+   844x390 taban_yol: olculemez None yol ayirt: tpr 0.99 tnr 0.99 genislik 171
+   844x390 kule_hud: ihlal 0.318 G2 HUD %32
+   844x390 yuva_kadraj: ihlal 1 G8 dugme/HUD altinda
+   844x390 kahraman: olculemez None yol ustunde mi olculemiyor (yol ayirt: tpr 0.99 tnr 0.99 genislik 171); HUD/kule/plaka temiz
+   844x390 dusman_boyada: olculemez None yol ayirt: tpr 0.99 tnr 0.99 genislik 171
+   1050x450 agiz: olculemez None yol ayirt: tpr 1.00 tnr 0.99 genislik 171
+   1050x450 taban_yol: olculemez None yol ayirt: tpr 1.00 tnr 0.99 genislik 171
+   1050x450 kule_hud: ihlal 0.271 G2 HUD %27
+   1050x450 kahraman: olculemez None yol ustunde mi olculemiyor (yol ayirt: tpr 1.00 tnr 0.99 genislik 171); HUD/kule/plaka temiz
+   1050x450 dusman_boyada: olculemez None yol ayirt: tpr 1.00 tnr 0.99 genislik 171
+   1194x834 agiz: olculemez None yol ayirt: tpr 1.00 tnr 0.99 genislik 177
+   1194x834 taban_yol: olculemez None yol ayirt: tpr 1.00 tnr 0.99 genislik 177
+   1194x834 kule_hud: ihlal 0.035 G1 HUD %4
+   1194x834 yuva_kadraj: ihlal 1 G3 dugme/HUD altinda
+   1194x834 kahraman: olculemez None yol ustunde mi olculemiyor (yol ayirt: tpr 1.00 tnr 0.99 genislik 177); HUD/kule/plaka temiz
+   1194x834 dusman_boyada: olculemez None yol ayirt: tpr 1.00 tnr 0.99 genislik 177
+h99t: cikis 1 ihlal=['dusman_boyada', 'kule_hud', 'ortme', 'taban_yol', 'yuva_kadraj'] olculemez=['agiz']
+   667x375 agiz: olculemez {'kayma': 0.16, 'dolu': 1.0, 'kale_kay': [-0.0, -5.0], 'yol_en': 88, 'agiz_en': 31} sinirda (olcum belirsizligi +-0.21)
+   667x375 taban_yol: ihlal 0.0 G13 0 G13>-10,8
+   667x375 ortme: ihlal 0.208 G3 %21 G6 %14
+   667x375 dusman_boyada: ihlal 0.037 en uzun 64
+   844x390 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   844x390 taban_yol: ihlal 0.0 G10 10 G13 0 G10>2,-2 G13>-2,13
+   844x390 ortme: ihlal 0.195 G3 %20
+   844x390 dusman_boyada: ihlal 0.041 en uzun 104
+   1050x450 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1050x450 taban_yol: ihlal 0.0 G10 3 G13 0 G10>6,-8 G13>-4,12
+   1050x450 ortme: ihlal 0.203 G13 %11 G2 %11 G3 %20
+   1050x450 yuva_kadraj: ihlal 1 G11 dugme/HUD altinda
+   1050x450 dusman_boyada: ihlal 0.046 en uzun 96
+   1194x834 agiz: olculemez {'kayma': 0.14, 'dolu': 1.0, 'kale_kay': [-0.0, -4.5], 'yol_en': 87, 'agiz_en': 31} sinirda (olcum belirsizligi +-0.11)
+   1194x834 taban_yol: ihlal 0.0 G10 8 G13 0 G10>3,-4 G13>-3,13
+   1194x834 ortme: ihlal 0.201 G2 %12 G3 %20
+   1194x834 kule_hud: ihlal 0.037 G1 HUD %4
+   1194x834 yuva_kadraj: ihlal 1 G11 dugme/HUD altinda
+harita kapisi: 3 harita, 3 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

@@ -1,0 +1,24 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (174, 336), 'barracks': (174, 168), 'fire': (182, 235), 'frost': (171, 235), 'ballista': (147, 168), 'storm': (181, 359), 'eagle': (174, 336), 'alchemist': (159, 359), 'rune': (180, 268)} -> en genis fire en yuksek storm
+h02d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kule_hud', 'ortme'] olculemez=[]
+   667x375 dusman_boyada: ihlal 0.013 en uzun 80
+   844x390 agiz: olculemez {'kayma': 0.09, 'dolu': 0.88, 'kale_kay': [9.1, 2.8], 'yol_en': 96, 'agiz_en': 103} sinirda (olcum belirsizligi +-0.06)
+   844x390 dusman_boyada: ihlal 0.016 en uzun 96
+   1050x450 agiz: ihlal {'kayma': 0.06, 'dolu': 0.72, 'kale_kay': [6.3, 1.9], 'yol_en': 77, 'agiz_en': 102} 
+   1050x450 kule_hud: ihlal 0.019 G1 HUD %2
+   1050x450 dusman_boyada: ihlal 0.014 en uzun 88
+   1194x834 agiz: olculemez {'kayma': 0.04, 'dolu': 0.86, 'kale_kay': [3.4, 1.1], 'yol_en': 91, 'agiz_en': 103} sinirda (olcum belirsizligi +-0.04)
+   1194x834 ortme: ihlal 0.119 G6 %12
+   1194x834 dusman_boyada: ihlal 0.014 en uzun 88
+h03t: cikis 1 ihlal=['agiz', 'dusman_boyada', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.37, 'dolu': 0.67, 'kale_kay': [30.4, 9.4], 'yol_en': 94, 'agiz_en': 85} 
+   667x375 dusman_boyada: ihlal 0.013 en uzun 64
+   844x390 agiz: ihlal {'kayma': 0.21, 'dolu': 0.65, 'kale_kay': [17.2, 5.3], 'yol_en': 61, 'agiz_en': 85} 
+   1050x450 agiz: ihlal {'kayma': 0.2, 'dolu': 0.71, 'kale_kay': [16.6, 5.1], 'yol_en': 70, 'agiz_en': 85} 
+   1194x834 agiz: ihlal {'kayma': 0.25, 'dolu': 0.69, 'kale_kay': [20.6, 6.4], 'yol_en': 74, 'agiz_en': 85} 
+   1194x834 taban_yol: ihlal 5.9 G3 6 G3>-0,-7
+h03d: cikis 1 ihlal=['agiz'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.02, 'dolu': 0.45, 'kale_kay': [-2.0, -0.6], 'yol_en': 50, 'agiz_en': 112} 
+   844x390 agiz: ihlal {'kayma': 0.02, 'dolu': 0.35, 'kale_kay': [-2.3, -0.7], 'yol_en': 39, 'agiz_en': 112} 
+   1050x450 agiz: ihlal {'kayma': 0.16, 'dolu': 0.69, 'kale_kay': [17.2, 5.3], 'yol_en': 84, 'agiz_en': 112} 
+   1194x834 agiz: ihlal {'kayma': 0.15, 'dolu': 0.74, 'kale_kay': [15.5, 4.8], 'yol_en': 88, 'agiz_en': 112} 
+harita kapisi: 3 harita, 3 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

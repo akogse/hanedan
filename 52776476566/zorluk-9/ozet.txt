@@ -1,0 +1,17 @@
+== bolum 9 harita_stage5_tam surum eb9d534 taban 470 carpan 1.0 bant 14-18/20 ek {}
+bolum 9 usta {} gecen 3/3 bas_altin 720 dalga 7,7,7
+bolum 9 orta {} gecen 4/10 bas_altin 510 dalga 7,7,7,3,7,7,3,7,4,3
+bolum 9 orta {"harita_stage5_tam":{"altin":1.0851}} gecen 3/10 bas_altin 550 dalga 7,5,7,3,7,7,3,7,4,6
+bolum 9 orta {"harita_stage5_tam":{"altin":1.1702}} gecen 3/10 bas_altin 590 dalga 7,5,7,7,7,7,3,7,4,4
+bolum 9 orta {"harita_stage5_tam":{"altin":1.3404}} gecen 3/10 bas_altin 670 dalga 7,5,7,7,7,7,3,7,7,4
+bolum 9 orta {"harita_stage5_tam":{"altin":1.6809}} gecen 6/10 bas_altin 830 dalga 7,5,7,7,7,7,7,7,7,7
+bolum 9 orta {"harita_stage5_tam":{"altin":1.6809}} gecen 16/20 bas_altin 830 dalga 7,7,7,7,7,7,7,7,7,6,7,7,7,7,7,7,7,7,7,7
+bolum 9 orta {"harita_stage5_tam":{"altin":1.5106}} gecen 5/10 bas_altin 750 dalga 6,7,7,7,7,7,3,7,7,6
+bolum 9 orta {"harita_stage5_tam":{"altin":1.5106}} gecen 14/20 bas_altin 750 dalga 6,7,7,7,7,7,3,7,7,6,7,7,7,7,7,7,7,7,7,7
+bolum 9 orta {"harita_stage5_tam":{"altin":1.4255}} gecen 4/10 bas_altin 710 dalga 6,5,7,7,7,7,3,7,4,7
+bolum 9 orta {"harita_stage5_tam":{"altin":1.4681}} gecen 4/10 bas_altin 730 dalga 6,5,7,7,7,7,3,7,7,6
+bolum 9 orta {"harita_stage5_tam":{"altin":1.4894}} gecen 5/10 bas_altin 740 dalga 6,5,7,7,7,7,3,7,4,7
+bolum 9 orta {"harita_stage5_tam":{"altin":1.4894}} gecen 14/20 bas_altin 740 dalga 6,5,7,7,7,7,3,7,4,7,7,7,7,7,7,7,7,7,7,7
+bolum 9 ONERI {"harita_stage5_tam": {"altin": 1.4894}} orta 14/20 
+bolum 9 usta {"harita_stage5_tam":{"altin":1.4894}} gecen 3/3 bas_altin 979 dalga 7,7,7
+BITTI
