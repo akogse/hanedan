@@ -1,0 +1,39 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (174, 320), 'barracks': (179, 177), 'fire': (172, 235), 'frost': (169, 238), 'ballista': (158, 162), 'storm': (195, 365), 'eagle': (162, 341), 'alchemist': (158, 362), 'rune': (172, 273)} -> en genis storm en yuksek storm
+h08t: cikis 1 ihlal=['agiz', 'kule_hud', 'ortme', 'taban_yol', 'yuva_kadraj'] olculemez=[]
+   667x375 agiz: olculemez {'kayma': 0.19, 'dolu': 0.71, 'kale_kay': [0.0, 6.3], 'yol_en': 26, 'agiz_en': 33} sinirda (olcum belirsizligi +-0.20)
+   667x375 ortme: ihlal 0.135 G11 %14 G13 %12 G4 %12
+   844x390 agiz: olculemez {'kayma': 0.11, 'dolu': 1.0, 'kale_kay': [-0.0, -3.5], 'yol_en': 45, 'agiz_en': 33} sinirda (olcum belirsizligi +-0.16)
+   844x390 taban_yol: ihlal 7.0 G2 7 G13 7 G2>2,-6 G13>-3,5
+   844x390 ortme: ihlal 0.124 G11 %12 G13 %11 G4 %11
+   1050x450 agiz: ihlal {'kayma': 0.6, 'dolu': 0.83, 'kale_kay': [-0.0, -19.4], 'yol_en': 62, 'agiz_en': 33} 
+   1050x450 ortme: ihlal 0.143 G11 %12 G13 %14
+   1050x450 kule_hud: ihlal 0.043 G9 HUD %4
+   1050x450 yuva_kadraj: ihlal 3 G1 dugme/HUD altinda G3 dugme/HUD altinda G7 ekran kenarinda
+   1194x834 agiz: ihlal {'kayma': 0.56, 'dolu': 0.93, 'kale_kay': [-0.0, -18.2], 'yol_en': 64, 'agiz_en': 33} 
+   1194x834 ortme: ihlal 0.135 G11 %12 G13 %13 G4 %11
+   1194x834 kule_hud: ihlal 0.383 G6 HUD %38
+h08d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kahraman', 'kale_boy', 'kule_hud', 'simge_kale', 'taban_yol', 'yuva_kadraj'] olculemez=['figur', 'kahraman_yeri', "kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: olculemez {'kayma': 0.3, 'dolu': 1.0, 'kale_kay': [-0.0, -8.6], 'yol_en': 75, 'agiz_en': 29} sinirda (olcum belirsizligi +-0.23)
+   667x375 taban_yol: ihlal 0.0 G10 0 G10>6,-12
+   667x375 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   667x375 figur: olculemez None kahraman cizimi bulunamadi
+   667x375 kahraman_yeri: olculemez None kahraman cizimi yok
+   667x375 kahraman: ihlal 1 ekranda gorunmuyor
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: olculemez {'kayma': 0.13, 'dolu': 1.0, 'kale_kay': [-0.0, -3.8], 'yol_en': 63, 'agiz_en': 29} sinirda (olcum belirsizligi +-0.18)
+   844x390 taban_yol: ihlal 0.0 G10 0 G10>5,-12
+   844x390 kule_hud: ihlal 0.015 G10 HUD %1
+   844x390 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   844x390 simge_kale: ihlal 212 
+   844x390 dusman_boyada: ihlal 0.037 en uzun 64
+   1050x450 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1050x450 kule_hud: ihlal 0.438 G10 HUD %44
+   1050x450 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   1050x450 yuva_kadraj: ihlal 1 G7 dugme/HUD altinda
+   1050x450 simge_kale: ihlal 301 
+   1050x450 dusman_boyada: ihlal 0.049 en uzun 80
+   1050x450 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1194x834 taban_yol: ihlal 0.0 G1 8 G10 0 G1>-2,5 G10>5,-12
+   1194x834 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   1194x834 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/runner/work/hanedan/hanedan/araclar/zorluk_olc.py", line 213, in <module>
+    main()
+  File "/home/runner/work/hanedan/hanedan/araclar/zorluk_olc.py", line 207, in main
+    olc(n)
+  File "/home/runner/work/hanedan/hanedan/araclar/zorluk_olc.py", line 139, in olc
+    key, (lo, hi), simdi, T = harita(n), bant(n), carpan(harita(n)), taban[n]
+                                                  ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/hanedan/hanedan/araclar/zorluk_olc.py", line 34, in carpan
+    i = T.index('\n  %s: {' % k)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found

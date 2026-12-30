@@ -1,0 +1,25 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (176, 341), 'barracks': (183, 185), 'fire': (176, 212), 'frost': (171, 238), 'ballista': (156, 156), 'storm': (194, 362), 'eagle': (179, 338), 'alchemist': (115, 338), 'rune': (176, 274)} -> en genis storm en yuksek storm
+h14t: cikis 1 ihlal=['agiz', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.03, 'dolu': 0.59, 'kale_kay': [-2.9, -0.9], 'yol_en': 55, 'agiz_en': 91} 
+   667x375 taban_yol: ihlal 0.0 G10 0 G10>-8,10
+   844x390 agiz: ihlal {'kayma': 0.01, 'dolu': 0.33, 'kale_kay': [1.2, 0.4], 'yol_en': 31, 'agiz_en': 91} 
+   1050x450 agiz: ihlal {'kayma': 0.14, 'dolu': 0.58, 'kale_kay': [11.9, 3.7], 'yol_en': 53, 'agiz_en': 91} 
+   1050x450 taban_yol: ihlal 4.9 G10 5 G10>-5,6
+   1194x834 agiz: ihlal {'kayma': 0.08, 'dolu': 0.42, 'kale_kay': [6.7, 2.1], 'yol_en': 38, 'agiz_en': 91} 
+   1194x834 taban_yol: ihlal 0.0 G10 0 G10>-9,10
+h14d: cikis 1 ihlal=['dusman_boyada', 'kule_hud', 'simge_kale', 'yuva_kadraj'] olculemez=['agiz', "kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   667x375 dusman_boyada: ihlal 0.037 en uzun 144
+   667x375 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   844x390 simge_kale: ihlal 236 
+   844x390 dusman_boyada: ihlal 0.035 en uzun 144
+   1050x450 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1050x450 kule_hud: ihlal 0.278 G10 HUD %28
+   1050x450 yuva_kadraj: ihlal 1 G8 ekran kenarinda
+   1050x450 simge_kale: ihlal 796 
+   1050x450 dusman_boyada: ihlal 0.034 en uzun 136
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1194x834 dusman_boyada: ihlal 0.031 en uzun 136
+   1194x834 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

@@ -1,0 +1,29 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (173, 321), 'barracks': (179, 179), 'fire': (168, 235), 'frost': (173, 238), 'ballista': (163, 168), 'storm': (191, 365), 'eagle': (176, 323), 'alchemist': (159, 365), 'rune': (173, 273)} -> en genis storm en yuksek storm
+h02t: cikis 1 ihlal=['kahraman', 'kahraman_yeri', 'ortme', 'taban_yol'] olculemez=['agiz']
+   667x375 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [-0.0, -3.8], 'yol_en': 61, 'agiz_en': 32} sinirda (olcum belirsizligi +-0.26)
+   667x375 taban_yol: ihlal 0.0 G4 0 G6 6 G9 8 G4>1,13 G6>-3,-7 G9>-4,-3
+   667x375 ortme: ihlal 0.123 G3 %12
+   844x390 agiz: olculemez {'kayma': 0.2, 'dolu': 1.0, 'kale_kay': [-0.0, -6.5], 'yol_en': 61, 'agiz_en': 32} sinirda (olcum belirsizligi +-0.20)
+   844x390 taban_yol: ihlal 0.0 G4 0 G4>1,13
+   844x390 ortme: ihlal 0.129 G3 %13
+   844x390 kahraman: ihlal 1 kule altinda %10
+   1050x450 taban_yol: ihlal 3.5 G4 4 G4>-3,9
+   1050x450 ortme: ihlal 0.118 G3 %12
+   1050x450 kahraman: ihlal 1 kule altinda %11
+   1194x834 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [-0.0, -3.7], 'yol_en': 62, 'agiz_en': 32} sinirda (olcum belirsizligi +-0.14)
+   1194x834 taban_yol: ihlal 0.0 G4 4 G6 6 G9 0 G4>-1,9 G6>-2,-7 G9>-11,-7
+   1194x834 ortme: ihlal 0.129 G3 %13
+   1194x834 kahraman_yeri: ihlal 2 govde yolda %12; kule arkasinda %16
+   1194x834 kahraman: ihlal 1 kule altinda %13
+h02d: cikis 1 ihlal=['dusman_boyada', 'kule_hud', 'ortme'] olculemez=['agiz']
+   667x375 ortme: ihlal 0.116 G6 %12
+   667x375 dusman_boyada: ihlal 0.013 en uzun 80
+   844x390 ortme: ihlal 0.113 G6 %11
+   844x390 dusman_boyada: ihlal 0.013 en uzun 80
+   1050x450 agiz: olculemez {'kayma': 0.08, 'dolu': 0.83, 'kale_kay': [8.2, 2.5], 'yol_en': 88, 'agiz_en': 102} sinirda (olcum belirsizligi +-0.05)
+   1050x450 ortme: ihlal 0.109 G6 %11
+   1050x450 kule_hud: ihlal 0.02 G1 HUD %2
+   1194x834 agiz: olculemez {'kayma': 0.04, 'dolu': 0.83, 'kale_kay': [3.6, 1.1], 'yol_en': 88, 'agiz_en': 103} sinirda (olcum belirsizligi +-0.04)
+   1194x834 ortme: ihlal 0.117 G6 %12
+   1194x834 dusman_boyada: ihlal 0.01 en uzun 64
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

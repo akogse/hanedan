@@ -1,0 +1,34 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (176, 318), 'barracks': (177, 173), 'fire': (179, 244), 'frost': (168, 238), 'ballista': (156, 159), 'storm': (191, 362), 'eagle': (175, 332), 'alchemist': (161, 362), 'rune': (176, 276)} -> en genis storm en yuksek storm
+h16t: cikis 1 ihlal=['kule_hud', 'ortme'] olculemez=['agiz']
+   667x375 agiz: olculemez {'kayma': 0.14, 'dolu': 1.0, 'kale_kay': [-12.5, -3.9], 'yol_en': 132, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.09)
+   667x375 ortme: ihlal 0.132 G4 %13 G6 %12
+   844x390 agiz: olculemez {'kayma': 0.14, 'dolu': 1.0, 'kale_kay': [-12.4, -3.8], 'yol_en': 131, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.07)
+   844x390 ortme: ihlal 0.13 G4 %11 G6 %13
+   844x390 kule_hud: ihlal 0.352 G12 HUD %35
+   1050x450 ortme: ihlal 0.112 G4 %11 G6 %11
+   1050x450 kule_hud: ihlal 0.805 G10 HUD %16 G12 HUD %80
+   1194x834 ortme: ihlal 0.127 G4 %12 G6 %13
+   1194x834 kule_hud: ihlal 0.186 G12 HUD %19
+h16d: cikis 1 ihlal=['kale_hud', 'kule_hud', 'simge_kale', 'taban_yol', 'yuva_kadraj'] olculemez=['agiz', 'dusman_boyada', 'kahraman', "kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: olculemez None yol ayirt: tpr 0.98 tnr 0.97 genislik 176
+   667x375 taban_yol: olculemez None yol ayirt: tpr 0.98 tnr 0.97 genislik 176
+   667x375 kale_hud: ihlal {'hud': 0.012, 'ust_px': 47} 
+   667x375 simge_kale: ihlal 155 
+   667x375 kahraman: olculemez None yol ustunde mi olculemiyor (yol ayirt: tpr 0.98 tnr 0.97 genislik 176); HUD/kule/plaka temiz
+   667x375 dusman_boyada: olculemez None yol ayirt: tpr 0.98 tnr 0.97 genislik 176
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   844x390 taban_yol: ihlal 0.0 G2 0 G3 0 G4 0 G6 7 G7 8 G11 8 G12 0 G2>5,-12 G3>7,11 G4>0,-13 G6>-0,-6 G7>-1,5 G11>-4,-4 G12>7,-11
+   844x390 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1050x450 agiz: olculemez None yol ayirt: tpr 1.00 tnr 0.98 genislik 174
+   1050x450 taban_yol: olculemez None yol ayirt: tpr 1.00 tnr 0.98 genislik 174
+   1050x450 kule_hud: ihlal 0.893 G2 HUD %89
+   1050x450 yuva_kadraj: ihlal 1 G3 ekran kenarinda
+   1050x450 kahraman: olculemez None yol ustunde mi olculemiyor (yol ayirt: tpr 1.00 tnr 0.98 genislik 174); HUD/kule/plaka temiz
+   1050x450 dusman_boyada: olculemez None yol ayirt: tpr 1.00 tnr 0.98 genislik 174
+   1194x834 agiz: olculemez None yol ayirt: tpr 1.00 tnr 0.98 genislik 172
+   1194x834 taban_yol: olculemez None yol ayirt: tpr 1.00 tnr 0.98 genislik 172
+   1194x834 kahraman: olculemez None yol ustunde mi olculemiyor (yol ayirt: tpr 1.00 tnr 0.98 genislik 172); HUD/kule/plaka temiz
+   1194x834 dusman_boyada: olculemez None yol ayirt: tpr 1.00 tnr 0.98 genislik 172
+   1194x834 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1
