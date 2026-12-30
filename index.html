@@ -16322,12 +16322,12 @@ class Ark extends Phaser.Scene {
       };
     (this.load.on("progress", (v) => (ARKA.oran = v)), this.load.on("filecomplete", bak), bak());
   }
-  // savaş oynanırken kalan görsel ve sesler tek tek iner: sekizi birden açılınca ilk bölümde kareler yutuluyordu
+  // savaş oynanırken kalan sesler tek tek çözülür; görseller savaştan önce iner, onlar yavaşlatılmaz (savaş çerçeveleri geç kalıyordu)
   hizAyari() {
     let savas = this.scene.isActive("Battle") && (this.scene.get("Battle")?.waves?.index ?? -1) >= 0;
-    if (savas === this.savasta || !ARKA.harita) return;
+    if (savas === this.savasta || !ARKA.hazir) return;
     this.savasta = savas;
-    this.load.maxParallelDownloads = savas ? 1 : ARKA.hazir ? 4 : 8;
+    this.load.maxParallelDownloads = savas ? 1 : 4;
   }
   init() {
     this.savasta = !1;
