@@ -1,0 +1,13 @@
+== bolum 199 harita_kizilay_tam surum 29c90dd taban 960 carpan 1.0 bant 6-12/20 ek {}
+bolum 199 orta {} gecen 2/20 bas_altin 1145 dalga 10,10,4,10,16,15,15,10,10,10,10,16,13,12,10,10,3,10,10,10
+bolum 199 usta {} gecen 2/3 bas_altin 1295 dalga 16,16,16
+bolum 199 orta {} gecen 4/20 bas_altin 1145 dalga 14,15,16,16,15,15,16,15,15,15,10,15,16,14,10,16,10,15,15,15
+bolum 199 orta {} gecen 3/20 bas_altin 1145 dalga 15,15,12,16,15,16,16,15,10,15,10,15,15,16,15,10,16,12,16,13
+bolum 199 orta {} gecen 10/20 bas_altin 1145 dalga 16,16,10,10,15,16,15,15,10,16,10,16,16,16,16,15,14,16,13,16
+bolum 199 orta {"harita_kizilay_tam":{"can":0.92}} gecen 7/20 bas_altin 1145 dalga 16,15,13,16,15,16,16,15,10,15,10,15,16,16,16,10,16,12,16,13
+bolum 199 orta {"harita_kizilay_tam":{"can":0.846}} gecen 9/20 bas_altin 1145 dalga 16,16,13,16,16,16,16,15,10,15,10,15,16,16,16,10,16,13,16,15
+bolum 199 orta {"harita_kizilay_tam":{"can":0.778}} gecen 11/20 bas_altin 1145 dalga 16,16,15,16,16,16,16,15,10,15,10,15,16,16,16,10,16,15,16,15
+bolum 199 orta {"harita_kizilay_tam":{"can":0.716}} gecen 13/20 bas_altin 1145 dalga 16,16,15,16,16,16,16,15,10,16,15,16,16,16,16,10,16,15,16,15
+bolum 199 orta {"harita_kizilay_tam":{"can":0.716}} gecen 4/20 bas_altin 1145 dalga 10,14,10,15,16,16,16,10,10,10,10,16,16,15,10,10,3,15,14,10
+bolum 199 SONUC can 0.716 eski 1.0 orta 4/20 usta 2/3 tekrar->gecen {"5": 4, "15": 13, "40": 10} ZOR
+BITTI
