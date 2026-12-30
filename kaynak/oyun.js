@@ -6181,7 +6181,6 @@ var $t = {
   "mg.baslangicIc": "1.500 elmas\n+ 100K hazine",
   "mg.birKez": "Tek seferlik",
   "mg.baslangicAlindi": "Başlangıç Paketi alındı. Hazinedar sana minnettar.",
-  "mg.populer": "En çok seçilen",
   "mg.paket": "Elmas paketi",
   "mg.reklamsiz": "Habercisiz Krallık",
   "mg.reklamsizIc": "Haberci beklenmez: ödüller anında. Hemen 1.000 elmas.",
@@ -7877,7 +7876,6 @@ var Ls = {
   "mg.baslangicIc": "1,500 diamonds\n+ 100K treasure",
   "mg.birKez": "One-time",
   "mg.baslangicAlindi": "Starter Pack claimed. The Treasurer is grateful.",
-  "mg.populer": "Most chosen",
   "mg.paket": "Diamond pack",
   "mg.reklamsiz": "Herald’s Pass",
   "mg.reklamsizIc": "No waiting for the herald: rewards at once. 1,000 diamonds now.",
@@ -20909,10 +20907,10 @@ class _s extends Phaser.Scene {
           e.add(this.add.text(RX + RW / 2, AY, m(kay.baslangic ? "mg.baslangicAlindi" : "teklif.doldu"), { ...z(26, "#f2d98a", "800"), align: "center" }).setOrigin(0.5));
         }
         // dört elmas paketi
-        let KW = 218,
+        let KW = 232,
           KH = KW * (768 / 576),
           adim = (RW - KW) / 3,
-          KY = AY + AH / 2 + 50 + KH / 2;
+          KY = AY + AH / 2 + 34 + KH / 2;
         ["p1", "p2", "p3", "p4"].forEach((k, i) => {
           let d = MAGAZA[k],
             x = RX + KW / 2 + i * adim,
@@ -20930,18 +20928,17 @@ class _s extends Phaser.Scene {
             hy = KY - KH * 0.135;
           if (i === 3 && M("z_isik")) e.add(this.add.image(hx, hy, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.45).setTint(10479871).setScale(200 / this.textures.get("z_isik").getSourceImage().width));
           // paket görseli (kese, sandıkçık, sandık, hazine yığını); yoksa elmas yığını
-          if (M("elmas_paket_" + (i + 1))) e.add(wt(C(this, hx, hy + (d.bonus ? 18 : 4), "elmas_paket_" + (i + 1), 1), (128 + i * 8) * (d.bonus ? 0.82 : 1)));
+          if (M("elmas_paket_" + (i + 1))) e.add(wt(C(this, hx, hy + 6, "elmas_paket_" + (i + 1), 1), 132 + i * 6));
           else for (let [dx, dy, bo] of YIG) e.add(wt(C(this, hx + dx, hy + dy, "ikon_elmas", 1), bo));
           // miktar kartın alt plakasında
           let mk0 = this.add.text(x + 17, KY + KH * 0.335, d.elmas.toLocaleString(Ue()), { fontFamily: DD, fontStyle: "900", fontSize: "39px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0.5);
           e.add(mk0);
           e.add(wt(C(this, mk0.x - mk0.width / 2 - 19, mk0.y, "ikon_elmas", 1), 38));
           if (d.bonus) {
-            let by = this.add.text(x, KY - KH / 2 + 30, "+" + yuzdeYaz(d.bonus), { fontFamily: D, fontStyle: "900", fontSize: "39px", color: "#fff1c8", stroke: "#3a0a08", strokeThickness: 5 }).setOrigin(0.5);
-            M("rozet_zemin_kirmizi") && e.add(this.add.image(x, KY - KH / 2 + 31, "rozet_zemin_kirmizi").setDisplaySize(Math.max(170, by.width + 90), 46));
+            let by = this.add.text(x, KY - KH / 2 + 2, "+" + yuzdeYaz(d.bonus), { fontFamily: D, fontStyle: "900", fontSize: "39px", color: "#fff1c8", stroke: "#3a0a08", strokeThickness: 5 }).setOrigin(0.5);
+            M("rozet_zemin_kirmizi") && e.add(this.add.image(x, KY - KH / 2 + 3, "rozet_zemin_kirmizi").setDisplaySize(Math.max(170, by.width + 90), 46));
             e.add(by);
           }
-          if (pop) e.add(this.add.text(x, KY - KH / 2 - 22, G(m("mg.populer")), { fontFamily: D, fontStyle: "900", fontSize: "39px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 5 }).setOrigin(0.5).setLetterSpacing(1));
           e.add(F(this, x, KY + KH / 2 + 16, 240, 84, fiyat(k), () => this.satinAl(k, x, KY, e), pop ? "gold" : "blue", { size: 34 }));
         });
       } else if (sekme === "pazar") {
@@ -21682,39 +21679,7 @@ class _s extends Phaser.Scene {
     });
   }
   settings() {
-    // N171/A3: pencere iki sütun; ekrana sığar (ölçek 1), yazı küçülmez
-    ((this._ambTur = "mum"), (this._pen = "deri"), this.openModal(() => {
-      let PW = 1400,
-        hsp = Lig.acik(),
-        PH = hsp ? 1010 : 960,
-        e = this.add.container(T / 2, w / 2);
-      (e.add(pe(this, 0, 0, PW, PH, m("settings.title"))), e.add(this.add.zone(0, 0, PW, PH).setInteractive()));
-      let a = sesAnahtari(this, -250, hsp ? -240 : -215, "music"),
-        i = sesAnahtari(this, 250, hsp ? -240 : -215, "sfx");
-      (e.add([a, i]),
-        e.add(F(this, -350, hsp ? -74 : -40, 480, 100, m("hud.language"), () => (it(Ue() === "tr" ? "en" : "tr"), (P().lang = Ue()), j(), this.scene.restart()), "blue", { size: 32 })));
-      if (hsp) e.add(F(this, 270, 186, 540, 100, m(Hesap.bagli() ? "hesap.dugmeBagli" : "hesap.dugme"), () => hesapAc(this), "gold", { size: 30 }));
-      let hk = F(this, hsp ? -350 : 0, hsp ? 186 : 196, hsp ? 480 : 620, 96, m("settings.haptik") + ": " + m(Ee.haptik ? "settings.on" : "settings.off"), () => {
-        ((Ee.haptik = !Ee.haptik), sesKaydet(), hk.setLabel(m("settings.haptik") + ": " + m(Ee.haptik ? "settings.on" : "settings.off")), Ee.haptik && We("medium"));
-      }, "blue", { size: 30 });
-      e.add(hk);
-      let t = !1,
-        s = F(this, -350, hsp ? 324 : 310, 480, 100, m("settings.reset"), () => {
-          if (!t) {
-            ((t = !0), s.setLabel(m("settings.resetConfirm")));
-            return;
-          }
-          (Zs(), this.scene.start(...acilisHedef()));
-        }, "red", { size: 28 });
-      return (
-        e.add(s),
-        e.add(F(this, 270, hsp ? -74 : -40, 540, 100, m("destek.dugme"), () => destekAc(), "blue", { size: 28 })),
-        e.add(Kutu(this, 0, hsp ? 30 : 70, DESTEK_EPOSTA, "eposta", { boy: 27, kok: [0.5, 0.5] })),
-        e.add(Kutu(this, 0, hsp ? 76 : 116, m("opening.bilgi.3", { v: SURUM }), "soluk", { boy: 28, kok: [0.5, 0.5] })),
-        e.add(F(this, 350, hsp ? 324 : 310, 480, 96, m("common.close"), () => this.closeModal(), "stone", { size: 30 })),
-        [e]
-      );
-    }));
+    ayarPenceresi(this);
   }
 }
 // Yan yollar haritanın ortasında ana yola katılır; katıldıkları yerden sonra ana yolu izlemeleri gerekir.

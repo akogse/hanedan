@@ -446,7 +446,7 @@ def _panel_zemini_var():
 
 # N134-2 arayüz takımı: ekranda yazı yalnız kaynak/arayuz.js bileşenleriyle kurulur. Hedef 0; o zamana kadar mandal:
 # sayı artarsa KIRMIZI, azalırsa tavan aynı işlemde indirilir (inmeyen tavan da KIRMIZI).
-ARAYUZ_TAVAN = 237
+ARAYUZ_TAVAN = 236
 
 def bilesen_disi_yazi():
     desen = re.compile(r'\badd\s*\.\s*(?:text|bitmapText)\s*\(|\bmake\s*\.\s*text\s*\(')
@@ -1239,7 +1239,7 @@ yok('t3_pencere_golgesi', 'Pencere altında/sağında düz karartma dikdörtgeni
 var('t3_magaza_sekme', 'Mağazada seçili sekme ayırt edilmiyordu', r'b\.setAlpha\(k === sekme \? 1 : 0\.62\)')
 var('t3_konusma_ok', 'Konuşma devam oku metnin son harflerine biniyordu', r'ortaW = Math\.max\(240 \* S, gercekW \+ 84 - 30 \* S\)')
 var('t3_takvim_al', 'Giriş ödülünde "Al" pasif gri düğmeydi', r'm\("takvim\.al"\), \(\) => al\(!1\), "gold"\)')
-var('t3_ayarlar_duzen', 'Ayarlar düğme süsleri birbirine ve pencereye biniyordu', r'PW = 1400,\n        hsp = Lig\.acik\(\),\n        PH = hsp \? 1010 : 960')
+var('t3_ayarlar_duzen', 'Ayarlar düğme süsleri birbirine ve pencereye biniyordu', r'\["music", "sfx", "haptik"\]\.forEach', dosya='kaynak/pencereler.js')
 var('t3_etkinlik_dugme', '"Başla/Oyna" düğmeleri kart çerçevesine biniyordu', r'KH / 2 - 124, 320, 84, o\.dugme')
 var('t3_canta_muhur', 'Çantada "yeni" mührü boş kırmızı daireydi', r'bildirimMuhru\(this, S / 2 - 16, -S / 2 \+ 16, 17, "!"\)')
 var('t4_bos_halka', 'Yetenek sekmesi ne işe yaradığı anlaşılmayan boş halkalarla doluydu', r'"yetenek_kart_" \+ d', r'yetenek_tas_dolu', dosya='kaynak/pencereler.js')

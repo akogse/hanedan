@@ -362,3 +362,34 @@ function ustaSayfasi(sc, ic, PW, PH) {
     yz(x, y + 148, son ? n.toLocaleString(Ue()) + " / " + son.toLocaleString(Ue()) : m("usta." + USTA_AD[kd]), 28, kd ? "#9fd0ff" : "#e9e1cc", 306);
   });
 }
+// --- Ayarlar: üç anahtar, iki düğme; az kullanılanlar altta küçük bağlantı ---
+function ayarPenceresi(sc) {
+  ((sc._ambTur = "mum"), (sc._pen = "deri"));
+  sc.openModal(() => {
+    let hsp = Lig.acik(),
+      PW = 1400,
+      PH = hsp ? 860 : 740,
+      U = -PH / 2,
+      t = sc.add.container(T / 2, w / 2 + 10);
+    (t.add(pe(sc, 0, 0, PW, PH, m("settings.title"))), t.add(sc.add.zone(0, 0, PW, PH).setInteractive()));
+    ["music", "sfx", "haptik"].forEach((k, q) => t.add(sesAnahtari(sc, (q - 1) * 400, U + 232, k)));
+    t.add(F(sc, -335, U + 410, 440, 108, m("hud.language"), () => (it(Ue() === "tr" ? "en" : "tr"), (P().lang = Ue()), j(), sc.scene.restart()), "blue", {}));
+    t.add(F(sc, 285, U + 410, 460, 108, m("destek.dugme"), () => destekAc(), "blue", {}));
+    if (hsp) t.add(F(sc, 0, U + 540, 620, 108, m(Hesap.bagli() ? "hesap.dugmeBagli" : "hesap.dugme"), () => hesapAc(sc), "gold", {}));
+    let Y = PH / 2 - 176,
+      bag = (x, yazi, renk, is) => {
+        let o = anaYazi(sc, x, Y, yazi, 32, renk, 0.5, 520),
+          zn = sc.add.zone(x, Y, 440, 88).setInteractive({ useHandCursor: !0 });
+        (zn.on("pointerup", () => (V("ui_tik"), is(o))), t.add([o, zn]));
+      };
+    bag(-300, m("mg.gizlilik"), "#9fd0ff", () => window.open("https://akogse.github.io/hanedan/gizlilik.html", "_blank"));
+    // ilk dokunuş sorar, ikincisi siler
+    bag(300, m("settings.reset"), "#ffb08f", (o) => {
+      if (!o.emin) return ((o.emin = !0), void o.setText(m("settings.resetConfirm")).setColor("#ff8f7a"));
+      (Zs(), sc.scene.start(...acilisHedef()));
+    });
+    t.add(anaYazi(sc, 0, PH / 2 - 98, DESTEK_EPOSTA + "  ·  " + m("opening.bilgi.3", { v: SURUM }), 28, "#a9a490", 0.5, PW - 300));
+    t.add(ds(sc, ...KapatYer(sc, PW, PH), () => sc.closeModal()));
+    return [t];
+  });
+}

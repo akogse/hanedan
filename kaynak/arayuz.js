@@ -379,7 +379,7 @@ function sesAnahtari(e, x, y, tur) {
     gorsel = M("kh_anahtar_yatak") && M("kh_anahtar_topuz"),
     TW = 170,
     TH = 58,
-    et = e.add.text(0, -TH / 2 - 32, m(tur === "music" ? "settings.music" : "settings.sfx"), { fontFamily: MENU.yazi, fontStyle: MENU.metinAgirlik, fontSize: MENU.ayarPunto + "px", color: MENU.parsomen }).setOrigin(0.5),
+    et = e.add.text(0, -TH / 2 - 32, m("settings." + tur), { fontFamily: MENU.yazi, fontStyle: MENU.metinAgirlik, fontSize: MENU.ayarPunto + "px", color: MENU.parsomen }).setOrigin(0.5),
     yol = e.add.graphics(),
     yat = gorsel ? e.add.image(0, 0, "kh_anahtar_yatak") : null,
     golge = e.add.circle(0, 4, TH * 0.36, 0, 0.55),
@@ -399,7 +399,7 @@ function sesAnahtari(e, x, y, tur) {
     dr.setText(m(on ? "ayar.acik" : "ayar.kapali")).setColor(on ? MENU.durumAcik : MENU.durumKapali);
   };
   let z0 = e.add.zone(0, 0, Math.max(TW + 50, 230), TH + 120).setInteractive({ useHandCursor: !0 });
-  z0.on("pointerup", () => (sesDegistir(tur), V("ui_tik"), ciz(!0)));
+  z0.on("pointerup", () => (tur === "haptik" ? ((Ee.haptik = !Ee.haptik), sesKaydet(), Ee.haptik && We("medium")) : sesDegistir(tur), V("ui_tik"), ciz(!0)));
   (c.add([et, yol, ...(yat ? [yat] : []), golge, top, dr, z0]), ciz(!1));
   return c;
 }
