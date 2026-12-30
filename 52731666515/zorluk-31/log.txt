@@ -1,0 +1,20 @@
+== bolum 31 harita_stage15_donus surum 2815ad5 taban 1160 carpan 1.21 bant 6-12/20 ek {}
+bolum 31 usta {} gecen 3/3 bas_altin 1853 dalga 15,15,15
+bolum 31 orta {} gecen 2/10 bas_altin 1703 dalga 15,4,15,10,14,10,14,15,15,4
+bolum 31 orta {} gecen 3/20 bas_altin 1703 dalga 15,4,14,10,11,11,14,15,15,4,10,15,14,4,10,10,10,12,15,14
+bolum 31 orta {"harita_stage15_donus":{"altin":1.2445}} gecen 2/10 bas_altin 1746 dalga 15,4,13,10,13,11,14,15,15,4
+bolum 31 orta {"harita_stage15_donus":{"altin":1.2445}} gecen 3/20 bas_altin 1746 dalga 15,4,13,10,13,11,14,15,15,4,10,15,14,4,10,10,10,12,14,11
+bolum 31 orta {"harita_stage15_donus":{"altin":1.279}} gecen 2/10 bas_altin 1789 dalga 15,4,13,10,14,10,14,15,15,4
+bolum 31 orta {"harita_stage15_donus":{"altin":1.279}} gecen 3/20 bas_altin 1789 dalga 15,4,15,10,11,10,14,15,15,4,10,15,14,4,10,10,11,12,15,14
+bolum 31 orta {"harita_stage15_donus":{"altin":1.3479}} gecen 3/10 bas_altin 1875 dalga 15,4,14,10,13,10,14,15,15,10
+bolum 31 orta {"harita_stage15_donus":{"altin":1.3479}} gecen 4/20 bas_altin 1875 dalga 15,4,14,10,13,10,14,15,15,10,10,15,15,4,10,10,10,12,15,14
+bolum 31 orta {"harita_stage15_donus":{"altin":1.4859}} gecen 2/10 bas_altin 2047 dalga 15,15,15,10,11,10,14,15,15,5
+bolum 31 orta {"harita_stage15_donus":{"altin":1.4859}} gecen 4/20 bas_altin 2047 dalga 15,4,15,10,14,10,14,15,15,4,10,15,15,4,10,10,15,12,14,14
+bolum 31 orta {"harita_stage15_donus":{"altin":1.7617}} gecen 3/10 bas_altin 2392 dalga 15,15,15,10,14,10,14,15,15,10
+bolum 31 orta {"harita_stage15_donus":{"altin":1.7617}} gecen 4/20 bas_altin 2392 dalga 15,15,15,10,12,10,14,15,15,10,11,15,14,4,10,10,11,12,14,11
+bolum 31 orta {"harita_stage15_donus":{"altin":2.3134}} gecen 2/10 bas_altin 3082 dalga 15,15,11,10,12,11,15,15,15,10
+bolum 31 orta {"harita_stage15_donus":{"altin":2.3134}} gecen 3/20 bas_altin 3082 dalga 15,15,11,10,12,11,15,15,15,10,11,15,14,10,10,10,10,11,15,14
+bolum 31 orta {"harita_stage15_donus":{"altin":2.9945}} gecen 2/10 bas_altin 3933 dalga 15,15,15,10,14,11,14,15,15,14
+bolum 31 orta {"harita_stage15_donus":{"altin":2.9945}} gecen 3/20 bas_altin 3933 dalga 15,15,15,10,14,11,14,15,15,14,12,15,14,10,10,10,10,11,15,11
+bolum 31 BANT BULUNAMADI (carpan 3 siniri)
+BITTI
