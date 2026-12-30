@@ -18684,21 +18684,24 @@ class _s extends Phaser.Scene {
       xs = ce.filter((d) => d.playable && d.id <= 32 && (At(d.id) || this.nodes?.get(d.id)?.visible)).map((d) => ({ x: d.mapPos.x * k - Ke, y: d.mapPos.y * k + (this.world?.y ?? 0) })),
       mr = 62 * k,
       sx0 = at - 8,
+      // alttaki yerlerin (Pazar, Ordu, Savaşa Gir, Arena, İttifak) altında bölüm düğümü ya da yıldız şeridi kalmaz
+      yer = Object.values(this.anaYer ?? {}).map((q) => ({ a: q.x + Ke - q.w / 2 - mr, b: q.x + Ke + q.w / 2 + mr, y: q.y - q.h / 2 })),
+      ortulu = (q, c) => yer.some((r) => q.x - c > r.a && q.x - c < r.b && q.y + mr * 1.75 > r.y),
       // önce madalyon (ağırlık 10), sonra yıldız şeridi kesilmesin; sıkışık bölgede ikisi birden olmuyorsa madalyon tam kalır
-      kesik = (c) => xs.reduce((n, q) => n + (q.x - c - mr < 0 && q.x - c + mr > 0 ? 10 : 0) + (q.x - c - hw < 0 && q.x - c + hw > 0 ? 1 : 0), kilitYari(c)),
+      kesik = (c) => xs.reduce((n, q) => n + (q.x - c - mr < 0 && q.x - c + mr > 0 ? 10 : 0) + (q.x - c - hw < 0 && q.x - c + hw > 0 ? 1 : 0) + (ortulu(q, c) ? 4 : 0), kilitYari(c)),
       // 3. çağ kilidi: yarısı levhanın altında durmaz, ya bütün görünür ya ekranın dışındadır
       kx = (ys - 150) * k - Ke,
       kl = 175 * k,
       kilitYari = (c) => (kx - c + kl > sx0 && kx - c - kl < at ? 3 : 0),
       aday = [sc, kx + kl - sx0 + 6, kx - kl - at - 4];
-    for (let { x } of xs) aday.push(x - hw - sol, x + hw + 4, x - mr - 8, x + mr + 4, x + hw - sx0 + 6); // kesik düğümü tam göster ya da tam sakla
+    for (let { x } of xs) aday.push(x - hw - sol, x + hw + 4, x - mr - 8, x + mr + 4, x + hw - sx0 + 6, ...yer.flatMap((r) => [x - r.a + 4, x - r.b - 4])); // kesik düğümü tam göster ya da tam sakla
     let en = sc,
       ek = kesik(sc);
     for (let c of aday) {
       c = Phaser.Math.Clamp(c, this.minScroll(), this.maxScroll());
       let n = kesik(c);
       // odaklanılan bölüm ekranda ve sağ sütunun solunda kaldıkça harita daha uzağa kayabilir
-      let yakin = odak === void 0 ? Math.abs(c - sc) <= 420 : odak - c >= at * 0.28 && odak - c + hw <= at * 0.72;
+      let yakin = odak === void 0 ? Math.abs(c - sc) <= 420 : odak - c >= at * 0.2 && odak - c + hw <= at - Be - 60;
       if ((yakin || c === sc) && (n < ek || (n === ek && Math.abs(c - sc) < Math.abs(en - sc)))) ((en = c), (ek = n));
     }
     return en;
@@ -22950,6 +22953,37 @@ var KULE_OLCEK = 1.15,
   NAMLU = { archer: [0.12, 0.8], ballista: [0.24, 0.74], fire: [0.08, 0.88], frost: [0, 0.94], storm: [0, 0.96], alchemist: [0.05, 0.86], rune: [0, 0.9], barracks: [0, 0.6], mine: [0, 0.7] };
 var li = 0.45,
   di = { archer: "kule_gozcu", barracks: "kule_kisla", fire: "kule_ejder", frost: "kule_ayaz", ballista: "kule_balista", mine: "kule_maden", storm: "kule_firtina", eagle: "kule_kartal", alchemist: "kule_simyaci", rune: "kule_run" };
+// 30 Ara: yolu uzaktan gören kule yeri. Kulenin ilk seviye menzili yolun yeterli bir parçasını (menzilin 1,4 katı uzunluk) görmüyorsa
+// o yerde menzil, görene kadar uzar (en çok %30). Kışlada ölçü askerin yola yetişmesidir. Ölçüm: araclar/menzil_olc.py
+function yerMenzil(sc, id, x, y) {
+  let r0 = oe[id]?.levels?.[0]?.range;
+  if (!r0 || !sc.paths?.length) return 1;
+  let kay = (sc.yerMenzilleri ??= {}),
+    an = id + ":" + Math.round(x) + ":" + Math.round(y);
+  if (kay[an]) return kay[an];
+  let ADIM = 14,
+    gor = new Set(),
+    uz = [];
+  sc.paths.forEach((p, i) => {
+    // yalnız görünen yol sayılır: boyalı yolun bittiği yerden kalenin içine giden parça dışarıda; birleşen kollar bir kez
+    let son = (sc.stage?.paths ?? [])[i]?.at(-1),
+      bit = p.length;
+    if (son) for (let q = p.length, en = 1e9; q > p.length * 0.5; q -= ADIM) {
+      let c = p.at(q),
+        u = Math.hypot(c.x - son.x, c.y - son.y);
+      if (u < en) ((en = u), (bit = q));
+    }
+    for (let q = 0; q <= bit; q += ADIM) {
+      let c = p.at(q),
+        h = Math.round(c.x / 9) + "," + Math.round(c.y / 9);
+      if (gor.has(h)) continue;
+      (gor.add(h), uz.push(Math.hypot(c.x - x, (c.y - y) * 1.15)));
+    }
+  });
+  uz.sort((a, b) => a - b);
+  let R = id === "barracks" ? uz[0] + 45 : uz[Math.min(uz.length - 1, Math.round((r0 * 1.4) / ADIM))];
+  return (kay[an] = Phaser.Math.Clamp(Math.ceil((R / r0) * 100) / 100, 1, 1.3));
+}
 class Ss {
   s;
   def;
@@ -22987,7 +23021,7 @@ class Ss {
       this.applyArt(),
       t.id === "barracks")
     )
-      ((this.rally = n ?? e.defaultRally(a, i, this.lv.range)), e.insaBeklet || this.spawnSoldiers());
+      ((this.rally = n ?? e.defaultRally(a, i, this.lv.range * this.yerK)), e.insaBeklet || this.spawnSoldiers());
   }
   // G28b: inşa süresi. ilk: yeni kurulum (kışla askeri bitince çıkar); yükseltmede kışla askerleri savaşmaya devam eder
   insaBasla(sure, ilk) {
@@ -23119,11 +23153,15 @@ class Ss {
       ((this.soldiers = []), (this.respawn = []), this.spawnSoldiers());
     }
   }
+  // kule yerinin menzil payı
+  get yerK() {
+    return yerMenzil(this.s, this.def.id, this.x, this.y);
+  }
   get range() {
     // gece: menzil %10 kısa; yakınında (300) Ateş kulesi varsa aydınlanır, menzil geri gelir
     let hv = 1;
     if (this.s.stage?.hava === "gece" && this.def.id !== "fire" && !this.s.towers.some((t) => t && t.def.id === "fire" && Math.hypot(t.x - this.x, (t.y - this.y) * 1.15) <= 300)) hv = 0.9;
-    return this.lv.range * (this.s.menzilCarpani ?? 1) * hv * heroKule(this.def.id, this.s.heroId).menzil * (1 + (RUN_ETKI.ayaz * runBonus(this.def.id, "ayaz")) / 100);
+    return this.lv.range * this.yerK * (this.s.menzilCarpani ?? 1) * hv * heroKule(this.def.id, this.s.heroId).menzil * (1 + (RUN_ETKI.ayaz * runBonus(this.def.id, "ayaz")) / 100);
   }
   applyArt() {
     if (this.ezme) (this.ezme.stop(), (this.ezme = null));
@@ -26966,7 +27004,7 @@ class Rs extends Phaser.Scene {
       (this.menu = new Zt(this, s.x, s.y - 30, r, this.cameras.main.zoom, t ? m(oe[t].nameKey) : void 0)),
       t)
     )
-      (this.showRange(s.x, s.y, oe[t].levels[0].range), this.events.emit("towerPreview", t));
+      (this.showRange(s.x, s.y, oe[t].levels[0].range * yerMenzil(this, t, s.x, s.y)), this.events.emit("towerPreview", t));
     // G28c: seçilen (önizlenen) kulenin seviye-1 sayfaları arka planda öne alınır; onay dokunuşuna kadar inip çözülür
     if (t && KULE_ONYUK === 2) kuleArkaIste(this, kuleSayfalari(di[t] + "_1"), !0, !0);
     this.events.emit("buildMenu", e);
@@ -27125,7 +27163,7 @@ class Rs extends Phaser.Scene {
         this.cameras.main.zoom,
         s.branch ? m("branch." + s.branch) : m("hud.level", { n: s.level }) + " · " + m(s.def.nameKey),
       )),
-      this.showRange(s.x, s.y, typeof t === "string" ? DAL[t.split(":")[0]].range || s.range : t && s.level < 3 ? s.def.levels[s.level].range : s.range),
+      this.showRange(s.x, s.y, typeof t === "string" ? (DAL[t.split(":")[0]].range || 0) * s.yerK || s.range : t && s.level < 3 ? s.def.levels[s.level].range * s.yerK : s.range),
       this.fuzyonIsaret(typeof t === "string" && t.includes(":") ? this.towers[+t.split(":")[1]] : null),
       this.events.emit("towerSelected", s, typeof t === "string" ? t.split(":")[0] : t));
   }
@@ -29589,6 +29627,12 @@ class Os extends Phaser.Scene {
       r = Ot(sc.x, sc.y);
     return r.y > w * 0.5;
   }
+  // bilgi kartındaki menzil, dokunulan yerin payını içerir (halkayla aynı sayı)
+  menuYerK(id) {
+    let mt = this.b?.menuTarget,
+      p = mt && (mt.kind === "spot" ? this.b.stage.buildSpots[mt.index] : this.b.towers[mt.index]);
+    return p ? yerMenzil(this.b, id, p.x, p.y) : 1;
+  }
   // N72-3: kule/kışla bilgisi dokunulan halkanın hemen yanında (ekranın en altında değil)
   yanKart(e, t, s) {
     let M0 = this.b.menu;
@@ -29608,7 +29652,7 @@ class Os extends Phaser.Scene {
     else
       p.push([m("hud.damage"), n.damage[0] + "–" + n.damage[1], y(i?.damage, r?.damage)],
         [m("hud.rate"), atisYaz(n.rate), y(i?.rate, r?.rate)],
-        [m("hud.range"), String(Math.round(n.range)), y(i?.range, r?.range)]);
+        [m("hud.range"), String(Math.round(n.range * this.menuYerK(e))), y(i?.range, r?.range)]);
     // halkanın ekrandaki sınırları
     let k = q / this.b.cameras.main.zoom,
       pts = M0.buttons.map((b) => {
@@ -29690,7 +29734,7 @@ class Os extends Phaser.Scene {
     else
       (p.push([m("hud.damage"), n.damage[0] + "–" + n.damage[1], y(i?.damage, r?.damage)]),
         p.push([m("hud.rate"), atisYaz(n.rate), y(i?.rate, r?.rate)]),
-        p.push([m("hud.range"), String(Math.round(n.range)), y(i?.range, r?.range)]));
+        p.push([m("hud.range"), String(Math.round(n.range * this.menuYerK(e))), y(i?.range, r?.range)]));
     (p.unshift([m("hud.target"), m("target." + a.target), !1]),
       p.forEach(([k, v, R], J) => {
         let B = -l / 2 + 136 + J * 228;

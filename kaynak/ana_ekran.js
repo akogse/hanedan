@@ -83,7 +83,7 @@ function anaAlt(sc) {
   let e = P(),
     ilk = (e.bestStars[1] ?? 0) > 0,
     itt = ilk && Lig.acik(),
-    yy = w - 158,
+    yy = w - 146,
     // dar ekranda (tablet, katlanır) düğme kısalır ki yanındaki yerlere değmesin
     BW = Math.min(720, T - 2 * Be - 4 * 218),
     ar = (T - 2 * Be - BW) / 4,
@@ -92,12 +92,12 @@ function anaAlt(sc) {
   let yer = (cx, ik, ad, is, n) => {
     let ds0 = sc.add.image(cx, 0, "brf_madalyon_kule"),
       zem = sc.add.graphics();
-    (ds0.setScale(144 / 0.72 / ds0.width), ds0.setY(yy - (0.538 - 0.5) * ds0.displayHeight));
-    (zem.fillStyle(0x0c1634, 1), zem.fillCircle(cx, yy, 68));
-    sc.add.container(0, 0, [zem, wt(C(sc, cx, yy - 2, ik, 1), 86), ds0, anaYazi(sc, cx, w - 42, ad, 40, "#f4dc90")]).setDepth(63);
-    n > 0 && bildirimMuhru(sc, cx + 58, yy - 58, 26, n).setDepth(65);
+    (ds0.setScale(132 / 0.72 / ds0.width), ds0.setY(yy - (0.538 - 0.5) * ds0.displayHeight));
+    (zem.fillStyle(0x0c1634, 1), zem.fillCircle(cx, yy, 62));
+    sc.add.container(0, 0, [zem, wt(C(sc, cx, yy - 2, ik, 1), 80), ds0, anaYazi(sc, cx, w - 36, ad, 40, "#f4dc90")]).setDepth(63);
+    n > 0 && bildirimMuhru(sc, cx + 54, yy - 52, 26, n).setDepth(65);
     anaDokun(sc, cx, w - 125, 200, 230, is);
-    return { x: cx, y: w - 125, w: 190, h: 220 };
+    return { x: cx, y: w - 118, w: 180, h: 210 };
   };
   let sol = [Be + ar * 0.62, Be + ar * 1.52],
     sag = [T - Be - ar * 1.52, T - Be - ar * 0.62],
