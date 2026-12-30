@@ -1,2 +1,1 @@
-gerileme 10
-# 30 Ara gece 2
+gerileme 10 d3
