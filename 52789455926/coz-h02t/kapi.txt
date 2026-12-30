@@ -1,0 +1,24 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (173, 315), 'barracks': (179, 176), 'fire': (171, 241), 'frost': (172, 235), 'ballista': (165, 168), 'storm': (194, 363), 'eagle': (179, 344), 'alchemist': (156, 362), 'rune': (173, 273)} -> en genis storm en yuksek storm
+h02t: cikis 1 ihlal=['dusman_boyada', 'kahraman_yeri', 'kule_hud', 'taban_yol'] olculemez=['agiz']
+   667x375 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [-0.0, -3.8], 'yol_en': 61, 'agiz_en': 32} sinirda (olcum belirsizligi +-0.26)
+   667x375 taban_yol: ihlal 0.0 G4 0 G9 0 G4>1,13 G9>-13,-2
+   844x390 taban_yol: ihlal 4.4 G4 4 G9 4 G4>-1,9 G9>-9,-2
+   844x390 kahraman_yeri: ihlal 1 govde yolda %12
+   844x390 dusman_boyada: ihlal 0.022 en uzun 64
+   1050x450 agiz: olculemez {'kayma': 0.13, 'dolu': 1.0, 'kale_kay': [-0.0, -4.1], 'yol_en': 49, 'agiz_en': 32} sinirda (olcum belirsizligi +-0.16)
+   1050x450 taban_yol: ihlal 0.0 G4 0 G4>1,13
+   1050x450 kule_hud: ihlal 0.005 G11 HUD %1
+   1050x450 kahraman_yeri: ihlal 1 govde yolda %12
+   1194x834 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [-0.0, -3.7], 'yol_en': 62, 'agiz_en': 32} sinirda (olcum belirsizligi +-0.14)
+   1194x834 taban_yol: ihlal 0.0 G4 0 G9 0 G4>-0,13 G9>-13,-2
+   1194x834 kahraman_yeri: ihlal 1 govde yolda %11
+h03t: cikis 1 ihlal=['agiz', 'dusman_boyada', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.37, 'dolu': 0.67, 'kale_kay': [30.4, 9.4], 'yol_en': 94, 'agiz_en': 85} 
+   667x375 dusman_boyada: ihlal 0.013 en uzun 64
+   844x390 agiz: ihlal {'kayma': 0.25, 'dolu': 0.6, 'kale_kay': [20.5, 6.3], 'yol_en': 61, 'agiz_en': 85} 
+   844x390 dusman_boyada: ihlal 0.014 en uzun 64
+   1050x450 agiz: ihlal {'kayma': 0.18, 'dolu': 0.67, 'kale_kay': [14.5, 4.5], 'yol_en': 63, 'agiz_en': 85} 
+   1050x450 taban_yol: ihlal 0.0 G3 0 G3>-11,-6
+   1194x834 agiz: ihlal {'kayma': 0.25, 'dolu': 0.69, 'kale_kay': [20.6, 6.4], 'yol_en': 74, 'agiz_en': 85} 
+   1194x834 taban_yol: ihlal 0.0 G3 0 G3>-12,-4
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

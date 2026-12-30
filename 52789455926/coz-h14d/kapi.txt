@@ -1,0 +1,22 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (174, 339), 'barracks': (179, 174), 'fire': (177, 245), 'frost': (172, 238), 'ballista': (162, 165), 'storm': (188, 365), 'eagle': (175, 343), 'alchemist': (151, 365), 'rune': (174, 275)} -> en genis storm en yuksek storm
+h14d: cikis 1 ihlal=['dusman_boyada', 'simge_kale', 'yuva_kadraj'] olculemez=['agiz']
+   667x375 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   667x375 dusman_boyada: ihlal 0.034 en uzun 144
+   844x390 agiz: olculemez {'kayma': 0.14, 'dolu': 1.0, 'kale_kay': [-0.0, -5.2], 'yol_en': 101, 'agiz_en': 36} sinirda (olcum belirsizligi +-0.15)
+   844x390 dusman_boyada: ihlal 0.033 en uzun 136
+   1050x450 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1050x450 simge_kale: ihlal 621 
+   1050x450 dusman_boyada: ihlal 0.034 en uzun 136
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1194x834 yuva_kadraj: ihlal 1 G5 dugme/HUD altinda
+   1194x834 dusman_boyada: ihlal 0.034 en uzun 144
+h16t: cikis 1 ihlal=['agiz', 'kule_hud', 'taban_yol'] olculemez=[]
+   667x375 agiz: olculemez {'kayma': 0.17, 'dolu': 1.0, 'kale_kay': [-15.1, -4.7], 'yol_en': 138, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.09)
+   667x375 taban_yol: ihlal 0.0 G12 0 G12>-1,-13
+   844x390 taban_yol: ihlal 0.0 G3 10 G12 0 G3>-3,-1 G12>-2,-13
+   1050x450 agiz: ihlal {'kayma': 0.18, 'dolu': 1.0, 'kale_kay': [-15.6, -4.8], 'yol_en': 133, 'agiz_en': 91} 
+   1050x450 taban_yol: ihlal 0.0 G1 10 G12 0 G1>2,2 G12>-1,-13
+   1050x450 kule_hud: ihlal 0.515 G12 HUD %51
+   1194x834 agiz: ihlal {'kayma': 0.19, 'dolu': 1.0, 'kale_kay': [16.5, 5.1], 'yol_en': 135, 'agiz_en': 91} 
+   1194x834 taban_yol: ihlal 0.0 G12 0 G12>-1,-13
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1
