@@ -1,0 +1,31 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (179, 335), 'barracks': (185, 176), 'fire': (181, 235), 'frost': (173, 235), 'ballista': (162, 165), 'storm': (191, 365), 'eagle': (176, 335), 'alchemist': (162, 362), 'rune': (176, 273)} -> en genis storm en yuksek storm
+h06d: cikis 1 ihlal=['agiz', 'dusman_boyada'] olculemez=[]
+   1050x450 agiz: olculemez {'kayma': 0.1, 'dolu': 0.96, 'kale_kay': [-9.0, -2.8], 'yol_en': 102, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.06)
+   1194x834 agiz: ihlal {'kayma': 0.16, 'dolu': 0.87, 'kale_kay': [-13.6, -4.2], 'yol_en': 94, 'agiz_en': 91} 
+   1194x834 dusman_boyada: ihlal 0.018 en uzun 120
+h08d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kahraman', 'kale_boy', 'kule_hud', 'ortme', 'simge_kale', 'taban_yol', 'yuva_kadraj'] olculemez=['figur', 'kahraman_yeri']
+   667x375 agiz: olculemez {'kayma': 0.14, 'dolu': 1.0, 'kale_kay': [-0.0, -4.2], 'yol_en': 66, 'agiz_en': 29} sinirda (olcum belirsizligi +-0.23)
+   667x375 taban_yol: ihlal 0.0 G10 0 G10>3,-13
+   667x375 ortme: ihlal 0.119 G10 %12
+   667x375 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   667x375 figur: olculemez None kahraman cizimi bulunamadi
+   667x375 kahraman_yeri: olculemez None kahraman cizimi yok
+   667x375 kahraman: ihlal 1 ekranda gorunmuyor
+   667x375 dusman_boyada: ihlal 0.043 en uzun 80
+   844x390 agiz: olculemez {'kayma': 0.19, 'dolu': 1.0, 'kale_kay': [-0.0, -5.6], 'yol_en': 66, 'agiz_en': 29} sinirda (olcum belirsizligi +-0.18)
+   844x390 taban_yol: ihlal 0.0 G10 0 G10>5,-12
+   844x390 ortme: ihlal 0.114 G10 %11
+   844x390 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   844x390 simge_kale: ihlal 76 
+   844x390 dusman_boyada: ihlal 0.037 en uzun 64
+   1050x450 agiz: ihlal {'kayma': None, 'dolu': 0.0} 
+   1050x450 taban_yol: ihlal 0.0 G10 0 G10>5,-12
+   1050x450 kule_hud: ihlal 0.161 G10 HUD %16
+   1050x450 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   1050x450 simge_kale: ihlal 151 
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1194x834 taban_yol: ihlal 0.0 G9 10 G10 0 G9>1,-3 G10>3,-13
+   1194x834 ortme: ihlal 0.108 G10 %11
+   1194x834 kale_boy: ihlal 0.88 cizilen 900 / takim 1023
+   1194x834 yuva_kadraj: ihlal 1 G6 dugme/HUD altinda
+harita kapisi: 2 harita, 2 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1
