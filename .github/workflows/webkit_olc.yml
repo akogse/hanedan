@@ -22,8 +22,8 @@ jobs:
       - run: pip install -q playwright && python -m playwright install --with-deps webkit
       - run: |
           D=.; [ -d eski ] && D=eski
-          (cd $D && python3 kaynak/derle.py > /dev/null 2>&1 || true; python3 -m http.server 8904 > /dev/null 2>&1) &
-          sleep 6
+          (cd $D && python3 -m http.server 8904 > /dev/null 2>&1) &
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:8904/index.html && break; sleep 1; done
           X=""; [ "$RUNNER_OS" = Linux ] && X="xvfb-run -a"
           $X python -u araclar/webkit_olc.py http://127.0.0.1:8904/index.html
       - uses: actions/upload-artifact@v4

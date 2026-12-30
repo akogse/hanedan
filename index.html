@@ -17687,10 +17687,9 @@ function C(e, t, s, a, i = 1) {
 }
 // gri ve sönük gösterim (kilitli öğeler): WebGL'de renk matrisiyle gerçek gri, değilse gri boya
 function griYap(o, parlak = 0.6) {
-  if (o.preFX) {
-    let c = o.preFX.addColorMatrix();
-    (c.grayscale(1), c.brightness(parlak, !0));
-  } else o.setTint(Math.round(255 * parlak) * 65793);
+  // preFX değil: o, her simge için her karede ekranı ayrı tampona kopyalatıyordu (kilitli iki büyüde kare başına 4 kopya)
+  if (o.scene?.renderer?.gl && o.setPipeline && /^(Image|Sprite)$/.test(o.type)) renkHat(o, (c) => (c.grayscale(1), c.brightness(parlak, !0)));
+  else o.setTint(Math.round(255 * parlak) * 65793);
   return o;
 }
 function wt(e, t) {

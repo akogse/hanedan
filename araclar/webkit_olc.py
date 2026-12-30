@@ -20,9 +20,9 @@ B = "window.__game.scene.getScene('Battle')"
 with sync_playwright() as p:
     br = p.webkit.launch(headless=False)
     ctx = br.new_context(viewport={'width': 932, 'height': 430}, device_scale_factor=3, service_workers='block')
-    pg = ctx.new_page(); hata = []
-    pg.on('pageerror', lambda e: hata.append(str(e)[:200])); pg.add_init_script(SAR)
-    t0 = time.time(); pg.goto(URL)
+    pg = ctx.new_page(); pg.set_default_timeout(240000); hata = []
+    pg.on('pageerror', lambda e: hata.append(str(getattr(e,'stack',e))[:900])); pg.add_init_script(SAR)
+    t0 = time.time(); pg.goto(URL, wait_until='commit', timeout=240000)
     print('GPU', pg.evaluate("()=>{const g=document.createElement('canvas').getContext('webgl');const e=g.getExtension('WEBGL_debug_renderer_info');return [navigator.userAgent,e&&g.getParameter(e.UNMASKED_RENDERER_WEBGL)]}"), flush=True)
     for _ in range(300):
         if pg.evaluate("()=>{try{return !!window.__game&&window.__game.textures.exists('kule_zemin')&&!window.__game.scene.isActive('Arka')}catch(e){return false}}"): break
