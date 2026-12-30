@@ -19276,8 +19276,8 @@ class _s extends Phaser.Scene {
       // numara madalyonun iç diskinin TAM ortasında durur. Disk: görselden ölçülen merkez (x, y) ve çap, görsel kesri.
       // Rakam yazı kutusuna göre değil çizilen mürekkebine göre ortalanır (kutunun üst/alt boşluğu eşit değil) ve diski doldurur.
       let dk = { stage_madalyonu: [0.498, 0.4854, 0.451], stage_madalyonu_boss: [0.499, 0.519, 0.481], stage_madalyonu_kilitli: [0.5, 0.464, 0.46], dugum_kilitli: [0.534, 0.466, 0.5] }[d],
-        gw = this.textures.getFrame(d).realWidth ?? 150,
-        gh = this.textures.getFrame(d).realHeight ?? 150,
+        gw = this.textures.getFrame(d)?.realWidth ?? 150,
+        gh = this.textures.getFrame(d)?.realHeight ?? 150,
         y = [(dk[0] - 0.5) * 150 * (gw / gh), -6 + (dk[1] - 0.5) * 150, dk[2] * 150],
         k = Kutu(this, y[0], y[1], (e.kizilay ? "☾" : String(e.id)), "dugumNo", { kontur: [s || i ? "#241302" : "#15130f", 6], kok: [0.5, 0.5], golge: [0, 3, "#000", 4, !0, !0] });
       if (s || i) {
