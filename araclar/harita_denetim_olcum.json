@@ -1,5 +1,5 @@
 {
- "damga": "6db2400d513ecf20",
+ "damga": "e366e1b78e0d3fcf",
  "sonuc": {
   "harita_stage1_donus": {
    "tur": "donus",
@@ -118,7 +118,7 @@
    "sertlik": 0.319,
    "dokusuz": 0.224,
    "plaka_min": 2.48,
-   "plaka_med": 2.71,
+   "plaka_med": 2.64,
    "plaka_kotu": 4,
    "plaka_n": 4,
    "yol_sonu": 208.499,
@@ -419,9 +419,9 @@
    "tekrar_ayna": 0.0,
    "sertlik": 0.0,
    "dokusuz": 1.0,
-   "plaka_min": 2.99,
+   "plaka_min": 3.0,
    "plaka_med": 3.0,
-   "plaka_kotu": 1,
+   "plaka_kotu": 0,
    "plaka_n": 2,
    "yol_sonu": 1.0,
    "uyum": [
@@ -436,22 +436,22 @@
    "kenar": {
     "4x3_1024x768": {
      "yan_px": 0,
-     "pay": 2.8,
+     "pay": 2.9,
      "kesik": 0
     },
     "16x9_960x540": {
      "yan_px": 0,
-     "pay": 2.8,
+     "pay": 2.9,
      "kesik": 0
     },
     "844x390": {
      "yan_px": 0,
-     "pay": 6.2,
+     "pay": 6.3,
      "kesik": 0
     },
     "21x9_1000x430": {
      "yan_px": 0,
-     "pay": 6.2,
+     "pay": 6.3,
      "kesik": 0
     }
    }
@@ -874,7 +874,7 @@
    "tekrar_ayna": 0.474,
    "sertlik": 0.181,
    "dokusuz": 0.916,
-   "plaka_min": 1.79,
+   "plaka_min": 1.76,
    "plaka_med": 2.18,
    "plaka_kotu": 12,
    "plaka_n": 12,
@@ -1028,7 +1028,7 @@
    "sertlik": 0.227,
    "dokusuz": 1.536,
    "plaka_min": 1.04,
-   "plaka_med": 1.08,
+   "plaka_med": 1.07,
    "plaka_kotu": 10,
    "plaka_n": 10,
    "yol_sonu": 1.031,
@@ -1078,7 +1078,7 @@
    "tekrar_ayna": 0.456,
    "sertlik": 0.238,
    "dokusuz": 1.222,
-   "plaka_min": 2.08,
+   "plaka_min": 2.1,
    "plaka_med": 2.41,
    "plaka_kotu": 12,
    "plaka_n": 12,
@@ -1142,22 +1142,22 @@
    "kenar": {
     "4x3_1024x768": {
      "yan_px": 0,
-     "pay": 5.1,
+     "pay": 5.4,
      "kesik": 0
     },
     "16x9_960x540": {
      "yan_px": 0,
-     "pay": 5.1,
+     "pay": 5.4,
      "kesik": 0
     },
     "844x390": {
      "yan_px": 0,
-     "pay": 8.3,
+     "pay": 8.6,
      "kesik": 0
     },
     "21x9_1000x430": {
      "yan_px": 0,
-     "pay": 8.3,
+     "pay": 8.6,
      "kesik": 0
     }
    }
@@ -1338,22 +1338,22 @@
    "kenar": {
     "4x3_1024x768": {
      "yan_px": 0,
-     "pay": 6.1,
+     "pay": 6.7,
      "kesik": 0
     },
     "16x9_960x540": {
      "yan_px": 0,
-     "pay": 6.1,
+     "pay": 6.7,
      "kesik": 0
     },
     "844x390": {
      "yan_px": 0,
-     "pay": 9.3,
+     "pay": 9.8,
      "kesik": 0
     },
     "21x9_1000x430": {
      "yan_px": 0,
-     "pay": 9.3,
+     "pay": 9.8,
      "kesik": 0
     }
    }
@@ -1471,7 +1471,7 @@
    "sertlik": 0.0,
    "dokusuz": 1.0,
    "plaka_min": 1.47,
-   "plaka_med": 1.5,
+   "plaka_med": 1.52,
    "plaka_kotu": 3,
    "plaka_n": 3,
    "yol_sonu": 1.0,
@@ -1713,7 +1713,7 @@
   "sertlik": 6,
   "dokusuz": 10,
   "yapistirma": 29,
-  "plaka": 32,
+  "plaka": 31,
   "yol_sonu": 12,
   "kenar": 4
  }
