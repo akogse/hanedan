@@ -72,7 +72,7 @@ jobs:
           python kaynak/derle.py > cikti/derle.txt 2>&1 || true
           case "$TUR" in
             kapi) python -X utf8 araclar/harita_kapisi.py $ARG --kare cikti/kare --rapor cikti/rapor.md 2>&1 | tee cikti/log.txt || true; cp araclar/harita_kapisi_sonuc.json cikti/ 2>/dev/null || true ;;
-            coz) python -X utf8 araclar/harita_kapisi.py $ARG --kare cikti/kare --rapor cikti/rapor.md > cikti/kapi.txt 2>&1 || true; for h in $ARG; do timeout 1500 python -X utf8 araclar/n382/yuva_coz.py cikti/kare $h 30 2>&1 | tee -a cikti/log.txt || true; done ;;
+            coz) python -X utf8 araclar/harita_kapisi.py $ARG --kare cikti/kare --rapor cikti/rapor.md > cikti/kapi.txt 2>&1 || true; for h in $ARG; do timeout 1500 python -X utf8 araclar/n389/yuva_ince.py cikti/kare $h 300 2>&1 | tail -40 | tee -a cikti/log.txt || true; echo "SONUC $h $(cat cikti/kare/${h}_coz.json 2>/dev/null | tr -d '\n')"; done ;;
             kahraman) mkdir -p /tmp/kh; python -X utf8 araclar/kahraman_yeri.py topla /tmp/kh $ARG 2>&1 | tee cikti/log.txt || true; python -X utf8 araclar/kahraman_yeri.py sec /tmp/kh --yaz cikti/tablo.json 2>&1 | tee -a cikti/log.txt || true; cp -r /tmp/kh cikti/veri ;;
             gerileme) python -X utf8 araclar/gerileme.py --parca "$ARG" 2>&1 | tee cikti/log.txt || true ;;
             kare) python -m http.server 8904 > /dev/null 2>&1 & sleep 2; for e in 844x390 1050x450 1194x834; do EK=$e KULE=1 python -u araclar/n388/toplu.py cikti/kare 8904 $ARG 2>&1 | tee -a cikti/log.txt || true; done ;;
