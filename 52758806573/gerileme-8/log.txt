@@ -1,0 +1,2 @@
+parca 8 10 31
+gerileme: 0 bulgu / 31 kontrol
