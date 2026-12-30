@@ -11,7 +11,7 @@ Mandal: `araclar/harita_denetim_mandal.json` (bulgu sayısı artamaz; azalınca 
 | sert kesik yol kenarı | 6 | 3 | 3 |
 | düz dokusuz yol | 10 | 7 | 3 |
 | yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji) | 29 | 16 | 13 |
-| plaka-zemin karşıtlığı <3:1 | 31 | 16 | 15 |
+| plaka-zemin karşıtlığı <3:1 | 32 | 17 | 15 |
 | yol kale önüne boyalı bağlanmıyor (eriyor) | 12 | 5 | 7 |
 | yan ara zemin / oyun alanı görüş dışı | 4 | 2 | 2 |
 
@@ -28,7 +28,7 @@ Mandal: `araclar/harita_denetim_mandal.json` (bulgu sayısı artamaz; azalınca 
 | stage7_donus | dönüş | 0.297 | 0.133 | 0.459 | 0.468 | 0.175 | 2.028 | 0.33 | 1.06 (10/10) | 1.054 | 14.3 | 0 | 0 | 95.5 | 175.1 | 5.6 | plaka-zemin karşıtlığı <3:1, yan ara zemin / oyun alanı görüş dışı |
 | stage8_donus | dönüş | 0.0 | 0.542 | 0.0 | 0.0 | 0.0 | 1.0 | -0.0 | 1.47 (3/3) | 1.0 | 67.0 | 0 | 0 | 0 | 0 | 8.1 | ayna/tekrar dikişi, yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), plaka-zemin karşıtlığı <3:1, yol kale önüne boyalı bağlanmıyor (eriyor) |
 | stage9_donus | dönüş | 0.407 | 0.157 | 0.565 | 0.524 | 0.227 | 1.536 | 0.32 | 1.04 (10/10) | 1.031 | 23.3 | 0 | 0 | 0 | 0 | 8.1 | plaka-zemin karşıtlığı <3:1 |
-| stage10_donus | dönüş | 0.203 | 0.058 | 0.442 | 0.456 | 0.238 | 1.222 | -0.12 | 2.1 (12/12) | 1.075 | 10.3 | 0 | 0 | 0 | 0 | 7.8 | yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), plaka-zemin karşıtlığı <3:1 |
+| stage10_donus | dönüş | 0.203 | 0.058 | 0.442 | 0.456 | 0.238 | 1.222 | -0.12 | 2.08 (12/12) | 1.075 | 10.3 | 0 | 0 | 0 | 0 | 7.8 | yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), plaka-zemin karşıtlığı <3:1 |
 | stage11_donus | dönüş | 0.0 | 0.149 | 0.0 | 0.0 | 0.0 | 1.0 | 0.0 | 99 (0/0) | 1.0 | 4.1 | 0 | 0 | 0 | 0 | 5.1 | yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji) |
 | stage12_donus | dönüş | 0.365 | 0.088 | 0.584 | 0.571 | 0.251 | 0.939 | -0.06 | 1.09 (11/11) | 0.813 | 11.7 | 0 | 0 | 0 | 0 | 7.9 | yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), düz dokusuz yol, plaka-zemin karşıtlığı <3:1 |
 | stage13_donus | dönüş | 0.221 | 0.067 | 0.609 | 0.435 | 0.221 | 1.155 | 0.12 | 1.43 (12/12) | 0.837 | 17.0 | 0 | 0 | 0 | 0 | 8.7 | yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), plaka-zemin karşıtlığı <3:1 |
@@ -37,17 +37,17 @@ Mandal: `araclar/harita_denetim_mandal.json` (bulgu sayısı artamaz; azalınca 
 | stage16_donus | dönüş | 0.0 | 0.227 | 0.0 | 0.0 | 0.0 | 1.0 | 0.0 | 1.83 (1/1) | 1.0 | 96.5 | 0 | 0 | 0 | 0 | 6.8 | ayna/tekrar dikişi, yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), plaka-zemin karşıtlığı <3:1, yol kale önüne boyalı bağlanmıyor (eriyor) |
 | kizilay_tam | tam | 0.337 | 0.138 | 0.386 | 0.383 | 0.188 | 1.508 | 0.54 | 1.05 (12/12) | 1.012 | 20.2 | 0 | 0 | 0 | 0 | 8.1 | plaka-zemin karşıtlığı <3:1 |
 | stage1_tam | tam | 0.312 | 0.076 | 0.456 | 0.465 | 0.197 | 1.194 | 0.04 | 1.11 (11/11) | 0.994 | 89.0 | 0 | 0 | 0 | 0 | 8.0 | yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), plaka-zemin karşıtlığı <3:1, yol kale önüne boyalı bağlanmıyor (eriyor) |
-| stage2_tam | tam | 0.208 | 0.116 | 0.852 | 0.911 | 0.319 | 0.224 | -0.33 | 2.2 (4/4) | 208.499 | 62.8 | 0 | 0 | 0 | 0 | 8.7 | ayna/tekrar dikişi, yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), sert kesik yol kenarı, düz dokusuz yol, plaka-zemin karşıtlığı <3:1, yol kale önüne boyalı bağlanmıyor (eriyor) |
+| stage2_tam | tam | 0.208 | 0.116 | 0.852 | 0.911 | 0.319 | 0.224 | -0.33 | 2.48 (4/4) | 208.499 | 62.8 | 0 | 0 | 0 | 0 | 8.7 | ayna/tekrar dikişi, yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), sert kesik yol kenarı, düz dokusuz yol, plaka-zemin karşıtlığı <3:1, yol kale önüne boyalı bağlanmıyor (eriyor) |
 | stage3_tam | tam | 0.253 | 0.121 | 0.673 | 0.483 | 0.236 | 0.745 | -0.11 | 1.46 (12/12) | 0.995 | 22.8 | 0 | 0 | 0 | 0 | 7.9 | yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), düz dokusuz yol, plaka-zemin karşıtlığı <3:1 |
 | stage4_tam | tam | 0.321 | 0.313 | 0.0 | 0.0 | 0.0 | 1.0 | -0.04 | 1.67 (3/4) | 1.0 | 36.9 | 0 | 0 | 0 | 0 | 7.9 | ayna/tekrar dikişi, yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), plaka-zemin karşıtlığı <3:1 |
 | stage5_tam | tam | 0.315 | 0.646 | 0.941 | 0.82 | 0.375 | 0.18 | -0.88 | 2.57 (4/4) | 1.0 | 81.7 | 0 | 0 | 0 | 0 | 8.0 | ayna/tekrar dikişi, yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), sert kesik yol kenarı, düz dokusuz yol, plaka-zemin karşıtlığı <3:1, yol kale önüne boyalı bağlanmıyor (eriyor) |
 | stage6_tam | tam | 0.312 | 0.125 | 0.455 | 0.428 | 0.241 | 1.102 | 0.34 | 1.36 (9/9) | 0.993 | 45.0 | 0 | 0 | 0 | 0 | 8.6 | plaka-zemin karşıtlığı <3:1 |
 | stage7_tam | tam | 0.356 | 0.166 | 0.499 | 0.556 | 0.158 | 1.366 | -0.07 | 1.08 (10/10) | 1.002 | 13.4 | 0 | 0 | 95.5 | 175.1 | 5.6 | yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), plaka-zemin karşıtlığı <3:1, yan ara zemin / oyun alanı görüş dışı |
-| stage8_tam | tam | 0.0 | 0.648 | 0.0 | 0.0 | 0.0 | 1.0 | 0.0 | 3.0 (0/3) | 1.0 | 33.1 | 0 | 0 | 0 | 0 | 2.8 | ayna/tekrar dikişi, yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji) |
+| stage8_tam | tam | 0.0 | 0.648 | 0.0 | 0.0 | 0.0 | 1.0 | 0.0 | 2.99 (1/2) | 1.0 | 33.1 | 0 | 0 | 0 | 0 | 2.8 | ayna/tekrar dikişi, yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), plaka-zemin karşıtlığı <3:1 |
 | stage9_tam | tam | 0.311 | 0.198 | 0.5 | 0.488 | 0.171 | 0.995 | -0.07 | 1.7 (11/11) | 1.006 | 2.8 | 0 | 0 | 95.5 | 175.1 | 11.7 | yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), plaka-zemin karşıtlığı <3:1, yan ara zemin / oyun alanı görüş dışı |
-| stage10_tam | tam | 0.342 | 0.07 | 0.395 | 0.398 | 0.161 | 1.215 | -0.04 | 1.08 (11/11) | 0.758 | 25.6 | 0 | 0 | 0 | 0 | 8.4 | yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), plaka-zemin karşıtlığı <3:1 |
+| stage10_tam | tam | 0.342 | 0.07 | 0.395 | 0.398 | 0.161 | 1.215 | -0.04 | 1.1 (11/11) | 0.758 | 25.6 | 0 | 0 | 0 | 0 | 8.4 | yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), plaka-zemin karşıtlığı <3:1 |
 | stage11_tam | tam | 0.506 | 0.634 | 0.963 | 0.981 | 0.328 | 0.182 | -0.53 | 1.37 (7/7) | 6.487 | 60.2 | 0 | 0 | 0 | 0 | 8.0 | ayna/tekrar dikişi, yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), sert kesik yol kenarı, düz dokusuz yol, plaka-zemin karşıtlığı <3:1, yol kale önüne boyalı bağlanmıyor (eriyor) |
-| stage12_tam | tam | 0.15 | 0.131 | 0.749 | 0.752 | 0.234 | 0.283 | -0.25 | 1.88 (1/1) | 1.0 | 7.3 | 0 | 0 | 0 | 0 | 5.2 | ayna/tekrar dikişi, yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), düz dokusuz yol, plaka-zemin karşıtlığı <3:1 |
+| stage12_tam | tam | 0.15 | 0.131 | 0.749 | 0.752 | 0.234 | 0.283 | -0.25 | 1.97 (2/2) | 1.0 | 7.3 | 0 | 0 | 0 | 0 | 7.8 | ayna/tekrar dikişi, yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), düz dokusuz yol, plaka-zemin karşıtlığı <3:1 |
 | stage13_tam | tam | 0.406 | 0.114 | 0.444 | 0.445 | 0.186 | 1.305 | 0.07 | 1.08 (12/12) | 0.94 | 23.6 | 0 | 0 | 0 | 0 | 8.7 | yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), plaka-zemin karşıtlığı <3:1 |
 | stage14_tam | tam | 0.355 | 0.076 | 0.458 | 0.474 | 0.181 | 0.916 | -0.16 | 1.79 (12/12) | 1.063 | 24.0 | 0 | 0 | 0 | 0 | 7.9 | yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), düz dokusuz yol, plaka-zemin karşıtlığı <3:1 |
 | stage15_tam | tam | 0.596 | 0.145 | 0.608 | 0.611 | 0.177 | 0.823 | -0.14 | 1.08 (12/12) | 1.031 | 10.4 | 0 | 0 | 0 | 0 | 8.5 | ayna/tekrar dikişi, yol dokusu zeminle uyumsuz (yapıştırma/düz şerit; DoG enerji), düz dokusuz yol, plaka-zemin karşıtlığı <3:1 |
