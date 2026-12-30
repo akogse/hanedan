@@ -1,0 +1,37 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (167, 332), 'barracks': (161, 167), 'fire': (179, 235), 'frost': (167, 235), 'ballista': (156, 165), 'storm': (188, 358), 'eagle': (170, 329), 'alchemist': (156, 361), 'rune': (182, 267)} -> en genis storm en yuksek alchemist
+h01t: cikis 1 ihlal=['agiz', 'kule_hud', 'ortme'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.2, 'dolu': 0.79, 'kale_kay': [20.3, 6.3], 'yol_en': 104, 'agiz_en': 107} 
+   667x375 ortme: ihlal 0.143 G3 %14
+   844x390 agiz: ihlal {'kayma': 0.08, 'dolu': 0.72, 'kale_kay': [8.5, 2.6], 'yol_en': 78, 'agiz_en': 107} 
+   844x390 ortme: ihlal 0.139 G3 %14
+   844x390 kule_hud: ihlal 0.035 G1 HUD %3
+   1050x450 agiz: ihlal {'kayma': 0.01, 'dolu': 0.74, 'kale_kay': [-0.8, -0.2], 'yol_en': 80, 'agiz_en': 107} 
+   1050x450 ortme: ihlal 0.148 G11 %11 G3 %15
+   1194x834 agiz: ihlal {'kayma': 0.02, 'dolu': 0.61, 'kale_kay': [-1.6, -0.5], 'yol_en': 70, 'agiz_en': 107} 
+   1194x834 ortme: ihlal 0.143 G3 %14
+h01d: cikis 1 ihlal=['dusman_boyada', 'kahraman_yeri', 'kule_hud', 'ortme', 'taban_yol'] olculemez=[]
+   667x375 taban_yol: ihlal 0.0 G4 0 G9 0 G4>-11,-7 G9>1,-13
+   667x375 ortme: ihlal 0.212 G10 %16 G11 %16 G11 %17 G3 %17 G3 %21
+   667x375 kahraman_yeri: ihlal 1 govde kalede %2
+   667x375 dusman_boyada: ihlal 0.012 en uzun 72
+   844x390 taban_yol: ihlal 0.0 G9 0 G9>-0,-13
+   844x390 ortme: ihlal 0.223 G10 %15 G11 %16 G11 %21 G3 %19 G3 %22
+   844x390 kahraman_yeri: ihlal 1 govde kalede %3
+   1050x450 taban_yol: ihlal 0.0 G4 0 G9 0 G4>-13,-4 G9>1,-13
+   1050x450 ortme: ihlal 0.237 G10 %14 G11 %16 G11 %23 G3 %18 G3 %24
+   1050x450 kule_hud: ihlal 0.124 G1 HUD %12
+   1050x450 kahraman_yeri: ihlal 2 govde kalede %2; halka kalede %2
+   1194x834 taban_yol: ihlal 0.0 G1 6 G4 0 G9 0 G1>0,7 G4>-10,-8 G9>1,-13
+   1194x834 ortme: ihlal 0.225 G10 %14 G11 %18 G11 %23 G3 %19 G3 %22
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %4
+h02t: cikis 1 ihlal=['agiz', 'ortme', 'taban_yol'] olculemez=[]
+   667x375 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [-0.0, -3.8], 'yol_en': 61, 'agiz_en': 32} sinirda (olcum belirsizligi +-0.26)
+   667x375 ortme: ihlal 0.187 G4 %10 G4 %19
+   844x390 agiz: olculemez {'kayma': 0.13, 'dolu': 1.0, 'kale_kay': [-0.0, -4.3], 'yol_en': 57, 'agiz_en': 32} sinirda (olcum belirsizligi +-0.20)
+   844x390 ortme: ihlal 0.171 G4 %12 G4 %17
+   1050x450 agiz: ihlal {'kayma': 0.29, 'dolu': 1.0, 'kale_kay': [-0.0, -9.3], 'yol_en': 53, 'agiz_en': 32} 
+   1050x450 ortme: ihlal 0.185 G4 %12 G4 %19
+   1194x834 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [-0.0, -3.7], 'yol_en': 62, 'agiz_en': 32} sinirda (olcum belirsizligi +-0.14)
+   1194x834 taban_yol: ihlal 0.0 G4 0 G4>13,3
+   1194x834 ortme: ihlal 0.178 G4 %13 G4 %18
+harita kapisi: 3 harita, 3 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1

@@ -1,0 +1,29 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (176, 321), 'barracks': (182, 185), 'fire': (169, 235), 'frost': (171, 235), 'ballista': (147, 168), 'storm': (194, 365), 'eagle': (176, 344), 'alchemist': (153, 362), 'rune': (176, 271)} -> en genis storm en yuksek storm
+h07t: cikis 1 ihlal=['agiz', 'kahraman_yeri'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.4, 'dolu': 0.64, 'kale_kay': [30.2, 9.3], 'yol_en': 83, 'agiz_en': 78} 
+   844x390 agiz: ihlal {'kayma': 0.26, 'dolu': 0.61, 'kale_kay': [19.1, 5.9], 'yol_en': 61, 'agiz_en': 78} 
+   844x390 kahraman_yeri: ihlal 1 govde kalede %3
+   1050x450 agiz: olculemez {'kayma': 0.16, 'dolu': 0.95, 'kale_kay': [-11.6, -3.6], 'yol_en': 95, 'agiz_en': 78} sinirda (olcum belirsizligi +-0.07)
+   1194x834 agiz: ihlal {'kayma': 0.16, 'dolu': 0.93, 'kale_kay': [-11.8, -3.6], 'yol_en': 94, 'agiz_en': 78} 
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %2
+h07d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'figur'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.36, 'dolu': 0.71, 'kale_kay': [26.3, 8.1], 'yol_en': 83, 'agiz_en': 77} 
+   667x375 figur: ihlal 1 yolun ustunde %6
+   667x375 dusman_boyada: ihlal 0.064 en uzun 592
+   844x390 dusman_boyada: ihlal 0.05 en uzun 248
+   1050x450 dusman_boyada: ihlal 0.019 en uzun 104
+   1194x834 dusman_boyada: ihlal 0.05 en uzun 360
+h08t: cikis 1 ihlal=['kule_hud', 'ortme', 'taban_yol', 'yuva_kadraj'] olculemez=['agiz']
+   667x375 agiz: olculemez {'kayma': 0.13, 'dolu': 0.71, 'kale_kay': [0.0, 4.1], 'yol_en': 22, 'agiz_en': 33} sinirda (olcum belirsizligi +-0.20)
+   667x375 taban_yol: ihlal 0.0 G6 0 G6>-2,13
+   667x375 ortme: ihlal 0.135 G9 %13
+   844x390 agiz: olculemez {'kayma': 0.16, 'dolu': 1.0, 'kale_kay': [-0.0, -5.2], 'yol_en': 42, 'agiz_en': 33} sinirda (olcum belirsizligi +-0.16)
+   844x390 taban_yol: ihlal 0.0 G6 0 G6>-2,13
+   844x390 ortme: ihlal 0.136 G9 %14
+   1050x450 taban_yol: ihlal 2.8 G6 3 G6>-1,10
+   1050x450 ortme: ihlal 0.153 G9 %15
+   1050x450 yuva_kadraj: ihlal 1 G7 ekran kenarinda
+   1194x834 taban_yol: ihlal 0.0 G6 0 G6>-2,13
+   1194x834 ortme: ihlal 0.161 G9 %16
+   1194x834 kule_hud: ihlal 0.145 G6 HUD %14
+harita kapisi: 3 harita, 3 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1
