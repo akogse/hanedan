@@ -31405,7 +31405,7 @@ class Rs extends Phaser.Scene {
     if (t && KULE_ONYUK === 2) kuleArkaIste(this, kuleSayfalari(di[t] + "_1"), !0, !0);
     this.events.emit("buildMenu", e);
   }
-  openTowerMenu(e, t = !1) {
+  openTowerMenu(e, t = !1, beklendi = !1) {
     if (this.towers[e]?.birlesiyor) return;
     this.closeMenu();
     let s = this.towers[e];
@@ -31544,10 +31544,11 @@ class Rs extends Phaser.Scene {
       });
     // dal/füzyon simgeleri henüz inmediyse menü, inince açılır (yerel önbellekten anlık)
     let gerek = a.map((o) => o.icon).filter((k) => zt[k] && !this.textures.exists(k));
-    if (gerek.length) {
+    // Bir kez beklenir. Eskiden simge başka yoldan inerken kuyruk boş kalıyor, "bitti" haberi anında geliyor ve menü kendini
+    // bellek dolana kadar yeniden açıyordu: kuleye her dokunuşta donma (30 Ara, WebKit ölçümü).
+    if (gerek.length && !beklendi) {
       this.kuleResimIste();
-      this.load.once("complete", () => !this.ended && this.menuTarget?.kind === "tower" && this.menuTarget.index === e && !this.menu && this.openTowerMenu(e, t));
-      if (!this.load.isLoading()) this.load.start();
+      sayfaIste(this, gerek, () => !this.ended && this.menuTarget?.kind === "tower" && this.menuTarget.index === e && !this.menu && this.openTowerMenu(e, t, !0));
       return;
     }
     (V("menu_ac", { volume: 0.6 }),
@@ -34391,6 +34392,8 @@ class Os extends Phaser.Scene {
     });
   }
   dialogue(e0) {
+    // kutu henüz inmediyse önce o beklenir (yerinde yeşil boş çerçeve görünüyordu)
+    if (!this.textures.exists("konusma_kutusu")) return new Promise((ok) => sayfaIste(this, ["konusma_kutusu"], () => ok(this.textures.exists("konusma_kutusu") && this.scene.isActive() ? this.dialogue(e0) : void 0)));
     V("menu_ac", { volume: 0.6 });
     // uzun söz cümle sınırından sayfalara bölünür: her sayfa en çok iki satır, yazı hep aynı boyda kalır (küçültme yok)
     let e = [];
