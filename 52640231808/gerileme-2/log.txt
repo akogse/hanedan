@@ -1,0 +1,337 @@
+parca 2 10 33
+kule tipleri (taban, yukseklik; dunya): {'archer': (174, 336), 'barracks': (180, 177), 'fire': (177, 235), 'frost': (171, 235), 'ballista': (162, 168), 'storm': (185, 356), 'eagle': (177, 344), 'alchemist': (162, 365), 'rune': (177, 277)} -> en genis storm en yuksek alchemist
+h01d: cikis 1 ihlal=['dusman_boyada', 'kahraman_yeri', 'kule_hud', 'ortme', 'taban_yol'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 taban_yol: ihlal 0.0 G4 0 G9 0 G4>-11,-7 G9>1,-13
+   667x375 ortme: ihlal 0.222 G10 %16 G11 %17 G11 %21 G3 %19 G3 %22
+   667x375 kahraman_yeri: ihlal 1 govde kalede %6
+   667x375 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+   844x390 taban_yol: ihlal 0.0 G4 0 G9 0 G4>-11,-7 G9>2,-13
+   844x390 ortme: ihlal 0.23 G10 %13 G11 %16 G11 %21 G3 %20 G3 %23
+   844x390 kahraman_yeri: ihlal 1 govde kalede %1
+   844x390 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1050x450 taban_yol: ihlal 0.0 G1 4 G4 0 G9 0 G1>-2,9 G4>-10,-8 G9>-0,-13
+   1050x450 ortme: ihlal 0.218 G10 %11 G10 %15 G11 %16 G11 %22 G3 %19 G3 %22
+   1050x450 kule_hud: ihlal 0.083 G1 HUD %8
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %3
+   1194x834 taban_yol: ihlal 0.0 G4 0 G9 0 G4>-13,-3 G9>2,-13
+   1194x834 ortme: ihlal 0.231 G10 %15 G11 %17 G11 %22 G3 %19 G3 %23
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %2
+   1194x834 dusman_boyada: ihlal 0.017 en uzun 104
+   1194x834 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+h01t: cikis 1 ihlal=['agiz', 'kule_hud', 'ortme'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: ihlal {'kayma': 0.2, 'dolu': 0.79, 'kale_kay': [20.3, 6.3], 'yol_en': 104, 'agiz_en': 107} 
+   667x375 ortme: ihlal 0.146 G3 %15
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: ihlal {'kayma': 0.08, 'dolu': 0.72, 'kale_kay': [8.5, 2.6], 'yol_en': 78, 'agiz_en': 107} 
+   844x390 ortme: ihlal 0.153 G3 %15
+   844x390 kule_hud: ihlal 0.015 G1 HUD %1
+   844x390 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1050x450 agiz: ihlal {'kayma': 0.08, 'dolu': 0.58, 'kale_kay': [7.8, 2.4], 'yol_en': 63, 'agiz_en': 107} 
+   1050x450 ortme: ihlal 0.139 G3 %14
+   1194x834 agiz: ihlal {'kayma': 0.02, 'dolu': 0.61, 'kale_kay': [-1.6, -0.5], 'yol_en': 70, 'agiz_en': 107} 
+   1194x834 ortme: ihlal 0.141 G11 %10 G3 %14
+   1194x834 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+h02t: cikis 1 ihlal=['agiz', 'kahraman', 'kahraman_yeri', 'ortme', 'taban_yol'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 taban_yol: ihlal 0.0 G4 0 G4>0,13
+   667x375 ortme: ihlal 0.116 G3 %12
+   667x375 kahraman_yeri: ihlal 1 govde yolda %11
+   667x375 kahraman: ihlal 1 kule altinda %13
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: ihlal {'kayma': 0.54, 'dolu': 1.0, 'kale_kay': [-0.0, -17.4], 'yol_en': 65, 'agiz_en': 32} 
+   844x390 taban_yol: ihlal 0.0 G4 0 G4>1,13
+   844x390 ortme: ihlal 0.118 G3 %12
+   1050x450 taban_yol: ihlal 3.5 G4 4 G4>-3,9
+   1050x450 ortme: ihlal 0.127 G3 %13
+   1050x450 kahraman_yeri: ihlal 1 govde yolda %12
+   1050x450 kahraman: ihlal 1 kule altinda %15
+   1194x834 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [-0.0, -3.7], 'yol_en': 62, 'agiz_en': 32} sinirda (olcum belirsizligi +-0.14)
+   1194x834 taban_yol: ihlal 4.1 G4 4 G4>-2,9
+   1194x834 ortme: ihlal 0.127 G3 %13
+   1194x834 kahraman_yeri: ihlal 1 govde yolda %12
+   1194x834 kahraman: ihlal 1 kule altinda %14
+   1194x834 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+h03t: cikis 1 ihlal=['agiz', 'kule_hud', 'ortme', 'taban_yol'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: ihlal {'kayma': 0.37, 'dolu': 0.67, 'kale_kay': [30.4, 9.4], 'yol_en': 94, 'agiz_en': 85} 
+   667x375 taban_yol: ihlal 5.5 G5 6 G5>-1,-7
+   667x375 ortme: ihlal 0.106 G11 %11
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: ihlal {'kayma': 0.39, 'dolu': 0.7, 'kale_kay': [31.7, 9.8], 'yol_en': 100, 'agiz_en': 85} 
+   1050x450 agiz: ihlal {'kayma': 0.19, 'dolu': 0.71, 'kale_kay': [15.7, 4.9], 'yol_en': 70, 'agiz_en': 85} 
+   1050x450 taban_yol: ihlal 0.0 G3 0 G3>-5,-12
+   1050x450 kule_hud: ihlal 0.043 G6 HUD %4
+   1194x834 agiz: ihlal {'kayma': 0.25, 'dolu': 0.69, 'kale_kay': [20.6, 6.4], 'yol_en': 74, 'agiz_en': 85} 
+   1194x834 taban_yol: ihlal 2.9 G3 6 G9 3 G3>-1,-6 G9>-1,-10
+   1194x834 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+h04t: cikis 1 ihlal=['figur', 'ortme'] olculemez=['agiz', "kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 ortme: ihlal 0.103 G1 %10 G9 %10
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 ortme: ihlal 0.117 G9 %12
+   844x390 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1050x450 agiz: olculemez {'kayma': 0.14, 'dolu': 1.0, 'kale_kay': [0.0, 4.4], 'yol_en': 70, 'agiz_en': 31} sinirda (olcum belirsizligi +-0.17)
+   1050x450 ortme: ihlal 0.103 G9 %10
+   1050x450 figur: ihlal 1 yolun ustunde %6
+   1194x834 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [0.0, 3.6], 'yol_en': 68, 'agiz_en': 31} sinirda (olcum belirsizligi +-0.14)
+   1194x834 ortme: ihlal 0.113 G1 %11 G9 %11
+   1194x834 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+h05t: cikis 1 ihlal=['dusman_boyada', 'kule_hud', 'ortme'] olculemez=['agiz', "kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: olculemez {'kayma': 0.29, 'dolu': 1.0, 'kale_kay': [0.0, 8.1], 'yol_en': 50, 'agiz_en': 28} sinirda (olcum belirsizligi +-0.30)
+   667x375 ortme: ihlal 0.113 G5 %11
+   667x375 dusman_boyada: ihlal 0.024 en uzun 128
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   844x390 ortme: ihlal 0.122 G5 %12
+   844x390 dusman_boyada: ihlal 0.033 en uzun 184
+   844x390 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1050x450 ortme: ihlal 0.131 G5 %13
+   1050x450 kule_hud: ihlal 0.081 G1 HUD %1 G3 HUD %7 G4 HUD %8
+   1050x450 dusman_boyada: ihlal 0.038 en uzun 176
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1194x834 ortme: ihlal 0.152 G5 %15
+   1194x834 dusman_boyada: ihlal 0.038 en uzun 184
+   1194x834 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+h06t: cikis 2 ihlal=[] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+   844x390 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1050x450 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1194x834 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+h07t: cikis 1 ihlal=['agiz', 'figur', 'kahraman_yeri'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: ihlal {'kayma': 0.4, 'dolu': 0.64, 'kale_kay': [30.2, 9.3], 'yol_en': 83, 'agiz_en': 78} 
+   667x375 figur: ihlal 1 yolun ustunde %6
+   667x375 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: ihlal {'kayma': 0.26, 'dolu': 0.61, 'kale_kay': [19.1, 5.9], 'yol_en': 61, 'agiz_en': 78} 
+   844x390 figur: ihlal 1 yolun ustunde %5
+   844x390 kahraman_yeri: ihlal 1 govde kalede %2
+   1050x450 agiz: olculemez {'kayma': 0.16, 'dolu': 0.95, 'kale_kay': [-11.6, -3.6], 'yol_en': 95, 'agiz_en': 78} sinirda (olcum belirsizligi +-0.07)
+   1050x450 figur: ihlal 1 yolun ustunde %7
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %2
+   1194x834 agiz: ihlal {'kayma': 0.16, 'dolu': 0.93, 'kale_kay': [-11.8, -3.6], 'yol_en': 94, 'agiz_en': 78} 
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %1
+   1194x834 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+h08t: cikis 1 ihlal=['agiz', 'kule_hud', 'ortme', 'taban_yol', 'yuva_kadraj'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: olculemez {'kayma': 0.19, 'dolu': 0.71, 'kale_kay': [0.0, 6.3], 'yol_en': 26, 'agiz_en': 33} sinirda (olcum belirsizligi +-0.20)
+   667x375 ortme: ihlal 0.151 G11 %13 G13 %11 G13 %15 G4 %10
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: ihlal {'kayma': 0.32, 'dolu': 0.89, 'kale_kay': [-0.0, -10.5], 'yol_en': 45, 'agiz_en': 33} 
+   844x390 ortme: ihlal 0.133 G11 %12 G13 %11 G13 %13
+   844x390 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+   1050x450 agiz: ihlal {'kayma': 0.6, 'dolu': 0.83, 'kale_kay': [-0.0, -19.4], 'yol_en': 62, 'agiz_en': 33} 
+   1050x450 ortme: ihlal 0.141 G11 %12 G13 %10 G13 %14
+   1050x450 kule_hud: ihlal 0.038 G9 HUD %4
+   1050x450 yuva_kadraj: ihlal 2 G1 dugme/HUD altinda G7 ekran kenarinda
+   1050x450 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1194x834 agiz: ihlal {'kayma': 0.45, 'dolu': 1.0, 'kale_kay': [-0.0, -14.7], 'yol_en': 71, 'agiz_en': 33} 
+   1194x834 taban_yol: ihlal 0.0 G1 0 G7 7 G12 5 G13 5 G1>-7,-11 G7>3,5 G12>1,8 G13>-3,7
+   1194x834 ortme: ihlal 0.134 G11 %12 G13 %12 G13 %13 G4 %11
+   1194x834 kule_hud: ihlal 0.491 G6 HUD %49
+   1194x834 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+h02d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kule_hud', 'ortme'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+   844x390 ortme: ihlal 0.113 G6 %11
+   844x390 dusman_boyada: ihlal 0.013 en uzun 80
+   844x390 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1050x450 agiz: ihlal {'kayma': 0.01, 'dolu': 0.76, 'kale_kay': [-0.7, -0.2], 'yol_en': 77, 'agiz_en': 102} 
+   1050x450 kule_hud: ihlal 0.015 G1 HUD %2
+   1050x450 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1194x834 agiz: olculemez {'kayma': 0.04, 'dolu': 0.86, 'kale_kay': [3.4, 1.1], 'yol_en': 91, 'agiz_en': 103} sinirda (olcum belirsizligi +-0.04)
+   1194x834 ortme: ihlal 0.114 G6 %11
+   1194x834 dusman_boyada: ihlal 0.01 en uzun 64
+   1194x834 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+h03d: cikis 1 ihlal=['agiz'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: ihlal {'kayma': 0.04, 'dolu': 0.4, 'kale_kay': [-4.6, -1.4], 'yol_en': 44, 'agiz_en': 112} 
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: ihlal {'kayma': 0.02, 'dolu': 0.5, 'kale_kay': [2.4, 0.7], 'yol_en': 57, 'agiz_en': 112} 
+   844x390 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1050x450 agiz: ihlal {'kayma': 0.13, 'dolu': 0.72, 'kale_kay': [14.0, 4.3], 'yol_en': 81, 'agiz_en': 112} 
+   1050x450 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1194x834 agiz: ihlal {'kayma': 0.15, 'dolu': 0.74, 'kale_kay': [15.5, 4.8], 'yol_en': 88, 'agiz_en': 112} 
+   1194x834 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+h05d: cikis 1 ihlal=['agiz', 'kahraman', 'kule_hud', 'ortme', 'taban_yol'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: olculemez {'kayma': 0.19, 'dolu': 1.0, 'kale_kay': [0.0, 6.1], 'yol_en': 40, 'agiz_en': 31} sinirda (olcum belirsizligi +-0.21)
+   667x375 ortme: ihlal 0.102 G9 %10
+   667x375 kahraman: ihlal 1 kule altinda %29
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: ihlal {'kayma': 0.29, 'dolu': 0.78, 'kale_kay': [0.0, 8.9], 'yol_en': 38, 'agiz_en': 31} 
+   844x390 kahraman: ihlal 1 kule altinda %25
+   1050x450 agiz: ihlal {'kayma': 0.42, 'dolu': 1.0, 'kale_kay': [-0.0, -13.2], 'yol_en': 70, 'agiz_en': 31} 
+   1050x450 kule_hud: ihlal 0.076 G5 HUD %8
+   1050x450 kahraman: ihlal 1 kule altinda %26
+   1050x450 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1194x834 taban_yol: ihlal 0.0 G3 8 G9 0 G3>-2,5 G9>4,-12
+   1194x834 kahraman: ihlal 1 kule altinda %17
+   1194x834 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+h06d: cikis 1 ihlal=['agiz', 'dusman_boyada', 'kule_hud'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: olculemez {'kayma': 0.07, 'dolu': 0.86, 'kale_kay': [-6.3, -1.9], 'yol_en': 100, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.07)
+   844x390 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1050x450 agiz: ihlal {'kayma': 0.17, 'dolu': 0.81, 'kale_kay': [-14.5, -4.5], 'yol_en': 88, 'agiz_en': 91} 
+   1050x450 kule_hud: ihlal 0.109 G1 HUD %11 G4 HUD %3
+   1194x834 agiz: ihlal {'kayma': 0.16, 'dolu': 0.87, 'kale_kay': [-13.6, -4.2], 'yol_en': 94, 'agiz_en': 91} 
+   1194x834 dusman_boyada: ihlal 0.018 en uzun 120
+   1194x834 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+h07d: cikis 1 ihlal=['dusman_boyada', 'figur', 'taban_yol'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 dusman_boyada: ihlal 0.062 en uzun 400
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 dusman_boyada: ihlal 0.056 en uzun 272
+   1050x450 taban_yol: ihlal 3.5 G8 4 G8>-1,-9
+   1050x450 figur: ihlal 1 yolun ustunde %5
+   1050x450 dusman_boyada: ihlal 0.05 en uzun 240
+   1050x450 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+   1194x834 dusman_boyada: ihlal 0.05 en uzun 360
+   1194x834 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+h09t: cikis 1 ihlal=['taban_yol'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 taban_yol: ihlal 4.4 G6 4 G6>-0,-9
+   844x390 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+   1050x450 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1194x834 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+h10t: cikis 1 ihlal=['agiz', 'kahraman_yeri', 'ortme'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: ihlal {'kayma': 0.98, 'dolu': 0.06, 'kale_kay': [-90.3, -27.9], 'yol_en': 105, 'agiz_en': 96} 
+   667x375 ortme: ihlal 0.128 G1 %13 G9 %10
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: ihlal {'kayma': 0.61, 'dolu': 0.68, 'kale_kay': [-56.0, -17.3], 'yol_en': 166, 'agiz_en': 96} 
+   844x390 ortme: ihlal 0.115 G1 %12
+   844x390 kahraman_yeri: ihlal 1 govde kalede %2
+   1050x450 agiz: ihlal {'kayma': 0.07, 'dolu': 0.74, 'kale_kay': [-6.2, -1.9], 'yol_en': 70, 'agiz_en': 96} 
+   1050x450 ortme: ihlal 0.136 G1 %14
+   1194x834 agiz: ihlal {'kayma': 0.09, 'dolu': 0.55, 'kale_kay': [8.1, 2.5], 'yol_en': 53, 'agiz_en': 96} 
+   1194x834 ortme: ihlal 0.127 G1 %13 G9 %11 G9 %12
+   1194x834 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+h11t: cikis 1 ihlal=['kahraman_yeri', 'kule_hud', 'simge_kale', 'taban_yol'] olculemez=['agiz', "kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   667x375 taban_yol: ihlal 5.5 G10 6 G10>-4,6
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   844x390 taban_yol: ihlal 9.6 G10 10 G10>-2,3
+   844x390 kule_hud: ihlal 0.02 G6 HUD %2
+   844x390 simge_kale: ihlal 660 
+   844x390 kahraman_yeri: ihlal 1 halka kalede %9
+   844x390 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1050x450 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1050x450 kule_hud: ihlal 0.082 G6 HUD %8
+   1050x450 simge_kale: ihlal 1567 
+   1050x450 kahraman_yeri: ihlal 1 halka kalede %9
+   1050x450 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1194x834 kahraman_yeri: ihlal 1 halka kalede %9
+   1194x834 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+h14t: cikis 1 ihlal=['agiz', 'kule_hud', 'taban_yol'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: ihlal {'kayma': 0.03, 'dolu': 0.59, 'kale_kay': [-2.9, -0.9], 'yol_en': 55, 'agiz_en': 91} 
+   667x375 taban_yol: ihlal 0.0 G10 0 G10>-8,10
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: ihlal {'kayma': 0.01, 'dolu': 0.57, 'kale_kay': [-0.8, -0.2], 'yol_en': 52, 'agiz_en': 91} 
+   844x390 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1050x450 agiz: ihlal {'kayma': 0.14, 'dolu': 0.58, 'kale_kay': [11.9, 3.7], 'yol_en': 53, 'agiz_en': 91} 
+   1050x450 kule_hud: ihlal 0.005 G7 HUD %1
+   1050x450 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1194x834 agiz: ihlal {'kayma': 0.0, 'dolu': 0.32, 'kale_kay': [-0.3, -0.1], 'yol_en': 29, 'agiz_en': 91} 
+   1194x834 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+h15t: cikis 1 ihlal=['agiz', 'kahraman_yeri', 'kule_hud', 'ortme'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: ihlal {'kayma': 0.24, 'dolu': 0.87, 'kale_kay': [-19.6, -6.1], 'yol_en': 99, 'agiz_en': 85} 
+   667x375 ortme: ihlal 0.105 G8 %10
+   667x375 kahraman_yeri: ihlal 1 govde kalede %2
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: ihlal {'kayma': 0.24, 'dolu': 0.75, 'kale_kay': [-19.8, -6.1], 'yol_en': 91, 'agiz_en': 85} 
+   844x390 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1050x450 agiz: olculemez {'kayma': 0.13, 'dolu': 0.92, 'kale_kay': [10.3, 3.2], 'yol_en': 109, 'agiz_en': 85} sinirda (olcum belirsizligi +-0.06)
+   1050x450 kule_hud: ihlal 0.034 G1 HUD %3
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %1
+   1050x450 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1194x834 agiz: olculemez {'kayma': 0.0, 'dolu': 0.83, 'kale_kay': [0.1, 0.0], 'yol_en': 124, 'agiz_en': 85} sinirda (olcum belirsizligi +-0.05)
+   1194x834 ortme: ihlal 0.102 G8 %10
+   1194x834 KOSU HATASI oyun hatasi: HATA #3: Cannot read properties of undefined (reading 'resize')
+h16t: cikis 1 ihlal=['kule_hud', 'ortme'] olculemez=['agiz', "kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: olculemez {'kayma': 0.14, 'dolu': 1.0, 'kale_kay': [-12.5, -3.9], 'yol_en': 132, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.09)
+   667x375 ortme: ihlal 0.14 G4 %13 G4 %14 G6 %12
+   667x375 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [-10.3, -3.2], 'yol_en': 135, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.07)
+   844x390 ortme: ihlal 0.134 G4 %11 G4 %12 G6 %11 G6 %13
+   844x390 kule_hud: ihlal 0.59 G12 HUD %59
+   1050x450 ortme: ihlal 0.135 G4 %11 G4 %13 G6 %13
+   1050x450 kule_hud: ihlal 0.782 G10 HUD %29 G12 HUD %78
+   1194x834 ortme: ihlal 0.14 G4 %13 G4 %14 G6 %13 G6 %14
+   1194x834 kule_hud: ihlal 0.121 G12 HUD %12
+   1194x834 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+h09d: cikis 1 ihlal=['agiz', 'kahraman', 'kahraman_yeri', 'ortme', 'taban_yol', 'yuva_kadraj'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: olculemez {'kayma': 0.11, 'dolu': 0.79, 'kale_kay': [-8.9, -2.8], 'yol_en': 71, 'agiz_en': 84} sinirda (olcum belirsizligi +-0.08)
+   667x375 ortme: ihlal 0.18 G1 %11 G5 %18 G6 %18
+   667x375 kahraman: ihlal 1 kule altinda %13
+   667x375 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+   844x390 taban_yol: ihlal 0.0 G2 0 G3 0 G8 0 G9 0 G10 7 G2>-0,-13 G3>3,13 G8>-10,9 G9>-4,-12 G10>1,6
+   844x390 ortme: ihlal 0.176 G1 %14 G5 %18 G6 %17
+   844x390 yuva_kadraj: ihlal 1 G9 ekran kenarinda
+   844x390 kahraman: ihlal 1 kule altinda %10
+   844x390 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+   1050x450 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [-9.8, -3.0], 'yol_en': 165, 'agiz_en': 89} sinirda (olcum belirsizligi +-0.05)
+   1050x450 ortme: ihlal 0.187 G1 %16 G5 %19 G6 %18
+   1050x450 kahraman: ihlal 1 kule altinda %14
+   1050x450 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+   1194x834 agiz: ihlal {'kayma': 0.1, 'dolu': 0.68, 'kale_kay': [-8.8, -2.7], 'yol_en': 64, 'agiz_en': 90} 
+   1194x834 ortme: ihlal 0.196 G1 %16 G5 %20 G6 %16
+   1194x834 kahraman_yeri: ihlal 1 halka kalede %1
+   1194x834 kahraman: ihlal 1 kule altinda %15
+   1194x834 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+h10d: cikis 1 ihlal=['agiz', 'kahraman_yeri', 'kule_hud', 'ortme', 'taban_yol'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: ihlal {'kayma': 0.2, 'dolu': 0.94, 'kale_kay': [-17.8, -5.5], 'yol_en': 121, 'agiz_en': 91} 
+   667x375 taban_yol: ihlal 0.0 G4 0 G12 8 G4>-13,-1 G12>-3,4
+   667x375 ortme: ihlal 0.214 G3 %16 G3 %21
+   667x375 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: olculemez {'kayma': 0.12, 'dolu': 0.9, 'kale_kay': [-10.3, -3.2], 'yol_en': 91, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.07)
+   844x390 taban_yol: ihlal 0.0 G4 0 G4>-6,12
+   844x390 ortme: ihlal 0.246 G3 %17 G3 %25
+   844x390 kahraman_yeri: ihlal 2 govde kalede %2; halka kalede %2
+   1050x450 agiz: olculemez {'kayma': 0.1, 'dolu': 0.88, 'kale_kay': [-8.9, -2.7], 'yol_en': 91, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.06)
+   1050x450 taban_yol: ihlal 0.0 G3 0 G4 0 G3>1,-13 G4>-9,9
+   1050x450 ortme: ihlal 0.243 G3 %18 G3 %24
+   1050x450 kule_hud: ihlal 0.195 G1 HUD %20
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %1
+   1050x450 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1194x834 taban_yol: ihlal 0.0 G4 0 G4>-13,1
+   1194x834 ortme: ihlal 0.225 G3 %18 G3 %23
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %2
+   1194x834 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+h11d: cikis 1 ihlal=['agiz', 'kule_hud', 'ortme', 'taban_yol'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 agiz: ihlal {'kayma': 0.37, 'dolu': 1.0, 'kale_kay': [-0.0, -12.8], 'yol_en': 84, 'agiz_en': 35} 
+   667x375 taban_yol: ihlal 0.0 G2 0 G4 10 G2>1,-13 G4>-0,-3
+   667x375 ortme: ihlal 0.232 G2 %10 G2 %22 G4 %14 G4 %23
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   844x390 taban_yol: ihlal 0.0 G2 0 G4 7 G9 3 G2>2,-13 G4>-1,-6 G9>6,-7
+   844x390 ortme: ihlal 0.227 G2 %11 G2 %20 G4 %15 G4 %23
+   844x390 KOSU HATASI oyun hatasi: HATA #2: Cannot read properties of undefined (reading 'resize')
+   1050x450 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1050x450 taban_yol: ihlal 0.0 G2 0 G9 3 G2>1,-13 G9>7,-8
+   1050x450 ortme: ihlal 0.206 G2 %13 G2 %20 G4 %16 G4 %21
+   1050x450 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1194x834 agiz: olculemez {'dolu': 1.0} yol kenari ayirt edilemiyor (agzin 3 kati boyunca kesintisiz)
+   1194x834 taban_yol: ihlal 0.0 G2 0 G3 10 G9 2 G2>1,-13 G3>-1,3 G9>7,-8
+   1194x834 ortme: ihlal 0.222 G2 %10 G2 %21 G4 %15 G4 %22
+   1194x834 kule_hud: ihlal 0.017 G6 HUD %2
+   1194x834 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+h12d: cikis 1 ihlal=['agiz', 'cubuk', 'dusman_boyada', 'figur', 'kahraman_yeri', 'taban_yol'] olculemez=["kosu: oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')"]
+   667x375 taban_yol: ihlal 5.5 G3 5 G7 5 G3>-4,-6 G7>-6,5
+   667x375 cubuk: ihlal 0.348 
+   667x375 figur: ihlal 1 yolun ustunde %29
+   667x375 kahraman_yeri: ihlal 3 govde kalede %10; cubuk kalede %38; govde yolda %46
+   667x375 dusman_boyada: ihlal 0.102 en uzun 264
+   667x375 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   844x390 agiz: ihlal {'kayma': 0.18, 'dolu': 0.86, 'kale_kay': [15.5, 4.8], 'yol_en': 100, 'agiz_en': 91} 
+   844x390 taban_yol: ihlal 0.0 G3 0 G7 6 G3>-9,-10 G7>-4,6
+   844x390 cubuk: ihlal 0.249 
+   844x390 figur: ihlal 1 yolun ustunde %29
+   844x390 kahraman_yeri: ihlal 3 govde kalede %7; cubuk kalede %32; govde yolda %46
+   844x390 dusman_boyada: ihlal 0.109 en uzun 264
+   844x390 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1050x450 agiz: olculemez {'kayma': 0.1, 'dolu': 1.0, 'kale_kay': [-9.1, -2.8], 'yol_en': 161, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.06)
+   1050x450 taban_yol: ihlal 3.5 G7 3 G7>-6,7
+   1050x450 cubuk: ihlal 0.373 
+   1050x450 figur: ihlal 1 yolun ustunde %31
+   1050x450 kahraman_yeri: ihlal 3 govde kalede %11; cubuk kalede %38; govde yolda %45
+   1050x450 dusman_boyada: ihlal 0.108 en uzun 264
+   1050x450 KOSU HATASI oyun hatasi: HATA #1: Cannot read properties of undefined (reading 'resize')
+   1194x834 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [-10.3, -3.2], 'yol_en': 167, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.05)
+   1194x834 taban_yol: ihlal 0.0 G3 0 G3>-10,-9
+   1194x834 cubuk: ihlal 0.372 
+   1194x834 figur: ihlal 1 yolun ustunde %34
+   1194x834 kahraman_yeri: ihlal 2 cubuk kalede %39; govde yolda %41
+   1194x834 dusman_boyada: ihlal 0.109 en uzun 272
