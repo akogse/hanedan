@@ -198,3 +198,9 @@
 ## 30 Ara 11:45 — sahne temizligi (kok neden)
 - Phaser sahne nesnesi savastan savasa yeniden kullaniliyor; onceki savastan alan tasiniyordu: `_ganE` (esya gucu ilk savasta donup kaliyordu, esya yukseltmek kulelere yansimiyordu), `heroHint` (yok edilmis ipucu), `duyuruMesgul/duyuruQ`. Cozum: `sahneIlk` + `sahneTemiz` (Battle, Hud). Sinama: `sahne_temiz`.
 - Harita kapisi "reading 'resize'" oyun hatasini yakaladi (h06t, h09t); iz artik raporda. Kizil Ay (199) zorluk olcumu calisir oldu.
+
+## 30 Ara 12:35 — sade ana ekran, Arena, savas oncesi (kullanici onayi: "Evet güzel gir" 11:27)
+- `kaynak/ana_ekran.js`: anaUst/anaAlt (Pazar, Ordu, Savasa Gir, Arena, Ittifak), kartSayfa, arenaAc/orduAc/krallikAc/pazarAc, brifingAc, takviyeAc. Eski ust/alt cubuk, sag sutun ve eski brifing silindi. Etkinlik pencereleri sekmesiz.
+- Kilitli yer hic gorunmez; haritada yalniz siradaki uc kilitli bolum gorunur. `harita_cag1` acik yesil yuvarlaklar cimenle duzeltildi (araclar/acik_duzelt.py).
+- Yukleme ekrani: ipucu solarken yukleme biterse hata kutusu cikiyordu (kapida h06t/h09t "resize"); `tweens.killAll`. Sinama `yukleme_tween`.
+- Kizil Ay (199): orta oyuncu 2/20, altin artirmak ise yaramiyor; can katsayisi inmeli.

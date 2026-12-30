@@ -9,7 +9,6 @@ Statik kontrollerin çoğu düzeltmenin kod imzasını arar: düzeltme kaybolurs
 |---|---|---|
 | `t_magaza_demo` | N148-3: mağaza paketinde demo etiketi / örnek fiyat | tarayıcı: dagitim ve Capacitor taklidiyle mağaza pencereleri |
 | `panel_zemini_var` | N166: modal pencere açılış hareketinin ortasında (alfa<1) çekilip panel zemini yok sanıldı | geçit her modal karede `MODAL_HAZIR` (üst kat alfası ≥0,99, tween yok) bekler; 12 sn sonra hâlâ değilse `zemin_yok` KIRMIZI. Neyi bozabilir: kalıcı animasyonlu modal öğesi (üst katta sonsuz tween) yanlış kırmızı verir; karşı ölçü: 12 sn zaman aşımı yalnız hareketi doğrular, zemin için `us()` içinde brf_zemin imzası da aranır. |
-| `t_tween_yetim_sayac` | N166: brifing kapanışındaki yetim tween temizliği `addCounter` açılış sayacını (hedefi düz nesne) öldürüyordu; `_aciliyor` takılı kalıp pencere yeniden sığdırması kapanıyordu | imza: temizlik yalnız `scene` alanı olup boş olan (yok edilmiş GameObject) hedefleri siler. Neyi bozabilir: gerçek yetim tween'ler yine silinmeli; karşı ölçü: geçit `panel_zemini_var` (`zemin_yok`) |
 | `sabit_fiyat_metni` | N171: Kızıl Ay mağaza kartı harness çizimi sabit '$19,99' yazıyordu (fiyat her zaman mağazadan yerel olmalı) | `kizilay_arayuz.py` ve oyun kaynağında `Satın Al · $/₺` sabit metni aranır. Neyi bozabilir: gerçek fiyat metnini sabit sanan yanlış kırmızı yok (yalnız bu kalıp); karşı ölçü: `t_magaza_demo` tarayıcı kontrolü yerel fiyatı mağazadan ister |
 | `arayuz_mandal` | N134: bileşen dışı serbest yazı (Plaka/Kurdele/Dugme/Kutu dışında add.text) | `kaynak/arayuz.js` dışındaki add.text sayısı `ARAYUZ_TAVAN`dan farklıysa (hedef 0) |
 | `dagitim_isareti` | N148-3: paket dağıtım diye işaretlenmiyor | `www_hazirla.js` statik |
@@ -67,7 +66,6 @@ Statik kontrollerin çoğu düzeltmenin kod imzasını arar: düzeltme kaybolurs
 | `vaka_tomari` | N77-2: yeni sayfa bildirimi kaba | kaynak/dosya üzerinde statik |
 | `kilit_acilis` | P6: kilit açılışı animasyonsuz | kaynak/dosya üzerinde statik |
 | `ad_alani_gorsel` | N128: ad ekranında görsel yazı alanı | kaynak/dosya üzerinde statik |
-| `kahraman_rozet_kilitli` | N70-B: katılmamış kahramanda seviye rozeti | kaynak/dosya üzerinde statik |
 | `kodla_cizilen_yedek` | N87: görsel yoksa dikdörtgen çizen yedek dallar | kaynak/dosya üzerinde statik |
 | `zorunlu_gorsel_denetimi` | N87: derle.py eksik görselde durmalı | kaynak/dosya üzerinde statik |
 | `giris_odulu_kart_boyu` | Giriş Ödülü: gün yazısı altın şeride sığmıyordu (kart 1.25 büyütüldü) | kaynak/dosya üzerinde statik |
@@ -89,6 +87,7 @@ Statik kontrollerin çoğu düzeltmenin kod imzasını arar: düzeltme kaybolurs
 | `derleme_guncel` | Birleştirmede index.html eski kalır: kaynaktaki düzeltme oyuna gitmez | kaynak/dosya üzerinde statik |
 | `eksik_dosya` | Koddaki görsel/ses yolu dosyasız (eksik doku, sessiz an) | kaynak/dosya üzerinde statik |
 | `paket_kullanilan` | Mağaza paketinde savaş haritasının dosyası eksik kalır | kaynak/dosya üzerinde statik |
+| `yukleme_tween` | Yükleme bitince ipucu animasyonu silinmiş levhaya dokunur, hata kutusu çıkar | kaynak/dosya üzerinde statik |
 | `sahne_temiz` | Yarım bırakılan savaştan yeni savaşa eski ipucu, duyuru sırası veya eski eşya gücü taşınır | kaynak/dosya üzerinde statik |
 | `ses_kahraman` | N106/N108: kahraman yetenek sesleri ve İngilizce replikler eksikti | kaynak/dosya üzerinde statik |
 | `ses_lisansli` | T29: ticari kaydı olmayan ses dosyası | kaynak/dosya üzerinde statik |
@@ -184,7 +183,6 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `test_uc_hata` | N53: test pageerror yanında oyunun HATA panelini de saymalı | statik (N131 kural kontrolü) |
 | `bagimsiz_goz_sarti` | N131/N132: kalibrasyonsuz ve bağımsız rapor olmadan "GEÇİT TEMİZ" yazılmış | statik (N131 kural kontrolü) |
 | `brf_tam_boy` | Brifing küçültülüyordu (0,92) | kaynak/dosya üzerinde statik |
-| `brf_komutan_ad_arasi` | Komutan adları bitişik | kaynak/dosya üzerinde statik |
 | `halka_menu_hud` | Kule menüsü HUD altında, düz bağlantı çizgisi | kaynak/dosya üzerinde statik |
 | `harita_disi_dikissiz` | Harita dışı karartmasında dikiş şeritleri; N177: tablo kamerasında aynalı/gradyan dolgu geri gelmemeli | kaynak/dosya üzerinde statik |
 | `duz_ara_zemin` (N183) | Savaş haritasında geçici düz kenar-renk ara zemini oyuncuya gider; karşı ölçü: tablo/alan verisinden setupCamera'nın aynasıyla 4 ekran sınıfında yan şerit hesabı (`harita_genislet.py --durum`); BEKLEYEN 'B bekleniyor'; `--dagitim` / `HK_DAGITIM=1` ve `www_hazirla.js` kapısı KIRMIZI; hesap oyun içi ölçümle (zoom_olcum.py) doğrulandı, 21:9 yalnız uyarı | kaynak/dosya üzerinde statik |
@@ -210,13 +208,10 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `yazilmis_rakip` | N140: oyuncu geçmişine bağlı düşman (ezeli/kin) geri gelmesin | birim testi |
 | `kd_sezon_adi` | N140: sezon kartı adı Sefer Sancağı | kaynak/dosya üzerinde statik |
 | `t2_zafer_cozunurluk` | Zafer figürü video çözünürlüğünün yarısında kesilmişti (bulanık) | kaynak/dosya üzerinde statik |
-| `t2_onerilen_portre` | ÖNERİLEN etiketli portre soluk kalıyordu | kaynak/dosya üzerinde statik |
 | `t2_canta_yuva` | Çanta yuvaları düz kod kutusuydu | kaynak/dosya üzerinde statik |
 | `t2_ondalik` | Atış süresi noktalı yazılıyordu; halka bilgisi ile kart farklı birimdeydi | kaynak/dosya üzerinde statik |
 | `t2_kule_adi` | Kule adı haritada çıplak ve iki kez yazılıyordu | kaynak/dosya üzerinde statik |
 | `t2_bilgi_onizleme` | Bilgi kartının altından dalga simgeleri sızıyordu | kaynak/dosya üzerinde statik |
-| `t2_sutun` | Günün Savaşı plakası sağ kenara dayanıyordu | kaynak/dosya üzerinde statik |
-| `t2_brifing` | Zorluk madalyonları ve dalga plakası sıkışık/okunmuyordu | kaynak/dosya üzerinde statik |
 | `t2_kahraman` | Çanta düğmesi çerçeveye biniyor, seçili olmayanlar kilitli gibi karanlıktı | kaynak/dosya üzerinde statik |
 | `t2_kartlar` | Etkinlik/mağaza kartları düz kod dikdörtgeniydi | kaynak/dosya üzerinde statik |
 | `t2_emanet_plaka` | Kilitli emanet kartının alt plakası boştu | kaynak/dosya üzerinde statik |
@@ -225,13 +220,10 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `t2_kitap` | Kitap ekranının yanlarında yarım harita görünüyordu | kaynak/dosya üzerinde statik |
 | `t2_dalga_sayac` | Dalga sayacı plakasızdı | kaynak/dosya üzerinde statik |
 | `t2_anahtar_artik` | Aç/kapa anahtarının yanında kesim artığı (eski KTX2 geri dönmesin) | kaynak/dosya üzerinde statik |
-| `t2_sutun_nabiz` | Sağ sütun nabzı alt çubuğa biniyordu | kaynak/dosya üzerinde statik |
 | `t2_sutun_nabiz_eski` | Sağ sütun nabzı mutlak ölçekle büyüyor | kaynak/dosya üzerinde statik |
 | `t2_bulut_dikisi` | Kenar bulut şeridinde dikdörtgen yamalar (dikiş) | kaynak/dosya üzerinde statik |
 | `t2_dalga_dugmesi` | Geri sayımlı dalga düğmesi ekrandan taşıyordu, birim "Sn" | kaynak/dosya üzerinde statik |
 | `t2_konusma_oku` | Konuşma devam oku çerçevenin iç kenarına biniyordu | kaynak/dosya üzerinde statik |
-| `t2_baslik_tac` | Madalyon taçları brifing başlığına biniyordu | kaynak/dosya üzerinde statik |
-| `t2_elmas_boslugu` | Elmas sayısı Takviyeler plakasına yapışıktı | kaynak/dosya üzerinde statik |
 | `t2_yildiz_yuva` | Kazanılan yıldız boş yuvadan ayırt edilmiyordu | kaynak/dosya üzerinde statik |
 | `t2_soluk_yazi` | Boş rün yuvası ve kademe yazısı soluktu | kaynak/dosya üzerinde statik |
 | `t2_ayricalik_karti` | Ayrıcalık kartında başlık ve görsel çerçeve pervazına biniyordu | kaynak/dosya üzerinde statik |
@@ -261,8 +253,6 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `t3_canta_muhur` | Çantada "yeni" mührü boş kırmızı daireydi | kaynak/dosya üzerinde statik |
 | `t3_guc_ayrac` | Seçili unvan plakası üstündeki ayıracı kesiyordu | kaynak/dosya üzerinde statik |
 | `t3_run_sec_bilgi` | Rün seçiminde rakamın anlamı ve etki yazmıyordu | kaynak/dosya üzerinde statik |
-| `t3_brifing_soz` | Komutan sözünde "·" satır başında kalıyor, italik tırnak kesiliyordu | kaynak/dosya üzerinde statik |
-| `t3_onerilen_plaka` | "ÖNERİLEN" alttaki seçili kahraman adıyla karışıyordu | kaynak/dosya üzerinde statik |
 | `t3_kus_lekesi` | Haritadaki kuş sürüsü mor haleli leke gibi duruyordu | kaynak/dosya üzerinde statik |
 | `t3_demirci_unvan` | Thorgar kartında öteki kahramanlar gibi "ustası" yoktu | kaynak/dosya üzerinde statik |
 | `sahte_profil_yasagi` | N144: gerçek oyuncu gibi görünen sahte sıralama / lig / ittifak kaydı | kaynak/dosya üzerinde statik |

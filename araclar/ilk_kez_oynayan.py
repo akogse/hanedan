@@ -63,9 +63,9 @@ def harita(pg):
     # dar ekranda (genislik/yukseklik < 2) seridin siginmadigi yer olabilir: orada yalniz madalyon (62 birim) olculur
     if pg.evaluate("innerWidth/innerHeight<2"): kes = pg.evaluate(f"()=>{{const s={M}; const r=[]; for(const [id,n] of s.nodes){{ if(id>32||!n.visible||n.alpha<0.05) continue; const x=n.x*s.world.scaleX+s.world.x, hw=50*(n.taban||1)*s.world.scaleX; if(x-hw<-1&&x+hw>1) r.push(id)}} return r}}")
     if kes: out.append(f'sol kenarda kesik düğmeler: {kes}')
-    # sağ sütunun son levhası alt düğmelere binmemeli
-    tas = pg.evaluate(f"()=>{{const s={M}; const c=s.children.list.find(o=>o.type==='Container'&&s.sonsuzDugme&&o.x===s.sonsuzDugme.x&&o.y===s.sonsuzDugme.y); if(!c) return 0; const alt=Math.max(...c.list.filter(o=>o.visible&&o.getBounds&&o.type!=='Zone'&&o.blendMode!==1).map(o=>o.getBounds().bottom)); return Math.round(alt-(s.altDugme[0].y-s.altDugme[0].h/2))}}")
-    if tas > 0: out.append(f'sağ sütun alt düğmeye {tas} birim biniyor')
+    # alttaki beş yer birbirine değmez, sıradaki bölümün madalyonu hiçbirinin altında kalmaz
+    tas = pg.evaluate(f"()=>{{const s={M}, y=Object.entries(s.anaYer), r=[]; for(let i=0;i<y.length;i++)for(let k=i+1;k<y.length;k++)if(Math.abs(y[i][1].x-y[k][1].x)<(y[i][1].w+y[k][1].w)/2-24)r.push(y[i][0]+'-'+y[k][0]); const n=s.nodes.get(s.siradaki); if(n){{const nx=n.x*s.world.scaleX+s.world.x, ny=n.y*s.world.scaleY+s.world.y; for(const [k,q] of y)if(Math.abs(nx-q.x)<q.w/2+40&&Math.abs(ny-q.y)<q.h/2+40)r.push('bölüm '+s.siradaki+' / '+k)}} return r}}")
+    if tas: out.append(f'alt yerler çakışıyor: {tas}')
     # (g) sıradaki bölüm nabız atar: iki örnekte madalyon ölçeği farklı
     ol = f"()=>{{const s={M}; const n=s.nodes.get(s.siradaki); if(!n) return -1; const im=n.list.find(o=>o.texture&&/^stage_madalyonu/.test(o.texture.key)); return im?im.scaleX:-2}}"
     # yavas makinede (bulut, saniyede 1 kareden az) nabiz da yavas ilerler: sabit 0,9 sn yerine en cok 25 sn orneklenir
