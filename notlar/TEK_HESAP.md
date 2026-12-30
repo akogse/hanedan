@@ -190,3 +190,4 @@
 - Uçan sayılar hazır rakam dizgisinden (yeni doku yok): savaş içi yükleme 200 -> 24. Normal vuruş sayısı kaldırıldı, altın toplanır.
 - YUK: telefon yetişmezse süs katmanları kalkar, sonra 30 kareye sabitlenir. Sol üst köşeye 4 dokunuş: takılma nedenleri.
 - Üst kartlar (düşman, başarım, ders) sıraya girer, üst üste binmez.
+- 30 Ara 06:30: harita yolu noktaları ve 3. çağ karartısı dokuya basıldı (kare başına köşe 54 bin -> birkaç yüz); harita/savaş videoları 1280/24 kareye indi; savaşta arka plan yüklemesi tek tek; kombo adı savaşta bir kez yazılır.

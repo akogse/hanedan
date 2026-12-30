@@ -12596,6 +12596,17 @@ class Ark extends Phaser.Scene {
       };
     (this.load.on("progress", (v) => (ARKA.oran = v)), this.load.on("filecomplete", bak), bak());
   }
+  // savaş oynanırken kalan görsel ve sesler tek tek iner: sekizi birden açılınca ilk bölümde kareler yutuluyordu
+  hizAyari() {
+    let savas = this.scene.isActive("Battle") && (this.scene.get("Battle")?.waves?.index ?? -1) >= 0;
+    if (savas === this.savasta || !ARKA.harita) return;
+    this.savasta = savas;
+    this.load.maxParallelDownloads = savas ? 1 : ARKA.hazir ? 4 : 8;
+  }
+  init() {
+    this.savasta = !1;
+    this.game.events.off("poststep", this.hizAyari, this).on("poststep", this.hizAyari, this);
+  }
   create() {
     // inemeyen kaldıysa (ağ koptu) aralıklı yeniden dener; kalıcı olarak bulunamayan dosya oyunu sonsuza dek bekletmez
     let kalan = this.eksik.filter(([k]) => !this.textures.exists(k));
@@ -18119,6 +18130,22 @@ function xa(e, t, s, a = 1) {
   }
   return f;
 }
+// harita yolunun noktaları bir kez dokuya basılır: her karede 170 noktanın daireleri yeniden hesaplanıyordu (haritadaki ısınmanın bir payı)
+var YOL_NOKTA = {
+  gecti: [[0, 0.3, 1.5, 2.5, 6.5], [5913896, 0.8, 0, 0, 6.5], [10854492, 0.75, 0, 0, 5]],
+  acik: [[0, 0.4, 2, 3.5, 10], [5913896, 1, 0, 0, 10], [9071402, 1, 0, 0, 8]],
+  kilit: [[0, 0.35, 1.5, 2.5, 7.5], [3815994, 0.85, 0, 0, 7], [6052956, 0.6, -1, -1.5, 3]],
+};
+function yolNokta(sc, tur) {
+  let k = "yol_nokta_" + tur;
+  if (!sc.textures.exists(k)) {
+    let d = sc.textures.createCanvas(k, 64, 64),
+      c = d.context;
+    for (let [r, a, x, y, R] of YOL_NOKTA[tur]) ((c.fillStyle = `rgba(${r >> 16},${(r >> 8) & 255},${r & 255},${a})`), c.beginPath(), c.arc(32 + x * 2, 32 + y * 2, R * 2, 0, Math.PI * 2), c.fill());
+    d.refresh();
+  }
+  return k;
+}
 class _s extends Phaser.Scene {
   modal = [];
   world;
@@ -18788,10 +18815,15 @@ class _s extends Phaser.Scene {
     if (this.dunyaGenis) (kz.fillGradientStyle(527380, 527380, 527380, 527380, 0, 0.75, 0, 0.75), kz.fillRect(ys + 160, -400, 460, DH + 800), e.add(kz));
     else (kz.fillGradientStyle(527380, 527380, 527380, 527380, 0, 0.97, 0, 0.97), kz.fillRect(ys - 260, 0, 270, DH), kz.fillStyle(527380, 0.97), kz.fillRect(ys + 9, 0, 340, DH), e.add(kz));
     // 3. çağ: kararmış topraklar kilit mührüyle durur; dokununca ilerleme şartı söylenir ("yakında" denmez)
-    let r = this.add.container(ys - 150, 215),
-      gl = this.add.graphics();
-    for (let k = 0; k < 32; k++) (gl.fillStyle(527380, 0.022), gl.fillCircle(ys - 150, 235, 290 - k * 8));
-    e.add(gl);
+    let r = this.add.container(ys - 150, 215);
+    // yumuşak karartı bir kez dokuya basılır (32 iç içe daire her karede yeniden çiziliyordu)
+    if (!this.textures.exists("cag3_karanlik")) {
+      let d = this.textures.createCanvas("cag3_karanlik", 290, 290);
+      d.context.fillStyle = "rgba(8,12,20,0.022)";
+      for (let k = 0; k < 32; k++) (d.context.beginPath(), d.context.arc(145, 145, (290 - k * 8) / 2, 0, Math.PI * 2), d.context.fill());
+      d.refresh();
+    }
+    e.add(this.add.image(ys - 150, 235, "cag3_karanlik").setDisplaySize(580, 580));
     e.add(r);
     // 32. bölümü bitiren oyuncuda kilit yerine buzun altındaki kapı durur (28 Ara); dokununca kapanış sahnesi yeniden oynar
     let bitti3 = (P().bestStars[32] ?? 0) > 0 && M("cag3_kapi") && M("brf_kahraman_yuva_secili");
@@ -18950,9 +18982,8 @@ class _s extends Phaser.Scene {
       sira = [...this.nodes.entries()].filter(([id]) => id <= 32).sort((a, b) => a[0] - b[0]);
     if (sira.length < 2) return;
     let ilk = Math.min(...sira.map(([, n]) => W.getIndex(n))),
-      g = this.add.graphics(),
-      akis = [];
-    W.addAt(g, ilk);
+      akis = [],
+      nokta = (tur, q) => W.addAt(this.add.image(q.x, q.y, yolNokta(this, tur)).setScale(0.5), ilk);
     for (let k = 0; k < sira.length - 1; k++) {
       let [aId, A] = sira[k],
         [bId, B] = sira[k + 1],
@@ -18964,12 +18995,12 @@ class _s extends Phaser.Scene {
       nk.forEach((q, i) => {
         if (bGecti) {
           // N153-g: geçilen yolun noktaları sakin (küçük, sönük); göz sıradaki bölüme akan parlak noktalara gider
-          (g.fillStyle(0, 0.3), g.fillCircle(q.x + 1.5, q.y + 2.5, 6.5), g.fillStyle(5913896, 0.8), g.fillCircle(q.x, q.y, 6.5), g.fillStyle(10854492, 0.75), g.fillCircle(q.x, q.y, 5));
+          nokta("gecti", q);
         } else if (bAcik) {
-          (g.fillStyle(0, 0.4), g.fillCircle(q.x + 2, q.y + 3.5, 10), g.fillStyle(5913896, 1), g.fillCircle(q.x, q.y, 10), g.fillStyle(9071402, 1), g.fillCircle(q.x, q.y, 8));
+          nokta("acik", q);
           let ip = this.add.image(q.x, q.y, "parcacik").setTint(16766080).setBlendMode(Phaser.BlendModes.ADD).setScale(3).setAlpha(0);
           (W.addAt(ip, ilk + 1), akis.push({ ip, f: i / nk.length }));
-        } else (g.fillStyle(0, 0.35), g.fillCircle(q.x + 1.5, q.y + 2.5, 7.5), g.fillStyle(3815994, 0.85), g.fillCircle(q.x, q.y, 7), g.fillStyle(6052956, 0.6), g.fillCircle(q.x - 1, q.y - 1.5, 3));
+        } else nokta("kilit", q);
       });
     }
     // sıradaki bölüme akan ışık: noktalar sırayla yanıp söner (yol oraya gidiyor hissi)
@@ -25322,7 +25353,8 @@ class Ps {
       let rc = this.s.add.container(e, t - 150).setDepth(5200),
         ri = this.s.add.image(0, 0, rk).setDisplaySize(96, 96),
         rt = this.s.add.text(0, 58, G(m("combo." + s)), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: ci[s], stroke: "#120c06", strokeThickness: 6 }).setOrigin(0.5).setLetterSpacing(2);
-      (rc.add([ri, rt]), rc.setScale(0.3).setAlpha(0));
+      // adı savaşta yalnız ilk seferinde yazılır, sonra rozet yeter
+      ((this.komboGor ??= {})[s] ? rt.destroy() : ((this.komboGor[s] = 1), rc.add(rt)), rc.addAt(ri, 0), rc.setScale(0.3).setAlpha(0));
       (this.s.tweens.add({ targets: rc, scale: 1, alpha: 1, duration: 220, ease: "Back.Out" }),
         this.s.tweens.add({ targets: rc, y: rc.y - 40, alpha: 0, delay: 800, duration: 420, ease: "Cubic.In", onComplete: () => rc.destroy() }));
     }
@@ -30086,7 +30118,7 @@ class Os extends Phaser.Scene {
   duyuruSur() {
     if (this.duyuruMesgul || !this.duyuruQ?.length) return;
     // ders kutusu açıkken kart gelmez: aynı anda tek söz
-    if (this.modalOpen || this.tut?.box?.active) return void this.time.delayedCall(300, () => this.duyuruSur());
+    if (this.modalOpen || this.tut?.box?.active || this.ustDolu()) return void this.time.delayedCall(300, () => this.duyuruSur());
     let [e, t] = this.duyuruQ.shift();
     ((this.duyuruMesgul = !0), e(), this.time.delayedCall(t, () => ((this.duyuruMesgul = !1), this.duyuruSur())));
   }
