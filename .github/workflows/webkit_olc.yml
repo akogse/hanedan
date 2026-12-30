@@ -1,5 +1,5 @@
 name: webkit_olc
-# iPhone'un motoruyla (WebKit + Metal) dokunus takilmasi olcumu. Gizli anahtar kullanilmaz.
+# iPhone'un motoruyla (WebKit) dokunus takilmasi olcumu: eski ve yeni surum yan yana. Gizli anahtar kullanilmaz.
 on:
   push:
     branches: [webkit-olc]
@@ -7,19 +7,25 @@ jobs:
   olc:
     strategy:
       fail-fast: false
-      matrix: { m: [macos-14, macos-26, macos-latest] }
+      matrix:
+        m: [ubuntu-latest, macos-latest]
+        s: [b20fc9c08c108133ae3599906767375d36a6d474, yeni]
     runs-on: ${{ matrix.m }}
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        if: matrix.s != 'yeni'
+        with: { ref: "${{ matrix.s }}", path: eski }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q playwright && python -m playwright install webkit
+      - run: pip install -q playwright && python -m playwright install --with-deps webkit
       - run: |
-          python3 kaynak/derle.py > /dev/null 2>&1 || true
-          python3 -m http.server 8904 > /dev/null 2>&1 &
-          sleep 3
-          python -u araclar/webkit_olc.py http://127.0.0.1:8904/index.html
+          D=.; [ -d eski ] && D=eski
+          (cd $D && python3 kaynak/derle.py > /dev/null 2>&1 || true; python3 -m http.server 8904 > /dev/null 2>&1) &
+          sleep 6
+          X=""; [ "$RUNNER_OS" = Linux ] && X="xvfb-run -a"
+          $X python -u araclar/webkit_olc.py http://127.0.0.1:8904/index.html
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "webkit-${{ matrix.m }}", path: "webkit*.png" }
+        with: { name: "webkit-${{ matrix.m }}-${{ matrix.s }}", path: "webkit*.png" }

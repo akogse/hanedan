@@ -4804,6 +4804,7 @@ function plakaOturt(t, sol, orta, W, ornek = "88", xk = PLAKA_YUVA.x, enk = PLAK
   let ham = t.text,
     g = [t.style.shadowOffsetX, t.style.shadowOffsetY, t.style.shadowColor, t.style.shadowBlur, t.style.shadowStroke, t.style.shadowFill];
   (t.setShadow(0, 0, "#000", 0, !1, !1), t.setText(ornek));
+  t.cizSimdi();
   let cv = t.canvas,
     v = t.context.getImageData(0, 0, cv.width, cv.height).data,
     y0 = cv.height,
@@ -8337,10 +8338,47 @@ const RAKAM = {"0": [4, 4, 149, 176, 0.8278, 0.9778, 0.0078], "1": [157, 4, 110,
   RAKAM_ARA = 0.03; // rakamlar arası pay (yazı boyu oranı)
 var rakamImg = null,
   rakamRenkli = {};
+// 30 Ara: iPhone'da dokununca ~1 sn donma. Harf resmi HTML görseli (ya da ekran kartında duran tuval) olarak kaldıkça telefon her harf
+// kesiminde resmin tamamını yeniden açıp taşıyordu. Kaynaklar bir kez işlemci belleğindeki tuvale alınır, kesilen harf saklanır.
+function islemciTuvali(w, h, im) {
+  let cv = document.createElement("canvas");
+  ((cv.width = w), (cv.height = h));
+  let x = cv.getContext("2d", { willReadFrequently: !0 });
+  im && x.drawImage(im, 0, 0);
+  return [cv, x];
+}
+var GLIF = new Map(),
+  glifNo = 0;
+// im'den m karesini (x, y)'ye gw×gh boyda çizer; r > 0 ise sekiz yöne kaydırılmış kenar. Sonuç ekran çözünürlüğünde hazır saklanır
+function glifCiz(ctx, im, m, x, y, gw, gh, r) {
+  let t = ctx.getTransform(),
+    s = t.a || 1,
+    X = x * s + t.e,
+    Y = y * s + t.f,
+    W = gw * s,
+    H = gh * s,
+    R = r * s,
+    ix = Math.floor(X),
+    iy = Math.floor(Y),
+    fx = Math.round((X - ix) * 4) / 4,
+    fy = Math.round((Y - iy) * 4) / 4,
+    pay = Math.ceil(R) + 1,
+    k = (im._no ??= ++glifNo) + "|" + m[0] + "|" + m[1] + "|" + W.toFixed(1) + "|" + H.toFixed(1) + "|" + R.toFixed(1) + "|" + fx + "|" + fy,
+    g = GLIF.get(k);
+  if (!g) {
+    let [cv, c] = islemciTuvali(Math.ceil(W) + 2 * pay + 1, Math.ceil(H) + 2 * pay + 1);
+    c.imageSmoothingQuality = "high";
+    if (R > 0) for (let a = 0; a < 8; a++) c.drawImage(im, m[0], m[1], m[2], m[3], pay + fx + Math.cos((a * Math.PI) / 4) * R, pay + fy + Math.sin((a * Math.PI) / 4) * R, W, H);
+    else c.drawImage(im, m[0], m[1], m[2], m[3], pay + fx, pay + fy, W, H);
+    GLIF.size > 1600 && GLIF.clear();
+    GLIF.set(k, (g = cv));
+  }
+  ctx.drawImage(g, (ix - pay - t.e) / s, (iy - pay - t.f) / s, g.width / s, g.height / s);
+}
 function rakamYukle() {
   return new Promise((ok) => {
     let im = new Image();
-    im.onload = () => ((rakamImg = im), ok());
+    im.onload = () => ((rakamImg = islemciTuvali(im.width, im.height, im)[0]), ok());
     im.onerror = () => ok();
     im.src = "assets/rakamlar_altin.webp";
   });
@@ -8359,11 +8397,10 @@ function harfYukle() {
   return new Promise((ok) => {
     let im = new Image();
     im.onload = () => {
-      harfImg = im;
-      harfSil = document.createElement("canvas");
-      ((harfSil.width = im.width), (harfSil.height = im.height));
-      let x = harfSil.getContext("2d");
-      (x.drawImage(im, 0, 0), (x.globalCompositeOperation = "source-in"), (x.fillStyle = HARF_KENAR), x.fillRect(0, 0, im.width, im.height));
+      harfImg = islemciTuvali(im.width, im.height, im)[0];
+      let x;
+      [harfSil, x] = islemciTuvali(im.width, im.height, harfImg);
+      ((x.globalCompositeOperation = "source-in"), (x.fillStyle = HARF_KENAR), x.fillRect(0, 0, im.width, im.height));
       ok();
     };
     im.onerror = () => ok();
@@ -8442,10 +8479,7 @@ function rakamKaynak(renk) {
   if (sat < 0.28 || (h >= 20 && h <= 66) || l < 0.3) return rakamImg;
   let k = renk.toLowerCase();
   if (rakamRenkli[k]) return rakamRenkli[k];
-  let cv = document.createElement("canvas");
-  ((cv.width = rakamImg.width), (cv.height = rakamImg.height));
-  let x = cv.getContext("2d");
-  x.drawImage(rakamImg, 0, 0);
+  let [cv, x] = islemciTuvali(rakamImg.width, rakamImg.height, rakamImg);
   // renk kipi: altının ışık-gölge (parlaklık) değerleri korunur, ton ve doygunluk anlam rengine geçer
   x.globalCompositeOperation = "color";
   ((x.fillStyle = renk), x.fillRect(0, 0, cv.width, cv.height));
@@ -8503,10 +8537,8 @@ var RAKAM_KONTUR = !0,
 function rakamSiluet(renk) {
   if (!rakamImg || typeof renk !== "string") return null;
   if (rakamSil[renk]) return rakamSil[renk];
-  let cv = document.createElement("canvas");
-  ((cv.width = rakamImg.width), (cv.height = rakamImg.height));
-  let x = cv.getContext("2d");
-  (x.drawImage(rakamImg, 0, 0), (x.globalCompositeOperation = "source-in"), (x.fillStyle = renk), x.fillRect(0, 0, cv.width, cv.height));
+  let [cv, x] = islemciTuvali(rakamImg.width, rakamImg.height, rakamImg);
+  ((x.globalCompositeOperation = "source-in"), (x.fillStyle = renk), x.fillRect(0, 0, cv.width, cv.height));
   return (rakamSil[renk] = cv);
 }
 var OLCU_YAZI = /^\|M.{1,3}qgy$/; // gömülü Phaser dosyasında É bozuk kodlu
@@ -8528,6 +8560,7 @@ function rakamTuval(ctx, yaziNesnesi) {
     return { width: w };
   };
   let ciz = (str, x, y, kontur) => {
+    if (ctx._yalnizOlcu) return; // yazı ayarlanırken yalnız ölçülür; çizim ekrana çıkacağı karede bir kez yapılır
     // uzun metinde özel adlar vurgu renginde (Text.vurgula)
     if (!kontur && ctx._vurgu && !harfSatiri(ctx, str)) {
       let { re, renk } = ctx._vurgu,
@@ -8550,8 +8583,7 @@ function rakamTuval(ctx, yaziNesnesi) {
         let gx = x + g.x,
           gy = y + g.alt - g.gh,
           im = kontur ? (g.h ? harfSil : rs) : g.h ? harfImg : rakamImg;
-        if (kontur) for (let a = 0; a < 8; a++) ctx.drawImage(im, g.m[0], g.m[1], g.m[2], g.m[3], gx + Math.cos((a * Math.PI) / 4) * r, gy + Math.sin((a * Math.PI) / 4) * r, g.gw, g.gh);
-        else ctx.drawImage(im, g.m[0], g.m[1], g.m[2], g.m[3], gx, gy, g.gw, g.gh);
+        glifCiz(ctx, im, g.m, gx, gy, g.gw, g.gh, kontur ? r : 0);
       }
       return;
     }
@@ -8570,9 +8602,9 @@ function rakamTuval(ctx, yaziNesnesi) {
           r = Math.max(1, ctx.lineWidth * 0.32),
           gx = cx + (o.adv - o.gw) / 2,
           gy = y + o.alt * o.hD - o.gh;
-        if (sil) for (let a = 0; a < 8; a++) ctx.drawImage(sil, o.m[0], o.m[1], o.m[2], o.m[3], gx + Math.cos((a * Math.PI) / 4) * r, gy + Math.sin((a * Math.PI) / 4) * r, o.gw, o.gh);
+        if (sil) glifCiz(ctx, sil, o.m, gx, gy, o.gw, o.gh, r);
       }
-      if (!kontur && kay) ctx.drawImage(kay, o.m[0], o.m[1], o.m[2], o.m[3], cx + (o.adv - o.gw) / 2, y + o.alt * o.hD - o.gh, o.gw, o.gh);
+      if (!kontur && kay) glifCiz(ctx, kay, o.m, cx + (o.adv - o.gw) / 2, y + o.alt * o.hD - o.gh, o.gw, o.gh, 0);
       cx += o.adv;
     }
   };
@@ -8625,16 +8657,30 @@ function cumleMi(v) {
     let r = this.renderer;
     if (!r?.gl) return cizim.call(this);
     this.renderer = null;
+    let c = this.context;
+    c && (c._yalnizOlcu = !0);
+    try {
+      cizim.call(this);
+    } finally {
+      ((this.renderer = r), c && (c._yalnizOlcu = !1));
+    }
+    this.__yukle = !0;
+    return this;
+  };
+  // tuvalin içeriği hemen gerekiyorsa (piksel ölçümü, kopya)
+  T0.cizSimdi = function () {
+    let r = this.renderer;
+    if (!this.canvas || !this.scene || !this.frame?.source) return this;
+    this.renderer = null;
     try {
       cizim.call(this);
     } finally {
       this.renderer = r;
     }
-    this.__yukle = !0;
     return this;
   };
   T0.renderWebGL = function (r, e, k, p) {
-    if (e.__yukle && e.frame?.source) ((e.__yukle = !1), (e.frame.source.glTexture = r.canvasToTexture(e.canvas, e.frame.source.glTexture, !0)));
+    if (e.__yukle && e.frame?.source) ((e.__yukle = !1), e.cizSimdi(), (e.frame.source.glTexture = r.canvasToTexture(e.canvas, e.frame.source.glTexture, !0)));
     return rw.call(this, r, e, k, p);
   };
   T0.setText = function (v) {
@@ -8795,11 +8841,12 @@ function donguBekcisi(oyun) {
       if (kurulu || document.hidden) return;
       kurulu = !0;
       let f = oyun.loop.frame;
+      // 300 ms kısaydı: kısa bir takılmada döngüyü uyutup uyandırarak donmayı uzatıyordu; gerçekten uyuyan döngü 1,5 sn'de de aynıdır
       setTimeout(() => {
         kurulu = !1;
         if (document.hidden || oyun.loop.frame !== f) return;
         (oyun.events.emit("visible"), oyun.loop.sleep(), oyun.loop.wake(), oyun.events.emit("focus"));
-      }, 300);
+      }, 1500);
     };
   for (let o of ["visibilitychange", "pageshow", "focus", "touchstart", "pointerdown", "resume"]) window.addEventListener(o, bak, !0);
   document.addEventListener("resume", bak, !0);
@@ -12988,6 +13035,9 @@ function yukIzle(oyun) {
       is = an - bas;
       if (ara > 80 && ara < 8000 && !document.hidden) {
         let sk = oyun.scene.getScenes(!0).map((x) => x.sys.settings.key).find((x) => x !== "Hud" && x !== "Vinyet" && x !== "Arka") ?? "?";
+        let sc = oyun.scene.getScene(sk),
+          an2 = kareDokunus && an - kareDokunus < ara + 700 ? "dokunuş" : (sc?.sys?.time?.now ?? 0) - (sc?.sys?.time?.startTime ?? 0) < 4000 ? "açılış" : "akış";
+        sk += "·" + an2;
         (YUK.uzun.push(`${sk} ${Math.round(ara)} ms: ${YUK.mb > 0.5 ? `yükleme ${YUK.mb.toFixed(1)} MB ${YUK.ad}` : is > ara * 0.6 ? "hesap ve çizim" : "telefon"}`), YUK.uzun.length > 60 && YUK.uzun.shift());
       }
       ((son = an), (YUK.mb = 0));
@@ -19218,6 +19268,7 @@ class _s extends Phaser.Scene {
       {
         // rakamın çizilen piksellerinin sınırı (gölgesiz), yazı biriminde
         let olcu = () => {
+          k.cizSimdi();
           let cv = k.canvas,
             v = k.context.getImageData(0, 0, cv.width, cv.height).data,
             x0 = cv.width,
@@ -24196,7 +24247,7 @@ function sayiDizgi(sc, fx, boy, renk, kenar, kalin) {
       let iki = olc(c + c),
         tek = olc(c),
         cv = document.createElement("canvas");
-      ((cv.width = t.canvas.width), (cv.height = t.canvas.height), cv.getContext("2d").drawImage(t.canvas, 0, 0));
+      (t.cizSimdi(), (cv.width = t.canvas.width), (cv.height = t.canvas.height), cv.getContext("2d").drawImage(t.canvas, 0, 0));
       return { c, cv, w: t.width, h: t.height, adv: iki - tek };
     }),
     GEN = harf.reduce((a, h) => a + h.cv.width + 2, 2),
