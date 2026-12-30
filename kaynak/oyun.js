@@ -19979,17 +19979,23 @@ class _s extends Phaser.Scene {
     if (this._aciliyor) return;
     let par = this.modal.slice(1).filter((o) => o.getBounds && o.visible !== !1);
     if (!par.length) return;
+    // kırpılmış sahne görseli getBounds'ta kırpılmamış boyuyla sayılır: pencere kendi ölçüsünü verirse o geçerli
+    let kutuB = (o) => {
+      if (!o.olcu) return o.getBounds();
+      let [W, U, A] = o.olcu;
+      return new Phaser.Geom.Rectangle(o.x - (W / 2) * o.scaleX, o.y - U * o.scaleY, W * o.scaleX, (U + A) * o.scaleY);
+    };
     // tam ekran sahne (Taç Ağacı, vakayiname kitabı gibi) küçültülmez
     let tam = par.some((o) => {
       if (o.tamEkran) return !0;
-      let b = o.getBounds();
+      let b = kutuB(o);
       // N345: dar ekranda (T < 1920) ekrandan genis pencere 'tam ekran' sayilmaz, sigana dek kuculur
       return b.width >= T * 0.95 && b.height >= w * 0.9 && (T >= 1920 || b.width <= T * 1.02);
     });
     if (tam) return;
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     for (let o of par) {
-      let b = o.getBounds();
+      let b = kutuB(o);
       if (o.type !== "Container" && b.width >= T * 0.9 && b.height >= w * 0.9) continue;
       ((x0 = Math.min(x0, b.x)), (y0 = Math.min(y0, b.y)), (x1 = Math.max(x1, b.right)), (y1 = Math.max(y1, b.bottom)));
     }
@@ -20008,7 +20014,7 @@ class _s extends Phaser.Scene {
       hx = T / 2,
       hy = (UST + ALT) / 2;
     for (let o of par) {
-      let b = o.getBounds();
+      let b = kutuB(o);
       if (o.type !== "Container" && b.width >= T * 0.9 && b.height >= w * 0.9) continue;
       (o.setScale?.(o.scaleX * k, o.scaleY * k), o.setPosition?.(hx + (o.x - cx) * k, hy + (o.y - cy) * k));
     }

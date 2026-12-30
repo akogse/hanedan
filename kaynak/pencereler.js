@@ -66,7 +66,7 @@ function kahramanPenceresi(sc, h, sek = 0) {
       t = sc.add.container(T / 2, w / 2 + 10),
       i = he[h],
       pan = pe(sc, 0, 0, PW, PH, m(i.nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0]);
-    ((t.ustPay = 18), (t.ustGizle = !0));
+    ((t.ustPay = 18), (t.ustGizle = !0), (t.olcu = [PW + 40, PH / 2 + 104, PH / 2 + 24]));
     (t.add(pan), t.add(sc.add.zone(0, 0, PW, PH).setInteractive()));
     // kahraman salonda, ışığın altındaki kaidede durur
     let kh = sc.add.image(-452, 214, TAM).setOrigin(0.5, 1);
@@ -144,7 +144,7 @@ function kahramanPenceresi(sc, h, sek = 0) {
         c.add(anaYazi(sc, 0, 34, m("gel.dal." + d), 40, "#f4dc90", 0.5, KW - 70));
         c.add(anaYazi(sc, 0, 78, m("kp.dal." + d), 28, "#e9e1cc", 0.5, KW - 92));
         // üç basamak taşı ve ustalık yıldızı: dolu olan parlar
-        for (let s = 0; s < 4; s++) c.add(wt(sc.add.image((s - 1.5) * 58, 132, s === 3 ? (n > 3 ? "yetenek_usta_dolu" : "yetenek_usta_bos") : n > s ? "yetenek_tas_dolu" : "yetenek_tas_bos"), s === 3 ? 60 : 54));
+        for (let s = 0; s < 4; s++) c.add(wt(sc.add.image((s - 1.5) * 53, 132, s === 3 ? (n > 3 ? "yetenek_usta_dolu" : "yetenek_usta_bos") : n > s ? "yetenek_tas_dolu" : "yetenek_tas_bos"), s === 3 ? 56 : 50));
         c.add(
           F(sc, 0, 212, KW - 70, 82, n >= 4 ? m("kp.tamam") : m("kp.artir"), () => {
             if (n >= 4) return;
