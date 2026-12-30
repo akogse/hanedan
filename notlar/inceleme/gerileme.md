@@ -252,6 +252,9 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `t3_ayarlar_duzen` | Ayarlar düğme süsleri birbirine ve pencereye biniyordu | kaynak/dosya üzerinde statik |
 | `t3_etkinlik_dugme` | "Başla/Oyna" düğmeleri kart çerçevesine biniyordu | kaynak/dosya üzerinde statik |
 | `t3_canta_muhur` | Çantada "yeni" mührü boş kırmızı daireydi | kaynak/dosya üzerinde statik |
+| `kule_menu_tek_bekler` | Kuleye dokununca menü kendini sonsuz açıp donduruyordu | kaynak/dosya üzerinde statik |
+| `yazi_bir_kez` | Yazı her ayarda yeniden çizilip dokunuşta donduruyordu | kaynak/dosya üzerinde statik |
+| `gri_kopyasiz` | Kilitli simge grisi her karede ekranı kopyalatıyordu | kaynak/dosya üzerinde statik |
 | `t4_bos_halka` | Yetenek sekmesi ne işe yaradığı anlaşılmayan boş halkalarla doluydu | kaynak/dosya üzerinde statik |
 | `t3_run_sec_bilgi` | Rün seçiminde rakamın anlamı ve etki yazmıyordu | kaynak/dosya üzerinde statik |
 | `t3_kus_lekesi` | Haritadaki kuş sürüsü mor haleli leke gibi duruyordu | kaynak/dosya üzerinde statik |

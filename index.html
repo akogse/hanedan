@@ -17581,7 +17581,7 @@ function renkHat(o, kur) {
 }
 // dokunulmayan harita ve açılış ekranında 30, dokunuşta ve savaşta 60 kare
 var kareDokunus = 0,
-  YUK = { duzey: 0, uzun: [], mb: 0, ad: "" };
+  YUK = { duzey: 0, uzun: [], mb: 0, ad: "", sure: {} };
 // süs katmanları: ışık huzmesi, sis, ışık yüzeyi, hava tanecikleri, köşe karartması
 function yukHafiflet(b) {
   if (!YUK.duzey) return;
@@ -17589,8 +17589,27 @@ function yukHafiflet(b) {
   for (let o of b.children.list) if (sus.test(o.texture?.key ?? "") || (o.type === "ParticleEmitter" && /tanesi|yaprak|yagmur|ruh|isigi|bocegi/.test(o.texture?.key ?? ""))) o.setVisible(!1);
   b.scene.isActive("Vinyet") && b.scene.setVisible(!1, "Vinyet");
 }
+// bir işin süresini uzun karenin nedeni olarak ayırır (ses, yazı, dokunuş)
+function sureTut(ad, f) {
+  return function (...a) {
+    let t = performance.now();
+    try {
+      return f.apply(this, a);
+    } finally {
+      YUK.sure[ad] = (YUK.sure[ad] ?? 0) + performance.now() - t;
+    }
+  };
+}
 // uzun karenin nedeni: sol üst köşeye dört dokunuşla açılan ölçüm kutusunda görünür
 function yukIzle(oyun) {
+  oyun.input.updateInputPlugins = sureTut("dokunuş işi", oyun.input.updateInputPlugins);
+  oyun.sound.add = sureTut("ses", oyun.sound.add);
+  {
+    let P0 = Phaser.Sound.WebAudioSound?.prototype;
+    P0 && (P0.play = sureTut("ses", P0.play));
+    let T0 = Phaser.GameObjects.Text.prototype;
+    T0.cizSimdi = sureTut("yazı", T0.cizSimdi);
+  }
   let gl = oyun.renderer.gl,
     say = (ad, f) => {
       let o = gl[ad];
@@ -17616,9 +17635,10 @@ function yukIzle(oyun) {
         let sc = oyun.scene.getScene(sk),
           an2 = kareDokunus && an - kareDokunus < ara + 700 ? "dokunuş" : (sc?.sys?.time?.now ?? 0) - (sc?.sys?.time?.startTime ?? 0) < 4000 ? "açılış" : "akış";
         sk += "·" + an2;
-        (YUK.uzun.push(`${sk} ${Math.round(ara)} ms: ${YUK.mb > 0.5 ? `yükleme ${YUK.mb.toFixed(1)} MB ${YUK.ad}` : is > ara * 0.6 ? "hesap ve çizim" : "telefon"}`), YUK.uzun.length > 60 && YUK.uzun.shift());
+        let ned = Object.entries(YUK.sure).sort((x, y) => (x[0] === "dokunuş işi") - (y[0] === "dokunuş işi") || y[1] - x[1]).find((x) => x[1] > ara * 0.35);
+        (YUK.uzun.push(`${sk} ${Math.round(ara)} ms: ${YUK.mb > 0.5 ? `yükleme ${YUK.mb.toFixed(1)} MB ${YUK.ad}` : ned ? `${ned[0]} %${Math.round((ned[1] * 100) / ara)}` : is > ara * 0.6 ? "hesap ve çizim" : "telefon"}`), YUK.uzun.length > 60 && YUK.uzun.shift());
       }
-      ((son = an), (YUK.mb = 0));
+      ((son = an), (YUK.mb = 0), (YUK.sure = {}));
     }));
 }
 function kareHizi(oyun) {
