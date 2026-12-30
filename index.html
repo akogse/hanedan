@@ -17626,14 +17626,14 @@ function rehber(e, adimlar, bitti, x0 = -Ke, x1 = T + Ke) {
       let KW = Math.min(1320, x1 - x0 - 80),
         stil = { ...z(OKUMA_PX, "#f4ecd6", "700"), wordWrap: { width: KW - 300 - 56, useAdvancedWrap: !0 }, lineSpacing: 8 },
         olc = e.add.text(0, 0, a.metin, stil),
-        KH = Math.max(270, Math.ceil(olc.height) + 168),
+        KH = Math.max(290, Math.ceil(olc.height) + 212),
         ky = h && h.y > w * 0.5 ? 70 + KH / 2 + 60 : w - KH / 2 - 170,
         kx = (x0 + x1) / 2;
       if (h && h.y > w * 0.5 && h.y - h.h / 2 < ky + KH / 2 + 30) ky = Math.max(KH / 2 + 30, h.y - h.h / 2 - KH / 2 - 60);
       olc.destroy();
       kutu.setPosition(kx, ky);
       // N345: dar ekranda 'rehberi gec' kutunun portresine binmesin
-      if (T < 1920) { let u = ky - KH / 2 - 34; gec.setOrigin(1, 0.5).setPosition(kx + KW / 2 - 20, u > 40 ? u : ky + KH / 2 + 34); }
+      if (T < 1920 && e.sys.settings.key !== "Map") { let u = ky - KH / 2 - 34; gec.setOrigin(1, 0.5).setPosition(kx + KW / 2 - 20, u > 40 ? u : ky + KH / 2 + 34); }
       let g = e.add.graphics();
       (g.fillStyle(0, 0.5), g.fillRoundedRect(-KW / 2 + 8, -KH / 2 + 10, KW, KH, 18), kutu.add(g));
       kutu.add(us(e, KW, KH));
@@ -17645,21 +17645,23 @@ function rehber(e, adimlar, bitti, x0 = -Ke, x1 = T + Ke) {
         (fr.setScale((82 * 2) / 0.6 / fr.width), kutu.add(fr));
       }
       let tx = px + 170,
-        ad = e.add.text(tx, -KH / 2 + 34, G(hk ? m(hk.nameKey) : a.kim), { ...rolStil("baslik_altin") }).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0);
+        ad = e.add.text(tx, -KH / 2 + 46, G(hk ? m(hk.nameKey) : a.kim), { ...rolStil("baslik_altin") }).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0);
       kutu.add(ad);
-      if (hk) kutu.add(e.add.text(tx + ad.width + 18, -KH / 2 + 40, m(hk.titleKey), z(24, "#c9c2ae", "700")));
+      if (hk) kutu.add(e.add.text(tx + ad.width + 18, -KH / 2 + 52, m(hk.titleKey), z(24, "#c9c2ae", "700")));
       tam = a.metin;
-      yazi = e.add.text(tx, -KH / 2 + 80, "", stil);
+      yazi = e.add.text(tx, -KH / 2 + 96, "", stil);
       kutu.add(yazi);
       let n = 0;
       akis = e.time.addEvent({ delay: 18, repeat: tam.length - 1, callback: () => yazi.setText(tam.slice(0, ++n)) });
-      let ip = e.add.text(KW / 2 - 50, KH / 2 - 52, (i + 1 < adimlar.length ? m("rh.devam") : m("common.ok") || "Tamam"), z(26, "#f4dc90", "800")).setOrigin(1, 0.5);
+      let ip = e.add.text(KW / 2 - 50, KH / 2 - 74, (i + 1 < adimlar.length ? m("rh.devam") : m("common.ok") || "Tamam"), z(26, "#f4dc90", "800")).setOrigin(1, 0.5);
       (kutu.add(ip), e.tweens.add({ targets: ip, alpha: 0.35, duration: 650, yoyo: !0, repeat: -1 }));
       if (adimlar.length > 1)
-        for (let k = 0; k < adimlar.length; k++) kutu.add(M("nokta_dolu") ? wt(e.add.image(tx + k * 24, KH / 2 - 52, k === i ? "nokta_dolu" : "nokta_bos"), 20) : e.add.circle(tx + k * 22, KH / 2 - 52, 6, k === i ? 16047248 : 5263440));
+        for (let k = 0; k < adimlar.length; k++) kutu.add(M("nokta_dolu") ? wt(e.add.image(tx + k * 24, KH / 2 - 74, k === i ? "nokta_dolu" : "nokta_bos"), 20) : e.add.circle(tx + k * 22, KH / 2 - 74, 6, k === i ? 16047248 : 5263440));
       (kutu.setAlpha(0).setScale(0.96), e.tweens.add({ targets: kutu, alpha: 1, scale: 1, duration: 220, ease: "Back.Out" }));
     };
   let gec = e.add.text(x0 + Ke + Be + 40, 200, m("rh.gec"), z(28, "#e2dac6", "800")).setOrigin(0, 0).setShadow(0, 2, "#000", 4, !1, !0).setInteractive({ useHandCursor: !0 });
+  // haritada sol üstte portre vurgulanabilir: yazı sağda, keselerin altında durur
+  if (e.sys.settings.key === "Map") gec.setOrigin(1, 0).setPosition(T - Math.max(Be, 30) - 20, 160);
   (gec.on("pointerup", (q, a, b, ev) => (ev?.stopPropagation?.(), bitir())), kok.add(gec));
   (girdi.on("pointerup", () => ileri()), kok.setAlpha(0), e.tweens.add({ targets: kok, alpha: 1, duration: 300 }), ileri());
   return kok;
