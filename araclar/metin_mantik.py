@@ -11,6 +11,8 @@ import json, os, re, subprocess, sys
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 YOL = os.path.join(KOK, "kaynak", "oyun.js")
 KAYNAK = open(YOL, encoding="utf-8").read().replace("\r\n", "\n")
+# pencere dosyalari da oyunun kodudur: davranis iddialari orada da aranir
+PENCERE = open(os.path.join(os.path.dirname(YOL), "pencereler.js"), encoding="utf-8").read()
 
 # tablolari ayiklayan node betigi: "ad = {..}" / "ad = [..]" ifadesini parantez sayarak keser
 NODE = r"""
@@ -144,8 +146,8 @@ for k in ("tk.sur.k", "tk.sur.d"):
     S(k, T["TAKVIYE"]["sur"]["can"])
 D("usta yuvalari Altin ve Efsane", K(r"u >= 3 \? 1 : 0\) \+ \(u >= 4"))
 D("kisla ustaligi/ates runu asker hasarina uygulanir", len(re.findall(r'x \* d\.k \* kuleEk\("barracks"\)', KAYNAK)) == 2)
-D("etkisiz run notu gosterilir", K(r"runNotu\(hedef, r0\.t\)"))
-D("run birlesimi uc tane", K(r"g\.n >= 3"))
+D("etkisiz run notu gosterilir", bool(re.search(r"runNotu\(sec, r\.t\)", PENCERE)))
+D("run birlesimi uc tane", bool(re.search(r"g\.n >= 3", PENCERE)))
 for dil, d in (("TR", TR), ("EN", EN)):
     for y, anahtar in ((1, "gel.dalD.saldiri"), (1, "gel.dalD.savunma"), (1, "gel.dalD.buyu")):
         kod = {"gel.dalD.saldiri": r"([\d.]+) \* dalDeger\(a\.saldiri\)", "gel.dalD.savunma": r"([\d.]+) \* dalDeger\(a\.savunma\)", "gel.dalD.buyu": r"([\d.]+) \* dalDeger\(a\.buyu\)"}[anahtar]
@@ -201,7 +203,7 @@ for k, u in (("feat.haftalik.d", 5), ("feat.akinci.d", 20), ("feat.seri.d", 7), 
 S("glory.featCount", T["ELMAS"]["basarim"])
 S("endless.r2", 5) ; S("endless.r3", 20)
 D("sonsuz her 5 dalgada komutan, 20'de rozet", K(r"w % 5 === 0\) groups\.push\(\{ enemy: bosslar") and K(r"if \(dalga >= 20\)"))
-S("rh.hz.0") ; D("egitim: 40 hazine olcegi = 50 deneyim", K(r"EG = yuvarlak\(\(40 \* HZ \* EX\) / 50\)"))
+S("rh.hz.0") ; D("egitim: 40 hazine olcegi = 50 deneyim", bool(re.search(r"EG = yuvarlak\(\(40 \* HZ \* EX\) / 50\)", PENCERE)))
 S("etk.okcu.d", sabit(r"sure = (\d+),"))
 D("seri odulu buyumez: metin buyur demiyor", "ödül büyür" not in TR["rh.z1.2"] and "reward grows" not in EN["rh.z1.2"])
 

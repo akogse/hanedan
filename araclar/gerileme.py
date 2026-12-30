@@ -291,7 +291,7 @@ def _():
         if not os.path.exists(t): return m.group(0)
         with open(t, 'rb') as f: return '"' + m.group(1) + '?v=' + hashlib.md5(f.read()).hexdigest()[:8] + '"'
     yv = json.loads(oku('araclar/yuvalar.json')); yv.pop('_aciklama', None)
-    kod = 'const YUVALAR = ' + json.dumps(yv, separators=(',', ':')) + ';\n' + oku('kaynak/arayuz.js') + oku('kaynak/vakayiname.js') + oku('kaynak/boss.js') + '\n' + oku('kaynak/duello.js') + '\n' + oku('kaynak/lig.js') + '\n' + oku('kaynak/ittifak.js') + '\n' + oku('kaynak/hesap.js') + '\n' + oku('kaynak/ana_ekran.js') + '\n' + oku('kaynak/ogretici.js') + '\n' + oku('kaynak/gelir.js') + oku('kaynak/analitik.js') + '\n' + oku('kaynak/oyun.js')
+    kod = 'const YUVALAR = ' + json.dumps(yv, separators=(',', ':')) + ';\n' + oku('kaynak/arayuz.js') + oku('kaynak/vakayiname.js') + oku('kaynak/boss.js') + '\n' + oku('kaynak/duello.js') + '\n' + oku('kaynak/lig.js') + '\n' + oku('kaynak/ittifak.js') + '\n' + oku('kaynak/hesap.js') + '\n' + oku('kaynak/ana_ekran.js') + '\n' + oku('kaynak/pencereler.js') + '\n' + oku('kaynak/ogretici.js') + '\n' + oku('kaynak/gelir.js') + oku('kaynak/analitik.js') + '\n' + oku('kaynak/oyun.js')
     sys.path.insert(0, yol('kaynak')); sys.dont_write_bytecode = True
     import kozmetik_liste
     kod = kozmetik_liste.satir(yol()) + kod
@@ -446,7 +446,7 @@ def _panel_zemini_var():
 
 # N134-2 arayüz takımı: ekranda yazı yalnız kaynak/arayuz.js bileşenleriyle kurulur. Hedef 0; o zamana kadar mandal:
 # sayı artarsa KIRMIZI, azalırsa tavan aynı işlemde indirilir (inmeyen tavan da KIRMIZI).
-ARAYUZ_TAVAN = 263
+ARAYUZ_TAVAN = 237
 
 def bilesen_disi_yazi():
     desen = re.compile(r'\badd\s*\.\s*(?:text|bitmapText)\s*\(|\bmake\s*\.\s*text\s*\(')
@@ -507,7 +507,7 @@ def envanter_durumu():
             'zor': re.findall(r'(?m)^\s+zor: ([\d.]+),', oyun())}
 
 # N385: BILEREK degistirilen varlik -> halefi. Eski adin eksikligi yalniz halefi hala envanterdeyse kabul edilir (5ea0a2a3, N205/N228: stage1_tam yeni resim).
-ENVANTER_YERINE = {'canli/tablo_stage1_tam.mp4': 'canli/tablo_stage1_tam_genis.mp4', 'canli/tablo_stage1_tam_maske.png': 'canli/tablo_stage1_tam_genis_maske.png', 'assets/hud_kaynak_plakasi.webp': 'assets/hud_kaynak_plakasi_kisa.webp'}
+ENVANTER_YERINE = {'assets/vakayiname_cerceve.webp': 'assets/vakayiname_cerceve_genis.webp', 'canli/tablo_stage1_tam.mp4': 'canli/tablo_stage1_tam_genis.mp4', 'canli/tablo_stage1_tam_maske.png': 'canli/tablo_stage1_tam_genis_maske.png', 'assets/hud_kaynak_plakasi.webp': 'assets/hud_kaynak_plakasi_kisa.webp'}
 
 @kontrol('envanter_eksilmez', 'Kural 1/4a: eski sürümde olan efekt, görsel ya da ses yenisinde yok')
 def _():
@@ -1208,7 +1208,7 @@ var('t2_kule_adi', 'Kule adı haritada çıplak ve iki kez yazılıyordu', r'men
 var('t2_bilgi_onizleme', 'Bilgi kartının altından dalga simgeleri sızıyordu', r'wavePreview\?\.setVisible\(!1\)', r'wavePreview\?\.setVisible\(!0\)')
 var('t2_kahraman', 'Çanta düğmesi çerçeveye biniyor, seçili olmayanlar kilitli gibi karanlıktı', r'olcek = Math\.min\(1, 680 / KH\)', r'setTint\(14737632\)', yer=r'heroPanel\(\) \{')
 var('t2_kartlar', 'Etkinlik/mağaza kartları düz kod dikdörtgeniydi', r'us\(this, KW, KH(?:, !1)?\)', r'us\(this, CW, CH(?:, !1)?\)\.setPosition')
-var('t2_emanet_plaka', 'Kilitli emanet kartının alt plakası boştu', r'"ikon_kilit", 1\), 36\)')
+var('t2_emanet_plaka', 'Kazanılmamış emanet boş ya da anlaşılmaz kart olarak duruyordu', r'"emanet_muhurlu", 1\), 196\)')
 var('t2_yeni_dusman', 'Başlık ve ad farklı taban çizgisindeydi', r'l\.setY\(dy \+ taban\(d\)')
 var('t2_zafer_bosluk', 'Deneyim çubuğu SONRAKİ tacına değiyordu', r'BY = HY0 \+ 114', r'BYB = PY0 \+ PH0 / 2 - 108')
 var('t2_kitap', 'Kitap ekranının yanlarında yarım harita görünüyordu', r'"brf_zemin"\)\.setDisplaySize\(T \* 1\.2')
@@ -1230,8 +1230,8 @@ def _():
 var('t2_dalga_dugmesi', 'Geri sayımlı "Dalgayı Başlat" levhası sağdan taşıyordu ve "Sn" yazıyordu', r'Math\.min\(O - 282, O - 40 - this\.waveBtn\.gen / 2\)', r'\(ve\|ile\|veya\|sn\)')
 
 var('t2_konusma_oku', 'Konuşma devam oku çerçevenin iç kenarına biniyordu', r'"ikon_oynat"\)\.setDisplaySize\(36, 41\)')
-var('t2_yildiz_yuva', 'Kazanılan yıldız boş yuvadan ayırt edilmiyordu', r'"ikon_yildiz_hud", 1\), 52\)')
-var('t2_soluk_yazi', 'Boş rün yuvası ve kademe yazısı soluktu', r'm\("run\.bos"\), \{ \.\.\.z\(24, "#f2e6c8"', r'kd \? "#e9e1cc" : "#d0c8b4"')
+var('t2_yildiz_yuva', 'Kazanılan yıldız boş yuvadan ayırt edilmiyordu', r'q < y \? "ikon_yildiz_hud" : "ikon_yildiz_bos"', dosya='kaynak/pencereler.js')
+var('t2_soluk_yazi', 'Boş rün yuvası ve kademe yazısı soluktu', r'm\("kp\.runTak"\), 32, "#f4dc90"', r'kd \? "#9fd0ff" : "#e9e1cc"', dosya='kaynak/pencereler.js')
 var('t2_ayricalik_karti', 'Ayrıcalık kartında başlık ve görsel çerçeve pervazına biniyordu', r'CY - CH / 2 \+ 100, G\(m\("mg\."', r'wordWrap: \{ width: CW - 150')
 var('t2_gecit_ortu', 'Geçit kareleri arasında reklam örtüsü açık kalıp sonraki ekranları örtüyordu', r'USTKAT\.splice\(0\)\.forEach', dosya='araclar/kalite_gecidi.py')
 var('t3_bulut_gizlenmez', 'Pencere açılınca kenar bulutları gizlenip harita katmanları dikdörtgen dikiş olarak açılıyordu', r'b\.manzara = !0', r'o\.depth < 100 && !o\.manzara')
@@ -1242,7 +1242,7 @@ var('t3_takvim_al', 'Giriş ödülünde "Al" pasif gri düğmeydi', r'm\("takvim
 var('t3_ayarlar_duzen', 'Ayarlar düğme süsleri birbirine ve pencereye biniyordu', r'PW = 1400,\n        hsp = Lig\.acik\(\),\n        PH = hsp \? 1010 : 960')
 var('t3_etkinlik_dugme', '"Başla/Oyna" düğmeleri kart çerçevesine biniyordu', r'KH / 2 - 124, 320, 84, o\.dugme')
 var('t3_canta_muhur', 'Çantada "yeni" mührü boş kırmızı daireydi', r'bildirimMuhru\(this, S / 2 - 16, -S / 2 \+ 16, 17, "!"\)')
-var('t3_guc_ayrac', 'Seçili unvan plakası üstündeki ayıracı kesiyordu', r'else if \(k !== ui - 1\) e\.add')
+var('t4_bos_halka', 'Yetenek sekmesi ne işe yaradığı anlaşılmayan boş halkalarla doluydu', r'"yetenek_kart_" \+ d', r'yetenek_tas_dolu', dosya='kaynak/pencereler.js')
 var('t3_run_sec_bilgi', 'Rün seçiminde rakamın anlamı ve etki yazmıyordu', r'm\("gan\.seviye", \{ n: q\.s \}\)', r'm\("run\." \+ q\.t \+ "\.d"')
 var('t3_kus_lekesi', 'Haritadaki kuş sürüsü mor haleli leke gibi duruyordu', r'setAlpha\(0\.9\)\.setTint\(0x3a2e24\)')
 var('t3_demirci_unvan', 'Thorgar kartında öteki kahramanlar gibi "ustası" yoktu', r'"Demirci ustası · büyüye')

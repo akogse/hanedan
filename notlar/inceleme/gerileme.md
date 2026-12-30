@@ -215,7 +215,7 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `t2_bilgi_onizleme` | Bilgi kartının altından dalga simgeleri sızıyordu | kaynak/dosya üzerinde statik |
 | `t2_kahraman` | Çanta düğmesi çerçeveye biniyor, seçili olmayanlar kilitli gibi karanlıktı | kaynak/dosya üzerinde statik |
 | `t2_kartlar` | Etkinlik/mağaza kartları düz kod dikdörtgeniydi | kaynak/dosya üzerinde statik |
-| `t2_emanet_plaka` | Kilitli emanet kartının alt plakası boştu | kaynak/dosya üzerinde statik |
+| `t2_emanet_plaka` | Kazanılmamış emanet boş ya da anlaşılmaz kart olarak duruyordu | kaynak/dosya üzerinde statik |
 | `t2_yeni_dusman` | Başlık ve ad farklı taban çizgisindeydi | kaynak/dosya üzerinde statik |
 | `t2_zafer_bosluk` | Deneyim çubuğu SONRAKİ tacına değiyordu | kaynak/dosya üzerinde statik |
 | `t2_kitap` | Kitap ekranının yanlarında yarım harita görünüyordu | kaynak/dosya üzerinde statik |
@@ -252,7 +252,7 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `t3_ayarlar_duzen` | Ayarlar düğme süsleri birbirine ve pencereye biniyordu | kaynak/dosya üzerinde statik |
 | `t3_etkinlik_dugme` | "Başla/Oyna" düğmeleri kart çerçevesine biniyordu | kaynak/dosya üzerinde statik |
 | `t3_canta_muhur` | Çantada "yeni" mührü boş kırmızı daireydi | kaynak/dosya üzerinde statik |
-| `t3_guc_ayrac` | Seçili unvan plakası üstündeki ayıracı kesiyordu | kaynak/dosya üzerinde statik |
+| `t4_bos_halka` | Yetenek sekmesi ne işe yaradığı anlaşılmayan boş halkalarla doluydu | kaynak/dosya üzerinde statik |
 | `t3_run_sec_bilgi` | Rün seçiminde rakamın anlamı ve etki yazmıyordu | kaynak/dosya üzerinde statik |
 | `t3_kus_lekesi` | Haritadaki kuş sürüsü mor haleli leke gibi duruyordu | kaynak/dosya üzerinde statik |
 | `t3_demirci_unvan` | Thorgar kartında öteki kahramanlar gibi "ustası" yoktu | kaynak/dosya üzerinde statik |
