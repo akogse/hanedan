@@ -5456,10 +5456,6 @@ var $t = {
   "end.victory": "ZAFER",
   "end.defeat": "KALE DÜŞTÜ",
   "end.castleLeft": "Kalan kale canı: %{n}",
-  "end.castleStars": "Kalan kale canı %{n} → {s} {w}",
-  "end.canStars": "Can %{n} → {s} {w}",
-  "end.starOne": "yıldız",
-  "end.starMany": "yıldız",
   "end.newStar": "Yeni yıldız!",
   "end.newStars": "{n} yeni yıldız!",
   "end.rewards": "Ödüller",
@@ -5675,17 +5671,8 @@ var $t = {
   "zincir.10": "Kıyım!",
   "zincir.20": "Katliam!",
   "zincir.alt": "{n} düşman üst üste · +{a} altın",
-  "rapor.baslik": "Savaş Raporu",
   "rapor.puan": "Savaş Puanı",
   "rapor.rekor": "Yeni rekor!",
-  "rapor.onceki": "Rekor: {n}",
-  "rapor.ilk": "İlk puanın",
-  "rapor.kahraman": "Savaşın kahramanı",
-  "rapor.dusman": "{n} düşman",
-  "rapor.zincir": "En uzun zincir",
-  "rapor.zor": "En zor an",
-  "rapor.zorD": "Dalga {d} · kale %{y}",
-  "rapor.yarasiz": "Kale hiç yara almadı",
   "end.yildizFark": "{n}. yıldıza {c} can",
   "end.yildizKahramanca": "4. yıldız: Kahramanca mod",
   "end.yildizDemir": "5. yıldız: Demir mod",
@@ -7151,10 +7138,6 @@ var Ls = {
   "end.victory": "VICTORY",
   "end.defeat": "DEFEAT",
   "end.castleLeft": "Castle health left: {n}%",
-  "end.castleStars": "Castle health {n}% → {s} {w}",
-  "end.canStars": "Health {n}% → {s} {w}",
-  "end.starOne": "star",
-  "end.starMany": "stars",
   "end.newStar": "New star!",
   "end.newStars": "{n} new stars!",
   "end.rewards": "Rewards",
@@ -7370,17 +7353,8 @@ var Ls = {
   "zincir.10": "Carnage!",
   "zincir.20": "Massacre!",
   "zincir.alt": "{n} foes in a row · +{a} gold",
-  "rapor.baslik": "Battle Report",
   "rapor.puan": "Battle Score",
   "rapor.rekor": "New record!",
-  "rapor.onceki": "Record: {n}",
-  "rapor.ilk": "Your first score",
-  "rapor.kahraman": "Hero of the battle",
-  "rapor.dusman": "{n} foes",
-  "rapor.zincir": "Longest streak",
-  "rapor.zor": "Closest call",
-  "rapor.zorD": "Wave {d} · castle {y}%",
-  "rapor.yarasiz": "The castle took no wounds",
   "end.yildizFark": "{c} more lives for star {n}",
   "end.yildizKahramanca": "Star 4: Heroic mode",
   "end.yildizDemir": "Star 5: Iron mode",
@@ -15687,7 +15661,7 @@ var TABLO = {
   harita_stage5_tam: {
     yan: { x: 800, y: 972, g: 850, ton: 0xe8d4be, gecis: { img: "gecis_stage5_tam", x: 798.6, y: 954.0, w: 783.6, h: 183.7 } },
     img: "tablo_stage5_tam_e",
-    can: 1.3,
+    can: 1.15, // 30 Ara: orta 15/20
     kaleHava: null,
     kaleIsik: { doy: 0.45, kontrast: -0.12 },
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
@@ -15855,6 +15829,7 @@ var TABLO = {
   harita_stage6_donus: {
     kaide: { acik: 1, tint: 0xa9b9d2 },
     img: "tablo_stage6_donus_g",
+    can: 0.94, // 30 Ara: orta 12/20
     kaleHava: "kis",
     kaleIsik: { doy: -0.14, kontrast: -0.10 },
     // N225 DENEME: boyali resim (21:9 tuval orta kesit); yuva/yol RESIMDEN (plaka_resimden.py, yol_resimden.py); eski canli/video/mines kaldirildi; canliya ALINMAZ.
@@ -15957,7 +15932,7 @@ var TABLO = {
     yan: { x: 1850, y: 672, g: 900, ton: 0xe2fff4, gecis: { img: "gecis_stage11_tam", x: 1848.8, y: 651.8, w: 828.5, h: 196.4 } },
     kaide: { acik: 1, tint: 0x86a098 },
     img: "tablo_stage11_tam_g",
-    can: 2.856, // N388: yuvasiz resim (n388 paketi)
+    can: 2.4, // 30 Ara: 2.55=6/20, 2.3=8/20
     avlu: { dx: -345, dy: 186, ankraj: { x: 2306.4, y: 475.5 }, kale: 560, kaleMin: 907, kaleMax: 1111, kaleG: 1100, kaleGSabit: 1030, kapi: { x: 1839.3, y: 583.3, gen: 168 }, kahraman: { x: 1863, y: 586 }, yol: [{ x: 1647.7, y: 691.1 }], poli: [[1947.1, 367.7], [2066.9, 307.9], [2306.4, 295.9], [2498.0, 271.9], [2713.5, 307.9], [2833.3, 379.7], [2869.2, 475.5], [2845.3, 571.3], [2761.4, 631.2], [2498.0, 655.1], [2306.4, 679.1], [2114.8, 703.0], [1971.1, 691.1], [1899.2, 619.2], [1887.2, 499.5]], onsur: { img: "tablo_stage11_tam_onsur", x: 1705.2, y: 317.4, w: 1214.3, h: 519.7 } },
     kaleHava: "gece",
     kaleTint: 0xffffd7,
@@ -16155,7 +16130,7 @@ var TABLO = {
   },
   harita_stage15_donus: {
     yan: { x: 1690, y: 533, g: 800, ton: 0xffffff, gecis: { img: "gecis_stage15_donus", x: 1688.2, y: 515.8, w: 735.0, h: 176.2 } },
-    can: 0.85,
+    can: 0.62, // 30 Ara: 0.7=5/20
     altin: 1.21, // N380: CARPAN; bolum 31 tabani 1160, hedeflenen 1400 altin = 1.21 (once 1400 yazilmisti)
     img: "tablo_stage15_donus_boyali",
     kaleHava: "gece",
@@ -16303,7 +16278,7 @@ var TABLO = {
     paths: [[b(-423, 232), b(-399, 235), b(-374, 237), b(-350, 238), b(-326, 240), b(-302, 243), b(-278, 246), b(-254, 250), b(-230, 254), b(-206, 258), b(-182, 261), b(-158, 264), b(-133, 265), b(-109, 265), b(-85, 263), b(-61, 261), b(-36, 259), b(-12, 258), b(12, 260), b(36, 264), b(60, 269), b(83, 277), b(106, 284), b(128, 295), b(149, 306), b(169, 320), b(186, 337), b(202, 355), b(218, 374), b(236, 391), b(254, 406), b(276, 418), b(298, 427), b(320, 436), b(341, 449), b(361, 462), b(379, 479), b(397, 496), b(414, 513), b(432, 529), b(450, 545), b(469, 560), b(489, 574), b(508, 589), b(528, 603), b(551, 611), b(575, 616), b(599, 616), b(623, 614), b(647, 613), b(672, 615), b(696, 617), b(720, 621), b(744, 625), b(768, 629), b(792, 633), b(816, 636), b(840, 638), b(864, 640), b(888, 643), b(913, 645), b(937, 647), b(961, 650), b(985, 652), b(1009, 655), b(1033, 658), b(1057, 661), b(1081, 665), b(1105, 670), b(1129, 673), b(1153, 675), b(1178, 678), b(1202, 681), b(1225, 687), b(1249, 694), b(1271, 702), b(1294, 711), b(1317, 718), b(1341, 720), b(1365, 714), b(1386, 702)], [b(-421, 1205), b(-397, 1202), b(-373, 1200), b(-349, 1198), b(-325, 1195), b(-301, 1190), b(-277, 1184), b(-254, 1177), b(-231, 1169), b(-208, 1161), b(-185, 1153), b(-163, 1143), b(-141, 1134), b(-118, 1125), b(-96, 1116), b(-73, 1107), b(-50, 1098), b(-28, 1090), b(-5, 1081), b(18, 1073), b(40, 1063), b(62, 1052), b(83, 1041), b(105, 1029), b(126, 1017), b(146, 1005), b(167, 992), b(187, 979), b(208, 966), b(229, 954), b(250, 942), b(272, 931), b(293, 919), b(315, 908), b(336, 896), b(357, 884), b(376, 869), b(394, 853), b(412, 836), b(426, 817), b(440, 797), b(455, 778), b(475, 764), b(495, 750), b(514, 735), b(530, 717), b(545, 698), b(548, 674), b(545, 650), b(540, 626), b(552, 611), b(575, 617), b(599, 616), b(624, 614), b(648, 613), b(672, 615), b(696, 617), b(720, 621), b(744, 625), b(768, 629), b(792, 633), b(816, 636), b(840, 638), b(865, 640), b(889, 643), b(913, 645), b(937, 647), b(961, 650), b(985, 652), b(1010, 655), b(1034, 658), b(1058, 661), b(1082, 666), b(1105, 670), b(1130, 673), b(1154, 675), b(1178, 678), b(1202, 681), b(1225, 687), b(1249, 694), b(1271, 702), b(1294, 711), b(1317, 718), b(1342, 720), b(1365, 714), b(1386, 702)], [b(421, 59), b(420, 83), b(418, 107), b(416, 131), b(415, 155), b(411, 179), b(405, 202), b(411, 225), b(423, 246), b(435, 267), b(450, 286), b(465, 305), b(478, 325), b(490, 346), b(501, 368), b(511, 390), b(520, 412), b(522, 436), b(520, 460), b(515, 484), b(510, 507), b(505, 531), b(502, 555), b(494, 578), b(512, 593), b(533, 605), b(556, 613), b(580, 617), b(604, 616), b(628, 614), b(652, 614), b(676, 615), b(700, 618), b(724, 621), b(748, 625), b(771, 630), b(795, 633), b(819, 636), b(843, 638), b(867, 641), b(891, 643), b(915, 645), b(940, 648), b(964, 650), b(988, 652), b(1012, 655), b(1036, 658), b(1059, 662), b(1083, 666), b(1107, 670), b(1131, 673), b(1155, 676), b(1179, 678), b(1203, 681), b(1226, 687), b(1249, 694), b(1272, 703), b(1295, 711), b(1318, 718), b(1342, 720), b(1365, 714), b(1386, 702)]],
     alan: [144, 1079],
     exHedef: 80, // N186: planlanan yan genişletme (mantıksal px); render DEĞİŞMEZ, ex genişletilmiş görselle yazılır
-    spots: [b(115, 500), b(205, 185), b(324, 657), b(674, 460), b(1015, 478), b(812, 292), b(846, 764), b(1095, 806), b(628, 860), b(1335, 890)],
+    spots: [b(115, 500), b(205, 185), b(324, 657), b(790, 508), b(1040, 478), b(640, 305), b(846, 764), b(1095, 806), b(628, 860), b(1335, 890)],
     castle: b(1363, 707),
     ankraj: b(1363, 707),
     canli: { zemin: [600, 1010] },
@@ -29071,45 +29046,6 @@ class Os extends Phaser.Scene {
       c.add(this.add.text(0, 50, m("zincir.alt", { n: d.n, a: d.altin }), { ...z(28, "#f4dc90", "900"), stroke: "#1a0a04", strokeThickness: 6 }).setOrigin(0.5)));
     (c.setScale(0.4), this.tweens.add({ targets: c, scale: 1, duration: 260, ease: "Back.Out" }), this.tweens.add({ targets: c, alpha: 0, y: c.y - 30, delay: 1300, duration: 450, onComplete: () => c.destroy() }));
   }
-  // savaş raporu: geniş ekranda sağdaki sancağın yerinde; puan, rekor, savaşın kahramanı, en uzun zincir, en zor an
-  raporPanel(x, y, gen, ra) {
-    // N153-j: kap içeriğe göre (üst boşluk + bölümler + alt pay); eskiden sabit 640 idi, altı boş kalıyordu
-    let c = this.add.container(x, y).setDepth(1.6),
-      H = 120 + 178 + (ra.kule ? 136 : 0) + 104 + 44 + 24 + 62;
-    c.add(pe(this, 0, 0, gen, H, m("rapor.baslik")));
-    let KUC = (t2, yy) => c.add(sigdir(this.add.text(0, yy, G(t2), { ...rolStil("vurgu_altin") }).setOrigin(0.5).setLetterSpacing(2).setShadow(0, 2, "#000", 4, !1, !0), gen - 116)),
-      Y = -H / 2 + 120;
-    KUC(m("rapor.puan"), Y);
-    let pz = this.add.text(0, Y + 52, "0", { fontFamily: DD, fontStyle: "900", fontSize: "56px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 6 }).setOrigin(0.5);
-    c.add(pz);
-    let o2 = { v: 0 };
-    this.tweens.add({ targets: o2, v: ra.puan, duration: 1200, delay: 600, ease: "Cubic.Out", onUpdate: () => pz.setText(Math.round(o2.v).toLocaleString(Ue())) });
-    let ry = this.add.text(0, Y + 104, ra.yeni ? m("rapor.rekor") : ra.once ? m("rapor.onceki", { n: ra.once.toLocaleString(Ue()) }) : m("rapor.ilk"), { ...z(26, ra.yeni ? "#f2d98a" : "#c9c2ae", "900"), stroke: "#05070d", strokeThickness: 4 }).setOrigin(0.5);
-    c.add(ry);
-    if (ra.yeni && M("madalya_rekor")) {
-      let md = wt(C(this, gen / 2 - 70, Y + 40, "madalya_rekor", 1), 84);
-      (c.add(md), md.setAlpha(0), this.tweens.add({ targets: md, alpha: 1, delay: 1850, duration: 300 }));
-    }
-    if (ra.yeni) (ry.setAlpha(0), this.tweens.add({ targets: ry, alpha: 1, delay: 1850, duration: 200, onStart: () => Ie("rekor", "muhur") }), this.tweens.add({ targets: ry, scale: 1.08, yoyo: !0, repeat: -1, delay: 2100, duration: 600 }));
-    let g = this.add.graphics();
-    (g.lineStyle(2, 14200904, 0.6), g.lineBetween(-gen / 2 + 50, Y + 140, gen / 2 - 50, Y + 140), c.add(g));
-    Y += 178;
-    if (ra.kule) {
-    KUC(m("rapor.kahraman"), Y);
-      let ik = ii[ra.kule.id];
-      M(ik) && c.add(wt(C(this, -gen / 2 + 92, Y + 70, ik, 1), 72));
-      (c.add(sigdir(this.add.text(-gen / 2 + 150, Y + 50, m(oe[ra.kule.id].nameKey), { ...z(26, "#f2ead6", "900") }).setOrigin(0, 0.5), gen - 206)),
-        c.add(this.add.text(-gen / 2 + 150, Y + 86, m("rapor.dusman", { n: ra.kule.n }), z(24, "#f4dc90", "800")).setOrigin(0, 0.5)));
-    Y += 136;
-    }
-    KUC(m("rapor.zincir"), Y);
-    c.add(this.add.text(0, Y + 46, "×" + ra.zMax, { fontFamily: DD, fontStyle: "900", fontSize: "40px", color: "#ffb070", stroke: "#1a0a04", strokeThickness: 5 }).setOrigin(0.5));
-    Y += 104;
-    KUC(m("rapor.zor"), Y);
-    c.add(sigdir(this.add.text(0, Y + 44, ra.enAz ? m("rapor.zorD", { d: ra.enAz.dalga, y: ra.enAz.yuzde }) : m("rapor.yarasiz"), z(26, ra.enAz ? "#ff9a7a" : "#f2d98a", "900")).setOrigin(0.5), gen - 124));
-    (c.setAlpha(0), this.tweens.add({ targets: c, alpha: 1, duration: 600, delay: 300 }));
-    return c;
-  }
   dalgaUyari(i) {
     // özel dalga: ekranın ortasından geçen kızıl şerit (zırhlı yürüyüş, sürü, pusu, akın, ölüler)
     let dw = this.b.stage.waves?.[i];
@@ -30356,9 +30292,10 @@ class Os extends Phaser.Scene {
     // rapor paneli çerçevesiyle birlikte sağdaki boşluğa sığmalı (16:9'da sağdan kesiliyordu); sığmıyorsa puan ortadaki satırda gösterilir
     let sc = Math.min(1, (w - 40) / 640),
       gen = Math.min(470, (yan - 46) / sc);
-    if (zafer && ra && gen >= 340) ((this.raporX = O / 2 + 560 * k + 14 + (gen * sc) / 2), this.raporPanel(this.raporX, w / 2 + 3, gen, ra).setScale(sc));
-    else if (zafer && ra) return !1;
-    else if (M(sk)) {
+    // sağ yanda yalnız sancak; Tekrar ve Harita onun altında. Savaş puanı ortadaki pencerede tek satır
+    if (zafer && ra && gen < 340) return !1;
+    if (zafer && ra) this.raporX = O / 2 + 560 * k + 14 + (gen * sc) / 2;
+    if (M(sk)) {
       let sn = this.add.image(O / 2 + 560 * k + yan * 0.5, 40, sk).setOrigin(0.5, 0.02).setDepth(1.5).setFlipX(!0);
       (sn.setScale(Math.min(Math.min(w * 0.78, yan * 1.9, sn.height * 1.7) / sn.height, (2 * (O + Be - sn.x) - 24) / sn.width)), sn.setAlpha(0), this.tweens.add({ targets: sn, alpha: 1, duration: 700, delay: 300 }));
       this.tweens.add({ targets: sn, angle: { from: -1.5, to: 1.5 }, duration: zafer ? 2200 : 4000, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
@@ -30647,23 +30584,14 @@ class Os extends Phaser.Scene {
         // N153-k: iki ayrı bilgi tek satırda ama ayrı öğe: her biri kendi simgesiyle, aralarında boşluk (1: kale canı, 2: sonraki yıldızın şartı)
         let ipucu = gerek ? m("end.yildizFark", { n: e.stars + 1, c: gerek }) : e.stars >= 3 && !this.b.gunluk && !(dolu(3) && dolu(4)) ? m(dolu(3) ? "end.yildizDemir" : "end.yildizKahramanca") : "",
           ipIk = gerek ? "ikon_yildiz" : "rozet_" + (dolu(3) ? "demir" : "kahramanca"),
-          yildizYz = e.stars > 0 ? m("end.castleStars", { n: e.hpPct, s: e.stars, w: e.stars === 1 ? m("end.starOne") : m("end.starMany") }) : m("end.castleLeft", { n: e.hpPct }),
-          puanYz = !this.genisSonuc && e.rapor?.puan ? " · " + m("rapor.puan") + " " + e.rapor.puan.toLocaleString(Ue()) : "",
-          sat = yeniYildiz + yildizYz + puanYz,
-          ogeler = [[M("ikon_can") ? "ikon_can" : "ikon_kalp", sat, yeniYildiz ? "#ffe6a0" : "#cfc6ae", "700"]];
-        if (ipucu) ogeler.push([ipIk, ipucu, "#f0c870", "800"]);
-        // N297: yildiz nedeni satiri uzadigi icin: iki oge tek satira sigmiyorsa sirayla: puani birak, "Kalan kale cani" yerine kisa "Can", ikisi birden (ikinci oge altina inip basligi ezmesin)
-        if (ipucu && e.stars > 0) {
-          let olc = (yz) => StilEni(this, yz, z(24, "#fff", "700")),
-            sw = m("end.starMany"),
-            kisa = m("end.canStars", { n: e.hpPct, s: e.stars, w: e.stars === 1 ? m("end.starOne") : sw }),
-            adaylar = [yeniYildiz + yildizYz + puanYz, yeniYildiz + yildizYz, yeniYildiz + kisa + puanYz, yeniYildiz + kisa],
-            sec = adaylar.find((c) => olc(c) + 46 + olc(ipucu) + 46 + 56 <= 960) ?? adaylar[3];
-          ogeler[0][1] = sec;
-        }
+          pu = e.rapor?.puan,
+          sat = yeniYildiz + (pu ? m("rapor.puan") + " " + pu.toLocaleString(Ue()) + (e.rapor.yeni ? " · " + m("rapor.rekor") : "") : m("end.castleLeft", { n: e.hpPct })),
+          ogeler = [[pu ? "ikon_yildiz" : M("ikon_can") ? "ikon_can" : "ikon_kalp", sat, "#ffe6a0", "900"]];
+        if (ipucu) ogeler.push([ipIk, ipucu, "#cfe2ff", "800"]);
+        e.rapor?.yeni && this.time.delayedCall(1850, () => Ie("rekor", "muhur"));
         let yy = SY + 94,
           parca = ogeler.map(([ik, yz, renk, ag]) => {
-            let tx = this.add.text(0, yy, yz, z(24, renk, ag)).setOrigin(0, 0.5),
+            let tx = this.add.text(0, yy, yz, z(30, renk, ag)).setOrigin(0, 0.5),
               ic0 = M(ik) ? wt(C(this, 0, yy, ik, 1), 36) : null;
             return { tx, ic0, en: tx.width + (ic0 ? 36 + 10 : 0) };
           }),
@@ -30671,12 +30599,12 @@ class Os extends Phaser.Scene {
           top = parca.reduce((a2, q) => a2 + q.en, 0) + GAP * (parca.length - 1),
           x0 = -top / 2;
         // tek satıra sığmazsa ikinci öğe altına iner (yazı küçülmez)
-        let alt = top > 960;
+        let alt = parca.length > 1;
         ikiSatir = alt;
         if (alt) top = Math.max(...parca.map((q) => q.en));
         parca.forEach((q, k) => {
           let xx = alt ? -q.en / 2 : x0,
-            yk = alt ? yy - 8 + k * 34 : yy;
+            yk = alt ? yy - 10 + k * 42 : yy;
           if (q.ic0) (q.ic0.setPosition(xx + 18, yk), o.add(q.ic0));
           q.tx.setPosition(xx + (q.ic0 ? 46 : 0), yk);
           o.add(q.tx);

@@ -446,7 +446,7 @@ def _panel_zemini_var():
 
 # N134-2 arayüz takımı: ekranda yazı yalnız kaynak/arayuz.js bileşenleriyle kurulur. Hedef 0; o zamana kadar mandal:
 # sayı artarsa KIRMIZI, azalırsa tavan aynı işlemde indirilir (inmeyen tavan da KIRMIZI).
-ARAYUZ_TAVAN = 236
+ARAYUZ_TAVAN = 229
 
 def bilesen_disi_yazi():
     desen = re.compile(r'\badd\s*\.\s*(?:text|bitmapText)\s*\(|\bmake\s*\.\s*text\s*\(')
@@ -636,7 +636,7 @@ var('can_bari_okunur', 'N153-d: düşman can çubuğu telefonda okunmuyor (8 px)
 var('harita_kesik_dugum', 'N153-e: harita kenarında kesik bölüm düğümü', r'dugumKesmesiz\(sc, odak\)', r'this\.dugumKesmesiz\(Phaser\.Math\.Clamp')
 var('cag_plakali', 'N153-f: "3. ÇAĞ" yazısı plakasız havada', r'Plaka\(this, 0, 96, "agac_ad_plakasi", G\(m\("era\.3"\)\)')
 var('siradaki_belirgin', 'N153-g: sıradaki bölüm belirgin değil / geçilen yol noktaları baskın', r'rs\) this\.tweens\.add\(\{ targets: y, scale: y\.scale \* 1\.07', r'gecti: \[\[0, 0\.3, 1\.5, 2\.5, 6\.5\]')
-var('zafer_duzen', 'N153-h..l: zafer ekranı (başlık ortalı, etiketsiz sayı, iki bilgi ayrı öğe, rapor kabı içeriğe göre, seviye hizası)', r'CX = -240', r'sayi = sy && "\+" \+ sy', r'ogeler\.push\(\[ipIk', r'H = 120 \+ 178', r'HX - 38, BY - 51')
+var('zafer_duzen', 'N153-h..l: zafer ekranı (başlık ortalı, etiketsiz sayı, iki bilgi ayrı öğe, puan tek satır, seviye hizası)', r'CX = -240', r'sayi = sy && "\+" \+ sy', r'ogeler\.push\(\[ipIk', r'HX - 38, BY - 51')
 
 def _ilk_kez(ad):
     import ilk_kez_oynayan as I
