@@ -26749,6 +26749,7 @@ class Rs extends Phaser.Scene {
     }
   }
   openBuildMenu(e, t = null) {
+    this.events.emit("menuAcilir");
     this.closeMenu();
     this.insaDokun(e);
     let s = this.stage.buildSpots[e];
@@ -26801,6 +26802,7 @@ class Rs extends Phaser.Scene {
     this.events.emit("buildMenu", e);
   }
   openTowerMenu(e, t = !1, beklendi = !1) {
+    this.events.emit("menuAcilir");
     if (this.towers[e]?.birlesiyor) return;
     this.closeMenu();
     let s = this.towers[e];
@@ -28952,6 +28954,8 @@ class Os extends Phaser.Scene {
       t("rallySet", () => this.tutEvent("rallySet")),
       t("towerUpgraded", () => this.tutEvent("upgraded")),
       t("spellCast", () => this.tutEvent("spellCast")),
+      // menü açılınca üstteki eski bildirim çekilir: menünün tepesini örtmesin
+      t("menuAcilir", () => (this.toastC?.destroy(), (this.toastC = null))),
       t("menuClosed", () => {
         (this.closeInfo(), this.hideStrip());
       }));

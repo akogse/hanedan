@@ -5280,7 +5280,7 @@ var zt = {
     bk_kalca: "assets/bk_kalca.webp?v=11b4c6bf",
     bk_krater: "assets/bk_krater.webp?v=a29d3de8",
     bk_madalyon: "assets/bk_madalyon.webp?v=e1805cb9",
-    bk_on: "assets/bk_on.webp?v=764d44fc",
+    bk_on: "assets/bk_on.webp?v=4caf42c9",
     bk_on_u: "assets/bk_on_u.webp?v=482e6e80",
     bk_on_u_k: "assets/bk_on_u_k.webp?v=bc21534e",
     bk_on_y: "assets/bk_on_y.webp?v=fa50aed2",
@@ -31839,6 +31839,7 @@ class Rs extends Phaser.Scene {
     }
   }
   openBuildMenu(e, t = null) {
+    this.events.emit("menuAcilir");
     this.closeMenu();
     this.insaDokun(e);
     let s = this.stage.buildSpots[e];
@@ -31891,6 +31892,7 @@ class Rs extends Phaser.Scene {
     this.events.emit("buildMenu", e);
   }
   openTowerMenu(e, t = !1, beklendi = !1) {
+    this.events.emit("menuAcilir");
     if (this.towers[e]?.birlesiyor) return;
     this.closeMenu();
     let s = this.towers[e];
@@ -34042,6 +34044,8 @@ class Os extends Phaser.Scene {
       t("rallySet", () => this.tutEvent("rallySet")),
       t("towerUpgraded", () => this.tutEvent("upgraded")),
       t("spellCast", () => this.tutEvent("spellCast")),
+      // menü açılınca üstteki eski bildirim çekilir: menünün tepesini örtmesin
+      t("menuAcilir", () => (this.toastC?.destroy(), (this.toastC = null))),
       t("menuClosed", () => {
         (this.closeInfo(), this.hideStrip());
       }));
