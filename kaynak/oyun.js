@@ -6028,6 +6028,36 @@ var $t = {
   "ar.destek": "Destek",
   "ar.toplam": "Takım toplamı: {v} vurdu, {y} yedi",
   "ar.kapat": "Tamam",
+  "st.ad": "Savaş Saatleri",
+  "st.ogle": "Vorgath Baskını",
+  "st.aksam": "Taht Turnuvası",
+  "st.gece": "Kızıl Gece",
+  "st.ogle.haber": "Vorgath uyandı! İki saat boyunca saldır, ittifakına puan kazandır.",
+  "st.aksam.haber": "Turnuva başladı! Üç düello, tek taht.",
+  "st.gece.haber": "Kızıl ay doğdu, kaleye yürüyorlar. Savunmaya gel!",
+  "st.acik": "Açık  ·  {t} kaldı",
+  "st.katildin": "Bugün katıldın",
+  "st.sonra": "{t} sonra",
+  "st.katil": "Katıl",
+  "st.bitti": "Tamamlandı",
+  "st.bekle": "Bekliyor",
+  "st.yarin": "Yarın yine savaşacaksın",
+  "st.saati": "Saat {s} olunca açılır",
+  "st.simdi": "{ad} şimdi açık!",
+  "st.siradaki": "{ad}  ·  {t} sonra",
+  "st.hafta": "Haftalık Şan",
+  "st.alindi": "Alındı",
+  "st.siralama": "Sıralama",
+  "st.siraBaslik": "Şan Sıralaması",
+  "st.siraAlt": "Ödüller pazartesi dağıtılır. Kazandığın Şan ittifakına da puan getirir.",
+  "st.kazandin": "+{n} Şan",
+  "st.tur": "Sıradaki Tur · {n}",
+  "st.esikUst": "Şan yükseldi",
+  "st.esikAd": "Savaş Saatleri",
+  "st.esikD": "Haftalık Şan hedefine ulaştın.",
+  "st.sonUst": "Hafta bitti",
+  "st.sonAd": "Şan Sıralaması",
+  "st.sonD": "Geçen haftanın ödülü.",
   "ar.takimin": "Takımın",
   "ar.katilir": "{ad}, {n}. bölümde takımına katılır",
   "bk.zafer": "Mühür Korundu",
@@ -7724,6 +7754,36 @@ var Ls = {
   "ar.destek": "Support",
   "ar.toplam": "Team total: {v} dealt, {y} taken",
   "ar.kapat": "OK",
+  "st.ad": "War Hours",
+  "st.ogle": "Vorgath Raid",
+  "st.aksam": "Throne Tournament",
+  "st.gece": "Crimson Night",
+  "st.ogle.haber": "Vorgath is awake! Strike for two hours and earn points for your alliance.",
+  "st.aksam.haber": "The tournament has begun! Three duels, one throne.",
+  "st.gece.haber": "The crimson moon is up and they march on your castle. Defend it!",
+  "st.acik": "Open  ·  {t} left",
+  "st.katildin": "You fought today",
+  "st.sonra": "In {t}",
+  "st.katil": "Join",
+  "st.bitti": "Done",
+  "st.bekle": "Waiting",
+  "st.yarin": "You will fight again tomorrow",
+  "st.saati": "Opens at {s}",
+  "st.simdi": "{ad} is open now!",
+  "st.siradaki": "{ad}  ·  in {t}",
+  "st.hafta": "Weekly Glory",
+  "st.alindi": "Claimed",
+  "st.siralama": "Ranking",
+  "st.siraBaslik": "Glory Ranking",
+  "st.siraAlt": "Rewards come on Monday. Your Glory also earns points for your alliance.",
+  "st.kazandin": "+{n} Glory",
+  "st.tur": "Next Round · {n}",
+  "st.esikUst": "Glory rises",
+  "st.esikAd": "War Hours",
+  "st.esikD": "You reached a weekly Glory goal.",
+  "st.sonUst": "The week is over",
+  "st.sonAd": "Glory Ranking",
+  "st.sonD": "Last week’s reward.",
   "ar.takimin": "Your team",
   "ar.katilir": "{ad} joins your team at stage {n}",
   "bk.zafer": "The Seal Holds",
@@ -30549,7 +30609,7 @@ class Os extends Phaser.Scene {
         ((t.haftaSeri = t.haftaSon === haftaNo() - 1 ? (t.haftaSeri ?? 0) + 1 : 1), (t.haftaSon = haftaNo()), istat("haftalik"));
         ((t.treasure += hzOdul(150)), (t.diamonds += ELMAS.haftalik), r.unshift({ rozet: "haftalik" }, { treasure: hzOdul(150) }, { diamonds: ELMAS.haftalik }));
       }
-      if (this.b.etk === "akin" && t.akinSon !== akinDilim()) {
+      if (this.b.etk === "akin" && !this.b.init0.saatli && t.akinSon !== akinDilim()) {
         ((t.akinSon = akinDilim()), istat("akin"));
         ((t.treasure += hzOdul(30)), (t.diamonds += ELMAS.akin), r.unshift({ rozet: "akin" }, { treasure: hzOdul(30) }, { diamonds: ELMAS.akin }));
       }
@@ -30558,6 +30618,12 @@ class Os extends Phaser.Scene {
         ((t.gunlukSeri = t.gunlukSon === dun ? (t.gunlukSeri ?? 0) + 1 : 1), (t.gunlukSon = gunTarih()), istat("gunluk"), (t.gunlukSeriEn = Math.max(t.gunlukSeriEn ?? 0, t.gunlukSeri)));
         ((t.treasure += hzOdul(40)), (t.diamonds += ELMAS.gunluk), tasEkle("cirak"), r.unshift({ rozet: "gunluk" }, { treasure: hzOdul(40) }, { diamonds: ELMAS.gunluk }, { tas: "cirak" }));
       }
+    }
+    // savaş saati: yenilen de katıldığı için puan alır
+    if (this.b.init0.saatli && stHak("gece") > 0) {
+      stKullan("gece");
+      let s0 = stPuan(e.victory ? 80 + Math.round(80 * (this.b.castleHp / this.b.castleMax)) : 40);
+      this.time.delayedCall(1800, () => this.toast(stSatir(s0)));
     }
     let basarimEk = { zafer: e.victory, can: this.b.castleHp, canMax: this.b.castleMax, hizli: this.b.hizliKaldi },
       basarimSonra = () => basarimKontrol(this, basarimEk);

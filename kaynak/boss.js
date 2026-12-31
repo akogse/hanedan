@@ -316,7 +316,7 @@ class Bekci extends Phaser.Scene {
   }
   kur() {
     let kay = bekciKayit();
-    ((kay.kul += 1), j());
+    this.data0.saatli ? stKullan(this.data0.saatli) : ((kay.kul += 1), j());
     this.sev = kay.sev;
     ((this.canT = bekciCan(this.sev)), (this.can = this.canT), (this.sert = Math.pow(1.13, this.sev - 1)));
     ((this.sure = BK_SURE), (this.puan = 0), (this.yikim = 0), (this.sevPuan = 0), (this.evre = 1), (this.kalkanT = 0), (this.sersemT = 0), (this.saldiriT = 1.2), (this.uyarilar = []), (this.mermiler = []), (this.bitti = !1), (this.t = 0), (this.dur = !1));
@@ -787,6 +787,7 @@ class Bekci extends Phaser.Scene {
     (istat("bekci"), j());
     Lig.puanYaz(kay.bugun);
     this.itt = Ittifak.puan(ittBekciPuan(this.yikim + oran));
+    this.st = this.data0.saatli ? stPuan(60 + Math.round(50 * Math.min(2, this.yikim + oran))) : null;
     this.kukre(1.1);
     this.sonra(this.atla ? 250 : 1100, () => this.events.emit("sonuc", { yikim: this.yikim, oran, sn, od, tas, rekor, puan, bugun: kay.bugun }));
   }
@@ -1026,10 +1027,11 @@ class BekciHud extends Phaser.Scene {
     c.add(F(this, 330, -205, 240, 80, m("ar.rapor2"), () => this.raporAc(), "stone", { size: 28 }));
     let alt = Yazi(this, 0, 180, m(s.yikim ? "bk.sonraki" : "bk.ipucu", { n: this.b.sev }), z(30, "#e9e1cc", "800"), 820);
     c.add(alt);
+    this.b.st && alt.setText(stSatir(this.b.st)).setColor("#ffd560");
     // ligdeki yeni yeri: geldiğinde aynı satıra yazılır
-    Lig.acik() && Lig.bugun(!0).then((v) => alt.scene && sigdir(alt.setScale(1).setText(m("lig.k" + v.kad) + "  ·  " + m("lig.sira", { n: v.sira, k: v.t.length }) + (this.b.itt ? "  ·  " + m("itt.kazandin", { n: this.b.itt }) : "")).setColor("#ffd560"), 820), () => {});
+    Lig.acik() && !this.b.st && Lig.bugun(!0).then((v) => alt.scene && sigdir(alt.setScale(1).setText(m("lig.k" + v.kad) + "  ·  " + m("lig.sira", { n: v.sira, k: v.t.length }) + (this.b.itt ? "  ·  " + m("itt.kazandin", { n: this.b.itt }) : "")).setColor("#ffd560"), 820), () => {});
     let iki = hak || reklam,
-      yeniden = () => (this.scene.stop(), this.b.scene.restart());
+      yeniden = () => (this.scene.stop(), this.b.scene.restart({}));
     c.add(F(this, iki ? -215 : 0, 266, 380, 92, m("end.map"), () => haritayaGec(this.b), iki ? "stone" : "gold", { size: 32 }));
     if (hak) c.add(F(this, 215, 266, 380, 92, m("bk.tekrar", { n: hak }), yeniden, "gold", { size: 32 }));
     else if (reklam) {

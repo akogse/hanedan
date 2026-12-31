@@ -7,7 +7,9 @@ service cloud.firestore {
     function hafta() { return int((gun() + 3) / 7); }
     function sira() { return string((gun() + 3) % 7); }
     function satir(y, e) {
-      return y.keys().hasOnly(['a', 'b', 'h', 'w', 'g', 't', 'k'])
+      return y.keys().hasOnly(['a', 'b', 'h', 'w', 'g', 't', 'k', 'e'])
+        // savaş saatlerinin haftalık Şan puanı: haftada en çok yedi gün x üç etkinlik
+        && (!('e' in y) || (y.e is int && y.e >= 0 && y.e <= 4000))
         && y.a is int && y.a >= 0 && y.a < 1000 && y.b is int && y.b >= 0 && y.b < 1000
         && y.h in ['aldric', 'sarya', 'velmora', 'thorgar']
         && y.w is int && y.w >= 0 && y.w < 100000000
@@ -60,7 +62,7 @@ service cloud.firestore {
           && y.a is int && y.a >= 0 && y.a < 1000 && y.b is int && y.b >= 0 && y.b < 1000
           && y.h in ['aldric', 'sarya', 'velmora', 'thorgar']
           && y.w is int && y.w >= 0 && y.w < 100000000 && y.k is int && y.k >= 0 && y.k < 100000
-          && y.v == hafta() && y.p is int && y.p >= 0 && y.p <= 4000 && y.pv is int && y.pp is int && y.pp >= 0;
+          && y.v == hafta() && y.p is int && y.p >= 0 && y.p <= 8000 && y.pv is int && y.pp is int && y.pp >= 0;
       }
       // puan yalnız artar, bir yazışta en çok 1000; biten haftanın puanı sonradan değişmez
       function puan(y, e) {

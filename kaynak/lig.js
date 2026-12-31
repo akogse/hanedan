@@ -92,7 +92,7 @@ var Lig = (() => {
   let belge = (d) => (d ? ac({ mapValue: { fields: d.fields ?? {} } }) : null),
     satir = () => {
       let l = durum();
-      return { a: l.a, b: l.b, h: P().hero, w: kralGucu().toplam, g: l.g, t: takimOzet(), k: duelloKayit().kupa };
+      return { a: l.a, b: l.b, h: P().hero, w: kralGucu().toplam, g: l.g, t: takimOzet(), k: duelloKayit().kupa, e: stKayit().p };
     },
     yazSatir = async (id) => ist("PATCH", "lig/" + id + "?updateMask.fieldPaths=" + encodeURIComponent("u.`" + (await anahtar()).uid + "`"), { fields: { u: { mapValue: { fields: { [(await anahtar()).uid]: sar(satir()) } } } } });
   // güç kuşağı yalnız en alt ligde ayrılır; üst ligleri yükselme zaten eşitler
@@ -188,12 +188,25 @@ var Lig = (() => {
       if (ligHafta(l.sonGun) < ligHafta(g)) {
         let hs = haftalik(d).findIndex((x) => x.uid === ben) + 1,
           yon = hs <= LIG_CIK && l.kad < 4 ? 1 : hs > d.length - LIG_CIK && d.length >= 30 && l.kad > 0 ? -1 : 0;
+        // haftanın Şan sıralaması (savaş saatleri)
+        let ss = sirala(d, (x) => x.e ?? 0),
+          sn = ss.findIndex((x) => x.uid === ben),
+          so = ss[sn].p > 0 ? ST_ODUL.find(([n]) => sn < n)?.[1] : 0;
+        if (so) ((P().diamonds = (P().diamonds ?? 0) + so), duyuruSira.push([ke.scene.getScene("Map"), { ikon: "rek_lig", ust: "st.sonUst", ad: "st.sonAd", d: "st.sonD", odul: [["ikon_yildiz", sn + 1 + ".", "#f4dc90"], ["ikon_elmas", "+" + so, "#9fd0ff"]] }]), duyuruSira.length === 1 && basarimGoster());
         ((s.haftaSon = { sira: hs, yon, kad: l.kad + yon }), (l.kad += yon));
       }
       ((P().diamonds = (P().diamonds ?? 0) + s.elmas), (P().treasure = (P().treasure ?? 0) + s.hazine), tas && tasEkle(tas));
     }
     ((l.sonGun = 0), (l.sonId = null), (onbellek = null), j());
     return s;
+  }
+  // savaş saatlerinin haftalık Şan sıralaması
+  async function san() {
+    await gonder();
+    let id = await katil(),
+      ben = (await anahtar()).uid;
+    await yazSatir(id);
+    return { ben, l: sirala(await tablo(id, !0), (x) => x.e ?? 0) };
   }
   // ----- düello: rakip listesi ligdeki satırlardan gelir (ek okuma yok); sonuç rakibin posta kutusuna yazılır -----
   async function rakipler() {
@@ -262,7 +275,7 @@ var Lig = (() => {
       else if (n) await ist("DELETE", "kapi/" + ad);
     }
   }
-  return { temizle, acik, bugun, hesap, puanYaz, gonder, rakipler, duelloYaz, posta, ist, sar, belge, satir, uid: async () => (await anahtar()).uid, appleBagla, appleIptal, hesapSil };
+  return { temizle, san, acik, bugun, hesap, puanYaz, gonder, rakipler, duelloYaz, posta, ist, sar, belge, satir, uid: async () => (await anahtar()).uid, appleBagla, appleIptal, hesapSil };
 })();
 
 // ===== Lig penceresi =====

@@ -16,7 +16,7 @@ oyun = open(os.path.join(k, 'ana_ekran.js'), encoding='utf-8').read() + '\n' + o
 # Vorgath ligi; Firebase kimliği derleyen ortamdan gelir (HK_FB_PROJE, HK_FB_ANAHTAR), depoda durmaz. Yoksa lig kapalıdır
 oyun = open(os.path.join(k, 'lig.js'), encoding='utf-8').read() + '\n' + open(os.path.join(k, 'ittifak.js'), encoding='utf-8').read() + '\n' + open(os.path.join(k, 'hesap.js'), encoding='utf-8').read() + '\n' + oyun
 if os.environ.get('HK_FB_PROJE'): oyun = 'var FB_AYAR = ' + json.dumps({'proje': os.environ['HK_FB_PROJE'], 'anahtar': os.environ.get('HK_FB_ANAHTAR', '')}) + ';\n' + oyun
-oyun = open(os.path.join(k, 'boss.js'), encoding='utf-8').read() + '\n' + open(os.path.join(k, 'duello.js'), encoding='utf-8').read() + '\n' + oyun
+oyun = open(os.path.join(k, 'boss.js'), encoding='utf-8').read() + '\n' + open(os.path.join(k, 'duello.js'), encoding='utf-8').read() + '\n' + open(os.path.join(k, 'saatli.js'), encoding='utf-8').read() + '\n' + oyun
 oyun = open(os.path.join(k, 'vakayiname.js'), encoding='utf-8').read() + oyun
 # arayüz bileşenleri; iç yuvalar geçidin okuduğu dosyadan gömülür (tek kaynak)
 import json

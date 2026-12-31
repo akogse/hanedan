@@ -191,7 +191,7 @@ class Duello extends Bekci {
   }
   kur() {
     let kay = duelloKayit();
-    ((kay.kul += 1), j());
+    this.data0.saatli ? stKullan(this.data0.saatli) : ((kay.kul += 1), j());
     ((this.sure = DU_SURE), (this.kal = [0, 0]), (this.kiz = [0, 0]), (this.basladiT = 1.1), (this.t = 0), (this.yuk = 0));
     this.kameraKur();
     let ar = M("du_arena") ? "du_arena" : "bk_arena";
@@ -319,6 +319,7 @@ class Duello extends Bekci {
     (r.uid ? (kay.liste = kay.liste?.filter((q) => q.uid !== r.uid)) : (kay.muh = (kay.muh ?? 0) + 1), istat("duello"), j());
     Lig.duelloYaz(r, galip, dk);
     this.itt = Ittifak.puan(galip ? 30 : 10);
+    this.st = this.data0.saatli ? stPuan(galip ? 50 + 10 * this.data0.tur : 20) : null;
     for (let h of this.takim(galip ? 0 : 1)) if (h.sag && Q(h.sanat + "_yetenek")) h.oyna(h.sanat + "_yetenek", 1);
     V(galip ? "zafer" : "boss_uyari", { volume: 0.8 });
     this.sonra(this.atla ? 250 : 1300, () => this.events.emit("sonuc", { galip, dk, od, kupa: kay.kupa, rakip: r }));
@@ -369,8 +370,9 @@ class DuelloHud extends BekciHud {
   sonuc(s) {
     this.dy?.destroy();
     this.alt.forEach((q) => q.setVisible(!1));
-    let hak = duelloHak(),
-      PH = this.b.itt ? 800 : 740,
+    let st = this.b.st,
+      hak = st ? (stDurum("aksam").oyna ? stHak("aksam") : 0) : duelloHak(),
+      PH = this.b.itt || st ? 800 : 740,
       ust = -PH / 2,
       alt = PH / 2 - 112,
       c = this.pencere(m(s.galip ? "du.galip" : "du.maglup"), 1000, PH),
@@ -388,10 +390,10 @@ class DuelloHud extends BekciHud {
       let x = (k - (par.length - 1) / 2) * 250;
       c.add([wt(C(this, x - 46, ust + 522, i, 1).setOrigin(0.5), 66), Yazi(this, x, ust + 522, "+" + sayiYaz(n), z(36, "#ffd27a", "900"), 0, 0)]);
     });
-    this.b.itt && y(m("itt.kazandin", { n: this.b.itt }), ust + 586, z(28, "#9fd0ff", "800"));
+    (st || this.b.itt) && y(st ? stSatir(st) : m("itt.kazandin", { n: this.b.itt }), ust + 586, z(28, "#9fd0ff", "800"));
     c.add([F(this, hak ? -215 : 0, alt, 380, 92, m("end.map"), () => haritayaGec(this.b), hak ? "stone" : "gold", { size: 32 })]);
     c.add(F(this, 316, ust + 180, 240, 80, m("ar.rapor2"), () => this.raporAc(), "stone", { size: 28 }));
-    if (hak) c.add(F(this, 215, alt, 400, 92, m("du.yeni", { n: hak }), () => haritayaGec(this.b, { duello: !0 }), "gold", { size: 32 }));
+    if (hak) c.add(F(this, 215, alt, 400, 92, m(st ? "st.tur" : "du.yeni", { n: hak }), () => (st ? stDuello(this.b) : haritayaGec(this.b, { duello: !0 })), "gold", { size: 32 }));
     (c.setScale(0.9).setAlpha(0), this.tweens.add({ targets: c, scale: Math.min(1, (T - 60) / 1040), alpha: 1, duration: 260, ease: "Back.Out" }));
     s.galip && odulSesi(this);
   }

@@ -291,7 +291,7 @@ def _():
         if not os.path.exists(t): return m.group(0)
         with open(t, 'rb') as f: return '"' + m.group(1) + '?v=' + hashlib.md5(f.read()).hexdigest()[:8] + '"'
     yv = json.loads(oku('araclar/yuvalar.json')); yv.pop('_aciklama', None)
-    kod = 'const YUVALAR = ' + json.dumps(yv, separators=(',', ':')) + ';\n' + oku('kaynak/arayuz.js') + oku('kaynak/vakayiname.js') + oku('kaynak/boss.js') + '\n' + oku('kaynak/duello.js') + '\n' + oku('kaynak/lig.js') + '\n' + oku('kaynak/ittifak.js') + '\n' + oku('kaynak/hesap.js') + '\n' + oku('kaynak/ana_ekran.js') + '\n' + oku('kaynak/pencereler.js') + '\n' + oku('kaynak/ogretici.js') + '\n' + oku('kaynak/gelir.js') + oku('kaynak/analitik.js') + '\n' + oku('kaynak/oyun.js')
+    kod = 'const YUVALAR = ' + json.dumps(yv, separators=(',', ':')) + ';\n' + oku('kaynak/arayuz.js') + oku('kaynak/vakayiname.js') + oku('kaynak/boss.js') + '\n' + oku('kaynak/duello.js') + '\n' + oku('kaynak/saatli.js') + '\n' + oku('kaynak/lig.js') + '\n' + oku('kaynak/ittifak.js') + '\n' + oku('kaynak/hesap.js') + '\n' + oku('kaynak/ana_ekran.js') + '\n' + oku('kaynak/pencereler.js') + '\n' + oku('kaynak/ogretici.js') + '\n' + oku('kaynak/gelir.js') + oku('kaynak/analitik.js') + '\n' + oku('kaynak/oyun.js')
     sys.path.insert(0, yol('kaynak')); sys.dont_write_bytecode = True
     import kozmetik_liste
     kod = kozmetik_liste.satir(yol()) + kod

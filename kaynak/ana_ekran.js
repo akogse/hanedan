@@ -74,7 +74,7 @@ function keseYaz(t, n) {
   t?.active && (t.setText(sayiYaz(n)), t._sig?.());
 }
 function arenaHazir() {
-  return [duelloHak() > 0, bekciAcik() && bekciHak() > 0, gunlukAcik() && !gunlukBitti()].filter(Boolean).length;
+  return [stHazir() > 0, duelloHak() > 0, bekciAcik() && bekciHak() > 0, gunlukAcik() && !gunlukBitti()].filter(Boolean).length;
 }
 function pazarHazir(sc) {
   return (sandikDoldu() ? 0 : (reklamKayit().gunSandik ?? 0) < REKLAM.gunIlkCift ? 1 : 0) + (["ors", "okcu", "mahzen"].some((k) => sc.miniHazir(k)) ? 1 : 0);
@@ -128,7 +128,8 @@ function anaAlt(sc) {
   }
 }
 // --- kart sayfası: her kart tek resim, ad, bir cümle, bir durum, bir düğme ---
-function kartSayfa(sc, baslik, kartlar) {
+// ek: kartların altındaki serit { boy, ciz(t, y) }
+function kartSayfa(sc, baslik, kartlar, ek) {
   let gor = [...new Set(kartlar.map((k) => k.g))];
   sc.agirYeni = gor.filter((k) => AGIR.test(k));
   sc.openModal(() => {
@@ -142,7 +143,8 @@ function kartSayfa(sc, baslik, kartlar) {
       iki = (sigan - (n - 1) * ARA) / n < 330,
       sut = iki ? Math.ceil(n / 2) : n,
       KW = Math.min(540, (sigan - (sut - 1) * ARA) / sut),
-      KH = iki ? (w - 170 - 24 - ARA) / 2 : Math.min(780, w - 210),
+      PAY = ek ? ek.boy + 24 : 0,
+      KH = iki ? (w - 170 - 24 - ARA - PAY) / 2 : Math.min(780, w - 210 - PAY),
       // iki sıralı (dar ekran) kartta düğme yok, kartın kendisi düğme: resme yer kalır
       IH = KH - 12 - (iki ? 226 : 316),
       IW = KW - 24;
@@ -150,7 +152,7 @@ function kartSayfa(sc, baslik, kartlar) {
       let sira = Math.floor(i / sut),
         busira = sira ? n - sut : sut,
         x = T / 2 + ((i % sut) - (busira - 1) / 2) * (KW + ARA),
-        y = iki ? 160 + KH / 2 + sira * (KH + ARA) : 160 + (w - 180) / 2,
+        y = iki ? 160 + KH / 2 + sira * (KH + ARA) : 160 + (w - 180 - PAY) / 2,
         c = sc.add.container(x, y);
       t.add(c);
       c.add(sc.add.rectangle(0, 0, KW - 20, KH - 20, 0x0b1430, 1));
@@ -181,15 +183,16 @@ function kartSayfa(sc, baslik, kartlar) {
       let durum = anaYazi(sc, 0, ust + 146, k.kilit || k.durum || "", 32, k.kilit ? "#ffb98a" : "#9fd0ff", 0.5, KW - 116);
       c.add(durum);
       let bas = async () => {
-        if (k.kilit) return sc.toast(k.kilit);
+        if (k.kilit || k.neden) return sc.toast(k.kilit || k.neden);
         V("ui_tik");
         k.yerinde ? await k.git(c, durum) : (sc.closeModal(), k.git());
       };
       let kz = sc.add.zone(0, iki ? 0 : -70, KW, iki ? KH : KH - 150).setInteractive({ useHandCursor: !0 });
       (kz.on("pointerup", bas), c.add(kz));
-      iki || c.add(F(sc, 0, KH / 2 - 82, KW - 120, 88, k.kilit ? m("common.locked") : (k.dugme ?? m("ana.gir")), bas, k.kilit ? "stone" : "gold", {}));
+      iki || c.add(F(sc, 0, KH / 2 - 82, KW - 120, 88, k.kilit ? m("common.locked") : (k.dugme ?? m("ana.gir")), bas, k.kilit || k.sonuk ? "stone" : "gold", {}));
       !k.kilit && k.n > 0 && c.add(bildirimMuhru(sc, KW / 2 - 42, -KH / 2 + 42, 26, k.n));
     });
+    ek?.ciz(t, w - 20 - ek.boy / 2);
     return [t, ds(sc, T - Math.max(Be, 30) - 56, 86, () => sc.closeModal(), 96)];
   });
 }
@@ -203,7 +206,7 @@ function arenaAc(sc) {
     ...(Lig.acik() ? [{ g: "itt_savas", odakY: 0.6, ad: m("ana.ittSavas"), alt: m("ana.itt"), durum: m(Ittifak.kay().id ? "ana.acik" : "ana.ittYok"), git: () => sc.etkinlikler("ittifak") }] : []),
     { g: "son_sahne", ad: m("ana.sonKale"), alt: m("ana.sonKaleD"), durum: m("map.endlessRecord", { n: P().sonsuzRekor ?? 0 }), kilit: s16 ? null : m("map.endlessLocked"), git: () => sc.stagePanel(SONSUZ) },
     { g: "perde_4", odak: 0.8, ad: m("ana.sefer"), alt: m("ana.seferD"), durum: gA ? m(gunlukBitti() ? "daily.done" : "ana.hazir") : "", kilit: gA ? null : m("daily.locked"), n: gA && !gunlukBitti() ? 1 : 0, git: () => sc.etkinlikler("sefer") },
-  ]);
+  ], { boy: 130, ciz: (t, y) => stArenaSerit(sc, t, y) });
 }
 function orduAc(sc) {
   let puan = Math.max(0, tacPuan() - tacHarcanan()),
@@ -378,7 +381,7 @@ function brifingAc(sc, e) {
     }
     let basla = () => {
         let l = takviyeOde(sc, tk);
-        l && sc.scene.start("Battle", { stageId: e.id, mod: sc.secMod ?? "normal", gunluk: e.gunluk ?? null, etk: e.etk ?? null, kurallar: e.kurallar ?? null, takviye: l });
+        l && sc.scene.start("Battle", { stageId: e.id, mod: sc.secMod ?? "normal", gunluk: e.gunluk ?? null, etk: e.etk ?? null, kurallar: e.kurallar ?? null, takviye: l, saatli: e.saatli ?? null });
       },
       sb = F(sc, RX, PH / 2 - 126, 620, 128, m("map.play"), basla, "gold", {});
     (t.add(sb), sc.tweens.add({ targets: sb, scale: 1.03, duration: 900, yoyo: !0, repeat: -1, ease: "Sine.InOut", delay: 400 }));
