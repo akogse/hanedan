@@ -109,7 +109,7 @@ var('hata_raporu', 'N113: otomatik hata raporu (çevrimdışı kuyruk)', r'hk-ra
 var('kale_uyarisi', 'T25: kale tehlike sesi hiç çalmıyordu (maxCastleHp)', r'this\.castleHp <= this\.castleMax \* 0\.3')
 yok('kale_uyarisi_2', 'Tanımsız alan adı', r'\.maxCastleHp\b')
 var('boss_cubugu_sizinti', 'T19: boss çubuğu her boss için Graphics sızdırıyordu', r'this\.bossFill\?\.destroy\(\)')
-var('kus_tween_sizinti', 'T19: kuş kanat tween\'i kuş silinince kalıyordu', r'fl\.remove\(\), u\.destroy\(\)')
+var('kus_tween_sizinti', 'T19: kuş kanat tween\'i kuş silinince kalıyordu', r'f: d\.frames \* 40, duration: n, onUpdate: \(\) => u\.active')
 var('en_tekil', 'N102: İngilizcede "1 days / 1 stars"', r'\(wave\|star\|day\|tower\|level\)s', yer=r'function m\(')
 var('gecis_siyah', 'N76: sahne geçişinde kahverengi kare', r'backgroundColor: "#000000"')
 var('ogretici_doku_bekler', 'N99: öğretici kartında eksik doku (siyah kare)', r'await dokuHazir\(this, \[t\]\)', yer=r'async messageCard\(')

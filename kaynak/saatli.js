@@ -123,7 +123,7 @@ function stSerit(sc, t, y) {
     CG = GN - 410 - (Lig.acik() ? 420 : 90);
   t.add(us(sc, GN, 176).setPosition(T / 2, y));
   t.add([wt(C(sc, X0 + 92, y, "etk_i_san", 1).setOrigin(0.5), 112), Yazi(sc, X0 + 160, y - 26, sayiYaz(k.p), z(46, "#ffe39a", "900"), 0, 0), Yazi(sc, X0 + 160, y + 26, m("st.hafta"), z(30, "#e9e1cc", "800"), 200, 0)]);
-  t.add([sc.add.rectangle(CX, y - 20, CG, 18, 1311753).setOrigin(0, 0.5).setStrokeStyle(3, 9072444), sc.add.rectangle(CX, y - 20, Math.max(2, CG * Math.min(1, k.p / SN)), 14, 14200904).setOrigin(0, 0.5)]);
+  t.add(Cubuk(sc, CX + CG / 2, y - 20, CG + 96, 60, "altin").ver(k.p / SN));
   ST_ESIK.forEach(([p, el], i) => {
     let x = CX + (CG * p) / SN,
       al = k.esik > i;
@@ -168,9 +168,8 @@ function stSiralama(sc) {
           let s = l.indexOf(x) + 1,
             y = -PH / 2 + 222 + i * 78,
             o = ST_ODUL.find(([n]) => s <= n)?.[1],
-            sen = x.uid === ben,
-            g = sc.add.graphics();
-          (g.fillStyle(sen ? 13081150 : 1582648, sen ? 0.3 : 0.55), g.fillRoundedRect(SX, y - 34, LW, 68, 14), t.add(g));
+            sen = x.uid === ben;
+          t.add(Satir(sc, SX, y, LW, 74, sen));
           t.add(s <= 3 && M("madalya_" + s) ? wt(sc.add.image(SX + 46, y, "madalya_" + s), 60) : Yazi(sc, SX + 46, y, String(s), z(34, "#cfc6ae", "900")));
           he[x.h] && t.add(Ae(sc, SX + 114, y, 26, "kahraman_" + x.h + "_portre", he[x.h].color));
           t.add([Yazi(sc, SX + 160, y, ligAd(x) + (sen ? "  ·  " + m("lig.sen") : ""), z(33, sen ? "#ffe39a" : "#e9e1cc", "800"), 330, 0), Yazi(sc, SX + 590, y, sayiYaz(x.p), z(36, "#f4dc90", "900"), 0, 1)]);

@@ -319,9 +319,8 @@ function ligCiz(sc, t, v, PW, PH) {
       let s = sayfa * KOL + i + 1,
         y = UST + 82 + i * SH,
         ben = x.uid === v.ben,
-        rk = x.uid === v.rakip?.uid,
-        g = sc.add.graphics();
-      (g.fillStyle(ben ? 13081150 : 16777215, ben ? 0.26 : i % 2 ? 0.035 : 0.08), g.fillRoundedRect(SX, y - SH / 2 + 3, LW, SH - 6, 10), ic.add(g));
+        rk = x.uid === v.rakip?.uid;
+      ic.add(Satir(sc, SX, y, LW, SH - 2, ben));
       yz(SX + 52, y, String(s), z(34, s === 1 ? "#ffd560" : s <= 3 ? "#e8d7a8" : "#cfc6ae", "900"), 0.5);
       if (he[x.h]) ic.add(Ae(sc, SX + 128, y, 22, "kahraman_" + x.h + "_portre", he[x.h].color));
       yz(SX + 172, y, ligAd(x) + (ben ? "  ·  " + m("lig.sen") : rk ? "  ·  " + m("lig.rakip") : ""), z(32, ben ? "#ffe39a" : rk ? "#ff9a7a" : "#e9e1cc", ben || rk ? "900" : "800"), 0, 520);

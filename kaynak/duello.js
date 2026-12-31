@@ -1,8 +1,11 @@
 // ===== TAHT DÜELLOSU: dört kahramana karşı başka bir oyuncunun dört kahramanı (27 Ara). =====
 // Rakip çevrimiçi değildir: ligdeki satırında duran takım özetiyle (can, güç) kurulur, onu oyun yönetir. Altyapı Bekci sahnesidir.
-var DU_SURE = 40, // otomatik savaş (31 Ara)
+var DU_SURE = 26, // otomatik savaş (31 Ara)
+  // canlar dövüş başında iki takımın gerçek vuruş gücüne göre ölçeklenir: seviye, eşya, ünvan ne olursa olsun teke tek ~9, dörde dört ~15 sn.
+  // İki tarafa aynı çarpan uygulanır, yani kimin daha güçlü olduğu değişmez.
+  DU_HEDEF = [0, 8, 8.5, 9, 9.5],
+  DU_KRITIK = 0.18,
   DU_HAK = 5,
-  DU_CAN = 1.15,
   DU_YER = { aldric: [1240, 1330], thorgar: [1120, 1570], sarya: [800, 1190], velmora: [720, 1470] };
 
 function duelloKayit() {
@@ -48,7 +51,6 @@ class DuelloKahraman extends BekciKahraman {
     ((this.taraf = taraf), (this.gunun = !1));
     if (veri) this.sev = veri.sev;
     if (veri) ((this.guc = veri.guc), (this.carp = { hiz: 1, kritik: 0.05, bekleme: 1, buyuGuc: 1 }), (this.canT = veri.can));
-    this.can = this.canT = Math.round(this.canT * DU_CAN);
     ((this.yuz = taraf ? -1 : 1), (this.emirT = 0), (this.sersem = 0), (this.muhur = 0));
     this.buyuKur(0.24);
     if (this.isaret) {
@@ -56,7 +58,7 @@ class DuelloKahraman extends BekciKahraman {
       M(hk) && this.isaret.setTexture(hk).setDisplaySize(212, 74);
       this.isaretB = [this.isaret.scaleX, this.isaret.scaleY];
     }
-    this.br = [s.add.rectangle(0, 0, 126, 18, 1311753).setOrigin(0, 0.5).setStrokeStyle(3, taraf ? 9055782 : 9072444), s.add.rectangle(0, 0, 120, 12, taraf ? 14172722 : 6992200).setOrigin(0, 0.5)];
+    this.br = Cubuk(s, 0, 0, 190, 46, taraf ? "kirmizi" : "yesil");
   }
   get menzil() {
     return this.yakin ? 190 : 780;
@@ -78,15 +80,16 @@ class DuelloKahraman extends BekciKahraman {
   darbe(n, vuran, kr, sp) {
     if (!this.sag || this.s.bitti) return;
     if (this.muhur > 0) n *= 1.35;
-    // savaş uzadıkça iki taraf da daha sert vurur: denk takımlar da 25 saniyede sonuçlanır
-    n *= 1 + Math.max(0, this.s.t - 13) * 0.12;
+    // savaş uzadıkça iki taraf da daha sert vurur: denk takımlar da kilitlenmez
+    n *= 1 + Math.max(0, this.s.t - 11) * 0.2;
     let ham = n;
     if (this.s.kal[this.taraf] > 0) n *= 0.5;
     n = Math.max(1, Math.round(n * (1 - this.def.armor * 0.7)));
     ((this.ist.alinan += Math.min(n, this.can)), (this.ist.engel += Math.max(0, ham - n)));
     arVurdu(vuran, Math.min(n, this.can), kr, sp);
     this.can -= n;
-    this.s.fx.damageNumber(this.x, this.y - 230, n, !!kr);
+    this.s.fx.damageNumber(this.x, this.y - 230, n, !!kr, !0);
+    kr && (this.s.sars(150, 0.007), this.s.fx.ring(this.x, this.y - 90, 150, 16757575, 420, 8));
     this.img.setTint(16746632);
     this.s.sonra(90, () => this.img.scene && this.img.clearTint());
     if (this.can > 0) return;
@@ -155,15 +158,15 @@ class DuelloKahraman extends BekciKahraman {
     this.golge.setPosition(this.x, this.y).setDepth(-800);
     this.isaret?.setPosition(this.x, this.y).setDepth(-799).setVisible(this.sag).setAlpha(0.85);
     let by = this.y - 262;
-    this.br[0].setPosition(this.x - 63, by).setDepth(2800).setVisible(this.sag);
-    this.br[1].setPosition(this.x - 60, by).setDepth(2801).setVisible(this.sag);
-    this.br[1].width = 120 * Math.max(0, this.can / this.canT);
+    this.br.setPosition(this.x, by).setDepth(2800).setVisible(this.sag);
+    this.br.ver(Math.max(0, this.can / this.canT));
   }
   vur() {
     let s = this.s,
       q = this.hedef,
-      kr = Math.random() < (this.id === "sarya" ? 0.25 : 0) + (this.carp.kritik ?? 0),
-      n = mt(this.def.damage) * this.guc * (kr ? 2 : 1);
+      // anlık şans: kritik 2,2–3,2 kat vurur; canı azalan kahraman son gücüyle daha sık kritik yakalar
+      kr = Math.random() < DU_KRITIK + (this.id === "sarya" ? 0.12 : 0) + (this.carp.kritik ?? 0) + (this.can < this.canT * 0.35 ? 0.2 : 0),
+      n = mt(this.def.damage) * this.guc * (0.85 + Math.random() * 0.3) * (kr ? 2.2 + Math.random() : 1);
     Ie("ses_kahraman_" + this.id + "_saldiri", null, { volume: 0.35, minGapMs: 260, maxLive: 1 });
     if (this.yakin) return void s.sonra(140, () => q.sag && Math.hypot(q.x - this.x, q.y - this.y) < 330 && (s.fx.hitSpark(q.x, q.y - 120), q.darbe(n, this, kr)));
     s.mermi(this.id === "sarya" ? "ok" : "buyu", this.x + this.yuz * 40, this.y - 165, q.x, q.y - 120, 0.3, () => q.darbe(n, this, kr));
@@ -193,19 +196,32 @@ class Duello extends Bekci {
     let kay = duelloKayit();
     this.data0.saatli ? stKullan(this.data0.saatli) : ((kay.kul += 1), j());
     ((this.sure = DU_SURE), (this.kal = [0, 0]), (this.kiz = [0, 0]), (this.basladiT = 1.1), (this.t = 0), (this.yuk = 0));
-    this.kameraKur();
+    let kn = Math.max(BK_SIRA.filter(kahramanAcik).length, Object.keys(takimAc(this.data0.rakip.t)).length);
+    this.kameraKur([1, 1.6, 1.35, 1.15][kn] ?? 1, kn < 4 ? 1000 + (4 - kn) * 75 : void 0);
     let ar = M("du_arena") ? "du_arena" : "bk_arena";
     this.add.image(0, 0, ar).setOrigin(0).setDisplaySize(3072, 2048).setDepth(-2000);
     this.cukur = ar === "bk_arena";
     this.kahr = BK_SIRA.filter(kahramanAcik).map((id) => new DuelloKahraman(this, id, ...Object.values(this.zemin(...DU_YER[id])), 0));
     let rt = takimAc(this.data0.rakip.t);
     this.rak = BK_SIRA.filter((id) => rt[id]).map((id) => new DuelloKahraman(this, id, ...Object.values(this.zemin(3072 - DU_YER[id][0], DU_YER[id][1])), 1, rt[id]));
+    this.canOlcekle();
     this.secili = this.kahr[0];
     this.bas = { x: 1536, y: 1000 };
     this.hizVer(P().arenaHiz === 2 ? 2 : 1);
     this.basladi = !0;
     this.scene.launch("DuelloHud");
     V("bolum_baslangic", { volume: 0.8 });
+  }
+  // savaşın boyu: iki takımın birbirini bitirme süresinin ortası hedefe çekilir
+  canOlcekle() {
+    let sn = (a, b) => {
+        let zirh = b.reduce((q, h) => q + h.def.armor * 0.7, 0) / b.length,
+          guc = a.reduce((q, h) => q + (((h.def.damage[0] + h.def.damage[1]) / 2) * h.guc * (h.carp.hiz ?? 1) * (1 + 1.7 * (DU_KRITIK + (h.id === "sarya" ? 0.12 : 0) + (h.carp.kritik ?? 0)))) / (h.def.rate * AR_VURUS), 0);
+        return b.reduce((q, h) => q + h.canT, 0) / Math.max(1, guc * (1 - zirh));
+      },
+      k = DU_HEDEF[Math.min(4, Math.max(this.kahr.length, this.rak.length))] / Math.sqrt(sn(this.kahr, this.rak) * sn(this.rak, this.kahr));
+    // vuruşlar tek haneli kalmasın: hasar da can da aynı oranda büyütülür
+    for (let h of [...this.kahr, ...this.rak]) ((h.guc *= 10), (h.can = h.canT = Math.max(1, Math.round(h.canT * k * 10))));
   }
   // kaçışı büyü işareti kendisi yönetir (isaret)
   kacis() {}
@@ -352,9 +368,9 @@ class DuelloHud extends BekciHud {
       let iw = G0 * 0.839,
         ih = fr.displayHeight * 0.384,
         x0 = t ? G0 / 2 - G0 * 0.08 : -G0 / 2 + G0 * 0.08,
-        dol = this.add.rectangle(x0, 20, iw, ih, t ? 12986408 : 3049420).setOrigin(t ? 1 : 0, 0.5),
+        dol = this.add.image(x0, 20, "ui_dolgu_" + (t ? "kirmizi" : "mavi")).setOrigin(t ? 1 : 0, 0.5).setDisplaySize(iw, ih),
         ad = Yazi(this, 0, -34, t ? rakipAd(b.data0.rakip) : m("lig.sen"), { ...rolStil("deger_altin"), stroke: "#120a04", strokeThickness: 4 }, G0 - 60);
-      c.add([this.add.rectangle(x0, 20, iw, ih, 1311753).setOrigin(t ? 1 : 0, 0.5), dol, fr, ad]);
+      c.add([this.add.image(x0, 20, "ui_dolgu_mavi").setOrigin(t ? 1 : 0, 0.5).setDisplaySize(iw, ih).setTint(0x1c1c2a), dol, fr, ad]);
       return { dol, iw, t };
     });
     let sureLv = this.add.nineslice(T / 2, 78, "z_fiyat_plakasi", void 0, 180, 70, 40, 40, 28, 28);
@@ -370,7 +386,7 @@ class DuelloHud extends BekciHud {
   update(_, d) {
     let b = this.b;
     if (!b?.basladi) return;
-    for (let c of this.cub) c.dol.width += (c.iw * b.oran(c.t) - c.dol.width) * Math.min(1, d / 140);
+    for (let c of this.cub) c.dol.displayWidth += (c.iw * b.oran(c.t) - c.dol.displayWidth) * Math.min(1, d / 140);
     this.sureYaz(b.sure);
     this.yuvaAdim();
   }

@@ -78,7 +78,7 @@ class BekciKahraman {
     this.ky = kiyafet(id);
     this.sanat = this.ky?.art ?? "kahraman_" + id;
     this.olcek = 238 / 153;
-    this.golge = s.add.ellipse(x, y, 150, 44, 0, 0.34);
+    this.golge = Golge(s, x, y, 150, 44, 0.5);
     this.isaret = M("sv_secim") ? s.add.image(x, y, "sv_secim").setDisplaySize(190, 62) : null;
     this.img = Ft(s, this.sanat + "_yuru", "kahraman_" + id, this.olcek);
     this.isaretB = this.isaret && [this.isaret.scaleX, this.isaret.scaleY];
@@ -269,7 +269,7 @@ class Bekci extends Phaser.Scene {
       for (let sn of [ky, "kahraman_" + id]) if (sn) l.push(...["_yuru", "_yuru_on", "_yuru_arka", "_bekle", "_saldiri", "_yetenek", "_olum", "_kalk"].map((q) => sn + q).filter((k) => k in et));
       l.push("kahraman_" + id, "kahraman_" + id + "_portre", ...he[id].spells.map((sp, i) => buyuIkon(id, i, sp.id)), "usta_" + id, "efx_usta_" + id);
     }
-    l.push("efx_kuzgun_suru", "efx_meteor", "efx_ates", "efx_kraliyet_muhafizi", "efx_kalkan_duvari", "efx_avci_isareti", "efx_yildirim", "efx_buz", "efx_ors_darbesi", "sv_secim", "sv_boss_cerceve", "sv_boss_dolgu", "isaret_dustu", "brf_kahraman_yuva", "dugme_yuvarlak", "ikon_duraklat", "ikon_hiz", "z_fiyat_plakasi", "z_isik", "brf_baslik_kurdelesi", "vinyet");
+    l.push("efx_kuzgun_suru", "efx_meteor", "efx_ates", "efx_kraliyet_muhafizi", "efx_kalkan_duvari", "efx_avci_isareti", "efx_yildirim", "efx_buz", "efx_ors_darbesi", "sv_secim", "sv_boss_cerceve", "sv_boss_dolgu", "isaret_dustu", "brf_kahraman_yuva", "dugme_yuvarlak", "efx_halka", ...Object.keys(zt).filter((k) => /^(ui_|portre_)/.test(k)), "ikon_duraklat", "ikon_hiz", "z_fiyat_plakasi", "z_isik", "brf_baslik_kurdelesi", "vinyet");
     return [...new Set(l)].filter((k) => k in zt || k in et);
   }
   create() {
@@ -364,14 +364,15 @@ class Bekci extends Phaser.Scene {
     this.sars(1300, 0.004);
     V("tas_kaydirma", { volume: 0.6 });
   }
-  kameraKur() {
+  // yak: az kişilik dövüşte kamera yaklaşır, kahramanlar büyük görünür
+  kameraKur(yak = 1, merkez) {
     // kamera: arena ekranı bütünüyle örter, güvenli bölge her oranda görünür
     let c = this.cameras.main,
-      kk = Math.max(T / 3072, w / 2048),
+      kk = Math.max(T / 3072, w / 2048) * yak,
       vh = w / kk;
     this.kk = kk;
     this.gorunur = { x0: 1536 - T / kk / 2, x1: 1536 + T / kk / 2, y0: 0, y1: 0 };
-    let cy = Phaser.Math.Clamp(vh < 1300 ? 1000 : 1040, vh / 2, 2048 - vh / 2);
+    let cy = Phaser.Math.Clamp(merkez ?? (vh < 1300 ? 1000 : 1040), vh / 2, 2048 - vh / 2);
     ((this.gorunur.y0 = cy - vh / 2), (this.gorunur.y1 = cy + vh / 2));
     (c.setZoom(kk * q), c.centerOn(1536, cy), c.fadeIn(420, 0, 0, 0));
     this.fx = new Ps(this);
@@ -686,7 +687,7 @@ class Bekci extends Phaser.Scene {
     this.golgeKol(y, k);
   }
   golgeKol(y, k) {
-    let g = ((this.kolG ??= {})[y] ??= this.add.ellipse(0, 0, 260, 84, 0, 0.32).setDepth(-710)),
+    let g = ((this.kolG ??= {})[y] ??= Golge(this, 0, 0, 260, 84, 0.5).setDepth(-710)),
       yer = k.yer ?? Math.max(1500, k.y + 40),
       u = Phaser.Math.Clamp((yer - k.y) / 900, 0, 1);
     g.setPosition(k.x, yer).setScale(1 - u * 0.4).setAlpha((1 - u) * (this.yuk > 5 && !k.yer ? 0 : 1) * (k.dus || k.y < 1300 ? 0 : 1));
@@ -846,11 +847,11 @@ class BekciHud extends Phaser.Scene {
       ih = fr.displayHeight * 0.384,
       x0 = -G0 / 2 + G0 * 0.08,
       yc = 24 - 0.004 * fr.displayHeight;
-    this.iz = this.add.rectangle(x0, yc, iw, ih, 15909238, 0.55).setOrigin(0, 0.5);
+    this.iz = this.add.image(x0, yc, "ui_dolgu_altin").setOrigin(0, 0.5).setDisplaySize(iw, ih).setAlpha(0.6);
     this.dol = this.add.tileSprite(x0, yc, iw, ih, "sv_boss_dolgu").setOrigin(0, 0.5);
     ((this.dol.tileScaleY = ih / 32), (this.iw = iw));
     let ad = Yazi(this, 0, -36, G(m("bk.kisa")) + "  ·  " + m("bk.sev", { n: b.sev }), { ...rolStil("deger_altin"), stroke: "#120a04", strokeThickness: 4 });
-    c.add([this.add.rectangle(x0, yc, iw, ih, 1311753).setOrigin(0, 0.5), this.iz, this.dol, fr, this.add.nineslice(0, -36, "z_fiyat_plakasi", void 0, ad.width + 150, 68, 40, 40, 28, 28), ad]);
+    c.add([this.add.image(x0, yc, "ui_dolgu_mavi").setOrigin(0, 0.5).setDisplaySize(iw, ih).setTint(0x1c1c2a), this.iz, this.dol, fr, this.add.nineslice(0, -36, "z_fiyat_plakasi", void 0, ad.width + 150, 68, 40, 40, 28, 28), ad]);
     Cam(this, c.list.at(-2), c);
     this.sureT = Yazi(this, 0, 92, "", { ...rolStil("deger_altin"), fontSize: "44px", stroke: "#120a04", strokeThickness: 5 });
     c.add([this.add.nineslice(0, 92, "z_fiyat_plakasi", void 0, 210, 66, 40, 40, 28, 28), this.sureT]);
@@ -874,7 +875,7 @@ class BekciHud extends Phaser.Scene {
     let b = this.b;
     if (!b?.basladi) return;
     let o = b.can / b.canT;
-    (this.dol.setSize(Math.max(1, this.iw * o), this.dol.height).setVisible(o > 0), (this.iz.width += (this.iw * o - this.iz.width) * Math.min(1, d / 260)), (this.dol.tilePositionX -= d * 0.03));
+    (this.dol.setSize(Math.max(1, this.iw * o), this.dol.height).setVisible(o > 0), (this.iz.displayWidth += (this.iw * o - this.iz.displayWidth) * Math.min(1, d / 260)), (this.dol.tilePositionX -= d * 0.03));
     this.sureYaz(b.sure);
     this.yuvaAdim();
   }
@@ -887,15 +888,16 @@ class BekciHud extends Phaser.Scene {
     for (let y of this.yuva) {
       let h = y.h,
         o = h.can / h.canT;
-      y.can.width = 116 * Math.max(0, o);
-      y.can.fillColor = o < 0.35 ? 14172722 : 6992200;
+      y.can.ver(Math.max(0, o)).renk(o < 0.35 ? "kirmizi" : "yesil");
       y.por.setAlpha(h.sag ? 1 : 0.4);
       for (let q of y.yet) {
-        let c = q.cd,
-          kal = h.sag ? Math.max(0, q.b.t) / q.b.tam : 1;
-        c.clear();
-        if (kal > 0) (c.fillStyle(0, 0.62), c.slice(0, 0, 32, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, kal), !1), c.fillPath());
-        q.ik.setAlpha(kal > 0 ? 0.7 : 1);
+        // dolarken simge aşağıdan yukarı renklenir, dolunca yuva altın ve ışıklı olur
+        let kal = h.sag ? Math.max(0, q.b.t) / q.b.tam : 1,
+          hz = kal <= 0;
+        if (hz !== q.hz) ((q.hz = hz), q.yv.setTexture(hz ? "ui_yuva_hazir" : "ui_yuva_dolum"));
+        let H = q.par.height,
+          k = H * Math.min(1, kal);
+        q.par.setCrop(0, k, q.par.width, H - k);
       }
     }
   }
@@ -908,19 +910,22 @@ class BekciHud extends Phaser.Scene {
         k = this.add.container(x, y),
         por = Ae(this, 0, 0, 62, "kahraman_" + h.id + "_portre", h.def.color),
         f = this.add.image(0, 0, "brf_kahraman_yuva"),
-        cz = [this.add.rectangle(-60, 90, 120, 16, 1311753).setOrigin(0, 0.5).setStrokeStyle(3, 9072444), this.add.rectangle(-58, 90, 116, 11, 6992200).setOrigin(0, 0.5)];
+        cz = Cubuk(this, 0, 92, 168, 40, "yesil");
       (f.setScale((62 * 2 + 8) / 0.743 / f.width), f.setY(0.006 * f.displayHeight));
-      k.add([por, f, ...cz]);
+      k.add([por, f, cz]);
       let yet = h.buyuler.map((q, n) => {
         let uc = h.buyuler.length > 2,
-          ik = this.add.container(...(uc ? [[50, -58], [74, 0], [50, 58]][n] : [66, n ? 34 : -44]), [this.add.circle(0, 0, 36, 14200904), this.add.circle(0, 0, 32, 858168), wt(C(this, 0, 0, buyuIkon(h.id, q.i, q.sp.id), 1).setOrigin(0.5), 60)]).setScale(uc ? 0.84 : 1),
-          cd = this.add.graphics();
-        (ik.add(cd), k.add(ik));
-        return { b: q, ik, cd };
+          sm = () => wt(C(this, 0, 0, buyuIkon(h.id, q.i, q.sp.id), 1).setOrigin(0.5), 50),
+          yv = this.add.image(0, 0, "ui_yuva_dolum").setScale(84 / 208),
+          sol = sm().setTint(0x4a5068),
+          par = sm(),
+          ik = this.add.container(...(uc ? [[50, -60], [78, 0], [50, 60]][n] : [68, n ? 38 : -42]), [yv, sol, par]).setScale(uc ? 0.84 : 1);
+        k.add(ik);
+        return { b: q, ik, yv, par, hz: !1 };
       });
       // günün kahramanı: portrenin üstünde taç
       if (h.gunun && M("ikon_tac")) k.add([this.add.image(-52, -58, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setTint(16766080).setDisplaySize(130, 130), wt(C(this, -52, -60, "ikon_tac", 1).setOrigin(0.5), 74)]);
-      return { h, k, yet, can: cz[1], por };
+      return { h, k, yet, can: cz, por };
     });
     // yetenek yapıldığında adı kahramanın başında görünür, simgesi parlar
     let ses = (h, q) => {
@@ -939,10 +944,7 @@ class BekciHud extends Phaser.Scene {
       ta = F(this, T - Be - 60 - 180, y, 360, 92, m("ar.tamamla"), () => b.tamamla(), "gold", { size: 32 }),
       hz = hs(this, T - Be - 60 - 360 - 128, y, 126, "ikon_hiz", () => (b.hizVer(b.speed === 2 ? 1 : 2), yz.setText(b.speed + "×"))),
       yz = Yazi(this, 40, 40, b.speed + "×", { ...rolStil("deger_altin"), stroke: "#080c24", strokeThickness: 8 });
-    // hız değeri savaş ekranındaki gibi koyu rozette
-    let rz = this.add.graphics();
-    (rz.fillStyle(526116, 1), rz.fillRoundedRect(7, 21, 66, 38, 19), rz.lineStyle(2.5, 14200904, 1), rz.strokeRoundedRect(7, 21, 66, 38, 19));
-    hz.add([rz, yz]);
+    hz.add([this.add.image(40, 40, "ui_rozet").setDisplaySize(86, 43), yz]);
     this.alt = [ta, hz];
   }
   // ===== savaş raporu: her kahraman kendi kartında, en çok vuran önde ve ışıklı =====

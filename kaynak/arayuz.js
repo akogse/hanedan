@@ -297,7 +297,8 @@ function yd(e, t, s, a, i, r) {
     o = e.add.circle(0, 4, a, 0, 0.45),
     l = M("ui_dugme_yuvarlak") ? e.add.image(0, 0, "ui_dugme_yuvarlak").setDisplaySize(a * 2.3, a * 2.3) : e.add.circle(0, 0, a, 660528, 0.96).setStrokeStyle(Math.max(3, a * 0.09), 14200904, 1),
     d = (i === "‹" || i === "›") && M("ikon_ok_sol") ? (l.setVisible?.(!1), wt(e.add.image(0, 0, i === "‹" ? "ikon_ok_sol" : "ikon_ok_sag"), a * 2.3)) : i === "✕" && M("dugme_kapat") ? (l.setVisible?.(!1), e.add.image(0, 0, "dugme_kapat").setDisplaySize(a * 2.3, a * 2.3)) : i === "‹" || i === "›" ? (e.add.image(i === "‹" ? -a * 0.06 : a * 0.06, 0, "ikon_oynat").setDisplaySize(a * 0.9, a * 1.05).setFlipX(i === "‹")) : e.add.text(0, -a * 0.06, i, { fontFamily: "Georgia, serif", fontStyle: "700", fontSize: Math.round(a * 1.1) + "px", color: "#f4dc90" }).setOrigin(0.5);
-  n.add([o, l, d]);
+  n.add(M("ui_dugme_yuvarlak") || l.visible ? [o, l, d] : [l, d]);
+  l.visible || o.destroy();
   let h = e.add.zone(0, 0, Math.max(a * 2.2, 120), Math.max(a * 2.2, 120)).setInteractive({ useHandCursor: !0 });
   return (
     h.on("pointerdown", () => n.setScale(0.92)),
@@ -374,35 +375,39 @@ function bildirimMuhru(sc, x, y, r, sayi) {
   if (sayi) c.add(sc.add.text(0, 0, String(sayi), z(Math.round(r * 1.25), "#fff4d6", "900")).setOrigin(0.5).setStroke("#3a0a08", 6));
   return c;
 }
-// ses anahtarı: ayar adı üstte, anahtar ortada, durum (Açık / Kapalı) altta daha küçük ve mat.
-// durum hem konumdan (topuz sağda = açık, safir yuva) hem yazıdan okunur
+// can ve ilerleme çubuğu: çerçeve ve dolgu resimden; ortası esner, dolgu sağdan kısalır. (x, y) çubuğun ortası
+function Cubuk(sc, x, y, W, H, renk, ters) {
+  let o = H / 60,
+    c = sc.add.container(x, y),
+    IW = W - 96 * o,
+    x0 = ters ? IW / 2 : -IW / 2,
+    dol = sc.add.image(x0, 0.5 * o, "ui_dolgu_" + renk).setOrigin(ters ? 1 : 0, 0.5);
+  c.add([sc.add.nineslice(0, 0, "ui_cubuk_cerceve", void 0, W / o, 60, 60, 60).setScale(o), dol]);
+  c.ver = (n) => (dol.setVisible(n > 0.002), dol.setDisplaySize(Math.max(1, IW * Math.min(1, n)), H * 0.46), c);
+  c.renk = (k) => (dol.texture.key !== "ui_dolgu_" + k && dol.setTexture("ui_dolgu_" + k), c);
+  return ((c.oran = 1), c.ver(1));
+}
+// liste satırı: oyuncunun kendi satırı ışıklı
+function Satir(sc, x, y, W, H, ben) {
+  let o = H / 102;
+  return sc.add.nineslice(x + W / 2, y, ben ? "ui_satir_ben" : "ui_satir", void 0, W / o, 102, 66, 66).setScale(o);
+}
+// ses anahtarı: ayar adı üstte, anahtar ortada, durum (Açık / Kapalı) altta daha küçük ve mat
 function sesAnahtari(e, x, y, tur) {
   let c = e.add.container(x, y),
-    gorsel = M("kh_anahtar_yatak") && M("kh_anahtar_topuz"),
-    TW = 170,
-    TH = 58,
+    TW = 190,
+    TH = (TW * 152) / 400,
     et = e.add.text(0, -TH / 2 - 32, m("settings." + tur), { fontFamily: MENU.yazi, fontStyle: MENU.metinAgirlik, fontSize: MENU.ayarPunto + "px", color: MENU.parsomen }).setOrigin(0.5),
-    yol = e.add.graphics(),
-    yat = gorsel ? e.add.image(0, 0, "kh_anahtar_yatak") : null,
-    golge = e.add.circle(0, 4, TH * 0.36, 0, 0.55),
-    top = gorsel ? e.add.image(0, 0, "kh_anahtar_topuz") : e.add.circle(0, 0, TH / 2 - 8, 0xefe3c6),
+    an = e.add.image(0, 0, "ui_anahtar_acik").setDisplaySize(TW, TH),
     dr = e.add.text(0, TH / 2 + 28, "", { fontFamily: MENU.yazi, fontStyle: MENU.metinAgirlik, fontSize: MENU.durumPunto + "px", color: MENU.durumAcik }).setOrigin(0.5);
-  if (yat) (yat.setScale(TW / yat.width), (TH = yat.displayHeight));
-  if (gorsel) top.setScale((TH * 0.72) / top.height);
-  let ciz = (anim) => {
-    let on = Ee[tur] > 0,
-      tx = (on ? 1 : -1) * TW * 0.27;
-    yol.clear();
-    // iç yol: açıkken koyu orman yeşili, kapalıyken kömür; tutamak her iki durumda da yoldan ayrı okunur
-    (yol.fillStyle(on ? 0x2e5a35 : 0x1c1d21, 1), yol.fillRoundedRect(-TW * 0.4, -TH * 0.26, TW * 0.8, TH * 0.52, TH * 0.2));
-    if (!yat) (yol.lineStyle(2.5, MENU.cerceve, 1), yol.strokeRoundedRect(-TW / 2, -TH / 2, TW, TH, TH / 2));
-    (anim ? e.tweens.add({ targets: [top, golge], x: tx, duration: 150, ease: "Cubic.Out" }) : [top, golge].forEach((o) => o.setX(tx)));
-    gorsel ? top.setTint(on ? 0xffffff : 0x7a7670) : top.setFillStyle(on ? 0xefe3c6 : 0x6c6a66);
+  let ciz = () => {
+    let on = Ee[tur] > 0;
+    an.setTexture(on ? "ui_anahtar_acik" : "ui_anahtar_kapali");
     dr.setText(m(on ? "ayar.acik" : "ayar.kapali")).setColor(on ? MENU.durumAcik : MENU.durumKapali);
   };
   let z0 = e.add.zone(0, 0, Math.max(TW + 50, 230), TH + 120).setInteractive({ useHandCursor: !0 });
-  z0.on("pointerup", () => (tur === "haptik" ? ((Ee.haptik = !Ee.haptik), sesKaydet(), Ee.haptik && We("medium")) : sesDegistir(tur), V("ui_tik"), ciz(!0)));
-  (c.add([et, yol, ...(yat ? [yat] : []), golge, top, dr, z0]), ciz(!1));
+  z0.on("pointerup", () => (tur === "haptik" ? ((Ee.haptik = !Ee.haptik), sesKaydet(), Ee.haptik && We("medium")) : sesDegistir(tur), V("ui_tik"), ciz(), e.tweens.add({ targets: an, scale: an.scale * 1.06, duration: 90, yoyo: !0 })));
+  (c.add([et, an, dr, z0]), ciz());
   return c;
 }
 // düğme: levha yazıya göre büyür, yazı küçülmez
@@ -491,3 +496,30 @@ const Muhur = muhur,
   BildirimMuhru = bildirimMuhru,
   MenuDugme = menuDugme,
   SesAnahtari = sesAnahtari;
+// --- koddan çizim yok: zeminler, kutular, seçim ve gölgeler resimden ---
+// boyalı kadife disk (madalyon ve yuvaların içi)
+function Disk(sc, x, y, r, kizil) {
+  return sc.add.image(x, y, kizil ? "portre_kirmizi" : "portre_mavi").setDisplaySize(r * 2, r * 2);
+}
+// desenli lacivert kumaş zemin: resmin ortasından kesilir, bozulmadan dolar
+function Zemin(sc, x, y, W, H) {
+  let im = sc.add.image(x, y, "brf_zemin"),
+    o = Math.max(W / im.width, H / im.height);
+  return im.setScale(o).setCrop((im.width - W / o) / 2, (im.height - H / o) / 2, W / o, H / o);
+}
+// ince altın çerçeveli kutu (x, y merkez); ben: ışıklı hâli
+function Kare(sc, x, y, W, H, ben, k = 0.5) {
+  return sc.add.nineslice(x, y, ben ? "ui_satir_ben" : "ui_satir", void 0, W / k, H / k, 66, 66, 48, 48).setScale(k);
+}
+// içi boş çerçeve
+function Cerceve(sc, x, y, W, H, k = 0.3) {
+  return sc.add.nineslice(x, y, "panel_kucuk", void 0, W / k, H / k, 154, 154, 154, 154).setScale(k);
+}
+// seçili işareti: dört altın köşe
+function Secili(sc, x, y, W, H, k = 0.3) {
+  return sc.add.nineslice(x, y, "rehber_vurgu", void 0, W / k, H / k, 168, 168, 168, 168).setScale(k);
+}
+// yumuşak kenarlı yer gölgesi (W x H: gölgenin koyu gövdesi)
+function Golge(sc, x, y, W, H, a) {
+  return sc.add.image(x, y, "golge_yumusak").setDisplaySize(W * 1.36, H * 1.85).setAlpha(a);
+}

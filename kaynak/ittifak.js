@@ -245,8 +245,7 @@ function ittifakSayfa(sc, t, PW, PH) {
     canli = () => t.active,
     olmadi = () => canli() && (ic.removeAll(!0), yz(0, 0, m("lig.yok"), { ...z(34, "#d9d0b8", "800"), align: "center", wordWrap: { width: PW - 400 } })),
     satirZemin = (x, y, gn, yk, vur) => {
-      let g = sc.add.graphics();
-      (g.fillStyle(vur ? 13081150 : 16777215, vur ? 0.26 : 0.07), g.fillRoundedRect(x, y - yk / 2, gn, yk, 10), ic.add(g));
+      ic.add(Satir(sc, x, y, gn, yk, vur));
     },
     mesgul = !1,
     is = (f) => () => {
@@ -302,8 +301,7 @@ function ittifakSayfa(sc, t, PW, PH) {
           let x = ((i % 4) - 1.5) * 250,
             y = UST + 140 + Math.floor(i / 4) * 170;
           if (i === c) {
-            let g = sc.add.graphics();
-            (g.fillStyle(13081150, 0.32), g.fillRoundedRect(x - 88, y - 78, 176, 156, 18), ic.add(g));
+            ic.add(wt(sc.add.image(x, y, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setTint(16763972), 240));
           }
           let zn = sc.add.zone(x, y, 190, 164).setInteractive({ useHandCursor: !0 });
           (zn.on("pointerup", () => (V("ui_tik"), (c = i), ciz())), ic.add([ittArma(sc, x, y, i, 70), zn]));
@@ -349,8 +347,10 @@ function ittifakSayfa(sc, t, PW, PH) {
         yz(-PW / 2 + 280, RY + 18, sayiYaz(v.biz), kn(z(50, "#ffe39a", "900")), 0);
         yz(PW / 2 - 280, RY + 18, sayiYaz(v.onlar), kn(z(50, "#ffe39a", "900")), 1);
         yz(0, RY - 30, m("itt.kalan", { t: sureYaz(ittKalanDk()) }), kn(z(27, "#d9d0b8", "800")), 0.5, 380);
-        let g = sc.add.graphics();
-        (g.fillStyle(12858429, 1), g.fillRoundedRect(-GN / 2, RY + 66, GN, 26, 13), g.fillStyle(3831023, 1), g.fillRoundedRect(-GN / 2, RY + 66, GN * oran, 26, { tl: 13, bl: 13, tr: 0, br: 0 }), g.lineStyle(4, 13081150, 1), g.strokeRoundedRect(-GN / 2, RY + 66, GN, 26, 13), ic.add(g));
+        // güç dengesi: mavi biz, kırmızı rakip; ikisi tek çerçevede
+        let dg = Cubuk(sc, 0, RY + 80, GN, 60, "mavi").ver(oran),
+          kz = sc.add.image((GN - 96) / 2, 0.5, "ui_dolgu_kirmizi").setOrigin(1, 0.5);
+        (dg.add(kz.setDisplaySize((GN - 96) * (1 - oran), 27.6)), ic.add(dg));
         yz(0, RY + 22, m(v.biz > v.onlar ? "itt.onde" : v.biz === v.onlar ? "itt.esit" : "itt.geride", { n: sayiYaz(Math.abs(v.biz - v.onlar)) }), kn(z(30, v.biz >= v.onlar ? "#a8e08a" : "#ffb29a", "900")), 0.5, 420);
         // sol: üyeler ve emekleri
         let SX = -PW / 2 + 110,

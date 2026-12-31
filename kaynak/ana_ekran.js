@@ -91,9 +91,8 @@ function anaAlt(sc) {
   (g.fillGradientStyle(396060, 396060, 396060, 396060, 0, 0, 0.92, 0.92), g.fillRect(-Ke, w - 300, at, 300));
   let yer = (cx, ik, ad, is, n) => {
     let ds0 = sc.add.image(cx, 0, "brf_madalyon_kule"),
-      zem = sc.add.graphics();
+      zem = Disk(sc, cx, yy, 62);
     (ds0.setScale(132 / 0.72 / ds0.width), ds0.setY(yy - (0.538 - 0.5) * ds0.displayHeight));
-    (zem.fillStyle(0x0c1634, 1), zem.fillCircle(cx, yy, 62));
     sc.add.container(0, 0, [zem, wt(C(sc, cx, yy - 2, ik, 1), 80), ds0, anaYazi(sc, cx, w - 36, ad, 40, "#f4dc90")]).setDepth(63);
     n > 0 && bildirimMuhru(sc, cx + 54, yy - 52, 26, n).setDepth(65);
     anaDokun(sc, cx, w - 125, 200, 230, is);
@@ -155,7 +154,7 @@ function kartSayfa(sc, baslik, kartlar, ek) {
         y = iki ? 160 + KH / 2 + sira * (KH + ARA) : 160 + (w - 180 - PAY) / 2,
         c = sc.add.container(x, y);
       t.add(c);
-      c.add(sc.add.rectangle(0, 0, KW - 20, KH - 20, 0x0b1430, 1));
+      c.add(Zemin(sc, 0, 0, KW - 20, KH - 20));
       // sayfa dokunuşta hemen açılır; resim hazır değilse gelince belirir
       let resim = (yavas) => {
         let im = sc.add.image(0, -KH / 2 + 12 + IH / 2, k.g),
@@ -184,7 +183,7 @@ function kartSayfa(sc, baslik, kartlar, ek) {
         ust = -KH / 2 + 12 + IH;
       c.add(cer);
       c.add(anaYazi(sc, 0, ust + 44, k.ad, 44, k.kilit ? "#a8a08e" : "#f4dc90", 0.5, KW - 116));
-      c.add(anaYazi(sc, 0, ust + 98, k.alt, 32, "#e9e1cc", 0.5, KW - 100));
+      c.add(anaYazi(sc, 0, ust + 98, k.alt, 32, "#e9e1cc", 0.5, KW - 128));
       let durum = anaYazi(sc, 0, ust + 146, k.kilit || k.durum || "", 32, k.kilit ? "#ffb98a" : "#9fd0ff", 0.5, KW - 116);
       c.add(durum);
       // ödül satırı: her ödül kendi simgesiyle, kartın ortasında
@@ -219,7 +218,7 @@ function arenaAc(sc) {
     { g: "bk_afis", odak: 0.62, ad: m("bk.sekme"), alt: m("ana.vorgath"), durum: m("ana.hak", { n: bk }), kilit: bekciAcik() ? null : m("bk.kilit"), n: bk, git: () => sc.etkinlikler("bekci") },
     ...(Lig.acik() ? [{ g: "itt_savas", odakY: 0.6, ad: m("ana.ittSavas"), alt: m("ana.itt"), durum: m(Ittifak.kay().id ? "ana.acik" : "ana.ittYok"), git: () => sc.etkinlikler("ittifak") }] : []),
     { g: "son_sahne", ad: m("ana.sonKale"), alt: m("ana.sonKaleD"), durum: m("map.endlessRecord", { n: P().sonsuzRekor ?? 0 }), kilit: s16 ? null : m("map.endlessLocked"), git: () => sc.stagePanel(SONSUZ) },
-    { g: "perde_4", odak: 0.8, ad: m("ana.sefer"), alt: m("ana.seferD"), durum: gA ? m(gunlukBitti() ? "daily.done" : "ana.hazir") : "", kilit: gA ? null : m("daily.locked"), n: gA && !gunlukBitti() ? 1 : 0, git: () => sc.etkinlikler("sefer") },
+    { g: "etk_gunun", ad: m("ana.sefer"), alt: m("ana.seferD"), durum: gA ? m(gunlukBitti() ? "daily.done" : "ana.hazir") : "", kilit: gA ? null : m("daily.locked"), n: gA && !gunlukBitti() ? 1 : 0, git: () => sc.etkinlikler("sefer") },
   ], { boy: 130, ciz: (t, y) => stArenaSerit(sc, t, y) });
 }
 // Günün Savaşı: günlük, haftalık ve akın; Arena'yla aynı kart sayfası
@@ -231,9 +230,9 @@ function seferAc(sc) {
     od = (h, e) => [["ikon_hazine", sayiYaz(hzOdul(h))], ["ikon_elmas", String(e)]],
     st = (b, ek) => sc.stagePanel({ ...ce.find((q) => q.id === b), ...ek });
   kartSayfa(sc, m("ana.sefer"), [
-    { g: "perde_4", odak: 0.8, ad: m("daily.kisa"), alt: kn(g0.kural), odul: od(40, ELMAS.gunluk), kilit: gunlukAcik() ? null : m("daily.locked"), sonuk: gunlukBitti(), n: gunlukAcik() && !gunlukBitti() ? 1 : 0, dugme: m(gunlukBitti() ? "etk.yarin" : "etk.basla"), neden: gunlukBitti() ? m("daily.done") : null, git: () => st(g0.bolum, { gunluk: g0.kural, etk: "gunluk", kurallar: [g0.kural] }) },
-    { g: "perde_7", ad: m("weekly.title"), alt: hf.kurallar.map(kn).join(" + "), odul: od(150, ELMAS.haftalik), kilit: haftalikAcik() ? null : m("weekly.locked"), sonuk: haftalikBitti(), n: haftalikAcik() && !haftalikBitti() ? 1 : 0, dugme: haftalikBitti() ? m("weekly.kalan", { n: haftaKalanGun() }) : m("etk.basla"), neden: haftalikBitti() ? m("weekly.done", { n: haftaKalanGun() }) : null, git: () => st(hf.bolum, { gunluk: hf.kurallar[0], etk: "haftalik", kurallar: hf.kurallar }) },
-    { g: "perde_3", ad: m("akin.title"), alt: akinBitti() ? m("akin.done", { t: sureYaz(akinKalanDk()) }) : m("akin.kalan", { t: sureYaz(akinKalanDk()) }), odul: od(30, ELMAS.akin), kilit: akinAcik() ? null : m("akin.locked"), sonuk: akinBitti(), n: akinAcik() && !akinBitti() ? 1 : 0, dugme: m(akinBitti() ? "st.bekle" : "etk.basla"), neden: akinBitti() ? m("akin.done", { t: sureYaz(akinKalanDk()) }) : null, git: () => st(ak.bolum, { gunluk: "akin", etk: "akin", kurallar: ["akin"], waves: akinDalgalari(ce.find((q) => q.id === ak.bolum).waves), bossName: null }) },
+    { g: "etk_gunun", ad: m("daily.kisa"), alt: kn(g0.kural), odul: od(40, ELMAS.gunluk), kilit: gunlukAcik() ? null : m("daily.locked"), sonuk: gunlukBitti(), n: gunlukAcik() && !gunlukBitti() ? 1 : 0, dugme: m(gunlukBitti() ? "etk.yarin" : "etk.basla"), neden: gunlukBitti() ? m("daily.done") : null, git: () => st(g0.bolum, { gunluk: g0.kural, etk: "gunluk", kurallar: [g0.kural] }) },
+    { g: "etk_haftalik", ad: m("weekly.title"), alt: hf.kurallar.map(kn).join(" + "), odul: od(150, ELMAS.haftalik), kilit: haftalikAcik() ? null : m("weekly.locked"), sonuk: haftalikBitti(), n: haftalikAcik() && !haftalikBitti() ? 1 : 0, dugme: haftalikBitti() ? m("weekly.kalan", { n: haftaKalanGun() }) : m("etk.basla"), neden: haftalikBitti() ? m("weekly.done", { n: haftaKalanGun() }) : null, git: () => st(hf.bolum, { gunluk: hf.kurallar[0], etk: "haftalik", kurallar: hf.kurallar }) },
+    { g: "etk_akin", ad: m("akin.title"), alt: akinBitti() ? m("akin.done", { t: sureYaz(akinKalanDk()) }) : m("akin.kalan", { t: sureYaz(akinKalanDk()) }), odul: od(30, ELMAS.akin), kilit: akinAcik() ? null : m("akin.locked"), sonuk: akinBitti(), n: akinAcik() && !akinBitti() ? 1 : 0, dugme: m(akinBitti() ? "st.bekle" : "etk.basla"), neden: akinBitti() ? m("akin.done", { t: sureYaz(akinKalanDk()) }) : null, git: () => st(ak.bolum, { gunluk: "akin", etk: "akin", kurallar: ["akin"], waves: akinDalgalari(ce.find((q) => q.id === ak.bolum).waves), bossName: null }) },
   ]);
 }
 // Talimler: her mini oyun kendi sahnesinin resmiyle
@@ -358,9 +357,9 @@ function brifingAc(sc, e) {
           let x = LX + (i - 1) * 150,
             y = GY - GH / 2 + 74,
             sec = sc.secMod === k,
-            zem = sc.add.graphics(),
+            zem = Disk(sc, x, y, 46),
             fr = sc.add.image(x, 0, "brf_madalyon_kule");
-          (zem.fillStyle(0x0c1634, 1), zem.fillCircle(x, y, 46), mk.add(zem));
+          mk.add(zem);
           mk.add(wt(sc.add.image(x, y, k === "normal" ? "ikon_kilic" : "rozet_" + k), 62));
           (fr.setScale((sec ? 104 : 96) / 0.72 / fr.width), fr.setY(y - (0.538 - 0.5) * fr.displayHeight), mk.add(fr));
           sec || (fr.setTint(0x8a8a8a), mk.list.at(-2).setTint(0x9a9a9a));
