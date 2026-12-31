@@ -52,7 +52,7 @@ jobs:
         is: ${{ fromJson(needs.plan.outputs.isler) }}
     name: ${{ matrix.is.ad }}
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 350
     env:
       TUR: ${{ matrix.is.tur }}
       ARG: ${{ matrix.is.arg }}

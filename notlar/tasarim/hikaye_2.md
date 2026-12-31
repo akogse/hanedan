@@ -34,3 +34,11 @@ Kitaptaki 32 resmin neredeyse hepsinde konsey, oyundaki kahramanlara benzemiyor 
 
 ## Görsel parçaları
 1. parça (verildi, 31 Ara): 4 açılış, 3 kader, 4 hatıra, kamp ateşi. 2. parça (kararlar onaylanınca): 7 karar, 3 son. 3. parça: kitaptaki kilit sayfalar.
+
+## 31 Aralık karar (yapıldı)
+Bu bölüm yukarıdaki plandan sonradır, çelişirse bu geçerlidir.
+- Kader sayfaları 0, 14, 20, 24, 32. bölümde açılır (kaynak/hikaye.js KADER_BOLUM). Bölüm sayısı oyundaki sıradır, harita numarası değildir.
+- Dört karar (14 kırk asker, 20 boş taş, 24 asa, 28 örs) ve 32'de üç son. Süresi yok, savaşı bekletmez, iki yolun ödülü aynı (50 elmas). Karar kitabı, kamp sohbetini ve "Yıllar Sonra" sayfasını değiştirir; düşmanı ve savaş gücünü değiştirmez.
+- İlk açılış: dört tabloluk film, sonra logo videosu. GEÇ doğrudan ilk savaşa götürür. Oyunun kalanı film sürerken yüklenir.
+- Kamp Ateşi: krallık sayfasında kart. Oturan kahraman resimleri (hk_oturan_*) gelince ayakta duranların yerini alır.
+- Beklenen resimler: hk_karar_1..4, hk_son_0..2, hk_kader_<kimlik>_1..4, hk_oturan_<kahraman>. Kod bunları adıyla kendisi bulur.

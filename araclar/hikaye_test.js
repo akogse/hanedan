@@ -12,7 +12,7 @@ H.M.tr.kamp.forEach((q, i) => {
 let uzun = 0;
 for (const d of ["tr", "en"]) for (const k in H.M[d].kader) for (const [b, t] of H.M[d].kader[k]) (a(b.length <= 34, b), (uzun = Math.max(uzun, t.length)), a(t.length <= 560, d + " " + b + " " + t.length));
 a(!/[—]/.test(JSON.stringify(H.M)), "uzun çizgi");
-let p = { identity: "exiledHeir", bestStars: { 8: 2, 16: 0 } };
+let p = { identity: "exiledHeir", bestStars: { 14: 2, 20: 0 } };
 a.deepStrictEqual(H.kader(p, "tr").map((q) => q.acik), [true, true, false, false, false]);
 a.strictEqual(H.kader({ bestStars: {} }, "en")[0].bas, "The Sealed Chest");
 a.strictEqual(H.hatira("aldric", 4, "tr").parca.length, 0);
@@ -20,3 +20,13 @@ a.deepStrictEqual([H.hatira("sarya", 10, "tr").parca.length, H.hatira("sarya", 1
 a.strictEqual(H.kamp({ bestStars: { 1: 3, 2: 3 } }, ["aldric"], "tr").length, 1);
 a.strictEqual(H.kamp({ bestStars: { 1: 3, 2: 3 } }, ["aldric", "sarya"], "tr").length, 2);
 console.log("hikaye: tamam, en uzun sayfa", uzun);
+// kararlar: soru düğmelere yer bırakacak kadar kısa, sonuç sayfaya sığar; sohbet yalnız verilen karara göre açılır
+for (const d of ["tr", "en"]) for (const [b, s, sec] of H.M[d].karar) (a(b.length <= 34, b), a(s.length <= 330, b + s.length), sec.forEach((q) => (a(q[0].length <= 26, q[0]), a(q[1].length <= 420, q[0]))));
+p = { identity: "commander", bestStars: { 14: 1 }, karar: {} };
+const saf = ["aldric", "sarya", "velmora", "thorgar"], say = () => H.kamp(p, saf, "tr").length;
+a.strictEqual(H.karar(p, "tr").filter((q) => q.acik).length, 1);
+a.strictEqual(say(), 0);
+p.karar[0] = 1;
+a.strictEqual(say(), 1);
+a.deepStrictEqual(H.sonrasi(p, "en"), [H.M.en.karar[0][2][1][2]]);
+console.log("kararlar: tamam");

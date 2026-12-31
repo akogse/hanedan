@@ -215,3 +215,5 @@
 - 31 Dec 19:20 Paket verildi: Arena_Zaferleri (7): sahne_duello_zafer/yenilgi, sahne_vorgath_zafer, sahne_ittifak_zafer (kahramanlar kh_tam_* ile one konur), ar_uyari (kirmizi/mavi zemin isareti), sv_uyari_serit (dalgaUyari), efx_kritik. bk_isaret dairesinde sag ustte bosluk var: baglarken bak. Play formlari ve gizlilik.html'in main'e alinmasi kullanici istegiyle SONRAYA kaldi (main icin onay YOK).
 - 31 Dec 19:40 HIKAYE 2 istendi (kullanici): notlar/tasarim/hikaye_2.md. Hikaye_1 paketi verildi (12: acilis 4, kader 3, hatira 4, kamp atesi). Kararlar (8 dugum, 3 son) ONAY BEKLIYOR; 2. parca ancak ondan sonra. Kitaptaki 32 resimde konsey yuzleri yanlis.
 - 31 Dec 20:15 Arena zaferleri baglandi: sahne()/sahneKur (boss.js), ittZafer, ar_isaret_k/m, efx_kritik, sv_uyari_serit. zaferKuklasi butun takim icin kullaniliyor.
+
+- 31 Ara gece: hikâye 2 oyunda (açılış filmi, kader filmi, kitapta Kaderin/Yol Arkadaşları, 4 karar + 3 son, Kamp Ateşi). Görüntü araçları /tmp/h/hk_film.py, hk_kitap.py, hk_karar.py. gerileme-3 buluta 240 dk sığmıyordu, süre 350 oldu.

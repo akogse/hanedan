@@ -7,6 +7,8 @@ oyun = open(os.path.join(k, 'oyun.js'), encoding='utf-8').read()
 # isimsiz analitik ayrı dosyada; oyundan önce gelir
 oyun = open(os.path.join(k, 'analitik.js'), encoding='utf-8').read() + '\n' + oyun
 # gelir kuralları (N142: teklif, son direniş, uzak ayar)
+# hikâye: metinler ve ekranları
+oyun = open(os.path.join(k, 'hikaye.js'), encoding='utf-8').read().replace('if (typeof module !== "undefined") module.exports = Hikaye;', '') + open(os.path.join(k, 'hikaye_ekran.js'), encoding='utf-8').read() + '\n' + oyun
 oyun = open(os.path.join(k, 'gelir.js'), encoding='utf-8').read() + oyun
 # ilk bölümlerin dersleri
 oyun = open(os.path.join(k, 'ogretici.js'), encoding='utf-8').read() + '\n' + oyun

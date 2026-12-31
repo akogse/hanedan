@@ -295,6 +295,18 @@ var zt = {
     kh_anahtar_yatak: "assets/kh_anahtar_yatak.webp",
     kh_anahtar_topuz: "assets/kh_anahtar_topuz.webp",
     acilis_logo: "assets/acilis_logo.webp",
+    hk_acilis_1: "assets/hk_acilis_1.webp",
+    hk_acilis_2: "assets/hk_acilis_2.webp",
+    hk_acilis_3: "assets/hk_acilis_3.webp",
+    hk_acilis_4: "assets/hk_acilis_4.webp",
+    hk_kader_commander: "assets/hk_kader_commander.webp",
+    hk_kader_youngRuler: "assets/hk_kader_youngRuler.webp",
+    hk_kader_exiledHeir: "assets/hk_kader_exiledHeir.webp",
+    hk_hatira_aldric: "assets/hk_hatira_aldric.webp",
+    hk_hatira_sarya: "assets/hk_hatira_sarya.webp",
+    hk_hatira_velmora: "assets/hk_hatira_velmora.webp",
+    hk_hatira_thorgar: "assets/hk_hatira_thorgar.webp",
+    hk_kamp: "assets/hk_kamp.webp",
   kalkan_duvari: "assets/kalkan_duvari.webp",
     basarim_bin_dusman: "assets/basarim_bin_dusman.webp",
     basarim_boss_avcisi: "assets/basarim_boss_avcisi.webp",
@@ -4956,6 +4968,25 @@ var $t = {
   "donus.8": "Kızıl Pençe Limanı",
   "donus.13": "Bin Örs Şehri",
   "donus.16": "Kemik Ormanı",
+  "hik.hitap.commander": "Komutan",
+  "hik.hitap.youngRuler": "Majesteleri",
+  "hik.hitap.exiledHeir": "Lordum",
+  "hik.kararUst": "Kararın · {n} / {t}",
+  "hik.sonUst": "Hikâyenin Sonu",
+  "hik.sonrasi": "Yıllar Sonra",
+  "hik.onayla": "Kararım bu",
+  "hik.odul": "Kararın kitaba yazıldı. +{n} elmas",
+  "hik.kaderUst": "{k} · {n} / {t}",
+  "hik.hatiraUst": "{h} anlatıyor",
+  "hik.kilitli": "{h} bu hikâyeyi henüz anlatmadı. {n}. seviyeye ulaşınca ateşin başında söze başlayacak.",
+  "hik.devami": "Devamını {n}. seviyede anlatacak.",
+  "hik.kamp": "Kamp Ateşi",
+  "hik.kampD": "Yol arkadaşlarının sohbeti",
+  "hik.kampN": "{n} yeni sohbet",
+  "hik.sekme.sefer": "Seferler",
+  "hik.sekme.kader": "Kaderin",
+  "hik.sekme.hatira": "Yol Arkadaşları",
+  "hik.sekme.mektup": "Mektuplar",
   "opening.tap": "BAŞLAMAK İÇİN DOKUN",
   "common.close": "Kapat",
   "common.back": "Geri",
@@ -6669,6 +6700,25 @@ var Ls = {
   "donus.13": "City of a Thousand Anvils",
   "donus.16": "Bone Forest",
   "opening.skip": "Skip",
+  "hik.hitap.commander": "Commander",
+  "hik.hitap.youngRuler": "Your Majesty",
+  "hik.hitap.exiledHeir": "my lord",
+  "hik.kararUst": "Your decision · {n} / {t}",
+  "hik.sonUst": "The End of the Tale",
+  "hik.sonrasi": "Years Later",
+  "hik.onayla": "This is my choice",
+  "hik.odul": "Your choice is written in the book. +{n} diamonds",
+  "hik.kaderUst": "{k} · {n} / {t}",
+  "hik.hatiraUst": "{h} remembers",
+  "hik.kilitli": "{h} has not told this story yet. At level {n} the tale begins by the fire.",
+  "hik.devami": "The rest will be told at level {n}.",
+  "hik.kamp": "Campfire",
+  "hik.kampD": "Your companions talk",
+  "hik.kampN": "{n} new talks",
+  "hik.sekme.sefer": "Campaigns",
+  "hik.sekme.kader": "Your Fate",
+  "hik.sekme.hatira": "Companions",
+  "hik.sekme.mektup": "Letters",
   "opening.tap": "TAP TO BEGIN",
   "common.close": "Close",
   "common.back": "Back",
@@ -9315,6 +9365,7 @@ class Ze extends Phaser.Scene {
     // ana ekranda dönen oyuncunun kahramanı boy boy durur (ağır görsel: önceden yüklenmez)
     let hk = "kh_tam_" + (P().hero ?? "aldric");
     P().identity && geriYukle(this, [hk]);
+    P().acilisGoruldu || geriYukle(this, ["hk_acilis_1"]);
   }
   create(d) {
     (Ge(this),
@@ -9334,8 +9385,42 @@ class Ze extends Phaser.Scene {
       }
       return this.toWaiting(!0);
     }
-    if (_e.yapimci) this.playStudio();
-    else this.playIntro();
+    this.acilisHikaye(() => (_e.yapimci ? this.playStudio() : this.playIntro()));
+  }
+  // İLK AÇILIŞ: "O Gece" dört tabloda. Dokunuş sıradaki cümleye, GEÇ doğrudan ilk savaşa götürür; izleyen, sonunda logoyu görür
+  acilisHikaye(bitti) {
+    let K = ["hk_acilis_1", "hk_acilis_2", "hk_acilis_3", "hk_acilis_4"],
+      SES = [["gok_gurultusu", 0.45], ["muhur_basma", 0.6], ["ortam_gece", 0.35], ["boss_uyari", 0.45]],
+      Y = [[0, 0.42], [0.1, 0.7], [0, 0.6], [0, 0.55]],
+      metin = Hikaye.acilis(Ue());
+    // sesler ve kalan tablolar film sürerken iner; ardından oyunun geri kalanı başlar, savaşa geçiş beklemez
+    for (let [k] of SES) k in tt && !this.cache.audio.exists(k) && this.load.audio(k, tt[k]);
+    this.load.start();
+    sayfaIste(this, K, () => arkaBaslat(this));
+    let g = Yazi(this, T - Be - 48, 62, G(m("opening.skip")) + "  ›", { fontFamily: D, fontStyle: "700", fontSize: "44px", color: "#e8dcc0" })
+      .setOrigin(1, 0.5)
+      .setLetterSpacing(4)
+      .setShadow(0, 2, "#000000", 8, !1, !0)
+      .setDepth(31)
+      .setAlpha(0)
+      .setInteractive({ useHandCursor: !0 });
+    ((this.gecT = g), g.input.hitArea.setTo(-60, -40, g.width + 120, g.height + 80));
+    this.tweens.add({ targets: g, alpha: 0.9, delay: 900, duration: 400, onComplete: () => (this.baslaGor = !0) });
+    let film = hikayeFilm(
+      this,
+      K.map((key, i) => ({ key, metin: metin[i], y: Y[i], ses: SES[i][0], sesB: SES[i][1] })),
+      { sure: 4600, bitti: () => (g.destroy(), film.kapat(700), bitti()) },
+    );
+    g.on("pointerup", () => {
+      if (this.leaving || this.waiting) return;
+      g.destroy();
+      let lk = this.textures.exists("logo_seffaf") ? "logo_seffaf" : "acilis_logo";
+      if (this.textures.exists(lk)) {
+        let lg = this.add.image(0, 0, lk);
+        (lg.setScale(w / lg.height), this.stage.add(lg), (this.logoResim = lg));
+      }
+      (this.toWaiting(), film.kapat(420), this.baslaKap?.emit("pointerup"));
+    });
   }
   // ===== ANA EKRAN: canlı gece sahnesi, dönen oyuncu bilgisi, etkinlik kurdelesi, küçük düğmeler =====
   anaSahne(hemen) {
@@ -9769,7 +9854,7 @@ class Ze extends Phaser.Scene {
     let vk = [this.intro, this.burst].map((v) => v?.texture?.key).filter((k) => k && !k.startsWith("__") && this.textures.exists(k)); // video hiç başlamadıysa anahtar motorun kendi "__MISSING" dokusudur: silinirse sonraki bütün videolar hata verir
     (this.intro?.destroy(), this.burst?.destroy());
     vk.forEach((k) => this.textures.exists(k) && this.textures.remove(k));
-    let gk = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo"];
+    let gk = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo", "hk_acilis_1", "hk_acilis_2", "hk_acilis_3", "hk_acilis_4"];
     // grupların İÇİNDEKİLER de silinir (logo "stage" grubunda): kalırsa dokusu bırakılınca bir kare daha çizilip hata paneli açılıyordu
     let sil = (o) => (o.list && [...o.list].forEach(sil), gk.includes(o.texture?.key) && o.destroy());
     [...this.children.list].forEach(sil);
@@ -12275,7 +12360,7 @@ for (let h of ["aldric", "sarya", "velmora", "thorgar"]) for (let y of ["silah",
 // iPhone Safari dünya haritasına geçerken bellek taşıp sayfayı kapatıyordu ("birçok kez sorun oluştu").
 var SAVAS_YALNIZ = /^kule_[a-z]+_[23]$|^kule_[a-z]+_dal_[a-z]+$|^kule_fuzyon_[a-z]+_\d$|^kale_buyuk(_[a-z_]+)?$|^kale_zemin(_kis)?$|^sv_menzil$|^hud_(buyu|kahraman)_cercevesi$|^(zafer|yenilgi)_afisi$|^kule_halka_menusu$|^kule_menzil_halkasi$|^kare_yuva$|^sandik_odulu$|^panel_buyuk$/;
 var TANITIM_YALNIZ = ["kimlik_commander", "kimlik_exiledHeir", "kimlik_youngRuler"];
-var AGIR = /^son_sahne$|^sahne_|^kahraman_salonu$|^run_atolyesi$|^yetenek_kart_|^zemin_(arka|on)_|^(bk|du)_(arena|afis)$|^bk_(govde|kafa|ust|on|yum|el|kalca)|^itt_savas$|^etk_(ogle|aksam|gece|kursu|gunun|haftalik|akin)$|^gorunum_kale$|^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^avlu_(arka|on|dir)(_[a-z]+)?$|^kale_dik(_[a-z]+)*$|^kale_yan(_[a-z]+)*$|^gecis_|^kaide(_[a-z]+)?$|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^kz_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
+var AGIR = /^son_sahne$|^hk_|^sahne_|^kahraman_salonu$|^run_atolyesi$|^yetenek_kart_|^zemin_(arka|on)_|^(bk|du)_(arena|afis)$|^bk_(govde|kafa|ust|on|yum|el|kalca)|^itt_savas$|^etk_(ogle|aksam|gece|kursu|gunun|haftalik|akin)$|^gorunum_kale$|^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^avlu_(arka|on|dir)(_[a-z]+)?$|^kale_dik(_[a-z]+)*$|^kale_yan(_[a-z]+)*$|^gecis_|^kaide(_[a-z]+)?$|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^kz_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
 // N89: arayüz efekt sayfaları (yalnız gerektiği anda iner)
 et.efx_basarim_dogus = { url: "assets/efx_basarim_dogus.webp", frameWidth: 256, frameHeight: 256, frames: 16, sure: 1100 };
 et.efx_kazanim_parilti = { url: "assets/efx_kazanim_parilti.webp", frameWidth: 384, frameHeight: 216, frames: 16, sure: 900 };
@@ -14252,9 +14337,34 @@ class ms extends Phaser.Scene {
   removeInput() {
     (this.input0?.remove(), (this.input0 = null));
   }
+  // oyuncunun kendi hikâyesinin ilk sayfası: seçtiği kimliğin tablosu, paragraf paragraf; GEÇ ile atlanır, kitapta durur
+  kaderFilmi(bitti) {
+    let k = Hikaye.kader(P(), Ue())[0],
+      key = "hk_kader_" + hikKimlik(P()),
+      g = null,
+      bir = !1,
+      son = () => bir || ((bir = !0), g?.destroy(), bitti());
+    hikOkundu("k0");
+    sayfaIste(this, [key], () => {
+      let film = hikayeFilm(
+        this,
+        k.metin.split("\n\n").map((metin, i) => ({ key, metin, bas: i ? null : k.bas, y: [0.05, 0.6] })),
+        { derinlik: 500, bitti: son },
+      );
+      g = Yazi(this, T - Be - 48, 62, G(m("opening.skip")) + "  ›", { fontFamily: D, fontStyle: "700", fontSize: "44px", color: "#e8dcc0" })
+        .setOrigin(1, 0.5)
+        .setLetterSpacing(4)
+        .setShadow(0, 2, "#000000", 8, !1, !0)
+        .setDepth(501)
+        .setInteractive({ useHandCursor: !0 })
+        .on("pointerup", film.son);
+      g.input.hitArea.setTo(-60, -40, g.width + 120, g.height + 80);
+    });
+  }
   stepHero() {
     let TAM = vt.map((h) => "kh_tam_" + h).filter((k) => zt[k]);
     if (TAM.some((k) => !this.textures.exists(k))) return void sayfaIste(this, TAM, () => this.stepHero());
+    sayfaIste(this, ["hk_kader_" + (this.kimlikSecim ?? "commander")]); // kaderin tablosu, kahraman seçilirken iner
     (this.clear(m("intro.chooseHero"), 2),
       this.layer.add(this.add.text(T / 2, 234, m("intro.heroNote"), z(30, "#b9c2d6", "700")).setOrigin(0.5)));
     let e = [],
@@ -14267,10 +14377,14 @@ class ms extends Phaser.Scene {
           (P().ilkKahraman = t),
           (P().katilan = [t]),
           j(),
-          this.cameras.main.fadeOut(400, 0, 0, 0),
-          this.time.delayedCall(420, () =>
-            (P().bestStars[1] ?? 0) > 0 ? this.scene.start("Map", { fade: !0 }) : this.scene.start("Battle", { stageId: 1 }),
-          ));
+          s.disableInteractive(),
+          this.kaderFilmi(() => {
+            this.cameras.main.fadeOut(400, 0, 0, 0);
+            this.time.delayedCall(420, () => {
+              sayfaBirak(this, ["hk_kader_" + hikKimlik(P())]);
+              (P().bestStars[1] ?? 0) > 0 ? this.scene.start("Map", { fade: !0 }) : this.scene.start("Battle", { stageId: 1 });
+            });
+          }));
       });
     s.setAlpha(0).disableInteractive();
     let a = 420,
@@ -18270,7 +18384,9 @@ function vakaEski(sc, key) {
   let t = tmp.getContext("2d");
   // renk: sıcak sepya, düşük doygunluk, hafif soluk
   t.filter = "sepia(0.55) saturate(0.75) contrast(0.92) brightness(0.97)";
-  t.drawImage(src, 0, 0, W, H);
+  // tablo 16:9 değilse ezilmez: alttaki karanlık pay kırpılır
+  let sh = Math.min(src.height, (src.width * H) / W);
+  t.drawImage(src, 0, (src.height - sh) * 0.3, src.width, sh, 0, 0, W, H);
   t.filter = "none";
   (t.globalCompositeOperation = "multiply"), (t.fillStyle = "#e6cf9e"), t.fillRect(0, 0, W, H);
   t.globalCompositeOperation = "source-over";
@@ -18604,9 +18720,11 @@ class _s extends Phaser.Scene {
   vakayiname(e, t = !1) {
     // düğmeden açılınca okunmamış sayfaya (önce mektup) gider ve işaret kalkar
     if (e === void 0 && (P().yeniMektup || P().yeniVaka)) e = P().yeniMektup ? "m" + (P().yeniMektup - 1) : P().yeniVaka;
+    // okunmamış kader ya da hatıra sayfası varsa kitap oradan açılır
+    if (e === void 0) e = hikYeni()[0]?.replace(/^(a:\w+):\d$/, "$1");
     // vakayiname tabloları haritanın ilk ziyaretine aittir (vaka_NN: harita numarası)
     let vk = vakaKey,
-      K = ["vakayiname_cerceve", "efx_sayfa_cevir", ...ce.map((x) => vk(x.id)).filter((x) => zt[x])];
+      K = ["vakayiname_cerceve", "efx_sayfa_cevir", ...Object.keys(zt).filter((x) => x.startsWith("hk_kader_" + hikKimlik(P())) || /^hk_(hatira|karar|son)_/.test(x)), ...ce.map((x) => vk(x.id)).filter((x) => zt[x])];
     if (K.some((x) => !this.textures.exists(x))) return void (this.toast(m("common.loading")), sayfaIste(this, K, () => this.vakayiname(e, t)));
     this.agirYeni = K;
     if (P().yeniMektup || P().yeniVaka) ((P().yeniMektup = 0), (P().yeniVaka = 0), j(), this.vakaMuhru?.destroy(), (this.vakaMuhru = null));
@@ -18614,6 +18732,11 @@ class _s extends Phaser.Scene {
     let s = ce.filter((d) => M(vk(d.id))).map((d) => d.id),
       a = (d) => (P().bestStars[d] ?? 0) > 0,
       i = e ?? s.filter(a).pop() ?? 1;
+    // oyuncunun kendi hikâyesi, yolunu değiştiren bölümün hemen ardında durur; yol arkadaşlarının hatıraları sonda
+    let sefer1 = s[0];
+    s = s.flatMap((x) => [x, ...(Hikaye.KADER_BOLUM.includes(x) ? ["k" + Hikaye.KADER_BOLUM.indexOf(x)] : []), ...(Hikaye.KARAR_BOLUM.includes(x) ? ["d" + Hikaye.KARAR_BOLUM.indexOf(x)] : [])]);
+    if (P().karar?.[4] !== void 0 && s.includes("d4") && Hikaye.sonrasi(P(), Ue()).length) s.splice(s.indexOf("d4") + 1, 0, "z");
+    s = ["k0", ...s, ...vt.map((x) => "a:" + x)];
     if ((P().mektup ?? []).length) s = [...s, ...MEKTUP_BOLUM.map((_, q) => "m" + q)];
     let r = s.indexOf(i) < 0 ? 0 : s.indexOf(i);
     ((this._ambTur = "toz"), (this._pen = "parsomen"), this.openModal(() => {
@@ -18627,8 +18750,52 @@ class _s extends Phaser.Scene {
       let f = (x, y) => [(-0.5 + x) * 1920 * h, (-0.5 + y) * 1080 * h],
         _ = this.add.container(0, 0);
       d.add(_);
+      // ayraçlar: kitabın altında bölümler; dokununca o bölümün (varsa okunmamış) sayfası açılır
+      let bolumu = (x) => (typeof x === "number" ? "sefer" : { k: "kader", d: "kader", z: "kader", a: "hatira", m: "mektup" }[x[0]]),
+        sekmeler = ["sefer", "kader", "hatira", "mektup"].filter((q) => s.some((x) => bolumu(x) === q)),
+        SG = 385 * h;
+      sekmeler = sekmeler.map((tur, i) => {
+        let kap = this.add.container((i - (sekmeler.length - 1) / 2) * (SG + 14 * h), 1080 * h * 0.452),
+          ad = m("hik.sekme." + tur),
+          yap = (acik) => (kap.removeAll(!0), kap.add(F(this, 0, 0, SG, 78 * h, ad, () => sekmeAc(tur), acik ? "gold" : "stone", { size: Math.round(29 * h) })));
+        (yap(!1), d.add(kap));
+        let on = !1;
+        return { tur, isaret: (a) => a !== on && ((on = a), yap(a)) };
+      });
+      // karar: bir kez verilir, iki yolun ödülü aynıdır; oyunun sonu tam ekran tabloyla anlatılır
+      let kararVer = (k, i) => {
+        if ((P().karar ??= {})[k.n] !== void 0) return;
+        ((P().karar[k.n] = i), (P().diamonds = (P().diamonds ?? 0) + 50), j(), keseYaz(this.plakaYazi?.[1], P().diamonds));
+        Ie("muhur_basma", "ui_tik", { volume: 0.8 });
+        this.toast(m("hik.odul", { n: 50 }));
+        if (k.n !== 4) return g();
+        let key = zt["hk_son_" + i] ? "hk_son_" + i : "hk_kader_" + hikKimlik(P());
+        s.includes("z") || !Hikaye.sonrasi(P(), Ue()).length || s.splice(r + 1, 0, "z");
+        sayfaIste(this, [key], () => {
+          let film = hikayeFilm(
+            this,
+            [...k.sec[i].sonuc.split("\n\n"), ...Hikaye.sonrasi(P(), Ue())].map((metin, q) => ({ key, metin, bas: q ? null : k.sec[i].ad, y: [0.05, 0.6] })),
+            { derinlik: 5000, bitti: () => film.kapat(700) },
+          );
+          g();
+        });
+      };
+      let sekmeAc = (tur) => {
+        if (cev) return;
+        let yeniler = hikYeni().map((x) => x.replace(/^(a:\w+):\d$/, "$1")),
+          k = s.findIndex((x) => bolumu(x) === tur && yeniler.includes(x));
+        if (k < 0 && tur === "sefer") k = s.indexOf(ce.map((x) => x.id).filter(a).filter((x) => s.includes(x)).pop() ?? sefer1);
+        if (k < 0) k = s.findIndex((x) => bolumu(x) === tur);
+        if (k === r) return;
+        ((r = k), Ie("sayfa_cevir", "ui_tik", { volume: 0.9 }), g());
+      };
       let g = () => {
         _.removeAll(!0);
+        sekmeler.forEach((q) => q.isaret(bolumu(s[r]) === q.tur));
+        if (typeof s[r] === "string" && s[r][0] !== "m") {
+          hikayeSayfa(this, _, f, h, hikayeSayfaBilgi(s[r], kararVer));
+          return void _.add(Yazi(this, ...f(0.705, 0.86), r + 1 + " / " + s.length, { fontFamily: D, fontStyle: "900", fontSize: Math.round(30 * h) + "px", color: "#3e2408" }).setOrigin(0.5).setScale(Math.min(1, h)));
+        }
         if (typeof s[r] === "string") return mektupSayfa(+s[r].slice(1));
         let x = s[r],
           y = a(x),

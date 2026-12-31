@@ -1,0 +1,241 @@
+// Hikâyenin ekranları (metin ve açılma kuralı hikaye.js'de): açılış ve kader filmi, kitaptaki kader/hatıra sayfaları, kamp ateşi.
+// Resimler assets/hk_*.webp; gerekince iner, ekran kapanınca bırakılır.
+function hikKimlik(p) {
+  return Hikaye.M.tr.kader[p.identity] ? p.identity : "commander";
+}
+function hikSaf() {
+  return vt.filter((h) => kahramanAcik(h));
+}
+function hikMetin(t) {
+  return t.replaceAll("{hitap}", m("hik.hitap." + hikKimlik(P())));
+}
+// kitapta ve kampta açılmış ama okunmamış sayfalar; kimlikler: k<n> kader, a:<kahraman>:<parça> hatıra, c<n> kamp sohbeti
+function hikYeni(tur) {
+  let p = P();
+  if (!p.identity) return [];
+  let ok = new Set(p.okunanHik ?? []),
+    l = [];
+  if (tur !== "kamp") {
+    for (let k of Hikaye.kader(p, Ue())) k.acik && l.push("k" + k.n);
+    for (let h of hikSaf()) {
+      let n = Hikaye.hatira(h, Ne(p.heroXp[h] ?? 0), Ue()).parca.length;
+      n && l.push("a:" + h + ":" + n);
+    }
+    for (let k of Hikaye.karar(p, Ue())) k.acik && l.push("d" + k.n);
+  } else for (let c of Hikaye.kamp(p, hikSaf(), Ue())) l.push("c" + c.n);
+  return l.filter((x) => !ok.has(x));
+}
+function hikOkundu(id) {
+  let p = P();
+  if ((p.okunanHik ??= []).includes(id)) return;
+  (p.okunanHik.push(id), j());
+}
+// FİLM: tam ekran tablo, ağır kamera, altta tek cümle. kare: [{ key, metin, bas?, y: [ilk, son] }]
+// o.sure: karelerin süresi (yoksa dokunuşla ilerler) · o.bitti: sonunda bir kez · dönen: { kap, son() }
+function hikayeFilm(sc, kare, o = {}) {
+  let kap = sc.add.container(0, 0).setDepth(o.derinlik ?? 30),
+    zemin = sc.add.rectangle(T / 2, w / 2, at + 80, w + 80, 0x04060d, 1).setInteractive(),
+    resimler = sc.add.container(0, 0),
+    golge = sc.add.graphics(),
+    yazilar = sc.add.container(0, 0),
+    i = -1,
+    simdi = null,
+    bitti = !1,
+    sayac = null,
+    dokun = 0;
+  (golge.fillGradientStyle(0x04060d, 0x04060d, 0x04060d, 0x04060d, 0, 0, 0.94, 0.94), golge.fillRect(-Ke - 20, w * 0.52, at + 40, w * 0.48 + 20));
+  kap.add([zemin, resimler, golge, yazilar]);
+  let son = () => {
+      if (bitti) return;
+      ((bitti = !0), sayac?.remove(), o.bitti?.());
+    },
+    kapat = (sure = 500) => {
+      ((bitti = !0), sayac?.remove());
+      sc.tweens.add({ targets: kap, alpha: 0, duration: sure, onComplete: () => (sc.tweens.killTweensOf(resimler.list), kap.destroy()) });
+    },
+    goster = () => {
+      if (bitti || !kap.active) return;
+      if (i + 1 >= kare.length) return son();
+      let k = kare[i + 1];
+      // sıradaki tablo inmediyse eldeki kare ekranda kalır, gelince geçilir
+      if (!sc.textures.exists(k.key)) return void sayfaIste(sc, [k.key], goster);
+      i++;
+      if (simdi?.key !== k.key) {
+        let im = sc.add.image(T / 2, w / 2, k.key).setAlpha(0),
+          s0 = Math.max((at + 8) / im.width, (w + 8) / im.height) * 1.03,
+          yer = (s, a) => w / 2 + (0.5 - a) * Math.max(0, im.height * s - w),
+          [a0, a1] = k.y ?? [0.15, 0.6],
+          eski = simdi?.im,
+          yol = { t: 0 };
+        im.setScale(s0).setY(yer(s0, a0));
+        resimler.add(im);
+        sc.tweens.add({ targets: im, alpha: 1, duration: 900, onComplete: () => eski?.active && eski.destroy() });
+        sc.tweens.add({
+          targets: yol,
+          t: 1,
+          duration: o.sure ? o.sure + 1600 : 16000,
+          ease: "Sine.InOut",
+          onUpdate: () => {
+            if (!im.active) return;
+            let s = s0 * (1 + 0.07 * yol.t);
+            im.setScale(s).setY(yer(s, a0 + (a1 - a0) * yol.t));
+          },
+        });
+        simdi = { key: k.key, im };
+      }
+      for (let y of [...yazilar.list]) sc.tweens.add({ targets: y, alpha: 0, duration: 260, onComplete: () => y.destroy() });
+      let boy = k.metin.length > 150 ? 40 : 50,
+        t = Yazi(sc, T / 2, w - 84, hikMetin(k.metin), { fontFamily: D, fontStyle: "700", fontSize: boy + "px", color: "#f3e8cc", align: "center", lineSpacing: 8, wordWrap: { width: Math.min(1500, T - 2 * Be - 200), useAdvancedWrap: !0 } })
+          .setOrigin(0.5, 1)
+          .setShadow(0, 3, "#000000", 10, !1, !0)
+          .setAlpha(0);
+      yazilar.add(t);
+      if (k.bas) yazilar.add(anaYazi(sc, T / 2, t.y - t.height - 44, k.bas, 56, "#f4dc90").setAlpha(0));
+      sc.tweens.add({ targets: [...yazilar.list].slice(k.bas ? -2 : -1), alpha: 1, delay: 350, duration: 700 });
+      k.ses && Ie(k.ses, null, { volume: k.sesB ?? 0.5 });
+      sayac?.remove();
+      if (o.sure) sayac = sc.time.delayedCall(o.sure, goster);
+    };
+  zemin.on("pointerup", () => {
+    // yanlışlıkla çift dokunuş cümleyi okunmadan geçirmesin
+    if (sc.time.now - dokun < 450) return;
+    ((dokun = sc.time.now), goster());
+  });
+  goster();
+  return { kap, son, kapat };
+}
+// kitap sayfası: solda gravür, altında başlık; sağda metin (vakayiname sayfasıyla aynı ölçüler)
+function hikayeSayfa(sc, _, f, h, o) {
+  let [k, A] = f(0.295, 0.37),
+    v = 1920 * h * 0.33,
+    [S, R] = f(0.295, 0.62),
+    U = { fontFamily: D, fontStyle: "900", color: "#4a2a10" };
+  let L = sc.add.image(k, A, vakaEski(sc, o.resim)).setAlpha(o.acik ? 0.95 : 0.3);
+  (L.setScale(v / L.width), _.add(L));
+  if (!o.acik) _.add(C(sc, k, A, "ikon_kilit", 1.6).setAlpha(0.6));
+  _.add(sigdir(Yazi(sc, S, R, o.ust, { ...U, fontSize: Math.round(30 * h) + "px", color: "#3e2408" }).setOrigin(0.5), 1920 * h * 0.34));
+  _.add(sigdir(Yazi(sc, S, R + 58 * h, o.bas, { ...U, fontFamily: DD, fontSize: Math.round(52 * h) + "px" }).setOrigin(0.5), 1920 * h * 0.31));
+  if (M("ayrac")) _.add(cs(sc, S, R + 112 * h, 460 * h));
+  let [X] = f(0.7, 0),
+    SH = 1080 * h * (o.dugme ? 0.66 - 0.095 * o.dugme.length : 0.66),
+    t = null;
+  for (let [fs, ara, en] of [[37, 6, 0.31], [35, 3, 0.32], [33, 0, 0.33], [31, -3, 0.335]]) {
+    t?.destroy();
+    t = Yazi(sc, X, 0, o.metin, { fontFamily: Gs, fontStyle: "700", fontSize: fs + "px", color: "#33200f", lineSpacing: ara, wordWrap: { width: 1920 * en, useAdvancedWrap: !0 } }).setOrigin(0.5, 0).setScale(h);
+    if (t.displayHeight <= SH) break;
+  }
+  (vurgula(t, "#8a1f14", ""), t.setY(f(0, 0.455 - (o.dugme ? 0.0475 * o.dugme.length : 0))[1] - t.displayHeight / 2), _.add(t));
+  // karar düğmeleri: ilk dokunuş seçer, ikinci dokunuş onaylar (yanlışlıkla karar verilmez)
+  let secili = -1,
+    kap = sc.add.container(0, 0),
+    ciz = () => {
+      kap.removeAll(!0);
+      o.dugme.forEach((q, i) => {
+        let y = f(0, 0.785 - 0.092 * (o.dugme.length - 1 - i))[1];
+        kap.add(F(sc, X, y, 1920 * h * 0.31, 92 * h, i === secili ? m("hik.onayla") : q.ad, () => (i === secili ? q.git() : ((secili = i), ciz())), i === secili ? "gold" : "stone", { size: Math.round(32 * h) }));
+      });
+    };
+  o.dugme && (_.add(kap), ciz());
+}
+// kitaptaki sayfa kimliği ("k2", "a:sarya") → çizilecek içerik; açık sayfa okunmuş sayılır
+function hikayeSayfaBilgi(id, yenile) {
+  let p = P(),
+    d = Ue(),
+    tablo = (k, n) => (zt[k] ? k : vakaKey(n));
+  if (id === "z") return { resim: tablo("hk_son_" + p.karar[4], 32), acik: !0, ust: m("hik.sonUst"), bas: m("hik.sonrasi"), metin: Hikaye.sonrasi(p, d).join("\n\n") };
+  if (id[0] === "d") {
+    let k = Hikaye.karar(p, d)[+id.slice(1)],
+      son = k.n === 4,
+      s = k.sec[k.secim];
+    k.acik && hikOkundu(id);
+    return {
+      resim: s && son ? tablo("hk_son_" + k.secim, 32) : tablo("hk_karar_" + (k.n + 1), k.bolum),
+      acik: k.acik,
+      ust: m(son ? "hik.sonUst" : "hik.kararUst", { n: k.n + 1, t: 4 }),
+      bas: !k.acik ? "? ? ?" : s ? s.ad : k.bas,
+      metin: !k.acik ? m("vaka.kilitli", { n: k.bolum }) : s ? s.sonuc : hikMetin(k.soru),
+      dugme: k.acik && !s ? k.sec.map((q, i) => ({ ad: q.ad, git: () => yenile(k, i) })) : null,
+    };
+  }
+  if (id[0] === "k") {
+    let k = Hikaye.kader(p, d)[+id.slice(1)],
+      kim = hikKimlik(p),
+      oz = "hk_kader_" + kim + "_" + k.n;
+    k.acik && hikOkundu(id);
+    return { resim: zt[oz] ? oz : "hk_kader_" + kim, acik: k.acik, ust: m("hik.kaderUst", { k: m("identity." + kim), n: k.n + 1, t: Hikaye.KADER_BOLUM.length }), bas: k.acik ? k.bas : "? ? ?", metin: k.acik ? hikMetin(k.metin) : m("vaka.kilitli", { n: k.bolum }) };
+  }
+  let h = id.slice(2),
+    var_ = kahramanAcik(h),
+    q = Hikaye.hatira(h, var_ ? Ne(p.heroXp[h] ?? 0) : 0, d),
+    n = q.parca.length,
+    ek = q.kalan ? m(n ? "hik.devami" : "hik.kilitli", { h: m(he[h].nameKey), n: q.kalan }) : "";
+  n && hikOkundu("a:" + h + ":" + n);
+  return { resim: "hk_hatira_" + h, acik: n > 0, ust: m("hik.hatiraUst", { h: m(he[h].nameKey) }), bas: n ? q.bas : "? ? ?", metin: [...q.parca, ek].filter(Boolean).join("\n\n") };
+}
+// KAMP ATEŞİ: kahramanlar ateşin başında; sohbetler geçilen bölümlere ve saflardaki kahramanlara göre açılır
+var KAMP_YER = { aldric: [0.165, 0.6, 0.34], sarya: [0.365, 0.52, 0.31], velmora: [0.75, 0.55, 0.32], thorgar: [0.915, 0.66, 0.29] };
+function kampAc(sc) {
+  let l = Hikaye.kamp(P(), hikSaf(), Ue()),
+    kim = hikSaf().filter((h) => zt["kh_tam_" + h]),
+    G = ["hk_kamp", ...kim.map((h) => "kh_tam_" + h)];
+  if (G.some((k) => !sc.textures.exists(k))) return void sayfaIste(sc, G, () => kampAc(sc));
+  let yeni = hikYeni("kamp").map((x) => +x.slice(1)),
+    no = Math.max(0, yeni.length ? l.findIndex((q) => yeni.includes(q.n)) : l.length - 1);
+  sc.agirYeni = G;
+  sc.openModal(() => {
+    let t = sc.add.container(0, 0),
+      im = sc.add.image(T / 2, w / 2, "hk_kamp"),
+      s0 = Math.max((at + 8) / im.width, (w + 8) / im.height),
+      EN = im.width * s0,
+      BOY = im.height * s0,
+      ust = -(BOY - w) * 0.62,
+      xy = (a, b) => [T / 2 + (a - 0.5) * EN, ust + b * BOY],
+      kuk = {},
+      satir = 0,
+      yazi = sc.add.container(0, 0);
+    ((t.tamEkran = !0), (t.ustGizle = !0));
+    im.setScale(s0).setY(ust + BOY / 2).setInteractive();
+    t.add(im);
+    for (let h of [...kim].sort((a, b) => KAMP_YER[a][1] - KAMP_YER[b][1])) {
+      let [a, b, oran] = KAMP_YER[h],
+        [x0, y] = xy(a, b),
+        // dar ekranda (iPad) resmin yanı kırpılır: kahraman ekranda kalır
+        x = Phaser.Math.Clamp(x0, -Ke + oran * BOY * 0.3, T + Ke - oran * BOY * 0.3),
+        c = sc.add.container(x, y),
+        g = sc.add.image(0, 0, "golge_yumusak").setDisplaySize(oran * BOY * 0.6, oran * BOY * 0.13).setAlpha(0.75),
+        r = sc.add.image(0, 0, "kh_tam_" + h).setOrigin(0.5, 1);
+      (r.setScale((oran * BOY) / r.height), c.add([g, r]), t.add(c), (kuk[h] = r));
+      sc.tweens.add({ targets: r, scaleY: r.scaleY * 1.008, duration: 1900 + a * 900, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
+    }
+    let gl = sc.add.graphics();
+    (gl.fillGradientStyle(0x04060d, 0x04060d, 0x04060d, 0x04060d, 0, 0, 0.95, 0.95), gl.fillRect(-Ke, w * 0.6, at, w * 0.4 + 2), t.add(gl), t.add(yazi));
+    t.add(anaYazi(sc, T / 2, 80, m("hik.kamp"), 60, "#f4dc90"));
+    let ciz = () => {
+      yazi.removeAll(!0);
+      let q = l[no],
+        [k, soz] = q.soz[satir];
+      for (let h in kuk) kuk[h].setTint(h === k ? 0xffffff : 0x8d8494);
+      yazi.add(anaYazi(sc, T / 2, w - 236, m(he[k].nameKey), 44, "#f4dc90"));
+      let tx = Yazi(sc, T / 2, w - 196, hikMetin(soz), { fontFamily: D, fontStyle: "700", fontSize: "42px", color: "#f3e8cc", align: "center", lineSpacing: 6, wordWrap: { width: Math.min(1300, T - 2 * Be - 420), useAdvancedWrap: !0 } })
+        .setOrigin(0.5, 0)
+        .setShadow(0, 3, "#000000", 10, !1, !0)
+        .setAlpha(0);
+      (yazi.add(tx), sc.tweens.add({ targets: tx, alpha: 1, duration: 320 }));
+      if (l.length > 1) yazi.add(anaYazi(sc, T / 2, w - 34, no + 1 + " / " + l.length, 28, "#b9b29e"));
+      satir === q.soz.length - 1 && hikOkundu("c" + q.n);
+      (geri?.setVisible(no > 0), ileri?.setVisible(no < l.length - 1));
+    };
+    let git = (d) => {
+        if (!l[no + d]) return;
+        ((no += d), (satir = 0), ciz());
+      },
+      geri = yd(sc, Be + 90, w - 120, 56, "‹", () => git(-1)),
+      ileri = yd(sc, T - Be - 90, w - 120, 56, "›", () => git(1));
+    t.add([geri, ileri]);
+    // dokununca konuşma ilerler; bitince sıradaki sohbete geçer, son sohbette durur
+    im.on("pointerup", () => (satir < l[no].soz.length - 1 ? (satir++, ciz()) : git(1)));
+    t.add(ds(sc, T - Be - 70, 76, () => (sc.closeModal(), krallikAc(sc))));
+    ciz();
+    return [t];
+  });
+}

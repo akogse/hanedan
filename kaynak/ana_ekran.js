@@ -46,7 +46,7 @@ function anaUst(sc) {
   let kw = 200 + Math.max(ad.displayWidth, gy.width);
   sc.portreYer = { x: px - 96 + kw / 2, y: py, w: kw, h: 190 };
   anaDokun(sc, sc.portreYer.x, py, kw, 190, () => krallikAc(sc));
-  if (e.yeniVaka || e.yeniMektup) sc.vakaMuhru = bildirimMuhru(sc, px + 58, py - 54, 24, 1).setDepth(65);
+  if (e.yeniVaka || e.yeniMektup || hikYeni().length || hikYeni("kamp").length) sc.vakaMuhru = bildirimMuhru(sc, px + 58, py - 54, 24, 1).setDepth(65);
   // sağda ayar, elmas, hazine: simge ve sayı; kese dokununca mağazayı açar
   let x = T - kenar - 56,
     Y = 86;
@@ -256,10 +256,13 @@ function orduAc(sc) {
   ]);
 }
 function krallikAc(sc) {
+  let kamp = hikYeni("kamp").length,
+    vakaYeni = P().yeniVaka || P().yeniMektup || hikYeni().length;
   kartSayfa(sc, basHarf(P().kingdom || m("intro.kingdomDefault")), [
     { g: "perde_8", odak: 0.82, ad: m("guc.baslik"), alt: m("ana.gucD"), durum: m("guc.kisa", { n: sayiYaz(kralGucu().toplam) }), dugme: m("ana.ac"), git: () => sc.gucPanel() },
     { g: "zafer_afisi", nesne: !0, ad: m("map.glory"), alt: m("ana.sanD"), durum: m("ana.yildiz", { n: bt() }), dugme: m("ana.ac"), git: () => sc.sanSalonu() },
-    { g: "perde_1", odak: 0.8, ad: m("map.chronicle"), alt: m("ana.vakaD"), durum: P().yeniVaka || P().yeniMektup ? m("ana.vakaYeni") : "", n: P().yeniVaka || P().yeniMektup ? 1 : 0, dugme: m("ana.ac"), git: () => sc.vakayiname() },
+    { g: "perde_1", odak: 0.8, ad: m("map.chronicle"), alt: m("ana.vakaD"), durum: vakaYeni ? m("ana.vakaYeni") : "", n: vakaYeni ? 1 : 0, dugme: m("ana.ac"), git: () => sc.vakayiname() },
+    { g: "hk_kamp", odak: 0.5, odakY: 0.6, ad: m("hik.kamp"), alt: m("hik.kampD"), durum: kamp ? m("hik.kampN", { n: kamp }) : "", n: kamp, dugme: m("ana.ac"), git: () => kampAc(sc) },
   ]);
 }
 function pazarAc(sc) {

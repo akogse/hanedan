@@ -3849,7 +3849,7 @@ function anaUst(sc) {
   let kw = 200 + Math.max(ad.displayWidth, gy.width);
   sc.portreYer = { x: px - 96 + kw / 2, y: py, w: kw, h: 190 };
   anaDokun(sc, sc.portreYer.x, py, kw, 190, () => krallikAc(sc));
-  if (e.yeniVaka || e.yeniMektup) sc.vakaMuhru = bildirimMuhru(sc, px + 58, py - 54, 24, 1).setDepth(65);
+  if (e.yeniVaka || e.yeniMektup || hikYeni().length || hikYeni("kamp").length) sc.vakaMuhru = bildirimMuhru(sc, px + 58, py - 54, 24, 1).setDepth(65);
   // sağda ayar, elmas, hazine: simge ve sayı; kese dokununca mağazayı açar
   let x = T - kenar - 56,
     Y = 86;
@@ -4059,10 +4059,13 @@ function orduAc(sc) {
   ]);
 }
 function krallikAc(sc) {
+  let kamp = hikYeni("kamp").length,
+    vakaYeni = P().yeniVaka || P().yeniMektup || hikYeni().length;
   kartSayfa(sc, basHarf(P().kingdom || m("intro.kingdomDefault")), [
     { g: "perde_8", odak: 0.82, ad: m("guc.baslik"), alt: m("ana.gucD"), durum: m("guc.kisa", { n: sayiYaz(kralGucu().toplam) }), dugme: m("ana.ac"), git: () => sc.gucPanel() },
     { g: "zafer_afisi", nesne: !0, ad: m("map.glory"), alt: m("ana.sanD"), durum: m("ana.yildiz", { n: bt() }), dugme: m("ana.ac"), git: () => sc.sanSalonu() },
-    { g: "perde_1", odak: 0.8, ad: m("map.chronicle"), alt: m("ana.vakaD"), durum: P().yeniVaka || P().yeniMektup ? m("ana.vakaYeni") : "", n: P().yeniVaka || P().yeniMektup ? 1 : 0, dugme: m("ana.ac"), git: () => sc.vakayiname() },
+    { g: "perde_1", odak: 0.8, ad: m("map.chronicle"), alt: m("ana.vakaD"), durum: vakaYeni ? m("ana.vakaYeni") : "", n: vakaYeni ? 1 : 0, dugme: m("ana.ac"), git: () => sc.vakayiname() },
+    { g: "hk_kamp", odak: 0.5, odakY: 0.6, ad: m("hik.kamp"), alt: m("hik.kampD"), durum: kamp ? m("hik.kampN", { n: kamp }) : "", n: kamp, dugme: m("ana.ac"), git: () => kampAc(sc) },
   ]);
 }
 function pazarAc(sc) {
@@ -4919,6 +4922,425 @@ var Gelir = (() => {
   return { VARSAYILAN, uzakAyarUygula, abGrup, ayarlar, teklifBaslat, teklifKalan, teklifBekliyor, baslangicSatista, teklifSatinAlindi, sonDirenisUygun };
 })();
 if (typeof module === "object") module.exports = Gelir;
+// Hikâye 2 (notlar/tasarim/hikaye_2.md): açılış, üç kader, kahraman hatıraları, kamp ateşi.
+// Burada yalnız metin ve açılma kuralı var; ekranlar oyun.js'de. Savaş hiçbir zaman bunu beklemez, ödülü yoktur: isteyen kitaptan okur.
+// Düşmanın adı, gücü ya da dönüşü buradan türetilmez (destan_tasarimi.md §3 hukuki not).
+var Hikaye = (() => {
+  const KADER_BOLUM = [0, 14, 20, 24, 32], // 0: kimlik seçilince
+    HATIRA_SEV = [5, 10, 20],
+    KARAR_BOLUM = [14, 20, 24, 28, 32]; // sonuncusu üç sondan biri
+  const M = {
+    tr: {
+      acilis: [
+        "Yüz yıl önce atan bir kralı yendi. Ama öldüremedi.",
+        "Onu bir mezara kapattı; mezarın anahtarını da başına taktı.",
+        "Yüz yıl boyunca kimse sormadı: Taç düşerse ne olur?",
+        "Bu gece biri sordu.",
+      ],
+      kader: {
+        commander: [
+          ["Mühürlü Sandık", "Kraldan bir mektup geldi, yanında demir kuşaklı bir sandık. “Açma. Yalnız koru.” Altında kralın mührü vardı.\n\nMektubu getiren atlı bir yudum su bile istemedi. O gittikten sonra avluya çıktın. Kar tertemizdi; ne gelen bir iz vardı ne giden."],
+          ["Hiç Gecikmeyen Mektuplar", "Dağ geçidi üç gün karla kapandı. Kralın mektubu yine de şafakta masandaydı.\n\nSarya kâğıdı ışığa tuttu. “Kuzgunlarım bu yolda haftalardır tek atlı görmedi” dedi.\n\nBu kez mektupta bir soru vardı: “Sandık hâlâ kapalı mı?” Kral daha önce hiç soru sormazdı."],
+          ["Ölü Bir Elin Yazısı", "Velmora bütün mektupları yan yana dizdi, üzerlerine tek bir rün çizdi. Mürekkep mora döndü ve kâğıttan aktı.\n\n“Bunlar Iskar’ın eli” dedi. “Hepsi.”\n\nKral, ilk akının olduğu gece ölmüştü. Aylardır bir ölünün emirlerini dinliyordun.\n\nSandığı o gece açtın. İçinde taç vardı."],
+          ["Son Gerçek Mektup", "Sandığın dibinde bir çift taban vardı. Altında, titrek bir elle yazılmış tek sayfa:\n\n“Oğlum yok. Lordlarım korkuyor. Kuzeyde bir kapıyı tek başına tutan biri varmış; adını sordum, askerleri gülümseyerek söyledi. Tacı ona yolluyorum. Kana değil, uykusuz gecelere miras kalsın.”\n\nBoş sandığı kapattın. Taç artık orada değildi."],
+          ["Kan Değil, Yemin", "Kemik Taht’ın dibinde ilk hükümdarın adı kazılıydı. Altındaki satırı Thorgar okudu: “Kapıyı tutan komutan.”\n\nHanedanın ilk kralı da kral doğmamıştı. Bir gece nöbeti devralmış, bir daha da bırakmamıştı.\n\nAldric diz çöktü. Bu kez kalkmanı beklemedi, seni bekledi. Nöbet sende, Komutan."],
+        ],
+        youngRuler: [
+          ["Babamın Son Gecesi", "Baban bir gece öldü, sen bir sabah hükümdar oldun. Hekimler “zehir” dedi, lordlar birbirine baktı.\n\nSana kalan şey, onu bulduğun an oldu: Yatak boştu, pencere açıktı. Taç yerde duruyordu. Başından düşmüş gibi değil; fırlatılmış gibi."],
+          ["Temiz Kadeh", "Lordlar babanı Garrik’in zehirlettiğini söylüyordu. Kalesinde bunun kanıtını aradın, hekimin kayıp defterini buldun.\n\n“Kadehte zehir yok. Bedende yara yok. Majesteleri korkudan öldü” yazıyordu. Altında ezilmiş bir satır: “Bunu söylememem istendi.”\n\nMürekkepte, konsey odasında yakılan tütsünün kokusu vardı."],
+          ["Odadaki Üçüncü Kişi", "Defteri Velmora’nın önüne koydun. Uzun süre konuşmadı.\n\n“O gece kapıdaydım” dedi. “Beni o çağırdı. ‘Taç benimle konuşuyor’ dedi. Ona yorgun olduğunu söyledim. Uyumasını söyledim.”\n\nMor gözlerini ilk kez kaçırdı. “Kapıyı ben kapattım. Fısıltıyı duyduğum hâlde.”"],
+          ["Fısıltı", "Iskar düşünce asasından sesler döküldü. Birini tanıdın: babanın sesi.\n\n“Onu takarsam mezar kapalı kalır. Takarsam o da beni duyar. Oğluma, kızıma söyleyin; taç ağır değil. Taç uyanık.”\n\nBaban tacı korkudan atmamıştı. Kemik Kral’ın onun aklından senin adını öğrenmesini istememişti."],
+          ["Yine de Takıyorum", "Kemik Taht devrildiğinde salon sustu. Sonra sen de duydun: demirin içinden, çok eski, çok sabırlı bir nefes.\n\n“Seni tanıyorum” dedi. “Babandan.”\n\nTacı çıkardın, herkes nefesini tuttu. Alnını sildin ve yeniden taktın.\n\n“O hâlde” dedin, “şunu da bil. Ben kapıyı açık uyuyan biri değilim.”"],
+        ],
+        exiledHeir: [
+          ["Kapıyı Açan Adam", "Amcan tahta oturduğu gece sen kundaktaydın. Biri seni sarayın gizli kapısından çıkardı, bir çobana verdi. Yanına beze sarılı bir taç ve bir yüzük bıraktı, yağmurda kayboldu.\n\nYirmi yıl sonra yüzük parmağında. İçinde kazınmış bir arma var. Aldric’e gösterdiğinde yüzü bir an değişti. Sonra “Tanımıyorum” dedi."],
+          ["Yarım Kalan Mektup", "Garrik’in boş odasında, masanın üstünde yarım bir mektup duruyordu.\n\n“Yüzüğü taşıyan çocuğa” diye başlıyordu. “Bir gün kapıma dayanırsan bil ki” Gerisi yoktu. Mürekkep bir damla olup kalmıştı.\n\nO gece Aldric çadırına geldi. “Yüzüğündeki armayı tanıyorum” dedi. “Üç kişi taşırdık. Biri benim. Biri öldü.”"],
+          ["Yağmurlu Gece", "Aldric sonunda anlattı. Amcan bütün muhafızlara tek bir emir vermişti: Kundaktaki çocuk sabaha kalmayacak.\n\nBir muhafız emri dinlemedi. Seni pelerinine sardı, gizli kapıyı açtı. Bedelini rütbesiyle, adıyla, yurduyla ödedi.\n\n“Son sözünü duydun” dedi Aldric. “‘Ben sadece kapıyı açtım.’ Hepimiz bir itiraf sandık. Hangi kapıdan söz ettiğini kimse sormadı.”"],
+          ["Amcanın Korkusu", "Amcandan bir elçi geldi. Getirdiği kutuda bir taç vardı; hafifti, camı boyalıydı.\n\n“Yirmi yıl bununla oturdum” yazmıştı. “Gerçeği o gece seninle gitti. Kimseye söyleyemedim.”\n\nVelmora’nın yüzü soldu. “Yirmi yıl boyunca tacı kimse taşımadı” dedi. “Mühür o yüzden inceldi.” Tahtını çalan adam, bir yalanı saklamak için mezarın kapısını aralık bırakmıştı."],
+          ["Kapıyı Kapatan", "Kemik Taht’ın arkasında bir kapı vardı. Yarı açıktı; içeriden yüz yıllık bir soğuk geliyordu.\n\nHerkes sana baktı. Yüzüğü çıkardın, kapının halkasına taktın ve bütün gücünle ittin.\n\nBir adam seni kurtarmak için bir kapı açmıştı. Bir başkası korkup bir kapıyı açık unutmuştu. Bu kapıyı sen kapattın. Bir gün açılacaksa onu da sen açacaksın. Sürgün bitti, Lordum. Eve hoş geldin."],
+        ],
+      },
+      hatira: {
+        aldric: ["Köprü", ["“Garrik’i sorarsan sana haydut derim. Doğrudur. Ama ben onu haydut olmadan önce tanıdım.”", "“Kuzey geçidinde köprü altımda çöktü. Zırhım beni aşağı çekiyordu. Herkes geri kaçtı. Bir kişi yere yattı ve bileğimi tuttu.”", "“‘Bırak’ dedim, ‘ikimiz de düşeceğiz.’ Güldü. ‘O zaman aşağıda da nöbet tutarız’ dedi. Şimdi kılıcımı ona kaldırırken bileğim sızlıyor.”"]],
+        sarya: ["Kül ve Kuzgun", ["“Köyümün adı haritada yok. Artık yok. Ben hâlâ yolunu bilirim.”", "“Yangından sonra üç gün yolu gözledim. Birinin geleceğini söylemişlerdi. Üçüncü gün, külün içinde bir ses duydum. Bir yavru kuzgun.”", "“Omzumdakinin annesi o. Bana her sabah aynı şeyi hatırlatır: Yolda kimse yoksa, yola sen çıkarsın.”"]],
+        velmora: ["Yırtılan Kitap", ["“Iskar en iyi öğrencimdi. İnsanlar bunu övgü sanır. Oysa bir suç itirafıdır.”", "“Yasak rünü bana getirdiğinde elleri titriyordu. Korkudan değil; sevinçten. ‘Bakın hocam, ölüler cevap veriyor’ dedi.”", "“Onu dinleyebilirdim. Kitabı yırttım ve kapıyı gösterdim. Sırtımı döndüm ki ağladığımı görmesin. O yalnızca sırtımı gördü.”"]],
+        thorgar: ["Atalar Salonu", ["“Bizim ocakta her ustanın bir heykeli olur. Birinin yüzü yoktur. Çocukken sorardım, susarlardı.”", "“O salona bir gece fenerle indim. Yüzsüz ustanın elinde bir taç vardı. Altında da bir mezar. Çekicim elimden düştü.”", "“Atam bir kral için taç dövmedi. Bir kapı için kilit dövdü. Kilidi de bir insanın başına taktı. Yüzünü neden kazıdıklarını o gece anladım.”"]],
+      },
+      // [en az bölüm, gereken kahramanlar, [[konuşan, söz], ...]]
+      // karar: [başlık, soru, [[seçenek, sonuç, sonrası], ...]]; sonuncusu oyunun sonu
+      karar: [
+        ["Avludaki Kırk Asker", "Kızıl Pençe Kalesi düşünce Garrik’in kırk askeri silahlarını avluya bıraktı. Çoğu açtı, birkaçı daha çocuktu.\n\nEn yaşlısı öne çıktı: “Bizi arkada bıraktı. Ne yapacaksan yap.”\n\nAldric sustu. Söz senindi.", [["Saflarına al", "Onlara mavi pelerin verdin. İlk gece kimse uyumadı; ne onlar, ne senin nöbetçilerin.\n\nÜçüncü gün yaşlı asker surda bir çatlak buldu ve kimseye sormadan onardı.", "Garrik’in eski askerleri artık kuzey surunun nöbetçisi."], ["Sürgüne yolla", "Silahlarını aldın, üç günlük ekmek verdin. Güneye yürüdüler, dönüp bakan olmadı.\n\nYalnız en küçükleri tepede durdu ve kaleye uzun uzun baktı. Sarya’nın kuzgunu onu ormana kadar izledi.", "Güneyde kırk yabancının kurduğu yeni bir köy var. Kapısında mavi bir bayrak asılı."]]],
+        ["Boş Taş", "Garrik’i nereye gömeceklerini sordular. Avluda iki taş duruyordu: biri armalı, biri boş.\n\n“Kapıyı o açtı” dedi Thorgar. “Ondan önce yıllarca o tuttu” dedi Aldric.\n\nİkisi de sana baktı.", [["Adıyla göm", "Taşa adını ve armasını kazıdılar. Aldric altına tek satır ekletti: “Kapıyı o da tuttu.”\n\nErtesi sabah mezarın üstünde bir avuç buğday vardı. Kimin bıraktığını kimse söylemedi.", "Kuzeyin beyinin mezarında her mevsim taze buğday durur."], ["Taşı boş bırak", "Taş boş kaldı. Askerler önünden sessizce geçti.\n\nAldric o gece mezarın başında tek başına durdu. Sabah taşın arkasında, yalnız arayanın göreceği yerde küçük bir arma vardı.", "Boş taşın önünden geçen her şövalye, nedenini bilmeden başını eğer."]]],
+        ["Fısıldayan Asa", "Iskar’ın asası hâlâ sıcaktı. İçinde bir şey, duvarın arkasından konuşur gibi fısıldıyordu.\n\n“Kırarsan susar” dedi Velmora. “Bana verirsen dinlerim. Hangisi daha tehlikeli, bilmiyorum.”", [["Asayı kır", "Thorgar çekici bir kez indirdi. Fısıltı kesildi, meşalelerin hepsi aynı anda söndü.\n\nVelmora kırıkları topladı. “Sorularım da burada kaldı” dedi. Sesi hafiflemişti.", "Velmora yeni bir öğrenci aldı. İlk ders, soru sormak."], ["Velmora’ya emanet et", "Velmora asayı kumaşa sardı, kulesinin en üst odasına kilitledi.\n\nO günden beri pencerede geceleri bir ışık yanıyor. Bazen iki ses duyuluyor. Biri soruyor, biri susuyor.", "Kulenin en üst odasında ışık hâlâ yanıyor."]]],
+        ["Örsün Başında", "Thorgar tacı eline aldı, tarttı. “Yeniden dövebilirim” dedi. “Mühür kalınlaşır. Ama taşıyan da ağırlığını duyar. Her gün, her saat.”\n\n“Ya da olduğu gibi kalır. Hafif ve ince. Dayanır mı, bilmem.”", [["Yeniden döv", "Örs sabaha dek susmadı. Taç şafakta soğudu; taşları daha koyu yanıyordu.\n\nBaşına koyduğunda dizlerin büküldü. Kimse görmedi sandın. Dördü de gördü, hiçbiri söylemedi.", "Taç ağır. Ama kapıdan hiç ses gelmiyor."], ["Olduğu gibi taşı", "Thorgar çekici yerine astı. “Dedem de böyle yapmıştı” dedi. “Ustanın işine dokunmadı.”\n\nTaç başında hafifti. İnce yerini parmağınla buldun ve ezberledin.", "Taç hafif. Bazı geceler kapıdan bir tıkırtı gelir, sonra kesilir."]]],
+        ["Taç Kimin?", "Kapı kapandı, buz sustu. Taç ellerinde hâlâ ılıktı.\n\nDört yol arkadaşın bekliyor. Bu kez senden emir değil, bir cevap istiyorlar: Mührü kim taşıyacak?", [["Tacı taşı, eve dön", "Tacı başına koydun ve eve döndün. Köprüler onarıldı, tarlalar sürüldü, çocuklar surlarda oynadı.\n\nTacı geceleri neden çıkarmadığını kimse sormadı. Dördü biliyordu. Uyuduğun odanın kapısında hep biri nöbetteydi."], ["Kapıda nöbetçi kal", "Herkes güneye indi, sen kaldın. Kapının önüne bir ateş yaktın, tacı başından çıkarmadın.\n\nHer kış ilk karla birlikte dört atlı gelir, ateşin başına oturur. Kimse kral olduğunu söylemez. Kimse unutmaz da."], ["Mührü dörde böl", "“Bir baş yorulur” dedin. “Dört el yorulmaz.” Thorgar tacın dört taşını söktü, dört yüzük dövdü.\n\nO günden sonra tahtın yanında dört sandalye durur. Mühür hiç bu kadar hafif, hiç bu kadar sağlam olmamıştı."]]],
+      ],
+      kamp: [
+        [1, ["aldric"], [["aldric", "Ateşin başında kask çıkarılır, {hitap}. Eski bir kuraldır. Burada kimse kimsenin askeri değildir."]]],
+        [2, ["aldric", "sarya"], [["sarya", "Değirmenci bugün bana ekmek getirdi. Yanık kokuyordu. Hepsini yedim."], ["aldric", "Yarın bir çuval un yollarız."], ["sarya", "Un değil. Bir nöbetçi yolla."]]],
+        [6, ["aldric", "thorgar"], [["thorgar", "O köprüyü kim yaptıysa ustaymış. Üç savaştır duruyor."], ["aldric", "Köprüleri severim. Geçene kadar."]]],
+        [9, ["velmora", "sarya"], [["velmora", "Kuzgunların bu gece sessiz."], ["sarya", "Dinliyorlar."], ["velmora", "Neyi?"], ["sarya", "Seni."]]],
+        [12, ["thorgar", "sarya"], [["thorgar", "Oklarının ucunu ben dövüyorum, bir teşekkür duymadım."], ["sarya", "Dün gece on iki kez teşekkür ettim. Hepsi hedefteydi."]]],
+        [17, ["aldric", "velmora"], [["aldric", "Ölülerin arasında tanıdık bir zırh gördüm."], ["velmora", "Yüzüne baktın mı?"], ["aldric", "Hayır."], ["velmora", "İyi etmişsin."]]],
+        [22, ["aldric", "thorgar"], [["aldric", "Dedemin kalesiydi. Kapısında boyumu işaretlediği çentikler vardı."], ["thorgar", "Kapıyı geri alırız. Çentikleri ben yeniden açarım. Dur bakayım, boyun kaçtı?"]]],
+        [29, ["sarya", "aldric"], [["sarya", "Gülümsüyorsun, şövalye."], ["aldric", "Ateşten. Göz kamaştırıyor."], ["sarya", "Tabii."]]],
+        [25, ["velmora", "thorgar"], [["thorgar", "Taç mı ağır, çekiç mi?"], ["velmora", "Çekici yere bırakabilirsin."]]],
+        [20, ["aldric", "sarya"], [["aldric", "Garrik düştüğünde gülmedi. Rahatladı."], ["sarya", "Bazıları yakalanmayı bekler."]]],
+        [24, ["velmora", "sarya"], [["velmora", "Ona son bir ders veremedim."], ["sarya", "Verdin. Bu kez yüzünü dönmedin."]]],
+        [28, ["thorgar", "aldric"], [["thorgar", "Bu iş bitince bir han açacağım. Adı da Kör Çekiç."], ["aldric", "Yemekler nasıl olacak?"], ["thorgar", "Sert."]]],
+        [32, ["aldric", "sarya", "velmora", "thorgar"], [["thorgar", "Bitti mi şimdi?"], ["velmora", "Bir kapı kapandı."], ["sarya", "Kuzeyde bir tane daha var."], ["aldric", "O zaman bu gece uyuyalım. Nöbet bende."]]],
+        [14, ["sarya", "aldric"], [["sarya", "Yeni gelenlerden biri ok yapmayı soruyor."], ["aldric", "Öğret."], ["sarya", "Öğrettim bile."]], [0, 0]],
+        [14, ["aldric", "sarya"], [["aldric", "O çocuk nerede şimdi?"], ["sarya", "Ormanda. Kuzgunum ona ekmek düşürüyor."], ["aldric", "Kuzgunlar ekmek çalar sanırdım."], ["sarya", "Bu gece tersi."]], [0, 1]],
+        [20, ["thorgar", "aldric"], [["thorgar", "Garrik’in adını taşa ben kazıdım. Bir harfi kaydı."], ["aldric", "Gördüm."], ["thorgar", "Söylemeseydin iyiydi."]], [1, 0]],
+        [20, ["thorgar", "aldric"], [["thorgar", "Taşın arkasındaki armayı kim kazıdıysa keski tutmayı bilmiyor."], ["aldric", "Öyle mi?"], ["thorgar", "Bir daha kazıyacaksa beni uyandırsın."]], [1, 1]],
+        [24, ["velmora", "sarya"], [["velmora", "Kule çok sessiz."], ["sarya", "Sessizlik iyidir."], ["velmora", "Alışıyorum."]], [2, 0]],
+        [24, ["sarya", "velmora"], [["sarya", "Dün gece kulede biriyle konuşuyordun."], ["velmora", "Asa bir şey istiyor."], ["sarya", "Sen ne diyorsun?"], ["velmora", "Her gece aynı şeyi. Hayır."]], [2, 1]],
+        [28, ["thorgar", "velmora"], [["thorgar", "Taç ağır mı diye sordum. Hayır, dedi."], ["velmora", "Yalan."], ["thorgar", "Biliyorum. O yüzden tahtın ayaklarını sağlamlaştırdım."]], [3, 0]],
+        [28, ["thorgar", "aldric"], [["thorgar", "Tacı dövmedim ya, içim rahat değil."], ["aldric", "Neden?"], ["thorgar", "İçi rahat ustadan korkacaksın."]], [3, 1]],
+      ],
+    },
+    en: {
+      acilis: [
+        "A hundred years ago your forebear defeated a king. But he could not kill him.",
+        "He locked him in a tomb, and wore the key to it upon his head.",
+        "For a hundred years nobody asked: what happens if the crown falls?",
+        "Tonight, somebody asked.",
+      ],
+      kader: {
+        commander: [
+          ["The Sealed Chest", "A letter came from the king, and with it a chest bound in iron. “Do not open it. Only guard it.” Below stood the royal seal.\n\nThe rider would not take even a sip of water. When he was gone you stepped into the yard. The snow was clean: no tracks coming, no tracks leaving."],
+          ["Letters That Never Came Late", "Snow closed the mountain pass for three days. At dawn the king’s letter lay on your table all the same.\n\nSarya held the paper to the light. “My ravens have not seen a single rider on that road for weeks,” she said.\n\nThis time the letter held a question: “Is the chest still closed?” The king had never asked questions before."],
+          ["Written by a Dead Hand", "Velmora laid all the letters side by side and drew a single rune over them. The ink turned violet and ran off the page.\n\n“This is Iskar’s hand,” she said. “All of it.”\n\nThe king had died on the night of the first raid. For months you had been taking orders from a dead man.\n\nThat night you opened the chest. Inside lay the crown."],
+          ["The Last True Letter", "The chest had a false bottom. Beneath it lay one page in a trembling hand:\n\n“I have no child. My lords are afraid. They say someone in the north holds a gate alone; I asked the name, and the soldiers smiled as they said it. To that one I send the crown. Let it pass not by blood, but by sleepless nights.”\n\nYou closed the empty chest. The crown was no longer in it."],
+          ["Not Blood, but Oath", "At the foot of the Bone Throne the name of the first ruler was carved. Thorgar read the line beneath: “The commander who held the gate.”\n\nThe first king of the dynasty was not born a king either. One night he took over the watch, and never gave it back.\n\nAldric knelt. He was not waiting for you to rise; he was waiting for you. The watch is yours, Commander."],
+        ],
+        youngRuler: [
+          ["My Father’s Last Night", "Your father died one night, and one morning you were ruler. “Poison,” said the physicians, and the lords looked at one another.\n\nWhat stayed with you was the moment you found the room. The bed was empty, the window open. The crown lay on the floor. Not as if it had fallen. As if it had been thrown."],
+          ["The Clean Cup", "The lords said Garrik had your father poisoned. In his keep you searched for the proof, and found the physician’s missing notebook.\n\n“No poison in the cup. No wound on the body. His Majesty died of fear.” Beneath it, a line pressed hard into the page: “I was asked not to say so.”\n\nThe ink smelled of the incense that burns in the council chamber."],
+          ["The Third One in the Room", "You put the notebook before Velmora. For a long time she said nothing.\n\n“I was at the door that night,” she said. “He sent for me. He said: ‘The crown speaks to me.’ I told him he was tired. I told him to sleep.”\n\nFor the first time her violet eyes turned away. “I closed that door myself. Though I had heard the whisper too.”"],
+          ["The Whisper", "When Iskar fell, voices spilled out of his staff. One of them you knew: your father’s.\n\n“If I wear it, the tomb stays shut. If I wear it, he hears me too. Tell my child: the crown is not heavy. The crown is awake.”\n\nYour father had not thrown the crown away in fear. He had not wanted the Bone King to learn your name from his mind."],
+          ["And Still I Wear It", "When the Bone Throne fell, the hall went silent. Then you heard it too: from inside the metal, a breath, very old and very patient.\n\n“I know you,” it said. “From your father.”\n\nYou took the crown off, and everyone held their breath. You wiped your brow and put it back on.\n\n“Then know this as well,” you said. “I am not one who sleeps with the door open.”"],
+        ],
+        exiledHeir: [
+          ["The Man Who Opened the Gate", "On the night your uncle took the throne you were still in swaddling clothes. Someone carried you out through the palace’s secret gate and gave you to a shepherd. With you he left a crown wrapped in cloth, and a ring. Then he vanished in the rain.\n\nTwenty years later the ring is on your finger. Inside it is a crest scratched away. When you showed it to Aldric, his face changed for a moment. Then he said: “I do not know it.”"],
+          ["The Unfinished Letter", "In Garrik’s empty chamber half a letter lay on the table.\n\n“To the child who wears the ring,” it began. “If one day you stand at my gate, know that” The rest was missing. The ink had ended in a single drop.\n\nThat night Aldric came to your tent. “I know the crest in your ring,” he said. “Three of us wore it. One is me. One is dead.”"],
+          ["A Night of Rain", "At last Aldric told you. Your uncle had given all the guards a single order: the child in the cradle will not see morning.\n\nOne guard did not obey. He wrapped you in his cloak and opened the secret gate. He paid for it with his rank, his name and his home.\n\n“You heard his last words,” said Aldric. “‘I only opened the gate.’ We all took it for a confession. Nobody asked which gate he meant.”"],
+          ["What Your Uncle Feared", "A messenger came from your uncle. In the box he brought lay a crown; it was light, and its stones were painted glass.\n\n“For twenty years I sat beneath this,” he had written. “The true one left with you that night. I could tell no one.”\n\nVelmora went pale. “For twenty years nobody carried the crown,” she said. “That is why the seal grew thin.” To hide one lie, the man who stole your throne had left the tomb ajar."],
+          ["The One Who Closed It", "Behind the Bone Throne there was a gate. It stood half open, and a hundred years of cold came out of it.\n\nEveryone looked at you. You drew off the ring, hung it on the iron, and pushed with all your strength.\n\nOne man had opened a gate to save you. Another had been afraid and left a gate open. This one you closed yourself. If it is ever to open again, you will be the one to open it. Your exile is over, my lord. Welcome home."],
+        ],
+      },
+      hatira: {
+        aldric: ["The Bridge", ["“Ask me about Garrik and I will call him an outlaw. It is true. But I knew him before he was one.”", "“In the northern pass the bridge gave way beneath me. My armour was dragging me down. Everyone ran back. One man lay flat and caught my wrist.”", "“‘Let go,’ I said, ‘we will both fall.’ He laughed. ‘Then we shall stand watch down there,’ he said. Now, when I raise my sword against him, my wrist aches.”"]],
+        sarya: ["Ash and Raven", ["“My village is not on the map. Not any more. I still know the way.”", "“After the fire I watched the road for three days. They had told us someone would come. On the third day I heard a sound in the ash. A raven chick.”", "“The one on my shoulder is her child. Every morning she reminds me of the same thing: if there is no one on the road, you go and stand on it yourself.”"]],
+        velmora: ["The Torn Book", ["“Iskar was my finest pupil. People take that for praise. It is a confession.”", "“When he brought me the forbidden rune his hands were shaking. Not from fear; from joy. ‘Look, master,’ he said, ‘the dead answer.’”", "“I could have listened. I tore the book and pointed at the door. I turned my back so he would not see me weep. All he saw was my back.”"]],
+        thorgar: ["Hall of the Ancestors", ["“In our forge every master gets a statue. One of them has no face. As a boy I asked, and they went quiet.”", "“One night I took a lantern down to that hall. The faceless master held a crown. And under it, a tomb. My hammer slipped from my hand.”", "“My forefather did not forge a crown for a king. He forged a lock for a door, and set the lock on a man’s head. That night I understood why they had chiselled off his face.”"]],
+      },
+      // karar: [başlık, soru, [[seçenek, sonuç, sonrası], ...]]; sonuncusu oyunun sonu
+      karar: [
+        ["Forty Men in the Yard", "When Redclaw Keep fell, forty of Garrik’s soldiers laid their weapons in the yard. Most were starving. A few were still boys.\n\nThe oldest stepped forward. “He left us behind. Do what you will.”\n\nAldric said nothing. The word was yours.", [["Take them in", "You gave them blue cloaks. Nobody slept that first night; not them, not your sentries.\n\nOn the third day the old soldier found a crack in the wall and mended it without asking anyone.", "Garrik’s old soldiers now keep watch on the northern wall."], ["Send them away", "You took their weapons and gave them bread for three days. They walked south and did not look back.\n\nOnly the youngest stopped on the hill and gazed at the keep for a long time. Sarya’s raven followed him to the forest.", "In the south stands a new village built by forty strangers. A blue banner hangs at its gate."]]],
+        ["The Blank Stone", "They asked where Garrik should lie. Two stones stood in the yard: one bore a crest, one was blank.\n\n“He opened the gate,” said Thorgar. “For years before that he held it,” said Aldric.\n\nThey both looked at you.", [["Give him his name", "They carved his name and his crest. Beneath it Aldric had them add one line: “He held the gate too.”\n\nNext morning a handful of wheat lay on the grave. Nobody would say who had left it.", "In every season there is fresh wheat on the grave of the northern lord."], ["Leave it blank", "The stone stayed blank. The soldiers passed it in silence.\n\nThat night Aldric stood alone at the grave. By morning there was a small crest on the back of the stone, where only someone looking would find it.", "Every knight who passes the blank stone bows his head without knowing why."]]],
+        ["The Whispering Staff", "Iskar’s staff was still warm. Something inside it whispered, like a voice behind a wall.\n\n“Break it and it falls silent,” said Velmora. “Give it to me and I will listen. I do not know which is more dangerous.”", [["Break the staff", "Thorgar brought the hammer down once. The whisper stopped, and every torch went out together.\n\nVelmora gathered the pieces. “My questions stay here too,” she said. Her voice was lighter.", "Velmora has taken a new pupil. The first lesson is how to ask."], ["Entrust it to Velmora", "Velmora wrapped the staff in cloth and locked it in the highest room of her tower.\n\nSince then a light burns in that window at night. Sometimes two voices can be heard. One asks. One stays silent.", "In the highest room of the tower the light still burns."]]],
+        ["At the Anvil", "Thorgar took the crown and weighed it in his hand. “I can forge it again,” he said. “The seal grows thicker. But whoever wears it will feel the weight. Every day, every hour.”\n\n“Or it stays as it is. Light and thin. Will it hold? I cannot say.”", [["Forge it again", "The anvil did not rest until morning. At dawn the crown cooled, its stones burning darker.\n\nWhen you put it on, your knees gave a little. You thought nobody saw. All four did, and none of them said so.", "The crown is heavy. But not a sound comes from the gate."], ["Wear it as it is", "Thorgar hung the hammer back in its place. “My grandfather did the same,” he said. “He left the master’s work alone.”\n\nThe crown sat light on your head. Your finger found the thin place and learned it by heart.", "The crown is light. Some nights there is a tapping at the gate, and then it stops."]]],
+        ["Whose Crown?", "The gate closed and the ice fell silent. In your hands the crown was still warm.\n\nYour four companions are waiting. This time they do not want an order. They want an answer: who will carry the seal?", [["Wear it and go home", "You put on the crown and went home. Bridges were mended, fields were ploughed, children played on the walls.\n\nNobody asked why you never take it off at night. Four of them knew. There was always one on watch outside your door."], ["Stay and guard the gate", "Everyone went south, and you stayed. You lit a fire before the gate and never took off the crown.\n\nEvery winter, with the first snow, four riders come and sit by the fire. Nobody says you are a king. Nobody forgets it either."], ["Divide the seal in four", "“One head grows tired,” you said. “Four hands do not.” Thorgar took four stones from the crown and forged four rings.\n\nSince that day four chairs stand beside the throne. The seal had never been so light, nor so strong."]]],
+      ],
+      kamp: [
+        [1, ["aldric"], [["aldric", "By the fire the helmet comes off, {hitap}. It is an old rule. Here nobody is anybody’s soldier."]]],
+        [2, ["aldric", "sarya"], [["sarya", "The miller brought me bread today. It smelled of smoke. I ate all of it."], ["aldric", "Tomorrow we send him a sack of flour."], ["sarya", "Not flour. Send him a sentry."]]],
+        [6, ["aldric", "thorgar"], [["thorgar", "Whoever built that bridge was a master. Three battles and still standing."], ["aldric", "I like bridges. Until I am on them."]]],
+        [9, ["velmora", "sarya"], [["velmora", "Your ravens are quiet tonight."], ["sarya", "They are listening."], ["velmora", "To what?"], ["sarya", "To you."]]],
+        [12, ["thorgar", "sarya"], [["thorgar", "I forge the heads of your arrows and never hear a thank you."], ["sarya", "Last night I said it twelve times. Every one hit the mark."]]],
+        [17, ["aldric", "velmora"], [["aldric", "Among the dead I saw armour I knew."], ["velmora", "Did you look at the face?"], ["aldric", "No."], ["velmora", "That was wise."]]],
+        [22, ["aldric", "thorgar"], [["aldric", "It was my grandfather’s keep. He cut notches in the door to mark my height."], ["thorgar", "We will take the door back. I will cut the notches again. Hold on, how tall were you?"]]],
+        [29, ["sarya", "aldric"], [["sarya", "You are smiling, knight."], ["aldric", "It is the fire. It dazzles."], ["sarya", "Of course."]]],
+        [25, ["velmora", "thorgar"], [["thorgar", "Which is heavier, the crown or the hammer?"], ["velmora", "You can put the hammer down."]]],
+        [20, ["aldric", "sarya"], [["aldric", "When Garrik fell he did not laugh. He was relieved."], ["sarya", "Some men wait to be caught."]]],
+        [24, ["velmora", "sarya"], [["velmora", "I could not give him one last lesson."], ["sarya", "You did. This time you did not turn your back."]]],
+        [28, ["thorgar", "aldric"], [["thorgar", "When this is over I will open an inn. The Blunt Hammer."], ["aldric", "And the food?"], ["thorgar", "Tough."]]],
+        [32, ["aldric", "sarya", "velmora", "thorgar"], [["thorgar", "So is it over?"], ["velmora", "One gate is closed."], ["sarya", "There is another one in the north."], ["aldric", "Then let us sleep tonight. I will take the watch."]]],
+        [14, ["sarya", "aldric"], [["sarya", "One of the new men wants to learn how arrows are made."], ["aldric", "Teach him."], ["sarya", "I already have."]], [0, 0]],
+        [14, ["aldric", "sarya"], [["aldric", "Where is that boy now?"], ["sarya", "In the forest. My raven drops him bread."], ["aldric", "I thought ravens stole bread."], ["sarya", "Not tonight."]], [0, 1]],
+        [20, ["thorgar", "aldric"], [["thorgar", "I carved Garrik’s name myself. One letter slipped."], ["aldric", "I saw."], ["thorgar", "You could have kept that to yourself."]], [1, 0]],
+        [20, ["thorgar", "aldric"], [["thorgar", "Whoever carved that crest on the back of the stone cannot hold a chisel."], ["aldric", "Is that so?"], ["thorgar", "Next time he should wake me."]], [1, 1]],
+        [24, ["velmora", "sarya"], [["velmora", "The tower is very quiet."], ["sarya", "Quiet is good."], ["velmora", "I am getting used to it."]], [2, 0]],
+        [24, ["sarya", "velmora"], [["sarya", "Last night you were talking to someone in the tower."], ["velmora", "The staff wants something."], ["sarya", "And what do you say?"], ["velmora", "The same thing every night. No."]], [2, 1]],
+        [28, ["thorgar", "velmora"], [["thorgar", "I asked if the crown was heavy. The answer was no."], ["velmora", "A lie."], ["thorgar", "I know. That is why I braced the legs of the throne."]], [3, 0]],
+        [28, ["thorgar", "aldric"], [["thorgar", "I left the crown unforged, and I am uneasy."], ["aldric", "Why?"], ["thorgar", "Beware the smith who feels at ease."]], [3, 1]],
+      ],
+    },
+  };
+  let dl = (d) => M[d] ?? M.en,
+    kimlik = (p) => (M.tr.kader[p.identity] ? p.identity : "commander"),
+    gecti = (p, b) => !b || (p.bestStars?.[b] ?? 0) > 0;
+  return {
+    KADER_BOLUM,
+    HATIRA_SEV,
+    KARAR_BOLUM,
+    M,
+    // oyuncunun kararı: süresi yok, savaşı bekletmez, iki yolun ödülü aynıdır. p.karar = { [no]: seçenek }
+    karar: (p, d) => dl(d).karar.map(([bas, soru, sec], n) => ({ n, bolum: KARAR_BOLUM[n], acik: gecti(p, KARAR_BOLUM[n]), secim: p.karar?.[n] ?? null, bas, soru, sec: sec.map(([ad, sonuc, sonrasi]) => ({ ad, sonuc, sonrasi })) })),
+    // kitabın son sayfası: verilen kararların yıllar sonrası
+    sonrasi: (p, d) => dl(d).karar.map((k, n) => k[2][p.karar?.[n]]?.[2]).filter(Boolean),
+    acilis: (d) => dl(d).acilis,
+    // oyuncunun kendi hikâyesi: [{ n, bolum, acik, bas, metin }]
+    kader: (p, d) => dl(d).kader[kimlik(p)].map(([bas, metin], n) => ({ n, bolum: KADER_BOLUM[n], acik: gecti(p, KADER_BOLUM[n]), bas, metin })),
+    // kahraman hatırası: seviye ilerledikçe parça parça açılır, resim son parçayla
+    hatira(h, sev, d) {
+      let [bas, l] = dl(d).hatira[h],
+        n = HATIRA_SEV.filter((q) => sev >= q).length;
+      return { bas, parca: l.slice(0, n), kalan: HATIRA_SEV[n] ?? null, tam: n === l.length };
+    },
+    // kamp ateşi: saflarda olan kahramanların, geçilen bölümlere göre açılmış sohbetleri; sonuncusu en yenisi
+    kamp(p, saf, d) {
+      return dl(d)
+        .kamp.map(([bolum, kim, soz, kosul], n) => ({ n, bolum, kim, soz, kosul }))
+        .filter((q) => gecti(p, q.bolum) && q.kim.every((h) => saf.includes(h)) && (!q.kosul || p.karar?.[q.kosul[0]] === q.kosul[1]))
+        .sort((a, b) => a.bolum - b.bolum);
+    },
+  };
+})();
+
+// Hikâyenin ekranları (metin ve açılma kuralı hikaye.js'de): açılış ve kader filmi, kitaptaki kader/hatıra sayfaları, kamp ateşi.
+// Resimler assets/hk_*.webp; gerekince iner, ekran kapanınca bırakılır.
+function hikKimlik(p) {
+  return Hikaye.M.tr.kader[p.identity] ? p.identity : "commander";
+}
+function hikSaf() {
+  return vt.filter((h) => kahramanAcik(h));
+}
+function hikMetin(t) {
+  return t.replaceAll("{hitap}", m("hik.hitap." + hikKimlik(P())));
+}
+// kitapta ve kampta açılmış ama okunmamış sayfalar; kimlikler: k<n> kader, a:<kahraman>:<parça> hatıra, c<n> kamp sohbeti
+function hikYeni(tur) {
+  let p = P();
+  if (!p.identity) return [];
+  let ok = new Set(p.okunanHik ?? []),
+    l = [];
+  if (tur !== "kamp") {
+    for (let k of Hikaye.kader(p, Ue())) k.acik && l.push("k" + k.n);
+    for (let h of hikSaf()) {
+      let n = Hikaye.hatira(h, Ne(p.heroXp[h] ?? 0), Ue()).parca.length;
+      n && l.push("a:" + h + ":" + n);
+    }
+    for (let k of Hikaye.karar(p, Ue())) k.acik && l.push("d" + k.n);
+  } else for (let c of Hikaye.kamp(p, hikSaf(), Ue())) l.push("c" + c.n);
+  return l.filter((x) => !ok.has(x));
+}
+function hikOkundu(id) {
+  let p = P();
+  if ((p.okunanHik ??= []).includes(id)) return;
+  (p.okunanHik.push(id), j());
+}
+// FİLM: tam ekran tablo, ağır kamera, altta tek cümle. kare: [{ key, metin, bas?, y: [ilk, son] }]
+// o.sure: karelerin süresi (yoksa dokunuşla ilerler) · o.bitti: sonunda bir kez · dönen: { kap, son() }
+function hikayeFilm(sc, kare, o = {}) {
+  let kap = sc.add.container(0, 0).setDepth(o.derinlik ?? 30),
+    zemin = sc.add.rectangle(T / 2, w / 2, at + 80, w + 80, 0x04060d, 1).setInteractive(),
+    resimler = sc.add.container(0, 0),
+    golge = sc.add.graphics(),
+    yazilar = sc.add.container(0, 0),
+    i = -1,
+    simdi = null,
+    bitti = !1,
+    sayac = null,
+    dokun = 0;
+  (golge.fillGradientStyle(0x04060d, 0x04060d, 0x04060d, 0x04060d, 0, 0, 0.94, 0.94), golge.fillRect(-Ke - 20, w * 0.52, at + 40, w * 0.48 + 20));
+  kap.add([zemin, resimler, golge, yazilar]);
+  let son = () => {
+      if (bitti) return;
+      ((bitti = !0), sayac?.remove(), o.bitti?.());
+    },
+    kapat = (sure = 500) => {
+      ((bitti = !0), sayac?.remove());
+      sc.tweens.add({ targets: kap, alpha: 0, duration: sure, onComplete: () => (sc.tweens.killTweensOf(resimler.list), kap.destroy()) });
+    },
+    goster = () => {
+      if (bitti || !kap.active) return;
+      if (i + 1 >= kare.length) return son();
+      let k = kare[i + 1];
+      // sıradaki tablo inmediyse eldeki kare ekranda kalır, gelince geçilir
+      if (!sc.textures.exists(k.key)) return void sayfaIste(sc, [k.key], goster);
+      i++;
+      if (simdi?.key !== k.key) {
+        let im = sc.add.image(T / 2, w / 2, k.key).setAlpha(0),
+          s0 = Math.max((at + 8) / im.width, (w + 8) / im.height) * 1.03,
+          yer = (s, a) => w / 2 + (0.5 - a) * Math.max(0, im.height * s - w),
+          [a0, a1] = k.y ?? [0.15, 0.6],
+          eski = simdi?.im,
+          yol = { t: 0 };
+        im.setScale(s0).setY(yer(s0, a0));
+        resimler.add(im);
+        sc.tweens.add({ targets: im, alpha: 1, duration: 900, onComplete: () => eski?.active && eski.destroy() });
+        sc.tweens.add({
+          targets: yol,
+          t: 1,
+          duration: o.sure ? o.sure + 1600 : 16000,
+          ease: "Sine.InOut",
+          onUpdate: () => {
+            if (!im.active) return;
+            let s = s0 * (1 + 0.07 * yol.t);
+            im.setScale(s).setY(yer(s, a0 + (a1 - a0) * yol.t));
+          },
+        });
+        simdi = { key: k.key, im };
+      }
+      for (let y of [...yazilar.list]) sc.tweens.add({ targets: y, alpha: 0, duration: 260, onComplete: () => y.destroy() });
+      let boy = k.metin.length > 150 ? 40 : 50,
+        t = Yazi(sc, T / 2, w - 84, hikMetin(k.metin), { fontFamily: D, fontStyle: "700", fontSize: boy + "px", color: "#f3e8cc", align: "center", lineSpacing: 8, wordWrap: { width: Math.min(1500, T - 2 * Be - 200), useAdvancedWrap: !0 } })
+          .setOrigin(0.5, 1)
+          .setShadow(0, 3, "#000000", 10, !1, !0)
+          .setAlpha(0);
+      yazilar.add(t);
+      if (k.bas) yazilar.add(anaYazi(sc, T / 2, t.y - t.height - 44, k.bas, 56, "#f4dc90").setAlpha(0));
+      sc.tweens.add({ targets: [...yazilar.list].slice(k.bas ? -2 : -1), alpha: 1, delay: 350, duration: 700 });
+      k.ses && Ie(k.ses, null, { volume: k.sesB ?? 0.5 });
+      sayac?.remove();
+      if (o.sure) sayac = sc.time.delayedCall(o.sure, goster);
+    };
+  zemin.on("pointerup", () => {
+    // yanlışlıkla çift dokunuş cümleyi okunmadan geçirmesin
+    if (sc.time.now - dokun < 450) return;
+    ((dokun = sc.time.now), goster());
+  });
+  goster();
+  return { kap, son, kapat };
+}
+// kitap sayfası: solda gravür, altında başlık; sağda metin (vakayiname sayfasıyla aynı ölçüler)
+function hikayeSayfa(sc, _, f, h, o) {
+  let [k, A] = f(0.295, 0.37),
+    v = 1920 * h * 0.33,
+    [S, R] = f(0.295, 0.62),
+    U = { fontFamily: D, fontStyle: "900", color: "#4a2a10" };
+  let L = sc.add.image(k, A, vakaEski(sc, o.resim)).setAlpha(o.acik ? 0.95 : 0.3);
+  (L.setScale(v / L.width), _.add(L));
+  if (!o.acik) _.add(C(sc, k, A, "ikon_kilit", 1.6).setAlpha(0.6));
+  _.add(sigdir(Yazi(sc, S, R, o.ust, { ...U, fontSize: Math.round(30 * h) + "px", color: "#3e2408" }).setOrigin(0.5), 1920 * h * 0.34));
+  _.add(sigdir(Yazi(sc, S, R + 58 * h, o.bas, { ...U, fontFamily: DD, fontSize: Math.round(52 * h) + "px" }).setOrigin(0.5), 1920 * h * 0.31));
+  if (M("ayrac")) _.add(cs(sc, S, R + 112 * h, 460 * h));
+  let [X] = f(0.7, 0),
+    SH = 1080 * h * (o.dugme ? 0.66 - 0.095 * o.dugme.length : 0.66),
+    t = null;
+  for (let [fs, ara, en] of [[37, 6, 0.31], [35, 3, 0.32], [33, 0, 0.33], [31, -3, 0.335]]) {
+    t?.destroy();
+    t = Yazi(sc, X, 0, o.metin, { fontFamily: Gs, fontStyle: "700", fontSize: fs + "px", color: "#33200f", lineSpacing: ara, wordWrap: { width: 1920 * en, useAdvancedWrap: !0 } }).setOrigin(0.5, 0).setScale(h);
+    if (t.displayHeight <= SH) break;
+  }
+  (vurgula(t, "#8a1f14", ""), t.setY(f(0, 0.455 - (o.dugme ? 0.0475 * o.dugme.length : 0))[1] - t.displayHeight / 2), _.add(t));
+  // karar düğmeleri: ilk dokunuş seçer, ikinci dokunuş onaylar (yanlışlıkla karar verilmez)
+  let secili = -1,
+    kap = sc.add.container(0, 0),
+    ciz = () => {
+      kap.removeAll(!0);
+      o.dugme.forEach((q, i) => {
+        let y = f(0, 0.785 - 0.092 * (o.dugme.length - 1 - i))[1];
+        kap.add(F(sc, X, y, 1920 * h * 0.31, 92 * h, i === secili ? m("hik.onayla") : q.ad, () => (i === secili ? q.git() : ((secili = i), ciz())), i === secili ? "gold" : "stone", { size: Math.round(32 * h) }));
+      });
+    };
+  o.dugme && (_.add(kap), ciz());
+}
+// kitaptaki sayfa kimliği ("k2", "a:sarya") → çizilecek içerik; açık sayfa okunmuş sayılır
+function hikayeSayfaBilgi(id, yenile) {
+  let p = P(),
+    d = Ue(),
+    tablo = (k, n) => (zt[k] ? k : vakaKey(n));
+  if (id === "z") return { resim: tablo("hk_son_" + p.karar[4], 32), acik: !0, ust: m("hik.sonUst"), bas: m("hik.sonrasi"), metin: Hikaye.sonrasi(p, d).join("\n\n") };
+  if (id[0] === "d") {
+    let k = Hikaye.karar(p, d)[+id.slice(1)],
+      son = k.n === 4,
+      s = k.sec[k.secim];
+    k.acik && hikOkundu(id);
+    return {
+      resim: s && son ? tablo("hk_son_" + k.secim, 32) : tablo("hk_karar_" + (k.n + 1), k.bolum),
+      acik: k.acik,
+      ust: m(son ? "hik.sonUst" : "hik.kararUst", { n: k.n + 1, t: 4 }),
+      bas: !k.acik ? "? ? ?" : s ? s.ad : k.bas,
+      metin: !k.acik ? m("vaka.kilitli", { n: k.bolum }) : s ? s.sonuc : hikMetin(k.soru),
+      dugme: k.acik && !s ? k.sec.map((q, i) => ({ ad: q.ad, git: () => yenile(k, i) })) : null,
+    };
+  }
+  if (id[0] === "k") {
+    let k = Hikaye.kader(p, d)[+id.slice(1)],
+      kim = hikKimlik(p),
+      oz = "hk_kader_" + kim + "_" + k.n;
+    k.acik && hikOkundu(id);
+    return { resim: zt[oz] ? oz : "hk_kader_" + kim, acik: k.acik, ust: m("hik.kaderUst", { k: m("identity." + kim), n: k.n + 1, t: Hikaye.KADER_BOLUM.length }), bas: k.acik ? k.bas : "? ? ?", metin: k.acik ? hikMetin(k.metin) : m("vaka.kilitli", { n: k.bolum }) };
+  }
+  let h = id.slice(2),
+    var_ = kahramanAcik(h),
+    q = Hikaye.hatira(h, var_ ? Ne(p.heroXp[h] ?? 0) : 0, d),
+    n = q.parca.length,
+    ek = q.kalan ? m(n ? "hik.devami" : "hik.kilitli", { h: m(he[h].nameKey), n: q.kalan }) : "";
+  n && hikOkundu("a:" + h + ":" + n);
+  return { resim: "hk_hatira_" + h, acik: n > 0, ust: m("hik.hatiraUst", { h: m(he[h].nameKey) }), bas: n ? q.bas : "? ? ?", metin: [...q.parca, ek].filter(Boolean).join("\n\n") };
+}
+// KAMP ATEŞİ: kahramanlar ateşin başında; sohbetler geçilen bölümlere ve saflardaki kahramanlara göre açılır
+var KAMP_YER = { aldric: [0.165, 0.6, 0.34], sarya: [0.365, 0.52, 0.31], velmora: [0.75, 0.55, 0.32], thorgar: [0.915, 0.66, 0.29] };
+function kampAc(sc) {
+  let l = Hikaye.kamp(P(), hikSaf(), Ue()),
+    kim = hikSaf().filter((h) => zt["kh_tam_" + h]),
+    G = ["hk_kamp", ...kim.map((h) => "kh_tam_" + h)];
+  if (G.some((k) => !sc.textures.exists(k))) return void sayfaIste(sc, G, () => kampAc(sc));
+  let yeni = hikYeni("kamp").map((x) => +x.slice(1)),
+    no = Math.max(0, yeni.length ? l.findIndex((q) => yeni.includes(q.n)) : l.length - 1);
+  sc.agirYeni = G;
+  sc.openModal(() => {
+    let t = sc.add.container(0, 0),
+      im = sc.add.image(T / 2, w / 2, "hk_kamp"),
+      s0 = Math.max((at + 8) / im.width, (w + 8) / im.height),
+      EN = im.width * s0,
+      BOY = im.height * s0,
+      ust = -(BOY - w) * 0.62,
+      xy = (a, b) => [T / 2 + (a - 0.5) * EN, ust + b * BOY],
+      kuk = {},
+      satir = 0,
+      yazi = sc.add.container(0, 0);
+    ((t.tamEkran = !0), (t.ustGizle = !0));
+    im.setScale(s0).setY(ust + BOY / 2).setInteractive();
+    t.add(im);
+    for (let h of [...kim].sort((a, b) => KAMP_YER[a][1] - KAMP_YER[b][1])) {
+      let [a, b, oran] = KAMP_YER[h],
+        [x0, y] = xy(a, b),
+        // dar ekranda (iPad) resmin yanı kırpılır: kahraman ekranda kalır
+        x = Phaser.Math.Clamp(x0, -Ke + oran * BOY * 0.3, T + Ke - oran * BOY * 0.3),
+        c = sc.add.container(x, y),
+        g = sc.add.image(0, 0, "golge_yumusak").setDisplaySize(oran * BOY * 0.6, oran * BOY * 0.13).setAlpha(0.75),
+        r = sc.add.image(0, 0, "kh_tam_" + h).setOrigin(0.5, 1);
+      (r.setScale((oran * BOY) / r.height), c.add([g, r]), t.add(c), (kuk[h] = r));
+      sc.tweens.add({ targets: r, scaleY: r.scaleY * 1.008, duration: 1900 + a * 900, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
+    }
+    let gl = sc.add.graphics();
+    (gl.fillGradientStyle(0x04060d, 0x04060d, 0x04060d, 0x04060d, 0, 0, 0.95, 0.95), gl.fillRect(-Ke, w * 0.6, at, w * 0.4 + 2), t.add(gl), t.add(yazi));
+    t.add(anaYazi(sc, T / 2, 80, m("hik.kamp"), 60, "#f4dc90"));
+    let ciz = () => {
+      yazi.removeAll(!0);
+      let q = l[no],
+        [k, soz] = q.soz[satir];
+      for (let h in kuk) kuk[h].setTint(h === k ? 0xffffff : 0x8d8494);
+      yazi.add(anaYazi(sc, T / 2, w - 236, m(he[k].nameKey), 44, "#f4dc90"));
+      let tx = Yazi(sc, T / 2, w - 196, hikMetin(soz), { fontFamily: D, fontStyle: "700", fontSize: "42px", color: "#f3e8cc", align: "center", lineSpacing: 6, wordWrap: { width: Math.min(1300, T - 2 * Be - 420), useAdvancedWrap: !0 } })
+        .setOrigin(0.5, 0)
+        .setShadow(0, 3, "#000000", 10, !1, !0)
+        .setAlpha(0);
+      (yazi.add(tx), sc.tweens.add({ targets: tx, alpha: 1, duration: 320 }));
+      if (l.length > 1) yazi.add(anaYazi(sc, T / 2, w - 34, no + 1 + " / " + l.length, 28, "#b9b29e"));
+      satir === q.soz.length - 1 && hikOkundu("c" + q.n);
+      (geri?.setVisible(no > 0), ileri?.setVisible(no < l.length - 1));
+    };
+    let git = (d) => {
+        if (!l[no + d]) return;
+        ((no += d), (satir = 0), ciz());
+      },
+      geri = yd(sc, Be + 90, w - 120, 56, "‹", () => git(-1)),
+      ileri = yd(sc, T - Be - 90, w - 120, 56, "›", () => git(1));
+    t.add([geri, ileri]);
+    // dokununca konuşma ilerler; bitince sıradaki sohbete geçer, son sohbette durur
+    im.on("pointerup", () => (satir < l[no].soz.length - 1 ? (satir++, ciz()) : git(1)));
+    t.add(ds(sc, T - Be - 70, 76, () => (sc.closeModal(), krallikAc(sc))));
+    ciz();
+    return [t];
+  });
+}
+
 // N136 Kol C / N134-5: isimsiz oyun sayaçları (bölüm başlangıç/bitiş/bırakma, oturum süresi, ilk 10 dk hunisi).
 // YALNIZ CİHAZDA tutulur (localStorage "hk-analitik"); hiçbir adrese gönderilmez. Kimlik, saat, kişisel veri yok (yalnız gün numarası).
 // Gelir ölçümleri (N138): etkin günler (D1/D7/D30), satın alma adetleri (oyun kaydından salt okunur), reklam sayıları.
@@ -5480,6 +5902,18 @@ var zt = {
     kh_anahtar_yatak: "assets/kh_anahtar_yatak.webp?v=e85c3168",
     kh_anahtar_topuz: "assets/kh_anahtar_topuz.webp?v=08dd9b18",
     acilis_logo: "assets/acilis_logo.webp?v=af57bed3",
+    hk_acilis_1: "assets/hk_acilis_1.webp?v=9bc1eb2d",
+    hk_acilis_2: "assets/hk_acilis_2.webp?v=a60e0244",
+    hk_acilis_3: "assets/hk_acilis_3.webp?v=7d5ef85e",
+    hk_acilis_4: "assets/hk_acilis_4.webp?v=dca07e3c",
+    hk_kader_commander: "assets/hk_kader_commander.webp?v=b4d5d2c1",
+    hk_kader_youngRuler: "assets/hk_kader_youngRuler.webp?v=85b6793c",
+    hk_kader_exiledHeir: "assets/hk_kader_exiledHeir.webp?v=887ad206",
+    hk_hatira_aldric: "assets/hk_hatira_aldric.webp?v=bc8e753b",
+    hk_hatira_sarya: "assets/hk_hatira_sarya.webp?v=e6a8f6be",
+    hk_hatira_velmora: "assets/hk_hatira_velmora.webp?v=a3763572",
+    hk_hatira_thorgar: "assets/hk_hatira_thorgar.webp?v=8a357c27",
+    hk_kamp: "assets/hk_kamp.webp?v=b4cb5c0c",
   kalkan_duvari: "assets/kalkan_duvari.webp?v=a73cfaa2",
     basarim_bin_dusman: "assets/basarim_bin_dusman.webp?v=54076436",
     basarim_boss_avcisi: "assets/basarim_boss_avcisi.webp?v=3d4dda14",
@@ -10141,6 +10575,25 @@ var $t = {
   "donus.8": "Kızıl Pençe Limanı",
   "donus.13": "Bin Örs Şehri",
   "donus.16": "Kemik Ormanı",
+  "hik.hitap.commander": "Komutan",
+  "hik.hitap.youngRuler": "Majesteleri",
+  "hik.hitap.exiledHeir": "Lordum",
+  "hik.kararUst": "Kararın · {n} / {t}",
+  "hik.sonUst": "Hikâyenin Sonu",
+  "hik.sonrasi": "Yıllar Sonra",
+  "hik.onayla": "Kararım bu",
+  "hik.odul": "Kararın kitaba yazıldı. +{n} elmas",
+  "hik.kaderUst": "{k} · {n} / {t}",
+  "hik.hatiraUst": "{h} anlatıyor",
+  "hik.kilitli": "{h} bu hikâyeyi henüz anlatmadı. {n}. seviyeye ulaşınca ateşin başında söze başlayacak.",
+  "hik.devami": "Devamını {n}. seviyede anlatacak.",
+  "hik.kamp": "Kamp Ateşi",
+  "hik.kampD": "Yol arkadaşlarının sohbeti",
+  "hik.kampN": "{n} yeni sohbet",
+  "hik.sekme.sefer": "Seferler",
+  "hik.sekme.kader": "Kaderin",
+  "hik.sekme.hatira": "Yol Arkadaşları",
+  "hik.sekme.mektup": "Mektuplar",
   "opening.tap": "BAŞLAMAK İÇİN DOKUN",
   "common.close": "Kapat",
   "common.back": "Geri",
@@ -11854,6 +12307,25 @@ var Ls = {
   "donus.13": "City of a Thousand Anvils",
   "donus.16": "Bone Forest",
   "opening.skip": "Skip",
+  "hik.hitap.commander": "Commander",
+  "hik.hitap.youngRuler": "Your Majesty",
+  "hik.hitap.exiledHeir": "my lord",
+  "hik.kararUst": "Your decision · {n} / {t}",
+  "hik.sonUst": "The End of the Tale",
+  "hik.sonrasi": "Years Later",
+  "hik.onayla": "This is my choice",
+  "hik.odul": "Your choice is written in the book. +{n} diamonds",
+  "hik.kaderUst": "{k} · {n} / {t}",
+  "hik.hatiraUst": "{h} remembers",
+  "hik.kilitli": "{h} has not told this story yet. At level {n} the tale begins by the fire.",
+  "hik.devami": "The rest will be told at level {n}.",
+  "hik.kamp": "Campfire",
+  "hik.kampD": "Your companions talk",
+  "hik.kampN": "{n} new talks",
+  "hik.sekme.sefer": "Campaigns",
+  "hik.sekme.kader": "Your Fate",
+  "hik.sekme.hatira": "Companions",
+  "hik.sekme.mektup": "Letters",
   "opening.tap": "TAP TO BEGIN",
   "common.close": "Close",
   "common.back": "Back",
@@ -14500,6 +14972,7 @@ class Ze extends Phaser.Scene {
     // ana ekranda dönen oyuncunun kahramanı boy boy durur (ağır görsel: önceden yüklenmez)
     let hk = "kh_tam_" + (P().hero ?? "aldric");
     P().identity && geriYukle(this, [hk]);
+    P().acilisGoruldu || geriYukle(this, ["hk_acilis_1"]);
   }
   create(d) {
     (Ge(this),
@@ -14519,8 +14992,42 @@ class Ze extends Phaser.Scene {
       }
       return this.toWaiting(!0);
     }
-    if (_e.yapimci) this.playStudio();
-    else this.playIntro();
+    this.acilisHikaye(() => (_e.yapimci ? this.playStudio() : this.playIntro()));
+  }
+  // İLK AÇILIŞ: "O Gece" dört tabloda. Dokunuş sıradaki cümleye, GEÇ doğrudan ilk savaşa götürür; izleyen, sonunda logoyu görür
+  acilisHikaye(bitti) {
+    let K = ["hk_acilis_1", "hk_acilis_2", "hk_acilis_3", "hk_acilis_4"],
+      SES = [["gok_gurultusu", 0.45], ["muhur_basma", 0.6], ["ortam_gece", 0.35], ["boss_uyari", 0.45]],
+      Y = [[0, 0.42], [0.1, 0.7], [0, 0.6], [0, 0.55]],
+      metin = Hikaye.acilis(Ue());
+    // sesler ve kalan tablolar film sürerken iner; ardından oyunun geri kalanı başlar, savaşa geçiş beklemez
+    for (let [k] of SES) k in tt && !this.cache.audio.exists(k) && this.load.audio(k, tt[k]);
+    this.load.start();
+    sayfaIste(this, K, () => arkaBaslat(this));
+    let g = Yazi(this, T - Be - 48, 62, G(m("opening.skip")) + "  ›", { fontFamily: D, fontStyle: "700", fontSize: "44px", color: "#e8dcc0" })
+      .setOrigin(1, 0.5)
+      .setLetterSpacing(4)
+      .setShadow(0, 2, "#000000", 8, !1, !0)
+      .setDepth(31)
+      .setAlpha(0)
+      .setInteractive({ useHandCursor: !0 });
+    ((this.gecT = g), g.input.hitArea.setTo(-60, -40, g.width + 120, g.height + 80));
+    this.tweens.add({ targets: g, alpha: 0.9, delay: 900, duration: 400, onComplete: () => (this.baslaGor = !0) });
+    let film = hikayeFilm(
+      this,
+      K.map((key, i) => ({ key, metin: metin[i], y: Y[i], ses: SES[i][0], sesB: SES[i][1] })),
+      { sure: 4600, bitti: () => (g.destroy(), film.kapat(700), bitti()) },
+    );
+    g.on("pointerup", () => {
+      if (this.leaving || this.waiting) return;
+      g.destroy();
+      let lk = this.textures.exists("logo_seffaf") ? "logo_seffaf" : "acilis_logo";
+      if (this.textures.exists(lk)) {
+        let lg = this.add.image(0, 0, lk);
+        (lg.setScale(w / lg.height), this.stage.add(lg), (this.logoResim = lg));
+      }
+      (this.toWaiting(), film.kapat(420), this.baslaKap?.emit("pointerup"));
+    });
   }
   // ===== ANA EKRAN: canlı gece sahnesi, dönen oyuncu bilgisi, etkinlik kurdelesi, küçük düğmeler =====
   anaSahne(hemen) {
@@ -14954,7 +15461,7 @@ class Ze extends Phaser.Scene {
     let vk = [this.intro, this.burst].map((v) => v?.texture?.key).filter((k) => k && !k.startsWith("__") && this.textures.exists(k)); // video hiç başlamadıysa anahtar motorun kendi "__MISSING" dokusudur: silinirse sonraki bütün videolar hata verir
     (this.intro?.destroy(), this.burst?.destroy());
     vk.forEach((k) => this.textures.exists(k) && this.textures.remove(k));
-    let gk = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo"];
+    let gk = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo", "hk_acilis_1", "hk_acilis_2", "hk_acilis_3", "hk_acilis_4"];
     // grupların İÇİNDEKİLER de silinir (logo "stage" grubunda): kalırsa dokusu bırakılınca bir kare daha çizilip hata paneli açılıyordu
     let sil = (o) => (o.list && [...o.list].forEach(sil), gk.includes(o.texture?.key) && o.destroy());
     [...this.children.list].forEach(sil);
@@ -17460,7 +17967,7 @@ for (let h of ["aldric", "sarya", "velmora", "thorgar"]) for (let y of ["silah",
 // iPhone Safari dünya haritasına geçerken bellek taşıp sayfayı kapatıyordu ("birçok kez sorun oluştu").
 var SAVAS_YALNIZ = /^kule_[a-z]+_[23]$|^kule_[a-z]+_dal_[a-z]+$|^kule_fuzyon_[a-z]+_\d$|^kale_buyuk(_[a-z_]+)?$|^kale_zemin(_kis)?$|^sv_menzil$|^hud_(buyu|kahraman)_cercevesi$|^(zafer|yenilgi)_afisi$|^kule_halka_menusu$|^kule_menzil_halkasi$|^kare_yuva$|^sandik_odulu$|^panel_buyuk$/;
 var TANITIM_YALNIZ = ["kimlik_commander", "kimlik_exiledHeir", "kimlik_youngRuler"];
-var AGIR = /^son_sahne$|^sahne_|^kahraman_salonu$|^run_atolyesi$|^yetenek_kart_|^zemin_(arka|on)_|^(bk|du)_(arena|afis)$|^bk_(govde|kafa|ust|on|yum|el|kalca)|^itt_savas$|^etk_(ogle|aksam|gece|kursu|gunun|haftalik|akin)$|^gorunum_kale$|^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^avlu_(arka|on|dir)(_[a-z]+)?$|^kale_dik(_[a-z]+)*$|^kale_yan(_[a-z]+)*$|^gecis_|^kaide(_[a-z]+)?$|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^kz_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
+var AGIR = /^son_sahne$|^hk_|^sahne_|^kahraman_salonu$|^run_atolyesi$|^yetenek_kart_|^zemin_(arka|on)_|^(bk|du)_(arena|afis)$|^bk_(govde|kafa|ust|on|yum|el|kalca)|^itt_savas$|^etk_(ogle|aksam|gece|kursu|gunun|haftalik|akin)$|^gorunum_kale$|^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^avlu_(arka|on|dir)(_[a-z]+)?$|^kale_dik(_[a-z]+)*$|^kale_yan(_[a-z]+)*$|^gecis_|^kaide(_[a-z]+)?$|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^kz_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
 // N89: arayüz efekt sayfaları (yalnız gerektiği anda iner)
 et.efx_basarim_dogus = { url: "assets/efx_basarim_dogus.webp?v=ad6a6bed", frameWidth: 256, frameHeight: 256, frames: 16, sure: 1100 };
 et.efx_kazanim_parilti = { url: "assets/efx_kazanim_parilti.webp?v=442fb128", frameWidth: 384, frameHeight: 216, frames: 16, sure: 900 };
@@ -19437,9 +19944,34 @@ class ms extends Phaser.Scene {
   removeInput() {
     (this.input0?.remove(), (this.input0 = null));
   }
+  // oyuncunun kendi hikâyesinin ilk sayfası: seçtiği kimliğin tablosu, paragraf paragraf; GEÇ ile atlanır, kitapta durur
+  kaderFilmi(bitti) {
+    let k = Hikaye.kader(P(), Ue())[0],
+      key = "hk_kader_" + hikKimlik(P()),
+      g = null,
+      bir = !1,
+      son = () => bir || ((bir = !0), g?.destroy(), bitti());
+    hikOkundu("k0");
+    sayfaIste(this, [key], () => {
+      let film = hikayeFilm(
+        this,
+        k.metin.split("\n\n").map((metin, i) => ({ key, metin, bas: i ? null : k.bas, y: [0.05, 0.6] })),
+        { derinlik: 500, bitti: son },
+      );
+      g = Yazi(this, T - Be - 48, 62, G(m("opening.skip")) + "  ›", { fontFamily: D, fontStyle: "700", fontSize: "44px", color: "#e8dcc0" })
+        .setOrigin(1, 0.5)
+        .setLetterSpacing(4)
+        .setShadow(0, 2, "#000000", 8, !1, !0)
+        .setDepth(501)
+        .setInteractive({ useHandCursor: !0 })
+        .on("pointerup", film.son);
+      g.input.hitArea.setTo(-60, -40, g.width + 120, g.height + 80);
+    });
+  }
   stepHero() {
     let TAM = vt.map((h) => "kh_tam_" + h).filter((k) => zt[k]);
     if (TAM.some((k) => !this.textures.exists(k))) return void sayfaIste(this, TAM, () => this.stepHero());
+    sayfaIste(this, ["hk_kader_" + (this.kimlikSecim ?? "commander")]); // kaderin tablosu, kahraman seçilirken iner
     (this.clear(m("intro.chooseHero"), 2),
       this.layer.add(this.add.text(T / 2, 234, m("intro.heroNote"), z(30, "#b9c2d6", "700")).setOrigin(0.5)));
     let e = [],
@@ -19452,10 +19984,14 @@ class ms extends Phaser.Scene {
           (P().ilkKahraman = t),
           (P().katilan = [t]),
           j(),
-          this.cameras.main.fadeOut(400, 0, 0, 0),
-          this.time.delayedCall(420, () =>
-            (P().bestStars[1] ?? 0) > 0 ? this.scene.start("Map", { fade: !0 }) : this.scene.start("Battle", { stageId: 1 }),
-          ));
+          s.disableInteractive(),
+          this.kaderFilmi(() => {
+            this.cameras.main.fadeOut(400, 0, 0, 0);
+            this.time.delayedCall(420, () => {
+              sayfaBirak(this, ["hk_kader_" + hikKimlik(P())]);
+              (P().bestStars[1] ?? 0) > 0 ? this.scene.start("Map", { fade: !0 }) : this.scene.start("Battle", { stageId: 1 });
+            });
+          }));
       });
     s.setAlpha(0).disableInteractive();
     let a = 420,
@@ -23455,7 +23991,9 @@ function vakaEski(sc, key) {
   let t = tmp.getContext("2d");
   // renk: sıcak sepya, düşük doygunluk, hafif soluk
   t.filter = "sepia(0.55) saturate(0.75) contrast(0.92) brightness(0.97)";
-  t.drawImage(src, 0, 0, W, H);
+  // tablo 16:9 değilse ezilmez: alttaki karanlık pay kırpılır
+  let sh = Math.min(src.height, (src.width * H) / W);
+  t.drawImage(src, 0, (src.height - sh) * 0.3, src.width, sh, 0, 0, W, H);
   t.filter = "none";
   (t.globalCompositeOperation = "multiply"), (t.fillStyle = "#e6cf9e"), t.fillRect(0, 0, W, H);
   t.globalCompositeOperation = "source-over";
@@ -23789,9 +24327,11 @@ class _s extends Phaser.Scene {
   vakayiname(e, t = !1) {
     // düğmeden açılınca okunmamış sayfaya (önce mektup) gider ve işaret kalkar
     if (e === void 0 && (P().yeniMektup || P().yeniVaka)) e = P().yeniMektup ? "m" + (P().yeniMektup - 1) : P().yeniVaka;
+    // okunmamış kader ya da hatıra sayfası varsa kitap oradan açılır
+    if (e === void 0) e = hikYeni()[0]?.replace(/^(a:\w+):\d$/, "$1");
     // vakayiname tabloları haritanın ilk ziyaretine aittir (vaka_NN: harita numarası)
     let vk = vakaKey,
-      K = ["vakayiname_cerceve", "efx_sayfa_cevir", ...ce.map((x) => vk(x.id)).filter((x) => zt[x])];
+      K = ["vakayiname_cerceve", "efx_sayfa_cevir", ...Object.keys(zt).filter((x) => x.startsWith("hk_kader_" + hikKimlik(P())) || /^hk_(hatira|karar|son)_/.test(x)), ...ce.map((x) => vk(x.id)).filter((x) => zt[x])];
     if (K.some((x) => !this.textures.exists(x))) return void (this.toast(m("common.loading")), sayfaIste(this, K, () => this.vakayiname(e, t)));
     this.agirYeni = K;
     if (P().yeniMektup || P().yeniVaka) ((P().yeniMektup = 0), (P().yeniVaka = 0), j(), this.vakaMuhru?.destroy(), (this.vakaMuhru = null));
@@ -23799,6 +24339,11 @@ class _s extends Phaser.Scene {
     let s = ce.filter((d) => M(vk(d.id))).map((d) => d.id),
       a = (d) => (P().bestStars[d] ?? 0) > 0,
       i = e ?? s.filter(a).pop() ?? 1;
+    // oyuncunun kendi hikâyesi, yolunu değiştiren bölümün hemen ardında durur; yol arkadaşlarının hatıraları sonda
+    let sefer1 = s[0];
+    s = s.flatMap((x) => [x, ...(Hikaye.KADER_BOLUM.includes(x) ? ["k" + Hikaye.KADER_BOLUM.indexOf(x)] : []), ...(Hikaye.KARAR_BOLUM.includes(x) ? ["d" + Hikaye.KARAR_BOLUM.indexOf(x)] : [])]);
+    if (P().karar?.[4] !== void 0 && s.includes("d4") && Hikaye.sonrasi(P(), Ue()).length) s.splice(s.indexOf("d4") + 1, 0, "z");
+    s = ["k0", ...s, ...vt.map((x) => "a:" + x)];
     if ((P().mektup ?? []).length) s = [...s, ...MEKTUP_BOLUM.map((_, q) => "m" + q)];
     let r = s.indexOf(i) < 0 ? 0 : s.indexOf(i);
     ((this._ambTur = "toz"), (this._pen = "parsomen"), this.openModal(() => {
@@ -23812,8 +24357,52 @@ class _s extends Phaser.Scene {
       let f = (x, y) => [(-0.5 + x) * 1920 * h, (-0.5 + y) * 1080 * h],
         _ = this.add.container(0, 0);
       d.add(_);
+      // ayraçlar: kitabın altında bölümler; dokununca o bölümün (varsa okunmamış) sayfası açılır
+      let bolumu = (x) => (typeof x === "number" ? "sefer" : { k: "kader", d: "kader", z: "kader", a: "hatira", m: "mektup" }[x[0]]),
+        sekmeler = ["sefer", "kader", "hatira", "mektup"].filter((q) => s.some((x) => bolumu(x) === q)),
+        SG = 385 * h;
+      sekmeler = sekmeler.map((tur, i) => {
+        let kap = this.add.container((i - (sekmeler.length - 1) / 2) * (SG + 14 * h), 1080 * h * 0.452),
+          ad = m("hik.sekme." + tur),
+          yap = (acik) => (kap.removeAll(!0), kap.add(F(this, 0, 0, SG, 78 * h, ad, () => sekmeAc(tur), acik ? "gold" : "stone", { size: Math.round(29 * h) })));
+        (yap(!1), d.add(kap));
+        let on = !1;
+        return { tur, isaret: (a) => a !== on && ((on = a), yap(a)) };
+      });
+      // karar: bir kez verilir, iki yolun ödülü aynıdır; oyunun sonu tam ekran tabloyla anlatılır
+      let kararVer = (k, i) => {
+        if ((P().karar ??= {})[k.n] !== void 0) return;
+        ((P().karar[k.n] = i), (P().diamonds = (P().diamonds ?? 0) + 50), j(), keseYaz(this.plakaYazi?.[1], P().diamonds));
+        Ie("muhur_basma", "ui_tik", { volume: 0.8 });
+        this.toast(m("hik.odul", { n: 50 }));
+        if (k.n !== 4) return g();
+        let key = zt["hk_son_" + i] ? "hk_son_" + i : "hk_kader_" + hikKimlik(P());
+        s.includes("z") || !Hikaye.sonrasi(P(), Ue()).length || s.splice(r + 1, 0, "z");
+        sayfaIste(this, [key], () => {
+          let film = hikayeFilm(
+            this,
+            [...k.sec[i].sonuc.split("\n\n"), ...Hikaye.sonrasi(P(), Ue())].map((metin, q) => ({ key, metin, bas: q ? null : k.sec[i].ad, y: [0.05, 0.6] })),
+            { derinlik: 5000, bitti: () => film.kapat(700) },
+          );
+          g();
+        });
+      };
+      let sekmeAc = (tur) => {
+        if (cev) return;
+        let yeniler = hikYeni().map((x) => x.replace(/^(a:\w+):\d$/, "$1")),
+          k = s.findIndex((x) => bolumu(x) === tur && yeniler.includes(x));
+        if (k < 0 && tur === "sefer") k = s.indexOf(ce.map((x) => x.id).filter(a).filter((x) => s.includes(x)).pop() ?? sefer1);
+        if (k < 0) k = s.findIndex((x) => bolumu(x) === tur);
+        if (k === r) return;
+        ((r = k), Ie("sayfa_cevir", "ui_tik", { volume: 0.9 }), g());
+      };
       let g = () => {
         _.removeAll(!0);
+        sekmeler.forEach((q) => q.isaret(bolumu(s[r]) === q.tur));
+        if (typeof s[r] === "string" && s[r][0] !== "m") {
+          hikayeSayfa(this, _, f, h, hikayeSayfaBilgi(s[r], kararVer));
+          return void _.add(Yazi(this, ...f(0.705, 0.86), r + 1 + " / " + s.length, { fontFamily: D, fontStyle: "900", fontSize: Math.round(30 * h) + "px", color: "#3e2408" }).setOrigin(0.5).setScale(Math.min(1, h)));
+        }
         if (typeof s[r] === "string") return mektupSayfa(+s[r].slice(1));
         let x = s[r],
           y = a(x),
