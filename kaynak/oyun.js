@@ -216,6 +216,9 @@ var zt = {
     portre_kirmizi: "assets/portre_kirmizi.webp",
     yol_yildiz: "assets/yol_yildiz.webp",
     golge_yumusak: "assets/golge_yumusak.webp",
+    cz_simsek: "assets/cz_simsek.webp",
+    cz_mizrak: "assets/cz_mizrak.webp",
+    cz_kanca: "assets/cz_kanca.webp",
     etk_gunun: "assets/etk_gunun.webp",
     etk_haftalik: "assets/etk_haftalik.webp",
     etk_akin: "assets/etk_akin.webp",
@@ -23745,10 +23748,8 @@ class Ss {
                 if (Math.abs(g * d - p * l) < 60) u.push(_);
               }
               u.forEach((_, g) => S.combat.hit(_, i * (g ? 0.75 : 1), { kind: "physical", element: "none", pierce: t.pierce }));
-              let f = S.add.graphics().setDepth(2998);
-              (f.lineStyle(8, 16771530, 0.75),
-                f.lineBetween(r - l * 40, n - d * 40, r + l * t.line, n + d * t.line),
-                S.tweens.add({ targets: f, alpha: 0, duration: 260, onComplete: () => f.destroy() }));
+              let f = S.add.image(r - l * 60, n - d * 60, "cz_mizrak").setOrigin(0, 0.5).setRotation(Math.atan2(d, l)).setDisplaySize(t.line + 60, 62).setDepth(2998);
+              (S.tweens.add({ targets: f, alpha: 0, duration: 260, onComplete: () => f.destroy() }));
             }),
           ),
           Ie("dal_mizrak", "arrow", { volume: 0.85 }),
@@ -23761,9 +23762,11 @@ class Ss {
               if (!o) return;
               S.combat.hit(o, i, { kind: "physical", element: "none", pierce: t.pierce });
               if (!o.alive) return;
-              let l = S.add.graphics().setDepth(2998);
-              (l.lineStyle(5, 6045488, 0.9),
-                l.lineBetween(s, a + 40, o.x, o.y - 30),
+              // zincir: kancası hedefte, fazla halkalar kulede kesilir (halkalar esnemez)
+              let l = S.add.image(o.x, o.y - 30, "cz_kanca").setOrigin(1, 0.5).setRotation(Math.atan2(o.y - 30 - a - 40, o.x - s)).setDepth(2998),
+                zb = Math.hypot(o.x - s, o.y - 30 - a - 40),
+                zk = Math.max(0.55, zb / 1000);
+              (l.setScale(zk).setCrop(Math.max(0, 1000 - zb / zk), 0, 1000, 86),
                 S.tweens.add({ targets: l, alpha: 0, duration: 380, onComplete: () => l.destroy() }));
               if (!o.boss && !o.flying && !o.blockedBy) o.dist = Math.max(0, o.dist - t.pull);
               o.status.tryStun(t.stun, o.boss);
@@ -24433,28 +24436,25 @@ class Ps {
     });
   }
   lightning(e, renk) {
-    let t = this.s.add.graphics().setDepth(3001),
-      s = [];
+    // çizilmiş dört şimşek: iki nokta arasında kısa titreme, sonra söner
+    let tx = this.s.textures.get("cz_simsek"),
+      r2 = renk?.[1];
+    tx.has("s0") || [0, 1, 2, 3].forEach((q) => tx.add("s" + q, 0, 0, 68 * q, 704, 68));
     for (let a = 0; a < e.length - 1; a++) {
       let i = e[a],
         r = e[a + 1],
-        n = Math.max(3, Math.round(Math.hypot(r.x - i.x, r.y - i.y) / 26));
-      for (let o = 0; o < n; o++) {
-        let l = o / n,
-          d = o === 0 ? 0 : (Math.random() - 0.5) * 30;
-        s.push({ x: i.x + (r.x - i.x) * l + d, y: i.y + (r.y - i.y) * l + d * 0.6 });
-      }
+        L = Math.hypot(r.x - i.x, r.y - i.y),
+        k0 = Math.floor(Math.random() * 4),
+        im = this.s.add
+          .image((i.x + r.x) / 2, (i.y + r.y) / 2, "cz_simsek", "s" + k0)
+          .setRotation(Math.atan2(r.y - i.y, r.x - i.x))
+          .setDisplaySize(L * 1.02 + 6, Phaser.Math.Clamp(L * 0.24, 40, 84))
+          .setDepth(3001),
+        c = { v: 0 };
+      renk && im.setTint(r2);
+      this.s.tweens.add({ targets: c, v: 1, duration: 300, onUpdate: () => im.active && (im.setFrame("s" + ((k0 + Math.floor(c.v * 4.9)) % 4), !1, !1), im.setAlpha(c.v < 0.55 ? 1 : (1 - c.v) / 0.45)), onComplete: () => im.destroy() });
     }
-    s.push(e[e.length - 1]);
-    let a = (i, r, n) => {
-      (t.lineStyle(i, r, n), t.beginPath(), t.moveTo(s[0].x, s[0].y));
-      for (let o of s) t.lineTo(o.x, o.y);
-      t.strokePath();
-    };
-    let [r1, r2] = renk ?? [7062015, 11587583];
-    (a(16, r1, 0.28), a(7, r2, 0.75), a(3, 16777215, 1));
-    for (let i of e.slice(1)) this.ring(i.x, i.y, 34, r2, 220, 4);
-    this.s.tweens.add({ targets: t, alpha: 0, duration: 240, onComplete: () => t.destroy() });
+    for (let i of e.slice(1)) this.ring(i.x, i.y, 34, r2 ?? 11587583, 220, 4);
   }
   efx(k, x, y, gen, o = {}) {
     let d = EFX[k];
