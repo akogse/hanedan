@@ -177,7 +177,8 @@ S("daily.k.devler.d", yuzde(sabit(r'kural\("devler"\) \? ([\d.]+)') - 1))
 D("elit: her bes dusmandan biri", K(r"% 5 === 0 \? fs\["))
 S("akin.d"); D("akin alti dalga", sabit(r"AKIN_DALGA = (\d+)") == 6 and "Altı" in TR["akin.d"] and "Six" in EN["akin.d"])
 for k, n, onek in (("weekly", 150, "haftalik"), ("akin", 30, "akin"), ("daily", 40, "gunluk")):
-    D(k + ".odul {h}", "{h}" in TR[k + ".odul"] and "{h}" in EN[k + ".odul"])
+    # kart sayfasındaki ödül doğrudan hzOdul'dan yazılır: kartla verilen aynı mı
+    D(k + " karttaki hazine", ("od(%d, ELMAS.%s)" % (n, onek)) in open("kaynak/ana_ekran.js", encoding="utf-8").read())
     if k + ".reward" in TR and k != "daily":
         D(k + ".reward {h}", "{h}" in TR[k + ".reward"] and "{h}" in EN[k + ".reward"])
     D("%s odulu kodda %d hazine" % (k, n), K(r'etk === "%s"[\s\S]{0,420}?t\.treasure \+= hzOdul\(%d\)\)' % (onek, n)))

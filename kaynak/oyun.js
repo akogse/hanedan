@@ -6102,9 +6102,7 @@ var $t = {
   "bk.basla": "Meydan oku",
   "bk.kilit": "1. bölümü geçince uyanır",
   "etk.baslik": "Etkinlikler",
-  "etk.alt": "Her biri günde bir kez. Ödüller seferde işe yarar.",
   "etk.ors": "Ataların Örsü",
-  "etk.ors.d1": "Thorgar’la demir döv",
   "etk.ors.d2": "İşaret altındayken vur",
   "etk.ors.d": "Thorgar’la demir döv: işaret altın bölgedeyken vur.",
   "etk.ors.odul": "Demir tozu",
@@ -6114,21 +6112,20 @@ var $t = {
   "etk.ors.say": "Vuruş {v}/5 · Puan {p}",
   "etk.ors.son": "Örs soğudu. {p} puan.",
   "etk.okcu": "Kuzgun Nişanı",
-  "etk.okcu.d1": "Sarya’yla talim",
   "etk.okcu.d2": "30 sn: hedeflere dokun",
   "etk.okcu.d": "Sarya’yla talim: 30 saniyede hedeflere dokun.",
   "etk.okcu.odul": "Hazine",
   "etk.okcu.say": "{s} sn · {p} isabet",
   "etk.okcu.son": "Talim bitti. {p} isabet.",
   "etk.mahzen": "Lanetli Hazine Mahzeni",
-  "etk.mahzen.d1": "Eş kartları bul",
   "etk.mahzen.d2": "Hepsini bulana elmas",
   "etk.mahzen.d": "Eş kartları bul; hepsini bulana elmas.",
-  "etk.mahzen.odul": "Hazine \u00b7 elmas",
   "etk.mahzen.say": "Hak {h} · Bulunan {b}/{t}",
   "etk.mahzen.son": "{b} eş buldun.",
   "etk.oyna": "Oyna",
   "etk.yarin": "Yarın yine",
+  "etk.mahzen.elmas": "Elmas",
+  "weekly.kalan": "{n} gün kaldı",
   "etk.tamam": "Tamam",
   "etk.bos": "Bu sefer eli boş.",
   "etk.mukemmel": "Kusursuz!",
@@ -6183,24 +6180,16 @@ var $t = {
   "mode.haftalik": "Haftalık Sefer",
   "mode.akin": "Akın",
   "weekly.title": "Haftalık Sefer",
-  "weekly.d": "{b}. bölüm · {k}",
   "weekly.reward": "Ödül: Sefer nişanı, {h} hazine, {e} elmas",
-  "weekly.odul": "{h} hazine · {e} elmas",
   "weekly.locked": "6. bölümü geçince açılır",
   "weekly.done": "Bu hafta tamam · {n} gün kaldı",
   "akin.title": "Akın",
   "akin.d": "Altı kısa dalga, düşmanlar koşarak gelir. Altın bol.",
-  "akin.kart": "{b}. bölüm · 6 hızlı dalga",
   "akin.reward": "Ödül: Akın nişanı, {h} hazine, {e} elmas",
-  "akin.odul": "{h} hazine · {e} elmas",
   "akin.locked": "4. bölümü geçince açılır",
   "akin.done": "Sonraki akın: {t}",
   "akin.kalan": "Kalan süre: {t}",
-  "daily.kart1": "{b}. bölüm · günde bir",
-  "daily.odul": "{h} hazine · {e} elmas",
-  "etk.sekme.sefer": "Seferler",
   "etk.sekme.mini": "Talimler",
-  "etk.alt.sefer": "Gerçek savaşlar: rün, yıldız, yetenek ve emanetler kapalı.",
   "etk.basla": "Başla",
   "etk.kilit": "Kilitli",
   "sure.sa": "{s} sa {d} dk",
@@ -7826,9 +7815,7 @@ var Ls = {
   "bk.basla": "Challenge",
   "bk.kilit": "Awakens after stage 1",
   "etk.baslik": "Events",
-  "etk.alt": "Each once a day. The rewards help on the campaign.",
   "etk.ors": "Anvil of the Ancestors",
-  "etk.ors.d1": "Forge with Thorgar",
   "etk.ors.d2": "Strike on gold",
   "etk.ors.d": "Forge with Thorgar: strike when the marker is in the gold.",
   "etk.ors.odul": "Iron dust",
@@ -7838,21 +7825,20 @@ var Ls = {
   "etk.ors.say": "Strike {v}/5 · Score {p}",
   "etk.ors.son": "The anvil cools. {p} points.",
   "etk.okcu": "Raven’s Mark",
-  "etk.okcu.d1": "Train with Sarya",
   "etk.okcu.d2": "Tap targets for 30 s",
   "etk.okcu.d": "Train with Sarya: tap the targets in 30 seconds.",
   "etk.okcu.odul": "Treasure",
   "etk.okcu.say": "{s}s · {p} hits",
   "etk.okcu.son": "Drill over. {p} hits.",
   "etk.mahzen": "Cursed Treasure Vault",
-  "etk.mahzen.d1": "Find the matching cards",
   "etk.mahzen.d2": "Find all for diamonds",
   "etk.mahzen.d": "Find the matching cards; find them all for diamonds.",
-  "etk.mahzen.odul": "Treasure \u00b7 diamonds",
   "etk.mahzen.say": "Tries {h} · Found {b}/{t}",
   "etk.mahzen.son": "You found {b} pairs.",
   "etk.oyna": "Play",
   "etk.yarin": "Again tomorrow",
+  "etk.mahzen.elmas": "Diamonds",
+  "weekly.kalan": "{n} days left",
   "etk.tamam": "Done",
   "etk.bos": "Empty-handed this time.",
   "etk.mukemmel": "Perfect!",
@@ -7907,24 +7893,16 @@ var Ls = {
   "mode.haftalik": "Weekly Expedition",
   "mode.akin": "Raid",
   "weekly.title": "Weekly Expedition",
-  "weekly.d": "Stage {b} · {k}",
   "weekly.reward": "Reward: Expedition badge, {h} treasure, {e} diamonds",
-  "weekly.odul": "{h} treasure · {e} diamonds",
   "weekly.locked": "Unlocks after stage 6",
   "weekly.done": "Done this week · {n} days left",
   "akin.title": "Raid",
   "akin.d": "Six short waves, the enemy comes running. Plenty of gold.",
-  "akin.kart": "Stage {b} · six fast waves",
   "akin.reward": "Reward: Raid badge, {h} treasure, {e} diamonds",
-  "akin.odul": "{h} treasure · {e} diamonds",
   "akin.locked": "Unlocks after stage 4",
   "akin.done": "Next raid in {t}",
   "akin.kalan": "Time left: {t}",
-  "daily.kart1": "Stage {b} · once a day",
-  "daily.odul": "{h} treasure · {e} diamonds",
-  "etk.sekme.sefer": "Expeditions",
   "etk.sekme.mini": "Drills",
-  "etk.alt.sefer": "Real battles: runes, stars, skills and relics are off.",
   "etk.basla": "Start",
   "etk.kilit": "Locked",
   "sure.sa": "{s}h {d}m",
@@ -21309,6 +21287,8 @@ class _s extends Phaser.Scene {
     // yeni oyuncuda önce Vorgath: seferlerin çoğu henüz kilitli
     sekme = sekme ?? this.etkSekme ?? ((P().bestStars[4] ?? 0) > 0 ? "sefer" : "bekci");
     this.etkSekme = sekme;
+    if (sekme === "sefer") return seferAc(this);
+    if (sekme === "mini") return talimAc(this);
     this.openModal(() => {
       // sekme yok (30 Ara): her pencere Arena'dan ya da Pazar'dan tek başına açılır. İçerik eski ölçüsünde, çerçeve sekme payı kadar kısa
       let PW = 1740,
@@ -21356,124 +21336,6 @@ class _s extends Phaser.Scene {
         let gir = () => (V("ui_tik"), this.closeModal(), this.scene.start("Bekci"));
         t.add(F(this, 420, PH / 2 - 112, 400, 92, m(!ac ? "etk.kilit" : hk ? "bk.basla" : ekli ? "bk.ek" : "bk.yarin"), async () => (ac && hk ? gir() : ekli ? (await bekciEkHak(this)) && gir() : this.toast(m(ac ? "bk.yarin" : "bk.kilit"))), ac && (hk || ekli) ? "gold" : "stone", { size: 34, icon: ekli && !habercisiz() ? "ikon_oynat" : null }));
         return [dis, ds(this, ...KapatYer(this, PW, PH - 80, T / 2, w / 2 + 30), () => this.closeModal())];
-      }
-      t.add(this.add.text(0, -PH / 2 + 206, m(sekme === "sefer" ? "etk.alt.sefer" : "etk.alt"), { ...z(30, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5));
-      let KW = 520, // çerçeve kalınlığı kadar geniş: yazı küçülmeden içinde kalır
-        KH = 580,
-        kartCiz = (i, o) => {
-          let x = (i - 1) * (KW + 18),
-            c = this.add.container(x, 86);
-          t.add(c);
-          if (M("panel_kucuk")) {
-            let cer = us(this, KW, KH, !1);
-            (o.hazir || cer.list?.forEach((q) => q.setTint?.(10066329)), c.add(cer));
-          } else {
-            let g = this.add.graphics();
-            (g.fillStyle(0, 0.45), g.fillRoundedRect(-KW / 2, -KH / 2, KW, KH, 26), g.lineStyle(3, o.hazir ? 14200904 : 6052956, 1), g.strokeRoundedRect(-KW / 2, -KH / 2, KW, KH, 26), c.add(g));
-          }
-          o.ust(c);
-          c.add(sigdir(this.add.text(0, -KH / 2 + 220, G(o.ad), { fontFamily: D, fontStyle: "700", fontSize: "39px", color: o.acik ? "#f4dc90" : "#9c958a" }).setOrigin(0.5).setLetterSpacing(2), KW - 124));
-          // açıklama satır satır: her satır tek satır kalır, sığmazsa küçülür (satır kayması yok)
-          [].concat(o.d).forEach((sat, k) => c.add(sigdir(this.add.text(0, -KH / 2 + 264 + k * 40, sat, z(30, k ? "#ffcf7a" : "#e9e1cc", "800")).setOrigin(0.5), KW - 104)));
-          if (o.odul) {
-            // "{h} hazine · 50 elmas": iki ayrı ödül iki satır, her satırın kendi simgesi (tek elmas simgesi hazineyi de elmas gibi gösteriyordu)
-            let sat = o.odul.split(" \u00b7 ");
-            sat.forEach((yazi, q) => {
-              let oy = sat.length > 1 ? KH / 2 - 246 + q * 44 : KH / 2 - 222,
-                ik = sat.length > 1 && q === 0 ? "ikon_hazine" : o.odulIk,
-                oyz = this.add.text(0, oy, yazi, z(30, "#ffd27a", "900")).setOrigin(0, 0.5),
-                ow = (M(ik) ? 54 : 0) + oyz.width;
-              oyz.setX(-ow / 2 + (M(ik) ? 54 : 0));
-              if (M(ik)) c.add(wt(C(this, -ow / 2 + 22, oy, ik, 1).setOrigin(0.5), 44));
-              c.add(oyz);
-            });
-          }
-          c.add(F(this, 0, KH / 2 - 124, 320, 84, o.dugme, () => (o.hazir ? (V("ui_tik"), o.git()) : this.toast(o.neden)), o.hazir ? "gold" : "stone", { size: 30 }));
-        };
-      if (sekme === "sefer") {
-        let rozetUst = (ad, acik, bitti) => (c) => {
-            if (!M(ad)) return;
-            let r = wt(C(this, 0, -KH / 2 + 96, ad, 1).setOrigin(0.5), 160);
-            (acik || r.setTint(5263440), bitti && r.setAlpha(0.55), c.add(r));
-            if (bitti) c.add(muhur(this, 70, -KH / 2 + 150, 26));
-          },
-          ac = (st, ek) => (this.closeModal(), this.stagePanel({ ...st, ...ek })),
-          g0 = gunluk(),
-          gA = gunlukAcik(),
-          gB = gunlukBitti(),
-          hf = haftalik(),
-          hA = haftalikAcik(),
-          hB = haftalikBitti(),
-          ak = akin(),
-          aA = akinAcik(),
-          aB = akinBitti(),
-          kn = (k) => m("daily.k." + k);
-        kartCiz(0, {
-          ust: rozetUst("rozet_gunluk", gA, gB),
-          ad: m("daily.kisa"),
-          acik: gA,
-          d: gA ? [m("daily.kart1", { b: g0.bolum }), kn(g0.kural)] : [m("daily.locked")],
-          odul: m("daily.odul", { e: ELMAS.gunluk, h: sayiYaz(hzOdul(40)) }),
-          odulIk: "ikon_elmas",
-          hazir: gA && !gB,
-          dugme: !gA ? m("etk.kilit") : gB ? m("etk.yarin") : m("etk.basla"),
-          neden: !gA ? m("daily.locked") : m("daily.done"),
-          git: () => ac(ce.find((q) => q.id === g0.bolum), { gunluk: g0.kural, etk: "gunluk", kurallar: [g0.kural] }),
-        });
-        kartCiz(1, {
-          ust: rozetUst("rozet_haftalik", hA, hB),
-          ad: m("weekly.title"),
-          acik: hA,
-          d: hA ? [m("weekly.d", { b: hf.bolum, k: kn(hf.kurallar[0]) }), "+ " + hf.kurallar.slice(1).map(kn).join(" + ")] : [m("weekly.locked")],
-          odul: m("weekly.odul", { e: ELMAS.haftalik, h: sayiYaz(hzOdul(150)) }),
-          odulIk: "ikon_elmas",
-          hazir: hA && !hB,
-          dugme: !hA ? m("etk.kilit") : hB ? m("weekly.done", { n: haftaKalanGun() }) : m("etk.basla"),
-          neden: !hA ? m("weekly.locked") : m("weekly.done", { n: haftaKalanGun() }),
-          git: () => ac(ce.find((q) => q.id === hf.bolum), { gunluk: hf.kurallar[0], etk: "haftalik", kurallar: hf.kurallar }),
-        });
-        kartCiz(2, {
-          ust: rozetUst("rozet_akin", aA, aB),
-          ad: m("akin.title"),
-          acik: aA,
-          d: aA ? [m("akin.kart", { b: ak.bolum }), aB ? m("akin.done", { t: sureYaz(akinKalanDk()) }) : m("akin.kalan", { t: sureYaz(akinKalanDk()) })] : [m("akin.locked")],
-          odul: m("akin.odul", { e: ELMAS.akin, h: sayiYaz(hzOdul(30)) }),
-          odulIk: "ikon_elmas",
-          hazir: aA && !aB,
-          dugme: !aA ? m("etk.kilit") : aB ? sureYaz(akinKalanDk()) : m("etk.basla"),
-          neden: !aA ? m("akin.locked") : m("akin.done", { t: sureYaz(akinKalanDk()) }),
-          git: () => {
-            let st = ce.find((q) => q.id === ak.bolum);
-            ac(st, { gunluk: "akin", etk: "akin", kurallar: ["akin"], waves: akinDalgalari(st.waves), bossName: null });
-          },
-        });
-      } else {
-        [
-          ["ors", "thorgar", "mini_ors_ors", "ganimet_toz", () => this.miniOrs()],
-          ["okcu", "sarya", "mini_okcu_hedef", "ikon_hazine", () => this.miniOkcu()],
-          ["mahzen", "aldric", "mini_mahzen_kart_arka", "ikon_elmas", () => this.miniMahzen()],
-        ].forEach(([k, kim, ik, od, git], i) => {
-          let hz = this.miniHazir(k);
-          kartCiz(i, {
-            ust: (c) => {
-              c.add(Ae(this, 0, -KH / 2 + 100, 76, "kahraman_" + kim + "_portre", he[kim].color));
-              if (M("brf_kahraman_yuva")) {
-                let fr = this.add.image(0, 0, "brf_kahraman_yuva");
-                (fr.setScale((76 * 2 + 8) / 0.743 / fr.width), fr.setY(-KH / 2 + 100 - (0.494 - 0.5) * fr.displayHeight), c.add(fr));
-              }
-              if (M(ik)) c.add(wt(C(this, 110, -KH / 2 + 140, ik, 1).setOrigin(0.5), 96));
-            },
-            ad: m("etk." + k),
-            acik: !0,
-            d: [m("etk." + k + ".d1"), m("etk." + k + ".d2")],
-            odul: m("etk." + k + ".odul"),
-            odulIk: od,
-            hazir: hz,
-            dugme: hz ? m("etk.oyna") : m("etk.yarin"),
-            neden: m("etk.yarin"),
-            git,
-          });
-        });
       }
       return [dis, ds(this, ...KapatYer(this, PW, PH - 80, T / 2, w / 2 + 30), () => this.closeModal())];
     });

@@ -130,7 +130,7 @@ function anaAlt(sc) {
 // --- kart sayfası: her kart tek resim, ad, bir cümle, bir durum, bir düğme ---
 // ek: kartların altındaki serit { boy, ciz(t, y) }
 function kartSayfa(sc, baslik, kartlar, ek) {
-  let gor = [...new Set(kartlar.map((k) => k.g))];
+  let gor = [...new Set(kartlar.flatMap((k) => [k.g, k.on].filter(Boolean)))];
   sc.agirYeni = gor.filter((k) => AGIR.test(k));
   sc.openModal(() => {
     let t = sc.add.container(0, 0);
@@ -172,9 +172,14 @@ function kartSayfa(sc, baslik, kartlar, ek) {
           (im.setCrop(cx, cy, gw, gh), im.setX((im.width / 2 - cx - gw / 2) * o), im.setY(im.y + (im.height / 2 - cy - gh / 2) * o));
         }
         (k.kilit && im.setTint(0x59606e), c.addAt(im, k.nesne && M("z_isik") ? 2 : 1));
+        // sahnenin önünde duran asıl nesne (örs, hedef, sandık)
+        if (k.on) {
+          let on = sc.add.image(0, -KH / 2 + 12 + IH * 0.58, k.on);
+          c.addAt(on.setScale(Math.min((IW * 0.66) / on.width, (IH * 0.6) / on.height)), 2);
+        }
         yavas && (im.setAlpha(0), sc.tweens.add({ targets: im, alpha: 1, duration: 220 }));
       };
-      sc.textures.exists(k.g) ? resim() : sayfaIste(sc, [k.g], () => (c.active ? resim(!0) : !sc.agirAcik?.includes(k.g) && AGIR.test(k.g) && sayfaBirak(sc, [k.g])));
+      [k.g, k.on].every((q) => !q || sc.textures.exists(q)) ? resim() : sayfaIste(sc, [k.g, k.on].filter(Boolean), () => (c.active ? resim(!0) : !sc.agirAcik?.includes(k.g) && AGIR.test(k.g) && sayfaBirak(sc, [k.g])));
       let cer = sc.add.nineslice(0, 0, "panel_kucuk", void 0, KW / 0.42, KH / 0.42, 154, 154, 154, 154).setScale(0.42),
         ust = -KH / 2 + 12 + IH;
       c.add(cer);
@@ -182,6 +187,15 @@ function kartSayfa(sc, baslik, kartlar, ek) {
       c.add(anaYazi(sc, 0, ust + 98, k.alt, 32, "#e9e1cc", 0.5, KW - 100));
       let durum = anaYazi(sc, 0, ust + 146, k.kilit || k.durum || "", 32, k.kilit ? "#ffb98a" : "#9fd0ff", 0.5, KW - 116);
       c.add(durum);
+      // ödül satırı: her ödül kendi simgesiyle, kartın ortasında
+      if (k.odul && !k.kilit) {
+        durum.setVisible(!1);
+        let og = k.odul.map(([ik, yz]) => [wt(C(sc, 0, ust + 146, ik, 1).setOrigin(0.5), 46), anaYazi(sc, 0, ust + 146, yz, 34, "#ffd27a", 0)]),
+          gen = og.reduce((a, [, y]) => a + 58 + y.displayWidth, 26 * (og.length - 1)),
+          ol = Math.min(1, (KW - 96) / gen),
+          x = (-gen * ol) / 2;
+        for (let [i, y] of og) (i.setScale(i.scale * ol).setX(x + 23 * ol), y.setScale(y.scale * ol).setX(x + 58 * ol), (x += 84 * ol + y.displayWidth), c.add([i, y]));
+      }
       let bas = async () => {
         if (k.kilit || k.neden) return sc.toast(k.kilit || k.neden);
         V("ui_tik");
@@ -207,6 +221,31 @@ function arenaAc(sc) {
     { g: "son_sahne", ad: m("ana.sonKale"), alt: m("ana.sonKaleD"), durum: m("map.endlessRecord", { n: P().sonsuzRekor ?? 0 }), kilit: s16 ? null : m("map.endlessLocked"), git: () => sc.stagePanel(SONSUZ) },
     { g: "perde_4", odak: 0.8, ad: m("ana.sefer"), alt: m("ana.seferD"), durum: gA ? m(gunlukBitti() ? "daily.done" : "ana.hazir") : "", kilit: gA ? null : m("daily.locked"), n: gA && !gunlukBitti() ? 1 : 0, git: () => sc.etkinlikler("sefer") },
   ], { boy: 130, ciz: (t, y) => stArenaSerit(sc, t, y) });
+}
+// Günün Savaşı: günlük, haftalık ve akın; Arena'yla aynı kart sayfası
+function seferAc(sc) {
+  let g0 = gunluk(),
+    hf = haftalik(),
+    ak = akin(),
+    kn = (k) => m("daily.k." + k),
+    od = (h, e) => [["ikon_hazine", sayiYaz(hzOdul(h))], ["ikon_elmas", String(e)]],
+    st = (b, ek) => sc.stagePanel({ ...ce.find((q) => q.id === b), ...ek });
+  kartSayfa(sc, m("ana.sefer"), [
+    { g: "perde_4", odak: 0.8, ad: m("daily.kisa"), alt: kn(g0.kural), odul: od(40, ELMAS.gunluk), kilit: gunlukAcik() ? null : m("daily.locked"), sonuk: gunlukBitti(), n: gunlukAcik() && !gunlukBitti() ? 1 : 0, dugme: m(gunlukBitti() ? "etk.yarin" : "etk.basla"), neden: gunlukBitti() ? m("daily.done") : null, git: () => st(g0.bolum, { gunluk: g0.kural, etk: "gunluk", kurallar: [g0.kural] }) },
+    { g: "perde_7", ad: m("weekly.title"), alt: hf.kurallar.map(kn).join(" + "), odul: od(150, ELMAS.haftalik), kilit: haftalikAcik() ? null : m("weekly.locked"), sonuk: haftalikBitti(), n: haftalikAcik() && !haftalikBitti() ? 1 : 0, dugme: haftalikBitti() ? m("weekly.kalan", { n: haftaKalanGun() }) : m("etk.basla"), neden: haftalikBitti() ? m("weekly.done", { n: haftaKalanGun() }) : null, git: () => st(hf.bolum, { gunluk: hf.kurallar[0], etk: "haftalik", kurallar: hf.kurallar }) },
+    { g: "perde_3", ad: m("akin.title"), alt: akinBitti() ? m("akin.done", { t: sureYaz(akinKalanDk()) }) : m("akin.kalan", { t: sureYaz(akinKalanDk()) }), odul: od(30, ELMAS.akin), kilit: akinAcik() ? null : m("akin.locked"), sonuk: akinBitti(), n: akinAcik() && !akinBitti() ? 1 : 0, dugme: m(akinBitti() ? "st.bekle" : "etk.basla"), neden: akinBitti() ? m("akin.done", { t: sureYaz(akinKalanDk()) }) : null, git: () => st(ak.bolum, { gunluk: "akin", etk: "akin", kurallar: ["akin"], waves: akinDalgalari(ce.find((q) => q.id === ak.bolum).waves), bossName: null }) },
+  ]);
+}
+// Talimler: her mini oyun kendi sahnesinin resmiyle
+function talimAc(sc) {
+  kartSayfa(sc, m("etk.sekme.mini"), [
+    ["ors", "miniOrs", [["ganimet_toz", m("etk.ors.odul")]], "mini_ors_ors", 0.86],
+    ["okcu", "miniOkcu", [["ikon_hazine", m("etk.okcu.odul")]], "mini_okcu_hedef", 0.3],
+    ["mahzen", "miniMahzen", [["ikon_hazine", m("etk.okcu.odul")], ["ikon_elmas", m("etk.mahzen.elmas")]], "basarim_zengin", 0.14],
+  ].map(([k, is, odul, on, odak]) => {
+    let hz = sc.miniHazir(k);
+    return { g: "mini_" + k + "_arka", on, odak, ad: m("etk." + k), alt: m("etk." + k + ".d2"), odul, sonuk: !hz, n: hz ? 1 : 0, dugme: m(hz ? "etk.oyna" : "etk.yarin"), neden: hz ? null : m("etk.yarin"), git: () => sc[is]() };
+  }));
 }
 function orduAc(sc) {
   let puan = Math.max(0, tacPuan() - tacHarcanan()),

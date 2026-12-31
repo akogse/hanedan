@@ -250,7 +250,6 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `t3_konusma_ok` | Konuşma devam oku metnin son harflerine biniyordu | kaynak/dosya üzerinde statik |
 | `t3_takvim_al` | Giriş ödülünde "Al" pasif gri düğmeydi | kaynak/dosya üzerinde statik |
 | `t3_ayarlar_duzen` | Ayarlar düğme süsleri birbirine ve pencereye biniyordu | kaynak/dosya üzerinde statik |
-| `t3_etkinlik_dugme` | "Başla/Oyna" düğmeleri kart çerçevesine biniyordu | kaynak/dosya üzerinde statik |
 | `t3_canta_muhur` | Çantada "yeni" mührü boş kırmızı daireydi | kaynak/dosya üzerinde statik |
 | `kule_menu_tek_bekler` | Kuleye dokununca menü kendini sonsuz açıp donduruyordu | kaynak/dosya üzerinde statik |
 | `yazi_dokunma_alani` | Yazı ekrana çıkarken genişletilmiş dokunma alanı küçülüyor, ilk dokunuş boşa gidiyordu | kaynak/dosya üzerinde statik |

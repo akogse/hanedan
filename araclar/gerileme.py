@@ -446,7 +446,7 @@ def _panel_zemini_var():
 
 # N134-2 arayüz takımı: ekranda yazı yalnız kaynak/arayuz.js bileşenleriyle kurulur. Hedef 0; o zamana kadar mandal:
 # sayı artarsa KIRMIZI, azalırsa tavan aynı işlemde indirilir (inmeyen tavan da KIRMIZI).
-ARAYUZ_TAVAN = 224
+ARAYUZ_TAVAN = 220
 
 def bilesen_disi_yazi():
     desen = re.compile(r'\badd\s*\.\s*(?:text|bitmapText)\s*\(|\bmake\s*\.\s*text\s*\(')
@@ -1240,7 +1240,6 @@ var('t3_magaza_sekme', 'Mağazada seçili sekme ayırt edilmiyordu', r'b\.setAlp
 var('t3_konusma_ok', 'Konuşma devam oku metnin son harflerine biniyordu', r'ortaW = Math\.max\(240 \* S, gercekW \+ 84 - 30 \* S\)')
 var('t3_takvim_al', 'Giriş ödülünde "Al" pasif gri düğmeydi', r'm\("takvim\.al"\), \(\) => al\(!1\), "gold"\)')
 var('t3_ayarlar_duzen', 'Ayarlar düğme süsleri birbirine ve pencereye biniyordu', r'\["music", "sfx", "haptik"\]\.forEach', dosya='kaynak/pencereler.js')
-var('t3_etkinlik_dugme', '"Başla/Oyna" düğmeleri kart çerçevesine biniyordu', r'KH / 2 - 124, 320, 84, o\.dugme')
 var('t3_canta_muhur', 'Çantada "yeni" mührü boş kırmızı daireydi', r'bildirimMuhru\(this, S / 2 - 16, -S / 2 \+ 16, 17, "!"\)')
 var('kule_menu_tek_bekler', 'Kuleye dokununca menü kendini sonsuz açıp donduruyordu', r'gerek\.length && !beklendi', r'openTowerMenu\(e, t, !0\)')
 var('yazi_dokunma_alani', 'Yazı ekrana çıkarken genişletilmiş dokunma alanı küçülüyor, ilk dokunuş boşa gidiyordu', r'\(this\.renderer = null\), \(this\.input = null\)')
@@ -1688,7 +1687,7 @@ def _():
 var('panel_golge_dilim', 'Panel gölgesi 9 dilim çizgileri araclar/paket11a_isle.py ölçüsünden (L225 R202 T260 B262, görsel 627) kaymış: köşe/kenar dikişi görünür (karşı ölçü: her pencere boyunda dikişsiz)', r'PANEL_GOLGE = \{ sol: 225, sag: 202, ust: 260, alt: 262, ic: \[104\.5, 102\.5, 185\.5, 177\]', dosya='kaynak/arayuz.js')
 var('panel_golge_sinirsiz', 'Gölge getBounds\'a katılırsa pencereSigdir/tam ekran denetimi pencereyi küçültür ve bütün pencereler kayar (karşı ölçü: gölge nesnesi getBounds = void 0)', r'n\.getBounds = void 0', dosya='kaynak/arayuz.js')
 yok('panel_golge_kod_golgesi', 'us() altına eski kodla çizilen kayık siyah dikdörtgen gölge geri gelirse gölge ikilenir (karşı ölçü: gölge yalnız panelGolge)', r'fillStyle\(0, 0\.(?:45|5)\), \w\.fillRoundedRect\([^;]*\), \w\.add\(\[\w, us\(')
-var('panel_golge_kartsiz', 'Mağaza/ödül kartları gölgesiz kalmalı (us(..., !1)); kartlara gölge eklenirse ızgara kirlenir ve doku yükü artar', r'us\(this, CW, CH, !1\)', r'us\(this, KW, KH, !1\)')
+var('panel_golge_kartsiz', 'Mağaza/ödül kartları gölgesiz kalmalı (us(..., !1)); kartlara gölge eklenirse ızgara kirlenir ve doku yükü artar', r'us\(this, CW, CH, !1\)')
 var('ambiyans_dokunmaz', 'Ambiyans dokunmayı engellemez (input açılmaz), ADD karışım, pencere kapanınca yok edilir: hayalet video bellekte kalıp sızıntı yapar / düğmeleri örter (karşı ölçü: PERF=1 bellek, kapanışta sc._amb boş)', r'setBlendMode\(Phaser\.BlendModes\.ADD\)\.setAlpha\(0\)\.setVisible\(!1\)', r'if \(!this\._ambKal \|\| this\._amb\?\.ambTur !== this\._ambKal\) ambiyansBirak\(this\)', r'ambiyansBirak\(this\);\s*\n\s*solarakSil\(this, s\)')
 yok('ambiyans_etkilesimli', 'Ambiyans videosu etkileşimli yapılırsa pencerenin düğmelerini yutar', r'ambiyansKur[\s\S]{0,900}setInteractive')
 yok('ambiyans_webm', 'Ambiyans webm/VP9 geri gelirse iOS WebView oynatamaz (KARAR N167-3: tek biçim mp4)', r'canli/amb_[a-z_]+\.webm')
