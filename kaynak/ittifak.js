@@ -410,6 +410,9 @@ function ittifakSayfa(sc, t, PW, PH) {
 }
 // biten savaşın sonucu: haritaya girince bir kez
 function ittSonuc(sc, s) {
+  // kazanılan savaş: gün doğumu sahnesi, altın kalkanda ittifakın arması
+  if (s.galip && !sc.textures.exists("sahne_ittifak_zafer")) return void sayfaIste(sc, ["sahne_ittifak_zafer"], () => sc.sys.isActive() && ittSonuc(sc, s));
+  if (s.galip) return ittZafer(sc, s);
   sc.openModal(() => {
     let PW = 1100,
       PH = 780,
@@ -426,6 +429,41 @@ function ittSonuc(sc, s) {
       (t.add(wt(C(sc, x, 122, ik, 1).setOrigin(0.5), 84)), yz(x, 192, a, z(30, "#ffd27a", "900"), 260));
     });
     t.add(F(sc, 0, PH / 2 - 98, 380, 90, m("itt.yeni"), () => (sc.closeModal(), sc.etkinlikler("ittifak")), "gold", { size: 34 }));
+    return [t];
+  });
+}
+function ittZafer(sc, s) {
+  sc.agirYeni = ["sahne_ittifak_zafer"];
+  sc.openModal(() => {
+    let t = sc.add.container(0, 0),
+      TW = T + 2 * Ke,
+      z0 = sc.add.image(T / 2, 0, "sahne_ittifak_zafer").setOrigin(0.5, 0).setInteractive(),
+      ol = Math.max(TW / z0.width, w / z0.height),
+      oy = -(z0.height * ol - w) * 0.24,
+      kar = sc.add.graphics(),
+      yz = (x, y, a, boy, renk, en) => t.add(anaYazi(sc, x, y, a, boy, renk, 0.5, en ?? T - 2 * Be - 200));
+    ((t.tamEkran = !0), (t.ustGizle = !0));
+    z0.setScale(ol).setY(oy);
+    (kar.fillGradientStyle(0x03060f, 0x03060f, 0x03060f, 0x03060f, 0.8, 0.8, 0, 0), kar.fillRect(-Ke, 0, TW, 190), kar.fillGradientStyle(0x03060f, 0x03060f, 0x03060f, 0x03060f, 0, 0, 0.92, 0.92), kar.fillRect(-Ke, w - 460, TW, 200), kar.fillStyle(0x03060f, 0.92), kar.fillRect(-Ke, w - 260, TW, 260));
+    t.add([z0, kar]);
+    yz(T / 2, 78, basHarf(m("itt.zafer")), 76, "#ffe39a");
+    // resimdeki kalkanın ortası: genişliğin yarısı, yüksekliğin %35,4'ü
+    let ar = ittArma(sc, T / 2, oy + z0.height * ol * 0.354, s.d.c, 78 * ol),
+      a0 = ar.scale;
+    (t.add(ar), ar.setScale(a0 * 1.8).setAlpha(0), sc.tweens.add({ targets: ar, scale: a0, alpha: 1, delay: 420, duration: 420, ease: "Cubic.In", onComplete: () => sc.sys.isActive() && (sc.cameras.main.shake(180, 0.004), V("muhur", { volume: 0.7 })) }));
+    let Y = w - 330;
+    yz(T / 2, Y, ittAd(s.d) + "   " + sayiYaz(s.biz) + " : " + sayiYaz(s.onlar) + "   " + (s.r ? ittAd(s.r) : m("itt.parali")), 46, "#fff1c8");
+    yz(T / 2, Y + 62, m(s.yildiz.uid === s.ben ? "itt.yildizSen" : "itt.yildizO", { ad: ligAd(s.yildiz), n: sayiYaz(s.yildiz.t) }), 32, "#9fd0ff");
+    let od = [["ikon_hazine", "+" + sayiYaz(s.od.hazine)], ["ikon_elmas", "+" + s.od.elmas], ["tas_" + s.od.tas, "+1 " + m("pz." + s.od.tas)]].map(([ik, a]) => {
+        let k = sc.add.container(0, Y + 142),
+          y = anaYazi(sc, 78, 0, a, 40, "#ffd27a", 0);
+        return (k.add([wt(C(sc, 34, 0, ik, 1).setOrigin(0.5), 72), y]), (k.gen = 78 + y.displayWidth), k);
+      }),
+      top = od.reduce((a, k) => a + k.gen, 56 * (od.length - 1)),
+      x = T / 2 - top / 2;
+    for (let k of od) (k.setX(x), (x += k.gen + 56), t.add(k));
+    t.add(F(sc, T / 2, w - 86, 420, 96, m("itt.yeni"), () => (sc.closeModal(), sc.etkinlikler("ittifak")), "gold", { size: 34 }));
+    odulSesi(sc);
     return [t];
   });
 }

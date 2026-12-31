@@ -182,7 +182,6 @@ var zt = {
     bk_el: "assets/bk_el.webp",
     bk_govde: "assets/bk_govde.webp",
     bk_govde_k: "assets/bk_govde_k.webp",
-    bk_isaret: "assets/bk_isaret.webp",
     bk_kafa: "assets/bk_kafa.webp",
     bk_kafa_ac: "assets/bk_kafa_ac.webp",
     bk_kafa_ac_k: "assets/bk_kafa_ac_k.webp",
@@ -195,7 +194,6 @@ var zt = {
     bk_on_u_k: "assets/bk_on_u_k.webp",
     bk_on_y: "assets/bk_on_y.webp",
     bk_on_y_k: "assets/bk_on_y_k.webp",
-    bk_serit: "assets/bk_serit.webp",
     bk_tas: "assets/bk_tas.webp",
     bk_ust_u: "assets/bk_ust_u.webp",
     bk_ust_u_k: "assets/bk_ust_u_k.webp",
@@ -216,6 +214,13 @@ var zt = {
     portre_kirmizi: "assets/portre_kirmizi.webp",
     yol_yildiz: "assets/yol_yildiz.webp",
     golge_yumusak: "assets/golge_yumusak.webp",
+    sahne_duello_zafer: "assets/sahne_duello_zafer.webp",
+    sahne_duello_yenilgi: "assets/sahne_duello_yenilgi.webp",
+    sahne_vorgath_zafer: "assets/sahne_vorgath_zafer.webp",
+    sahne_ittifak_zafer: "assets/sahne_ittifak_zafer.webp",
+    ar_isaret_k: "assets/ar_isaret_k.webp",
+    ar_isaret_m: "assets/ar_isaret_m.webp",
+    sv_uyari_serit: "assets/sv_uyari_serit.webp",
     cz_simsek: "assets/cz_simsek.webp",
     cz_mizrak: "assets/cz_mizrak.webp",
     cz_kanca: "assets/cz_kanca.webp",
@@ -6115,7 +6120,7 @@ var $t = {
   "bk.bugun": "Bugün toplam: {n}",
   "bk.bos": "Vurduğun her darbe sayılır. Güçlen, geri dön.",
   "bk.sonraki": "{n}. Uyanış seni bekliyor",
-  "bk.ipucu": "Kahramanlarını güçlendir, zırh ve rünlerini tak, yeniden meydan oku",
+  "bk.ipucu": "Güçlen, yeniden meydan oku",
   "bk.tekrar": "Tekrar · {n}",
   "bk.sekme": "Vorgath",
   "bk.odul": "Süre bitene kadar savaş sürer: her yıkım bir sandık ve örs taşı.",
@@ -7828,7 +7833,7 @@ var Ls = {
   "bk.bugun": "Total today: {n}",
   "bk.bos": "Every blow counts. Grow stronger and return.",
   "bk.sonraki": "Awakening {n} awaits you",
-  "bk.ipucu": "Strengthen your heroes, equip armor and runes, challenge him again",
+  "bk.ipucu": "Grow stronger, challenge again",
   "bk.tekrar": "Again · {n}",
   "bk.sekme": "Vorgath",
   "bk.odul": "The battle lasts until time runs out: every fall brings a chest and an anvil stone.",
@@ -12254,6 +12259,7 @@ var EFX = {
   efx_kraliyet_muhafizi: { url: "assets/efx_kraliyet_muhafizi.webp", frameWidth: 200, frameHeight: 320, frames: 18, ax: 0.498, ay: 0.88, sure: 1200 },
   efx_kuzgun_suru: { url: "assets/efx_kuzgun_suru.webp", frameWidth: 320, frameHeight: 247, frames: 18, ax: 0.572, ay: 0.439, sure: 1200 },
   efx_halka: { url: "assets/efx_halka.webp", frameWidth: 256, frameHeight: 256, frames: 16, ax: 0.5, ay: 0.5, sure: 500 },
+  efx_kritik: { url: "assets/efx_kritik.webp", frameWidth: 256, frameHeight: 256, frames: 16, ax: 0.5, ay: 0.5, sure: 520 },
   efx_usta_aldric: { url: "assets/efx_usta_aldric.webp", frameWidth: 256, frameHeight: 256, frames: 16, ax: 0.5, ay: 0.8, sure: 900 },
   efx_usta_sarya: { url: "assets/efx_usta_sarya.webp", frameWidth: 256, frameHeight: 256, frames: 16, ax: 0.5, ay: 0.8, sure: 900 },
   efx_usta_velmora: { url: "assets/efx_usta_velmora.webp", frameWidth: 256, frameHeight: 256, frames: 16, ax: 0.5, ay: 0.8, sure: 900 },
@@ -12269,7 +12275,7 @@ for (let h of ["aldric", "sarya", "velmora", "thorgar"]) for (let y of ["silah",
 // iPhone Safari dünya haritasına geçerken bellek taşıp sayfayı kapatıyordu ("birçok kez sorun oluştu").
 var SAVAS_YALNIZ = /^kule_[a-z]+_[23]$|^kule_[a-z]+_dal_[a-z]+$|^kule_fuzyon_[a-z]+_\d$|^kale_buyuk(_[a-z_]+)?$|^kale_zemin(_kis)?$|^sv_menzil$|^hud_(buyu|kahraman)_cercevesi$|^(zafer|yenilgi)_afisi$|^kule_halka_menusu$|^kule_menzil_halkasi$|^kare_yuva$|^sandik_odulu$|^panel_buyuk$/;
 var TANITIM_YALNIZ = ["kimlik_commander", "kimlik_exiledHeir", "kimlik_youngRuler"];
-var AGIR = /^son_sahne$|^kahraman_salonu$|^run_atolyesi$|^yetenek_kart_|^zemin_(arka|on)_|^(bk|du)_(arena|afis)$|^bk_(govde|kafa|ust|on|yum|el|kalca)|^itt_savas$|^etk_(ogle|aksam|gece|kursu|gunun|haftalik|akin)$|^gorunum_kale$|^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^avlu_(arka|on|dir)(_[a-z]+)?$|^kale_dik(_[a-z]+)*$|^kale_yan(_[a-z]+)*$|^gecis_|^kaide(_[a-z]+)?$|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^kz_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
+var AGIR = /^son_sahne$|^sahne_|^kahraman_salonu$|^run_atolyesi$|^yetenek_kart_|^zemin_(arka|on)_|^(bk|du)_(arena|afis)$|^bk_(govde|kafa|ust|on|yum|el|kalca)|^itt_savas$|^etk_(ogle|aksam|gece|kursu|gunun|haftalik|akin)$|^gorunum_kale$|^kimlik_(commander|exiledHeir|youngRuler)$|^harita_(stage\d+|kizilay)(_[a-z]+)?_kucuk$|^tablo_|^avlu_(arka|on|dir)(_[a-z]+)?$|^kale_dik(_[a-z]+)*$|^kale_yan(_[a-z]+)*$|^gecis_|^kaide(_[a-z]+)?$|^mini_[a-z]+_arka$|^harita_genis\d+$|^on_orman_|^harita_stage\d+_(tam|arka|gece|kis|firtina|donus)$|^harita_kizilay_tam$|^vaka_\d+$|^vaka_donus_\d+$|^perde_\d$|^vakayiname_cerceve$|^tac_agaci_arka$|^kh_tam_|^kz_|^acilis_logo$|^hazinedar_portre$|^baslangic_paketi_afisi$|^ganimet_[a-z]+_[a-z]+_\d_\d$/;
 // N89: arayüz efekt sayfaları (yalnız gerektiği anda iner)
 et.efx_basarim_dogus = { url: "assets/efx_basarim_dogus.webp", frameWidth: 256, frameHeight: 256, frames: 16, sure: 1100 };
 et.efx_kazanim_parilti = { url: "assets/efx_kazanim_parilti.webp", frameWidth: 384, frameHeight: 216, frames: 16, sure: 900 };
@@ -12310,7 +12316,7 @@ var SAVASTA_BIRAK = ["harita_cag1", "harita_cag2", "dunya_cag1_genis", "dunya_ca
 var KULE_GECIKMELI = /^kule_[a-z]+_[23]$|^kule_[a-z]+_dal_[a-z]+$|^kule_fuzyon_[a-z]+_\d$/;
 // N23: kahraman yeteneği / özel düşman efektleri yalnız o savaşta kullanılacaksa iner (görsel aynı)
 var EFX_YETENEK = { royalGuard: ["efx_kraliyet_muhafizi"], ravenSwarm: ["efx_kuzgun_suru"], meteor: ["efx_meteor"], shieldWall: ["efx_kalkan_duvari"], huntersMark: ["efx_avci_isareti"], elementStorm: ["efx_tipi"], anvilStrike: ["efx_ors_darbesi"] };
-var EFX_SARTLI = new Set([...Object.values(EFX_YETENEK).flat(), "efx_usta_aldric", "efx_usta_sarya", "efx_usta_velmora", "efx_usta_thorgar", "efx_kizil_ay_dalgasi", "efx_harita_sonraki"]);
+var EFX_SARTLI = new Set([...Object.values(EFX_YETENEK).flat(), "efx_usta_aldric", "efx_usta_sarya", "efx_usta_velmora", "efx_usta_thorgar", "efx_kritik", "efx_kizil_ay_dalgasi", "efx_harita_sonraki"]);
 // N156: kozmetik görsel kancaları. Kozmetik modülü oyunda yoksa ya da ACIK değilse hiçbiri çalışmaz (null / boş liste): oyuncuya KAPALI.
 function kozGorunum() {
   return typeof Kozmetik !== "undefined" && Kozmetik.ACIK ? Kozmetik.gorunum(P()) : null;
@@ -29066,10 +29072,10 @@ class Os extends Phaser.Scene {
     if (!k || k === "boss2") return;
     this.duyuru(() => {
       let c = this.add.container(O / 2, w * 0.36).setDepth(70).setAlpha(0),
-        g = this.add.image(0, 0, "bk_serit").setDisplaySize(1180, 230);
-      0 && (g.fillGradientStyle(4980736, 4980736, 4980736, 4980736, 0, 0.85, 0.85, 0), g.fillRect(-O / 2, -58, O / 2, 116), g.fillGradientStyle(4980736, 4980736, 4980736, 4980736, 0.85, 0, 0, 0.85), g.fillRect(0, -58, O / 2, 116), c.add(g));
-      c.add(this.add.text(0, -18, G(m("uyari." + k)), { fontFamily: DD, fontStyle: "900", fontSize: "46px", color: "#ffd9b0", stroke: "#1a0604", strokeThickness: 7 }).setOrigin(0.5).setLetterSpacing(4));
-      c.add(this.add.text(0, 30, m("uyari." + k + ".d"), { ...z(26, "#f2e6d2", "800"), stroke: "#1a0604", strokeThickness: 5 }).setOrigin(0.5));
+        g = this.add.image(0, 0, "sv_uyari_serit");
+      c.add(g.setScale(1240 / g.width));
+      c.add(this.add.text(0, -20, G(m("uyari." + k)), { fontFamily: DD, fontStyle: "900", fontSize: "46px", color: "#ffd9b0", stroke: "#1a0604", strokeThickness: 7 }).setOrigin(0.5).setLetterSpacing(4));
+      c.add(sigdir(this.add.text(0, 30, m("uyari." + k + ".d"), { ...z(26, "#f2e6d2", "800"), stroke: "#1a0604", strokeThickness: 5 }).setOrigin(0.5), 860));
       (V("boss_uyari", { volume: 0.5 }), this.tweens.add({ targets: c, alpha: 1, duration: 260 }), this.tweens.add({ targets: c, alpha: 0, delay: 2600, duration: 500, onComplete: () => c.destroy() }));
     }, 3200);
   }

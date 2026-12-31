@@ -89,7 +89,7 @@ class DuelloKahraman extends BekciKahraman {
     arVurdu(vuran, Math.min(n, this.can), kr, sp);
     this.can -= n;
     this.s.fx.damageNumber(this.x, this.y - 230, n, !!kr, !0);
-    kr && (this.s.sars(150, 0.007), this.s.fx.ring(this.x, this.y - 90, 150, 16757575, 420, 8));
+    kr && (this.s.sars(150, 0.007), this.s.fx.efx("efx_kritik", this.x, this.y - 110, 520, { max: 4, depth: 4900, flip: Math.random() < 0.5 }));
     this.img.setTint(16746632);
     this.s.sonra(90, () => this.img.scene && this.img.clearTint());
     if (this.can > 0) return;
@@ -187,7 +187,7 @@ class Duello extends Bekci {
     return [m("du.ad"), m("du.alt", { ad: rakipAd(this.data0.rakip) })];
   }
   dosyalar() {
-    return super.dosyalar().filter((k) => !k.startsWith("bk_") || ["bk_isaret", "bk_krater", "bk_arena"].includes(k)).concat(Object.keys(zt).filter((k) => k.startsWith("du_")));
+    return super.dosyalar().filter((k) => !k.startsWith("bk_") || ["bk_krater", "bk_arena"].includes(k)).concat(Object.keys(zt).filter((k) => k.startsWith("du_")));
   }
   takim(t) {
     return t ? this.rak : this.kahr;
@@ -252,7 +252,7 @@ class Duello extends Bekci {
     Ie("ses_kahraman_" + h.id + "_buyu" + (Jt === "en" ? "_en" : ""), null, { volume: h.taraf ? 0.5 : 0.95, minGapMs: 4000, maxLive: 1, detune: 0 });
     let isaret = (x, y, rx, s, cb) => {
         let o = this.uyar("daire", x, y, rx, rx * 0.48, s, cb);
-        if (!h.taraf) o.i.setTint(9422591);
+        if (!h.taraf) o.i.setTexture("ar_isaret_m");
         for (let q of kr) if (q.sag && this.icinde(o, q) && Math.random() < 0.3) this.sonra(s * 350, () => q.sag && q.git(q.x + (q.x < x ? -1 : 1) * (rx + 90), q.y));
         return o;
       },
@@ -394,31 +394,24 @@ class DuelloHud extends BekciHud {
     this.dy?.destroy();
     this.alt.forEach((q) => q.setVisible(!1));
     let st = this.b.st,
-      hak = st ? (stDurum("aksam").oyna ? stHak("aksam") : 0) : duelloHak(),
-      PH = this.b.itt || st ? 800 : 740,
-      ust = -PH / 2,
-      alt = PH / 2 - 112,
-      c = this.pencere(m(s.galip ? "du.galip" : "du.maglup"), 1000, PH),
-      y = (t, yy, st) => c.add(Yazi(this, 0, yy, t, st, 860));
-    let am = s.galip ? "du_zafer" : "du_yenilgi";
-    if (M(am)) {
-      // armanın arkasında yumuşak ışık: koyu zeminde kaybolmaz
-      let isk = this.add.image(0, ust + 236, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setTint(s.galip ? 16763972 : 9474252).setAlpha(0.6);
-      c.add([isk.setScale(380 / isk.width), wt(this.add.image(0, ust + 236, am), 232)]);
-    }
-    y(rakipAd(s.rakip), ust + 386, z(38, "#e9e1cc", "900"));
-    y(m("du.kupa", { n: s.kupa }) + (s.dk ? "  (" + (s.dk > 0 ? "+" : "−") + Math.abs(s.dk) + ")" : ""), ust + 444, z(42, s.galip ? "#a8e08a" : "#ffb29a", "900"));
-    let par = [["ikon_hazine", s.od.treasure], ["ikon_elmas", s.od.diamonds]].filter(([, n]) => n > 0);
-    par.forEach(([i, n], k) => {
-      let x = (k - (par.length - 1) / 2) * 250;
-      c.add([wt(C(this, x - 46, ust + 522, i, 1).setOrigin(0.5), 66), Yazi(this, x, ust + 522, "+" + sayiYaz(n), z(36, "#ffd27a", "900"), 0, 0)]);
+      hak = st ? (stDurum("aksam").oyna ? stHak("aksam") : 0) : duelloHak();
+    this.sahne({
+      g: s.galip ? "sahne_duello_zafer" : "sahne_duello_yenilgi",
+      oy: 0.3,
+      zafer: s.galip,
+      bas: m(s.galip ? "du.galip" : "du.maglup"),
+      kahr: this.b.kahr,
+      sat: [
+        [rakipAd(s.rakip), 40, "#e9e1cc"],
+        [m("du.kupa", { n: s.kupa }) + (s.dk ? "  (" + (s.dk > 0 ? "+" : "−") + Math.abs(s.dk) + ")" : ""), 44, s.galip ? "#a8e08a" : "#ffb29a"],
+        ...(st || this.b.itt ? [[st ? stSatir(st) : m("itt.kazandin", { n: this.b.itt }), 30, "#9fd0ff"]] : []),
+      ],
+      odul: [["ikon_hazine", s.od.treasure], ["ikon_elmas", s.od.diamonds]].filter(([, n]) => n > 0).map(([i, n]) => [i, "+" + sayiYaz(n)]),
+      dug: [
+        [m("end.map"), () => haritayaGec(this.b), hak ? "stone" : "gold"],
+        ...(hak ? [[m(st ? "st.tur" : "du.yeni", { n: hak }), () => (st ? stDuello(this.b) : haritayaGec(this.b, { duello: !0 })), "gold"]] : []),
+      ],
     });
-    (st || this.b.itt) && y(st ? stSatir(st) : m("itt.kazandin", { n: this.b.itt }), ust + 586, z(28, "#9fd0ff", "800"));
-    c.add([F(this, hak ? -215 : 0, alt, 380, 92, m("end.map"), () => haritayaGec(this.b), hak ? "stone" : "gold", { size: 32 })]);
-    c.add(F(this, 316, ust + 180, 240, 80, m("ar.rapor2"), () => this.raporAc(), "stone", { size: 28 }));
-    if (hak) c.add(F(this, 215, alt, 400, 92, m(st ? "st.tur" : "du.yeni", { n: hak }), () => (st ? stDuello(this.b) : haritayaGec(this.b, { duello: !0 })), "gold", { size: 32 }));
-    (c.setScale(0.9).setAlpha(0), this.tweens.add({ targets: c, scale: Math.min(1, (T - 60) / 1040), alpha: 1, duration: 260, ease: "Back.Out" }));
-    s.galip && odulSesi(this);
   }
 }
 // Etkinlikler > Düello: üç rakip kartı, kupa ve kalan hak; saldırıya uğradıysan intikam kartı başa geçer
