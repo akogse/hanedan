@@ -4954,7 +4954,7 @@ var Hikaye = (() => {
         ],
         exiledHeir: [
           ["Kapıyı Açan Adam", "Amcan tahta oturduğu gece sen kundaktaydın. Biri seni sarayın gizli kapısından çıkardı, bir çobana verdi. Yanına beze sarılı bir taç ve bir yüzük bıraktı, yağmurda kayboldu.\n\nYirmi yıl sonra yüzük parmağında. İçinde kazınmış bir arma var. Aldric’e gösterdiğinde yüzü bir an değişti. Sonra “Tanımıyorum” dedi."],
-          ["Yarım Kalan Mektup", "Garrik’in boş odasında, masanın üstünde yarım bir mektup duruyordu.\n\n“Yüzüğü taşıyan çocuğa” diye başlıyordu. “Bir gün kapıma dayanırsan bil ki” Gerisi yoktu. Mürekkep bir damla olup kalmıştı.\n\nO gece Aldric çadırına geldi. “Yüzüğündeki armayı tanıyorum” dedi. “Üç kişi taşırdık. Biri benim. Biri öldü.”"],
+          ["Yarım Kalan Mektup", "Garrik’in boş odasında, masanın üstünde yarım bir mektup duruyordu.\n\n“Yüzüğü taşıyan çocuğa” diye başlıyordu. “Bir gün kapıma dayanırsan bil ki…” Gerisi yoktu. Mürekkep bir damla olup kalmıştı.\n\nO gece Aldric çadırına geldi. “Yüzüğündeki armayı tanıyorum” dedi. “Üç kişi taşırdık. Biri benim. Biri öldü.”"],
           ["Yağmurlu Gece", "Aldric sonunda anlattı. Amcan bütün muhafızlara tek bir emir vermişti: Kundaktaki çocuk sabaha kalmayacak.\n\nBir muhafız emri dinlemedi. Seni pelerinine sardı, gizli kapıyı açtı. Bedelini rütbesiyle, adıyla, yurduyla ödedi.\n\n“Son sözünü duydun” dedi Aldric. “‘Ben sadece kapıyı açtım.’ Hepimiz bir itiraf sandık. Hangi kapıdan söz ettiğini kimse sormadı.”"],
           ["Amcanın Korkusu", "Amcandan bir elçi geldi. Getirdiği kutuda bir taç vardı; hafifti, camı boyalıydı.\n\n“Yirmi yıl bununla oturdum” yazmıştı. “Gerçeği o gece seninle gitti. Kimseye söyleyemedim.”\n\nVelmora’nın yüzü soldu. “Yirmi yıl boyunca tacı kimse taşımadı” dedi. “Mühür o yüzden inceldi.” Tahtını çalan adam, bir yalanı saklamak için mezarın kapısını aralık bırakmıştı."],
           ["Kapıyı Kapatan", "Kemik Taht’ın arkasında bir kapı vardı. Yarı açıktı; içeriden yüz yıllık bir soğuk geliyordu.\n\nHerkes sana baktı. Yüzüğü çıkardın, kapının halkasına taktın ve bütün gücünle ittin.\n\nBir adam seni kurtarmak için bir kapı açmıştı. Bir başkası korkup bir kapıyı açık unutmuştu. Bu kapıyı sen kapattın. Bir gün açılacaksa onu da sen açacaksın. Sürgün bitti, Lordum. Eve hoş geldin."],
@@ -5023,7 +5023,7 @@ var Hikaye = (() => {
         ],
         exiledHeir: [
           ["The Man Who Opened the Gate", "On the night your uncle took the throne you were still in swaddling clothes. Someone carried you out through the palace’s secret gate and gave you to a shepherd. With you he left a crown wrapped in cloth, and a ring. Then he vanished in the rain.\n\nTwenty years later the ring is on your finger. Inside it is a crest scratched away. When you showed it to Aldric, his face changed for a moment. Then he said: “I do not know it.”"],
-          ["The Unfinished Letter", "In Garrik’s empty chamber half a letter lay on the table.\n\n“To the child who wears the ring,” it began. “If one day you stand at my gate, know that” The rest was missing. The ink had ended in a single drop.\n\nThat night Aldric came to your tent. “I know the crest in your ring,” he said. “Three of us wore it. One is me. One is dead.”"],
+          ["The Unfinished Letter", "In Garrik’s empty chamber half a letter lay on the table.\n\n“To the child who wears the ring,” it began. “If one day you stand at my gate, know that…” The rest was missing. The ink had ended in a single drop.\n\nThat night Aldric came to your tent. “I know the crest in your ring,” he said. “Three of us wore it. One is me. One is dead.”"],
           ["A Night of Rain", "At last Aldric told you. Your uncle had given all the guards a single order: the child in the cradle will not see morning.\n\nOne guard did not obey. He wrapped you in his cloak and opened the secret gate. He paid for it with his rank, his name and his home.\n\n“You heard his last words,” said Aldric. “‘I only opened the gate.’ We all took it for a confession. Nobody asked which gate he meant.”"],
           ["What Your Uncle Feared", "A messenger came from your uncle. In the box he brought lay a crown; it was light, and its stones were painted glass.\n\n“For twenty years I sat beneath this,” he had written. “The true one left with you that night. I could tell no one.”\n\nVelmora went pale. “For twenty years nobody carried the crown,” she said. “That is why the seal grew thin.” To hide one lie, the man who stole your throne had left the tomb ajar."],
           ["The One Who Closed It", "Behind the Bone Throne there was a gate. It stood half open, and a hundred years of cold came out of it.\n\nEveryone looked at you. You drew off the ring, hung it on the iron, and pushed with all your strength.\n\nOne man had opened a gate to save you. Another had been afraid and left a gate open. This one you closed yourself. If it is ever to open again, you will be the one to open it. Your exile is over, my lord. Welcome home."],
@@ -5219,15 +5219,38 @@ function acilisiIzle(sc) {
     let film = hikayeFilm(sc, k, { derinlik: 5000, sure: 4600, bitti: () => (film.kapat(700), sc.time.delayedCall(900, () => sayfaBirak(sc, K))) });
   });
 }
+// kitaptaki tablo: tam ekran ve renkli; dokundukça paragraflar ilerler, sonunda kitaba dönülür
+function tabloAc(sc, o) {
+  if (sc.tabloAcik) return;
+  sc.tabloAcik = !0;
+  sayfaIste(sc, [o.resim], () => {
+    let film = hikayeFilm(
+      sc,
+      o.metin.split("\n\n").map((metin, i) => ({ key: o.resim, metin, bas: i ? null : o.bas, y: [0.05, 0.55] })),
+      { derinlik: 5000, bitti: () => (film.kapat(600), (sc.tabloAcik = !1), sc.time.delayedCall(800, () => sayfaBirak(sc, [o.resim]))) },
+    );
+  });
+}
 // kitap sayfası: solda gravür, altında başlık; sağda metin (vakayiname sayfasıyla aynı ölçüler)
 function hikayeSayfa(sc, _, f, h, o) {
   let [k, A] = f(0.295, 0.37),
     v = 1920 * h * 0.33,
     [S, R] = f(0.295, 0.62),
     U = { fontFamily: D, fontStyle: "900", color: "#4a2a10" };
-  let L = sc.add.image(k, A, vakaEski(sc, o.resim)).setAlpha(o.acik ? 0.95 : 0.3);
-  (L.setScale(v / L.width), _.add(L));
+  // tablo gerekince iner, gravürü çıkarılınca bırakılır: kitap bütün hikâye resimlerini aynı anda bellekte tutmaz
+  let no = (_.sayfaNo = (_.sayfaNo ?? 0) + 1),
+    koy = (yavas) => {
+      let L = sc.add.image(k, A, vakaEski(sc, o.resim)),
+        son = o.acik ? 0.95 : 0.3;
+      (L.setScale(v / L.width).setAlpha(yavas ? 0 : son), _.addAt(L, 0));
+      yavas && sc.tweens.add({ targets: L, alpha: son, duration: 260 });
+      // dokununca tablo renkli ve tam ekran açılır, sayfanın sözleri altından geçer
+      if (o.acik) L.setInteractive({ useHandCursor: !0 }).on("pointerup", (q) => q.getDistance() < 24 && tabloAc(sc, o));
+    };
+  if (sc.textures.exists(o.resim + "_eski")) koy();
+  else sayfaIste(sc, [o.resim], () => _.active && _.sayfaNo === no && (koy(!0), sayfaBirak(sc, [o.resim])));
   if (!o.acik) _.add(C(sc, k, A, "ikon_kilit", 1.6).setAlpha(0.6));
+  else _.add(sigdir(Yazi(sc, S, R + 166 * h, m("hik.tablo"), { ...U, fontSize: Math.round(28 * h) + "px", color: "#6a4726" }), 1920 * h * 0.31));
   _.add(sigdir(Yazi(sc, S, R, o.ust, { ...U, fontSize: Math.round(30 * h) + "px", color: "#3e2408" }).setOrigin(0.5), 1920 * h * 0.34));
   _.add(sigdir(Yazi(sc, S, R + 58 * h, o.bas, { ...U, fontFamily: DD, fontSize: Math.round(52 * h) + "px" }).setOrigin(0.5), 1920 * h * 0.31));
   if (M("ayrac")) _.add(cs(sc, S, R + 112 * h, 460 * h));
@@ -5927,6 +5950,18 @@ var zt = {
     hk_hatira_velmora: "assets/hk_hatira_velmora.webp?v=a3763572",
     hk_hatira_thorgar: "assets/hk_hatira_thorgar.webp?v=8a357c27",
     hk_kamp: "assets/hk_kamp.webp?v=b4cb5c0c",
+    hk_kader_commander_1: "assets/hk_kader_commander_1.webp?v=6d790aa3",
+    hk_kader_commander_2: "assets/hk_kader_commander_2.webp?v=02d24825",
+    hk_kader_commander_3: "assets/hk_kader_commander_3.webp?v=018550b2",
+    hk_kader_commander_4: "assets/hk_kader_commander_4.webp?v=8b202a44",
+    hk_kader_youngRuler_1: "assets/hk_kader_youngRuler_1.webp?v=706f2bb0",
+    hk_kader_youngRuler_2: "assets/hk_kader_youngRuler_2.webp?v=0613f129",
+    hk_kader_youngRuler_3: "assets/hk_kader_youngRuler_3.webp?v=0c2ca9b7",
+    hk_kader_youngRuler_4: "assets/hk_kader_youngRuler_4.webp?v=98e77d02",
+    hk_kader_exiledHeir_1: "assets/hk_kader_exiledHeir_1.webp?v=cfa06729",
+    hk_kader_exiledHeir_2: "assets/hk_kader_exiledHeir_2.webp?v=1fcef1ab",
+    hk_kader_exiledHeir_3: "assets/hk_kader_exiledHeir_3.webp?v=5becde37",
+    hk_kader_exiledHeir_4: "assets/hk_kader_exiledHeir_4.webp?v=32df3544",
     hk_karar_1: "assets/hk_karar_1.webp?v=0caadf65",
     hk_karar_2: "assets/hk_karar_2.webp?v=de901ea8",
     hk_karar_3: "assets/hk_karar_3.webp?v=8f98b700",
@@ -10608,6 +10643,7 @@ var $t = {
   "hik.onayla": "Kararım bu",
   "hik.odul": "Kararın kitaba yazıldı. +{n} elmas",
   "hik.izle": "Açılışı izle",
+  "hik.tablo": "Tabloyu görmek için dokun",
   "hik.kaderUst": "{k} · {n} / {t}",
   "hik.hatiraUst": "{h} anlatıyor",
   "hik.kilitli": "{h} bu hikâyeyi henüz anlatmadı. {n}. seviyeye ulaşınca ateşin başında söze başlayacak.",
@@ -12341,6 +12377,7 @@ var Ls = {
   "hik.onayla": "This is my choice",
   "hik.odul": "Your choice is written in the book. +{n} diamonds",
   "hik.izle": "Watch the opening",
+  "hik.tablo": "Tap the picture to see it",
   "hik.kaderUst": "{k} · {n} / {t}",
   "hik.hatiraUst": "{h} remembers",
   "hik.kilitli": "{h} has not told this story yet. At level {n} the tale begins by the fire.",
@@ -24357,7 +24394,7 @@ class _s extends Phaser.Scene {
     if (e === void 0) e = hikYeni()[0]?.replace(/^(a:\w+):\d$/, "$1");
     // vakayiname tabloları haritanın ilk ziyaretine aittir (vaka_NN: harita numarası)
     let vk = vakaKey,
-      K = ["vakayiname_cerceve", "efx_sayfa_cevir", ...Object.keys(zt).filter((x) => x.startsWith("hk_kader_" + hikKimlik(P())) || /^hk_(hatira|karar|son)_/.test(x)), ...ce.map((x) => vk(x.id)).filter((x) => zt[x])];
+      K = ["vakayiname_cerceve", "efx_sayfa_cevir", ...ce.map((x) => vk(x.id)).filter((x) => zt[x])];
     if (K.some((x) => !this.textures.exists(x))) return void (this.toast(m("common.loading")), sayfaIste(this, K, () => this.vakayiname(e, t)));
     this.agirYeni = K;
     if (P().yeniMektup || P().yeniVaka) ((P().yeniMektup = 0), (P().yeniVaka = 0), j(), this.vakaMuhru?.destroy(), (this.vakaMuhru = null));

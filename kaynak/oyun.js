@@ -307,6 +307,18 @@ var zt = {
     hk_hatira_velmora: "assets/hk_hatira_velmora.webp",
     hk_hatira_thorgar: "assets/hk_hatira_thorgar.webp",
     hk_kamp: "assets/hk_kamp.webp",
+    hk_kader_commander_1: "assets/hk_kader_commander_1.webp",
+    hk_kader_commander_2: "assets/hk_kader_commander_2.webp",
+    hk_kader_commander_3: "assets/hk_kader_commander_3.webp",
+    hk_kader_commander_4: "assets/hk_kader_commander_4.webp",
+    hk_kader_youngRuler_1: "assets/hk_kader_youngRuler_1.webp",
+    hk_kader_youngRuler_2: "assets/hk_kader_youngRuler_2.webp",
+    hk_kader_youngRuler_3: "assets/hk_kader_youngRuler_3.webp",
+    hk_kader_youngRuler_4: "assets/hk_kader_youngRuler_4.webp",
+    hk_kader_exiledHeir_1: "assets/hk_kader_exiledHeir_1.webp",
+    hk_kader_exiledHeir_2: "assets/hk_kader_exiledHeir_2.webp",
+    hk_kader_exiledHeir_3: "assets/hk_kader_exiledHeir_3.webp",
+    hk_kader_exiledHeir_4: "assets/hk_kader_exiledHeir_4.webp",
     hk_karar_1: "assets/hk_karar_1.webp",
     hk_karar_2: "assets/hk_karar_2.webp",
     hk_karar_3: "assets/hk_karar_3.webp",
@@ -4988,6 +5000,7 @@ var $t = {
   "hik.onayla": "Kararım bu",
   "hik.odul": "Kararın kitaba yazıldı. +{n} elmas",
   "hik.izle": "Açılışı izle",
+  "hik.tablo": "Tabloyu görmek için dokun",
   "hik.kaderUst": "{k} · {n} / {t}",
   "hik.hatiraUst": "{h} anlatıyor",
   "hik.kilitli": "{h} bu hikâyeyi henüz anlatmadı. {n}. seviyeye ulaşınca ateşin başında söze başlayacak.",
@@ -6721,6 +6734,7 @@ var Ls = {
   "hik.onayla": "This is my choice",
   "hik.odul": "Your choice is written in the book. +{n} diamonds",
   "hik.izle": "Watch the opening",
+  "hik.tablo": "Tap the picture to see it",
   "hik.kaderUst": "{k} · {n} / {t}",
   "hik.hatiraUst": "{h} remembers",
   "hik.kilitli": "{h} has not told this story yet. At level {n} the tale begins by the fire.",
@@ -18737,7 +18751,7 @@ class _s extends Phaser.Scene {
     if (e === void 0) e = hikYeni()[0]?.replace(/^(a:\w+):\d$/, "$1");
     // vakayiname tabloları haritanın ilk ziyaretine aittir (vaka_NN: harita numarası)
     let vk = vakaKey,
-      K = ["vakayiname_cerceve", "efx_sayfa_cevir", ...Object.keys(zt).filter((x) => x.startsWith("hk_kader_" + hikKimlik(P())) || /^hk_(hatira|karar|son)_/.test(x)), ...ce.map((x) => vk(x.id)).filter((x) => zt[x])];
+      K = ["vakayiname_cerceve", "efx_sayfa_cevir", ...ce.map((x) => vk(x.id)).filter((x) => zt[x])];
     if (K.some((x) => !this.textures.exists(x))) return void (this.toast(m("common.loading")), sayfaIste(this, K, () => this.vakayiname(e, t)));
     this.agirYeni = K;
     if (P().yeniMektup || P().yeniVaka) ((P().yeniMektup = 0), (P().yeniVaka = 0), j(), this.vakaMuhru?.destroy(), (this.vakaMuhru = null));

@@ -118,15 +118,38 @@ function acilisiIzle(sc) {
     let film = hikayeFilm(sc, k, { derinlik: 5000, sure: 4600, bitti: () => (film.kapat(700), sc.time.delayedCall(900, () => sayfaBirak(sc, K))) });
   });
 }
+// kitaptaki tablo: tam ekran ve renkli; dokundukça paragraflar ilerler, sonunda kitaba dönülür
+function tabloAc(sc, o) {
+  if (sc.tabloAcik) return;
+  sc.tabloAcik = !0;
+  sayfaIste(sc, [o.resim], () => {
+    let film = hikayeFilm(
+      sc,
+      o.metin.split("\n\n").map((metin, i) => ({ key: o.resim, metin, bas: i ? null : o.bas, y: [0.05, 0.55] })),
+      { derinlik: 5000, bitti: () => (film.kapat(600), (sc.tabloAcik = !1), sc.time.delayedCall(800, () => sayfaBirak(sc, [o.resim]))) },
+    );
+  });
+}
 // kitap sayfası: solda gravür, altında başlık; sağda metin (vakayiname sayfasıyla aynı ölçüler)
 function hikayeSayfa(sc, _, f, h, o) {
   let [k, A] = f(0.295, 0.37),
     v = 1920 * h * 0.33,
     [S, R] = f(0.295, 0.62),
     U = { fontFamily: D, fontStyle: "900", color: "#4a2a10" };
-  let L = sc.add.image(k, A, vakaEski(sc, o.resim)).setAlpha(o.acik ? 0.95 : 0.3);
-  (L.setScale(v / L.width), _.add(L));
+  // tablo gerekince iner, gravürü çıkarılınca bırakılır: kitap bütün hikâye resimlerini aynı anda bellekte tutmaz
+  let no = (_.sayfaNo = (_.sayfaNo ?? 0) + 1),
+    koy = (yavas) => {
+      let L = sc.add.image(k, A, vakaEski(sc, o.resim)),
+        son = o.acik ? 0.95 : 0.3;
+      (L.setScale(v / L.width).setAlpha(yavas ? 0 : son), _.addAt(L, 0));
+      yavas && sc.tweens.add({ targets: L, alpha: son, duration: 260 });
+      // dokununca tablo renkli ve tam ekran açılır, sayfanın sözleri altından geçer
+      if (o.acik) L.setInteractive({ useHandCursor: !0 }).on("pointerup", (q) => q.getDistance() < 24 && tabloAc(sc, o));
+    };
+  if (sc.textures.exists(o.resim + "_eski")) koy();
+  else sayfaIste(sc, [o.resim], () => _.active && _.sayfaNo === no && (koy(!0), sayfaBirak(sc, [o.resim])));
   if (!o.acik) _.add(C(sc, k, A, "ikon_kilit", 1.6).setAlpha(0.6));
+  else _.add(sigdir(Yazi(sc, S, R + 166 * h, m("hik.tablo"), { ...U, fontSize: Math.round(28 * h) + "px", color: "#6a4726" }), 1920 * h * 0.31));
   _.add(sigdir(Yazi(sc, S, R, o.ust, { ...U, fontSize: Math.round(30 * h) + "px", color: "#3e2408" }).setOrigin(0.5), 1920 * h * 0.34));
   _.add(sigdir(Yazi(sc, S, R + 58 * h, o.bas, { ...U, fontFamily: DD, fontSize: Math.round(52 * h) + "px" }).setOrigin(0.5), 1920 * h * 0.31));
   if (M("ayrac")) _.add(cs(sc, S, R + 112 * h, 460 * h));
