@@ -12688,7 +12688,7 @@ function sayfaIste(e, t, s) {
   for (let i of a) kuyrukla(e, i);
   // başka sahnede yüklenmekte olan da varsa geri çağrı hepsi gelince (yeniden sorulur)
   // "complete" bazen istek eklenmeden önce dolmuş sıranın olayıdır: geri çağrı ancak hepsi gerçekten gelince çalışır (yoksa kart yeşil çizgili boş doku gösteriyordu)
-  if (s) e.load.once("complete", () => (t.every((i) => e.textures.exists(i)) ? s() : e.sys.isActive() && e.time.delayedCall(120, () => sayfaIste(e, t, s))));
+  if (s) e.load.once("complete", () => (t.every((i) => e.textures.exists(i) || !M(i) && !Q(i)) ? s() : e.sys.isActive() && e.time.delayedCall(120, () => sayfaIste(e, t, s))));
   e.load.isLoading() || e.load.start();
 }
 // N99: dokuyu gösteren kod önce yüklendiğinden emin olur (yedek görsel yok, siyah __MISSING karesi asla)

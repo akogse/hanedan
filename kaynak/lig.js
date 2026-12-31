@@ -340,7 +340,7 @@ function ligCiz(sc, t, v, PW, PH) {
       kut = (y, h) => ic.add(us(sc, 480, h).setPosition(CX, y)),
       ben = v.t[v.sira - 1];
     kut(UST + 208, 396);
-    yz(CX, UST + 76, G(m("lig.rakipBas")), { ...z(30, "#f4dc90", "900") }, 0.5, 400);
+    yz(CX, UST + 83, G(m("lig.rakipBas")), { ...z(30, "#f4dc90", "900") }, 0.5, 400);
     if (v.rakip) {
       let on = ben.p > v.rakip.p;
       [[ben, -106, m("lig.sen")], [v.rakip, 106, ligAd(v.rakip)]].forEach(([x, dx, ad]) => {

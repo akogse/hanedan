@@ -273,8 +273,8 @@ function ittifakSayfa(sc, t, PW, PH) {
         n = Object.keys(d.u).length;
       satirZemin(SX, y, GN, 98);
       ic.add(ittArma(sc, SX + 66, y, d.c, 40));
-      yz(SX + 130, y - 18, ittAd(d), z(38, "#f4dc90", "900"), 0, 560);
-      yz(SX + 130, y + 24, m("itt.uye", { n, k: ITT_KISI }) + "   ·   " + m("itt.puan", { n: sayiYaz(ittToplam(d, ligHafta())) }), z(28, "#d9d0b8", "800"), 0, 620);
+      yz(SX + 130, y - 21, ittAd(d), z(38, "#f4dc90", "900"), 0, 560);
+      yz(SX + 130, y + 19, m("itt.uye", { n, k: ITT_KISI }) + "   ·   " + m("itt.puan", { n: sayiYaz(ittToplam(d, ligHafta())) }), z(28, "#d9d0b8", "800"), 0, 620);
       ic.add(F(sc, SX + GN - 150, y, 250, 78, m("itt.katil"), is(() => Ittifak.katil(d.id).then((r) => r || sc.toast(m("itt.dolu")))), "gold", { size: 30 }));
     });
     // diyarda henüz ittifak yok: savaşın nasıl işlediği üç adımda
@@ -339,13 +339,13 @@ function ittifakSayfa(sc, t, PW, PH) {
             };
           (ic.add(yer), sayfaIste(sc, ["itt_savas"], koy));
         }
-        ic.add(ittArma(sc, -PW / 2 + 190, RY + 4, v.d.c, 66));
-        ic.add(v.r ? ittArma(sc, PW / 2 - 190, RY + 4, v.r.c, 66) : wt(sc.add.image(PW / 2 - 190, RY + 4, "ikon_kalkan").setTint(9079434), 116));
+        ic.add(ittArma(sc, -PW / 2 + 196, RY + 4, v.d.c, 62));
+        ic.add(v.r ? ittArma(sc, PW / 2 - 270, RY + 4, v.r.c, 62) : wt(sc.add.image(PW / 2 - 270, RY + 4, "ikon_kalkan").setTint(9079434), 116));
         let kn = (st) => ({ ...st, stroke: "#0a0912", strokeThickness: 6 });
         yz(-PW / 2 + 280, RY - 34, ittAd(v.d), kn(z(38, "#9fd0ff", "900")), 0, 400);
-        yz(PW / 2 - 280, RY - 34, v.r ? ittAd(v.r) : m("itt.parali"), kn(z(38, "#ff9a8a", "900")), 1, 400);
+        yz(PW / 2 - 352, RY - 34, v.r ? ittAd(v.r) : m("itt.parali"), kn(z(38, "#ff9a8a", "900")), 1, 290);
         yz(-PW / 2 + 280, RY + 18, sayiYaz(v.biz), kn(z(50, "#ffe39a", "900")), 0);
-        yz(PW / 2 - 280, RY + 18, sayiYaz(v.onlar), kn(z(50, "#ffe39a", "900")), 1);
+        yz(PW / 2 - 352, RY + 18, sayiYaz(v.onlar), kn(z(50, "#ffe39a", "900")), 1);
         yz(0, RY - 30, m("itt.kalan", { t: sureYaz(ittKalanDk()) }), kn(z(27, "#d9d0b8", "800")), 0.5, 380);
         // güç dengesi: mavi biz, kırmızı rakip; ikisi tek çerçevede
         let dg = Cubuk(sc, 0, RY + 80, GN, 60, "mavi").ver(oran),
@@ -388,7 +388,7 @@ function ittifakSayfa(sc, t, PW, PH) {
         [["bekci", "itt.vorgath"], ["duello", "itt.duello"]].forEach(([k, ad], i) => {
           let y = LY + 12 + i * 98;
           satirZemin(CX - DW / 2, y, DW, 88);
-          yz(CX - DW / 2 + 24, y, m(ad), { ...z(27, "#e9e1cc", "800"), wordWrap: { width: 360 } }, 0);
+          yz(CX - DW / 2 + 44, y, m(ad), { ...z(25, "#e9e1cc", "800"), wordWrap: { width: 350 }, lineSpacing: -4 }, 0);
           ic.add(F(sc, CX + DW / 2 - 132, y, 230, 70, m("du.saldir"), () => (V("ui_tik"), sc.closeModal(), sc.etkinlikler(k)), "gold", { size: 28 }));
         });
         let oy = LY + 222;
