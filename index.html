@@ -1382,8 +1382,8 @@ class Bekci extends Phaser.Scene {
       this.ez(o, 118);
     });
     k.sira = [
-      { x: BK_KOK.x + BK_OMUZ[y].x * 1.12 + sag * 330, y: 470, s: 0.62 * hz, e: "Sine.easeInOut" },
-      { x: BK_KOK.x + BK_OMUZ[y].x * 1.12 + sag * 350, y: 440, s: 0.45 * hz, e: "Linear" },
+      { x: BK_KOK.x + BK_OMUZ[y].x * 1.12 + sag * 380, y: 590, s: 0.62 * hz, e: "Sine.easeInOut" },
+      { x: BK_KOK.x + BK_OMUZ[y].x * 1.12 + sag * 400, y: 555, s: 0.45 * hz, e: "Linear" },
       { x: p.x, y: p.y - 40, s: 0.18 * hz, e: "Cubic.easeIn", yer: p.y },
       { x: p.x, y: p.y - 40, s: 0.55, e: "Linear", yer: p.y },
       { ...BK_BOS[y], s: 0.65, e: "Sine.easeInOut" },
@@ -1536,8 +1536,9 @@ class Bekci extends Phaser.Scene {
     d = Phaser.Math.Clamp(d, Math.abs(l1 - l2) + 6, l1 + l2 - 3);
     let ba = Math.atan2(dy, dx),
       al = Math.acos(Phaser.Math.Clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)),
-      // dirsek hep dışa bükülür
-      a1 = ba + (y === "u" ? al : -al),
+      // dirsek dışa bükülür; el omzun üstüne kalkınca aşağı döner ki üst kol omuz zırhının yanından çıksın (yoksa dirsek havada duruyordu)
+      buk = (k.buk = (k.buk ?? 1) + ((dy < -40 ? -1 : 1) - (k.buk ?? 1)) * Math.min(1, (this.pozE ?? 0) * 9)),
+      a1 = ba + (y === "u" ? al : -al) * buk,
       ex = om.x + Math.cos(a1) * l1,
       ey = om.y + Math.sin(a1) * l1,
       a2 = Math.atan2(om.y + Math.sin(ba) * d - ey, om.x + Math.cos(ba) * d - ex),
@@ -1563,6 +1564,7 @@ class Bekci extends Phaser.Scene {
     g.setPosition(k.x, yer).setScale(1 - u * 0.4).setAlpha((1 - u) * (this.yuk > 5 && !k.yer ? 0 : 1) * (k.dus || k.y < 1300 ? 0 : 1));
   }
   poz(e) {
+    this.pozE = e;
     let he0 = this.secili ?? { x: 1200 },
       ort = this.kahr?.length ? this.kahr.reduce((a, h) => a + h.x, 0) / this.kahr.length : 1200;
     this.nefes = Math.sin(this.t * 1.7) * 6 + (this.sersemT > 0 ? 26 : 0);
