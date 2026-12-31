@@ -263,10 +263,12 @@ function UcanSayi(sc) {
 function bildirim(e, x, y, yazi, gen = 1000) {
   let c = e.add.container(x, y),
     t = e.add.text(0, 0, yazi, { ...z(30, "#f1e7cd", "800"), wordWrap: { width: gen, useAdvancedWrap: !0 }, align: "center" }).setOrigin(0.5).setShadow(0, 2, "#000", 4, !1, !0),
-    W = t.width + 130,
-    H = t.height + 70;
-  if (M("panel_kucuk")) {
-    c.add(us(e, W, H));
+    // şeridin iç yüksekliği yazı kadardır; ortası esner, iki ucu resimdeki gibi kalır
+    H = (t.height + 26) / 0.5,
+    W = t.width + (H * 230) / 115;
+  if (e.textures.exists("bildirim_serit")) {
+    let o = H / 115;
+    c.add(e.add.nineslice(0, 0, "bildirim_serit", void 0, Math.max(300, W / o), 115, 150, 150).setScale(o));
   } else {
     let g = e.add.graphics();
     (g.fillStyle(1840142, 0.92), g.fillRoundedRect(-W / 2, -H / 2, W, H, 16), c.add(g));

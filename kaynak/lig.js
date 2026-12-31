@@ -192,7 +192,7 @@ var Lig = (() => {
         let ss = sirala(d, (x) => x.e ?? 0),
           sn = ss.findIndex((x) => x.uid === ben),
           so = ss[sn].p > 0 ? ST_ODUL.find(([n]) => sn < n)?.[1] : 0;
-        if (so) ((P().diamonds = (P().diamonds ?? 0) + so), duyuruSira.push([ke.scene.getScene("Map"), { ikon: "rek_lig", ust: "st.sonUst", ad: "st.sonAd", d: "st.sonD", odul: [["ikon_yildiz", sn + 1 + ".", "#f4dc90"], ["ikon_elmas", "+" + so, "#9fd0ff"]] }]), duyuruSira.length === 1 && basarimGoster());
+        if (so) ((P().diamonds = (P().diamonds ?? 0) + so), duyuruSira.push([ke.scene.getScene("Map"), { ikon: "etk_i_san", ust: "st.sonUst", ad: "st.sonAd", d: "st.sonD", odul: [["ikon_yildiz", sn + 1 + ".", "#f4dc90"], ["ikon_elmas", "+" + so, "#9fd0ff"]] }]), duyuruSira.length === 1 && basarimGoster());
         ((s.haftaSon = { sira: hs, yon, kad: l.kad + yon }), (l.kad += yon));
       }
       ((P().diamonds = (P().diamonds ?? 0) + s.elmas), (P().treasure = (P().treasure ?? 0) + s.hazine), tas && tasEkle(tas));

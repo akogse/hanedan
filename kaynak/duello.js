@@ -248,7 +248,14 @@ class Duello extends Bekci {
         }
       },
       bizim = this.takim(h.taraf).filter((q) => q.sag);
-    if (id === "royalGuard") {
+    if (id.startsWith("usta_")) {
+      // usta vuruşu: en kalabalık yere iner; Aldric takımını korur, Thorgar sersemletir
+      let EF = "efx_usta_" + h.id,
+        [gc, rx, ek] = { aldric: [80, 270], sarya: [78, 290], velmora: [92, 250], thorgar: [70, 280, (q) => (q.sersem = 1.3)] }[h.id];
+      if (h.id === "aldric") this.kal[h.taraf] = Math.max(this.kal[h.taraf], 2);
+      this.sonra(250, () => this.fx.efx(EF, hd.x, hd.y, 760, { max: 2 }));
+      isaret(hd.x, hd.y, rx, 0.75, (o) => (this.sars(260, 0.01), vur(o, gc * g, ek)));
+    } else if (id === "royalGuard") {
       this.kal[h.taraf] = 3.5;
       for (let q of bizim) (this.fx.efx("efx_kraliyet_muhafizi", q.x, q.y, 330, { max: 8 }), this.fx.ring(q.x, q.y, 130, h.taraf ? 14172722 : 13081150, 500, 9));
     } else if (id === "shieldWall")

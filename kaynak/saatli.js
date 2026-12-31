@@ -2,9 +2,9 @@
 // Saatler oyuncunun kendi saatidir. Katılan hem kendi haftalık Şan puanını hem ittifakının savaş puanını artırır;
 // Şan sıralaması aynı ligdeki oyuncularla yapılır (ligdeki satırın "e" alanı, yeni okuma yok).
 var ST = {
-    ogle: { bas: 12, bit: 14, hak: 1, g: "bk_afis", odak: 0.62 },
-    aksam: { bas: 19, bit: 21, hak: 3, g: "du_afis" },
-    gece: { bas: 21, bit: 23, hak: 1, g: "perde_8", odak: 0.3 },
+    ogle: { bas: 12, bit: 14, hak: 1, g: "etk_ogle" },
+    aksam: { bas: 19, bit: 21, hak: 3, g: "etk_aksam" },
+    gece: { bas: 21, bit: 23, hak: 1, g: "etk_gece" },
   },
   // haftalık eşikler: sıralamada geride kalan da emeğinin karşılığını alır
   ST_ESIK = [[200, 20], [500, 30], [900, 50], [1400, 100]],
@@ -55,7 +55,7 @@ function stPuan(n) {
   j();
   Lig.puanYaz(bekciKayit().bugun ?? 0);
   let itt = Ittifak.puan(Math.round(n * 0.6));
-  for (let [p, el] of yeni) duyuruSira.push([ke.scene.getScene("Map"), { ikon: "rek_lig", ust: "st.esikUst", ad: "st.esikAd", d: "st.esikD", odul: [["ikon_yildiz", String(p), "#f4dc90"], ["ikon_elmas", "+" + el, "#9fd0ff"]] }]);
+  for (let [p, el] of yeni) duyuruSira.push([ke.scene.getScene("Map"), { ikon: "etk_i_san", ust: "st.esikUst", ad: "st.esikAd", d: "st.esikD", odul: [["etk_i_san", String(p), "#f4dc90"], ["ikon_elmas", "+" + el, "#9fd0ff"]] }]);
   stBildirimKur();
   return { n, itt };
 }
@@ -92,7 +92,7 @@ function stArenaSerit(sc, t, y) {
   let GN = Math.min(1500, T - 2 * Be - 120),
     n = stHazir();
   t.add(us(sc, GN, 130).setPosition(T / 2, y));
-  t.add([Yazi(sc, T / 2 - GN / 2 + 60, y, m("st.ad"), z(40, "#f4dc90", "900"), 400, 0), Yazi(sc, T / 2 - GN / 2 + 440, y, stOzet(), z(36, n ? "#a8e08a" : "#9fd0ff", "800"), GN - 440 - 380, 0)]);
+  t.add([wt(C(sc, T / 2 - GN / 2 + 86, y, "etk_i_" + (Object.keys(ST).find((id) => stDurum(id).oyna) ?? "kapali"), 1).setOrigin(0.5), 104), Yazi(sc, T / 2 - GN / 2 + 156, y, m("st.ad"), z(40, "#f4dc90", "900"), 340, 0), Yazi(sc, T / 2 - GN / 2 + 520, y, stOzet(), z(36, n ? "#a8e08a" : "#9fd0ff", "800"), GN - 520 - 380, 0)]);
   t.add(F(sc, T / 2 + GN / 2 - 190, y, 290, 86, m(n ? "st.katil" : "ana.gir"), () => (V("ui_tik"), sc.closeModal(), saatliAc(sc)), n ? "gold" : "blue", { size: 32 }));
 }
 function saatliAc(sc) {
@@ -119,31 +119,50 @@ function stSerit(sc, t, y) {
     SN = ST_ESIK[ST_ESIK.length - 1][0],
     GN = Math.min(1500, T - 2 * Be - 120),
     X0 = T / 2 - GN / 2,
-    CX = X0 + 330,
-    CG = GN - 330 - (Lig.acik() ? 420 : 90);
+    CX = X0 + 410,
+    CG = GN - 410 - (Lig.acik() ? 420 : 90);
   t.add(us(sc, GN, 176).setPosition(T / 2, y));
-  t.add([Yazi(sc, X0 + 50, y - 26, sayiYaz(k.p), z(46, "#ffe39a", "900"), 0, 0), Yazi(sc, X0 + 50, y + 26, m("st.hafta"), z(30, "#e9e1cc", "800"), 250, 0)]);
+  t.add([wt(C(sc, X0 + 92, y, "etk_i_san", 1).setOrigin(0.5), 112), Yazi(sc, X0 + 160, y - 26, sayiYaz(k.p), z(46, "#ffe39a", "900"), 0, 0), Yazi(sc, X0 + 160, y + 26, m("st.hafta"), z(30, "#e9e1cc", "800"), 200, 0)]);
   t.add([sc.add.rectangle(CX, y - 20, CG, 18, 1311753).setOrigin(0, 0.5).setStrokeStyle(3, 9072444), sc.add.rectangle(CX, y - 20, Math.max(2, CG * Math.min(1, k.p / SN)), 14, 14200904).setOrigin(0, 0.5)]);
   ST_ESIK.forEach(([p, el], i) => {
     let x = CX + (CG * p) / SN,
       al = k.esik > i;
-    t.add([wt(C(sc, x, y - 20, "ikon_elmas", 1).setOrigin(0.5), 48).setAlpha(al ? 0.45 : 1), Yazi(sc, x, y + 30, al ? m("st.alindi") : "+" + el, z(28, al ? "#a8e08a" : "#9fd0ff", "900"), 150)]);
+    t.add([wt(C(sc, x, y - 20, "ikon_elmas", 1).setOrigin(0.5), 48).setAlpha(al ? 0.45 : 1), al ? wt(C(sc, x, y + 30, "ikon_tamam", 1).setOrigin(0.5), 40) : Yazi(sc, x, y + 30, "+" + el, z(28, "#9fd0ff", "900"), 150)]);
   });
   Lig.acik() && t.add(F(sc, X0 + GN - 180, y, 280, 84, m("st.siralama"), () => (V("ui_tik"), stSiralama(sc)), "blue", { size: 32 }));
 }
 function stSiralama(sc) {
+  if (!sc.textures.exists("etk_kursu")) return void sayfaIste(sc, ["etk_kursu"], () => sc.sys.isActive() && stSiralama(sc));
   sc.openModal(() => {
-    let PW = 1180,
+    let PW = 1740,
       PH = 920,
       t = sc.add.container(T / 2, w / 2 + 20),
-      bek = Yazi(sc, 0, 0, m("lig.bekle"), z(36, "#d9d0b8", "800"));
-    t.add([pe(sc, 0, 0, PW, PH, m("st.siraBaslik")), sc.add.zone(0, 0, PW, PH).setInteractive(), bek]);
+      bek = Yazi(sc, 330, 0, m("lig.bekle"), z(36, "#d9d0b8", "800"));
+    t.add([pe(sc, 0, 0, PW, PH, m("st.siraBaslik")), sc.add.zone(0, 0, PW, PH).setInteractive()]);
+    // solda ilk üçün kürsüsü, sağda sıralama
+    let KX = -PW / 2 + 430,
+      KW = 700,
+      KY = 120;
+    (t.add(sc.add.image(KX, KY, "etk_kursu").setDisplaySize(KW, (KW * 599) / 1000)), t.add(bek));
     Lig.san().then(
       ({ l, ben }) => {
         if (!t.active) return;
         bek.destroy();
+        [[0, 0, -36, 74], [1, -252, 0, 56], [2, 252, 14, 56]].forEach(([i, dx, dy, r]) => {
+          let x = l[i];
+          if (!x || !(x.p > 0) || !he[x.h]) return;
+          let py = KY + dy - r - 12;
+          t.add(Ae(sc, KX + dx, py, r, "kahraman_" + x.h + "_portre", he[x.h].color));
+          if (M("brf_kahraman_yuva")) {
+            let f = sc.add.image(KX + dx, py, "brf_kahraman_yuva");
+            t.add(f.setScale((r * 2 + 8) / 0.743 / f.width));
+          }
+          t.add([Yazi(sc, KX + dx, py - r - 84, ligAd(x), z(32, x.uid === ben ? "#ffe39a" : "#e9e1cc", "900"), i ? 190 : 260), Yazi(sc, KX + dx, py - r - 46, sayiYaz(x.p), z(34, "#f4dc90", "900"))]);
+        });
         let b = l.findIndex((x) => x.uid === ben),
-          gor = l.slice(0, 7);
+          gor = l.slice(0, 7),
+          SX = -10,
+          LW = PW / 2 - 80 - SX;
         if (b >= 7) gor = [...l.slice(0, 6), l[b]];
         gor.forEach((x, i) => {
           let s = l.indexOf(x) + 1,
@@ -151,13 +170,13 @@ function stSiralama(sc) {
             o = ST_ODUL.find(([n]) => s <= n)?.[1],
             sen = x.uid === ben,
             g = sc.add.graphics();
-          (g.fillStyle(sen ? 13081150 : 1582648, sen ? 0.3 : 0.55), g.fillRoundedRect(-PW / 2 + 80, y - 34, PW - 160, 68, 14), t.add(g));
-          t.add(s <= 3 && M("madalya_" + s) ? wt(sc.add.image(-PW / 2 + 130, y, "madalya_" + s), 62) : Yazi(sc, -PW / 2 + 130, y, String(s), z(34, "#cfc6ae", "900")));
-          he[x.h] && t.add(Ae(sc, -PW / 2 + 206, y, 27, "kahraman_" + x.h + "_portre", he[x.h].color));
-          t.add([Yazi(sc, -PW / 2 + 256, y, ligAd(x) + (sen ? "  ·  " + m("lig.sen") : ""), z(34, sen ? "#ffe39a" : "#e9e1cc", "800"), 440, 0), Yazi(sc, 200, y, sayiYaz(x.p), z(36, "#f4dc90", "900"))]);
-          o && x.p > 0 && t.add([wt(C(sc, 340, y, "ikon_elmas", 1).setOrigin(0.5), 48), Yazi(sc, 376, y, "+" + o, z(32, "#9fd0ff", "900"), 0, 0)]);
+          (g.fillStyle(sen ? 13081150 : 1582648, sen ? 0.3 : 0.55), g.fillRoundedRect(SX, y - 34, LW, 68, 14), t.add(g));
+          t.add(s <= 3 && M("madalya_" + s) ? wt(sc.add.image(SX + 46, y, "madalya_" + s), 60) : Yazi(sc, SX + 46, y, String(s), z(34, "#cfc6ae", "900")));
+          he[x.h] && t.add(Ae(sc, SX + 114, y, 26, "kahraman_" + x.h + "_portre", he[x.h].color));
+          t.add([Yazi(sc, SX + 160, y, ligAd(x) + (sen ? "  ·  " + m("lig.sen") : ""), z(33, sen ? "#ffe39a" : "#e9e1cc", "800"), 330, 0), Yazi(sc, SX + 590, y, sayiYaz(x.p), z(36, "#f4dc90", "900"), 0, 1)]);
+          o && x.p > 0 && t.add([wt(C(sc, SX + 650, y, "ikon_elmas", 1).setOrigin(0.5), 46), Yazi(sc, SX + 680, y, "+" + o, z(32, "#9fd0ff", "900"), 0, 0)]);
         });
-        t.add(Yazi(sc, 0, PH / 2 - 112, m("st.siraAlt"), z(30, "#d9d0b8", "800"), PW - 200));
+        t.add(Yazi(sc, SX + LW / 2, PH / 2 - 112, m("st.siraAlt"), z(30, "#d9d0b8", "800"), LW));
       },
       () => t.active && bek.setText(m("lig.yok")),
     );
