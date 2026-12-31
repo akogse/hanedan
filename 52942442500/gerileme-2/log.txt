@@ -1,0 +1,2 @@
+parca 2 10 32
+gerileme: 0 bulgu / 32 kontrol
