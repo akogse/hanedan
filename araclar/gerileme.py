@@ -635,7 +635,7 @@ var('dalga_dugme_anlam', 'N153-c: dalga sürerken düğme hâlâ "Dalgayı başl
 var('can_bari_okunur', 'N153-d: düşman can çubuğu telefonda okunmuyor (8 px)', r'dusman: 12, elit: 12', r'130 : 90')
 var('harita_kesik_dugum', 'N153-e: harita kenarında kesik bölüm düğümü', r'dugumKesmesiz\(sc, odak\)', r'this\.dugumKesmesiz\(Phaser\.Math\.Clamp')
 var('cag_plakali', 'N153-f: "3. ÇAĞ" yazısı plakasız havada', r'Plaka\(this, 0, 96, "agac_ad_plakasi", G\(m\("era\.3"\)\)')
-var('siradaki_belirgin', 'N153-g: sıradaki bölüm belirgin değil / geçilen yol noktaları baskın', r'rs\) this\.tweens\.add\(\{ targets: y, scale: y\.scale \* 1\.07', r'gecti: \[\[0, 0\.3, 1\.5, 2\.5, 6\.5\]')
+var('siradaki_belirgin', 'N153-g: sıradaki bölüm belirgin değil / geçilen yol noktaları baskın', r'rs\) this\.tweens\.add\(\{ targets: y, scale: y\.scale \* 1\.07', r'tur === "acik" \? 21 : 15', r'tur === "gecti" \? im\.setAlpha\(0\.8\)')
 var('zafer_duzen', 'N153-h..l: zafer ekranı (başlık ortalı, etiketsiz sayı, iki bilgi ayrı öğe, puan tek satır, seviye hizası)', r'CX = -240', r'sayi = sy && "\+" \+ sy', r'ogeler\.push\(\[ipIk', r'HX - 38, BY - 51')
 
 def _ilk_kez(ad):
