@@ -41,4 +41,4 @@ Bu bölüm yukarıdaki plandan sonradır, çelişirse bu geçerlidir.
 - Dört karar (14 kırk asker, 20 boş taş, 24 asa, 28 örs) ve 32'de üç son. Süresi yok, savaşı bekletmez, iki yolun ödülü aynı (50 elmas). Karar kitabı, kamp sohbetini ve "Yıllar Sonra" sayfasını değiştirir; düşmanı ve savaş gücünü değiştirmez.
 - İlk açılış: dört tabloluk film, sonra logo videosu. GEÇ doğrudan ilk savaşa götürür. Oyunun kalanı film sürerken yüklenir.
 - Kamp Ateşi: krallık sayfasında kart. Oturan kahraman resimleri (hk_oturan_*) gelince ayakta duranların yerini alır.
-- Beklenen resimler: hk_karar_1..4, hk_son_0..2, hk_kader_<kimlik>_1..4, hk_oturan_<kahraman>. İlk üçünü kod adıyla kendisi bulur; hk_oturan için kampAc değişecek (yer ve ölçü resme göre).
+- Karar, son ve oturan kahraman resimleri bağlandı (31 Aralık gece). Beklenen: hk_kader_<kimlik>_1..4 (Hikaye_3); kod adıyla kendisi bulur, yalnız zt kaydı eklenir.

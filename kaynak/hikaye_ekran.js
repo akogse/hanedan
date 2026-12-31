@@ -188,11 +188,12 @@ function hikayeSayfaBilgi(id, yenile) {
   return { resim: "hk_hatira_" + h, acik: n > 0, ust: m("hik.hatiraUst", { h: m(he[h].nameKey) }), bas: n ? q.bas : "? ? ?", metin: [...q.parca, ek].filter(Boolean).join("\n\n") };
 }
 // KAMP ATEŞİ: kahramanlar ateşin başında; sohbetler geçilen bölümlere ve saflardaki kahramanlara göre açılır
-var KAMP_YER = { aldric: [0.165, 0.6, 0.34], sarya: [0.365, 0.52, 0.31], velmora: [0.75, 0.55, 0.32], thorgar: [0.915, 0.66, 0.29] };
+// [x, ayak y, boy]: resmin (1536x1024) kesri; herkes kendi oturağında
+var KAMP_YER = { sarya: [0.3984, 0.4082, 0.2559], velmora: [0.7031, 0.5605, 0.2715], aldric: [0.151, 0.5781, 0.3438], thorgar: [0.9063, 0.5879, 0.3105] };
 function kampAc(sc) {
   let l = Hikaye.kamp(P(), hikSaf(), Ue()),
-    kim = hikSaf().filter((h) => zt["kh_tam_" + h]),
-    G = ["hk_kamp", ...kim.map((h) => "kh_tam_" + h)];
+    kim = hikSaf().filter((h) => zt["hk_oturan_" + h]),
+    G = ["hk_kamp", ...kim.map((h) => "hk_oturan_" + h)];
   if (G.some((k) => !sc.textures.exists(k))) return void sayfaIste(sc, G, () => kampAc(sc));
   let yeni = hikYeni("kamp").map((x) => +x.slice(1)),
     no = Math.max(0, yeni.length ? l.findIndex((q) => yeni.includes(q.n)) : l.length - 1);
@@ -200,36 +201,33 @@ function kampAc(sc) {
   sc.openModal(() => {
     let t = sc.add.container(0, 0),
       im = sc.add.image(T / 2, w / 2, "hk_kamp"),
-      s0 = Math.max((at + 8) / im.width, (w + 8) / im.height),
+      s0 = (at + 8) / im.width, // hep tam en: dar ekranda kimse kenardan taşmaz, altta resmin karanlığı sürer
       EN = im.width * s0,
       BOY = im.height * s0,
-      ust = -(BOY - w) * 0.62,
+      ust = -Math.max(0, BOY - w) * 0.36,
       xy = (a, b) => [T / 2 + (a - 0.5) * EN, ust + b * BOY],
       kuk = {},
       satir = 0,
       yazi = sc.add.container(0, 0);
     ((t.tamEkran = !0), (t.ustGizle = !0));
-    im.setScale(s0).setY(ust + BOY / 2).setInteractive();
-    t.add(im);
+    let zemin = sc.add.rectangle(T / 2, w / 2, at + 20, w + 20, 0x04060d, 1).setInteractive();
+    im.setScale(s0).setY(ust + BOY / 2);
+    t.add([zemin, im]);
     for (let h of [...kim].sort((a, b) => KAMP_YER[a][1] - KAMP_YER[b][1])) {
       let [a, b, oran] = KAMP_YER[h],
-        [x0, y] = xy(a, b),
-        // dar ekranda (iPad) resmin yanı kırpılır: kahraman ekranda kalır
-        x = Phaser.Math.Clamp(x0, -Ke + oran * BOY * 0.3, T + Ke - oran * BOY * 0.3),
-        c = sc.add.container(x, y),
-        g = sc.add.image(0, 0, "golge_yumusak").setDisplaySize(oran * BOY * 0.6, oran * BOY * 0.13).setAlpha(0.75),
-        r = sc.add.image(0, 0, "kh_tam_" + h).setOrigin(0.5, 1);
-      (r.setScale((oran * BOY) / r.height), c.add([g, r]), t.add(c), (kuk[h] = r));
+        [x, y] = xy(a, b),
+        r = sc.add.image(x, y, "hk_oturan_" + h).setOrigin(0.5, 1);
+      (r.setScale((oran * BOY) / r.height), t.add(r), (kuk[h] = r));
       sc.tweens.add({ targets: r, scaleY: r.scaleY * 1.008, duration: 1900 + a * 900, yoyo: !0, repeat: -1, ease: "Sine.InOut" });
     }
     let gl = sc.add.graphics();
-    (gl.fillGradientStyle(0x04060d, 0x04060d, 0x04060d, 0x04060d, 0, 0, 0.95, 0.95), gl.fillRect(-Ke, w * 0.6, at, w * 0.4 + 2), t.add(gl), t.add(yazi));
+    (gl.fillGradientStyle(0x04060d, 0x04060d, 0x04060d, 0x04060d, 0, 0, 0.95, 0.95), gl.fillRect(-Ke, w * 0.58, at, w * 0.42 + 2), t.add(gl), t.add(yazi));
     t.add(anaYazi(sc, T / 2, 80, m("hik.kamp"), 60, "#f4dc90"));
     let ciz = () => {
       yazi.removeAll(!0);
       let q = l[no],
         [k, soz] = q.soz[satir];
-      for (let h in kuk) kuk[h].setTint(h === k ? 0xffffff : 0x8d8494);
+      for (let h in kuk) kuk[h].setTint(h === k ? 0xffffff : 0xa79fb0);
       yazi.add(anaYazi(sc, T / 2, w - 236, m(he[k].nameKey), 44, "#f4dc90"));
       let tx = Yazi(sc, T / 2, w - 196, hikMetin(soz), { fontFamily: D, fontStyle: "700", fontSize: "42px", color: "#f3e8cc", align: "center", lineSpacing: 6, wordWrap: { width: Math.min(1300, T - 2 * Be - 420), useAdvancedWrap: !0 } })
         .setOrigin(0.5, 0)
@@ -248,7 +246,7 @@ function kampAc(sc) {
       ileri = yd(sc, T - Be - 90, w - 120, 56, "›", () => git(1));
     t.add([geri, ileri]);
     // dokununca konuşma ilerler; bitince sıradaki sohbete geçer, son sohbette durur
-    im.on("pointerup", () => (satir < l[no].soz.length - 1 ? (satir++, ciz()) : git(1)));
+    zemin.on("pointerup", () => (satir < l[no].soz.length - 1 ? (satir++, ciz()) : git(1)));
     t.add(ds(sc, T - Be - 70, 76, () => (sc.closeModal(), krallikAc(sc))));
     ciz();
     return [t];
