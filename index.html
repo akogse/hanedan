@@ -22266,17 +22266,13 @@ function basarimGoster() {
     e = ["Hud", "Map", "Intro"].map((x) => g?.scene.getScene(x)).find((x) => x?.sys.isActive());
     if (!e) return void duyuruSira.shift();
   }
-  // açık pencere (yeni kule, emanet, ödül) varken bekler
-  if (e.sys.settings.key === "Hud" && e.pencereSay > 0) return void e.time.delayedCall(400, basarimGoster);
-  // savaşta öteki üst kartlarla aynı sıraya girer
-  if (e.sys.settings.key === "Hud" && !e.sonucEkrani && !e.duyuruIc) return void e.duyuru(() => ((e.duyuruIc = !0), basarimGoster(), (e.duyuruIc = !1)), 4900);
+  // savaşta ve sonuç ekranında gösterilmez: kart üst çubuğu ve kule yerlerini örtüyordu. Ödülü hemen verilir, kart haritaya dönünce çıkar (duyuruSurdur)
+  if (e.sys.settings.key === "Hud") return;
   let W = 900,
     H = 260,
-    sonuc = e.sys.settings.key === "Hud" && e.sonucEkrani,
-    SK = sonuc ? Phaser.Math.Clamp((O / 2 - 215) / W, 0.55, 1) : 1,
-    X0 = sonuc ? (W * SK) / 2 + 8 : // N171: sonuç ekranında sol üst boşlukta (sağdaki Savaş Raporu başlığını örtmesin)
-       e.sys.settings.key === "Hud" ? O / 2 : T / 2,
-    HY = sonuc ? (H * SK) / 2 + 6 : e.modalOpen ? H / 2 + 14 : 200,
+    SK = 1,
+    X0 = T / 2,
+    HY = e.modalOpen ? H / 2 + 14 : 200,
     c = (duyuruKart = e.add.container(X0, -H).setDepth(9500).setScale(SK)),
     g = e.add.graphics();
   if (M("panel_kucuk")) (g.destroy(), c.add(us(e, W, H)));
@@ -22306,7 +22302,6 @@ function basarimGoster() {
     (sp.setDisplaySize(W - 20, H - 16).setBlendMode(Phaser.BlendModes.ADD), c.add(sp), sp.once("animationcomplete", () => sp.destroy()));
   }));
   (V("yildiz", { volume: 0.9, anahtar: "yildiz_3" }), e.time.delayedCall(260, () => V("odul_ucus", { volume: 0.7 })));
-  // sonuç ekranında panelin tacını örtmesin: ekranın en üstüne iner
   (e.tweens.add({ targets: c, y: HY, duration: 520, ease: "Back.Out" }),
     e.tweens.add({ targets: ik, scale: s0, delay: 300, duration: 420, ease: "Back.Out" }),
     e.tweens.add({

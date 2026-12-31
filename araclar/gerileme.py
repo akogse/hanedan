@@ -91,7 +91,7 @@ yok('doku_birakma_sure', 'Doku sabit süreyle (260 ms) bırakılıyordu', r'sayf
 var('doku_sekme_koru', 'Mağazada sekme değişince kayıp görsel kutusu', r'agirAcik\.filter\(\(k\) => !yeni\.includes\(k\)\)', yer=r'closeModal\(\) \{')
 var('pencere_tek_hareket', 'N100: pencereler açılırken titriyordu', r'this\._aciliyor = !0', r'this\.acilisTw\?\.remove\(\)', yer=r'pencereAc\(\) \{')
 var('pencere_sigdir_kilidi', 'N100: açılış sürerken yeniden sığdırma pencereyi oynatıyordu', r'if \(this\._aciliyor\) return;', yer=r'pencereSigdir\(\) \{')
-var('bildirim_pencere_bekler', 'Başarım şeridi açık pencerenin / ZAFER tacının üstüne iniyordu', r'e\.pencereSay > 0\) return void')
+var('bildirim_pencere_bekler', 'Başarım şeridi açık pencerenin / ZAFER tacının üstüne iniyordu', r'settings\.key === "Hud"\) return;')
 var('geri_ust_katman', 'N102: Android geri tuşu üstteki katmanı kapatmıyordu', r'USTKAT\.pop\(\)', yer=r'function geriTusu\(')
 var('geri_tusu_bagli', 'Android geri tuşu dinlenmiyor', r'addListener\?\.\("backButton", geriTusu\)')
 var('rehber_tek_sira', 'N79: iki rehber anlatımı üst üste açılıyordu', r'this\.modal\.length \|\| this\.rehberAcik\) return void')
