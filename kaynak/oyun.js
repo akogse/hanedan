@@ -12960,7 +12960,7 @@ function bolumSayfalari(e, t) {
 // geçiş görseller tamamlanmadan yapılmaz (eksik görsel ya da yedek çizim olmaz); yedek çizimler set bittikten sonra üretilir.
 var ACILIS_SETI = ["ana_sahne", "ana_on", "ana_sis", "logo_seffaf", "acilis_logo", "ana_kuzgun", "ana_kurdele", "menu_ad_plakasi", "ikon_bilgi", "ikon_dil", "dugme_ana", "dg_ana", "dg_ikincil", "dg_tehlike", "dg_pasif", "dg_k_ana", "dg_k_ikincil", "dg_k_tehlike", "dg_k_pasif", "cam_dg_ana", "cam_dg_ikincil", "cam_dg_tehlike", "cam_dg_pasif", "cam_dg_k_ana", "cam_dg_k_ikincil", "cam_dg_k_tehlike", "cam_dg_k_pasif", "cam_dugme_ana", "kivilcim"];
 // N46-2: DEVAM yalnız haritanın kendi setini bekler; gerisi haritadayken arkada iner (pencere/savaş açılırsa o zaman beklenir)
-var HARITA_SETI = /^(golge_yumusak$|portre_(mavi|kirmizi)$|rek_|ana_|logo|acilis|harita_(cag\d|zemin_|bayragi)|dunya|ikon|rozet|stage_|donus|takviye|baslik|hud_kaynak|ui_|z_|duman|guc_|haberci|yuk_muhur|bildirim_muhru$|agac_ad_plakasi$|panel_golge|panel_kucuk|dugme_(kapat|yuvarlak|ikincil|tehlike)|sus_|brf_|asker$|dugum_|yol_iz|sv_el$|parcacik|kivilcim|kahraman_[A-Za-z]+_portre$|kahraman_(aldric|sarya|velmora|thorgar)$|dusman_(goblin|hayalet|haydut_zirhli|iskelet|kuzgun)$|boss_(kemik_krali|seridi)$)/;
+var HARITA_SETI = /^(golge_yumusak$|^ogretici_iz$|portre_(mavi|kirmizi)$|rek_|ana_|logo|acilis|harita_(cag\d|zemin_|bayragi)|dunya|ikon|rozet|stage_|donus|takviye|baslik|hud_kaynak|ui_|z_|duman|guc_|haberci|yuk_muhur|bildirim_muhru$|agac_ad_plakasi$|panel_golge|panel_kucuk|dugme_(kapat|yuvarlak|ikincil|tehlike)|sus_|brf_|asker$|dugum_|yol_iz|sv_el$|parcacik|kivilcim|kahraman_[A-Za-z]+_portre$|kahraman_(aldric|sarya|velmora|thorgar)$|dusman_(goblin|hayalet|haydut_zirhli|iskelet|kuzgun)$|boss_(kemik_krali|seridi)$)/;
 var ARKA = { hazir: !1, oran: 0, bekleyen: [], harita: !1, haritaBekleyen: [] };
 function haritaBekle(cb) {
   ARKA.hazir || ARKA.harita ? cb() : ARKA.haritaBekleyen.push(cb);
@@ -18592,21 +18592,11 @@ function xa(e, t, s, a = 1) {
   }
   return f;
 }
-// harita yolunun noktaları bir kez dokuya basılır: her karede 170 noktanın daireleri yeniden hesaplanıyordu (haritadaki ısınmanın bir payı)
-var YOL_NOKTA = {
-  gecti: [[0, 0.3, 1.5, 2.5, 6.5], [5913896, 0.8, 0, 0, 6.5], [10854492, 0.75, 0, 0, 5]],
-  acik: [[0, 0.4, 2, 3.5, 10], [5913896, 1, 0, 0, 10], [9071402, 1, 0, 0, 8]],
-  kilit: [[0, 0.35, 1.5, 2.5, 7.5], [3815994, 0.85, 0, 0, 7], [6052956, 0.6, -1, -1.5, 3]],
-};
-function yolNokta(sc, tur) {
-  let k = "yol_nokta_" + tur;
-  if (!sc.textures.exists(k)) {
-    let d = sc.textures.createCanvas(k, 64, 64),
-      c = d.context;
-    for (let [r, a, x, y, R] of YOL_NOKTA[tur]) ((c.fillStyle = `rgba(${r >> 16},${(r >> 8) & 255},${r & 255},${a})`), c.beginPath(), c.arc(32 + x * 2, 32 + y * 2, R * 2, 0, Math.PI * 2), c.fill());
-    d.refresh();
-  }
-  return k;
+// harita yolunun boncukları: altın boncuk resmi; geçilen yol soluk, kapalı yol taş rengi
+function yolBoncuk(sc, tur, q) {
+  let im = sc.add.image(q.x, q.y, "ogretici_iz");
+  im.setDisplaySize(tur === "acik" ? 21 : 15, tur === "acik" ? 21 : 15);
+  return tur === "gecti" ? im.setAlpha(0.8) : tur === "kilit" ? im.setTint(0x8a8f9c).setAlpha(0.75) : im;
 }
 class _s extends Phaser.Scene {
   modal = [];
@@ -19482,7 +19472,7 @@ class _s extends Phaser.Scene {
     if (sira.length < 2) return;
     let ilk = Math.min(...sira.map(([, n]) => W.getIndex(n))),
       akis = [],
-      nokta = (tur, q) => W.addAt(this.add.image(q.x, q.y, yolNokta(this, tur)).setScale(0.5), ilk);
+      nokta = (tur, q) => W.addAt(yolBoncuk(this, tur, q), ilk);
     for (let k = 0; k < sira.length - 1; k++) {
       let [aId, A] = sira[k],
         [bId, B] = sira[k + 1],
@@ -19842,9 +19832,9 @@ class _s extends Phaser.Scene {
     let r = this.nodes.get(t);
     (r.setScale(0), (e.mapSeen = t), j());
     let n = xa(i.mapPos, a.mapPos, t - 2),
-      o = this.add.graphics();
-    this.world.add(o);
-    let l = 2;
+      // boncuklar bölüm rozetlerinin ve yıldız levhalarının altında kalır
+      alt = Math.min(...[...this.nodes.values()].map((q) => this.world.getIndex(q)).filter((q) => q >= 0)),
+      l = 2;
     this.time.delayedCall(500, () => {
       (this.focusOn(a.mapPos.x, !0),
         this.time.addEvent({
@@ -19852,7 +19842,7 @@ class _s extends Phaser.Scene {
           repeat: Math.max(0, n.length - 4),
           callback: () => {
             if (l % 2 === 0 && l < n.length - 2) {
-              (o.fillStyle(0, 0.35), o.fillCircle(n[l].x + 1, n[l].y + 2, 7), o.fillStyle(14200904, 1), o.fillCircle(n[l].x, n[l].y, 6), o.fillStyle(16771530, 0.9), o.fillCircle(n[l].x - 1.5, n[l].y - 1.5, 2.5));
+              this.world.addAt(yolBoncuk(this, "gecti", n[l]), alt);
               let pk = this.add.image(n[l].x, n[l].y, "parcacik").setTint(16766080).setBlendMode(Phaser.BlendModes.ADD).setScale(2.2).setAlpha(0.9);
               (this.world.add(pk), this.tweens.add({ targets: pk, scale: 0.4, alpha: 0, duration: 500, onComplete: () => pk.destroy() }));
             }

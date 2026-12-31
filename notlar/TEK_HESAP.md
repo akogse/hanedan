@@ -219,3 +219,5 @@
 - 31 Ara gece: hikâye 2 oyunda (açılış filmi, kader filmi, kitapta Kaderin/Yol Arkadaşları, 4 karar + 3 son, Kamp Ateşi). Görüntü araçları /tmp/h/hk_film.py, hk_kitap.py, hk_karar.py. gerileme-3 buluta 240 dk sığmıyordu, süre 350 oldu.
 
 - 31 Ara 23:12: Hikaye_2 ve 3 resimleri oyunda (c059a189d). Hızlı 9 parça + sec (t_g1, t_doku_birakma, t_acilis) temiz. gerileme-3 harita ölçümü sürüyor. Kullanıcıya "derle" dendi.
+
+- 31 Ara 23:55: TÜM OYUN kod çizimi taraması (33 ekran + 6 savaş): kalan tek nesne harita yolu noktalarıydı, ogretici_iz boncuğuna çevrildi. Kalan görsel isteği: Kitap_1..3 paketleri (31 vaka_* yeniden + magaza_one_cikan). Gelince: aynı adla assets/vaka_*.webp, sayfada tam ekran aç (tabloAc), mağaza görseli 1024x500. Ordu kartındaki vaka_05 de böyle düzelir.
