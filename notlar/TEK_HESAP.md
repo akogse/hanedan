@@ -221,3 +221,5 @@
 - 31 Ara 23:12: Hikaye_2 ve 3 resimleri oyunda (c059a189d). Hızlı 9 parça + sec (t_g1, t_doku_birakma, t_acilis) temiz. gerileme-3 harita ölçümü sürüyor. Kullanıcıya "derle" dendi.
 
 - 31 Ara 23:55: TÜM OYUN kod çizimi taraması (33 ekran + 6 savaş): kalan tek nesne harita yolu noktalarıydı, ogretici_iz boncuğuna çevrildi. Kalan görsel isteği: Kitap_1..3 paketleri (31 vaka_* yeniden + magaza_one_cikan). Gelince: aynı adla assets/vaka_*.webp, sayfada tam ekran aç (tabloAc), mağaza görseli 1024x500. Ordu kartındaki vaka_05 de böyle düzelir.
+
+- 1 Oca 00:35: 33 savaşın hepsi + bütün menüler + açılış/kimlik/lig/ittifak/düello/Vorgath tarandı. Bulunan ve düzeltilen: harita yol noktaları, kimlik adım noktaları (ogretici_iz), kule menüsü menzil ışığı kare izi (z_isik ADD; test isik_karisim). Resim eksiği yalnız Kitap_1..3 (32). Aday: 11, 23, 32 haritalarında yol koyu, okunurluğa bakılacak.
