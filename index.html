@@ -13249,13 +13249,14 @@ function cumleMi(v) {
   };
   // tuvalin içeriği hemen gerekiyorsa (piksel ölçümü, kopya)
   T0.cizSimdi = function () {
-    let r = this.renderer;
+    let r = this.renderer,
+      gir = this.input; // yeniden çizim ölçüyü değiştirmez: elle genişletilmiş dokunma alanı eski boyuna dönmesin
     if (!this.canvas || !this.scene || !this.frame?.source) return this;
-    this.renderer = null;
+    ((this.renderer = null), (this.input = null));
     try {
       cizim.call(this);
     } finally {
-      this.renderer = r;
+      ((this.renderer = r), (this.input = gir));
     }
     return this;
   };

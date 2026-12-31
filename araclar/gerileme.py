@@ -1243,6 +1243,7 @@ var('t3_ayarlar_duzen', 'Ayarlar düğme süsleri birbirine ve pencereye biniyor
 var('t3_etkinlik_dugme', '"Başla/Oyna" düğmeleri kart çerçevesine biniyordu', r'KH / 2 - 124, 320, 84, o\.dugme')
 var('t3_canta_muhur', 'Çantada "yeni" mührü boş kırmızı daireydi', r'bildirimMuhru\(this, S / 2 - 16, -S / 2 \+ 16, 17, "!"\)')
 var('kule_menu_tek_bekler', 'Kuleye dokununca menü kendini sonsuz açıp donduruyordu', r'gerek\.length && !beklendi', r'openTowerMenu\(e, t, !0\)')
+var('yazi_dokunma_alani', 'Yazı ekrana çıkarken genişletilmiş dokunma alanı küçülüyor, ilk dokunuş boşa gidiyordu', r'\(this\.renderer = null\), \(this\.input = null\)')
 var('yazi_bir_kez', 'Yazı her ayarda yeniden çizilip dokunuşta donduruyordu', r'if \(ctx\._yalnizOlcu\) return', r'function glifCiz', r'willReadFrequently: !0')
 yok('gri_kopyasiz', 'Kilitli simge grisi her karede ekranı kopyalatıyordu', r'preFX\.addColorMatrix')
 var('t4_bos_halka', 'Yetenek sekmesi ne işe yaradığı anlaşılmayan boş halkalarla doluydu', r'"yetenek_kart_" \+ d', r'yetenek_tas_dolu', dosya='kaynak/pencereler.js')

@@ -253,6 +253,7 @@ Kural -> kontrol eşlemesi: `notlar/inceleme/testsiz_kurallar.md`.
 | `t3_etkinlik_dugme` | "Başla/Oyna" düğmeleri kart çerçevesine biniyordu | kaynak/dosya üzerinde statik |
 | `t3_canta_muhur` | Çantada "yeni" mührü boş kırmızı daireydi | kaynak/dosya üzerinde statik |
 | `kule_menu_tek_bekler` | Kuleye dokununca menü kendini sonsuz açıp donduruyordu | kaynak/dosya üzerinde statik |
+| `yazi_dokunma_alani` | Yazı ekrana çıkarken genişletilmiş dokunma alanı küçülüyor, ilk dokunuş boşa gidiyordu | kaynak/dosya üzerinde statik |
 | `yazi_bir_kez` | Yazı her ayarda yeniden çizilip dokunuşta donduruyordu | kaynak/dosya üzerinde statik |
 | `gri_kopyasiz` | Kilitli simge grisi her karede ekranı kopyalatıyordu | kaynak/dosya üzerinde statik |
 | `t4_bos_halka` | Yetenek sekmesi ne işe yaradığı anlaşılmayan boş halkalarla doluydu | kaynak/dosya üzerinde statik |
