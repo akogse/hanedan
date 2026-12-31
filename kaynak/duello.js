@@ -321,7 +321,7 @@ class Duello extends Bekci {
     this.itt = Ittifak.puan(galip ? 30 : 10);
     for (let h of this.takim(galip ? 0 : 1)) if (h.sag && Q(h.sanat + "_yetenek")) h.oyna(h.sanat + "_yetenek", 1);
     V(galip ? "zafer" : "boss_uyari", { volume: 0.8 });
-    this.sonra(1300, () => this.events.emit("sonuc", { galip, dk, od, kupa: kay.kupa, rakip: r }));
+    this.sonra(this.atla ? 250 : 1300, () => this.events.emit("sonuc", { galip, dk, od, kupa: kay.kupa, rakip: r }));
   }
 }
 

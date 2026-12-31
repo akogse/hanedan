@@ -788,7 +788,7 @@ class Bekci extends Phaser.Scene {
     Lig.puanYaz(kay.bugun);
     this.itt = Ittifak.puan(ittBekciPuan(this.yikim + oran));
     this.kukre(1.1);
-    this.sonra(1100, () => this.events.emit("sonuc", { yikim: this.yikim, oran, sn, od, tas, rekor, puan, bugun: kay.bugun }));
+    this.sonra(this.atla ? 250 : 1100, () => this.events.emit("sonuc", { yikim: this.yikim, oran, sn, od, tas, rekor, puan, bugun: kay.bugun }));
   }
 }
 
