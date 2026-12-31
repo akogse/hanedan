@@ -1,0 +1,3 @@
+parca 1 10 32
+KIRMIZI t_acilis: Oyun açılmıyor -> Page.wait_for_function: Timeout 90000ms exceeded. | 
+gerileme: 1 bulgu / 32 kontrol

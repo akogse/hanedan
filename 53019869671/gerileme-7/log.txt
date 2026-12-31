@@ -1,0 +1,3 @@
+parca 7 10 32
+KIRMIZI t_geri_tusu: Android geri tuşu pencereyi kapatmıyor -> geri tuşu açık pencereyi kapatmadı
+gerileme: 1 bulgu / 33 kontrol

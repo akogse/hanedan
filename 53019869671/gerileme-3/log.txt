@@ -1,0 +1,75 @@
+parca 3 10 32
+Traceback (most recent call last):
+  File "/home/runner/work/hanedan/hanedan/araclar/harita_kapisi.py", line 687, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/work/hanedan/hanedan/araclar/harita_kapisi.py", line 679, in main
+    S = olc(olculecek, ekranlar, boz, kare_dizin) if olculecek else {}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/hanedan/hanedan/araclar/harita_kapisi.py", line 597, in olc
+    tipler = tuple(t_.split(',')) if t_ else kule_sec(br, url, haritalar[0])
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/hanedan/hanedan/araclar/harita_kapisi.py", line 562, in kule_sec
+    ctx, pg, _ = ac(br, 1194, 834, url)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/hanedan/hanedan/araclar/harita_kapisi.py", line 556, in ac
+    pg.wait_for_function("window.__game.textures.exists('kule_zemin')&&!window.__game.scene.isActive('Arka')", timeout=200000)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 21502, in wait_for_function
+    self._sync(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py", line 1611, in wait_for_function
+    return await self._main_frame.wait_for_function(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py", line 1197, in wait_for_function
+    result = await self._channel.waitForFunction(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 410, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
+    raise e from None
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 200000ms exceeded.
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h01d: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h01t: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h02t: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h03t: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h04t: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h05t: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h06t: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h07t: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h08t: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h02d: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h03d: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h05d: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h06d: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h07d: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h09t: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h10t: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h11t: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h14t: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h15t: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h16t: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h09d: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h10d: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h11d: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h12d: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h15d: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h16d: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h99t: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU kizilay_tam: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h04d: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h08d: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h12t: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h13t: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h13d: kapi kaydi yok (olculmedi)
+KIRMIZI harita_kapisi: N376: bagli harita OYUNUN CIZDIGI karede olcum kapisindan gecmeden acik (yol-kopru agzi, kule tabani/ortmesi, kahraman, kale/kule tepesi-HUD, dusman yol boyasinda; araclar/harita_kapisi.py) -> BULGU h14d: kapi kaydi yok (olculmedi)
+KIRMIZI t_doku_birakma: Solan pencerenin dokusu erken bırakılıyor -> kontrol çalışmadı: Page.wait_for_function: Timeout 60000ms exceeded.
+gerileme: 35 bulgu / 32 kontrol

@@ -1,0 +1,4 @@
+parca 9 10 32
+KIRMIZI t_magaza_demo: N148-3: mağaza paketinde demo etiketi / örnek fiyat -> mağaza paketi, fiyat gelmedi: "…" fiyatı yok
+KIRMIZI t_magaza_demo: N148-3: mağaza paketinde demo etiketi / örnek fiyat -> uygulama: "€7,77" fiyatı yok
+gerileme: 2 bulgu / 32 kontrol

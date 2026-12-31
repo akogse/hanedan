@@ -1,0 +1,3 @@
+parca 6 10 32
+KIRMIZI t_muhur_basma: Giriş Ödülü mühür basma animasyonu -> ödül alınca mühür basma animasyonu oynamadı
+gerileme: 1 bulgu / 33 kontrol
