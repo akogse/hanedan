@@ -4976,6 +4976,7 @@ var $t = {
   "hik.sonrasi": "Yıllar Sonra",
   "hik.onayla": "Kararım bu",
   "hik.odul": "Kararın kitaba yazıldı. +{n} elmas",
+  "hik.izle": "Açılışı izle",
   "hik.kaderUst": "{k} · {n} / {t}",
   "hik.hatiraUst": "{h} anlatıyor",
   "hik.kilitli": "{h} bu hikâyeyi henüz anlatmadı. {n}. seviyeye ulaşınca ateşin başında söze başlayacak.",
@@ -6708,6 +6709,7 @@ var Ls = {
   "hik.sonrasi": "Years Later",
   "hik.onayla": "This is my choice",
   "hik.odul": "Your choice is written in the book. +{n} diamonds",
+  "hik.izle": "Watch the opening",
   "hik.kaderUst": "{k} · {n} / {t}",
   "hik.hatiraUst": "{h} remembers",
   "hik.kilitli": "{h} has not told this story yet. At level {n} the tale begins by the fire.",
@@ -9365,7 +9367,7 @@ class Ze extends Phaser.Scene {
     // ana ekranda dönen oyuncunun kahramanı boy boy durur (ağır görsel: önceden yüklenmez)
     let hk = "kh_tam_" + (P().hero ?? "aldric");
     P().identity && geriYukle(this, [hk]);
-    P().acilisGoruldu || geriYukle(this, ["hk_acilis_1"]);
+    P().acilisGoruldu || P().identity || geriYukle(this, ["hk_acilis_1"]);
   }
   create(d) {
     (Ge(this),
@@ -9385,16 +9387,16 @@ class Ze extends Phaser.Scene {
       }
       return this.toWaiting(!0);
     }
-    this.acilisHikaye(() => (_e.yapimci ? this.playStudio() : this.playIntro()));
+    // hikâye filmi yeni oyuncuya; kaydı olan, kitabın ilk sayfasından izler
+    let video = () => (_e.yapimci ? this.playStudio() : this.playIntro());
+    P().identity ? video() : this.acilisHikaye(video);
   }
   // İLK AÇILIŞ: "O Gece" dört tabloda. Dokunuş sıradaki cümleye, GEÇ doğrudan ilk savaşa götürür; izleyen, sonunda logoyu görür
   acilisHikaye(bitti) {
-    let K = ["hk_acilis_1", "hk_acilis_2", "hk_acilis_3", "hk_acilis_4"],
-      SES = [["gok_gurultusu", 0.45], ["muhur_basma", 0.6], ["ortam_gece", 0.35], ["boss_uyari", 0.45]],
-      Y = [[0, 0.42], [0.1, 0.7], [0, 0.6], [0, 0.55]],
-      metin = Hikaye.acilis(Ue());
+    let kareler = acilisKareleri(),
+      K = kareler.map((q) => q.key);
     // sesler ve kalan tablolar film sürerken iner; ardından oyunun geri kalanı başlar, savaşa geçiş beklemez
-    for (let [k] of SES) k in tt && !this.cache.audio.exists(k) && this.load.audio(k, tt[k]);
+    for (let { ses: k } of kareler) k in tt && !this.cache.audio.exists(k) && this.load.audio(k, tt[k]);
     this.load.start();
     sayfaIste(this, K, () => arkaBaslat(this));
     let g = Yazi(this, T - Be - 48, 62, G(m("opening.skip")) + "  ›", { fontFamily: D, fontStyle: "700", fontSize: "44px", color: "#e8dcc0" })
@@ -9408,7 +9410,7 @@ class Ze extends Phaser.Scene {
     this.tweens.add({ targets: g, alpha: 0.9, delay: 900, duration: 400, onComplete: () => (this.baslaGor = !0) });
     let film = hikayeFilm(
       this,
-      K.map((key, i) => ({ key, metin: metin[i], y: Y[i], ses: SES[i][0], sesB: SES[i][1] })),
+      kareler,
       { sure: 4600, bitti: () => (g.destroy(), film.kapat(700), bitti()) },
     );
     g.on("pointerup", () => {
@@ -18780,6 +18782,7 @@ class _s extends Phaser.Scene {
           g();
         });
       };
+      kararVer.sc = this;
       let sekmeAc = (tur) => {
         if (cev) return;
         let yeniler = hikYeni().map((x) => x.replace(/^(a:\w+):\d$/, "$1")),

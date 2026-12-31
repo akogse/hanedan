@@ -89,6 +89,7 @@ function hikayeFilm(sc, kare, o = {}) {
           .setOrigin(0.5, 1)
           .setShadow(0, 3, "#000000", 10, !1, !0)
           .setAlpha(0);
+      dulsuz(t, Math.min(1500, T - 2 * Be - 200)); // son satırda tek kelime kalmaz
       yazilar.add(t);
       if (k.bas) yazilar.add(anaYazi(sc, T / 2, t.y - t.height - 44, k.bas, 56, "#f4dc90").setAlpha(0));
       sc.tweens.add({ targets: [...yazilar.list].slice(k.bas ? -2 : -1), alpha: 1, delay: 350, duration: 700 });
@@ -103,6 +104,19 @@ function hikayeFilm(sc, kare, o = {}) {
   });
   goster();
   return { kap, son, kapat };
+}
+// "O Gece": açılışın dört tablosu; yeni oyuncu ilk açılışta, herkes kitabın ilk sayfasından izler
+function acilisKareleri() {
+  let ses = [["gok_gurultusu", 0.45], ["muhur_basma", 0.6], ["ortam_gece", 0.35], ["boss_uyari", 0.45]],
+    y = [[0, 0.42], [0.1, 0.7], [0, 0.6], [0, 0.55]];
+  return Hikaye.acilis(Ue()).map((metin, i) => ({ key: "hk_acilis_" + (i + 1), metin, y: y[i], ses: ses[i][0], sesB: ses[i][1] }));
+}
+function acilisiIzle(sc) {
+  let k = acilisKareleri(),
+    K = k.map((q) => q.key);
+  sayfaIste(sc, K, () => {
+    let film = hikayeFilm(sc, k, { derinlik: 5000, sure: 4600, bitti: () => (film.kapat(700), sc.time.delayedCall(900, () => sayfaBirak(sc, K))) });
+  });
 }
 // kitap sayfası: solda gravür, altında başlık; sağda metin (vakayiname sayfasıyla aynı ölçüler)
 function hikayeSayfa(sc, _, f, h, o) {
@@ -132,12 +146,13 @@ function hikayeSayfa(sc, _, f, h, o) {
       kap.removeAll(!0);
       o.dugme.forEach((q, i) => {
         let y = f(0, 0.785 - 0.092 * (o.dugme.length - 1 - i))[1];
-        kap.add(F(sc, X, y, 1920 * h * 0.31, 92 * h, i === secili ? m("hik.onayla") : q.ad, () => (i === secili ? q.git() : ((secili = i), ciz())), i === secili ? "gold" : "stone", { size: Math.round(32 * h) }));
+        kap.add(F(sc, X, y, 1920 * h * 0.31, 92 * h, i === secili ? m("hik.onayla") : q.ad, () => (i === secili || q.hemen ? q.git() : ((secili = i), ciz())), i === secili ? "gold" : "stone", { size: Math.round(32 * h) }));
       });
     };
   o.dugme && (_.add(kap), ciz());
 }
 // kitaptaki sayfa kimliği ("k2", "a:sarya") → çizilecek içerik; açık sayfa okunmuş sayılır
+// yenile(k, i): kararı yazar; yenile.sc: kitabı açan sahne
 function hikayeSayfaBilgi(id, yenile) {
   let p = P(),
     d = Ue(),
@@ -162,7 +177,7 @@ function hikayeSayfaBilgi(id, yenile) {
       kim = hikKimlik(p),
       oz = "hk_kader_" + kim + "_" + k.n;
     k.acik && hikOkundu(id);
-    return { resim: zt[oz] ? oz : "hk_kader_" + kim, acik: k.acik, ust: m("hik.kaderUst", { k: m("identity." + kim), n: k.n + 1, t: Hikaye.KADER_BOLUM.length }), bas: k.acik ? k.bas : "? ? ?", metin: k.acik ? hikMetin(k.metin) : m("vaka.kilitli", { n: k.bolum }) };
+    return { resim: zt[oz] ? oz : "hk_kader_" + kim, acik: k.acik, ust: m("hik.kaderUst", { k: m("identity." + kim), n: k.n + 1, t: Hikaye.KADER_BOLUM.length }), bas: k.acik ? k.bas : "? ? ?", metin: k.acik ? hikMetin(k.metin) : m("vaka.kilitli", { n: k.bolum }), dugme: k.n ? null : [{ ad: m("hik.izle"), hemen: 1, git: () => acilisiIzle(yenile.sc) }] };
   }
   let h = id.slice(2),
     var_ = kahramanAcik(h),
@@ -220,7 +235,7 @@ function kampAc(sc) {
         .setOrigin(0.5, 0)
         .setShadow(0, 3, "#000000", 10, !1, !0)
         .setAlpha(0);
-      (yazi.add(tx), sc.tweens.add({ targets: tx, alpha: 1, duration: 320 }));
+      (dulsuz(tx, Math.min(1300, T - 2 * Be - 420)), yazi.add(tx), sc.tweens.add({ targets: tx, alpha: 1, duration: 320 }));
       if (l.length > 1) yazi.add(anaYazi(sc, T / 2, w - 34, no + 1 + " / " + l.length, 28, "#b9b29e"));
       satir === q.soz.length - 1 && hikOkundu("c" + q.n);
       (geri?.setVisible(no > 0), ileri?.setVisible(no < l.length - 1));
