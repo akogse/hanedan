@@ -14140,7 +14140,7 @@ class ms extends Phaser.Scene {
       let i = a === t,
         r = a < t;
       this.layer.add(
-        this.add.circle(T / 2 + (a - 1) * 40, 204, i ? 8 : 6, i || r ? X.gold : 3818848).setStrokeStyle(1.5, 0, 0.6),
+        yolBoncuk(this, i ? "acik" : r ? "gecti" : "kilit", { x: T / 2 + (a - 1) * 40, y: 204 }),
       );
     }
   }
@@ -27220,7 +27220,7 @@ class Rs extends Phaser.Scene {
       // rün çemberi: yerde yassı, içi hafif altın tül, yavaşça döner
       this.rangeCircle?.destroy();
       let c = this.add.container(e, t).setDepth(-500),
-        ic = this.add.image(0, 0, "z_isik").setDisplaySize(s * 2.6, (s * 2.6) / 1.15).setTint(16766080).setAlpha(0.22),
+        ic = this.add.image(0, 0, "z_isik").setDisplaySize(s * 2.6, (s * 2.6) / 1.15).setTint(16766080).setAlpha(0.22).setBlendMode(Phaser.BlendModes.ADD),
         hl = this.add.image(0, 0, "sv_menzil");
       hl.setDisplaySize((s * 2) / 0.871, (s * 2) / 0.882);
       let sar = this.add.container(0, 0, [hl]).setScale(1, 1 / 1.15);

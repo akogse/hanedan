@@ -306,6 +306,17 @@ def _():
     ist = set(re.findall(r'img: "(tablo_\w+)"', k[i:]))
     return ['pakette yok: ' + yol_[a] for a in sorted(ist) if a in yol_ and yol_[a] not in kul]
 
+@kontrol('isik_karisim', 'Siyah zeminli ışık resmi (z_isik) toplamalı karışım olmadan çizilince arkasında kare iz kalıyor')
+def _():
+    out = []
+    for f in sorted(os.listdir(yol('kaynak'))):
+        if not f.endswith('.js'): continue
+        sat = oku('kaynak/' + f).split('\n')
+        for n, l in enumerate(sat):
+            for q in re.finditer(r'add\.image\([^"]*"z_isik"\)', l):
+                if 'BlendModes.ADD' not in l[q.end():] and 'BlendModes.ADD' not in (sat[n + 1] if n + 1 < len(sat) else ''): out.append(f'{f}:{n + 1}')
+    return out
+
 @kontrol('eksik_dosya', 'Koddaki görsel/ses yolu dosyasız (eksik doku, sessiz an)')
 def _():
     yollar = set(re.findall(r'"((?:assets|ses|canli|acilis)/[^"?{}]+\.\w+)"', oyun()))
