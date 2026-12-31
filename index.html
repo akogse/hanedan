@@ -870,7 +870,9 @@ var Vakayiname = (() => {
 if (typeof module !== "undefined" && module.exports) module.exports = Vakayiname;
 // ===== MÜHRÜN BEKÇİSİ: dört kahramanlı boss savaşı (27 Ara). Ölçüler araclar/boss/kukla.py ile aynıdır. =====
 // Dünya birimi: arena resmi 3072x2048. Bekçi çukurda belden yukarı durur, yürümez; parçaları eklemlerinden döner (iki kemikli kol).
-var BK_SURE = 90,
+var BK_SURE = 30, // otomatik savaş (kullanıcı, 31 Ara): kısa sürer, 2x ve hemen tamamla vardır
+  BK_GUC = 2, // süre üçte bire indi: düz vuruş bu kadar güçlü, büyüler bu kadar sık; toplam hasar eski ölçüde kalır
+  AR_BUYU_SEV = [1, 5], // arena yeteneği kahramanın hangi seviyesinde açılır
   BK_HAK = 3, // günde üç saldırı (kullanıcı, 27 Ara); günlük puan üçünün toplam hasarı
   BK_ACILIS = 1, // kullanıcı (27 Ara): ilk bölümden sonra herkese açık; az hasar az ödül demektir
   BK_CAN = 5200, // 1. seviye canı; her seviye %28 artar
@@ -883,7 +885,7 @@ var BK_SURE = 90,
   },
   BK_OMUZ = { y: { x: 275, y: -440 }, u: { x: -298, y: -410 } },
   BK_BOS = { u: { x: 1600, y: 1470 }, y: { x: 2330, y: 1480 } },
-  BK_YER = { aldric: [1450, 1250], thorgar: [1425, 1530], sarya: [860, 1190], velmora: [650, 1420] },
+  BK_YER = { aldric: [1450, 1250], thorgar: [1800, 1550], sarya: [860, 1190], velmora: [650, 1420] },
   BK_SIRA = ["aldric", "sarya", "velmora", "thorgar"];
 
 function bekciAcik() {
@@ -915,16 +917,34 @@ function bekciOdul(k, oran) {
   return { treasure: [yuvarlak(Math.round((hzOdul(40) * oran) / 0.3)), hzOdul(40), hzOdul(80), hzOdul(150)][k], diamonds: [0, 5, 15, 40][k] };
 }
 
+// savaş raporu: kahramanın vurduğu, yediği, engellediği ve yetenek başına yaptığı
+var AR_VURUS = 0.7; // arenada saldırılar daha sık
+function arIst() {
+  return { vur: 0, alinan: 0, engel: 0, kritik: 0, enb: 0, dusme: 0, yet: {} };
+}
+function arYet(h, id) {
+  return (h.ist.yet[id] ??= { n: 0, d: 0 });
+}
+function arVurdu(h, n, kr, sp) {
+  if (!h) return;
+  ((h.ist.vur += n), (h.ist.enb = Math.max(h.ist.enb, n)), kr && (h.ist.kritik += 1), sp && (arYet(h, sp).d += n));
+}
+// "Hemen Tamamla" sürerken çizim ve ses istenmez
+var AR_BOS_FX = new Proxy({}, { get: () => () => !0 });
+
 class BekciKahraman {
   constructor(s, id, x, y) {
     let d = he[id],
       sev = Ne(P().heroXp[id] ?? 0);
     ((this.s = s), (this.id = id), (this.def = d), (this.x = this.hx = x), (this.y = this.hy = y));
+    this.ev = { x, y };
     this.carp = heroCarpan(id);
     this.guc = (1 + (sev - 1) * 0.06) * (1 + (tac("kahraman") * TAC.kahraman.adim) / 100) * this.carp.guc;
     this.gunun = bekciGunun() === id;
     this.can = this.canT = Math.round(d.hp * (this.guc / this.carp.guc) * this.carp.can * 1.6);
-    ((this.sag = !0), (this.yuz = 1), (this.vurT = Math.random()), (this.faz = Math.random() * 3), (this.buyuT = 6), (this.bosT = 0), (this.tek = null));
+    ((this.sev = sev), (this.ist = arIst()));
+    this.buyuKur(0.2);
+    ((this.sag = !0), (this.yuz = 1), (this.vurT = Math.random()*0.5), (this.faz = Math.random() * 3), (this.bosT = 0), (this.tek = null));
     this.ky = kiyafet(id);
     this.sanat = this.ky?.art ?? "kahraman_" + id;
     this.olcek = 238 / 153;
@@ -932,6 +952,23 @@ class BekciKahraman {
     this.isaret = M("sv_secim") ? s.add.image(x, y, "sv_secim").setDisplaySize(190, 62) : null;
     this.img = Ft(s, this.sanat + "_yuru", "kahraman_" + id, this.olcek);
     this.isaretB = this.isaret && [this.isaret.scaleX, this.isaret.scaleY];
+  }
+  // arena yetenekleri: ilki baştan, ikincisi 5. seviyede; kahraman sırası gelince kendisi yapar
+  buyuKur(k) {
+    this.buyuler = this.def.spells.slice(0, AR_BUYU_SEV.filter((n) => this.sev >= n).length).map((sp, i) => {
+      let tam = sp.cooldown * k * (this.taraf ? 1 : 1 - (tac("buyu") * TAC.buyu.adim) / 100) * (this.carp.bekleme ?? 1);
+      return { sp, i, tam, t: tam * (0.3 + 0.35 * i + Math.random() * 0.2) };
+    });
+    this.sira = 0;
+  }
+  buyuAdim(e) {
+    for (let b of this.buyuler) if (b.t > 0) b.t -= e;
+    if (this.sira > 0) return void (this.sira -= e);
+    // takım yeteneklerini sırayla yapar: efektler ve adlar üst üste binmez
+    let sr = (this.s.buyuSira ??= [0, 0]),
+      tr = this.taraf ?? 0,
+      b = !this.tek && this.s.t >= sr[tr] && this.buyuler.find((q) => q.t <= 0);
+    if (b && this.s.buyu(this, b)) ((sr[tr] = this.s.t + 0.95), (b.t = b.tam), (this.sira = 1.4), (arYet(this, b.sp.id).n += 1));
   }
   // hasar gücü: günün kahramanı %50 fazla vurur (canı değişmez)
   get vurus() {
@@ -943,7 +980,6 @@ class BekciKahraman {
   git(x, y) {
     let p = this.s.zemin(x, y);
     ((this.hx = p.x), (this.hy = p.y), (this.bosT = 0));
-    Ie("ses_kahraman_" + this.id + "_emir" + (Jt === "en" ? "_en" : ""), null, { volume: 0.8, minGapMs: 2500, maxLive: 1, detune: 0 });
   }
   oyna(k, sure, tut) {
     if (Q(k)) this.tek = { k, t: 0, sure, tut };
@@ -956,19 +992,21 @@ class BekciKahraman {
   menzilde() {
     if (!this.yakin) return !0;
     let c = BK_CUKUR,
-      d = Math.hypot((this.x - c.x) / (c.rx + 330), (this.y - c.y) / (c.ry + 270));
+      d = Math.hypot((this.x - c.x) / (c.rx + 330), (this.y - c.y) / (c.ry + 330));
     return d <= 1;
   }
   darbe(n) {
     if (!this.sag) return;
+    let ham = n;
     if (this.s.kalkanT > 0) n *= 0.4;
     n = Math.round(n * (1 - this.def.armor));
+    ((this.ist.alinan += Math.min(n, this.can)), (this.ist.engel += ham - n));
     this.can -= n;
     this.s.fx.damageNumber(this.x, this.y - 230, n, !1);
     this.img.setTint(16746632);
-    this.s.time.delayedCall(110, () => this.img.scene && this.img.clearTint());
+    this.s.sonra(110, () => this.img.scene && this.img.clearTint());
     if (this.can > 0) return;
-    ((this.can = 0), (this.sag = !1), (this.kalkT = 12), (this.tek = null));
+    ((this.can = 0), (this.sag = !1), (this.kalkT = 5), (this.ist.dusme += 1), (this.tek = null));
     Ie("ses_kahraman_" + this.id + "_olum", "death", { volume: 0.9 });
     this.s.fx.dust(this.x, this.y, !0);
     if (Q(this.sanat + "_olum")) this.oyna(this.sanat + "_olum", 0.9, !0);
@@ -994,8 +1032,7 @@ class BekciKahraman {
     if (!this.sag) {
       if ((this.kalkT -= e) <= 0) this.kalk();
     } else {
-      if (this.buyuT > 0) this.buyuT -= e;
-      this.can = Math.min(this.canT, this.can + this.canT * 0.008 * e);
+      this.can = Math.min(this.canT, this.can + this.canT * 0.02 * e);
       let dx = this.hx - this.x,
         dy = this.hy - this.y,
         u = Math.hypot(dx, dy);
@@ -1010,40 +1047,35 @@ class BekciKahraman {
         ((this.tek = null), (this.faz += ad / (hi * this.olcek * 1.15)), this.sayfa(k), Se(this.img, k, this.faz));
       } else {
         if (this.menzilde() && !s.bitti && !s.dusuyor && s.yuk < 60) {
+          this.buyuAdim(e);
           this.yuz = s.bas.x >= this.x ? 1 : -1;
           this.vurT -= e;
-          if (this.vurT <= 0) ((this.vurT = this.def.rate / (this.carp.hiz ?? 1)), this.vur());
+          if (this.vurT <= 0) ((this.vurT = (this.def.rate * AR_VURUS) / ((this.carp.hiz ?? 1) * (s.kizT > 0 ? 1.35 : 1))), this.vur());
           if (!this.tek) {
             let k = this.sanat + "_saldiri";
-            (this.sayfa(k), Se(this.img, k, (1 - Math.max(0, this.vurT) / this.def.rate + ui) % 1));
+            (this.sayfa(k), Se(this.img, k, (1 - Math.max(0, this.vurT) / (this.def.rate * AR_VURUS) + ui) % 1));
           }
         } else if (!this.tek) {
           let k = Q(this.sanat + "_bekle") ? this.sanat + "_bekle" : this.sanat + "_yuru";
           ((this.faz += e / (this.ky?.nefes ?? 6)), this.sayfa(k), Se(this.img, k, k.endsWith("bekle") ? this.faz : 0));
-          // emir yoksa ve tehlike geçtiyse yakın dövüşçü kendi çukur kenarına döner
-          if (!s.bitti && this.yakin && (this.bosT += e) > 1.6 && !s.uyarilar.length) {
-            let y = BK_YER[this.id];
-            this.git(y[0], y[1]);
-          }
         }
+        // işaretten kaçan kahraman tehlike geçince yerine döner
+        if (!s.bitti && (this.bosT += e) > 0.35 && !s.uyarilar.some((o) => s.icinde(o, this.ev))) this.git(this.ev.x, this.ev.y);
       }
     }
     this.img.setPosition(this.x, this.y).setDepth(this.y);
     this.golge.setPosition(this.x, this.y).setDepth(-800);
-    if (this.isaret) {
-      let sec = s.secili === this;
-      this.isaret.setPosition(this.x, this.y).setDepth(-799).setVisible(this.sag).setAlpha(sec ? 1 : 0.45).setScale(this.isaretB[0] * (sec ? 1.18 : 1), this.isaretB[1] * (sec ? 1.18 : 1));
-    }
+    this.isaret?.setPosition(this.x, this.y).setDepth(-799).setVisible(this.sag).setAlpha(0.6);
   }
   vur() {
     let s = this.s,
       kr = Math.random() < (this.id === "sarya" ? 0.25 : 0) + (this.carp.kritik ?? 0),
-      n = mt(this.def.damage) * this.vurus * (kr ? 2 : 1);
+      n = mt(this.def.damage) * this.vurus * BK_GUC * (kr ? 2 : 1);
     Ie("ses_kahraman_" + this.id + "_saldiri", null, { volume: 0.4, minGapMs: 260, maxLive: 1 });
-    if (this.yakin) return void s.time.delayedCall(140, () => s.hasar(n, kr, this.x + this.yuz * (130 + Math.random() * 50), this.y - 150 - Math.random() * 60));
+    if (this.yakin) return void s.sonra(140, () => s.hasar(n, kr, this.x + this.yuz * (130 + Math.random() * 50), this.y - 150 - Math.random() * 60, this));
     let hx = s.bas.x + 40 + Math.random() * 180,
       hy = s.bas.y + 60 + Math.random() * 260;
-    s.mermi(this.id === "sarya" ? "ok" : "buyu", this.x + this.yuz * 40, this.y - 165, hx, hy, 0.32, () => s.hasar(n, kr, hx, hy));
+    s.mermi(this.id === "sarya" ? "ok" : "buyu", this.x + this.yuz * 40, this.y - 165, hx, hy, 0.32, () => s.hasar(n, kr, hx, hy, this));
   }
 }
 
@@ -1061,10 +1093,40 @@ class Bekci extends Phaser.Scene {
   get YAZI() {
     return [m("bk.ad"), m("bk.alt")];
   }
+  // savaşın kendi saati: hız düğmesi ve hemen tamamla aynı akışı kullanır
+  sonra(ms, cb) {
+    this.isler.push({ t: ms / 1000, cb });
+  }
+  isAdim(e) {
+    for (let i of [...this.isler]) if ((i.t -= e) <= 0) (this.isler.splice(this.isler.indexOf(i), 1), i.cb());
+  }
+  sars(sure, guc) {
+    this.atla || this.cameras.main.shake(sure, guc);
+  }
+  hizVer(n) {
+    ((this.speed = n), (this.tweens.timeScale = n), (P().arenaHiz = n), j());
+  }
+  update(_, dms) {
+    if (!this.basladi || this.dur) return;
+    let top = Math.min(0.05, dms / 1000) * (this.speed ?? 1);
+    for (; top > 0.0001; top -= 0.05) this.adim(Math.min(0.05, top));
+  }
+  tamamla() {
+    if (!this.basladi || this.dur || this.bitti) return;
+    let fx = this.fx,
+      ses = Ee.muted;
+    ((this.atla = !0), (this.fx = AR_BOS_FX), (Ee.muted = !0));
+    try {
+      for (let i = 0; i < 3000 && !this.bitti; i++) this.adim(0.05);
+    } finally {
+      ((this.atla = !1), (this.fx = fx), (Ee.muted = ses));
+    }
+  }
   init(e) {
     this.data0 = e ?? {};
+    ((this.isler = []), (this.atla = !1), (this.kizT = 0), (this.muhurT = 0), (this.buyuSira = [0, 0]));
     // aynı sahne yeniden açılınca eski savaşın durumu yükleme sırasında çalışmasın
-    ((this.basladi = !1), (this.bitti = !1), (this.dusuyor = !1), (this.dur = !1), (this.yukA = null), (this.kolG = null), (this.surukle = null), (this.kahr = []), (this.uyarilar = []), (this.mermiler = []));
+    ((this.basladi = !1), (this.bitti = !1), (this.dusuyor = !1), (this.dur = !1), (this.yukA = null), (this.kolG = null), (this.kahr = []), (this.uyarilar = []), (this.mermiler = []));
   }
   preload() {
     this.cameras.main.setBackgroundColor("#05060c");
@@ -1075,9 +1137,9 @@ class Bekci extends Phaser.Scene {
     for (let id of BK_SIRA) {
       let ky = kiyafet(id)?.art;
       for (let sn of [ky, "kahraman_" + id]) if (sn) l.push(...["_yuru", "_yuru_on", "_yuru_arka", "_bekle", "_saldiri", "_yetenek", "_olum", "_kalk"].map((q) => sn + q).filter((k) => k in et));
-      l.push("kahraman_" + id, "kahraman_" + id + "_portre", buyuIkon(id, 0, he[id].spells[0].id));
+      l.push("kahraman_" + id, "kahraman_" + id + "_portre", ...he[id].spells.map((sp, i) => buyuIkon(id, i, sp.id)));
     }
-    l.push("efx_kuzgun_suru", "efx_meteor", "efx_ates", "efx_kraliyet_muhafizi", "sv_secim", "sv_boss_cerceve", "sv_boss_dolgu", "isaret_dustu", "brf_kahraman_yuva", "dugme_yuvarlak", "ikon_duraklat", "z_fiyat_plakasi", "z_isik", "brf_baslik_kurdelesi", "vinyet");
+    l.push("efx_kuzgun_suru", "efx_meteor", "efx_ates", "efx_kraliyet_muhafizi", "efx_kalkan_duvari", "efx_avci_isareti", "efx_yildirim", "efx_buz", "efx_ors_darbesi", "sv_secim", "sv_boss_cerceve", "sv_boss_dolgu", "isaret_dustu", "brf_kahraman_yuva", "dugme_yuvarlak", "ikon_duraklat", "ikon_hiz", "z_fiyat_plakasi", "z_isik", "brf_baslik_kurdelesi", "vinyet");
     return [...new Set(l)].filter((k) => k in zt || k in et);
   }
   create() {
@@ -1127,7 +1189,7 @@ class Bekci extends Phaser.Scene {
     ((kay.kul += 1), j());
     this.sev = kay.sev;
     ((this.canT = bekciCan(this.sev)), (this.can = this.canT), (this.sert = Math.pow(1.13, this.sev - 1)));
-    ((this.sure = BK_SURE), (this.puan = 0), (this.yikim = 0), (this.sevPuan = 0), (this.evre = 1), (this.kalkanT = 0), (this.sersemT = 0), (this.saldiriT = 3.2), (this.uyarilar = []), (this.mermiler = []), (this.bitti = !1), (this.t = 0), (this.dur = !1));
+    ((this.sure = BK_SURE), (this.puan = 0), (this.yikim = 0), (this.sevPuan = 0), (this.evre = 1), (this.kalkanT = 0), (this.sersemT = 0), (this.saldiriT = 1.2), (this.uyarilar = []), (this.mermiler = []), (this.bitti = !1), (this.t = 0), (this.dur = !1));
     this.kameraKur();
     this.add.image(0, 0, "bk_arena").setOrigin(0).setDisplaySize(3072, 2048).setDepth(-2000);
     this.on = this.add.image(1560, 1120, "bk_on").setOrigin(0).setDepth(103);
@@ -1158,16 +1220,16 @@ class Bekci extends Phaser.Scene {
     this.ates.setScale(420 / this.ates.width);
     this.kahr = BK_SIRA.filter((id) => kahramanAcik(id)).map((id) => new BekciKahraman(this, id, ...Object.values(this.zemin(...BK_YER[id]))));
     this.secili = this.kahr[0];
-    this.girdi();
+    this.hizVer(P().arenaHiz === 2 ? 2 : 1);
     this.poz(0);
     this.basladi = !0;
     this.scene.launch("BekciHud");
     // giriş: bekçi çukurdan kükreyerek yükselir
-    this.yukselt(620, 0, 0.35, 1.5, "Cubic.easeInOut", () => {
+    this.yukselt(620, 0, 0.1, 1.1, "Cubic.easeInOut", () => {
       this.kukre(0.9);
       for (let y of ["u", "y"]) ((this.kol[y].tut = !1), (this.kol[y].sira = [{ ...BK_BOS[y], s: 0.6, e: "Sine.easeInOut" }]));
     });
-    this.cameras.main.shake(1300, 0.004);
+    this.sars(1300, 0.004);
     V("tas_kaydirma", { volume: 0.6 });
   }
   kameraKur() {
@@ -1185,7 +1247,6 @@ class Bekci extends Phaser.Scene {
     // rakamlar arenanın küçültmesine göre büyür: telefonda savaş alanındaki kadar okunur
     let rk = this.fx.rakamYaz.bind(this.fx);
     this.fx.rakamYaz = (t, y, boy, renk, kn, kl) => rk(t, y, Math.round((boy * 1.12) / kk), renk === "#f3dca0" ? "#ffe9b0" : renk, kn, Math.round((kl * 1.2) / kk));
-    this.speed = 1;
   }
   yukselt(a, b, bekle, s, ease, cb) {
     this.yuk = a;
@@ -1207,39 +1268,11 @@ class Bekci extends Phaser.Scene {
     }
     return { x, y };
   }
-  girdi() {
-    let iz = M("sv_secim") ? this.add.image(0, 0, "sv_secim").setDisplaySize(230, 76).setDepth(-798).setVisible(!1) : null;
-    this.input.on("pointerdown", (e) => {
-      if (this.bitti || this.dur || this.hudUstu?.(e)) return;
-      let en = null,
-        d0 = 190;
-      for (let h of this.kahr) {
-        let d = Math.hypot(e.worldX - h.x, (e.worldY - (h.y - 110)) * 0.8);
-        if (h.sag && d < d0) ((d0 = d), (en = h));
-      }
-      if (en) (Ie("ses_kahraman_" + en.id + "_secim" + (Jt === "en" ? "_en" : ""), null, { volume: 0.7, minGapMs: 2500, maxLive: 1, detune: 0 }), (this.secili = en));
-      this.surukle = { h: this.secili, yeni: !!en, x: e.x, y: e.y };
-    });
-    this.input.on("pointermove", (e) => {
-      let S = this.surukle;
-      if (!S || !e.isDown || (S.yeni && Math.hypot(e.x - S.x, e.y - S.y) < 26 && !S.oynadi)) return;
-      S.oynadi = !0;
-      let p = this.zemin(e.worldX, e.worldY);
-      iz?.setPosition(p.x, p.y).setVisible(!0);
-      // parmak sürüklenirken kahraman hemen peşinden koşar: kaçış gecikmesin
-      if (S.h.sag) ((S.h.hx = p.x), (S.h.hy = p.y), (S.h.bosT = 0));
-    });
-    this.input.on("pointerup", (e) => {
-      let S = this.surukle;
-      ((this.surukle = null), iz?.setVisible(!1));
-      if (!S || this.bitti || (S.yeni && !S.oynadi) || !S.h.sag) return;
-      (S.h.git(e.worldX, e.worldY), this.fx.ring(S.h.hx, S.h.hy, 90, 15255674, 380, 6));
-    });
-  }
-  hasar(n, kr, x, y) {
+  hasar(n, kr, x, y, h, sp) {
     if (this.bitti || this.can <= 0) return;
-    n = Math.max(1, Math.round(n));
+    n = Math.max(1, Math.round(n * (this.muhurT > 0 ? 1.3 : 1)));
     if (this.dusuyor) return;
+    arVurdu(h, Math.min(n, this.can), kr, sp);
     ((this.puan += Math.min(n, this.can)), (this.sevPuan += Math.min(n, this.can)), (this.can = Math.max(0, this.can - n)));
     this.fx.damageNumber(x, y - 40, n, kr);
     this.fx.hitSpark(x, y);
@@ -1251,7 +1284,7 @@ class Bekci extends Phaser.Scene {
     let kay = bekciKayit();
     ((this.dusuyor = !0), (this.yikim += 1), (kay.sev = this.sev + 1), j());
     (this.uyarilar.forEach((o) => o.i.destroy()), (this.uyarilar = []));
-    (this.kukre(1.6), this.cameras.main.shake(1800, 0.009), this.cameras.main.flash(300, 210, 150, 255), Ie("ses_boss_kemik_krali_olum", "death", { volume: 0.9 }));
+    (this.kukre(1.6), this.sars(1800, 0.009), this.atla || this.cameras.main.flash(300, 210, 150, 255), Ie("ses_boss_kemik_krali_olum", "death", { volume: 0.9 }));
     for (let y of ["u", "y"]) {
       let q = y === "u" ? -1 : 1;
       this.kol[y].sira = [
@@ -1260,15 +1293,15 @@ class Bekci extends Phaser.Scene {
         { x: 1996 + q * 330, y: 1215, s: 0.5, e: "Sine.easeInOut", yer: 1200, bit: () => (this.kol[y].tut = !0) },
       ];
     }
-    for (let i = 0; i < 7; i++) this.time.delayedCall(i * 220, () => (this.fx.explosion(1760 + Math.random() * 460, 700 + Math.random() * 480, 170), V("combo_patlama", { volume: 0.6, minGapMs: 100 })));
-    this.yukselt(0, 780, 1.1, 1.3, "Quad.easeIn", () => this.uyan());
+    for (let i = 0; i < 7; i++) this.sonra(i * 220, () => (this.fx.explosion(1760 + Math.random() * 460, 700 + Math.random() * 480, 170), V("combo_patlama", { volume: 0.6, minGapMs: 100 })));
+    this.yukselt(0, 780, 0.7, 0.9, "Quad.easeIn", () => this.uyan());
   }
   uyan() {
-    ((this.sev += 1), (this.canT = this.can = bekciCan(this.sev)), (this.sevPuan = 0), (this.sert = Math.pow(1.13, this.sev - 1)), (this.evre = 1), (this.dusuyor = !1), (this.saldiriT = 2.6), (this.sersemT = 0));
+    ((this.sev += 1), (this.canT = this.can = bekciCan(this.sev)), (this.sevPuan = 0), (this.sert = Math.pow(1.13, this.sev - 1)), (this.evre = 1), (this.dusuyor = !1), (this.saldiriT = 1.2), (this.sersemT = 0));
     for (let ad of ["govde", "ust_y", "on_y", "ust_u", "on_u"]) this.gov[ad].setTexture("bk_" + ad).setDisplayOrigin(...(BK_PARCA[ad] ?? [0, 0]).slice(0, 2));
     this.events.emit("uyanis", this.sev);
-    this.cameras.main.shake(900, 0.005);
-    this.yukselt(780, 0, 0.25, 1.1, "Cubic.easeInOut", () => {
+    this.sars(900, 0.005);
+    this.yukselt(780, 0, 0.1, 0.8, "Cubic.easeInOut", () => {
       this.kukre(0.9);
       for (let y of ["u", "y"]) ((this.kol[y].tut = !1), (this.kol[y].sira = [{ ...BK_BOS[y], s: 0.5, e: "Sine.easeInOut" }]));
     });
@@ -1289,8 +1322,17 @@ class Bekci extends Phaser.Scene {
     i.setDisplaySize((rx * 2) / ko[0], (ry * 2) / ko[1]);
     let o = { tur, i, x, y, rx, ry, sure, t: 0, cb, sx: i.scaleX, sy: i.scaleY };
     this.uyarilar.push(o);
+    this.kacis(o);
     V("tas_adim", { volume: 0.5, minGapMs: 300 });
     return o;
+  }
+  // kahramanlar kendileri kaçar: işaretin içindekilerin bir kısmı son anda kenara koşar
+  kacis(o) {
+    for (let h of this.kahr) {
+      if (!h.sag || !this.icinde(o, h) || Math.random() > 0.45) continue;
+      let yon = h.x < o.x ? -1 : 1;
+      this.sonra(o.sure * 1000 * 0.36, () => h.sag && !this.bitti && h.git(o.tur === "serit" ? h.x : o.x + yon * (o.rx + 80), o.tur === "serit" ? o.y - o.ry - 60 : h.y));
+    }
   }
   icinde(o, h) {
     return o.tur === "serit" ? Math.abs(h.x - o.x) < o.rx && Math.abs(h.y - o.y) < o.ry : Math.hypot((h.x - o.x) / o.rx, (h.y - o.y) / o.ry) < 1;
@@ -1302,9 +1344,8 @@ class Bekci extends Phaser.Scene {
       else if (o.kacan?.has(h)) this.kusursuz(h);
     }
   }
-  // işaretin içindeyken son anda kaçan kahramanın büyüsü hızlanır: beceri hasara döner
+  // işaretin içindeyken kaçan kahraman
   kusursuz(h) {
-    h.buyuT = Math.max(0, h.buyuT - 3);
     (this.fx.ring(h.x, h.y, 110, 9426677, 420, 7), this.fx.floatText(h.x, h.y - 250, m("bk.kusursuz"), "#a8f0c0", 44));
   }
   // ===== saldırılar =====
@@ -1315,7 +1356,7 @@ class Bekci extends Phaser.Scene {
       hz = this.evre === 2 ? 0.78 : 1,
       r = Math.random(),
       ay1 = ay.filter((q) => q.y > 1330 && q.x > 900).length;
-    this.saldiriT = (this.evre === 2 ? 2.7 : 3.7) + (this.sev > 6 ? -0.3 : 0);
+    this.saldiriT = (this.evre === 2 ? 2 : 2.6) + (this.sev > 6 ? -0.2 : 0);
     if (this.evre === 2 && r < 0.24) return this.tasYagmuru(ay, hz);
     if (r < 0.42) return this.dikenler(ay, hz);
     if (r < 0.62 && ay1 >= 2) return this.supur(hz);
@@ -1329,7 +1370,7 @@ class Bekci extends Phaser.Scene {
       sag = y === "u" ? -1 : 1;
     if (k.sira.length) return;
     this.uyar("daire", p.x, p.y, 235, 112, 1.25 * hz, (o) => {
-      this.cameras.main.shake(260, 0.011);
+      this.sars(260, 0.011);
       V("ses_dusman_kemik_dev_saldiri", { volume: 0.9 });
       Ie("kale_darbe", "death", { volume: 0.5 });
       this.krater(p.x, p.y);
@@ -1358,29 +1399,30 @@ class Bekci extends Phaser.Scene {
           if (Math.random() < 0.5) this.fx.dust(k.x, Y + 10, !1);
           for (let h of this.kahr) if (h.sag && !vurulan.has(h) && Math.abs(h.x - k.x) < 150 && Math.abs(h.y - Y) < o.ry) (vurulan.add(h), h.darbe(92 * BK_VURUS * this.sert), (h.hx = Math.min(2650, h.x + 160)));
         },
-        bit: () => this.cameras.main.shake(180, 0.006),
+        bit: () => this.sars(180, 0.006),
       },
       { ...BK_BOS.u, s: 0.6, e: "Sine.easeInOut", el: 1 },
     ];
-    this.time.delayedCall(1300 * hz, () => V("ses_dusman_kemik_dev_saldiri", { volume: 0.6 }));
+    this.sonra(1300 * hz, () => V("ses_dusman_kemik_dev_saldiri", { volume: 0.6 }));
   }
   dikenler(ay, hz) {
     this.kukre(1.1 * hz);
     for (let h of ay.slice(0, this.evre === 2 ? 4 : 3))
       this.uyar("daire", h.x, h.y, 165, 80, 1.3 * hz, (o) => {
+        if (this.atla) return this.ez(o, 78);
         let d = this.add.image(o.x, o.y + 34, "bk_diken").setOrigin(0.5, 0.94).setDepth(o.y + 40);
         let b = 280 / d.width;
         (d.setScale(b, 0.02), this.tweens.add({ targets: d, scaleY: b, duration: 130, ease: "Back.Out" }), this.tweens.add({ targets: d, scaleY: 0.02, alpha: 0, delay: 900, duration: 260, onComplete: () => d.destroy() }));
-        (this.fx.dust(o.x, o.y, !0), V("ses_dusman_kemik_dev_olum", { volume: 0.7, minGapMs: 120 }), this.cameras.main.shake(140, 0.005), this.ez(o, 78));
+        (this.fx.dust(o.x, o.y, !0), V("ses_dusman_kemik_dev_olum", { volume: 0.7, minGapMs: 120 }), this.sars(140, 0.005), this.ez(o, 78));
       });
   }
   atesTopu(h, hz) {
     this.agiz = 0.9;
     let p = { x: h.x, y: h.y };
     this.uyar("daire", p.x, p.y, 185, 90, 1.35 * hz, (o) => {
-      (this.fx.flash(p.x, p.y - 30, 11032055, 260, 320), this.fx.burst(p.x, p.y - 20, "parcacik", 22, 11032055, 190, 520, 2.4), this.cameras.main.shake(140, 0.005), V("combo_patlama", { volume: 0.7 }), this.ez(o, 86));
+      (this.fx.flash(p.x, p.y - 30, 11032055, 260, 320), this.fx.burst(p.x, p.y - 20, "parcacik", 22, 11032055, 190, 520, 2.4), this.sars(140, 0.005), V("combo_patlama", { volume: 0.7 }), this.ez(o, 86));
     });
-    this.time.delayedCall(720 * hz, () => !this.bitti && this.mermi("ates", this.bas.x, this.bas.y + 110, p.x, p.y - 20, 0.63 * hz, () => {}));
+    this.sonra(720 * hz, () => !this.bitti && this.mermi("ates", this.bas.x, this.bas.y + 110, p.x, p.y - 20, 0.63 * hz, () => {}));
   }
   tasYagmuru(ay, hz) {
     this.kukre(1.2 * hz);
@@ -1389,24 +1431,25 @@ class Bekci extends Phaser.Scene {
     y.forEach(([x, yy], i) => {
       let p = this.zemin(x, yy),
         s = (1.35 + i * 0.16) * hz;
-      this.uyar("daire", p.x, p.y, 170, 82, s, (o) => (this.krater(p.x, p.y, 0.72), this.cameras.main.shake(130, 0.006), V("ses_dusman_kemik_dev_saldiri", { volume: 0.7, minGapMs: 80 }), this.ez(o, 84)));
-      this.time.delayedCall((s - 0.5) * 1000, () => !this.bitti && this.mermi("tas", p.x + 90, this.gorunur.y0 - 200, p.x, p.y - 80, 0.5, () => {}));
+      this.uyar("daire", p.x, p.y, 170, 82, s, (o) => (this.krater(p.x, p.y, 0.72), this.sars(130, 0.006), V("ses_dusman_kemik_dev_saldiri", { volume: 0.7, minGapMs: 80 }), this.ez(o, 84)));
+      this.sonra((s - 0.5) * 1000, () => !this.bitti && this.mermi("tas", p.x + 90, this.gorunur.y0 - 200, p.x, p.y - 80, 0.5, () => {}));
     });
   }
   krater(x, y, o = 1) {
+    if (this.atla) return;
     let c = this.add.image(x, y + 6, "bk_krater").setDepth(-720);
     (c.setScale((560 * o) / c.width).setAlpha(0.95), this.tweens.add({ targets: c, alpha: 0, delay: 2600, duration: 1400, onComplete: () => c.destroy() }), this.fx.dust(x, y, !0), this.fx.dust(x + 60, y + 10, !0));
   }
   kukre(s) {
-    ((this.agiz = s), Ie("ses_boss_kemik_krali_yetenek", "boss_uyari", { volume: 0.8, minGapMs: 900 }), this.cameras.main.shake(s * 500, 0.003));
+    ((this.agiz = s), Ie("ses_boss_kemik_krali_yetenek", "boss_uyari", { volume: 0.8, minGapMs: 900 }), this.sars(s * 500, 0.003));
   }
   kiril() {
     this.evre = 2;
-    ((this.uyarilar.forEach((o) => o.i.destroy()), (this.uyarilar = [])), (this.saldiriT = 2.4));
+    ((this.uyarilar.forEach((o) => o.i.destroy()), (this.uyarilar = [])), (this.saldiriT = 1.6));
     for (let y of ["u", "y"]) this.kol[y].sira = [{ x: BK_KOK.x + BK_OMUZ[y].x * 1.12 + (y === "u" ? -420 : 420), y: 760, s: 0.45, e: "Cubic.easeOut" }, { x: BK_KOK.x + BK_OMUZ[y].x * 1.12 + (y === "u" ? -440 : 440), y: 740, s: 0.7, e: "Linear" }, { ...BK_BOS[y], s: 0.7, e: "Sine.easeInOut" }];
-    (this.kukre(1.4), this.cameras.main.flash(260, 190, 120, 255), this.cameras.main.shake(700, 0.012));
+    (this.kukre(1.4), this.atla || this.cameras.main.flash(260, 190, 120, 255), this.sars(700, 0.012));
     for (let ad of ["govde", "ust_y", "on_y", "ust_u", "on_u"]) this.gov[ad].setTexture("bk_" + ad + "_k").setDisplayOrigin(...(BK_PARCA[ad] ?? [0, 0]).slice(0, 2));
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < 9 && !this.atla; i++) {
       let t = wt(this.add.image(1960 + (Math.random() - 0.5) * 420, 820 + Math.random() * 260, "bk_tas"), 60 + Math.random() * 70).setDepth(2900),
         a = Math.random() * Math.PI * 2;
       this.tweens.add({ targets: t, x: t.x + Math.cos(a) * 520, y: t.y + 260 + Math.random() * 320, angle: 400 * (Math.random() - 0.5), duration: 900, ease: "Quad.In", onComplete: () => t.destroy() });
@@ -1414,28 +1457,50 @@ class Bekci extends Phaser.Scene {
     (this.fx.burst(1960, 900, "parcacik", 30, 11032055, 460, 800, 3), this.fx.ring(1960, 1200, 620, 11032055, 700, 16), V("ses_dusman_kemik_dev_olum", { volume: 1 }));
     this.events.emit("evre2");
   }
-  buyu(h) {
-    if (!h.sag || h.buyuT > 0 || this.bitti || this.dusuyor || this.yuk > 60) return;
-    let sp = h.def.spells[0],
+  buyu(h, b) {
+    if (!h.sag || this.bitti || this.dusuyor || this.yuk > 60) return !1;
+    let id = b.sp.id,
       g = h.vurus * (h.carp.buyuGuc ?? 1);
-    h.buyuT = h.buyuTam = sp.cooldown * 0.45 * (1 - (tac("buyu") * TAC.buyu.adim) / 100) * (h.carp.bekleme ?? 1);
     if (Q(h.sanat + "_yetenek")) ((h.yuz = this.bas.x > h.x ? 1 : -1), h.oyna(h.sanat + "_yetenek", 0.85));
-    Ie("ses_kahraman_" + h.id + "_buyu" + (Jt === "en" ? "_en" : ""), null, { volume: 0.95, minGapMs: 1200, maxLive: 1, detune: 0 });
+    Ie("ses_kahraman_" + h.id + "_buyu" + (Jt === "en" ? "_en" : ""), null, { volume: 0.95, minGapMs: 4000, maxLive: 1, detune: 0 });
     let vur = (n, ad, x, y) => {
-      for (let i = 0; i < ad; i++) this.time.delayedCall(i * 160, () => this.hasar(n * (0.9 + Math.random() * 0.2), i === ad - 1, x + (Math.random() - 0.5) * 160, y + (Math.random() - 0.5) * 120));
-    };
-    if (h.id === "aldric") {
-      this.kalkanT = 7;
+        for (let i = 0; i < ad; i++) this.sonra(i * 130, () => this.hasar(n * (0.9 + Math.random() * 0.2), i === ad - 1, x + (Math.random() - 0.5) * 160, y + (Math.random() - 0.5) * 120, h, id));
+      },
+      sersem = (sn) => {
+        ((this.sersemT = Math.max(this.sersemT, sn)), this.uyarilar.forEach((o) => o.i.destroy()), (this.uyarilar = []));
+        for (let y of ["u", "y"]) this.kol[y].sira = [{ ...BK_BOS[y], y: BK_BOS[y].y + 30, s: 0.4, e: "Quad.easeOut" }];
+      },
+      bx = this.bas.x + 60,
+      by = this.bas.y + 180;
+    if (id === "royalGuard") {
+      this.kalkanT = 4;
       for (let q of this.kahr) if (q.sag) (this.fx.efx("efx_kraliyet_muhafizi", q.x, q.y, 330, { max: 4 }), this.fx.ring(q.x, q.y, 130, 13081150, 500, 9));
-      vur(16 * g, 2, 1900, 1000);
-    } else if (h.id === "sarya") (this.fx.efx("efx_kuzgun_suru", this.bas.x + 60, this.bas.y + 130, 900, { max: 1 }), this.time.delayedCall(350, () => vur(17 * g, 6, this.bas.x + 60, this.bas.y + 180)));
-    else if (h.id === "velmora") (this.fx.efx("efx_meteor", 1930, 960, 1150, { max: 1 }), this.time.delayedCall(700, () => (this.cameras.main.shake(260, 0.01), this.fx.explosion(1930, 900, 300), vur(80 * g, 1, 1930, 860))));
-    else {
-      ((this.sersemT = 2.6), this.uyarilar.forEach((o) => o.i.destroy()), (this.uyarilar = []));
-      for (let y of ["u", "y"]) this.kol[y].sira = [{ ...BK_BOS[y], y: BK_BOS[y].y + 30, s: 0.4, e: "Quad.easeOut" }];
-      (this.fx.ring(h.x, h.y, 420, 16757575, 600, 14), this.fx.ring(1960, 1200, 560, 16757575, 700, 14), this.cameras.main.shake(320, 0.01), V("ses_dusman_kemik_dev_saldiri", { volume: 1 }), vur(60 * g, 1, 1900, 1000));
+      vur(20 * g, 2, 1900, 1000);
+    } else if (id === "shieldWall") {
+      // sur Vorgath'ın önüne iner: hamlesi yarıda kalır
+      (sersem(1.5), this.fx.efx("efx_kalkan_duvari", 1880, 1330, 760, { max: 1 }), this.sars(220, 0.008), vur(48 * g, 1, 1880, 1050));
+    } else if (id === "ravenSwarm") (this.fx.efx("efx_kuzgun_suru", bx, by - 50, 900, { max: 1 }), this.sonra(350, () => vur(17 * g, 6, bx, by)));
+    else if (id === "huntersMark") {
+      ((this.muhurT = 5), this.fx.efx("efx_avci_isareti", bx, by - 60, 620, { max: 1 }), this.fx.ring(bx, by, 260, 14172722, 600, 12), vur(40 * g, 1, bx, by));
+    } else if (id === "meteor") (this.fx.efx("efx_meteor", 1930, 960, 1150, { max: 1 }), this.sonra(700, () => (this.sars(260, 0.01), this.fx.explosion(1930, 900, 300), vur(90 * g, 1, 1930, 860))));
+    else if (id === "elementStorm")
+      ["efx_yildirim", "efx_ates", "efx_buz", "efx_yildirim", "efx_ates"].forEach((k, i) =>
+        this.sonra(i * 190, () => {
+          let x = 1780 + Math.random() * 340,
+            y = 760 + Math.random() * 360;
+          (this.fx.efx(k, x, y, 520, { max: 3 }), this.fx.flash(x, y, [9426677, 16751168, 8442111][i % 3], 200, 260), vur(24 * g, 1, x, y));
+        }),
+      );
+    else if (id === "forgeFire") {
+      this.kizT = 5;
+      for (let q of this.kahr) if (q.sag) ((q.can = Math.min(q.canT, q.can + q.canT * 0.12)), this.fx.efx("efx_ates", q.x, q.y - 30, 300, { max: 4 }), this.fx.ring(q.x, q.y, 140, 16757575, 500, 9));
+      vur(26 * g, 1, 1900, 1000);
+    } else {
+      sersem(1.8);
+      (this.fx.efx("efx_ors_darbesi", h.x + h.yuz * 150, h.y, 620, { max: 1 }), this.fx.ring(h.x, h.y, 420, 16757575, 600, 14), this.sars(320, 0.01), V("ses_dusman_kemik_dev_saldiri", { volume: 1 }), vur(64 * g, 1, 1900, 1000));
     }
-    this.events.emit("buyu", h);
+    this.events.emit("buyu", h, b);
+    return !0;
   }
   // ===== kukla =====
   koy(ad, lx, ly, r, o, yuk = 0) {
@@ -1513,10 +1578,9 @@ class Bekci extends Phaser.Scene {
     ((k.x = a.x0 + (a.x - a.x0) * f), (k.y = a.y00 + (a.y - a.y00) * f), a.her?.());
     if (p >= 1) (a.bit?.(), k.sira.shift());
   }
-  update(_, dms) {
-    if (!this.basladi || this.dur) return;
-    let e = Math.min(0.05, dms / 1000);
+  adim(e) {
     this.t += e;
+    this.isAdim(e);
     if (!this.bitti) {
       if (this.yuk <= 0 && !this.dusuyor) {
         this.sure -= e;
@@ -1532,6 +1596,8 @@ class Bekci extends Phaser.Scene {
       if (p >= 1) ((this.yukA = null), a.cb?.());
     }
     if (this.kalkanT > 0) this.kalkanT -= e;
+    if (this.kizT > 0) this.kizT -= e;
+    if (this.muhurT > 0) this.muhurT -= e;
     if (this.agiz > 0) this.agiz -= e;
     for (let y of ["u", "y"]) {
       let k = this.kol[y];
@@ -1570,7 +1636,7 @@ class Bekci extends Phaser.Scene {
   bitir() {
     if (this.bitti) return;
     this.bitti = !0;
-    (this.uyarilar.forEach((o) => o.i.destroy()), (this.uyarilar = []), (this.surukle = null));
+    (this.uyarilar.forEach((o) => o.i.destroy()), (this.uyarilar = []));
     let kay = bekciKayit(),
       oran = this.sevPuan / this.canT,
       sn = bekciSandik(oran),
@@ -1592,8 +1658,28 @@ class Bekci extends Phaser.Scene {
     Lig.puanYaz(kay.bugun);
     this.itt = Ittifak.puan(ittBekciPuan(this.yikim + oran));
     this.kukre(1.1);
-    this.time.delayedCall(1100, () => this.events.emit("sonuc", { yikim: this.yikim, oran, sn, od, tas, rekor, puan, bugun: kay.bugun }));
+    this.sonra(1100, () => this.events.emit("sonuc", { yikim: this.yikim, oran, sn, od, tas, rekor, puan, bugun: kay.bugun }));
   }
+}
+
+// arena takımı: açılan her kahraman yanına katılır, kilitliler soluk durur ve ne zaman geleceğini söyler
+function arTakim(sc, t, x, y, dx, dy, r) {
+  BK_SIRA.slice()
+    .sort((a, b) => kahramanKatilim(a) - kahramanKatilim(b))
+    .forEach((id, i) => {
+      let ac = kahramanAcik(id),
+        k = sc.add.container(x + dx * i, y + dy * i),
+        p = Ae(sc, 0, 0, r, "kahraman_" + id + "_portre", he[id].color);
+      k.add(p.setAlpha(ac ? 1 : 0.35));
+      if (M("brf_kahraman_yuva")) {
+        let f = sc.add.image(0, 0, "brf_kahraman_yuva");
+        k.add(f.setScale((r * 2 + 8) / 0.743 / f.width).setAlpha(ac ? 1 : 0.6));
+      }
+      if (!ac) k.add(wt(C(sc, 0, 0, "ikon_kilit", 1).setOrigin(0.5), r * 0.9));
+      let zn = sc.add.zone(0, 0, r * 2.2, r * 2.2).setInteractive({ useHandCursor: !0 }),
+        ad = m(he[id].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0];
+      (zn.on("pointerup", () => sc.toast(ac ? ad + "  ·  " + m("ar.sev", { n: Ne(P().heroXp[id] ?? 0) }) : m("ar.katilir", { ad, n: kahramanKatilim(id) }))), k.add(zn), t.add(k));
+    });
 }
 
 class BekciHud extends Phaser.Scene {
@@ -1625,16 +1711,11 @@ class BekciHud extends Phaser.Scene {
     Cam(this, c.list.at(-2), c);
     hs(this, T - 92 - Be, 80, 126, "ikon_duraklat", () => this.duraklat());
     this.yuvaKur();
-    // parmak bu bölgelerdeyken arenaya emir gitmez
-    b.hudUstu = (e) => {
-      let p = this.cameras.main.getWorldPoint(e.x, e.y);
-      return (p.y > w - 225 && p.x < Be + 20 + 182 * b.kahr.length) || (p.y < 160 && p.x > T - 180 - Be);
-    };
+    this.altKur();
     b.events.on("evre2", () => this.duyur(m("bk.evre2")));
     b.events.on("uyanis", (n) => (ad.setText(G(m("bk.kisa")) + "  ·  " + m("bk.sev", { n })), this.duyur(m("bk.uyandi", { n }), 2600)));
     b.events.once("sonuc", (s) => this.sonuc(s));
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => (b.events.off("evre2"), b.events.off("uyanis"), b.events.off("sonuc")));
-    if (!(P().bekciOgren > 1)) ((P().bekciOgren = (P().bekciOgren ?? 0) + 1), j(), this.time.delayedCall(1700, () => this.duyur(m("bk.ogren1"), 4200)), this.time.delayedCall(6200, () => this.duyur(m("bk.ogren2"), 4200)));
   }
   duyur(t, s = 2400) {
     this.dy?.destroy();
@@ -1659,39 +1740,120 @@ class BekciHud extends Phaser.Scene {
   yuvaAdim() {
     for (let y of this.yuva) {
       let h = y.h,
-        c = y.cd;
-      y.can.width = 116 * Math.max(0, h.can / h.canT);
-      y.can.fillColor = h.can / h.canT < 0.35 ? 14172722 : 6992200;
+        o = h.can / h.canT;
+      y.can.width = 116 * Math.max(0, o);
+      y.can.fillColor = o < 0.35 ? 14172722 : 6992200;
       y.por.setAlpha(h.sag ? 1 : 0.4);
-      c.clear();
-      let kal = h.sag ? Math.max(0, h.buyuT) : h.kalkT;
-      if (kal > 0) (c.fillStyle(0, 0.62), c.slice(0, 0, 62, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, kal / (h.sag ? (h.buyuTam ?? 6) : 12)), !1), c.fillPath());
-      let t = kal > 0 ? String(Math.ceil(kal)) : "";
-      if (y.yaz.text !== t) (y.yaz.setText(t), y.isk.setVisible(!t), y.ik.setAlpha(t ? 0.55 : 1), !t && this.tweens.add({ targets: y.ik, scale: 1.25, yoyo: !0, duration: 200 }));
+      for (let q of y.yet) {
+        let c = q.cd,
+          kal = h.sag ? Math.max(0, q.b.t) / q.b.tam : 1;
+        c.clear();
+        if (kal > 0) (c.fillStyle(0, 0.62), c.slice(0, 0, 32, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, kal), !1), c.fillPath());
+        q.ik.setAlpha(kal > 0 ? 0.7 : 1);
+      }
     }
   }
   yuvaKur() {
     let b = this.b;
-    // portreler: dokununca büyü; can çubuğu altında
+    // portreler: kahraman kendisi savaşır; can çubuğu altta, yetenekleri yanında dolar
     this.yuva = b.kahr.map((h, i) => {
-      let x = Be + 100 + i * 182, // çentik ve yuvarlak köşe payı (28 Ara)
+      let x = Be + 92 + i * 196, // çentik ve yuvarlak köşe payı (28 Ara)
         y = w - 118,
         k = this.add.container(x, y),
         por = Ae(this, 0, 0, 62, "kahraman_" + h.id + "_portre", h.def.color),
-        f = this.add.image(0, 0, "brf_kahraman_yuva");
+        f = this.add.image(0, 0, "brf_kahraman_yuva"),
+        cz = [this.add.rectangle(-60, 90, 120, 16, 1311753).setOrigin(0, 0.5).setStrokeStyle(3, 9072444), this.add.rectangle(-58, 90, 116, 11, 6992200).setOrigin(0, 0.5)];
       (f.setScale((62 * 2 + 8) / 0.743 / f.width), f.setY(0.006 * f.displayHeight));
-      let isk = this.add.image(0, 0, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setTint(16766080);
-      isk.setScale(150 / isk.width);
-      let ik = this.add.container(56, -52, [isk, this.add.circle(0, 0, 40, 14200904), this.add.circle(0, 0, 36, 858168), wt(C(this, 0, 0, buyuIkon(h.id, 0, h.def.spells[0].id), 1).setOrigin(0.5), 70)]),
-        cd = this.add.graphics(),
-        yaz = Yazi(this, 0, 0, "", { ...Z(46) }),
-        cz = [this.add.rectangle(-60, 90, 120, 16, 1311753).setOrigin(0, 0.5).setStrokeStyle(3, 9072444), this.add.rectangle(-58, 90, 116, 11, 6992200).setOrigin(0, 0.5)],
-        zn = this.add.zone(0, 0, 172, 190).setInteractive({ useHandCursor: !0 });
-      (zn.on("pointerdown", () => ((b.secili = h), b.buyu(h))), k.add([por, f, ik, cd, yaz, ...cz, zn]));
+      k.add([por, f, ...cz]);
+      let yet = h.buyuler.map((q, n) => {
+        let ik = this.add.container(66, n ? 34 : -44, [this.add.circle(0, 0, 36, 14200904), this.add.circle(0, 0, 32, 858168), wt(C(this, 0, 0, buyuIkon(h.id, q.i, q.sp.id), 1).setOrigin(0.5), 60)]),
+          cd = this.add.graphics();
+        (ik.add(cd), k.add(ik));
+        return { b: q, ik, cd };
+      });
       // günün kahramanı: portrenin üstünde taç
       if (h.gunun && M("ikon_tac")) k.add([this.add.image(-52, -58, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setTint(16766080).setDisplaySize(130, 130), wt(C(this, -52, -60, "ikon_tac", 1).setOrigin(0.5), 74)]);
-      return { h, k, cd, yaz, can: cz[1], por, ik, isk };
+      return { h, k, yet, can: cz[1], por };
     });
+    // yetenek yapıldığında adı kahramanın başında görünür, simgesi parlar
+    let ses = (h, q) => {
+      if (b.atla) return;
+      b.fx.floatText(h.x, h.y - 300, m(q.sp.nameKey), h.taraf ? "#ffb29a" : "#ffe39a", 46);
+      let ik = this.yuva.find((y) => y.h === h)?.yet.find((y) => y.b === q)?.ik;
+      ik && this.tweens.add({ targets: ik, scale: 1.35, yoyo: !0, duration: 180 });
+    };
+    b.events.on("buyu", ses);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => b.events.off("buyu", ses));
+  }
+  // sağ alt: hız ve hemen tamamla
+  altKur() {
+    let b = this.b,
+      y = w - 92,
+      ta = F(this, T - Be - 60 - 180, y, 360, 92, m("ar.tamamla"), () => b.tamamla(), "gold", { size: 32 }),
+      hz = hs(this, T - Be - 60 - 360 - 128, y, 126, "ikon_hiz", () => (b.hizVer(b.speed === 2 ? 1 : 2), yz.setText(b.speed + "×"))),
+      yz = Yazi(this, 40, 40, b.speed + "×", { ...rolStil("deger_altin"), stroke: "#080c24", strokeThickness: 8 });
+    // hız değeri savaş ekranındaki gibi koyu rozette
+    let rz = this.add.graphics();
+    (rz.fillStyle(526116, 1), rz.fillRoundedRect(7, 21, 66, 38, 19), rz.lineStyle(2.5, 14200904, 1), rz.strokeRoundedRect(7, 21, 66, 38, 19));
+    hz.add([rz, yz]);
+    this.alt = [ta, hz];
+  }
+  // ===== savaş raporu =====
+  raporAc() {
+    let b = this.b,
+      tk = b.rak ? [b.kahr, b.rak] : [b.kahr],
+      PW = 1720,
+      H = tk.length > 1 ? 116 : 130,
+      PH = (tk.length > 1 ? 240 : 190) + 80 + (Math.max(...tk.map((l) => l.length)) - 1) * H + 220, // pencere takım kadar
+      sec = 0,
+      dis = this.add.container(T / 2, w / 2 + 20).setDepth(200),
+      k = Tt(this, 0.55),
+      ic = this.add.container(0, 0),
+      olc = Math.min(1, (T - 60) / (PW + 60)),
+      top = (l, a) => l.reduce((t, h) => t + h.ist[a], 0),
+      en = Math.max(1, ...tk.flat().map((h) => h.ist.vur)),
+      X = [-PW / 2 + 150, -PW / 2 + 226, -PW / 2 + 520, 120, 325, 520]; // portre, ad, vurduğu, yediği, engellediği, yetenekler
+    (k.setPosition(-T / 2 - 1500, -w / 2 - 800), dis.add([k, pe(this, 0, 0, PW, PH, m("ar.rapor")), ic]));
+    let ciz = () => {
+      ic.removeAll(!0);
+      let l = tk[sec],
+        y0 = -PH / 2 + (tk.length > 1 ? 240 : 190),
+        baslik = (x, t, o = 0) => ic.add(Yazi(this, x, y0, t, z(30, "#cdbd92", "800"), 0, o));
+      if (tk.length > 1)
+        tk.forEach((q, i) => ic.add(F(this, (i ? 1 : -1) * 235, -PH / 2 + 158, 440, 80, i ? rakipAd(b.data0.rakip) : m("lig.sen"), () => ((sec = i), ciz()), i === sec ? "gold" : "stone", { size: 32 })));
+      (baslik(X[2], m("ar.vurdu")), baslik(X[3], m("ar.yedi"), 0.5), baslik(X[4], m("ar.engel"), 0.5), baslik(X[5] - 60, m("ar.yetenek")));
+      let iyi = [...l].sort((a, c) => c.ist.vur - a.ist.vur)[0];
+      l.forEach((h, i) => {
+        let y = y0 + 80 + i * H,
+          s = h.ist,
+          GB = 330;
+        (ic.add(Ae(this, X[0], y, 40, "kahraman_" + h.id + "_portre", h.def.color)));
+        if (M("brf_kahraman_yuva")) {
+          let f = this.add.image(X[0], y, "brf_kahraman_yuva");
+          ic.add(f.setScale(88 / 0.743 / f.width));
+        }
+        if (h === iyi && s.vur > 0 && M("ikon_tac")) ic.add(wt(C(this, X[0] - 40, y - 34, "ikon_tac", 1).setOrigin(0.5), 48));
+        ic.add(Yazi(this, X[1], y - 18, m(h.def.nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0], z(34, "#f4dc90", "900"), 0, 0));
+        ic.add(Yazi(this, X[1], y + 24, (h.sev ? m("ar.sev", { n: h.sev }) : "") + (s.dusme ? "  ·  " + m("ar.dustu", { n: s.dusme }) : ""), z(29, "#d9d0b8", "800"), 285, 0));
+        // vurduğu hasar: çubuk iki takım arasında karşılaştırılır
+        (ic.add(Yazi(this, X[2], y - 24, sayiYaz(Math.round(s.vur)), z(36, "#ffffff", "900"), 0, 0)),
+          ic.add([this.add.rectangle(X[2], y + 8, GB, 14, 1311753).setOrigin(0, 0.5), this.add.rectangle(X[2], y + 8, Math.max(2, (GB * s.vur) / en), 14, sec ? 12986408 : 3049420).setOrigin(0, 0.5)]),
+          ic.add(Yazi(this, X[2], y + 40, m("ar.enb", { n: sayiYaz(Math.round(s.enb)), k: s.kritik }), z(28, "#cdbd92", "800"), GB + 40, 0)));
+        ic.add(Yazi(this, X[3], y, sayiYaz(Math.round(s.alinan)), z(34, "#ffb29a", "900")));
+        ic.add(Yazi(this, X[4], y, sayiYaz(Math.round(s.engel)), z(34, "#9fd0ff", "900")));
+        h.buyuler.forEach((q, n) => {
+          let x = X[5] - 30 + n * 150,
+            v = s.yet[q.sp.id] ?? { n: 0, d: 0 };
+          ic.add([this.add.circle(x, y - 12, 34, 14200904), this.add.circle(x, y - 12, 31, 858168), wt(C(this, x, y - 12, buyuIkon(h.id, q.i, q.sp.id), 1).setOrigin(0.5), 58)]);
+          ic.add(Yazi(this, x + 42, y - 14, "×" + v.n, z(28, "#ffffff", "900"), 0, 0));
+          ic.add(Yazi(this, x, y + 38, v.d ? sayiYaz(Math.round(v.d)) : m("ar.destek"), z(28, "#ffd27a", "800"), 140));
+        });
+      });
+      let ya = PH / 2 - 104;
+      ic.add(Yazi(this, -PW / 2 + 110, ya, m("ar.toplam", { v: sayiYaz(Math.round(top(l, "vur"))), y: sayiYaz(Math.round(top(l, "alinan"))) }), z(32, "#ffcf7a", "900"), PW - 640, 0));
+      ic.add(F(this, PW / 2 - 290, ya, 380, 92, m("ar.kapat"), () => dis.destroy(), "gold", { size: 32 }));
+    };
+    (ciz(), dis.setScale(olc), this.pn?.setVisible(!1), dis.once("destroy", () => this.pn?.scene && this.pn.setVisible(!0)));
   }
   pencere(bas, PW, PH) {
     let c = (this.pn = this.add.container(T / 2, w / 2 + 20).setDepth(100)),
@@ -1709,6 +1871,7 @@ class BekciHud extends Phaser.Scene {
   }
   sonuc(s) {
     (this.dy?.destroy(), odulSesi(this));
+    this.alt.forEach((q) => q.setVisible(!1));
     let hak = bekciHak(),
       reklam = !hak && !(bekciKayit().ek > 0),
       c = this.pencere(m(s.yikim ? "bk.zafer" : "bk.sonuc"), 1040, 740),
@@ -1730,6 +1893,7 @@ class BekciHud extends Phaser.Scene {
       ol = Math.min(1, 900 / Math.max(1, top)),
       x = (-top * ol) / 2;
     for (let k of ks) (k.setX(x).setScale(ol), (x += (k.gen + 50) * ol), c.add(k));
+    c.add(F(this, 330, -205, 240, 80, m("ar.rapor2"), () => this.raporAc(), "stone", { size: 28 }));
     let alt = Yazi(this, 0, 180, m(s.yikim ? "bk.sonraki" : "bk.ipucu", { n: this.b.sev }), z(30, "#e9e1cc", "800"), 820);
     c.add(alt);
     // ligdeki yeni yeri: geldiğinde aynı satıra yazılır
@@ -1754,10 +1918,10 @@ async function bekciEkHak(sc) {
 
 // ===== TAHT DÜELLOSU: dört kahramana karşı başka bir oyuncunun dört kahramanı (27 Ara). =====
 // Rakip çevrimiçi değildir: ligdeki satırında duran takım özetiyle (can, güç) kurulur, onu oyun yönetir. Altyapı Bekci sahnesidir.
-var DU_SURE = 75,
+var DU_SURE = 40, // otomatik savaş (31 Ara)
   DU_HAK = 5,
-  DU_CAN = 1.7,
-  DU_YER = { aldric: [1040, 1330], thorgar: [900, 1580], sarya: [640, 1190], velmora: [560, 1470] };
+  DU_CAN = 1.15,
+  DU_YER = { aldric: [1240, 1330], thorgar: [1120, 1570], sarya: [800, 1190], velmora: [720, 1470] };
 
 function duelloKayit() {
   let d = (P().duello ??= { kupa: 0, gun: 0, kul: 0, galip: 0 });
@@ -1773,7 +1937,7 @@ function takimOzet() {
     .map((id) => {
       let c = heroCarpan(id),
         g = (1 + (Ne(P().heroXp[id] ?? 0) - 1) * 0.06) * (1 + (tac("kahraman") * TAC.kahraman.adim) / 100);
-      return id + ":" + Math.round(he[id].hp * g * c.can * 1.6) + "," + Math.round(g * c.guc * 100);
+      return id + ":" + Math.round(he[id].hp * g * c.can * 1.6) + "," + Math.round(g * c.guc * 100) + "," + Ne(P().heroXp[id] ?? 0);
     })
     .join("|");
 }
@@ -1781,8 +1945,8 @@ function takimAc(s) {
   let o = {};
   for (let p of String(s ?? "").split("|")) {
     let [id, v] = p.split(":"),
-      [c, g] = (v ?? "").split(",").map(Number);
-    if (he[id] && c > 0 && g > 0) o[id] = { can: Math.min(c, 5e6), guc: Math.min(g / 100, 5e4) };
+      [c, g, l] = (v ?? "").split(",").map(Number);
+    if (he[id] && c > 0 && g > 0) o[id] = { can: Math.min(c, 5e6), guc: Math.min(g / 100, 5e4), sev: Phaser.Math.Clamp(l || 1, 1, SEVIYE_SON) };
   }
   return o;
 }
@@ -1790,7 +1954,7 @@ function takimAc(s) {
 function duelloMuhafiz(i) {
   let k = [0.7, 0.85, 1][i % 3],
     t = takimAc(takimOzet());
-  return { muhafiz: i % 3, uid: null, h: BK_SIRA[(ligGun() + i) % 4], w: Math.round(kralGucu().toplam * k), k: Math.max(0, duelloKayit().kupa + [-20, 0, 25][i % 3]), t: Object.entries(t).map(([id, q]) => id + ":" + Math.round(q.can * k) + "," + Math.round(q.guc * k * 100)).join("|") };
+  return { muhafiz: i % 3, uid: null, h: BK_SIRA[(ligGun() + i) % 4], w: Math.round(kralGucu().toplam * k), k: Math.max(0, duelloKayit().kupa + [-20, 0, 25][i % 3]), t: Object.entries(t).map(([id, q]) => id + ":" + Math.round(q.can * k) + "," + Math.round(q.guc * k * 100) + "," + q.sev).join("|") };
 }
 function rakipAd(r) {
   return r.uid ? ligAd(r) : m("du.muhafiz" + (r.muhafiz ?? 0));
@@ -1800,9 +1964,11 @@ class DuelloKahraman extends BekciKahraman {
   constructor(s, id, x, y, taraf, veri) {
     super(s, id, x, y);
     ((this.taraf = taraf), (this.gunun = !1));
+    if (veri) this.sev = veri.sev;
     if (veri) ((this.guc = veri.guc), (this.carp = { hiz: 1, kritik: 0.05, bekleme: 1, buyuGuc: 1 }), (this.canT = veri.can));
     this.can = this.canT = Math.round(this.canT * DU_CAN);
-    ((this.yuz = taraf ? -1 : 1), (this.emirT = 0), (this.sersem = 0), (this.dusun = 0.6 + Math.random()), (this.buyuT = 7 + Math.random() * 3));
+    ((this.yuz = taraf ? -1 : 1), (this.emirT = 0), (this.sersem = 0), (this.muhur = 0));
+    this.buyuKur(0.24);
     if (this.isaret) {
       let hk = taraf ? "du_halka_k" : "du_halka_m";
       M(hk) && this.isaret.setTexture(hk).setDisplaySize(212, 74);
@@ -1815,7 +1981,7 @@ class DuelloKahraman extends BekciKahraman {
   }
   git(x, y) {
     super.git(x, y);
-    this.emirT = 1.1;
+    this.emirT = 0.9;
   }
   hedefSec() {
     let en = null,
@@ -1827,16 +1993,22 @@ class DuelloKahraman extends BekciKahraman {
     }
     ((this.hedef = en), (this.uzak = d0));
   }
-  darbe(n, vuran) {
+  darbe(n, vuran, kr, sp) {
     if (!this.sag || this.s.bitti) return;
-    if (this.s.kal[this.taraf] > 0) n *= 0.45;
+    if (this.muhur > 0) n *= 1.35;
+    // savaş uzadıkça iki taraf da daha sert vurur: denk takımlar da 25 saniyede sonuçlanır
+    n *= 1 + Math.max(0, this.s.t - 13) * 0.12;
+    let ham = n;
+    if (this.s.kal[this.taraf] > 0) n *= 0.5;
     n = Math.max(1, Math.round(n * (1 - this.def.armor * 0.7)));
+    ((this.ist.alinan += Math.min(n, this.can)), (this.ist.engel += Math.max(0, ham - n)));
+    arVurdu(vuran, Math.min(n, this.can), kr, sp);
     this.can -= n;
-    this.s.fx.damageNumber(this.x, this.y - 230, n, !1);
+    this.s.fx.damageNumber(this.x, this.y - 230, n, !!kr);
     this.img.setTint(16746632);
-    this.s.time.delayedCall(90, () => this.img.scene && this.img.clearTint());
+    this.s.sonra(90, () => this.img.scene && this.img.clearTint());
     if (this.can > 0) return;
-    ((this.can = 0), (this.sag = !1), (this.kalkT = 0), (this.tek = null));
+    ((this.can = 0), (this.sag = !1), (this.kalkT = 0), (this.ist.dusme = 1), (this.tek = null));
     (Ie("ses_kahraman_" + this.id + "_olum", "death", { volume: 0.9 }), this.s.fx.dust(this.x, this.y, !0));
     if (Q(this.sanat + "_olum")) this.oyna(this.sanat + "_olum", 0.9, !0);
     else this.img.setVisible(!1);
@@ -1851,7 +2023,7 @@ class DuelloKahraman extends BekciKahraman {
       if (t.t >= t.sure && !t.tut) this.tek = null;
     }
     if (this.sag && s.basladiT <= 0 && !s.bitti) {
-      if (this.buyuT > 0) this.buyuT -= e;
+      if (this.muhur > 0) this.muhur -= e;
       if (this.sersem > 0) this.sersem -= e;
       else {
         this.hedefSec();
@@ -1873,7 +2045,7 @@ class DuelloKahraman extends BekciKahraman {
           dy = this.hy - this.y,
           u = Math.hypot(dx, dy);
         if (u > 10) {
-          let ad = Math.min(u, this.def.speed * (emir ? 3.1 : 2.3) * e),
+          let ad = Math.min(u, this.def.speed * (emir ? 3.6 : 3.4) * e),
             k = this.sanat + "_yuru",
             dik = Math.abs(dy) > Math.abs(dx) * 1.15 && this.sanat + "_yuru" + (dy > 0 ? "_on" : "_arka");
           ((this.x += (dx / u) * ad), (this.y += (dy / u) * ad));
@@ -1884,18 +2056,14 @@ class DuelloKahraman extends BekciKahraman {
           this.yuz = q.x >= this.x ? 1 : -1;
           this.vurT -= e;
           if (this.uzak <= this.menzil * 1.12) {
-            if (this.vurT <= 0) ((this.vurT = this.def.rate / (this.carp.hiz ?? 1)), this.vur());
+            if (this.vurT <= 0) ((this.vurT = (this.def.rate * AR_VURUS) / ((this.carp.hiz ?? 1) * (s.kiz[this.taraf] > 0 ? 1.35 : 1))), this.vur());
             if (!this.tek) {
               let k = this.sanat + "_saldiri";
-              (this.sayfa(k), Se(this.img, k, (1 - Math.max(0, this.vurT) / this.def.rate + ui) % 1));
+              (this.sayfa(k), Se(this.img, k, (1 - Math.max(0, this.vurT) / (this.def.rate * AR_VURUS) + ui) % 1));
             }
           }
         }
-        // rakip takımı oyun yönetir: büyüsünü bekletmeden yapar, işaretten kaçmaya çalışır
-        if (this.taraf && (this.dusun -= e) <= 0) {
-          this.dusun = 0.35 + Math.random() * 0.5;
-          if (this.buyuT <= 0 && Math.random() < 0.55) s.buyu(this);
-        }
+        if (!emir && q && this.uzak < 1000) this.buyuAdim(e);
       }
     } else if (!this.tek && this.sag) {
       let k = Q(this.sanat + "_bekle") ? this.sanat + "_bekle" : this.sanat + "_yuru";
@@ -1903,7 +2071,7 @@ class DuelloKahraman extends BekciKahraman {
     }
     this.img.setPosition(this.x, this.y).setDepth(this.y);
     this.golge.setPosition(this.x, this.y).setDepth(-800);
-    this.isaret?.setPosition(this.x, this.y).setDepth(-799).setVisible(this.sag).setAlpha(s.secili === this ? 1 : 0.8).setScale(this.isaretB[0] * (s.secili === this ? 1.2 : 1), this.isaretB[1] * (s.secili === this ? 1.2 : 1));
+    this.isaret?.setPosition(this.x, this.y).setDepth(-799).setVisible(this.sag).setAlpha(0.85);
     let by = this.y - 262;
     this.br[0].setPosition(this.x - 63, by).setDepth(2800).setVisible(this.sag);
     this.br[1].setPosition(this.x - 60, by).setDepth(2801).setVisible(this.sag);
@@ -1915,8 +2083,8 @@ class DuelloKahraman extends BekciKahraman {
       kr = Math.random() < (this.id === "sarya" ? 0.25 : 0) + (this.carp.kritik ?? 0),
       n = mt(this.def.damage) * this.guc * (kr ? 2 : 1);
     Ie("ses_kahraman_" + this.id + "_saldiri", null, { volume: 0.35, minGapMs: 260, maxLive: 1 });
-    if (this.yakin) return void s.time.delayedCall(140, () => q.sag && Math.hypot(q.x - this.x, q.y - this.y) < 330 && (s.fx.hitSpark(q.x, q.y - 120), q.darbe(n, this)));
-    s.mermi(this.id === "sarya" ? "ok" : "buyu", this.x + this.yuz * 40, this.y - 165, q.x, q.y - 120, 0.3, () => q.darbe(n, this));
+    if (this.yakin) return void s.sonra(140, () => q.sag && Math.hypot(q.x - this.x, q.y - this.y) < 330 && (s.fx.hitSpark(q.x, q.y - 120), q.darbe(n, this, kr)));
+    s.mermi(this.id === "sarya" ? "ok" : "buyu", this.x + this.yuz * 40, this.y - 165, q.x, q.y - 120, 0.3, () => q.darbe(n, this, kr));
   }
 }
 
@@ -1942,7 +2110,7 @@ class Duello extends Bekci {
   kur() {
     let kay = duelloKayit();
     ((kay.kul += 1), j());
-    ((this.sure = DU_SURE), (this.kal = [0, 0]), (this.basladiT = 2.2), (this.t = 0), (this.yuk = 0));
+    ((this.sure = DU_SURE), (this.kal = [0, 0]), (this.kiz = [0, 0]), (this.basladiT = 1.1), (this.t = 0), (this.yuk = 0));
     this.kameraKur();
     let ar = M("du_arena") ? "du_arena" : "bk_arena";
     this.add.image(0, 0, ar).setOrigin(0).setDisplaySize(3072, 2048).setDepth(-2000);
@@ -1952,11 +2120,13 @@ class Duello extends Bekci {
     this.rak = BK_SIRA.filter((id) => rt[id]).map((id) => new DuelloKahraman(this, id, ...Object.values(this.zemin(3072 - DU_YER[id][0], DU_YER[id][1])), 1, rt[id]));
     this.secili = this.kahr[0];
     this.bas = { x: 1536, y: 1000 };
-    this.girdi();
+    this.hizVer(P().arenaHiz === 2 ? 2 : 1);
     this.basladi = !0;
     this.scene.launch("DuelloHud");
     V("bolum_baslangic", { volume: 0.8 });
   }
+  // kaçışı büyü işareti kendisi yönetir (isaret)
+  kacis() {}
   zemin(x, y) {
     if (this.cukur) return super.zemin(x, y);
     let g = this.gorunur;
@@ -1970,55 +2140,66 @@ class Duello extends Bekci {
   }
   dustu(h) {
     if (!this.takim(h.taraf).some((q) => q.sag)) this.bitir(h.taraf === 1);
-    else if (h === this.secili) this.secili = this.kahr.find((q) => q.sag) ?? h;
   }
-  // büyüler yere işaretle iner: iki taraf da kaçabilir
-  buyu(h) {
-    if (!h.sag || h.buyuT > 0 || this.bitti || this.basladiT > 0 || h.sersem > 0) return;
-    let sp = h.def.spells[0],
+  // büyüler yere işaretle iner: iki takımın kahramanları da kaçmayı dener
+  buyu(h, b) {
+    if (!h.sag || this.bitti || this.basladiT > 0 || h.sersem > 0) return !1;
+    let id = b.sp.id,
       g = h.guc * (h.carp.buyuGuc ?? 1),
       kr = this.takim(1 - h.taraf).filter((q) => q.sag);
-    h.buyuT = h.buyuTam = sp.cooldown * 0.4 * (h.carp.bekleme ?? 1);
     // en kalabalık nokta
-    let hd = kr.map((q) => [q, kr.filter((r) => Math.hypot(r.x - q.x, (r.y - q.y) * 2) < 260).length]).sort((a, b) => b[1] - a[1])[0]?.[0];
-    if (!hd) return;
-    if (Q(h.sanat + "_yetenek")) ((h.yuz = hd.x > h.x ? 1 : -1), h.oyna(h.sanat + "_yetenek", 0.85));
-    Ie("ses_kahraman_" + h.id + "_buyu" + (Jt === "en" ? "_en" : ""), null, { volume: h.taraf ? 0.5 : 0.95, minGapMs: 1200, maxLive: 1, detune: 0 });
+    let hd = kr.map((q) => [q, kr.filter((r) => Math.hypot(r.x - q.x, (r.y - q.y) * 2) < 260).length]).sort((a, c) => c[1] - a[1])[0]?.[0];
+    if (!hd) return !1;
+    if (Q(h.sanat + "_yetenek")) ((h.yuz = hd.x > h.x ? 1 : -1), h.oyna(h.sanat + "_yetenek", 0.7));
+    Ie("ses_kahraman_" + h.id + "_buyu" + (Jt === "en" ? "_en" : ""), null, { volume: h.taraf ? 0.5 : 0.95, minGapMs: 4000, maxLive: 1, detune: 0 });
     let isaret = (x, y, rx, s, cb) => {
-      let o = this.uyar("daire", x, y, rx, rx * 0.48, s, cb);
-      o.hedefTaraf = 1 - h.taraf;
-      if (!h.taraf) o.i.setTint(9422591);
-      // rakip kahramanların yarısı kaçmayı dener
-      if (!h.taraf) for (let q of this.rak) if (q.sag && this.icinde(o, q) && Math.random() < 0.5) this.time.delayedCall(320 + Math.random() * 300, () => q.sag && q.git(q.x + (q.x < x ? -1 : 1) * (rx + 90), q.y + (Math.random() - 0.5) * 200));
-      return o;
-    },
-      vur = (o, n) => {
+        let o = this.uyar("daire", x, y, rx, rx * 0.48, s, cb);
+        if (!h.taraf) o.i.setTint(9422591);
+        for (let q of kr) if (q.sag && this.icinde(o, q) && Math.random() < 0.3) this.sonra(s * 350, () => q.sag && q.git(q.x + (q.x < x ? -1 : 1) * (rx + 90), q.y));
+        return o;
+      },
+      vur = (o, n, ek) => {
         for (let q of this.takim(1 - h.taraf)) {
           if (!q.sag) continue;
-          if (this.icinde(o, q)) q.darbe(n, h);
+          if (this.icinde(o, q)) (q.darbe(n, h, !1, id), ek?.(q));
           else if (o.kacan?.has(q) && !q.taraf) this.kusursuz(q);
         }
-      };
-    if (h.id === "aldric") {
-      this.kal[h.taraf] = 5;
-      for (let q of this.takim(h.taraf)) if (q.sag) (this.fx.efx("efx_kraliyet_muhafizi", q.x, q.y, 330, { max: 8 }), this.fx.ring(q.x, q.y, 130, h.taraf ? 14172722 : 13081150, 500, 9));
-    } else if (h.id === "sarya") isaret(hd.x, hd.y, 250, 0.95, (o) => (this.fx.efx("efx_kuzgun_suru", o.x, o.y - 60, 620, { max: 2 }), vur(o, 62 * g)));
-    else if (h.id === "velmora")
-      isaret(hd.x, hd.y, 240, 1.25, (o) => (this.fx.efx("efx_meteor", o.x, o.y, 760, { max: 2 }), this.time.delayedCall(260, () => this.fx.explosion(o.x, o.y, 200)), this.cameras.main.shake(200, 0.007), vur(o, 95 * g)));
-    else
-      isaret(h.x, h.y, 300, 0.6, (o) => {
-        (this.fx.ring(o.x, o.y, 320, 16757575, 500, 12), this.cameras.main.shake(220, 0.008), V("ses_dusman_kemik_dev_saldiri", { volume: 0.8 }), vur(o, 45 * g));
-        for (let q of this.takim(1 - h.taraf)) if (q.sag && this.icinde(o, q)) q.sersem = 1.6;
-      });
-    this.events.emit("buyu", h);
+      },
+      bizim = this.takim(h.taraf).filter((q) => q.sag);
+    if (id === "royalGuard") {
+      this.kal[h.taraf] = 3.5;
+      for (let q of bizim) (this.fx.efx("efx_kraliyet_muhafizi", q.x, q.y, 330, { max: 8 }), this.fx.ring(q.x, q.y, 130, h.taraf ? 14172722 : 13081150, 500, 9));
+    } else if (id === "shieldWall")
+      isaret(hd.x, hd.y, 260, 0.55, (o) => (this.fx.efx("efx_kalkan_duvari", o.x, o.y, 560, { max: 2 }), this.sars(180, 0.006), vur(o, 34 * g, (q) => (q.sersem = 1.1))));
+    else if (id === "ravenSwarm") isaret(hd.x, hd.y, 250, 0.75, (o) => (this.fx.efx("efx_kuzgun_suru", o.x, o.y - 60, 620, { max: 2 }), vur(o, 58 * g)));
+    else if (id === "huntersMark") {
+      // en zayıf rakibi mühürler: takım ona daha sert vurur
+      let z0 = kr.reduce((a, q) => (q.can < a.can ? q : a));
+      (this.fx.efx("efx_avci_isareti", z0.x, z0.y - 120, 340, { max: 2 }), (z0.muhur = 5), z0.darbe(38 * g, h, !1, id));
+    } else if (id === "meteor")
+      isaret(hd.x, hd.y, 240, 0.95, (o) => (this.fx.efx("efx_meteor", o.x, o.y, 760, { max: 2 }), this.sonra(200, () => this.fx.explosion(o.x, o.y, 200)), this.sars(200, 0.007), vur(o, 84 * g)));
+    else if (id === "elementStorm")
+      ["efx_yildirim", "efx_ates", "efx_buz", "efx_yildirim"].forEach((k, i) =>
+        this.sonra(i * 220, () => {
+          let c = this.takim(1 - h.taraf).filter((q) => q.sag),
+            q = c[Math.floor(Math.random() * c.length)];
+          q && (this.fx.efx(k, q.x, q.y - 60, 420, { max: 4 }), q.darbe(30 * g, h, !1, id));
+        }),
+      );
+    else if (id === "forgeFire") {
+      this.kiz[h.taraf] = 5;
+      for (let q of bizim) ((q.can = Math.min(q.canT, q.can + q.canT * 0.08)), this.fx.efx("efx_ates", q.x, q.y - 30, 280, { max: 8 }), this.fx.ring(q.x, q.y, 130, 16757575, 500, 9));
+    } else
+      isaret(h.x, h.y, 300, 0.45, (o) => (this.fx.efx("efx_ors_darbesi", o.x, o.y, 620, { max: 2 }), this.fx.ring(o.x, o.y, 320, 16757575, 500, 12), this.sars(220, 0.008), V("ses_dusman_kemik_dev_saldiri", { volume: 0.8 }), vur(o, 42 * g, (q) => (q.sersem = 1.2))));
+    this.events.emit("buyu", h, b);
+    return !0;
   }
-  update(_, dms) {
-    if (!this.basladi || this.dur) return;
-    let e = Math.min(0.05, dms / 1000);
+  adim(e) {
     this.t += e;
+    this.isAdim(e);
     if (this.basladiT > 0) this.basladiT -= e;
     else if (!this.bitti && (this.sure -= e) <= 0) ((this.sure = 0), this.bitir(this.oran(0) > this.oran(1)));
-    for (let i of [0, 1]) if (this.kal[i] > 0) this.kal[i] -= e;
+    for (let i of [0, 1]) (this.kal[i] > 0 && (this.kal[i] -= e), this.kiz[i] > 0 && (this.kiz[i] -= e));
     this.uyariAdim(e);
     this.mermiAdim(e);
     let hep = [...this.kahr, ...this.rak];
@@ -2043,7 +2224,7 @@ class Duello extends Bekci {
   bitir(galip) {
     if (this.bitti) return;
     this.bitti = !0;
-    (this.uyarilar.forEach((o) => o.i.destroy()), (this.uyarilar = []), (this.surukle = null));
+    (this.uyarilar.forEach((o) => o.i.destroy()), (this.uyarilar = []));
     let kay = duelloKayit(),
       r = this.data0.rakip,
       // kupa: güçlü rakibi yenmek çok, zayıfı yenmek az kazandırır
@@ -2058,7 +2239,7 @@ class Duello extends Bekci {
     this.itt = Ittifak.puan(galip ? 30 : 10);
     for (let h of this.takim(galip ? 0 : 1)) if (h.sag && Q(h.sanat + "_yetenek")) h.oyna(h.sanat + "_yetenek", 1);
     V(galip ? "zafer" : "boss_uyari", { volume: 0.8 });
-    this.time.delayedCall(1500, () => this.events.emit("sonuc", { galip, dk, od, kupa: kay.kupa, rakip: r }));
+    this.sonra(1300, () => this.events.emit("sonuc", { galip, dk, od, kupa: kay.kupa, rakip: r }));
   }
 }
 
@@ -2091,10 +2272,7 @@ class DuelloHud extends BekciHud {
     Cam(this, sureLv);
     hs(this, T - 76 - Be, 80, 112, "ikon_duraklat", () => this.duraklat());
     this.yuvaKur();
-    b.hudUstu = (e) => {
-      let p = this.cameras.main.getWorldPoint(e.x, e.y);
-      return (p.y > w - 225 && p.x < Be + 20 + 182 * b.kahr.length) || (p.y < 160 && p.x > T - 180 - Be);
-    };
+    this.altKur();
     b.events.once("sonuc", (s) => this.sonuc(s));
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => b.events.off("sonuc"));
     this.duyur(m("du.basla", { ad: rakipAd(b.data0.rakip) }), 1700);
@@ -2108,6 +2286,7 @@ class DuelloHud extends BekciHud {
   }
   sonuc(s) {
     this.dy?.destroy();
+    this.alt.forEach((q) => q.setVisible(!1));
     let hak = duelloHak(),
       PH = this.b.itt ? 800 : 740,
       ust = -PH / 2,
@@ -2129,6 +2308,7 @@ class DuelloHud extends BekciHud {
     });
     this.b.itt && y(m("itt.kazandin", { n: this.b.itt }), ust + 586, z(28, "#9fd0ff", "800"));
     c.add([F(this, hak ? -215 : 0, alt, 380, 92, m("end.map"), () => haritayaGec(this.b), hak ? "stone" : "gold", { size: 32 })]);
+    c.add(F(this, 316, ust + 180, 240, 80, m("ar.rapor2"), () => this.raporAc(), "stone", { size: 28 }));
     if (hak) c.add(F(this, 215, alt, 400, 92, m("du.yeni", { n: hak }), () => haritayaGec(this.b, { duello: !0 }), "gold", { size: 32 }));
     (c.setScale(0.9).setAlpha(0), this.tweens.add({ targets: c, scale: Math.min(1, (T - 60) / 1040), alpha: 1, duration: 260, ease: "Back.Out" }));
     s.galip && odulSesi(this);
@@ -2142,7 +2322,9 @@ function duelloSayfa(sc, t, PW, PH) {
     KW = 500,
     KH = 520;
   t.add(ic);
-  t.add(Yazi(sc, 0, -PH / 2 + 196, m("du.kupa", { n: kay.kupa }) + "   ·   " + m("du.hak", { n: hak }), z(36, "#ffcf7a", "900"), PW - 300));
+  t.add(Yazi(sc, -PW / 2 + 130, -PH / 2 + 190, m("du.kupa", { n: kay.kupa }) + "   ·   " + m("du.hak", { n: hak }), z(36, "#ffcf7a", "900"), 700, 0));
+  t.add(Yazi(sc, 150, -PH / 2 + 190, m("ar.takimin"), z(32, "#e9e1cc", "800"), 220, 1));
+  arTakim(sc, t, 215, -PH / 2 + 190, 116, 0, 36);
   let ciz = (l) => {
     ic.removeAll(!0);
     l.forEach((r, i) => {
@@ -10593,8 +10775,21 @@ var $t = {
   "bk.alt": "Kemik Kral’ın mezarını bin yıldır bekliyor. Karşısına bütün kahramanlarınla çık.",
   "bk.sev": "{n}. Uyanış",
   "bk.evre2": "Zırhı kırıldı! Ruh ateşi serbest.",
-  "bk.ogren1": "Kahramanını parmağınla sürükle, kırmızı işaretten kaçır!",
-  "bk.ogren2": "Portreye dokun, kahramanın büyüsünü yap!",
+  "ar.tamamla": "Hemen Tamamla",
+  "ar.rapor": "Savaş Raporu",
+  "ar.rapor2": "Rapor",
+  "ar.vurdu": "Vurduğu hasar",
+  "ar.yedi": "Yediği",
+  "ar.engel": "Engellediği",
+  "ar.yetenek": "Yetenekler",
+  "ar.sev": "Seviye {n}",
+  "ar.dustu": "{n} kez düştü",
+  "ar.enb": "En sert {n}  ·  {k} kritik",
+  "ar.destek": "Destek",
+  "ar.toplam": "Takım toplamı: {v} vurdu, {y} yedi",
+  "ar.kapat": "Tamam",
+  "ar.takimin": "Takımın",
+  "ar.katilir": "{ad}, {n}. bölümde takımına katılır",
   "bk.zafer": "Mühür Korundu",
   "bk.sonuc": "Bekçi Hâlâ Ayakta",
   "bk.uyandi": "Vorgath yıkıldı! {n}. Uyanış başlıyor.",
@@ -12276,8 +12471,21 @@ var Ls = {
   "bk.alt": "A thousand years he has guarded the Bone King’s tomb. Face him with every hero you have.",
   "bk.sev": "Awakening {n}",
   "bk.evre2": "His armor is broken! The soul fire is loose.",
-  "bk.ogren1": "Drag your hero with a finger, out of the red mark!",
-  "bk.ogren2": "Tap a portrait to cast that hero’s spell!",
+  "ar.tamamla": "Finish Now",
+  "ar.rapor": "Battle Report",
+  "ar.rapor2": "Report",
+  "ar.vurdu": "Damage dealt",
+  "ar.yedi": "Taken",
+  "ar.engel": "Blocked",
+  "ar.yetenek": "Skills",
+  "ar.sev": "Level {n}",
+  "ar.dustu": "Fell {n} times",
+  "ar.enb": "Best hit {n}  ·  {k} criticals",
+  "ar.destek": "Support",
+  "ar.toplam": "Team total: {v} dealt, {y} taken",
+  "ar.kapat": "OK",
+  "ar.takimin": "Your team",
+  "ar.katilir": "{ad} joins your team at stage {n}",
   "bk.zafer": "The Seal Holds",
   "bk.sonuc": "The Warden Still Stands",
   "bk.uyandi": "Vorgath has fallen! Awakening {n} begins.",
@@ -25820,6 +26028,7 @@ class _s extends Phaser.Scene {
             }
           }, () => {});
         }
+        arTakim(this, t, -PW / 2 + 140, -190, 0, 116, 40);
         let gir = () => (V("ui_tik"), this.closeModal(), this.scene.start("Bekci"));
         t.add(F(this, 420, PH / 2 - 112, 400, 92, m(!ac ? "etk.kilit" : hk ? "bk.basla" : ekli ? "bk.ek" : "bk.yarin"), async () => (ac && hk ? gir() : ekli ? (await bekciEkHak(this)) && gir() : this.toast(m(ac ? "bk.yarin" : "bk.kilit"))), ac && (hk || ekli) ? "gold" : "stone", { size: 34, icon: ekli && !habercisiz() ? "ikon_oynat" : null }));
         return [dis, ds(this, ...KapatYer(this, PW, PH - 80, T / 2, w / 2 + 30), () => this.closeModal())];
