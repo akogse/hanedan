@@ -1,0 +1,5 @@
+parca 9 10 32
+KIRMIZI t_acilis: Açılışta hata paneli / eksik doku -> eksik doku: golge_yumusak
+KIRMIZI t_acilis: Açılışta hata paneli / eksik doku -> eksik doku: golge_yumusak
+KIRMIZI t_acilis: Açılışta hata paneli / eksik doku -> eksik doku: golge_yumusak
+gerileme: 3 bulgu / 32 kontrol
