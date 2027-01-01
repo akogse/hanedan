@@ -60,6 +60,8 @@ function hikayeFilm(sc, kare, o = {}) {
       ((bitti = !0), sayac?.remove(), sus(), sesKapat(), o.bitti?.());
     },
     kapat = (sure = 500) => {
+      // solarken alttaki sayfa hemen dokunulur olsun
+      zemin.disableInteractive();
       ((bitti = !0), sayac?.remove(), sus(), sesKapat());
       sc.tweens.add({ targets: kap, alpha: 0, duration: sure, onComplete: () => (sc.tweens.killTweensOf(resimler.list), kap.destroy()) });
     },
@@ -163,13 +165,13 @@ function kitapTablo(sc, _, k, A, v, o) {
       (L.setScale(v / L.width).setAlpha(yavas ? 0 : son), _.addAt(L, 0));
       yavas && sc.tweens.add({ targets: L, alpha: son, duration: 260 });
       // dokununca tablo renkli ve tam ekran açılır, sayfanın sözleri altından geçer
-      if (o.acik && o.dokun !== !1) {
-        // dokunma alanı resimden alttaki "dokun" yazısına kadar bütün sol sayfa sütunudur
-        let y0 = A - L.displayHeight / 2 - 20,
-          zn = sc.add.zone(k, y0, v + 40, L.displayHeight / 2 + 20 + (o.altY ?? A + L.displayHeight) - A).setOrigin(0.5, 0);
-        (_.add(zn), zn.setInteractive({ useHandCursor: !0 }).on("pointerup", (q) => q.getDistance() < 24 && tabloAc(sc, o)));
-      }
     };
+  // dokunma alanı resimden alttaki "dokun" yazısına kadar bütün sol sayfa sütunudur; resim inmeden de dokunulur
+  if (o.acik && o.dokun !== !1) {
+    let y0 = A - (v * 9) / 32 - 20,
+      zn = sc.add.zone(k, y0, v + 40, (o.altY ?? A + (v * 9) / 32 + 20) - y0).setOrigin(0.5, 0);
+    (_.add(zn), zn.setInteractive({ useHandCursor: !0 }).on("pointerup", (q) => q.getDistance() < 24 && tabloAc(sc, o)));
+  }
   if (sc.textures.exists(o.resim + "_eski")) koy();
   else sayfaIste(sc, [o.resim], () => _.active && _.sayfaNo === no && (koy(!0), sayfaBirak(sc, [o.resim])));
   if (!o.acik) _.add(C(sc, k, A, "ikon_kilit", 1.6).setAlpha(0.6));

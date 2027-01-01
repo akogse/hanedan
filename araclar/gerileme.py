@@ -457,7 +457,7 @@ def _panel_zemini_var():
 
 # N134-2 arayüz takımı: ekranda yazı yalnız kaynak/arayuz.js bileşenleriyle kurulur. Hedef 0; o zamana kadar mandal:
 # sayı artarsa KIRMIZI, azalırsa tavan aynı işlemde indirilir (inmeyen tavan da KIRMIZI).
-ARAYUZ_TAVAN = 220
+ARAYUZ_TAVAN = 218
 
 def bilesen_disi_yazi():
     desen = re.compile(r'\badd\s*\.\s*(?:text|bitmapText)\s*\(|\bmake\s*\.\s*text\s*\(')
@@ -647,7 +647,7 @@ var('can_bari_okunur', 'N153-d: düşman can çubuğu telefonda okunmuyor (8 px)
 var('harita_kesik_dugum', 'N153-e: harita kenarında kesik bölüm düğümü', r'dugumKesmesiz\(sc, odak\)', r'this\.dugumKesmesiz\(Phaser\.Math\.Clamp')
 var('cag_plakali', 'N153-f: "3. ÇAĞ" yazısı plakasız havada', r'Plaka\(this, 0, 96, "agac_ad_plakasi", G\(m\("era\.3"\)\)')
 var('siradaki_belirgin', 'N153-g: sıradaki bölüm belirgin değil / geçilen yol noktaları baskın', r'rs\) this\.tweens\.add\(\{ targets: y, scale: y\.scale \* 1\.07', r'tur === "acik" \? 21 : 15', r'tur === "gecti" \? im\.setAlpha\(0\.8\)')
-var('zafer_duzen', 'N153-h..l: zafer ekranı (başlık ortalı, etiketsiz sayı, iki bilgi ayrı öğe, puan tek satır, seviye hizası)', r'CX = -240', r'sayi = sy && "\+" \+ sy', r'ogeler\.push\(\[ipIk', r'HX - 38, BY - 51')
+var('zafer_duzen', 'N153-h..l: zafer ekranı (başlık ortalı, etiketsiz sayı, iki bilgi ayrı öğe, puan tek satır, seviye hizası)', r'KA = 236', r'sayi = sy && "\+" \+ sy', r'ipucu \? \[\[ipucu', r'this\.add\.text\(SVX, BY')
 
 def _ilk_kez(ad):
     import ilk_kez_oynayan as I
@@ -1221,7 +1221,7 @@ var('t2_kahraman', 'Çanta düğmesi çerçeveye biniyor, seçili olmayanlar kil
 var('t2_kartlar', 'Etkinlik/mağaza kartları düz kod dikdörtgeniydi', r'us\(this, KW, KH(?:, !1)?\)', r'us\(this, CW, CH(?:, !1)?\)\.setPosition')
 var('t2_emanet_plaka', 'Kazanılmamış emanet boş ya da anlaşılmaz kart olarak duruyordu', r'"emanet_muhurlu", 1\), 196\)')
 var('t2_yeni_dusman', 'Başlık ve ad farklı taban çizgisindeydi', r'l\.setY\(dy \+ taban\(d\)')
-var('t2_zafer_bosluk', 'Deneyim çubuğu SONRAKİ tacına değiyordu', r'BY = HY0 \+ 114', r'BYB = PY0 \+ PH0 / 2 - 108')
+var('t2_zafer_bosluk', 'Deneyim çubuğu SONRAKİ tacına değiyordu', r'HY0 = 191', r'BYB = PY0 \+ PH0 / 2 - 108')
 var('t2_kitap', 'Kitap ekranının yanlarında yarım harita görünüyordu', r'"brf_zemin"\)\.setDisplaySize\(T \* 1\.2')
 var('t2_dalga_sayac', 'Dalga sayacı plakasızdı', r's\.plaka\?\.setVisible\(n > 0\)')
 yok('t2_anahtar_artik', 'Aç/kapa anahtarının yanında kesim artığı (eski KTX2 geri dönmesin)', r'ktx/kh_anahtar_yatak\.ktx2')
@@ -1243,7 +1243,7 @@ var('t2_dalga_dugmesi', 'Geri sayımlı "Dalgayı Başlat" levhası sağdan taş
 var('t2_konusma_oku', 'Konuşma devam oku çerçevenin iç kenarına biniyordu', r'"ikon_oynat"\)\.setDisplaySize\(36, 41\)')
 var('t2_yildiz_yuva', 'Kazanılan yıldız boş yuvadan ayırt edilmiyordu', r'q < y \? "ikon_yildiz_hud" : "ikon_yildiz_bos"', dosya='kaynak/pencereler.js')
 var('t2_soluk_yazi', 'Boş rün yuvası ve kademe yazısı soluktu', r'm\("kp\.runTak"\), 32, "#f4dc90"', r'kd \? "#9fd0ff" : "#e9e1cc"', dosya='kaynak/pencereler.js')
-var('t2_ayricalik_karti', 'Ayrıcalık kartında başlık ve görsel çerçeve pervazına biniyordu', r'CY - CH / 2 \+ 100, G\(m\("mg\."', r'wordWrap: \{ width: CW - 150')
+var('t2_ayricalik_karti', 'Ayrıcalık kartında başlık ve görsel çerçeve pervazına biniyordu', r'CY - CH / 2 \+ \(uyg \? 84 : 100\), G\(m\("mg\."', r'CW - \(uyg \? \(dar')
 var('t2_gecit_ortu', 'Geçit kareleri arasında reklam örtüsü açık kalıp sonraki ekranları örtüyordu', r'USTKAT\.splice\(0\)\.forEach', dosya='araclar/kalite_gecidi.py')
 var('t3_bulut_gizlenmez', 'Pencere açılınca kenar bulutları gizlenip harita katmanları dikdörtgen dikiş olarak açılıyordu', r'b\.manzara = !0', r'o\.depth < 100 && !o\.manzara')
 yok('t3_pencere_golgesi', 'Pencere altında/sağında düz karartma dikdörtgeni taşıyordu', r'fillRoundedRect\(-a / 2 \+ 10, -i / 2 \+ 14, a, i, 18\), n\.add\(\[o, us\(')
