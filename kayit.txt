@@ -1,0 +1,16 @@
+01-01 18:24:21.452  5559  5559 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 18:24:21.459  5559  5559 I AndroidRuntime: Using default boot image
+01-01 18:24:21.461  5559  5559 I AndroidRuntime: Leaving lock profiling enabled
+01-01 18:24:21.571  5559  5559 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+01-01 18:24:21.626  5559  5559 I AndroidRuntime: VM exiting with result code 0.
+01-01 18:24:23.526  5597  5597 D Capacitor: Starting BridgeActivity
+01-01 18:24:29.790  5597  5597 W Capacitor/AdMob|AdRewardExecutor: This device is registered as Testing Device. The real Ad Id will be used
+01-01 18:24:30.144  5597  5597 I chromium: [INFO:CONSOLE(1128)] "The jsLoaded GMSG has been sent", source: https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html (1128)
+01-01 18:24:31.687  5597  5597 I chromium: [INFO:CONSOLE(1116)] "The jsLoaded GMSG has been sent", source: https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/production/sdk-core-v40-impl.js?n=true&lv=sdk_20190107_RC02 (1116)
+01-01 18:24:34.586  5597  5597 I chromium: [INFO:CONSOLE(1128)] "The jsLoaded GMSG has been sent", source: https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html (1128)
+01-01 18:24:36.736  5597  5597 I chromium: [INFO:CONSOLE(506)] "Refused to get unsafe header "X-Afma-Gcache-IsGcacheHit"", source: https://www.gstatic.com/mysidia/40ac1ac94340c1e30137f268a45c6d46.js?tag=addon/rewarded_video (506)
+01-01 18:24:36.736  5597  5597 I chromium: [INFO:CONSOLE(506)] "Refused to get unsafe header "X-Afma-Gcache-IsDownloaded"", source: https://www.gstatic.com/mysidia/40ac1ac94340c1e30137f268a45c6d46.js?tag=addon/rewarded_video (506)
+01-01 18:24:36.737  5597  5597 I chromium: [INFO:CONSOLE(506)] "Refused to get unsafe header "X-Afma-Gcache-CachedBytes"", source: https://www.gstatic.com/mysidia/40ac1ac94340c1e30137f268a45c6d46.js?tag=addon/rewarded_video (506)
+01-01 18:24:36.846  5597  5597 I chromium: [INFO:CONSOLE(506)] "Refused to get unsafe header "X-Afma-Gcache-IsGcacheHit"", source: https://www.gstatic.com/mysidia/40ac1ac94340c1e30137f268a45c6d46.js?tag=addon/rewarded_video (506)
+01-01 18:24:36.847  5597  5597 I chromium: [INFO:CONSOLE(506)] "Refused to get unsafe header "X-Afma-Gcache-IsDownloaded"", source: https://www.gstatic.com/mysidia/40ac1ac94340c1e30137f268a45c6d46.js?tag=addon/rewarded_video (506)
+01-01 18:24:36.847  5597  5597 I chromium: [INFO:CONSOLE(506)] "Refused to get unsafe header "X-Afma-Gcache-CachedBytes"", source: https://www.gstatic.com/mysidia/40ac1ac94340c1e30137f268a45c6d46.js?tag=addon/rewarded_video (506)

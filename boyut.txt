@@ -1,0 +1,25 @@
+-rw-r--r-- 1 runner runner 636538546 Jan  1 18:21 android/app/build/outputs/bundle/release/app-release.aab
+MIN,MAX
+11367819,11470169
+MIN,MAX
+635878775,635981125
+Archive:  t.apks
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+     9289  1981-01-01 01:01   toc.pb
+627798527  1981-01-01 01:01   asset-slices/varliklar-master.apk
+    16730  1981-01-01 01:01   splits/base-af.apk
+    16730  1981-01-01 01:01   splits/base-am.apk
+    16730  1981-01-01 01:01   splits/base-ar.apk
+    16730  1981-01-01 01:01   splits/base-as.apk
+    16730  1981-01-01 01:01   splits/base-az.apk
+    16730  1981-01-01 01:01   splits/base-be.apk
+    16730  1981-01-01 01:01   splits/base-bg.apk
+    16730  1981-01-01 01:01   splits/base-bn.apk
+    16730  1981-01-01 01:01   splits/base-bs.apk
+    16730  1981-01-01 01:01   splits/base-ca.apk
+    16730  1981-01-01 01:01   splits/base-cs.apk
+    16730  1981-01-01 01:01   splits/base-da.apk
+    16730  1981-01-01 01:01   splits/base-de.apk
+    16730  1981-01-01 01:01   splits/base-el.apk
+    37210  1981-01-01 01:01   splits/base-en.apk
