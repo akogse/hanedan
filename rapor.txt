@@ -1,0 +1,6 @@
+başlangıç kredisi (kullanılan/limit/plan): (512, 35264, 'starter')
+tamam cikti/muzik_o_gece__v1.mp3 (MÜZİK)
+tamam cikti/muzik_hikaye__v1.mp3 (MÜZİK)
+tamam cikti/muzik_kamp__v1.mp3 (MÜZİK)
+bitiş kredisi (kullanılan/limit/plan): (512, 35264, 'starter')
+bu çalıştırmada harcanan: 0
