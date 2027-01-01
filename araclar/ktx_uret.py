@@ -30,6 +30,10 @@ if __name__ == '__main__':
     kok = os.environ.get('KAYNAK', '.')
     tekil = len(sys.argv) > 3 and sys.argv[3] == 'tekil'
     liste = tekiller(kok) if tekil else sorted(f.replace(os.sep, '/') for d in ('assets/anim_*.webp', 'assets/kl/anim_*.webp') for f in glob.glob(d, root_dir=kok))
+    if os.environ.get('LISTE'):
+        sec = re.compile('^(' + os.environ['LISTE'] + ')$')
+        liste = sorted(f.replace(os.sep, '/') for d in ('assets/*.webp', 'assets/kl/*.webp') for f in glob.glob(d, root_dir=kok) if sec.match(os.path.splitext(os.path.basename(f))[0]))
+        print(len(liste), 'seçili')
     assert liste, 'kaynak sayfa yok: ' + kok
     parca = os.environ.get('PARCA', '')
     if parca:

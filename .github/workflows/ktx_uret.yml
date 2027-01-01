@@ -12,6 +12,9 @@ on:
       parca:
         description: "1..4: listenin o dörtte biri (6 saat sınırı); boş = hepsi"
         default: ""
+      liste:
+        description: "yalnız bu adlar (regex, assets/ kökünden; dolu ise secim yok sayılır)"
+        default: ""
       seviye:
         description: "uastc_level (0-4)"
         default: "4"
@@ -43,7 +46,8 @@ jobs:
         env:
           RDO: ${{ inputs.rdo }}
           SEVIYE: ${{ inputs.seviye }}
-          KAYNAK: ${{ inputs.secim == 'tekil' && '.' || 'gorseller' }}
+          KAYNAK: ${{ (inputs.secim == 'tekil' || inputs.liste != '') && '.' || 'gorseller' }}
+          LISTE: ${{ inputs.liste }}
           SECIM: ${{ inputs.secim }}
           PARCA: ${{ inputs.parca }}
         run: |
@@ -54,6 +58,7 @@ jobs:
         run: |
           set -euo pipefail
           DAL=ktx-cikti; if [ "${{ inputs.secim }}" = tekil ]; then DAL=ktx-tekil-cikti; fi
+          if [ -n "${{ inputs.liste }}" ]; then DAL=ktx-liste-cikti; fi
           if [ -n "${{ inputs.parca }}" ]; then DAL="$DAL-p${{ inputs.parca }}"; fi
           cd cikti
           git init -q -b "$DAL"
