@@ -5253,8 +5253,6 @@ function acilisiIzle(sc) {
   });
 }
 // kitaptaki tablo: tam ekran ve renkli; dokundukça paragraflar ilerler, sonunda kitaba dönülür
-// yeni resmi henüz gelmemiş bölüm sayfaları: tam ekran açılmaz
-var TABLO_BEKLER = /^vaka_donus_(0[6-9]|1\d)$/;
 // uzun sayfa metni tam ekranda cümle cümle akar: her kareye en çok iki üç satır düşer
 function tabloMetni(t) {
   let out = [];
@@ -6074,10 +6072,10 @@ var zt = {
     vaka_01: "assets/vaka_01.webp?v=423f0b67",
     vaka_02: "assets/vaka_02.webp?v=c4624b67",
     vaka_03: "assets/vaka_03.webp?v=658fd277",
-    vaka_04: "assets/vaka_04.webp?v=a85e9820",
+    vaka_04: "assets/vaka_04.webp?v=214bf3b2",
     vaka_05: "assets/vaka_05.webp?v=8a3103af",
     vaka_06: "assets/vaka_06.webp?v=d85b36c7",
-    vaka_07: "assets/vaka_07.webp?v=54af3570",
+    vaka_07: "assets/vaka_07.webp?v=6ea8ef3f",
     vaka_08: "assets/vaka_08.webp?v=0f9c45e8",
     vaka_09: "assets/vaka_09.webp?v=6271ec74",
     vaka_10: "assets/vaka_10.webp?v=c3e4f4b4",
@@ -6187,20 +6185,20 @@ var zt = {
     donus_muhru_simsek: "assets/donus_muhru_simsek.webp?v=ba8ebc71",
     vaka_donus_01: "assets/vaka_donus_01.webp?v=8ac2e3f4",
     vaka_donus_02: "assets/vaka_donus_02.webp?v=7590ad8a",
-    vaka_donus_03: "assets/vaka_donus_03.webp?v=9c6464f3",
+    vaka_donus_03: "assets/vaka_donus_03.webp?v=c2870ff6",
     vaka_donus_04: "assets/vaka_donus_04.webp?v=bef738d0",
     vaka_donus_05: "assets/vaka_donus_05.webp?v=c08c069c",
-    vaka_donus_06: "assets/vaka_donus_06.webp?v=7f37a05e",
-    vaka_donus_07: "assets/vaka_donus_07.webp?v=cf13b2f8",
-    vaka_donus_08: "assets/vaka_donus_08.webp?v=6ecda089",
-    vaka_donus_09: "assets/vaka_donus_09.webp?v=aff4d25d",
-    vaka_donus_10: "assets/vaka_donus_10.webp?v=a0ac26b1",
-    vaka_donus_11: "assets/vaka_donus_11.webp?v=07982ab2",
-    vaka_donus_12: "assets/vaka_donus_12.webp?v=cf4dfe3e",
-    vaka_donus_13: "assets/vaka_donus_13.webp?v=e12f5e7b",
-    vaka_donus_14: "assets/vaka_donus_14.webp?v=80e93fb1",
-    vaka_donus_15: "assets/vaka_donus_15.webp?v=874a59a4",
-    vaka_donus_16: "assets/vaka_donus_16.webp?v=a7fa86e5",
+    vaka_donus_06: "assets/vaka_donus_06.webp?v=0ad31585",
+    vaka_donus_07: "assets/vaka_donus_07.webp?v=50f4a7e4",
+    vaka_donus_08: "assets/vaka_donus_08.webp?v=44d49729",
+    vaka_donus_09: "assets/vaka_donus_09.webp?v=bc3fbaca",
+    vaka_donus_10: "assets/vaka_donus_10.webp?v=24a3fd8d",
+    vaka_donus_11: "assets/vaka_donus_11.webp?v=27d0383f",
+    vaka_donus_12: "assets/vaka_donus_12.webp?v=723b919b",
+    vaka_donus_13: "assets/vaka_donus_13.webp?v=ea6a929d",
+    vaka_donus_14: "assets/vaka_donus_14.webp?v=d873fae0",
+    vaka_donus_15: "assets/vaka_donus_15.webp?v=6fabc600",
+    vaka_donus_16: "assets/vaka_donus_16.webp?v=5a604d53",
     perde_1: "assets/perde_1.webp?v=c099b213",
     perde_2: "assets/perde_2.webp?v=ad97888a",
     perde_3: "assets/perde_3.webp?v=32175eba",
@@ -24521,13 +24519,12 @@ class _s extends Phaser.Scene {
           [k, A] = f(0.295, 0.37),
           v = 1920 * h * 0.33,
           E = vakaKey(x);
-        let tablo = y && !TABLO_BEKLER.test(E);
-        kitapTablo(this, _, k, A, v, { resim: E, acik: y, dokun: tablo, y: [0.14, 0.03], bas: y && vakaBaslik(x), metin: y && tabloMetni(vakaMetin(x)) });
+        kitapTablo(this, _, k, A, v, { resim: E, acik: y, y: [0.08, 0], bas: y && vakaBaslik(x), metin: y && tabloMetni(vakaMetin(x)) });
         let [S, R] = f(0.295, 0.62),
           N = ce.find((L) => L.id === x),
           U = { fontFamily: D, fontStyle: "900", color: "#4a2a10" };
         (_.add(sigdir(this.add.text(S, R, m("vaka.cag", { c: m("era." + (N?.era ?? 1)), n: x }), { ...U, fontSize: Math.round(30 * h) + "px", color: "#3e2408" }).setOrigin(0.5), 1920 * h * 0.34)),
-          tablo && _.add(sigdir(Yazi(this, S, R + 166 * h, m("hik.tablo"), { ...U, fontSize: Math.round(28 * h) + "px", color: "#6a4726" }).setOrigin(0.5), 1920 * h * 0.31)),
+          y && _.add(sigdir(Yazi(this, S, R + 166 * h, m("hik.tablo"), { ...U, fontSize: Math.round(28 * h) + "px", color: "#6a4726" }).setOrigin(0.5), 1920 * h * 0.31)),
           _.add(sigdir(this.add.text(S, R + 58 * h, y ? vakaBaslik(x) : "? ? ?", { ...U, fontFamily: DD, fontSize: Math.round(52 * h) + "px" }).setOrigin(0.5), 1920 * h * 0.36)));
         {
           if (M("ayrac")) _.add(cs(this, S, R + 112 * h, 460 * h));

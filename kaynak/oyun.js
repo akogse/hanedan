@@ -18826,13 +18826,12 @@ class _s extends Phaser.Scene {
           [k, A] = f(0.295, 0.37),
           v = 1920 * h * 0.33,
           E = vakaKey(x);
-        let tablo = y && !TABLO_BEKLER.test(E);
-        kitapTablo(this, _, k, A, v, { resim: E, acik: y, dokun: tablo, y: [0.14, 0.03], bas: y && vakaBaslik(x), metin: y && tabloMetni(vakaMetin(x)) });
+        kitapTablo(this, _, k, A, v, { resim: E, acik: y, y: [0.08, 0], bas: y && vakaBaslik(x), metin: y && tabloMetni(vakaMetin(x)) });
         let [S, R] = f(0.295, 0.62),
           N = ce.find((L) => L.id === x),
           U = { fontFamily: D, fontStyle: "900", color: "#4a2a10" };
         (_.add(sigdir(this.add.text(S, R, m("vaka.cag", { c: m("era." + (N?.era ?? 1)), n: x }), { ...U, fontSize: Math.round(30 * h) + "px", color: "#3e2408" }).setOrigin(0.5), 1920 * h * 0.34)),
-          tablo && _.add(sigdir(Yazi(this, S, R + 166 * h, m("hik.tablo"), { ...U, fontSize: Math.round(28 * h) + "px", color: "#6a4726" }).setOrigin(0.5), 1920 * h * 0.31)),
+          y && _.add(sigdir(Yazi(this, S, R + 166 * h, m("hik.tablo"), { ...U, fontSize: Math.round(28 * h) + "px", color: "#6a4726" }).setOrigin(0.5), 1920 * h * 0.31)),
           _.add(sigdir(this.add.text(S, R + 58 * h, y ? vakaBaslik(x) : "? ? ?", { ...U, fontFamily: DD, fontSize: Math.round(52 * h) + "px" }).setOrigin(0.5), 1920 * h * 0.36)));
         {
           if (M("ayrac")) _.add(cs(this, S, R + 112 * h, 460 * h));

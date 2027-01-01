@@ -126,8 +126,6 @@ function acilisiIzle(sc) {
   });
 }
 // kitaptaki tablo: tam ekran ve renkli; dokundukça paragraflar ilerler, sonunda kitaba dönülür
-// yeni resmi henüz gelmemiş bölüm sayfaları: tam ekran açılmaz
-var TABLO_BEKLER = /^vaka_donus_(0[6-9]|1\d)$/;
 // uzun sayfa metni tam ekranda cümle cümle akar: her kareye en çok iki üç satır düşer
 function tabloMetni(t) {
   let out = [];
