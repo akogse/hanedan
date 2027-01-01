@@ -976,3 +976,21 @@ Nerede: Kahraman galerisinde kaydırma (taş levha kayar).
 ---
 A heavy stone slab sliding a short distance on stone with a low gritty scrape, ending in a soft stop. Short dry close-mic foley, no music, no voice, no long tail.
 ---
+
+[159] muzik_o_gece.mp3   (MÜZİK · 2:00 (döngü))
+Nerede: İlk açılış filmi "O Gece" (ölen kral, mühür olan taç, kuzgun tüyü, gözcü ateşleri). Yazı okunurken altta kalır.
+---
+Dark fantasy cinematic underscore for a storybook prologue, 2 minutes, seamless loop. Begins at once with a low sustained cello drone in D minor and a slow lonely viola da gamba melody, 60 BPM. After ten seconds soft frame drum heartbeats, distant wordless monastery choir, one deep bell. Gradually warm low strings and a quiet French horn rise like signal fires being lit one after another on a mountain. Mournful, mysterious, majestic, full of foreboding. Quiet and restrained so that a player can read, no loud hits, no big drums. No vocals with words, no fade-out, loops cleanly.
+---
+
+[160] muzik_hikaye.mp3   (MÜZİK · 2:00 (döngü))
+Nerede: Kitap (Vakayiname), kader sahneleri, karar ve son filmleri.
+---
+Intimate medieval fantasy underscore for reading an old chronicle by candlelight, 2 minutes, seamless loop. Solo Celtic harp and lute play a tender, memorable theme in D minor at 66 BPM, answered by a warm solo cello and a breathy wooden flute, soft sustained strings underneath, very light finger cymbals. Nostalgic, noble, bittersweet, a secret slowly being told. Quiet, soft dynamics, no percussion hits, no sudden changes, so it never distracts from reading. No vocals, no fade-out, loops cleanly.
+---
+
+[161] muzik_kamp.mp3   (MÜZİK · 2:00 (döngü))
+Nerede: Kamp Ateşi ekranı, dört kahramanın sohbeti.
+---
+Warm medieval campfire music, old friends resting after a battle, 2 minutes, seamless loop. Fingerpicked lute and a small nylon-string guitar in G major with a slight melancholy turn, slow 72 BPM, soft hurdy-gurdy drone, a gentle low whistle melody, a hand drum tapped with the fingertips, a few humming male voices far in the background. Cozy, tired, hopeful, human. Quiet and soft, no orchestra, no loud moments. No words, no fade-out, loops cleanly.
+---
