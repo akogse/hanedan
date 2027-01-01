@@ -227,3 +227,5 @@
 - 1 Oca 01:00: 11, 23, 28, 32 yol karşıtlığı ölçüldü (1.50-1.67; örnek 6. bölüm 1.56), kare kare bakıldı: yol okunuyor, değişiklik gerekmedi. Android derlemesi geçti; bulutta yalnız gerileme-4 (harita kapısı) sürüyor. Beklenen: Kitap_1..3 teslimleri, ölçüm kutusu görüntüsü.
 
 - 1 Oca 10:10: harita ölçümü (53039735185) bitti, harita dışı kırmızı 0. Kitap artık bölüm resmini sayfası açılınca indiriyor (~180 MB bellek tasarrufu, kitapTablo). ktx_uret.yml liste girdisi: koşu 53101169764 sürüyor (anim_kahraman_aldric_yan, naip, kale_yan, arena, büyük efektler) -> ktx-liste-cikti dalı.
+
+- 1 Oca 11:25: 24 büyük sayfa KTX (yan kale, Naip Zırhı, Aldric yan yürüyüş, iki arena, büyük efektler, kitap sayfa çevirme); paket +10 MB, bellek bu sayfalarda ~4 kat az. Gözle bakıldı: savaş 8/17, düello, Vorgath, kitap.
