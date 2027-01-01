@@ -37104,14 +37104,18 @@ function yi(e) {
 function Oa(e) {
   let t = document.createElement("div");
   ((t.style.cssText =
-    "position:fixed;left:calc(env(safe-area-inset-left,0px) + 8px);top:calc(env(safe-area-inset-top,0px) + 8px);z-index:50;font:700 11px ui-monospace,Menlo,monospace;color:#e8f0c8;background:rgba(10,8,6,.72);padding:6px 8px;border-radius:6px;pointer-events:none;white-space:pre;display:none"),
+    "position:fixed;left:calc(env(safe-area-inset-left,0px) + 8px);top:calc(env(safe-area-inset-top,0px) + 8px);z-index:50;font:700 11px ui-monospace,Menlo,monospace;color:#e8f0c8;background:rgba(10,8,6,.72);padding:6px 8px;border-radius:6px;pointer-events:auto;white-space:pre;display:none"),
     document.body.appendChild(t));
+  // her açılışta kapalı başlar; açıkken kutunun kendisine tek dokunuş kapatır
   let s = !1;
   try {
-    s = localStorage.getItem("hk-perf") === "1";
+    localStorage.removeItem("hk-perf");
   } catch {}
   t.style.display = s ? "block" : "none";
   let a = [];
+  t.addEventListener("pointerdown", (l) => {
+    (l.preventDefault(), l.stopPropagation(), (s = !1), (a = []), (t.style.display = "none"));
+  });
   window.addEventListener(
     "pointerdown",
     (l) => {
@@ -37119,9 +37123,6 @@ function Oa(e) {
       let d = performance.now();
       if (((a = a.filter((h) => d - h < 1200)), a.push(d), a.length >= 4)) {
         ((a = []), (s = !s), (t.style.display = s ? "block" : "none"));
-        try {
-          localStorage.setItem("hk-perf", s ? "1" : "0");
-        } catch {}
       }
     },
     !0,
