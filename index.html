@@ -26163,8 +26163,27 @@ class _s extends Phaser.Scene {
     let par = this.modal.slice(1).filter((o) => o.getBounds && o.visible !== !1 && !o.arkaTablo);
     if (!par.length) return;
     // kırpılmış sahne görseli getBounds'ta kırpılmamış boyuyla sayılır: pencere kendi ölçüsünü verirse o geçerli
+    // görünmeyen kırpık payı ölçüye girerse pencere boş yere küçülür (İttifak savaş sahnesi)
+    let gorunur = (o) => {
+      if (o.list) {
+        let r = null;
+        for (let c of o.list) {
+          if (!c.getBounds) continue;
+          let b = gorunur(c);
+          b && (r = r ? Phaser.Geom.Rectangle.Union(r, b) : b);
+        }
+        return r;
+      }
+      let b = o.getBounds();
+      if (o.isCropped && !o.rotation && o._crop && o.width && o.height) {
+        let kx = b.width / o.width,
+          ky = b.height / o.height;
+        return new Phaser.Geom.Rectangle(b.x + o._crop.x * kx, b.y + o._crop.y * ky, o._crop.width * kx, o._crop.height * ky);
+      }
+      return new Phaser.Geom.Rectangle(b.x, b.y, b.width, b.height);
+    };
     let kutuB = (o) => {
-      if (!o.olcu) return o.getBounds();
+      if (!o.olcu) return gorunur(o) ?? o.getBounds();
       let [W, U, A] = o.olcu;
       return new Phaser.Geom.Rectangle(o.x - (W / 2) * o.scaleX, o.y - U * o.scaleY, W * o.scaleX, (U + A) * o.scaleY);
     };
@@ -27409,9 +27428,11 @@ class _s extends Phaser.Scene {
     let PW = 1700,
       PH = 860,
       t = this.add.container(T / 2, w / 2 + 20);
-    t.tamEkran = !0;
-    let pan = pe(this, 0, 0, PW, PH, m("etk." + k));
+    let pan = pe(this, 0, 0, PW, PH, m("etk." + k)),
+      serit = pan.list.find((q) => q.texture?.key === "baslik_seridi");
     t.add(pan);
+    // uzun başlıkta afiş büyür: taç ekranın dışına taşmasın; hareketli parçalar ölçüyü oynatmaz
+    t.olcu = [PW + 40, serit ? serit.displayHeight / 2 - serit.y : PH / 2 + 24, PH / 2 + 24];
     if (M(arka)) {
       // arka plan büyük (10 MB bellek): açılışta değil, oyun ilk açıldığında yüklenir ve gelince yerine oturur
       let kur = () => {
