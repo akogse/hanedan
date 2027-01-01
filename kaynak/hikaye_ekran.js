@@ -126,13 +126,28 @@ function acilisiIzle(sc) {
   });
 }
 // kitaptaki tablo: tam ekran ve renkli; dokundukça paragraflar ilerler, sonunda kitaba dönülür
+// yeni resmi henüz gelmemiş bölüm sayfaları: tam ekran açılmaz
+var TABLO_BEKLER = /^vaka_donus_(0[6-9]|1\d)$/;
+// uzun sayfa metni tam ekranda cümle cümle akar: her kareye en çok iki üç satır düşer
+function tabloMetni(t) {
+  let out = [];
+  for (let par of t.split(/\n+/).filter(Boolean)) {
+    let c = "";
+    for (let q of par.match(/[^.!?…]+[.!?…]+[”"’)]*\s*|[^.!?…]+$/g) ?? [par]) {
+      if (c && (c + q).trim().length > 150) (out.push(c.trim()), (c = ""));
+      c += q;
+    }
+    c.trim() && out.push(c.trim());
+  }
+  return out.join("\n\n");
+}
 function tabloAc(sc, o) {
   if (sc.tabloAcik) return;
   sc.tabloAcik = !0;
   sayfaIste(sc, [o.resim], () => {
     let film = hikayeFilm(
       sc,
-      o.metin.split("\n\n").map((metin, i) => ({ key: o.resim, metin, bas: i ? null : o.bas, y: [0.05, 0.55] })),
+      o.metin.split("\n\n").map((metin, i) => ({ key: o.resim, metin, bas: i ? null : o.bas, y: o.y ?? [0.05, 0.55] })),
       { derinlik: 5000, bitti: () => (film.kapat(600), (sc.tabloAcik = !1), sc.time.delayedCall(800, () => sayfaBirak(sc, [o.resim]))) },
     );
   });
