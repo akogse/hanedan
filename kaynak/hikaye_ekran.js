@@ -130,13 +130,9 @@ function tabloAc(sc, o) {
     );
   });
 }
-// kitap sayfası: solda gravür, altında başlık; sağda metin (vakayiname sayfasıyla aynı ölçüler)
-function hikayeSayfa(sc, _, f, h, o) {
-  let [k, A] = f(0.295, 0.37),
-    v = 1920 * h * 0.33,
-    [S, R] = f(0.295, 0.62),
-    U = { fontFamily: D, fontStyle: "900", color: "#4a2a10" };
-  // tablo gerekince iner, gravürü çıkarılınca bırakılır: kitap bütün hikâye resimlerini aynı anda bellekte tutmaz
+// kitabın sol sayfasındaki gravür. Tablo gerekince iner, gravürü çıkarılınca bırakılır: kitap bütün resimleri aynı anda bellekte tutmaz.
+// o: { resim, acik, dokun: false ise tam ekran açılmaz, bas, metin }
+function kitapTablo(sc, _, k, A, v, o) {
   let no = (_.sayfaNo = (_.sayfaNo ?? 0) + 1),
     koy = (yavas) => {
       let L = sc.add.image(k, A, vakaEski(sc, o.resim)),
@@ -144,12 +140,20 @@ function hikayeSayfa(sc, _, f, h, o) {
       (L.setScale(v / L.width).setAlpha(yavas ? 0 : son), _.addAt(L, 0));
       yavas && sc.tweens.add({ targets: L, alpha: son, duration: 260 });
       // dokununca tablo renkli ve tam ekran açılır, sayfanın sözleri altından geçer
-      if (o.acik) L.setInteractive({ useHandCursor: !0 }).on("pointerup", (q) => q.getDistance() < 24 && tabloAc(sc, o));
+      if (o.acik && o.dokun !== !1) L.setInteractive({ useHandCursor: !0 }).on("pointerup", (q) => q.getDistance() < 24 && tabloAc(sc, o));
     };
   if (sc.textures.exists(o.resim + "_eski")) koy();
   else sayfaIste(sc, [o.resim], () => _.active && _.sayfaNo === no && (koy(!0), sayfaBirak(sc, [o.resim])));
   if (!o.acik) _.add(C(sc, k, A, "ikon_kilit", 1.6).setAlpha(0.6));
-  else _.add(sigdir(Yazi(sc, S, R + 166 * h, m("hik.tablo"), { ...U, fontSize: Math.round(28 * h) + "px", color: "#6a4726" }), 1920 * h * 0.31));
+}
+// kitap sayfası: solda gravür, altında başlık; sağda metin (vakayiname sayfasıyla aynı ölçüler)
+function hikayeSayfa(sc, _, f, h, o) {
+  let [k, A] = f(0.295, 0.37),
+    v = 1920 * h * 0.33,
+    [S, R] = f(0.295, 0.62),
+    U = { fontFamily: D, fontStyle: "900", color: "#4a2a10" };
+  kitapTablo(sc, _, k, A, v, o);
+  if (o.acik) _.add(sigdir(Yazi(sc, S, R + 166 * h, m("hik.tablo"), { ...U, fontSize: Math.round(28 * h) + "px", color: "#6a4726" }), 1920 * h * 0.31));
   _.add(sigdir(Yazi(sc, S, R, o.ust, { ...U, fontSize: Math.round(30 * h) + "px", color: "#3e2408" }).setOrigin(0.5), 1920 * h * 0.34));
   _.add(sigdir(Yazi(sc, S, R + 58 * h, o.bas, { ...U, fontFamily: DD, fontSize: Math.round(52 * h) + "px" }).setOrigin(0.5), 1920 * h * 0.31));
   if (M("ayrac")) _.add(cs(sc, S, R + 112 * h, 460 * h));

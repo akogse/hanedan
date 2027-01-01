@@ -18741,12 +18741,12 @@ class _s extends Phaser.Scene {
     if (e === void 0) e = hikYeni()[0]?.replace(/^(a:\w+):\d$/, "$1");
     // vakayiname tabloları haritanın ilk ziyaretine aittir (vaka_NN: harita numarası)
     let vk = vakaKey,
-      K = ["vakayiname_cerceve", "efx_sayfa_cevir", ...ce.map((x) => vk(x.id)).filter((x) => zt[x])];
+      K = ["vakayiname_cerceve", "efx_sayfa_cevir"];
     if (K.some((x) => !this.textures.exists(x))) return void (this.toast(m("common.loading")), sayfaIste(this, K, () => this.vakayiname(e, t)));
     this.agirYeni = K;
     if (P().yeniMektup || P().yeniVaka) ((P().yeniMektup = 0), (P().yeniVaka = 0), j(), this.vakaMuhru?.destroy(), (this.vakaMuhru = null));
     // sayfalar: bölüm tabloları, ardından (ilk mektup bulunduysa) on kızıl mühürlü mektup; mektup sayfası "m3" gibi anılır
-    let s = ce.filter((d) => M(vk(d.id))).map((d) => d.id),
+    let s = ce.filter((d) => zt[vk(d.id)]).map((d) => d.id),
       a = (d) => (P().bestStars[d] ?? 0) > 0,
       i = e ?? s.filter(a).pop() ?? 1;
     // oyuncunun kendi hikâyesi, yolunu değiştiren bölümün hemen ardında durur; yol arkadaşlarının hatıraları sonda
@@ -18809,6 +18809,7 @@ class _s extends Phaser.Scene {
       };
       let g = () => {
         _.removeAll(!0);
+        _.sayfaNo = (_.sayfaNo ?? 0) + 1; // önceki sayfanın geç inen resmi buraya düşmez
         sekmeler.forEach((q) => q.isaret(bolumu(s[r]) === q.tur));
         if (typeof s[r] === "string" && s[r][0] !== "m") {
           hikayeSayfa(this, _, f, h, hikayeSayfaBilgi(s[r], kararVer));
@@ -18820,20 +18821,7 @@ class _s extends Phaser.Scene {
           [k, A] = f(0.295, 0.37),
           v = 1920 * h * 0.33,
           E = vakaKey(x);
-        if (y) {
-          // eski gravür: sepya, yıpranmış kenar, sayfanın perspektifi; kâğıdın dokusu altından hafifçe görünür
-          let L = this.add.image(k, A, vakaEski(this, E)).setAlpha(0.95);
-          (L.setScale(v / L.width), _.add(L));
-          let B = this.add.graphics(),
-            lh = L.height * L.scaleY;
-          // ince mürekkep çerçeve, resmin dışında (perspektifle: tepe biraz dar)
-          (B.lineStyle(2.5 * h, 4864272, 0.7),
-            B.strokePoints([{ x: k - v / 2 - 8 * h, y: A - lh / 2 - 8 * h }, { x: k + v / 2 + 8 * h, y: A - lh / 2 - 8 * h }, { x: k + v / 2 + 8 * h, y: A + lh / 2 + 8 * h }, { x: k - v / 2 - 8 * h, y: A + lh / 2 + 8 * h }], !0),
-            _.addAt(B, _.length - 1));
-        } else {
-          let L = this.add.graphics();
-          (L.fillStyle(5913896, 0.35), L.fillRect(k - v / 2, A - v * 0.28, v, v * 0.5625), _.add(L), _.add(C(this, k, A, "ikon_kilit", 1.6).setAlpha(0.5)));
-        }
+        kitapTablo(this, _, k, A, v, { resim: E, acik: y, dokun: !1 });
         let [S, R] = f(0.295, 0.62),
           N = ce.find((L) => L.id === x),
           U = { fontFamily: D, fontStyle: "900", color: "#4a2a10" };
