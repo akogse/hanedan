@@ -8923,7 +8923,7 @@ function muzikIste(k, cb) {
   if (muzikBekle[k].length > 1) return;
   fetch(tt[k])
     .then((r) => r.arrayBuffer())
-    .then((b) => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)))
+    .then((b) => new Promise((ok, no) => ke.sound.context.decodeAudioData(b, ok, no)))
     .then((buf) => {
       let l = muzikBekle[k] ?? [];
       delete muzikBekle[k];
@@ -9024,6 +9024,77 @@ function sesBekcisi(oyun) {
   };
   c.addEventListener?.("statechange", () => (c.state === "running" ? birak() : c.state !== "closed" && kur()));
 }
+// Uygulama alta alınıp dönülünce müzik geri gelsin. iOS ses hattını keser ve dönüşte "çalışıyor" dese de saat ilerlemeyebilir.
+// Giderken bağlam düzgünce uyutulur; dönüşte uyandırılır ve saatin GERÇEKTEN ilerlediği ölçülür. Birkaç denemede canlanmazsa
+// bağlam yenilenir ve çalan sesler kaldıkları yerden ona taşınır.
+function sesDonusu(oyun) {
+  let sm = oyun.sound;
+  if (!sm?.context?.resume) return;
+  let sira = 0,
+    bekler = !1,
+    bekle = (ms) => new Promise((r) => setTimeout(r, ms)),
+    uyandir = () => sm.context.resume()?.catch?.(() => {}),
+    canli = async () => {
+      let c = sm.context,
+        t = c.currentTime;
+      await bekle(250);
+      return c === sm.context && c.state === "running" && c.currentTime > t;
+    },
+    bak = async () => {
+      let no = ++sira;
+      bekler = !0;
+      for (let i = 0; i < 6; i++) {
+        if (document.hidden) return;
+        uyandir();
+        await bekle([150, 300, 500, 300, 900, 2000][i]);
+        if (no !== sira || document.hidden) return;
+        if (await canli()) return ((bekler = !1), muzikSaglik());
+        if (no !== sira) return;
+        if (i === 2 || i === 4) sesHattiYenile(sm);
+      }
+    };
+  document.addEventListener(
+    "visibilitychange",
+    () => {
+      if (!document.hidden) return void bak();
+      (sira++, (bekler = !0), sm.pauseAll(), sm.context.suspend?.()?.catch?.(() => {}));
+    },
+    !0,
+  );
+  (window.addEventListener("pageshow", () => bekler && bak(), !0), window.addEventListener("focus", () => bekler && bak(), !0), document.addEventListener("resume", () => bekler && bak(), !0));
+  // kendiliğinden canlanmadıysa ilk dokunuş yeniden dener
+  window.addEventListener("touchend", () => bekler && !document.hidden && (uyandir(), bak()), !0);
+}
+function sesHattiYenile(sm) {
+  let S = window.AudioContext ?? window.webkitAudioContext,
+    calan = sm.sounds.filter((q) => q.isPlaying || q.isPaused),
+    sesi = sm.volume;
+  for (let q of calan) if (q.isPlaying) ((q.startTime = 0), q.pause());
+  let c = new S(),
+    eski = sm.context;
+  (eski.suspend?.()?.catch?.(() => {}), (sm.context = null), sm.setAudioContext(c), (sm.mute = Ee.muted), (sm.volume = sesi));
+  // motorun gecikmeli uyut/uyandır çağrısı kapanan hatta düşerse hata vermesin
+  (eski.close?.()?.catch?.(() => {}), (eski.suspend = eski.resume = () => Promise.resolve()));
+  for (let q of sm.sounds) {
+    ((q.muteNode = c.createGain()), (q.volumeNode = c.createGain()), (q.spatialNode = null), (q.startTime = 0));
+    q.muteNode.connect(q.volumeNode);
+    q.pannerNode = c.createStereoPanner?.() ?? null;
+    (q.pannerNode ? q.volumeNode.connect(q.pannerNode).connect(sm.destination) : q.volumeNode.connect(sm.destination));
+  }
+  sesBekcisi({ sound: sm });
+  c.resume()?.catch?.(() => {});
+  sm.resumeAll();
+}
+// seçili müzik gerçekten çalıyor mu: duraklamışsa sürer, yüklenmesi yarıda kaldıysa baştan istenir
+function muzikSaglik() {
+  ke.sound.resumeAll();
+  if (!pt || !(pt in tt)) return;
+  if (nt?.isPlaying) return;
+  if (nt) nt.isPaused ? nt.resume() : nt.play();
+  if (nt?.isPlaying) return;
+  let e = pt;
+  (nt?.destroy(), (nt = null), (pt = ""), delete muzikBekle[e], It(e));
+}
 // Uygulama arka plandan dönünce "görünür oldum" olayı gelmezse/geç gelirse oyun döngüsü uykuda kalır: ekran donuk, "Devam Et"
 // çalışmaz. Dönüş işaretlerinde ve her dokunuşta bakılır: kare ilerlemiyorsa döngü uyandırılır.
 function donguBekcisi(oyun) {
@@ -9049,6 +9120,7 @@ function Ys(e) {
   ((ke = e),
     donguBekcisi(e),
     sesBekcisi(e),
+    sesDonusu(e),
     La(),
     (e.sound.mute = Ee.muted),
     e.events.on("hidden", () => e.sound.pauseAll()),
@@ -9068,8 +9140,8 @@ function odulSesi(sc) {
   for (let g of [350, 440, 530]) sc?.time?.delayedCall(g, () => V("sayac_tik", { volume: 0.45 }));
 }
 function Ie(e, t, s = {}) {
-  if (Wa(e)) V(e, s);
-  else if (t) V(t, s);
+  if (Wa(e)) return V(e, s);
+  if (t) return V(t, s);
 }
 function Wa(e) {
   return js(e).length > 0;
@@ -9094,6 +9166,7 @@ function V(e, t = {}) {
     t.pan !== void 0 && "setPan" in r)
   )
     r.setPan(Math.max(-1, Math.min(1, t.pan)));
+  return r;
 }
 function yt(e, t, s, a) {
   if (!ke) return;

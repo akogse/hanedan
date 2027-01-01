@@ -49,15 +49,18 @@ function hikayeFilm(sc, kare, o = {}) {
     bitti = !1,
     sus = hikayeMuzik(o.muzik ?? "muzik_hikaye"),
     sayac = null,
-    dokun = 0;
+    dokun = 0,
+    // filmin sesleri filmle biter, sonraki ekrana taşmaz
+    sesler = [],
+    sesKapat = () => sesler.splice(0).forEach((q) => q?.isPlaying && yt(q, 0, 500, () => (q.stop(), q.emit("complete", q))));
   (golge.fillGradientStyle(0x04060d, 0x04060d, 0x04060d, 0x04060d, 0, 0, 0.94, 0.94), golge.fillRect(-Ke - 20, w * 0.52, at + 40, w * 0.48 + 20));
   kap.add([zemin, resimler, golge, yazilar]);
   let son = () => {
       if (bitti) return;
-      ((bitti = !0), sayac?.remove(), sus(), o.bitti?.());
+      ((bitti = !0), sayac?.remove(), sus(), sesKapat(), o.bitti?.());
     },
     kapat = (sure = 500) => {
-      ((bitti = !0), sayac?.remove(), sus());
+      ((bitti = !0), sayac?.remove(), sus(), sesKapat());
       sc.tweens.add({ targets: kap, alpha: 0, duration: sure, onComplete: () => (sc.tweens.killTweensOf(resimler.list), kap.destroy()) });
     },
     goster = () => {
@@ -100,7 +103,7 @@ function hikayeFilm(sc, kare, o = {}) {
       yazilar.add(t);
       if (k.bas) yazilar.add(anaYazi(sc, T / 2, t.y - t.height - 44, k.bas, 56, "#f4dc90").setAlpha(0));
       sc.tweens.add({ targets: [...yazilar.list].slice(k.bas ? -2 : -1), alpha: 1, delay: 350, duration: 700 });
-      k.ses && Ie(k.ses, null, { volume: k.sesB ?? 0.5 });
+      if (k.ses) sesler.push(Ie(k.ses, null, { volume: k.sesB ?? 0.5, detune: 0 }));
       sayac?.remove();
       if (o.sure) sayac = sc.time.delayedCall(o.sure, goster);
     };
@@ -114,7 +117,7 @@ function hikayeFilm(sc, kare, o = {}) {
 }
 // "O Gece": açılışın dört tablosu; yeni oyuncu ilk açılışta, herkes kitabın ilk sayfasından izler
 function acilisKareleri() {
-  let ses = [["gok_gurultusu", 0.45], ["muhur_basma", 0.6], ["ortam_gece", 0.35], ["boss_uyari", 0.45]],
+  let ses = [["gok_gurultusu", 0.45], ["muhur_basma", 0.6], [null, 0], ["boss_uyari", 0.45]],
     y = [[0, 0.42], [0.1, 0.7], [0, 0.6], [0, 0.55]];
   return Hikaye.acilis(Ue()).map((metin, i) => ({ key: "hk_acilis_" + (i + 1), metin, y: y[i], ses: ses[i][0], sesB: ses[i][1] }));
 }
