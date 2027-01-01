@@ -3852,6 +3852,9 @@ var zt = {
   muzik_kis: "ses/muzik_kis.mp3",
   muzik_firtina: "ses/muzik_firtina.mp3",
   muzik_sampiyon: "ses/muzik_sampiyon.mp3",
+  muzik_o_gece: "ses/muzik_o_gece.mp3",
+  muzik_hikaye: "ses/muzik_hikaye.mp3",
+  muzik_kamp: "ses/muzik_kamp.mp3",
   muzik_kizilay: "ses/muzik_kizilay.mp3",
   kombo_5: "ses/kombo_5.mp3",
   kombo_10: "ses/kombo_10.mp3",
@@ -4991,7 +4994,7 @@ var $t = {
   "donus.8": "Kızıl Pençe Limanı",
   "donus.13": "Bin Örs Şehri",
   "donus.16": "Kemik Ormanı",
-  "hik.hitap.commander": "Komutan",
+  "hik.hitap.commander": "Serdarım",
   "hik.hitap.youngRuler": "Majesteleri",
   "hik.hitap.exiledHeir": "Lordum",
   "hik.kararUst": "Kararın · {n} / {t}",
@@ -5023,7 +5026,7 @@ var $t = {
   "common.yes": "Evet",
   "common.no": "Hayır",
   "intro.chooseIdentity": "Kim olarak savaşacaksın?",
-  "identity.commander": "Kale Komutanı",
+  "identity.commander": "Kale Serdarı",
   "identity.commander.desc": "Kral uzakta. Kuzey artık sana emanet.",
   "identity.youngRuler": "Genç Hükümdar",
   "identity.youngRuler.desc": "Taht senin, lordlar kuşkulu. Gücünü göster.",
@@ -5513,7 +5516,7 @@ var $t = {
   "ders.altin": "Kralın yardımı: +{n} altın",
   "ders.1.yer": "Parlayan halka inşa yeri. Dokun, ilk kulemizi dikelim.",
   "ders.1.okcu": "Şahin Gözü Kulesi uzaktan ok yağdırır. Seç, sonra Kur’a bas.",
-  "ders.1.kisla": "Kışlanın askerleri düşmanı yolda durdurur. İşaretli yere Kışla kur.",
+  "ders.1.kisla": "Askerler düşmanı okçunun önünde tutar, kule de rahatça vurur. İşaretli yere Kışla kur.",
   "ders.1.cagir": "Hazırız. Boruya dokun, dalga gelsin.",
   "ders.1.yukselt": "Kazandığın altınla kuleni güçlendir: kuleye dokun, Yükselt’i seç ve onayla.",
   "ders.1.devam": "Yükselen kule daha sert vurur. Şimdi sıradaki dalgayı çağır.",
@@ -6365,7 +6368,7 @@ var $t = {
   "egit.dugme": "Eğit",
   "egit.yok": "Yetersiz hazine",
   "egit.oldu": "+{n} deneyim",
-  "hitap.commander": "Komutanım",
+  "hitap.commander": "Serdarım",
   "hitap.youngRuler": "Majesteleri",
   "hitap.exiledHeir": "Lordum",
   "rh.devam": "Devam için dokun",
@@ -6725,7 +6728,7 @@ var Ls = {
   "donus.13": "City of a Thousand Anvils",
   "donus.16": "Bone Forest",
   "opening.skip": "Skip",
-  "hik.hitap.commander": "Commander",
+  "hik.hitap.commander": "Warden",
   "hik.hitap.youngRuler": "Your Majesty",
   "hik.hitap.exiledHeir": "my lord",
   "hik.kararUst": "Your decision · {n} / {t}",
@@ -6757,7 +6760,7 @@ var Ls = {
   "common.yes": "Yes",
   "common.no": "No",
   "intro.chooseIdentity": "Who will you fight as?",
-  "identity.commander": "Castle Commander",
+  "identity.commander": "Castle Warden",
   "identity.commander.desc": "The king is far away. The north is yours to hold.",
   "identity.youngRuler": "Young Ruler",
   "identity.youngRuler.desc": "The throne is yours, the lords doubt you. Prove them wrong.",
@@ -7247,7 +7250,7 @@ var Ls = {
   "ders.altin": "The king’s aid: +{n} gold",
   "ders.1.yer": "The glowing ring is a building site. Tap it to raise our first tower.",
   "ders.1.okcu": "The Hawkeye Tower rains arrows from afar. Pick it, then press Build.",
-  "ders.1.kisla": "Barracks soldiers stop foes on the road. Build one on the marked spot.",
+  "ders.1.kisla": "Soldiers hold the foe in front of the archers, so the tower can shoot. Build a Barracks on the marked spot.",
   "ders.1.cagir": "We are ready. Tap the horn to call the wave.",
   "ders.1.yukselt": "Spend your gold on strength: tap a tower, pick Upgrade and confirm.",
   "ders.1.devam": "An upgraded tower hits harder. Now call the next wave.",
@@ -8099,7 +8102,7 @@ var Ls = {
   "egit.dugme": "Train",
   "egit.yok": "Not enough treasury",
   "egit.oldu": "+{n} XP",
-  "hitap.commander": "Commander",
+  "hitap.commander": "Warden",
   "hitap.youngRuler": "Your Majesty",
   "hitap.exiledHeir": "My lord",
   "rh.devam": "Tap to continue",
@@ -9101,7 +9104,8 @@ function yt(e, t, s, a) {
   }
   // ses kısılırken başka yerde durdurulup yok edilirse tween ölü sese yazıp her karede hata veriyordu: sesin yaşadığı denetlenir
   let canli = () => !!e?.currentConfig && !e.pendingRemove,
-    o = { v: canli() ? e.volume : t };
+    // başlangıç değeri ayardan okunur: yeni çalan sesin düğümü ilk anda hep 1 döner, müzik tam sesle patlayıp sonra kısılıyordu
+    o = { v: canli() ? (e.currentConfig.volume ?? e.volume) : t };
   i.tweens.add({ targets: o, v: t, duration: s, onUpdate: () => canli() && e.setVolume(o.v), onComplete: () => (canli() && e.setVolume(t), a?.()) });
 }
 function Xs(e = 900) {
@@ -9436,7 +9440,7 @@ class Ze extends Phaser.Scene {
     let film = hikayeFilm(
       this,
       kareler,
-      { sure: 4600, bitti: () => (g.destroy(), film.kapat(700), bitti()) },
+      { sure: 5800, muzik: "muzik_o_gece", bitti: () => (g.destroy(), film.kapat(700), bitti()) },
     );
     g.on("pointerup", () => {
       if (this.leaving || this.waiting) return;
@@ -18762,6 +18766,7 @@ class _s extends Phaser.Scene {
         u = this.add.image(0, 0, "vakayiname_cerceve").setScale(h); // 2560×1480 tuval: kitap ortada, masa geniş telefonda ve tablette kenara dek
       // kitap ekranı kaplayan bir sahnedir: pencere sığdırma onu küçültmez (sayfa çevrilirken küçülüyordu)
       d.tamEkran = !0;
+      d.once("destroy", hikayeMuzik("muzik_hikaye"));
       d.add([u, this.add.zone(0, 0, 1920 * h, 1080 * h).setInteractive()]);
       if (M("brf_zemin") && this.textures.exists("brf_zemin")) d.addAt(this.add.image(0, 0, "brf_zemin").setDisplaySize(T * 1.2, w * 1.2).setTint(5592405), 0);
       let f = (x, y) => [(-0.5 + x) * 1920 * h, (-0.5 + y) * 1080 * h],

@@ -30,6 +30,12 @@ function hikOkundu(id) {
   if ((p.okunanHik ??= []).includes(id)) return;
   (p.okunanHik.push(id), j());
 }
+// hikâye ekranının müziği; dönen işlev ekran kapanınca önceki müziği geri getirir (bu arada başka müzik başladıysa dokunmaz)
+function hikayeMuzik(ad) {
+  let once = pt;
+  It(ad);
+  return () => pt === ad && (once && once !== ad ? It(once) : Xs(700));
+}
 // FİLM: tam ekran tablo, ağır kamera, altta tek cümle. kare: [{ key, metin, bas?, y: [ilk, son] }]
 // o.sure: karelerin süresi (yoksa dokunuşla ilerler) · o.bitti: sonunda bir kez · dönen: { kap, son() }
 function hikayeFilm(sc, kare, o = {}) {
@@ -41,16 +47,17 @@ function hikayeFilm(sc, kare, o = {}) {
     i = -1,
     simdi = null,
     bitti = !1,
+    sus = hikayeMuzik(o.muzik ?? "muzik_hikaye"),
     sayac = null,
     dokun = 0;
   (golge.fillGradientStyle(0x04060d, 0x04060d, 0x04060d, 0x04060d, 0, 0, 0.94, 0.94), golge.fillRect(-Ke - 20, w * 0.52, at + 40, w * 0.48 + 20));
   kap.add([zemin, resimler, golge, yazilar]);
   let son = () => {
       if (bitti) return;
-      ((bitti = !0), sayac?.remove(), o.bitti?.());
+      ((bitti = !0), sayac?.remove(), sus(), o.bitti?.());
     },
     kapat = (sure = 500) => {
-      ((bitti = !0), sayac?.remove());
+      ((bitti = !0), sayac?.remove(), sus());
       sc.tweens.add({ targets: kap, alpha: 0, duration: sure, onComplete: () => (sc.tweens.killTweensOf(resimler.list), kap.destroy()) });
     },
     goster = () => {
@@ -115,7 +122,7 @@ function acilisiIzle(sc) {
   let k = acilisKareleri(),
     K = k.map((q) => q.key);
   sayfaIste(sc, K, () => {
-    let film = hikayeFilm(sc, k, { derinlik: 5000, sure: 4600, bitti: () => (film.kapat(700), sc.time.delayedCall(900, () => sayfaBirak(sc, K))) });
+    let film = hikayeFilm(sc, k, { derinlik: 5000, sure: 5800, muzik: "muzik_o_gece", bitti: () => (film.kapat(700), sc.time.delayedCall(900, () => sayfaBirak(sc, K))) });
   });
 }
 // kitaptaki tablo: tam ekran ve renkli; dokundukça paragraflar ilerler, sonunda kitaba dönülür
@@ -236,7 +243,7 @@ function kampAc(sc) {
       kuk = {},
       satir = 0,
       yazi = sc.add.container(0, 0);
-    ((t.tamEkran = !0), (t.ustGizle = !0));
+    ((t.tamEkran = !0), (t.ustGizle = !0), t.once("destroy", hikayeMuzik("muzik_kamp")));
     let zemin = sc.add.rectangle(T / 2, w / 2, at + 20, w + 20, 0x04060d, 1).setInteractive();
     im.setScale(s0).setY(ust + BOY / 2);
     t.add([zemin, im]);

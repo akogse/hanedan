@@ -226,3 +226,6 @@ plaka_yerlesme.mp3 — ElevenLabs STARTER (ticari lisans), Sound Effects, sürü
 parsomen_kapanis.mp3 — ElevenLabs STARTER (ticari lisans), Sound Effects, sürüm 1, 0,8 sn, ölçüldü ve kırpıldı (ses_isle). (2026-12-22, N173 Kol F, ses-tetik-n173)
 sandik_kapak_kapanis.mp3 — ElevenLabs STARTER (ticari lisans), Sound Effects, sürüm 1, 0,7 sn, ölçüldü ve kırpıldı (ses_isle). (2026-12-22, N173 Kol F, ses-tetik-n173)
 tas_kaydirma.mp3 — ElevenLabs STARTER (ticari lisans), Sound Effects, sürüm 1, 0,6 sn, ölçüldü ve kırpıldı (ses_isle). (2026-12-22, N173 Kol F, ses-tetik-n173)
+muzik_o_gece.mp3 — ElevenLabs STARTER (ticari lisans), Music, 2 dk, enstrümantal, seviye ve döngü işlendi. (2027-01-01, hikâye ekranları)
+muzik_hikaye.mp3 — ElevenLabs STARTER (ticari lisans), Music, 2 dk, enstrümantal, seviye ve döngü işlendi. (2027-01-01, hikâye ekranları)
+muzik_kamp.mp3 — ElevenLabs STARTER (ticari lisans), Music, 2 dk, enstrümantal, seviye ve döngü işlendi. (2027-01-01, hikâye ekranları)

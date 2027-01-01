@@ -16,12 +16,38 @@ function dersAdimlari(h, n) {
     yer = (i) => ({ x: b.stage.buildSpots[i].x, y: b.stage.buildSpots[i].y }),
     bos = (i) => !b.towers[i],
     kule = (tur) => b.towers.find((t) => t?.def.id === tur),
-    // yola en yakın boş yuva: ders, işe yarayan yeri gösterir
-    iyiYuva = (yanIndeki) => {
+    bosYuva = () => b.stage.buildSpots.map((q, i) => ({ x: q.x, y: q.y, i })).filter((q) => bos(q.i) && !b.stage.mineSpots.includes(q.i)),
+    // yolun bir noktadan vurulabilen uzunluğu (menzil elipsi: dikey 1.15)
+    menzilde = (a, c, r) => Math.hypot(a.x - c.x, (a.y - c.y) * 1.15) <= r,
+    yolBoyu = (q, r) => b.paths.reduce((n, y) => { for (let d = 0; d < y.length; d += 24) menzilde(y.at(d), q, r) && n++; return n; }, 0),
+    // ilk kule: yolu uzun gören yuvalardan haritanın ortasına en yakını (düşman kapıya varmadan vurulur)
+    atisYuvasi = (tur) => {
+      let l = bosYuva().map((q) => ({ ...q, n: yolBoyu(q, oe[tur].levels[0].range) })),
+        en = Math.max(...l.map((q) => q.n)),
+        orta = (q) => Math.abs(q.x - b.cameras.main.midPoint.x);
+      return l.filter((q) => q.n >= en * 0.8).sort((a, c) => orta(a) - orta(c))[0]?.i ?? 0;
+    },
+    // kışla: askerin duracağı yer atış kulesinin menzilinin içinde ve kuleye en yakın olsun ki asker tutarken kule vursun.
+    // Kule yoksa, çevresine en çok atış kulesi kurulabilecek yer.
+    kislaYuvasi = () => {
+      let atis = b.towers.filter((t) => t && t.def.id !== "barracks"),
+        en = null;
+      for (let q of bosYuva()) {
+        let r = b.defaultRally(q.x, q.y, oe.barracks.levels[0].range),
+          uz = (c) => Math.hypot(r.x - c.x, (r.y - c.y) * 1.15),
+          puan = atis.length ? Math.min(...atis.map((t) => uz(t) + (uz(t) > t.range * 0.9 ? 1e4 : 0))) : -b.stage.buildSpots.filter((c, i) => i !== q.i && uz(c) < 260).length * 100 + uz(q);
+        if (!en || puan < en.puan) en = { puan, i: q.i };
+      }
+      return en?.i ?? 0;
+    },
+    // yan yana çalışan kuleler (ateş + buz): yola ve eşine en yakın boş yuva
+    iyiYuva = (tur, yanIndeki) => {
+      if (tur === "barracks") return kislaYuvasi();
+      if (!yanIndeki) return atisYuvasi(tur);
       let en = null;
       b.stage.buildSpots.forEach((q, i) => {
         if (!bos(i) || b.stage.mineSpots.includes(i)) return;
-        let d = Math.min(...b.paths.map((p) => p.nearest(q.x, q.y).dist)) + (yanIndeki ? Math.hypot(q.x - yanIndeki.x, q.y - yanIndeki.y) * 0.8 : Math.abs(q.x - b.cameras.main.midPoint.x) * 0.25);
+        let d = Math.min(...b.paths.map((p) => p.nearest(q.x, q.y).dist)) + Math.hypot(q.x - yanIndeki.x, q.y - yanIndeki.y) * 0.8;
         if (!en || d < en.d) en = { d, i };
       });
       return en ? en.i : 0;
@@ -32,8 +58,8 @@ function dersAdimlari(h, n) {
         text: m(metin),
         waitFor: "built:" + tur,
         atla: () => !!kule(tur),
-        on: () => ((i = iyiYuva(yan?.())), dersAltin(h, kuleBedel(oe[tur].levels[0].cost, b.heroId))),
-        highlight: () => h.tutSecenek(tur) ?? (bos(i) ? yer(i) : yer((i = iyiYuva(yan?.())))),
+        on: () => ((i = iyiYuva(tur, yan?.())), dersAltin(h, kuleBedel(oe[tur].levels[0].cost, b.heroId))),
+        highlight: () => h.tutSecenek(tur) ?? (bos(i) ? yer(i) : yer((i = iyiYuva(tur, yan?.())))),
       };
     },
     // el işaretini Hud kendisi borunun üstüne koyar; oyuncu dalgayı çoktan çağırdıysa adım geçilir
@@ -56,7 +82,7 @@ function dersAdimlari(h, n) {
   if (n === 1) {
     let i0 = null;
     return [
-      { text: m("ders.1.yer"), waitFor: "buildMenu", atla: () => !!kule("archer"), on: () => (i0 = iyiYuva()), highlight: () => yer(i0) },
+      { text: m("ders.1.yer"), waitFor: "buildMenu", atla: () => !!kule("archer"), on: () => (i0 = iyiYuva("archer")), highlight: () => yer(i0) },
       kur("archer", "ders.1.okcu"),
       kur("barracks", "ders.1.kisla"),
       cagir("ders.1.cagir"),
