@@ -225,3 +225,5 @@
 - 1 Oca 00:35: 33 savaşın hepsi + bütün menüler + açılış/kimlik/lig/ittifak/düello/Vorgath tarandı. Bulunan ve düzeltilen: harita yol noktaları, kimlik adım noktaları (ogretici_iz), kule menüsü menzil ışığı kare izi (z_isik ADD; test isik_karisim). Resim eksiği yalnız Kitap_1..3 (32). Aday: 11, 23, 32 haritalarında yol koyu, okunurluğa bakılacak.
 
 - 1 Oca 01:00: 11, 23, 28, 32 yol karşıtlığı ölçüldü (1.50-1.67; örnek 6. bölüm 1.56), kare kare bakıldı: yol okunuyor, değişiklik gerekmedi. Android derlemesi geçti; bulutta yalnız gerileme-4 (harita kapısı) sürüyor. Beklenen: Kitap_1..3 teslimleri, ölçüm kutusu görüntüsü.
+
+- 1 Oca 10:10: harita ölçümü (53039735185) bitti, harita dışı kırmızı 0. Kitap artık bölüm resmini sayfası açılınca indiriyor (~180 MB bellek tasarrufu, kitapTablo). ktx_uret.yml liste girdisi: koşu 53101169764 sürüyor (anim_kahraman_aldric_yan, naip, kale_yan, arena, büyük efektler) -> ktx-liste-cikti dalı.
