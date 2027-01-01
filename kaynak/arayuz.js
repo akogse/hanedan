@@ -239,10 +239,47 @@ function panelGolge(e, t, s) {
   return n;
 }
 // pencere: panel çerçevesi + (varsa) başlık kurdelesi
+// harita pencerelerinin arkasındaki tablo: pencerenin konusuna uyan kitap resmi bütün ekranı kaplar, çerçevenin içinden de hafifçe görünür.
+// İleri bölümlerin olayını ele veren tablolar kullanılmaz.
+var PENCERE_BASLIK = null;
+var PENCERE_TABLO = {
+  "mg.baslik": "hk_acilis_2",
+  "ana.arena": "vaka_07",
+  "ana.pazar": "vaka_04",
+  "ana.ordu": "vaka_01",
+  "ana.krallik": "vaka_15",
+  "ana.ittifak": "vaka_15",
+  "teklif.baslik": "hk_acilis_2",
+  "ana.ittSavas": "vaka_15",
+  "ana.sefer": "vaka_donus_01",
+  "ana.kahramanlar": "vaka_01",
+  "gan.canta": "vaka_13",
+  "gor.baslik": "vaka_13",
+  "map.glory": "vaka_08",
+  "etk.okcu": "vaka_03",
+  "etk.ors": "vaka_13",
+  "etk.mahzen": "vaka_11",
+  "etk.sekme.mini": "vaka_03",
+  "du.ad": "vaka_07",
+  "bk.sekme": "vaka_14",
+  "guc.baslik": "vaka_15",
+  "st.siraBaslik": "vaka_15",
+  "secim.baslik": "vaka_02",
+  "takvim.baslik": "vaka_15",
+  "hesap.baslik": "vaka_06",
+  "hesap.secBas": "vaka_06",
+  "settings.title": "vaka_06",
+};
+function pencereTablosu(baslik) {
+  for (let k in PENCERE_TABLO) if (m(k) === baslik) return PENCERE_TABLO[k];
+  return ["vaka_01", "vaka_04", "vaka_donus_02"][(baslik?.length ?? 0) % 3];
+}
 function Panel(e, t, s, a, i, r) {
   let n = e.add.container(t, s),
     o = e.add.graphics();
-  if ((n.add([o, us(e, a + 24, i + 24)]), r)) {
+  let cer = us(e, a + 24, i + 24);
+  ((cer.pencere = [a, i]), r && (PENCERE_BASLIK = r));
+  if ((n.add([o, cer]), r)) {
     if (M("baslik_seridi")) {
       // yazı şeridin mavi kadife bandının ortasında (merkez %61); taç direklerine pay kalsın diye yazı en çok %46
       let k = Kurdele(e, 0, -i / 2 - 10, "baslik_seridi", G(r), "panelBaslik", { gen: (yg) => Math.min(a + 40, Math.max(yg / 0.46, 520)), merkez: 0.613, dy: 1, genOran: 0.46 });

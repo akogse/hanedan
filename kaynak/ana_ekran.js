@@ -52,7 +52,7 @@ function anaUst(sc) {
     Y = 86;
   (wt(C(sc, x, Y, "ikon_disli", 1), 66).setDepth(64), anaDokun(sc, x, Y, 120, 120, () => sc.settings()));
   x -= 76;
-  ((sc.ustPlaka = []), (sc.plakaYazi = []));
+  ((sc.ustPlaka = []), (sc.plakaYazi = []), (sc.keseler = []));
   for (let [i, ik, n] of [
     [1, "ikon_elmas", e.diamonds ?? 0],
     [0, "ikon_hazine", e.treasure ?? 0],
@@ -65,7 +65,7 @@ function anaUst(sc) {
     t._sig = () => {
       (s.setX(sag - t.width - 48), (yer.ix = s.x), (yer.w = t.width + 96), (yer.x = sag - yer.w / 2 + 8));
     };
-    (t._sig(), (sc.plakaYazi[i] = t), anaDokun(sc, yer.x, Y, yer.w + 20, 120, () => sc.magaza()));
+    (t._sig(), sc.keseler.push(t, s), (sc.plakaYazi[i] = t), anaDokun(sc, yer.x, Y, yer.w + 20, 120, () => sc.magaza()));
     x = sag - t.width - 118;
   }
 }
@@ -134,7 +134,8 @@ function kartSayfa(sc, baslik, kartlar, ek) {
   sc.openModal(() => {
     let t = sc.add.container(0, 0);
     ((t.tamEkran = !0), (t.ustGizle = !0));
-    t.add(sc.add.rectangle(-Ke, 0, at, w, 0x060b1c, 0.88).setOrigin(0).setInteractive());
+    t.add((t.zeminR = sc.add.rectangle(-Ke, 0, at, w, 0x060b1c, 0.88).setOrigin(0).setInteractive()));
+    PENCERE_BASLIK = baslik;
     t.add(anaYazi(sc, T / 2, 86, basHarf(baslik), 66, "#f4dc90"));
     let n = kartlar.length,
       ARA = 36,

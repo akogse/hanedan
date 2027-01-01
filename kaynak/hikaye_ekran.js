@@ -163,7 +163,12 @@ function kitapTablo(sc, _, k, A, v, o) {
       (L.setScale(v / L.width).setAlpha(yavas ? 0 : son), _.addAt(L, 0));
       yavas && sc.tweens.add({ targets: L, alpha: son, duration: 260 });
       // dokununca tablo renkli ve tam ekran açılır, sayfanın sözleri altından geçer
-      if (o.acik && o.dokun !== !1) L.setInteractive({ useHandCursor: !0 }).on("pointerup", (q) => q.getDistance() < 24 && tabloAc(sc, o));
+      if (o.acik && o.dokun !== !1) {
+        // dokunma alanı resimden alttaki "dokun" yazısına kadar bütün sol sayfa sütunudur
+        let y0 = A - L.displayHeight / 2 - 20,
+          zn = sc.add.zone(k, y0, v + 40, L.displayHeight / 2 + 20 + (o.altY ?? A + L.displayHeight) - A).setOrigin(0.5, 0);
+        (_.add(zn), zn.setInteractive({ useHandCursor: !0 }).on("pointerup", (q) => q.getDistance() < 24 && tabloAc(sc, o)));
+      }
     };
   if (sc.textures.exists(o.resim + "_eski")) koy();
   else sayfaIste(sc, [o.resim], () => _.active && _.sayfaNo === no && (koy(!0), sayfaBirak(sc, [o.resim])));
@@ -175,7 +180,7 @@ function hikayeSayfa(sc, _, f, h, o) {
     v = 1920 * h * 0.33,
     [S, R] = f(0.295, 0.62),
     U = { fontFamily: D, fontStyle: "900", color: "#4a2a10" };
-  kitapTablo(sc, _, k, A, v, o);
+  kitapTablo(sc, _, k, A, v, { ...o, altY: R + 215 * h });
   if (o.acik) _.add(sigdir(Yazi(sc, S, R + 166 * h, m("hik.tablo"), { ...U, fontSize: Math.round(28 * h) + "px", color: "#6a4726" }), 1920 * h * 0.31));
   _.add(sigdir(Yazi(sc, S, R, o.ust, { ...U, fontSize: Math.round(30 * h) + "px", color: "#3e2408" }).setOrigin(0.5), 1920 * h * 0.34));
   _.add(sigdir(Yazi(sc, S, R + 58 * h, o.bas, { ...U, fontFamily: DD, fontSize: Math.round(52 * h) + "px" }).setOrigin(0.5), 1920 * h * 0.31));

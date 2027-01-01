@@ -13837,14 +13837,17 @@ function rehber(e, adimlar, bitti, x0 = -Ke, x1 = T + Ke) {
   kok.add([halka, el, kutu]);
   let girdi = e.add.zone(x0, 0, x1 - x0, w).setOrigin(0).setInteractive();
   kok.add(girdi);
+  // harita hedefi gösterirken pencere açılırsa (ör. sıradaki bölümün brifingi) anlatım çekilir; pencere kapanınca baştan gösterilir
+  e._rehberIptal = () => temizle();
   let i = -1,
     yazi = null,
     tam = "",
     akis = null,
     elT = null,
     halkaT = null,
+    temizle = () => ((e._rehberIptal = null), akis?.remove(), elT?.remove(), halkaT?.remove(), delik.destroy(), kok.destroy()),
     bitir = () => {
-      (akis?.remove(), elT?.remove(), halkaT?.remove(), delik.destroy(), kok.destroy(), bitti?.());
+      (temizle(), bitti?.());
     },
     ileri = () => {
       if (yazi && yazi.text.length < tam.length) return (akis?.remove(), yazi.setText(tam));
@@ -13945,6 +13948,21 @@ function us(e, t, s, golge = !0) {
 }
 // N101/T3: pencere, karartma ve öğretici kutusu tek karede belirip yok olmaz — kısa solma ile gelir ve gider.
 // Silinen nesne hemen dokunulmaz olur; oyun mantığı beklemez.
+// ödül kartı: halkasında simge, altında sayının okunduğu geniş plaka, en altta adı
+function odulKarti(sc, x, y, simge, sayi, KW = 142, ad = "") {
+  let c = sc.add.container(x, y),
+    k = KW / 142,
+    ki = sc.add.image(0, 0, "z_odul_karti");
+  ki.setScale(KW / ki.width);
+  let kh = ki.displayHeight,
+    ic = wt(C(sc, 0, -0.102 * kh, simge, 1), KW * 0.74),
+    pl = sc.add.image(0, kh * 0.4, "z_fiyat_plakasi").setDisplaySize(KW * 1.16, 64 * k),
+    sy = sc.add.text(0, kh * 0.4, sayi, { fontFamily: D, fontStyle: "700", fontSize: Math.round(40 * k) + "px", color: "#f4dc90" }).setOrigin(0.5);
+  if (sy.width > KW * 0.82) sy.setScale((KW * 0.82) / sy.width);
+  c.add([ki, ic, pl, sy]);
+  ad && c.add(sc.add.text(0, kh * 0.4 + 36 * k, ad, { ...z(32, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5, 0));
+  return c;
+}
 // Ortalanmış, kenarı koyu yazı; genişliğe sığmazsa küçülür. Örs, pazar ve savaş sonu aynı bileşeni kullanır.
 function ortaYazi(sc, kap, x, y, yazi, stil, gen) {
   let q = Yazi(sc, x, y, yazi, { stroke: "#05070d", strokeThickness: 5, align: "center", ...stil }, gen);
@@ -16028,14 +16046,14 @@ var TABLO = {
     avlu: { dx: 13, dy: -156, ankraj: { x: 2130.8, y: 726.8 }, kale: 514, kaleMin: 543, kaleMax: 645, kaleG: 645, kaleGSabit: 860, kapi: { x: 2121.4, y: 768 }, yol: [{ x: 1990.1, y: 918 }], poli: [[1990.1, 449.2], [2243.2, 355.5], [2592, 289.9], [2592, 702.4], [2308.9, 702.4], [2215.1, 664.9], [2055.8, 618]], onsur: { img: "tablo_stage3_tam_onsur", x: 1853.2, y: 584.2, w: 738.8, h: 316.9 } },
     kaleTint: 0xf7fff9,
     kaide: { acik: 1, tint: 0xc4bca8 },
-    takim: { acik: 1, x: 1855, y: 764, g: 840, ust: 1, eski: [], kahraman: { x: 1773, y: 552 } },
+    takim: { acik: 1, x: 1885, y: 764, g: 840, ust: 1, eski: [], kahraman: { x: 1773, y: 552 } },
     seritYok: true,
-    paths: [[b(-312, 7), b(-296, 25), b(-277, 39), b(-256, 50), b(-233, 57), b(-210, 63), b(-186, 69), b(-163, 74), b(-139, 79), b(-116, 84), b(-92, 88), b(-69, 92), b(-45, 94), b(-21, 96), b(3, 96), b(27, 94), b(51, 91), b(75, 86), b(98, 84), b(122, 82), b(146, 83), b(170, 85), b(194, 86), b(218, 88), b(242, 90), b(266, 91), b(290, 92), b(314, 93), b(338, 94), b(362, 95), b(386, 95), b(410, 95), b(434, 95), b(458, 95), b(482, 95), b(506, 96), b(530, 97), b(554, 98), b(578, 100), b(602, 102), b(626, 104), b(650, 106), b(674, 108), b(698, 109), b(722, 110), b(746, 110), b(770, 109), b(794, 107), b(818, 104), b(841, 101), b(865, 99), b(889, 98), b(913, 100), b(937, 103), b(961, 107), b(984, 113), b(1006, 121), b(1029, 130), b(1051, 138), b(1074, 147), b(1095, 157), b(1115, 171), b(1132, 188), b(1145, 208), b(1154, 230), b(1159, 254), b(1159, 278), b(1155, 302), b(1146, 324), b(1133, 344), b(1117, 362), b(1100, 379), b(1083, 396), b(1064, 411), b(1044, 424), b(1023, 435), b(1000, 443), b(978, 451), b(954, 457), b(931, 461), b(907, 463), b(883, 465), b(859, 466), b(835, 467), b(811, 468), b(787, 471), b(763, 472), b(739, 473), b(715, 473), b(691, 475), b(667, 477), b(643, 478), b(619, 480), b(595, 483), b(572, 486), b(548, 487), b(524, 488), b(500, 488), b(476, 487), b(452, 486), b(428, 485), b(404, 485), b(380, 486), b(356, 490), b(332, 494), b(308, 496), b(285, 499), b(261, 503), b(237, 507), b(214, 514), b(192, 523), b(171, 534), b(151, 547), b(131, 561), b(112, 576), b(95, 592), b(77, 609), b(61, 626), b(47, 646), b(36, 667), b(29, 690), b(27, 714), b(26, 738), b(28, 762), b(32, 786), b(41, 808), b(53, 829), b(67, 848), b(83, 866), b(100, 883), b(118, 899), b(137, 914), b(156, 928), b(177, 940), b(198, 952), b(220, 962), b(242, 972), b(264, 981), b(287, 988), b(310, 995), b(333, 1001), b(356, 1008), b(379, 1014), b(403, 1018), b(427, 1021), b(451, 1023), b(474, 1027), b(498, 1029), b(522, 1031), b(546, 1031), b(570, 1029), b(594, 1025), b(618, 1022), b(642, 1020), b(666, 1020), b(689, 1021), b(713, 1023), b(737, 1025), b(761, 1025), b(785, 1024), b(809, 1023), b(833, 1019), b(857, 1017), b(881, 1016), b(905, 1014), b(929, 1014), b(953, 1013), b(977, 1012), b(1001, 1010), b(1025, 1010), b(1049, 1009), b(1073, 1008), b(1097, 1006), b(1121, 1006), b(1145, 1005), b(1169, 1004), b(1193, 1001), b(1217, 1000), b(1241, 999), b(1265, 998), b(1289, 999), b(1313, 1000), b(1337, 1000), b(1361, 1001), b(1385, 1000), b(1409, 999), b(1432, 996), b(1456, 994), b(1480, 992), b(1504, 988), b(1528, 985), b(1552, 985), b(1575, 989), b(1599, 993), b(1623, 995), b(1647, 995), b(1671, 992), b(1703, 987), b(1727, 983), b(1749, 975), b(1771, 964), b(1790, 950), b(1806, 932), b(1820, 913), b(1832, 892), b(1843, 870), b(1853, 849), b(1864, 827), b(1875, 806), b(1888, 786), b(1902, 766), b(1904, 756)]],
+    paths: [[b(-312, 7), b(-296, 25), b(-277, 39), b(-256, 50), b(-233, 57), b(-210, 63), b(-186, 69), b(-163, 74), b(-139, 79), b(-116, 84), b(-92, 88), b(-69, 92), b(-45, 94), b(-21, 96), b(3, 96), b(27, 94), b(51, 91), b(75, 86), b(98, 84), b(122, 82), b(146, 83), b(170, 85), b(194, 86), b(218, 88), b(242, 90), b(266, 91), b(290, 92), b(314, 93), b(338, 94), b(362, 95), b(386, 95), b(410, 95), b(434, 95), b(458, 95), b(482, 95), b(506, 96), b(530, 97), b(554, 98), b(578, 100), b(602, 102), b(626, 104), b(650, 106), b(674, 108), b(698, 109), b(722, 110), b(746, 110), b(770, 109), b(794, 107), b(818, 104), b(841, 101), b(865, 99), b(889, 98), b(913, 100), b(937, 103), b(961, 107), b(984, 113), b(1006, 121), b(1029, 130), b(1051, 138), b(1074, 147), b(1095, 157), b(1115, 171), b(1132, 188), b(1145, 208), b(1154, 230), b(1159, 254), b(1159, 278), b(1155, 302), b(1146, 324), b(1133, 344), b(1117, 362), b(1100, 379), b(1083, 396), b(1064, 411), b(1044, 424), b(1023, 435), b(1000, 443), b(978, 451), b(954, 457), b(931, 461), b(907, 463), b(883, 465), b(859, 466), b(835, 467), b(811, 468), b(787, 471), b(763, 472), b(739, 473), b(715, 473), b(691, 475), b(667, 477), b(643, 478), b(619, 480), b(595, 483), b(572, 486), b(548, 487), b(524, 488), b(500, 488), b(476, 487), b(452, 486), b(428, 485), b(404, 485), b(380, 486), b(356, 490), b(332, 494), b(308, 496), b(285, 499), b(261, 503), b(237, 507), b(214, 514), b(192, 523), b(171, 534), b(151, 547), b(131, 561), b(112, 576), b(95, 592), b(77, 609), b(61, 626), b(47, 646), b(36, 667), b(29, 690), b(27, 714), b(26, 738), b(28, 762), b(32, 786), b(41, 808), b(53, 829), b(67, 848), b(83, 866), b(100, 883), b(118, 899), b(137, 914), b(156, 928), b(177, 940), b(198, 952), b(220, 962), b(242, 972), b(264, 981), b(287, 988), b(310, 995), b(333, 1001), b(356, 1008), b(379, 1014), b(403, 1018), b(427, 1021), b(451, 1023), b(474, 1027), b(498, 1029), b(522, 1031), b(546, 1031), b(570, 1029), b(594, 1025), b(618, 1022), b(642, 1020), b(666, 1020), b(689, 1021), b(713, 1023), b(737, 1025), b(761, 1025), b(785, 1024), b(809, 1023), b(833, 1019), b(857, 1017), b(881, 1016), b(905, 1014), b(929, 1014), b(953, 1013), b(977, 1012), b(1001, 1010), b(1025, 1010), b(1049, 1009), b(1073, 1008), b(1097, 1006), b(1121, 1006), b(1145, 1005), b(1169, 1004), b(1193, 1001), b(1217, 1000), b(1241, 999), b(1265, 998), b(1289, 999), b(1313, 1000), b(1337, 1000), b(1361, 1001), b(1385, 1000), b(1409, 999), b(1432, 996), b(1456, 994), b(1480, 992), b(1504, 988), b(1528, 985), b(1552, 985), b(1575, 989), b(1599, 993), b(1623, 995), b(1647, 995), b(1671, 992), b(1695, 988), b(1718, 984), b(1741, 976), b(1762, 964), b(1779, 947), b(1793, 928), b(1804, 906), b(1814, 884), b(1825, 863), b(1839, 844), b(1856, 826), b(1874, 810), b(1892, 795), b(1912, 781), b(1930, 768)]],
     alan: [-150, 1053],
-    spots: [b(512, 880), b(773, 262), b(1659, 846), b(768, 838), b(1422, 825), b(1290, 105), b(475, 318), b(2026, 933), b(1029, 823), b(1368, 472), b(1152, 606), b(907, 551)],
+    spots: [b(512, 880), b(773, 262), b(1649, 846), b(768, 838), b(1422, 825), b(1290, 105), b(475, 318), b(2026, 933), b(1029, 823), b(1368, 472), b(1152, 606), b(907, 551)],
     zor: 0.81,
-    castle: b(1880, 760),
-    ankraj: b(1880, 760),
+    castle: b(1910, 760),
+    ankraj: b(1910, 760),
     kale: 440,
   },
   harita_stage4_tam: {
@@ -16129,15 +16147,15 @@ var TABLO = {
     ex: 458.25,
     kaide: { acik: 1, tint: 0xb09a88 },
     kamera: { acik: 1 },
-    takim: { acik: 1, x: -80, y: 442, g: 770, ust: 1, eski: [], zemin: "h07t", kahraman: { x: -183, y: 452 } },
+    takim: { acik: 1, zkay: [48, -36], x: -32, y: 406, g: 770, ust: 1, eski: [], zemin: "h07t", kahraman: { x: -183, y: 452 } },
     seritYok: true,
     atesYok: 1,
     paths: [[b(-726, 632), b(-702, 636), b(-678, 639), b(-654, 643), b(-631, 647), b(-607, 652), b(-584, 659), b(-561, 664), b(-537, 670), b(-514, 676), b(-491, 683), b(-468, 690), b(-446, 698), b(-423, 706), b(-401, 716), b(-379, 725), b(-357, 735), b(-336, 746), b(-315, 757), b(-294, 769), b(-273, 781), b(-252, 793), b(-231, 805), b(-211, 818), b(-191, 832), b(-171, 845), b(-152, 859), b(-132, 873), b(-112, 886), b(-92, 900), b(-72, 913), b(-52, 925), b(-31, 938), b(-10, 950), b(11, 962), b(32, 972), b(54, 983), b(76, 992), b(98, 1000), b(121, 1008), b(144, 1015), b(167, 1021), b(191, 1025), b(215, 1030), b(238, 1033), b(262, 1037), b(286, 1041), b(309, 1044), b(333, 1046), b(357, 1048), b(381, 1050), b(405, 1052), b(429, 1053), b(453, 1052), b(477, 1051), b(501, 1048), b(525, 1044), b(549, 1041), b(572, 1038), b(596, 1038), b(620, 1041), b(644, 1044), b(668, 1048), b(692, 1051), b(716, 1053), b(740, 1054), b(764, 1055), b(788, 1056), b(812, 1056), b(836, 1056), b(860, 1056), b(884, 1056), b(908, 1056), b(932, 1056), b(956, 1055), b(980, 1055), b(1004, 1055), b(1028, 1055), b(1052, 1055), b(1076, 1054), b(1100, 1054), b(1124, 1054), b(1148, 1054), b(1172, 1053), b(1196, 1053), b(1220, 1053), b(1244, 1053), b(1268, 1053), b(1292, 1054), b(1316, 1055), b(1340, 1055), b(1364, 1056), b(1388, 1057), b(1412, 1057), b(1436, 1057), b(1460, 1057), b(1484, 1057), b(1508, 1057), b(1532, 1057), b(1556, 1056), b(1580, 1055), b(1604, 1054), b(1628, 1053), b(1652, 1051), b(1676, 1049), b(1700, 1048), b(1724, 1046), b(1748, 1043), b(1772, 1041), b(1795, 1038), b(1819, 1035), b(1843, 1031), b(1867, 1027), b(1890, 1021), b(1913, 1015), b(1936, 1009), b(1959, 1001), b(1982, 993), b(2004, 985), b(2026, 975), b(2048, 964), b(2069, 953), b(2089, 940), b(2109, 927), b(2129, 913), b(2148, 898), b(2166, 882), b(2184, 866), b(2201, 849), b(2217, 832), b(2232, 813), b(2247, 794), b(2260, 774), b(2272, 753), b(2284, 732), b(2295, 711), b(2304, 689), b(2313, 667), b(2320, 644), b(2325, 620), b(2328, 596), b(2329, 572), b(2328, 548), b(2325, 525), b(2319, 501), b(2312, 479), b(2302, 456), b(2291, 435), b(2280, 414), b(2267, 394), b(2255, 373), b(2241, 353), b(2227, 334), b(2213, 315), b(2197, 296), b(2180, 279), b(2163, 262), b(2146, 246), b(2127, 230), b(2109, 215), b(2090, 200), b(2070, 186), b(2050, 173), b(2030, 161), b(2009, 149), b(1987, 138), b(1966, 128), b(1944, 118), b(1921, 109), b(1899, 101), b(1876, 93), b(1853, 87), b(1830, 81), b(1806, 75), b(1783, 69), b(1760, 62), b(1737, 55), b(1714, 47), b(1691, 40), b(1668, 34), b(1645, 29), b(1621, 26), b(1597, 24), b(1573, 22), b(1549, 21), b(1525, 20), b(1501, 19), b(1477, 19), b(1453, 20), b(1429, 21), b(1405, 22), b(1381, 24), b(1357, 27), b(1333, 30), b(1310, 34), b(1286, 39), b(1263, 43), b(1239, 49), b(1216, 55), b(1193, 62), b(1170, 70), b(1148, 78), b(1126, 88), b(1104, 97), b(1082, 108), b(1061, 119), b(1041, 133), b(1022, 147), b(1003, 162), b(985, 178), b(969, 196), b(953, 214), b(939, 233), b(925, 253), b(912, 273), b(901, 294), b(890, 316), b(879, 337), b(870, 359), b(860, 381), b(850, 403), b(841, 425), b(831, 447), b(820, 469), b(810, 490), b(799, 512), b(788, 533), b(776, 554), b(763, 574), b(749, 594), b(733, 612), b(716, 628), b(697, 643), b(676, 655), b(655, 667), b(633, 676), b(611, 684), b(588, 691), b(564, 697), b(541, 701), b(517, 705), b(493, 708), b(469, 711), b(445, 714), b(422, 716), b(398, 718), b(374, 720), b(350, 721), b(326, 723), b(302, 724), b(278, 725), b(254, 725), b(230, 725), b(206, 725), b(182, 724), b(158, 722), b(134, 719), b(110, 716), b(86, 712), b(63, 706), b(40, 699), b(17, 691), b(-4, 681), b(-25, 669), b(-43, 654), b(-61, 637), b(-79, 622), b(-95, 604), b(-109, 584), b(-118, 562), b(-121, 538), b(-117, 515), b(-105, 494), b(-95, 472), b(-82, 452), b(-65, 435)]],
     alan: [-290, 1140],
     spots: [b(814, 96), b(577, 533), b(1092, 332), b(1885, 219), b(800, 767), b(1105, 872), b(1503, 882), b(1821, 878), b(453, 837), b(2395, 206)],
     zor: 1.08,
-    castle: b(-88, 440),
-    ankraj: b(-88, 440),
+    castle: b(-40, 404),
+    ankraj: b(-40, 404),
     kale: 440,
   },
   harita_stage8_tam: {
@@ -16181,7 +16199,7 @@ var TABLO = {
     y0: 160,
     paths: [[b(-293, 915), b(-269, 917), b(-245, 919), b(-221, 921), b(-197, 923), b(-173, 923), b(-149, 925), b(-125, 926), b(-101, 928), b(-77, 931), b(-53, 936), b(-29, 939), b(-5, 941), b(19, 942), b(43, 943), b(67, 946), b(91, 948), b(115, 950), b(139, 952), b(164, 953), b(188, 953), b(212, 955), b(236, 957), b(260, 959), b(284, 960), b(308, 961), b(332, 961), b(356, 961), b(380, 959), b(405, 957), b(429, 956), b(453, 952), b(476, 947), b(499, 940), b(522, 933), b(546, 929), b(570, 927), b(594, 928), b(618, 931), b(642, 933), b(666, 935), b(690, 934), b(714, 932), b(738, 926), b(760, 918), b(782, 907), b(801, 892), b(818, 875), b(833, 856), b(844, 835), b(852, 812), b(859, 789), b(864, 765), b(869, 742), b(875, 718), b(881, 695), b(889, 672), b(898, 650), b(911, 629), b(926, 610), b(943, 593), b(961, 577), b(980, 563), b(1001, 550), b(1023, 541), b(1046, 535), b(1070, 532), b(1094, 530), b(1118, 527), b(1142, 523), b(1165, 517), b(1188, 508), b(1209, 496), b(1228, 482), b(1246, 465), b(1262, 447), b(1276, 428), b(1287, 406), b(1295, 384), b(1300, 360), b(1302, 336), b(1303, 312), b(1304, 288), b(1307, 264), b(1315, 241), b(1328, 220), b(1344, 202), b(1363, 188), b(1385, 178), b(1408, 171), b(1432, 167), b(1456, 166), b(1480, 168), b(1503, 173), b(1526, 181), b(1549, 190), b(1571, 198), b(1594, 207), b(1615, 219), b(1632, 236), b(1642, 257), b(1647, 281), b(1649, 305), b(1651, 329), b(1651, 353), b(1650, 377), b(1650, 401), b(1648, 426), b(1648, 450), b(1648, 474), b(1650, 498), b(1655, 522), b(1663, 544), b(1675, 565), b(1691, 583), b(1707, 601), b(1725, 617), b(1745, 631), b(1766, 642), b(1789, 650), b(1813, 654), b(1837, 655), b(1861, 651), b(1884, 644), b(1905, 633), b(1923, 617), b(1940, 600), b(1955, 581), b(1967, 560)], [b(-287, 597), b(-264, 602), b(-241, 609), b(-218, 617), b(-196, 626), b(-174, 635), b(-151, 644), b(-129, 652), b(-106, 661), b(-83, 669), b(-61, 677), b(-38, 685), b(-16, 694), b(6, 703), b(29, 711), b(51, 720), b(74, 727), b(97, 735), b(120, 742), b(143, 750), b(166, 756), b(188, 763), b(212, 770), b(235, 777), b(258, 784), b(280, 792), b(303, 800), b(326, 807), b(348, 816), b(371, 824), b(393, 834), b(415, 843), b(437, 851), b(460, 860), b(482, 870), b(504, 878), b(527, 886), b(549, 894), b(571, 904), b(588, 919), b(606, 929), b(629, 932), b(653, 934), b(677, 935), b(701, 934), b(725, 930), b(748, 923), b(770, 913), b(791, 901), b(809, 885), b(825, 868), b(838, 848), b(848, 826), b(855, 803), b(861, 780), b(866, 756), b(871, 733), b(877, 709), b(884, 686), b(892, 664), b(903, 642), b(916, 622), b(932, 604), b(949, 587), b(967, 572), b(987, 558), b(1008, 547), b(1031, 539), b(1054, 534), b(1078, 532), b(1102, 529), b(1126, 526), b(1149, 522), b(1172, 515), b(1194, 504), b(1214, 492), b(1233, 477), b(1251, 461), b(1266, 442), b(1279, 422), b(1290, 401), b(1297, 378), b(1300, 354), b(1302, 330), b(1303, 306), b(1304, 282), b(1309, 258), b(1318, 236), b(1331, 216), b(1348, 199), b(1368, 186), b(1389, 176), b(1413, 170), b(1436, 167), b(1460, 167), b(1484, 169), b(1508, 174), b(1530, 182), b(1553, 191), b(1575, 200), b(1597, 209), b(1618, 221), b(1634, 239), b(1643, 261), b(1647, 284), b(1649, 308), b(1651, 332), b(1651, 356), b(1650, 380), b(1649, 404), b(1648, 428), b(1648, 452), b(1648, 476), b(1651, 500), b(1655, 524), b(1664, 546), b(1676, 567), b(1692, 585), b(1708, 602), b(1726, 618), b(1746, 632), b(1768, 642), b(1790, 650), b(1814, 655), b(1838, 655), b(1861, 651), b(1884, 644), b(1905, 633), b(1923, 617), b(1940, 599), b(1955, 581), b(1967, 560)]],
     alan: [188, 1058],
-    yagmurYok: true, // N220: resimde boyali yagmur var; kod yagmuru (ortamKur) kapali, video gelince yagmur videoda hareketlenir (cift yagmur olmasin)
+    yagmurYok: false, // 1 Oca (kullanıcı: "yağmur sesi var ama animasyon çalışmıyor"): videosu hiç gelmedi, yağmur damla katmanıyla yağar. // N220: resimde boyali yagmur var; kod yagmuru (ortamKur) kapali, video gelince yagmur videoda hareketlenir (cift yagmur olmasin)
     spots: [b(1708, 84), b(1473, 411), b(1313, 609), b(989, 329), b(726, 545), b(1100, 661), b(1672, 756), b(1871, 805), b(1008, 922)], // N368: inceleyen paketi (h02d)
     takim: { acik: 1, x: 1965, y: 566, g: 1010, ust: 1, eski: [], zemin: "h02d", kahraman: { x: 2175, y: 835 } }, // N368: inceleyen paketi (h02d) // N368: inceleyen paketi (h02d) // N368: inceleyen paketi (h02d)
     castle: b(1996, 476),
@@ -16271,7 +16289,7 @@ var TABLO = {
     ex: 458.25,
     kaide: { acik: 1, tint: 0x8a8ea6 },
     kamera: { acik: 1 },
-    takim: { acik: 1, x: -92, y: 434, g: 761, ust: 1, eski: [], zemin: "h07d", kahraman: { x: -197, y: 443 } },
+    takim: { acik: 1, zkay: [48, -36], x: -44, y: 398, g: 761, ust: 1, eski: [], zemin: "h07d", kahraman: { x: -197, y: 443 } },
     seritYok: true,
     huzmeYok: 1, // gece ve sulu karda gunes huzmesi yok
     atesYok: 1,
@@ -16279,8 +16297,8 @@ var TABLO = {
     alan: [-290, 1140],
     spots: [b(786, 90), b(537, 527), b(1053, 338), b(1545, 180), b(749, 775), b(1038, 880), b(1390, 882), b(1728, 882), b(434, 837), b(2395, 206)],
     zor: 1.05,
-    castle: b(-102, 431),
-    ankraj: b(-102, 431),
+    castle: b(-54, 395),
+    ankraj: b(-54, 395),
     kale: 440,
   },
   harita_stage9_tam: {
@@ -16296,7 +16314,7 @@ var TABLO = {
     ex: 458.25,
     kaide: { acik: 1, tint: 0xb8b4b0 },
     kamera: { acik: 1 },
-    takim: { acik: 1, x: -70, y: 798, g: 855, ust: 1, eski: [], zemin: "h09t", kahraman: { x: -198, y: 810 } },
+    takim: { acik: 1, zkay: [52, -40], x: -18, y: 758, g: 855, ust: 1, eski: [], zemin: "h09t", kahraman: { x: -198, y: 810 } },
     seritYok: true,
     huzmeYok: 1, // gece ve sulu karda gunes huzmesi yok
     atesYok: 1,
@@ -16304,8 +16322,8 @@ var TABLO = {
     alan: [-290, 1140],
     spots: [b(2055, 66), b(1832, 602), b(2074, 388), b(2208, 599), b(1760, 110), b(565, 921), b(816, 867), b(1530, 830), b(1740, 985), b(956, 654), b(1283, 785)],
     zor: 0.96,
-    castle: b(-78, 796),
-    ankraj: b(-78, 796),
+    castle: b(-26, 756),
+    ankraj: b(-26, 756),
     kale: 440,
   },
   harita_stage10_tam: {
@@ -16736,7 +16754,7 @@ var TABLO = {
     vOy: -128, // N236b: video 1536x1024 karesi bu resme 1,25x yakinlastirilmis orta kesit olarak oturur (resim 1920x1024 mantiksal; SIFT olcumu: olcek 1,25 ofset 0,-128)
     // DENEME (N220/N223, onaysiz): yeni donus resmi harita13_donus; yol/yuva/ankraj resimden (araclar/donus_deneme_uygula.py); canliya ALINMAZ.
     kaide: { acik: 1, tint: 0x9aa2b8 },
-    takim: { acik: 1, x: 1553, y: 644, g: 960, ust: 1, eski: [], kahraman: { x: 1484, y: 506 } },
+    takim: { acik: 1, zkay: [34, 0], x: 1587, y: 644, g: 960, ust: 1, eski: [], kahraman: { x: 1484, y: 506 } },
     seritYok: true,
     atesYok: 1, // N355: eski resmin mesale atesleri (sabit konum) yeni boyamada yok
     ors: [1000, 160], // boyali ors
@@ -16745,11 +16763,11 @@ var TABLO = {
     y0: 160,
     ex: 458.25,
     ey: 305.5,
-    paths: [[b(-302, 43), b(-279, 49), b(-255, 54), b(-231, 57), b(-207, 57), b(-183, 59), b(-159, 60), b(-136, 63), b(-112, 66), b(-88, 69), b(-64, 73), b(-41, 78), b(-17, 83), b(6, 87), b(30, 91), b(54, 94), b(78, 95), b(102, 93), b(125, 89), b(149, 83), b(172, 76), b(195, 69), b(218, 65), b(242, 64), b(266, 65), b(290, 67), b(314, 69), b(338, 70), b(362, 71), b(386, 74), b(410, 76), b(434, 79), b(457, 84), b(481, 89), b(504, 94), b(528, 100), b(551, 106), b(573, 114), b(595, 125), b(614, 139), b(632, 155), b(648, 173), b(662, 193), b(673, 214), b(682, 237), b(686, 260), b(688, 284), b(690, 308), b(691, 332), b(693, 356), b(697, 380), b(703, 403), b(711, 425), b(723, 446), b(738, 465), b(755, 482), b(775, 495), b(796, 506), b(819, 515), b(842, 522), b(865, 527), b(889, 531), b(913, 534), b(936, 537), b(960, 541), b(983, 547), b(1006, 553), b(1030, 560), b(1052, 569), b(1073, 580), b(1093, 593), b(1110, 610), b(1124, 629), b(1135, 651), b(1141, 674), b(1143, 698), b(1142, 722), b(1140, 746), b(1138, 770), b(1139, 794), b(1141, 818), b(1147, 841), b(1155, 864), b(1164, 886), b(1176, 907), b(1190, 927), b(1205, 945), b(1223, 962), b(1241, 977), b(1261, 991), b(1282, 1003), b(1304, 1011), b(1328, 1012), b(1351, 1006), b(1374, 999), b(1398, 993), b(1421, 988), b(1445, 983), b(1468, 976), b(1490, 967), b(1510, 954), b(1527, 937), b(1542, 918), b(1553, 897), b(1561, 874), b(1568, 851), b(1573, 828), b(1578, 804), b(1578, 780), b(1573, 757), b(1566, 734), b(1555, 713), b(1542, 693), b(1541, 669), b(1549, 646), b(1566, 629)], [b(-288, 1050), b(-264, 1051), b(-240, 1050), b(-216, 1051), b(-192, 1051), b(-168, 1051), b(-144, 1051), b(-120, 1051), b(-96, 1052), b(-71, 1052), b(-47, 1051), b(-23, 1049), b(0, 1045), b(24, 1041), b(48, 1039), b(72, 1038), b(96, 1038), b(120, 1036), b(144, 1032), b(168, 1027), b(191, 1022), b(215, 1017), b(239, 1013), b(262, 1011), b(287, 1010), b(311, 1010), b(335, 1012), b(359, 1014), b(383, 1016), b(407, 1018), b(430, 1021), b(454, 1025), b(478, 1030), b(502, 1034), b(526, 1036), b(550, 1034), b(573, 1030), b(597, 1026), b(621, 1024), b(645, 1025), b(669, 1029), b(693, 1033), b(717, 1036), b(741, 1038), b(765, 1040), b(789, 1041), b(813, 1042), b(837, 1046), b(860, 1049), b(884, 1052), b(908, 1053), b(932, 1054), b(956, 1052), b(980, 1050), b(1004, 1048), b(1028, 1046), b(1052, 1043), b(1076, 1042), b(1100, 1042), b(1124, 1044), b(1149, 1045), b(1173, 1046), b(1197, 1044), b(1220, 1040), b(1243, 1032), b(1265, 1022), b(1281, 1004), b(1303, 1010), b(1326, 1012), b(1350, 1007), b(1373, 1000), b(1396, 994), b(1420, 988), b(1443, 983), b(1466, 976), b(1489, 967), b(1509, 954), b(1527, 938), b(1541, 919), b(1552, 898), b(1561, 875), b(1568, 852), b(1573, 828), b(1578, 805), b(1578, 781), b(1574, 757), b(1566, 734), b(1555, 713), b(1542, 693), b(1541, 669), b(1549, 646), b(1566, 629)]],
+    paths: [[b(-302, 43), b(-279, 49), b(-255, 54), b(-231, 57), b(-207, 57), b(-183, 59), b(-159, 60), b(-136, 63), b(-112, 66), b(-88, 69), b(-64, 73), b(-41, 78), b(-17, 83), b(6, 87), b(30, 91), b(54, 94), b(78, 95), b(102, 93), b(125, 89), b(149, 83), b(172, 76), b(195, 69), b(218, 65), b(242, 64), b(266, 65), b(290, 67), b(314, 69), b(338, 70), b(362, 71), b(386, 74), b(410, 76), b(434, 79), b(457, 84), b(481, 89), b(504, 94), b(528, 100), b(551, 106), b(573, 114), b(595, 125), b(614, 139), b(632, 155), b(648, 173), b(662, 193), b(673, 214), b(682, 237), b(686, 260), b(688, 284), b(690, 308), b(691, 332), b(693, 356), b(697, 380), b(703, 403), b(711, 425), b(723, 446), b(738, 465), b(755, 482), b(775, 495), b(796, 506), b(819, 515), b(842, 522), b(865, 527), b(889, 531), b(913, 534), b(936, 537), b(960, 541), b(983, 547), b(1006, 553), b(1030, 560), b(1052, 569), b(1073, 580), b(1093, 593), b(1110, 610), b(1124, 629), b(1135, 651), b(1141, 674), b(1143, 698), b(1142, 722), b(1140, 746), b(1138, 770), b(1139, 794), b(1141, 818), b(1147, 841), b(1155, 864), b(1164, 886), b(1176, 907), b(1190, 927), b(1205, 945), b(1223, 962), b(1241, 977), b(1261, 991), b(1282, 1003), b(1304, 1011), b(1328, 1012), b(1351, 1006), b(1374, 999), b(1398, 993), b(1421, 988), b(1445, 983), b(1468, 976), b(1490, 967), b(1510, 954), b(1527, 937), b(1542, 918), b(1553, 897), b(1558, 873), b(1560, 849), b(1558, 825), b(1554, 802), b(1550, 778), b(1547, 754), b(1546, 730), b(1549, 706), b(1556, 684), b(1567, 663), b(1583, 644), b(1600, 629)], [b(-288, 1050), b(-264, 1051), b(-240, 1050), b(-216, 1051), b(-192, 1051), b(-168, 1051), b(-144, 1051), b(-120, 1051), b(-96, 1052), b(-71, 1052), b(-47, 1051), b(-23, 1049), b(0, 1045), b(24, 1041), b(48, 1039), b(72, 1038), b(96, 1038), b(120, 1036), b(144, 1032), b(168, 1027), b(191, 1022), b(215, 1017), b(239, 1013), b(262, 1011), b(287, 1010), b(311, 1010), b(335, 1012), b(359, 1014), b(383, 1016), b(407, 1018), b(430, 1021), b(454, 1025), b(478, 1030), b(502, 1034), b(526, 1036), b(550, 1034), b(573, 1030), b(597, 1026), b(621, 1024), b(645, 1025), b(669, 1029), b(693, 1033), b(717, 1036), b(741, 1038), b(765, 1040), b(789, 1041), b(813, 1042), b(837, 1046), b(860, 1049), b(884, 1052), b(908, 1053), b(932, 1054), b(956, 1052), b(980, 1050), b(1004, 1048), b(1028, 1046), b(1052, 1043), b(1076, 1042), b(1100, 1042), b(1124, 1044), b(1149, 1045), b(1173, 1046), b(1197, 1044), b(1220, 1040), b(1243, 1032), b(1265, 1022), b(1281, 1004), b(1303, 1010), b(1326, 1012), b(1350, 1007), b(1373, 1000), b(1396, 994), b(1420, 988), b(1443, 983), b(1466, 976), b(1489, 967), b(1509, 954), b(1527, 938), b(1542, 918), b(1553, 897), b(1558, 873), b(1560, 849), b(1558, 825), b(1554, 802), b(1550, 778), b(1547, 754), b(1546, 730), b(1549, 706), b(1556, 684), b(1567, 663), b(1583, 644), b(1600, 629)]],
     alan: [236, 1266],
     spots: [b(499, 463), b(384, 192), b(889, 335), b(1130, 400), b(652, 1118), b(857, 657), b(1287, 515), b(1335, 829), b(990, 892), b(281, 829), b(518, 850), b(644, 598)], // N355/N356: paket yuvalari + bos cayira ek
-    castle: b(1541, 631),
-    ankraj: b(1541, 631),
+    castle: b(1575, 631),
+    ankraj: b(1575, 631),
   },
   harita_stage14_donus: {
     yan: { x: 1440, y: 723, g: 1106, ton: 0xe6d6f6, gecis: { img: "gecis_stage14_donus", x: 1437.5, y: 700.4, w: 1019.3, h: 241.4 } },
@@ -18899,7 +18917,7 @@ class _s extends Phaser.Scene {
           [k, A] = f(0.295, 0.37),
           v = 1920 * h * 0.33,
           E = vakaKey(x);
-        kitapTablo(this, _, k, A, v, { resim: E, acik: y, y: [0.08, 0], bas: y && vakaBaslik(x), metin: y && tabloMetni(vakaMetin(x)) });
+        kitapTablo(this, _, k, A, v, { resim: E, acik: y, y: [0.08, 0], altY: f(0, 0.62)[1] + 215 * h, bas: y && vakaBaslik(x), metin: y && tabloMetni(vakaMetin(x)) });
         let [S, R] = f(0.295, 0.62),
           N = ce.find((L) => L.id === x),
           U = { fontFamily: D, fontStyle: "900", color: "#4a2a10" };
@@ -20099,6 +20117,8 @@ class _s extends Phaser.Scene {
     if (!this.scene.isActive()) return;
     // açık pencere (vakayiname, brifing...) kapanana kadar bekle
     if (this.modal.length || this.rehberAcik) return void this.time.delayedCall(700, () => this.rehberKontrol());
+    let gerek = ["rehber_vurgu", "sv_el", "panel_kucuk"].filter((k) => zt[k] && !this.textures.exists(k));
+    if (gerek.length) return void sayfaIste(this, gerek, () => this.time.delayedCall(50, () => this.rehberKontrol()));
     let t = P(),
       r = (t.rehber ??= {}),
       y = (id) => (t.bestStars[id] ?? 0) > 0,
@@ -20277,6 +20297,7 @@ class _s extends Phaser.Scene {
     return !1;
   }
   openModal(e) {
+    if (this.rehberAcik && this._rehberIptal) (this._rehberIptal(), (this.rehberAcik = !1), this.time.delayedCall(900, () => this.rehberKontrol()));
     if (!this.arkaHazirsa(() => this.openModal(e))) return;
     // N164: aynı türden ambiyans pencere değişiminde (mağaza sekmesi) kesilip yeniden başlamaz
     // N173 S4: pencerenin malzemesine uygun açılış sesi (parşömen, sandık, deri, taş, kadife); mağaza sekme değişiminde tekrarlanmaz
@@ -20292,11 +20313,41 @@ class _s extends Phaser.Scene {
     this._penK = pm ?? null;
     if (pm && (!acik || pm !== onceki)) Ie(pm[0], "menu_ac", { volume: 0.7, minGapMs: 200, maxLive: 2 });
     let t = Tt(this, 0.55, () => this.closeModal());
+    PENCERE_BASLIK = null;
     ((this.modal = [t, ...e()]), this.modal.forEach((s, a) => s.setDepth?.(100 + a)));
+    this.pencereZemini(acik);
     this.satirEsitle(this.modal);
     this.pencereAc();
     // ambiyans pencerenin üstünde, this.modal DIŞINDA (sığdırma/ölçekleme listesine girmez)
     if (this._ambTur) (ambiyansKur(this, this._ambTur, { derin: 100 + this.modal.length + 5, gen: T }), (this._ambTur = null));
+  }
+  // pencerenin arkası: konusuna uyan kitap tablosu tam ekran. Çerçevenin lacivert zemini aralanır, tablo içeriden de sezilir.
+  pencereZemini(acik) {
+    let kap = this.modal.slice(1),
+      cerler = [],
+      gez = (l) => l?.forEach((o) => (o.pencere ? cerler.push(o) : o.list && gez(o.list)));
+    // kart sayfası (Arena, Pazar, Ordu...) da düz lacivert kalmaz; kendi sahnesi olan tam ekranlar olduğu gibi durur
+    let sayfa = kap.find((o) => o.zeminR);
+    if (!sayfa && kap.some((o) => o.tamEkran)) return void (this._tabloSon = null);
+    gez(kap);
+    let buyuk = sayfa ?? cerler.find((o) => o.pencere[0] >= 860);
+    if (!buyuk) return;
+    let k = pencereTablosu(PENCERE_BASLIK),
+      solmaz = acik && this._tabloSon === k;
+    this._tabloSon = k;
+    (this.agirAcik ??= []).includes(k) || this.agirAcik.push(k);
+    // çanta kendi kesesini gösterir, kart sayfasında kese yoktur
+    if (!sayfa && !kap.some((o) => o.ustSerbest || o.ustGizle)) for (let o of this.keseler ?? []) o.active && o.setDepth(190);
+    let iz = this.modal;
+    sayfaIste(this, [k], () => {
+      if (this.modal !== iz || !buyuk.active) return;
+      let im = this.add.image(T / 2, w / 2, k).setDepth(100.5).setTint(0x9c9cae);
+      im.setScale(Math.max((at + 8) / im.width, (w + 8) / im.height)).setY(w / 2 + Math.max(0, im.displayHeight - w) * 0.34);
+      ((im.arkaTablo = !0), this.modal.push(im));
+      let ic = (sayfa ? [[sayfa.zeminR, 0.6]] : [[buyuk.list.find((q) => q.texture?.key === "brf_zemin"), 0.62], [buyuk.list.find((q) => q.texture?.key === "panel_golge"), 0.42]]).filter(([q]) => q);
+      if (solmaz) return void ic.forEach(([q, a]) => q.setAlpha(a));
+      (im.setAlpha(0), this.tweens.add({ targets: im, alpha: 1, duration: 260 }), ic.forEach(([q, a]) => this.tweens.add({ targets: q, alpha: a, duration: 260 })));
+    });
   }
   // pencere (başlık şeridinin tacı dahil) üst çubuğun altında boşluk bırakarak ekrana sığar; gerekirse orantılı küçülür
   // N100: açılış tek harekettir. Pencere önce son boyutuna/yerine sığdırılır, sonra yalnız o hedefe doğru büyüyüp belirir;
@@ -20310,7 +20361,7 @@ class _s extends Phaser.Scene {
     // Burada: takvim gibi openModal'dan geçmeyen pencereler de kapsanır.
     // üst çubuğun üstüne çıkan pencerede (çanta, mini oyun, kitap) sayaçlar da gizlenir: yarım sayı / yarım "Güç" görünmesin
     let ortuyor = this.modal.some((o) => o.ustSerbest || o.tamEkran || o.ustGizle),
-      gizle = this.children.list.filter((o) => o.depth >= 30 && o.depth < 100 && !o.manzara && o.visible && o.alpha > 0.05 && !this.modal.includes(o) && (ortuyor || (o.getBounds && o.getBounds().bottom > 200)));
+      gizle = this.children.list.filter((o) => o.depth >= 30 && o.depth < 100 && !o.manzara && o.visible && o.alpha > 0.05 && !this.modal.includes(o) && (ortuyor || (o.getBounds && o.getBounds().bottom > 200) || o === this.vakaMuhru));
     this.gizliArayuz = [...(this.gizliArayuz ?? []).filter((o) => o.active), ...gizle];
     for (let o of gizle) o.setVisible(!1);
     let par = this.modal.slice(1).filter((o) => o.setScale && o.setPosition),
@@ -20368,7 +20419,7 @@ class _s extends Phaser.Scene {
   }
   pencereSigdir() {
     if (this._aciliyor) return;
-    let par = this.modal.slice(1).filter((o) => o.getBounds && o.visible !== !1);
+    let par = this.modal.slice(1).filter((o) => o.getBounds && o.visible !== !1 && !o.arkaTablo);
     if (!par.length) return;
     // kırpılmış sahne görseli getBounds'ta kırpılmamış boyuyla sayılır: pencere kendi ölçüsünü verirse o geçerli
     let kutuB = (o) => {
@@ -20392,14 +20443,14 @@ class _s extends Phaser.Scene {
     }
     if (x1 <= x0) return;
     // geniş pencereler (brifing) üst çubuğun üstüne çıkabilir: perde zaten çubuğu karartıyor
-    let UST = par.find((o) => o.ustPay)?.ustPay ?? (par.some((o) => o.ustSerbest) ? 18 : 172),
+    let UST = par.find((o) => o.ustPay)?.ustPay ?? 18,
       ALT = w - 16,
       SOL = Ke + 16,
       SAG = T - Ke - 16;
-    // küçük pencere boş ekranda yüzmesin: sığdığı kadar büyür (en çok %22); büyük pencere sığana dek küçülür
+    // pencere ekranı doldurur (1 Oca, kullanıcı: "tam sayfa yap"); küçük onay kutusu en çok %30 büyür
     let sk = par[0]._sk ?? 1,
-      k = Math.min(1.22 / sk, (ALT - UST) / (y1 - y0), (SAG - SOL) / (x1 - x0));
-    if (Math.abs(k - 1) < 0.01) return;
+      k = Math.min(((x1 - x0) / sk >= 1100 ? 1.6 : 1.3) / sk, (ALT - UST) / (y1 - y0), (SAG - SOL) / (x1 - x0));
+    if (Math.abs(k - 1) < 0.01 && Math.abs((x0 + x1) / 2 - T / 2) < 3 && Math.abs((y0 + y1) / 2 - (UST + ALT) / 2) < 3) return;
     let cx = (x0 + x1) / 2,
       cy = (y0 + y1) / 2,
       hx = T / 2,
@@ -20423,6 +20474,7 @@ class _s extends Phaser.Scene {
     this.modal = [];
     for (let o of this.gizliArayuz ?? []) o.active && o.setVisible(!0);
     this.gizliArayuz = [];
+    for (let o of this.keseler ?? []) o.active && o.setDepth(64);
     // açılan pencerenin ağır görselleri yalnız o pencere kapanınca bırakılır
     // yeni açılan pencere aynı görselleri kullanıyorsa (mağazada sekme değişimi) onlar bırakılmaz: yoksa yerlerine kayıp-görsel kutusu çıkıyordu
     let yeni = this.agirYeni ?? [];
@@ -21231,16 +21283,21 @@ class _s extends Phaser.Scene {
     if (AG.some((k) => !this.textures.exists(k))) return void (this.toast(m("common.loading")), sayfaIste(this, AG, () => this.magaza(sekme)));
     this.agirYeni = AG;
     ((this._ambTur = "toz"), (this._pen = "sandik"), this.openModal(() => {
-      let PW = 1760,
+      // pencere ekranın bütün enini kullanır
+      let PW = Math.max(1760, Math.min(2120, (T - 2 * Be - 60) / 1.05)),
         PH = 840,
         e = this.add.container(T / 2, w / 2 + 6),
         kay = P().magaza ?? {};
-      (e.add(pe(this, 0, 0, PW, PH, m("mg.baslik"))), e.add(this.add.zone(0, 0, PW, PH).setInteractive()));
+      let pan = pe(this, 0, 0, PW, PH, m("mg.baslik")),
+        serit = pan.list.find((q) => q.texture?.key === "baslik_seridi");
+      (e.add(pan), e.add(this.add.zone(0, 0, PW, PH).setInteractive()));
+      // portrenin kırpılan kısmı ölçüye girmesin: pencere kendi çerçevesiyle ölçülür
+      e.olcu = [PW + 40, serit ? serit.displayHeight / 2 - serit.y : PH / 2 + 24, PH / 2 + 24];
       // sol: hazinedar
-      let LX = -PW / 2 + 250,
+      let LX = -PW / 2 + 262,
         LW = 380;
       if (this.textures.exists("hazinedar_portre")) {
-        let hp = this.add.image(LX, -PH / 2 + 245 + 40, "hazinedar_portre");
+        let hp = this.add.image(LX, -PH / 2 + 245 + 62, "hazinedar_portre");
         hp.setScale(LW / hp.width);
         let mk = this.make.graphics({}, !1),
           sync = () => {
@@ -21255,8 +21312,8 @@ class _s extends Phaser.Scene {
       // web demosunda altta fiyat notu var: söz ona binmez
       e.add(soz);
       // sekmeler
-      let RX = -PW / 2 + 480,
-        RW = PW - 560,
+      let RX = -PW / 2 + 500,
+        RW = PW - 590,
         ic = this.add.container(0, 0);
       e.add(ic);
       let sek = [
@@ -21266,7 +21323,7 @@ class _s extends Phaser.Scene {
         ["ayricalik", m("mg.sekAyricalik")],
       ];
       sek.forEach(([k, ad], i) => {
-        let b = F(this, RX + 134 + i * 272, -PH / 2 + 132, 262, 76, ad, () => k !== sekme && (V("ui_tik"), this.closeModal(), this.magaza(k)), k === sekme ? "gold" : "stone", { size: 26 });
+        let b = F(this, RX + 140 + i * Math.min(330, (RW - 320) / 3), -PH / 2 + 136, 262, 76, ad, () => k !== sekme && (V("ui_tik"), this.closeModal(), this.magaza(k)), k === sekme ? "gold" : "stone", { size: 26 });
         b.setAlpha(k === sekme ? 1 : 0.62).setScale(k === sekme ? 1.02 : 0.97);
         e.add(b);
       });
@@ -21378,15 +21435,15 @@ class _s extends Phaser.Scene {
             GX = cx - 130;
           e.add(us(this, CW, CH, !1).setPosition(cx, CY));
           e.add(Kutu(this, cx, ust + 88, G(m("mg." + d.ayr)), "deger", { px: 39, kok: [0.5, 0.5], harf: 1, sigdir: CW - 120 }));
-          e.add(wt(C(this, GX, ust + 205, "elmas_paket_" + no, 1), 185));
-          let mk = Kutu(this, cx + 105, ust + 182, d.elmas.toLocaleString(Ue()), "deger", { px: 50, kok: [0.5, 0.5] });
+          e.add(wt(C(this, GX, ust + 186, "elmas_paket_" + no, 1), 156));
+          let mk = Kutu(this, cx + 105, ust + 168, d.elmas.toLocaleString(Ue()), "deger", { px: 50, kok: [0.5, 0.5] });
           e.add([mk, wt(C(this, mk.x - mk.width / 2 - 26, mk.y, "ikon_elmas", 1), 50)]);
-          e.add(Kutu(this, cx + 90, ust + 236, m("mg.dahaCok", { n: yuzdeYaz(d.bonus) }), "deger", { boy: 28, kok: [0.5, 0.5] }));
+          e.add(Kutu(this, cx + 90, ust + 222, m("mg.dahaCok", { n: yuzdeYaz(d.bonus) }), "deger", { boy: 28, kok: [0.5, 0.5] }));
           let sat = [kay.reklamsiz && !var_ ? "ay.haberciElmas" : "ay.haberci", "ay.tas" + (i + 1), i ? "ay.hazkat" : "ay.hazine", ...(i ? ["ay.onar"] : []), ...(i ? ["ay.kale", "ay.zirh"] : ["ay.unvan"])].map((a) => m(a, { u: m("mg." + d.ayr) })),
-            Y0 = ust + 312 + (6 - sat.length) * 14,
-            ara = 34 + (6 - sat.length) * 5;
+            Y0 = ust + 286 + (6 - sat.length) * 18,
+            ara = 39 + (6 - sat.length) * 5;
           let yz = sat.map((s0, q) => Kutu(this, cx - CW / 2 + 106, Y0 + q * ara, s0, "govde", { px: 27, kok: [0, 0.5] })),
-            yk = Math.min(1, (CW - 170) / Math.max(...yz.map((q) => q.width))); // bütün satırlar aynı boyda
+            yk = Math.min(1, (CW - 210) / Math.max(...yz.map((q) => q.width))); // bütün satırlar aynı boyda
           sat.forEach((s0, q) => {
             let y = Y0 + q * ara;
             e.add(wt(C(this, cx - CW / 2 + 82, y, "ikon_tamam", 1), 26));
@@ -21397,7 +21454,9 @@ class _s extends Phaser.Scene {
       } else {
         // ayrıcalıklar: Reklamsız Krallık ve Hanedan Üyeliği
         let CW = (RW - 40) / 2,
-          CH = PH - 260 - (Odeme.uygulama() ? 120 : 0), // uygulamada altta abonelik metni ve bağlantıları için yer
+          uyg = Odeme.uygulama(),
+          // uygulamada altta abonelik metni ve bağlantıları durur: kart alçalır, görsel açıklamanın soluna geçer
+          CH = uyg ? 388 : PH - 260,
           CY = -PH / 2 + 180 + CH / 2;
         [
           ["reklamsiz", "reklamsiz_sancak"],
@@ -21409,9 +21468,9 @@ class _s extends Phaser.Scene {
           if (M("panel_kucuk")) e.add(us(this, CW, CH, !1).setPosition(cx, CY));
           else (g.fillStyle(0, 0.4), g.fillRoundedRect(cx - CW / 2, CY - CH / 2, CW, CH, 16), g.lineStyle(3, 14200904, 0.9), g.strokeRoundedRect(cx - CW / 2, CY - CH / 2, CW, CH, 16), e.add(g));
           // başlık çerçevenin üst pervazının ALTINDA; görsel ve açıklama ortada alt alta, yan pervazlara binmez
-          e.add(sigdir(this.add.text(cx, CY - CH / 2 + 100, G(m("mg." + k)), { fontFamily: DD, fontStyle: "900", fontSize: "39px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 5 }).setOrigin(0.5).setLetterSpacing(1), CW - 120));
-          if (M(gk)) e.add(wt(C(this, cx, CY - CH / 2 + 210, gk, 1), k === "reklamsiz" ? 185 : 190));
-          e.add(this.add.text(cx, CY - CH / 2 + 318, m("mg." + k + "Ic"), { ...z(28, "#e9e1cc", "700"), align: "center", wordWrap: { width: CW - 150, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0));
+          e.add(sigdir(this.add.text(cx, CY - CH / 2 + (uyg ? 84 : 100), G(m("mg." + k)), { fontFamily: DD, fontStyle: "900", fontSize: "39px", color: "#ffe6a0", stroke: "#1a1206", strokeThickness: 5 }).setOrigin(0.5).setLetterSpacing(1), CW - 120));
+          if (M(gk)) e.add(wt(C(this, uyg ? cx - CW / 2 + 158 : cx, CY - CH / 2 + (uyg ? 204 : 210), gk, 1), uyg ? 168 : 188));
+          e.add(this.add.text(uyg ? cx + 92 : cx, CY - CH / 2 + (uyg ? 204 : 318), m("mg." + k + "Ic"), { ...z(28, "#e9e1cc", "700"), align: "center", wordWrap: { width: CW - (uyg ? 340 : 150), useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, uyg ? 0.5 : 0));
           if (alindi) {
             let yz = k === "muhur" ? (Odeme.uygulama() ? m("mg.abone") : m("mg.muhurKalan", { n: muhurKalan() })) : m("mg.alindi");
             e.add(this.add.text(cx, CY + CH / 2 - 60, yz, z(26, "#f2d98a", "800")).setOrigin(0.5));
@@ -21421,12 +21480,12 @@ class _s extends Phaser.Scene {
       // uygulama: geri yükleme (Apple şartı); abonelik sekmesinde süre/yenileme metni, koşullar ve gizlilik bağlantıları
       if (Odeme.uygulama()) {
         let bag = (x, y, yazi, is) => baglantiYazi(this, e, x, y, yazi, is);
-        bag(LX, PH / 2 - 92, m("mg.geriYukle"), () => Odeme.geriYukle().then(() => this.sys.isActive() && (this.toast(m("mg.geriTamam")), this.closeModal(), this.magaza(sekme)), () => this.toast(m("mg.hata"))));
+        sigdir(bag(LX, PH / 2 - 88, m("mg.geriYukle"), () => Odeme.geriYukle().then(() => this.sys.isActive() && (this.toast(m("mg.geriTamam")), this.closeModal(), this.magaza(sekme)), () => this.toast(m("mg.hata")))), LW - 30);
         if (sekme === "ayricalik") {
-          e.add(this.add.text(RX + RW / 2, PH / 2 - 158, m("mg.aboneMetni", { f: fiyat("muhur") }), { ...z(19, "#b9b29e", "700"), align: "center", wordWrap: { width: RW - 20, useAdvancedWrap: !0 } }).setOrigin(0.5));
-          bag(RX + RW / 2 - 260, PH / 2 - 92, m("mg.kosullar"), () => window.open(window.Capacitor?.getPlatform?.() === "ios" ? "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" : "https://akogse.github.io/hanedan/kosullar.html", "_blank"));
-          bag(RX + RW / 2, PH / 2 - 92, m("mg.gizlilik"), () => window.open("https://akogse.github.io/hanedan/gizlilik.html", "_blank"));
-          bag(RX + RW / 2 + 260, PH / 2 - 92, m("mg.abonelikYonet"), () => Odeme.yonet());
+          e.add(this.add.text(RX + RW / 2, PH / 2 - 186, m("mg.aboneMetni", { f: fiyat("muhur") }).replace(/ \((\.\.\.|…)[^)]*\)/, ""), { ...z(19, "#b9b29e", "700"), align: "center", wordWrap: { width: RW - 20, useAdvancedWrap: !0 } }).setOrigin(0.5));
+          bag(RX + RW / 2 - 260, PH / 2 - 88, m("mg.kosullar"), () => window.open(window.Capacitor?.getPlatform?.() === "ios" ? "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" : "https://akogse.github.io/hanedan/kosullar.html", "_blank"));
+          bag(RX + RW / 2, PH / 2 - 88, m("mg.gizlilik"), () => window.open("https://akogse.github.io/hanedan/gizlilik.html", "_blank"));
+          bag(RX + RW / 2 + 260, PH / 2 - 88, m("mg.abonelikYonet"), () => Odeme.yonet());
         }
       }
       demoOdeme() && e.add(kutu(this.add.text(LX, PH / 2 - 84, m("mg.demo"), { ...z(28, "#9aa3b8", "700"), align: "center" }).setOrigin(0.5, 1), LW, 120, 39));
@@ -21637,21 +21696,34 @@ class _s extends Phaser.Scene {
     if (kusursuz) (((P().miniKusursuz ??= {})[k] = 1), j());
     this.time.delayedCall(1800, () => basarimKontrol(this));
     odulSesi(this);
-    this.time.delayedCall(400, () => {
+    let kg = ["z_odul_karti", "z_fiyat_plakasi", "z_isik", ...(odul.toz ? ["ganimet_toz"] : [])].filter((q) => zt[q] && !this.textures.exists(q));
+    this.time.delayedCall(400, () => sayfaIste(this, kg, () => {
+      if (!this.scene.isActive()) return;
       this.closeModal();
       this.openModal(() => {
+        // sonuç: ışığın önünde büyük ödül kartları, altında tek satır başarı
         let t = this.add.container(T / 2, w / 2 + 20),
-          PW = 900,
-          PH = 460;
+          PW = 1300,
+          PH = 700,
+          od = Object.entries(odul).filter(([, n]) => n > 0),
+          tr = Ue() === "tr" ? "tr" : "en",
+          KY = od.length ? -76 : -30;
         t.add(pe(this, 0, 0, PW, PH, m("etk." + k)));
         t.add(this.add.zone(0, 0, PW, PH).setInteractive());
-        t.add(this.add.text(0, -60, yazi, { ...z(36, "#e9e1cc", "900"), align: "center", wordWrap: { width: PW - 120 } }).setOrigin(0.5));
-        let parca = Object.entries(odul).filter(([, n]) => n > 0).map(([a, n]) => "+" + sayiYaz(n) + " " + m({ treasure: "yen.hazine", diamonds: "map.diamonds", toz: "gan.toz" }[a]).toLocaleLowerCase(Ue() === "tr" ? "tr" : "en"));
-        t.add(this.add.text(0, 30, parca.length ? parca.join("  ·  ") : m("etk.bos"), { ...z(36, "#ffd27a", "900") }).setOrigin(0.5));
-        t.add(F(this, 0, PH / 2 - 80, 300, 84, m("etk.tamam"), () => (this.closeModal(), this.etkinlikler()), "gold", { size: 32 }));
+        if (od.length && M("z_isik")) {
+          let isk = this.add.image(0, KY, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.5);
+          (isk.setScale(560 / isk.width), t.add(isk), this.tweens.add({ targets: isk, angle: 360, duration: 40000, repeat: -1 }));
+        }
+        od.forEach(([a, n], i) => {
+          let kart = odulKarti(this, (i - (od.length - 1) / 2) * 300, KY, { treasure: "ikon_hazine", diamonds: "ikon_elmas", toz: "ganimet_toz" }[a], "+" + sayiYaz(n), 196, basHarf(m({ treasure: "yen.hazine", diamonds: "map.diamonds", toz: "gan.toz" }[a]).toLocaleLowerCase(tr)));
+          (kart.setScale(0, 1), t.add(kart), this.tweens.add({ targets: kart, scaleX: 1, delay: 260 + i * 180, duration: 320, ease: "Back.Out", onStart: () => V("odul_kart", { volume: 0.7, minGapMs: 120 }) }));
+        });
+        if (!od.length) t.add(this.add.text(0, KY, m("etk.bos"), { ...z(40, "#ffd27a", "900") }).setOrigin(0.5));
+        t.add(this.add.text(0, 182, yazi, { ...z(38, "#f1e7cd", "900"), align: "center", wordWrap: { width: PW - 160 } }).setOrigin(0.5));
+        t.add(F(this, 0, PH / 2 - 92, 320, 88, m("etk.tamam"), () => (this.closeModal(), this.etkinlikler()), "gold", { size: 34 }));
         return [t];
       });
-    });
+    }));
   }
   // Eşya dövme: solda örs ve eşya, sağda şans, yardımlar ve bedel. Şans her zaman açıkça yazar.
   orsPanel(id, hero) {
@@ -25914,7 +25986,7 @@ class Rs extends Phaser.Scene {
       if (TK) {
         let [arka, on, dir] = TK.map((k) => this.add.image(F.x, F.y, k).setFlipX(ayna));
         this.n325 = { arka, on, dir, F, KF, ayna, son: Math.hypot(D.x - F.x, D.y - F.y) * 0.15 };
-        for (let q of ["arka", "on"]) { let k = "zemin_" + q + "_" + TB.takim?.zemin; if (M(k)) this.n325["z" + q] = this.add.image(F.x, F.y, k).setFlipX(ayna); }
+        for (let q of ["arka", "on"]) { let k = "zemin_" + q + "_" + TB.takim?.zemin; if (M(k)) this.n325["z" + q] = this.add.image(F.x - (TB.takim?.zkay?.[0] ?? 0), F.y - (TB.takim?.zkay?.[1] ?? 0), k).setFlipX(ayna); } // zkay: kale sonradan kaydırıldıysa zemin parçası haritadaki yerinde kalır
         let dk = n337Dik(this.kaleHava, this.kaleHava);
         if (dk && this.textures.exists(dk)) {
           let u = (this.n325.dik = this.add.image(F.x, F.y, dk).setFlipX(ayna)),
@@ -26273,13 +26345,16 @@ class Rs extends Phaser.Scene {
     // düşüşte yok edilip yeniden yaratılıyordu (fırtınada saniyede ~150 nesne): telefon işlemcisinde kasma (G22, 16. bölüm 4x yavaşta 21 FPS).
     // Görünüm aynı: aynı doku, renk, sayı, hız, açı ve saydamlık; nesneler havuzdan gelir.
     if ((s === "rain" || s === "fall") && this.add.particles) {
+      // yağmur iki derinlikte: uzakta ince ve sık, yakında uzun ve hızlı damlalar
+      if (s === "rain" && a > 0) return (this.ortamKatman(e, Math.round(t * 1.5), "rain", 0), this.ortamKatman(e, Math.round(t * 0.7), "rain", -1));
       let yg = s === "rain",
-        L0 = yg ? 700 : 7000,
-        L1 = yg ? 1000 : 12000,
+        yakin = a === -1,
+        L0 = yg ? (yakin ? 420 : 620) : 7000,
+        L1 = yg ? (yakin ? 560 : 860) : 12000,
         Lo = (L0 + L1) / 2,
         dy = ue + 80,
-        o = yg ? 0.9 : e === "kivilcim" ? 1.6 : 0.36,
-        p = yg ? 0.45 : 0.75,
+        o = yg ? (yakin ? 1.7 : 0.85) : e === "kivilcim" ? 1.6 : 0.36,
+        p = yg ? (yakin ? 0.62 : 0.6) : 0.75,
         em = this.add.particles(0, 0, e, {
           x: { min: -200, max: re + 200 },
           y: -40,
@@ -26287,9 +26362,9 @@ class Rs extends Phaser.Scene {
           speedY: { min: (dy / L1) * 1000, max: (dy / L0) * 1000 },
           speedX: yg ? { min: (-160 / L1) * 1000, max: (-160 / L0) * 1000 } : { min: (120 / L1) * 1000, max: (320 / L0) * 1000 },
           scale: { min: o * 0.6, max: o * 1.2 },
-          rotate: yg ? 14 : { start: 0, end: 360, random: !0 },
+          rotate: yg ? 7 : { start: 0, end: 360, random: !0 },
           alpha: { start: p, end: p * 0.8 },
-          tint: a,
+          tint: yg ? 0xffffff : a,
           frequency: Lo / t,
           quantity: 1,
           maxAliveParticles: Math.ceil(t * 1.3),
@@ -29883,7 +29958,7 @@ class Os extends Phaser.Scene {
       if (e.stage.id > 4 && e.spellUnlocked(0) && !t.tutorialDone.spell)
         (await this.messageCard(m("tut.spell"), Ra[e.hero.def.spells[0].id]), (t.tutorialDone.spell = !0), j());
     }
-    if (!e.init0Resume() && dersVar(e)) this.dersBaslat(e.stage.id);
+    if (!e.init0Resume() && dersVar(e)) (await new Promise((r) => this.time.delayedCall(900, r)), this.dersBaslat(e.stage.id));
     else if (e.stage.id > 1) this.showHeroHint();
   }
   perdeKart(n) {
@@ -30396,11 +30471,27 @@ class Os extends Phaser.Scene {
       .setVisible(!0)
       .setPosition(i.x, i.y)
       .setScale(s.hud ? 0.8 : this.b.cameras.main.zoom / (this.b.acilisZoom ?? this.b.minZoom));
-    // vurgulanan nokta kutunun altında kalmasın: kutu ekranın üstüne geçer
-    if (e.box) {
-      let r = i.y > w - 460 ? 166 + e.box.getData("boy") / 2 : w - 345;
-      if (Math.abs(e.box.y - r) > 2) e.box.setY(r);
-    }
+    // kutu ne vurgulanan noktayı ne de açık kule menüsünü örter: en az binen yere geçer
+    if (e.box) this.tutKutuYeri(e.box, i);
+  }
+  tutKutuYeri(kutu, hedef) {
+    let boy = kutu.getData("boy"),
+      mn = this.b.menu?.container,
+      engel = [[hedef.x - 110, hedef.y - 200, hedef.x + 110, hedef.y + 70]];
+    if (mn?.active)
+      for (let q of this.b.menu.buttons) {
+        let a = this.b.worldToScreen(mn.x + q.x * mn.scaleX, mn.y + q.y * mn.scaleY),
+          p = Ot(a.x, a.y),
+          r = 105 * mn.scaleX * (this.b.cameras.main.zoom / (this.b.acilisZoom ?? this.b.minZoom));
+        engel.push([p.x - r, p.y - r, p.x + r, p.y + r * 1.25]);
+      }
+    let genis = O + 2 * Be >= 2240,
+      yerler = [w - 345, ...(genis ? [w - 24 - boy / 2] : []), 166 + boy / 2],
+      biner = (y) => engel.reduce((t, [x0, y0, x1, y1]) => t + Math.max(0, Math.min(x1, O / 2 + 566) - Math.max(x0, O / 2 - 566)) * Math.max(0, Math.min(y1, y + boy / 2 + 6) - Math.max(y0, y - boy / 2 - 6)), 0);
+    // şimdiki yeri temizse yerinden oynamaz
+    if (yerler.includes(kutu.y) && !biner(kutu.y)) return;
+    let en = yerler.map((y) => [biner(y), y]).sort((a, c) => a[0] - c[0])[0][1];
+    if (Math.abs(kutu.y - en) > 2) kutu.setY(en);
   }
   tutEvent(e) {
     let t = this.tut;
@@ -30575,6 +30666,16 @@ class Os extends Phaser.Scene {
       W0 = O + 2 * Be + 80;
     if (M("brf_zemin")) c.add(this.add.image(O / 2, w / 2, "brf_zemin").setDisplaySize(W0, w + 40).setTint(zafer ? 16777215 : 9474240));
     else c.add(this.add.rectangle(X0, 0, W0, w, 659744).setOrigin(0));
+    // arkada bu bölümün kitaptaki tablosu: zaferde alacakaranlık, yenilgide küllenmiş
+    let tb = this.b.stage.kizilay || this.b.stage.sonsuz ? "-" : vakaKey(this.b.stage.id);
+    if (zt[tb])
+      sayfaIste(this, [tb], () => {
+        if (!c.active) return;
+        let im = this.add.image(O / 2, 0, tb).setTint(zafer ? 0xb4b4c4 : 0x6a6a76).setAlpha(0);
+        im.setScale(Math.max(W0 / im.width, (w + 40) / im.height)).setY(w / 2 + Math.max(0, im.displayHeight - w) * 0.34);
+        (c.addAt(im, 1), this.tweens.add({ targets: im, alpha: zafer ? 0.62 : 0.5, duration: 900 }));
+        this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sayfaBirak(ke.scene.getScene("Arka") ?? this, [tb]));
+      });
     if (zafer && M("z_isik")) {
       let i1 = this.add.image(O / 2, w * 0.18, "z_isik").setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.42);
       (i1.setScale((W0 * 1.25) / i1.width), c.add(i1), this.tweens.add({ targets: i1, angle: 360, duration: 90000, repeat: -1 }));
@@ -30755,6 +30856,9 @@ class Os extends Phaser.Scene {
     else this.time.delayedCall(2200, basarimSonra);
     this.time.delayedCall(2600, () => haritaHazirla());
     ((this.modalOpen = this.sonucEkrani = !0), V(e.victory ? "zafer" : "yenilgi", { volume: 0.85 }), Tt(this, 0.62), this.sonucZemin(e.victory));
+    // ödül sayısının plakası mağaza görselidir; savaşta inmemiş olabilir
+    e.victory && !this.textures.exists("z_fiyat_plakasi") && (await new Promise((tamam) => sayfaIste(this, ["z_fiyat_plakasi"], tamam)));
+    if (!this.scene.isActive()) return;
     let o = this.add.container(O / 2, w / 2).setDepth(2),
       l = e.victory ? "zafer_afisi" : "yenilgi_afisi",
       d = M(l);
@@ -30767,7 +30871,7 @@ class Os extends Phaser.Scene {
     this.raporX = 0;
     (o.setScale(ok), o.setY((w - boy * ok) / 2 + 595 * ok), (this.genisSonuc = this.sonucKahraman(ok, e.victory)));
     if ((o.add(pe(this, 0, 40 - kisa / 2, 1100, 720 - kisa, d ? void 0 : e.victory ? m("end.victory") : m("end.defeat"))), d)) {
-      let k = Kurdele(this, 0, -392, l, G(e.victory ? m("end.victory") : m("end.defeat")), "afis", { gen: 500 }),
+      let k = Kurdele(this, 0, e.victory ? -424 : -392, l, G(e.victory ? m("end.victory") : m("end.defeat")), "afis", { gen: e.victory ? 430 : 500 }),
         f = k.gorsel;
       o.add([f, k.yazi]);
       let y = f.scale;
@@ -30803,7 +30907,7 @@ class Os extends Phaser.Scene {
       hzYazi = null;
     if (e.victory) {
       let YB = M("z_yildiz") && M("z_yildiz_yuva"),
-        SY = d ? -188 : -240,
+        SY = d ? -214 : -240,
         // 4. ve 5. yuva: Kahramanca ve Demir zaferi (bu savaş ya da önceden)
         rzv = { ...(P().rozetler?.[e.stageId] ?? {}), ...(this.b.mod && this.b.mod !== "normal" ? { [this.b.mod]: !0 } : {}) },
         dolu = (g) => (g < 3 ? g < e.stars : !!rzv[g === 3 ? "kahramanca" : "demir"]);
@@ -30841,11 +30945,6 @@ class Os extends Phaser.Scene {
 
         }
       }
-      let yeniYildiz = "",
-        ikiSatir = !1; // yıldız bilgisi iki satıra indiyse ödül kartları kendi yerine çekilir (başlık yazıya binmez)
-      if (n.length) {
-        yeniYildiz = (n.length > 1 ? m("end.newStars", { n: n.length }) : m("end.newStar")) + " · ";
-      }
       {
         // eksik yıldızın gerçek farkı: kaç can daha kalsaydı bir yıldız daha gelirdi
         let cm = this.b.castleMax,
@@ -30854,32 +30953,19 @@ class Os extends Phaser.Scene {
         if (e.stars < 3) for (let h = ch + 1; h <= cm; h++) if (ba(h, cm) > e.stars) { gerek = h - ch; break; }
         // N153-k: iki ayrı bilgi tek satırda ama ayrı öğe: her biri kendi simgesiyle, aralarında boşluk (1: kale canı, 2: sonraki yıldızın şartı)
         let ipucu = gerek ? m("end.yildizFark", { n: e.stars + 1, c: gerek }) : e.stars >= 3 && !this.b.gunluk && !(dolu(3) && dolu(4)) ? m(dolu(3) ? "end.yildizDemir" : "end.yildizKahramanca") : "",
-          ipIk = gerek ? "ikon_yildiz" : "rozet_" + (dolu(3) ? "demir" : "kahramanca"),
           pu = e.rapor?.puan,
-          sat = yeniYildiz + (pu ? m("rapor.puan") + " " + pu.toLocaleString(Ue()) + (e.rapor.yeni ? " · " + m("rapor.rekor") : "") : m("end.castleLeft", { n: e.hpPct })),
-          ogeler = [[pu ? "ikon_yildiz" : M("ikon_can") ? "ikon_can" : "ikon_kalp", sat, "#ffe6a0", "900"]];
-        if (ipucu) ogeler.push([ipIk, ipucu, "#cfe2ff", "800"]);
+          sat = pu ? m("rapor.puan") + " " + pu.toLocaleString(Ue()) + (e.rapor.yeni ? " · " + m("rapor.rekor") : "") : m("end.castleLeft", { n: e.hpPct }),
+          // tek satır: solda puan, sağda sıradaki yıldızın şartı. Kazanılan yıldızlar zaten üstte çakılıyor, ayrıca yazılmaz
+          ogeler = [[sat, "#ffe6a0", "900"], ...(ipucu ? [[ipucu, "#cfe2ff", "800"]] : [])].map(([yz, renk, ag]) => this.add.text(0, SY + 96, yz, z(32, renk, ag)).setOrigin(0, 0.5)),
+          GAP = 64,
+          en = ogeler.reduce((x, q) => x + q.width, 0) + GAP * (ogeler.length - 1),
+          ol = Math.min(1, 980 / en),
+          x0 = (-en / 2) * ol;
         e.rapor?.yeni && this.time.delayedCall(1850, () => Ie("rekor", "muhur"));
-        let yy = SY + 94,
-          parca = ogeler.map(([ik, yz, renk, ag]) => {
-            let tx = this.add.text(0, yy, yz, z(30, renk, ag)).setOrigin(0, 0.5),
-              ic0 = M(ik) ? wt(C(this, 0, yy, ik, 1), 36) : null;
-            return { tx, ic0, en: tx.width + (ic0 ? 36 + 10 : 0) };
-          }),
-          GAP = 56,
-          top = parca.reduce((a2, q) => a2 + q.en, 0) + GAP * (parca.length - 1),
-          x0 = -top / 2;
-        // tek satıra sığmazsa ikinci öğe altına iner (yazı küçülmez)
-        let alt = parca.length > 1;
-        ikiSatir = alt;
-        if (alt) top = Math.max(...parca.map((q) => q.en));
-        parca.forEach((q, k) => {
-          let xx = alt ? -q.en / 2 : x0,
-            yk = alt ? yy - 10 + k * 42 : yy;
-          if (q.ic0) (q.ic0.setPosition(xx + 18, yk), o.add(q.ic0));
-          q.tx.setPosition(xx + (q.ic0 ? 46 : 0), yk);
-          o.add(q.tx);
-          x0 += q.en + GAP;
+        ogeler.forEach((q, k) => {
+          (q.setScale(ol).setX(x0), o.add(q));
+          if (k) o.add(wt(C(this, x0 - (GAP / 2) * ol, SY + 96, "ikon_yildiz", 1), 30));
+          x0 += (q.width + GAP) * ol;
         });
       }
       // --- sol: ödül kartları ---
@@ -30892,14 +30978,12 @@ class Os extends Phaser.Scene {
         else bir.push({ ...g });
       }
       hzToplam = bir.find((x) => x.treasure)?.treasure ?? 0;
-      let CX = -240,
-        CY = d ? (ikiSatir ? 92 : 82) : 36,
-        KWB = ikiSatir ? 134 : 150,
-        bs = KUC(this.b.gunluk ? m(this.b.etk === "haftalik" ? "weekly.title" : this.b.etk === "akin" ? "akin.title" : "daily.title") : n.length ? m("end.rewards") : m("end.replayReward"));
-      // başlık kartların hemen üstünde (kartın tacına binmez)
-      (bs.setPosition(CX, CY - ((NK0) => Math.min(NK0 > 3 ? 132 : 150, KWB) * (4 / 3) / 2 + (ikiSatir ? 18 : 22))(Math.min(r.length, 4))), bs.setX(Math.max(CX, -470 + bs.width / 2)), o.add(bs), bir.length || bs.setVisible(!1)); // uzun başlık çerçeveye değmez
+      // ödüller pencerenin bütün genişliğinde tek sıra: kart büyük, sayı kartın altındaki geniş plakada okunur
       let NK = Math.min(bir.length, 4),
-        KA = NK > 3 ? 140 : NK === 2 ? 220 : 172;
+        KA = 236,
+        KWB = 142,
+        CX = 0,
+        CY = 0;
       bir.slice(0, NK).forEach((g, k) => {
         let [ik, yz] = yi(g),
           x = CX + (k - (NK - 1) / 2) * KA,
@@ -30907,7 +30991,7 @@ class Os extends Phaser.Scene {
         if (M("z_odul_karti")) {
           let ki = this.add.image(0, 0, "z_odul_karti");
           // ödül kartın kahramanıdır: halkanın içini doldurur, hafifçe taşar; süs çerçeve geri planda kalır
-          let KW = NK > 3 ? Math.min(132, KWB) : KWB;
+          let KW = KWB;
           ki.setScale(KW / ki.width);
           let kh = ki.displayHeight;
           kart.add(ki);
@@ -30924,11 +31008,11 @@ class Os extends Phaser.Scene {
             ad = yz.replace(ODUL_SAYI, "").trim();
           // ganimet: kartın sayı yerinde kalite (kendi renginde), altında yuva adı
           if (g.ganimet) ((sayi = m("gan.kalite." + GANIMET_KALITE[g.ganimet.q])), (ad = m("gan.t." + ganimetTemel(g.ganimet)[0])));
-          let sy0 = this.add.text(0, kh * 0.335, sayi, { fontFamily: D, fontStyle: "700", fontSize: Math.round(KW * (g.ganimet ? 0.17 : 0.24)) + "px", color: g.ganimet ? ["#e0a060", "#d8e0ea", "#ffd560"][g.ganimet.q] : "#f4dc90" }).setOrigin(0.5);
-          if (sy0.width > KW * 0.62) sy0.setScale((KW * 0.62) / sy0.width);
-          (kart.add(sy0), g.treasure && (hzYazi = sy0));
-          if (!sayi && M("ikon_yildiz")) kart.add(this.add.image(0, kh * 0.335, "ikon_yildiz").setDisplaySize(KW * 0.24, KW * 0.24));
-          let adY = sigdir(this.add.text(0, kh * 0.5 + 10, ad, { ...z(22, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5, 0), KA - 8);
+          let pl = this.add.image(0, kh * 0.4, "z_fiyat_plakasi").setDisplaySize(KW * 1.16, 64),
+            sy0 = this.add.text(0, kh * 0.4, sayi, { fontFamily: D, fontStyle: "700", fontSize: (g.ganimet ? 28 : 40) + "px", color: g.ganimet ? ["#e0a060", "#d8e0ea", "#ffd560"][g.ganimet.q] : "#f4dc90" }).setOrigin(0.5);
+          if (sy0.width > KW * 0.82) sy0.setScale((KW * 0.82) / sy0.width);
+          (sayi && kart.add(pl), kart.add(sy0), sayi || (pl.destroy(), 0), g.treasure && (hzYazi = sy0));
+          let adY = sigdir(this.add.text(0, kh * 0.4 + 36, ad, { ...z(28, "#e9e1cc", "800"), align: "center" }).setOrigin(0.5, 0), KA - 8);
           (kart.add(adY), (o._kartAd ??= []).push(adY));
           let enK = Math.min(...o._kartAd.map((q) => q.scaleX)); // ödül adları tek boy
           o._kartAd.forEach((q) => q.setScale(enK));
@@ -30937,22 +31021,19 @@ class Os extends Phaser.Scene {
         this.tweens.add({ targets: kart, scaleX: 1, delay: 1500 + k * 220, duration: 320, ease: "Back.Out", onStart: () => V("odul_kart", { volume: 0.7, minGapMs: 120 }) });
       });
       // --- sağ: kahraman ve deneyim çubuğu ---
-      let HX = 250,
-        HY0 = CY - 28,
+      // altta tek şerit: ad ve kazanılan deneyim, seviye, çubuk (kahraman zaten solda boydan duruyor, portresi yinelenmez)
+      let HY0 = 191,
+        PX = -470,
         onceki = (t.heroXp[s] ?? 0) - a,
         lv0 = Ne(onceki),
         lv1 = Ne(t.heroXp[s] ?? 0);
-      o.add(Ae(this, HX - 150, HY0, 58, "kahraman_" + s + "_portre", he[s].color));
-      if (M("brf_kahraman_yuva_secili")) {
-        let fr = this.add.image(HX - 150, 0, "brf_kahraman_yuva_secili");
-        (fr.setScale(120 / 0.645 / fr.width), fr.setY(HY0 - (0.521 - 0.5) * fr.displayHeight), o.add(fr));
-      }
-      o.add(sigdir(this.add.text(HX - 38, HY0 - 30, m(he[s].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0], { ...rolStil("baslik_altin") }).setOrigin(0, 0.5).setShadow(0, 2, "#000", 4, !1, !0), HX + 5 + 235 - (HX - 38)));
-      let xpY = this.add.text(HX - 38, HY0 + 12, "+" + a + " " + G(m("end.xpWord")), z(24, "#9fd0ff", "900")).setOrigin(0, 0.5);
-      o.add(xpY);
-      let BW = 470,
-        BX = HX + 5,
-        BY = HY0 + 114;
+      let BW = 420,
+        BX = 276,
+        BY = HY0,
+        SVX = -56,
+        adK = sigdir(this.add.text(PX, HY0, m(he[s].nameKey).replace(/^(Sir|Sör) /, "").split(" ")[0], { ...rolStil("baslik_altin") }).setOrigin(0, 0.5).setShadow(0, 2, "#000", 4, !1, !0), 150),
+        xpY = sigdir(this.add.text(PX + adK.displayWidth + 18, HY0 + 2, "+" + a + " " + G(m("end.xpWord")), z(28, "#9fd0ff", "900")).setOrigin(0, 0.5), 286 - adK.displayWidth);
+      o.add([adK, xpY]);
       if (M("z_xp_cerceve") && M("z_xp_dolgu")) {
         let fr = this.add.image(BX, BY, "z_xp_cerceve");
         fr.setScale(BW / fr.width);
@@ -30975,19 +31056,19 @@ class Os extends Phaser.Scene {
             onUpdate: () => ((dol.tilePositionX -= 1.2), doldur(dk.v)),
             onComplete: () => {
               if (lv1 > lv0) {
-                let lu = this.add.text(HX - 38, BY - 51, G(m("end.levelUp", { n: lv1 })), { ...rolStil("deger_altin") }).setOrigin(0, 0.5).setShadow(0, 2, "#000", 6, !1, !0).setScale(0);
+                let lu = this.add.text(SVX, BY, G(m("end.levelUp", { n: lv1 })), { ...rolStil("deger_altin") }).setOrigin(0.5).setShadow(0, 2, "#000", 6, !1, !0).setScale(0);
                 (o.add(lu), this.tweens.add({ targets: lu, scale: 1, duration: 300, ease: "Back.Out" }), Ie("seviye_atlama", "upgrade", { volume: 0.7 }));
                 We("light");
                 p9Efx(this, "efx_seviye_atlama", (sp) => {
                   if (!o.active) return void sp.destroy();
-                  (sp.setPosition(HX - 150, HY0).setScale(1.25).setBlendMode(Phaser.BlendModes.ADD), o.add(sp), sp.once("animationcomplete", () => sp.destroy()));
+                  (sp.setPosition(SVX, HY0).setScale(1).setBlendMode(Phaser.BlendModes.ADD), o.add(sp), sp.once("animationcomplete", () => sp.destroy()));
                 });
                 ((dk.v = 0), this.tweens.add({ targets: dk, v: son, duration: 700, onUpdate: () => doldur(dk.v) }));
               }
             },
           }));
         // seviye atlanınca çubuğun üstünde "Seviye n!" çıkar; aynı bilgi altta ikinci kez yazılmaz
-        if (lv1 <= lv0) o.add(this.add.text(HX - 38, BY - 51, G(m("hero.levelShort", { n: lv1 })), z(24, "#c9c2ae", "900")).setOrigin(0, 0.5));
+        if (lv1 <= lv0) o.add(this.add.text(SVX, BY, G(m("hero.levelShort", { n: lv1 })), z(30, "#c9c2ae", "900")).setOrigin(0.5));
       }
       // ekrana yağan altın yapraklar
       if (M("z_altin_yaprak"))
@@ -31079,7 +31160,7 @@ class Os extends Phaser.Scene {
     if (yanda !== null) {
       (o.add(F(this, yanda - 112, BYB, 196, 84, m("end.retry"), () => this.restart(), "stone")),
         o.add(F(this, yanda + 112, BYB, 196, 84, m("end.map"), () => haritayaGec(this.b), "stone")));
-      if (hb) ganimetHabercisi(this, o, u ? -240 : 0, BYB, e, hzToplam, hzYazi, ok);
+      if (hb) ganimetHabercisi(this, o, u ? -262 : 0, BYB, e, hzToplam, hzYazi, ok);
     } else if (hb) {
       (o.add(F(this, u ? -385 : -330, BYB, 176, 84, m("end.retry"), () => this.restart(), "stone")),
         o.add(F(this, u ? -201 : -100, BYB, 176, 84, m("end.map"), () => haritayaGec(this.b), "stone")));
@@ -31216,7 +31297,7 @@ function ganimetHabercisi(sc, o, x, y, e, hz, yazi, ok = 1, simdi = 1) {
     sc,
     x,
     y,
-    290,
+    330,
     84,
     m(habercisiz() ? "reklam.alKat" : "reklam.katla", { n: kat }),
     async () => {
