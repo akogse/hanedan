@@ -112,6 +112,36 @@ var('boss_cubugu_sizinti', 'T19: boss çubuğu her boss için Graphics sızdır�
 var('kus_tween_sizinti', 'T19: kuş kanat tween\'i kuş silinince kalıyordu', r'f: d\.frames \* 40, duration: n, onUpdate: \(\) => u\.active')
 var('en_tekil', 'N102: İngilizcede "1 days / 1 stars"', r'\(wave\|star\|day\|tower\|level\)s', yer=r'function m\(')
 var('gecis_siyah', 'N76: sahne geçişinde kahverengi kare', r'backgroundColor: "#000000"')
+var('bayrak_kipi', '2 Oca: bayrak dikme kipinde yola uzak dokunuş yutuluyor, menzil halkası ekranda kalıyor, kule/yuva/kahraman açılmıyordu', r'if \(this\.state === "rally" && this\.tryRally\(e, t\)\) return;', r'this\.setState\("idle"\);\s*return !1;')
+
+@kontrol('kilitli_kule_metni', '2 Oca: 1. bölümde henüz açılmamış kuleden (Ejder Ocağı) söz eden yükleme ipucu ve düşman kartı')
+def _():
+    o = oku('kaynak/oyun.js'); out = []
+    AC = {'Ejder Oca': 2, 'Ayaz': 3, 'Balista': 5, 'Hanedan Madeni': 6, 'Fırtına': 7, 'Kartal': 9, 'Simyacı': 10, 'rün': 5}
+    ilk = lambda a: re.search(r'  "%s": "([^"]*)"' % re.escape(a), o)
+    for b, yd in re.findall(r'(?m)^    (\d+): \{ h: \d+, yd: \[([^\]]+)\]', o):
+        for d in re.findall(r'"(\w+)"', yd):
+            m = ilk('enemy.%s.desc' % d)
+            out += ['%s kartı (bölüm %s) %s kulesini anlatıyor, o %d. bölümde açılır' % (d, b, k, n) for k, n in AC.items() if m and k != 'rün' and k in m.group(1) and int(b) < n]
+    l = json.loads(re.search(r'var YUK_IPUCU = (\[[^\]]*\])', o).group(1))
+    for i, b in enumerate(l):
+        m = ilk('yuk.ip.%d' % i)
+        if not m: out.append('yuk.ip.%d yok' % i); continue
+        out += ['ipucu %d (%d. bölümden) %s anlatıyor, o %d. bölümde açılır' % (i, b, k, n) for k, n in AC.items() if re.search(r'\b' + k, m.group(1)) and b < n]
+    if ilk('yuk.ip.%d' % len(l)): out.append('YUK_IPUCU eksik')
+    return out
+
+@kontrol('kahraman_yolda', '2 Oca: kahraman savaş başında yolun dışında, otların içinde duruyordu (TABLO.takim.kahraman yola en çok 45 birim)')
+def _():
+    o = oku('kaynak/oyun.js'); i = o.index('var TABLO = {'); T = o[i:o.index('var TABLO_VIDEO = {')]; out = []; n = 0
+    for ad, g in re.findall(r'(?s)\n  (harita_\w+): \{(.*?)\n  \},', T):
+        k = re.search(r'\n    takim: \{.*?kahraman: \{ x: (-?\d+), y: (-?\d+) \}', g); y = re.search(r'\n    paths: (\[\[.*?\]\]),?\n', g, re.S)
+        if not k or not y: continue
+        n += 1; p = [(float(a), float(b)) for a, b in re.findall(r'b\((-?[\d.]+), (-?[\d.]+)\)', y.group(1))]
+        u = min(((a - int(k.group(1))) ** 2 + (b - int(k.group(2))) ** 2) ** .5 for a, b in p)
+        if u > 45: out.append('%s: kahraman yola %d birim uzakta' % (ad, u))
+    return out if n > 25 else ['yalnız %d harita okunabildi' % n]
+
 var('ogretici_doku_bekler', 'N99: öğretici kartında eksik doku (siyah kare)', r'await dokuHazir\(this, \[t\]\)', yer=r'async messageCard\(')
 var('eksik_doku_kaydi', 'N99: eksik doku kalıcı denetimi', r'window\.__eksikDoku', r'MissingTexture')
 

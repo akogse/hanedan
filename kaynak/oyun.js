@@ -5260,9 +5260,9 @@ var $t = {
   "branch.quakeRune": "Sarsıntı Rünü",
   "branch.quakeRune.desc": "Atış kulelerine +%30 hasar; her 4 sn’de yeri sarsar: hasar ve yavaşlatma.",
   "enemy.goblin": "Goblin Piyade",
-  "enemy.goblin.desc": "Temel düşman, kalabalık gelir. Alan hasarı (Ejder Ocağı) sürüleri temizler.",
+  "enemy.goblin.desc": "Temel düşman, kalabalık gelir. Kışla askerleri önünü keser, okçu kulesi vurur.",
   "enemy.wolf": "Kurt",
-  "enemy.wolf.desc": "Çok hızlı, canı az. Ayaz yavaşlatır, Kışla durdurur.",
+  "enemy.wolf.desc": "Çok hızlı, canı az. Kışla askerleri durdurur, Ejder Ocağı yakar.",
   "enemy.shieldBandit": "Kalkanlı Haydut",
   "enemy.shieldBandit.desc": "Kalkanı okları yutar, yanındakileri de korur. Büyü kuleleri kalkanı aşar.",
   "enemy.goblinChief": "Goblin Şefi",
@@ -5516,28 +5516,37 @@ var $t = {
   "ders.altin": "Kralın yardımı: +{n} altın",
   "ders.1.yer": "Parlayan halka inşa yeri. Dokun, ilk kulemizi dikelim.",
   "ders.1.okcu": "Şahin Gözü Kulesi uzaktan ok yağdırır. Seç, sonra Kur’a bas.",
-  "ders.1.kisla": "Askerler düşmanı okçunun önünde tutar, kule de rahatça vurur. İşaretli yere Kışla kur.",
+  "ders.1.yukselt": "Şimdi kuleni güçlendir: kuleye dokun, Yükselt’i seç ve onayla. Yükselen kule daha sert vurur.",
+  "ders.1.kisla": "Kule tek başına yetişemez. İşaretli yere Kışla kur, askerler düşmanın önünü kessin.",
+  "ders.1.bayrak": "Kışlaya dokun, bayrağı seç, sonra işaretli yola dokun. Askerler düşmanı tam kulenin önünde tutar.",
   "ders.1.cagir": "Hazırız. Boruya dokun, dalga gelsin.",
-  "ders.1.yukselt": "Kazandığın altınla kuleni güçlendir: kuleye dokun, Yükselt’i seç ve onayla.",
-  "ders.1.devam": "Yükselen kule daha sert vurur. Şimdi sıradaki dalgayı çağır.",
-  "ders.2.kahraman": "Portremden tut, beni düşmanın geçeceği yola sürükle.",
+  "ders.1.devam": "İlk dalgayı durdurduk! Kazandığın altınla yeni kule kur ya da yükselt, sonra sıradaki dalgayı çağır.",
   "ders.2.ates": "Ejder Ocağı düşmanı yakar, yanan düşman zamanla erir. İşaretli yere kur.",
+  "ders.2.kisla": "Kurtlar hızlıdır, ateşin önünden koşup geçer. İşaretli yere Kışla kur, askerler onları alevin içinde tutsun.",
+  "ders.2.kahraman": "Portremden tut, beni askerlerin yanına sürükle.",
+  "ders.2.yukselt": "Sıradaki sürü daha kalabalık. Ejder Ocağı’nı yükselt.",
   "ders.2.erken": "Sıradaki dalgayı beklemeden çağırırsan fazladan altın kazanırsın. Dene.",
-  "ders.3.kisla": "Önce Kışla kur, askerlerimiz yolu tutsun.",
-  "ders.3.bayrak": "Kışlaya dokun, bayrağı seç ve yolda bir yere koy. Askerler orada bekler.",
+  "ders.3.ates": "Bu kez tuzak kuruyoruz. Önce Ejder Ocağı’nı işaretli yere kur.",
+  "ders.3.buz": "Yanına Ayaz Kulesi kur. Buz yanan düşmana değince buhar patlar, herkesi yavaşlatır.",
+  "ders.3.kisla": "Şimdi Kışla. Askerler düşmanı iki kulenin ortasında tutsun.",
+  "ders.3.cagir": "Tuzak hazır. Dalgayı çağır ve buharı izle.",
   "ders.3.buyu": "Büyüm hazır! Simgeme dokun, sonra düşmanın üstüne dokun.",
-  "ders.4.ates": "Yeni bir oyun kuruyoruz. Önce Ejder Ocağı’nı kur.",
-  "ders.4.buz": "Yanına Ayaz Kulesi kur. Buz yanan düşmana değince buhar patlar, herkesi yavaşlatır.",
-  "ders.4.cagir": "Tuzak hazır. Dalgayı çağır ve buharı izle.",
+  "ders.3.yukselt": "Tuzak işe yarıyor. Ejder Ocağı’nı yükselt, kalabalık geliyor.",
+  "ders.4.ates": "İki yol ileride birleşiyor. İşaretli yerdeki kule ikisini de vurur: Ejder Ocağı’nı kur.",
+  "ders.4.buz": "Ayaz Kulesi’ni aynı yolu görecek yere kur, tuzak tamamlansın.",
+  "ders.4.kisla": "Kışlayı da buraya kur. Hangi yoldan gelirlerse gelsinler askerlere çarparlar.",
+  "ders.4.yukselt": "Goblin Şefi son dalgada gelecek. Ona hazırlan: Ejder Ocağı’nı yükselt.",
+  "ders.4.okcu": "Bir kule daha: Şahin Gözü’nü işaretli yere kur.",
+  "ders.4.cagir": "Savunman sağlam. Her dalgadan sonra altınını kulelere yatır. Dalgayı çağır!",
   "ders.esya.0": "Savaştan bir eşya getirdik. Çantayı aç, kuşan ve geliştir.",
   "ders.1.ad": "İlk Savunma",
-  "ders.1.d": "Kule kurmayı ve yükseltmeyi öğrendin.",
+  "ders.1.d": "Kule kurmayı, yükseltmeyi ve askerini dizmeyi öğrendin.",
   "ders.2.ad": "Komutan",
-  "ders.2.d": "Kahramanını ve dalgayı yönetmeyi öğrendin.",
-  "ders.3.ad": "Büyü ve Bayrak",
-  "ders.3.d": "Büyüyü ve askerlerin yerini öğrendin.",
-  "ders.4.ad": "Ateş ve Buz",
-  "ders.4.d": "Kuleleri birbirine bağlamayı öğrendin.",
+  "ders.2.d": "Ateşi, askeri ve kahramanını birlikte kullanmayı öğrendin.",
+  "ders.3.ad": "Ateş ve Buz",
+  "ders.3.d": "Kuleleri birbirine bağlamayı ve büyüyü öğrendin.",
+  "ders.4.ad": "Yolların Efendisi",
+  "ders.4.d": "İki yolu tek savunmayla tutmayı öğrendin.",
   "ders.esya.ad": "Demirci Çırağı",
   "ders.esya.d": "Eşya kuşanmayı ve geliştirmeyi öğrendin.",
   "hesap.odulD": "Hesabını bağladın, krallığın artık seninle.",
@@ -6664,7 +6673,7 @@ var $t = {
   "mech.phase": "Kemik Kral öfkeleniyor!",
   "map.eraLocked": "2. Çağ için {n} yıldız gerekli.",
   "enemy.armoredBandit": "Zırhlı Haydut",
-  "enemy.armoredBandit.desc": "Ağır zırh fiziksel hasarın yarısını yutar. Büyü kuleleri zırhı deler; Simyacı zırhı eritir.",
+  "enemy.armoredBandit.desc": "Ağır zırh fiziksel hasarın yarısını yutar. Büyü kuleleri ve Balista zırhı deler.",
   "hud.income": "Gelir",
   "tut.mine": "Altın işaretler maden yeri. Maden dalga sürerken altın üretir: erken kur.",
   "enemy.raven": "Kara Kuzgun",
@@ -6994,9 +7003,9 @@ var Ls = {
   "branch.quakeRune": "Quake Rune",
   "branch.quakeRune.desc": "Shooting towers get +30% damage; every 4 s the ground shakes: damage and slow.",
   "enemy.goblin": "Goblin Spearman",
-  "enemy.goblin.desc": "Basic foe that comes in crowds. Area damage (Dragon Forge) clears swarms.",
+  "enemy.goblin.desc": "Basic foe that comes in crowds. Barracks soldiers block it while archers shoot.",
   "enemy.wolf": "Wolf",
-  "enemy.wolf.desc": "Very fast, little health. Frost slows them, the Barracks stops them.",
+  "enemy.wolf.desc": "Very fast, little health. Soldiers stop them, the Dragon Forge burns them.",
   "enemy.shieldBandit": "Shield Bandit",
   "enemy.shieldBandit.desc": "Its shield swallows arrows and guards its neighbors. Magic towers get past it.",
   "enemy.goblinChief": "Goblin Chief",
@@ -7250,28 +7259,37 @@ var Ls = {
   "ders.altin": "The king’s aid: +{n} gold",
   "ders.1.yer": "The glowing ring is a building site. Tap it to raise our first tower.",
   "ders.1.okcu": "The Hawkeye Tower rains arrows from afar. Pick it, then press Build.",
-  "ders.1.kisla": "Soldiers hold the foe in front of the archers, so the tower can shoot. Build a Barracks on the marked spot.",
+  "ders.1.yukselt": "Now make it stronger: tap the tower, pick Upgrade and confirm. An upgraded tower hits harder.",
+  "ders.1.kisla": "One tower can’t stop them alone. Build a Barracks on the marked spot, so soldiers block the way.",
+  "ders.1.bayrak": "Tap the Barracks, pick the flag, then tap the marked road. Soldiers hold the foe right before your tower.",
   "ders.1.cagir": "We are ready. Tap the horn to call the wave.",
-  "ders.1.yukselt": "Spend your gold on strength: tap a tower, pick Upgrade and confirm.",
-  "ders.1.devam": "An upgraded tower hits harder. Now call the next wave.",
-  "ders.2.kahraman": "Take hold of my portrait and drag me onto the road.",
+  "ders.1.devam": "We held the first wave! Spend your gold on a new tower or an upgrade, then call the next wave.",
   "ders.2.ates": "The Dragon Forge sets foes ablaze and they melt away. Build it on the marked spot.",
+  "ders.2.kisla": "Wolves are fast and run right past the fire. Build a Barracks on the marked spot to hold them in the flames.",
+  "ders.2.kahraman": "Take hold of my portrait and drag me to the soldiers.",
+  "ders.2.yukselt": "The next pack is larger. Upgrade the Dragon Forge.",
   "ders.2.erken": "Calling the next wave early earns extra gold. Try it.",
-  "ders.3.kisla": "Build a Barracks first, so our soldiers hold the road.",
-  "ders.3.bayrak": "Tap the Barracks, pick the banner and plant it on the road. Soldiers wait there.",
+  "ders.3.ates": "This time we set a trap. First, build a Dragon Forge on the marked spot.",
+  "ders.3.buz": "Build a Frost Tower beside it. When ice meets a burning foe, steam bursts and slows everyone.",
+  "ders.3.kisla": "Now a Barracks. Let the soldiers hold the foe between the two towers.",
+  "ders.3.cagir": "The trap is set. Call the wave and watch the steam.",
   "ders.3.buyu": "My spell is ready! Tap its icon, then tap the enemy.",
-  "ders.4.ates": "Let us set a trap. Build a Dragon Forge first.",
-  "ders.4.buz": "Build a Frost Tower beside it. When ice meets a burning foe, steam bursts and slows everyone.",
-  "ders.4.cagir": "The trap is set. Call the wave and watch the steam.",
+  "ders.3.yukselt": "The trap works. Upgrade the Dragon Forge, a crowd is coming.",
+  "ders.4.ates": "The two roads meet ahead. A tower on the marked spot hits both: build a Dragon Forge.",
+  "ders.4.buz": "Build a Frost Tower that sees the same road, and the trap is complete.",
+  "ders.4.kisla": "Build the Barracks here too. Whichever road they take, they run into our soldiers.",
+  "ders.4.yukselt": "The Goblin Chief comes with the last wave. Get ready: upgrade the Dragon Forge.",
+  "ders.4.okcu": "One more tower: build a Hawkeye Tower on the marked spot.",
+  "ders.4.cagir": "Your defense is solid. Put your gold into towers after every wave. Call the wave!",
   "ders.esya.0": "We brought an item back from battle. Open the bag, equip it and improve it.",
   "ders.1.ad": "First Defense",
-  "ders.1.d": "You learned to build and upgrade towers.",
+  "ders.1.d": "You learned to build, upgrade and place your soldiers.",
   "ders.2.ad": "Commander",
-  "ders.2.d": "You learned to lead your hero and the waves.",
-  "ders.3.ad": "Spell and Banner",
-  "ders.3.d": "You learned spells and where soldiers stand.",
-  "ders.4.ad": "Fire and Ice",
-  "ders.4.d": "You learned to combine towers.",
+  "ders.2.d": "You learned to use fire, soldiers and your hero together.",
+  "ders.3.ad": "Fire and Ice",
+  "ders.3.d": "You learned to combine towers and cast spells.",
+  "ders.4.ad": "Master of the Roads",
+  "ders.4.d": "You learned to hold two roads with one defense.",
   "ders.esya.ad": "Smith’s Apprentice",
   "ders.esya.d": "You learned to equip and improve items.",
   "hesap.odulD": "Your account is linked. Your kingdom stays with you.",
@@ -8398,7 +8416,7 @@ var Ls = {
   "mech.phase": "The Bone King rages!",
   "map.eraLocked": "{n} stars are needed for Age II.",
   "enemy.armoredBandit": "Armored Bandit",
-  "enemy.armoredBandit.desc": "Heavy armor swallows half of physical damage. Magic towers pierce it; the Alchemist melts it.",
+  "enemy.armoredBandit.desc": "Heavy armor swallows half of physical damage. Magic towers and ballistas pierce it.",
   "hud.income": "Income",
   "tut.mine": "Gold markers are mine sites. A mine earns gold during waves: build it early.",
   "enemy.raven": "Black Raven",
@@ -15969,7 +15987,7 @@ var TABLO = {
     paths: [[b(-285, 871), b(-261, 869), b(-237, 868), b(-213, 868), b(-188, 868), b(-164, 868), b(-140, 868), b(-116, 868), b(-92, 869), b(-68, 869), b(-43, 869), b(-19, 868), b(5, 869), b(29, 869), b(53, 871), b(77, 873), b(101, 875), b(125, 878), b(149, 879), b(173, 881), b(197, 882), b(222, 883), b(246, 884), b(270, 884), b(294, 884), b(318, 883), b(342, 883), b(366, 881), b(390, 880), b(415, 879), b(439, 878), b(463, 877), b(487, 875), b(511, 873), b(535, 872), b(559, 870), b(583, 868), b(607, 865), b(631, 861), b(654, 855), b(678, 849), b(701, 841), b(723, 833), b(746, 825), b(769, 817), b(791, 807), b(812, 795), b(831, 781), b(849, 764), b(865, 746), b(879, 727), b(892, 706), b(903, 685), b(912, 662), b(920, 640), b(926, 616), b(930, 592), b(934, 569), b(937, 545), b(939, 521), b(941, 497), b(944, 472), b(946, 448), b(949, 424), b(952, 401), b(957, 377), b(963, 353), b(971, 331), b(980, 308), b(992, 287), b(1005, 267), b(1020, 248), b(1036, 231), b(1054, 214), b(1073, 199), b(1093, 185), b(1113, 173), b(1135, 162), b(1158, 154), b(1181, 149), b(1205, 148), b(1229, 150), b(1253, 156), b(1276, 163), b(1298, 173), b(1319, 185), b(1338, 200), b(1355, 217), b(1370, 236), b(1383, 256), b(1393, 278), b(1401, 301), b(1406, 324), b(1409, 348), b(1410, 372), b(1411, 397), b(1411, 421), b(1411, 445), b(1412, 469), b(1412, 493), b(1414, 517), b(1414, 541), b(1414, 566), b(1413, 590), b(1413, 614), b(1415, 638), b(1420, 662), b(1426, 685), b(1435, 707), b(1444, 730), b(1456, 751), b(1470, 771), b(1486, 788), b(1503, 805), b(1523, 820), b(1543, 832), b(1565, 842), b(1588, 849), b(1612, 853), b(1636, 854), b(1660, 854), b(1684, 855), b(1708, 852), b(1732, 847), b(1755, 839), b(1777, 829), b(1798, 818), b(1819, 806), b(1841, 795), b(1861, 782), b(1880, 768), b(1898, 751), b(1912, 731), b(1925, 711), b(1937, 690)], [b(-289, 151), b(-266, 147), b(-242, 143), b(-218, 139), b(-194, 135), b(-171, 131), b(-147, 127), b(-123, 122), b(-99, 117), b(-76, 111), b(-52, 106), b(-29, 100), b(-6, 94), b(18, 91), b(42, 88), b(66, 86), b(90, 84), b(114, 80), b(138, 75), b(161, 69), b(184, 62), b(208, 57), b(232, 53), b(256, 51), b(280, 50), b(304, 50), b(328, 50), b(352, 51), b(376, 53), b(400, 55), b(424, 55), b(449, 55), b(473, 54), b(497, 53), b(521, 52), b(545, 52), b(569, 53), b(593, 55), b(617, 56), b(641, 56), b(665, 52), b(688, 46), b(711, 37), b(733, 28), b(756, 20), b(779, 13), b(803, 7), b(826, 3), b(851, 2), b(875, 3), b(899, 5), b(922, 9), b(946, 13), b(970, 17), b(994, 20), b(1018, 24), b(1042, 28), b(1065, 34), b(1088, 42), b(1109, 52), b(1130, 65), b(1148, 81), b(1164, 99), b(1179, 118), b(1194, 137), b(1212, 153), b(1232, 166), b(1254, 175), b(1277, 183), b(1299, 177), b(1319, 186), b(1339, 200), b(1356, 217), b(1371, 236), b(1383, 257), b(1394, 278), b(1401, 301), b(1406, 325), b(1409, 349), b(1410, 373), b(1411, 397), b(1411, 421), b(1411, 445), b(1412, 470), b(1412, 494), b(1414, 518), b(1414, 542), b(1414, 566), b(1413, 590), b(1413, 614), b(1415, 638), b(1420, 662), b(1426, 685), b(1435, 708), b(1445, 730), b(1456, 751), b(1470, 771), b(1486, 789), b(1503, 805), b(1523, 820), b(1543, 833), b(1565, 842), b(1588, 849), b(1612, 853), b(1636, 854), b(1661, 854), b(1685, 855), b(1709, 852), b(1732, 847), b(1755, 839), b(1777, 829), b(1798, 818), b(1819, 806), b(1841, 795), b(1861, 782), b(1881, 768), b(1898, 751), b(1912, 731), b(1925, 711), b(1937, 690)]],
     alan: [222, 1092],
     spots: [b(878, 101), b(1207, 286), b(1091, 508), b(773, 605), b(558, 677), b(1060, 762), b(922, 914), b(1392, 885), b(1635, 723), b(1599, 430), b(1570, 174)], // N368: inceleyen paketi (h01d)
-    takim: { acik: 1, x: 1931, y: 695, g: 1040, ust: 1, eski: [], zemin: "h01d", kahraman: { x: 1816, y: 690 } }, // N368: inceleyen paketi (h01d) // N368: inceleyen paketi (h01d) // N368: inceleyen paketi (h01d) // N368: inceleyen paketi (h01d)
+    takim: { acik: 1, x: 1931, y: 695, g: 1040, ust: 1, eski: [], zemin: "h01d", kahraman: { x: 1800, y: 817 } }, // N368: inceleyen paketi (h01d) // N368: inceleyen paketi (h01d) // N368: inceleyen paketi (h01d) // N368: inceleyen paketi (h01d)
     castle: b(1940, 645),
     ankraj: b(1940, 645),
     kale: 440,
@@ -15995,7 +16013,7 @@ var TABLO = {
     paths: [[b(-90, 925), b(-66, 920), b(-42, 915), b(-19, 909), b(5, 905), b(28, 901), b(52, 898), b(76, 896), b(100, 895), b(124, 893), b(148, 893), b(173, 893), b(197, 894), b(221, 895), b(245, 895), b(269, 894), b(293, 892), b(317, 888), b(341, 885), b(365, 884), b(389, 883), b(413, 882), b(437, 881), b(461, 881), b(485, 880), b(509, 878), b(533, 875), b(557, 872), b(581, 869), b(605, 867), b(628, 863), b(652, 858), b(675, 853), b(699, 847), b(722, 840), b(744, 830), b(765, 819), b(786, 806), b(806, 793), b(826, 780), b(845, 765), b(861, 748), b(875, 728), b(887, 707), b(898, 686), b(907, 663), b(913, 640), b(921, 617), b(928, 594), b(933, 570), b(936, 546), b(936, 522), b(937, 498), b(937, 474), b(936, 450), b(936, 426), b(938, 402), b(941, 378), b(947, 355), b(957, 333), b(970, 313), b(987, 295), b(1003, 278), b(1022, 262), b(1042, 249), b(1064, 239), b(1086, 229), b(1107, 218), b(1127, 205), b(1147, 191), b(1168, 180), b(1191, 171), b(1214, 166), b(1238, 164), b(1262, 165), b(1286, 169), b(1309, 176), b(1331, 185), b(1352, 197), b(1370, 213), b(1386, 231), b(1398, 252), b(1408, 274), b(1413, 297), b(1417, 321), b(1418, 345), b(1417, 369), b(1415, 393), b(1414, 417), b(1412, 441), b(1411, 465), b(1410, 490), b(1410, 514), b(1412, 538), b(1413, 562), b(1416, 586), b(1419, 609), b(1423, 633), b(1428, 657), b(1436, 680), b(1444, 702), b(1453, 725), b(1463, 747), b(1478, 766), b(1494, 784), b(1508, 803), b(1524, 821), b(1544, 834), b(1567, 842), b(1591, 846), b(1615, 849), b(1639, 849), b(1663, 847), b(1687, 847), b(1711, 843), b(1734, 839), b(1758, 833), b(1781, 826), b(1803, 818), b(1826, 809), b(1848, 799), b(1869, 788), b(1889, 774), b(1905, 757), b(1921, 738), b(1935, 719), b(1947, 698)]],
     alan: [-190, 935], // N225: ust sinir -140 -> -190 (yuva 11 kule tepesi ust cubuga girmesin; kamera zoom clamp ile birlikte); N208: ust sinir yuva/kule tepesinden (eski [65,935] kroki kalintisi: resim plakalari ~40 px yukari kaymisti)
     spots: [b(970, 110), b(1583, 149), b(1197, 274), b(1197, 564), b(738, 534), b(559, 713), b(1025, 799), b(810, 933), b(1415, 883), b(1689, 663), b(1559, 494)], // N366: inceleyen paketi n361/yuva.json
-    takim: { acik: 1, x: 1925, y: 698, g: 1050, ust: 1, eski: [], zemin: "cimen", kahraman: { x: 1989, y: 1005 } },
+    takim: { acik: 1, x: 1925, y: 698, g: 1050, ust: 1, eski: [], zemin: "cimen", kahraman: { x: 1804, y: 818 } },
     kale: 440,
     castle: b(2039, 569),
     ankraj: b(1958, 633),
@@ -16023,7 +16041,7 @@ var TABLO = {
     kaleTint: 0xc9a58c,
     kale: 440,
     kaide: { acik: 1, tint: 0xb08a70 },
-    takim: { acik: 1, x: 1880, y: 600, g: 840, ust: 1, eski: [], kahraman: { x: 1755, y: 478 } },
+    takim: { acik: 1, x: 1880, y: 600, g: 840, ust: 1, eski: [], kahraman: { x: 1648, y: 400 } },
     seritYok: true,
     paths: [[b(-286, 931), b(-262, 929), b(-238, 926), b(-215, 921), b(-191, 917), b(-167, 915), b(-143, 918), b(-119, 921), b(-96, 922), b(-72, 920), b(-48, 917), b(-24, 914), b(0, 917), b(23, 923), b(47, 927), b(71, 928), b(95, 927), b(119, 927), b(143, 927), b(167, 926), b(191, 925), b(215, 926), b(239, 928), b(263, 927), b(286, 923), b(310, 920), b(334, 924), b(357, 929), b(381, 931), b(405, 930), b(429, 927), b(453, 926), b(477, 924), b(500, 920), b(524, 916), b(548, 916), b(572, 920), b(596, 922), b(620, 920), b(643, 916), b(667, 910), b(690, 906), b(714, 902), b(737, 897), b(760, 889), b(782, 879), b(803, 867), b(822, 854), b(840, 837), b(855, 818), b(865, 797), b(872, 774), b(875, 750), b(876, 726), b(877, 702), b(877, 678), b(882, 655), b(892, 633), b(903, 612), b(914, 590), b(926, 569), b(942, 551), b(961, 537), b(983, 528), b(1006, 520), b(1029, 513), b(1052, 507), b(1075, 500), b(1099, 496), b(1123, 495), b(1147, 494), b(1170, 490), b(1193, 483), b(1215, 473), b(1235, 459), b(1252, 443), b(1268, 424), b(1283, 405), b(1297, 386), b(1308, 365), b(1314, 342), b(1313, 318), b(1311, 294), b(1312, 270), b(1320, 248), b(1330, 226), b(1342, 205), b(1357, 186), b(1378, 174), b(1401, 170), b(1425, 171), b(1449, 171), b(1473, 168), b(1497, 166), b(1521, 166), b(1545, 170), b(1567, 178), b(1587, 191), b(1605, 208), b(1620, 226), b(1632, 247), b(1640, 270), b(1645, 293), b(1648, 317), b(1649, 341), b(1648, 365), b(1647, 389), b(1653, 440), b(1654, 460), b(1655, 480), b(1656, 500), b(1665, 518), b(1674, 536), b(1683, 554), b(1704, 567), b(1726, 580), b(1752, 586), b(1777, 591), b(1798, 588), b(1819, 585), b(1840, 582)]],
     alan: [-232, 976],
@@ -16046,7 +16064,7 @@ var TABLO = {
     avlu: { dx: 13, dy: -156, ankraj: { x: 2130.8, y: 726.8 }, kale: 514, kaleMin: 543, kaleMax: 645, kaleG: 645, kaleGSabit: 860, kapi: { x: 2121.4, y: 768 }, yol: [{ x: 1990.1, y: 918 }], poli: [[1990.1, 449.2], [2243.2, 355.5], [2592, 289.9], [2592, 702.4], [2308.9, 702.4], [2215.1, 664.9], [2055.8, 618]], onsur: { img: "tablo_stage3_tam_onsur", x: 1853.2, y: 584.2, w: 738.8, h: 316.9 } },
     kaleTint: 0xf7fff9,
     kaide: { acik: 1, tint: 0xc4bca8 },
-    takim: { acik: 1, x: 1885, y: 764, g: 840, ust: 1, eski: [], kahraman: { x: 1773, y: 552 } },
+    takim: { acik: 1, x: 1885, y: 764, g: 840, ust: 1, eski: [], kahraman: { x: 1798, y: 920 } },
     seritYok: true,
     paths: [[b(-312, 7), b(-296, 25), b(-277, 39), b(-256, 50), b(-233, 57), b(-210, 63), b(-186, 69), b(-163, 74), b(-139, 79), b(-116, 84), b(-92, 88), b(-69, 92), b(-45, 94), b(-21, 96), b(3, 96), b(27, 94), b(51, 91), b(75, 86), b(98, 84), b(122, 82), b(146, 83), b(170, 85), b(194, 86), b(218, 88), b(242, 90), b(266, 91), b(290, 92), b(314, 93), b(338, 94), b(362, 95), b(386, 95), b(410, 95), b(434, 95), b(458, 95), b(482, 95), b(506, 96), b(530, 97), b(554, 98), b(578, 100), b(602, 102), b(626, 104), b(650, 106), b(674, 108), b(698, 109), b(722, 110), b(746, 110), b(770, 109), b(794, 107), b(818, 104), b(841, 101), b(865, 99), b(889, 98), b(913, 100), b(937, 103), b(961, 107), b(984, 113), b(1006, 121), b(1029, 130), b(1051, 138), b(1074, 147), b(1095, 157), b(1115, 171), b(1132, 188), b(1145, 208), b(1154, 230), b(1159, 254), b(1159, 278), b(1155, 302), b(1146, 324), b(1133, 344), b(1117, 362), b(1100, 379), b(1083, 396), b(1064, 411), b(1044, 424), b(1023, 435), b(1000, 443), b(978, 451), b(954, 457), b(931, 461), b(907, 463), b(883, 465), b(859, 466), b(835, 467), b(811, 468), b(787, 471), b(763, 472), b(739, 473), b(715, 473), b(691, 475), b(667, 477), b(643, 478), b(619, 480), b(595, 483), b(572, 486), b(548, 487), b(524, 488), b(500, 488), b(476, 487), b(452, 486), b(428, 485), b(404, 485), b(380, 486), b(356, 490), b(332, 494), b(308, 496), b(285, 499), b(261, 503), b(237, 507), b(214, 514), b(192, 523), b(171, 534), b(151, 547), b(131, 561), b(112, 576), b(95, 592), b(77, 609), b(61, 626), b(47, 646), b(36, 667), b(29, 690), b(27, 714), b(26, 738), b(28, 762), b(32, 786), b(41, 808), b(53, 829), b(67, 848), b(83, 866), b(100, 883), b(118, 899), b(137, 914), b(156, 928), b(177, 940), b(198, 952), b(220, 962), b(242, 972), b(264, 981), b(287, 988), b(310, 995), b(333, 1001), b(356, 1008), b(379, 1014), b(403, 1018), b(427, 1021), b(451, 1023), b(474, 1027), b(498, 1029), b(522, 1031), b(546, 1031), b(570, 1029), b(594, 1025), b(618, 1022), b(642, 1020), b(666, 1020), b(689, 1021), b(713, 1023), b(737, 1025), b(761, 1025), b(785, 1024), b(809, 1023), b(833, 1019), b(857, 1017), b(881, 1016), b(905, 1014), b(929, 1014), b(953, 1013), b(977, 1012), b(1001, 1010), b(1025, 1010), b(1049, 1009), b(1073, 1008), b(1097, 1006), b(1121, 1006), b(1145, 1005), b(1169, 1004), b(1193, 1001), b(1217, 1000), b(1241, 999), b(1265, 998), b(1289, 999), b(1313, 1000), b(1337, 1000), b(1361, 1001), b(1385, 1000), b(1409, 999), b(1432, 996), b(1456, 994), b(1480, 992), b(1504, 988), b(1528, 985), b(1552, 985), b(1575, 989), b(1599, 993), b(1623, 995), b(1647, 995), b(1671, 992), b(1695, 988), b(1718, 984), b(1741, 976), b(1762, 964), b(1779, 947), b(1793, 928), b(1804, 906), b(1814, 884), b(1825, 863), b(1839, 844), b(1856, 826), b(1874, 810), b(1892, 795), b(1912, 781), b(1930, 768)]],
     alan: [-150, 1053],
@@ -16073,7 +16091,7 @@ var TABLO = {
     avlu: { dx: 74, dy: -38, ankraj: { x: 2055.8, y: 477.4 }, kale: 547, kaleMin: 578, kaleMax: 665, kaleG: 665, kaleGSabit: 760, kapi: { x: 2008.9, y: 528 }, yol: [{ x: 1943.2, y: 558 }], poli: [[2008.9, 355.5], [2074.5, 289.9], [2224.5, 243], [2592, 196.1], [2592, 552.4], [2468.2, 533.6], [2205.8, 505.5], [2065.1, 496.1]], onsur: { img: "tablo_stage4_tam_onsur", x: 1851.4, y: 299.2, w: 740.6, h: 382.5 } },
     kaleTint: 0xf3ffec,
     kaide: { acik: 1, tint: 0xc4bea0 },
-    takim: { acik: 1, x: 1880, y: 560, g: 840, ust: 1, eski: [], kahraman: { x: 1875, y: 499 } },
+    takim: { acik: 1, x: 1880, y: 560, g: 840, ust: 1, eski: [], kahraman: { x: 1798, y: 533 } },
     seritYok: true,
     paths: [[b(1, -650), b(0, -626), b(0, -602), b(-2, -578), b(-6, -555), b(-11, -531), b(-18, -508), b(-24, -485), b(-27, -461), b(-28, -437), b(-31, -413), b(-32, -389), b(-34, -365), b(-35, -341), b(-36, -317), b(-39, -293), b(-42, -269), b(-45, -245), b(-47, -221), b(-47, -197), b(-48, -173), b(-49, -149), b(-47, -125), b(-42, -102), b(-35, -79), b(-29, -55), b(-26, -32), b(-27, -7), b(-29, 16), b(-29, 40), b(-27, 64), b(-25, 88), b(-22, 112), b(-18, 136), b(-12, 159), b(-5, 182), b(3, 205), b(12, 227), b(21, 250), b(31, 272), b(42, 293), b(55, 313), b(69, 333), b(84, 351), b(100, 370), b(117, 387), b(134, 404), b(153, 418), b(175, 428), b(198, 434), b(222, 439), b(245, 446), b(268, 452), b(292, 453), b(316, 451), b(340, 450), b(364, 451), b(388, 452), b(412, 451), b(436, 451), b(460, 450), b(484, 449), b(508, 449), b(532, 450), b(556, 453), b(580, 457), b(603, 464), b(625, 473), b(645, 486), b(662, 503), b(678, 521), b(694, 539), b(708, 558), b(721, 579), b(734, 599), b(745, 621), b(756, 642), b(767, 663), b(777, 685), b(789, 706), b(801, 727), b(814, 747), b(829, 766), b(845, 784), b(863, 800), b(882, 814), b(904, 825), b(926, 834), b(949, 841), b(973, 846), b(997, 848), b(1021, 848), b(1045, 846), b(1068, 841), b(1091, 834), b(1113, 825), b(1134, 813), b(1154, 799), b(1172, 784), b(1190, 768), b(1207, 750), b(1222, 732), b(1238, 713), b(1253, 694), b(1267, 675), b(1282, 656), b(1294, 636), b(1306, 615), b(1317, 593), b(1328, 572), b(1338, 550), b(1347, 528), b(1356, 505), b(1363, 482), b(1370, 459), b(1376, 436), b(1381, 413), b(1389, 390), b(1398, 367), b(1409, 346), b(1422, 326), b(1438, 308), b(1455, 291), b(1474, 277), b(1496, 266), b(1519, 258), b(1542, 255), b(1566, 254), b(1590, 255), b(1614, 258), b(1637, 265), b(1658, 276), b(1678, 290), b(1696, 306), b(1731, 330), b(1738, 352), b(1744, 373), b(1751, 394), b(1758, 416), b(1764, 437), b(1769, 458), b(1774, 479), b(1780, 500), b(1792, 522), b(1805, 545), b(1823, 556), b(1841, 568), b(1859, 579), b(1883, 581), b(1908, 584), b(1932, 586)]],
     alan: [-310, 872],
@@ -16104,7 +16122,7 @@ var TABLO = {
     paths: [[b(-271, 1358), b(-263, 1335), b(-254, 1313), b(-247, 1290), b(-242, 1267), b(-238, 1243), b(-232, 1220), b(-225, 1197), b(-218, 1174), b(-211, 1151), b(-206, 1127), b(-200, 1104), b(-195, 1080), b(-190, 1057), b(-185, 1033), b(-179, 1010), b(-173, 986), b(-168, 963), b(-163, 940), b(-157, 916), b(-152, 893), b(-146, 869), b(-141, 846), b(-136, 822), b(-131, 799), b(-127, 775), b(-124, 751), b(-120, 727), b(-116, 704), b(-114, 680), b(-111, 656), b(-107, 632), b(-103, 608), b(-99, 585), b(-95, 561), b(-91, 537), b(-88, 513), b(-82, 490), b(-77, 466), b(-71, 443), b(-67, 419), b(-63, 396), b(-59, 372), b(-50, 349), b(-40, 328), b(-30, 306), b(-20, 284), b(-11, 262), b(0, 240), b(12, 219), b(23, 198), b(35, 177), b(47, 157), b(61, 137), b(77, 119), b(94, 102), b(114, 88), b(134, 75), b(156, 64), b(177, 54), b(199, 44), b(222, 35), b(244, 26), b(266, 17), b(289, 11), b(313, 8), b(337, 6), b(361, 6), b(385, 5), b(410, 5), b(434, 4), b(458, 3), b(482, 2), b(506, 2), b(530, 2), b(554, 2), b(578, 2), b(602, 2), b(626, 2), b(650, 3), b(674, 4), b(698, 5), b(722, 5), b(746, 5), b(770, 5), b(794, 4), b(818, 3), b(842, 1), b(866, -3), b(890, -7), b(914, -9), b(938, -8), b(962, -4), b(985, 1), b(1009, 6), b(1033, 9), b(1057, 11), b(1081, 12), b(1105, 13), b(1129, 13), b(1153, 13), b(1177, 13), b(1201, 13), b(1225, 14), b(1249, 14), b(1273, 16), b(1297, 17), b(1321, 18), b(1345, 18), b(1369, 17), b(1393, 15), b(1417, 13), b(1441, 10), b(1465, 6), b(1489, 4), b(1513, 3), b(1537, 5), b(1561, 9), b(1584, 12), b(1608, 14), b(1632, 14), b(1657, 13), b(1681, 13), b(1705, 11), b(1729, 10), b(1753, 9), b(1777, 8), b(1801, 7), b(1825, 6), b(1849, 4), b(1873, 3), b(1897, 2), b(1921, 1), b(1945, 0), b(1969, -3), b(1993, -7), b(2017, -9), b(2041, -12), b(2065, -14), b(2089, -14), b(2113, -13), b(2137, -12), b(2161, -9), b(2184, -6), b(2208, -1), b(2231, 5), b(2254, 12), b(2277, 20), b(2299, 30), b(2320, 42), b(2340, 56), b(2357, 72), b(2372, 91), b(2381, 113), b(2384, 137), b(2384, 161), b(2379, 184), b(2369, 207), b(2356, 227), b(2340, 244), b(2321, 259), b(2299, 270), b(2276, 277), b(2253, 282), b(2229, 283), b(2205, 282), b(2181, 279), b(2157, 278), b(2133, 281), b(2110, 288), b(2087, 296), b(2064, 302), b(2041, 307), b(2017, 310), b(1993, 315), b(1970, 320), b(1946, 323), b(1922, 325), b(1898, 327), b(1874, 330), b(1850, 334), b(1826, 335), b(1802, 333), b(1778, 331), b(1754, 329), b(1730, 328), b(1706, 328), b(1682, 328), b(1658, 329), b(1634, 329), b(1610, 329), b(1586, 329), b(1562, 330), b(1538, 331), b(1514, 332), b(1490, 333), b(1466, 334), b(1442, 334), b(1417, 334), b(1393, 335), b(1369, 336), b(1345, 336), b(1321, 337), b(1297, 337), b(1273, 337), b(1249, 337), b(1225, 338), b(1201, 338), b(1177, 338), b(1153, 338), b(1129, 338), b(1105, 339), b(1081, 339), b(1056, 340), b(1032, 340), b(1008, 340), b(984, 340), b(960, 339), b(936, 338), b(912, 336), b(888, 335), b(864, 334), b(840, 334), b(816, 334), b(792, 335), b(768, 335), b(744, 337), b(720, 338), b(696, 340), b(672, 341), b(648, 342), b(624, 344), b(600, 345), b(576, 344), b(552, 343), b(528, 343), b(504, 345), b(480, 349), b(456, 353), b(433, 358), b(409, 365), b(386, 371), b(364, 380), b(342, 389), b(320, 399), b(298, 409), b(276, 419), b(255, 432), b(236, 446), b(218, 462), b(201, 479), b(184, 496), b(168, 514), b(153, 533), b(142, 554), b(131, 576), b(123, 598), b(118, 622), b(118, 646), b(121, 670), b(127, 693), b(138, 715), b(151, 735), b(166, 753), b(183, 770), b(200, 787), b(219, 802), b(238, 816), b(259, 828), b(281, 840), b(302, 851), b(323, 863), b(345, 873), b(366, 883), b(388, 893), b(411, 902), b(433, 910), b(456, 918), b(479, 925), b(502, 932), b(525, 938), b(549, 944), b(572, 949), b(596, 954), b(635, 968), b(658, 970), b(682, 973), b(705, 976), b(728, 978), b(752, 979), b(776, 979), b(800, 980)]],
     alan: [-221, 1068],
     spots: [b(604, 157), b(967, 167), b(1292, 149), b(1685, 157), b(473, 454), b(786, 441), b(512, 738), b(1661, 464)], // N368: inceleyen paketi (h05t)
-    takim: { acik: 1, x: 855, y: 958, g: 655, ust: 1, eski: [], zemin: "h05t", kahraman: { x: 705, y: 882 } }, // N368: inceleyen paketi (h05t) // N368: inceleyen paketi (h05t) // N368: inceleyen paketi (h05t)
+    takim: { acik: 1, x: 855, y: 958, g: 655, ust: 1, eski: [], zemin: "h05t", kahraman: { x: 635, y: 968 } }, // N368: inceleyen paketi (h05t) // N368: inceleyen paketi (h05t) // N368: inceleyen paketi (h05t)
     castle: b(855, 958),
     ankraj: b(855, 958), // N237 DENEME: kale sprite boyali avlunun ortasina (480, ankraj +150/-15; yol ucu 6 noktayla uzatildi)
     kale: 480,
@@ -16130,7 +16148,7 @@ var TABLO = {
     paths: [[b(-288, 48), b(-265, 55), b(-241, 57), b(-218, 56), b(-194, 52), b(-170, 49), b(-146, 48), b(-122, 48), b(-98, 50), b(-74, 52), b(-50, 56), b(-27, 60), b(-3, 63), b(21, 66), b(45, 65), b(68, 61), b(92, 58), b(116, 55), b(140, 54), b(164, 54), b(188, 56), b(212, 59), b(235, 62), b(259, 66), b(283, 71), b(306, 75), b(329, 81), b(352, 88), b(375, 95), b(398, 103), b(421, 110), b(444, 116), b(468, 121), b(491, 125), b(515, 128), b(539, 129), b(563, 129), b(587, 129), b(611, 130), b(635, 130), b(659, 130), b(683, 130), b(707, 128), b(731, 127), b(755, 125), b(779, 124), b(803, 123), b(827, 123), b(851, 124), b(875, 124), b(899, 124), b(923, 123), b(947, 122), b(971, 123), b(995, 125), b(1019, 127), b(1043, 129), b(1066, 129), b(1090, 124), b(1113, 118), b(1137, 114), b(1161, 114), b(1185, 116), b(1209, 119), b(1232, 124), b(1255, 131), b(1278, 138), b(1301, 146), b(1322, 157), b(1340, 172), b(1355, 191), b(1365, 213), b(1369, 236), b(1369, 260), b(1364, 284), b(1356, 306), b(1344, 327), b(1329, 346), b(1312, 363), b(1294, 379), b(1273, 391), b(1251, 400), b(1228, 406), b(1204, 410), b(1181, 413), b(1157, 414), b(1133, 414), b(1109, 413), b(1085, 414), b(1061, 415), b(1037, 417), b(1013, 419), b(989, 422), b(965, 424), b(941, 425), b(917, 425), b(893, 425), b(869, 426), b(845, 429), b(822, 432), b(798, 438), b(776, 446), b(754, 455), b(732, 466), b(711, 478), b(692, 492), b(676, 510), b(663, 530), b(654, 552), b(649, 576), b(650, 600), b(656, 623), b(668, 643), b(684, 661), b(702, 677), b(722, 690), b(742, 703), b(762, 717), b(782, 731), b(802, 743), b(824, 752), b(847, 760), b(870, 766), b(894, 770), b(918, 773), b(941, 777), b(965, 783), b(988, 789), b(1011, 794), b(1035, 799), b(1058, 803), b(1082, 807), b(1106, 808), b(1130, 809), b(1154, 810), b(1178, 812), b(1202, 814), b(1226, 816), b(1250, 819), b(1273, 822), b(1297, 824), b(1321, 826), b(1345, 827), b(1369, 827), b(1393, 826), b(1417, 825), b(1441, 827), b(1465, 832), b(1488, 835), b(1512, 836), b(1536, 834), b(1560, 831), b(1584, 827), b(1608, 824), b(1631, 821), b(1655, 819), b(1679, 817), b(1703, 816), b(1727, 816), b(1751, 815), b(1775, 814), b(1799, 812), b(1823, 810), b(1846, 805), b(1870, 800), b(1894, 796), b(1917, 792), b(1941, 787), b(1964, 781), b(1987, 773), b(2009, 764), b(2030, 753), b(2049, 739), b(2066, 721), b(2082, 703), b(2095, 683), b(2106, 662)]],
     alan: [-190, 1010],
     spots: [b(564, -22), b(1545, 63), b(1296, 525), b(714, 230), b(1027, 244), b(403, 292), b(426, 618), b(1042, 608), b(1583, 669)], // N368: inceleyen paketi (h06t)
-    takim: { acik: 1, x: 2085, y: 678, g: 900, ust: 1, eski: [], zemin: "yh06t", kahraman: { x: 2008, y: 562 } }, // N368: inceleyen paketi (h06t) // N368: inceleyen paketi (h06t) // N368: inceleyen paketi (h06t) // N368: inceleyen paketi (h06t) // N368: inceleyen paketi (h06t)
+    takim: { acik: 1, x: 2085, y: 678, g: 900, ust: 1, eski: [], zemin: "yh06t", kahraman: { x: 1906, y: 794 } }, // N368: inceleyen paketi (h06t) // N368: inceleyen paketi (h06t) // N368: inceleyen paketi (h06t) // N368: inceleyen paketi (h06t) // N368: inceleyen paketi (h06t)
     zor: 1.11,
     castle: b(2140, 684),
     ankraj: b(2140, 684),
@@ -16147,7 +16165,7 @@ var TABLO = {
     ex: 458.25,
     kaide: { acik: 1, tint: 0xb09a88 },
     kamera: { acik: 1 },
-    takim: { acik: 1, zkay: [48, -36], x: -32, y: 406, g: 770, ust: 1, eski: [], zemin: "h07t", kahraman: { x: -183, y: 452 } },
+    takim: { acik: 1, zkay: [48, -36], x: -32, y: 406, g: 770, ust: 1, eski: [], zemin: "h07t", kahraman: { x: -106, y: 589 } },
     seritYok: true,
     atesYok: 1,
     paths: [[b(-726, 632), b(-702, 636), b(-678, 639), b(-654, 643), b(-631, 647), b(-607, 652), b(-584, 659), b(-561, 664), b(-537, 670), b(-514, 676), b(-491, 683), b(-468, 690), b(-446, 698), b(-423, 706), b(-401, 716), b(-379, 725), b(-357, 735), b(-336, 746), b(-315, 757), b(-294, 769), b(-273, 781), b(-252, 793), b(-231, 805), b(-211, 818), b(-191, 832), b(-171, 845), b(-152, 859), b(-132, 873), b(-112, 886), b(-92, 900), b(-72, 913), b(-52, 925), b(-31, 938), b(-10, 950), b(11, 962), b(32, 972), b(54, 983), b(76, 992), b(98, 1000), b(121, 1008), b(144, 1015), b(167, 1021), b(191, 1025), b(215, 1030), b(238, 1033), b(262, 1037), b(286, 1041), b(309, 1044), b(333, 1046), b(357, 1048), b(381, 1050), b(405, 1052), b(429, 1053), b(453, 1052), b(477, 1051), b(501, 1048), b(525, 1044), b(549, 1041), b(572, 1038), b(596, 1038), b(620, 1041), b(644, 1044), b(668, 1048), b(692, 1051), b(716, 1053), b(740, 1054), b(764, 1055), b(788, 1056), b(812, 1056), b(836, 1056), b(860, 1056), b(884, 1056), b(908, 1056), b(932, 1056), b(956, 1055), b(980, 1055), b(1004, 1055), b(1028, 1055), b(1052, 1055), b(1076, 1054), b(1100, 1054), b(1124, 1054), b(1148, 1054), b(1172, 1053), b(1196, 1053), b(1220, 1053), b(1244, 1053), b(1268, 1053), b(1292, 1054), b(1316, 1055), b(1340, 1055), b(1364, 1056), b(1388, 1057), b(1412, 1057), b(1436, 1057), b(1460, 1057), b(1484, 1057), b(1508, 1057), b(1532, 1057), b(1556, 1056), b(1580, 1055), b(1604, 1054), b(1628, 1053), b(1652, 1051), b(1676, 1049), b(1700, 1048), b(1724, 1046), b(1748, 1043), b(1772, 1041), b(1795, 1038), b(1819, 1035), b(1843, 1031), b(1867, 1027), b(1890, 1021), b(1913, 1015), b(1936, 1009), b(1959, 1001), b(1982, 993), b(2004, 985), b(2026, 975), b(2048, 964), b(2069, 953), b(2089, 940), b(2109, 927), b(2129, 913), b(2148, 898), b(2166, 882), b(2184, 866), b(2201, 849), b(2217, 832), b(2232, 813), b(2247, 794), b(2260, 774), b(2272, 753), b(2284, 732), b(2295, 711), b(2304, 689), b(2313, 667), b(2320, 644), b(2325, 620), b(2328, 596), b(2329, 572), b(2328, 548), b(2325, 525), b(2319, 501), b(2312, 479), b(2302, 456), b(2291, 435), b(2280, 414), b(2267, 394), b(2255, 373), b(2241, 353), b(2227, 334), b(2213, 315), b(2197, 296), b(2180, 279), b(2163, 262), b(2146, 246), b(2127, 230), b(2109, 215), b(2090, 200), b(2070, 186), b(2050, 173), b(2030, 161), b(2009, 149), b(1987, 138), b(1966, 128), b(1944, 118), b(1921, 109), b(1899, 101), b(1876, 93), b(1853, 87), b(1830, 81), b(1806, 75), b(1783, 69), b(1760, 62), b(1737, 55), b(1714, 47), b(1691, 40), b(1668, 34), b(1645, 29), b(1621, 26), b(1597, 24), b(1573, 22), b(1549, 21), b(1525, 20), b(1501, 19), b(1477, 19), b(1453, 20), b(1429, 21), b(1405, 22), b(1381, 24), b(1357, 27), b(1333, 30), b(1310, 34), b(1286, 39), b(1263, 43), b(1239, 49), b(1216, 55), b(1193, 62), b(1170, 70), b(1148, 78), b(1126, 88), b(1104, 97), b(1082, 108), b(1061, 119), b(1041, 133), b(1022, 147), b(1003, 162), b(985, 178), b(969, 196), b(953, 214), b(939, 233), b(925, 253), b(912, 273), b(901, 294), b(890, 316), b(879, 337), b(870, 359), b(860, 381), b(850, 403), b(841, 425), b(831, 447), b(820, 469), b(810, 490), b(799, 512), b(788, 533), b(776, 554), b(763, 574), b(749, 594), b(733, 612), b(716, 628), b(697, 643), b(676, 655), b(655, 667), b(633, 676), b(611, 684), b(588, 691), b(564, 697), b(541, 701), b(517, 705), b(493, 708), b(469, 711), b(445, 714), b(422, 716), b(398, 718), b(374, 720), b(350, 721), b(326, 723), b(302, 724), b(278, 725), b(254, 725), b(230, 725), b(206, 725), b(182, 724), b(158, 722), b(134, 719), b(110, 716), b(86, 712), b(63, 706), b(40, 699), b(17, 691), b(-4, 681), b(-25, 669), b(-43, 654), b(-61, 637), b(-79, 622), b(-95, 604), b(-109, 584), b(-118, 562), b(-121, 538), b(-117, 515), b(-105, 494), b(-95, 472), b(-82, 452), b(-65, 435)]],
@@ -16175,7 +16193,7 @@ var TABLO = {
     ex: 213,
     ey: 142,
     kaide: { acik: 1, tint: 0xc4aa98 },
-    takim: { acik: 1, x: 1408, y: 610, g: 780, ust: 1, eski: [], kahraman: { x: 1330, y: 512 } },
+    takim: { acik: 1, x: 1408, y: 610, g: 780, ust: 1, eski: [], kahraman: { x: 1120, y: 617 } },
     seritYok: true,
     kaleTint: 0xf2cbb4,
     kaleIsik: { doy: -0.12, kontrast: 0.04 },
@@ -16201,7 +16219,7 @@ var TABLO = {
     alan: [188, 1058],
     yagmurYok: false, // 1 Oca (kullanıcı: "yağmur sesi var ama animasyon çalışmıyor"): videosu hiç gelmedi, yağmur damla katmanıyla yağar. // N220: resimde boyali yagmur var; kod yagmuru (ortamKur) kapali, video gelince yagmur videoda hareketlenir (cift yagmur olmasin)
     spots: [b(1708, 84), b(1473, 411), b(1313, 609), b(989, 329), b(726, 545), b(1100, 661), b(1672, 756), b(1871, 805), b(1008, 922)], // N368: inceleyen paketi (h02d)
-    takim: { acik: 1, x: 1965, y: 566, g: 1010, ust: 1, eski: [], zemin: "h02d", kahraman: { x: 2175, y: 835 } }, // N368: inceleyen paketi (h02d) // N368: inceleyen paketi (h02d) // N368: inceleyen paketi (h02d)
+    takim: { acik: 1, x: 1965, y: 566, g: 1010, ust: 1, eski: [], zemin: "h02d", kahraman: { x: 1648, y: 457 } }, // N368: inceleyen paketi (h02d) // N368: inceleyen paketi (h02d) // N368: inceleyen paketi (h02d)
     castle: b(1996, 476),
     ankraj: b(1996, 476),
   },
@@ -16218,7 +16236,7 @@ var TABLO = {
     ey: 305.5,
     ex: 458.25,
     kaide: { acik: 1, hava: "gece", tint: 0xffffff },
-    takim: { acik: 1, x: 1680, y: 672, g: 1100, ust: 1, eski: [], kahraman: { x: 1615, y: 538 } },
+    takim: { acik: 1, x: 1680, y: 672, g: 1100, ust: 1, eski: [], kahraman: { x: 1493, y: 822 } },
     seritYok: true,
     paths: [[b(-293, 12), b(-269, 17), b(-246, 21), b(-222, 26), b(-199, 32), b(-175, 38), b(-152, 44), b(-129, 49), b(-105, 56), b(-82, 62), b(-59, 68), b(-36, 74), b(-12, 79), b(12, 83), b(36, 86), b(59, 89), b(83, 93), b(107, 97), b(130, 102), b(154, 105), b(178, 108), b(202, 109), b(226, 110), b(250, 110), b(274, 110), b(298, 109), b(322, 108), b(346, 107), b(370, 105), b(394, 102), b(418, 100), b(442, 98), b(466, 96), b(490, 94), b(514, 94), b(538, 94), b(562, 95), b(586, 98), b(610, 101), b(634, 104), b(658, 107), b(682, 109), b(706, 109), b(730, 108), b(754, 107), b(778, 105), b(802, 103), b(826, 103), b(850, 102), b(874, 103), b(898, 105), b(922, 109), b(945, 112), b(969, 116), b(993, 119), b(1017, 121), b(1041, 124), b(1065, 128), b(1087, 137), b(1108, 149), b(1125, 166), b(1140, 185), b(1151, 206), b(1157, 229), b(1158, 253), b(1155, 277), b(1148, 300), b(1138, 322), b(1123, 341), b(1106, 357), b(1086, 372), b(1066, 385), b(1045, 396), b(1023, 406), b(1000, 414), b(977, 421), b(954, 427), b(930, 432), b(907, 436), b(883, 440), b(859, 444), b(835, 447), b(812, 451), b(788, 454), b(764, 457), b(740, 459), b(716, 461), b(692, 462), b(668, 463), b(644, 464), b(620, 463), b(596, 464), b(572, 464), b(548, 465), b(524, 465), b(500, 465), b(475, 466), b(451, 467), b(427, 468), b(403, 471), b(380, 475), b(356, 480), b(333, 485), b(309, 490), b(286, 496), b(262, 501), b(239, 508), b(217, 516), b(195, 526), b(173, 537), b(153, 549), b(133, 563), b(115, 579), b(99, 596), b(85, 616), b(73, 637), b(61, 658), b(50, 680), b(42, 702), b(37, 726), b(36, 750), b(40, 773), b(48, 796), b(58, 818), b(71, 838), b(86, 856), b(103, 873), b(123, 887), b(143, 900), b(164, 912), b(184, 925), b(205, 937), b(227, 947), b(250, 956), b(272, 965), b(295, 973), b(317, 981), b(340, 989), b(363, 996), b(386, 1002), b(410, 1007), b(434, 1011), b(457, 1014), b(481, 1016), b(505, 1019), b(529, 1021), b(553, 1024), b(577, 1027), b(601, 1029), b(625, 1030), b(649, 1031), b(673, 1030), b(697, 1029), b(721, 1028), b(745, 1027), b(769, 1027), b(793, 1028), b(817, 1028), b(841, 1030), b(865, 1029), b(889, 1029), b(913, 1027), b(937, 1025), b(961, 1023), b(985, 1021), b(1009, 1019), b(1033, 1018), b(1057, 1017), b(1081, 1016), b(1105, 1014), b(1129, 1013), b(1153, 1013), b(1178, 1013), b(1202, 1012), b(1225, 1010), b(1249, 1006), b(1273, 1001), b(1295, 993), b(1318, 984), b(1339, 973), b(1360, 960), b(1380, 947), b(1398, 932), b(1417, 916), b(1433, 899), b(1449, 881), b(1464, 862), b(1479, 843), b(1492, 823), b(1508, 804), b(1524, 787), b(1542, 771), b(1563, 759), b(1584, 749), b(1607, 739), b(1629, 730), b(1651, 721), b(1672, 710), b(1693, 698), b(1714, 686), b(1727, 676)], [b(-293, 235), b(-270, 239), b(-246, 243), b(-223, 250), b(-200, 257), b(-177, 266), b(-155, 276), b(-135, 290), b(-116, 305), b(-101, 323), b(-89, 344), b(-83, 367), b(-83, 391), b(-89, 415), b(-99, 437), b(-111, 458), b(-124, 478), b(-137, 498), b(-149, 519), b(-161, 540), b(-171, 562), b(-180, 585), b(-186, 608), b(-190, 632), b(-191, 656), b(-189, 680), b(-183, 704), b(-176, 727), b(-168, 749), b(-161, 772), b(-155, 796), b(-151, 820), b(-144, 843), b(-136, 865), b(-124, 887), b(-110, 906), b(-94, 924), b(-75, 940), b(-56, 954), b(-35, 967), b(-13, 977), b(9, 984), b(33, 990), b(57, 994), b(81, 998), b(104, 1003), b(128, 1008), b(152, 1011), b(176, 1010), b(200, 1007), b(223, 1001), b(246, 994), b(270, 988), b(290, 976), b(311, 979), b(334, 987), b(357, 994), b(381, 1000), b(404, 1006), b(428, 1010), b(452, 1013), b(476, 1016), b(500, 1018), b(524, 1021), b(548, 1024), b(572, 1026), b(596, 1029), b(620, 1030), b(644, 1031), b(668, 1030), b(693, 1029), b(717, 1028), b(741, 1027), b(765, 1027), b(789, 1027), b(813, 1028), b(837, 1030), b(862, 1030), b(886, 1029), b(910, 1028), b(934, 1025), b(958, 1023), b(982, 1021), b(1006, 1019), b(1030, 1018), b(1054, 1017), b(1078, 1016), b(1103, 1014), b(1127, 1013), b(1151, 1013), b(1175, 1013), b(1199, 1012), b(1223, 1010), b(1247, 1007), b(1270, 1001), b(1293, 994), b(1316, 985), b(1337, 974), b(1358, 961), b(1378, 948), b(1397, 933), b(1415, 917), b(1432, 900), b(1448, 882), b(1464, 863), b(1478, 844), b(1491, 824), b(1508, 804), b(1524, 787), b(1542, 771), b(1563, 759), b(1584, 749), b(1607, 739), b(1629, 730), b(1651, 721), b(1672, 710), b(1693, 698), b(1714, 686), b(1727, 676)]],
     alan: [307, 1177],
@@ -16246,7 +16264,7 @@ var TABLO = {
     ex: 213,
     ey: 142,
     kaide: { acik: 1, tint: 0xbdb0c6 },
-    takim: { acik: 1, x: 1443, y: 606, g: 795, ust: 1, eski: [], kahraman: { x: 1400, y: 425 } },
+    takim: { acik: 1, x: 1443, y: 606, g: 795, ust: 1, eski: [], kahraman: { x: 929, y: 504 } },
     seritYok: true,
     kaleTint: 0xe8c2f0,
     kaleIsik: { doy: -0.3, kontrast: 0 },
@@ -16271,7 +16289,7 @@ var TABLO = {
     paths: [[b(-288, 30), b(-264, 29), b(-240, 27), b(-216, 24), b(-192, 21), b(-168, 19), b(-144, 19), b(-120, 18), b(-96, 19), b(-72, 20), b(-48, 21), b(-24, 22), b(0, 23), b(24, 24), b(48, 26), b(72, 28), b(96, 29), b(120, 29), b(144, 29), b(168, 29), b(192, 31), b(216, 32), b(240, 34), b(264, 36), b(288, 39), b(312, 42), b(335, 46), b(359, 51), b(382, 57), b(405, 63), b(428, 70), b(452, 76), b(476, 80), b(499, 83), b(523, 86), b(547, 88), b(571, 89), b(595, 90), b(619, 89), b(643, 88), b(667, 86), b(691, 85), b(715, 83), b(739, 84), b(763, 84), b(787, 85), b(811, 85), b(835, 85), b(859, 85), b(884, 84), b(908, 83), b(932, 83), b(956, 84), b(980, 84), b(1004, 85), b(1028, 87), b(1051, 91), b(1075, 95), b(1099, 100), b(1122, 103), b(1146, 106), b(1170, 107), b(1194, 111), b(1217, 117), b(1239, 127), b(1259, 140), b(1277, 157), b(1291, 176), b(1300, 198), b(1303, 222), b(1299, 245), b(1288, 267), b(1273, 285), b(1254, 301), b(1235, 314), b(1214, 326), b(1192, 337), b(1170, 345), b(1147, 352), b(1123, 357), b(1099, 359), b(1075, 360), b(1051, 360), b(1027, 360), b(1003, 359), b(979, 358), b(955, 358), b(931, 357), b(907, 356), b(883, 356), b(859, 357), b(835, 359), b(811, 363), b(787, 367), b(764, 372), b(741, 378), b(718, 387), b(697, 397), b(676, 409), b(657, 424), b(640, 441), b(627, 461), b(617, 483), b(611, 506), b(609, 530), b(611, 554), b(617, 577), b(628, 598), b(643, 618), b(659, 635), b(677, 652), b(695, 667), b(714, 682), b(735, 694), b(757, 705), b(779, 714), b(802, 721), b(825, 728), b(848, 736), b(870, 745), b(891, 757), b(912, 768), b(934, 778), b(957, 783), b(981, 784), b(1005, 782), b(1029, 781), b(1053, 781), b(1077, 783), b(1101, 786), b(1125, 790), b(1148, 793), b(1172, 796), b(1196, 799), b(1220, 802), b(1244, 803), b(1268, 803), b(1292, 803), b(1316, 803), b(1340, 804), b(1364, 804), b(1388, 804), b(1412, 803), b(1436, 802), b(1460, 802), b(1485, 801), b(1509, 800), b(1532, 798), b(1556, 796), b(1580, 794), b(1604, 793), b(1628, 791), b(1652, 790), b(1676, 789), b(1700, 788), b(1725, 788), b(1749, 788), b(1773, 789), b(1797, 789), b(1821, 789), b(1845, 790), b(1869, 790), b(1893, 791), b(1917, 790), b(1941, 788), b(1965, 785), b(1988, 779), b(2011, 772), b(2033, 763), b(2053, 750), b(2069, 732), b(2086, 715), b(2100, 695), b(2111, 674)], [b(-268, 1510), b(-246, 1500), b(-224, 1490), b(-202, 1479), b(-181, 1468), b(-159, 1457), b(-139, 1445), b(-117, 1433), b(-97, 1421), b(-76, 1409), b(-55, 1397), b(-33, 1386), b(-11, 1376), b(11, 1367), b(33, 1357), b(55, 1348), b(78, 1339), b(100, 1330), b(123, 1322), b(145, 1313), b(168, 1305), b(191, 1296), b(213, 1287), b(235, 1279), b(259, 1272), b(282, 1266), b(305, 1261), b(329, 1254), b(352, 1248), b(375, 1241), b(398, 1234), b(421, 1226), b(443, 1217), b(466, 1208), b(487, 1197), b(509, 1186), b(530, 1174), b(550, 1162), b(571, 1149), b(592, 1137), b(612, 1124), b(632, 1111), b(652, 1097), b(671, 1082), b(690, 1067), b(708, 1051), b(726, 1035), b(743, 1017), b(759, 1000), b(775, 981), b(790, 963), b(805, 944), b(821, 925), b(835, 906), b(850, 887), b(864, 868), b(879, 849), b(897, 832), b(917, 819), b(938, 807), b(957, 793), b(977, 784), b(1001, 782), b(1025, 781), b(1049, 781), b(1073, 782), b(1097, 786), b(1121, 789), b(1145, 793), b(1169, 796), b(1193, 799), b(1217, 801), b(1241, 803), b(1265, 803), b(1289, 803), b(1313, 803), b(1338, 803), b(1362, 804), b(1386, 804), b(1410, 803), b(1434, 802), b(1458, 802), b(1482, 801), b(1506, 800), b(1530, 798), b(1554, 796), b(1578, 794), b(1603, 793), b(1627, 791), b(1651, 790), b(1675, 789), b(1699, 789), b(1723, 788), b(1747, 788), b(1771, 789), b(1795, 789), b(1820, 789), b(1844, 790), b(1868, 790), b(1892, 791), b(1916, 790), b(1940, 788), b(1964, 785), b(1987, 779), b(2010, 772), b(2033, 764), b(2053, 750), b(2069, 732), b(2085, 715), b(2100, 695), b(2111, 674)]],
     alan: [-300, 1050],
     spots: [b(139, 187), b(1420, 958), b(2158, 853), b(656, 204), b(965, 197), b(381, 239), b(405, 577), b(1004, 599), b(1348, 631), b(1775, 905)], // N368: inceleyen paketi (h06d)
-    takim: { acik: 1, x: 2090, y: 690, g: 895, ust: 1, eski: [], zemin: "yh06d", kahraman: { x: 1969, y: 644 } }, // N368: inceleyen paketi (h06d) // N368: inceleyen paketi (h06d) // N368: inceleyen paketi (h06d) // N368: inceleyen paketi (h06d)
+    takim: { acik: 1, x: 2090, y: 690, g: 895, ust: 1, eski: [], zemin: "yh06d", kahraman: { x: 1910, y: 790 } }, // N368: inceleyen paketi (h06d) // N368: inceleyen paketi (h06d) // N368: inceleyen paketi (h06d) // N368: inceleyen paketi (h06d)
     zor: 1.04,
     castle: b(2193, 631),
     ankraj: b(2193, 631),
@@ -16289,7 +16307,7 @@ var TABLO = {
     ex: 458.25,
     kaide: { acik: 1, tint: 0x8a8ea6 },
     kamera: { acik: 1 },
-    takim: { acik: 1, zkay: [48, -36], x: -44, y: 398, g: 761, ust: 1, eski: [], zemin: "h07d", kahraman: { x: -197, y: 443 } },
+    takim: { acik: 1, zkay: [48, -36], x: -44, y: 398, g: 761, ust: 1, eski: [], zemin: "h07d", kahraman: { x: -109, y: 592 } },
     seritYok: true,
     huzmeYok: 1, // gece ve sulu karda gunes huzmesi yok
     atesYok: 1,
@@ -16314,7 +16332,7 @@ var TABLO = {
     ex: 458.25,
     kaide: { acik: 1, tint: 0xb8b4b0 },
     kamera: { acik: 1 },
-    takim: { acik: 1, zkay: [52, -40], x: -18, y: 758, g: 855, ust: 1, eski: [], zemin: "h09t", kahraman: { x: -198, y: 810 } },
+    takim: { acik: 1, zkay: [52, -40], x: -18, y: 758, g: 855, ust: 1, eski: [], zemin: "h09t", kahraman: { x: -96, y: 937 } },
     seritYok: true,
     huzmeYok: 1, // gece ve sulu karda gunes huzmesi yok
     atesYok: 1,
@@ -16331,7 +16349,7 @@ var TABLO = {
     img: "tablo_stage10_tam_g",
     can: 1.69, // N388: yuvasiz resim (n388 paketi)
     // N333: h10t BAGLANDI (inceleyen onayli, kullanici tamam bekler). N326: kopru ucu = boyali yolun ucu, resim = N282 onayli resim (buyuk boyali avlu yok) + R1 plaka silme yamasi (araclar/n326_zemin.py)
-    takim: { acik: 1, zemin: "yh10t", kahraman: { x: 1736, y: 569 }, x: 1843, y: 624, g: 946, eski: [] },
+    takim: { acik: 1, zemin: "yh10t", kahraman: { x: 1630, y: 662 }, x: 1843, y: 624, g: 946, eski: [] },
     avlu: { dx: -206, dy: 70, ankraj: { x: 2162.7, y: 475.5 }, kale: 560, kaleMin: 681, kaleMax: 945, kaleG: 780, kaleGSabit: 815, kapi: { x: 1904.0, y: 571.3, gen: 168 }, yol: [{ x: 1755.5, y: 655.1 }], poli: [[1947.1, 224.0], [1995.0, 192.9], [2186.6, 176.1], [2402.2, 192.9], [2426.1, 271.9], [2605.8, 451.6], [2617.7, 487.5], [2450.1, 559.3], [2186.6, 571.3], [2007.0, 583.3], [1935.1, 499.5], [1899.2, 451.6], [1947.1, 355.8]], onsur: { img: "tablo_stage10_tam_onsur", x: 1789.1, y: 329.4, w: 879.0, h: 407.2 } },
     kaleHava: null,
     kaleTint: 0xddc6b4,
@@ -16375,7 +16393,7 @@ var TABLO = {
     alan: [-330, 934],
     ortamYok: true, // N250 karar: resimde boyali sis var, video sis/isik tasir (cift efekt olmasin)
     spots: [b(127, 198), b(471, 60), b(1032, -14), b(1714, 182), b(1367, 259), b(311, -41), b(284, 338), b(177, 604), b(581, 754), b(1562, 725)], // N368: inceleyen paketi (h11t)
-    takim: { acik: 1, x: 1835, y: 630, g: 960, ust: 1, eski: [], zemin: "yh11t", kahraman: { x: 1863, y: 586 } },
+    takim: { acik: 1, x: 1835, y: 630, g: 960, ust: 1, eski: [], zemin: "yh11t", kahraman: { x: 1696, y: 628 } },
     zor: 0.89,
     castle: b(1835, 630),
     ankraj: b(1835, 630),
@@ -16398,7 +16416,7 @@ var TABLO = {
     paths: [[b(-180, -430), b(-165, -412), b(-153, -391), b(-145, -368), b(-140, -345), b(-137, -321), b(-138, -297), b(-137, -273), b(-136, -248), b(-136, -224), b(-136, -200), b(-136, -176), b(-136, -152), b(-134, -128), b(-131, -104), b(-126, -81), b(-119, -58), b(-111, -35), b(-104, -12), b(-96, 11), b(-88, 33), b(-80, 56), b(-71, 79), b(-64, 102), b(-59, 125), b(-56, 149), b(-55, 173), b(-53, 197), b(-52, 221), b(-52, 245), b(-52, 269), b(-53, 293), b(-53, 318), b(-54, 342), b(-55, 366), b(-55, 390), b(-55, 414), b(-55, 438), b(-56, 462), b(-57, 486), b(-57, 510), b(-57, 534), b(-56, 558), b(-56, 582), b(-55, 606), b(-55, 631), b(-57, 655), b(-58, 679), b(-58, 703), b(-57, 727), b(-55, 751), b(-49, 774), b(-41, 797), b(-29, 818), b(-14, 837), b(2, 855), b(19, 872), b(38, 886), b(60, 897), b(82, 904), b(106, 908), b(130, 909), b(154, 909), b(178, 906), b(202, 900), b(223, 890), b(243, 876), b(261, 860), b(276, 841), b(288, 820), b(298, 798), b(304, 775), b(307, 751), b(307, 727), b(307, 703), b(307, 679), b(306, 655), b(307, 631), b(308, 607), b(308, 583), b(308, 558), b(307, 534), b(306, 510), b(306, 486), b(305, 462), b(305, 438), b(304, 414), b(304, 390), b(304, 366), b(303, 342), b(303, 318), b(303, 294), b(302, 270), b(301, 245), b(298, 222), b(295, 198), b(292, 174), b(292, 150), b(297, 126), b(306, 104), b(319, 83), b(332, 63), b(347, 45), b(365, 28), b(383, 13), b(405, 2), b(427, -6), b(451, -11), b(475, -13), b(499, -14), b(523, -14), b(547, -11), b(570, -4), b(592, 7), b(612, 20), b(629, 37), b(645, 55), b(658, 75), b(669, 96), b(678, 119), b(683, 142), b(685, 166), b(684, 190), b(682, 214), b(681, 238), b(681, 262), b(683, 286), b(686, 310), b(689, 334), b(690, 358), b(689, 382), b(688, 406), b(688, 430), b(688, 454), b(687, 479), b(688, 503), b(689, 527), b(691, 551), b(693, 575), b(692, 599), b(692, 623), b(692, 647), b(694, 671), b(699, 695), b(706, 717), b(717, 739), b(729, 760), b(745, 778), b(763, 794), b(782, 809), b(803, 820), b(825, 831), b(848, 838), b(871, 843), b(895, 846), b(919, 848), b(943, 848), b(967, 848), b(991, 848), b(1015, 848), b(1039, 848), b(1064, 847), b(1088, 848), b(1112, 847), b(1136, 846), b(1160, 845), b(1184, 844), b(1208, 842), b(1232, 840), b(1256, 840), b(1280, 841), b(1304, 841), b(1328, 841), b(1352, 842), b(1376, 843), b(1400, 843), b(1424, 844), b(1449, 843), b(1473, 843), b(1497, 842), b(1521, 840), b(1545, 839), b(1569, 836), b(1593, 834), b(1617, 831), b(1640, 828), b(1664, 823), b(1688, 818), b(1711, 812), b(1734, 806), b(1757, 799), b(1780, 792), b(1803, 783), b(1825, 774), b(1846, 763), b(1867, 751), b(1889, 739), b(1911, 730), b(1933, 721), b(1954, 709), b(1969, 690), b(1982, 670)]],
     alan: [-370, 880],
     spots: [b(130, 53), b(131, 393), b(142, 705), b(484, 126), b(482, 438), b(484, 743), b(841, 62), b(857, 378), b(898, 682), b(993, 962), b(1228, 684), b(1440, 622)], // N368: inceleyen paketi (h14t)
-    takim: { acik: 1, x: 1969, y: 666, g: 900, ust: 1, eski: [], zemin: "yh14t", kahraman: { x: 1711, y: 484 } },
+    takim: { acik: 1, x: 1969, y: 666, g: 900, ust: 1, eski: [], zemin: "yh14t", kahraman: { x: 1788, y: 789 } },
     zor: 0.89,
     mabet: [["fire", 1735, -137], ["ice", 2042, 18], ["poison", 1726, 186], ["lightning", 1391, 18]],
     castle: b(1969, 666),
@@ -16422,7 +16440,7 @@ var TABLO = {
     y0: 160,
     kale: 440,
     kaide: { acik: 1, tint: 0xc4aa98 },
-    takim: { acik: 1, x: 2049, y: 697, g: 840, ust: 1, eski: [], kahraman: { x: 1941, y: 691 } },
+    takim: { acik: 1, x: 2049, y: 697, g: 840, ust: 1, eski: [], kahraman: { x: 1878, y: 824 } },
     seritYok: true,
     paths: [[b(-291, 124), b(-268, 132), b(-244, 134), b(-220, 133), b(-196, 130), b(-172, 127), b(-148, 124), b(-124, 122), b(-100, 122), b(-76, 122), b(-52, 122), b(-28, 122), b(-4, 122), b(20, 123), b(44, 125), b(68, 125), b(92, 125), b(116, 125), b(140, 125), b(165, 124), b(189, 124), b(213, 124), b(237, 124), b(261, 125), b(285, 125), b(309, 126), b(333, 126), b(357, 126), b(381, 126), b(405, 126), b(430, 126), b(454, 126), b(478, 126), b(502, 126), b(526, 126), b(550, 126), b(574, 125), b(598, 125), b(622, 125), b(646, 127), b(670, 131), b(693, 138), b(716, 145), b(739, 153), b(762, 158), b(786, 160), b(810, 159), b(834, 156), b(858, 151), b(881, 146), b(905, 142), b(929, 138), b(953, 136), b(977, 134), b(1001, 132), b(1025, 131), b(1049, 131), b(1073, 132), b(1097, 132), b(1121, 132), b(1145, 133), b(1170, 133), b(1194, 132), b(1218, 133), b(1242, 134), b(1266, 136), b(1290, 139), b(1314, 142), b(1337, 146), b(1361, 151), b(1385, 156), b(1408, 161), b(1431, 167), b(1455, 173), b(1477, 181), b(1499, 192), b(1519, 205), b(1538, 220), b(1555, 237), b(1571, 255), b(1583, 276), b(1593, 298), b(1599, 321), b(1602, 345), b(1601, 369), b(1598, 393), b(1590, 416), b(1578, 436), b(1563, 455), b(1546, 473), b(1528, 488), b(1509, 502), b(1488, 515), b(1466, 526), b(1444, 535), b(1421, 543), b(1398, 549), b(1375, 554), b(1351, 558), b(1327, 562), b(1303, 565), b(1279, 565), b(1255, 563), b(1231, 561), b(1207, 561), b(1183, 563), b(1159, 566), b(1136, 571), b(1112, 576), b(1088, 578), b(1064, 577), b(1040, 575), b(1016, 573), b(992, 571), b(968, 570), b(944, 572), b(920, 574), b(896, 576), b(872, 577), b(848, 579), b(824, 583), b(801, 591), b(780, 603), b(760, 617), b(742, 633), b(726, 650), b(712, 670), b(702, 692), b(698, 715), b(699, 739), b(707, 762), b(719, 783), b(734, 802), b(751, 819), b(769, 834), b(790, 847), b(811, 858), b(834, 866), b(857, 870), b(882, 872), b(906, 872), b(930, 872), b(954, 871), b(978, 872), b(1002, 874), b(1026, 876), b(1050, 877), b(1074, 877), b(1098, 876), b(1122, 876), b(1146, 875), b(1170, 876), b(1195, 877), b(1219, 878), b(1243, 879), b(1267, 879), b(1291, 879), b(1315, 878), b(1339, 877), b(1363, 875), b(1387, 874), b(1411, 875), b(1435, 876), b(1459, 879), b(1483, 880), b(1507, 881), b(1531, 880), b(1555, 880), b(1580, 881), b(1604, 881), b(1628, 882), b(1652, 883), b(1676, 882), b(1700, 879), b(1724, 875), b(1747, 871), b(1771, 868), b(1795, 862), b(1817, 854), b(1839, 844), b(1861, 834), b(1882, 822), b(1903, 810), b(1925, 800), b(1946, 788), b(1967, 776), b(1987, 764), b(2007, 750), b(2026, 736), b(2047, 724), b(2068, 712), b(2088, 698)]],
     alan: [-294, 786],
@@ -16451,7 +16469,7 @@ var TABLO = {
     paths: [[b(-267, 1397), b(-252, 1378), b(-239, 1357), b(-230, 1335), b(-223, 1312), b(-215, 1289), b(-206, 1267), b(-195, 1246), b(-182, 1225), b(-168, 1205), b(-154, 1186), b(-143, 1165), b(-133, 1142), b(-123, 1120), b(-112, 1099), b(-98, 1079), b(-83, 1060), b(-67, 1042), b(-50, 1025), b(-33, 1009), b(-14, 993), b(5, 978), b(24, 963), b(43, 949), b(63, 935), b(83, 923), b(104, 910), b(125, 898), b(145, 884), b(164, 870), b(183, 855), b(201, 839), b(219, 822), b(236, 805), b(253, 788), b(270, 771), b(286, 754), b(302, 735), b(316, 716), b(328, 695), b(337, 673), b(346, 650), b(353, 627), b(358, 603), b(361, 580), b(364, 556), b(367, 532), b(370, 508), b(372, 484), b(373, 460), b(374, 435), b(376, 411), b(380, 388), b(386, 364), b(395, 342), b(406, 320), b(419, 300), b(434, 282), b(449, 262), b(460, 241), b(468, 218), b(475, 195), b(483, 173), b(495, 151), b(509, 132), b(526, 115), b(545, 100), b(564, 85), b(584, 71), b(603, 57), b(624, 45), b(646, 35), b(669, 27), b(692, 19), b(714, 11), b(737, 2), b(760, -4), b(784, -7), b(808, -8), b(832, -7), b(856, -5), b(880, -6), b(904, -7), b(929, -8), b(953, -8), b(977, -5), b(1000, -1), b(1024, 5), b(1047, 11), b(1070, 18), b(1093, 26), b(1115, 35), b(1137, 45), b(1159, 55), b(1180, 67), b(1200, 80), b(1219, 95), b(1237, 111), b(1255, 127), b(1272, 144), b(1289, 162), b(1304, 181), b(1317, 201), b(1329, 221), b(1341, 243), b(1352, 264), b(1362, 286), b(1372, 308), b(1383, 329), b(1394, 351), b(1405, 372), b(1413, 395), b(1418, 419), b(1420, 443), b(1422, 467), b(1426, 491), b(1432, 514), b(1440, 536), b(1450, 559), b(1463, 579), b(1477, 598), b(1493, 617), b(1511, 633), b(1530, 648), b(1549, 663), b(1567, 679), b(1586, 694), b(1609, 699), b(1633, 702), b(1657, 705), b(1681, 707), b(1705, 708), b(1729, 707), b(1753, 705), b(1777, 702), b(1801, 697), b(1825, 693), b(1848, 688), b(1871, 681), b(1895, 675), b(1918, 668), b(1941, 660), b(1962, 649), b(1980, 633), b(1996, 615), b(2010, 595), b(2021, 574)]],
     alan: [-356, 838],
     spots: [b(407, 837), b(302, 116), b(174, 398), b(1313, 647), b(577, 646), b(1177, 513), b(1687, 521), b(1450, 766), b(1923, 790), b(1342, -21), b(2132, 711), b(767, -115)], // N368: inceleyen paketi (h16t)
-    takim: { acik: 1, x: 1988, y: 586, g: 900, ust: 1, eski: [], zemin: "yh16t", kahraman: { x: 1853, y: 475 } },
+    takim: { acik: 1, x: 1988, y: 586, g: 900, ust: 1, eski: [], zemin: "yh16t", kahraman: { x: 1785, y: 700 } },
     castle: b(2000, 590),
     ankraj: b(2000, 590),
   },
@@ -16461,7 +16479,7 @@ var TABLO = {
     img: "tablo_stage9_donus_g",
     ex: 213,
     ey: 142,
-    takim: { acik: 1, zemin: "yh09d", x: 1688, y: 630, g: 884, ust: 1, eski: [], kahraman: { x: 1610, y: 522 } },
+    takim: { acik: 1, zemin: "yh09d", x: 1688, y: 630, g: 884, ust: 1, eski: [], kahraman: { x: 1453, y: 717 } },
     seritYok: true,
     kaleHava: "",
     kaleTint: 0xd9b7a4,
@@ -16498,7 +16516,7 @@ var TABLO = {
     paths: [[b(-282, 80), b(-259, 73), b(-236, 66), b(-212, 62), b(-188, 60), b(-164, 60), b(-140, 63), b(-116, 67), b(-94, 74), b(-72, 86), b(-53, 100), b(-35, 116), b(-19, 134), b(-3, 153), b(12, 171), b(29, 189), b(48, 204), b(69, 216), b(91, 226), b(113, 235), b(136, 243), b(157, 254), b(177, 267), b(198, 280), b(218, 293), b(239, 305), b(262, 314), b(285, 321), b(309, 323), b(333, 322), b(357, 318), b(380, 311), b(403, 304), b(426, 297), b(449, 291), b(473, 286), b(496, 280), b(520, 274), b(543, 269), b(567, 264), b(591, 259), b(614, 254), b(638, 251), b(662, 249), b(686, 249), b(711, 250), b(735, 251), b(759, 248), b(782, 242), b(804, 233), b(825, 220), b(844, 205), b(864, 191), b(885, 180), b(908, 174), b(932, 172), b(956, 174), b(980, 177), b(1004, 179), b(1028, 179), b(1053, 180), b(1077, 183), b(1100, 187), b(1123, 194), b(1145, 204), b(1166, 217), b(1184, 232), b(1202, 249), b(1218, 267), b(1235, 284), b(1251, 302), b(1266, 321), b(1280, 341), b(1292, 361), b(1304, 383), b(1315, 404), b(1327, 425), b(1341, 444), b(1356, 463), b(1370, 483), b(1383, 503), b(1395, 524), b(1407, 545), b(1420, 566), b(1434, 585), b(1449, 604), b(1465, 622), b(1483, 639), b(1501, 654), b(1522, 667), b(1542, 679), b(1560, 696), b(1580, 710), b(1602, 719), b(1625, 727), b(1648, 734), b(1671, 740), b(1695, 746), b(1719, 750), b(1743, 751), b(1767, 750), b(1791, 749), b(1815, 748), b(1839, 745), b(1863, 741), b(1880, 725), b(1894, 705), b(1906, 684)], [b(-289, 337), b(-265, 333), b(-241, 331), b(-217, 330), b(-193, 333), b(-170, 338), b(-146, 344), b(-123, 349), b(-99, 356), b(-76, 363), b(-54, 372), b(-33, 384), b(-14, 399), b(1, 418), b(16, 437), b(32, 455), b(49, 472), b(67, 488), b(84, 506), b(100, 524), b(115, 543), b(129, 562), b(143, 582), b(157, 601), b(171, 621), b(185, 641), b(200, 659), b(217, 677), b(233, 695), b(250, 712), b(267, 729), b(285, 745), b(303, 761), b(323, 774), b(345, 785), b(368, 793), b(392, 796), b(416, 795), b(440, 792), b(463, 784), b(484, 773), b(503, 758), b(522, 743), b(540, 727), b(558, 711), b(577, 696), b(596, 682), b(616, 667), b(632, 650), b(648, 631), b(663, 613), b(680, 595), b(697, 578), b(713, 560), b(725, 539), b(737, 518), b(748, 497), b(760, 476), b(773, 455), b(787, 436), b(802, 416), b(816, 397), b(830, 377), b(845, 359), b(862, 341), b(880, 325), b(899, 310), b(917, 295), b(936, 279), b(952, 261), b(967, 242), b(981, 222), b(996, 204), b(1006, 182), b(1028, 179), b(1052, 180), b(1076, 183), b(1100, 187), b(1123, 194), b(1145, 204), b(1165, 217), b(1184, 232), b(1202, 249), b(1218, 266), b(1235, 284), b(1251, 302), b(1266, 321), b(1280, 341), b(1292, 361), b(1304, 383), b(1315, 404), b(1327, 425), b(1341, 444), b(1356, 463), b(1370, 483), b(1383, 503), b(1395, 524), b(1407, 545), b(1420, 566), b(1434, 585), b(1449, 604), b(1465, 622), b(1483, 639), b(1501, 654), b(1522, 667), b(1542, 679), b(1560, 696), b(1580, 710), b(1602, 719), b(1625, 727), b(1648, 734), b(1671, 740), b(1695, 746), b(1719, 750), b(1743, 751), b(1767, 750), b(1791, 749), b(1815, 748), b(1839, 745), b(1863, 741), b(1880, 725), b(1894, 705), b(1906, 684)]],
     alan: [212, 1108],
     spots: [b(821, 55), b(1327, 132), b(587, 85), b(435, 515), b(1080, 425), b(1490, 351), b(603, 414), b(246, 426), b(1272, 630), b(1949, 841), b(850, 680), b(1415, 767)], // N368: inceleyen paketi (h10d)
-    takim: { acik: 1, x: 1865, y: 694, g: 900, ust: 1, eski: [], zemin: "yh10d", kahraman: { x: 1758, y: 648 } },
+    takim: { acik: 1, x: 1865, y: 694, g: 900, ust: 1, eski: [], zemin: "yh10d", kahraman: { x: 1681, y: 743 } },
     castle: b(1885, 700),
     ankraj: b(1885, 700),
     // N328: avlu takimi (?avlutakim=1): zemin = buyuk avlu yamasindan onceki kendi resmi (3775518d); surun onundeki savas sancagi ayri parca
@@ -16510,7 +16528,7 @@ var TABLO = {
     ex: 213,
     ey: 142,
     kaide: { acik: 1, tint: 0x9ca8a0 },
-    takim: { acik: 1, x: 1323, y: 798, g: 1050, ust: 1, eski: [], kahraman: { x: 1200, y: 600 } },
+    takim: { acik: 1, x: 1323, y: 798, g: 1050, ust: 1, eski: [], kahraman: { x: 925, y: 769 } },
     seritYok: true,
     atesYok: 1,
     sw: 1536,
@@ -16547,7 +16565,7 @@ var TABLO = {
     exHedef: 96,
     // N206: yuva 1 (765,180) = resimdeki (510,296) plakasi DUSTU (okcu %2,3, balista %7,2/11,7, kartal yalniz hava %14,4/18,0); plaka resimde dekor kalir (plakaBoyali).
     spots: [b(1752, 970), b(748, 252), b(1189, 432), b(1535, 318), b(540, 644), b(1754, 466), b(776, 610), b(1406, 687), b(1181, 850), b(1552, 857), b(894, 951)], // N368: inceleyen paketi (h12d)
-    takim: { acik: 1, x: 1964, y: 764, g: 900, ust: 1, eski: [], zemin: "yh12d", kahraman: { x: 1923, y: 934 } },
+    takim: { acik: 1, x: 1964, y: 764, g: 900, ust: 1, eski: [], zemin: "yh12d", kahraman: { x: 1880, y: 829 } },
     kale: 440,
     zor: 1.04,
     castle: b(1950, 760),
@@ -16572,7 +16590,7 @@ var TABLO = {
     paths: [[b(-289, -73), b(-265, -70), b(-241, -68), b(-217, -64), b(-193, -62), b(-169, -60), b(-145, -57), b(-121, -55), b(-97, -53), b(-73, -52), b(-49, -51), b(-25, -51), b(-1, -51), b(23, -51), b(47, -49), b(71, -47), b(95, -46), b(119, -47), b(143, -49), b(167, -52), b(191, -54), b(215, -55), b(239, -55), b(263, -55), b(287, -53), b(311, -50), b(335, -47), b(358, -43), b(382, -41), b(406, -39), b(430, -38), b(455, -38), b(479, -39), b(503, -39), b(527, -40), b(551, -41), b(575, -43), b(599, -44), b(623, -45), b(647, -46), b(671, -46), b(695, -46), b(719, -45), b(743, -45), b(767, -45), b(791, -46), b(815, -47), b(839, -47), b(863, -48), b(887, -48), b(911, -48), b(936, -47), b(960, -46), b(984, -45), b(1008, -45), b(1032, -45), b(1056, -45), b(1080, -46), b(1104, -46), b(1128, -47), b(1152, -48), b(1176, -48), b(1200, -49), b(1224, -50), b(1248, -50), b(1272, -49), b(1296, -48), b(1320, -46), b(1344, -44), b(1368, -42), b(1392, -38), b(1416, -35), b(1439, -30), b(1462, -23), b(1485, -15), b(1507, -6), b(1529, 5), b(1549, 19), b(1567, 34), b(1583, 52), b(1597, 71), b(1608, 93), b(1615, 116), b(1616, 140), b(1612, 164), b(1601, 185), b(1585, 203), b(1566, 217), b(1544, 228), b(1522, 237), b(1499, 245), b(1476, 251), b(1453, 257), b(1429, 260), b(1405, 263), b(1381, 266), b(1357, 267), b(1333, 268), b(1309, 269), b(1285, 268), b(1261, 268), b(1237, 268), b(1213, 267), b(1189, 268), b(1165, 267), b(1141, 267), b(1117, 266), b(1092, 266), b(1068, 266), b(1044, 266), b(1020, 266), b(996, 267), b(972, 268), b(948, 271), b(924, 274), b(901, 277), b(877, 282), b(853, 287), b(830, 293), b(808, 302), b(786, 313), b(766, 326), b(749, 342), b(733, 361), b(722, 382), b(714, 405), b(712, 429), b(718, 452), b(732, 471), b(751, 486), b(772, 498), b(794, 507), b(817, 516), b(840, 523), b(863, 530), b(886, 535), b(910, 539), b(934, 543), b(957, 547), b(981, 550), b(1005, 553), b(1029, 553), b(1053, 553), b(1077, 553), b(1101, 553), b(1125, 553), b(1149, 552), b(1173, 550), b(1197, 549), b(1222, 549), b(1246, 549), b(1270, 549), b(1294, 549), b(1318, 549), b(1342, 549), b(1366, 548), b(1390, 547), b(1414, 546), b(1438, 544), b(1462, 542), b(1486, 539), b(1510, 536), b(1533, 533), b(1557, 530), b(1581, 529), b(1650, 528), b(1670, 530), b(1690, 533)], [b(1423, 1527), b(1414, 1504), b(1404, 1482), b(1393, 1460), b(1384, 1438), b(1378, 1415), b(1377, 1390), b(1380, 1366), b(1386, 1343), b(1391, 1319), b(1395, 1295), b(1399, 1271), b(1404, 1248), b(1414, 1226), b(1428, 1207), b(1446, 1190), b(1464, 1174), b(1478, 1154), b(1487, 1132), b(1488, 1108), b(1484, 1084), b(1478, 1061), b(1474, 1037), b(1476, 1013), b(1483, 990), b(1496, 969), b(1510, 949), b(1525, 930), b(1539, 911), b(1552, 890), b(1561, 868), b(1565, 844), b(1563, 820), b(1555, 797), b(1546, 775), b(1537, 753), b(1531, 729), b(1530, 705), b(1536, 682), b(1546, 660), b(1561, 641), b(1578, 623), b(1594, 605), b(1609, 586), b(1650, 528), b(1670, 530), b(1690, 533)]],
     alan: [-296, 714],
     spots: [b(1144, 87), b(1395, 91), b(1164, 671), b(1790, 147), b(605, 238), b(1024, 382), b(1374, 646), b(1601, 369)], // N368: inceleyen paketi (h15d)
-    takim: { acik: 1, x: 1890, y: 515, g: 700, ust: 1, eski: [], zemin: "h15d", kahraman: { x: 1757, y: 447 } }, // N368: inceleyen paketi (h15d) // N368: inceleyen paketi (h15d)
+    takim: { acik: 1, x: 1890, y: 515, g: 700, ust: 1, eski: [], zemin: "h15d", kahraman: { x: 1511, y: 536 } }, // N368: inceleyen paketi (h15d) // N368: inceleyen paketi (h15d)
     zor: 0.7,
     castle: b(2093, 399),
     ankraj: b(2093, 399),
@@ -16583,7 +16601,7 @@ var TABLO = {
     ex: 213,
     ey: 142,
     kaide: { acik: 1, tint: 0xb49cc8 },
-    takim: { acik: 1, x: 1465, y: 647, g: 980, ust: 1, eski: [], kahraman: { x: 1430, y: 460 } },
+    takim: { acik: 1, x: 1465, y: 647, g: 980, ust: 1, eski: [], kahraman: { x: 1120, y: 577 } },
     altin: 1.4, // N356 denge: kisalan yol + az yuva (kule hasari sabit)
     aralik: 1.35,
     can: 0.858,
@@ -16620,7 +16638,7 @@ var TABLO = {
     ex: 213,
     ey: 142,
     kaide: { acik: 1, tint: 0xb2a8b6 },
-    takim: { acik: 1, x: 1386, y: 707, g: 760, ust: 1, eski: [], kahraman: { x: 1328, y: 642 } },
+    takim: { acik: 1, x: 1386, y: 707, g: 760, ust: 1, eski: [], kahraman: { x: 1158, y: 546 } },
   },
   harita_kizilay_tam: {
     img: "tablo_kizilay_tam",
@@ -16630,7 +16648,7 @@ var TABLO = {
     kaleTint: 0xffb0a4,
     kaleIsik: { doy: 0.1, kontrast: 0.05 },
     seritYok: true, // N287/G11: acilis zoom = kaplama (yan serit yok); dikey kaydirma ile ust/alt yuvalara ulasilir
-    takim: { acik: 1, x: 1681, y: 789, g: 860, ust: 1, eski: [], kahraman: { x: 1735, y: 950 } },
+    takim: { acik: 1, x: 1681, y: 789, g: 860, ust: 1, eski: [], kahraman: { x: 1526, y: 859 } },
     sw: 1536,
     sh: 1024,
     ex: 458.2, // 28 Ara: genisletilmis 3:2 resim (Kizil_Ay_Genis), asil boyama tam ortada
@@ -16663,7 +16681,7 @@ var TABLO = {
     y0: 160,
     kale: 440,
     kaide: { acik: 1, tint: 0x8c93a8 },
-    takim: { acik: 1, x: 2046, y: 543, g: 840, ust: 1, eski: [], kahraman: { x: 1895, y: 405 } },
+    takim: { acik: 1, x: 2046, y: 543, g: 840, ust: 1, eski: [], kahraman: { x: 1695, y: 307 } },
     seritYok: true,
     paths: [[b(-36, -432), b(-36, -408), b(-37, -384), b(-37, -360), b(-36, -336), b(-36, -312), b(-40, -288), b(-43, -264), b(-45, -240), b(-46, -216), b(-47, -192), b(-48, -168), b(-47, -144), b(-45, -120), b(-43, -96), b(-40, -72), b(-35, -48), b(-31, -24), b(-29, 0), b(-30, 24), b(-29, 48), b(-26, 72), b(-21, 96), b(-17, 119), b(-12, 143), b(-5, 166), b(3, 189), b(10, 212), b(18, 234), b(28, 256), b(38, 278), b(49, 300), b(60, 321), b(71, 343), b(84, 363), b(101, 381), b(119, 396), b(140, 407), b(163, 415), b(186, 421), b(210, 427), b(233, 432), b(257, 437), b(281, 441), b(305, 444), b(329, 447), b(352, 451), b(376, 454), b(400, 455), b(424, 454), b(448, 451), b(472, 450), b(496, 451), b(521, 451), b(545, 451), b(569, 454), b(592, 461), b(614, 470), b(635, 482), b(655, 496), b(674, 511), b(691, 527), b(706, 546), b(719, 566), b(731, 587), b(741, 609), b(750, 631), b(759, 654), b(769, 676), b(780, 697), b(792, 718), b(806, 738), b(821, 757), b(837, 775), b(854, 792), b(872, 808), b(891, 823), b(912, 834), b(934, 842), b(958, 846), b(982, 847), b(1006, 846), b(1030, 844), b(1054, 842), b(1078, 839), b(1102, 833), b(1123, 823), b(1143, 809), b(1161, 793), b(1178, 776), b(1195, 759), b(1212, 742), b(1229, 724), b(1245, 706), b(1261, 688), b(1276, 669), b(1291, 650), b(1304, 630), b(1316, 610), b(1326, 588), b(1334, 565), b(1342, 542), b(1352, 520), b(1361, 498), b(1368, 475), b(1373, 451), b(1378, 428), b(1385, 404), b(1393, 382), b(1404, 361), b(1418, 341), b(1434, 323), b(1452, 306), b(1471, 291), b(1491, 278), b(1512, 268), b(1536, 261), b(1560, 258), b(1584, 258), b(1607, 261), b(1631, 267), b(1653, 276), b(1674, 288), b(1692, 304), b(1709, 321), b(1738, 365), b(1742, 391), b(1746, 417), b(1750, 443), b(1759, 466), b(1767, 488), b(1776, 511), b(1789, 527), b(1802, 542), b(1815, 558), b(1838, 565), b(1860, 573), b(1883, 580), b(1909, 577), b(1934, 574), b(1960, 571)], [b(-294, 244), b(-271, 250), b(-247, 253), b(-223, 254), b(-199, 255), b(-175, 259), b(-151, 264), b(-129, 273), b(-108, 284), b(-87, 296), b(-68, 312), b(-51, 328), b(-32, 344), b(-13, 359), b(8, 369), b(32, 373), b(56, 375), b(80, 374), b(100, 380), b(119, 395), b(140, 407), b(163, 415), b(186, 421), b(209, 427), b(233, 432), b(256, 437), b(280, 441), b(304, 444), b(328, 447), b(352, 451), b(376, 454), b(400, 455), b(424, 454), b(448, 451), b(472, 450), b(496, 451), b(520, 451), b(544, 451), b(568, 454), b(591, 460), b(613, 470), b(634, 482), b(654, 495), b(673, 510), b(691, 527), b(706, 545), b(719, 566), b(730, 587), b(741, 609), b(750, 631), b(759, 653), b(769, 675), b(780, 697), b(792, 718), b(805, 738), b(820, 757), b(836, 774), b(853, 792), b(872, 807), b(890, 822), b(911, 834), b(934, 842), b(958, 846), b(982, 847), b(1006, 846), b(1030, 844), b(1054, 842), b(1078, 839), b(1101, 833), b(1123, 823), b(1143, 809), b(1161, 793), b(1178, 776), b(1195, 759), b(1212, 742), b(1229, 724), b(1245, 706), b(1261, 688), b(1276, 669), b(1290, 650), b(1304, 631), b(1316, 610), b(1326, 588), b(1334, 565), b(1342, 542), b(1352, 520), b(1361, 498), b(1368, 475), b(1373, 451), b(1378, 428), b(1385, 405), b(1393, 382), b(1404, 361), b(1418, 341), b(1434, 323), b(1451, 306), b(1470, 291), b(1491, 278), b(1512, 268), b(1535, 261), b(1559, 258), b(1583, 258), b(1607, 261), b(1631, 267), b(1653, 276), b(1674, 288), b(1692, 304), b(1709, 321), b(1738, 365), b(1742, 391), b(1746, 417), b(1750, 443), b(1759, 466), b(1767, 488), b(1776, 511), b(1789, 527), b(1802, 542), b(1815, 558), b(1838, 565), b(1860, 573), b(1883, 580), b(1909, 577), b(1934, 574), b(1960, 571)]],
     alan: [-161, 900],
@@ -16679,7 +16697,7 @@ var TABLO = {
     ex: 213,
     ey: 142,
     kaide: { acik: 1, tint: 0x8f9aa8 },
-    takim: { acik: 1, x: 1444, y: 685, g: 1023, ust: 1, eski: [], kahraman: { x: 1310, y: 590 } },
+    takim: { acik: 1, x: 1444, y: 685, g: 1023, ust: 1, eski: [], kahraman: { x: 1207, y: 647 } },
     seritYok: true,
     atesYok: 1,
     sw: 1536,
@@ -16709,7 +16727,7 @@ var TABLO = {
     canli: { zemin: [600, 1010] },
     // N335 DENEME (?avlutakim=1&kaide=1; varsayilan KAPALI): bugunku resim, uretilecek genis resimdeki olcekle (1,875 birim/px) serilir; yuva/yol/F = kol A h12t_onhazirlik (n318/yol_duzeni_h12t.json)
     kaide: { acik: 1, tint: 0xd0bfa0 },
-    takim: { acik: 1, x: 1363, y: 707, g: 840, ust: 1, eski: [], kahraman: { x: 1250, y: 556 } },
+    takim: { acik: 1, x: 1363, y: 707, g: 840, ust: 1, eski: [], kahraman: { x: 979, y: 651 } },
     ex: 213,
     ey: 142,
     seritYok: true,
@@ -16731,7 +16749,7 @@ var TABLO = {
     ey: 305.5,
     ex: 458.25,
     kaide: { acik: 1, tint: 0xb4a890 },
-    takim: { acik: 1, x: 1674, y: 544, g: 870, ust: 1, eski: [], kahraman: { x: 1614, y: 433 } },
+    takim: { acik: 1, x: 1674, y: 544, g: 870, ust: 1, eski: [], kahraman: { x: 1579, y: 745 } },
     seritYok: true,
     atesYok: 1, // N355: eski resmin mesale atesleri (sabit konum) yeni boyamada yok
     ors: [1000, 160], // boyali ors
@@ -16754,7 +16772,7 @@ var TABLO = {
     vOy: -128, // N236b: video 1536x1024 karesi bu resme 1,25x yakinlastirilmis orta kesit olarak oturur (resim 1920x1024 mantiksal; SIFT olcumu: olcek 1,25 ofset 0,-128)
     // DENEME (N220/N223, onaysiz): yeni donus resmi harita13_donus; yol/yuva/ankraj resimden (araclar/donus_deneme_uygula.py); canliya ALINMAZ.
     kaide: { acik: 1, tint: 0x9aa2b8 },
-    takim: { acik: 1, zkay: [34, 0], x: 1587, y: 644, g: 960, ust: 1, eski: [], kahraman: { x: 1484, y: 506 } },
+    takim: { acik: 1, zkay: [34, 0], x: 1587, y: 644, g: 960, ust: 1, eski: [], kahraman: { x: 1560, y: 852 } },
     seritYok: true,
     atesYok: 1, // N355: eski resmin mesale atesleri (sabit konum) yeni boyamada yok
     ors: [1000, 160], // boyali ors
@@ -16775,7 +16793,7 @@ var TABLO = {
     ex: 213,
     ey: 142,
     kaide: { acik: 1, tint: 0xb09cc4 },
-    takim: { acik: 1, zemin: "yh14d", x: 1491, y: 730, g: 870, ust: 1, eski: [], kahraman: { x: 1418, y: 570 } },
+    takim: { acik: 1, zemin: "yh14d", x: 1491, y: 730, g: 870, ust: 1, eski: [], kahraman: { x: 1247, y: 615 } },
     altin: 1.06, // N356 denge: kisalan yol + az yuva (kule hasari sabit)
     aralik: 1.06,
     seritYok: true,
@@ -16799,15 +16817,19 @@ for (let t of Object.values(TABLO)) if (t.takim?.tablo && AVLUTAKIM.acikMi(t)) O
 // adresler düz yazılır: derleyici içerik parmak izi ekler, değişen maske/video telefonda yenilenir
 var TABLO_VIDEO = {
   // 30 Ara: geniş resimlere geçince videosu kopan haritalar; video yalnız hareketli alana kırpık, üçüncü değer resimdeki yeri [x, y, en, boy] (kesir)
-  stage2_tam_f: ["canli/tablo_stage2_tam_f.mp4", "canli/tablo_stage2_tam_f_maske.png", [0.13405, 0.14545, 0.73089, 0.69878]],
+  stage2_tam_f: ["canli/tablo_stage2_tam_f.mp4", "canli/tablo_stage2_tam_f_maske.png", [0.13405, 0, 0.63724, 0.84452]],
   stage3_tam_f: ["canli/tablo_stage3_tam_f.mp4", "canli/tablo_stage3_tam_f_maske.png", [0.7263, 0.21579, 0.06524, 0.18043]],
-  stage4_tam_f: ["canli/tablo_stage4_tam_f.mp4", "canli/tablo_stage4_tam_f_maske.png", [0.22171, 0.20967, 0.37411, 0.58716]],
-  stage4_donus_f: ["canli/tablo_stage4_donus_f.mp4", "canli/tablo_stage4_donus_f_maske.png", [0.20948, 0.20967, 0.32008, 0.58869]],
+  stage4_tam_f: ["canli/tablo_stage4_tam_f.mp4", "canli/tablo_stage4_tam_f_maske.png", [0.15333, 0.07, 0.4429, 0.72696]],
+  stage4_donus_f: ["canli/tablo_stage4_donus_f.mp4", "canli/tablo_stage4_donus_f_maske.png", [0.15333, 0.0, 0.37913, 0.79826]],
   stage8_tam_e: ["canli/tablo_stage8_tam_e.mp4", "canli/tablo_stage8_tam_e_maske.png", [0.10856, 0.10875, 0.78287, 0.76606]],
   stage10_donus_g: ["canli/tablo_stage10_donus_g.mp4", "canli/tablo_stage10_donus_g_maske.png", [0.25739, 0.22649, 0.26809, 0.52141]],
   stage13_tam_f: ["canli/tablo_stage13_tam_f.mp4", "canli/tablo_stage13_tam_f_maske.png", [0.21152, 0.20814, 0.5107, 0.57645]],
+  stage6_donus_g: ["canli/tablo_stage6_donus_g.mp4", "canli/tablo_stage6_donus_g_maske.png", [0.66667, 0.27, 0.07333, 0.15]],
+  stage7_tam_g: ["canli/tablo_stage7_tam_g.mp4", "canli/tablo_stage7_tam_g_maske.png", [0.37333, 0.295, 0.4058, 0.52348]],
+  stage7_donus_g: ["canli/tablo_stage7_donus_g.mp4", "canli/tablo_stage7_donus_g_maske.png", [0.36667, 0.28, 0.41971, 0.53913]],
+  // 2 Oca: araclar/canlandir (duman, nehir ve kor resmin kendi pikselleriyle; küçük kutu)
   // N388: yuvasiz resimler, maske = degismeyen yerler
-  stage6_tam_g: ["canli/tablo_stage6_tam_boyali.mp4", "canli/tablo_stage6_tam_g_maske.png"],
+  stage6_tam_g: ["canli/tablo_stage6_tam_g.mp4", "canli/tablo_stage6_tam_g_maske.png", [0.6, 0.335, 0.12667, 0.155]],
   stage10_tam_g: ["canli/tablo_stage10_tam_boyali.mp4", "canli/tablo_stage10_tam_g_maske.png"],
   stage12_donus_g: ["canli/tablo_stage12_donus_genis.mp4", "canli/tablo_stage12_donus_g_maske.png"],
   stage16_tam_g: ["canli/tablo_stage16_tam_boyali.mp4", "canli/tablo_stage16_tam_g_maske.png"],
@@ -16824,7 +16846,7 @@ var TABLO_VIDEO = {
   stage12_donus_e: ["canli/tablo_stage12_donus_genis.mp4", "canli/tablo_stage12_donus_genis_maske.png"], // N268: E v2 (video+maske eski orta alanda, pad kadar iceri)
   // N236b DENEME: dönüş videoları (ChatGPT 1536x1024, 1,25x yakın orta kesit: TABLO.vOy) ve yeni boyalı tam tuval videoları; onaysız
   stage1_donus_yeni: ["canli/tablo_stage1_donus_yeni.mp4", "canli/tablo_stage1_donus_yeni_maske.png"],
-  stage1_donus_e: ["canli/tablo_stage1_donus_yeni.mp4", "canli/tablo_stage1_donus_yeni_maske.png"], // N268: E v2 (video+maske eski orta alanda, pad kadar iceri)
+  stage1_donus_e: ["canli/tablo_stage1_donus_e.mp4", "canli/tablo_stage1_donus_e_maske.png", [0.16667, 0.19, 0.29973, 0.2848]],
   stage2_donus_yeni: ["canli/tablo_stage2_donus_yeni.mp4", "canli/tablo_stage2_donus_yeni_maske.png"],
   stage2_donus_e: ["canli/tablo_stage2_donus_yeni.mp4", "canli/tablo_stage2_donus_yeni_maske.png"], // N268: E v2 (video+maske eski orta alanda, pad kadar iceri)
   stage10_donus_yeni: ["canli/tablo_stage10_donus_yeni.mp4", "canli/tablo_stage10_donus_yeni_maske.png"],
@@ -17315,6 +17337,13 @@ function seferHarita(id) {
   let sec = P().secim ?? {};
   if (s.s) return sec[id] ?? null;
   return sec[s.d] ? SEFER[s.d].s.find((x) => x !== sec[s.d]) : null;
+}
+// yükleme ipuçlarının açıldığı bölüm: anlattığı kule ya da düzen oyuncunun eline geçmeden gösterilmez
+var YUK_IPUCU = [9, 10, 12, 15, 6, 2, 1, 1, 6, 5, 5, 5, 6, 1];
+// oyuncunun girebildiği en ileri bölüm
+function enIleriBolum() {
+  let b = P().bestStars ?? {};
+  return Object.keys(b).reduce((n, k) => (b[k] > 0 && +k < 33 ? Math.max(n, +k + 1) : n), 1);
 }
 // haritanın ilk ziyaret bölümü
 function ilkZiyaret(h) {
@@ -25429,12 +25458,14 @@ class Rs extends Phaser.Scene {
     yaz();
     this.yukYuzde = yz;
     // ipucu: oyunu öğreten kısa bilgiler, sırayla süzülerek değişir
-    let IPN = 14,
+    // yalnız oyuncunun bu bölümde elinde olan şeyler anlatılır (YUK_IPUCU: ipucu -> ilk anlatılabileceği bölüm)
+    let IPL = YUK_IPUCU.map((b, i) => i).filter((i) => YUK_IPUCU[i] <= Math.max(e.id, enIleriBolum())),
+      IPN = IPL.length,
       ip0 = Math.floor(Math.random() * IPN),
       PY = SH - 96 * k,
       pan = YK ? ek(this.add.nineslice(SW / 2, PY, "yuk_ipucu_panel", void 0, 1240 * k, 150 * k, 46, 46, 44, 44).setOrigin(0.5, 0.5)) : null,
       ipBas = ek(this.add.text(SW / 2, YK ? PY - 44 * k : BY + 66 * k, m("yuk.ipucu"), { fontFamily: DD, fontStyle: "900", fontSize: Math.round((YK ? 30 : 22) * k) + "px", color: "#e3c06a", letterSpacing: 4 }).setOrigin(0.5)),
-      ipT = ek(this.add.text(SW / 2, YK ? PY - 22 * k : BY + 94 * k, m("yuk.ip." + ip0), { ...z(Math.round((YK ? 31 : 28) * k), "#f0e8d4", "700"), align: "center", wordWrap: { width: (YK ? 1140 : 1100) * k, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0)),
+      ipT = ek(this.add.text(SW / 2, YK ? PY - 22 * k : BY + 94 * k, m("yuk.ip." + IPL[ip0]), { ...z(Math.round((YK ? 31 : 28) * k), "#f0e8d4", "700"), align: "center", wordWrap: { width: (YK ? 1140 : 1100) * k, useAdvancedWrap: !0 }, lineSpacing: 2 }).setOrigin(0.5, 0)),
       // levha yazıya göre boylanır: iki satırlık ipucu çerçeveye dayanıyordu
       ipYer = () => {
         if (!pan) return;
@@ -25448,7 +25479,7 @@ class Rs extends Phaser.Scene {
         delay: 3400,
         loop: !0,
         callback: () => {
-          this.tweens.add({ targets: ipT, alpha: 0, duration: 220, onComplete: () => ((ip0 = (ip0 + 1) % IPN), ipT.setText(m("yuk.ip." + ip0)), ipYer(), this.tweens.add({ targets: ipT, alpha: 1, duration: 260 })) });
+          this.tweens.add({ targets: ipT, alpha: 0, duration: 220, onComplete: () => ((ip0 = (ip0 + 1) % IPN), ipT.setText(m("yuk.ip." + IPL[ip0])), ipYer(), this.tweens.add({ targets: ipT, alpha: 1, duration: 260 })) });
         },
       });
     ipBas.setAlpha(0.9);
@@ -26938,10 +26969,8 @@ class Rs extends Phaser.Scene {
       return;
     }
     if (this.state === "idle" && this.hitTower(e, t) < 0 && this.mekanikDokun(e, t)) return;
-    if (this.state === "rally") {
-      this.tryRally(e, t);
-      return;
-    }
+    // bayrak kipi: yola yakın dokunuş bayrağı diker; başka yere dokunmak kipten çıkarır ve dokunuş kendi işini yapar
+    if (this.state === "rally" && this.tryRally(e, t)) return;
     if (this.state === "heroMove") {
       if (this.kahramanaDokundu(e, t)) {
         this.setState("idle");
@@ -27412,18 +27441,25 @@ class Rs extends Phaser.Scene {
       (this.rallyArea = this.add.image(t.x, t.y, "sv_menzil").setDisplaySize((t.range * 2) / 0.871, (t.range * 2) / 0.882 / 1.15).setTint(0x9adfff).setDepth(-500)),
       this.events.emit("toast", m("hud.rallyHint")));
   }
+  // kışlanın menzilindeki yol noktalarından (e, t)'ye en yakını
+  bayrakYeri(s, e, t) {
+    let en = null;
+    for (let P of this.paths)
+      for (let d = 0; d <= P.length; d += 8) {
+        let q = P.at(d);
+        if (Math.hypot(q.x - s.x, (q.y - s.y) * 1.15) > s.range) continue;
+        let u = Math.hypot(q.x - e, q.y - t);
+        if (!en || u < en.dist) en = { x: q.x, y: q.y, dist: u };
+      }
+    return en;
+  }
+  // true: bayrak dikildi. false: kipten çıkıldı, dokunuş işlenmeye devam eder
   tryRally(e, t) {
-    let s = this.towers[this.rallyTower];
-    if (!s) return this.setState("idle");
-    let a = Math.hypot(e - s.x, (t - s.y) * 1.15) <= s.range,
-      i = null;
-    for (let n of this.paths) {
-      let o = n.nearest(e, t);
-      if (!i || o.dist < i.dist) i = o;
-    }
-    if (!a || !i || i.dist > 90) {
-      this.fx.ring(e, t, 40, 9318181, 300, 5);
-      return;
+    let s = this.towers[this.rallyTower],
+      i = s && this.bayrakYeri(s, e, t);
+    if (!i || i.dist > (this.hitTower(e, t) >= 0 || this.hitSpot(e, t) >= 0 ? 60 : 170)) {
+      this.setState("idle");
+      return !1;
     }
     s.setRally({ x: i.x, y: i.y });
     let r = C(this, i.x, i.y, "ikon_bayrak", 1.2)
@@ -27432,6 +27468,7 @@ class Rs extends Phaser.Scene {
     (this.tweens.add({ targets: r, alpha: 0, delay: 900, duration: 400, onComplete: () => r.destroy() }),
       this.setState("idle"),
       this.events.emit("rallySet"));
+    return !0;
   }
   defaultRally(e, t, s) {
     let a = null;
@@ -30049,7 +30086,8 @@ class Os extends Phaser.Scene {
     let gor = e.visible && !this.portreSurukle?.aktif && B.state !== "heroMove";
     (G.halka.setVisible(gor), G.el.setVisible(gor));
     if (!gor) return void (G.iz?.forEach((b) => b.setVisible(!1)), (G.t0 = this.time.now));
-    let yol = B.yolaYapis(B.hero.x - 280, B.hero.y),
+    let P0 = B.paths[0],
+      yol = this.tut?.steps[this.tut.i]?.hedef?.() ?? P0.at(Math.max(200, P0.nearest(B.hero.x, B.hero.y).d - 420)),
       h = B.worldToScreen(yol.x, yol.y),
       hx = Phaser.Math.Clamp(h.x, 120, O - 120),
       hy = Phaser.Math.Clamp(h.y, 160, w - 240),
@@ -30416,7 +30454,7 @@ class Os extends Phaser.Scene {
   }
   dersBekliyor() {
     let e = this.tut;
-    return !!e && e.i >= 0 && (!e.steps[e.i]?.gizli || e.steps[e.i].waitFor === "waveCleared");
+    return !!e && e.i >= 0 && (!e.steps[e.i]?.gizli || !!e.steps[e.i].bekle || e.steps[e.i].waitFor === "waveCleared");
   }
   dersKapat(zafer) {
     // savaş bitti: üstte kalan düşman kartı ve sıradaki kartlar sonuç konuşmasına karışmaz
@@ -30471,6 +30509,7 @@ class Os extends Phaser.Scene {
     let t = e.steps[e.i];
     // dalga bitti sayılır: doğacak düşman kalmadı ve sahada kimse yok (dalgalar üst üste binebildiği için olay beklenmez)
     if (t.waitFor === "waveCleared" && this.b.waves.index >= 0 && !this.b.waves.spawning && !this.b.enemies.some((q) => q.alive)) return this.nextTut();
+    if (t.bekle?.()) return this.nextTut();
     if (t.waitFor === "dusmanGeldi" && this.b.enemies.some((q) => q.alive && q.dist > 500)) return this.nextTut();
     if (!t.highlight) return;
     let s = t.highlight();

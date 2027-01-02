@@ -1,8 +1,9 @@
 // ===== ÖĞRETİCİ (30 Ara, kullanıcı): ilk dört bölümde oyuncu YAPARAK öğrenir; her ders bir iş, bir söz, bir ödül. =====
 // Adım oyuncunun hareketiyle ilerler, süreyle geçmez. Ders sürerken dalga sayacı bekler. Bitirilen ders bir kez ödül verir.
-// 1: kule kur, yükselt · 2: kahramanı yürüt, erken çağır · 3: ilk büyü, asker bayrağı · 4: elementleri birleştir · harita: eşya giy ve geliştir
+// Her ders o bölümü KAZANDIRAN savunmayı kurdurur: kuleler yolun aynı parçasını görür, askerler düşmanı tam orada tutar (2 Oca, kullanıcı).
+// 1: okçu kur, yükselt, kışla, bayrak · 2: ateş + kışla + kahraman, yükselt, erken çağır · 3: ateş + buz tuzağı, ilk büyü · 4: iki yolun birleştiği yer, şefe hazırlık · harita: eşya giy ve geliştir
 var DERS_ODUL = { 1: { elmas: 50 }, 2: { elmas: 50 }, esya: { elmas: 50, tas: "cirak" }, 3: { elmas: 50 }, 4: { elmas: 100, tas: "cirak" } },
-  DERS_KONU = { 1: "basics", 2: "burn", 3: "spell", 4: "combo" },
+  DERS_KONU = { 1: "basics", 2: "burn", 3: "combo", 4: "kavsak" },
   HESAP_ODUL = 200;
 
 function dersVar(b) {
@@ -17,66 +18,85 @@ function dersAdimlari(h, n) {
     bos = (i) => !b.towers[i],
     kule = (tur) => b.towers.find((t) => t?.def.id === tur),
     bosYuva = () => b.stage.buildSpots.map((q, i) => ({ x: q.x, y: q.y, i })).filter((q) => bos(q.i) && !b.stage.mineSpots.includes(q.i)),
-    // yolun bir noktadan vurulabilen uzunluğu (menzil elipsi: dikey 1.15)
     menzilde = (a, c, r) => Math.hypot(a.x - c.x, (a.y - c.y) * 1.15) <= r,
-    yolBoyu = (q, r) => b.paths.reduce((n, y) => { for (let d = 0; d < y.length; d += 24) menzilde(y.at(d), q, r) && n++; return n; }, 0),
-    // ilk kule: yolu uzun gören yuvalardan haritanın ortasına en yakını (düşman kapıya varmadan vurulur)
+    // yolların örnek noktaları; ortak parça iki yol için de sayılır, böylece yolların birleştiği yer kendiliğinden öne geçer
+    yolNok = b.paths.flatMap((P) => { let l = []; for (let d = 200; d < P.length - 220; d += 24) l.push({ ...P.at(d), d, son: P.length - d }); return l; }),
+    erim = (tur, q) => oe[tur].levels[0].range * yerMenzil(b, tur, q.x, q.y),
+    atislar = () => b.towers.filter((t) => t && t.def.id !== "barracks" && t.def.id !== "mine"),
+    // atış kulesi: yolun en uzun parçasını gören yuva. Başka kule varsa ikisinin BİRLİKTE gördüğü yol parçası sayılır (ateş ile buz aynı düşmana değsin)
     atisYuvasi = (tur) => {
-      let l = bosYuva().map((q) => ({ ...q, n: yolBoyu(q, oe[tur].levels[0].range) })),
-        en = Math.max(...l.map((q) => q.n)),
-        orta = (q) => Math.abs(q.x - b.cameras.main.midPoint.x);
-      return l.filter((q) => q.n >= en * 0.8).sort((a, c) => orta(a) - orta(c))[0]?.i ?? 0;
+      let es = atislar(),
+        orta = (q) => Math.abs(q.x - b.cameras.main.midPoint.x),
+        l = bosYuva().map((q) => {
+          let r = erim(tur, q),
+            gor = yolNok.filter((p) => menzilde(p, q, r));
+          return { ...q, n: es.length ? gor.filter((p) => es.every((t) => menzilde(p, t, t.range))).length + gor.length * 0.1 : gor.length };
+        }),
+        en = Math.max(...l.map((q) => q.n));
+      return l.filter((q) => q.n >= en * (es.length ? 0.95 : 0.85)).sort((a, c) => orta(a) - orta(c))[0]?.i ?? 0;
     },
-    // kışla: askerin duracağı yer atış kulesinin menzilinin içinde ve kuleye en yakın olsun ki asker tutarken kule vursun.
-    // Kule yoksa, çevresine en çok atış kulesi kurulabilecek yer.
-    kislaYuvasi = () => {
-      let atis = b.towers.filter((t) => t && t.def.id !== "barracks"),
-        en = null;
-      for (let q of bosYuva()) {
-        let r = b.defaultRally(q.x, q.y, oe.barracks.levels[0].range),
-          uz = (c) => Math.hypot(r.x - c.x, (r.y - c.y) * 1.15),
-          puan = atis.length ? Math.min(...atis.map((t) => uz(t) + (uz(t) > t.range * 0.9 ? 1e4 : 0))) : -b.stage.buildSpots.filter((c, i) => i !== q.i && uz(c) < 260).length * 100 + uz(q);
-        if (!en || puan < en.puan) en = { puan, i: q.i };
-      }
-      return en?.i ?? 0;
+    // askerin düşmanı tutacağı nokta ne kadar iyi: kaç kule orayı menzilinin içinden vuruyor, kulelere ne kadar yakın
+    // önündeki kulenin gövdesi askeri örtüyorsa o nokta olmaz: oyuncu askerlerinin dövüştüğünü görmeli
+    ortulu = (p, ek) => [...b.towers.filter(Boolean).map((t) => [t.x, t.y, t.def.id === "barracks" ? 150 : 270]), ...(ek ?? [])].some(([x, y, h]) => Math.abs(p.x - x) < 105 && y > p.y - 12 && y - h < p.y),
+    tutPuan = (p, ek) => {
+      let es = atislar();
+      return (ortulu(p, ek) ? -40 : 0) + es.reduce((t, q) => t + (menzilde(p, q, q.range * 0.85) ? 10 : 0) - Math.hypot(p.x - q.x, p.y - q.y) / 100, 0);
     },
-    // yan yana çalışan kuleler (ateş + buz): yola ve eşine en yakın boş yuva
-    iyiYuva = (tur, yanIndeki) => {
-      if (tur === "barracks") return kislaYuvasi();
-      if (!yanIndeki) return atisYuvasi(tur);
-      let en = null;
-      b.stage.buildSpots.forEach((q, i) => {
-        if (!bos(i) || b.stage.mineSpots.includes(i)) return;
-        let d = Math.min(...b.paths.map((p) => p.nearest(q.x, q.y).dist)) + Math.hypot(q.x - yanIndeki.x, q.y - yanIndeki.y) * 0.8;
-        if (!en || d < en.d) en = { d, i };
-      });
-      return en ? en.i : 0;
+    enIyi = (l) => l.reduce((a, c) => (!a || c.puan > a.puan ? c : a), null),
+    // kışla: askerleri (bayrak dikilmeden de) kulelerin vurduğu yolda duran yuva; bayrak öğretilecekse menzilinin içindeki en iyi nokta sayılır
+    kislaYuvasi = (bayrakli) =>
+      enIyi(
+        bosYuva().map((q) => {
+          let r = erim("barracks", q),
+            bu = [[q.x, q.y, 150]],
+            v = b.defaultRally(q.x, q.y, r),
+            kend = menzilde(v, q, r) && yolNok.some((p) => Math.hypot(p.x - v.x, p.y - v.y) < 30) ? tutPuan(v, bu) : -99,
+            iyi = enIyi(yolNok.filter((p) => menzilde(p, q, r * 0.95)).map((p) => ({ puan: tutPuan(p, bu) })))?.puan ?? -99;
+          return { i: q.i, puan: bayrakli ? iyi + kend * 0.05 : kend };
+        }),
+      )?.i ?? 0,
+    // bayrağın dikileceği yer: kışlanın menzilinde, kulelerin en iyi vurduğu yol noktası
+    bayrakNoktasi = () => {
+      let t = kule("barracks");
+      return t && enIyi(yolNok.filter((p) => menzilde(p, t, t.range * 0.95)).map((p) => ({ x: p.x, y: p.y, puan: tutPuan(p) })));
     },
-    kur = (tur, metin, yan) => {
+    iyiYuva = (tur, bayrakli) => (tur === "barracks" ? kislaYuvasi(bayrakli) : atisYuvasi(tur)),
+    kur = (tur, metin, bayrakli) => {
       let i = null;
       return {
         text: m(metin),
         waitFor: "built:" + tur,
         atla: () => !!kule(tur),
-        on: () => ((i = iyiYuva(tur, yan?.())), dersAltin(h, kuleBedel(oe[tur].levels[0].cost, b.heroId))),
-        highlight: () => h.tutSecenek(tur) ?? (bos(i) ? yer(i) : yer((i = iyiYuva(tur, yan?.())))),
+        on: () => ((i = iyiYuva(tur, bayrakli)), dersAltin(h, kuleBedel(oe[tur].levels[0].cost, b.heroId))),
+        highlight: () => h.tutSecenek(tur) ?? (bos(i) ? yer(i) : yer((i = iyiYuva(tur, bayrakli)))),
       };
     },
     // el işaretini Hud kendisi borunun üstüne koyar; oyuncu dalgayı çoktan çağırdıysa adım geçilir
     cagir = (metin, sira = 0) => ({ text: m(metin), waitFor: "waveStarted", atla: () => b.waves.index >= sira }),
     dalga = { gizli: !0, waitFor: "waveCleared" },
-    yukselt = (metin) => ({
+    // inşaat sürerken kulenin menüsünde Yükselt yoktur: bitmesi beklenir
+    insaat = (tur) => ({ gizli: !0, bekle: () => !(kule(tur)?.insaT > 0) }),
+    yukselt = (metin, tur) => {
+      let hedef = () => [kule(tur), ...atislar()].find((q) => q && q.level === 1 && !(q.insaT > 0));
+      return {
+        text: m(metin),
+        waitFor: "upgraded",
+        atla: () => !hedef(),
+        on: () => dersAltin(h, kuleBedel(hedef().def.levels[1].cost, b.heroId)),
+        highlight: () => {
+          let t = hedef();
+          return h.tutSecenek("upgrade") ?? (t ? { x: t.x, y: t.y - 60 } : null);
+        },
+      };
+    },
+    bayrak = (metin) => ({
       text: m(metin),
-      waitFor: "upgraded",
-      atla: () => !b.towers.some((t) => t && t.level === 1),
-      on: () => {
-        let t = b.towers.find((q) => q && q.level === 1);
-        t && dersAltin(h, kuleBedel(t.def.levels[1].cost, b.heroId));
-      },
+      waitFor: "rallySet",
+      atla: () => !kule("barracks"),
       highlight: () => {
-        let s = h.tutSecenek("upgrade"),
-          t = b.towers.find((q) => q && q.level === 1);
-        return s ?? (t ? { x: t.x, y: t.y - 60 } : null);
+        let t = kule("barracks");
+        if (!t) return null;
+        return b.state === "rally" ? bayrakNoktasi() : (h.tutSecenek("rally") ?? { x: t.x, y: t.y - 40 });
       },
     });
   if (n === 1) {
@@ -84,39 +104,39 @@ function dersAdimlari(h, n) {
     return [
       { text: m("ders.1.yer"), waitFor: "buildMenu", atla: () => !!kule("archer"), on: () => (i0 = iyiYuva("archer")), highlight: () => yer(i0) },
       kur("archer", "ders.1.okcu"),
-      kur("barracks", "ders.1.kisla"),
+      insaat("archer"),
+      yukselt("ders.1.yukselt", "archer"),
+      kur("barracks", "ders.1.kisla", !0),
+      bayrak("ders.1.bayrak"),
       cagir("ders.1.cagir"),
       dalga,
-      yukselt("ders.1.yukselt"),
       cagir("ders.1.devam", 1),
     ];
   }
   if (n === 2)
     return [
-      { gosteri: !0, text: m("ders.2.kahraman"), waitFor: "kahraman", atla: () => !b.hero.alive, on: () => ((P().tutorialDone.hero = !1), h.showHeroHint(m("ders.2.kahraman"))) },
       kur("fire", "ders.2.ates"),
+      kur("barracks", "ders.2.kisla"),
+      {
+        gosteri: !0,
+        text: m("ders.2.kahraman"),
+        waitFor: "kahraman",
+        atla: () => !b.hero.alive,
+        on: () => ((P().tutorialDone.hero = !1), h.showHeroHint(m("ders.2.kahraman"))),
+        // askerlerin az gerisi: kahraman ile askerler aynı düşmanı tutar
+        hedef: () => kule("barracks")?.rally ?? null,
+      },
       cagir("ders.1.cagir"),
       dalga,
+      yukselt("ders.2.yukselt", "fire"),
       cagir("ders.2.erken", 1),
     ];
   if (n === 3)
     return [
+      kur("fire", "ders.3.ates"),
+      kur("frost", "ders.3.buz"),
       kur("barracks", "ders.3.kisla"),
-      {
-        text: m("ders.3.bayrak"),
-        waitFor: "rallySet",
-        highlight: () => {
-          if (b.state === "rally") {
-            let t = kule("barracks"),
-              q = b.paths[0].nearest(t.x, t.y),
-              a = b.paths[0].at(Math.max(40, q.d - 90));
-            return { x: a.x, y: a.y };
-          }
-          let t = kule("barracks");
-          return h.tutSecenek("rally") ?? (t ? { x: t.x, y: t.y - 40 } : null);
-        },
-      },
-      cagir("ders.1.cagir"),
+      cagir("ders.3.cagir"),
       { gizli: !0, waitFor: "dusmanGeldi" },
       { serbest: !0, text: m("ders.3.buyu"), waitFor: "spellCast", atla: () => !b.spellUnlocked(0) || !b.hero.alive, on: () => (b.hero.spellCd[0] = 0), highlight: () => {
         if (b.state === "spell") {
@@ -125,11 +145,18 @@ function dersAdimlari(h, n) {
         }
         return h.spellBtns?.[0] ? { hud: 1, x: h.spellBtns[0].c.x, y: h.spellBtns[0].c.y } : null;
       } },
+      dalga,
+      yukselt("ders.3.yukselt", "fire"),
     ];
   return [
     kur("fire", "ders.4.ates"),
-    kur("frost", "ders.4.buz", () => kule("fire")),
-    cagir("ders.4.cagir"),
+    kur("frost", "ders.4.buz"),
+    kur("barracks", "ders.4.kisla"),
+    cagir("ders.1.cagir"),
+    dalga,
+    yukselt("ders.4.yukselt", "fire"),
+    kur("archer", "ders.4.okcu"),
+    cagir("ders.4.cagir", 1),
   ];
 }
 // ders için gereken altın eksikse kral tamamlar (oyuncu "param yok" diye takılmasın)
@@ -142,6 +169,7 @@ function dersAltin(h, gerek) {
 function dersBitir(h, n, bitti) {
   ((P().ders ??= {})[n] = 1);
   P().tutorialDone[DERS_KONU[n]] = !0;
+  if (n === 3) P().tutorialDone.spell = !0;
   if (bitti) dersOdulVer(h, n);
 }
 function dersOdulVer(sc, n) {

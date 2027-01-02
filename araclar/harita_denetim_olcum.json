@@ -1,5 +1,5 @@
 {
- "damga": "5dd7a92e0dc21fbd",
+ "damga": "f0348db5e75973be",
  "sonuc": {
   "harita_stage1_donus": {
    "tur": "donus",
@@ -158,30 +158,30 @@
    "tur": "tam",
    "no": 3,
    "img": "tablo_stage3_tam_f",
-   "ayna": 0.253,
+   "ayna": 0.252,
    "ayna_yer": [
     0,
     424,
     4
    ],
-   "tekrar": 0.673,
-   "tekrar_ayna": 0.483,
+   "tekrar": 0.59,
+   "tekrar_ayna": 0.484,
    "sertlik": 0.236,
-   "dokusuz": 0.745,
-   "plaka_min": 1.46,
+   "dokusuz": 0.743,
+   "plaka_min": 1.38,
    "plaka_med": 1.61,
    "plaka_kotu": 12,
    "plaka_n": 12,
-   "yol_sonu": 0.995,
+   "yol_sonu": 1.013,
    "uyum": [
-    -0.27,
+    -0.26,
     -0.29,
-    -0.11,
-    0.39
+    -0.1,
+    0.4
    ],
    "simetri": 0.121,
-   "ankraj_yol": 21.5,
-   "ankraj_bit": 22.8,
+   "ankraj_yol": 23.1,
+   "ankraj_bit": 21.1,
    "kenar": {
     "4x3_1024x768": {
      "yan_px": 0,
@@ -384,8 +384,8 @@
     0.63
    ],
    "simetri": 0.166,
-   "ankraj_yol": 16.7,
-   "ankraj_bit": 13.4,
+   "ankraj_yol": 69.2,
+   "ankraj_bit": 63.8,
    "kenar": {
     "4x3_1024x768": {
      "yan_px": 0,
@@ -682,8 +682,8 @@
     0.67
    ],
    "simetri": 0.133,
-   "ankraj_yol": 17.0,
-   "ankraj_bit": 14.3,
+   "ankraj_yol": 69.2,
+   "ankraj_bit": 64.5,
    "kenar": {
     "4x3_1024x768": {
      "yan_px": 0,
@@ -733,8 +733,8 @@
     0.57
    ],
    "simetri": 0.198,
-   "ankraj_yol": 7.6,
-   "ankraj_bit": 2.8,
+   "ankraj_yol": 72.8,
+   "ankraj_bit": 68.4,
    "kenar": {
     "4x3_1024x768": {
      "yan_px": 0,
@@ -1613,30 +1613,30 @@
    "tur": "donus",
    "no": 13,
    "img": "tablo_stage13_donus_f",
-   "ayna": 0.221,
+   "ayna": 0.22,
    "ayna_yer": [
     0,
     329,
     7
    ],
-   "tekrar": 0.609,
-   "tekrar_ayna": 0.435,
-   "sertlik": 0.221,
-   "dokusuz": 1.155,
+   "tekrar": 0.608,
+   "tekrar_ayna": 0.434,
+   "sertlik": 0.219,
+   "dokusuz": 1.157,
    "plaka_min": 1.43,
    "plaka_med": 1.81,
    "plaka_kotu": 12,
    "plaka_n": 12,
-   "yol_sonu": 0.837,
+   "yol_sonu": 0.825,
    "uyum": [
-    0.24,
-    0.2,
+    0.25,
+    0.21,
     0.12,
     0.08
    ],
    "simetri": 0.067,
-   "ankraj_yol": 19.0,
-   "ankraj_bit": 17.0,
+   "ankraj_yol": 16.4,
+   "ankraj_bit": 15.3,
    "kenar": {
     "4x3_1024x768": {
      "yan_px": 0,
@@ -1714,7 +1714,7 @@
   "dokusuz": 10,
   "yapistirma": 29,
   "plaka": 31,
-  "yol_sonu": 12,
+  "yol_sonu": 15,
   "kenar": 4
  }
 }
