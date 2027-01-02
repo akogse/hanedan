@@ -364,3 +364,6 @@ Kaynak: `notlar/inceleme/anayasa_kapsam.md`. Hepsi statik (tarayıcısız). `BEK
 | `hayalet_kilidi` (N299) | hayaletin ayak izi avlu istemi çerçevesinde >= %90 (araclar/n299_hayalet_kilit.py) |
 | `kale_dyn_birim` (N278) | n278KaleOlcek: tepe HUD altında >= 8 px, kenar içinde, kmax üstüne çıkmaz; 10 ekran oranı (araclar/n278_kale_test.js) |
 | `isik_karisim` | Siyah zeminli ışık resmi toplamalı karışım olmadan çizilince arkasında kare iz kalıyor (kule menüsü menzil halkası, 1 Oca) |
+| `bayrak_kipi` | Kışla bayrağı kipinde yola uzak dokunuş yutuluyor, halka ekranda kalıyor, başka hiçbir şeye dokunulamıyordu (2 Oca) |
+| `kilitli_kule_metni` | Yükleme ipucu ve düşman kartı o bölümde henüz açılmamış kuleyi anlatıyordu (1. bölümde Ejder Ocağı, 2 Oca) |
+| `kahraman_yolda` | Kahraman savaş başında yolun dışında, otların içinde duruyordu (2 Oca) |
