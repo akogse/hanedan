@@ -48,7 +48,7 @@ KALE_BOY = 0.9          # cizilen kale genisligi >= takim.g x 0,9 (kadraja sigma
 YUVA_PAY = 1.0          # yuva plakasinin alt kenari ekran altindan en az bir yari yukseklik (halka payi) yukarida
 YUVA_HUD = 0.02         # yuva elipsinin HUD/dugme altinda kalan payi en cok
 FIGUR_YUVA = 0.04       # kahraman cizimi (govde+halka) bos yuva elipsine binen payi en cok
-FIGUR_YOL = 0.05        # kahraman cizimin dusman yolu seridine binen payi en cok
+FIGUR_YOL = 0.05        # kahraman cizimin dusman yolu seridine binen payi EN AZ
 YOL_EN = 90             # boyali yolun dunya birimi genisligi (figur olcusu)
 SIMGE_PAY = 8           # simge/HUD ile kale arasinda en az bu kadar piksel (844x390 olceginde; degmek de kusur)
 SIMGE_KALE = 40         # HUD simgesi ile kale cizimi ortusen piksel en cok
@@ -454,7 +454,7 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
         ser = np.zeros((H, W), np.uint8)
         for p_ in yol_px: cv2.polylines(ser, [p_.astype(np.int32)], False, 1, max(3, int(YOL_EN * z)))
         oy_ = float((KH & ser.astype(bool)).sum()) / max(1, KH.sum())    # butun cizim: yol govdenin arkasindan gecse de 'yolun ustunde'
-        if oy_ > FIGUR_YOL: figur_.append(f'yolun ustunde %{oy_ * 100:.0f}')
+        if oy_ < FIGUR_YOL: figur_.append(f'yolun disinda %{oy_ * 100:.0f}')   # 2 Oca (kullanici): kahraman yolun ustunde nobet tutar
         R['figur'] = sonuc('ihlal' if figur_ else 'gecti', len(figur_), ' '.join(figur_[:6]))
     else: R['figur'] = sonuc('olculemez', None, 'kahraman cizimi bulunamadi')
     r_ = max(1, int(round(SIMGE_PAY * H / 390)))
@@ -495,7 +495,7 @@ def olc_ekran(pg, k, sid, w, h, tipler, boz, kare_dizin):
         e = np.zeros((H, W), np.uint8); cv2.ellipse(e, (int(ayak_px[0]), int(ayak_px[1])), (max(3, int(32 * z)), max(2, int(14 * z))), 0, 0, 360, 1, -1)
         e = e.astype(bool) & ~kalın
         yo = float(yol[e].mean()) if e.any() else 0.0
-        if guven and yo > 0.5: neden.append(f'yol ustunde %{yo * 100:.0f}')
+        if guven and yo < 0.3: neden.append(f'yolun disinda, boya %{yo * 100:.0f}')
     if neden: R['kahraman'] = sonuc('ihlal', len(neden), '; '.join(neden))
     elif not guven: R['kahraman'] = sonuc('olculemez', None, 'yol ustunde mi olculemiyor (' + gv + '); HUD/kule/plaka temiz')
     else: R['kahraman'] = sonuc('gecti', 0)

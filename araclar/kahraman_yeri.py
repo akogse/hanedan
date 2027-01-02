@@ -1,17 +1,15 @@
 # N386: kahraman yerini olcuyle secer (ve kapiya ayni olcuyu verir).
 #   topla: python -X utf8 araclar/kahraman_yeri.py topla <dizin> <harita ...>     (tarayici; harita x 5 ekran -> <dizin>/<h>_<en>.npz)
 #   sec:   python -X utf8 araclar/kahraman_yeri.py sec <dizin> [--yaz tablo.json] [--uygula <harita ...>]
-# Kurallar (667x375, 844x390, 932x430, 1050x450, 1194x834'te AYNI ANDA): ayak halkasi yoldan ve yuva plakasindan (>= 1,7) uzak; govde yolun
-# ustunde degil; govde + tac/can cubugu + halka kale siluetine, buton/simge/rozete degmez, ekran icinde; onundeki 3. seviye kule govdeyi ortmez;
+# Kurallar (667x375, 844x390, 932x430, 1050x450, 1194x834'te AYNI ANDA): 2 Oca (kullanici): kahraman kapinin onunde YOLUN USTUNDE nobet tutar (eski kural onu otlara itiyordu);
+# halka yuva plakasindan uzak; govde + tac/can cubugu + halka kale siluetine, buton/simge/rozete degmez, ekran icinde; onundeki 3. seviye kule govdeyi ortmez;
 # uygun noktalardan kopru agzina en yakini (boyali sahne ogesinin ustu cezali).
 import sys, os, json, math, glob
 import numpy as np
 
 EKRANLAR = ((667, 375), (844, 390), (932, 430), (1050, 450), (1194, 834))
 HALKA_RX, HALKA_RY = 45, 22     # ayak halkasi yaricapi (dunya)
-HALKA_YOL = 70                  # halka merkezi - yol orta cizgisi en az
-YOL_YARI = 45                   # boyali yol yari genisligi
-GOVDE_YOL = 0.10                # govde kutusunun yola binen payi en cok
+HALKA_YOL = 45                  # halka merkezi - yol orta cizgisi EN COK (yolun ustunde durur)
 PLAKA_UZ = 1.7
 PLAKA_A, PLAKA_B = 115.5, 64
 KALE_PAY = 0.01                 # govde/cubuk/halka kutularinin kale siluetine binen payi en cok
@@ -53,10 +51,7 @@ class Ekran:
             if f > KALE_PAY: k.append(f'{ad} kalede %{f * 100:.0f}')
             if s.pay('hudg', b) > 0: k.append(f'{ad} buton/simgede')
         d = yol_uzakligi(s.yollar, np.array([[hx, hy]]))[0]
-        if d < HALKA_YOL: k.append(f'halka yolda {d:.0f}')
-        g = s.govde; q = np.stack(np.meshgrid(np.linspace(g[0], g[2], 8), np.linspace(g[1], g[3], 14)), -1).reshape(-1, 2) + P
-        f = float((yol_uzakligi(s.yollar, q) < YOL_YARI).mean())
-        if f > GOVDE_YOL: k.append(f'govde yolda %{f * 100:.0f}')
+        if d > HALKA_YOL: k.append(f'yoldan uzak {d:.0f}')
         b = kutular['govde']; x0, y0, x1, y1 = max(0, int(b[0])), max(0, int(b[1])), min(s.W, int(b[2])), min(s.H, int(b[3]))
         if x1 > x0 and y1 > y0:
             on = np.zeros((y1 - y0, x1 - x0), bool)

@@ -229,3 +229,11 @@
 - 1 Oca 10:10: harita ölçümü (53039735185) bitti, harita dışı kırmızı 0. Kitap artık bölüm resmini sayfası açılınca indiriyor (~180 MB bellek tasarrufu, kitapTablo). ktx_uret.yml liste girdisi: koşu 53101169764 sürüyor (anim_kahraman_aldric_yan, naip, kale_yan, arena, büyük efektler) -> ktx-liste-cikti dalı.
 
 - 1 Oca 11:25: 24 büyük sayfa KTX (yan kale, Naip Zırhı, Aldric yan yürüyüş, iki arena, büyük efektler, kitap sayfa çevirme); paket +10 MB, bellek bu sayfalarda ~4 kat az. Gözle bakıldı: savaş 8/17, düello, Vorgath, kitap.
+
+- 2 Oca 2027 (gece, kullanıcı uyurken): 
+  - DERSLER (kaynak/ogretici.js) yeniden: her ders o bölümü kazandıran savunmayı kurdurur. 1: okçu, YÜKSELT, kışla, BAYRAK, dalga. 2: ateş + kışla + kahraman, yükselt, erken çağır. 3: ateş + buz + kışla, büyü, yükselt. 4: iki yolun ortak parçası, kışla, yükselt, okçu. Yer seçimi: kuleler yolun aynı parçasını görür, asker orada tutar, kule arkasında ve kapı dibinde kalmaz. Ölçüm (yalnız dersi yapan / altınını da harcayan): eski 3 = 7-9/23, 4 = kayıp; yeni 1-3 tam can, 4 = 8-23 / hepsi 23.
+  - BAYRAK KİPİ: yola uzak dokunuş yutuluyor, halka kalıyordu. tryRally artık true/false döner; başka yere dokunmak kipten çıkarır ve dokunuş işlenir.
+  - KAHRAMAN kapının önünde YOLUN ÜSTÜNDE başlar (34 harita). Eski ölçüm kuralı (harita_kapisi, kahraman_yeri.py) onu yoldan uzağa itiyordu; kural TERSİNE çevrildi.
+  - KİLİTLİ KULE METNİ: yükleme ipucu (YUK_IPUCU) ve düşman kartı açılmamış kuleyi anlatmaz.
+  - DUMAN: 2. bölüm videosu resmin tepesine uzatıldı (araclar/canlandir/duman_2.py). 3, 6, 8, 10, 12, 13, 15: donuk duman, nehir, kor resmin kendi pikselleriyle canlandı (araclar/canlandir/canlandir.py + yerler.json, küçük kutu). paket_kullanilan.json güncel.
+  - Deneme notu: savaşı Opening'den doğrudan başlatan düzenek ARKA.hazir beklemezse yeşil kareler görünür; oyundaki kapılar bekliyor, kusur değil.

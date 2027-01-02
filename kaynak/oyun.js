@@ -30543,6 +30543,11 @@ class Os extends Phaser.Scene {
     let boy = kutu.getData("boy"),
       mn = this.b.menu?.container,
       engel = [[hedef.x - 110, hedef.y - 200, hedef.x + 110, hedef.y + 70]];
+    // dalga düğmesi ("Sonraki Dalgayı Çağır +20" iken genişler) kutunun altında kalmaz
+    if (this.waveBtn?.active && this.waveBtn.visible) {
+      let d = this.waveBtn.getBounds();
+      engel.push([d.x, d.y, d.right, d.bottom]);
+    }
     if (mn?.active)
       for (let q of this.b.menu.buttons) {
         let a = this.b.worldToScreen(mn.x + q.x * mn.scaleX, mn.y + q.y * mn.scaleY),

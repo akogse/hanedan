@@ -4777,7 +4777,8 @@ function dersAdimlari(h, n) {
     ortulu = (p, ek) => [...b.towers.filter(Boolean).map((t) => [t.x, t.y, t.def.id === "barracks" ? 150 : 270]), ...(ek ?? [])].some(([x, y, h]) => Math.abs(p.x - x) < 105 && y > p.y - 12 && y - h < p.y),
     tutPuan = (p, ek) => {
       let es = atislar();
-      return (ortulu(p, ek) ? -40 : 0) + es.reduce((t, q) => t + (menzilde(p, q, q.range * 0.85) ? 10 : 0) - Math.hypot(p.x - q.x, p.y - q.y) / 100, 0);
+      // kapıya yakın yerde tutmak geçtir: sızan düşmana ikinci bir şans kalmalı
+      return (ortulu(p, ek) ? -40 : 0) - Math.max(0, 900 - p.son) / 40 + es.reduce((t, q) => t + (menzilde(p, q, q.range * 0.85) ? 10 : 0) - Math.hypot(p.x - q.x, p.y - q.y) / 100, 0);
     },
     enIyi = (l) => l.reduce((a, c) => (!a || c.puan > a.puan ? c : a), null),
     // kışla: askerleri (bayrak dikilmeden de) kulelerin vurduğu yolda duran yuva; bayrak öğretilecekse menzilinin içindeki en iyi nokta sayılır
@@ -4787,7 +4788,8 @@ function dersAdimlari(h, n) {
           let r = erim("barracks", q),
             bu = [[q.x, q.y, 150]],
             v = b.defaultRally(q.x, q.y, r),
-            kend = menzilde(v, q, r) && yolNok.some((p) => Math.hypot(p.x - v.x, p.y - v.y) < 30) ? tutPuan(v, bu) : -99,
+            yn = yolNok.find((p) => Math.hypot(p.x - v.x, p.y - v.y) < 30),
+            kend = menzilde(v, q, r) && yn ? tutPuan({ ...v, son: yn.son }, bu) : -99,
             iyi = enIyi(yolNok.filter((p) => menzilde(p, q, r * 0.95)).map((p) => ({ puan: tutPuan(p, bu) })))?.puan ?? -99;
           return { i: q.i, puan: bayrakli ? iyi + kend * 0.05 : kend };
         }),
@@ -36312,6 +36314,11 @@ class Os extends Phaser.Scene {
     let boy = kutu.getData("boy"),
       mn = this.b.menu?.container,
       engel = [[hedef.x - 110, hedef.y - 200, hedef.x + 110, hedef.y + 70]];
+    // dalga düğmesi ("Sonraki Dalgayı Çağır +20" iken genişler) kutunun altında kalmaz
+    if (this.waveBtn?.active && this.waveBtn.visible) {
+      let d = this.waveBtn.getBounds();
+      engel.push([d.x, d.y, d.right, d.bottom]);
+    }
     if (mn?.active)
       for (let q of this.b.menu.buttons) {
         let a = this.b.worldToScreen(mn.x + q.x * mn.scaleX, mn.y + q.y * mn.scaleY),
