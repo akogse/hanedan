@@ -41,4 +41,4 @@ Veri satışı yok. Veri şifreli aktarılıyor (AdMob HTTPS). Kullanıcı veris
 - Yaş derecesi 9+ çıksa da "çocuklar için tasarlandı" denmemeli (aksi hâlde AdMob kişiselleştirme ve COPPA kuralları değişir).
 
 ## Kullanıcıdan alınacak tek bilgi
-- Destek / iletişim e-postası (`gizlilik.html` içinde `ILETISIM_EPOSTASI` yer tutucusu) ve gizlilik sayfasının yayın adresi (şu an GitHub Pages: https://akogse.github.io/hanedan/gizlilik.html).
+- Destek / iletişim e-postası (`gizlilik.html` içinde `ILETISIM_EPOSTASI` yer tutucusu) ve gizlilik sayfasının yayın adresi (şu an GitHub Pages: https://akogse.github.io/gizlilik.html).

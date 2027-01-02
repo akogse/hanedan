@@ -1,6 +1,6 @@
 # Google Play mağaza girişi — taslak (N165, 22 Ara 2026)
 
-Kaynak: oyunun kodu ve derlemesi. Oyunda olmayan vaat yok: kozmetik mağaza, fermanlar, sezon kartı, sıralama, ittifak, sohbet, hesap derlemeye GİRMİYOR (`kaynak/derle.py` yalnız analitik, gelir, vakayiname, kozmetik görsel listesi ve oyunu birleştirir; `kozmetik.js` `ACIK=!1` ve derlemede yok; `index.html`'de "Ferman" geçmiyor), bu yüzden metinde yoktur. Form soruları değişebilir; gönderimden önce yeniden bak. Ad ve ekran görüntüsü kararları `magaza/metinler.md`'de.
+Kaynak: oyunun kodu ve derlemesi. Oyunda olmayan vaat yok: kozmetik mağaza, fermanlar, sezon kartı, sohbet derlemeye GİRMİYOR (2 Oca: sıralama, ittifak, düello, Vorgath ve hesap artık VAR; mağaza metni gönderimden önce buna göre tazelenir) (`kaynak/derle.py` yalnız analitik, gelir, vakayiname, kozmetik görsel listesi ve oyunu birleştirir; `kozmetik.js` `ACIK=!1` ve derlemede yok; `index.html`'de "Ferman" geçmiyor), bu yüzden metinde yoktur. Form soruları değişebilir; gönderimden önce yeniden bak. Ad ve ekran görüntüsü kararları `magaza/metinler.md`'de.
 
 ## 1. Temel bilgiler
 | alan | değer |
@@ -12,9 +12,9 @@ Kaynak: oyunun kodu ve derlemesi. Oyunda olmayan vaat yok: kozmetik mağaza, fer
 | Fiyat | Ücretsiz; reklam VAR; uygulama içi satın alma VAR |
 | Hedef kitle | 13+ (çocuklara yönelik DEĞİL; Families programı dışı) |
 | İletişim e-postası | dynastysiege.support@gmail.com |
-| Gizlilik politikası URL'si | **YER TUTUCU: https://<dynastysiege-site-deposu>/gizlilik.html** (kullanıcı kararı: site deposu yarın; o zamana dek mevcut https://akogse.github.io/hanedan/gizlilik.html geçici kullanılabilir ama depo gizliye alınınca düşer) |
-| Destek / web sitesi URL'si | **YER TUTUCU: https://<dynastysiege-site-deposu>/** (e-posta zorunlu, web sitesi isteğe bağlı) |
-| Hesap silme URL'si | https://akogse.github.io/hesap-silme.html (site deposu açılınca yayında; hesapla giriş olduğu için ZORUNLU) |
+| Gizlilik politikası URL'si | https://akogse.github.io/gizlilik.html |
+| Destek / web sitesi URL'si | https://akogse.github.io/destek.html (site: https://akogse.github.io/) |
+| Hesap silme URL'si | https://akogse.github.io/hesap-silme.html (yayında; hesapla giriş olduğu için ZORUNLU) |
 
 ## 2. Kısa açıklama (≤80)
 - TR (54): Kuleni kur, kahramanını seç, kaleni kuşatmadan kurtar.
@@ -67,7 +67,7 @@ Free to play. Contains optional rewarded ads (watching is your choice; no forced
 Doğrulama (kod): 10 kule (`tower.*` 10 anahtar); 4 kahraman (ses ve portre dosyaları); iki çağ ve 32 bölüm (G16 benzetimi); zorluklar Yıldız/Kahramanca/Demir (`end.yildizKahramanca/Demir`, `mode.demir`); Günlük/Haftalık ve Sonsuz (`map.endlessK` ve günlük/haftalık dizeleri); Taç Ağacı, Vakayiname (oyunda var); IAP: elmas paketleri (`mg.paket`), Başlangıç, Habercisiz Krallık (reklamsız), Hanedan Üyeliği (`mg.muhur`, abonelik). Çevrimdışı: `cevrimdisi.json` temiz. "Zorunlu reklam yok" doğru: reklam yalnız `reklamIzle` ile oyuncu isteyince. "Elle boyanmış": görseller gerçek oyun varlıkları. Haritaların sayısı yazılmadı (34 ifadesi doğrulanamadığından kaldırıldı).
 
 ## 5. Data Safety (Veri güvenliği) yanıtları
-Genel: Veri topluyor musunuz? **Evet**. Aktarım sırasında şifreli mi? **Evet** (HTTPS/TLS). Kullanıcılar veri silme isteyebilir mi? **Evet, e-posta ile** (hata raporları kurulum kimliğine bağlı; hesap yok); oyun verisi yalnız cihazda, kaldırınca silinir (`magaza/gizlilik.md`). Hesap oluşturma: **yok**. Play Families: hayır.
+Genel: Veri topluyor musunuz? **Evet**. Aktarım sırasında şifreli mi? **Evet** (HTTPS/TLS). Kullanıcılar veri silme isteyebilir mi? **Evet**: oyunda Ayarlar > Hesap > "Hesabımı Sil", web'de https://akogse.github.io/hesap-silme.html. Hesap oluşturma: **var, isteğe bağlı** (Android'de Google ile giriş; OAuth) → Veri silme sorularında hesap silme adresi olarak bu sayfa girilir. Play Families: hayır.
 
 | Veri türü (Play) | Topla­nıyor | Paylaşılıyor | Amaç | Zorunlu mu | Kod / belge kanıtı |
 |---|---|---|---|---|---|
@@ -75,9 +75,12 @@ Genel: Veri topluyor musunuz? **Evet**. Aktarım sırasında şifreli mi? **Evet
 | Uygulama etkinliği: Uygulama içi etkileşimler (reklam etkileşimi) | Evet | Evet (AdMob) | Reklam; analiz; sahtekârlık önleme | Reklam gösterilirse | developers.google.com/admob/android/privacy/play-data-disclosure |
 | Uygulama bilgileri ve performansı: Çökme günlükleri, Tanılama | Evet | Evet — AdMob (kendi tanılaması) ve hata izleme hizmeti Sentry (hizmet sağlayıcı: Play kuralı gereği "hizmet sağlayıcıya aktarım" paylaşım sayılmaz) | Uygulama işlevselliği (hata ayıklama); analiz | Sentry yalnız derlemede `SENTRY_DSN` varsa açık | `Rapor` (kaynak/oyun.js ~3704): hata metni, yığın izi, sürüm, dil, platform, rastgele kurulum kimliği; `yolla()` POST ~3742; `infer_ip: never`; `araclar/rapor_denetimi.py` PII yok |
 | IP adresi (Play'de "Konum > yaklaşık konum" olarak işaretlenir) | Evet | Evet (AdMob) | Reklam; analiz; sahtekârlık önleme | Reklam gösterilirse | AdMob SDK açıklaması (IP adresi toplanır ve paylaşılır) |
+| Kişisel bilgiler: Ad, E-posta adresi | Evet (yalnız Google ile giriş yapanda) | Hayır (Firebase hizmet sağlayıcı) | Uygulama işlevselliği; hesap yönetimi | **İsteğe bağlı** | `hesap.js` Google ile giriş: e-posta, ad ve profil resmi bağlantısı Firebase Authentication kaydında durur |
+| Kişisel bilgiler: Kullanıcı kimlikleri | Evet | Hayır (Firebase) | Uygulama işlevselliği; hesap yönetimi | Çevrimiçi bölümler için gerekli | `lig.js` anonim Firebase kimliği; Google/Apple kimliği |
+| Uygulama etkinliği: Diğer kullanıcı üretimi içerik / diğer eylemler (oyun ilerlemesi, puanlar) | Evet | Hayır (Firebase) | Uygulama işlevselliği | Bulut kayıt isteğe bağlı | `hesap.js` `kayit/{uid}`, `lig.js`, `ittifak.js`, `duello.js` |
 | Finansal bilgi: Satın alma geçmişi | Hayır (Google Play Faturalama işler; uygulama kimlik/kart almaz) | Hayır | — | — | `Odeme` (cordova-plugin-purchase, Play Billing 9.0.0) |
 
-Toplanmayan (hayır işaretlenir): ad, e-posta, telefon, adres, kullanıcı kimlikleri/hesap, GPS konumu, kişiler, mesajlar, fotoğraf/video/ses kaydı, dosyalar, takvim, sağlık, kişisel finans, web gezinme, yüklü uygulama listesi. Oyun ilerlemesi yalnız cihazda (localStorage + Capacitor Preferences) tutulur, hiçbir sunucuya gitmez. Oyun içi analitik sayaçları yalnız cihazda kalır, gönderilmez (`kaynak/analitik.js` başlığı). Firebase/uzak sunucu istemcisi derlemede yok (`fetch` yalnız Sentry ve dosya yüklemede). Android bulut yedeği (`allowBackup`) Play beyanına girmez.
+Toplanmayan (hayır işaretlenir): telefon, adres, GPS konumu, kişiler, mesajlar, fotoğraf/video/ses kaydı, dosyalar, takvim, sağlık, kişisel finans, web gezinme, yüklü uygulama listesi. Oyun ilerlemesi cihazda tutulur; yalnız giriş yapan oyuncuda Firebase'e (AB) yedeklenir. Oyun içi analitik sayaçları yalnız cihazda kalır, gönderilmez (`kaynak/analitik.js` başlığı). Firebase (Firestore, Authentication) lig, düello, ittifak, Vorgath ve bulut kayıt için kullanılır. Android bulut yedeği (`allowBackup`) Play beyanına girmez.
 
 Notlar: (1) AdMob SDK sürümü değişince Google'ın tablosu değişir (sayfa SDK 25.6.0 için, okuma 22 Ara 2026; projede play-services-ads 24.7.+). (2) UMP onay SDK'sının ayrı veri tablosu okunamadı; AB'de onay formu çıkar. (3) Gizlilik sayfası (`gizlilik.html`) bu tabloyla aynı metni söylemeli: yayından önce eşleşme denetimi (T29).
 

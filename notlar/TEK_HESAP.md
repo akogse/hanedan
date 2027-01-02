@@ -242,3 +242,4 @@
   - Deneme notu: savaşı Opening'den doğrudan başlatan düzenek ARKA.hazir beklemezse yeşil kareler görünür; oyundaki kapılar bekliyor, kusur değil.
 
 - 2 Oca 11:55 SİTE TAŞIMA: site/ klasörü hazır (ana sayfa, destek, gizlilik, koşullar, hesap silme; site/hanedan/ eski adreslerin kopyası). Canlı main sitesinde gizlilik ESKİ, kosullar ve destek YOK. Sıra: (1) kullanıcı akogse/akogse.github.io adlı AÇIK depoyu açar, (2) site/ içeriği oraya gönderilir, yayında olduğu görülür, (3) oyun içi bağlantılar (oyun.js, pencereler.js) ve magaza/ adresleri https://akogse.github.io/<sayfa>.html yapılır, (4) EN SON oyun deposu gizli yapılır; bulut sınama süresi kotası (ayda 2000 dk, bir tur ~460 dk) önce çözülür.
+  - 2 Oca 13:00: (1)-(3) BİTTİ, https://akogse.github.io/ yayında. Site metni değişirse site/ ve akogse.github.io deposu birlikte güncellenir. Kalan: (4) depo gizli + sınama kotası.

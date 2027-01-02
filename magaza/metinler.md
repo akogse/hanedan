@@ -93,8 +93,8 @@ Oyunda zorunlu (kendiliğinden açılan) reklam yoktur; yalnız oyuncunun istedi
 
 ## Destek ve gizlilik
 - Destek e-postası: dynastysiege.support@gmail.com
-- Destek URL'si: https://akogse.github.io/hanedan/gizlilik.html (sayfanın "İletişim / Contact" bölümü)
-- Gizlilik politikası URL'si: https://akogse.github.io/hanedan/gizlilik.html
+- Destek URL'si: https://akogse.github.io/destek.html
+- Gizlilik politikası URL'si: https://akogse.github.io/gizlilik.html
 
 ## Yenilikler (ilk sürüm)
 - TR: Hanedan Kuşatması'nın ilk sürümü. Kaleni koru!

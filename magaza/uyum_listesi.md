@@ -16,14 +16,14 @@ Kanıt = dosya (ve satır/ad). "yok" = depoda kanıt bulunamadı. Mağaza kurall
 | Koşullar (EULA) bağlantısı | oyun.js 19245 şu an Apple standart EULA'ya gider; `magaza/kosullar.md` taslak; `kosullar.html` YOK | E | Sayfa yayımlanıp bağlantı çevrilmeli ya da özel EULA App Store Connect'e girilmeli (kullanıcı kararı); `a5_kullanim_kosullari` bekleyen |
 | Satın alımları geri yükle | oyun.js 14233 `restorePurchases`, `mg.geriYukle`; gerileme `magaza_sartlari` | K | |
 | 4.2 yeterli işlev | 32 bölüm, 10 kule, 4 kahraman, vakayiname (`play_giris.md` §3-4) | K | İnceleme notu: CI |
-| 5.1.1 hesap silme | Hesap YOK (anonim çevrimiçi kapalı); sunucuda `servis/hesap.js` silme var, istemci yok | K (bugün) / E (çevrimiçi açılırken) | `a5_hesap_silme_istemci` bekleyen; açılmadan önce şart |
+| 5.1.1 hesap silme | Ayarlar > Hesap > Hesabımı Sil (`hesap.js`); web: https://akogse.github.io/hesap-silme.html | E | 2 Oca: sayfa yayında |
 | 5.1.1 gizlilik etiketi | `magaza/veri_beyani.md`, `gizlilik.md` | CI | Form girilmedi; tutarsızlıklar aşağıda |
 | PrivacyInfo.xcprivacy | `magaza/PrivacyInfo.xcprivacy`; `codemagic.yaml` 102-107 (hata olursa derleme durmaz); gerileme `ios_privacy` | CI | Derleme kaydında "PrivacyInfo eklendi" görülmeli; `NSPrivacyTrackingDomains` boş (ITMS-91064 riski); Sentry kurulum kimliği (Device ID/User ID) ve AdMob türleri eksik: aşağıda |
 | ATT | `codemagic.yaml` 62-63 `NSUserTrackingUsageDescription` (yalnız İngilizce); `reklamBaslat` oyun.js ~14273; gerileme `reklam_izin_sirasi` | K | Türkçe `InfoPlist.strings` yok (E, küçük) |
 | İhracat şifreleme beyanı | `codemagic.yaml` 65-66 `ITSAppUsesNonExemptEncryption=false`; gerileme `ios_sifreleme` | K | |
 | Yaş derecesi anketi | `magaza/yas_derecelendirme.md` (beklenen 9+) | CI | Anket App Store Connect'te doldurulmadı |
-| Destek URL'si | `gizlilik.html` mailto; destek sayfası yok; `play_giris.md` §1 yer tutucu | E | Site deposu (ANAYASA §15-1) kurulunca |
-| Gizlilik URL'si çalışır | oyun.js 19246 + mağaza girişleri geçici github.io adresine bakıyor | CI | Depo gizliye alınınca düşer; önce site deposu taşınmalı (§15-1) |
+| Destek URL'si | https://akogse.github.io/destek.html | E | 2 Oca: yayında |
+| Gizlilik URL'si çalışır | https://akogse.github.io/gizlilik.html (oyun içi ve mağaza) | E | 2 Oca: ayrı site deposu, oyun deposu gizli olunca düşmez |
 | SKAdNetworkItems | `codemagic.yaml`'da yok | E | AdMob listesi eklenmeli (reklam ölçümü; test engellemez) |
 | AB onayını sonradan değiştirme | `showPrivacyOptionsForm` çağrısı yok (T20) | E | GDPR/UMP: Ayarlar'a "Gizlilik seçenekleri" girişi gerekebilir (oyun kodu: çalışana iş) |
 
@@ -36,7 +36,7 @@ Kanıt = dosya (ve satır/ad). "yok" = depoda kanıt bulunamadı. Mağaza kurall
 | Data Safety = kod | `play_giris.md` §5, `veri_beyani.md`, `gizlilik.md` | CI | Form girilmedi; tutarsızlık 1-3 aşağıda düzeltilmeli |
 | Reklam politikası | Yalnız gönüllü ödüllü (`reklamIzle`); zorunlu reklam yok; yanıltıcı düğme taraması: `kural_denetimi` | K | Gerçek AdMob birimleri yok (deneme kimliği, oyun.js ~14258): yayın öncesi E |
 | IARC derecesi | `play_giris.md` §6 | CI | Anket doldurulmadı; "rastgele ödül: evet" işaretlenecek |
-| Hesap silme bağlantısı | Hesap yok → gerekmez (`play_giris.md` §1) | K (bugün) / E (çevrimiçi açılırken) | Anonim/bağlı hesap açılınca web silme formu şart |
+| Hesap silme bağlantısı | https://akogse.github.io/hesap-silme.html | E | Play Console > Veri güvenliği > Veri silme alanına girilecek |
 | Gizlilik politikası URL'si | yukarıdaki gibi yer tutucu | CI | |
 | Kapalı test 12+ kişi 14 gün | `notlar/play_kapali_test_esigi.md`, `play_testci_daveti.md` | CI | Testçi bulma ve gün sayımı insan işi |
 | Cihaz doğrulaması | Gerçek Android'de ödüllü reklam + faturalama + geri tuşu + kenardan kenara denenmedi (`play_kapali_test_esigi.md` #9, #10) | CI | |

@@ -382,7 +382,7 @@ function ayarPenceresi(sc) {
           zn = sc.add.zone(x, Y, 440, 88).setInteractive({ useHandCursor: !0 });
         (zn.on("pointerup", () => (V("ui_tik"), is(o))), t.add([o, zn]));
       };
-    bag(-300, m("mg.gizlilik"), "#9fd0ff", () => window.open("https://akogse.github.io/hanedan/gizlilik.html", "_blank"));
+    bag(-300, m("mg.gizlilik"), "#9fd0ff", () => window.open("https://akogse.github.io/gizlilik.html", "_blank"));
     // ilk dokunuş sorar, ikincisi siler
     bag(300, m("settings.reset"), "#ffb08f", (o) => {
       if (!o.emin) return ((o.emin = !0), void o.setText(m("settings.resetConfirm")).setColor("#ff8f7a"));

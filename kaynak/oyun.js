@@ -21532,8 +21532,8 @@ class _s extends Phaser.Scene {
         sigdir(bag(LX, PH / 2 - 88, m("mg.geriYukle"), () => Odeme.geriYukle().then(() => this.sys.isActive() && (this.toast(m("mg.geriTamam")), this.closeModal(), this.magaza(sekme)), () => this.toast(m("mg.hata")))), LW - 30);
         if (sekme === "ayricalik") {
           e.add(this.add.text(RX + RW / 2, PH / 2 - 186, m("mg.aboneMetni", { f: fiyat("muhur") }).replace(/ \((\.\.\.|…)[^)]*\)/, ""), { ...z(19, "#b9b29e", "700"), align: "center", wordWrap: { width: RW - 20, useAdvancedWrap: !0 } }).setOrigin(0.5));
-          bag(RX + RW / 2 - 260, PH / 2 - 88, m("mg.kosullar"), () => window.open(window.Capacitor?.getPlatform?.() === "ios" ? "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" : "https://akogse.github.io/hanedan/kosullar.html", "_blank"));
-          bag(RX + RW / 2, PH / 2 - 88, m("mg.gizlilik"), () => window.open("https://akogse.github.io/hanedan/gizlilik.html", "_blank"));
+          bag(RX + RW / 2 - 260, PH / 2 - 88, m("mg.kosullar"), () => window.open(window.Capacitor?.getPlatform?.() === "ios" ? "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" : "https://akogse.github.io/kosullar.html", "_blank"));
+          bag(RX + RW / 2, PH / 2 - 88, m("mg.gizlilik"), () => window.open("https://akogse.github.io/gizlilik.html", "_blank"));
           bag(RX + RW / 2 + 260, PH / 2 - 88, m("mg.abonelikYonet"), () => Odeme.yonet());
         }
       }
