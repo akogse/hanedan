@@ -236,4 +236,5 @@
   - KAHRAMAN kapının önünde YOLUN ÜSTÜNDE başlar (34 harita). Eski ölçüm kuralı (harita_kapisi, kahraman_yeri.py) onu yoldan uzağa itiyordu; kural TERSİNE çevrildi.
   - KİLİTLİ KULE METNİ: yükleme ipucu (YUK_IPUCU) ve düşman kartı açılmamış kuleyi anlatmaz.
   - DUMAN: 2. bölüm videosu resmin tepesine uzatıldı (araclar/canlandir/duman_2.py). 3, 6, 8, 10, 12, 13, 15: donuk duman, nehir, kor resmin kendi pikselleriyle canlandı (araclar/canlandir/canlandir.py + yerler.json, küçük kutu). paket_kullanilan.json güncel.
+  - 23. bölümde kahraman köprü başına alındı (1139,742), zorluk 7/20; 32: 6/20. Bulut 53242255792: yeni kırmızı yok; harita_kapisi, harita_denetim mandalı ve t_kozmetik_guc eskiden kalma.
   - Deneme notu: savaşı Opening'den doğrudan başlatan düzenek ARKA.hazir beklemezse yeşil kareler görünür; oyundaki kapılar bekliyor, kusur değil.
