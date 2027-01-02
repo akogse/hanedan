@@ -1,0 +1,60 @@
+kule tipleri (taban, yukseklik; dunya): {'archer': (176, 343), 'barracks': (174, 155), 'fire': (175, 245), 'frost': (174, 235), 'ballista': (153, 165), 'storm': (183, 360), 'eagle': (174, 334), 'alchemist': (153, 358), 'rune': (176, 273)} -> en genis storm en yuksek storm
+h11d: cikis 1 ihlal=['agiz', 'figur', 'kahraman', 'kahraman_yeri'] olculemez=[]
+   667x375 agiz: olculemez {'kayma': 0.11, 'dolu': 1.0, 'kale_kay': [-0.0, -4.0], 'yol_en': 57, 'agiz_en': 35} sinirda (olcum belirsizligi +-0.19)
+   667x375 figur: ihlal 1 G4 uzerinde
+   667x375 kahraman_yeri: ihlal 1 kule arkasinda %37
+   667x375 kahraman: ihlal 1 kule altinda %32
+   844x390 agiz: olculemez {'kayma': 0.2, 'dolu': 1.0, 'kale_kay': [-0.0, -7.2], 'yol_en': 73, 'agiz_en': 35} sinirda (olcum belirsizligi +-0.15)
+   844x390 kahraman_yeri: ihlal 1 kule arkasinda %43
+   844x390 kahraman: ihlal 1 kule altinda %32
+   1050x450 agiz: olculemez {'kayma': 0.18, 'dolu': 1.0, 'kale_kay': [-0.0, -6.2], 'yol_en': 78, 'agiz_en': 35} sinirda (olcum belirsizligi +-0.12)
+   1050x450 figur: ihlal 1 G4 uzerinde
+   1050x450 kahraman_yeri: ihlal 1 kule arkasinda %45
+   1050x450 kahraman: ihlal 1 kule altinda %32
+   1194x834 agiz: ihlal {'kayma': 0.22, 'dolu': 1.0, 'kale_kay': [-0.0, -7.8], 'yol_en': 82, 'agiz_en': 35} 
+   1194x834 figur: ihlal 1 G4 uzerinde
+   1194x834 kahraman_yeri: ihlal 1 kule arkasinda %47
+   1194x834 kahraman: ihlal 1 kule altinda %34
+h12t: cikis 1 ihlal=['agiz', 'dusman_boyada', 'figur', 'kahraman', 'kahraman_yeri', 'kule_hud', 'ortme', 'taban_yol'] olculemez=[]
+   667x375 agiz: ihlal {'kayma': 0.6, 'dolu': 0.88, 'kale_kay': [-0.0, -20.9], 'yol_en': 66, 'agiz_en': 35} 
+   667x375 taban_yol: ihlal 0.0 G2 4 G4 0 G2>2,-8 G4>4,-13
+   667x375 ortme: ihlal 0.152 G4 %15
+   667x375 figur: ihlal 1 G5 uzerinde
+   667x375 kahraman_yeri: ihlal 1 kule arkasinda %33
+   667x375 kahraman: ihlal 1 kule altinda %19
+   667x375 dusman_boyada: ihlal 0.11 en uzun 400
+   844x390 agiz: ihlal {'kayma': 0.49, 'dolu': 1.0, 'kale_kay': [-0.0, -16.9], 'yol_en': 73, 'agiz_en': 35} 
+   844x390 taban_yol: ihlal 0.0 G2 0 G4 0 G6 0 G2>6,-12 G4>3,-13 G6>12,-6
+   844x390 ortme: ihlal 0.149 G4 %15
+   844x390 kule_hud: ihlal 0.209 G2 HUD %21
+   844x390 figur: ihlal 1 G5 uzerinde
+   844x390 kahraman_yeri: ihlal 1 kule arkasinda %22
+   844x390 kahraman: ihlal 1 kule altinda %11
+   844x390 dusman_boyada: ihlal 0.028 en uzun 72
+   1050x450 agiz: ihlal {'kayma': 0.48, 'dolu': 1.0, 'kale_kay': [-0.0, -16.7], 'yol_en': 73, 'agiz_en': 35} 
+   1050x450 taban_yol: ihlal 0.0 G2 0 G4 0 G6 0 G2>6,-12 G4>4,-12 G6>11,-7
+   1050x450 ortme: ihlal 0.182 G4 %18
+   1050x450 kule_hud: ihlal 0.431 G2 HUD %43
+   1050x450 figur: ihlal 1 G5 uzerinde
+   1050x450 kahraman_yeri: ihlal 1 kule arkasinda %26
+   1050x450 kahraman: ihlal 1 kule altinda %11
+   1050x450 dusman_boyada: ihlal 0.028 en uzun 72
+   1194x834 agiz: ihlal {'kayma': 0.55, 'dolu': 0.93, 'kale_kay': [-0.0, -18.8], 'yol_en': 68, 'agiz_en': 35} 
+   1194x834 taban_yol: ihlal 0.0 G2 0 G3 7 G4 3 G6 0 G2>5,-12 G3>-4,-5 G4>1,-10 G6>11,-6
+   1194x834 ortme: ihlal 0.187 G4 %19
+   1194x834 figur: ihlal 1 G5 uzerinde
+   1194x834 kahraman_yeri: ihlal 1 kule arkasinda %33
+   1194x834 kahraman: ihlal 1 kule altinda %18
+   1194x834 dusman_boyada: ihlal 0.049 en uzun 160
+h12d: cikis 1 ihlal=['dusman_boyada', 'kahraman_yeri'] olculemez=['agiz']
+   667x375 kahraman_yeri: ihlal 2 govde kalede %11; kule arkasinda %16
+   667x375 dusman_boyada: ihlal 0.109 en uzun 264
+   844x390 kahraman_yeri: ihlal 1 govde kalede %6
+   844x390 dusman_boyada: ihlal 0.106 en uzun 264
+   1050x450 agiz: olculemez {'kayma': 0.13, 'dolu': 1.0, 'kale_kay': [10.9, 3.4], 'yol_en': 119, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.06)
+   1050x450 kahraman_yeri: ihlal 1 govde kalede %8
+   1050x450 dusman_boyada: ihlal 0.104 en uzun 152
+   1194x834 agiz: olculemez {'kayma': 0.12, 'dolu': 1.0, 'kale_kay': [10.8, 3.3], 'yol_en': 123, 'agiz_en': 91} sinirda (olcum belirsizligi +-0.05)
+   1194x834 kahraman_yeri: ihlal 1 govde kalede %12
+   1194x834 dusman_boyada: ihlal 0.097 en uzun 176
+harita kapisi: 3 harita, 3 ihlalli, 0 olculemeyen, 0 gecti -> cikis 1
