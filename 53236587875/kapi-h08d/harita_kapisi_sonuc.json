@@ -1,0 +1,1166 @@
+{
+"harita_stage8_donus": {
+"cikis": 1,
+"ihlal": [
+"agiz",
+"dusman_boyada",
+"figur",
+"kahraman",
+"kahraman_yeri",
+"kale_boy",
+"kule_hud",
+"simge_kale",
+"yuva_kadraj"
+],
+"iz": "95e8fb4cf072f109",
+"olculemez": [],
+"olcum": {
+"1050x450": {
+"agiz": {
+"d": "ihlal",
+"n": "",
+"v": {
+"agiz_en": 29,
+"dolu": 0.2,
+"kale_kay": [
+-0.0,
+-13.1
+],
+"kayma": 0.45,
+"yol_en": 8
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 735,
+"taban": 640
+}
+},
+"cubuk": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"dusman_boyada": {
+"d": "ihlal",
+"n": "en uzun 64",
+"v": 0.035
+},
+"figur": {
+"d": "ihlal",
+"n": "yolun ustunde %47",
+"v": 1
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 2.38
+},
+"kahraman": {
+"d": "ihlal",
+"n": "yol ustunde %100",
+"v": 1
+},
+"kahraman_yeri": {
+"d": "ihlal",
+"n": "halka yolda 3; govde yolda %44",
+"v": 2
+},
+"kale_boy": {
+"d": "ihlal",
+"n": "cizilen 900 / takim 1023",
+"v": 0.88
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 133
+}
+},
+"kule_hud": {
+"d": "ihlal",
+"n": "G10 HUD %15",
+"v": 0.145
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.046
+},
+"simge_kale": {
+"d": "ihlal",
+"n": "",
+"v": 498
+},
+"taban_yol": {
+"d": "gecti",
+"n": "",
+"v": 14.6
+},
+"yuva_kadraj": {
+"d": "ihlal",
+"n": "G7 dugme/HUD altinda",
+"v": 1
+}
+},
+"1194x834": {
+"agiz": {
+"d": "olculemez",
+"n": "sinirda (olcum belirsizligi +-0.12)",
+"v": {
+"agiz_en": 29,
+"dolu": 1.0,
+"kale_kay": [
+0.0,
+4.3
+],
+"kayma": 0.15,
+"yol_en": 80
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 735,
+"taban": 640
+}
+},
+"cubuk": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"dusman_boyada": {
+"d": "gecti",
+"n": "en uzun 56",
+"v": 0.029
+},
+"figur": {
+"d": "ihlal",
+"n": "yolun ustunde %45",
+"v": 1
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 2.38
+},
+"kahraman": {
+"d": "ihlal",
+"n": "yol ustunde %100",
+"v": 1
+},
+"kahraman_yeri": {
+"d": "ihlal",
+"n": "halka yolda 3; govde yolda %41",
+"v": 2
+},
+"kale_boy": {
+"d": "ihlal",
+"n": "cizilen 900 / takim 1023",
+"v": 0.88
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 251
+}
+},
+"kule_hud": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.067
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "gecti",
+"n": "",
+"v": 17.9
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+},
+"667x375": {
+"agiz": {
+"d": "olculemez",
+"n": "sinirda (olcum belirsizligi +-0.23)",
+"v": {
+"agiz_en": 29,
+"dolu": 1.0,
+"kale_kay": [
+-0.0,
+-4.2
+],
+"kayma": 0.14,
+"yol_en": 66
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 735,
+"taban": 640
+}
+},
+"cubuk": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"dusman_boyada": {
+"d": "ihlal",
+"n": "en uzun 64",
+"v": 0.034
+},
+"figur": {
+"d": "ihlal",
+"n": "yolun ustunde %56",
+"v": 1
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 2.38
+},
+"kahraman": {
+"d": "ihlal",
+"n": "yol ustunde %100",
+"v": 1
+},
+"kahraman_yeri": {
+"d": "ihlal",
+"n": "halka yolda 3; govde yolda %31",
+"v": 2
+},
+"kale_boy": {
+"d": "ihlal",
+"n": "cizilen 900 / takim 1023",
+"v": 0.88
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 130
+}
+},
+"kule_hud": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.051
+},
+"simge_kale": {
+"d": "ihlal",
+"n": "",
+"v": 62
+},
+"taban_yol": {
+"d": "gecti",
+"n": "",
+"v": 17.6
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+},
+"844x390": {
+"agiz": {
+"d": "olculemez",
+"n": "sinirda (olcum belirsizligi +-0.18)",
+"v": {
+"agiz_en": 29,
+"dolu": 1.0,
+"kale_kay": [
+-0.0,
+-7.3
+],
+"kayma": 0.25,
+"yol_en": 49
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 735,
+"taban": 640
+}
+},
+"cubuk": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"dusman_boyada": {
+"d": "ihlal",
+"n": "en uzun 72",
+"v": 0.039
+},
+"figur": {
+"d": "ihlal",
+"n": "yolun ustunde %59",
+"v": 1
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 2.38
+},
+"kahraman": {
+"d": "ihlal",
+"n": "yol ustunde %100",
+"v": 1
+},
+"kahraman_yeri": {
+"d": "ihlal",
+"n": "halka yolda 3; govde yolda %50",
+"v": 2
+},
+"kale_boy": {
+"d": "ihlal",
+"n": "cizilen 900 / takim 1023",
+"v": 0.88
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 121
+}
+},
+"kule_hud": {
+"d": "ihlal",
+"n": "G10 HUD %1",
+"v": 0.014
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.056
+},
+"simge_kale": {
+"d": "ihlal",
+"n": "",
+"v": 319
+},
+"taban_yol": {
+"d": "gecti",
+"n": "",
+"v": 14.6
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+}
+}
+},
+"harita_stage9_donus": {
+"cikis": 1,
+"ihlal": [
+"agiz",
+"figur",
+"kahraman",
+"kahraman_yeri",
+"ortme"
+],
+"iz": "23d3495f2f11b019",
+"olculemez": [],
+"olcum": {
+"1050x450": {
+"agiz": {
+"d": "olculemez",
+"n": "sinirda (olcum belirsizligi +-0.05)",
+"v": {
+"agiz_en": 89,
+"dolu": 1.0,
+"kale_kay": [
+-11.1,
+-3.4
+],
+"kayma": 0.13,
+"yol_en": 163
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 1060,
+"taban": 870
+}
+},
+"cubuk": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"dusman_boyada": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"figur": {
+"d": "ihlal",
+"n": "G7 uzerinde yolun ustunde %42",
+"v": 2
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 2.48
+},
+"kahraman": {
+"d": "ihlal",
+"n": "kule altinda %37; yol ustunde %100",
+"v": 2
+},
+"kahraman_yeri": {
+"d": "ihlal",
+"n": "halka yolda 4; govde yolda %34; kule arkasinda %43",
+"v": 3
+},
+"kale_boy": {
+"d": "gecti",
+"n": "",
+"v": 0.99
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 17
+}
+},
+"kule_hud": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.085
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "gecti",
+"n": "",
+"v": 28.0
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+},
+"1194x834": {
+"agiz": {
+"d": "ihlal",
+"n": "",
+"v": {
+"agiz_en": 90,
+"dolu": 0.71,
+"kale_kay": [
+-5.0,
+-1.5
+],
+"kayma": 0.06,
+"yol_en": 66
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 1060,
+"taban": 870
+}
+},
+"cubuk": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"dusman_boyada": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"figur": {
+"d": "ihlal",
+"n": "G7 uzerinde yolun ustunde %48",
+"v": 2
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 2.48
+},
+"kahraman": {
+"d": "ihlal",
+"n": "kule altinda %38; yol ustunde %100",
+"v": 2
+},
+"kahraman_yeri": {
+"d": "ihlal",
+"n": "halka yolda 4; govde yolda %35; kule arkasinda %51",
+"v": 3
+},
+"kale_boy": {
+"d": "gecti",
+"n": "",
+"v": 1.0
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 134
+}
+},
+"kule_hud": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.081
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "gecti",
+"n": "",
+"v": 30.6
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+},
+"667x375": {
+"agiz": {
+"d": "ihlal",
+"n": "",
+"v": {
+"agiz_en": 84,
+"dolu": 1.0,
+"kale_kay": [
+-14.7,
+-4.5
+],
+"kayma": 0.18,
+"yol_en": 154
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 1060,
+"taban": 870
+}
+},
+"cubuk": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"dusman_boyada": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"figur": {
+"d": "ihlal",
+"n": "G7 uzerinde yolun ustunde %48",
+"v": 2
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 2.48
+},
+"kahraman": {
+"d": "ihlal",
+"n": "kule altinda %35; yol ustunde %100",
+"v": 2
+},
+"kahraman_yeri": {
+"d": "ihlal",
+"n": "halka yolda 4; govde yolda %26; kule arkasinda %36",
+"v": 3
+},
+"kale_boy": {
+"d": "gecti",
+"n": "",
+"v": 0.93
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 75
+}
+},
+"kule_hud": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"ortme": {
+"d": "ihlal",
+"n": "G1 %11",
+"v": 0.106
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "gecti",
+"n": "",
+"v": 31.8
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+},
+"844x390": {
+"agiz": {
+"d": "ihlal",
+"n": "",
+"v": {
+"agiz_en": 90,
+"dolu": 0.35,
+"kale_kay": [
+1.3,
+0.4
+],
+"kayma": 0.02,
+"yol_en": 31
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 1060,
+"taban": 870
+}
+},
+"cubuk": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"dusman_boyada": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"figur": {
+"d": "ihlal",
+"n": "G7 uzerinde yolun ustunde %41",
+"v": 2
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 2.48
+},
+"kahraman": {
+"d": "ihlal",
+"n": "kule altinda %39; yol ustunde %100",
+"v": 2
+},
+"kahraman_yeri": {
+"d": "ihlal",
+"n": "halka yolda 4; govde yolda %26; kule arkasinda %36",
+"v": 3
+},
+"kale_boy": {
+"d": "gecti",
+"n": "",
+"v": 1.0
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 54
+}
+},
+"kule_hud": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.085
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "gecti",
+"n": "",
+"v": 34.1
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+}
+}
+},
+"harita_stage9_tam": {
+"cikis": 1,
+"ihlal": [
+"agiz",
+"cubuk",
+"dusman_boyada",
+"figur",
+"kahraman",
+"kahraman_yeri",
+"kule_hud"
+],
+"iz": "b7a3291922310f09",
+"olculemez": [],
+"olcum": {
+"1050x450": {
+"agiz": {
+"d": "ihlal",
+"n": "",
+"v": {
+"agiz_en": 87,
+"dolu": 0.76,
+"kale_kay": [
+-12.3,
+-3.8
+],
+"kayma": 0.15,
+"yol_en": 70
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 770,
+"taban": 580
+}
+},
+"cubuk": {
+"d": "ihlal",
+"n": "",
+"v": 0.153
+},
+"dusman_boyada": {
+"d": "ihlal",
+"n": "en uzun 72",
+"v": 0.011
+},
+"figur": {
+"d": "ihlal",
+"n": "yolun ustunde %97",
+"v": 1
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 5.73
+},
+"kahraman": {
+"d": "ihlal",
+"n": "yol ustunde %100",
+"v": 1
+},
+"kahraman_yeri": {
+"d": "ihlal",
+"n": "cubuk kalede %27; halka yolda 0; govde yolda %76",
+"v": 3
+},
+"kale_boy": {
+"d": "gecti",
+"n": "",
+"v": 1.0
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 88
+}
+},
+"kule_hud": {
+"d": "ihlal",
+"n": "G5 HUD %59",
+"v": 0.587
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.07
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "gecti",
+"n": "",
+"v": 32.9
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+},
+"1194x834": {
+"agiz": {
+"d": "ihlal",
+"n": "",
+"v": {
+"agiz_en": 87,
+"dolu": 0.73,
+"kale_kay": [
+-24.7,
+-7.6
+],
+"kayma": 0.3,
+"yol_en": 94
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 770,
+"taban": 580
+}
+},
+"cubuk": {
+"d": "ihlal",
+"n": "",
+"v": 0.14
+},
+"dusman_boyada": {
+"d": "gecti",
+"n": "en uzun 40",
+"v": 0.006
+},
+"figur": {
+"d": "ihlal",
+"n": "yolun ustunde %91",
+"v": 1
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 5.73
+},
+"kahraman": {
+"d": "ihlal",
+"n": "yol ustunde %100",
+"v": 1
+},
+"kahraman_yeri": {
+"d": "ihlal",
+"n": "cubuk kalede %26; halka yolda 0; govde yolda %74",
+"v": 3
+},
+"kale_boy": {
+"d": "gecti",
+"n": "",
+"v": 1.0
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 241
+}
+},
+"kule_hud": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.078
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "gecti",
+"n": "",
+"v": 35.2
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+},
+"667x375": {
+"agiz": {
+"d": "olculemez",
+"n": "sinirda (olcum belirsizligi +-0.10)",
+"v": {
+"agiz_en": 87,
+"dolu": 0.75,
+"kale_kay": [
+-11.1,
+-3.4
+],
+"kayma": 0.13,
+"yol_en": 66
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 770,
+"taban": 580
+}
+},
+"cubuk": {
+"d": "ihlal",
+"n": "",
+"v": 0.109
+},
+"dusman_boyada": {
+"d": "gecti",
+"n": "en uzun 32",
+"v": 0.005
+},
+"figur": {
+"d": "ihlal",
+"n": "yolun ustunde %93",
+"v": 1
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 5.73
+},
+"kahraman": {
+"d": "ihlal",
+"n": "yol ustunde %100",
+"v": 1
+},
+"kahraman_yeri": {
+"d": "ihlal",
+"n": "govde kalede %3; cubuk kalede %24; halka yolda 0; govde yolda %71",
+"v": 4
+},
+"kale_boy": {
+"d": "gecti",
+"n": "",
+"v": 1.0
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 116
+}
+},
+"kule_hud": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.08
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "gecti",
+"n": "",
+"v": 34.2
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+},
+"844x390": {
+"agiz": {
+"d": "ihlal",
+"n": "",
+"v": {
+"agiz_en": 87,
+"dolu": 0.8,
+"kale_kay": [
+-22.4,
+-6.9
+],
+"kayma": 0.27,
+"yol_en": 96
+}
+},
+"altin": {
+"d": "gecti",
+"n": "",
+"v": {
+"carpan": 1,
+"kasa": 770,
+"taban": 580
+}
+},
+"cubuk": {
+"d": "ihlal",
+"n": "",
+"v": 0.07
+},
+"dusman_boyada": {
+"d": "ihlal",
+"n": "en uzun 64",
+"v": 0.009
+},
+"figur": {
+"d": "ihlal",
+"n": "yolun ustunde %97",
+"v": 1
+},
+"halka": {
+"d": "gecti",
+"n": "",
+"v": 5.73
+},
+"kahraman": {
+"d": "ihlal",
+"n": "yol ustunde %100",
+"v": 1
+},
+"kahraman_yeri": {
+"d": "ihlal",
+"n": "cubuk kalede %18; halka yolda 0; govde yolda %90",
+"v": 3
+},
+"kale_boy": {
+"d": "gecti",
+"n": "",
+"v": 1.0
+},
+"kale_hud": {
+"d": "gecti",
+"n": "",
+"v": {
+"hud": 0.0,
+"ust_px": 95
+}
+},
+"kule_hud": {
+"d": "gecti",
+"n": "",
+"v": 0.0
+},
+"ortme": {
+"d": "gecti",
+"n": "",
+"v": 0.071
+},
+"simge_kale": {
+"d": "gecti",
+"n": "",
+"v": 0
+},
+"taban_yol": {
+"d": "gecti",
+"n": "",
+"v": 34.8
+},
+"yuva_kadraj": {
+"d": "gecti",
+"n": "",
+"v": 0
+}
+}
+}
+}
+}

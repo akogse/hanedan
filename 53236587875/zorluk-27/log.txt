@@ -1,0 +1,6 @@
+== bolum 27 harita_stage13_donus surum 804229c taban 950 carpan 1.15 bant 6-12/20 ek {}
+bolum 27 usta {} gecen 3/3 bas_altin 1476 dalga 13,13,13
+bolum 27 orta {} gecen 6/10 bas_altin 1326 dalga 13,4,13,13,13,13,13,11,11,4
+bolum 27 orta {} gecen 7/20 bas_altin 1326 dalga 13,4,13,13,13,13,13,11,11,4,13,4,11,11,8,11,4,11,11,10
+bolum 27 DEGISIKLIK GEREKMEZ {} orta 7/20 
+BITTI

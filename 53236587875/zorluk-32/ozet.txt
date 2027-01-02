@@ -1,0 +1,6 @@
+== bolum 32 harita_stage16_donus surum 804229c taban 960 carpan 1.4 bant 6-12/20 ek {}
+bolum 32 usta {} gecen 3/3 bas_altin 1810 dalga 16,16,16
+bolum 32 orta {} gecen 4/10 bas_altin 1660 dalga 16,16,16,10,10,10,15,15,13,16
+bolum 32 orta {} gecen 6/20 bas_altin 1660 dalga 16,16,16,10,10,10,15,15,13,16,10,16,16,15,16,14,15,16,16,10
+bolum 32 DEGISIKLIK GEREKMEZ {} orta 6/20 
+BITTI

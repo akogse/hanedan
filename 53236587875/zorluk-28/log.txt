@@ -1,0 +1,13 @@
+== bolum 28 harita_stage14_donus surum 804229c taban 1110 carpan 1.06 bant 6-12/20 ek {}
+bolum 28 usta {} gecen 3/3 bas_altin 1552 dalga 14,14,14
+bolum 28 orta {} gecen 3/10 bas_altin 1402 dalga 14,12,11,10,10,14,14,10,14,10
+bolum 28 orta {} gecen 5/20 bas_altin 1402 dalga 14,12,11,10,10,14,14,10,14,10,10,5,10,10,10,9,14,10,11,14
+bolum 28 orta {"harita_stage14_donus":{"altin":1.096}} gecen 4/10 bas_altin 1445 dalga 14,12,11,10,10,14,14,10,14,10
+bolum 28 orta {"harita_stage14_donus":{"altin":1.096}} gecen 7/20 bas_altin 1445 dalga 14,12,12,10,10,14,14,10,14,10,10,5,14,9,10,10,14,10,11,14
+bolum 28 orta {"harita_stage14_donus":{"altin":1.078}} gecen 5/10 bas_altin 1424 dalga 14,14,11,10,10,14,14,10,14,10
+bolum 28 orta {"harita_stage14_donus":{"altin":1.078}} gecen 7/20 bas_altin 1424 dalga 14,14,11,10,10,14,14,10,14,10,10,5,10,6,10,10,14,10,11,14
+bolum 28 orta {"harita_stage14_donus":{"altin":1.069}} gecen 5/10 bas_altin 1413 dalga 14,14,11,10,10,14,14,10,14,10
+bolum 28 orta {"harita_stage14_donus":{"altin":1.069}} gecen 7/20 bas_altin 1413 dalga 14,14,11,10,10,14,14,10,14,10,10,6,10,10,10,10,14,11,11,14
+bolum 28 ONERI {"harita_stage14_donus": {"altin": 1.069}} orta 7/20 
+bolum 28 usta {"harita_stage14_donus":{"altin":1.069}} gecen 3/3 bas_altin 1563 dalga 14,14,14
+BITTI
