@@ -14,7 +14,7 @@ Kaynak: oyunun kodu ve derlemesi. Oyunda olmayan vaat yok: kozmetik mağaza, fer
 | İletişim e-postası | dynastysiege.support@gmail.com |
 | Gizlilik politikası URL'si | **YER TUTUCU: https://<dynastysiege-site-deposu>/gizlilik.html** (kullanıcı kararı: site deposu yarın; o zamana dek mevcut https://akogse.github.io/hanedan/gizlilik.html geçici kullanılabilir ama depo gizliye alınınca düşer) |
 | Destek / web sitesi URL'si | **YER TUTUCU: https://<dynastysiege-site-deposu>/** (e-posta zorunlu, web sitesi isteğe bağlı) |
-| Hesap silme URL'si | Gerekmez: oyunda hesap yok (aşağıda Data Safety). |
+| Hesap silme URL'si | https://akogse.github.io/hesap-silme.html (site deposu açılınca yayında; hesapla giriş olduğu için ZORUNLU) |
 
 ## 2. Kısa açıklama (≤80)
 - TR (54): Kuleni kur, kahramanını seç, kaleni kuşatmadan kurtar.
